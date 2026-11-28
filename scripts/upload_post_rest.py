@@ -61,6 +61,13 @@ OPTIONS = {
     'document': {'description', 'target_linkedin_page_id', 'visibility',
                  'first_comment', 'linkedin_first_comment'},
 }
+# Only outbound public copy, never comment text, upload media or receipts.
+PUBLIC_COPY_FIELDS = ('description', 'facebook_description', 'linkedin_description',
+                      'tiktok_description', 'youtube_description', 'youtube_title')
+PUBLIC_URL = re.compile(
+    r'(?:\b[a-z][a-z0-9+.-]*://|\bwww\.|'
+    r'(?<![\w@-])(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+'
+    r'(?:[a-z]{2,63}|xn--[a-z0-9-]+)(?![\w-]))', re.I)
 ENDPOINTS = {'video': ('/upload', 'video'), 'photos': ('/upload_photos', 'photos[]'),
              'document': ('/upload_document', 'document')}
 
@@ -121,6 +128,18 @@ def build(manifest):
     options = dict(manifest.get('options', {}))
     require(options.keys() <= OPTIONS[kind], 'unsupported REST option')
     require(all(isinstance(v, (str, bool, int)) for v in options.values()), 'options must be scalar values')
+    if user == 'alaska_ai':
+        for field, value in [('title', manifest['title']),
+                             *((k, options[k]) for k in PUBLIC_COPY_FIELDS if k in options)]:
+            require(isinstance(value, str) and not PUBLIC_URL.search(value),
+                    'Alaska social post body must be link-free: ' + field)
+        if placement == 'story' or platform == 'tiktok':
+            # Other placements are intentionally optional; no comment-capability
+            # proof is carried in this manifest, so publish without a link.
+            options.pop('first_comment', None)
+            options.pop('linkedin_first_comment', None)
+        elif platform in {'facebook', 'instagram', 'youtube'}:
+            options.setdefault('first_comment', 'Visit https://alaskaaihq.com/')
     if kind == 'document':
         for key in ('first_comment', 'linkedin_first_comment'):
             if key in options:
