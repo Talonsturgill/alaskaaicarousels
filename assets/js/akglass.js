@@ -181,14 +181,38 @@
     var exL = o.landEx || 2.0, exS = o.seaEx || 1.0, seaShade = o.seaShade != null ? o.seaShade : 0.18;
     var wr = G.ramp(o.water || G.WATER), lr = G.ramp(o.land || G.LAND);
     var mpp = sheet.mpp;
+    /* WATER SHADES FROM A SMOOTHED DEPTH FIELD (No.127 round 1: the z7 terrarium
+       bathymetry is blocky, and through a steep 10^(-d/k) ramp every cell step
+       printed as a stair or a blotch). Land is clamped to 0 first so the coast
+       never bleeds into the sea; the coast itself is still classified and traced
+       from the unsmoothed heights, so it stays crisp. Three box passes ~ a
+       gaussian of sigma about r px. */
+    var sr = o.smoothR != null ? o.smoothR : Math.round(6 * (sheet.scale || 1));
+    var zs = new Float32Array(W * H);
+    for (var k0 = 0; k0 < W * H; k0++) zs[k0] = Math.min(z[k0], 0);
+    if (sr > 0) {
+      var tmp = new Float32Array(W * H);
+      var n = 2 * sr + 1;
+      for (var pass = 0; pass < 3; pass++) {
+        /* running box sum with the edge value repeated sr times beyond each border */
+        for (var yy = 0; yy < H; yy++) { var row = yy * W, acc = 0;
+          for (var i = -sr; i <= sr; i++) acc += zs[row + Math.max(0, Math.min(W - 1, i))];
+          for (var xx = 0; xx < W; xx++) { tmp[row + xx] = acc / n;
+            acc += zs[row + Math.min(W - 1, xx + sr + 1)] - zs[row + Math.max(0, xx - sr)]; } }
+        for (var xx2 = 0; xx2 < W; xx2++) { var acc2 = 0;
+          for (var j = -sr; j <= sr; j++) acc2 += tmp[Math.max(0, Math.min(H - 1, j)) * W + xx2];
+          for (var yy2 = 0; yy2 < H; yy2++) { zs[yy2 * W + xx2] = acc2 / n;
+            acc2 += tmp[Math.min(H - 1, yy2 + sr + 1) * W + xx2] - tmp[Math.max(0, yy2 - sr) * W + xx2]; } }
+      }
+    }
+    var deepGlow = o.deepGlow != null ? o.deepGlow : 0.06;
     var off = document.createElement("canvas"); off.width = W; off.height = H;
     var oc = off.getContext("2d"), img = oc.createImageData(W, H), d = img.data;
     for (var y = 0; y < H; y++) {
       for (var x = 0; x < W; x++) {
-        var k = y * W + x, h = z[k];
-        var xl = x > 0 ? z[k - 1] : h, xr = x < W - 1 ? z[k + 1] : h;
-        var yu = y > 0 ? z[k - W] : h, yd = y < H - 1 ? z[k + W] : h;
-        var land = h > 0;
+        var k = y * W + x, h = z[k], land = h > 0, F = (land || h < -(o.rawBelow || 800)) ? z : zs, hh = F[k];
+        var xl = x > 0 ? F[k - 1] : hh, xr = x < W - 1 ? F[k + 1] : hh;
+        var yu = y > 0 ? F[k - W] : hh, yd = y < H - 1 ? F[k + W] : hh;
         var ex = land ? exL : exS;
         var gx = (xr - xl) / (2 * mpp) * ex, gy = (yd - yu) / (2 * mpp) * ex;
         var nl = Math.sqrt(gx * gx + gy * gy + 1);
@@ -196,13 +220,16 @@
         var flat = lz;                                        /* n . l of a flat cell */
         var r, g, b, t, idx;
         if (land) {
-          t = Math.max(0, Math.min(1, 0.18 + 0.82 * (shade - 0.15) / 0.85 + Math.min(0.12, h / 20000)));
+          t = Math.max(0, Math.min(1, 0.14 + 0.82 * (shade - 0.15) / 0.85 + Math.min(0.2, h / 4000)));
           idx = Math.round(t * 255) * 3; r = lr[idx]; g = lr[idx + 1]; b = lr[idx + 2];
         } else {
-          var dep = -h;
-          var L = lift + gainW * Math.pow(10, -dep / kDepth);
+          var dep = -hh;
+          var L = lift + gainW * Math.pow(10, -dep / kDepth) + deepGlow * Math.pow(10, -dep / 2500);
+          /* soft shoulder: shoals never blow out past the lit-disc value */
+          var top = 0.04 + 0.62 * 0.8; if (L > top) L = top + (L - top) * 0.35;
           L += seaShade * (shade - flat);
-          t = Math.max(0, Math.min(1, L / (lift + gainW)));
+          /* a FIXED normalisation (the house ramp's full scale), so a lower gain really dims the water */
+          t = Math.max(0, Math.min(1, L / (o.norm || 0.66)));
           if (o.waterCurve) t = o.waterCurve(t, dep);
           idx = Math.round(t * 255) * 3; r = wr[idx]; g = wr[idx + 1]; b = wr[idx + 2];
         }
@@ -337,11 +364,12 @@
   /* Grain tile (house instinct: a small repeating tile, never full-frame turbulence) */
   G.grain = function (cx, W, H, o) {
     o = o || {};
-    var t = document.createElement("canvas"), s = o.size || 128; t.width = s; t.height = s;
+    /* a prime-size tile (509 px) so the repeat never lines up with the device grid into a lattice */
+    var t = document.createElement("canvas"), s = o.size || 509; t.width = s; t.height = s;
     var tc = t.getContext("2d"), im = tc.createImageData(s, s), R = AK.rng(o.seed || 7);
     for (var i = 0; i < s * s; i++) { var v = 128 + (R() - 0.5) * 255 * (o.amount || 0.5); im.data[i * 4] = im.data[i * 4 + 1] = im.data[i * 4 + 2] = v; im.data[i * 4 + 3] = 255; }
     tc.putImageData(im, 0, 0);
-    cx.save(); cx.globalAlpha = o.alpha || 0.05; cx.globalCompositeOperation = "overlay";
+    cx.save(); cx.globalAlpha = Math.min(o.alpha || 0.04, 0.035); cx.globalCompositeOperation = "overlay";
     cx.fillStyle = cx.createPattern(t, "repeat"); cx.fillRect(0, 0, W, H); cx.restore();
   };
 })(typeof window !== "undefined" ? window : globalThis);
