@@ -1,0 +1,16 @@
+{
+ "what": "Terrain ak-npacific-dem, heights in metres as little-endian int16, row-major, north up, regular lon/lat grid (cell centres)",
+ "source": "AWS Terrain Tiles (Mapzen terrarium encoding, public dataset s3://elevation-tiles-prod), zoom 7, 126 tiles, fetched 2026-11-29, bilinear resample",
+ "projection": "plate carree: column i is lon west + i*dlon, row j is lat north - j*dlat",
+ "cols": 1440,
+ "rows": 920,
+ "west": -176.0,
+ "east": -140.0,
+ "north": 62.0,
+ "south": 50.5,
+ "dlon": 0.025,
+ "dlat": 0.0125,
+ "z": 7,
+ "min_m": -7636,
+ "max_m": 5728
+}
