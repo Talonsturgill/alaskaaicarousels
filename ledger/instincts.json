@@ -3028,6 +3028,30 @@
       "evidence": "No.126 08: garbled side glass and a dithered vermilion stripe; the glass cleared once offset, the stripe still dithers and capped the art score",
       "confidence": 0.55,
       "last_confirmed": "2026-11-27"
+    },
+    {
+      "id": "fade-noise-frequency-with-distance-never-raise-it",
+      "learned": "2026-11-28",
+      "instinct": "IN AN OBLIQUE VIEW, KEEP SCREEN-SPACE TEXTURE FREQUENCY FIXED AND FADE ITS AMPLITUDE TOWARD THE HORIZON. Dividing frequency by a distance factor, or noising world coordinates on a foreshortened mesh, aliases into horizontal streaks that critics read as banding.",
+      "evidence": "No.127 06: the tundra albedo pass and the doubled vertex noise both printed horizontal streaks until the frequency was fixed and the amplitude faded",
+      "confidence": 0.6,
+      "last_confirmed": "2026-11-28"
+    },
+    {
+      "id": "mask-post-passes-to-the-material-they-fix",
+      "learned": "2026-11-28",
+      "instinct": "RESTRICT A FULL-WIDTH POST PASS (haze, blur, reflection) TO THE PIXELS OF THE MATERIAL IT FIXES, BY A COLOUR MASK. A horizon blur over a band also blurred the volcano peaks crossing it.",
+      "evidence": "No.127 06: the horizon softening blurred Shishaldin until masked to water pixels; the haze band ghosted the cones until masked to sky",
+      "confidence": 0.6,
+      "last_confirmed": "2026-11-28"
+    },
+    {
+      "id": "window-dem-maps-inside-the-grid-and-feather-blends",
+      "learned": "2026-11-28",
+      "instinct": "KEEP EVERY MAP WINDOW INSIDE ITS DEM AND BLEND A FINE GRID INTO A COARSE ONE BY SMOOTHSTEP OVER A WIDE BAND. A linear 0.15 degree blend and a cover-projected window past the grid edge both printed seams that three critics named.",
+      "evidence": "No.127 01, 02, 08: DEM edge hairline, Kodiak tile seam and a clipped diagonal window edge until the window moved and the blend widened to 0.3 degree smoothstep",
+      "confidence": 0.6,
+      "last_confirmed": "2026-11-28"
     }
   ]
 }

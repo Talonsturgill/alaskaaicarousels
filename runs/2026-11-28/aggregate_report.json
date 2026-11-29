@@ -1,0 +1,60 @@
+{
+  "run_dir": "out/2026-11-28",
+  "render_report": "out/2026-11-28/render/render_report.json",
+  "aggregates_file": "out/2026-11-28/aggregates.json",
+  "detected": 4,
+  "declared": 4,
+  "detections": [
+    {
+      "slide": 1,
+      "kind": "subset",
+      "fragment": "Five of six",
+      "at": 21,
+      "text": "The final plan grew. Five of six selection rates fell.",
+      "n": 5,
+      "of": 6
+    },
+    {
+      "slide": 5,
+      "kind": "count",
+      "fragment": "1,900 expected trips",
+      "at": 74,
+      "text": "8.34 percent in the final plan, down from 9.31 in the draft, across about 1,900 expected trips. ODDS draws them at random.",
+      "n": 1900,
+      "subject": "expected trips"
+    },
+    {
+      "slide": 7,
+      "kind": "count",
+      "fragment": "Six selection rates",
+      "at": 0,
+      "text": "Six selection rates, draft to final.",
+      "n": 6,
+      "subject": "selection rates"
+    },
+    {
+      "slide": 8,
+      "kind": "count",
+      "fragment": "five projects it intends",
+      "at": 47,
+      "text": "NMFS lists scaling AI tools for EM video among five projects it intends to support in 2027, pending availability of staff resources. Gulf trawl EM boats are on camera every trip.",
+      "n": 5,
+      "subject": "projects it intends"
+    }
+  ],
+  "not_rederived": [],
+  "subsets": [
+    {
+      "slide": 1,
+      "fragment": "Five of six",
+      "member": "C48",
+      "predicate": null,
+      "terms": null,
+      "selected": null,
+      "remainder": null
+    }
+  ],
+  "fails": [],
+  "warns": [],
+  "verdict": "PASS"
+}

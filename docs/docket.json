@@ -139,7 +139,7 @@
         }
       ],
       "first_seen": "2026-07-08",
-      "last_updated": "2026-11-11",
+      "last_updated": "2026-11-28",
       "history": [
         {
           "date": "2026-07-08",
@@ -312,6 +312,10 @@
         {
           "date": "2026-11-11",
           "note": "Decided. DNR's Final Finding and Decision for ADL 422741, dated November 10th, approves a 50-year lease on 715.4 acres. Rent is the larger of an appraised base or a tiered surcharge on electricity delivered to compute, replacing the share of gross receipts first contemplated. DNR received 1,205 comments. The Alaska Beacon reports a 20-day reconsideration window."
+        },
+        {
+          "date": "2026-11-28",
+          "note": "A search today for any DNR ruling or filing on reconsideration of ADL 422741 found none, and The Alaska Current's newest report on the lease is still the Alaska Beacon story of November 12th. Reconsideration requests remain due November 30th. Checked and unchanged."
         }
       ],
       "url": "https://alaskaaihq.com/docket/adl-422741-stak-north-slope-lease/"
@@ -1670,7 +1674,7 @@
         }
       ],
       "first_seen": "2026-07-17",
-      "last_updated": "2026-11-17",
+      "last_updated": "2026-11-28",
       "history": [
         {
           "date": "2026-07-17",
@@ -1931,6 +1935,10 @@
         {
           "date": "2026-11-17",
           "note": "The Matanuska-Susitna Borough asked DNR on Friday, November 13th to reconsider the conveyance, in a letter signed by Mayor Edna DeVries and Manager Mike Brown, Alaska Public Media reported today. The borough says Point MacKenzie and parts of West Susitna are more appropriate locations and notes $180 million already spent on the Point MacKenzie rail bed. Reconsideration requests from commenters are due November 30th, and the decision stands unless the commissioner acts."
+        },
+        {
+          "date": "2026-11-28",
+          "note": "DNR's public notice for ADL 234762, read today, was last modified August 19th and lists no reconsideration filing or ruling. Requests from timely commenters remain due November 30th. Checked and unchanged."
         }
       ],
       "url": "https://alaskaaihq.com/docket/aidea-houston-industrial-park/"
@@ -2679,7 +2687,7 @@
         }
       ],
       "first_seen": "2026-08-04",
-      "last_updated": "2026-11-27",
+      "last_updated": "2026-11-28",
       "history": [
         {
           "date": "2026-08-04",
@@ -2812,6 +2820,10 @@
         {
           "date": "2026-11-27",
           "note": "A Federal Register search today for Alaska documents published November 23rd to 27th, 38 in all, found nothing newer for Project No. 8221 than the October 6th notice. Recommendations remain due November 30th. Checked and unchanged."
+        },
+        {
+          "date": "2026-11-28",
+          "note": "A Federal Register search today for Bradley Lake documents found nothing newer for Project No. 8221 than the October 6th notice. Recommendations, terms and conditions remain due November 30th. Checked and unchanged."
         }
       ],
       "url": "https://alaskaaihq.com/docket/bradley-lake-dixon-diversion/"
@@ -6772,7 +6784,7 @@
         }
       ],
       "first_seen": "2026-10-05",
-      "last_updated": "2026-11-24",
+      "last_updated": "2026-11-28",
       "history": [
         {
           "date": "2026-10-05",
@@ -6821,6 +6833,10 @@
         {
           "date": "2026-11-24",
           "note": "A search of The Alaska Current today found no report on the borough's plant newer than its October 3rd story. Checked and unchanged."
+        },
+        {
+          "date": "2026-11-28",
+          "note": "The Alaska Current's search listing, read today, has no report on the borough's plant newer than its October 3rd story. Its newest related story, November 12th, covers the separate STAK Energy lease. Checked and unchanged."
         }
       ],
       "url": "https://alaskaaihq.com/docket/north-slope-power-borough-gas-plant/"
@@ -7391,12 +7407,22 @@
       "status": "pending-decision",
       "decider": "NOAA Fisheries, National Marine Fisheries Service",
       "public_access": "indirect",
-      "access_note": "NMFS consults the North Pacific Fishery Management Council and considers public input through its annual review. The Council does not formally approve the plan; final deployment is at NMFS's discretion. The draft gives nmfs.alaska.adp@noaa.gov for questions, concerns and 2027 monitoring needs.",
-      "summary": "NOAA's draft 2027 plan assigns observers and electronic monitoring to Alaska groundfish and halibut fisheries, using a preliminary $5.45 million partial-coverage budget. It lists a project to scale AI tools for electronic-monitoring video analysis among work it intends to support in 2027, pending staff availability, not a funded deployment commitment.",
+      "access_note": "NMFS consults the North Pacific Fishery Management Council, which hears the final plan at its December 4th to 9th meeting in Anchorage under agenda item B2. The Council does not formally approve the plan; final deployment is at NMFS's discretion. The draft gave nmfs.alaska.adp@noaa.gov for questions, concerns and 2027 monitoring needs.",
+      "summary": "NOAA's final 2027 plan assigns observers and electronic monitoring to Alaska groundfish and halibut fisheries on a $5.7 million partial-coverage budget, up from the draft's preliminary $5.45 million. Gulf trawl electronic monitoring takes the increase and five of six random selection rates fall from the draft. The plan still lists a project to scale AI tools for electronic-monitoring video analysis among work it intends to support in 2027, pending availability of staff resources, not a funded deployment commitment.",
       "key_dates": [
         {
           "date": "2026-11-06",
           "label": "NOAA posts the draft 2027 annual deployment plan",
+          "kind": "milestone"
+        },
+        {
+          "date": "2026-11-17",
+          "label": "The final 2027 plan is posted for the Council as agenda item B2",
+          "kind": "milestone"
+        },
+        {
+          "date": "2026-12-04",
+          "label": "The Council's December meeting opens in Anchorage, with the final plan under agenda item B2",
           "kind": "milestone"
         }
       ],
@@ -7415,10 +7441,20 @@
           "url": "https://www.fisheries.noaa.gov/s3/2026-11/draft-2027-adp-akro.pdf",
           "outlet": "NOAA Fisheries, draft 2027 Annual Deployment Plan",
           "date": "2026-11-06"
+        },
+        {
+          "url": "https://meetings.npfmc.org/CommentReview/DownloadFile?p=738b9a74-fb3a-4c96-b7d8-79bc56f80180.pdf&fileName=B2%202027%20Annual%20Deployment%20Plan.pdf",
+          "outlet": "NOAA Fisheries, final 2027 Annual Deployment Plan (NPFMC agenda B2)",
+          "date": "2026-11-17"
+        },
+        {
+          "url": "https://meetings.npfmc.org/Meeting/Details/8168",
+          "outlet": "North Pacific Fishery Management Council, December 2026 meeting",
+          "date": "2026-11-17"
         }
       ],
       "first_seen": "2026-11-15",
-      "last_updated": "2026-11-24",
+      "last_updated": "2026-11-28",
       "history": [
         {
           "date": "2026-11-15",
@@ -7431,6 +7467,10 @@
         {
           "date": "2026-11-24",
           "note": "The NOAA resource page, read today, still carries the November 6th draft and was last updated that day. No final plan is posted. Checked and unchanged."
+        },
+        {
+          "date": "2026-11-28",
+          "note": "The final 2027 plan, posted November 17th as the Council's agenda item B2, sets a $5.7 million partial-coverage budget against the draft's preliminary $5.45 million. Gulf trawl electronic monitoring rises from $732,000 to $1,091,000, at-sea observers fall from $3,227,000 to $3,088,000, and five of six selection rates fall from the draft. The AI video project stays on the list pending availability of staff resources. NOAA's resource page still carries only the November 6th draft."
         }
       ],
       "url": "https://alaskaaihq.com/docket/noaa-2027-observer-em-deployment/"
