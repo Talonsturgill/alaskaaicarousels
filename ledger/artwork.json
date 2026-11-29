@@ -4685,6 +4685,48 @@
         "weighted_total": 8.62,
         "artwork": 7.5
       }
+    },
+    {
+      "run_date": "2026-11-28",
+      "carousel_no": 127,
+      "slide_count": 9,
+      "hero_structure": "NEW: THE DRAW ON THE WATER, one transmitted-light North Pacific sheet seen through nine windows and objects: the cover sheet with 3,659 expected trips as rings and 465 lit (01), a draft-to-final waterfall over Tanaka-lit Kodiak (02), 40 trawler hulls in a lamplit harbour pool (03), a glass water tank split $1.1M over $4.6M on a caustic floor (04), 1,901 rings with 158 lit on the Gulf shelf (05), a GPU dusk view of Unimak and False Pass (06), six sea-glass rate channels (07), the shelf break with an unsounded cross-hatched side and five stations (08), a column-march oblique to Polaris over Anchorage (09)",
+      "atmosphere": "NEW: TRANSMITTED LIGHT THROUGH SEA GLASS (shallow water brightest, trench ink, one upper-left key)",
+      "depth_technique": "transmitted-light depth ramp over a smoothed DEM (01, 02, 05, 08), Tanaka illuminated contours (02, 08), ISOTYPE hulls with casts and reflections (03), cabinet glass tank with a ridged-noise caustic net (04), akthree PBR terrain with fog and DOF (06), column-march oblique (09)",
+      "line_voice": "two-weight coast casing, Tanaka contours, dashed limit line, engraved cross-hatch",
+      "continuity_device": "THE DRAWN TRIP, one gold point of observation that changes shape every frame",
+      "continuity_devices": [
+        "the drawn trip (gold motif)",
+        "one sheet, one projection, one key light",
+        "index-map locator",
+        "counters"
+      ],
+      "hook_archetype": "NEW: GREW, YET FELL",
+      "palette_family": "NEW: SEA GLASS AND TRENCH INK (trench #030A14, slope teal #0F4250, shelf glass #3E9C97, shoal glow #9FE3D6, land umber #1B1712, chart buff #CDB27A, draft ghost #8C7A57, gold #FFC72C for a point of observation)",
+      "type_pairing": "Archivo 700 at 112% stretch + Archivo 400 + JetBrains Mono 500 caps + Instrument Serif italic for water names",
+      "narrative_structure": "update hook on the paradox, where the money went, the cause, the mechanism, the draw itself, a rest that is the one human line that rose, the keepable rate card, the AI turn, one ask",
+      "variance_dials": {
+        "design_variance": 4,
+        "visual_density": 3,
+        "type_temperature": 3
+      },
+      "techniques": [
+        "Transmitted-light water ramp",
+        "Tanaka contours",
+        "ISOTYPE pictogram field",
+        "Cabinet oblique glass",
+        "Ridged-noise caustic net",
+        "akthree PBR terrain",
+        "Column-march oblique",
+        "Poisson ring field"
+      ],
+      "new_techniques_logged": [
+        "Sea-glass bench (assets/js/akglass.js: DEM loader, smoothed-depth transmitted-light paint with a soft shoal shoulder, smoothstep fine-to-coarse DEM blend, contours, water sampling, locator, prime grain)"
+      ],
+      "scores": {
+        "weighted_total": 8.3,
+        "artwork": 7
+      }
     }
   ]
 }

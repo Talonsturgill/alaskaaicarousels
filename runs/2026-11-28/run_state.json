@@ -107,7 +107,10 @@
    "status": "done",
    "note": "8.30 vs 7.70 threshold at round 4; craft cycle on 06,03,04,08 art 7.0 -> 7.0"
   },
-  "ship": "pending",
+  "ship": {
+   "status": "done",
+   "note": "runs/2026-11-28 copied, webp, site rebuilt fresh, ledgers appended, gate_status --require exit 0"
+  },
   "upgrade": "pending",
   "gmail": "pending",
   "retro": "pending"
