@@ -115,7 +115,27 @@
    "status": "done",
    "note": "machine_due exit 1 (weekly pass not due); no upgrades; queue: 1 new, 2 repeats raised"
   },
-  "gmail": "pending",
-  "retro": "pending"
+  "gmail": {
+   "status": "done",
+   "note": "draft r2754468144992591894 to docket@alaskaaihq.com, remote preview, social receipt appended"
+  },
+  "retro": {
+   "status": "done",
+   "note": "FIELD_NOTES, instincts, technique library, automation_retro"
+  }
+ },
+ "phase_3_6": {
+  "site_signoff": "PASS, 194 pages, 18 checks, nothing UNFIXED",
+  "gaswatch_live": "PASS at 2026-11-29T06:19Z after a late_post WARN; dispatched gaswatch.yml run 46232143814, latest verified 2026-11-28",
+  "gaswatch_pagecheck": "PASS",
+  "cron_health": "PASS, 7 scheduled workflows audited at 2026-11-29T06:06Z",
+  "site_fixes": "none. Nothing on the live site needed repair this run."
+ },
+ "social": {
+  "state": "INCOMPLETE",
+  "published": 19,
+  "failed": 4,
+  "not_applicable": 1,
+  "record": "runs/2026-11-28/social_delivery.json"
  }
 }
