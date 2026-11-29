@@ -110,11 +110,12 @@
         var la = LAT[q] * (1 - u) * (1 - v) + LAT[q + 1] * u * (1 - v) + LAT[q + gw] * (1 - u) * v + LAT[q + gw + 1] * u * v;
         var h = dem.sampleCubic(lo, la);
         if (opts.fallback) {
-          /* blend into a wider, coarser DEM across the fine grid's last 0.15 degree, so no tile edge prints */
+          /* blend into a wider, coarser DEM across the fine grid's last 0.3 degree (smoothstep), so no tile edge prints */
           var mm = dem.meta, e = Math.min(lo - mm.west, mm.east - lo, (la - mm.south) * 1.8, (mm.north - la) * 1.8);
-          if (isNaN(h) || e < 0.15) {
+          var bw = opts.blend || 0.3;
+          if (isNaN(h) || e < bw) {
             var h2 = opts.fallback.sampleCubic(lo, la);
-            if (isNaN(h)) h = h2; else if (!isNaN(h2)) { var wgt = Math.max(0, e / 0.15); h = h * wgt + h2 * (1 - wgt); }
+            if (isNaN(h)) h = h2; else if (!isNaN(h2)) { var wgt = Math.max(0, Math.min(1, e / bw)); wgt = wgt * wgt * (3 - 2 * wgt); h = h * wgt + h2 * (1 - wgt); }
           }
         }
         z[y * W + x] = isNaN(h) ? fill : h; lon[y * W + x] = lo; lat[y * W + x] = la;
