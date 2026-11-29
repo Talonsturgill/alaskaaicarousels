@@ -1,0 +1,156 @@
+{
+ "edition_id": "2026-11-28",
+ "checked_utc": "2026-11-29T08:58Z",
+ "notes": [
+  "Feed photos are JPEG conversions of the released WebP at 2160x2700, same pixels.",
+  "Story frames are the released slides scaled to 1080x1350 and centred unclipped on 1080x1920 in the slide corner colour; no link stickers.",
+  "Facebook posts by this profile in the prior 24 hours counted 15 in provider history before uploading; the provider counted differently and its 25-a-day cap rejected Facebook stories 6, 7 and 8 (6 as daily_cap_reached in the async worker, 7 and 8 as HTTP 429 at submission). No post was created for any of them; the helper has no retry path, so they stay FAILED.",
+  "Instagram story 8 failed in the provider worker with account_permission_denied (Media not found or permission error); no post was created.",
+  "LinkedIn website CTA is in the native first comment only; the comment was read back with the brand organization as author.",
+  "Gmail draft r2754468144992591894 created through the connector, addressed to docket@alaskaaihq.com."
+ ],
+ "destinations": {
+  "facebook/feed/0": {
+   "state": "PUBLISHED",
+   "request_id": "244b6a6bc62c4dc397e0b568bdf12f63",
+   "post_id": "2003130316607965_1174649582195505",
+   "url": "https://www.facebook.com/2003130316607965_1174649582195505"
+  },
+  "instagram/feed/0": {
+   "state": "PUBLISHED",
+   "request_id": "3869ad7760af41dd8deee53ab3c74368",
+   "post_id": "18155349244550346",
+   "url": "https://www.instagram.com/p/DgUccbWDCtF/"
+  },
+  "linkedin/feed/0": {
+   "state": "PUBLISHED",
+   "request_id": "3c7f1e2ff3ab46319ae2b3d3e2957242",
+   "post_id": "urn:li:ugcPost:7532727856615960576",
+   "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7532727856615960576/",
+   "first_comment": {
+    "state": "PUBLISHED",
+    "comment_urn": "urn:li:comment:(urn:li:ugcPost:7532727856615960576,7532727946004905984)",
+    "author": "urn:li:organization:117084989",
+    "text": "Every source behind this carousel, and the public record of every AI decision in Alaska, at https://alaskaaihq.com/"
+   }
+  },
+  "tiktok/feed/0": {
+   "state": "PUBLISHED",
+   "request_id": "95f3e72a8fe44d779489d9ff9e1d0866",
+   "post_id": "7713513347479604494",
+   "url": "https://www.tiktok.com/@alaskaai_/video/7713513347479604494"
+  },
+  "youtube/feed/0": {
+   "state": "NOT_APPLICABLE",
+   "note": "YouTube does not accept an image carousel through this flow"
+  },
+  "facebook/story/0": {
+   "state": "PUBLISHED",
+   "request_id": "e678a03e7d314643958b54f9b1b0ee45",
+   "post_id": "29594014113571041",
+   "url": null
+  },
+  "facebook/story/1": {
+   "state": "PUBLISHED",
+   "request_id": "6d1d4e0edc8d4bdd8f6160bdf567fc53",
+   "post_id": "3886920058124561",
+   "url": null
+  },
+  "facebook/story/2": {
+   "state": "PUBLISHED",
+   "request_id": "49f128e512024a2f9ad4faf13927cd4d",
+   "post_id": "1671265018064805",
+   "url": null
+  },
+  "facebook/story/3": {
+   "state": "PUBLISHED",
+   "request_id": "f65573ab45f644ca9e3de0caf8b85ff3",
+   "post_id": "2291353978429308",
+   "url": null
+  },
+  "facebook/story/4": {
+   "state": "PUBLISHED",
+   "request_id": "73950305924246d2838e8666945b8455",
+   "post_id": "2015491375784612",
+   "url": null
+  },
+  "facebook/story/5": {
+   "state": "PUBLISHED",
+   "request_id": "537da72f17e943dc8f5067f74ce88b76",
+   "post_id": "1788136368939285",
+   "url": null
+  },
+  "facebook/story/6": {
+   "state": "FAILED",
+   "request_id": "a817864f3b1746c79e7e19a814e8a935",
+   "error_code": "daily_cap_reached",
+   "error": "You have reached the daily posting cap on facebook (25 posts per 24 hours). The post was not sent. Spread your posts across more time or connect an additional account."
+  },
+  "facebook/story/7": {
+   "state": "FAILED",
+   "request_id": null,
+   "error": "You have reached the daily posting cap on facebook. Used 25/25 in the last 24 hours. Consider scheduling for later.",
+   "http_status": 429
+  },
+  "facebook/story/8": {
+   "state": "FAILED",
+   "request_id": null,
+   "error": "You have reached the daily posting cap on facebook. Used 25/25 in the last 24 hours. Consider scheduling for later.",
+   "http_status": 429
+  },
+  "instagram/story/0": {
+   "state": "PUBLISHED",
+   "request_id": "cd1ea08d706a480394d354be369fbf12",
+   "post_id": "18156983486023201",
+   "url": "https://www.instagram.com/stories/alaskaai_/"
+  },
+  "instagram/story/1": {
+   "state": "PUBLISHED",
+   "request_id": "39ef25d2b89b43fba380633c55862c59",
+   "post_id": "17967353937233967",
+   "url": "https://www.instagram.com/stories/alaskaai_/"
+  },
+  "instagram/story/2": {
+   "state": "PUBLISHED",
+   "request_id": "63882e15df86493f8fa30385f75100a5",
+   "post_id": "18124509203321447",
+   "url": "https://www.instagram.com/stories/alaskaai_/"
+  },
+  "instagram/story/3": {
+   "state": "PUBLISHED",
+   "request_id": "6e92406077fb4d9c815134a6bb363edb",
+   "post_id": "18184535653443831",
+   "url": "https://www.instagram.com/stories/alaskaai_/"
+  },
+  "instagram/story/4": {
+   "state": "PUBLISHED",
+   "request_id": "77f8fb23d03741c9bb77ac6f2dcc86a2",
+   "post_id": "18100527890398887",
+   "url": "https://www.instagram.com/stories/alaskaai_/"
+  },
+  "instagram/story/5": {
+   "state": "PUBLISHED",
+   "request_id": "8990f5a5bba84324aa7725f12849388f",
+   "post_id": "17961810810256909",
+   "url": "https://www.instagram.com/stories/alaskaai_/"
+  },
+  "instagram/story/6": {
+   "state": "PUBLISHED",
+   "request_id": "e6b34a4d40f54e82827a64f9a4245058",
+   "post_id": "18122023511327754",
+   "url": "https://www.instagram.com/stories/alaskaai_/"
+  },
+  "instagram/story/7": {
+   "state": "PUBLISHED",
+   "request_id": "db4aa22aa92b445393fcec7e8db2a3e1",
+   "post_id": "18111079145573636",
+   "url": "https://www.instagram.com/stories/alaskaai_/"
+  },
+  "instagram/story/8": {
+   "state": "FAILED",
+   "request_id": "0b925dabaede44778037d4981400c2a1",
+   "error_code": "account_permission_denied",
+   "error": "Media not found or permission error. Ensure permissions are valid or recreate the container. If this issue persists, please contact support at info@upload-post.com. Learn more: https://docs.upload-post.com/resources/common-errors."
+  }
+ }
+}
