@@ -1,0 +1,170 @@
+{
+ "hard_fails": [
+  {
+   "rule": "em dash or en dash anywhere (slides, post copy, comment block)",
+   "status": "pass",
+   "evidence": "I re-read caption.txt, copy.json post_copy, first_comment, aftercare and all slide strings. The only joiners are ASCII hyphens (fixed-gear, one-in-12, At-sea, TABLE B-1) and the U+00B7 middle dot in kickers. No dash glyphs appear in the 9 current renders."
+  },
+  {
+   "rule": "emoji anywhere",
+   "status": "pass",
+   "evidence": "None in the caption, comment or slides. The Polaris (09) and the triangles (06, 08) are drawn art, not characters."
+  },
+  {
+   "rule": "factual claim without a claim-id resolving to a verified source",
+   "status": "pass",
+   "evidence": "The craft cycle changed art only. copy.json is the same text, and every slide carries claim_ids (C03 to C48). The figures I spot-checked on the renders all match: $3,227,000 to $3,088,000, $1,520,000, $732,000 to $1,091,000, $5,633.39, 40 boats, $1.1M and $4.6M, 8.34 vs 9.31, all six rate pairs on 07, $5,699,000, December 4th to 9th."
+  },
+  {
+   "rule": "typo or misspelling in any rendered slide (critics transcribe and diff)",
+   "status": "pass",
+   "evidence": "Transcribed from the current renders. 01 'The final plan grew. / Five of six selection / rates fell.' 03 'The grant that paid / for camera installs / runs out.' plus body and '40 GULF TRAWL EM VESSELS'. 04 'Cameras come off the top. / The draw gets what's left.', '$1.1M GULF TRAWL EM', '$4.6M LEFT FOR THE DRAW'. 06 'False Pass gets / an observer ashore. / The draft had none.', 'FALSE PASS', 'Isanotski Strait', 'KODIAK KEEPS FIVE', 'Bering Sea'. 07: 15.24/12.73, 9.31/8.34, 15.34/15.14, 42.99/39.42, 31.35/29.63, 46.54/47.28. 08 'LIMIT OF SURVEY', 'AI \u00b7 EM VIDEO'. 09 'Which should that fee / buy first, more observers / or faster camera review?' All match copy.json. Apostrophes are straight U+0027 in copy.json."
+  },
+  {
+   "rule": "clipped, overlapping, or cut-off text in any render",
+   "status": "pass",
+   "evidence": "machine_qa has 0 fails, and every headline fits n/n lines. Two near-misses read in full, so they pass. (a) On 07, the dashed gold DRAFT tick for BSAI fixed-gear observers rises into the decimal point of '31.35', which can read as '31,35' at full size. I didn't count it as a hard fail because no glyph is hidden, but it should be fixed. (b) On 08, 'LIMIT OF SURVEY' and 'AI \u00b7 EM VIDEO' sit over isobath lines but stay legible. Nothing is clipped."
+  },
+  {
+   "rule": "primary text contrast below 4.5:1 at worst point (critic-verified)",
+   "status": "pass",
+   "evidence": "Every headline and body sits on trench ink or dusk sky. The 06 headline moved no closer to the brighter cones; it sits on #0B1A2A-range sky. 04's lamp shaft starts below the body copy, so the text doesn't sit on it. 07's values sit on dark ground."
+  },
+  {
+   "rule": "slide count outside 6-12",
+   "status": "pass",
+   "evidence": "assemble_report says slides: 9, and the counters run 01 / 09 to 09 / 09."
+  },
+  {
+   "rule": "machine_qa verdict FAIL, or pdf_mode != vector",
+   "status": "pass",
+   "evidence": "render/machine_qa.json: verdict WARN, fails 0, warns 13. final/assemble_report.json: pdf_mode 'vector', 13.02 MB, title 'The observer plan grew. Five of six rates fell.'"
+  },
+  {
+   "rule": "topic repeats a ledger entry within 30 days without a material new development framed as an update",
+   "status": "pass",
+   "evidence": "No.115 (November 14th, the draft ADP) falls inside 30 days. This deck covers the FINAL plan (agenda B2, November 17th), which has new Table B-1 and B-2 values and the False Pass seat. The cover kicker reads 'UPDATE \u00b7 NMFS FINAL 2027 PLAN'. The craft cycle didn't change the topic or the framing."
+  },
+  {
+   "rule": "hero visual structure identical to any of the last 4 decks (artwork ledger)",
+   "status": "pass",
+   "evidence": "The craft cycle left the hero system alone (a transmitted-light bathymetric sheet with ring fields). The last four heroes are THE INTERVAL AS TERRAIN, THE BAND DATER, THE ONE LINE NINE PROJECTIONS and THE THREE COUPLINGS, all structurally different. I didn't re-open the ledger this round. This rests on the round-3 check plus the fact that the hero code didn't change."
+  },
+  {
+   "rule": "banned phrase from brand.yaml in copy or slides",
+   "status": "pass",
+   "evidence": "I re-read the copy fresh. It has no 'gap', 'matters', 'pattern', 'gaps' or 'patterns', and no 'cannot' (09 uses 'doesn't'). The copy is the same as at the round-3 word_ban PASS."
+  },
+  {
+   "rule": "hashtag count != 3, or link in post body",
+   "status": "pass",
+   "evidence": "There are exactly 3 hashtags: #AlaskaFisheries #ElectronicMonitoring #FisheryObservers. caption.txt has no URL. The links are in first_comment only."
+  },
+  {
+   "rule": "any placeholder, lorem, TODO, or unfinished element in any artifact",
+   "status": "pass",
+   "evidence": "No placeholder text in the copy or renders. 'POSITIONS ILLUSTRATIVE' on 05 is a deliberate disclosure. No render shows unfinished art."
+  }
+ ],
+ "criteria": [
+  {
+   "name": "Thumb-stop cover",
+   "score": 8,
+   "weight": 0.14,
+   "notes": "Unchanged this round. It's a 9-word paradox in huge Archivo that reads in 3 lines on the contact-sheet thumb, over a real Peninsula and Kodiak DEM. It stays at 8, not 9, for two reasons. The bright Bering shoal glow and the dense ring field compete with the small gold ring. 'The final plan' also leans on the kicker to say which plan."
+  },
+  {
+   "name": "Story arc & swipe momentum",
+   "score": 7,
+   "weight": 0.14,
+   "notes": "The cycle fixed art, not junction copy, so the round-3 findings still stand. 03 ends on a count with no pull ('40 GULF TRAWL EM VESSELS'). The 05 to 06 turn is scenic. 07's foot closes the money story with nothing pointing at the AI turn on 08, and 07 partly restates 01 and 05. The beats are clear, but 2 junctions are slack."
+  },
+  {
+   "name": "Artwork craft & genuine detail",
+   "score": 7,
+   "weight": 0.16,
+   "notes": "The gains are real, but they don't clear the 7 descriptor. 06 now has snow-capped, lit cones and an olive tundra field, and the land streaks are gone. But the lower 45 percent is still a soft, featureless teal field with flat brown island cut-outs, and a faint ghost band and edge halo sit at the horizon behind the right-hand cones. So it's a good 3D frame, not a masterful one. 04 gained a visible lamp shaft, a lit top rim and a meniscus line. Its front and side faces are still smooth gradients with two pale streaks, and the glass thickness barely reads. 03's ranks now fill the band, but the 40 hulls are still flat clip-art pictograms with token reflections. On 08, the new isobaths read as thin white wiggles across the shelf. The engraved cross-hatch on the unsounded side, the frame's largest region, still isn't visible at full size; it reads as grey-blue speckle. 01, 02, 05 and 09 stay strong. Two frames (03, 08) still lean on defaults, and the depth frame is only half delivered, so this stays a 7."
+  },
+  {
+   "name": "Story-art fusion",
+   "score": 8,
+   "weight": 0.14,
+   "notes": "The art parameters encode story numbers, and machine_qa asserts them: 465 lit discs on 01, 1,901 rings and 158 lit on 05, 40 hulls on 03, the 1.1:4.6 tank ratio on 04 (4.18182 holds), and five stations on 08 with the AI station open. The literal anchors are Kodiak, the Shumagins, Unimak, False Pass and Anchorage. 02's waterfall prints no numbers on its bars, and machine_qa flags one declared tick on its axis about 110 px off. 06 is still location scenery more than data."
+  },
+  {
+   "name": "Alaska authenticity & local relevance",
+   "score": 8,
+   "weight": 0.12,
+   "notes": "Named places and numbers run throughout: Kodiak, the Shumagins, Shelikof Strait, False Pass, Isanotski Strait, Unimak, the Pribilofs, Cook Inlet, Anchorage, and Sand Point in the close. The 09 KODIAK concern is resolved. With the camera at lon -156.4, lat 55.6 looking north-east, the Peninsula sits on the left, Shelikof and Cook Inlet run up the centre, and the archipelago on the right is Kodiak, mid-distance by construction. One beat is still generic: 04's glass tank has no Alaska anchor."
+  },
+  {
+   "name": "Insight density & factual weight",
+   "score": 8,
+   "weight": 0.1,
+   "notes": "Unchanged. Every content slide adds a new verified specific. 07 partly repeats 01 and 05, and 03's 41-word body is at the heavy end."
+  },
+  {
+   "name": "Variety vs ledger",
+   "score": 7,
+   "weight": 0.08,
+   "notes": "Unchanged. The hero, the transmitted-light atmosphere and the palette are fresh. But this is the third deck on the same NMFS plan in about six weeks, Archivo plus JetBrains Mono is a familiar pairing, and the DEM map with a locator is a reused subsystem. machine_qa's reuse block shows AKGLASS helpers across 4 to 8 slides."
+  },
+  {
+   "name": "Legibility & platform fitness",
+   "score": 7,
+   "weight": 0.07,
+   "notes": "Body copy is 34 px, the PDF is a 13.02 MB vector file with a title, and counters are on every frame. Squeakers: on 04, '$4.6M LEFT FOR THE DRAW' still runs past the 80 px safe margin (machine_qa warn, about 8 px at 1080 scale). On 07, the DRAFT tick runs into the '31.35' decimal. 07's mono labels and 05's key are small on the contact sheet."
+  },
+  {
+   "name": "Copy: voice & hook",
+   "score": 7,
+   "weight": 0.05,
+   "notes": "Unchanged. At 895 characters the hook lands inside 140, the post takes a position, and it closes on a real question for a Sand Point skipper. The summary line 'Also here are 40 Gulf trawl EM boats...' is a soft inventory sentence, and the length sits at the ceiling."
+  },
+  {
+   "name": "Deliverable completeness",
+   "score": 8,
+   "weight": 0.1,
+   "notes": "Present: 3 hashtags, a dated first-comment source block with primary URLs, the document title, 9 thumbs, the contact sheet, the vector PDF, aftercare with the Upload-Post double-post warning, and editor notes. The Gmail draft, the merged image URLs and the inline previews don't exist yet, so I couldn't verify them."
+  }
+ ],
+ "calculation": "(8x0.14)+(7x0.14)+(7x0.16)+(8x0.14)+(8x0.12)+(8x0.10)+(7x0.08)+(7x0.07)+(7x0.05)+(8x0.10) = 1.12+0.98+1.12+1.12+0.96+0.80+0.56+0.49+0.35+0.80 = 8.30",
+ "weighted_total": 8.3,
+ "threshold": 7.7,
+ "ship": true,
+ "weakest_criterion": "Artwork craft & genuine detail",
+ "one_sentence_fix": "Finish 06 as the deck's real depth frame: replace the soft teal foreground and flat island cut-outs with depth-ramped Isanotski shoals and lit, modelled near islands, and remove the ghost band and halo behind the right-hand cones.",
+ "artwork_weakest_frames": [
+  {
+   "slide": 6,
+   "problem": "The cones and tundra improved, but the lower 45 percent is still a blurry, detail-free teal field. The near islands (left edge, the bottom-right mass under the locator, the mid-right spits) are flat brown silhouettes with no relief or shoreline light. A faint horizontal ghost band and halo still sit at the horizon behind the right-hand cones.",
+   "fix": "Shade the foreground sea with the Unimak DEM depth ramp so the Isanotski and Bering shoals glow and deep water darkens. Render the near islands with the same hillshade and albedo as the main terrain. Clamp the haze pass so it can't double-draw the cone silhouettes against the sky."
+  },
+  {
+   "slide": 8,
+   "problem": "The unsounded side is still the frame's largest region, and at full size it reads as grey-blue speckle. The 'stronger engraved cross-hatch' isn't visible. The new isobaths are thin white wiggles that don't read as a lit and lee contour set.",
+   "fix": "Draw the hatch as visibly separated 1.5 to 2 px lines at two fixed angles, about 18 percent luminance contrast over the ground, fading with distance from the limit line. Give the shelf isobaths a lit/lee pair (light stroke plus a dark offset) so they read as Tanaka relief."
+  },
+  {
+   "slide": 3,
+   "problem": "The ranks fill the band now, but each of the 40 hulls is still a flat clip-art pictogram: uniform grey, a box wheelhouse, a stick mast, and a token blurred reflection. The frame fails the zoom test.",
+   "fix": "Model the hulls with a sheer-line highlight, a lee side two steps darker, a lit wheelhouse face with a window glint, and a crisp, broken mirrored reflection on the water texture. Scale the front rank up so the perspective reads."
+  },
+  {
+   "slide": 4,
+   "problem": "The lamp shaft and rim help, but the tank's front and side faces are still smooth gradients with two pale vertical streaks. The glass thickness barely reads, and the upper field beside the shaft is still empty black.",
+   "fix": "Add a visible refraction offset at the glass edges (the water column shifted a few px inside a darker tinted band), depth-graded particles, and a caustic-lit back wall seen through the water. Widen the lamp cone's falloff so it lights the dark field around the tank top."
+  }
+ ],
+ "editor_notes_for_email": "Re-scored after the round-4 craft cycle: 8.30 against the round-4 threshold of 7.7, with no hard fails, so it ships. Art craft holds at 7. 06, 04, 03 and 08 gained real detail (snow-lit cones and tundra on 06, a lamp shaft and glass rim on 04, a fuller fleet on 03, shelf isobaths on 08), but none of those frames reaches the zoom test yet. The one owed CRAFT FLOOR cycle has been spent, so per ship_gate no further craft round is owed. The shortfall goes in the email: art under 8.5. Before posting: (1) On slide 07, the dashed DRAFT tick for BSAI fixed-gear observers runs into the decimal of 31.35, which can look like '31,35' at full size. It's worth a 2 px nudge if there's time. (2) On slide 04, '$4.6M LEFT FOR THE DRAW' still runs slightly past the safe margin. (3) Slide 09's KODIAK label is confirmed on Kodiak by projection. (4) Slide 02's waterfall prints no numbers on its bars. (5) Trip positions on 01 and 05 are illustrative, as stamped and as stated in the first comment. (6) Check LinkedIn for an Upload-Post delivery before posting by hand, and post before December 4th. Relevant files: /home/user/alaskaaicarousels/out/2026-11-28/render/slide-06.png, /home/user/alaskaaicarousels/out/2026-11-28/render/slide-08.png, /home/user/alaskaaicarousels/out/2026-11-28/render/slide-03.png, /home/user/alaskaaicarousels/out/2026-11-28/render/slide-04.png, /home/user/alaskaaicarousels/out/2026-11-28/render/slide-07.png, /home/user/alaskaaicarousels/out/2026-11-28/final/assemble_report.json",
+ "craft_cycle": {
+  "frames": [
+   6,
+   3,
+   4,
+   8
+  ],
+  "art_before": 7.0,
+  "art_after": 7.0
+ }
+}

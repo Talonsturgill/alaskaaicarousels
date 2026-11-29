@@ -1,0 +1,259 @@
+{
+  "slides": [
+    {
+      "file": "slide-01.html",
+      "fails": [],
+      "warns": [
+        "top-loaded composition: the bottom third carries 73% of this slide's own average craft density (top 74% / mid 79% / bottom 49% of cells carrying craft) -- the dead lower zone. Extend the anchor, run the annotation furniture down, or move the mass; do not answer it with a bigger quiet zone",
+        "declared scatter: '465 monitored trips, one lit disc each (Table B-2 summed)' declares `dispersed: true` over 465 marks, more than the 240 the frame exports, so the centres are sampled every 2 and a sample of a scatter is not the scatter. Not measured.",
+        "busy art under text (bg edge density 0.04) beneath 'UPDATE' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility"
+      ],
+      "motifs": [
+        "'the gold drawn-trip ring on the Kodiak shelf': canvas 106.3 dE, page 106.2 dE, 94% of its rect is clear of opaque DOM (div#nGulf.wn stands on the rest)"
+      ],
+      "fits": [
+        "hl 'The final plan grew.Five of six selectionrat' fits 3/3 lines at 90.5px"
+      ],
+      "asserts": [
+        "'465 monitored trips, one lit disc each (Table B-2 summed)' holds: 465 vs 465 marks, counted over 465 declared marks (within 0)",
+        "'465 monitored trips, one lit disc each (Table B-2 summed)': 231 mark centres probed at r=9px, sampled every 2 marks, cohort median 48.7 dE, all present (weakest 26.7 dE)"
+      ]
+    },
+    {
+      "file": "slide-02.html",
+      "fails": [],
+      "warns": [
+        "axis census: 'change from draft to final, Table B-1': 1 of this axis's 4 declared mark(s) carry no more ink than the band's own texture (2.3), while the strongest declared mark reads 49.1. Per mark: 860 (0 dollars): ink 20.5, 573 (358,750 dollars): ink 4.9, 540 (400,000 dollars): ink 2.5, 651 (261,250 dollars): ink 49.1. That spread is not a drawing-weight problem; it is a mark that is not where it is declared. The nearest mark-strength ink to the mark declared at 540 is at 650, 110 px away (ink 49.0, and that position reads as 262,500 dollars). A constant offset across several marks is the signature of a scale corrected in `data-scale` and left alone in the code that DRAWS it: check the axis endpoint the canvas uses against the `to` this slide declares, before touching any stroke weight.",
+        "busy art under text (bg edge density 0.05) beneath 'DRAFT' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility"
+      ],
+      "motifs": [
+        "'the gold Gulf trawl EM column, plus 359,000': canvas 26.3 dE, page 69.4 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "fits": [
+        "hl 'The budget grew $261,000.Gulf trawl camerast' fits 3/3 lines at 65.5px"
+      ]
+    },
+    {
+      "file": "slide-03.html",
+      "fails": [],
+      "warns": [],
+      "motifs": [
+        "'the gold camera tick on the first hull': canvas 78.6 dE, page 73.9 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "fits": [
+        "hl 'The grant that paidfor camera installsruns o' fits 3/3 lines at 71.5px"
+      ],
+      "asserts": [
+        "'40 Gulf trawl EM vessels, one hull each' holds: 40 vs 40 marks, counted over 40 declared marks (within 0)",
+        "'40 Gulf trawl EM vessels, one hull each': 40 mark centres probed at r=14px, cohort median 47.7 dE, all present (weakest 43.4 dE)"
+      ]
+    },
+    {
+      "file": "slide-04.html",
+      "fails": [],
+      "warns": [
+        "outside safe zone: '$4.6MLEFT FOR THE DRAW' at 732,884 277x70 (margin 80px)",
+        "outside safe zone: '$4.6M' at 732,884 277x39 (margin 80px)"
+      ],
+      "motifs": [
+        "'the gold skim notch at the $4.6M line': canvas 98.5 dE, page 98.3 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "scales": [
+        "'the final plan budget, dollars by height' runs 0 dollars at 1170 to 5,700,000 dollars at 650; 3 declared mark(s), and the band's census finds no others"
+      ],
+      "fits": [
+        "hl 'Cameras come off the top.The draw gets what'' fits 2/2 lines at 67px"
+      ],
+      "asserts": [
+        "'the two tiers in the ratio 1.1 to 4.6' holds: 4.18182 vs 4.18182 ratio (within 0.01)"
+      ]
+    },
+    {
+      "file": "slide-05.html",
+      "fails": [],
+      "warns": [],
+      "motifs": [
+        "'the dashed gold ring, a trip the draft drew and the final does not': canvas 95.3 dE, page 95.3 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "fits": [
+        "hl 'About one Gulf fixed-geartrip in 12 gets an ' fits 2/2 lines at 68.5px"
+      ],
+      "asserts": [
+        "'1,901 expected trips in the Gulf fixed-gear observer stratum, one ring each' holds: 1901 vs 1901 marks, counted over 1901 declared marks (within 0)",
+        "'1,901 expected trips in the Gulf fixed-gear observer stratum, one ring each': 237 mark centres probed at r=8px, sampled every 8 marks, cohort median 55.2 dE, all present (weakest 28.7 dE)",
+        "'158 monitored trips, one lit disc each' holds: 158 vs 158 marks, counted over 158 declared marks (within 0)",
+        "'158 monitored trips, one lit disc each': 158 mark centres probed at r=10px, cohort median 59.3 dE, all present (weakest 35.1 dE)",
+        "'158 monitored trips, one lit disc each': 158 declared marks, largest touching mass 11 of them (7%) at a 24px link (a shape starts at 75%)"
+      ]
+    },
+    {
+      "file": "slide-06.html",
+      "fails": [],
+      "warns": [],
+      "motifs": [
+        "'the gold survey-station triangle on the False Pass shore': canvas 40.5 dE, page 94.7 dE, 60% of its rect is clear of opaque DOM (div#nStrait.t stands on the rest)"
+      ],
+      "fits": [
+        "hl 'False Pass getsan observer ashore.The draft ' fits 3/3 lines at 79.5px"
+      ]
+    },
+    {
+      "file": "slide-07.html",
+      "fails": [],
+      "warns": [
+        "top-loaded composition: the bottom third carries 76% of this slide's own average craft density (top 24% / mid 41% / bottom 22% of cells carrying craft) -- the dead lower zone. Extend the anchor, run the annotation furniture down, or move the mass; do not answer it with a bigger quiet zone",
+        "axis census: 'gulf trawl observers selection rate': 1 of this axis's 5 declared mark(s) carry no more ink than the band's own texture (1.3), while the strongest declared mark reads 55.2. Per mark: 470 (0 percent of trips): ink 1.6, 631 (15.19 percent of trips): ink 44.6, 633 (15.38 percent of trips): ink 44.6, 553 (7.83 percent of trips): ink 55.2, 1000 (50 percent of trips): ink 3.2. That spread is not a drawing-weight problem; it is a mark that is not where it is declared. The nearest mark-strength ink to the mark declared at 470 is at 481, 11 px away (ink 34.5, and that position reads as 1.04 percent of trips). A constant offset across several marks is the signature of a scale corrected in `data-scale` and left alone in the code that DRAWS it: check the axis endpoint the canvas uses against the `to` this slide declares, before touching any stroke weight.",
+        "axis census: 'bsai fixed-gear em selection rate': the weakest declared mark (at 470, ink 3.3) is no stronger than the band's own texture (53.2), and the strongest declared mark reads 53.6, so no census can separate marks from art here. Per mark: 470 (0 percent of trips): ink 3.3, 888 (39.43 percent of trips): ink 20.7, 926 (43.02 percent of trips): ink 41.0, 682 (20 percent of trips): ink 53.6, 1000 (50 percent of trips): ink 8.0. Narrow the band to the strip the marks occupy, or draw the marks so a reader can tell them from the ground.",
+        "axis census: 'bsai fixed-gear observers selection rate': the weakest declared mark (at 470, ink 7.9) is no stronger than the band's own texture (53.9), and the strongest declared mark reads 54.5, so no census can separate marks from art here. Per mark: 470 (0 percent of trips): ink 7.9, 784 (29.62 percent of trips): ink 20.2, 802 (31.32 percent of trips): ink 42.3, 630 (15.09 percent of trips): ink 54.5, 1000 (50 percent of trips): ink 10.6. Narrow the band to the strip the marks occupy, or draw the marks so a reader can tell them from the ground.",
+        "axis census: 'bsai trawl observers selection rate': 1 of this axis's 5 declared mark(s) carry no more ink than the band's own texture (11.7), while the strongest declared mark reads 68.4. Per mark: 470 (0 percent of trips): ink 67.3, 971 (47.26 percent of trips): ink 68.4, 963 (46.51 percent of trips): ink 51.8, 724 (23.96 percent of trips): ink 11.7, 1000 (50 percent of trips): ink 67.9. That spread is not a drawing-weight problem; it is a mark that is not where it is declared. No mark-strength ink was found within 200px of any of them, so those marks did not draw at all."
+      ],
+      "scales": [
+        "'gulf fixed-gear em selection rate' runs 0 percent of trips at 470 to 50 percent of trips at 1000; 5 declared mark(s), and the band's census finds no others",
+        "'gulf fixed-gear observers selection rate' runs 0 percent of trips at 470 to 50 percent of trips at 1000; 5 declared mark(s), and the band's census finds no others"
+      ],
+      "fits": [
+        "hl 'Six selection rates,draft to final.' fits 2/2 lines at 83.5px"
+      ]
+    },
+    {
+      "file": "slide-08.html",
+      "fails": [],
+      "warns": [],
+      "motifs": [
+        "'the hollow gold ring at the limit of survey, the AI project': canvas 106.5 dE, page 109.9 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "leaders": [
+        "leader 'the hollow gold ring, the AI project station' lands 0.6px from its target",
+        "leader 'the hollow gold ring, the AI project station' meets its label 5.9px away",
+        "leader 'the hollow gold ring, the AI project station' is drawn 70 px at 45 degrees, inside the pointer band"
+      ],
+      "fits": [
+        "hl 'The AI that could reviewcamera video waits o' fits 2/2 lines at 64px"
+      ],
+      "asserts": [
+        "'five EM development projects, one station each' holds: 5 vs 5 marks, counted over 5 declared marks (within 0)",
+        "'five EM development projects, one station each': 5 mark centres probed at r=14px, cohort median 63.2 dE, all present (weakest 61.9 dE)"
+      ]
+    },
+    {
+      "file": "slide-09.html",
+      "fails": [],
+      "warns": [
+        "ragged display line: line 1 of 3 in 'Which should that fee buy first, more observ' ends 'fee' -- a two or three letter word left at the line end. It reads at 65.5px, so the break is the first thing a feed sees. Author the break with <br> before 'buy' (AK.fitText honours an authored <br> and soft-wraps everything else), or shorten the line"
+      ],
+      "motifs": [
+        "'the gold Polaris over Anchorage': canvas 80.7 dE, page 80.5 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "fits": [
+        "ask 'Which should that feebuy first, more observe' fits 3/3 lines at 65.5px"
+      ]
+    }
+  ],
+  "fails": 0,
+  "warns": 13,
+  "verdict": "WARN",
+  "reuse": {
+    "limit": 3,
+    "recorded": 9,
+    "helpers": [
+      {
+        "call": "AKGLASS.contour",
+        "slides": [
+          1,
+          2,
+          5,
+          8
+        ]
+      },
+      {
+        "call": "AKGLASS.field",
+        "slides": [
+          1,
+          2,
+          5,
+          8
+        ]
+      },
+      {
+        "call": "AKGLASS.grain",
+        "slides": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          7,
+          8,
+          9
+        ]
+      },
+      {
+        "call": "AKGLASS.loadDEM",
+        "slides": [
+          1,
+          2,
+          5,
+          6,
+          8,
+          9
+        ]
+      },
+      {
+        "call": "AKGLASS.locator",
+        "slides": [
+          2,
+          5,
+          6,
+          8,
+          9
+        ]
+      },
+      {
+        "call": "AKGLASS.paint",
+        "slides": [
+          1,
+          2,
+          5,
+          8
+        ]
+      },
+      {
+        "call": "AKGLASS.projection",
+        "slides": [
+          1,
+          2,
+          5,
+          8
+        ]
+      },
+      {
+        "call": "AKGLASS.ramp",
+        "slides": [
+          3,
+          6,
+          7,
+          9
+        ]
+      },
+      {
+        "call": "AKGLASS.smooth",
+        "slides": [
+          1,
+          2,
+          5,
+          8
+        ]
+      },
+      {
+        "call": "AKGLASS.strokeLines",
+        "slides": [
+          1,
+          2,
+          5,
+          8
+        ]
+      }
+    ],
+    "functions": []
+  }
+}

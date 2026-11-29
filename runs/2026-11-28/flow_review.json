@@ -1,0 +1,221 @@
+{
+ "verdict": "revise",
+ "arc_assessment": "The argument holds together. 01 sets up a paradox (the plan grew, the rates fell), 02 pays it off with the $359,000 bar, then the deck runs cause (03), mechanism (04), consequence (05), one line that rose (06), the table (07), the AI turn (08) and one question (09). The middle is a list of explanations rather than a build: 03 and 04 explain the money one after the other at the same pitch, 07 says again what 01 and 05 already said, and nothing on 07 points toward the AI turn. The question on 09 lands, but the deck reaches it by stepping along rather than by rising toward it.",
+ "junction_pulls": [
+  {
+   "from": 1,
+   "to": 2,
+   "pull": "The paradox in the headline (grew, yet the rates fell) begs 'so where did the money go', and 02's kicker TABLE B-1 answers it.",
+   "strength": "strong"
+  },
+  {
+   "from": 2,
+   "to": 3,
+   "pull": "The gold $359,000 and the outsized gold bar raise 'why would one camera line jump?', and 03's grant answers it.",
+   "strength": "strong"
+  },
+  {
+   "from": 3,
+   "to": 4,
+   "pull": "03 ends on '40 are expected in the Gulf', a count that asks nothing. The 'what does the rest get?' the storyboard plants is not on the page.",
+   "strength": "weak"
+  },
+  {
+   "from": 4,
+   "to": 5,
+   "pull": "'The draw gets what's left' and the $4.6M LEFT FOR THE DRAW label make the reader ask what the draw now looks like for one trip.",
+   "strength": "strong"
+  },
+  {
+   "from": 5,
+   "to": 6,
+   "pull": "Mostly the change of scene (a flat map to a 3D dusk view). Nothing on 05 hints that one human line rose, so the turn to False Pass arrives unprompted.",
+   "strength": "weak"
+  },
+  {
+   "from": 6,
+   "to": 7,
+   "pull": "'The draft had none' points loosely back to the draft-versus-final comparison, which 07 tabulates.",
+   "strength": "weak"
+  },
+  {
+   "from": 7,
+   "to": 8,
+   "pull": "07's foot (BSAI trawl rose, the budget is 20 percent above 2026) closes the money story. It never mentions cameras, review or AI, so nothing pulls toward 08.",
+   "strength": "none"
+  },
+  {
+   "from": 8,
+   "to": 9,
+   "pull": "'waits on staff' sets up a choice between people and machines, which 09's question names.",
+   "strength": "strong"
+  }
+ ],
+ "continuity_findings": [
+  {
+   "severity": "polish",
+   "where": "motif, slides 01 and 08",
+   "problem": "The solid gold ring on 01 and the hollow gold ring on 08 are both drawn as a gold stroke circle around a point and look the same at thumb size, so the state change (the AI project is conditional) never registers.",
+   "fix": "On 08, draw the ring dashed-open or broken at the key side with an empty centre and no disc, or fill 01's ring centre with a lit disc, so one reads solid and the other hollow."
+  },
+  {
+   "severity": "polish",
+   "where": "motif, slide 02",
+   "problem": "The state table says the gold thread rises from DRAFT to FINAL. The build drew a gold waterfall bar that runs from the DRAFT line to well above the FINAL line. That reads correctly as a waterfall, but the planned 'thread' state is gone, and the headline's $359,000 also takes gold, which gives gold a second meaning (an emphasised number) besides a point of observation.",
+   "fix": "Set $359,000 in snow and let the gold bar carry the emphasis alone. Record the bar as the motif state in the reconciliation."
+  },
+  {
+   "severity": "major",
+   "where": "slides 01 and 05",
+   "problem": "05 shows the same window of the same sheet, in the same ramp, with the same hairline rings and lit discs, as 01's Gulf half. On the sheet it reads as a crop of the cover rather than a new camera position. This is the one place the 'one sheet' system turns into a repeat.",
+   "fix": "Push 05 in to a different scale, for example a Kodiak south shelf to Chirikof window at about 4x 01's scale. Draw individual rings large enough to show the dashed draft ring as an object, and add the seafloor relief that 01 cannot show at its scale."
+  },
+  {
+   "severity": "polish",
+   "where": "slide 02 bottom edge",
+   "problem": "There is still a vertical change in tone in the water below the Shelikof Strait label, at about x 1040 device px, y 2540 to 2700. It reads as the edge of the Kodiak DEM window inside the North Pacific DEM.",
+   "fix": "Feather the ak-kodiak-dem alpha over 80 device px on all four edges of its bounds, not only the side that was fixed."
+  },
+  {
+   "severity": "polish",
+   "where": "slide 08 label",
+   "problem": "LIMIT OF SURVEY sits about 250 px out in the basin, on top of a small island, and away from the dashed line it names.",
+   "fix": "Set the label along the dashed line, rotated to its local tangent, inside 40 px of it."
+  }
+ ],
+ "rhythm_findings": [
+  {
+   "severity": "major",
+   "where": "slides 02 to 05 and 08 to 09",
+   "problem": "Six of nine frames carry a headline plus a three or four line body paragraph at 34 px (02, 03, 04, 05, 08, and 09 with its context). The art keeps changing, but reading load never lets up, so the 06 breather is the only frame without a paragraph. By 04 the deck reads like an article set over pictures.",
+   "fix": "Cut 03's body to two sentences (drop the $5,633.39 sentence to the caption) and 04's to one. That gives the alternation dense, light, dense, breather."
+  },
+  {
+   "severity": "polish",
+   "where": "slides 07 and 08",
+   "problem": "The densest data frame (07) sits next to a dense body-plus-map frame (08) right before the close, so the last third is heavy.",
+   "fix": "Trim 08's body to the conditional clause plus 'Gulf trawl EM boats are on camera every trip.' and let the map carry the rest."
+  }
+ ],
+ "consistency_findings": [
+  {
+   "severity": "polish",
+   "where": "counters, all slides",
+   "problem": "Transcribed: ALASKA.AI 01 / 09, 02 / 09, 03 / 09, 04 / 09, 05 / 09, 06 / 09, 07 / 09, 08 / 09, 09 / 09, all top right at the same baseline. Kickers are top left on every slide, alaskaaihq.com is bottom left on every slide, and the locator sits bottom right on 02, 05, 06, 08 and 09 as reconciled. No defect.",
+   "fix": "none"
+  },
+  {
+   "severity": "major",
+   "where": "slide 06 against the deck",
+   "problem": "06 is the only frame whose water does not glow by depth. It is a flat teal plane with horizontal streaks, and the land is untextured brown clay, so it looks lit and shaded by a different engine (the PBR render) from the transmitted-light sheet everywhere else. It breaks 'one physics' on the frame planned to show it best.",
+   "fix": "Feed the sea plane the deck's depth ramp from ak-unimak-dem (shoals bright in Isanotski Strait, darker over deep water) and drop the streak texture."
+  },
+  {
+   "severity": "polish",
+   "where": "slide 09 terrain",
+   "problem": "The column-march land on 09 rises as needle spikes, a different terrain voice from the soft hillshaded relief on 01, 02 and 05.",
+   "fix": "Bring vertical exaggeration down to about a third of its current value and march over a smoothed DEM so ridges read as ridges."
+  },
+  {
+   "severity": "polish",
+   "where": "light direction",
+   "problem": "The upper-left key holds on 01, 02, 04, 05 and 07. 09's spikes are lit nearly evenly, and 06's dusk key reads as coming from the far side.",
+   "fix": "Shade 09's land with the az 315 hillshade term and darken the lee faces two steps."
+  }
+ ],
+ "predicted_bail_point": {
+  "slide": 4,
+  "why": "An Alaskan who swiped three slides has the paradox and the cause. 04 then gives a plain glass box, a fourth straight paragraph of budget mechanics and no new face or place. The weak 03 to 04 pull and the clip-art harbour on 03 push the bail to the 03-04 junction. Fishermen who stay through 05 (their own odds) will usually finish, because 06 is a rest and 09 asks them something.",
+  "fix": "End 03 on a turn rather than a count (for example, set '40 GULF TRAWL EM VESSELS' as 'THESE 40 NOW COME OFF THE TOP'). Make 04 the visual peak the plan promised, with a lit, refracting water column and a real caustic on the floor, and cut its body to one sentence."
+ },
+ "craft": {
+  "predicted_artwork_score": 6.6,
+  "weakest_frames": [
+   {
+    "slide": 8,
+    "score": 6.2,
+    "cause": "b",
+    "problem": "The largest region of the frame, roughly 40 percent of it (the whole lower left), is a flat, opaque buff plate with barely visible tooth. It reads as a sandy landmass rather than unsurveyed sea, so the frame's biggest object is its least modelled. The bathymetry in the upper right is soft blobs with no contour structure, and the only real line work is a thin strip along the limit line.",
+    "fix": "Paint the unsurveyed zone as sea that was never sounded: keep the basin's depth ramp underneath at about 40 percent, lay a cool pale paper wash over it with a light engraved cross-hatch that stops at the limit line, and drop the opaque buff. The largest region then carries tone and texture and reads as water."
+   },
+   {
+    "slide": 6,
+    "score": 6.5,
+    "cause": "c",
+    "problem": "The planned masterful-depth frame did not deliver. The lower 45 percent is flat teal water with horizontal streak lines (also cause d, banding), the land is untextured brown clay with no tundra or rock albedo change, the islands at lower right are flat brown cut-outs, and there is no felt depth-of-field or fog gradient beyond a soft horizon.",
+    "fix": "Replace the sea material with the deck's transmitted-light depth ramp sampled from ak-unimak-dem, so Isanotski Strait and the Bering shoals glow and deep water darkens with distance, and remove the streak texture. That one change fixes the dead lower third, the banding and the break in physics together."
+   },
+   {
+    "slide": 3,
+    "score": 6.8,
+    "cause": "d",
+    "problem": "A uniform field of short horizontal dashes ('ripples') covers the whole frame, including the dark harbour above the pool, and reads as a stripe texture or a dirty screen. The hulls are small, flat-shaded pictograms with dotted blob reflections, so the 40-hull block stays clip art in the full render.",
+    "fix": "Keep ripples only inside the lit pool, length and alpha falling off with distance from the pool centre, and use the cleared field to scale the front rank up so the hull's lit side, lee side and mirrored reflection survive the zoom test."
+   },
+   {
+    "slide": 9,
+    "score": 7.0,
+    "cause": "d",
+    "problem": "The oblique column march turns the terrain into needle spikes: Kodiak and the Kenai read as stalagmite fields. The near water is a soft blur with a large flat navy area at lower left.",
+    "fix": "Reduce vertical exaggeration to about one third and march over a smoothed DEM with the az 315 hillshade term. The relief then reads as ridges and valleys lit from the deck's key."
+   },
+   {
+    "slide": 4,
+    "score": 7.0,
+    "cause": "c",
+    "problem": "The tank is a clean vector box with flat gradient faces: no meniscus, no refraction, glass with no thickness. The floor 'caustics' are scribbled strokes, and the top 40 percent and the band left of the tank are empty black. It was meant to be the peak and it measures mid-pack (L* 19).",
+    "fix": "Light the water column from above: a bright meniscus band with a refracted highlight down the front face, and a true caustic net (an AKPOST.field light pattern) projected onto the floor pool in place of the strokes. That makes it the lit peak of the deck."
+   }
+  ],
+  "cross_frame": [
+   {
+    "cause": "a",
+    "slides": [
+     1,
+     2,
+     5,
+     8
+    ],
+    "problem": "Reuse census: AKGLASS.contour, field, paint, projection, smooth and strokeLines each run on 01, 02, 05 and 08, and grain runs on eight frames. On the sheet only 01 and 05 read as the same drawing (same window, ramp and ring field). 02 (lit Tanaka on land) and 08 (shelf-break contours with a paper plate) use different mark-making, and grain and ramp are not visible as shared drawings. So the shared helpers do not by themselves amount to four frames of the same drawing, but the 01/05 near-repeat is the one a scorer will name.",
+    "fix": "Change 05's scale and mark-making as in the continuity finding (a close Kodiak shelf window, large discrete rings, visible seafloor relief)."
+   },
+   {
+    "cause": "e",
+    "slides": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9
+    ],
+    "problem": "Tonal census: 01 26, 02 14, 03 20, 04 19, 05 16, 06 22, 07 14, 08 20, 09 20, a span of 12.2 L*, PASS. The PASS hides a flat arc: every frame sits between 14 and 26, all navy teal, so on the contact sheet there is no climb and no light frame. 02 ties 07 for darkest even though the plan calls it 'a lit strait'. 04, planned as the peak, sits mid-pack. Warmth shows up only as 06's brown clay. The miss I see is the missing peak at 04 and the dark 02, which the census's peak and darkest checks cannot catch.",
+    "fix": "Lift 04 to about L* 30 or more with the lit water column and its floor pool, and lift 02's Shelikof water so it is not tied with the deck's darkest frame. That leaves 07 as the clear trough."
+   },
+   {
+    "cause": "d",
+    "slides": [
+     1,
+     3,
+     6,
+     9
+    ],
+    "problem": "Texture artifacts recur. On 01 the unlit Gulf rings pack into a honeycomb lattice near Kodiak that reads as a mesh. 03 has the stripe field of dashes, 06 horizontal streaks on the water, and 09 needle spikes.",
+    "fix": "On 01, raise the minimum ring spacing and add positional jitter so the rings stop forming a lattice. 03, 06 and 09 as in their own fixes."
+   },
+   {
+    "cause": "b",
+    "slides": [
+     6
+    ],
+    "problem": "No frame uses real depth masterfully. 06 was planned as the masterful depth frame and renders as clay over a flat sea. 09's oblique is the nearest candidate but carries the spike artifact. The rubric's 10-band requirement for one masterful depth frame is unmet.",
+    "fix": "Fix 06's water as above and add exp2 slope-teal fog that clearly separates near shore, Shishaldin and the far coast."
+   }
+  ],
+  "masterful_depth_frame": null
+ },
+ "score_0_10": 6.9
+}

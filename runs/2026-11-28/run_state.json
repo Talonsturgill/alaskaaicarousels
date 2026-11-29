@@ -1,0 +1,115 @@
+{
+ "run_date": "2026-11-28",
+ "carousel_no": 127,
+ "effort": "medium",
+ "date_note": "UTC 2026-11-29 at wake; Anchorage date 2026-11-28 is CLEAR and is the run date.",
+ "revision_rounds": 4,
+ "social_preflight": {
+  "users": "ok on retry ~06:15Z (two HTTP 502 at wake)",
+  "profile": "alaska_ai, 5 accounts, none reauth",
+  "facebook_pin": "2003130316607965",
+  "linkedin_pin": "urn:li:organization:117084989",
+  "tiktok": "PUBLIC_TO_EVERYONE available",
+  "state_branch": "readable"
+ },
+ "phases": {
+  "wake": {
+   "status": "done",
+   "artifacts": [
+    "out/2026-11-28/plan.md"
+   ]
+  },
+  "craft_refresh": {
+   "status": "done",
+   "artifacts": [],
+   "note": "1 search; only anecdotal reach claims, nothing new; nothing appended"
+  },
+  "research": {
+   "status": "done",
+   "artifacts": [
+    "out/2026-11-28/scout_merge.md",
+    "out/2026-11-28/scouts/"
+   ],
+   "note": "6 scouts; thin day; one in-window primary lead"
+  },
+  "claims": {
+   "status": "done",
+   "artifacts": [
+    "out/2026-11-28/claims.json"
+   ],
+   "note": "40 claims all primary, 10 runner-up claims separate; claims_check PASS; fact-checker 2 WebFetch + 3 PDF extracts"
+  },
+  "docket": {
+   "status": "done",
+   "artifacts": [
+    "ledger/docket.json"
+   ],
+   "note": "5 of 6 worklist items re-verified; kpbsd egov 503 (not stamped); watch.json failed [] ; 1 hearing (House ENE Dec 4, interim, no tracked live bill); ask payload headroom 4,293 bytes (under 5,000); mobile_docket_map + docket_ask PASS"
+  },
+  "gas_watch": {
+   "status": "done",
+   "artifacts": [
+    "out/2026-11-28/cron_health.json",
+    "out/2026-11-28/gaswatch_health.json"
+   ],
+   "note": "live WARN late_post -> dispatched gaswatch.yml run 46232143814 -> PASS; cron PASS 7 workflows; site signoff PASS 194 pages 18 checks; pagecheck PASS"
+  },
+  "selection": {
+   "status": "done",
+   "artifacts": [
+    "out/2026-11-28/selection.md"
+   ]
+  },
+  "directors_room": {
+   "status": "done",
+   "artifacts": [
+    "out/2026-11-28/storyboard.md",
+    "out/2026-11-28/treatment_cartographer.md",
+    "out/2026-11-28/treatment_cinematographer.md",
+    "out/2026-11-28/treatment_essayist.md"
+   ],
+   "note": "lenses cartographer, cinematographer, editorial-essayist; cartographer won, strengthened; dossier_check PASS 9/9"
+  },
+  "copy": {
+   "status": "done",
+   "artifacts": [
+    "out/2026-11-28/caption.txt",
+    "out/2026-11-28/copy.json",
+    "out/2026-11-28/caption_report.json",
+    "out/2026-11-28/caption_room/"
+   ],
+   "note": "room A LEDGER TALLY/BRAID/PRICE vs B MAP MOVE/ZOOM/STAKE; critic picked B with a new summary line; caption_check --copy PASS"
+  },
+  "art_build": {
+   "status": "done",
+   "artifacts": [
+    "out/2026-11-28/slides/",
+    "out/2026-11-28/render/",
+    "assets/js/akglass.js",
+    "assets/geo/ak-npacific-dem.*",
+    "assets/geo/ak-unimak-dem.*"
+   ],
+   "note": "qa WARN 0 fails; bespoke PASS median 0.080 drawn 73%"
+  },
+  "pixel_review": {
+   "status": "done",
+   "note": "2 pixel rounds (9 critics), all majors applied"
+  },
+  "flow_review": {
+   "status": "done",
+   "note": "flow critic 6.9 revise; round 3 applied its craft work order"
+  },
+  "assemble": {
+   "status": "done",
+   "note": "vector PDF, 9 thumbs, contact sheet"
+  },
+  "scoring": {
+   "status": "done",
+   "note": "8.30 vs 7.70 threshold at round 4; craft cycle on 06,03,04,08 art 7.0 -> 7.0"
+  },
+  "ship": "pending",
+  "upgrade": "pending",
+  "gmail": "pending",
+  "retro": "pending"
+ }
+}
