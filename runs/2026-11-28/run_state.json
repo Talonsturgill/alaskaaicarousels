@@ -111,7 +111,10 @@
    "status": "done",
    "note": "runs/2026-11-28 copied, webp, site rebuilt fresh, ledgers appended, gate_status --require exit 0"
   },
-  "upgrade": "pending",
+  "upgrade": {
+   "status": "done",
+   "note": "machine_due exit 1 (weekly pass not due); no upgrades; queue: 1 new, 2 repeats raised"
+  },
   "gmail": "pending",
   "retro": "pending"
  }
