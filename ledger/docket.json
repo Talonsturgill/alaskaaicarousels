@@ -7350,12 +7350,22 @@
       "status": "pending-decision",
       "decider": "NOAA Fisheries, National Marine Fisheries Service",
       "public_access": "indirect",
-      "access_note": "NMFS consults the North Pacific Fishery Management Council and considers public input through its annual review. The Council does not formally approve the plan; final deployment is at NMFS's discretion. The draft gives nmfs.alaska.adp@noaa.gov for questions, concerns and 2027 monitoring needs.",
-      "summary": "NOAA's draft 2027 plan assigns observers and electronic monitoring to Alaska groundfish and halibut fisheries, using a preliminary $5.45 million partial-coverage budget. It lists a project to scale AI tools for electronic-monitoring video analysis among work it intends to support in 2027, pending staff availability, not a funded deployment commitment.",
+      "access_note": "NMFS consults the North Pacific Fishery Management Council, which hears the final plan at its December 4th to 9th meeting in Anchorage under agenda item B2. The Council does not formally approve the plan; final deployment is at NMFS's discretion. The draft gave nmfs.alaska.adp@noaa.gov for questions, concerns and 2027 monitoring needs.",
+      "summary": "NOAA's final 2027 plan assigns observers and electronic monitoring to Alaska groundfish and halibut fisheries on a $5.7 million partial-coverage budget, up from the draft's preliminary $5.45 million. Gulf trawl electronic monitoring takes the increase and five of six random selection rates fall from the draft. The plan still lists a project to scale AI tools for electronic-monitoring video analysis among work it intends to support in 2027, pending availability of staff resources, not a funded deployment commitment.",
       "key_dates": [
         {
           "date": "2026-11-06",
           "label": "NOAA posts the draft 2027 annual deployment plan",
+          "kind": "milestone"
+        },
+        {
+          "date": "2026-11-17",
+          "label": "The final 2027 plan is posted for the Council as agenda item B2",
+          "kind": "milestone"
+        },
+        {
+          "date": "2026-12-04",
+          "label": "The Council's December meeting opens in Anchorage, with the final plan under agenda item B2",
           "kind": "milestone"
         }
       ],
@@ -7374,6 +7384,16 @@
           "url": "https://www.fisheries.noaa.gov/s3/2026-11/draft-2027-adp-akro.pdf",
           "outlet": "NOAA Fisheries, draft 2027 Annual Deployment Plan",
           "date": "2026-11-06"
+        },
+        {
+          "url": "https://meetings.npfmc.org/CommentReview/DownloadFile?p=738b9a74-fb3a-4c96-b7d8-79bc56f80180.pdf&fileName=B2%202027%20Annual%20Deployment%20Plan.pdf",
+          "outlet": "NOAA Fisheries, final 2027 Annual Deployment Plan (NPFMC agenda B2)",
+          "date": "2026-11-17"
+        },
+        {
+          "url": "https://meetings.npfmc.org/Meeting/Details/8168",
+          "outlet": "North Pacific Fishery Management Council, December 2026 meeting",
+          "date": "2026-11-17"
         }
       ],
       "first_seen": "2026-11-15",
@@ -7393,7 +7413,7 @@
         },
         {
           "date": "2026-11-28",
-          "note": "NOAA's resource page for the draft 2027 annual deployment plan, read today, still carries only the November 6th draft and was last updated that day. No final plan is posted. Checked and unchanged."
+          "note": "The final 2027 plan, posted November 17th as the Council's agenda item B2, sets a $5.7 million partial-coverage budget against the draft's preliminary $5.45 million. Gulf trawl electronic monitoring rises from $732,000 to $1,091,000, at-sea observers fall from $3,227,000 to $3,088,000, and five of six selection rates fall from the draft. The AI video project stays on the list pending availability of staff resources. NOAA's resource page still carries only the November 6th draft."
         }
       ]
     },
