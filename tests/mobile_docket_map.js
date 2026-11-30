@@ -201,7 +201,7 @@ async function run(browser, label, profile) {
       };
     });
     check(label, 'the phone menu opens with every destination',
-          menu.expanded && menu.linkCount === 7,
+          menu.expanded && menu.linkCount === 8,
           menu.linkCount + ' links, expanded=' + menu.expanded);
     check(label, 'the menu button clears a 44px touch target', menu.toggleH >= 44,
           menu.toggleH + 'px tall');
