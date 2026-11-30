@@ -11,14 +11,30 @@ jobs:
     steps:
       - name: probe
         run: |
-          UA="AlaskaAI-AgencyWatch/1.0 (+https://alaskaaihq.com)"
-          D=https://stateofalaska.data.socrata.com
-          get() { echo "=================== $1"; curl -sS -m 90 -L -A "$UA" -o /tmp/b -w "HTTP %{http_code} %{content_type} %{size_download}\n" "$1"; }
-          for id in 46bc-ekd3 qdjq-crxc 4fjw-cfme d96a-6nwx; do
-            get "$D/api/views/$id.json"; python3 -c "
-          import json;d=json.load(open('/tmp/b'));print('NAME',d.get('name'));print('DESC',(d.get('description') or '')[:300]);print('ROWSUPDATED',d.get('rowsUpdatedAt'),'VIEWLAST',d.get('viewLastModified'));print('COLS',[(c['fieldName'],c['dataTypeName']) for c in d.get('columns',[])])" || head -c 500 /tmp/b
-            get "$D/resource/$id.json?\$limit=2"; head -c 1500 /tmp/b; echo
-          done
-          get "$D/api/catalog/v1?domains=stateofalaska.data.socrata.com&limit=50"; python3 -c "
-          import json;d=json.load(open('/tmp/b'))
-          for r in d.get('results',[]): x=r['resource']; print(x['id'],'|',x['name'],'|',x.get('data_updated_at'))" || head -c 800 /tmp/b
+          python3 - <<'PY'
+          import json, urllib.request, urllib.parse
+          D="https://stateofalaska.data.socrata.com/resource/qdjq-crxc.json"
+          def q(where, select=None, group=None, order=None, limit=200):
+              p={"$where":where,"$limit":str(limit)}
+              if select: p["$select"]=select
+              if group: p["$group"]=group
+              if order: p["$order"]=order
+              u=D+"?"+urllib.parse.urlencode(p)
+              r=urllib.request.urlopen(urllib.request.Request(u,headers={"User-Agent":"AlaskaAI-AgencyWatch/1.0"}),timeout=120)
+              return json.loads(r.read())
+          print("RANGE",q("1=1",select="min(transaction_date) as lo, max(transaction_date) as hi, count(*) as n, min(fy) as fylo, max(fy) as fyhi"))
+          print("BYFY",q("1=1",select="fy, count(*) as n",group="fy",order="fy"))
+          terms=["ARTIFICIAL INTEL","MACHINE LEARN","GENERATIVE"," AI ","AI-","CHATGPT","OPENAI","COPILOT","CHATBOT","LLM","ANTHROPIC","CLAUDE","GEMINI","PALANTIR","C3 AI","C3.AI","SCALE AI","DATAROBOT","COHERE","HUGGING","AGENTIC","OTTER","GRAMMARLY","NUANCE","DRAGON","VERBIT","REV.COM","3PLAY"]
+          for t in terms:
+              w=f"upper(description) like '%{t}%' OR upper(vendor_name) like '%{t}%' OR upper(alias_dba) like '%{t}%'"
+              try:
+                  rows=q(w,select="vendor_name, department_name, count(*) as n, sum(amount) as total, min(transaction_date) as first, max(transaction_date) as last",group="vendor_name, department_name",order="total DESC",limit=25)
+              except Exception as e:
+                  print("TERM",t,"ERR",e); continue
+              print("\nTERM",repr(t),len(rows))
+              for r in rows: print("  ",r)
+          for t in ["ARTIFICIAL INTEL","COPILOT","CHATGPT","OPENAI","MACHINE LEARN","CHATBOT","GENERATIVE"]:
+              rows=q(f"upper(description) like '%{t}%'",select="transaction_date, department_name, division_name, vendor_name, description, amount, expense_type",order="transaction_date DESC",limit=15)
+              print("\nDESC",t)
+              for r in rows: print("  ",r)
+          PY
