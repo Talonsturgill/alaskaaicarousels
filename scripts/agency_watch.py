@@ -761,6 +761,13 @@ def self_test():
         later = build(date(2026, 12, 4), prev=walled_out, record=record, sleep=lambda s: None)
     finally:
         fetch = real
+    try:
+        report(walled_out)
+        report(out)
+        printed = True
+    except Exception as e:  # noqa: BLE001
+        printed = repr(e)
+    check("the run log prints every kind of candidate", printed is True, str(printed))
     check("once the site lets us in, the backlog is read and cleared",
           not later["pending"] and 300003 in {n["id"] for n in later["notices"]},
           str([p["id"] for p in later["pending"]]))
@@ -795,15 +802,24 @@ def main():
     print(f"{out['counted']}")
     for f in out["failed"][:20]:
         print(f"  FAILED {f}")
-    for c in out["candidates"][:30]:
-        if c["type"] == "notice":
-            print(f"  NOTICE {c['tier']:<6} {c['id']} {c['department'][:30]:<30} {c['title'][:70]}")
-        else:
-            print(f"  PAID   {c['tier']:<6} ${c['total']:>11,.2f} x{c['count']} {c['department'][:28]:<28} "
-                  f"{c['vendor'][:30]:<30} {c['description'][:60]}")
+    report(out)
     # Informs a review, never gates a build. A partial day still exits 0 so
     # the commit of what was found is never skipped.
     return 0
+
+
+def report(out):
+    """The run log. Every candidate type has its own line, so a new type
+    can't take the job down after the queue is written (2026-11-30, the
+    first live sweep died here on an unread notice and never committed)."""
+    for c in out["candidates"][:30]:
+        if c["type"] == "notice":
+            print(f"  NOTICE {c['tier']:<6} {c['id']} {c['department'][:30]:<30} {c['title'][:70]}")
+        elif c["type"] == "unread_notice":
+            print(f"  UNREAD {c['id']} {c.get('category', '')[:14]:<14} {c['title'][:70]}")
+        else:
+            print(f"  PAID   {c['tier']:<6} ${c['total']:>11,.2f} x{c['count']} {c['department'][:28]:<28} "
+                  f"{c['vendor'][:30]:<30} {c['description'][:60]}")
 
 
 if __name__ == "__main__":
