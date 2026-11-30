@@ -108,6 +108,23 @@ a fallback if commenting is unavailable. The helper rejects a missing website co
 in the title/description BEFORE claiming or uploading. Correct an unsubmitted manifest and dry-run
 again; preserve every existing claim/receipt. Do not invoke a separate comment-writing tool.
 
+LinkedIn organization tags (owner, November 30th, 2026). Before the LinkedIn dry run, tag the
+organizations the released caption names so the post reaches their followers. Write the caption
+to a scratch file and run
+`python3 scripts/linkedin_mentions.py --text-file <caption> --out <tagged> --report <report.json>`,
+then use the tagged text as `options.description` for the LinkedIn document only. The script tags
+only Pages in `config/linkedin_org_mentions.json`, each resolved through Upload-Post with its exact
+name and URN, at most five a post, once each, never this brand's own Page and never a hashtag. A
+name not in the registry stays plain text; do not look Pages up or guess URNs during a run. People
+and officials are never tagged. Facebook, Instagram, TikTok, YouTube, X, Stories, the title and
+every comment keep the plain released caption; the helper refuses tag syntax anywhere else. If
+the script exits nonzero, post the plain caption and record why. Match LinkedIn history against
+the tagged text or its visible form, where each tag reads as the Page name. To add an
+organization, resolve its vanity name with Upload-Post's LinkedIn organization lookup, copy the
+returned name and URN exactly, add plain-text aliases that cannot mean anything else, and run
+`python3 scripts/linkedin_mentions_test.py`. The lookup is rate limited across the account, so
+never resolve more than a few names in one run.
+
 Apply the no-URL rule to every social destination and placement. Use concise, link-free
 titles, captions, and public descriptions. This includes bare domains, shortened links,
 Markdown links, every platform-specific override, and Story copy. Do not copy source

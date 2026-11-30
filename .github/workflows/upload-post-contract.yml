@@ -3,6 +3,8 @@ on:
   pull_request:
     paths:
       - 'scripts/upload_post*.py'
+      - 'scripts/linkedin_mentions*.py'
+      - 'config/linkedin_org_mentions.json'
       - 'prompts/routine_instructions.md'
       - 'CLAUDE.md'
       - '.github/workflows/upload-post-contract.yml'
@@ -10,6 +12,8 @@ on:
     branches: [main]
     paths:
       - 'scripts/upload_post*.py'
+      - 'scripts/linkedin_mentions*.py'
+      - 'config/linkedin_org_mentions.json'
       - 'prompts/routine_instructions.md'
       - 'CLAUDE.md'
       - '.github/workflows/upload-post-contract.yml'
@@ -25,5 +29,7 @@ jobs:
           python-version: '3.12'
       - name: Outbound media and native first-comment contract (no provider calls)
         run: python3 scripts/upload_post_rest_test.py
+      - name: LinkedIn organization tags, verified registry only (no provider calls)
+        run: python3 scripts/linkedin_mentions_test.py
       - name: Durable ownership, contention and interrupted delivery (local Git only)
         run: python3 scripts/upload_post_state_test.py
