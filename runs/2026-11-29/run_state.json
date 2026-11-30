@@ -138,12 +138,39 @@
       "note": "machine_due exit 1 (last pass 2026-11-27); 2 items queued; no upgrades"
     },
     "gmail": {
-      "status": "pending",
-      "artifacts": []
+      "status": "done",
+      "artifacts": [
+        "runs/2026-11-29/gmail_draft_id.txt"
+      ],
+      "note": "draft r5875208755013874131 created and updated with the social receipt; connector authenticates as the owner personal Gmail, addressed to docket@alaskaaihq.com"
     },
     "retro": {
-      "status": "pending",
-      "artifacts": []
+      "status": "done",
+      "artifacts": [
+        "knowledge/FIELD_NOTES.md",
+        "ledger/instincts.json"
+      ]
     }
-  }
+  },
+  "phase_3_6": {
+    "site_signoff": "PASS, 195 pages, 18 checks, nothing UNFIXED",
+    "gaswatch_live": "PASS at 2026-11-30T06:14Z after a late_post WARN; dispatched gaswatch.yml run 46364404350, latest verified 2026-11-29",
+    "gaswatch_pagecheck": "PASS",
+    "cron_health": "WARN, UNRESOLVED upstream blocker: docket-watch's BASIS bill sweep gets HTTP 526 (the Legislature API origin's certificate, Cloudflare); re-dispatched run 46364384620 still 526; Federal Register half succeeded; recorded in cron_incidents.json (audit 2026-11-30T06:16Z); retry next run",
+    "site_fixes": "Gas Watch late_post repaired by dispatching gaswatch.yml and verifying the deploy; no other live page needed repair."
+  },
+  "social": {
+    "state": "COMPLETE",
+    "published": 24,
+    "not_applicable": [
+      "youtube/feed/0"
+    ],
+    "record": "runs/2026-11-29/social_delivery.json"
+  },
+  "merge": {
+    "pr": 522,
+    "merge_sha": "ab58f67abc1db567e06caa00b6aab180b3820f2e",
+    "codex": "no review posted within 17 minutes of open; merged under the stall rule"
+  },
+  "status": "complete"
 }
