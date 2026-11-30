@@ -1,0 +1,25 @@
+name: agency probe (temporary)
+on:
+  push:
+    branches: [agency-ai-tracker]
+    paths: [".github/workflows/agency-probe.yml", "out/probe_urls.txt"]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: probe
+        run: |
+          UA="AlaskaAI-AgencyWatch/1.0 (+https://alaskaaihq.com)"
+          get() { echo "=================== $1"; curl -sS -m 60 -L -A "$UA" -o /tmp/b -w "HTTP %{http_code} %{content_type} %{size_download}\n" "$1"; }
+          get "https://aws.state.ak.us/OnlinePublicNotices/Feeds/RSS.aspx"; head -c 6000 /tmp/b; echo; grep -c "<item>" /tmp/b; grep -o "<category>[^<]*</category>" /tmp/b | sort | uniq -c
+          get "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=221842"; sed -e 's/<script[^>]*>.*<\/script>//g' /tmp/b | grep -v "^\s*$" | head -c 30000; echo
+          get "https://aws.state.ak.us/OnlinePublicNotices/Notices/Browse.aspx"; grep -o 'href="[^"]*"' /tmp/b | sort -u | head -150
+          get "https://aws.state.ak.us/OnlinePublicNotices/Notices/SearchEmbed.aspx?dept=2"; grep -v "^\s*$" /tmp/b | head -c 12000; echo
+          get "https://doa.alaska.gov/dof/reports/pmt_detail.html"; grep -o 'href="[^"]*"' /tmp/b | sort -u
+          get "https://doa.alaska.gov/dof/reports/ckbkonline.html"; grep -o 'href="[^"]*"' /tmp/b | sort -u
+          get "https://checkbook.alaska.gov/"; head -c 4000 /tmp/b; echo; grep -o 'href="[^"]*"' /tmp/b | sort -u | head -80
+          get "https://oit.alaska.gov/"; grep -o 'href="[^"]*"' /tmp/b | sort -u | head -120
+          for q in "artificial+intelligence" "AI"; do get "https://oit.alaska.gov/?s=$q"; grep -o 'href="[^"]*"' /tmp/b | sort -u | grep -iv "wp-\|#" | head -60; done
+          get "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=158363"; file /tmp/b; pip install -q pdfminer.six >/dev/null 2>&1; python3 -c "from pdfminer.high_level import extract_text;t=extract_text('/tmp/b');print(len(t));print(t[:5000])" || true
