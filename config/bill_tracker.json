@@ -1,0 +1,20 @@
+{
+ "_doc": "Editor overrides for scripts/bill_tracker.py. The automatic tests (title, subject tags, bill text) decide the list. An override adds a bill they miss or drops one they catch by mistake, and every override needs a reason a reader can check against the bill text. The reason is published on the bill's page.",
+ "overrides": {
+  "34-hb-239": {
+   "include": true,
+   "kind": "touches-ai",
+   "reason": "This is the 2026 crime bill. News reports say its final version carries the ban on AI generated child sexual abuse material that started in HB 47 and SB 247."
+  },
+  "34-hb-240": {
+   "include": true,
+   "kind": "touches-ai",
+   "reason": "Its text defines nonconsensual digital impersonation as a computer generated likeness of a real person, which covers deepfakes made of students."
+  },
+  "34-sb-64": {
+   "include": true,
+   "kind": "touches-ai",
+   "reason": "The Senate's version added a section on synthetic media in election ads."
+  }
+ }
+}
