@@ -130,8 +130,12 @@
       "note": "ship_images 10.1x, shrink_pdfs 27%, site_build 196 pages, parsers/scanner_sync/docket_dates/site_fresh PASS, no alerts due, prune freed 0.75M"
     },
     "upgrade": {
-      "status": "pending",
-      "artifacts": []
+      "status": "done",
+      "artifacts": [
+        "out/2026-11-29/automation_retro.md",
+        "knowledge/MACHINE_QUEUE.md"
+      ],
+      "note": "machine_due exit 1 (last pass 2026-11-27); 2 items queued; no upgrades"
     },
     "gmail": {
       "status": "pending",
