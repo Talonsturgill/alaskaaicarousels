@@ -8148,12 +8148,16 @@ def bill_page(today, site_url, led, b, sums):
         f'{("<span class=k>" + ("HOUSE" if a.get("chamber") == "H" else "SENATE") + "</span>") if a.get("chamber") in ("H", "S") else ""}'
         f'</div></li>'
         for a in acts if a.get("date"))
-    vers = "".join(
-        f'<li><p>{f"<a class=proselink href={chr(34)}{esc(v["pdf"])}{chr(34)} rel=noopener>" if v.get("pdf") else ""}'
-        f'Version {esc(v["letter"])}{"</a>" if v.get("pdf") else ""}'
-        f'{(", " + esc(plain(v["name"]))) if v.get("name") else ""}</p>'
-        f'{f"<div class=cmeta><span class=d>{esc(pretty_date(v["introduced"]))}</span></div>" if v.get("introduced") else ""}</li>'
-        for v in b.get("versions") or [])
+    def _ver(v):
+        # Python 3.11 runs the checks, and it does not allow a quote inside a
+        # nested f-string, so each optional part is built on its own.
+        open_a = ('<a class=proselink href="' + esc(v["pdf"]) + '" rel=noopener>') if v.get("pdf") else ""
+        close_a = "</a>" if v.get("pdf") else ""
+        name = (", " + esc(plain(v["name"]))) if v.get("name") else ""
+        meta = ('<div class=cmeta><span class=d>' + esc(pretty_date(v["introduced"]))
+                + '</span></div>') if v.get("introduced") else ""
+        return f'<li><p>{open_a}Version {esc(v["letter"])}{close_a}{name}</p>{meta}</li>'
+    vers = "".join(_ver(v) for v in b.get("versions") or [])
     srcs = "".join(
         f'<li><p><a class="proselink" href="{esc(x["url"])}" rel="noopener">{esc(plain(x["label"]))}</a></p></li>'
         for x in b.get("seed_sources") or [])
