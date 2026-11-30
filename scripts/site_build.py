@@ -149,6 +149,16 @@ def org_id(site_url):
     return f"{site_url}/#org"
 
 
+def org_ref(site_url):
+    """A typed pointer to the Alaska AI entity, for Dataset creator, publisher
+    and maintainer. Google's Dataset validator does not resolve a bare @id to
+    the org node, and flagged those fields as an invalid object type in Search
+    Console (Nov 30). Typing the pointer inline clears it, and the shared @id
+    still merges it with the full node for any reader that does resolve it."""
+    return {"@type": "Organization", "@id": org_id(site_url),
+            "name": "Alaska AI", "url": f"{site_url}/"}
+
+
 def org_ld(site_url):
     """The canonical Alaska AI entity: one node, both hats (the newsroom and
     the studio), with the place, the founder, and the profiles attached."""
@@ -7535,9 +7545,9 @@ def docket_dataset_ld(today, site_url, items):
         "sameAs": f"{site_url}/data/",
         "dateModified": max([it["last_updated"] for it in items] or [today.isoformat()]),
         "datePublished": min([it["first_seen"] for it in items] or [today.isoformat()]),
-        "creator": {"@id": org_id(site_url)},
-        "publisher": {"@id": org_id(site_url)},
-        "maintainer": {"@id": org_id(site_url)},
+        "creator": org_ref(site_url),
+        "publisher": org_ref(site_url),
+        "maintainer": org_ref(site_url),
         "license": DATA_LICENSE,
         "isAccessibleForFree": True,
         "version": DOCKET_SCHEMA_VERSION,
@@ -7565,9 +7575,15 @@ def docket_dataset_ld(today, site_url, items):
         ],
         "includedInDataCatalog": {"@type": "DataCatalog", "name": "Alaska AI open data",
                                   "url": f"{site_url}/data/"},
+        # Each part is itself a Dataset to Google, so it needs a description
+        # (Search Console marked all of them invalid without one, Nov 30) and
+        # takes the license and creator the parent already carries.
         "hasPart": [{"@type": "Dataset", "name": it["title"],
+                     "description": it["summary"],
                      "url": f"{site_url}/docket/{it['id']}/",
-                     "dateModified": it["last_updated"]} for it in items],
+                     "dateModified": it["last_updated"],
+                     "creator": org_ref(site_url),
+                     "license": DATA_LICENSE} for it in items],
     }
 
 
@@ -9930,9 +9946,9 @@ def gas_watch_ld(today, site_url, series, model, figs):
         "url": f"{site_url}/gas-watch/",
         "dateModified": figs.get("as_of", today.isoformat()),
         "datePublished": figs.get("first_date", today.isoformat()),
-        "creator": {"@id": org_id(site_url)},
-        "publisher": {"@id": org_id(site_url)},
-        "maintainer": {"@id": org_id(site_url)},
+        "creator": org_ref(site_url),
+        "publisher": org_ref(site_url),
+        "maintainer": org_ref(site_url),
         "license": DATA_LICENSE,
         "isAccessibleForFree": True,
         "version": gw.SCHEMA_VERSION,

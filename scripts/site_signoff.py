@@ -175,6 +175,11 @@ VOICE = [
 # rather than a silent hole.
 FOREIGN = ("videos", "awesomeproposal")
 
+# Google Search Console's ownership file, docs/google<16 hex>.html. It must sit
+# at the site root as a one-line file to keep the property verified, so it is
+# not a page and is not ours to fill out. Root level only, exact name shape.
+SITE_VERIFICATION = re.compile(r"^google[0-9a-f]{16}\.html$")
+
 # Shipped run copy is exempt from the voice rules, on the deck page and in the
 # cards that excerpt it, for the reason CLAUDE.md gives: published artifacts are
 # not rewritten and a quoted source wrote however it wrote.
@@ -307,6 +312,8 @@ def page_files(out_dir):
             skipped = sum(1 for d in dirs if d in FOREIGN)
             dirs[:] = [d for d in dirs if d not in FOREIGN]
         for f in files:
+            if root == out_dir and SITE_VERIFICATION.match(f):
+                continue
             if f.endswith(".html"):
                 # Page ids are URL-shaped throughout this checker. Windows'
                 # relpath returns backslashes, which made deck exemptions miss
