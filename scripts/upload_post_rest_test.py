@@ -142,6 +142,25 @@ class RestTests(unittest.TestCase):
         m['options']['media_type'] = 'CAROUSEL'
         with self.assertRaises(ValueError): rest.build(m)
 
+    def test_deck_reel_goes_to_instagram_facebook_youtube_feed(self):
+        _, fields, _, _ = rest.build(manifest('instagram', 'video', repo='alaskaaicarousels'))
+        self.assertEqual(fields['media_type'], 'REELS')
+        _, fields, _, _ = rest.build(manifest('facebook', 'video', repo='alaskaaicarousels'))
+        self.assertEqual(fields['facebook_media_type'], 'REELS')
+        m = manifest('youtube', 'video', repo='alaskaaicarousels')
+        m['options'] = {'youtube_description': 'Released deck'}
+        _, fields, _, _ = rest.build(m)
+        self.assertEqual(fields['privacyStatus'], 'public')
+
+    def test_deck_reel_refused_elsewhere(self):
+        for platform in ('linkedin', 'tiktok'):
+            with self.assertRaises(ValueError): rest.build(manifest(platform, 'video', repo='alaskaaicarousels'))
+        with self.assertRaises(ValueError): rest.build(manifest('instagram', 'video', placement='story', repo='alaskaaicarousels'))
+
+    def test_film_facebook_stays_full_video(self):
+        _, fields, _, _ = rest.build(manifest('facebook', 'video', repo='alaska-ai-weekly'))
+        self.assertEqual(fields['facebook_media_type'], 'VIDEO')
+
     def test_youtube_photos_refused(self):
         with self.assertRaises(ValueError): rest.build(manifest('youtube', 'photos', repo='TexasAIDocket'))
 
