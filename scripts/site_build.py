@@ -5669,7 +5669,7 @@ JS = """
 
 def page(title, desc, body, prefix, active, today, site_url, path, og_image="og.png",
          og_size=(1200, 630), ld=None, crumbs=None, noindex=False,
-         extra_css="", extra_js="", extra_head=""):
+         extra_css="", extra_js="", extra_head="", og_type="website"):
     # Per-page CSS and JS. The docket map's styling and its pan and zoom are
     # about 4 KB gzipped, and before this existed they rode the shared bundle
     # onto all 25 pages, which made a page with no map on it 15 percent heavier
@@ -5708,7 +5708,7 @@ def page(title, desc, body, prefix, active, today, site_url, path, og_image="og.
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
-<meta property="og:type" content="website">
+<meta property="og:type" content="{og_type}">
 <meta property="og:url" content="{canonical}">
 <meta property="og:image" content="{og_url}">
 <meta property="og:image:width" content="{og_size[0]}">
@@ -8429,8 +8429,13 @@ def deck_page(today, site_url, r, beats=()):
                         (r["title"], f"archive/{r['date']}/")],
                 # Points an agent at the Markdown twin of this page, so it can
                 # take 3 KB of prose instead of parsing 60 KB of HTML for it.
+                # An article is an article to link previews too (Nov 30, 2026). Facebook
+                # and LinkedIn read og:type and article:published_time to date a share.
+                og_type="article",
                 extra_head='<link rel="alternate" type="text/markdown" '
-                           f'title="{esc(r["title"])} as Markdown" href="index.md">\n')
+                           f'title="{esc(r["title"])} as Markdown" href="index.md">\n'
+                           f'<meta property="article:published_time" content="{esc(r["date"])}">\n'
+                           '<meta property="article:section" content="Alaska AI">\n')
 
 
 def services_page(today, site_url):
