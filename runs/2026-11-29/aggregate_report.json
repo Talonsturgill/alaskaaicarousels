@@ -1,0 +1,135 @@
+{
+  "run_dir": "out/2026-11-29",
+  "render_report": "out/2026-11-29/render/render_report.json",
+  "aggregates_file": "out/2026-11-29/aggregates.json",
+  "detected": 12,
+  "declared": 10,
+  "detections": [
+    {
+      "slide": 3,
+      "kind": "count",
+      "fragment": "Five specialists",
+      "at": 0,
+      "text": "Five specialists. A state more than double Texas.",
+      "n": 5,
+      "subject": "specialists"
+    },
+    {
+      "slide": 3,
+      "kind": "count",
+      "fragment": "300 miles",
+      "at": 33,
+      "text": "In STAT's cases, one patient was 300 miles from Anchorage and another traveled 750. The first grant hospitals run from Utqiagvik to Juneau.",
+      "n": 300,
+      "subject": "miles"
+    },
+    {
+      "slide": 4,
+      "kind": "count",
+      "fragment": "4 hours",
+      "at": 27,
+      "text": "Transfer call to clot out, 4 hours 23 minutes.",
+      "n": 4,
+      "subject": "hours"
+    },
+    {
+      "slide": 4,
+      "kind": "count",
+      "fragment": "23 minutes",
+      "at": 35,
+      "text": "Transfer call to clot out, 4 hours 23 minutes.",
+      "n": 23,
+      "subject": "minutes"
+    },
+    {
+      "slide": 4,
+      "kind": "count",
+      "fragment": "45 minutes",
+      "at": 57,
+      "text": "Before the AI, sending the scans to Anchorage could take 45 minutes. This is one case as STAT reported it. Not an average.",
+      "n": 45,
+      "subject": "minutes"
+    },
+    {
+      "slide": 4,
+      "kind": "count",
+      "fragment": "45 minutes",
+      "at": 0,
+      "text": "45 minutes",
+      "n": 45,
+      "subject": "minutes"
+    },
+    {
+      "slide": 6,
+      "kind": "count",
+      "fragment": "two changes",
+      "at": 164,
+      "text": "More complete stroke intervention and outcome recording began at the same time the coalition expanded the AI. Before and after aren't measured the same way, so the two changes can't be pulled apart.",
+      "n": 2,
+      "subject": "changes"
+    },
+    {
+      "slide": 8,
+      "kind": "count",
+      "fragment": "21 acute care hospitals",
+      "at": 13,
+      "text": "State award, 21 acute care hospitals",
+      "n": 21,
+      "subject": "acute care hospitals"
+    },
+    {
+      "slide": 8,
+      "kind": "subset",
+      "fragment": "ALL SIX",
+      "at": 0,
+      "text": "ALL SIX",
+      "n": 6,
+      "of": 6
+    },
+    {
+      "slide": 9,
+      "kind": "duration",
+      "fragment": "three years",
+      "at": 9,
+      "text": "Make the three years of reporting public.",
+      "n": 3,
+      "unit": "years"
+    },
+    {
+      "slide": 9,
+      "kind": "duration",
+      "fragment": "three years",
+      "at": 76,
+      "text": "In return for the AI, health systems agreed to report their performance for three years. HB 27 now lets the health commissioner set levels of care for stroke. Its text never uses the words data, report or outcome.",
+      "n": 3,
+      "unit": "years"
+    },
+    {
+      "slide": 9,
+      "kind": "count",
+      "fragment": "27 now lets",
+      "at": 92,
+      "text": "In return for the AI, health systems agreed to report their performance for three years. HB 27 now lets the health commissioner set levels of care for stroke. Its text never uses the words data, report or outcome.",
+      "n": 27,
+      "subject": "now lets"
+    }
+  ],
+  "not_rederived": [],
+  "subsets": [
+    {
+      "slide": 8,
+      "fragment": "ALL SIX",
+      "member": "C21",
+      "predicate": null,
+      "terms": null,
+      "selected": null,
+      "remainder": null
+    }
+  ],
+  "fails": [],
+  "warns": [
+    "S3 'Five specialists' [from_claim]: the noun 'specialist' does not appear in claim C01; check that the number is being attached to what the claim actually counts.",
+    "S6 'two changes' [from_claim]: the noun 'change' does not appear in claim C19; check that the number is being attached to what the claim actually counts."
+  ],
+  "verdict": "PASS"
+}

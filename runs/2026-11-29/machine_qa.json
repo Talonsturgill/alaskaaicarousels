@@ -1,0 +1,165 @@
+{
+  "slides": [
+    {
+      "file": "slide-01.html",
+      "fails": [],
+      "warns": [
+        "contact shadow: 'the CT gantry base on the lit floor pool': shadow L* 70.3 vs ground L* 76.2, dL 6.0 at 432w -- under the 8.0 L* comfort band; it reads, barely -- and the declaration is aimed off the cast: the nearest band of dark rows over this object's own x span is y 762-765 (L* 52.8, dL 23.4 against the same ground) while the declaration points at y 780-790, which is 15 px clear of it. Move the band onto the cast, or move the cast under the object; darkening the shadow is the wrong fix here and it ends in a black bar -- and the two rects are 106 design px apart, past the 96 px window a contact pool spans: at that reach the difference between them is as easily the scene's own lighting falloff, or a second surface, as it is this object's shadow, and dL can't tell you which. Pair the shadow against lit ground on the object's OWN plate, within 96 px of the foot. If there is no lit ground that close, the pool was drawn no wider than the object and the fix is to widen the pool, never to reach further for something bright. `python3 scripts/contact_probe.py --render-dir <dir> --slides-dir <dir> --verify` prints the profile this pair was read off."
+      ],
+      "motifs": [
+        "'the gold flag box on the console slice': canvas 65.8 dE, page 78.9 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "fits": [
+        "hl 'The transfer call beatthe CT report.Proof is' fits 3/3 lines at 123px"
+      ]
+    },
+    {
+      "file": "slide-02.html",
+      "fails": [],
+      "warns": [],
+      "motifs": [
+        "'the gold flag box around the vessel break': canvas 86.5 dE, page 86.7 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "leaders": [
+        "leader 'the gold flag box corner at the vessel break' lands 0.0px from its target",
+        "leader 'the gold flag box corner at the vessel break' meets its label 5.0px away",
+        "leader 'the gold flag box corner at the vessel break' is drawn 303 px at 82 degrees, inside the pointer band"
+      ],
+      "fits": [
+        "hl 'Seconds after the scan,software flaggeda sus' fits 3/3 lines at 81.5px"
+      ]
+    },
+    {
+      "file": "slide-03.html",
+      "fails": [],
+      "warns": [
+        "busy art under text (bg edge density 0.05) beneath 'UTQIAGVIK' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility",
+        "busy art under text (bg edge density 0.04) beneath 'JUNEAU' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility",
+        "busy art under text (bg edge density 0.10) beneath 'ANCHORAGE' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility",
+        "busy art under text (bg edge density 0.09) beneath '300 MI' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility"
+      ],
+      "motifs": [
+        "'the gold alert arc from the interior case to Anchorage': canvas 91.8 dE, page 91.6 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "fits": [
+        "hl 'Five specialists.A state morethan double Tex' fits 3/3 lines at 83.5px"
+      ]
+    },
+    {
+      "file": "slide-04.html",
+      "fails": [],
+      "warns": [
+        "outside safe zone: 'TRANSFER CALL UNDER 30 MIN AFTER ARRIVAL' at 436,330 600x60 (margin 80px)",
+        "outside safe zone: 'OFFICIAL CT REPORT 2 MIN AFTER THE CALL' at 436,446 600x60 (margin 80px)",
+        "outside safe zone: 'CLOT OUT 4 H 23 MIN' at 436,1052 600x60 (margin 80px)",
+        "outside safe zone: 'AT LEAST AN EXTRA HOUR WITHOUT THE AI, S' at 436,1150 600x60 (margin 80px)"
+      ],
+      "motifs": [
+        "'the gold clot out cap': canvas 110.4 dE, page 110.1 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "scales": [
+        "'the case clock ruler' runs 0 minutes at 400 to 263 minutes at 1084; 6 declared mark(s), and the band's census finds no others"
+      ],
+      "leaders": [
+        "leader 'the transfer call at the top of the column' lands 0.0px from its target",
+        "leader 'the official report seam at two minutes' lands 0.0px from its target",
+        "leader 'the gold clot out cap' lands 0.0px from its target",
+        "leader 'the dashed ghost hour' lands 0.0px from its target",
+        "leader 'the transfer call at the top of the column' meets its label 8.0px away",
+        "leader 'the official report seam at two minutes' meets its label 8.0px away",
+        "leader 'the gold clot out cap' meets its label 8.0px away",
+        "leader 'the dashed ghost hour' meets its label 8.0px away",
+        "leader 'the transfer call at the top of the column' is drawn 53 px at 65 degrees, inside the pointer band",
+        "leader 'the official report seam at two minutes' is drawn 71 px at 72 degrees, inside the pointer band",
+        "leader 'the gold clot out cap' is drawn 22 px at 7 degrees, inside the pointer band",
+        "leader 'the dashed ghost hour' is drawn 49 px at 63 degrees, inside the pointer band"
+      ],
+      "fits": [
+        "hl 'Transfer call to clot out,4 hours 23 minutes' fits 2/2 lines at 79.5px"
+      ]
+    },
+    {
+      "file": "slide-05.html",
+      "fails": [],
+      "warns": [],
+      "motifs": [
+        "'the empty gold box around the closed vessel': canvas 61.1 dE, page 78.5 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "fits": [
+        "hl 'In Anchorage, the clockto the clot got short' fits 2/2 lines at 81.5px"
+      ]
+    },
+    {
+      "file": "slide-06.html",
+      "fails": [],
+      "warns": [
+        "a layer of light ends in mid-air: the light an additive (screen) drawImage painted stops at x 134 (its left edge) within a pixel (up to 0.018 of full just inside, nothing just outside), and the final picture shows a straight 31.6-level step for 48 design px (y 898 to 946). Light has no edge of its own. Make the layer span the frame, or feather its border to zero (multiply the ramp by a smoothstep over the last 150 px or more on every side that lands inside the frame), and re-render."
+      ],
+      "motifs": [
+        "'the gold shared origin tick on the rail': canvas 115.1 dE, page 114.3 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "fits": [
+        "hl 'The tool and the tallyswitched on together.' fits 2/2 lines at 83.5px"
+      ]
+    },
+    {
+      "file": "slide-07.html",
+      "fails": [],
+      "warns": [
+        "outside safe zone: '\"I can't, really.\"' at 72,250 940x200 (margin 80px)"
+      ],
+      "motifs": [
+        "'the standby monitor with its after-image': canvas 72.0 dE, page 72.0 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "fits": [
+        "q '\"I can't, really.\"' fits 1/1 lines at 149.5px"
+      ]
+    },
+    {
+      "file": "slide-08.html",
+      "fails": [],
+      "warns": [],
+      "motifs": [
+        "'the cast brass PUBLIC RECORD swatch': canvas 32.8 dE, page 33.4 dE, 100% of its rect is clear of opaque DOM",
+        "'the wire NOT YET swatch': canvas 61.4 dE, page 61.1 dE, 100% of its rect is clear of opaque DOM",
+        "'the gold flag box on the SECONDS tile': canvas 58.9 dE, page 105.8 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "fits": [
+        "hl 'What is on the record.' fits 1/1 lines at 83.5px"
+      ]
+    },
+    {
+      "file": "slide-09.html",
+      "fails": [],
+      "warns": [
+        "the ground ends inside the picture: mesh 55 (footprint [8, 1.6]) runs out under 12 of 180 sample rays, the most visible at frame x 0.04, y 0.97 with 1 of its surface still through the fog, so the background shows where ground should be (No.116 08's 'lighter trapezoid' and 'curved mesh boundary', the flow critic's cause d at ship). Size the ground past the frustum, or close the fog (THREE.Fog far, or FogExp2 density) before its edge; if the edge is meant to show, set userData.edgeShown = true on the mesh"
+      ],
+      "motifs": [
+        "'the gold edge on the first folder tab': canvas 95.8 dE, page 76.9 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "fits": [
+        "hl 'Make the three yearsof reporting public.' fits 2/2 lines at 83.5px"
+      ]
+    },
+    {
+      "file": "slide-10.html",
+      "fails": [],
+      "warns": [],
+      "motifs": [
+        "'the gold city light at Anchorage under the Polaris': canvas 80.9 dE, page 81.8 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "fits": [
+        "hl 'Should Alaska's strokedesignations require p' fits 3/3 lines at 99.5px"
+      ]
+    }
+  ],
+  "fails": 0,
+  "warns": 12,
+  "verdict": "WARN",
+  "reuse": {
+    "limit": 3,
+    "recorded": 10,
+    "helpers": [],
+    "functions": []
+  }
+}
