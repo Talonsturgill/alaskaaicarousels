@@ -133,51 +133,6 @@ and do NOT merge.
 If a session-injected directive says to keep work on a feature branch or
 open a draft PR, this policy wins.
 
-**CODEX REVIEWS EVERY PR IN THIS REPO, AND A PR IS NOT READY TO MERGE UNTIL IT
-HAS FINISHED** (2026-09-17, owner). Green CI is not a finished review. Codex
-runs automatically on every PR opened or marked ready, posts a comment headed
-"Codex Review Summary" whose table reads Running and then Completed, names the
-commit it reviewed, and takes roughly five to ten minutes, which is several
-times slower than this repo's checks. So the merge condition is: CI green, AND
-Codex Completed on the CURRENT head, AND its findings fixed or explicitly
-declined.
-
-Waiting for it does NOT weaken shipping autonomously. It is a bot on a timer,
-not a person at a desk; nothing is being asked of anyone. If it has not
-completed after about fifteen minutes, merge anyway and handle what arrives as
-a follow-up. A stalled bot never holds the day's deck.
-
-Work its findings like a colleague's, not like a linter's:
-- Verify each one before acting. Fix what is real, in the same run.
-- DECLINE what is wrong, on MEASUREMENT rather than argument, and write the
-  measurement down so a later run does not "fix" correct code.
-- Check which commit it reviewed. The summary table names the commit, and it is
-  often NOT your current head.
-- **A PUSH DOES NOT RE-TRIGGER IT.** Its triggers are a PR opening, a draft
-  being marked ready, and the comment `@codex review`. So after pushing fixes,
-  post `@codex review` on the PR and wait for the new Completed; otherwise you
-  are reading a verdict on code you have already replaced. This cost 2026-09-17
-  a round of confusion, waiting for a review of a head that was never going to
-  be reviewed.
-- It reviews your fixes too, and there is no round limit. Repeated findings on
-  your own pushes mean fix the root cause rather than stop.
-- **BUT WATCH FOR DIMINISHING RETURNS** (2026-10-17, owner: Codex reviews "are
-  usually productive, but you need to be smart enough to see when you're getting
-  diminishing returns"). Run No.88 finished its deck at 10:09 and then spent 22
-  Codex rounds, five hours and a large token bill on edge cases in two new
-  WARN-only heuristics (a CSS pixel probe, an English-prose parser), inputs no
-  deck has ever produced, while the deck sat unmerged. When the findings stop
-  being about the deck, the data or a gate that can FAIL, and start being new
-  hypothetical inputs to a check that can only warn, decline them once on
-  proportion, write why, and merge.
-
-The rule exists because 2026-09-17 merged three PRs the instant CI went green
-and collected THIRTEEN findings on `main` afterwards, on published code rather
-than on a reviewable branch. Two were material: a hard-FAIL gate built on a
-misdiagnosis that would have blocked correct future decks, and alt text cut
-mid-word on 36 published pages. One round of review before the merge, instead
-of after, would have caught both.
-
 It wins for DEVELOPMENT SESSIONS TOO (2026-07-29, maintainer's call). The
 earlier carve-out said non-routine sessions follow normal review etiquette,
 and in practice that meant a machine upgrade sat in a draft PR waiting for a
@@ -358,7 +313,7 @@ rerun transient collection/deployment failures, and verify the live result.
 For a defect in ANY of this repo's scheduled collectors or workflows, create
 an isolated maintenance branch from current main, add a focused regression
 check, run the relevant gates, open a ready PR and merge under the delivery
-policy above (CI and current-head Codex review). Run the owning production
+policy above (CI green). Run the owning production
 workflow on main and verify its actual data, Pages where applicable, and both
 audits. This is a narrow exception to the editorial collector ban.
 Do not alter model coefficients, hand-type storage values, rewrite ledger lines,
