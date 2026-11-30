@@ -367,7 +367,11 @@ unresolved cause. Retry it on the next daily run. No extra messages are sent.
   append-only line per day, written by its own workflow and NOT by a run) and
   gaswatch_eia.json (monthly EIA figures behind the model cross check) and
   watch.json (the docket watch queue, written by cron and read by Phase 3.5;
-  a candidate in it is a lead, never a record) and power.json (Alaska retail
+  a candidate in it is a lead, never a record) and agency_watch.json (the
+  agency AI sweep of state notices and the checkbook, written by
+  agency-watch.yml four times a day and never by a run, read in Phase 3.5
+  step 6) and agency_ai.json (the verified agency AI record behind
+  /agency-ai/, edited by a run only after reading the source) and power.json (Alaska retail
   electricity price by sector, written monthly by cron and never by a run) and
   power_utility.json (what each Alaska utility charges, annual from Form
   EIA-861, written by cron and never by a run; it is a DIFFERENT CADENCE from

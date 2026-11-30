@@ -14,7 +14,7 @@ on:
   # come along. The step that rebuilds it says it is "what makes the published
   # page as live as it claims to be", which was not true. This makes it true.
   workflow_run:
-    workflows: ["gas watch"]
+    workflows: ["gas watch", "agency watch"]
     types: [completed]
   workflow_dispatch:
 
