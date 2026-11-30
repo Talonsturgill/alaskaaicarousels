@@ -11,31 +11,14 @@ jobs:
     steps:
       - name: probe
         run: |
-          pip install -q pdfminer.six >/dev/null 2>&1
           UA="AlaskaAI-AgencyWatch/1.0 (+https://alaskaaihq.com)"
-          get() { echo "=================== $1"; curl -sS -m 60 -L -A "$UA" -o /tmp/b -w "HTTP %{http_code} %{content_type} %{size_download}\n" "$1"; sleep 2; }
-          view() { get "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=$1"; python3 - <<'PY'
-          import re,html
-          s=open('/tmp/b',encoding='utf-8',errors='replace').read()
-          def g(k):
-              m=re.search(r'id="contentMain_'+k+r'">(.*?)</span>',s,re.S); return html.unescape(re.sub(r'<[^>]+>',' ',m.group(1))).strip() if m else None
-          for k in ['lblTitle','lblDepartment','lblCategory','lblSubCategory','lblLocations','lblProjectNumber','lblPublishDate','lblArchiveDate','lblCreatedBy']: print(k,'=',g(k))
-          print('BODY =',re.sub(r'\s+',' ',g('lblBody') or '')[:3000])
-          print('ATT =',re.findall(r'href="Attachment.aspx\?id=(\d+)"[^>]*>([^<]*)',s))
-          ev=re.search(r'class="noticeEvents">(.*?)</td>',s,re.S); print('EVENTS =',re.sub(r'\s+',' ',re.sub(r'<[^>]+>',' ',ev.group(1))).strip() if ev else None)
-          PY
-          }
-          att() { get "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=$1"; python3 - <<'PY'
-          import re
-          from pdfminer.high_level import extract_text
-          try: t=extract_text('/tmp/b')
-          except Exception as e: print('ERR',e); raise SystemExit
-          t=re.sub(r'[ \t]+',' ',t); print('LEN',len(t)); print('HEAD',re.sub(r'\s+',' ',t[:900]))
-          for m in re.finditer(r'(?i)artificial intelligence|machine learning|generative|\bAI\b|large language|chatbot|agentic|automat\w+ (?:decision|transcri)|natural language|computer vision|predictive',t):
-              print('HIT',repr(re.sub(r'\s+',' ',t[max(0,m.start()-200):m.end()+200])))
-          PY
-          }
-          view 216833
-          view 221842
-          for a in 156611 159552 157498 163763 162739 161300 163230 160402 156964 157275 161810; do att $a 2>&1 | head -30; done
-          get "https://checkbook.alaska.gov/"; grep -oE '[a-zA-Z0-9.-]+\.socrata\.com|"[a-z0-9]{4}-[a-z0-9]{4}"|soda_3_api_endpoint[^,]{0,120}|dataset_domain[^,]{0,120}|dataset_id[^,]{0,80}' /tmp/b | sort | uniq -c | head -40
+          D=https://stateofalaska.data.socrata.com
+          get() { echo "=================== $1"; curl -sS -m 90 -L -A "$UA" -o /tmp/b -w "HTTP %{http_code} %{content_type} %{size_download}\n" "$1"; }
+          for id in 46bc-ekd3 qdjq-crxc 4fjw-cfme d96a-6nwx; do
+            get "$D/api/views/$id.json"; python3 -c "
+          import json;d=json.load(open('/tmp/b'));print('NAME',d.get('name'));print('DESC',(d.get('description') or '')[:300]);print('ROWSUPDATED',d.get('rowsUpdatedAt'),'VIEWLAST',d.get('viewLastModified'));print('COLS',[(c['fieldName'],c['dataTypeName']) for c in d.get('columns',[])])" || head -c 500 /tmp/b
+            get "$D/resource/$id.json?\$limit=2"; head -c 1500 /tmp/b; echo
+          done
+          get "$D/api/catalog/v1?domains=stateofalaska.data.socrata.com&limit=50"; python3 -c "
+          import json;d=json.load(open('/tmp/b'))
+          for r in d.get('results',[]): x=r['resource']; print(x['id'],'|',x['name'],'|',x.get('data_updated_at'))" || head -c 800 /tmp/b
