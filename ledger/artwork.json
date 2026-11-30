@@ -4727,6 +4727,50 @@
         "weighted_total": 8.3,
         "artwork": 7
       }
+    },
+    {
+      "run_date": "2026-11-29",
+      "carousel_no": 128,
+      "slide_count": 10,
+      "hero_structure": "NEW: THE PHANTOM SLICE THROUGH THE NETWORK, one procedural axial CT slice carried through the deck: on a console monitor in a GPU PBR CT suite (01), flagged at hero size with a broken vessel in a gold box (02), as a glyph on a geodesic 300 mile ring over a hillshade Alaska (03), as the origin cap of a cabinet time column on one linear scale (04), reperfused under warm raking light (05), as a double exposure sharing one origin tick (06), as an after-image on a standby monitor (07), as a wire NOT YET swatch in an engraved evidence ledger (08), filed on three blank report folders on a shelf (09), resolved into the Polaris over an oblique relief of Southcentral (10)",
+      "atmosphere": "NEW: NIGHT-SHIFT CLINICAL LIGHT (one overhead LED key, monitor phosphor fill, cyan haze; warm surgical light on 05)",
+      "depth_technique": "three.js PBR scenes with soft VSM shadows and a lit floor pool (01, 07, 09), per-pixel density fields windowed through a bone ramp (02, 06) and lit as a heightfield (05), cubic-sampled DEM hillshade (03) and a floating-horizon oblique relief with exp2 haze (10)",
+      "line_voice": "cased coast, dashed geodesic rings, drafting leaders landing on targets, an engraved title block with lit and lee edges",
+      "continuity_device": "THE PHANTOM SLICE, one CT slice that changes state every frame",
+      "continuity_devices": [
+        "the phantom slice motif",
+        "room-light palette arc",
+        "the landing footer that locks to Anchorage on 05"
+      ],
+      "hook_archetype": "NEW: THE MESSAGE THAT OUTRAN THE PAPERWORK",
+      "palette_family": "NEW: FILM BONE, PHOSPHOR AND SCRUB TEAL (base night #050B14, scrub navy #0C1A26, teal slate #13283A, scrub teal #2E6F73, LED key #CFE8EC, phosphor #8FE3C9 for salvageable tissue, core pink #E0679A for lost tissue, film bone #D8D1C2, gold #FFC72C for the alert only)",
+      "type_pairing": "Fraunces opsz 144 wght 320 display + Bricolage Grotesque 400 body + JetBrains Mono 500 caps",
+      "narrative_structure": "update hook on the message that beat the paperwork, the flag, the geography, one case to scale, the hopeful number, the confound, the admission as a rest, the graded record, the position, one ask",
+      "variance_dials": {
+        "design_variance": 3,
+        "visual_density": 4,
+        "type_temperature": 4
+      },
+      "techniques": [
+        "GPU PBR Scene (akthree)",
+        "NEW: phantom slice densitometry",
+        "density heightfield relief lighting",
+        "hillshade relief (cubic DEM)",
+        "geodesic range rings",
+        "cabinet extrusion time column",
+        "engraved title block",
+        "floating-horizon oblique relief",
+        "moonlit sea glitter path",
+        "Film Grade Pass (akpost)"
+      ],
+      "new_techniques_logged": [
+        "NEW: phantom slice densitometry (procedural axial CT slice: skull rim band, cortical ribbon with fbm-warped radial sulci, butterfly ventricles, perfusion washes)",
+        "NEW: floating-horizon oblique relief from the state DEM (voxel-space column march, cubic shading, exp2 haze)"
+      ],
+      "scores": {
+        "weighted_total": 8.35,
+        "artwork": 6.5
+      }
     }
   ]
 }

@@ -3052,6 +3052,30 @@
       "evidence": "No.127 01, 02, 08: DEM edge hairline, Kodiak tile seam and a clipped diagonal window edge until the window moved and the blend widened to 0.3 degree smoothstep",
       "confidence": 0.6,
       "last_confirmed": "2026-11-28"
+    },
+    {
+      "id": "move-a-warm-wall-glow-off-the-body-block",
+      "learned": "2026-11-29",
+      "instinct": "A WARM RADIAL WALL GLOW BEHIND BODY TYPE IS A CONTRAST FAIL WAITING TO HAPPEN. Centre any background glow away from the body block and measure the worst point against the canvas layer before scoring, not by eye.",
+      "evidence": "No.128 05: a wall gradient peaking #6a5f54 behind the body measured 4.0:1 and capped cycle 1 at 6.9; moving the centre to the lower right and darkening the peak to #55493f gave 4.91:1",
+      "confidence": 0.6,
+      "last_confirmed": "2026-11-29"
+    },
+    {
+      "id": "contact-ao-is-for-flat-objects-only",
+      "learned": "2026-11-29",
+      "instinct": "AKT.contactAO PRINTS A STAIN UNDER AN UPRIGHT THIN OBJECT. Use it under feet and slabs; for standing folders or panels, ground them with the key's real shadow and a low pool light instead.",
+      "evidence": "No.128 09: per-folder contact decals read as printed stains to two critics and were removed",
+      "confidence": 0.55,
+      "last_confirmed": "2026-11-29"
+    },
+    {
+      "id": "one-craft-change-per-frame-rarely-moves-art",
+      "learned": "2026-11-29",
+      "instinct": "A SINGLE PARAMETER CHANGE PER WEAK FRAME DID NOT MOVE THE ART SCORE. When the scorer names a frame as default 3D, the repair has to change its material or composition (varied card tones, a real lee face, a cased coastline), not nudge a light or a horizon.",
+      "evidence": "No.128 craft cycle on 09, 10, 07, 02, 01 left art at 6.5; the re-score named the same frames for the same causes",
+      "confidence": 0.6,
+      "last_confirmed": "2026-11-29"
     }
   ]
 }

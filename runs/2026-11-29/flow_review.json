@@ -1,0 +1,155 @@
+{
+ "verdict": "revise",
+ "score_0_10": 7.5,
+ "rounds_used_at_review": 2,
+ "arc_assessment": "Sequence keeps its promise; every loop planted and paid; the weakest art sits in three of the last four frames.",
+ "junction_pulls": [
+  {
+   "from": 1,
+   "to": 2,
+   "strength": "strong"
+  },
+  {
+   "from": 2,
+   "to": 3,
+   "strength": "strong"
+  },
+  {
+   "from": 3,
+   "to": 4,
+   "strength": "strong"
+  },
+  {
+   "from": 4,
+   "to": 5,
+   "strength": "strong"
+  },
+  {
+   "from": 5,
+   "to": 6,
+   "strength": "weak",
+   "pull": "05 ends on a celebratory quote with nothing hinting at a but"
+  },
+  {
+   "from": 6,
+   "to": 7,
+   "strength": "strong"
+  },
+  {
+   "from": 7,
+   "to": 8,
+   "strength": "strong"
+  },
+  {
+   "from": 8,
+   "to": 9,
+   "strength": "strong"
+  },
+  {
+   "from": 9,
+   "to": 10,
+   "strength": "strong"
+  }
+ ],
+ "continuity_findings": [
+  {
+   "severity": "major",
+   "where": "07",
+   "problem": "after-image reads as an empty ring",
+   "fix": "full phantom slice texture as faint emissive with bloom"
+  },
+  {
+   "severity": "polish",
+   "where": "08",
+   "problem": "NOT YET swatch is a dashed circle, not a wire slice",
+   "fix": "skull ring plus ventricle strokes"
+  },
+  {
+   "severity": "polish",
+   "where": "10",
+   "problem": "Polaris on a pin stem reads as a map pin",
+   "fix": "drop the stem, float the star, glint below"
+  }
+ ],
+ "consistency_findings": [
+  {
+   "severity": "major",
+   "where": "09",
+   "problem": "three lights on three folders, blotches read as stains",
+   "fix": "one upper-left key, no per-folder decals"
+  },
+  {
+   "severity": "polish",
+   "where": "09 vs 10",
+   "problem": "shelf ripple matches the sea",
+   "fix": "slate wood grain on the shelf"
+  }
+ ],
+ "predicted_bail_point": {
+  "slide": 8,
+  "fix": "dim rows 1 to 7, let NOT YET carry the white and glow"
+ },
+ "craft": {
+  "predicted_artwork_score": 6.5,
+  "weakest_frames": [
+   {
+    "slide": 7,
+    "score": 5.5,
+    "cause": "b"
+   },
+   {
+    "slide": 10,
+    "score": 6.0,
+    "cause": "c"
+   },
+   {
+    "slide": 9,
+    "score": 6.0,
+    "cause": "d"
+   },
+   {
+    "slide": 1,
+    "score": 7.0,
+    "cause": "b"
+   },
+   {
+    "slide": 4,
+    "score": 7.0,
+    "cause": "c"
+   }
+  ],
+  "cross_frame": [
+   {
+    "cause": "a",
+    "slides": [
+     1,
+     7,
+     9
+    ],
+    "problem": "three.js frames share a default box-on-void look"
+   },
+   {
+    "cause": "a",
+    "slides": [
+     2,
+     5,
+     6
+    ],
+    "problem": "identical flat ventricles and stiff vessel polylines"
+   },
+   {
+    "cause": "e",
+    "slides": "all",
+    "problem": "tonal arc passes; 02 to 04 a dark trough"
+   },
+   {
+    "cause": "b",
+    "slides": [
+     1
+    ],
+    "problem": "no frame delivers masterful depth; 01's haze and DOF do not read"
+   }
+  ],
+  "masterful_depth_frame": null
+ }
+}

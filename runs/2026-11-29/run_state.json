@@ -1,0 +1,149 @@
+{
+  "run_date": "2026-11-29",
+  "carousel_no": 128,
+  "effort": "medium",
+  "date_note": "UTC 2026-11-30 at wake (06:04Z); Anchorage date 2026-11-29 is CLEAR and is the run date.",
+  "revision_rounds": 4,
+  "social_preflight": {
+    "users": "ok",
+    "profile": "alaska_ai, 5 accounts, none reauth",
+    "facebook_pin": "2003130316607965",
+    "linkedin_pin": "urn:li:organization:117084989",
+    "tiktok": "PUBLIC_TO_EVERYONE available",
+    "state_branch": "readable"
+  },
+  "phases": {
+    "wake": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-11-29/plan.md"
+      ]
+    },
+    "craft_refresh": {
+      "status": "done",
+      "artifacts": [],
+      "note": "1 search; nothing new; nothing appended"
+    },
+    "research": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-11-29/scout_merge.md"
+      ],
+      "note": "6 scouts (A18 B24 C22 D24 E24 F18 searches); very thin Thanksgiving week; lead from Scout F (STAT Nov 24)"
+    },
+    "claims": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-11-29/claims.json"
+      ],
+      "note": "42 claims, 7 primary; claims_check PASS; fact-checker 8 WebFetch / 6 URLs; showrunner direct-verified RHTP xlsx, HB 27 enrolled PDF, BASIS HB27"
+    },
+    "docket": {
+      "status": "done",
+      "artifacts": [
+        "ledger/docket.json"
+      ],
+      "note": "11 of 14 worklist items re-verified (FR sweep Nov 24 to 30, KFSK, DOE, AEA, UA BOR, KPBSD, CMS); STAK and Houston DNR notices 403, AKLNG no new DNR page, not stamped; watch.json failed basis (526 upstream), 0 bills/hearings, 2 candidates not docket-worthy; ask payload headroom 3,559 bytes (under 5,000); mobile_docket_map + docket_ask PASS"
+    },
+    "gas_watch": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-11-29/cron_health.json",
+        "out/2026-11-29/gaswatch_health.json",
+        "out/2026-11-29/cron_incidents.json"
+      ],
+      "note": "live WARN late_post -> dispatched gaswatch.yml run 46364404350 -> deploy_pending -> PASS; cron FAIL on docket-watch BASIS 526 (upstream, re-dispatched run 46364384620, still 526) -> cron_incidents.json; site signoff PASS 195 pages 18 checks; pagecheck PASS"
+    },
+    "selection": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-11-29/selection.md"
+      ]
+    },
+    "directors_room": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-11-29/storyboard.md",
+        "out/2026-11-29/treatments_summary.md",
+        "out/2026-11-29/directors_brief.md"
+      ],
+      "note": "lenses data-journalist, systems-illustrator, field-documentarian; field-documentarian won, strengthened with B rings+position and A ledger; dossier_check PASS 10/10"
+    },
+    "copy": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-11-29/caption.txt",
+        "out/2026-11-29/copy.json",
+        "out/2026-11-29/caption_report.json",
+        "out/2026-11-29/caption_room/"
+      ],
+      "note": "A QUOTE FIRST/COLD OPEN WARM CLOSE/WHO DECIDES vs B COLD NUMBER/BRAID/FORK; critic picked B with hook fix; one comma cut; caption_check --copy PASS"
+    },
+    "art_build": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-11-29/slides/",
+        "out/2026-11-29/render/"
+      ],
+      "note": "10 slides; qa WARN 0 fails; bespoke PASS median 0.092 drawn 71%; akthree 01,07,09"
+    },
+    "pixel_review": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-11-29/critic/"
+      ],
+      "note": "round 1 10/10 revise; round 2: 06 ship (8.0), 08 8.0, 03 7.6, 04 7.7, 05 7.0, 01/02/07/09/10 5.5 to 6.3 with fixes applied; pixel loop closed at 2 rounds to leave flow and craft rounds under the five-round cap"
+    },
+    "flow_review": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-11-29/flow_review.json"
+      ],
+      "note": "flow 7.5 revise, predicted art 6.5; round 3 fixes on 01,05,07,08,09,10"
+    },
+    "assemble": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-11-29/final/carousel.pdf",
+        "out/2026-11-29/final/contact_sheet.png"
+      ],
+      "note": "vector PDF 5.76 MB (3.99 MB after shrink_pdfs in runs/)"
+    },
+    "scoring": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-11-29/score_report.json",
+        "out/2026-11-29/score_report_cycle1.json"
+      ],
+      "note": "cycle 1 raw 8.28 capped 6.9 by slide 05 body contrast 4.0; round 4 fixed contrast (4.91) plus the owed craft cycle on 09,10,07,02,01; cycle 2 8.35 vs 7.7, art 6.5 -> 6.5"
+    },
+    "ship": {
+      "status": "done",
+      "artifacts": [
+        "runs/2026-11-29/",
+        "docs/",
+        "ledger/topics.json",
+        "ledger/artwork.json",
+        "ledger/captions.json",
+        "ledger/instincts.json"
+      ],
+      "note": "ship_images 10.1x, shrink_pdfs 27%, site_build 196 pages, parsers/scanner_sync/docket_dates/site_fresh PASS, no alerts due, prune freed 0.75M"
+    },
+    "upgrade": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-11-29/automation_retro.md",
+        "knowledge/MACHINE_QUEUE.md"
+      ],
+      "note": "machine_due exit 1 (last pass 2026-11-27); 2 items queued; no upgrades"
+    },
+    "gmail": {
+      "status": "pending",
+      "artifacts": []
+    },
+    "retro": {
+      "status": "pending",
+      "artifacts": []
+    }
+  }
+}

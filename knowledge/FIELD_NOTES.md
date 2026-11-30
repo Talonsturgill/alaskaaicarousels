@@ -9786,3 +9786,11 @@ refuses a plain WebFetch from this container (HTTP 403), same as
 - A FLAT SHALLOW SEA HAS NO DEPTH TO RAMP. Terrarium carries 0 to minus 4 m across the Bering shelf north of False Pass, so a depth ramp can't model 06's foreground; it needed a sky reflection and a darkening toward the camera instead.
 - A CRAFT CYCLE ON FOUR FRAMES HELD ART AT 7 AGAIN. The repairs were visible (06 tundra, 04 lamp and caustic net, 03 spread, 08 hatch) but none reached the zoom test. The frame that needed modelling (06) needed a near-island hillshade and a foreground shoal, not post passes.
 - FINE GRAIN COSTS STORAGE. 01, 02 and 05 escalated to near-lossless WebP (5 to 6 MB each) to clear the PSNR floor; the run dir is 36 MB against a usual 19.
+
+## 2026-11-29, No.128 retro (Alaska's stroke AI as STAT reported it, an update of No.110)
+- A THIN WEEK STILL HAD A NEW CASE. Every beat came back quiet; STAT's November 24th reporting carried one case timed to the minute, a confound and an on-record admission, which made an honest UPDATE with primary anchors in HB 27's text and the state's award table.
+- A BILL'S SILENCE IS A CHECKABLE CLAIM. "Its text never uses the words data, report, registry or outcome" was verified by searching the enrolled PDF, and it carried the deck's position more cleanly than any opinion could.
+- A WARM WALL GLOW IS A CONTRAST TRAP. Slide 05's radial wall light peaked behind the body block and the scorer measured 4.0:1, a hard fail that capped a raw 8.28 at 6.9. Measure the worst point on the canvas layer before scoring.
+- CONTACT AO IS FOR FLAT OBJECTS. Under upright folders it printed as stains; a real key shadow grounds them better.
+- ONE PARAMETER PER FRAME DID NOT MOVE ART. The craft cycle on 09, 10, 07, 02 and 01 (crease normals, tapered vessels, a wider desk, a lower horizon, more yaw) left art at 6.5 and the re-score named the same frames. Default 3D needs a material or composition change, not a light nudge.
+- THE STATE DEM MAKES A FLOATING-HORIZON OBLIQUE CHEAPLY. A column march through the cubic DEM with exp2 haze rendered in 9 seconds, but at this scale the relief reads as generic dunes unless a cased coastline names the place.

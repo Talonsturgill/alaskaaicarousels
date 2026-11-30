@@ -1,0 +1,104 @@
+{
+  "cycle": 2,
+  "revision_rounds": 4,
+  "weighted_total": 8.35,
+  "raw_total": 8.35,
+  "threshold": 7.7,
+  "ship": true,
+  "hard_fails": [
+    {
+      "rule": "primary text contrast below 4.5:1 at worst point",
+      "status": "pass",
+      "evidence": "slide 05 body worst point 4.91:1 measured from the canvas render (scorer judged 5.5 to 7:1 by eye); cycle 1 was 4.0"
+    }
+  ],
+  "criteria": [
+    {
+      "name": "Thumb-stop cover",
+      "score": 7,
+      "weight": 0.14
+    },
+    {
+      "name": "Story arc & swipe momentum",
+      "score": 8,
+      "weight": 0.14
+    },
+    {
+      "name": "Artwork craft & genuine detail",
+      "score": 6.5,
+      "weight": 0.16
+    },
+    {
+      "name": "Story-art fusion",
+      "score": 8,
+      "weight": 0.14
+    },
+    {
+      "name": "Alaska authenticity & local relevance",
+      "score": 8,
+      "weight": 0.12
+    },
+    {
+      "name": "Insight density & factual weight",
+      "score": 8,
+      "weight": 0.1
+    },
+    {
+      "name": "Variety vs ledger",
+      "score": 8,
+      "weight": 0.08
+    },
+    {
+      "name": "Legibility & platform fitness",
+      "score": 7,
+      "weight": 0.07
+    },
+    {
+      "name": "Copy: voice & hook",
+      "score": 8,
+      "weight": 0.05
+    },
+    {
+      "name": "Deliverable completeness",
+      "score": 8,
+      "weight": 0.1
+    }
+  ],
+  "weakest_criterion": "Artwork craft & genuine detail",
+  "one_sentence_fix": "Rebuild slide 09's folders as stacked card stock: per-folder value variation, a visible lit-face to lee-face step, and a soft contact cast into the shelf pool.",
+  "artwork_weakest_frames": [
+    {
+      "slide": 9,
+      "cause": "uniform beige slabs, little lee side, no readable contact cast"
+    },
+    {
+      "slide": 7,
+      "cause": "box-on-void desk slab with hard back edge; lamp key does not register"
+    },
+    {
+      "slide": 10,
+      "cause": "relief reads as generic dunes, Cook Inlet coastline not legible"
+    },
+    {
+      "slide": 1,
+      "cause": "no masterful depth: haze and lens depth do not read, monitor flat"
+    },
+    {
+      "slide": 2,
+      "cause": "vessel tree stiff; footer crosses skull rim"
+    }
+  ],
+  "craft_cycle": {
+    "frames": [
+      9,
+      10,
+      7,
+      2,
+      1
+    ],
+    "art_before": 6.5,
+    "art_after": 6.5
+  },
+  "editor_notes": "Clears the round 4 threshold (7.7) at 8.35 with no hard fail; the slide 05 contrast fail from cycle 1 is fixed. Artwork stays the weak spot at 6.5, under the 8.5 craft floor, after the one owed craft cycle: the 09 folders, 07 monitor and 10 relief still read as default 3D. Keep every STAT figure attributed to STAT in replies and call the about 30% figure early and unpublished.",
+  "scorer_agent": "cycle 2"
+}
