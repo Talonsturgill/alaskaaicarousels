@@ -79,6 +79,7 @@ MAX_PDF_BYTES = 15_000_000
 MAX_PDF_PAGES = 80
 SPACING = 1.5           # seconds between notice site requests
 KEEP_CHECKED = 4000     # notice ids remembered as already read
+KEEP_PENDING = 300      # notices still waiting for their detail page
 
 # ---------------------------------------------------------------- classifier
 #
@@ -119,7 +120,6 @@ WEAK_TERMS = [
     ("robotic process automation", r"robotic\s+process\s+automation|\bRPA\b"),
     ("optical character recognition", r"optical\s+character\s+recognition|(?-i:\bOCR\b)"),
     ("speech to text", r"speech[\s-]+to[\s-]+text|speech\s+recognition|voice\s+recognition"),
-    ("transcription", r"\btranscription\b"),
     ("automated license plate reader", r"license\s+plate\s+read\w*|(?-i:\bALPR\b)"),
     ("UiPath", r"\buipath\b"),
     ("Automation Anywhere", r"automation\s+anywhere"),
@@ -281,12 +281,22 @@ def pdf_text(data):
 def sweep_notices(prev, today, out, sleep=time.sleep):
     notices = {n["id"]: n for n in prev.get("notices", [])}
     checked = set(prev.get("checked_ids", []))
+    # Notices the feed showed but the site wouldn't open yet. Kept with what
+    # the feed said about them, so a notice that scrolls out of the newest
+    # hundred before the site lets us in is still read later, and the
+    # routine can read it itself in the meantime.
+    pending = {p["id"]: p for p in prev.get("pending", []) if p["id"] not in checked}
+
+    def finish():
+        out["notices"] = sorted(notices.values(), key=lambda n: -n["id"])
+        out["checked_ids"] = sorted(checked, reverse=True)[:KEEP_CHECKED]
+        out["pending"] = sorted((p for p in pending.values() if p["id"] not in checked),
+                                key=lambda p: -p["id"])[:KEEP_PENDING]
     try:
         items = parse_rss(fetch(OPN_RSS, sleep=sleep))
     except Exception as e:  # noqa: BLE001
         out["failed"].append({"source": "opn-rss", "error": _err(e)})
-        out["notices"] = sorted(notices.values(), key=lambda n: -n["id"])
-        out["checked_ids"] = sorted(checked, reverse=True)[:KEEP_CHECKED]
+        finish()
         return
     out["sources"]["opn_rss"] = {"ok": True, "items": len(items),
                                  "newest_id": max((i["id"] for i in items), default=None)}
@@ -295,19 +305,19 @@ def sweep_notices(prev, today, out, sleep=time.sleep):
     # RSS description is cut short and the solicitation is where the AI
     # language lives. Anything else only if its own title or summary already
     # says AI.
-    todo = []
     for it in items:
-        if it["id"] in checked:
+        if it["id"] in checked or it["id"] in pending:
             continue
         tier, terms, _ = classify(it["title"] + " " + it["description"])
         if it["category"] == "Procurement" or tier:
-            todo.append(it)
+            pending[it["id"]] = dict(it, feed_tier=tier, feed_terms=terms,
+                                     queued=today.isoformat())
         else:
             checked.add(it["id"])
 
     views = atts = 0
-    blocked = False
-    for it in sorted(todo, key=lambda i: -i["id"]):
+    blocked = att_blocked = False
+    for it in sorted(pending.values(), key=lambda i: -i["id"]):
         if views >= MAX_VIEWS or blocked:
             break
         if views:
@@ -323,16 +333,18 @@ def sweep_notices(prev, today, out, sleep=time.sleep):
         except Exception as e:  # noqa: BLE001
             out["failed"].append({"source": "opn-view", "id": it["id"], "error": _err(e)})
             continue
-        checked.add(it["id"])
         if v is None:
+            checked.add(it["id"])
             continue
+        unread = False
         text = " ".join(" ".join([v["title"], v["body"]]).split())
         tier, terms, at = classify(text)
         where, snip = "notice", excerpt(text, at)
         # The solicitation itself, for procurement only.
         if v["category"] == "Procurement":
             for aid in v["attachments"][:3]:
-                if atts >= MAX_ATTACHMENTS or blocked:
+                if atts >= MAX_ATTACHMENTS or att_blocked:
+                    unread = True
                     break
                 atts += 1
                 sleep(SPACING)
@@ -340,10 +352,12 @@ def sweep_notices(prev, today, out, sleep=time.sleep):
                     data = fetch(OPN_ATTACH.format(aid), sleep=sleep, limit=MAX_PDF_BYTES)
                 except urllib.error.HTTPError as e:
                     out["failed"].append({"source": "opn-attachment", "id": aid, "error": _err(e)})
-                    blocked = blocked or e.code == 403
+                    att_blocked = att_blocked or e.code == 403
+                    unread = True
                     continue
                 except Exception as e:  # noqa: BLE001
                     out["failed"].append({"source": "opn-attachment", "id": aid, "error": _err(e)})
+                    unread = True
                     continue
                 if not data.startswith(b"%PDF"):
                     continue
@@ -351,12 +365,18 @@ def sweep_notices(prev, today, out, sleep=time.sleep):
                 if txt is None:
                     out["failed"].append({"source": "opn-attachment", "id": aid,
                                           "error": "pdfminer.six not installed"})
+                    unread = True
                     continue
                 txt = " ".join(txt.split())
                 at_tier, at_terms, at_at = classify(txt)
                 if at_tier and (tier is None or (tier == "weak" and at_tier == "strong")):
                     tier, where, snip = at_tier, f"attachment {aid}", excerpt(txt, at_at)
                 terms = sorted(set(terms) | set(at_terms))
+        # A solicitation the site wouldn't hand over stays pending, unless the
+        # notice already says AI on its own, in which case it is recorded now
+        # and the PDF is read on a later run.
+        if not unread or tier:
+            checked.add(it["id"])
         if not tier:
             continue
         old = notices.get(it["id"], {})
@@ -377,11 +397,10 @@ def sweep_notices(prev, today, out, sleep=time.sleep):
             "excerpt": snip,
             "first_seen": old.get("first_seen", today.isoformat()),
         }
-    if len(todo) > views:
-        out["sources"]["opn_view_deferred"] = len(todo) - views
-    out["sources"]["opn_view"] = {"fetched": views, "attachments": atts, "blocked": blocked}
-    out["notices"] = sorted(notices.values(), key=lambda n: -n["id"])
-    out["checked_ids"] = sorted(checked, reverse=True)[:KEEP_CHECKED]
+    out["sources"]["opn_view"] = {"fetched": views, "attachments": atts,
+                                  "blocked": blocked, "attachments_blocked": att_blocked}
+    finish()
+    out["sources"]["opn_pending"] = len(out["pending"])
 
 
 # ---------------------------------------------------------------- payments
@@ -393,7 +412,7 @@ DESC_LIKES = ["% AI %", "AI %", "% AI", "%(AI)%", "% AI/%", "%/AI %", "% AI-%",
               "%CHAT BOT%", "%COPILOT%", "%CO-PILOT%", "%CHATGPT%", "%OPENAI%",
               "%GENERATIVE%", "%LLM%", "%LANGUAGE MODEL%", "%COMPUTER VISION%",
               "%NEURAL%", "%DEEP LEARN%", "%AGENTIC%", "%PREDICTIVE%",
-              "%FACIAL RECOG%", "%TRANSCRIPTION%", "%SPEECH TO TEXT%",
+              "%FACIAL RECOG%", "%SPEECH TO TEXT%",
               "%ROBOTIC PROCESS%", "%LICENSE PLATE READ%"]
 VENDOR_LIKES = ["%OPENAI%", "%ANTHROPIC%", "%PALANTIR%", "%C3 AI%", "%C3.AI%",
                 "%SCALE AI%", "%DATAROBOT%", "%UIPATH%", "%AUTOMATION ANYWHERE%",
@@ -504,6 +523,7 @@ def candidates(out, record):
     rules = [r.get("payment_match") for r in recs if r.get("payment_match")]
     ignored = set(record.get("not_ai", {}).get("notices", []))
     ignored_pay = set(record.get("not_ai", {}).get("payments", []))
+    not_rules = record.get("not_ai", {}).get("payment_rules", [])
     cands = []
     for n in out["notices"]:
         if n["id"] in have_notices or n["id"] in ignored:
@@ -512,9 +532,17 @@ def candidates(out, record):
                       "title": n["title"], "department": n["department"],
                       "url": n["url"], "terms": n["terms"],
                       "first_seen": n["first_seen"]})
+    for p in out.get("pending", []):
+        if p["id"] in ignored or p["id"] in have_notices:
+            continue
+        cands.append({"type": "unread_notice", "id": p["id"], "tier": p.get("feed_tier") or "unread",
+                      "title": p["title"], "category": p["category"],
+                      "url": f"http://notice.alaska.gov/{p['id']}",
+                      "terms": p.get("feed_terms") or [], "first_seen": p.get("queued")})
     groups = {}
     for p in out["payments"]:
-        if p["key"] in ignored_pay or any(payment_matches(rule, p) for rule in rules):
+        if (p["key"] in ignored_pay or any(payment_matches(rule, p) for rule in rules)
+                or any(payment_matches(rule, p) for rule in not_rules)):
             continue
         g = groups.setdefault((p["vendor"], p["department"], p["description"]),
                               {"type": "payments", "tier": p["tier"], "vendor": p["vendor"],
@@ -548,6 +576,7 @@ def build(today=None, prev=None, record=None, sleep=time.sleep):
         "payments": len(out["payments"]),
         "candidates": len(out["candidates"]),
         "strong_candidates": sum(1 for c in out["candidates"] if c["tier"] == "strong"),
+        "unread_notices": len(out.get("pending", [])),
     }
     return out
 
@@ -613,6 +642,7 @@ def self_test():
     check("nor AIR, TAIL or a name", classify("AIR TAXI TAIL Ai Nguyen")[0] is None)
     check("lower case 'ai' in a word is not", classify("the main domain said")[0] is None)
     check("OCR alone is weak", classify("OCR conversion of files")[0] == "weak")
+    check("a court reporter's transcript is not AI", classify("SOA V BAKER Transcription/Record")[0] is None)
     check("LLM only in capitals", classify("LLM services")[0] == "strong"
           and classify("Kellmer llm")[0] is None)
 
@@ -695,7 +725,6 @@ def self_test():
         bad = build(date(2026, 12, 2), prev=out, record=record, sleep=lambda s: None)
     finally:
         fetch = real
-        pdf_text = real_pdf
     srcs = {f["source"] for f in bad["failed"]}
     check("each failed source is named", {"opn-rss", "checkbook"} <= srcs, str(srcs))
     check("and what was already found is not thrown away",
@@ -717,6 +746,26 @@ def self_test():
     finally:
         fetch = real
     check("one detail request then stop", sum("View.aspx" in h for h in hits) == 1, str(len(hits)))
+    fetch = walled
+    try:
+        walled_out = build(date(2026, 12, 3), prev={}, record=record, sleep=lambda s: None)
+    finally:
+        fetch = real
+    check("and every notice it couldn't open is kept to read later",
+          {300003, 300002, 299999, 299998} <= {p["id"] for p in walled_out["pending"]},
+          str([p["id"] for p in walled_out["pending"]]))
+    check("which the routine sees as unread candidates",
+          sum(c["type"] == "unread_notice" for c in walled_out["candidates"]) == 4)
+    fetch = fake
+    try:
+        later = build(date(2026, 12, 4), prev=walled_out, record=record, sleep=lambda s: None)
+    finally:
+        fetch = real
+    check("once the site lets us in, the backlog is read and cleared",
+          not later["pending"] and 300003 in {n["id"] for n in later["notices"]},
+          str([p["id"] for p in later["pending"]]))
+
+    pdf_text = real_pdf
 
     print("it can't touch the published record")
     whole = open(os.path.abspath(__file__)).read()

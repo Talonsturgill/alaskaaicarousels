@@ -501,12 +501,14 @@ of this overrides the three things CLAUDE.md says stop and ask.
 19. THE CRON-WRITTEN NUMBERS ARE NOT YOURS. `ledger/gaswatch.jsonl`,
    `ledger/gaswatch_eia.json`, `ledger/power.json`,
    `ledger/power_utility.json`, `ledger/watch.json`,
+   `ledger/agency_watch.json`, `scripts/agency_watch.py`,
    `config/gaswatch_model.json`,
    `config/gaswatch_hdd_history.json`, `scripts/gaswatch_collect.py`,
    `scripts/gaswatch_eia.py`, `scripts/power_collect.py`,
    `scripts/power_utility.py` and
    `scripts/docket_watch.py` are written by cron jobs and by deliberate
-   human refits. You READ watch.json in Phase 3.5 and you never write it. A run that edits any of them is corrupting a published
+   human refits. You READ watch.json and agency_watch.json in Phase 3.5 and
+   you never write either. A run that edits any of them is corrupting a published
    time series that cannot be rebuilt, because CINGSA keeps no archive.
    Editorial edits are limited to PRESENTATION (`scripts/gaswatch_build.py`
    HTML and CSS, `site_build.gas_watch_page`, `scripts/power_panel.py`). The
@@ -721,7 +723,11 @@ entry's entities and keywords in full), and its beat:
   aviation, oil & gas, SAR, drones, autonomous vessels, mining.
 - **Beat D — Policy & money:** state/federal AI policy touching AK,
   legislature, RCA, congressional delegation, grants, procurement,
-  defense contracts.
+  defense contracts. Hand this scout the `candidates` from
+  `ledger/agency_watch.json` (Phase 3.5 step 6) as leads: each is an Alaska
+  state notice or checkbook payment that names AI, found by our own sweep
+  and reported by nobody yet. A verified one is an original story, the
+  strongest kind this publication has.
 - **Beat E — Robotics & national-with-AK-teeth:** robotics deployments;
   national/global AI stories whose CONCRETE Alaska impact is provable.
 - **Beat F — Community signal:** what Alaskans are actually discussing
@@ -996,6 +1002,48 @@ Right after claims:
    (`docket_build.map_svg`, `site_build.py`), never a reason to leave the item
    out of the record.
 
+6. THE AGENCY AI RECORD (owner, November 30th, 2026). How Alaska state
+   agencies buy and use AI, ALASKA ONLY. Two files:
+
+       ledger/agency_watch.json   cron-written, four times a day, by
+                                  scripts/agency_watch.py. READ ONLY.
+       ledger/agency_ai.json      the verified record behind /agency-ai/.
+                                  Yours to edit, after reading the source.
+
+   The sweep reads every new Alaska Online Public Notices item, opens the
+   solicitation PDF behind each procurement notice, and queries Checkbook
+   Alaska (Socrata dataset qdjq-crxc) for payments whose description or
+   vendor names AI. Its `candidates` are leads in three kinds:
+
+   `notice` is a state notice whose own text or solicitation names AI.
+   Open the notice (http://notice.alaska.gov/<id>) and its attachments,
+   read the AI language in full, and decide. If it is a real AI purchase,
+   pilot, policy or rule, add a record to `ledger/agency_ai.json` with the
+   notice id in `notice_ids`. If it is not (an acronym, a passing mention),
+   add the id to `not_ai.notices` so it stops coming back.
+
+   `payments` is a group of checkbook lines that name AI and that no record
+   covers. Read the description, check the vendor, and either add a
+   `spending` record with a `payment_match` rule (vendor, department,
+   description_contains) so its total recomputes from the checkbook on
+   every build, or add a `not_ai.payment_rules` entry saying why it isn't
+   AI. Never type a payment amount the checkbook doesn't show.
+
+   `unread_notice` is a procurement notice the state's bot protection
+   wouldn't let the sweep open. Read it yourself when you can and treat it
+   like a `notice`. The sweep keeps trying on its own, so leaving one is fine.
+
+   Every record needs: id, title, kind (rfi, rfp, contract, spending, pilot,
+   policy, cooperative, regulation), agency, status (open, closed, awarded,
+   active, announced, unknown), a plain English summary where every fact
+   is in a cited source, sources, first_seen, last_updated and a dated
+   history line. House style applies to every word (no colons, semicolons,
+   em dashes, "cannot", "gap", "matters" or "pattern"). Validate with
+   `python3 scripts/agency_build.py` before you commit. A new record is a
+   story candidate for Phase 4, and a verified state AI purchase nobody else
+   has reported outranks a re-reported national story. If `failed` names a
+   source, say so in the ship note, as with watch.json.
+
 The site itself is rebuilt at ship time (Phase 11); this phase only
 maintains the data.
 
@@ -1037,6 +1085,9 @@ in CLAUDE.md applies only to a diagnosed collector/workflow defect):
     ledger/power_utility.json       what each utility charges, annual
     ledger/watch.json               the docket watch queue. READ in 3.5,
                                     never written by a run
+    ledger/agency_watch.json        the agency AI sweep (state notices and
+                                    checkbook). READ in 2 and 3.5, never
+                                    written by a run
 
 Those are written by cron jobs and deliberate human refits. Never repair a
 missing measurement by typing a plausible value into a ledger. Follow the

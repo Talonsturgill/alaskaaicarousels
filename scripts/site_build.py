@@ -47,6 +47,7 @@ import ask_corpus           # the answering corpus behind the docket's ask box
 import ask_pack             # the same record as prose, for the written answer lane
 import news_headlines      # bounded Alaska headlines and homepage carousel
 import ask_answers          # the query index and smart views the page ships with
+import agency_build as ab   # how Alaska state agencies buy and use AI
 
 REPO = Path(__file__).resolve().parents[1]
 RAW = "https://raw.githubusercontent.com/Talonsturgill/alaskaaicarousels/main"
@@ -460,8 +461,10 @@ def nav(prefix, active):
     # on a scale of months and the physical system on a scale of days. Added to
     # the top nav on the maintainer's call, 2026-08-05, over the build brief's
     # footer-first guidance.
+    # AGENCIES is the state's own AI buying and use, added 2026-11-30 beside
+    # the other two records the site keeps.
     links = [("", "HOME"), ("docket/", "DOCKET"), ("gas-watch/", "GAS WATCH"),
-             ("archive/", "ARTICLES"), ("videos/", "VIDEOS"),
+             ("agency-ai/", "AGENCIES"), ("archive/", "ARTICLES"), ("videos/", "VIDEOS"),
              ("services/", "SERVICES"), ("about/", "ABOUT")]
     on = ' class="on"'
     # An empty `active` must light nothing, because every string starts with
@@ -9850,7 +9853,7 @@ def touch_icon(out):
         (REPO / "assets/site/apple-touch-icon.png").read_bytes())
 
 
-def sitemap(site_url, runs, today, decisions=None):
+def sitemap(site_url, runs, today, decisions=None, agency_records=None):
     """Truthful lastmod only: home, videos, docket, and archive genuinely
     change every build (new deck, new dispatch video, docket updates), deck
     pages carry their publish date, and services/about omit lastmod rather
@@ -9879,6 +9882,13 @@ def sitemap(site_url, runs, today, decisions=None):
     for it in (decisions or []):
         entries.append(f"<url><loc>{site_url}/docket/{it['id']}/</loc>"
                        f"<lastmod>{it['last_updated']}</lastmod></url>")
+    # The agency AI tracker. Its index changes with every sweep, and each record
+    # carries the date it was last checked against its source.
+    if agency_records is not None:
+        entries.append(f"<url><loc>{site_url}/agency-ai/</loc><lastmod>{iso}</lastmod></url>")
+        for rec in agency_records:
+            entries.append(f"<url><loc>{site_url}/agency-ai/{rec['id']}/</loc>"
+                           f"<lastmod>{rec['last_updated']}</lastmod></url>")
     for u in ("data/", "questions/", "privacy/"):
         entries.append(f"<url><loc>{site_url}/{u}</loc><lastmod>{iso}</lastmod></url>")
     return ('<?xml version="1.0" encoding="UTF-8"?>'
@@ -10252,6 +10262,11 @@ def build(today, out_dir, site_url=None, domain="", run_date=None):
     for _it in docket[0]:
         pages[f"docket/{_it['id']}/index.html"] = decision_page(
             today, site_url, _it, runs, beats_for_item.get(_it["id"]) or [])
+    # How Alaska state agencies buy and use AI. Built here, not beside the
+    # gates, so its pages pass the same punctuation and colon checks.
+    agency_pages, agency_feed, agency_records = ab.pages(
+        today, site_url, page, esc, house, db.fail)
+    pages.update(agency_pages)
 
     # The shared bundle, written once and linked by every page. FONTPREFIX is
     # empty because relative url() in a stylesheet resolves against the
@@ -10401,7 +10416,9 @@ def build(today, out_dir, site_url=None, domain="", run_date=None):
     # a red build rather than a wrong answer discovered by a reader.
     ask_pack.write(str(out / "ask-pack.json"), today=today, site_url=site_url)
     touch_icon(out)
-    (out / "sitemap.xml").write_text(sitemap(site_url, runs, today, docket[0]))
+    (out / "sitemap.xml").write_text(sitemap(site_url, runs, today, docket[0],
+                                             agency_records))
+    (out / "agency-ai.json").write_text(agency_feed)
     (out / "robots.txt").write_text(
         "User-agent: *\nAllow: /\n\n"
         "# AI answer engines and their crawlers are welcome to read and cite this site.\n"
