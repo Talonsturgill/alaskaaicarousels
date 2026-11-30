@@ -1,0 +1,167 @@
+{
+ "edition_id": "2026-11-29",
+ "checked_utc": "2026-11-30T09:02Z",
+ "notes": [
+  "Feed photos are JPEG conversions of the released WebP at 2160x2700, same pixels.",
+  "Story frames are the released slides scaled to 1080x1350 and centred unclipped on 1080x1920 in the slide corner colour; no link stickers.",
+  "Facebook was held until after 09:00Z so yesterday's posts had left the provider's 25-per-24-hour window; history showed 4 Facebook posts in the window before uploading 11.",
+  "LinkedIn website CTA is in the native first comment only; the comment was read back with the brand organization as author.",
+  "Gmail draft r5875208755013874131 created through the connector (which now authenticates as the owner's personal Gmail, not docket@alaskaaihq.com), addressed to docket@alaskaaihq.com."
+ ],
+ "destinations": {
+  "linkedin/feed/0": {
+   "state": "PUBLISHED",
+   "request_id": "d921625fc6ad44ff8fdaf6857ba4d48c",
+   "post_id": "urn:li:ugcPost:7533078782648369153",
+   "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7533078782648369153/",
+   "first_comment": {
+    "state": "PUBLISHED",
+    "comment_urn": "urn:li:comment:(urn:li:ugcPost:7533078782648369153,7533078828181532672)",
+    "author": "urn:li:organization:117084989",
+    "text": "Every source behind this carousel, and the public record of every AI decision in Alaska, at https://alaskaaihq.com/"
+   }
+  },
+  "instagram/feed/0": {
+   "state": "PUBLISHED",
+   "request_id": "0b92d5a11acb4936b25ecf3d87359788",
+   "post_id": "17932069455441084",
+   "url": "https://www.instagram.com/p/DgW8AzhDEqN/"
+  },
+  "facebook/feed/0": {
+   "state": "PUBLISHED",
+   "request_id": "220a504431fc4960bba06eefb2dcae07",
+   "post_id": "2003130316607965_1175735918753538",
+   "url": "https://www.facebook.com/2003130316607965_1175735918753538"
+  },
+  "tiktok/feed/0": {
+   "state": "PUBLISHED",
+   "request_id": "fe4b0a08e346475ebf142a145d5c912a",
+   "post_id": "7713872832253545741",
+   "url": "https://www.tiktok.com/@alaskaai_/video/7713872832253545741"
+  },
+  "instagram/story/0": {
+   "state": "PUBLISHED",
+   "request_id": "d58b032892de4902ae2a7ca946116ad0",
+   "post_id": "17996208486098962",
+   "url": "https://www.instagram.com/stories/alaskaai_/"
+  },
+  "instagram/story/1": {
+   "state": "PUBLISHED",
+   "request_id": "f7393649a5c3479dbfc35f32c02909e9",
+   "post_id": "18511435759099898",
+   "url": "https://www.instagram.com/stories/alaskaai_/"
+  },
+  "instagram/story/2": {
+   "state": "PUBLISHED",
+   "request_id": "85e547dbda42480dab7fccdce2528637",
+   "post_id": "17944818078397605",
+   "url": "https://www.instagram.com/stories/alaskaai_/"
+  },
+  "instagram/story/3": {
+   "state": "PUBLISHED",
+   "request_id": "c94df7a81e114ed9be723a505521d49a",
+   "post_id": "18152385145604475",
+   "url": "https://www.instagram.com/stories/alaskaai_/"
+  },
+  "instagram/story/4": {
+   "state": "PUBLISHED",
+   "request_id": "691130ff4c4a42a8b712f83634612cb7",
+   "post_id": "18147468523718211",
+   "url": "https://www.instagram.com/stories/alaskaai_/"
+  },
+  "instagram/story/5": {
+   "state": "PUBLISHED",
+   "request_id": "65a336a6991041698ef417da08b23c84",
+   "post_id": "18127047508912043",
+   "url": "https://www.instagram.com/stories/alaskaai_/"
+  },
+  "instagram/story/6": {
+   "state": "PUBLISHED",
+   "request_id": "61b4a5e5a18a49af8c06b9caf45e9977",
+   "post_id": "18115069511186653",
+   "url": "https://www.instagram.com/stories/alaskaai_/"
+  },
+  "instagram/story/7": {
+   "state": "PUBLISHED",
+   "request_id": "2ff31e602db7476a94fa6c452a96af28",
+   "post_id": "17905880061374580",
+   "url": "https://www.instagram.com/stories/alaskaai_/"
+  },
+  "instagram/story/8": {
+   "state": "PUBLISHED",
+   "request_id": "f07af3cff81046eeab41619c0b732234",
+   "post_id": "18137355077510049",
+   "url": "https://www.instagram.com/stories/alaskaai_/"
+  },
+  "instagram/story/9": {
+   "state": "PUBLISHED",
+   "request_id": "2f2aadddb15e409597d489fa5375dd4e",
+   "post_id": "18163318066505202",
+   "url": "https://www.instagram.com/stories/alaskaai_/"
+  },
+  "facebook/story/0": {
+   "state": "PUBLISHED",
+   "request_id": "e85c31960400427da0ecfd79318c3196",
+   "post_id": "2332446490814412",
+   "url": null
+  },
+  "facebook/story/1": {
+   "state": "PUBLISHED",
+   "request_id": "6220faefdc1640789f2026fc9c19be46",
+   "post_id": "1926327355381424",
+   "url": null
+  },
+  "facebook/story/2": {
+   "state": "PUBLISHED",
+   "request_id": "76d512c5124d49f0862fcfb1119b885e",
+   "post_id": "1866144798200298",
+   "url": null
+  },
+  "facebook/story/3": {
+   "state": "PUBLISHED",
+   "request_id": "1ebaa6b20a6c4962a5cfbddc4c8e5b24",
+   "post_id": "1340523814815296",
+   "url": null
+  },
+  "facebook/story/4": {
+   "state": "PUBLISHED",
+   "request_id": "fdd65234302946dd9c71d21b8e1db37d",
+   "post_id": "1682542046655424",
+   "url": null
+  },
+  "facebook/story/5": {
+   "state": "PUBLISHED",
+   "request_id": "532f48547384429c8db4608a9a8a7aef",
+   "post_id": "1185410994015475",
+   "url": null
+  },
+  "facebook/story/6": {
+   "state": "PUBLISHED",
+   "request_id": "952ca6043c974126a1c6a94ae8e0379d",
+   "post_id": "1468758568693108",
+   "url": null
+  },
+  "facebook/story/7": {
+   "state": "PUBLISHED",
+   "request_id": "53555dcf05f7425c95b49c2f4f345a77",
+   "post_id": "1728928298941284",
+   "url": null
+  },
+  "facebook/story/8": {
+   "state": "PUBLISHED",
+   "request_id": "7be0653052b448fc9da81232b95b260f",
+   "post_id": "1131904619559834",
+   "url": null
+  },
+  "facebook/story/9": {
+   "state": "PUBLISHED",
+   "request_id": "6e340bd510d44fac82a63ee7f12f0f93",
+   "post_id": "1097763346620548",
+   "url": null
+  },
+  "youtube/feed/0": {
+   "state": "NOT_APPLICABLE",
+   "note": "YouTube does not accept an image carousel through this flow"
+  }
+ }
+}
