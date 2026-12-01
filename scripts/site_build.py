@@ -486,18 +486,58 @@ def nav(prefix, active):
 </nav>"""
 
 
-def subscribe_html():
-    """Native signup form posting straight to Buttondown, styled to house."""
-    return """<h2 data-reveal id="alerts">Deadline alerts, in your inbox</h2>
-<p class="sub" data-reveal>One email when a public comment window opens or a decision is about
-to land. Nothing else, ever. Unsubscribe any time.</p>
-<form class="subscribe" data-reveal action="https://buttondown.com/api/emails/embed-subscribe/AlaskaAI"
+def alert_history():
+    """The alerts this list has actually sent, newest first, read from the
+    no-repeat ledger docket_alerts.py writes. One email can clear several
+    ledger keys, so an email is a distinct (date, subject) pair."""
+    try:
+        sent = json.loads((REPO / "ledger/alerts.json").read_text()).get("sent") or []
+    except (OSError, ValueError):
+        return []
+    emails = sorted({(e.get("sent_on") or "", e.get("subject") or "") for e in sent
+                     if e.get("sent_on") and e.get("subject")}, reverse=True)
+    return emails
+
+
+# The step most sign-ups never took (December 1st, 2026). Buttondown runs a
+# double opt-in, both of the list's first two sign-ups never clicked the confirm
+# link, and the first automatic cleanup removed them. The form said nothing about
+# that email, so readers had no reason to look for it. This line tells them.
+CONFIRM_NOTE = ("Next you get one confirm email from Buttondown. Click its link or the alerts "
+                "never start. Not in your inbox in a minute? Check Promotions or spam.")
+
+
+def subscribe_form():
+    """The one signup form. Posts straight to Buttondown."""
+    return f"""<form class="subscribe" data-reveal action="https://buttondown.com/api/emails/embed-subscribe/AlaskaAI"
 method="post" target="_blank">
   <label class="vh" for="bd-email">Your email</label>
   <input type="email" name="email" id="bd-email" required placeholder="you@example.com"
   autocomplete="email">
   <button class="cta gold" type="submit">GET ALERTS</button>
-</form>"""
+</form>
+<p class="sub confirmnote" data-reveal>{CONFIRM_NOTE}</p>"""
+
+
+def subscribe_html(compact=False):
+    """Native signup form posting straight to Buttondown, styled to house.
+
+    compact is the version that closes an article or a decision page, where a
+    reader who just finished one story is the likeliest to want the next."""
+    if compact:
+        return f"""<h2 data-reveal id="alerts">Get the next deadline before it passes</h2>
+<p class="sub" data-reveal>One email when a public comment window opens or an Alaska AI
+decision is about to land. Free. Nothing else, ever. Unsubscribe any time.</p>
+{subscribe_form()}"""
+    emails = alert_history()
+    since = ""
+    if emails:
+        since = (f" {len(emails)} alerts since {esc(pretty_date(emails[-1][0]))}, "
+                 f"the latest on {esc(pretty_date(emails[0][0]))}.")
+    return f"""<h2 data-reveal id="alerts">Deadline alerts, in your inbox</h2>
+<p class="sub" data-reveal>One email when a public comment window opens or a decision is about
+to land.{since} Nothing else, ever. Unsubscribe any time.</p>
+{subscribe_form()}"""
 
 
 def scan_html():
@@ -1126,6 +1166,7 @@ font-family:JBMono,monospace;font-size:13.5px;letter-spacing:.03em;transition:bo
 .subscribe input[type=email]::placeholder,.subscribe input[type=text]::placeholder{color:#728aad;}
 .subscribe input[type=email]:focus,.subscribe input[type=text]:focus{border-color:var(--gold);outline:none;}
 .subscribe .cta{border:none;cursor:pointer;font-family:JBMono,monospace;}
+.confirmnote{font-size:13px;opacity:.8;margin-top:10px;max-width:560px;}
 .fineprint{font-family:JBMono,monospace;font-size:11px;color:#728bac;
 letter-spacing:.08em;margin-top:14px;}
 .fineprint a{color:var(--mute);text-decoration:none;border-bottom:1px solid rgba(141,162,190,.3);}
@@ -7310,6 +7351,7 @@ width="960" height="480" alt="" aria-hidden="true" loading="lazy" decoding="asyn
   <a class="cta gold" href="docket/">DOCKET</a>
   <a class="cta ghost" href="archive/">ARTICLES</a>
   <a class="cta ghost" href="videos/">VIDEOS</a>
+  <a class="cta ghost" href="subscribe/">GET ALERTS</a>
 </div>
 {stats}
 {home_ask_html(len(live) + len(done))}
@@ -7855,6 +7897,7 @@ JSON</a>, item id <code>{esc(it["id"])}</code>.</p>
         extra_ld += f'<script type="application/ld+json">{ld_json(qa_ld)}</script>'
 
     body += beat_line(beats, prefix, "This decision is tracked on")
+    body += subscribe_html(compact=True)
     desc = (f"{it['title']}. Who decides, when it lands, and whether the public "
             f"gets a say. Sourced and updated daily by Alaska AI.")[:155]
     return page(f"{it['title']} - Alaska AI Docket", desc, body, prefix, "docket",
@@ -8409,6 +8452,7 @@ def deck_page(today, site_url, r, beats=()):
 {story_html}
 {claims_html_block}"""
     body += beat_line(beats, "../../", "This article is on")
+    body += subscribe_html(compact=True)
     ld = {"@context": "https://schema.org", "@type": "NewsArticle",
           "headline": r["title"], "datePublished": r["date"],
           "dateModified": r["date"],
@@ -9681,6 +9725,41 @@ every observation.</p>
                 body, "../", "scanner", today, site_url, "scan/", ld=ld)
 
 
+def subscribe_page(today, site_url):
+    """alaskaaihq.com/subscribe/, the one link the daily posts point at. A
+    homepage is a menu, and a reader arriving from a post wants one thing.
+    Every line here is checkable from the alerts ledger or the docket."""
+    emails = alert_history()
+    recent = "".join(
+        f'<li><b>{esc(pretty_date(d))}</b> {esc(subj)}</li>' for d, subj in emails[:5])
+    count_line = ""
+    if emails:
+        count_line = (f"<p class=\"prose\" data-reveal>{len(emails)} alerts since "
+                      f"{esc(pretty_date(emails[-1][0]))}. The latest five.</p>"
+                      f"<ul class=\"prose\" data-reveal>{recent}</ul>")
+    body = f"""<div class="hero" style="min-height:auto;padding-top:9vh">
+<h1>Know before <em>Alaska</em> decides</h1>
+<p class="tag">One email when the public can still weigh in on an AI, data center or
+power decision in Alaska, or when a vote is about to land.</p>
+{subscribe_form()}
+</div>
+<h2 data-reveal>What you get</h2>
+<p class="prose" data-reveal>Alaska AI tracks every AI infrastructure decision in the
+state on <a class="proselink" href="../docket/">the docket</a>. When a comment window
+opens or a decision is two days out, you get one short email with what it is, the date,
+how the public can weigh in, and the source. Several in one day still arrive as one email.</p>
+{count_line}
+<h2 data-reveal>What you don't get</h2>
+<p class="prose" data-reveal>No daily digest, no promotions, no sales follow up. Your
+address sits with our newsletter provider and is used for these alerts only. One click
+unsubscribes. The details are on the <a class="proselink" href="../privacy/">privacy page</a>.</p>"""
+    return page("Alaska AI Deadline Alerts - Know Before Alaska Decides",
+                "One free email when a public comment window opens on an Alaska AI, data "
+                "center or power decision, or when a vote is about to land.",
+                body, "../", "", today, site_url, "subscribe/",
+                crumbs=[("Alaska AI", ""), ("Deadline alerts", "subscribe/")])
+
+
 def about_page(today, site_url):
     body = f"""<div class="hero editorial-row" style="min-height:auto;padding-top:9vh">
 <div>
@@ -9799,7 +9878,7 @@ def sitemap(site_url, runs, today, decisions=None, agency_records=None):
     # contact/ sits with the static pages, no lastmod, because it changes when
     # the copy changes and not on a build. contact/thanks/ is deliberately
     # absent: it is noindex, and a confirmation page is not a search result.
-    for u in fresh + ("services/", "scan/", "contact/", "about/"):
+    for u in fresh + ("services/", "scan/", "contact/", "about/", "subscribe/"):
         lm = f"<lastmod>{iso}</lastmod>" if u in fresh else ""
         entries.append(f"<url><loc>{site_url}/{u}</loc>{lm}</url>")
     for t in TOPICS:
@@ -10198,6 +10277,7 @@ def build(today, out_dir, site_url=None, domain="", run_date=None):
                                         gas_series, gas_model)
     pages["questions/index.html"] = questions_page(today, site_url, docket)
     pages["privacy/index.html"] = privacy_page(today, site_url)
+    pages["subscribe/index.html"] = subscribe_page(today, site_url)
     for _it in docket[0]:
         pages[f"docket/{_it['id']}/index.html"] = decision_page(
             today, site_url, _it, runs, beats_for_item.get(_it["id"]) or [])

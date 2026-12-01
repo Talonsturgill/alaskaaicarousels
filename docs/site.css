@@ -577,6 +577,7 @@ font-family:JBMono,monospace;font-size:13.5px;letter-spacing:.03em;transition:bo
 .subscribe input[type=email]::placeholder,.subscribe input[type=text]::placeholder{color:#728aad;}
 .subscribe input[type=email]:focus,.subscribe input[type=text]:focus{border-color:var(--gold);outline:none;}
 .subscribe .cta{border:none;cursor:pointer;font-family:JBMono,monospace;}
+.confirmnote{font-size:13px;opacity:.8;margin-top:10px;max-width:560px;}
 .fineprint{font-family:JBMono,monospace;font-size:11px;color:#728bac;
 letter-spacing:.08em;margin-top:14px;}
 .fineprint a{color:var(--mute);text-decoration:none;border-bottom:1px solid rgba(141,162,190,.3);}

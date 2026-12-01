@@ -183,6 +183,17 @@ class RestTests(unittest.TestCase):
         self.assertNotIn('alaskaaihq.com', fields['description'].lower())
         self.assertNotIn('async_upload', fields)
 
+    def test_default_link_comment_asks_for_the_email(self):
+        # Owner, December 1st, 2026. The default comment points at the alerts
+        # signup, tagged by platform so the site's counter can attribute it.
+        for platform, code in (('facebook', 'fb'), ('instagram', 'ig'), ('youtube', 'yt')):
+            m = manifest(platform, 'video', repo='alaska-ai-weekly')
+            if platform == 'youtube':
+                m['options']['youtube_description'] = 'Released daily edition'
+            comment = rest.build(m)[1]['first_comment']
+            self.assertIn('https://alaskaaihq.com/subscribe/?c=' + code, comment)
+            self.assertNotIn(':', comment.replace('https://', ''))
+
     def test_document_fallback_comment_must_be_effective(self):
         m = manifest('linkedin', 'document', repo='alaskaaicarousels')
         m['options']['first_comment'] = m['options'].pop('linkedin_first_comment')
