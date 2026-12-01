@@ -6,314 +6,1779 @@
   "license": "https://creativecommons.org/licenses/by/4.0/",
   "license_label": "CC BY 4.0",
   "attribution": "Alaska AI, https://alaskaaihq.com",
-  "source": "Alaska State Legislature, journals and bill pages (www.akleg.gov). Seeded by hand while BASIS was returning errors.",
-  "last_success": null,
+  "source": "Alaska State Legislature, BASIS (www.akleg.gov)",
+  "last_success": "2026-12-01T23:39:36Z",
   "failed_today": [
     {
-      "source": "basis bills 34",
-      "error": "HTTP 526 from the Legislature's data service on November 29th and 30th, 2026"
+      "source": "text HB 354 A",
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "source": "text HCR 29 Z",
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "source": "text HJR 30 A",
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "source": "text SB 117 A",
+      "error": "HTTP Error 429: Too Many Requests"
+    },
+    {
+      "source": "text SCR 32 Z",
+      "error": "HTTP Error 429: Too Many Requests"
     }
   ],
-  "count": 9,
+  "count": 15,
   "moved": [],
   "bills": [
-    {
-      "id": "34-sb-2",
-      "session": 34,
-      "number": "SB 2",
-      "short_title": "AI, DEEPFAKES, CYBERSECURITY, DATA XFERS",
-      "long_title": "",
-      "kind": "ai",
-      "stage": "ended",
-      "status": "",
-      "status_date": null,
-      "sponsors": [
-        {
-          "name": "Hughes",
-          "title": "Senator",
-          "party": "",
-          "district": "",
-          "prime": true
-        }
-      ],
-      "committee": null,
-      "subjects": [],
-      "next_hearing": null,
-      "tracked_because": [
-        "title"
-      ],
-      "actions": [
-        {
-          "date": "2025-01-10",
-          "chamber": "",
-          "text": "Prefile released",
-          "code": "",
-          "seq": ""
-        },
-        {
-          "date": "2025-04-29",
-          "chamber": "S",
-          "text": "Heard and held in Senate State Affairs",
-          "code": "",
-          "seq": ""
-        }
-      ],
-      "versions": [],
-      "url": "https://www.akleg.gov/basis/Bill/Detail/34?Root=SB2",
-      "first_seen": "2026-11-30",
-      "last_read": null,
-      "page": "https://alaskaaihq.com/bills/34-sb-2/",
-      "summary": "SB 2 would require a disclaimer on any election ad that uses a deepfake of a candidate or ballot proposition, and it would let a harmed candidate or proposition group sue or ask a court to stop the ad. It would also set rules for state agencies that use artificial intelligence to make decisions that affect a person's legal rights, job, money, health or license. The state would keep a public list of those systems, and agencies would have to review them at least every two years, tell people who are affected, get consent before using sensitive personal data, and offer an appeal with a human reviewer. Agencies couldn't move a person's data to another state agency without telling that person, unless another law requires it.",
-      "summary_version": "A"
-    },
-    {
-      "id": "34-sb-33",
-      "session": 34,
-      "number": "SB 33",
-      "short_title": "SYNTHETIC MEDIA: LIABILITY; ELECTIONS",
-      "long_title": "",
-      "kind": "ai",
-      "stage": "ended",
-      "status": "",
-      "status_date": null,
-      "sponsors": [
-        {
-          "name": "Cronk",
-          "title": "Senator",
-          "party": "",
-          "district": "",
-          "prime": true
-        }
-      ],
-      "committee": null,
-      "subjects": [],
-      "next_hearing": null,
-      "tracked_because": [
-        "title"
-      ],
-      "actions": [
-        {
-          "date": "2025-04-29",
-          "chamber": "S",
-          "text": "Heard and held in Senate State Affairs",
-          "code": "",
-          "seq": ""
-        }
-      ],
-      "versions": [],
-      "url": "https://www.akleg.gov/basis/Bill/Detail/34?Root=SB33",
-      "first_seen": "2026-11-30",
-      "last_read": null,
-      "page": "https://alaskaaihq.com/bills/34-sb-33/",
-      "summary": "SB 33 would bar anyone from knowingly using synthetic media in a campaign ad meant to influence an election. A person harmed by the ad could sue the person who made it, anyone who spread it knowing it held synthetic media, or anyone who removed its disclosure label, and could ask a court to block it. Adding a clear label saying the image, video or audio has been manipulated would be a defense, and so would satire or parody. The bill would also treat a defamation claim based on synthetic media as defamation per se, and it wouldn't hold online services, internet providers or broadcasters liable for carrying someone else's ad.",
-      "summary_version": "A"
-    },
-    {
-      "id": "34-hcr-3",
-      "session": 34,
-      "number": "HCR 3",
-      "short_title": "AI LEGISLATIVE TASK FORCE",
-      "long_title": "",
-      "kind": "ai",
-      "stage": "ended",
-      "status": "",
-      "status_date": null,
-      "sponsors": [
-        {
-          "name": "Rauscher",
-          "title": "Representative",
-          "party": "",
-          "district": "",
-          "prime": true
-        }
-      ],
-      "committee": null,
-      "subjects": [],
-      "next_hearing": null,
-      "tracked_because": [
-        "title"
-      ],
-      "actions": [
-        {
-          "date": "2025-02-26",
-          "chamber": "H",
-          "text": "Read the first time and referred to committee",
-          "code": "",
-          "seq": ""
-        },
-        {
-          "date": "2025-04-10",
-          "chamber": "H",
-          "text": "Moved out of House Community and Regional Affairs, referred to House Finance",
-          "code": "",
-          "seq": ""
-        }
-      ],
-      "versions": [],
-      "url": "https://www.akleg.gov/basis/Bill/Detail/34?Root=HCR3",
-      "first_seen": "2026-11-30",
-      "last_read": null,
-      "page": "https://alaskaaihq.com/bills/34-hcr-3/",
-      "summary": "HCR 3 would set up a Joint Legislative Task Force on Artificial Intelligence made up of three senators and four House members. The group would study how state government uses AI and what it costs, economic chances like startups, data centers and tech hubs, ethical, legal and privacy concerns including AI generated images, and the effects on Alaska jobs and training. It would recommend policies and laws for safe and responsible AI use and draft a long range plan and suggested budgets. The resolution called for a final report by the end of January 2026, and the task force would end soon after.",
-      "summary_version": "B"
-    },
     {
       "id": "34-hb-47",
       "session": 34,
       "number": "HB 47",
-      "short_title": "GENERATED OBSCENE CHLD SEX ABUSE MATERIAL",
-      "long_title": "",
+      "short_title": "CHLD SEX ABUSE MAT; GEN IMAGES; SOC MEDIA",
+      "long_title": "An Act relating to distribution of a forged digital likeness; relating to crime and criminal procedure; relating to distribution of a generated sexual depiction; relating to generated obscene child sexual abuse material; relating to teaching certificates; relating to licensing of school bus drivers; relating to civil penalties for an organization that facilitates the generation of child sexual abuse material; relating to social media and minors; and providing for an effective date.",
       "kind": "ai",
       "stage": "ended",
-      "status": "",
-      "status_date": null,
+      "status": "(S) JUD",
+      "status_date": "2026-04-10",
       "sponsors": [
         {
-          "name": "Vance",
+          "name": "Sarah Vance",
           "title": "Representative",
-          "party": "",
-          "district": "",
+          "party": "R",
+          "district": "6",
           "prime": true
+        },
+        {
+          "name": "Jubilee Underwood",
+          "title": "Representative",
+          "party": "R",
+          "district": "27",
+          "prime": false
+        },
+        {
+          "name": "Jamie Allard",
+          "title": "Representative",
+          "party": "R",
+          "district": "23",
+          "prime": false
+        },
+        {
+          "name": "Kevin McCabe",
+          "title": "Representative",
+          "party": "R",
+          "district": "30",
+          "prime": false
+        },
+        {
+          "name": "Mia Costello",
+          "title": "Representative",
+          "party": "R",
+          "district": "15",
+          "prime": false
+        },
+        {
+          "name": "Steve St. Clair",
+          "title": "Representative",
+          "party": "R",
+          "district": "26",
+          "prime": false
+        },
+        {
+          "name": "Mike Prax",
+          "title": "Representative",
+          "party": "R",
+          "district": "33",
+          "prime": false
+        },
+        {
+          "name": "DeLena Johnson",
+          "title": "Representative",
+          "party": "R",
+          "district": "25",
+          "prime": false
+        },
+        {
+          "name": "Julie Coulombe",
+          "title": "Representative",
+          "party": "R",
+          "district": "11",
+          "prime": false
+        },
+        {
+          "name": "Frank Tomaszewski",
+          "title": "Representative",
+          "party": "R",
+          "district": "34",
+          "prime": false
+        },
+        {
+          "name": "Ashley Carrick",
+          "title": "Representative",
+          "party": "D",
+          "district": "35",
+          "prime": false
+        },
+        {
+          "name": "Alyse Galvin",
+          "title": "Representative",
+          "party": "N",
+          "district": "14",
+          "prime": false
+        },
+        {
+          "name": "Andy Josephson",
+          "title": "Representative",
+          "party": "D",
+          "district": "13",
+          "prime": false
+        },
+        {
+          "name": "Jesse Bjorkman",
+          "title": "Senator",
+          "party": "R",
+          "district": "D",
+          "prime": false
+        },
+        {
+          "name": "Cathy Tilton",
+          "title": "Senator",
+          "party": "R",
+          "district": "M",
+          "prime": false
+        },
+        {
+          "name": "Kelly Merrick",
+          "title": "Senator",
+          "party": "R",
+          "district": "L",
+          "prime": false
+        },
+        {
+          "name": "Bert Stedman",
+          "title": "Senator",
+          "party": "R",
+          "district": "A",
+          "prime": false
+        },
+        {
+          "name": "Cathy Giessel",
+          "title": "Senator",
+          "party": "R",
+          "district": "E",
+          "prime": false
+        },
+        {
+          "name": "Elvi Gray-Jackson",
+          "title": "Senator",
+          "party": "D",
+          "district": "G",
+          "prime": false
+        },
+        {
+          "name": "Robert Myers",
+          "title": "Senator",
+          "party": "R",
+          "district": "Q",
+          "prime": false
+        },
+        {
+          "name": "Scott Kawasaki",
+          "title": "Senator",
+          "party": "D",
+          "district": "P",
+          "prime": false
+        },
+        {
+          "name": "Robert Yundt",
+          "title": "Senator",
+          "party": "R",
+          "district": "N",
+          "prime": false
+        },
+        {
+          "name": "Mike Cronk",
+          "title": "Senator",
+          "party": "R",
+          "district": "R",
+          "prime": false
+        },
+        {
+          "name": "James Kaufman",
+          "title": "Senator",
+          "party": "R",
+          "district": "F",
+          "prime": false
         }
       ],
-      "committee": null,
-      "subjects": [],
+      "committee": {
+        "code": "JUD",
+        "name": "Judiciary",
+        "chamber": "S"
+      },
+      "subjects": [
+        "ADVERTISING",
+        "ANTI-TRUST",
+        "ATTORNEY GENERAL",
+        "BUSINESS",
+        "CIVIL PROCEDURE",
+        "CONSUMER AFFAIRS",
+        "COURTS",
+        "CRIMES",
+        "CRIMINAL PROCEDURE",
+        "DATA PROCESSING",
+        "EMPLOYMENT",
+        "FAMILIES",
+        "HEARINGS",
+        "JUDGES",
+        "LAW ENFORCEMENT",
+        "MINORS",
+        "PRIVACY",
+        "PUBLIC SAFETY",
+        "REGULATIONS",
+        "SAFETY",
+        "SCIENCE & TECHNOLOGY",
+        "TRADE PRACTICES"
+      ],
       "next_hearing": null,
       "tracked_because": [
         "title"
       ],
       "actions": [
         {
-          "date": "2025-01-17",
-          "chamber": "",
-          "text": "Prefiled",
-          "code": "",
-          "seq": ""
+          "date": "2025-01-22",
+          "chamber": "H",
+          "text": "PREFILE RELEASED 1/17/25",
+          "code": "121",
+          "seq": "0020"
+        },
+        {
+          "date": "2025-01-22",
+          "chamber": "H",
+          "text": "READ THE FIRST TIME - REFERRALS",
+          "code": "001",
+          "seq": "0040"
+        },
+        {
+          "date": "2025-01-22",
+          "chamber": "H",
+          "text": "CRA, JUD",
+          "code": "091",
+          "seq": "0060"
+        },
+        {
+          "date": "2025-02-19",
+          "chamber": "H",
+          "text": "COSPONSOR(S): ALLARD, MCCABE",
+          "code": "092",
+          "seq": "0081"
+        },
+        {
+          "date": "2025-04-11",
+          "chamber": "H",
+          "text": "COSPONSOR(S): COSTELLO",
+          "code": "092",
+          "seq": "0082"
+        },
+        {
+          "date": "2025-04-30",
+          "chamber": "H",
+          "text": "CRA RPT CS(CRA) NEW TITLE 3DP 3NR",
+          "code": "002",
+          "seq": "0120"
+        },
+        {
+          "date": "2025-04-30",
+          "chamber": "H",
+          "text": "DP: PRAX, HALL, RUFFRIDGE",
+          "code": "063",
+          "seq": "0130"
+        },
+        {
+          "date": "2025-04-30",
+          "chamber": "H",
+          "text": "NR: HOLLAND, HIMSCHOOT, MEARS",
+          "code": "063",
+          "seq": "0135"
+        },
+        {
+          "date": "2025-04-30",
+          "chamber": "H",
+          "text": "FN1: ZERO(ADM)",
+          "code": "105",
+          "seq": "0137"
+        },
+        {
+          "date": "2025-04-30",
+          "chamber": "H",
+          "text": "FN2: ZERO(ADM)",
+          "code": "105",
+          "seq": "0147"
+        },
+        {
+          "date": "2025-04-30",
+          "chamber": "H",
+          "text": "FN3: ZERO(EED)",
+          "code": "105",
+          "seq": "0152"
+        },
+        {
+          "date": "2025-04-30",
+          "chamber": "H",
+          "text": "FN4: ZERO(LAW)",
+          "code": "105",
+          "seq": "0165"
+        },
+        {
+          "date": "2025-04-30",
+          "chamber": "H",
+          "text": "FN5: ZERO(DPS)",
+          "code": "105",
+          "seq": "0178"
+        },
+        {
+          "date": "2025-04-30",
+          "chamber": "H",
+          "text": "FN6: ZERO(AJS)",
+          "code": "105",
+          "seq": "0198"
+        },
+        {
+          "date": "2026-02-02",
+          "chamber": "H",
+          "text": "JUD RPT CS(JUD) NEW TITLE 7DP",
+          "code": "002",
+          "seq": "0258"
+        },
+        {
+          "date": "2026-02-02",
+          "chamber": "H",
+          "text": "DP: UNDERWOOD, EISCHEID, VANCE, COSTELLO, MINA, KOPP, GRAY",
+          "code": "063",
+          "seq": "0278"
+        },
+        {
+          "date": "2026-02-02",
+          "chamber": "H",
+          "text": "FN7: ZERO(DPS)",
+          "code": "105",
+          "seq": "0298"
+        },
+        {
+          "date": "2026-02-02",
+          "chamber": "H",
+          "text": "FN8: ZERO(LAW)",
+          "code": "105",
+          "seq": "0338"
+        },
+        {
+          "date": "2026-02-02",
+          "chamber": "H",
+          "text": "FN9: ZERO(DFC)",
+          "code": "105",
+          "seq": "0358"
+        },
+        {
+          "date": "2026-02-02",
+          "chamber": "H",
+          "text": "FN10: ZERO(EED)",
+          "code": "105",
+          "seq": "0378"
+        },
+        {
+          "date": "2026-02-02",
+          "chamber": "H",
+          "text": "FN11: ZERO(ADM)",
+          "code": "105",
+          "seq": "0398"
+        },
+        {
+          "date": "2026-02-02",
+          "chamber": "H",
+          "text": "FN12: ZERO(AJS)",
+          "code": "105",
+          "seq": "0418"
+        },
+        {
+          "date": "2026-02-02",
+          "chamber": "H",
+          "text": "FN13: ZERO(ADM)",
+          "code": "105",
+          "seq": "0438"
+        },
+        {
+          "date": "2026-02-02",
+          "chamber": "H",
+          "text": "COSPONSOR(S): ST. CLAIR",
+          "code": "092",
+          "seq": "0459"
+        },
+        {
+          "date": "2026-02-06",
+          "chamber": "H",
+          "text": "COSPONSOR(S): PRAX",
+          "code": "092",
+          "seq": "0460"
+        },
+        {
+          "date": "2026-02-23",
+          "chamber": "H",
+          "text": "DISCHARGE FROM RLS, RULE 18, FAILED Y19 N21",
+          "code": "077",
+          "seq": "0470"
         },
         {
           "date": "2026-02-25",
           "chamber": "H",
-          "text": "House adopted amendments on the floor",
-          "code": "",
-          "seq": ""
+          "text": "RULES TO CALENDAR 2/25/2026",
+          "code": "080",
+          "seq": "0478"
+        },
+        {
+          "date": "2026-02-25",
+          "chamber": "H",
+          "text": "MOVED TO BOTTOM OF CALENDAR",
+          "code": "115",
+          "seq": "0488"
+        },
+        {
+          "date": "2026-02-25",
+          "chamber": "H",
+          "text": "READ THE SECOND TIME",
+          "code": "008",
+          "seq": "0498"
+        },
+        {
+          "date": "2026-02-25",
+          "chamber": "H",
+          "text": "JUD CS ADOPTED UC",
+          "code": "009",
+          "seq": "0518"
+        },
+        {
+          "date": "2026-02-25",
+          "chamber": "H",
+          "text": "AM NOS 1 AND 2 NOT OFFERED",
+          "code": "131",
+          "seq": "0658"
+        },
+        {
+          "date": "2026-02-25",
+          "chamber": "H",
+          "text": "AM NO 3 ADOPTED UC",
+          "code": "011",
+          "seq": "0698"
+        },
+        {
+          "date": "2026-02-25",
+          "chamber": "H",
+          "text": "...CHANGES TITLE OF LEGISLATION",
+          "code": "094",
+          "seq": "0708"
+        },
+        {
+          "date": "2026-02-25",
+          "chamber": "H",
+          "text": "AM NO 4 ADOPTED UC",
+          "code": "011",
+          "seq": "0718"
+        },
+        {
+          "date": "2026-02-25",
+          "chamber": "H",
+          "text": "...CHANGES TITLE OF LEGISLATION",
+          "code": "094",
+          "seq": "0723"
+        },
+        {
+          "date": "2026-02-25",
+          "chamber": "H",
+          "text": "AM NO 5 ADOPTED Y28 N12",
+          "code": "012",
+          "seq": "0738"
+        },
+        {
+          "date": "2026-02-25",
+          "chamber": "H",
+          "text": "...CHANGES TITLE OF LEGISLATION",
+          "code": "094",
+          "seq": "0740"
+        },
+        {
+          "date": "2026-02-25",
+          "chamber": "H",
+          "text": "AM NO 6 ADOPTED UC",
+          "code": "011",
+          "seq": "0758"
+        },
+        {
+          "date": "2026-02-25",
+          "chamber": "H",
+          "text": "...CHANGES TITLE OF LEGISLATION",
+          "code": "094",
+          "seq": "0760"
+        },
+        {
+          "date": "2026-02-25",
+          "chamber": "H",
+          "text": "ADVANCED TO THIRD READING 2/27 CALENDAR",
+          "code": "097",
+          "seq": "0820"
+        },
+        {
+          "date": "2026-02-25",
+          "chamber": "H",
+          "text": "COSPONSOR(S): JOHNSON, COULOMBE, TOMASZEWSKI, CARRICK",
+          "code": "092",
+          "seq": "0890"
         },
         {
           "date": "2026-02-27",
           "chamber": "H",
-          "text": "Passed the House 39 to 0",
-          "code": "",
-          "seq": ""
+          "text": "READ THE THIRD TIME CSHB 47(JUD) AM",
+          "code": "016",
+          "seq": "0930"
+        },
+        {
+          "date": "2026-02-27",
+          "chamber": "H",
+          "text": "PASSED Y39 E1",
+          "code": "020",
+          "seq": "0950"
+        },
+        {
+          "date": "2026-02-27",
+          "chamber": "H",
+          "text": "EFFECTIVE DATE(S) SAME AS PASSAGE",
+          "code": "021",
+          "seq": "0970"
+        },
+        {
+          "date": "2026-02-27",
+          "chamber": "H",
+          "text": "COSPONSOR(S): GALVIN, JOSEPHSON",
+          "code": "092",
+          "seq": "0971"
+        },
+        {
+          "date": "2026-02-27",
+          "chamber": "H",
+          "text": "TRANSMITTED TO (S)",
+          "code": "022",
+          "seq": "0991"
+        },
+        {
+          "date": "2026-02-27",
+          "chamber": "H",
+          "text": "VERSION: CSHB 47(JUD) AM",
+          "code": "103",
+          "seq": "1011"
+        },
+        {
+          "date": "2026-03-02",
+          "chamber": "S",
+          "text": "READ THE FIRST TIME - REFERRALS",
+          "code": "001",
+          "seq": "1031"
+        },
+        {
+          "date": "2026-03-02",
+          "chamber": "S",
+          "text": "CRA, JUD",
+          "code": "091",
+          "seq": "1051"
+        },
+        {
+          "date": "2026-03-02",
+          "chamber": "S",
+          "text": "CROSS SPONSOR(S): BJORKMAN, TILTON",
+          "code": "100",
+          "seq": "1072"
+        },
+        {
+          "date": "2026-04-10",
+          "chamber": "S",
+          "text": "CRA RPT SCS 3DP NEW TITLE",
+          "code": "002",
+          "seq": "1111"
+        },
+        {
+          "date": "2026-04-10",
+          "chamber": "S",
+          "text": "TITLE CHANGE: SCR 20",
+          "code": "048",
+          "seq": "1112"
+        },
+        {
+          "date": "2026-04-10",
+          "chamber": "S",
+          "text": "DP: DUNBAR, GRAY-JACKSON, YUNDT",
+          "code": "063",
+          "seq": "1121"
+        },
+        {
+          "date": "2026-04-10",
+          "chamber": "S",
+          "text": "FN7: ZERO(DPS)",
+          "code": "105",
+          "seq": "1126"
+        },
+        {
+          "date": "2026-04-10",
+          "chamber": "S",
+          "text": "FN8: ZERO(LAW)",
+          "code": "105",
+          "seq": "1132"
+        },
+        {
+          "date": "2026-04-10",
+          "chamber": "S",
+          "text": "FN9: ZERO(DFC)",
+          "code": "105",
+          "seq": "1135"
+        },
+        {
+          "date": "2026-04-10",
+          "chamber": "S",
+          "text": "FN10: ZERO(EED)",
+          "code": "105",
+          "seq": "1139"
+        },
+        {
+          "date": "2026-04-10",
+          "chamber": "S",
+          "text": "FN11: ZERO(ADM)",
+          "code": "105",
+          "seq": "1145"
+        },
+        {
+          "date": "2026-04-10",
+          "chamber": "S",
+          "text": "FN12: ZERO(AJS)",
+          "code": "105",
+          "seq": "1152"
+        },
+        {
+          "date": "2026-04-10",
+          "chamber": "S",
+          "text": "FN13: ZERO(ADM)",
+          "code": "105",
+          "seq": "1178"
+        },
+        {
+          "date": "2026-04-10",
+          "chamber": "S",
+          "text": "REFERRED TO JUDICIARY",
+          "code": "003",
+          "seq": "1198"
+        },
+        {
+          "date": "2026-04-13",
+          "chamber": "S",
+          "text": "CROSS SPONSOR(S): MERRICK, STEDMAN, GIESSEL, GRAY-JACKSON, MYERS, KAWASAKI,",
+          "code": "100",
+          "seq": "1199"
+        },
+        {
+          "date": "2026-04-13",
+          "chamber": "S",
+          "text": "YUNDT, CRONK, KAUFMAN",
+          "code": "100",
+          "seq": "1200"
         }
       ],
-      "versions": [],
+      "versions": [
+        {
+          "letter": "A",
+          "name": "HB 47",
+          "title": "An Act relating to crime and criminal procedure; relating to generated obscene child sexual abuse material; relating to the powers of district judges and magistrates; relating to teaching certificates; and relating to licensing of school bus drivers.",
+          "introduced": "2025-01-22",
+          "passed_house": null,
+          "passed_senate": null,
+          "pdf": "https://www.akleg.gov/PDF/34/Bills/HB0047A.PDF"
+        },
+        {
+          "letter": "B",
+          "name": "CSHB 47(CRA)",
+          "title": "An Act relating to crime and criminal procedure; relating to generated obscene child sexual abuse material; relating to teaching certificates; and relating to licensing of school bus drivers.",
+          "introduced": "2025-04-30",
+          "passed_house": null,
+          "passed_senate": null,
+          "pdf": "https://www.akleg.gov/PDF/34/Bills/HB0047B.PDF"
+        },
+        {
+          "letter": "C",
+          "name": "CSHB 47(JUD)",
+          "title": "An Act relating to crime and criminal procedure; relating to generated obscene child sexual abuse material; relating to teaching certificates; and relating to licensing of school bus drivers.",
+          "introduced": "2026-02-02",
+          "passed_house": null,
+          "passed_senate": null,
+          "pdf": "https://www.akleg.gov/PDF/34/Bills/HB0047C.PDF"
+        },
+        {
+          "letter": "D",
+          "name": "CSHB 47(JUD) am",
+          "title": "An Act relating to distribution of a forged digital likeness; relating to crime and criminal procedure; relating to distribution of a generated sexual depiction; relating to generated obscene child sexual abuse material; relating to teaching certificates; relating to licensing of school bus drivers; relating to civil penalties for an organization that facilitates the generation of child sexual abuse material; relating to social media and minors; and providing for an effective date.",
+          "introduced": "2026-02-25",
+          "passed_house": "2026-02-27",
+          "passed_senate": null,
+          "pdf": "https://www.akleg.gov/PDF/34/Bills/HB0047D.PDF"
+        },
+        {
+          "letter": "E",
+          "name": "SCS CSHB 47(CRA)",
+          "title": "An Act relating to crime and criminal procedure; relating to sexual abuse of a minor; relating to enticement of a minor; relating to unlawful exploitation of a minor; relating to generated obscene child sexual abuse material; relating to teaching certificates; and relating to licensing of school bus drivers.",
+          "introduced": "2026-04-10",
+          "passed_house": null,
+          "passed_senate": null,
+          "pdf": "https://www.akleg.gov/PDF/34/Bills/HB0047E.PDF"
+        }
+      ],
       "url": "https://www.akleg.gov/basis/Bill/Detail/34?Root=HB47",
       "first_seen": "2026-11-30",
-      "last_read": null,
+      "last_read": "2026-12-01T23:39:36Z",
       "page": "https://alaskaaihq.com/bills/34-hb-47/",
       "summary": "HB 47 would create new state crimes for having, viewing or distributing obscene sexual material that appears to show a child when the image was created or altered, whether or not a real child was used. It would also make it a crime to share a fake digital likeness of a real person to defraud, harass, threaten or intimidate them, and to share or threaten to share a fake sexual image of someone. People convicted of the new child material crimes would lose teaching certificates and couldn't get school bus driver licenses, and the crimes would be added to sex offense and sentencing laws. This version would also add social media rules for minors, including parental consent for accounts, age checks and a ban on targeting minors with algorithms or ads.",
       "summary_version": "D"
     },
     {
-      "id": "34-sb-247",
+      "id": "34-hb-239",
       "session": 34,
-      "number": "SB 247",
-      "short_title": "GENERATED OBSCENE CHLD SEX ABUSE MATERIAL",
-      "long_title": "",
-      "kind": "ai",
-      "stage": "ended",
-      "status": "",
-      "status_date": null,
+      "number": "HB 239",
+      "short_title": "CRIME/CNTRL SUBST/ADDRESS CONFIDENTIALITY",
+      "long_title": "An Act relating to crime and criminal procedure; relating to civil claims by victims of sexual abuse of a minor; relating to homicide; relating to assault; relating to sexual assault; relating to stalking; relating to sexual abuse of a minor; relating to enticement and unlawful exploitation of a minor; relating to cruelty to animals; relating to endangering the welfare of a child; relating to indecent exposure; relating to theft; relating to generated obscene child sexual abuse material; relating to sending an explicit image of a minor; relating to solicitation or production of an indecent picture of a minor; relating to distribution of indecent material to minors; relating to prostitution; relating to the Controlled Substances Advisory Committee; relating to the testimony of children in criminal proceedings; relating to sentencing; relating to sexual assault examination kits; restricting the release of certain records of convictions; relating to teaching certificates; relating to the definition of 'victim counseling center' for disclosure of certain communications concerning sexual assault or domestic violence; relating to motor vehicle offenses; relating to the board of parole; relating to parole; relating to medical release for service of sentence by electronic monitoring; relating to licensing of school bus drivers; creating and relating to the address confidentiality program; and providing for an effective date.",
+      "kind": "touches-ai",
+      "stage": "law",
+      "status": "CHAPTER 9 SLA 26",
+      "status_date": "2026-06-18",
       "sponsors": [
         {
-          "name": "Kiehl",
-          "title": "Senator",
-          "party": "",
-          "district": "",
+          "name": "Chuck Kopp",
+          "title": "Representative",
+          "party": "R",
+          "district": "10",
           "prime": true
+        },
+        {
+          "name": "Zack Fields",
+          "title": "Representative",
+          "party": "D",
+          "district": "17",
+          "prime": false
+        },
+        {
+          "name": "Alyse Galvin",
+          "title": "Representative",
+          "party": "N",
+          "district": "14",
+          "prime": false
+        },
+        {
+          "name": "Andy Josephson",
+          "title": "Representative",
+          "party": "D",
+          "district": "13",
+          "prime": false
+        },
+        {
+          "name": "Calvin Schrage",
+          "title": "Representative",
+          "party": "N",
+          "district": "12",
+          "prime": false
+        },
+        {
+          "name": "Ashley Carrick",
+          "title": "Representative",
+          "party": "D",
+          "district": "35",
+          "prime": false
+        },
+        {
+          "name": "Ted Eischeid",
+          "title": "Representative",
+          "party": "D",
+          "district": "22",
+          "prime": false
+        },
+        {
+          "name": "Sara Hannan",
+          "title": "Representative",
+          "party": "D",
+          "district": "4",
+          "prime": false
+        },
+        {
+          "name": "Andrew Gray",
+          "title": "Representative",
+          "party": "D",
+          "district": "20",
+          "prime": false
+        },
+        {
+          "name": "David Nelson",
+          "title": "Representative",
+          "party": "R",
+          "district": "18",
+          "prime": false
+        },
+        {
+          "name": "Maxine Dibert",
+          "title": "Representative",
+          "party": "D",
+          "district": "31",
+          "prime": false
+        },
+        {
+          "name": "Kelly Merrick",
+          "title": "Senator",
+          "party": "R",
+          "district": "L",
+          "prime": false
+        },
+        {
+          "name": "Elvi Gray-Jackson",
+          "title": "Senator",
+          "party": "D",
+          "district": "G",
+          "prime": false
+        },
+        {
+          "name": "Matt Claman",
+          "title": "Senator",
+          "party": "D",
+          "district": "H",
+          "prime": false
+        },
+        {
+          "name": "Scott Kawasaki",
+          "title": "Senator",
+          "party": "D",
+          "district": "P",
+          "prime": false
+        },
+        {
+          "name": "Bill Wielechowski",
+          "title": "Senator",
+          "party": "D",
+          "district": "K",
+          "prime": false
+        },
+        {
+          "name": "Robert Yundt",
+          "title": "Senator",
+          "party": "R",
+          "district": "N",
+          "prime": false
+        },
+        {
+          "name": "Mike Cronk",
+          "title": "Senator",
+          "party": "R",
+          "district": "R",
+          "prime": false
+        },
+        {
+          "name": "Gary Stevens",
+          "title": "Senator",
+          "party": "R",
+          "district": "C",
+          "prime": false
+        },
+        {
+          "name": "James Kaufman",
+          "title": "Senator",
+          "party": "R",
+          "district": "F",
+          "prime": false
+        },
+        {
+          "name": "Jesse Bjorkman",
+          "title": "Senator",
+          "party": "R",
+          "district": "D",
+          "prime": false
+        },
+        {
+          "name": "L\u00f6ki Tobin",
+          "title": "Senator",
+          "party": "D",
+          "district": "I",
+          "prime": false
+        },
+        {
+          "name": "Forrest Dunbar",
+          "title": "Senator",
+          "party": "D",
+          "district": "J",
+          "prime": false
+        },
+        {
+          "name": "Cathy Giessel",
+          "title": "Senator",
+          "party": "R",
+          "district": "E",
+          "prime": false
+        },
+        {
+          "name": "Cathy Tilton",
+          "title": "Senator",
+          "party": "R",
+          "district": "M",
+          "prime": false
+        },
+        {
+          "name": "Bert Stedman",
+          "title": "Senator",
+          "party": "R",
+          "district": "A",
+          "prime": false
+        },
+        {
+          "name": "George Rauscher",
+          "title": "Senator",
+          "party": "R",
+          "district": "O",
+          "prime": false
         }
       ],
       "committee": null,
-      "subjects": [],
+      "subjects": [
+        "BOARDS & COMMISSIONS",
+        "BUSINESS",
+        "CHILD ABUSE",
+        "CIVIL PROCEDURE",
+        "COURT RULES",
+        "COURTS",
+        "CRIMES",
+        "CRIMINAL PROCEDURE",
+        "DEATH",
+        "DISCLOSURE",
+        "DOMESTIC VIOLENCE",
+        "DRUGS",
+        "EMPLOYMENT",
+        "HEARINGS",
+        "INTERNET",
+        "JUDGES",
+        "LAW ENFORCEMENT",
+        "LIABILITY",
+        "MARIJUANA",
+        "MEDICAL CARE",
+        "MINORS",
+        "MOTOR VEHICLES",
+        "PORNOGRAPHY",
+        "POSTAL SERVICE",
+        "PRIVACY",
+        "PROPERTY",
+        "PUBLIC RECORDS",
+        "PUBLIC SAFETY",
+        "SAFETY",
+        "SALES",
+        "SCIENCE & TECHNOLOGY",
+        "SENTENCING",
+        "VICTIMS RIGHTS"
+      ],
       "next_hearing": null,
       "tracked_because": [
+        "editor",
         "title"
       ],
       "actions": [
         {
-          "date": "2026-02-18",
-          "chamber": "S",
-          "text": "Read the first time and referred to committee",
-          "code": "",
-          "seq": ""
+          "date": "2026-01-20",
+          "chamber": "H",
+          "text": "PREFILE RELEASED 1/9/26",
+          "code": "121",
+          "seq": "0020"
         },
         {
-          "date": "2026-03-17",
-          "chamber": "S",
-          "text": "Heard in Senate Community and Regional Affairs",
-          "code": "",
-          "seq": ""
+          "date": "2026-01-20",
+          "chamber": "H",
+          "text": "READ THE FIRST TIME - REFERRALS",
+          "code": "001",
+          "seq": "0040"
         },
         {
-          "date": "2026-03-19",
+          "date": "2026-01-20",
+          "chamber": "H",
+          "text": "JUD, FIN",
+          "code": "091",
+          "seq": "0060"
+        },
+        {
+          "date": "2026-01-28",
+          "chamber": "H",
+          "text": "COSPONSOR(S): GALVIN",
+          "code": "092",
+          "seq": "0080"
+        },
+        {
+          "date": "2026-03-05",
+          "chamber": "H",
+          "text": "JUD RPT CS(JUD) 5DP 1NR 1AM",
+          "code": "002",
+          "seq": "0100"
+        },
+        {
+          "date": "2026-03-05",
+          "chamber": "H",
+          "text": "DP: UNDERWOOD, EISCHEID, VANCE, KOPP, GRAY",
+          "code": "063",
+          "seq": "0120"
+        },
+        {
+          "date": "2026-03-05",
+          "chamber": "H",
+          "text": "NR: MINA",
+          "code": "063",
+          "seq": "0140"
+        },
+        {
+          "date": "2026-03-05",
+          "chamber": "H",
+          "text": "AM: COSTELLO",
+          "code": "063",
+          "seq": "0160"
+        },
+        {
+          "date": "2026-03-05",
+          "chamber": "H",
+          "text": "FN1: ZERO(AJS)",
+          "code": "105",
+          "seq": "0180"
+        },
+        {
+          "date": "2026-03-05",
+          "chamber": "H",
+          "text": "FN2: ZERO(DPS)",
+          "code": "105",
+          "seq": "0200"
+        },
+        {
+          "date": "2026-03-05",
+          "chamber": "H",
+          "text": "FN3: ZERO(ADM)",
+          "code": "105",
+          "seq": "0220"
+        },
+        {
+          "date": "2026-03-05",
+          "chamber": "H",
+          "text": "FN4: ZERO(LAW)",
+          "code": "105",
+          "seq": "0240"
+        },
+        {
+          "date": "2026-03-20",
+          "chamber": "H",
+          "text": "FIN REFERRAL WAIVED UC",
+          "code": "004",
+          "seq": "0260"
+        },
+        {
+          "date": "2026-03-30",
+          "chamber": "H",
+          "text": "RULES TO CALENDAR 3/30/2026",
+          "code": "080",
+          "seq": "0280"
+        },
+        {
+          "date": "2026-03-30",
+          "chamber": "H",
+          "text": "READ THE SECOND TIME",
+          "code": "008",
+          "seq": "0300"
+        },
+        {
+          "date": "2026-03-30",
+          "chamber": "H",
+          "text": "JUD CS ADOPTED UC",
+          "code": "009",
+          "seq": "0320"
+        },
+        {
+          "date": "2026-03-30",
+          "chamber": "H",
+          "text": "ADVANCED TO THIRD READING 4/1 CALENDAR",
+          "code": "097",
+          "seq": "0340"
+        },
+        {
+          "date": "2026-03-30",
+          "chamber": "H",
+          "text": "COSPONSOR(S): JOSEPHSON",
+          "code": "092",
+          "seq": "0360"
+        },
+        {
+          "date": "2026-04-01",
+          "chamber": "H",
+          "text": "READ THE THIRD TIME CSHB 239(JUD)",
+          "code": "016",
+          "seq": "0380"
+        },
+        {
+          "date": "2026-04-01",
+          "chamber": "H",
+          "text": "PASSED Y39 E1",
+          "code": "020",
+          "seq": "0400"
+        },
+        {
+          "date": "2026-04-01",
+          "chamber": "H",
+          "text": "EFFECTIVE DATE(S) SAME AS PASSAGE",
+          "code": "021",
+          "seq": "0420"
+        },
+        {
+          "date": "2026-04-01",
+          "chamber": "H",
+          "text": "COSPONSOR(S): SCHRAGE, CARRICK, EISCHEID",
+          "code": "092",
+          "seq": "0440"
+        },
+        {
+          "date": "2026-04-01",
+          "chamber": "H",
+          "text": "TRANSMITTED TO (S)",
+          "code": "022",
+          "seq": "0460"
+        },
+        {
+          "date": "2026-04-01",
+          "chamber": "H",
+          "text": "VERSION: CSHB 239(JUD)",
+          "code": "103",
+          "seq": "0480"
+        },
+        {
+          "date": "2026-04-07",
           "chamber": "S",
-          "text": "Heard in Senate Community and Regional Affairs",
-          "code": "",
-          "seq": ""
-        }
-      ],
-      "versions": [],
-      "url": "https://www.akleg.gov/basis/Bill/Detail/34?Root=SB247",
-      "first_seen": "2026-11-30",
-      "last_read": null,
-      "page": "https://alaskaaihq.com/bills/34-sb-247/",
-      "summary": null,
-      "summary_version": "A"
-    },
-    {
-      "id": "34-hb-239",
-      "session": 34,
-      "number": "HB 239",
-      "short_title": "CRIM. NEG. HOMICIDE; FAILURE TO ASSIST",
-      "long_title": "",
-      "kind": "touches-ai",
-      "stage": "passed",
-      "status": "",
-      "status_date": null,
-      "sponsors": [
+          "text": "READ THE FIRST TIME - REFERRALS",
+          "code": "001",
+          "seq": "0500"
+        },
         {
-          "name": "Kopp",
-          "title": "Representative",
-          "party": "",
-          "district": "",
-          "prime": true
-        }
-      ],
-      "committee": null,
-      "subjects": [],
-      "next_hearing": null,
-      "tracked_because": [
-        "editor"
-      ],
-      "actions": [
+          "date": "2026-04-07",
+          "chamber": "S",
+          "text": "JUD, FIN",
+          "code": "091",
+          "seq": "0520"
+        },
         {
-          "date": "2026-01-09",
-          "chamber": "",
-          "text": "Prefiled",
-          "code": "",
-          "seq": ""
+          "date": "2026-05-01",
+          "chamber": "S",
+          "text": "JUD RPT SCS 1DP 3NR NEW TITLE",
+          "code": "002",
+          "seq": "0540"
+        },
+        {
+          "date": "2026-05-01",
+          "chamber": "S",
+          "text": "TITLE CHANGE: SCR 22",
+          "code": "048",
+          "seq": "0560"
+        },
+        {
+          "date": "2026-05-01",
+          "chamber": "S",
+          "text": "DP: CLAMAN",
+          "code": "063",
+          "seq": "0580"
+        },
+        {
+          "date": "2026-05-01",
+          "chamber": "S",
+          "text": "NR: TOBIN, STEVENS, TILTON",
+          "code": "063",
+          "seq": "0600"
+        },
+        {
+          "date": "2026-05-01",
+          "chamber": "S",
+          "text": "FN1: ZERO(AJS)",
+          "code": "105",
+          "seq": "0620"
+        },
+        {
+          "date": "2026-05-01",
+          "chamber": "S",
+          "text": "FN5: (ADM)",
+          "code": "106",
+          "seq": "0640"
+        },
+        {
+          "date": "2026-05-01",
+          "chamber": "S",
+          "text": "FN6: ZERO(COR)",
+          "code": "105",
+          "seq": "0660"
+        },
+        {
+          "date": "2026-05-01",
+          "chamber": "S",
+          "text": "FN7: (LAW)",
+          "code": "106",
+          "seq": "0680"
+        },
+        {
+          "date": "2026-05-01",
+          "chamber": "S",
+          "text": "FN8: (LAW)",
+          "code": "106",
+          "seq": "0700"
+        },
+        {
+          "date": "2026-05-01",
+          "chamber": "S",
+          "text": "FN9: ZERO(DPS)",
+          "code": "105",
+          "seq": "0720"
+        },
+        {
+          "date": "2026-05-01",
+          "chamber": "S",
+          "text": "FN10: ZERO(DPS)",
+          "code": "106",
+          "seq": "0740"
+        },
+        {
+          "date": "2026-05-01",
+          "chamber": "S",
+          "text": "FN11: ZERO(DPS)",
+          "code": "106",
+          "seq": "0760"
+        },
+        {
+          "date": "2026-05-01",
+          "chamber": "S",
+          "text": "FN12: (DPS)",
+          "code": "106",
+          "seq": "0780"
+        },
+        {
+          "date": "2026-05-01",
+          "chamber": "S",
+          "text": "FN13: (DPS)",
+          "code": "106",
+          "seq": "0800"
+        },
+        {
+          "date": "2026-05-11",
+          "chamber": "S",
+          "text": "CROSS SPONSOR(S): MERRICK, GRAY-JACKSON, CLAMAN, KAWASAKI, WIELECHOWSKI, YUNDT,",
+          "code": "100",
+          "seq": "0820"
+        },
+        {
+          "date": "2026-05-11",
+          "chamber": "S",
+          "text": "CRONK, STEVENS",
+          "code": "100",
+          "seq": "0840"
+        },
+        {
+          "date": "2026-05-19",
+          "chamber": "S",
+          "text": "FIN RPT SCS 6DP 1NR NEW TITLE",
+          "code": "002",
+          "seq": "0860"
+        },
+        {
+          "date": "2026-05-19",
+          "chamber": "S",
+          "text": "TITLE CHANGE: SCR 22",
+          "code": "048",
+          "seq": "0880"
+        },
+        {
+          "date": "2026-05-19",
+          "chamber": "S",
+          "text": "DP: STEDMAN, HOFFMAN, KAUFMAN, CRONK, MERRICK, KIEHL",
+          "code": "063",
+          "seq": "0900"
+        },
+        {
+          "date": "2026-05-19",
+          "chamber": "S",
+          "text": "NR: OLSON",
+          "code": "063",
+          "seq": "0920"
+        },
+        {
+          "date": "2026-05-19",
+          "chamber": "S",
+          "text": "FN5: (ADM)",
+          "code": "106",
+          "seq": "0940"
+        },
+        {
+          "date": "2026-05-19",
+          "chamber": "S",
+          "text": "FN7: (LAW)",
+          "code": "106",
+          "seq": "0960"
+        },
+        {
+          "date": "2026-05-19",
+          "chamber": "S",
+          "text": "FN8: (LAW)",
+          "code": "106",
+          "seq": "0980"
+        },
+        {
+          "date": "2026-05-19",
+          "chamber": "S",
+          "text": "FN10: ZERO(DPS)",
+          "code": "106",
+          "seq": "1000"
+        },
+        {
+          "date": "2026-05-19",
+          "chamber": "S",
+          "text": "FN11: ZERO(DPS)",
+          "code": "106",
+          "seq": "1010"
+        },
+        {
+          "date": "2026-05-19",
+          "chamber": "S",
+          "text": "FN12: (DPS)",
+          "code": "106",
+          "seq": "1020"
+        },
+        {
+          "date": "2026-05-19",
+          "chamber": "S",
+          "text": "FN13: (DPS)",
+          "code": "106",
+          "seq": "1040"
+        },
+        {
+          "date": "2026-05-19",
+          "chamber": "S",
+          "text": "FN14: (ADM)",
+          "code": "106",
+          "seq": "1060"
+        },
+        {
+          "date": "2026-05-19",
+          "chamber": "S",
+          "text": "FN15: (ADM)",
+          "code": "106",
+          "seq": "1080"
+        },
+        {
+          "date": "2026-05-19",
+          "chamber": "S",
+          "text": "FN16: (COR)",
+          "code": "106",
+          "seq": "1100"
+        },
+        {
+          "date": "2026-05-19",
+          "chamber": "S",
+          "text": "FN17: INDETERMINATE(COR)",
+          "code": "106",
+          "seq": "1120"
+        },
+        {
+          "date": "2026-05-19",
+          "chamber": "S",
+          "text": "FN18: (COR)",
+          "code": "106",
+          "seq": "1140"
+        },
+        {
+          "date": "2026-05-19",
+          "chamber": "S",
+          "text": "FN19: ZERO(DPS)",
+          "code": "106",
+          "seq": "1160"
+        },
+        {
+          "date": "2026-05-19",
+          "chamber": "S",
+          "text": "FN20: ZERO(DPS)",
+          "code": "106",
+          "seq": "1180"
+        },
+        {
+          "date": "2026-05-19",
+          "chamber": "S",
+          "text": "FN21: ZERO(DPS)",
+          "code": "106",
+          "seq": "1200"
+        },
+        {
+          "date": "2026-05-19",
+          "chamber": "S",
+          "text": "FN22: (AJS)",
+          "code": "106",
+          "seq": "1220"
+        },
+        {
+          "date": "2026-05-19",
+          "chamber": "S",
+          "text": "RULES TO CALENDAR 5/19/2026",
+          "code": "080",
+          "seq": "1240"
+        },
+        {
+          "date": "2026-05-19",
+          "chamber": "S",
+          "text": "READ THE SECOND TIME",
+          "code": "008",
+          "seq": "1260"
+        },
+        {
+          "date": "2026-05-19",
+          "chamber": "S",
+          "text": "FIN SCS ADOPTED UC",
+          "code": "009",
+          "seq": "1280"
+        },
+        {
+          "date": "2026-05-19",
+          "chamber": "S",
+          "text": "ADVANCED TO THIRD READING UC",
+          "code": "015",
+          "seq": "1300"
+        },
+        {
+          "date": "2026-05-19",
+          "chamber": "S",
+          "text": "READ THE THIRD TIME SCS CSHB 239(FIN)",
+          "code": "016",
+          "seq": "1320"
+        },
+        {
+          "date": "2026-05-19",
+          "chamber": "S",
+          "text": "CROSS SPONSOR(S): KAUFMAN, BJORKMAN, TOBIN, DUNBAR, GIESSEL, TILTON, STEDMAN,",
+          "code": "100",
+          "seq": "1330"
+        },
+        {
+          "date": "2026-05-19",
+          "chamber": "S",
+          "text": "RAUSCHER",
+          "code": "100",
+          "seq": "1331"
+        },
+        {
+          "date": "2026-05-19",
+          "chamber": "S",
+          "text": "PASSED Y20 N-",
+          "code": "020",
+          "seq": "1340"
+        },
+        {
+          "date": "2026-05-19",
+          "chamber": "S",
+          "text": "EFFECTIVE DATE(S) SAME AS PASSAGE",
+          "code": "021",
+          "seq": "1360"
+        },
+        {
+          "date": "2026-05-19",
+          "chamber": "S",
+          "text": "CLAMAN NOTICE OF RECONSIDERATION",
+          "code": "023",
+          "seq": "1400"
+        },
+        {
+          "date": "2026-05-19",
+          "chamber": "S",
+          "text": "RECON SAME DAY UC - IN 3RD RDG",
+          "code": "064",
+          "seq": "1420"
+        },
+        {
+          "date": "2026-05-19",
+          "chamber": "S",
+          "text": "PASSED ON RECONSIDERATION Y20 N-",
+          "code": "024",
+          "seq": "1440"
+        },
+        {
+          "date": "2026-05-19",
+          "chamber": "S",
+          "text": "EFFECTIVE DATE(S) SAME AS PASSAGE",
+          "code": "021",
+          "seq": "1460"
+        },
+        {
+          "date": "2026-05-19",
+          "chamber": "S",
+          "text": "TRANSMITTED TO (H) AS AMENDED",
+          "code": "083",
+          "seq": "1480"
+        },
+        {
+          "date": "2026-05-19",
+          "chamber": "S",
+          "text": "VERSION: SCS CSHB 239(FIN)",
+          "code": "103",
+          "seq": "1500"
         },
         {
           "date": "2026-05-20",
           "chamber": "H",
-          "text": "House agreed to the Senate version 39 to 1, passing the Legislature",
-          "code": "",
-          "seq": ""
+          "text": "CONCUR MESSAGE RECEIVED",
+          "code": "136",
+          "seq": "1540"
+        },
+        {
+          "date": "2026-05-20",
+          "chamber": "H",
+          "text": "TITLE CHANGE: SCR 22",
+          "code": "048",
+          "seq": "1550"
+        },
+        {
+          "date": "2026-05-20",
+          "chamber": "H",
+          "text": "CONCUR MESSAGE TAKEN UP",
+          "code": "136",
+          "seq": "1560"
+        },
+        {
+          "date": "2026-05-20",
+          "chamber": "H",
+          "text": "CONCUR AM OF (S) Y39 N1",
+          "code": "026",
+          "seq": "1580"
+        },
+        {
+          "date": "2026-05-20",
+          "chamber": "H",
+          "text": "EFFECTIVE DATE(S) SAME AS PASSAGE",
+          "code": "021",
+          "seq": "1620"
+        },
+        {
+          "date": "2026-05-20",
+          "chamber": "H",
+          "text": "COSPONSOR(S): HANNAN, GRAY, D.NELSON, DIBERT",
+          "code": "092",
+          "seq": "1720"
+        },
+        {
+          "date": "2026-06-04",
+          "chamber": "H",
+          "text": "10:44 A.M. 6/1/26 TRANSMITTED TO GOVERNOR",
+          "code": "033",
+          "seq": "1760"
+        },
+        {
+          "date": "2026-06-04",
+          "chamber": "H",
+          "text": "MANIFEST ERROR(S)",
+          "code": "043",
+          "seq": "1770"
+        },
+        {
+          "date": "2026-06-20",
+          "chamber": "H",
+          "text": "LAW W/O GOVERNOR SIGNATURE 6/18 CHAPTER 9 SLA 26",
+          "code": "036",
+          "seq": "1800"
+        },
+        {
+          "date": "2026-06-20",
+          "chamber": "H",
+          "text": "EFFECTIVE DATE(S) OF LAW SEE CHAPTER",
+          "code": "041",
+          "seq": "1820"
+        },
+        {
+          "date": "2026-09-30",
+          "chamber": "S",
+          "text": "LEG FINANCE APPROPRIATION MESSAGE 9/8/26",
+          "code": "107",
+          "seq": "1845"
+        },
+        {
+          "date": "2026-09-30",
+          "chamber": "H",
+          "text": "LEG FINANCE APPROPRIATION MESSAGE 9/8/26",
+          "code": "107",
+          "seq": "1850"
+        },
+        {
+          "date": "2026-09-30",
+          "chamber": "H",
+          "text": "FN(S) ATTACHED TO APPROP. BILL HB 263",
+          "code": "108",
+          "seq": "1860"
+        },
+        {
+          "date": "2026-09-30",
+          "chamber": "H",
+          "text": "FN5: (ADM)",
+          "code": "106",
+          "seq": "1880"
+        },
+        {
+          "date": "2026-09-30",
+          "chamber": "H",
+          "text": "FN7: (LAW)",
+          "code": "106",
+          "seq": "1900"
+        },
+        {
+          "date": "2026-09-30",
+          "chamber": "H",
+          "text": "FN8: (LAW)",
+          "code": "106",
+          "seq": "1920"
+        },
+        {
+          "date": "2026-09-30",
+          "chamber": "H",
+          "text": "FN10: ZERO(DPS)",
+          "code": "106",
+          "seq": "1940"
+        },
+        {
+          "date": "2026-09-30",
+          "chamber": "H",
+          "text": "FN11: ZERO(DPS)",
+          "code": "106",
+          "seq": "1960"
+        },
+        {
+          "date": "2026-09-30",
+          "chamber": "H",
+          "text": "FN12: (DPS)",
+          "code": "106",
+          "seq": "1980"
+        },
+        {
+          "date": "2026-09-30",
+          "chamber": "H",
+          "text": "FN13: (DPS)",
+          "code": "106",
+          "seq": "2000"
+        },
+        {
+          "date": "2026-09-30",
+          "chamber": "H",
+          "text": "FN14: (ADM)",
+          "code": "106",
+          "seq": "2160"
+        },
+        {
+          "date": "2026-09-30",
+          "chamber": "H",
+          "text": "FN15: (ADM)",
+          "code": "106",
+          "seq": "2161"
+        },
+        {
+          "date": "2026-09-30",
+          "chamber": "H",
+          "text": "FN16: (COR)",
+          "code": "106",
+          "seq": "2162"
+        },
+        {
+          "date": "2026-09-30",
+          "chamber": "H",
+          "text": "FN17: INDETERMINATE(COR)",
+          "code": "106",
+          "seq": "2163"
+        },
+        {
+          "date": "2026-09-30",
+          "chamber": "H",
+          "text": "FN18: (COR)",
+          "code": "106",
+          "seq": "2164"
+        },
+        {
+          "date": "2026-09-30",
+          "chamber": "H",
+          "text": "FN19: ZERO(DPS)",
+          "code": "106",
+          "seq": "2165"
+        },
+        {
+          "date": "2026-09-30",
+          "chamber": "H",
+          "text": "FN20: ZERO(DPS)",
+          "code": "106",
+          "seq": "2166"
+        },
+        {
+          "date": "2026-09-30",
+          "chamber": "H",
+          "text": "FN21: ZERO(DPS)",
+          "code": "106",
+          "seq": "2167"
+        },
+        {
+          "date": "2026-09-30",
+          "chamber": "H",
+          "text": "FN22: (AJS)",
+          "code": "106",
+          "seq": "2168"
         }
       ],
-      "versions": [],
+      "versions": [
+        {
+          "letter": "A",
+          "name": "HB 239",
+          "title": "An Act relating to criminally negligent homicide; relating to the duty of an operator immediately after an accident; and providing for an effective date.",
+          "introduced": "2026-01-20",
+          "passed_house": null,
+          "passed_senate": null,
+          "pdf": "https://www.akleg.gov/PDF/34/Bills/HB0239A.PDF"
+        },
+        {
+          "letter": "B",
+          "name": "CSHB 239(JUD)",
+          "title": "An Act relating to criminally negligent homicide; relating to the duty of an operator immediately after an accident; and providing for an effective date.",
+          "introduced": "2026-03-05",
+          "passed_house": "2026-04-01",
+          "passed_senate": null,
+          "pdf": "https://www.akleg.gov/PDF/34/Bills/HB0239B.PDF"
+        },
+        {
+          "letter": "C",
+          "name": "SCS CSHB 239(JUD)",
+          "title": "An Act relating to crime and criminal procedure; relating to civil claims by victims of sexual abuse of a minor; relating to homicide; relating to assault; relating to sexual assault; relating to stalking; relating to sexual abuse of a minor; relating to enticement and unlawful exploitation of a minor; relating to cruelty to animals; relating to endangering the welfare of a child; relating to indecent exposure; relating to theft; relating to generated obscene child sexual abuse material; relating to sending an explicit image of a minor; relating to solicitation or production of an indecent picture of a minor; relating to distribution of indecent material to minors; relating to prostitution; relating to the Controlled Substances Advisory Committee; relating to the testimony of children in criminal proceedings; relating to sentencing; relating to sexual assault examination kits; restricting the release of certain records of convictions; relating to teaching certificates; relating to the definition of 'victim counseling center' for disclosure of certain communications concerning sexual assault or domestic violence; relating to motor vehicle offenses; relating to medical release for service of sentence by electronic monitoring; relating to licensing of school bus drivers; and providing for an effective date.",
+          "introduced": "2026-05-01",
+          "passed_house": null,
+          "passed_senate": null,
+          "pdf": "https://www.akleg.gov/PDF/34/Bills/HB0239C.PDF"
+        },
+        {
+          "letter": "D",
+          "name": "SCS CSHB 239(FIN)",
+          "title": "An Act relating to crime and criminal procedure; relating to civil claims by victims of sexual abuse of a minor; relating to homicide; relating to assault; relating to sexual assault; relating to stalking; relating to sexual abuse of a minor; relating to enticement and unlawful exploitation of a minor; relating to cruelty to animals; relating to endangering the welfare of a child; relating to indecent exposure; relating to theft; relating to generated obscene child sexual abuse material; relating to sending an explicit image of a minor; relating to solicitation or production of an indecent picture of a minor; relating to distribution of indecent material to minors; relating to prostitution; relating to the Controlled Substances Advisory Committee; relating to the testimony of children in criminal proceedings; relating to sentencing; relating to sexual assault examination kits; restricting the release of certain records of convictions; relating to teaching certificates; relating to the definition of 'victim counseling center' for disclosure of certain communications concerning sexual assault or domestic violence; relating to motor vehicle offenses; relating to the board of parole; relating to parole; relating to medical release for service of sentence by electronic monitoring; relating to licensing of school bus drivers; creating and relating to the address confidentiality program; and providing for an effective date.",
+          "introduced": "2026-05-19",
+          "passed_house": "2026-05-20",
+          "passed_senate": "2026-05-19",
+          "pdf": "https://www.akleg.gov/PDF/34/Bills/HB0239D.PDF"
+        },
+        {
+          "letter": "Z",
+          "name": "Enrolled HB 239",
+          "title": "Relating to crime and criminal procedure; relating to civil claims by victims of sexual abuse of a minor; relating to homicide; relating to assault; relating to sexual assault; relating to stalking; relating to sexual abuse of a minor; relating to enticement and unlawful exploitation of a minor; relating to cruelty to animals; relating to endangering the welfare of a child; relating to indecent exposure; relating to theft; relating to generated obscene child sexual abuse material; relating to sending an explicit image of a minor; relating to solicitation or production of an indecent picture of a minor; relating to distribution of indecent material to minors; relating to prostitution; relating to the Controlled Substances Advisory Committee; relating to the testimony of children in criminal proceedings; relating to sentencing; relating to sexual assault examination kits; restricting the release of certain records of convictions; relating to teaching certificates; relating to the definition of \"victim counseling center\" for disclosure of certain communications concerning sexual assault or domestic violence; relating to motor vehicle offenses; relating to the board of parole; relating to parole; relating to medical release for service of sentence by electronic monitoring; relating to licensing of school bus drivers; creating and relating to the address confidentiality program; and providing for an effective date.",
+          "introduced": "2026-05-20",
+          "passed_house": null,
+          "passed_senate": null,
+          "pdf": "https://www.akleg.gov/PDF/34/Bills/HB0239Z.PDF"
+        }
+      ],
       "url": "https://www.akleg.gov/basis/Bill/Detail/34?Root=HB239",
       "first_seen": "2026-11-30",
-      "last_read": null,
+      "last_read": "2026-12-01T23:39:36Z",
       "page": "https://alaskaaihq.com/bills/34-hb-239/",
       "summary": null,
       "summary_version": "B"
@@ -323,120 +1788,1571 @@
       "session": 34,
       "number": "HB 240",
       "short_title": "SCHOOLS: DIGITAL HARASS & IMPERSONATION",
-      "long_title": "",
+      "long_title": "An Act requiring school districts to adopt a digital harassment and nonconsensual digital impersonation policy; and providing for an effective date.",
       "kind": "touches-ai",
       "stage": "ended",
-      "status": "",
-      "status_date": null,
+      "status": "(H) EDC",
+      "status_date": "2026-01-20",
       "sponsors": [
         {
-          "name": "Nelson",
+          "name": "David Nelson",
           "title": "Representative",
-          "party": "",
-          "district": "",
+          "party": "R",
+          "district": "18",
           "prime": true
+        },
+        {
+          "name": "Bill Elam",
+          "title": "Representative",
+          "party": "R",
+          "district": "8",
+          "prime": false
         }
       ],
-      "committee": null,
-      "subjects": [],
+      "committee": {
+        "code": "EDC",
+        "name": "Education",
+        "chamber": "H"
+      },
+      "subjects": [
+        "EDUCATION",
+        "FAMILIES",
+        "INTERNET",
+        "MINORS",
+        "SCHOOL DISTRICTS",
+        "SCHOOLS",
+        "SCIENCE & TECHNOLOGY"
+      ],
       "next_hearing": null,
       "tracked_because": [
-        "editor"
+        "editor",
+        "title"
       ],
       "actions": [
         {
           "date": "2026-01-20",
           "chamber": "H",
-          "text": "Read the first time and referred to House Education and House Finance",
-          "code": "",
-          "seq": ""
+          "text": "PREFILE RELEASED 1/9/26",
+          "code": "121",
+          "seq": "0020"
+        },
+        {
+          "date": "2026-01-20",
+          "chamber": "H",
+          "text": "READ THE FIRST TIME - REFERRALS",
+          "code": "001",
+          "seq": "0040"
+        },
+        {
+          "date": "2026-01-20",
+          "chamber": "H",
+          "text": "EDC, FIN",
+          "code": "091",
+          "seq": "0060"
+        },
+        {
+          "date": "2026-01-20",
+          "chamber": "H",
+          "text": "REFERRED TO EDUCATION",
+          "code": "003",
+          "seq": "0080"
+        },
+        {
+          "date": "2026-02-20",
+          "chamber": "H",
+          "text": "COSPONSOR(S): ELAM",
+          "code": "092",
+          "seq": "0081"
         }
       ],
-      "versions": [],
+      "versions": [
+        {
+          "letter": "A",
+          "name": "HB 240",
+          "title": "An Act requiring school districts to adopt a digital harassment and nonconsensual digital impersonation policy; and providing for an effective date.",
+          "introduced": "2026-01-20",
+          "passed_house": null,
+          "passed_senate": null,
+          "pdf": "https://www.akleg.gov/PDF/34/Bills/HB0240A.PDF"
+        }
+      ],
       "url": "https://www.akleg.gov/basis/Bill/Detail/34?Root=HB240",
       "first_seen": "2026-11-30",
-      "last_read": null,
+      "last_read": "2026-12-01T23:39:36Z",
       "page": "https://alaskaaihq.com/bills/34-hb-240/",
       "summary": "HB 240 would require every school district's policy against harassment, intimidation and bullying to specifically ban digital harassment and nonconsensual digital impersonation, and to share that policy with parents, students, volunteers and staff. Districts would have to report incidents of digital harassment or impersonation involving students to the state each year. School employees, students or volunteers who report impersonation in good faith would be shielded from lawsuits, and people who make false reports in bad faith could still be disciplined. Any state training materials on the policy would have to cover digital harassment.",
       "summary_version": "A"
+    },
+    {
+      "id": "34-hb-251",
+      "session": 34,
+      "number": "HB 251",
+      "short_title": "DEFINITIONS OF PERSON/LIFE",
+      "long_title": "An Act relating to the definition of 'person' in Alaska Statutes; relating to criminal law definitions; and providing for an effective date.",
+      "kind": "touches-ai",
+      "stage": "ended",
+      "status": "(H) HSS",
+      "status_date": "2026-01-20",
+      "sponsors": [
+        {
+          "name": "Kevin McCabe",
+          "title": "Representative",
+          "party": "R",
+          "district": "30",
+          "prime": true
+        }
+      ],
+      "committee": {
+        "code": "HSS",
+        "name": "Health & Social Services",
+        "chamber": "H"
+      },
+      "subjects": [
+        "CRIMES",
+        "RIGHTS"
+      ],
+      "next_hearing": null,
+      "tracked_because": [
+        "text"
+      ],
+      "actions": [
+        {
+          "date": "2026-01-20",
+          "chamber": "H",
+          "text": "PREFILE RELEASED 1/16/26",
+          "code": "121",
+          "seq": "0020"
+        },
+        {
+          "date": "2026-01-20",
+          "chamber": "H",
+          "text": "READ THE FIRST TIME - REFERRALS",
+          "code": "001",
+          "seq": "0040"
+        },
+        {
+          "date": "2026-01-20",
+          "chamber": "H",
+          "text": "HSS, JUD",
+          "code": "091",
+          "seq": "0060"
+        },
+        {
+          "date": "2026-01-20",
+          "chamber": "H",
+          "text": "REFERRED TO HEALTH & SOCIAL SERVICES",
+          "code": "003",
+          "seq": "0080"
+        }
+      ],
+      "versions": [
+        {
+          "letter": "A",
+          "name": "HB 251",
+          "title": "An Act relating to the definition of 'person' in Alaska Statutes; relating to criminal law definitions; and providing for an effective date.",
+          "introduced": "2026-01-20",
+          "passed_house": null,
+          "passed_senate": null,
+          "pdf": "https://www.akleg.gov/PDF/34/Bills/HB0251A.PDF"
+        }
+      ],
+      "url": "https://www.akleg.gov/basis/Bill/Detail/34?Root=HB251",
+      "first_seen": "2026-12-01",
+      "last_read": "2026-12-01T23:39:36Z",
+      "page": "https://alaskaaihq.com/bills/34-hb-251/",
+      "summary": null,
+      "summary_version": null
     },
     {
       "id": "34-hb-259",
       "session": 34,
       "number": "HB 259",
       "short_title": "LARGE ENERGY USE FACILITIES",
-      "long_title": "",
+      "long_title": "An Act relating to large energy use facilities; relating to electric and gas utilities; relating to community benefit agreements with municipalities; and relating to the duties of the Regulatory Commission of Alaska.",
       "kind": "infrastructure",
       "stage": "ended",
-      "status": "",
-      "status_date": null,
+      "status": "(H) ENE",
+      "status_date": "2026-01-20",
       "sponsors": [
         {
-          "name": "Mears",
+          "name": "Donna Mears",
           "title": "Representative",
-          "party": "",
-          "district": "",
+          "party": "D",
+          "district": "21",
           "prime": true
         }
       ],
-      "committee": null,
-      "subjects": [],
-      "next_hearing": null,
+      "committee": {
+        "code": "ENE",
+        "name": "Energy",
+        "chamber": "H"
+      },
+      "subjects": [
+        "BOARDS & COMMISSIONS",
+        "CONTRACTS",
+        "ENERGY",
+        "FEES",
+        "MUNICIPALITIES",
+        "OIL & GAS",
+        "UTILITIES"
+      ],
+      "next_hearing": {
+        "date": "2026-12-04",
+        "time": "09:00",
+        "where": "ANCH LIO DENALI Rm",
+        "committee": "Energy",
+        "basis": "committee-meets",
+        "url": "http://www.akleg.gov/basis/Meeting/Detail?Meeting=HENE 2026-12-04 09:00:00"
+      },
       "tracked_because": [
         "title"
       ],
       "actions": [
         {
-          "date": "2026-01-16",
-          "chamber": "",
-          "text": "Prefile released",
-          "code": "",
-          "seq": ""
+          "date": "2026-01-20",
+          "chamber": "H",
+          "text": "PREFILE RELEASED 1/16/26",
+          "code": "121",
+          "seq": "0020"
         },
         {
-          "date": "2026-01-29",
+          "date": "2026-01-20",
           "chamber": "H",
-          "text": "Heard and held in House Energy",
-          "code": "",
-          "seq": ""
+          "text": "READ THE FIRST TIME - REFERRALS",
+          "code": "001",
+          "seq": "0040"
         },
         {
-          "date": "2026-02-03",
+          "date": "2026-01-20",
           "chamber": "H",
-          "text": "Heard and held in House Energy",
-          "code": "",
-          "seq": ""
+          "text": "ENE, CRA",
+          "code": "091",
+          "seq": "0060"
+        },
+        {
+          "date": "2026-01-20",
+          "chamber": "H",
+          "text": "REFERRED TO ENERGY",
+          "code": "003",
+          "seq": "0080"
         }
       ],
-      "versions": [],
+      "versions": [
+        {
+          "letter": "A",
+          "name": "HB 259",
+          "title": "An Act relating to large energy use facilities; relating to electric and gas utilities; relating to community benefit agreements with municipalities; and relating to the duties of the Regulatory Commission of Alaska.",
+          "introduced": "2026-01-20",
+          "passed_house": null,
+          "passed_senate": null,
+          "pdf": "https://www.akleg.gov/PDF/34/Bills/HB0259A.PDF"
+        }
+      ],
       "url": "https://www.akleg.gov/basis/Bill/Detail/34?Root=HB259",
       "first_seen": "2026-11-30",
-      "last_read": null,
+      "last_read": "2026-12-01T23:39:36Z",
       "page": "https://alaskaaihq.com/bills/34-hb-259/",
       "summary": "HB 259 would set rules for electric and gas utilities that serve very large energy users, such as a facility that draws 20 megawatts or more. Utilities would have to charge the costs of serving these customers to the customers themselves and keep them out of other customers' rates. Each contract would need approval from the Regulatory Commission of Alaska, run at least 12 years, require the facility to pay for at least 80 percent of its contracted amount each year, include an exit fee, and not raise the risk of fuel shortages for any utility. The local government would have to sign a community benefit agreement with the facility before the contract could be approved.",
       "summary_version": "A"
     },
     {
-      "id": "34-sb-250",
+      "id": "34-hcr-3",
       "session": 34,
-      "number": "SB 250",
-      "short_title": "DATA CENTERS, UTILITIES",
-      "long_title": "",
-      "kind": "infrastructure",
+      "number": "HCR 3",
+      "short_title": "AI LEGISLATIVE TASK FORCE",
+      "long_title": "Establishing the Joint Legislative Task Force on Artificial Intelligence.",
+      "kind": "ai",
       "stage": "ended",
-      "status": "",
-      "status_date": null,
+      "status": "(H) FIN",
+      "status_date": "2025-04-11",
       "sponsors": [
         {
-          "name": "Tobin",
-          "title": "Senator",
+          "name": "George Rauscher",
+          "title": "Representative",
+          "party": "R",
+          "district": "29",
+          "prime": true
+        },
+        {
+          "name": "Mia Costello",
+          "title": "Representative",
+          "party": "R",
+          "district": "15",
+          "prime": false
+        },
+        {
+          "name": "Ky Holland",
+          "title": "Representative",
+          "party": "N",
+          "district": "9",
+          "prime": false
+        }
+      ],
+      "committee": {
+        "code": "FIN",
+        "name": "Finance",
+        "chamber": "H"
+      },
+      "subjects": [
+        "BUSINESS",
+        "ECONOMIC DEVELOPMENT",
+        "LEGISLATIVE COMMITTEES",
+        "LEGISLATORS",
+        "LEGISLATURE",
+        "PRIVACY",
+        "SCIENCE & TECHNOLOGY"
+      ],
+      "next_hearing": null,
+      "tracked_because": [
+        "text",
+        "title"
+      ],
+      "actions": [
+        {
+          "date": "2025-02-26",
+          "chamber": "H",
+          "text": "READ THE FIRST TIME - REFERRALS",
+          "code": "001",
+          "seq": "0020"
+        },
+        {
+          "date": "2025-02-26",
+          "chamber": "H",
+          "text": "CRA, STA",
+          "code": "091",
+          "seq": "0040"
+        },
+        {
+          "date": "2025-02-28",
+          "chamber": "H",
+          "text": "COSPONSOR(S): COSTELLO",
+          "code": "092",
+          "seq": "0061"
+        },
+        {
+          "date": "2025-04-11",
+          "chamber": "H",
+          "text": "CRA RPT CS(CRA) 5DP",
+          "code": "002",
+          "seq": "0100"
+        },
+        {
+          "date": "2025-04-11",
+          "chamber": "H",
+          "text": "DP: HOLLAND, PRAX, RUFFRIDGE, HALL, MEARS",
+          "code": "063",
+          "seq": "0110"
+        },
+        {
+          "date": "2025-04-11",
+          "chamber": "H",
+          "text": "FN1: INDETERMINATE(LEG)",
+          "code": "105",
+          "seq": "0115"
+        },
+        {
+          "date": "2025-04-11",
+          "chamber": "H",
+          "text": "FIN REPLACES STA REFERRAL",
+          "code": "006",
+          "seq": "0140"
+        },
+        {
+          "date": "2025-04-11",
+          "chamber": "H",
+          "text": "REFERRED TO FINANCE",
+          "code": "003",
+          "seq": "0260"
+        },
+        {
+          "date": "2025-05-16",
+          "chamber": "H",
+          "text": "COSPONSOR(S): HOLLAND",
+          "code": "092",
+          "seq": "0261"
+        }
+      ],
+      "versions": [
+        {
+          "letter": "A",
+          "name": "HCR 3",
+          "title": "Establishing the Joint Legislative Task Force on Artificial Intelligence.",
+          "introduced": "2025-02-26",
+          "passed_house": null,
+          "passed_senate": null,
+          "pdf": "https://www.akleg.gov/PDF/34/Bills/HCR003A.PDF"
+        },
+        {
+          "letter": "B",
+          "name": "CSHCR 3(CRA)",
+          "title": "Establishing the Joint Legislative Task Force on Artificial Intelligence.",
+          "introduced": "2025-04-11",
+          "passed_house": null,
+          "passed_senate": null,
+          "pdf": "https://www.akleg.gov/PDF/34/Bills/HCR003B.PDF"
+        }
+      ],
+      "url": "https://www.akleg.gov/basis/Bill/Detail/34?Root=HCR3",
+      "first_seen": "2026-11-30",
+      "last_read": "2026-12-01T23:39:36Z",
+      "page": "https://alaskaaihq.com/bills/34-hcr-3/",
+      "summary": "HCR 3 would set up a Joint Legislative Task Force on Artificial Intelligence made up of three senators and four House members. The group would study how state government uses AI and what it costs, economic chances like startups, data centers and tech hubs, ethical, legal and privacy concerns including AI generated images, and the effects on Alaska jobs and training. It would recommend policies and laws for safe and responsible AI use and draft a long range plan and suggested budgets. The resolution called for a final report by the end of January 2026, and the task force would end soon after.",
+      "summary_version": "B"
+    },
+    {
+      "id": "34-hcr-12",
+      "session": 34,
+      "number": "HCR 12",
+      "short_title": "SUSPEND UNIFORM RULES FOR SB 64",
+      "long_title": "Suspending Rules 24(c), 35, 41(b), and 42(e), Uniform Rules of the Alaska State Legislature, concerning Senate Bill No. 64, relating to elections; relating to voters; relating to voting; relating to voter registration; relating to election administration; relating to the Alaska Public Offices Commission; relating to campaign contributions; relating to the crimes of unlawful interference with voting in the first degree, unlawful interference with an election, and election official misconduct; relating to synthetic media in electioneering communications; relating to campaign signs; relating to voter registration on permanent fund dividend applications; relating to the Redistricting Board; and relating to the duties of the commissioner of revenue.",
+      "kind": "ai",
+      "stage": "ended",
+      "status": "FAILED(H) PERM FILED(H)",
+      "status_date": "2026-03-23",
+      "sponsors": [
+        {
+          "name": "Finance",
+          "title": "Committee",
           "party": "",
           "district": "",
           "prime": true
         }
       ],
       "committee": null,
-      "subjects": [],
+      "subjects": [
+        "CAMPAIGNS",
+        "COMMUNICATIONS",
+        "CRIMES",
+        "DISCLOSURE",
+        "ELECTIONS",
+        "HIGHWAYS",
+        "MEDIA",
+        "MINORS",
+        "MUNICIPALITIES",
+        "RESIDENCY",
+        "UNIFORM RULES",
+        "VOTING"
+      ],
+      "next_hearing": null,
+      "tracked_because": [
+        "text",
+        "title"
+      ],
+      "actions": [
+        {
+          "date": "2026-03-23",
+          "chamber": "H",
+          "text": "SPECIAL ORDER OF BUSINESS",
+          "code": "085",
+          "seq": "0060"
+        },
+        {
+          "date": "2026-03-23",
+          "chamber": "H",
+          "text": "FAILED PASSAGE Y23 N16 E1",
+          "code": "060",
+          "seq": "0100"
+        },
+        {
+          "date": "2026-03-23",
+          "chamber": "H",
+          "text": "VERSION: HCR 12(FLD H)",
+          "code": "103",
+          "seq": "0120"
+        },
+        {
+          "date": "2026-09-30",
+          "chamber": "H",
+          "text": "ENGROSSED",
+          "code": "077",
+          "seq": "0140"
+        },
+        {
+          "date": "2026-09-30",
+          "chamber": "H",
+          "text": "PERMANENTLY FILED IN THE (H)",
+          "code": "089",
+          "seq": "0160"
+        }
+      ],
+      "versions": [
+        {
+          "letter": "A",
+          "name": "HCR 12",
+          "title": "Suspending Rules 24(c), 35, 41(b), and 42(e), Uniform Rules of the Alaska State Legislature, concerning Senate Bill No. 64, relating to elections; relating to voters; relating to voting; relating to voter registration; relating to election administration; relating to the Alaska Public Offices Commission; relating to campaign contributions; relating to the crimes of unlawful interference with voting in the first degree, unlawful interference with an election, and election official misconduct; relating to synthetic media in electioneering communications; relating to campaign signs; relating to voter registration on permanent fund dividend applications; relating to the Redistricting Board; and relating to the duties of the commissioner of revenue.",
+          "introduced": "2026-03-23",
+          "passed_house": null,
+          "passed_senate": null,
+          "pdf": "https://www.akleg.gov/PDF/34/Bills/HCR012A.PDF"
+        },
+        {
+          "letter": "B",
+          "name": "HCR 12(fld H)",
+          "title": "Suspending Rules 24(c), 35, 41(b), and 42(e), Uniform Rules of the Alaska State Legislature, concerning Senate Bill No. 64, relating to elections; relating to voters; relating to voting; relating to voter registration; relating to election administration; relating to the Alaska Public Offices Commission; relating to campaign contributions; relating to the crimes of unlawful interference with voting in the first degree, unlawful interference with an election, and election official misconduct; relating to synthetic media in electioneering communications; relating to campaign signs; relating to voter registration on permanent fund dividend applications; relating to the Redistricting Board; and relating to the duties of the commissioner of revenue.",
+          "introduced": "2026-03-23",
+          "passed_house": null,
+          "passed_senate": null,
+          "pdf": "https://www.akleg.gov/PDF/34/Bills/HCR012B.PDF"
+        }
+      ],
+      "url": "https://www.akleg.gov/basis/Bill/Detail/34?Root=HCR12",
+      "first_seen": "2026-12-01",
+      "last_read": "2026-12-01T23:39:36Z",
+      "page": "https://alaskaaihq.com/bills/34-hcr-12/",
+      "summary": null,
+      "summary_version": null
+    },
+    {
+      "id": "34-hcr-28",
+      "session": 34,
+      "number": "HCR 28",
+      "short_title": "SUSPEND UNIFORM RULES FOR SB 250",
+      "long_title": "Suspending Rules 24(c), 35, 41(b), and 42(e), Uniform Rules of the Alaska State Legislature, concerning Senate Bill No. 250, relating to data centers; and relating to utility service for data centers.",
+      "kind": "infrastructure",
+      "stage": "ended",
+      "status": "READ FIRST TIME (H)",
+      "status_date": "2026-05-18",
+      "sponsors": [
+        {
+          "name": "Community & Regional Affairs",
+          "title": "Committee",
+          "party": "",
+          "district": "",
+          "prime": true
+        }
+      ],
+      "committee": null,
+      "subjects": [
+        "BOARDS & COMMISSIONS",
+        "CONTRACTS",
+        "ENERGY",
+        "ENVIRONMENTAL CONCERNS",
+        "FEES",
+        "MUNICIPALITIES",
+        "UNIFORM RULES",
+        "UTILITIES"
+      ],
+      "next_hearing": null,
+      "tracked_because": [
+        "text",
+        "title"
+      ],
+      "actions": [
+        {
+          "date": "2026-05-18",
+          "chamber": "H",
+          "text": "READ THE FIRST TIME",
+          "code": "001",
+          "seq": "0020"
+        }
+      ],
+      "versions": [
+        {
+          "letter": "A",
+          "name": "HCR 28",
+          "title": "Suspending Rules 24(c), 35, 41(b), and 42(e), Uniform Rules of the Alaska State Legislature, concerning Senate Bill No. 250, relating to data centers; and relating to utility service for data centers.",
+          "introduced": "2026-05-18",
+          "passed_house": null,
+          "passed_senate": null,
+          "pdf": "https://www.akleg.gov/PDF/34/Bills/HCR028A.PDF"
+        }
+      ],
+      "url": "https://www.akleg.gov/basis/Bill/Detail/34?Root=HCR28",
+      "first_seen": "2026-12-01",
+      "last_read": "2026-12-01T23:39:36Z",
+      "page": "https://alaskaaihq.com/bills/34-hcr-28/",
+      "summary": null,
+      "summary_version": null
+    },
+    {
+      "id": "34-hjr-40",
+      "session": 34,
+      "number": "HJR 40",
+      "short_title": "SUPPORTING SUSTAINABLE ALASKA",
+      "long_title": "Supporting the Alaska Statewide Comprehensive Economic Development Strategy 2022 - 2027; supporting public and private sector investment, economic opportunities, and development in the state; supporting the prioritization of healthy and sustainable wild food and renewable resources; encouraging the private and public sectors to collaborate on educating students about the state's economic reliance on sustainable resource development; and supporting payment of an annual dividend.",
+      "kind": "touches-ai",
+      "stage": "ended",
+      "status": "(H) RES",
+      "status_date": "2026-02-23",
+      "sponsors": [
+        {
+          "name": "Rebecca Schwanke",
+          "title": "Representative",
+          "party": "R",
+          "district": "36",
+          "prime": true
+        }
+      ],
+      "committee": {
+        "code": "RES",
+        "name": "Resources",
+        "chamber": "H"
+      },
+      "subjects": [
+        "AGRICULTURE",
+        "ALASKA NATIVES",
+        "BUSINESS",
+        "COMMUNICATIONS",
+        "CORPORATIONS",
+        "ECONOMIC DEVELOPMENT",
+        "ECONOMY",
+        "EDUCATION",
+        "EMPLOYMENT",
+        "ENERGY",
+        "ENVIRONMENTAL CONCERNS",
+        "EXECUTIVE BRANCH",
+        "FAMILIES",
+        "FISH & GAME (GAME)",
+        "FOOD",
+        "FORESTRY",
+        "HOUSING",
+        "HYDROELECTRIC PROJECTS",
+        "INTERGOVERNMENTAL RELATIONS",
+        "INVESTMENTS",
+        "LAND",
+        "LICENSING",
+        "MINERALS",
+        "MINING",
+        "MINORS",
+        "NATIVE ORGANIZATIONS",
+        "OIL & GAS",
+        "PERMANENT FUND",
+        "PIPELINES",
+        "RESOURCES",
+        "REVENUE",
+        "REVENUE SHARING",
+        "SCIENCE & TECHNOLOGY",
+        "TRANSPORTATION",
+        "UTILITIES",
+        "WATER"
+      ],
+      "next_hearing": null,
+      "tracked_because": [
+        "text"
+      ],
+      "actions": [
+        {
+          "date": "2026-02-23",
+          "chamber": "H",
+          "text": "READ THE FIRST TIME - REFERRALS",
+          "code": "001",
+          "seq": "0020"
+        },
+        {
+          "date": "2026-02-23",
+          "chamber": "H",
+          "text": "RES, FIN",
+          "code": "091",
+          "seq": "0040"
+        },
+        {
+          "date": "2026-02-23",
+          "chamber": "H",
+          "text": "REFERRED TO RESOURCES",
+          "code": "003",
+          "seq": "0060"
+        }
+      ],
+      "versions": [
+        {
+          "letter": "A",
+          "name": "HJR 40",
+          "title": "Supporting the Alaska Statewide Comprehensive Economic Development Strategy 2022 - 2027; supporting public and private sector investment, economic opportunities, and development in the state; supporting the prioritization of healthy and sustainable wild food and renewable resources; encouraging the private and public sectors to collaborate on educating students about the state's economic reliance on sustainable resource development; and supporting payment of an annual dividend.",
+          "introduced": "2026-02-23",
+          "passed_house": null,
+          "passed_senate": null,
+          "pdf": "https://www.akleg.gov/PDF/34/Bills/HJR040A.PDF"
+        }
+      ],
+      "url": "https://www.akleg.gov/basis/Bill/Detail/34?Root=HJR40",
+      "first_seen": "2026-12-01",
+      "last_read": "2026-12-01T23:39:36Z",
+      "page": "https://alaskaaihq.com/bills/34-hjr-40/",
+      "summary": null,
+      "summary_version": null
+    },
+    {
+      "id": "34-sb-2",
+      "session": 34,
+      "number": "SB 2",
+      "short_title": "AI, DEEPFAKES, CYBERSECURITY, DATA XFERS",
+      "long_title": "An Act relating to disclosure of election-related deepfakes; relating to use of artificial intelligence by state agencies; and relating to transfer of data about individuals between state agencies.",
+      "kind": "ai",
+      "stage": "ended",
+      "status": "(S) STA",
+      "status_date": "2025-01-22",
+      "sponsors": [
+        {
+          "name": "Shelley Hughes",
+          "title": "Senator",
+          "party": "R",
+          "district": "M",
+          "prime": true
+        }
+      ],
+      "committee": {
+        "code": "STA",
+        "name": "State Affairs",
+        "chamber": "S"
+      },
+      "subjects": [
+        "AGENCY",
+        "CAMPAIGNS",
+        "COURTS",
+        "EXECUTIVE BRANCH",
+        "INTERNET",
+        "LIABILITY",
+        "PRIVACY",
+        "REGULATIONS",
+        "SCIENCE & TECHNOLOGY"
+      ],
+      "next_hearing": null,
+      "tracked_because": [
+        "text",
+        "title"
+      ],
+      "actions": [
+        {
+          "date": "2025-01-22",
+          "chamber": "S",
+          "text": "PREFILE RELEASED 1/10/25",
+          "code": "121",
+          "seq": "0020"
+        },
+        {
+          "date": "2025-01-22",
+          "chamber": "S",
+          "text": "READ THE FIRST TIME - REFERRALS",
+          "code": "001",
+          "seq": "0040"
+        },
+        {
+          "date": "2025-01-22",
+          "chamber": "S",
+          "text": "STA, JUD",
+          "code": "091",
+          "seq": "0060"
+        },
+        {
+          "date": "2025-01-22",
+          "chamber": "S",
+          "text": "REFERRED TO STATE AFFAIRS",
+          "code": "003",
+          "seq": "0080"
+        }
+      ],
+      "versions": [
+        {
+          "letter": "A",
+          "name": "SB 2",
+          "title": "An Act relating to disclosure of election-related deepfakes; relating to use of artificial intelligence by state agencies; and relating to transfer of data about individuals between state agencies.",
+          "introduced": "2025-01-22",
+          "passed_house": null,
+          "passed_senate": null,
+          "pdf": "https://www.akleg.gov/PDF/34/Bills/SB0002A.PDF"
+        }
+      ],
+      "url": "https://www.akleg.gov/basis/Bill/Detail/34?Root=SB2",
+      "first_seen": "2026-11-30",
+      "last_read": "2026-12-01T23:39:36Z",
+      "page": "https://alaskaaihq.com/bills/34-sb-2/",
+      "summary": "SB 2 would require a disclaimer on any election ad that uses a deepfake of a candidate or ballot proposition, and it would let a harmed candidate or proposition group sue or ask a court to stop the ad. It would also set rules for state agencies that use artificial intelligence to make decisions that affect a person's legal rights, job, money, health or license. The state would keep a public list of those systems, and agencies would have to review them at least every two years, tell people who are affected, get consent before using sensitive personal data, and offer an appeal with a human reviewer. Agencies couldn't move a person's data to another state agency without telling that person, unless another law requires it.",
+      "summary_version": "A"
+    },
+    {
+      "id": "34-sb-33",
+      "session": 34,
+      "number": "SB 33",
+      "short_title": "SYNTHETIC MEDIA: LIABILITY; ELECTIONS",
+      "long_title": "An Act relating to defamation claims based on the use of synthetic media; relating to the use of synthetic media in electioneering communications; and providing for an effective date.",
+      "kind": "ai",
+      "stage": "ended",
+      "status": "(S) STA",
+      "status_date": "2025-01-22",
+      "sponsors": [
+        {
+          "name": "Mike Cronk",
+          "title": "Senator",
+          "party": "R",
+          "district": "R",
+          "prime": true
+        }
+      ],
+      "committee": {
+        "code": "STA",
+        "name": "State Affairs",
+        "chamber": "S"
+      },
+      "subjects": [
+        "BUSINESS",
+        "CAMPAIGNS",
+        "COMMUNICATIONS",
+        "ELECTIONS",
+        "INTERNET",
+        "LIABILITY",
+        "MEDIA",
+        "SCIENCE & TECHNOLOGY"
+      ],
+      "next_hearing": null,
+      "tracked_because": [
+        "text",
+        "title"
+      ],
+      "actions": [
+        {
+          "date": "2025-01-22",
+          "chamber": "S",
+          "text": "PREFILE RELEASED 1/10/25",
+          "code": "121",
+          "seq": "0020"
+        },
+        {
+          "date": "2025-01-22",
+          "chamber": "S",
+          "text": "READ THE FIRST TIME - REFERRALS",
+          "code": "001",
+          "seq": "0040"
+        },
+        {
+          "date": "2025-01-22",
+          "chamber": "S",
+          "text": "STA, JUD",
+          "code": "091",
+          "seq": "0060"
+        },
+        {
+          "date": "2025-01-22",
+          "chamber": "S",
+          "text": "REFERRED TO STATE AFFAIRS",
+          "code": "003",
+          "seq": "0080"
+        }
+      ],
+      "versions": [
+        {
+          "letter": "A",
+          "name": "SB 33",
+          "title": "An Act relating to defamation claims based on the use of synthetic media; relating to the use of synthetic media in electioneering communications; and providing for an effective date.",
+          "introduced": "2025-01-22",
+          "passed_house": null,
+          "passed_senate": null,
+          "pdf": "https://www.akleg.gov/PDF/34/Bills/SB0033A.PDF"
+        }
+      ],
+      "url": "https://www.akleg.gov/basis/Bill/Detail/34?Root=SB33",
+      "first_seen": "2026-11-30",
+      "last_read": "2026-12-01T23:39:36Z",
+      "page": "https://alaskaaihq.com/bills/34-sb-33/",
+      "summary": "SB 33 would bar anyone from knowingly using synthetic media in a campaign ad meant to influence an election. A person harmed by the ad could sue the person who made it, anyone who spread it knowing it held synthetic media, or anyone who removed its disclosure label, and could ask a court to block it. Adding a clear label saying the image, video or audio has been manipulated would be a defense, and so would satire or parody. The bill would also treat a defamation claim based on synthetic media as defamation per se, and it wouldn't hold online services, internet providers or broadcasters liable for carrying someone else's ad.",
+      "summary_version": "A"
+    },
+    {
+      "id": "34-sb-64",
+      "session": 34,
+      "number": "SB 64",
+      "short_title": "ELECTIONS",
+      "long_title": "An Act relating to elections; relating to voters; relating to voting; relating to voter registration; relating to election administration; relating to campaign contributions; relating to write-in candidates for President and Vice-President of the United States; relating to the crimes of unlawful interference with voting in the first degree, unlawful interference with an election, and election official misconduct; relating to voter registration on permanent fund dividend applications; relating to the duties of the commissioner of revenue; and providing for an effective date.",
+      "kind": "touches-ai",
+      "stage": "vetoed",
+      "status": "VETO SUSTAINED",
+      "status_date": "2026-04-29",
+      "sponsors": [
+        {
+          "name": "Rules",
+          "title": "Committee",
+          "party": "",
+          "district": "",
+          "prime": true
+        }
+      ],
+      "committee": null,
+      "subjects": [
+        "CAMPAIGNS",
+        "COMMUNICATIONS",
+        "CRIMES",
+        "DISCLOSURE",
+        "ELECTIONS",
+        "HIGHWAYS",
+        "MEDIA",
+        "MINORS",
+        "MUNICIPALITIES",
+        "RESIDENCY",
+        "VOTING"
+      ],
+      "next_hearing": null,
+      "tracked_because": [
+        "editor"
+      ],
+      "actions": [
+        {
+          "date": "2025-01-24",
+          "chamber": "S",
+          "text": "READ THE FIRST TIME - REFERRALS",
+          "code": "001",
+          "seq": "0020"
+        },
+        {
+          "date": "2025-01-24",
+          "chamber": "S",
+          "text": "STA, FIN",
+          "code": "091",
+          "seq": "0040"
+        },
+        {
+          "date": "2025-03-28",
+          "chamber": "S",
+          "text": "STA RPT CS 3DP 2NR NEW TITLE",
+          "code": "002",
+          "seq": "0060"
+        },
+        {
+          "date": "2025-03-28",
+          "chamber": "S",
+          "text": "DP: KAWASAKI, WIELECHOWSKI, GRAY-JACKSON",
+          "code": "063",
+          "seq": "0080"
+        },
+        {
+          "date": "2025-03-28",
+          "chamber": "S",
+          "text": "NR: YUNDT, BJORKMAN",
+          "code": "063",
+          "seq": "0100"
+        },
+        {
+          "date": "2025-03-28",
+          "chamber": "S",
+          "text": "FN1: (GOV)",
+          "code": "105",
+          "seq": "0120"
+        },
+        {
+          "date": "2025-03-28",
+          "chamber": "S",
+          "text": "FN2: ZERO(ADM)",
+          "code": "105",
+          "seq": "0140"
+        },
+        {
+          "date": "2025-05-09",
+          "chamber": "S",
+          "text": "FIN RPT CS 3DP 4NR NEW TITLE",
+          "code": "002",
+          "seq": "0160"
+        },
+        {
+          "date": "2025-05-09",
+          "chamber": "S",
+          "text": "DP: OLSON, HOFFMAN, KIEHL",
+          "code": "063",
+          "seq": "0180"
+        },
+        {
+          "date": "2025-05-09",
+          "chamber": "S",
+          "text": "NR: STEDMAN, KAUFMAN, CRONK, MERRICK",
+          "code": "063",
+          "seq": "0200"
+        },
+        {
+          "date": "2025-05-09",
+          "chamber": "S",
+          "text": "FN2: ZERO(ADM)",
+          "code": "105",
+          "seq": "0220"
+        },
+        {
+          "date": "2025-05-09",
+          "chamber": "S",
+          "text": "FN3: (GOV)",
+          "code": "105",
+          "seq": "0240"
+        },
+        {
+          "date": "2025-05-09",
+          "chamber": "S",
+          "text": "RULES TO CALENDAR 5/9/2025",
+          "code": "080",
+          "seq": "0260"
+        },
+        {
+          "date": "2025-05-09",
+          "chamber": "S",
+          "text": "READ THE SECOND TIME",
+          "code": "008",
+          "seq": "0280"
+        },
+        {
+          "date": "2025-05-09",
+          "chamber": "S",
+          "text": "FIN CS ADOPTED UC",
+          "code": "009",
+          "seq": "0300"
+        },
+        {
+          "date": "2025-05-09",
+          "chamber": "S",
+          "text": "ADVANCED TO THIRD READING 5/12 CAL",
+          "code": "097",
+          "seq": "0320"
+        },
+        {
+          "date": "2025-05-12",
+          "chamber": "S",
+          "text": "READ THE THIRD TIME CSSB 64(FIN)",
+          "code": "016",
+          "seq": "0340"
+        },
+        {
+          "date": "2025-05-12",
+          "chamber": "S",
+          "text": "RETURN TO SECOND FOR AMS UC",
+          "code": "017",
+          "seq": "0360"
+        },
+        {
+          "date": "2025-05-12",
+          "chamber": "S",
+          "text": "AM NO 1 ADOPTED UC",
+          "code": "011",
+          "seq": "0380"
+        },
+        {
+          "date": "2025-05-12",
+          "chamber": "S",
+          "text": "AM NO 2 ADOPTED Y17 N3",
+          "code": "012",
+          "seq": "0400"
+        },
+        {
+          "date": "2025-05-12",
+          "chamber": "S",
+          "text": "AUTOMATICALLY IN THIRD READING",
+          "code": "084",
+          "seq": "0420"
+        },
+        {
+          "date": "2025-05-12",
+          "chamber": "S",
+          "text": "BEFORE SENATE ON FINAL PASSAGE",
+          "code": "081",
+          "seq": "0440"
+        },
+        {
+          "date": "2025-05-12",
+          "chamber": "S",
+          "text": "PASSED Y14 N6",
+          "code": "020",
+          "seq": "0460"
+        },
+        {
+          "date": "2025-05-12",
+          "chamber": "S",
+          "text": "EFFECTIVE DATE(S) SAME AS PASSAGE",
+          "code": "021",
+          "seq": "0480"
+        },
+        {
+          "date": "2025-05-12",
+          "chamber": "S",
+          "text": "TRANSMITTED TO (H)",
+          "code": "022",
+          "seq": "0500"
+        },
+        {
+          "date": "2025-05-12",
+          "chamber": "S",
+          "text": "VERSION: CSSB 64(FIN) AM",
+          "code": "103",
+          "seq": "0520"
+        },
+        {
+          "date": "2025-05-13",
+          "chamber": "H",
+          "text": "READ THE FIRST TIME - REFERRALS",
+          "code": "001",
+          "seq": "0540"
+        },
+        {
+          "date": "2025-05-13",
+          "chamber": "H",
+          "text": "FIN",
+          "code": "091",
+          "seq": "0560"
+        },
+        {
+          "date": "2025-05-19",
+          "chamber": "H",
+          "text": "RULES TO CALENDAR PENDING FIN RPT/REF",
+          "code": "082",
+          "seq": "0600"
+        },
+        {
+          "date": "2025-05-19",
+          "chamber": "H",
+          "text": "IN FINANCE",
+          "code": "077",
+          "seq": "0620"
+        },
+        {
+          "date": "2025-05-20",
+          "chamber": "H",
+          "text": "RULES TO CALENDAR PENDING FIN RPT/REF",
+          "code": "082",
+          "seq": "0640"
+        },
+        {
+          "date": "2025-05-20",
+          "chamber": "H",
+          "text": "IN FINANCE",
+          "code": "077",
+          "seq": "0660"
+        },
+        {
+          "date": "2026-03-23",
+          "chamber": "H",
+          "text": "FIN RPT HCS(FIN) NEW TITLE 6DP 1DNP 4AM",
+          "code": "002",
+          "seq": "0720"
+        },
+        {
+          "date": "2026-03-23",
+          "chamber": "H",
+          "text": "TITLE CHANGE: HCR 12",
+          "code": "048",
+          "seq": "0725"
+        },
+        {
+          "date": "2026-03-23",
+          "chamber": "H",
+          "text": "DP: JIMMIE, GALVIN, HANNAN, JOSEPHSON, FOSTER, SCHRAGE",
+          "code": "063",
+          "seq": "0740"
+        },
+        {
+          "date": "2026-03-23",
+          "chamber": "H",
+          "text": "DNP: ALLARD",
+          "code": "063",
+          "seq": "0760"
+        },
+        {
+          "date": "2026-03-23",
+          "chamber": "H",
+          "text": "AM: TOMASZEWSKI, STAPP, MOORE, BYNUM",
+          "code": "063",
+          "seq": "0780"
+        },
+        {
+          "date": "2026-03-23",
+          "chamber": "H",
+          "text": "FN4: ZERO(ADM)",
+          "code": "105",
+          "seq": "0800"
+        },
+        {
+          "date": "2026-03-23",
+          "chamber": "H",
+          "text": "FN5: (GOV)",
+          "code": "105",
+          "seq": "0820"
+        },
+        {
+          "date": "2026-03-23",
+          "chamber": "H",
+          "text": "FN6: INDETERMINATE(REV)",
+          "code": "105",
+          "seq": "0840"
+        },
+        {
+          "date": "2026-03-23",
+          "chamber": "H",
+          "text": "RULES TO CALENDAR 3/23/2026",
+          "code": "080",
+          "seq": "0880"
+        },
+        {
+          "date": "2026-03-23",
+          "chamber": "H",
+          "text": "READ THE SECOND TIME",
+          "code": "008",
+          "seq": "0900"
+        },
+        {
+          "date": "2026-03-23",
+          "chamber": "H",
+          "text": "FIN HCS ADOPTED UC",
+          "code": "009",
+          "seq": "0920"
+        },
+        {
+          "date": "2026-03-23",
+          "chamber": "H",
+          "text": "TITLE CHANGE: HCR 12",
+          "code": "048",
+          "seq": "0940"
+        },
+        {
+          "date": "2026-03-23",
+          "chamber": "H",
+          "text": "AM NO 1 ADOPTED Y27 N12 E1",
+          "code": "012",
+          "seq": "1060"
+        },
+        {
+          "date": "2026-03-23",
+          "chamber": "H",
+          "text": "AM NO 2 FAILED Y17 N22 E1",
+          "code": "013",
+          "seq": "1080"
+        },
+        {
+          "date": "2026-03-23",
+          "chamber": "H",
+          "text": "AM NO 3 FAILED Y16 N23 E1",
+          "code": "013",
+          "seq": "1100"
+        },
+        {
+          "date": "2026-03-23",
+          "chamber": "H",
+          "text": "AM NO 4 FAILED Y16 N23 E1",
+          "code": "013",
+          "seq": "1120"
+        },
+        {
+          "date": "2026-03-23",
+          "chamber": "H",
+          "text": "AM NO 5 OFFERED AND WITHDRAWN",
+          "code": "130",
+          "seq": "1140"
+        },
+        {
+          "date": "2026-03-23",
+          "chamber": "H",
+          "text": "BEFORE HOUSE IN SECOND READING",
+          "code": "077",
+          "seq": "1155"
+        },
+        {
+          "date": "2026-03-23",
+          "chamber": "H",
+          "text": "AM NO 6 FAILED Y16 N23 E1",
+          "code": "013",
+          "seq": "1160"
+        },
+        {
+          "date": "2026-03-23",
+          "chamber": "H",
+          "text": "AM NO 7 FAILED Y16 N23 E1",
+          "code": "013",
+          "seq": "1180"
+        },
+        {
+          "date": "2026-03-23",
+          "chamber": "H",
+          "text": "AM NO 8 FAILED Y16 N23 E1",
+          "code": "013",
+          "seq": "1200"
+        },
+        {
+          "date": "2026-03-23",
+          "chamber": "H",
+          "text": "AM NO 9 OFFERED",
+          "code": "130",
+          "seq": "1220"
+        },
+        {
+          "date": "2026-03-23",
+          "chamber": "H",
+          "text": "AM 1 TO AM 9 ADOPTED UC",
+          "code": "057",
+          "seq": "1230"
+        },
+        {
+          "date": "2026-03-23",
+          "chamber": "H",
+          "text": "AM NO 9 AS AMD FAILED Y18 N21 E1",
+          "code": "013",
+          "seq": "1235"
+        },
+        {
+          "date": "2026-03-23",
+          "chamber": "H",
+          "text": "AM NO 10 FAILED Y13 N26 E1",
+          "code": "013",
+          "seq": "1240"
+        },
+        {
+          "date": "2026-03-23",
+          "chamber": "H",
+          "text": "AM NO 11 FAILED Y18 N21 E1",
+          "code": "013",
+          "seq": "1260"
+        },
+        {
+          "date": "2026-03-23",
+          "chamber": "H",
+          "text": "ADVANCED TO THIRD READING UC",
+          "code": "015",
+          "seq": "1280"
+        },
+        {
+          "date": "2026-03-23",
+          "chamber": "H",
+          "text": "READ THE THIRD TIME HCS CSSB 64(FIN) AM H",
+          "code": "016",
+          "seq": "1300"
+        },
+        {
+          "date": "2026-03-23",
+          "chamber": "H",
+          "text": "PASSED Y23 N16 E1",
+          "code": "020",
+          "seq": "1320"
+        },
+        {
+          "date": "2026-03-23",
+          "chamber": "H",
+          "text": "EFFECTIVE DATE(S) ADOPTED Y27 N12 E1",
+          "code": "062",
+          "seq": "1400"
+        },
+        {
+          "date": "2026-03-23",
+          "chamber": "H",
+          "text": "TRANSMITTED TO (S) AS AMENDED",
+          "code": "083",
+          "seq": "1440"
+        },
+        {
+          "date": "2026-03-23",
+          "chamber": "H",
+          "text": "VERSION: HCS CSSB 64(FIN) AM H",
+          "code": "103",
+          "seq": "1460"
+        },
+        {
+          "date": "2026-03-25",
+          "chamber": "S",
+          "text": "CONCUR MESSAGE READ AND TAKEN UP",
+          "code": "136",
+          "seq": "1470"
+        },
+        {
+          "date": "2026-03-25",
+          "chamber": "S",
+          "text": "CONCUR AM OF (H) Y16 N4",
+          "code": "026",
+          "seq": "1480"
+        },
+        {
+          "date": "2026-03-25",
+          "chamber": "S",
+          "text": "EFFECTIVE DATE(S) SAME AS PASSAGE",
+          "code": "021",
+          "seq": "1520"
+        },
+        {
+          "date": "2026-04-13",
+          "chamber": "S",
+          "text": "3:36 P.M. 4/13/26 TRANSMITTED TO GOVERNOR",
+          "code": "033",
+          "seq": "1580"
+        },
+        {
+          "date": "2026-04-13",
+          "chamber": "S",
+          "text": "MANIFEST ERROR(S)",
+          "code": "043",
+          "seq": "1590"
+        },
+        {
+          "date": "2026-05-01",
+          "chamber": "S",
+          "text": "VETOED BY GOVERNOR 4/29/26",
+          "code": "038",
+          "seq": "1600"
+        },
+        {
+          "date": "2026-05-04",
+          "chamber": "S",
+          "text": "MOTION TO OVERRIDE VETO",
+          "code": "077",
+          "seq": "1610"
+        },
+        {
+          "date": "2026-05-04",
+          "chamber": "S",
+          "text": "GOVERNOR VETO SUSTAINED Y38 N22",
+          "code": "039",
+          "seq": "1640"
+        }
+      ],
+      "versions": [
+        {
+          "letter": "A",
+          "name": "SB 64",
+          "title": "An Act relating to elections; relating to voters; relating to voting; relating to voter preregistration for minors at least 16 years of age; relating to voter registration; relating to the Alaska Public Offices Commission; relating to synthetic media in electioneering communications; relating to campaign signs; relating to public official financial disclosures; relating to the crime of unlawful interference with voting in the first degree; and providing for an effective date.",
+          "introduced": "2025-01-24",
+          "passed_house": null,
+          "passed_senate": null,
+          "pdf": "https://www.akleg.gov/PDF/34/Bills/SB0064A.PDF"
+        },
+        {
+          "letter": "B",
+          "name": "CSSB 64(STA)",
+          "title": "An Act relating to elections; relating to voters; relating to voting; relating to voter registration; relating to election administration; relating to the Alaska Public Offices Commission; relating to campaign contributions; relating to the crimes of unlawful interference with voting in the first degree, unlawful interference with an election, and election official misconduct; relating to synthetic media in electioneering communications; relating to campaign signs; relating to public official financial disclosures; relating to the Redistricting Board; and providing for an effective date.",
+          "introduced": "2025-03-28",
+          "passed_house": null,
+          "passed_senate": null,
+          "pdf": "https://www.akleg.gov/PDF/34/Bills/SB0064B.PDF"
+        },
+        {
+          "letter": "C",
+          "name": "CSSB 64(FIN)",
+          "title": "An Act relating to elections; relating to voters; relating to voting; relating to voter registration; relating to election administration; relating to the Alaska Public Offices Commission; relating to campaign contributions; relating to the crimes of unlawful interference with voting in the first degree, unlawful interference with an election, and election official misconduct; relating to synthetic media in electioneering communications; relating to campaign signs; relating to voter registration on permanent fund dividend applications; relating to the Redistricting Board; relating to the duties of the commissioner of revenue; and providing for an effective date.",
+          "introduced": "2025-05-09",
+          "passed_house": null,
+          "passed_senate": null,
+          "pdf": "https://www.akleg.gov/PDF/34/Bills/SB0064C.PDF"
+        },
+        {
+          "letter": "D",
+          "name": "CSSB 64(FIN) am",
+          "title": "An Act relating to elections; relating to voters; relating to voting; relating to voter registration; relating to election administration; relating to the Alaska Public Offices Commission; relating to campaign contributions; relating to the crimes of unlawful interference with voting in the first degree, unlawful interference with an election, and election official misconduct; relating to synthetic media in electioneering communications; relating to campaign signs; relating to voter registration on permanent fund dividend applications; relating to the Redistricting Board; relating to the duties of the commissioner of revenue; and providing for an effective date.",
+          "introduced": "2025-05-12",
+          "passed_house": null,
+          "passed_senate": "2025-05-12",
+          "pdf": "https://www.akleg.gov/PDF/34/Bills/SB0064D.PDF"
+        },
+        {
+          "letter": "E",
+          "name": "HCS CSSB 64(FIN)",
+          "title": "An Act relating to elections; relating to voters; relating to voting; relating to voter registration; relating to election administration; relating to campaign contributions; relating to write-in candidates for President and Vice-President of the United States; relating to the crimes of unlawful interference with voting in the first degree, unlawful interference with an election, and election official misconduct; relating to voter registration on permanent fund dividend applications; relating to the duties of the commissioner of revenue; and providing for an effective date.",
+          "introduced": "2026-03-23",
+          "passed_house": null,
+          "passed_senate": null,
+          "pdf": "https://www.akleg.gov/PDF/34/Bills/SB0064E.PDF"
+        },
+        {
+          "letter": "F",
+          "name": "HCS CSSB 64(FIN) am H",
+          "title": "An Act relating to elections; relating to voters; relating to voting; relating to voter registration; relating to election administration; relating to campaign contributions; relating to write-in candidates for President and Vice-President of the United States; relating to the crimes of unlawful interference with voting in the first degree, unlawful interference with an election, and election official misconduct; relating to voter registration on permanent fund dividend applications; relating to the duties of the commissioner of revenue; and providing for an effective date.",
+          "introduced": "2026-03-23",
+          "passed_house": "2026-03-23",
+          "passed_senate": "2026-03-25",
+          "pdf": "https://www.akleg.gov/PDF/34/Bills/SB0064F.PDF"
+        },
+        {
+          "letter": "Z",
+          "name": "Enrolled SB 64",
+          "title": "Relating to elections; relating to voters; relating to voting; relating to voter registration; relating to election administration; relating to campaign contributions; relating to write-in candidates for President and Vice-President of the United States; relating to the crimes of unlawful interference with voting in the first degree, unlawful interference with an election, and election official misconduct; relating to voter registration on permanent fund dividend applications; relating to the duties of the commissioner of revenue; and providing for an effective date.",
+          "introduced": "2026-03-25",
+          "passed_house": null,
+          "passed_senate": null,
+          "pdf": "https://www.akleg.gov/PDF/34/Bills/SB0064Z.PDF"
+        }
+      ],
+      "url": "https://www.akleg.gov/basis/Bill/Detail/34?Root=SB64",
+      "first_seen": "2026-12-01",
+      "last_read": "2026-12-01T23:39:36Z",
+      "page": "https://alaskaaihq.com/bills/34-sb-64/",
+      "summary": null,
+      "summary_version": null
+    },
+    {
+      "id": "34-sb-247",
+      "session": 34,
+      "number": "SB 247",
+      "short_title": "GENERATED OBSCENE CHLD SEX ABUSE MATERIAL",
+      "long_title": "An Act relating to crime and criminal procedure; relating to generated obscene child sexual abuse material; relating to teaching certificates; and relating to licensing of school bus drivers.",
+      "kind": "ai",
+      "stage": "ended",
+      "status": "(S) JUD",
+      "status_date": "2026-04-10",
+      "sponsors": [
+        {
+          "name": "Jesse Kiehl",
+          "title": "Senator",
+          "party": "D",
+          "district": "B",
+          "prime": true
+        },
+        {
+          "name": "Kelly Merrick",
+          "title": "Senator",
+          "party": "R",
+          "district": "L",
+          "prime": false
+        },
+        {
+          "name": "Cathy Giessel",
+          "title": "Senator",
+          "party": "R",
+          "district": "E",
+          "prime": false
+        },
+        {
+          "name": "Robert Myers",
+          "title": "Senator",
+          "party": "R",
+          "district": "Q",
+          "prime": false
+        },
+        {
+          "name": "Robert Yundt",
+          "title": "Senator",
+          "party": "R",
+          "district": "N",
+          "prime": false
+        },
+        {
+          "name": "Mike Cronk",
+          "title": "Senator",
+          "party": "R",
+          "district": "R",
+          "prime": false
+        },
+        {
+          "name": "Scott Kawasaki",
+          "title": "Senator",
+          "party": "D",
+          "district": "P",
+          "prime": false
+        },
+        {
+          "name": "Bert Stedman",
+          "title": "Senator",
+          "party": "R",
+          "district": "A",
+          "prime": false
+        },
+        {
+          "name": "Cathy Tilton",
+          "title": "Senator",
+          "party": "R",
+          "district": "M",
+          "prime": false
+        }
+      ],
+      "committee": {
+        "code": "JUD",
+        "name": "Judiciary",
+        "chamber": "S"
+      },
+      "subjects": [
+        "CIVIL PROCEDURE",
+        "COURTS",
+        "CRIMES",
+        "CRIMINAL PROCEDURE",
+        "EMPLOYMENT",
+        "HEARINGS",
+        "JUDGES",
+        "LAW ENFORCEMENT",
+        "PUBLIC SAFETY",
+        "SAFETY"
+      ],
       "next_hearing": null,
       "tracked_because": [
         "title"
@@ -445,39 +3361,411 @@
         {
           "date": "2026-02-18",
           "chamber": "S",
-          "text": "Read the first time and referred to committee",
-          "code": "",
-          "seq": ""
+          "text": "READ THE FIRST TIME - REFERRALS",
+          "code": "001",
+          "seq": "0020"
         },
         {
-          "date": "2026-04-07",
+          "date": "2026-02-18",
           "chamber": "S",
-          "text": "Heard and held in Senate Community and Regional Affairs",
-          "code": "",
-          "seq": ""
+          "text": "CRA, JUD",
+          "code": "091",
+          "seq": "0040"
         },
         {
-          "date": "2026-04-16",
+          "date": "2026-04-10",
           "chamber": "S",
-          "text": "Heard and held in Senate Community and Regional Affairs",
-          "code": "",
-          "seq": ""
+          "text": "CRA RPT CS 3DP NEW TITLE",
+          "code": "002",
+          "seq": "0100"
         },
         {
-          "date": "2026-04-21",
+          "date": "2026-04-10",
           "chamber": "S",
-          "text": "Heard and held in Senate Community and Regional Affairs",
-          "code": "",
-          "seq": ""
+          "text": "DP: DUNBAR, GRAY-JACKSON, YUNDT",
+          "code": "063",
+          "seq": "0110"
+        },
+        {
+          "date": "2026-04-10",
+          "chamber": "S",
+          "text": "FN1: ZERO(DPS)",
+          "code": "105",
+          "seq": "0115"
+        },
+        {
+          "date": "2026-04-10",
+          "chamber": "S",
+          "text": "FN2: ZERO(LAW)",
+          "code": "105",
+          "seq": "0117"
+        },
+        {
+          "date": "2026-04-10",
+          "chamber": "S",
+          "text": "FN3: ZERO(DFC)",
+          "code": "105",
+          "seq": "0118"
+        },
+        {
+          "date": "2026-04-10",
+          "chamber": "S",
+          "text": "FN4: ZERO(EED)",
+          "code": "105",
+          "seq": "0119"
+        },
+        {
+          "date": "2026-04-10",
+          "chamber": "S",
+          "text": "REFERRED TO JUDICIARY",
+          "code": "003",
+          "seq": "0139"
+        },
+        {
+          "date": "2026-04-13",
+          "chamber": "S",
+          "text": "COSPONSOR(S): MERRICK, GIESSEL, MYERS, YUNDT, CRONK, KAWASAKI, STEDMAN, TILTON",
+          "code": "092",
+          "seq": "0140"
         }
       ],
-      "versions": [],
+      "versions": [
+        {
+          "letter": "A",
+          "name": "SB 247",
+          "title": "An Act relating to crime and criminal procedure; relating to generated obscene child sexual abuse material; relating to teaching certificates; and relating to licensing of school bus drivers.",
+          "introduced": "2026-02-18",
+          "passed_house": null,
+          "passed_senate": null,
+          "pdf": "https://www.akleg.gov/PDF/34/Bills/SB0247A.PDF"
+        },
+        {
+          "letter": "B",
+          "name": "CSSB 247(CRA)",
+          "title": "An Act relating to crime and criminal procedure; relating to sexual abuse of a minor; relating to enticement of a minor; relating to unlawful exploitation of a minor; relating to generated obscene child sexual abuse material; relating to teaching certificates; and relating to licensing of school bus drivers.",
+          "introduced": "2026-04-10",
+          "passed_house": null,
+          "passed_senate": null,
+          "pdf": "https://www.akleg.gov/PDF/34/Bills/SB0247B.PDF"
+        }
+      ],
+      "url": "https://www.akleg.gov/basis/Bill/Detail/34?Root=SB247",
+      "first_seen": "2026-11-30",
+      "last_read": "2026-12-01T23:39:36Z",
+      "page": "https://alaskaaihq.com/bills/34-sb-247/",
+      "summary": null,
+      "summary_version": "A"
+    },
+    {
+      "id": "34-sb-250",
+      "session": 34,
+      "number": "SB 250",
+      "short_title": "DATA CENTERS, UTILITIES",
+      "long_title": "An Act relating to data centers; and relating to utility service for data centers.",
+      "kind": "infrastructure",
+      "stage": "ended",
+      "status": "(H) CRA",
+      "status_date": "2026-05-17",
+      "sponsors": [
+        {
+          "name": "L\u00f6ki Tobin",
+          "title": "Senator",
+          "party": "D",
+          "district": "I",
+          "prime": true
+        }
+      ],
+      "committee": {
+        "code": "CRA",
+        "name": "Community & Regional Affairs",
+        "chamber": "H"
+      },
+      "subjects": [
+        "BOARDS & COMMISSIONS",
+        "CONTRACTS",
+        "ENERGY",
+        "ENVIRONMENTAL CONCERNS",
+        "FEES",
+        "MUNICIPALITIES",
+        "UTILITIES"
+      ],
+      "next_hearing": null,
+      "tracked_because": [
+        "text",
+        "title"
+      ],
+      "actions": [
+        {
+          "date": "2026-02-18",
+          "chamber": "S",
+          "text": "READ THE FIRST TIME - REFERRALS",
+          "code": "001",
+          "seq": "0020"
+        },
+        {
+          "date": "2026-02-18",
+          "chamber": "S",
+          "text": "CRA, L&C",
+          "code": "091",
+          "seq": "0040"
+        },
+        {
+          "date": "2026-04-22",
+          "chamber": "S",
+          "text": "CRA RPT CS 2NR 1DP SAME TITLE",
+          "code": "002",
+          "seq": "0100"
+        },
+        {
+          "date": "2026-04-22",
+          "chamber": "S",
+          "text": "NR: DUNBAR, YUNDT",
+          "code": "063",
+          "seq": "0105"
+        },
+        {
+          "date": "2026-04-22",
+          "chamber": "S",
+          "text": "DP: GRAY-JACKSON",
+          "code": "063",
+          "seq": "0110"
+        },
+        {
+          "date": "2026-04-22",
+          "chamber": "S",
+          "text": "FN1: ZERO(CED)",
+          "code": "105",
+          "seq": "0117"
+        },
+        {
+          "date": "2026-05-14",
+          "chamber": "S",
+          "text": "L&C RPT CS(CRA) 3NR 1DP",
+          "code": "002",
+          "seq": "0177"
+        },
+        {
+          "date": "2026-05-14",
+          "chamber": "S",
+          "text": "NR: BJORKMAN, MERRICK, YUNDT",
+          "code": "063",
+          "seq": "0187"
+        },
+        {
+          "date": "2026-05-14",
+          "chamber": "S",
+          "text": "DP: GRAY-JACKSON",
+          "code": "063",
+          "seq": "0197"
+        },
+        {
+          "date": "2026-05-14",
+          "chamber": "S",
+          "text": "FN1: ZERO(CED)",
+          "code": "105",
+          "seq": "0237"
+        },
+        {
+          "date": "2026-05-15",
+          "chamber": "S",
+          "text": "RULES TO CALENDAR 5/15/2026",
+          "code": "080",
+          "seq": "0277"
+        },
+        {
+          "date": "2026-05-15",
+          "chamber": "S",
+          "text": "READ THE SECOND TIME",
+          "code": "008",
+          "seq": "0297"
+        },
+        {
+          "date": "2026-05-15",
+          "chamber": "S",
+          "text": "CRA CS ADOPTED UC",
+          "code": "009",
+          "seq": "0317"
+        },
+        {
+          "date": "2026-05-15",
+          "chamber": "S",
+          "text": "ADVANCED TO THIRD READING 5/16 CAL",
+          "code": "097",
+          "seq": "0337"
+        },
+        {
+          "date": "2026-05-16",
+          "chamber": "S",
+          "text": "READ THE THIRD TIME CSSB 250(CRA)",
+          "code": "016",
+          "seq": "0347"
+        },
+        {
+          "date": "2026-05-16",
+          "chamber": "S",
+          "text": "PASSED Y13 N5 E2",
+          "code": "020",
+          "seq": "0357"
+        },
+        {
+          "date": "2026-05-16",
+          "chamber": "S",
+          "text": "MYERS NOTICE OF RECONSIDERATION",
+          "code": "023",
+          "seq": "0377"
+        },
+        {
+          "date": "2026-05-16",
+          "chamber": "S",
+          "text": "RECON SAME DAY VOTE Y15 N4 E1 - IN 3RD RDG",
+          "code": "064",
+          "seq": "0397"
+        },
+        {
+          "date": "2026-05-16",
+          "chamber": "S",
+          "text": "PASSED ON RECONSIDERATION Y14 N5 E1",
+          "code": "024",
+          "seq": "0417"
+        },
+        {
+          "date": "2026-05-16",
+          "chamber": "S",
+          "text": "TRANSMITTED TO (H)",
+          "code": "022",
+          "seq": "0437"
+        },
+        {
+          "date": "2026-05-16",
+          "chamber": "S",
+          "text": "VERSION: CSSB 250(CRA)",
+          "code": "103",
+          "seq": "0457"
+        },
+        {
+          "date": "2026-05-17",
+          "chamber": "H",
+          "text": "READ THE FIRST TIME - REFERRALS",
+          "code": "001",
+          "seq": "0477"
+        },
+        {
+          "date": "2026-05-17",
+          "chamber": "H",
+          "text": "CRA",
+          "code": "091",
+          "seq": "0497"
+        },
+        {
+          "date": "2026-05-17",
+          "chamber": "H",
+          "text": "REFERRED TO COMMUNITY & REGIONAL AFFAIRS",
+          "code": "003",
+          "seq": "0517"
+        }
+      ],
+      "versions": [
+        {
+          "letter": "A",
+          "name": "SB 250",
+          "title": "An Act relating to data centers; and relating to utility service for data centers.",
+          "introduced": "2026-02-18",
+          "passed_house": null,
+          "passed_senate": null,
+          "pdf": "https://www.akleg.gov/PDF/34/Bills/SB0250A.PDF"
+        },
+        {
+          "letter": "B",
+          "name": "CSSB 250(CRA)",
+          "title": "An Act relating to data centers; and relating to utility service for data centers.",
+          "introduced": "2026-04-22",
+          "passed_house": null,
+          "passed_senate": "2026-05-16",
+          "pdf": "https://www.akleg.gov/PDF/34/Bills/SB0250B.PDF"
+        }
+      ],
       "url": "https://www.akleg.gov/basis/Bill/Detail/34?Root=SB250",
       "first_seen": "2026-11-30",
-      "last_read": null,
+      "last_read": "2026-12-01T23:39:36Z",
       "page": "https://alaskaaihq.com/bills/34-sb-250/",
       "summary": "SB 250 would require utilities to charge data centers for the costs of serving them and keep those costs out of other customers' rates. Each data center's utility contract would need approval from the Regulatory Commission of Alaska, couldn't raise the risk of fuel shortages for any utility, and would have to favor renewables, storage and demand response for backup power. Before approval and construction, the data center would have to sign a community benefit agreement with the local government covering waste heat, broadband costs and a digital equity payment, and file a plan for taking apart and recycling the facility when it closes. Smaller data centers below set energy limits would be exempt.",
       "summary_version": "A"
+    },
+    {
+      "id": "34-scr-20",
+      "session": 34,
+      "number": "SCR 20",
+      "short_title": "SUSPEND UNIFORM RULES FOR HB 47",
+      "long_title": "Suspending Rules 24(c), 35, 41(b), and 42(e), Uniform Rules of the Alaska State Legislature, concerning House Bill No. 47, relating to distribution of a forged digital likeness; relating to crime and criminal procedure; relating to distribution of a generated sexual depiction; relating to generated obscene child sexual abuse material; relating to teaching certificates; relating to licensing of school bus drivers; relating to civil penalties for an organization that facilitates the generation of child sexual abuse material; and relating to social media and minors.",
+      "kind": "ai",
+      "stage": "ended",
+      "status": "HELD ON SECY'S DESK",
+      "status_date": "2026-04-13",
+      "sponsors": [
+        {
+          "name": "Community & Regional Affairs",
+          "title": "Committee",
+          "party": "",
+          "district": "",
+          "prime": true
+        }
+      ],
+      "committee": null,
+      "subjects": [
+        "ADVERTISING",
+        "ANTI-TRUST",
+        "ATTORNEY GENERAL",
+        "BUSINESS",
+        "CIVIL PROCEDURE",
+        "CONSUMER AFFAIRS",
+        "COURTS",
+        "CRIMES",
+        "CRIMINAL PROCEDURE",
+        "DATA PROCESSING",
+        "EMPLOYMENT",
+        "FAMILIES",
+        "HEARINGS",
+        "JUDGES",
+        "LAW ENFORCEMENT",
+        "MINORS",
+        "PRIVACY",
+        "PUBLIC SAFETY",
+        "REGULATIONS",
+        "SAFETY",
+        "SCIENCE & TECHNOLOGY",
+        "TRADE PRACTICES",
+        "UNIFORM RULES"
+      ],
+      "next_hearing": null,
+      "tracked_because": [
+        "title"
+      ],
+      "actions": [
+        {
+          "date": "2026-04-13",
+          "chamber": "S",
+          "text": "READ THE FIRST TIME - HELD ON SECY'S DESK",
+          "code": "001",
+          "seq": "0020"
+        }
+      ],
+      "versions": [
+        {
+          "letter": "A",
+          "name": "SCR 20",
+          "title": "Suspending Rules 24(c), 35, 41(b), and 42(e), Uniform Rules of the Alaska State Legislature, concerning House Bill No. 47, relating to distribution of a forged digital likeness; relating to crime and criminal procedure; relating to distribution of a generated sexual depiction; relating to generated obscene child sexual abuse material; relating to teaching certificates; relating to licensing of school bus drivers; relating to civil penalties for an organization that facilitates the generation of child sexual abuse material; and relating to social media and minors.",
+          "introduced": "2026-04-13",
+          "passed_house": null,
+          "passed_senate": null,
+          "pdf": "https://www.akleg.gov/PDF/34/Bills/SCR020A.PDF"
+        }
+      ],
+      "url": "https://www.akleg.gov/basis/Bill/Detail/34?Root=SCR20",
+      "first_seen": "2026-12-01",
+      "last_read": "2026-12-01T23:39:36Z",
+      "page": "https://alaskaaihq.com/bills/34-scr-20/",
+      "summary": null,
+      "summary_version": null
     }
   ]
 }
