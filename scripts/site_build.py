@@ -10001,8 +10001,15 @@ def gas_watch_ld(today, site_url, series, model, figs):
         ],
         "includedInDataCatalog": {"@type": "DataCatalog", "name": "Alaska AI open data",
                                   "url": f"{site_url}/data/"},
+        # Google checks every Dataset node on the page, a pointer included, so
+        # this one carries the fields Search Console asked for on Dec 1.
         "isRelatedTo": {"@type": "Dataset", "@id": f"{site_url}/docket/#dataset",
                         "name": "The Alaska AI Docket",
+                        "description": ("Every AI infrastructure decision in Alaska, "
+                                        "with the deciding body, the dates that matter "
+                                        "and a primary source for every fact."),
+                        "creator": org_ref(site_url),
+                        "license": DATA_LICENSE,
                         "url": f"{site_url}/docket/{GAS_WATCH_META['docket_item_id']}/"},
         "citation": (f"Alaska AI, Cook Inlet Gas Watch, {site_url}/gas-watch/, "
                      f"read {figs.get('as_of', today.isoformat())}."),
