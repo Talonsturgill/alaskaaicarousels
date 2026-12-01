@@ -26,7 +26,15 @@ permissions:
   id-token: write
 
 concurrency:
-  group: pages
+  # A workflow_run from a pull request or branch run publishes nothing, but in
+  # the shared group it still cancelled the deploy in progress. On 2026-12-01
+  # an agency watch PR check did exactly that to the rebuilt agency page, then
+  # skipped. Runs that will skip get a group of their own.
+  group: >-
+    ${{ github.event_name == 'workflow_run' &&
+        (github.event.workflow_run.head_branch != 'main' ||
+         github.event.workflow_run.event == 'pull_request') &&
+        format('pages-skip-{0}', github.run_id) || 'pages' }}
   cancel-in-progress: true
 
 jobs:
