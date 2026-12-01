@@ -12,8 +12,8 @@
     "Alaska Online Public Notices, https://aws.state.ak.us/OnlinePublicNotices/",
     "Checkbook Alaska expense details, https://stateofalaska.data.socrata.com/d/qdjq-crxc"
   ],
-  "last_sweep": null,
-  "checkbook_rows_updated": null,
+  "last_sweep": "2026-12-01T00:04:14Z",
+  "checkbook_rows_updated": "2026-11-09",
   "count": 6,
   "records": [
     {
@@ -110,8 +110,49 @@
         }
       ],
       "url": "https://alaskaaihq.com/agency-ai/myalaska-ai-chatbot-payments/",
-      "checkbook_payments": [],
-      "checkbook_total": 0
+      "checkbook_payments": [
+        {
+          "date": "2026-07-07",
+          "department": "Department of Administration",
+          "division": "Office of Information Technology",
+          "vendor": "Carahsoft Technology Corporation",
+          "description": "MyAlaska Support and AI Chatbot",
+          "amount": 5573.24
+        },
+        {
+          "date": "2026-07-08",
+          "department": "Department of Administration",
+          "division": "Office of Information Technology",
+          "vendor": "Carahsoft Technology Corporation",
+          "description": "MyAlaska Support and AI Chatbot",
+          "amount": 1546.95
+        },
+        {
+          "date": "2026-09-08",
+          "department": "Department of Administration",
+          "division": "Office of Information Technology",
+          "vendor": "Carahsoft Technology Corporation",
+          "description": "MyAlaska Support and AI Chatbot",
+          "amount": 876.54
+        },
+        {
+          "date": "2026-09-22",
+          "department": "Department of Administration",
+          "division": "Office of Information Technology",
+          "vendor": "Carahsoft Technology Corporation",
+          "description": "MyAlaska Support and AI Chatbot",
+          "amount": 5511.16
+        },
+        {
+          "date": "2026-10-07",
+          "department": "Department of Administration",
+          "division": "Office of Information Technology",
+          "vendor": "Carahsoft Technology Corporation",
+          "description": "MyAlaska Support and AI Chatbot",
+          "amount": 307.9
+        }
+      ],
+      "checkbook_total": 13815.79
     },
     {
       "id": "legislature-vimeo-ai-captioning",
@@ -145,8 +186,17 @@
         }
       ],
       "url": "https://alaskaaihq.com/agency-ai/legislature-vimeo-ai-captioning/",
-      "checkbook_payments": [],
-      "checkbook_total": 0
+      "checkbook_payments": [
+        {
+          "date": "2026-08-27",
+          "department": "Legislature",
+          "division": "Legislative Affairs",
+          "vendor": "Insight Public Sector Inc",
+          "description": "DO 3127 610/ ACCT 11363792/ INSIGHT PUBLIC SECTOR/ FY27 VIMEO AI CAPTIONING",
+          "amount": 47642.93
+        }
+      ],
+      "checkbook_total": 47642.93
     },
     {
       "id": "health-service-authorization-rfp",
