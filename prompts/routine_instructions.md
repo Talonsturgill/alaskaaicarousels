@@ -507,11 +507,12 @@ of this overrides the three things CLAUDE.md says stop and ask.
 19. THE CRON-WRITTEN NUMBERS ARE NOT YOURS. `ledger/gaswatch.jsonl`,
    `ledger/gaswatch_eia.json`, `ledger/power.json`,
    `ledger/power_utility.json`, `ledger/watch.json`,
+   `ledger/bills.json`, `ledger/bill_text_scan.json`,
    `ledger/agency_watch.json`, `scripts/agency_watch.py`,
    `config/gaswatch_model.json`,
    `config/gaswatch_hdd_history.json`, `scripts/gaswatch_collect.py`,
    `scripts/gaswatch_eia.py`, `scripts/power_collect.py`,
-   `scripts/power_utility.py` and
+   `scripts/power_utility.py`, `scripts/bill_tracker.py` and
    `scripts/docket_watch.py` are written by cron jobs and by deliberate
    human refits. You READ watch.json and agency_watch.json in Phase 3.5 and
    you never write either. A run that edits any of them is corrupting a published
@@ -1053,6 +1054,39 @@ Right after claims:
 The site itself is rebuilt at ship time (Phase 11); this phase only
 maintains the data.
 
+## PHASE 3.55 — AI BILL TRACKER (summaries and moved bills)
+
+`ledger/bills.json` is written twice a day by the bill tracker cron
+(`.github/workflows/bill-tracker.yml`, `scripts/bill_tracker.py`). It holds
+every bill in the Alaska Legislature that touches AI, read from BASIS, and it
+drives alaskaaihq.com/bills/. You READ it and never write it. Your two jobs:
+
+1. SUMMARIES. For every bill in `ledger/bills.json` whose newest version
+   letter differs from the `version` in `ledger/bill_summaries.json` (or has no
+   entry), fetch that version's text from the Legislature
+   (`https://www.akleg.gov/basis/Bill/Plaintext/<session>?Hsid=<PREFIX><4 digit number><LETTER>`,
+   eg `HB0047D`, or the version's `pdf` url in the ledger) and write an entry
+   keyed by the bill id: `{"version": "D", "text_url": "<the url you read>",
+   "title": "<a readable short title>", "summary": "<2 to 4 plain sentences>",
+   "ai_part": "<1 sentence on what it does about AI>", "written": "<date>"}`.
+   Write ONLY what the text says. "Would" for a bill that has not passed. No
+   odds, no predictions, no penalties or dollar figures you didn't read in the
+   text. Site house rules apply (no dashes, colons or semicolons, "can't").
+   If the text can't be read, leave the old entry alone, because the page
+   already says which version a summary describes. Commit
+   `ledger/bill_summaries.json` with the run.
+
+2. MOVED BILLS ARE STORY LEADS. `moved` lists every change on the record in
+   the last two days: a new action, a status change, a new version, a hearing
+   set. Each is a primary sourced Alaska AI development. Carry each one into
+   Phase 4 as a candidate, with the bill's page
+   (`https://alaskaaihq.com/bills/<id>/`) and its official record (`url`).
+   A hearing set or a floor vote on an AI bill is a strong lead. When you pick
+   one, every claim about the bill is checked against the Legislature's own
+   record, and the deck links the bill's page. If `failed` is not empty and
+   `last_success` is more than a day old, say so in selection.md and treat
+   the bill status as of `last_success`, never as today's.
+
 ## PHASE 3.6 — SITE SIGN-OFF (daily eyes on every live page)
 
 You sign off the WHOLE SITE every run, not one page of it.
@@ -1315,7 +1349,7 @@ phase, and the site is exactly as broken as it was before the run started.
 ## PHASE 4 — SELECTION + DEDUPE GATE
 
 Pick the ONE story (or tightly-coupled story cluster) for this run's
-deck. Criteria in order: (1) strongest concrete Alaska impact, (2) visual
+deck. The moved bills from Phase 3.55 are in the candidate pool. Criteria in order: (1) strongest concrete Alaska impact, (2) visual
 potential (geometry/quantity/place the art can encode), (3) tangibility,
 (4) would an Alaskan send this to a coworker?
 

@@ -1,0 +1,123 @@
+name: bill tracker
+
+# The Alaska AI bill tracker. Every bill in the Legislature that touches AI,
+# read from the Legislature's own BASIS service, written to ledger/bills.json,
+# and the site rebuilt from it so /bills/ is as current as the Legislature is.
+#
+# WHY CRON AND NOT A ROUTINE PHASE, the same argument the docket watch makes.
+# A carousel run that fails its gates must not also cost the day's read of the
+# Legislature, and the bill pages must not wait on a story being good.
+#
+# TWICE A DAY. The evening read lands after the Legislature's working day in
+# Juneau, so a vote or a hearing notice from that afternoon is on the record
+# before the overnight posting run reads ledger/bills.json for moved bills. The
+# morning read catches anything posted overnight and repairs a missed evening.
+#
+# A FAILED READ IS NOT A RED JOB. When BASIS does not answer (it returned 526
+# on November 29th and 30th, 2026) the collector keeps the last good record,
+# names the failure in the ledger, and the page says how old the read is. A job
+# that went red on the Legislature's outages would teach everyone to ignore it.
+# The job goes red only when this repository's own code is broken.
+
+on:
+  schedule:
+    # 17:40 AKST, 21:40 ET. After the Legislature's day, before the overnight
+    # posting run.
+    - cron: "40 2 * * *"
+    # 06:40 AKST, 10:40 ET.
+    - cron: "40 15 * * *"
+  pull_request:
+    paths:
+      - "scripts/bill_tracker.py"
+      - "config/bill_tracker.json"
+      - ".github/workflows/bill-tracker.yml"
+  push:
+    branches: [main]
+    paths:
+      - "scripts/bill_tracker.py"
+      - "config/bill_tracker.json"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bill-tracker
+  cancel-in-progress: false
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # Hermetic. Recorded answers only, so it goes red on a regression here
+      # and never on the Legislature's maintenance window.
+      - name: The tracker finds AI bills, keeps a bad day honest, cannot touch the docket
+        run: python3 scripts/bill_tracker.py --self-test
+
+  read:
+    needs: gate
+    # Only on the schedule, a deliberate press, or a change to the tracker
+    # landing on main. A pull request gets the gate and no network.
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Read the Legislature
+        run: python3 scripts/bill_tracker.py --write --date "$(TZ=America/Anchorage date +%F)"
+
+      # The record goes first, on its own, so a rebase never has to replay
+      # regenerated HTML. The same reason the gas watch commits its reading
+      # alone.
+      - name: Commit the record
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- ledger/bills.json ledger/bill_text_scan.json; then
+            echo "record unchanged, nothing to commit"
+            exit 0
+          fi
+          git config user.name "alaska-ai-bot"
+          git config user.email "docket@alaskaaihq.com"
+          git add ledger/bills.json ledger/bill_text_scan.json
+          msg=$(python3 -c "import json;d=json.load(open('ledger/bills.json'));print(f\"bills({d['for_date']}): {d['count']} AI bills, {len(d['moved'])} moves, {len(d['failed'])} failed reads\")")
+          git commit -m "$msg"
+          for delay in 2 4 8 16 0; do
+            if git push origin HEAD:main; then echo "record is on main"; exit 0; fi
+            if [ "$delay" = "0" ]; then echo "push failed after every retry"; exit 1; fi
+            sleep "$delay"
+            git pull --rebase origin main
+          done
+
+      - name: Rebuild and commit the site
+        run: |
+          set -euo pipefail
+          pip install --quiet Pillow
+          day="$(TZ=America/Anchorage date +%F)"
+          python3 scripts/site_build.py --date "$day" --out docs
+          if git diff --quiet -- docs; then echo "site unchanged"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs
+          git commit -m "bills(page): rebuilt from ${day}'s read of the Legislature"
+          for delay in 2 4 8 0; do
+            if git push origin HEAD:main; then echo "site is on main"; exit 0; fi
+            if [ "$delay" = "0" ]; then
+              # The record is already on main. The next run or the next
+              # routine build regenerates the pages from it.
+              echo "could not push the rebuilt site, the record is safe on main"
+              exit 0
+            fi
+            sleep "$delay"
+            git checkout -- docs
+            git pull --rebase origin main
+            python3 scripts/site_build.py --date "$day" --out docs
+            git add docs
+            git commit --amend --no-edit
+          done

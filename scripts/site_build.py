@@ -462,8 +462,9 @@ def nav(prefix, active):
     # the top nav on the maintainer's call, 2026-08-05, over the build brief's
     # footer-first guidance.
     # AGENCIES is the state's own AI buying and use, added 2026-11-30 beside
-    # the other two records the site keeps.
-    links = [("", "HOME"), ("docket/", "DOCKET"), ("gas-watch/", "GAS WATCH"),
+    # the other two records the site keeps. BILLS is the AI bill tracker.
+    links = [("", "HOME"), ("docket/", "DOCKET"), ("bills/", "BILLS"),
+             ("gas-watch/", "GAS WATCH"),
              ("agency-ai/", "AGENCIES"), ("archive/", "ARTICLES"), ("videos/", "VIDEOS"),
              ("services/", "SERVICES"), ("about/", "ABOUT")]
     on = ' class="on"'
@@ -764,22 +765,26 @@ background:var(--gold);transition:right .25s ease;}
 .navlinks a.on{color:var(--gold);}
 .navlinks a.on::after{right:0;}
 .navtoggle{display:none;}
-/* Seven items need a compact row sooner than the rest of the mobile layout
+/* Nine items need a compact row sooner than the rest of the mobile layout
    does, so this breakpoint is deliberately wider than the 720px block below.
+   NINE, 2026-12-01. BILLS made the ninth link and the row wrapped again at
+   768 and 750 wide (iPad Mini, iPhone 13 landscape), doubling the sticky nav
+   to 118px. A tighter gap, tracking and size buy back about 90px so it stays
+   one row there.
    A phone in landscape is wide enough to miss that block and too narrow to
    seat seven links at full size, so the row wrapped and the sticky nav
    doubled to 121px, which buried four docket map pins under it in a map
    frame only 219px tall. Compact keeps it to one row there. The wrap is the
    backstop for real phone widths, where it splits to two rows cleanly. */
-@media (max-width:900px){.navlinks{gap:13px;row-gap:9px;font-size:10.5px;flex-wrap:wrap;}
+@media (max-width:900px){.navlinks{gap:9px;row-gap:9px;font-size:10px;letter-spacing:.1em;flex-wrap:wrap;}
 /* The compact row leaves each link a 28px tall box, which reads fine with a
    mouse and is small under a thumb. This grows the HIT area to 36px without
    moving a pixel of the layout, so the sticky nav does not get taller and the
    docket map frame below it does not move. The inset is held to 4px vertical
-   and 5px horizontal because the rows sit 9px apart and the columns 13px, so
+   and 4px horizontal because the rows and the columns both sit 9px apart, so
    expanded targets stay disjoint. Overlapping targets would trade a dead tap
    for a wrong one, which is worse. */
-.navlinks a::before{content:"";position:absolute;left:-5px;right:-5px;top:-4px;bottom:-4px;}}
+.navlinks a::before{content:"";position:absolute;left:-4px;right:-4px;top:-4px;bottom:-4px;}}
 
 /* ---------- type ---------- */
 h1{font-family:Fraunces,serif;font-weight:580;font-size:clamp(44px,7.4vw,92px);line-height:1.0;
@@ -7907,6 +7912,382 @@ JSON</a>, item id <code>{esc(it["id"])}</code>.</p>
                         (it["title"], f"docket/{it['id']}/")])
 
 
+
+# ---------- the AI bill tracker ----------
+#
+# Every bill in the Alaska Legislature that touches AI, read every morning from
+# the Legislature's own data service by scripts/bill_tracker.py. These pages
+# render ledger/bills.json and never write it. A plain English summary comes
+# from ledger/bill_summaries.json, written against the bill text, and the page
+# names the version of the bill a summary describes so a newer version never
+# borrows an older summary's authority.
+
+BILL_STAGE = {
+    "law": ("BECAME LAW", "open"),
+    "adopted": ("ADOPTED", "open"),
+    "passed": ("PASSED THE LEGISLATURE", "open"),
+    "vetoed": ("VETOED", "closed"),
+    "ended": ("DID NOT PASS", "closed"),
+    "one-chamber": ("PASSED ONE CHAMBER", "indirect"),
+    "committee": ("IN COMMITTEE", "indirect"),
+}
+BILL_KIND = {"ai": "AI", "infrastructure": "AI INFRASTRUCTURE",
+             "touches-ai": "TOUCHES AI"}
+BILL_WHY = {
+    "title": "its official title names AI or a close term",
+    "subject": "the Legislature's own subject tags name it",
+    "text": "the bill's own text uses AI terms",
+    "editor": "an editor added it, with the reason given on this page",
+}
+BILL_STAGE_NOTE = {
+    "law": "It became law.",
+    "adopted": "Both chambers adopted it.",
+    "passed": "It passed both chambers.",
+    "vetoed": "The governor vetoed it.",
+    "ended": ("It didn't pass before the {nth} Legislature's last regular session "
+              "ended. Bills don't carry over to a new legislature, so a sponsor who "
+              "wants it has to file it again."),
+    "one-chamber": "It passed one chamber and is waiting on the other.",
+    "committee": "It's in committee, where most bills are heard, amended or left.",
+}
+
+
+def plain(text):
+    """Legislature text, made to pass the house rules without changing a word
+    of meaning. Its titles use colons and semicolons as separators."""
+    t = house(text or "")
+    t = re.sub(r"\s*;\s*", ", ", t)
+    t = t.replace(" & ", " and ")
+    return t.strip(" ,")
+
+
+def nth(n):
+    return ordinal(int(n))
+
+
+def load_bills():
+    try:
+        led = json.loads((REPO / "ledger/bills.json").read_text())
+    except Exception:
+        led = {}
+    try:
+        sums = json.loads((REPO / "ledger/bill_summaries.json").read_text())
+    except Exception:
+        sums = {}
+    bills = [b for b in led.get("bills", []) if not b.get("dropped")]
+    return led, bills, sums.get("bills", sums) if isinstance(sums, dict) else {}
+
+
+def bill_summary(b, sums):
+    """The summary for THIS version, or the newest one with its version named."""
+    s = sums.get(b["id"]) or {}
+    if not s.get("summary"):
+        return None
+    return s
+
+
+_KEEP_UP = {"AI", "HB", "SB", "HCR", "SCR", "HJR", "SJR", "US", "USA", "PFD", "DOT", "DEC",
+            "DNR", "AIDEA", "CSAM", "LLC"}
+_KEEP_LOW = {"and", "or", "of", "the", "to", "in", "on", "for", "a", "an", "by"}
+
+
+def bill_title(b, sums=None):
+    """A readable title. The Legislature's short titles are capitals, squeezed
+    to fit a 40 character field ("CHLD", "XFERS"), so a readable form written
+    alongside the summary wins, and the fallback only fixes the case."""
+    own = ((sums or {}).get(b["id"]) or {}).get("title")
+    if own:
+        return plain(own)
+    raw = (b.get("short_title") or b.get("name") or b["number"]).replace("&", " and ")
+    t = plain(raw)
+    if t.upper() != t:
+        return t
+    words = []
+    for i, w in enumerate(t.split()):
+        core = w.strip(",.")
+        if core.upper() in _KEEP_UP:
+            words.append(w.upper())
+        elif i and core.lower() in _KEEP_LOW:
+            words.append(w.lower())
+        else:
+            words.append(w[:1].upper() + w[1:].lower())
+    return " ".join(words)
+
+
+def _sent(t):
+    t = plain(t)
+    if t.upper() == t:
+        return t.capitalize()
+    return t[:1].upper() + t[1:]
+
+
+def _bill_stage(b):
+    return BILL_STAGE.get(b.get("stage") or "committee", BILL_STAGE["committee"])
+
+
+def _sponsor_line(b):
+    ss = b.get("sponsors") or []
+    if not ss:
+        return ""
+    prime = [s for s in ss if s.get("prime")] or ss[:1]
+    p = prime[0]
+    who = f"{p['title']} {p['name']}" if p.get("title") and p["title"] != "Committee" else p["name"]
+    more = len(ss) - 1
+    return who + (f" and {more} more" if more > 0 else "")
+
+
+def _hearing_line(nh, today):
+    if not nh:
+        return ""
+    when = pretty_date(nh["date"])
+    if nh.get("time"):
+        h, m = (int(x) for x in nh["time"].split(":")[:2])
+        when += f" at {(h % 12) or 12}:{m:02d} {'PM' if h >= 12 else 'AM'}"
+    room = f" in {plain(nh['where'])}" if nh.get("where") else ""
+    com = plain(nh.get("committee") or "").title()
+    if nh.get("basis") == "scheduled":
+        return f"Scheduled for a hearing in {com} on {when}{room}."
+    return (f"Its committee, {com}, next meets on {when}{room}. "
+            f"The bill isn't on that agenda yet.")
+
+
+def bill_row(b, today, prefix, sums=None):
+    label, tone = _bill_stage(b)
+    sp = _sponsor_line(b)
+    last = (b.get("actions") or [])[-1:] or []
+    last_line = (f'<div class="hist">{esc(pretty_date(last[0]["date"]))} &middot; '
+                 f'{esc(_sent(last[0]["text"]))}</div>') if last and last[0].get("date") else ""
+    nh = _hearing_line(b.get("next_hearing"), today)
+    return f"""<article class="item a-{tone}" id="{esc(b['id'])}" data-reveal>
+  <div class="body">
+    <div class="top">
+      <span class="badge b-{tone}">{label}</span>
+      <span class="chip kind">{esc(BILL_KIND.get(b.get('kind'), 'AI'))}</span>
+      <span class="chip">{esc(b['number'])}</span>
+    </div>
+    <h3><a class="proselink" href="{prefix}{esc(b['id'])}/">{esc(b['number'])} &middot; {esc(bill_title(b, sums))}</a></h3>
+    {f'<div class="who">SPONSOR &middot; {esc(sp).upper()}</div>' if sp else ''}
+    {f'<p>{esc(nh)}</p>' if nh else ''}
+{last_line}
+  </div>
+</article>"""
+
+
+def _freshness(led, today):
+    ok = led.get("last_success")
+    failed = led.get("failed") or []
+    if led.get("seeded") and not ok:
+        return ("These records were filled by hand from the Legislature's journals and "
+                "bill pages. The daily read of the Legislature's data service replaces "
+                "them with the full record the first morning it answers.")
+    when = pretty_date(ok[:10]) if ok else None
+    if failed and ok and ok[:10] < (led.get("for_date") or today.isoformat()):
+        return (f"The Legislature's data service didn't answer this morning, so these "
+                f"records are from the last good read on {when}. The tracker tries again "
+                f"every morning.")
+    return f"Read from the Alaska Legislature's own records on {when}." if when else ""
+
+
+def bills_index_page(today, site_url, led, bills, sums):
+    prefix = "../"
+    by_sess = {}
+    for b in bills:
+        by_sess.setdefault(b["session"], []).append(b)
+    order = {"law": 0, "adopted": 1, "passed": 2, "vetoed": 3, "one-chamber": 4,
+             "committee": 5, "ended": 6}
+    blocks = []
+    for sess in sorted(by_sess, reverse=True):
+        rows = sorted(by_sess[sess], key=lambda b: (order.get(b.get("stage"), 9),
+                                                    b["number"].split()[0],
+                                                    int(b["number"].split()[1])))
+        y1 = 2025 + (int(sess) - 34) * 2
+        blocks.append(f'<h2 data-reveal>The {nth(sess)} Legislature, {y1} and {y1 + 1}</h2>'
+                      + "".join(bill_row(b, today, "", sums) for b in rows))
+    moved = led.get("moved") or []
+    moved_html = "".join(
+        f'<li><p><strong>{esc(m["number"])}</strong> {esc(_sent(m["note"]))}</p>'
+        f'<div class="cmeta"><span class="d">{esc(pretty_date(m["date"]))}</span></div></li>'
+        for m in moved[:12])
+    n_law = sum(1 for b in bills if b.get("stage") in ("law", "adopted"))
+    upcoming = sorted((b["next_hearing"]["date"], b) for b in bills
+                      if b.get("next_hearing") and b["next_hearing"].get("basis") == "scheduled"
+                      and b["next_hearing"]["date"] >= today.isoformat())
+    stats = f"""<div class="statrow">
+  <div class="stat"><div class="n">{len(bills):02d}</div><div class="l">AI BILLS ON RECORD</div></div>
+  <div class="stat"><div class="n g">{n_law:02d}</div><div class="l">BECAME LAW</div></div>
+  {f'<div class="stat"><div class="n">{db.mon_day(upcoming[0][0])}</div><div class="l">NEXT HEARING</div></div>' if upcoming else ''}
+</div>"""
+    fresh = _freshness(led, today)
+    body = f"""<div class="hero" style="min-height:auto;padding-top:9vh">
+<h1>Alaska AI <em>Bills</em></h1>
+<p class="tag">Every bill in the Alaska Legislature that touches AI, read every morning
+from the Legislature's own records. What each one would do, who filed it, where it
+stands and when it's next heard.</p>
+{stats}
+</div>
+{f'<p class="sub" data-reveal>{esc(fresh)}</p>' if fresh else ''}
+{('<h2 data-reveal>What moved</h2><p class="sub" data-reveal>Changes on the record in the last two days.</p><ol class="claims" data-reveal>' + moved_html + '</ol>') if moved_html else ''}
+{"".join(blocks) if blocks else '<p class="prose" data-reveal>No bills on record yet.</p>'}
+<h2 data-reveal>How a bill gets on this list</h2>
+<div class="prose" data-reveal><p>The tracker reads every bill the Legislature has on file.
+A bill is listed when its official title names AI or a close term like deepfakes or synthetic
+media, when the Legislature's own subject tags do, or when the bill's text uses AI terms more
+than once. Each page says which of those put it here. Data center and large energy use bills
+are listed as AI infrastructure.</p>
+<p>Every fact on these pages comes from the Alaska Legislature, and every page links to the
+bill's official record. The tracker doesn't publish odds of a bill passing.</p></div>
+<div class="about-line" data-reveal><p>The data behind this page is public at
+<a href="../bills.json" style="color:var(--blue);text-decoration:none">bills.json</a>,
+reusable under {DATA_LICENSE_LABEL} with attribution.</p></div>
+<div class="ctarow" data-reveal><a class="cta ghost" href="../docket/">AI INFRASTRUCTURE DOCKET</a></div>"""
+    ld = {
+        "@context": "https://schema.org", "@type": "Dataset",
+        "@id": f"{site_url}/bills/#dataset",
+        "name": "Alaska AI Bills",
+        "description": "Every bill in the Alaska Legislature that touches AI, read daily from the Legislature's own records.",
+        "url": f"{site_url}/bills/", "license": DATA_LICENSE,
+        "creator": {"@id": org_id(site_url)}, "publisher": {"@id": org_id(site_url)},
+        "isAccessibleForFree": True, "spatialCoverage": "Alaska, United States",
+        "dateModified": today.isoformat(),
+        "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json",
+                          "contentUrl": f"{site_url}/bills.json"}],
+    }
+    return page("Alaska AI Bills - Every AI Bill in the Alaska Legislature",
+                "Every bill in the Alaska Legislature that touches AI, read daily from the "
+                "Legislature's own records. What it would do, who filed it and where it stands.",
+                body, prefix, "bills", today, site_url, "bills/", ld=ld,
+                crumbs=[("Alaska AI", ""), ("Bills", "bills/")])
+
+
+def bill_page(today, site_url, led, b, sums):
+    prefix = "../../"
+    label, tone = _bill_stage(b)
+    title = bill_title(b, sums)
+    canonical = f"{site_url}/bills/{b['id']}/"
+    s = bill_summary(b, sums)
+    vlatest = (b.get("versions") or [{}])[-1].get("letter")
+    sum_html = ""
+    if s:
+        ver = s.get("version")
+        vnote = ""
+        if ver and vlatest and ver != vlatest:
+            vnote = (f" This summary describes version {esc(ver)}. A newer version, "
+                     f"{esc(vlatest)}, has been posted since and isn't summarized yet.")
+        elif ver:
+            vnote = f" This summary describes version {esc(ver)} of the bill."
+        ai = f"<p>{esc(plain(s['ai_part']))}</p>" if s.get("ai_part") else ""
+        sum_html = (f'<h2 data-reveal>What it would do</h2><div class="prose" data-reveal>'
+                    f'<p>{esc(plain(s["summary"]))}</p>{ai}'
+                    f'<p class="sub">Written by Alaska AI from the bill text.{vnote}</p></div>')
+    stage_note = BILL_STAGE_NOTE.get(b.get("stage") or "committee", "").format(nth=nth(b["session"]))
+    if b.get("stage_note"):
+        stage_note = plain(b["stage_note"])
+    nh = _hearing_line(b.get("next_hearing"), today)
+    why = b.get("tracked_because") or []
+    why_txt = ", and ".join(BILL_WHY[w] for w in why if w in BILL_WHY)
+    reason = plain(b.get("editor_reason") or "")
+    terms = ", ".join(plain(t) for t in (b.get("text_terms") or [])[:6])
+    sponsors = "".join(
+        f'<li><p>{esc((x["title"] + " ") if x.get("title") and x["title"] != "Committee" else "")}'
+        f'{esc(x["name"])}{" (prime sponsor)" if x.get("prime") else ""}</p></li>'
+        for x in b.get("sponsors") or [])
+    acts = list(b.get("actions") or [])
+    hist = "".join(
+        f'<li><p>{esc(_sent(a["text"]))}</p><div class="cmeta">'
+        f'<span class="d">{esc(pretty_date(a["date"]))}</span>'
+        f'{("<span class=k>" + ("HOUSE" if a.get("chamber") == "H" else "SENATE") + "</span>") if a.get("chamber") in ("H", "S") else ""}'
+        f'</div></li>'
+        for a in acts if a.get("date"))
+    def _ver(v):
+        # Python 3.11 runs the checks, and it does not allow a quote inside a
+        # nested f-string, so each optional part is built on its own.
+        open_a = ('<a class=proselink href="' + esc(v["pdf"]) + '" rel=noopener>') if v.get("pdf") else ""
+        close_a = "</a>" if v.get("pdf") else ""
+        name = (", " + esc(plain(v["name"]))) if v.get("name") else ""
+        meta = ('<div class=cmeta><span class=d>' + esc(pretty_date(v["introduced"]))
+                + '</span></div>') if v.get("introduced") else ""
+        return f'<li><p>{open_a}Version {esc(v["letter"])}{close_a}{name}</p>{meta}</li>'
+    vers = "".join(_ver(v) for v in b.get("versions") or [])
+    srcs = "".join(
+        f'<li><p><a class="proselink" href="{esc(x["url"])}" rel="noopener">{esc(plain(x["label"]))}</a></p></li>'
+        for x in b.get("seed_sources") or [])
+    long_t = plain(b.get("long_title") or "")
+    read_note = (f"Last read from the Legislature on {pretty_date(b['last_read'][:10])}."
+                 if b.get("last_read") else
+                 "Filled by hand from the Legislature's journals and bill pages. "
+                 "The daily read replaces it with the full record.")
+    body = f"""<div class="hero" style="min-height:auto;padding-top:9vh">
+<div class="top">
+  <span class="badge b-{tone}">{label}</span>
+  <span class="chip kind">{esc(BILL_KIND.get(b.get('kind'), 'AI'))}</span>
+  <span class="chip">{esc(nth(b['session']).upper())} LEGISLATURE</span>
+</div>
+<h1 style="font-size:clamp(30px,4.4vw,52px);margin-top:14px">{esc(b['number'])} &middot; {esc(title)}</h1>
+{f'<p class="tag">{esc(long_t)}</p>' if long_t else ''}
+{f'<div class="who">SPONSOR &middot; {esc(_sponsor_line(b)).upper()}</div>' if b.get('sponsors') else ''}
+</div>
+{sum_html}
+<h2 data-reveal>Where it stands</h2>
+<div class="prose" data-reveal><p>{esc(stage_note)}</p>
+{f'<p>The Legislature lists its status as {esc(plain(b["status"]))}.</p>' if b.get('status') else ''}
+{f'<p>{esc(nh)}</p>' if nh else ''}
+<p><a class="proselink" href="{esc(b['url'])}" rel="noopener">The official record of {esc(b['number'])} on the Legislature's site</a></p></div>
+<h2 data-reveal>Why it's tracked</h2>
+<div class="prose" data-reveal><p>It's on this list because {esc(why_txt or 'it touches AI')}.</p>
+{f'<p>{esc(reason)}</p>' if reason else ''}
+{f'<p>Terms found in the bill text include {esc(terms)}.</p>' if terms else ''}</div>
+{('<h2 data-reveal>Sponsors</h2><ol class="claims" data-reveal>' + sponsors + '</ol>') if sponsors else ''}
+{('<h2 data-reveal>History</h2><p class="sub" data-reveal>Every action in the Legislature&#39;s record, oldest first.</p><ol class="claims" data-reveal>' + hist + '</ol>') if hist else ''}
+{('<h2 data-reveal>Versions</h2><ol class="claims" data-reveal>' + vers + '</ol>') if vers else ''}
+{('<h2 data-reveal>Sources</h2><ol class="claims" data-reveal>' + srcs + '</ol>') if srcs else ''}
+<h2 data-reveal>Cite this</h2>
+<p class="prose" data-reveal>Alaska AI Bills, {esc(b['number'])} in the {esc(nth(b['session']))}
+Legislature. {esc(read_note)} <a class="proselink" href="{canonical}">{canonical}</a>
+&middot; Reuse permitted under {DATA_LICENSE_LABEL} with attribution.</p>
+<div class="ctarow" data-reveal><a class="cta ghost" href="{prefix}bills/">ALL AI BILLS</a></div>"""
+    ld = {
+        "@context": "https://schema.org", "@type": "Legislation",
+        "name": f"{b['number']} {title}",
+        "legislationIdentifier": f"{b['number']} ({nth(b['session'])} Legislature)",
+        "legislationJurisdiction": "Alaska",
+        "url": canonical, "sameAs": b["url"],
+        "isPartOf": {"@id": f"{site_url}/bills/#dataset"},
+        "publisher": {"@id": org_id(site_url)},
+        **({"abstract": plain(s["summary"])} if s else {}),
+    }
+    desc = (f"{b['number']}, {title}. What it would do, who filed it and where it stands "
+            f"in the Alaska Legislature. Updated daily by Alaska AI.")[:155]
+    return page(f"{b['number']} {title} - Alaska AI Bills", desc, body, prefix, "bills",
+                today, site_url, f"bills/{b['id']}/", ld=ld,
+                crumbs=[("Alaska AI", ""), ("Bills", "bills/"),
+                        (f"{b['number']} {title}", f"bills/{b['id']}/")])
+
+
+def bills_feed(today, site_url, led, bills, sums):
+    keep = ("id", "session", "number", "short_title", "long_title", "kind", "stage",
+            "status", "status_date", "sponsors", "committee", "subjects", "next_hearing",
+            "tracked_because", "actions", "versions", "url", "first_seen", "last_read")
+    return json.dumps({
+        "name": "Alaska AI Bills",
+        "description": ("Every bill in the Alaska Legislature that touches AI, read daily "
+                        "from the Legislature's BASIS data service."),
+        "updated": today.isoformat(),
+        "canonical": f"{site_url}/bills.json",
+        "license": DATA_LICENSE, "license_label": DATA_LICENSE_LABEL,
+        "attribution": "Alaska AI, https://alaskaaihq.com",
+        "source": led.get("source") or "Alaska State Legislature, BASIS (www.akleg.gov)",
+        "last_success": led.get("last_success"),
+        "failed_today": led.get("failed") or [],
+        "count": len(bills),
+        "moved": led.get("moved") or [],
+        "bills": [dict({k: b.get(k) for k in keep},
+                       page=f"{site_url}/bills/{b['id']}/",
+                       summary=(sums.get(b["id"]) or {}).get("summary"),
+                       summary_version=(sums.get(b["id"]) or {}).get("version"))
+                  for b in bills],
+    }, indent=2)
+
+
 def docket_answers(today, site_url, items):
     """The questions people actually ask about this beat, answered from the
     ledger rather than written by hand.
@@ -9864,7 +10245,7 @@ def touch_icon(out):
         (REPO / "assets/site/apple-touch-icon.png").read_bytes())
 
 
-def sitemap(site_url, runs, today, decisions=None, agency_records=None):
+def sitemap(site_url, runs, today, decisions=None, agency_records=None, bills=None):
     """Truthful lastmod only: home, videos, docket, and archive genuinely
     change every build (new deck, new dispatch video, docket updates), deck
     pages carry their publish date, and services/about omit lastmod rather
@@ -9874,7 +10255,7 @@ def sitemap(site_url, runs, today, decisions=None, agency_records=None):
     entries = []
     # Beats and the source archive change whenever a deck lands on them, which
     # is every build that ships an article, so they carry a real lastmod too.
-    fresh = ("", "videos/", "docket/", "gas-watch/", "archive/", "topics/", "sources/")
+    fresh = ("", "videos/", "docket/", "bills/", "gas-watch/", "archive/", "topics/", "sources/")
     # contact/ sits with the static pages, no lastmod, because it changes when
     # the copy changes and not on a build. contact/thanks/ is deliberately
     # absent: it is noindex, and a confirmation page is not a search result.
@@ -9893,6 +10274,11 @@ def sitemap(site_url, runs, today, decisions=None, agency_records=None):
     for it in (decisions or []):
         entries.append(f"<url><loc>{site_url}/docket/{it['id']}/</loc>"
                        f"<lastmod>{it['last_updated']}</lastmod></url>")
+    # A bill's lastmod is the day its record last changed, not the build date.
+    for b in (bills or []):
+        lm = b.get("last_changed") or b.get("first_seen") or iso
+        entries.append(f"<url><loc>{site_url}/bills/{b['id']}/</loc>"
+                       f"<lastmod>{lm}</lastmod></url>")
     # The agency AI tracker. Its index changes with every sweep, and each record
     # carries the date it was last checked against its source.
     if agency_records is not None:
@@ -10281,6 +10667,12 @@ def build(today, out_dir, site_url=None, domain="", run_date=None):
     for _it in docket[0]:
         pages[f"docket/{_it['id']}/index.html"] = decision_page(
             today, site_url, _it, runs, beats_for_item.get(_it["id"]) or [])
+    # The AI bill tracker. One index and one canonical page per bill, read
+    # from the ledger the bill tracker cron writes. See scripts/bill_tracker.py.
+    bills_led, bills, bill_sums = load_bills()
+    pages["bills/index.html"] = bills_index_page(today, site_url, bills_led, bills, bill_sums)
+    for _b in bills:
+        pages[f"bills/{_b['id']}/index.html"] = bill_page(today, site_url, bills_led, _b, bill_sums)
     # How Alaska state agencies buy and use AI. Built here, not beside the
     # gates, so its pages pass the same punctuation and colon checks.
     agency_pages, agency_feed, agency_records = ab.pages(
@@ -10409,6 +10801,7 @@ def build(today, out_dir, site_url=None, domain="", run_date=None):
         (out / "power.json").write_text(pwr.read_text())
 
     (out / "docket.json").write_text(feed)
+    (out / "bills.json").write_text(bills_feed(today, site_url, bills_led, bills, bill_sums))
     (out / "docket").mkdir(exist_ok=True)
     (out / "docket" / "docket.json").write_text(feed)
     # The gas watch series, beside the docket and deliberately not inside it.
@@ -10436,7 +10829,7 @@ def build(today, out_dir, site_url=None, domain="", run_date=None):
     ask_pack.write(str(out / "ask-pack.json"), today=today, site_url=site_url)
     touch_icon(out)
     (out / "sitemap.xml").write_text(sitemap(site_url, runs, today, docket[0],
-                                             agency_records))
+                                             agency_records, bills))
     (out / "agency-ai.json").write_text(agency_feed)
     (out / "robots.txt").write_text(
         "User-agent: *\nAllow: /\n\n"
