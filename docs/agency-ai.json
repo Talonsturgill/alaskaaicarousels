@@ -12,8 +12,8 @@
     "Alaska Online Public Notices, https://aws.state.ak.us/OnlinePublicNotices/",
     "Checkbook Alaska expense details, https://stateofalaska.data.socrata.com/d/qdjq-crxc"
   ],
-  "last_sweep": "2026-12-01T18:06:06Z",
-  "checkbook_rows_updated": "2026-11-09",
+  "last_sweep": "2026-12-01T23:21:48Z",
+  "checkbook_rows_updated": "2026-12-01",
   "count": 6,
   "records": [
     {
@@ -150,9 +150,41 @@
           "vendor": "Carahsoft Technology Corporation",
           "description": "MyAlaska Support and AI Chatbot",
           "amount": 307.9
+        },
+        {
+          "date": "2026-10-29",
+          "department": "Department of Administration",
+          "division": "Office of Information Technology",
+          "vendor": "Carahsoft Technology Corporation",
+          "description": "MyAlaska Support and AI Chatbot",
+          "amount": 7982.52
+        },
+        {
+          "date": "2026-10-29",
+          "department": "Department of Administration",
+          "division": "Office of Information Technology",
+          "vendor": "Carahsoft Technology Corporation",
+          "description": "MyAlaska Support and AI Chatbot",
+          "amount": 2161.42
+        },
+        {
+          "date": "2026-11-18",
+          "department": "Department of Administration",
+          "division": "Office of Information Technology",
+          "vendor": "Carahsoft Technology Corporation",
+          "description": "MyAlaska Support and AI Chatbot",
+          "amount": 1667.28
+        },
+        {
+          "date": "2026-11-18",
+          "department": "Department of Administration",
+          "division": "Office of Information Technology",
+          "vendor": "Carahsoft Technology Corporation",
+          "description": "MyAlaska Support and AI Chatbot",
+          "amount": 32.24
         }
       ],
-      "checkbook_total": 13815.79
+      "checkbook_total": 25659.25
     },
     {
       "id": "legislature-vimeo-ai-captioning",
@@ -315,6 +347,17 @@
   "unreviewed": {
     "note": "Found by the daily sweep in an official record and not yet reviewed. Facts are copied from the source and linked to it.",
     "notices": [],
-    "payments": []
+    "payments": [
+      {
+        "vendor": "Insight Public Sector Inc",
+        "department": "Department of Education and Early Development",
+        "division": "Teaching and Learning Support",
+        "description": "FY27 AI Ready Program- Minecraft Licenses",
+        "count": 1,
+        "total": 498946.9,
+        "first": "2026-11-18",
+        "last": "2026-11-18"
+      }
+    ]
   }
 }
