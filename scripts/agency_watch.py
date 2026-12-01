@@ -74,7 +74,7 @@ CHECKBOOK_PAGE = "https://checkbook.alaska.gov/"
 
 # Per run limits. Several runs a day, so these are small on purpose.
 MAX_VIEWS = 25          # notice detail pages
-MAX_ATTACHMENTS = 8     # solicitation PDFs
+MAX_ATTACHMENTS = 16    # solicitation PDFs
 MAX_PDF_BYTES = 15_000_000
 MAX_PDF_PAGES = 80
 SPACING = 1.5           # seconds between notice site requests
@@ -320,6 +320,11 @@ def sweep_notices(prev, today, out, sleep=time.sleep):
     for it in sorted(pending.values(), key=lambda i: -i["id"]):
         if views >= MAX_VIEWS or blocked:
             break
+        # Once the PDFs are spent, a procurement notice would only be viewed
+        # and put back. Leave it for the next run and keep the views for
+        # notices that can be finished today.
+        if it.get("category") == "Procurement" and (atts >= MAX_ATTACHMENTS or att_blocked):
+            continue
         if views:
             sleep(SPACING)
         views += 1
