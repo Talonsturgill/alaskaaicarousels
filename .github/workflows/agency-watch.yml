@@ -1,0 +1,132 @@
+name: agency watch
+
+# How Alaska state agencies buy and use AI, read from the state's own records
+# on a clock of its own.
+#
+# WHAT RUNS. scripts/agency_watch.py reads the Online Public Notices feed,
+# opens the solicitation behind each new procurement notice, and queries the
+# state checkbook for payments that name AI. It writes ledger/agency_watch.json
+# and nothing else. The site is then rebuilt so /agency-ai/ shows the day's
+# finds and every record's checkbook total is recomputed. The daily carousel
+# routine reads the same file in its research and docket phases, verifies new
+# finds against the source, and writes them to ledger/agency_ai.json.
+#
+# WHY CRON AND NOT A ROUTINE PHASE. The notice feed holds only the newest
+# hundred notices and the checkbook holds only the current fiscal year, so a
+# day the sweep doesn't run is a day of notices that can scroll away unseen.
+# A bad carousel run must not cost the sweep, the same argument gas watch and
+# docket watch make.
+#
+# FOUR TIMES A DAY. State notices post through the working day, Alaska time,
+# and a busy day can push more than a hundred through the feed. Times below are
+# AKST (UTC-9). In summer AKDT they land an hour later, which is fine.
+
+on:
+  schedule:
+    # 05:35 AKST, before the carousel routine reads the queue.
+    - cron: "35 14 * * *"
+    # 11:35 AKST, midday postings.
+    - cron: "35 20 * * *"
+    # 16:35 AKST, late afternoon postings.
+    - cron: "35 1 * * *"
+    # 21:35 AKST, the last look of the day.
+    - cron: "35 6 * * *"
+  pull_request:
+    paths:
+      - "scripts/agency_watch.py"
+      - "scripts/agency_build.py"
+      - "ledger/agency_ai.json"
+      - ".github/workflows/agency-watch.yml"
+  push:
+    branches: [main]
+    paths:
+      - "scripts/agency_watch.py"
+      - "scripts/agency_build.py"
+      - "ledger/agency_ai.json"
+  workflow_dispatch:
+
+concurrency:
+  group: agency-watch
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # Hermetic, so it goes red on a real regression and never on the state's
+      # maintenance window.
+      - name: The sweep does what it says and can't touch the record
+        run: python3 scripts/agency_watch.py --self-test
+      - name: The verified record is well formed
+        run: python3 scripts/agency_build.py
+
+  sweep:
+    needs: gate
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Read notices and the checkbook
+        run: |
+          pip install --quiet pdfminer.six
+          python3 scripts/agency_watch.py --write
+
+      # The queue goes first and alone, so a rebase never has to replay
+      # regenerated HTML. Same reasoning as gas watch.
+      - name: Commit the queue when it moved
+        run: |
+          set -euo pipefail
+          # Stage first. A plain diff can't see a file git has never tracked,
+          # which kept the first live queue off main (2026-11-30).
+          git add ledger/agency_watch.json
+          if git diff --cached --quiet -- ledger/agency_watch.json; then
+            echo "queue unchanged, nothing to commit"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "agency watch($(TZ=America/Anchorage date +%F)): notices and checkbook"
+          for delay in 2 4 8 16 0; do
+            if git push origin HEAD:main; then exit 0; fi
+            if [ "$delay" = "0" ]; then echo "Queue could not reach main."; exit 1; fi
+            sleep "$delay"
+            git pull --rebase origin main
+          done
+
+      - name: Rebuild and commit the site
+        run: |
+          set -euo pipefail
+          pip install --quiet Pillow
+          python3 scripts/site_build.py --date "$(TZ=America/Anchorage date +%F)" --out docs
+          git add docs
+          if git diff --cached --quiet -- docs; then
+            echo "Site unchanged."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "agency watch(page): rebuilt from $(TZ=America/Anchorage date +%F)'s sweep"
+          for delay in 2 4 8 0; do
+            if git push origin HEAD:main; then exit 0; fi
+            if [ "$delay" = "0" ]; then
+              echo "Could not push the rebuilt site. The queue is on main and the"
+              echo "next run or routine build regenerates the page from it."
+              exit 0
+            fi
+            sleep "$delay"
+            git checkout -- docs
+            git pull --rebase origin main
+            python3 scripts/site_build.py --date "$(TZ=America/Anchorage date +%F)" --out docs
+            git add docs
+            git commit --amend --no-edit
+          done
