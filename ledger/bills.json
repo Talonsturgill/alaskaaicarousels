@@ -1,0 +1,608 @@
+{
+ "generated": "2026-11-30T23:59:00Z",
+ "for_date": "2026-11-30",
+ "source": "Alaska State Legislature, journals and bill pages (www.akleg.gov). Seeded by hand while BASIS was returning errors.",
+ "seeded": true,
+ "sessions": {},
+ "failed": [
+  {
+   "source": "basis bills 34",
+   "error": "HTTP 526 from the Legislature's data service on November 29th and 30th, 2026"
+  }
+ ],
+ "bills": [
+  {
+   "id": "34-sb-2",
+   "session": 34,
+   "number": "SB 2",
+   "name": "SB 2",
+   "short_title": "AI, DEEPFAKES, CYBERSECURITY, DATA XFERS",
+   "long_title": "",
+   "status": "",
+   "status_code": "",
+   "status_date": null,
+   "committee": null,
+   "subjects": [],
+   "sponsors": [
+    {
+     "name": "Hughes",
+     "title": "Senator",
+     "party": "",
+     "district": "",
+     "prime": true
+    }
+   ],
+   "versions": [],
+   "fiscal_notes": [],
+   "actions": [
+    {
+     "date": "2025-01-10",
+     "chamber": "",
+     "text": "Prefile released",
+     "code": "",
+     "seq": ""
+    },
+    {
+     "date": "2025-04-29",
+     "chamber": "S",
+     "text": "Heard and held in Senate State Affairs",
+     "code": "",
+     "seq": ""
+    }
+   ],
+   "meetings": [],
+   "vetoed": false,
+   "url": "https://www.akleg.gov/basis/Bill/Detail/34?Root=SB2",
+   "tracked_because": [
+    "title"
+   ],
+   "kind": "ai",
+   "text_terms": [],
+   "text_lines": [],
+   "next_hearing": null,
+   "first_seen": "2026-11-30",
+   "last_changed": "2026-11-30",
+   "moves": [],
+   "stage": "ended",
+   "seeded": true,
+   "seed_sources": [
+    {
+     "label": "Senate State Affairs minutes, April 29th, 2025",
+     "url": "https://www.akleg.gov/pdf/34/M/SSTA2025-04-291531.pdf"
+    },
+    {
+     "label": "Bill text, version A",
+     "url": "https://www.akleg.gov/basis/Bill/Text/34?Hsid=SB0002A"
+    }
+   ]
+  },
+  {
+   "id": "34-sb-33",
+   "session": 34,
+   "number": "SB 33",
+   "name": "SB 33",
+   "short_title": "SYNTHETIC MEDIA: LIABILITY; ELECTIONS",
+   "long_title": "",
+   "status": "",
+   "status_code": "",
+   "status_date": null,
+   "committee": null,
+   "subjects": [],
+   "sponsors": [
+    {
+     "name": "Cronk",
+     "title": "Senator",
+     "party": "",
+     "district": "",
+     "prime": true
+    }
+   ],
+   "versions": [],
+   "fiscal_notes": [],
+   "actions": [
+    {
+     "date": "2025-04-29",
+     "chamber": "S",
+     "text": "Heard and held in Senate State Affairs",
+     "code": "",
+     "seq": ""
+    }
+   ],
+   "meetings": [],
+   "vetoed": false,
+   "url": "https://www.akleg.gov/basis/Bill/Detail/34?Root=SB33",
+   "tracked_because": [
+    "title"
+   ],
+   "kind": "ai",
+   "text_terms": [],
+   "text_lines": [],
+   "next_hearing": null,
+   "first_seen": "2026-11-30",
+   "last_changed": "2026-11-30",
+   "moves": [],
+   "stage": "ended",
+   "seeded": true,
+   "seed_sources": [
+    {
+     "label": "Senate State Affairs minutes, April 29th, 2025",
+     "url": "https://www.akleg.gov/pdf/34/M/SSTA2025-04-291531.pdf"
+    }
+   ]
+  },
+  {
+   "id": "34-hcr-3",
+   "session": 34,
+   "number": "HCR 3",
+   "name": "HCR 3",
+   "short_title": "AI LEGISLATIVE TASK FORCE",
+   "long_title": "",
+   "status": "",
+   "status_code": "",
+   "status_date": null,
+   "committee": null,
+   "subjects": [],
+   "sponsors": [
+    {
+     "name": "Rauscher",
+     "title": "Representative",
+     "party": "",
+     "district": "",
+     "prime": true
+    }
+   ],
+   "versions": [],
+   "fiscal_notes": [],
+   "actions": [
+    {
+     "date": "2025-02-26",
+     "chamber": "H",
+     "text": "Read the first time and referred to committee",
+     "code": "",
+     "seq": ""
+    },
+    {
+     "date": "2025-04-10",
+     "chamber": "H",
+     "text": "Moved out of House Community and Regional Affairs, referred to House Finance",
+     "code": "",
+     "seq": ""
+    }
+   ],
+   "meetings": [],
+   "vetoed": false,
+   "url": "https://www.akleg.gov/basis/Bill/Detail/34?Root=HCR3",
+   "tracked_because": [
+    "title"
+   ],
+   "kind": "ai",
+   "text_terms": [],
+   "text_lines": [],
+   "next_hearing": null,
+   "first_seen": "2026-11-30",
+   "last_changed": "2026-11-30",
+   "moves": [],
+   "stage": "ended",
+   "seeded": true,
+   "seed_sources": [
+    {
+     "label": "House journal, February 26th, 2025",
+     "url": "https://www.akleg.gov/pdf/34/J/H2025-02-26.PDF"
+    }
+   ]
+  },
+  {
+   "id": "34-hb-47",
+   "session": 34,
+   "number": "HB 47",
+   "name": "HB 47",
+   "short_title": "GENERATED OBSCENE CHLD SEX ABUSE MATERIAL",
+   "long_title": "",
+   "status": "",
+   "status_code": "",
+   "status_date": null,
+   "committee": null,
+   "subjects": [],
+   "sponsors": [
+    {
+     "name": "Vance",
+     "title": "Representative",
+     "party": "",
+     "district": "",
+     "prime": true
+    }
+   ],
+   "versions": [],
+   "fiscal_notes": [],
+   "actions": [
+    {
+     "date": "2025-01-17",
+     "chamber": "",
+     "text": "Prefiled",
+     "code": "",
+     "seq": ""
+    },
+    {
+     "date": "2026-02-25",
+     "chamber": "H",
+     "text": "House adopted amendments on the floor",
+     "code": "",
+     "seq": ""
+    },
+    {
+     "date": "2026-02-27",
+     "chamber": "H",
+     "text": "Passed the House 39 to 0",
+     "code": "",
+     "seq": ""
+    }
+   ],
+   "meetings": [],
+   "vetoed": false,
+   "url": "https://www.akleg.gov/basis/Bill/Detail/34?Root=HB47",
+   "tracked_because": [
+    "title"
+   ],
+   "kind": "ai",
+   "text_terms": [],
+   "text_lines": [],
+   "next_hearing": null,
+   "first_seen": "2026-11-30",
+   "last_changed": "2026-11-30",
+   "moves": [],
+   "stage": "ended",
+   "seeded": true,
+   "seed_sources": [
+    {
+     "label": "House journal, February 25th, 2026",
+     "url": "https://www.akleg.gov/pdf/34/J/H2026-02-25.PDF"
+    },
+    {
+     "label": "House journal, February 27th, 2026",
+     "url": "https://www.akleg.gov/pdf/34/J/H2026-02-27.PDF"
+    },
+    {
+     "label": "Bill text, version D",
+     "url": "https://www.akleg.gov/pdf/34/Bills/HB0047D.pdf"
+    }
+   ],
+   "stage_note": "It passed the House and never passed the Senate. The Senate Judiciary Committee wrote a newer version, which news reports say dropped the social media rules. News reports also say its ban on generated child sexual abuse material was folded into HB 239."
+  },
+  {
+   "id": "34-sb-247",
+   "session": 34,
+   "number": "SB 247",
+   "name": "SB 247",
+   "short_title": "GENERATED OBSCENE CHLD SEX ABUSE MATERIAL",
+   "long_title": "",
+   "status": "",
+   "status_code": "",
+   "status_date": null,
+   "committee": null,
+   "subjects": [],
+   "sponsors": [
+    {
+     "name": "Kiehl",
+     "title": "Senator",
+     "party": "",
+     "district": "",
+     "prime": true
+    }
+   ],
+   "versions": [],
+   "fiscal_notes": [],
+   "actions": [
+    {
+     "date": "2026-02-18",
+     "chamber": "S",
+     "text": "Read the first time and referred to committee",
+     "code": "",
+     "seq": ""
+    },
+    {
+     "date": "2026-03-17",
+     "chamber": "S",
+     "text": "Heard in Senate Community and Regional Affairs",
+     "code": "",
+     "seq": ""
+    },
+    {
+     "date": "2026-03-19",
+     "chamber": "S",
+     "text": "Heard in Senate Community and Regional Affairs",
+     "code": "",
+     "seq": ""
+    }
+   ],
+   "meetings": [],
+   "vetoed": false,
+   "url": "https://www.akleg.gov/basis/Bill/Detail/34?Root=SB247",
+   "tracked_because": [
+    "title"
+   ],
+   "kind": "ai",
+   "text_terms": [],
+   "text_lines": [],
+   "next_hearing": null,
+   "first_seen": "2026-11-30",
+   "last_changed": "2026-11-30",
+   "moves": [],
+   "stage": "ended",
+   "seeded": true,
+   "seed_sources": [
+    {
+     "label": "The Legislature's record of SB 247",
+     "url": "https://www.akleg.gov/basis/Bill/Detail/34?Root=SB247"
+    }
+   ]
+  },
+  {
+   "id": "34-hb-239",
+   "session": 34,
+   "number": "HB 239",
+   "name": "HB 239",
+   "short_title": "CRIM. NEG. HOMICIDE; FAILURE TO ASSIST",
+   "long_title": "",
+   "status": "",
+   "status_code": "",
+   "status_date": null,
+   "committee": null,
+   "subjects": [],
+   "sponsors": [
+    {
+     "name": "Kopp",
+     "title": "Representative",
+     "party": "",
+     "district": "",
+     "prime": true
+    }
+   ],
+   "versions": [],
+   "fiscal_notes": [],
+   "actions": [
+    {
+     "date": "2026-01-09",
+     "chamber": "",
+     "text": "Prefiled",
+     "code": "",
+     "seq": ""
+    },
+    {
+     "date": "2026-05-20",
+     "chamber": "H",
+     "text": "House agreed to the Senate version 39 to 1, passing the Legislature",
+     "code": "",
+     "seq": ""
+    }
+   ],
+   "meetings": [],
+   "vetoed": false,
+   "url": "https://www.akleg.gov/basis/Bill/Detail/34?Root=HB239",
+   "tracked_because": [
+    "editor"
+   ],
+   "kind": "touches-ai",
+   "text_terms": [],
+   "text_lines": [],
+   "next_hearing": null,
+   "first_seen": "2026-11-30",
+   "last_changed": "2026-11-30",
+   "moves": [],
+   "stage": "passed",
+   "seeded": true,
+   "seed_sources": [
+    {
+     "label": "House journal, May 20th, 2026",
+     "url": "https://www.akleg.gov/pdf/34/J/H2026-05-20.PDF"
+    }
+   ],
+   "editor_reason": "This is the 2026 crime bill. News reports say its final version carries the ban on AI generated child sexual abuse material that started in HB 47 and SB 247.",
+   "stage_note": "It passed both chambers on May 20th, 2026, when the House agreed to the Senate's version 39 to 1. News reports say it carried penalties for AI generated child sexual abuse images. The tracker confirms how it became law, and its chapter number, on its first full read of the Legislature's record."
+  },
+  {
+   "id": "34-hb-240",
+   "session": 34,
+   "number": "HB 240",
+   "name": "HB 240",
+   "short_title": "SCHOOLS: DIGITAL HARASS & IMPERSONATION",
+   "long_title": "",
+   "status": "",
+   "status_code": "",
+   "status_date": null,
+   "committee": null,
+   "subjects": [],
+   "sponsors": [
+    {
+     "name": "Nelson",
+     "title": "Representative",
+     "party": "",
+     "district": "",
+     "prime": true
+    }
+   ],
+   "versions": [],
+   "fiscal_notes": [],
+   "actions": [
+    {
+     "date": "2026-01-20",
+     "chamber": "H",
+     "text": "Read the first time and referred to House Education and House Finance",
+     "code": "",
+     "seq": ""
+    }
+   ],
+   "meetings": [],
+   "vetoed": false,
+   "url": "https://www.akleg.gov/basis/Bill/Detail/34?Root=HB240",
+   "tracked_because": [
+    "editor"
+   ],
+   "kind": "touches-ai",
+   "text_terms": [],
+   "text_lines": [],
+   "next_hearing": null,
+   "first_seen": "2026-11-30",
+   "last_changed": "2026-11-30",
+   "moves": [],
+   "stage": "ended",
+   "seeded": true,
+   "seed_sources": [
+    {
+     "label": "Bill text, version A",
+     "url": "https://www.akleg.gov/pdf/34/Bills/HB0240A.pdf"
+    }
+   ],
+   "editor_reason": "Its text defines nonconsensual digital impersonation as a computer generated likeness of a real person, which covers deepfakes made of students."
+  },
+  {
+   "id": "34-hb-259",
+   "session": 34,
+   "number": "HB 259",
+   "name": "HB 259",
+   "short_title": "LARGE ENERGY USE FACILITIES",
+   "long_title": "",
+   "status": "",
+   "status_code": "",
+   "status_date": null,
+   "committee": null,
+   "subjects": [],
+   "sponsors": [
+    {
+     "name": "Mears",
+     "title": "Representative",
+     "party": "",
+     "district": "",
+     "prime": true
+    }
+   ],
+   "versions": [],
+   "fiscal_notes": [],
+   "actions": [
+    {
+     "date": "2026-01-16",
+     "chamber": "",
+     "text": "Prefile released",
+     "code": "",
+     "seq": ""
+    },
+    {
+     "date": "2026-01-29",
+     "chamber": "H",
+     "text": "Heard and held in House Energy",
+     "code": "",
+     "seq": ""
+    },
+    {
+     "date": "2026-02-03",
+     "chamber": "H",
+     "text": "Heard and held in House Energy",
+     "code": "",
+     "seq": ""
+    }
+   ],
+   "meetings": [],
+   "vetoed": false,
+   "url": "https://www.akleg.gov/basis/Bill/Detail/34?Root=HB259",
+   "tracked_because": [
+    "title"
+   ],
+   "kind": "infrastructure",
+   "text_terms": [],
+   "text_lines": [],
+   "next_hearing": null,
+   "first_seen": "2026-11-30",
+   "last_changed": "2026-11-30",
+   "moves": [],
+   "stage": "ended",
+   "seeded": true,
+   "seed_sources": [
+    {
+     "label": "The Legislature's record of HB 259",
+     "url": "https://www.akleg.gov/basis/Bill/Detail/34?Root=HB259"
+    }
+   ]
+  },
+  {
+   "id": "34-sb-250",
+   "session": 34,
+   "number": "SB 250",
+   "name": "SB 250",
+   "short_title": "DATA CENTERS, UTILITIES",
+   "long_title": "",
+   "status": "",
+   "status_code": "",
+   "status_date": null,
+   "committee": null,
+   "subjects": [],
+   "sponsors": [
+    {
+     "name": "Tobin",
+     "title": "Senator",
+     "party": "",
+     "district": "",
+     "prime": true
+    }
+   ],
+   "versions": [],
+   "fiscal_notes": [],
+   "actions": [
+    {
+     "date": "2026-02-18",
+     "chamber": "S",
+     "text": "Read the first time and referred to committee",
+     "code": "",
+     "seq": ""
+    },
+    {
+     "date": "2026-04-07",
+     "chamber": "S",
+     "text": "Heard and held in Senate Community and Regional Affairs",
+     "code": "",
+     "seq": ""
+    },
+    {
+     "date": "2026-04-16",
+     "chamber": "S",
+     "text": "Heard and held in Senate Community and Regional Affairs",
+     "code": "",
+     "seq": ""
+    },
+    {
+     "date": "2026-04-21",
+     "chamber": "S",
+     "text": "Heard and held in Senate Community and Regional Affairs",
+     "code": "",
+     "seq": ""
+    }
+   ],
+   "meetings": [],
+   "vetoed": false,
+   "url": "https://www.akleg.gov/basis/Bill/Detail/34?Root=SB250",
+   "tracked_because": [
+    "title"
+   ],
+   "kind": "infrastructure",
+   "text_terms": [],
+   "text_lines": [],
+   "next_hearing": null,
+   "first_seen": "2026-11-30",
+   "last_changed": "2026-11-30",
+   "moves": [],
+   "stage": "ended",
+   "seeded": true,
+   "seed_sources": [
+    {
+     "label": "The Legislature's record of SB 250",
+     "url": "https://www.akleg.gov/basis/Bill/Detail/34?Root=SB250"
+    },
+    {
+     "label": "Bill text, version A",
+     "url": "https://www.akleg.gov/pdf/34/Bills/SB0250A.pdf"
+    }
+   ]
+  }
+ ],
+ "count": 9,
+ "last_success": null,
+ "moved": []
+}

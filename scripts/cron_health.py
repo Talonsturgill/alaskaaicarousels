@@ -28,7 +28,8 @@ MAX_RUNNING = timedelta(hours=2)
 KINDS = ("enabled", "schedule", "completion", "steps")
 OUTPUT_IDS = {"pages:enabled", "pages:completion", "pages:steps", "pages:revision",
               "live:gas-watch/", "live:gas-watch.json", "output:power",
-              "output:power-utility", "output:docket-watch", "output:weather", "output:gas-model"}
+              "output:power-utility", "output:docket-watch", "output:bill-tracker",
+              "output:weather", "output:gas-model"}
 
 
 def stamp(value):
@@ -469,7 +470,7 @@ def audit(now):
     def data(path):
         return json.loads(git("show", f"{main_sha}:{path}"))
 
-    for kind in ("power", "power-utility", "docket-watch", "weather", "gas-model"):
+    for kind in ("power", "power-utility", "docket-watch", "bill-tracker", "weather", "gas-model"):
         try:
             if kind == "power":
                 res = data("ledger/power.json")["sectors"]["residential"]
@@ -488,6 +489,17 @@ def audit(now):
                 age = now - stamp(queue["generated"])
                 ok = timedelta(0) <= age <= timedelta(hours=36) and not queue.get("failed")
                 detail = f"queue generated {queue['generated']}; failed sources: {queue.get('failed')}"
+            elif kind == "bill-tracker":
+                # The job has to have run in the last day and a half. Whether
+                # the Legislature answered is the Legislature's side, recorded
+                # in the ledger's last_success and printed on the bills page,
+                # so it goes in the detail and does not fail this check.
+                led = data("ledger/bills.json")
+                age = now - stamp(led["generated"])
+                ok = timedelta(0) <= age <= timedelta(hours=36)
+                detail = (f"ledger generated {led['generated']}; last good read "
+                          f"{led.get('last_success')}; failed sources: "
+                          f"{[f['source'] for f in led.get('failed') or []][:5]}")
             elif kind == "gas-model":
                 ok = gas_model_published(feed, data("config/gaswatch_model.json"),
                                          data("ledger/gaswatch_eia.json"), data("config/gaswatch_hdd_history.json"))
