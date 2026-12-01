@@ -1,19 +1,19 @@
 {
- "generated": "2026-12-01T00:10:19Z",
- "for_date": "2026-11-30",
+ "generated": "2026-12-01T18:06:06Z",
+ "for_date": "2026-12-01",
  "sources": {
   "opn_rss": {
    "ok": true,
    "items": 100,
-   "newest_id": 226046
+   "newest_id": 226057
   },
   "opn_view": {
-   "fetched": 9,
-   "attachments": 1,
-   "blocked": true,
-   "attachments_blocked": true
+   "fetched": 17,
+   "attachments": 8,
+   "blocked": false,
+   "attachments_blocked": false
   },
-  "opn_pending": 15,
+  "opn_pending": 9,
   "checkbook_rows_updated": "2026-11-09",
   "checkbook": {
    "ok": true,
@@ -21,31 +21,34 @@
    "matched": 11
   }
  },
- "failed": [
-  {
-   "source": "opn-attachment",
-   "id": 165494,
-   "error": "HTTP 403"
-  },
-  {
-   "source": "opn-view",
-   "id": 226001,
-   "error": "HTTP 403"
-  }
- ],
+ "failed": [],
  "notices": [],
  "checked_ids": [
+  226057,
+  226056,
+  226055,
+  226054,
+  226053,
+  226052,
+  226051,
+  226050,
+  226049,
+  226048,
+  226047,
   226046,
   226045,
+  226044,
   226043,
   226042,
   226041,
   226040,
+  226039,
   226038,
   226037,
   226036,
   226034,
   226033,
+  226032,
   226031,
   226030,
   226029,
@@ -70,6 +73,7 @@
   226005,
   226002,
   226000,
+  225999,
   225998,
   225997,
   225996,
@@ -82,7 +86,9 @@
   225988,
   225987,
   225986,
+  225985,
   225984,
+  225983,
   225982,
   225981,
   225980,
@@ -90,6 +96,7 @@
   225978,
   225977,
   225976,
+  225975,
   225974,
   225972,
   225971,
@@ -122,28 +129,6 @@
   224992
  ],
  "pending": [
-  {
-   "id": 226039,
-   "title": "CIPLink HVDC Project Converter Station Front-End Engineering Design",
-   "category": "Procurement",
-   "published": "Mon, 30 Nov 2026 00:00 -0900",
-   "event_date": "",
-   "description": "AEA is soliciting proposals from qualified Original Equipment Manufacturers (OEMs) with the technical qualifications, experience, resources, and capabilities necessary to perform the Front-End Engineering Design (FEED) Phase Work for the two converter stations included in the CIPLink high-voltage direct current (HVDC) Project. This RFP is intended to select a Preferred Supplier and establish a FEED Phase Agreement to advance preliminary engineering and design, evaluate and refine the technical s......",
-   "feed_tier": null,
-   "feed_terms": [],
-   "queued": "2026-11-30"
-  },
-  {
-   "id": 226032,
-   "title": "RFP 2027-0500-0167 School Bus Driver Trainer Certification Courses",
-   "category": "Procurement",
-   "published": "Mon, 30 Nov 2026 00:00 -0900",
-   "event_date": "",
-   "description": "RFP 2027-0500-0167 School Bus Driver Trainer Certification CoursesThe Department of Education and Early Development, Finance and Support Services Division (FSS), is soliciting proposals for contracting with a training facilitator (contractor) to fulfill training requirements to certify and recertify Alaska&rsquo;s school bus driver instructors under 4 AAC 27.210 . The contractor will coordinate and deliver training sessions consisting of classroom and behind-the-wheel instruction that ensure sch......",
-   "feed_tier": null,
-   "feed_terms": [],
-   "queued": "2026-11-30"
-  },
   {
    "id": 226026,
    "title": "State of Alaska Broadband Services Invitation to Bid 270000050",
@@ -211,56 +196,12 @@
    "queued": "2026-11-30"
   },
   {
-   "id": 225999,
-   "title": "RFQ#FPC-26-10 KBC-UAA KBNERR Heat System Replacement",
-   "category": "Procurement",
-   "published": "Wed, 25 Nov 2026 00:00 -0900",
-   "event_date": "Thu, 03 Dec 2026 10:00 -0900",
-   "description": "Electronically submitted quotes will be received from qualified, responsible firms for furnishing all labor, material, plant and equipment to accomplish the Work described below in accordance with the terms and conditions contained in this Request for Quote. &nbsp;A Pre-Bid Conference will be held December 3, 2026 at 10:00 AM, on site or via Zoom, at the Kachemak Bay National Estuarine Research Center located at 2181 Kachemak Dr, Homer, AK 99603.The work consists of: Contractor shall provide all......",
-   "feed_tier": null,
-   "feed_terms": [],
-   "queued": "2026-11-30"
-  },
-  {
    "id": 225994,
    "title": "RFP 26-40-215130 Security Services",
    "category": "Procurement",
    "published": "Tue, 24 Nov 2026 00:00 -0900",
    "event_date": "",
    "description": "RFP 26-40-215130 Security Services Posting Date: November 24, 2026 Closing Date: December 15, 2026...",
-   "feed_tier": null,
-   "feed_terms": [],
-   "queued": "2026-11-30"
-  },
-  {
-   "id": 225985,
-   "title": "ITB NFHWY00898 Parks Highway/Sheep Creek Road Intersection Improvements",
-   "category": "Procurement",
-   "published": "Wed, 25 Nov 2026 00:00 -0900",
-   "event_date": "Thu, 17 Dec 2026 14:00 -0900",
-   "description": "Sealed bids for furnishing all labor, materials, equipment and performing all work on Project Nos. 0A45(032)/NFHWY00898, 0A45(035)/NFHWY01092 &amp; 0002576/NFHWY01109, Parks Highway/Sheep Creek Road Intersection Improvements, described herein, will be received until 2:00 p.m. prevailing time, December 17, 2026, in the Office of the Contracts Engineer, Engineering Services Building, Room 3, 2301 Peger Road, Fairbanks, Alaska.The project consists of constructing a continuous green T signal on the ......",
-   "feed_tier": null,
-   "feed_terms": [],
-   "queued": "2026-11-30"
-  },
-  {
-   "id": 225983,
-   "title": "RFP # 25271004 Northern Region AGIS Surveys",
-   "category": "Procurement",
-   "published": "Tue, 24 Nov 2026 00:00 -0900",
-   "event_date": "Wed, 16 Dec 2026 16:00 -0900",
-   "description": "The Northern Region State of Alaska Department of Transportation and Public Facilities&nbsp; Division of Preconstruction Services, is soliciting professional survey services for various airport locations in the Northern Region.&nbsp; Survey services may include but are not limited to: ALP update services, design survey services including aero surveys with imagery, and as-built surveys.A complete description of services is contained in the RFP Package.&nbsp; Estimated period for performance of th......",
-   "feed_tier": null,
-   "feed_terms": [],
-   "queued": "2026-11-30"
-  },
-  {
-   "id": 225975,
-   "title": "RFP #011227 Microgrid Systems with Related Services and Solutions",
-   "category": "Procurement",
-   "published": "Tue, 24 Nov 2026 00:00 -0900",
-   "event_date": "",
-   "description": "On Behalf of Sourcewell, a State of Minnesota local government agency and service cooperative, the State of Alaska is pleased to announce the publication of a cooperative purchasing solicitation.Project Title:&nbsp; RFP #011227 Microgrid Systems with Related Services and SolutionsSourcewell is requesting proposals for Microgrid Systems with Related Services and Solutions to result in a contracting solution for use by its Participating Entities. Sourcewell Participating Entities include thousands......",
    "feed_tier": null,
    "feed_terms": [],
    "queued": "2026-11-30"
@@ -474,26 +415,6 @@
  "candidates": [
   {
    "type": "unread_notice",
-   "id": 226039,
-   "tier": "unread",
-   "title": "CIPLink HVDC Project Converter Station Front-End Engineering Design",
-   "category": "Procurement",
-   "url": "http://notice.alaska.gov/226039",
-   "terms": [],
-   "first_seen": "2026-11-30"
-  },
-  {
-   "type": "unread_notice",
-   "id": 226032,
-   "tier": "unread",
-   "title": "RFP 2027-0500-0167 School Bus Driver Trainer Certification Courses",
-   "category": "Procurement",
-   "url": "http://notice.alaska.gov/226032",
-   "terms": [],
-   "first_seen": "2026-11-30"
-  },
-  {
-   "type": "unread_notice",
    "id": 226026,
    "tier": "unread",
    "title": "State of Alaska Broadband Services Invitation to Bid 270000050",
@@ -554,51 +475,11 @@
   },
   {
    "type": "unread_notice",
-   "id": 225999,
-   "tier": "unread",
-   "title": "RFQ#FPC-26-10 KBC-UAA KBNERR Heat System Replacement",
-   "category": "Procurement",
-   "url": "http://notice.alaska.gov/225999",
-   "terms": [],
-   "first_seen": "2026-11-30"
-  },
-  {
-   "type": "unread_notice",
    "id": 225994,
    "tier": "unread",
    "title": "RFP 26-40-215130 Security Services",
    "category": "Procurement",
    "url": "http://notice.alaska.gov/225994",
-   "terms": [],
-   "first_seen": "2026-11-30"
-  },
-  {
-   "type": "unread_notice",
-   "id": 225985,
-   "tier": "unread",
-   "title": "ITB NFHWY00898 Parks Highway/Sheep Creek Road Intersection Improvements",
-   "category": "Procurement",
-   "url": "http://notice.alaska.gov/225985",
-   "terms": [],
-   "first_seen": "2026-11-30"
-  },
-  {
-   "type": "unread_notice",
-   "id": 225983,
-   "tier": "unread",
-   "title": "RFP # 25271004 Northern Region AGIS Surveys",
-   "category": "Procurement",
-   "url": "http://notice.alaska.gov/225983",
-   "terms": [],
-   "first_seen": "2026-11-30"
-  },
-  {
-   "type": "unread_notice",
-   "id": 225975,
-   "tier": "unread",
-   "title": "RFP #011227 Microgrid Systems with Related Services and Solutions",
-   "category": "Procurement",
-   "url": "http://notice.alaska.gov/225975",
    "terms": [],
    "first_seen": "2026-11-30"
   },
@@ -644,8 +525,8 @@
  "counted": {
   "notices": 0,
   "payments": 11,
-  "candidates": 16,
+  "candidates": 10,
   "strong_candidates": 1,
-  "unread_notices": 15
+  "unread_notices": 9
  }
 }
