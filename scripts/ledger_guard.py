@@ -18,6 +18,7 @@ catches the write however it was made, in time to stop the merge.
   ledger/power.json            monthly retail electricity price
   ledger/power_utility.json    annual price by utility
   ledger/watch.json            the docket candidate queue
+  ledger/agency_watch.json     the state agency AI candidate queue
   config/gaswatch_model.json   the demand coefficients
 
 Each is written by its own scheduled workflow and never by a routine run. The
@@ -54,6 +55,10 @@ PROTECTED = [
     # touch it came in on a routine run's PR, which is the exact leak this
     # guard exists to close.
     "config/gaswatch_hdd_history.json",
+    # The state agency AI queue, written by scripts/agency_watch.py inside
+    # .github/workflows/agency-watch.yml. The routine reads it and records its
+    # verdicts in ledger/agency_ai.json, never here.
+    "ledger/agency_watch.json",
 ]
 
 REMEDY = (
