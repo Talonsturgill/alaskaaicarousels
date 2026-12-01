@@ -86,13 +86,15 @@ jobs:
       - name: Commit the queue when it moved
         run: |
           set -euo pipefail
-          if git diff --quiet -- ledger/agency_watch.json; then
+          # Stage first. A plain diff can't see a file git has never tracked,
+          # which kept the first live queue off main (2026-11-30).
+          git add ledger/agency_watch.json
+          if git diff --cached --quiet -- ledger/agency_watch.json; then
             echo "queue unchanged, nothing to commit"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add ledger/agency_watch.json
           git commit -m "agency watch($(TZ=America/Anchorage date +%F)): notices and checkbook"
           for delay in 2 4 8 16 0; do
             if git push origin HEAD:main; then exit 0; fi
@@ -106,13 +108,13 @@ jobs:
           set -euo pipefail
           pip install --quiet Pillow
           python3 scripts/site_build.py --date "$(TZ=America/Anchorage date +%F)" --out docs
-          if git diff --quiet -- docs; then
+          git add docs
+          if git diff --cached --quiet -- docs; then
             echo "Site unchanged."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs
           git commit -m "agency watch(page): rebuilt from $(TZ=America/Anchorage date +%F)'s sweep"
           for delay in 2 4 8 0; do
             if git push origin HEAD:main; then exit 0; fi
