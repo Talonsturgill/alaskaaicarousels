@@ -66,6 +66,9 @@ OPTIONS = {
 # Only outbound public copy, never comment text, upload media or receipts.
 PUBLIC_COPY_FIELDS = ('description', 'facebook_description', 'linkedin_description',
                       'tiktok_description', 'youtube_description', 'youtube_title')
+SUBSCRIBE_CTA = ('Get a free email when the public can still weigh in on Alaska AI decisions '
+                 'https://alaskaaihq.com/subscribe/?c=%s')
+
 PUBLIC_URL = re.compile(
     r'(?:\b[a-z][a-z0-9+.-]*://|\bwww\.|'
     r'(?<![\w@-])(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+'
@@ -255,7 +258,10 @@ def build(manifest):
             options.pop('first_comment', None)
             options.pop('linkedin_first_comment', None)
         elif platform in {'facebook', 'instagram', 'youtube'}:
-            options.setdefault('first_comment', 'Visit https://alaskaaihq.com/')
+            # The default link comment asks for the email (owner, December 1st, 2026).
+            # The ?c= tag lets the site's own counter attribute the visit.
+            options.setdefault('first_comment', SUBSCRIBE_CTA % {
+                'facebook': 'fb', 'instagram': 'ig', 'youtube': 'yt'}[platform])
     if kind == 'document':
         for key in ('first_comment', 'linkedin_first_comment'):
             if key in options:

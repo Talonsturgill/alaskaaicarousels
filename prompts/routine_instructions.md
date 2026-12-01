@@ -16,7 +16,13 @@ Do not add a GitHub Actions publisher or change the routine's schedule.
 - Upload-Post profile `user`: `alaska_ai`.
 - Facebook Page: `2003130316607965`.
 - LinkedIn organization: `117084989`; Instagram handle: `alaskaai_`.
-- Brand website CTA: https://alaskaaihq.com/
+- Brand website CTA: the deadline alerts signup, https://alaskaaihq.com/subscribe/ with a
+  per-platform tag (`?c=li` LinkedIn, `?c=fb` Facebook, `?c=ig` Instagram, `?c=yt` YouTube).
+  Owner's ask, December 1st, 2026: grow the email list. The list had no subscribers while the
+  posts reached hundreds a day and sent about one reader a day to the site, so every link
+  comment now asks for the email. Write it as one link-free sentence plus the URL, for example
+  "Get a free email when the public can still weigh in on Alaska AI decisions
+  https://alaskaaihq.com/subscribe/?c=li". Same copy rules as the caption, no colon.
 - Authorized brand destinations: Facebook, LinkedIn, YouTube, Instagram, TikTok and X, limited
   to the accounts already connected to this profile. Do not connect new accounts during a run.
 
@@ -98,7 +104,7 @@ claim.
 
 For LinkedIn, keep the released document title in `title` and the released caption in
 `options.description`, without the AlaskaAIHQ.com website link in either field. Put one short
-website CTA containing https://alaskaaihq.com/ in `options.linkedin_first_comment`. Upload-Post
+website CTA containing https://alaskaaihq.com/subscribe/?c=li in `options.linkedin_first_comment`. Upload-Post
 natively creates that comment after publishing the document; there is no separate comment POST.
 Document uploads support both `first_comment` and `linkedin_first_comment`; the LinkedIn override
 takes priority, so the EFFECTIVE comment must contain the website link. Include required external
