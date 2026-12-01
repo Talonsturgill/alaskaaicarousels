@@ -8462,6 +8462,10 @@ def services_page(today, site_url):
     labor language (digital employees, the digital crew), entered through
     The Field Study. Copy obeys the house gates like every other page.
 
+    CUT TO A SCAN on 2026-12-01, on the owner's call, the same way the Texas
+    page was cut the day before. Each block is a heading and one plain line,
+    every offer is kept, and a new sentence has to earn its place against that.
+
     The lead form posts to FormSubmit (no backend on a Pages site) which
     relays each submission to docket@alaskaaihq.com and then redirects the
     visitor to /services/thanks/. First-ever submission triggers a one-time
@@ -8473,9 +8477,8 @@ def services_page(today, site_url):
         hero_ctas = (f'<a class="cta gold" href="{BOOKING_URL}" target="_blank" '
                      'rel="noopener">BOOK A FREE INTRO CALL</a>\n'
                      '  <a class="cta ghost" href="#apply">CONTACT US</a>')
-        talk_first = (f' Rather talk first? <a href="{BOOKING_URL}" target="_blank" '
-                      'rel="noopener">Book a free intro call</a> and we will tell you '
-                      'straight whether AI is worth your while yet.')
+        talk_first = (f' Rather talk? <a href="{BOOKING_URL}" target="_blank" '
+                      'rel="noopener">Book a free intro call</a>.')
         autoresp = ("Thanks for reaching out to Alaska AI. A real person reads every note "
                     "and will reply within one business day. If you would rather just talk, "
                     f"book a free intro call and skip the back and forth. {BOOKING_URL} "
@@ -8493,45 +8496,32 @@ def services_page(today, site_url):
   <div class="stat"><div class="n g"><span data-count="20">20</span>+</div><div class="l">SYSTEMS SHIPPED BY THIS DESK</div></div>
 </div>"""
 
-    range_steps = """<h2 data-reveal>From one task to a full digital crew</h2>
-<p class="sub" data-reveal>Whatever the work is, if it happens on a screen it can probably be
-built. Bring us a specific ask or let the Field Study find the highest payers.</p>
+    range_steps = """<h2 data-reveal>What gets built</h2>
+<p class="sub" data-reveal>If the work happens on a screen, it can probably be built.</p>
 <div class="steps" style="grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))">
   <div class="step" data-reveal><div class="k">01 &middot; ANSWER</div><h3>Voice and chat agents</h3>
-  <p>Every call answered and every job booked, at 2 am in January and in the July rush.
-  A front desk that never calls in sick.</p></div>
+  <p>Every call answered and every job booked. At 2 am in January too.</p></div>
   <div class="step" data-reveal><div class="k">02 &middot; RETRIEVE</div><h3>Assistants that know your files</h3>
-  <p>Twenty years of contracts, permits and procedures, answering questions with the source
-  attached. Institutional memory, on demand.</p></div>
+  <p>Ask your own records a question and get the source attached.</p></div>
   <div class="step" data-reveal><div class="k">03 &middot; AUTOMATE</div><h3>Workflows that run themselves</h3>
-  <p>Invoicing, scheduling, data entry, reporting. The busywork moves on its own and your
-  people do the work that needs a person.</p></div>
+  <p>Invoicing, scheduling and data entry, handled.</p></div>
   <div class="step" data-reveal><div class="k">04 &middot; DRAFT</div><h3>The paperwork engine</h3>
-  <p>Proposals, RFP responses, permits and compliance filings, drafted in hours instead of
-  weeks. Built for the paperwork state.</p></div>
+  <p>Proposals, RFPs, permits and filings drafted in hours.</p></div>
   <div class="step" data-reveal><div class="k">05 &middot; EMPLOY</div><h3>Digital employees</h3>
-  <p>The hire you could not make. A named agent with a real job description, working whole
-  systems end to end, on shift around the clock.</p></div>
+  <p>A named agent with a real job. On shift around the clock.</p></div>
   <div class="step" data-reveal><div class="k">06 &middot; CONNECT</div><h3>The digital crew</h3>
-  <p>Full agentic systems. Connected agents running the back office together, a working
-  model of your operation, with OpenClaw and Hermes style integrations wired into the
-  tools you already use. This is the ceiling, and we have built it before.</p></div>
+  <p>Connected agents running the back office in the tools you already use.</p></div>
 </div>"""
 
     tiers = f"""<h2 data-reveal>Three ways in</h2>
-<p class="sub" data-reveal>Every engagement starts with the truth about your operation and
-ends with something you own. Scope and price get set on a call, against your numbers.</p>
+<p class="sub" data-reveal>Priced on a call against your numbers. You own the result.</p>
 <div class="item a-open field-study" id="field-study" data-reveal>
   <div class="body">
     <div class="top"><span class="chip days">PRICED ON A CALL</span><span class="chip kind">1 TO 2 WEEKS &middot; THE FLAGSHIP</span></div>
     <h3>The Field Study</h3>
-    <p>Deep discovery, run like our reporting. We study your operation from the inside and
-    your industry and competitors from the outside, then hand you a ranked map of where AI
-    actually pays in your business and a working prototype of the best bet. Most firms sell
-    a slide deck at this stage. The prototype comes standard here.</p>
-    <div class="access">If the honest answer is that AI does not pay in your business yet,
-    that is the answer you get. The same people who verify every claim on the docket do not
-    sell systems that do not pay.</div>
+    <p>A ranked map of where AI pays in your business, plus a working prototype of the
+    best bet.</p>
+    <div class="access">If AI doesn't pay for you yet, you'll hear it.</div>
   </div>
   <img class="editorial-art" src="../editorial/field-notebook-v1.webp"
   width="720" height="480" alt="" aria-hidden="true" loading="lazy" decoding="async">
@@ -8540,133 +8530,78 @@ ends with something you own. Scope and price get set on a call, against your num
   <div class="body">
     <div class="top"><span class="chip days">PRICED ON A CALL</span><span class="chip kind">FIRST SYSTEM TYPICALLY LIVE INSIDE A MONTH</span></div>
     <h3>The Build</h3>
-    <p>Whatever the Field Study surfaces, or whatever you already know you want. Shipped to
-    production behind real quality gates, then improved on a schedule. Every build ends with
-    a model you own, trained on your work, so costs fall over time instead of climbing.</p>
+    <p>Shipped to production behind real quality gates, then improved on a schedule. It
+    ends in a model you own, so costs fall over time.</p>
   </div>
 </div>
 <div class="item" data-reveal>
   <div class="body">
     <div class="top"><span class="chip days">PRICED ON A CALL</span><span class="chip kind">ONGOING &middot; MONTHLY</span></div>
     <h3>The Partnership</h3>
-    <p>An embedded engineer plus standing AI leadership, for owners who want to win the AI
-    front of their industry without becoming engineers. We work inside your business, keep
-    every system on the best model for the job, and stay on the hook for the outcome, not
-    the deliverable.</p>
+    <p>An embedded engineer and standing AI leadership. On the hook for the outcome.</p>
   </div>
 </div>
-<p class="fineprint" data-reveal style="margin-top:14px">Financing is available on all
-three. Cash flow in Alaska runs in seasons, so terms get shaped to the job and the year
-you actually have. If the money is the sticking point, say so and we will put numbers
-to it.</p>"""
+<p class="fineprint" data-reveal style="margin-top:14px">Financing on all three, with
+terms shaped to Alaska's seasons.</p>"""
 
     headcount = """<h2 data-reveal>Cut once, correctly</h2>
-<p data-reveal>Some businesses are weighing AI against headcount. Few say it out loud, and
-fewer have anywhere honest to think it through. The record so far argues for care. Klarna
-shrank its human support behind an AI assistant, then went back to hiring people when
-quality slipped. Commonwealth Bank cut 45 service roles for a chatbot, then admitted the
-roles were not redundant and offered them back. Ford brought back more than 350 veteran
-engineers after AI inspection kept missing defects. Gartner now predicts half the companies
-that cut staff over AI will be rehiring for the same work by 2027.</p>
-<p data-reveal>The Field Study maps which work AI can genuinely absorb and which it will
-fail at, before anyone's job is on the line. If you are going to restructure around AI, do
-it once, correctly, with evidence.</p>"""
+<p data-reveal>Weighing AI against headcount? The Field Study shows which work AI can take
+on and where it fails, before anyone's job is on the line.</p>"""
 
     receipts = """<h2 data-reveal>The shop runs on what it sells</h2>
-<p class="sub" data-reveal>You are not the test case. The systems we sell are the systems
-we already run.</p>
 <div class="steps">
   <div class="step" data-reveal><div class="k">01 &middot; IN PUBLIC</div><h3>This site is the portfolio</h3>
-  <p>The deck that ships every morning is researched, drawn, reviewed and delivered by our
-  own autonomous studio. You are reading the proof of work right now.</p></div>
+  <p>Our own autonomous studio researches, draws and ships the daily deck.</p></div>
   <div class="step" data-reveal><div class="k">02 &middot; IN PRODUCTION</div><h3>Twenty plus systems, running now</h3>
-  <p>Content engines, event pipelines, comment agents, analytics loops and multi-agent
-  systems built for Lower 48 companies, including a fintech and a national AI consultancy,
-  all behind quality gates and approval steps.</p></div>
+  <p>Made for Lower 48 companies, including a fintech and a national AI consultancy.</p></div>
   <div class="step" data-reveal><div class="k">03 &middot; SELF IMPROVING</div><h3>The machine upgrades itself</h3>
-  <p>After every run our studio studies what hurt and ships fixes to its own machinery.
-  Client systems get the same habit, so what you own gets better every month.</p></div>
+  <p>Client systems get the same habit, so they improve every month.</p></div>
 </div>"""
 
-    trust = """<h2 data-reveal>Enterprise security and data handling</h2>
-<p class="sub" data-reveal>The systems we build are not science projects. They run on
-infrastructure your own IT team already trusts, built by people who take your data as
-seriously as you do.</p>
+    trust = """<h2 data-reveal>Security and data</h2>
 <div class="steps">
-  <div class="step" data-reveal><div class="k">01 &middot; ENTERPRISE CLOUD</div><h3>Azure, AWS, or Google</h3>
-  <p>We deploy on the enterprise cloud that fits your stack and your compliance, the same
-  infrastructure your IT department already knows how to sign off on. Real security, real
-  scale, not a tool running on someone's laptop.</p></div>
+  <div class="step" data-reveal><div class="k">01 &middot; ENTERPRISE CLOUD</div><h3>Azure, AWS or Google</h3>
+  <p>Deployed on the cloud your IT team already signs off on.</p></div>
   <div class="step" data-reveal><div class="k">02 &middot; DATA HANDLED RIGHT</div><h3>Private and scoped to the job</h3>
-  <p>Your records, your proposals, your proprietary work stay in your control and are handled
-  to the standard your industry demands. Access is scoped to the job.</p></div>
-  <div class="step" data-reveal><div class="k">03 &middot; SHOWS ITS WORK</div><h3>Provenance is in our blood</h3>
-  <p>We will not publish a claim without a source, and the AI we build holds the same
-  standard. Answers you can trace, not answers it made up. In a business where a wrong
-  number costs real money, that is the whole point.</p></div>
+  <p>Your records stay in your control.</p></div>
+  <div class="step" data-reveal><div class="k">03 &middot; SHOWS ITS WORK</div><h3>Nothing made up</h3>
+  <p>Every output traces back to its source.</p></div>
 </div>"""
 
     body = f"""<div class="hero heroanim">
 <div><div class="daylight">{daylight_chip(today)}</div></div>
 <h1>Put AI to work <em>in Alaska</em></h1>
-<p class="tag">Alaska AI reads the state's AI beat every morning. The rest of the day, we
-build AI systems for Alaska businesses. Digital employees for the jobs you can't
-fill, paperwork engines for the filings that never stop, and straight answers about what
-pays and what does not.</p>
+<p class="tag">AI agents, automations and assistants for Alaska businesses. From the
+desk that publishes the state's AI beat every morning.</p>
 <div class="ctarow">
   {hero_ctas}
 </div>
 {stats}
 </div>
-<h2 data-reveal>Most AI projects do not pay. The winners share one habit.</h2>
-<p data-reveal>Stanford's 2026 AI Index counts 88% of organizations using AI. McKinsey's
-latest survey finds about 6% getting real bottom line value from it, and those winners are
-three times more likely to have redesigned how the work is done than to have bought a
-smarter tool. Goldman Sachs polled 1,256 small businesses this spring. 76% use AI, 14% have
-it wired into daily operations, and 73% say they need help getting there.</p>
-<p data-reveal>That gap is not a technology problem. It is an execution problem, and closing
-it is the job. We find the places AI genuinely pays in your operation, build them into
-production, and keep improving them for as long as they run.</p>
+<h2 data-reveal>Most AI projects don't pay</h2>
+<p data-reveal>Stanford's 2026 AI Index counts 88% of organizations using AI. McKinsey finds
+about 6% getting real value, and those winners are three times as likely to have redesigned
+the work. That redesign is the job.</p>
 {range_steps}
 {tiers}
 {headcount}
 {receipts}
 {trust}
-<h2 data-reveal>Built for the businesses that run this state</h2>
-<p data-reveal>Lodges and outfitters from Talkeetna to Southeast. Clinics and elder care in
-the Valley. Processors in Kodiak and Dutch Harbor. Native corporations with a proposal desk
-and a federal deadline. Contractors, utilities, and the shops that keep them all supplied.
-If you already know what you want built, bring it. If you only know that AI matters and you
-do not want to become an engineer to win with it, you are exactly who we work for.</p>
 <h2 data-reveal>Straight answers</h2>
-<p class="sub" data-reveal>The questions every owner asks first, answered the way we would
-answer them across a table.</p>
 <h3 data-reveal>Who is Alaska AI?</h3>
-<p data-reveal>Alaska AI is an AI studio and daily publication serving Alaska. It publishes
-the state's AI beat every morning and builds AI systems for Alaska businesses. Lead by
+<p data-reveal>An AI studio and daily publication serving Alaska. Led by
 <a class="proselink" href="https://www.linkedin.com/in/talonsturgill">Talon
-Sturgill</a>, an AI engineer born and raised in Anchorage who serves remotely as the lead
-AI engineer for a lower 48 lab.</p>
-<h3 data-reveal>What can AI actually do for an Alaska business?</h3>
-<p data-reveal>More than most people think. Answer every call and web inquiry day or night
-and book while you sleep. Draft the proposals, permits, invoices and filings that eat your
-week. Read years of your own records and answer questions about them in plain English.
-Forecast demand from your own seasons, build the schedule, route the trucks, watch the
-inventory. Count fish, pallets or vehicles on a camera feed. Write the marketing, follow up
-every lead, translate for guests, screen resumes, catch billing errors. That list is a
-start, not a ceiling. And we still say it plainly when a simple rule beats an AI, because
-sometimes it does.</p>
-<h3 data-reveal>Do you only work in Anchorage?</h3>
-<p data-reveal>No. Alaska AI is based in Anchorage and works statewide, from the Slope to
-Southeast. Lodges, clinics, processors, Native corporations and contractors anywhere in
-Alaska, remote first and on site when it matters.</p>
-<h3 data-reveal>Do we need to be technical to work with you?</h3>
-<p data-reveal>No. That is the point. You get an embedded engineer who speaks plain English,
-shows the work, and cares about the outcome. You stay the expert on your business and we
-stay the expert on the AI.</p>
+Sturgill</a>, an AI engineer born and raised in Anchorage who also serves as lead AI
+engineer for a Lower 48 lab.</p>
+<h3 data-reveal>Do you work outside Anchorage?</h3>
+<p data-reveal>Yes. Lodges, clinics, processors, Native corporations and contractors
+statewide, from the Slope to Southeast. Remote first, on site when it counts.</p>
+<h3 data-reveal>Do we need to be technical?</h3>
+<p data-reveal>No. You stay the expert on your business. We handle the AI and explain it in
+plain English.</p>
 <h2 data-reveal id="apply">See what pays</h2>
-<p class="sub" data-reveal>A few quick lines about your operation. You get a straight read
-on whether the Field Study fits, and a no costs you nothing.{talk_first}</p>
+<p class="sub" data-reveal>A few lines about your operation. A reply inside one business
+day.{talk_first}</p>
 <form class="leadform" data-reveal action="https://formsubmit.co/228f72bce4f9b0e50b49d8d501374771" method="POST">
   <input type="hidden" name="_subject" value="New Alaska AI lead (services page)">
   <input type="hidden" name="_autoresponse" value="{autoresp}">
@@ -8696,13 +8631,10 @@ on whether the Field Study fits, and a no costs you nothing.{talk_first}</p>
     <a class="cta ghost" href="../archive/">READ THE DAILY BEAT</a>
   </div>
 </form>
-<p class="fineprint" data-reveal>No pitch deck, no drip campaign. One reply, from the same
-people who write the deck. Prefer email? docket@alaskaaihq.com reaches the same place.</p>
-<p class="fineprint" data-reveal>FormSubmit is our form processor. It forwards your inquiry
-to Alaska AI so we can reply. See the <a class="proselink" href="../privacy/">privacy
-page</a> for the fields this form sends.</p>
-<div class="about-line" data-reveal><p>Every engagement is scoped and priced with you before
-any work begins. The docket stays free. The deck ships daily either way.</p></div>"""
+<p class="fineprint" data-reveal>One reply, from a person. Prefer email?
+docket@alaskaaihq.com reaches the same place.</p>
+<p class="fineprint" data-reveal>FormSubmit forwards this form to Alaska AI. The
+<a class="proselink" href="../privacy/">privacy page</a> lists the fields it sends.</p>"""
 
     # No prices in the markup either (maintainer, 2026-08-05). priceRange and
     # priceSpecification are what Google and the AI answer engines read, so
