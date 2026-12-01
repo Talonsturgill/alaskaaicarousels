@@ -44,6 +44,14 @@ on:
       - "scripts/agency_build.py"
       - "ledger/agency_ai.json"
   workflow_dispatch:
+  # GitHub runs scheduled jobs on a best effort basis and on 2026-12-01
+  # delivered one of this workflow's slots. Riding along when the other daily
+  # sweeps finish gives the queue more chances to be read. The concurrency
+  # group keeps the runs from overlapping.
+  workflow_run:
+    workflows: ["docket watch", "Alaska headlines"]
+    types: [completed]
+    branches: [main]
 
 concurrency:
   group: agency-watch
@@ -69,7 +77,7 @@ jobs:
 
   sweep:
     needs: gate
-    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.event_name == 'workflow_run'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
