@@ -44,6 +44,7 @@ import feeds_build as fb   # feeds, plaintext mirrors, llms.txt
 import gaswatch_build as gw  # gas watch series, figures, chart, page components
 import power_panel as pw    # the retail power price panel and its lint authorisation
 import ask_corpus           # the answering corpus behind the docket's ask box
+from bill_tracker import milestone  # which journal lines are history worth showing
 import ask_pack             # the same record as prose, for the written answer lane
 import news_headlines      # bounded Alaska headlines and homepage carousel
 import ask_answers          # the query index and smart views the page ships with
@@ -8036,8 +8037,12 @@ def _sponsor_line(b):
     return who + (f" and {more} more" if more > 0 else "")
 
 
-def _hearing_line(nh, today):
+def _hearing_line(nh, today, stage=None):
     if not nh:
+        return ""
+    # A committee's next meeting only matters to a bill that can still be
+    # heard. A bill that died with the session isn't waiting on that agenda.
+    if nh.get("basis") != "scheduled" and stage not in (None, "committee", "one-chamber"):
         return ""
     when = pretty_date(nh["date"])
     if nh.get("time"):
@@ -8054,10 +8059,10 @@ def _hearing_line(nh, today):
 def bill_row(b, today, prefix, sums=None):
     label, tone = _bill_stage(b)
     sp = _sponsor_line(b)
-    last = (b.get("actions") or [])[-1:] or []
+    last = [a for a in (b.get("actions") or []) if milestone(a.get("text"))][-1:]
     last_line = (f'<div class="hist">{esc(pretty_date(last[0]["date"]))} &middot; '
                  f'{esc(_sent(last[0]["text"]))}</div>') if last and last[0].get("date") else ""
-    nh = _hearing_line(b.get("next_hearing"), today)
+    nh = _hearing_line(b.get("next_hearing"), today, b.get("stage"))
     return f"""<article class="item a-{tone}" id="{esc(b['id'])}" data-reveal>
   <div class="body">
     <div class="top">
@@ -8182,7 +8187,7 @@ def bill_page(today, site_url, led, b, sums):
     stage_note = BILL_STAGE_NOTE.get(b.get("stage") or "committee", "").format(nth=nth(b["session"]))
     if b.get("stage_note"):
         stage_note = plain(b["stage_note"])
-    nh = _hearing_line(b.get("next_hearing"), today)
+    nh = _hearing_line(b.get("next_hearing"), today, b.get("stage"))
     why = b.get("tracked_because") or []
     why_txt = ", and ".join(BILL_WHY[w] for w in why if w in BILL_WHY)
     reason = plain(b.get("editor_reason") or "")
@@ -8191,7 +8196,7 @@ def bill_page(today, site_url, led, b, sums):
         f'<li><p>{esc((x["title"] + " ") if x.get("title") and x["title"] != "Committee" else "")}'
         f'{esc(x["name"])}{" (prime sponsor)" if x.get("prime") else ""}</p></li>'
         for x in b.get("sponsors") or [])
-    acts = list(b.get("actions") or [])
+    acts = [a for a in (b.get("actions") or []) if milestone(a.get("text"))]
     hist = "".join(
         f'<li><p>{esc(_sent(a["text"]))}</p><div class="cmeta">'
         f'<span class="d">{esc(pretty_date(a["date"]))}</span>'
@@ -8237,7 +8242,7 @@ def bill_page(today, site_url, led, b, sums):
 {f'<p>{esc(reason)}</p>' if reason else ''}
 {f'<p>Terms found in the bill text include {esc(terms)}.</p>' if terms else ''}</div>
 {('<h2 data-reveal>Sponsors</h2><ol class="claims" data-reveal>' + sponsors + '</ol>') if sponsors else ''}
-{('<h2 data-reveal>History</h2><p class="sub" data-reveal>Every action in the Legislature&#39;s record, oldest first.</p><ol class="claims" data-reveal>' + hist + '</ol>') if hist else ''}
+{('<h2 data-reveal>History</h2><p class="sub" data-reveal>Each step in the Legislature&#39;s record, oldest first, without fiscal note filings and other clerk entries. The official record has every line.</p><ol class="claims" data-reveal>' + hist + '</ol>') if hist else ''}
 {('<h2 data-reveal>Versions</h2><ol class="claims" data-reveal>' + vers + '</ol>') if vers else ''}
 {('<h2 data-reveal>Sources</h2><ol class="claims" data-reveal>' + srcs + '</ol>') if srcs else ''}
 <h2 data-reveal>Cite this</h2>

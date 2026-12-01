@@ -69,7 +69,7 @@ RETRY_WAITS = (3, 10, 30)
 # The Legislature asks clients to be gentle, and 1.0 and 1.2 clients that ran
 # many queries at once were reported to overwhelm it. Four at a time is well
 # inside what its own public tester does.
-CONCURRENCY = 4
+CONCURRENCY = 2
 # How long a movement stays "recent" on the record. The daily posts read the
 # last two days; the page shows the last sixty.
 MOVE_WINDOW_DAYS = 60
@@ -294,11 +294,47 @@ def shape(session, b):
     }
 
 
+# A resolution that only suspends the Uniform Rules for another bill names that
+# bill's subject in its title, so it would ride in on a tracked bill's terms. It
+# is floor procedure, not a measure, and the bill it serves has its own page.
+PROCEDURAL = re.compile(r"^\s*SUSPEND(?:ING)?\s+(?:RULES\b.*\bUNIFORM RULES|UNIFORM RULES)", re.I)
+
+# The journal lines a reader learns nothing from. Fiscal note filings, the
+# member lists under a committee report, cosponsor additions, bare referral
+# codes, and the clerk's bookkeeping. They stay in the record and in the feed's
+# raw history, but they are not moves and they are not shown as history.
+NOISE = re.compile(
+    r"^\s*(?:FN(?:\d+|\(S\))\s*:?|(?:DP|DNP|NR|AM|AMD)\s*:|(?:CROSS\s+|CO-?)SPONSOR\(?S?\)?\s*:"
+    r"|REMOVED AS (?:CROSS\s+|CO-?)SPONSOR|EFFECTIVE DATE|MANIFEST ERROR|\.\.\.CHANGES TITLE"
+    r"|VERSION\s*:|TITLE CHANGE\s*:|LEG FINANCE APPROPRIATION|MOVED TO BOTTOM OF CALENDAR"
+    r"|PREFILE RELEASED)", re.I)
+# A line that is nothing but names or committee codes, a continuation of the
+# list above it, like "JUD, FIN" or "YUNDT, CRONK, KAUFMAN".
+NAME_LIST = re.compile(r"^\s*[A-Z][A-Z.' -]*(?:\s*,\s*[A-Z][A-Z.' -]*)+\s*,?\s*$")
+
+
+# One bare surname on its own line, the tail of a member list or a roll call.
+LONE_NAME = re.compile(r"^\s*[A-Z][A-Z.'-]+\s*$")
+LONE_OK = {"PASSED", "FAILED", "VETOED", "WITHDRAWN", "TABLED", "ADOPTED", "SIGNED"}
+
+
+def milestone(text):
+    """True when a journal line is worth a reader's attention."""
+    t = (text or "").strip()
+    if LONE_NAME.match(t) and t.upper() not in LONE_OK:
+        return False
+    return bool(t) and not NOISE.search(t) and not NAME_LIST.match(t)
+
+
 def classify(rec, text_hits=0, overrides=None):
     """Why a bill is on the list, or None when it is not."""
     overrides = overrides or {}
     why, kind = [], None
     blob_title = f"{rec['short_title']} {rec['long_title']}"
+    ov = overrides.get(rec["id"])
+    if PROCEDURAL.search(rec["short_title"] or "") or PROCEDURAL.search(rec["long_title"] or ""):
+        if not (ov and ov.get("include")):
+            return None
     if AI_TERMS.search(blob_title):
         why.append("title")
         kind = "ai"
@@ -311,7 +347,6 @@ def classify(rec, text_hits=0, overrides=None):
     if text_hits >= TEXT_MIN_HITS:
         why.append("text")
         kind = kind or "touches-ai"
-    ov = overrides.get(rec["id"])
     if ov and ov.get("exclude"):
         return None
     if ov and ov.get("include"):
@@ -448,7 +483,7 @@ def moves(prev, cur, today):
         return out
     seen = {(a["date"], a["seq"], a["text"]) for a in prev.get("actions") or []}
     for a in cur.get("actions") or []:
-        if (a["date"], a["seq"], a["text"]) not in seen:
+        if (a["date"], a["seq"], a["text"]) not in seen and milestone(a["text"]):
             out.append({"date": a["date"] or iso, "kind": "action", "note": a["text"],
                         "chamber": a["chamber"]})
     if prev.get("status") != cur.get("status"):
@@ -882,6 +917,29 @@ def self_test():
         check("an excluded bill is marked dropped rather than silently deleted",
               hb12r.get("dropped") == "2026-12-04", str(hb12r.get("dropped")))
         check("and is not counted", out3["count"] == len(out3["bills"]) - 1)
+
+        print("floor procedure and clerk bookkeeping stay out")
+        rules = {"id": "34-hcr-28", "short_title": "SUSPEND UNIFORM RULES FOR SB 250",
+                 "long_title": "Suspending Rules 24(c), 35, 41(b), and 42(e), Uniform Rules of the "
+                               "Alaska State Legislature, concerning Senate Bill No. 250, relating "
+                               "to data centers", "subjects": []}
+        check("a rules suspension resolution is not a tracked measure",
+              classify(rules, 3, {}) is None)
+        check("unless an editor adds it", classify(rules, 0, {"34-hcr-28": {"include": True}}) is not None)
+        for line in ("FN17: INDETERMINATE(COR)", "DP: UNDERWOOD, EISCHEID, VANCE", "NR: MINA",
+                     "COSPONSOR(S): GALVIN", "CROSS SPONSOR(S): MERRICK, STEDMAN", "JUD, FIN",
+                     "YUNDT, CRONK, KAUFMAN", "EFFECTIVE DATE(S) SAME AS PASSAGE",
+                     "FN(S) ATTACHED TO APPROP. BILL HB 263", "RAUSCHER"):
+            check(f"not a milestone, {line}", not milestone(line))
+        for line in ("READ THE FIRST TIME - REFERRALS", "PASSED Y39 N1", "REFERRED TO JUDICIARY",
+                     "TRANSMITTED TO GOVERNOR", "IN FINANCE", "AM NO 3 FAILED Y12 N27",
+                     "JUD RPT CS(JUD) 5DP 1NR 1AM", "PASSED",
+                     "LAW W/O GOVERNOR SIGNATURE 6/18 CHAPTER 9 SLA 26"):
+            check(f"a milestone, {line}", milestone(line))
+        fn = moves({"actions": [], "status": "x", "versions": []},
+                   {"actions": [{"date": "2026-12-03", "seq": "1", "text": "FN1: ZERO(LAW)", "chamber": "H"}],
+                    "status": "x", "versions": []}, date(2026, 12, 4))
+        check("a fiscal note filing is not reported as a move", fn == [], str(fn))
 
         print("the requests are the ones the Legislature documents")
         h = next(hd for u, hd in calls if "/bills" in u)
