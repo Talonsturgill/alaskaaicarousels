@@ -53,6 +53,8 @@ STATUSES = set(STATUS_LABEL)
 
 CHECKBOOK_URL = "https://checkbook.alaska.gov/"
 CHECKBOOK_DATA = "https://stateofalaska.data.socrata.com/d/qdjq-crxc"
+# Matches site_build.DATA_LICENSE (this module cannot import site_build).
+DATA_LICENSE = "https://creativecommons.org/licenses/by/4.0/"
 
 
 def load(path, empty):
@@ -284,12 +286,17 @@ The last sweep ran on {esc(sweep_day)}.{cb_line}</p>
 <p class="prose" data-reveal>The data behind this page is public at
 <a class="proselink" href="../agency-ai.json">agency-ai.json</a>.</p>
 <div class="ctarow" data-reveal><a class="cta ghost" href="../docket/">THE AI INFRASTRUCTURE DOCKET</a></div>"""
+    org = {"@type": "Organization", "@id": f"{site_url}/#org",
+           "name": "Alaska AI", "url": f"{site_url}/"}
     ld = {
         "@context": "https://schema.org", "@type": "Dataset",
         "name": "Alaska Agency AI Tracker",
         "description": "How Alaska state agencies buy and use AI, checked daily against official records.",
         "url": f"{site_url}/agency-ai/", "dateModified": today.isoformat(),
         "spatialCoverage": "Alaska, United States", "isAccessibleForFree": True,
+        # Search Console (Dec 1) flagged this Dataset for a missing creator and
+        # license. Same typed org pointer and licence as site_build's datasets.
+        "creator": org, "publisher": org, "license": DATA_LICENSE,
         "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json",
                           "contentUrl": f"{site_url}/agency-ai.json"}],
     }
