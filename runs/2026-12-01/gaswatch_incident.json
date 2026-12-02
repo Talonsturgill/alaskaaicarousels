@@ -1,0 +1,16 @@
+{
+ "blocker": "upstream",
+ "reason": "CINGSA's public dashboard prints the injection Available Capacity cell as '0]' rather than a whole Mcf/d number (read from https://cingsa.com/operations/PublicDashBoard.html at about 2026-12-02T06:05Z). The collector correctly records injection_available_mcfd and injection_in_progress_mcfd as unavailable and exits 5 by design; storage itself (8,041,807 Mcf, source timestamp 2026-12-01 16:00 Alaska) was verified and is on the live page. Inferring the intended value would be a correction the Gas Watch rules forbid. Same upstream cell defect first recorded 2026-11-25.",
+ "attempts": [
+  "Read failed job log of gaswatch.yml scheduled run 46811561860: collector exit 5, 'Storage verified independently; CINGSA capacity fields remain unavailable'",
+  "Fetched CINGSA's live dashboard from the routine runtime at about 06:05Z and confirmed the Available Capacity cell text is literally '0]'",
+  "Dispatched gaswatch.yml on main (run 46822789454, 06:12Z) to collect CINGSA's late post; it recorded the 2026-12-01 reading (commit a310851) and again exited 5 on the same cell",
+  "Re-ran gaswatch_health.py after the dispatch: the late_post diagnosis cleared and only the capacity field and the exit-5 completion remain"
+ ],
+ "evidence_urls": [
+  "https://github.com/Talonsturgill/alaskaaicarousels/actions/runs/46811561860",
+  "https://github.com/Talonsturgill/alaskaaicarousels/actions/runs/46822789454",
+  "https://cingsa.com/operations/PublicDashBoard.html"
+ ],
+ "audit_checked_utc": "2026-12-02T06:22:19Z"
+}

@@ -3073,9 +3073,33 @@
       "id": "one-craft-change-per-frame-rarely-moves-art",
       "learned": "2026-11-29",
       "instinct": "A SINGLE PARAMETER CHANGE PER WEAK FRAME DID NOT MOVE THE ART SCORE. When the scorer names a frame as default 3D, the repair has to change its material or composition (varied card tones, a real lee face, a cased coastline), not nudge a light or a horizon.",
-      "evidence": "No.128 craft cycle on 09, 10, 07, 02, 01 left art at 6.5; the re-score named the same frames for the same causes",
-      "confidence": 0.6,
-      "last_confirmed": "2026-11-29"
+      "evidence": "No.128 craft cycle on 09, 10, 07, 02, 01 left art at 6.5; the re-score named the same frames for the same causes; No.129 confirmed the converse: a craft cycle that changed material and construction on 02, 03, 04, 07 and 08 moved art 7.5 to 7.8",
+      "confidence": 0.65,
+      "last_confirmed": "2026-12-01"
+    },
+    {
+      "id": "agency-sweep-beats-a-thin-week",
+      "learned": "2026-12-01",
+      "instinct": "WHEN EVERY BEAT IS THIN, READ THE AGENCY SWEEP FIRST. A checkbook line that names AI, verified against the live Socrata row and set beside the agency's own public words, is an original story with primary anchors, and it outranks any re-reported update.",
+      "evidence": "No.129: five of six beats came back thin over Thanksgiving; the DEED AI Ready payment from ledger/agency_watch.json carried a 30-claim deck scored 8.81",
+      "confidence": 0.7,
+      "last_confirmed": "2026-12-01"
+    },
+    {
+      "id": "build-the-bookend-with-its-own-construction",
+      "learned": "2026-12-01",
+      "instinct": "A CLOSE THAT REVISITS THE COVER'S OBJECT NEEDS ITS OWN CONSTRUCTION FROM THE START. Cloning the cover's file and moving the camera measured 99 percent the same art code and failed bespoke_check; rebuilding it passed and gave the close its own meaning.",
+      "evidence": "No.129 slides 01 and 09",
+      "confidence": 0.7,
+      "last_confirmed": "2026-12-01"
+    },
+    {
+      "id": "strike-letters-over-an-engraved-form",
+      "learned": "2026-12-01",
+      "instinct": "DON'T PUT LETTERS IN AN ENGRAVER'S FORM. The lay walks iso-lines, so letter relief turns into knotted loops; engrave the smooth form and strike the letters as their own lit-edge and lee-edge layer over it, with no rectangular reserve (it prints as a slab).",
+      "evidence": "No.129 slide 03, first build and round 1",
+      "confidence": 0.65,
+      "last_confirmed": "2026-12-01"
     }
   ]
 }

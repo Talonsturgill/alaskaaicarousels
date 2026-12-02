@@ -4771,6 +4771,49 @@
         "weighted_total": 8.35,
         "artwork": 6.5
       }
+    },
+    {
+      "run_date": "2026-12-01",
+      "carousel_no": 129,
+      "slide_count": 9,
+      "hero_structure": "NEW: THE TWO-FACED COIN, one struck pewter coin carried through eight mark-making systems: GPU PBR standing on slate with a NO COST relief (01), the price face as per-pixel struck relief (02), the no cost face as white-line intaglio with struck lettering (03), four blanks and a capstone lathe-engraved (04), the punched coining strip in PBR (05), cabinet crosshatch columns (06), graphite frottage of three coins (07), the coining die in mezzotint (08), a blank unstruck coin edge-on in PBR (09)",
+      "atmosphere": "NEW: SLATE LEDGE UNDER ONE RAKING KEY (honed slate, one key from the upper left, a lit pool under every object)",
+      "depth_technique": "three.js PBR with VSM soft shadows and lit slate pools (01, 05, 09), per-pixel height-field relief (02), engraved dome (03), lathe rings with lee crosslines (04), cabinet oblique (06), paper lift with cast (07), mezzotint cylinder with elliptical bands (08)",
+      "line_voice": "drafting leaders landing on bands, hairline ledger rules in banker's green, a dollar ruler with one tick per million",
+      "continuity_device": "THE COIN, one coin whose state changes every frame",
+      "continuity_devices": [
+        "the coin's state per frame",
+        "the turn ticker beside the counter",
+        "one upper-left key on slate",
+        "edge-tease from 01 to 02"
+      ],
+      "hook_archetype": "NEW: THE FREE THING WITH A PRICE",
+      "palette_family": "NEW: PEWTER, SLATE AND BANKER'S GREEN (base #070D16, slate #1A2630, pewter #5E6973 to #E6EBEF, banker's green #3F6A5B, paper #DAD2C2, gold #FFC72C on the Polaris, the capstone, the Alaska cap and the Transparency band)",
+      "type_pairing": "Fraunces opsz 144 with the SOFT axis + Manrope + JetBrains Mono 500 caps",
+      "narrative_structure": "a contradiction that isn't one, the checkbook row, the other face, what it buys, the missing count as a rest, a comparison state that counted and stopped, Alaska's own earlier counts, DEED's own principle, one ask",
+      "variance_dials": {
+        "design_variance": 4,
+        "visual_density": 3,
+        "type_temperature": 3
+      },
+      "techniques": [
+        "GPU PBR Scene (akthree)",
+        "NEW: struck relief shading",
+        "white-line intaglio (akengrave)",
+        "lathe ring engraving (akengrave)",
+        "cabinet crosshatch",
+        "NEW: graphite frottage",
+        "NEW: mezzotint cylinder with rocked ground thresholded against Lambert tone"
+      ],
+      "new_techniques_logged": [
+        "NEW: struck relief shading",
+        "NEW: graphite frottage",
+        "NEW: mezzotint rocked-ground threshold"
+      ],
+      "scores": {
+        "weighted_total": 8.81,
+        "artwork": 7.8
+      }
     }
   ]
 }

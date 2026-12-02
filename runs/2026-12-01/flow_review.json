@@ -1,0 +1,13 @@
+{"round": 1, "verdict": "revise", "score_0_10": 7.4, "predicted_bail_point": {"slide": 4, "why": "03 resolves the cover's question and plants nothing; 04 opens on a product description."},
+ "craft": {"predicted_artwork_score": 7.0,
+  "weakest_frames": [
+   {"slide": 8, "score": 6.5, "cause": "d", "problem": "mezzotint reads as uniform static; bands flat stippled rectangles", "fix": "smooth Lambert cylinder with elliptical bands, then threshold a directional rocker texture against that tone"},
+   {"slide": 4, "score": 7.0, "cause": "b", "problem": "stack reads as a database icon; vertical seams; capstone top a different mark", "fix": "per-ring jitter, coin-face top"},
+   {"slide": 6, "score": 7.0, "cause": "b", "problem": "front hatch even, cast faint, labels on the count line", "fix": "hatch follows light, visible cast, 24 px gap"},
+   {"slide": 3, "score": 7.5, "cause": "c", "problem": "flat lettering on intaglio; dead band; fixture over COST", "fix": "raise face 150 px"},
+   {"slide": 9, "score": 7.5, "cause": "d", "problem": "barcode reeding, cyan rim, different set from 01", "fix": "uniform ribs, pewter rim, match 01 floor"},
+   {"slide": 2, "score": 7.5, "cause": "b", "problem": "figure touches the edge, fixture on the beads", "fix": "shift coin, reserve the fixture zone"}],
+  "cross_frame": [{"cause": "b", "slides": [2, 3], "problem": "constellation sits on the largest object", "fix": "reserve the lower-left fixture zone"},
+   {"cause": "e", "slides": [1,2,3,4], "problem": "first half one long dark stretch", "fix": "lift 04's pool"}],
+  "masterful_depth_frame": 5},
+ "junction_pulls": {"3_to_4": "none", "4_to_5": "weak", "7_to_8": "weak"}}
