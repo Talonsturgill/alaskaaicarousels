@@ -10,6 +10,14 @@ Talonsturgill/alaska-ai-weekly and Talonsturgill/alaskaaicarousels. Any other Al
 story through this repository's helper adds `"slot": "news"` (or `"news_2"` for a second
 story that day) to its manifest, so it lands in its own window and not on top of the deck.
 
+## X series (owner, December 2nd, 2026)
+
+Each deck becomes four X posts on @alaskaaihq, scheduled in the same run: the deck (segment 0,
+cover and three slides, one post) and three standalone posts (segments 1 to 3) at the times in
+`scripts/x_series.py`. See "X series" in `prompts/routine_instructions.md`. Alaska X posts are
+never threads, agency stories included. `scripts/x_series.py` must stay identical in
+Talonsturgill/alaska-ai-weekly and Talonsturgill/alaskaaicarousels.
+
 ## Daily social delivery update (owner, November 10th, 2026)
 
 For the daily routine, read the DAILY SOCIAL DELIVERY section in `prompts/routine_instructions.md`.
@@ -18,7 +26,7 @@ without an editorial approval link. It supersedes older social-posting bans and 
 the email gates posting, including older phase documents. Preserve all existing release, rights,
 quality, merge, archive and Gmail draft checks. Never send email. No credentials or permissions
 are created by this update; missing authorized secure REST access is a reported social blocker.
-Only the three daily media-upload endpoints are writable. LinkedIn carousel website links
+Only the daily media-upload endpoints are writable (plus `upload_text`, for the X series text posts only). LinkedIn carousel website links
 belong in the native document `linkedin_first_comment` field, after publication, never in
 the post body. Read-only LinkedIn comment lookup may verify delivery. Do not use separate
 comment-writing, DM, account management, feedback, edit or deletion endpoints. Other routines and unrelated external
