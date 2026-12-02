@@ -185,7 +185,9 @@ Follow the daily routine's DAILY SOCIAL DELIVERY section in full, with these dif
   against what you upload.
 - LinkedIn gets the PDF document with the tagged caption and the subscribe comment
   (`?c=li`). TikTok gets the photo carousel. Instagram, Facebook and YouTube get the deck Reel from
-  `scripts/deck_reel.py` built from the shipped slides. X gets ONE post, never a thread
+  `scripts/deck_reel.py` built from the shipped slides with `--copy out/agency/<edition>/copy.json`
+  and `--follow "Follow for every new Alaska agency AI find."` (music, reading pace and the end
+  card credit come with it; never pass `--music`). X gets ONE post, never a thread
   (owner, December 2nd, 2026): the cover and the next three slides, four images at most. The
   helper refuses more than 4 images and any `x_thread_image_layout` on Alaska X. Threads, Bluesky, Pinterest, Telegram and
   Discord post when the connected check says `CONNECTED`. No Stories.

@@ -717,7 +717,7 @@ def build(manifest):
     if platform == 'facebook':
         expected_page = '2003130316607965' if user == 'alaska_ai' else '113073681274871'
         require(str(options.get('facebook_page_id', '')) == expected_page, 'verified bound Facebook Page ID required')
-        reel = 'REELS' if routine == 'carousel' else 'VIDEO'  # the deck Reel is under 60 s, so REELS never truncates it
+        reel = 'REELS' if routine == 'carousel' else 'VIDEO'  # the deck Reel is capped at 88 s, inside the Facebook Reels 90 s limit
         fixed('facebook_media_type', 'STORIES' if placement == 'story' else (reel if kind == 'video' else 'POSTS'))
         if kind == 'video':
             fixed('video_state', 'PUBLISHED')
