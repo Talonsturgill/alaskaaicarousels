@@ -12,6 +12,14 @@ this routine's environment holds the Upload-Post credentials. It reaches the lan
    -B main origin/main`, read `CLAUDE.md`, then execute `prompts/agency_story_routine.md` from
    Phase 0 to its Wrap and stop.
 
+## WEEKLY ROUNDUP LANE (OWNER, DECEMBER 2ND, 2026)
+
+This routine also carries the weekly roundup ("what moved in Alaska AI this week",
+`prompts/weekly_roundup_routine.md`). Every normal daily run reaches it through PHASE 13.4, after
+the Gmail draft and before the agency story lane. On a Thursday (Alaska date) it builds and posts
+that week's roundup in Friday's windows. On a Friday or Saturday it builds one only when that
+week's is still missing. Every other day it is one command that says not due.
+
 ## DAILY SOCIAL DELIVERY — OWNER UPDATE, NOVEMBER 10TH, 2026
 
 This section replaces older human-posting/review requirements for this daily routine only.
@@ -300,7 +308,9 @@ Rules for the series:
   X 3) in the Gmail draft and final report as SCHEDULED, SKIPPED, BLOCKED, FAILED or UNKNOWN,
   and reconciled by the next run like any other scheduled post.
 - **Budget.** Per Alaska day the film uses 3 X posts, the deck 4 and agency stories at most 2,
-  which leaves one of the 10 free. Before the first series upload, count X posts for
+  which leaves one of the 10 free. On a roundup day (normally Friday) the weekly roundup takes
+  that one free post at 6:45 PM, so the agency lane's own budget rule keeps a second agency
+  story that day off X. Before the first series upload, count X posts for
   `alaska_ai` as the X cap rule says. If the series would leave fewer than 1 free, drop segment
   3 first, then 2, then 1. The anchor always goes first.
 
@@ -573,6 +583,13 @@ one story. Only this repository may use those slots, and only those two values. 
 leaves `slot` out. The lane has no next daily run of its own, so the daily deck's startup check
 of yesterday's scheduled posts also covers agency editions (`<Alaska date>-agency-<record id>`)
 of the last two days, reported on their own lines.
+
+**Weekly roundup.** The weekly roundup (`prompts/weekly_roundup_routine.md`, edition
+`<Thursday>-weekly`) posts through this repository's helper in its own window, with
+`"slot": "roundup"` on every manifest. The helper allows that slot only for a `-weekly` edition
+and requires it there. Its windows are Friday's, clear of the film, deck and agency slots on
+every platform. The daily deck's startup check of yesterday's scheduled posts also covers
+`-weekly` editions of the last two days, reported on their own lines.
 
 ### Completion and evidence
 
@@ -2955,6 +2972,16 @@ paste-ready blocks are a copy/paste contract with the maintainer:
   their OWN plain-text paste block labeled for the comments, with raw
   URLs where a URL exists, never in the post block and never
   hyperlink-only.
+
+## PHASE 13.4 — WEEKLY ROUNDUP (owner, December 2nd, 2026)
+
+After the Gmail draft exists, and before the agency story lane, run
+`git fetch origin main && git checkout -B main origin/main`, then
+`python3 scripts/weekly_roundup.py due`. When `due` is false, go on to Phase 13.5. When it is
+true, execute `prompts/weekly_roundup_routine.md` from its Phase 0 through its Wrap in this same
+run. It goes first so the agency lane's X budget count sees the roundup's scheduled X post. A lane
+failure never reopens or changes today's edition: log it with `weekly_roundup.py log` and go on to
+Phase 13.5, and put one line about it in the Phase 14 summary.
 
 ## PHASE 13.5 — AGENCY STORY LANE PASS (owner, December 2nd, 2026)
 

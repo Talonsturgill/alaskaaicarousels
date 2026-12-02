@@ -8,7 +8,8 @@ never sets a time. A scheduled post reads SCHEDULED with its job ID until the ne
 live. See "Posting windows" in `prompts/routine_instructions.md`. `scripts/post_windows.py` must stay identical in
 Talonsturgill/alaska-ai-weekly and Talonsturgill/alaskaaicarousels. Any other Alaska automation that posts an agency-find
 story through this repository's helper adds `"slot": "news"` (or `"news_2"` for a second
-story that day) to its manifest, so it lands in its own window and not on top of the deck.
+story that day) to its manifest, so it lands in its own window and not on top of the deck. The
+weekly roundup uses `"slot": "roundup"`, and the helper allows it only for a `-weekly` edition.
 
 ## X series (owner, December 2nd, 2026)
 
@@ -45,6 +46,18 @@ file before picking an agency find (Phase 3.5 step 6 and Phase 4). The lane runs
 environment, which holds the Upload-Post credentials: once at the end of every daily run (PHASE
 13.5 of `prompts/routine_instructions.md`), or when the daily trigger is fired with the extra
 message `AGENCY STORY LANE FIRING`.
+
+## Weekly roundup lane (owner, December 2nd, 2026)
+
+Once a week, `prompts/weekly_roundup_routine.md` builds "what moved in Alaska AI this week": three
+to five of the week's biggest Alaska AI moves, each with its source and verbatim evidence, drawn by
+`scripts/weekly_roundup.py` in the house look and posted on every connected Alaska AI account with
+the same Upload-Post helper and durable state, in the `"slot": "roundup"` windows of
+`scripts/post_windows.py`. No review step, no new automation: it runs as PHASE 13.4 of the daily
+routine, which builds it on Thursday night (Alaska date) so it posts Friday, and fills a missed
+week on Friday or Saturday. Its released files are `roundups/<edition>/` (edition
+`<Thursday>-weekly`) and its memory is `ledger/weekly_roundups.json`, written only by
+`scripts/weekly_roundup.py`. It uses the daily media-upload endpoints only. Alaska only.
 
 Source repo for the Alaska.Ai LinkedIn carousel Claude Code routine,
 scheduled DAILY: an autonomous studio that researches the day's
