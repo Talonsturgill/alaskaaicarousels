@@ -10395,7 +10395,9 @@ def watch_page(today, site_url, v, run_dates):
     vid, date = v["id"], v["date"][:10]
     title = _video_text(v.get("title") or "Alaska AI dispatch")
     caption = _video_text(v.get("caption") or "")
-    topic = _video_text(v.get("topic") or "")
+    # topic is the newsroom's working note (sourcing, killed quotes, angles) and
+    # reads as such in public, so pages show the published caption only.
+    topic = ""
     poster = v.get("poster") or v.get("poster_thumb") or ""
     thumb = v.get("poster_thumb") or poster or f"{site_url}/og.png"
     article = ""
@@ -10442,7 +10444,7 @@ def watch_index_page(today, site_url, videos):
         f'<li style="margin:0 0 14px"><a href="{esc(v["id"])}/">'
         f'<b>{esc(_video_text(v.get("title") or "Alaska AI dispatch"))}</b></a>'
         f' <span style="opacity:.7">{esc(pretty_date(v["date"][:10]))}</span><br>'
-        f'<span style="opacity:.85">{esc(_video_text(v.get("topic") or ""))}</span></li>'
+        f'<span style="opacity:.85">{esc(_desc_clip(_video_text(v.get("caption") or ""), 160))}</span></li>'
         for v in videos)
     body = f"""<div class="hero" style="min-height:auto;padding-top:9vh">
 <div class="chip kind">{len(videos)} VIDEOS</div>
