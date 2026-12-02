@@ -1,0 +1,50 @@
+name: indexnow
+
+# Send published alaskaaihq.com urls to IndexNow (Bing and the engines that
+# share its pool) by hand.
+#
+# Every deploy already sends what changed or is new (pages.yml). This is for
+# what that leaves: the first seed of the whole site, a section that went live
+# before the deploy step existed, or a reseed after a key change. Run it with a
+# path such as `bills/`, or blank for the whole sitemap. A whole-site send is a
+# seed, so it is rare by design.
+#
+# Alaska AI's own key and host only. Texas AI Docket has its own workflow in its
+# own repository.
+#
+# It reads the sitemap committed on main, which is what Pages serves, and
+# changes nothing.
+
+on:
+  workflow_dispatch:
+    inputs:
+      prefix:
+        description: Only urls under these paths, space separated (blank sends the whole sitemap)
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          sparse-checkout: |
+            scripts/indexnow.py
+            docs/sitemap.xml
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Send to IndexNow
+        env:
+          PREFIX: ${{ inputs.prefix }}
+        run: |
+          args=()
+          for p in $PREFIX; do args+=(--prefix "$p"); done
+          python3 scripts/indexnow.py --strict "${args[@]}"

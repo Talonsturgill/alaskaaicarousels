@@ -90,6 +90,17 @@ jobs:
       # the identical bad key state. Retrying instantly into a propagation fault is not a
       # retry, it is the same request twice. Both faults here are measured in minutes, so
       # the backoff has to be too. Three attempts across roughly five and a half minutes.
+      # REMEMBER WHAT WAS LIVE, before this deploy replaces it. The IndexNow step
+      # at the end sends every url this sitemap does not list, because a page that
+      # did not exist yesterday is the one a crawler most needs to hear about and
+      # not every new page carries a lastmod. A failed fetch leaves no file and
+      # the step falls back to `since` alone. Never fails the deploy.
+      - name: Remember the live sitemap
+        continue-on-error: true
+        run: |
+          curl -fsSL --max-time 30 https://alaskaaihq.com/sitemap.xml \
+            -o "$RUNNER_TEMP/live-sitemap.xml" || rm -f "$RUNNER_TEMP/live-sitemap.xml"
+
       - uses: actions/deploy-pages@v4
         id: deployment
         continue-on-error: true
@@ -124,3 +135,23 @@ jobs:
             echo "a GitHub key rotation had not propagated. Neither is fixable here, and"
             echo "neither is a permissions problem. Re-run the job once GitHub recovers."
           fi
+
+      # TELL BING WHAT CHANGED, once a deploy has actually landed (2026-12-02).
+      # The key file and scripts/indexnow.py existed long before this, but no
+      # workflow ever ran the script, so Bing (and with it Copilot, ChatGPT search
+      # and DuckDuckGo) only found a page by crawling.
+      #
+      # ONLY THE DELTA: what changed today plus what is new since the last deploy.
+      # Sending all 200-plus urls on every publish reads as abuse to the engines.
+      # A whole-site seed is indexnow.yml, run by hand.
+      #
+      # NOT strict, so this can never red a deploy. The site is live either way.
+      - name: Tell Bing what changed
+        if: >-
+          steps.deployment.outcome == 'success' ||
+          steps.deployment_retry.outcome == 'success' ||
+          steps.deployment_final.outcome == 'success'
+        continue-on-error: true
+        run: |
+          python3 scripts/indexnow.py --since "$(date -u +%F)" \
+            --previous "$RUNNER_TEMP/live-sitemap.xml"
