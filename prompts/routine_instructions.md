@@ -1,5 +1,15 @@
 # ALASKA.AI — LINKEDIN CAROUSEL — MASTER ROUTINE (DAILY TRIGGER)
 
+## AGENCY STORY LANE FIRINGS — READ THIS FIRST (OWNER, DECEMBER 2ND, 2026)
+
+This trigger also carries the agency story lane, because only this routine's environment holds the
+Upload-Post credentials. A dispatcher routine fires it outside the daily schedule with an extra
+message whose first line is exactly `AGENCY STORY LANE FIRING`. When the newest message of this run
+starts with that line, this run is NOT the daily carousel. Do not run any phase of this file, do not
+claim today's edition and do not draft any Gmail. Instead `git fetch origin main && git checkout -B
+main origin/main`, read `CLAUDE.md`, then execute `prompts/agency_story_routine.md` from Phase 0 to
+its Wrap and stop. Every scheduled firing without that line is the normal daily run below.
+
 ## DAILY SOCIAL DELIVERY — OWNER UPDATE, NOVEMBER 10TH, 2026
 
 This section replaces older human-posting/review requirements for this daily routine only.
