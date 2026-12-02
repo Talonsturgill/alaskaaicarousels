@@ -287,13 +287,14 @@ the manifest `title`. Do not send `threads_title`, `bluesky_title`, `pinterest_t
 `telegram_title`, `discord_title` or `description`: the helper refuses them, so the text it checked
 is the text that posts. Every post and alt text keeps the owner's rules, and the helper refuses any
 break, so rewrite and re-run the dry run rather than forcing it:
-- No link, URL or bare domain in any text (Pinterest carries the site in its link field instead).
+- No link, URL or bare domain in any post text. The site link rides in the reply on Threads, Bluesky
+  and the Telegram album, and in the pin link on Pinterest, all set by the helper (below).
 - No em dash or en dash, no semicolon, no colon (write a time as "8 a.m."), never the words "gap",
   "matters" or "pattern", never the "it's not X, it's Y" construction, "can't" and never "cannot".
 - Dates take the ordinal, month first ("August 10th"), and drop the year when it is this year.
 - At most one hashtag, and only a real tag people follow. No LinkedIn organization tags.
-- No `first_comment` on Bluesky, Pinterest, Telegram or Discord. The helper drops it, so each post
-  stands alone. Threads is the one exception, below.
+- No `first_comment` on Pinterest or Discord. The helper drops it. Threads, Bluesky and Telegram
+  carry one site link in a reply under the post, below.
 
 Per platform:
 - **Threads** (tuned for Threads, December 1st, 2026): at most 500 characters, aim for 150 to 350.
@@ -312,18 +313,50 @@ Per platform:
   one line reply with exactly one alaskaaihq.com link, under 400 characters without the link. Set
   `threads_is_made_with_ai` to `true` only where the other platforms already disclose AI-generated
   media for this edition. Every slide goes in one carousel (up to 20), never split across posts.
-- **Bluesky**: at most 300 characters, aim for 180 to 280. Optional `bluesky_tags` (up to 8 hidden
-  tags, comma-separated, no spaces). Send `bluesky_alt_text` with one short description per slide in
-  order, separated by `||`, each saying what the slide shows in plain words.
-- **Pinterest**: `title` is the pin title, at most 100 characters, a plain searchable line about the
-  edition. `pinterest_description` is at most 500 characters, two or three sentences on what the deck
-  shows. `pinterest_alt_text` (at most 500 characters) describes the cover. Pass `pinterest_board_id`
-  from the connected check. The helper sets `pinterest_link` to https://alaskaaihq.com/ and refuses
-  any other link.
-- **Telegram**: the caption, at most 1,024 characters (UTF-16 units), aim for 300 to 700. A hook line,
-  then a short paragraph with the key numbers. Plain text only; no parse mode.
-- **Discord**: the message, at most 2,000 characters, aim for 300 to 700. Same shape as Telegram.
-  Send `discord_alt_text` with one short description per slide in order, separated by `|`.
+**Bluesky, Pinterest and Telegram, each in its own shape (owner, December 2nd, 2026).** The owner
+asked that every post fit what works on each platform. Sources read December 2nd, 2026, with the
+confidence of each finding:
+- Bluesky does not push links down (its COO, quoted by eMarketer) and sends news sites real
+  traffic, but one post holds one embed, so the slides stay in the post and the link goes in a reply
+  that shows as a link card (high on links, moderate on the card). Custom feeds and search read
+  tags and plain keywords (moderate). Bluesky readers reward plain, specific news and push back on
+  engagement bait (moderate).
+- Pinterest is a search engine. Its own guide asks for 2:3 vertical pins (1000 x 1500), keyword-rich
+  titles and descriptions, and a link to the page that matches the pin (high).
+- Telegram pushes every channel post to every subscriber. A bold headline line and a short body read
+  best in the chat view (moderate). No reliable study of Telegram timing exists (low).
+
+Per platform:
+- **Bluesky**: at most 300 characters, aim for 180 to 280. Lead with the news in plain words, the
+  place and the number in the first line, written the way a local reporter posts. No question as a
+  hook and no "thoughts?". Use the words a person would search for (Alaska, the town or agency, AI)
+  in the text itself. Send `bluesky_tags` with 3 to 6 hidden tags that people follow or search, no
+  spaces, for example `Alaska,AlaskaNews,AI,AIPolicy,Anchorage`, and leave the visible hashtag out.
+  Send `bluesky_alt_text` with one short description per slide in order, separated by `||`, each
+  saying what the slide shows in plain words. The helper adds the reply under the post: the alerts
+  signup link (`https://alaskaaihq.com/subscribe/?c=bs`) as a link card, and sets the language to
+  English. You may send your own `first_comment` instead, one line under 300 characters with
+  exactly one alaskaaihq.com link, for example this edition's archive page
+  `https://alaskaaihq.com/archive/<edition-id>/` once Phase 12 has published it. Send no
+  `bluesky_langs`, `bluesky_link_url` or `bluesky_first_comment`; the helper refuses them.
+- **Pinterest**: `title` is the pin title, at most 100 characters, a plain searchable line that
+  starts with the words a person types into Pinterest search ("Alaska AI policy", the agency or the
+  town, the subject), never a teaser. `pinterest_description` is at most 500 characters, two or
+  three sentences on what the deck shows, with the same search words used naturally once each, and
+  no hashtags. `pinterest_alt_text` (at most 500 characters) describes the cover. Pass
+  `pinterest_board_id` from the connected check. The helper sets `pinterest_link` to this edition's
+  archive page when `docs/archive/<edition-id>/index.html` exists in the checkout, the agency
+  tracker page for an agency story, and the home page otherwise. Send no other link.
+- **Telegram**: the caption, at most 1,024 characters (UTF-16 units), aim for 300 to 700. The first
+  line is the headline: the news in one plain sentence. The helper sets it in bold (HTML parse mode),
+  so write plain text with no `<`, `>` or `&` (write "and"), and no markup of your own. Then a blank
+  line and a short paragraph with the key numbers and the date that is still ahead, if there is one.
+  The helper posts the alerts signup link (`?c=tg`) as a reply under the album. You may send your
+  own `first_comment` instead, one line with exactly one alaskaaihq.com link.
+- **Discord**: skipped by the owner on December 2nd, 2026, so it stays NOT_CONNECTED and is
+  reported that way. If it is ever connected, the message is at most 2,000 characters, aim for 300
+  to 700, same shape as Telegram, with `discord_alt_text` one short description per slide in order,
+  separated by `|`.
 
 **Media.** Post the deck as images, the same released slides in released order, never the deck
 Reel and never new artwork:
@@ -331,9 +364,12 @@ Reel and never new artwork:
   for Instagram. Threads takes JPEG or PNG up to 8 MB each and up to 20 a post. Bluesky takes up to
   10 as a gallery (the helper sets `bluesky_gallery`), and Upload-Post recompresses images over 1 MB.
   Telegram sends them as one album of up to 10, each under 10 MB.
-- Pinterest takes at most 5 images, 600x900 to 2000x3000 pixels, all one size. Post the cover and
-  the next four slides, in order, scaled to 1080x1350 the same way the Story frames are scaled (same
-  pixels, no crop). The pin links to the site, where the full deck lives.
+- Pinterest takes at most 5 images, 600x900 to 2000x3000 pixels, all one size. Make 2:3 pins of the
+  cover and the next four slides, in order, with
+  `python3 scripts/pinterest_pins.py --out runs/<date>/pinterest <slide 1> ... <slide 5>`. Each pin is
+  1000 x 1500, the whole slide scaled with no crop over a blurred, darkened copy of itself, the same
+  treatment as the deck Reel. Post the five pins in order. The pin links to the edition's page, where
+  the full deck lives.
 - Discord takes up to 10 attachments and 10 MB for the whole message on a server without boosts.
   Use the slides scaled to 1080x1350 JPEG so all of them fit.
 - A deck with more slides than a platform takes posts the first slides that fit, in order, and the
