@@ -9794,3 +9794,11 @@ refuses a plain WebFetch from this container (HTTP 403), same as
 - CONTACT AO IS FOR FLAT OBJECTS. Under upright folders it printed as stains; a real key shadow grounds them better.
 - ONE PARAMETER PER FRAME DID NOT MOVE ART. The craft cycle on 09, 10, 07, 02 and 01 (crease normals, tapered vessels, a wider desk, a lower horizon, more yaw) left art at 6.5 and the re-score named the same frames. Default 3D needs a material or composition change, not a light nudge.
 - THE STATE DEM MAKES A FLOATING-HORIZON OBLIQUE CHEAPLY. A column march through the cubic DEM with exp2 haze rendered in 9 seconds, but at this scale the relief reads as generic dunes unless a cased coastline names the place.
+
+## 2026-12-01, No.129 retro (DEED's AI Ready Minecraft licenses, $498,946.90 from the General Fund)
+- THE SWEEP FOUND THE STORY. A thin Thanksgiving week on every beat; the agency sweep's checkbook line, verified against stateofalaska.data.socrata.com, became an original deck. data.alaska.gov does not resolve for scouts; the Socrata domain does from Bash.
+- FREE AND PAID ARE BOTH TRUE. The fact-checker killed any "DEED misled" framing and any per-student cost; the deck's honesty rests on "both are true" and on stating the missing count as an absence.
+- ONE OBJECT, EIGHT MARK-MAKINGS. A coin through PBR, struck relief, intaglio, lathe rings, cabinet hatch, frottage and mezzotint held the CRAFT PLAN's three-frame limit and read as one sequence.
+- AKENGRAVE'S AZIMUTH DIFFERS BY CALL. surface() needed az 45 to light a dome from the upper left; lathe() took 225 for the same light.
+- MEZZOTINT IS A THRESHOLD. Uniform burr plus scraped specks read as static; a smooth Lambert tone with elliptical bands, thresholded against a rocked ground, read as turned steel.
+- A HARD FAIL HID AN 8.76. The struck dollar sign touching the coin legend capped round one at 6.9; resizing the figure inside the ring cleared it.

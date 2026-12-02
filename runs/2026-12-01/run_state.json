@@ -1,0 +1,118 @@
+{
+ "run_date": "2026-12-01",
+ "carousel_no": 129,
+ "effort": "medium",
+ "date_note": "woke 2026-12-02 06:06 UTC = 2026-12-01 21:06 AKST; run date is the Anchorage date",
+ "revision_rounds": 3,
+ "phases": {
+  "wake": {
+   "status": "done",
+   "artifacts": [
+    "out/2026-12-01/plan.md",
+    "out/2026-12-01/run_state.json"
+   ]
+  },
+  "craft_refresh": {
+   "status": "done",
+   "note": "one search, nothing new; FIELD_NOTES untouched"
+  },
+  "research": {
+   "status": "done",
+   "artifacts": [
+    "out/2026-12-01/scout_merge.md"
+   ],
+   "searches": {
+    "A": 24,
+    "B": 25,
+    "C": 25,
+    "D": 19,
+    "E": 25,
+    "F": 25
+   }
+  },
+  "claims": {
+   "status": "done",
+   "artifacts": [
+    "out/2026-12-01/claims.json"
+   ]
+  },
+  "docket": {
+   "status": "done",
+   "artifacts": [
+    "ledger/docket.json",
+    "ledger/agency_ai.json",
+    "ledger/bill_summaries.json"
+   ],
+   "note": "8 items re-verified (worklist 6 incl. 4 of 6 plus 3 rotten + AIDEA fiber); gvea and aklng-row not reached; 10 bill summaries; DEED agency record"
+  },
+  "gas_watch": {
+   "status": "done",
+   "artifacts": [
+    "out/2026-12-01/gaswatch_health.json",
+    "out/2026-12-01/gaswatch_incident.json",
+    "out/2026-12-01/cron_health.json",
+    "out/2026-12-01/cron_incidents.json"
+   ]
+  },
+  "selection": {
+   "status": "done",
+   "artifacts": [
+    "out/2026-12-01/selection.md"
+   ]
+  },
+  "directors_room": {
+   "status": "done",
+   "artifacts": [
+    "out/2026-12-01/storyboard.md",
+    "out/2026-12-01/selection.md"
+   ]
+  },
+  "copy": {
+   "status": "done",
+   "artifacts": [
+    "out/2026-12-01/caption.txt",
+    "out/2026-12-01/copy.json",
+    "out/2026-12-01/caption_report.json"
+   ]
+  },
+  "art_build": {
+   "status": "done",
+   "artifacts": [
+    "out/2026-12-01/slides",
+    "out/2026-12-01/render"
+   ]
+  },
+  "pixel_review": {
+   "status": "done",
+   "rounds": 1,
+   "artifacts": [
+    "out/2026-12-01/render/machine_qa.json"
+   ]
+  },
+  "flow_review": {
+   "status": "done",
+   "artifacts": [
+    "out/2026-12-01/flow_review.json"
+   ]
+  },
+  "assemble": {
+   "status": "done",
+   "artifacts": [
+    "out/2026-12-01/final/carousel.pdf",
+    "out/2026-12-01/final/contact_sheet.png",
+    "out/2026-12-01/final/assemble_report.json"
+   ]
+  },
+  "scoring": {
+   "status": "done",
+   "artifacts": [
+    "out/2026-12-01/score_report.json"
+   ],
+   "weighted_total": 8.81
+  },
+  "ship": "pending",
+  "upgrade": "pending",
+  "gmail": "pending",
+  "retro": "pending"
+ }
+}
