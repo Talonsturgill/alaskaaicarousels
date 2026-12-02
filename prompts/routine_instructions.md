@@ -452,13 +452,23 @@ exactly as before. Never pick a time yourself. A manifest cannot carry `schedule
 - **Never cancel, edit or reschedule a scheduled job to change its time.** If a window is wrong,
   the fix is a pull request to `scripts/post_windows.py`, which must stay identical in
   Talonsturgill/alaska-ai-weekly and Talonsturgill/alaskaaicarousels.
-- **X cap.** The 10 posts in a rolling 24 hours cap counts scheduled X posts at their scheduled
-  time. The Alaska routines schedule at most four X posts a day.
+- **X cap.** The cap of 10 X posts in a rolling 24 hours counts a scheduled X post at its
+  scheduled time, and counts each post of a thread. Provider history shows only what has
+  published, so when you count toward the cap also count the X receipts in the social state
+  (`state --repository Talonsturgill/alaskaaicarousels` for recent editions) whose `scheduled_date` falls inside the window.
+  The film routine (Talonsturgill/alaska-ai-weekly) adds one X post a day in its own window,
+  which this repository's state does not show, so count it as well.
 
-**Agency-find stories.** A news post about an agency find published from this repository's
-pipeline goes out in its own window, not in the deck's. Add `"slot": "news"` to the manifest for
-the first such story of the day and `"slot": "news_2"` for a second one. Only this repository may
-use those slots, and only those two values. Leave `slot` out for the daily deck.
+**Agency-find stories.** A story from the agency story lane posts through this repository's
+helper in its own window, never in the deck's. Its manifests carry `"slot": "news"`, or
+`"slot": "news_2"` (two and a half hours later) when another agency story already holds the
+`news` slot on the same Alaska day. Check that in the social state before the first upload: an
+agency edition's receipts whose `scheduled_date` falls on that Alaska day hold the slot. When
+both are taken, hold the story for the next lane run. Use the same slot for every manifest of
+one story. Only this repository may use those slots, and only those two values. The daily deck
+leaves `slot` out. The lane has no next daily run of its own, so the daily deck's startup check
+of yesterday's scheduled posts also covers agency editions (`<Alaska date>-agency-<record id>`)
+of the last two days, reported on their own lines.
 
 ### Completion and evidence
 
