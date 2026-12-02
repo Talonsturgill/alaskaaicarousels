@@ -185,8 +185,14 @@ Follow the daily routine's DAILY SOCIAL DELIVERY section in full, with these dif
 - Every caption is written fresh for its platform from the claims, by the platform rules in that
   section. The follow line may read "Follow for every new Alaska agency AI find." The first line
   of each says plainly that this comes from the state's own record.
-- **X budget.** Before the X dry run, read X history for `alaska_ai` over the last 24 hours and
-  count the posts (count each post of a thread). If posting this story would leave fewer than 4
+- **Window slot.** Every manifest of this story carries `"slot": "news"`, or `"slot": "news_2"`
+  when another agency edition's receipts already hold `news` on this Alaska day, exactly as that
+  section's "Agency-find stories" paragraph says. When both are taken, log `blocked` with "both
+  news slots taken today" and leave the story for the next run. Scheduled receipts count as
+  delivered once their job is confirmed, and the next daily run reconciles them.
+- **X budget.** Before the X dry run, count X posts for `alaska_ai` in the rolling 24 hours the way
+  that section's X cap rule says: provider history, plus scheduled X receipts in the social state,
+  plus the film routine's one daily X post (count each post of a thread). If posting this story would leave fewer than 4
   of the 10, mark X BLOCKED with "held for the daily posts" and post everywhere else. Do the same
   when the daily carousel has not yet posted to X today and this story would leave fewer than 6.
 - Run the dry run for every manifest, then publish, poll and reconcile exactly as that section
