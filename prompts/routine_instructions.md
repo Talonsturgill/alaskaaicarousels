@@ -1,14 +1,16 @@
 # ALASKA.AI — LINKEDIN CAROUSEL — MASTER ROUTINE (DAILY TRIGGER)
 
-## AGENCY STORY LANE FIRINGS — READ THIS FIRST (OWNER, DECEMBER 2ND, 2026)
+## AGENCY STORY LANE — READ THIS FIRST (OWNER, DECEMBER 2ND, 2026)
 
-This trigger also carries the agency story lane, because only this routine's environment holds the
-Upload-Post credentials. A dispatcher routine fires it outside the daily schedule with an extra
-message whose first line is exactly `AGENCY STORY LANE FIRING`. When the newest message of this run
-starts with that line, this run is NOT the daily carousel. Do not run any phase of this file, do not
-claim today's edition and do not draft any Gmail. Instead `git fetch origin main && git checkout -B
-main origin/main`, read `CLAUDE.md`, then execute `prompts/agency_story_routine.md` from Phase 0 to
-its Wrap and stop. Every scheduled firing without that line is the normal daily run below.
+This routine also carries the agency story lane (`prompts/agency_story_routine.md`), because only
+this routine's environment holds the Upload-Post credentials. It reaches the lane two ways.
+
+1. Every normal daily run ends with PHASE 13.5, which runs one lane pass after the Gmail draft.
+2. A firing outside the schedule whose extra message has the first line exactly
+   `AGENCY STORY LANE FIRING` is NOT the daily carousel. Do not run any phase of this file, do not
+   claim today's edition and do not draft any Gmail. Instead `git fetch origin main && git checkout
+   -B main origin/main`, read `CLAUDE.md`, then execute `prompts/agency_story_routine.md` from
+   Phase 0 to its Wrap and stop.
 
 ## DAILY SOCIAL DELIVERY — OWNER UPDATE, NOVEMBER 10TH, 2026
 
@@ -1164,9 +1166,9 @@ Right after claims:
    has reported outranks a re-reported national story. If `failed` names a
    source, say so in the ship note, as with watch.json.
 
-   THE AGENCY STORY LANE (owner, December 2nd, 2026). A separate routine,
+   THE AGENCY STORY LANE (owner, December 2nd, 2026). Its file,
    `prompts/agency_story_routine.md`, turns new agency finds into short
-   stories three times a day and posts them everywhere. Its memory is
+   stories and posts them everywhere, once per run in PHASE 13.5. Its memory is
    `ledger/agency_stories.json`, written only by `scripts/agency_story.py`.
    A record listed there under `stories` already has a story: it is covered
    for Phase 4's dedupe like any topics.json entry, and is a lead here only
@@ -2788,6 +2790,17 @@ paste-ready blocks are a copy/paste contract with the maintainer:
   their OWN plain-text paste block labeled for the comments, with raw
   URLs where a URL exists, never in the post block and never
   hyperlink-only.
+
+## PHASE 13.5 — AGENCY STORY LANE PASS (owner, December 2nd, 2026)
+
+After the Gmail draft exists, and before the retro, give new agency AI finds their own story.
+`git fetch origin main && git checkout -B main origin/main`, then run
+`python3 scripts/agency_story.py candidates`. If `cap_spent` is true or the shortlist is empty, log
+it with `agency_story.py log` (`capped` or `none`) through the lane's Wrap and go on to Phase 14.
+Otherwise execute `prompts/agency_story_routine.md` from its Phase 0 through its Wrap, one story at
+most, in this same run. Today's carousel has already shipped and posted, so the lane's X budget rule
+counts its posts. A lane failure never reopens or changes today's edition: log it and go on to
+Phase 14, and put one line about it in the Phase 14 summary.
 
 ## PHASE 14 — RETRO
 

@@ -52,16 +52,14 @@ here word for word unless this file says otherwise.
 
 ## Schedule and identity
 
-A light dispatcher routine ("Alaska AI agency story dispatcher") checks
-`agency_story.py candidates` at about 07:20, 13:20 and 18:20 Alaska time, each roughly 45 minutes
-after an agency watch sweep and outside the daily carousel's window. Only when the shortlist has
-something and the day's cap is not spent does it fire the daily "Alaska AI Docket" trigger with the
-extra message `AGENCY STORY LANE FIRING`, because that trigger's environment holds the Upload-Post
-credentials. The top of `prompts/routine_instructions.md` sends such a firing here. If `runs/<today>/run_state.json` shows
+The lane runs inside the daily "Alaska AI Docket" routine, because only that routine's
+environment holds the Upload-Post credentials: once at the end of every daily run (its PHASE 13.5),
+and whenever that trigger is fired by hand with the extra message `AGENCY STORY LANE FIRING`.
+When fired by hand, if `runs/<today>/run_state.json` shows
 the daily carousel still in progress, or a branch `claude/agency-story-*` from another run has an
 open PR, wait for it inside the turn (poll every 2 minutes, up to 40 minutes). If it is still busy,
 log `blocked` with the reason and end, because two runs writing main at once is worse than a story
-three hours later.
+a day later.
 
 Scratch lives in `out/agency/<edition>/`, which is gitignored and allowlisted like `out/<date>/`.
 
