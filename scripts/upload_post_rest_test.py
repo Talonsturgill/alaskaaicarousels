@@ -1410,5 +1410,44 @@ class XSeriesPlanTests(unittest.TestCase):
         self.assertTrue(xs.check(thread))
         self.assertTrue(xs.check(good + [dict(good[1])]))
 
+
+class AlertAskTests(unittest.TestCase):
+    """Comment ALERT ask (owner, December 2nd, 2026): deck Instagram feed, Tuesdays and Fridays only."""
+
+    def deck(self, platform='instagram', slot=None):
+        m = manifest(platform, 'video', repo='alaskaaicarousels')
+        m['title'] = 'A released deck caption.\n\nFollow for a new Alaska AI story every day.'
+        if slot:
+            m['slot'] = slot
+        return m
+
+    def title_at(self, iso, m):
+        when = datetime.fromisoformat(iso).replace(tzinfo=timezone.utc)
+        with patch.object(rest, 'CLOCK', return_value=when):
+            return rest.build(m)[1]['title']
+
+    def test_tuesday_and_friday_instagram_deck_gets_the_ask(self):
+        # 2026-12-08 is a Tuesday; 18:00 UTC is 9 AM Alaska, slot is 5 PM the same day.
+        for iso in ('2026-12-08T18:00:00', '2026-12-11T18:00:00'):
+            title = self.title_at(iso, self.deck())
+            self.assertTrue(title.endswith(rest.ALERT_ASK), iso)
+            self.assertEqual(title.count('ALERT'), 1)
+
+    def test_other_days_platforms_and_lanes_stay_unchanged(self):
+        self.assertNotIn('ALERT', self.title_at('2026-12-09T18:00:00', self.deck()))  # Wednesday
+        self.assertNotIn('ALERT', self.title_at('2026-12-08T18:00:00', self.deck('facebook')))
+        self.assertNotIn('ALERT', self.title_at('2026-12-08T18:00:00', self.deck(slot='news')))
+        film = manifest('instagram', 'video', repo='alaska-ai-weekly')
+        self.assertNotIn('ALERT', self.title_at('2026-12-08T18:00:00', film))
+
+    def test_ask_is_link_free_and_obeys_copy_rules(self):
+        self.assertIsNone(rest.PUBLIC_URL.search(rest.ALERT_ASK))
+        for banned in ('\u2014', '\u2013', ';', ':'):
+            self.assertNotIn(banned, rest.ALERT_ASK)
+
+    def test_late_tuesday_run_posting_wednesday_skips(self):
+        # 2026-12-09T05:00Z is 8 PM Tuesday in Alaska; the next 5 PM slot is Wednesday.
+        self.assertNotIn('ALERT', self.title_at('2026-12-09T05:00:00', self.deck()))
+
 if __name__ == '__main__':
     unittest.main()
