@@ -6,6 +6,8 @@ on:
       - 'scripts/post_windows.py'
       - 'scripts/pinterest_pins.py'
       - 'scripts/x_series.py'
+      - 'scripts/weekly_roundup.py'
+      - 'prompts/weekly_roundup_routine.md'
       - 'scripts/linkedin_mentions*.py'
       - 'config/linkedin_org_mentions.json'
       - 'prompts/routine_instructions.md'
@@ -18,6 +20,8 @@ on:
       - 'scripts/post_windows.py'
       - 'scripts/pinterest_pins.py'
       - 'scripts/x_series.py'
+      - 'scripts/weekly_roundup.py'
+      - 'prompts/weekly_roundup_routine.md'
       - 'scripts/linkedin_mentions*.py'
       - 'config/linkedin_org_mentions.json'
       - 'prompts/routine_instructions.md'
@@ -41,3 +45,5 @@ jobs:
         run: pip install --quiet Pillow && python3 scripts/pinterest_pins.py --self-test
       - name: Durable ownership, contention and interrupted delivery (local Git only)
         run: python3 scripts/upload_post_state_test.py
+      - name: Weekly roundup lane, shape, copy rules and slide render (local only)
+        run: pip install --quiet Pillow && python3 scripts/weekly_roundup.py --self-test

@@ -634,10 +634,14 @@ def build(manifest):
     repo = manifest['repository']
     require(repo in BRANDS, 'repository is not an authorized daily routine')
     user, organization, routine = BRANDS[repo]
-    # An agency-find story posts from the deck repo in its own window (owner, December 2nd, 2026).
+    # An agency-find story posts from the deck repo in its own window (owner, December 2nd, 2026),
+    # and so does the weekly roundup (scripts/weekly_roundup.py), whose edition is <date>-weekly.
     slot = manifest.get('slot', routine)
-    require(slot == routine or (routine == 'carousel' and slot in {'news', 'news_2'}),
-            'slot must be news or news_2, and only for the deck repository')
+    require(slot == routine or (routine == 'carousel' and slot in {'news', 'news_2', 'roundup'}),
+            'slot must be news, news_2 or roundup, and only for the deck repository')
+    require((slot == 'roundup') == (isinstance(manifest.get('edition_id'), str)
+                                    and manifest['edition_id'].endswith('-weekly')),
+            'the roundup slot is for the weekly roundup edition (<date>-weekly) only, and it always uses it')
     require(manifest['user'] == user, 'profile does not match repository')
     require(isinstance(manifest['edition_id'], str) and manifest['edition_id'].strip(), 'edition ID required')
     platform, placement, kind = (manifest[k] for k in ('platform', 'placement', 'media_type'))
