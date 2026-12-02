@@ -191,7 +191,8 @@ def org_ld(site_url):
         ],
         "founder": {"@type": "Person", "name": "Talon Sturgill",
                     "url": f"{site_url}/about/",
-                    "sameAs": ["https://www.linkedin.com/in/talonsturgill"]},
+                    "sameAs": ["https://www.linkedin.com/in/talonsturgill",
+                               "https://github.com/Talonsturgill"]},
         "sameAs": SAMEAS,
         "knowsAbout": ["artificial intelligence", "Alaska AI infrastructure",
                        "AI for small business", "voice agents", "workflow automation",
@@ -585,7 +586,7 @@ def footer(prefix, today):
   </div>
 </div>
 <div class="socials">{icons}</div>
-<div class="foot-line">BUILT IN THE NORTH &middot; UPDATED {today.isoformat()} &middot;
+<div class="foot-line">BUILT IN THE NORTH BY <a href="https://www.linkedin.com/in/talonsturgill" rel="author noopener" target="_blank">TALON STURGILL</a> &middot; UPDATED {today.isoformat()} &middot;
 61&#176;13'N 149&#176;54'W &middot; EVERY FACT VERIFIED TO ITS SOURCE</div>
 </footer>"""
 
@@ -1219,6 +1220,9 @@ box-shadow:0 8px 22px rgba(0,0,0,.4);}
 .socials a:hover svg{fill:var(--gold);}
 .foot-line{margin-top:18px;font-family:JBMono,monospace;font-size:11px;color:#728bac;
 letter-spacing:.14em;line-height:2;}
+.foot-line a{color:var(--mute);text-decoration:none;border-bottom:1px solid rgba(255,199,44,.35);
+transition:color .2s,border-color .2s;}
+.foot-line a:hover{color:var(--gold);border-color:var(--gold);}
 
 /* ---------- reveals: IO-driven, no-JS users see everything ---------- */
 html.js [data-reveal]{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease;}
@@ -10267,7 +10271,8 @@ The docket and the articles live here. For the studio, start with
          "worksFor": {"@id": org_id(site_url)},
          "url": f"{site_url}/about/",
          "birthPlace": {"@type": "Place", "name": "Anchorage, Alaska"},
-         "sameAs": ["https://www.linkedin.com/in/talonsturgill"]}]}
+         "sameAs": ["https://www.linkedin.com/in/talonsturgill",
+                               "https://github.com/Talonsturgill"]}]}
     return page("About Alaska AI - An AI Studio and Daily AI Publication in Anchorage",
                 "Alaska AI is a daily publication on Alaska's AI beat and an AI studio "
                 "in Anchorage, founded by Talon Sturgill. Every fact verified to its "
