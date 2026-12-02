@@ -280,13 +280,26 @@ break, so rewrite and re-run the dry run rather than forcing it:
   "matters" or "pattern", never the "it's not X, it's Y" construction, "can't" and never "cannot".
 - Dates take the ordinal, month first ("August 10th"), and drop the year when it is this year.
 - At most one hashtag, and only a real tag people follow. No LinkedIn organization tags.
-- No `first_comment` on these five. The helper drops it, so each post stands alone.
+- No `first_comment` on Bluesky, Pinterest, Telegram or Discord. The helper drops it, so each post
+  stands alone. Threads is the one exception, below.
 
 Per platform:
-- **Threads**: at most 500 characters, aim for 200 to 400. A hook line, then two or three short
-  lines with the detail a reader would repeat. Optional `threads_topic_tag` (one topic, 1 to 50
-  characters, no period or ampersand, such as "Alaska AI"). Set `threads_is_made_with_ai` to `true`
-  only where the other platforms already disclose AI-generated media for this edition.
+- **Threads** (tuned for Threads, December 1st, 2026): at most 500 characters, aim for 150 to 350.
+  Shorter posts draw the most engagement per view on Threads, and a post over 500 splits into a
+  reply chain, so stay well under. Write it the way a sharp local reporter talks on Threads, plain
+  and conversational, never a press release. The first line is the news itself (who, where, the
+  number) and must make sense alone, because the carousel shows under it. Then one or two short
+  lines with the detail a reader would repeat to a friend, and you may point to the slides ("swipe
+  for the full record"). You may end on one short, specific question to Alaskans about the
+  decision, because replies are the strongest ranking signal on Threads, but never open with a
+  question and never ask "thoughts?". No hashtag in the text: the helper sends the topic tag
+  `Alaska` through the API (Meta's preferred way, one tag per post) and refuses a hashtag in the
+  post. Do not send `threads_topic_tag` unless it is exactly `Alaska`. No link in the post. The
+  helper adds the reply under the post that carries the alerts signup link
+  (`https://alaskaaihq.com/subscribe/?c=th`), so send no `first_comment` unless you write a better
+  one line reply with exactly one alaskaaihq.com link, under 400 characters without the link. Set
+  `threads_is_made_with_ai` to `true` only where the other platforms already disclose AI-generated
+  media for this edition. Every slide goes in one carousel (up to 20), never split across posts.
 - **Bluesky**: at most 300 characters, aim for 180 to 280. Optional `bluesky_tags` (up to 8 hidden
   tags, comma-separated, no spaces). Send `bluesky_alt_text` with one short description per slide in
   order, separated by `||`, each saying what the slide shows in plain words.
