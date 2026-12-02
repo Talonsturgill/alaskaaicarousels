@@ -7483,12 +7483,23 @@ builds for Alaska businesses.</p>
 
 
 def archive_page(today, site_url, runs):
-    decks = "".join(
-        f"""<a class="deck" href="{r['date']}/" data-reveal data-filter-item>
+    # The daily decks and the agency story lane's decks, one list, newest first.
+    # A lane story lives at agency-ai/stories/<edition>/ with its slides under
+    # stories/, so its card points there (scripts/agency_story.py).
+    cards = [(r["date"], 1, f"""<a class="deck" href="{r['date']}/" data-reveal data-filter-item>
   <img src="{RAW}/runs/{r['date']}/slide-01.webp" width="1080" height="1350" alt="{esc(r['title'])} cover" loading="lazy">
   <div class="meta"><h3>{esc(r['title'])}</h3>
   <div class="who">{esc(pretty_date(r['date'])).upper()} &middot; {r['slides']} SLIDES</div></div>
-</a>""" for r in runs)
+</a>""") for r in runs]
+    for st in ab.lane_stories():
+        head = house(st["headline"])
+        cards.append((st.get("published", ""), 0, f"""<a class="deck" href="../agency-ai/stories/{st['edition_id']}/" data-reveal data-filter-item>
+  <img src="{RAW}/stories/{st['edition_id']}/slide-01.webp" width="1080" height="1350" alt="{esc(head)} cover" loading="lazy">
+  <div class="meta"><h3>{esc(head)}</h3>
+  <div class="who">{esc(pretty_date(st.get('published', ''))).upper()} &middot; AGENCY AI &middot; {int(st.get('slides') or 0)} SLIDES</div></div>
+</a>"""))
+    cards.sort(key=lambda c: (c[0], c[1]), reverse=True)
+    decks = "".join(c[2] for c in cards)
     body = f"""<div class="hero" style="min-height:auto;padding-top:9vh">
 <h1>The <em>articles</em></h1>
 <p class="tag">One verified Alaska and AI story at a time. Newest first.</p>
@@ -7502,7 +7513,7 @@ data-filter-plural="ARTICLES">
     aria-controls="article-list" autocomplete="off" spellcheck="false"
     placeholder="Title, subject, or date"><button class="findclear" type="button"
     data-filter-clear aria-label="Clear article search" hidden>&times;</button></div>
-    <p class="findstatus" data-filter-status aria-live="polite">{len(runs)} ARTICLES</p>
+    <p class="findstatus" data-filter-status aria-live="polite">{len(cards)} ARTICLES</p>
   </div>
   <p class="findempty" data-filter-empty hidden>No published article matches that search.</p>
   <div class="deckgrid" id="article-list">{decks}</div>
@@ -10286,6 +10297,9 @@ def sitemap(site_url, runs, today, decisions=None, agency_records=None, bills=No
         for rec in agency_records:
             entries.append(f"<url><loc>{site_url}/agency-ai/{rec['id']}/</loc>"
                            f"<lastmod>{rec['last_updated']}</lastmod></url>")
+        for st in ab.lane_stories():
+            entries.append(f"<url><loc>{site_url}/agency-ai/stories/{st['edition_id']}/</loc>"
+                           f"<lastmod>{st['published']}</lastmod></url>")
     for u in ("data/", "questions/", "privacy/"):
         entries.append(f"<url><loc>{site_url}/{u}</loc><lastmod>{iso}</lastmod></url>")
     return ('<?xml version="1.0" encoding="UTF-8"?>'

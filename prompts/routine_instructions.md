@@ -1,5 +1,15 @@
 # ALASKA.AI — LINKEDIN CAROUSEL — MASTER ROUTINE (DAILY TRIGGER)
 
+## AGENCY STORY LANE FIRINGS — READ THIS FIRST (OWNER, DECEMBER 2ND, 2026)
+
+This trigger also carries the agency story lane, because only this routine's environment holds the
+Upload-Post credentials. A dispatcher routine fires it outside the daily schedule with an extra
+message whose first line is exactly `AGENCY STORY LANE FIRING`. When the newest message of this run
+starts with that line, this run is NOT the daily carousel. Do not run any phase of this file, do not
+claim today's edition and do not draft any Gmail. Instead `git fetch origin main && git checkout -B
+main origin/main`, read `CLAUDE.md`, then execute `prompts/agency_story_routine.md` from Phase 0 to
+its Wrap and stop. Every scheduled firing without that line is the normal daily run below.
+
 ## DAILY SOCIAL DELIVERY — OWNER UPDATE, NOVEMBER 10TH, 2026
 
 This section replaces older human-posting/review requirements for this daily routine only.
@@ -1154,6 +1164,14 @@ Right after claims:
    has reported outranks a re-reported national story. If `failed` names a
    source, say so in the ship note, as with watch.json.
 
+   THE AGENCY STORY LANE (owner, December 2nd, 2026). A separate routine,
+   `prompts/agency_story_routine.md`, turns new agency finds into short
+   stories three times a day and posts them everywhere. Its memory is
+   `ledger/agency_stories.json`, written only by `scripts/agency_story.py`.
+   A record listed there under `stories` already has a story: it is covered
+   for Phase 4's dedupe like any topics.json entry, and is a lead here only
+   as material new money or a status change, framed as an UPDATE.
+
 The site itself is rebuilt at ship time (Phase 11); this phase only
 maintains the data.
 
@@ -1474,6 +1492,16 @@ names the material new development, in selection.md and on the cover.
 Within 30 days: pick a different story, OR reframe explicitly as an
 UPDATE with material new developments (say so on the cover). Write the
 decision + runner-up in `out/<date>/selection.md`.
+
+AGENCY FINDS (owner, December 2nd, 2026). Read `ledger/agency_stories.json`
+before you pick an agency AI record or lead: one under `stories` is already
+published by the agency story lane or an earlier daily deck and is covered.
+When this run's deck leads with an agency AI record, record it at ship time
+so the lane never covers it again:
+`python3 scripts/agency_story.py cover --story <file>` with
+`{"edition_id": "<date>", "record_id": "<id>", "by": "daily", "published":
+"<date>", "headline": "<document_title>", "dek": "<caption's first line>",
+"keys": ["record:<id>"]}`, committed with the run.
 
 ## PHASE 5 — DIRECTORS ROOM (the 10x planning phase)
 
