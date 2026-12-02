@@ -1,0 +1,45 @@
+{
+  "note": "Music for the deck Reel (scripts/deck_reel.py). Owner, December 2nd, 2026: the deck video needs real music. Each file is the first 100 seconds of the named Kevin MacLeod track (Echoes of Time v2 starts 12 seconds in), re-encoded to stereo AAC. The licence requires the credit wherever the video is shown, so deck_reel.py renders it on the end card of every Reel. Copies taken from the verified library in Talonsturgill/TexasAIDispatch, which downloaded them from incompetech.com.",
+  "tracks": [
+    {
+      "id": "deep_haze",
+      "file": "deep_haze.m4a",
+      "title": "Deep Haze",
+      "artist": "Kevin MacLeod",
+      "source": "incompetech.com",
+      "licence": "CC BY 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+      "mood": ["measured", "investigative", "motion-forward"]
+    },
+    {
+      "id": "sincerely",
+      "file": "sincerely.m4a",
+      "title": "Sincerely",
+      "artist": "Kevin MacLeod",
+      "source": "incompetech.com",
+      "licence": "CC BY 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+      "mood": ["calm", "grooving", "public-records"]
+    },
+    {
+      "id": "echoes_of_time_v2",
+      "file": "echoes_of_time_v2.m4a",
+      "title": "Echoes of Time v2",
+      "artist": "Kevin MacLeod",
+      "source": "incompetech.com",
+      "licence": "CC BY 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+      "mood": ["cinematic", "patient", "hopeful"]
+    },
+    {
+      "id": "thinking_music",
+      "file": "thinking_music.m4a",
+      "title": "Thinking Music",
+      "artist": "Kevin MacLeod",
+      "source": "incompetech.com",
+      "licence": "CC BY 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+      "mood": ["curious", "wry", "investigative"]
+    }
+  ]
+}
