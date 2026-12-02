@@ -1,5 +1,15 @@
 # Alaska.Ai — LinkedIn Carousel (daily routine)
 
+## Posting windows (owner, December 2nd, 2026)
+
+Every Alaska upload is scheduled into its platform's best window of the day, every day, in Alaska
+time. `scripts/upload_post_rest.py` does it automatically from `scripts/post_windows.py`, so a run
+never sets a time. A scheduled post reads SCHEDULED with its job ID until the next run confirms it
+live. See "Posting windows" in `prompts/routine_instructions.md`. `scripts/post_windows.py` must stay identical in
+Talonsturgill/alaska-ai-weekly and Talonsturgill/alaskaaicarousels. Any other Alaska automation that posts an agency-find
+story through this repository's helper adds `"slot": "news"` (or `"news_2"` for a second
+story that day) to its manifest, so it lands in its own window and not on top of the deck.
+
 ## Daily social delivery update (owner, November 10th, 2026)
 
 For the daily routine, read the DAILY SOCIAL DELIVERY section in `prompts/routine_instructions.md`.
@@ -17,15 +27,16 @@ communications retain their existing restrictions.
 
 ## Agency story lane (owner, December 2nd, 2026)
 
-A second routine, `prompts/agency_story_routine.md`, watches the agency AI tracker three times a
-day and turns each new, newsworthy find into a short verified deck that ships to
+The agency story lane, `prompts/agency_story_routine.md`, checks the agency AI tracker every day
+and turns each new, newsworthy find into a short verified deck that ships to
 `stories/<edition>/`, to its own page at `/agency-ai/stories/<edition>/` and the articles list, and
 to every connected Alaska AI account through the same Upload-Post helper and durable state. The
 owner asked for it to run with no review step. Its never-repeat memory is
 `ledger/agency_stories.json`, written only by `scripts/agency_story.py`. The daily routine reads that
-file before picking an agency find (Phase 3.5 step 6 and Phase 4). Lane runs arrive as firings of the daily
-trigger with the extra message `AGENCY STORY LANE FIRING`, sent by a dispatcher routine only when
-`agency_story.py candidates` has a shortlist. The top of `prompts/routine_instructions.md` routes them.
+file before picking an agency find (Phase 3.5 step 6 and Phase 4). The lane runs inside the daily routine's
+environment, which holds the Upload-Post credentials: once at the end of every daily run (PHASE
+13.5 of `prompts/routine_instructions.md`), or when the daily trigger is fired with the extra
+message `AGENCY STORY LANE FIRING`.
 
 Source repo for the Alaska.Ai LinkedIn carousel Claude Code routine,
 scheduled DAILY: an autonomous studio that researches the day's
