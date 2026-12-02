@@ -140,8 +140,14 @@ def covered_sets(led):
     return recs, keys, pays
 
 
-def candidates(record, queue, led, today):
-    """The ranked shortlist. Pure, so the self-test can drive it."""
+def candidates(record, queue, led, today, elsewhere=None):
+    """The ranked shortlist. Pure, so the self-test can drive it.
+
+    elsewhere is the coverage record's join of leads to every story Alaska AI
+    already published, carousels and videos included (scripts/coverage.py).
+    A find one of those already told is not new, so it drops below the bar
+    with the story that told it. A followup is new money on a known record
+    and is never dropped this way."""
     base = led.get("baseline") or {}
     base_recs = set(base.get("record_ids", []))
     base_notices = set(base.get("notice_ids", []))
@@ -267,6 +273,18 @@ def candidates(record, queue, led, today):
         item["rank"] = 4
         out.append(item)
 
+    told = elsewhere or {}
+    kept = []
+    for c in out:
+        hits = told.get(c["key"]) if c["type"] != "followup" else None
+        if hits:
+            h = hits[0]
+            below.append(dict(c, why=f"Alaska AI already told this in the {h.get('format', 'story')} "
+                                     f"{h.get('title') or h.get('story')} on {h.get('date')}",
+                              covered_by=hits))
+        else:
+            kept.append(c)
+    out = kept
     out.sort(key=lambda c: (c["rank"], -(c.get("checkbook_total") or c.get("new_amount") or 0)))
     today_iso = today.isoformat()
     done_today = [s for s in led.get("stories", [])
@@ -342,10 +360,24 @@ def validate_story(s, led, record):
     return errs
 
 
+def coverage_join():
+    """What every published carousel, video and story already told, keyed the
+    same way as the shortlist. A fault is reported, never silent."""
+    try:
+        sys.path.insert(0, str(REPO / "scripts"))
+        import coverage
+        return coverage.compute(REPO).get("covered", {}), None
+    except Exception as e:  # noqa: BLE001
+        return {}, f"{type(e).__name__}: {e}"
+
+
 def cmd_candidates(args):
     led = load(STORIES, empty_ledger())
+    told, err = coverage_join()
     res = candidates(load(RECORD, {"records": []}), load(QUEUE, {}), led,
-                     date.fromisoformat(args.today) if args.today else akdate())
+                     date.fromisoformat(args.today) if args.today else akdate(), told)
+    if err:
+        res["coverage_error"] = err
     print(json.dumps(res, indent=1))
     return 0
 
@@ -538,6 +570,16 @@ def self_test():
           group_key("BigCo", "E", "AI platform") not in keys2, keys2)
     check("covered payments are not new money again",
           not any(k.startswith("followup:old-record:") for k in keys2), keys2)
+    told = {"record:new-rfp": [{"story": "carousel:2026-12-01", "format": "carousel",
+                                "date": "2026-12-01", "title": "Free to schools"}],
+            "followup:old-record:x": [{"story": "carousel:2026-12-01"}]}
+    res3 = candidates(record, queue, led, today, told)
+    keys3 = [c["key"] for c in res3["shortlist"]]
+    check("a find a carousel or video already told is not new",
+          "record:new-rfp" not in keys3 and any(
+              b["key"] == "record:new-rfp" and b.get("covered_by") for b in res3["below_bar"]), keys3)
+    check("coverage elsewhere leaves the other finds alone",
+          "notice:300" in keys3 and any(k.startswith("followup:old-record:") for k in keys3), keys3)
     check("the cap counts today's lane stories", res2["stories_today"] == 1 and not res2["cap_spent"])
     led2["stories"].append(dict(led2["stories"][0], edition_id="2026-12-05-agency-two",
                                 record_id="two", keys=["record:two"]))

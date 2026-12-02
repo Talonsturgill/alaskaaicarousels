@@ -78,6 +78,12 @@ Scratch lives in `out/agency/<edition>/`, which is gitignored and allowlisted li
      go to Wrap.
    - Empty `shortlist`: log `none` with a one-line note (how many entries were below the bar), then
      go to Wrap. Do not open sources and do not build anything.
+   - The shortlist already leaves out every find a daily carousel, a Dispatch video or an earlier
+     story told (owner, December 2nd, 2026: the trackers have to know what Alaska AI covers).
+     Those sit in `below_bar` with `covered_by` naming the story. They are not new, so never build
+     on one. New money on a covered record still comes through as a `followup`.
+   - `coverage_error` present: the record of what Alaska AI already published could not be read,
+     so no find can be shown to be new. Log `blocked` with the error, publish nothing, go to Wrap.
 
 ## Phase 1 — Read and decide (at most three candidates)
 
