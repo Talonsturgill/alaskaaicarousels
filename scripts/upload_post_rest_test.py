@@ -1231,6 +1231,40 @@ class PostingWindowTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             rest.build(film)
 
+    def test_roundup_slot_is_the_weekly_edition_only(self):
+        # Built Thursday night (9 PM Dec 3 in Alaska), the weekly roundup posts in Friday's windows.
+        m = manifest('instagram', repo='alaskaaicarousels')
+        m['slot'], m['edition_id'] = 'roundup', '2026-12-03-weekly'
+        _, fields, _, _ = self.build_at('2026-12-04T06:00:00Z', m)
+        self.assertEqual(fields['scheduled_date'], '2026-12-04T23:30:00Z')
+        import post_windows as pw
+        self.assertEqual(pw.plan('x', 'roundup', now=self.at('2026-12-04T06:00:00Z'))['scheduled_date'],
+                         '2026-12-05T03:45:00Z')
+        daily = manifest('instagram', repo='alaskaaicarousels')
+        daily['slot'] = 'roundup'                       # a daily edition can't take the roundup slot
+        with self.assertRaises(ValueError):
+            rest.build(daily)
+        unslotted = manifest('instagram', repo='alaskaaicarousels')
+        unslotted['edition_id'] = '2026-12-03-weekly'   # and the roundup can't skip it
+        with self.assertRaises(ValueError):
+            rest.build(unslotted)
+        film = manifest('instagram', repo='alaska-ai-weekly')
+        film['slot'], film['edition_id'] = 'roundup', '2026-12-03-weekly'
+        with self.assertRaises(ValueError):
+            rest.build(film)
+
+    def test_roundup_windows_never_share_a_time_with_other_alaska_slots(self):
+        import post_windows as pw
+        def days(times):                                # (weekday, Saturday, Sunday)
+            return tuple(times) if len(times) == 3 else (times[0], times[1], times[1])
+        def later(hhmm, delay):
+            return (datetime(2026, 1, 1, *map(int, hhmm.split(':'))) + delay).strftime('%H:%M')
+        for platform, slots in pw.WINDOWS.items():
+            for day in range(3):
+                others = {days(times)[day] for routine, times in slots.items() if routine != 'roundup'}
+                others.add(later(days(slots['news'])[day], pw.NEWS_2_DELAY))
+                self.assertNotIn(days(slots['roundup'])[day], others, (platform, day))
+
     def test_texas_is_untouched(self):
         _, fields, _, _ = self.build_at('2026-12-03T07:50:00Z', manifest('facebook'))
         self.assertNotIn('scheduled_date', fields)
@@ -1387,7 +1421,7 @@ class XSeriesPlanTests(unittest.TestCase):
     def test_every_alaska_x_slot_is_spaced(self):
         import post_windows as pw
         import x_series as xs
-        times = [pw.WINDOWS['x'][r][0] for r in ('video', 'carousel', 'news')]
+        times = [pw.WINDOWS['x'][r][0] for r in ('video', 'carousel', 'news', 'roundup')]
         times.append((datetime(2026, 1, 1, *map(int, pw.WINDOWS['x']['news'][0].split(':'))) + pw.NEWS_2_DELAY).strftime('%H:%M'))
         times += [hhmm for segs in xs.SERIES.values() for hhmm, _, _ in segs.values()]
         self.assertEqual(pw.WINDOWS['x']['video'][0], pw.WINDOWS['x']['video'][1])
