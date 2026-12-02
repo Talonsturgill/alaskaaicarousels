@@ -114,10 +114,17 @@ async function main() {
   const out = fs.mkdtempSync(path.join(os.tmpdir(), 'beacon-'));
 
   /* Build the site rather than serving committed docs/, so a correct builder
-     with a stale commit is still tested, matching how the dates gate works. */
-  console.log('building the site');
+     with a stale commit is still tested, matching how the dates gate works.
+     The build day is today, as every real build is. A fixed day in July made
+     the build replay the whole record as if every key date since were still
+     ahead, so the ask pack's windowing never applied and the build went red
+     on a page size no real build ever produces (32,764 tokens on December
+     2nd, 2026, against 31,632 for the real build that day). Nothing this
+     test checks depends on the day. */
+  const buildDay = new Date().toISOString().slice(0, 10);
+  console.log(`building the site for ${buildDay}`);
   execFileSync('python3', [path.join(root, 'scripts/site_build.py'),
-                           '--date', '2026-07-25', '--out', out],
+                           '--date', buildDay, '--out', out],
                { cwd: root, stdio: 'pipe' });
 
   const jsPath = path.join(out, 'site.js');
