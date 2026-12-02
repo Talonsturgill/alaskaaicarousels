@@ -1,35 +1,14 @@
 {
   "name": "Alaska AI Bills",
   "description": "Every bill in the Alaska Legislature that touches AI, read daily from the Legislature's BASIS data service.",
-  "updated": "2026-12-01",
+  "updated": "2026-12-02",
   "canonical": "https://alaskaaihq.com/bills.json",
   "license": "https://creativecommons.org/licenses/by/4.0/",
   "license_label": "CC BY 4.0",
   "attribution": "Alaska AI, https://alaskaaihq.com",
   "source": "Alaska State Legislature, BASIS (www.akleg.gov)",
-  "last_success": "2026-12-01T23:39:36Z",
-  "failed_today": [
-    {
-      "source": "text HB 354 A",
-      "error": "HTTP Error 429: Too Many Requests"
-    },
-    {
-      "source": "text HCR 29 Z",
-      "error": "HTTP Error 429: Too Many Requests"
-    },
-    {
-      "source": "text HJR 30 A",
-      "error": "HTTP Error 429: Too Many Requests"
-    },
-    {
-      "source": "text SB 117 A",
-      "error": "HTTP Error 429: Too Many Requests"
-    },
-    {
-      "source": "text SCR 32 Z",
-      "error": "HTTP Error 429: Too Many Requests"
-    }
-  ],
+  "last_success": "2026-12-02T06:15:55Z",
+  "failed_today": [],
   "count": 15,
   "moved": [],
   "bills": [
@@ -738,10 +717,10 @@
       ],
       "url": "https://www.akleg.gov/basis/Bill/Detail/34?Root=HB47",
       "first_seen": "2026-11-30",
-      "last_read": "2026-12-01T23:39:36Z",
+      "last_read": "2026-12-02T06:15:55Z",
       "page": "https://alaskaaihq.com/bills/34-hb-47/",
-      "summary": "HB 47 would create new state crimes for having, viewing or distributing obscene sexual material that appears to show a child when the image was created or altered, whether or not a real child was used. It would also make it a crime to share a fake digital likeness of a real person to defraud, harass, threaten or intimidate them, and to share or threaten to share a fake sexual image of someone. People convicted of the new child material crimes would lose teaching certificates and couldn't get school bus driver licenses, and the crimes would be added to sex offense and sentencing laws. This version would also add social media rules for minors, including parental consent for accounts, age checks and a ban on targeting minors with algorithms or ads.",
-      "summary_version": "D"
+      "summary": "Version E of HB 47 rewrites several sex crimes against minors and creates a crime of distributing generated obscene child sexual abuse material. It also reaches teaching certificates and school bus driver licensing. The bill sits in the Senate Judiciary Committee and has not passed.",
+      "summary_version": "E"
     },
     {
       "id": "34-hb-239",
@@ -1778,9 +1757,9 @@
       ],
       "url": "https://www.akleg.gov/basis/Bill/Detail/34?Root=HB239",
       "first_seen": "2026-11-30",
-      "last_read": "2026-12-01T23:39:36Z",
+      "last_read": "2026-12-02T06:15:55Z",
       "page": "https://alaskaaihq.com/bills/34-hb-239/",
-      "summary": null,
+      "summary": "HB 239 is the enrolled crime and criminal procedure act that became Chapter 9, SLA 2026. It covers homicide, assault, stalking, sexual abuse of a minor, theft and the Controlled Substances Advisory Committee among other subjects. One of those subjects is generated obscene child sexual abuse material.",
       "summary_version": "Z"
     },
     {
@@ -1878,7 +1857,7 @@
       ],
       "url": "https://www.akleg.gov/basis/Bill/Detail/34?Root=HB240",
       "first_seen": "2026-11-30",
-      "last_read": "2026-12-01T23:39:36Z",
+      "last_read": "2026-12-02T06:15:55Z",
       "page": "https://alaskaaihq.com/bills/34-hb-240/",
       "summary": "HB 240 would require every school district's policy against harassment, intimidation and bullying to specifically ban digital harassment and nonconsensual digital impersonation, and to share that policy with parents, students, volunteers and staff. Districts would have to report incidents of digital harassment or impersonation involving students to the state each year. School employees, students or volunteers who report impersonation in good faith would be shielded from lawsuits, and people who make false reports in bad faith could still be disciplined. Any state training materials on the policy would have to cover digital harassment.",
       "summary_version": "A"
@@ -1958,9 +1937,9 @@
       ],
       "url": "https://www.akleg.gov/basis/Bill/Detail/34?Root=HB251",
       "first_seen": "2026-12-01",
-      "last_read": "2026-12-01T23:39:36Z",
+      "last_read": "2026-12-02T06:15:55Z",
       "page": "https://alaskaaihq.com/bills/34-hb-251/",
-      "summary": null,
+      "summary": "HB 251 would rewrite the definition of person in two places in Alaska Statutes. A person would include a human entity with the moral right of self determination and would exclude an environmental element, artificial intelligence, an animal or an inanimate object. It also adds a definition of life to the criminal code.",
       "summary_version": "A"
     },
     {
@@ -2050,7 +2029,7 @@
       ],
       "url": "https://www.akleg.gov/basis/Bill/Detail/34?Root=HB259",
       "first_seen": "2026-11-30",
-      "last_read": "2026-12-01T23:39:36Z",
+      "last_read": "2026-12-02T06:15:55Z",
       "page": "https://alaskaaihq.com/bills/34-hb-259/",
       "summary": "HB 259 would set rules for electric and gas utilities that serve very large energy users, such as a facility that draws 20 megawatts or more. Utilities would have to charge the costs of serving these customers to the customers themselves and keep them out of other customers' rates. Each contract would need approval from the Regulatory Commission of Alaska, run at least 12 years, require the facility to pay for at least 80 percent of its contracted amount each year, include an exit fee, and not raise the risk of fuel shortages for any utility. The local government would have to sign a community benefit agreement with the facility before the contract could be approved.",
       "summary_version": "A"
@@ -2194,7 +2173,7 @@
       ],
       "url": "https://www.akleg.gov/basis/Bill/Detail/34?Root=HCR3",
       "first_seen": "2026-11-30",
-      "last_read": "2026-12-01T23:39:36Z",
+      "last_read": "2026-12-02T06:15:55Z",
       "page": "https://alaskaaihq.com/bills/34-hcr-3/",
       "summary": "HCR 3 would set up a Joint Legislative Task Force on Artificial Intelligence made up of three senators and four House members. The group would study how state government uses AI and what it costs, economic chances like startups, data centers and tech hubs, ethical, legal and privacy concerns including AI generated images, and the effects on Alaska jobs and training. It would recommend policies and laws for safe and responsible AI use and draft a long range plan and suggested budgets. The resolution called for a final report by the end of January 2026, and the task force would end soon after.",
       "summary_version": "B"
@@ -2297,10 +2276,10 @@
       ],
       "url": "https://www.akleg.gov/basis/Bill/Detail/34?Root=HCR12",
       "first_seen": "2026-12-01",
-      "last_read": "2026-12-01T23:39:36Z",
+      "last_read": "2026-12-02T06:15:55Z",
       "page": "https://alaskaaihq.com/bills/34-hcr-12/",
-      "summary": null,
-      "summary_version": null
+      "summary": "HCR 12 would suspend four Uniform Rules so the title of SB 64 could change. The title it lists includes synthetic media in electioneering communications. The resolution failed in the House.",
+      "summary_version": "B"
     },
     {
       "id": "34-hcr-28",
@@ -2359,10 +2338,10 @@
       ],
       "url": "https://www.akleg.gov/basis/Bill/Detail/34?Root=HCR28",
       "first_seen": "2026-12-01",
-      "last_read": "2026-12-01T23:39:36Z",
+      "last_read": "2026-12-02T06:15:55Z",
       "page": "https://alaskaaihq.com/bills/34-hcr-28/",
-      "summary": null,
-      "summary_version": null
+      "summary": "HCR 28 would suspend four Uniform Rules so the title of SB 250 could change. That title covers data centers and utility service for data centers.",
+      "summary_version": "A"
     },
     {
       "id": "34-hjr-40",
@@ -2466,10 +2445,10 @@
       ],
       "url": "https://www.akleg.gov/basis/Bill/Detail/34?Root=HJR40",
       "first_seen": "2026-12-01",
-      "last_read": "2026-12-01T23:39:36Z",
+      "last_read": "2026-12-02T06:15:55Z",
       "page": "https://alaskaaihq.com/bills/34-hjr-40/",
-      "summary": null,
-      "summary_version": null
+      "summary": "HJR 40 is a resolution supporting the Alaska Statewide Comprehensive Economic Development Strategy for 2022 to 2027 and resource development. It names minerals and metals the state could supply and supports an annual dividend. A resolution states the Legislature's view and doesn't change law.",
+      "summary_version": "A"
     },
     {
       "id": "34-sb-2",
@@ -2554,7 +2533,7 @@
       ],
       "url": "https://www.akleg.gov/basis/Bill/Detail/34?Root=SB2",
       "first_seen": "2026-11-30",
-      "last_read": "2026-12-01T23:39:36Z",
+      "last_read": "2026-12-02T06:15:55Z",
       "page": "https://alaskaaihq.com/bills/34-sb-2/",
       "summary": "SB 2 would require a disclaimer on any election ad that uses a deepfake of a candidate or ballot proposition, and it would let a harmed candidate or proposition group sue or ask a court to stop the ad. It would also set rules for state agencies that use artificial intelligence to make decisions that affect a person's legal rights, job, money, health or license. The state would keep a public list of those systems, and agencies would have to review them at least every two years, tell people who are affected, get consent before using sensitive personal data, and offer an appeal with a human reviewer. Agencies couldn't move a person's data to another state agency without telling that person, unless another law requires it.",
       "summary_version": "A"
@@ -2641,7 +2620,7 @@
       ],
       "url": "https://www.akleg.gov/basis/Bill/Detail/34?Root=SB33",
       "first_seen": "2026-11-30",
-      "last_read": "2026-12-01T23:39:36Z",
+      "last_read": "2026-12-02T06:15:55Z",
       "page": "https://alaskaaihq.com/bills/34-sb-33/",
       "summary": "SB 33 would bar anyone from knowingly using synthetic media in a campaign ad meant to influence an election. A person harmed by the ad could sue the person who made it, anyone who spread it knowing it held synthetic media, or anyone who removed its disclosure label, and could ask a court to block it. Adding a clear label saying the image, video or audio has been manipulated would be a defense, and so would satire or parody. The bill would also treat a defamation claim based on synthetic media as defamation per se, and it wouldn't hold online services, internet providers or broadcasters liable for carrying someone else's ad.",
       "summary_version": "A"
@@ -3256,10 +3235,10 @@
       ],
       "url": "https://www.akleg.gov/basis/Bill/Detail/34?Root=SB64",
       "first_seen": "2026-12-01",
-      "last_read": "2026-12-01T23:39:36Z",
+      "last_read": "2026-12-02T06:15:55Z",
       "page": "https://alaskaaihq.com/bills/34-sb-64/",
-      "summary": null,
-      "summary_version": null
+      "summary": "The enrolled SB 64 covers voters, voter registration, election administration, campaign contributions and voter registration on dividend applications. The governor vetoed it and the veto was sustained, so it is not law. The enrolled title no longer lists synthetic media.",
+      "summary_version": "Z"
     },
     {
       "id": "34-sb-247",
@@ -3451,10 +3430,10 @@
       ],
       "url": "https://www.akleg.gov/basis/Bill/Detail/34?Root=SB247",
       "first_seen": "2026-11-30",
-      "last_read": "2026-12-01T23:39:36Z",
+      "last_read": "2026-12-02T06:15:55Z",
       "page": "https://alaskaaihq.com/bills/34-sb-247/",
-      "summary": null,
-      "summary_version": "A"
+      "summary": "Version B of SB 247 rewrites sex crimes against minors and creates a crime of distributing generated obscene child sexual abuse material. It also reaches teaching certificates and school bus driver licensing. It sits in the Senate Judiciary Committee and has not passed.",
+      "summary_version": "B"
     },
     {
       "id": "34-sb-250",
@@ -3686,10 +3665,10 @@
       ],
       "url": "https://www.akleg.gov/basis/Bill/Detail/34?Root=SB250",
       "first_seen": "2026-11-30",
-      "last_read": "2026-12-01T23:39:36Z",
+      "last_read": "2026-12-02T06:15:55Z",
       "page": "https://alaskaaihq.com/bills/34-sb-250/",
-      "summary": "SB 250 would require utilities to charge data centers for the costs of serving them and keep those costs out of other customers' rates. Each data center's utility contract would need approval from the Regulatory Commission of Alaska, couldn't raise the risk of fuel shortages for any utility, and would have to favor renewables, storage and demand response for backup power. Before approval and construction, the data center would have to sign a community benefit agreement with the local government covering waste heat, broadband costs and a digital equity payment, and file a plan for taking apart and recycling the facility when it closes. Smaller data centers below set energy limits would be exempt.",
-      "summary_version": "A"
+      "summary": "Version B of SB 250 would bar electric and gas utilities from putting the costs of serving a data center into other customers' rates. A utility serving a data center would need a contract approved by the Regulatory Commission of Alaska. The bill sits in House Community and Regional Affairs.",
+      "summary_version": "B"
     },
     {
       "id": "34-scr-20",
@@ -3762,10 +3741,10 @@
       ],
       "url": "https://www.akleg.gov/basis/Bill/Detail/34?Root=SCR20",
       "first_seen": "2026-12-01",
-      "last_read": "2026-12-01T23:39:36Z",
+      "last_read": "2026-12-02T06:15:55Z",
       "page": "https://alaskaaihq.com/bills/34-scr-20/",
-      "summary": null,
-      "summary_version": null
+      "summary": "SCR 20 would suspend four Uniform Rules so the title of HB 47 could change. That title covers forged digital likenesses, generated sexual depictions and generated child sexual abuse material. It was held on the Senate Secretary's desk.",
+      "summary_version": "A"
     }
   ]
 }

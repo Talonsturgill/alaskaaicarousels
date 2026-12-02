@@ -7,6 +7,7 @@ from pathlib import Path
 import subprocess
 import tempfile
 import unittest
+from datetime import datetime, timezone
 from unittest.mock import patch
 import upload_post_rest as rest
 
@@ -118,7 +119,7 @@ class RestTests(unittest.TestCase):
         with self.assertRaises(ValueError): rest.build(m)
 
     def test_unknown_platform_and_batch_refused(self):
-        for platform in ('threads', ['facebook', 'linkedin']):
+        for platform in ('reddit', ['facebook', 'linkedin']):
             m = manifest(); m['platform'] = platform
             with self.assertRaises((ValueError, TypeError)): rest.build(m)
 
@@ -656,6 +657,517 @@ class XTests(unittest.TestCase):
             'post_url': 'https://x.com/TexasAIDocket/status/1995000000000000000'}}}}
         receipt = rest.compact_receipt(info)
         self.assertEqual(receipt['post_url'], 'https://x.com/TexasAIDocket/status/1995000000000000000')
+
+
+class NewPlatformProbeTests(unittest.TestCase):
+    def test_missing_or_failed_ffprobe_refuses_cleanly(self):
+        with patch.object(rest.subprocess, 'run', side_effect=FileNotFoundError('ffprobe')):
+            with self.assertRaises(ValueError): rest.media_seconds('clip.mp4', 'Threads')
+            with self.assertRaises(ValueError): rest.image_size('slide.jpg', 'Pinterest')
+        with patch.object(rest.subprocess, 'run', side_effect=subprocess.TimeoutExpired('ffprobe', 60)):
+            with self.assertRaises(ValueError): rest.media_seconds('clip.mp4', 'Threads')
+        for stdout, code in (('N/A\n', 0), ('', 0), ('12.0\n', 1), ('nan\n', 0)):
+            done = subprocess.CompletedProcess([], code, stdout=stdout, stderr='')
+            with patch.object(rest.subprocess, 'run', return_value=done):
+                with self.assertRaises(ValueError, msg=stdout): rest.media_seconds('clip.mp4', 'Bluesky')
+        done = subprocess.CompletedProcess([], 0, stdout='1080\n1350\n', stderr='')
+        with patch.object(rest.subprocess, 'run', return_value=done):
+            self.assertEqual(rest.image_size('slide.jpg', 'Pinterest'), (1080, 1350))
+
+
+class NewPlatformTests(unittest.TestCase):
+    """Threads, Bluesky, Pinterest, Telegram and Discord, added 2026-12-01. Offline; probes stubbed."""
+
+    def setUp(self):
+        self.dir = tempfile.TemporaryDirectory()
+        self.addCleanup(self.dir.cleanup)
+        self.slides = []
+        for n in range(10):
+            path = Path(self.dir.name) / ('slide-%02d.jpg' % (n + 1))
+            path.write_bytes(b'slide %d' % n)
+            self.slides.append({'path': str(path), 'sha256': rest.file_hash(path)})
+        film = Path(self.dir.name) / 'film.mp4'
+        film.write_bytes(b'film')
+        self.film = [{'path': str(film), 'sha256': rest.file_hash(film)}]
+        seconds = patch.object(rest, 'media_seconds', return_value=128.0)
+        self.seconds = seconds.start()
+        self.addCleanup(seconds.stop)
+        size = patch.object(rest, 'image_size', return_value=(1080, 1350))
+        self.size = size.start()
+        self.addCleanup(size.stop)
+
+    def routes(self):
+        for repo, (user, _, routine) in rest.BRANDS.items():
+            yield repo, user, routine
+
+    def big(self, name, megabytes):
+        path = Path(self.dir.name) / name
+        with path.open('wb') as stream:
+            stream.truncate(int(megabytes * rest.MB))
+        return [{'path': str(path), 'sha256': rest.file_hash(path)}]
+
+    def post(self, platform, repo, user, routine, title='Anchorage put AI on the borough agenda.', media=None, **options):
+        kind = 'video' if routine == 'video' else 'photos'
+        if media is None:
+            media = self.film if kind == 'video' else self.slides[:5 if platform == 'pinterest' else 10]
+        if platform == 'pinterest':
+            options.setdefault('pinterest_board_id', '987654321098765432')
+        return {'repository': repo, 'edition_id': '2026-12-01', 'user': user, 'platform': platform,
+                'placement': 'feed', 'segment_index': 0, 'media_type': kind, 'media': media,
+                'title': title, 'options': dict(options)}
+
+    def test_every_new_platform_builds_for_every_route(self):
+        for platform in rest.NEW_PLATFORMS:
+            for repo, user, routine in self.routes():
+                with self.subTest(platform=platform, repo=repo):
+                    # Fixed late Alaska evening, so every Alaska route schedules for the next day.
+                    late = datetime(2026, 12, 3, 7, 50, tzinfo=timezone.utc)
+                    with patch.object(rest, 'CLOCK', return_value=late):
+                        path, fields, media, identity = rest.build(self.post(platform, repo, user, routine))
+                    self.assertEqual(fields['platform[]'], platform)
+                    self.assertEqual(fields['user'], user)
+                    self.assertEqual(identity['platform'], platform)
+                    if platform != 'threads':
+                        self.assertNotIn('first_comment', fields)
+                    self.assertEqual(path, '/upload' if routine == 'video' else '/upload_photos')
+                    if user == 'alaska_ai':
+                        self.assertTrue(fields['scheduled_date'].endswith('Z'))
+                        self.assertNotIn('async_upload', fields)
+                    else:
+                        self.assertIs(fields['async_upload'], True)
+
+    def test_no_comment_is_ever_sent(self):
+        for platform in rest.NEW_PLATFORMS:
+            if platform == 'threads':
+                continue  # Threads carries the signup link in a reply, see test_signup_link_rides_in_the_reply
+            for repo, user, routine in self.routes():
+                _, fields, _, _ = rest.build(self.post(platform, repo, user, routine, first_comment='More at the site.'))
+                self.assertNotIn('first_comment', fields)
+
+    def test_copy_rules_on_every_new_platform(self):
+        bad = ['Read it at alaskaaihq.com today',
+               'Read it at https://example.org now',
+               'A big day — for Anchorage',
+               'A big day – for Anchorage',
+               'Three things; all new',
+               'The verdict: yes',
+               'A new pattern in Juneau',
+               'The patterns in Juneau',
+               "It's not a pilot, it's a rollout",
+               'The gap in the plan',
+               'Why it matters to Nome',
+               'The borough cannot wait',
+               'The vote was on August 10 in Juneau',
+               'The vote was on 10 August in Juneau',
+               'The vote was on August 10th, 2026 in Juneau',
+               'Tagged @[Alaska](urn:li:organization:1) today',
+               'Grid news #AI #Alaska',
+               '   ']
+        for platform in rest.NEW_PLATFORMS:
+            for repo, user, routine in self.routes():
+                for title in bad:
+                    with self.subTest(platform=platform, title=title), self.assertRaises(ValueError):
+                        rest.build(self.post(platform, repo, user, routine, title=title))
+
+    def test_good_copy_passes(self):
+        for platform in rest.NEW_PLATFORMS:
+            for repo, user, routine in self.routes():
+                tag = '' if platform == 'threads' else ' #AlaskaAI'  # Threads tags topics, never in text
+                rest.build(self.post(platform, repo, user, routine,
+                                     title="The vote is August 10th and it can't slip" + tag))
+                rest.build(self.post(platform, repo, user, routine,
+                                     title='The last vote was August 10th, 2025 in Juneau'))
+
+    def test_text_length_limits(self):
+        for platform, limit in (('threads', 500), ('bluesky', 300), ('pinterest', 100),
+                                ('telegram', 1024), ('discord', 2000)):
+            for repo, user, routine in self.routes():
+                with self.subTest(platform=platform):
+                    rest.build(self.post(platform, repo, user, routine, title='a' * limit))
+                    with self.assertRaises(ValueError):
+                        rest.build(self.post(platform, repo, user, routine, title='a' * (limit + 1)))
+
+    def test_telegram_counts_utf16_units(self):
+        self.assertEqual(rest.copy_length('\U0001F916', 'utf16'), 2)
+        self.assertEqual(rest.copy_length('\U0001F916', 'chars'), 1)
+        for repo, user, routine in self.routes():
+            rest.build(self.post('telegram', repo, user, routine, title='a' * 1022 + '\U0001F916'))
+            with self.assertRaises(ValueError):
+                rest.build(self.post('telegram', repo, user, routine, title='a' * 1023 + '\U0001F916'))
+
+    def test_options_stay_on_their_platform(self):
+        moves = {'threads': {'threads_topic_tag': 'Alaska AI'}, 'bluesky': {'bluesky_tags': 'AlaskaAI'},
+                 'pinterest': {'pinterest_description': 'A plain description'},
+                 'telegram': {'telegram_disable_notification': True},
+                 'discord': {'discord_alt_text': 'The cover slide'}}
+        for repo, user, routine in self.routes():
+            for source, options in moves.items():
+                for platform in (*rest.NEW_PLATFORMS, 'x', 'facebook', 'tiktok'):
+                    if platform == source:
+                        continue
+                    m = self.post(platform, repo, user, routine, **options)
+                    if platform == 'facebook':
+                        m['options']['facebook_page_id'] = '2003130316607965' if user == 'alaska_ai' else '113073681274871'
+                    with self.subTest(source=source, platform=platform), self.assertRaises(ValueError):
+                        rest.build(m)
+
+    def test_overrides_and_unknown_options_refused(self):
+        for platform in rest.NEW_PLATFORMS:
+            for repo, user, routine in self.routes():
+                for key, value in ((platform + '_title', 'Other text'), ('description', 'Other text'),
+                                   ('threads_reply_to_id', '1'), ('telegram_parse_mode', 'HTML'),
+                                   ('bluesky_thread_overflow', True), ('is_ai_generated', True)):
+                    m = self.post(platform, repo, user, routine)
+                    m['options'][key] = value
+                    with self.subTest(platform=platform, key=key), self.assertRaises(ValueError):
+                        rest.build(m)
+
+    def test_no_story_on_new_platforms(self):
+        for platform in rest.NEW_PLATFORMS:
+            for repo, user, routine in self.routes():
+                m = self.post(platform, repo, user, routine)
+                m['placement'] = 'story'
+                with self.assertRaises(ValueError):
+                    rest.build(m)
+
+    def test_pinterest_board_link_and_description(self):
+        for repo, user, routine in self.routes():
+            _, fields, _, _ = rest.build(self.post('pinterest', repo, user, routine,
+                                                   pinterest_description='Anchorage put AI on the borough agenda.'))
+            self.assertEqual(fields['pinterest_link'], 'https://alaskaaihq.com/')
+            self.assertEqual(fields['pinterest_board_id'], '987654321098765432')
+            for board in ('', 'board-name', None):
+                m = self.post('pinterest', repo, user, routine)
+                if board is None:
+                    del m['options']['pinterest_board_id']
+                else:
+                    m['options']['pinterest_board_id'] = board
+                with self.assertRaises(ValueError):
+                    rest.build(m)
+            for options in ({'pinterest_link': 'https://example.org/'},
+                            {'pinterest_description': 'b' * 501},
+                            {'pinterest_description': 'Read it: now'}):
+                with self.assertRaises(ValueError, msg=options):
+                    rest.build(self.post('pinterest', repo, user, routine, **options))
+            rest.build(self.post('pinterest', repo, user, routine, pinterest_link='https://alaskaaihq.com/'))
+
+    def test_pinterest_images(self):
+        for repo, user, routine in self.routes():
+            if routine == 'video':
+                continue
+            with self.assertRaises(ValueError):
+                rest.build(self.post('pinterest', repo, user, routine, media=self.slides[:6]))
+            rest.build(self.post('pinterest', repo, user, routine, media=self.slides[:1]))
+            self.size.side_effect = [(1080, 1350), (1080, 1080)]
+            with self.assertRaises(ValueError):
+                rest.build(self.post('pinterest', repo, user, routine, media=self.slides[:2]))
+            self.size.side_effect = None
+            for box in ((2160, 2700), (500, 1000), (1080, 800)):
+                self.size.return_value = box
+                with self.assertRaises(ValueError, msg=box):
+                    rest.build(self.post('pinterest', repo, user, routine, media=self.slides[:2]))
+            self.size.return_value = (1080, 1350)
+
+    def test_bluesky_gallery_and_alt_text(self):
+        for repo, user, routine in self.routes():
+            if routine == 'video':
+                continue
+            _, fields, _, _ = rest.build(self.post('bluesky', repo, user, routine))
+            self.assertIs(fields['bluesky_gallery'], True)
+            _, fields, _, _ = rest.build(self.post('bluesky', repo, user, routine, media=self.slides[:4]))
+            self.assertNotIn('bluesky_gallery', fields)
+            with self.assertRaises(ValueError):
+                rest.build(self.post('bluesky', repo, user, routine, bluesky_gallery=False))
+            extra = self.slides + self.big('slide-11.jpg', 0.001)
+            with self.assertRaises(ValueError):
+                rest.build(self.post('bluesky', repo, user, routine, media=extra))
+            rest.build(self.post('bluesky', repo, user, routine, media=self.slides[:2],
+                                 bluesky_alt_text='The cover slide||The second slide'))
+            for alt in ('One||Two||Three', 'One||', 'x' * 1001, 'Slide one: the vote'):
+                with self.assertRaises(ValueError, msg=alt):
+                    rest.build(self.post('bluesky', repo, user, routine, media=self.slides[:2], bluesky_alt_text=alt))
+            for tags in ('AlaskaAI,Anchorage', '#AlaskaAI'):
+                rest.build(self.post('bluesky', repo, user, routine, bluesky_tags=tags))
+            for tags in ('Alaska AI', ','.join('t%d' % n for n in range(9)), 'a' * 65):
+                with self.assertRaises(ValueError, msg=tags):
+                    rest.build(self.post('bluesky', repo, user, routine, bluesky_tags=tags))
+
+    def test_threads_options(self):
+        for repo, user, routine in self.routes():
+            rest.build(self.post('threads', repo, user, routine, threads_is_made_with_ai=False))
+            for options in ({'threads_topic_tag': 'alaskaaihq.com'}, {'threads_topic_tag': 'AI & Alaska'},
+                            {'threads_topic_tag': 'Alaska AI'},
+                            {'threads_topic_tag': 'x' * 51}, {'threads_is_made_with_ai': 'yes'}):
+                with self.assertRaises(ValueError, msg=options):
+                    rest.build(self.post('threads', repo, user, routine, **options))
+            m = self.post('threads', repo, user, routine, threads_alt_text='The film opens on the borough assembly')
+            if routine == 'video':
+                rest.build(m)
+            else:
+                with self.assertRaises(ValueError):
+                    rest.build(m)
+
+    def test_image_counts_types_and_sizes(self):
+        for repo, user, routine in self.routes():
+            if routine == 'video':
+                continue
+            webp = Path(self.dir.name) / 'slide.webp'
+            webp.write_bytes(b'webp')
+            with self.assertRaises(ValueError):
+                rest.build(self.post('threads', repo, user, routine,
+                                     media=[{'path': str(webp), 'sha256': rest.file_hash(webp)}]))
+            with self.assertRaises(ValueError):
+                rest.build(self.post('threads', repo, user, routine, media=self.big('huge.jpg', 8.1)))
+            with self.assertRaises(ValueError):
+                rest.build(self.post('telegram', repo, user, routine, media=self.slides + self.big('s11.jpg', 0.001)))
+            with self.assertRaises(ValueError):
+                rest.build(self.post('discord', repo, user, routine,
+                                     media=self.big('a.jpg', 6) + self.big('b.jpg', 5)))
+            rest.build(self.post('discord', repo, user, routine, media=self.big('c.jpg', 4) + self.big('d.jpg', 4),
+                                 discord_alt_text='The cover slide|The second slide'))
+
+    def test_video_limits(self):
+        for repo, user, routine in self.routes():
+            if routine != 'video':
+                continue
+            for platform, too_long in (('threads', 301), ('bluesky', 601), ('pinterest', 901)):
+                self.seconds.return_value = too_long
+                with self.assertRaises(ValueError, msg=platform):
+                    rest.build(self.post(platform, repo, user, routine))
+            self.seconds.return_value = 3.5
+            with self.assertRaises(ValueError):
+                rest.build(self.post('pinterest', repo, user, routine))
+            self.seconds.return_value = 140.0
+            for platform in rest.NEW_PLATFORMS:
+                rest.build(self.post(platform, repo, user, routine))
+            with self.assertRaises(ValueError):
+                rest.build(self.post('discord', repo, user, routine, media=self.big('film-11.mp4', 10.5)))
+            rest.build(self.post('telegram', repo, user, routine, media=self.big('film-49.mp4', 49)))
+            with self.assertRaises(ValueError):
+                rest.build(self.post('telegram', repo, user, routine, media=self.big('film-51.mp4', 51)))
+            mkv = Path(self.dir.name) / 'film.mkv'
+            mkv.write_bytes(b'mkv')
+            with self.assertRaises(ValueError):
+                rest.build(self.post('threads', repo, user, routine,
+                                     media=[{'path': str(mkv), 'sha256': rest.file_hash(mkv)}]))
+            with patch.object(rest, 'media_seconds', side_effect=ValueError('Threads video duration could not be probed')):
+                with self.assertRaises(ValueError):
+                    rest.build(self.post('threads', repo, user, routine))
+
+    def test_receipts_keep_new_platform_permalinks(self):
+        for url in ('https://www.threads.com/@alaskaaihq/post/DAbc', 'https://bsky.app/profile/alaskaaihq.com/post/3k',
+                    'https://www.pinterest.com/pin/123456/', 'https://t.me/alaskaai/42',
+                    'https://discord.com/channels/1/2/3'):
+            info = {'state': 'ACCEPTED', 'response': {'results': {'any': {'platform_post_id': '42', 'post_url': url}}}}
+            self.assertEqual(rest.compact_receipt(info)['post_url'], url)
+
+
+    # Threads: the brand topic tag, no hashtag or link in the post, the signup link in a reply.
+    def test_brand_topic_tag_is_fixed(self):
+        for repo, user, routine in self.routes():
+            _, fields, _, _ = rest.build(self.post('threads', repo, user, routine))
+            tag = 'Alaska' if user == 'alaska_ai' else 'Texas'
+            self.assertEqual(fields['threads_topic_tag'], tag)
+            rest.build(self.post('threads', repo, user, routine, threads_topic_tag=tag))
+            other = 'Texas' if tag == 'Alaska' else 'Alaska'
+            with self.assertRaises(ValueError):
+                rest.build(self.post('threads', repo, user, routine, threads_topic_tag=other))
+
+    def test_no_hashtag_in_threads_text(self):
+        for repo, user, routine in self.routes():
+            with self.assertRaises(ValueError):
+                rest.build(self.post('threads', repo, user, routine, title='Anchorage put AI on the agenda #AlaskaAI'))
+            rest.build(self.post('bluesky', repo, user, routine, title='Anchorage put AI on the agenda #AlaskaAI'))
+
+    def test_signup_link_rides_in_the_reply(self):
+        for repo, user, routine in self.routes():
+            _, fields, _, _ = rest.build(self.post('threads', repo, user, routine))
+            if user == 'alaska_ai':
+                self.assertEqual(fields['first_comment'], rest.SUBSCRIBE_CTA % 'th')
+                self.assertNotIn('http', fields['title'])
+                good = 'Track every Alaska AI decision https://alaskaaihq.com/decisions/'
+                bad = ('More at https://example.org/', 'Two links https://alaskaaihq.com/ https://alaskaaihq.com/a/',
+                       'No link here', 'Read it: https://alaskaaihq.com/', 'Why it matters https://alaskaaihq.com/')
+            else:
+                self.assertNotIn('first_comment', fields)
+                good = 'Read the full record https://texasaidocket.com/'
+                bad = ('More at https://alaskaaihq.com/', 'Read it: https://texasaidocket.com/')
+            _, fields, _, _ = rest.build(self.post('threads', repo, user, routine, first_comment=good))
+            self.assertEqual(fields['first_comment'], good)
+            for reply in bad:
+                with self.subTest(reply=reply), self.assertRaises(ValueError):
+                    rest.build(self.post('threads', repo, user, routine, first_comment=reply))
+
+
+class ConnectedTests(unittest.TestCase):
+    """The read-only check that gates the new platforms. Unclear means not connected."""
+
+    def users(self, accounts, **profile):
+        return {'success': True, 'profiles': [{'username': 'other', 'social_accounts': {p: {'handle': 'x'} for p in rest.NEW_PLATFORMS}},
+                                              {'username': 'alaska_ai', 'social_accounts': accounts, **profile}]}
+
+    def test_connected_and_not_connected_shapes(self):
+        accounts = {'threads': {'handle': 'alaskaaihq'}, 'bluesky': '', 'pinterest': None,
+                    'telegram': 'bot-connection-key', 'discord': {'handle': 'hook', 'reauth_required': True}}
+        status = rest.new_platform_status(self.users(accounts), 'alaska_ai')
+        self.assertEqual(status['threads'], {'state': 'CONNECTED'})
+        self.assertEqual(status['telegram'], {'state': 'CONNECTED'})
+        for platform in ('bluesky', 'pinterest', 'discord'):
+            self.assertEqual(status[platform]['state'], 'NOT_CONNECTED', platform)
+        status = rest.new_platform_status(self.users({}), 'alaska_ai')
+        self.assertTrue(all(v['state'] == 'NOT_CONNECTED' for v in status.values()))
+        status = rest.new_platform_status(self.users({'threads': {'handle': 'a'}}, reauth_required=True), 'alaska_ai')
+        self.assertEqual(status['threads']['state'], 'NOT_CONNECTED')
+        for broken in (None, {}, {'profiles': 'x'}, {'profiles': [{'username': 'alaska_ai'}] * 2}):
+            status = rest.new_platform_status(broken, 'alaska_ai')
+            self.assertTrue(all(v['state'] == 'NOT_CONNECTED' for v in status.values()))
+
+    def test_pinterest_board_pick(self):
+        users = self.users({'pinterest': {'handle': 'alaskaaihq'}})
+        cases = [({'boards': [{'id': '11', 'name': 'Recipes'}, {'id': '22', 'name': 'Alaska.AI'}]}, '22'),
+                 ({'boards': [{'id': '33', 'name': 'Alaska AI Daily'}, {'id': '44', 'name': 'Other'}]}, '33'),
+                 ({'boards': [{'id': '55', 'name': 'Alaska AI'}, {'id': '66', 'name': 'Alaska AI Daily'}]}, '55')]
+        for boards, board_id in cases:
+            status = rest.new_platform_status(users, 'alaska_ai', boards)
+            self.assertEqual(status['pinterest']['state'], 'CONNECTED')
+            self.assertEqual(status['pinterest']['board_id'], board_id)
+        for boards in (None, {'boards': []}, {'boards': [{'id': '11', 'name': 'Recipes'}]},
+                       {'boards': [{'id': '1', 'name': 'Alaska AI'}, {'id': '2', 'name': 'alaska ai'}]},
+                       {'boards': [{'id': 'not-a-number', 'name': 'Alaska AI'}]}):
+            status = rest.new_platform_status(users, 'alaska_ai', boards)
+            self.assertEqual(status['pinterest']['state'], 'NO_BOARD', boards)
+            self.assertIn('reason', status['pinterest'])
+
+    def test_connected_check_only_reads(self):
+        calls = []
+
+        def send(path, *rest_args):
+            calls.append((path, rest_args))
+            if path.startswith('/uploadposts/users'):
+                return 200, self.users({'pinterest': {'handle': 'a'}, 'threads': {'handle': 'a'}})
+            return 200, {'success': True, 'boards': [{'id': '77', 'name': 'Alaska AI'}]}
+        status = rest.connected_status('alaska_ai', send=send)
+        self.assertEqual([c[0] for c in calls], ['/uploadposts/users', '/uploadposts/pinterest/boards?profile=alaska_ai'])
+        self.assertTrue(all(c[1] == () for c in calls))
+        self.assertEqual(status['pinterest']['board_id'], '77')
+        self.assertEqual(status['threads']['state'], 'CONNECTED')
+        calls.clear()
+        rest.connected_status('alaska_ai', send=lambda path: calls.append(path) or (200, self.users({})))
+        self.assertEqual(calls, ['/uploadposts/users'])
+        with self.assertRaises(ValueError):
+            rest.connected_status('alaska_ai', send=lambda path: (401, {'success': False}))
+
+    def test_boards_route_needs_bound_profile(self):
+        rest.read('pinterest-boards', {'profile': 'alaska_ai'}, send=lambda path: (200, {'path': path}))
+        for query in ({}, {'profile': 'someone'}, {'user': 'alaska_ai'}):
+            with self.assertRaises(ValueError):
+                rest.read('pinterest-boards', query, send=lambda *a: self.fail('network'))
+
+
+class PostingWindowTests(unittest.TestCase):
+    """Posting windows (owner, December 2nd, 2026). No provider calls."""
+    from datetime import datetime as _dt, timezone as _tz
+
+    def at(self, iso):
+        return self._dt.fromisoformat(iso.replace('Z', '+00:00'))
+
+    def setUp(self):
+        self.remote = MemoryState()
+        mock = patch.object(rest, 'GitState', return_value=self.remote)
+        mock.start()
+        self.addCleanup(mock.stop)
+
+    def build_at(self, iso, m):
+        with patch.object(rest, 'CLOCK', return_value=self.at(iso)):
+            return rest.build(m)
+
+    def test_every_platform_and_routine_has_a_window(self):
+        import post_windows as pw
+        for platform in ('linkedin', 'facebook', 'instagram', 'tiktok', 'youtube', 'x', *rest.NEW_PLATFORMS):
+            for routine in pw.ROUTINES:
+                self.assertIn('scheduled_date', pw.plan(platform, routine, now=self.at('2026-12-03T07:50:00Z')))
+
+    def test_deck_finished_late_evening_waits_for_next_day_slot(self):
+        # 07:50Z Dec 3 is 10:50 PM Dec 2 in Alaska. LinkedIn deck goes Thursday 11:30 AM AKST.
+        m = manifest('linkedin', 'document', repo='alaskaaicarousels')
+        _, fields, _, identity = self.build_at('2026-12-03T07:50:00Z', m)
+        self.assertEqual(fields['scheduled_date'], '2026-12-03T20:30:00Z')
+        self.assertNotIn('scheduled_date', identity)
+
+    def test_film_after_midnight_takes_same_day_slots(self):
+        # 09:36Z Dec 3 is 12:36 AM Dec 3 in Alaska. X film slot is 9 AM, Instagram noon.
+        _, fields, _, _ = self.build_at('2026-12-03T09:36:00Z', manifest('instagram', repo='alaska-ai-weekly'))
+        self.assertEqual(fields['scheduled_date'], '2026-12-03T21:00:00Z')
+        self.assertNotIn('async_upload', fields)
+
+    def test_weekend_slot_differs_where_evidence_says(self):
+        # Saturday Dec 5, 2026. LinkedIn deck weekend slot is 9 AM AKST.
+        m = manifest('linkedin', 'document', repo='alaskaaicarousels')
+        _, fields, _, _ = self.build_at('2026-12-05T08:00:00Z', m)
+        self.assertEqual(fields['scheduled_date'], '2026-12-05T18:00:00Z')
+
+    def test_late_daytime_run_posts_now_not_tomorrow(self):
+        # 1 PM AKST Dec 3, after the 9 AM X film slot. Posting now beats colliding with tomorrow's film.
+        _, fields, _, _ = self.build_at('2026-12-03T22:00:00Z', manifest('facebook', repo='alaska-ai-weekly'))
+        self.assertNotIn('scheduled_date', fields)
+        self.assertIs(fields['async_upload'], True)
+
+    def test_quick_evening_run_never_posts_at_night(self):
+        # The film routine fires 8:01 PM AKST. Finishing at 8:45 PM, every slot waits for tomorrow.
+        import post_windows as pw
+        for platform in pw.WINDOWS:
+            planned = pw.plan(platform, 'video', now=self.at('2026-12-03T05:45:00Z'))
+            self.assertTrue(planned['scheduled_date'] >= '2026-12-03T15:00:00Z', platform)
+
+    def test_story_segments_stay_in_order(self):
+        times = []
+        for index in range(3):
+            m = manifest('instagram', placement='story', repo='alaska-ai-weekly')
+            m['segment_index'] = index
+            m['options'] = {}
+            times.append(self.build_at('2026-12-03T09:36:00Z', m)[1]['scheduled_date'])
+        self.assertEqual(times, sorted(times))
+        self.assertEqual(len(set(times)), 3)
+
+    def test_news_slots_only_for_the_deck_repo(self):
+        m = manifest('instagram', repo='alaskaaicarousels')
+        m['slot'] = 'news'
+        _, fields, _, _ = self.build_at('2026-12-03T09:36:00Z', m)
+        self.assertEqual(fields['scheduled_date'], '2026-12-03T19:00:00Z')
+        m['slot'] = 'news_2'
+        _, fields, _, _ = self.build_at('2026-12-03T09:36:00Z', m)
+        self.assertEqual(fields['scheduled_date'], '2026-12-03T21:30:00Z')
+        film = manifest('instagram', repo='alaska-ai-weekly')
+        film['slot'] = 'news'
+        with self.assertRaises(ValueError):
+            rest.build(film)
+
+    def test_texas_is_untouched(self):
+        _, fields, _, _ = self.build_at('2026-12-03T07:50:00Z', manifest('facebook'))
+        self.assertNotIn('scheduled_date', fields)
+        self.assertIs(fields['async_upload'], True)
+
+    def test_manifest_cannot_pick_its_own_time(self):
+        m = manifest('instagram', repo='alaska-ai-weekly')
+        m['options'] = {'scheduled_date': '2026-12-03T05:00:00Z'}
+        with self.assertRaises(ValueError):
+            rest.build(m)
+
+    def test_scheduled_receipt_keeps_job_and_time(self):
+        with tempfile.TemporaryDirectory() as d:
+            with patch.object(rest, 'CLOCK', return_value=self.at('2026-12-03T07:50:00Z')):
+                result = rest.upload(manifest('tiktok', repo='alaska-ai-weekly'),
+                                     d, send=lambda *a: (202, {'job_id': 'j1', 'request_id': 'r1'}))
+            self.assertEqual(result['scheduled_date'], '2026-12-04T00:00:00Z')
+            saved = list(self.remote.results.values())[0]
+            self.assertEqual(saved['scheduled_date'], '2026-12-04T00:00:00Z')
+            self.assertEqual(saved['job_id'], 'j1')
+
+    def test_daylight_time_shifts_utc(self):
+        import post_windows as pw
+        # July 1, 2027 is AKDT (UTC-8): the 9 AM X film slot is 17:00Z.
+        self.assertEqual(pw.plan('x', 'video', now=self.at('2027-07-01T09:00:00Z'))['scheduled_date'],
+                         '2027-07-01T17:00:00Z')
 
 
 if __name__ == '__main__':

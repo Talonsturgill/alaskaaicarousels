@@ -1,19 +1,19 @@
 {
- "generated": "2026-12-01T23:21:48Z",
- "for_date": "2026-12-01",
+ "generated": "2026-12-02T16:35:31Z",
+ "for_date": "2026-12-02",
  "sources": {
   "opn_rss": {
    "ok": true,
    "items": 100,
-   "newest_id": 226068
+   "newest_id": 226075
   },
   "opn_view": {
-   "fetched": 10,
-   "attachments": 16,
+   "fetched": 0,
+   "attachments": 0,
    "blocked": false,
    "attachments_blocked": false
   },
-  "opn_pending": 2,
+  "opn_pending": 0,
   "checkbook_rows_updated": "2026-12-01",
   "checkbook": {
    "ok": true,
@@ -24,6 +24,13 @@
  "failed": [],
  "notices": [],
  "checked_ids": [
+  226075,
+  226074,
+  226073,
+  226072,
+  226071,
+  226070,
+  226069,
   226068,
   226067,
   226066,
@@ -57,6 +64,7 @@
   226038,
   226037,
   226036,
+  226035,
   226034,
   226033,
   226032,
@@ -123,6 +131,7 @@
   225968,
   225967,
   225966,
+  225965,
   225964,
   225963,
   225962,
@@ -139,37 +148,16 @@
   225942,
   225941,
   225940,
+  225938,
   225937,
   225936,
   225935,
+  225884,
   225841,
   225616,
   224992
  ],
- "pending": [
-  {
-   "id": 225965,
-   "title": "ITB 27-VSW-MYU-034 Flush Tank and Haul Systems (FTH) Repairs for 8 Homes",
-   "category": "Procurement",
-   "published": "Mon, 23 Nov 2026 00:00 -0900",
-   "event_date": "Mon, 14 Dec 2026 14:00 -0900",
-   "description": "The State of Alaska, Department of Environmental Conservation, Village Safe Water Program (department) is&nbsp;soliciting bids for the one-time purchase of various lumber, siding, roofing and insulation materials and supplies for Mekoryuk, Alaska. See the ITB for further details.Important Notice: If you receive this solicitation from the State&rsquo;s Online Public Notice website you must register&nbsp;with the procurement officer to receive subsequent amendments. Registration must be in writing......",
-   "feed_tier": null,
-   "feed_terms": [],
-   "queued": "2026-11-30"
-  },
-  {
-   "id": 225938,
-   "title": "SEF2503 Tracked Drill Rig & Tracked Flatbed",
-   "category": "Procurement",
-   "published": "Fri, 20 Nov 2026 00:00 -0900",
-   "event_date": "",
-   "description": "The Department of Transportation &amp; Public Facilities, HQ State Equipment Fleet, is soliciting bids for a Tracked Drill Rig and a Tracked Flatbed. This is a rebid of SEF2495 in which no bids were received.Request for Amendments Due: December 4, 2026 @ 2:30 PMBid Opening Date: December 14, 2026 @ 2:30 PMCopies may also be obtained by contacting Kristi Futrel, HQ SEF, 5420 Dr. MLK Jr. Avenue, Anchorage, AK 99507. Phone 907.269.0793.BIDDERS/OFFERORS WITH DISABILITIES: The State of Alaska complie......",
-   "feed_tier": null,
-   "feed_terms": [],
-   "queued": "2026-11-30"
-  }
- ],
+ "pending": [],
  "payments": [
   {
    "key": "79216d0d6c050cc0",
@@ -469,88 +457,12 @@
    "first_seen": "2026-11-30"
   }
  ],
- "candidates": [
-  {
-   "type": "unread_notice",
-   "id": 225965,
-   "tier": "unread",
-   "title": "ITB 27-VSW-MYU-034 Flush Tank and Haul Systems (FTH) Repairs for 8 Homes",
-   "category": "Procurement",
-   "url": "http://notice.alaska.gov/225965",
-   "terms": [],
-   "first_seen": "2026-11-30"
-  },
-  {
-   "type": "unread_notice",
-   "id": 225938,
-   "tier": "unread",
-   "title": "SEF2503 Tracked Drill Rig & Tracked Flatbed",
-   "category": "Procurement",
-   "url": "http://notice.alaska.gov/225938",
-   "terms": [],
-   "first_seen": "2026-11-30"
-  },
-  {
-   "type": "payments",
-   "tier": "strong",
-   "vendor": "Insight Public Sector Inc",
-   "department": "Department of Education and Early Development",
-   "description": "FY27 AI Ready Program- Minecraft Licenses",
-   "count": 1,
-   "total": 498946.9,
-   "first": "2026-11-18",
-   "last": "2026-11-18",
-   "keys": [
-    "102e42e4f9ae5707"
-   ],
-   "terms": [
-    "AI"
-   ],
-   "first_seen": "2026-12-01"
-  },
-  {
-   "type": "payments",
-   "tier": "strong",
-   "vendor": "Catherin Polushkin",
-   "department": "Legislature",
-   "description": "S26-10217 AI CONF 9/28/26 PAQ/ANC/PAQ POLUSHKIN",
-   "count": 2,
-   "total": 244.6,
-   "first": "2026-11-04",
-   "last": "2026-11-04",
-   "keys": [
-    "e6d035454b887d79",
-    "5521ad0dff975a69"
-   ],
-   "terms": [
-    "AI"
-   ],
-   "first_seen": "2026-12-01"
-  },
-  {
-   "type": "payments",
-   "tier": "strong",
-   "vendor": "Ryan Mckee",
-   "department": "Legislature",
-   "description": "S26-10213 AI CONF 9/28/26 WWA/ANC/WWA MCKEE",
-   "count": 1,
-   "total": 72.96,
-   "first": "2026-10-27",
-   "last": "2026-10-27",
-   "keys": [
-    "65017db386b29ab9"
-   ],
-   "terms": [
-    "AI"
-   ],
-   "first_seen": "2026-11-30"
-  }
- ],
+ "candidates": [],
  "counted": {
   "notices": 0,
   "payments": 18,
-  "candidates": 5,
-  "strong_candidates": 3,
-  "unread_notices": 2
+  "candidates": 0,
+  "strong_candidates": 0,
+  "unread_notices": 0
  }
 }

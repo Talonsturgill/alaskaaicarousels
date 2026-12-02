@@ -1,0 +1,461 @@
+{
+ "run_date": "2026-12-01",
+ "story": "Alaska DEED paid Insight Public Sector Inc $498,946.90 for FY27 AI Ready Program Minecraft licenses, a program it tells schools is free to them",
+ "claims": [
+  {
+   "id": "C01",
+   "claim": "The Alaska Department of Education and Early Development paid Insight Public Sector Inc $498,946.90 in a single checkbook transaction.",
+   "value": "$498,946.90",
+   "verbatim": "\"department_name\":\"Department of Education and Early Development\" ... \"vendor_name\":\"Insight Public Sector Inc\" ... \"amount\":\"498946.90\"",
+   "source_url": "https://stateofalaska.data.socrata.com/d/qdjq-crxc",
+   "source_outlet": "Checkbook Alaska (State of Alaska)",
+   "source_is_primary": true,
+   "date_of_source": "2026-11-18",
+   "fetched": true,
+   "confidence": 0.96,
+   "notes": ""
+  },
+  {
+   "id": "C02",
+   "claim": "The checkbook records the payment as issued on November 18th, 2026.",
+   "value": "November 18th",
+   "verbatim": "\"transaction_date\":\"2026-11-18T00:00:00.000\" ... \"issue_date\":\"2026-11-18T00:00:00.000\"",
+   "source_url": "https://stateofalaska.data.socrata.com/d/qdjq-crxc",
+   "source_outlet": "Checkbook Alaska (State of Alaska)",
+   "source_is_primary": true,
+   "date_of_source": "2026-11-18",
+   "fetched": true,
+   "confidence": 0.95,
+   "notes": ""
+  },
+  {
+   "id": "C03",
+   "claim": "The vendor invoice behind the payment is dated November 3rd, 2026.",
+   "value": "November 3rd",
+   "verbatim": "\"invoice_number\":\"1101440376\",\"invoice_date\":\"2026-11-03T00:00:00.000\"",
+   "source_url": "https://stateofalaska.data.socrata.com/d/qdjq-crxc",
+   "source_outlet": "Checkbook Alaska (State of Alaska)",
+   "source_is_primary": true,
+   "date_of_source": "2026-11-18",
+   "fetched": true,
+   "confidence": 0.93,
+   "notes": ""
+  },
+  {
+   "id": "C04",
+   "claim": "The checkbook describes the payment as \"FY27 AI Ready Program- Minecraft Licenses\".",
+   "value": "FY27 AI Ready Program- Minecraft Licenses",
+   "verbatim": "\"description\":\"FY27 AI Ready Program- Minecraft Licenses\"",
+   "source_url": "https://stateofalaska.data.socrata.com/d/qdjq-crxc",
+   "source_outlet": "Checkbook Alaska (State of Alaska)",
+   "source_is_primary": true,
+   "date_of_source": "2026-11-18",
+   "fetched": true,
+   "confidence": 0.97,
+   "notes": "The row's fy field reads 2026 with period 11; do not build a claim on it."
+  },
+  {
+   "id": "C05",
+   "claim": "The payment was charged to DEED's Teaching and Learning Support division.",
+   "value": "Teaching and Learning Support",
+   "verbatim": "\"division\":\"DTLS\",\"division_name\":\"Teaching and Learning Support\"",
+   "source_url": "https://stateofalaska.data.socrata.com/d/qdjq-crxc",
+   "source_outlet": "Checkbook Alaska (State of Alaska)",
+   "source_is_primary": true,
+   "date_of_source": "2026-11-18",
+   "fetched": true,
+   "confidence": 0.95,
+   "notes": ""
+  },
+  {
+   "id": "C06",
+   "claim": "The payment was drawn from the state General Fund.",
+   "value": "General Fund",
+   "verbatim": "\"fund\":\"1004\",\"fund_name\":\"General Fund\"",
+   "source_url": "https://stateofalaska.data.socrata.com/d/qdjq-crxc",
+   "source_outlet": "Checkbook Alaska (State of Alaska)",
+   "source_is_primary": true,
+   "date_of_source": "2026-11-18",
+   "fetched": true,
+   "confidence": 0.95,
+   "notes": ""
+  },
+  {
+   "id": "C07",
+   "claim": "The checkbook codes the license payment as Information Technology Consulting.",
+   "value": "Information Technology Consulting",
+   "verbatim": "\"expense_type\":\"Information Technology Consulting\"",
+   "source_url": "https://stateofalaska.data.socrata.com/d/qdjq-crxc",
+   "source_outlet": "Checkbook Alaska (State of Alaska)",
+   "source_is_primary": true,
+   "date_of_source": "2026-11-18",
+   "fetched": true,
+   "confidence": 0.93,
+   "notes": "Report as how the row is coded, not as a misclassification."
+  },
+  {
+   "id": "C08",
+   "claim": "The checkbook lists the vendor's address state as Texas.",
+   "value": "TX",
+   "verbatim": "\"vendor_name\":\"Insight Public Sector Inc\",\"state\":\"TX\"",
+   "source_url": "https://stateofalaska.data.socrata.com/d/qdjq-crxc",
+   "source_outlet": "Checkbook Alaska (State of Alaska)",
+   "source_is_primary": true,
+   "date_of_source": "2026-11-18",
+   "fetched": true,
+   "confidence": 0.85,
+   "notes": "A checkbook field, not proof of headquarters."
+  },
+  {
+   "id": "C09",
+   "claim": "A DEED bulletin dated May 20th, 2025 announced AI Ready Skills as available at no cost for Alaska public schools.",
+   "value": "NO COST",
+   "verbatim": "AI Ready Skills – Available now at NO COST for Alaska Public Schools",
+   "source_url": "https://content.govdelivery.com/accounts/AKDEED/bulletins/3e04b9c",
+   "source_outlet": "Alaska DEED Information Exchange (GovDelivery)",
+   "source_is_primary": true,
+   "date_of_source": "2025-05-20",
+   "fetched": true,
+   "confidence": 0.95,
+   "notes": "Framing: free to schools while the state pays is consistent; present it as who pays, not as DEED saying something false."
+  },
+  {
+   "id": "C10",
+   "claim": "The DEED bulletin invited teachers to request a free teacher account at aireadyskills.com.",
+   "value": "free teacher account",
+   "verbatim": "Find out more and request your free teacher account at https://aireadyskills.com.",
+   "source_url": "https://content.govdelivery.com/accounts/AKDEED/bulletins/3e04b9c",
+   "source_outlet": "Alaska DEED Information Exchange (GovDelivery)",
+   "source_is_primary": true,
+   "date_of_source": "2025-05-20",
+   "fetched": true,
+   "confidence": 0.94,
+   "notes": ""
+  },
+  {
+   "id": "C11",
+   "claim": "DEED says AI Ready Skills uses Minecraft Education.",
+   "value": "Minecraft Education",
+   "verbatim": "The program is easy-to-teach and uses Minecraft Education to immerse students in a fun and engaging learning environment.",
+   "source_url": "https://content.govdelivery.com/accounts/AKDEED/bulletins/3e04b9c",
+   "source_outlet": "Alaska DEED Information Exchange (GovDelivery)",
+   "source_is_primary": true,
+   "date_of_source": "2025-05-20",
+   "fetched": true,
+   "confidence": 0.95,
+   "notes": ""
+  },
+  {
+   "id": "C12",
+   "claim": "AI Ready Skills is made up of four units covering an introduction to AI, data, coding and responsible AI.",
+   "value": "4 units",
+   "verbatim": "the credential program is comprised of 4 units – Introduction to AI, Exploring Data and AI, Coding and AI and Practicing Responsible AI.",
+   "source_url": "https://content.govdelivery.com/accounts/AKDEED/bulletins/3e04b9c",
+   "source_outlet": "Alaska DEED Information Exchange (GovDelivery)",
+   "source_is_primary": true,
+   "date_of_source": "2025-05-20",
+   "fetched": true,
+   "confidence": 0.95,
+   "notes": ""
+  },
+  {
+   "id": "C13",
+   "claim": "Students in AI Ready Skills prove their skills through assessments that include a capstone credential exam.",
+   "value": "capstone credential exam",
+   "verbatim": "prove their skills by undertaking both formative and summative assessments including a capstone credential exam.",
+   "source_url": "https://content.govdelivery.com/accounts/AKDEED/bulletins/3e04b9c",
+   "source_outlet": "Alaska DEED Information Exchange (GovDelivery)",
+   "source_is_primary": true,
+   "date_of_source": "2025-05-20",
+   "fetched": true,
+   "confidence": 0.94,
+   "notes": ""
+  },
+  {
+   "id": "C14",
+   "claim": "ISTE's seal review names Prodigy Learning as the organization behind AI Ready Skills.",
+   "value": "Prodigy Learning",
+   "verbatim": "Product: AI Ready Skills Product Type: Assessment Tool Organization: Prodigy Learning",
+   "source_url": "https://cms-live-media.iste.org/iste-seal/reports/AI_Ready_Skills_ISTE_Seal_Findings_Report_2026.pdf",
+   "source_outlet": "ISTE",
+   "source_is_primary": true,
+   "date_of_source": "2025-05-01",
+   "fetched": true,
+   "confidence": 0.93,
+   "notes": ""
+  },
+  {
+   "id": "C15",
+   "claim": "ISTE awarded AI Ready Skills its ISTE Seal in May 2025.",
+   "value": "May 2025",
+   "verbatim": "Organization: Prodigy Learning Date of Award: May 2025",
+   "source_url": "https://cms-live-media.iste.org/iste-seal/reports/AI_Ready_Skills_ISTE_Seal_Findings_Report_2026.pdf",
+   "source_outlet": "ISTE",
+   "source_is_primary": true,
+   "date_of_source": "2025-05-01",
+   "fetched": true,
+   "confidence": 0.9,
+   "notes": ""
+  },
+  {
+   "id": "C16",
+   "claim": "DEED's virtual learning page lists AI Ready Skills for grades 6 to 8.",
+   "value": "Grades 6-8",
+   "verbatim": "AI Ready Skills ... Grades 6-8",
+   "source_url": "https://education.alaska.gov/virtual-learning-consortium/in-person-instruction",
+   "source_outlet": "Alaska DEED Virtual Learning Consortium",
+   "source_is_primary": true,
+   "date_of_source": "2026-12-01",
+   "fetched": true,
+   "confidence": 0.88,
+   "notes": ""
+  },
+  {
+   "id": "C17",
+   "claim": "DEED's virtual learning page says licenses for AI Ready Skills are provided by DEED.",
+   "value": "Licenses are provided by DEED",
+   "verbatim": "Licenses are provided by DEED.",
+   "source_url": "https://education.alaska.gov/virtual-learning-consortium/in-person-instruction",
+   "source_outlet": "Alaska DEED Virtual Learning Consortium",
+   "source_is_primary": true,
+   "date_of_source": "2026-12-01",
+   "fetched": true,
+   "confidence": 0.88,
+   "notes": ""
+  },
+  {
+   "id": "C18",
+   "claim": "DEED reports 237 Coding in Minecraft school licenses deployed across Alaska in 2022-23.",
+   "value": "237 school licenses",
+   "verbatim": "237 School Licenses Deployed across Alaska",
+   "source_url": "https://education.alaska.gov/computer-science",
+   "source_outlet": "Alaska DEED Computer Science",
+   "source_is_primary": true,
+   "date_of_source": "2026-12-01",
+   "fetched": true,
+   "confidence": 0.9,
+   "notes": ""
+  },
+  {
+   "id": "C19",
+   "claim": "DEED distributed 543 new Minecraft Education student licenses in 2022-23.",
+   "value": "543 student licenses",
+   "verbatim": "543 new Minecraft in Education student licenses distributed by DEED",
+   "source_url": "https://education.alaska.gov/computer-science",
+   "source_outlet": "Alaska DEED Computer Science",
+   "source_is_primary": true,
+   "date_of_source": "2026-12-01",
+   "fetched": true,
+   "confidence": 0.9,
+   "notes": ""
+  },
+  {
+   "id": "C20",
+   "claim": "In 2022-23, 65 Alaska teachers completed DEED's six-hour Coding in Minecraft professional learning.",
+   "value": "65 teachers",
+   "verbatim": "225 teachers signed up for information sessions and 65 of the teachers completed the 6-hour professional learning.",
+   "source_url": "https://education.alaska.gov/computer-science",
+   "source_outlet": "Alaska DEED Computer Science",
+   "source_is_primary": true,
+   "date_of_source": "2026-12-01",
+   "fetched": true,
+   "confidence": 0.9,
+   "notes": ""
+  },
+  {
+   "id": "C21",
+   "claim": "A DEED bulletin dated November 5th, 2024 said Cyber in Minecraft was available to Alaska public schools at no cost.",
+   "value": "no cost",
+   "verbatim": "the Cyber in Minecraft credential program is available to public schools across Alaska at no cost.",
+   "source_url": "https://content.govdelivery.com/accounts/AKDEED/bulletins/3c0480e",
+   "source_outlet": "Alaska DEED Information Exchange (GovDelivery)",
+   "source_is_primary": true,
+   "date_of_source": "2024-11-05",
+   "fetched": true,
+   "confidence": 0.93,
+   "notes": ""
+  },
+  {
+   "id": "C22",
+   "claim": "Washington funded its statewide IT Academy at $3,004,000 in fiscal year 2025.",
+   "value": "$3,004,000",
+   "verbatim": "2025 $3,004,000 $3,003,999",
+   "source_url": "https://ospi.k12.wa.us/sites/default/files/2026-11/fy26-proviso-report-bk1-statewide-it-academy.pdf",
+   "source_outlet": "Washington Office of Superintendent of Public Instruction",
+   "source_is_primary": true,
+   "date_of_source": "2026-11-01",
+   "fetched": true,
+   "confidence": 0.9,
+   "notes": "Washington's program covers Coding in Minecraft and certification, not only AI Ready Skills, so it is a comparison and not the same contract."
+  },
+  {
+   "id": "C23",
+   "claim": "Washington appropriated $1,500,000 for the IT Academy in fiscal year 2026.",
+   "value": "$1,500,000",
+   "verbatim": "$1,500,000 of the general fund—state appropriation for fiscal year 2026 is provided solely for a statewide information technology academy program.",
+   "source_url": "https://ospi.k12.wa.us/sites/default/files/2026-11/fy26-proviso-report-bk1-statewide-it-academy.pdf",
+   "source_outlet": "Washington Office of Superintendent of Public Instruction",
+   "source_is_primary": true,
+   "date_of_source": "2026-11-01",
+   "fetched": true,
+   "confidence": 0.92,
+   "notes": ""
+  },
+  {
+   "id": "C24",
+   "claim": "Washington spent $1,305,483 on the IT Academy in fiscal year 2026.",
+   "value": "$1,305,483",
+   "verbatim": "2026 $1,500,000 $1,305,483",
+   "source_url": "https://ospi.k12.wa.us/sites/default/files/2026-11/fy26-proviso-report-bk1-statewide-it-academy.pdf",
+   "source_outlet": "Washington Office of Superintendent of Public Instruction",
+   "source_is_primary": true,
+   "date_of_source": "2026-11-01",
+   "fetched": true,
+   "confidence": 0.9,
+   "notes": ""
+  },
+  {
+   "id": "C25",
+   "claim": "Washington's IT Academy funding ended July 1st, 2026.",
+   "value": "July 1st, 2026",
+   "verbatim": "Beginning July 1, 2026, the funding ended and OSPI will no longer implement this purchase agreement.",
+   "source_url": "https://ospi.k12.wa.us/sites/default/files/2026-11/fy26-proviso-report-bk1-statewide-it-academy.pdf",
+   "source_outlet": "Washington Office of Superintendent of Public Instruction",
+   "source_is_primary": true,
+   "date_of_source": "2026-11-01",
+   "fetched": true,
+   "confidence": 0.93,
+   "notes": ""
+  },
+  {
+   "id": "C26",
+   "claim": "Washington's IT Academy reached 209 school districts in the 2025-26 school year.",
+   "value": "209 districts",
+   "verbatim": "Number of School Districts:  209",
+   "source_url": "https://ospi.k12.wa.us/sites/default/files/2026-11/fy26-proviso-report-bk1-statewide-it-academy.pdf",
+   "source_outlet": "Washington Office of Superintendent of Public Instruction",
+   "source_is_primary": true,
+   "date_of_source": "2026-11-01",
+   "fetched": true,
+   "confidence": 0.9,
+   "notes": ""
+  },
+  {
+   "id": "C27",
+   "claim": "Washington's IT Academy started 567 licenses in the 2025-26 school year.",
+   "value": "567 licenses",
+   "verbatim": "Number of Licenses Started:  567",
+   "source_url": "https://ospi.k12.wa.us/sites/default/files/2026-11/fy26-proviso-report-bk1-statewide-it-academy.pdf",
+   "source_outlet": "Washington Office of Superintendent of Public Instruction",
+   "source_is_primary": true,
+   "date_of_source": "2026-11-01",
+   "fetched": true,
+   "confidence": 0.9,
+   "notes": "Do not compute a per-license cost; the report doesn't define a license."
+  },
+  {
+   "id": "C28",
+   "claim": "OSPI reports 133 Washington educators took Coding in Minecraft Educator or AI Ready Skills Certified Educator training in fiscal 2026.",
+   "value": "133 educators",
+   "verbatim": "133 K-12 educators participated in Coding in Minecraft Educator or AI Ready Skills Certified Educator trainings during the length of the fiscal year program.",
+   "source_url": "https://ospi.k12.wa.us/sites/default/files/2026-11/fy26-proviso-report-bk1-statewide-it-academy.pdf",
+   "source_outlet": "Washington Office of Superintendent of Public Instruction",
+   "source_is_primary": true,
+   "date_of_source": "2026-11-01",
+   "fetched": true,
+   "confidence": 0.9,
+   "notes": ""
+  },
+  {
+   "id": "C29",
+   "claim": "DEED's AI framework presentation to the State Board lists seven guiding principles.",
+   "value": "seven guiding principles",
+   "verbatim": "Our Guiding Principles Human-Centered Fair Access Transparency Oversight Security Ethical Use Cultural Responsiveness",
+   "source_url": "https://education.alaska.gov/State_Board/october-2025/9.2_AI_Framework_SBE_Presentation_v2.pdf",
+   "source_outlet": "Alaska DEED",
+   "source_is_primary": true,
+   "date_of_source": "2025-10-01",
+   "fetched": true,
+   "confidence": 0.88,
+   "notes": ""
+  },
+  {
+   "id": "C30",
+   "claim": "DEED's AI framework presentation lists a six-member AI Advisory Committee.",
+   "value": "six members",
+   "verbatim": "AI Advisory Committee Name Position Organization Bill Burr ... Katie Oliver ... Masoumeh Heidari Kapourchali, Ph.D. ... Matthew Calhoun, Ph.D. ... Nicole Fuerst ... Walter Barnes",
+   "source_url": "https://education.alaska.gov/State_Board/october-2025/9.2_AI_Framework_SBE_Presentation_v2.pdf",
+   "source_outlet": "Alaska DEED",
+   "source_is_primary": true,
+   "date_of_source": "2025-10-01",
+   "fetched": true,
+   "confidence": 0.85,
+   "notes": ""
+  }
+ ],
+ "killed": [
+  {
+   "claim": "The DEED payment is the only checkbook line matching AI READY or MINECRAFT.",
+   "why": "Query README not located by the checker; exhaustiveness not proven to it."
+  },
+  {
+   "claim": "An individual AI Ready Skills exam costs $100.",
+   "why": "Vendor page returned an empty body twice."
+  },
+  {
+   "claim": "Alaska enrollment denominator.",
+   "why": "No enrollment page fetched."
+  },
+  {
+   "claim": "How many licenses or students the $498,946.90 covers.",
+   "why": "No source states a seat or license count; any per-student cost would be invented."
+  },
+  {
+   "claim": "DEED told schools the program is free while that was untrue.",
+   "why": "No cost to schools and payment by the state are consistent; the defensible frame is free to schools, paid by the General Fund."
+  }
+ ],
+ "fetch_log": [
+  {
+   "url": "https://content.govdelivery.com/accounts/AKDEED/bulletins/3e04b9c",
+   "fetches": 1
+  },
+  {
+   "url": "https://education.alaska.gov/virtual-learning-consortium/in-person-instruction",
+   "fetches": 1
+  },
+  {
+   "url": "https://education.alaska.gov/computer-science",
+   "fetches": 1
+  },
+  {
+   "url": "https://content.govdelivery.com/accounts/AKDEED/bulletins/3c0480e",
+   "fetches": 1
+  },
+  {
+   "url": "https://aireadyskills.com/exampoliciesprocedures/",
+   "fetches": 2,
+   "repeat_reason": "empty body, one transient retry"
+  },
+  {
+   "url": "https://stateofalaska.data.socrata.com/d/qdjq-crxc",
+   "fetches": 0,
+   "via": "showrunner API pull, local evidence file"
+  },
+  {
+   "url": "https://ospi.k12.wa.us/sites/default/files/2026-11/fy26-proviso-report-bk1-statewide-it-academy.pdf",
+   "fetches": 0,
+   "via": "local PDF text"
+  },
+  {
+   "url": "https://cms-live-media.iste.org/iste-seal/reports/AI_Ready_Skills_ISTE_Seal_Findings_Report_2026.pdf",
+   "fetches": 0,
+   "via": "local PDF text"
+  },
+  {
+   "url": "https://education.alaska.gov/State_Board/october-2025/9.2_AI_Framework_SBE_Presentation_v2.pdf",
+   "fetches": 0,
+   "via": "local PDF text"
+  }
+ ]
+}

@@ -1,0 +1,163 @@
+{
+  "slides": [
+    {
+      "file": "slide-01.html",
+      "fails": [],
+      "warns": [],
+      "contacts": [
+        "'the coin standing on the slate': shadow L* 14.0 vs ground L* 44.4, dL 30.3 at 432w"
+      ],
+      "fits": [
+        "hl 'No cost to schools.$498,946.90from the Gener' fits 3/3 lines at 91.5px"
+      ]
+    },
+    {
+      "file": "slide-02.html",
+      "fails": [],
+      "warns": [
+        "ragged display line: line 1 of 2 in 'The state paid it on November 18th.' ends 'it' -- an article, conjunction or preposition left hanging at the line end. It reads at 91.5px, so the break is the first thing a feed sees. Author the break with <br> before 'on' (AK.fitText honours an authored <br> and soft-wraps everything else), or shorten the line"
+      ],
+      "motifs": [
+        "'the struck price face': canvas 57.5 dE, page 56.1 dE, 98% of its rect is clear of opaque DOM (div.site stands on the rest)"
+      ],
+      "fits": [
+        "hl 'The state paid iton November 18th.' fits 2/2 lines at 91.5px"
+      ]
+    },
+    {
+      "file": "slide-03.html",
+      "fails": [],
+      "warns": [],
+      "motifs": [
+        "'the engraved no cost face': canvas 84.1 dE, page 85.0 dE, 97% of its rect is clear of opaque DOM (div.mark stands on the rest)"
+      ],
+      "fits": [
+        "hl 'The other face says no cost.' fits 1/1 lines at 87.5px"
+      ]
+    },
+    {
+      "file": "slide-04.html",
+      "fails": [],
+      "warns": [],
+      "contacts": [
+        "'the stack standing on the slate': shadow L* 16.7 vs ground L* 45.3, dL 28.6 at 432w"
+      ],
+      "motifs": [
+        "'the lathe-engraved stack': canvas 92.1 dE, page 98.3 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "leaders": [
+        "leader 'the capstone blank' lands 0.0px from its target",
+        "leader 'unit blank 1' lands 0.0px from its target",
+        "leader 'unit blank 2' lands 0.0px from its target",
+        "leader 'unit blank 3' lands 0.0px from its target",
+        "leader 'unit blank 4' lands 0.0px from its target",
+        "leader 'the capstone blank' meets its label 18.1px away",
+        "leader 'unit blank 1' meets its label 18.0px away",
+        "leader 'unit blank 2' meets its label 18.2px away",
+        "leader 'unit blank 3' meets its label 18.3px away",
+        "leader 'unit blank 4' meets its label 18.0px away",
+        "leader 'the capstone blank' is drawn 157 px at 0 degrees, inside the pointer band",
+        "leader 'unit blank 1' is drawn 242 px at 0 degrees, inside the pointer band",
+        "leader 'unit blank 2' is drawn 189 px at 0 degrees, inside the pointer band",
+        "leader 'unit blank 3' is drawn 290 px at 0 degrees, inside the pointer band",
+        "leader 'unit blank 4' is drawn 131 px at 0 degrees, inside the pointer band"
+      ],
+      "fits": [
+        "hl 'Four unitsand a capstone exam.' fits 2/2 lines at 95.5px"
+      ]
+    },
+    {
+      "file": "slide-05.html",
+      "fails": [],
+      "warns": [],
+      "fits": [
+        "hl 'How many students?' fits 1/1 lines at 111.5px"
+      ]
+    },
+    {
+      "file": "slide-06.html",
+      "fails": [],
+      "warns": [],
+      "motifs": [
+        "'the WA FY25 column': canvas 54.6 dE, page 60.4 dE, 100% of its rect is clear of opaque DOM",
+        "'the AK FY27 column': canvas 79.1 dE, page 92.9 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "scales": [
+        "'the dollar ruler' runs 0 dollars at 1060 to 3,000,000 dollars at 520; 4 declared mark(s), and the band's census finds no others"
+      ],
+      "fits": [
+        "hl 'Washington paid,counted, then stopped.' fits 2/2 lines at 87.5px"
+      ]
+    },
+    {
+      "file": "slide-07.html",
+      "fails": [],
+      "warns": [],
+      "motifs": [
+        "'the 2022-23 rubbing': canvas 71.6 dE, page 71.6 dE, 100% of its rect is clear of opaque DOM",
+        "'the bare FY27 rubbing': canvas 69.0 dE, page 68.6 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "fits": [
+        "hl 'Alaska usedto print the count.' fits 2/2 lines at 89.5px"
+      ]
+    },
+    {
+      "file": "slide-08.html",
+      "fails": [],
+      "warns": [
+        "contact shadow: 'the die standing on the slate': shadow L* 2.1 vs ground L* 31.4, dL 29.3 at 432w -- and the two rects are 114 design px apart, past the 96 px window a contact pool spans: at that reach the difference between them is as easily the scene's own lighting falloff, or a second surface, as it is this object's shadow, and dL can't tell you which. Pair the shadow against lit ground on the object's OWN plate, within 96 px of the foot. If there is no lit ground that close, the pool was drawn no wider than the object and the fix is to widen the pool, never to reach further for something bright. `python3 scripts/contact_probe.py --render-dir <dir> --slides-dir <dir> --verify` prints the profile this pair was read off."
+      ],
+      "motifs": [
+        "'the mezzotint die': canvas 99.6 dE, page 108.6 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "leaders": [
+        "leader 'band 1 of the die' lands 0.0px from its target",
+        "leader 'band 2 of the die' lands 0.0px from its target",
+        "leader 'band 3 of the die' lands 0.0px from its target",
+        "leader 'band 4 of the die' lands 0.0px from its target",
+        "leader 'band 5 of the die' lands 0.0px from its target",
+        "leader 'band 6 of the die' lands 0.0px from its target",
+        "leader 'band 7 of the die' lands 0.0px from its target",
+        "leader 'band 1 of the die' meets its label 16.0px away",
+        "leader 'band 2 of the die' meets its label 16.0px away",
+        "leader 'band 3 of the die' meets its label 16.0px away",
+        "leader 'band 4 of the die' meets its label 16.0px away",
+        "leader 'band 5 of the die' meets its label 16.0px away",
+        "leader 'band 6 of the die' meets its label 16.0px away",
+        "leader 'band 7 of the die' meets its label 16.0px away",
+        "leader 'band 1 of the die' is drawn 10 px at 0 degrees, inside the pointer band",
+        "leader 'band 2 of the die' is drawn 10 px at 0 degrees, inside the pointer band",
+        "leader 'band 3 of the die' is drawn 10 px at 0 degrees, inside the pointer band",
+        "leader 'band 4 of the die' is drawn 10 px at 0 degrees, inside the pointer band",
+        "leader 'band 5 of the die' is drawn 10 px at 0 degrees, inside the pointer band",
+        "leader 'band 6 of the die' is drawn 10 px at 0 degrees, inside the pointer band",
+        "leader 'band 7 of the die' is drawn 10 px at 0 degrees, inside the pointer band"
+      ],
+      "fits": [
+        "hl 'One of seven principlesis Transparency.' fits 2/2 lines at 87.5px"
+      ]
+    },
+    {
+      "file": "slide-09.html",
+      "fails": [],
+      "warns": [
+        "metal with nothing to reflect: line 46 (metalness 0.72) has an effective environment of 0.0 (env: none; floor 0.5). A metal is lit mostly by what it reflects, so it renders as matte grey or black rubber. Call AKT.environment(R, ...) or give the material an envMap, and raise envMapIntensity until envMapIntensity x scene.environmentIntensity clears the floor (No.82's steel read matte at 0.31 and as steel at 0.95)"
+      ],
+      "contacts": [
+        "'the blank coin on its edge': shadow L* 16.9 vs ground L* 25.9, dL 9.1 at 432w"
+      ],
+      "fits": [
+        "hl 'Should a no costnotice print whatthe state p' fits 3/3 lines at 94px"
+      ]
+    }
+  ],
+  "fails": 0,
+  "warns": 3,
+  "verdict": "WARN",
+  "reuse": {
+    "limit": 3,
+    "recorded": 9,
+    "helpers": [],
+    "functions": []
+  }
+}

@@ -2,7 +2,7 @@
   "name": "Alaska Agency AI Tracker",
   "description": "How Alaska state agencies buy and use AI. Solicitations, contracts, pilots, policies and payments, each checked against the state's own record.",
   "version": "1.0",
-  "updated": "2026-12-01",
+  "updated": "2026-12-02",
   "canonical": "https://alaskaaihq.com/agency-ai.json",
   "page": "https://alaskaaihq.com/agency-ai/",
   "publisher": "Alaska AI",
@@ -12,9 +12,9 @@
     "Alaska Online Public Notices, https://aws.state.ak.us/OnlinePublicNotices/",
     "Checkbook Alaska expense details, https://stateofalaska.data.socrata.com/d/qdjq-crxc"
   ],
-  "last_sweep": "2026-12-01T23:21:48Z",
+  "last_sweep": "2026-12-02T16:35:31Z",
   "checkbook_rows_updated": "2026-12-01",
-  "count": 6,
+  "count": 7,
   "records": [
     {
       "id": "myalaska-agentic-ai-rfi",
@@ -342,22 +342,60 @@
         }
       ],
       "url": "https://alaskaaihq.com/agency-ai/state-employee-copilot-rollout/"
+    },
+    {
+      "id": "deed-ai-ready-minecraft-licenses",
+      "title": "AI Ready Program Minecraft licenses",
+      "kind": "spending",
+      "agency": "Department of Education and Early Development",
+      "division": "Teaching and Learning Support",
+      "status": "active",
+      "summary": "The education department paid Insight Public Sector Inc for licenses the state checkbook describes as the FY27 AI Ready Program, Minecraft Licenses. AI Ready Skills is a Prodigy Learning program that teaches artificial intelligence through Minecraft Education, which the department told schools in May 2025 was available at no cost to Alaska public schools. The total updates whenever the checkbook adds a payment.",
+      "detail": [
+        "The checkbook lists the payment from the General Fund as information technology consulting. It doesn't say how many licenses it buys or for how long."
+      ],
+      "payment_match": {
+        "vendor": "Insight Public Sector",
+        "department": "Education",
+        "description_contains": "AI Ready"
+      },
+      "sources": [
+        {
+          "outlet": "Checkbook Alaska expense details",
+          "url": "https://stateofalaska.data.socrata.com/d/qdjq-crxc",
+          "date": "2026-11-18"
+        },
+        {
+          "outlet": "Alaska DEED Information Exchange",
+          "url": "https://content.govdelivery.com/accounts/AKDEED/bulletins/3e04b9c",
+          "date": "2025-05-20"
+        }
+      ],
+      "first_seen": "2026-12-01",
+      "last_updated": "2026-12-01",
+      "history": [
+        {
+          "date": "2026-12-01",
+          "note": "Added from one checkbook payment dated November 18th, 2026."
+        }
+      ],
+      "url": "https://alaskaaihq.com/agency-ai/deed-ai-ready-minecraft-licenses/",
+      "checkbook_payments": [
+        {
+          "date": "2026-11-18",
+          "department": "Department of Education and Early Development",
+          "division": "Teaching and Learning Support",
+          "vendor": "Insight Public Sector Inc",
+          "description": "FY27 AI Ready Program- Minecraft Licenses",
+          "amount": 498946.9
+        }
+      ],
+      "checkbook_total": 498946.9
     }
   ],
   "unreviewed": {
     "note": "Found by the daily sweep in an official record and not yet reviewed. Facts are copied from the source and linked to it.",
     "notices": [],
-    "payments": [
-      {
-        "vendor": "Insight Public Sector Inc",
-        "department": "Department of Education and Early Development",
-        "division": "Teaching and Learning Support",
-        "description": "FY27 AI Ready Program- Minecraft Licenses",
-        "count": 1,
-        "total": 498946.9,
-        "first": "2026-11-18",
-        "last": "2026-11-18"
-      }
-    ]
+    "payments": []
   }
 }

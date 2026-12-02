@@ -18,12 +18,12 @@
    "written": "2026-11-30"
   },
   "34-hb-47": {
-   "version": "D",
-   "text_url": "https://www.akleg.gov/pdf/34/Bills/HB0047D.pdf",
-   "title": "Generated child abuse images and fake likenesses",
-   "summary": "HB 47 would create new state crimes for having, viewing or distributing obscene sexual material that appears to show a child when the image was created or altered, whether or not a real child was used. It would also make it a crime to share a fake digital likeness of a real person to defraud, harass, threaten or intimidate them, and to share or threaten to share a fake sexual image of someone. People convicted of the new child material crimes would lose teaching certificates and couldn't get school bus driver licenses, and the crimes would be added to sex offense and sentencing laws. This version would also add social media rules for minors, including parental consent for accounts, age checks and a ban on targeting minors with algorithms or ads.",
-   "ai_part": "It would let the state seek civil penalties against an organization when a user of its artificial intelligence system creates generated child sexual abuse material.",
-   "written": "2026-11-30"
+   "version": "E",
+   "text_url": "https://www.akleg.gov/PDF/34/Bills/HB0047E.PDF",
+   "title": "Generated child abuse material and teaching certificates",
+   "summary": "Version E of HB 47 rewrites several sex crimes against minors and creates a crime of distributing generated obscene child sexual abuse material. It also reaches teaching certificates and school bus driver licensing. The bill sits in the Senate Judiciary Committee and has not passed.",
+   "ai_part": "It would make distributing computer generated obscene child sexual abuse material a class B felony, or a class A felony after an earlier conviction.",
+   "written": "2026-12-01"
   },
   "34-hcr-3": {
    "version": "B",
@@ -50,35 +50,75 @@
    "written": "2026-11-30"
   },
   "34-sb-250": {
-   "version": "A",
-   "text_url": "https://www.akleg.gov/pdf/34/Bills/SB0250A.pdf",
-   "title": "Utility rules for data centers",
-   "summary": "SB 250 would require utilities to charge data centers for the costs of serving them and keep those costs out of other customers' rates. Each data center's utility contract would need approval from the Regulatory Commission of Alaska, couldn't raise the risk of fuel shortages for any utility, and would have to favor renewables, storage and demand response for backup power. Before approval and construction, the data center would have to sign a community benefit agreement with the local government covering waste heat, broadband costs and a digital equity payment, and file a plan for taking apart and recycling the facility when it closes. Smaller data centers below set energy limits would be exempt.",
-   "ai_part": "It would set utility, cost, community and cleanup rules specifically for data centers, defined as facilities whose main job is storing, managing and sharing data.",
-   "written": "2026-11-30"
+   "version": "B",
+   "text_url": "https://www.akleg.gov/PDF/34/Bills/SB0250B.PDF",
+   "title": "Data centers pay their own utility costs",
+   "summary": "Version B of SB 250 would bar electric and gas utilities from putting the costs of serving a data center into other customers' rates. A utility serving a data center would need a contract approved by the Regulatory Commission of Alaska. The bill sits in House Community and Regional Affairs.",
+   "ai_part": "It sets who pays for a data center's power and gives the commission a review of each data center contract.",
+   "written": "2026-12-01"
   },
   "34-hb-239": {
    "version": "Z",
-   "text_url": null,
-   "title": "The 2026 crime bill, including generated child sexual abuse material",
-   "summary": null,
-   "ai_part": null,
-   "written": "2026-11-30"
+   "text_url": "https://www.akleg.gov/PDF/34/Bills/HB0239Z.PDF",
+   "title": "Crime bill with generated child abuse material, now law",
+   "summary": "HB 239 is the enrolled crime and criminal procedure act that became Chapter 9, SLA 2026. It covers homicide, assault, stalking, sexual abuse of a minor, theft and the Controlled Substances Advisory Committee among other subjects. One of those subjects is generated obscene child sexual abuse material.",
+   "ai_part": "It writes generated obscene child sexual abuse material into the criminal code as part of a larger crime package.",
+   "written": "2026-12-01"
   },
   "34-sb-247": {
-   "version": "A",
-   "text_url": null,
-   "title": "Generated child sexual abuse material",
-   "summary": null,
-   "ai_part": null,
-   "written": "2026-11-30"
+   "version": "B",
+   "text_url": "https://www.akleg.gov/PDF/34/Bills/SB0247B.PDF",
+   "title": "Generated child abuse material, Senate version",
+   "summary": "Version B of SB 247 rewrites sex crimes against minors and creates a crime of distributing generated obscene child sexual abuse material. It also reaches teaching certificates and school bus driver licensing. It sits in the Senate Judiciary Committee and has not passed.",
+   "ai_part": "It would make distributing computer generated obscene child sexual abuse material a class B felony, or a class A felony after an earlier conviction.",
+   "written": "2026-12-01"
   },
   "34-hb-251": {
    "version": "A",
-   "text_url": null,
-   "title": "Who counts as a person in state law",
-   "summary": null,
-   "ai_part": null,
+   "text_url": "https://www.akleg.gov/PDF/34/Bills/HB0251A.PDF",
+   "title": "Defining person and life in state law",
+   "summary": "HB 251 would rewrite the definition of person in two places in Alaska Statutes. A person would include a human entity with the moral right of self determination and would exclude an environmental element, artificial intelligence, an animal or an inanimate object. It also adds a definition of life to the criminal code.",
+   "ai_part": "It would state outright that artificial intelligence is not a person under Alaska law.",
+   "written": "2026-12-01"
+  },
+  "34-hcr-12": {
+   "version": "B",
+   "text_url": "https://www.akleg.gov/PDF/34/Bills/HCR012B.PDF",
+   "title": "Rules suspension for the elections bill SB 64",
+   "summary": "HCR 12 would suspend four Uniform Rules so the title of SB 64 could change. The title it lists includes synthetic media in electioneering communications. The resolution failed in the House.",
+   "ai_part": "It is procedural and carries synthetic media only because that subject was in the SB 64 title.",
+   "written": "2026-12-01"
+  },
+  "34-hcr-28": {
+   "version": "A",
+   "text_url": "https://www.akleg.gov/PDF/34/Bills/HCR028A.PDF",
+   "title": "Rules suspension for the data center bill SB 250",
+   "summary": "HCR 28 would suspend four Uniform Rules so the title of SB 250 could change. That title covers data centers and utility service for data centers.",
+   "ai_part": "It is procedural and touches data centers only through the SB 250 title.",
+   "written": "2026-12-01"
+  },
+  "34-hjr-40": {
+   "version": "A",
+   "text_url": "https://www.akleg.gov/PDF/34/Bills/HJR040A.PDF",
+   "title": "Supporting the statewide economic development strategy",
+   "summary": "HJR 40 is a resolution supporting the Alaska Statewide Comprehensive Economic Development Strategy for 2022 to 2027 and resource development. It names minerals and metals the state could supply and supports an annual dividend. A resolution states the Legislature's view and doesn't change law.",
+   "ai_part": "It says demand from the artificial intelligence sector for semiconductors, batteries and data center components is a reason to develop Alaska's minerals and hydropower.",
+   "written": "2026-12-01"
+  },
+  "34-sb-64": {
+   "version": "Z",
+   "text_url": "https://www.akleg.gov/PDF/34/Bills/SB0064Z.PDF",
+   "title": "Elections bill, vetoed",
+   "summary": "The enrolled SB 64 covers voters, voter registration, election administration, campaign contributions and voter registration on dividend applications. The governor vetoed it and the veto was sustained, so it is not law. The enrolled title no longer lists synthetic media.",
+   "ai_part": "Earlier versions carried synthetic media in electioneering communications, which is why it is tracked here.",
+   "written": "2026-12-01"
+  },
+  "34-scr-20": {
+   "version": "A",
+   "text_url": "https://www.akleg.gov/PDF/34/Bills/SCR020A.PDF",
+   "title": "Rules suspension for the generated material bill HB 47",
+   "summary": "SCR 20 would suspend four Uniform Rules so the title of HB 47 could change. That title covers forged digital likenesses, generated sexual depictions and generated child sexual abuse material. It was held on the Senate Secretary's desk.",
+   "ai_part": "It is procedural and touches AI only through the HB 47 title.",
    "written": "2026-12-01"
   }
  }

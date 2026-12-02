@@ -1,5 +1,15 @@
 # ALASKA.AI — LINKEDIN CAROUSEL — MASTER ROUTINE (DAILY TRIGGER)
 
+## AGENCY STORY LANE FIRINGS — READ THIS FIRST (OWNER, DECEMBER 2ND, 2026)
+
+This trigger also carries the agency story lane, because only this routine's environment holds the
+Upload-Post credentials. A dispatcher routine fires it outside the daily schedule with an extra
+message whose first line is exactly `AGENCY STORY LANE FIRING`. When the newest message of this run
+starts with that line, this run is NOT the daily carousel. Do not run any phase of this file, do not
+claim today's edition and do not draft any Gmail. Instead `git fetch origin main && git checkout -B
+main origin/main`, read `CLAUDE.md`, then execute `prompts/agency_story_routine.md` from Phase 0 to
+its Wrap and stop. Every scheduled firing without that line is the normal daily run below.
+
 ## DAILY SOCIAL DELIVERY — OWNER UPDATE, NOVEMBER 10TH, 2026
 
 This section replaces older human-posting/review requirements for this daily routine only.
@@ -23,8 +33,9 @@ Do not add a GitHub Actions publisher or change the routine's schedule.
   comment now asks for the email. Write it as one link-free sentence plus the URL, for example
   "Get a free email when the public can still weigh in on Alaska AI decisions
   https://alaskaaihq.com/subscribe/?c=li". Same copy rules as the caption, no colon.
-- Authorized brand destinations: Facebook, LinkedIn, YouTube, Instagram, TikTok and X, limited
-  to the accounts already connected to this profile. Do not connect new accounts during a run.
+- Authorized brand destinations: Facebook, LinkedIn, YouTube, Instagram, TikTok and X, plus
+  Threads, Bluesky, Pinterest, Telegram and Discord (December 1st, 2026, see their section below),
+  limited to the accounts already connected to this profile. Do not connect new accounts during a run.
 
 At wake, before production, run `python3 scripts/upload_post_rest.py read users` in the actual
 routine runtime. Use `read facebook-pages --query profile=<bound-user>` and
@@ -191,8 +202,8 @@ claim, history reconciliation and receipts as every other platform. Verify in `r
 the bound profile shows X connected and not needing reauthorization; if it does not, mark X
 BLOCKED with the reason and carry on.
 
-**Order and isolation.** Publish X LAST, after every other feed placement and Story of this
-edition has been submitted. An X problem of any kind (copy refused by the helper, a provider
+**Order and isolation.** Publish X after every other feed placement and Story of this
+edition has been submitted, and before Threads, Bluesky, Pinterest, Telegram and Discord. An X problem of any kind (copy refused by the helper, a provider
 error, a rate or plan cap, a pending or unknown result) never delays, skips or retries another
 platform, and never fails the edition. Report it on its own line as X FAILED, BLOCKED or UNKNOWN
 with the exact helper or provider message, in the Gmail draft and the final report like any other
@@ -235,6 +246,105 @@ Manifest example (shape only): `"platform": "x", "placement": "feed", "segment_i
 **Evidence.** Poll the original request like any other platform and record the X post ID and
 its `x.com` permalink when the provider returns them. Upload-Post's per-profile X cap on this
 plan is 10 posts in a rolling 24 hours; a cap refusal is X BLOCKED, never a retry loop.
+
+### Threads, Bluesky, Pinterest, Telegram and Discord (owner update, December 1st, 2026)
+
+The owner asked that every daily post also go to Threads, Bluesky, Pinterest, Telegram and
+Discord, written for each one, with no human review step. The owner is creating these accounts
+now, so a run uses each one only when it is already connected to this profile. Each is one more
+logical delivery (`platform` `threads`, `bluesky`, `pinterest`, `telegram` or `discord`,
+`placement` `feed`, `segment_index` 0) through the same helper, durable claim, history
+reconciliation and receipts as every other platform. Never connect, reconnect or set up an
+account, board, bot or webhook during a run.
+
+**Connected check first.** At wake, next to `read users`, run
+`python3 scripts/upload_post_rest.py connected --repository Talonsturgill/alaskaaicarousels`.
+It reads `GET /api/uploadposts/users` and, when Pinterest is connected, the read-only
+`GET /api/uploadposts/pinterest/boards?profile=alaska_ai`. It writes nothing. Each platform comes
+back `CONNECTED` (the profile's `social_accounts` key is present, not empty and not flagged
+`reauth_required`), `NOT_CONNECTED` with the reason, or, for Pinterest, `NO_BOARD` when no single
+board is named like the brand (for example "Alaska AI" or "Alaska.Ai"). Pinterest posts only to the
+`board_id` this check returns. Record every result in run state and the delivery record. A platform
+that is not `CONNECTED` is skipped without a manifest, a dry run or a claim, and the Gmail draft
+and final report list it on its own line as NOT_CONNECTED (or NO_BOARD) with the reason. That is
+not a failure and never makes the edition's social delivery incomplete. If the check itself fails,
+skip all five and report them BLOCKED with the helper message.
+
+**Order and isolation.** These five post after every other destination of this edition, X
+included, in this order: Threads, Bluesky, Pinterest, Telegram, Discord. A problem on any of them
+(copy refused by the helper, a provider error, a rate or plan cap, a pending or unknown result)
+never delays, skips or retries another platform, and never fails the edition or the merge. Report
+each on its own line as PUBLISHED, FAILED, BLOCKED or UNKNOWN with the exact helper or provider
+message.
+
+**Copy written for each platform.** Write each post fresh from this edition's facts, in this
+channel's voice from `config/brand.yaml` and this file: plain, concrete, the most specific fact
+first, no question as a hook, no "thread" or "1/" markers, no "breaking", no emoji strings. Every
+fact must already be in the released edition, same sourcing bar as the caption. Pass the post as
+the manifest `title`. Do not send `threads_title`, `bluesky_title`, `pinterest_title`,
+`telegram_title`, `discord_title` or `description`: the helper refuses them, so the text it checked
+is the text that posts. Every post and alt text keeps the owner's rules, and the helper refuses any
+break, so rewrite and re-run the dry run rather than forcing it:
+- No link, URL or bare domain in any text (Pinterest carries the site in its link field instead).
+- No em dash or en dash, no semicolon, no colon (write a time as "8 a.m."), never the words "gap",
+  "matters" or "pattern", never the "it's not X, it's Y" construction, "can't" and never "cannot".
+- Dates take the ordinal, month first ("August 10th"), and drop the year when it is this year.
+- At most one hashtag, and only a real tag people follow. No LinkedIn organization tags.
+- No `first_comment` on Bluesky, Pinterest, Telegram or Discord. The helper drops it, so each post
+  stands alone. Threads is the one exception, below.
+
+Per platform:
+- **Threads** (tuned for Threads, December 1st, 2026): at most 500 characters, aim for 150 to 350.
+  Shorter posts draw the most engagement per view on Threads, and a post over 500 splits into a
+  reply chain, so stay well under. Write it the way a sharp local reporter talks on Threads, plain
+  and conversational, never a press release. The first line is the news itself (who, where, the
+  number) and must make sense alone, because the carousel shows under it. Then one or two short
+  lines with the detail a reader would repeat to a friend, and you may point to the slides ("swipe
+  for the full record"). You may end on one short, specific question to Alaskans about the
+  decision, because replies are the strongest ranking signal on Threads, but never open with a
+  question and never ask "thoughts?". No hashtag in the text: the helper sends the topic tag
+  `Alaska` through the API (Meta's preferred way, one tag per post) and refuses a hashtag in the
+  post. Do not send `threads_topic_tag` unless it is exactly `Alaska`. No link in the post. The
+  helper adds the reply under the post that carries the alerts signup link
+  (`https://alaskaaihq.com/subscribe/?c=th`), so send no `first_comment` unless you write a better
+  one line reply with exactly one alaskaaihq.com link, under 400 characters without the link. Set
+  `threads_is_made_with_ai` to `true` only where the other platforms already disclose AI-generated
+  media for this edition. Every slide goes in one carousel (up to 20), never split across posts.
+- **Bluesky**: at most 300 characters, aim for 180 to 280. Optional `bluesky_tags` (up to 8 hidden
+  tags, comma-separated, no spaces). Send `bluesky_alt_text` with one short description per slide in
+  order, separated by `||`, each saying what the slide shows in plain words.
+- **Pinterest**: `title` is the pin title, at most 100 characters, a plain searchable line about the
+  edition. `pinterest_description` is at most 500 characters, two or three sentences on what the deck
+  shows. `pinterest_alt_text` (at most 500 characters) describes the cover. Pass `pinterest_board_id`
+  from the connected check. The helper sets `pinterest_link` to https://alaskaaihq.com/ and refuses
+  any other link.
+- **Telegram**: the caption, at most 1,024 characters (UTF-16 units), aim for 300 to 700. A hook line,
+  then a short paragraph with the key numbers. Plain text only; no parse mode.
+- **Discord**: the message, at most 2,000 characters, aim for 300 to 700. Same shape as Telegram.
+  Send `discord_alt_text` with one short description per slide in order, separated by `|`.
+
+**Media.** Post the deck as images, the same released slides in released order, never the deck
+Reel and never new artwork:
+- Threads, Bluesky and Telegram take every slide, using the JPEG or PNG feed images already prepared
+  for Instagram. Threads takes JPEG or PNG up to 8 MB each and up to 20 a post. Bluesky takes up to
+  10 as a gallery (the helper sets `bluesky_gallery`), and Upload-Post recompresses images over 1 MB.
+  Telegram sends them as one album of up to 10, each under 10 MB.
+- Pinterest takes at most 5 images, 600x900 to 2000x3000 pixels, all one size. Post the cover and
+  the next four slides, in order, scaled to 1080x1350 the same way the Story frames are scaled (same
+  pixels, no crop). The pin links to the site, where the full deck lives.
+- Discord takes up to 10 attachments and 10 MB for the whole message on a server without boosts.
+  Use the slides scaled to 1080x1350 JPEG so all of them fit.
+- A deck with more slides than a platform takes posts the first slides that fit, in order, and the
+  report says how many were sent. Pinterest is the only one of the five that cannot take a full
+  10-slide deck.
+
+Manifest example (shape only): `"platform": "bluesky", "placement": "feed", "segment_index": 0,
+"media_type": "photos", "media": [all slides in order], "title": "<Bluesky post>",
+"options": {"bluesky_alt_text": "<slide 1>||<slide 2>||..."}`.
+
+**Evidence.** Poll each original request like any other platform and record the post ID and the
+permalink the provider returns (threads.com or threads.net, bsky.app, pinterest.com or pin.it, t.me,
+discord.com). Telegram and Discord may return no public permalink; record the post ID and say so.
 
 ### Stories
 
@@ -317,16 +427,71 @@ report the exact failed request and use only a separately supported request-boun
 helper deliberately has no force/retry flag. Do not create a new identity to evade this guard. Do not delete a live post
 or rewrite previously shipped artifacts to recover.
 
+### Posting windows (owner, December 2nd, 2026)
+
+The owner asked that every Alaska post land in its platform's best window of the day, every day
+including weekends, in Alaska time (America/Anchorage). Nothing posts at 10 PM or midnight Alaska
+time any more. The helper does this by itself. For profile `alaska_ai` it looks up the platform and
+routine in `scripts/post_windows.py` and sends Upload-Post's `scheduled_date` for the next window
+at least 30 minutes away. Keep running at the usual time and keep uploading right after release,
+exactly as before. Never pick a time yourself. A manifest cannot carry `scheduled_date`,
+`timezone` or any other time option, and the helper refuses them.
+`python3 scripts/post_windows.py --routine carousel` prints today's slots read-only.
+
+- **Scheduled is not published.** A scheduled upload answers HTTP 202 with a `job_id`, and the
+  receipt keeps `scheduled_date` and `job_id`. Confirm the job with
+  `read status --query job_id=<job_id>` (bounded retries). Record it in the Gmail draft and the
+  final report as `SCHEDULED` with the platform, placement, UTC time, Alaska time and job ID.
+  A destination with a confirmed scheduled job counts as delivered for this run's completion
+  check. A 202 with no job ID, or a job the status read cannot find, is UNKNOWN.
+- **Late runs.** When a run is late and today's window has already passed during the Alaska day
+  (6 a.m. to 6 p.m.), the helper posts at once rather than waiting a day. That receipt has no
+  `scheduled_date`, and you verify it live as before.
+- **Stories** get consecutive minutes inside one window, in order. Confirm each segment's
+  scheduled job before submitting the next one. That replaces verifying the live Story before
+  the next segment.
+- **Live checks move to the next run.** At startup, after the route preflight and before
+  production, read the previous edition's state
+  (`state --repository Talonsturgill/alaskaaicarousels --edition-id <previous-edition-id>`). For every receipt whose
+  `scheduled_date` has passed, reconcile it by its `job_id` with `read status` and `read history`,
+  record the live post ID or permalink, and run any comment check this file asks for on that
+  post. Report the result in today's Gmail draft and final report under
+  "Yesterday's scheduled posts" as PUBLISHED, FAILED or UNKNOWN. The usual dedupe rules hold.
+  A failed or unknown scheduled post is reported, never reposted, and it never blocks today's
+  edition. A job whose time is still ahead is left alone.
+- **Never cancel, edit or reschedule a scheduled job to change its time.** If a window is wrong,
+  the fix is a pull request to `scripts/post_windows.py`, which must stay identical in
+  Talonsturgill/alaska-ai-weekly and Talonsturgill/alaskaaicarousels.
+- **X cap.** The cap of 10 X posts in a rolling 24 hours counts a scheduled X post at its
+  scheduled time, and counts each post of a thread. Provider history shows only what has
+  published, so when you count toward the cap also count the X receipts in the social state
+  (`state --repository Talonsturgill/alaskaaicarousels` for recent editions) whose `scheduled_date` falls inside the window.
+  The film routine (Talonsturgill/alaska-ai-weekly) adds one X post a day in its own window,
+  which this repository's state does not show, so count it as well.
+
+**Agency-find stories.** A story from the agency story lane posts through this repository's
+helper in its own window, never in the deck's. Its manifests carry `"slot": "news"`, or
+`"slot": "news_2"` (two and a half hours later) when another agency story already holds the
+`news` slot on the same Alaska day. Check that in the social state before the first upload: an
+agency edition's receipts whose `scheduled_date` falls on that Alaska day hold the slot. When
+both are taken, hold the story for the next lane run. Use the same slot for every manifest of
+one story. Only this repository may use those slots, and only those two values. The daily deck
+leaves `slot` out. The lane has no next daily run of its own, so the daily deck's startup check
+of yesterday's scheduled posts also covers agency editions (`<Alaska date>-agency-<record id>`)
+of the last two days, reported on their own lines.
+
 ### Completion and evidence
 
 Poll `read status --query request_id=<original-id>` for an asynchronous upload; an existing
-scheduled job uses `read status --query job_id=<original-id>`. This helper publishes immediately,
-not on a new schedule. Distinguish accepted/scheduled from published. Use bounded backoff
+scheduled job uses `read status --query job_id=<original-id>`. For `alaska_ai` this helper schedules
+into the posting windows above. Distinguish accepted/scheduled from published. Use bounded backoff
 and honor rate limits. An HTTP success, accepted upload, queue entry or overall success flag is
 not proof that every destination published. Inspect each platform's terminal result and retrieve
 the actual platform post ID/permalink or account media entry. Preserve failures and warnings.
 
-Verify the LinkedIn website comment separately after the parent post exists. Run
+Verify the LinkedIn website comment separately after the parent post exists. When the LinkedIn post
+is scheduled, this check runs on the next run's startup reconciliation, and the comment reads
+SCHEDULED until then. Run
 `python3 scripts/upload_post_rest.py read linkedin-comments --query user=alaska_ai --query post_id=<published-post-URN>`
 (the supported read-only `GET /api/uploadposts/comments`, with `platform=linkedin`). Match the
 actual comment text to the manifest's effective first comment, its author to
@@ -340,11 +505,15 @@ post, or the helper's `first_comment.state=UNKNOWN` never proves comment deliver
 field records an unverified submission and its text hash; it does not become PUBLISHED by inference.
 Use bounded read-only reconciliation and report a comment that cannot be verified as UNKNOWN.
 Keep the post status and comment status separate in the original Gmail draft and final report.
-Social delivery is incomplete until both the LinkedIn post and its website comment are verified.
+Social delivery is incomplete until both the LinkedIn post and its website comment are verified,
+or the post is SCHEDULED with a confirmed job and its comment check is left to the next run.
 
 In the existing Gmail draft and final report list each platform and placement separately:
 PUBLISHED with verified post ID/link, FAILED with the provider error, BLOCKED with the missing
 setup/capability, UNKNOWN for an uncertain outcome, or NOT_APPLICABLE for an unsupported format.
+Threads, Bluesky, Pinterest, Telegram and Discord may also read NOT_CONNECTED or NO_BOARD from the
+connected check. Those five are reported on their own lines and never make the edition's social
+delivery incomplete.
 Story receipts include every segment and its order. Never mark the whole run's social delivery
 complete if any required destination is failed, pending, blocked or unknown. Production can remain
 successfully delivered under its original controller while social delivery is separately incomplete.
@@ -1051,6 +1220,14 @@ Right after claims:
    has reported outranks a re-reported national story. If `failed` names a
    source, say so in the ship note, as with watch.json.
 
+   THE AGENCY STORY LANE (owner, December 2nd, 2026). A separate routine,
+   `prompts/agency_story_routine.md`, turns new agency finds into short
+   stories three times a day and posts them everywhere. Its memory is
+   `ledger/agency_stories.json`, written only by `scripts/agency_story.py`.
+   A record listed there under `stories` already has a story: it is covered
+   for Phase 4's dedupe like any topics.json entry, and is a lead here only
+   as material new money or a status change, framed as an UPDATE.
+
 The site itself is rebuilt at ship time (Phase 11); this phase only
 maintains the data.
 
@@ -1371,6 +1548,16 @@ names the material new development, in selection.md and on the cover.
 Within 30 days: pick a different story, OR reframe explicitly as an
 UPDATE with material new developments (say so on the cover). Write the
 decision + runner-up in `out/<date>/selection.md`.
+
+AGENCY FINDS (owner, December 2nd, 2026). Read `ledger/agency_stories.json`
+before you pick an agency AI record or lead: one under `stories` is already
+published by the agency story lane or an earlier daily deck and is covered.
+When this run's deck leads with an agency AI record, record it at ship time
+so the lane never covers it again:
+`python3 scripts/agency_story.py cover --story <file>` with
+`{"edition_id": "<date>", "record_id": "<id>", "by": "daily", "published":
+"<date>", "headline": "<document_title>", "dek": "<caption's first line>",
+"keys": ["record:<id>"]}`, committed with the run.
 
 ## PHASE 5 — DIRECTORS ROOM (the 10x planning phase)
 

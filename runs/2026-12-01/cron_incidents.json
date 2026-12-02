@@ -1,0 +1,39 @@
+[
+ {
+  "check_ids": [
+   "gaswatch.yml:completion",
+   "gaswatch.yml:steps"
+  ],
+  "audit_checked_utc": "2026-12-02T06:22:01.213784Z",
+  "blocker": "upstream",
+  "reason": "CINGSA's public dashboard prints the injection Available Capacity cell as '0]' rather than a whole Mcf/d number (read from https://cingsa.com/operations/PublicDashBoard.html at about 2026-12-02T06:05Z). The collector correctly records injection_available_mcfd and injection_in_progress_mcfd as unavailable and exits 5 by design; storage itself (8,041,807 Mcf, source timestamp 2026-12-01 16:00 Alaska) was verified and is on the live page. Inferring the intended value would be a correction the Gas Watch rules forbid. Same upstream cell defect first recorded 2026-11-25.",
+  "attempts": [
+   "Read failed job log of gaswatch.yml scheduled run 46811561860: collector exit 5, 'Storage verified independently; CINGSA capacity fields remain unavailable'",
+   "Fetched CINGSA's live dashboard from the routine runtime at about 06:05Z and confirmed the Available Capacity cell text is literally '0]'",
+   "Dispatched gaswatch.yml on main (run 46822789454, 06:12Z) to collect CINGSA's late post; it recorded the 2026-12-01 reading (commit a310851) and again exited 5 on the same cell",
+   "Re-ran gaswatch_health.py after the dispatch: the late_post diagnosis cleared and only the capacity field and the exit-5 completion remain"
+  ],
+  "evidence_urls": [
+   "https://github.com/Talonsturgill/alaskaaicarousels/actions/runs/46811561860",
+   "https://github.com/Talonsturgill/alaskaaicarousels/actions/runs/46822789454",
+   "https://cingsa.com/operations/PublicDashBoard.html"
+  ]
+ },
+ {
+  "check_ids": [
+   "docket-watch.yml:schedule"
+  ],
+  "audit_checked_utc": "2026-12-02T06:22:01.213784Z",
+  "blocker": "github",
+  "reason": "GitHub's scheduler has not started docket-watch.yml's 14:20 UTC cron for December 1st; the newest scheduled run is 46578209120, created 2026-12-01T04:46Z for the previous day's slot, about 14 hours late. The workflow is active and its production collection works: a manual dispatch on main succeeded and committed the sweep. The audit counts only schedule-event runs for the schedule row, so the missing GitHub dispatch can't be repaired from this repo.",
+  "attempts": [
+   "Dispatched docket-watch.yml on main (run 46822792816, 2026-12-02T06:12Z); it succeeded and committed 'watch(2026-12-01): sweep BASIS and the Federal Register' (41dfe85)",
+   "Confirmed the BASIS API that failed on 2026-11-29 now answers HTTP 200 from the routine runtime",
+   "Listed the workflow's runs: no schedule-event run exists for the 2026-12-01T14:20Z slot"
+  ],
+  "evidence_urls": [
+   "https://github.com/Talonsturgill/alaskaaicarousels/actions/runs/46822792816",
+   "https://github.com/Talonsturgill/alaskaaicarousels/actions/workflows/docket-watch.yml"
+  ]
+ }
+]

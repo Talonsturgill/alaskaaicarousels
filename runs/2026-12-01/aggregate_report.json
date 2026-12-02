@@ -1,0 +1,95 @@
+{
+  "run_dir": "out/2026-12-01",
+  "render_report": "out/2026-12-01/render/render_report.json",
+  "aggregates_file": "out/2026-12-01/aggregates.json",
+  "detected": 8,
+  "declared": 10,
+  "detections": [
+    {
+      "slide": 4,
+      "kind": "count",
+      "fragment": "Four units",
+      "at": 0,
+      "text": "Four units and a capstone exam.",
+      "n": 4,
+      "subject": "units"
+    },
+    {
+      "slide": 4,
+      "kind": "span",
+      "fragment": "6 to 8",
+      "at": 91,
+      "text": "AI Ready Skills is a Prodigy Learning program that runs on Minecraft Education, for grades 6 to 8.",
+      "from_n": 6,
+      "to_n": 8
+    },
+    {
+      "slide": 6,
+      "kind": "count",
+      "fragment": "209 districts",
+      "at": 0,
+      "text": "209 districts, 567 licenses started, 133 educators trained. Funding ended July 1st.",
+      "n": 209,
+      "subject": "districts"
+    },
+    {
+      "slide": 6,
+      "kind": "count",
+      "fragment": "567 licenses",
+      "at": 15,
+      "text": "209 districts, 567 licenses started, 133 educators trained. Funding ended July 1st.",
+      "n": 567,
+      "subject": "licenses"
+    },
+    {
+      "slide": 6,
+      "kind": "count",
+      "fragment": "133 educators",
+      "at": 37,
+      "text": "209 districts, 567 licenses started, 133 educators trained. Funding ended July 1st.",
+      "n": 133,
+      "subject": "educators"
+    },
+    {
+      "slide": 7,
+      "kind": "count",
+      "fragment": "237 school licenses",
+      "at": 0,
+      "text": "237 school licenses, 543 student licenses, 65 teachers trained",
+      "n": 237,
+      "subject": "school licenses"
+    },
+    {
+      "slide": 7,
+      "kind": "count",
+      "fragment": "543 student licenses",
+      "at": 21,
+      "text": "237 school licenses, 543 student licenses, 65 teachers trained",
+      "n": 543,
+      "subject": "student licenses"
+    },
+    {
+      "slide": 7,
+      "kind": "count",
+      "fragment": "65 teachers",
+      "at": 43,
+      "text": "237 school licenses, 543 student licenses, 65 teachers trained",
+      "n": 65,
+      "subject": "teachers"
+    }
+  ],
+  "not_rederived": [
+    {
+      "slide": 6,
+      "text": "$2 million",
+      "note": "the printed scale key: 0.18 design px per $1,000, one ruler tick per million, a property of the drawing"
+    }
+  ],
+  "subsets": [],
+  "fails": [],
+  "warns": [
+    "STALE declaration, no rendered string matches it: S8 'One of seven principles is Transparency.' [count]",
+    "STALE declaration, no rendered string matches it: S6 '$2 million' [design]"
+  ],
+  "verdict": "PASS"
+}

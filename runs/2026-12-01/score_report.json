@@ -1,0 +1,102 @@
+{
+ "run_date": "2026-12-01",
+ "carousel_no": 129,
+ "scoring_cycle": 2,
+ "revision_rounds": 3,
+ "hard_fails": [],
+ "criteria": [
+  {
+   "name": "Thumb-stop cover",
+   "score": 8,
+   "weight": 0.14
+  },
+  {
+   "name": "Story arc & swipe momentum",
+   "score": 8,
+   "weight": 0.14
+  },
+  {
+   "name": "Artwork craft & genuine detail",
+   "score": 7.8,
+   "weight": 0.16
+  },
+  {
+   "name": "Story-art fusion",
+   "score": 8.5,
+   "weight": 0.14
+  },
+  {
+   "name": "Alaska authenticity & local relevance",
+   "score": 8,
+   "weight": 0.12
+  },
+  {
+   "name": "Insight density & factual weight",
+   "score": 8.5,
+   "weight": 0.1
+  },
+  {
+   "name": "Variety vs ledger",
+   "score": 7,
+   "weight": 0.08
+  },
+  {
+   "name": "Legibility & platform fitness",
+   "score": 8,
+   "weight": 0.07
+  },
+  {
+   "name": "Copy: voice & hook",
+   "score": 8,
+   "weight": 0.05
+  },
+  {
+   "name": "Deliverable completeness",
+   "score": 8,
+   "weight": 0.1
+  }
+ ],
+ "calculation": "(8x0.14)+(8x0.14)+(7.8x0.16)+(8.5x0.14)+(8x0.12)+(8.5x0.10)+(7x0.08)+(8x0.07)+(8x0.05)+(8x0.10) = 8.808",
+ "weighted_total": 8.81,
+ "threshold": 8.0,
+ "ship": true,
+ "artwork_score": 7.8,
+ "weakest_criterion": "Variety vs ledger",
+ "one_sentence_fix": "Give slide 09's coin a real environment and pewter-tint the cyan rim so the closing coin reads as the same struck pewter as 01, and widen its lit pool so the contact clears dL 20.",
+ "artwork_weakest_frames": [
+  {
+   "slide": 9,
+   "fix": "real environment, pewter rim, wider pool"
+  },
+  {
+   "slide": 4,
+   "fix": "engrave the capstone top in the lathe lay, show lit top slivers at each seam"
+  },
+  {
+   "slide": 7,
+   "fix": "rotate the sheet, model the fold flap"
+  },
+  {
+   "slide": 8,
+   "fix": "scrape the lit flank toward clean metal, model the foot"
+  }
+ ],
+ "craft_cycle": {
+  "frames": [
+   2,
+   3,
+   4,
+   7,
+   8
+  ],
+  "art_before": 7.5,
+  "art_after": 7.8
+ },
+ "cycle_1": {
+  "weighted_total": 6.9,
+  "uncapped": 8.76,
+  "hard_fail": "slide 02 struck $ overlapped the TEACHING legend",
+  "artwork": 7.5
+ },
+ "editor_notes_for_email": "Scoring cycle 2: 8.81 against the round 3 threshold of 8.0, no hard fails (cycle 1 was capped at 6.9 on slide 02's figure touching its legend, 8.76 uncapped). Artwork 7.8 after the one craft cycle on 02, 03, 04, 07 and 08 (7.5 before); still under the 8.5 craft floor, which the one cycle closes. Known shortfalls named by the scorer: 09's coin edge reads dark rather than pewter, 04's stack still reads a little like a database icon, 07's sheet is flat and unrotated, 08's lit flank is close to uniform grain. Keep the frame as free to schools and paid by the state; never quote a per-student or per-license cost."
+}
