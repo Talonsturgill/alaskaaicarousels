@@ -13,6 +13,12 @@ name: bill tracker
 # before the overnight posting run reads ledger/bills.json for moved bills. The
 # morning read catches anything posted overnight and repairs a missed evening.
 #
+# FOUR SLOTS, NOT TWO. GitHub delays scheduled runs by hours on busy days and
+# sometimes drops them (neither of this workflow's first two slots fired on
+# December 2nd, 2026). Each read is idempotent, text already read is not fetched
+# again and a move is only what changed since the last good read, so the extra
+# slots cost a few requests and buy a read that actually happens.
+#
 # A FAILED READ IS NOT A RED JOB. When BASIS does not answer (it returned 526
 # on November 29th and 30th, 2026) the collector keeps the last good record,
 # names the failure in the ledger, and the page says how old the read is. A job
@@ -24,8 +30,12 @@ on:
     # 17:40 AKST, 21:40 ET. After the Legislature's day, before the overnight
     # posting run.
     - cron: "40 2 * * *"
-    # 06:40 AKST, 10:40 ET.
-    - cron: "40 15 * * *"
+    # 21:17 AKST. A second chance at the evening read.
+    - cron: "17 6 * * *"
+    # 06:43 AKST, 10:43 ET. Off the gas watch's 15:40 slot.
+    - cron: "43 15 * * *"
+    # 11:11 AKST. A second chance at the morning read.
+    - cron: "11 20 * * *"
   pull_request:
     paths:
       - "scripts/bill_tracker.py"
