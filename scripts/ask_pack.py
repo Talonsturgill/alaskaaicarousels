@@ -29,7 +29,10 @@ against what it was given.
 SIZE IS A HARD GATE, NOT A TARGET. Every token here is paid for on every
 question. A pack that quietly doubles is a bill that quietly doubles, so going
 over the ceiling fails the build rather than costing money nobody chose to
-spend.
+spend. Since December 2nd, 2026 the record is fitted under the ceiling by
+shortening the least active items first (fit(), below), so a new tracked
+decision can no longer stop the site build. What still fails it is a record
+that will not fit even as cards, or an item id that appears twice.
 """
 
 import argparse
@@ -306,7 +309,22 @@ def window_history(hist, recent=RECENT_HISTORY):
     return [hist[0], None] + list(hist[-recent:]), elided
 
 
-def render_item(it, today=""):
+def render_item(it, today="", level="full"):
+    """One tracked decision. `level` is how much of it the pack can afford.
+
+    full  is everything the rules above allow.
+    lean  renders the item as if it were settled, its first note and its
+          newest, its first passed date and its newest.
+    card  is the item as a reader first meets it, what it is, where it stands,
+          the summary, its newest passed date and every upcoming one, and one
+          line pointing at the item's page for the rest.
+    fit() below decides which items drop a level, and only when the whole
+    record will not fit at full.
+    """
+    if level == "card":
+        return render_card(it, today)
+    lean = level == "lean"
+    settled = lean or it.get("status") in SETTLED_STATUSES
     lines = [f"--- {it['id']} ---", f"Title: {esc_dashes(it.get('title'))}"]
 
     fields = wrap_fields(it)
@@ -328,8 +346,7 @@ def render_item(it, today=""):
 
     if it.get("key_dates"):
         lines.append("Key dates:")
-        past_kept = (SETTLED_PAST_DATES if it.get("status") in SETTLED_STATUSES
-                     else RECENT_PAST_DATES)
+        past_kept = SETTLED_PAST_DATES if settled else RECENT_PAST_DATES
         shown, elided = window_key_dates(it["key_dates"], today, past_kept)
         for d in shown:
             if d is None:
@@ -341,8 +358,7 @@ def render_item(it, today=""):
     hist = it.get("history") or []
     if hist:
         lines.append("History, oldest first:")
-        recent = (SETTLED_HISTORY if it.get("status") in SETTLED_STATUSES
-                  else RECENT_HISTORY)
+        recent = SETTLED_HISTORY if settled else RECENT_HISTORY
         shown, elided = window_history(hist, recent)
         for h in collapse_unchanged(shown):
             if h is None:
@@ -564,7 +580,92 @@ def render_gas(gas, figs=None):
     return "\n".join(lines)
 
 
-def render(corpus, figs=None):
+def render_card(it, today=""):
+    lines = [f"--- {it['id']} ---", f"Title: {esc_dashes(it.get('title'))}"]
+    fields = wrap_fields(it)
+    if fields:
+        lines.append(fields)
+    if it.get("public_access"):
+        lines.append(f"Public access: {it['public_access']}")
+    seen, upd = it.get("first_seen"), it.get("last_updated")
+    if seen or upd:
+        lines.append(f"First seen {seen or 'unknown'}. Last updated {upd or 'unknown'}.")
+    if it.get("summary"):
+        lines.append(f"Summary: {esc_dashes(it['summary'])}")
+    ordered = sorted(it.get("key_dates") or [], key=lambda d: d.get("date") or "")
+    past = [d for d in ordered if today and (d.get("date") or "") < today]
+    future = [d for d in ordered if not (today and (d.get("date") or "") < today)]
+    shown = past[-1:] + future
+    if shown:
+        lines.append("Key dates:")
+        lines += [f"  {d.get('date', '')}  {esc_dashes(d.get('label'))}" for d in shown]
+    lines.append("Shortened here to fit. Its other dates, its history and its "
+                 "sources are on the item's page.")
+    return "\n".join(lines)
+
+
+# THE RECORD ALWAYS FITS (owner, December 2nd, 2026).
+#
+# Every fix above trimmed what one item carries, and each bought days, because
+# the ceiling is fixed and the record keeps gaining items. Five times since
+# November 2nd a new tracked decision or an ordinary daily refresh pushed the
+# pack over MAX_TOKENS and stopped the whole site build, the docket page, the
+# bills, the gas watch and every other page with it, for a question box. On
+# December 2nd the real build measured 31,632 of 32,000. The owner's call was
+# that a new tracked item must never be able to stop the build.
+#
+# So the pack fits by construction. Every item renders at full while the whole
+# record fits. When it does not, items drop a level one at a time until it
+# does, settled items first, then the item touched longest ago, first to lean
+# and then, only once every item is lean, to card. The worker still gets the
+# whole record in one prompt and needs no change, and every item is still in
+# it by id, title, status and summary, so the model can always name it and
+# point at its page. The items a reader is most likely asking about, the live
+# ones that moved recently, are the last to lose anything.
+#
+# The ceiling keeps its job. MAX_TOKENS still bounds the bill on every
+# question, and a record that will not fit even as cards still fails the
+# build. The quiet doubling it was set to catch is caught where it happens: an
+# item id that appears twice stops the build in build() below.
+FIT_TARGET = 0.98   # of MAX_TOKENS, so a same-day rebuild has room to land
+
+
+def fit_order(items):
+    """Which items give up detail first. Settled before live, then the one
+    touched longest ago, then by id so two builds of one day agree."""
+    return sorted(range(len(items)), key=lambda i: (
+        items[i].get("status") not in SETTLED_STATUSES,
+        items[i].get("last_updated") or "",
+        items[i].get("id") or ""))
+
+
+def fit(items, today, budget_chars, fixed_chars):
+    """Levels per item, all full when they fit. Returns (levels, total chars)."""
+    sep = 2  # the blank line between items
+    cache = {}
+
+    def size(i, lvl):
+        if (i, lvl) not in cache:
+            cache[(i, lvl)] = len(render_item(items[i], today, lvl))
+        return cache[(i, lvl)]
+
+    levels = ["full"] * len(items)
+    total = fixed_chars + sum(size(i, "full") for i in range(len(items))) \
+        + sep * max(len(items) - 1, 0)
+    order = fit_order(items)
+    for lvl in ("lean", "card"):
+        for i in order:
+            if total <= budget_chars:
+                return levels, total
+            before = size(i, levels[i])
+            after = size(i, lvl)
+            if after < before:
+                levels[i] = lvl
+                total += after - before
+    return levels, total
+
+
+def render(corpus, figs=None, budget_tokens=None):
     items = corpus["docket"]["items"]
     head = [
         f"THE ALASKA AI DOCKET, as published on {corpus['generated']}.",
@@ -580,9 +681,15 @@ def render(corpus, figs=None):
         f"=== TRACKED DECISIONS ({len(items)}) ===",
         "",
     ]
-    body = "\n\n".join(render_item(it, corpus["generated"]) for it in items)
-    return ("\n".join(head) + body + "\n\n"
-            + render_gas(corpus["gas_watch"], figs) + "\n")
+    gas = render_gas(corpus["gas_watch"], figs)
+    fixed = len("\n".join(head)) + 2 + len(gas) + 1
+    budget = (MAX_TOKENS * FIT_TARGET if budget_tokens is None else budget_tokens) \
+        * CHARS_PER_TOKEN
+    levels, _ = fit(items, corpus["generated"], budget, fixed)
+    render.levels = {it["id"]: lvl for it, lvl in zip(items, levels)}
+    body = "\n\n".join(render_item(it, corpus["generated"], lvl)
+                         for it, lvl in zip(items, levels))
+    return "\n".join(head) + body + "\n\n" + gas + "\n"
 
 
 # The instructions the worker sends with the pack. They live here, beside the
@@ -622,6 +729,11 @@ THE RECORD FOLLOWS.
 
 def build(today=None, site_url="https://alaskaaihq.com"):
     corpus = ac.build(today=today, site_url=site_url)
+    ids = [it.get("id") for it in corpus["docket"]["items"]]
+    dup = sorted({i for i in ids if ids.count(i) > 1})
+    if dup:
+        raise SystemExit(f"ask pack: docket item ids appear twice, {dup}. That is "
+                         f"the quiet doubling the size ceiling exists to catch.")
     # The page's own display figures, from the one function that computes them.
     figs = gw.figures(gw.load_series(), gc.load_model(gw.MODEL_CONFIG))
     text = render(corpus, figs)
@@ -636,6 +748,10 @@ def build(today=None, site_url="https://alaskaaihq.com"):
         "slugs": sorted(corpus["slugs"]),
         "chars": len(text),
         "approx_tokens": approx,
+        # Items rendered shorter than full so the whole record fits, by level.
+        # Empty while it fits at full. The worker ignores this key.
+        "shortened": {lvl: sorted(i for i, v in render.levels.items() if v == lvl)
+                      for lvl in ("lean", "card")},
     }
 
 
@@ -790,6 +906,41 @@ def self_test():
 
     print("determinism")
     check("two builds of the same day agree", build()["pack"] == text)
+
+    # The record always fits. Driven on the real record with a smaller budget,
+    # so the levels are exercised on the items the site actually carries.
+    items = corpus["docket"]["items"]
+    roomy = render(corpus, budget_tokens=10 ** 9)
+    check("a record that fits renders every item at full",
+          set(render.levels.values()) == {"full"})
+    full_tokens = len(roomy) / CHARS_PER_TOKEN
+    tight = render(corpus, budget_tokens=full_tokens * 0.8)
+    lv = dict(render.levels)
+    check("a record over budget fits by shortening items",
+          len(tight) / CHARS_PER_TOKEN <= full_tokens * 0.8 and "full" in lv.values()
+          and any(v != "full" for v in lv.values()),
+          f"{len(tight) / CHARS_PER_TOKEN:.0f} of {full_tokens * 0.8:.0f}")
+    check("every item is still in a shortened pack by id",
+          all(f"--- {it['id']} ---" in tight for it in items))
+    # Just under full, only the front of the order gives anything up.
+    today = corpus["generated"]
+    render(corpus, budget_tokens=full_tokens * 0.97)
+    lv = dict(render.levels)
+    order = [items[i] for i in fit_order(items)]
+    movable = [it["id"] for it in order
+               if len(render_item(it, today, "lean")) < len(render_item(it, today, "full"))]
+    shortened = [i for i in movable if lv[i] != "full"]
+    check("items give up detail in order, settled first then the least recently touched",
+          shortened and movable[:len(shortened)] == shortened
+          and set(lv.values()) <= {"full", "lean"}, str(shortened[:5]))
+    check("a live item that moved most recently is the last to be shortened",
+          lv[order[-1]["id"]] == "full")
+    render(corpus, budget_tokens=1)
+    check("with no room at all every item is a card, never dropped",
+          set(render.levels.values()) == {"card"})
+    card = render_card(items[0], corpus["generated"])
+    check("a card points at the item's page",
+          "on the item's page" in card and f"[[{items[0]['id']}]]" not in card)
 
     print()
     print("self-test clean" if ok[0] else "self-test FAILED")

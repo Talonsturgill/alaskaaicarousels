@@ -25,6 +25,7 @@ on:
       - "workers/ask/**"
       - "scripts/ask_answers.py"
       - "scripts/ask_corpus.py"
+      - "scripts/ask_pack.py"
       - "scripts/site_build.py"
       - "scripts/site_signoff.py"
       - "scripts/power_panel.py"
@@ -44,6 +45,7 @@ on:
       - "workers/ask/**"
       - "scripts/ask_answers.py"
       - "scripts/ask_corpus.py"
+      - "scripts/ask_pack.py"
       - "scripts/site_build.py"
       - "scripts/site_signoff.py"
       - "scripts/power_panel.py"
@@ -87,6 +89,12 @@ jobs:
       # answers, which reads to a visitor as the record being wrong.
       - name: The corpus covers what it authorises
         run: python3 scripts/ask_corpus.py --self-test
+
+      # The written answer lane's pack. It must fit under its ceiling by
+      # shortening the least active items, never by dropping one, so a new
+      # tracked decision cannot stop the site build (owner, 2026-12-02).
+      - name: The answer pack always fits and keeps every item
+        run: python3 scripts/ask_pack.py --self-test
 
       # Every control gets a red case. The half that matters most is the set
       # of nine sentences that must NOT trip the no-verdict guard: a guard
