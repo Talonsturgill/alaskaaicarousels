@@ -32,6 +32,13 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 RECORD = REPO / "ledger" / "agency_ai.json"
 QUEUE = REPO / "ledger" / "agency_watch.json"
+# The agency story lane (scripts/agency_story.py, prompts/agency_story_routine.md).
+# A find that became a story is shown on its record, on the index, as its own
+# article page under agency-ai/stories/, and in the site's articles list.
+STORIES = REPO / "ledger" / "agency_stories.json"
+STORY_DIR = REPO / "stories"
+# Matches site_build.RAW (this module cannot import site_build).
+RAW = "https://raw.githubusercontent.com/Talonsturgill/alaskaaicarousels/main"
 
 SCHEMA_VERSION = "1.0"
 PUBLIC_PAYMENT_FLOOR = 1000.0
@@ -196,6 +203,107 @@ def dataset(today, site_url, record, queue):
     }
 
 
+def lane_stories():
+    """Published stories from the agency story lane whose slides shipped, newest
+    first. A story whose files are not on disk yet is left out rather than
+    published as a page of broken images."""
+    led = load(STORIES, {})
+    out = []
+    for st in led.get("stories", []):
+        if st.get("by") != "agency-lane":
+            continue
+        if not (STORY_DIR / st["edition_id"] / "slide-01.webp").exists():
+            continue
+        out.append(st)
+    out.sort(key=lambda st: (st.get("published", ""), st["edition_id"]), reverse=True)
+    return out
+
+
+def stories_by_record():
+    """Every story on a record, by the lane or by the daily carousel."""
+    led = load(STORIES, {})
+    lane = {st["edition_id"] for st in lane_stories()}
+    out = {}
+    for st in led.get("stories", []):
+        if st.get("by") == "agency-lane" and st["edition_id"] not in lane:
+            continue
+        if st.get("by") == "daily" and not (REPO / "runs" / st["edition_id"]).is_dir():
+            continue
+        out.setdefault(st.get("record_id"), []).append(st)
+    return out
+
+
+def story_href(st, prefix):
+    if st.get("by") == "daily":
+        return f"{prefix}archive/{st['edition_id']}/"
+    return f"{prefix}agency-ai/stories/{st['edition_id']}/"
+
+
+def _story_list(stories, prefix, esc, house):
+    return "".join(
+        f'<li><p><a class="proselink" href="{story_href(st, prefix)}">'
+        f'{esc(house(st["headline"]))}</a></p><div class="cmeta"><span class="d">'
+        f'{esc(fmt_date(st.get("published")))}</span></div></li>' for st in stories)
+
+
+def story_page(today, site_url, st, rec, queue, page, esc, house):
+    prefix = "../../../"
+    eid = st["edition_id"]
+    canonical = f"{site_url}/agency-ai/stories/{eid}/"
+    base = f"{RAW}/stories/{eid}"
+    n = int(st.get("slides") or 0)
+    slides = "".join(
+        f'<img src="{base}/slide-{i:02d}.webp" width="1080" height="1350" '
+        f'alt="{esc(house(st["headline"]))}, slide {i} of {n}" loading="lazy" '
+        f'style="width:100%;height:auto;display:block;margin:0 0 18px">'
+        for i in range(1, n + 1)
+        if (STORY_DIR / eid / f"slide-{i:02d}.webp").exists())
+    body_ps = "".join(f'<p class="prose" data-reveal>{esc(house(p))}</p>'
+                      for p in st.get("body", []))
+    pdf = (f'<a class="cta gold" href="{base}/carousel.pdf">DOWNLOAD THE PDF</a>'
+           if (STORY_DIR / eid / "carousel.pdf").exists() else "")
+    rec_link = (f'<a class="cta ghost" href="{prefix}agency-ai/{esc(rec["id"])}/">THE FULL RECORD</a>'
+                if rec else "")
+    srcs = _srcs(rec, esc, house) if rec else ""
+    body = f"""<div class="hero" style="min-height:auto;padding-top:9vh">
+<div class="top"><span class="chip kind">AGENCY AI</span>
+<span class="chip">{esc(fmt_date(st.get("published"))).upper()}</span></div>
+<h1 style="font-size:clamp(30px,4.4vw,52px);margin-top:14px">{esc(house(st["headline"]))}</h1>
+<p class="tag">{esc(house(st["dek"]))}</p>
+{('<div class="who">' + esc(house(rec["agency"])).upper() + '</div>') if rec else ''}
+</div>
+{body_ps}
+<div data-reveal style="max-width:720px;margin:28px auto">{slides}</div>
+<div class="ctarow" data-reveal>{pdf} {rec_link}</div>
+{('<h2 data-reveal>Sources</h2><p class="sub" data-reveal>Every document a fact in this story was checked against.</p><ol class="claims" data-reveal>' + srcs + '</ol>') if srcs else ''}
+<h2 data-reveal>How this story was found</h2>
+<p class="prose" data-reveal>Alaska AI reads the state's public notices and checkbook several
+times a day. This story began as a new entry in that sweep. Every fact in it was checked
+against the official record before it was published.</p>
+<div class="ctarow" data-reveal><a class="cta ghost" href="{prefix}agency-ai/">EVERY AGENCY AI RECORD</a></div>"""
+    org = {"@type": "Organization", "@id": f"{site_url}/#org",
+           "name": "Alaska AI", "url": f"{site_url}/"}
+    ld = {
+        "@context": "https://schema.org", "@type": "NewsArticle",
+        "headline": house(st["headline"])[:110], "description": house(st["dek"]),
+        "url": canonical, "datePublished": st.get("published"),
+        "dateModified": st.get("published"), "inLanguage": "en-US",
+        "image": [f"{base}/og.jpg" if (STORY_DIR / eid / "og.jpg").exists()
+                  else f"{base}/slide-01.webp"],
+        "author": org, "publisher": org,
+        "citation": [{"@type": "CreativeWork", "name": house(s.get("outlet")) or "source",
+                      "url": s["url"]} for s in (rec or {}).get("sources", [])],
+    }
+    desc = house(st["dek"])[:155]
+    kw = {}
+    if (STORY_DIR / eid / "og.jpg").exists():
+        kw = {"og_image": f"{base}/og.jpg", "og_size": (1080, 1350), "og_type": "article"}
+    return page(f"{house(st['headline'])} - Alaska AI", desc, body, prefix,
+                "agencies", today, site_url, f"agency-ai/stories/{eid}/", ld=ld,
+                crumbs=[("Alaska AI", ""), ("Agencies and AI", "agency-ai/"),
+                        (house(st["headline"]), f"agency-ai/stories/{eid}/")], **kw)
+
+
 def _srcs(rec, esc, house):
     return "".join(
         f'<li><p><a class="proselink" href="{esc(s["url"])}" rel="noopener">'
@@ -237,6 +345,12 @@ def index_page(today, site_url, record, queue, page, esc, house):
     agencies = len({house(r["agency"]) for r in recs})
     n_new, p_new = unreviewed(queue, record)
     cards = "".join(_record_card(r, totals[r["id"]], "", esc, house) for r in recs)
+    told = [st for sts in stories_by_record().values() for st in sts]
+    told.sort(key=lambda st: (st.get("published", ""), st["edition_id"]), reverse=True)
+    story_block = (f'<h2 data-reveal>The stories</h2><p class="sub" data-reveal>What the '
+                   f'record turned up, written up and checked against the source.</p>'
+                   f'<ol class="claims" data-reveal>{_story_list(told, "../", esc, house)}</ol>'
+                   ) if told else ""
 
     new_rows = "".join(
         f'<li><p><a class="proselink" href="{esc(n["url"])}" rel="noopener">'
@@ -271,6 +385,7 @@ pilots, policies and payments, read every day from the state's own notices and c
   <div class="stat"><div class="n">{agencies:02d}</div><div class="l">AGENCIES</div></div>
 </div>
 </div>
+{story_block}
 <h2 data-reveal>On the record</h2>
 <p class="sub" data-reveal>Each entry was checked against the document it cites. Spending
 totals are recomputed from the state checkbook on every update.</p>
@@ -328,6 +443,9 @@ def record_page(today, site_url, rec, queue, page, esc, house):
     hist = "".join(f'<li><p><strong>{esc(h["date"])}</strong> {esc(house(h["note"]))}</p></li>'
                    for h in rec.get("history", []))
     dates = _dates(rec, esc, house)
+    told = stories_by_record().get(rec["id"], [])
+    story_block = (f'<h2 data-reveal>The story</h2><ol class="claims" data-reveal>'
+                   f'{_story_list(told, prefix, esc, house)}</ol>') if told else ""
     body = f"""<div class="hero" style="min-height:auto;padding-top:9vh">
 <div class="top">
   <span class="chip kind">{esc(KINDS[rec["kind"]]).upper()}</span>
@@ -337,6 +455,7 @@ def record_page(today, site_url, rec, queue, page, esc, house):
 <p class="tag">{esc(house(rec["summary"]))}</p>
 <div class="who">{esc(house(rec["agency"])).upper()}{(" &middot; " + esc(house(rec["division"])).upper()) if rec.get("division") else ""}</div>
 </div>
+{story_block}
 {detail}
 {pay_block}
 {('<h2 data-reveal>Key dates</h2><ol class="claims" data-reveal>' + dates + '</ol>') if dates else ''}
@@ -376,6 +495,10 @@ def pages(today, site_url, page, esc, house, fail):
     for rec in record.get("records", []):
         out[f"agency-ai/{rec['id']}/index.html"] = record_page(
             today, site_url, rec, queue, page, esc, house)
+    by_id = {r["id"]: r for r in record.get("records", [])}
+    for st in lane_stories():
+        out[f"agency-ai/stories/{st['edition_id']}/index.html"] = story_page(
+            today, site_url, st, by_id.get(st.get("record_id")), queue, page, esc, house)
     feed = json.dumps(dataset(today, site_url, record, queue), indent=2)
     return out, feed, record.get("records", [])
 

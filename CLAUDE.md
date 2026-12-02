@@ -15,6 +15,16 @@ comment-writing, DM, account management, feedback, edit or deletion endpoints. O
 communications retain their existing restrictions.
 
 
+## Agency story lane (owner, December 2nd, 2026)
+
+A second routine, `prompts/agency_story_routine.md`, watches the agency AI tracker three times a
+day and turns each new, newsworthy find into a short verified deck that ships to
+`stories/<edition>/`, to its own page at `/agency-ai/stories/<edition>/` and the articles list, and
+to every connected Alaska AI account through the same Upload-Post helper and durable state. The
+owner asked for it to run with no review step. Its never-repeat memory is
+`ledger/agency_stories.json`, written only by `scripts/agency_story.py`. The daily routine reads that
+file before picking an agency find (Phase 3.5 step 6 and Phase 4).
+
 Source repo for the Alaska.Ai LinkedIn carousel Claude Code routine,
 scheduled DAILY: an autonomous studio that researches the day's
 Alaska+AI story,
