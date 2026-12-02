@@ -48,6 +48,7 @@ import ask_pack             # the same record as prose, for the written answer l
 import news_headlines      # bounded Alaska headlines and homepage carousel
 import ask_answers          # the query index and smart views the page ships with
 import agency_build as ab   # how Alaska state agencies buy and use AI
+import coverage as cov      # what Alaska AI already covered, joined to the tracker leads
 
 REPO = Path(__file__).resolve().parents[1]
 RAW = "https://raw.githubusercontent.com/Talonsturgill/alaskaaicarousels/main"
@@ -8051,6 +8052,39 @@ def _hearing_line(nh, today):
             f"The bill isn't on that agenda yet.")
 
 
+# WHAT ALASKA AI ALREADY COVERED (owner, December 2nd, 2026). The bill pages and
+# the agency AI pages show the stories that told a lead, and coverage.json says
+# which leads no story has told yet. scripts/coverage.py does the matching.
+_COVERAGE = {}
+COVERAGE_FORMAT = {"carousel": "CAROUSEL", "video": "VIDEO", "agency story": "AGENCY STORY"}
+
+
+def coverage_record(today=None):
+    if "rec" not in _COVERAGE:
+        try:
+            _COVERAGE["rec"] = cov.compute(today=today) if today else cov.compute()
+        except Exception as e:  # a coverage fault never stops the site
+            print(f"coverage: skipped this build, {e}")
+            _COVERAGE["rec"] = {"covered": {}, "leads": [], "updates": [], "stories": []}
+    return _COVERAGE["rec"]
+
+
+def coverage_hits(key):
+    hits = coverage_record().get("covered", {}).get(key) or []
+    return sorted(hits, key=lambda h: (h["date"], h["story"]), reverse=True)
+
+
+def coverage_block(key):
+    items = "".join(
+        f'<li><p><a class="proselink" href="{esc(h["url"])}">'
+        f'{esc(house(h["title"]) or "The story")}</a></p><div class="cmeta">'
+        f'<span class="d">{esc(pretty_date(h["date"]))}</span>'
+        f'<span class="k">{COVERAGE_FORMAT.get(h["format"], "STORY")}</span></div></li>'
+        for h in coverage_hits(key))
+    return (f'<h2 data-reveal>Alaska AI covered this</h2><ol class="claims" data-reveal>'
+            f'{items}</ol>') if items else ""
+
+
 def bill_row(b, today, prefix, sums=None):
     label, tone = _bill_stage(b)
     sp = _sponsor_line(b)
@@ -8064,6 +8098,7 @@ def bill_row(b, today, prefix, sums=None):
       <span class="badge b-{tone}">{label}</span>
       <span class="chip kind">{esc(BILL_KIND.get(b.get('kind'), 'AI'))}</span>
       <span class="chip">{esc(b['number'])}</span>
+      {'<span class="chip">COVERED</span>' if coverage_hits("bill:" + b["id"]) else ''}
     </div>
     <h3><a class="proselink" href="{prefix}{esc(b['id'])}/">{esc(b['number'])} &middot; {esc(bill_title(b, sums))}</a></h3>
     {f'<div class="who">SPONSOR &middot; {esc(sp).upper()}</div>' if sp else ''}
@@ -8227,6 +8262,7 @@ def bill_page(today, site_url, led, b, sums):
 {f'<div class="who">SPONSOR &middot; {esc(_sponsor_line(b)).upper()}</div>' if b.get('sponsors') else ''}
 </div>
 {sum_html}
+{coverage_block("bill:" + b["id"])}
 <h2 data-reveal>Where it stands</h2>
 <div class="prose" data-reveal><p>{esc(stage_note)}</p>
 {f'<p>The Legislature lists its status as {esc(plain(b["status"]))}.</p>' if b.get('status') else ''}
@@ -8283,7 +8319,9 @@ def bills_feed(today, site_url, led, bills, sums):
         "bills": [dict({k: b.get(k) for k in keep},
                        page=f"{site_url}/bills/{b['id']}/",
                        summary=(sums.get(b["id"]) or {}).get("summary"),
-                       summary_version=(sums.get(b["id"]) or {}).get("version"))
+                       summary_version=(sums.get(b["id"]) or {}).get("version"),
+                       coverage=[{k: h[k] for k in ("format", "date", "title", "url")}
+                                 for h in coverage_hits("bill:" + b["id"])])
                   for b in bills],
     }, indent=2)
 
@@ -10670,6 +10708,7 @@ def build(today, out_dir, site_url=None, domain="", run_date=None):
     # The AI bill tracker. One index and one canonical page per bill, read
     # from the ledger the bill tracker cron writes. See scripts/bill_tracker.py.
     bills_led, bills, bill_sums = load_bills()
+    coverage_record(today)
     pages["bills/index.html"] = bills_index_page(today, site_url, bills_led, bills, bill_sums)
     for _b in bills:
         pages[f"bills/{_b['id']}/index.html"] = bill_page(today, site_url, bills_led, _b, bill_sums)
@@ -10802,6 +10841,10 @@ def build(today, out_dir, site_url=None, domain="", run_date=None):
 
     (out / "docket.json").write_text(feed)
     (out / "bills.json").write_text(bills_feed(today, site_url, bills_led, bills, bill_sums))
+    # What Alaska AI already covered, and the tracker leads it has not. Read by
+    # the daily deck and the Dispatch video before they pick a story.
+    (out / "coverage.json").write_text(
+        json.dumps(coverage_record(today), indent=1, ensure_ascii=False) + "\n")
     (out / "docket").mkdir(exist_ok=True)
     (out / "docket" / "docket.json").write_text(feed)
     # The gas watch series, beside the docket and deliberately not inside it.
