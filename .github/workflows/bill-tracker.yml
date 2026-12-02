@@ -21,13 +21,16 @@ name: bill tracker
 # fired at all, while the gas watch fired on time in the same 15:40 minute.
 # Nothing in a cron line can make GitHub keep a run it decided to drop.
 #
-# So the read has two ways in. Its own four slots, and the finish of any of the
-# four other scheduled watches on main. Those are independent chances, and the
-# docket watch alone has run every day since August. The "due" job decides
-# whether a run triggered that way actually reads. It reads only when the last
-# good read is more than 10 hours old and the last attempt more than 2 hours
-# old, so a busy day costs a few seconds of checking and a BASIS outage is not
-# hammered. A slot or a press always reads.
+# So the read has three ways in. Its own four slots, the finish of any of the
+# four other watches on main, and any push to main. Those are independent
+# chances, and the docket watch alone has run every day since August. On the
+# afternoon of December 2nd no scheduled run fired anywhere in this repository
+# for hours, so the watches alone are not enough either, and a merge to main is
+# a chance that does not depend on GitHub's scheduler at all. The "due" job
+# decides whether a run triggered those ways actually reads. It reads only when
+# the last good read is more than 10 hours old and the last attempt more than 2
+# hours old, so a busy day costs a few seconds of checking and a BASIS outage is
+# not hammered. A slot, a press, or a push that changes the tracker always reads.
 #
 # No loop. The publisher listens for this workflow, and this workflow does not
 # listen for the publisher.
@@ -54,15 +57,12 @@ on:
       - "scripts/coverage.py"
       - "config/coverage_links.json"
       - ".github/workflows/bill-tracker.yml"
+  # Any push to main. A push that changes the tracker files listed in the due
+  # job always reads. Any other push reads only when the record is stale. The
+  # bot's own commits use the workflow token, which starts no new run, so this
+  # cannot loop.
   push:
     branches: [main]
-    paths:
-      - "scripts/bill_tracker.py"
-      - "config/bill_tracker.json"
-      # What Alaska AI already covered is shown on the bill pages and published
-      # as coverage.json, so a change to the matcher rebuilds the site.
-      - "scripts/coverage.py"
-      - "config/coverage_links.json"
   workflow_dispatch:
 
 permissions:
@@ -74,14 +74,15 @@ concurrency:
 
 jobs:
   due:
-    # A slot, a press, a push or a pull request is always due. A run started by
-    # another watch finishing is due only when the read is actually stale.
+    # A slot, a press, a pull request, or a push that changes the tracker is
+    # always due. A run started by another watch finishing, or by any other
+    # push to main, is due only when the read is actually stale.
     runs-on: ubuntu-latest
     outputs:
       due: ${{ steps.check.outputs.due }}
     steps:
       - uses: actions/checkout@v4
-        if: github.event_name == 'workflow_run'
+        if: github.event_name == 'workflow_run' || github.event_name == 'push'
         with:
           ref: main
           sparse-checkout: ledger/bills.json
@@ -91,14 +92,29 @@ jobs:
           EVENT: ${{ github.event_name }}
           SRC_BRANCH: ${{ github.event.workflow_run.head_branch }}
           SRC_EVENT: ${{ github.event.workflow_run.event }}
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.event.after }}
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
-          if [ "$EVENT" != "workflow_run" ]; then
+          if [ "$EVENT" != "workflow_run" ] && [ "$EVENT" != "push" ]; then
             echo "due=true" >> "$GITHUB_OUTPUT"; exit 0
           fi
-          if [ "$SRC_BRANCH" != "main" ] || [ "$SRC_EVENT" != "schedule" ]; then
-            echo "started by a $SRC_EVENT run on $SRC_BRANCH, not a scheduled run on main"
-            echo "due=false" >> "$GITHUB_OUTPUT"; exit 0
+          if [ "$EVENT" = "workflow_run" ]; then
+            if [ "$SRC_BRANCH" != "main" ] || [ "$SRC_EVENT" = "pull_request" ]; then
+              echo "started by a $SRC_EVENT run on $SRC_BRANCH, not a run on main"
+              echo "due=false" >> "$GITHUB_OUTPUT"; exit 0
+            fi
+          fi
+          if [ "$EVENT" = "push" ]; then
+            # A push that touches the tracker always reads. An unknown range
+            # (a new branch, a force push) is treated as touching it.
+            changed=$(gh api "repos/$REPO/compare/$BEFORE...$AFTER" --jq '.files[].filename' 2>/dev/null || echo "UNKNOWN")
+            if printf '%s\n' "$changed" | grep -qxE 'UNKNOWN|scripts/bill_tracker\.py|config/bill_tracker\.json|scripts/coverage\.py|config/coverage_links\.json'; then
+              echo "this push changes the tracker"
+              echo "due=true" >> "$GITHUB_OUTPUT"; exit 0
+            fi
           fi
           python3 - <<'PY' >> "$GITHUB_OUTPUT"
           import json, sys
@@ -138,8 +154,8 @@ jobs:
 
   read:
     needs: gate
-    # Only on the schedule, a deliberate press, or a change to the tracker
-    # landing on main. A pull request gets the gate and no network.
+    # Only when the due job says so. A pull request gets the gate and no
+    # network.
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     steps:
@@ -170,7 +186,9 @@ jobs:
             if git push origin HEAD:main; then echo "record is on main"; exit 0; fi
             if [ "$delay" = "0" ]; then echo "push failed after every retry"; exit 1; fi
             sleep "$delay"
-            git pull --rebase origin main
+            # If another read landed first, this read is the newer one, so its
+            # record wins the conflict.
+            git pull --rebase -X theirs origin main
           done
 
       - name: Rebuild and commit the site
