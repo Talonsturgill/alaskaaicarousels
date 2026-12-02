@@ -94,19 +94,26 @@ checking identical dimensions, full content and legibility; do not change the re
 YouTube does not accept an image carousel through this flow, so YouTube gets only the deck Reel.
 Never omit slides silently to fit a platform cap; report the unsupported format instead.
 
-THE DECK REEL (owner, November 30th, 2026). Instagram, Facebook and YouTube receive the deck as a
-short vertical video, not as photos. Thirty days of analytics read that day: image decks reached 0
-to 92 views each on Instagram and Facebook, while Reels from the same account reached about 1,200.
-After the release gates pass, render it from the exact released slides, in order:
+THE DECK REEL (owner, November 30th, 2026, rebuilt December 2nd, 2026). Instagram, Facebook and
+YouTube receive the deck as a vertical video, not as photos. Thirty days of analytics read on
+November 30th: image decks reached 0 to 92 views each on Instagram and Facebook, while Reels from
+the same account reached about 1,200. On December 2nd the owner said the first deck Reels had no
+real music and moved too fast to read: "the videos have to actually be good." After the release
+gates pass, render it from the exact released slides, in order, with the edition's copy.json:
 
 ```
-python3 scripts/deck_reel.py --out <edition-scratch>/deck_reel.mp4 --music assets/reel/signal_bed.m4a <slide-01> <slide-02> ...
+python3 scripts/deck_reel.py --out <edition-scratch>/deck_reel.mp4 --copy runs/<edition>/copy.json <slide-01> <slide-02> ...
 ```
 
-It shows every slide whole over a blurred copy of itself on a 1080x1920 frame, adds a slow push and
-cross-fades, lays the owner's project-original music bed under it, and stays under 60 seconds. It
-changes no artwork and adds no words. Probe the file and look at one frame from each slide before
-upload. Publish it with REST `POST /api/upload` as `media_type` `video`: Instagram as a Reel,
+Each slide is held long enough to read it (timed from its own words, 3.5 to 10 seconds, the cover
+3 to 5), shown still at 110 percent of the frame width with a gold progress bar above it, and
+swiped to the next. A Kevin MacLeod track under CC BY 4.0 from assets/reel/music plays under it at
+about -14 LUFS, rotated by edition date, and the last 3 seconds are an end card with the follow
+line, the site and the music credit the licence requires. The whole video stays under 88 seconds.
+It changes no artwork and no slide words. Never pass the retired assets/reel/signal_bed.m4a and
+never use a music file that is not in assets/reel/music/tracks.json. Record the printed `music`
+and `credit` in social_delivery.json. Probe the file and look at one frame from each slide and
+the end card before upload. Publish it with REST `POST /api/upload` as `media_type` `video`: Instagram as a Reel,
 Facebook as a Reel on the bound Page (the helper sets `facebook_media_type=REELS` for a deck), and
 YouTube as a Short with a plain, searchable title of about 60 characters, no colon, and the caption
 as `youtube_description`. LinkedIn keeps the PDF and TikTok keeps the photo carousel. If the Reel

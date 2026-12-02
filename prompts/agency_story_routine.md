@@ -185,7 +185,9 @@ Follow the daily routine's DAILY SOCIAL DELIVERY section in full, with these dif
   against what you upload.
 - LinkedIn gets the PDF document with the tagged caption and the subscribe comment
   (`?c=li`). TikTok gets the photo carousel. Instagram, Facebook and YouTube get the deck Reel from
-  `scripts/deck_reel.py` built from the shipped slides. X gets the slides with the cover alone first
+  `scripts/deck_reel.py` built from the shipped slides with `--copy out/agency/<edition>/copy.json`
+  and `--follow "Follow for every new Alaska agency AI find."` (music, reading pace and the end
+  card credit come with it; never pass `--music`). X gets the slides with the cover alone first
   (`1,4` for 5 slides, `1,4,1` for 6, `1,4,2` for 7). Threads, Bluesky, Pinterest, Telegram and
   Discord post when the connected check says `CONNECTED`. No Stories.
 - Every caption is written fresh for its platform from the claims, by the platform rules in that
