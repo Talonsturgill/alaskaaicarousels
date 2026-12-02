@@ -110,8 +110,22 @@
    ],
    "weighted_total": 8.81
   },
-  "ship": "pending",
-  "upgrade": "pending",
+  "ship": {
+   "status": "done",
+   "artifacts": [
+    "runs/2026-12-01",
+    "docs/"
+   ],
+   "note": "docket_alerts.py not run: the harness permission check denied it (it can send a subscriber email); prune_runs removed review apparatus from 2 runs older than 30 days"
+  },
+  "upgrade": {
+   "status": "done",
+   "artifacts": [
+    "out/2026-12-01/automation_retro.md",
+    "knowledge/MACHINE_QUEUE.md"
+   ],
+   "note": "weekly pass not due; no upgrades; 4 items queued"
+  },
   "gmail": "pending",
   "retro": "pending"
  }
