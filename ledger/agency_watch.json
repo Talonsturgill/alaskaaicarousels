@@ -1,19 +1,7 @@
 {
- "generated": "2026-12-01T23:21:48Z",
+ "generated": "2026-12-02T03:30:43Z",
  "for_date": "2026-12-01",
  "sources": {
-  "opn_rss": {
-   "ok": true,
-   "items": 100,
-   "newest_id": 226068
-  },
-  "opn_view": {
-   "fetched": 10,
-   "attachments": 16,
-   "blocked": false,
-   "attachments_blocked": false
-  },
-  "opn_pending": 2,
   "checkbook_rows_updated": "2026-12-01",
   "checkbook": {
    "ok": true,
@@ -21,7 +9,12 @@
    "matched": 18
   }
  },
- "failed": [],
+ "failed": [
+  {
+   "source": "opn-rss",
+   "error": "URLError: <urlopen error timed out>"
+  }
+ ],
  "notices": [],
  "checked_ids": [
   226068,
