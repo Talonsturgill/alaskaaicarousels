@@ -239,22 +239,70 @@ and re-run the dry run rather than forcing it:
 - Pass the X post as the manifest `title`. Set `made_with_ai` to `true` only where the other
   platforms already disclose AI-generated media for this edition.
 
-**Media.** Use the same released, legibility-checked 4:5 feed images already prepared for
-Instagram (JPEG or PNG, each under 5 MB), in the released order, all of them. X shows at most 4
-images per post, so the helper posts the deck as a short thread with
-`x_thread_image_layout`. For a 9-slide deck use `1,4,4`: the cover slide alone on the first post,
-where a single tall image fills the feed and its headline is not cropped by a grid, then the
-remaining slides 4 and 4 in replies. For other counts keep the cover alone first and group the
-rest by up to 4 (for example `1,4,3` for 8 slides). Never drop slides to fit X. The whole X post
-fits in one post, so it stays on the first post with the cover; the replies carry slides only.
+**Media (updated December 2nd, 2026).** The anchor is ONE X post, never a thread. X ranks a
+thread by its first post only, and the cap counts every post of it, so the old `1,4,4` thread
+spent three of the day's ten posts on one ranked post. Use the same released,
+legibility-checked 4:5 feed images already prepared for Instagram (JPEG or PNG, each under 5 MB):
+the cover first, then the three slides that carry the deck's strongest facts, in released order,
+four images in all. The rest of the deck reaches X through the series below. The helper refuses
+more than 4 images and any `x_thread_image_layout` on Alaska X.
 
 Manifest example (shape only): `"platform": "x", "placement": "feed", "segment_index": 0,
-"media_type": "photos", "media": [all slides in order], "title": "<X post>",
-"options": {"x_thread_image_layout": "1,4,4"}`.
+"media_type": "photos", "media": [cover and three slides in order], "title": "<X post>",
+"options": {}`.
 
 **Evidence.** Poll the original request like any other platform and record the X post ID and
 its `x.com` permalink when the provider returns them. Upload-Post's per-profile X cap on this
 plan is 10 posts in a rolling 24 hours; a cap refusal is X BLOCKED, never a retry loop.
+
+### X series — OWNER UPDATE, DECEMBER 2ND, 2026
+
+The owner wants X used for volume, because X is built for it: each deck now becomes a short
+series of distinct X posts, all written and scheduled in this same run through Upload-Post, each
+at its own time. The deck post above stays the anchor (segment 0, noon Alaska time). This run
+adds three standalone posts about the same story. `scripts/x_series.py` holds the slots and the
+evidence; `python3 scripts/x_series.py table` prints them.
+
+| segment | Alaska time | media | the post |
+|---|---|---|---|
+| 0 | noon | cover and three slides | the anchor post above |
+| 1 | 7:45 a.m. | one slide | the single most striking slide, with its own line about what it shows |
+| 2 | 10:30 a.m. | text only | the number. The deck's hardest figure and the one fact that explains it |
+| 3 | 1:30 p.m. | one slide | a second strong slide with a different fact from segment 1, ending on one real question readers can answer |
+
+Rules for the series:
+- **Each post is its own post.** A different first line, a different fact and a different
+  angle from the anchor and from each other. Never a reworded copy, never "1/", never "more
+  below", never a reply in a thread. Prefer slides that are not in the anchor's four images, so
+  over the day X sees most of the deck. Text and single images get the highest median
+  engagement on X (Buffer, March 2026), so write each one to be read and answered on its own.
+- **Same copy rules as the anchor.** Everything in "Copy written for X" holds: 280 weighted
+  characters, no link or domain, at most one hashtag, no em dash, en dash, semicolon or colon,
+  never the word "pattern", never "it's not X, it's Y", every fact already in the released
+  edition. The segment 3 question is a real one about the story, never "thoughts?" or "agree?",
+  and never bait that invites mutes.
+- **Manifests.** Same helper, same durable claim and receipts, one manifest per post:
+  `"platform": "x", "placement": "feed", "segment_index": 1` (or `2`, `3`). Segments 1 and 3 use
+  `"media_type": "photos"` with exactly one released 4:5 slide JPEG or PNG. Segment 2 uses
+  `"media_type": "text"` and `"media": []`. `"options": {}`. The helper sends text posts to
+  `POST /api/upload_text` and schedules each into its slot from `scripts/x_series.py`. Never
+  set a time, and never set `slot` on a series post.
+- **Check them together first.** After writing all four X posts and before the first X upload,
+  run `python3 scripts/x_series.py check <anchor.json> <seg1.json> <seg2.json> <seg3.json>`. It
+  refuses two posts that read alike or open the same way, a thread layout, more than 4 images or
+  a missing anchor. Rewrite until it passes. Then dry-run and upload the anchor first, then
+  segments 1, 2 and 3 in order.
+- **Late runs.** When a run finishes during the Alaska day after a series slot has passed, the
+  helper refuses that post with "already passed today". Record it as X SERIES SKIPPED with that
+  message. It is not a failure and is never posted late.
+- **Isolation.** A series post problem never delays, skips or retries the anchor or any other
+  platform, and never fails the edition. Each series post is reported on its own line (X 1, X 2,
+  X 3) in the Gmail draft and final report as SCHEDULED, SKIPPED, BLOCKED, FAILED or UNKNOWN,
+  and reconciled by the next run like any other scheduled post.
+- **Budget.** Per Alaska day the film uses 3 X posts, the deck 4 and agency stories at most 2,
+  which leaves one of the 10 free. Before the first series upload, count X posts for
+  `alaska_ai` as the X cap rule says. If the series would leave fewer than 1 free, drop segment
+  3 first, then 2, then 1. The anchor always goes first.
 
 ### Threads, Bluesky, Pinterest, Telegram and Discord (owner update, December 1st, 2026)
 
@@ -511,8 +559,9 @@ exactly as before. Never pick a time yourself. A manifest cannot carry `schedule
   scheduled time, and counts each post of a thread. Provider history shows only what has
   published, so when you count toward the cap also count the X receipts in the social state
   (`state --repository Talonsturgill/alaskaaicarousels` for recent editions) whose `scheduled_date` falls inside the window.
-  The film routine (Talonsturgill/alaska-ai-weekly) adds one X post a day in its own window,
-  which this repository's state does not show, so count it as well.
+  The film routine (Talonsturgill/alaska-ai-weekly) adds 3 X posts a day (the film and two
+  text posts, at the times in `scripts/x_series.py`), which this repository's state does not
+  show, so count them as well. Every Alaska X post is one post, never a thread.
 
 **Agency-find stories.** A story from the agency story lane posts through this repository's
 helper in its own window, never in the deck's. Its manifests carry `"slot": "news"`, or

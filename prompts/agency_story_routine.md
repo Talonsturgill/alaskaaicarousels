@@ -42,7 +42,7 @@ here word for word unless this file says otherwise.
    reconciliation as the daily routine. The edition identity is
    `<Alaska date>-agency-<record id>`, so a re-fired run reconciles instead of posting again.
 6. **Leave room for the daily posts.** X allows 10 posts per rolling 24 hours on this profile and
-   the daily carousel and the daily video post there too. See X budget below.
+   the daily deck (4 X posts) and the daily film (3 X posts) post there too. See X budget below.
 7. **Nothing else changes.** No account, connection, pin, schedule, credential or permission
    changes. No email is sent. The cron-written ledgers are read only (daily routine rule 19). This
    lane writes `ledger/agency_ai.json` (verified records, as the daily routine's Phase 3.5 step 6
@@ -187,8 +187,9 @@ Follow the daily routine's DAILY SOCIAL DELIVERY section in full, with these dif
   (`?c=li`). TikTok gets the photo carousel. Instagram, Facebook and YouTube get the deck Reel from
   `scripts/deck_reel.py` built from the shipped slides with `--copy out/agency/<edition>/copy.json`
   and `--follow "Follow for every new Alaska agency AI find."` (music, reading pace and the end
-  card credit come with it; never pass `--music`). X gets the slides with the cover alone first
-  (`1,4` for 5 slides, `1,4,1` for 6, `1,4,2` for 7). Threads, Bluesky, Pinterest, Telegram and
+  card credit come with it; never pass `--music`). X gets ONE post, never a thread
+  (owner, December 2nd, 2026): the cover and the next three slides, four images at most. The
+  helper refuses more than 4 images and any `x_thread_image_layout` on Alaska X. Threads, Bluesky, Pinterest, Telegram and
   Discord post when the connected check says `CONNECTED`. No Stories.
 - Every caption is written fresh for its platform from the claims, by the platform rules in that
   section. The follow line may read "Follow for every new Alaska agency AI find." The first line
@@ -200,9 +201,11 @@ Follow the daily routine's DAILY SOCIAL DELIVERY section in full, with these dif
   delivered once their job is confirmed, and the next daily run reconciles them.
 - **X budget.** Before the X dry run, count X posts for `alaska_ai` in the rolling 24 hours the way
   that section's X cap rule says: provider history, plus scheduled X receipts in the social state,
-  plus the film routine's one daily X post (count each post of a thread). If posting this story would leave fewer than 4
-  of the 10, mark X BLOCKED with "held for the daily posts" and post everywhere else. Do the same
-  when the daily carousel has not yet posted to X today and this story would leave fewer than 6.
+  plus the film routine's 3 daily X posts (the times are in `scripts/x_series.py`). The daily X
+  series (film 3, deck 4) leaves room for two agency stories and one post of headroom. If posting
+  this story would leave fewer than 1 of the 10, mark X BLOCKED with "held for the daily posts"
+  and post everywhere else. Do the same when the daily deck's 4 X posts are not yet scheduled
+  for this Alaska day and this story would leave fewer than 5.
 - Run the dry run for every manifest, then publish, poll and reconcile exactly as that section
   says. A platform problem never blocks another platform.
 - There is no Gmail draft in this lane. The delivery record is the social state branch, provider
