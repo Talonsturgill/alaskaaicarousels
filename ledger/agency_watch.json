@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-02T06:18:21Z",
- "for_date": "2026-12-01",
+ "generated": "2026-12-02T12:37:02Z",
+ "for_date": "2026-12-02",
  "sources": {
   "opn_rss": {
    "ok": true,
@@ -64,6 +64,7 @@
   226038,
   226037,
   226036,
+  226035,
   226034,
   226033,
   226032,
@@ -151,6 +152,7 @@
   225937,
   225936,
   225935,
+  225884,
   225841,
   225616,
   224992
@@ -455,68 +457,12 @@
    "first_seen": "2026-11-30"
   }
  ],
- "candidates": [
-  {
-   "type": "payments",
-   "tier": "strong",
-   "vendor": "Insight Public Sector Inc",
-   "department": "Department of Education and Early Development",
-   "description": "FY27 AI Ready Program- Minecraft Licenses",
-   "count": 1,
-   "total": 498946.9,
-   "first": "2026-11-18",
-   "last": "2026-11-18",
-   "keys": [
-    "102e42e4f9ae5707"
-   ],
-   "terms": [
-    "AI"
-   ],
-   "first_seen": "2026-12-01"
-  },
-  {
-   "type": "payments",
-   "tier": "strong",
-   "vendor": "Catherin Polushkin",
-   "department": "Legislature",
-   "description": "S26-10217 AI CONF 9/28/26 PAQ/ANC/PAQ POLUSHKIN",
-   "count": 2,
-   "total": 244.6,
-   "first": "2026-11-04",
-   "last": "2026-11-04",
-   "keys": [
-    "e6d035454b887d79",
-    "5521ad0dff975a69"
-   ],
-   "terms": [
-    "AI"
-   ],
-   "first_seen": "2026-12-01"
-  },
-  {
-   "type": "payments",
-   "tier": "strong",
-   "vendor": "Ryan Mckee",
-   "department": "Legislature",
-   "description": "S26-10213 AI CONF 9/28/26 WWA/ANC/WWA MCKEE",
-   "count": 1,
-   "total": 72.96,
-   "first": "2026-10-27",
-   "last": "2026-10-27",
-   "keys": [
-    "65017db386b29ab9"
-   ],
-   "terms": [
-    "AI"
-   ],
-   "first_seen": "2026-11-30"
-  }
- ],
+ "candidates": [],
  "counted": {
   "notices": 0,
   "payments": 18,
-  "candidates": 3,
-  "strong_candidates": 3,
+  "candidates": 0,
+  "strong_candidates": 0,
   "unread_notices": 0
  }
 }
