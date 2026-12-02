@@ -1,0 +1,87 @@
+{
+ "edition_id": "2026-12-01",
+ "checked_utc": "2026-12-02T07:50Z",
+ "notes": [
+  "History read before the first upload showed no post for this edition on any platform.",
+  "Feed photos are JPEG conversions of the released WebP at 2160x2700, same pixels. Instagram, Facebook and YouTube got the 25.9 second deck Reel rendered from the released slides.",
+  "LinkedIn website CTA is in the native first comment only; the comment was read back with the brand organization as author.",
+  "Gmail draft r5533408619608531811 created through the connector (which authenticates as the owner's personal Gmail), addressed to docket@alaskaaihq.com."
+ ],
+ "destinations": {
+  "linkedin/feed/0": {
+   "state": "PUBLISHED",
+   "request_id": "2e94312326194eb8b79750db6ebdc0ee",
+   "post_id": "urn:li:ugcPost:7533798600800337920",
+   "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7533798600800337920/",
+   "media": "document, runs/2026-12-01/carousel.pdf",
+   "first_comment": {
+    "state": "PUBLISHED",
+    "comment_urn": "urn:li:comment:(urn:li:ugcPost:7533798600800337920,7533798689916649472)",
+    "author": "urn:li:organization:117084989",
+    "text": "Get a free email when the public can still weigh in on Alaska AI decisions https://alaskaaihq.com/subscribe/?c=li"
+   }
+  },
+  "tiktok/feed/0": {
+   "state": "PUBLISHED",
+   "request_id": "e2b8fa7f774c40a2bb88ab3e79ea1936",
+   "post_id": "7714609773982780685",
+   "url": "https://www.tiktok.com/@alaskaai_/video/7714609773982780685",
+   "media": "9 photos"
+  },
+  "instagram/feed/0": {
+   "state": "PUBLISHED",
+   "request_id": "61d7203027f3475187a64a5cfc2e3a1f",
+   "post_id": "18001375695044292",
+   "url": "https://www.instagram.com/reel/DgcDTxPzTo8/",
+   "media": "deck Reel"
+  },
+  "facebook/feed/0": {
+   "state": "PUBLISHED",
+   "request_id": "e398b2bd43fb42d2b40c4c16fd251f92",
+   "post_id": "1901479727933160",
+   "url": "https://www.facebook.com/reel/1901479727933160",
+   "media": "deck Reel on Page 2003130316607965"
+  },
+  "youtube/feed/0": {
+   "state": "PUBLISHED",
+   "request_id": "68cc5e16cb9a430e8d9afdd71d88ec38",
+   "post_id": "B8dIqfT4CqY",
+   "url": "https://www.youtube.com/watch?v=B8dIqfT4CqY",
+   "media": "deck Reel as a Short"
+  },
+  "x/feed/0": {
+   "state": "PUBLISHED",
+   "request_id": "3400e711829a4d05a4b16facd6b031f6",
+   "post_id": "2128033574506946699",
+   "url": "https://x.com/alaskaaihq/status/2128033574506946699",
+   "media": "9 photos, thread layout 1,4,4"
+  },
+  "threads/feed/0": {
+   "state": "PUBLISHED",
+   "request_id": "432e38a63b96490baa90740e75ca44cc",
+   "post_id": "18102213893440200",
+   "url": "https://www.threads.com/@alaskaai_/post/DgcDlt0jHPv",
+   "media": "9 photos",
+   "reply": {
+    "state": "UNVERIFIED",
+    "note": "helper-added signup reply; no read-only Threads comment lookup is authorized, so it was not read back"
+   }
+  },
+  "stories": {
+   "state": "NOT_APPLICABLE",
+   "reason": "the deck posts no Story frames"
+  },
+  "bluesky/feed/0": {
+   "state": "NOT_CONNECTED"
+  },
+  "pinterest/feed/0": {
+   "state": "NOT_CONNECTED"
+  },
+  "telegram/feed/0": {
+   "state": "NOT_CONNECTED"
+  },
+  "discord/feed/0": {
+   "state": "NOT_CONNECTED"
+  }
+ }
+}
