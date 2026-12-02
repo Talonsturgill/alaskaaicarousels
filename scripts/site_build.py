@@ -131,7 +131,17 @@ SOCIALS = [
      "7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 "
      "3.24H4.298Z"),
 ]
-SAMEAS = [url for _, url, _ in SOCIALS]
+# Profiles the daily pipeline also publishes to (Upload-Post profile
+# alaska_ai) that have no icon in the footer row. They are the same entity
+# elsewhere on the web, so they belong in sameAs even without an icon, which is
+# what lets a search engine tie every account back to the one organization.
+SAMEAS_EXTRA = [
+    "https://www.threads.com/@alaskaai_",
+    "https://bsky.app/profile/alaskaai.bsky.social",
+    "https://www.pinterest.com/alaskaaihq/",
+    "https://t.me/alaskaaihq",
+]
+SAMEAS = [url for _, url, _ in SOCIALS] + SAMEAS_EXTRA
 
 # The mail icon rides in the same footer row but is NOT a social profile, so it
 # is kept out of SOCIALS and therefore out of sameAs. sameAs means "this is the
@@ -574,6 +584,7 @@ def footer(prefix, today):
     <a href="{prefix}docket/">DOCKET</a>
     <a href="{prefix}archive/">ARTICLES</a><a href="{prefix}topics/">BEATS</a>
     <a href="{prefix}videos/">VIDEOS</a>
+    <a href="{prefix}watch/">VIDEO INDEX</a>
     <a href="{prefix}sources/">SOURCES</a>
     <a href="{prefix}gas-watch/">GAS WATCH</a>
     <a href="{prefix}scan/">SCANNER</a>
@@ -6092,6 +6103,22 @@ def normalize_claims(doc):
     return out
 
 
+def _story_line(text):
+    """claims.json's story line, cleaned for a search snippet. Drops the
+    newsroom's own bookkeeping ("UPDATE of No.110", "(UPDATE of No.115 and
+    No.86)") which means nothing to a reader, and runs the rest through
+    house()."""
+    t = " ".join(str(text or "").split())
+    if not t:
+        return ""
+    t = re.sub(r"\s*\((?:an? )?UPDATE of No\.?\s*\d+[^)]*\)", "", t, flags=re.I)
+    t = re.sub(r",?\s*(?:an? )?UPDATE of No\.?\s*\d+(?:\s*(?:and|,)\s*No\.?\s*\d+)*", "", t, flags=re.I)
+    t = house(t).strip(" ,")
+    if t and t[-1] not in ".?!":
+        t += "."
+    return t
+
+
 def load_runs():
     out = []
     for d in sorted((REPO / "runs").iterdir(), reverse=True):
@@ -6104,9 +6131,10 @@ def load_runs():
         except Exception:
             continue
         try:
-            claims = normalize_claims(json.loads((d / "claims.json").read_text()))
+            claims_doc = json.loads((d / "claims.json").read_text())
+            claims = normalize_claims(claims_doc)
         except Exception:
-            claims = {}
+            claims_doc, claims = {}, {}
         out.append({
             "date": d.name,
             # Title reads document_title, then the aliases two runs used, then
@@ -6126,6 +6154,13 @@ def load_runs():
             "caption": caption,
             "first_comment": copy.get("first_comment", ""),
             "summary": copy.get("deck_summary_line", ""),
+            # The researcher's one-line statement of the story (who, what,
+            # how much). deck_summary_line describes the artwork ("the
+            # checkbook row and the bulletin face each other"), which is what
+            # Google showed under every article. The story line carries the
+            # names and numbers people actually search for.
+            "story": _story_line(claims_doc.get("story")
+                                 if isinstance(claims_doc, dict) else ""),
             "slide_data": copy.get("slide_copy") or copy.get("slides"),
             "claims": claims,
             "hashtags": copy.get("hashtags", []),
@@ -8887,6 +8922,7 @@ def deck_page(today, site_url, r, beats=()):
 <div class="ctarow" data-reveal>
   <a class="cta gold" href="{RAW}/runs/{r['date']}/carousel.pdf">DOWNLOAD THE PDF ({r['pdf_mb']} MB)</a>
   <a class="cta ghost" href="../">EVERY DECK</a>
+  {f'<a class="cta ghost" href="../../watch/{r["watch_id"]}/">VIDEO FROM THIS DATE</a>' if r.get("watch_id") else ""}
 </div>
 {story_html}
 {claims_html_block}"""
@@ -8895,7 +8931,7 @@ def deck_page(today, site_url, r, beats=()):
     ld = {"@context": "https://schema.org", "@type": "NewsArticle",
           "headline": r["title"], "datePublished": r["date"],
           "dateModified": r["date"],
-          "description": (r.get("summary") or r["hook"])[:300],
+          "description": (r.get("story") or r.get("summary") or r["hook"])[:300],
           # og.jpg, not the webp. LinkedIn, Slack and Facebook still handle
           # WebP link previews inconsistently, and a deck whose card fails to
           # render on LinkedIn defeats the point of the deck.
@@ -8924,7 +8960,7 @@ def deck_page(today, site_url, r, beats=()):
     if cites:
         ld["citation"] = cites
         ld["isBasedOn"] = [c["url"] for c in cites]
-    return page(f"{r['title']} - Alaska AI", _desc_clip(r.get("summary") or r["hook"], 155, fallback=r.get("hook")),
+    return page(f"{r['title']} - Alaska AI", _desc_clip(r.get("story") or r.get("summary") or r["hook"], 155, fallback=r.get("hook")),
                 body, "../../", "articles", today, site_url, f"archive/{r['date']}/",
                 og_image=f"{RAW}/runs/{r['date']}/og.jpg", og_size=(1080, 1350), ld=ld,
                 crumbs=[("Alaska AI", ""), ("Articles", "archive/"),
@@ -10304,7 +10340,130 @@ def touch_icon(out):
         (REPO / "assets/site/apple-touch-icon.png").read_bytes())
 
 
-def sitemap(site_url, runs, today, decisions=None, agency_records=None, bills=None):
+def load_videos():
+    """The dispatch feed, read at build time, for the /watch/ pages.
+
+    /videos/ is a single player page that loads its feed with JavaScript, so a
+    crawler sees one page and none of the 100 plus videos in it. Each video
+    gets its own crawlable page here, with VideoObject markup, which is what
+    lets Google show a video result and a thumbnail for a search. The feed
+    stays owned by alaska-ai-weekly and docs/videos/ is not touched, these
+    pages are generated beside it."""
+    try:
+        d = json.loads((REPO / "docs" / "videos" / "videos.json").read_text())
+    except Exception:
+        return []
+    base = str(d.get("media_base") or "")
+    if not base.startswith("https://"):
+        base = ""
+
+    def _abs(u):
+        # Older entries store a bare filename under media_base, which is how
+        # the player page resolves them too.
+        u = str(u or "").strip()
+        if not u or u.startswith("https://"):
+            return u
+        if base and re.fullmatch(r"[A-Za-z0-9._-]+", u):
+            return base + u
+        return ""
+
+    out, seen = [], set()
+    for v in d.get("videos") or []:
+        if not isinstance(v, dict):
+            continue
+        v = dict(v)
+        for k in ("video", "video_mobile", "poster", "poster_thumb"):
+            v[k] = _abs(v.get(k))
+        vid = str(v.get("id") or "").strip()
+        date = str(v.get("date") or "")[:10]
+        if (not vid or vid in seen or not re.fullmatch(r"[A-Za-z0-9._-]+", vid)
+                or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", date)
+                or not str(v.get("video") or "").startswith("https://")):
+            continue
+        seen.add(vid)
+        out.append(v)
+    return out
+
+
+def _video_text(text):
+    t = house(text)
+    t = re.sub(r"\bcannot\b", "can't", t)
+    return re.sub(r"\bCannot\b", "Can't", t)
+
+
+def watch_page(today, site_url, v, run_dates):
+    vid, date = v["id"], v["date"][:10]
+    title = _video_text(v.get("title") or "Alaska AI dispatch")
+    caption = _video_text(v.get("caption") or "")
+    topic = _video_text(v.get("topic") or "")
+    poster = v.get("poster") or v.get("poster_thumb") or ""
+    thumb = v.get("poster_thumb") or poster or f"{site_url}/og.png"
+    article = ""
+    if date in run_dates:
+        article = (f'<div class="ctarow" data-reveal>'
+                   f'<a class="cta gold" href="../../archive/{date}/">ARTICLE FROM THIS DATE</a>'
+                   f'<a class="cta ghost" href="../">EVERY VIDEO</a></div>')
+    else:
+        article = ('<div class="ctarow" data-reveal>'
+                   '<a class="cta ghost" href="../">EVERY VIDEO</a></div>')
+    src = esc(v.get("video_mobile") or v["video"])
+    body = f"""<div class="hero" style="min-height:auto;padding-top:9vh">
+<div class="chip kind">{esc(pretty_date(date)).upper()} &middot; VIDEO</div>
+<h1 style="font-size:clamp(34px,5vw,60px);margin-top:14px">{esc(title)}</h1>
+{f'<p class="tag">{esc(topic)}</p>' if topic else ''}
+</div>
+<div style="max-width:440px;margin:0 auto 28px">
+<video controls playsinline preload="metadata" style="width:100%;height:auto;border-radius:10px;background:#000"
+{f'poster="{esc(poster)}"' if poster else ''} src="{src}"></video>
+</div>
+{f'<div class="prose" data-reveal><p>{esc(caption)}</p></div>' if caption else ''}
+{article}"""
+    body += subscribe_html(compact=True)
+    desc = caption or topic or title
+    ld = {"@context": "https://schema.org", "@type": "VideoObject",
+          "name": title,
+          "description": desc[:500],
+          "thumbnailUrl": [thumb],
+          "uploadDate": date,
+          "contentUrl": v["video"],
+          "url": f"{site_url}/watch/{vid}/",
+          "inLanguage": "en-US",
+          "publisher": {"@id": org_id(site_url)}}
+    if topic:
+        ld["about"] = topic
+    return page(f"{title} - Alaska AI video", _desc_clip(desc, 155, fallback=topic or title),
+                body, "../../", "videos", today, site_url, f"watch/{vid}/",
+                og_image=thumb, ld=ld,
+                crumbs=[("Alaska AI", ""), ("Videos", "watch/"), (title, f"watch/{vid}/")])
+
+
+def watch_index_page(today, site_url, videos):
+    rows = "".join(
+        f'<li style="margin:0 0 14px"><a href="{esc(v["id"])}/">'
+        f'<b>{esc(_video_text(v.get("title") or "Alaska AI dispatch"))}</b></a>'
+        f' <span style="opacity:.7">{esc(pretty_date(v["date"][:10]))}</span><br>'
+        f'<span style="opacity:.85">{esc(_video_text(v.get("topic") or ""))}</span></li>'
+        for v in videos)
+    body = f"""<div class="hero" style="min-height:auto;padding-top:9vh">
+<div class="chip kind">{len(videos)} VIDEOS</div>
+<h1 style="font-size:clamp(34px,5vw,60px);margin-top:14px">Alaska AI news videos</h1>
+<p class="tag">Every daily Alaska AI dispatch, newest first, each on its own page.</p>
+</div>
+<div class="ctarow" data-reveal><a class="cta gold" href="../videos/">OPEN THE PLAYER</a></div>
+<div class="prose"><ul style="list-style:none;padding:0">{rows}</ul></div>"""
+    ld = {"@context": "https://schema.org", "@type": "ItemList",
+          "itemListElement": [{"@type": "ListItem", "position": i,
+                               "url": f"{site_url}/watch/{v['id']}/"}
+                              for i, v in enumerate(videos[:100], 1)]}
+    return page("Alaska AI news videos, every daily dispatch",
+                "Every daily Alaska AI news video, from state AI policy and data centers to "
+                "the agencies buying AI, each with its own page and source article.",
+                body, "../", "videos", today, site_url, "watch/", ld=ld,
+                crumbs=[("Alaska AI", ""), ("Videos", "watch/")])
+
+
+def sitemap(site_url, runs, today, decisions=None, agency_records=None, bills=None,
+            videos=None):
     """Truthful lastmod only: home, videos, docket, and archive genuinely
     change every build (new deck, new dispatch video, docket updates), deck
     pages carry their publish date, and services/about omit lastmod rather
@@ -10348,6 +10507,11 @@ def sitemap(site_url, runs, today, decisions=None, agency_records=None, bills=No
         for st in ab.lane_stories():
             entries.append(f"<url><loc>{site_url}/agency-ai/stories/{st['edition_id']}/</loc>"
                            f"<lastmod>{st['published']}</lastmod></url>")
+    if videos:
+        entries.append(f"<url><loc>{site_url}/watch/</loc><lastmod>{iso}</lastmod></url>")
+        for v in videos:
+            entries.append(f"<url><loc>{site_url}/watch/{v['id']}/</loc>"
+                           f"<lastmod>{v['date'][:10]}</lastmod></url>")
     for u in ("data/", "questions/", "privacy/"):
         entries.append(f"<url><loc>{site_url}/{u}</loc><lastmod>{iso}</lastmod></url>")
     return ('<?xml version="1.0" encoding="UTF-8"?>'
@@ -10709,9 +10873,19 @@ def build(today, out_dir, site_url=None, domain="", run_date=None):
         for d in docket_hits[t["slug"]]:
             beats_for_item.setdefault(d["id"], []).append(t)
 
+    videos = load_videos()
+    video_for_date = {}
+    for v in videos:                       # newest first, so the first wins
+        video_for_date.setdefault(v["date"][:10], v["id"])
     for r in runs:
+        r["watch_id"] = video_for_date.get(r["date"])
         pages[f"archive/{r['date']}/index.html"] = deck_page(
             today, site_url, r, beats_for_run.get(r["date"]) or [])
+    run_dates = {r["date"] for r in runs}
+    if videos:
+        pages["watch/index.html"] = watch_index_page(today, site_url, videos)
+        for v in videos:
+            pages[f"watch/{v['id']}/index.html"] = watch_page(today, site_url, v, run_dates)
 
     pages["topics/index.html"] = topics_index_page(today, site_url, tindex)
     for t in TOPICS:
@@ -10896,7 +11070,7 @@ def build(today, out_dir, site_url=None, domain="", run_date=None):
     ask_pack.write(str(out / "ask-pack.json"), today=today, site_url=site_url)
     touch_icon(out)
     (out / "sitemap.xml").write_text(sitemap(site_url, runs, today, docket[0],
-                                             agency_records, bills))
+                                             agency_records, bills, videos))
     (out / "agency-ai.json").write_text(agency_feed)
     (out / "robots.txt").write_text(
         "User-agent: *\nAllow: /\n\n"
