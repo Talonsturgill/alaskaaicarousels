@@ -122,6 +122,12 @@ as blocked. Every public caption except the YouTube title ends with one link-fre
 its own, such as "Follow for a new Alaska AI story every day." It obeys the copy rules and adds no
 claim.
 
+COMMENT ALERT (owner, December 2nd, 2026). On Tuesdays and Fridays the helper adds one line to
+the deck's Instagram feed caption asking people to comment ALERT, and an Upload-Post auto-DM rule
+sends each of them the deadline alerts signup link. The helper does it from the post's Alaska
+date, so never write ALERT into a caption, and leave the added line in place. Record in
+social_delivery.json whether the Instagram caption carried the ask.
+
 For LinkedIn, keep the released document title in `title` and the released caption in
 `options.description`, without the AlaskaAIHQ.com website link in either field. Put one short
 website CTA containing https://alaskaaihq.com/subscribe/?c=li in `options.linkedin_first_comment`. Upload-Post

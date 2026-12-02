@@ -83,6 +83,29 @@ SUBSCRIBE_URL = 'https://alaskaaihq.com/subscribe/?c=%s'
 SUBSCRIBE_CTA = ('Get a free email when the public can still weigh in on Alaska AI decisions '
                  + SUBSCRIBE_URL)
 
+# Comment ALERT (owner, December 2nd, 2026). Two set days a week, the deck's Instagram feed
+# post ends with one useful ask. An account-wide Upload-Post auto-DM rule on alaskaai_ answers
+# every comment containing ALERT with the deadline alerts signup link. Never every post, so the
+# ask stays useful and never reads as a gimmick. Days are Alaska local days of the post itself.
+ALERT_DAYS = {1: 'Tuesday', 4: 'Friday'}
+ALERT_ASK = ('Comment ALERT and we will DM you the free signup for Alaska AI deadline alerts, '
+             'so you hear before a public comment window closes.')
+
+
+def alert_ask(title, platform, placement, slot, segment_index, user, scheduled_date, now):
+    """Return the Instagram caption with the ALERT ask added on an ALERT day, else unchanged."""
+    if (user != 'alaska_ai' or platform != 'instagram' or placement != 'feed'
+            or slot != 'carousel' or segment_index != 0):
+        return title
+    if re.search(r'\bALERT\b', title):
+        return title
+    moment = (datetime.fromisoformat(scheduled_date.replace('Z', '+00:00'))
+              if scheduled_date else now)
+    if post_windows.to_local(moment).weekday() not in ALERT_DAYS:
+        return title
+    return title.rstrip() + '\n\n' + ALERT_ASK
+
+
 PUBLIC_URL = re.compile(
     r'(?:\b[a-z][a-z0-9+.-]*://|\bwww\.|'
     r'(?<![\w@-])(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+'
@@ -746,6 +769,11 @@ def build(manifest):
             schedule = x_series.plan(routine, manifest['segment_index'], now=CLOCK())
         else:
             schedule = post_windows.plan(platform, slot, placement, manifest['segment_index'], now=CLOCK())
+    if user == 'alaska_ai':
+        for key in ('title', 'description'):
+            if key in fields:
+                fields[key] = alert_ask(fields[key], platform, placement, slot, manifest['segment_index'],
+                                        user, schedule.get('scheduled_date'), CLOCK())
     if schedule.get('scheduled_date'):
         # Scheduled uploads answer 202 with a job_id. Upload-Post's scheduler publishes them,
         # the same path the owner's scheduled X posts used on December 1st, 2026.

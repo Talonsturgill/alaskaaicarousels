@@ -10,6 +10,14 @@ Talonsturgill/alaska-ai-weekly and Talonsturgill/alaskaaicarousels. Any other Al
 story through this repository's helper adds `"slot": "news"` (or `"news_2"` for a second
 story that day) to its manifest, so it lands in its own window and not on top of the deck.
 
+## Comment ALERT ask (owner, December 2nd, 2026)
+
+On Tuesdays and Fridays (Alaska days of the post), the deck's Instagram feed caption ends with one
+ask, `ALERT_ASK` in `scripts/upload_post_rest.py`, added by the helper itself. An account-wide
+Upload-Post auto-DM rule on Instagram alaskaai_ sends the deadline alerts signup link to anyone who
+comments ALERT. Never add the ask by hand, never on other days or platforms, and never write
+ALERT into a caption yourself. The film, agency stories and Stories never carry it.
+
 ## X series (owner, December 2nd, 2026)
 
 Each deck becomes four X posts on @alaskaaihq, scheduled in the same run: the deck (segment 0,
