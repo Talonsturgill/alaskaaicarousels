@@ -1,0 +1,5 @@
+{
+ "_about": "Hand corrections for scripts/coverage.py. links adds a coverage the matcher cannot see, each {\"story\": \"carousel:<date>\" or \"video:<id>\" or \"story:<edition>\", \"lead\": \"record:<id>\" or \"notice:<id>\" or \"payments:<hash>\" or \"bill:<id>\"}. not removes a false match the same way, and wins over every signal.",
+ "links": [],
+ "not": []
+}

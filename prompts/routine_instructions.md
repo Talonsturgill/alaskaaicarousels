@@ -906,6 +906,14 @@ entry's entities and keywords in full), and its beat:
   state notice or checkbook payment that names AI, found by our own sweep
   and reported by nobody yet. A verified one is an original story, the
   strongest kind this publication has.
+  WHAT WE ALREADY COVERED (owner, December 2nd, 2026). Also hand this
+  scout the output of `python3 scripts/coverage.py leads`. It joins every
+  shipped deck, agency story and Dispatch video to the agency and bill
+  tracker leads. A lead it does not list is already covered and is not news
+  (`coverage.py check <key>` names the story). Under COVERED BEFORE, MOVED
+  SINCE are covered leads whose record or bill moved after the last story,
+  usable only as an UPDATE. The uncovered leads are one input among many,
+  never the slate, and never picked just because they are on the list.
 - **Beat E — Robotics & national-with-AK-teeth:** robotics deployments;
   national/global AI stories whose CONCRETE Alaska impact is provable.
 - **Beat F — Community signal:** what Alaskans are actually discussing
@@ -1531,6 +1539,15 @@ Pick the ONE story (or tightly-coupled story cluster) for this run's
 deck. The moved bills from Phase 3.55 are in the candidate pool. Criteria in order: (1) strongest concrete Alaska impact, (2) visual
 potential (geometry/quantity/place the art can encode), (3) tangibility,
 (4) would an Alaskan send this to a coworker?
+
+TRACKER COVERAGE (owner, December 2nd, 2026). When the candidate is an
+agency AI record, a state notice, a checkbook payment or a tracked bill, run
+`python3 scripts/coverage.py check <key>` (keys look like
+`record:<id>`, `notice:<id>`, `payments:<hash>`, `bill:34-sb-2`, and
+`coverage.py leads` prints them). COVERED means a deck, story or video
+already told it: same rule as a topics.json repeat. When this run's deck
+tells a tracker lead, add `"covers": ["<key>", ...]` to its ledger/topics.json
+entry at Phase 11 so the trackers mark it covered by this deck.
 
 DEDUPE GATE: compare the candidate semantically against every
 ledger/topics.json entry from the last 30 days (topic + angle + entities

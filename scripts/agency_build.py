@@ -132,6 +132,31 @@ def fmt_date(iso):
     return f"{d.strftime('%B')} {d.day}, {d.year}"
 
 
+# What Alaska AI already covered (scripts/coverage.py, owner December 2nd,
+# 2026). A record or a find that a deck, story or video already told carries
+# that story here, so nobody reading this tracker takes it for a new lead.
+_COV = {}
+
+
+def cov_hits(key):
+    if "rec" not in _COV:
+        try:
+            import coverage
+            _COV["rec"] = coverage.compute()
+        except Exception as e:  # a coverage fault never stops the tracker
+            print(f"agency coverage: skipped, {e}")
+            _COV["rec"] = {"covered": {}}
+    hits = _COV["rec"].get("covered", {}).get(key) or []
+    return [{k: h[k] for k in ("format", "date", "title", "url")}
+            for h in sorted(hits, key=lambda h: (h["date"], h["story"]), reverse=True)]
+
+
+def payment_group_key(g):
+    raw = "|".join((g.get("vendor") or "", g.get("department") or "",
+                    g.get("description") or "")).lower()
+    import hashlib
+    return "payments:" + hashlib.sha256(raw.encode()).hexdigest()[:16]
+
 def unreviewed(queue, record):
     """What the sweep found that no record covers yet, public facts only."""
     recs = record.get("records", [])
@@ -160,13 +185,13 @@ def unreviewed(queue, record):
                   key=lambda g: -g["total"])
     return notices, pays
 
-
 def dataset(today, site_url, record, queue):
     pays = queue.get("payments", [])
     items = []
     for r in record.get("records", []):
         rows, total = spending(r, pays)
         items.append(dict(r, url=f"{site_url}/agency-ai/{r['id']}/",
+                          coverage=cov_hits(f"record:{r['id']}"),
                           **({"checkbook_payments": [
                               {k: p[k] for k in ("date", "department", "division", "vendor",
                                                  "description", "amount")} for p in rows],
@@ -192,13 +217,18 @@ def dataset(today, site_url, record, queue):
         "checkbook_rows_updated": (queue.get("sources") or {}).get("checkbook_rows_updated"),
         "count": len(items),
         "records": items,
+        "coverage_note": ("coverage lists the Alaska AI stories that already told a "
+                          "record or a find. A lead with coverage is not new. The full "
+                          f"join of stories to leads is {site_url}/coverage.json."),
         "unreviewed": {
             "note": ("Found by the daily sweep in an official record and not yet "
                      "reviewed. Facts are copied from the source and linked to it."),
-            "notices": [{k: x.get(k) for k in ("id", "url", "title", "department",
-                                                "category", "published", "terms",
-                                                "first_seen")} for x in n],
-            "payments": p,
+            "notices": [dict({k: x.get(k) for k in ("id", "url", "title", "department",
+                                                     "category", "published", "terms",
+                                                     "first_seen")},
+                             coverage=cov_hits(f"notice:{x.get('id')}")) for x in n],
+            "payments": [dict(g, key=payment_group_key(g),
+                              coverage=cov_hits(payment_group_key(g))) for g in p],
         },
     }
 
@@ -311,12 +341,17 @@ def _srcs(rec, esc, house):
         f'<div class="cmeta"><span class="d">{esc(s.get("date", ""))}</span></div></li>'
         for s in rec.get("sources", []))
 
-
 def _dates(rec, esc, house):
     rows = sorted(rec.get("key_dates", []), key=lambda d: d["date"])
     return "".join(f'<li><p><strong>{esc(fmt_date(d["date"]))}</strong> '
                    f'{esc(house(d["label"]))}</p></li>' for d in rows)
 
+def _covered_line(hits, esc, house):
+    if not hits:
+        return ""
+    h = hits[0]
+    return (f'<p>Alaska AI already covered this in <a class="proselink" href="{esc(h["url"])}">'
+            f'{esc(house(h["title"]) or "a story")}</a>, {esc(fmt_date(h["date"]))}.</p>')
 
 def _record_card(rec, total, prefix, esc, house):
     amt = (f'<div class="who">CHECKBOOK TOTAL &middot; {esc(money(total))}</div>'
@@ -326,6 +361,7 @@ def _record_card(rec, total, prefix, esc, house):
     <div class="top">
       <span class="chip kind">{esc(KINDS[rec["kind"]]).upper()}</span>
       <span class="chip">{STATUS_LABEL[rec["status"]]}</span>
+      {'<span class="chip">COVERED</span>' if cov_hits("record:" + rec["id"]) else ''}
     </div>
     <h3><a class="proselink" href="{prefix}{esc(rec["id"])}/">{esc(house(rec["title"]))}</a></h3>
     <div class="who">{esc(house(rec["agency"])).upper()}</div>
@@ -334,7 +370,6 @@ def _record_card(rec, total, prefix, esc, house):
     <div class="ctarow"><a class="cta ghost sm" href="{prefix}{esc(rec["id"])}/">THE FULL RECORD</a></div>
   </div>
 </article>"""
-
 
 def index_page(today, site_url, record, queue, page, esc, house):
     recs = sorted(record.get("records", []),
@@ -356,7 +391,8 @@ def index_page(today, site_url, record, queue, page, esc, house):
         f'<li><p><a class="proselink" href="{esc(n["url"])}" rel="noopener">'
         f'{esc(house(n["title"]))}</a></p><div class="cmeta"><span class="d">'
         f'{esc(house(n["department"]))} &middot; posted {esc(fmt_date(n["published"]))}'
-        f'</span></div></li>' for n in n_new)
+        f'</span></div>{_covered_line(cov_hits("notice:" + str(n["id"])), esc, house)}</li>'
+        for n in n_new)
     new_rows += "".join(
         f'<li><p>{esc(house(g["department"]))} paid {esc(house(g["vendor"]))} '
         f'{esc(money(g["total"]))} in {g["count"]} '
@@ -364,7 +400,8 @@ def index_page(today, site_url, record, queue, page, esc, house):
         f'{esc(fmt_date(g["first"]))} and {esc(fmt_date(g["last"]))}, described in the '
         f'checkbook as &quot;{esc(house(g["description"]))}&quot;</p>'
         f'<div class="cmeta"><span class="d"><a class="proselink" href="{CHECKBOOK_DATA}" '
-        f'rel="noopener">Checkbook Alaska</a></span></div></li>' for g in p_new)
+        f'rel="noopener">Checkbook Alaska</a></span></div>'
+        f'{_covered_line(cov_hits(payment_group_key(g)), esc, house)}</li>' for g in p_new)
     new_block = (f'<h2 data-reveal>Spotted, not yet reviewed</h2>'
                  f'<p class="sub" data-reveal>The daily sweep found these in an official '
                  f'record. Each line is copied from that record and links to it. They '
@@ -421,7 +458,6 @@ The last sweep ran on {esc(sweep_day)}.{cb_line}</p>
                 body, "../", "agencies", today, site_url, "agency-ai/", ld=ld,
                 crumbs=[("Alaska AI", ""), ("Agencies and AI", "agency-ai/")])
 
-
 def record_page(today, site_url, rec, queue, page, esc, house):
     prefix = "../../"
     rows, total = spending(rec, queue.get("payments", []))
@@ -444,8 +480,16 @@ def record_page(today, site_url, rec, queue, page, esc, house):
                    for h in rec.get("history", []))
     dates = _dates(rec, esc, house)
     told = stories_by_record().get(rec["id"], [])
+    # A Dispatch video or a carousel that told this record without a ledger
+    # entry still counts, so the page says so (scripts/coverage.py).
+    told_urls = {f"{site_url}/{story_href(st, '')}" for st in told}
+    also = "".join(
+        f'<li><p><a class="proselink" href="{esc(h["url"])}">{esc(house(h["title"]) or "a story")}'
+        f'</a></p><div class="cmeta"><span class="d">{esc(fmt_date(h["date"]))} &middot; '
+        f'{esc(h.get("format", "story")).upper()}</span></div></li>'
+        for h in cov_hits(f"record:{rec['id']}") if h.get("url") and h["url"] not in told_urls)
     story_block = (f'<h2 data-reveal>The story</h2><ol class="claims" data-reveal>'
-                   f'{_story_list(told, prefix, esc, house)}</ol>') if told else ""
+                   f'{_story_list(told, prefix, esc, house)}{also}</ol>') if (told or also) else ""
     body = f"""<div class="hero" style="min-height:auto;padding-top:9vh">
 <div class="top">
   <span class="chip kind">{esc(KINDS[rec["kind"]]).upper()}</span>
@@ -484,7 +528,6 @@ def record_page(today, site_url, rec, queue, page, esc, house):
                 crumbs=[("Alaska AI", ""), ("Agencies and AI", "agency-ai/"),
                         (house(rec["title"]), f"agency-ai/{rec['id']}/")])
 
-
 def pages(today, site_url, page, esc, house, fail):
     record = load(RECORD, {"records": []})
     queue = load(QUEUE, {})
@@ -501,7 +544,6 @@ def pages(today, site_url, page, esc, house, fail):
             today, site_url, st, by_id.get(st.get("record_id")), queue, page, esc, house)
     feed = json.dumps(dataset(today, site_url, record, queue), indent=2)
     return out, feed, record.get("records", [])
-
 
 if __name__ == "__main__":
     import sys

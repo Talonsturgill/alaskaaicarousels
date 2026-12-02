@@ -76,7 +76,8 @@
           "note": "Added from the state notice and the request document."
         }
       ],
-      "url": "https://alaskaaihq.com/agency-ai/myalaska-agentic-ai-rfi/"
+      "url": "https://alaskaaihq.com/agency-ai/myalaska-agentic-ai-rfi/",
+      "coverage": []
     },
     {
       "id": "myalaska-ai-chatbot-payments",
@@ -110,6 +111,7 @@
         }
       ],
       "url": "https://alaskaaihq.com/agency-ai/myalaska-ai-chatbot-payments/",
+      "coverage": [],
       "checkbook_payments": [
         {
           "date": "2026-07-07",
@@ -218,6 +220,7 @@
         }
       ],
       "url": "https://alaskaaihq.com/agency-ai/legislature-vimeo-ai-captioning/",
+      "coverage": [],
       "checkbook_payments": [
         {
           "date": "2026-08-27",
@@ -267,7 +270,8 @@
           "note": "Added from the solicitation document."
         }
       ],
-      "url": "https://alaskaaihq.com/agency-ai/health-service-authorization-rfp/"
+      "url": "https://alaskaaihq.com/agency-ai/health-service-authorization-rfp/",
+      "coverage": []
     },
     {
       "id": "sourcewell-ai-readiness-cooperative",
@@ -307,7 +311,8 @@
           "note": "Added from the state notice."
         }
       ],
-      "url": "https://alaskaaihq.com/agency-ai/sourcewell-ai-readiness-cooperative/"
+      "url": "https://alaskaaihq.com/agency-ai/sourcewell-ai-readiness-cooperative/",
+      "coverage": []
     },
     {
       "id": "state-employee-copilot-rollout",
@@ -341,7 +346,8 @@
           "note": "Added from the state's announcement."
         }
       ],
-      "url": "https://alaskaaihq.com/agency-ai/state-employee-copilot-rollout/"
+      "url": "https://alaskaaihq.com/agency-ai/state-employee-copilot-rollout/",
+      "coverage": []
     },
     {
       "id": "deed-ai-ready-minecraft-licenses",
@@ -380,6 +386,14 @@
         }
       ],
       "url": "https://alaskaaihq.com/agency-ai/deed-ai-ready-minecraft-licenses/",
+      "coverage": [
+        {
+          "format": "carousel",
+          "date": "2026-12-01",
+          "title": "Free to schools. $498,946.90 from the General Fund.",
+          "url": "https://alaskaaihq.com/archive/2026-12-01/"
+        }
+      ],
       "checkbook_payments": [
         {
           "date": "2026-11-18",
@@ -393,6 +407,7 @@
       "checkbook_total": 498946.9
     }
   ],
+  "coverage_note": "coverage lists the Alaska AI stories that already told a record or a find. A lead with coverage is not new. The full join of stories to leads is https://alaskaaihq.com/coverage.json.",
   "unreviewed": {
     "note": "Found by the daily sweep in an official record and not yet reviewed. Facts are copied from the source and linked to it.",
     "notices": [],

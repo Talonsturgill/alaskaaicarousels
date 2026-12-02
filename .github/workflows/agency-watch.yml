@@ -36,6 +36,7 @@ on:
       - "scripts/agency_watch.py"
       - "scripts/agency_build.py"
       - "scripts/agency_story.py"
+      - "scripts/coverage.py"
       - "ledger/agency_ai.json"
       - "ledger/agency_stories.json"
       - ".github/workflows/agency-watch.yml"

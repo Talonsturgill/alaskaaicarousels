@@ -30,12 +30,18 @@ on:
     paths:
       - "scripts/bill_tracker.py"
       - "config/bill_tracker.json"
+      - "scripts/coverage.py"
+      - "config/coverage_links.json"
       - ".github/workflows/bill-tracker.yml"
   push:
     branches: [main]
     paths:
       - "scripts/bill_tracker.py"
       - "config/bill_tracker.json"
+      # What Alaska AI already covered is shown on the bill pages and published
+      # as coverage.json, so a change to the matcher rebuilds the site.
+      - "scripts/coverage.py"
+      - "config/coverage_links.json"
   workflow_dispatch:
 
 permissions:
@@ -57,6 +63,10 @@ jobs:
       # and never on the Legislature's maintenance window.
       - name: The tracker finds AI bills, keeps a bad day honest, cannot touch the docket
         run: python3 scripts/bill_tracker.py --self-test
+      # The join of published stories to tracker leads (scripts/coverage.py).
+      # SB 2 is never SB 250, an unshipped deck is never coverage.
+      - name: Coverage marks only what a story actually told
+        run: python3 scripts/coverage.py --self-test
 
   read:
     needs: gate

@@ -1,0 +1,379 @@
+{
+ "name": "Alaska AI coverage",
+ "description": "What Alaska AI has published, which tracker leads each story covers, and which leads no story has covered yet.",
+ "updated": "2026-12-02",
+ "canonical": "https://alaskaaihq.com/coverage.json",
+ "how_to_use": "A lead under covered is not new. Do not run it again as news. It returns only under updates, when its record or bill has moved since the last story, and then only framed as an update. Leads under leads are uncovered tracker finds. They are one input among many for story selection, never the whole slate.",
+ "stories": [
+  {
+   "id": "carousel:2026-12-01",
+   "format": "carousel",
+   "date": "2026-12-01",
+   "title": "Free to schools. $498,946.90 from the General Fund.",
+   "url": "https://alaskaaihq.com/archive/2026-12-01/",
+   "covers": [
+    "record:deed-ai-ready-minecraft-licenses"
+   ]
+  },
+  {
+   "id": "carousel:2026-10-30",
+   "format": "carousel",
+   "date": "2026-10-30",
+   "title": "50 to 100 MW, or 3 gigawatts.",
+   "url": "https://alaskaaihq.com/archive/2026-10-30/",
+   "covers": [
+    "bill:34-sb-250"
+   ]
+  },
+  {
+   "id": "carousel:2026-10-12",
+   "format": "carousel",
+   "date": "2026-10-12",
+   "title": "57 of 112 said outlaw large AI data centers in Mat-Su.",
+   "url": "https://alaskaaihq.com/archive/2026-10-12/",
+   "covers": [
+    "bill:34-sb-250"
+   ]
+  },
+  {
+   "id": "carousel:2026-10-01",
+   "format": "carousel",
+   "date": "2026-10-01",
+   "title": "Three Yeas, Three Short, No Start Date",
+   "url": "https://alaskaaihq.com/archive/2026-10-01/",
+   "covers": [
+    "bill:34-sb-250"
+   ]
+  },
+  {
+   "id": "carousel:2026-09-13",
+   "format": "carousel",
+   "date": "2026-09-13",
+   "title": "Alaska's Senate Voted on Who Pays. Its House Didn't.",
+   "url": "https://alaskaaihq.com/archive/2026-09-13/",
+   "covers": [
+    "bill:34-sb-250"
+   ]
+  },
+  {
+   "id": "carousel:2026-08-19",
+   "format": "carousel",
+   "date": "2026-08-19",
+   "title": "A Data for Progress survey published August 17th found 73 percent of Alaska likely voters, including 63 percent of Republicans, support pausing new data center development until the state passes a law regulating it. Nine days earlier the Houston city council in the Mat-Su voted an in-city data center ban down 4 to 2 and unanimously passed two resolutions objecting to the state's land transfer process instead. Anchorage adopted a permitting framework in March. No Alaska election deepfake law is enacted.",
+   "url": "https://alaskaaihq.com/archive/2026-08-19/",
+   "covers": [
+    "bill:34-sb-64"
+   ]
+  },
+  {
+   "id": "carousel:2026-08-15",
+   "format": "carousel",
+   "date": "2026-08-15",
+   "title": "S. 5171, the Children's AI Toy Safety Act of 2026, taken up by the Senate Commerce Committee at 10:00 a.m. on August 5th, 2026 in room SR-253 on an agenda of five bills, three of which carry AI or a chatbot in the title. Duckworth's office says the bill cleared committee that day with Alaska's Lisa Murkowski as the Republican cosponsor. The release describes an FTC and CPSC coordinated plan and a National Academies study; it names no rule, no ban and no standard. The committee's own meeting page publishes the agenda with every result row blank and no tally for any of the five bills. The bill text returned 403 on August 15th, so no statutory deadline for the plan or the study could be read.",
+   "url": "https://alaskaaihq.com/archive/2026-08-15/",
+   "covers": [
+    "bill:34-hb-47",
+    "bill:34-hcr-3"
+   ]
+  },
+  {
+   "id": "carousel:2026-07-26",
+   "format": "carousel",
+   "date": "2026-07-26",
+   "title": "One Alaska utility signed. Its wires reach no one else.",
+   "url": "https://alaskaaihq.com/archive/2026-07-26/",
+   "covers": [
+    "bill:34-sb-2",
+    "bill:34-sb-250"
+   ]
+  },
+  {
+   "id": "carousel:2026-07-18",
+   "format": "carousel",
+   "date": "2026-07-18",
+   "title": "Will a data center raise your power bill?",
+   "url": "https://alaskaaihq.com/archive/2026-07-18/",
+   "covers": [
+    "bill:34-hb-259"
+   ]
+  }
+ ],
+ "covered": {
+  "record:deed-ai-ready-minecraft-licenses": [
+   {
+    "story": "carousel:2026-12-01",
+    "format": "carousel",
+    "date": "2026-12-01",
+    "title": "Free to schools. $498,946.90 from the General Fund.",
+    "url": "https://alaskaaihq.com/archive/2026-12-01/",
+    "how": "explicit"
+   }
+  ],
+  "bill:34-hb-47": [
+   {
+    "story": "carousel:2026-08-15",
+    "format": "carousel",
+    "date": "2026-08-15",
+    "title": "S. 5171, the Children's AI Toy Safety Act of 2026, taken up by the Senate Commerce Committee at 10:00 a.m. on August 5th, 2026 in room SR-253 on an agenda of five bills, three of which carry AI or a chatbot in the title. Duckworth's office says the bill cleared committee that day with Alaska's Lisa Murkowski as the Republican cosponsor. The release describes an FTC and CPSC coordinated plan and a National Academies study; it names no rule, no ban and no standard. The committee's own meeting page publishes the agenda with every result row blank and no tally for any of the five bills. The bill text returned 403 on August 15th, so no statutory deadline for the plan or the study could be read.",
+    "url": "https://alaskaaihq.com/archive/2026-08-15/",
+    "how": "bill"
+   }
+  ],
+  "bill:34-hb-259": [
+   {
+    "story": "carousel:2026-07-18",
+    "format": "carousel",
+    "date": "2026-07-18",
+    "title": "Will a data center raise your power bill?",
+    "url": "https://alaskaaihq.com/archive/2026-07-18/",
+    "how": "bill"
+   }
+  ],
+  "bill:34-hcr-3": [
+   {
+    "story": "carousel:2026-08-15",
+    "format": "carousel",
+    "date": "2026-08-15",
+    "title": "S. 5171, the Children's AI Toy Safety Act of 2026, taken up by the Senate Commerce Committee at 10:00 a.m. on August 5th, 2026 in room SR-253 on an agenda of five bills, three of which carry AI or a chatbot in the title. Duckworth's office says the bill cleared committee that day with Alaska's Lisa Murkowski as the Republican cosponsor. The release describes an FTC and CPSC coordinated plan and a National Academies study; it names no rule, no ban and no standard. The committee's own meeting page publishes the agenda with every result row blank and no tally for any of the five bills. The bill text returned 403 on August 15th, so no statutory deadline for the plan or the study could be read.",
+    "url": "https://alaskaaihq.com/archive/2026-08-15/",
+    "how": "bill"
+   }
+  ],
+  "bill:34-sb-2": [
+   {
+    "story": "carousel:2026-07-26",
+    "format": "carousel",
+    "date": "2026-07-26",
+    "title": "One Alaska utility signed. Its wires reach no one else.",
+    "url": "https://alaskaaihq.com/archive/2026-07-26/",
+    "how": "bill"
+   }
+  ],
+  "bill:34-sb-64": [
+   {
+    "story": "carousel:2026-08-19",
+    "format": "carousel",
+    "date": "2026-08-19",
+    "title": "A Data for Progress survey published August 17th found 73 percent of Alaska likely voters, including 63 percent of Republicans, support pausing new data center development until the state passes a law regulating it. Nine days earlier the Houston city council in the Mat-Su voted an in-city data center ban down 4 to 2 and unanimously passed two resolutions objecting to the state's land transfer process instead. Anchorage adopted a permitting framework in March. No Alaska election deepfake law is enacted.",
+    "url": "https://alaskaaihq.com/archive/2026-08-19/",
+    "how": "bill"
+   }
+  ],
+  "bill:34-sb-250": [
+   {
+    "story": "carousel:2026-10-30",
+    "format": "carousel",
+    "date": "2026-10-30",
+    "title": "50 to 100 MW, or 3 gigawatts.",
+    "url": "https://alaskaaihq.com/archive/2026-10-30/",
+    "how": "bill"
+   },
+   {
+    "story": "carousel:2026-10-12",
+    "format": "carousel",
+    "date": "2026-10-12",
+    "title": "57 of 112 said outlaw large AI data centers in Mat-Su.",
+    "url": "https://alaskaaihq.com/archive/2026-10-12/",
+    "how": "bill"
+   },
+   {
+    "story": "carousel:2026-10-01",
+    "format": "carousel",
+    "date": "2026-10-01",
+    "title": "Three Yeas, Three Short, No Start Date",
+    "url": "https://alaskaaihq.com/archive/2026-10-01/",
+    "how": "bill"
+   },
+   {
+    "story": "carousel:2026-09-13",
+    "format": "carousel",
+    "date": "2026-09-13",
+    "title": "Alaska's Senate Voted on Who Pays. Its House Didn't.",
+    "url": "https://alaskaaihq.com/archive/2026-09-13/",
+    "how": "bill"
+   },
+   {
+    "story": "carousel:2026-07-26",
+    "format": "carousel",
+    "date": "2026-07-26",
+    "title": "One Alaska utility signed. Its wires reach no one else.",
+    "url": "https://alaskaaihq.com/archive/2026-07-26/",
+    "how": "bill"
+   }
+  ]
+ },
+ "updates": [],
+ "leads": [
+  {
+   "key": "record:myalaska-agentic-ai-rfi",
+   "type": "agency record",
+   "title": "myAlaska agentic AI request for information",
+   "agency": "Department of Administration",
+   "amount": null,
+   "date": "2026-11-30",
+   "url": "https://alaskaaihq.com/agency-ai/myalaska-agentic-ai-rfi/",
+   "source": "http://notice.alaska.gov/221842",
+   "fresh": true
+  },
+  {
+   "key": "record:myalaska-ai-chatbot-payments",
+   "type": "agency record",
+   "title": "myAlaska AI chatbot payments",
+   "agency": "Department of Administration",
+   "amount": 25659.25,
+   "date": "2026-11-30",
+   "url": "https://alaskaaihq.com/agency-ai/myalaska-ai-chatbot-payments/",
+   "source": "https://stateofalaska.data.socrata.com/d/qdjq-crxc",
+   "fresh": true
+  },
+  {
+   "key": "record:legislature-vimeo-ai-captioning",
+   "type": "agency record",
+   "title": "Legislature Vimeo AI captioning license",
+   "agency": "Alaska Legislature",
+   "amount": 47642.93,
+   "date": "2026-11-30",
+   "url": "https://alaskaaihq.com/agency-ai/legislature-vimeo-ai-captioning/",
+   "source": "https://stateofalaska.data.socrata.com/d/qdjq-crxc",
+   "fresh": true
+  },
+  {
+   "key": "record:health-service-authorization-rfp",
+   "type": "agency record",
+   "title": "Health Care Services electronic service authorization RFP",
+   "agency": "Department of Health",
+   "amount": null,
+   "date": "2026-11-30",
+   "url": "https://alaskaaihq.com/agency-ai/health-service-authorization-rfp/",
+   "source": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=159552",
+   "fresh": true
+  },
+  {
+   "key": "record:sourcewell-ai-readiness-cooperative",
+   "type": "agency record",
+   "title": "Sourcewell AI readiness cooperative solicitation",
+   "agency": "Department of Administration",
+   "amount": null,
+   "date": "2026-11-30",
+   "url": "https://alaskaaihq.com/agency-ai/sourcewell-ai-readiness-cooperative/",
+   "source": "http://notice.alaska.gov/216833",
+   "fresh": true
+  },
+  {
+   "key": "record:state-employee-copilot-rollout",
+   "type": "agency record",
+   "title": "Copilot and Teams transcription for state employees",
+   "agency": "Department of Administration",
+   "amount": null,
+   "date": "2026-11-30",
+   "url": "https://alaskaaihq.com/agency-ai/state-employee-copilot-rollout/",
+   "source": "https://oit.alaska.gov/home/news-service-announcements/new-ai-features-for-state-of-alaska-employees/",
+   "fresh": true
+  },
+  {
+   "key": "bill:34-hb-239",
+   "type": "bill",
+   "title": "HB 239 CRIME/CNTRL SUBST/ADDRESS CONFIDENTIALITY",
+   "agency": "Alaska Legislature",
+   "amount": null,
+   "date": "2026-06-18",
+   "url": "https://alaskaaihq.com/bills/34-hb-239/",
+   "source": "https://www.akleg.gov/basis/Bill/Detail/34?Root=HB239",
+   "fresh": false
+  },
+  {
+   "key": "bill:34-hcr-28",
+   "type": "bill",
+   "title": "HCR 28 SUSPEND UNIFORM RULES FOR SB 250",
+   "agency": "Alaska Legislature",
+   "amount": null,
+   "date": "2026-05-18",
+   "url": "https://alaskaaihq.com/bills/34-hcr-28/",
+   "source": "https://www.akleg.gov/basis/Bill/Detail/34?Root=HCR28",
+   "fresh": false
+  },
+  {
+   "key": "bill:34-scr-20",
+   "type": "bill",
+   "title": "SCR 20 SUSPEND UNIFORM RULES FOR HB 47",
+   "agency": "Alaska Legislature",
+   "amount": null,
+   "date": "2026-04-13",
+   "url": "https://alaskaaihq.com/bills/34-scr-20/",
+   "source": "https://www.akleg.gov/basis/Bill/Detail/34?Root=SCR20",
+   "fresh": false
+  },
+  {
+   "key": "bill:34-sb-247",
+   "type": "bill",
+   "title": "SB 247 GENERATED OBSCENE CHLD SEX ABUSE MATERIAL",
+   "agency": "Alaska Legislature",
+   "amount": null,
+   "date": "2026-04-10",
+   "url": "https://alaskaaihq.com/bills/34-sb-247/",
+   "source": "https://www.akleg.gov/basis/Bill/Detail/34?Root=SB247",
+   "fresh": false
+  },
+  {
+   "key": "bill:34-hcr-12",
+   "type": "bill",
+   "title": "HCR 12 SUSPEND UNIFORM RULES FOR SB 64",
+   "agency": "Alaska Legislature",
+   "amount": null,
+   "date": "2026-03-23",
+   "url": "https://alaskaaihq.com/bills/34-hcr-12/",
+   "source": "https://www.akleg.gov/basis/Bill/Detail/34?Root=HCR12",
+   "fresh": false
+  },
+  {
+   "key": "bill:34-hjr-40",
+   "type": "bill",
+   "title": "HJR 40 SUPPORTING SUSTAINABLE ALASKA",
+   "agency": "Alaska Legislature",
+   "amount": null,
+   "date": "2026-02-23",
+   "url": "https://alaskaaihq.com/bills/34-hjr-40/",
+   "source": "https://www.akleg.gov/basis/Bill/Detail/34?Root=HJR40",
+   "fresh": false
+  },
+  {
+   "key": "bill:34-hb-240",
+   "type": "bill",
+   "title": "HB 240 SCHOOLS: DIGITAL HARASS & IMPERSONATION",
+   "agency": "Alaska Legislature",
+   "amount": null,
+   "date": "2026-01-20",
+   "url": "https://alaskaaihq.com/bills/34-hb-240/",
+   "source": "https://www.akleg.gov/basis/Bill/Detail/34?Root=HB240",
+   "fresh": false
+  },
+  {
+   "key": "bill:34-hb-251",
+   "type": "bill",
+   "title": "HB 251 DEFINITIONS OF PERSON/LIFE",
+   "agency": "Alaska Legislature",
+   "amount": null,
+   "date": "2026-01-20",
+   "url": "https://alaskaaihq.com/bills/34-hb-251/",
+   "source": "https://www.akleg.gov/basis/Bill/Detail/34?Root=HB251",
+   "fresh": false
+  },
+  {
+   "key": "bill:34-sb-33",
+   "type": "bill",
+   "title": "SB 33 SYNTHETIC MEDIA: LIABILITY; ELECTIONS",
+   "agency": "Alaska Legislature",
+   "amount": null,
+   "date": "2025-01-22",
+   "url": "https://alaskaaihq.com/bills/34-sb-33/",
+   "source": "https://www.akleg.gov/basis/Bill/Detail/34?Root=SB33",
+   "fresh": false
+  }
+ ],
+ "counts": {
+  "stories": 234,
+  "leads": 22,
+  "covered": 7,
+  "open": 15
+ }
+}
