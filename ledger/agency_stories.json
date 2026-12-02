@@ -1,0 +1,55 @@
+{
+ "_about": "The agency story lane's memory. stories lists every agency AI find that became a published story, by this lane or by the daily carousel, so none is ever covered twice. passed lists finds a run read and judged not a story. baseline is what was already on the record when the lane started on December 2nd, 2026, which is not new. runs is the log a daily check reads. Written only by scripts/agency_story.py.",
+ "baseline": {
+  "date": "2026-12-02",
+  "record_ids": [
+   "deed-ai-ready-minecraft-licenses",
+   "health-service-authorization-rfp",
+   "legislature-vimeo-ai-captioning",
+   "myalaska-agentic-ai-rfi",
+   "myalaska-ai-chatbot-payments",
+   "sourcewell-ai-readiness-cooperative",
+   "state-employee-copilot-rollout"
+  ],
+  "notice_ids": [],
+  "payment_keys": [
+   "0a3b939743e7e145",
+   "0ea0b9b12af6d9b2",
+   "102e42e4f9ae5707",
+   "2027841d0dd7a789",
+   "24c3d731d6cac0b2",
+   "47ca5b6eb6d606d3",
+   "53fbb3d7ada00dd9",
+   "5521ad0dff975a69",
+   "65017db386b29ab9",
+   "6c97e38774757688",
+   "79216d0d6c050cc0",
+   "883364dd515f2a51",
+   "b3bb600673897da9",
+   "bab8dd8dab678728",
+   "bf9c628e26041578",
+   "e6d035454b887d79",
+   "ead7009104e7616c",
+   "f42efc5bef1ef557"
+  ]
+ },
+ "stories": [
+  {
+   "edition_id": "2026-12-01",
+   "record_id": "deed-ai-ready-minecraft-licenses",
+   "by": "daily",
+   "published": "2026-12-01",
+   "headline": "Free to schools. $498,946.90 from the General Fund.",
+   "dek": "Alaska's education department told schools AI Ready Skills was available at no cost. The state paid $498,946.90 for its licenses.",
+   "keys": [
+    "record:deed-ai-ready-minecraft-licenses"
+   ],
+   "payment_keys": [
+    "102e42e4f9ae5707"
+   ],
+   "archive": "archive/2026-12-01/"
+  }
+ ],
+ "passed": [],
+ "runs": []
+}
