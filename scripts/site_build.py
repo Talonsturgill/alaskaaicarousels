@@ -10238,7 +10238,7 @@ unsubscribes. The details are on the <a class="proselink" href="../privacy/">pri
 def about_page(today, site_url):
     body = f"""<div class="hero editorial-row" style="min-height:auto;padding-top:9vh">
 <div>
-<h1>Built in the <em>North</em></h1>
+<h1>About Alaska AI</h1>
 <p class="tag">Alaska AI is a daily publication and an AI studio focused on Alaska.
 One team, two jobs.</p>
 </div>
