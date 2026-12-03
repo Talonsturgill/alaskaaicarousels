@@ -597,8 +597,8 @@ def footer(prefix, today):
   </div>
 </div>
 <div class="socials">{icons}</div>
-<div class="foot-line">BUILT IN THE NORTH BY <a href="https://www.linkedin.com/in/talonsturgill" rel="author noopener" target="_blank">TALON STURGILL</a> &middot; UPDATED {today.isoformat()} &middot;
-61&#176;13'N 149&#176;54'W &middot; EVERY FACT VERIFIED TO ITS SOURCE</div>
+<div class="foot-line">Built by <a href="https://www.linkedin.com/in/talonsturgill" rel="author noopener" target="_blank">Talon</a></div>
+<!-- UPDATED {today.isoformat()} (build stamp read by site_fresh_check and the date workflows) -->
 </footer>"""
 
 
