@@ -61,7 +61,6 @@ MAX_WATCH = 3
 RUN_LOG_KEEP = 60
 OUTCOMES = {"published", "partial", "none", "blocked", "not_due"}
 EDITION_RE = re.compile(r"\d{4}-\d{2}-\d{2}-weekly")
-FOLLOW = "Follow for what moves in Alaska AI every week."
 
 # Length limits keep every line inside the slide and the cover index on one line.
 LIMITS = {"cover.headline": 64, "item.short": 34, "item.tag": 22, "item.headline": 84,
@@ -444,10 +443,9 @@ def render(roundup: dict, out: Path) -> dict:
                        "watch %s" % w["date"])
             y += 50
         d.line((M, y, W - M, y), fill=LINE, width=4)
-        _block(d, FOLLOW, _serif(104, 520), M, limit - 260, W - 2 * M, BODY, 118, limit + 40, "the follow line")
         pages.append(img)
         copy_slides.append({"slide": total, "kicker": "WHAT TO WATCH", "headline": "Next on the calendar",
-                            "body": " ".join(w["what"] for w in watch), "labels": [FOLLOW]})
+                            "body": " ".join(w["what"] for w in watch), "labels": []})
 
     files = {"slides": [], "social": []}
     social = out / "social"

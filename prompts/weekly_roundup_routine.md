@@ -137,11 +137,11 @@ Every manifest carries `"slot": "roundup"` and `"edition_id": "<edition>"`. Ever
 written fresh for its platform from roundup.json, by that section's platform rules, and follows
 the owner's copy rules. Write the LinkedIn caption to `out/roundup/<edition>/caption.txt` and run
 `python3 scripts/caption_check.py out/roundup/<edition>/caption.txt --ledger ledger/captions.json --deck-summary "<summary>"`
-until it passes, as the daily routine's Phase 6 does. The follow line is
-"Follow for what moves in Alaska AI every week."
+until it passes, as the daily routine's Phase 6 does. No caption carries a follow line
+(owner, December 3rd, 2026).
 
 - **Instagram, Facebook and YouTube** get the Reel:
-  `python3 scripts/deck_reel.py --out out/roundup/<edition>/reel.mp4 --copy roundups/<edition>/copy.json --edition <edition> --follow "Follow for what moves in Alaska AI every week." out/roundup/<edition>/render/slide-*.png`.
+  `python3 scripts/deck_reel.py --out out/roundup/<edition>/reel.mp4 --copy roundups/<edition>/copy.json --edition <edition> out/roundup/<edition>/render/slide-*.png`.
   Never pass `--music`. Put the music credit it prints where that section puts the deck Reel's
   credit. The Instagram and Facebook captions open with the week in one line ("Five things moved
   in Alaska AI this week") and list each move in one short line. YouTube gets a title under 100

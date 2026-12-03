@@ -92,6 +92,25 @@ ALERT_ASK = ('Comment ALERT and we will DM you the free signup for Alaska AI dea
              'so you hear before a public comment window closes.')
 
 
+# No follow line (owner, December 3rd, 2026). A closing line like "Follow for a new Alaska AI
+# story every day." makes the publication read like an automation. The owner wants it gone from
+# every Alaska post on every platform, so any such line is removed from all public copy here,
+# whatever a routine wrote, before the upload is built.
+FOLLOW_LINE = re.compile(
+    r'^[ \t]*follow\b(?:[ \t]+(?:us|@\S+|alaska[ .]?ai\S*))?[ \t]+(?:for|along)\b[^\n]*\n?',
+    re.IGNORECASE | re.MULTILINE)
+
+
+def strip_follow_line(text):
+    """Return text with every follow-for line removed and the blank lines it leaves tidied."""
+    if not isinstance(text, str):
+        return text
+    cleaned = FOLLOW_LINE.sub('', text)
+    if cleaned == text:
+        return text
+    return re.sub(r'\n{3,}', '\n\n', cleaned).strip()
+
+
 def alert_ask(title, platform, placement, slot, segment_index, user, scheduled_date, now):
     """Return the Instagram caption with the ALERT ask added on an ALERT day, else unchanged."""
     if (user != 'alaska_ai' or platform != 'instagram' or placement != 'feed'
@@ -692,6 +711,10 @@ def build(manifest):
     require(options.keys() <= OPTIONS[kind], 'unsupported REST option')
     require(all(isinstance(v, (str, bool, int)) for v in options.values()), 'options must be scalar values')
     if user == 'alaska_ai':
+        manifest = dict(manifest, title=strip_follow_line(manifest['title']))
+        for k in list(options):
+            if k in PUBLIC_COPY_FIELDS or k.endswith(('_description', '_title')):
+                options[k] = strip_follow_line(options[k])
         for field, value in [('title', manifest['title']),
                              *((k, options[k]) for k in PUBLIC_COPY_FIELDS if k in options)]:
             require(isinstance(value, str) and not PUBLIC_URL.search(value),
