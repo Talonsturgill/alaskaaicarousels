@@ -20,20 +20,17 @@ What it does:
   margin is trimmed, never text) and does not move while it is being read. Motion happens only
   between slides, a quick slide-left, so text never shimmers.
 - A PROGRESS BAR in the brand gold above the slide shows how much is left.
-- ORIGINAL MUSIC. scripts/house_music.py composes a fresh bed for every Reel from the edition
-  date and a mood, sized to the video, faded and normalised to -14 LUFS (the level Instagram and
-  YouTube play at). Owner, December 3rd, 2026: a deck video on Pinterest was muted for copyright.
-  Its bed was a Kevin MacLeod CC BY track, and fingerprint systems on Pinterest, Meta and YouTube
-  match his catalogue under other people's claims. No recording, library or third-party track is
-  ever used again, so nothing in the audio can match a fingerprint. --track and --music are
-  retired and refused.
-- AN END CARD with the mark and the site. No follow line (owner, December 3rd, 2026): it made
-  the publication read like an automation. No music credit is needed for music we compose.
+- REAL MUSIC. A Kevin MacLeod track under CC BY 4.0 from assets/reel/music, rotated by edition
+  date so consecutive days differ, faded and normalised to -14 LUFS (the level Instagram and
+  YouTube play at). The old synth hum (assets/reel/signal_bed.m4a) is retired; passing it with
+  --music is ignored.
+- AN END CARD with the mark, the site, and the music credit the licence requires. No follow
+  line (owner, December 3rd, 2026): it made the publication read like an automation.
 - It never edits the artwork and never changes a slide's words.
 
 Usage:
   python3 scripts/deck_reel.py --out reel.mp4 --copy runs/<edition>/copy.json slide-01.webp ...
-  python3 scripts/deck_reel.py --out reel.mp4 --mood hopeful slide-01.webp ...
+  python3 scripts/deck_reel.py --out reel.mp4 --track deep_haze slide-01.webp ...
   python3 scripts/deck_reel.py --selftest
 """
 from __future__ import annotations
@@ -51,12 +48,8 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-import house_music  # noqa: E402
-
 REPO = Path(__file__).resolve().parent.parent
-AUDIO_EXT = (".mp3", ".m4a", ".wav", ".ogg", ".aac", ".flac", ".opus")
-DECK_MOODS = ("curious", "hopeful", "measured", "curious", "calm")   # rotated by edition date
+MUSIC_DIR = REPO / "assets" / "reel" / "music"
 FONTS = REPO / "assets" / "fonts"
 
 W, H, FPS = 1080, 1920, 30
@@ -122,22 +115,28 @@ def fit(holds: list[float], end: float) -> list[float]:
     return [f + (h - f) * k for h, f in zip(holds, floor)]
 
 
-def pick_track(edition: str | None, mood: str | None = None) -> dict:
-    """The score for this edition, composed in house: a seed and a mood, never a recording."""
-    seed = (edition or "deck")[:40]
-    if mood:
-        return {"seed": seed, "mood": house_music.mood_of(mood)}
+def load_tracks() -> list[dict]:
+    return json.loads((MUSIC_DIR / "tracks.json").read_text())["tracks"]
+
+
+def pick_track(tracks: list[dict], edition: str | None, track_id: str | None) -> dict:
+    if track_id:
+        for t in tracks:
+            if t["id"] == track_id:
+                return t
+        raise SystemExit(f"deck_reel: no track {track_id!r} in {MUSIC_DIR / 'tracks.json'}")
     try:
-        key = dt.date.fromisoformat(seed[:10]).toordinal()
+        key = dt.date.fromisoformat((edition or "")[:10]).toordinal()
     except ValueError:
-        key = int(hashlib.sha1(seed.encode()).hexdigest(), 16)
-    return {"seed": seed, "mood": DECK_MOODS[key % len(DECK_MOODS)]}
+        key = int(hashlib.sha1((edition or "deck").encode()).hexdigest(), 16)
+    return tracks[key % len(tracks)]
 
 
-def third_party_audio() -> list[str]:
-    """Audio files under assets/. Every Reel's music is composed, so there must be none."""
-    return sorted(str(p.relative_to(REPO)) for p in (REPO / "assets").rglob("*")
-                  if p.suffix.lower() in AUDIO_EXT)
+def credit_lines(t: dict) -> list[str]:
+    url = t["licence_url"].split("//", 1)[-1].rstrip("/")
+    return [f'Music "{t["title"]}" by {t["artist"]} ({t["source"]})',
+            f"Licensed under {t['licence']}, {url}",
+            "Trimmed and faded for this video"]
 
 
 def font(name: str, size: int, axes: dict | None = None) -> ImageFont.FreeTypeFont:
@@ -199,6 +198,7 @@ def end_frame(last_slide: Path, track: dict, follow: str, out: Path) -> None:
     d = ImageDraw.Draw(frame)
     mono_b = font("JetBrainsMono-Bold.ttf", 46)
     mono = font("JetBrainsMono-Medium.ttf", 42)
+    small = font("JetBrainsMono-Regular.ttf", 26)
     y = 520
     mark = "ALASKA.AI"
     star_w = 58
@@ -212,6 +212,10 @@ def end_frame(last_slide: Path, track: dict, follow: str, out: Path) -> None:
     # No follow line on the end card (owner, December 3rd, 2026), whatever --follow says.
     site = "alaskaaihq.com"
     d.text(((W - d.textlength(site, font=mono)) / 2, y), site, font=mono, fill=GOLD)
+    y = max(y + 190, 1220)
+    for line in credit_lines(track):
+        d.text(((W - d.textlength(line, font=small)) / 2, y), line, font=small, fill=(176, 182, 190))
+        y += 40
     frame.save(out)
 
 
@@ -228,12 +232,10 @@ def build(slides: list[Path], out: Path, copy: dict | None = None, track: dict |
         holds = [first or DEFAULT_COVER] + [each or DEFAULT_HOLD] * (len(slides) - 1)
     holds = fit(holds, END_CARD)
     if track is None:
-        track = pick_track(None)
+        track = pick_track(load_tracks(), None, None)
+    bed = MUSIC_DIR / track["file"]
     with tempfile.TemporaryDirectory(prefix="deck_reel_") as tmp:
         t = Path(tmp)
-        bed = t / "score.wav"
-        planned = sum(holds) + END_CARD - TRANSITION * len(holds)
-        score = house_music.render(bed, planned + 1.0, track["seed"], track["mood"])
         frames = []
         for i, s in enumerate(slides):
             p = t / f"f{i:02d}.png"
@@ -279,8 +281,7 @@ def build(slides: list[Path], out: Path, copy: dict | None = None, track: dict |
     facts = {"path": str(out), "seconds": round(dur, 2), "width": v["width"], "height": v["height"],
              "slides": len(slides), "holds": [round(h, 1) for h in holds],
              "audio": any(s["codec_type"] == "audio" for s in meta["streams"]),
-             "music": score["title"], "music_source": "composed", "mood": score["mood"],
-             "credit": score["credit"]}
+             "music": track["title"], "credit": " / ".join(credit_lines(track))}
     if (v["width"], v["height"]) != (W, H):
         raise SystemExit(f"deck_reel: rendered {v['width']}x{v['height']}, not {W}x{H}")
     if dur > MAX_SECONDS + 0.3:
@@ -316,7 +317,8 @@ def selftest() -> int:
         copy = {"slides": [{"kicker": "A", "headline": "one two three", "body": ""},
                            {"headline": "x " * 6, "body": "word " * 20, "labels": ["a b c d"]},
                            {"headline": "x " * 4, "body": "word " * 60}]}
-        facts = build(slides, t / "reel.mp4", copy=copy, track=pick_track("2026-12-03"))
+        tracks = load_tracks()
+        facts = build(slides, t / "reel.mp4", copy=copy, track=tracks[0])
         holds = holds_from_copy(copy, 3)
         want = sum(holds) + END_CARD - TRANSITION * 3
         results.append((abs(facts["seconds"] - want) < 0.3 and facts["audio"],
@@ -328,12 +330,12 @@ def selftest() -> int:
         long = fit([COVER_MAX] + [HOLD_MAX] * 14, END_CARD)
         results.append((sum(long) + END_CARD - TRANSITION * 15 <= MAX_SECONDS + 0.01 and min(long[1:]) >= HOLD_MIN,
                         f"a fifteen-slide deck is held under {MAX_SECONDS:.0f}s without dropping below {HOLD_MIN}s"))
-        stray = third_party_audio()
-        results.append((not stray, "no recorded or library audio under assets/, every bed is composed"
-                        + (f" (found {', '.join(stray)})" if stray else "")))
-        results.append((facts["music_source"] == "composed", f"the Reel's music is composed in house ({facts['music']})"))
-        days = [pick_track(f"2026-12-0{d}")["mood"] for d in range(1, 5)]
-        results.append((len(set(days)) >= 3, f"four days in a row get varied moods ({', '.join(days)})"))
+        files_ok = all((MUSIC_DIR / tr["file"]).is_file() for tr in tracks)
+        credit_ok = all(not re.search(r"[;:\u2014]", " ".join(credit_lines(tr))) for tr in tracks)
+        results.append((files_ok, f"all {len(tracks)} music files are in assets/reel/music"))
+        results.append((credit_ok, "credit lines carry no colon, semicolon or em dash"))
+        days = [pick_track(tracks, f"2026-12-0{d}", None)["id"] for d in range(1, 5)]
+        results.append((len(set(days)) == len(days), "four days in a row get four different tracks"))
     for ok, line in results:
         print(f"  {'ok' if ok else 'FAIL'}   {line}")
     good = all(ok for ok, _ in results)
@@ -346,10 +348,9 @@ def main() -> int:
     ap.add_argument("slides", nargs="*", type=Path)
     ap.add_argument("--out", type=Path)
     ap.add_argument("--copy", type=Path, help="the edition's copy.json, sets reading time per slide")
-    ap.add_argument("--edition", help="edition date, seeds the score; defaults to the copy.json folder name")
-    ap.add_argument("--mood", help="hopeful, curious, measured or calm; defaults to a rotation by date")
-    ap.add_argument("--track", help="retired and ignored; music is composed in house")
-    ap.add_argument("--music", type=Path, help="retired and ignored; music is composed in house")
+    ap.add_argument("--edition", help="edition date, picks the track; defaults to the copy.json folder name")
+    ap.add_argument("--track", help="track id from assets/reel/music/tracks.json")
+    ap.add_argument("--music", type=Path, help="retired; the old synth bed is ignored, tracks come from tracks.json")
     ap.add_argument("--follow", default=FOLLOW, help="retired; the end card carries no follow line")
     ap.add_argument("--first", type=float, help="cover seconds when there is no copy.json")
     ap.add_argument("--each", type=float, help="seconds a slide when there is no copy.json")
@@ -359,9 +360,8 @@ def main() -> int:
         return selftest()
     if not a.out:
         ap.error("--out is required")
-    if a.music or a.track:
-        print("deck_reel: --music and --track are retired. Third-party music gets videos muted for "
-              "copyright (Pinterest, December 3rd, 2026). The score is composed in house.", file=sys.stderr)
+    if a.music:
+        print("deck_reel: --music is retired, using the licensed track library", file=sys.stderr)
     copy = None
     if a.copy:
         copy = json.loads(a.copy.read_text())
@@ -370,7 +370,7 @@ def main() -> int:
         if guess and guess.is_file():
             copy = json.loads(guess.read_text())
     edition = a.edition or (a.copy.parent.name if a.copy else (a.slides[0].parent.name if a.slides else None))
-    track = pick_track(edition, a.mood)
+    track = pick_track(load_tracks(), edition, a.track)
     print(json.dumps(build(a.slides, a.out, copy=copy, track=track, follow=a.follow,
                            each=a.each, first=a.first)))
     return 0

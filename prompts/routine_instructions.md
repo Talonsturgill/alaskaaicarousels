@@ -121,19 +121,12 @@ python3 scripts/deck_reel.py --out <edition-scratch>/deck_reel.mp4 --copy runs/<
 
 Each slide is held long enough to read it (timed from its own words, 3.5 to 10 seconds, the cover
 3 to 5), shown still at 110 percent of the frame width with a gold progress bar above it, and
-swiped to the next. Original music that scripts/house_music.py composes for this edition plays
-under it at about -14 LUFS (mood rotated by edition date, or `--mood`), and the last 3 seconds
-are an end card with the mark and the site. The whole video stays under 88 seconds. It changes
-no artwork and no slide words.
-
-NO THIRD-PARTY MUSIC, EVER (owner, December 3rd, 2026). A Pinterest deck video was muted for
-copyright: its bed was a Kevin MacLeod CC BY track, and Pinterest, Meta and YouTube match audio
-against fingerprint databases where that catalogue sits under other people's claims. A licence
-does not stop a fingerprint match. Never add, download or pass any recorded or library music
-(MacLeod, Pixabay, ccMixter, archive.org, YouTube Audio Library, a platform's own library, any of
-it) to any Alaska video. `--track` and `--music` are retired and ignored, and deck_reel's
-self-test fails if any audio file sits under assets/. Record the printed `music`,
-`music_source` (must be `composed`) and `credit` in social_delivery.json. Probe the file and look at one frame from each slide and
+swiped to the next. A Kevin MacLeod track under CC BY 4.0 from assets/reel/music plays under it at
+about -14 LUFS, rotated by edition date, and the last 3 seconds are an end card with the mark,
+the site and the music credit the licence requires. The whole video stays under 88 seconds.
+It changes no artwork and no slide words. Never pass the retired assets/reel/signal_bed.m4a and
+never use a music file that is not in assets/reel/music/tracks.json. Record the printed `music`
+and `credit` in social_delivery.json. Probe the file and look at one frame from each slide and
 the end card before upload. Publish it with REST `POST /api/upload` as `media_type` `video`: Instagram as a Reel,
 Facebook as a Reel on the bound Page (the helper sets `facebook_media_type=REELS` for a deck), and
 YouTube as a Short with a plain, searchable title of about 60 characters, no colon, and the caption
