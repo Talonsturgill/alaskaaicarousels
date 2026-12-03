@@ -1,0 +1,540 @@
+{
+ "name": "Alaska AI view scorecard",
+ "description": "Which Alaska AI posts earn views on which platform, projected to 7 days and divided by each platform median. A lift of 1.0 is a typical post.",
+ "updated": "2026-12-03T12:36:40Z",
+ "canonical": "https://alaskaaihq.com/views.json",
+ "baseline_days": 30,
+ "posts_scored": 220,
+ "platform_share_of_views": {
+  "facebook": 0.427,
+  "instagram": 0.322,
+  "tiktok": 0.182,
+  "linkedin": 0.025,
+  "youtube": 0.023,
+  "x": 0.02,
+  "threads": 0.0
+ },
+ "overall": {
+  "beat": {
+   "science_climate": {
+    "n": 35,
+    "weighted_lift": 1.99
+   },
+   "public_safety": {
+    "n": 28,
+    "weighted_lift": 0.99
+   },
+   "transportation": {
+    "n": 33,
+    "weighted_lift": 0.94
+   },
+   "education": {
+    "n": 6,
+    "weighted_lift": 0.61
+   },
+   "health": {
+    "n": 9,
+    "weighted_lift": 0.53
+   },
+   "energy_data_centers": {
+    "n": 27,
+    "weighted_lift": 0.41
+   },
+   "business_economy": {
+    "n": 27,
+    "weighted_lift": 0.39
+   },
+   "wildlife_fisheries": {
+    "n": 13,
+    "weighted_lift": 0.27
+   },
+   "government_policy": {
+    "n": 42,
+    "weighted_lift": 0.22
+   }
+  },
+  "hook": {
+   "number": {
+    "n": 35,
+    "weighted_lift": 1.78
+   },
+   "callback": {
+    "n": 8,
+    "weighted_lift": 1.02
+   },
+   "named_actor": {
+    "n": 89,
+    "weighted_lift": 0.66
+   },
+   "question": {
+    "n": 6,
+    "weighted_lift": 0.34
+   },
+   "statement": {
+    "n": 82,
+    "weighted_lift": 0.31
+   }
+  },
+  "length": {
+   "short": {
+    "n": 38,
+    "weighted_lift": 0.71
+   },
+   "medium": {
+    "n": 62,
+    "weighted_lift": 0.59
+   },
+   "long": {
+    "n": 120,
+    "weighted_lift": 0.51
+   }
+  },
+  "format": {
+   "film": {
+    "n": 142,
+    "weighted_lift": 1.41
+   },
+   "deck_pdf": {
+    "n": 19,
+    "weighted_lift": 1.1
+   },
+   "deck_reel": {
+    "n": 3,
+    "weighted_lift": 0.6
+   },
+   "deck_photos": {
+    "n": 56,
+    "weighted_lift": 0.12
+   }
+  },
+  "lane": {
+   "film": {
+    "n": 142,
+    "weighted_lift": 1.41
+   },
+   "deck": {
+    "n": 78,
+    "weighted_lift": 0.13
+   }
+  }
+ },
+ "today": {
+  "alaska_date": "2026-12-03",
+  "mode": "exploit"
+ },
+ "how_to_use": "Lean the story, hook, length and format toward winners on the platforms that carry most of the views. Never trade a fact, a source, a house rule or a platform norm for a winner. On an explore day try one lever the scorecard has not proven, and say which.",
+ "platforms": {
+  "instagram": {
+   "posts_scored": 46,
+   "baseline_7d_views": 136.0,
+   "winners": {
+    "beat": [
+     "science_climate",
+     "transportation",
+     "public_safety"
+    ],
+    "hook": [
+     "named_actor",
+     "number"
+    ],
+    "length": [
+     "short"
+    ],
+    "format": [
+     "film"
+    ],
+    "lane": [
+     "film"
+    ],
+    "daypart": [
+     "evening"
+    ],
+    "weekday": []
+   },
+   "losers": {
+    "beat": [
+     "business_economy",
+     "energy_data_centers",
+     "government_policy",
+     "wildlife_fisheries"
+    ],
+    "hook": [
+     "statement"
+    ],
+    "length": [
+     "long"
+    ],
+    "format": [
+     "deck_photos"
+    ],
+    "lane": [
+     "deck"
+    ],
+    "daypart": [
+     "night"
+    ],
+    "weekday": [
+     "weekend"
+    ]
+   },
+   "top_posts": [
+    {
+     "title": "Alaska Air Group is one of seven airlines sued over rivals seeing private fares within hou",
+     "format": "film",
+     "beat": "transportation",
+     "hook": "named_actor",
+     "projected_7d_views": 1550,
+     "lift": 11.4
+    },
+    {
+     "title": "About 99% of this drone's swamp grass flags were real. It caught only 29% of the items. A ",
+     "format": "film",
+     "beat": "public_safety",
+     "hook": "number",
+     "projected_7d_views": 1243,
+     "lift": 9.14
+    },
+    {
+     "title": "Waymo is winter testing in Fairbanks. The paper answer to black ice is specific, and the q",
+     "format": "film",
+     "beat": "transportation",
+     "hook": "named_actor",
+     "projected_7d_views": 1198,
+     "lift": 8.81
+    }
+   ]
+  },
+  "facebook": {
+   "posts_scored": 52,
+   "baseline_7d_views": 142.7,
+   "winners": {
+    "beat": [
+     "transportation",
+     "science_climate",
+     "public_safety"
+    ],
+    "hook": [
+     "number",
+     "named_actor"
+    ],
+    "length": [
+     "long"
+    ],
+    "format": [
+     "film"
+    ],
+    "lane": [
+     "film"
+    ],
+    "daypart": [
+     "evening"
+    ],
+    "weekday": []
+   },
+   "losers": {
+    "beat": [
+     "energy_data_centers",
+     "business_economy",
+     "wildlife_fisheries",
+     "government_policy"
+    ],
+    "hook": [
+     "statement"
+    ],
+    "length": [
+     "medium",
+     "short"
+    ],
+    "format": [
+     "deck_photos"
+    ],
+    "lane": [
+     "deck"
+    ],
+    "daypart": [
+     "night"
+    ],
+    "weekday": []
+   },
+   "top_posts": [
+    {
+     "title": "The Bird That Says No, an AI Canary for Rare Earths in Alaska",
+     "format": "film",
+     "beat": "science_climate",
+     "hook": "number",
+     "projected_7d_views": 5474,
+     "lift": 38.36
+    },
+    {
+     "title": "About 99% of this drone's swamp grass flags were real. It caught only 29% of the items. A ",
+     "format": "film",
+     "beat": "public_safety",
+     "hook": "number",
+     "projected_7d_views": 5441,
+     "lift": 38.13
+    },
+    {
+     "title": "Eight votes, zero questions, and AI tools for the Legislature's own lawyers. The council v",
+     "format": "film",
+     "beat": "government_policy",
+     "hook": "named_actor",
+     "projected_7d_views": 445,
+     "lift": 3.12
+    }
+   ]
+  },
+  "youtube": {
+   "posts_scored": 26,
+   "baseline_7d_views": 23.1,
+   "winners": {
+    "beat": [
+     "government_policy"
+    ],
+    "hook": [
+     "number"
+    ],
+    "length": [
+     "short"
+    ],
+    "format": [],
+    "lane": [],
+    "daypart": [],
+    "weekday": []
+   },
+   "losers": {
+    "beat": [
+     "business_economy"
+    ],
+    "hook": [],
+    "length": [
+     "long"
+    ],
+    "format": [],
+    "lane": [],
+    "daypart": [
+     "evening"
+    ],
+    "weekday": []
+   },
+   "top_posts": [
+    {
+     "title": "Take a Number · a Cook Inlet subsea data center study permit",
+     "format": "film",
+     "beat": "science_climate",
+     "hook": "number",
+     "projected_7d_views": 140,
+     "lift": 6.06
+    },
+    {
+     "title": "Two Pixels, One New Name, NOAA's seal finder gets a new label",
+     "format": "film",
+     "beat": "wildlife_fisheries",
+     "hook": "statement",
+     "projected_7d_views": 114,
+     "lift": 4.94
+    },
+    {
+     "title": "The Forest Can't Stand on the Ice · a random forest maps 30,774 Alaska lakes",
+     "format": "film",
+     "beat": "science_climate",
+     "hook": "statement",
+     "projected_7d_views": 106,
+     "lift": 4.59
+    }
+   ]
+  },
+  "tiktok": {
+   "posts_scored": 46,
+   "baseline_7d_views": 122.0,
+   "winners": {
+    "beat": [
+     "energy_data_centers"
+    ],
+    "hook": [],
+    "length": [],
+    "format": [],
+    "lane": [],
+    "daypart": [],
+    "weekday": []
+   },
+   "losers": {
+    "beat": [],
+    "hook": [],
+    "length": [],
+    "format": [],
+    "lane": [],
+    "daypart": [],
+    "weekday": []
+   },
+   "top_posts": [
+    {
+     "title": "Port MacKenzie's $311 million line, and its unnamed ends",
+     "format": "deck_photos",
+     "beat": "business_economy",
+     "hook": "question",
+     "projected_7d_views": 1511,
+     "lift": 12.39
+    },
+    {
+     "title": "A 50-year state land lease, a gas-powered data center on the North Slope, and a notice tha",
+     "format": "film",
+     "beat": "energy_data_centers",
+     "hook": "statement",
+     "projected_7d_views": 569,
+     "lift": 4.66
+    },
+    {
+     "title": "Alaska built the faucet before anyone agreed what flows through it. AIDEA's board voted a ",
+     "format": "film",
+     "beat": "business_economy",
+     "hook": "named_actor",
+     "projected_7d_views": 306,
+     "lift": 2.51
+    }
+   ]
+  },
+  "linkedin": {
+   "posts_scored": 42,
+   "baseline_7d_views": 17.5,
+   "winners": {
+    "beat": [
+     "science_climate",
+     "wildlife_fisheries"
+    ],
+    "hook": [
+     "number"
+    ],
+    "length": [],
+    "format": [],
+    "lane": [],
+    "daypart": [],
+    "weekday": []
+   },
+   "losers": {
+    "beat": [],
+    "hook": [],
+    "length": [],
+    "format": [],
+    "lane": [],
+    "daypart": [],
+    "weekday": []
+   },
+   "top_posts": [
+    {
+     "title": "Alaska's STAK Lease, Priced by the Megawatt-Hour",
+     "format": "deck_pdf",
+     "beat": "energy_data_centers",
+     "hook": "number",
+     "projected_7d_views": 156,
+     "lift": 8.91
+    },
+    {
+     "title": "Two Runs Out of Nenana",
+     "format": "film",
+     "beat": "transportation",
+     "hook": "statement",
+     "projected_7d_views": 68,
+     "lift": 3.89
+    },
+    {
+     "title": "Alaska could get 116% to 594% more lightning strikes by 2100, under high emissions. Lightn",
+     "format": "film",
+     "beat": "public_safety",
+     "hook": "number",
+     "projected_7d_views": 65,
+     "lift": 3.74
+    }
+   ]
+  },
+  "x": {
+   "posts_scored": 6,
+   "baseline_7d_views": 100.8,
+   "winners": {
+    "beat": [
+     "public_safety"
+    ],
+    "hook": [],
+    "length": [],
+    "format": [],
+    "lane": [],
+    "daypart": [],
+    "weekday": []
+   },
+   "losers": {
+    "beat": [],
+    "hook": [],
+    "length": [],
+    "format": [],
+    "lane": [],
+    "daypart": [],
+    "weekday": []
+   },
+   "top_posts": [
+    {
+     "title": "Alaska Air Group is one of seven airlines sued over rivals seeing private fares within hou",
+     "format": "film",
+     "beat": "public_safety",
+     "hook": "named_actor",
+     "projected_7d_views": 258,
+     "lift": 2.56
+    },
+    {
+     "title": "An avalanche model trained on Turnagain Pass forecasts since 2009 scored a weighted 73 to ",
+     "format": "film",
+     "beat": "public_safety",
+     "hook": "statement",
+     "projected_7d_views": 192,
+     "lift": 1.91
+    },
+    {
+     "title": "Alaska approved about 6,800 no-cost acres near Houston for AIDEA on November 10. AIDEA has",
+     "format": "film",
+     "beat": "energy_data_centers",
+     "hook": "number",
+     "projected_7d_views": 104,
+     "lift": 1.04
+    }
+   ]
+  },
+  "threads": {
+   "posts_scored": 2,
+   "baseline_7d_views": 4.8,
+   "winners": {
+    "beat": [],
+    "hook": [],
+    "length": [],
+    "format": [],
+    "lane": [],
+    "daypart": [],
+    "weekday": []
+   },
+   "losers": {
+    "beat": [],
+    "hook": [],
+    "length": [],
+    "format": [],
+    "lane": [],
+    "daypart": [],
+    "weekday": []
+   },
+   "top_posts": [
+    {
+     "title": "Alaska's education department told schools its AI Ready Skills program was available at no",
+     "format": "deck_photos",
+     "beat": "education",
+     "hook": "named_actor",
+     "projected_7d_views": 6,
+     "lift": 1.33
+    },
+    {
+     "title": "Alaska's Legislative Council just renewed Westlaw for the Legislature's own lawyers, 8 to ",
+     "format": "film",
+     "beat": "government_policy",
+     "hook": "named_actor",
+     "projected_7d_views": 3,
+     "lift": 0.67
+    }
+   ]
+  }
+ }
+}

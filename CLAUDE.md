@@ -11,6 +11,19 @@ story through this repository's helper adds `"slot": "news"` (or `"news_2"` for 
 story that day) to its manifest, so it lands in its own window and not on top of the deck. The
 weekly roundup uses `"slot": "roundup"`, and the helper allows it only for a `-weekly` edition.
 
+## View loop (owner, December 3rd, 2026)
+
+The owner asked for "view driven development". `scripts/view_tracker.py` reads every Alaska AI
+post's views from Upload-Post (read only, stored copies first, live reads capped at 80 a run and 6
+on X because X reads share the daily X allowance with posting), keeps the history in
+`ledger/views/` (posts.json, snapshots.jsonl, scorecard.json), and publishes the scorecard at
+`docs/views.json` (alaskaaihq.com/views.json) for the film routine in alaska-ai-weekly. It runs as
+PHASE 3.7 of the daily routine, before story selection, and its VIEW SCORECARD steers story beat,
+hook style, caption length and format toward what wins per platform, with one explore day in
+four so it doesn't overfit. No new automation. Only `view_tracker.py` writes `ledger/views/`.
+Beats and thresholds live in `config/view_tracker.json`. Self-test:
+`python3 scripts/view_tracker.py self-test`.
+
 ## Comment ALERT ask (owner, December 2nd, 2026)
 
 On Tuesdays and Fridays (Alaska days of the post), the deck's Instagram feed caption ends with one
