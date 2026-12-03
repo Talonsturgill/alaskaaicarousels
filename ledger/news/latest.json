@@ -1,8 +1,8 @@
 {
   "_spec": 2,
-  "checked_at": "2026-12-02T04:42:18Z",
+  "checked_at": "2026-12-03T06:11:41Z",
   "provider": "Publisher feeds and news indexes",
-  "response_sha256": "86971f298df470be2c226edd3c53ea33c4610d9efd367dc0e6361dddbb3cfb8b",
+  "response_sha256": "c30515cbe641bfa8a8424463b9d38b4b5a3e4ef1d70c3693a1ec956d312bbb06",
   "articles": [
     {
       "title": "UAF installs final U.S. piece in nuclear treaty monitoring system",
@@ -10,13 +10,6 @@
       "first_seen_at": "2026-11-27T14:05:23Z",
       "summary": "The final infrasound station required to fulfill the U.S. commitment to the global nuclear nonproliferation treaty monitoring system is now in place. Technicians and engineers from the University of Alaska Fairbanks went to Antarctica to make it happen. Certification by the Comprehensive Nuclear Test Ban Treaty Organization, based in Vienna, Austria, came on Oct. 5. […]",
       "feed": "https://alaska-native-news.com/feed/"
-    },
-    {
-      "title": "Arctic experts worry Russian-backed LNG project a ploy for intel on Alaska’s North Slope",
-      "url": "https://www.ktoo.org/2026/11/18/arctic-experts-worry-russian-backed-lng-project-a-ploy-for-intel-on-alaskas-north-slope/",
-      "first_seen_at": "2026-11-18T14:00:08Z",
-      "summary": "ProPublica reporter Heather Vogell says the surveys near Prudhoe Bay began in 2025 and resumed in 2026 with dozens of contractors on three large research vessels.",
-      "feed": "https://www.ktoo.org/feed/?paged=3"
     },
     {
       "title": "New research examines Arctic energy security gaps",
@@ -34,71 +27,22 @@
     }
   ],
   "selected": {
-    "title": "New research examines Arctic energy security gaps",
-    "url": "https://www.uaf.edu/news/new-research-examines-arctic-energy-security-gaps.php",
-    "first_seen_at": "2026-12-01T09:00:00Z",
-    "summary": "Two new studies by University of Alaska researchers explore why energy security remains elusive in the resource-rich Arctic and what can be done to address the challenge.",
-    "feed": "https://www.uaf.edu/news/",
-    "publisher": "UAF",
+    "title": "UAF installs final U.S. piece in nuclear treaty monitoring system",
+    "url": "https://alaska-native-news.com/uaf-installs-final-u-s-piece-in-nuclear-treaty-monitoring-system/87278/",
+    "first_seen_at": "2026-11-27T14:05:23Z",
+    "summary": "The final infrasound station required to fulfill the U.S. commitment to the global nuclear nonproliferation treaty monitoring system is now in place. Technicians and engineers from the University of Alaska Fairbanks went to Antarctica to make it happen. Certification by the Comprehensive Nuclear Test Ban Treaty Organization, based in Vienna, Austria, came on Oct. 5. […]",
+    "feed": "https://alaska-native-news.com/feed/",
+    "publisher": "Alaska Native News",
     "coverage": 1,
-    "score": 0.566033,
-    "priority": 1
+    "score": 0.019627,
+    "priority": 4
   },
-  "expires_at": "2026-12-15T09:00:00Z",
+  "expires_at": "2026-12-11T14:05:23Z",
   "rotation_version": 1,
   "carousel_version": 1,
   "editions": [
     {
-      "starts_at": "2026-12-02T01:23:00Z",
-      "selected": {
-        "title": "New research examines Arctic energy security gaps",
-        "url": "https://www.uaf.edu/news/new-research-examines-arctic-energy-security-gaps.php",
-        "first_seen_at": "2026-12-01T09:00:00Z",
-        "summary": "Two new studies by University of Alaska researchers explore why energy security remains elusive in the resource-rich Arctic and what can be done to address the challenge.",
-        "feed": "https://www.uaf.edu/news/",
-        "publisher": "UAF",
-        "coverage": 1,
-        "score": 0.566033,
-        "priority": 1
-      },
-      "stories": [
-        {
-          "title": "New research examines Arctic energy security gaps",
-          "url": "https://www.uaf.edu/news/new-research-examines-arctic-energy-security-gaps.php",
-          "first_seen_at": "2026-12-01T09:00:00Z",
-          "summary": "Two new studies by University of Alaska researchers explore why energy security remains elusive in the resource-rich Arctic and what can be done to address the challenge.",
-          "feed": "https://www.uaf.edu/news/",
-          "publisher": "UAF",
-          "coverage": 1,
-          "score": 0.566033,
-          "priority": 1
-        },
-        {
-          "title": "UAF installs final U.S. piece in nuclear treaty monitoring system",
-          "url": "https://alaska-native-news.com/uaf-installs-final-u-s-piece-in-nuclear-treaty-monitoring-system/87278/",
-          "first_seen_at": "2026-11-27T14:05:23Z",
-          "summary": "The final infrasound station required to fulfill the U.S. commitment to the global nuclear nonproliferation treaty monitoring system is now in place. Technicians and engineers from the University of Alaska Fairbanks went to Antarctica to make it happen. Certification by the Comprehensive Nuclear Test Ban Treaty Organization, based in Vienna, Austria, came on Oct. 5. […]",
-          "feed": "https://alaska-native-news.com/feed/",
-          "publisher": "Alaska Native News",
-          "coverage": 1,
-          "score": 0.040979,
-          "priority": 4
-        },
-        {
-          "title": "Arctic experts worry Russian-backed LNG project a ploy for intel on Alaska’s North Slope",
-          "url": "https://www.ktoo.org/2026/11/18/arctic-experts-worry-russian-backed-lng-project-a-ploy-for-intel-on-alaskas-north-slope/",
-          "first_seen_at": "2026-11-18T14:00:08Z",
-          "summary": "ProPublica reporter Heather Vogell says the surveys near Prudhoe Bay began in 2025 and resumed in 2026 with dozens of contractors on three large research vessels.",
-          "feed": "https://www.ktoo.org/feed/?paged=3",
-          "publisher": "KTOO",
-          "coverage": 1,
-          "score": 8e-05,
-          "priority": 4
-        }
-      ]
-    },
-    {
-      "starts_at": "2026-12-02T07:23:00Z",
+      "starts_at": "2026-12-03T01:23:00Z",
       "selected": {
         "title": "UAF installs final U.S. piece in nuclear treaty monitoring system",
         "url": "https://alaska-native-news.com/uaf-installs-final-u-s-piece-in-nuclear-treaty-monitoring-system/87278/",
@@ -107,7 +51,7 @@
         "feed": "https://alaska-native-news.com/feed/",
         "publisher": "Alaska Native News",
         "coverage": 1,
-        "score": 0.037929,
+        "score": 0.019627,
         "priority": 4
       },
       "stories": [
@@ -119,7 +63,7 @@
           "feed": "https://alaska-native-news.com/feed/",
           "publisher": "Alaska Native News",
           "coverage": 1,
-          "score": 0.037929,
+          "score": 0.019627,
           "priority": 4
         },
         {
@@ -130,73 +74,13 @@
           "feed": "https://www.uaf.edu/news/",
           "publisher": "UAF",
           "coverage": 1,
-          "score": 0.523899,
+          "score": 0.271098,
           "priority": 1
-        },
-        {
-          "title": "Arctic experts worry Russian-backed LNG project a ploy for intel on Alaska’s North Slope",
-          "url": "https://www.ktoo.org/2026/11/18/arctic-experts-worry-russian-backed-lng-project-a-ploy-for-intel-on-alaskas-north-slope/",
-          "first_seen_at": "2026-11-18T14:00:08Z",
-          "summary": "ProPublica reporter Heather Vogell says the surveys near Prudhoe Bay began in 2025 and resumed in 2026 with dozens of contractors on three large research vessels.",
-          "feed": "https://www.ktoo.org/feed/?paged=3",
-          "publisher": "KTOO",
-          "coverage": 1,
-          "score": 7.4e-05,
-          "priority": 4
         }
       ]
     },
     {
-      "starts_at": "2026-12-02T13:23:00Z",
-      "selected": {
-        "title": "Arctic experts worry Russian-backed LNG project a ploy for intel on Alaska’s North Slope",
-        "url": "https://www.ktoo.org/2026/11/18/arctic-experts-worry-russian-backed-lng-project-a-ploy-for-intel-on-alaskas-north-slope/",
-        "first_seen_at": "2026-11-18T14:00:08Z",
-        "summary": "ProPublica reporter Heather Vogell says the surveys near Prudhoe Bay began in 2025 and resumed in 2026 with dozens of contractors on three large research vessels.",
-        "feed": "https://www.ktoo.org/feed/?paged=3",
-        "publisher": "KTOO",
-        "coverage": 1,
-        "score": 6.2e-05,
-        "priority": 4
-      },
-      "stories": [
-        {
-          "title": "Arctic experts worry Russian-backed LNG project a ploy for intel on Alaska’s North Slope",
-          "url": "https://www.ktoo.org/2026/11/18/arctic-experts-worry-russian-backed-lng-project-a-ploy-for-intel-on-alaskas-north-slope/",
-          "first_seen_at": "2026-11-18T14:00:08Z",
-          "summary": "ProPublica reporter Heather Vogell says the surveys near Prudhoe Bay began in 2025 and resumed in 2026 with dozens of contractors on three large research vessels.",
-          "feed": "https://www.ktoo.org/feed/?paged=3",
-          "publisher": "KTOO",
-          "coverage": 1,
-          "score": 6.2e-05,
-          "priority": 4
-        },
-        {
-          "title": "New research examines Arctic energy security gaps",
-          "url": "https://www.uaf.edu/news/new-research-examines-arctic-energy-security-gaps.php",
-          "first_seen_at": "2026-12-01T09:00:00Z",
-          "summary": "Two new studies by University of Alaska researchers explore why energy security remains elusive in the resource-rich Arctic and what can be done to address the challenge.",
-          "feed": "https://www.uaf.edu/news/",
-          "publisher": "UAF",
-          "coverage": 1,
-          "score": 0.440545,
-          "priority": 1
-        },
-        {
-          "title": "UAF installs final U.S. piece in nuclear treaty monitoring system",
-          "url": "https://alaska-native-news.com/uaf-installs-final-u-s-piece-in-nuclear-treaty-monitoring-system/87278/",
-          "first_seen_at": "2026-11-27T14:05:23Z",
-          "summary": "The final infrasound station required to fulfill the U.S. commitment to the global nuclear nonproliferation treaty monitoring system is now in place. Technicians and engineers from the University of Alaska Fairbanks went to Antarctica to make it happen. Certification by the Comprehensive Nuclear Test Ban Treaty Organization, based in Vienna, Austria, came on Oct. 5. […]",
-          "feed": "https://alaska-native-news.com/feed/",
-          "publisher": "Alaska Native News",
-          "coverage": 1,
-          "score": 0.031894,
-          "priority": 4
-        }
-      ]
-    },
-    {
-      "starts_at": "2026-12-02T19:23:00Z",
+      "starts_at": "2026-12-03T07:23:00Z",
       "selected": {
         "title": "New research examines Arctic energy security gaps",
         "url": "https://www.uaf.edu/news/new-research-examines-arctic-energy-security-gaps.php",
@@ -205,7 +89,7 @@
         "feed": "https://www.uaf.edu/news/",
         "publisher": "UAF",
         "coverage": 1,
-        "score": 0.370453,
+        "score": 0.26195,
         "priority": 1
       },
       "stories": [
@@ -217,7 +101,7 @@
           "feed": "https://www.uaf.edu/news/",
           "publisher": "UAF",
           "coverage": 1,
-          "score": 0.370453,
+          "score": 0.26195,
           "priority": 1
         },
         {
@@ -228,28 +112,89 @@
           "feed": "https://alaska-native-news.com/feed/",
           "publisher": "Alaska Native News",
           "coverage": 1,
-          "score": 0.02682,
+          "score": 0.018964,
+          "priority": 4
+        }
+      ]
+    },
+    {
+      "starts_at": "2026-12-03T13:23:00Z",
+      "selected": {
+        "title": "UAF installs final U.S. piece in nuclear treaty monitoring system",
+        "url": "https://alaska-native-news.com/uaf-installs-final-u-s-piece-in-nuclear-treaty-monitoring-system/87278/",
+        "first_seen_at": "2026-11-27T14:05:23Z",
+        "summary": "The final infrasound station required to fulfill the U.S. commitment to the global nuclear nonproliferation treaty monitoring system is now in place. Technicians and engineers from the University of Alaska Fairbanks went to Antarctica to make it happen. Certification by the Comprehensive Nuclear Test Ban Treaty Organization, based in Vienna, Austria, came on Oct. 5. […]",
+        "feed": "https://alaska-native-news.com/feed/",
+        "publisher": "Alaska Native News",
+        "coverage": 1,
+        "score": 0.015947,
+        "priority": 4
+      },
+      "stories": [
+        {
+          "title": "UAF installs final U.S. piece in nuclear treaty monitoring system",
+          "url": "https://alaska-native-news.com/uaf-installs-final-u-s-piece-in-nuclear-treaty-monitoring-system/87278/",
+          "first_seen_at": "2026-11-27T14:05:23Z",
+          "summary": "The final infrasound station required to fulfill the U.S. commitment to the global nuclear nonproliferation treaty monitoring system is now in place. Technicians and engineers from the University of Alaska Fairbanks went to Antarctica to make it happen. Certification by the Comprehensive Nuclear Test Ban Treaty Organization, based in Vienna, Austria, came on Oct. 5. […]",
+          "feed": "https://alaska-native-news.com/feed/",
+          "publisher": "Alaska Native News",
+          "coverage": 1,
+          "score": 0.015947,
+          "priority": 4
+        },
+        {
+          "title": "New research examines Arctic energy security gaps",
+          "url": "https://www.uaf.edu/news/new-research-examines-arctic-energy-security-gaps.php",
+          "first_seen_at": "2026-12-01T09:00:00Z",
+          "summary": "Two new studies by University of Alaska researchers explore why energy security remains elusive in the resource-rich Arctic and what can be done to address the challenge.",
+          "feed": "https://www.uaf.edu/news/",
+          "publisher": "UAF",
+          "coverage": 1,
+          "score": 0.220272,
+          "priority": 1
+        }
+      ]
+    },
+    {
+      "starts_at": "2026-12-03T19:23:00Z",
+      "selected": {
+        "title": "New research examines Arctic energy security gaps",
+        "url": "https://www.uaf.edu/news/new-research-examines-arctic-energy-security-gaps.php",
+        "first_seen_at": "2026-12-01T09:00:00Z",
+        "summary": "Two new studies by University of Alaska researchers explore why energy security remains elusive in the resource-rich Arctic and what can be done to address the challenge.",
+        "feed": "https://www.uaf.edu/news/",
+        "publisher": "UAF",
+        "coverage": 1,
+        "score": 0.185226,
+        "priority": 1
+      },
+      "stories": [
+        {
+          "title": "New research examines Arctic energy security gaps",
+          "url": "https://www.uaf.edu/news/new-research-examines-arctic-energy-security-gaps.php",
+          "first_seen_at": "2026-12-01T09:00:00Z",
+          "summary": "Two new studies by University of Alaska researchers explore why energy security remains elusive in the resource-rich Arctic and what can be done to address the challenge.",
+          "feed": "https://www.uaf.edu/news/",
+          "publisher": "UAF",
+          "coverage": 1,
+          "score": 0.185226,
+          "priority": 1
+        },
+        {
+          "title": "UAF installs final U.S. piece in nuclear treaty monitoring system",
+          "url": "https://alaska-native-news.com/uaf-installs-final-u-s-piece-in-nuclear-treaty-monitoring-system/87278/",
+          "first_seen_at": "2026-11-27T14:05:23Z",
+          "summary": "The final infrasound station required to fulfill the U.S. commitment to the global nuclear nonproliferation treaty monitoring system is now in place. Technicians and engineers from the University of Alaska Fairbanks went to Antarctica to make it happen. Certification by the Comprehensive Nuclear Test Ban Treaty Organization, based in Vienna, Austria, came on Oct. 5. […]",
+          "feed": "https://alaska-native-news.com/feed/",
+          "publisher": "Alaska Native News",
+          "coverage": 1,
+          "score": 0.01341,
           "priority": 4
         }
       ]
     }
   ],
   "history": [
-    {
-      "url": "https://www.ktoo.org/2026/11/18/arctic-experts-worry-russian-backed-lng-project-a-ploy-for-intel-on-alaskas-north-slope/",
-      "title": "Arctic experts worry Russian-backed LNG project a ploy for intel on Alaska’s North Slope",
-      "shown_at": "2026-11-23T13:23:00Z"
-    },
-    {
-      "url": "https://www.ktoo.org/2026/11/17/solar-farm-planned-for-red-dog-mine-would-be-the-largest-in-alaska/",
-      "title": "Solar farm planned for Red Dog Mine would be the largest in Alaska",
-      "shown_at": "2026-11-23T19:23:00Z"
-    },
-    {
-      "url": "https://www.ktoo.org/2026/11/16/alaska-legislative-task-force-hears-overwhelming-public-support-for-more-investment-in-schools/",
-      "title": "Alaska legislative task force hears overwhelming public support for more investment in schools",
-      "shown_at": "2026-11-24T01:23:00Z"
-    },
     {
       "url": "https://www.ktoo.org/2026/11/18/arctic-experts-worry-russian-backed-lng-project-a-ploy-for-intel-on-alaskas-north-slope/",
       "title": "Arctic experts worry Russian-backed LNG project a ploy for intel on Alaska’s North Slope",
@@ -394,6 +339,21 @@
       "url": "https://www.ktoo.org/2026/11/18/arctic-experts-worry-russian-backed-lng-project-a-ploy-for-intel-on-alaskas-north-slope/",
       "title": "Arctic experts worry Russian-backed LNG project a ploy for intel on Alaska’s North Slope",
       "shown_at": "2026-12-01T19:23:00Z"
+    },
+    {
+      "url": "https://www.uaf.edu/news/new-research-examines-arctic-energy-security-gaps.php",
+      "title": "New research examines Arctic energy security gaps",
+      "shown_at": "2026-12-02T01:23:00Z"
+    },
+    {
+      "url": "https://alaska-native-news.com/uaf-installs-final-u-s-piece-in-nuclear-treaty-monitoring-system/87278/",
+      "title": "UAF installs final U.S. piece in nuclear treaty monitoring system",
+      "shown_at": "2026-12-02T07:23:00Z"
+    },
+    {
+      "url": "https://www.uaf.edu/news/new-research-examines-arctic-energy-security-gaps.php",
+      "title": "New research examines Arctic energy security gaps",
+      "shown_at": "2026-12-02T19:23:00Z"
     }
   ],
   "feeds": [
@@ -401,31 +361,31 @@
       "url": "https://www.ktoo.org/feed/",
       "status": "ok",
       "items": 20,
-      "sha256": "3ed1d44882da601e37906817a2b48f734d5636f337bc740562700dcad35cb405"
+      "sha256": "24a5ee17ba4434644b07d44819c1898535014c218dc434a0f7efa92364c8c418"
     },
     {
       "url": "https://www.ktoo.org/feed/?paged=2",
       "status": "ok",
       "items": 20,
-      "sha256": "d48efd3488b05077d272416aa1931b82d2fb23daf6ac68726859993c2a073f66"
+      "sha256": "ccf091ee70df1900be2a0afb8b231ffedfef3fb56f3d7c2135b13e1317ef1095"
     },
     {
       "url": "https://www.ktoo.org/feed/?paged=3",
       "status": "ok",
       "items": 20,
-      "sha256": "fa57b44e7a3617a72f953c9cabfb28646790044211ccc7bb1f10c20494ca138a"
+      "sha256": "50c749bac46b72bf3b9d490d7792a6437c1a6698516924ba3bfcb490fa9cb100"
     },
     {
       "url": "https://www.akbizmag.com/feed/",
       "status": "ok",
       "items": 10,
-      "sha256": "7c1f9a57e8195c00fe4b356b486f9f36758c0c47f4257f73fe84b43f2d032c14"
+      "sha256": "18005fd0a1092faf0b96437980b452439243bb5793513763c7e3f80d0a5d20a0"
     },
     {
       "url": "https://www.akbizmag.com/feed/?paged=2",
       "status": "ok",
       "items": 10,
-      "sha256": "80f6d219d1b6ebfba9138cb29be2a8126736363c5a74153609316130edc9b103"
+      "sha256": "94c7e870287c6a80f3e2dcba7a6d204ff76fce6d94347982749cd106952f0816"
     },
     {
       "url": "https://alaska-native-news.com/feed/",
@@ -442,14 +402,14 @@
     {
       "url": "https://www.datacenterdynamics.com/en/rss/",
       "status": "unavailable",
-      "retry_at": "2026-12-03T04:42:16Z",
+      "retry_at": "2026-12-04T06:11:39Z",
       "reason": "feed disallowed by source robots policy"
     },
     {
       "url": "https://www.sciencedaily.com/rss/top/technology.xml",
       "status": "ok",
       "items": 60,
-      "sha256": "15d8b2a966a79edf53a54e7916830a396ac60a3becee712dec0e7ead7d3ac459"
+      "sha256": "b06931a0297ca45b28e53f8513b83e87ea74a0a35d0e4119133ad6e55550033f"
     },
     {
       "url": "https://www.uaf.edu/news/",
@@ -460,74 +420,74 @@
   ],
   "feed_state": {
     "https://www.ktoo.org/feed/": {
-      "ok_at": "2026-12-02T04:42:16Z",
+      "ok_at": "2026-12-03T06:11:39Z",
       "failures": 0,
       "parser_version": 2,
-      "sha256": "3ed1d44882da601e37906817a2b48f734d5636f337bc740562700dcad35cb405",
-      "etag": "\"d1ebc4d2767f45a65ba24957d9e98ab3\"",
-      "last_modified": "Wed, 02 Dec 2026 02:29:43 GMT"
+      "sha256": "24a5ee17ba4434644b07d44819c1898535014c218dc434a0f7efa92364c8c418",
+      "etag": "\"ff7c76824f11e1c8c99c006eeb98d93a\"",
+      "last_modified": "Thu, 03 Dec 2026 01:59:06 GMT"
     },
     "https://www.ktoo.org/feed/?paged=2": {
-      "ok_at": "2026-12-02T04:42:16Z",
+      "ok_at": "2026-12-03T06:11:39Z",
       "failures": 0,
       "parser_version": 2,
-      "sha256": "d48efd3488b05077d272416aa1931b82d2fb23daf6ac68726859993c2a073f66",
-      "etag": "\"d1ebc4d2767f45a65ba24957d9e98ab3\"",
-      "last_modified": "Wed, 02 Dec 2026 02:29:43 GMT"
+      "sha256": "ccf091ee70df1900be2a0afb8b231ffedfef3fb56f3d7c2135b13e1317ef1095",
+      "etag": "\"ff7c76824f11e1c8c99c006eeb98d93a\"",
+      "last_modified": "Thu, 03 Dec 2026 01:59:06 GMT"
     },
     "https://www.ktoo.org/feed/?paged=3": {
-      "ok_at": "2026-12-02T04:42:16Z",
+      "ok_at": "2026-12-03T06:11:39Z",
       "failures": 0,
       "parser_version": 2,
-      "sha256": "fa57b44e7a3617a72f953c9cabfb28646790044211ccc7bb1f10c20494ca138a",
-      "etag": "\"d1ebc4d2767f45a65ba24957d9e98ab3\"",
-      "last_modified": "Wed, 02 Dec 2026 02:29:43 GMT"
+      "sha256": "50c749bac46b72bf3b9d490d7792a6437c1a6698516924ba3bfcb490fa9cb100",
+      "etag": "\"ff7c76824f11e1c8c99c006eeb98d93a\"",
+      "last_modified": "Thu, 03 Dec 2026 01:59:06 GMT"
     },
     "https://www.akbizmag.com/feed/": {
-      "ok_at": "2026-12-02T04:42:16Z",
+      "ok_at": "2026-12-03T06:11:39Z",
       "failures": 0,
       "parser_version": 2,
-      "sha256": "7c1f9a57e8195c00fe4b356b486f9f36758c0c47f4257f73fe84b43f2d032c14",
-      "etag": "W/\"8ad189f9d962933b603ae651523b3bc5\"",
-      "last_modified": "Tue, 01 Dec 2026 18:55:17 GMT"
+      "sha256": "18005fd0a1092faf0b96437980b452439243bb5793513763c7e3f80d0a5d20a0",
+      "etag": "W/\"9858280c8c99b0035cf30f3be690c118\"",
+      "last_modified": "Wed, 02 Dec 2026 23:40:32 GMT"
     },
     "https://www.akbizmag.com/feed/?paged=2": {
-      "ok_at": "2026-12-02T04:42:16Z",
+      "ok_at": "2026-12-03T06:11:39Z",
       "failures": 0,
       "parser_version": 2,
-      "sha256": "80f6d219d1b6ebfba9138cb29be2a8126736363c5a74153609316130edc9b103",
-      "etag": "W/\"8ad189f9d962933b603ae651523b3bc5\"",
-      "last_modified": "Tue, 01 Dec 2026 18:55:17 GMT"
+      "sha256": "94c7e870287c6a80f3e2dcba7a6d204ff76fce6d94347982749cd106952f0816",
+      "etag": "W/\"9858280c8c99b0035cf30f3be690c118\"",
+      "last_modified": "Wed, 02 Dec 2026 23:40:32 GMT"
     },
     "https://alaska-native-news.com/feed/": {
-      "ok_at": "2026-12-02T04:42:16Z",
+      "ok_at": "2026-12-03T06:11:39Z",
       "failures": 0,
       "parser_version": 2,
       "sha256": "9f67c542b76c837f83ce2f34a6151e81f320e427dfc3f3e2713191a9b77f14eb"
     },
     "https://alaska-native-news.com/category/science/feed/": {
-      "ok_at": "2026-12-02T04:42:16Z",
+      "ok_at": "2026-12-03T06:11:39Z",
       "failures": 0,
       "parser_version": 2,
       "sha256": "4b6a0bda0fbbccb66d244d74e51d8984dbc0bf419dd7a8bc60581799cee79229"
     },
     "https://www.datacenterdynamics.com/en/rss/": {
       "last_modified": "Sun, 08 Nov 2026 23:12:23 GMT",
-      "retry_at": "2026-12-03T04:42:16Z",
+      "retry_at": "2026-12-04T06:11:39Z",
       "failures": 8,
       "ok_at": "2026-11-09T08:05:53Z",
       "sha256": "afda343724d4492645e57027a90163034f01e8b0c367b42d95d3113b60a95f01",
       "parser_version": 2
     },
     "https://www.sciencedaily.com/rss/top/technology.xml": {
-      "ok_at": "2026-12-02T04:42:16Z",
+      "ok_at": "2026-12-03T06:11:39Z",
       "failures": 0,
       "parser_version": 2,
-      "sha256": "15d8b2a966a79edf53a54e7916830a396ac60a3becee712dec0e7ead7d3ac459",
-      "last_modified": "Tue, 01 Dec 2026 13:27:08 GMT"
+      "sha256": "b06931a0297ca45b28e53f8513b83e87ea74a0a35d0e4119133ad6e55550033f",
+      "last_modified": "Thu, 03 Dec 2026 05:51:52 GMT"
     },
     "https://www.uaf.edu/news/": {
-      "ok_at": "2026-12-02T04:42:16Z",
+      "ok_at": "2026-12-03T06:11:39Z",
       "failures": 0,
       "parser_version": 3,
       "sha256": "00c3235ca8438edbd4e70460f6c2bd4a700a4abfe9045f4457e3620a9305cd55"
