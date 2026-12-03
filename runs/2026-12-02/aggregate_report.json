@@ -1,0 +1,104 @@
+{
+  "run_dir": "out/2026-12-02",
+  "render_report": "out/2026-12-02/render/render_report.json",
+  "aggregates_file": "out/2026-12-02/aggregates.json",
+  "detected": 10,
+  "declared": 10,
+  "detections": [
+    {
+      "slide": 2,
+      "kind": "span",
+      "fragment": "62 to 33",
+      "at": 102,
+      "text": "Rep. Nick Begich voted yes. Sens. Lisa Murkowski and Dan Sullivan voted yes when the Senate passed it 62 to 33 on November 19th. No presidential signing was found yet.",
+      "from_n": 62,
+      "to_n": 33
+    },
+    {
+      "slide": 3,
+      "kind": "count",
+      "fragment": "202 Republicans",
+      "at": 0,
+      "text": "202 Republicans and 46 Democrats voted yes.",
+      "n": 202,
+      "subject": "republicans"
+    },
+    {
+      "slide": 3,
+      "kind": "count",
+      "fragment": "11 Republicans",
+      "at": 0,
+      "text": "11 Republicans and 165 Democrats voted no. One independent voted yes. Eight members did not vote.",
+      "n": 11,
+      "subject": "republicans"
+    },
+    {
+      "slide": 3,
+      "kind": "count",
+      "fragment": "165 Democrats",
+      "at": 19,
+      "text": "11 Republicans and 165 Democrats voted no. One independent voted yes. Eight members did not vote.",
+      "n": 165,
+      "subject": "democrats"
+    },
+    {
+      "slide": 3,
+      "kind": "count",
+      "fragment": "Eight members",
+      "at": 70,
+      "text": "11 Republicans and 165 Democrats voted no. One independent voted yes. Eight members did not vote.",
+      "n": 8,
+      "subject": "members"
+    },
+    {
+      "slide": 4,
+      "kind": "count",
+      "fragment": "five times",
+      "at": 16,
+      "text": "Alaska is named five times. All in one clause.",
+      "n": 5,
+      "subject": "times"
+    },
+    {
+      "slide": 5,
+      "kind": "count",
+      "fragment": "229, data centers",
+      "at": 12,
+      "text": "New section 229, data centers",
+      "n": 229,
+      "subject": "data centers"
+    },
+    {
+      "slide": 8,
+      "kind": "duration",
+      "fragment": "18 month",
+      "at": 149,
+      "text": "DNR approved a 50-year North Slope lease for a gas-powered data center of 1 to 3 gigawatts, off the Railbelt grid. Fairbanks planners recommended an 18 month moratorium. The Assembly vote is expected January 14th.",
+      "n": 18,
+      "unit": "month"
+    },
+    {
+      "slide": 8,
+      "kind": "span",
+      "fragment": "1 to 3",
+      "at": 74,
+      "text": "DNR approved a 50-year North Slope lease for a gas-powered data center of 1 to 3 gigawatts, off the Railbelt grid. Fairbanks planners recommended an 18 month moratorium. The Assembly vote is expected January 14th.",
+      "from_n": 1,
+      "to_n": 3
+    },
+    {
+      "slide": 9,
+      "kind": "span",
+      "fragment": "62 to 33",
+      "at": 7,
+      "text": "Senate 62 to 33",
+      "from_n": 62,
+      "to_n": 33
+    }
+  ],
+  "not_rederived": [],
+  "subsets": [],
+  "fails": [],
+  "warns": [],
+  "verdict": "PASS"
+}

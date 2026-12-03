@@ -9802,3 +9802,11 @@ refuses a plain WebFetch from this container (HTTP 403), same as
 - AKENGRAVE'S AZIMUTH DIFFERS BY CALL. surface() needed az 45 to light a dome from the upper left; lathe() took 225 for the same light.
 - MEZZOTINT IS A THRESHOLD. Uniform burr plus scraped specks read as static; a smooth Lambert tone with elliptical bands, thresholded against a rocked ground, read as turned steel.
 - A HARD FAIL HID AN 8.76. The struck dollar sign touching the coin legend capped round one at 6.9; resizing the figure inside the ring cleared it.
+
+### 2026-12-02, No.130, the roll call pegboard (UPDATE of No.121)
+- THE TALLY EVERYONE RUNS IS NOT THE STORY. The vote count opened three frames in a row and the flow critic predicted the bail at 03; one slide owns the count, the next must already be about Alaska.
+- FOCUS IS A COMPOSITE, NOT A MAP. Zeroing the CoC map under the hero's matte gave a halo, then a fringe, then a cut-out edge; holding only the hero's own depth and laying it back by coverage alpha is what read as focus.
+- DEM TILES FEATHER OR THEY SEAM. Three seams on one map (North Slope edge, corridor west edge, state blobs) each took a round; the corridor and west coast tiles cover most Interior frames at zoom 7 and 8.
+- QUANTISED STROKES PRINT AS PATCHES. Ring tones bucketed to keep the paint census small showed as rectangular blocks at 100 percent; a conic gradient stroke with continuous width fixed it in one pass.
+- THE TIME ON A FEDERAL RECORD IS EASTERN. "5:53 PM" off the House Clerk reads as Alaska time unless the slide says Eastern.
+- A WIDENED FIXTURE INK HELPS EVERY FRAME. #46545F failed on every lit floor; #8FA3B5 with a dark halo cleared every critic.

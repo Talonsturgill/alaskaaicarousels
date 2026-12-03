@@ -1,0 +1,16 @@
+{"round": 1, "verdict": "revise", "score_0_10": 7.4,
+ "craft": {"predicted_artwork_score": 7.2,
+  "weakest_frames": [
+   {"slide": 2, "score": 7.0, "cause": "d", "problem": "gold peg reads as cut out: hard stair-stepped matte edge, seam where the blurred near peg overlaps, flat brown barrel", "fix": "coverage-alpha matte feathered ~1 px; lift barrel diffuse toward flag gold"},
+   {"slide": 6, "score": 7.7, "cause": "c", "problem": "plate around the socket is a perfectly smooth gradient with no surface", "fix": "broad low-contrast anisotropic sheen modulated by low-frequency noise"},
+   {"slide": 7, "score": 7.8, "cause": "c", "problem": "front face of the strip uniform navy; eventless fog band; leftmost peg cropped", "fix": "reframe so the lit chamfer and casts fill the lower third"},
+   {"slide": 8, "score": 7.8, "cause": "d", "problem": "Brooks Range hillshade reads as fine crinkle; border stroke crosses the coordinate fixture", "fix": "one more octave of low-pass on the corridor tiles; reserve the fixture band from the border"}],
+  "cross_frame": [
+   {"cause": "a", "slides": [1, 2, 7], "problem": "akthree board scene on three frames, at the limit, not over", "fix": "none"},
+   {"cause": "e", "slides": [3, 4, 5, 7, 8, 9], "problem": "six frames at L* 11 to 18 in one navy; little temperature arc", "fix": "optional: warm spill from 08's flare rings"}],
+  "masterful_depth_frame": 2},
+ "junctions_weak": [[2, 3], [4, 5], [5, 6]],
+ "rhythm": "01-03 restate the tally three times; cut 'The vote was 249 to 176.' from 02's body",
+ "predicted_bail_point": {"slide": 3},
+ "consistency": ["02 gold barrel reads bronze-brown against flag gold on 01 and 03", "08 Canada border through the coordinate fixture", "07 headline-to-body gap tight"],
+ "rounds_used_at_review": 4}
