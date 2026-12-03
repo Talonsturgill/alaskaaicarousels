@@ -1,0 +1,189 @@
+{
+  "slides": [
+    {
+      "file": "slide-01.html",
+      "fails": [],
+      "warns": [],
+      "contacts": [
+        "'the roll call board on the lit floor': shadow L* 1.9 vs ground L* 18.2, dL 16.3 at 432w"
+      ],
+      "motifs": [
+        "'the gold peg among the yeas': canvas 88.4 dE, page 86.9 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "leaders": [
+        "leader 'the gold peg, Begich yea' lands 8.2px from its target",
+        "leader 'the gold peg, Begich yea' meets its label 6.0px away",
+        "leader 'the gold peg, Begich yea' is drawn 111 px at 60 degrees, inside the pointer band"
+      ],
+      "fits": [
+        "big '249 to 176.' fits 1/1 lines at 209.5px",
+        "head 'Alaska's whole delegation voted yes.' fits 2/2 lines at 91.5px"
+      ],
+      "asserts": [
+        "'249 yea pegs on the board, one per member' holds: 249 vs 249 marks, counted over 249 declared marks (within 0)",
+        "'249 yea pegs on the board, one per member': 125 mark centres probed at r=14px, sampled every 2 marks, cohort median 50.1 dE, all present (weakest 41.6 dE)"
+      ]
+    },
+    {
+      "file": "slide-02.html",
+      "fails": [],
+      "warns": [],
+      "motifs": [
+        "'the gold peg, Alaska vote': canvas 98.9 dE, page 99.1 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "leaders": [
+        "leader 'the gold peg cap, Begich yea' lands 12.4px from its target",
+        "leader 'the gold peg cap, Begich yea' meets its label 0.0px away",
+        "leader 'the gold peg cap, Begich yea' is drawn 150 px at 72 degrees, inside the pointer band"
+      ],
+      "fits": [
+        "head 'The House agreedto the Senate's version.' fits 2/2 lines at 91.5px"
+      ]
+    },
+    {
+      "file": "slide-03.html",
+      "fails": [],
+      "warns": [],
+      "contacts": [
+        "'the roll call plate on the lit floor': shadow L* 4.2 vs ground L* 14.0, dL 9.7 at 432w"
+      ],
+      "motifs": [
+        "'the gold cell, Begich yea': canvas 74.1 dE, page 68.2 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "fits": [
+        "head '202 Republicansand 46 Democrats voted yes.' fits 2/2 lines at 83.5px"
+      ],
+      "asserts": [
+        "'249 yea marks in the House plate' holds: 249 vs 249 marks, counted over 249 declared marks (within 0)",
+        "'249 yea marks in the House plate': 125 mark centres probed at r=14px, sampled every 2 marks, cohort median 57.8 dE, all present (weakest 54.9 dE)",
+        "'176 nay marks in the House plate' holds: 176 vs 176 marks, counted over 176 declared marks (within 0)",
+        "'176 nay marks in the House plate': 176 mark centres probed at r=14px, cohort median 51.0 dE, all present (weakest 45.6 dE)",
+        "'62 Senate yea marks' holds: 62 vs 62 marks, counted over 62 declared marks (within 0)",
+        "'62 Senate yea marks': 62 mark centres probed at r=8px, cohort median 74.0 dE, all present (weakest 66.9 dE)",
+        "'33 Senate nay marks' holds: 33 vs 33 marks, counted over 33 declared marks (within 0)",
+        "'33 Senate nay marks': 33 mark centres probed at r=8px, cohort median 44.7 dE, all present (weakest 41.0 dE)"
+      ]
+    },
+    {
+      "file": "slide-04.html",
+      "fails": [],
+      "warns": [],
+      "motifs": [
+        "'the Alaska relief, interior': canvas 50.0 dE, page 115.5 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "leaders": [
+        "leader 'a vertex of the illustrative outline' lands 8.5px from its target",
+        "leader 'a vertex of the illustrative outline' meets its label 6.0px away",
+        "leader 'a vertex of the illustrative outline' is drawn 291 px at 27 degrees, inside the pointer band"
+      ],
+      "fits": [
+        "head 'Alaska is named five times. All in one claus' fits 2/2 lines at 83.5px"
+      ],
+      "asserts": [
+        "'five gold benchmarks, one per mention of Alaska' holds: 5 vs 5 marks, counted over 5 declared marks (within 0)",
+        "'five gold benchmarks, one per mention of Alaska': 5 mark centres probed at r=14px, cohort median 117.9 dE, all present (weakest 109.8 dE)"
+      ]
+    },
+    {
+      "file": "slide-05.html",
+      "fails": [],
+      "warns": [],
+      "contacts": [
+        "'the meter base on the lit floor': shadow L* 3.2 vs ground L* 18.1, dL 14.9 at 432w"
+      ],
+      "motifs": [
+        "'the engraved bezel of the meter': canvas 80.1 dE, page 85.3 dE, 94% of its rect is clear of opaque DOM (div#body.t stands on the rest)",
+        "'the lathe-engraved base collar': canvas 61.2 dE, page 63.5 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "fits": [
+        "head 'A data center'sadded cost can'tland on other' fits 4/4 lines at 83.5px"
+      ]
+    },
+    {
+      "file": "slide-06.html",
+      "fails": [],
+      "warns": [],
+      "motifs": [
+        "'the empty socket, a bored hole': canvas 55.6 dE, page 56.0 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "fits": [
+        "line 'Its name there is the Survivor Justice Tax P' fits 2/3 lines at 81.5px"
+      ]
+    },
+    {
+      "file": "slide-07.html",
+      "fails": [],
+      "warns": [],
+      "contacts": [
+        "'the board strip on the lit floor': shadow L* 2.4 vs ground L* 20.9, dL 18.5 at 432w"
+      ],
+      "motifs": [
+        "'the blue peg dropped into its own row': canvas 74.3 dE, page 74.4 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "leaders": [
+        "leader 'the first peg of the other large loads row' lands 14.1px from its target",
+        "leader 'the blue peg in the data center row' lands 4.5px from its target",
+        "leader 'the first peg of the other large loads row' meets its label 3.0px away",
+        "leader 'the blue peg in the data center row' meets its label 4.0px away",
+        "leader 'the first peg of the other large loads row' is drawn 82 px at 84 degrees, inside the pointer band",
+        "leader 'the blue peg in the data center row' is drawn 54 px at 90 degrees, inside the pointer band"
+      ],
+      "fits": [
+        "head 'A State can bill data centers as their own c' fits 2/2 lines at 85.5px"
+      ]
+    },
+    {
+      "file": "slide-08.html",
+      "fails": [],
+      "warns": [
+        "busy art under text (bg edge density 0.06) beneath 'Dalton Highway, schematic' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility"
+      ],
+      "motifs": [
+        "'the gold site marker inside the flare rings': canvas 16.7 dE, page 102.9 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "leaders": [
+        "leader 'the approximate lease site' lands 5.1px from its target",
+        "leader 'the schematic highway line' lands 4.2px from its target",
+        "leader 'the nearest transmission line' lands 0.0px from its target",
+        "leader 'the approximate lease site' meets its label 4.3px away",
+        "leader 'the schematic highway line' meets its label 4.0px away",
+        "leader 'the nearest transmission line' meets its label 4.0px away",
+        "leader 'the approximate lease site' is drawn 19 px at 32 degrees, inside the pointer band",
+        "leader 'the schematic highway line' is drawn 45 px at 43 degrees, inside the pointer band",
+        "leader 'the nearest transmission line' is drawn 73 px at 67 degrees, inside the pointer band"
+      ],
+      "fits": [
+        "head 'The cost rules cover sitesthat connect oncei' fits 3/3 lines at 67.5px"
+      ],
+      "asserts": [
+        "'the 3 GW ring has three times the area of the 1 GW ring' holds: 3 vs 3 area ratio (within 0.01)"
+      ]
+    },
+    {
+      "file": "slide-09.html",
+      "fails": [],
+      "warns": [],
+      "contacts": [
+        "'the cartouche plate on the lit floor': shadow L* 2.2 vs ground L* 30.7, dL 28.5 at 432w"
+      ],
+      "motifs": [
+        "'the engraved border of the title block': canvas 69.0 dE, page 75.1 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "fits": [
+        "head 'Should Alaska billdata centersas their own c' fits 3/3 lines at 95.5px"
+      ],
+      "asserts": [
+        "'three gold ticks, the three Alaska yes votes' holds: 3 vs 3 marks, counted over 3 declared marks (within 0)"
+      ]
+    }
+  ],
+  "fails": 0,
+  "warns": 1,
+  "verdict": "WARN",
+  "reuse": {
+    "limit": 3,
+    "recorded": 9,
+    "helpers": [],
+    "functions": []
+  }
+}

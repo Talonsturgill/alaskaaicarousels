@@ -1,0 +1,128 @@
+{
+  "run_date": "2026-12-02",
+  "carousel_no": 130,
+  "effort": "medium",
+  "date_note": "Woke 2026-12-03T06:04Z, Anchorage date 2026-12-02, run_guard CLEAR.",
+  "revision_rounds": 5,
+  "social_preflight": {
+    "users": "ok",
+    "facebook_pin": "2003130316607965",
+    "linkedin_pin": "urn:li:organization:117084989",
+    "connected": {
+      "bluesky": "CONNECTED",
+      "threads": "CONNECTED",
+      "pinterest": "CONNECTED board 257760847362320801",
+      "telegram": "CONNECTED",
+      "discord": "NOT_CONNECTED no Discord account on profile alaska_ai"
+    },
+    "state_branch": "initialized ok",
+    "tiktok_settings": "PUBLIC_TO_EVERYONE available"
+  },
+  "yesterday_scheduled": "2026-12-01 edition, 7 claimed destinations all completed and recorded PUBLISHED in runs/2026-12-01/social_delivery.json; none were scheduled jobs. No agency or weekly editions in the last two days.",
+  "phases": {
+    "wake": {
+      "state": "done",
+      "artifacts": [
+        "out/2026-12-02/plan.md",
+        "out/2026-12-02/run_state.json"
+      ]
+    },
+    "craft_refresh": {
+      "state": "done",
+      "note": "2 searches, nothing new for FIELD_NOTES"
+    },
+    "research": {
+      "state": "done",
+      "artifacts": [
+        "out/2026-12-02/scout_merge.md"
+      ]
+    },
+    "claims": {
+      "state": "done",
+      "artifacts": [
+        "out/2026-12-02/claims.json"
+      ]
+    },
+    "docket": {
+      "state": "done",
+      "note": "6 worklist items refreshed, House Energy Dec 4 hearing added to enstar-cook-inlet-gas-storage, H.R. 2347 House vote recorded; bill summaries current; agency_watch candidates empty"
+    },
+    "gas_watch": {
+      "state": "done",
+      "artifacts": [
+        "out/2026-12-02/gaswatch_health.json",
+        "out/2026-12-02/gaswatch_incident.json",
+        "out/2026-12-02/cron_health.json",
+        "out/2026-12-02/cron_incidents.json"
+      ],
+      "note": "GAS WATCH LIVE FAIL (upstream CINGSA cell), CRON HEALTH FAIL with documented github/upstream incidents; late_post repaired by dispatch; docket-watch and news dispatched"
+    },
+    "selection": {
+      "state": "done",
+      "artifacts": [
+        "out/2026-12-02/selection.md"
+      ]
+    },
+    "directors_room": {
+      "state": "done",
+      "artifacts": [
+        "out/2026-12-02/storyboard.md",
+        "out/2026-12-02/selection.md"
+      ]
+    },
+    "copy": {
+      "state": "done",
+      "artifacts": [
+        "out/2026-12-02/caption.txt",
+        "out/2026-12-02/copy.json",
+        "out/2026-12-02/caption_report.json"
+      ]
+    },
+    "art_build": {
+      "state": "done",
+      "artifacts": [
+        "out/2026-12-02/slides/",
+        "out/2026-12-02/render/",
+        "out/2026-12-02/render/machine_qa.json"
+      ],
+      "note": "qa.py PASS 0 fails, bespoke 0.138 median"
+    },
+    "pixel_review": {
+      "state": "done",
+      "note": "4 critic rounds plus a flow-critic round 5; final per-slide 01 7.8, 02 7.0 then fixed, 03 8.1, 04 8.2, 05 8.0, 06 8.1, 07 8.0, 08 7.8, 09 8.2"
+    },
+    "flow_review": {
+      "state": "done",
+      "artifacts": [
+        "out/2026-12-02/flow_review.json"
+      ],
+      "note": "revise 7.4; round 5 applied to 02 and 06 plus the 02 body cut"
+    },
+    "assemble": {
+      "state": "done",
+      "artifacts": [
+        "out/2026-12-02/final/carousel.pdf",
+        "out/2026-12-02/final/assemble_report.json"
+      ],
+      "note": "vector PDF"
+    },
+    "scoring": {
+      "state": "done",
+      "artifacts": [
+        "out/2026-12-02/score_report.json"
+      ],
+      "note": "8.305 vs 7.7 at the round cap; art 7.0, craft floor capped"
+    },
+    "ship": {
+      "state": "done",
+      "note": "runs/2026-12-02 copied, webp, site rebuilt at 2026-12-03 (Anchorage 2026-12-02), ledgers appended"
+    },
+    "upgrade": {
+      "state": "done",
+      "note": "weekly pass not due; 4 items queued, 2 repeats raised; no upgrades"
+    },
+    "gmail": "pending",
+    "retro": "pending"
+  },
+  "social_feedback": []
+}
