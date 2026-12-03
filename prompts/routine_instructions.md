@@ -437,7 +437,10 @@ Per platform:
   separated by `|`.
 
 **Media.** Post the deck as images, the same released slides in released order, never the deck
-Reel and never new artwork:
+Reel and never new artwork. Pinterest above all never takes the Reel (owner, December 3rd, 2026):
+Pinterest matched a Reel's Kevin MacLeod bed and muted the pin, and the helper refuses Alaska video
+on Pinterest unless it is the film's music-free cut. Every other platform keeps the Reel's track and
+its credit exactly as before.
 - Threads, Bluesky and Telegram take every slide, using the JPEG or PNG feed images already prepared
   for Instagram. Threads takes JPEG or PNG up to 8 MB each and up to 20 a post. Bluesky takes up to
   10 as a gallery (the helper sets `bluesky_gallery`), and Upload-Post recompresses images over 1 MB.
