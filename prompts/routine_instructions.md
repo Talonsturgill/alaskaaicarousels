@@ -122,8 +122,8 @@ python3 scripts/deck_reel.py --out <edition-scratch>/deck_reel.mp4 --copy runs/<
 Each slide is held long enough to read it (timed from its own words, 3.5 to 10 seconds, the cover
 3 to 5), shown still at 110 percent of the frame width with a gold progress bar above it, and
 swiped to the next. A Kevin MacLeod track under CC BY 4.0 from assets/reel/music plays under it at
-about -14 LUFS, rotated by edition date, and the last 3 seconds are an end card with the follow
-line, the site and the music credit the licence requires. The whole video stays under 88 seconds.
+about -14 LUFS, rotated by edition date, and the last 3 seconds are an end card with the mark,
+the site and the music credit the licence requires. The whole video stays under 88 seconds.
 It changes no artwork and no slide words. Never pass the retired assets/reel/signal_bed.m4a and
 never use a music file that is not in assets/reel/music/tracks.json. Record the printed `music`
 and `credit` in social_delivery.json. Probe the file and look at one frame from each slide and
@@ -132,9 +132,10 @@ Facebook as a Reel on the bound Page (the helper sets `facebook_media_type=REELS
 YouTube as a Short with a plain, searchable title of about 60 characters, no colon, and the caption
 as `youtube_description`. LinkedIn keeps the PDF and TikTok keeps the photo carousel. If the Reel
 fails to render, post the photo carousel to Instagram and Facebook as before and report the Reel
-as blocked. Every public caption except the YouTube title ends with one link-free follow line on
-its own, such as "Follow for a new Alaska AI story every day." It obeys the copy rules and adds no
-claim.
+as blocked. Captions carry no follow line (owner, December 3rd, 2026). Never end a caption, a title or
+an end card with a line like "Follow for a new Alaska AI story every day" or any other follow
+for daily or weekly AI line. It makes the publication read like an automation. The upload
+helper strips any such line it finds.
 
 COMMENT ALERT (owner, December 2nd, 2026). On Tuesdays and Fridays the helper adds one line to
 the deck's Instagram feed caption asking people to comment ALERT, and an Upload-Post auto-DM rule

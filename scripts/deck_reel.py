@@ -24,7 +24,8 @@ What it does:
   date so consecutive days differ, faded and normalised to -14 LUFS (the level Instagram and
   YouTube play at). The old synth hum (assets/reel/signal_bed.m4a) is retired; passing it with
   --music is ignored.
-- AN END CARD with the follow line, the site, and the music credit the licence requires.
+- AN END CARD with the mark, the site, and the music credit the licence requires. No follow
+  line (owner, December 3rd, 2026): it made the publication read like an automation.
 - It never edits the artwork and never changes a slide's words.
 
 Usage:
@@ -66,7 +67,7 @@ DEFAULT_HOLD, DEFAULT_COVER = 6.0, 4.0
 TRANSITION = 0.4
 END_CARD = 3.2
 LUFS = -14.0
-FOLLOW = "Follow for a new Alaska AI story every day."
+FOLLOW = ""  # retired December 3rd, 2026; --follow is accepted and ignored
 
 
 def run(cmd: list[str]) -> None:
@@ -196,7 +197,6 @@ def end_frame(last_slide: Path, track: dict, follow: str, out: Path) -> None:
     frame = Image.blend(frame, Image.new("RGB", (W, H), (6, 9, 14)), 0.35)
     d = ImageDraw.Draw(frame)
     mono_b = font("JetBrainsMono-Bold.ttf", 46)
-    serif = font("Fraunces-Var.ttf", 84, {"Optical Size": 144, "Weight": 560, "Softness": 0, "Wonky": 0})
     mono = font("JetBrainsMono-Medium.ttf", 42)
     small = font("JetBrainsMono-Regular.ttf", 26)
     y = 520
@@ -209,10 +209,7 @@ def end_frame(last_slide: Path, track: dict, follow: str, out: Path) -> None:
               fill=GOLD)
     d.text((x0 + star_w, y), mark, font=mono_b, fill=(240, 240, 236))
     y += 130
-    for line in wrap(follow, serif, 900):
-        d.text(((W - d.textlength(line, font=serif)) / 2, y), line, font=serif, fill=(248, 246, 240))
-        y += 104
-    y += 40
+    # No follow line on the end card (owner, December 3rd, 2026), whatever --follow says.
     site = "alaskaaihq.com"
     d.text(((W - d.textlength(site, font=mono)) / 2, y), site, font=mono, fill=GOLD)
     y = max(y + 190, 1220)
@@ -354,7 +351,7 @@ def main() -> int:
     ap.add_argument("--edition", help="edition date, picks the track; defaults to the copy.json folder name")
     ap.add_argument("--track", help="track id from assets/reel/music/tracks.json")
     ap.add_argument("--music", type=Path, help="retired; the old synth bed is ignored, tracks come from tracks.json")
-    ap.add_argument("--follow", default=FOLLOW, help="follow line on the end card")
+    ap.add_argument("--follow", default=FOLLOW, help="retired; the end card carries no follow line")
     ap.add_argument("--first", type=float, help="cover seconds when there is no copy.json")
     ap.add_argument("--each", type=float, help="seconds a slide when there is no copy.json")
     ap.add_argument("--selftest", action="store_true")

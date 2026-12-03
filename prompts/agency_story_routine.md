@@ -194,13 +194,13 @@ Follow the daily routine's DAILY SOCIAL DELIVERY section in full, with these dif
 - LinkedIn gets the PDF document with the tagged caption and the subscribe comment
   (`?c=li`). TikTok gets the photo carousel. Instagram, Facebook and YouTube get the deck Reel from
   `scripts/deck_reel.py` built from the shipped slides with `--copy out/agency/<edition>/copy.json`
-  and `--follow "Follow for every new Alaska agency AI find."` (music, reading pace and the end
-  card credit come with it; never pass `--music`). X gets ONE post, never a thread
+  (music, reading pace and the end card credit come with it; never pass `--music` or
+  `--follow`). X gets ONE post, never a thread
   (owner, December 2nd, 2026): the cover and the next three slides, four images at most. The
   helper refuses more than 4 images and any `x_thread_image_layout` on Alaska X. Threads, Bluesky, Pinterest, Telegram and
   Discord post when the connected check says `CONNECTED`. No Stories.
 - Every caption is written fresh for its platform from the claims, by the platform rules in that
-  section. The follow line may read "Follow for every new Alaska agency AI find." The first line
+  section. No caption carries a follow line (owner, December 3rd, 2026). The first line
   of each says plainly that this comes from the state's own record.
 - **Window slot.** Every manifest of this story carries `"slot": "news"`, or `"slot": "news_2"`
   when another agency edition's receipts already hold `news` on this Alaska day, exactly as that
