@@ -142,8 +142,9 @@ until it passes, as the daily routine's Phase 6 does. No caption carries a follo
 
 - **Instagram, Facebook and YouTube** get the Reel:
   `python3 scripts/deck_reel.py --out out/roundup/<edition>/reel.mp4 --copy roundups/<edition>/copy.json --edition <edition> out/roundup/<edition>/render/slide-*.png`.
-  Never pass `--music`. Put the music credit it prints where that section puts the deck Reel's
-  credit. The Instagram and Facebook captions open with the week in one line ("Five things moved
+  Never pass `--music` or `--track`: the score is composed in house (no third-party music, ever,
+  owner December 3rd, 2026, after a copyright mute on Pinterest). Record the `music` and
+  `music_source` it prints where that section records the deck Reel's. The Instagram and Facebook captions open with the week in one line ("Five things moved
   in Alaska AI this week") and list each move in one short line. YouTube gets a title under 100
   characters that names the week and the biggest move.
 - **LinkedIn** gets the PDF document (`roundups/<edition>/carousel.pdf`) with a caption that

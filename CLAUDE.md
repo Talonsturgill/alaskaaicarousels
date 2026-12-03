@@ -1,5 +1,12 @@
 # Alaska.Ai — LinkedIn Carousel (daily routine)
 
+## Music (owner, December 3rd, 2026)
+
+Every Alaska video's music is composed by `scripts/house_music.py`. No third-party music, ever,
+whatever its licence: a deck video on Pinterest was muted for copyright because its Kevin MacLeod
+CC BY bed matched a fingerprint claim. `scripts/house_music.py` must stay identical in
+Talonsturgill/alaskaaicarousels and Talonsturgill/alaska-ai-weekly. No audio files under assets/.
+
 ## Posting windows (owner, December 2nd, 2026)
 
 Every Alaska upload is scheduled into its platform's best window of the day, every day, in Alaska
