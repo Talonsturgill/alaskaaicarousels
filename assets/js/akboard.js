@@ -72,7 +72,7 @@ export function init(THREE, AKT) {
         bevelSegments: 6, curveSegments: 10 });
     geo.rotateX(-Math.PI / 2); geo.translate(0, 0.08, 0);
     const rough = brushedTexture(20261202);
-    const slab = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({
+    const slab = new THREE.Mesh(AKT.creaseNormals(geo, 40), new THREE.MeshStandardMaterial({
       color: o.slab != null ? o.slab : 0x1c2e44, metalness: 0.6, roughness: 0.46,
       roughnessMap: rough }));
     group.add(slab);
@@ -122,7 +122,7 @@ export function init(THREE, AKT) {
 
     // nay: a flush dark cap, barely proud of the face
     const nayGeo = new THREE.CylinderGeometry(r, r, 0.08, 36);
-    const nayMat = new THREE.MeshPhysicalMaterial({ color: 0x3a4a5f, roughness: 0.4, clearcoat: 0.4 });
+    const nayMat = new THREE.MeshPhysicalMaterial({ color: 0x2e3b4c, roughness: 0.58, clearcoat: 0.12, clearcoatRoughness: 0.4 });
     const nays = new THREE.InstancedMesh(nayGeo, nayMat, nayIdx.length);
     nayIdx.forEach((i, k) => { m.makeTranslation(X(i), T + 0.04, Z(i)); nays.setMatrixAt(k, m); });
     group.add(nays);
