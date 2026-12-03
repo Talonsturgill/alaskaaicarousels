@@ -20,6 +20,12 @@ the Gmail draft and before the agency story lane. On a Thursday (Alaska date) it
 that week's roundup in Friday's windows. On a Friday or Saturday it builds one only when that
 week's is still missing. Every other day it is one command that says not due.
 
+## VIEW LOOP (OWNER, DECEMBER 3RD, 2026)
+
+Every daily run measures views before it picks a story: PHASE 3.7 runs `scripts/view_tracker.py`
+and its VIEW SCORECARD steers story, hook, length and format toward what wins on each platform,
+with one explore day in four. Read PHASE 3.7.
+
 ## DAILY SOCIAL DELIVERY — OWNER UPDATE, NOVEMBER 10TH, 2026
 
 This section replaces older human-posting/review requirements for this daily routine only.
@@ -1647,6 +1653,54 @@ did not run.
 **A finding is not a deliverable.** The point of noticing is repairing. A run
 that lists five problems and fixes none of them has done the easy half of this
 phase, and the site is exactly as broken as it was before the run started.
+
+## PHASE 3.7 — VIEW SCORECARD (owner, December 3rd, 2026)
+
+The owner asked for "view driven development": what earns views decides what this machine makes
+next. Before Phase 4, in this same run (no new automation), run:
+
+```
+python3 scripts/view_tracker.py collect
+python3 scripts/view_tracker.py score
+```
+
+`collect` reads Upload-Post history and per-post metrics for alaska_ai, read only, through the same
+Network secret as the posting helper. It catalogs every Alaska post (platform, format, lane, beat,
+hook style, caption length, Alaska time of day) in `ledger/views/posts.json` and appends dated view
+snapshots to `ledger/views/snapshots.jsonl`. It reads stored copies first and spends live reads
+only on posts that crossed a 1, 3, 7 or 21 day checkpoint, at most 80 a run and 6 on X, because X
+reads share the account's daily X allowance with X posting. A BLOCKED line means Upload-Post could
+not be read: carry on and score from the stored history. `score` projects each post to its 7 day
+views, divides by its platform's median (a lift of 1.0 is a typical post), writes
+`ledger/views/scorecard.json` and the public `docs/views.json` (alaskaaihq.com/views.json, which
+the film routine in alaska-ai-weekly reads), and prints the VIEW SCORECARD block. Keep that block
+in context for the rest of the run and commit both ledger files and docs/views.json with the run.
+
+How the block steers the run. It is an input to choices the run already makes, never a gate and
+never a reason to bend a fact, a source, a house rule, a platform norm or the posting windows:
+
+1. Phase 4 story selection. Among candidates that pass every editorial and dedupe gate, a
+   candidate in a winning beat on the platforms that carry most of the views breaks a tie, and a
+   losing beat needs a clearly stronger story to win. Impact on Alaskans still ranks first.
+2. Phase 5 and 6 cover line, first caption line and caption length. On an EXPLOIT day, write the
+   opening in the winning hook style for the platforms that carry the views (number, question,
+   named actor, statement or callback, as `view_tracker.py` defines them) and keep the caption in
+   the winning length band where the platform's own copy rules allow it. On an EXPLORE day (one
+   Alaska day in four, printed in the block), deliberately try one hook style, length band or
+   beat the scorecard has not proven (n under 3) so the loop keeps learning and doesn't overfit.
+3. Per-platform copy (X series, Threads, Bluesky, Pinterest, Telegram, the agency lane and the
+   weekly roundup) follows the same call for its own platform's winners where its contract allows.
+4. Record the call in `runs/<date>/view_choices.json`:
+   `{"mode": "explore|exploit", "beat": "...", "hook": "...", "length": "...", "lever_tried": "...",
+   "why": "one sentence"}`. Later scorecards measure whether the call paid off.
+5. Carry the VIEW SCORECARD block in the Gmail draft (Phase 13) and one line in the Phase 14
+   summary: the top platform's winner and today's call.
+6. Format and timing are slower levers. Phase 12 reads `ledger/views/scorecard.json` on its weekly
+   upgrade: when a format or a time of day on one platform has lost (lift 0.7 or lower) over at
+   least 6 posts in two consecutive weekly reads, it may change that platform's format or move its
+   window, with the evidence in ledger/upgrades.json. `scripts/post_windows.py` and
+   `scripts/x_series.py` stay identical in both Alaska repositories, so a window move this run
+   can't mirror into alaska-ai-weekly is written up in the draft for the maintainer instead.
 
 ## PHASE 4 — SELECTION + DEDUPE GATE
 

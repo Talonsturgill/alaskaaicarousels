@@ -127,6 +127,14 @@ number on a slide and in any caption appears in a claim with its source and verb
 
 ## Phase 3 — Copy and art (a short deck)
 
+View scorecard (owner, December 3rd, 2026). Before writing the copy, read `ledger/views/scorecard.json`
+(written by the daily run's Phase 3.7, public copy at alaskaaihq.com/views.json). Among choices that pass
+every rule above, lead the first line in a winning hook style for the platforms that carry the views and
+keep length near the winning band. On an `explore` day (`today.mode`) test one unproven lever instead.
+It is a tie-break only: sourcing, claims and every gate come first. If the file is missing or more than
+3 days old, carry on without it.
+
+
 The format is a short deck of 5 to 7 slides. It is a news story told fast, not the daily
 showpiece, and it is held to the same house standard.
 

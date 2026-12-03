@@ -6,6 +6,8 @@ on:
       - 'scripts/post_windows.py'
       - 'scripts/pinterest_pins.py'
       - 'scripts/x_series.py'
+      - 'scripts/view_tracker.py'
+      - 'config/view_tracker.json'
       - 'scripts/weekly_roundup.py'
       - 'prompts/weekly_roundup_routine.md'
       - 'scripts/linkedin_mentions*.py'
@@ -20,6 +22,8 @@ on:
       - 'scripts/post_windows.py'
       - 'scripts/pinterest_pins.py'
       - 'scripts/x_series.py'
+      - 'scripts/view_tracker.py'
+      - 'config/view_tracker.json'
       - 'scripts/weekly_roundup.py'
       - 'prompts/weekly_roundup_routine.md'
       - 'scripts/linkedin_mentions*.py'
@@ -47,3 +51,5 @@ jobs:
         run: python3 scripts/upload_post_state_test.py
       - name: Weekly roundup lane, shape, copy rules and slide render (local only)
         run: pip install --quiet Pillow && python3 scripts/weekly_roundup.py --self-test
+      - name: View loop, classification, age projection and scorecard (no provider calls)
+        run: python3 scripts/view_tracker.py self-test
