@@ -7617,7 +7617,7 @@
       "decider": "U.S. House of Representatives, then the President; for an Alaska congestion area, the Regulatory Commission of Alaska",
       "public_access": "indirect",
       "access_note": "There is no comment room on a bill. The route is the congressional delegation. If it becomes law, an Alaska congestion area needs the Regulatory Commission of Alaska's approval.",
-      "summary": "On November 19th the Senate passed H.R. 2347 as amended, 62 to 33, with Senators Murkowski and Sullivan voting yea. New Federal Power Act section 224(d), titled Alaska, lets the Secretary of Energy name an Alaska congestion area only subject to the approval of the Regulatory Commission of Alaska. New section 229 bars charging other customers for a data center's incremental cost, with no megawatt threshold. NPR reported on November 20th that the bill heads to the House.",
+      "summary": "On November 19th the Senate passed H.R. 2347 as amended, 62 to 33, with Senators Murkowski and Sullivan voting yea. New Federal Power Act section 224(d), titled Alaska, lets the Secretary of Energy name an Alaska congestion area only subject to the approval of the Regulatory Commission of Alaska. New section 229 bars charging other customers for a data center's incremental cost, with no megawatt threshold. The House concurred in the Senate amendment 249 to 176 on December 1st, Rep. Nick Begich voting yea, so the bill has passed both chambers.",
       "key_dates": [
         {
           "date": "2026-09-30",
@@ -7627,6 +7627,11 @@
         {
           "date": "2026-11-19",
           "label": "Senate passes H.R. 2347 as amended, 62 to 33, Murkowski and Sullivan yea",
+          "kind": "vote"
+        },
+        {
+          "date": "2026-12-01",
+          "label": "House concurs in the Senate amendment 249 to 176 (roll call 332)",
           "kind": "vote"
         }
       ],
@@ -7650,6 +7655,9 @@
           "url": "https://alaskapublic.org/news/economy/energy/2026-11-20/senate-passes-bipartisan-energy-bill-amid-environmental-concerns",
           "outlet": "NPR via Alaska Public Media",
           "date": "2026-11-20"
+        },
+        {
+          "url": "https://clerk.house.gov/evs/2026/roll332.xml"
         }
       ],
       "first_seen": "2026-11-21",
@@ -7665,7 +7673,7 @@
         },
         {
           "date": "2026-12-02",
-          "note": "The Senate roll call list, read today, shows votes through December 2nd and none on H.R. 2347 after passage on November 19th. Checked and unchanged."
+          "note": "The House voted 249 to 176 on December 1st to concur in the Senate amendment, roll call 332 on the House Clerk's record, so the Senate text has now passed both chambers. Rep. Nick Begich voted yea. No signing was found today."
         }
       ]
     }
