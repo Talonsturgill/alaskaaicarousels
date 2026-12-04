@@ -1,14 +1,14 @@
 {
- "generated": "2026-12-03T16:42:49Z",
- "for_date": "2026-12-03",
+ "generated": "2026-12-04T22:05:30Z",
+ "for_date": "2026-12-04",
  "session": "34",
  "counted": {
   "basis_bills": 857,
-  "basis_meetings": 2873,
-  "fedreg_federal-energy-regulatory-commission": 3,
+  "basis_meetings": 2875,
+  "fedreg_federal-energy-regulatory-commission": 4,
   "fedreg_land-management-bureau": 3,
   "fedreg_air-force-department": 0,
-  "fedreg_energy-department": 3,
+  "fedreg_energy-department": 4,
   "fedreg_army-department": 0
  },
  "bills": [
@@ -300,6 +300,20 @@
    "url": "https://www.akleg.gov/basis/Bill/Detail/34?Root=SJR11",
    "source": "basis",
    "why": "bill on beat"
+  },
+  {
+   "source": "federal-register",
+   "why": "FERC notice on beat, the US DOE notice on beat",
+   "doc": "2026-24651",
+   "title": "Alaska Energy Authority; Notice Reopening Solicitation for Recommendations and Terms and Conditions for Application for Non-Capacity Amendment of License",
+   "type": "Notice",
+   "published": "2026-12-04",
+   "comments_close_on": null,
+   "url": "https://www.federalregister.gov/documents/2026/12/04/2026-24651/alaska-energy-authority-notice-reopening-solicitation-for-recommendations-and-terms-and-conditions",
+   "agencies": [
+    "Energy Department",
+    "Federal Energy Regulatory Commission"
+   ]
   },
   {
    "source": "federal-register",
