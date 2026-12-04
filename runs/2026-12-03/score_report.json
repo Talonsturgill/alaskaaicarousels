@@ -1,0 +1,170 @@
+{
+ "hard_fails": [
+  {
+   "rule": "em dash or en dash anywhere (slides, post copy, comment block)",
+   "status": "pass"
+  },
+  {
+   "rule": "emoji anywhere",
+   "status": "pass"
+  },
+  {
+   "rule": "factual claim without a claim-id resolving to a verified source",
+   "status": "pass"
+  },
+  {
+   "rule": "typo or misspelling in any rendered slide (critics transcribe and diff)",
+   "status": "pass"
+  },
+  {
+   "rule": "clipped, overlapping, or cut-off text in any render",
+   "status": "pass"
+  },
+  {
+   "rule": "primary text contrast below 4.5:1 at worst point (critic-verified)",
+   "status": "pass"
+  },
+  {
+   "rule": "slide count outside 6-12",
+   "status": "pass"
+  },
+  {
+   "rule": "machine_qa verdict FAIL, or pdf_mode != vector",
+   "status": "pass"
+  },
+  {
+   "rule": "topic repeats a ledger entry within 30 days without a material new development framed as an update",
+   "status": "pass"
+  },
+  {
+   "rule": "hero visual structure identical to any of the last 4 decks (artwork ledger)",
+   "status": "pass"
+  },
+  {
+   "rule": "banned phrase from brand.yaml in copy or slides",
+   "status": "pass"
+  },
+  {
+   "rule": "hashtag count != 3, or link in post body",
+   "status": "pass"
+  },
+  {
+   "rule": "any placeholder, lorem, TODO, or unfinished element in any artifact",
+   "status": "pass"
+  }
+ ],
+ "criteria": [
+  {
+   "name": "Thumb-stop cover",
+   "score": 8,
+   "weight": 0.14,
+   "notes": "$61,000 at about 213px is a single focal point, and the 10-word headline names a two-actor tension. 'Licensed Closure' takes a beat to parse, and the kraft-folder art is not visibly Alaskan."
+  },
+  {
+   "name": "Story arc & swipe momentum",
+   "score": 8,
+   "weight": 0.14,
+   "notes": "Clear beats: 02 pays off at once, 04 and 05 zoom from record to field, 08 is a rest and 09 is the ask. The tape spine and gold marker make the contact sheet read as one sequence. 03 partly repeats 02's unanimous vote, and 06 and 07 could swap without loss."
+  },
+  {
+   "name": "Artwork craft & genuine detail",
+   "score": 7.5,
+   "weight": 0.16,
+   "notes": "Real but modest gains in round 4. 03 now has per-folder lit lips and dark lee lines and a soft contact band, but its faces still carry a near-uniform hatch at frame scale. 07 has a bright flange rim and a solid soft cast; the stipple ramp is only faintly visible. 08 is barely changed: the middle of the frame is still empty black and the tape is a flat lozenge. 09's card is skewed rather than put in perspective and still hovers. 05 (PBR glass, masterful depth), 01, 04 and 06 carry the score."
+  },
+  {
+   "name": "Story-art fusion",
+   "score": 8,
+   "weight": 0.14,
+   "notes": "11 lit seats and 1 dark encode 11-1. The reel carries 1,000 ticks. The glass magnifies the exact $5,000 field, 04 is the record itself, a full box sits against a thin slip, and the tags count sources."
+  },
+  {
+   "name": "Alaska authenticity & local relevance",
+   "score": 8,
+   "weight": 0.12,
+   "notes": "The Troopers, Anchorage Assembly, APD, Chief Sean Case, Alaska Public Media and Checkbook Alaska are all named, and the story comes from an original primary record. The Troopers' statewide and rural reach is never stated, and the art carries no place."
+  },
+  {
+   "name": "Insight density & factual weight",
+   "score": 8,
+   "weight": 0.1,
+   "notes": "02, 03, 06 and 07 each add 30-45 words of new verified specifics. 04 is all record data. 05 re-uses one field and 03 repeats the vote."
+  },
+  {
+   "name": "Variety vs ledger",
+   "score": 7,
+   "weight": 0.08,
+   "notes": "Hero, palette and type pairing are new against the last four. design_variance is 3, and the continuity grammar is the house's recurring subsystem set."
+  },
+  {
+   "name": "Legibility & platform fitness",
+   "score": 8,
+   "weight": 0.07,
+   "notes": "All type within floors, counters on all nine, vector PDF with a title. Long condensed-serif body lines on 02 and 06 are dense at 432px but readable."
+  },
+  {
+   "name": "Copy: voice & hook",
+   "score": 8,
+   "weight": 0.05,
+   "notes": "The hook lands in about 131 characters. Careful analytical voice, summary line present, debatable fork. The summary line is mechanical and the fork's second option is lopsided."
+  },
+  {
+   "name": "Deliverable completeness",
+   "score": 7,
+   "weight": 0.1,
+   "notes": "Post copy, 3 hashtags, dated 5-source first comment, title and aftercare present. The Gmail draft, URL resolution and inline previews were still pending at scoring."
+  }
+ ],
+ "calculation": "(8x0.14)+(8x0.14)+(7.5x0.16)+(8x0.14)+(8x0.12)+(8x0.10)+(7x0.08)+(8x0.07)+(8x0.05)+(7x0.10) = 8.54",
+ "weighted_total": 8.54,
+ "threshold": 7.7,
+ "ship": true,
+ "revision_rounds": 4,
+ "weakest_criterion": "Artwork craft & genuine detail",
+ "one_sentence_fix": "Give slide 08's blank tape a real modelled presence in its lower half (raised fold, lit top face, lee underside and a cast into a visible table pool) so the rest frame stops reading as two-thirds empty black.",
+ "artwork_weakest_frames": [
+  {
+   "slide": 8,
+   "problem": "About 60% of the frame between the headline and the tape is dead black, and the tape is a flat lozenge with a uniform weave.",
+   "fix": "Raise the tape into the lower 40% with a fold crease, lit top face, dark lee underside and a cast into a graded table pool."
+  },
+  {
+   "slide": 9,
+   "problem": "The card is skewed, not put in perspective, and still hovers.",
+   "fix": "Seat the bottom edge on the pool with a tight dark contact line, a long lower-left cast and foreshortening on the top edge."
+  },
+  {
+   "slide": 7,
+   "problem": "The stipple ramp is barely visible at frame scale and the flange windows are flat black.",
+   "fix": "Push the ramp harder and give each flange window a lit inner edge."
+  },
+  {
+   "slide": 3,
+   "problem": "Every face carries a similar mid-density hatch.",
+   "fix": "Open the lit tops and right faces to sparse hatch and close the front faces' lower halves to dense crosshatch."
+  }
+ ],
+ "craft_cycle": {
+  "frames": [
+   3,
+   7,
+   8,
+   9
+  ],
+  "art_before": 7.0,
+  "art_after": 7.5
+ },
+ "score_history": [
+  {
+   "round": 3,
+   "weighted_total": 8.46,
+   "artwork": 7.0
+  },
+  {
+   "round": 4,
+   "weighted_total": 8.54,
+   "artwork": 7.5
+  }
+ ],
+ "editor_notes_for_email": "Original story from the state checkbook. No outlet has reported the Troopers' Closure Intelligence license. Replies should stay on what the public record shows, a license payment and how it was coded. Never call the coding an error. Round 4 (the craft cycle) re-rendered 03, 07, 08 and 09; art moved from 7 to 7.5, still under the 8.5 floor, but the one owed craft cycle is spent and the total of 8.54 clears the round-4 threshold of 7.7."
+}

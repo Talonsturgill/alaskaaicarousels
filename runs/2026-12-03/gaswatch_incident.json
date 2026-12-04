@@ -1,0 +1,14 @@
+{
+ "blocker": "upstream",
+ "reason": "CINGSA's public dashboard, last updated 12/03/2026 16:00, still prints the injection Available Capacity cell as '0]' rather than a whole Mcf/d number (read at about 2026-12-04T06:20Z, beside Physical Restrictions 44,525 and Operating Capacity 119,525, with the note that Injection Compressor B is down for maintenance). The collector correctly records injection_available_mcfd and injection_in_progress_mcfd as unavailable and exits 5 by design. Storage itself was verified and recorded for 2026-12-03 (8.02 Bcf, 61.7 percent of design, commit 4f75564) and the live headline agrees. Inferring the intended value would be a correction the Gas Watch rules forbid. Same upstream cell defect first recorded 2026-11-25.",
+ "attempts": [
+  "Read the failed job log of gaswatch.yml run 47274639394: 'Storage verified independently; CINGSA capacity fields remain unavailable' (collector exit 5)",
+  "Fetched CINGSA's live dashboard from the routine runtime and confirmed the Available Capacity cell text is literally '0]'",
+  "Re-ran gaswatch_health after Pages run 47279417413 deployed main 1d43b4ab: every check passes except the capacity field and the exit-5 completion"
+ ],
+ "evidence_urls": [
+  "https://github.com/Talonsturgill/alaskaaicarousels/actions/runs/47274639394",
+  "https://cingsa.com/operations/PublicDashBoard.html"
+ ],
+ "audit_checked_utc": "2026-12-04T06:15:01Z"
+}

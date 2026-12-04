@@ -1,0 +1,104 @@
+{
+ "run_date": "2026-12-03",
+ "carousel_no": 131,
+ "effort": "medium",
+ "date_note": "Woke 2026-12-04T06:05Z, Anchorage date 2026-12-03 (Thursday), run_guard CLEAR.",
+ "revision_rounds": 4,
+ "social_preflight": {
+  "users": "ok",
+  "connected": {
+   "bluesky": "CONNECTED",
+   "threads": "CONNECTED",
+   "pinterest": "CONNECTED board 257760847362320801",
+   "telegram": "CONNECTED",
+   "discord": "NOT_CONNECTED no Discord account on profile alaska_ai"
+  },
+  "state_branch": "initialized ok"
+ },
+ "yesterday_scheduled": "2026-12-02 edition: 13 scheduled jobs, all completed and PUBLISHED. linkedin urn:li:ugcPost:7534353304131158016 (website comment verified, comment 7534353394082168832, author urn:li:organization:117084989); bluesky at://did:plc:qmjleblqesqyyztvntdgvemh/app.bsky.feed.post/3n3sz27cu342y; instagram 18081109400777404; pinterest 257760778670935717; x0 2128595223622140404; x1 2128530972010229848; x2 2128572484542689338; x3 2128617791070585061; youtube Cj3kzjY0XNc; telegram 3; facebook 2128981164399826; threads 18114247790214001; tiktok 7715293663538056461. No agency or weekly editions in the last two days.",
+ "phases": {
+  "wake": {
+   "state": "done",
+   "artifacts": [
+    "out/2026-12-03/plan.md",
+    "out/2026-12-03/run_state.json"
+   ]
+  },
+  "craft_refresh": {
+   "state": "done",
+   "note": "1 search, nothing new for FIELD_NOTES"
+  },
+  "research": {
+   "state": "done",
+   "artifacts": [
+    "out/2026-12-03/scout_A.md",
+    "out/2026-12-03/scout_B.md",
+    "out/2026-12-03/scout_CDEF.md"
+   ]
+  },
+  "claims": {
+   "state": "done",
+   "artifacts": [
+    "out/2026-12-03/claims.json"
+   ],
+   "note": "45 verified, 25 primary; claims_check PASS"
+  },
+  "docket": {
+   "state": "done",
+   "note": "10 worklist items (budget 8 plus 2 rotten) refreshed, Petersburg Dec 14 vote added; bill summaries current; agency_watch candidates empty, watch.json failed empty; ask payload headroom 3,084 bytes"
+  },
+  "gas_watch": {
+   "state": "done",
+   "artifacts": [
+    "out/2026-12-03/cron_health.json",
+    "out/2026-12-03/cron_incidents.json",
+    "out/2026-12-03/gaswatch_health.json",
+    "out/2026-12-03/gaswatch_incident.json"
+   ],
+   "note": "SITE SIGN-OFF PASS 330 pages 18 checks; gas watch pagecheck PASS; GAS WATCH LIVE FAIL upstream CINGSA cell (incident); CRON HEALTH FAIL with eia and news dispatched and verified, schedule rows github blockers"
+  },
+  "selection": {
+   "state": "done",
+   "artifacts": [
+    "out/2026-12-03/selection.md"
+   ]
+  },
+  "directors_room": {
+   "state": "done",
+   "artifacts": [
+    "out/2026-12-03/storyboard.md"
+   ]
+  },
+  "copy": {
+   "state": "done",
+   "artifacts": [
+    "out/2026-12-03/caption.txt",
+    "out/2026-12-03/copy.json",
+    "out/2026-12-03/caption_report.json"
+   ]
+  },
+  "art_build": {
+   "state": "done",
+   "artifacts": [
+    "out/2026-12-03/slides",
+    "out/2026-12-03/render"
+   ]
+  },
+  "pixel_review": {
+   "state": "done",
+   "note": "round 1: all 9 revise (5.2 to 7.0); round 2: 02 ship 8.0, others 6.3 to 7.4, fixes applied; pixel loop stopped at 2 rounds to leave the flow critic and craft cycle their rounds",
+   "artifacts": [
+    "out/2026-12-03/critic_common.md"
+   ]
+  },
+  "flow_review": "done",
+  "assemble": "done",
+  "scoring": "done",
+  "ship": "in_progress",
+  "upgrade": "pending",
+  "gmail": "pending",
+  "retro": "pending"
+ },
+ "view_scorecard": "EXPLOIT day; facebook 43%, instagram 32%; public_safety and number hook win on FB/IG",
+ "score": 8.54
+}

@@ -1,0 +1,51 @@
+[
+ {
+  "check_ids": [
+   "gaswatch.yml:completion",
+   "gaswatch.yml:steps"
+  ],
+  "audit_checked_utc": "2026-12-04T06:14:41.943330Z",
+  "blocker": "upstream",
+  "reason": "CINGSA's public dashboard, last updated 12/03/2026 16:00, still prints the injection Available Capacity cell as '0]' rather than a whole Mcf/d number (read at about 2026-12-04T06:20Z, beside Physical Restrictions 44,525 and Operating Capacity 119,525, with the note that Injection Compressor B is down for maintenance). The collector correctly records injection_available_mcfd and injection_in_progress_mcfd as unavailable and exits 5 by design. Storage itself was verified and recorded for 2026-12-03 (8.02 Bcf, 61.7 percent of design, commit 4f75564) and the live headline agrees. Inferring the intended value would be a correction the Gas Watch rules forbid. Same upstream cell defect first recorded 2026-11-25.",
+  "attempts": [
+   "Read the failed job log of gaswatch.yml run 47274639394: 'Storage verified independently; CINGSA capacity fields remain unavailable' (collector exit 5)",
+   "Fetched CINGSA's live dashboard from the routine runtime and confirmed the Available Capacity cell text is literally '0]'",
+   "Re-ran gaswatch_health after Pages run 47279417413 deployed main 1d43b4ab: every check passes except the capacity field and the exit-5 completion"
+  ],
+  "evidence_urls": [
+   "https://github.com/Talonsturgill/alaskaaicarousels/actions/runs/47274639394",
+   "https://cingsa.com/operations/PublicDashBoard.html"
+  ]
+ },
+ {
+  "check_ids": [
+   "gaswatch-eia.yml:schedule"
+  ],
+  "audit_checked_utc": "2026-12-04T06:14:41.943330Z",
+  "blocker": "github",
+  "reason": "GitHub's scheduler did not start gaswatch-eia.yml's 08:40 UTC cron for December 3rd; the newest schedule-event run is from November 18th. The workflow is active and its production collection works: a manual dispatch on main succeeded, committed the EIA figures through September 2026 (6fd9acd) and the page rebuild (1d43b4a), and Pages deployed them. The audit counts only schedule-event runs for this row, so the missing GitHub dispatch can't be created from this repo.",
+  "attempts": [
+   "Dispatched gaswatch-eia.yml on main (run 47279009035, 2026-12-04T06:08Z); it completed with success and committed 'gaswatch(eia): figures through 202609'",
+   "Waited for Pages run 47279417413 (success) and re-ran cron_health: the pages, live gas-watch.json and gas-model output rows now pass"
+  ],
+  "evidence_urls": [
+   "https://github.com/Talonsturgill/alaskaaicarousels/actions/runs/47279009035",
+   "https://github.com/Talonsturgill/alaskaaicarousels/actions/workflows/gaswatch-eia.yml"
+  ]
+ },
+ {
+  "check_ids": [
+   "news.yml:schedule"
+  ],
+  "audit_checked_utc": "2026-12-04T06:14:41.943330Z",
+  "blocker": "github",
+  "reason": "GitHub's scheduler has not started news.yml's 19:23 UTC cron for December 3rd or its 01:23 UTC cron for December 4th; the newest schedule-event run is 47073018387 at 2026-12-03T09:08Z. The workflow is active and a manual dispatch on main succeeded, so the job itself works; the missing schedule-event runs can't be created from this repo. Same irregular scheduler behaviour recorded December 2nd.",
+  "attempts": [
+   "Dispatched news.yml on main (run 47279012175, 2026-12-04T06:08Z); it completed with success"
+  ],
+  "evidence_urls": [
+   "https://github.com/Talonsturgill/alaskaaicarousels/actions/runs/47279012175",
+   "https://github.com/Talonsturgill/alaskaaicarousels/actions/workflows/news.yml"
+  ]
+ }
+]

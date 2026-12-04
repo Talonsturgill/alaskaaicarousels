@@ -3116,6 +3116,22 @@
    "evidence": "No.130 slide 08: hard horizontal seam at the North Slope tiles' edge, then Seward Peninsula blobs at the corridor's west edge",
    "confidence": 0.65,
    "last_confirmed": "2026-12-02"
+  },
+  {
+   "id": "seam-blend-a-macro-panorama-frame",
+   "learned": "2026-12-03",
+   "instinct": "WHEN ONE FRAME ZOOMS INTO A PANORAMA OBJECT, BLEND ITS GEOMETRY BACK TO THE SPINE AT BOTH EDGES. Interpolate centreline and half-width from the shared helper's values at x 0 and x 1080 into the macro shape with a sin-bump, so the swipe seam meets the neighbours exactly, then keep the swell modest or the strip reads as a mound.",
+   "evidence": "No.131 slide 08: the flow critic named the tape seams; a 118 px swell then read as a hill and the scorer called it a lozenge",
+   "confidence": 0.6,
+   "last_confirmed": "2026-12-03"
+  },
+  {
+   "id": "reprobe-contacts-after-any-light-change",
+   "learned": "2026-12-03",
+   "instinct": "ANY CHANGE TO A POOL, EXPOSURE OR OBJECT POSITION MOVES THE CONTACT READ. Re-run contact_probe at the object's foot after every such edit and paste its proposal, rather than nudging the old rects by eye.",
+   "evidence": "No.131: the 06/07 swap and the 08 tape rework each failed QA on stale declarations until re-probed",
+   "confidence": 0.7,
+   "last_confirmed": "2026-12-03"
   }
  ]
 }

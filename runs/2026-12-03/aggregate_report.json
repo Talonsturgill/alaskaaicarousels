@@ -1,0 +1,91 @@
+{
+  "run_dir": "out/2026-12-03",
+  "render_report": "out/2026-12-03/render/render_report.json",
+  "aggregates_file": "out/2026-12-03/aggregates.json",
+  "detected": 5,
+  "declared": 9,
+  "detections": [
+    {
+      "slide": 2,
+      "kind": "count",
+      "fragment": "TWO RECORDS",
+      "at": 14,
+      "text": "SAME COMPANY, TWO RECORDS",
+      "n": 2,
+      "subject": "records"
+    },
+    {
+      "slide": 3,
+      "kind": "duration",
+      "fragment": "four months",
+      "at": 61,
+      "text": "Chief Sean Case told the Assembly APD had tested Closure for four months. Alaska Public Media called it the first time APD adopted AI for department use. The municipal attorney and prosecutors reviewed it, Case said.",
+      "n": 4,
+      "unit": "months"
+    },
+    {
+      "slide": 6,
+      "kind": "duration",
+      "fragment": "30 days",
+      "at": 137,
+      "text": "The Assembly voted 11-1 for public reporting and Assembly oversight of police technology contracts. It requires APD to give the Assembly 30 days' notice before material policy changes. The ordinance covers Anchorage police, not the Troopers.",
+      "n": 30,
+      "unit": "days"
+    },
+    {
+      "slide": 7,
+      "kind": "count",
+      "fragment": "1,000 hours",
+      "at": 61,
+      "text": "Chief Case said some cases have detectives listening to over 1,000 hours of jail call data. The checkbook doesn't say which features the Troopers licensed.",
+      "n": 1000,
+      "subject": "hours"
+    },
+    {
+      "slide": 7,
+      "kind": "count",
+      "fragment": "1,000 HOURS",
+      "at": 0,
+      "text": "1,000 HOURS",
+      "n": 1000,
+      "subject": "hours"
+    }
+  ],
+  "not_rederived": [
+    {
+      "slide": 7,
+      "text": "1,000 ticks on the reel",
+      "note": "one tick per hour of the 1,000 hours in C14, a property of the drawing, asserted on the frame with __akAssert points"
+    },
+    {
+      "slide": 6,
+      "text": "twelve seats, eleven lit",
+      "note": "the 11-1 ordinance vote (C37) drawn as one seat per vote cast, a property of the drawing"
+    },
+    {
+      "slide": 2,
+      "text": "five folders in the Anchorage box",
+      "note": "one folder per Anchorage source document in the claims package, a design choice and not a count the deck prints"
+    },
+    {
+      "slide": 3,
+      "text": "five folders in the stack",
+      "note": "the same five Anchorage source documents, unlabelled"
+    },
+    {
+      "slide": 1,
+      "text": "tags on the evidence tape",
+      "note": "one unlabelled tag per public source document per stretch of the tape, never printed as a number"
+    }
+  ],
+  "subsets": [],
+  "fails": [],
+  "warns": [
+    "STALE declaration, no rendered string matches it: S7 '1,000 ticks on the reel' [design]",
+    "STALE declaration, no rendered string matches it: S6 'twelve seats, eleven lit' [design]",
+    "STALE declaration, no rendered string matches it: S2 'five folders in the Anchorage box' [design]",
+    "STALE declaration, no rendered string matches it: S3 'five folders in the stack' [design]",
+    "STALE declaration, no rendered string matches it: S1 'tags on the evidence tape' [design]"
+  ],
+  "verdict": "PASS"
+}

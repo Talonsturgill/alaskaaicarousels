@@ -1,0 +1,171 @@
+{
+  "slides": [
+    {
+      "file": "slide-01.html",
+      "fails": [],
+      "warns": [],
+      "contacts": [
+        "'the open slim folder on the walnut table': shadow L* 3.5 vs ground L* 54.5, dL 51.1 at 432w"
+      ],
+      "fits": [
+        "num '$61,000' fits 1/1 lines at 213.5px",
+        "hd 'State Troopers licensed Closure.Anchorage pu' fits 2/2 lines at 79.5px"
+      ]
+    },
+    {
+      "file": "slide-02.html",
+      "fails": [],
+      "warns": [
+        "busy art under text (bg edge density 0.05) beneath 'ANCHORAGE POLICE' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility"
+      ],
+      "contacts": [
+        "'the Anchorage archive box': shadow L* 24.0 vs ground L* 45.6, dL 21.6 at 432w",
+        "'the slim state folder': shadow L* 18.7 vs ground L* 39.0, dL 20.3 at 432w"
+      ],
+      "fits": [
+        "hd 'Anchorage voted in public. The state's purch' fits 2/3 lines at 69.5px"
+      ]
+    },
+    {
+      "file": "slide-03.html",
+      "fails": [],
+      "warns": [],
+      "contacts": [
+        "'the five-folder stack': shadow L* 5.9 vs ground L* 67.3, dL 61.4 at 432w"
+      ],
+      "leaders": [
+        "leader \"the top folder's tab\" lands 0.0px from its target",
+        "leader \"the top folder's tab\" meets its label 4.0px away",
+        "leader \"the top folder's tab\" is drawn 300 px at 7 degrees, inside the pointer band"
+      ],
+      "fits": [
+        "hd 'A four-month test, then a public vote' fits 2/3 lines at 79.5px"
+      ]
+    },
+    {
+      "file": "slide-04.html",
+      "fails": [],
+      "warns": [
+        "busy art under text (bg edge density 0.03) beneath 'VENDOR' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility",
+        "busy art under text (bg edge density 0.03) beneath 'DESCRIPTION' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility",
+        "canvas mark near reserved text: line 2 of 2 at (388,724) of 'Closure Intelligence License Agreement P' carries 343 px^2 of hard-edged canvas ink (densest 40px window 2.9%) while this block's other lines sit on clean paper (0.0%) -- the art is crossing type the layout reserved space for; move the mark, move the line, or mark the element data-overlap-ok if the overlap is intended",
+        "busy art under text (bg edge density 0.07) beneath 'FUND' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility",
+        "busy art under text (bg edge density 0.07) beneath 'EXPENSE' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility",
+        "busy art under text (bg edge density 0.08) beneath 'No field uses the word AI.' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility"
+      ],
+      "contacts": [
+        "'the record card': shadow L* 8.1 vs ground L* 58.4, dL 50.2 at 432w"
+      ],
+      "fits": [
+        "hd 'The checkbook line, field by field' fits 1/1 lines at 71.5px"
+      ]
+    },
+    {
+      "file": "slide-05.html",
+      "fails": [],
+      "warns": [
+        "canvas raster text 'VENDOR' drawn via fillText -- ships as a bitmap in the vector PDF (invisible to the LinkedIn ranker, copy_sync, and accessibility); move meaningful labels to DOM/SVG",
+        "canvas raster text 'Closure Intelligence, Inc  NY' drawn via fillText -- ships as a bitmap in the vector PDF (invisible to the LinkedIn ranker, copy_sync, and accessibility); move meaningful labels to DOM/SVG",
+        "canvas raster text 'DIVISION' drawn via fillText -- ships as a bitmap in the vector PDF (invisible to the LinkedIn ranker, copy_sync, and accessibility); move meaningful labels to DOM/SVG",
+        "canvas raster text 'Alaska State Troopers' drawn via fillText -- ships as a bitmap in the vector PDF (invisible to the LinkedIn ranker, copy_sync, and accessibility); move meaningful labels to DOM/SVG",
+        "canvas raster text 'AMOUNT' drawn via fillText -- ships as a bitmap in the vector PDF (invisible to the LinkedIn ranker, copy_sync, and accessibility); move meaningful labels to DOM/SVG",
+        "canvas raster text 'ISSUED' drawn via fillText -- ships as a bitmap in the vector PDF (invisible to the LinkedIn ranker, copy_sync, and accessibility); move meaningful labels to DOM/SVG",
+        "canvas raster text 'INVOICE' drawn via fillText -- ships as a bitmap in the vector PDF (invisible to the LinkedIn ranker, copy_sync, and accessibility); move meaningful labels to DOM/SVG",
+        "canvas raster text 'TRANSACTION' drawn via fillText -- ships as a bitmap in the vector PDF (invisible to the LinkedIn ranker, copy_sync, and accessibility); move meaningful labels to DOM/SVG",
+        "canvas raster text 'EFT-12-EF270041748-1' drawn via fillText -- ships as a bitmap in the vector PDF (invisible to the LinkedIn ranker, copy_sync, and accessibility); move meaningful labels to DOM/SVG",
+        "canvas raster text 'DESCRIPTION' drawn via fillText -- ships as a bitmap in the vector PDF (invisible to the LinkedIn ranker, copy_sync, and accessibility); move meaningful labels to DOM/SVG",
+        "canvas raster text 'Closure Intelligence License Agreement P' drawn via fillText -- ships as a bitmap in the vector PDF (invisible to the LinkedIn ranker, copy_sync, and accessibility); move meaningful labels to DOM/SVG",
+        "canvas raster text 'FUND' drawn via fillText -- ships as a bitmap in the vector PDF (invisible to the LinkedIn ranker, copy_sync, and accessibility); move meaningful labels to DOM/SVG",
+        "canvas raster text 'General Fund' drawn via fillText -- ships as a bitmap in the vector PDF (invisible to the LinkedIn ranker, copy_sync, and accessibility); move meaningful labels to DOM/SVG",
+        "canvas raster text 'EXPENSE' drawn via fillText -- ships as a bitmap in the vector PDF (invisible to the LinkedIn ranker, copy_sync, and accessibility); move meaningful labels to DOM/SVG",
+        "canvas raster text 'Business Equipment, Furniture, Tools, an' drawn via fillText -- ships as a bitmap in the vector PDF (invisible to the LinkedIn ranker, copy_sync, and accessibility); move meaningful labels to DOM/SVG"
+      ],
+      "contacts": [
+        "'the right foot of the reading glass': shadow L* 12.4 vs ground L* 80.6, dL 68.3 at 432w"
+      ],
+      "fits": [
+        "hd 'A $61,000 license,coded as equipment under $' fits 2/2 lines at 77.5px"
+      ]
+    },
+    {
+      "file": "slide-06.html",
+      "fails": [],
+      "warns": [],
+      "contacts": [
+        "'the foot of the centre seat': shadow L* 2.8 vs ground L* 56.0, dL 53.1 at 432w"
+      ],
+      "fits": [
+        "hd 'Then Anchorage wrote oversight into city law' fits 2/2 lines at 77.5px"
+      ],
+      "asserts": [
+        "'eleven yes votes of twelve, one lit seat each' holds: 11 vs 11 marks, counted over 11 declared marks (within 0)",
+        "'eleven yes votes of twelve, one lit seat each': 11 mark centres probed at r=14px, cohort median 39.4 dE, all present (weakest 36.1 dE)"
+      ]
+    },
+    {
+      "file": "slide-07.html",
+      "fails": [],
+      "warns": [],
+      "contacts": [
+        "'the reel standing on its rim': shadow L* 3.1 vs ground L* 37.1, dL 34.0 at 432w"
+      ],
+      "leaders": [
+        "leader 'the wound tape' lands 0.0px from its target",
+        "leader 'the wound tape' meets its label 8.0px away",
+        "leader 'the wound tape' is drawn 211 px at 82 degrees, inside the pointer band"
+      ],
+      "fits": [
+        "hd 'What Closure says its software does' fits 1/1 lines at 71.5px"
+      ],
+      "asserts": [
+        "'1,000 hours of jail call data, one tick each' holds: 1000 vs 1000 marks, counted over 1000 declared marks (within 0)",
+        "'1,000 hours of jail call data, one tick each': 200 mark centres probed at r=4px, sampled every 5 marks, cohort median 25.8 dE, all present (weakest 19.6 dE)"
+      ]
+    },
+    {
+      "file": "slide-08.html",
+      "fails": [],
+      "warns": [],
+      "contacts": [
+        "'the gold marker on the tape': shadow L* 18.3 vs ground L* 39.9, dL 21.7 at 432w"
+      ],
+      "fits": [
+        "hd 'License Agreement.' fits 1/1 lines at 141.5px"
+      ]
+    },
+    {
+      "file": "slide-09.html",
+      "fails": [],
+      "warns": [],
+      "contacts": [
+        "'the upright index card': shadow L* 18.7 vs ground L* 37.8, dL 19.1 at 432w"
+      ],
+      "fits": [
+        "hd 'Should statewidepolice AI get a public vote,' fits 3/4 lines at 95.5px"
+      ]
+    }
+  ],
+  "fails": 0,
+  "warns": 22,
+  "verdict": "WARN",
+  "reuse": {
+    "limit": 3,
+    "recorded": 9,
+    "helpers": [
+      {
+        "call": "AKTAPE.draw",
+        "slides": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          9
+        ]
+      }
+    ],
+    "functions": []
+  }
+}

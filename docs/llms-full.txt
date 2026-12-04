@@ -1,7 +1,97 @@
 # Alaska AI, full text corpus
 
-Every article published by Alaska AI, newest first. Latest article 2026-12-02.
+Every article published by Alaska AI, newest first. Latest article 2026-12-03.
 Canonical pages live under https://alaskaaihq.com/archive/.
+# One Company, Two Records. A Vote and a Checkbook Line
+
+> In September 2025 Anchorage voted in public on Closure's AI. On October 28th the Alaska State Troopers paid the same company $61,000.
+
+Published 2026-12-03 by Alaska AI. 9 slides.
+Canonical: https://alaskaaihq.com/archive/2026-12-03/
+
+## The story
+
+State Troopers licensed Closure. Anchorage put it to a vote.
+
+Anchorage voted in public. The state's purchase is one checkbook line.
+
+In September 2025 the Anchorage Assembly approved a five-year, $375,000 contract with Closure, unanimously, per Alaska Public Media. On October 28th the Troopers paid Closure Intelligence $61,000 under a license agreement.
+
+A four-month test, then a public vote
+
+Chief Sean Case told the Assembly APD had tested Closure for four months. Alaska Public Media called it the first time APD adopted AI for department use. The municipal attorney and prosecutors reviewed it, Case said.
+
+The checkbook line, field by field
+
+A $61,000 license, coded as equipment under $5,000
+
+Then Anchorage wrote oversight into city law
+
+The Assembly voted 11-1 for public reporting and Assembly oversight of police technology contracts. It requires APD to give the Assembly 30 days' notice before material policy changes. The ordinance covers Anchorage police, not the Troopers.
+
+What Closure says its software does
+
+Transcribes, translates and searches jail calls. Drafts warrants from case facts. Analyzes phone extractions and video. Chief Case said some cases have detectives listening to over 1,000 hours of jail call data. The checkbook doesn't say which features the Troopers licensed.
+
+License Agreement.
+
+Should statewide police AI get a public vote, as Anchorage's did?
+
+Answer in the comments.
+
+## What we verified
+
+- Exactly one Checkbook Alaska record matches a vendor name containing Closure, and it names Closure Intelligence, Inc of New York. [State of Alaska Checkbook (Socrata open data)](https://stateofalaska.data.socrata.com/resource/qdjq-crxc.json?$where=upper(vendor_name)%20like%20'%25CLOSURE%25'), primary document, 2026-10-28.
+- The payment was booked to the Department of Public Safety, division Alaska State Troopers. [State of Alaska Checkbook (Socrata open data)](https://stateofalaska.data.socrata.com/resource/qdjq-crxc.json?$where=upper(vendor_name)%20like%20'%25CLOSURE%25'), primary document, 2026-10-28.
+- The state paid Closure Intelligence $61,000. [State of Alaska Checkbook (Socrata open data)](https://stateofalaska.data.socrata.com/resource/qdjq-crxc.json?$where=upper(vendor_name)%20like%20'%25CLOSURE%25'), primary document, 2026-10-28.
+- The payment was issued on October 28th, 2026. [State of Alaska Checkbook (Socrata open data)](https://stateofalaska.data.socrata.com/resource/qdjq-crxc.json?$where=upper(vendor_name)%20like%20'%25CLOSURE%25'), primary document, 2026-10-28.
+- The invoice behind the payment is dated October 9th, 2026. [State of Alaska Checkbook (Socrata open data)](https://stateofalaska.data.socrata.com/resource/qdjq-crxc.json?$where=upper(vendor_name)%20like%20'%25CLOSURE%25'), primary document, 2026-10-28.
+- The record lists the transaction as EFT-12-EF270041748-1, paid electronically. [State of Alaska Checkbook (Socrata open data)](https://stateofalaska.data.socrata.com/resource/qdjq-crxc.json?$where=upper(vendor_name)%20like%20'%25CLOSURE%25'), primary document, 2026-10-28.
+- The checkbook line describes the payment as a Closure Intelligence license agreement under purchase order 270003644. [State of Alaska Checkbook (Socrata open data)](https://stateofalaska.data.socrata.com/resource/qdjq-crxc.json?$where=upper(vendor_name)%20like%20'%25CLOSURE%25'), primary document, 2026-10-28.
+- The payment came from the General Fund. [State of Alaska Checkbook (Socrata open data)](https://stateofalaska.data.socrata.com/resource/qdjq-crxc.json?$where=upper(vendor_name)%20like%20'%25CLOSURE%25'), primary document, 2026-10-28.
+- The state coded the $61,000 payment as business equipment valued under $5,000. [State of Alaska Checkbook (Socrata open data)](https://stateofalaska.data.socrata.com/resource/qdjq-crxc.json?$where=upper(vendor_name)%20like%20'%25CLOSURE%25'), primary document, 2026-10-28.
+- Closure Intelligence describes itself as building digital analysts for law enforcement. [Carahsoft (Closure Intelligence reseller page)](https://www.carahsoft.com/closure-intelligence), primary document, 2026-12-04.
+- The company says agencies can use Closure to search evidence with AI. [Carahsoft (Closure Intelligence reseller page)](https://www.carahsoft.com/closure-intelligence), primary document, 2026-12-04.
+- The vendor lists a jail communications feature that transcribes, translates and searches jail calls. [Carahsoft (Closure Intelligence reseller page)](https://www.carahsoft.com/closure-intelligence), primary document, 2026-12-04.
+- The vendor lists a warrant drafting feature. [Carahsoft (Closure Intelligence reseller page)](https://www.carahsoft.com/closure-intelligence), primary document, 2026-12-04.
+- The vendor lists phone extraction analysis and video analysis features. [Carahsoft (Closure Intelligence reseller page)](https://www.carahsoft.com/closure-intelligence), primary document, 2026-12-04.
+- The vendor lists a mapping feature for license plate reader hits and call detail records. [Carahsoft (Closure Intelligence reseller page)](https://www.carahsoft.com/closure-intelligence), primary document, 2026-12-04.
+- The vendor also lists automated redactions and timelines and exhibits features. [Carahsoft (Closure Intelligence reseller page)](https://www.carahsoft.com/closure-intelligence), primary document, 2026-12-04.
+- The Alaska Department of Law posted a request for information titled Artificial Intelligence Software for Criminal Justice Data Mining on January 15th, 2026. [State of Alaska Online Public Notices, Department of Law](https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=222335), primary document, 2026-01-15.
+- Responses to the Department of Law request were due January 26th, 2026 at 2 p.m. [State of Alaska Online Public Notices, Department of Law](https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=222335), primary document, 2026-01-15.
+- The RFI was issued by the Department of Law, Criminal Division, on January 15th, 2026. [Alaska Department of Law (RFI document)](https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=159201), primary document, 2026-01-15.
+- The RFI sought vendors able to support a confidential, time-sensitive data review initiative. [Alaska Department of Law (RFI document)](https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=159201), primary document, 2026-01-15.
+- The state said it was particularly interested in solutions using artificial intelligence or machine learning. [Alaska Department of Law (RFI document)](https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=159201), primary document, 2026-01-15.
+- The RFI said deployment could be needed on or before June 1st, 2026. [Alaska Department of Law (RFI document)](https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=159201), primary document, 2026-01-15.
+- The RFI told vendors they may need to comply with the FBI CJIS Security Policy. [Alaska Department of Law (RFI document)](https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=159201), primary document, 2026-01-15.
+- The RFI withheld the precise policy application, subject matter and end-use decision process. [Alaska Department of Law (RFI document)](https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=159201), primary document, 2026-01-15.
+- The Department of Law RFI states it does not constitute a solicitation. [Alaska Department of Law (RFI document)](https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=159201), primary document, 2026-01-15.
+- The Anchorage Police Department adopted artificial intelligence software to review investigative data in September 2025. [Alaska Public Media](https://alaskapublic.org/news/public-safety/2025-09-23/anchorage-police-adopt-ai-to-analyze-investigative-data), report, 2025-09-23.
+- Alaska Public Media reported it was the first time APD had adopted AI for department use. [Alaska Public Media](https://alaskapublic.org/news/public-safety/2025-09-23/anchorage-police-adopt-ai-to-analyze-investigative-data), report, 2025-09-23.
+- Police Chief Sean Case told the Assembly that APD had tested a software called Closure for four months. [Alaska Public Media](https://alaskapublic.org/news/public-safety/2025-09-23/anchorage-police-adopt-ai-to-analyze-investigative-data), report, 2025-09-23.
+- The Anchorage Assembly unanimously approved a five-year, $375,000 contract with Closure. [Alaska Public Media](https://alaskapublic.org/news/public-safety/2025-09-23/anchorage-police-adopt-ai-to-analyze-investigative-data), report, 2025-09-23.
+- Case said some cases have detectives listening to over 1,000 hours of jail call data to find a word, phrase, name or threat. [Alaska Public Media](https://alaskapublic.org/news/public-safety/2025-09-23/anchorage-police-adopt-ai-to-analyze-investigative-data), report, 2025-09-23.
+- Case said jail call data was one of the main things APD used the software for in testing. [Alaska Public Media](https://alaskapublic.org/news/public-safety/2025-09-23/anchorage-police-adopt-ai-to-analyze-investigative-data), report, 2025-09-23.
+- Case said APD had earlier tested a different AI software for writing reports and decided not to adopt it. [Alaska Public Media](https://alaskapublic.org/news/public-safety/2025-09-23/anchorage-police-adopt-ai-to-analyze-investigative-data), report, 2025-09-23.
+- Case said the municipal attorney and prosecutors reviewed the software and found it would not hurt the prosecution of cases. [Alaska Public Media](https://alaskapublic.org/news/public-safety/2025-09-23/anchorage-police-adopt-ai-to-analyze-investigative-data), report, 2025-09-23.
+- Alaska's News Source named the Anchorage software maker as Closure Intelligence Inc. [Alaska's News Source (KTUU)](https://www.alaskasnewssource.com/2025/09/25/can-ai-help-solve-murder-an-anchorage-18-year-old/), report, 2025-09-24.
+- The Anchorage contract covered AI to process audio, PDF files and Microsoft Word documents compiled by detectives. [Alaska's News Source (KTUU)](https://www.alaskasnewssource.com/2025/09/25/can-ai-help-solve-murder-an-anchorage-18-year-old/), report, 2025-09-24.
+- Municipal records describe Closure as a specialized provider of investigative and prosecutorial analytics. [Alaska's News Source (KTUU)](https://www.alaskasnewssource.com/2025/09/25/can-ai-help-solve-murder-an-anchorage-18-year-old/), report, 2025-09-24.
+- Municipal records say the platform combines evidence, transcription, translation, research, analysis and case organization in one workflow with source-linked citations. [Alaska's News Source (KTUU)](https://www.alaskasnewssource.com/2025/09/25/can-ai-help-solve-murder-an-anchorage-18-year-old/), report, 2025-09-24.
+- Case said detectives can comb through data with artificial intelligence to look for names, dates and key words. [Alaska's News Source (KTUU)](https://www.alaskasnewssource.com/2025/09/25/can-ai-help-solve-murder-an-anchorage-18-year-old/), report, 2025-09-24.
+- The Anchorage Assembly voted 11-1 to pass AO 2026-108(S) as amended late on Wednesday, November 4th. [Alaska's News Source (KTUU)](https://www.alaskasnewssource.com/2026/11/05/anchorage-assembly-passes-police-surveillance-rules-after-rejecting-stricter-limits/), report, 2026-11-05.
+- The approved ordinance creates mandatory public reporting and Assembly oversight of police technology contracts and policies. [Alaska's News Source (KTUU)](https://www.alaskasnewssource.com/2026/11/05/anchorage-assembly-passes-police-surveillance-rules-after-rejecting-stricter-limits/), report, 2026-11-05.
+- Amendment 12 requires APD to give the Assembly 30 days' advance notice before material policy changes. [Alaska's News Source (KTUU)](https://www.alaskasnewssource.com/2026/11/05/anchorage-assembly-passes-police-surveillance-rules-after-rejecting-stricter-limits/), report, 2026-11-05.
+- Chief Case said the original ordinance's reach could hamper APD's ability to adapt to license plate readers and commercial AI products. [Anchorage Daily News](https://www.adn.com/alaska-news/anchorage/2026/10/26/anchorage-assembly-delays-vote-on-reformed-surveillance-rules/), report, 2026-10-26.
+- ADN reported that APD's greater reliance on technology has included incorporating artificial intelligence into casework procedures. [Anchorage Daily News](https://www.adn.com/alaska-news/anchorage/2026/10/26/anchorage-assembly-delays-vote-on-reformed-surveillance-rules/), report, 2026-10-26.
+- The Anchorage Assembly voted 10-1 to create a temporary committee to oversee APD policies. [Anchorage Daily News](https://www.adn.com/alaska-news/anchorage/2026/11/05/anchorage-assembly-approves-temporary-committee-to-oversee-apd-policies/), report, 2026-11-06.
+- The committee is to meet publicly at least once a month and its work covers police use-of-force and technology policies. [Anchorage Daily News](https://www.adn.com/alaska-news/anchorage/2026/11/05/anchorage-assembly-approves-temporary-committee-to-oversee-apd-policies/), report, 2026-11-06.
+
+Slides and the deck PDF are linked from the canonical page.
+
+
+---
+
 # 249 to 176. Alaska's whole delegation voted yes.
 
 > H.R. 2347 cleared Congress December 1st with a final score of House 249 to 176, Senate 62 to 33 and Alaska's delegation 3 for 3.
@@ -12146,6 +12236,7 @@ Canonical: https://alaskaaihq.com/docket/beluga-healy-transmission-dpa/
 **2026-11-18** Re-read the Department of Energy's October 5th release today. It still announces an intent to deploy up to $150 million in Defense Production Act funding beside $268 million in non-federal funding for about 223 miles of line, and reports no signed agreement. Checked and unchanged.
 **2026-11-22** Re-read the Department of Energy's October 5th release today. It still announces an intent to deploy up to $150 million in Defense Production Act funding beside $268 million in non-federal funding for about 223 miles of line, and reports no signed agreement. Checked and unchanged.
 **2026-11-27** Re-read the Department of Energy's October 5th release today. It still announces an intent to deploy up to $150 million in Defense Production Act funding beside $268 million in non-federal funding for about 223 miles of line, and reports no signed agreement. Checked and unchanged.
+**2026-12-03** Re-read the Department of Energy's October 5th release today. It still announces an intent to deploy up to $150 million in Defense Production Act funding beside $268 million in non-federal funding for about 223 miles of line, with no later update and no signed agreement. Checked and unchanged.
 
 
 ---
@@ -12311,6 +12402,7 @@ Canonical: https://alaskaaihq.com/docket/deepgreen-cook-inlet-subsea-data-center
 **2026-11-18** A Federal Register search today for Alaska documents published November 13th to 18th found nothing in P-15423. No order or permit decision has been published. Checked and unchanged.
 **2026-11-22** A Federal Register search today for documents published November 18th to 23rd found nothing in P-15423. No order or permit decision has been published. Checked and unchanged.
 **2026-11-27** A Federal Register search today for Alaska documents published November 23rd to 27th, 38 in all, found nothing in P-15423. No order or permit decision has been published. Checked and unchanged.
+**2026-12-03** Searched the Federal Register today for Alaska documents published November 28th to December 3rd, 24 in all, and found nothing in FERC project P-15423. No order or permit decision has been published. Checked and unchanged.
 
 
 ---
@@ -12416,6 +12508,7 @@ Canonical: https://alaskaaihq.com/docket/dot-great-corridors-rfi-2026/
 **2026-11-18** Searched the Federal Register today for Alaska documents published November 13th to 18th, 17 in all, and found no Department of Transportation corridors notice. Checked and unchanged.
 **2026-11-22** Searched the Federal Register today for Alaska documents published November 18th to 23rd, 26 in all, and found no Department of Transportation corridors notice. Checked and unchanged.
 **2026-11-27** A Federal Register search today for Alaska documents published November 23rd to 27th, 38 in all, found no Department of Transportation corridors notice. Checked and unchanged.
+**2026-12-03** Searched the Federal Register today for Alaska documents published November 28th to December 3rd, 24 in all, and found no Department of Transportation corridors notice, only two FAA airworthiness directives. Checked and unchanged.
 
 
 ---
@@ -12485,6 +12578,7 @@ Canonical: https://alaskaaihq.com/docket/eielson-oklo-microreactor/
 **2026-11-21** Searched the Federal Register today for Alaska documents published November 17th to 23rd, 32 in all, and found no Air Force, Oklo or reactor notice. Checked and unchanged.
 **2026-11-25** Searched the Federal Register today for Alaska documents published November 22nd to 25th, 29 in all, and found no Air Force, Oklo or reactor notice. Checked and unchanged.
 **2026-11-29** Searched the Federal Register today for Alaska documents published November 24th to 30th, 42 in all, and found no Air Force, Oklo or reactor notice. Checked and unchanged.
+**2026-12-03** Searched the Federal Register today for Alaska documents published November 28th to December 3rd, 24 in all, and found no Air Force, Oklo or reactor notice. Checked and unchanged.
 
 
 ---
@@ -12634,6 +12728,7 @@ Canonical: https://alaskaaihq.com/docket/fcc-usf-ai-administration/
 **2026-11-18** A Federal Register search today for Alaska documents published November 13th to 18th found nothing citing WC Docket No. 26-173. No order or further notice has been published. Checked and unchanged.
 **2026-11-22** A Federal Register search today for documents published November 18th to 23rd found nothing citing WC Docket No. 26-173. No order or further notice has been published. Checked and unchanged.
 **2026-11-27** A Federal Register search today for Alaska documents published November 23rd to 27th, 38 in all, found nothing citing WC Docket No. 26-173. No order or further notice has been published. Checked and unchanged.
+**2026-12-03** Searched the Federal Register today for Alaska documents published November 28th to December 3rd, 24 in all, and found nothing citing WC Docket No. 26-173. A separate FCC high-cost order in WC Docket Nos. 26-96 and 10-90 was published December 3rd and is not this proceeding. Checked and unchanged.
 
 
 ---
@@ -12701,6 +12796,7 @@ Canonical: https://alaskaaihq.com/docket/fnsb-2027-data-center-moratorium-reques
 **2026-11-14** The borough's meeting calendar, read today, lists an Assembly work session with members of the Interior delegation on December 3rd. No meeting listing names Resolution 2026-25 or the moratorium. The state half still waits for the Legislature to convene on January 19th.
 **2026-11-19** The borough's public calendar through November 30th, read today, lists no Assembly meeting naming Resolution 2026-25 or the moratorium. Checked and unchanged.
 **2026-11-26** The borough's own pause, Ordinance No. 2026-42, was recommended 11-0 by the Planning Commission on November 10th and now awaits the Assembly, per the clerk's action memorandum. The state and federal requests in Resolution 2026-25 still wait on the 35th Legislature, which convenes in January. Checked and unchanged.
+**2026-12-03** The borough's public calendar through December 21st, read today, lists a regular Assembly meeting on December 17th with no agenda posted yet and no listing naming Resolution 2026-25 or the moratorium. The state and federal requests still wait on the 35th Legislature. Checked and unchanged.
 
 
 ---
@@ -12752,6 +12848,7 @@ Canonical: https://alaskaaihq.com/docket/fnsb-ordinance-2026-42-data-center-mora
 **2026-11-17** Alaska's News Source reported that the Planning Commission's recommendation also gives the borough administration 10 months, up from six, to research and recommend rules, and that Mayor Grier Hopkins expects the Assembly vote on January 14th. Hopkins said the borough is still working out whether the pause reaches a data center on Eielson Air Force Base.
 **2026-11-21** Searched for reporting since November 17th today and found nothing new. The Planning Commission's recommendation of an 18-month pause awaits the Assembly, with a vote expected January 14th. Checked and unchanged.
 **2026-11-26** Updated from the borough clerk's action memorandum for the November 10th meeting, dated November 13th. The Planning Commission recommended adoption 11-0, with all eleven members present, and amended the ordinance five ways. It adds gross before floor area and replaces 50,000 with 40,000 square feet, inserts impacting water quality among the harms in the findings, moves the end date from December 31st, 2027 to June 30th, 2028, and gives the study ten months instead of six. The same night the commission recommended the updated Regional Comprehensive Plan 11-0. The borough calendar lists a regular Assembly meeting on December 17th with no agenda posted yet. The mayor has said he expects the Assembly vote on January 14th.
+**2026-12-03** The borough's public calendar through December 21st, read today, lists a regular Assembly meeting on December 17th with no agenda posted yet and no listing naming Ordinance 2026-42. The mayor has said he expects the Assembly vote on January 14th. Checked and unchanged.
 
 
 ---
@@ -13025,6 +13122,7 @@ Canonical: https://alaskaaihq.com/docket/noaa-2027-observer-em-deployment/
 **2026-11-19** The NOAA resource page, read today, still carries the November 6th draft and was last updated that day. Checked and unchanged.
 **2026-11-24** The NOAA resource page, read today, still carries the November 6th draft and was last updated that day. No final plan is posted. Checked and unchanged.
 **2026-11-28** The final 2027 plan, posted November 17th as the Council's agenda item B2, sets a $5.7 million partial-coverage budget against the draft's preliminary $5.45 million. Gulf trawl electronic monitoring rises from $732,000 to $1,091,000, at-sea observers fall from $3,227,000 to $3,088,000, and five of six selection rates fall from the draft. The AI video project stays on the list pending availability of staff resources. NOAA's resource page still carries only the November 6th draft.
+**2026-12-03** The Council's meeting page, read today, confirms the December meeting runs December 4th to 9th at the Egan Center in Anchorage, with the final 2027 plan attached to agenda item B2 as an oral NMFS report. Checked and unchanged.
 
 
 ---
@@ -13044,6 +13142,7 @@ Canonical: https://alaskaaihq.com/docket/petersburg-data-center-moratorium/
 - 2026-11-02, Moratorium ordinance taken up at first reading; two more readings needed (milestone)
 - 2026-11-16, Assembly second reading of the data center moratorium ordinance, with public feedback (vote)
 - 2026-11-30, Assembly third reading of the amended moratorium, with another public hearing, 6 p.m. (vote)
+- 2026-12-14, Assembly takes up the heavily amended moratorium once more, tentatively, to decide whether it officially passes (vote)
 
 ## Sources
 
@@ -13055,6 +13154,7 @@ Canonical: https://alaskaaihq.com/docket/petersburg-data-center-moratorium/
 - [KFSK](https://www.kfsk.org/2026/11/23/petersburg-assembly-votes-to-broaden-proposed-moratorium-on-data-center-permits/), 2026-11-23
 - [Petersburg Borough, Ordinance No. 2026-24](https://www.kfsk.org/wp-content/uploads/2026/11/Ord-2026-24-Data-Center-Moratorium.pdf), 2026-10-29
 - [Petersburg Borough Assembly agenda](https://petersburgak.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=1971,plainText=false)), 2026-11-16
+- [KFSK](https://www.kfsk.org/2026/11/30/petersburg-borough-assembly-expected-to-take-deciding-vote-on-revised-data-center-moratorium-monday/), 2026-11-30
 
 ## How this decision moved
 
@@ -13069,6 +13169,7 @@ Canonical: https://alaskaaihq.com/docket/petersburg-data-center-moratorium/
 **2026-11-24** KFSK reported on November 23rd that the Assembly voted 5 to 2 to broaden the proposed moratorium and then passed the ordinance unanimously, 7 to 0, at its second reading on November 16th. The amended version needs one more Assembly approval before it takes effect, with another public hearing at the November 30th meeting at 6 p.m. The ordinance as introduced, No. 2026-24, would run through September 30th, 2027, with staff findings due June 21st, 2027, and the November 16th agenda records its first reading passing 5 to 1.
 **2026-11-27** KFSK's newest report, read today, is still November 23rd, when the Assembly broadened the moratorium 5 to 2 and passed it 7 to 0 at second reading. The third reading and public hearing stay set for November 30th. Checked and unchanged.
 **2026-11-29** KFSK's newest report, read today, is still November 23rd, when the Assembly broadened the moratorium and passed it at second reading. The third reading and public hearing stay set for November 30th. Checked and unchanged.
+**2026-12-03** KFSK reported on November 30th that the Assembly would continue considering the moratorium that night and that, because the measure has been heavily amended, there will tentatively be one more round of consideration on December 14th to decide whether it officially passes. The broadened version would block permits for data center projects through September 2027. No report of the November 30th result has been published yet.
 
 
 ---
@@ -13325,6 +13426,7 @@ Canonical: https://alaskaaihq.com/docket/eo-14318-data-center-permitting/
 **2026-11-21** Searched the Federal Register today for documents citing Executive Order 14318 published since November 10th and found none. Checked and unchanged.
 **2026-11-25** Searched the Federal Register today for Alaska documents published November 22nd to 25th, 29 in all, and found none citing Executive Order 14318. Checked and unchanged.
 **2026-11-29** Searched the Federal Register today for Alaska documents published November 24th to 30th, 42 in all, and found none citing Executive Order 14318. Checked and unchanged.
+**2026-12-03** Searched the Federal Register today for Alaska documents published November 28th to December 3rd, 24 in all, and found none citing Executive Order 14318. Checked and unchanged.
 
 
 ---
@@ -13357,6 +13459,7 @@ Canonical: https://alaskaaihq.com/docket/north-slope-power-borough-gas-plant/
 **2026-11-19** A news search today found no report on the borough's plant newer than The Alaska Current's October 3rd story. The state's STAK lease remains a separate private project tracked on its own. Checked and unchanged.
 **2026-11-24** A search of The Alaska Current today found no report on the borough's plant newer than its October 3rd story. Checked and unchanged.
 **2026-11-28** The Alaska Current's search listing, read today, has no report on the borough's plant newer than its October 3rd story. Its newest related story, November 12th, covers the separate STAK Energy lease. Checked and unchanged.
+**2026-12-03** The Alaska Current's search listing, read today, has no report on the borough's plant newer than its October 3rd story. Its newest borough story, November 23rd, covers a lawsuit over an oil tax break. Checked and unchanged.
 
 
 ---
@@ -13619,6 +13722,7 @@ Canonical: https://alaskaaihq.com/docket/aidea-houston-industrial-park/
 **2026-11-10** Decided. DNR posted the signed Final Finding and Decision on its public notice for ADL 234762 today. It reduces the conveyance from 19,500 acres to about 6,800 acres in Township 18 North, Seward Meridian, keeps a reversionary interest, and requires AIDEA to survey the land within 10 years or the decision is void. The parcel was redrawn to avoid the Haessler-Norris trail system, and the remaining 12,700 acres stay under DNR management. Timely commenters may request reconsideration within 20 calendar days.
 **2026-11-17** The Matanuska-Susitna Borough asked DNR on Friday, November 13th to reconsider the conveyance, in a letter signed by Mayor Edna DeVries and Manager Mike Brown, Alaska Public Media reported today. The borough says Point MacKenzie and parts of West Susitna are more appropriate locations and notes $180 million already spent on the Point MacKenzie rail bed. Reconsideration requests from commenters are due November 30th, and the decision stands unless the commissioner acts.
 **2026-11-28** DNR's public notice for ADL 234762, read today, was last modified August 19th and lists no reconsideration filing or ruling. Requests from timely commenters remain due November 30th. Checked and unchanged.
+**2026-12-03** DNR's public notice for ADL 234762, read today, was last modified August 19th and lists no reconsideration filing or ruling. The window for timely commenters to request reconsideration closed November 30th, and a request not acted on within 30 days is considered denied. Checked and unchanged.
 
 
 ---
