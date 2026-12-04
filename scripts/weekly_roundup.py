@@ -150,6 +150,16 @@ def due(now: datetime | None = None, data: dict | None = None) -> dict:
            "label": "%s to %s" % (ordinal(week_start, today.year), ordinal(week_end, today.year))}
     if done:
         return {**out, "due": False, "reason": "this week's roundup is already published"}
+    # A run that read the week and found fewer than three real moves settled it (outcome none).
+    # Catch-up days are for a week no run finished, so they never research a settled week again.
+    for run in data["runs"]:
+        try:
+            at = datetime.strptime(run.get("at", ""), "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+        except (TypeError, ValueError):
+            continue
+        ran = akst_today(at)
+        if run.get("outcome") == "none" and ran - timedelta(days=(ran.weekday() - ROUNDUP_DAY) % 7) == week_end:
+            return {**out, "due": False, "reason": "this week was settled with no roundup (fewer than three moves)"}
     if today.weekday() == ROUNDUP_DAY:
         return {**out, "due": True, "reason": "Thursday run, posts in Friday's windows"}
     if today.weekday() in CATCH_UP_DAYS:
@@ -543,6 +553,12 @@ def self_test() -> int:
     ok(not due(thu, {"roundups": [{"edition_id": "2026-12-03-weekly"}], "runs": []})["due"], "a published week is not due again")
     fri = datetime(2026, 12, 5, 7, 0, tzinfo=timezone.utc)
     ok(due(fri, empty)["due"] and due(fri, empty)["edition_id"] == "2026-12-03-weekly", "Friday catches up a missed week")
+    settled = {"roundups": [], "runs": [{"at": "2026-12-04T08:21:34Z", "outcome": "none", "note": "one move"}]}
+    ok(not due(fri, settled)["due"], "a week logged as none is not researched again on Friday")
+    blocked = {"roundups": [], "runs": [{"at": "2026-12-04T08:21:34Z", "outcome": "blocked", "note": "x"}]}
+    ok(due(fri, blocked)["due"], "a blocked week is still caught up on Friday")
+    nxt = datetime(2026, 12, 11, 7, 0, tzinfo=timezone.utc)
+    ok(due(nxt, settled)["due"], "last week's none does not settle the next week")
     wed = datetime(2026, 12, 3, 7, 0, tzinfo=timezone.utc)
     ok(not due(wed, empty)["due"], "Wednesday night run is not due")
     sun = datetime(2026, 12, 7, 7, 0, tzinfo=timezone.utc)

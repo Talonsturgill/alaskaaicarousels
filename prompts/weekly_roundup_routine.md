@@ -24,7 +24,8 @@ here word for word unless this file says otherwise.
 1. **Once a week, never twice.** `python3 scripts/weekly_roundup.py due` decides. The run whose
    Alaska date is a Thursday builds the roundup for the seven Alaska days ending that Thursday, so
    it posts in Friday's windows. A Friday or Saturday run builds it only when that week's roundup
-   is still missing. The edition is `<that Thursday>-weekly`, and `weekly_roundup.py record`
+   is still missing and no run settled the week. A run that logged `none` (fewer than three real
+   moves) settled it, so Friday and Saturday never research that week again. The edition is `<that Thursday>-weekly`, and `weekly_roundup.py record`
    refuses a second roundup for a week.
 2. **Every claim is sourced and checked.** Each move names its source and carries `evidence`, a
    verbatim passage you copied in this run from that source, read in full. `weekly_roundup.py
