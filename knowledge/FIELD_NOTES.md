@@ -9810,3 +9810,10 @@ refuses a plain WebFetch from this container (HTTP 403), same as
 - QUANTISED STROKES PRINT AS PATCHES. Ring tones bucketed to keep the paint census small showed as rectangular blocks at 100 percent; a conic gradient stroke with continuous width fixed it in one pass.
 - THE TIME ON A FEDERAL RECORD IS EASTERN. "5:53 PM" off the House Clerk reads as Alaska time unless the slide says Eastern.
 - A WIDENED FIXTURE INK HELPS EVERY FRAME. #46545F failed on every lit floor; #8FA3B5 with a dark halo cleared every critic.
+
+### 2026-12-03, No.131, the reading-room evidence table
+- A CHECKBOOK LINE IS A PRIMARY STORY. No outlet had the Troopers' Closure license; the payment row, its expense code and the vendor's own page carried the whole deck without a single allegation.
+- A FRAME ORDER IS AN ARGUMENT. The company's feature reel straight after the coded field broke the city-versus-state line; swapping the ordinance seats ahead of it fixed the weakest junction without touching a pixel.
+- A SHARED SPINE NEEDS SEAM MATHS ON THE MACRO FRAME. The breather's zoomed tape had to blend its centreline and width back to the helper at both edges, and a big swell then read as a mound.
+- RE-PROBE AFTER EVERY LIGHT CHANGE. Two QA fails this run were stale contact rects after a pool or position moved, never a missing shadow.
+- ONE CRAFT CYCLE MOVES ART HALF A POINT. Hatch ramps, rim edges and a tilted card took art from 7 to 7.5; the breather's empty two-thirds is the next lever.

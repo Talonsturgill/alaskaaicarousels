@@ -6,6 +6,16 @@
  "how_to_use": "A lead under covered is not new. Do not run it again as news. It returns only under updates, when its record or bill has moved since the last story, and then only framed as an update. Leads under leads are uncovered tracker finds. They are one input among many for story selection, never the whole slate.",
  "stories": [
   {
+   "id": "carousel:2026-12-03",
+   "format": "carousel",
+   "date": "2026-12-03",
+   "title": "$61,000. State Troopers licensed Closure. Anchorage put it to a vote.",
+   "url": "https://alaskaaihq.com/archive/2026-12-03/",
+   "covers": [
+    "record:troopers-closure-intelligence-license"
+   ]
+  },
+  {
    "id": "carousel:2026-12-01",
    "format": "carousel",
    "date": "2026-12-01",
@@ -106,6 +116,16 @@
     "date": "2026-12-01",
     "title": "Free to schools. $498,946.90 from the General Fund.",
     "url": "https://alaskaaihq.com/archive/2026-12-01/",
+    "how": "explicit"
+   }
+  ],
+  "record:troopers-closure-intelligence-license": [
+   {
+    "story": "carousel:2026-12-03",
+    "format": "carousel",
+    "date": "2026-12-03",
+    "title": "$61,000. State Troopers licensed Closure. Anchorage put it to a vote.",
+    "url": "https://alaskaaihq.com/archive/2026-12-03/",
     "how": "explicit"
    }
   ],
@@ -371,9 +391,9 @@
   }
  ],
  "counts": {
-  "stories": 236,
-  "leads": 22,
-  "covered": 7,
+  "stories": 238,
+  "leads": 23,
+  "covered": 8,
   "open": 15
  }
 }

@@ -1,27 +1,27 @@
 {
  "name": "Alaska AI view scorecard",
  "description": "Which Alaska AI posts earn views on which platform, projected to 7 days and divided by each platform median. A lift of 1.0 is a typical post.",
- "updated": "2026-12-03T12:36:40Z",
+ "updated": "2026-12-04T06:06:26Z",
  "canonical": "https://alaskaaihq.com/views.json",
  "baseline_days": 30,
- "posts_scored": 220,
+ "posts_scored": 226,
  "platform_share_of_views": {
-  "facebook": 0.427,
+  "facebook": 0.426,
   "instagram": 0.322,
   "tiktok": 0.182,
   "linkedin": 0.025,
   "youtube": 0.023,
-  "x": 0.02,
+  "x": 0.022,
   "threads": 0.0
  },
  "overall": {
   "beat": {
    "science_climate": {
-    "n": 35,
-    "weighted_lift": 1.99
+    "n": 38,
+    "weighted_lift": 1.95
    },
    "public_safety": {
-    "n": 28,
+    "n": 29,
     "weighted_lift": 0.99
    },
    "transportation": {
@@ -33,8 +33,8 @@
     "weighted_lift": 0.61
    },
    "health": {
-    "n": 9,
-    "weighted_lift": 0.53
+    "n": 11,
+    "weighted_lift": 0.52
    },
    "energy_data_centers": {
     "n": 27,
@@ -55,15 +55,15 @@
   },
   "hook": {
    "number": {
-    "n": 35,
-    "weighted_lift": 1.78
+    "n": 37,
+    "weighted_lift": 1.75
    },
    "callback": {
     "n": 8,
     "weighted_lift": 1.02
    },
    "named_actor": {
-    "n": 89,
+    "n": 93,
     "weighted_lift": 0.66
    },
    "question": {
@@ -77,7 +77,7 @@
   },
   "length": {
    "short": {
-    "n": 38,
+    "n": 44,
     "weighted_lift": 0.71
    },
    "medium": {
@@ -91,7 +91,7 @@
   },
   "format": {
    "film": {
-    "n": 142,
+    "n": 147,
     "weighted_lift": 1.41
    },
    "deck_pdf": {
@@ -103,17 +103,17 @@
     "weighted_lift": 0.6
    },
    "deck_photos": {
-    "n": 56,
+    "n": 57,
     "weighted_lift": 0.12
    }
   },
   "lane": {
    "film": {
-    "n": 142,
+    "n": 147,
     "weighted_lift": 1.41
    },
    "deck": {
-    "n": 78,
+    "n": 79,
     "weighted_lift": 0.13
    }
   }
@@ -447,22 +447,33 @@
    ]
   },
   "x": {
-   "posts_scored": 6,
-   "baseline_7d_views": 100.8,
+   "posts_scored": 12,
+   "baseline_7d_views": 58.9,
    "winners": {
     "beat": [
      "public_safety"
     ],
-    "hook": [],
+    "hook": [
+     "statement"
+    ],
     "length": [],
-    "format": [],
-    "lane": [],
+    "format": [
+     "film"
+    ],
+    "lane": [
+     "film"
+    ],
     "daypart": [],
     "weekday": []
    },
    "losers": {
-    "beat": [],
-    "hook": [],
+    "beat": [
+     "science_climate"
+    ],
+    "hook": [
+     "number",
+     "named_actor"
+    ],
     "length": [],
     "format": [],
     "lane": [],
@@ -476,7 +487,7 @@
      "beat": "public_safety",
      "hook": "named_actor",
      "projected_7d_views": 258,
-     "lift": 2.56
+     "lift": 4.39
     },
     {
      "title": "An avalanche model trained on Turnagain Pass forecasts since 2009 scored a weighted 73 to ",
@@ -484,7 +495,7 @@
      "beat": "public_safety",
      "hook": "statement",
      "projected_7d_views": 192,
-     "lift": 1.91
+     "lift": 3.27
     },
     {
      "title": "Alaska approved about 6,800 no-cost acres near Houston for AIDEA on November 10. AIDEA has",
@@ -492,7 +503,7 @@
      "beat": "energy_data_centers",
      "hook": "number",
      "projected_7d_views": 104,
-     "lift": 1.04
+     "lift": 1.78
     }
    ]
   },

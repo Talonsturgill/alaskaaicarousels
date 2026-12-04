@@ -14,7 +14,7 @@
   ],
   "last_sweep": "2026-12-04T06:14:54Z",
   "checkbook_rows_updated": "2026-12-01",
-  "count": 7,
+  "count": 8,
   "records": [
     {
       "id": "myalaska-agentic-ai-rfi",
@@ -405,6 +405,65 @@
         }
       ],
       "checkbook_total": 498946.9
+    },
+    {
+      "id": "troopers-closure-intelligence-license",
+      "title": "Alaska State Troopers Closure Intelligence license",
+      "kind": "spending",
+      "agency": "Department of Public Safety",
+      "division": "Alaska State Troopers",
+      "status": "active",
+      "summary": "The Alaska State Troopers paid Closure Intelligence, Inc. $61,000 on October 28, 2026 under what the state checkbook lists as a license agreement, purchase order 270003644. Closure Intelligence sells an AI platform for law enforcement that its reseller says transcribes and searches jail communications, analyzes phone extractions and drafts warrants. The Anchorage Police Department adopted the same company's software in September 2025.",
+      "detail": [
+        "The checkbook records the payment from the general fund against an invoice dated October 9, 2026, under business equipment valued under $5,000.",
+        "The Anchorage Assembly unanimously approved a five-year, $375,000 contract with Closure in September 2025, the first AI software the Anchorage Police Department adopted."
+      ],
+      "payment_match": {
+        "vendor": "Closure Intelligence",
+        "department": "Public Safety",
+        "description_contains": "CLOSURE INTELLIGENCE"
+      },
+      "sources": [
+        {
+          "outlet": "Checkbook Alaska expense details",
+          "url": "https://stateofalaska.data.socrata.com/d/qdjq-crxc",
+          "date": "2026-10-28"
+        },
+        {
+          "outlet": "Carahsoft, Closure Intelligence product page",
+          "url": "https://www.carahsoft.com/closure-intelligence",
+          "date": "2026-12-03"
+        },
+        {
+          "outlet": "Alaska Public Media",
+          "url": "https://alaskapublic.org/news/public-safety/2025-09-23/anchorage-police-adopt-ai-to-analyze-investigative-data",
+          "date": "2025-09-23"
+        },
+        {
+          "outlet": "Alaska's News Source",
+          "url": "https://www.alaskasnewssource.com/2025/09/25/can-ai-help-solve-murder-an-anchorage-18-year-old/",
+          "date": "2025-09-24"
+        }
+      ],
+      "first_seen": "2026-12-03",
+      "last_updated": "2026-12-03",
+      "history": [
+        {
+          "date": "2026-12-03",
+          "note": "Added from the checkbook payment record, read today, and the vendor's product description."
+        }
+      ],
+      "url": "https://alaskaaihq.com/agency-ai/troopers-closure-intelligence-license/",
+      "coverage": [
+        {
+          "format": "carousel",
+          "date": "2026-12-03",
+          "title": "$61,000. State Troopers licensed Closure. Anchorage put it to a vote.",
+          "url": "https://alaskaaihq.com/archive/2026-12-03/"
+        }
+      ],
+      "checkbook_payments": [],
+      "checkbook_total": 0
     }
   ],
   "coverage_note": "coverage lists the Alaska AI stories that already told a record or a find. A lead with coverage is not new. The full join of stories to leads is https://alaskaaihq.com/coverage.json.",

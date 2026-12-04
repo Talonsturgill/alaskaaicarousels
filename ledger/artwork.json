@@ -4856,6 +4856,47 @@
     "weighted_total": 8.305,
     "artwork": 7.0
    }
+  },
+  {
+   "run_date": "2026-12-03",
+   "carousel_no": 131,
+   "slide_count": 9,
+   "hero_structure": "NEW: READING-ROOM EVIDENCE TABLE, an archival still life of real document objects (slim kraft folder 01, archive box against one slip 02, cross-hatched folder stack 03, embossed record card 04, brass reading glass over one field 05, twelve-seat row 06, stippled open reel with 1,000 ticks 07, the blank tape 08, an upright blank index card 09)",
+   "atmosphere": "NEW: READING-ROOM TUNGSTEN POOL (one warm gooseneck key from the upper right, near-black stacks, dust shafts on 01 and 05)",
+   "depth_technique": "three.js PBR with 2D focus composite (01, 05), cabinet oblique solids (02), density-ramp cross hatch (03), letterpress emboss heightfield (04, 09), gradient-solid isotype (06), blue-noise stipple tone field (07), cloth weave field (08)",
+   "line_voice": "instrument",
+   "continuity_device": "panorama (one evidence tape across all nine frames, shared AKTAPE helper)",
+   "continuity_devices": [
+    "the evidence tape panorama",
+    "the gold slip marker's state per frame",
+    "the lamp-pool arc"
+   ],
+   "hook_archetype": "NEW: THE SAME NAME IN TWO ARCHIVES (big number plus named tension)",
+   "palette_family": "NEW: KRAFT BOARD, CARBON COPY AND TUNGSTEN (ground #040912, kraft #9C7B55 to #D9BB8C, cotton #E4E0D6, carbon #26324C, forget-me-not for the company's page, flag gold #FFC72C for what a later reader marks)",
+   "type_pairing": "Instrument Serif upright + JetBrains Mono 500 caps",
+   "narrative_structure": "big number, two records side by side, the city's test and vote, the state's line field by field, one field magnified, the city's ordinance, the company's own feature list, a breather on the two words, one ask",
+   "variance_dials": {
+    "design_variance": 3,
+    "visual_density": 3,
+    "type_temperature": 2
+   },
+   "techniques": [
+    "GPU PBR Scene (akthree)",
+    "cabinet oblique solids",
+    "density-ramp cross hatch",
+    "letterpress emboss heightfield",
+    "isotype in gradient solids",
+    "blue-noise stipple",
+    "NEW: shared panorama spine helper (AKTAPE) with seam-blended macro tape",
+    "cloth weave field"
+   ],
+   "new_techniques_logged": [
+    "NEW: shared panorama spine helper (AKTAPE) with seam-blended macro tape"
+   ],
+   "scores": {
+    "weighted_total": 8.54,
+    "artwork": 7.5
+   }
   }
  ]
 }

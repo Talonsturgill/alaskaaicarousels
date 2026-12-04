@@ -1,28 +1,28 @@
 {
  "name": "Alaska AI view scorecard",
  "description": "Which Alaska AI posts earn views on which platform, projected to 7 days and divided by each platform median. A lift of 1.0 is a typical post.",
- "updated": "2026-12-03T12:36:40Z",
+ "updated": "2026-12-04T06:06:26Z",
  "canonical": "https://alaskaaihq.com/views.json",
  "baseline_days": 30,
- "posts_cataloged": 662,
- "posts_scored": 220,
+ "posts_cataloged": 690,
+ "posts_scored": 226,
  "platform_share_of_views": {
-  "facebook": 0.427,
+  "facebook": 0.426,
   "instagram": 0.322,
   "tiktok": 0.182,
   "linkedin": 0.025,
   "youtube": 0.023,
-  "x": 0.02,
+  "x": 0.022,
   "threads": 0.0
  },
  "overall": {
   "beat": {
    "science_climate": {
-    "n": 35,
-    "weighted_lift": 1.99
+    "n": 38,
+    "weighted_lift": 1.95
    },
    "public_safety": {
-    "n": 28,
+    "n": 29,
     "weighted_lift": 0.99
    },
    "transportation": {
@@ -34,8 +34,8 @@
     "weighted_lift": 0.61
    },
    "health": {
-    "n": 9,
-    "weighted_lift": 0.53
+    "n": 11,
+    "weighted_lift": 0.52
    },
    "energy_data_centers": {
     "n": 27,
@@ -56,15 +56,15 @@
   },
   "hook": {
    "number": {
-    "n": 35,
-    "weighted_lift": 1.78
+    "n": 37,
+    "weighted_lift": 1.75
    },
    "callback": {
     "n": 8,
     "weighted_lift": 1.02
    },
    "named_actor": {
-    "n": 89,
+    "n": 93,
     "weighted_lift": 0.66
    },
    "question": {
@@ -78,7 +78,7 @@
   },
   "length": {
    "short": {
-    "n": 38,
+    "n": 44,
     "weighted_lift": 0.71
    },
    "medium": {
@@ -92,7 +92,7 @@
   },
   "format": {
    "film": {
-    "n": 142,
+    "n": 147,
     "weighted_lift": 1.41
    },
    "deck_pdf": {
@@ -104,17 +104,17 @@
     "weighted_lift": 0.6
    },
    "deck_photos": {
-    "n": 56,
+    "n": 57,
     "weighted_lift": 0.12
    }
   },
   "lane": {
    "film": {
-    "n": 142,
+    "n": 147,
     "weighted_lift": 1.41
    },
    "deck": {
-    "n": 78,
+    "n": 79,
     "weighted_lift": 0.13
    }
   }
@@ -1383,66 +1383,78 @@
    ]
   },
   "x": {
-   "posts_scored": 6,
-   "baseline_7d_views": 100.8,
-   "total_projected_7d_views": 829,
+   "posts_scored": 12,
+   "baseline_7d_views": 58.9,
+   "total_projected_7d_views": 929,
    "age_curve_learned_from": 0,
    "levers": {
     "beat": {
      "values": {
       "public_safety": {
-       "n": 3,
-       "median_lift": 1.91,
-       "mean_log2_lift": 0.74
+       "n": 4,
+       "median_lift": 2.45,
+       "mean_log2_lift": 0.98
       },
       "energy_data_centers": {
        "n": 1,
-       "median_lift": 1.04,
-       "mean_log2_lift": 0.06
-      },
-      "science_climate": {
-       "n": 1,
-       "median_lift": 0.96,
-       "mean_log2_lift": -0.06
+       "median_lift": 1.78,
+       "mean_log2_lift": 0.83
       },
       "transportation": {
        "n": 1,
-       "median_lift": 0.79,
-       "mean_log2_lift": -0.33
+       "median_lift": 1.36,
+       "mean_log2_lift": 0.44
+      },
+      "science_climate": {
+       "n": 4,
+       "median_lift": 0.31,
+       "mean_log2_lift": -1.66
+      },
+      "health": {
+       "n": 2,
+       "median_lift": 0.18,
+       "mean_log2_lift": -2.59
       }
      },
      "winners": [
       "public_safety"
      ],
-     "losers": []
+     "losers": [
+      "science_climate"
+     ]
     },
     "hook": {
      "values": {
-      "named_actor": {
-       "n": 2,
-       "median_lift": 1.76,
-       "mean_log2_lift": 0.65
-      },
-      "number": {
-       "n": 1,
-       "median_lift": 1.04,
-       "mean_log2_lift": 0.06
-      },
       "statement": {
        "n": 3,
-       "median_lift": 0.96,
-       "mean_log2_lift": 0.18
+       "median_lift": 1.64,
+       "mean_log2_lift": 0.96
+      },
+      "number": {
+       "n": 3,
+       "median_lift": 0.47,
+       "mean_log2_lift": -1.22
+      },
+      "named_actor": {
+       "n": 6,
+       "median_lift": 0.44,
+       "mean_log2_lift": -0.97
       }
      },
-     "winners": [],
-     "losers": []
+     "winners": [
+      "statement"
+     ],
+     "losers": [
+      "number",
+      "named_actor"
+     ]
     },
     "length": {
      "values": {
       "short": {
-       "n": 6,
+       "n": 12,
        "median_lift": 1.0,
-       "mean_log2_lift": 0.32
+       "mean_log2_lift": -0.55
       }
      },
      "winners": [],
@@ -1451,31 +1463,45 @@
     "format": {
      "values": {
       "film": {
-       "n": 6,
-       "median_lift": 1.0,
-       "mean_log2_lift": 0.32
+       "n": 11,
+       "median_lift": 1.36,
+       "mean_log2_lift": -0.41
+      },
+      "deck_photos": {
+       "n": 1,
+       "median_lift": 0.24,
+       "mean_log2_lift": -2.09
       }
      },
-     "winners": [],
+     "winners": [
+      "film"
+     ],
      "losers": []
     },
     "lane": {
      "values": {
       "film": {
-       "n": 6,
-       "median_lift": 1.0,
-       "mean_log2_lift": 0.32
+       "n": 11,
+       "median_lift": 1.36,
+       "mean_log2_lift": -0.41
+      },
+      "deck": {
+       "n": 1,
+       "median_lift": 0.24,
+       "mean_log2_lift": -2.09
       }
      },
-     "winners": [],
+     "winners": [
+      "film"
+     ],
      "losers": []
     },
     "daypart": {
      "values": {
       "midday": {
-       "n": 6,
+       "n": 12,
        "median_lift": 1.0,
-       "mean_log2_lift": 0.32
+       "mean_log2_lift": -0.55
       }
      },
      "winners": [],
@@ -1484,9 +1510,9 @@
     "weekday": {
      "values": {
       "weekday": {
-       "n": 6,
+       "n": 12,
        "median_lift": 1.0,
-       "mean_log2_lift": 0.32
+       "mean_log2_lift": -0.55
       }
      },
      "winners": [],
@@ -1502,7 +1528,7 @@
      "published": "2026-11-30T20:44:45Z",
      "url": "https://x.com/alaskaaihq/status/2127504125457797342",
      "projected_7d_views": 258,
-     "lift": 2.56
+     "lift": 4.39
     },
     {
      "title": "An avalanche model trained on Turnagain Pass forecasts since 2009 scored a weighted 73 to ",
@@ -1512,7 +1538,7 @@
      "published": "2026-12-01T23:50:26Z",
      "url": "https://x.com/alaskaaihq/status/2127913243762892925",
      "projected_7d_views": 192,
-     "lift": 1.91
+     "lift": 3.27
     },
     {
      "title": "Alaska approved about 6,800 no-cost acres near Houston for AIDEA on November 10. AIDEA has",
@@ -1522,7 +1548,7 @@
      "published": "2026-11-30T23:36:07Z",
      "url": "https://x.com/alaskaaihq/status/2127547249840304331",
      "projected_7d_views": 104,
-     "lift": 1.04
+     "lift": 1.78
     },
     {
      "title": "Alaska added about half the world's new glacier lake area from about 2000 to 2020, by a ta",
@@ -1532,7 +1558,7 @@
      "published": "2026-11-30T23:37:42Z",
      "url": "https://x.com/alaskaaihq/status/2127547650794729535",
      "projected_7d_views": 96,
-     "lift": 0.96
+     "lift": 1.64
     },
     {
      "title": "A model trained on one year of lightning data projects 116% to 594% more ground strikes in",
@@ -1542,7 +1568,7 @@
      "published": "2026-11-30T23:37:44Z",
      "url": "https://x.com/alaskaaihq/status/2127547656381624473",
      "projected_7d_views": 96,
-     "lift": 0.96
+     "lift": 1.64
     }
    ]
   },
