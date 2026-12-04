@@ -10,14 +10,14 @@
   "attribution": "Alaska AI, https://alaskaaihq.com",
   "publisher": "Alaska AI",
   "spatial_coverage": "Southcentral Alaska, United States",
-  "temporal_coverage": "2026-08-05/2026-12-03",
-  "count": 121,
+  "temporal_coverage": "2026-08-05/2026-12-04",
+  "count": 122,
   "source_status": {
     "state": "current",
-    "last_verified_date": "2026-12-03",
+    "last_verified_date": "2026-12-04",
     "capacity_status": "complete",
     "capacity_field_errors": {},
-    "last_collection_utc": "2026-12-04T16:06:25Z",
+    "last_collection_utc": "2026-12-04T21:42:44Z",
     "maintenance_window": null,
     "source_url": "https://cingsa.com/operations/PublicDashBoard.html"
   },
@@ -19839,6 +19839,168 @@
         "inventory_declined"
       ],
       "supersedes_posting": "2026-12-03T16:00:00"
+    },
+    {
+      "date": "2026-12-04",
+      "collected_utc": "2026-12-04T21:42:44Z",
+      "collector_version": "1.3",
+      "verified": true,
+      "cingsa": {
+        "fetch_status": "ok",
+        "data_status": "complete",
+        "field_errors": {},
+        "source_timestamp": "2026-12-04T09:00:00",
+        "source_timestamp_utc": "2026-12-04T18:00:00Z",
+        "inventory_mcf": 8037081,
+        "inventory_delta_mcf": 2274,
+        "storage_design_mcf": 13000000,
+        "inventory_pct_of_design": 61.8,
+        "withdrawal_design_mcfd": 215000,
+        "withdrawal_facility_mcfd": 166000,
+        "withdrawal_operating_mcfd": 166000,
+        "withdrawal_available_mcfd": 153167,
+        "withdrawal_restriction_mcfd": 0,
+        "injection_design_mcfd": 225000,
+        "injection_facility_mcfd": 164050,
+        "injection_operating_mcfd": 119525,
+        "injection_available_mcfd": 104417,
+        "injection_in_progress_mcfd": 15108,
+        "injection_restriction_mcfd": 44525,
+        "capacity_identity_mismatches": [],
+        "operational_note": "Compressor B is down for needed maintenance and checks. This maintenance only effects initial/legacy injection customers only.",
+        "source_age_hours": 3.7
+      },
+      "forecast": [
+        {
+          "date": "2026-12-05",
+          "hours": 24,
+          "mean_temp_f": 21.7,
+          "min_temp_f": 18,
+          "hdd65": 43.3,
+          "modeled_demand_mmcfd": 230
+        },
+        {
+          "date": "2026-12-06",
+          "hours": 24,
+          "mean_temp_f": 18.3,
+          "min_temp_f": 16,
+          "hdd65": 46.7,
+          "modeled_demand_mmcfd": 241
+        },
+        {
+          "date": "2026-12-07",
+          "hours": 24,
+          "mean_temp_f": 23.7,
+          "min_temp_f": 21,
+          "hdd65": 41.3,
+          "modeled_demand_mmcfd": 223
+        },
+        {
+          "date": "2026-12-08",
+          "hours": 24,
+          "mean_temp_f": 24.5,
+          "min_temp_f": 22,
+          "hdd65": 40.5,
+          "modeled_demand_mmcfd": 220
+        },
+        {
+          "date": "2026-12-09",
+          "hours": 24,
+          "mean_temp_f": 22.8,
+          "min_temp_f": 21,
+          "hdd65": 42.2,
+          "modeled_demand_mmcfd": 226
+        },
+        {
+          "date": "2026-12-10",
+          "hours": 24,
+          "mean_temp_f": 16.8,
+          "min_temp_f": 13,
+          "hdd65": 48.2,
+          "modeled_demand_mmcfd": 247
+        }
+      ],
+      "forecast_source_updated": "2026-12-04T12:42:35+00:00",
+      "derived": {
+        "peak_forecast_date": "2026-12-10",
+        "peak_forecast_hdd": 48.2,
+        "peak_modeled_demand_mmcfd": 247,
+        "forecast_window_demand_bcf": 1.39,
+        "storage_withdrawal_mmcfd": -2.3,
+        "non_cingsa_supply_mmcfd": null,
+        "days_cover_at_peak": 32.5,
+        "days_cover_note": "Inventory divided by modeled peak demand. It is arithmetic on storage alone and takes no account of the withdrawal capacity ceiling, field supply, or deliverability. It is not a measure of adequacy."
+      },
+      "reconciliation": {
+        "date": "2026-12-03",
+        "forecast_hdd65": 34.7,
+        "actual_hdd65": 38.0,
+        "error": -3.3,
+        "modeled_demand_mmcfd": 212,
+        "storage_withdrawal_mmcfd": 3.5,
+        "non_cingsa_supply_mmcfd": 208.5,
+        "basis": "observed HDD from ACIS PANC, measured inventory draw from the CINGSA record committed for that date"
+      },
+      "model": {
+        "version": "2.0",
+        "formula": "MMcf/d = 80.868 + 3.439 * HDD65",
+        "base_mmcfd": 80.868,
+        "slope_mmcfd_per_hdd": 3.439,
+        "hdd_base_f": 65,
+        "calibration": "fitted to observed EIA Alaska deliveries; the published design day and average day are kept as external reference points, not as fit targets",
+        "fit_source": "least squares against 131 months of observed EIA Alaska deliveries to residential, commercial and electric power consumers",
+        "measured": [
+          "cingsa_inventory",
+          "cingsa_capacity",
+          "observed_hdd"
+        ],
+        "modeled": [
+          "demand",
+          "non_cingsa_supply"
+        ],
+        "not_public": [
+          "hilcorp_storage_inventory",
+          "daily_field_deliverability",
+          "enstar_realtime_sendout"
+        ],
+        "mass_balance": {
+          "identity": "D = P + W, therefore P = D - W",
+          "note": "D is modeled demand, W is the measured CINGSA inventory draw. What falls out of P is field production plus any Hilcorp storage draw combined, which is why the field is named non_cingsa_supply_mmcfd and is never called production."
+        }
+      },
+      "sources": [
+        {
+          "name": "cingsa_dashboard",
+          "url": "https://cingsa.com/operations/PublicDashBoard.html",
+          "method": "GET",
+          "fetch_status": "ok",
+          "fetched_utc": "2026-12-04T21:42:44Z",
+          "http_status": 200,
+          "attempts": 1,
+          "sha256": "d4bc37ccc2b746c8f4988711ccdeecc941297dcc8d79acca8256e755fd2ffa5d"
+        },
+        {
+          "name": "nws_hourly_forecast",
+          "url": "https://api.weather.gov/gridpoints/AER/143,236/forecast/hourly",
+          "method": "GET",
+          "fetch_status": "ok",
+          "fetched_utc": "2026-12-04T21:42:44Z",
+          "http_status": 200,
+          "attempts": 1
+        },
+        {
+          "name": "acis_panc_hdd",
+          "url": "https://data.rcc-acis.org/StnData",
+          "method": "POST",
+          "fetch_status": "ok",
+          "fetched_utc": "2026-12-04T21:42:45Z",
+          "http_status": 200,
+          "attempts": 1
+        }
+      ],
+      "flags": [
+        "injection_restriction_active"
+      ]
     }
   ]
 }
