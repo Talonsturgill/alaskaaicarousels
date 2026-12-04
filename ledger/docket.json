@@ -6730,6 +6730,11 @@
           "date": "2026-11-30",
           "kind": "vote",
           "label": "Assembly third reading of the amended moratorium, with another public hearing, 6 p.m."
+        },
+        {
+          "date": "2026-12-14",
+          "kind": "vote",
+          "label": "Assembly takes up the heavily amended moratorium once more, tentatively, to decide whether it officially passes"
         }
       ],
       "location": {
@@ -6777,10 +6782,15 @@
           "url": "https://petersburgak.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=1971,plainText=false)",
           "outlet": "Petersburg Borough Assembly agenda",
           "date": "2026-11-16"
+        },
+        {
+          "outlet": "KFSK",
+          "url": "https://www.kfsk.org/2026/11/30/petersburg-borough-assembly-expected-to-take-deciding-vote-on-revised-data-center-moratorium-monday/",
+          "date": "2026-11-30"
         }
       ],
       "first_seen": "2026-09-30",
-      "last_updated": "2026-11-29",
+      "last_updated": "2026-12-03",
       "history": [
         {
           "date": "2026-09-30",
@@ -6825,6 +6835,10 @@
         {
           "date": "2026-11-29",
           "note": "KFSK's newest report, read today, is still November 23rd, when the Assembly broadened the moratorium and passed it at second reading. The third reading and public hearing stay set for November 30th. Checked and unchanged."
+        },
+        {
+          "date": "2026-12-03",
+          "note": "KFSK reported on November 30th that the Assembly would continue considering the moratorium that night and that, because the measure has been heavily amended, there will tentatively be one more round of consideration on December 14th to decide whether it officially passes. The broadened version would block permits for data center projects through September 2027. No report of the November 30th result has been published yet."
         }
       ]
     },
