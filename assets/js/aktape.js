@@ -50,7 +50,7 @@
     for (var x = -4; x <= Math.min(1084, xEnd + 40); x += STEP) {
       var gx = gx0 + x, c = T.centre(gx, y0), hw = T.halfWidth(gx, W);
       var fray = 0;
-      if (o.end != null && x > xEnd - 120) fray = (x - (xEnd - 120)) / 160;
+      if (o.end != null && x > xEnd - 120) { var ft = Math.min(1, (x - (xEnd - 120)) / 160); fray = ft * ft * (3 - 2 * ft); }
       top.push([x, c - hw * (1 - fray * 0.15)]); bot.push([x, c + hw * (1 - fray * 0.35)]);
     }
     function outline(ctx, dx, dy) {
@@ -98,13 +98,20 @@
       cx.lineWidth = 0.9; cx.stroke();
     }
     for (var xw = Math.floor((gx0 - 4) / 3.4) * 3.4 - gx0; xw < Math.min(1084, xEnd + 40); xw += 3.4) {
-      var gw = gx0 + xw, ct = T.centre(gw, y0), hw2 = T.halfWidth(gw, W);
-      var a = 0.10 + 0.12 * vnoise(gw / 9, seed + 7);
+      var gw = gx0 + xw + (hash(Math.round((gx0 + xw) * 7) + seed) - 0.5) * 1.6, ct = T.centre(gw, y0), hw2 = T.halfWidth(gw, W);
+      var a = 0.06 + 0.10 * vnoise(gw / 9, seed + 7) + 0.08 * vnoise(gw / 170, seed + 11);
       cx.strokeStyle = 'rgba(60,48,36,' + a.toFixed(3) + ')';
       cx.lineWidth = 0.7;
       cx.beginPath(); cx.moveTo(xw, ct - hw2); cx.lineTo(xw + 1.2, ct + hw2); cx.stroke();
     }
     cx.globalCompositeOperation = 'source-over';
+    if (o.end != null) {                      // the weave thins out toward the end instead of stopping on a cut
+      cx.globalCompositeOperation = 'destination-out';
+      for (var fr = 0; fr < 40; fr++) { var fy0 = T.centre(gx0 + xEnd, y0) - W / 2 + fr * W / 40, fx = xEnd - 70 + 60 * hash(fr * 13 + seed);
+        var eg = cx.createLinearGradient(fx, 0, fx + 70, 0); eg.addColorStop(0, 'rgba(0,0,0,0)'); eg.addColorStop(1, 'rgba(0,0,0,1)');
+        cx.fillStyle = eg; cx.fillRect(fx, fy0 - 2, 260, W / 40 + 4); }
+      cx.globalCompositeOperation = 'source-over';
+    }
     // lit edge on the top face
     cx.beginPath();
     for (var e = 0; e < top.length; e++) { if (e === 0) cx.moveTo(top[e][0], top[e][1] + 1); else cx.lineTo(top[e][0], top[e][1] + 1); }
@@ -138,7 +145,7 @@
       cx.lineTo(-w / 2, 24 + h); cx.lineTo(-w / 2, 34); cx.closePath();
       var lt = lampAt(lamp, px, py + 50);
       if (tg.kind === 'hollow') {
-        cx.fillStyle = 'rgba(12,20,34,0.85)'; cx.fill();
+        cx.fillStyle = '#262A31'; cx.fill();
         cx.strokeStyle = '#6EA5FF'; cx.lineWidth = 2; cx.stroke();
       } else {
         var gr = cx.createLinearGradient(w / 2, 24, -w / 2, 24 + h);
