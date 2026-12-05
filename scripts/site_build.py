@@ -1176,6 +1176,56 @@ font-family:JBMono,monospace;font-size:11px;letter-spacing:.08em;}
 .cmeta .d{color:#41546f;}
 @media(max-width:560px){.article .sl{padding-left:32px;}ol.claims li{padding-left:34px;}}
 
+/* ---------- the article page, set for reading (owner, December 5th, 2026) ----------
+   One column, a measure of about 65 characters, a size a phone can read without
+   zooming, and generous space between paragraphs. Body copy is lighter than the
+   house grey so it holds up against the night background, and nothing a reader is
+   meant to read fades in. */
+.arthead{min-height:auto;padding-top:9vh;max-width:46rem;}
+.arthead h1{font-size:clamp(34px,5.4vw,58px);line-height:1.06;margin-top:14px;max-width:22ch;
+text-wrap:balance;letter-spacing:-.015em;}
+.arthead .tag{max-width:36rem;color:#d4dfee;text-wrap:pretty;}
+.read{max-width:36rem;margin:46px 0 8px;font-size:clamp(17.5px,1.6vw,19px);
+line-height:1.75;color:#d8e3f1;}
+.read p{margin:0 0 1.15em;text-wrap:pretty;}
+.read .lede{font-family:Fraunces,Georgia,serif;font-weight:460;font-size:1.3em;
+line-height:1.4;color:var(--snow);margin-bottom:.95em;}
+.read .openq{margin-top:1.6em;padding:2px 0 2px 18px;border-left:2px solid var(--gold);
+font-family:Fraunces,Georgia,serif;font-style:italic;font-size:1.08em;color:var(--snow);}
+.art h2{margin-top:64px;}
+.art .galhint{margin-bottom:6px;}
+.proof{max-width:40rem;margin-top:16px;border-top:1px solid var(--line);
+border-bottom:1px solid var(--line);}
+.proof summary{list-style:none;cursor:pointer;display:flex;align-items:center;
+justify-content:space-between;gap:16px;padding:18px 2px;color:var(--snow);
+font-size:17px;font-weight:600;touch-action:manipulation;}
+.proof summary::-webkit-details-marker{display:none;}
+.proof .pfo{flex:none;width:30px;height:30px;border-radius:50%;
+border:1px solid var(--line);position:relative;transition:transform .2s ease;}
+.proof .pfo::before,.proof .pfo::after{content:"";position:absolute;left:50%;top:50%;
+width:11px;height:1.6px;background:var(--gold);transform:translate(-50%,-50%);}
+.proof .pfo::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .2s ease;}
+.proof[open] .pfo::after{transform:translate(-50%,-50%);}
+.proof summary:hover .pfo{border-color:rgba(255,199,44,.55);}
+.pfnote{font-size:14.5px;color:var(--mute);margin:0 0 8px;}
+.pfsrc{padding:18px 0 14px;border-top:1px solid var(--line);}
+.pfsrc .cmeta{margin-bottom:4px;}
+.pfsrc h3{font-family:Manrope,system-ui,sans-serif;font-size:16px;font-weight:600;
+line-height:1.4;margin:0 0 8px;}
+.pfsrc h3 a.src{color:var(--blue);text-decoration:none;
+border-bottom:1px dotted rgba(90,200,240,.55);}
+.pfsrc h3 a.src:hover{border-bottom-style:solid;}
+.pfsrc ul{list-style:none;margin:0;padding:0;}
+.pfsrc li{position:relative;padding:5px 0 5px 18px;font-size:15.5px;line-height:1.55;
+color:#c6d4e6;}
+.pfsrc li::before{content:"";position:absolute;left:2px;top:.95em;width:5px;height:5px;
+border-radius:50%;background:#41546f;}
+.pfsrc li:target{color:var(--snow);}
+.pfsrc li:target::before{background:var(--gold);}
+@media(max-width:560px){.read{margin-top:34px;}.art h2{margin-top:52px;}
+.proof summary{font-size:16px;}}
+@media print{.proof .pfo{display:none;}}
+
 /* ---------- subscribe ---------- */
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);}
 .subscribe{display:flex;gap:12px;flex-wrap:wrap;max-width:560px;}
@@ -5689,6 +5739,15 @@ JS = """
     document.querySelectorAll('[data-count]').forEach(countUp);
   }
 
+  /* a link to one checked fact opens the folded record it sits in */
+  function openProof(){
+    var id = location.hash.slice(1), t = id && document.getElementById(id);
+    var d = t && t.closest && t.closest('details');
+    if (d && !d.open) { d.open = true; t.scrollIntoView(); }
+  }
+  openProof();
+  window.addEventListener('hashchange', openProof);
+
   /* deck gallery: counter, arrows, keyboard, lightbox */
   var gal = document.querySelector('.gallery');
   if (gal) {
@@ -6419,7 +6478,25 @@ def caption_paragraphs(r):
     disc = disclosure_text(r)
     if disc:
         paras.insert(0, disc)
-    return "".join(f"<p>{esc(p)}</p>" for p in paras)
+    # READ LIKE A STORY, NOT A CAPTION (owner, December 5th, 2026, "digestible and
+    # easy to read"). The first paragraph is the lede and gets set as one, and a
+    # closing question, which most decks end on, is set apart so the story lands
+    # on it instead of trailing off. A disclosure is never the lede.
+    out = []
+    for i, para in enumerate(paras):
+        cls = ""
+        if i == (1 if disc else 0) and len(paras) > 1:
+            cls = ' class="lede"'
+        elif i == len(paras) - 1 and len(paras) > 2 and para.endswith("?"):
+            cls = ' class="openq"'
+        out.append(f"<p{cls}>{esc(para)}</p>")
+    return "".join(out)
+
+
+def read_minutes(html_text):
+    """Minutes to read the story, at a relaxed 220 words a minute, never under one."""
+    words = len(re.sub(r"<[^>]+>", " ", html_text).split())
+    return max(1, round(words / 220))
 
 
 
@@ -6462,29 +6539,51 @@ def claims_html(r, site_url):
     This is the part no other newsroom in the state publishes. Every run
     already re-fetches each source and records what it proved, and that record
     is both the strongest reason to cite this site and, until now, the most
-    expensive thing it threw away. Primary documents sort first."""
+    expensive thing it threw away. Primary documents sort first.
+
+    GROUPED BY SOURCE AND FOLDED (owner, December 5th, 2026). Printed one claim
+    to a row with its source under every one, a deck's 45 claims read as a wall
+    of the same three links repeated, longer than the story above it. Each
+    source now heads its own short list, so a reader sees at a glance which
+    documents the story rests on, and the whole record sits behind one line a
+    reader opens when they want to check. Every claim keeps its own id."""
     claims = (r.get("claims") or {}).values()
     if not claims:
         return "", 0
-    rows, n = [], 0
+    groups, order, n = {}, [], 0
     for c in sorted(claims, key=lambda c: (not c.get("source_is_primary"), c.get("id", ""))):
         text, url = house(c.get("claim")), c.get("source_url")
         if not text:
             continue
         n += 1
         outlet = house(c.get("source_outlet")) or "source"
-        when = c.get("date_of_source") or ""
-        primary = bool(c.get("source_is_primary"))
-        kind = f'<span class="k{" p" if primary else ""}">{"PRIMARY" if primary else "REPORT"}</span>'
-        cite = (f'<a class="src" href="{esc(url)}" rel="nofollow noopener" target="_blank">'
-                f'{esc(outlet)}</a>' if url else f'<span class="src">{esc(outlet)}</span>')
-        meta = f'{kind}{cite}' + (
-            f'<span class="d">{esc(when)}</span>' if when else "")
-        rows.append(f'<li id="{esc((c.get("id") or "").lower())}">'
-                    f'<p>{esc(text)}</p><div class="cmeta">{meta}</div></li>')
-    if not rows:
+        key = url or outlet
+        if key not in groups:
+            groups[key] = {"url": url, "outlet": outlet,
+                           "when": c.get("date_of_source") or "",
+                           "primary": bool(c.get("source_is_primary")), "rows": []}
+            order.append(key)
+        groups[key]["rows"].append(
+            f'<li id="{esc((c.get("id") or "").lower())}">{esc(text)}</li>')
+    if not n:
         return "", 0
-    return f'<ol class="claims">{"".join(rows)}</ol>', n
+    blocks = []
+    for key in order:
+        g = groups[key]
+        kind = (f'<span class="k{" p" if g["primary"] else ""}">'
+                f'{"PRIMARY" if g["primary"] else "REPORT"}</span>')
+        cite = (f'<a class="src" href="{esc(g["url"])}" rel="nofollow noopener" target="_blank">'
+                f'{esc(g["outlet"])}</a>' if g["url"] else f'<span class="src">{esc(g["outlet"])}</span>')
+        when = f'<span class="d">{esc(g["when"])}</span>' if g["when"] else ""
+        blocks.append(f'<div class="pfsrc"><div class="cmeta">{kind}{when}</div>'
+                      f'<h3>{cite}</h3><ul>{"".join(g["rows"])}</ul></div>')
+    k = len(order)
+    summary = (f'{n} {"fact" if n == 1 else "facts"} checked against '
+               f'{k} {"source" if k == 1 else "sources"}')
+    return (f'<details class="proof"><summary><span class="pfs">{summary}</span>'
+            f'<span class="pfo" aria-hidden="true"></span></summary>'
+            f'<p class="pfnote">Each one was fetched again from its source before this deck '
+            f'shipped. Primary documents come first.</p>{"".join(blocks)}</details>'), n
 
 
 def link_claims(text, claim_ids, claims, used):
@@ -8877,11 +8976,18 @@ def deck_page(today, site_url, r, beats=()):
     slides = "".join(
         f'<img src="{RAW}/runs/{r["date"]}/slide-{i:02d}.webp" width="1080" height="1350" '
         f'alt="{esc(alts.get(i) or f"{deck_title}, slide {i} of {n_slides}")}"'
-        + (' fetchpriority="high"' if i == 1 else ' loading="lazy"') + '>'
+        # The story now leads the page, so slide one is no longer the first
+        # thing a reader sees and should not outbid the text for bandwidth.
+        + ('' if i == 1 else ' loading="lazy"') + ' decoding="async">'
         for i in range(1, n_slides + 1))
     story = caption_paragraphs(r)
-    story_html = (f'<h2 data-reveal>The story</h2>\n<div class="prose" data-reveal>{story}</div>'
-                  if story else "")
+    # The story is the article, so it comes first and it is set for reading
+    # (owner, December 5th, 2026). It used to sit under nine full-height slides,
+    # where a reader on a phone scrolled past the whole gallery before reaching
+    # a sentence of text, and it faded in on scroll like a marketing block.
+    # Reading copy never animates in, it is simply there.
+    story_html = f'<div class="read">{story}</div>' if story else ""
+    mins = read_minutes(story) if story else 0
     # The slide-by-slide retelling and the pasted sources block are both GONE
     # from the page (maintainer, 2026-07-29). They crowded the article and both
     # were redundant once "What we verified" existed, which already lists every
@@ -8895,17 +9001,17 @@ def deck_page(today, site_url, r, beats=()):
     if article_text is None:
         _, _, article_text = article_html(r)
     claims_block, n_claims = claims_html(r, site_url)
-    claims_html_block = (
-        f'<h2 data-reveal>What we verified</h2>\n'
-        f'<p class="galhint">{n_claims} CLAIMS, EACH RE-FETCHED FROM ITS SOURCE BEFORE THIS DECK '
-        f'SHIPPED</p>\n<div data-reveal>{claims_block}</div>' if claims_block else "")
-    body = f"""<div class="hero" style="min-height:auto;padding-top:9vh">
-<div class="chip kind">{esc(pretty_date(r['date'])).upper()} &middot; {r['slides']} SLIDES</div>
-<h1 style="font-size:clamp(34px,5vw,60px);margin-top:14px">{esc(r['title'])}</h1>
+    claims_html_block = (f'<h2>What we verified</h2>\n{claims_block}' if claims_block else "")
+    read_chip = f' &middot; {mins} MIN READ' if mins else ""
+    body = f"""<article class="art">
+<div class="hero arthead">
+<div class="chip kind">{esc(pretty_date(r['date'])).upper()}{read_chip}</div>
+<h1>{esc(r['title'])}</h1>
 <p class="tag">{esc(r['hook'])}</p>
 </div>
+{story_html}
 <h2>The deck</h2>
-<p class="galhint">SWIPE, SCROLL OR CLICK A SLIDE TO GO FULLSCREEN &middot; {r['slides']} SLIDES</p>
+<p class="galhint">{r['slides']} SLIDES &middot; SWIPE OR TAP ONE TO GO FULLSCREEN</p>
 <div class="gallery">{slides}</div>
 <div class="galbar">
   <button class="galbtn prev" aria-label="Previous slide">{CHEV_L}</button>
@@ -8919,13 +9025,13 @@ def deck_page(today, site_url, r, beats=()):
   <button class="galbtn lbnext" aria-label="Next slide">{CHEV_R}</button>
   <button class="galbtn lbclose" aria-label="Close">{CROSS}</button>
 </dialog>
-<div class="ctarow" data-reveal>
+<div class="ctarow">
   <a class="cta gold" href="{RAW}/runs/{r['date']}/carousel.pdf">DOWNLOAD THE PDF ({r['pdf_mb']} MB)</a>
-  <a class="cta ghost" href="../">EVERY DECK</a>
+  <a class="cta ghost" href="../">EVERY ARTICLE</a>
   {f'<a class="cta ghost" href="../../watch/{r["watch_id"]}/">VIDEO FROM THIS DATE</a>' if r.get("watch_id") else ""}
 </div>
-{story_html}
-{claims_html_block}"""
+{claims_html_block}
+</article>"""
     body += beat_line(beats, "../../", "This article is on")
     body += subscribe_html(compact=True)
     ld = {"@context": "https://schema.org", "@type": "NewsArticle",
