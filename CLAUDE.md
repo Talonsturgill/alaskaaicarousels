@@ -86,6 +86,19 @@ Alaska+AI story,
 plans every slide in forensic detail, renders bespoke code-crafted artwork,
 reviews it pixel by pixel, and delivers a post-ready Gmail draft.
 
+## Reel music rotation (owner, December 5th, 2026)
+
+"I do want you to start rotating fresh tracks and ... no two posts ever should use like the same
+track back to back." Every Alaska Reel (daily deck, agency story, weekly roundup, any one-off)
+takes its music from `scripts/deck_reel.py`, which picks through `scripts/music_log.py`: the
+longest-unplayed fresh track in `assets/reel/music/tracks.json` that differs from the previous
+Reel, recorded on the branch `claude/music-log-v1`. Never pass `--track`, never mix a Reel's audio
+by hand. Fresh tracks download at render time and must match `size_bytes`; the four local files
+are fallbacks. Every title in tracks.json is reserved in `Talonsturgill/alaska-ai-weekly`
+`config/music_reserved.json` so the film never shares a track with a Reel; add a title there
+whenever one is added here. MacLeod credit stays on every platform, Pinterest stays silent.
+Self-tests: `python3 scripts/music_log.py --selftest`, `python3 scripts/deck_reel.py --selftest`.
+
 ## Work in progress
 
 The worklog lives at `out/<date>/WORKLOG.md`. If one exists for the run you are

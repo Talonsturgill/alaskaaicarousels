@@ -121,12 +121,17 @@ python3 scripts/deck_reel.py --out <edition-scratch>/deck_reel.mp4 --copy runs/<
 
 Each slide is held long enough to read it (timed from its own words, 3.5 to 10 seconds, the cover
 3 to 5), shown still at 110 percent of the frame width with a gold progress bar above it, and
-swiped to the next. A Kevin MacLeod track under CC BY 4.0 from assets/reel/music plays under it at
-about -14 LUFS, rotated by edition date, and the last 3 seconds are an end card with the mark,
-the site and the music credit the licence requires. The whole video stays under 88 seconds.
-It changes no artwork and no slide words. Never pass the retired assets/reel/signal_bed.m4a and
-never use a music file that is not in assets/reel/music/tracks.json. Record the printed `music`
-and `credit` in social_delivery.json. Probe the file and look at one frame from each slide and
+swiped to the next. A Kevin MacLeod track under CC BY 4.0 from assets/reel/music/tracks.json plays
+under it at about -14 LUFS, and the last 3 seconds are an end card with the mark, the site and the
+music credit the licence requires. The whole video stays under 88 seconds.
+It changes no artwork and no slide words. Owner, December 5th, 2026: rotate fresh tracks and
+never use the same track on two posts in a row. deck_reel.py picks through scripts/music_log.py,
+shared by every Reel lane: the longest-unplayed fresh track that is not the previous Reel's,
+downloaded and size-checked, and records the play on the branch claude/music-log-v1. Never pass
+`--track` or `--music`, never mix a track by hand, and never use a music file that is not in
+tracks.json. Record the printed `music`, `track_id`, `music_log` and `credit` in
+social_delivery.json. If `music_log` starts with "unlogged", the Reel still ships; say so in the
+run report so the next run can fix the log. Probe the file and look at one frame from each slide and
 the end card before upload. Publish it with REST `POST /api/upload` as `media_type` `video`: Instagram as a Reel,
 Facebook as a Reel on the bound Page (the helper sets `facebook_media_type=REELS` for a deck), and
 YouTube as a Short with a plain, searchable title of about 60 characters, no colon, and the caption
