@@ -1,0 +1,221 @@
+#!/usr/bin/env python3
+"""Which licensed track every Alaska AI Reel used, so no two posts in a row share one.
+
+Owner, December 5th, 2026, by voice: "I do want you to start rotating fresh tracks and ... no two
+posts ever should use like the same track back to back." Until then deck_reel.py rotated four
+Kevin MacLeod files by edition date, so the daily deck, the agency story and the weekly roundup,
+which all render through deck_reel.py, got the SAME track whenever they shared a date, and one-off
+Reels reached for the same four files by hand (Deep Haze and Echoes of Time v2 on December 4th
+and 5th).
+
+The record is one append-only file, plays.json, on the branch claude/music-log-v1 of this
+repository, written the same way scripts/upload_post_state.py writes social delivery state:
+a commit on top of the branch tip and a normal push, so two lanes rendering at once cannot both
+win (the loser re-reads and picks again). Every lane, the daily deck, agency story, weekly
+roundup and any one-off Reel, picks through choose() below and records through record().
+
+The film (Talonsturgill/alaska-ai-weekly) draws from its own pool, and every title in
+assets/reel/music/tracks.json is listed in that repository's config/music_reserved.json, which its
+picker refuses. So a film can never share a track with a Reel, and this log only has to keep the
+Reel lanes apart from each other.
+
+Usage:
+  python3 scripts/music_log.py show                # the last plays, newest last
+  python3 scripts/music_log.py --selftest          # local Git only, no network
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import subprocess
+import sys
+import tempfile
+from datetime import datetime, timezone
+from pathlib import Path
+from uuid import uuid4
+
+REF = "refs/heads/claude/music-log-v1"
+FILE = "plays.json"
+SCHEMA = "alaska-music-log/1"
+REPO = Path(__file__).resolve().parent.parent
+KEEP = 400            # plays kept; far more than any rotation needs
+
+
+class LogUnavailable(RuntimeError):
+    """The log could not be read or written. The Reel still renders; the caller says so."""
+
+
+def _git(repo: Path, *args: str, data: bytes | None = None, check: bool = True) -> subprocess.CompletedProcess:
+    env = {**os.environ, "GIT_AUTHOR_NAME": "Talon Sturgill", "GIT_AUTHOR_EMAIL": "Talon.sturgill@gmail.com",
+           "GIT_COMMITTER_NAME": "Talon Sturgill", "GIT_COMMITTER_EMAIL": "Talon.sturgill@gmail.com",
+           "GIT_TERMINAL_PROMPT": "0"}
+    try:
+        r = subprocess.run(["git", "-C", str(repo), *args], input=data, capture_output=True,
+                           timeout=60, env=env, check=False)
+    except (OSError, subprocess.TimeoutExpired) as e:
+        raise LogUnavailable(f"git {args[0]} did not finish: {e}") from None
+    if check and r.returncode:
+        raise LogUnavailable(f"git {args[0]} failed: {r.stderr.decode(errors='replace').strip()[:300]}")
+    return r
+
+
+def read(repo: Path = REPO) -> tuple[str | None, list[dict]]:
+    """(tip commit or None, plays oldest first)."""
+    listing = _git(repo, "ls-remote", "--heads", "origin", REF).stdout.decode().strip()
+    if not listing:
+        return None, []
+    tip = listing.split("\t")[0]
+    private = "refs/music-log-read/" + uuid4().hex
+    try:
+        _git(repo, "fetch", "--quiet", "--no-tags", "--no-write-fetch-head", "origin", f"{REF}:{private}")
+        commit = _git(repo, "rev-parse", private + "^{commit}").stdout.decode().strip()
+        raw = _git(repo, "show", f"{commit}:{FILE}").stdout
+    finally:
+        r = _git(repo, "rev-parse", "--verify", "--quiet", private, check=False)
+        if r.returncode == 0:
+            _git(repo, "update-ref", "-d", private, check=False)
+    try:
+        state = json.loads(raw)
+    except ValueError:
+        raise LogUnavailable("plays.json is unreadable") from None
+    if state.get("schema") != SCHEMA or not isinstance(state.get("plays"), list):
+        raise LogUnavailable("plays.json has an unknown shape")
+    return commit or tip, state["plays"]
+
+
+def _push(repo: Path, parent: str | None, plays: list[dict]) -> bool:
+    """True when pushed, False on a compare-and-swap loss. Never forces."""
+    body = json.dumps({"schema": SCHEMA, "plays": plays[-KEEP:]}, indent=1, ensure_ascii=False) + "\n"
+    blob = _git(repo, "hash-object", "-w", "--stdin", data=body.encode()).stdout.decode().strip()
+    tree = _git(repo, "mktree", data=f"100644 blob {blob}\t{FILE}\n".encode()).stdout.decode().strip()
+    args = ["commit-tree", tree, "-m", f"music: {plays[-1]['lane']} {plays[-1]['edition']} {plays[-1]['track']}"]
+    if parent:
+        args += ["-p", parent]
+    commit = _git(repo, *args).stdout.decode().strip()
+    r = _git(repo, "push", "--porcelain", "--quiet", "--no-follow-tags", "origin", f"{commit}:{REF}", check=False)
+    if r.returncode == 0:
+        return True
+    out = r.stdout.decode(errors="replace")
+    if "[rejected]" in out or "non-fast-forward" in out or "fetch first" in out:
+        return False
+    raise LogUnavailable("push failed: " + (r.stderr.decode(errors="replace") or out).strip()[:300])
+
+
+def previous(plays: list[dict], lane: str, edition: str) -> str | None:
+    """The track of the last play that belongs to another post."""
+    for p in reversed(plays):
+        if (p.get("lane"), p.get("edition")) != (lane, edition):
+            return p.get("track")
+    return None
+
+
+def already(plays: list[dict], lane: str, edition: str) -> str | None:
+    """The track this same post already used, so a re-render keeps its music."""
+    for p in reversed(plays):
+        if (p.get("lane"), p.get("edition")) == (lane, edition):
+            return p.get("track")
+    return None
+
+
+def choose(library: list[dict], plays: list[dict], lane: str, edition: str) -> list[dict]:
+    """Every allowed track for this post, best first.
+
+    The post's own earlier track comes first (a re-render). The last other post's track is never
+    offered. Fresh tracks come before fallbacks, then the longest-unplayed first (never played
+    beats everything), ties broken by a hash of the edition so lanes don't line up.
+    """
+    last = previous(plays, lane, edition)
+    mine = already(plays, lane, edition)
+    seen = {p.get("track"): i for i, p in enumerate(plays)}
+    pool = [t for t in library if t["id"] != last]
+
+    def key(t: dict) -> tuple:
+        return (t["id"] != mine, bool(t.get("fallback")), seen.get(t["id"], -1),
+                hashlib.sha1(f"{edition}/{t['id']}".encode()).hexdigest())
+    return sorted(pool, key=key)
+
+
+def record(lane: str, edition: str, track: str, repo: Path = REPO, tries: int = 5) -> str:
+    """Append a play unless this post already holds this track. Returns 'recorded' or 'kept'.
+    Raises LogUnavailable when the log can't be written, or StaleChoice when another post took
+    this track as the newest play meanwhile."""
+    for _ in range(tries):
+        parent, plays = read(repo)
+        if already(plays, lane, edition) == track:
+            return "kept"
+        if previous(plays, lane, edition) == track:
+            raise StaleChoice(track)
+        entry = {"at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                 "lane": lane, "edition": edition, "track": track}
+        if _push(repo, parent, plays + [entry]):
+            return "recorded"
+    raise LogUnavailable("lost the compare-and-swap five times")
+
+
+class StaleChoice(RuntimeError):
+    """Another post recorded this track as the newest play between read and write."""
+
+
+def selftest() -> int:
+    ok = True
+
+    def check(cond: bool, label: str) -> None:
+        nonlocal ok
+        ok &= bool(cond)
+        print(("PASS  " if cond else "FAIL  ") + label)
+
+    lib = [{"id": x} for x in ("a", "b", "c", "d")] + [{"id": "old", "fallback": True}]
+    plays = [{"lane": "deck", "edition": "2026-12-04", "track": "a"},
+             {"lane": "agency", "edition": "2026-12-04", "track": "b"}]
+    order = [t["id"] for t in choose(lib, plays, "deck", "2026-12-05")]
+    check("b" not in order, "the last other post's track is never offered")
+    check(order[:2] in (["c", "d"], ["d", "c"]), "never-played tracks come first")
+    check(order[-1] == "old", "fallback tracks come last")
+    check(choose(lib, plays, "agency", "2026-12-04")[0]["id"] == "b", "a re-render keeps its own track")
+    check("a" not in [t["id"] for t in choose(lib, plays, "agency", "2026-12-04")],
+          "a re-render still avoids the post before it")
+    seq, ps = [], []
+    for day in range(1, 31):
+        for lane in ("deck", "agency", "roundup"):
+            pick = choose(lib, ps, lane, f"2026-12-{day:02d}")[0]["id"]
+            ps.append({"lane": lane, "edition": f"2026-12-{day:02d}", "track": pick})
+            seq.append(pick)
+    check(all(x != y for x, y in zip(seq, seq[1:])), "90 posts across three lanes, no track twice in a row")
+    check("old" not in seq, "fallbacks never play while fresh tracks are available")
+
+    with tempfile.TemporaryDirectory() as d:
+        d = Path(d)
+        subprocess.run(["git", "init", "-q", "--bare", str(d / "origin.git")], check=True)
+        for name in ("one", "two"):
+            subprocess.run(["git", "init", "-q", str(d / name)], check=True)
+            subprocess.run(["git", "-C", str(d / name), "remote", "add", "origin", str(d / "origin.git")], check=True)
+        check(read(d / "one") == (None, []), "an empty log reads as no plays")
+        check(record("deck", "2026-12-05", "a", repo=d / "one") == "recorded", "first play recorded")
+        check(record("deck", "2026-12-05", "a", repo=d / "two") == "kept", "the same post recording again is a no-op")
+        try:
+            record("agency", "2026-12-05", "a", repo=d / "two")
+            check(False, "a second post may not record the same track next")
+        except StaleChoice:
+            check(True, "a second post may not record the same track next")
+        check(record("agency", "2026-12-05", "b", repo=d / "two") == "recorded", "a clone that never read the log still appends")
+        _, got = read(d / "one")
+        check([p["track"] for p in got] == ["a", "b"], "both clones see both plays in order")
+    print("music_log selftest: " + ("PASS" if ok else "FAIL"))
+    return 0 if ok else 1
+
+
+def main() -> int:
+    if "--selftest" in sys.argv:
+        return selftest()
+    if sys.argv[1:2] == ["show"]:
+        _, plays = read()
+        for p in plays[-20:]:
+            print(f"{p['at']}  {p['lane']:<8} {p['edition']:<24} {p['track']}")
+        return 0
+    print(__doc__)
+    return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -20,24 +20,26 @@ What it does:
   margin is trimmed, never text) and does not move while it is being read. Motion happens only
   between slides, a quick slide-left, so text never shimmers.
 - A PROGRESS BAR in the brand gold above the slide shows how much is left.
-- REAL MUSIC. A Kevin MacLeod track under CC BY 4.0 from assets/reel/music, rotated by edition
-  date so consecutive days differ, faded and normalised to -14 LUFS (the level Instagram and
-  YouTube play at). The old synth hum (assets/reel/signal_bed.m4a) is retired; passing it with
-  --music is ignored.
+- REAL MUSIC. A Kevin MacLeod track under CC BY 4.0 from assets/reel/music/tracks.json, faded
+  and normalised to -14 LUFS (the level Instagram and YouTube play at). Owner, December 5th,
+  2026: "start rotating fresh tracks and ... no two posts ever should use like the same track
+  back to back." The pick goes through scripts/music_log.py, which every Reel lane shares: the
+  longest-unplayed fresh track that differs from the previous Reel, downloaded and checked
+  byte for byte against its size. The four files in assets/reel/music are fallbacks for when no
+  fresh track downloads. A re-render of the same post keeps its track. The old synth hum
+  (assets/reel/signal_bed.m4a) is retired; passing it with --music is ignored.
 - AN END CARD with the mark, the site, and the music credit the licence requires. No follow
   line (owner, December 3rd, 2026): it made the publication read like an automation.
 - It never edits the artwork and never changes a slide's words.
 
 Usage:
   python3 scripts/deck_reel.py --out reel.mp4 --copy runs/<edition>/copy.json slide-01.webp ...
-  python3 scripts/deck_reel.py --out reel.mp4 --track deep_haze slide-01.webp ...
+  python3 scripts/deck_reel.py --out reel.mp4 --lane oneoff --edition 2026-12-05-bitcoin slide-01.webp ...
   python3 scripts/deck_reel.py --selftest
 """
 from __future__ import annotations
 
 import argparse
-import datetime as dt
-import hashlib
 import json
 import re
 import shutil
@@ -119,17 +121,84 @@ def load_tracks() -> list[dict]:
     return json.loads((MUSIC_DIR / "tracks.json").read_text())["tracks"]
 
 
-def pick_track(tracks: list[dict], edition: str | None, track_id: str | None) -> dict:
+def lane_for(copy_path: Path | None, out: Path | None) -> str:
+    """deck, agency, roundup or oneoff, from where the edition lives."""
+    where = f"{copy_path or ''} {out or ''}".replace("\\", "/")
+    if "/agency/" in where:
+        return "agency"
+    if "roundup" in where:
+        return "roundup"
+    if copy_path and copy_path.parent.parent.name == "runs":
+        return "deck"
+    return "oneoff"
+
+
+def fetch(track: dict, cache: Path) -> Path | None:
+    """The track's audio on disk, or None. Local fallbacks are already here; fresh tracks are
+    downloaded from url then mirror and kept only when exactly size_bytes long."""
+    if track.get("file"):
+        p = MUSIC_DIR / track["file"]
+        return p if p.is_file() else None
+    cache.mkdir(parents=True, exist_ok=True)
+    dst = cache / f"{track['id']}.mp3"
+    want = int(track["size_bytes"])
+    if dst.is_file() and dst.stat().st_size == want:
+        return dst
+    for url in [u for u in (track.get("url"), track.get("mirror")) if u]:
+        dst.unlink(missing_ok=True)
+        origin = "/".join(url.split("/")[:3]) + "/"
+        r = subprocess.run(["curl", "-sSL", "--max-time", "120", "-A", "Mozilla/5.0", "-e", origin,
+                            "-o", str(dst), url], capture_output=True)
+        if r.returncode == 0 and dst.is_file() and dst.stat().st_size == want:
+            return dst
+        got = dst.stat().st_size if dst.is_file() else 0
+        print(f"deck_reel: {track['title']} from {url} gave {got} bytes, want {want}", file=sys.stderr)
+    dst.unlink(missing_ok=True)
+    return None
+
+
+def pick_track(tracks: list[dict], edition: str | None, track_id: str | None,
+               lane: str = "oneoff", log: bool = True, cache: Path | None = None) -> dict:
+    """The track for this post, with its audio on disk at track['path'] and the log outcome at
+    track['logged']. Never the previous Reel's track."""
+    import music_log
+    edition = edition or "undated"
+    cache = cache or REPO / ".tmp" / "reel-music"
+    plays, why = [], ""
+    if log:
+        try:
+            _, plays = music_log.read()
+        except music_log.LogUnavailable as e:
+            why = str(e)
+            print(f"deck_reel: music log unreadable ({e}); rotating without it", file=sys.stderr)
     if track_id:
-        for t in tracks:
-            if t["id"] == track_id:
-                return t
-        raise SystemExit(f"deck_reel: no track {track_id!r} in {MUSIC_DIR / 'tracks.json'}")
-    try:
-        key = dt.date.fromisoformat((edition or "")[:10]).toordinal()
-    except ValueError:
-        key = int(hashlib.sha1((edition or "deck").encode()).hexdigest(), 16)
-    return tracks[key % len(tracks)]
+        if not any(t["id"] == track_id for t in tracks):
+            raise SystemExit(f"deck_reel: no track {track_id!r} in {MUSIC_DIR / 'tracks.json'}")
+        if music_log.previous(plays, lane, edition) == track_id:
+            raise SystemExit(f"deck_reel: {track_id} was the previous Reel's track; the owner wants no "
+                             "track twice in a row. Leave --track off and let the log pick.")
+        order = [t for t in tracks if t["id"] == track_id]
+    else:
+        order = music_log.choose(tracks, plays, lane, edition)
+    misses = 0
+    for t in order:
+        if not t.get("file") and misses >= 3:
+            continue                      # three fresh downloads failed: the network is out, use a fallback
+        path = fetch(t, cache)
+        if not path:
+            misses += 0 if t.get("file") else 1
+            continue
+        chosen = {**t, "path": str(path), "logged": "off" if not log else ("unlogged: " + why if why else "")}
+        if log and not why:
+            try:
+                chosen["logged"] = music_log.record(lane, edition, t["id"])
+            except music_log.StaleChoice:
+                return pick_track(tracks, edition, track_id, lane, log, cache)
+            except music_log.LogUnavailable as e:
+                chosen["logged"] = f"unlogged: {e}"
+                print(f"deck_reel: could not record the play ({e})", file=sys.stderr)
+        return chosen
+    raise SystemExit("deck_reel: no track could be fetched, not even a local fallback")
 
 
 def credit_lines(t: dict) -> list[str]:
@@ -232,8 +301,8 @@ def build(slides: list[Path], out: Path, copy: dict | None = None, track: dict |
         holds = [first or DEFAULT_COVER] + [each or DEFAULT_HOLD] * (len(slides) - 1)
     holds = fit(holds, END_CARD)
     if track is None:
-        track = pick_track(load_tracks(), None, None)
-    bed = MUSIC_DIR / track["file"]
+        track = pick_track(load_tracks(), None, None, log=False)
+    bed = Path(track["path"]) if track.get("path") else MUSIC_DIR / track["file"]
     with tempfile.TemporaryDirectory(prefix="deck_reel_") as tmp:
         t = Path(tmp)
         frames = []
@@ -281,7 +350,8 @@ def build(slides: list[Path], out: Path, copy: dict | None = None, track: dict |
     facts = {"path": str(out), "seconds": round(dur, 2), "width": v["width"], "height": v["height"],
              "slides": len(slides), "holds": [round(h, 1) for h in holds],
              "audio": any(s["codec_type"] == "audio" for s in meta["streams"]),
-             "music": track["title"], "credit": " / ".join(credit_lines(track))}
+             "music": track["title"], "track_id": track["id"], "music_log": track.get("logged", ""),
+             "credit": " / ".join(credit_lines(track))}
     if (v["width"], v["height"]) != (W, H):
         raise SystemExit(f"deck_reel: rendered {v['width']}x{v['height']}, not {W}x{H}")
     if dur > MAX_SECONDS + 0.3:
@@ -318,7 +388,7 @@ def selftest() -> int:
                            {"headline": "x " * 6, "body": "word " * 20, "labels": ["a b c d"]},
                            {"headline": "x " * 4, "body": "word " * 60}]}
         tracks = load_tracks()
-        facts = build(slides, t / "reel.mp4", copy=copy, track=tracks[0])
+        facts = build(slides, t / "reel.mp4", copy=copy, track=next(tr for tr in tracks if tr.get("file")))
         holds = holds_from_copy(copy, 3)
         want = sum(holds) + END_CARD - TRANSITION * 3
         results.append((abs(facts["seconds"] - want) < 0.3 and facts["audio"],
@@ -330,12 +400,30 @@ def selftest() -> int:
         long = fit([COVER_MAX] + [HOLD_MAX] * 14, END_CARD)
         results.append((sum(long) + END_CARD - TRANSITION * 15 <= MAX_SECONDS + 0.01 and min(long[1:]) >= HOLD_MIN,
                         f"a fifteen-slide deck is held under {MAX_SECONDS:.0f}s without dropping below {HOLD_MIN}s"))
-        files_ok = all((MUSIC_DIR / tr["file"]).is_file() for tr in tracks)
+        local = [tr for tr in tracks if tr.get("file")]
+        fresh = [tr for tr in tracks if not tr.get("file")]
+        files_ok = all((MUSIC_DIR / tr["file"]).is_file() and tr.get("fallback") for tr in local)
+        sized = all(tr.get("url") and tr.get("mirror") and int(tr.get("size_bytes") or 0) > 3_700_000
+                    and not tr.get("fallback") for tr in fresh)
         credit_ok = all(not re.search(r"[;:\u2014]", " ".join(credit_lines(tr))) for tr in tracks)
-        results.append((files_ok, f"all {len(tracks)} music files are in assets/reel/music"))
+        ids_ok = len({tr["id"] for tr in tracks}) == len(tracks)
+        results.append((files_ok, f"all {len(local)} local fallback files are in assets/reel/music"))
+        results.append((sized and len(fresh) >= 12, f"{len(fresh)} fresh tracks each carry url, mirror and a size over 90 seconds"))
         results.append((credit_ok, "credit lines carry no colon, semicolon or em dash"))
-        days = [pick_track(tracks, f"2026-12-0{d}", None)["id"] for d in range(1, 5)]
-        results.append((len(set(days)) == len(days), "four days in a row get four different tracks"))
+        results.append((ids_ok, "track ids are unique"))
+        import music_log
+        ps, seq = [], []
+        for d in range(1, 15):
+            for lane in ("deck", "agency", "roundup"):
+                pick = music_log.choose(tracks, ps, lane, f"2026-12-{d:02d}")[0]["id"]
+                ps.append({"lane": lane, "edition": f"2026-12-{d:02d}", "track": pick})
+                seq.append(pick)
+        results.append((all(x != y for x, y in zip(seq, seq[1:])) and len(set(seq[:len(fresh)])) == len(fresh),
+                        f"{len(seq)} Reels across three lanes never repeat back to back and every fresh track plays before any repeats"))
+        offline = pick_track([dict(tr, url="https://invalid.invalid/x.mp3", mirror="https://invalid.invalid/y.mp3")
+                              if not tr.get("file") else tr for tr in tracks],
+                             "2026-12-05", None, log=False, cache=t / "cache")
+        results.append((bool(offline.get("fallback")), f"with no network a local fallback plays ({offline['title']})"))
     for ok, line in results:
         print(f"  {'ok' if ok else 'FAIL'}   {line}")
     good = all(ok for ok, _ in results)
@@ -348,8 +436,11 @@ def main() -> int:
     ap.add_argument("slides", nargs="*", type=Path)
     ap.add_argument("--out", type=Path)
     ap.add_argument("--copy", type=Path, help="the edition's copy.json, sets reading time per slide")
-    ap.add_argument("--edition", help="edition date, picks the track; defaults to the copy.json folder name")
-    ap.add_argument("--track", help="track id from assets/reel/music/tracks.json")
+    ap.add_argument("--edition", help="the post's id in the music log; defaults to the copy.json folder name")
+    ap.add_argument("--track", help="track id from assets/reel/music/tracks.json; refused if it was the previous Reel's")
+    ap.add_argument("--lane", choices=["deck", "agency", "roundup", "oneoff"],
+                    help="which lane this Reel is for; guessed from --copy and --out")
+    ap.add_argument("--no-log", action="store_true", help="previews only: pick without reading or writing the music log")
     ap.add_argument("--music", type=Path, help="retired; the old synth bed is ignored, tracks come from tracks.json")
     ap.add_argument("--follow", default=FOLLOW, help="retired; the end card carries no follow line")
     ap.add_argument("--first", type=float, help="cover seconds when there is no copy.json")
@@ -370,7 +461,8 @@ def main() -> int:
         if guess and guess.is_file():
             copy = json.loads(guess.read_text())
     edition = a.edition or (a.copy.parent.name if a.copy else (a.slides[0].parent.name if a.slides else None))
-    track = pick_track(load_tracks(), edition, a.track)
+    lane = a.lane or lane_for(a.copy, a.out)
+    track = pick_track(load_tracks(), edition, a.track, lane=lane, log=not a.no_log)
     print(json.dumps(build(a.slides, a.out, copy=copy, track=track, follow=a.follow,
                            each=a.each, first=a.first)))
     return 0

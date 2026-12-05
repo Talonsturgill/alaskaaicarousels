@@ -1,6 +1,230 @@
 {
-  "note": "Music for the deck Reel (scripts/deck_reel.py). Owner, December 2nd, 2026: the deck video needs real music. Each file is the first 100 seconds of the named Kevin MacLeod track (Echoes of Time v2 starts 12 seconds in), re-encoded to stereo AAC. The licence requires the credit wherever the video is shown, so deck_reel.py renders it on the end card of every Reel. Copies taken from the verified library in Talonsturgill/TexasAIDispatch, which downloaded them from incompetech.com.",
+  "note": "Music for every Alaska AI Reel rendered by scripts/deck_reel.py (daily deck, agency story, weekly roundup, one-offs). Owner, December 5th, 2026: rotate fresh tracks and never use the same track on two posts in a row. Fresh tracks are downloaded at render time from incompetech.com, then from the archive.org mirror item abook-music-incompetech-cc-by-4.0-b, and refused unless the file is exactly size_bytes long (sizes read from that item's file list on December 5th, 2026), so a credit can never name one track while another plays. The four files kept in this folder (first 100 seconds, copied from the verified library in Talonsturgill/TexasAIDispatch) are fallbacks, used only when no fresh track downloads. scripts/music_log.py picks the longest-unplayed track that differs from the previous Reel. Every title here is reserved in Talonsturgill/alaska-ai-weekly config/music_reserved.json so the film never shares a track with a Reel; add a title there whenever one is added here. The licence requires the credit wherever the video is shown, so deck_reel.py renders it on the end card of every Reel.",
   "tracks": [
+    {
+      "id": "cool_hard_facts",
+      "title": "Cool Hard Facts",
+      "artist": "Kevin MacLeod",
+      "source": "incompetech.com",
+      "licence": "CC BY 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+      "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Cool%20Hard%20Facts.mp3",
+      "mirror": "https://archive.org/download/abook-music-incompetech-cc-by-4.0-b/incompetech-Cool%20Hard%20Facts.mp3",
+      "size_bytes": 5592090,
+      "mood": [
+        "measured",
+        "newsy",
+        "motion-forward"
+      ]
+    },
+    {
+      "id": "covert_affair",
+      "title": "Covert Affair",
+      "artist": "Kevin MacLeod",
+      "source": "incompetech.com",
+      "licence": "CC BY 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+      "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Covert%20Affair.mp3",
+      "mirror": "https://archive.org/download/abook-music-incompetech-cc-by-4.0-b/incompetech-Covert%20Affair.mp3",
+      "size_bytes": 7769896,
+      "mood": [
+        "investigative",
+        "wry",
+        "public-records"
+      ]
+    },
+    {
+      "id": "comfortable_mystery",
+      "title": "Comfortable Mystery",
+      "artist": "Kevin MacLeod",
+      "source": "incompetech.com",
+      "licence": "CC BY 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+      "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Comfortable%20Mystery.mp3",
+      "mirror": "https://archive.org/download/abook-music-incompetech-cc-by-4.0-b/incompetech-Comfortable%20Mystery.mp3",
+      "size_bytes": 7808360,
+      "mood": [
+        "curious",
+        "investigative",
+        "light"
+      ]
+    },
+    {
+      "id": "airport_lounge",
+      "title": "Airport Lounge",
+      "artist": "Kevin MacLeod",
+      "source": "incompetech.com",
+      "licence": "CC BY 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+      "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Airport%20Lounge.mp3",
+      "mirror": "https://archive.org/download/abook-music-incompetech-cc-by-4.0-b/incompetech-Airport%20Lounge.mp3",
+      "size_bytes": 12309016,
+      "mood": [
+        "calm",
+        "grooving",
+        "easy"
+      ]
+    },
+    {
+      "id": "clear_air",
+      "title": "Clear Air",
+      "artist": "Kevin MacLeod",
+      "source": "incompetech.com",
+      "licence": "CC BY 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+      "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Clear%20Air.mp3",
+      "mirror": "https://archive.org/download/abook-music-incompetech-cc-by-4.0-b/incompetech-Clear%20Air.mp3",
+      "size_bytes": 7355998,
+      "mood": [
+        "calm",
+        "open",
+        "hopeful"
+      ]
+    },
+    {
+      "id": "bathed_in_the_light",
+      "title": "Bathed in the Light",
+      "artist": "Kevin MacLeod",
+      "source": "incompetech.com",
+      "licence": "CC BY 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+      "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Bathed%20in%20the%20Light.mp3",
+      "mirror": "https://archive.org/download/abook-music-incompetech-cc-by-4.0-b/incompetech-Bathed%20in%20the%20Light.mp3",
+      "size_bytes": 6765750,
+      "mood": [
+        "hopeful",
+        "patient",
+        "cinematic"
+      ]
+    },
+    {
+      "id": "autumn_day",
+      "title": "Autumn Day",
+      "artist": "Kevin MacLeod",
+      "source": "incompetech.com",
+      "licence": "CC BY 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+      "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Autumn%20Day.mp3",
+      "mirror": "https://archive.org/download/abook-music-incompetech-cc-by-4.0-b/incompetech-Autumn%20Day.mp3",
+      "size_bytes": 7395072,
+      "mood": [
+        "reflective",
+        "calm",
+        "patient"
+      ]
+    },
+    {
+      "id": "as_i_figure",
+      "title": "As I Figure",
+      "artist": "Kevin MacLeod",
+      "source": "incompetech.com",
+      "licence": "CC BY 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+      "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/As%20I%20Figure.mp3",
+      "mirror": "https://archive.org/download/abook-music-incompetech-cc-by-4.0-b/incompetech-As%20I%20Figure.mp3",
+      "size_bytes": 8813705,
+      "mood": [
+        "curious",
+        "light",
+        "thinking"
+      ]
+    },
+    {
+      "id": "blue_feather",
+      "title": "Blue Feather",
+      "artist": "Kevin MacLeod",
+      "source": "incompetech.com",
+      "licence": "CC BY 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+      "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Blue%20Feather.mp3",
+      "mirror": "https://archive.org/download/abook-music-incompetech-cc-by-4.0-b/incompetech-Blue%20Feather.mp3",
+      "size_bytes": 11248061,
+      "mood": [
+        "calm",
+        "light",
+        "easy"
+      ]
+    },
+    {
+      "id": "cipher2",
+      "title": "Cipher2",
+      "artist": "Kevin MacLeod",
+      "source": "incompetech.com",
+      "licence": "CC BY 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+      "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Cipher2.mp3",
+      "mirror": "https://archive.org/download/abook-music-incompetech-cc-by-4.0-b/incompetech-Cipher2.mp3",
+      "size_bytes": 9252699,
+      "mood": [
+        "investigative",
+        "technical",
+        "motion-forward"
+      ]
+    },
+    {
+      "id": "backed_vibes_clean",
+      "title": "Backed Vibes Clean",
+      "artist": "Kevin MacLeod",
+      "source": "incompetech.com",
+      "licence": "CC BY 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+      "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Backed%20Vibes%20Clean.mp3",
+      "mirror": "https://archive.org/download/abook-music-incompetech-cc-by-4.0-b/incompetech-Backed%20Vibes%20Clean.mp3",
+      "size_bytes": 9277779,
+      "mood": [
+        "grooving",
+        "modern",
+        "easy"
+      ]
+    },
+    {
+      "id": "at_launch",
+      "title": "At Launch",
+      "artist": "Kevin MacLeod",
+      "source": "incompetech.com",
+      "licence": "CC BY 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+      "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/At%20Launch.mp3",
+      "mirror": "https://archive.org/download/abook-music-incompetech-cc-by-4.0-b/incompetech-At%20Launch.mp3",
+      "size_bytes": 7533048,
+      "mood": [
+        "building",
+        "hopeful",
+        "motion-forward"
+      ]
+    },
+    {
+      "id": "calmant",
+      "title": "Calmant",
+      "artist": "Kevin MacLeod",
+      "source": "incompetech.com",
+      "licence": "CC BY 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+      "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Calmant.mp3",
+      "mirror": "https://archive.org/download/abook-music-incompetech-cc-by-4.0-b/incompetech-Calmant.mp3",
+      "size_bytes": 8164945,
+      "mood": [
+        "calm",
+        "patient",
+        "reflective"
+      ]
+    },
+    {
+      "id": "cattails",
+      "title": "Cattails",
+      "artist": "Kevin MacLeod",
+      "source": "incompetech.com",
+      "licence": "CC BY 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+      "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Cattails.mp3",
+      "mirror": "https://archive.org/download/abook-music-incompetech-cc-by-4.0-b/incompetech-Cattails.mp3",
+      "size_bytes": 6365435,
+      "mood": [
+        "light",
+        "warm",
+        "acoustic"
+      ]
+    },
     {
       "id": "deep_haze",
       "file": "deep_haze.m4a",
@@ -9,7 +233,12 @@
       "source": "incompetech.com",
       "licence": "CC BY 4.0",
       "licence_url": "https://creativecommons.org/licenses/by/4.0/",
-      "mood": ["measured", "investigative", "motion-forward"]
+      "mood": [
+        "measured",
+        "investigative",
+        "motion-forward"
+      ],
+      "fallback": true
     },
     {
       "id": "sincerely",
@@ -19,7 +248,12 @@
       "source": "incompetech.com",
       "licence": "CC BY 4.0",
       "licence_url": "https://creativecommons.org/licenses/by/4.0/",
-      "mood": ["calm", "grooving", "public-records"]
+      "mood": [
+        "calm",
+        "grooving",
+        "public-records"
+      ],
+      "fallback": true
     },
     {
       "id": "echoes_of_time_v2",
@@ -29,7 +263,12 @@
       "source": "incompetech.com",
       "licence": "CC BY 4.0",
       "licence_url": "https://creativecommons.org/licenses/by/4.0/",
-      "mood": ["cinematic", "patient", "hopeful"]
+      "mood": [
+        "cinematic",
+        "patient",
+        "hopeful"
+      ],
+      "fallback": true
     },
     {
       "id": "thinking_music",
@@ -39,7 +278,12 @@
       "source": "incompetech.com",
       "licence": "CC BY 4.0",
       "licence_url": "https://creativecommons.org/licenses/by/4.0/",
-      "mood": ["curious", "wry", "investigative"]
+      "mood": [
+        "curious",
+        "wry",
+        "investigative"
+      ],
+      "fallback": true
     }
   ]
 }
