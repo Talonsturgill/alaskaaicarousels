@@ -2317,7 +2317,9 @@ that argument was typed by hand.
    clear of its nearest neighbour, so a smooth ramp keeps its ends and is
    never called a plateau. It also WARNs when an undeclared frame sits within
    3 L* of the declared peak and the declared peak is the measured peak (the
-   peak ties). The same reading is the `tonal_arc` row
+   peak ties), and (2026-12-04) when one 8 L* band holds all but two frames
+   (the plateau: two lifted frames over seven in one tone, which the critic
+   named on 2026-12-01 and 12-02 while every other rule passed). The same reading is the `tonal_arc` row
    of gate_status.py, PASS or WARN and never FAIL. Cause e was named on all six
    decks of that week, and on 2026-10-02 the declared lit peak measured fifth
    of nine. Mean lightness can't see warmth or one lit object on a dark frame,

@@ -4044,6 +4044,22 @@
       "verification": "node tests/field_sampler_verify.mjs HOLDS, all prior checks unchanged plus 'one-row lattice is a 1D curve': cols x 1 (bspline and monotone) and 1 x rows match the duplicated-row 2D field to 2.8e-14 with y gradient 0; git HEAD's akpost.js is BROKEN on it (threw). akpost_verify and akpost_grain_lattice_verify hold. 2D fields take the same path as before (j clamps to 0 only when rows is 1). No.126's 9 slides and examples/demo-deck re-rendered with qa: no new fail.",
       "rollback": "revert the upgrade(2026-11-27) commit",
       "commit": "cf3578df6"
+    },
+    {
+      "run_date": "2026-12-04",
+      "kind": "fix",
+      "area": "scripts",
+      "change": "tonal_arc_check.py WARNs a plateau when one 8 L* window holds all but two frames of a sheet of six or more, naming the frames on the band, the ones standing out and how many must move; it stays a census (WARN, never FAIL) and does not double-warn a sheet already called one tone under a spike. Phase 10's tonal census paragraph names the new rule.",
+      "trigger": "week_digest 2026-12-04: the flow critic's cross-frame cause e (no tonal arc) on 5 of 6 runs, 27 frames, while tonal_arc_check PASSED all five shipped sheets; queue item 2026-12-04 (No.132's eight frames within 11 L* before the round-3 lift). The shape every existing rule passed: two lifted frames over seven in one tone, so no spike and a wide span (2026-12-02 'six frames at L* 11 to 18 in one navy', 2026-12-01 'first half one long dark stretch').",
+      "files": [
+        "scripts/tonal_arc_check.py",
+        "prompts/routine_instructions.md",
+        "config/machine_pass.json",
+        "knowledge/MACHINE_QUEUE.md"
+      ],
+      "verification": "python3 scripts/tonal_arc_check.py --self-test: 22/22 (5 new: 12-02 and 12-01 measured sheets WARN plateau 7 of 9, 12-04 pre-lift WARNs once, 12-04 as shipped and a stepped arc stay clean; the 17 prior cases unchanged). On shipped runs: runs/2026-12-02 and runs/2026-12-01 were PASS at HEAD and now WARN plateau 7 of 9; runs/2026-12-04 still PASS. Calibration over the 20 decks with a flow review, 2026-11-05 to 2026-12-04: the census now warns on 4 of the 15 the critic named e (11-22, 11-24, 12-01, 12-02; was 1, 11-24) and newly on 1 of 5 unnamed (11-15, 8 of 9 inside 8 L*); a 10 L* window was tried and rejected (3 of 5 unnamed decks fired). Engine unchanged; out/2026-12-04's 9 slides re-rendered (9 OK, 0 errors) and qa'd (0 fails, same warn classes as shipped) and examples/demo-deck rendered and qa'd (4 OK, 0 fails).",
+      "rollback": "revert the upgrade(2026-12-04) commit",
+      "commit": "pending"
     }
   ],
   "scan_log": [
@@ -4620,6 +4636,13 @@
       "searches": "3 searches (three.js reverse depth buffer; polygonOffset decal practice; reversed-Z 24-bit vs float precision), 2 fetches (the three.js reverse-depth example, 404; the three.js forum log-depth thread), 1 measurement in the engine's Chromium 158: EXT_clip_control true, DEPTH_BITS 24, SwiftShader; the committed r170 carries reverseDepthBuffer",
       "found": "(1) polygonOffset (factor scales with slope, units constant) is the decal remedy; values vary by scene and -1/-1 is a sane start (https://developer.mozilla.org/en-US/docs/Web/API/WebGLRenderingContext/polygonOffset, https://discourse.threejs.org/t/fighting-with-decal-z-fighting-i-have-found-a-solution-but-i-cannot-understand-how-to-implement-it/74691). (2) Reversed-Z is in r170 as reverseDepthBuffer, a strict improvement over log depth where EXT_clip_control exists (https://discourse.threejs.org/t/beware-of-logarithmic-depth-buffer-it-can-degrade-scene-performance/88495/10, https://discourse.threejs.org/t/reversedepthbuffer-works-instead-of-reverseddepthbuffer/90954); with a 24-bit fixed canvas depth it is about a 2x gain (https://www.reedbeta.com/blog/depth-precision-visualized/). (3) No precision setting fixes an exact coincidence.",
       "outcome": "applied (1) and (3) as the remedy text of the 2026-11-27 akthree coplanar entry; parked (2) in knowledge/FIELD_NOTES.md '2026-11-27, No.126, weekly machine pass' with its unblock condition"
+    },
+    {
+      "run_date": "2026-12-04",
+      "focus": "none: the frontier scan was skipped by the showrunner's direction for an unattended pass held to a modest scope; the time went to measuring the week's recurring themes against the shipped runs (tonal plateau calibration over 20 decks, a lower-third detail census over 310 frames, the 51 busy-art warns)",
+      "searches": "0 searches, 0 fetches",
+      "found": "nothing from outside this week",
+      "outcome": "nothing"
     }
   ]
 }
