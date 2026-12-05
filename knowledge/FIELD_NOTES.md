@@ -9817,3 +9817,9 @@ refuses a plain WebFetch from this container (HTTP 403), same as
 - A SHARED SPINE NEEDS SEAM MATHS ON THE MACRO FRAME. The breather's zoomed tape had to blend its centreline and width back to the helper at both edges, and a big swell then read as a mound.
 - RE-PROBE AFTER EVERY LIGHT CHANGE. Two QA fails this run were stale contact rects after a pool or position moved, never a missing shadow.
 - ONE CRAFT CYCLE MOVES ART HALF A POINT. Hatch ramps, rim edges and a tilted card took art from 7 to 7.5; the breather's empty two-thirds is the next lever.
+
+## 2026-12-04 (No.132, The Berth Is Booked. The Ship Isn't.)
+- CHECK THE DEM'S BOUNDS BEFORE A VIEW. 05 shipped two critic rounds with a black strip that was the view running 0.05 degrees past the Cook Inlet DEM.
+- OPEN-AIR GEOGRAPHY DECKS RUN DARK BY DEFAULT. Eight of nine frames sat inside 11 L* until the flow critic asked for a rose cobalt lift on the maps; plan the tonal steps in the CRAFT PLAN, not after.
+- A WATER NORMAL MAP IS A ONE-KNOB TRAP. Too strong reads as gravel; stretched repeats at under 0.1 strength read as wind on water.
+- LIGHTS ON A STREET LATTICE READ AS A CITY. 06's 900 lights went from a blob to Anchorage when snapped to an 11 px jittered grid on land below 120 m.

@@ -1,0 +1,149 @@
+{
+  "run_date": "2026-12-04",
+  "carousel_no": 132,
+  "effort": "medium",
+  "date_note": "Woke 2026-12-05T06:05Z, Anchorage date 2026-12-04 (Friday), run_guard CLEAR.",
+  "revision_rounds": 4,
+  "social_preflight": {
+    "users": "ok, alaska_ai bound: FB page 2003130316607965, LinkedIn urn:li:organization:117084989, X @alaskaaihq, all reauth_required false",
+    "pins": "no selected_page_id on either pin (null), helper supplies bound pages",
+    "tiktok": "PUBLIC_TO_EVERYONE available",
+    "connected": {
+      "bluesky": "CONNECTED",
+      "threads": "CONNECTED",
+      "pinterest": "CONNECTED board 257760847362320801",
+      "telegram": "CONNECTED",
+      "discord": "NOT_CONNECTED no Discord account on profile alaska_ai"
+    },
+    "state_branch": "initialized ok"
+  },
+  "yesterday_scheduled": "Yesterday's scheduled posts (edition 2026-12-03)\nbluesky seg0: PUBLISHED, post at://did:plc:qmjleblqesqyyztvntdgvemh/app.bsky.feed.post/3n3vjizr7cr2y, https://bsky.app/profile/alaskaai.bsky.social/post/3n3vjizr7cr2y, job e4e6dd480cfa49a8a6c7127acd1fdc12\nfacebook seg0: PUBLISHED, post 1844065650075716, https://www.facebook.com/reel/1844065650075716, job ab00fa2177e14c87b0b699ee40c963c8\ninstagram seg0: PUBLISHED, post 18445559206181050, https://www.instagram.com/reel/DgjKD15BZMQ/, job c5878224989b4618827eb28f05b4a8fb\nlinkedin seg0: PUBLISHED, post urn:li:ugcPost:7534715772078686209, https://www.linkedin.com/feed/update/urn:li:ugcPost:7534715772078686209/, job e7456b72bc7640ce9115b355a6a4c60b\npinterest seg0: PUBLISHED, post 257760778670988965, https://alaskaaihq.com/archive/2026-12-03/, job 2d9081e49f184d44aad8f09f8272f4ec\ntelegram seg0: PUBLISHED, post 14, https://t.me/alaskaaihq/14, job f4c3e017c1144511a38369a05d3762da\nthreads seg0: PUBLISHED, post 17990129697088932, https://www.threads.com/@alaskaai_/post/DgiMVpwjCHV, job b6740350dac94862abb8de63e19cd039\ntiktok seg0: PUBLISHED, post 7715664754894736654, https://www.tiktok.com/@alaskaai_/video/7715664754894736654, job b059a4585b1948059900c5d7fd8cf0ee\nx seg0: PUBLISHED, post 2128957539358237089, https://x.com/alaskaaihq/status/2128957539358237089, job 7bc4f2cdfd9f4788b09edfa4692ea28d\nx seg1: UNKNOWN, post None, , error x_unknown_outcome: X did not confirm whether the post was created (X answered HTTP 201 without a post id). It may already be published: che, job 49373b7d0e5d40eeb8c362846608d9ad\nx seg2: PUBLISHED, post 2128934883070201955, https://x.com/alaskaaihq/status/2128934883070201955, job 0ff1edb3ef884c2b8c9dc5db691fc82c\nx seg3: PUBLISHED, post 2128980179208794415, https://x.com/alaskaaihq/status/2128980179208794415, job 21216ce27c0b4109977fb8a36030108d\nyoutube seg0: PUBLISHED, post o9bCKC9ZdX4, https://www.youtube.com/watch?v=o9bCKC9ZdX4, job 208355ac416e42d492d5b27100cca2ce\nlinkedin website comment: PUBLISHED, comment 7534715861237026816 on urn:li:ugcPost:7534715772078686209, author urn:li:organization:117084989, text matches the manifest\n",
+  "phases": {
+    "wake": {
+      "state": "done",
+      "artifacts": [
+        "out/2026-12-04/plan.md",
+        "out/2026-12-04/run_state.json"
+      ]
+    },
+    "craft_refresh": {
+      "state": "done",
+      "note": "1 search, nothing new for FIELD_NOTES"
+    },
+    "research": {
+      "state": "done",
+      "artifacts": [
+        "out/2026-12-04/scout_ABCF.md",
+        "out/2026-12-04/scout_D.md",
+        "out/2026-12-04/scout_E.md",
+        "out/2026-12-04/scout_merge.md"
+      ]
+    },
+    "claims": {
+      "state": "done",
+      "artifacts": [
+        "out/2026-12-04/claims.json"
+      ],
+      "note": "44 verified (42 lead, 2 runner-up), 22 primary, 2 killed; 7 fetches, one per URL; claims_check PASS"
+    },
+    "docket": {
+      "state": "done",
+      "note": "worklist budget raised to 10 (deferred list non-empty on consecutive days): 10 items refreshed, Bradley Lake solicitation reopened to December 30th (FR 2026-24651); bill summaries current (15 of 15); bills moved empty, failed empty; watch.json failed empty; agency_watch candidates empty, failed empty; ask payload headroom 2,708 bytes (under 5,000, flagged); mobile_docket_map and docket_ask PASS"
+    },
+    "gas_watch": {
+      "state": "done",
+      "artifacts": [
+        "out/2026-12-04/cron_health.json",
+        "out/2026-12-04/gaswatch_health.json"
+      ],
+      "note": "CRON HEALTH PASS; GAS WATCH LIVE PASS (61.8 percent, read 2026-12-04, 122 days); SITE SIGN-OFF PASS 333 pages 18 checks on pre-build docs; gas watch pagecheck PASS. Re-run after Phase 11 build."
+    },
+    "views": {
+      "state": "done",
+      "artifacts": [
+        "out/2026-12-04/view_scorecard.txt"
+      ],
+      "note": "EXPLOIT day; number hook wins (1.44x)"
+    },
+    "selection": {
+      "state": "done",
+      "artifacts": [
+        "out/2026-12-04/selection.md"
+      ]
+    },
+    "directors_room": {
+      "state": "done",
+      "artifacts": [
+        "out/2026-12-04/storyboard.md",
+        "out/2026-12-04/selection.md",
+        "out/2026-12-04/treatment_cartographer.md"
+      ],
+      "note": "lenses field-documentarian, cartographer, historian-of-the-future; synthesis recorded; dossier_check PASS 9/9"
+    },
+    "copy": {
+      "state": "done",
+      "artifacts": [
+        "out/2026-12-04/caption.txt",
+        "out/2026-12-04/copy.json",
+        "out/2026-12-04/caption_report.json"
+      ],
+      "note": "caption room A (SECOND PERSON STAKE/ZOOM) vs B (DEFINITION SUBVERSION/COUNTDOWN); critic picked B with one fix; caption_check PASS with --copy"
+    },
+    "art_build": {
+      "state": "done",
+      "artifacts": [
+        "out/2026-12-04/slides",
+        "out/2026-12-04/render"
+      ],
+      "note": "9 slides; qa WARN 0 fails; bespoke median 0.101, drawn share 68%"
+    },
+    "scoring": {
+      "state": "done",
+      "artifacts": [
+        "out/2026-12-04/score_report.json"
+      ],
+      "note": "8.49 then 8.56 after the craft cycle (art 6.5 to 6.8), threshold 7.7 at round 4"
+    },
+    "upgrade": {
+      "state": "done",
+      "note": "weekly pass: tonal_arc_check plateau warn (2aa1492e6); first attempt stalled on a permission prompt and was stopped"
+    },
+    "gmail": {
+      "state": "pending"
+    },
+    "social": {
+      "state": "pending"
+    },
+    "retro": {
+      "state": "done",
+      "artifacts": [
+        "out/2026-12-04/automation_retro.md"
+      ]
+    },
+    "pixel_review": {
+      "state": "done",
+      "note": "2 pixel rounds, all frames revised"
+    },
+    "flow_review": {
+      "state": "done",
+      "artifacts": [
+        "out/2026-12-04/flow_review.json"
+      ],
+      "note": "round 3, tonal lift on 02/03/05, 06 body trimmed"
+    },
+    "assemble": {
+      "state": "done"
+    },
+    "ship": {
+      "state": "done",
+      "note": "runs/2026-12-04 copied, images converted, site built, site_fresh OK, gate --require 0 fails"
+    }
+  },
+  "social_feedback": {
+    "action": null,
+    "status": "none",
+    "note": "read_social_feedback returned []"
+  },
+  "site_signoff": "PASS, 335 pages, 18 checks",
+  "gaswatch_pagecheck": "PASS"
+}

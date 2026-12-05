@@ -84,6 +84,8 @@ TOP_N = 2           # a declared peak (or darkest) may sit this far from the ext
 FLAT_SPAN = 8.0     # a sheet whose frames span less than this many L* reads as one tone
 MID_SPAN = 12.0     # with any spike set aside, the rest span under this; also the spike's own clearance
 MID_MIN_FRAMES = 6  # ... read only on a sheet of at least this many frames
+PLATEAU_WIN = FLAT_SPAN  # an L* window this wide that holds ...
+PLATEAU_SPARE = 2   # ... all but this many frames is a plateau, wherever the extremes sit
 SHEET_W, SHEET_H = 216, 270
 
 ARC_RE = re.compile(r"^\s*[-*]?\s*Tonal arc:\s*(\S.*)$", re.M | re.I)
@@ -218,6 +220,7 @@ def judge(line, L):
     top_spike = len(order) > 2 and L[order[0]] - L[order[1]] >= MID_SPAN
     bot_spike = len(order) > 2 and L[order[-2]] - L[order[-1]] >= MID_SPAN
     mids = order[(1 if top_spike else 0):(len(order) - 1 if bot_spike else len(order))]
+    under_spike = False
     if span >= FLAT_SPAN and len(order) >= MID_MIN_FRAMES and (top_spike or bot_spike) and len(mids) >= 2:
         m_hi, m_lo = L[mids[0]], L[mids[-1]]
         if m_hi - m_lo < MID_SPAN:
@@ -229,6 +232,41 @@ def judge(line, L):
                         % (" and ".join("%02d (L* %.1f)" % (n, L[n]) for n in aside), len(mids), m_lo, m_hi,
                            m_hi - m_lo, MID_SPAN, "one exception" if len(aside) == 1 else "two exceptions",
                            mids[0], mids[-1]))
+            under_spike = True
+    # THE PLATEAU (2026-12-04 weekly pass). The two rules above read the sheet's
+    # extremes, so two lifted frames hide seven that sit in one tone: no frame is a
+    # spike and the full span passes. In the week to December 4th the flow critic
+    # named cause e across frames on five of six decks, and this census PASSED all
+    # five: 2026-12-02 "six frames at L* 11 to 18 in one navy" (7 of 9 frames inside
+    # 8 L*, the two lifts 06 and 02 at 27 and 32), 2026-12-01 "first half one long
+    # dark stretch" (7 of 9 at 10 to 16 under a 43 peak), and 2026-12-04 before its
+    # round-3 lift (01 21, 02 to 05 16, 06 18, 07 and 08 14, 09 11: 7 of 8 off-peak
+    # frames inside 8 L*). The rule: some window of PLATEAU_WIN L* holds all but
+    # PLATEAU_SPARE frames. Calibrated on the 20 shipped decks with a flow review,
+    # 2026-11-05 to 2026-12-04 (per-deck counts in the upgrades ledger entry): it fires on 5,
+    # the critic named cause e on 4 of them (11-22, 11-24, 12-01, 12-02; 11-24 already
+    # warned), and the one it fires on unnamed (11-15, 8 of 9 inside 8 L*) is a
+    # plateau by the same numbers. It misses decks whose cause e was temperature or
+    # a trough, which mean L* can't see; the critic stays the judge of those.
+    n = len(order)
+    if span >= FLAT_SPAN and n >= MID_MIN_FRAMES and not under_spike:
+        vals = sorted(L.values())
+        best_lo, best_k = vals[0], 0
+        for v in vals:
+            k = sum(1 for w in vals if v <= w <= v + PLATEAU_WIN)
+            if k > best_k:
+                best_lo, best_k = v, k
+        if best_k >= n - PLATEAU_SPARE:
+            on = sorted(k for k in L if best_lo <= L[k] <= best_lo + PLATEAU_WIN)
+            off = sorted(k for k in L if k not in on)
+            need = best_k - (n - PLATEAU_SPARE - 1)
+            warns += 1
+            msgs.append("[WARN] plateau: %d of %d frames (%s) sit inside L* %.1f to %.1f, one tone "
+                        "with %s standing out. Move at least %d of them clear of that band, "
+                        "toward the arc the line declares"
+                        % (best_k, n, ", ".join("%02d" % k for k in on), best_lo,
+                           max(L[k] for k in on), ", ".join("%02d" % k for k in off) or "nothing",
+                           need))
     # A PEAK THAT TIES (2026-10-16 weekly pass). The peak census passes a declared
     # frame that is brightest by a hair; on 2026-10-15 the critic's cause e was
     # "04 and 08 tie at L* 36" on a sheet this check passed (04 36.0, 08 34.3). A
@@ -324,6 +362,29 @@ def self_test():
        d == {6, 9}, (p, d))
     p, d = declared("the lit peak on 05, low on 07, the darkest close on 09")
     ok("'low' is ignored when a darkest word is present", d == {9}, (p, d))
+
+    # THE PLATEAU (2026-12-04): the shipped sheets, measured L* per frame.
+    def sheet(vals):
+        return {i: float(v) for i, v in enumerate(vals, 1)}
+    line02 = ("cool on 01, the brightest frame is the fogged macro on 02, down through 03, "
+              "the darkest frame is the meter on 05, the socket plate lifts on 06, a quiet close on 09")
+    v, msgs, _ = judge(line02, sheet([17.9, 32.0, 17.3, 13.8, 11.4, 27.2, 17.7, 12.9, 12.2]))
+    ok("2026-12-02 (critic: six frames at L* 11 to 18 in one navy) WARNS plateau, 7 of 9",
+       v == "WARN" and any("[WARN] plateau: 7 of 9" in m for m in msgs), msgs)
+    line01 = ("dark and quiet 01 to 03, the brightest frame is the paper frottage on 07, then the "
+              "darkest frame on 08, and a lit close on 09")
+    v, msgs, _ = judge(line01, sheet([15.0, 13.1, 12.2, 9.9, 25.0, 10.1, 43.1, 10.3, 16.1]))
+    ok("2026-12-01 (critic: first half one long dark stretch) WARNS plateau under a 43 peak",
+       v == "WARN" and any("[WARN] plateau" in m for m in msgs), msgs)
+    line04 = "a dark cool dawn on 01, the lit peak on 04, the darkest close on 09"
+    v, msgs, _ = judge(line04, sheet([21, 16, 16, 65, 16, 18, 14, 14, 11]))
+    ok("2026-12-04 before its round-3 lift WARNS (one plateau warn, not two)",
+       v == "WARN" and sum(1 for m in msgs if "plateau" in m) == 1, msgs)
+    v, msgs, _ = judge(line04, sheet([20.9, 27.9, 29.1, 64.9, 22.9, 17.9, 14.0, 13.9, 10.9]))
+    ok("2026-12-04 as shipped, after the lift, has no plateau",
+       not any("plateau" in m for m in msgs), msgs)
+    v, msgs, _ = judge(line04, sheet([12, 20, 28, 60, 44, 36, 26, 18, 9]))
+    ok("a stepped arc has no plateau", v == "PASS", msgs)
 
     with tempfile.TemporaryDirectory() as td:
         root = Path(td)

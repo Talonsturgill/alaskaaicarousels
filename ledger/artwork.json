@@ -4897,6 +4897,48 @@
     "weighted_total": 8.54,
     "artwork": 7.5
    }
+  },
+  {
+   "run_date": "2026-12-04",
+   "carousel_no": 132,
+   "slide_count": 9,
+   "hero_structure": "NEW: ONE INLET, ONE DECEMBER DAY: open-air Cook Inlet geography from the real DEM (PBR Nikiski terminal at dawn 01, hachure plan map 02, white-line engraving with area-true discs 03, GPU heightfield vista 04, streamline water with a phantom lane 05, stipple relief with 900 counted lights 06, hatched record chart 07, contour foothills with the JBER ring 08, aurora over Susitna 09)",
+   "atmosphere": "NEW: A SUN ARC ACROSS ONE DAY (dawn rose 01, rose cobalt maps 02-03, pearl noon 04, steel afternoon 05, sodium dusk 06, blue hour 08, aurora night 09)",
+   "depth_technique": "three.js PBR (01, 04), DEM hachure (02), white-line engraving (03), streamlines (05), blue-noise stipple (06), drafting hatch bars (07), d3 contours (08), DEM horizon profile with mirrored aurora (09)",
+   "line_voice": "cartographer",
+   "continuity_device": "the sun-arc glyph in the fixtures (AKDAY), one day from dawn to aurora",
+   "continuity_devices": [
+    "sun-arc glyph",
+    "phantom-ice dashes for what exists only on paper",
+    "gold for signed gas"
+   ],
+   "hook_archetype": "NEW: THE RESERVED EMPTY BERTH (price of an absence)",
+   "palette_family": "NEW: SILT, SEA SMOKE AND ALPENGLOW (silt teal #2F4A50 to #7F96A0, sea smoke #A9B4BD, alpenglow #E3967A, sodium #E8913E, phantom ice #5AC8F0, signed gas #FFC72C)",
+   "type_pairing": "Fraunces 600 + Manrope 500/700, JetBrains Mono fixtures",
+   "narrative_structure": "price of an empty berth, three agreements in three places, the field traded, the inlet then and now, the booked terminal, the bill, every date on paper, the JBER sites, one dated ask",
+   "variance_dials": {
+    "design_variance": 5,
+    "visual_density": 4,
+    "type_temperature": 4
+   },
+   "techniques": [
+    "GPU PBR Scene (akthree)",
+    "DEM hachure",
+    "white-line engraving",
+    "GPU heightfield",
+    "streamline field",
+    "blue-noise stipple",
+    "drafting hatch",
+    "d3 contours",
+    "DEM horizon profile"
+   ],
+   "new_techniques_logged": [
+    "NEW: shared deck furniture helper AKDAY (fixtures with a sun-arc glyph, plan projection, cached Cook Inlet DEM)"
+   ],
+   "scores": {
+    "weighted_total": 8.56,
+    "artwork": 6.8
+   }
   }
  ]
 }

@@ -1,0 +1,84 @@
+{
+  "round": 3,
+  "verdict": "revise",
+  "score_0_10": 7.0,
+  "junctions": {
+    "1-2": "strong",
+    "2-3": "strong",
+    "3-4": "weak",
+    "4-5": "weak",
+    "5-6": "strong",
+    "6-7": "weak",
+    "7-8": "none",
+    "8-9": "strong"
+  },
+  "major": [
+    "01 berth and leader clipped by left edge",
+    "03/04 camera move does not read as same inlet",
+    "05-08 four text heavy frames; trim 06 body and 08 by a sentence",
+    "01 and 04 GPU frames read as a different deck"
+  ],
+  "predicted_bail_point": {
+    "slide": 7
+  },
+  "craft": {
+    "predicted_artwork_score": 6.5,
+    "weakest_frames": [
+      {
+        "slide": 6,
+        "cause": "b"
+      },
+      {
+        "slide": 1,
+        "cause": "c"
+      },
+      {
+        "slide": 3,
+        "cause": "c"
+      },
+      {
+        "slide": 9,
+        "cause": "b"
+      },
+      {
+        "slide": 5,
+        "cause": "d"
+      }
+    ],
+    "cross_frame": [
+      {
+        "cause": "e",
+        "slides": [
+          1,
+          2,
+          3,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "fix": "lift 02/03 to L* 26-30 rose, 05 to 24 steel"
+      },
+      {
+        "cause": "d",
+        "slides": [
+          2,
+          5
+        ]
+      },
+      {
+        "cause": "a",
+        "slides": [
+          2,
+          3,
+          5,
+          8,
+          9
+        ],
+        "what": "AKPOST.reserve pad"
+      }
+    ],
+    "masterful_depth_frame": 4
+  }
+}

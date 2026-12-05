@@ -1,0 +1,56 @@
+{
+  "run_dir": "out/2026-12-04",
+  "render_report": "out/2026-12-04/render/render_report.json",
+  "aggregates_file": "out/2026-12-04/aggregates.json",
+  "detected": 4,
+  "declared": 4,
+  "detections": [
+    {
+      "slide": 2,
+      "kind": "count",
+      "fragment": "THREE AGREEMENTS",
+      "at": 14,
+      "text": "DECEMBER 3RD, THREE AGREEMENTS",
+      "n": 3,
+      "subject": "agreements"
+    },
+    {
+      "slide": 6,
+      "kind": "count",
+      "fragment": "90,000 members",
+      "at": 95,
+      "text": "A Chugach spokesperson put it at about $25 on an average residential bill. Chugach has roughly 90,000 members.",
+      "n": 90000,
+      "subject": "members"
+    },
+    {
+      "slide": 6,
+      "kind": "count",
+      "fragment": "100 MEMBERS",
+      "at": 12,
+      "text": "EACH LIGHT, 100 MEMBERS",
+      "n": 100,
+      "subject": "members"
+    },
+    {
+      "slide": 7,
+      "kind": "duration",
+      "fragment": "10 YEARS",
+      "at": 16,
+      "text": "KENAI LNG ROOM, 10 YEARS",
+      "n": 10,
+      "unit": "years"
+    }
+  ],
+  "not_rederived": [
+    {
+      "slide": 6,
+      "text": "EACH LIGHT, 100 MEMBERS",
+      "note": "the drawing's ratio: 900 drawn lights for roughly 90,000 members (C24), one light per 100 members, counted by the frame's own assertion"
+    }
+  ],
+  "subsets": [],
+  "fails": [],
+  "warns": [],
+  "verdict": "PASS"
+}
