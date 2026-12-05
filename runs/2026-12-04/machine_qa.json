@@ -1,0 +1,199 @@
+{
+  "slides": [
+    {
+      "file": "slide-01.html",
+      "fails": [],
+      "warns": [
+        "curved surface shades as flat bands: mesh 14 (LatheGeometry) has 64 of 897 corner positions where neighbouring faces' normals step by up to 10.4 degrees, so every curve and bevel segment catches the light as its own flat facet (No.118 02's banded bore walls, two critic rounds). Call AKT.creaseNormals(geometry, 40) on it before it is rendered (AKT.extrude does by default); if the facets are meant, set userData.faceted = true",
+        "curved surface shades as flat bands: mesh 16 (LatheGeometry) has 64 of 897 corner positions where neighbouring faces' normals step by up to 10.4 degrees, so every curve and bevel segment catches the light as its own flat facet (No.118 02's banded bore walls, two critic rounds). Call AKT.creaseNormals(geometry, 40) on it before it is rendered (AKT.extrude does by default); if the facets are meant, set userData.faceted = true",
+        "curved surface shades as flat bands: mesh 18 (LatheGeometry) has 64 of 897 corner positions where neighbouring faces' normals step by up to 10.4 degrees, so every curve and bevel segment catches the light as its own flat facet (No.118 02's banded bore walls, two critic rounds). Call AKT.creaseNormals(geometry, 40) on it before it is rendered (AKT.extrude does by default); if the facets are meant, set userData.faceted = true",
+        "coplanar faces z-fight: mesh 12 (BoxGeometry #ffffff) and mesh 25 (CylinderGeometry #3a454c) both have a flat face on the same -y plane over 1 of the smaller face, so the depth test dithers the two colours into streaks or speckle that critics read as texture (No.126 08's stripe 'dithers into streaks'). Move one face off the plane by about 0.5 percent of the object (outboard for a decal), or give the decal's material polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1; if the flush faces are meant, set userData.coplanar = true on one mesh",
+        "coplanar faces z-fight: mesh 63 (CylinderGeometry #3a454c) and mesh 73 (CylinderGeometry #3a454c) both have a flat face on the same -y plane over 0.05 of the smaller face, so the depth test dithers the two colours into streaks or speckle that critics read as texture (No.126 08's stripe 'dithers into streaks'). Move one face off the plane by about 0.5 percent of the object (outboard for a decal), or give the decal's material polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1; if the flush faces are meant, set userData.coplanar = true on one mesh",
+        "outside safe zone: 'KENAI LNG, NIKISKI' at 80,150 940x33 (margin 80px)",
+        "outside safe zone: '$54 million a year for LNG terminal spac' at 80,205 940x309 (margin 80px)"
+      ],
+      "motifs": [
+        "'the phantom tanker hull': page 66.3 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "leaders": [
+        "leader 'the empty berth' lands 8.9px from its target",
+        "leader 'the empty berth' meets its label 0.0px away",
+        "leader 'the empty berth' is drawn 175 px at 75 degrees, inside the pointer band"
+      ],
+      "fits": [
+        "hl '$54 million a yearfor LNG terminal space.No ' fits 3/3 lines at 103px"
+      ]
+    },
+    {
+      "file": "slide-02.html",
+      "fails": [],
+      "warns": [],
+      "leaders": [
+        "leader 'beluga river unit node' lands 15.0px from its target",
+        "leader 'kenai lng, nikiski node' lands 15.0px from its target",
+        "leader 'anchorage node' lands 15.0px from its target",
+        "leader 'beluga river unit node' meets its label 6.0px away",
+        "leader 'kenai lng, nikiski node' meets its label 5.5px away",
+        "leader 'anchorage node' meets its label 5.3px away",
+        "leader 'beluga river unit node' is drawn 57 px at 62 degrees, inside the pointer band",
+        "leader 'kenai lng, nikiski node' is drawn 50 px at 45 degrees, inside the pointer band",
+        "leader 'anchorage node' is drawn 49 px at 64 degrees, inside the pointer band"
+      ],
+      "fits": [
+        "hl 'Chugach put its Hilcorpgas on paper to 2031.' fits 2/2 lines at 65.5px"
+      ]
+    },
+    {
+      "file": "slide-03.html",
+      "fails": [],
+      "warns": [
+        "ink law: forbidden ink #5AC8F0 (on paper only): this frame's paint census hit its entry cap, so absence is unproven here. Reduce the number of distinct colour literals, or accept that this one is unchecked on this frame",
+        "outside safe zone: '70 BCF, RAILBELT USE IN A YEAR' at 748,1220 225x60 (margin 80px)",
+        "busy art under text (bg edge density 0.06) beneath 'BELUGA' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility"
+      ],
+      "motifs": [
+        "'the 21 Bcf gold disc': canvas 97.6 dE, page 97.4 dE, 100% of its rect is clear of opaque DOM",
+        "'the 70 Bcf ring': canvas 68.7 dE, page 68.3 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "fits": [
+        "hl 'A gas field,traded for gas.' fits 2/2 lines at 83.5px"
+      ],
+      "asserts": [
+        "'the 21 Bcf disc area, radius 9.8 times root 21' holds: 44.9 vs 44.9 px (within 0.2)",
+        "'the 70 Bcf disc area, radius 9.8 times root 70' holds: 82 vs 82 px (within 0.2)"
+      ]
+    },
+    {
+      "file": "slide-04.html",
+      "fails": [],
+      "warns": [],
+      "fits": [
+        "hl 'Cook Inlet once gavemore than 200 Bcf a year' fits 2/2 lines at 83.5px"
+      ]
+    },
+    {
+      "file": "slide-05.html",
+      "fails": [],
+      "warns": [],
+      "motifs": [
+        "'the dashed inbound lane': canvas 28.1 dE, page 65.9 dE, 98% of its rect is clear of opaque DOM (div#lK.lab stands on the rest)"
+      ],
+      "fits": [
+        "hl 'The berth is booked.The ship isn't.' fits 2/2 lines at 83px"
+      ]
+    },
+    {
+      "file": "slide-06.html",
+      "fails": [],
+      "warns": [],
+      "fits": [
+        "num '18% to 22%' fits 1/1 lines at 167.5px"
+      ],
+      "asserts": [
+        "'900 lights, one per 100 members' holds: 900 vs 900 marks, counted over 900 declared marks (within 0)",
+        "'900 lights, one per 100 members': 225 mark centres probed at r=9px, sampled every 4 marks, cohort median 84.3 dE, all present (weakest 74.9 dE)"
+      ]
+    },
+    {
+      "file": "slide-07.html",
+      "fails": [],
+      "warns": [],
+      "motifs": [
+        "'the gold firm supply bar': canvas 54.2 dE, page 71.2 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "scales": [
+        "'the calendar axis' runs 2,027 years at 80 to 2,034 years at 1000; 8 declared mark(s), and the band's census finds no others"
+      ],
+      "fits": [
+        "hl 'Every gas date, side by side.' fits 1/1 lines at 71.5px"
+      ]
+    },
+    {
+      "file": "slide-08.html",
+      "fails": [],
+      "warns": [
+        "ink law: forbidden ink #FFC72C (signed gas): this frame's paint census hit its entry cap, so absence is unproven here. Reduce the number of distinct colour literals, or accept that this one is unchecked on this frame",
+        "busy art under text (bg edge density 0.04) beneath 'A NEW CONNECTION' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility"
+      ],
+      "motifs": [
+        "'the JBER ring': canvas 14.0 dE, page 52.0 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "leaders": [
+        "leader 'the dashed connector' lands 8.5px from its target",
+        "leader 'the dashed connector' meets its label 4.0px away",
+        "leader 'the dashed connector' is drawn 44 px at 83 degrees, inside the pointer band"
+      ],
+      "fits": [
+        "hl 'The Air Force offered JBERsites for AI data ' fits 2/2 lines at 64.5px"
+      ]
+    },
+    {
+      "file": "slide-09.html",
+      "fails": [],
+      "warns": [],
+      "motifs": [
+        "'the aurora curtains': canvas 52.6 dE, page 51.7 dE, 100% of its rect is clear of opaque DOM",
+        "'Mt Susitna profile': canvas 19.0 dE, page 21.7 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "fits": [
+        "hl 'A data center in Anchorageneeds its utility ' fits 3/3 lines at 71.5px"
+      ]
+    }
+  ],
+  "fails": 0,
+  "warns": 12,
+  "verdict": "WARN",
+  "reuse": {
+    "limit": 3,
+    "recorded": 9,
+    "helpers": [
+      {
+        "call": "AKDAY.dem",
+        "slides": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          8,
+          9
+        ]
+      },
+      {
+        "call": "AKDAY.fixtures",
+        "slides": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      },
+      {
+        "call": "AKDAY.plan",
+        "slides": [
+          2,
+          3,
+          5,
+          6,
+          8
+        ]
+      },
+      {
+        "call": "AKPOST.reserve",
+        "slides": [
+          2,
+          3,
+          5,
+          8,
+          9
+        ]
+      }
+    ],
+    "functions": []
+  }
+}

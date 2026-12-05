@@ -3132,6 +3132,30 @@
    "evidence": "No.131: the 06/07 swap and the 08 tape rework each failed QA on stale declarations until re-probed",
    "confidence": 0.7,
    "last_confirmed": "2026-12-03"
+  },
+  {
+   "id": "dem-extent-before-view",
+   "learned": "2026-12-04",
+   "instinct": "CHECK THE DEM'S BOUNDS BEFORE SETTING A MAP VIEW. A plan view that covers past the DEM edge samples NaN and paints a hard black strip that critics call a render error.",
+   "evidence": "No.132 05: west -152.85 against a DEM starting at -152.8 left a 27 px black strip through two critic rounds",
+   "confidence": 0.7,
+   "last_confirmed": "2026-12-04"
+  },
+  {
+   "id": "reflections-per-device-row",
+   "learned": "2026-12-04",
+   "instinct": "BUILD A WATER REFLECTION ONE DEVICE ROW AT A TIME ON ITS OWN CANVAS WITH A SMOOTH ALPHA RAMP, THEN BLUR IT ONCE. Quantised 2 to 3 px strips and per-strip alpha read as scanlines.",
+   "evidence": "No.132 01 and 09: critics named scanline reflections in rounds 1 and 2",
+   "confidence": 0.6,
+   "last_confirmed": "2026-12-04"
+  },
+  {
+   "id": "normal-map-scale-by-distance",
+   "learned": "2026-12-04",
+   "instinct": "A WATER NORMAL MAP NEEDS ITS SCALE FADED WITH DISTANCE. One repeat everywhere reads as gravel or corrugated sheet; start at normalScale under 0.1 with stretched repeats and check the thumb.",
+   "evidence": "No.132 04 craft cycle: repeat 36 at 0.16 read as gravel, 5x22 at 0.07 read as water",
+   "confidence": 0.6,
+   "last_confirmed": "2026-12-04"
   }
  ]
 }
