@@ -288,17 +288,22 @@ def story_page(today, site_url, st, rec, queue, page, esc, house):
         f'style="width:100%;height:auto;display:block;margin:0 0 18px">'
         for i in range(1, n + 1)
         if (STORY_DIR / eid / f"slide-{i:02d}.webp").exists())
-    body_ps = "".join(f'<p class="prose" data-reveal>{esc(house(p))}</p>'
-                      for p in st.get("body", []))
+    # Set for reading like a deck article (owner, December 5th, 2026), the first
+    # paragraph as the lede, and no fade-in on text a reader is meant to read.
+    paras = [house(p) for p in st.get("body", []) if house(p)]
+    lede = ' class="lede"'
+    body_ps = ('<div class="read">' + "".join(
+        f'<p{lede if i == 0 and len(paras) > 1 else ""}>{esc(p)}</p>'
+        for i, p in enumerate(paras)) + '</div>') if paras else ""
     pdf = (f'<a class="cta gold" href="{base}/carousel.pdf">DOWNLOAD THE PDF</a>'
            if (STORY_DIR / eid / "carousel.pdf").exists() else "")
     rec_link = (f'<a class="cta ghost" href="{prefix}agency-ai/{esc(rec["id"])}/">THE FULL RECORD</a>'
                 if rec else "")
     srcs = _srcs(rec, esc, house) if rec else ""
-    body = f"""<div class="hero" style="min-height:auto;padding-top:9vh">
+    body = f"""<article class="art"><div class="hero arthead">
 <div class="top"><span class="chip kind">AGENCY AI</span>
 <span class="chip">{esc(fmt_date(st.get("published"))).upper()}</span></div>
-<h1 style="font-size:clamp(30px,4.4vw,52px);margin-top:14px">{esc(house(st["headline"]))}</h1>
+<h1>{esc(house(st["headline"]))}</h1>
 <p class="tag">{esc(house(st["dek"]))}</p>
 {('<div class="who">' + esc(house(rec["agency"])).upper() + '</div>') if rec else ''}
 </div>
@@ -310,7 +315,7 @@ def story_page(today, site_url, st, rec, queue, page, esc, house):
 <p class="prose" data-reveal>Alaska AI reads the state's public notices and checkbook several
 times a day. This story began as a new entry in that sweep. Every fact in it was checked
 against the official record before it was published.</p>
-<div class="ctarow" data-reveal><a class="cta ghost" href="{prefix}agency-ai/">EVERY AGENCY AI RECORD</a></div>"""
+<div class="ctarow" data-reveal><a class="cta ghost" href="{prefix}agency-ai/">EVERY AGENCY AI RECORD</a></div></article>"""
     org = {"@type": "Organization", "@id": f"{site_url}/#org",
            "name": "Alaska AI", "url": f"{site_url}/"}
     ld = {

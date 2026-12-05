@@ -228,6 +228,15 @@
     document.querySelectorAll('[data-count]').forEach(countUp);
   }
 
+  /* a link to one checked fact opens the folded record it sits in */
+  function openProof(){
+    var id = location.hash.slice(1), t = id && document.getElementById(id);
+    var d = t && t.closest && t.closest('details');
+    if (d && !d.open) { d.open = true; t.scrollIntoView(); }
+  }
+  openProof();
+  window.addEventListener('hashchange', openProof);
+
   /* deck gallery: counter, arrows, keyboard, lightbox */
   var gal = document.querySelector('.gallery');
   if (gal) {

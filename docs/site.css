@@ -572,6 +572,56 @@ font-family:JBMono,monospace;font-size:11px;letter-spacing:.08em;}
 .cmeta .d{color:#41546f;}
 @media(max-width:560px){.article .sl{padding-left:32px;}ol.claims li{padding-left:34px;}}
 
+/* ---------- the article page, set for reading (owner, December 5th, 2026) ----------
+   One column, a measure of about 65 characters, a size a phone can read without
+   zooming, and generous space between paragraphs. Body copy is lighter than the
+   house grey so it holds up against the night background, and nothing a reader is
+   meant to read fades in. */
+.arthead{min-height:auto;padding-top:9vh;max-width:46rem;}
+.arthead h1{font-size:clamp(34px,5.4vw,58px);line-height:1.06;margin-top:14px;max-width:22ch;
+text-wrap:balance;letter-spacing:-.015em;}
+.arthead .tag{max-width:36rem;color:#d4dfee;text-wrap:pretty;}
+.read{max-width:36rem;margin:46px 0 8px;font-size:clamp(17.5px,1.6vw,19px);
+line-height:1.75;color:#d8e3f1;}
+.read p{margin:0 0 1.15em;text-wrap:pretty;}
+.read .lede{font-family:Fraunces,Georgia,serif;font-weight:460;font-size:1.3em;
+line-height:1.4;color:var(--snow);margin-bottom:.95em;}
+.read .openq{margin-top:1.6em;padding:2px 0 2px 18px;border-left:2px solid var(--gold);
+font-family:Fraunces,Georgia,serif;font-style:italic;font-size:1.08em;color:var(--snow);}
+.art h2{margin-top:64px;}
+.art .galhint{margin-bottom:6px;}
+.proof{max-width:40rem;margin-top:16px;border-top:1px solid var(--line);
+border-bottom:1px solid var(--line);}
+.proof summary{list-style:none;cursor:pointer;display:flex;align-items:center;
+justify-content:space-between;gap:16px;padding:18px 2px;color:var(--snow);
+font-size:17px;font-weight:600;touch-action:manipulation;}
+.proof summary::-webkit-details-marker{display:none;}
+.proof .pfo{flex:none;width:30px;height:30px;border-radius:50%;
+border:1px solid var(--line);position:relative;transition:transform .2s ease;}
+.proof .pfo::before,.proof .pfo::after{content:"";position:absolute;left:50%;top:50%;
+width:11px;height:1.6px;background:var(--gold);transform:translate(-50%,-50%);}
+.proof .pfo::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .2s ease;}
+.proof[open] .pfo::after{transform:translate(-50%,-50%);}
+.proof summary:hover .pfo{border-color:rgba(255,199,44,.55);}
+.pfnote{font-size:14.5px;color:var(--mute);margin:0 0 8px;}
+.pfsrc{padding:18px 0 14px;border-top:1px solid var(--line);}
+.pfsrc .cmeta{margin-bottom:4px;}
+.pfsrc h3{font-family:Manrope,system-ui,sans-serif;font-size:16px;font-weight:600;
+line-height:1.4;margin:0 0 8px;}
+.pfsrc h3 a.src{color:var(--blue);text-decoration:none;
+border-bottom:1px dotted rgba(90,200,240,.55);}
+.pfsrc h3 a.src:hover{border-bottom-style:solid;}
+.pfsrc ul{list-style:none;margin:0;padding:0;}
+.pfsrc li{position:relative;padding:5px 0 5px 18px;font-size:15.5px;line-height:1.55;
+color:#c6d4e6;}
+.pfsrc li::before{content:"";position:absolute;left:2px;top:.95em;width:5px;height:5px;
+border-radius:50%;background:#41546f;}
+.pfsrc li:target{color:var(--snow);}
+.pfsrc li:target::before{background:var(--gold);}
+@media(max-width:560px){.read{margin-top:34px;}.art h2{margin-top:52px;}
+.proof summary{font-size:16px;}}
+@media print{.proof .pfo{display:none;}}
+
 /* ---------- subscribe ---------- */
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);}
 .subscribe{display:flex;gap:12px;flex-wrap:wrap;max-width:560px;}
