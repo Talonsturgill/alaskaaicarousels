@@ -110,7 +110,7 @@
     }
     el("div", { "class": "akday-site", "data-decorative": "", text: "alaskaaihq.com",
       style: "position:absolute;left:80px;top:1290px;font-family:'JetBrains Mono',monospace;font-size:19px;" +
-             "letter-spacing:0.04em;color:" + (o.light ? "#3A4A5C" : AKDAY.INK.site) + ";line-height:1;z-index:20;" +
+             "letter-spacing:0.04em;color:" + (o.light ? "#1C2C3C" : AKDAY.INK.site) + ";line-height:1;z-index:20;" +
              "text-shadow:0 0 3px " + (o.light ? "rgba(240,240,236,0.9)" : "rgba(5,11,24,0.95)") +
              ",0 0 6px " + (o.light ? "rgba(240,240,236,0.6)" : "rgba(5,11,24,0.7)") });
     return wm;
