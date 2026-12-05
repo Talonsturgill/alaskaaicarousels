@@ -105,7 +105,8 @@
       "note": "8.49 then 8.56 after the craft cycle (art 6.5 to 6.8), threshold 7.7 at round 4"
     },
     "upgrade": {
-      "state": "pending"
+      "state": "done",
+      "note": "weekly pass: tonal_arc_check plateau warn (2aa1492e6); first attempt stalled on a permission prompt and was stopped"
     },
     "gmail": {
       "state": "pending"
@@ -114,7 +115,10 @@
       "state": "pending"
     },
     "retro": {
-      "state": "pending"
+      "state": "done",
+      "artifacts": [
+        "out/2026-12-04/automation_retro.md"
+      ]
     },
     "pixel_review": {
       "state": "done",

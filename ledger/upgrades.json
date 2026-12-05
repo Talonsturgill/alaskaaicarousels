@@ -4059,7 +4059,7 @@
       ],
       "verification": "python3 scripts/tonal_arc_check.py --self-test: 22/22 (5 new: 12-02 and 12-01 measured sheets WARN plateau 7 of 9, 12-04 pre-lift WARNs once, 12-04 as shipped and a stepped arc stay clean; the 17 prior cases unchanged). On shipped runs: runs/2026-12-02 and runs/2026-12-01 were PASS at HEAD and now WARN plateau 7 of 9; runs/2026-12-04 still PASS. Calibration over the 20 decks with a flow review, 2026-11-05 to 2026-12-04: the census now warns on 4 of the 15 the critic named e (11-22, 11-24, 12-01, 12-02; was 1, 11-24) and newly on 1 of 5 unnamed (11-15, 8 of 9 inside 8 L*); a 10 L* window was tried and rejected (3 of 5 unnamed decks fired). Engine unchanged; out/2026-12-04's 9 slides re-rendered (9 OK, 0 errors) and qa'd (0 fails, same warn classes as shipped) and examples/demo-deck rendered and qa'd (4 OK, 0 fails).",
       "rollback": "revert the upgrade(2026-12-04) commit",
-      "commit": "pending"
+      "commit": "2aa1492e6"
     }
   ],
   "scan_log": [
