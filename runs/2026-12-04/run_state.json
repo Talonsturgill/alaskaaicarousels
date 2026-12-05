@@ -109,10 +109,12 @@
       "note": "weekly pass: tonal_arc_check plateau warn (2aa1492e6); first attempt stalled on a permission prompt and was stopped"
     },
     "gmail": {
-      "state": "pending"
+      "state": "done",
+      "note": "draft r4306109602996849920 (connector mailbox talon.sturgill@gmail.com, addressed to docket@alaskaaihq.com)"
     },
     "social": {
-      "state": "pending"
+      "state": "done",
+      "note": "13 SCHEDULED for December 5th Alaska windows, Discord NOT_CONNECTED"
     },
     "retro": {
       "state": "done",
@@ -137,6 +139,14 @@
     "ship": {
       "state": "done",
       "note": "runs/2026-12-04 copied, images converted, site built, site_fresh OK, gate --require 0 fails"
+    },
+    "agency_lane": {
+      "state": "done",
+      "note": "no candidates"
+    },
+    "weekly_roundup": {
+      "state": "done",
+      "note": "not due, week settled with fewer than three moves"
     }
   },
   "social_feedback": {
@@ -145,5 +155,23 @@
     "note": "read_social_feedback returned []"
   },
   "site_signoff": "PASS, 335 pages, 18 checks",
-  "gaswatch_pagecheck": "PASS"
+  "gaswatch_pagecheck": "PASS",
+  "gas_watch_verdict": "GAS WATCH LIVE: PASS (61.8 percent, 122 days on record, latest 2026-12-04); page check PASS",
+  "cron_health": "PASS, 9 scheduled workflows audited",
+  "site_fixes": "none",
+  "social_delivery": [
+    "SOCIAL X 1: SCHEDULED 2026-12-05T16:45:00Z (December 5th 7:45 a.m. AKST), job d2c2ab15aa8f4d15a6bff4071f9c7a95",
+    "SOCIAL Telegram: SCHEDULED 2026-12-05T18:00:00Z (December 5th 9:00 a.m. AKST), job 6713ec62db0848c987a35ad25b48c9de",
+    "SOCIAL Linkedin: SCHEDULED 2026-12-05T18:00:00Z (December 5th 9:00 a.m. AKST), job 35be4700b5fe4a4997c7864f74d16663",
+    "SOCIAL Threads: SCHEDULED 2026-12-05T18:00:00Z (December 5th 9:00 a.m. AKST), job 45cc9b7ac7e94a47aaeb03bcce007e37",
+    "SOCIAL X 2: SCHEDULED 2026-12-05T19:30:00Z (December 5th 10:30 a.m. AKST), job fa4e5fa7d2784811a5fb5c4d6162a944",
+    "SOCIAL X anchor: SCHEDULED 2026-12-05T21:00:00Z (December 5th 12:00 p.m. AKST), job 67a8707a6bc24f31b0608931aceecaf5",
+    "SOCIAL Youtube: SCHEDULED 2026-12-05T22:00:00Z (December 5th 1:00 p.m. AKST), job 01c7cee060c04320a9e577c2ebc56a24",
+    "SOCIAL X 3: SCHEDULED 2026-12-05T22:30:00Z (December 5th 1:30 p.m. AKST), job a7ab424ef4b54423994f03db672e6d38",
+    "SOCIAL Instagram: SCHEDULED 2026-12-06T02:00:00Z (December 5th 5:00 p.m. AKST), job f1b91e6ccdeb455d8cd9074f93785ea9",
+    "SOCIAL Bluesky: SCHEDULED 2026-12-06T02:00:00Z (December 5th 5:00 p.m. AKST), job 220994be63994ad2acd61f8e57e42723",
+    "SOCIAL Pinterest: SCHEDULED 2026-12-06T03:00:00Z (December 5th 6:00 p.m. AKST), job 464e7803baec495fa356cb50deee21bc",
+    "SOCIAL Facebook: SCHEDULED 2026-12-06T04:00:00Z (December 5th 7:00 p.m. AKST), job a251a78be65e401687cfac57c940b0a5",
+    "SOCIAL Tiktok: SCHEDULED 2026-12-06T04:00:00Z (December 5th 7:00 p.m. AKST), job 8763c8100163422d982316351b152266"
+  ]
 }
