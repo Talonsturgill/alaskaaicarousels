@@ -50,6 +50,18 @@ cover and three slides, one post) and three standalone posts (segments 1 to 3) a
 never threads, agency stories included. `scripts/x_series.py` must stay identical in
 Talonsturgill/alaska-ai-weekly and Talonsturgill/alaskaaicarousels.
 
+## Voice mode and comment playbook (owner, December 6th, 2026)
+
+About one Alaska post in five goes out in a confident voice that talks straight to the reader,
+picked by `scripts/voice_mode.py pick` (deterministic, never on somber stories, never LinkedIn or
+Pinterest, loosest on X). On every post in any voice the brand never says or hints how big the
+newsroom is or how the work gets done, never plays itself down and never uses slang;
+`upload_post_rest.py` enforces that with `voice_mode.problems()`. PHASE 13.7 answers people who
+come at us sideways through `scripts/comment_replies.py` only (at most five a run, never LinkedIn
+or X, never twice to one comment, memory `ledger/comment_replies.json` written only by that
+script). See VOICE MODE AND COMMENT PLAYBOOK in `prompts/routine_instructions.md`. Self-tests:
+`python3 scripts/voice_mode.py --self-test`, `python3 scripts/comment_replies.py --self-test`.
+
 ## Daily social delivery update (owner, November 10th, 2026)
 
 For the daily routine, read the DAILY SOCIAL DELIVERY section in `prompts/routine_instructions.md`.
@@ -60,8 +72,9 @@ quality, merge, archive and Gmail draft checks. Never send email. No credentials
 are created by this update; missing authorized secure REST access is a reported social blocker.
 Only the daily media-upload endpoints are writable (plus `upload_text`, for the X series text posts only). LinkedIn carousel website links
 belong in the native document `linkedin_first_comment` field, after publication, never in
-the post body. Read-only LinkedIn comment lookup may verify delivery. Do not use separate
-comment-writing, DM, account management, feedback, edit or deletion endpoints. Other routines and unrelated external
+the post body. Read-only LinkedIn comment lookup may verify delivery. The one comment writer is
+`scripts/comment_replies.py` (the comment playbook, PHASE 13.7, owner December 6th, 2026). Do not
+use any other comment-writing, DM, account management, feedback, edit or deletion endpoint. Other routines and unrelated external
 communications retain their existing restrictions.
 
 

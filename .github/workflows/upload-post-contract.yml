@@ -18,6 +18,8 @@ on:
       - 'ledger/velocity.json'
       - 'prompts/velocity_routine.md'
       - 'scripts/coverage.py'
+      - 'scripts/voice_mode.py'
+      - 'scripts/comment_replies.py'
       - 'scripts/linkedin_mentions*.py'
       - 'config/linkedin_org_mentions.json'
       - 'prompts/routine_instructions.md'
@@ -42,6 +44,8 @@ on:
       - 'ledger/velocity.json'
       - 'prompts/velocity_routine.md'
       - 'scripts/coverage.py'
+      - 'scripts/voice_mode.py'
+      - 'scripts/comment_replies.py'
       - 'scripts/linkedin_mentions*.py'
       - 'config/linkedin_org_mentions.json'
       - 'prompts/routine_instructions.md'
@@ -59,6 +63,8 @@ jobs:
           python-version: '3.12'
       - name: Outbound media and native first-comment contract (no provider calls)
         run: python3 scripts/upload_post_rest_test.py
+      - name: Voice mode and comment playbook (no provider calls)
+        run: python3 scripts/voice_mode.py --self-test && python3 scripts/comment_replies.py --self-test
       - name: LinkedIn organization tags, verified registry only (no provider calls)
         run: python3 scripts/linkedin_mentions_test.py
       - name: Pinterest 2:3 pins from deck slides (local only)
