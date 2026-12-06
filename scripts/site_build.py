@@ -8440,7 +8440,7 @@ reusable under {DATA_LICENSE_LABEL} with attribution.</p></div>
         "name": "Alaska AI Bills",
         "description": "Every bill in the Alaska Legislature that touches AI, read daily from the Legislature's own records.",
         "url": f"{site_url}/bills/", "license": DATA_LICENSE,
-        "creator": {"@id": org_id(site_url)}, "publisher": {"@id": org_id(site_url)},
+        "creator": org_ref(site_url), "publisher": org_ref(site_url),
         "isAccessibleForFree": True, "spatialCoverage": "Alaska, United States",
         "dateModified": today.isoformat(),
         "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json",
