@@ -1,0 +1,123 @@
+{
+  "run_dir": "out/2026-12-05",
+  "render_report": "out/2026-12-05/render/render_report.json",
+  "aggregates_file": "out/2026-12-05/aggregates.json",
+  "detected": 10,
+  "declared": 10,
+  "detections": [
+    {
+      "slide": 1,
+      "kind": "duration",
+      "fragment": "one year",
+      "at": 25,
+      "text": "travel authorizations in one year. Alaska plans to automate them.",
+      "n": 1,
+      "unit": "year"
+    },
+    {
+      "slide": 2,
+      "kind": "ratio",
+      "fragment": "92 of 1,000",
+      "at": 20,
+      "text": "Telligen scored 787.92 of 1,000 points. The RFP puts \"automatic decisioning\" first and plans to automate non-emergent travel and lodging approvals during setup.",
+      "n": 92,
+      "of": 1000
+    },
+    {
+      "slide": 3,
+      "kind": "subset",
+      "fragment": "All 15",
+      "at": 0,
+      "text": "All 15 types",
+      "n": 15,
+      "of": 15
+    },
+    {
+      "slide": 3,
+      "kind": "count",
+      "fragment": "1,250 behavioral health authorizations",
+      "at": 23,
+      "text": "*Includes an estimated 1,250 behavioral health authorizations.",
+      "n": 1250,
+      "subject": "behavioral health authorizations"
+    },
+    {
+      "slide": 4,
+      "kind": "count",
+      "fragment": "two rates",
+      "at": 193,
+      "text": "An automated approval can cost at most 50% of a manual one. For approvals automated during operations, beyond the travel work done at setup, the vendor earns 0.25 of the difference between the two rates.",
+      "n": 2,
+      "subject": "rates"
+    },
+    {
+      "slide": 7,
+      "kind": "count",
+      "fragment": "FIVE OFFERORS",
+      "at": 15,
+      "text": "SEPTEMBER 4TH, FIVE OFFERORS",
+      "n": 5,
+      "subject": "offerors"
+    },
+    {
+      "slide": 7,
+      "kind": "count",
+      "fragment": "Three bids",
+      "at": 0,
+      "text": "Three bids scored. A notice, not a contract.",
+      "n": 3,
+      "subject": "bids"
+    },
+    {
+      "slide": 7,
+      "kind": "subset",
+      "fragment": "400 of the 1,000",
+      "at": 79,
+      "text": "The notice told Telligen not to proceed until a contract award. Cost was worth 400 of the 1,000 points.",
+      "n": 400,
+      "of": 1000
+    },
+    {
+      "slide": 7,
+      "kind": "count",
+      "fragment": "1,000 POINTS",
+      "at": 0,
+      "text": "1,000 POINTS",
+      "n": 1000,
+      "subject": "points"
+    },
+    {
+      "slide": 8,
+      "kind": "duration",
+      "fragment": "ten years",
+      "at": 6,
+      "text": "Up to ten years from award.",
+      "n": 10,
+      "unit": "years"
+    }
+  ],
+  "not_rederived": [],
+  "subsets": [
+    {
+      "slide": 3,
+      "fragment": "All 15",
+      "member": "C30",
+      "predicate": null,
+      "terms": null,
+      "selected": null,
+      "remainder": null
+    },
+    {
+      "slide": 7,
+      "fragment": "400 of the 1,000",
+      "member": "C16",
+      "predicate": null,
+      "terms": null,
+      "selected": null,
+      "remainder": null
+    }
+  ],
+  "fails": [],
+  "warns": [],
+  "verdict": "PASS"
+}

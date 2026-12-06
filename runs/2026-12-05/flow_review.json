@@ -1,0 +1,192 @@
+{
+ "verdict": "revise",
+ "arc_assessment": "The cover's promise (77,540 trips, Alaska plans to automate them) is paid at once on 02, and 04 (the vendor's quarter share) then 05 (the denial rule) build real tension toward the 06 peak, with 08 and 09 landing the ask cleanly. The middle sags twice. 06's headline restates 02's 'travel approvals go first', and 07 goes back to procurement right after the peak, repeating 787.92 from 02, so the escalation stalls at the frame that should hand off to the dark board.",
+ "junction_pulls": [
+  {
+   "from": 1,
+   "to": 2,
+   "pull": "the board runs off the right edge, the lead STATUS cell sits blank and half raised, and the line 'Alaska plans to automate them' leaves the who and how open",
+   "strength": "strong"
+  },
+  {
+   "from": 2,
+   "to": 3,
+   "pull": "'Travel approvals go first' invites 'how big is travel?', but the cover already gave 77,540, so the question feels answered",
+   "strength": "weak"
+  },
+  {
+   "from": 3,
+   "to": 4,
+   "pull": "the MANUAL tag on the travel row; nothing on the frame asks who gets paid to change it",
+   "strength": "weak"
+  },
+  {
+   "from": 4,
+   "to": 5,
+   "pull": "the gold AUTO module plus 'the vendor earns 0.25' raises the obvious question: does a machine no earn too?",
+   "strength": "strong"
+  },
+  {
+   "from": 5,
+   "to": 6,
+   "pull": "the flap falling back to MANUAL settles the question, so there is no new open loop into 06",
+   "strength": "weak"
+  },
+  {
+   "from": 6,
+   "to": 7,
+   "pull": "the AUTO cell in the glass; nothing points at the bidders, and 07 is a step back in time",
+   "strength": "weak"
+  },
+  {
+   "from": 7,
+   "to": 8,
+   "pull": "'The notice told Telligen not to proceed until a contract award' sets up what is still unsettled",
+   "strength": "strong"
+  },
+  {
+   "from": 8,
+   "to": 9,
+   "pull": "four unknowns on a dark board call for the remedy, a lit module",
+   "strength": "strong"
+  }
+ ],
+ "continuity_findings": [
+  {
+   "severity": "major",
+   "where": "slide 05 motif state",
+   "problem": "The mid-flip state reads as a glitch, not a flip. The falling flap's gold face is blank flat yellow. Black AUTO glyph halves sit behind the hinge and overprint the top of MANUAL, so the strip reads 'MANUAL' with stray black letters through it. The progress-bar beat of the deck (AUTO falling back to MANUAL) does not read at thumb size.",
+   "fix": "Print AUTO in dark ink #2A1E00 on the gold face, as the dossier specifies. Drop the black glyph pass behind the hinge so MANUAL reads whole on the lower half under the flap's shadow."
+  },
+  {
+   "severity": "polish",
+   "where": "slide 06 STATUS reflection",
+   "problem": "The reflected AUTO cell is a solid, opaque DOM chip at full saturation. It reads as a sticker on the glass, not a reflection, and breaks the 'board reflected in the gate glass' idea.",
+   "fix": "Draw it at about 45 percent opacity with the glass tint and a slight blur, matching the ghosted board grid around it."
+  },
+  {
+   "severity": "polish",
+   "where": "slide 07 camera move",
+   "problem": "The only frame that leaves the board. The milled aluminum bars on a slanted apron read as another object, so the 'one board, one camera move' scene breaks between 06 and 08.",
+   "fix": "Stand the bars in a strip of flap-module housing (graphite frame with the lit lip) so they read as milled from the board, as the dossier intends."
+  },
+  {
+   "severity": "polish",
+   "where": "slide 01",
+   "problem": "The lead STATUS cell's half-raised flap is tiny and reads as a missing tile, so the cover's plant is lost at thumb size.",
+   "fix": "Raise the flap further and catch a lit bevel on its edge so the pending decision reads at contact-sheet scale."
+  }
+ ],
+ "rhythm_findings": [
+  {
+   "severity": "major",
+   "where": "slides 02-04",
+   "problem": "Three dense frames in a row: 02 carries an eight-line body, 03 is a five-row table and 04 pairs a seven-line body with an engraved diagram. The breather does not arrive until 05.",
+   "fix": "Cut 02's body to two sentences: keep the 787.92 score and the 'automatic decisioning first' quote, and drop the 'potential use of artificial intelligence' clause, which 08 already carries."
+  },
+  {
+   "severity": "polish",
+   "where": "slides 06-07",
+   "problem": "06 repeats 02's beat (travel goes to the machine first), then 07 repeats 02's score. Two re-tellings in a row tire the reader just after the peak.",
+   "fix": "Make 06's headline the new fact (more than half of travel approvals, today 'primarily manual'). Recast 07 around 'not a contract yet' and lead with the gap between the scored and unscored bids, not Telligen's score."
+  }
+ ],
+ "consistency_findings": [
+  {
+   "severity": "polish",
+   "where": "counters",
+   "problem": "Transcribed 01 / 09, 02 / 09, 03 / 09, 04 / 09, 05 / 09, 06 / 09, 07 / 09, 08 / 09, 09 / 09, all correct and all in the same top-right spot. The ALASKA.AI wordmark sits in the same place on every frame, with the Polaris on 01 and 09 only, as planned. No fix needed.",
+   "fix": "none"
+  },
+  {
+   "severity": "major",
+   "where": "slide 01 fixture",
+   "problem": "The alaskaaihq.com fixture at the bottom left sits on top of the board's bottom-row 'TO' glyph and is hard to read.",
+   "fix": "Give the fixture the dark halo the header specifies, or crop the board's bottom row so the fixture sits on the dark housing lip."
+  },
+  {
+   "severity": "polish",
+   "where": "slide 05 palette",
+   "problem": "05's wall is a saturated royal blue (L* 22), visibly bluer than the graphite slate of 02-04 and 07-09. It looks lifted from another render setup.",
+   "fix": "Pull the hemisphere/sky light toward #1A2A3E and drop saturation in the grade so the wall matches the GATE SLATE frames."
+  },
+  {
+   "severity": "polish",
+   "where": "ink law",
+   "problem": "Gold holds as planned: Polaris on 01 and 09, the AUTO cell on 02, 04, 05 and 06, the share on 04. Rust appears only on 03's deny segments. One catch: on 04 an engraving line crosses the AUTO module, so it reads 'AUTO' struck through, which says the opposite of the beat.",
+   "fix": "Knock the engraving out behind the AUTO module on 04."
+  },
+  {
+   "severity": "polish",
+   "where": "slide 02 board lip",
+   "problem": "Below the fourth module in the lip strip there is an orange-outlined empty rectangle. It reads as a render artifact, not a ticket slot.",
+   "fix": "Remove it, or model it as a real slot with a lit lip and a lee."
+  }
+ ],
+ "predicted_bail_point": {
+  "slide": 7,
+  "why": "After the 06 peak, 07 repeats Telligen's 787.92 from 02 and turns into procurement bookkeeping. A reader who has the point (travel approvals get automated, the vendor is paid to automate more) feels the deck winding down and leaves before 08's unknowns and 09's ask.",
+  "fix": "Retitle 07 as the open loop into 08, for example 'Three scored. No contract yet.' Lead with the not-to-proceed line and keep the bars as evidence, so 07 asks a question 08 answers."
+ },
+ "craft": {
+  "predicted_artwork_score": 6.5,
+  "weakest_frames": [
+   {
+    "slide": 5,
+    "score": 6.0,
+    "cause": "b",
+    "problem": "The largest object, the falling gold flap, is its least modelled part: one flat yellow plane with a single specular stripe and no satin falloff. Glyph halves collide at the hinge. The left half below the body copy (about y 1250-1950) is flat blue wall with no event. The housing reads as a flat navy box with a hard parallelogram shadow.",
+    "fix": "Re-texture the falling flap: AUTO in dark ink on its gold face, a roughness/value gradient from hinge to free edge, and its soft shadow on the MANUAL half. Then let the window-key wedge rake across the empty lower-left wall."
+   },
+   {
+    "slide": 8,
+    "score": 6.5,
+    "cause": "c",
+    "problem": "The board plate stops at about y 1700. Below it to the fixture is flat near-black, a dead lower third. The modules read as a faint wireframe grid of top-lip strokes, not unlit hardware, and the raking falloff barely registers.",
+    "fix": "Extend the plate to about y 1880 with rows sinking into the lower-right shadow, and lift the bevel/lee contrast so each module shows a lit lip, a seam and a dark lower half."
+   },
+   {
+    "slide": 4,
+    "score": 7.0,
+    "cause": "d",
+    "problem": "The uniform fine horizontal hatch on the front faces turns into flat grey slabs on the contact sheet, with moire risk at intermediate scales. Lit and lee faces hardly differ. The seam line strikes through the AUTO module. The lower left beside the formula (about y 1100-1480 and y 1650-2000) is empty.",
+    "fix": "Set hatch pitch per face from the Lambert values (open on the lit front, crosshatched and tight on the lee side) and knock out the engraving behind the AUTO module."
+   },
+   {
+    "slide": 2,
+    "score": 7.5,
+    "cause": "c",
+    "problem": "The wall between the body copy and the ticket (about x 100-700, y 1180-1700) is an empty dark gradient, and an orange-outlined artifact hangs off the lip strip.",
+    "fix": "Rotate the ticket more and slide it left so its curled corner and lee fill the empty wall, and remove the artifact."
+   }
+  ],
+  "cross_frame": [
+   {
+    "cause": "a",
+    "slides": [
+     1,
+     2,
+     3,
+     6,
+     8
+    ],
+    "problem": "Flap-module grids appear on five frames, but drawn five different ways: PBR on 01, a 2D lip strip on 02, a glowing bar strip on 03, a ghosted reflection on 06, an unlit raking plate on 08. They read as one object under a camera move, not as one drawing repeated. This is not cause a. The census (nothing on more than three frames) agrees with the sheet. 03 and 08 are the closest pair, both square orthographic plates, and 08's weaker modelling makes it look like a dimmed copy of 03.",
+    "fix": "Give 08 its own reading through the raking-light modelling planned for it, so it is not 03 with the lights off."
+   },
+   {
+    "cause": "e",
+    "slides": [
+     1,
+     2,
+     3,
+     4,
+     7
+    ],
+    "problem": "The census passes: L* 19, 21, 17, 13, 22, 27, 17, 6, 11, peak 06 and darkest 08 as declared, span 20.4. On the sheet, though, 01-04 and 07 share one navy mid-dark value and one hue, so the arc reads as a flat run with one bright window (06) and one black frame (08). This is not the census's miss, since it measures only mean lightness. The bigger gap is warmth: only 06's edge lights and 09's pool carry any warm light.",
+    "fix": "Let 04 run a shade sharper and colder, as planned, and give 07 a small warm read (the window glow on the bar lids), so the middle of the arc moves."
+   }
+  ],
+  "masterful_depth_frame": 6
+ },
+ "score_0_10": 7.0
+}

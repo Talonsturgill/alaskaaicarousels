@@ -9823,3 +9823,9 @@ refuses a plain WebFetch from this container (HTTP 403), same as
 - OPEN-AIR GEOGRAPHY DECKS RUN DARK BY DEFAULT. Eight of nine frames sat inside 11 L* until the flow critic asked for a rose cobalt lift on the maps; plan the tonal steps in the CRAFT PLAN, not after.
 - A WATER NORMAL MAP IS A ONE-KNOB TRAP. Too strong reads as gravel; stretched repeats at under 0.1 strength read as wind on water.
 - LIGHTS ON A STREET LATTICE READ AS A CITY. 06's 900 lights went from a blob to Anchorage when snapped to an 11 px jittered grid on land below 120 m.
+
+## 2026-12-05 (No.133, the Medicaid service authorization RFP)
+- A primary state RFP read in full beats the week's scouting: five of six scouts came back thin and the deck came from Beat D opening two notice-system PDFs. fetch_pdf_text.py output handed to the fact-checker as local text worked cleanly; do it for every procurement PDF.
+- On GPU frames in a dark navy room, start the key near 4.5 with a rim from the key side; at house defaults the largest object sits within a few L* of the wall and two critic rounds go to lifting it.
+- Flag gold on a three.js face goes ochre under ACES and orange with emissive; an unlit MeshBasicMaterial with toneMapped false and the shading baked into the texture holds #FFC72C.
+- A deck-local wrap.py that only adds the HEAD and fixtures to per-slide bodies kept nine frames bespoke (median similarity 0.07) while removing fixture drift.

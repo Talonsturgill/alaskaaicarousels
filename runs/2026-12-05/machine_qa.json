@@ -1,0 +1,140 @@
+{
+  "slides": [
+    {
+      "file": "slide-01.html",
+      "fails": [],
+      "warns": [
+        "outside safe zone: 'ALASKA.AI' at 118,58 181x26 (margin 80px)",
+        "outside safe zone: '01 / 09' at 889,60 111x31 (margin 80px)"
+      ]
+    },
+    {
+      "file": "slide-02.html",
+      "fails": [],
+      "warns": [
+        "busy art under text (bg edge density 0.06) beneath 'TRAVEL AUTHORIZATION' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility",
+        "busy art under text (bg edge density 0.06) beneath 'STATUS' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility",
+        "busy art under text (bg edge density 0.05) beneath 'PLANNED' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility",
+        "busy art under text (bg edge density 0.06) beneath 'ALASKA MEDICAID' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility",
+        "art touching glyphs (3% of the ring around 'ALASKA MEDICAID', spanning 44%) -- pixel critic verify the label is not crossed",
+        "outside safe zone: 'ALASKA.AI' at 80,58 181x26 (margin 80px)",
+        "outside safe zone: '02 / 09' at 889,60 111x31 (margin 80px)"
+      ],
+      "motifs": [
+        "'the travel authorization ticket': canvas 74.1 dE, page 75.3 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "fits": [
+        "h 'The state chose Telligen.Travel approvals go' fits 2/2 lines at 91.5px"
+      ]
+    },
+    {
+      "file": "slide-03.html",
+      "fails": [],
+      "warns": [
+        "outside safe zone: 'ALASKA.AI' at 80,58 181x26 (margin 80px)",
+        "outside safe zone: '03 / 09' at 889,60 111x31 (margin 80px)"
+      ],
+      "motifs": [
+        "'the travel row bar': canvas 25.9 dE, page 72.7 dE, 100% of its rect is clear of opaque DOM"
+      ]
+    },
+    {
+      "file": "slide-04.html",
+      "fails": [],
+      "warns": [
+        "tiny-text: 'THE DIFFERENCE' (font-size 22px < 24px mobile floor (mark data-decorative if intentional))",
+        "outside safe zone: 'ALASKA.AI' at 80,58 181x26 (margin 80px)",
+        "outside safe zone: '04 / 09' at 889,60 111x31 (margin 80px)"
+      ],
+      "motifs": [
+        "'the gold share of the difference': canvas 97.5 dE, page 111.0 dE, 100% of its rect is clear of opaque DOM",
+        "'the manual rate block': canvas 62.3 dE, page 80.3 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "fits": [
+        "h 'Half the price,a quarter of the difference.' fits 2/2 lines at 79.5px"
+      ]
+    },
+    {
+      "file": "slide-05.html",
+      "fails": [],
+      "warns": [
+        "canvas raster text 'MANUAL' drawn via fillText -- ships as a bitmap in the vector PDF (invisible to the LinkedIn ranker, copy_sync, and accessibility); move meaningful labels to DOM/SVG",
+        "canvas raster text 'AUTO' drawn via fillText -- ships as a bitmap in the vector PDF (invisible to the LinkedIn ranker, copy_sync, and accessibility); move meaningful labels to DOM/SVG",
+        "outside safe zone: 'ALASKA.AI' at 80,58 181x26 (margin 80px)",
+        "outside safe zone: '05 / 09' at 889,60 111x31 (margin 80px)"
+      ],
+      "fits": [
+        "h 'A machine \"no\"that needs a personcounts as a' fits 3/3 lines at 76px"
+      ]
+    },
+    {
+      "file": "slide-06.html",
+      "fails": [],
+      "warns": [
+        "canvas over text, unverified: 'AUTO' has <canvas blended canvas or text> canvas stacked above most of its sampled points and the canvas pixels could not be read (tainted, transferred, or mapped through a transform, mask, clip-path, padding or border), so whether it is covered is unknown -- pixel critic verify",
+        "outside safe zone: 'ALASKA.AI' at 80,58 181x26 (margin 80px)",
+        "outside safe zone: '06 / 09' at 889,60 111x31 (margin 80px)"
+      ],
+      "motifs": [
+        "'the turboprop at the horizon': canvas 45.5 dE, page 48.5 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "fits": [
+        "h 'More than half of travelapprovals, first in ' fits 2/2 lines at 75px"
+      ]
+    },
+    {
+      "file": "slide-07.html",
+      "fails": [],
+      "warns": [
+        "outside safe zone: 'ALASKA.AI' at 80,58 181x26 (margin 80px)",
+        "outside safe zone: '07 / 09' at 889,60 111x31 (margin 80px)"
+      ],
+      "motifs": [
+        "'Telligen's score bar': canvas 11.4 dE, page 13.4 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "scales": [
+        "'the score axis' runs 0 evaluation points at 120 to 1,000 evaluation points at 1000; 5 declared mark(s), and the band's census finds no others"
+      ],
+      "fits": [
+        "h 'Three bids scored.A notice, not a contract.' fits 2/2 lines at 87.5px"
+      ]
+    },
+    {
+      "file": "slide-08.html",
+      "fails": [],
+      "warns": [
+        "outside safe zone: 'ALASKA.AI' at 80,58 181x26 (margin 80px)",
+        "outside safe zone: '08 / 09' at 889,60 111x31 (margin 80px)"
+      ],
+      "motifs": [
+        "'the unlit board': canvas 32.8 dE, page 92.0 dE, 70% of its rect is clear of opaque DOM (div.rt stands on the rest)"
+      ],
+      "fits": [
+        "h 'What the record doesn't show.' fits 1/1 lines at 83.5px"
+      ]
+    },
+    {
+      "file": "slide-09.html",
+      "fails": [],
+      "warns": [
+        "outside safe zone: 'ALASKA.AI' at 118,58 181x26 (margin 80px)",
+        "outside safe zone: '09 / 09' at 889,60 111x31 (margin 80px)"
+      ],
+      "motifs": [
+        "'the COUNT module': canvas 38.6 dE, page 81.1 dE, 72% of its rect is clear of opaque DOM (div.cnt stands on the rest)"
+      ],
+      "fits": [
+        "h 'Count them before go-live.' fits 1/1 lines at 91.5px"
+      ]
+    }
+  ],
+  "fails": 0,
+  "warns": 27,
+  "verdict": "WARN",
+  "reuse": {
+    "limit": 3,
+    "recorded": 9,
+    "helpers": [],
+    "functions": []
+  }
+}
