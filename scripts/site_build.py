@@ -521,12 +521,13 @@ CONFIRM_NOTE = ("Next you get one confirm email from Buttondown. Click its link 
                 "never start. Not in your inbox in a minute? Check Promotions or spam.")
 
 
-def subscribe_form():
-    """The one signup form. Posts straight to Buttondown."""
+def subscribe_form(fid="bd-email"):
+    """The one signup form. Posts straight to Buttondown. fid keeps two forms on
+    one page (the homepage hero and its lower section) from sharing an id."""
     return f"""<form class="subscribe" data-reveal action="https://buttondown.com/api/emails/embed-subscribe/AlaskaAI"
 method="post" target="_blank">
-  <label class="vh" for="bd-email">Your email</label>
-  <input type="email" name="email" id="bd-email" required placeholder="you@example.com"
+  <label class="vh" for="{fid}">Your email</label>
+  <input type="email" name="email" id="{fid}" required placeholder="you@example.com"
   autocomplete="email">
   <button class="cta gold" type="submit">GET ALERTS</button>
 </form>
@@ -597,6 +598,7 @@ def footer(prefix, today):
   </div>
 </div>
 <div class="socials">{icons}</div>
+<div class="foot-line"><a href="https://www.google.com/preferences/favorites?q=alaskaaihq.com" target="_blank" rel="noopener">Add Alaska AI to your Google favorites</a></div>
 <div class="foot-line">Built by <a href="https://www.linkedin.com/in/talonsturgill" rel="author noopener" target="_blank">Talon</a></div>
 <!-- UPDATED {today.isoformat()} (build stamp read by site_fresh_check and the date workflows) -->
 </footer>"""
@@ -833,6 +835,7 @@ animation:sweep 7s ease-in-out infinite;}
 88%,100%{transform:translateX(130%) skewX(-18deg);}}
 .hero h1{max-width:12ch;}
 .tag{font-size:clamp(17px,2.2vw,21px);max-width:600px;margin:28px 0 0;color:var(--body);}
+.herosub{margin:26px 0 10px;max-width:560px;}
 .ctarow{display:flex;gap:16px;margin:40px 0 0;flex-wrap:wrap;}
 .ctarow.act{margin-top:20px;}
 .cta{font-family:JBMono,monospace;font-size:13px;letter-spacing:.12em;text-decoration:none;
@@ -7498,6 +7501,8 @@ width="960" height="480" alt="" aria-hidden="true" loading="lazy" decoding="asyn
   <a class="cta ghost" href="videos/">VIDEOS</a>
   <a class="cta ghost" href="subscribe/">GET ALERTS</a>
 </div>
+<p class="sub herosub">One email when Alaskans can still weigh in on an AI decision. Free.</p>
+{subscribe_form("bd-email-hero")}
 {stats}
 {home_ask_html(len(live) + len(done))}
 </div>
