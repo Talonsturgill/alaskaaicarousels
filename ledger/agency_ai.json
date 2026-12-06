@@ -133,11 +133,12 @@
       "kind": "rfp",
       "agency": "Department of Health",
       "division": "Division of Health Care Services",
-      "status": "unknown",
-      "summary": "The Division of Health Care Services asked for proposals for an electronic system to handle service authorizations. The solicitation puts priority on automatic decisions on authorizations and names the potential use of artificial intelligence to review authorizations and claim payment history.",
+      "status": "announced",
+      "summary": "The Division of Health Care Services asked for proposals for an electronic system to handle Medicaid service authorizations, and on September 4th it named Telligen the most advantageous offeror. The solicitation puts priority on automatic decisions on authorizations, starting with non-emergency travel, and names the potential use of artificial intelligence to review authorizations and claim payment history.",
       "detail": [
-        "The request, RFP 2026-1600-0073, was issued December 8, 2025 and updated January 30, 2026. Its pricing includes an incentive tied to automation.",
-        "Whether a contract has been awarded isn't confirmed yet."
+        "The request, RFP 2026-1600-0073, was issued December 8, 2025 and updated January 30, 2026. It is a fixed price incentive contract that pays an automation incentive of 25 percent of the difference between the manual and automated rates on authorizations automated during operations.",
+        "The Notice of Intent to Award dated September 4, 2026 scored Telligen at 787.92, Conduent at 611.32 and Comagine at 594.97, and found Concourse Tech and Gainwell non-responsive. The notice tells the offeror not to proceed until a contract award or notice to proceed.",
+        "No contract award has been posted on the state's notice for this RFP."
       ],
       "key_dates": [
         {
@@ -147,6 +148,10 @@
         {
           "date": "2026-01-30",
           "label": "Request updated"
+        },
+        {
+          "date": "2026-09-04",
+          "label": "Notice of intent to award names Telligen"
         }
       ],
       "sources": [
@@ -154,14 +159,23 @@
           "outlet": "RFP 2026-1600-0073, Alaska Online Public Notices attachment",
           "url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=159552",
           "date": "2026-01-30"
+        },
+        {
+          "outlet": "Notice of Intent to Award, Alaska Online Public Notices attachment",
+          "url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=163856",
+          "date": "2026-09-04"
         }
       ],
       "first_seen": "2026-11-30",
-      "last_updated": "2026-11-30",
+      "last_updated": "2026-12-05",
       "history": [
         {
           "date": "2026-11-30",
           "note": "Added from the solicitation document."
+        },
+        {
+          "date": "2026-12-05",
+          "note": "Read the September 4th notice of intent to award, which names Telligen the most advantageous offeror at 787.92 points. No contract award is posted."
         }
       ]
     },
