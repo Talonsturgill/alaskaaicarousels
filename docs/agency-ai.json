@@ -2,7 +2,7 @@
   "name": "Alaska Agency AI Tracker",
   "description": "How Alaska state agencies buy and use AI. Solicitations, contracts, pilots, policies and payments, each checked against the state's own record.",
   "version": "1.0",
-  "updated": "2026-12-05",
+  "updated": "2026-12-06",
   "canonical": "https://alaskaaihq.com/agency-ai.json",
   "page": "https://alaskaaihq.com/agency-ai/",
   "publisher": "Alaska AI",
@@ -12,7 +12,7 @@
     "Alaska Online Public Notices, https://aws.state.ak.us/OnlinePublicNotices/",
     "Checkbook Alaska expense details, https://stateofalaska.data.socrata.com/d/qdjq-crxc"
   ],
-  "last_sweep": "2026-12-06T01:54:56Z",
+  "last_sweep": "2026-12-06T09:03:17Z",
   "checkbook_rows_updated": "2026-12-01",
   "count": 8,
   "records": [
@@ -111,7 +111,14 @@
         }
       ],
       "url": "https://alaskaaihq.com/agency-ai/myalaska-ai-chatbot-payments/",
-      "coverage": [],
+      "coverage": [
+        {
+          "format": "velocity",
+          "date": "2026-12-05",
+          "title": "$25,659.25 so far for the myAlaska AI chatbot",
+          "url": "https://alaskaaihq.com/"
+        }
+      ],
       "checkbook_payments": [
         {
           "date": "2026-07-07",
@@ -220,7 +227,14 @@
         }
       ],
       "url": "https://alaskaaihq.com/agency-ai/legislature-vimeo-ai-captioning/",
-      "coverage": [],
+      "coverage": [
+        {
+          "format": "velocity",
+          "date": "2026-12-05",
+          "title": "$47,642.93 for the Alaska Legislature's AI captions",
+          "url": "https://alaskaaihq.com/"
+        }
+      ],
       "checkbook_payments": [
         {
           "date": "2026-08-27",
