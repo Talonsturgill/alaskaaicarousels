@@ -35,7 +35,7 @@ never takes trapsoul; platform "linkedin" takes only POLISHED lanes.
 
 `sample` makes one 30-second clip with Lyria 3 Clip ($0.04) and never touches a pipeline.
 
-This file must stay identical in Talonsturgill/alaskaaicarousels and Talonsturgill/alaska-ai-weekly.
+The film (Talonsturgill/alaska-ai-weekly) keeps its own MacLeod pick through scripts/get_music.py.
 """
 from __future__ import annotations
 

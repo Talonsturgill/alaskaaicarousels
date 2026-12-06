@@ -167,7 +167,7 @@ owner's sound lanes, pop dance by default, never trapsoul on a file that reaches
 gets its own id in the music log, so it is never reused and no track plays twice in a row. A
 missing key or a failed call falls back to the next library track. Every platform, Facebook
 included, gets the same released Reel with its music. Pinterest stays silent. Set `"lyria": false`
-to stop. `scripts/fb_music.py` is identical in `Talonsturgill/alaska-ai-weekly`.
+to stop. The film in `Talonsturgill/alaska-ai-weekly` keeps its MacLeod pick.
 Self-test: `python3 scripts/fb_music.py --self-test`.
 
 ## Work in progress
