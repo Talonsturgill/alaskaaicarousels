@@ -6,6 +6,16 @@
  "how_to_use": "A lead under covered is not new. Do not run it again as news. It returns only under updates, when its record or bill has moved since the last story, and then only framed as an update. Leads under leads are uncovered tracker finds. They are one input among many for story selection, never the whole slate.",
  "stories": [
   {
+   "id": "carousel:2026-12-05",
+   "format": "carousel",
+   "date": "2026-12-05",
+   "title": "77,540 travel authorizations in one year. Alaska plans to automate them.",
+   "url": "https://alaskaaihq.com/archive/2026-12-05/",
+   "covers": [
+    "record:health-service-authorization-rfp"
+   ]
+  },
+  {
    "id": "carousel:2026-12-03",
    "format": "carousel",
    "date": "2026-12-03",
@@ -109,6 +119,16 @@
   }
  ],
  "covered": {
+  "record:health-service-authorization-rfp": [
+   {
+    "story": "carousel:2026-12-05",
+    "format": "carousel",
+    "date": "2026-12-05",
+    "title": "77,540 travel authorizations in one year. Alaska plans to automate them.",
+    "url": "https://alaskaaihq.com/archive/2026-12-05/",
+    "how": "explicit"
+   }
+  ],
   "record:deed-ai-ready-minecraft-licenses": [
    {
     "story": "carousel:2026-12-01",
@@ -258,17 +278,6 @@
    "fresh": true
   },
   {
-   "key": "record:health-service-authorization-rfp",
-   "type": "agency record",
-   "title": "Health Care Services electronic service authorization RFP",
-   "agency": "Department of Health",
-   "amount": null,
-   "date": "2026-11-30",
-   "url": "https://alaskaaihq.com/agency-ai/health-service-authorization-rfp/",
-   "source": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=159552",
-   "fresh": true
-  },
-  {
    "key": "record:sourcewell-ai-readiness-cooperative",
    "type": "agency record",
    "title": "Sourcewell AI readiness cooperative solicitation",
@@ -391,9 +400,9 @@
   }
  ],
  "counts": {
-  "stories": 244,
+  "stories": 245,
   "leads": 23,
-  "covered": 8,
-  "open": 15
+  "covered": 9,
+  "open": 14
  }
 }

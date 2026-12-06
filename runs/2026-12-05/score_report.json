@@ -1,0 +1,182 @@
+{
+ "hard_fails": [
+  {
+   "rule": "em dash or en dash anywhere (slides, post copy, comment block)",
+   "status": "pass",
+   "evidence": "The craft cycle left copy.json unchanged (post_copy, first_comment and all 9 slide fields). The only dash-like marks are U+002D hyphens: 'non-emergent', 'follow-up', 'go-live', '(Manual Rate-Automated Rate)*0.25'. I re-transcribed all nine renders and found no dashes. caption_report verdict PASS."
+  },
+  {
+   "rule": "emoji anywhere",
+   "status": "pass",
+   "evidence": "None in the caption, first comment, aftercare or any render. The four-point star on 01 and 09 is the drawn brand mark."
+  },
+  {
+   "rule": "factual claim without a claim-id resolving to a verified source",
+   "status": "pass",
+   "evidence": "The copy is identical to round 1, and every slide still carries its claim_ids (C34/C17 on 01, C01/C04/C14 on 02, C30 and C34 to C39 plus C58 on 03, C23 to C26 on 04, C28/C47 on 05, C17/C45/C29 on 06, C01 and C04 to C16 on 07, C18/C19/C22/C43 on 08, C17/C28 on 09). The craft cycle changed lighting only and added no facts."
+  },
+  {
+   "rule": "typo or misspelling in any rendered slide (critics transcribe and diff)",
+   "status": "pass",
+   "evidence": "I transcribed the current renders. Examples: 01 'ALASKA MEDICAID, FY2025 / 77,540 / travel authorizations in one year. Alaska plans to automate them.' 05 'A machine \"no\" that needs a person counts as a person's.' and the flap now reads 'AUTO' in full. 06 'Today the process is \"primarily manual, and form based.\" The state anticipates more than half of non- / emergent travel approvals will be prioritized for automation before go- / live.' 08 'What the record doesn't show.' / 'Up to ten years from award.' 09 'Save this for the January session.' All match copy.json."
+  },
+  {
+   "rule": "clipped, overlapping, or cut-off text in any render",
+   "status": "pass",
+   "evidence": "No DOM text is clipped, and the machine_qa fits rows confirm every headline fits. Two things to know, neither a fail: (a) on 01 the alaskaaihq.com fixture still sits on its dark plate over the bottom board row's raster 'TO' glyph, which is decorative board art bleeding off frame. (b) On 05 the gold AUTO flap covers the top of the raster 'MANUAL'. That is the planned mid-flip, and both words read."
+  },
+  {
+   "rule": "primary text contrast below 4.5:1 at worst point (critic-verified)",
+   "status": "pass",
+   "evidence": "Round 1's risk point is fixed. On 06 the darker glass now sits behind the last two body lines ('prioritized for automation before go- / live.'), and the sky there reads about #1E5596 against the #E8EEF6 text, an estimated 6:1. Everything else is light text on dark slate at more than 10:1."
+  },
+  {
+   "rule": "slide count outside 6-12",
+   "status": "pass",
+   "evidence": "9 slides (assemble_report slides: 9)."
+  },
+  {
+   "rule": "machine_qa verdict FAIL, or pdf_mode != vector",
+   "status": "pass",
+   "evidence": "machine_qa verdict WARN with 0 fails and 27 warns: header fixtures outside the safe zone, 'THE DIFFERENCE' at 22px on 04, raster MANUAL and AUTO on 05, unverified canvas over AUTO on 06. assemble_report pdf_mode 'vector', 6.72 MB, title '77,540 trips to care, and the plan to automate them'."
+  },
+  {
+   "rule": "topic repeats a ledger entry within 30 days without a material new development framed as an update",
+   "status": "pass",
+   "evidence": "Same story as round 1. No overlap with No.130 to No.132, and dedupe's strongest match is No.110 at jaccard 0.039."
+  },
+  {
+   "rule": "hero visual structure identical to any of the last 4 decks (artwork ledger)",
+   "status": "pass",
+   "evidence": "The hero is a split-flap departures board. The last four decks were a coin, a pegboard, an evidence table and DEM terrain, so it isn't identical to any of them."
+  },
+  {
+   "rule": "banned phrase from brand.yaml in copy or slides",
+   "status": "pass",
+   "evidence": "caption_check PASS: 74 phrases across 64 fields. Read fresh: no 'gap', 'matters', 'pattern' or 'cannot', and the date reads 'September 4th' with no year."
+  },
+  {
+   "rule": "hashtag count != 3, or link in post body",
+   "status": "pass",
+   "evidence": "Three hashtags: #AlaskaMedicaid #MedicaidTravel #AlaskaGovTech. post_copy has no URL; the URLs are only in first_comment."
+  },
+  {
+   "rule": "any placeholder, lorem, TODO, or unfinished element in any artifact",
+   "status": "pass",
+   "evidence": "None. 'DRAWN AT THE CAP, PROPORTIONS ONLY' on 04 is a deliberate scale disclosure, not a placeholder."
+  },
+  {
+   "rule": "straight quotes (house rule, codepoint census)",
+   "status": "pass",
+   "evidence": "copy.json uses only U+0022 and U+0027 ('\"no\"', 'person's', 'doesn't', '\"potential use.\"', '\"primarily manual, and form based.\"'), and copy_sync reports no curl. The slanted-looking marks in the condensed headlines on 05 and 08 are how the face draws the straight codepoints, so they aren't a finding."
+  }
+ ],
+ "criteria": [
+  {
+   "name": "Thumb-stop cover",
+   "score": 7.5,
+   "weight": 0.14,
+   "notes": "77,540 in split-flap tiles still lands instantly at 432px, with about 11 words of tension. The raised lead flap on row 2 now has a spot and a lit bevel line, but at thumb and contact-sheet size it reads as a glowing pinpoint in an empty cell, not a flap caught mid-turn, so the open loop is still weak. The board below is still a wall of repeated 'TO CARE / MANUAL'. Nothing on the frame is visibly Alaskan. No change from round 1."
+  },
+  {
+   "name": "Story arc & swipe momentum",
+   "score": 7.5,
+   "weight": 0.14,
+   "notes": "The copy and order are unchanged. 04 to 05 and 07 to 08 to 09 are strong junctions. 02 to 03 restates a number the cover already settled, 03 could move without loss, and 05 to 06 has no open loop. The contact sheet reads as one board under a moving camera."
+  },
+  {
+   "name": "Artwork craft & genuine detail",
+   "score": 7.5,
+   "weight": 0.16,
+   "notes": "Real but modest gains. 06's glass behind the copy now carries the text cleanly and the ridges have some lit flanks. 05's AUTO is whole, and the gold flap shows a hinge-to-edge falloff. 08's modules now show lit upper lips and seams. 04's lee faces are crosshatched and its top faces lifted. What still charges: 05's housing is still a saturated navy box with a hard dark block shadow at lower right, and the left half below the body (about y 1200 to 1950 at display scale) is still empty wall. 06's ridge planes contain blocky vertical rectangular strips that read as a city skyline or banding artifact rather than mountain, the turboprop is still a flat clip-art silhouette with dot windows, and the AUTO reflection still reads as an opaque chip. 04 still looks like two grey hatched slabs at contact-sheet scale, and two DOM panel seams are visible: a lighter rectangle ending at about y 1120 behind the body copy, and another under the plinth from x 830, y 1745 to 1960. 01's flap reads as a glow, not a flap. 03, 02 and 07 stay the strongest frames. The art is still under the 8.5 craft floor."
+  },
+  {
+   "name": "Story-art fusion",
+   "score": 8.0,
+   "weight": 0.14,
+   "notes": "The departures board works as a metaphor for decisions changing hands, with MANUAL to AUTO state and gold meaning automation throughout. Art encodes data on 03 (bars proportional to the counts, with rust deny segments), 04 (1 : 0.5 with a 0.25 gold share) and 07 (bars linear in score). The ticket on 02 and the turboprop on 06 are the literal anchors."
+  },
+  {
+   "name": "Alaska authenticity & local relevance",
+   "score": 7.0,
+   "weight": 0.12,
+   "notes": "Primary Alaska Department of Health reporting: the RFP number, Telligen, Alaska's FY2025 counts, the January session. But no village, hub, carrier or region appears on any slide, and the 06 apron and ridge are generic. The rural trip-to-care stake stays abstract."
+  },
+  {
+   "name": "Insight density & factual weight",
+   "score": 8.5,
+   "weight": 0.1,
+   "notes": "Every content slide adds a new verified specific: the score, the full type table with denials and an honest footnote, the cap and the printed formula, the denial-counts-as-manual rule, 'primarily manual, and form based' plus 'more than half', five bids with three scored and the not-to-proceed line, four unknowns. 787.92 repeats on 02 and 07."
+  },
+  {
+   "name": "Variety vs ledger",
+   "score": 6.5,
+   "weight": 0.08,
+   "notes": "The hero and atmosphere are new. The type pairing (condensed grotesk on its width axis with JetBrains Mono caps) repeats No.130 from 12-02, and the gold changing-state marker is the same device as No.130's peg and No.131's slip. The navy palette sits close to No.130. Two or more subsystems are reused."
+  },
+  {
+   "name": "Legibility & platform fitness",
+   "score": 7.0,
+   "weight": 0.07,
+   "notes": "Counters are on every frame, the PDF is vector at 6.72 MB with a title, body type runs 32 to 34px, and 06's contrast risk is resolved. Still open: 'THE DIFFERENCE' at 22px, under the 24px floor. 06's body still breaks 'non- / emergent' and 'go- / live.' with an orphan last line. 01's site fixture still overlaps board glyphs."
+  },
+  {
+   "name": "Copy: voice & hook",
+   "score": 7.5,
+   "weight": 0.05,
+   "notes": "Unchanged. The hook is 109 characters, with the printed formula as a distinctive opener. The caption is 793 characters at 0.54 commas per 100 words, and the stake question at the end is real. The deck-summary line is list-like and clunky."
+  },
+  {
+   "name": "Deliverable completeness",
+   "score": 8.0,
+   "weight": 0.1,
+   "notes": "Present: title, 3 hashtags, a primary-first source block, aftercare, editor notes, vector PDF, 9 thumbs, contact sheet. The Gmail draft and the main-branch image URLs can't be verified at scoring time. copy.json editor_notes still says effort was 'medium'."
+  }
+ ],
+ "calculation": "(7.5x0.14)+(7.5x0.14)+(7.5x0.16)+(8.0x0.14)+(7.0x0.12)+(8.5x0.10)+(6.5x0.08)+(7.0x0.07)+(7.5x0.05)+(8.0x0.10) = 1.05+1.05+1.20+1.12+0.84+0.85+0.52+0.49+0.375+0.80 = 8.295",
+ "weighted_total": 8.3,
+ "threshold": 7.7,
+ "ship": true,
+ "weakest_criterion": "Variety vs ledger",
+ "one_sentence_fix": "Variety is the lowest score, but the reused type pairing is locked at this stage. The highest-leverage open item is 06, the declared depth frame: rebuild the ridge planes as smooth layered silhouettes without the vertical rectangular strips, rim-light and fog the turboprop, and drop the AUTO reflection to about 40% under the glass tint.",
+ "artwork_weakest_frames": [
+  {
+   "slide": 6,
+   "problem": "The ridge planes are filled with blocky vertical rectangular strips that read as a skyline or banding artifact, not mountains. The turboprop is still a flat clip-art silhouette with dot windows and no rim light. The AUTO 'reflection' still reads as an opaque gold chip.",
+   "fix": "Replace the strip texture with continuous noise-displaced ridge silhouettes, each with a single lit flank gradient. Add an ice rim to the airframe's top edges and let the fog veil it. Render the AUTO reflection at about 40% under the glass tint."
+  },
+  {
+   "slide": 5,
+   "problem": "The housing is still a saturated navy box with a hard dark block shadow at lower right, and the lower-left half under the body copy (about y 1200 to 1950 at display scale) is still dead wall.",
+   "fix": "Rake the window-key light wedge diagonally across the empty lower-left wall, and shift the housing toward graphite with a soft contact shadow in place of the solid offset block."
+  },
+  {
+   "slide": 4,
+   "problem": "Both blocks still read as uniform grey hatched slabs at contact-sheet scale. Visible DOM panel seams appear as a lighter rectangle ending at about y 1120 behind the body and another under the plinth (x 830, y 1745 to 1960). The lower left beside the formula is still dead.",
+   "fix": "Remove the panel backgrounds, or match them to the page gradient, so the seams vanish. Open the hatch pitch on the lit front faces so the lit-to-lee contrast reads at thumb size."
+  },
+  {
+   "slide": 1,
+   "problem": "The raised STATUS flap reads as a glowing pinpoint in an empty cell, not a flap mid-turn, and the site fixture still sits over the bottom row's glyphs.",
+   "fix": "Show the flap's underside as a visible lit trapezoid tilted out of the cell, with the next character half-revealed, and crop or darken the bottom board row behind the alaskaaihq.com fixture."
+  },
+  {
+   "slide": 8,
+   "problem": "The modules now have lit lips but still form a near-uniform grid, and the raking falloff toward the lower right barely registers.",
+   "fix": "Steepen the raking term so the lower-right rows fall to near-black while the upper-left modules keep full lip highlights."
+  }
+ ],
+ "editor_notes_for_email": "Re-scored after the one craft cycle (revision round 4 of 5): 8.30 against a 7.7 threshold, up from 8.22, so the deck ships. Artwork craft rose from 7.0 to 7.5 but is still under the 8.5 craft floor. The owed cycle has been spent, so the floor doesn't block shipping, and the shortfall should be flagged as a known weakness. Remaining visible flaws: blocky strip artifacts in the 06 mountains, an empty lower-left wall on 05, faint panel seams on 04, and the 01 flap still reading as a glow. Before posting, know these. (1) The news hook is a September 4th Notice of Intent to Award, three months old. The deck says 'chose', not 'awarded', and no signed contract or protest was verified. (2) The 0.25 incentive applies only to approvals automated during operations. (3) The 107,167 total includes an estimated 1,250 behavioral health authorizations, footnoted on 03. (4) The type pairing repeats No.130 from December 2nd. (5) copy.json editor_notes says effort was 'medium' while CLAUDE.md says settings carry effortLevel high, so check run_state.json. Files: /home/user/alaskaaicarousels/out/2026-12-05/render/slide-06.png, /home/user/alaskaaicarousels/out/2026-12-05/render/slide-05.png, /home/user/alaskaaicarousels/out/2026-12-05/render/slide-04.png, /home/user/alaskaaicarousels/out/2026-12-05/final/assemble_report.json, /home/user/alaskaaicarousels/out/2026-12-05/render/machine_qa.json, /home/user/alaskaaicarousels/out/2026-12-05/copy.json.",
+ "revision_rounds": 4,
+ "craft_cycle": {
+  "frames": [
+   5,
+   6,
+   8,
+   4,
+   1
+  ],
+  "art_before": 7.0,
+  "art_after": 7.5
+ }
+}
