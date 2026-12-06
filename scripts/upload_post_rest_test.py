@@ -813,10 +813,19 @@ class NewPlatformTests(unittest.TestCase):
                 if routine == 'video':
                     rest.build(self.post(platform, repo, user, routine))
 
+    def expected_reply(self, repo, tag):
+        # A deck edition with its own article page sends readers to the full story (owner,
+        # December 6th, 2026). A film is another story than the deck of its date, so it keeps
+        # the alerts signup, and so does any edition without a page.
+        if repo == rest.STORY_REPO:
+            return ('The full story and every source we checked '
+                    'https://alaskaaihq.com/archive/2026-12-01/?c=' + tag)
+        return rest.SUBSCRIBE_CTA % tag
+
     def test_bluesky_reply_carries_the_site_link(self):
         for repo, user, routine in self.alaska_routes():
             _, fields, _, _ = rest.build(self.post('bluesky', repo, user, routine))
-            self.assertEqual(fields['first_comment'], rest.SUBSCRIBE_CTA % 'bs')
+            self.assertEqual(fields['first_comment'], self.expected_reply(repo, 'bs'))
             self.assertEqual(fields['bluesky_langs'], 'en')
             own = 'The full Alaska record for this edition https://alaskaaihq.com/archive/2026-12-01/'
             _, fields, _, _ = rest.build(self.post('bluesky', repo, user, routine, first_comment=own))
@@ -848,7 +857,7 @@ class NewPlatformTests(unittest.TestCase):
                     rest.build(self.post('telegram', repo, user, routine,
                                          first_comment='Alerts https://alaskaaihq.com/subscribe/'))
             else:
-                self.assertEqual(fields['first_comment'], rest.SUBSCRIBE_CTA % 'tg')
+                self.assertEqual(fields['first_comment'], self.expected_reply(repo, 'tg'))
                 self.assertIs(fields['telegram_first_comment_as_reply'], True)
                 self.assertNotIn('telegram_reply_markup', fields)
             for bad in ('AI and <b>Anchorage</b>', 'Anchorage & Juneau', 'A > B'):
@@ -1123,7 +1132,7 @@ class NewPlatformTests(unittest.TestCase):
         for repo, user, routine in self.routes():
             _, fields, _, _ = rest.build(self.post('threads', repo, user, routine))
             if user == 'alaska_ai':
-                self.assertEqual(fields['first_comment'], rest.SUBSCRIBE_CTA % 'th')
+                self.assertEqual(fields['first_comment'], self.expected_reply(repo, 'th'))
                 self.assertNotIn('http', fields['title'])
                 good = 'Track every Alaska AI decision https://alaskaaihq.com/decisions/'
                 bad = ('More at https://example.org/', 'Two links https://alaskaaihq.com/ https://alaskaaihq.com/a/',
@@ -1630,6 +1639,46 @@ class VoiceModeTests(unittest.TestCase):
     def test_slang_fails(self):
         self.assertTrue(rest.owner_copy_problems('This bill is bussin no cap', 'X post'))
 
+
+
+class StoryLinkTests(unittest.TestCase):
+    """Back to the full story (owner, December 6th, 2026)."""
+
+    def setUp(self):
+        self.dir = tempfile.TemporaryDirectory()
+        root = Path(self.dir.name)
+        self.saved = rest.ARCHIVE_ROOT, rest.AGENCY_STORY_ROOT
+        rest.ARCHIVE_ROOT = root / 'archive'
+        rest.AGENCY_STORY_ROOT = root / 'agency-ai' / 'stories'
+        for page in ('archive/2026-12-05', 'agency-ai/stories/2026-12-05-agency-myalaska-ai-chatbot-payments'):
+            (root / page).mkdir(parents=True)
+            (root / page / 'index.html').write_text('<html></html>')
+
+    def tearDown(self):
+        rest.ARCHIVE_ROOT, rest.AGENCY_STORY_ROOT = self.saved
+        self.dir.cleanup()
+
+    def test_story_page_only_when_built_and_ours(self):
+        self.assertEqual(rest.story_page('2026-12-05'), 'https://alaskaaihq.com/archive/2026-12-05/')
+        self.assertEqual(rest.story_page('2026-12-05-agency-myalaska-ai-chatbot-payments'),
+                         'https://alaskaaihq.com/agency-ai/stories/2026-12-05-agency-myalaska-ai-chatbot-payments/')
+        for edition in ('2026-12-04', '2026-12-05-velocity-1', '2026-12-03-weekly',
+                        '2026-12-05-agency-not-built', '../2026-12-05', None):
+            self.assertIsNone(rest.story_page(edition), edition)
+        self.assertIsNone(rest.story_page('2026-12-05', 'Talonsturgill/alaska-ai-weekly'))
+
+    def test_cta_falls_back_to_signup(self):
+        self.assertEqual(rest.site_cta('2026-12-05', 'fb'),
+                         'The full story and every source we checked https://alaskaaihq.com/archive/2026-12-05/?c=fb')
+        self.assertEqual(rest.site_cta('2026-12-05-velocity-2', 'fb'), rest.SUBSCRIBE_CTA % 'fb')
+        self.assertEqual(rest.site_cta('2026-12-05', 'yt', 'Talonsturgill/alaska-ai-weekly'), rest.SUBSCRIBE_CTA % 'yt')
+
+    def test_cta_keeps_the_copy_rules(self):
+        line = rest.site_cta('2026-12-05', 'ig')
+        words = [w for w in line.split() if 'https://' not in w]
+        self.assertNotIn(':', ' '.join(words))
+        self.assertNotIn(';', line)
+        self.assertEqual(sum('https://' in w for w in line.split()), 1)
 
 if __name__ == '__main__':
     unittest.main()

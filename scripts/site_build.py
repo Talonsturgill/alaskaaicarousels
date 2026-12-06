@@ -7850,6 +7850,123 @@ def decision_decks(it, runs):
     return sorted(out, key=lambda r: r["date"], reverse=True)
 
 
+
+# Related stories (owner, December 6th, 2026). "We have to be on the first page
+# of Google." Every article page links to three other Alaska AI articles on the
+# same subject, so a reader who lands on one story has somewhere to go next and
+# a crawler finds every story through the stories around it. Before this, an
+# article linked only to its beat pages and the archive index, so a deck from
+# July sat four clicks deep with nothing on the site pointing at it.
+#
+# Relatedness is computed from what each deck is about and never by hand: the
+# named entities and keywords its ledger entry records, the beats it is on, the
+# documents its claims were checked against, and the distinctive words of its
+# headlines. Ties go to the nearest date, so a story's neighbours stay current.
+# Every page always gets three, because an empty block is worse than none.
+RELATED_N = 3
+RELATED_CAP = 6
+_REL_STOP = set("""a an and are as at be been but by for from has have in into is it its of
+on or that the their this to was were will with who what when where which how why than
+then they them about after over under more most new alaska alaskan alaskans ai state""".split())
+
+
+def _rel_words(text):
+    return {w for w in re.findall(r"[a-z0-9][a-z0-9'-]{2,}", (text or "").lower())
+            if w not in _REL_STOP}
+
+
+def related_stories(runs, topics_ledger, beats_for_run, n=RELATED_N):
+    """For each run date, the n most related other runs, best first."""
+    ledger = {}
+    for e in (topics_ledger or {}).get("entries", []):
+        d = e.get("run_date")
+        if d:
+            ledger[d] = e
+    prof = {}
+    for r in runs:
+        e = ledger.get(r["date"], {})
+        words = _rel_words(" ".join([r["title"], r.get("search_title") or "",
+                                     r.get("hook") or "",
+                                     " ".join(t.lstrip("#") for t in (r.get("hashtags") or []))]))
+        prof[r["date"]] = {
+            "ent": {x.strip().lower() for x in (e.get("entities") or []) if x and x.strip()},
+            "kw": {x.strip().lower() for x in (e.get("keywords") or []) if x and x.strip()},
+            "beats": {t["slug"] for t in beats_for_run.get(r["date"], [])},
+            "src": {_norm_url(c.get("source_url"))
+                    for c in (r.get("claims") or {}).values() if c.get("source_url")},
+            "words": words,
+        }
+    df = {}
+    for p in prof.values():
+        for w in p["words"]:
+            df[w] = df.get(w, 0) + 1
+    total = max(len(prof), 1)
+
+    def idf(w):
+        return math.log((1 + total) / (1 + df.get(w, 0))) + 1
+
+    def score(a, b):
+        s = 5.0 * len(a["ent"] & b["ent"]) + 2.0 * len(a["kw"] & b["kw"])
+        s += 3.0 * len(a["beats"] & b["beats"])
+        if a["src"] & b["src"]:
+            s += 4.0
+        s += sum(idf(w) for w in a["words"] & b["words"]) / 2.0
+        return s
+
+    def days(a, b):
+        try:
+            return abs((ddate.fromisoformat(a) - ddate.fromisoformat(b)).days)
+        except ValueError:
+            return 10 ** 6
+
+    # No story becomes everybody's neighbour. Once a story is already linked
+    # from RELATED_CAP pages it gives way to the next best, so the links spread
+    # across the archive instead of piling onto the same few decks and leaving
+    # older stories with nothing pointing at them. Newest pages pick first.
+    inbound, out = {}, {}
+    for r in sorted(runs, key=lambda x: x["date"], reverse=True):
+        me = prof[r["date"]]
+        ranked = sorted((o for o in runs if o["date"] != r["date"]),
+                        key=lambda o: (-score(me, prof[o["date"]]),
+                                       days(r["date"], o["date"]), o["date"]))
+        pick = [o for o in ranked if inbound.get(o["date"], 0) < RELATED_CAP][:n]
+        pick += [o for o in ranked if o not in pick][:n - len(pick)]
+        for o in pick:
+            inbound[o["date"]] = inbound.get(o["date"], 0) + 1
+        out[r["date"]] = pick
+    # Then every story gets at least one page pointing at it. A story nothing
+    # chose takes the last slot on the page it is most related to, where that
+    # slot's story is linked from somewhere else as well.
+    for o in sorted(runs, key=lambda x: x["date"], reverse=True):
+        if inbound.get(o["date"]) or len(runs) <= n:
+            continue
+        mine = prof[o["date"]]
+        hosts = sorted((r for r in runs if r["date"] != o["date"] and out[r["date"]]
+                        and inbound.get(out[r["date"]][-1]["date"], 0) > 1
+                        and o not in out[r["date"]]),
+                       key=lambda r: (-score(mine, prof[r["date"]]),
+                                      days(r["date"], o["date"]), r["date"]))
+        if hosts:
+            host = out[hosts[0]["date"]]
+            inbound[host[-1]["date"]] -= 1
+            host[-1] = o
+            inbound[o["date"]] = 1
+    return out
+
+
+def related_block(rel, prefix):
+    """The three related stories as article cards, or nothing."""
+    if not rel:
+        return ""
+    rows = "".join(
+        f'<a class="deck" href="{prefix}archive/{o["date"]}/" data-reveal>'
+        f'<div class="meta"><h3>{esc(o["title"])}</h3>'
+        f'<div class="who">{esc(pretty_date(o["date"])).upper()}</div></div></a>'
+        for o in rel)
+    return (f'\n<h2 data-reveal>Related stories</h2>\n'
+            f'<div class="decks related" data-reveal>{rows}</div>')
+
+
 def beat_line(beats, prefix, lead):
     """Which standing beats a page belongs to, as links. Empty when none match,
     because an empty beat line is worse than no beat line."""
@@ -9081,7 +9198,7 @@ Licensed {DATA_LICENSE_LABEL}.</p>"""
                 crumbs=[("Alaska AI", ""), ("The data", "data/")])
 
 
-def deck_page(today, site_url, r, beats=()):
+def deck_page(today, site_url, r, beats=(), related=()):
     alts = slide_alts(r)
     n_slides, deck_title = r["slides"], r["title"]
     slides = "".join(
@@ -9143,6 +9260,7 @@ def deck_page(today, site_url, r, beats=()):
 </div>
 {claims_html_block}
 </article>"""
+    body += related_block(related, "../../")
     body += beat_line(beats, "../../", "This article is on")
     body += subscribe_html(compact=True)
     ld = {"@context": "https://schema.org", "@type": "NewsArticle",
@@ -11127,10 +11245,12 @@ def build(today, out_dir, site_url=None, domain="", run_date=None):
     video_for_date = {}
     for v in videos:                       # newest first, so the first wins
         video_for_date.setdefault(v["date"][:10], v["id"])
+    related_for_run = related_stories(runs, topics_ledger, beats_for_run)
     for r in runs:
         r["watch_id"] = video_for_date.get(r["date"])
         pages[f"archive/{r['date']}/index.html"] = deck_page(
-            today, site_url, r, beats_for_run.get(r["date"]) or [])
+            today, site_url, r, beats_for_run.get(r["date"]) or [],
+            related_for_run.get(r["date"]) or [])
     run_dates = {r["date"] for r in runs}
     if videos:
         pages["watch/index.html"] = watch_index_page(today, site_url, videos)

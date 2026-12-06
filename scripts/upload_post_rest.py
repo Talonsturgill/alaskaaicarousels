@@ -431,12 +431,13 @@ THREADS_REPLIES = {'alaska_ai': SUBSCRIBE_CTA % 'th'}
 THREADS_REPLY_SITES = {'alaska_ai': 'alaskaaihq.com', 'default': 'texasaidocket.com'}
 
 
-def threads_native(options, reply, check, user):
+def threads_native(options, reply, check, user, edition_id=None, repo=None):
     require(user in THREADS_TOPIC_TAGS, 'Threads needs a bound brand profile')
     brand_tag = THREADS_TOPIC_TAGS[user]
     tag = options.setdefault('threads_topic_tag', brand_tag)
     require(tag == brand_tag, 'the Threads topic tag for this brand is always ' + brand_tag)
-    reply = THREADS_REPLIES.get(user) if reply is None else reply
+    if reply is None:
+        reply = site_cta(edition_id, 'th', repo) if user == 'alaska_ai' else THREADS_REPLIES.get(user)
     if reply is None:
         return
     require(isinstance(reply, str), 'the Threads reply must be text')
@@ -477,24 +478,25 @@ def site_reply(reply, label, check, limit=None, measure='chars'):
     return reply
 
 
-def bluesky_native(options, reply, check):
-    reply = SUBSCRIBE_CTA % SOCIAL_REPLY_TAGS['bluesky'] if reply is None else reply
+def bluesky_native(options, reply, check, edition_id=None, repo=None):
+    reply = site_cta(edition_id, SOCIAL_REPLY_TAGS['bluesky'], repo) if reply is None else reply
     options['first_comment'] = site_reply(reply, 'Bluesky reply', check, 300)
     options['bluesky_langs'] = 'en'
 
 
-def telegram_native(options, title, kind, reply, check):
+def telegram_native(options, title, kind, reply, check, edition_id=None, repo=None):
     require(not re.search(r'[<>&]', title), 'Telegram text has no <, > or &, write "and"')
     head, _, rest = title.partition('\n')
     options['telegram_title'] = '<b>' + head.strip() + '</b>' + ('\n' + rest if rest else '')
     options['telegram_parse_mode'] = 'HTML'
     if kind == 'video':
         require(reply is None, 'the Telegram film carries the signup button, send no first_comment')
-        options['telegram_reply_markup'] = json.dumps(
-            {'inline_keyboard': [[{'text': TELEGRAM_BUTTON, 'url': SUBSCRIBE_URL % SOCIAL_REPLY_TAGS['telegram']}]]},
-            separators=(',', ':'))
+        page = story_page(edition_id, repo)
+        button = ({'text': TELEGRAM_STORY_BUTTON, 'url': page + '?c=' + SOCIAL_REPLY_TAGS['telegram']} if page
+                  else {'text': TELEGRAM_BUTTON, 'url': SUBSCRIBE_URL % SOCIAL_REPLY_TAGS['telegram']})
+        options['telegram_reply_markup'] = json.dumps({'inline_keyboard': [[button]]}, separators=(',', ':'))
     else:
-        reply = SUBSCRIBE_CTA % SOCIAL_REPLY_TAGS['telegram'] if reply is None else reply
+        reply = site_cta(edition_id, SOCIAL_REPLY_TAGS['telegram'], repo) if reply is None else reply
         options['first_comment'] = site_reply(reply, 'Telegram reply', check, 1024, 'utf16')
         options['telegram_first_comment_as_reply'] = True
 
@@ -512,6 +514,41 @@ def pinterest_destination(kind, edition_id):
     return BRAND_SITE
 
 
+# Back to the full story (owner, December 6th, 2026). "We have to be on the first page of Google."
+# Where this edition has its own article page on alaskaaihq.com, the link under the post sends the
+# reader to that page, which carries the whole story, every source it was checked against, three
+# related stories and the alerts signup. Visits from social are what tell a search engine a page is
+# worth reading. An edition with no page of its own (a film, a velocity post, the weekly roundup)
+# keeps the alerts signup link. The ?c= tag lets the site's own counter attribute the visit, and
+# the page's canonical drops it for search.
+AGENCY_STORY_ROOT = ARCHIVE_ROOT.parent / 'agency-ai' / 'stories'
+STORY_CTA = 'The full story and every source we checked %s?c=%s'
+TELEGRAM_STORY_BUTTON = 'Read the full story'
+
+
+STORY_REPO = 'Talonsturgill/alaskaaicarousels'
+
+
+def story_page(edition_id, repo=STORY_REPO):
+    """The edition's own article page on alaskaaihq.com when it is built, otherwise None. Only this
+    repository's editions have one: the film of the same date in alaska-ai-weekly is another story."""
+    if repo != STORY_REPO:
+        return None
+    edition = edition_id if isinstance(edition_id, str) else ''
+    if re.fullmatch(r'\d{4}-\d{2}-\d{2}', edition) and (ARCHIVE_ROOT / edition / 'index.html').is_file():
+        return BRAND_SITE + 'archive/' + edition + '/'
+    if (re.fullmatch(r'\d{4}-\d{2}-\d{2}-agency-[a-z0-9-]+', edition)
+            and (AGENCY_STORY_ROOT / edition / 'index.html').is_file()):
+        return BRAND_SITE + 'agency-ai/stories/' + edition + '/'
+    return None
+
+
+def site_cta(edition_id, tag, repo=STORY_REPO):
+    """The default Alaska link line: the full story where the edition has a page, else signup."""
+    page = story_page(edition_id, repo)
+    return STORY_CTA % (page, tag) if page else SUBSCRIBE_CTA % tag
+
+
 VELOCITY_SLOTS = {'velocity_1', 'velocity_2', 'velocity_3'}
 
 
@@ -521,7 +558,7 @@ def velocity_number(edition_id):
     return int(match.group(1)) if match else None
 
 
-def new_platform_contract(platform, placement, kind, media, title, options, edition_id, user=None):
+def new_platform_contract(platform, placement, kind, media, title, options, edition_id, user=None, repo=None):
     """Validate a Threads, Bluesky, Pinterest, Telegram or Discord post in place; refuse their
     options anywhere else."""
     if platform not in NEW_PLATFORMS:
@@ -544,11 +581,11 @@ def new_platform_contract(platform, placement, kind, media, title, options, edit
     check(title, 'Pinterest title' if platform == 'pinterest' else name + ' post',
           limits['text'], limits['measure'], hashtags=0 if platform == 'threads' else 1)
     if platform == 'threads':
-        threads_native(options, reply, check, user)
+        threads_native(options, reply, check, user, edition_id, repo)
     elif platform == 'bluesky' and user == 'alaska_ai':
-        bluesky_native(options, reply, check)
+        bluesky_native(options, reply, check, edition_id, repo)
     elif platform == 'telegram' and user == 'alaska_ai':
-        telegram_native(options, title, kind, reply, check)
+        telegram_native(options, title, kind, reply, check, edition_id, repo)
     for key in ('threads_is_made_with_ai', 'bluesky_gallery', 'telegram_disable_notification'):
         require(key not in options or type(options[key]) is bool, key + ' must be true or false')
     if platform == 'pinterest':
@@ -796,8 +833,10 @@ def build(manifest):
         elif platform in {'facebook', 'instagram', 'youtube'}:
             # The default link comment asks for the email (owner, December 1st, 2026).
             # The ?c= tag lets the site's own counter attribute the visit.
-            options.setdefault('first_comment', SUBSCRIBE_CTA % {
-                'facebook': 'fb', 'instagram': 'ig', 'youtube': 'yt'}[platform])
+            # From December 6th, 2026 it sends the reader to the edition's full story where the
+            # edition has its own page (site_cta), and asks for the email everywhere else.
+            options.setdefault('first_comment', site_cta(manifest['edition_id'], {
+                'facebook': 'fb', 'instagram': 'ig', 'youtube': 'yt'}[platform], repo))
     if kind == 'document':
         for key in ('first_comment', 'linkedin_first_comment'):
             if key in options:
@@ -817,7 +856,7 @@ def build(manifest):
                     'LinkedIn effective first comment must include https://alaskaaihq.com/')
 
     x_contract(platform, placement, kind, media, manifest['title'], options)
-    new_platform_contract(platform, placement, kind, media, manifest['title'], options, manifest['edition_id'], user)
+    new_platform_contract(platform, placement, kind, media, manifest['title'], options, manifest['edition_id'], user, repo)
 
     def fixed(key, value):
         require(key not in options or options[key] == value, 'conflicting placement/account option: ' + key)

@@ -109,6 +109,18 @@ Do not add a GitHub Actions publisher or change the routine's schedule.
   comment now asks for the email. Write it as one link-free sentence plus the URL, for example
   "Get a free email when the public can still weigh in on Alaska AI decisions
   https://alaskaaihq.com/subscribe/?c=li". Same copy rules as the caption, no colon.
+- BACK TO THE FULL STORY (owner, December 6th, 2026, "we have to be on the first page of
+  Google"). When the edition has its own article page, the link comment sends the reader to that
+  page instead of the signup: https://alaskaaihq.com/archive/<edition-id>/ for the deck, and
+  https://alaskaaihq.com/agency-ai/stories/<edition-id>/ for an agency story, with the same
+  `?c=` tag. The page holds the whole story, every source, three related stories and the alerts
+  signup, and visits from social are what tell a search engine the page is worth reading. The
+  helper's default comments (Facebook, Instagram, YouTube, Threads, Bluesky, the Telegram album)
+  already do this through `site_cta()` in `scripts/upload_post_rest.py` once
+  `docs/archive/<edition-id>/index.html` is in the checkout, which it is after Phase 12's merge.
+  For LinkedIn write it yourself, for example "The full story and every source we checked
+  https://alaskaaihq.com/archive/<edition-id>/?c=li". An edition with no page of its own (a
+  velocity post, the weekly roundup) keeps the signup link.
 - Authorized brand destinations: Facebook, LinkedIn, YouTube, Instagram, TikTok and X, plus
   Threads, Bluesky, Pinterest, Telegram and Discord (December 1st, 2026, see their section below),
   limited to the accounts already connected to this profile. Do not connect new accounts during a run.
@@ -236,7 +248,8 @@ social_delivery.json whether the Instagram caption carried the ask.
 
 For LinkedIn, keep the released document title in `title` and the released caption in
 `options.description`, without the AlaskaAIHQ.com website link in either field. Put one short
-website CTA containing https://alaskaaihq.com/subscribe/?c=li in `options.linkedin_first_comment`. Upload-Post
+website CTA containing this edition's article page, https://alaskaaihq.com/archive/<edition-id>/?c=li
+(BACK TO THE FULL STORY above), in `options.linkedin_first_comment`. Upload-Post
 natively creates that comment after publishing the document; there is no separate comment POST.
 Document uploads support both `first_comment` and `linkedin_first_comment`; the LinkedIn override
 takes priority, so the EFFECTIVE comment must contain the website link. Include required external

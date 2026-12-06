@@ -221,10 +221,19 @@ def compose(due, today):
         lines.append(it["access_note"])
         src = it["sources"][0]["url"]
         lines.append(f"Act or read the record here\n{src}")
+        # Back to the full story (owner, December 6th, 2026). The button still goes to the
+        # place a reader acts, and this line sends them to the decision's own page on the
+        # site, with its timeline, every source and the articles written about it.
+        lines.append(f"The whole story so far, every source and our coverage\n{decision_url(it)}")
         lines.append("")
     lines.append(f"Every decision we track, with live countdowns\n{SITE}")
     body = "\n\n".join(l for l in lines if l is not None)
     return subject, body
+
+
+def decision_url(it):
+    """The decision's own page on alaskaaihq.com, tagged so the site counts the visit."""
+    return f"{SITE}{it['id']}/?c=em"
 
 
 def dedupe_by_item(due):
@@ -278,7 +287,11 @@ def render_html(due, today):
             f"text-decoration:none !important;padding:10px 18px;border-radius:4px;"
             f"display:inline-block;'>"
             "<span style='color:#0b1a2e !important;text-decoration:none;'>"
-            "Act or read the record &rarr;</span></a></div></td></tr></table>")
+            "Act or read the record &rarr;</span></a></div>"
+            f"<div style='padding-top:10px;'><a href='{esc(decision_url(it))}' "
+            "style='font-size:14px;color:#0b64b8 !important;text-decoration:underline;'>"
+            "The whole story so far, every source and our coverage &rarr;</a></div>"
+            "</td></tr></table>")
     P.append(
         "<table width='100%' cellpadding='0' cellspacing='0' role='presentation' "
         "style='margin-top:4px;'><tr><td style='padding:14px 0 0;border-top:1px solid "

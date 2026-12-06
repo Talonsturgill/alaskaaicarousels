@@ -11,6 +11,16 @@ December 6th read theirs from `config/search_titles.json`. `scripts/site_build.p
 `max-image-preview:large` on every indexable page. `python3 scripts/seo_check.py docs` checks
 titles, descriptions, canonicals and the news sitemap after a build.
 
+## Related stories and the way back to them (owner, December 6th, 2026)
+
+Every article page ends with three related stories, picked by `related_stories()` in
+`scripts/site_build.py` from each deck's ledger entities and keywords, its beats, the documents
+its claims share and its headline words, with no story linked from more than six pages and every
+story linked from at least one. The link under each social post sends readers to the edition's own
+article page when it has one (`site_cta()` in `scripts/upload_post_rest.py`, the deck's
+`archive/<edition>/` or an agency story's page), and the deadline alert emails link each decision's
+own page on the site. Editions with no page keep the alerts signup.
+
 ## Posting windows (owner, December 2nd, 2026)
 
 Every Alaska upload is scheduled into its platform's best window of the day, every day, in Alaska
