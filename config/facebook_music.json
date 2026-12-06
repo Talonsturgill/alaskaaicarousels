@@ -1,4 +1,5 @@
 {
-  "lyria": false,
-  "why": "Owner, December 6th, 2026: wants to hear one Lyria sample first. Until the owner says yes, Facebook copies go out with no music (voice, effects and ambience only). Set true only on the owner's yes, because each Lyria track costs about 8 cents on the owner's Gemini key."
+  "lyria": true,
+  "every": 4,
+  "why": "Owner, December 6th, 2026, after hearing the sample: \"Yeah, it's approved. I don't want to use it for every single post.\" One Reel in every 4 gets a fresh Lyria beat (about 8 cents on the owner's Gemini key), the rest keep rotating MacLeod tracks. Set lyria false to stop."
 }

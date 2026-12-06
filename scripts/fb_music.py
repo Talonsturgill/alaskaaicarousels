@@ -1,46 +1,41 @@
 #!/usr/bin/env python3
-"""Facebook-only music: a fresh original instrumental for every Facebook video, or none.
+"""Lyria beds: a fresh original Google Lyria instrumental as one source in the Reel music rotation.
 
-Owner, December 6th, 2026: Facebook copies of the Alaska videos kept drawing copyright money
-claims on the music, which meant filing disputes by hand. Facebook's Rights Manager matches audio
-against reference files that anyone can register, and CC BY library tracks such as Kevin MacLeod's
-are widely registered by third parties, so the on-screen credit does not stop a claim. Music
-nobody else owns cannot match a reference. Every other platform keeps its music exactly as
-before (Pinterest stays music-free, owner, December 3rd, 2026).
-
-Facebook gets one of two beds, chosen here:
-- source "lyria": a new instrumental composed for this one post by Google's Lyria through the
-  Gemini API (GEMINI_API_KEY, already in the routine environment for the voice). Never a stored
-  library track, so no two posts ever share a track. Only when config/facebook_music.json says
-  "lyria": true, because each track costs money on the owner's key (about 8 cents).
-- source "none": no music at all, the video's own voice, effects and ambience. Always safe.
+Owner, December 6th, 2026: Facebook copies drew occasional copyright money claims on the CC BY
+Kevin MacLeod beds (Rights Manager matches tracks that third parties register). The owner heard a
+Lyria sample and approved it ("Yeah, it's approved"), but not for every post ("I don't want to use
+it for every single post"). So Lyria joins the rotation beside the MacLeod library: about one Reel
+in `every` (config/facebook_music.json) gets a brand new beat composed for that one post, never a
+stored or reused one, and every other Reel keeps a rotating MacLeod track. Facebook gets the same
+released Reel, music included, as every other platform. Pinterest stays music-free (owner,
+December 3rd, 2026). No track ever plays twice in a row (owner, December 5th, 2026); each Lyria
+beat has its own id in the music log, so that rule holds across both sources.
 
 Taste (owner, December 6th, 2026, on a call): music that sounds like hits without being hits.
 Mostly upbeat pop and dance, some clean melodic hip hop groove, never "super hood", variety
 across five to seven kinds of post. "Trap" means trapsoul (smooth moody R&B), and only as a rare
-test. The owner leads taste; these six lanes carry it:
+test that is never pushed on LinkedIn. The owner leads taste; these six lanes carry it:
 
   pop_dance             upbeat pop dance, the default and most posts
   hiphop_groove         clean melodic hip hop groove, head-nod, upscale
   warm_house            warm soulful house
   cinematic_electronic  for big or serious stories
   disco_pop             funky nu-disco pop, for lighter stories
-  trapsoul              smooth moody R&B, a rare test (about 1 post in 12)
+  trapsoul              smooth moody R&B, a rare test, Facebook-only files
 
 The lane comes from a fixed 23-slot cycle walked by date and pipeline, so posts on the same day
-sit side by side and never share a lane with their neighbour, with a mood override (serious goes cinematic, light goes disco pop). LinkedIn never
-takes trapsoul (POLISHED below) should these beds ever be used beyond Facebook.
+sit side by side and never share a lane with their neighbour, with a mood override (serious goes
+cinematic, light goes disco pop). A file that also goes to LinkedIn (platform "all", the Reel)
+never takes trapsoul; platform "linkedin" takes only POLISHED lanes.
 
     python3 scripts/fb_music.py lane --key 2026-12-06:deck [--mood serious]
-    python3 scripts/fb_music.py make --key 2026-12-06:deck --seconds 80 --out bed.mp3
+    python3 scripts/fb_music.py make --key 2026-12-06:deck --seconds 90 --out bed.mp3
     python3 scripts/fb_music.py sample --lane pop_dance --extra "..." --out sample.mp3
     python3 scripts/fb_music.py --self-test
 
-`sample` makes one 30-second clip with Lyria 3 Clip ($0.04) for the owner to hear before Lyria is
-switched on anywhere. It ignores config/facebook_music.json because the owner asked for it by name
-(December 6th, 2026: "Just make one sample"), and it never touches a pipeline.
+`sample` makes one 30-second clip with Lyria 3 Clip ($0.04) and never touches a pipeline.
 
-This file must stay identical in Talonsturgill/alaskaaicarousels and Talonsturgill/alaska-ai-weekly.
+The film (Talonsturgill/alaska-ai-weekly) keeps its own MacLeod pick through scripts/get_music.py.
 """
 from __future__ import annotations
 
@@ -126,9 +121,23 @@ def lane_for(key: str, mood: str | None = None, platform: str = "facebook") -> s
     lane = CYCLE[(ordinal * len(PIPELINES) + place) % len(CYCLE)]
     if mood in MOODS:
         lane = MOODS[mood]
+    if platform != "facebook" and lane == "trapsoul":
+        lane = "pop_dance"                  # the file may reach LinkedIn, which never takes trapsoul
     if platform == "linkedin" and lane not in POLISHED:
         lane = "pop_dance"
     return lane
+
+
+def turn(plays: list[dict], lane: str, edition: str, cfg: dict | None = None) -> bool:
+    """Is this post Lyria's turn in the rotation? plays is the music log (scripts/music_log.py).
+    Lyria plays at most once in every `every` posts: never when one of the last every-1 other
+    posts already had a Lyria beat. Off unless config says "lyria": true."""
+    cfg = config() if cfg is None else cfg
+    if not cfg.get("lyria"):
+        return False
+    every = max(2, int(cfg.get("every") or 4))
+    others = [p for p in plays if (p.get("lane"), p.get("edition")) != (lane, edition)]
+    return not any(str(p.get("track", "")).startswith("lyria-") for p in others[-(every - 1):])
 
 
 def prompt(lane: str, seconds: float) -> str:
@@ -175,15 +184,16 @@ def call_lyria(model: str, text: str, key: str, timeout: int = 300) -> bytes:
 
 
 def make(key: str, seconds: float, out: Path, mood: str | None = None,
-         caller=call_lyria, cfg: dict | None = None, env: dict | None = None) -> dict:
+         caller=call_lyria, cfg: dict | None = None, env: dict | None = None,
+         platform: str = "all") -> dict:
     """Write a fresh bed to out and return its record, or return source none with the reason.
-    Never raises for a missing key, a refused call or a bad file: Facebook then goes music-free."""
+    Never raises for a missing key, a refused call or a bad file: the caller then uses a library track."""
     cfg = config() if cfg is None else cfg
     env = os.environ if env is None else env
-    lane = lane_for(key, mood)
+    lane = lane_for(key, mood, platform)
     record = {"source": "none", "lane": lane, "key": key}
     if not cfg.get("lyria"):
-        record["why"] = "lyria is off in config/facebook_music.json (owner's yes needed for the cost)"
+        record["why"] = "lyria is off in config/facebook_music.json"
         return record
     api_key = env.get("GEMINI_API_KEY") or env.get("GOOGLE_API_KEY")
     if not api_key:
@@ -247,6 +257,17 @@ def self_test() -> int:
         assert lane_for(f"{d}:deck") == lane_for(f"{d}:deck"), "a re-render keeps its lane"
         assert lane_for(f"{d}:deck", "serious") == "cinematic_electronic"
         assert lane_for(f"{d}:film", platform="linkedin") in POLISHED
+        assert all(lane_for(f"{d}:{p}", platform="all") != "trapsoul" for p in PIPELINES)
+    on = {"lyria": True, "every": 4}
+    log = []
+    for i in range(40):
+        edition = f"2026-12-{1 + i // 5:02d}-{i}"
+        mine = turn(log, "deck", edition, on)
+        log.append({"lane": "deck", "edition": edition, "track": f"lyria-{i}" if mine else f"lib-{i % 7}"})
+    hits = [i for i, p in enumerate(log) if p["track"].startswith("lyria-")]
+    assert len(hits) == 10 and all(b - a == 4 for a, b in zip(hits, hits[1:])), hits
+    assert not turn(log, "deck", "x", {"lyria": False}), "off means never"
+    assert turn([], "deck", "x", on), "an empty log takes the first turn"
     for lane in LANES:
         text = prompt(lane, 80)
         assert "Instrumental only" in text and "80 seconds" in text

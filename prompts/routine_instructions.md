@@ -12,15 +12,6 @@ this routine's environment holds the Upload-Post credentials. It reaches the lan
    -B main origin/main`, read `CLAUDE.md`, then execute `prompts/agency_story_routine.md` from
    Phase 0 to its Wrap and stop.
 
-## ONE LYRIA SAMPLE (OWNER, DECEMBER 6TH, 2026)
-
-The owner wants to hear one Google Lyria track before Lyria is switched on for Facebook ("figure it
-out"), and only this routine's environment holds GEMINI_API_KEY. In every normal daily run, right
-after the first `git fetch`, run `bash scripts/lyria_sample_once.sh` from the repo root. It makes the
-one 30-second sample (about 4 cents) and pushes it to the branch `claude/lyria-sample`, and does
-nothing once that branch exists. It always exits 0, never blocks or changes the edition, never
-switches Lyria on and never touches main. Put its one printed line in the run report.
-
 ## WEEKLY ROUNDUP LANE (OWNER, DECEMBER 2ND, 2026)
 
 This routine also carries the weekly roundup ("what moved in Alaska AI this week",
@@ -205,11 +196,11 @@ tracks.json. Record the printed `music`, `track_id`, `music_log` and `credit` in
 social_delivery.json. If `music_log` starts with "unlogged", the Reel still ships; say so in the
 run report so the next run can fix the log. Probe the file and look at one frame from each slide and
 the end card before upload. Publish it with REST `POST /api/upload` as `media_type` `video`: Instagram as a Reel,
-Facebook as a Reel on the bound Page from the Facebook copy described just below (the helper sets `facebook_media_type=REELS` for a deck), and
+Facebook as a Reel on the bound Page (the helper sets `facebook_media_type=REELS` for a deck), and
 YouTube as a Short with a plain, searchable title of about 60 characters, no colon, and the caption
 as `youtube_description`. LinkedIn keeps the PDF and TikTok keeps the photo carousel. If the Reel
 fails to render, post the photo carousel to Instagram and Facebook as before and report the Reel
-as blocked. FACEBOOK GETS ITS OWN COPY (owner, December 6th, 2026: Facebook Rights Manager kept filing money claims on the MacLeod beds, CC BY credit or not). deck_reel.py writes `<out stem>_facebook.mp4` beside every Reel, with `<file>.music.json` next to it: the same frames and the same Gemini voice, an end card with no music credit, and no library track. Its bed is an original Google Lyria instrumental only once config/facebook_music.json says `"lyria": true` (off until the owner says yes after hearing a sample), otherwise the voice alone. Upload that copy, never the released Reel, to Facebook; the helper refuses any Alaska Facebook video without the copy's name and record. Instagram, YouTube and TikTok keep the released Reel with its MacLeod track and credit exactly as before. Record the printed `facebook_path` and `facebook_music` in social_delivery.json. Captions carry no follow line (owner, December 3rd, 2026). Never end a caption, a title or
+as blocked. Captions carry no follow line (owner, December 3rd, 2026). Never end a caption, a title or
 an end card with a line like "Follow for a new Alaska AI story every day" or any other follow
 for daily or weekly AI line. It makes the publication read like an automation. The upload
 helper strips any such line it finds.

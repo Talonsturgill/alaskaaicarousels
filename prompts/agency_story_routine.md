@@ -203,7 +203,7 @@ Follow the daily routine's DAILY SOCIAL DELIVERY section in full, with these dif
   (`?c=li`). TikTok gets the photo carousel. Instagram, Facebook and YouTube get the deck Reel from
   `scripts/deck_reel.py` built from the shipped slides with `--copy out/agency/<edition>/copy.json`
   (music, reading pace and the end card credit come with it; never pass `--music`, `--track` or
-  `--follow`). Facebook takes the copy deck_reel.py writes beside it (`<out stem>_facebook.mp4`, no library track), never the released Reel, as the daily routine's FACEBOOK GETS ITS OWN COPY says. Write `out/agency/<edition>/narration.json` first, exactly as THE VOICE in the
+  `--follow`). Write `out/agency/<edition>/narration.json` first, exactly as THE VOICE in the
   daily routine says, so the Reel is narrated by the Gemini voice. X gets ONE post, never a thread
   (owner, December 2nd, 2026): the cover and the next three slides, four images at most. The
   helper refuses more than 4 images and any `x_thread_image_layout` on Alaska X. Threads, Bluesky, Pinterest, Telegram and

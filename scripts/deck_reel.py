@@ -50,6 +50,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
 import shutil
@@ -94,6 +95,13 @@ def run(cmd: list[str]) -> None:
     if proc.returncode != 0:
         tail = "\n".join(proc.stderr.strip().splitlines()[-8:])
         raise SystemExit(f"deck_reel: ffmpeg failed\n{tail}")
+
+
+def duration(path: Path) -> float:
+    try:
+        return float(probe(path)["format"]["duration"])
+    except (KeyError, ValueError, TypeError):
+        return 0.0
 
 
 def probe(path: Path) -> dict:
@@ -194,6 +202,15 @@ def pick_track(tracks: list[dict], edition: str | None, track_id: str | None,
         except music_log.LogUnavailable as e:
             why = str(e)
             print(f"deck_reel: music log unreadable ({e}); rotating without it", file=sys.stderr)
+    if not track_id and log and not why:   # Lyria's turn is read from the log, so no log, no Lyria
+        fresh = lyria_track(plays, lane, edition, cache)
+        if fresh:
+            try:
+                fresh["logged"] = music_log.record(lane, edition, fresh["id"])
+            except music_log.LogUnavailable as e:
+                fresh["logged"] = f"unlogged: {e}"
+                print(f"deck_reel: could not record the play ({e})", file=sys.stderr)
+            return fresh
     if track_id:
         if not any(t["id"] == track_id for t in tracks):
             raise SystemExit(f"deck_reel: no track {track_id!r} in {MUSIC_DIR / 'tracks.json'}")
@@ -224,8 +241,11 @@ def pick_track(tracks: list[dict], edition: str | None, track_id: str | None,
     raise SystemExit("deck_reel: no track could be fetched, not even a local fallback")
 
 
-def facebook_key(lane: str, edition: str | None) -> str:
-    """'<YYYY-MM-DD>:<pipeline>' for scripts/fb_music.py, which picks the Facebook sound lane from it."""
+LYRIA_SECONDS = 90      # asked of Lyria; a shorter beat is looped to the Reel's length in build()
+
+
+def music_key(lane: str, edition: str | None) -> str:
+    """'<YYYY-MM-DD>:<pipeline>' for scripts/fb_music.py, which picks the Lyria sound lane from it."""
     edition = edition or ""
     m = re.search(r"\d{4}-\d{2}-\d{2}", edition)
     day = m.group(0) if m else time.strftime("%Y-%m-%d")
@@ -234,7 +254,29 @@ def facebook_key(lane: str, edition: str | None) -> str:
     return f"{day}:{pipeline}"
 
 
+def lyria_track(plays: list[dict], lane: str, edition: str, cache: Path, cfg: dict | None = None,
+                maker=None) -> dict | None:
+    """A brand new Lyria beat for this post when the rotation says it is Lyria's turn (about one
+    Reel in config every), else None. Any failure returns None and a library track plays instead."""
+    import fb_music
+    cfg = fb_music.config() if cfg is None else cfg
+    if not fb_music.turn(plays, lane, edition, cfg):
+        return None
+    slug = re.sub(r"[^A-Za-z0-9-]+", "-", f"{lane}-{edition}").strip("-")[:80]
+    out = cache / f"lyria-{slug}.mp3"
+    rec = (maker or fb_music.make)(music_key(lane, edition), LYRIA_SECONDS, out, cfg=cfg)
+    if rec.get("source") != "lyria":
+        print(f"deck_reel: Lyria's turn, but {rec.get('why')}; a library track plays instead", file=sys.stderr)
+        return None
+    digest = hashlib.sha256(out.read_bytes()).hexdigest()[:10]
+    return {"id": f"lyria-{slug}-{digest}", "lyria": True, "title": f"Original {rec['lane'].replace('_', ' ')} beat",
+            "artist": "Google Lyria", "source": "Lyria", "path": str(out), "lane": rec["lane"],
+            "model": rec.get("model"), "seconds": rec.get("seconds"), "cost_usd": rec.get("cost_usd")}
+
+
 def credit_lines(t: dict) -> list[str]:
+    if t.get("lyria"):
+        return ["Original music made for this video with Google Lyria"]
     url = t["licence_url"].split("//", 1)[-1].rstrip("/")
     return [f'Music "{t["title"]}" by {t["artist"]} ({t["source"]})',
             f"Licensed under {t['licence']}, {url}",
@@ -294,7 +336,7 @@ def wrap(text: str, f: ImageFont.FreeTypeFont, width: int) -> list[str]:
     return lines
 
 
-def end_frame(last_slide: Path, track: dict, follow: str, out: Path, credit: bool = True) -> None:
+def end_frame(last_slide: Path, track: dict, follow: str, out: Path) -> None:
     frame = backdrop(Image.open(last_slide).convert("RGB"))
     frame = Image.blend(frame, Image.new("RGB", (W, H), (6, 9, 14)), 0.35)
     d = ImageDraw.Draw(frame)
@@ -315,8 +357,7 @@ def end_frame(last_slide: Path, track: dict, follow: str, out: Path, credit: boo
     site = "alaskaaihq.com"
     d.text(((W - d.textlength(site, font=mono)) / 2, y), site, font=mono, fill=GOLD)
     y = max(y + 190, 1220)
-    # The Facebook copy carries no library track, so its end card credits none (December 6th, 2026).
-    for line in (credit_lines(track) if credit else []):
+    for line in credit_lines(track):
         d.text(((W - d.textlength(line, font=small)) / 2, y), line, font=small, fill=(176, 182, 190))
         y += 40
     frame.save(out)
@@ -325,8 +366,7 @@ def end_frame(last_slide: Path, track: dict, follow: str, out: Path, credit: boo
 def build(slides: list[Path], out: Path, copy: dict | None = None, track: dict | None = None,
           follow: str = FOLLOW, each: float | None = None, first: float | None = None,
           voice: list[dict] | None = None, voice_note: str = "", narration_source: str = "",
-          voice_only_out: Path | None = None, facebook_out: Path | None = None,
-          facebook_key: str | None = None) -> dict:
+          voice_only_out: Path | None = None) -> dict:
     if not slides:
         raise SystemExit("deck_reel: no slides given")
     for s in slides:
@@ -349,6 +389,12 @@ def build(slides: list[Path], out: Path, copy: dict | None = None, track: dict |
     bed = Path(track["path"]) if track.get("path") else MUSIC_DIR / track["file"]
     with tempfile.TemporaryDirectory(prefix="deck_reel_") as tmp:
         t = Path(tmp)
+        reel_seconds = sum(holds) + END_CARD + 2.0
+        if track.get("lyria") and duration(bed) < reel_seconds:
+            looped = t / "bed_looped.mp3"     # a Lyria beat shorter than the Reel repeats, never cuts out
+            run(["ffmpeg", "-y", "-v", "error", "-stream_loop", "-1", "-i", str(bed), "-t",
+                 f"{reel_seconds:.3f}", "-c:a", "libmp3lame", "-q:a", "2", str(looped)])
+            bed = looped
         frames = []
         for i, s in enumerate(slides):
             p = t / f"f{i:02d}.png"
@@ -380,7 +426,6 @@ def build(slides: list[Path], out: Path, copy: dict | None = None, track: dict |
                      f"enable='lt(t\\,{reading:.3f})'[base]")
         chain.append(f"[base][bar]overlay=x={BAR_X}:y={BAR_Y}:eval=frame:shortest=1:"
                      f"enable='lt(t\\,{reading:.3f})',format=yuv420p[v]")
-        picture_chain = list(chain)
         starts = [0.0]
         for d in durs[:-1]:
             starts.append(starts[-1] + d - TRANSITION)
@@ -398,25 +443,6 @@ def build(slides: list[Path], out: Path, copy: dict | None = None, track: dict |
                 "-tune", "stillimage", "-pix_fmt", "yuv420p", "-r", str(FPS),
                 "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(out)]
         run(cmd)
-        fb = None
-        if facebook_out:
-            # Facebook's copy (owner, December 6th, 2026): the same frames with a credit-free end
-            # card, its audio made by facebook_cut.py from the voice alone plus an original bed when
-            # Lyria is on. Never a library track, so Rights Manager has nothing to match.
-            import facebook_cut
-            fb_end = t / "end_facebook.png"
-            end_frame(slides[-1], track, follow, fb_end, credit=False)
-            pcmd = ["ffmpeg", "-y", "-v", "error"]
-            for p, d in zip(frames[:-1] + [fb_end], durs):
-                pcmd += ["-loop", "1", "-framerate", str(FPS), "-t", f"{d:.3f}", "-i", str(p)]
-            picture = t / "picture_facebook.mp4"
-            pcmd += ["-filter_complex", ";".join(picture_chain), "-map", "[v]", "-an",
-                     "-t", f"{total:.3f}", "-c:v", "libx264", "-preset", "medium", "-crf", "18",
-                     "-tune", "stillimage", "-pix_fmt", "yuv420p", "-r", str(FPS),
-                     "-movflags", "+faststart", str(picture)]
-            run(pcmd)
-            key = facebook_key or f"{time.strftime('%Y-%m-%d')}:oneoff"
-            fb = facebook_cut.make(picture, facebook_out, key, t / "voice_only.wav" if voice else None)
         if voice and voice_only_out:
             run(["ffmpeg", "-y", "-v", "error", "-i", str(out), "-i", str(t / "voice_only.wav"),
                  "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
@@ -442,10 +468,6 @@ def build(slides: list[Path], out: Path, copy: dict | None = None, track: dict |
                              f"want at least {MIN_VOICE_OVER_MUSIC:.0f}")
     if voice and voice_only_out:
         facts["voice_only_path"] = str(voice_only_out)
-    if fb:
-        facts["facebook_path"] = fb["path"]
-        facts["facebook_music"] = fb["source"] + (f" ({fb['lane']}, {fb.get('model')})" if fb["source"] == "lyria"
-                                                  else f" ({fb.get('why', 'no bed')})")
     if (v["width"], v["height"]) != (W, H):
         raise SystemExit(f"deck_reel: rendered {v['width']}x{v['height']}, not {W}x{H}")
     if dur > MAX_SECONDS + 0.3:
@@ -565,17 +587,6 @@ def selftest() -> int:
         results.append((abs(float(vo_only["format"]["duration"]) - nf["seconds"]) < 0.3
                         and any(x["codec_type"] == "audio" for x in vo_only["streams"]),
                         "the voice-only copy matches the Reel's length"))
-        ff = build(slides, t / "reel_fb_src.mp4", copy=copy, track=next(tr for tr in tracks if tr.get("file")),
-                   voice=clips, narration_source="test", facebook_out=t / "reel_facebook.mp4",
-                   facebook_key="2026-12-06:deck")
-        side = json.loads((t / "reel_facebook.mp4.music.json").read_text())
-        fbp = probe(t / "reel_facebook.mp4")
-        results.append((side["source"] in ("none", "lyria") and abs(float(fbp["format"]["duration"]) - ff["seconds"]) < 0.3
-                        and any(x["codec_type"] == "audio" for x in fbp["streams"]) and ff["facebook_path"],
-                        f"the Facebook copy matches the Reel's length and records its bed ({side['source']})"))
-        results.append((facebook_key("velocity", "2026-12-06-velocity-2") == "2026-12-06:velocity_2"
-                        and facebook_key("deck", "2026-12-06") == "2026-12-06:deck",
-                        "the Facebook sound lane key follows the edition"))
         results.append((nf["voice"].startswith("Sulafat") and nf["narration"][2] == "",
                         f"the facts name the voice ({nf['voice']}) and keep a silent slide silent"))
         long = fit([COVER_MAX] + [HOLD_MAX] * 14, END_CARD)
@@ -608,6 +619,27 @@ def selftest() -> int:
                               if not tr.get("file") else tr for tr in tracks],
                              "2026-12-05", None, log=False, cache=t / "cache")
         results.append((bool(offline.get("fallback")), f"with no network a local fallback plays ({offline['title']})"))
+        # Lyria in the rotation: a fake composer stands in for Google (the selftest spends nothing).
+        on = {"lyria": True, "every": 4}
+        def composer(key, seconds, out, cfg=None):
+            out.parent.mkdir(parents=True, exist_ok=True)
+            run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", f"sine=f={300 + len(key)}:d=12", "-ac", "2", str(out)])
+            return {"source": "lyria", "lane": "pop_dance", "model": "test", "seconds": 12.0, "cost_usd": 0}
+        beat = lyria_track([], "deck", "2026-12-07", t / "cache", cfg=on, maker=composer)
+        again = lyria_track([], "deck", "2026-12-08", t / "cache", cfg=on, maker=composer)
+        skip = lyria_track([{"lane": "agency", "edition": "2026-12-07", "track": beat["id"]}], "deck", "2026-12-07b",
+                           t / "cache", cfg=on, maker=composer)
+        broke = lyria_track([], "deck", "2026-12-07", t / "cache", cfg=on,
+                            maker=lambda *a, **k: {"source": "none", "why": "no GEMINI_API_KEY in the environment"})
+        results.append((beat and again and beat["id"] != again["id"] and beat["id"].startswith("lyria-")
+                        and skip is None and broke is None
+                        and lyria_track([], "deck", "2026-12-07", t / "cache", cfg={"lyria": False}, maker=composer) is None
+                        and not re.search(r"[;:\u2014]", " ".join(credit_lines(beat))),
+                        "a Lyria turn gets its own fresh beat and id, waits its turn, and falls back to the library on failure"))
+        lf = build(slides, t / "reel_lyria.mp4", copy=copy, track=beat)
+        results.append((lf["audio"] and abs(lf["seconds"] - want) < 0.3 and lf["lufs"] is not None
+                        and abs(lf["lufs"] - LUFS) < 2.5,
+                        f"a 12s Lyria beat loops under a {lf['seconds']}s Reel without cutting out ({lf['lufs']} LUFS)"))
     for ok, line in results:
         print(f"  {'ok' if ok else 'FAIL'}   {line}")
     good = all(ok for ok, _ in results)
@@ -632,8 +664,6 @@ def main() -> int:
     ap.add_argument("--voice-only-out", type=Path,
                     help="also write the video with the voice and no music (for Pinterest)")
     ap.add_argument("--no-voice", action="store_true", help="previews only: render without narration")
-    ap.add_argument("--facebook-out", type=Path,
-                    help="where Facebook's copy goes (default <out stem>_facebook.mp4); it never carries a library track")
     ap.add_argument("--selftest", action="store_true")
     a = ap.parse_args()
     if a.selftest:
@@ -669,9 +699,7 @@ def main() -> int:
     track = pick_track(load_tracks(), edition, a.track, lane=lane, log=not a.no_log)
     print(json.dumps(build(a.slides, a.out, copy=copy, track=track, follow=a.follow,
                            each=a.each, first=a.first, voice=voice, voice_note=note,
-                           narration_source=source, voice_only_out=a.voice_only_out,
-                           facebook_out=a.facebook_out or a.out.with_name(a.out.stem + "_facebook.mp4"),
-                           facebook_key=facebook_key(lane, edition))))
+                           narration_source=source, voice_only_out=a.voice_only_out)))
     return 0
 
 

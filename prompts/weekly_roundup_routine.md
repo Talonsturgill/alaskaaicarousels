@@ -154,7 +154,7 @@ until it passes, as the daily routine's Phase 6 does. No caption carries a follo
   Write `roundups/<edition>/narration.json` first, exactly as THE VOICE in the daily routine
   says (one spoken line per slide, the cover line names the week), so the Reel is narrated by
   the Gemini voice. Never pass `--music` or `--track`; deck_reel.py picks a fresh track that differs from the previous Reel. Put the music credit it prints where that section puts the deck Reel's
-  credit. Facebook takes `out/roundup/<edition>/reel_facebook.mp4`, the copy deck_reel.py writes beside the Reel with no library track, never `reel.mp4` (daily routine, FACEBOOK GETS ITS OWN COPY). The Instagram and Facebook captions open with the week in one line ("Five things moved
+  credit. The Instagram and Facebook captions open with the week in one line ("Five things moved
   in Alaska AI this week") and list each move in one short line. YouTube gets a title under 100
   characters that names the week and the biggest move.
 - **LinkedIn** gets the PDF document (`roundups/<edition>/carousel.pdf`) with a caption that
