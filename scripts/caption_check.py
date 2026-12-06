@@ -551,7 +551,8 @@ def lint(text, ledger_entries=None, deck_summary=None, brand_phrases=None):
     # credit line ("Music, X", "Audio by Y", "Credits..."). Media words need the
     # stronger by/courtesy/credit signal so story sentences like "Sound in Cook
     # Inlet has doubled" never false-positive.
-    if re.search(r"(?im)^\s*(sources?|credits?)\b\s*($|[:,]|for\b|below\b|in\b)"
+    if re.search(r"(?im)^\s*(sources?|credits?)\b\s*($|[:,.]|for\b|below\b|in\b|are\b|is\b|include)"
+                 r"|(?<=[.!?] )sources?\s+(are|is)\b|^\s*source\s+(?=(?-i:[A-Z0-9]))"
                  r"|^\s*(music|audio|soundtrack|sound|track)\b\s*([:,]|by\b|courtesy\b|credits?\b)", t):
         fails.append("SOURCES/CREDITS: sources or credits block in the post copy; "
                      "they go ONLY in the comment paste blocks")
