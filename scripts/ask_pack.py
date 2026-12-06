@@ -882,7 +882,7 @@ def self_test():
     # And the page's own headline figure has to be sayable, which is the whole
     # reason this pack carries the figures block.
     check("the storage figure the page displays is sayable",
-          str(figs.get("inventory_bcf")) in allowed,
+          ac.normalise(str(figs.get("inventory_bcf"))) in allowed,
           f"inventory_bcf {figs.get('inventory_bcf')}")
     # EVERY reading, not just the newest. This is the check that would have
     # caught the flagship question being cut on every run: an answer saying
