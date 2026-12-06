@@ -12,6 +12,15 @@ this routine's environment holds the Upload-Post credentials. It reaches the lan
    -B main origin/main`, read `CLAUDE.md`, then execute `prompts/agency_story_routine.md` from
    Phase 0 to its Wrap and stop.
 
+## ONE LYRIA SAMPLE (OWNER, DECEMBER 6TH, 2026)
+
+The owner wants to hear one Google Lyria track before Lyria is switched on for Facebook ("figure it
+out"), and only this routine's environment holds GEMINI_API_KEY. In every normal daily run, right
+after the first `git fetch`, run `bash scripts/lyria_sample_once.sh` from the repo root. It makes the
+one 30-second sample (about 4 cents) and pushes it to the branch `claude/lyria-sample`, and does
+nothing once that branch exists. It always exits 0, never blocks or changes the edition, never
+switches Lyria on and never touches main. Put its one printed line in the run report.
+
 ## WEEKLY ROUNDUP LANE (OWNER, DECEMBER 2ND, 2026)
 
 This routine also carries the weekly roundup ("what moved in Alaska AI this week",
