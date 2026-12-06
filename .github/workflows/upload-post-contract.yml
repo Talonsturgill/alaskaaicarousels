@@ -5,6 +5,7 @@ on:
       - 'scripts/upload_post*.py'
       - 'scripts/music_log.py'
       - 'scripts/deck_reel.py'
+      - 'scripts/reel_voice.py'
       - 'assets/reel/music/tracks.json'
       - 'scripts/post_windows.py'
       - 'scripts/pinterest_pins.py'
@@ -24,6 +25,7 @@ on:
       - 'scripts/upload_post*.py'
       - 'scripts/music_log.py'
       - 'scripts/deck_reel.py'
+      - 'scripts/reel_voice.py'
       - 'assets/reel/music/tracks.json'
       - 'scripts/post_windows.py'
       - 'scripts/pinterest_pins.py'
@@ -56,7 +58,7 @@ jobs:
       - name: Reel music never repeats back to back (local Git only)
         run: python3 scripts/music_log.py --selftest
       - name: Deck Reel render, reading pace and track library (local only)
-        run: sudo apt-get install -y -qq ffmpeg >/dev/null && pip install --quiet Pillow && python3 scripts/deck_reel.py --selftest
+        run: sudo apt-get install -y -qq ffmpeg >/dev/null && pip install --quiet Pillow && python3 scripts/deck_reel.py --selftest && python3 scripts/reel_voice.py --selftest
       - name: Durable ownership, contention and interrupted delivery (local Git only)
         run: python3 scripts/upload_post_state_test.py
       - name: Weekly roundup lane, shape, copy rules and slide render (local only)

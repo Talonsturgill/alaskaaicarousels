@@ -142,6 +142,31 @@ an end card with a line like "Follow for a new Alaska AI story every day" or any
 for daily or weekly AI line. It makes the publication read like an automation. The upload
 helper strips any such line it finds.
 
+THE VOICE (owner, December 5th, 2026: "idk why ur not using gemini tts and giving voice to the
+videos"). Every Reel is narrated with Gemini text to speech by deck_reel.py through
+scripts/reel_voice.py, voice Sulafat, the same narrator as the daily film. Before rendering,
+write `narration.json` in the same folder as the copy.json you pass with `--copy`:
+`{"lines": ["...one spoken line per slide, in slide order..."], "pronunciations": {"Name": "SAY-it"}}`.
+One line per slide ("" leaves a slide silent), 8 to 22 words a line, 175 words at most for the
+whole Reel. Write it to be heard, not read: the cover line is the hook, each line says what its
+slide shows in plain spoken words (numbers as they are said, no abbreviations a listener can't
+parse), and the last slide's line lands the point. Never copy a slide's text word for word when
+it reads badly aloud. The owner's writing rules hold for every line: no em dashes, colons or
+semicolons, about 10 percent fewer commas than feels natural, never the word "pattern", never
+"it's not X, it's Y", and no follow, subscribe or "a new story every day" line. Add a
+pronunciation for any name a narrator could miss (company names, people, Native place names);
+common Alaska names (Mat-Su, Kenai, Utqiagvik, Kotzebue, Chugach and more) are built in. Run
+`python3 scripts/reel_voice.py --lint <folder>/narration.json` until it prints clean, then render.
+deck_reel.py refuses a narration.json that breaks a rule; without one it derives the lines from
+the slides, which reads worse, so always write it. The music stays under the voice (about 15 dB
+down, ducked further on every word, lifted for the end card) and each slide holds at least as long
+as its line takes to say. Record the printed `voice`, `narration_source` and
+`voice_over_music_db` in social_delivery.json. If `voice` starts with "none", the Reel still ships
+with music only; name the reason in the run report so it gets fixed. Listen to the first and last
+lines before upload (extract the audio and check that names are said right). If a platform must
+carry no music (Pinterest, owner, December 3rd, 2026), add `--voice-only-out <path>` and post that
+copy there: it keeps the voice and drops the music.
+
 COMMENT ALERT (owner, December 2nd, 2026). On Tuesdays and Fridays the helper adds one line to
 the deck's Instagram feed caption asking people to comment ALERT, and an Upload-Post auto-DM rule
 sends each of them the deadline alerts signup link. The helper does it from the post's Alaska
