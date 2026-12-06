@@ -1,5 +1,16 @@
 # Alaska.Ai — LinkedIn Carousel (daily routine)
 
+## Search (owner, December 6th, 2026)
+
+"We have to be on the first page of Google." Every article page's `<title>` is its search title,
+the plain words a reader types (place, named thing, bill or ordinance number), while the h1, the
+social card and the NewsArticle headline keep the deck's headline. A run writes `search_title`
+into copy.json (step 6 of the copy phase in `prompts/routine_instructions.md`); runs from before
+December 6th read theirs from `config/search_titles.json`. `scripts/site_build.py` also publishes
+`/news-sitemap.xml` (the last two days of articles), the AI law answers on `/bills/`, and
+`max-image-preview:large` on every indexable page. `python3 scripts/seo_check.py docs` checks
+titles, descriptions, canonicals and the news sitemap after a build.
+
 ## Posting windows (owner, December 2nd, 2026)
 
 Every Alaska upload is scheduled into its platform's best window of the day, every day, in Alaska

@@ -2034,6 +2034,16 @@ Record `"voice": true|false` in the edition's copy.json so the view loop can com
    `caption_meta` field. At ship (Phase 11), append the ledger entry to
    `ledger/captions.json` (run_date, moves, first 8 words, hook_type) in the
    same commit as the run artifacts.
+   SEARCH TITLE (owner, December 6th, 2026, "We have to be on the first page
+   of Google"). copy.json also carries `search_title`, the words a stranger
+   would type into Google to find this story, which becomes the article page's
+   `<title>` while the deck keeps its headline everywhere else. Lead with the
+   place and the named thing (the ordinance, the company, the agency, the bill
+   number), 35 to 58 characters, Title Case, no colon, semicolon or em dash, no
+   wordplay, nothing the claims don't support. "Fairbanks Data Center
+   Moratorium Ordinance 2026-42", not "Fairbanks Wrote One Line Twice". Never
+   repeat an earlier run's search_title (they are in `config/search_titles.json`
+   and every earlier `runs/<date>/copy.json`).
    `aftercare` MUST BE A LIST OF STRINGS, one per checklist line, not a single
    string (2026-08-04). gmail_draft.py renders it straight into `<li>` items,
    so a string is iterated CHARACTER BY CHARACTER and the email ships an
