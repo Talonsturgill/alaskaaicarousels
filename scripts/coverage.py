@@ -12,6 +12,7 @@ records what it published:
 
   ledger/topics.json         every daily carousel (only runs that shipped to runs/)
   ledger/agency_stories.json the agency story lane, and daily decks it recorded
+  ledger/velocity.json       the velocity lane's three daily posts
   docs/videos/videos.json    every Dispatch video on alaskaaihq.com/videos
                              (written by alaska-ai-weekly scripts/publish_feed.py)
 
@@ -180,6 +181,18 @@ def stories(repo=REPO):
             "title": st.get("headline") or "", "url": f"{SITE}/agency-ai/stories/{eid}/",
             "text": [st.get("headline"), st.get("dek")] + flat(st.get("body")),
             "sources": [], "explicit": sorted(set(keys)),
+        })
+    # The velocity lane (scripts/velocity.py): three fresh posts a day, social only, so the
+    # link is the site home and the source list is the post's own.
+    for p in load(repo / "ledger" / "velocity.json", {}).get("posts", []):
+        eid = p.get("edition_id")
+        if not eid:
+            continue
+        out.append({
+            "id": f"velocity:{eid}", "format": "velocity", "date": p.get("published") or eid[:10],
+            "title": p.get("headline") or "", "url": f"{SITE}/",
+            "text": [p.get("headline"), p.get("angle")] + flat(p.get("entities")) + flat(p.get("keywords")),
+            "sources": flat(p.get("sources")), "explicit": flat(p.get("covers")),
         })
     vids = load(repo / "docs" / "videos" / "videos.json", {}).get("videos", [])
     for v in vids:

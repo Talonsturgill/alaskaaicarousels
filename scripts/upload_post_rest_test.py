@@ -1249,6 +1249,56 @@ class PostingWindowTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             rest.build(film)
 
+    def test_velocity_slots_follow_the_edition_number(self):
+        # Built Saturday night (9 PM Dec 5 in Alaska), velocity post 2 lands in Sunday's 1:30 PM Instagram slot.
+        m = manifest('instagram', repo='alaskaaicarousels')
+        m['slot'], m['edition_id'] = 'velocity_2', '2026-12-05-velocity-2'
+        _, fields, _, _ = self.build_at('2026-12-06T06:00:00Z', m)
+        self.assertEqual(fields['scheduled_date'], '2026-12-06T22:30:00Z')
+        for slot, edition in (('velocity_1', '2026-12-05-velocity-2'), (None, '2026-12-05-velocity-2'),
+                              ('news', '2026-12-05-velocity-1'), ('velocity_3', '2026-12-05')):
+            bad = manifest('instagram', repo='alaskaaicarousels')
+            bad['edition_id'] = edition
+            if slot:
+                bad['slot'] = slot
+            with self.assertRaises(ValueError, msg=(slot, edition)):
+                self.build_at('2026-12-06T06:00:00Z', bad)
+        x = manifest('x', kind='photos', repo='alaskaaicarousels')
+        x['media'] = [{'path': str(SECOND), 'sha256': SECOND_SHA}]
+        x['slot'], x['edition_id'] = 'velocity_3', '2026-12-05-velocity-1'
+        _, fields, _, _ = self.build_at('2026-12-06T06:00:00Z', x)
+        self.assertEqual(fields['scheduled_date'], '2026-12-07T04:30:00Z')
+        x['slot'], x['edition_id'] = 'velocity_1', '2026-12-05-velocity-2'
+        with self.assertRaises(ValueError):
+            self.build_at('2026-12-06T06:00:00Z', x)
+        film = manifest('instagram', repo='alaska-ai-weekly')
+        film['slot'], film['edition_id'] = 'velocity_1', '2026-12-05-velocity-1'
+        with self.assertRaises(ValueError):
+            self.build_at('2026-12-06T06:00:00Z', film)
+
+    def test_velocity_reel_may_go_to_tiktok_but_the_deck_reel_may_not(self):
+        m = manifest('tiktok', kind='video', repo='alaskaaicarousels')
+        m['slot'], m['edition_id'] = 'velocity_3', '2026-12-05-velocity-3'
+        _, fields, _, _ = self.build_at('2026-12-06T06:00:00Z', m)
+        self.assertEqual(fields['scheduled_date'], '2026-12-07T02:45:00Z')
+        deck = manifest('tiktok', kind='video', repo='alaskaaicarousels')
+        with self.assertRaises(ValueError):
+            self.build_at('2026-12-06T06:00:00Z', deck)
+
+    def test_velocity_hero_art_may_go_to_linkedin(self):
+        m = manifest('linkedin', kind='photos', repo='alaskaaicarousels')
+        m['media'] = [{'path': str(SECOND), 'sha256': SECOND_SHA}]
+        m['slot'], m['edition_id'] = 'velocity_1', '2026-12-05-velocity-1'
+        _, fields, _, _ = self.build_at('2026-12-06T06:00:00Z', m)
+        self.assertEqual(fields['scheduled_date'], '2026-12-06T16:45:00Z')
+        deck = manifest('linkedin', kind='photos', repo='alaskaaicarousels')
+        deck['media'] = [{'path': str(SECOND), 'sha256': SECOND_SHA}]
+        with self.assertRaises(ValueError):
+            self.build_at('2026-12-06T06:00:00Z', deck)
+
+    def test_scheduled_list_has_a_read_route(self):
+        self.assertEqual(rest.ROUTES['scheduled'][0], '/uploadposts/schedule')
+
     def test_roundup_slot_is_the_weekly_edition_only(self):
         # Built Thursday night (9 PM Dec 3 in Alaska), the weekly roundup posts in Friday's windows.
         m = manifest('instagram', repo='alaskaaicarousels')

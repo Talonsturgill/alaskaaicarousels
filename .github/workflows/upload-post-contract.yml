@@ -14,6 +14,10 @@ on:
       - 'config/view_tracker.json'
       - 'scripts/weekly_roundup.py'
       - 'prompts/weekly_roundup_routine.md'
+      - 'scripts/velocity.py'
+      - 'ledger/velocity.json'
+      - 'prompts/velocity_routine.md'
+      - 'scripts/coverage.py'
       - 'scripts/linkedin_mentions*.py'
       - 'config/linkedin_org_mentions.json'
       - 'prompts/routine_instructions.md'
@@ -34,6 +38,10 @@ on:
       - 'config/view_tracker.json'
       - 'scripts/weekly_roundup.py'
       - 'prompts/weekly_roundup_routine.md'
+      - 'scripts/velocity.py'
+      - 'ledger/velocity.json'
+      - 'prompts/velocity_routine.md'
+      - 'scripts/coverage.py'
       - 'scripts/linkedin_mentions*.py'
       - 'config/linkedin_org_mentions.json'
       - 'prompts/routine_instructions.md'
@@ -65,3 +73,5 @@ jobs:
         run: pip install --quiet Pillow && python3 scripts/weekly_roundup.py --self-test
       - name: View loop, classification, age projection and scorecard (no provider calls)
         run: python3 scripts/view_tracker.py self-test
+      - name: Velocity lane, windows, live X count, dedupe and copy rules (no provider calls)
+        run: python3 scripts/velocity.py --self-test && python3 scripts/coverage.py --self-test
