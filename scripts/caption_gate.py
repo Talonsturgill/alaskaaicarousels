@@ -98,13 +98,18 @@ class Result:
                 'sources': self.sources}
 
 
-def _mask(text):
+def _mask(text, urls=False):
+    """Hide what punctuation rules never touch: LinkedIn mentions, HTML, music credits and,
+    with urls=True, links (a link's own colon or dash is not punctuation in the sentence)."""
     saved = []
 
     def keep(match):
         saved.append(match.group(0))
         return '\u0000%d\u0000' % (len(saved) - 1)
-    return MENTION.sub(keep, text), saved
+    text = MENTION.sub(keep, text)
+    if urls:
+        text = URL.sub(keep, text)
+    return text, saved
 
 
 def _unmask(text, saved):
@@ -129,7 +134,7 @@ def _tidy(text):
 def fix_punctuation(text):
     """Rewrite em dashes, en dashes, semicolons and colons. Returns (text, fixes)."""
     fixes = []
-    masked, saved = _mask(text)
+    masked, saved = _mask(text, urls=True)
     out = masked
 
     def clock(match):
@@ -420,6 +425,9 @@ def self_test():
     assert r.ok, r.blocks
     r = review('facebook', 'A full post about the panel. ' * 6 + 'Thoughts?')
     assert any('engagement' in b for b in r.blocks), r.blocks
+    r = review('youtube', 'The full board record is at https://alaskaaihq.com/archive/ today. ' * 3,
+               rewrite=False)
+    assert r.ok, r.blocks
     print('caption_gate self-test OK')
 
 
