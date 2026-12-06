@@ -229,6 +229,7 @@ animation:sweep 7s ease-in-out infinite;}
 88%,100%{transform:translateX(130%) skewX(-18deg);}}
 .hero h1{max-width:12ch;}
 .tag{font-size:clamp(17px,2.2vw,21px);max-width:600px;margin:28px 0 0;color:var(--body);}
+.herosub{margin:26px 0 10px;max-width:560px;}
 .ctarow{display:flex;gap:16px;margin:40px 0 0;flex-wrap:wrap;}
 .ctarow.act{margin-top:20px;}
 .cta{font-family:JBMono,monospace;font-size:13px;letter-spacing:.12em;text-decoration:none;
