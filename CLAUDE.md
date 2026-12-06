@@ -136,6 +136,21 @@ are fallbacks. Every title in tracks.json is reserved in `Talonsturgill/alaska-a
 whenever one is added here. MacLeod credit stays on every platform, Pinterest stays silent.
 Self-tests: `python3 scripts/music_log.py --selftest`, `python3 scripts/deck_reel.py --selftest`.
 
+## Facebook copies carry no library track (owner, December 6th, 2026)
+
+"I got blasted with people claiming monetary claims on the music." Facebook Rights Manager matches
+the MacLeod beds (third parties register them), so the CC BY credit does not stop a claim. Facebook
+alone gets its own copy: `deck_reel.py` writes `<out stem>_facebook.mp4` plus `<file>.music.json`
+beside every Reel, through `scripts/facebook_cut.py` (same frames and voice, credit-free end card).
+Its bed comes from `scripts/fb_music.py`: an original Google Lyria instrumental in one of six sound
+lanes (pop dance by default, melodic hip hop groove, warm house, cinematic electronic, disco pop,
+trapsoul as a rare test) once `config/facebook_music.json` has `"lyria": true`, otherwise none.
+Lyria stays off until the owner hears a sample and says yes, because it costs per track. The upload
+helper refuses Alaska Facebook video without the copy's name and a record whose source is `lyria`
+or `none`. Every other platform keeps the MacLeod track and credit; Pinterest stays silent.
+`scripts/fb_music.py` and `scripts/facebook_cut.py` are identical in `Talonsturgill/alaska-ai-weekly`.
+Self-tests: `python3 scripts/fb_music.py --self-test`, `python3 scripts/facebook_cut.py --self-test`.
+
 ## Work in progress
 
 The worklog lives at `out/<date>/WORKLOG.md`. If one exists for the run you are

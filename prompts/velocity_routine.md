@@ -134,7 +134,8 @@ never a reason to drop a rendered post.
 
 | platform | media |
 |---|---|
-| YouTube, Facebook, Instagram, TikTok | the Reel (`video`) |
+| YouTube, Instagram, TikTok | the Reel (`video`) |
+| Facebook | `reel_facebook.mp4`, the copy deck_reel.py writes beside the Reel with no library track (owner, December 6th: Facebook claims) |
 | LinkedIn page | tall hero (`photos`), or `carousel.pdf` (`document`) for slides |
 | Bluesky, Threads | tall hero (`photos`) |
 | X, Telegram | wide hero (`photos`) |
