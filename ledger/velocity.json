@@ -1,22 +1,205 @@
 {
  "schema": "alaska-velocity/1",
  "posts": [
-  {"edition_id": "2026-12-05-oneoff-aidea", "published": "2026-12-05", "seed": true,
+  {
+   "edition_id": "2026-12-05-oneoff-aidea",
+   "published": "2026-12-05",
+   "seed": true,
    "headline": "AIDEA board swap and the Alaska Data Corp plan",
-   "entities": ["AIDEA", "Alaska Industrial Development and Export Authority", "Alaska Data Corp"],
-   "keywords": ["data center", "board", "AI infrastructure"], "sources": [], "format": "reel"},
-  {"edition_id": "2026-12-05-oneoff-stak", "published": "2026-12-05", "seed": true,
+   "entities": [
+    "AIDEA",
+    "Alaska Industrial Development and Export Authority",
+    "Alaska Data Corp"
+   ],
+   "keywords": [
+    "data center",
+    "board",
+    "AI infrastructure"
+   ],
+   "sources": [],
+   "format": "reel"
+  },
+  {
+   "edition_id": "2026-12-05-oneoff-stak",
+   "published": "2026-12-05",
+   "seed": true,
    "headline": "STAK and the North Slope data center lease",
-   "entities": ["STAK", "North Slope"],
-   "keywords": ["data center", "lease", "natural gas", "AI infrastructure"], "sources": [], "format": "reel"},
-  {"edition_id": "2026-12-05-oneoff-kiska", "published": "2026-12-05", "seed": true,
+   "entities": [
+    "STAK",
+    "North Slope"
+   ],
+   "keywords": [
+    "data center",
+    "lease",
+    "natural gas",
+    "AI infrastructure"
+   ],
+   "sources": [],
+   "format": "reel"
+  },
+  {
+   "edition_id": "2026-12-05-oneoff-kiska",
+   "published": "2026-12-05",
+   "seed": true,
    "headline": "Kiska 7.4 and the AI that finds missed quakes",
-   "entities": ["Kiska", "USGS", "Alaska Earthquake Center"],
-   "keywords": ["earthquake", "machine learning", "phase picker", "Aleutians"], "sources": [], "format": "reel"},
-  {"edition_id": "2026-12-05-oneoff-matsu", "published": "2026-12-05", "seed": true,
+   "entities": [
+    "Kiska",
+    "USGS",
+    "Alaska Earthquake Center"
+   ],
+   "keywords": [
+    "earthquake",
+    "machine learning",
+    "phase picker",
+    "Aleutians"
+   ],
+   "sources": [],
+   "format": "reel"
+  },
+  {
+   "edition_id": "2026-12-05-oneoff-matsu",
+   "published": "2026-12-05",
+   "seed": true,
    "headline": "Mat-Su has land set aside for data centers and no rules for them yet",
-   "entities": ["Mat-Su Borough", "Matanuska-Susitna Borough"],
-   "keywords": ["data center", "zoning", "land", "AI infrastructure"], "sources": [], "format": "reel"}
+   "entities": [
+    "Mat-Su Borough",
+    "Matanuska-Susitna Borough"
+   ],
+   "keywords": [
+    "data center",
+    "zoning",
+    "land",
+    "AI infrastructure"
+   ],
+   "sources": [],
+   "format": "reel"
+  },
+  {
+   "edition_id": "2026-12-05-velocity-1",
+   "headline": "$25,659.25 so far for the myAlaska AI chatbot",
+   "angle": "Nine Checkbook Alaska payments to Carahsoft labeled MyAlaska Support and AI Chatbot total $25,659.25, and the state's own RFI 02-107-26 asks for agentic AI that completes transactions for users",
+   "entities": [
+    "myAlaska",
+    "Office of Information Technology",
+    "Department of Administration",
+    "Carahsoft Technology Corporation",
+    "RFI 02-107-26"
+   ],
+   "keywords": [
+    "AI chatbot",
+    "agentic AI",
+    "state checkbook",
+    "myAlaska app",
+    "IT consulting payments"
+   ],
+   "sources": [
+    "https://stateofalaska.data.socrata.com/resource/qdjq-crxc.json?$q=CHATBOT",
+    "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=158363"
+   ],
+   "format": "reel",
+   "platforms": [
+    "bluesky",
+    "facebook",
+    "instagram",
+    "linkedin",
+    "pinterest",
+    "telegram",
+    "threads",
+    "tiktok",
+    "x",
+    "youtube"
+   ],
+   "track": "Cattails",
+   "voice": "Sulafat via gemini-3.1-flash-tts-preview",
+   "x": "2026-12-06T23:15:00Z",
+   "published": "2026-12-05"
+  },
+  {
+   "edition_id": "2026-12-05-velocity-2",
+   "headline": "Character AI has a buyer, and the sale hearing is December 7th",
+   "angle": "UPDATE of the November 21st film: Smirks and Pangs won the Character AI auction with $24.7 million in cash (up from $10 million), adult chat histories transfer if approved, hearing December 7th and 8th; Alaska joined the AG coalition that won a privacy ombudsman",
+   "entities": [
+    "Character AI",
+    "Character Technologies",
+    "Smirks and Pangs Acquisition LLC",
+    "Alaska Department of Law",
+    "Cori Mills",
+    "Consumer Privacy Ombudsman"
+   ],
+   "keywords": [
+    "bankruptcy auction",
+    "chat history transfer",
+    "privacy ombudsman",
+    "attorneys general coalition",
+    "sale hearing"
+   ],
+   "sources": [
+    "https://news.bgov.com/us-law-week/character-ai-auction-winner-boosts-cash-bid-to-24-7-million",
+    "https://malwarebytes.com/blog/privacy/2026/12/character-ai-has-a-buyer-and-your-private-chats-could-go-with-it",
+    "https://law.alaska.gov/press/releases/2026/111926-CharacterAI.html",
+    "https://techcrunch.com/?p=3194140"
+   ],
+   "format": "reel",
+   "platforms": [
+    "bluesky",
+    "facebook",
+    "instagram",
+    "linkedin",
+    "pinterest",
+    "telegram",
+    "threads",
+    "tiktok",
+    "x",
+    "youtube"
+   ],
+   "track": "Airport Lounge",
+   "voice": "Sulafat via gemini-3.1-flash-tts-preview",
+   "x": "2026-12-07T04:30:00Z",
+   "published": "2026-12-05"
+  },
+  {
+   "edition_id": "2026-12-05-velocity-3",
+   "headline": "$47,642.93 for the Alaska Legislature's AI captions",
+   "angle": "The Legislature paid Insight Public Sector $47,642.93 on August 27th for an FY27 Vimeo AI captioning license, against $2,085 for every other captioning line in the checkbook since July",
+   "entities": [
+    "Alaska Legislature",
+    "Legislative Affairs",
+    "Insight Public Sector",
+    "Vimeo"
+   ],
+   "keywords": [
+    "AI captioning",
+    "software license",
+    "state checkbook",
+    "accessibility"
+   ],
+   "sources": [
+    "https://stateofalaska.data.socrata.com/resource/qdjq-crxc.json?$q=VIMEO",
+    "https://stateofalaska.data.socrata.com/resource/qdjq-crxc.json?$q=CAPTIONING"
+   ],
+   "format": "art",
+   "platforms": [
+    "bluesky",
+    "facebook",
+    "instagram",
+    "linkedin",
+    "pinterest",
+    "telegram",
+    "threads",
+    "tiktok",
+    "youtube"
+   ],
+   "track": "Comfortable Mystery",
+   "voice": "Sulafat via gemini-3.1-flash-tts-preview",
+   "x": "blocked 8/10 (slot conflict)",
+   "published": "2026-12-05"
+  }
  ],
- "runs": []
+ "runs": [
+  {
+   "at": "2026-12-06T08:02:19Z",
+   "outcome": "published",
+   "note": "3 of 3: velocity-1 myAlaska AI chatbot $25,659.25 (reel), velocity-2 Character AI sale hearing December 7th (reel), velocity-3 Legislature AI captioning $47,642.93 (art plus reel); X scheduled for 1 and 2, X blocked for 3 (slot conflict, 8/10)"
+  }
+ ]
 }
