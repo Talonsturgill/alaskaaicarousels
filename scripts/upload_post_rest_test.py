@@ -20,16 +20,24 @@ SHA = rest.file_hash(MEDIA)
 SECOND_SHA = rest.file_hash(SECOND)
 
 
+# A full post, the length the caption gate wants on LinkedIn and Facebook (scripts/caption_gate.py).
+FULL_POST = ('The Mat-Su Borough Assembly heard from residents on December 1 about data center limits, '
+             'and no vote was taken. The state conveyed about 6,800 acres north of Houston to AIDEA '
+             'in November at no cost, and the city pause on new permits cannot reach that land. '
+             'The new governor takes office Monday and has said he backs a moratorium until the '
+             'Legislature writes rules. The next Assembly meeting is the place to watch for a vote.')
+
+
 def manifest(platform='facebook', kind='video', placement='feed', repo='TexasAIDispatch'):
     alaska = repo.startswith('alaska')
     result = {'repository': 'Talonsturgill/' + repo, 'edition_id': '2026-11-10',
             'user': 'alaska_ai' if alaska else 'default', 'platform': platform,
             'placement': placement, 'segment_index': 0, 'media_type': kind,
             'media': [{'path': str(MEDIA), 'sha256': SHA}],
-            'title': 'Released daily edition',
+            'title': FULL_POST if alaska and platform in ('facebook', 'linkedin') else 'Released daily edition',
             'options': {'facebook_page_id': '2003130316607965' if alaska else '113073681274871'} if platform == 'facebook' else {}}
     if repo == 'alaskaaicarousels' and platform == 'linkedin' and kind == 'document':
-        result['options'] = {'description': 'The released caption.\n\n#AlaskaAI #AlaskaEnergy #AlaskaPolicy',
+        result['options'] = {'description': FULL_POST + '\n\n#AlaskaAI #AlaskaEnergy #AlaskaPolicy',
                              'linkedin_first_comment': 'Track the decisions at https://alaskaaihq.com/'}
     return result
 
@@ -60,7 +68,7 @@ class RestTests(unittest.TestCase):
 
     def test_sources_line_moves_to_the_first_comment_on_linkedin_and_facebook(self):
         # Owner, December 6th, 2026: sources go in the first comment, never in the post body.
-        body = 'Nine incoming governors back data center pauses.\n\nSource. Alston & Bird, December 1, 2026'
+        body = FULL_POST + '\n\nSource. Alston & Bird, December 1, 2026'
         for platform in ('linkedin', 'facebook'):
             with self.subTest(platform=platform):
                 m = manifest(platform, 'video', repo='alaska-ai-weekly')
@@ -321,7 +329,7 @@ class RestTests(unittest.TestCase):
                     self.assertNotIn('linkedin_first_comment', fields)
 
     def test_alaska_linkedin_org_tags_only_verified_and_only_on_linkedin(self):
-        tagged = 'The @[Alaska Railroad](urn:li:organization:97969) board voted.\n\n#AlaskaAI'
+        tagged = FULL_POST + '\n\nThe @[Alaska Railroad](urn:li:organization:97969) board voted.\n\n#AlaskaAI'
         calls = []
         def send(*args):
             calls.append(args)
@@ -342,7 +350,7 @@ class RestTests(unittest.TestCase):
         for label, text in refused.items():
             with self.subTest(label=label), tempfile.TemporaryDirectory() as d:
                 m = manifest('linkedin', 'document', repo='alaskaaicarousels')
-                m['options']['description'] = text
+                m['options']['description'] = FULL_POST + '\n\n' + text
                 with self.assertRaisesRegex(ValueError, 'organization tag refused'):
                     rest.upload(m, d, send=send, state_store=MemoryState())
         for platform, kind, placement in (('facebook', 'photos', 'feed'), ('instagram', 'photos', 'story'),
@@ -1535,12 +1543,66 @@ class XSeriesPlanTests(unittest.TestCase):
         self.assertTrue(xs.check(good + [dict(good[1])]))
 
 
+class CaptionGateTests(unittest.TestCase):
+    """Caption gate (owner, December 6th, 2026): every caption rule is enforced in code before
+    anything reaches Upload-Post. Sources move to the LinkedIn first comment, thin or broken copy
+    is refused, and nothing is sent when the gate refuses."""
+
+    def upload(self, description):
+        calls = []
+        def send(*args):
+            calls.append(args)
+            return 200, {'success': True, 'request_id': 'gate-test'}
+        m = manifest('linkedin', 'document', repo='alaskaaicarousels')
+        m['title'] = 'Mat-Su weighs data center limits'
+        m['options']['description'] = description
+        with tempfile.TemporaryDirectory() as d:
+            rest.upload(m, d, send=send, state_store=MemoryState())
+        return calls[0][1]
+
+    def refused(self, description, reason):
+        calls = []
+        m = manifest('linkedin', 'document', repo='alaskaaicarousels')
+        m['title'] = 'Mat-Su weighs data center limits'
+        m['options']['description'] = description
+        with tempfile.TemporaryDirectory() as d:
+            with self.assertRaisesRegex(ValueError, reason):
+                rest.upload(m, d, send=lambda *a: calls.append(a), state_store=MemoryState())
+        self.assertEqual(calls, [])
+
+    def test_source_line_moves_to_the_linkedin_first_comment(self):
+        fields = self.upload(FULL_POST + '\n\nSource. Alston & Bird, December 1, 2026')
+        self.assertNotIn('Alston', fields['description'])
+        self.assertTrue(fields['description'].rstrip().endswith('watch for a vote.'))
+        self.assertIn('Source. Alston & Bird, December 1, 2026', fields['linkedin_first_comment'])
+        self.assertEqual(fields['linkedin_first_comment'].count('Alston'), 1)
+
+    def test_linkedin_opening_is_one_paragraph_past_the_fold(self):
+        fields = self.upload('Short opener.\n\n' + FULL_POST)
+        self.assertNotIn('\n', fields['description'][:250])
+
+    def test_thin_headline_or_x_copy_is_refused(self):
+        self.refused('A headline only.', 'a full post needs 400')
+        self.refused('Mat-Su weighs data center limits', 'caption gate refused')
+
+    def test_punctuation_and_follow_lines_are_refused_or_removed(self):
+        self.refused(FULL_POST + ' It costs more; much more.', 'semicolon')
+        self.refused(FULL_POST + ' It costs more \u2014 much more.', 'dash')
+        self.refused(FULL_POST + ' The vote comes at 4:00 p.m. Monday.', 'colon')
+        fields = self.upload(FULL_POST + '\n\nFollow for an AI story every day.')
+        self.assertNotIn('Follow', fields['description'])
+
+    def test_gate_module_self_test(self):
+        import caption_gate
+        caption_gate.self_test()
+
+
 class AlertAskTests(unittest.TestCase):
     """Comment ALERT ask (owner, December 2nd, 2026): deck Instagram feed, Tuesdays and Fridays only."""
 
     def deck(self, platform='instagram', slot=None):
         m = manifest(platform, 'video', repo='alaskaaicarousels')
-        m['title'] = 'A released deck caption.\n\nFollow for a new Alaska AI story every day.'
+        m['title'] = FULL_POST + '\n\nFollow for a new Alaska AI story every day.'
         if slot:
             m['slot'] = slot
         return m

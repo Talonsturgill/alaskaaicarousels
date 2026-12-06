@@ -1,5 +1,17 @@
 # Alaska.Ai — LinkedIn Carousel (daily routine)
 
+
+## CAPTION GATE AND READ-BACK AUDIT (OWNER, DECEMBER 6TH, 2026)
+
+"If I have rules and I give them to you and you put them in your notes and in your instructions,
+then why would you not put them in the code?" Every caption rule lives in `scripts/caption_gate.py`
+(identical in this repo, `alaska-ai-weekly` and `/mnt/project-files/tools/`). `upload_post_rest.py`
+`build()` runs it on every Alaska upload before anything reaches Upload-Post: a source line or bare
+link moves to the LinkedIn first comment, follow-for lines go, the LinkedIn opening becomes one
+paragraph past the 250-character fold, and it refuses a thin or headline-only post, a dash,
+semicolon or colon, a link in a sentence, a question hook, the word pattern and any disclosure.
+After every publish, PHASE 13.8 runs `scripts/caption_audit.py run`, which reads live and scheduled
+posts back and fixes what still breaks a rule. Never weaken the gate to get a post out; fix the copy.
 ## Search (owner, December 6th, 2026)
 
 "We have to be on the first page of Google." Every article page's `<title>` is its search title,
@@ -94,7 +106,12 @@ are created by this update; missing authorized secure REST access is a reported 
 Only the daily media-upload endpoints are writable (plus `upload_text`, for the X series text posts only). LinkedIn carousel website links
 belong in the native document `linkedin_first_comment` field, after publication, never in
 the post body. Read-only LinkedIn comment lookup may verify delivery. The one comment writer is
-`scripts/comment_replies.py` (the comment playbook, PHASE 13.7, owner December 6th, 2026). Do not
+`scripts/comment_replies.py` (the comment playbook, PHASE 13.7, owner December 6th, 2026). The one
+post editor is `scripts/caption_audit.py` (PHASE 13.8, owner December 6th, 2026, "Are you not
+looking at them after they go out?" and December 2nd, "if they find something broken, then I want
+it fixed"): it may call `POST /uploadposts/posts/edit` on a live Alaska post, `PATCH
+/uploadposts/schedule/<job_id>` on a scheduled Alaska post, and `POST /uploadposts/comments/create`
+only to put a source moved off a LinkedIn post into a comment on that post. Do not
 use any other comment-writing, DM, account management, feedback, edit or deletion endpoint. Other routines and unrelated external
 communications retain their existing restrictions.
 
