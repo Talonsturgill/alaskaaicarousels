@@ -106,6 +106,54 @@ FOLLOW_LINE = re.compile(r'^[ \t]*' + _FOLLOW + r'[^\n]*\n?', re.IGNORECASE | re
 FOLLOW_SENTENCE = re.compile(r'(?<=[.!?])[ \t]+' + _FOLLOW + r'[^.!?\n]*[.!?]?', re.IGNORECASE)
 
 
+# SOURCES GO IN THE FIRST COMMENT (owner, December 6th, 2026). On a LinkedIn post that ended
+# with a sources line: "I previously told you to put the sources in as the first comment on the
+# post. You're like adding this weird line that's definitely gonna draw down our engagement."
+# So a sources line never reaches a LinkedIn or Facebook post body. Whatever a prompt, a one-off
+# or a stale run supplies, the last step before the network moves it into the first comment.
+SOURCE_LINE = re.compile(
+    r'^\s*(?:sources?\s+(?:are|is|include|includes)\b|sources?\s*[.,]|source\s+(?=(?-i:[A-Z0-9]))'
+    r'|(?:sources|source)\s*$)', re.IGNORECASE)
+SOURCE_SENTENCE = re.compile(r'(?:(?<=[.!?])\s+)(Sources?\s+(?:are|is|include|includes)\b[^\n]*)$')
+SOURCE_COMMENT_PLATFORMS = {'linkedin', 'facebook'}
+
+
+def split_sources(value):
+    """(copy without any sources line, [the sources lines]). Story sentences stay where they are."""
+    if not isinstance(value, str):
+        return value, []
+    kept, found = [], []
+    for line in value.split('\n'):
+        if SOURCE_LINE.match(line) and len(line.strip()) <= 300:
+            found.append(line.strip())
+            continue
+        tail = SOURCE_SENTENCE.search(line)
+        if tail:
+            found.append(tail.group(1).strip())
+            line = line[:tail.start()].rstrip()
+        kept.append(line)
+    if not found:
+        return value, []
+    return re.sub(r'\n{3,}', '\n\n', '\n'.join(l.rstrip() for l in kept)).strip(), found
+
+
+def sources_to_comment(platform, title, options):
+    """Move sources lines out of every copy field into the head of the platform's first comment."""
+    found = []
+    title, moved = split_sources(title)
+    found += moved
+    for key in list(options):
+        if key in PUBLIC_COPY_FIELDS or key.endswith(('_description', '_title', '_caption')):
+            options[key], moved = split_sources(options[key])
+            found += [line for line in moved if line not in found]
+    if found:
+        head = '\n'.join(dict.fromkeys(found))
+        key = 'linkedin_first_comment' if platform == 'linkedin' and 'linkedin_first_comment' in options else 'first_comment'
+        comment = options.get(key)
+        options[key] = head if not (isinstance(comment, str) and comment.strip()) else head + '\n\n' + comment
+    return title, options
+
+
 def strip_follow_line(text):
     """Return text with every follow-for line removed and the blank lines it leaves tidied."""
     if not isinstance(text, str):
@@ -837,6 +885,10 @@ def build(manifest):
             # edition has its own page (site_cta), and asks for the email everywhere else.
             options.setdefault('first_comment', site_cta(manifest['edition_id'], {
                 'facebook': 'fb', 'instagram': 'ig', 'youtube': 'yt'}[platform], repo))
+        if placement == 'feed' and platform in SOURCE_COMMENT_PLATFORMS:
+            title, options = sources_to_comment(platform, manifest['title'], options)
+            require(title.strip(), 'title/caption must contain text besides a sources line')
+            manifest = dict(manifest, title=title)
     if kind == 'document':
         for key in ('first_comment', 'linkedin_first_comment'):
             if key in options:

@@ -64,6 +64,19 @@ class RestTests(unittest.TestCase):
         mock.start()
         self.addCleanup(mock.stop)
 
+    def test_sources_line_moves_to_the_first_comment_on_linkedin_and_facebook(self):
+        # Owner, December 6th, 2026: sources go in the first comment, never in the post body.
+        body = 'Nine incoming governors back data center pauses.\n\nSource. Alston & Bird, December 1, 2026'
+        for platform in ('linkedin', 'facebook'):
+            with self.subTest(platform=platform):
+                m = manifest(platform, 'video', repo='alaska-ai-weekly')
+                m['title'] = body
+                fields = rest.build(m)[1]
+                self.assertNotIn('Alston', fields['title'])
+                self.assertTrue(fields['first_comment'].startswith('Source. Alston & Bird, December 1, 2026'))
+        self.assertEqual(rest.split_sources('Sources close to the board say yes.'),
+                         ('Sources close to the board say yes.', []))
+
     def test_facebook_full_video_is_explicit(self):
         path, fields, _, _ = rest.build(manifest())
         self.assertEqual(path, '/upload')
