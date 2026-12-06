@@ -78,6 +78,20 @@ environment, which holds the Upload-Post credentials: once at the end of every d
 13.5 of `prompts/routine_instructions.md`), or when the daily trigger is fired with the extra
 message `AGENCY STORY LANE FIRING`.
 
+## Velocity lane (owner, December 6th, 2026)
+
+"great may as well have an automation that puts 3 posts per day on each brand, ur good at it."
+`prompts/velocity_routine.md` makes three fresh, verified Alaska AI posts a night, each in the
+format that serves it best (a narrated Reel, standalone hero art, slides only when they win), with
+copy written for each platform, and schedules them into the next Alaska day's `velocity_1..3`
+windows in `scripts/post_windows.py`. No review step, no new automation: it runs as PHASE 13.6 of
+the daily routine, after the agency lane, and reuses that run's research. Its guarantees are
+`scripts/velocity.py` (edition ids, what is already told, the owner's copy rules, the live X count
+against the real 10 in 24 hours, the ledger) and its memory is `ledger/velocity.json`. Reels go
+through `deck_reel.py --lane velocity` so the voice and music rotation come with them. The next
+run's startup reconciliation checks yesterday's velocity posts and fixes what failed. Alaska only.
+Self-test: `python3 scripts/velocity.py --self-test`.
+
 ## Weekly roundup lane (owner, December 2nd, 2026)
 
 Once a week, `prompts/weekly_roundup_routine.md` builds "what moved in Alaska AI this week": three
@@ -99,7 +113,7 @@ reviews it pixel by pixel, and delivers a post-ready Gmail draft.
 ## Reel music rotation (owner, December 5th, 2026)
 
 "I do want you to start rotating fresh tracks and ... no two posts ever should use like the same
-track back to back." Every Alaska Reel (daily deck, agency story, weekly roundup, any one-off)
+track back to back." Every Alaska Reel (daily deck, agency story, weekly roundup, velocity post, any one-off)
 takes its music from `scripts/deck_reel.py`, which picks through `scripts/music_log.py`: the
 longest-unplayed fresh track in `assets/reel/music/tracks.json` that differs from the previous
 Reel, recorded on the branch `claude/music-log-v1`. Never pass `--track`, never mix a Reel's audio

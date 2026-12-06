@@ -20,6 +20,15 @@ the Gmail draft and before the agency story lane. On a Thursday (Alaska date) it
 that week's roundup in Friday's windows. On a Friday or Saturday it builds one only when that
 week's is still missing. Every other day it is one command that says not due.
 
+## VELOCITY LANE (OWNER, DECEMBER 6TH, 2026)
+
+This routine also carries the velocity lane, three fresh Alaska AI posts a day on every platform
+(`prompts/velocity_routine.md`). The owner: "great may as well have an automation that puts 3 posts
+per day on each brand, ur good at it". Every normal daily run reaches it through PHASE 13.6, after
+the agency story lane. It makes the three posts at night from this run's research and schedules
+them into the next Alaska day's velocity windows. The next run's startup reconciliation checks
+they landed and fixes what broke.
+
 ## VIEW LOOP (OWNER, DECEMBER 3RD, 2026)
 
 Every daily run measures views before it picks a story: PHASE 3.7 runs `scripts/view_tracker.py`
@@ -606,7 +615,11 @@ exactly as before. Never pick a time yourself. A manifest cannot carry `schedule
   `scheduled_date` has passed, reconcile it by its `job_id` with `read status` and `read history`,
   record the live post ID or permalink, and run any comment check this file asks for on that
   post. Report the result in today's Gmail draft and final report under
-  "Yesterday's scheduled posts" as PUBLISHED, FAILED or UNKNOWN. The usual dedupe rules hold.
+  "Yesterday's scheduled posts" as PUBLISHED, FAILED or UNKNOWN. Do the same for each of the
+  previous Alaska day's velocity editions recorded in `ledger/velocity.json`
+  (`--edition-id <date>-velocity-<n>`), under "Yesterday's velocity posts". For a FAILED or UNKNOWN
+  velocity post, find the cause and fix it in this run (owner, December 2nd: "if they find
+  something broken, then I want it fixed"), without reposting it. The usual dedupe rules hold.
   A failed or unknown scheduled post is reported, never reposted, and it never blocks today's
   edition. A job whose time is still ahead is left alone.
 - **Never cancel, edit or reschedule a scheduled job to change its time.** If a window is wrong,
@@ -618,7 +631,14 @@ exactly as before. Never pick a time yourself. A manifest cannot carry `schedule
   (`state --repository Talonsturgill/alaskaaicarousels` for recent editions) whose `scheduled_date` falls inside the window.
   The film routine (Talonsturgill/alaska-ai-weekly) adds 3 X posts a day (the film and two
   text posts, at the times in `scripts/x_series.py`), which this repository's state does not
-  show, so count them as well. Every Alaska X post is one post, never a thread.
+  show, so count them as well. `read scheduled` lists every scheduled job on the account, both
+  routines included, and `scripts/velocity.py x-room` does this count from it and history. Every Alaska X post is one post, never a thread.
+
+**Velocity posts** (owner, December 6th, 2026). The velocity lane's three posts a day carry
+`"slot": "velocity_1"`, `"velocity_2"` or `"velocity_3"`, always matching their edition id
+`<date>-velocity-<n>`, and land in their own windows in `scripts/post_windows.py`, each at least 45
+minutes from every other Alaska slot. Only this repository may use them. X alone may take a later
+velocity slot, the one `scripts/velocity.py x-room` names after counting the live X total.
 
 **Agency-find stories.** A story from the agency story lane posts through this repository's
 helper in its own window, never in the deck's. Its manifests carry `"slot": "news"`, or
@@ -3089,7 +3109,16 @@ it with `agency_story.py log` (`capped` or `none`) through the lane's Wrap and g
 Otherwise execute `prompts/agency_story_routine.md` from its Phase 0 through its Wrap, one story at
 most, in this same run. Today's carousel has already shipped and posted, so the lane's X budget rule
 counts its posts. A lane failure never reopens or changes today's edition: log it and go on to
-Phase 14, and put one line about it in the Phase 14 summary.
+Phase 13.6, and put one line about it in the Phase 14 summary.
+
+## PHASE 13.6 — VELOCITY LANE (owner, December 6th, 2026)
+
+After the agency story lane, and before the retro, make the next Alaska day's three velocity
+posts. `git fetch origin main && git checkout -B main origin/main`, then execute
+`prompts/velocity_routine.md` from its Phase 0 through its Wrap in this same run. It goes last so
+its live X count sees every X post the deck, the film, the roundup and the agency lane already
+scheduled. A lane failure never reopens or changes today's edition: log it with
+`velocity.py log` and go on to Phase 14, and put one line about it in the Phase 14 summary.
 
 ## PHASE 14 — RETRO
 

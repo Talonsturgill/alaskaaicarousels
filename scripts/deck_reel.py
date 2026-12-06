@@ -142,8 +142,10 @@ def load_tracks() -> list[dict]:
 
 
 def lane_for(copy_path: Path | None, out: Path | None) -> str:
-    """deck, agency, roundup or oneoff, from where the edition lives."""
+    """deck, agency, roundup, velocity or oneoff, from where the edition lives."""
     where = f"{copy_path or ''} {out or ''}".replace("\\", "/")
+    if "-velocity-" in where:
+        return "velocity"
     if "/agency/" in where:
         return "agency"
     if "roundup" in where:
@@ -545,12 +547,15 @@ def selftest() -> int:
         import music_log
         ps, seq = [], []
         for d in range(1, 15):
-            for lane in ("deck", "agency", "roundup"):
-                pick = music_log.choose(tracks, ps, lane, f"2026-12-{d:02d}")[0]["id"]
-                ps.append({"lane": lane, "edition": f"2026-12-{d:02d}", "track": pick})
+            day = f"2026-12-{d:02d}"
+            for lane, edition in (("deck", day), ("agency", day), ("roundup", day),
+                                  ("velocity", f"{day}-velocity-1"), ("velocity", f"{day}-velocity-2"),
+                                  ("velocity", f"{day}-velocity-3")):
+                pick = music_log.choose(tracks, ps, lane, edition)[0]["id"]
+                ps.append({"lane": lane, "edition": edition, "track": pick})
                 seq.append(pick)
         results.append((all(x != y for x, y in zip(seq, seq[1:])) and len(set(seq[:len(fresh)])) == len(fresh),
-                        f"{len(seq)} Reels across three lanes never repeat back to back and every fresh track plays before any repeats"))
+                        f"{len(seq)} Reels across four lanes never repeat back to back and every fresh track plays before any repeats"))
         offline = pick_track([dict(tr, url="https://invalid.invalid/x.mp3", mirror="https://invalid.invalid/y.mp3")
                               if not tr.get("file") else tr for tr in tracks],
                              "2026-12-05", None, log=False, cache=t / "cache")
@@ -569,7 +574,7 @@ def main() -> int:
     ap.add_argument("--copy", type=Path, help="the edition's copy.json, sets reading time per slide")
     ap.add_argument("--edition", help="the post's id in the music log; defaults to the copy.json folder name")
     ap.add_argument("--track", help="track id from assets/reel/music/tracks.json; refused if it was the previous Reel's")
-    ap.add_argument("--lane", choices=["deck", "agency", "roundup", "oneoff"],
+    ap.add_argument("--lane", choices=["deck", "agency", "roundup", "velocity", "oneoff"],
                     help="which lane this Reel is for; guessed from --copy and --out")
     ap.add_argument("--no-log", action="store_true", help="previews only: pick without reading or writing the music log")
     ap.add_argument("--music", type=Path, help="retired; the old synth bed is ignored, tracks come from tracks.json")

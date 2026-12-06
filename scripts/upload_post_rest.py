@@ -36,6 +36,9 @@ ROUTES = {
     'status': ('/uploadposts/status', {'request_id', 'job_id'}),
     'media': ('/uploadposts/media', {'user', 'platform', 'page_urn', 'limit', 'cursor'}),
     'linkedin-comments': ('/uploadposts/comments', {'user', 'post_id'}),
+    # Every job still waiting to publish, any profile and any source (owner, December 6th, 2026:
+    # the velocity lane counts X posts against the real cap from live numbers, scheduled included).
+    'scheduled': ('/uploadposts/schedule', set()),
 }
 BRANDS = {
     'Talonsturgill/alaska-ai-weekly': ('alaska_ai', '117084989', 'video'),
@@ -482,6 +485,15 @@ def pinterest_destination(kind, edition_id):
     return BRAND_SITE
 
 
+VELOCITY_SLOTS = {'velocity_1', 'velocity_2', 'velocity_3'}
+
+
+def velocity_number(edition_id):
+    """1, 2 or 3 for a velocity edition <YYYY-MM-DD>-velocity-<n>, otherwise None."""
+    match = re.fullmatch(r'\d{4}-\d{2}-\d{2}-velocity-([123])', edition_id) if isinstance(edition_id, str) else None
+    return int(match.group(1)) if match else None
+
+
 def new_platform_contract(platform, placement, kind, media, title, options, edition_id, user=None):
     """Validate a Threads, Bluesky, Pinterest, Telegram or Discord post in place; refuse their
     options anywhere else."""
@@ -667,11 +679,22 @@ def build(manifest):
     # An agency-find story posts from the deck repo in its own window (owner, December 2nd, 2026),
     # and so does the weekly roundup (scripts/weekly_roundup.py), whose edition is <date>-weekly.
     slot = manifest.get('slot', routine)
-    require(slot == routine or (routine == 'carousel' and slot in {'news', 'news_2', 'roundup'}),
-            'slot must be news, news_2 or roundup, and only for the deck repository')
+    require(slot == routine or (routine == 'carousel' and slot in {'news', 'news_2', 'roundup', *VELOCITY_SLOTS}),
+            'slot must be news, news_2, roundup or velocity_1 to velocity_3, and only for the deck repository')
     require((slot == 'roundup') == (isinstance(manifest.get('edition_id'), str)
                                     and manifest['edition_id'].endswith('-weekly')),
             'the roundup slot is for the weekly roundup edition (<date>-weekly) only, and it always uses it')
+    # The velocity lane (owner, December 6th, 2026): three posts a day, edition <date>-velocity-<n>,
+    # each always in its own slot velocity_<n>. See prompts/velocity_routine.md.
+    velocity = velocity_number(manifest.get('edition_id'))
+    # X alone may move a velocity post to a LATER velocity slot, the one scripts/velocity.py x-room
+    # names when the live X count leaves no room at its own slot (owner, Dec 6: schedule into the
+    # next free slot, real cap only).
+    require((slot in VELOCITY_SLOTS) == (velocity is not None)
+            and (velocity is None or slot == 'velocity_%d' % velocity
+                 or (manifest.get('platform') == 'x' and int(slot[-1]) > velocity)),
+            'a velocity edition (<date>-velocity-<n>) uses slot velocity_<n> (X may take a later '
+            'velocity slot), and only velocity editions may use those slots')
     require(manifest['user'] == user, 'profile does not match repository')
     require(isinstance(manifest['edition_id'], str) and manifest['edition_id'].strip(), 'edition ID required')
     platform, placement, kind = (manifest[k] for k in ('platform', 'placement', 'media_type'))
@@ -694,11 +717,15 @@ def build(manifest):
         require(kind == 'video' if routine == 'video' else kind in {'document', 'photos', 'video'}, 'media does not match routine')
     # The deck also ships as a short Reel (owner, November 30th, 2026): Instagram, Facebook and
     # YouTube feed only. LinkedIn keeps the PDF and TikTok keeps the photo carousel.
-    require(routine != 'carousel' or kind != 'video' or (placement == 'feed' and platform in {'instagram', 'facebook', 'youtube'}),
-            'a deck Reel goes only to the Instagram, Facebook or YouTube feed')
+    # A velocity post is a Reel first (owner, December 5th and 6th, 2026), so TikTok takes it too.
+    reel_platforms = {'instagram', 'facebook', 'youtube'} | ({'tiktok'} if velocity is not None else set())
+    require(routine != 'carousel' or kind != 'video' or (placement == 'feed' and platform in reel_platforms),
+            'a deck Reel goes only to the Instagram, Facebook or YouTube feed (a velocity Reel also to TikTok)')
     require(kind != 'document' or (platform == 'linkedin' and placement == 'feed'), 'documents require LinkedIn feed')
     require(kind != 'photos' or platform != 'youtube', 'YouTube cannot publish a photo carousel')
-    require(routine != 'carousel' or platform != 'linkedin' or kind == 'document', 'LinkedIn carousel requires released PDF')
+    # A velocity post on LinkedIn is its standalone hero art, or the PDF when slides truly win.
+    require(routine != 'carousel' or platform != 'linkedin' or kind == 'document'
+            or (velocity is not None and kind == 'photos'), 'LinkedIn carousel requires released PDF')
     require(placement != 'story' or platform in {'facebook', 'instagram'}, 'unsupported Story destination')
     media = manifest['media']
     require(isinstance(media, list) and (media or kind == 'text'), 'ordered media list required')
