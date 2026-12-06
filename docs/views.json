@@ -1,16 +1,16 @@
 {
  "name": "Alaska AI view scorecard",
  "description": "Which Alaska AI posts earn views on which platform, projected to 7 days and divided by each platform median. A lift of 1.0 is a typical post.",
- "updated": "2026-12-05T06:15:21Z",
+ "updated": "2026-12-06T06:10:34Z",
  "canonical": "https://alaskaaihq.com/views.json",
  "baseline_days": 30,
- "posts_scored": 246,
+ "posts_scored": 266,
  "platform_share_of_views": {
-  "facebook": 0.421,
-  "instagram": 0.312,
-  "tiktok": 0.183,
-  "youtube": 0.031,
-  "x": 0.028,
+  "facebook": 0.425,
+  "instagram": 0.304,
+  "tiktok": 0.186,
+  "x": 0.031,
+  "youtube": 0.03,
   "linkedin": 0.025,
   "threads": 0.0,
   "pinterest": 0.0
@@ -18,40 +18,40 @@
  "overall": {
   "beat": {
    "maritime_arctic": {
-    "n": 9,
-    "weighted_lift": 1.93
+    "n": 10,
+    "weighted_lift": 1.83
    },
    "science_climate": {
     "n": 38,
-    "weighted_lift": 1.65
+    "weighted_lift": 1.59
    },
    "transportation": {
     "n": 33,
-    "weighted_lift": 0.84
+    "weighted_lift": 0.83
    },
    "public_safety": {
-    "n": 29,
-    "weighted_lift": 0.84
-   },
-   "education": {
-    "n": 7,
-    "weighted_lift": 0.52
+    "n": 30,
+    "weighted_lift": 0.82
    },
    "health": {
     "n": 11,
-    "weighted_lift": 0.45
-   },
-   "energy_data_centers": {
-    "n": 29,
-    "weighted_lift": 0.37
+    "weighted_lift": 0.44
    },
    "business_economy": {
-    "n": 27,
-    "weighted_lift": 0.35
+    "n": 29,
+    "weighted_lift": 0.4
+   },
+   "education": {
+    "n": 7,
+    "weighted_lift": 0.38
+   },
+   "energy_data_centers": {
+    "n": 30,
+    "weighted_lift": 0.36
    },
    "government_policy": {
-    "n": 50,
-    "weighted_lift": 0.25
+    "n": 65,
+    "weighted_lift": 0.3
    },
    "wildlife_fisheries": {
     "n": 13,
@@ -60,86 +60,86 @@
   },
   "hook": {
    "number": {
-    "n": 40,
-    "weighted_lift": 1.44
+    "n": 42,
+    "weighted_lift": 1.4
    },
    "callback": {
     "n": 8,
-    "weighted_lift": 0.86
+    "weighted_lift": 0.84
    },
    "named_actor": {
-    "n": 103,
+    "n": 113,
     "weighted_lift": 0.62
    },
    "statement": {
-    "n": 89,
-    "weighted_lift": 0.32
+    "n": 97,
+    "weighted_lift": 0.34
    },
    "question": {
     "n": 6,
-    "weighted_lift": 0.31
+    "weighted_lift": 0.3
    }
   },
   "length": {
    "short": {
-    "n": 52,
-    "weighted_lift": 0.67
+    "n": 62,
+    "weighted_lift": 0.66
    },
    "medium": {
-    "n": 68,
-    "weighted_lift": 0.59
+    "n": 75,
+    "weighted_lift": 0.63
    },
    "long": {
-    "n": 126,
+    "n": 129,
     "weighted_lift": 0.47
    }
   },
   "format": {
    "film": {
-    "n": 159,
-    "weighted_lift": 1.22
+    "n": 170,
+    "weighted_lift": 1.2
    },
    "deck_pdf": {
-    "n": 20,
-    "weighted_lift": 1.06
+    "n": 21,
+    "weighted_lift": 1.05
    },
    "text_post": {
-    "n": 2,
-    "weighted_lift": 0.51
+    "n": 5,
+    "weighted_lift": 0.5
    },
    "deck_reel": {
     "n": 3,
-    "weighted_lift": 0.5
+    "weighted_lift": 0.37
    },
    "deck_photos": {
-    "n": 62,
-    "weighted_lift": 0.11
+    "n": 67,
+    "weighted_lift": 0.12
    }
   },
   "lane": {
    "film": {
-    "n": 159,
-    "weighted_lift": 1.22
+    "n": 170,
+    "weighted_lift": 1.2
    },
    "other": {
-    "n": 2,
-    "weighted_lift": 0.51
+    "n": 5,
+    "weighted_lift": 0.5
    },
    "deck": {
-    "n": 85,
+    "n": 91,
     "weighted_lift": 0.13
    }
   }
  },
  "today": {
-  "alaska_date": "2026-12-04",
+  "alaska_date": "2026-12-05",
   "mode": "exploit"
  },
  "how_to_use": "Lean the story, hook, length and format toward winners on the platforms that carry most of the views. Never trade a fact, a source, a house rule or a platform norm for a winner. On an explore day try one lever the scorecard has not proven, and say which.",
  "platforms": {
   "instagram": {
-   "posts_scored": 48,
-   "baseline_7d_views": 136.0,
+   "posts_scored": 50,
+   "baseline_7d_views": 141.1,
    "winners": {
     "beat": [
      "science_climate",
@@ -191,7 +191,7 @@
      "beat": "transportation",
      "hook": "named_actor",
      "projected_7d_views": 1550,
-     "lift": 11.4
+     "lift": 10.99
     },
     {
      "title": "About 99% of this drone's swamp grass flags were real. It caught only 29% of the items. A ",
@@ -199,7 +199,7 @@
      "beat": "public_safety",
      "hook": "number",
      "projected_7d_views": 1243,
-     "lift": 9.14
+     "lift": 8.81
     },
     {
      "title": "Waymo is winter testing in Fairbanks. The paper answer to black ice is specific, and the q",
@@ -207,30 +207,30 @@
      "beat": "transportation",
      "hook": "named_actor",
      "projected_7d_views": 1198,
-     "lift": 8.81
+     "lift": 8.49
     }
    ]
   },
   "facebook": {
-   "posts_scored": 54,
-   "baseline_7d_views": 206.0,
+   "posts_scored": 56,
+   "baseline_7d_views": 208.5,
    "winners": {
     "beat": [
      "transportation"
     ],
-    "hook": [
-     "number"
-    ],
+    "hook": [],
     "length": [],
     "format": [],
     "lane": [],
-    "daypart": [],
+    "daypart": [
+     "morning"
+    ],
     "weekday": []
    },
    "losers": {
     "beat": [
-     "energy_data_centers",
      "business_economy",
+     "energy_data_centers",
      "wildlife_fisheries",
      "government_policy"
     ],
@@ -260,7 +260,7 @@
      "beat": "science_climate",
      "hook": "number",
      "projected_7d_views": 5474,
-     "lift": 26.57
+     "lift": 26.25
     },
     {
      "title": "About 99% of this drone's swamp grass flags were real. It caught only 29% of the items. A ",
@@ -268,39 +268,39 @@
      "beat": "public_safety",
      "hook": "number",
      "projected_7d_views": 5441,
-     "lift": 26.41
+     "lift": 26.1
     },
     {
-     "title": "Eight votes, zero questions, and AI tools for the Legislature's own lawyers. The council v",
+     "title": "In September 2025 Anchorage voted in public on Closure's AI. On October 28th the Alaska St",
      "format": "film",
      "beat": "government_policy",
-     "hook": "named_actor",
-     "projected_7d_views": 445,
-     "lift": 2.16
+     "hook": "statement",
+     "projected_7d_views": 578,
+     "lift": 2.78
     }
    ]
   },
   "youtube": {
-   "posts_scored": 28,
-   "baseline_7d_views": 22.1,
+   "posts_scored": 30,
+   "baseline_7d_views": 21.0,
    "winners": {
-    "beat": [
-     "government_policy"
-    ],
+    "beat": [],
     "hook": [
      "number"
     ],
     "length": [
-     "short",
-     "medium"
+     "short"
     ],
     "format": [],
     "lane": [],
-    "daypart": [],
+    "daypart": [
+     "morning"
+    ],
     "weekday": []
    },
    "losers": {
     "beat": [
+     "government_policy",
      "business_economy"
     ],
     "hook": [],
@@ -310,7 +310,8 @@
     "format": [],
     "lane": [],
     "daypart": [
-     "evening"
+     "evening",
+     "midday"
     ],
     "weekday": []
    },
@@ -321,7 +322,7 @@
      "beat": "maritime_arctic",
      "hook": "statement",
      "projected_7d_views": 384,
-     "lift": 17.38
+     "lift": 18.28
     },
     {
      "title": "Take a Number · a Cook Inlet subsea data center study permit",
@@ -329,7 +330,7 @@
      "beat": "science_climate",
      "hook": "number",
      "projected_7d_views": 140,
-     "lift": 6.33
+     "lift": 6.66
     },
     {
      "title": "Two Pixels, One New Name, NOAA's seal finder gets a new label",
@@ -337,17 +338,15 @@
      "beat": "wildlife_fisheries",
      "hook": "statement",
      "projected_7d_views": 114,
-     "lift": 5.16
+     "lift": 5.42
     }
    ]
   },
   "tiktok": {
-   "posts_scored": 48,
-   "baseline_7d_views": 122.0,
+   "posts_scored": 50,
+   "baseline_7d_views": 124.5,
    "winners": {
-    "beat": [
-     "energy_data_centers"
-    ],
+    "beat": [],
     "hook": [],
     "length": [],
     "format": [],
@@ -371,7 +370,7 @@
      "beat": "business_economy",
      "hook": "question",
      "projected_7d_views": 1511,
-     "lift": 12.39
+     "lift": 12.14
     },
     {
      "title": "A 50-year state land lease, a gas-powered data center on the North Slope, and a notice tha",
@@ -379,20 +378,20 @@
      "beat": "energy_data_centers",
      "hook": "statement",
      "projected_7d_views": 569,
-     "lift": 4.66
+     "lift": 4.57
     },
     {
-     "title": "Alaska built the faucet before anyone agreed what flows through it. AIDEA's board voted a ",
-     "format": "film",
-     "beat": "business_economy",
+     "title": "Waymo in Fairbanks, what's on the record and what isn't",
+     "format": "deck_photos",
+     "beat": "transportation",
      "hook": "named_actor",
-     "projected_7d_views": 306,
-     "lift": 2.51
+     "projected_7d_views": 353,
+     "lift": 2.84
     }
    ]
   },
   "linkedin": {
-   "posts_scored": 44,
+   "posts_scored": 46,
    "baseline_7d_views": 18.5,
    "winners": {
     "beat": [
@@ -446,8 +445,8 @@
    ]
   },
   "x": {
-   "posts_scored": 18,
-   "baseline_7d_views": 34.5,
+   "posts_scored": 24,
+   "baseline_7d_views": 29.5,
    "winners": {
     "beat": [
      "public_safety"
@@ -462,23 +461,24 @@
     "lane": [
      "film"
     ],
-    "daypart": [
-     "midday"
-    ],
+    "daypart": [],
     "weekday": []
    },
    "losers": {
     "beat": [
-     "science_climate"
+     "science_climate",
+     "energy_data_centers"
     ],
     "hook": [
      "named_actor"
     ],
     "length": [],
     "format": [
+     "text_post",
      "deck_photos"
     ],
     "lane": [
+     "other",
      "deck"
     ],
     "daypart": [],
@@ -491,7 +491,7 @@
      "beat": "public_safety",
      "hook": "named_actor",
      "projected_7d_views": 258,
-     "lift": 7.49
+     "lift": 8.76
     },
     {
      "title": "An avalanche model trained on Turnagain Pass forecasts since 2009 scored a weighted 73 to ",
@@ -499,7 +499,7 @@
      "beat": "public_safety",
      "hook": "statement",
      "projected_7d_views": 192,
-     "lift": 5.58
+     "lift": 6.52
     },
     {
      "title": "A ten-meter boat with no one aboard worked three months for NOAA out of Dutch Harbor, Sail",
@@ -507,18 +507,16 @@
      "beat": "maritime_arctic",
      "hook": "statement",
      "projected_7d_views": 155,
-     "lift": 4.5
+     "lift": 5.26
     }
    ]
   },
   "threads": {
-   "posts_scored": 4,
-   "baseline_7d_views": 2.4,
+   "posts_scored": 6,
+   "baseline_7d_views": 3.0,
    "winners": {
     "beat": [],
-    "hook": [
-     "named_actor"
-    ],
+    "hook": [],
     "length": [],
     "format": [],
     "lane": [],
@@ -528,9 +526,7 @@
    "losers": {
     "beat": [],
     "hook": [],
-    "length": [
-     "medium"
-    ],
+    "length": [],
     "format": [],
     "lane": [],
     "daypart": [],
@@ -543,7 +539,7 @@
      "beat": "education",
      "hook": "named_actor",
      "projected_7d_views": 6,
-     "lift": 2.69
+     "lift": 2.25
     },
     {
      "title": "Alaska's Legislative Council just renewed Westlaw for the Legislature's own lawyers, 8 to ",
@@ -551,20 +547,20 @@
      "beat": "government_policy",
      "hook": "named_actor",
      "projected_7d_views": 3,
-     "lift": 1.36
+     "lift": 1.13
     },
     {
-     "title": "A boat with no one aboard just spent three months working the Bering and Chukchi seas for ",
+     "title": "Six holes were drilled for gold about 85 miles from Bethel in 2007. The best one went east",
      "format": "film",
-     "beat": "maritime_arctic",
-     "hook": "statement",
-     "projected_7d_views": 1,
-     "lift": 0.64
+     "beat": "government_policy",
+     "hook": "named_actor",
+     "projected_7d_views": 3,
+     "lift": 1.01
     }
    ]
   },
   "pinterest": {
-   "posts_scored": 2,
+   "posts_scored": 4,
    "baseline_7d_views": 0.0,
    "winners": {
     "beat": [],
@@ -590,6 +586,14 @@
      "format": "deck_photos",
      "beat": "government_policy",
      "hook": "named_actor",
+     "projected_7d_views": 0,
+     "lift": 0.0
+    },
+    {
+     "title": "Alaska gold exploration, old drill records near Bethel screened with AI",
+     "format": "film",
+     "beat": "government_policy",
+     "hook": "statement",
      "projected_7d_views": 0,
      "lift": 0.0
     },
