@@ -1,139 +1,146 @@
 {
- "run_date": "2026-12-05",
- "carousel_no": 133,
- "effort": "medium",
- "date_note": "Woke 2026-12-06T06:04Z, Anchorage date 2026-12-05 (Saturday), run_guard CLEAR.",
- "revision_rounds": 4,
- "social_preflight": {
-  "users": "ok, alaska_ai bound: FB page 2003130316607965, LinkedIn urn:li:organization:117084989, X @alaskaaihq, all reauth_required false",
-  "pins": "facebook selected_page_id 2003130316607965 and linkedin selected_page_id urn:li:organization:117084989, both match the bound pages",
-  "tiktok": "PUBLIC_TO_EVERYONE available",
-  "connected": {
-   "bluesky": "CONNECTED",
-   "threads": "CONNECTED",
-   "pinterest": "CONNECTED board 257760847362320801",
-   "telegram": "CONNECTED",
-   "discord": "NOT_CONNECTED no Discord account on profile alaska_ai"
+  "run_date": "2026-12-05",
+  "carousel_no": 133,
+  "effort": "medium",
+  "date_note": "Woke 2026-12-06T06:04Z, Anchorage date 2026-12-05 (Saturday), run_guard CLEAR.",
+  "revision_rounds": 4,
+  "social_preflight": {
+    "users": "ok, alaska_ai bound: FB page 2003130316607965, LinkedIn urn:li:organization:117084989, X @alaskaaihq, all reauth_required false",
+    "pins": "facebook selected_page_id 2003130316607965 and linkedin selected_page_id urn:li:organization:117084989, both match the bound pages",
+    "tiktok": "PUBLIC_TO_EVERYONE available",
+    "connected": {
+      "bluesky": "CONNECTED",
+      "threads": "CONNECTED",
+      "pinterest": "CONNECTED board 257760847362320801",
+      "telegram": "CONNECTED",
+      "discord": "NOT_CONNECTED no Discord account on profile alaska_ai"
+    },
+    "state_branch": "initialized ok"
   },
-  "state_branch": "initialized ok"
- },
- "yesterday_scheduled": "see out/2026-12-05/yesterday_recon.txt; all 13 deliveries of edition 2026-12-04 PUBLISHED; LinkedIn website comment verified, comment 7535040365960163328 by urn:li:organization:117084989 on urn:li:ugcPost:7535040318916812800. No agency, velocity or weekly editions in the last two days.",
- "lyria_sample": "lyria_sample_once: pushed alaska-lyria-pop-dance.mp3 to claude/lyria-sample",
- "phases": {
-  "wake": {
-   "status": "done",
-   "artifacts": [
-    "out/2026-12-05/plan.md",
-    "out/2026-12-05/yesterday_recon.txt"
-   ]
+  "yesterday_scheduled": "see out/2026-12-05/yesterday_recon.txt; all 13 deliveries of edition 2026-12-04 PUBLISHED; LinkedIn website comment verified, comment 7535040365960163328 by urn:li:organization:117084989 on urn:li:ugcPost:7535040318916812800. No agency, velocity or weekly editions in the last two days.",
+  "lyria_sample": "lyria_sample_once: pushed alaska-lyria-pop-dance.mp3 to claude/lyria-sample",
+  "phases": {
+    "wake": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-12-05/plan.md",
+        "out/2026-12-05/yesterday_recon.txt"
+      ]
+    },
+    "craft_refresh": {
+      "status": "done",
+      "note": "one search, nothing new; FIELD_NOTES unchanged"
+    },
+    "research": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-12-05/scout_merge.md",
+        "out/2026-12-05/scouts/"
+      ]
+    },
+    "claims": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-12-05/claims.json"
+      ],
+      "note": "57 claims, 57 primary, claims_check PASS; fetch counts in claims.json"
+    },
+    "docket": {
+      "status": "done",
+      "note": "worklist 6 + 3 deferred refreshed, CIPLink RFP 27037 added; agency record health-service-authorization-rfp updated; bill summaries current; watch.json bills unchanged, no hearings, failed []; agency_watch candidates [] failed []",
+      "artifacts": [
+        "ledger/docket.json",
+        "ledger/agency_ai.json"
+      ]
+    },
+    "gas_watch": {
+      "status": "done",
+      "lines": [
+        "SITE SIGN-OFF: PASS, 335 pages, 18 checks",
+        "GAS WATCH: PASS, read December 5th, 123 days on record, chart present",
+        "GAS WATCH LIVE: PASS, checked 2026-12-06T06:18:08Z, a late CINGSA post repaired by dispatching gaswatch.yml on main (run 47616466042) and waiting for the Pages redeploy (run 47616779914)",
+        "CRON HEALTH: PASS, 9 scheduled workflows checked, no failures"
+      ],
+      "artifacts": [
+        "out/2026-12-05/cron_health.json",
+        "out/2026-12-05/gaswatch_health.json"
+      ]
+    },
+    "selection": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-12-05/selection.md"
+      ]
+    },
+    "directors_room": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-12-05/storyboard.md",
+        "out/2026-12-05/selection.md"
+      ],
+      "note": "lenses data-journalist, systems-illustrator, editorial-essayist; winner editorial-essayist STATUS COLUMN strengthened with the data-journalist scope correction and scorecard"
+    },
+    "copy": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-12-05/caption.txt",
+        "out/2026-12-05/caption_report.json",
+        "out/2026-12-05/copy.json"
+      ],
+      "note": "caption room B won (ABSURD DETAIL / COLD OPEN, WARM CLOSE / STAKE) with the critic fix"
+    },
+    "art_build": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-12-05/slides/",
+        "out/2026-12-05/render/"
+      ],
+      "note": "qa WARN 0 fails, bespoke 48 percent drawn"
+    },
+    "pixel_review": {
+      "status": "done",
+      "note": "two pixel rounds, nine critics a round, notes in out/2026-12-05/critic/"
+    },
+    "flow_review": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-12-05/flow_review.json"
+      ],
+      "note": "flow round applied as round 3"
+    },
+    "assemble": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-12-05/final/carousel.pdf",
+        "out/2026-12-05/final/contact_sheet.png"
+      ]
+    },
+    "scoring": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-12-05/score_report.json"
+      ],
+      "note": "8.22 then 8.30 after the craft cycle (art 7.0 to 7.5)"
+    },
+    "ship": "merged PR 588 at d27f1626",
+    "upgrade": "pending",
+    "gmail": "pending",
+    "retro": "pending",
+    "13.4_roundup": "not due: week November 27th to December 3rd settled with no roundup (fewer than three moves)",
+    "13.5_agency": "no candidates (shortlist empty)",
+    "13.7_comments": "candidates crashed on posts.json dict shape, fixed in PR 590; 1 outside comment (Facebook policy opinion on data centers), not sideways, 0 replies sent",
+    "social": "13 of 13 SCHEDULED; Gmail draft r8453141309241647485",
+    "13.6_velocity": "published: 3 editions, 29 jobs scheduled, X blocked on velocity-3 by the live cap; ledger PR 591 merged",
+    "14_retro": "complete"
   },
-  "craft_refresh": {
-   "status": "done",
-   "note": "one search, nothing new; FIELD_NOTES unchanged"
+  "view_scorecard": "EXPLOIT day; facebook 42% of views; winners transportation beat, number hook; losers government_policy, energy_data_centers",
+  "social_feedback": "[] (reader returned no advice)",
+  "phase_3_6": {
+    "site_signoff": "SITE SIGN-OFF: PASS, 335 pages, 18 checks",
+    "gaswatch_live": "GAS WATCH LIVE: PASS at 2026-12-06T06:18:08Z, latest 2026-12-05, 109 of 123 days verified, no gaps",
+    "cron_health": "CRON HEALTH: PASS, 9 scheduled workflows audited at 2026-12-06T06:07Z",
+    "site_fixes": "Dispatched the gaswatch collector (run 47616466042) and Pages (run 47616779914) for a late daily reading, then re-audited live to PASS"
   },
-  "research": {
-   "status": "done",
-   "artifacts": [
-    "out/2026-12-05/scout_merge.md",
-    "out/2026-12-05/scouts/"
-   ]
-  },
-  "claims": {
-   "status": "done",
-   "artifacts": [
-    "out/2026-12-05/claims.json"
-   ],
-   "note": "57 claims, 57 primary, claims_check PASS; fetch counts in claims.json"
-  },
-  "docket": {
-   "status": "done",
-   "note": "worklist 6 + 3 deferred refreshed, CIPLink RFP 27037 added; agency record health-service-authorization-rfp updated; bill summaries current; watch.json bills unchanged, no hearings, failed []; agency_watch candidates [] failed []",
-   "artifacts": [
-    "ledger/docket.json",
-    "ledger/agency_ai.json"
-   ]
-  },
-  "gas_watch": {
-   "status": "done",
-   "lines": [
-    "SITE SIGN-OFF: PASS, 335 pages, 18 checks",
-    "GAS WATCH: PASS, read December 5th, 123 days on record, chart present",
-    "GAS WATCH LIVE: PASS, checked 2026-12-06T06:18:08Z, a late CINGSA post repaired by dispatching gaswatch.yml on main (run 47616466042) and waiting for the Pages redeploy (run 47616779914)",
-    "CRON HEALTH: PASS, 9 scheduled workflows checked, no failures"
-   ],
-   "artifacts": [
-    "out/2026-12-05/cron_health.json",
-    "out/2026-12-05/gaswatch_health.json"
-   ]
-  },
-  "selection": {
-   "status": "done",
-   "artifacts": [
-    "out/2026-12-05/selection.md"
-   ]
-  },
-  "directors_room": {
-   "status": "done",
-   "artifacts": [
-    "out/2026-12-05/storyboard.md",
-    "out/2026-12-05/selection.md"
-   ],
-   "note": "lenses data-journalist, systems-illustrator, editorial-essayist; winner editorial-essayist STATUS COLUMN strengthened with the data-journalist scope correction and scorecard"
-  },
-  "copy": {
-   "status": "done",
-   "artifacts": [
-    "out/2026-12-05/caption.txt",
-    "out/2026-12-05/caption_report.json",
-    "out/2026-12-05/copy.json"
-   ],
-   "note": "caption room B won (ABSURD DETAIL / COLD OPEN, WARM CLOSE / STAKE) with the critic fix"
-  },
-  "art_build": {
-   "status": "done",
-   "artifacts": [
-    "out/2026-12-05/slides/",
-    "out/2026-12-05/render/"
-   ],
-   "note": "qa WARN 0 fails, bespoke 48 percent drawn"
-  },
-  "pixel_review": {
-   "status": "done",
-   "note": "two pixel rounds, nine critics a round, notes in out/2026-12-05/critic/"
-  },
-  "flow_review": {
-   "status": "done",
-   "artifacts": [
-    "out/2026-12-05/flow_review.json"
-   ],
-   "note": "flow round applied as round 3"
-  },
-  "assemble": {
-   "status": "done",
-   "artifacts": [
-    "out/2026-12-05/final/carousel.pdf",
-    "out/2026-12-05/final/contact_sheet.png"
-   ]
-  },
-  "scoring": {
-   "status": "done",
-   "artifacts": [
-    "out/2026-12-05/score_report.json"
-   ],
-   "note": "8.22 then 8.30 after the craft cycle (art 7.0 to 7.5)"
-  },
-  "ship": "merged PR 588 at d27f1626",
-  "upgrade": "pending",
-  "gmail": "pending",
-  "retro": "pending"
- },
- "view_scorecard": "EXPLOIT day; facebook 42% of views; winners transportation beat, number hook; losers government_policy, energy_data_centers",
- "social_feedback": "[] (reader returned no advice)",
- "phase_3_6": {
-  "site_signoff": "SITE SIGN-OFF: PASS, 335 pages, 18 checks",
-  "gaswatch_live": "GAS WATCH LIVE: PASS at 2026-12-06T06:18:08Z, latest 2026-12-05, 109 of 123 days verified, no gaps",
-  "cron_health": "CRON HEALTH: PASS, 9 scheduled workflows audited at 2026-12-06T06:07Z",
-  "site_fixes": "Dispatched the gaswatch collector (run 47616466042) and Pages (run 47616779914) for a late daily reading, then re-audited live to PASS"
- },
- "social_delivery": "13 of 13 SCHEDULED, see social_delivery.json"
+  "social_delivery": "13 of 13 SCHEDULED, see social_delivery.json",
+  "status": "complete"
 }
