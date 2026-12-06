@@ -22,7 +22,10 @@ What it does:
   in PRONOUNCE) plus any the routine adds. Takes are cached by a hash of their text, voice and
   guide, so a re-render spends nothing.
 - THE CHECKS. Each take must be at least 0.6 seconds and read between 1.3 and 4.6 words a
-  second (a garbled or text-instead-of-audio reply fails that) or it is retried.
+  second (a garbled or text-instead-of-audio reply fails that) or it is retried. Where
+  faster-whisper is installed (the routine environment sets it up for the film), each take is
+  also transcribed: under 70 percent of the script's words heard means a dropped or garbled read
+  and the take is retried, and the words heard are returned so the run can see how names came out.
 
 Requires GEMINI_API_KEY (or GOOGLE_API_KEY), which the Alaska routine environment holds.
 With no key the Reel still renders with music only and says so loudly (deck_reel.py records
@@ -298,6 +301,45 @@ def trim_silence(pcm: bytes, floor: int = 260) -> bytes:
     return a[start:end].tobytes()
 
 
+_ASR = []
+
+
+def heard(wav: Path) -> str | None:
+    """What a listener hears in a take, or None when faster-whisper is not installed."""
+    try:
+        if not _ASR:
+            from faster_whisper import WhisperModel
+            _ASR.append(WhisperModel("base", device="cpu", compute_type="int8"))
+        segs, _ = _ASR[0].transcribe(str(wav), language="en", vad_filter=False)
+        return " ".join(x.text.strip() for x in segs).strip()
+    except Exception:
+        return None
+
+
+def _tokens(text: str) -> list[str]:
+    t = text.lower().replace("%", " percent").replace("$", " ")
+    t = re.sub(r"(?<=\d),(?=\d)", "", t)
+    t = re.sub(r"(\d+)(st|nd|rd|th)\b", r"\1", t)
+    return re.findall(r"[a-z0-9']+", t)
+
+
+def match(script: str, got: str) -> float:
+    """Share of the script's words the transcript contains, in order-free counting."""
+    want, have = _tokens(script), _tokens(got)
+    pool = {}
+    for w in have:
+        pool[w] = pool.get(w, 0) + 1
+    hit = 0
+    for w in want:
+        if pool.get(w):
+            pool[w] -= 1
+            hit += 1
+    return hit / max(len(want), 1)
+
+
+ASR_MIN = 0.7
+
+
 def take(line: str, extra: dict, voice: str, cache: Path = CACHE) -> tuple[Path, float, str]:
     """A checked take of one line as a 24 kHz wav: (path, seconds, model)."""
     prompt = prompt_for(line, extra)
@@ -335,7 +377,14 @@ def take(line: str, extra: dict, voice: str, cache: Path = CACHE) -> tuple[Path,
                 w.setsampwidth(2)
                 w.setframerate(RATE)
                 w.writeframes(pcm)
-            meta.write_text(json.dumps({"seconds": round(secs, 3), "model": model, "line": line}))
+            got = heard(wav)
+            score = round(match(line, got), 2) if got is not None else None
+            if score is not None and score < ASR_MIN:
+                last = f"{model} take heard as {score:.0%} of the words"
+                wav.unlink(missing_ok=True)
+                continue
+            meta.write_text(json.dumps({"seconds": round(secs, 3), "model": model, "line": line,
+                                        "heard": got, "heard_match": score}))
             return wav, round(secs, 3), model
     raise VoiceUnavailable(f"Gemini TTS failed on every model ({last})")
 
@@ -348,7 +397,9 @@ def voice_all(plan: dict, cache: Path = CACHE) -> list[dict]:
             out.append({"line": "", "path": None, "seconds": 0.0, "model": ""})
             continue
         path, secs, model = take(line, plan.get("pronunciations") or {}, plan.get("voice") or VOICE, cache)
-        out.append({"line": line, "path": str(path), "seconds": secs, "model": model})
+        m = json.loads(Path(path).with_suffix(".json").read_text())
+        out.append({"line": line, "path": str(path), "seconds": secs, "model": model,
+                    "heard": m.get("heard"), "heard_match": m.get("heard_match")})
     return out
 
 
@@ -388,6 +439,10 @@ def selftest() -> int:
                 results.append((True, "no key raises VoiceUnavailable, so the Reel ships with music and says why"))
     finally:
         os.environ.update(saved)
+    results.append((match("Chugach booked 18% of the room on June 30th, 2031.",
+                          "Chugach booked 18 percent of the room on June 30, 2031") == 1.0
+                    and match("Six holes near Bethel.", "Sick soles near") < ASR_MIN,
+                    "the transcript check reads numbers and dates fairly and catches a dropped read"))
     for ok, line in results:
         print(f"  {'ok' if ok else 'FAIL'}   {line}")
     good = all(ok for ok, _ in results)

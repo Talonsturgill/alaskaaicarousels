@@ -162,8 +162,9 @@ the slides, which reads worse, so always write it. The music stays under the voi
 down, ducked further on every word, lifted for the end card) and each slide holds at least as long
 as its line takes to say. Record the printed `voice`, `narration_source` and
 `voice_over_music_db` in social_delivery.json. If `voice` starts with "none", the Reel still ships
-with music only; name the reason in the run report so it gets fixed. Listen to the first and last
-lines before upload (extract the audio and check that names are said right). If a platform must
+with music only; name the reason in the run report so it gets fixed. Before upload read the
+printed `heard` list, which is what a listener hears for each line: if a name came out wrong, add
+it to `pronunciations` and render again (lines that did not change are cached and cost nothing). If a platform must
 carry no music (Pinterest, owner, December 3rd, 2026), add `--voice-only-out <path>` and post that
 copy there: it keeps the voice and drops the music.
 

@@ -398,6 +398,7 @@ def build(slides: list[Path], out: Path, copy: dict | None = None, track: dict |
                        if voice else ("none: " + (voice_note or "no narration"))),
              "narration_source": narration_source if voice else "",
              "narration": [v.get("line", "") for v in voice] if voice else [],
+             "heard": [v.get("heard") for v in voice] if voice else [],
              "voice_seconds": round(sum(v.get("seconds", 0.0) for v in voice), 2) if voice else 0.0}
     if level:
         facts.update(level)
