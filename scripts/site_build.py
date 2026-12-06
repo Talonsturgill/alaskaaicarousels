@@ -5844,6 +5844,7 @@ def page(title, desc, body, prefix, active, today, site_url, path, og_image="og.
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="p:domain_verify" content="eafc7f7dca098d70c355cbbd4cd98073">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
 {robots_html}<meta name="theme-color" content="#02060f">
