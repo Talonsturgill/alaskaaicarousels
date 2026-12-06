@@ -21,6 +21,8 @@ on:
       - 'prompts/velocity_routine.md'
       - 'scripts/coverage.py'
       - 'scripts/voice_mode.py'
+      - 'scripts/caption_gate.py'
+      - 'scripts/caption_audit.py'
       - 'scripts/comment_replies.py'
       - 'scripts/linkedin_mentions*.py'
       - 'config/linkedin_org_mentions.json'
@@ -49,6 +51,8 @@ on:
       - 'prompts/velocity_routine.md'
       - 'scripts/coverage.py'
       - 'scripts/voice_mode.py'
+      - 'scripts/caption_gate.py'
+      - 'scripts/caption_audit.py'
       - 'scripts/comment_replies.py'
       - 'scripts/linkedin_mentions*.py'
       - 'config/linkedin_org_mentions.json'
@@ -67,6 +71,8 @@ jobs:
           python-version: '3.12'
       - name: Outbound media and native first-comment contract (no provider calls)
         run: python3 scripts/upload_post_rest_test.py
+      - name: Caption gate and post-publish caption audit (no provider calls)
+        run: python3 scripts/caption_gate.py --self-test && python3 scripts/caption_audit.py --self-test
       - name: Voice mode and comment playbook (no provider calls)
         run: python3 scripts/voice_mode.py --self-test && python3 scripts/comment_replies.py --self-test
       - name: LinkedIn organization tags, verified registry only (no provider calls)

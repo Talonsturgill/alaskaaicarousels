@@ -1,5 +1,16 @@
 # ALASKA.AI — LINKEDIN CAROUSEL — MASTER ROUTINE (DAILY TRIGGER)
 
+## CAPTION GATE AND READ-BACK AUDIT (OWNER, DECEMBER 6TH, 2026)
+
+The owner caught a "Source." line ending a LinkedIn post and asked "Are you not checking them before
+they go? Are you not looking at them after they go out?" Both now happen in code, for every Alaska
+post. `scripts/upload_post_rest.py` runs `scripts/caption_gate.py` on every upload and refuses or
+rewrites broken copy before it leaves (sources and bare links move to the LinkedIn first comment,
+never the post text). When the helper refuses copy, rewrite the copy; never strip or bypass the
+gate. PHASE 13.8 then reads every Alaska post from the last 30 hours and every scheduled one back
+with `scripts/caption_audit.py run` and fixes what it can in place. Any firing of this routine that
+publishes (the daily run, an `AGENCY STORY LANE FIRING`) ends with PHASE 13.8.
+
 ## AGENCY STORY LANE — READ THIS FIRST (OWNER, DECEMBER 2ND, 2026)
 
 This routine also carries the agency story lane (`prompts/agency_story_routine.md`), because only
@@ -10,7 +21,7 @@ this routine's environment holds the Upload-Post credentials. It reaches the lan
    `AGENCY STORY LANE FIRING` is NOT the daily carousel. Do not run any phase of this file, do not
    claim today's edition and do not draft any Gmail. Instead `git fetch origin main && git checkout
    -B main origin/main`, read `CLAUDE.md`, then execute `prompts/agency_story_routine.md` from
-   Phase 0 to its Wrap and stop.
+   Phase 0 to its Wrap, then run PHASE 13.8 of this file (the caption read-back audit), and stop.
 
 ## WEEKLY ROUNDUP LANE (OWNER, DECEMBER 2ND, 2026)
 
@@ -3213,6 +3224,22 @@ VOICE MODE AND COMMENT PLAYBOOK section at the top first.
    with an ordinary `comments(<date>):` commit.
 5. Zero sideways comments is a normal day: send nothing. Any refusal or failure goes in one line of
    the Phase 14 summary. This phase never blocks or reopens the edition.
+
+## PHASE 13.8 — CAPTION READ-BACK AUDIT (owner, December 6th, 2026)
+
+After the comment playbook and before the retro, read every Alaska post back and fix what breaks a
+caption rule. Read the CAPTION GATE AND READ-BACK AUDIT section at the top first.
+1. `git fetch origin main && git checkout -B main origin/main`, then
+   `python3 scripts/caption_audit.py run --hours 30`. It reads Upload-Post history and the schedule,
+   runs `caption_gate.py` in rewrite mode on every Alaska post, edits live LinkedIn, Facebook, X and
+   Telegram posts in place, patches scheduled posts before they publish, and puts a source taken off
+   a LinkedIn post into a comment on that post once.
+2. Commit `ledger/caption_audit.json` to main with an ordinary `captions(<date>):` commit.
+3. Every line the audit prints with `needs-writer` or `not-editable` (Instagram, TikTok, Threads,
+   Bluesky and Pinterest cannot be edited after they publish) is a writer bug: find which prompt or
+   script wrote that copy and fix it in this run's PHASE 12 upgrade PR or the next one, and put one
+   line per post in the Phase 14 summary. `edit-failed` or `patch-failed` goes in the summary too.
+4. This phase never blocks or reopens the edition.
 
 ## PHASE 14 — RETRO
 
