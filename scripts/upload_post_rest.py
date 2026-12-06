@@ -206,6 +206,10 @@ def owner_copy_problems(text, label):
         problems.append(label + ' uses the word pattern')
     if X_NOT_THIS_THAT.search(text):
         problems.append(label + ' uses the "it is not X, it is Y" construction')
+    # Voice mode (owner, December 6th, 2026): never say or hint how big the newsroom is or how
+    # the work gets done, never play the brand down, never slang. Holds on every post.
+    import voice_mode
+    problems += voice_mode.problems(text, label)
     return problems
 
 
@@ -757,6 +761,9 @@ def build(manifest):
                              *((k, options[k]) for k in PUBLIC_COPY_FIELDS if k in options)]:
             require(isinstance(value, str) and not PUBLIC_URL.search(value),
                     'Alaska social post body must be link-free: ' + field)
+            import voice_mode
+            issues = voice_mode.problems(value, field)
+            require(not issues, '; '.join(issues))
         linkedin_mentions(platform, manifest['title'], options)
         if placement == 'story' or platform == 'tiktok':
             # Other placements are intentionally optional; no comment-capability

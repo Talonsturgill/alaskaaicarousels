@@ -50,6 +50,14 @@ here word for word unless this file says otherwise.
    (only through `agency_story.py ship`), `ledger/captions.json` through `caption_check.py`, and
    `docs/` through `site_build.py`.
 
+- VOICE MODE (owner, December 6th, 2026). Before writing copy, run
+  `python3 scripts/voice_mode.py pick --edition <this post's edition id>` (add `--somber` for a
+  death, disaster or safety story). When it says `voice: true`, write the copy for the platforms it
+  lists in the voice described under VOICE MODE AND COMMENT PLAYBOOK in
+  `prompts/routine_instructions.md`, loosest on X, never on LinkedIn or Pinterest. In any voice,
+  never say or hint how big the newsroom is or how the work gets done, never play the brand down,
+  and never use slang. The helper refuses copy that does.
+
 ## Schedule and identity
 
 The lane runs inside the daily "Alaska AI Docket" routine, because only that routine's

@@ -44,6 +44,14 @@ live X count and the ledger. A refusal from it is a fix-and-retry, never a reaso
    with `velocity.py x-room` every time. Never invent a limit, never hold a post on a guess (owner,
    December 5th: "create an outstanding rule to not create limits for yourself").
 
+- VOICE MODE (owner, December 6th, 2026). Before writing copy, run
+  `python3 scripts/voice_mode.py pick --edition <this post's edition id>` (add `--somber` for a
+  death, disaster or safety story). When it says `voice: true`, write the copy for the platforms it
+  lists in the voice described under VOICE MODE AND COMMENT PLAYBOOK in
+  `prompts/routine_instructions.md`, loosest on X, never on LinkedIn or Pinterest. In any voice,
+  never say or hint how big the newsroom is or how the work gets done, never play the brand down,
+  and never use slang. The helper refuses copy that does.
+
 ## Phase 0 — Plan (about 2 minutes)
 
 1. `git fetch origin main && git checkout -B main origin/main`, then

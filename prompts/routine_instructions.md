@@ -29,6 +29,48 @@ the agency story lane. It makes the three posts at night from this run's researc
 them into the next Alaska day's velocity windows. The next run's startup reconciliation checks
 they landed and fixes what broke.
 
+## VOICE MODE AND COMMENT PLAYBOOK (OWNER, DECEMBER 6TH, 2026)
+
+The owner switched on a voice that talks straight to the reader with confidence, on about one post
+in five, and a comment playbook for people who come at us sideways. His words: "as we break the
+fourth wall, that doesn't mean that we want to like uh, minimize ourselves", "it's got to be
+subtle", "I like the idea of not doing that on LinkedIn ... we should probably stay professional
+there. Twitter would be a great place to go fucking unhinged though."
+
+WHICH POSTS. `python3 scripts/voice_mode.py pick --edition <edition id>` decides, the same answer
+on every re-fire. Add `--somber` for a death, disaster or public safety story, which never gets the
+voice. Every lane asks it for its own edition: the deck (PHASE 6), the agency story, the velocity
+posts (each post's own id) and the weekly roundup. When it says `voice: true`, the copy for every
+platform it lists is written in the voice. LinkedIn and Pinterest never are. X gets the loosest
+version.
+
+HOW IT SOUNDS. Straight to the viewer, confident, like the sharpest read on Alaska AI. Built on the
+day's sourced story, with every fact from that story's claims. Plain words. A short opener that
+speaks to the person watching, then the facts with an edge. Examples the owner approved:
+- "You scrolled past three dog videos to get here so we'll keep this fast." then the story.
+- "We read every page of the Chugach filings so you don't have to." then the number.
+- "Rules written for it so far total zero. That's the post."
+- On X: "We track every AI bill in Juneau live on one page. Everyone else is still waiting on the press release."
+
+NEVER, on every post in any voice. Never say or hint how big the newsroom is or how the work gets
+done: no "one guy", no "AI agents", no "our bots", no "AI newsroom", no "small team". Never play
+the brand down or make it the joke. No slang. No left-field post that doesn't come from the story.
+No jokes on deaths, disasters or safety stories. The owner's copy rules still hold (no dashes,
+colons or semicolons, no question hooks, no "it's not X, it's Y"). `upload_post_rest.py` refuses
+any Alaska copy that discloses the setup or uses slang (`voice_mode.problems()`), so write it right
+the first time.
+
+THE COMMENT PLAYBOOK runs as PHASE 13.7. It answers only people who come at us sideways (calling it
+slop, fake news, a bot, or a plain insult), the way the owner would in public. Go after the take,
+never the person. Point to the source. No slurs, threats, doxxing, or jokes about anyone's looks or
+identity. Leave private people alone. Replies the owner approved:
+- To "AI slop": "Every number in this one links to the filing it came from. Point at the one you think is wrong and we'll put the document right under it."
+- To "Fake news": "Bold call on a post with the source on screen. Receipts are on the site, help yourself."
+- To "Why would I trust you": "Don't trust us. Trust the court records. They're linked under every post and they read the same no matter who's asking."
+- To "Who even is this": "Alaska's sharpest read on AI. Stick around and you'll see why."
+- To a plain insult: "Noted. The filing is still linked and the numbers still hold."
+Write each reply fresh for the comment in that spirit, and never copy one word for word twice.
+
 ## VIEW LOOP (OWNER, DECEMBER 3RD, 2026)
 
 Every daily run measures views before it picks a story: PHASE 3.7 runs `scripts/view_tracker.py`
@@ -193,7 +235,8 @@ attribution there when its license requires it, preserving that attribution. Do 
 copy the entire production source block. Never put the website link back into the description as
 a fallback if commenting is unavailable. The helper rejects a missing website comment or a website
 in the title/description BEFORE claiming or uploading. Correct an unsubmitted manifest and dry-run
-again; preserve every existing claim/receipt. Do not invoke a separate comment-writing tool.
+again; preserve every existing claim/receipt. Do not invoke a separate comment-writing tool for the
+first comment. The one comment writer is `scripts/comment_replies.py`, and only in PHASE 13.7.
 
 LinkedIn organization tags (owner, November 30th, 2026). Before the LinkedIn dry run, tag the
 organizations the released caption names so the post reaches their followers. Write the caption
@@ -1905,6 +1948,13 @@ This is where the deck is actually made. Spend real effort here.
 The caption is conceived fresh per run, never a filled template. Read
 `ledger/captions.json` and `knowledge/CAPTION_CRAFT.md` first.
 
+VOICE MODE (owner, December 6th, 2026). Run `python3 scripts/voice_mode.py pick --edition <date>`
+(with `--somber` for a death, disaster or safety story) and paste its answer into both director
+assignments. When it says `voice: true`, the deck's copy for the platforms it lists (Instagram,
+Facebook, TikTok, YouTube, Threads, Bluesky, Telegram and the X series) is written in the voice at
+the top of this file, loosest on X. The LinkedIn caption stays in the house voice either way.
+Record `"voice": true|false` in the edition's copy.json so the view loop can compare them.
+
 1. THE ASSIGNMENTS. FIRST run
    `python scripts/caption_check.py --burns ledger/captions.json`
    and paste its output into BOTH director assignments verbatim. It prints what
@@ -3119,6 +3169,27 @@ posts. `git fetch origin main && git checkout -B main origin/main`, then execute
 its live X count sees every X post the deck, the film, the roundup and the agency lane already
 scheduled. A lane failure never reopens or changes today's edition: log it with
 `velocity.py log` and go on to Phase 14, and put one line about it in the Phase 14 summary.
+
+## PHASE 13.7 — COMMENT PLAYBOOK (owner, December 6th, 2026)
+
+After the velocity lane and before the retro, answer the people who came at us sideways. Read the
+VOICE MODE AND COMMENT PLAYBOOK section at the top first.
+1. `python3 scripts/comment_replies.py candidates --days 3 --out out/<date>/comments.json` reads the
+   comments on our last three days of posts (Instagram, Facebook, YouTube, TikTok, Threads, Bluesky;
+   never LinkedIn, never X) and drops our own and any already answered.
+2. Read every comment yourself. Pick only the ones that come at us sideways. Leave questions,
+   praise, corrections that might be right, and anything personal alone. A comment that says a
+   fact is wrong is checked against the claims first, and if it IS wrong, no reply goes out: put it
+   in the Phase 14 summary instead. A comment on a death, disaster or safety story gets no reply.
+3. Write each reply in the playbook's spirit, one or two sentences, under 280 characters, no link,
+   no tag, no hashtag. Put them in `out/<date>/reply_plan.json` as a list of
+   `{"platform", "comment_id", "kind", "message"}` with ids copied from comments.json.
+4. `python3 scripts/comment_replies.py reply --plan out/<date>/reply_plan.json --candidates out/<date>/comments.json --dry-run`,
+   fix anything it refuses, then run it again without `--dry-run`. It sends at most five a run,
+   never twice to one comment, and writes `ledger/comment_replies.json`. Commit that ledger to main
+   with an ordinary `comments(<date>):` commit.
+5. Zero sideways comments is a normal day: send nothing. Any refusal or failure goes in one line of
+   the Phase 14 summary. This phase never blocks or reopens the edition.
 
 ## PHASE 14 — RETRO
 

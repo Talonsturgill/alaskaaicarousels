@@ -1584,5 +1584,19 @@ class FollowLineTests(unittest.TestCase):
         self.assertEqual(fields['youtube_description'], 'Body.')
 
 
+class VoiceModeTests(unittest.TestCase):
+    """Owner, December 6th, 2026: never say how the newsroom is made or how big it is."""
+
+    def test_disclosure_fails_public_copy(self):
+        issues = rest.owner_copy_problems('Full disclosure this newsroom is one guy and a pile of AI agents', 'X post')
+        self.assertTrue(any('how the newsroom is made' in i for i in issues))
+
+    def test_news_lines_pass(self):
+        self.assertEqual(rest.owner_copy_problems('One person was hurt and the state AI agents go live in March', 'X post'), [])
+
+    def test_slang_fails(self):
+        self.assertTrue(rest.owner_copy_problems('This bill is bussin no cap', 'X post'))
+
+
 if __name__ == '__main__':
     unittest.main()
