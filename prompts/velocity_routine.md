@@ -145,7 +145,10 @@ never a reason to drop a rendered post.
 daily routine's DAILY SOCIAL DELIVERY section and its Threads, Bluesky, Pinterest, Telegram and
 Discord section (lengths, hashtags, YouTube title and description, Pinterest title under 100
 characters). The body is link-free. The site link rides the native first comment the helper
-adds or that the section names (`?c=li` on LinkedIn). Save each as
+adds or that the section names (`?c=li` on LinkedIn). When the story is one the site already
+covered, you may point that comment at the covered article page instead
+(`https://alaskaaihq.com/archive/<date>/?c=<tag>`, owner, December 6th, 2026: send readers back
+to the full story), one line with exactly one alaskaaihq.com link. Save each as
 `out/velocity/<edition>/captions/<platform>.txt`, then run
 `python3 scripts/velocity.py copy-check out/velocity/<edition>/captions/*.txt` and
 `python3 scripts/style_lint.py` on each until both pass.
