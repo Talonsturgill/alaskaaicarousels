@@ -38,7 +38,8 @@ NEEDS_POST_ID = ('facebook', 'tiktok')
 MAX_PER_RUN = 5
 MAX_READS = 40
 MAX_CHARS = 280
-OWN_HANDLES = {'alaskaai_', 'alaska_ai', 'alaskaaihq', 'alaska ai', 'alaskaaihq.com'}
+OWN_HANDLES = {'alaskaai_', 'alaska_ai', 'alaskaaihq', 'alaska ai', 'alaskaaihq.com',
+               'alaskaai.bsky.social'}  # the helper's own Bluesky site reply (December 6th run)
 LEDGER = REPO / 'ledger' / 'comment_replies.json'
 POSTS = REPO / 'ledger' / 'views' / 'posts.json'
 
@@ -73,7 +74,14 @@ def recent_posts(days, now):
     data = json.loads(POSTS.read_text())
     cutoff = now - timedelta(days=days)
     out = []
-    for p in data.get('posts', []):
+    posts = data.get('posts', [])
+    # view_tracker.py keeps posts keyed by '<request_id>:<platform>' (a dict), the
+    # first live run on December 6th crashed iterating it as a list. Accept both.
+    if isinstance(posts, dict):
+        posts = list(posts.values())
+    for p in posts:
+        if not isinstance(p, dict):
+            continue
         if p.get('platform') not in PLATFORMS or not p.get('platform_post_id'):
             continue
         try:
@@ -219,6 +227,13 @@ def self_test():
         rep = candidates(3, out, fake, now)
         if [c['comment_id'] for c in rep['comments']] != ['c1']:
             fails.append('candidates should list only the outside comment on the in-window Instagram post')
+        # the real ledger/views/posts.json shape: posts keyed by id, not a list
+        keyed = json.loads(POSTS.read_text())['posts']
+        POSTS.write_text(json.dumps({'posts': {'%d:%s' % (i, q['platform']): q for i, q in enumerate(keyed)}}))
+        rep = candidates(3, out, fake, now)
+        if [c['comment_id'] for c in rep['comments']] != ['c1']:
+            fails.append('candidates must read posts.json when posts is a dict keyed by id')
+        POSTS.write_text(json.dumps({'posts': keyed}))
         if any('linkedin' in p or 'platform=x' in p for p, _ in calls):
             fails.append('LinkedIn and X must never be read for replies')
         plan = d / 'plan.json'
