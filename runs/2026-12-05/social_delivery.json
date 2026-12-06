@@ -1,0 +1,123 @@
+{
+ "edition_id": "2026-12-05",
+ "reel": {
+  "music": "Bathed in the Light",
+  "track_id": "bathed_in_the_light",
+  "music_log": "recorded",
+  "voice": "Sulafat via gemini-3.1-flash-tts-preview",
+  "narration_source": "runs/2026-12-05/narration.json",
+  "voice_over_music_db": 17.3,
+  "facebook_path": "out/2026-12-05/deck_reel_facebook.mp4",
+  "facebook_music": "none (lyria is off in config/facebook_music.json)"
+ },
+ "linkedin_mentions": "none tagged (no registry organization named in the caption)",
+ "alert_ask": "not applicable, Saturday",
+ "stories": "NOT_APPLICABLE (the deck posts no Story frames)",
+ "discord": "NOT_CONNECTED, no Discord account on profile alaska_ai",
+ "deliveries": [
+  {
+   "destination": "linkedin",
+   "state": "SCHEDULED",
+   "scheduled_utc": "2026-12-06T18:00:00Z",
+   "alaska": "Sun 9:00 AM",
+   "job_id": "79f6fff68f7f4de2876ef315a881df7c",
+   "request_id": "c9a048656f3042ff8c91f656336e8e6b"
+  },
+  {
+   "destination": "tiktok",
+   "state": "SCHEDULED",
+   "scheduled_utc": "2026-12-07T04:00:00Z",
+   "alaska": "Sun 7:00 PM",
+   "job_id": "600182b824a94e5cb7f3f4edb4da1df4",
+   "request_id": "babef2d4671f4d44b11b33e2a99599c4"
+  },
+  {
+   "destination": "instagram",
+   "state": "SCHEDULED",
+   "scheduled_utc": "2026-12-07T02:00:00Z",
+   "alaska": "Sun 5:00 PM",
+   "job_id": "0fbcdce783ef494d82f6872816debe28",
+   "request_id": "8558e5e1263749f89357dbf388f9f72e"
+  },
+  {
+   "destination": "facebook",
+   "state": "SCHEDULED",
+   "scheduled_utc": "2026-12-07T04:00:00Z",
+   "alaska": "Sun 7:00 PM",
+   "job_id": "21e3d5bd4bb44d059c05d91f9468b2ef",
+   "request_id": "ebd95d7460864745a41e2c8092a0095d"
+  },
+  {
+   "destination": "youtube",
+   "state": "SCHEDULED",
+   "scheduled_utc": "2026-12-06T22:00:00Z",
+   "alaska": "Sun 1:00 PM",
+   "job_id": "ee64aad750284d50bddad8d3d97f2be3",
+   "request_id": "2ccfbecc05154eeaa39ce3e938df3e16"
+  },
+  {
+   "destination": "x0",
+   "state": "SCHEDULED",
+   "scheduled_utc": "2026-12-06T21:00:00Z",
+   "alaska": "Sun 12:00 PM",
+   "job_id": "79ce0fb85c904c85bce2ab7a8e93dc43",
+   "request_id": "c3640b18919f4416b3c21cd31e3d53e9"
+  },
+  {
+   "destination": "x1",
+   "state": "SCHEDULED",
+   "scheduled_utc": "2026-12-06T16:45:00Z",
+   "alaska": "Sun 7:45 AM",
+   "job_id": "7e6178a37c7740ff89b21a1bd2661f67",
+   "request_id": "5e96ea302f0340ba8372bb9ef53d9055"
+  },
+  {
+   "destination": "x2",
+   "state": "SCHEDULED",
+   "scheduled_utc": "2026-12-06T19:30:00Z",
+   "alaska": "Sun 10:30 AM",
+   "job_id": "f6c81fa7e23d4a3d892115198e6d6b2e",
+   "request_id": "d48e0c6f62d64d43899a306c14ad508c"
+  },
+  {
+   "destination": "x3",
+   "state": "SCHEDULED",
+   "scheduled_utc": "2026-12-06T22:30:00Z",
+   "alaska": "Sun 1:30 PM",
+   "job_id": "8a130ea6ea024743852162ccc4c5f5da",
+   "request_id": "2b9adf1774f845e0ad369d4102df1c89"
+  },
+  {
+   "destination": "threads",
+   "state": "SCHEDULED",
+   "scheduled_utc": "2026-12-06T18:00:00Z",
+   "alaska": "Sun 9:00 AM",
+   "job_id": "48e296ffdb544259a7376b5604d6855f",
+   "request_id": "3e67d4fbe9dc42cfa810b841007a1c05"
+  },
+  {
+   "destination": "bluesky",
+   "state": "SCHEDULED",
+   "scheduled_utc": "2026-12-06T18:00:00Z",
+   "alaska": "Sun 9:00 AM",
+   "job_id": "b0c7d49d4a744687bbafe3bf026ff28b",
+   "request_id": "9885440812f2474b885c454d5938593c"
+  },
+  {
+   "destination": "pinterest",
+   "state": "SCHEDULED",
+   "scheduled_utc": "2026-12-07T03:00:00Z",
+   "alaska": "Sun 6:00 PM",
+   "job_id": "a7e342d6e309460b906f884492f56d79",
+   "request_id": "c7ed8e9d8cb943aab269eafcf04df819"
+  },
+  {
+   "destination": "telegram",
+   "state": "SCHEDULED",
+   "scheduled_utc": "2026-12-06T18:00:00Z",
+   "alaska": "Sun 9:00 AM",
+   "job_id": "2631e0e77d294812b991fb3879def74f",
+   "request_id": "c93cd5c27aac4f24b710bff67e76fbdd"
+  }
+ ]
+}

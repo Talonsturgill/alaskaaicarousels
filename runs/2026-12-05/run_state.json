@@ -122,11 +122,18 @@
    ],
    "note": "8.22 then 8.30 after the craft cycle (art 7.0 to 7.5)"
   },
-  "ship": "pending",
+  "ship": "merged PR 588 at d27f1626",
   "upgrade": "pending",
   "gmail": "pending",
   "retro": "pending"
  },
  "view_scorecard": "EXPLOIT day; facebook 42% of views; winners transportation beat, number hook; losers government_policy, energy_data_centers",
- "social_feedback": "[] (reader returned no advice)"
+ "social_feedback": "[] (reader returned no advice)",
+ "phase_3_6": {
+  "site_signoff": "SITE SIGN-OFF: PASS, 335 pages, 18 checks",
+  "gaswatch_live": "GAS WATCH LIVE: PASS at 2026-12-06T06:18:08Z, latest 2026-12-05, 109 of 123 days verified, no gaps",
+  "cron_health": "CRON HEALTH: PASS, 9 scheduled workflows audited at 2026-12-06T06:07Z",
+  "site_fixes": "Dispatched the gaswatch collector (run 47616466042) and Pages (run 47616779914) for a late daily reading, then re-audited live to PASS"
+ },
+ "social_delivery": "13 of 13 SCHEDULED, see social_delivery.json"
 }
