@@ -5807,7 +5807,7 @@ JS = """
 
 def page(title, desc, body, prefix, active, today, site_url, path, og_image="og.png",
          og_size=(1200, 630), ld=None, crumbs=None, noindex=False,
-         extra_css="", extra_js="", extra_head="", og_type="website"):
+         extra_css="", extra_js="", extra_head="", og_type="website", og_title=None):
     # Per-page CSS and JS. The docket map's styling and its pan and zoom are
     # about 4 KB gzipped, and before this existed they rode the shared bundle
     # onto all 25 pages, which made a page with no map on it 15 percent heavier
@@ -5830,7 +5830,12 @@ def page(title, desc, body, prefix, active, today, site_url, path, og_image="og.
     ld_html = "".join(
         f'<script type="application/ld+json">{ld_json(b)}</script>'
         for b in blocks)
-    robots_html = '<meta name="robots" content="noindex,follow">\n' if noindex else ""
+    # SEARCH PREVIEWS (owner, December 6th, 2026, "be on the first page of
+    # Google"). Without max-image-preview:large Google may show only a thumbnail,
+    # and Discover and Top Stories favour pages that allow the large image.
+    robots_html = ('<meta name="robots" content="noindex,follow">\n' if noindex else
+                   '<meta name="robots" content="max-image-preview:large,max-snippet:-1,max-video-preview:-1">\n')
+    og_title = og_title or title
     preload = "".join(
         f'<link rel="preload" href="{prefix}fonts/{f}" as="font" type="font/woff2" crossorigin>'
         for f in ("fraunces.woff2", "manrope.woff2", "jbmono-md.woff2"))
@@ -5844,14 +5849,14 @@ def page(title, desc, body, prefix, active, today, site_url, path, og_image="og.
 {robots_html}<meta name="theme-color" content="#02060f">
 <meta property="og:site_name" content="Alaska AI">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="{esc(title)}">
+<meta property="og:title" content="{esc(og_title)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:type" content="{og_type}">
 <meta property="og:url" content="{canonical}">
 <meta property="og:image" content="{og_url}">
 <meta property="og:image:width" content="{og_size[0]}">
 <meta property="og:image:height" content="{og_size[1]}">
-<meta property="og:image:alt" content="{esc(title)}">
+<meta property="og:image:alt" content="{esc(og_title)}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="{canonical}">
 <link rel="alternate" type="application/rss+xml" title="Alaska AI, articles" href="{site_url}/feed.xml">
@@ -6181,8 +6186,28 @@ def _story_line(text):
     return t
 
 
+# SEARCH TITLES (owner, December 6th, 2026, "We have to be on the first page
+# of Google"). A deck's headline is written to stop a scroll ("The Berth Is
+# Booked. The Ship Isn't."), and nobody searches for it. The <title> Google
+# shows is the search title instead, the names and the subject a reader types
+# ("Chugach Gas Deals and Alaska AI Data Center Power"), while the page's h1,
+# the social card and the NewsArticle headline keep the deck's own headline.
+# A run writes "search_title" into copy.json (PHASE 10 of the routine). Runs
+# from before that field existed read it from config/search_titles.json, keyed
+# by run date. A run with neither falls back to the headline, as before.
+SEARCH_TITLES_FILE = REPO / "config" / "search_titles.json"
+
+
+def _search_titles():
+    try:
+        return json.loads(SEARCH_TITLES_FILE.read_text())
+    except Exception:
+        return {}
+
+
 def load_runs():
     out = []
+    search_titles = _search_titles()
     for d in sorted((REPO / "runs").iterdir(), reverse=True):
         if not d.is_dir():
             continue
@@ -6213,6 +6238,8 @@ def load_runs():
             "title": house(copy.get("document_title") or copy.get("title")
                            or copy.get("deck_title") or d.name),
             "hook": house(caption.split("\n")[0].strip()),
+            "search_title": house(str(copy.get("search_title")
+                                      or search_titles.get(d.name) or "")).strip(),
             "caption": caption,
             "first_comment": copy.get("first_comment", ""),
             "summary": copy.get("deck_summary_line", ""),
@@ -6700,7 +6727,7 @@ def article_html(r):
 TOPICS = [
     {"slug": "data-centers", "title": "Data centers",
      "h1": "Alaska data centers",
-     "seo": "Alaska data centers and the AI buildout - Alaska AI",
+     "seo": "Alaska Data Centers - Every Proposed AI Data Center Tracked",
      "desc": "Every proposed AI and cloud data center in Alaska, tracked. The land "
              "each one wants, the power it needs, who decides, and whether the "
              "public gets a say.",
@@ -7520,10 +7547,10 @@ width="960" height="480" alt="" aria-hidden="true" loading="lazy" decoding="asyn
         {"@type": "WebSite", "url": f"{site_url}/", "name": "Alaska AI",
          "alternateName": "Alaska AI HQ",
          "publisher": {"@id": org_id(site_url)}}]}
-    return page("Alaska AI - AI Consulting and Daily AI News for Alaska",
-                "Alaska's AI studio in Anchorage. Daily verified stories on Alaska and AI, "
-                "a public docket of AI infrastructure decisions, and AI consulting for "
-                "Alaska businesses.", body, "", "home", today, site_url, "",
+    return page("Alaska AI - Daily Alaska AI News, Bills and Data Centers",
+                "Daily verified Alaska AI news from Anchorage. Every AI bill in the "
+                "Legislature, every proposed data center, the state's own AI buying, "
+                "and AI consulting for Alaska businesses.", body, "", "home", today, site_url, "",
                 ld=ld, extra_css=(gw.GW_CSS if gas_strip else "") + HOMEASK_CSS + HOME_DOCKET_CSS + news_headlines.styles(),
                 extra_js=ASK_COMMON_JS + HOMEASK_JS)
 
@@ -8282,6 +8309,74 @@ def _freshness(led, today):
     return f"Read from the Alaska Legislature's own records on {when}." if when else ""
 
 
+def _first_sentence(t):
+    t = " ".join(str(t or "").split())
+    m = re.search(r"(?<=[a-z0-9)])\.\s", t)
+    return (t[:m.start() + 1] if m else t).strip()
+
+
+def bills_law_answers(bills, sums):
+    """The questions people actually type about Alaska and AI law, answered
+    from the tracker's own record and nothing else (owner, December 6th, 2026,
+    "We have to be on the first page of Google"). Every sentence is computed
+    from bills.json, so the answers change the morning the record does and
+    can never claim a law the Legislature didn't pass."""
+    if not bills:
+        return []
+    sessions = sorted({str(b["session"]) for b in bills})
+    latest = sessions[-1]
+    cur = [b for b in bills if str(b["session"]) == latest]
+    laws = [b for b in cur if b.get("stage") in ("law", "adopted")]
+    live = [b for b in cur if b.get("stage") in ("committee", "one-chamber", "passed")]
+    ai_only = [b for b in cur if b.get("kind") == "ai" and b not in laws]
+    ai_dead = [b for b in ai_only if b.get("stage") in ("ended", "vetoed")]
+
+    def label(b):
+        return f'{b["number"]}'
+
+    def what(b):
+        s = bill_summary(b, sums) or {}
+        t = _first_sentence(s.get("summary") or b.get("summary") or "")
+        t = re.sub(r"^Version \w+ of ", "", t)
+        if not t:
+            return f'{b["number"]}, {bill_title(b, sums)}.'
+        return t if t.startswith(b["number"]) else f'{b["number"]}, {t[:1].lower() + t[1:]}'
+
+    def ai_part(b):
+        # What the AI piece of a law does, from its own summary record.
+        s = bill_summary(b, sums) or {}
+        t = _first_sentence(s.get("ai_part") or "")
+        if t.startswith("It "):
+            return f'{b["number"]} {t[3:]}'
+        return what(b)
+
+    y1 = 2025 + (int(latest) - 34) * 2
+    qa = []
+    if laws:
+        names = ", ".join(label(b) for b in laws)
+        a = (f"In part. Of the {len(cur)} bills in the {nth(latest)} Legislature that touch AI, "
+             f"{len(laws)} became law, {names}. " + " ".join(ai_part(b) for b in laws))
+    else:
+        a = (f"Not yet. None of the {len(cur)} bills in the {nth(latest)} Legislature that touch AI "
+             f"has become law.")
+    if ai_dead:
+        a += (" The bills written mainly about AI, " + ", ".join(label(b) for b in ai_dead)
+              + ", did not pass.")
+    qa.append(("Does Alaska have a law on artificial intelligence?", a))
+    if live:
+        qa.append(("Which AI bills are moving in the Alaska Legislature?",
+                   "These are still alive. " + " ".join(f"{what(b)}" for b in live)))
+    else:
+        qa.append(("Which AI bills are moving in the Alaska Legislature?",
+                   f"Nothing is moving right now. Every AI bill of the {nth(latest)} Legislature ({y1} and "
+                   f"{y1 + 1}) has become law, been vetoed or ended. New bills appear on this "
+                   "page the morning they're filed."))
+    if ai_only:
+        qa.append(("What AI laws have Alaska lawmakers proposed?",
+                   " ".join(what(b) for b in ai_only)))
+    return qa
+
+
 def bills_index_page(today, site_url, led, bills, sums):
     prefix = "../"
     by_sess = {}
@@ -8312,6 +8407,10 @@ def bills_index_page(today, site_url, led, bills, sums):
   {f'<div class="stat"><div class="n">{db.mon_day(upcoming[0][0])}</div><div class="l">NEXT HEARING</div></div>' if upcoming else ''}
 </div>"""
     fresh = _freshness(led, today)
+    qa = bills_law_answers(bills, sums)
+    answers_html = ("<h2 data-reveal>Alaska AI law, answered</h2>" + "".join(
+        f'<div class="prose" data-reveal><h3>{esc(q)}</h3><p>{esc(a)}</p></div>'
+        for q, a in qa)) if qa else ""
     body = f"""<div class="hero" style="min-height:auto;padding-top:9vh">
 <h1>Alaska AI <em>Bills</em></h1>
 <p class="tag">Every bill in the Alaska Legislature that touches AI, read every morning
@@ -8322,6 +8421,7 @@ stands and when it's next heard.</p>
 {f'<p class="sub" data-reveal>{esc(fresh)}</p>' if fresh else ''}
 {('<h2 data-reveal>What moved</h2><p class="sub" data-reveal>Changes on the record in the last two days.</p><ol class="claims" data-reveal>' + moved_html + '</ol>') if moved_html else ''}
 {"".join(blocks) if blocks else '<p class="prose" data-reveal>No bills on record yet.</p>'}
+{answers_html}
 <h2 data-reveal>How a bill gets on this list</h2>
 <div class="prose" data-reveal><p>The tracker reads every bill the Legislature has on file.
 A bill is listed when its official title names AI or a close term like deepfakes or synthetic
@@ -8346,9 +8446,15 @@ reusable under {DATA_LICENSE_LABEL} with attribution.</p></div>
         "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json",
                           "contentUrl": f"{site_url}/bills.json"}],
     }
-    return page("Alaska AI Bills - Every AI Bill in the Alaska Legislature",
-                "Every bill in the Alaska Legislature that touches AI, read daily from the "
-                "Legislature's own records. What it would do, who filed it and where it stands.",
+    if qa:
+        ld.pop("@context")
+        ld = {"@context": "https://schema.org", "@graph": [ld, {
+            "@type": "FAQPage", "@id": f"{site_url}/bills/#faq",
+            "mainEntity": [{"@type": "Question", "name": q,
+                            "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in qa]}]}
+    return page("Alaska AI Laws and Bills - Every AI Bill in the Legislature",
+                "Alaska AI laws and bills, tracked daily from the Legislature's own records. "
+                "Which AI bills became law, what each one would do and where it stands.",
                 body, prefix, "bills", today, site_url, "bills/", ld=ld,
                 crumbs=[("Alaska AI", ""), ("Bills", "bills/")])
 
@@ -9071,9 +9177,13 @@ def deck_page(today, site_url, r, beats=()):
     if cites:
         ld["citation"] = cites
         ld["isBasedOn"] = [c["url"] for c in cites]
-    return page(f"{r['title']} - Alaska AI", _desc_clip(r.get("story") or r.get("summary") or r["hook"], 155, fallback=r.get("hook")),
+    search_title = r.get("search_title") or ""
+    if search_title and search_title != r["title"]:
+        ld["alternativeHeadline"] = search_title
+    return page(f"{search_title or r['title']} - Alaska AI", _desc_clip(r.get("story") or r.get("summary") or r["hook"], 155, fallback=r.get("hook")),
                 body, "../../", "articles", today, site_url, f"archive/{r['date']}/",
                 og_image=f"{RAW}/runs/{r['date']}/og.jpg", og_size=(1080, 1350), ld=ld,
+                og_title=f"{r['title']} - Alaska AI",
                 crumbs=[("Alaska AI", ""), ("Articles", "archive/"),
                         (r["title"], f"archive/{r['date']}/")],
                 # Points an agent at the Markdown twin of this page, so it can
@@ -10633,6 +10743,33 @@ def sitemap(site_url, runs, today, decisions=None, agency_records=None, bills=No
 
 
 
+def news_sitemap(site_url, runs, today):
+    """A Google News sitemap of what this site published in the last two days
+    (owner, December 6th, 2026, "We have to be on the first page of Google").
+    Google reads a news sitemap for fresh articles and drops entries older than
+    two days, so it holds only those. The title is the article's own headline,
+    which is what a news sitemap asks for. An empty urlset is valid and is what
+    a quiet day publishes."""
+    cutoff = (today - timedelta(days=2)).isoformat()
+    items = [(r["date"], f"{site_url}/archive/{r['date']}/", r["title"])
+             for r in runs if r["date"] >= cutoff]
+    for st in ab.lane_stories():
+        pub = str(st.get("published") or "")[:10]
+        title = st.get("title") or st.get("headline")
+        if pub >= cutoff and title:
+            items.append((pub, f"{site_url}/agency-ai/stories/{st['edition_id']}/", title))
+    entries = "".join(
+        f"<url><loc>{u}</loc><news:news><news:publication><news:name>Alaska AI</news:name>"
+        f"<news:language>en</news:language></news:publication>"
+        f"<news:publication_date>{d}</news:publication_date>"
+        f"<news:title>{esc(t)}</news:title></news:news></url>"
+        for d, u, t in sorted(items, reverse=True))
+    return ('<?xml version="1.0" encoding="UTF-8"?>'
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+            'xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">'
+            + entries + "</urlset>")
+
+
 GAS_WATCH_META = {
     "license": DATA_LICENSE,
     "license_label": DATA_LICENSE_LABEL,
@@ -11184,6 +11321,7 @@ def build(today, out_dir, site_url=None, domain="", run_date=None):
     touch_icon(out)
     (out / "sitemap.xml").write_text(sitemap(site_url, runs, today, docket[0],
                                              agency_records, bills, videos))
+    (out / "news-sitemap.xml").write_text(news_sitemap(site_url, runs, today))
     (out / "agency-ai.json").write_text(agency_feed)
     (out / "robots.txt").write_text(
         "User-agent: *\nAllow: /\n\n"
@@ -11196,7 +11334,8 @@ def build(today, out_dir, site_url=None, domain="", run_date=None):
         "# at /data/. Cook Inlet Gas Watch is a second dataset on the same terms,\n"
         "# a daily record of Southcentral Alaska gas storage at /gas-watch/ and\n"
         "# /gas-watch.json. Citing a specific decision page is the intended use.\n\n"
-        f"Sitemap: {site_url}/sitemap.xml\n")
+        f"Sitemap: {site_url}/sitemap.xml\n"
+        f"Sitemap: {site_url}/news-sitemap.xml\n")
     # ---------- the machine-readable surface ----------
     # Feeds carry full content, not teasers. This publication wants to be
     # quoted correctly more than it wants the click, and the two newsrooms it
