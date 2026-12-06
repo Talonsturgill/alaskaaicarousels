@@ -28,6 +28,14 @@ What it does:
   byte for byte against its size. The four files in assets/reel/music are fallbacks for when no
   fresh track downloads. A re-render of the same post keeps its track. The old synth hum
   (assets/reel/signal_bed.m4a) is retired; passing it with --music is ignored.
+- A VOICE (owner, December 5th, 2026: "idk why ur not using gemini tts and giving voice to the
+  videos"). Every Reel is narrated by Gemini TTS through scripts/reel_voice.py, one line per
+  slide from narration.json beside copy.json (or derived from the slides when there is none).
+  A slide holds at least as long as its line takes to say plus a breath. The music sits under
+  the voice: about 15 dB down, ducked further while a word is being spoken, and lifted for the
+  end card. --voice-only-out writes the same video with the voice and no music, for any
+  platform that must carry no music (Pinterest, owner, December 3rd, 2026). With no Gemini key
+  the Reel renders with music only and records why under "voice".
 - AN END CARD with the mark, the site, and the music credit the licence requires. No follow
   line (owner, December 3rd, 2026): it made the publication read like an automation.
 - It never edits the artwork and never changes a slide's words.
@@ -35,6 +43,8 @@ What it does:
 Usage:
   python3 scripts/deck_reel.py --out reel.mp4 --copy runs/<edition>/copy.json slide-01.webp ...
   python3 scripts/deck_reel.py --out reel.mp4 --lane oneoff --edition 2026-12-05-bitcoin slide-01.webp ...
+  python3 scripts/deck_reel.py --out reel.mp4 --copy ... --voice-only-out reel_voice_only.mp4 slide-01.webp ...
+  python3 scripts/deck_reel.py --out reel.mp4 --no-voice ...      (previews only)
   python3 scripts/deck_reel.py --selftest
 """
 from __future__ import annotations
@@ -69,6 +79,12 @@ DEFAULT_HOLD, DEFAULT_COVER = 6.0, 4.0
 TRANSITION = 0.4
 END_CARD = 3.2
 LUFS = -14.0
+VOICE_LUFS = -16.0      # the voice stem before the final mix
+MUSIC_UNDER_LUFS = -31.0  # the music bed under a voice, before ducking
+VO_LEAD = 0.45          # seconds after a slide lands before its line starts (the swipe is 0.4)
+VO_TAIL = 0.7           # seconds of air after the line before the next swipe begins
+END_LIFT_DB = 9.0       # the music comes up for the end card once the voice is done
+MIN_VOICE_OVER_MUSIC = 12.0
 FOLLOW = ""  # retired December 3rd, 2026; --follow is accepted and ignored
 
 
@@ -104,13 +120,17 @@ def holds_from_copy(copy: dict, n: int) -> list[float]:
     return out
 
 
-def fit(holds: list[float], end: float) -> list[float]:
-    """Shrink the longer holds evenly if the whole would pass the cap; never below the minimum."""
+def fit(holds: list[float], end: float, floor: list[float] | None = None) -> list[float]:
+    """Shrink the longer holds evenly if the whole would pass the cap; never below the minimum,
+    which for a narrated slide is the time its line takes to say."""
     def total(h):
         return sum(h) + end - TRANSITION * len(h)
     if total(holds) <= MAX_SECONDS:
         return holds
-    floor = [COVER_MIN] + [HOLD_MIN] * (len(holds) - 1)
+    floor = floor or [COVER_MIN] + [HOLD_MIN] * (len(holds) - 1)
+    if total(floor) > MAX_SECONDS:
+        raise SystemExit(f"deck_reel: the narration needs {total(floor):.1f}s, over the {MAX_SECONDS:.0f}s cap. "
+                         "Shorten the lines in narration.json.")
     room = MAX_SECONDS - end + TRANSITION * len(holds) - sum(floor)
     extra = sum(h - f for h, f in zip(holds, floor))
     k = max(room, 0) / extra if extra > 0 else 0
@@ -289,7 +309,9 @@ def end_frame(last_slide: Path, track: dict, follow: str, out: Path) -> None:
 
 
 def build(slides: list[Path], out: Path, copy: dict | None = None, track: dict | None = None,
-          follow: str = FOLLOW, each: float | None = None, first: float | None = None) -> dict:
+          follow: str = FOLLOW, each: float | None = None, first: float | None = None,
+          voice: list[dict] | None = None, voice_note: str = "", narration_source: str = "",
+          voice_only_out: Path | None = None) -> dict:
     if not slides:
         raise SystemExit("deck_reel: no slides given")
     for s in slides:
@@ -299,7 +321,14 @@ def build(slides: list[Path], out: Path, copy: dict | None = None, track: dict |
         holds = holds_from_copy(copy, len(slides))
     else:
         holds = [first or DEFAULT_COVER] + [each or DEFAULT_HOLD] * (len(slides) - 1)
-    holds = fit(holds, END_CARD)
+    voice = voice if voice and any(v.get("path") for v in voice) else None
+    floor = None
+    if voice:
+        need = [VO_LEAD + v["seconds"] + VO_TAIL if v.get("path") else 0.0 for v in voice]
+        need += [0.0] * (len(holds) - len(need))
+        holds = [max(h, n) for h, n in zip(holds, need)]
+        floor = [max(lo, n) for lo, n in zip([COVER_MIN] + [HOLD_MIN] * (len(holds) - 1), need)]
+    holds = fit(holds, END_CARD, floor)
     if track is None:
         track = pick_track(load_tracks(), None, None, log=False)
     bed = Path(track["path"]) if track.get("path") else MUSIC_DIR / track["file"]
@@ -336,14 +365,27 @@ def build(slides: list[Path], out: Path, copy: dict | None = None, track: dict |
                      f"enable='lt(t\\,{reading:.3f})'[base]")
         chain.append(f"[base][bar]overlay=x={BAR_X}:y={BAR_Y}:eval=frame:shortest=1:"
                      f"enable='lt(t\\,{reading:.3f})',format=yuv420p[v]")
-        chain.append(f"[{a}:a]atrim=0:{total:.3f},asetpts=PTS-STARTPTS,aformat=channel_layouts=stereo,"
-                     f"afade=t=in:d=0.8,afade=t=out:st={max(total - 2.2, 0):.3f}:d=2.2,"
-                     f"loudnorm=I={LUFS}:TP=-1.5:LRA=11,aresample=48000[a]")
+        starts = [0.0]
+        for d in durs[:-1]:
+            starts.append(starts[-1] + d - TRANSITION)
+        level = None
+        if voice:
+            mix, level = narrated_mix(t, bed, voice, starts, total, reading)
+            cmd += ["-i", str(mix)]
+            chain.append(f"[{a + 1}:a]anull[a]")
+        else:
+            chain.append(f"[{a}:a]atrim=0:{total:.3f},asetpts=PTS-STARTPTS,aformat=channel_layouts=stereo,"
+                         f"afade=t=in:d=0.8,afade=t=out:st={max(total - 2.2, 0):.3f}:d=2.2,"
+                         f"loudnorm=I={LUFS}:TP=-1.5:LRA=11,aresample=48000[a]")
         cmd += ["-filter_complex", ";".join(chain), "-map", "[v]", "-map", "[a]",
                 "-t", f"{total:.3f}", "-c:v", "libx264", "-preset", "medium", "-crf", "18",
                 "-tune", "stillimage", "-pix_fmt", "yuv420p", "-r", str(FPS),
                 "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(out)]
         run(cmd)
+        if voice and voice_only_out:
+            run(["ffmpeg", "-y", "-v", "error", "-i", str(out), "-i", str(t / "voice_only.wav"),
+                 "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
+                 "-t", f"{total:.3f}", "-movflags", "+faststart", str(voice_only_out)])
     meta = probe(out)
     v = next(s for s in meta["streams"] if s["codec_type"] == "video")
     dur = float(meta["format"]["duration"])
@@ -351,7 +393,20 @@ def build(slides: list[Path], out: Path, copy: dict | None = None, track: dict |
              "slides": len(slides), "holds": [round(h, 1) for h in holds],
              "audio": any(s["codec_type"] == "audio" for s in meta["streams"]),
              "music": track["title"], "track_id": track["id"], "music_log": track.get("logged", ""),
-             "credit": " / ".join(credit_lines(track))}
+             "credit": " / ".join(credit_lines(track)),
+             "voice": (f"{voice[0].get('voice') or 'Sulafat'} via {next(v['model'] for v in voice if v.get('path'))}"
+                       if voice else ("none: " + (voice_note or "no narration"))),
+             "narration_source": narration_source if voice else "",
+             "narration": [v.get("line", "") for v in voice] if voice else [],
+             "heard": [v.get("heard") for v in voice] if voice else [],
+             "voice_seconds": round(sum(v.get("seconds", 0.0) for v in voice), 2) if voice else 0.0}
+    if level:
+        facts.update(level)
+        if level["voice_over_music_db"] < MIN_VOICE_OVER_MUSIC:
+            raise SystemExit(f"deck_reel: the music sits only {level['voice_over_music_db']} dB under the voice, "
+                             f"want at least {MIN_VOICE_OVER_MUSIC:.0f}")
+    if voice and voice_only_out:
+        facts["voice_only_path"] = str(voice_only_out)
     if (v["width"], v["height"]) != (W, H):
         raise SystemExit(f"deck_reel: rendered {v['width']}x{v['height']}, not {W}x{H}")
     if dur > MAX_SECONDS + 0.3:
@@ -363,6 +418,60 @@ def build(slides: list[Path], out: Path, copy: dict | None = None, track: dict |
     if loud is None or loud < LUFS - 4:
         raise SystemExit(f"deck_reel: music measured {loud} LUFS, too quiet to hear")
     return facts
+
+
+def to_level(src: Path, dst: Path, lufs: float, limit: bool = False) -> None:
+    """Measure, then apply one fixed gain so src lands at lufs (no pumping), with a true-peak
+    limiter at -1.5 dBTP on a delivery mix. One pass of loudnorm misses by 2 dB on short clips."""
+    have = loudness(src)
+    gain = (lufs - have) if have is not None else 0.0
+    chain = f"volume={gain:.2f}dB"
+    if limit:
+        chain += ",alimiter=limit=0.84:attack=5:release=60:level=disabled"
+    run(["ffmpeg", "-y", "-v", "error", "-i", str(src), "-af", chain + ",aresample=48000",
+         "-c:a", "pcm_s16le", str(dst)])
+
+
+def narrated_mix(t: Path, bed: Path, voice: list[dict], starts: list[float], total: float,
+                 reading: float) -> tuple[Path, dict]:
+    """The voice laid on each slide, the music under it (ducked while words are spoken, lifted for
+    the end card), mixed to -14 LUFS. Writes voice_only.wav too. Returns (mix, levels)."""
+    clips = [(v["path"], starts[i] + VO_LEAD) for i, v in enumerate(voice) if v.get("path")]
+    cmd = ["ffmpeg", "-y", "-v", "error"]
+    for path, _ in clips:
+        cmd += ["-i", path]
+    parts = []
+    for k, (_, at) in enumerate(clips):
+        ms = int(round(at * 1000))
+        parts.append(f"[{k}:a]aresample=48000,aformat=channel_layouts=stereo,adelay={ms}|{ms}[c{k}]")
+    parts.append("".join(f"[c{k}]" for k in range(len(clips))) +
+                 f"amix=inputs={len(clips)}:normalize=0:dropout_transition=0,apad=whole_dur={total:.3f},"
+                 f"atrim=0:{total:.3f}[v]")
+    raw = t / "voice_raw.wav"
+    run(cmd + ["-filter_complex", ";".join(parts), "-map", "[v]", "-c:a", "pcm_f32le", str(raw)])
+    voice_wav = t / "voice.wav"
+    to_level(raw, voice_wav, VOICE_LUFS)
+    music_wav = t / "music_under.wav"
+    run(["ffmpeg", "-y", "-v", "error", "-i", str(bed), "-i", str(voice_wav), "-filter_complex",
+         f"[0:a]atrim=0:{total:.3f},asetpts=PTS-STARTPTS,aformat=channel_layouts=stereo,"
+         f"afade=t=in:d=0.8,loudnorm=I={MUSIC_UNDER_LUFS}:TP=-8:LRA=11,aresample=48000[m];"
+         f"[m][1:a]sidechaincompress=threshold=0.02:ratio=5:attack=20:release=450:makeup=1[d];"
+         f"[d]volume=volume={END_LIFT_DB}dB:enable='gte(t\\,{reading + 0.3:.3f})',"
+         f"afade=t=out:st={max(total - 2.2, 0):.3f}:d=2.2[o]",
+         "-map", "[o]", "-c:a", "pcm_s16le", str(music_wav)])
+    summed = t / "mix_raw.wav"
+    run(["ffmpeg", "-y", "-v", "error", "-i", str(voice_wav), "-i", str(music_wav), "-filter_complex",
+         "[0:a][1:a]amix=inputs=2:normalize=0:duration=first[x]", "-map", "[x]", "-c:a", "pcm_f32le", str(summed)])
+    mix = t / "mix.wav"
+    to_level(summed, mix, LUFS, limit=True)
+    to_level(voice_wav, t / "voice_only.wav", LUFS, limit=True)
+    v_lufs = loudness(voice_wav)
+    under = t / "music_reading.wav"
+    run(["ffmpeg", "-y", "-v", "error", "-i", str(music_wav), "-af", f"atrim=0:{reading:.3f}",
+         "-c:a", "pcm_s16le", str(under)])
+    m_lufs = loudness(under)
+    gap = round(v_lufs - m_lufs, 1) if v_lufs is not None and m_lufs is not None else 0.0
+    return mix, {"voice_lufs": v_lufs, "music_under_voice_lufs": m_lufs, "voice_over_music_db": gap}
 
 
 def loudness(path: Path) -> float | None:
@@ -397,6 +506,28 @@ def selftest() -> int:
                         f"music lands near {LUFS:.0f} LUFS (measured {facts['lufs']})"))
         results.append((abs(holds[1] - (LEAD + (26 + LABEL_WEIGHT * 4) / WPS)) < 0.01 and holds[2] == HOLD_MAX,
                         f"a 26-word slide holds {holds[1]:.1f}s and a 64-word slide holds the {HOLD_MAX:.0f}s max"))
+        # A narrated Reel: speech-like clips stand in for Gemini takes (the selftest spends nothing).
+        clips = []
+        for i, secs in enumerate([2.0, 7.5, 3.0]):
+            c = t / f"vo{i}.wav"
+            run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i",
+                 f"sine=frequency=220:duration={secs},volume='0.6+0.4*sin(2*PI*3*t)':eval=frame",
+                 "-ar", "24000", "-ac", "1", str(c)])
+            clips.append({"line": f"line {i}", "path": str(c), "seconds": secs, "model": "test", "voice": "Sulafat"})
+        clips[2] = {"line": "", "path": None, "seconds": 0.0, "model": ""}
+        nf = build(slides, t / "reel_vo.mp4", copy=copy, track=next(tr for tr in tracks if tr.get("file")),
+                   voice=clips, narration_source="test", voice_only_out=t / "reel_vo_only.mp4")
+        results.append((nf["holds"][1] >= round(VO_LEAD + 7.5 + VO_TAIL, 1) - 0.05,
+                        f"a slide holds long enough for its line ({nf['holds'][1]}s for a 7.5s line)"))
+        results.append((nf["voice_over_music_db"] >= MIN_VOICE_OVER_MUSIC and abs((nf["lufs"] or 0) - LUFS) < 2.5,
+                        f"the music sits {nf['voice_over_music_db']} dB under the voice and the mix lands near "
+                        f"{LUFS:.0f} LUFS ({nf['lufs']})"))
+        vo_only = probe(t / "reel_vo_only.mp4")
+        results.append((abs(float(vo_only["format"]["duration"]) - nf["seconds"]) < 0.3
+                        and any(x["codec_type"] == "audio" for x in vo_only["streams"]),
+                        "the voice-only copy matches the Reel's length"))
+        results.append((nf["voice"].startswith("Sulafat") and nf["narration"][2] == "",
+                        f"the facts name the voice ({nf['voice']}) and keep a silent slide silent"))
         long = fit([COVER_MAX] + [HOLD_MAX] * 14, END_CARD)
         results.append((sum(long) + END_CARD - TRANSITION * 15 <= MAX_SECONDS + 0.01 and min(long[1:]) >= HOLD_MIN,
                         f"a fifteen-slide deck is held under {MAX_SECONDS:.0f}s without dropping below {HOLD_MIN}s"))
@@ -445,6 +576,9 @@ def main() -> int:
     ap.add_argument("--follow", default=FOLLOW, help="retired; the end card carries no follow line")
     ap.add_argument("--first", type=float, help="cover seconds when there is no copy.json")
     ap.add_argument("--each", type=float, help="seconds a slide when there is no copy.json")
+    ap.add_argument("--voice-only-out", type=Path,
+                    help="also write the video with the voice and no music (for Pinterest)")
+    ap.add_argument("--no-voice", action="store_true", help="previews only: render without narration")
     ap.add_argument("--selftest", action="store_true")
     a = ap.parse_args()
     if a.selftest:
@@ -462,9 +596,25 @@ def main() -> int:
             copy = json.loads(guess.read_text())
     edition = a.edition or (a.copy.parent.name if a.copy else (a.slides[0].parent.name if a.slides else None))
     lane = a.lane or lane_for(a.copy, a.out)
+    voice, note, source = None, "turned off with --no-voice", ""
+    if not a.no_voice:
+        import reel_voice
+        copy_path = a.copy or (a.slides[0].parent / "copy.json" if a.slides else None)
+        plan = reel_voice.load(copy_path, copy, len(a.slides))
+        source = plan["source"]
+        try:
+            voice = reel_voice.voice_all(plan)
+            for v in voice:
+                v["voice"] = plan.get("voice")
+            note = ""
+        except reel_voice.VoiceUnavailable as e:
+            note = str(e)
+            print(f"deck_reel: NO VOICE on this Reel ({e}). It renders with music only; put this in "
+                  "the run report.", file=sys.stderr)
     track = pick_track(load_tracks(), edition, a.track, lane=lane, log=not a.no_log)
     print(json.dumps(build(a.slides, a.out, copy=copy, track=track, follow=a.follow,
-                           each=a.each, first=a.first)))
+                           each=a.each, first=a.first, voice=voice, voice_note=note,
+                           narration_source=source, voice_only_out=a.voice_only_out)))
     return 0
 
 

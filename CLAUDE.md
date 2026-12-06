@@ -11,6 +11,16 @@ story through this repository's helper adds `"slot": "news"` (or `"news_2"` for 
 story that day) to its manifest, so it lands in its own window and not on top of the deck. The
 weekly roundup uses `"slot": "roundup"`, and the helper allows it only for a `-weekly` edition.
 
+## Reel voice (owner, December 5th, 2026)
+
+"idk why ur not using gemini tts and giving voice to the videos." Every Reel `scripts/deck_reel.py`
+renders (deck, agency story, weekly roundup, one-off posts) is narrated by Gemini TTS through
+`scripts/reel_voice.py`, voice Sulafat, from a `narration.json` the run writes beside the
+edition's copy.json. See THE VOICE in `prompts/routine_instructions.md`. The key is
+`GEMINI_API_KEY` in the Alaska routine environment; with no key a Reel ships with music only and
+the run report says why. Music stays under the voice. Pinterest gets no music
+(`--voice-only-out`). Self-test: `python3 scripts/reel_voice.py --selftest`.
+
 ## View loop (owner, December 3rd, 2026)
 
 The owner asked for "view driven development". `scripts/view_tracker.py` reads every Alaska AI

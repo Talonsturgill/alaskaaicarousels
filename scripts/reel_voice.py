@@ -1,0 +1,476 @@
+#!/usr/bin/env python3
+"""Narration for every Alaska AI Reel, voiced with Gemini text to speech.
+
+Owner, December 5th, 2026: "idk why ur not using gemini tts and giving voice to the videos".
+The daily film (alaska-ai-weekly) has been narrated by Gemini since the summer. The Reels built
+by scripts/deck_reel.py (the deck, agency stories, the weekly roundup and one-off posts) were
+music only. This module gives them a voice. deck_reel.py calls it; nothing else should.
+
+What it does:
+- THE SCRIPT. One spoken line per slide. The routine writes it to narration.json next to the
+  edition's copy.json (schema below). Without that file a script is made from the slides
+  themselves: each headline, plus the body's first sentence while the deck stays inside the
+  word budget. Either way the lines go through lint() first.
+- THE RULES. Outgoing writing under the owner's name never uses an em dash, a colon or a
+  semicolon, never the word "pattern", never "it's not X, it's Y", and never a follow for more
+  line. lint() refuses an authored script that breaks them, so the routine rewrites it, and
+  repairs a derived one mechanically (a dash or colon becomes a comma or a full stop).
+- THE VOICE. Gemini TTS, voice Sulafat (the film's narrator, so the brand has one voice),
+  model gemini-3.1-flash-tts-preview with the 2.5 TTS models as fallbacks. One call per slide,
+  so every line lands on its own slide. Each call carries the same audio profile and a
+  pronunciation guide for the Alaska names it contains (Mat-Su, Kenai, Utqiagvik and the rest
+  in PRONOUNCE) plus any the routine adds. Takes are cached by a hash of their text, voice and
+  guide, so a re-render spends nothing.
+- THE CHECKS. Each take must be at least 0.6 seconds and read between 1.3 and 4.6 words a
+  second (a garbled or text-instead-of-audio reply fails that) or it is retried. Where
+  faster-whisper is installed (the routine environment sets it up for the film), each take is
+  also transcribed: under 70 percent of the script's words heard means a dropped or garbled read
+  and the take is retried, and the words heard are returned so the run can see how names came out.
+
+Requires GEMINI_API_KEY (or GOOGLE_API_KEY), which the Alaska routine environment holds.
+With no key the Reel still renders with music only and says so loudly (deck_reel.py records
+voice "none" with the reason), because a Reel nobody sees helps no one, and the run report
+names the missing key.
+
+narration.json:
+  {"voice": "Sulafat",                       (optional)
+   "pronunciations": {"Geomorphic": "jee-oh-MOR-fik"},   (optional, added to PRONOUNCE)
+   "lines": ["line for slide 1", "line for slide 2", ...]}   (one per slide, "" for silence)
+
+Usage:
+  python3 scripts/reel_voice.py --lint runs/<edition>/narration.json
+  python3 scripts/reel_voice.py --derive runs/<edition>/copy.json     (prints a draft script)
+  python3 scripts/reel_voice.py --selftest
+"""
+from __future__ import annotations
+
+import base64
+import hashlib
+import io
+import json
+import os
+import re
+import ssl
+import sys
+import time
+import urllib.error
+import urllib.request
+import wave
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parent.parent
+CACHE = REPO / ".tmp" / "reel-voice"
+
+VOICE = os.environ.get("REEL_GEMINI_VOICE", "Sulafat")
+MODELS = [m for m in dict.fromkeys([
+    os.environ.get("REEL_GEMINI_MODEL", "gemini-3.1-flash-tts-preview"),
+    "gemini-2.5-pro-preview-tts",
+    "gemini-2.5-flash-preview-tts"]) if m]
+CA = os.environ.get("SSL_CERT_FILE") or "/root/.ccr/ca-bundle.crt"
+CTX = ssl.create_default_context(cafile=CA) if os.path.exists(CA) else ssl.create_default_context()
+
+RATE = 24000                 # Gemini TTS returns 24 kHz mono int16
+MIN_SECONDS = 0.6
+WPS_MIN, WPS_MAX = 1.3, 4.6  # a take outside this reading speed is garbled or truncated
+WORDS_PER_LINE_MAX = 30
+DECK_WORDS_MAX = 175         # about 70 seconds of speech, inside the Reel's 88 second cap
+
+PROFILE = (
+    "# AUDIO PROFILE: the Alaska AI narrator. Warm, grounded and clear, a neutral American "
+    "accent, conversational and quietly confident, never an announcer or an advert.\n"
+    "Style: tell one person a true story about their state. Natural pace, crisp consonants, "
+    "every number said in full and landed. Short breath between sentences, no long pauses.")
+
+# How Alaska names are said, so the narrator never guesses. Only entries that appear in a line
+# are sent with it.
+PRONOUNCE = {
+    "Mat-Su": "MAT-soo", "Matanuska": "mat-uh-NOO-skuh", "Susitna": "soo-SIT-nuh",
+    "Kenai": "KEEN-eye", "Nikiski": "nih-KISS-kee", "Soldotna": "sol-DOT-nuh",
+    "Utqiagvik": "oot-KEE-ah-vik", "Kotzebue": "KOT-seh-byoo", "Unalaska": "un-uh-LASS-kuh",
+    "Valdez": "val-DEEZ", "Juneau": "JOO-noh", "Ketchikan": "KETCH-ih-kan",
+    "Wrangell": "RANG-gul", "Seward": "SOO-erd", "Talkeetna": "tal-KEET-nuh",
+    "Wasilla": "wah-SIL-uh", "Denali": "deh-NAH-lee", "Chugach": "CHOO-gatch",
+    "Kuskokwim": "KUS-kuh-kwim", "Aleutian": "uh-LOO-shun", "Aleutians": "uh-LOO-shunz",
+    "Chukchi": "CHOOK-chee", "Prudhoe": "PROO-doh", "Iliamna": "ill-ee-AM-nuh",
+    "Tanana": "TAN-uh-naw", "Bethel": "BETH-ul", "Dillingham": "DILL-ing-ham",
+    "Kodiak": "KOH-dee-ak", "Sitka": "SIT-kuh", "Cordova": "kor-DOH-vuh",
+    "Girdwood": "GURD-wood", "Nome": "nohm", "Yukon": "YOO-kon", "Beluga": "beh-LOO-guh",
+    "Kachemak": "KATCH-eh-mack", "Shishmaref": "SHISH-muh-ref", "Akutan": "AH-koo-tan",
+    "Kilbuck": "KIL-buck", "Kivalina": "kiv-uh-LEE-nuh", "Noatak": "NO-uh-tack",
+    "Yupik": "YOO-pik", "Yup'ik": "YOO-pik", "Inupiaq": "ih-NOO-pee-ack",
+    "Iñupiaq": "ih-NOO-pee-ack", "Tlingit": "KLING-kit", "Haida": "HY-duh",
+    "Athabascan": "ath-uh-BASS-kun", "JBER": "JAY-ber", "Bcf": "billion cubic feet",
+    "Mcf": "thousand cubic feet", "RCA": "R C A", "AIDEA": "eye-DEE-uh",
+}
+
+FOLLOW = re.compile(r"\b(follow|subscribe)\b[^.!?]*\b(more|daily|every day|each day|weekly|"
+                    r"every week|stories|updates)\b", re.I)
+NOT_X_ITS_Y = re.compile(r"\b(it'?s|it is|this is|that'?s|that is)\s+not\b[^.!?]{1,80}?[,;]\s*"
+                         r"(it'?s|it is|this is|that'?s|that is)\b", re.I)
+BANNED_PUNCT = re.compile(r"[—–:;]|(?<=\s)-(?=\s)|--")
+
+
+class VoiceUnavailable(Exception):
+    """No key, or every model failed. The Reel ships with music and the reason is recorded."""
+
+
+def words(text: str) -> int:
+    return len(re.findall(r"[A-Za-z0-9$%][^\s]*", text or ""))
+
+
+def lint(lines: list[str]) -> list[str]:
+    """Every way the script breaks the owner's writing rules, as readable messages."""
+    errors = []
+    for i, line in enumerate(lines, 1):
+        if not line.strip():
+            continue
+        if BANNED_PUNCT.search(line):
+            errors.append(f"slide {i}: an em dash, en dash, colon or semicolon (never in outgoing writing)")
+        if re.search(r"\bpatterns?\b", line, re.I):
+            errors.append(f"slide {i}: the word 'pattern' (never used)")
+        if NOT_X_ITS_Y.search(line):
+            errors.append(f"slide {i}: the 'it's not X, it's Y' construction (never used)")
+        if FOLLOW.search(line):
+            errors.append(f"slide {i}: a follow for more line (owner, December 3rd, 2026: it reads like an automation)")
+        if words(line) > WORDS_PER_LINE_MAX:
+            errors.append(f"slide {i}: {words(line)} words, keep a line to {WORDS_PER_LINE_MAX} or fewer")
+    total = sum(words(l) for l in lines)
+    if total > DECK_WORDS_MAX:
+        errors.append(f"the script is {total} words, keep it to {DECK_WORDS_MAX} or fewer so the Reel stays under its cap")
+    return errors
+
+
+def repair(line: str) -> str:
+    """Mechanical fixes for a derived line. Authored lines are never repaired, only refused."""
+    s = re.sub(r"\s*[—–]\s*|\s+-\s+|\s*--\s*", ", ", line)
+    s = re.sub(r"\s*[:;]\s+(?=[A-Z0-9\"$])", ". ", s)
+    s = re.sub(r"\s*[:;]\s*", ", ", s)
+    s = re.sub(r"\bpatterns?\b", "trend", s, flags=re.I)
+    s = FOLLOW.sub("", s)
+    s = re.sub(r"\s+,", ",", s)
+    s = re.sub(r",\s*([.!?])", r"\1", s)
+    return re.sub(r"\s{2,}", " ", s).strip(" ,")
+
+
+def sentences(text: str) -> list[str]:
+    return [x.strip() for x in re.split(r"(?<=[.!?])\s+(?=[A-Z0-9\"$])", text or "") if x.strip()]
+
+
+def derive(copy: dict, n: int) -> list[str]:
+    """A script from the slides themselves: every headline, then each body's first sentence while
+    the deck stays inside the budget. Used only when the routine wrote no narration.json."""
+    slides = (copy or {}).get("slides") or []
+    heads, firsts = [], []
+    for i in range(n):
+        s = slides[i] if i < len(slides) else {}
+        h = repair(str(s.get("headline") or "").strip())
+        if h and h[-1] not in ".!?\"":
+            h += "."
+        heads.append(h)
+        b = sentences(str(s.get("body") or ""))
+        firsts.append(repair(b[0]) if b else "")
+    lines = list(heads)
+    budget = DECK_WORDS_MAX - sum(words(h) for h in heads)
+    for i, f in enumerate(firsts):
+        if f and words(lines[i]) + words(f) <= WORDS_PER_LINE_MAX and words(f) <= budget:
+            lines[i] = (lines[i] + " " + f).strip()
+            budget -= words(f)
+    return lines
+
+
+def load(copy_path: Path | None, copy: dict | None, n: int) -> dict:
+    """The narration plan for a Reel: {"lines", "pronunciations", "voice", "source"}."""
+    authored = copy_path.parent / "narration.json" if copy_path else None
+    if authored and authored.is_file():
+        plan = json.loads(authored.read_text())
+        lines = [str(x or "") for x in plan.get("lines") or []]
+        if len(lines) != n:
+            raise SystemExit(f"reel_voice: {authored} has {len(lines)} lines for {n} slides. Write one "
+                             "line per slide, \"\" for a slide with no voice.")
+        problems = lint(lines)
+        if problems:
+            raise SystemExit("reel_voice: rewrite " + str(authored) + "\n  " + "\n  ".join(problems))
+        return {"lines": lines, "pronunciations": plan.get("pronunciations") or {},
+                "voice": plan.get("voice") or VOICE, "source": str(authored)}
+    lines = derive(copy, n) if copy else []
+    if not any(l.strip() for l in lines):
+        return {"lines": [""] * n, "pronunciations": {}, "voice": VOICE, "source": "none"}
+    problems = [p for p in lint(lines) if "words" not in p]
+    if problems:
+        raise SystemExit("reel_voice: the derived script still breaks a rule\n  " + "\n  ".join(problems))
+    return {"lines": lines, "pronunciations": {}, "voice": VOICE, "source": "derived from copy.json"}
+
+
+def guide_for(line: str, extra: dict) -> dict:
+    table = {**PRONOUNCE, **(extra or {})}
+    return {k: v for k, v in table.items()
+            if re.search(r"(?<![A-Za-z])" + re.escape(k) + r"(?![A-Za-z])", line)}
+
+
+def prompt_for(line: str, extra: dict) -> str:
+    guide = guide_for(line, extra)
+    parts = ['Read ONLY the transcript below aloud as speech. The lines above "Transcript:" '
+             "are direction, never speak them.", PROFILE]
+    if guide:
+        parts.append("Pronunciation: " + ", ".join(f'say "{k}" as "{v}"' for k, v in guide.items()) + ".")
+    parts += ["", "Transcript:", line.strip()]
+    return "\n".join(parts)
+
+
+def key() -> str | None:
+    return os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY")
+
+
+def _sse(response):
+    data = []
+    with io.TextIOWrapper(response, encoding="utf-8-sig", newline=None) as stream:
+        for raw in stream:
+            line = raw.rstrip("\n")
+            if not line:
+                if data:
+                    yield "\n".join(data)
+                data = []
+            elif line.startswith("data:"):
+                data.append(line[5:].lstrip())
+    if data:
+        yield "\n".join(data)
+
+
+def _audio_parts(chunk: dict, audio: bytearray) -> bool:
+    """Append a response chunk's PCM to audio; True once the candidate finished."""
+    if "error" in chunk or (chunk.get("promptFeedback") or {}).get("blockReason"):
+        raise RuntimeError("TTS refused the request")
+    done = False
+    for cand in chunk.get("candidates") or []:
+        reason = cand.get("finishReason")
+        if reason not in (None, "", "FINISH_REASON_UNSPECIFIED", "STOP"):
+            raise RuntimeError("TTS did not finish")
+        for part in (cand.get("content") or {}).get("parts") or []:
+            inline = part.get("inlineData") or {}
+            mime = str(inline.get("mimeType", "")).lower()
+            if not mime.startswith("audio/"):
+                continue
+            if "rate=" in mime and "rate=24000" not in mime:
+                raise RuntimeError("unexpected TTS sample rate")
+            audio.extend(base64.b64decode(inline.get("data") or "", validate=True))
+        done = done or reason == "STOP"
+    return done
+
+
+def synth_once(prompt: str, model: str, voice: str) -> bytes:
+    streaming = model.startswith("gemini-3")
+    method = "streamGenerateContent?alt=sse" if streaming else "generateContent"
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:{method}"
+    body = {"contents": [{"parts": [{"text": prompt}]}],
+            "generationConfig": {"responseModalities": ["AUDIO"],
+                                 "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}}}}
+    headers = {"Content-Type": "application/json", "x-goog-api-key": key() or ""}
+    req = urllib.request.Request(url, data=json.dumps(body).encode(), method="POST", headers=headers)
+    audio = bytearray()
+    with urllib.request.urlopen(req, timeout=180, context=CTX) as r:
+        if streaming:
+            finished = False
+            for payload in _sse(r):
+                if payload.strip() == "[DONE]":
+                    continue
+                finished = _audio_parts(json.loads(payload), audio) or finished
+            if not finished:
+                raise RuntimeError("TTS stream ended early")
+        else:
+            _audio_parts(json.loads(r.read().decode()), audio)
+    if not audio or len(audio) % 2:
+        raise RuntimeError("TTS returned no audio")
+    return bytes(audio)
+
+
+def seconds_of(pcm: bytes) -> float:
+    return len(pcm) / 2 / RATE
+
+
+def trim_silence(pcm: bytes, floor: int = 260) -> bytes:
+    """Drop leading and trailing near-silence so a line starts and ends where its words do."""
+    import array
+    a = array.array("h")
+    a.frombytes(pcm)
+    win = RATE // 100
+    loud = [i for i in range(0, len(a), win) if max((abs(x) for x in a[i:i + win]), default=0) > floor]
+    if not loud:
+        return pcm
+    start = max(loud[0] - 2 * win, 0)
+    end = min(loud[-1] + 6 * win, len(a))
+    return a[start:end].tobytes()
+
+
+_ASR = []
+
+
+def heard(wav: Path) -> str | None:
+    """What a listener hears in a take, or None when faster-whisper is not installed."""
+    try:
+        if not _ASR:
+            from faster_whisper import WhisperModel
+            _ASR.append(WhisperModel("base", device="cpu", compute_type="int8"))
+        segs, _ = _ASR[0].transcribe(str(wav), language="en", vad_filter=False)
+        return " ".join(x.text.strip() for x in segs).strip()
+    except Exception:
+        return None
+
+
+def _tokens(text: str) -> list[str]:
+    t = text.lower().replace("%", " percent").replace("$", " ")
+    t = re.sub(r"(?<=\d),(?=\d)", "", t)
+    t = re.sub(r"(\d+)(st|nd|rd|th)\b", r"\1", t)
+    return re.findall(r"[a-z0-9']+", t)
+
+
+def match(script: str, got: str) -> float:
+    """Share of the script's words the transcript contains, in order-free counting."""
+    want, have = _tokens(script), _tokens(got)
+    pool = {}
+    for w in have:
+        pool[w] = pool.get(w, 0) + 1
+    hit = 0
+    for w in want:
+        if pool.get(w):
+            pool[w] -= 1
+            hit += 1
+    return hit / max(len(want), 1)
+
+
+ASR_MIN = 0.7
+
+
+def take(line: str, extra: dict, voice: str, cache: Path = CACHE) -> tuple[Path, float, str]:
+    """A checked take of one line as a 24 kHz wav: (path, seconds, model)."""
+    prompt = prompt_for(line, extra)
+    digest = hashlib.sha256(f"{voice}\n{prompt}".encode()).hexdigest()[:20]
+    cache.mkdir(parents=True, exist_ok=True)
+    wav = cache / f"{digest}.wav"
+    meta = cache / f"{digest}.json"
+    if wav.is_file() and meta.is_file():
+        m = json.loads(meta.read_text())
+        return wav, m["seconds"], m["model"]
+    if not key():
+        raise VoiceUnavailable("no GEMINI_API_KEY or GOOGLE_API_KEY in this environment")
+    n = max(words(line), 1)
+    last = ""
+    for model in MODELS:
+        for wait in (0, 6, 20, 45):
+            if wait:
+                time.sleep(wait)
+            try:
+                pcm = trim_silence(synth_once(prompt, model, voice))
+            except urllib.error.HTTPError as e:
+                last = f"HTTP {e.code} from {model}"
+                if e.code in (429, 500, 502, 503, 504):
+                    continue
+                break                        # 400 or 403 will not change on a retry: next model
+            except Exception as e:           # never print bodies, URLs or headers
+                last = f"{type(e).__name__} from {model}"
+                continue
+            secs = seconds_of(pcm)
+            if secs < MIN_SECONDS or not (WPS_MIN <= n / secs <= WPS_MAX):
+                last = f"{model} read {n} words in {secs:.1f}s"
+                continue
+            with wave.open(str(wav), "wb") as w:
+                w.setnchannels(1)
+                w.setsampwidth(2)
+                w.setframerate(RATE)
+                w.writeframes(pcm)
+            got = heard(wav)
+            score = round(match(line, got), 2) if got is not None else None
+            if score is not None and score < ASR_MIN:
+                last = f"{model} take heard as {score:.0%} of the words"
+                wav.unlink(missing_ok=True)
+                continue
+            meta.write_text(json.dumps({"seconds": round(secs, 3), "model": model, "line": line,
+                                        "heard": got, "heard_match": score}))
+            return wav, round(secs, 3), model
+    raise VoiceUnavailable(f"Gemini TTS failed on every model ({last})")
+
+
+def voice_all(plan: dict, cache: Path = CACHE) -> list[dict]:
+    """One entry per slide: {"line", "path", "seconds", "model"}; path None for a silent slide."""
+    out = []
+    for line in plan["lines"]:
+        if not line.strip():
+            out.append({"line": "", "path": None, "seconds": 0.0, "model": ""})
+            continue
+        path, secs, model = take(line, plan.get("pronunciations") or {}, plan.get("voice") or VOICE, cache)
+        m = json.loads(Path(path).with_suffix(".json").read_text())
+        out.append({"line": line, "path": str(path), "seconds": secs, "model": model,
+                    "heard": m.get("heard"), "heard_match": m.get("heard_match")})
+    return out
+
+
+def selftest() -> int:
+    results = []
+    bad = ["Kenai LNG — the berth is booked.", "Here is the plan: wait.", "A clear pattern emerges.",
+           "It's not a pipeline, it's a promise.", "Follow for a new Alaska AI story every day."]
+    errs = lint(bad)
+    results.append((len(errs) == 5, f"lint catches a dash, a colon, 'pattern', not X its Y and a follow line ({len(errs)} of 5)"))
+    clean = ["Chugach booked room for gas it hasn't bought yet.", "", "Bills could rise about 18 percent by 2028."]
+    results.append((lint(clean) == [], "a clean script passes lint"))
+    fixed = [repair(x) for x in bad[:3]]
+    results.append((lint(fixed) == [], f"repair clears the mechanical breaks ({fixed})"))
+    copy = {"slides": [{"headline": "$54 million a year for LNG terminal space. No LNG bought yet.", "body": ""},
+                       {"headline": "A gas field, traded for gas", "body": "Chugach gets about 21 Bcf of payment gas. More follows."},
+                       {"headline": "18% to 22%", "body": "Chugach's estimate of how much bills could rise: about $25 a month."}]}
+    lines = derive(copy, 3)
+    results.append((lint(lines) == [] and lines[1].endswith("payment gas.") and "," in lines[2],
+                    f"derive builds a clean script from the slides ({lines})"))
+    p = prompt_for("Chugach and the Mat-Su sit near Kenai and Utqiagvik.", {"Hilcorp": "HILL-corp"})
+    results.append(('"Mat-Su" as "MAT-soo"' in p and '"Kenai"' in p and '"Utqiagvik"' in p
+                    and "Hilcorp" not in p.split("Transcript:")[0].split("Pronunciation")[0],
+                    "the pronunciation guide carries only the names in the line"))
+    results.append((p.rstrip().endswith("Utqiagvik."), "the transcript is the last thing in the prompt"))
+    import array
+    pcm = array.array("h", [0] * 2400 + [4000, -4000] * 6000 + [0] * 4800).tobytes()
+    t = trim_silence(pcm)
+    results.append((0.45 < seconds_of(t) < 0.9, f"silence is trimmed from both ends ({seconds_of(t):.2f}s left)"))
+    saved = {k: os.environ.pop(k) for k in ("GEMINI_API_KEY", "GOOGLE_API_KEY") if k in os.environ}
+    try:
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            try:
+                voice_all({"lines": ["A line."], "voice": VOICE}, Path(d))
+                results.append((False, "no key raises VoiceUnavailable"))
+            except VoiceUnavailable:
+                results.append((True, "no key raises VoiceUnavailable, so the Reel ships with music and says why"))
+    finally:
+        os.environ.update(saved)
+    results.append((match("Chugach booked 18% of the room on June 30th, 2031.",
+                          "Chugach booked 18 percent of the room on June 30, 2031") == 1.0
+                    and match("Six holes near Bethel.", "Sick soles near") < ASR_MIN,
+                    "the transcript check reads numbers and dates fairly and catches a dropped read"))
+    for ok, line in results:
+        print(f"  {'ok' if ok else 'FAIL'}   {line}")
+    good = all(ok for ok, _ in results)
+    print("reel_voice selftest: " + ("clean" if good else "FAILED"))
+    return 0 if good else 1
+
+
+def main() -> int:
+    import argparse
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--lint", type=Path, help="check a narration.json against the writing rules")
+    ap.add_argument("--derive", type=Path, help="print the script deck_reel.py would derive from a copy.json")
+    ap.add_argument("--selftest", action="store_true")
+    a = ap.parse_args()
+    if a.selftest:
+        return selftest()
+    if a.lint:
+        lines = json.loads(a.lint.read_text()).get("lines") or []
+        problems = lint([str(x or "") for x in lines])
+        print("\n".join(problems) if problems else f"clean, {sum(words(l) for l in lines)} words")
+        return 1 if problems else 0
+    if a.derive:
+        copy = json.loads(a.derive.read_text())
+        print(json.dumps({"lines": derive(copy, len(copy.get("slides") or []))}, indent=1))
+        return 0
+    ap.print_help()
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
