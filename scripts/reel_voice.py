@@ -28,9 +28,9 @@ What it does:
   and the take is retried, and the words heard are returned so the run can see how names came out.
 
 Requires GEMINI_API_KEY (or GOOGLE_API_KEY), which the Alaska routine environment holds.
-With no key the Reel still renders with music only and says so loudly (deck_reel.py records
-voice "none" with the reason), because a Reel nobody sees helps no one, and the run report
-names the missing key.
+Every video has a Gemini voice (owner, December 6th, 2026). With no key, or when every model
+fails, deck_reel.py renders nothing and exits 3, the run posts the photo slides in place of the
+Reel (YouTube skips it), and the run report names the reason.
 
 narration.json:
   {"voice": "Sulafat",                       (optional)
@@ -111,7 +111,7 @@ BANNED_PUNCT = re.compile(r"[—–:;]|(?<=\s)-(?=\s)|--")
 
 
 class VoiceUnavailable(Exception):
-    """No key, or every model failed. The Reel ships with music and the reason is recorded."""
+    """No key, or every model failed. No Reel renders; the photo slides post and the reason is logged."""
 
 
 def words(text: str) -> int:
@@ -462,7 +462,7 @@ def selftest() -> int:
                 voice_all({"lines": ["A line."], "voice": VOICE}, Path(d))
                 results.append((False, "no key raises VoiceUnavailable"))
             except VoiceUnavailable:
-                results.append((True, "no key raises VoiceUnavailable, so the Reel ships with music and says why"))
+                results.append((True, "no key raises VoiceUnavailable, so no silent Reel renders and the photos post instead"))
     finally:
         os.environ.update(saved)
     results.append((match("Chugach booked 18% of the room on June 30th, 2031.",

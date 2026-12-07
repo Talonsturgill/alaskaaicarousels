@@ -237,7 +237,12 @@ def placement_of(row):
         return 'story'
     if re.search(r'\(\d+ of \d+\)|part \d+ of \d+', title, re.I):
         return 'story'
-    if row.get('platform') == 'facebook' and not url and len(caption) < 80:
+    # A Facebook Story has no permalink in Upload-Post history and a one-line caption. Every
+    # Facebook feed post read through December 6th, 2026 had a URL, and a feed caption is held to
+    # 150 characters or more by scripts/caption_gate.py. The old 80-character cut let six of the
+    # film's Story segments (96 and 100 characters, posted a minute apart after the film) count as
+    # feed films at 0 views and drag the Facebook film numbers down.
+    if row.get('platform') == 'facebook' and not url and len(caption) < 150:
         return 'story'
     return 'feed'
 
@@ -812,6 +817,8 @@ def self_test():
     assert beat_of('A 3 GW gas-powered data center on the North Slope', config['beats']) == 'energy_data_centers'
     assert placement_of({'platform': 'instagram', 'post_url': 'https://www.instagram.com/stories/x/'}) == 'story'
     assert placement_of({'platform': 'facebook', 'post_url': None, 'post_title': 'The Map Swelled (2 of 3)'}) == 'story'
+    assert placement_of({'platform': 'facebook', 'post_url': None, 'post_caption':
+                         'An avalanche model built to wait for the forecaster. Follow for a new Alaska AI story every day.'}) == 'story'
     assert placement_of({'platform': 'facebook', 'post_url': 'https://www.facebook.com/reel/1'}) == 'feed'
     curve = config['age_curve_default']
     assert abs(interpolate(curve, 24) - 0.6) < 1e-9 and interpolate(curve, 400) == 1.0
