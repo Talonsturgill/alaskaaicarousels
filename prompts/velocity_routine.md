@@ -82,7 +82,15 @@ The pool comes first from what this run already found, so the lane costs few sea
   and NOAA Alaska pages, the Alaska delegation's releases.
 
 Rank by (1) concrete Alaska impact, (2) freshness, (3) how well it can look and sound, and (4)
-would an Alaskan send it to a coworker. For each of the top candidates run
+would an Alaskan send it to a coworker. Then weigh the beat (owner, December 6th, 2026). Score the
+finalists 0 to 10 on those four, write them to `out/velocity/candidates.json` in the shape the
+daily routine's PHASE 4 BEAT WEIGHT gives (`id`, `headline`, `summary` with the lead number,
+`editorial`, `verified`, `number`, `date_ahead`) and run
+`python3 scripts/beat_weight.py rank --file out/velocity/candidates.json --today <Alaska date>`.
+It reads each beat's lift from `ledger/views/scorecard.json` at run time and moves a candidate at
+most one point, so maritime and science stories win close calls, an unverified lead fact never
+leads, and straight government policy leads only with a concrete number or a date still ahead.
+Take its order unless the dedupe checks below drop one. For each of the top candidates run
 `python3 scripts/velocity.py check --entities "<names>" --keywords "<terms>" --sources "<urls>"`
 and `python3 scripts/dedupe_check.py --entities "<names>" --keywords "<terms>" --desc "<one line>"`.
 Either flagging a repeat drops it, unless the story truly moved since (a vote, a signed deal, a
@@ -104,7 +112,12 @@ word comes out of every caption, frame and spoken line.
 ## Phase 3 — Make it (per story)
 
 Look at `ledger/views/scorecard.json` first (PHASE 3.7): among choices that pass every rule, lean
-the first line toward the hook style and length that win on each platform. A tie-break only.
+toward the length and format that win on each platform. A tie-break only. The first line is
+number first on every post (owner, December 6th, 2026). A hard number from the claims in its
+first six words on Facebook, Instagram, TikTok, X, Threads, LinkedIn and Bluesky, never a question,
+and the Reel's first spoken line opens with it too. Instagram's caption is at most 55 words.
+Pinterest titles stay keyword first. No post calls Alaska AI the best, the only or number one.
+The helper refuses each of these, so write them right the first time.
 
 **Formats.** Built with the brand's own colors and type (`config/brand.yaml`) and the bespoke art
 standard of `.claude/skills/carousel-engine/SKILL.md`. Never a template look.
@@ -150,7 +163,10 @@ covered, you may point that comment at the covered article page instead
 to the full story), one line with exactly one alaskaaihq.com link. Save each as
 `out/velocity/<edition>/captions/<platform>.txt`, then run
 `python3 scripts/velocity.py copy-check out/velocity/<edition>/captions/*.txt` and
-`python3 scripts/style_lint.py` on each until both pass.
+`python3 scripts/style_lint.py` on each until both pass, then
+`python3 scripts/caption_gate.py <platform> out/velocity/<edition>/captions/<platform>.txt` is a quick
+read of the gate itself in audit mode. The number-first and Instagram length rules bind at the
+dry run, which runs the gate in publish mode.
 
 ## Phase 4 — Publish (per story, per platform)
 

@@ -12,6 +12,21 @@ paragraph past the 250-character fold, and it refuses a thin or headline-only po
 semicolon or colon, a link in a sentence, a question hook, the word pattern and any disclosure.
 After every publish, PHASE 13.8 runs `scripts/caption_audit.py run`, which reads live and scheduled
 posts back and fixes what still breaks a rule. Never weaken the gate to get a post out; fix the copy.
+## Number first, short Instagram, no brand claims, beat weight (owner, December 6th, 2026)
+
+From the view scorecard read that day (number openers 1.40, statements 0.34, questions 0.30,
+short Instagram 6.68 against 0.54 for long, maritime 1.83, science 1.59, government policy 0.30,
+energy and data centers 0.36). `scripts/caption_gate.py` refuses at upload any Alaska post on
+Facebook, Instagram, TikTok, X, Threads, LinkedIn or Bluesky without a hard number from the story
+in the first six words of its first line, an opener that is a question, an Instagram caption over
+55 words, and any unsourced superlative or comparative claim about Alaska AI itself. Pinterest
+titles stay keyword first. `scripts/caption_check.py` fails a deck caption without the number and
+`scripts/reel_voice.py` refuses a narration.json whose first line lacks one. The read-back audit
+never holds older posts to the number and length rules. Story selection ranks finalists with
+`scripts/beat_weight.py rank`, which reads each beat's lift from `ledger/views/scorecard.json` at
+run time. See the top of `prompts/routine_instructions.md`. Self-tests:
+`python3 scripts/caption_gate.py --self-test`, `python3 scripts/beat_weight.py --self-test`.
+
 ## Search (owner, December 6th, 2026)
 
 "We have to be on the first page of Google." Every article page's `<title>` is its search title,

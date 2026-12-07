@@ -11,6 +11,35 @@ gate. PHASE 13.8 then reads every Alaska post from the last 30 hours and every s
 with `scripts/caption_audit.py run` and fixes what it can in place. Any firing of this routine that
 publishes (the daily run, an `AGENCY STORY LANE FIRING`) ends with PHASE 13.8.
 
+## NUMBER FIRST, SHORT INSTAGRAM, NO BRAND CLAIMS, BEAT WEIGHT (OWNER, DECEMBER 6TH, 2026)
+
+The owner approved four changes from the view scorecard read December 6th (lift against the
+account average). Posts that open with a number score 1.40, statements 0.34 and questions 0.30.
+On Instagram short captions score 6.68 and long ones 0.54. Maritime stories score 1.83 and science
+1.59, while straight government policy scores 0.30 over 65 posts and energy and data centers 0.36.
+All four live in code, so a run that ignores them is refused, not warned.
+
+1. NUMBER FIRST. Every Alaska post on Facebook, Instagram, TikTok, X, Threads, LinkedIn and Bluesky
+   puts a hard number from the story in the first six words of its first line. A dollar amount, a
+   count, a percent, a date or a measurement, in digits or spelled out ("Nine governors", "$54
+   million a year", "6,800 acres", "On Nov. 10"). A bill or section number is a label, not a number,
+   and neither is a year standing alone as a label ("the final 2027 plan"). Never open with a
+   question or with who, what, why, how, where or which. `scripts/caption_gate.py` refuses it at
+   upload and `scripts/caption_check.py` fails the deck caption at PHASE 6. Pinterest titles stay
+   keyword first, and YouTube and Telegram keep their own shape. The first spoken line of every
+   Reel (narration.json) opens with a number too, said the way a person says it, and
+   `scripts/reel_voice.py --lint` refuses one that doesn't.
+2. SHORT INSTAGRAM. An Instagram feed caption is at most 55 words, hashtags and the music credit
+   not counted. Instagram never takes the long deck caption. Write its own short caption, number
+   first, the one fact a reader would repeat and nothing else.
+3. NO BRAND CLAIMS. Never call Alaska AI the best, the only, number one, the most trusted, or better
+   than anyone. A superlative about the story's subject stays, so does one a source said and the
+   post attributes ("Saildrone says its Voyager is the first to cross the Arctic Circle").
+4. BEAT WEIGHT. PHASE 4 ranks candidates with `scripts/beat_weight.py rank`, which reads each beat's
+   lift from `ledger/views/scorecard.json` at run time. Maritime and science win close calls.
+   Straight government policy leads only with a concrete number or a date still ahead.
+   Newsworthiness and verification still come first, so a big policy story can lead.
+
 ## AGENCY STORY LANE — READ THIS FIRST (OWNER, DECEMBER 2ND, 2026)
 
 This routine also carries the agency story lane (`prompts/agency_story_routine.md`), because only
@@ -62,6 +91,9 @@ speaks to the person watching, then the facts with an edge. Examples the owner a
 - "We read every page of the Chugach filings so you don't have to." then the number.
 - "Rules written for it so far total zero. That's the post."
 - On X: "We track every AI bill in Juneau live on one page. Everyone else is still waiting on the press release."
+NUMBER FIRST holds in the voice too (December 6th). The voice opener carries the story's number in
+its first six words ("Zero rules written so far for 6,800 acres. That's the post."), and the
+examples above that open without one get their number moved up when they are used.
 
 NEVER, on every post in any voice. Never say or hint how big the newsroom is or how the work gets
 done: no "one guy", no "AI agents", no "our bots", no "AI newsroom", no "small team". Never play
@@ -224,7 +256,9 @@ write `narration.json` in the same folder as the copy.json you pass with `--copy
 One line per slide ("" leaves a slide silent), 8 to 22 words a line, 175 words at most for the
 whole Reel. Write it to be heard, not read: the cover line is the hook, each line says what its
 slide shows in plain spoken words (numbers as they are said, no abbreviations a listener can't
-parse), and the last slide's line lands the point. Never copy a slide's text word for word when
+parse), and the last slide's line lands the point. The cover line opens with the story's hard
+number in its first six words, said as a person says it ("Seventy seven thousand trips"), never a
+question (number first, owner December 6th, refused by the lint). Never copy a slide's text word for word when
 it reads badly aloud. The owner's writing rules hold for every line: no em dashes, colons or
 semicolons, about 10 percent fewer commas than feels natural, never the word "pattern", never
 "it's not X, it's Y", and no follow, subscribe or "a new story every day" line. Add a
@@ -270,8 +304,9 @@ then use the tagged text as `options.description` for the LinkedIn document only
 only Pages in `config/linkedin_org_mentions.json`, each resolved through Upload-Post with its exact
 name and URN, at most five a post, once each, never this brand's own Page and never a hashtag. A
 name not in the registry stays plain text; do not look Pages up or guess URNs during a run. People
-and officials are never tagged. Facebook, Instagram, TikTok, YouTube, X, Stories, the title and
-every comment keep the plain released caption; the helper refuses tag syntax anywhere else. If
+and officials are never tagged. Facebook, TikTok, YouTube, X, Stories, the title and
+every comment keep the plain released caption (Instagram takes its own short caption, at most 55
+words, number first, see the top of this file); the helper refuses tag syntax anywhere else. If
 the script exits nonzero, post the plain caption and record why. Match LinkedIn history against
 the tagged text or its visible form, where each tag reads as the Page name. To add an
 organization, resolve its vanity name with Upload-Post's LinkedIn organization lookup, copy the
@@ -351,9 +386,10 @@ in this channel's own voice. The helper refuses anything that breaks these rules
 and re-run the dry run rather than forcing it:
 - At most 280 weighted characters (emoji and non-Latin characters count double). Aim for 180
   to 260.
-- The first line is the hook and must stand alone in the feed. Lead with the most concrete
-  fact of the edition (who, where, the number), in plain words. No question as a hook, no
-  "thread" or "1/" markers, no "breaking", no emoji strings.
+- The first line is the hook and must stand alone in the feed. A hard number from the edition
+  sits in its first six words (number first, owner December 6th, refused in code), then who and
+  where, in plain words. No question as a hook, no "thread" or "1/" markers, no "breaking", no
+  emoji strings.
 - One or two short lines after the hook carry the one detail a reader would repeat. A final
   short line may name the brand.
 - No link, URL, bare domain or "link in bio" style pointer. Upload-Post strips URLs from X posts
@@ -404,8 +440,8 @@ Rules for the series:
   below", never a reply in a thread. Prefer slides that are not in the anchor's four images, so
   over the day X sees most of the deck. Text and single images get the highest median
   engagement on X (Buffer, March 2026), so write each one to be read and answered on its own.
-- **Same copy rules as the anchor.** Everything in "Copy written for X" holds: 280 weighted
-  characters, no link or domain, at most one hashtag, no em dash, en dash, semicolon or colon,
+- **Same copy rules as the anchor.** Everything in "Copy written for X" holds: number first
+  in each post with a different number or a different framing of it, 280 weighted characters, no link or domain, at most one hashtag, no em dash, en dash, semicolon or colon,
   never the word "pattern", never "it's not X, it's Y", every fact already in the released
   edition. The segment 3 question is a real one about the story, never "thoughts?" or "agree?",
   and never bait that invites mutes.
@@ -465,8 +501,9 @@ each on its own line as PUBLISHED, FAILED, BLOCKED or UNKNOWN with the exact hel
 message.
 
 **Copy written for each platform.** Write each post fresh from this edition's facts, in this
-channel's voice from `config/brand.yaml` and this file: plain, concrete, the most specific fact
-first, no question as a hook, no "thread" or "1/" markers, no "breaking", no emoji strings. Every
+channel's voice from `config/brand.yaml` and this file: plain, concrete, a hard number from the
+story in the first six words on Threads and Bluesky (Pinterest titles stay keyword first), no
+question as a hook, no "thread" or "1/" markers, no "breaking", no emoji strings. Every
 fact must already be in the released edition, same sourcing bar as the caption. Pass the post as
 the manifest `title`. Do not send `threads_title`, `bluesky_title`, `pinterest_title`,
 `telegram_title`, `discord_title` or `description`: the helper refuses them, so the text it checked
@@ -485,8 +522,8 @@ Per platform:
 - **Threads** (tuned for Threads, December 1st, 2026): at most 500 characters, aim for 150 to 350.
   Shorter posts draw the most engagement per view on Threads, and a post over 500 splits into a
   reply chain, so stay well under. Write it the way a sharp local reporter talks on Threads, plain
-  and conversational, never a press release. The first line is the news itself (who, where, the
-  number) and must make sense alone, because the carousel shows under it. Then one or two short
+  and conversational, never a press release. The first line is the news itself, number first
+  (the number in its first six words, then who and where) and must make sense alone, because the carousel shows under it. Then one or two short
   lines with the detail a reader would repeat to a friend, and you may point to the slides ("swipe
   for the full record"). You may end on one short, specific question to Alaskans about the
   decision, because replies are the strongest ranking signal on Threads, but never open with a
@@ -513,7 +550,7 @@ confidence of each finding:
 
 Per platform:
 - **Bluesky**: at most 300 characters, aim for 180 to 280. Lead with the news in plain words, the
-  place and the number in the first line, written the way a local reporter posts. No question as a
+  number in the first six words and the place in the first line, written the way a local reporter posts. No question as a
   hook and no "thoughts?". Use the words a person would search for (Alaska, the town or agency, AI)
   in the text itself. Send `bluesky_tags` with 3 to 6 hidden tags that people follow or search, no
   spaces, for example `Alaska,AlaskaNews,AI,AIPolicy,Anchorage`, and leave the visible hashtag out.
@@ -526,7 +563,7 @@ Per platform:
   `bluesky_langs`, `bluesky_link_url` or `bluesky_first_comment`; the helper refuses them.
 - **Pinterest**: `title` is the pin title, at most 100 characters, a plain searchable line that
   starts with the words a person types into Pinterest search ("Alaska AI policy", the agency or the
-  town, the subject), never a teaser. `pinterest_description` is at most 500 characters, two or
+  town, the subject), never a teaser. The number-first rule does not apply to pin titles. `pinterest_description` is at most 500 characters, two or
   three sentences on what the deck shows, with the same search words used naturally once each, and
   no hashtags. `pinterest_alt_text` (at most 500 characters) describes the cover. Pass
   `pinterest_board_id` from the connected check. The helper sets `pinterest_link` to this edition's
@@ -1804,11 +1841,13 @@ never a reason to bend a fact, a source, a house rule, a platform norm or the po
 1. Phase 4 story selection. Among candidates that pass every editorial and dedupe gate, a
    candidate in a winning beat on the platforms that carry most of the views breaks a tie, and a
    losing beat needs a clearly stronger story to win. Impact on Alaskans still ranks first.
-2. Phase 5 and 6 cover line, first caption line and caption length. On an EXPLOIT day, write the
-   opening in the winning hook style for the platforms that carry the views (number, question,
-   named actor, statement or callback, as `view_tracker.py` defines them) and keep the caption in
-   the winning length band where the platform's own copy rules allow it. On an EXPLORE day (one
-   Alaska day in four, printed in the block), deliberately try one hook style, length band or
+   `scripts/beat_weight.py` turns this into a number (PHASE 4, BEAT WEIGHT).
+2. Phase 5 and 6 cover line, first caption line and caption length. The opening is number first
+   on every run (owner, December 6th, see the top of this file), and the code refuses anything
+   else on Facebook, Instagram, TikTok, X, Threads, LinkedIn and Bluesky, so hook style is no
+   longer an explore lever there. Keep the caption in the winning length band where the
+   platform's own copy rules allow it (Instagram is capped at 55 words in code). On an EXPLORE day
+   (one Alaska day in four, printed in the block), deliberately try one length band, format or
    beat the scorecard has not proven (n under 3) so the loop keeps learning and doesn't overfit.
 3. Per-platform copy (X series, Threads, Bluesky, Pinterest, Telegram, the agency lane and the
    weekly roundup) follows the same call for its own platform's winners where its contract allows.
@@ -1830,6 +1869,22 @@ Pick the ONE story (or tightly-coupled story cluster) for this run's
 deck. The moved bills from Phase 3.55 are in the candidate pool. Criteria in order: (1) strongest concrete Alaska impact, (2) visual
 potential (geometry/quantity/place the art can encode), (3) tangibility,
 (4) would an Alaskan send this to a coworker?
+
+BEAT WEIGHT (owner, December 6th, 2026). Score each finalist that passed the dedupe gate from 0
+to 10 on the four criteria above, then write them to `out/<date>/candidates.json` as
+`[{"id": "...", "headline": "...", "summary": "two lines with the lead fact and its number",
+"editorial": 7.5, "verified": true, "number": "the hard number the cover will lead with",
+"date_ahead": "YYYY-MM-DD of the next vote, hearing or deadline, if any"}]` and run
+`python3 scripts/beat_weight.py rank --file out/<date>/candidates.json --today <Alaska date>`.
+It reads each beat's lift from `ledger/views/scorecard.json` (never a number typed here), adds
+at most one point either way, so maritime and science stories win close calls and a weak beat
+needs a clearly stronger story. `verified` is true only when the lead fact was read in its
+primary source. An unverified candidate never leads. A straight government policy candidate with
+no concrete number and no date still ahead is held to runner-up (`can_lead: false`). Pick the top
+candidate it prints unless a reason it can't see (a dedupe UPDATE, a visual dead end) rules it
+out, and write that reason and the printed ranking into `selection.md`. If the script fails or
+the scorecard is missing, every beat weighs 1.0 and the editorial order stands. Say so in
+selection.md.
 
 TRACKER COVERAGE (owner, December 2nd, 2026). When the candidate is an
 agency AI record, a state notice, a checkbook payment or a tracked bill, run
@@ -1978,6 +2033,15 @@ assignments. When it says `voice: true`, the deck's copy for the platforms it li
 Facebook, TikTok, YouTube, Threads, Bluesky, Telegram and the X series) is written in the voice at
 the top of this file, loosest on X. The LinkedIn caption stays in the house voice either way.
 Record `"voice": true|false` in the edition's copy.json so the view loop can compare them.
+
+NUMBER FIRST (owner, December 6th, 2026). Paste this into both director assignments. The
+caption's first line carries a hard number from the claims in its first six words (a dollar
+amount, count, percent, date or measurement, digits or spelled out), never a question and never
+who, what, why, how, where or which. Any opening move still works if the number lands inside
+those six words. `caption_check.py` fails a caption that doesn't, and the upload helper refuses it
+on LinkedIn, Facebook and TikTok. The same run also writes `instagram_caption` into copy.json, at
+most 55 words, number first, with the deck's hashtags, which is the Instagram manifest's title.
+No caption calls Alaska AI the best, the only, number one or the most trusted.
 
 1. THE ASSIGNMENTS. FIRST run
    `python scripts/caption_check.py --burns ledger/captions.json`

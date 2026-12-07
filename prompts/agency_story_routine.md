@@ -137,8 +137,12 @@ number on a slide and in any caption appears in a claim with its source and verb
 
 View scorecard (owner, December 3rd, 2026). Before writing the copy, read `ledger/views/scorecard.json`
 (written by the daily run's Phase 3.7, public copy at alaskaaihq.com/views.json). Among choices that pass
-every rule above, lead the first line in a winning hook style for the platforms that carry the views and
-keep length near the winning band. On an `explore` day (`today.mode`) test one unproven lever instead.
+every rule above, keep length near the winning band. The first line is number first on every post
+(owner, December 6th, 2026). A hard number from the claims in its first six words on Facebook, Instagram,
+TikTok, X, Threads, LinkedIn and Bluesky, never a question, and the Reel's first spoken line opens with it
+too. Instagram's caption is at most 55 words. Pinterest titles stay keyword first. No post calls Alaska AI
+the best, the only or number one. The upload helper and the narration lint refuse each of these. On an
+`explore` day (`today.mode`) test one unproven length, format or beat instead.
 It is a tie-break only: sourcing, claims and every gate come first. If the file is missing or more than
 3 days old, carry on without it.
 
@@ -210,7 +214,8 @@ Follow the daily routine's DAILY SOCIAL DELIVERY section in full, with these dif
   Discord post when the connected check says `CONNECTED`. No Stories.
 - Every caption is written fresh for its platform from the claims, by the platform rules in that
   section. No caption carries a follow line (owner, December 3rd, 2026). The first line
-  of each says plainly that this comes from the state's own record.
+  of each opens with the record's hard number in its first six words (the dollar amount, the
+  count or the date) and says plainly that this comes from the state's own record.
 - **Window slot.** Every manifest of this story carries `"slot": "news"`, or `"slot": "news_2"`
   when another agency edition's receipts already hold `news` on this Alaska day, exactly as that
   section's "Agency-find stories" paragraph says. When both are taken, log `blocked` with "both

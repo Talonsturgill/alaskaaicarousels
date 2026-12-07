@@ -140,6 +140,25 @@ def lint(lines: list[str]) -> list[str]:
     return errors
 
 
+def opener_problems(lines: list[str]) -> list[str]:
+    """Number first (owner, December 6th, 2026): the first spoken line opens with a hard number
+    from the story, in its first six words, the rule scripts/caption_gate.py holds every caption
+    to. Numbers are written as they are said, so "Seventy seven thousand" counts. A question
+    never opens a Reel."""
+    first = next((l for l in lines if l.strip()), "")
+    if not first:
+        return []
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import caption_gate
+    if caption_gate.question_opener(first):
+        return ["slide 1: the first spoken line is a question. Open with a hard number from the story"]
+    if not caption_gate.number_first(first):
+        return [f"the first spoken line has no hard number in its first {caption_gate.HOOK_WORDS} words "
+                f"(it opens \"{' '.join(caption_gate.opening_words(first))}\"). Open with a dollar amount, "
+                "count, percent, date or measurement from the story, said the way a person says it"]
+    return []
+
+
 def repair(line: str) -> str:
     """Mechanical fixes for a derived line. Authored lines are never repaired, only refused."""
     s = re.sub(r"\s*[—–]\s*|\s+-\s+|\s*--\s*", ", ", line)
@@ -187,7 +206,7 @@ def load(copy_path: Path | None, copy: dict | None, n: int) -> dict:
         if len(lines) != n:
             raise SystemExit(f"reel_voice: {authored} has {len(lines)} lines for {n} slides. Write one "
                              "line per slide, \"\" for a slide with no voice.")
-        problems = lint(lines)
+        problems = lint(lines) + opener_problems(lines)
         if problems:
             raise SystemExit("reel_voice: rewrite " + str(authored) + "\n  " + "\n  ".join(problems))
         return {"lines": lines, "pronunciations": plan.get("pronunciations") or {},
@@ -198,6 +217,10 @@ def load(copy_path: Path | None, copy: dict | None, n: int) -> dict:
     problems = [p for p in lint(lines) if "words" not in p]
     if problems:
         raise SystemExit("reel_voice: the derived script still breaks a rule\n  " + "\n  ".join(problems))
+    for note in opener_problems(lines):
+        # A derived script is the slides' own words, already released, so it is never refused
+        # here. The routine writes narration.json, where the rule binds.
+        print("reel_voice: derived script, " + note + ". Write narration.json.", file=sys.stderr)
     return {"lines": lines, "pronunciations": {}, "voice": VOICE, "source": "derived from copy.json"}
 
 
@@ -411,6 +434,9 @@ def selftest() -> int:
     results.append((len(errs) == 5, f"lint catches a dash, a colon, 'pattern', not X its Y and a follow line ({len(errs)} of 5)"))
     clean = ["Chugach booked room for gas it hasn't bought yet.", "", "Bills could rise about 18 percent by 2028."]
     results.append((lint(clean) == [], "a clean script passes lint"))
+    results.append((opener_problems(clean) != [] and opener_problems(["Seventy seven thousand trips need approval."]) == []
+                    and opener_problems(["How does the state decide?"]) != [],
+                    "the first spoken line opens with a hard number, said or written, never a question"))
     fixed = [repair(x) for x in bad[:3]]
     results.append((lint(fixed) == [], f"repair clears the mechanical breaks ({fixed})"))
     copy = {"slides": [{"headline": "$54 million a year for LNG terminal space. No LNG bought yet.", "body": ""},
@@ -461,7 +487,7 @@ def main() -> int:
         return selftest()
     if a.lint:
         lines = json.loads(a.lint.read_text()).get("lines") or []
-        problems = lint([str(x or "") for x in lines])
+        problems = lint([str(x or "") for x in lines]) + opener_problems([str(x or "") for x in lines])
         print("\n".join(problems) if problems else f"clean, {sum(words(l) for l in lines)} words")
         return 1 if problems else 0
     if a.derive:

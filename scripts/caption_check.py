@@ -517,8 +517,23 @@ def lint(text, ledger_entries=None, deck_summary=None, brand_phrases=None):
         fails.append("HOOK: empty first line")
     elif len(hook) > FOLD:
         fails.append(f"HOOK: first line {len(hook)} chars > {FOLD} mobile fold")
-    if hook.endswith("?"):
-        warns.append("HOOK: opens with a question; declarative openers test better")
+    # NUMBER FIRST (owner, December 6th, 2026, from the view scorecard: number openers score 1.40
+    # against the account average, statements 0.34, questions 0.30). The same rule
+    # scripts/caption_gate.py enforces on every LinkedIn, Facebook and TikTok upload of this
+    # caption, run here so the caption is written number first before it is released.
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import caption_gate
+    except ImportError:                                    # pragma: no cover
+        caption_gate = None
+    if hook and caption_gate is not None:
+        if caption_gate.question_opener(hook):
+            fails.append("HOOK: opens with a question. Open with a hard number from the story")
+        elif not caption_gate.number_first(hook):
+            fails.append("HOOK: no hard number in the first %d words (it opens \"%s\"). Open with "
+                         "a dollar amount, count, percent, date or measurement from the story, "
+                         "digits or spelled out" % (caption_gate.HOOK_WORDS,
+                                                    " ".join(caption_gate.opening_words(hook))))
 
     # length
     n = len(t)
