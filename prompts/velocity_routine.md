@@ -42,7 +42,26 @@ live X count and the ledger. A refusal from it is a fix-and-retry, never a reaso
    feels natural, never the word "pattern", never "it's not X, it's Y", and never a follow,
    subscribe or "a new story every day" line ("That makes our publication just seem like an
    automation", December 3rd).
-7. **Real limits only.** The X cap of 10 posts in a rolling 24 hours is the only cap. Count it live
+7. **Three every night, enforced in code (owner, December 6th and 7th, 2026).** On December 7th
+   the run logged "none, no story cleared the bar" after one thin search pass, and the owner caught
+   Alaska posting less than Texas that afternoon. A judgment that a story is weak, thin or not
+   strong enough is a self-made limit and never a reason to make fewer than three.
+   `velocity.py log` refuses `none` and `partial` unless `--cause` is `window_passed` (the run woke
+   in the Alaska daytime and that edition's windows passed) or `outage` (a provider or tool was
+   down after real retries, named with its error), and refuses `published` until all three
+   editions are recorded. `velocity.py owed` exits 1 while an edition that can still land is
+   missing. The quality floor is the facts, never the size of the story: every claim verified,
+   a real Alaska AI element, and fresh under the five day and seven day rules below.
+8. **No repeats inside seven days (owner, December 7th, 2026).** His words on the call: "We should
+   not be covering the same story two days in a row ever. I mean, we shouldn't even talk about the
+   same thing in a week" and "unless something is massive, like there's not even a, really a
+   reason we should be hitting it multiple times... that's just lazy publication." No velocity post
+   touches a story or topic any Alaska AI post (deck, film, roundup, agency, velocity, one-off) told
+   in the last seven days, unless a major new development happened since (a vote taken, a deal
+   signed, a ruling, a new number that changes the story). A follow-up of a smaller step waits.
+   `velocity.py check`, `dedupe_check.py` and `story_guard.py check` run on every candidate (see
+   Phase 1), and `upload_post_rest.py upload` checks again and refuses a repeat.
+9. **Real limits only.** The X cap of 10 posts in a rolling 24 hours is the only cap. Count it live
    with `velocity.py x-room` every time. Never invent a limit, never hold a post on a guess (owner,
    December 5th: "create an outstanding rule to not create limits for yourself").
 
@@ -60,7 +79,8 @@ live X count and the ledger. A refusal from it is a fix-and-retry, never a reaso
    `python3 scripts/velocity.py plan`. Each edition is `<Alaska date>-velocity-<n>`. Make only the
    editions with `"make": true`. A recorded edition is done. An edition with `would_post_now`
    means the run reached the Alaska daytime and its windows passed, so skip it rather than stack
-   posts. If none is to be made, log `none` (Wrap) and go on to Phase 14.
+   posts. An edition is skipped only for that reason, logged with `--cause window_passed` (Wrap).
+   `python3 scripts/velocity.py owed` shows what tonight owes.
 2. `python3 scripts/upload_post_rest.py connected --repository Talonsturgill/alaskaaicarousels`
    and save it to `out/velocity/connected.json`.
 3. `python3 scripts/velocity.py brief --days 21 > out/velocity/told.json` and
@@ -68,7 +88,9 @@ live X count and the ledger. A refusal from it is a fix-and-retry, never a reaso
 
 ## Phase 1 — One research pass for all three (about 15 minutes)
 
-The pool comes first from what this run already found, so the lane costs few searches.
+The pool comes first from what this run already found, then from the publication's own trackers,
+then from a fresh sweep. Keep going until three stories hold up. There is no search budget for
+this lane beyond what three verified stories take.
 
 THE FIVE DAY RULE (owner, December 6th, 2026) holds here exactly as in the daily routine's Phase 2
 and Phase 4. Each velocity post is its own lead, so its story's primary event, the dated action at
@@ -83,9 +105,18 @@ primary event. A repost date, an aggregator's date or a summary date never count
   element" stays out.
 - `python3 scripts/coverage.py leads` for tracker leads nobody told yet, and the agency lane's
   `passed` entries are out.
+- The trackers this routine refreshes every day, each a source of dated actions inside five days:
+  `ledger/agency_watch.json` (state and borough notices, RFPs, awards and Checkbook Alaska payments
+  with an AI element, each with its own date), `ledger/bills.json` (AI bills and their latest
+  action), `ledger/gaswatch.jsonl` (Cook Inlet gas and the data center power story) and the
+  agency story lane's shortlist. A payment, a notice, an award or a bill action dated in the
+  window is a story.
+- National and global AI moves with a concrete Alaska consequence count (a federal rule, a
+  contract, a model or product release that an Alaska agency, school, hospital, utility, fishery
+  or Native corporation uses or must answer to). The Alaska consequence is the angle, sourced.
 - Then one fresh sweep for the last 72 hours: first WebFetch every feed that
   `python3 scripts/freshness_gate.py feeds` prints (maritime and science first, they earn the most
-  views), then at most 12 WebSearch calls in total for this lane, then WebFetch against the URLs in
+  views), then WebSearch as many times as three verified stories take, then WebFetch against the URLs in
   hand (the daily routine's search budget note explains why). Use
   `python3 scripts/fetch_pdf_text.py <url>` for PDFs. Good routes beyond the feeds: Must Read
   Alaska, Fairbanks Daily News-Miner, state and borough press releases, USGS and NOAA Alaska pages,
@@ -105,19 +136,20 @@ Take its order unless the dedupe checks below drop one. For each of the top cand
 `python3 scripts/velocity.py check --entities "<names>" --keywords "<terms>" --sources "<urls>"`
 and `python3 scripts/dedupe_check.py --entities "<names>" --keywords "<terms>" --desc "<one line>"`
 and `python3 scripts/story_guard.py check --headline "<headline>" --text "<two lines with the lead fact>" --entities "<names>" --keywords "<terms>" --sources "<primary urls>"`.
-Any of them flagging a repeat drops it, unless the story truly moved since (a vote, a signed deal, a
-new number), in which case the angle is the movement and the copy says so, and the movement is
-recorded with `python3 scripts/story_guard.py override --edition <edition id> --date <YYYY-MM-DD> --url <primary https source> --what "<the development>" --why "<why it is major>"` before anything publishes, or the publish step refuses it. Pick one story per
-edition to make. Fewer than three good stories is fine: make what holds up and log `partial`
-with why. Never pad with a weak story.
+Any of them flagging a repeat drops it, unless a major new development happened since (rule 8), in
+which case the angle is the development and the copy says so, and the development is recorded with
+`python3 scripts/story_guard.py override --edition <edition id> --date <YYYY-MM-DD> --url <primary https source> --what "<the development>" --why "<why it is major>"`
+before anything publishes, or the publish step refuses it. Pick one story per
+edition to make, three in all. When fewer than three hold up, go back to the trackers and the
+sweep for more. Never pad with an unverified or stale story, and never stop short because a
+verified one feels small.
 
 Write `out/velocity/<edition>/pick.md`: the story in two lines, why it wins, primary source,
 format choice and why. Then write `out/velocity/<edition>/candidates.json` in the daily routine's
 Phase 4 shape with that story as the one `lead` (its `primary_event` kind, date, url and what) and
 run `python3 scripts/freshness_gate.py candidates --date <Alaska date> --file
 out/velocity/<edition>/candidates.json --write out/velocity/<edition>/freshness.json`. Exit 0 is the
-only way into Phase 2. Exit 1 means the story is stale: pick another or make fewer editions and
-log `partial`. Never pad with a stale story.
+only way into Phase 2. Exit 1 means the story is stale: pick another. Never pad with a stale story.
 
 ## Phase 2 — Claims (fast, per story)
 
@@ -241,7 +273,12 @@ status, reconciliation, receipts), with these differences only.
    "format": "reel|art|slides", "platforms": [where it was scheduled or posted], "track",
    "voice", "x": "<scheduled UTC>" or "blocked <count>/10"}` and run
    `python3 scripts/velocity.py record --post out/velocity/<edition>/post.json`.
-2. `python3 scripts/velocity.py log --outcome <published|partial|none|blocked> --note "<one line: editions, formats, X result>"`.
+2. `python3 scripts/velocity.py owed` must exit 0. While it exits 1, an edition is still missing:
+   go back to Phase 1 for it. Then
+   `python3 scripts/velocity.py log --outcome published --note "<one line: editions, formats, X result>"`.
+   An X post blocked by the live count is still `published`. Only `--cause window_passed` or
+   `--cause outage` with `--outcome partial` or `none` excuses a missing edition, and the helper
+   refuses anything else.
 3. Commit `ledger/velocity.json` on `claude/velocity-<Alaska date>`, open a ready PR and merge it
    once its checks pass (CLAUDE.md's merge policy). A red check this change didn't cause never
    holds the record.

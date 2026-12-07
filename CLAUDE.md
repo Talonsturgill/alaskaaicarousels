@@ -193,7 +193,9 @@ the daily routine, after the agency lane, and reuses that run's research. Its gu
 against the real 10 in 24 hours, the ledger) and its memory is `ledger/velocity.json`. Reels go
 through `deck_reel.py --lane velocity` so the voice and music rotation come with them. The next
 run's startup reconciliation checks yesterday's velocity posts and fixes what failed. Alaska only.
-Self-test: `python3 scripts/velocity.py --self-test`.
+Three are owed every night: `velocity.py log` refuses a short night unless a window passed or a
+provider was down, and `velocity.py owed` exits 1 while an edition can still land (owner,
+December 7th). Self-test: `python3 scripts/velocity.py --self-test`.
 
 ## Weekly roundup lane (owner, December 2nd, 2026)
 
