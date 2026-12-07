@@ -3673,6 +3673,13 @@ The checklist:
     multi-paragraph text. A job still in the scheduled list more than 30 minutes after its time is a
     miss. Report any miss with the post letter, platform and the error Upload-Post gave, and never
     repost it by hand.
+20. **Seven day story rule** (owner, December 7th, 2026). Run `python3 scripts/story_guard.py recent`.
+    Any Alaska post of the last 24 hours, on any platform, whose story line also shows an earlier
+    Alaska day in the prior 7 days is a miss, unless `ledger/story_guard.json` holds a recorded
+    major development for its edition. Every receipt from tonight's real uploads carries a
+    `story_guard` field. Find the path that skipped the check (a lane prompt, a one-off posted
+    without `caption_guard.py --history`, a new uploader) and fix it. Never delete or repost a live
+    post by hand. A queued repeat goes in the Phase 14 summary with its job id.
 
 **Fixing.** Anything broken gets fixed tonight, at its cause. Cut a fresh branch from the latest
 `main`, change only what the fix needs, push it, open a ready pull request and merge it once its
