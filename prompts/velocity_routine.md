@@ -24,7 +24,9 @@ live X count and the ledger. A refusal from it is a fix-and-retry, never a reaso
 1. **Fresh and Alaska AI.** Each post is a real, recent Alaska story with an AI element (AI built,
    bought, regulated, powered, studied or used in Alaska, or a national AI move with a concrete
    Alaska consequence). Nothing tonight's deck, the day's film, the agency lane or any velocity
-   post already told. `velocity.py check` and `dedupe_check.py` both have to pass.
+   post already told. `velocity.py check`, `dedupe_check.py` and `story_guard.py check` all have to
+   pass (SEVEN DAY STORY RULE, owner, December 7th, 2026: no story or topic again within 7 days on
+   any platform, unless a major new development, recorded with `story_guard.py override`).
 2. **Three different stories.** Never two posts on one story, one agency, one company or one
    place on the same day. Spread the beats.
 3. **Every fact verified.** Every number, name and date in every caption, slide, frame and spoken
@@ -57,8 +59,8 @@ live X count and the ledger. A refusal from it is a fix-and-retry, never a reaso
    touches a story or topic any Alaska AI post (deck, film, roundup, agency, velocity, one-off) told
    in the last seven days, unless a major new development happened since (a vote taken, a deal
    signed, a ruling, a new number that changes the story). A follow-up of a smaller step waits.
-   `velocity.py check` and `dedupe_check.py` run on every candidate, and the shared seven day check
-   both brands use runs too once it lands on `main` (see Phase 1).
+   `velocity.py check`, `dedupe_check.py` and `story_guard.py check` run on every candidate (see
+   Phase 1), and `upload_post_rest.py upload` checks again and refuses a repeat.
 9. **Real limits only.** The X cap of 10 posts in a rolling 24 hours is the only cap. Count it live
    with `velocity.py x-room` every time. Never invent a limit, never hold a post on a guess (owner,
    December 5th: "create an outstanding rule to not create limits for yourself").
@@ -132,10 +134,12 @@ most one point, so maritime and science stories win close calls, an unverified l
 leads, and straight government policy leads only with a concrete number or a date still ahead.
 Take its order unless the dedupe checks below drop one. For each of the top candidates run
 `python3 scripts/velocity.py check --entities "<names>" --keywords "<terms>" --sources "<urls>"`
-and `python3 scripts/dedupe_check.py --entities "<names>" --keywords "<terms>" --desc "<one line>"`.
-Either flagging a repeat drops it, unless a major new development happened since (rule 8), in
-which case the angle is the development and the copy says so. Once the shared seven day check that
-both brands use is on `main`, run it on every candidate too and take its verdict. Pick one story per
+and `python3 scripts/dedupe_check.py --entities "<names>" --keywords "<terms>" --desc "<one line>"`
+and `python3 scripts/story_guard.py check --headline "<headline>" --text "<two lines with the lead fact>" --entities "<names>" --keywords "<terms>" --sources "<primary urls>"`.
+Any of them flagging a repeat drops it, unless a major new development happened since (rule 8), in
+which case the angle is the development and the copy says so, and the development is recorded with
+`python3 scripts/story_guard.py override --edition <edition id> --date <YYYY-MM-DD> --url <primary https source> --what "<the development>" --why "<why it is major>"`
+before anything publishes, or the publish step refuses it. Pick one story per
 edition to make, three in all. When fewer than three hold up, go back to the trackers and the
 sweep for more. Never pad with an unverified or stale story, and never stop short because a
 verified one feels small.
