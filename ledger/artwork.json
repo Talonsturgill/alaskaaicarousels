@@ -4977,6 +4977,44 @@
         "weighted_total": 8.3,
         "artwork": 7.5
       }
+    },
+    {
+      "run_date": "2026-12-06",
+      "carousel_no": 134,
+      "slide_count": 9,
+      "hero_structure": "NEW: THE ICE-FOG SET PIECE, one outdoor pad at the edge of an Interior town at night filmed from nine setups: a sealed data hall, a ring of twelve lettered lantern stakes, a 180-post fence, a sodium mast and a gate lamp, with the DOE instrument always outside the fence. GPU wide 01, gate 02, engraved plan 03, gate tags 04, GPU open door with foreground lantern 05, engraved daylight breather 06, stipple transformer 07, light-point town grid 08, one painted gate lamp 09",
+      "atmosphere": "NEW: ICE FOG UNDER SODIUM (one sodium mast key upper right, moon-cool fog fill, fog thinning across the deck)",
+      "depth_technique": "three.js shared set akfogset (01, 02, 05), engraved plan (03), engraved bank and tags (04), engraved daylight fog (06), stipple tone (07), perspective light-point grid with halo layer (08), painted canvas lamp (09)",
+      "line_voice": "engraving and stipple over GPU fog",
+      "continuity_device": "the lantern ring, lettered A to L, lit as the argument advances",
+      "continuity_devices": [
+        "the lantern ring state per frame",
+        "one set, one night, a moving camera",
+        "gold means the request, cyan means the federal side",
+        "fog thins as the questions are named"
+      ],
+      "hook_archetype": "NEW: THE QUESTION COUNT (a number of things a reader is now allowed to ask)",
+      "palette_family": "NEW: ICE FOG SODIUM (night #05090F, fog #6F7C8F/#AEB8C6, lit snow #D9CFC2, sodium #E0782A, frost cyan #5AC8F0 for DOE, gold #FFC72C for the request)",
+      "type_pairing": "Bricolage Grotesque opsz 96 wdth 80 + Instrument Serif + JetBrains Mono 500",
+      "narrative_structure": "count hook, the clock, all twelve topics, the toolkit, the voluntary request, the limit (breather), the answered question, the local vote, one ask",
+      "variance_dials": {
+        "design_variance": 3,
+        "visual_density": 4,
+        "type_temperature": 4
+      },
+      "techniques": [
+        "GPU shared set (akthree + akfogset)",
+        "engraved plan",
+        "engraved crosshatch",
+        "stipple tone field",
+        "perspective light-point grid with halo layer",
+        "painted lamp with bloom"
+      ],
+      "new_techniques_logged": [],
+      "scores": {
+        "weighted_total": 8.58,
+        "artwork": 7.5
+      }
     }
   ]
 }

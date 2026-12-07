@@ -1,0 +1,91 @@
+{
+ "run_date": "2026-12-06",
+ "carousel_no": 134,
+ "effort": "medium",
+ "date_note": "UTC date 2026-12-07; Anchorage date 2026-12-06 is the run date",
+ "phases": {
+  "wake": "done",
+  "craft_refresh": "done",
+  "research": "done",
+  "claims": "done",
+  "docket": "done",
+  "gas_watch": "done",
+  "selection": "done",
+  "directors_room": "done",
+  "copy": "done",
+  "art_build": "done",
+  "pixel_review": "done",
+  "flow_review": "done",
+  "assemble": "done",
+  "scoring": "done",
+  "ship": "done",
+  "upgrade": "done (weekly pass not due, no upgrades)",
+  "gmail": "pending",
+  "retro": "pending"
+ },
+ "artifacts": {
+  "wake": [
+   "out/2026-12-06/plan.md",
+   "out/2026-12-06/yesterday_reconcile.md"
+  ],
+  "research": [
+   "out/2026-12-06/scouts/"
+  ],
+  "docket": [
+   "ledger/docket.json"
+  ],
+  "gas_watch": [
+   "out/2026-12-06/gaswatch_health.json",
+   "out/2026-12-06/cron_health.json",
+   "out/2026-12-06/gaswatch_incident.json",
+   "out/2026-12-06/cron_incidents.json"
+  ],
+  "claims": [
+   "out/2026-12-06/claims.json"
+  ],
+  "selection": [
+   "out/2026-12-06/selection.md",
+   "out/2026-12-06/candidates.json",
+   "out/2026-12-06/freshness.json"
+  ],
+  "directors_room": [
+   "out/2026-12-06/storyboard.md"
+  ],
+  "art_build": [
+   "out/2026-12-06/slides/",
+   "out/2026-12-06/render/"
+  ],
+  "copy": [
+   "out/2026-12-06/copy.json",
+   "out/2026-12-06/caption.txt"
+  ],
+  "pixel_review": [
+   "out/2026-12-06/reviews/"
+  ],
+  "flow_review": [
+   "out/2026-12-06/flow_review.json"
+  ],
+  "scoring": [
+   "out/2026-12-06/score_report.json"
+  ],
+  "assemble": [
+   "out/2026-12-06/final/"
+  ],
+  "ship": [
+   "runs/2026-12-06/",
+   "docs/",
+   "ledger/topics.json",
+   "ledger/artwork.json",
+   "ledger/captions.json",
+   "ledger/instincts.json"
+  ]
+ },
+ "revision_rounds": 3,
+ "phase_3_6": {
+  "site_signoff": "SITE SIGN-OFF: PASS, 337 pages, 18 checks",
+  "gaswatch_live": "GAS WATCH LIVE: WARN, upstream. CINGSA's dashboard prints the injection Available Capacity cell as '0]', so the collector exits 5 by design and leaves the two injection fields unavailable. Storage verified at 7,980,818 Mcf. Incident filed (gaswatch_incident.json); owner decision on exit 5 still open in the machine queue.",
+  "gaswatch_pagecheck": "gas watch page check: PASS",
+  "cron_health": "CRON HEALTH: WARN, gaswatch.yml completion and steps fail on the same upstream CINGSA cell (cron_incidents.json). Every other scheduled workflow healthy.",
+  "site_fixes": "none"
+ }
+}

@@ -9829,3 +9829,9 @@ refuses a plain WebFetch from this container (HTTP 403), same as
 - On GPU frames in a dark navy room, start the key near 4.5 with a rim from the key side; at house defaults the largest object sits within a few L* of the wall and two critic rounds go to lifting it.
 - Flag gold on a three.js face goes ochre under ACES and orange with emissive; an unlit MeshBasicMaterial with toneMapped false and the shading baked into the texture holds #FFC72C.
 - A deck-local wrap.py that only adds the HEAD and fixtures to per-slide bodies kept nine frames bespoke (median similarity 0.07) while removing fixture drift.
+
+## 2026-12-06 (No.134, Twelve Lanterns in the Ice Fog, UPDATE of No.130)
+- A SIGNING IS A NEW STORY ONLY IF THE DECK PRINTS A SECTION NOBODY PRINTED. Enactment three days after No.130 earned the UPDATE because Section 2117 had not been told; the topic gate passed on the angle, not the date.
+- ONE PLACE, ONE MODULE. akfogset.js held the hall, stakes, fence, mast and instrument in world coordinates for six frames; every edit to it needs a full re-render or stale frames ship.
+- A ROUND ARGUMENT NEEDS A NAMED ALASKA BODY ON THE MIDDLE FRAMES. The scorer's weakest criterion was Alaska authenticity: slides 03 to 07 read as a federal statute with a Fairbanks coda. Name the utility or the borough on the middle beats at planning time.
+- ENGRAVING IS SPACING, NOT A GRID. A uniform wrapping hatch on the posts read as wireframe; a flat cyan fill read as clip art. One craft cycle moved art 7.0 to 7.5, again half a point.
