@@ -65,7 +65,7 @@ import news_headlines
 import os
 import re
 import sys
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from urllib.parse import urlparse
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -357,9 +357,22 @@ def age_days(stamp, today):
         return None
 
 
+def anchorage_today():
+    """The date the site is built for. The build and the Gas Watch page judge
+    freshness by Anchorage's date, so the sign-off has to as well. On a UTC
+    runner date.today() runs a day ahead from 00:00 to 09:00 UTC, which read
+    the gas watch as stale every evening in Alaska and failed every pull
+    request's checks job until the next morning's collection (2026-12-07)."""
+    try:
+        from zoneinfo import ZoneInfo
+        return datetime.now(ZoneInfo("America/Anchorage")).date()
+    except Exception:
+        return (datetime.now(timezone.utc) - timedelta(hours=9)).date()
+
+
 def check_site(out_dir, today=None):
     """Return (rows, verdict). Each row is (status, label, detail)."""
-    today = today or date.today()
+    today = today or anchorage_today()
     rows = []
 
     def ok(label, detail=""):
@@ -1161,7 +1174,7 @@ def main():
         print(summary_line(rows, verdict, pages))
     if args.ci:
         import gaswatch_build as gw
-        source = gw.source_status(gw.load_series(), date.today())
+        source = gw.source_status(gw.load_series(), anchorage_today())
         incident = incident_record()
         code = ci_exit_code(rows, source, incident=incident)
         if not code and verdict == "WARN":

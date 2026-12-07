@@ -582,6 +582,9 @@ font-family:JBMono,monospace;font-size:11px;letter-spacing:.08em;}
 .arthead h1{font-size:clamp(34px,5.4vw,58px);line-height:1.06;margin-top:14px;max-width:22ch;
 text-wrap:balance;letter-spacing:-.015em;}
 .arthead .tag{max-width:36rem;color:#d4dfee;text-wrap:pretty;}
+.arthead .byline{font-family:JBMono,monospace;font-size:12px;letter-spacing:.09em;margin:22px 0 0;}
+.arthead .byline a{color:#9fb3cf;text-decoration:none;border-bottom:1px solid rgba(159,179,207,.35);}
+.arthead .byline a:hover{color:var(--snow);}
 .read{max-width:36rem;margin:46px 0 8px;font-size:clamp(17.5px,1.6vw,19px);
 line-height:1.75;color:#d8e3f1;}
 .read p{margin:0 0 1.15em;text-wrap:pretty;}

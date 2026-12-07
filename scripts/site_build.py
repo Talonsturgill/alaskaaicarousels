@@ -50,6 +50,7 @@ import news_headlines      # bounded Alaska headlines and homepage carousel
 import ask_answers          # the query index and smart views the page ships with
 import agency_build as ab   # how Alaska state agencies buy and use AI
 import coverage as cov      # what Alaska AI already covered, joined to the tracker leads
+import web_images           # the article pages' og cards and web-weight slides
 
 REPO = Path(__file__).resolve().parents[1]
 RAW = "https://raw.githubusercontent.com/Talonsturgill/alaskaaicarousels/main"
@@ -1188,6 +1189,9 @@ font-family:JBMono,monospace;font-size:11px;letter-spacing:.08em;}
 .arthead h1{font-size:clamp(34px,5.4vw,58px);line-height:1.06;margin-top:14px;max-width:22ch;
 text-wrap:balance;letter-spacing:-.015em;}
 .arthead .tag{max-width:36rem;color:#d4dfee;text-wrap:pretty;}
+.arthead .byline{font-family:JBMono,monospace;font-size:12px;letter-spacing:.09em;margin:22px 0 0;}
+.arthead .byline a{color:#9fb3cf;text-decoration:none;border-bottom:1px solid rgba(159,179,207,.35);}
+.arthead .byline a:hover{color:var(--snow);}
 .read{max-width:36rem;margin:46px 0 8px;font-size:clamp(17.5px,1.6vw,19px);
 line-height:1.75;color:#d8e3f1;}
 .read p{margin:0 0 1.15em;text-wrap:pretty;}
@@ -5781,7 +5785,7 @@ JS = """
       var lbimg = lb.querySelector('img'), lbcount = lb.querySelector('.count'), li = 0;
       function show(i){
         li = (i + imgs.length) % imgs.length;
-        lbimg.src = imgs[li].src;
+        lbimg.src = imgs[li].getAttribute('data-full') || imgs[li].src;
         lbimg.alt = imgs[li].alt;
         if (lbcount) lbcount.textContent = pad(li + 1) + ' / ' + pad(imgs.length);
       }
@@ -5805,6 +5809,30 @@ JS = """
 """
 
 
+# TITLES FIT THE RESULT (SEO audit, December 6th, 2026). Google shows about 60
+# characters of a title and cuts the rest, and 163 of 336 indexable pages ran
+# past it, 100 of them articles whose search words were whole and only the
+# " - Alaska AI" brand tail was over. Every page leads with its search words,
+# so a title over the line gives up its brand tail first (a long one shortens
+# to " - Alaska AI", then goes), and never a word of the subject. The site name
+# still reaches the result through og:site_name and the WebSite schema.
+TITLE_MAX = 60
+BRAND_TAILS = (" - Alaska AI Docket", " - Alaska AI Bills",
+               " - Alaska Agencies and AI", " - Alaska AI video", " - Alaska AI")
+
+
+def fit_title(title):
+    if len(title) <= TITLE_MAX:
+        return title
+    for tail in BRAND_TAILS:
+        if title.endswith(tail):
+            core = title[:-len(tail)]
+            if tail != " - Alaska AI" and len(core) + len(" - Alaska AI") <= TITLE_MAX:
+                return core + " - Alaska AI"
+            return core
+    return title
+
+
 def page(title, desc, body, prefix, active, today, site_url, path, og_image="og.png",
          og_size=(1200, 630), ld=None, crumbs=None, noindex=False,
          extra_css="", extra_js="", extra_head="", og_type="website", og_title=None):
@@ -5821,6 +5849,8 @@ def page(title, desc, body, prefix, active, today, site_url, path, og_image="og.
     # Relative url() in CSS resolves against the stylesheet, not the document,
     # and site.css sits at the root beside fonts/, so FONTPREFIX is empty there.
     canonical = f"{site_url}/{path}"
+    og_title = og_title or title
+    title = fit_title(title)
     og_url = og_image if og_image.startswith("http") else f"{site_url}/{og_image}"
     blocks = []
     if ld:
@@ -5835,7 +5865,6 @@ def page(title, desc, body, prefix, active, today, site_url, path, og_image="og.
     # and Discover and Top Stories favour pages that allow the large image.
     robots_html = ('<meta name="robots" content="noindex,follow">\n' if noindex else
                    '<meta name="robots" content="max-image-preview:large,max-snippet:-1,max-video-preview:-1">\n')
-    og_title = og_title or title
     preload = "".join(
         f'<link rel="preload" href="{prefix}fonts/{f}" as="font" type="font/woff2" crossorigin>'
         for f in ("fraunces.woff2", "manrope.woff2", "jbmono-md.woff2"))
@@ -6209,6 +6238,7 @@ def _search_titles():
 def load_runs():
     out = []
     search_titles = _search_titles()
+    search_descs = _search_descriptions()
     for d in sorted((REPO / "runs").iterdir(), reverse=True):
         if not d.is_dir():
             continue
@@ -6241,6 +6271,8 @@ def load_runs():
             "hook": house(caption.split("\n")[0].strip()),
             "search_title": house(str(copy.get("search_title")
                                       or search_titles.get(d.name) or "")).strip(),
+            "search_description": str(copy.get("search_description")
+                                      or search_descs.get(d.name) or "").strip(),
             "caption": caption,
             "first_comment": copy.get("first_comment", ""),
             "summary": copy.get("deck_summary_line", ""),
@@ -6376,6 +6408,49 @@ def _desc_clip(text, limit=155, fallback=None):
         if alt.endswith((".", "?", "!")):
             return alt
     return cut
+
+
+# SEARCH DESCRIPTIONS (SEO audit, December 6th, 2026). Five article pages
+# published a meta description under 60 characters, the snippet Google shows
+# under the title. "24 days." was one. A run may carry `search_description` in
+# copy.json, older runs read config/search_descriptions.json by date, and every
+# other run builds one from the story line, extended by the hook when the story
+# line alone is a fragment.
+SEARCH_DESCRIPTIONS_FILE = REPO / "config" / "search_descriptions.json"
+DESC_FLOOR = 100   # what an extended description aims for
+DESC_SHORT = 60    # below this a description is a fragment and gets extended
+
+
+def _search_descriptions():
+    try:
+        return json.loads(SEARCH_DESCRIPTIONS_FILE.read_text())
+    except Exception:
+        return {}
+
+
+def deck_description(r, limit=155):
+    own = house(str(r.get("search_description") or "")).strip()
+    if own:
+        return _desc_clip(own, limit)
+    story, hook = r.get("story") or "", r.get("hook") or ""
+    base = _desc_clip(story or r.get("summary") or hook, limit, fallback=hook)
+    if len(base) >= DESC_SHORT:
+        return base
+    best = base
+    # A story line that runs long as one sentence can still end at a clause.
+    t = " ".join(story.split())
+    if len(t) > limit:
+        k = max(t.rfind(", ", 0, limit), t.rfind(" while ", 0, limit))
+        if k >= DESC_FLOOR - 10:
+            best = t[:k].rstrip(" ,") + "."
+    # A fragment of a story line reads better with the hook after it.
+    if len(best) < DESC_FLOOR and hook:
+        lead = best if best.endswith((".", "?", "!")) else (story if len(story) <= limit else "")
+        if lead and hook not in lead:
+            combo = _desc_clip(lead + " " + hook, limit, fallback=lead)
+            if len(combo) > len(best) and combo.endswith((".", "?", "!")):
+                best = combo
+    return best
 
 
 def _alt_clip(text, limit=160):
@@ -7233,6 +7308,37 @@ def pretty_date(iso):
     return out
 
 
+def pretty_date_year(iso):
+    """pretty_date with the year always on it. For the one date that has to
+    stand alone, an article's publication date: a reader arriving from a search
+    a year on has no other way to tell when the story ran (SEO audit, December
+    6th, 2026). Inside running copy the owner's 2026-09-11 rule still drops it."""
+    d = ddate.fromisoformat(iso)
+    return f"{MONTH_FULL[d.month - 1]} {ordinal(d.day)}, {d.year}"
+
+
+def _alaska_offset(d):
+    """UTC offset of America/Anchorage on date d, computed rather than read
+    from tzdata so every builder gets the same answer. Daylight time runs from
+    the second Sunday of March to the first Sunday of November."""
+    def nth_sunday(month, n):
+        first = ddate(d.year, month, 1)
+        return first + timedelta(days=(6 - first.weekday()) % 7 + 7 * (n - 1))
+    return "-08:00" if nth_sunday(3, 2) <= d < nth_sunday(11, 1) else "-09:00"
+
+
+def edition_time(iso):
+    """An article's datePublished, with its time and zone (SEO audit, December
+    6th, 2026). A run records its date and no clock time, so this is the
+    edition stamp, the moment the nightly routine starts work on that date's
+    edition (06:05 UTC the next morning, which is the run date's evening in
+    Anchorage). The article goes live within hours of it, never before."""
+    d = ddate.fromisoformat(iso)
+    off = _alaska_offset(d)
+    hh = 6 + 24 - (8 if off == "-08:00" else 9)
+    return f"{iso}T{hh:02d}:05:00{off}"
+
+
 # ---------- pages ----------
 
 def home_page(today, site_url, docket, runs, gas_series=(), gas_model=None,
@@ -7521,7 +7627,7 @@ width="960" height="480" alt="" aria-hidden="true" loading="lazy" decoding="asyn
                      f"{esc(pretty_date(nearest['date']))}. ")
     body = f"""<div class="hero heroanim">
 {news_headlines.markup(today.isoformat())}
-<h1>AI is coming <em>north</em></h1>
+<h1>Alaska <em>AI news</em></h1>
 <p class="tag">Every AI decision in Alaska and the source behind it.</p>
 <div class="ctarow">
   <a class="cta gold" href="docket/">DOCKET</a>
@@ -9080,7 +9186,7 @@ carries the same sources the decisions do.</p>
                         "acceptedAnswer": {"@type": "Answer", "text": a}}
                        for q, a, _ in qa],
     }
-    return page("Questions - AI infrastructure in Alaska, answered from the record",
+    return page("Alaska AI Infrastructure Questions, Answered from the Record",
                 "Who decides whether AI data centers get built in Alaska, which "
                 "comment windows are open, and where the projects are. Answered from "
                 "a sourced daily record.",
@@ -9202,13 +9308,24 @@ Licensed {DATA_LICENSE_LABEL}.</p>"""
 def deck_page(today, site_url, r, beats=(), related=()):
     alts = slide_alts(r)
     n_slides, deck_title = r["slides"], r["title"]
-    slides = "".join(
-        f'<img src="{RAW}/runs/{r["date"]}/slide-{i:02d}.webp" width="1080" height="1350" '
-        f'alt="{esc(alts.get(i) or f"{deck_title}, slide {i} of {n_slides}")}"'
-        # The story now leads the page, so slide one is no longer the first
-        # thing a reader sees and should not outbid the text for bandwidth.
-        + ('' if i == 1 else ' loading="lazy"') + ' decoding="async">'
-        for i in range(1, n_slides + 1))
+    web = r.get("web") or {}
+    web_slides = web.get("slides") or set()
+
+    def slide_img(i):
+        full = f"{RAW}/runs/{r['date']}/slide-{i:02d}.webp"
+        # A web-weight copy from this domain when web_images.py made one
+        # (about 45 KB against up to 1.2 MB), and the full slide for the
+        # lightbox. No srcset: the gallery box is at most 430 CSS px, so 864 px
+        # is 2x on a desktop and 3x on a phone, and a srcset would hand a 3x
+        # phone the 2160 px original for the last fraction of a pixel.
+        src = (f'src="slide-{i:02d}.webp" data-full="{full}"'
+               if i in web_slides else f'src="{full}"')
+        return (f'<img {src} width="1080" height="1350" '
+                f'alt="{esc(alts.get(i) or f"{deck_title}, slide {i} of {n_slides}")}"'
+                # The story now leads the page, so slide one is no longer the first
+                # thing a reader sees and should not outbid the text for bandwidth.
+                + ('' if i == 1 else ' loading="lazy"') + ' decoding="async">')
+    slides = "".join(slide_img(i) for i in range(1, n_slides + 1))
     story = caption_paragraphs(r)
     # The story is the article, so it comes first and it is set for reading
     # (owner, December 5th, 2026). It used to sit under nine full-height slides,
@@ -9232,11 +9349,16 @@ def deck_page(today, site_url, r, beats=(), related=()):
     claims_block, n_claims = claims_html(r, site_url)
     claims_html_block = (f'<h2>What we verified</h2>\n{claims_block}' if claims_block else "")
     read_chip = f' &middot; {mins} MIN READ' if mins else ""
+    # The date carries its year and a machine-readable <time>, and the page
+    # names who made it (SEO audit, December 6th, 2026). Google reads both
+    # when it decides what a news result is and whether to trust it.
+    published = edition_time(r["date"])
     body = f"""<article class="art">
 <div class="hero arthead">
-<div class="chip kind">{esc(pretty_date(r['date'])).upper()}{read_chip}</div>
+<div class="chip kind"><time datetime="{published}">{esc(pretty_date_year(r['date'])).upper()}</time>{read_chip}</div>
 <h1>{esc(r['title'])}</h1>
 <p class="tag">{esc(r['hook'])}</p>
+<p class="byline"><a href="../../about/" rel="author">Built by Talon</a></p>
 </div>
 {story_html}
 <h2>The deck</h2>
@@ -9264,18 +9386,28 @@ def deck_page(today, site_url, r, beats=(), related=()):
     body += related_block(related, "../../")
     body += beat_line(beats, "../../", "This article is on")
     body += subscribe_html(compact=True)
+    # og.jpg, not the webp. LinkedIn, Slack and Facebook still handle WebP
+    # link previews inconsistently, and a deck whose card fails to render on
+    # LinkedIn defeats the point of the deck. The wide card from this domain
+    # when web_images.py made one, the portrait cover from the repo otherwise.
+    if web.get("og"):
+        og_image, og_size = f"archive/{r['date']}/og.jpg", (1200, 675)
+    else:
+        og_image, og_size = f"{RAW}/runs/{r['date']}/og.jpg", (1080, 1350)
+    og_abs = og_image if og_image.startswith("http") else f"{site_url}/{og_image}"
+    # A run is not edited after it ships (no run record carries a correction
+    # date), so the article was last modified when it was published.
     ld = {"@context": "https://schema.org", "@type": "NewsArticle",
-          "headline": r["title"], "datePublished": r["date"],
-          "dateModified": r["date"],
+          "headline": r["title"], "datePublished": published,
+          "dateModified": published,
           "description": (r.get("story") or r.get("summary") or r["hook"])[:300],
-          # og.jpg, not the webp. LinkedIn, Slack and Facebook still handle
-          # WebP link previews inconsistently, and a deck whose card fails to
-          # render on LinkedIn defeats the point of the deck.
-          "image": f"{RAW}/runs/{r['date']}/og.jpg",
+          "image": {"@type": "ImageObject", "url": og_abs,
+                    "width": og_size[0], "height": og_size[1]},
           "url": f"{site_url}/archive/{r['date']}/",
           "keywords": ", ".join(t.lstrip("#") for t in (r.get("hashtags") or [])[:8]),
           "publisher": {"@id": org_id(site_url)},
-          "author": {"@id": org_id(site_url)}}
+          "author": {"@type": "Person", "@id": f"{site_url}/about/#talon",
+                     "name": "Talon Sturgill", "url": f"{site_url}/about/"}}
     # The body an answer engine quotes, and the documents it can check us
     # against. citation[] is every distinct source the fact-checker actually
     # fetched for this deck, primary documents first, which is the whole
@@ -9299,9 +9431,9 @@ def deck_page(today, site_url, r, beats=(), related=()):
     search_title = r.get("search_title") or ""
     if search_title and search_title != r["title"]:
         ld["alternativeHeadline"] = search_title
-    return page(f"{search_title or r['title']} - Alaska AI", _desc_clip(r.get("story") or r.get("summary") or r["hook"], 155, fallback=r.get("hook")),
+    return page(f"{search_title or r['title']} - Alaska AI", deck_description(r),
                 body, "../../", "articles", today, site_url, f"archive/{r['date']}/",
-                og_image=f"{RAW}/runs/{r['date']}/og.jpg", og_size=(1080, 1350), ld=ld,
+                og_image=og_image, og_size=og_size, ld=ld,
                 og_title=f"{r['title']} - Alaska AI",
                 crumbs=[("Alaska AI", ""), ("Articles", "archive/"),
                         (r["title"], f"archive/{r['date']}/")],
@@ -9312,7 +9444,9 @@ def deck_page(today, site_url, r, beats=(), related=()):
                 og_type="article",
                 extra_head='<link rel="alternate" type="text/markdown" '
                            f'title="{esc(r["title"])} as Markdown" href="index.md">\n'
-                           f'<meta property="article:published_time" content="{esc(r["date"])}">\n'
+                           f'<meta property="article:published_time" content="{published}">\n'
+                           f'<meta property="article:modified_time" content="{published}">\n'
+                           '<meta property="article:author" content="Talon Sturgill">\n'
                            '<meta property="article:section" content="Alaska AI">\n')
 
 
@@ -10049,7 +10183,7 @@ every observation.</p>
           'stroke-dasharray="' + CIRC + '" stroke-dashoffset="' + CIRC + '"/></svg>' +
           '<b id="sw-pct">0%</b>' +
         '</div>' +
-        '<div class="sw-headtx"><h1 class="sw-h1">Deep scan running</h1>' +
+        '<div class="sw-headtx"><h2 class="sw-h1">Deep scan running</h2>' +
         '<p>Four specialist agents are on this one. They read your own public pages, hunt ' +
         'published results in your industry anywhere in the world, ladder every pocket to its ' +
         'lowest honest rung, then try to kill anything they can\\\'t source.</p>' +
@@ -10325,7 +10459,7 @@ every observation.</p>
     dropModal();
     hideHero();
     app.innerHTML = '<div class="sw-head" style="margin-top:6vh"><div class="sw-headtx">' +
-      '<h1 class="sw-h1">' + head + '</h1><p>' + msg + '</p>' +
+      '<h2 class="sw-h1">' + head + '</h2><p>' + msg + '</p>' +
       '<p class="fineprint"><a href="./">RUN IT AGAIN</a></p></div></div>';
   }
 
@@ -10640,7 +10774,8 @@ The docket and the articles live here. For the studio, start with
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "AboutPage", "url": f"{site_url}/about/",
          "name": "About Alaska AI",
-         "about": {"@id": org_id(site_url)}},
+         "about": {"@id": org_id(site_url)},
+         "mainEntity": {"@id": f"{site_url}/about/#talon"}},
         org_ld(site_url),
         {"@type": "Person", "@id": f"{site_url}/about/#talon",
          "name": "Talon Sturgill", "jobTitle": "Lead AI Engineer",
@@ -10649,7 +10784,7 @@ The docket and the articles live here. For the studio, start with
          "birthPlace": {"@type": "Place", "name": "Anchorage, Alaska"},
          "sameAs": ["https://www.linkedin.com/in/talonsturgill",
                                "https://github.com/Talonsturgill"]}]}
-    return page("About Alaska AI - An AI Studio and Daily AI Publication in Anchorage",
+    return page("About Alaska AI - AI News and an AI Studio in Anchorage",
                 "Alaska AI is a daily publication on Alaska's AI beat and an AI studio "
                 "in Anchorage, founded by Talon Sturgill. Every fact verified to its "
                 "source.",
@@ -11247,7 +11382,14 @@ def build(today, out_dir, site_url=None, domain="", run_date=None):
     for v in videos:                       # newest first, so the first wins
         video_for_date.setdefault(v["date"][:10], v["id"])
     related_for_run = related_stories(runs, topics_ledger, beats_for_run)
+    # Web-weight og cards and slides (scripts/web_images.py). Written only by
+    # a build into the repo's own docs/; any other build reads what docs/ has,
+    # so a scratch build emits the same pages as the real one.
+    docs_dir = REPO / "docs"
+    to_docs = out.resolve() == docs_dir.resolve()
+    web_have = web_images.ensure(docs_dir, runs, pretty_date_year, write=to_docs)
     for r in runs:
+        r["web"] = web_have.get(r["date"]) or {}
         r["watch_id"] = video_for_date.get(r["date"])
         pages[f"archive/{r['date']}/index.html"] = deck_page(
             today, site_url, r, beats_for_run.get(r["date"]) or [],

@@ -28,6 +28,8 @@ on:
       - "scripts/ask_pack.py"
       - "scripts/site_build.py"
       - "scripts/site_signoff.py"
+      - "scripts/seo_check.py"
+      - "scripts/web_images.py"
       - "scripts/power_panel.py"
       - "scripts/power_utility.py"
       - "scripts/docket_build.py"
@@ -48,6 +50,8 @@ on:
       - "scripts/ask_pack.py"
       - "scripts/site_build.py"
       - "scripts/site_signoff.py"
+      - "scripts/seo_check.py"
+      - "scripts/web_images.py"
       - "scripts/power_panel.py"
       - "scripts/power_utility.py"
       - "scripts/docket_build.py"
@@ -142,6 +146,9 @@ jobs:
         run: |
           python3 scripts/site_signoff.py --self-test
           python3 scripts/site_signoff.py --out docs --ci
+          pip install --quiet pytest
+          python3 -m pytest -q scripts/seo_check_test.py
+          python3 scripts/seo_check.py docs
 
       # The engine runs in a browser, so it is tested in one. Every catalogued
       # question is asked for real and the answer is read back out of the DOM.

@@ -267,7 +267,7 @@
       var lbimg = lb.querySelector('img'), lbcount = lb.querySelector('.count'), li = 0;
       function show(i){
         li = (i + imgs.length) % imgs.length;
-        lbimg.src = imgs[li].src;
+        lbimg.src = imgs[li].getAttribute('data-full') || imgs[li].src;
         lbimg.alt = imgs[li].alt;
         if (lbcount) lbcount.textContent = pad(li + 1) + ' / ' + pad(imgs.length);
       }

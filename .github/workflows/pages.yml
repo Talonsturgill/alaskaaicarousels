@@ -58,6 +58,15 @@ jobs:
       - uses: actions/configure-pages@v5
         with:
           enablement: true
+      # THE SEARCH GATE (SEO audit, 2026-12-06, "We have to be on the first
+      # page of Google"). scripts/seo_check.py fails on a page that lost what
+      # the audit fixed: its title, description or canonical, a single <h1>,
+      # an article's dated <time>, byline, Person author, zoned datePublished
+      # or 1200x675 og image, an indexable client proposal, or a sitemap url
+      # with no page. A failure stops the deploy before anything is uploaded,
+      # so the live site keeps its last good build. Standard library only.
+      - name: Search checks
+        run: python3 scripts/seo_check.py docs
       - uses: actions/upload-pages-artifact@v3
         with:
           path: docs
