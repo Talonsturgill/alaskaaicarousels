@@ -20,8 +20,8 @@
   "scoring": "done",
   "ship": "done",
   "upgrade": "done (weekly pass not due, no upgrades)",
-  "gmail": "pending",
-  "retro": "pending"
+  "gmail": "done",
+  "retro": "done"
  },
  "artifacts": {
   "wake": [
@@ -87,5 +87,31 @@
   "gaswatch_pagecheck": "gas watch page check: PASS",
   "cron_health": "CRON HEALTH: WARN, gaswatch.yml completion and steps fail on the same upstream CINGSA cell (cron_incidents.json). Every other scheduled workflow healthy.",
   "site_fixes": "none"
+ },
+ "status": "complete",
+ "social": {
+  "scheduled": [
+   "linkedin",
+   "instagram",
+   "facebook",
+   "youtube",
+   "threads",
+   "bluesky",
+   "pinterest",
+   "telegram"
+  ],
+  "failed": [
+   "tiktok (title over 90 characters)"
+  ],
+  "blocked": [
+   "x anchor and series 1 to 3 (10 of 10 in rolling 24 hours)"
+  ]
+ },
+ "lanes": {
+  "weekly_roundup": "not due",
+  "agency": "none, empty shortlist",
+  "velocity": "none, no story cleared the bar",
+  "comments": "1 reply sent (Facebook)",
+  "caption_audit": "7 fixed, 1 not editable (Threads), 1 false needs-writer (LinkedIn document title)"
  }
 }
