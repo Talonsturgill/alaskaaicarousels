@@ -27,16 +27,19 @@ THE RULE
   a scheduled event and is refused.
 
 THE FILE  out/<date>/candidates.json (velocity: out/velocity/<edition>/)
-  {"run_date": "YYYY-MM-DD",
-   "stories": [
-     {"id": "short-slug", "role": "lead" | "secondary" | "candidate",
-      "title": "one line",
-      "primary_event": {"kind": "filing", "date": "YYYY-MM-DD",
-                        "url": "https://primary.source/...",
-                        "what": "the dated action, one line"},
-      "new_development": {"kind": ..., "date": ..., "url": ..., "what": ...}
-     }, ...]}
-  `new_development` is optional. Exactly one story has role "lead".
+  The same finalists list scripts/beat_weight.py ranks, each entry carrying
+  its primary event too:
+  [{"id": "short-slug", "headline": "one line", ...beat_weight fields...,
+    "role": "lead" | "secondary" | "candidate",
+    "primary_event": {"kind": "filing", "date": "YYYY-MM-DD",
+                      "url": "https://primary.source/...",
+                      "what": "the dated action, one line"},
+    "new_development": {"kind": ..., "date": ..., "url": ..., "what": ...}},
+   ...]
+  {"run_date": ..., "stories": [...]} is read too. `new_development` is
+  optional, a missing role is "candidate", and exactly one entry has role
+  "lead". With --pool no lead is named yet: every entry is judged as a lead
+  would be, and the run ranks only the LEAD-ELIGIBLE ones.
 
 THE SCOUT CHECK  out/<date>/scouts/*.json, one file per scout, the scout's
   own JSON. A scout comes back FULL when it carries at least its beat's
@@ -49,7 +52,7 @@ THE SCOUT CHECK  out/<date>/scouts/*.json, one file per scout, the scout's
 
 Usage:
   python3 scripts/freshness_gate.py candidates --date 2026-12-05 \
-      --file out/2026-12-05/candidates.json [--write out/2026-12-05/freshness.json] [--json]
+      --file out/2026-12-05/candidates.json [--pool] [--write out/2026-12-05/freshness.json] [--json]
   python3 scripts/freshness_gate.py scouts --date 2026-12-05 --dir out/2026-12-05/scouts [--json]
   python3 scripts/freshness_gate.py feeds [--beat maritime]   (the scout feed list for a brief)
   python3 scripts/freshness_gate.py --self-test
@@ -185,7 +188,8 @@ def _describe(age):
 def judge(story, run_date):
     """One story's verdict: dict with ok, role, reasons, ages."""
     role = story.get("role", "candidate") if isinstance(story, dict) else None
-    sid = (story.get("id") or story.get("title") or "?") if isinstance(story, dict) else "?"
+    sid = (story.get("id") or story.get("headline") or story.get("title") or "?") \
+        if isinstance(story, dict) else "?"
     out = {"id": sid, "role": role, "ok": False, "reasons": []}
     if not isinstance(story, dict):
         out["reasons"].append("story is not an object")
@@ -241,19 +245,49 @@ def judge(story, run_date):
     return out
 
 
-def evaluate(doc, run_date):
-    """The whole file. Returns (code, report)."""
+def stories_of(doc):
+    """The finalists list (beat_weight's shape) or {"stories": [...]}."""
+    if isinstance(doc, list):
+        return doc
+    if isinstance(doc, dict) and isinstance(doc.get("stories"), list):
+        return doc["stories"]
+    return None
+
+
+def _with_role(story, role):
+    return dict(story, role=role) if isinstance(story, dict) else story
+
+
+def evaluate(doc, run_date, pool=False):
+    """The whole file. Returns (code, report). With pool, no lead is named
+    yet and every entry is judged as a lead would be."""
     report = {"run_date": run_date.isoformat(), "lead_days": LEAD_DAYS,
               "other_days": OTHER_DAYS, "verdict": "FAIL", "problems": [],
               "stories": []}
-    if not isinstance(doc, dict) or not isinstance(doc.get("stories"), list):
-        report["problems"].append('file must be {"run_date": ..., "stories": [...]}')
+    stories = stories_of(doc)
+    if stories is None:
+        report["problems"].append("file must be a list of finalists or "
+                                  '{"run_date": ..., "stories": [...]}')
         return 1, report
-    declared = doc.get("run_date")
+    declared = doc.get("run_date") if isinstance(doc, dict) else None
     if declared and parse_day(declared) != run_date:
         report["problems"].append("file run_date %s does not match --date %s"
                                   % (declared, run_date.isoformat()))
-    verdicts = [judge(s, run_date) for s in doc["stories"]]
+    if pool:
+        verdicts = [judge(_with_role(s, "lead"), run_date) for s in stories]
+        report["stories"] = verdicts
+        report["lead_eligible"] = [v["id"] for v in verdicts if v["ok"]]
+        report["rejected"] = [v["id"] for v in verdicts if not v["ok"]]
+        if not report["lead_eligible"]:
+            report["problems"].append("no finalist has a primary event within %d days"
+                                      % LEAD_DAYS)
+        if report["problems"]:
+            return 1, report
+        report["verdict"] = "PASS"
+        return 0, report
+    stories = [_with_role(s, "candidate") if isinstance(s, dict) and "role" not in s else s
+               for s in stories]
+    verdicts = [judge(s, run_date) for s in stories]
     report["stories"] = verdicts
     leads = [v for v in verdicts if v["role"] == "lead"]
     if len(leads) != 1:
@@ -387,12 +421,14 @@ def scout_feeds(beat=None, path=NEWS_SOURCES):
 
 def print_candidates(code, report):
     head = "FRESHNESS GATE: %s" % report["verdict"]
-    if code == 0:
+    if "lead_eligible" in report:
+        head += " (pool) -- lead-eligible: %s" % (", ".join(map(str, report["lead_eligible"])) or "none")
+    elif code == 0:
         lead = next(v for v in report["stories"] if v["role"] == "lead")
         head += " -- lead %s, primary event %s" % (lead["id"], _describe(lead["primary_event_age"]))
     print(head)
     for v in report.get("stories", []):
-        mark = "ok " if v["ok"] else "REJECT"
+        mark = ("LEAD-OK" if "lead_eligible" in report else "ok") if v["ok"] else "REJECT"
         age = v.get("primary_event_age")
         print("  %-6s %-9s %-40s %s" % (mark, v["role"], str(v["id"])[:40],
                                         "" if age is None else _describe(age)))
@@ -485,6 +521,16 @@ def self_test():
     ok(code == 1, "no lead fails")
     code, _ = evaluate(doc({"id": "a", "role": "lead", "primary_event": ev("2026-12-04", kind="vibes")}), run)
     ok(code == 1, "an unknown event kind fails")
+    # beat_weight's list shape, with and without roles.
+    finalists = [{"id": "old", "headline": "h", "editorial": 8, "primary_event": ev("2026-09-04")},
+                 {"id": "new", "headline": "h", "editorial": 7, "primary_event": ev("2026-12-03")}]
+    code, rep = evaluate(finalists, run, pool=True)
+    ok(code == 0 and rep["lead_eligible"] == ["new"], "the pool names who may lead")
+    ok(evaluate(finalists[:1], run, pool=True)[0] == 1, "a pool with no fresh finalist fails")
+    code, _ = evaluate([dict(finalists[0], role="lead"), finalists[1]], run)
+    ok(code == 1, "the list shape still refuses a stale lead")
+    code, _ = evaluate([finalists[0], dict(finalists[1], role="lead")], run)
+    ok(code == 0, "a stale unroled finalist is a rejected candidate, not fatal")
 
     # Scouts.
     def story(date, **kw):
@@ -544,6 +590,8 @@ def main(argv=None):
     c.add_argument("--date", required=True, help="the run's Anchorage date, YYYY-MM-DD")
     c.add_argument("--file", required=True)
     c.add_argument("--write", help="write the verdict JSON here")
+    c.add_argument("--pool", action="store_true",
+                   help="no lead named yet: list which finalists may lead")
     c.add_argument("--json", action="store_true")
     s = sub.add_parser("scouts")
     s.add_argument("--date", required=True)
@@ -578,7 +626,7 @@ def main(argv=None):
         print("FRESHNESS GATE: could not run, %s (%s). Fail closed: no lead is approved."
               % (a.file, type(e).__name__))
         return 2
-    code, report = evaluate(doc, run_date)
+    code, report = evaluate(doc, run_date, pool=a.pool)
     if a.write:
         Path(a.write).write_text(json.dumps(report, indent=1) + "\n")
     if a.json:

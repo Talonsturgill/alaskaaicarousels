@@ -88,6 +88,31 @@ class CandidateGate(unittest.TestCase):
             code, rep = fg.evaluate({"stories": [story]}, RUN)
             self.assertEqual(code, 1, story["id"])
 
+    def test_beat_weight_list_shape_and_pool(self):
+        finalists = [
+            {"id": "telligen-esa", "headline": "h", "editorial": 8.5, "verified": True,
+             "primary_event": ev("2026-09-04")},
+            {"id": "kucb-heating-oil", "headline": "h", "editorial": 7.0, "verified": True,
+             "primary_event": ev("2026-12-04", "launch")}]
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "candidates.json"
+            path.write_text(json.dumps(finalists))
+            code, out = run_cli("candidates", "--pool", "--date", "2026-12-05", "--file", str(path))
+            self.assertEqual(code, 0, out)
+            self.assertIn("lead-eligible: kucb-heating-oil", out)
+            finalists[0]["role"] = "lead"
+            path.write_text(json.dumps(finalists))
+            code, out = run_cli("candidates", "--date", "2026-12-05", "--file", str(path))
+            self.assertEqual(code, 1, out)
+            finalists[0]["role"], finalists[1]["role"] = "candidate", "lead"
+            path.write_text(json.dumps(finalists))
+            code, out = run_cli("candidates", "--date", "2026-12-05", "--file", str(path))
+            self.assertEqual(code, 0, out)
+        # beat_weight still ranks the same file.
+        import beat_weight
+        ranked = beat_weight.rank(finalists, RUN, table={}, lists={})
+        self.assertEqual(len(ranked), 2)
+
     def test_missing_file_fails_closed(self):
         code, out = run_cli("candidates", "--date", "2026-12-05", "--file", "/nonexistent/c.json")
         self.assertEqual(code, 2, out)

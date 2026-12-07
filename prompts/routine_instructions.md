@@ -1965,35 +1965,42 @@ potential (geometry/quantity/place the art can encode), (3) tangibility,
 (4) would an Alaskan send this to a coworker? Every criterion ranks only
 stories that already pass the five day rule.
 
-THE FRESHNESS GATE (owner, December 6th, 2026). Before the dedupe gate and
-before anything in Phase 5, write `out/<date>/candidates.json` with the lead,
-every story the deck will carry beside it (role `secondary`) and the
-runners-up (role `candidate`):
+THE FRESHNESS GATE (owner, December 6th, 2026). It runs twice on the same
+`out/<date>/candidates.json` that BEAT WEIGHT below ranks, and every entry in
+that list also carries its `primary_event` (and `new_development` when it has
+one):
 
-    {"run_date": "<date>", "stories": [
-      {"id": "<slug>", "role": "lead", "title": "<one line>",
-       "primary_event": {"kind": "<filing|vote|release|payment|launch|publication|award|decision|...>",
-                         "date": "YYYY-MM-DD", "url": "<the primary source>",
-                         "what": "<the dated action, one line>"},
-       "new_development": {...same fields, optional...}}, ...]}
+    "primary_event": {"kind": "<filing|vote|release|payment|launch|publication|award|decision|...>",
+                      "date": "YYYY-MM-DD", "url": "<the primary source>",
+                      "what": "<the dated action, one line>"}
 
 The date is the date of the action at the primary source, read there, never
 a news article's date when the article is a report about it, never a repost,
 an aggregator or a scout's summary. For an UPDATE the lead's primary event IS
-the new development, dated at its own primary source. Then run
+the new development, dated at its own primary source.
 
-    python3 scripts/freshness_gate.py candidates --date <date> \
-        --file out/<date>/candidates.json --write out/<date>/freshness.json
+1. Before ranking, run
+   `python3 scripts/freshness_gate.py candidates --pool --date <date> --file out/<date>/candidates.json`.
+   It prints which finalists may lead (LEAD-OK) and which may not (REJECT).
+   Only LEAD-OK finalists compete for the lead in BEAT WEIGHT's ranking. A
+   REJECT may still ride along as a secondary story if it is within 14 days.
+   Exit 1 means no finalist may lead: go back to the Phase 2 fallback ladder
+   for an event inside 5 days before ranking anything.
+2. After the pick, mark the chosen entry `"role": "lead"` and every story the
+   deck carries beside it `"role": "secondary"` in the same file, then run
 
-Exit 0 is the only way into Phase 5. Exit 1 on the lead means the lead is
-stale: pick the next candidate that passes, or go back to the Phase 2
-fallback ladder for an event inside 5 days. Never reframe a stale record as
-"what the record shows today"; with no new dated action it is background for
-a slide, not the story. Exit 1 on a secondary means drop it or find its new
-development. Exit 2 means the file is missing or malformed: fix it, never
-skip it. Copy both files into `runs/<date>/` with the run; `gate_status.py
---require` re-runs the check as the `freshness` row and fails the ship on a
-stale or missing lead.
+       python3 scripts/freshness_gate.py candidates --date <date> \
+           --file out/<date>/candidates.json --write out/<date>/freshness.json
+
+   Exit 0 is the only way into Phase 5. Exit 1 on the lead means it is
+   stale: take the next LEAD-OK finalist. Exit 1 on a secondary means drop
+   it or find its new development. Exit 2 means the file is missing or
+   malformed: fix it, never skip it.
+
+Never reframe a stale record as "what the record shows today". With no new
+dated action it is background for a slide, not the story. Copy both files
+into `runs/<date>/` with the run. `gate_status.py --require` re-runs the
+check as the `freshness` row and fails the ship on a stale or missing lead.
 
 BEAT WEIGHT (owner, December 6th, 2026). Score each finalist that passed the dedupe gate from 0
 to 10 on the four criteria above, then write them to `out/<date>/candidates.json` as
