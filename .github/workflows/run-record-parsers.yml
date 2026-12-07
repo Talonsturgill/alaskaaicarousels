@@ -31,6 +31,13 @@ on:
       - "scripts/critic_brief.py"
       - "scripts/dossier_check.py"
       - "knowledge/MACHINE_QUEUE.md"
+      - "scripts/freshness_gate.py"
+      - "scripts/freshness_gate_test.py"
+      - "scripts/gate_status.py"
+      - "scripts/beat_weight.py"
+      - "prompts/velocity_routine.md"
+      - ".claude/agents/scout.md"
+      - "config/news_sources.json"
       - ".github/workflows/run-record-parsers.yml"
   push:
     branches: [main]
@@ -50,6 +57,13 @@ on:
       - "scripts/critic_brief.py"
       - "scripts/dossier_check.py"
       - "knowledge/MACHINE_QUEUE.md"
+      - "scripts/freshness_gate.py"
+      - "scripts/freshness_gate_test.py"
+      - "scripts/gate_status.py"
+      - "scripts/beat_weight.py"
+      - "prompts/velocity_routine.md"
+      - ".claude/agents/scout.md"
+      - "config/news_sources.json"
       - ".github/workflows/run-record-parsers.yml"
   workflow_dispatch:
 
@@ -76,6 +90,11 @@ jobs:
 
       - name: Archived citations remain available without source fetches
         run: python tests/source_fetch_scope.py
+
+      - name: The five day rule holds (freshness gate, scout minimums, ship row, prompts)
+        run: |
+          python scripts/freshness_gate.py --self-test
+          python scripts/freshness_gate_test.py
 
       # The weekly machine pass (owner, 2026-10-02) reads the week's run records
       # through week_digest.py and runs when machine_due.py says so. Both read

@@ -876,6 +876,10 @@ of this overrides the three things CLAUDE.md says stop and ask.
    percent below ITS mean of 5.41; the rule is ten percent below what each surface ships.
 3. No two decks alike: the variety constraints in ledger/artwork.json are
    hard rules. No topic repeats per ledger/topics.json (30-day window).
+   Every story is fresh: the lead's primary event is within 5 days of the
+   run date, every other story within 14 days or carrying a new
+   development within 5 (owner, December 6th, 2026). `freshness_gate.py`
+   exit 1 on the lead means pick another lead, never reframe a stale one.
 4. Slides are bespoke code, planned by dossier before any code is written.
    The engine is a harness, not a template. NO placeholder ever ships.
 5. Machine gates (render QA, caption lint) must PASS; pixel critics and
@@ -1021,7 +1025,9 @@ of this overrides the three things CLAUDE.md says stop and ask.
   `create_draft` for delivery.
 - All run artifacts live in `out/<YYYY-MM-DD>/` during the run and are
   committed to `runs/<YYYY-MM-DD>/` at ship time.
-- Today = America/Anchorage date. Research window = last 10 days.
+- Today = America/Anchorage date. Research window = last 14 days for any
+  story and last 5 days for the lead (THE FIVE DAY RULE, Phase 2 and
+  Phase 4, enforced by `scripts/freshness_gate.py`).
 - IF THAT DATE IS ALREADY TAKEN, TAKE THE NEXT ONE (2026-08-19). A run that
   wakes late in the Anchorage evening can find `runs/<today>/` already holding
   a shipped deck, because the previous run took the same calendar day. That
@@ -1165,27 +1171,66 @@ files during a run.
 
 ## PHASE 2 — RESEARCH SWEEP (parallel)
 
-Spawn SIX `scout` subagents in parallel via the Task tool, one per beat,
-each with: the window, the audience summary from brand.yaml, seasonal
-notes, the ALREADY COVERED block printed by
+THE FIVE DAY RULE (owner, December 6th, 2026). Every story this publication
+tells is about something that happened in the last five days. The LEAD
+story's primary event, meaning the dated action at its primary source (a
+filing, a vote, a release, a payment, a launch, a publication, an award, a
+decision), falls within 5 days of the run date. Any other story falls within
+14 days unless it carries a new development dated within 5 days. A repost
+date, an aggregator's date or a scout's summary date never counts. No.133
+(2026-12-05) led on a September 4th Notice of Intent to Award and called it
+"timing honesty" in selection.md. That move is over: an old record with no
+new dated action is background, never the lead. `scripts/freshness_gate.py`
+enforces this twice, on the scouts' output here and on the candidate file
+before Phase 4, and `gate_status.py --require` carries it as the `freshness`
+row at ship.
+
+Spawn SIX `scout` subagents via the Task tool, one per beat, MARITIME AND
+SCIENCE FIRST. Send Beat A and Beat B in one message on their own, then the
+other four in the next message. Those two beats earn the most views (view
+scorecard 2026-12-05, maritime_arctic lift 1.83 over 10 posts and
+science_climate 1.59 over 38, against 0.30 for government_policy), so they
+start first, get the larger search allowance and owe the larger minimum.
+
+Each brief carries: the run date and both windows written out as dates (lead
+eligible on or after run date minus 5, any story on or after run date minus
+14), the audience summary from brand.yaml, seasonal notes, the ALREADY
+COVERED block printed by
 `python3 scripts/dedupe_check.py --scout-brief --date <date>` pasted verbatim
 (never a hand-cut list: No.96's cut each topic at 230 characters, lost No.87's
 Burgum clause, and three scouts returned No.87's story; the block prints every
-entry's entities and keywords in full), and its beat:
+entry's entities and keywords in full), its beat, its feeds from
+`python3 scripts/freshness_gate.py feeds --beat <key>` pasted verbatim, its
+search protocol below and its return minimum.
 
-- **Beat A — Power & compute:** data centers, grid, gas supply, AI energy
-  footprint in AK, broadband/fiber/satellite tied to AI workloads.
-- **Beat B — Research & Indigenous AI:** UAF/UAA/APU, IARC, Sealaska,
-  ANSEP, language models for Alaska Native languages, data sovereignty.
-- **Beat C — AI in the field:** fisheries, wildlife, climate/permafrost,
-  aviation, oil & gas, SAR, drones, autonomous vessels, mining.
-- **Beat D — Policy & money:** state/federal AI policy touching AK,
-  legislature, RCA, congressional delegation, grants, procurement,
+THE BEATS (key in brackets, used by the feeds list and the scout gate):
+
+- **Beat A — Maritime & Arctic [maritime] (runs first):** Coast Guard and
+  the Arctic District, icebreakers, uncrewed and autonomous vessels
+  (Saildrone and others), ports and harbors, Bering Sea and Aleutians,
+  Arctic shipping, the Alaska Marine Highway, fisheries technology at sea
+  (electronic monitoring, AI catch accounting, survey drones), NPFMC
+  actions, ocean observing (AOOS, NOAA), seabed mining, maritime safety and
+  search and rescue.
+- **Beat B — Science & climate [science] (runs first):** UAF, the
+  Geophysical Institute, IARC, ACUASI, UAA and APU research; USGS and the
+  Alaska Volcano Observatory; NOAA science; permafrost, sea ice, glaciers,
+  earthquakes, tsunamis, wildfire science; NSF awards to Alaska
+  institutions; Alaska Sea Grant; Indigenous science, language models for
+  Alaska Native languages and data sovereignty (Sealaska, ANSEP).
+- **Beat C — Power & compute [power]:** data centers, grid, gas supply, AI
+  energy footprint in AK, broadband, fiber and satellite tied to AI
+  workloads.
+- **Beat D — Policy & money [policy]:** state and federal AI policy touching
+  AK, legislature, RCA, congressional delegation, grants, procurement,
   defense contracts. Hand this scout the `candidates` from
   `ledger/agency_watch.json` (Phase 3.5 step 6) as leads: each is an Alaska
   state notice or checkbook payment that names AI, found by our own sweep
   and reported by nobody yet. A verified one is an original story, the
-  strongest kind this publication has.
+  strongest kind this publication has, and it still owes the five day rule:
+  the notice or payment itself must be dated inside the window, or the
+  scout must find a new dated action on it (an award, an amendment, a
+  payment, a vote).
   WHAT WE ALREADY COVERED (owner, December 2nd, 2026). Also hand this
   scout the output of `python3 scripts/coverage.py leads`. It joins every
   shipped deck, agency story and Dispatch video to the agency and bill
@@ -1194,36 +1239,84 @@ entry's entities and keywords in full), and its beat:
   SINCE are covered leads whose record or bill moved after the last story,
   usable only as an UPDATE. The uncovered leads are one input among many,
   never the slate, and never picked just because they are on the list.
-- **Beat E — Robotics & national-with-AK-teeth:** robotics deployments;
-  national/global AI stories whose CONCRETE Alaska impact is provable.
-- **Beat F — Community signal:** what Alaskans are actually discussing
-  about tech/AI — angles and salience only, not sole sourcing.
-  REDDIT IS NOT REACHABLE FROM THIS ENVIRONMENT and this beat used to be
-  specified around it, which guaranteed one of six scouts returned nothing
-  every run. Measured twice on 2026-08-29: WebFetch refuses www.reddit.com
-  and old.reddit.com outright ("unable to fetch from"), and a
-  `site:reddit.com` WebSearch returns results from everywhere except
-  Reddit. The reachable routes, in order:
-  (1) Hacker News through the Algolia API, which WebFetch reads fine and
-  which searches COMMENTS as well as stories:
-  `https://hn.algolia.com/api/v1/search_by_date?query=Alaska&tags=(story,comment)&hitsPerPage=20`
-  (swap `query` for the entity you are chasing; `search` instead of
-  `search_by_date` ranks by points).
-  (2) Letters, op-eds and comment threads at ADN, Alaska Beacon (via the
-  alaskapublic.org republication, see sources.yaml), Alaska Landmine, Must
-  Read Alaska, and the utility and borough newsletters.
-  (3) Public meeting testimony, which is the highest-quality community
-  signal this beat can get and is minuted: assembly, RCA and legislative
-  hearings carry named Alaskans saying what they think on the record.
-  If a route is dead, say so in `dead_ends` and move to the next one.
+- **Beat E — Field AI, robotics & national-with-AK-teeth [field]:**
+  aviation, drones on land, oil and gas, mining, wildlife, robotics
+  deployments, and national or global AI stories whose CONCRETE Alaska
+  impact is provable.
+- **Beat F — Community signal [community]:** what Alaskans are actually
+  discussing about tech and AI. Angles and salience only, never sole
+  sourcing, and a community story still needs a dated primary event to be
+  a candidate. REDDIT IS NOT REACHABLE FROM THIS ENVIRONMENT (WebFetch
+  refuses www.reddit.com and old.reddit.com, and a `site:reddit.com`
+  WebSearch returns results from everywhere except Reddit, measured twice on
+  2026-08-29). ADN and Alaska Public Media refuse a fetch too (2026-12-06,
+  see sources.yaml). The reachable routes, in order: (1) minuted public
+  testimony at assemblies, the RCA and legislative hearings, the
+  highest-quality community signal this beat can get; (2) letters and
+  op-eds in the Juneau Empire, Homer News and the Alaska Beacon feeds, the
+  Alaska Landmine and Must Read Alaska; (3) Hacker News through the Algolia
+  API, one query at most since it measured empty for Alaska on 2026-08-31:
+  `https://hn.algolia.com/api/v1/search_by_date?query=Alaska&tags=(story,comment)&hitsPerPage=20`.
+
+THE SEARCH PROTOCOL, the same three steps for every scout, written into
+every brief. A scout that skips a step has not searched.
+
+1. FEEDS FIRST, no search spent. WebFetch every feed on its list and keep
+   each item dated inside the 14 day window. Each item is a lead, never a
+   source: follow it to the primary document it reports on and date the
+   event there.
+2. THE PRIMARY SET. Run every query in the beat's primary set (14 for A and
+   B, 10 for C to F). Write each query as an entity plus an action plus the
+   month ("Coast Guard Arctic District December 2026", "NOAA Fisheries
+   Alaska rule December 2026"), never a bare topic. Vary phrasing across
+   outlet-specific, entity-specific and community wording.
+3. THE FALLBACK LADDER, only while the scout is below its minimum, in this
+   order until it reaches the minimum or its cap: (a) `site:` queries on
+   primary hosts (uscg.mil, noaa.gov, fisheries.noaa.gov, usgs.gov,
+   alaska.edu, nsf.gov, federalregister.gov, alaska.gov, akleg.gov);
+   (b) entity queries built from names in the feed items of step 1;
+   (c) the keyless primary routes in `config/sources.yaml` (the NSF awards
+   API, the Federal Register API, Legistar and CivicClerk), which cost
+   WebFetch calls and no searches; (d) last week's ledger entities from the
+   ALREADY COVERED block, searched for a NEW dated action only.
+
+SEARCH CAPS: Beat A and Beat B at most 30 WebSearch calls each, Beats C, D
+and E at most 20 each, Beat F at most 15. That is 135, which leaves about 65
+of the session's 200 for Phase 3, Phase 3.5 and Phase 12 (the budget note
+below explains why the cap is real).
+
+THE RETURN MINIMUM. Beat A and Beat B return at least 4 fresh candidates,
+Beats C to F at least 3. A fresh candidate carries a `primary_event` with
+`kind`, `date` (the date of the action at the primary source, never the
+article's date when the article is a report about it), `url` (the primary
+source) and `what`, and its event is inside the 14 day window, or it carries
+a `new_development` inside 5 days. A scout that cannot reach its minimum
+after the whole ladder returns what it has PLUS
+`"nothing_new": {"searched": N, "queries": [...every query it ran...],
+"statement": "searched N queries, found nothing new"}`, and N is at least
+12. It says so plainly; it never pads with stale or undated stories.
+
+Persist each scout's JSON verbatim to `out/<date>/scouts/<beat key>.json`
+as it lands, then run
+
+    python3 scripts/freshness_gate.py scouts --date <date> --dir out/<date>/scouts
+
+FULL and EMPTY_DECLARED pass. A THIN scout is re-briefed ONCE: spawn it again
+with the URLs it already holds, the queries it already ran and the fallback
+steps it skipped. A scout still THIN after its second pass is recorded in
+`automation_retro.md` with the gate's line and the run goes on. Exit 1 with
+"no lead can pass" means no scout found a single event inside 5 days: before
+Phase 3, run the fallback ladder yourself against the maritime and science
+feeds and the Phase 3.5 docket and agency watch queues for an event inside 5
+days. Never widen the windows.
 
 THE SEARCH BUDGET IS A REAL CEILING AND IT IS SPENT HERE. A session has 200
 WebSearch calls; six uncapped scouts take all of them, and the wall is silent
 from the showrunner's side because a scout that hits it simply returns thinner
-findings. GIVE EVERY SCOUT A CAP IN ITS BRIEF: **at most 25 WebSearch calls,
-then work by WebFetch against the URLs already in hand**, and say in the brief
-that the cap exists so later phases can still search. That leaves ~50 for the
-rest of the day, which is what Phase 3 (a new notice nobody has on file), Phase
+findings. GIVE EVERY SCOUT ITS CAP IN ITS BRIEF (**30 for Beats A and B, 20
+for C to E, 15 for F, then work by WebFetch against the URLs already in
+hand**), and say in the brief that the cap exists so later phases can still
+search. That leaves about 65 for the rest of the day, which is what Phase 3 (a new notice nobody has on file), Phase
 3.5 (a docket item with no primary URL yet) and Phase 12's frontier scan need.
 Evidence, dated: run No.40's six scouts exhausted the budget outright and its
 docket refresh ran entirely off URLs already in `ledger/docket.json`, and the
@@ -1252,8 +1345,8 @@ that gate rather than a visible one.
 RUN PHASE 1 BEFORE PHASE 2, ALWAYS, for the same reason: the craft refresh also
 searches, and No.40 got its craft refresh only by luck of ordering.
 
-`config/sources.yaml` carries a dated `refuses_automated_fetch` block: eight
-hosts that answer a bot with 403, each with the route around it where one is
+`config/sources.yaml` carries a dated `refuses_automated_fetch` block: the
+hosts that refuse an automated fetch (rechecked one by one on 2026-12-06), each with the route around it where one is
 known (the Beacon syndicates under Creative Commons and alaskapublic.org
 republishes most of it). It is a record, not a ban list, so try the source
 anyway; do not spend the run rediscovering the workaround, which two scouts did
@@ -1310,10 +1403,11 @@ the wrong field names, re-prompt it with `python scripts/claims_check.py
 --schema` and persist the corrected JSON. This gate exists because for 18
 runs nothing read the file closely enough to complain, and the record
 rendered empty on 14 of 18 decks without anyone noticing.
-If fewer than 2 stories survive: broaden the window to 21 days, rerun
-Phases 2-3 once (note the broadening for the email). If still starved,
-pick the strongest single story and plan a tighter 6-7 slide deck —
-honestly framed.
+If fewer than 2 stories survive: never broaden past the five day rule.
+Rerun the Phase 2 fallback ladder once for events inside 5 days, starting
+with the maritime and science feeds, and rerun Phase 3 on what it finds
+(note the rerun for the email). If still starved, pick the strongest single
+fresh story and plan a tighter 6-7 slide deck, honestly framed.
 
 ## PHASE 3.5 — DOCKET UPDATE (the public tracker)
 
@@ -1868,7 +1962,45 @@ never a reason to bend a fact, a source, a house rule, a platform norm or the po
 Pick the ONE story (or tightly-coupled story cluster) for this run's
 deck. The moved bills from Phase 3.55 are in the candidate pool. Criteria in order: (1) strongest concrete Alaska impact, (2) visual
 potential (geometry/quantity/place the art can encode), (3) tangibility,
-(4) would an Alaskan send this to a coworker?
+(4) would an Alaskan send this to a coworker? Every criterion ranks only
+stories that already pass the five day rule.
+
+THE FRESHNESS GATE (owner, December 6th, 2026). It runs twice on the same
+`out/<date>/candidates.json` that BEAT WEIGHT below ranks, and every entry in
+that list also carries its `primary_event` (and `new_development` when it has
+one):
+
+    "primary_event": {"kind": "<filing|vote|release|payment|launch|publication|award|decision|...>",
+                      "date": "YYYY-MM-DD", "url": "<the primary source>",
+                      "what": "<the dated action, one line>"}
+
+The date is the date of the action at the primary source, read there, never
+a news article's date when the article is a report about it, never a repost,
+an aggregator or a scout's summary. For an UPDATE the lead's primary event IS
+the new development, dated at its own primary source.
+
+1. Before ranking, run
+   `python3 scripts/freshness_gate.py candidates --pool --date <date> --file out/<date>/candidates.json`.
+   It prints which finalists may lead (LEAD-OK) and which may not (REJECT).
+   Only LEAD-OK finalists compete for the lead in BEAT WEIGHT's ranking. A
+   REJECT may still ride along as a secondary story if it is within 14 days.
+   Exit 1 means no finalist may lead: go back to the Phase 2 fallback ladder
+   for an event inside 5 days before ranking anything.
+2. After the pick, mark the chosen entry `"role": "lead"` and every story the
+   deck carries beside it `"role": "secondary"` in the same file, then run
+
+       python3 scripts/freshness_gate.py candidates --date <date> \
+           --file out/<date>/candidates.json --write out/<date>/freshness.json
+
+   Exit 0 is the only way into Phase 5. Exit 1 on the lead means it is
+   stale: take the next LEAD-OK finalist. Exit 1 on a secondary means drop
+   it or find its new development. Exit 2 means the file is missing or
+   malformed: fix it, never skip it.
+
+Never reframe a stale record as "what the record shows today". With no new
+dated action it is background for a slide, not the story. Copy both files
+into `runs/<date>/` with the run. `gate_status.py --require` re-runs the
+check as the `freshness` row and fails the ship on a stale or missing lead.
 
 BEAT WEIGHT (owner, December 6th, 2026). Score each finalist that passed the dedupe gate from 0
 to 10 on the four criteria above, then write them to `out/<date>/candidates.json` as

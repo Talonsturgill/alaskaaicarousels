@@ -28,6 +28,26 @@
     "alaska.edu": [
       "University of Alaska",
       "university"
+    ],
+    "juneauempire.com": [
+      "Juneau Empire",
+      "juneau-empire"
+    ],
+    "homernews.com": [
+      "Homer News",
+      "homer-news"
+    ],
+    "thecordovatimes.com": [
+      "The Cordova Times",
+      "cordova-times"
+    ],
+    "nomenugget.net": [
+      "The Nome Nugget",
+      "nome-nugget"
+    ],
+    "alaskaseagrant.org": [
+      "Alaska Sea Grant",
+      "university"
     ]
   },
   "first_party_groups": [
@@ -43,9 +63,152 @@
     "https://alaska-native-news.com/category/science/feed/",
     "https://www.datacenterdynamics.com/en/rss/",
     "https://www.sciencedaily.com/rss/top/technology.xml",
-    "https://www.uaf.edu/news/"
+    "https://www.uaf.edu/news/",
+    "https://www.ktoo.org/author/kucb/feed/",
+    "https://www.juneauempire.com/feed/",
+    "https://www.homernews.com/feed/",
+    "https://thecordovatimes.com/feed/",
+    "https://www.nomenugget.net/rss.xml",
+    "https://alaskaseagrant.org/feed/"
   ],
   "formats": {
     "https://www.uaf.edu/news/": "university-index"
-  }
+  },
+  "scout_feeds_spec": "Feeds the daily routine and the velocity lane read FIRST, before any WebSearch, with WebFetch, at the start of Phase 2 (routine_instructions.md, Beat routes). Each one was fetched live on the verified date and returned an item dated inside the last 14 days. collector true means scripts/news_headlines.py also reads it for the homepage strip, whose robots policy refuses any host that disallows GPTBot or ClaudeBot. Tried and failed on 2026-12-06, so not listed: adn.com and alaskajournal.com (robots refuse the fetch; the Journal now publishes as an ADN section), alaskapublic.org (robots disallow ClaudeBot and GPTBot, feed fetch refused; its statewide stories reach KTOO's feed), arctictoday.com (/feed/ serves the homepage, ?feed=rss2 refused by robots), arctic.noaa.gov/feed/ (newest item 2025-10-13), aoos.org/feed/ (newest item 2026-11-13), fisheries.noaa.gov, usgs.gov Alaska Science Center, saildrone.com, news.uscg.mil Arctic District and dvidshub.net USCGD17 (no feed found), volcanoes.usgs.gov AVO feeds (one undated item, and a CAP feed whose items carry no pubDate), gi.alaska.edu (no feed, rss.xml refused), nationalfisherman.com and fishermensnews.com (feed fetch refused).",
+  "scout_feeds": [
+    {
+      "url": "https://www.ktoo.org/author/kucb/feed/",
+      "outlet": "KUCB Unalaska via KTOO",
+      "beats": [
+        "maritime"
+      ],
+      "verified": "2026-12-06",
+      "newest_item_seen": "2026-12-04",
+      "collector": true,
+      "note": "Aleutians and Bering Sea fisheries, ports and hazards"
+    },
+    {
+      "url": "https://thecordovatimes.com/feed/",
+      "outlet": "The Cordova Times",
+      "beats": [
+        "maritime"
+      ],
+      "verified": "2026-12-06",
+      "newest_item_seen": "2026-12-04",
+      "collector": true,
+      "note": "Prince William Sound fisheries and the ferry system"
+    },
+    {
+      "url": "https://www.nomenugget.net/rss.xml",
+      "outlet": "The Nome Nugget",
+      "beats": [
+        "maritime",
+        "science"
+      ],
+      "verified": "2026-12-06",
+      "newest_item_seen": "2026-12-03",
+      "collector": true,
+      "note": "Bering Strait, Arctic shipping and seabed mining"
+    },
+    {
+      "url": "https://alaskaseagrant.org/feed/",
+      "outlet": "Alaska Sea Grant",
+      "beats": [
+        "science",
+        "maritime"
+      ],
+      "verified": "2026-12-06",
+      "newest_item_seen": "2026-12-04",
+      "collector": true,
+      "note": "UAF program; first party"
+    },
+    {
+      "url": "https://www.ktoo.org/feed/",
+      "outlet": "KTOO and Alaska Public Media statewide",
+      "beats": [
+        "maritime",
+        "science",
+        "power",
+        "policy",
+        "community",
+        "field"
+      ],
+      "verified": "2026-12-06",
+      "newest_item_seen": "2026-12-05",
+      "collector": true
+    },
+    {
+      "url": "https://alaskabeacon.com/feed/",
+      "outlet": "Alaska Beacon",
+      "beats": [
+        "policy",
+        "power",
+        "maritime",
+        "science"
+      ],
+      "verified": "2026-12-06",
+      "newest_item_seen": "2026-12-06",
+      "collector": false,
+      "note": "Full text in content:encoded. Robots disallow GPTBot and ClaudeBot, so the homepage collector never reads it; WebFetch reads it"
+    },
+    {
+      "url": "https://www.juneauempire.com/feed/",
+      "outlet": "Juneau Empire",
+      "beats": [
+        "policy",
+        "community",
+        "maritime"
+      ],
+      "verified": "2026-12-06",
+      "newest_item_seen": "2026-12-06",
+      "collector": true
+    },
+    {
+      "url": "https://www.homernews.com/feed/",
+      "outlet": "Homer News",
+      "beats": [
+        "maritime",
+        "power",
+        "community",
+        "field"
+      ],
+      "verified": "2026-12-06",
+      "newest_item_seen": "2026-12-06",
+      "collector": true,
+      "note": "Kenai Peninsula and Cook Inlet; shares opinion pieces with the Juneau Empire"
+    },
+    {
+      "url": "https://alaska-native-news.com/category/science/feed/",
+      "outlet": "Alaska Native News science",
+      "beats": [
+        "science"
+      ],
+      "verified": "2026-12-06",
+      "newest_item_seen": "2026-12-02",
+      "collector": true
+    },
+    {
+      "url": "https://www.akbizmag.com/feed/",
+      "outlet": "Alaska Business",
+      "beats": [
+        "power",
+        "policy",
+        "field"
+      ],
+      "verified": "2026-12-06",
+      "newest_item_seen": "2026-12-03",
+      "collector": true
+    },
+    {
+      "url": "https://www.uaf.edu/news/",
+      "outlet": "UAF news index (Geophysical Institute and IARC stories post here)",
+      "beats": [
+        "science"
+      ],
+      "verified": "2026-12-06",
+      "newest_item_seen": "2026-12-04",
+      "collector": true,
+      "note": "an HTML index, not RSS; dated cards"
+    }
+  ]
 }
