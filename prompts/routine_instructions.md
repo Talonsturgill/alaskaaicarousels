@@ -3603,8 +3603,8 @@ The checklist:
    sourced moves.
 10. **Coverage record** at alaskaaihq.com/coverage.json updated today, with no covered lead presented
     as new.
-11. **Bill tracker** at alaskaaihq.com/bills.json generated within 26 hours, and its index and bill
-    pages load.
+11. **Bill tracker** at alaskaaihq.com/bills.json generated within 26 hours with about 12 bills, and
+    its index and bill pages load.
 12. **View tracker.** The daily view scorecard refreshed in the last 26 hours with real per-post
     views, and the latest runs read it.
 13. **Music** (owner, December 3rd and 6th, 2026). The Pinterest film pin plays with no music, voice
@@ -3612,7 +3612,10 @@ The checklist:
     MacLeod track with its credit or a Lyria beat on its turn. Nothing is muted or copyright flagged,
     and the Alaska mail has no new Pinterest, Meta or YouTube copyright notice. A skipped Pinterest
     film pin gets its cause fixed so the next run posts.
-14. **Fresh tracks** (owner, December 5th, 2026). The newest Reel's track differs from the Reel before
+14. **Fresh tracks** (owner, December 5th, 2026). Reels (deck, agency story, weekly roundup, velocity)
+    draw from the 14 MacLeod tracks least recently played first, with the four old tracks only as
+    backup. Films never use a Reel-library track, and the weekly film keeps MacLeod with no Lyria.
+    The newest Reel's track differs from the Reel before
     it, no Lyria beat was reused, Lyria is on about one Reel in four and not every one, the newest
     film's track differs from the newest Reel's, no film reused a track from the prior 30 days, and
     every credit names the MacLeod track actually used. A run that fell back to a backup track, or a
@@ -3623,8 +3626,9 @@ The checklist:
     voice with captions, and the Pinterest copy has the voice with no music. If voice is `none`
     because no key was found, make `GEMINI_API_KEY` reach `scripts/deck_reel.py`. A misheard name
     gets its PRONOUNCE entry. A failing model call gets its error read and fixed.
-16. **Velocity posts.** All three of last night's posts landed on every platform with no failures, on
-    stories no other post told, each Reel with its voice and a non-repeating track, Pinterest silent,
+16. **Velocity posts.** All three of last night's posts, each a narrated Reel or standalone art with
+    copy written for each of the ten Alaska platforms, landed on every platform with no failures, on
+    stories no deck, film, agency story or earlier post told, each Reel with its voice and a non-repeating track, Pinterest silent,
     and X inside the live count by moving to a later free slot rather than failing.
 17. **Facebook music.** Each new Facebook video carries its music and voice. Search the Alaska mail
     and Upload-Post Facebook data for any new claim or Rights Manager notice. A new claim is reported
@@ -3633,6 +3637,22 @@ The checklist:
     gate and its read-back and follows the CAPTION GATE AND READ-BACK AUDIT section at the top, judged
     on the live caption as above. If a live post broke a rule, find why the gate or the read-back let
     it through and fix that.
+
+19. **Onslaught posts** (owner, December 6th, 2026; runs dated December 7th and 8th, 2026 only, then
+    skip this item). Five one-off posts on profile `alaska_ai`, as Upload-Post job ids (times UTC).
+    Carousels went to Instagram, Facebook, TikTok, LinkedIn, Threads and Bluesky, each with its own
+    Telegram and Pinterest job.
+    - A, Dec 6 17:15: carousel `ff099d0f7d2145b7ac92b982a31c9358`, telegram `0f58186a4f8f4e82bf84833d7a5c6459`, pinterest `5141c6d9937b476598f09851fcec0b79`
+    - C, Dec 6 20:15: carousel `fb96f3a33a2e45c0bad8b737e53c759e`, telegram `e795a3b55b034939aeb8bf5391cd00d0`, pinterest `2b3902f699a24d2f99266ceee44a89d4`
+    - D, Dec 6 23:45: carousel `8a7262e0f569444dabd013e1feaa1fdb`, telegram `c27fa8890dc2448e9d9c18246f9b99b6`, pinterest `0791d9074db242daa7097b376f7533ed`
+    - E, Dec 7 02:15: carousel `1b7c2c1981164cbaafc8aa3dc4ddb2ca`, telegram `29a531fcff244492a151d530b44ad8eb`, pinterest `937ef2f45767405f86d4405b355b0621`
+    - F, Dec 7 03:45: carousel `d62a93282d634a6196778acf55a1ceb1`, telegram `fb3041156da04d40a7651817026996c6`, pinterest `ac73aa26e68447758f1644a5c8a3e4a4`
+    - X: A `9cbf150464434b1587141eeebf090a7a` Dec 7 01:45, E `c2b3cb7969fa48bbbeabce4d4d41b35b` Dec 7 02:45, C `c0efd911a23e45cd96f63a804692147f` Dec 7 16:00, D `bdc70d80ed024b349e9d25e6c78407ab` Dec 7 17:00, F `e1ab7034333248208f14e15407b0ba30` Dec 7 19:30, and two older X posts moved to `7e6178a37c7740ff89b21a1bd2661f67` Dec 7 21:00 and `a8287ccfc76e4816ad4f9f5b0c79dd17` Dec 7 22:30.
+    Match each job to Upload-Post history by job id and confirm every platform shows success with a
+    post URL, the first comment or Telegram reply landed, and the live LinkedIn post carries the full
+    multi-paragraph text. A job still in the scheduled list more than 30 minutes after its time is a
+    miss. Report any miss with the post letter, platform and the error Upload-Post gave, and never
+    repost it by hand.
 
 **Fixing.** Anything broken gets fixed tonight, at its cause. Cut a fresh branch from the latest
 `main`, change only what the fix needs, push it, open a ready pull request and merge it once its
