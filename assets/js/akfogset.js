@@ -158,10 +158,10 @@
     // gate post and lamp at post 0
     var gp = posts()[0];
     var gate = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.13, 2.4, 12), mastM);
-    gate.position.set(gp.x, 1.2, gp.z); g.add(gate);
+    gate.position.set(gp.x, 1.2, gp.z); if (st.gate !== false) g.add(gate);
     var glass = new THREE.Mesh(new THREE.SphereGeometry(0.16, 16, 12),
       st.gateLamp ? new THREE.MeshBasicMaterial({ color: 0xffc72c, toneMapped: false }) : lampOff);
-    glass.position.set(gp.x, 2.55, gp.z); g.add(glass);
+    glass.position.set(gp.x, 2.55, gp.z); if (st.gate !== false) g.add(glass);
     // the instrument on its tripod, outside the fence
     if (st.instrument !== false) {
       var ix = W.instrument[0], iz = W.instrument[2];
