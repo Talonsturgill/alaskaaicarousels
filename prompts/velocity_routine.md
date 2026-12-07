@@ -68,18 +68,27 @@ live X count and the ledger. A refusal from it is a fix-and-retry, never a reaso
 
 The pool comes first from what this run already found, so the lane costs few searches.
 
+THE FIVE DAY RULE (owner, December 6th, 2026) holds here exactly as in the daily routine's Phase 2
+and Phase 4. Each velocity post is its own lead, so its story's primary event, the dated action at
+its primary source (a filing, a vote, a release, a payment, a launch, a publication), falls within
+5 days of the Alaska date. A runner-up the deck set aside, a tracker lead or a story the site told
+before qualifies only through a new dated action inside those 5 days, and then that action is the
+primary event. A repost date, an aggregator's date or a summary date never counts.
+
 - Tonight's `runs/<Alaska date>/selection.md` (Runner-up and Considered and set aside) and the
   run's merged scout findings. Most set-aside stories were dropped for the deck's needs (visual
   depth, an update too soon), not because they were not news. A story set aside for "no AI
   element" stays out.
 - `python3 scripts/coverage.py leads` for tracker leads nobody told yet, and the agency lane's
   `passed` entries are out.
-- Then one fresh sweep for the last 72 hours: at most 12 WebSearch calls in total for this lane,
-  then WebFetch against the URLs in hand (the daily routine's search budget note explains why).
-  Use `python3 scripts/fetch_pdf_text.py <url>` for PDFs. Good routes: ADN, Alaska Beacon, Alaska
-  Public Media, KTOO, Alaska Journal of Commerce, Must Read Alaska, Juneau Empire, Fairbanks
-  Daily News-Miner, the University of Alaska news pages, state and borough press releases, USGS
-  and NOAA Alaska pages, the Alaska delegation's releases.
+- Then one fresh sweep for the last 72 hours: first WebFetch every feed that
+  `python3 scripts/freshness_gate.py feeds` prints (maritime and science first, they earn the most
+  views), then at most 12 WebSearch calls in total for this lane, then WebFetch against the URLs in
+  hand (the daily routine's search budget note explains why). Use
+  `python3 scripts/fetch_pdf_text.py <url>` for PDFs. Good routes beyond the feeds: Must Read
+  Alaska, Fairbanks Daily News-Miner, state and borough press releases, USGS and NOAA Alaska pages,
+  the Coast Guard Arctic District newsroom, the Alaska delegation's releases. ADN and Alaska Public
+  Media refuse a fetch (config/sources.yaml), so read the primary source their story names.
 
 Rank by (1) concrete Alaska impact, (2) freshness, (3) how well it can look and sound, and (4)
 would an Alaskan send it to a coworker. Then weigh the beat (owner, December 6th, 2026). Score the
@@ -99,7 +108,12 @@ edition to make. Fewer than three good stories is fine: make what holds up and l
 with why. Never pad with a weak story.
 
 Write `out/velocity/<edition>/pick.md`: the story in two lines, why it wins, primary source,
-format choice and why.
+format choice and why. Then write `out/velocity/<edition>/candidates.json` in the daily routine's
+Phase 4 shape with that story as the one `lead` (its `primary_event` kind, date, url and what) and
+run `python3 scripts/freshness_gate.py candidates --date <Alaska date> --file
+out/velocity/<edition>/candidates.json --write out/velocity/<edition>/freshness.json`. Exit 0 is the
+only way into Phase 2. Exit 1 means the story is stale: pick another or make fewer editions and
+log `partial`. Never pad with a stale story.
 
 ## Phase 2 — Claims (fast, per story)
 

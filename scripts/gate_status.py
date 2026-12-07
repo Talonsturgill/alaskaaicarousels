@@ -607,6 +607,51 @@ def ledger_guard_row(rows):
         rows.add("ledger_guard", "FAIL", out[0][:140])
 
 
+# The five day rule (owner, December 6th, 2026) binds runs dated from here on.
+# An older run has no candidates.json and was never asked for one, so its row
+# reads n/a rather than failing a re-derivation of an archived run.
+FRESHNESS_SINCE = "2026-12-06"
+
+
+def freshness_row(rows, run):
+    """Is the lead about something that happened in the last five days?
+
+    Re-runs scripts/freshness_gate.py on the run's candidates.json rather than
+    trusting a stored verdict, so a lead edited after Phase 4 is judged as it
+    ships. No.133 led on a September 4th notice; this row is why that cannot
+    ship again."""
+    m = re.search(r"(\d{4}-\d{2}-\d{2})", run.resolve().name)
+    run_date = m.group(1) if m else None
+    if run_date is None:
+        st, _ = load_json(run / "run_state.json")
+        run_date = (st or {}).get("run_date") if isinstance(st, dict) else None
+    cand = run / "candidates.json"
+    if not cand.exists():
+        if run_date and run_date < FRESHNESS_SINCE:
+            rows.add("freshness", "n/a", "run predates the five day rule (%s)" % FRESHNESS_SINCE)
+        else:
+            rows.absent("freshness", "candidates.json missing; Phase 4 writes it and "
+                        "runs freshness_gate.py before the directors room")
+        return
+    try:
+        sys.path.insert(0, str(REPO / "scripts"))
+        import freshness_gate as fg
+        day = fg.parse_day(run_date or "")
+        if day is None:
+            rows.add("freshness", "FAIL", "cannot tell the run date from %s" % run)
+            return
+        code, rep = fg.evaluate(json.loads(cand.read_text()), day)
+    except Exception as e:  # a blind check is not a pass
+        rows.add("freshness", "FAIL", "could not run the freshness gate (%s)" % type(e).__name__)
+        return
+    if code == 0:
+        lead = next(v for v in rep["stories"] if v["role"] == "lead")
+        rows.add("freshness", "PASS", "lead %s, primary event %d day(s) old; %d rejected"
+                 % (str(lead["id"])[:40], lead["primary_event_age"], len(rep["rejected"])))
+    else:
+        rows.add("freshness", "FAIL", "; ".join(rep["problems"])[:160])
+
+
 def docket_dates_row(rows):
     """Repo-level like scanner_sync: the run rebuilds docs/ from the ledger
     Phase 3.5 just edited, so a date rendered into the wrong slot ships with
@@ -1440,6 +1485,7 @@ def main():
     bespoke_row(rows, run)
     scanner_sync_row(rows)
     ledger_guard_row(rows)
+    freshness_row(rows, run)
     docket_dates_row(rows)
     gas_watch_row(rows)
     gas_watch_live_row(rows, run)

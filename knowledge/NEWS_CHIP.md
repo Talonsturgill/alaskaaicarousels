@@ -48,7 +48,9 @@ verified article archive.
 ## Sources and operation
 
 config/news_sources.json names permitted source hosts and source formats. The inputs include
-KTOO, Alaska Business, Alaska Native News, Data Center Dynamics, ScienceDaily and UAF. Bounded
+KTOO (with its KUCB Unalaska feed), Alaska Business, Alaska Native News, Data Center Dynamics,
+ScienceDaily, UAF, the Juneau Empire, Homer News, The Cordova Times, The Nome Nugget and Alaska
+Sea Grant. Its scout_feeds list is the daily routine's research input, not this strip's. Bounded
 RSS pagination covers more of the smaller local publishing cycle. UAF's official news index
 supplies only each card's title, date and short excerpt. Article pages are never fetched. A
 day-only university date is stored at midnight in America/Anchorage. No model rewrites copy.
