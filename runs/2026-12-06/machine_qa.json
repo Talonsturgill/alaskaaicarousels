@@ -1,0 +1,128 @@
+{
+  "slides": [
+    {
+      "file": "slide-01.html",
+      "fails": [],
+      "warns": [],
+      "contacts": [
+        "'the data hall on the lit snow': shadow L* 43.3 vs ground L* 58.8, dL 15.5 at 432w"
+      ],
+      "fits": [
+        "hl '12 data center topicsthe new law letsAlaska ' fits 3/3 lines at 117.5px"
+      ]
+    },
+    {
+      "file": "slide-02.html",
+      "fails": [],
+      "warns": [],
+      "contacts": [
+        "'the gate post on the lit snow': shadow L* 11.0 vs ground L* 74.6, dL 63.6 at 432w"
+      ],
+      "motifs": [
+        "'the gold gate lamp, lit': canvas 55.4 dE, page 55.4 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "fits": [
+        "hl 'The law is signed.Now a 180 day clock runs.' fits 2/3 lines at 83.5px"
+      ]
+    },
+    {
+      "file": "slide-03.html",
+      "fails": [],
+      "warns": [],
+      "motifs": [
+        "'the twelve station ring': canvas 72.3 dE, page 71.7 dE, 88% of its rect is clear of opaque DOM (div.st stands on the rest)"
+      ],
+      "fits": [
+        "hl 'The twelve topics,in the law's own order' fits 2/2 lines at 61.5px"
+      ],
+      "asserts": [
+        "'twelve stations, one disc each' holds: 12 vs 12 marks, counted over 12 declared marks (within 0)",
+        "'twelve stations, one disc each': 12 mark centres probed at r=14px, cohort median 77.8 dE, all present (weakest 75.6 dE)"
+      ]
+    },
+    {
+      "file": "slide-04.html",
+      "fails": [],
+      "warns": [],
+      "motifs": [
+        "'the four toolkit tags on the gold cord': canvas 78.4 dE, page 100.4 dE, 72% of its rect is clear of opaque DOM (div.tag stands on the rest)"
+      ],
+      "fits": [
+        "hl 'Written in plain English,for officials who a' fits 2/2 lines at 75.5px"
+      ]
+    },
+    {
+      "file": "slide-05.html",
+      "fails": [],
+      "warns": [],
+      "contacts": [
+        "'the data hall on the lit snow': shadow L* 55.5 vs ground L* 73.6, dL 18.1 at 432w"
+      ],
+      "motifs": [
+        "'the open door and its warm spill': canvas 62.6 dE, page 62.6 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "fits": [
+        "hl 'Ask, and the EnergyDepartment can requestthe' fits 3/3 lines at 77.5px"
+      ]
+    },
+    {
+      "file": "slide-06.html",
+      "fails": [],
+      "warns": [],
+      "motifs": [
+        "'the cyan instrument outside the fence': canvas 60.9 dE, page 63.4 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "fits": [
+        "hl 'It can't say yes.It can't say no.' fits 2/2 lines at 103.5px"
+      ]
+    },
+    {
+      "file": "slide-07.html",
+      "fails": [],
+      "warns": [],
+      "motifs": [
+        "'lantern C, the one gold mark': canvas 58.9 dE, page 59.8 dE, 83% of its rect is clear of opaque DOM (div.abs stands on the rest)",
+        "'the stippled transformer': canvas 72.9 dE, page 74.0 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "fits": [
+        "hl 'One question alreadyhas a federal answer' fits 2/2 lines at 75.5px"
+      ]
+    },
+    {
+      "file": "slide-08.html",
+      "fails": [],
+      "warns": [
+        "top-loaded composition: the bottom third carries 76% of this slide's own average craft density (top 19% / mid 39% / bottom 19% of cells carrying craft) -- the dead lower zone. Extend the anchor, run the annotation furniture down, or move the mass; do not answer it with a bigger quiet zone"
+      ],
+      "motifs": [
+        "'the pad, one gold point': canvas 50.3 dE, page 50.6 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "fits": [
+        "hl 'Fairbanks has a data centervote on the calen' fits 2/2 lines at 75.5px"
+      ]
+    },
+    {
+      "file": "slide-09.html",
+      "fails": [],
+      "warns": [],
+      "contacts": [
+        "'the gate post in its lit pool': shadow L* 15.1 vs ground L* 69.1, dL 54.0 at 432w"
+      ],
+      "motifs": [
+        "'the gate lamp, lit gold': canvas 97.9 dE, page 97.6 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "fits": [
+        "hl 'Send this to the person in your town who vot' fits 3/4 lines at 85.5px"
+      ]
+    }
+  ],
+  "fails": 0,
+  "warns": 1,
+  "verdict": "WARN",
+  "reuse": {
+    "limit": 3,
+    "recorded": 9,
+    "helpers": [],
+    "functions": []
+  }
+}

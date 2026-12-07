@@ -3172,6 +3172,22 @@
       "evidence": "No.133 05: lit material read ochre, emissive read orange, MeshBasicMaterial toneMapped false read #FFC72C",
       "confidence": 0.65,
       "last_confirmed": "2026-12-05"
+    },
+    {
+      "id": "shared-set-module-for-one-place-decks",
+      "learned": "2026-12-06",
+      "instinct": "WHEN NINE FRAMES FILM ONE PLACE, BUILD THE PLACE ONCE AS A SHARED MODULE (world coordinates, a camera helper, a state object per frame) and re-render every slide after each edit to it; frames that re-derive positions drift apart.",
+      "evidence": "No.134 akfogset.js: fence, ring, mast and instrument stayed consistent across 01, 02, 03, 05, 06 and 08; a module edit left stale renders until a full re-render",
+      "confidence": 0.6,
+      "last_confirmed": "2026-12-06"
+    },
+    {
+      "id": "engraving-needs-lambert-spacing-not-a-grid",
+      "learned": "2026-12-06",
+      "instinct": "ENGRAVED SOLIDS READ AS WIREFRAME WHEN THE HATCH IS A UNIFORM GRID; space and weight the lines by a Lambert value (dense in the lee, open on the lit face) and never close them with horizontal rings.",
+      "evidence": "No.134 06 craft cycle: wrapping hatch on the posts read as mesh to the scorer; the flat-filled cyan instrument read as clip art",
+      "confidence": 0.55,
+      "last_confirmed": "2026-12-06"
     }
   ]
 }

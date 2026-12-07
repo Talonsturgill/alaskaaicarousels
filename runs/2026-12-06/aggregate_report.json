@@ -1,0 +1,83 @@
+{
+  "run_dir": "out/2026-12-06",
+  "render_report": "out/2026-12-06/render/render_report.json",
+  "aggregates_file": "out/2026-12-06/aggregates.json",
+  "detected": 7,
+  "declared": 7,
+  "detections": [
+    {
+      "slide": 1,
+      "kind": "count",
+      "fragment": "12 data center topics",
+      "at": 0,
+      "text": "12 data center topics the new law lets Alaska ask about",
+      "n": 12,
+      "subject": "data center topics"
+    },
+    {
+      "slide": 2,
+      "kind": "duration",
+      "fragment": "180 day",
+      "at": 25,
+      "text": "The law is signed. Now a 180 day clock runs.",
+      "n": 180,
+      "unit": "day"
+    },
+    {
+      "slide": 2,
+      "kind": "duration",
+      "fragment": "180 days",
+      "at": 7,
+      "text": "Within 180 days of enactment, the Energy Department must open a Data Center Community Assistance Program for State, local and Tribal governments. It answers on request.",
+      "n": 180,
+      "unit": "days"
+    },
+    {
+      "slide": 3,
+      "kind": "count",
+      "fragment": "twelve topics",
+      "at": 4,
+      "text": "The twelve topics, in the law's own order",
+      "n": 12,
+      "subject": "topics"
+    },
+    {
+      "slide": 4,
+      "kind": "duration",
+      "fragment": "180 days",
+      "at": 20,
+      "text": "Due within the same 180 days. It has to carry model questions on who pays for infrastructure, case studies from other communities and the tradeoffs of hosting one. The developer's own numbers are the harder part.",
+      "n": 180,
+      "unit": "days"
+    },
+    {
+      "slide": 7,
+      "kind": "count",
+      "fragment": "229 bars",
+      "at": 170,
+      "text": "Congress declared that data centers bear the full cost of their power and of the grid built for them. For sites that connect from enactment on, Federal Power Act section 229 bars shifting that cost to other customers. A state may give data centers their own rate class.",
+      "n": 229,
+      "subject": "bars"
+    },
+    {
+      "slide": 8,
+      "kind": "duration",
+      "fragment": "18 months",
+      "at": 132,
+      "text": "The borough planning commission backed the mayor's moratorium on large data center permits and recommended stretching it from 12 to 18 months. The Assembly is expected to vote January 14th, according to Alaska's News Source.",
+      "n": 18,
+      "unit": "months"
+    }
+  ],
+  "not_rederived": [
+    {
+      "slide": 7,
+      "text": "Federal Power Act section 229 bars shifting that cost to other customers.",
+      "note": "229 is a section number of the Federal Power Act (C27), an address, not a count of bars"
+    }
+  ],
+  "subsets": [],
+  "fails": [],
+  "warns": [],
+  "verdict": "PASS"
+}

@@ -1,0 +1,46 @@
+{
+ "run_date": "2026-12-06",
+ "lead_days": 5,
+ "other_days": 14,
+ "verdict": "PASS",
+ "problems": [],
+ "stories": [
+  {
+   "id": "hr2347-signed-community-assistance",
+   "role": "lead",
+   "ok": true,
+   "reasons": [],
+   "primary_event_age": 3,
+   "new_development_age": 3
+  },
+  {
+   "id": "aidea-board-handoff",
+   "role": "candidate",
+   "ok": true,
+   "reasons": [],
+   "primary_event_age": 2
+  },
+  {
+   "id": "unalaska-tsunami-wea",
+   "role": "candidate",
+   "ok": true,
+   "reasons": [],
+   "primary_event_age": 5
+  },
+  {
+   "id": "legislature-westlaw-cocounsel",
+   "role": "candidate",
+   "ok": true,
+   "reasons": [],
+   "primary_event_age": 6
+  }
+ ],
+ "rejected": [],
+ "eligible": [
+  "hr2347-signed-community-assistance",
+  "aidea-board-handoff",
+  "unalaska-tsunami-wea",
+  "legislature-westlaw-cocounsel"
+ ],
+ "lead": "hr2347-signed-community-assistance"
+}
