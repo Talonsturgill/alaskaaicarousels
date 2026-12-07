@@ -1,0 +1,143 @@
+{
+ "slug": "03-bering-two-million",
+ "seconds": 42.66,
+ "beats": [
+  {
+   "start": 0.2,
+   "vs": 0.5,
+   "ve": 7.65,
+   "end": 8.25
+  },
+  {
+   "start": 8.25,
+   "vs": 8.55,
+   "ve": 18.13,
+   "end": 18.73
+  },
+  {
+   "start": 18.73,
+   "vs": 19.03,
+   "ve": 27.17,
+   "end": 27.77
+  },
+  {
+   "start": 27.77,
+   "vs": 28.07,
+   "ve": 33.42,
+   "end": 34.02
+  },
+  {
+   "start": 34.02,
+   "vs": 34.32,
+   "ve": 38.81,
+   "end": 39.66
+  }
+ ],
+ "end_card_at": 39.66,
+ "voice": {
+  "voice": "Sulafat",
+  "model": [
+   "gemini-2.5-pro-preview-tts",
+   "gemini-3.1-flash-tts-preview"
+  ],
+  "seconds": 34.71,
+  "takes": [
+   {
+    "line": "2 million metric tons. That's the yearly ceiling on groundfish caught in the Bering Sea and Aleutian Islands.",
+    "heard": "two million metric tons. That's the yearly ceiling on groundfish caught in the Bering Sea and Aleutian islands.",
+    "match": 0.94
+   },
+   {
+    "line": "On December 2nd federal managers proposed the limits for 2027 and 2028. Added up, they land exactly on that ceiling.",
+    "heard": "On December 2, federal managers proposed the limits for 2027 and 2028. Add it up, they land exactly on that ceiling.",
+    "match": 0.95
+   },
+   {
+    "line": "The catch scientists call acceptable adds up to almost 3.2 million tons. The ceiling holds it lower.",
+    "heard": "The catch scientists call acceptable, adds up to almost 3.2 million tons. The ceiling holds it lower.",
+    "match": 1.0
+   },
+   {
+    "line": "Pollock takes the largest share, 1,375,000 tons.",
+    "heard": "Pollock takes the largest share, 1,375,000 tons.",
+    "match": 1.0
+   },
+   {
+    "line": "These numbers are proposed. The final rule is expected in March.",
+    "heard": "These numbers are proposed. The final rule is expected in March.",
+    "match": 1.0
+   }
+  ]
+ },
+ "music": {
+  "instagram_tiktok": {
+   "source": "library",
+   "title": "Raving Energy",
+   "artist": "Kevin MacLeod",
+   "licence": "CC BY 4.0",
+   "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Raving%20Energy.mp3",
+   "size_bytes": 10708031,
+   "sha256": "0aa9c5fc963d458a75df8760d67b5709465ba8badccd2cd356310ea856250b50",
+   "start_at_seconds": 0,
+   "voice_lufs": -16.0,
+   "music_under_voice_lufs": -38.7,
+   "voice_over_music_db": 22.7
+  },
+  "facebook": {
+   "source": "lyria",
+   "title": "Original warm house instrumental",
+   "artist": "Google Lyria",
+   "model": "lyria-3-pro-preview",
+   "lane": "warm_house",
+   "seconds": 70.71,
+   "sha256": "ad09777e6e4b1a9c3e6d6ae0503937a6311af3a3a0dd49fbff6c19904095a313",
+   "start_at_seconds": 10,
+   "cost_usd": 0.08,
+   "voice_lufs": -16.0,
+   "music_under_voice_lufs": -38.4,
+   "voice_over_music_db": 22.4
+  }
+ },
+ "files": {
+  "instagram.mp4": {
+   "bytes": 8786887,
+   "seconds": 42.67,
+   "width": 1080,
+   "height": 1920,
+   "lufs": -14.1,
+   "sha256": "b48d46e6b4ec819d83c5851cb7d13e446077ea7689f393b82143bfa21bc2b2b5",
+   "heard_in_final_mix": "2 million metric tons, that's the yearly ceiling on groundfish caught in the Bearing Sea and Aleutian Islands. On December 2, federal managers proposed the limits for 2027 and 2028. Added up, they land exactly on that ceiling. The catch scientists call acceptable adds up to almost 3.2 million tons. The ceiling holds it lower. Pollock takes the largest share, 1,375,000 tons. These numbers are proposed, the final rule is expected in March.",
+   "words_heard_share": 0.99
+  },
+  "tiktok.mp4": {
+   "bytes": 8786887,
+   "seconds": 42.67,
+   "width": 1080,
+   "height": 1920,
+   "lufs": -14.1,
+   "sha256": "b48d46e6b4ec819d83c5851cb7d13e446077ea7689f393b82143bfa21bc2b2b5",
+   "heard_in_final_mix": "2 million metric tons, that's the yearly ceiling on groundfish caught in the Bearing Sea and Aleutian Islands. On December 2, federal managers proposed the limits for 2027 and 2028. Added up, they land exactly on that ceiling. The catch scientists call acceptable adds up to almost 3.2 million tons. The ceiling holds it lower. Pollock takes the largest share, 1,375,000 tons. These numbers are proposed, the final rule is expected in March.",
+   "words_heard_share": 0.99
+  },
+  "facebook.mp4": {
+   "bytes": 8695405,
+   "seconds": 42.67,
+   "width": 1080,
+   "height": 1920,
+   "lufs": -14.0,
+   "sha256": "aabdfbccf3f34260c041a754bdccce84caf0448bac85446c31fa4e8fc0d56a33",
+   "heard_in_final_mix": "2 million metric tons, that's the yearly ceiling on groundfish caught in the Bering Sea and Aleutian Islands. On December 2, federal managers proposed the limits for 2027 and 2028. Added up, they land exactly on that ceiling. The catch scientists call acceptable adds up to almost 3.2 million tons. The ceiling holds it lower. Pollock takes the largest share, 1,375,000 tons. These numbers are proposed. The final rule is expected in March.",
+   "words_heard_share": 1.0
+  },
+  "facebook_voice_only.mp4": {
+   "bytes": 8471505,
+   "seconds": 42.67,
+   "width": 1080,
+   "height": 1920,
+   "lufs": -14.1,
+   "sha256": "87b7ff6a86fe2b07334d47548c7d94065db14861c7b700f1be424b86de2f8fec",
+   "heard_in_final_mix": "2 million metric tons. That's the yearly ceiling on groundfish caught in the Bering Sea and Aleutian Islands. On December 2, federal managers proposed the limits for 2027 and 2028. Added up, they land exactly on that ceiling. The catch scientists call acceptable adds up to almost 3.2 million tons. The ceiling holds it lower. Pollock takes the largest share, 1,375,000 tons. These numbers are proposed. The final rule is expected in March.",
+   "words_heard_share": 1.0
+  }
+ }
+}

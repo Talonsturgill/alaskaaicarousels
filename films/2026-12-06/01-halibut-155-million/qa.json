@@ -1,0 +1,142 @@
+{
+ "slug": "01-halibut-155-million",
+ "seconds": 42.5,
+ "beats": [
+  {
+   "start": 0.2,
+   "vs": 0.5,
+   "ve": 7.61,
+   "end": 8.21
+  },
+  {
+   "start": 8.21,
+   "vs": 8.51,
+   "ve": 18.55,
+   "end": 19.15
+  },
+  {
+   "start": 19.15,
+   "vs": 19.45,
+   "ve": 27.43,
+   "end": 28.03
+  },
+  {
+   "start": 28.03,
+   "vs": 28.33,
+   "ve": 34.16,
+   "end": 34.76
+  },
+  {
+   "start": 34.76,
+   "vs": 35.06,
+   "ve": 38.65,
+   "end": 39.5
+  }
+ ],
+ "end_card_at": 39.5,
+ "voice": {
+  "voice": "Sulafat",
+  "model": [
+   "gemini-3.1-flash-tts-preview"
+  ],
+  "seconds": 34.55,
+  "takes": [
+   {
+    "line": "155 million pounds. That's the newest estimate of spawning female Pacific halibut.",
+    "heard": "155 million pounds. That's the newest estimate of spawning female Pacific halibut.",
+    "match": 1.0
+   },
+   {
+    "line": "The halibut commission reviewed it on December 1st. The stock fell 39 percent from 2016 to 2024, then climbed 10 percent.",
+    "heard": "The Halibut Commission reviewed it on December 1st. The stock fell 39% from 2016 to 2024, then climbed 10%.",
+    "match": 1.0
+   },
+   {
+    "line": "The survey behind it came up short. All 58 stations near Adak went unsampled. No vessel was available.",
+    "heard": "The survey behind it came up short. All 58 stations near Adac went unsampled. No vessel was available.",
+    "match": 0.94
+   },
+   {
+    "line": "Another 14 were thrown out because sperm whales were seen nearby as crews hauled gear.",
+    "heard": "Another 14 were thrown out because sperm whales were seen nearby as cruise hauled gear.",
+    "match": 0.93
+   },
+   {
+    "line": "The commission still calls the stock not overfished.",
+    "heard": "The commission still calls the stock not overfished.",
+    "match": 1.0
+   }
+  ]
+ },
+ "music": {
+  "instagram_tiktok": {
+   "source": "library",
+   "title": "Protofunk",
+   "artist": "Kevin MacLeod",
+   "licence": "CC BY 4.0",
+   "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Protofunk.mp3",
+   "size_bytes": 4486869,
+   "sha256": "9b28e419c33831b67e44ecff94591568d0f65120d2bee383d7fb24278373c277",
+   "start_at_seconds": 8,
+   "voice_lufs": -16.0,
+   "music_under_voice_lufs": -38.4,
+   "voice_over_music_db": 22.4
+  },
+  "facebook": {
+   "source": "lyria",
+   "title": "Original disco pop instrumental",
+   "artist": "Google Lyria",
+   "model": "lyria-3-pro-preview",
+   "lane": "disco_pop",
+   "seconds": 64.08,
+   "sha256": "7803c1e0b684b02b0d0ee17346ce096e3d34b83e4058296237da09b5b1058458",
+   "start_at_seconds": 0,
+   "cost_usd": 0.08,
+   "voice_lufs": -16.0,
+   "music_under_voice_lufs": -37.5,
+   "voice_over_music_db": 21.5
+  }
+ },
+ "files": {
+  "instagram.mp4": {
+   "bytes": 6855428,
+   "seconds": 42.5,
+   "width": 1080,
+   "height": 1920,
+   "lufs": -14.0,
+   "sha256": "06902d4f7f91656ebf0fcd65e40f22f0fec4367a1ecfe0d90b568b238ffeba41",
+   "heard_in_final_mix": "155 million pounds, that's the newest estimate of spawning female Pacific halibut. The Halibut Commission reviewed it on December 1st. The stock fell 39% from 2016 to 2024, then climbed 10%. The survey behind it came up short. All 58 stations near ADAC went unsampled. No vessel was available. Other 14 were thrown out because sperm whales were seen nearby as cruise hauled gear. The commission still calls the stock not overfished.",
+   "words_heard_share": 0.96
+  },
+  "tiktok.mp4": {
+   "bytes": 6855428,
+   "seconds": 42.5,
+   "width": 1080,
+   "height": 1920,
+   "lufs": -14.0,
+   "sha256": "06902d4f7f91656ebf0fcd65e40f22f0fec4367a1ecfe0d90b568b238ffeba41",
+   "heard_in_final_mix": "155 million pounds, that's the newest estimate of spawning female Pacific halibut. The Halibut Commission reviewed it on December 1st. The stock fell 39% from 2016 to 2024, then climbed 10%. The survey behind it came up short. All 58 stations near ADAC went unsampled. No vessel was available. Other 14 were thrown out because sperm whales were seen nearby as cruise hauled gear. The commission still calls the stock not overfished.",
+   "words_heard_share": 0.96
+  },
+  "facebook.mp4": {
+   "bytes": 6865762,
+   "seconds": 42.5,
+   "width": 1080,
+   "height": 1920,
+   "lufs": -14.0,
+   "sha256": "22720d5a5a08433151f19988dc31ae839431e24d625983d584f050c12ad23ccd",
+   "heard_in_final_mix": "155 million pounds, that's the newest estimate of spawning female Pacific halibut. The Halibut Commission reviewed it on December 1. The stock fell 39% from 2016 to 2024, then climbed 10%. The survey behind it came up short. All 58 stations near Adac went unsampled. No vessel was available. Other 14 were thrown out because sperm whales were seen nearby as cruise hauled gear. The commission still calls the stock not overfished.",
+   "words_heard_share": 0.96
+  },
+  "facebook_voice_only.mp4": {
+   "bytes": 6639278,
+   "seconds": 42.5,
+   "width": 1080,
+   "height": 1920,
+   "lufs": -14.1,
+   "sha256": "1307819f1f22407b8dd30487841bb31b2d06b8fa61653369c81189c7453c7341",
+   "heard_in_final_mix": "155 million pounds, that's the newest estimate of spawning female Pacific halibut. The Halibut Commission reviewed it on December 1st. The stock fell 39% from 2016 to 2024, then climbed 10%. The survey behind it came up short. All 58 stations near ADAC went unsampled. No vessel was available. Our 14 were thrown out because sperm whales were seen nearby as cruise hauled gear. The commission still calls the stock not overfished.",
+   "words_heard_share": 0.96
+  }
+ }
+}

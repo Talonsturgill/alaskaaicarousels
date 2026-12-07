@@ -1,0 +1,143 @@
+{
+ "slug": "08-seal-permit-10-years",
+ "seconds": 43.34,
+ "beats": [
+  {
+   "start": 0.2,
+   "vs": 0.5,
+   "ve": 8.28,
+   "end": 8.88
+  },
+  {
+   "start": 8.88,
+   "vs": 9.18,
+   "ve": 18.92,
+   "end": 19.52
+  },
+  {
+   "start": 19.52,
+   "vs": 19.82,
+   "ve": 24.76,
+   "end": 25.36
+  },
+  {
+   "start": 25.36,
+   "vs": 25.66,
+   "ve": 32.13,
+   "end": 32.73
+  },
+  {
+   "start": 32.73,
+   "vs": 33.03,
+   "ve": 39.49,
+   "end": 40.34
+  }
+ ],
+ "end_card_at": 40.34,
+ "voice": {
+  "voice": "Sulafat",
+  "model": [
+   "gemini-3.1-flash-tts-preview"
+  ],
+  "seconds": 35.39,
+  "takes": [
+   {
+    "line": "10 years. That's the research permit NOAA's Marine Mammal Laboratory wants for seals and sea lions off Alaska.",
+    "heard": "10 years. That's the research permit NOAA's Marine Mammal Laboratory wants for seals and sea lions, Alaska.",
+    "match": 0.94
+   },
+   {
+    "line": "The notice was published December 7th. It covers nine species, including bearded seals, ringed seals and endangered Steller sea lions.",
+    "heard": "The notice was published December 7th. It covers nine species, including bearded seals, ringed seals, and endangered stellar sea lions.",
+    "match": 0.95
+   },
+   {
+    "line": "Researchers would capture, measure and tag seals, then release them.",
+    "heard": "Researchers would capture, measure, and tag seals, then release them.",
+    "match": 1.0
+   },
+   {
+    "line": "They'd track numbers, health and habitat across the Bering, Chukchi and Beaufort seas.",
+    "heard": "They'd track numbers, health, and habitat across the bearing, Chuck Chi, and Beaufort Seas.",
+    "match": 0.85
+   },
+   {
+    "line": "For five seal species, the request caps deaths at five per species over the life of the permit.",
+    "heard": "For 5 SEAL species, the request caps deaths at 5 per species over the life of the permit.",
+    "match": 0.89
+   }
+  ]
+ },
+ "music": {
+  "instagram_tiktok": {
+   "source": "lyria",
+   "title": "Original disco pop instrumental",
+   "artist": "Google Lyria",
+   "model": "lyria-3-pro-preview",
+   "lane": "disco_pop",
+   "seconds": 61.31,
+   "sha256": "8ca9fa49888364e91fe5613c7892330f867cc93856718f8958827070eaf5be75",
+   "start_at_seconds": 0,
+   "cost_usd": 0.08,
+   "voice_lufs": -16.0,
+   "music_under_voice_lufs": -38.3,
+   "voice_over_music_db": 22.3
+  },
+  "facebook": {
+   "source": "lyria",
+   "title": "Original disco pop instrumental",
+   "artist": "Google Lyria",
+   "model": "lyria-3-pro-preview",
+   "lane": "disco_pop",
+   "seconds": 61.31,
+   "sha256": "8ca9fa49888364e91fe5613c7892330f867cc93856718f8958827070eaf5be75",
+   "start_at_seconds": 0,
+   "cost_usd": 0.08,
+   "voice_lufs": -16.0,
+   "music_under_voice_lufs": -38.3,
+   "voice_over_music_db": 22.3
+  }
+ },
+ "files": {
+  "instagram.mp4": {
+   "bytes": 7368126,
+   "seconds": 43.34,
+   "width": 1080,
+   "height": 1920,
+   "lufs": -14.1,
+   "sha256": "64a2cc2c0706889abdfd844817fabd60bbe74ea42d7e33879184615138da05b7",
+   "heard_in_final_mix": "10 years. That's the research permit Noah's Marine Mammal Laboratory wants for seals and sea lions, Alaska. The notice was published December 7th. It covers nine species including bearded seals, ringed seals, and endangered stellar sea lions. Researchers would capture, measure, and tag seals, then release them. They'd track numbers, health, and habitat across the bearing, chuckchi, and Beaufort seas. For five seal species, the request caps deaths at five per species over the life of the permit.",
+   "words_heard_share": 0.94
+  },
+  "tiktok.mp4": {
+   "bytes": 7368126,
+   "seconds": 43.34,
+   "width": 1080,
+   "height": 1920,
+   "lufs": -14.1,
+   "sha256": "64a2cc2c0706889abdfd844817fabd60bbe74ea42d7e33879184615138da05b7",
+   "heard_in_final_mix": "10 years. That's the research permit Noah's Marine Mammal Laboratory wants for seals and sea lions, Alaska. The notice was published December 7th. It covers nine species including bearded seals, ringed seals, and endangered stellar sea lions. Researchers would capture, measure, and tag seals, then release them. They'd track numbers, health, and habitat across the bearing, chuckchi, and Beaufort seas. For five seal species, the request caps deaths at five per species over the life of the permit.",
+   "words_heard_share": 0.94
+  },
+  "facebook.mp4": {
+   "bytes": 7368126,
+   "seconds": 43.34,
+   "width": 1080,
+   "height": 1920,
+   "lufs": -14.1,
+   "sha256": "64a2cc2c0706889abdfd844817fabd60bbe74ea42d7e33879184615138da05b7",
+   "heard_in_final_mix": "10 years. That's the research permit Noah's Marine Mammal Laboratory wants for seals and sea lions, Alaska. The notice was published December 7th. It covers nine species including bearded seals, ringed seals, and endangered stellar sea lions. Researchers would capture, measure, and tag seals, then release them. They'd track numbers, health, and habitat across the bearing, chuckchi, and Beaufort seas. For five seal species, the request caps deaths at five per species over the life of the permit.",
+   "words_heard_share": 0.94
+  },
+  "facebook_voice_only.mp4": {
+   "bytes": 7144033,
+   "seconds": 43.34,
+   "width": 1080,
+   "height": 1920,
+   "lufs": -14.0,
+   "sha256": "6572ce592f8e5196f3991c0c375404b4cc8a8ec16828fe25dd53502b9a2535ba",
+   "heard_in_final_mix": "10 years. That's the research permit Noah's Marine Mammal Laboratory wants for seals and sea lions, Alaska. The notice was published December 7th. It covers nine species, including bearded seals, ringed seals, and endangered stellar sea lions. Researchers would capture, measure, and tag seals, then release them. They'd track numbers, health, and habitat across the bearing, chukchi, and Beaufort seas. For five seal species, the request caps deaths at five per species over the life of the permit.",
+   "words_heard_share": 0.95
+  }
+ }
+}

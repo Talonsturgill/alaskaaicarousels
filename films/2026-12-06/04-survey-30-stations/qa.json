@@ -1,0 +1,143 @@
+{
+ "slug": "04-survey-30-stations",
+ "seconds": 42.87,
+ "beats": [
+  {
+   "start": 0.2,
+   "vs": 0.5,
+   "ve": 8.56,
+   "end": 9.16
+  },
+  {
+   "start": 9.16,
+   "vs": 9.46,
+   "ve": 15.66,
+   "end": 16.26
+  },
+  {
+   "start": 16.26,
+   "vs": 16.56,
+   "ve": 24.94,
+   "end": 25.54
+  },
+  {
+   "start": 25.54,
+   "vs": 25.84,
+   "ve": 32.92,
+   "end": 33.52
+  },
+  {
+   "start": 33.52,
+   "vs": 33.82,
+   "ve": 39.02,
+   "end": 39.87
+  }
+ ],
+ "end_card_at": 39.87,
+ "voice": {
+  "voice": "Sulafat",
+  "model": [
+   "gemini-3.1-flash-tts-preview"
+  ],
+  "seconds": 34.92,
+  "takes": [
+   {
+    "line": "30 stations. That's all one federal longline survey covered this year in the Bering Sea and Aleutian Islands.",
+    "heard": "30 stations. That's all one federal long line survey covered this year in the Bearing Sea and Illusion Islands.",
+    "match": 0.83
+   },
+   {
+    "line": "A NOAA science center update dated December 1st lists what Alaska's fish surveys have lost.",
+    "heard": "A NOAA Science Center update dated December 1, lists what Alaska's fish surveys have lost.",
+    "match": 1.0
+   },
+   {
+    "line": "The longline survey was cancelled in 2024 for lack of money. A deep slope survey hasn't run since 2016.",
+    "heard": "The long-line survey was canceled in 2024 for lack of money. A deep slope survey hasn't run since 2016.",
+    "match": 0.89
+   },
+   {
+    "line": "For Greenland turbot, ear bone samples fell from nearly 1,000 a year to fewer than 100.",
+    "heard": "For Greenland Turbit, earbone samples fell from nearly 1,000 a year to fewer than 100.",
+    "match": 0.81
+   },
+   {
+    "line": "Science advisers put a 25 percent safety buffer on that stock's catch limit.",
+    "heard": "Science advisors put a 25% safety buffer on that stock's catch limit.",
+    "match": 0.92
+   }
+  ]
+ },
+ "music": {
+  "instagram_tiktok": {
+   "source": "lyria",
+   "title": "Original pop dance instrumental",
+   "artist": "Google Lyria",
+   "model": "lyria-3-pro-preview",
+   "lane": "pop_dance",
+   "seconds": 60.84,
+   "sha256": "f109a6954dd0c50b2c8a04b5ce1de7108ac43512e23d1ea05a06fd6da1e4b6c4",
+   "start_at_seconds": 0,
+   "cost_usd": 0.08,
+   "voice_lufs": -16.0,
+   "music_under_voice_lufs": -37.6,
+   "voice_over_music_db": 21.6
+  },
+  "facebook": {
+   "source": "lyria",
+   "title": "Original pop dance instrumental",
+   "artist": "Google Lyria",
+   "model": "lyria-3-pro-preview",
+   "lane": "pop_dance",
+   "seconds": 60.84,
+   "sha256": "f109a6954dd0c50b2c8a04b5ce1de7108ac43512e23d1ea05a06fd6da1e4b6c4",
+   "start_at_seconds": 0,
+   "cost_usd": 0.08,
+   "voice_lufs": -16.0,
+   "music_under_voice_lufs": -37.6,
+   "voice_over_music_db": 21.6
+  }
+ },
+ "files": {
+  "instagram.mp4": {
+   "bytes": 3452543,
+   "seconds": 42.87,
+   "width": 1080,
+   "height": 1920,
+   "lufs": -14.1,
+   "sha256": "7be310830123e5e48a0b0f3b94c9fc49d14730b8cb32001beeb7cd45fc013877",
+   "heard_in_final_mix": "30 stations. That's all one federal long-line survey covered this year in the Bearing Sea and Illusion Islands. A NOAA Science Center update dated December 1st lists what Alaska's fish surveys have lost. The long-line survey was canceled in 2024 for lack of money. A deep slope survey hasn't run since 2016. For Greenland Turbid, earbone samples fell from nearly 1,000 a year to fewer than 100. Science advisors put a 25 percent safety buffer on that stock's catch limit.",
+   "words_heard_share": 0.89
+  },
+  "tiktok.mp4": {
+   "bytes": 3452543,
+   "seconds": 42.87,
+   "width": 1080,
+   "height": 1920,
+   "lufs": -14.1,
+   "sha256": "7be310830123e5e48a0b0f3b94c9fc49d14730b8cb32001beeb7cd45fc013877",
+   "heard_in_final_mix": "30 stations. That's all one federal long-line survey covered this year in the Bearing Sea and Illusion Islands. A NOAA Science Center update dated December 1st lists what Alaska's fish surveys have lost. The long-line survey was canceled in 2024 for lack of money. A deep slope survey hasn't run since 2016. For Greenland Turbid, earbone samples fell from nearly 1,000 a year to fewer than 100. Science advisors put a 25 percent safety buffer on that stock's catch limit.",
+   "words_heard_share": 0.89
+  },
+  "facebook.mp4": {
+   "bytes": 3452543,
+   "seconds": 42.87,
+   "width": 1080,
+   "height": 1920,
+   "lufs": -14.1,
+   "sha256": "7be310830123e5e48a0b0f3b94c9fc49d14730b8cb32001beeb7cd45fc013877",
+   "heard_in_final_mix": "30 stations. That's all one federal long-line survey covered this year in the Bearing Sea and Illusion Islands. A NOAA Science Center update dated December 1st lists what Alaska's fish surveys have lost. The long-line survey was canceled in 2024 for lack of money. A deep slope survey hasn't run since 2016. For Greenland Turbid, earbone samples fell from nearly 1,000 a year to fewer than 100. Science advisors put a 25 percent safety buffer on that stock's catch limit.",
+   "words_heard_share": 0.89
+  },
+  "facebook_voice_only.mp4": {
+   "bytes": 3234841,
+   "seconds": 42.87,
+   "width": 1080,
+   "height": 1920,
+   "lufs": -14.1,
+   "sha256": "5794c85515f0187b897b5668141a4a444aa6f78e7bc934a5ce77981b391b95fc",
+   "heard_in_final_mix": "30 stations. That's all one federal long-line survey covered this year in the Bearing Sea and Illusion Islands. A NOAA Science Center update dated December 1st lists what Alaska's fish surveys have lost. The long-line survey was canceled in 2024 for lack of money. A deep slope survey hasn't run since 2016. For Greenland Turbid, earbone samples fell from nearly 1,000 a year to fewer than 100. Science advisors put a 25% safety buffer on that stock's catch limit.",
+   "words_heard_share": 0.89
+  }
+ }
+}

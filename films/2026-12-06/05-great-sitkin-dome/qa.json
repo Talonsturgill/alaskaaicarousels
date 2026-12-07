@@ -1,0 +1,142 @@
+{
+ "slug": "05-great-sitkin-dome",
+ "seconds": 36.43,
+ "beats": [
+  {
+   "start": 0.2,
+   "vs": 0.5,
+   "ve": 7.66,
+   "end": 8.26
+  },
+  {
+   "start": 8.26,
+   "vs": 8.56,
+   "ve": 15.32,
+   "end": 15.92
+  },
+  {
+   "start": 15.92,
+   "vs": 16.22,
+   "ve": 21.71,
+   "end": 22.31
+  },
+  {
+   "start": 22.31,
+   "vs": 22.61,
+   "ve": 28.02,
+   "end": 28.62
+  },
+  {
+   "start": 28.62,
+   "vs": 28.92,
+   "ve": 32.58,
+   "end": 33.43
+  }
+ ],
+ "end_card_at": 33.43,
+ "voice": {
+  "voice": "Sulafat",
+  "model": [
+   "gemini-3.1-flash-tts-preview"
+  ],
+  "seconds": 28.48,
+  "takes": [
+   {
+    "line": "5 years and counting. That's how long lava has been erupting at Great Sitkin Volcano in the Aleutians.",
+    "heard": "five years and counting. That's how long lava has been erupting at great sipkin volcano in the illusions.",
+    "match": 0.83
+   },
+   {
+    "line": "The Alaska Volcano Observatory's December 4th update says the lava dome is still growing, slowly.",
+    "heard": "The Alaska Volcano Observatory's December 4th update says the lava dome is still growing. Slowly.",
+    "match": 1.0
+   },
+   {
+    "line": "Clouds hid the mountain all week. Satellite radar picked up the growth anyway.",
+    "heard": "Clouds hid the mountain all week. Satellite radar picked up the growth anyway.",
+    "match": 1.0
+   },
+   {
+    "line": "Lava has filled most of the summit crater and moved into the valleys below.",
+    "heard": "Lava is filled most of the summit crater and moved into the valleys below.",
+    "match": 0.93
+   },
+   {
+    "line": "The alert level stays at Watch, color code orange.",
+    "heard": "The alert level stays at watch, color code orange.",
+    "match": 1.0
+   }
+  ]
+ },
+ "music": {
+  "instagram_tiktok": {
+   "source": "library",
+   "title": "EDM Detection Mode",
+   "artist": "Kevin MacLeod",
+   "licence": "CC BY 4.0",
+   "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/EDM%20Detection%20Mode.mp3",
+   "size_bytes": 11704283,
+   "sha256": "746f7b1d4dad9c949a67bc063e0ca79da34452c69cd98f4ab9c16a712e92e951",
+   "start_at_seconds": 15,
+   "voice_lufs": -16.0,
+   "music_under_voice_lufs": -38.6,
+   "voice_over_music_db": 22.6
+  },
+  "facebook": {
+   "source": "lyria",
+   "title": "Original disco pop instrumental",
+   "artist": "Google Lyria",
+   "model": "lyria-3-pro-preview",
+   "lane": "disco_pop",
+   "seconds": 97.23,
+   "sha256": "d717856ca8e1b2752a9a5452be355dc5ec360b821f94f920f4279082fa9f4100",
+   "start_at_seconds": 10,
+   "cost_usd": 0.08,
+   "voice_lufs": -16.0,
+   "music_under_voice_lufs": -38.3,
+   "voice_over_music_db": 22.3
+  }
+ },
+ "files": {
+  "instagram.mp4": {
+   "bytes": 4517725,
+   "seconds": 36.43,
+   "width": 1080,
+   "height": 1920,
+   "lufs": -14.1,
+   "sha256": "672819ae14009f70adf106dbeeab664fc42d17d487cb6fea8d133eff7ddcf52a",
+   "heard_in_final_mix": "Five years and counting, that's how long lava has been erupting at great sitkin volcano in the illusions. The Alaska Volcano Observatory's December 4th update says the lava dome is still growing slowly. Clouds hid the mountain all week. Satellite radar picked up the growth anyway. Lava is filled most of the summit crater and moved into the valleys below. The alert level stays at watch color code orange.",
+   "words_heard_share": 0.96
+  },
+  "tiktok.mp4": {
+   "bytes": 4517725,
+   "seconds": 36.43,
+   "width": 1080,
+   "height": 1920,
+   "lufs": -14.1,
+   "sha256": "672819ae14009f70adf106dbeeab664fc42d17d487cb6fea8d133eff7ddcf52a",
+   "heard_in_final_mix": "Five years and counting, that's how long lava has been erupting at great sitkin volcano in the illusions. The Alaska Volcano Observatory's December 4th update says the lava dome is still growing slowly. Clouds hid the mountain all week. Satellite radar picked up the growth anyway. Lava is filled most of the summit crater and moved into the valleys below. The alert level stays at watch color code orange.",
+   "words_heard_share": 0.96
+  },
+  "facebook.mp4": {
+   "bytes": 4478174,
+   "seconds": 36.43,
+   "width": 1080,
+   "height": 1920,
+   "lufs": -14.1,
+   "sha256": "d26e5e5832d519b24dbb88e0425127619fa6874fe35f21749b6b80c2c5613420",
+   "heard_in_final_mix": "Five years and counting. That's how long lava has been erupting at great sitkin volcano in the illusions. The Alaska Volcano Observatory's December 4 update says the lava dome is still growing slowly. Clouds hid the mountain all week. Satellite radar picked up the growth anyway. Lava is filled most of the summit crater and moved into the valleys below. The alert level stays at watch, Color Code Orange.",
+   "words_heard_share": 0.96
+  },
+  "facebook_voice_only.mp4": {
+   "bytes": 4260560,
+   "seconds": 36.43,
+   "width": 1080,
+   "height": 1920,
+   "lufs": -14.1,
+   "sha256": "867e2c4d389870d0b8aea7c545965a647992f5f10c288f8bd36a043293a08b14",
+   "heard_in_final_mix": "5 years and counting. That's how long Lava has been erupting at great sitkin volcano in the illusions. The Alaska Volcano Observatory's December 4 update says the lava dome is still growing, slowly. Clouds hid the mountain all week. Satellite radar picked up the growth anyway. Lava is filled most of the summit crater and moved into the valleys below. The alert level stays at watch, Color Code Orange.",
+   "words_heard_share": 0.97
+  }
+ }
+}

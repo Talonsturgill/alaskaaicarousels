@@ -1,0 +1,142 @@
+{
+ "slug": "02-aleutian-rats",
+ "seconds": 41.7,
+ "beats": [
+  {
+   "start": 0.2,
+   "vs": 0.5,
+   "ve": 6.51,
+   "end": 7.11
+  },
+  {
+   "start": 7.11,
+   "vs": 7.41,
+   "ve": 15.5,
+   "end": 16.1
+  },
+  {
+   "start": 16.1,
+   "vs": 16.4,
+   "ve": 23.58,
+   "end": 24.18
+  },
+  {
+   "start": 24.18,
+   "vs": 24.48,
+   "ve": 33.06,
+   "end": 33.66
+  },
+  {
+   "start": 33.66,
+   "vs": 33.96,
+   "ve": 37.85,
+   "end": 38.7
+  }
+ ],
+ "end_card_at": 38.7,
+ "voice": {
+  "voice": "Sulafat",
+  "model": [
+   "gemini-3.1-flash-tts-preview"
+  ],
+  "seconds": 33.75,
+  "takes": [
+   {
+    "line": "4 islands. No people. The plan is to remove every last rat.",
+    "heard": "Four islands, no people. The plan is to remove every last rat.",
+    "match": 0.92
+   },
+   {
+    "line": "On December 3rd the Fish and Wildlife Service released a draft plan for Great Sitkin, Amchitka, Kiska and Attu.",
+    "heard": "On December 3rd, the Fish and Wildlife Service released a draft plan for great sitkin, Amchidka, Kisca, and Atu.",
+    "match": 0.84
+   },
+   {
+    "line": "Rats came with ships and military activity. They eat the eggs and chicks of ground nesting seabirds.",
+    "heard": "Rats came with ships and military activity. They eat the eggs and chicks of ground nesting seabirds.",
+    "match": 1.0
+   },
+   {
+    "line": "It has worked before. One Aleutian island was cleared in 2008, and 5 years later seabirds were coming back.",
+    "heard": "It has worked before. One Aleutian island was cleared in 2008, and five years later, seabirds were coming back.",
+    "match": 0.95
+   },
+   {
+    "line": "Public comment is open through January 4th, 2027.",
+    "heard": "Public comment is open through January 4th, 2027.",
+    "match": 1.0
+   }
+  ]
+ },
+ "music": {
+  "instagram_tiktok": {
+   "source": "library",
+   "title": "Stringed Disco",
+   "artist": "Kevin MacLeod",
+   "licence": "CC BY 4.0",
+   "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Stringed%20Disco.mp3",
+   "size_bytes": 5712311,
+   "sha256": "d8e5946c7510e8cb3304b98d1e704e9ce91046e2e22ac5c7bb023364b42efca6",
+   "start_at_seconds": 5,
+   "voice_lufs": -16.0,
+   "music_under_voice_lufs": -38.0,
+   "voice_over_music_db": 22.0
+  },
+  "facebook": {
+   "source": "lyria",
+   "title": "Original pop dance instrumental",
+   "artist": "Google Lyria",
+   "model": "lyria-3-pro-preview",
+   "lane": "pop_dance",
+   "seconds": 71.39,
+   "sha256": "26a6fb79da0c7dfa3c7aafdb879d81b511acb716278f3829338e61a47b9b343b",
+   "start_at_seconds": 0,
+   "cost_usd": 0.08,
+   "voice_lufs": -16.0,
+   "music_under_voice_lufs": -38.0,
+   "voice_over_music_db": 22.0
+  }
+ },
+ "files": {
+  "instagram.mp4": {
+   "bytes": 7763968,
+   "seconds": 41.7,
+   "width": 1080,
+   "height": 1920,
+   "lufs": -14.1,
+   "sha256": "e543902240f4b43cb53a6df8efd3368b7f4830e45b5302ffa6ca93a46a97a391",
+   "heard_in_final_mix": "Four islands. No people. The plan is to remove every last rat. On December 3rd, the Fish and Wildlife Service released a draft plan for Great Sitkin, Amchidka, Kiska and Atu. Rats came with ships and military activity. They eat the eggs and chicks of ground-nesting sea birds. It has worked before. One Aleutian island was cleared in 2008, and five years later, sea birds were coming back. Public comment is open through January 4th, 2027.",
+   "words_heard_share": 0.92
+  },
+  "tiktok.mp4": {
+   "bytes": 7763968,
+   "seconds": 41.7,
+   "width": 1080,
+   "height": 1920,
+   "lufs": -14.1,
+   "sha256": "e543902240f4b43cb53a6df8efd3368b7f4830e45b5302ffa6ca93a46a97a391",
+   "heard_in_final_mix": "Four islands. No people. The plan is to remove every last rat. On December 3rd, the Fish and Wildlife Service released a draft plan for Great Sitkin, Amchidka, Kiska and Atu. Rats came with ships and military activity. They eat the eggs and chicks of ground-nesting sea birds. It has worked before. One Aleutian island was cleared in 2008, and five years later, sea birds were coming back. Public comment is open through January 4th, 2027.",
+   "words_heard_share": 0.92
+  },
+  "facebook.mp4": {
+   "bytes": 7695715,
+   "seconds": 41.7,
+   "width": 1080,
+   "height": 1920,
+   "lufs": -14.1,
+   "sha256": "d5ace7484b4435aed773e59fa3cb52c835416bab8787f7b7cf44259ce95407a7",
+   "heard_in_final_mix": "Four islands. No people. The plan is to remove every last rat. On December 3rd, the Fish and Wildlife Service released a draft plan for Great Sitkin, Amchidka, Kiska, and Atu. Rats came with ships and military activity. They eat the eggs and chicks of ground-nesting seabirds. It has worked before. One Aleutian island was cleared in 2008, and five years later, seabirds were coming back. Public comment is open through January 4th, 2027.",
+   "words_heard_share": 0.95
+  },
+  "facebook_voice_only.mp4": {
+   "bytes": 7466830,
+   "seconds": 41.7,
+   "width": 1080,
+   "height": 1920,
+   "lufs": -14.1,
+   "sha256": "efcd5efdc9a7dbb0058108d4d2d53077b2fcc4de6ad87bde003a9e90c45bfdba",
+   "heard_in_final_mix": "Four islands. No people. The plan is to remove every last rat. On December 3rd, the Fish and Wildlife Service released a draft plan for Great Sitkin, Amchidka, Kisca, and Atu. Rats came with ships and military activity. They eat the eggs and chicks of ground-nesting seabirds. It has worked before. One Aleutian island was cleared in 2008, and five years later, seabirds were coming back. Public comment is open through January 4th, 2027.",
+   "words_heard_share": 0.93
+  }
+ }
+}

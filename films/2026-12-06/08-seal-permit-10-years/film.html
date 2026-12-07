@@ -1,0 +1,112 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:"Space";src:url("../../../assets/fonts/SpaceGrotesk-Var.ttf");font-weight:300 700}
+@font-face{font-family:"InstrumentI";src:url("../../../assets/fonts/InstrumentSerif-Italic.ttf")}
+@font-face{font-family:"JBM";src:url("../../../assets/fonts/JetBrainsMono-Medium.ttf")}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#061627;color:#f4f8ff;font-family:"Space"}
+canvas{position:absolute;left:0;top:0}
+.t{position:absolute;left:72px;width:860px;visibility:hidden}
+.mark{position:absolute;left:72px;top:232px;font:500 26px "JBM";letter-spacing:.14em}
+.mark b{color:#FFC72C;font-weight:500}
+.src{position:absolute;left:72px;top:1436px;width:820px;font:500 24px/1.35 "JBM";color:#a9c3d8;text-shadow:0 0 12px #061627,0 0 12px #061627}
+.k{top:294px;font:500 30px "JBM";letter-spacing:.12em;color:#5ac8f0;text-transform:uppercase}
+.n{top:290px;font:700 400px/0.9 "Space";letter-spacing:-.07em;color:#FFC72C}
+.yr{left:520px;top:404px;width:420px;font:400 190px/0.9 "InstrumentI";color:#f4f8ff}
+.hd{font:700 92px/1 "Space";letter-spacing:-.03em}
+.hd i{font:400 104px/0.9 "InstrumentI";color:#5ac8f0}.hd em{font-style:normal;color:#FFC72C}
+.bd{font:600 52px/1.2 "Space";color:#d5e6f5}
+.chip{display:inline-block;margin:0 14px 16px 0;padding:10px 26px 14px;border:3px solid #5ac8f0;border-radius:60px;font:600 46px "Space";color:#f4f8ff;background:rgba(6,22,39,.75)}
+.panel{background:rgba(6,22,39,.0)}
+#end{position:absolute;inset:0;background:#061627;visibility:hidden;text-align:center}
+#end .end-mark{position:absolute;top:640px;width:100%;font:500 62px "JBM";letter-spacing:.12em}
+#end .end-mark svg{vertical-align:-10px;margin-right:18px;fill:#FFC72C}
+#end .end-site{position:absolute;top:764px;width:100%;font:400 104px "InstrumentI";color:#5ac8f0}
+#end .end-credit{position:absolute;top:1000px;left:90px;width:900px;font:500 27px/1.5 "JBM";color:#a9c3d8}
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<div class="mark"><b>&#10022;</b> ALASKA.AI</div>
+
+<div class="t n" data-beat="0" data-in="pop" data-d="0.5">10</div>
+<div class="t yr" data-beat="0" data-at="0.06" data-in="left">years</div>
+<div class="t bd" style="top:690px" data-beat="0" data-at="0.3">The research permit NOAA's<br>Marine Mammal Laboratory wants<br>for Alaska seals and sea lions</div>
+
+<div class="t k" data-beat="1">Published December 7th</div>
+<div class="t hd" style="top:344px" data-beat="1" data-at="0.3"><em>9</em> species, including</div>
+<div class="t" style="top:470px" data-beat="1" data-at="0.5"><span class="chip">bearded seals</span></div>
+<div class="t" style="top:566px" data-beat="1" data-at="0.64"><span class="chip">ringed seals</span></div>
+<div class="t" style="top:662px" data-beat="1" data-at="0.78"><span class="chip">endangered Steller sea lions</span></div>
+
+<div class="t k" data-beat="2">What researchers would do</div>
+<div class="t hd" style="top:344px" data-beat="2" data-at="0.0">Capture, measure,<br><em>tag</em>, <i>release</i></div>
+
+<div class="t k" data-beat="3">What they would track</div>
+<div class="t hd" style="top:344px" data-beat="3" data-at="0.0">Numbers, health<br>and habitat</div>
+<div class="t bd" style="top:560px" data-beat="3" data-at="0.4">across the Bering, Chukchi<br>and Beaufort seas</div>
+
+<div class="t k" data-beat="4">The limit it asks for</div>
+<div class="t hd" style="top:344px" data-beat="4" data-at="0.1">No more than <em>5</em><br>deaths per species</div>
+<div class="t bd" style="top:560px" data-beat="4" data-at="0.5">for five seal species, over the<br>life of the permit. Comments<br>due January 6th, 2027.</div>
+
+<div class="src">SOURCE &nbsp;NOAA Fisheries, File No. 29879<br>Federal Register, December 7th</div>
+
+<script src="../_engine/kit.js"></script>
+<script>
+const g = document.getElementById('c').getContext('2d');
+const R = K.rng(29879);
+const floes = Array.from({length: 14}, (_, i) => { const n = 7 + Math.floor(R() * 4), low = i >= 9, r = low ? 80 + R() * 50 : 92 + R() * 24;
+  return {x: (low ? (i - 9) * 280 : i * 153) + R() * 60, y: low ? 1650 + R() * 180 : 1020 + (i % 3) * 130 + R() * 30, r, vx: 7, rot: R() * 6.28, vr: (R() - .5) * .02,
+          pts: Array.from({length: n}, (_, k) => ({a: k / n * 6.283 + (R() - .5) * .4, d: .78 + R() * .26})), seal: i < 9 && i % 4 !== 3, sa: (R() - .5) * 1.2 + (i % 2 ? 3.14 : 0), sp: R()}; });
+const sparkle = Array.from({length: 90}, () => ({x: R() * 1080, y: 820 + R() * 1100, ph: R() * 6.28}));
+function floe(f, x, y, t) { g.save(); g.translate(x, y); g.rotate(f.rot + f.vr * t);
+  const path = k => { g.beginPath(); f.pts.forEach((p, i) => { const px = Math.cos(p.a) * f.r * p.d * k, py = Math.sin(p.a) * f.r * p.d * k * .82; i ? g.lineTo(px, py) : g.moveTo(px, py); }); g.closePath(); };
+  g.fillStyle = 'rgba(90,200,240,.20)'; path(1.12); g.fill();
+  g.fillStyle = '#cfe6f3'; path(1); g.fill(); g.fillStyle = '#eef8fd'; g.translate(-5, -7); path(.9); g.fill(); g.restore(); }
+function seal(x, y, a, s, tagged, alpha, t) { g.save(); g.translate(x, y); g.rotate(a); g.scale(s, s); g.globalAlpha = alpha;
+  g.fillStyle = 'rgba(6,22,39,.22)'; g.beginPath(); g.ellipse(4, 9, 58, 24, 0, 0, 7); g.fill();
+  g.fillStyle = '#6f7b88';
+  for (const sgn of [-1, 1]) { g.save(); g.translate(-56, sgn * 8); g.rotate(sgn * (.45 + Math.sin(t * 2.5) * .08)); g.beginPath(); g.ellipse(-14, 0, 17, 7, 0, 0, 7); g.fill(); g.restore();   // rear flippers
+    g.save(); g.translate(16, sgn * 22); g.rotate(sgn * .9); g.beginPath(); g.ellipse(0, 0, 15, 6.5, 0, 0, 7); g.fill(); g.restore(); }                                                    // front flippers
+  g.beginPath(); g.ellipse(-6, 0, 54, 24, 0, 0, 7); g.fill();                              // body
+  g.beginPath(); g.arc(48, 0, 17, 0, 7); g.fill();                                          // head
+  g.fillStyle = '#566270'; for (const [dx, dy, r] of [[-30, -8, 5], [-12, 9, 6], [10, -9, 5], [-42, 6, 4], [22, 8, 4], [-2, -2, 3.5]]) { g.beginPath(); g.arc(dx, dy, r, 0, 7); g.fill(); }
+  g.fillStyle = '#0b1420'; g.beginPath(); g.arc(52, -7, 3, 0, 7); g.arc(52, 7, 3, 0, 7); g.arc(64, 0, 3.6, 0, 7); g.fill();
+  g.strokeStyle = 'rgba(11,20,32,.6)'; g.lineWidth = 1.6; for (const sgn of [-1, 1]) for (const k of [0, 1]) { g.beginPath(); g.moveTo(62, sgn * 3); g.lineTo(76, sgn * (7 + k * 6)); g.stroke(); }
+  if (tagged > 0) { g.globalAlpha = alpha * tagged; g.fillStyle = '#FFC72C'; g.beginPath(); g.arc(-8, 0, 9, 0, 7); g.fill();
+    const p = (t * .8) % 1; g.strokeStyle = '#FFC72C'; g.lineWidth = 3; g.globalAlpha = alpha * tagged * (1 - p); g.beginPath(); g.arc(-8, 0, 12 + p * 44, 0, 7); g.stroke(); }
+  g.restore(); }
+function scene(t) {
+  const b = K.T.beats;
+  const sea = g.createLinearGradient(0, 600, 0, 1920); sea.addColorStop(0, '#061627'); sea.addColorStop(.5, '#0a2a47'); sea.addColorStop(1, '#0c3355');
+  g.globalAlpha = 1; g.fillStyle = sea; g.fillRect(0, 0, 1080, 1920);
+  for (const s of sparkle) { g.globalAlpha = .12 + .12 * Math.sin(t * 2 + s.ph); g.strokeStyle = '#5ac8f0'; g.lineWidth = 3; g.lineCap = 'round';
+    const x = (s.x + t * 6) % 1080; g.beginPath(); g.moveTo(x, s.y); g.lineTo(x + 26, s.y); g.stroke(); }
+  const tagAt = b[2].vs + 2.4, released = b[2].ve - .2;
+  floes.forEach((f, i) => { const x = ((f.x + f.vx * t) % 1380) - 150, y = f.y + Math.sin(t * .5 + i) * 8;
+    g.globalAlpha = 1; floe(f, x, y, t);
+    if (f.seal) { const isHero = i === 2;
+      const tagged = i < 6 ? K.clamp((t - tagAt - (i === 2 ? 0 : 1.2 + i * .4)) / .4) : 0;
+      seal(x, y - 6, f.sa + f.vr * t + Math.sin(t * .8 + i) * .05, 1.0 + f.sp * .12, tagged, 1, t); } });
+  // beat 3: the three seas named on the water, tracks from tagged seals, a survey plane
+  const e3 = K.p(t, b[3].start, b[3].start + .6) * (1 - K.p(t, b[3].end - .3, b[3].end));
+  if (e3 > 0) { g.font = '500 44px JBM';
+    [['BERING', 90, 950], ['CHUKCHI', 420, 950], ['BEAUFORT', 760, 950]].forEach(([n, x, y], i) => { const a = e3 * K.p(t, b[3].vs + 2.9 + i * .75, b[3].vs + 3.3 + i * .75);
+      g.globalAlpha = a * .9; g.fillStyle = '#061627'; g.fillRect(x - 14, y - 46, g.measureText(n).width + 28, 62); g.globalAlpha = a; g.fillStyle = '#5ac8f0'; g.fillText(n, x, y); });
+    g.globalAlpha = e3 * .7; g.fillStyle = '#a9c3d8'; g.font = '500 24px JBM'; g.fillText('DIAGRAM, NOT A MAP', 72, 1408); }
+  // beat 2: a measuring bar and a tag callout beside one seal
+  const e2 = K.p(t, b[2].vs + .8, b[2].vs + 1.3) * (1 - K.p(t, b[2].end - .3, b[2].end));
+  if (e2 > 0) { const f = floes[2], x = ((f.x + f.vx * t) % 1380) - 150, y = f.y + Math.sin(t * .5 + 2) * 8;
+    g.globalAlpha = e2; g.strokeStyle = '#FFC72C'; g.lineWidth = 4; g.beginPath(); g.moveTo(x - 90, y - 70); g.lineTo(x + 90, y - 70);
+    for (let k = 0; k <= 6; k++) { g.moveTo(x - 90 + k * 30, y - 70); g.lineTo(x - 90 + k * 30, y - (k % 3 ? 80 : 88)); } g.stroke();
+    g.fillStyle = '#FFC72C'; g.font = '500 28px JBM'; g.fillText(t < tagAt ? 'MEASURE' : 'TAG ON', x - 90, y - 100); }
+  if (e3 > 0) { const px = K.lerp(-200, 1300, K.p(t, b[3].vs + .5, b[3].ve + .5)), py = 1330 - px * .16;      // the plane and its shadow
+    g.save(); g.translate(px + 26, py + 34); g.rotate(-.16); g.globalAlpha = e3 * .3; g.fillStyle = '#061627'; g.beginPath(); g.ellipse(0, 0, 54, 9, 0, 0, 7); g.fill(); g.fillRect(-20, -60, 26, 120); g.restore();
+    g.save(); g.translate(px, py); g.rotate(-.16); g.globalAlpha = e3; g.fillStyle = '#FFC72C'; g.strokeStyle = '#061627'; g.lineWidth = 3;
+    g.beginPath(); g.ellipse(0, 0, 54, 9, 0, 0, 7); g.fill(); g.beginPath(); g.moveTo(-8, 0); g.lineTo(-26, -60); g.lineTo(-8, -60); g.lineTo(18, 0); g.lineTo(-8, 60); g.lineTo(-26, 60); g.closePath(); g.fill();
+    g.beginPath(); g.moveTo(-46, 0); g.lineTo(-58, -20); g.lineTo(-48, -20); g.lineTo(-36, 0); g.lineTo(-48, 20); g.lineTo(-58, 20); g.closePath(); g.fill(); g.restore();
+    { const lx = K.clamp(px - 100, 72, 720), ly = py + 104; g.font = '500 26px JBM'; g.globalAlpha = e3 * .85; g.fillStyle = '#061627'; g.fillRect(lx - 10, ly - 30, 226, 42); g.globalAlpha = e3; g.fillStyle = '#FFC72C'; g.fillText('AERIAL SURVEY', lx, ly); } }
+  g.globalAlpha = 1;
+}
+window.filmReady = async () => { K.buildEnd(); K.wire(); await K.ready(); };
+window.renderAt = t => { scene(t); K.update(t); K.updateEnd(t); };
+</script></body></html>

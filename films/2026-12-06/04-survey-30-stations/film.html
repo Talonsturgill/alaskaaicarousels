@@ -1,0 +1,124 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:"Instrument";src:url("../../../assets/fonts/InstrumentSerif-Regular.ttf")}
+@font-face{font-family:"InstrumentI";src:url("../../../assets/fonts/InstrumentSerif-Italic.ttf")}
+@font-face{font-family:"Manrope";src:url("../../../assets/fonts/Manrope-Var.ttf");font-weight:200 800}
+@font-face{font-family:"JBM";src:url("../../../assets/fonts/JetBrainsMono-Medium.ttf")}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#f1ece1;color:#14213d;font-family:"Manrope"}
+canvas{position:absolute;left:0;top:0}
+.t{position:absolute;left:74px;width:860px;visibility:hidden}
+.mark{position:absolute;left:74px;top:232px;font:500 26px "JBM";letter-spacing:.14em;color:#14213d}
+.mark b{color:#d99a00;font-weight:500}
+.src{position:absolute;left:74px;top:1436px;width:820px;font:500 24px/1.35 "JBM";color:#6b7280}
+.k{top:294px;font:500 30px "JBM";letter-spacing:.12em;color:#d7263d;text-transform:uppercase}
+.n{top:262px;font:400 420px/0.9 "Instrument";letter-spacing:-.03em}
+.n span,.hl{background:linear-gradient(transparent 58%,#FFC72C 58%,#FFC72C 92%,transparent 92%)}
+.h{font:400 112px/0.98 "Instrument";letter-spacing:-.01em}
+.h i{font-family:"InstrumentI";font-style:normal;color:#d7263d}
+.bd{font:700 52px/1.2 "Manrope";color:#263457}
+#end{position:absolute;inset:0;background:#f1ece1;visibility:hidden;text-align:center;color:#14213d}
+#end .end-mark{position:absolute;top:640px;width:100%;font:500 62px "JBM";letter-spacing:.12em}
+#end .end-mark svg{vertical-align:-10px;margin-right:18px;fill:#d99a00}
+#end .end-site{position:absolute;top:770px;width:100%;font:400 96px "InstrumentI";color:#d7263d}
+#end .end-credit{position:absolute;top:1000px;left:90px;width:900px;font:500 27px/1.5 "JBM";color:#6b7280}
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<div class="mark"><b>&#10022;</b> ALASKA.AI</div>
+
+<div class="t n" data-beat="0" data-in="wipe" data-d="0.6"><span>30</span></div>
+<div class="t h" style="top:640px" data-beat="0" data-at="0.1">stations</div>
+<div class="t bd" style="top:770px" data-beat="0" data-at="0.35">All one federal longline survey<br>covered this year in the Bering<br>Sea and Aleutian Islands</div>
+
+<div class="t k" data-beat="1">NOAA science center, December 1st</div>
+<div class="t h" style="top:350px" data-beat="1" data-at="0.3">What Alaska's<br>fish surveys<br><i>have lost</i></div>
+
+<div class="t k" data-beat="2">Two examples</div>
+<div class="t h" style="top:350px;font-size:96px" data-beat="2" data-at="0.0">Cancelled in <i>2024</i></div>
+<div class="t bd" style="top:462px" data-beat="2" data-at="0.2">The longline survey,<br>for lack of money</div>
+<div class="t h" style="top:620px;font-size:96px" data-beat="2" data-at="0.55">Not run since <i>2016</i></div>
+<div class="t bd" style="top:732px" data-beat="2" data-at="0.7">A deep slope survey</div>
+
+<div class="t k" data-beat="3">Greenland turbot ear bones</div>
+<div class="t h" style="top:350px;font-size:104px" data-beat="3" data-at="0.3">Nearly 1,000 a year</div>
+<div class="t h" style="top:480px;font-size:104px" data-beat="3" data-at="0.66">to <i>fewer than 100</i></div>
+
+<div class="t k" data-beat="4">What the advisers did</div>
+<div class="t h" style="top:350px" data-beat="4" data-at="0.2"><span class="hl">25%</span> safety<br>buffer</div>
+<div class="t bd" style="top:610px" data-beat="4" data-at="0.6">on that stock's catch limit,<br>for 2025 and 2026</div>
+
+<div class="src">SOURCE &nbsp;NOAA Alaska Fisheries Science Center<br>Value of Survey Data Update, December 1st</div>
+
+<script src="../_engine/kit.js"></script>
+<script>
+const g = document.getElementById('c').getContext('2d');
+const INK = '#14213d', RED = '#d7263d';
+const R = K.rng(30), jit = Array.from({length: 200}, () => (R() - .5));
+function paper(t) {
+  g.globalAlpha = 1; g.fillStyle = '#f1ece1'; g.fillRect(0, 0, 1080, 1920);
+  g.strokeStyle = 'rgba(20,33,61,.07)'; g.lineWidth = 2;
+  for (let y = 40; y < 1920; y += 48) { g.beginPath(); g.moveTo(0, y); g.lineTo(1080, y); g.stroke(); }
+  for (let x = 26; x < 1080; x += 48) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, 1920); g.stroke(); }
+  g.strokeStyle = 'rgba(215,38,61,.25)'; g.lineWidth = 3; g.beginPath(); g.moveTo(46, 0); g.lineTo(46, 1920); g.stroke();
+}
+function otolith(x, y, r, a) { g.globalAlpha = a; g.fillStyle = '#fbf8f1'; g.strokeStyle = INK; g.lineWidth = 2.5;
+  g.beginPath(); g.ellipse(x, y, r * 1.25, r, .2, 0, 7); g.fill(); g.stroke();
+  g.lineWidth = 1.5; for (const k of [.68, .4]) { g.beginPath(); g.ellipse(x - r * .1, y, r * 1.25 * k, r * k, .2, 0, 7); g.stroke(); }
+  g.fillStyle = INK; g.beginPath(); g.arc(x - r * .12, y, 2.5, 0, 7); g.fill(); }
+function box(x, y, w, label, state, a) { g.globalAlpha = a; g.lineWidth = 4; g.strokeStyle = INK; g.fillStyle = state === 'on' ? INK : 'rgba(0,0,0,0)';
+  g.beginPath(); g.rect(x, y, w, w); if (state === 'on') g.fill(); g.stroke();
+  if (state === 'x') { g.strokeStyle = RED; g.lineWidth = 7; g.beginPath(); g.moveTo(x + 8, y + 8); g.lineTo(x + w - 8, y + w - 8); g.moveTo(x + w - 8, y + 8); g.lineTo(x + 8, y + w - 8); g.stroke(); }
+  if (label) { g.fillStyle = '#6b7280'; g.font = '500 24px JBM'; g.textAlign = 'center'; g.fillText(label, x + w / 2, y + w + 34); g.textAlign = 'left'; } }
+function scene(t) {
+  const b = K.T.beats; paper(t);
+  // beat 0: thirty stations along a transect, a boat working down the line
+  const e0 = K.p(t, .2, .7) * (1 - K.p(t, b[0].end - .3, b[0].end));
+  if (e0 > 0) { const n = K.p(t, b[0].vs + .9, b[0].ve - .4) * 30;
+    const P = i => [120 + i / 29 * 820, 1190 + Math.sin(i / 29 * 5.2) * 70 + (i / 29) * 60];
+    g.globalAlpha = e0 * .55; g.strokeStyle = INK; g.lineWidth = 3; g.setLineDash([4, 12]); g.beginPath();
+    for (let i = 0; i < 30; i++) g.lineTo(...P(i)); g.stroke(); g.setLineDash([]);
+    for (let i = 0; i < 30; i++) { if (i > n) break; const [x, y] = P(i), k = K.back(K.clamp(n - i));
+      g.globalAlpha = e0; g.fillStyle = RED; g.beginPath(); g.arc(x, y, 13 * k, 0, 7); g.fill();
+      g.strokeStyle = INK; g.lineWidth = 3; g.beginPath(); g.moveTo(x, y + 16); g.lineTo(x, y + 16 + 40 * k); g.stroke(); }
+    const [bx, by] = P(Math.min(29, n)); g.globalAlpha = e0; g.fillStyle = INK;            // the boat
+    g.save(); g.translate(bx, by - 46 + Math.sin(t * 3) * 3); g.beginPath(); g.moveTo(-44, 0); g.lineTo(44, 0); g.lineTo(32, 18); g.lineTo(-34, 18); g.closePath(); g.fill();
+    g.fillRect(-14, -22, 26, 22); g.fillRect(16, -34, 4, 34); g.restore();
+    g.fillStyle = '#6b7280'; g.font = '500 26px JBM'; g.fillText('BERING SEA', 110, 1100); g.textAlign = 'right'; g.fillText('ALEUTIAN ISLANDS', 950, 1395); g.textAlign = 'left';
+    g.fillStyle = INK; g.font = '500 30px JBM'; g.fillText(String(Math.min(30, Math.ceil(n))).padStart(2, '0') + ' / 30', 110, 1395); }
+  // beat 1: a logbook page with the lost lines struck through
+  const e1 = K.p(t, b[1].start, b[1].start + .5) * (1 - K.p(t, b[1].end - .3, b[1].end));
+  if (e1 > 0) for (let i = 0; i < 6; i++) { const y = 860 + i * 84, w = 560 + jit[i] * 260, k = K.p(t, b[1].start + .3 + i * .25, b[1].start + .8 + i * .25);
+    g.globalAlpha = e1 * k * .8; g.fillStyle = 'rgba(20,33,61,.22)'; g.fillRect(120, y, w * k, 26);
+    const s = K.p(t, b[1].vs + 2.4 + i * .3, b[1].vs + 2.9 + i * .3);
+    if (s > 0 && i % 2 === 1) { g.globalAlpha = e1; g.strokeStyle = RED; g.lineWidth = 7; g.beginPath(); g.moveTo(104, y + 13); g.lineTo(104 + (w + 32) * s, y + 13 + jit[i + 9] * 10); g.stroke(); } }
+  // beat 2: two rows of year boxes
+  const e2 = K.p(t, b[2].start, b[2].start + .5) * (1 - K.p(t, b[2].end - .3, b[2].end));
+  if (e2 > 0) { const a1 = K.p(t, b[2].vs + .2, b[2].vs + .8) * e2, a2 = K.p(t, b[2].vs + 4.4, b[2].vs + 5.0) * e2;
+    g.globalAlpha = a1; g.fillStyle = INK; g.font = '500 30px JBM'; g.fillText('LONGLINE SURVEY', 110, 900);
+    [['2024', 'x'], ['2025', 'on'], ['2026', 'on']].forEach(([yr, s], i) => box(110 + i * 130, 925, 92, yr, s, a1 * K.p(t, b[2].vs + .5 + i * .35, b[2].vs + .9 + i * .35)));
+    g.globalAlpha = a1 * K.p(t, b[2].vs + 1.6, b[2].vs + 2.1); g.fillStyle = '#6b7280'; g.font = '500 24px JBM';
+    g.fillText('2025 Gulf of Alaska only', 510, 962); g.fillText('2026 one survey, 30 stations', 510, 1000);
+    g.globalAlpha = a2; g.fillStyle = INK; g.font = '500 30px JBM'; g.fillText('SLOPE SURVEY', 110, 1150);
+    for (let i = 0; i <= 10; i++) box(110 + i * 78, 1175, 62, i % 2 === 0 || i === 10 ? String(2016 + i).slice(2).padStart(3, "'") : '', i === 0 ? 'on' : 'off', a2 * K.p(t, b[2].vs + 4.6 + i * .12, b[2].vs + 4.9 + i * .12));
+    g.globalAlpha = a2; g.fillStyle = '#6b7280'; g.font = '500 24px JBM'; g.fillText('filled = survey ran', 110, 1330); }
+  // beat 3: one hundred ear bones, each ten samples, then fewer than ten left
+  const e3 = K.p(t, b[3].start, b[3].start + .5) * (1 - K.p(t, b[3].end - .3, b[3].end));
+  if (e3 > 0) { const grow = K.p(t, b[3].vs + .2, b[3].vs + 2.2) * 100, drop = K.p(t, b[3].vs + 4.3, b[3].vs + 5.6);
+    for (let i = 0; i < 100; i++) { if (i > grow) break; const keep = i < 9; const a = keep ? 1 : 1 - K.clamp(drop * 1.4 - (i % 13) / 30);
+      otolith(128 + (i % 10) * 88 + jit[i] * 6, 800 + Math.floor(i / 10) * 60 + jit[i + 100] * 5, 19, e3 * Math.max(a, .07)); }
+    g.globalAlpha = e3; g.fillStyle = '#6b7280'; g.font = '500 24px JBM'; g.fillText('each mark = 10 otolith samples a year', 110, 1404); }
+  // beat 4: the buffer taken off the top of a catch-limit bar
+  const e4 = K.p(t, b[4].start, b[4].start + .5);
+  if (e4 > 0) { const cut = K.out3(K.p(t, b[4].vs + 1.2, b[4].vs + 2.4)), X = 110, W = 820, Y = 980, H = 150;
+    g.globalAlpha = e4; g.fillStyle = INK; g.fillRect(X, Y, W * .75, H);
+    g.fillStyle = `rgba(20,33,61,${1 - cut * .88})`; g.fillRect(X + W * .75, Y, W * .25, H);
+    g.save(); g.beginPath(); g.rect(X + W * .75, Y, W * .25, H); g.clip(); g.strokeStyle = RED; g.lineWidth = 5; g.globalAlpha = e4 * cut;
+    for (let k = -200; k < 400; k += 24) { g.beginPath(); g.moveTo(X + W * .75 + k, Y + H); g.lineTo(X + W * .75 + k + H, Y); g.stroke(); } g.restore();
+    g.globalAlpha = e4; g.strokeStyle = INK; g.lineWidth = 5; g.strokeRect(X, Y, W, H);
+    g.fillStyle = '#6b7280'; g.font = '500 26px JBM'; g.fillText('CATCH LIMIT BEFORE THE BUFFER', X, Y - 22);
+    g.globalAlpha = e4 * cut; g.fillStyle = RED; g.font = '500 34px JBM'; g.textAlign = 'right'; g.fillText('25% held back', X + W, Y + H + 52); g.textAlign = 'left'; }
+  g.globalAlpha = 1;
+}
+window.filmReady = async () => { K.buildEnd(); K.wire(); await K.ready(); };
+window.renderAt = t => { scene(t); K.update(t); K.updateEnd(t); };
+</script></body></html>

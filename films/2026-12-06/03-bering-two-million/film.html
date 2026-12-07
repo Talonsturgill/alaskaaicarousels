@@ -1,0 +1,110 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:"Unbounded";src:url("../../../assets/fonts/Unbounded-Var.ttf");font-weight:200 900}
+@font-face{font-family:"Manrope";src:url("../../../assets/fonts/Manrope-Var.ttf");font-weight:200 800}
+@font-face{font-family:"JBM";src:url("../../../assets/fonts/JetBrainsMono-Medium.ttf")}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#0a0f2c;color:#eaf2ff;font-family:"Manrope"}
+canvas{position:absolute;left:0;top:0}
+.t{position:absolute;left:70px;width:870px;visibility:hidden}
+.mark{position:absolute;left:70px;top:232px;font:500 26px "JBM";letter-spacing:.14em}
+.mark b{color:#FFC72C;font-weight:500}
+.src{position:absolute;left:70px;top:1436px;width:820px;font:500 24px/1.35 "JBM";color:#8791c4}
+.k{top:294px;font:500 30px "JBM";letter-spacing:.14em;color:#ff8a2a;text-transform:uppercase}
+.two{top:300px;font:900 300px/0.9 "Unbounded";color:#FFC72C;letter-spacing:-.04em}
+.u{font:800 62px/1.04 "Unbounded";letter-spacing:-.01em}
+.u em{font-style:normal;color:#ff8a2a}.u i{font-style:normal;color:#FFC72C}
+.bd{font:600 52px/1.2 "Manrope";color:#c9d4f5}
+#end{position:absolute;inset:0;background:#0a0f2c;visibility:hidden;text-align:center}
+#end .end-mark{position:absolute;top:640px;width:100%;font:500 62px "JBM";letter-spacing:.12em}
+#end .end-mark svg{vertical-align:-10px;margin-right:18px;fill:#FFC72C}
+#end .end-site{position:absolute;top:790px;width:100%;font:800 56px "Unbounded";color:#FFC72C}
+#end .end-credit{position:absolute;top:1000px;left:90px;width:900px;font:500 27px/1.5 "JBM";color:#8791c4}
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<div class="mark"><b>&#10022;</b> ALASKA.AI</div>
+
+<div class="t two" data-beat="0" data-in="pop" data-d="0.5">2</div>
+<div class="t u" style="left:330px;top:356px;width:600px" data-beat="0" data-at="0.1" data-in="left">MILLION<br>METRIC<br>TONS</div>
+<div class="t bd" style="top:610px" data-beat="0" data-at="0.42">The yearly ceiling on Bering Sea<br>and Aleutian groundfish</div>
+
+<div class="t k" data-beat="1">Proposed December 2nd</div>
+<div class="t u" style="top:346px" data-beat="1" data-at="0.1">Limits for<br>2027 and 2028</div>
+<div class="t bd" style="top:520px" data-beat="1" data-at="0.6">Added up, they land <span style="color:#ff8a2a">exactly</span><br>on the ceiling.</div>
+
+<div class="t k" data-beat="2">What scientists call acceptable</div>
+<div class="t u" style="top:346px" data-beat="2" data-at="0.2">Almost <i>3.2 million</i><br>tons</div>
+<div class="t bd" style="top:520px" data-beat="2" data-at="0.66">The ceiling holds it lower.</div>
+
+<div class="t k" data-beat="3">The largest share</div>
+<div class="t u" style="top:346px" data-beat="3" data-at="0.0">Pollock<br><i>1,375,000 tons</i></div>
+
+<div class="t k" data-beat="4">Still a proposal</div>
+<div class="t u" style="top:346px" data-beat="4" data-at="0.3">Final rule<br>expected in <i>March</i></div>
+
+<div class="src">SOURCE &nbsp;NOAA Fisheries proposed rule<br>Federal Register, December 2nd</div>
+
+<script src="../_engine/kit.js"></script>
+<script>
+const g = document.getElementById('c').getContext('2d');
+const BASE = 1385, PX = 380 / 2000000;            // 2,000,000 t is 380 px tall, so 3,188,585 t is 606 px
+const X0 = 110, BW = 430, CEIL = BASE - 2000000 * PX, ABC = BASE - 3188585 * PX, POL = BASE - 1375000 * PX;
+const R = K.rng(2000), fish = Array.from({length: 120}, () => ({u: R(), v: R(), s: .6 + R() * .7, sp: 30 + R() * 60, ph: R() * 6.28, dir: R() < .5 ? -1 : 1}));
+const bub = Array.from({length: 60}, () => ({x: R() * 1080, y: R() * 1920, r: 2 + R() * 5, s: 30 + R() * 50}));
+function fishAt(x, y, s, dir, col) { g.save(); g.translate(x, y); g.scale(dir * s, s); g.fillStyle = col;
+  g.beginPath(); g.moveTo(-16, 0); g.quadraticCurveTo(-2, -9, 14, 0); g.quadraticCurveTo(-2, 9, -16, 0); g.fill();
+  g.beginPath(); g.moveTo(12, 0); g.lineTo(23, -7); g.lineTo(23, 7); g.closePath(); g.fill(); g.restore(); }
+function scene(t) {
+  const b = K.T.beats;
+  const bg = g.createLinearGradient(0, 0, 0, 1920); bg.addColorStop(0, '#0d1440'); bg.addColorStop(1, '#070a20');
+  g.globalAlpha = 1; g.fillStyle = bg; g.fillRect(0, 0, 1080, 1920);
+  g.strokeStyle = 'rgba(135,145,196,.10)'; g.lineWidth = 2;
+  for (let y = 780; y < 1920; y += 60) { g.beginPath(); g.moveTo(0, y); g.lineTo(1080, y); g.stroke(); }
+  for (const p of bub) { const y = 1920 - ((p.y + t * p.s) % 1920); g.globalAlpha = .18; g.strokeStyle = '#8fb4ff';
+    g.beginPath(); g.arc(p.x + Math.sin(t + p.y) * 8, y, p.r, 0, 7); g.stroke(); }
+  g.globalAlpha = 1;
+  // how full the column is: a loose school in beat 0, filled exactly to the ceiling in beat 1
+  const fill = K.lerp(.55, 1, K.out3(K.p(t, b[1].vs + .5, b[1].vs + 3.2)));
+  const top = BASE - (BASE - CEIL) * fill;
+  const pol = K.p(t, b[3].start, b[3].start + .9) * (1 - K.p(t, b[3].end - .3, b[3].end));
+  // the acceptable catch, taller than the ceiling (beat 2 on)
+  const abc = K.out3(K.p(t, b[2].vs + .6, b[2].vs + 2.6)) * (1 - K.p(t, b[2].end - .3, b[2].end));
+  if (abc > 0) { const yt = K.lerp(CEIL, ABC, abc);
+    g.fillStyle = 'rgba(234,242,255,.07)'; g.fillRect(X0, yt, BW, CEIL - yt);
+    g.save(); g.beginPath(); g.rect(X0, yt, BW, CEIL - yt); g.clip(); g.strokeStyle = 'rgba(234,242,255,.28)'; g.lineWidth = 3;
+    for (let k = -600; k < 600; k += 26) { g.beginPath(); g.moveTo(X0 + k, CEIL); g.lineTo(X0 + k + 500, CEIL - 500); g.stroke(); } g.restore();
+    g.setLineDash([14, 10]); g.strokeStyle = '#eaf2ff'; g.lineWidth = 4; g.strokeRect(X0, yt, BW, CEIL - yt); g.setLineDash([]);
+    g.globalAlpha = abc; g.fillStyle = '#eaf2ff'; g.font = '500 34px JBM'; g.fillText('3,188,585 t', X0 + BW + 34, yt + 12);
+    g.fillStyle = '#8791c4'; g.font = '500 26px JBM'; g.fillText('acceptable catch', X0 + BW + 34, yt + 50); g.globalAlpha = 1; }
+  // the column
+  g.fillStyle = 'rgba(90,200,240,.16)'; g.fillRect(X0, top, BW, BASE - top);
+  if (pol > 0) { g.fillStyle = `rgba(255,199,44,${.28 * pol})`; g.fillRect(X0, POL, BW, BASE - POL);
+    g.strokeStyle = `rgba(255,199,44,${pol})`; g.lineWidth = 4; g.beginPath(); g.moveTo(X0, POL); g.lineTo(X0 + BW, POL); g.stroke();
+    g.globalAlpha = pol; g.fillStyle = '#FFC72C'; g.font = '500 34px JBM'; g.fillText('pollock', X0 + BW + 34, POL + 96);
+    g.fillText('1,375,000 t', X0 + BW + 34, POL + 140); g.globalAlpha = 1; }
+  g.save(); g.beginPath(); g.rect(X0, top, BW, BASE - top); g.clip();
+  fish.forEach((f, i) => { const span = BW + 60, x = X0 - 30 + (((f.u * span + f.dir * t * f.sp) % span) + span) % span;
+    const y = top + 14 + f.v * (BASE - top - 28) + Math.sin(t * 1.6 + f.ph) * 6;
+    fishAt(x, y, f.s, -f.dir, pol > 0 && y > POL ? `rgba(255,199,44,${.5 + .5 * pol})` : '#7fd3f2'); });
+  g.restore();
+  g.strokeStyle = '#eaf2ff'; g.lineWidth = 5; g.beginPath(); g.moveTo(X0, 780); g.lineTo(X0, BASE); g.lineTo(X0 + BW, BASE); g.lineTo(X0 + BW, 780); g.stroke();
+  // the ceiling
+  const c = K.out5(K.p(t, b[0].vs + 1.6, b[0].vs + 2.6));
+  if (c > 0) { const glow = .6 + .4 * Math.sin(t * 5);
+    g.strokeStyle = `rgba(255,138,42,${.25 + .2 * glow})`; g.lineWidth = 20; g.beginPath(); g.moveTo(60, CEIL); g.lineTo(60 + 900 * c, CEIL); g.stroke();
+    g.strokeStyle = '#ff8a2a'; g.lineWidth = 8; g.beginPath(); g.moveTo(60, CEIL); g.lineTo(60 + 900 * c, CEIL); g.stroke();
+    g.globalAlpha = c; g.fillStyle = '#ff8a2a'; g.font = '500 34px JBM'; g.fillText('2,000,000 t', X0 + BW + 34, CEIL + 46);
+    g.fillStyle = '#8791c4'; g.font = '500 26px JBM'; g.fillText('the ceiling', X0 + BW + 34, CEIL + 82); g.globalAlpha = 1; }
+  // beat 1: the proposed total clicks onto the line
+  const hit = K.p(t, b[1].vs + 3.2, b[1].vs + 3.7) * (1 - K.p(t, b[1].end - .3, b[1].end));
+  if (hit > 0) { g.globalAlpha = hit * (1 - K.p(t, b[1].vs + 3.2, b[1].vs + 4.6) * .0); g.strokeStyle = '#FFC72C'; g.lineWidth = 6;
+    const rr = 20 + K.p(t, b[1].vs + 3.2, b[1].vs + 4.4) * 60; g.beginPath(); g.arc(X0 + BW, CEIL, rr, 0, 7); g.stroke(); g.globalAlpha = 1; }
+  // beat 4: the stamp
+  const st = K.p(t, b[4].vs + .1, b[4].vs + .45);
+  if (st > 0) { g.save(); g.translate(X0 + BW / 2, (CEIL + BASE) / 2); g.rotate(-.16); const sc = 1 + (1 - K.out5(st)) * 1.2; g.scale(sc, sc);
+    g.globalAlpha = st; g.strokeStyle = '#FFC72C'; g.lineWidth = 7; g.strokeRect(-178, -46, 356, 92);
+    g.fillStyle = '#FFC72C'; g.font = '800 56px Unbounded'; g.textAlign = 'center'; g.fillText('PROPOSED', 0, 21); g.textAlign = 'left'; g.restore(); g.globalAlpha = 1; }
+}
+window.filmReady = async () => { K.buildEnd(); K.wire(); await K.ready(); };
+window.renderAt = t => { scene(t); K.update(t); K.updateEnd(t); };
+</script></body></html>

@@ -1,0 +1,142 @@
+{
+ "slug": "07-dog-nose-study",
+ "seconds": 36.68,
+ "beats": [
+  {
+   "start": 0.2,
+   "vs": 0.5,
+   "ve": 7.03,
+   "end": 7.63
+  },
+  {
+   "start": 7.63,
+   "vs": 7.93,
+   "ve": 14.91,
+   "end": 15.51
+  },
+  {
+   "start": 15.51,
+   "vs": 15.81,
+   "ve": 22.43,
+   "end": 23.03
+  },
+  {
+   "start": 23.03,
+   "vs": 23.33,
+   "ve": 28.35,
+   "end": 28.95
+  },
+  {
+   "start": 28.95,
+   "vs": 29.25,
+   "ve": 32.83,
+   "end": 33.68
+  }
+ ],
+ "end_card_at": 33.68,
+ "voice": {
+  "voice": "Sulafat",
+  "model": [
+   "gemini-3.1-flash-tts-preview"
+  ],
+  "seconds": 28.73,
+  "takes": [
+   {
+    "line": "20 dogs. That's the least a Fairbanks study needs to test an experimental drug for dog dementia.",
+    "heard": "20 dogs. That's the least a fair bank study needs to test an experimental drug for dog dementia.",
+    "match": 0.94
+   },
+   {
+    "line": "The University of Alaska Fairbanks described it on December 3rd. Half get the drug and half get a placebo.",
+    "heard": "The University of Alaska Fairbanks described it on December 3rd. Half get the drug and half get a placebo.",
+    "match": 1.0
+   },
+   {
+    "line": "The test is a smell game. One flower pot hides a treat, and the dog is timed finding it.",
+    "heard": "The test is a smell game. One flower pot hides a treat, and the dog is timed finding it.",
+    "match": 1.0
+   },
+   {
+    "line": "A fading sense of smell is one measure of the illness, which is similar to Alzheimer's.",
+    "heard": "A fading sense of smell is one measure of the illness, which is similar to Alzheimer's.",
+    "match": 1.0
+   },
+   {
+    "line": "Whether the drug slows the decline is still under study.",
+    "heard": "Whether the drug slows the decline is still under study.",
+    "match": 1.0
+   }
+  ]
+ },
+ "music": {
+  "instagram_tiktok": {
+   "source": "library",
+   "title": "Who Likes to Party",
+   "artist": "Kevin MacLeod",
+   "licence": "CC BY 4.0",
+   "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Who%20Likes%20to%20Party.mp3",
+   "size_bytes": 10301762,
+   "sha256": "4a5d168d1714f750c85a928db9f61dba7e4c4a188965fdaac659f58daff4f7d6",
+   "start_at_seconds": 0,
+   "voice_lufs": -16.0,
+   "music_under_voice_lufs": -37.1,
+   "voice_over_music_db": 21.1
+  },
+  "facebook": {
+   "source": "lyria",
+   "title": "Original pop dance instrumental",
+   "artist": "Google Lyria",
+   "model": "lyria-3-pro-preview",
+   "lane": "pop_dance",
+   "seconds": 65.02,
+   "sha256": "347a482ee54176a838cbfeb7fee369e1879a5e00706df62b8d866b2a358ed1c3",
+   "start_at_seconds": 0,
+   "cost_usd": 0.08,
+   "voice_lufs": -16.0,
+   "music_under_voice_lufs": -36.3,
+   "voice_over_music_db": 20.3
+  }
+ },
+ "files": {
+  "instagram.mp4": {
+   "bytes": 3163813,
+   "seconds": 36.68,
+   "width": 1080,
+   "height": 1920,
+   "lufs": -14.0,
+   "sha256": "8fc4a1807ec5c390187fabd6f5785a111cfdb5e3ab497bf89dc68690a5384c17",
+   "heard_in_final_mix": "20 dogs. That's the least a fairbank study needs to test an experimental drug for dog dementia. The University of Alaska Fairbanks described it on December 3rd. Half get the drug, and half get a placebo. The test is a smell game. One flower pot hides a treat, and the dog is timed finding it. A fading sense of smell is one measure of the illness, which is similar to Alzheimer's. Whether the drug slows the decline is still under study.",
+   "words_heard_share": 0.99
+  },
+  "tiktok.mp4": {
+   "bytes": 3163813,
+   "seconds": 36.68,
+   "width": 1080,
+   "height": 1920,
+   "lufs": -14.0,
+   "sha256": "8fc4a1807ec5c390187fabd6f5785a111cfdb5e3ab497bf89dc68690a5384c17",
+   "heard_in_final_mix": "20 dogs. That's the least a fairbank study needs to test an experimental drug for dog dementia. The University of Alaska Fairbanks described it on December 3rd. Half get the drug, and half get a placebo. The test is a smell game. One flower pot hides a treat, and the dog is timed finding it. A fading sense of smell is one measure of the illness, which is similar to Alzheimer's. Whether the drug slows the decline is still under study.",
+   "words_heard_share": 0.99
+  },
+  "facebook.mp4": {
+   "bytes": 3105639,
+   "seconds": 36.68,
+   "width": 1080,
+   "height": 1920,
+   "lufs": -14.0,
+   "sha256": "a149ea6f9662947da8a392e5b465a5dc4e515e249f4b4eda50eed44e3efeac02",
+   "heard_in_final_mix": "20 dogs. That's the least a fairbank study needs to test an experimental drug for dog dementia. The University of Alaska Fairbanks described it on December 3rd. Half get the drug, and half get a placebo. The test is a smell game. One flower pot hides a treat, and the dog is timed finding it. A fading sense of smell is one measure of the illness, which is similar to Alzheimer's. Whether the drug slows the decline is still under study.",
+   "words_heard_share": 0.99
+  },
+  "facebook_voice_only.mp4": {
+   "bytes": 2887943,
+   "seconds": 36.68,
+   "width": 1080,
+   "height": 1920,
+   "lufs": -14.1,
+   "sha256": "5a2f844a20b30fca09eb46c583289b248f9410a5b9f0e7889a11ee77fecac9bb",
+   "heard_in_final_mix": "20 dogs. That's the least a fairbank study needs to test an experimental drug for dog dementia. The University of Alaska Fairbanks described it on December 3rd. Half get the drug, and half get a placebo. The test is a smell game. One flower pot hides a treat, and the dog is timed finding it. A fading sense of smell is one measure of the illness, which is similar to Alzheimer's. Whether the drug slows the decline is still under study.",
+   "words_heard_share": 0.99
+  }
+ }
+}

@@ -1,0 +1,112 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:"Fraunces";src:url("../../../assets/fonts/Fraunces-Var.ttf");font-weight:100 900}
+@font-face{font-family:"FrauncesI";src:url("../../../assets/fonts/Fraunces-Italic-Var.ttf");font-weight:100 900}
+@font-face{font-family:"Bricolage";src:url("../../../assets/fonts/BricolageGrotesque-Var.ttf");font-weight:200 800}
+@font-face{font-family:"JBM";src:url("../../../assets/fonts/JetBrainsMono-Medium.ttf")}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#0f1f17;color:#fbf1dd;font-family:"Bricolage"}
+canvas{position:absolute;left:0;top:0}
+.t{position:absolute;left:72px;width:860px;visibility:hidden}
+.mark{position:absolute;left:72px;top:232px;font:500 26px "JBM";letter-spacing:.14em}
+.mark b{color:#FFC72C;font-weight:500}
+.src{position:absolute;left:72px;top:1436px;width:820px;font:500 24px/1.35 "JBM";color:#89a694}
+.k{top:294px;font:500 30px "JBM";letter-spacing:.12em;color:#f08a4b;text-transform:uppercase}
+.n{top:286px;font:800 370px/0.9 "FrauncesI";letter-spacing:-.04em;color:#FFC72C}
+.hd{font:700 104px/0.98 "Fraunces";letter-spacing:-.02em}
+.hd em{font-family:"FrauncesI";font-style:normal;color:#f08a4b}.hd i{font-family:"FrauncesI";font-style:normal;color:#FFC72C}
+.bd{font:600 54px/1.18 "Bricolage";color:#e6dcc6}
+#end{position:absolute;inset:0;background:#0f1f17;visibility:hidden;text-align:center}
+#end .end-mark{position:absolute;top:640px;width:100%;font:500 62px "JBM";letter-spacing:.12em}
+#end .end-mark svg{vertical-align:-10px;margin-right:18px;fill:#FFC72C}
+#end .end-site{position:absolute;top:776px;width:100%;font:700 78px "FrauncesI";color:#f08a4b}
+#end .end-credit{position:absolute;top:1000px;left:90px;width:900px;font:500 27px/1.5 "JBM";color:#89a694}
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<div class="mark"><b>&#10022;</b> ALASKA.AI</div>
+
+<div class="t n" data-beat="0" data-in="pop" data-d="0.5">20</div>
+<div class="t hd" style="left:590px;top:410px;width:380px" data-beat="0" data-at="0.06" data-in="left">dogs,<br>at least</div>
+<div class="t bd" style="top:690px" data-beat="0" data-at="0.36">for a Fairbanks test of an<br>experimental drug for<br>dog dementia</div>
+
+<div class="t k" data-beat="1">Described December 3rd</div>
+<div class="t bd" style="top:340px" data-beat="1" data-at="0.05">University of Alaska Fairbanks</div>
+<div class="t hd" style="top:440px" data-beat="1" data-at="0.5">Half get <i>the drug</i></div>
+<div class="t hd" style="top:560px" data-beat="1" data-at="0.74">Half get <em>a placebo</em></div>
+
+<div class="t k" data-beat="2">The test</div>
+<div class="t hd" style="top:344px" data-beat="2" data-at="0.0">A smell game</div>
+<div class="t bd" style="top:476px" data-beat="2" data-at="0.3">One flower pot hides a treat.<br>The dog is <span style="color:#FFC72C">timed</span> finding it.</div>
+
+<div class="t k" data-beat="3">Why smell</div>
+<div class="t hd" style="top:344px;font-size:92px" data-beat="3" data-at="0.0">A fading nose is<br>one measure<br>of the illness</div>
+<div class="t bd" style="top:660px" data-beat="3" data-at="0.62">which is similar to Alzheimer's.</div>
+
+<div class="t k" data-beat="4">Not known yet</div>
+<div class="t hd" style="top:344px;font-size:92px" data-beat="4" data-at="0.0">Whether the drug<br>slows the decline</div>
+<div class="t bd" style="top:566px" data-beat="4" data-at="0.5">Eligible dogs are 8 to 16 years old<br>and 18 to 60 pounds.</div>
+
+<div class="src">SOURCE &nbsp;University of Alaska Fairbanks<br>Alaska Science Forum, December 3rd</div>
+
+<script src="../_engine/kit.js"></script>
+<script>
+const g = document.getElementById('c').getContext('2d');
+const CL = '#d9713c', CREAM = '#fbf1dd', GOLD = '#FFC72C';
+const R = K.rng(20), tilt = Array.from({length: 20}, () => (R() - .5) * .5);
+function paw(x, y, s, rot, col, a) { g.save(); g.translate(x, y); g.rotate(rot); g.scale(s, s); g.globalAlpha = a; g.fillStyle = col;
+  g.beginPath(); g.ellipse(0, 14, 30, 25, 0, 0, 7); g.fill();
+  for (const [dx, dy, r] of [[-33, -16, 12], [-12, -34, 13], [12, -34, 13], [33, -16, 12]]) { g.beginPath(); g.ellipse(dx, dy, r, r * 1.25, dx * .012, 0, 7); g.fill(); }
+  g.restore(); }
+function pot(x, y, s, wig, a) { g.save(); g.translate(x, y); g.rotate(wig); g.scale(s, s); g.globalAlpha = a;
+  g.fillStyle = CL; g.beginPath(); g.moveTo(-52, -120); g.lineTo(52, -120); g.lineTo(78, -22); g.lineTo(-78, -22); g.closePath(); g.fill();   // upside down: narrow end up
+  g.fillStyle = '#bf5c2c'; g.fillRect(-88, -24, 176, 24);
+  g.fillStyle = '#7a3516'; g.beginPath(); g.ellipse(0, -120, 15, 5, 0, 0, 7); g.fill();     // the hole on top
+  g.fillStyle = 'rgba(255,255,255,.12)'; g.beginPath(); g.moveTo(-40, -116); g.lineTo(-22, -116); g.lineTo(-40, -26); g.lineTo(-62, -26); g.closePath(); g.fill();
+  g.restore(); }
+function dog(x, y, s, nod, a) { g.save(); g.translate(x, y); g.rotate(nod); g.scale(s, s); g.globalAlpha = a;
+  g.fillStyle = '#c9b48f';
+  g.beginPath(); g.moveTo(-250, -150); g.bezierCurveTo(-170, -230, -40, -230, 10, -150);          // skull
+  g.bezierCurveTo(70, -128, 150, -110, 205, -84); g.bezierCurveTo(232, -70, 232, -30, 200, -24);  // muzzle top to nose
+  g.bezierCurveTo(140, -8, 60, 6, 10, 10); g.bezierCurveTo(-60, 60, -200, 80, -300, 40); g.lineTo(-300, -110); g.closePath(); g.fill();
+  g.fillStyle = '#8a6f4a'; g.beginPath(); g.moveTo(-190, -196); g.bezierCurveTo(-270, -190, -300, -60, -250, 30); g.bezierCurveTo(-200, 10, -160, -80, -150, -180); g.closePath(); g.fill();  // ear
+  g.fillStyle = '#1a1410'; g.beginPath(); g.ellipse(208, -58, 26, 22, .2, 0, 7); g.fill();          // nose
+  g.beginPath(); g.arc(-28, -122, 11, 0, 7); g.fill();                                              // eye
+  g.fillStyle = CREAM; g.beginPath(); g.arc(-24, -126, 3.5, 0, 7); g.fill();
+  g.strokeStyle = '#1a1410'; g.lineWidth = 5; g.lineCap = 'round'; g.beginPath(); g.moveTo(150, -18); g.quadraticCurveTo(100, 6, 40, 0); g.stroke();
+  g.restore(); }
+function wisps(x, y, t, a, n = 3) { g.lineCap = 'round'; for (let i = 0; i < n; i++) { g.globalAlpha = a * (.5 + .5 * Math.sin(t * 2 + i)); g.strokeStyle = GOLD; g.lineWidth = 6;
+  g.beginPath(); for (let k = 0; k <= 20; k++) { const u = k / 20; g.lineTo(x + (i - (n - 1) / 2) * 34 + Math.sin(u * 7 + t * 2.2 + i * 2) * 16 * u, y - u * 150); } g.stroke(); } }
+function scene(t) {
+  const b = K.T.beats;
+  const bg = g.createRadialGradient(540, 1150, 80, 540, 1150, 1100); bg.addColorStop(0, '#1d3a2a'); bg.addColorStop(1, '#0b1711');
+  g.globalAlpha = 1; g.fillStyle = bg; g.fillRect(0, 0, 1080, 1920);
+  g.fillStyle = '#16291e'; g.fillRect(0, 1380, 1080, 540);                             // floor
+  g.strokeStyle = 'rgba(251,241,221,.08)'; g.lineWidth = 3; for (let i = -6; i < 16; i++) { g.beginPath(); g.moveTo(540 + i * 90, 1380); g.lineTo(540 + i * 240, 1920); g.stroke(); }
+  // beats 0 and 1: twenty paws, then ten and ten
+  const e0 = (1 - K.p(t, b[1].end - .35, b[1].end));
+  if (e0 > 0) { const n = K.p(t, b[0].vs + .3, b[0].ve - 1.5) * 20, split = K.p(t, b[1].vs + 3.0, b[1].vs + 3.8);
+    for (let i = 0; i < 20; i++) { if (i > n) break; const k = K.back(K.clamp(n - i)), col = i % 5, row = Math.floor(i / 5);
+      const drug = row < 2, gap = split * 30 * (drug ? -1 : 1);
+      paw(170 + col * 185, 960 + row * 106 + gap, .98 * k, tilt[i], drug ? (split > 0 ? GOLD : CREAM) : (split > 0 ? '#f08a4b' : CREAM), e0); }
+    if (split > 0) { g.globalAlpha = e0 * split; g.font = '500 30px JBM'; g.fillStyle = GOLD; g.fillText('10 DRUG', 72, 846); g.fillStyle = '#f08a4b'; g.fillText('10 PLACEBO', 72, 1396); } }
+  // beats 2 to 4: the pots, the nose, the clock
+  const e2 = K.p(t, b[2].start, b[2].start + .5);
+  if (e2 > 0) { const found = K.p(t, b[2].ve - 1.0, b[2].ve - .4), X = i => 150 + i * 195, HIT = 3;
+    const fade = 1 - .75 * K.p(t, b[3].vs + .4, b[3].ve);                               // the scent fades in beat 3
+    for (let i = 0; i < 5; i++) { const lift = i === HIT ? found : 0, k = K.back(K.p(t, b[2].start + .1 + i * .12, b[2].start + .6 + i * .12));
+      if (i === HIT && lift > 0) { g.globalAlpha = e2; g.fillStyle = CREAM; g.save(); g.translate(X(i), 1362); g.rotate(-.3);     // the treat
+        g.fillRect(-26, -8, 52, 16); for (const [dx, dy] of [[-28, -9], [-28, 9], [28, -9], [28, 9]]) { g.beginPath(); g.arc(dx, dy, 11, 0, 7); g.fill(); } g.restore(); }
+      pot(X(i), 1380 - lift * 150, k, i === HIT ? Math.sin(t * 16) * .05 * (1 - found) * K.p(t, b[2].vs + 3, b[2].vs + 4) + lift * .5 : 0, e2); }
+    wisps(X(HIT), 1250 - found * 20, t, e2 * fade * (K.since(t, 4) > 0 ? .25 : 1));
+    const run = K.p(t, b[2].vs + .6, b[2].ve - 1.0), settle = K.out3(run);
+    const dx = K.lerp(-330, X(HIT) - 250, settle);                                      // the dog works along the row
+    dog(dx, 1250 + Math.sin(t * 7) * 5 * (1 - found), .86, Math.sin(t * 7) * .03 + .12, e2);
+    const cx = 880, cy = 900, clock = K.p(t, b[2].vs + .6, b[2].ve - 1.0) * (1 - K.p(t, b[3].start - .3, b[3].start));   // the stopwatch
+    if (clock > 0) { g.globalAlpha = 1; g.strokeStyle = 'rgba(251,241,221,.25)'; g.lineWidth = 12; g.beginPath(); g.arc(cx, cy, 62, 0, 7); g.stroke();
+      g.strokeStyle = GOLD; g.beginPath(); g.arc(cx, cy, 62, -Math.PI / 2, -Math.PI / 2 + run * 5.2); g.stroke();
+      g.fillStyle = GOLD; g.fillRect(cx - 10, cy - 92, 20, 18); g.font = '500 30px JBM'; g.textAlign = 'center'; g.fillStyle = CREAM; g.fillText('TIMED', cx, cy + 11); g.textAlign = 'left'; } }
+  g.globalAlpha = 1;
+}
+window.filmReady = async () => { K.buildEnd(); K.wire(); await K.ready(); };
+window.renderAt = t => { scene(t); K.update(t); K.updateEnd(t); };
+</script></body></html>

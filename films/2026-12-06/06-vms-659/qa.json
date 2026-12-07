@@ -1,0 +1,142 @@
+{
+ "slug": "06-vms-659",
+ "seconds": 41.6,
+ "beats": [
+  {
+   "start": 0.2,
+   "vs": 0.5,
+   "ve": 7.24,
+   "end": 7.84
+  },
+  {
+   "start": 7.84,
+   "vs": 8.14,
+   "ve": 15.58,
+   "end": 16.18
+  },
+  {
+   "start": 16.18,
+   "vs": 16.48,
+   "ve": 23.35,
+   "end": 23.95
+  },
+  {
+   "start": 23.95,
+   "vs": 24.25,
+   "ve": 32.53,
+   "end": 33.13
+  },
+  {
+   "start": 33.13,
+   "vs": 33.43,
+   "ve": 37.75,
+   "end": 38.6
+  }
+ ],
+ "end_card_at": 38.6,
+ "voice": {
+  "voice": "Sulafat",
+  "model": [
+   "gemini-3.1-flash-tts-preview"
+  ],
+  "seconds": 33.65,
+  "takes": [
+   {
+    "line": "659 respondents. That's the federal estimate for Alaska's fishing vessel tracking program.",
+    "heard": "659 respondents. That's the federal estimate for Alaska's Fishing Vessel Tracking Program.",
+    "match": 1.0
+   },
+   {
+    "line": "Each boat carries a unit that sends its position by satellite several times an hour. The crew does nothing.",
+    "heard": "Each boat carries a unit that sends its position by satellite several times an hour. The crew does nothing.",
+    "match": 1.0
+   },
+   {
+    "line": "Enforcement uses the tracks to watch closed waters, including areas that protect Steller sea lions.",
+    "heard": "Enforcement uses the tracks to watch closed waters, including areas that protect stellar sea lions.",
+    "match": 0.93
+   },
+   {
+    "line": "The estimated cost to the people who carry it is 973,324 dollars a year.",
+    "heard": "The estimated cost to the people who carry it is $973,324 a year.",
+    "match": 0.93
+   },
+   {
+    "line": "On December 3rd NOAA asked to keep it going with no changes.",
+    "heard": "On December 3, NOAA asked to keep it going, with no changes.",
+    "match": 1.0
+   }
+  ]
+ },
+ "music": {
+  "instagram_tiktok": {
+   "source": "library",
+   "title": "Digital Lemonade",
+   "artist": "Kevin MacLeod",
+   "licence": "CC BY 4.0",
+   "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Digital%20Lemonade.mp3",
+   "size_bytes": 5764221,
+   "sha256": "be9f665efd035dea23a1e9539c534ba905f44144f7dda05a0a663ccecda1ab21",
+   "start_at_seconds": 0,
+   "voice_lufs": -16.0,
+   "music_under_voice_lufs": -38.8,
+   "voice_over_music_db": 22.8
+  },
+  "facebook": {
+   "source": "lyria",
+   "title": "Original warm house instrumental",
+   "artist": "Google Lyria",
+   "model": "lyria-3-pro-preview",
+   "lane": "warm_house",
+   "seconds": 64.57,
+   "sha256": "3eb86148e1d87b343f6b9a9edf74bc7777faacb84130b0891b57579b6ed2af99",
+   "start_at_seconds": 18,
+   "cost_usd": 0.08,
+   "voice_lufs": -16.0,
+   "music_under_voice_lufs": -36.4,
+   "voice_over_music_db": 20.4
+  }
+ },
+ "files": {
+  "instagram.mp4": {
+   "bytes": 7994331,
+   "seconds": 41.6,
+   "width": 1080,
+   "height": 1920,
+   "lufs": -14.1,
+   "sha256": "729780c7eb71a8eef5d31025d60215a42a87e926aa2d061e198cb9e434a89d74",
+   "heard_in_final_mix": "659 respondents. That's the federal estimate for Alaska's fishing vessel tracking program. Each boat carries a unit that sends its position by satellite several times an hour. The crew does nothing. Enforcement uses the tracks to watch closed waters, including areas that protect stellar sea lions. The estimated cost to the people who carry it is $973,324 a year. On December 3, NOAA asked to keep it going, with no changes.",
+   "words_heard_share": 0.97
+  },
+  "tiktok.mp4": {
+   "bytes": 7994331,
+   "seconds": 41.6,
+   "width": 1080,
+   "height": 1920,
+   "lufs": -14.1,
+   "sha256": "729780c7eb71a8eef5d31025d60215a42a87e926aa2d061e198cb9e434a89d74",
+   "heard_in_final_mix": "659 respondents. That's the federal estimate for Alaska's fishing vessel tracking program. Each boat carries a unit that sends its position by satellite several times an hour. The crew does nothing. Enforcement uses the tracks to watch closed waters, including areas that protect stellar sea lions. The estimated cost to the people who carry it is $973,324 a year. On December 3, NOAA asked to keep it going, with no changes.",
+   "words_heard_share": 0.97
+  },
+  "facebook.mp4": {
+   "bytes": 7919947,
+   "seconds": 41.6,
+   "width": 1080,
+   "height": 1920,
+   "lufs": -14.1,
+   "sha256": "48524ee26b3e06539611d1567b57213ed59b73ba58330dbd39ea6d13bf9d7288",
+   "heard_in_final_mix": "659 respondents. That's the federal estimate for Alaska's fishing vessel tracking program. Each boat carries a unit that sends its position by satellite several times an hour. The crew does nothing. Enforcement uses the tracks to watch closed waters, including areas that protect stellar sea lions. The estimated cost to the people who carry it is $973,324 a year. On December 3, NOAA asked to keep it going, with no changes.",
+   "words_heard_share": 0.97
+  },
+  "facebook_voice_only.mp4": {
+   "bytes": 7688588,
+   "seconds": 41.6,
+   "width": 1080,
+   "height": 1920,
+   "lufs": -14.1,
+   "sha256": "4dc959ffcfcb3d86f9bf90d80aa27122b799a55fff58c7df5f44498d242e33f8",
+   "heard_in_final_mix": "659 respondents. That's the federal estimate for Alaska's Fishing Vessel Tracking Program. Each boat carries a unit that sends its position by satellite several times an hour. The crew does nothing. Enforcement uses the tracks to watch closed waters, including areas that protect stellar sea lions. The estimated cost to the people who carry it is $973,324 a year. On December 3, NOAA asked to keep it going with no changes.",
+   "words_heard_share": 0.97
+  }
+ }
+}

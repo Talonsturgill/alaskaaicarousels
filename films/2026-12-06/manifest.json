@@ -1,0 +1,651 @@
+{
+ "build": "One-time film build for Alaska AI, owner approved December 6th, 2026",
+ "published": "nothing",
+ "branch": "tsturg/adoring-dijkstra-t1f6i1",
+ "films_ready": 8,
+ "copy_check": "check_copy: 230 strings checked, 0 problems",
+ "story_gate": "event dated December 1st, 2026 or later, with the date read on the primary source",
+ "not_done_as_asked": [
+  {
+   "asked": "Meta Sound Collection music on the Facebook copies",
+   "done": "Not done. Meta Sound Collection needs a Facebook login. Loaded in a real browser on December 6th, facebook.com/sound/collection shows 'Log in or sign up' and no track can be downloaded without an account. Each facebook.mp4 instead carries an original Google Lyria instrumental made for that film, which is NOT Meta Sound Collection music. It was chosen because the owner approved Lyria on December 6th after Facebook flagged library tracks. Each film also ships facebook_voice_only.mp4 (voice, no music, no music credit) and voice_stem.m4a, and _engine/remix_facebook.py lays a downloaded Sound Collection track under the film with the same mix in one command."
+  },
+  {
+   "asked": "Lyria on about 1 in 4",
+   "done": "Done for the Instagram and TikTok copies: 2 of 8 films (04 and 08) carry a Lyria beat, the other 6 a library track. Because of the line above, all 8 Facebook copies carry Lyria, which is more Lyria than 1 in 4 on that platform. 11 Lyria calls were made (about 88 cents at 8 cents a call): 8 beats are in the films and 3 were thrown away and composed again because a voice detector heard something like a voice in them."
+  },
+  {
+   "asked": "Upbeat pop or dance, a fresh track each film, never two the same in a row",
+   "done": "Done with 8 different beds. The 6 library tracks are Kevin MacLeod titles from incompetech.com (CC BY 4.0) picked for tempo (112 to 129 beats a minute by measurement). They are NOT in assets/reel/music/tracks.json, whose library is mostly calm, so they are not reserved in Talonsturgill/alaska-ai-weekly config/music_reserved.json and this session could not write there. If any of these films posts, add its title to that list. The music log branch claude/music-log-v1 was read and not written, because nothing here is published and the session may push only to its own branch. Since none of these tracks is in the nightly rotation's library, no nightly Reel can land on the same track back to back."
+  },
+  {
+   "asked": "Listen-check the audio",
+   "done": "Checked by measurement, not by ear. Every file was measured for loudness (all within 0.1 of -14 LUFS), the voice sits 20 to 23 dB over the music while words are spoken, and each finished file was transcribed by a speech model, which heard 89 to 100 percent of the script's words (the misses are place names it spells differently, such as Aleutian and Sitkin). A person should still listen once before posting."
+  },
+  {
+   "asked": "Stories that are Alaska AI, tech, maritime or science",
+   "done": "All 8 are maritime or science, as the brief favored. None is an AI story. Scouts found no AI or tech event dated December 1st or later that cleared the primary-source bar and had not already been told. One tech candidate (a $1.6 million UAF energy instructor program, December 3rd) was verified and left out as the weakest fit."
+  },
+  {
+   "asked": "Commit to a new branch, then report",
+   "done": "Committed and pushed to tsturg/adoring-dijkstra-t1f6i1 only. No pull request, no merge, no Upload-Post call, no Gmail draft, no lane ledger written, docs/ not rebuilt."
+  }
+ ],
+ "films": [
+  {
+   "slug": "01-halibut-155-million",
+   "headline": "155 million pounds of spawning halibut, and a survey with holes in it",
+   "source_date": "2026-12-01",
+   "source_date_as_printed": "1 December 2026",
+   "dated_sentence": "IPHC 2026. Report of the 102nd Session of the IPHC Interim Meeting (IM102). Electronic meeting, 1 December 2026.",
+   "source_url": "https://www.iphc.int/uploads/2026/12/IPHC-2026-IM102-R-Report-of-the-IM102.pdf",
+   "source_owner": "International Pacific Halibut Commission",
+   "read_on": "2026-12-06 (Alaska time), fetched and read in full during this build",
+   "seconds": 42.5,
+   "size": "1080x1920",
+   "voice": {
+    "status": "Gemini TTS, voice Sulafat, on every line",
+    "model": [
+     "gemini-3.1-flash-tts-preview"
+    ],
+    "seconds_spoken": 34.55
+   },
+   "music": {
+    "instagram_tiktok": {
+     "kind": "library",
+     "title": "Protofunk",
+     "artist": "Kevin MacLeod",
+     "sha256": "9b28e419c33831b67e44ecff94591568d0f65120d2bee383d7fb24278373c277",
+     "starts_at_seconds": 8,
+     "voice_over_music_db": 22.4,
+     "licence": "CC BY 4.0",
+     "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Protofunk.mp3",
+     "size_bytes": 4486869,
+     "credit_on_end_card": "Music \"Protofunk\" by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0"
+    },
+    "facebook": {
+     "kind": "Lyria",
+     "title": "Original disco pop instrumental",
+     "artist": "Google Lyria",
+     "sha256": "7803c1e0b684b02b0d0ee17346ce096e3d34b83e4058296237da09b5b1058458",
+     "starts_at_seconds": 0,
+     "voice_over_music_db": 21.5,
+     "model": "lyria-3-pro-preview",
+     "lane": "disco_pop",
+     "credit_on_end_card": "Original music made for this video with Google Lyria"
+    },
+    "meta_sound_collection": "not used, needs a Facebook login"
+   },
+   "files": {
+    "instagram.mp4": {
+     "bytes": 6855428,
+     "sha256": "06902d4f7f91656ebf0fcd65e40f22f0fec4367a1ecfe0d90b568b238ffeba41",
+     "lufs": -14.0,
+     "words_heard_share": 0.96
+    },
+    "tiktok.mp4": {
+     "bytes": 6855428,
+     "sha256": "06902d4f7f91656ebf0fcd65e40f22f0fec4367a1ecfe0d90b568b238ffeba41",
+     "lufs": -14.0,
+     "words_heard_share": 0.96
+    },
+    "facebook.mp4": {
+     "bytes": 6865762,
+     "sha256": "22720d5a5a08433151f19988dc31ae839431e24d625983d584f050c12ad23ccd",
+     "lufs": -14.0,
+     "words_heard_share": 0.96
+    },
+    "facebook_voice_only.mp4": {
+     "bytes": 6639278,
+     "sha256": "1307819f1f22407b8dd30487841bb31b2d06b8fa61653369c81189c7453c7341",
+     "lufs": -14.1,
+     "words_heard_share": 0.96
+    }
+   },
+   "captions": {
+    "facebook": 537,
+    "instagram": 445,
+    "tiktok": 164
+   },
+   "caveat": ""
+  },
+  {
+   "slug": "02-aleutian-rats",
+   "headline": "4 Aleutian islands, no people, and a federal plan to remove every rat",
+   "source_date": "2026-12-03",
+   "source_date_as_printed": "Thursday, December 3, 2026",
+   "dated_sentence": "[Federal Register Volume 91, Number 231 (Thursday, December 3, 2026)]",
+   "source_url": "https://www.govinfo.gov/content/pkg/FR-2026-12-03/html/2026-24474.htm",
+   "source_owner": "U.S. Fish and Wildlife Service, in the Federal Register",
+   "read_on": "2026-12-06 (Alaska time), fetched and read in full during this build",
+   "seconds": 41.7,
+   "size": "1080x1920",
+   "voice": {
+    "status": "Gemini TTS, voice Sulafat, on every line",
+    "model": [
+     "gemini-3.1-flash-tts-preview"
+    ],
+    "seconds_spoken": 33.75
+   },
+   "music": {
+    "instagram_tiktok": {
+     "kind": "library",
+     "title": "Stringed Disco",
+     "artist": "Kevin MacLeod",
+     "sha256": "d8e5946c7510e8cb3304b98d1e704e9ce91046e2e22ac5c7bb023364b42efca6",
+     "starts_at_seconds": 5,
+     "voice_over_music_db": 22.0,
+     "licence": "CC BY 4.0",
+     "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Stringed%20Disco.mp3",
+     "size_bytes": 5712311,
+     "credit_on_end_card": "Music \"Stringed Disco\" by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0"
+    },
+    "facebook": {
+     "kind": "Lyria",
+     "title": "Original pop dance instrumental",
+     "artist": "Google Lyria",
+     "sha256": "26a6fb79da0c7dfa3c7aafdb879d81b511acb716278f3829338e61a47b9b343b",
+     "starts_at_seconds": 0,
+     "voice_over_music_db": 22.0,
+     "model": "lyria-3-pro-preview",
+     "lane": "pop_dance",
+     "credit_on_end_card": "Original music made for this video with Google Lyria"
+    },
+    "meta_sound_collection": "not used, needs a Facebook login"
+   },
+   "files": {
+    "instagram.mp4": {
+     "bytes": 7763968,
+     "sha256": "e543902240f4b43cb53a6df8efd3368b7f4830e45b5302ffa6ca93a46a97a391",
+     "lufs": -14.1,
+     "words_heard_share": 0.92
+    },
+    "tiktok.mp4": {
+     "bytes": 7763968,
+     "sha256": "e543902240f4b43cb53a6df8efd3368b7f4830e45b5302ffa6ca93a46a97a391",
+     "lufs": -14.1,
+     "words_heard_share": 0.92
+    },
+    "facebook.mp4": {
+     "bytes": 7695715,
+     "sha256": "d5ace7484b4435aed773e59fa3cb52c835416bab8787f7b7cf44259ce95407a7",
+     "lufs": -14.1,
+     "words_heard_share": 0.95
+    },
+    "facebook_voice_only.mp4": {
+     "bytes": 7466830,
+     "sha256": "efcd5efdc9a7dbb0058108d4d2d53077b2fcc4de6ad87bde003a9e90c45bfdba",
+     "lufs": -14.1,
+     "words_heard_share": 0.93
+    }
+   },
+   "captions": {
+    "facebook": 538,
+    "instagram": 426,
+    "tiktok": 152
+   },
+   "caveat": ""
+  },
+  {
+   "slug": "03-bering-two-million",
+   "headline": "2 million metric tons, the ceiling on Bering Sea groundfish, and the proposed 2027 limits land right on it",
+   "source_date": "2026-12-02",
+   "source_date_as_printed": "Wednesday, December 2, 2026",
+   "dated_sentence": "[Federal Register Volume 91, Number 230 (Wednesday, December 2, 2026)]",
+   "source_url": "https://www.govinfo.gov/content/pkg/FR-2026-12-02/html/2026-24399.htm",
+   "source_owner": "National Marine Fisheries Service (NOAA Fisheries), in the Federal Register",
+   "read_on": "2026-12-06 (Alaska time), fetched and read in full during this build",
+   "seconds": 42.66,
+   "size": "1080x1920",
+   "voice": {
+    "status": "Gemini TTS, voice Sulafat, on every line",
+    "model": [
+     "gemini-2.5-pro-preview-tts",
+     "gemini-3.1-flash-tts-preview"
+    ],
+    "seconds_spoken": 34.71
+   },
+   "music": {
+    "instagram_tiktok": {
+     "kind": "library",
+     "title": "Raving Energy",
+     "artist": "Kevin MacLeod",
+     "sha256": "0aa9c5fc963d458a75df8760d67b5709465ba8badccd2cd356310ea856250b50",
+     "starts_at_seconds": 0,
+     "voice_over_music_db": 22.7,
+     "licence": "CC BY 4.0",
+     "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Raving%20Energy.mp3",
+     "size_bytes": 10708031,
+     "credit_on_end_card": "Music \"Raving Energy\" by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0"
+    },
+    "facebook": {
+     "kind": "Lyria",
+     "title": "Original warm house instrumental",
+     "artist": "Google Lyria",
+     "sha256": "ad09777e6e4b1a9c3e6d6ae0503937a6311af3a3a0dd49fbff6c19904095a313",
+     "starts_at_seconds": 10,
+     "voice_over_music_db": 22.4,
+     "model": "lyria-3-pro-preview",
+     "lane": "warm_house",
+     "credit_on_end_card": "Original music made for this video with Google Lyria"
+    },
+    "meta_sound_collection": "not used, needs a Facebook login"
+   },
+   "files": {
+    "instagram.mp4": {
+     "bytes": 8786887,
+     "sha256": "b48d46e6b4ec819d83c5851cb7d13e446077ea7689f393b82143bfa21bc2b2b5",
+     "lufs": -14.1,
+     "words_heard_share": 0.99
+    },
+    "tiktok.mp4": {
+     "bytes": 8786887,
+     "sha256": "b48d46e6b4ec819d83c5851cb7d13e446077ea7689f393b82143bfa21bc2b2b5",
+     "lufs": -14.1,
+     "words_heard_share": 0.99
+    },
+    "facebook.mp4": {
+     "bytes": 8695405,
+     "sha256": "aabdfbccf3f34260c041a754bdccce84caf0448bac85446c31fa4e8fc0d56a33",
+     "lufs": -14.0,
+     "words_heard_share": 1.0
+    },
+    "facebook_voice_only.mp4": {
+     "bytes": 8471505,
+     "sha256": "87b7ff6a86fe2b07334d47548c7d94065db14861c7b700f1be424b86de2f8fec",
+     "lufs": -14.1,
+     "words_heard_share": 1.0
+    }
+   },
+   "captions": {
+    "facebook": 483,
+    "instagram": 406,
+    "tiktok": 150
+   },
+   "caveat": "Proposed numbers. The notice says they can change after the Council's December meeting, which was still under way."
+  },
+  {
+   "slug": "04-survey-30-stations",
+   "headline": "30 stations, all one federal longline survey covered this year in the Bering Sea and Aleutians",
+   "source_date": "2026-12-01",
+   "source_date_as_printed": "December 1, 2026",
+   "dated_sentence": "Value of Survey Data Update Braeden Van Deynze, PhD (braeden.vandeynze@noaa.gov) December 1, 2026",
+   "source_url": "https://meetings.npfmc.org/CommentReview/DownloadFile?p=236a8b67-1d21-492b-adca-6398424462d0.pdf&fileName=B8%20Costs%20of%20Survey%20Reductions.pdf",
+   "source_owner": "NOAA Alaska Fisheries Science Center (author Braeden Van Deynze, PhD), filed with the North Pacific Fishery Management Council",
+   "read_on": "2026-12-06 (Alaska time), fetched and read in full during this build",
+   "seconds": 42.87,
+   "size": "1080x1920",
+   "voice": {
+    "status": "Gemini TTS, voice Sulafat, on every line",
+    "model": [
+     "gemini-3.1-flash-tts-preview"
+    ],
+    "seconds_spoken": 34.92
+   },
+   "music": {
+    "instagram_tiktok": {
+     "kind": "Lyria",
+     "title": "Original pop dance instrumental",
+     "artist": "Google Lyria",
+     "sha256": "f109a6954dd0c50b2c8a04b5ce1de7108ac43512e23d1ea05a06fd6da1e4b6c4",
+     "starts_at_seconds": 0,
+     "voice_over_music_db": 21.6,
+     "model": "lyria-3-pro-preview",
+     "lane": "pop_dance",
+     "credit_on_end_card": "Original music made for this video with Google Lyria"
+    },
+    "facebook": {
+     "kind": "Lyria",
+     "title": "Original pop dance instrumental",
+     "artist": "Google Lyria",
+     "sha256": "f109a6954dd0c50b2c8a04b5ce1de7108ac43512e23d1ea05a06fd6da1e4b6c4",
+     "starts_at_seconds": 0,
+     "voice_over_music_db": 21.6,
+     "model": "lyria-3-pro-preview",
+     "lane": "pop_dance",
+     "credit_on_end_card": "Original music made for this video with Google Lyria"
+    },
+    "meta_sound_collection": "not used, needs a Facebook login"
+   },
+   "files": {
+    "instagram.mp4": {
+     "bytes": 3452543,
+     "sha256": "7be310830123e5e48a0b0f3b94c9fc49d14730b8cb32001beeb7cd45fc013877",
+     "lufs": -14.1,
+     "words_heard_share": 0.89
+    },
+    "tiktok.mp4": {
+     "bytes": 3452543,
+     "sha256": "7be310830123e5e48a0b0f3b94c9fc49d14730b8cb32001beeb7cd45fc013877",
+     "lufs": -14.1,
+     "words_heard_share": 0.89
+    },
+    "facebook.mp4": {
+     "bytes": 3452543,
+     "sha256": "7be310830123e5e48a0b0f3b94c9fc49d14730b8cb32001beeb7cd45fc013877",
+     "lufs": -14.1,
+     "words_heard_share": 0.89
+    },
+    "facebook_voice_only.mp4": {
+     "bytes": 3234841,
+     "sha256": "5794c85515f0187b897b5668141a4a444aa6f78e7bc934a5ce77981b391b95fc",
+     "lufs": -14.1,
+     "words_heard_share": 0.89
+    }
+   },
+   "captions": {
+    "facebook": 518,
+    "instagram": 469,
+    "tiktok": 199
+   },
+   "caveat": "NOAA's document, read on the Council's meeting site where it was filed. No noaa.gov copy was found."
+  },
+  {
+   "slug": "05-great-sitkin-dome",
+   "headline": "5 years of lava at Great Sitkin, and the dome is still growing",
+   "source_date": "2026-12-04",
+   "source_date_as_printed": "2026-12-04 21:04:33 UTC",
+   "dated_sentence": "2026-12-04 21:04:33 UTC Satellite radar observations during this this past week showed continued slow growth of active lava dome within the summit crater of Great Sitkin Volcano.",
+   "source_url": "https://avo.alaska.edu/activity/great-sitkin",
+   "source_owner": "Alaska Volcano Observatory",
+   "read_on": "2026-12-06 (Alaska time), fetched and read in full during this build",
+   "seconds": 36.43,
+   "size": "1080x1920",
+   "voice": {
+    "status": "Gemini TTS, voice Sulafat, on every line",
+    "model": [
+     "gemini-3.1-flash-tts-preview"
+    ],
+    "seconds_spoken": 28.48
+   },
+   "music": {
+    "instagram_tiktok": {
+     "kind": "library",
+     "title": "EDM Detection Mode",
+     "artist": "Kevin MacLeod",
+     "sha256": "746f7b1d4dad9c949a67bc063e0ca79da34452c69cd98f4ab9c16a712e92e951",
+     "starts_at_seconds": 15,
+     "voice_over_music_db": 22.6,
+     "licence": "CC BY 4.0",
+     "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/EDM%20Detection%20Mode.mp3",
+     "size_bytes": 11704283,
+     "credit_on_end_card": "Music \"EDM Detection Mode\" by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0"
+    },
+    "facebook": {
+     "kind": "Lyria",
+     "title": "Original disco pop instrumental",
+     "artist": "Google Lyria",
+     "sha256": "d717856ca8e1b2752a9a5452be355dc5ec360b821f94f920f4279082fa9f4100",
+     "starts_at_seconds": 10,
+     "voice_over_music_db": 22.3,
+     "model": "lyria-3-pro-preview",
+     "lane": "disco_pop",
+     "credit_on_end_card": "Original music made for this video with Google Lyria"
+    },
+    "meta_sound_collection": "not used, needs a Facebook login"
+   },
+   "files": {
+    "instagram.mp4": {
+     "bytes": 4517725,
+     "sha256": "672819ae14009f70adf106dbeeab664fc42d17d487cb6fea8d133eff7ddcf52a",
+     "lufs": -14.1,
+     "words_heard_share": 0.96
+    },
+    "tiktok.mp4": {
+     "bytes": 4517725,
+     "sha256": "672819ae14009f70adf106dbeeab664fc42d17d487cb6fea8d133eff7ddcf52a",
+     "lufs": -14.1,
+     "words_heard_share": 0.96
+    },
+    "facebook.mp4": {
+     "bytes": 4478174,
+     "sha256": "d26e5e5832d519b24dbb88e0425127619fa6874fe35f21749b6b80c2c5613420",
+     "lufs": -14.1,
+     "words_heard_share": 0.96
+    },
+    "facebook_voice_only.mp4": {
+     "bytes": 4260560,
+     "sha256": "867e2c4d389870d0b8aea7c545965a647992f5f10c288f8bd36a043293a08b14",
+     "lufs": -14.1,
+     "words_heard_share": 0.97
+    }
+   },
+   "captions": {
+    "facebook": 474,
+    "instagram": 380,
+    "tiktok": 162
+   },
+   "caveat": "A routine weekly update with no change in alert level."
+  },
+  {
+   "slug": "06-vms-659",
+   "headline": "659 respondents in Alaska's fishing vessel tracking program, and NOAA wants to keep it running",
+   "source_date": "2026-12-03",
+   "source_date_as_printed": "Thursday, December 3, 2026",
+   "dated_sentence": "[Federal Register Volume 91, Number 231 (Thursday, December 3, 2026)]",
+   "source_url": "https://www.govinfo.gov/content/pkg/FR-2026-12-03/html/2026-24475.htm",
+   "source_owner": "National Oceanic and Atmospheric Administration, in the Federal Register",
+   "read_on": "2026-12-06 (Alaska time), fetched and read in full during this build",
+   "seconds": 41.6,
+   "size": "1080x1920",
+   "voice": {
+    "status": "Gemini TTS, voice Sulafat, on every line",
+    "model": [
+     "gemini-3.1-flash-tts-preview"
+    ],
+    "seconds_spoken": 33.65
+   },
+   "music": {
+    "instagram_tiktok": {
+     "kind": "library",
+     "title": "Digital Lemonade",
+     "artist": "Kevin MacLeod",
+     "sha256": "be9f665efd035dea23a1e9539c534ba905f44144f7dda05a0a663ccecda1ab21",
+     "starts_at_seconds": 0,
+     "voice_over_music_db": 22.8,
+     "licence": "CC BY 4.0",
+     "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Digital%20Lemonade.mp3",
+     "size_bytes": 5764221,
+     "credit_on_end_card": "Music \"Digital Lemonade\" by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0"
+    },
+    "facebook": {
+     "kind": "Lyria",
+     "title": "Original warm house instrumental",
+     "artist": "Google Lyria",
+     "sha256": "3eb86148e1d87b343f6b9a9edf74bc7777faacb84130b0891b57579b6ed2af99",
+     "starts_at_seconds": 18,
+     "voice_over_music_db": 20.4,
+     "model": "lyria-3-pro-preview",
+     "lane": "warm_house",
+     "credit_on_end_card": "Original music made for this video with Google Lyria"
+    },
+    "meta_sound_collection": "not used, needs a Facebook login"
+   },
+   "files": {
+    "instagram.mp4": {
+     "bytes": 7994331,
+     "sha256": "729780c7eb71a8eef5d31025d60215a42a87e926aa2d061e198cb9e434a89d74",
+     "lufs": -14.1,
+     "words_heard_share": 0.97
+    },
+    "tiktok.mp4": {
+     "bytes": 7994331,
+     "sha256": "729780c7eb71a8eef5d31025d60215a42a87e926aa2d061e198cb9e434a89d74",
+     "lufs": -14.1,
+     "words_heard_share": 0.97
+    },
+    "facebook.mp4": {
+     "bytes": 7919947,
+     "sha256": "48524ee26b3e06539611d1567b57213ed59b73ba58330dbd39ea6d13bf9d7288",
+     "lufs": -14.1,
+     "words_heard_share": 0.97
+    },
+    "facebook_voice_only.mp4": {
+     "bytes": 7688588,
+     "sha256": "4dc959ffcfcb3d86f9bf90d80aa27122b799a55fff58c7df5f44498d242e33f8",
+     "lufs": -14.1,
+     "words_heard_share": 0.97
+    }
+   },
+   "captions": {
+    "facebook": 491,
+    "instagram": 459,
+    "tiktok": 166
+   },
+   "caveat": ""
+  },
+  {
+   "slug": "07-dog-nose-study",
+   "headline": "20 dogs wanted for a Fairbanks test of an experimental dog dementia drug",
+   "source_date": "2026-12-03",
+   "source_date_as_printed": "Dec. 3, 2026",
+   "dated_sentence": "Testing whether a dog's nose knows Alaska Science Forum: Sara Wilbur 907-474-5229 Dec. 3, 2026",
+   "source_url": "https://www.uaf.edu/news/testing-whether-a-dogs-nose-knows.php",
+   "source_owner": "University of Alaska Fairbanks",
+   "read_on": "2026-12-06 (Alaska time), fetched and read in full during this build",
+   "seconds": 36.68,
+   "size": "1080x1920",
+   "voice": {
+    "status": "Gemini TTS, voice Sulafat, on every line",
+    "model": [
+     "gemini-3.1-flash-tts-preview"
+    ],
+    "seconds_spoken": 28.73
+   },
+   "music": {
+    "instagram_tiktok": {
+     "kind": "library",
+     "title": "Who Likes to Party",
+     "artist": "Kevin MacLeod",
+     "sha256": "4a5d168d1714f750c85a928db9f61dba7e4c4a188965fdaac659f58daff4f7d6",
+     "starts_at_seconds": 0,
+     "voice_over_music_db": 21.1,
+     "licence": "CC BY 4.0",
+     "url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Who%20Likes%20to%20Party.mp3",
+     "size_bytes": 10301762,
+     "credit_on_end_card": "Music \"Who Likes to Party\" by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0"
+    },
+    "facebook": {
+     "kind": "Lyria",
+     "title": "Original pop dance instrumental",
+     "artist": "Google Lyria",
+     "sha256": "347a482ee54176a838cbfeb7fee369e1879a5e00706df62b8d866b2a358ed1c3",
+     "starts_at_seconds": 0,
+     "voice_over_music_db": 20.3,
+     "model": "lyria-3-pro-preview",
+     "lane": "pop_dance",
+     "credit_on_end_card": "Original music made for this video with Google Lyria"
+    },
+    "meta_sound_collection": "not used, needs a Facebook login"
+   },
+   "files": {
+    "instagram.mp4": {
+     "bytes": 3163813,
+     "sha256": "8fc4a1807ec5c390187fabd6f5785a111cfdb5e3ab497bf89dc68690a5384c17",
+     "lufs": -14.0,
+     "words_heard_share": 0.99
+    },
+    "tiktok.mp4": {
+     "bytes": 3163813,
+     "sha256": "8fc4a1807ec5c390187fabd6f5785a111cfdb5e3ab497bf89dc68690a5384c17",
+     "lufs": -14.0,
+     "words_heard_share": 0.99
+    },
+    "facebook.mp4": {
+     "bytes": 3105639,
+     "sha256": "a149ea6f9662947da8a392e5b465a5dc4e515e249f4b4eda50eed44e3efeac02",
+     "lufs": -14.0,
+     "words_heard_share": 0.99
+    },
+    "facebook_voice_only.mp4": {
+     "bytes": 2887943,
+     "sha256": "5a2f844a20b30fca09eb46c583289b248f9410a5b9f0e7889a11ee77fecac9bb",
+     "lufs": -14.1,
+     "words_heard_share": 0.99
+    }
+   },
+   "captions": {
+    "facebook": 522,
+    "instagram": 418,
+    "tiktok": 152
+   },
+   "caveat": "A dated university column that recruits dogs for a pilot. It reports no result."
+  },
+  {
+   "slug": "08-seal-permit-10-years",
+   "headline": "10 years, the research permit NOAA's Marine Mammal Laboratory wants for Alaska seals and sea lions",
+   "source_date": "2026-12-07",
+   "source_date_as_printed": "Monday, December 7, 2026",
+   "dated_sentence": "[Federal Register Volume 91, Number 233 (Monday, December 7, 2026)]",
+   "source_url": "https://www.govinfo.gov/content/pkg/FR-2026-12-07/html/2026-24749.htm",
+   "source_owner": "National Marine Fisheries Service (NOAA Fisheries), in the Federal Register",
+   "read_on": "2026-12-06 (Alaska time), fetched and read in full during this build",
+   "seconds": 43.34,
+   "size": "1080x1920",
+   "voice": {
+    "status": "Gemini TTS, voice Sulafat, on every line",
+    "model": [
+     "gemini-3.1-flash-tts-preview"
+    ],
+    "seconds_spoken": 35.39
+   },
+   "music": {
+    "instagram_tiktok": {
+     "kind": "Lyria",
+     "title": "Original disco pop instrumental",
+     "artist": "Google Lyria",
+     "sha256": "8ca9fa49888364e91fe5613c7892330f867cc93856718f8958827070eaf5be75",
+     "starts_at_seconds": 0,
+     "voice_over_music_db": 22.3,
+     "model": "lyria-3-pro-preview",
+     "lane": "disco_pop",
+     "credit_on_end_card": "Original music made for this video with Google Lyria"
+    },
+    "facebook": {
+     "kind": "Lyria",
+     "title": "Original disco pop instrumental",
+     "artist": "Google Lyria",
+     "sha256": "8ca9fa49888364e91fe5613c7892330f867cc93856718f8958827070eaf5be75",
+     "starts_at_seconds": 0,
+     "voice_over_music_db": 22.3,
+     "model": "lyria-3-pro-preview",
+     "lane": "disco_pop",
+     "credit_on_end_card": "Original music made for this video with Google Lyria"
+    },
+    "meta_sound_collection": "not used, needs a Facebook login"
+   },
+   "files": {
+    "instagram.mp4": {
+     "bytes": 7368126,
+     "sha256": "64a2cc2c0706889abdfd844817fabd60bbe74ea42d7e33879184615138da05b7",
+     "lufs": -14.1,
+     "words_heard_share": 0.94
+    },
+    "tiktok.mp4": {
+     "bytes": 7368126,
+     "sha256": "64a2cc2c0706889abdfd844817fabd60bbe74ea42d7e33879184615138da05b7",
+     "lufs": -14.1,
+     "words_heard_share": 0.94
+    },
+    "facebook.mp4": {
+     "bytes": 7368126,
+     "sha256": "64a2cc2c0706889abdfd844817fabd60bbe74ea42d7e33879184615138da05b7",
+     "lufs": -14.1,
+     "words_heard_share": 0.94
+    },
+    "facebook_voice_only.mp4": {
+     "bytes": 7144033,
+     "sha256": "6572ce592f8e5196f3991c0c375404b4cc8a8ec16828fe25dd53502b9a2535ba",
+     "lufs": -14.0,
+     "words_heard_share": 0.95
+    }
+   },
+   "captions": {
+    "facebook": 558,
+    "instagram": 415,
+    "tiktok": 145
+   },
+   "caveat": "The Federal Register issue is dated December 7th and the signature line December 2nd. Read on December 6th Alaska time, when the issue was already online."
+  }
+ ]
+}

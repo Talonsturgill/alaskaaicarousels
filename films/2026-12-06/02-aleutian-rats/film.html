@@ -1,0 +1,126 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:"Archivo";src:url("../../../assets/fonts/Archivo-Var.ttf");font-weight:100 900;font-stretch:62% 125%}
+@font-face{font-family:"JBM";src:url("../../../assets/fonts/JetBrainsMono-Medium.ttf")}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#080d1a;color:#f4f8ff;font-family:"Archivo"}
+canvas{position:absolute;left:0;top:0}
+.t{position:absolute;left:70px;width:860px;visibility:hidden}
+.mark{position:absolute;left:70px;top:232px;font:500 26px "JBM";letter-spacing:.14em}
+.mark b{color:#FFC72C;font-weight:500}
+.src{position:absolute;left:70px;top:1436px;width:820px;font:500 24px/1.35 "JBM";color:#7f8fb0}
+.k{top:292px;font:500 30px "JBM";letter-spacing:.14em;color:#FFC72C;text-transform:uppercase}
+.four{top:300px;left:56px;font:900 430px/0.8 "Archivo";font-stretch:70%;color:#FFC72C}
+.hd{font:900 108px/0.94 "Archivo";font-stretch:68%;text-transform:uppercase;letter-spacing:.005em}
+.hd em{font-style:normal;color:#ff5a3c}
+.hd i{font-style:normal;color:#FFC72C}
+.bd{font:600 54px/1.16 "Archivo";font-stretch:92%;color:#cfd9ee}
+#end{position:absolute;inset:0;background:#080d1a;visibility:hidden;text-align:center}
+#end .end-mark{position:absolute;top:640px;width:100%;font:500 62px "JBM";letter-spacing:.12em}
+#end .end-mark svg{vertical-align:-10px;margin-right:18px;fill:#FFC72C}
+#end .end-site{position:absolute;top:780px;width:100%;font:900 82px "Archivo";font-stretch:70%;color:#FFC72C;text-transform:uppercase;letter-spacing:.02em}
+#end .end-credit{position:absolute;top:1000px;left:90px;width:900px;font:500 27px/1.5 "JBM";color:#7f8fb0}
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<div class="mark"><b>&#10022;</b> ALASKA.AI</div>
+
+<div class="t four" data-beat="0" data-in="pop" data-d="0.5">4</div>
+<div class="t hd" style="left:330px;top:356px;width:600px" data-beat="0" data-at="0.1" data-in="left">Islands.<br>No people.</div>
+<div class="t hd" style="top:640px;font-size:92px" data-beat="0" data-at="0.5">Remove <em>every<br>last rat.</em></div>
+
+<div class="t k" data-beat="1">Draft plan, December 3rd</div>
+<div class="t hd" style="top:344px;font-size:96px" data-beat="1" data-at="0.12">U.S. Fish and<br>Wildlife Service</div>
+<div class="t bd" style="top:560px" data-beat="1" data-at="0.5">Great Sitkin, Amchitka,<br>Kiska and Attu</div>
+
+<div class="t k" data-beat="2">How they got there</div>
+<div class="t hd" style="top:344px;font-size:96px" data-beat="2" data-at="0.02">Ships and<br>military activity</div>
+<div class="t bd" style="top:566px" data-beat="2" data-at="0.5">Rats eat the <span style="color:#ff5a3c">eggs and chicks</span><br>of ground nesting seabirds.</div>
+
+<div class="t k" data-beat="3">It has worked before</div>
+<div class="t hd" style="top:344px;font-size:96px" data-beat="3" data-at="0.2">Hawadax Island<br>cleared in <i>2008</i></div>
+<div class="t bd" style="top:566px" data-beat="3" data-at="0.62"><span style="color:#FFC72C">5 years later</span> seabirds<br>were coming back.</div>
+
+<div class="t k" data-beat="4">Your turn</div>
+<div class="t hd" style="top:344px;font-size:96px" data-beat="4" data-at="0.0">Comment through<br><i>January 4th, 2027</i></div>
+<div class="t bd" style="top:566px" data-beat="4" data-at="0.45">Preferred method<br>bait pellets</div>
+
+<div class="src">SOURCE &nbsp;U.S. Fish and Wildlife Service<br>Federal Register, December 3rd</div>
+
+<script src="../_engine/kit.js"></script>
+<script>
+const g = document.getElementById('c').getContext('2d');
+const names = ['GREAT SITKIN', 'AMCHITKA', 'KISKA', 'ATTU'];
+const isl = [{x: 800, y: 870, r: 92, sx: 1.05, seed: 11, lx: 668, la: 'right'}, {x: 560, y: 1020, r: 84, sx: 1.8, seed: 23, lx: 760, la: 'left'},
+             {x: 330, y: 1175, r: 84, sx: 1.55, seed: 37, lx: 500, la: 'left'}, {x: 215, y: 1318, r: 80, sx: 1.3, seed: 51, lx: 352, la: 'left'}];
+for (const s of isl) { const R = K.rng(s.seed);
+  s.h = Array.from({length: 5}, (_, k) => ({a: (0.22 - k * .03) * R(), ph: R() * 6.28, k: k + 2}));
+  s.rad = th => s.r * (1 + s.h.reduce((q, h) => q + h.a * Math.sin(h.k * th + h.ph), 0));
+  s.rats = Array.from({length: 26}, () => ({th: R() * 6.28, d: Math.sqrt(R()) * .78, ph: R() * 6.28, sp: .6 + R()}));
+  s.nests = Array.from({length: 14}, () => ({th: R() * 6.28, d: .25 + R() * .55}));
+  s.birds = Array.from({length: 12}, () => ({ph: R() * 6.28, rr: 1.2 + R() * .7, sp: .5 + R() * .5, y: (R() - .5) * 40})); }
+function shape(s, k = 1) { g.beginPath();
+  for (let i = 0; i <= 72; i++) { const th = i / 72 * 6.283, r = s.rad(th) * k; g.lineTo(s.x + Math.cos(th) * r * s.sx, s.y + Math.sin(th) * r * .8); }
+  g.closePath(); }
+const inside = (s, th, d) => [s.x + Math.cos(th) * s.rad(th) * d * s.sx, s.y + Math.sin(th) * s.rad(th) * d * .8];
+function ship(x, y, a) { g.save(); g.translate(x, y); g.globalAlpha = a; g.fillStyle = '#9fb0d0';
+  g.beginPath(); g.moveTo(-58, 0); g.lineTo(58, 0); g.lineTo(44, 20); g.lineTo(-46, 20); g.closePath(); g.fill();
+  g.fillRect(-20, -24, 34, 24); g.fillRect(-2, -44, 8, 20); g.restore(); }
+function scene(t) {
+  const b = K.T.beats;
+  g.globalAlpha = 1; g.fillStyle = '#080d1a'; g.fillRect(0, 0, 1080, 1920);
+  const sea = g.createRadialGradient(540, 1250, 100, 540, 1250, 1100);
+  sea.addColorStop(0, '#132445'); sea.addColorStop(1, '#080d1a'); g.fillStyle = sea; g.fillRect(0, 0, 1080, 1920);
+  g.strokeStyle = 'rgba(110,165,255,.13)'; g.lineWidth = 3; g.lineCap = 'round';      // swell lines
+  for (let r = 0; r < 34; r++) { const y = 760 + r * 36; for (let q = 0; q < 6; q++) {
+    const x = ((q * 230 + r * 67 + t * (14 + (r % 3) * 6)) % 1300) - 110;
+    g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + 30, y - 7, x + 60, y); g.stroke(); } }
+  const clearedAll = 0;   // the plan is a draft: nothing is cleared on screen
+  const aim = K.p(t, b[4].vs + .3, b[4].vs + 1.2);
+  isl.forEach((s, i) => {
+    const pop = K.back(K.p(t, 0.35 + i * 0.42, 0.9 + i * 0.42));
+    if (pop <= 0) return;
+    const solo = K.p(t, b[3].start, b[3].start + .5) * (1 - K.p(t, b[3].end - .4, b[3].end));  // beat 3 stands in one island
+    const dim = i === 1 ? 1 : 1 - solo * .78;
+    g.save(); g.translate(s.x, s.y); g.scale(pop, pop); g.translate(-s.x, -s.y);
+    g.globalAlpha = dim * .5; g.fillStyle = '#5ac8f0'; shape(s, 1.16 + Math.sin(t * 1.4 + i) * .02); g.globalAlpha = dim * .16; g.fill();
+    g.globalAlpha = dim; g.fillStyle = '#c8b98a'; shape(s, 1.05); g.fill();
+    g.fillStyle = '#3f5a3c'; shape(s, .96); g.fill();
+    g.fillStyle = '#56764a'; shape(s, .62); g.fill();
+    g.fillStyle = '#e9eef8'; shape(s, .2); g.fill();
+    // nests (white) get eaten in beat 2, come back in beat 3 on island 1 and in beat 4 everywhere
+    const eaten = K.p(t, b[2].vs + 3.2, b[2].ve + .3), back = i === 1 ? K.p(t, b[3].vs + 4.5, b[3].ve) : 0;
+    s.nests.forEach((n, j) => { const alive = Math.max(1 - K.clamp(eaten * 14 - j), K.clamp(back * 14 - j), K.clamp(clearedAll * 20 - j - 6));
+      if (alive <= 0) return; const [x, y] = inside(s, n.th, n.d);
+      g.globalAlpha = dim * alive; g.fillStyle = '#f4f8ff'; g.beginPath(); g.ellipse(x, y, 6.5, 8.5, 0, 0, 7); g.fill(); });
+    // rats (red): arrive in beat 2 order, cleared on island 1 in beat 3, everywhere at the end
+    const gone1 = i === 1 ? K.p(t, b[3].vs + 1.3, b[3].vs + 3.4) : 0;
+    s.rats.forEach((r, j) => { const g1 = Math.max(K.clamp(gone1 * 26 - j), K.clamp(clearedAll * 30 - j));
+      if (g1 >= 1) return; const [x, y] = inside(s, r.th + Math.sin(t * r.sp + r.ph) * .5, r.d * (.8 + .2 * Math.sin(t * r.sp * 1.7 + r.ph)));
+      g.globalAlpha = dim * (1 - g1); g.fillStyle = '#ff5a3c'; g.beginPath(); g.arc(x, y, 6.5, 0, 7); g.fill(); });
+    g.restore();
+    // birds wheel back over a cleared island
+    const fly = Math.max(i === 1 ? K.p(t, b[3].vs + 4.2, b[3].ve) * (1 - K.p(t, b[3].end - .3, b[3].end)) : 0, 0);
+    if (aim > 0) { g.globalAlpha = aim * .9; g.strokeStyle = '#FFC72C'; g.lineWidth = 4; g.setLineDash([16, 12]); g.lineDashOffset = -t * 30; shape(s, 1.32); g.stroke(); g.setLineDash([]); }
+    if (fly > 0) s.birds.forEach((d, j) => { if (j / 12 > fly) return; const a = t * d.sp + d.ph;
+      const x = s.x + Math.cos(a) * s.r * d.rr * s.sx, y = s.y + Math.sin(a) * s.r * d.rr * .6 + d.y, fl = Math.sin(t * 9 + j) * 7;
+      g.globalAlpha = .95; g.strokeStyle = '#FFC72C'; g.lineWidth = 4.5; g.beginPath(); g.moveTo(x - 15, y - fl); g.lineTo(x, y + 4); g.lineTo(x + 15, y - fl); g.stroke(); });
+    // name tags
+    const tag = K.p(t, b[1].vs + 2.6 + i * .75, b[1].vs + 3.1 + i * .75);
+    if (tag > 0) { g.globalAlpha = tag * dim; g.font = '500 30px JBM'; g.fillStyle = '#f4f8ff';
+      const lx = s.lx;
+      g.textAlign = s.la; g.fillText(i === 1 && K.since(t, 3) > 0 && K.since(t, 4) < 0 ? 'HAWADAX' : names[i], lx, s.y + 10); g.textAlign = 'left'; }
+  });
+  // beat 3 borrows the middle island as a stand-in for Hawadax: say so on the art
+  const e3 = K.p(t, b[3].start + .2, b[3].start + .7) * (1 - K.p(t, b[3].end - .4, b[3].end));
+  if (e3 > 0) { g.globalAlpha = e3 * .8; g.fillStyle = '#7f8fb0'; g.font = '500 24px JBM'; g.fillText('DIAGRAM, NOT A MAP', 70, 1408); }
+  else { g.globalAlpha = .7 * K.p(t, 2.2, 2.8); g.fillStyle = '#7f8fb0'; g.font = '500 24px JBM'; g.fillText('DIAGRAM, NOT TO SCALE', 620, 1408); }
+  // beat 2: ships come in from the right
+  const s2 = K.p(t, b[2].start, b[2].vs + 3.0);
+  if (s2 > 0 && K.since(t, 3) < 0) { const a = 1 - K.p(t, b[2].end - .5, b[2].end);
+    ship(K.lerp(1220, 960, K.out3(s2)), 980 + Math.sin(t * 1.3) * 5, a); ship(K.lerp(1320, 800, K.out3(s2)), 1150 + Math.sin(t * 1.1 + 1) * 5, a);
+    ship(K.lerp(1420, 640, K.out3(s2)), 1330 + Math.sin(t * 1.2 + 2) * 5, a); }
+  g.globalAlpha = 1;
+}
+window.filmReady = async () => { K.buildEnd(); K.wire(); await K.ready(); };
+window.renderAt = t => { scene(t); K.update(t); K.updateEnd(t); };
+</script></body></html>

@@ -1,0 +1,118 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:"Bricolage";src:url("../../../assets/fonts/BricolageGrotesque-Var.ttf");font-weight:200 800;font-stretch:75% 100%}
+@font-face{font-family:"Space";src:url("../../../assets/fonts/SpaceGrotesk-Var.ttf");font-weight:300 700}
+@font-face{font-family:"JBM";src:url("../../../assets/fonts/JetBrainsMono-Medium.ttf")}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#0a0a0e;color:#f5efe6;font-family:"Space"}
+canvas{position:absolute;left:0;top:0}
+.t{position:absolute;left:72px;width:860px;visibility:hidden}
+.mark{position:absolute;left:72px;top:232px;font:500 26px "JBM";letter-spacing:.14em}
+.mark b{color:#FFC72C;font-weight:500}
+.src{position:absolute;left:72px;top:1436px;width:820px;font:500 24px/1.35 "JBM";color:#9a938a}
+.k{top:294px;font:500 30px "JBM";letter-spacing:.12em;color:#ff7a3a;text-transform:uppercase}
+.five{top:262px;font:800 460px/0.9 "Bricolage";font-stretch:80%;letter-spacing:-.05em;
+  background:linear-gradient(180deg,#FFC72C 10%,#ff5a1f 78%);-webkit-background-clip:text;color:transparent}
+.hd{font:800 100px/0.96 "Bricolage";font-stretch:82%;letter-spacing:-.02em}
+.hd em{font-style:normal;color:#ff7a3a}.hd i{font-style:normal;color:#FFC72C}
+.bd{font:600 54px/1.18 "Space";color:#e2d9cc}
+#end{position:absolute;inset:0;background:#0a0a0e;visibility:hidden;text-align:center}
+#end .end-mark{position:absolute;top:640px;width:100%;font:500 62px "JBM";letter-spacing:.12em}
+#end .end-mark svg{vertical-align:-10px;margin-right:18px;fill:#FFC72C}
+#end .end-site{position:absolute;top:780px;width:100%;font:800 76px "Bricolage";color:#ff7a3a}
+#end .end-credit{position:absolute;top:1000px;left:90px;width:900px;font:500 27px/1.5 "JBM";color:#9a938a}
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<div class="mark"><b>&#10022;</b> ALASKA.AI</div>
+
+<div class="t five" data-beat="0" data-in="pop" data-d="0.5">5</div>
+<div class="t hd" style="left:360px;top:380px;width:580px" data-beat="0" data-at="0.06" data-in="left">years<br>and<br>counting</div>
+<div class="t bd" style="top:700px" data-beat="0" data-at="0.4">of lava erupting at<br>Great Sitkin Volcano</div>
+
+<div class="t k" data-beat="1">Volcano observatory, December 4th</div>
+<div class="t hd" style="top:384px" data-beat="1" data-at="0.42">The lava dome<br>is <em>still growing</em></div>
+<div class="t bd" style="top:610px" data-beat="1" data-at="0.86">Slowly.</div>
+
+<div class="t k" data-beat="2">All week</div>
+<div class="t hd" style="top:344px" data-beat="2" data-at="0.0">Clouds hid<br>the mountain</div>
+<div class="t bd" style="top:570px" data-beat="2" data-at="0.5"><span style="color:#7ef0c0">Satellite radar</span> picked up<br>the growth anyway.</div>
+
+<div class="t k" data-beat="3">Since July 2021</div>
+<div class="t hd" style="top:344px;font-size:92px" data-beat="3" data-at="0.0">Lava filled most of<br>the summit crater</div>
+<div class="t bd" style="top:560px" data-beat="3" data-at="0.55">and moved into<br>the valleys below.</div>
+
+<div class="t k" data-beat="4">Where it stands</div>
+<div class="t hd" style="top:344px" data-beat="4" data-at="0.1">Alert level<br><i>WATCH</i></div>
+<div class="t hd" style="top:570px;font-size:84px" data-beat="4" data-at="0.55">Color code <em>ORANGE</em></div>
+
+<div class="src">SOURCE &nbsp;Alaska Volcano Observatory<br>Great Sitkin update, December 4th</div>
+
+<script src="../_engine/kit.js"></script>
+<script>
+const g = document.getElementById('c').getContext('2d');
+const R = K.rng(5709), stars = Array.from({length: 140}, () => ({x: R() * 1080, y: R() * 1100, r: .6 + R() * 1.8, ph: R() * 6.28}));
+const puffs = Array.from({length: 26}, () => ({ph: R(), dx: (R() - .5), s: .6 + R() * .8}));
+const clouds = Array.from({length: 16}, () => ({x: R() * 1500 - 200, y: 860 + R() * 430, w: 300 + R() * 360, h: 90 + R() * 90, sp: 14 + R() * 24}));
+const CX = 560, RIM = 1010;                        // crater centre and rim height
+function mountain() { g.beginPath(); g.moveTo(-40, 1560); g.lineTo(120, 1440); g.lineTo(250, 1340); g.lineTo(340, 1210); g.lineTo(420, 1090);
+  g.lineTo(455, RIM); g.quadraticCurveTo(500, RIM + 78, CX, RIM + 84); g.quadraticCurveTo(620, RIM + 78, 668, RIM + 6);
+  g.lineTo(720, 1100); g.lineTo(800, 1190); g.lineTo(900, 1330); g.lineTo(1010, 1430); g.lineTo(1120, 1520); g.lineTo(1120, 1920); g.lineTo(-40, 1920); g.closePath(); }
+function scene(t) {
+  const b = K.T.beats;
+  const sky = g.createLinearGradient(0, 0, 0, 1500); sky.addColorStop(0, '#07070b'); sky.addColorStop(.6, '#15101a'); sky.addColorStop(1, '#2a1512');
+  g.globalAlpha = 1; g.fillStyle = sky; g.fillRect(0, 0, 1080, 1920);
+  for (const s of stars) { g.globalAlpha = .35 + .35 * Math.sin(t * 1.5 + s.ph); g.fillStyle = '#f5efe6'; g.beginPath(); g.arc(s.x, s.y, s.r, 0, 7); g.fill(); }
+  const grow = 1 + .16 * K.p(t, b[1].vs, b[1].ve + .5);                  // the dome, a touch bigger by the end of beat 1
+  const pulse = .5 + .5 * Math.sin(t * 2.4);
+  const glow = g.createRadialGradient(CX, RIM + 20, 10, CX, RIM + 20, 420);
+  glow.addColorStop(0, `rgba(255,110,40,${.5 + .14 * pulse})`); glow.addColorStop(1, 'rgba(255,90,31,0)');
+  g.globalAlpha = 1; g.fillStyle = glow; g.fillRect(0, 500, 1080, 1000);
+  for (const p of puffs) { const life = (t * .12 * p.s + p.ph) % 1;      // steam
+    g.globalAlpha = .16 * (1 - life); g.fillStyle = '#d8cfc4'; g.beginPath();
+    g.arc(CX + p.dx * 60 + life * 130 * (p.dx + .4), RIM - 10 - life * 230, 24 + life * 70, 0, 7); g.fill(); }
+  g.globalAlpha = 1; g.fillStyle = '#191418'; mountain(); g.fill();
+  g.save(); mountain(); g.clip();                                        // ridges
+  g.strokeStyle = 'rgba(245,239,230,.07)'; g.lineWidth = 3;
+  for (let i = 0; i < 12; i++) { g.beginPath(); g.moveTo(CX + (i - 6) * 26, RIM + 90); g.lineTo(CX + (i - 6) * 150, 1900); g.stroke(); }
+  g.fillStyle = 'rgba(245,239,230,.10)'; g.beginPath(); g.moveTo(300, 1260); g.lineTo(455, RIM); g.lineTo(500, 1100); g.lineTo(420, 1300); g.fill();
+  // beat 3: lava tongues into the valleys
+  const flow = K.out3(K.p(t, b[3].vs + .3, b[3].ve + .4));
+  if (flow > 0) for (const [dx, len, w] of [[-170, 300, 46], [150, 360, 54], [10, 210, 40]]) { const L = len * flow;
+    const lg = g.createLinearGradient(0, RIM + 60, 0, RIM + 60 + L); lg.addColorStop(0, '#ffc72c'); lg.addColorStop(.5, '#ff5a1f'); lg.addColorStop(1, '#7a1f0c');
+    g.strokeStyle = lg; g.lineWidth = w; g.lineCap = 'round'; g.beginPath(); g.moveTo(CX + dx * .2, RIM + 70);
+    g.quadraticCurveTo(CX + dx * .6, RIM + 70 + L * .5, CX + dx + Math.sin(t * 1.5 + dx) * 4, RIM + 70 + L); g.stroke(); }
+  g.restore();
+  // the dome
+  const dg = g.createRadialGradient(CX, RIM + 40, 6, CX, RIM + 40, 120 * grow);
+  dg.addColorStop(0, '#fff1b8'); dg.addColorStop(.35, '#ffc72c'); dg.addColorStop(.75, '#ff5a1f'); dg.addColorStop(1, '#8a240e');
+  g.fillStyle = dg; g.beginPath(); g.ellipse(CX, RIM + 70, 96 * grow, 74 * grow, 0, Math.PI, 0); g.fill();
+  g.strokeStyle = `rgba(20,10,8,.55)`; g.lineWidth = 4;                   // cooling crust cracks
+  for (let i = 0; i < 6; i++) { const a = Math.PI + (i + .5) / 6 * Math.PI; g.beginPath(); g.moveTo(CX + Math.cos(a) * 30, RIM + 70 + Math.sin(a) * 22);
+    g.lineTo(CX + Math.cos(a) * 92 * grow, RIM + 70 + Math.sin(a) * 70 * grow); g.stroke(); }
+  // beat 1: last week's outline, so the growth reads
+  const ring = K.p(t, b[1].vs + 2.2, b[1].vs + 2.8) * (1 - K.p(t, b[1].end - .3, b[1].end));
+  if (ring > 0) { g.globalAlpha = ring; g.setLineDash([10, 9]); g.strokeStyle = '#f5efe6'; g.lineWidth = 4;
+    g.beginPath(); g.ellipse(CX, RIM + 70, 96, 74, 0, Math.PI, 0); g.stroke(); g.setLineDash([]);
+    g.fillStyle = '#9a938a'; g.font = '500 24px JBM'; g.fillText('ILLUSTRATION, GROWTH NOT TO SCALE', 72, 1404); g.globalAlpha = 1; }
+  // beat 2: cloud deck, then a radar pass
+  const cl = K.p(t, b[2].start - .2, b[2].start + 1.2) * (1 - K.p(t, b[2].end - .5, b[2].end + .3));
+  if (cl > 0) { g.save(); g.filter = 'blur(26px)'; for (const c of clouds) { const x = ((c.x + t * c.sp) % 1700) - 300;
+      g.globalAlpha = cl * .93; g.fillStyle = '#8f8a93'; g.beginPath(); g.ellipse(x, c.y, c.w * .5, c.h * .5, 0, 0, 7); g.fill(); } g.restore();
+    const pass = K.p(t, b[2].vs + 2.6, b[2].ve + .3);
+    if (pass > 0) { const sx = K.lerp(-80, 1160, pass), sy = 810; g.globalAlpha = cl;
+      g.fillStyle = 'rgba(126,240,192,.13)'; g.beginPath(); g.moveTo(sx, sy); g.lineTo(CX - 190, RIM + 110); g.lineTo(CX + 190, RIM + 110); g.closePath(); g.fill();
+      g.strokeStyle = '#7ef0c0'; g.lineWidth = 2; for (let k = 0; k < 5; k++) { const f = ((t * .9 + k / 5) % 1); g.globalAlpha = cl * (1 - f) * .8;
+        g.beginPath(); g.moveTo(K.lerp(sx, CX - 190, f), K.lerp(sy, RIM + 110, f)); g.lineTo(K.lerp(sx, CX + 190, f), K.lerp(sy, RIM + 110, f)); g.stroke(); }
+      g.globalAlpha = cl; g.fillStyle = '#f5efe6'; g.fillRect(sx - 16, sy - 12, 32, 24); g.fillStyle = '#5ac8f0'; g.fillRect(sx - 62, sy - 8, 40, 16); g.fillRect(sx + 22, sy - 8, 40, 16);
+      const seen = K.p(t, b[2].vs + 3.2, b[2].vs + 4.2); g.globalAlpha = cl * seen; g.strokeStyle = '#7ef0c0'; g.lineWidth = 5;   // the dome, as radar sees it
+      g.beginPath(); g.ellipse(CX, RIM + 70, 96 * grow, 74 * grow, 0, Math.PI, 0); g.stroke();
+      g.beginPath(); g.moveTo(455, RIM); g.quadraticCurveTo(500, RIM + 78, CX, RIM + 84); g.quadraticCurveTo(620, RIM + 78, 668, RIM + 6); g.stroke(); } }
+  // beat 4: elevation tag
+  const e4 = K.p(t, b[4].vs + 1.6, b[4].vs + 2.2);
+  if (e4 > 0) { g.globalAlpha = e4; g.strokeStyle = '#9a938a'; g.lineWidth = 3; g.beginPath(); g.moveTo(690, RIM); g.lineTo(820, RIM); g.stroke();
+    g.fillStyle = '#f5efe6'; g.font = '500 30px JBM'; g.fillText('5,709 ft', 780, RIM - 16); }
+  g.globalAlpha = 1;
+}
+window.filmReady = async () => { K.buildEnd(); K.wire(); await K.ready(); };
+window.renderAt = t => { scene(t); K.update(t); K.updateEnd(t); };
+</script></body></html>

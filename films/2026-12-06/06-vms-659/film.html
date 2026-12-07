@@ -1,0 +1,113 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:"JBB";src:url("../../../assets/fonts/JetBrainsMono-Bold.ttf")}
+@font-face{font-family:"JBM";src:url("../../../assets/fonts/JetBrainsMono-Medium.ttf")}
+@font-face{font-family:"Space";src:url("../../../assets/fonts/SpaceGrotesk-Var.ttf");font-weight:300 700}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#03110f;color:#d9ffe9;font-family:"Space"}
+canvas{position:absolute;left:0;top:0}
+.t{position:absolute;left:72px;width:860px;visibility:hidden}
+.mark{position:absolute;left:72px;top:232px;font:500 26px "JBM";letter-spacing:.14em}
+.mark b{color:#FFC72C;font-weight:500}
+.src{position:absolute;left:72px;top:1436px;width:820px;font:500 24px/1.35 "JBM";color:#5f9c84}
+.k{top:294px;font:500 30px "JBM";letter-spacing:.12em;color:#FFC72C;text-transform:uppercase}
+.n{top:330px;font:700 290px/0.95 "JBB";letter-spacing:-.06em;color:#5dffb0;text-shadow:0 0 34px rgba(93,255,176,.45)}
+.hd{font:700 84px/1.02 "Space";letter-spacing:-.02em}
+.hd em{font-style:normal;color:#5dffb0}.hd i{font-style:normal;color:#FFC72C}.hd u{text-decoration:none;color:#ff6b5e}
+.bd{font:600 52px/1.2 "Space";color:#bfe9d3}
+.money{top:350px;font:700 148px/1 "JBB";letter-spacing:-.05em;color:#FFC72C;text-shadow:0 0 30px rgba(255,199,44,.35)}
+#end{position:absolute;inset:0;background:#03110f;visibility:hidden;text-align:center}
+#end .end-mark{position:absolute;top:640px;width:100%;font:500 62px "JBM";letter-spacing:.12em}
+#end .end-mark svg{vertical-align:-10px;margin-right:18px;fill:#FFC72C}
+#end .end-site{position:absolute;top:790px;width:100%;font:700 60px "JBB";color:#5dffb0}
+#end .end-credit{position:absolute;top:1000px;left:90px;width:900px;font:500 27px/1.5 "JBM";color:#5f9c84}
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<div class="mark"><b>&#10022;</b> ALASKA.AI</div>
+
+<div class="t n" data-beat="0" data-in="wipe" data-d="0.5">659</div>
+<div class="t hd" style="top:612px" data-beat="0" data-at="0.14">respondents</div>
+<div class="t k" data-beat="0" data-at="0.3">A federal estimate</div>
+<div class="t bd" style="top:706px" data-beat="0" data-at="0.42">in Alaska's fishing vessel<br>tracking program</div>
+
+<div class="t k" data-beat="1">How it works</div>
+<div class="t hd" style="top:346px" data-beat="1" data-at="0.0">Position by <em>satellite</em><br>several times an hour</div>
+<div class="t bd" style="top:548px" data-beat="1" data-at="0.78">The crew does nothing.</div>
+
+<div class="t k" data-beat="2">Who watches</div>
+<div class="t hd" style="top:346px" data-beat="2" data-at="0.0">Enforcement tracks<br><u>closed waters</u></div>
+<div class="t bd" style="top:548px" data-beat="2" data-at="0.5">including areas that protect<br>Steller sea lions</div>
+
+<div class="t k" data-beat="3">Estimated cost, per year</div>
+<div class="t money" data-beat="3" data-at="0.3" data-in="wipe">$973,324</div>
+<div class="t bd" style="top:540px" data-beat="3" data-at="0.1">to the people who carry it</div>
+
+<div class="t k" data-beat="4">December 3rd</div>
+<div class="t hd" style="top:346px" data-beat="4" data-at="0.2">NOAA asked to<br>keep it going,<br><i>no changes</i></div>
+<div class="t bd" style="top:650px" data-beat="4" data-at="0.7">Comments due February 1st, 2027</div>
+
+<div class="src">SOURCE &nbsp;NOAA Fisheries notice<br>Federal Register, December 3rd</div>
+
+<script src="../_engine/kit.js"></script>
+<script>
+const g = document.getElementById('c').getContext('2d');
+const GR = '#5dffb0', R = K.rng(659);
+const boats = Array.from({length: 46}, (_, i) => ({x: 90 + R() * 880, y: 840 + R() * 520, a: R() * 6.28, sp: 5 + R() * 9, born: R(), ph: R()}));
+const hero = {x0: 140, y0: 1300};
+const zone = [[600, 930], [900, 900], [960, 1120], [740, 1210], [560, 1090]];
+const depth = Array.from({length: 26}, () => ({x: 80 + R() * 920, y: 870 + R() * 500, v: 20 + Math.floor(R() * 180)}));
+function tri(x, y, a, s, col) { g.save(); g.translate(x, y); g.rotate(a); g.fillStyle = col; g.beginPath(); g.moveTo(16 * s, 0); g.lineTo(-11 * s, 9 * s); g.lineTo(-6 * s, 0); g.lineTo(-11 * s, -9 * s); g.closePath(); g.fill(); g.restore(); }
+function heroPos(u) { const x = hero.x0 + u * 700; const y = hero.y0 - u * 40 + Math.sin(u * 7) * 16; return [x, y]; }       // it passes below the closed area, never through it
+function scene(t) {
+  const b = K.T.beats;
+  g.globalAlpha = 1; g.fillStyle = '#03110f'; g.fillRect(0, 0, 1080, 1920);
+  g.strokeStyle = 'rgba(93,255,176,.10)'; g.lineWidth = 2;
+  for (let x = 60; x < 1080; x += 120) { g.beginPath(); g.moveTo(x, 840); g.lineTo(x, 1920); g.stroke(); }
+  for (let y = 840; y < 1920; y += 120) { g.beginPath(); g.moveTo(0, y); g.lineTo(1080, y); g.stroke(); }
+  g.font = '500 22px JBM'; g.fillStyle = 'rgba(93,255,176,.22)'; for (const d of depth) g.fillText(d.v, d.x, d.y);
+  const sweep = (t * .5) % 1; g.fillStyle = `rgba(93,255,176,${.07 * (1 - sweep)})`; g.fillRect(0, 840 + sweep * 650, 1080, 6);
+  g.fillStyle = 'rgba(95,156,132,.8)'; g.font = '500 24px JBM'; g.fillText('DIAGRAM, NOT A CHART OF REAL POSITIONS', 72, 1404);
+  // the fleet
+  const shown = K.p(t, b[0].vs + .2, b[0].ve) ;
+  const dimFleet = 1 - .6 * K.p(t, b[1].start, b[1].start + .6) * (1 - K.p(t, b[3].start - .3, b[3].start + .3));
+  const zoneOn = K.p(t, b[2].start - .6, b[2].start) * (1 - K.p(t, b[2].end - .4, b[2].end + .4));
+  boats.forEach(v => { if (v.born > shown) return; const k = K.back(K.clamp((shown - v.born) * 8));
+    const wrap = (q, lo, hi) => lo + ((((q - lo) % (hi - lo)) + (hi - lo)) % (hi - lo));
+    const x = wrap(v.x + Math.cos(v.a) * v.sp * t, 60, 1020), y = wrap(v.y + Math.sin(v.a) * v.sp * t * .6, 850, 1370);
+    const inZone = x > 520 && x < 1000 && y > 870 && y < 1250 ? 1 - zoneOn : 1;      // no boat is drawn inside the closed area
+    if (inZone <= 0) return;
+    g.globalAlpha = .28 * dimFleet * inZone; g.fillStyle = GR; for (let j = 1; j <= 5; j++) { g.beginPath(); g.arc(x - Math.cos(v.a) * j * 15, y - Math.sin(v.a) * j * 9, 2.6, 0, 7); g.fill(); }
+    const ping = ((t * .55 + v.ph) % 1); g.globalAlpha = (1 - ping) * .5 * dimFleet * inZone; g.strokeStyle = GR; g.lineWidth = 2; g.beginPath(); g.arc(x, y, 6 + ping * 30, 0, 7); g.stroke();
+    g.globalAlpha = dimFleet * inZone; tri(x, y, v.a, k * .95, GR); });
+  // beats 1 and 2: one boat, its pings, the satellite, the closed area
+  const e1 = K.p(t, b[1].start, b[1].start + .5) * (1 - K.p(t, b[2].end - .4, b[2].end));
+  if (e1 > 0) {
+    const z = K.p(t, b[2].start, b[2].start + .6);
+    if (z > 0) { g.globalAlpha = e1 * z; g.save(); g.beginPath(); zone.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.closePath();
+      g.fillStyle = 'rgba(255,107,94,.13)'; g.fill(); g.clip(); g.strokeStyle = 'rgba(255,107,94,.5)'; g.lineWidth = 3;
+      for (let k = 300; k < 1500; k += 26) { g.beginPath(); g.moveTo(k, 860); g.lineTo(k - 400, 1260); g.stroke(); } g.restore();
+      g.setLineDash([14, 9]); g.strokeStyle = '#ff6b5e'; g.lineWidth = 5; g.beginPath(); zone.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.closePath(); g.stroke(); g.setLineDash([]);
+      g.fillStyle = '#ff6b5e'; g.font = '500 28px JBM'; g.fillText('CLOSED AREA', 668, 1040); }
+    const u = K.p(t, b[1].vs, b[2].ve) * .96, n = Math.floor(u * 22);
+    g.globalAlpha = e1;
+    for (let j = 0; j <= n; j++) { const [px, py] = heroPos(j / 22); g.fillStyle = '#FFC72C'; g.beginPath(); g.arc(px, py, 6, 0, 7); g.fill(); }
+    const [hx, hy] = heroPos(u), [h2x, h2y] = heroPos(u + .01);
+    const sx = 800, sy = 860;                                             // satellite
+    g.fillStyle = '#d9ffe9'; g.fillRect(sx - 15, sy - 11, 30, 22); g.fillStyle = '#5ac8f0'; g.fillRect(sx - 58, sy - 7, 38, 14); g.fillRect(sx + 20, sy - 7, 38, 14);
+    const since = (u * 22) % 1;                                           // a pulse runs up the link at each ping
+    g.strokeStyle = 'rgba(255,199,44,.35)'; g.lineWidth = 2; g.setLineDash([6, 10]); g.beginPath(); g.moveTo(hx, hy); g.lineTo(sx, sy + 12); g.stroke(); g.setLineDash([]);
+    if (since < .6) { const f = since / .6; g.fillStyle = '#FFC72C'; g.beginPath(); g.arc(K.lerp(hx, sx, f), K.lerp(hy, sy + 12, f), 9, 0, 7); g.fill(); }
+    g.strokeStyle = '#FFC72C'; g.lineWidth = 3; g.globalAlpha = e1 * (1 - since); g.beginPath(); g.arc(hx, hy, 14 + since * 46, 0, 7); g.stroke();
+    g.globalAlpha = e1; tri(hx, hy, Math.atan2(h2y - hy, h2x - hx), 1.7, '#FFC72C');
+    g.fillStyle = '#FFC72C'; g.font = '500 26px JBM'; g.fillText('PING ' + String(n + 1).padStart(2, '0'), Math.min(hx + 30, 860), hy + 46);
+  }
+  // beat 3: tick marks pour out under the cost
+  const e3 = K.p(t, b[3].start, b[3].start + .4) * (1 - K.p(t, b[3].end - .3, b[3].end));
+  if (e3 > 0) { const n = K.p(t, b[3].vs + .8, b[3].ve) * 97; g.globalAlpha = e3; g.fillStyle = '#FFC72C';
+    for (let i = 0; i < n; i++) g.fillRect(74 + (i % 49) * 18, 660 + Math.floor(i / 49) * 44, 9, 30);
+    g.fillStyle = '#5f9c84'; g.font = '500 24px JBM'; g.fillText('each bar about $10,000', 74, 770); }
+  g.globalAlpha = 1;
+}
+window.filmReady = async () => { K.buildEnd(); K.wire(); await K.ready(); };
+window.renderAt = t => { scene(t); K.update(t); K.updateEnd(t); };
+</script></body></html>
