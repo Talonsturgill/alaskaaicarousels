@@ -178,7 +178,7 @@ never a reason to drop a rendered post.
 | YouTube, Facebook, Instagram, TikTok | the Reel (`video`) |
 | LinkedIn page | tall hero (`photos`), or `carousel.pdf` (`document`) for slides |
 | Bluesky, Threads | tall hero (`photos`) |
-| X, Telegram | wide hero (`photos`) |
+| X, Telegram | wide hero (`photos`), Telegram uploaded first on an alert |
 | Pinterest | the pin (`photos`), silent by its nature |
 
 **Copy.** Write each platform's caption fresh from the claims, by the platform rules in the
@@ -204,6 +204,17 @@ status, reconciliation, receipts), with these differences only.
 - `edition_id` is `<Alaska date>-velocity-<n>` and every manifest carries `"slot": "velocity_<n>"`.
   The helper schedules each platform into its velocity window on the next Alaska day and refuses
   anything else. Never pick a time.
+- **Breaking alerts go to Telegram first** (owner, December 6th, 2026). When a story is
+  alert-worthy (a deadline, a public comment window opening, or a breaking development such as a
+  vote taken or a deal signed), every manifest of that edition carries
+  `"alert": {"kind": "deadline" | "window-open" | "breaking", "date": "<YYYY-MM-DD still ahead>"}`
+  exactly as the daily routine's Telegram section describes. The Telegram post is the exclusive.
+  Its bold first line is the alert and its next line names the date still ahead ("Comments close
+  December 14th."). Upload Telegram FIRST, then every other platform. The helper posts the
+  Telegram alert at once, holds the others at least 45 minutes after it inside their velocity
+  windows, and refuses any other platform of the edition until the Telegram post is claimed,
+  unless Telegram is not connected. Check `pick.md` for the item's date before deciding. A story
+  with no date ahead and nothing breaking carries no `alert`.
 - **X, live count first.** Right before the X dry run save
   `python3 scripts/upload_post_rest.py read history --query page=1 --query limit=100` (and page 2
   when page 1 still reaches back inside 24 hours of the latest velocity slot) and

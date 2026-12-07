@@ -144,6 +144,22 @@ SAMEAS_EXTRA = [
 ]
 SAMEAS = [url for _, url, _ in SOCIALS] + SAMEAS_EXTRA
 
+# THE TELEGRAM CHANNEL (owner, December 6th, 2026). Telegram has almost no discovery, so the
+# channel grows only from links where readers already are, and its reason to join is that
+# breaking Alaska AI alerts land there first (upload_post_rest.py posts an alert to Telegram
+# before any other outlet). The join link rides the footer of every page, the close of every
+# article next to the alerts signup, and the subscribe page. Plain link, no ?c= tag: the site's
+# counter reads ?c= on arrival at alaskaaihq.com, so a tag on an outbound t.me link counts nothing.
+TELEGRAM_URL = "https://t.me/alaskaaihq"
+TELEGRAM_LINE = "Breaking Alaska AI alerts hit our Telegram first"
+
+
+def telegram_join_html():
+    """The join line that closes an article, under the alerts signup."""
+    return (f'<p class="sub tgnote" data-reveal>{TELEGRAM_LINE}. '
+            f'<a class="proselink" href="{TELEGRAM_URL}" target="_blank" rel="noopener">'
+            f'Join the channel</a></p>')
+
 # The mail icon rides in the same footer row but is NOT a social profile, so it
 # is kept out of SOCIALS and therefore out of sameAs. sameAs means "this is the
 # same entity, elsewhere on the web"; a contact form on our own domain is not
@@ -544,7 +560,8 @@ def subscribe_html(compact=False):
         return f"""<h2 data-reveal id="alerts">Get the next deadline before it passes</h2>
 <p class="sub" data-reveal>One email when a public comment window opens or an Alaska AI
 decision is about to land. Free. Nothing else, ever. Unsubscribe any time.</p>
-{subscribe_form()}"""
+{subscribe_form()}
+{telegram_join_html()}"""
     emails = alert_history()
     since = ""
     if emails:
@@ -599,6 +616,7 @@ def footer(prefix, today):
   </div>
 </div>
 <div class="socials">{icons}</div>
+<div class="foot-line foot-tg"><a href="{TELEGRAM_URL}" target="_blank" rel="noopener">{TELEGRAM_LINE}. Join the channel</a></div>
 <div class="foot-line"><a href="https://www.google.com/preferences/favorites?q=alaskaaihq.com" target="_blank" rel="noopener">Add Alaska AI to your Google favorites</a></div>
 <div class="foot-line">Built by <a href="https://www.linkedin.com/in/talonsturgill" rel="author noopener" target="_blank">Talon</a></div>
 <!-- UPDATED {today.isoformat()} (build stamp read by site_fresh_check and the date workflows) -->
@@ -1291,6 +1309,9 @@ letter-spacing:.14em;line-height:2;}
 .foot-line a{color:var(--mute);text-decoration:none;border-bottom:1px solid rgba(255,199,44,.35);
 transition:color .2s,border-color .2s;}
 .foot-line a:hover{color:var(--gold);border-color:var(--gold);}
+.foot-tg{font-size:12.5px;}
+.foot-tg a{color:var(--snow);}
+.tgnote{margin-top:14px;}
 
 /* ---------- reveals: IO-driven, no-JS users see everything ---------- */
 html.js [data-reveal]{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease;}
@@ -10701,7 +10722,12 @@ how the public can weigh in, and the source. Several in one day still arrive as 
 <h2 data-reveal>What you don't get</h2>
 <p class="prose" data-reveal>No daily digest, no promotions, no sales follow up. Your
 address sits with our newsletter provider and is used for these alerts only. One click
-unsubscribes. The details are on the <a class="proselink" href="../privacy/">privacy page</a>.</p>"""
+unsubscribes. The details are on the <a class="proselink" href="../privacy/">privacy page</a>.</p>
+<h2 data-reveal>First on Telegram</h2>
+<p class="prose" data-reveal>{TELEGRAM_LINE}, ahead of the email and every other
+outlet. The channel is free to join in the Telegram app.</p>
+<div class="ctarow" data-reveal><a class="cta ghost" href="{TELEGRAM_URL}" target="_blank"
+rel="noopener">JOIN ON TELEGRAM</a></div>"""
     return page("Alaska AI Deadline Alerts - Know Before Alaska Decides",
                 "One free email when a public comment window opens on an Alaska AI, data "
                 "center or power decision, or when a vote is about to land.",
@@ -11426,7 +11452,7 @@ def build(today, out_dir, site_url=None, domain="", run_date=None):
     # How Alaska state agencies buy and use AI. Built here, not beside the
     # gates, so its pages pass the same punctuation and colon checks.
     agency_pages, agency_feed, agency_records = ab.pages(
-        today, site_url, page, esc, house, db.fail)
+        today, site_url, page, esc, house, db.fail, join=telegram_join_html())
     pages.update(agency_pages)
 
     # The shared bundle, written once and linked by every page. FONTPREFIX is

@@ -77,7 +77,8 @@ OPTIONS = {
     },
     'document': {'description', 'target_linkedin_page_id', 'visibility',
                  'first_comment', 'linkedin_first_comment'},
-    'text': {'made_with_ai'},  # X series text posts only (scripts/x_series.py)
+    'text': {'made_with_ai',  # X series text posts (scripts/x_series.py)
+             'telegram_disable_notification'},  # the Telegram text alert (slot "alert")
 }
 # Only outbound public copy, never comment text, upload media or receipts.
 PUBLIC_COPY_FIELDS = ('description', 'facebook_description', 'linkedin_description',
@@ -441,7 +442,8 @@ NEW_PLATFORM_OPTIONS = {
                   'video': {'pinterest_board_id', 'pinterest_description', 'pinterest_alt_text',
                             'pinterest_link', 'pinterest_cover_image_key_frame_time'}},
     'telegram': {'photos': {'telegram_disable_notification'},
-                 'video': {'telegram_disable_notification'}},
+                 'video': {'telegram_disable_notification'},
+                 'text': {'telegram_disable_notification'}},
     'discord': {'photos': {'discord_alt_text'}, 'video': {'discord_alt_text'}},
 }
 NEW_OPTIONS = set().union(*(names for kinds in NEW_PLATFORM_OPTIONS.values() for names in kinds.values()))
@@ -582,11 +584,21 @@ def bluesky_native(options, reply, check, edition_id=None, repo=None):
     options['bluesky_langs'] = 'en'
 
 
-def telegram_native(options, title, kind, reply, check, edition_id=None, repo=None):
+def telegram_native(options, title, kind, reply, check, edition_id=None, repo=None, alert=None):
     require(not re.search(r'[<>&]', title), 'Telegram text has no <, > or &, write "and"')
     head, _, rest = title.partition('\n')
     options['telegram_title'] = '<b>' + head.strip() + '</b>' + ('\n' + rest if rest else '')
     options['telegram_parse_mode'] = 'HTML'
+    if alert is not None and alert.get('date'):
+        # The alert angle: the Telegram post names the date that is still ahead, house form.
+        require(ordinal_date(alert['date']) in title,
+                'a Telegram alert names its date, "%s", in the post' % ordinal_date(alert['date']))
+    if kind == 'text':
+        require(reply is None, 'the Telegram text alert carries its page as a button, send no first_comment')
+        button = {'text': TELEGRAM_ALERT_BUTTON, 'url': alert['url'] + '?c=' + SOCIAL_REPLY_TAGS['telegram']}
+        options['telegram_reply_markup'] = json.dumps({'inline_keyboard': [[button]]}, separators=(',', ':'))
+        options['telegram_link_preview'] = False
+        return
     if kind == 'video':
         require(reply is None, 'the Telegram film carries the signup button, send no first_comment')
         page = story_page(edition_id, repo)
@@ -706,8 +718,89 @@ def velocity_number(edition_id):
     return int(match.group(1)) if match else None
 
 
+# BREAKING ALERTS LAND ON TELEGRAM FIRST (owner, December 6th, 2026). The channel's reason to
+# exist is that an alert-worthy Alaska AI item (a deadline, a comment window opening, a breaking
+# development) reaches it before any other outlet. A manifest carries "alert" for such an item:
+#   {"kind": "deadline" | "window-open" | "breaking", "date": "<YYYY-MM-DD still ahead>",
+#    "url": "<the alaskaaihq.com page for it>"}
+# The docket alert (scripts/docket_alerts.py) is one Telegram text post in slot "alert", edition
+# <date>-alert, sent right before the subscriber email. A velocity post, an agency story or the
+# deck on an alert-worthy story carries the same "alert" on every platform's manifest (never the
+# weekly roundup, which looks back). The order is enforced
+# here and in post_windows.plan: the Telegram post goes out at once, every other platform waits at
+# least post_windows.ALERT_GAP, and upload() refuses any other platform of an alert edition until
+# its Telegram delivery is claimed (or Telegram is not connected). The Telegram copy is the alert
+# angle: a deadline or window alert names its date, which must still be ahead, in the house form.
+ALERT_KINDS = {'deadline', 'window-open', 'breaking'}
+ALERT_DATED = {'deadline', 'window-open'}
+ALERT_EDITION = re.compile(r'\d{4}-\d{2}-\d{2}-alert')
+ALERT_PAGE = re.compile(r'https://alaskaaihq\.com/[a-z0-9/._-]*')
+TELEGRAM_ALERT_BUTTON = 'Read the full record'
+
+
+def alaska_today():
+    return post_windows.to_local(CLOCK()).date()
+
+
+def ordinal_date(iso):
+    from datetime import date as _date
+    day = _date.fromisoformat(iso)
+    suffix = 'th' if 10 <= day.day % 100 <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get(day.day % 10, 'th')
+    return '%s %d%s' % (day.strftime('%B'), day.day, suffix)
+
+
+def alert_contract(manifest, slot):
+    """Validate the manifest's alert block, or the lack of one. Returns the alert or None."""
+    alert = manifest.get('alert')
+    edition = manifest.get('edition_id')
+    if slot == 'alert':
+        require(isinstance(edition, str) and ALERT_EDITION.fullmatch(edition),
+                'the alert slot is for the docket alert edition <date>-alert only')
+        require(alert is not None, 'the alert slot needs an alert block')
+    if alert is None:
+        require(not (isinstance(edition, str) and ALERT_EDITION.fullmatch(edition)),
+                'an alert edition (<date>-alert) needs an alert block and the alert slot')
+        return None
+    require(manifest['repository'] == STORY_REPO and manifest['user'] == 'alaska_ai',
+            'alerts are for the Alaska deck repository only')
+    require(slot != 'roundup', 'the weekly roundup is a look back, never an alert')
+    require(isinstance(alert, dict) and set(alert) <= {'kind', 'date', 'url'} and 'kind' in alert,
+            'alert is {"kind", "date", "url"}')
+    require(alert['kind'] in ALERT_KINDS, 'alert kind must be deadline, window-open or breaking')
+    date = alert.get('date')
+    require(date is not None or alert['kind'] not in ALERT_DATED,
+            'a %s alert carries the date that is still ahead' % alert['kind'])
+    if date is not None:
+        require(isinstance(date, str) and re.fullmatch(r'\d{4}-\d{2}-\d{2}', date), 'alert date is YYYY-MM-DD')
+        require(date >= alaska_today().isoformat(), 'an alert date must still be ahead, not ' + date)
+    url = alert.get('url')
+    require(url is None or (isinstance(url, str) and ALERT_PAGE.fullmatch(url)),
+            'alert url is an alaskaaihq.com page with no query')
+    require(url is not None or slot != 'alert', 'the Telegram text alert needs the url of its page')
+    return alert
+
+
+def telegram_first(manifest, store, send):
+    """An alert's other platforms post only after its Telegram post is claimed. Telegram not
+    connected, or its status unreadable, lets them go (a dead channel never holds an alert)."""
+    if manifest['platform'] == 'telegram':
+        return 'telegram first'
+    records = store.records(manifest['edition_id']) if hasattr(store, 'records') else []
+    if any(entry.get('identity', {}).get('platform') == 'telegram' for entry in records):
+        return 'telegram claimed first'
+    try:
+        status = connected_status(manifest['user'], send=send)
+    except (ValueError, OSError, RuntimeError, subprocess.TimeoutExpired):
+        return 'telegram status unreadable, posting without it'
+    state = (status.get('telegram') or {}).get('state')
+    require(state != 'CONNECTED',
+            'a breaking alert goes to Telegram first: upload this edition\'s Telegram post before '
+            + manifest['platform'])
+    return 'telegram %s, posting without it' % (state or 'unknown').lower()
+
+
 def new_platform_contract(platform, placement, kind, media, title, options, edition_id, user=None, repo=None,
-                          boards=None):
+                          boards=None, alert=None):
     """Validate a Threads, Bluesky, Pinterest, Telegram or Discord post in place; refuse their
     options anywhere else."""
     if platform not in NEW_PLATFORMS:
@@ -716,7 +809,8 @@ def new_platform_contract(platform, placement, kind, media, title, options, edit
         return
     name, limits = NEW_PLATFORM_NAMES[platform], NEW_PLATFORM_LIMITS[platform]
     require(placement == 'feed', name + ' has no Story placement')
-    require(kind in {'photos', 'video'}, name + ' takes photos or one video, not a document')
+    text_alert = kind == 'text' and platform == 'telegram' and alert is not None and alert.get('url')
+    require(kind in {'photos', 'video'} or text_alert, name + ' takes photos or one video, not a document')
     # Threads, Bluesky and Telegram keep a link-free post and carry one site link in a reply (or,
     # for the Telegram film, a button). Pinterest carries it in the pin link. Discord stands alone.
     reply = options.pop('first_comment', None)
@@ -735,7 +829,7 @@ def new_platform_contract(platform, placement, kind, media, title, options, edit
     elif platform == 'bluesky' and user == 'alaska_ai':
         bluesky_native(options, reply, check, edition_id, repo)
     elif platform == 'telegram' and user == 'alaska_ai':
-        telegram_native(options, title, kind, reply, check, edition_id, repo)
+        telegram_native(options, title, kind, reply, check, edition_id, repo, alert)
     for key in ('threads_is_made_with_ai', 'bluesky_gallery', 'telegram_disable_notification'):
         require(key not in options or type(options[key]) is bool, key + ' must be true or false')
     if platform == 'pinterest':
@@ -826,6 +920,8 @@ def new_platform_contract(platform, placement, kind, media, title, options, edit
         if platform == 'bluesky' and len(media) > 4:
             require(options.get('bluesky_gallery', True) is True, 'more than 4 Bluesky images needs bluesky_gallery')
             options['bluesky_gallery'] = True
+    elif kind == 'text':
+        require(not media, 'the Telegram text alert carries no media')
     else:
         path = Path(media[0]['path'])
         require(path.suffix.lower() in limits['video_types'],
@@ -948,15 +1044,15 @@ def build(manifest, boards=None):
     require(isinstance(manifest, dict), 'manifest must be an object')
     required = {'repository', 'edition_id', 'user', 'platform', 'placement',
                 'segment_index', 'media_type', 'media', 'title'}
-    require(required <= manifest.keys() <= required | {'options', 'slot', 'fallback'}, 'invalid manifest fields')
+    require(required <= manifest.keys() <= required | {'options', 'slot', 'fallback', 'alert'}, 'invalid manifest fields')
     repo = manifest['repository']
     require(repo in BRANDS, 'repository is not an authorized daily routine')
     user, organization, routine = BRANDS[repo]
     # An agency-find story posts from the deck repo in its own window (owner, December 2nd, 2026),
     # and so does the weekly roundup (scripts/weekly_roundup.py), whose edition is <date>-weekly.
     slot = manifest.get('slot', routine)
-    require(slot == routine or (routine == 'carousel' and slot in {'news', 'news_2', 'roundup', *VELOCITY_SLOTS}),
-            'slot must be news, news_2, roundup or velocity_1 to velocity_3, and only for the deck repository')
+    require(slot == routine or (routine == 'carousel' and slot in {'news', 'news_2', 'roundup', 'alert', *VELOCITY_SLOTS}),
+            'slot must be news, news_2, roundup, alert or velocity_1 to velocity_3, and only for the deck repository')
     require((slot == 'roundup') == (isinstance(manifest.get('edition_id'), str)
                                     and manifest['edition_id'].endswith('-weekly')),
             'the roundup slot is for the weekly roundup edition (<date>-weekly) only, and it always uses it')
@@ -972,6 +1068,7 @@ def build(manifest, boards=None):
             'a velocity edition (<date>-velocity-<n>) uses slot velocity_<n> (X may take a later '
             'velocity slot), and only velocity editions may use those slots')
     require(manifest['user'] == user, 'profile does not match repository')
+    alert = alert_contract(manifest, slot)
     require(isinstance(manifest['edition_id'], str) and manifest['edition_id'].strip(), 'edition ID required')
     platform, placement, kind = (manifest[k] for k in ('platform', 'placement', 'media_type'))
     require(platform in {'facebook', 'linkedin', 'instagram', 'tiktok', 'youtube', 'x', *NEW_PLATFORMS}, 'unsupported platform')
@@ -988,8 +1085,11 @@ def build(manifest, boards=None):
         require(kind in x_series.series_kinds(routine, manifest['segment_index']),
                 'X series segment %d takes %s' % (manifest['segment_index'],
                                                   ' or '.join(x_series.series_kinds(routine, manifest['segment_index']))))
+    elif slot == 'alert':
+        require(platform == 'telegram' and placement == 'feed' and kind == 'text',
+                'the alert slot is one Telegram feed text post')
     else:
-        require(kind != 'text', 'text posts are only for the Alaska X series')
+        require(kind != 'text', 'text posts are only for the Alaska X series and the Telegram alert')
         require(kind == 'video' if routine == 'video' else kind in {'document', 'photos', 'video'}, 'media does not match routine')
     # The deck also ships as a short Reel (owner, November 30th, 2026): Instagram, Facebook and
     # YouTube feed, and TikTok on the nightly deck's Reel days (DECK_FORMATS, December 6th, 2026).
@@ -1100,7 +1200,7 @@ def build(manifest, boards=None):
 
     x_contract(platform, placement, kind, media, manifest['title'], options)
     new_platform_contract(platform, placement, kind, media, manifest['title'], options, manifest['edition_id'], user, repo,
-                          boards)
+                          boards, alert)
 
     def fixed(key, value):
         require(key not in options or options[key] == value, 'conflicting placement/account option: ' + key)
@@ -1146,7 +1246,8 @@ def build(manifest, boards=None):
         if series:
             schedule = x_series.plan(routine, manifest['segment_index'], now=CLOCK())
         else:
-            schedule = post_windows.plan(platform, slot, placement, manifest['segment_index'], now=CLOCK())
+            schedule = post_windows.plan(platform, slot, placement, manifest['segment_index'], now=CLOCK(),
+                                         alert=alert is not None)
     if user == 'alaska_ai':
         for key in ('title', 'description'):
             if key in fields:
@@ -1344,15 +1445,19 @@ def upload(manifest, receipt_dir, dry_run=False, send=transport, state_store=Non
         # 200 / overall success; the director must read back the actual comment.
         info['first_comment'] = {'state': 'UNKNOWN',
                                  'text_sha256': hashlib.sha256(comment.encode()).hexdigest()}
+    if manifest.get('alert') is not None:
+        info['alert_order'] = 'telegram first'
     if dry_run:
         return {**info, 'state': 'DRY_RUN', 'fields': fields, 'media': media}
     require(receipt.parent.is_dir(), 'existing edition scratch directory required')
+    store = state_store or GitState(Path(__file__).resolve().parents[1], manifest['repository'])
+    if manifest.get('alert') is not None:
+        info['alert_order'] = telegram_first(manifest, store, send)
     # Local receipts from older runs still block automatic re-submission. The
     # remote intent is created first so a rejected CAS cannot leave a misleading
     # local network-attempt marker; no POST is possible without that durable claim.
     require(not receipt.exists() and not receipt.is_symlink(),
             'delivery already attempted; reconcile existing receipt/history, never resubmit')
-    store = state_store or GitState(Path(__file__).resolve().parents[1], manifest['repository'])
     claim = store.claim(identity, fingerprint)
     info['social_claim'] = claim
     # A crash or local-write failure here leaves the remote UNKNOWN intent intact.

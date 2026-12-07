@@ -65,6 +65,11 @@ jobs:
       - name: Dates have roles, on every surface
         run: python scripts/docket_dates_check.py
 
+      # The subscriber alert: ordinal dates, the one Telegram line in every send, and Telegram
+      # posted before the email (owner, December 6th, 2026). Offline, nothing is sent.
+      - name: Alerts go to Telegram first, then the email
+        run: python scripts/docket_alerts.py --self-test
+
       # A deadline passing is not a content change, so nothing above would run
       # on the day it happens. The site is served from committed HTML, so a
       # window that shut yesterday keeps soliciting comment until someone

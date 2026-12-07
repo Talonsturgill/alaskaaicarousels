@@ -19,6 +19,15 @@ something real happens
 House style is enforced on the composed email, no em or en dashes, no
 curly quotes, no emoji, and no prose colons (clock times and URLs pass).
 
+Telegram first (owner, December 6th, 2026). Breaking Alaska AI alerts land on
+the Telegram channel before any other outlet. So when an alert is due, the
+same events go out as one Telegram text post through upload_post_rest.py
+(platform telegram, profile alaska_ai, slot "alert") BEFORE the email is
+sent. deliver() holds that order. A Telegram problem is reported and never
+stops the email, and ledger/alerts.json keeps the Telegram sends under
+"telegram" so a later run never posts the same events twice. Every email also
+carries one plain line with the channel link, and nothing more.
+
   python scripts/docket_alerts.py --date 2026-07-10 [--dry-run]
 
 Exit 0 always unless the ledger is unreadable or the send fails hard.
@@ -43,6 +52,11 @@ SITE = f"{db.DEFAULT_SITE}/docket/"
 MONTH_FULL = ["January", "February", "March", "April", "May", "June", "July",
               "August", "September", "October", "November", "December"]
 MAX_PER_RUN = 1  # at most one subscriber email per day, ever
+TELEGRAM_URL = "https://t.me/alaskaaihq"
+# The one Telegram line every send carries (owner, December 6th, 2026). One line inside the
+# existing email, never a send of its own: the list promises one email per real event.
+TELEGRAM_LINE = "Breaking Alaska AI alerts hit our Telegram first"
+TELEGRAM_LIMIT = 1024  # the Telegram helper's cap, UTF-16 units
 
 # Words that end in a period without ending a sentence. Alaska legislative
 # copy is full of them, and "HB 259, introduced by Rep." went out looking like
@@ -227,6 +241,7 @@ def compose(due, today):
         lines.append(f"The whole story so far, every source and our coverage\n{decision_url(it)}")
         lines.append("")
     lines.append(f"Every decision we track, with live countdowns\n{SITE}")
+    lines.append(f"{TELEGRAM_LINE}\n{TELEGRAM_URL}")
     body = "\n\n".join(l for l in lines if l is not None)
     return subject, body
 
@@ -298,8 +313,102 @@ def render_html(due, today):
         f"#e3e9ee;'><a href='{esc(SITE)}' style='font-family:Menlo,Consolas,monospace;"
         "font-size:14px;color:#0b64b8 !important;text-decoration:none;'>Every decision we track, "
         "with live countdowns &rarr;</a></td></tr></table>")
+    P.append(
+        "<p style='font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#33424f;"
+        f"margin:14px 0 0;'>{esc(TELEGRAM_LINE)} <a href='{esc(TELEGRAM_URL)}' "
+        "style='color:#0b64b8 !important;text-decoration:underline;'>t.me/alaskaaihq</a></p>")
     P.append("</div>")
     return "\n".join(P)
+
+
+def _plain(text):
+    """Telegram text the helper takes. No < > & (the helper sends HTML), "can't" for cannot."""
+    text = " ".join(str(text or "").split()).replace("&", "and").replace("<", "").replace(">", "")
+    return re.sub(r"\b([Cc])annot\b", lambda m: m.group(1) + "an't", text)
+
+
+def telegram_alert(due, today):
+    """The Telegram alert for these events, as an upload_post_rest manifest, or None.
+
+    The alert angle. The headline names what opened or what lands, the next line the date
+    still ahead, then the first sentence of the record. More events follow one line each,
+    while the post stays inside the helper's 1,024 units. Every optional line has to pass
+    the helper's own copy rules alone, so one awkward summary drops out rather than costing
+    the alert. The button under the post opens the lead decision's page."""
+    import upload_post_rest as rest
+    due = dedupe_by_item(due)
+    ordered = sorted(due, key=lambda e: (e[3] or {}).get("date") or "9999")
+    _, kind, it, d = ordered[0]
+    edition = f"{today.isoformat()}-alert"
+
+    def ok(text):
+        return not rest.new_copy_problems(text, "Telegram alert", edition, TELEGRAM_LIMIT, "utf16", 1)
+
+    if kind == "window-open":
+        head = f"A public comment window is open on {_plain(it['title'])}"
+    else:
+        days = (ddate.fromisoformat(d["date"]) - today).days
+        inwords = "today" if days == 0 else ("tomorrow" if days == 1 else f"in {days} days")
+        head = f"{_plain(it['title'])}, {_plain(d['kind'])} {inwords}"
+    lines = [head]
+    if d:
+        lines.append(f"{_plain(d['label'])}, {pretty(d['date'])}.")
+    if not ok("\n".join(lines)):
+        print(f"telegram alert skipped, the headline breaks a copy rule {head!r}")
+        return None
+    extras = [_plain(teaser(it["summary"])), _plain(it.get("access_note"))]
+    for _, k2, it2, d2 in ordered[1:]:
+        when = f", {_plain(d2['label']).lower()} {pretty(d2['date'])}" if d2 else ""
+        extras.append(f"Also on the docket. {_plain(it2['title'])}{when}.")
+    for extra in extras:
+        if extra and ok(extra) and ok("\n".join(lines + [extra])):
+            lines.append(extra)
+    title = lines[0] + "\n\n" + "\n\n".join(lines[1:]) if len(lines) > 1 else lines[0]
+    alert = {"kind": "window-open" if kind == "window-open" else "deadline",
+             "url": f"{SITE}{it['id']}/"}
+    if d:
+        alert["date"] = d["date"]
+    else:
+        alert["kind"] = "breaking"
+    return {"repository": rest.STORY_REPO, "edition_id": edition, "user": "alaska_ai",
+            "platform": "telegram", "placement": "feed", "segment_index": 0, "slot": "alert",
+            "media_type": "text", "media": [], "title": title, "alert": alert}
+
+
+def post_telegram(due, today, sent, dry):
+    """Post the Telegram alert. Returns a short status line. Never raises: a Telegram problem
+    is reported and the email still goes."""
+    try:
+        import upload_post_rest as rest
+        keys = sorted(k for k, _, _, _ in due)
+        told = {k for e in sent.get("telegram", []) for k in e.get("keys", [])}
+        if set(keys) <= told:
+            return "telegram already has these alerts"
+        manifest = telegram_alert(due, today)
+        if manifest is None:
+            return "telegram skipped, no alert copy passed the rules"
+        if dry:
+            info = rest.upload(manifest, ".", dry_run=True)
+            print("DRY RUN telegram\n" + info["fields"]["telegram_title"])
+            return "telegram dry run"
+        state = rest.connected_status("alaska_ai").get("telegram", {})
+        if state.get("state") != "CONNECTED":
+            return f"telegram not connected ({state.get('reason', state.get('state'))}), skipped"
+        receipts = REPO / "out" / "alerts" / today.isoformat()
+        receipts.mkdir(parents=True, exist_ok=True)
+        info = rest.upload(manifest, str(receipts))
+        sent.setdefault("telegram", []).append({
+            "edition_id": manifest["edition_id"], "keys": keys, "sent_on": today.isoformat(),
+            "state": info.get("state"), "request_id": info.get("request_id")})
+        return f"telegram {info.get('state')} {info.get('request_id') or ''}".strip()
+    except Exception as error:  # a Telegram problem never stops the email
+        return f"telegram BLOCKED {type(error).__name__} {error}"
+
+
+def deliver(due, today, sent, dry, subject, html_body):
+    """Telegram first, then the email. The order lives here and nowhere else."""
+    print(post_telegram(due, today, sent, dry))
+    return send(subject, html_body, dry)
 
 
 def send(subject, body, dry):
@@ -370,6 +479,51 @@ def self_test():
     check("and no bare one",
           not re.search(r"[A-Z][a-z]+ \d+(?![a-z\d])", body))
 
+    print("every send carries the one Telegram line, once")
+    check("the email body carries the Telegram line with the link",
+          body.count(TELEGRAM_LINE) == 1 and TELEGRAM_URL in body)
+    html_body = render_html(due, ddate(2026, 8, 5))
+    check("the sent HTML carries it once", html_body.count(TELEGRAM_LINE) == 1 and TELEGRAM_URL in html_body)
+    try:
+        lint(subject + "\n" + body)
+        check("the Telegram line passes the house lint", True)
+    except SystemExit:
+        check("the Telegram line passes the house lint", False)
+
+    print("Telegram first, then the email")
+    import upload_post_rest as rest
+    from datetime import datetime as _dt, timezone as _tz
+    from unittest import mock
+    order = []
+    with mock.patch(__name__ + ".post_telegram", lambda *a: order.append("telegram") or "telegram ok"), \
+            mock.patch(__name__ + ".send", lambda *a: order.append("email") or True):
+        deliver(due, ddate(2026, 8, 5), {"sent": []}, False, subject, html_body)
+    check("deliver posts Telegram before the email", order == ["telegram", "email"], str(order))
+    order.clear()
+    broken = mock.patch.object(rest, "connected_status", side_effect=RuntimeError("down"))
+    with broken, mock.patch(__name__ + ".send", lambda *a: order.append("email") or True):
+        status = post_telegram(due, ddate(2026, 8, 5), {"sent": []}, False)
+        deliver(due, ddate(2026, 8, 5), {"sent": []}, False, subject, html_body)
+    check("a Telegram failure never stops the email", "BLOCKED" in status and order == ["email"], status)
+    told = {"sent": [], "telegram": [{"keys": ["x/near/2026-08-10"]}]}
+    check("events Telegram already has are never posted twice",
+          post_telegram(due, ddate(2026, 8, 5), told, False) == "telegram already has these alerts")
+    manifest = telegram_alert(due, ddate(2026, 8, 5))
+    with mock.patch.object(rest, "CLOCK", return_value=_dt(2026, 8, 5, 20, 0, tzinfo=_tz.utc)):
+        try:
+            _, fields, _, _ = rest.build(manifest)
+            check("the helper takes the Telegram alert, posting now",
+                  "scheduled_date" not in fields and "August 10th" in fields["telegram_title"]
+                  and fields["telegram_title"].startswith("<b>A tracked decision, comment window in 5 days</b>"),
+                  fields["telegram_title"][:90])
+        except ValueError as error:
+            check("the helper takes the Telegram alert", False, str(error))
+    item2 = dict(item, id="y", title="Juneau & the <cannot> case", summary="It cannot be undone.")
+    m2 = telegram_alert([("y/window-open/2026-08-12", "window-open", item2,
+                          dict(deadline, date="2026-08-12"))], ddate(2026, 8, 5))
+    check("the alert copy drops what the Telegram helper refuses",
+          not re.search(r"[<>&]|cannot", m2["title"]), m2["title"][:80])
+
     print("the punctuation lint still works")
     for bad in ("an em dash \u2014 here", "a curly \u2019quote"):
         try:
@@ -425,7 +579,9 @@ def main():
     subject, body = compose(due, today)
     lint(subject + "\n" + body)          # colon/house-style gate runs on the prose words
     html_body = render_html(due, today)  # branded HTML is what actually sends
-    delivered = send(subject, html_body, args.dry_run)
+    delivered = deliver(due, today, sent, args.dry_run, subject, html_body)
+    if sent.get("telegram") and not args.dry_run:
+        (REPO / "ledger/alerts.json").write_text(json.dumps(sent, indent=2) + "\n")
     if delivered and not args.dry_run:
         for k, kind, it, d in due:
             sent["sent"].append({"key": k, "kind": kind, "sent_on": args.date,
@@ -435,4 +591,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
