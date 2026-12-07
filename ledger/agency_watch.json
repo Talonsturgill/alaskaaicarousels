@@ -1,15 +1,15 @@
 {
- "generated": "2026-12-07T10:32:49Z",
+ "generated": "2026-12-07T20:09:14Z",
  "for_date": "2026-12-07",
  "sources": {
   "opn_rss": {
    "ok": true,
    "items": 100,
-   "newest_id": 226115
+   "newest_id": 226121
   },
   "opn_view": {
-   "fetched": 0,
-   "attachments": 0,
+   "fetched": 2,
+   "attachments": 1,
    "blocked": false,
    "attachments_blocked": false
   },
@@ -22,8 +22,33 @@
   }
  },
  "failed": [],
- "notices": [],
+ "notices": [
+  {
+   "id": 226120,
+   "url": "http://notice.alaska.gov/226120",
+   "title": "RFI 2527H198 DMIO Annual Training",
+   "department": "Transportation and Public Facilities",
+   "category": "Procurement",
+   "subcategory": "Professional Services",
+   "project": "",
+   "published": "2026-12-07",
+   "archive": "2026-12-18",
+   "attachments": [],
+   "tier": "strong",
+   "terms": [
+    "artificial intelligence"
+   ],
+   "found_in": "notice",
+   "excerpt": "...Safety Transportation Safety and Traffic Operations Information Technology and Digital Skills Data Analytics, Artificial Intelligence, and Emerging Technologies Regulatory Compliance, Environmental Review, Right-of-way, ...",
+   "first_seen": "2026-12-07"
+  }
+ ],
  "checked_ids": [
+  226121,
+  226120,
+  226119,
+  226117,
+  226116,
   226115,
   226114,
   226113,
@@ -496,12 +521,25 @@
    "first_seen": "2026-11-30"
   }
  ],
- "candidates": [],
+ "candidates": [
+  {
+   "type": "notice",
+   "id": 226120,
+   "tier": "strong",
+   "title": "RFI 2527H198 DMIO Annual Training",
+   "department": "Transportation and Public Facilities",
+   "url": "http://notice.alaska.gov/226120",
+   "terms": [
+    "artificial intelligence"
+   ],
+   "first_seen": "2026-12-07"
+  }
+ ],
  "counted": {
-  "notices": 0,
+  "notices": 1,
   "payments": 18,
-  "candidates": 0,
-  "strong_candidates": 0,
+  "candidates": 1,
+  "strong_candidates": 1,
   "unread_notices": 0
  }
 }
