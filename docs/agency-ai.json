@@ -12,7 +12,7 @@
     "Alaska Online Public Notices, https://aws.state.ak.us/OnlinePublicNotices/",
     "Checkbook Alaska expense details, https://stateofalaska.data.socrata.com/d/qdjq-crxc"
   ],
-  "last_sweep": "2026-12-07T10:32:49Z",
+  "last_sweep": "2026-12-07T20:09:14Z",
   "checkbook_rows_updated": "2026-12-01",
   "count": 8,
   "records": [
@@ -504,7 +504,21 @@
   "coverage_note": "coverage lists the Alaska AI stories that already told a record or a find. A lead with coverage is not new. The full join of stories to leads is https://alaskaaihq.com/coverage.json.",
   "unreviewed": {
     "note": "Found by the daily sweep in an official record and not yet reviewed. Facts are copied from the source and linked to it.",
-    "notices": [],
+    "notices": [
+      {
+        "id": 226120,
+        "url": "http://notice.alaska.gov/226120",
+        "title": "RFI 2527H198 DMIO Annual Training",
+        "department": "Transportation and Public Facilities",
+        "category": "Procurement",
+        "published": "2026-12-07",
+        "terms": [
+          "artificial intelligence"
+        ],
+        "first_seen": "2026-12-07",
+        "coverage": []
+      }
+    ],
     "payments": []
   }
 }
