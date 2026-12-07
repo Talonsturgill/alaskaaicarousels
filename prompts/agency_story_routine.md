@@ -117,6 +117,9 @@ Take shortlist entries in order, at most three, until one is a story.
      program>" --keywords "<keywords>"` and read every LIKELY DUPLICATE in full. A topic the daily
      carousel covered in the last 30 days is a pass, unless this find is material new money or a
      status change, which goes out as an update and says so on the cover.
+   - It passes the SEVEN DAY STORY RULE (owner, December 7th, 2026). Run
+     `python3 scripts/story_guard.py check --headline "<headline>" --text "<two lines with the lead fact>" --entities "<names>" --keywords "<terms>" --sources "<primary urls>"`. REPEAT is a pass. Only a major new development may
+     go out, recorded with `python3 scripts/story_guard.py override --edition <edition id> --date <YYYY-MM-DD> --url <primary https source> --what "<the development>" --why "<why it is major>"`. The publish step checks again and refuses a repeat.
    - There are at least three verified claims for it, at least one from a primary state document.
    When it fails, run `agency_story.py pass` with the reason in one plain sentence (no colon,
    semicolon or dash) and take the next candidate. When all candidates fail, commit what Phase 1

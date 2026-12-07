@@ -1272,6 +1272,8 @@ eligible on or after run date minus 5, any story on or after run date minus
 14), the audience summary from brand.yaml, seasonal notes, the ALREADY
 COVERED block printed by
 `python3 scripts/dedupe_check.py --scout-brief --date <date>` pasted verbatim
+together with the last 7 days of every Alaska post on every platform, printed by
+`python3 scripts/story_guard.py recent`
 (never a hand-cut list: No.96's cut each topic at 230 characters, lost No.87's
 Burgum clause, and three scouts returned No.87's story; the block prints every
 entry's entities and keywords in full), its beat, its feeds from
@@ -2076,6 +2078,24 @@ Never reframe a stale record as "what the record shows today". With no new
 dated action it is background for a slide, not the story. Copy both files
 into `runs/<date>/` with the run. `gate_status.py --require` re-runs the
 check as the `freshness` row and fails the ship on a stale or missing lead.
+
+SEVEN DAY STORY RULE (owner, December 7th, 2026: "We should not be covering
+the same story two days in a row ever... we shouldn't even talk about the
+same thing in a week"). After the freshness check, run
+`python3 scripts/story_guard.py candidates --file out/<date>/candidates.json --write out/<date>/story_guard.json`.
+It reads the last 7 days of Alaska posts on every platform (Upload-Post
+history and the queue, from every lane, the one-off posts included) plus the
+lane ledgers, and prints CLEAR or REPEAT for each finalist. A REPEAT never
+leads and never rides along. Take the next CLEAR finalist. Exit 1 means the
+lead is a repeat. Only a major new development since the story last ran may
+pass, dated within 5 days at its primary source: put it in the entry as
+`"major_development": {"date": "...", "url": "https://...", "what": "...", "why": "..."}`
+and, once picked, record it with
+`python3 scripts/story_guard.py override --edition <edition id> --date <YYYY-MM-DD> --url <primary https source> --what "<the development>" --why "<why it is major>"`.
+The same check runs again inside `upload_post_rest.py upload` before every
+real post and refuses a repeat, so a story from yesterday cannot go out on any
+platform even if this step was missed. This edition's own platform copies
+pass, and so do its X series posts on the same Alaska day.
 
 BEAT WEIGHT (owner, December 6th, 2026). Score each finalist that passed the dedupe gate from 0
 to 10 on the four criteria above, then write them to `out/<date>/candidates.json` as

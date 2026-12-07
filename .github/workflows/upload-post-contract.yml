@@ -3,6 +3,8 @@ on:
   pull_request:
     paths:
       - 'scripts/upload_post*.py'
+      - 'scripts/story_guard.py'
+      - 'tests/fixtures/story_guard_history.json'
       - 'scripts/music_log.py'
       - 'scripts/deck_reel.py'
       - 'scripts/fb_music.py'
@@ -35,6 +37,8 @@ on:
     branches: [main]
     paths:
       - 'scripts/upload_post*.py'
+      - 'scripts/story_guard.py'
+      - 'tests/fixtures/story_guard_history.json'
       - 'scripts/music_log.py'
       - 'scripts/deck_reel.py'
       - 'scripts/fb_music.py'
@@ -99,3 +103,5 @@ jobs:
         run: python3 scripts/view_tracker.py self-test
       - name: Velocity lane, windows, live X count, dedupe and copy rules (no provider calls)
         run: python3 scripts/velocity.py --self-test && python3 scripts/coverage.py --self-test
+      - name: Seven day story rule, no repeat within a week on any platform (no provider calls)
+        run: python3 scripts/story_guard.py --self-test

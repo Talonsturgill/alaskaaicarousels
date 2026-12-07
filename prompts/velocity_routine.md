@@ -24,7 +24,9 @@ live X count and the ledger. A refusal from it is a fix-and-retry, never a reaso
 1. **Fresh and Alaska AI.** Each post is a real, recent Alaska story with an AI element (AI built,
    bought, regulated, powered, studied or used in Alaska, or a national AI move with a concrete
    Alaska consequence). Nothing tonight's deck, the day's film, the agency lane or any velocity
-   post already told. `velocity.py check` and `dedupe_check.py` both have to pass.
+   post already told. `velocity.py check`, `dedupe_check.py` and `story_guard.py check` all have to
+   pass (SEVEN DAY STORY RULE, owner, December 7th, 2026: no story or topic again within 7 days on
+   any platform, unless a major new development, recorded with `story_guard.py override`).
 2. **Three different stories.** Never two posts on one story, one agency, one company or one
    place on the same day. Spread the beats.
 3. **Every fact verified.** Every number, name and date in every caption, slide, frame and spoken
@@ -101,9 +103,11 @@ most one point, so maritime and science stories win close calls, an unverified l
 leads, and straight government policy leads only with a concrete number or a date still ahead.
 Take its order unless the dedupe checks below drop one. For each of the top candidates run
 `python3 scripts/velocity.py check --entities "<names>" --keywords "<terms>" --sources "<urls>"`
-and `python3 scripts/dedupe_check.py --entities "<names>" --keywords "<terms>" --desc "<one line>"`.
-Either flagging a repeat drops it, unless the story truly moved since (a vote, a signed deal, a
-new number), in which case the angle is the movement and the copy says so. Pick one story per
+and `python3 scripts/dedupe_check.py --entities "<names>" --keywords "<terms>" --desc "<one line>"`
+and `python3 scripts/story_guard.py check --headline "<headline>" --text "<two lines with the lead fact>" --entities "<names>" --keywords "<terms>" --sources "<primary urls>"`.
+Any of them flagging a repeat drops it, unless the story truly moved since (a vote, a signed deal, a
+new number), in which case the angle is the movement and the copy says so, and the movement is
+recorded with `python3 scripts/story_guard.py override --edition <edition id> --date <YYYY-MM-DD> --url <primary https source> --what "<the development>" --why "<why it is major>"` before anything publishes, or the publish step refuses it. Pick one story per
 edition to make. Fewer than three good stories is fine: make what holds up and log `partial`
 with why. Never pad with a weak story.
 

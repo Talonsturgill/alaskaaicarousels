@@ -20,10 +20,15 @@ import sys
 from datetime import datetime, timezone
 from upload_post_state import GitState
 import post_windows
+import story_guard
 import x_series
 from urllib.parse import urlencode, urlsplit, urlunsplit, parse_qsl
 
 BASE = 'https://api.upload-post.com/api'
+# SEVEN DAY STORY RULE (owner, December 7th, 2026): every real Alaska post is checked against the last
+# 7 days of Upload-Post history, the queue and the lane ledgers before its claim. A repeat raises and
+# nothing is sent. Tests swap this hook; nothing else may.
+STORY_GUARD = story_guard.publish_check
 ROUTES = {
     'users': ('/uploadposts/users', set()),
     'facebook-pin': ('/uploadposts/users/facebook-page', {'profile_username'}),
@@ -1454,6 +1459,9 @@ def upload(manifest, receipt_dir, dry_run=False, send=transport, state_store=Non
     if dry_run:
         return {**info, 'state': 'DRY_RUN', 'fields': fields, 'media': media}
     require(receipt.parent.is_dir(), 'existing edition scratch directory required')
+    if STORY_GUARD is not None:
+        verdict = STORY_GUARD(manifest, fields, receipt_dir, send)
+        info['story_guard'] = verdict['verdict'] if verdict else 'not checked: exempt or not Alaska'
     store = state_store or GitState(Path(__file__).resolve().parents[1], manifest['repository'])
     if manifest.get('alert') is not None:
         info['alert_order'] = telegram_first(manifest, store, send)
