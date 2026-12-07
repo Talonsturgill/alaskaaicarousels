@@ -2315,6 +2315,13 @@ edge medium ones (0.86 over 13) by less than the scorecard's 1.3 bar.
    Moratorium Ordinance 2026-42", not "Fairbanks Wrote One Line Twice". Never
    repeat an earlier run's search_title (they are in `config/search_titles.json`
    and every earlier `runs/<date>/copy.json`).
+   SEARCH DESCRIPTION, optional. The page's meta description, the snippet
+   under the title in a result, is built from claims.json's `story` line and
+   extended with the hook when that line is a fragment. When neither reads as
+   a whole sentence of 100 to 155 characters about the story, write
+   `search_description` into copy.json, one or two plain sentences naming who
+   did what, with the house punctuation rules and nothing the claims don't
+   support. `scripts/seo_check.py` warns on any description under 70.
    `aftercare` MUST BE A LIST OF STRINGS, one per checklist line, not a single
    string (2026-08-04). gmail_draft.py renders it straight into `<li>` items,
    so a string is iterated CHARACTER BY CHARACTER and the email ships an
@@ -3095,7 +3102,25 @@ JSON in its final message, which YOU persist to
    means THE READER must act by then. Another body's vote is `vote` even when
    it is the nearest thing on the calendar.
 
-2d. LAST, after every other site step, run
+2d. Then run `python scripts/seo_check.py docs`. It is the search gate, and
+   the Pages deploy runs it too, so a page that fails here would also stop
+   the site from publishing. Exit 0 ships. Each FAIL names a page and what it
+   lost: a title, description or canonical, exactly one <h1>, an article's
+   dated `<time>` with its year, its "Built by Talon" byline, its NewsArticle
+   with the Person author and a zoned datePublished, its 1200x675 og image
+   from this domain, a client proposal left indexable, a sitemap url with no
+   page. The fix goes in site_build.py (or web_images.py for the og image),
+   never in docs/. WARN lines (a title over 60 characters, a description
+   under 70) do not block the ship; report them in the retro.
+
+   The build writes `docs/archive/<date>/og.jpg` (the 1200x675 card) and the
+   web-weight `slide-NN.webp` copies beside each article, from runs/<date>/
+   via scripts/web_images.py, and records them in
+   docs/archive/web-images.json. They ride the run commit with the rest of
+   docs/. An og FAIL on tonight's article means those files were not made:
+   rerun the build and read its `warning: web image` line.
+
+2e. LAST, after every other site step, run
    `python scripts/site_fresh_check.py --date <date>` with the SAME date you
    passed to site_build.py. When the run ships after midnight UTC and a cron has already rebuilt
    main's docs/ for today, build (and check) at TODAY's UTC date instead: never
