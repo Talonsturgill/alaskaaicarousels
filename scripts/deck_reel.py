@@ -34,8 +34,10 @@ What it does:
   A slide holds at least as long as its line takes to say plus a breath. The music sits under
   the voice: about 15 dB down, ducked further while a word is being spoken, and lifted for the
   end card. --voice-only-out writes the same video with the voice and no music, for any
-  platform that must carry no music (Pinterest, owner, December 3rd, 2026). With no Gemini key
-  the Reel renders with music only and records why under "voice".
+  platform that must carry no music (Pinterest, owner, December 3rd, 2026). Every video has a
+  Gemini voice (owner, December 6th, 2026): with no key or a failed voice, nothing renders, the
+  script exits 3 and the run posts the photo slides in place of the Reel. Beside every Reel it
+  writes <video>.reel.json (the video's SHA-256 and its voice), which the upload helper checks.
 - AN END CARD with the mark, the site, and the music credit the licence requires. No follow
   line (owner, December 3rd, 2026): it made the publication read like an automation.
 - It never edits the artwork and never changes a slide's words.
@@ -78,6 +80,7 @@ LABEL_WEIGHT = 0.4
 HOLD_MIN, HOLD_MAX = 3.5, 10.0
 COVER_MIN, COVER_MAX = 3.0, 5.0
 DEFAULT_HOLD, DEFAULT_COVER = 6.0, 4.0
+NO_VOICE_EXIT = 3        # the Gemini voice failed: no Reel, the photos post instead
 TRANSITION = 0.4
 END_CARD = 3.2
 LUFS = -14.0
@@ -589,6 +592,26 @@ def selftest() -> int:
                         "the voice-only copy matches the Reel's length"))
         results.append((nf["voice"].startswith("Sulafat") and nf["narration"][2] == "",
                         f"the facts name the voice ({nf['voice']}) and keep a silent slide silent"))
+        side = write_facts(t / "reel_vo.mp4", nf)
+        sealed = json.loads(side.read_text())
+        import upload_post_rest
+        item = {"path": str(t / "reel_vo.mp4"), "sha256": sealed["sha256"]}
+        silent = write_facts(t / "reel.mp4", facts)
+        quiet = {"path": str(t / "reel.mp4"), "sha256": json.loads(silent.read_text())["sha256"]}
+        results.append((side.name == "reel_vo.mp4.reel.json" and upload_post_rest.reel_voice_problem(item) is None
+                        and "no Gemini voice" in (upload_post_rest.reel_voice_problem(quiet) or ""),
+                        "the facts file beside each Reel lets the helper post a voiced Reel and refuse a silent one"))
+        env = {k: v for k, v in __import__("os").environ.items() if k not in ("GEMINI_API_KEY", "GOOGLE_API_KEY")}
+        (t / "copy.json").write_text(json.dumps(copy))
+        (t / "narration.json").write_text(json.dumps({"lines": [
+            "Forty residents asked the Mat-Su Assembly for data center limits on Monday night.",
+            "No vote was taken and the borough has no rule of its own on the books yet.",
+            "The next Assembly meeting is the place to watch for that first vote."]}))
+        cold = subprocess.run([sys.executable, str(Path(__file__).resolve()), "--no-log", "--copy", str(t / "copy.json"),
+                               "--out", str(t / "cold.mp4"), *map(str, slides)], env=env, capture_output=True, text=True)
+        results.append((cold.returncode == NO_VOICE_EXIT and not (t / "cold.mp4").exists()
+                        and '"rendered": false' in cold.stdout and "GEMINI_API_KEY" in cold.stdout,
+                        f"with no Gemini voice nothing renders and the script exits {NO_VOICE_EXIT} so the photos post"))
         long = fit([COVER_MAX] + [HOLD_MAX] * 14, END_CARD)
         results.append((sum(long) + END_CARD - TRANSITION * 15 <= MAX_SECONDS + 0.01 and min(long[1:]) >= HOLD_MIN,
                         f"a fifteen-slide deck is held under {MAX_SECONDS:.0f}s without dropping below {HOLD_MIN}s"))
@@ -687,20 +710,47 @@ def main() -> int:
         copy_path = a.copy or (a.slides[0].parent / "copy.json" if a.slides else None)
         plan = reel_voice.load(copy_path, copy, len(a.slides))
         source = plan["source"]
+        why = ""
         try:
             voice = reel_voice.voice_all(plan)
             for v in voice:
                 v["voice"] = plan.get("voice")
             note = ""
+            if not any(v.get("path") for v in voice):
+                why = "no line to speak (write narration.json beside copy.json)"
         except reel_voice.VoiceUnavailable as e:
-            note = str(e)
-            print(f"deck_reel: NO VOICE on this Reel ({e}). It renders with music only; put this in "
-                  "the run report.", file=sys.stderr)
+            why = str(e)
+        if why:
+            # Every video has a Gemini voice (owner, December 6th, 2026). No silent Reel is made, so
+            # no music play is logged for it: the run posts the photo slides where photos go
+            # ("fallback": "no_voice" on the nightly deck), YouTube skips it, and the report says why.
+            print(json.dumps({"path": str(a.out), "voice": f"none: {why}", "rendered": False,
+                              "next": "post the photo slides in place of the Reel and log it"}))
+            print(f"deck_reel: NO VOICE ({why}). No Reel was rendered. Post the photo slides on Facebook, "
+                  "Instagram and TikTok (the nightly deck manifest carries \"fallback\": \"no_voice\"), "
+                  "skip YouTube, and put this in the run report.", file=sys.stderr)
+            return NO_VOICE_EXIT
     track = pick_track(load_tracks(), edition, a.track, lane=lane, log=not a.no_log)
-    print(json.dumps(build(a.slides, a.out, copy=copy, track=track, follow=a.follow,
-                           each=a.each, first=a.first, voice=voice, voice_note=note,
-                           narration_source=source, voice_only_out=a.voice_only_out)))
+    facts = build(a.slides, a.out, copy=copy, track=track, follow=a.follow,
+                  each=a.each, first=a.first, voice=voice, voice_note=note,
+                  narration_source=source, voice_only_out=a.voice_only_out)
+    write_facts(a.out, facts)
+    if a.voice_only_out and facts.get("voice_only_path"):
+        write_facts(a.voice_only_out, dict(facts, path=str(a.voice_only_out), music=""))
+    print(json.dumps(facts))
     return 0
+
+
+def write_facts(video: Path, facts: dict) -> Path:
+    """<video>.reel.json beside the video: its SHA-256 and the voice it carries. The upload helper
+    (scripts/upload_post_rest.py) refuses a Reel without it or without a voice."""
+    h = hashlib.sha256()
+    with open(video, "rb") as stream:
+        for block in iter(lambda: stream.read(1 << 20), b""):
+            h.update(block)
+    out = Path(str(video) + ".reel.json")
+    out.write_text(json.dumps(dict(facts, sha256=h.hexdigest()), indent=2) + "\n")
+    return out
 
 
 if __name__ == "__main__":

@@ -96,14 +96,97 @@ ALERT_ASK = ('Comment ALERT and we will DM you the free signup for Alaska AI dea
 
 
 # No follow line (owner, December 3rd, 2026). A closing line like "Follow for a new Alaska AI
-# story every day." makes the publication read like an automation. The owner wants it gone from
-# every Alaska post on every platform, so any such line is removed from all public copy here,
-# whatever a routine wrote, before the upload is built.
-_FOLLOW = r'follow\b(?:[ \t]+(?:us|@\S+|alaska[ .]?ai\S*))?[ \t]+(?:for|along)\b'
-# A follow line on its own line, or a follow sentence run on at the end of a paragraph, as a
-# Pinterest description flattens it.
-FOLLOW_LINE = re.compile(r'^[ \t]*' + _FOLLOW + r'[^\n]*\n?', re.IGNORECASE | re.MULTILINE)
-FOLLOW_SENTENCE = re.compile(r'(?<=[.!?])[ \t]+' + _FOLLOW + r'[^.!?\n]*[.!?]?', re.IGNORECASE)
+# story every day." makes the publication read like an automation. Until December 6th this helper
+# deleted such a line silently, which hid the writer that kept making it. Now the caption gate
+# (caption_gate.follow_lines) refuses it at the dry run, so the copy is fixed where it is written.
+
+
+# THE DECK FORMAT ON EACH PLATFORM (owner, December 6th, 2026: put the effort into video over slide
+# decks on Facebook, Instagram and TikTok, and double down on what works on each platform).
+# ledger/views read that day: decks as photo slides earned a median lift of 0.03 on Facebook and 0.04
+# on Instagram (18 posts each, the weakest format on the account), the first deck Reels 0.30 and 0.41
+# (1 each), films 1.22 and 1.54. On TikTok the photo carousel held its own (0.84 over 21 posts against
+# 1.00 for 29 films, mean views 194 against 140) and no deck Reel had run there yet. So:
+#   Facebook, Instagram   the voiced Reel, always (photos only as a logged fallback, below)
+#   TikTok                photos and the voiced Reel on alternate Alaska days of the edition until
+#                         the scorecard holds DECK_FORMAT_MIN_N of each, then whichever wins there
+#   YouTube               the Reel (no photo carousel exists), LinkedIn the PDF
+# Once a platform has DECK_FORMAT_MIN_N scored posts in both formats, the higher median lift wins,
+# so a format that loses stops being posted without anyone editing this file. It holds for the
+# nightly deck (an edition named <YYYY-MM-DD> in its own slot), never for the other lanes.
+DECK_SCORECARD = Path(__file__).resolve().parents[1] / 'ledger' / 'views' / 'scorecard.json'
+DECK_FORMATS = {'facebook': 'video', 'instagram': 'video', 'tiktok': 'photos'}
+DECK_FORMAT_MIN_N = 5
+DECK_EDITION = re.compile(r'\d{4}-\d{2}-\d{2}')
+# Photos may stand in for the Reel only for one of these, named in the manifest's "fallback".
+# A Reel with no Gemini voice never posts (every video has a voice); the photos post instead.
+DECK_FALLBACKS = {
+    'no_voice': 'the Gemini voice failed, so the photo slides post in place of a silent Reel',
+    'render_failed': 'the Reel did not render, so the photo slides post in its place',
+}
+FALLBACK_LOG = []
+# deck_reel.py writes <video>.reel.json beside every Reel it renders: the video's SHA-256 and the
+# voice it carries. The helper reads it so an unvoiced Reel can never reach a platform.
+REEL_FACTS_SUFFIX = '.reel.json'
+
+
+def deck_format_stats(platform, scorecard=None):
+    """{'video': {...}, 'photos': {...}} from the platform's format lever, {} when unreadable."""
+    try:
+        card = json.loads(Path(scorecard or DECK_SCORECARD).read_text())
+        values = card['platforms'][platform]['levers']['format']['values']
+    except (OSError, ValueError, KeyError, TypeError):
+        return {}
+    if not isinstance(values, dict):
+        return {}
+    return {kind: values[name] for kind, name in (('video', 'deck_reel'), ('photos', 'deck_photos'))
+            if isinstance(values.get(name), dict)}
+
+
+def deck_format(platform, edition_id, scorecard=None):
+    """(media_type, why) the nightly deck must post on this feed platform."""
+    default = DECK_FORMATS[platform]
+    stats = deck_format_stats(platform, scorecard)
+    video, photos = stats.get('video', {}), stats.get('photos', {})
+    n_video, n_photos = int(video.get('n') or 0), int(photos.get('n') or 0)
+    if n_video >= DECK_FORMAT_MIN_N and n_photos >= DECK_FORMAT_MIN_N:
+        lift_video = float(video.get('median_lift') or 0.0)
+        lift_photos = float(photos.get('median_lift') or 0.0)
+        kind = 'video' if lift_video > lift_photos else ('photos' if lift_photos > lift_video else default)
+        return kind, ('%s scorecard, deck Reel lift %.2f over %d posts against photos %.2f over %d'
+                      % (platform, lift_video, n_video, lift_photos, n_photos))
+    if default == 'photos':
+        day = datetime.strptime(edition_id[:10], '%Y-%m-%d').date()
+        kind = 'video' if day.toordinal() % 2 else 'photos'
+        return kind, ('%s test, photos and the Reel on alternate days until each has %d scored posts '
+                      '(Reel %d, photos %d so far)' % (platform, DECK_FORMAT_MIN_N, n_video, n_photos))
+    return default, ('%s default, the voiced Reel (deck Reel %d scored posts, photos %d)'
+                     % (platform, n_video, n_photos))
+
+
+def deck_formats(edition_id, scorecard=None):
+    """Every feed platform's deck format for one nightly edition, for the routine to read first."""
+    result = {platform: dict(zip(('media_type', 'why'), deck_format(platform, edition_id, scorecard)))
+              for platform in DECK_FORMATS}
+    result['youtube'] = {'media_type': 'video', 'why': 'YouTube takes no photo carousel'}
+    result['linkedin'] = {'media_type': 'document', 'why': 'LinkedIn keeps the PDF'}
+    return result
+
+
+def reel_voice_problem(item):
+    """Why this Reel may not post (no facts file, another video, no voice), or None."""
+    facts_path = Path(item['path'] + REEL_FACTS_SUFFIX)
+    try:
+        facts = json.loads(facts_path.read_text())
+    except (OSError, ValueError):
+        return ('no %s beside the Reel; render it with scripts/deck_reel.py, which records the voice'
+                % facts_path.name)
+    if not isinstance(facts, dict) or facts.get('sha256') != item['sha256']:
+        return '%s belongs to another render of this Reel; render it again' % facts_path.name
+    voice = facts.get('voice')
+    if not isinstance(voice, str) or not voice.strip() or voice.startswith('none'):
+        return 'the Reel has no Gemini voice (%s)' % (voice or 'none recorded')
+    return None
 
 
 # SOURCES GO IN THE FIRST COMMENT (owner, December 6th, 2026). On a LinkedIn post that ended
@@ -152,16 +235,6 @@ def sources_to_comment(platform, title, options):
         comment = options.get(key)
         options[key] = head if not (isinstance(comment, str) and comment.strip()) else head + '\n\n' + comment
     return title, options
-
-
-def strip_follow_line(text):
-    """Return text with every follow-for line removed and the blank lines it leaves tidied."""
-    if not isinstance(text, str):
-        return text
-    cleaned = FOLLOW_SENTENCE.sub('', FOLLOW_LINE.sub('', text))
-    if cleaned == text:
-        return text
-    return re.sub(r'\n{3,}', '\n\n', cleaned).strip()
 
 
 def alert_ask(title, platform, placement, slot, segment_index, user, scheduled_date, now):
@@ -875,7 +948,7 @@ def build(manifest, boards=None):
     require(isinstance(manifest, dict), 'manifest must be an object')
     required = {'repository', 'edition_id', 'user', 'platform', 'placement',
                 'segment_index', 'media_type', 'media', 'title'}
-    require(required <= manifest.keys() <= required | {'options', 'slot'}, 'invalid manifest fields')
+    require(required <= manifest.keys() <= required | {'options', 'slot', 'fallback'}, 'invalid manifest fields')
     repo = manifest['repository']
     require(repo in BRANDS, 'repository is not an authorized daily routine')
     user, organization, routine = BRANDS[repo]
@@ -919,11 +992,32 @@ def build(manifest, boards=None):
         require(kind != 'text', 'text posts are only for the Alaska X series')
         require(kind == 'video' if routine == 'video' else kind in {'document', 'photos', 'video'}, 'media does not match routine')
     # The deck also ships as a short Reel (owner, November 30th, 2026): Instagram, Facebook and
-    # YouTube feed only. LinkedIn keeps the PDF and TikTok keeps the photo carousel.
-    # A velocity post is a Reel first (owner, December 5th and 6th, 2026), so TikTok takes it too.
-    reel_platforms = {'instagram', 'facebook', 'youtube'} | ({'tiktok'} if velocity is not None else set())
+    # YouTube feed, and TikTok on the nightly deck's Reel days (DECK_FORMATS, December 6th, 2026).
+    # LinkedIn keeps the PDF. A velocity post is a Reel first (owner, December 5th and 6th, 2026),
+    # so TikTok takes it too.
+    nightly_deck = (routine == 'carousel' and slot == routine and velocity is None and not series
+                    and placement == 'feed' and manifest['user'] == user == 'alaska_ai'
+                    and isinstance(manifest.get('edition_id'), str)
+                    and DECK_EDITION.fullmatch(manifest['edition_id']) is not None)
+    reel_platforms = {'instagram', 'facebook', 'youtube'} | ({'tiktok'} if velocity is not None or nightly_deck else set())
     require(routine != 'carousel' or kind != 'video' or (placement == 'feed' and platform in reel_platforms),
-            'a deck Reel goes only to the Instagram, Facebook or YouTube feed (a velocity Reel also to TikTok)')
+            'a deck Reel goes only to the Instagram, Facebook, YouTube or TikTok feed (a velocity Reel also to TikTok)')
+    fallback = manifest.get('fallback')
+    if nightly_deck and platform in DECK_FORMATS:
+        expected, why = deck_format(platform, manifest['edition_id'])
+        if kind == expected:
+            require(fallback is None, 'fallback is only for photo slides that replace the Reel')
+        else:
+            require(expected == 'video' and kind == 'photos' and fallback in DECK_FALLBACKS,
+                    'the nightly deck posts %s on %s today (%s); photos stand in for the Reel only with '
+                    '"fallback" set to %s' % (expected, platform, why, ' or '.join(sorted(DECK_FALLBACKS))))
+            note = '%s %s: photos in place of the Reel, %s' % (manifest['edition_id'], platform,
+                                                               DECK_FALLBACKS[fallback])
+            if note not in FALLBACK_LOG:
+                FALLBACK_LOG.append(note)
+                print('deck fallback ' + note, file=sys.stderr)
+    else:
+        require(fallback is None, 'fallback is only for the nightly deck on Facebook, Instagram or TikTok')
     require(kind != 'document' or (platform == 'linkedin' and placement == 'feed'), 'documents require LinkedIn feed')
     require(kind != 'photos' or platform != 'youtube', 'YouTube cannot publish a photo carousel')
     # A velocity post on LinkedIn is its standalone hero art, or the PDF when slides truly win.
@@ -947,15 +1041,18 @@ def build(manifest, boards=None):
         path = Path(item['path'])
         require(path.is_file(), 'media file missing')
         require(file_hash(path) == item['sha256'], 'local media hash mismatch')
+        if routine == 'carousel' and kind == 'video' and user == 'alaska_ai':
+            # Every Reel carries the Gemini voice (owner, December 5th and 6th, 2026). With none,
+            # the photos post where photos go and YouTube skips it, never a silent Reel.
+            problem = reel_voice_problem(item)
+            require(problem is None, 'a Reel without the Gemini voice never posts: %s. Post the photo '
+                    'slides where photos go (the nightly deck with "fallback": "no_voice"), skip YouTube, '
+                    'and log it' % problem)
     require(isinstance(manifest['title'], str) and manifest['title'].strip(), 'title/caption required')
     options = dict(manifest.get('options', {}))
     require(options.keys() <= OPTIONS[kind], 'unsupported REST option')
     require(all(isinstance(v, (str, bool, int)) for v in options.values()), 'options must be scalar values')
     if user == 'alaska_ai':
-        manifest = dict(manifest, title=strip_follow_line(manifest['title']))
-        for k in list(options):
-            if k in PUBLIC_COPY_FIELDS or k.endswith(('_description', '_title')):
-                options[k] = strip_follow_line(options[k])
         linkedin_mentions(platform, manifest['title'], options)
         if placement == 'story' or platform == 'tiktok':
             # Other placements are intentionally optional; no comment-capability
@@ -1166,6 +1263,8 @@ def save_local_receipt(receipt, info):
 def compact_receipt(info):
     """Public minimal recovery data; never persist raw provider content to Git."""
     result = {'state': info['state']}
+    if info.get('fallback') in DECK_FALLBACKS:
+        result['fallback'] = info['fallback']
     scheduled = info.get('scheduled_date')
     if isinstance(scheduled, str) and re.fullmatch(r'\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ', scheduled):
         result['scheduled_date'] = scheduled
@@ -1236,6 +1335,9 @@ def upload(manifest, receipt_dir, dry_run=False, send=transport, state_store=Non
     if fields.get('scheduled_date'):
         # Accepted means queued for this time, not published. Verify after it passes.
         info['scheduled_date'] = fields['scheduled_date']
+    if manifest.get('fallback'):
+        # Photos in place of the Reel (THE DECK FORMAT): the receipt names why, so the run report does.
+        info['fallback'] = manifest['fallback']
     comment = fields.get('linkedin_first_comment', fields.get('first_comment'))
     if isinstance(comment, str) and comment.strip():
         # Submission is not comment delivery. Keep this UNKNOWN even on HTTP
@@ -1308,6 +1410,8 @@ def main():
     post.add_argument('--dry-run', action='store_true')
     connected = sub.add_parser('connected', help='Read-only: which of Threads, Bluesky, Pinterest, Telegram and Discord can post now')
     connected.add_argument('--repository', required=True, choices=BRANDS)
+    formats = sub.add_parser('deck-format', help='Read-only: which media type the nightly deck posts on each feed platform')
+    formats.add_argument('--edition', required=True, help='the nightly edition, YYYY-MM-DD')
     state = sub.add_parser('state')
     state.add_argument('--repository', required=True, choices=BRANDS)
     state.add_argument('--edition-id')
@@ -1319,6 +1423,10 @@ def main():
             if args.initialize:
                 store.initialize()
             print(canonical(store.records(args.edition_id)))
+            return 0
+        if args.command == 'deck-format':
+            require(DECK_EDITION.fullmatch(args.edition) is not None, 'edition must be YYYY-MM-DD')
+            print(json.dumps(deck_formats(args.edition), indent=2))
             return 0
         if args.command == 'connected':
             print(canonical(connected_status(BRANDS[args.repository][0])))

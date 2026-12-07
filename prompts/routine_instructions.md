@@ -208,14 +208,29 @@ Do not revive older backlog editions as part of a daily run. Re-firing an alread
 edition means reconcile its social status, not render or publish another copy.
 
 Use REST `POST /api/upload_document` for the released LinkedIn PDF with its document title and post copy.
-Use REST `POST /api/upload_photos` for the same ordered final slides on TikTok, where the connected
-account supports that format. Convert WebP to supported JPEG/PNG if needed,
+Use REST `POST /api/upload_photos` for the same ordered final slides on TikTok on its photo days
+(THE DECK FORMAT, below), where the connected account supports that format. Convert WebP to
+supported JPEG/PNG if needed,
 checking identical dimensions, full content and legibility; do not change the released artwork.
 YouTube does not accept an image carousel through this flow, so YouTube gets only the deck Reel.
 Never omit slides silently to fit a platform cap; report the unsupported format instead.
 
-THE DECK REEL (owner, November 30th, 2026, rebuilt December 2nd, 2026). Instagram, Facebook and
-YouTube receive the deck as a vertical video, not as photos. Thirty days of analytics read on
+THE DECK FORMAT (owner, December 6th, 2026: put the effort into video over slide decks on
+Facebook, Instagram and TikTok, and double down on what works on each platform). Before any
+manifest, run `python3 scripts/upload_post_rest.py deck-format --edition <date>` and post exactly
+the `media_type` it prints for each platform. ledger/views read that day: as photo slides the deck
+earned a median lift of 0.03 on Facebook and 0.04 on Instagram (18 posts each, the weakest format
+on the account) while films earned 1.22 and 1.54. So Facebook and Instagram always get the voiced
+Reel. On TikTok the photo carousel held level with the films (0.84 over 21 posts against 1.00 over
+29) and no deck Reel had run there yet, so TikTok gets the photos and the voiced Reel on alternate
+days until the scorecard holds 5 scored posts of each, and from then on whichever has the higher
+median lift there. The same rule lets photos win back Facebook or Instagram only on their own
+numbers. YouTube gets the Reel and LinkedIn the PDF. The helper refuses any other format for the
+nightly deck, so a wrong manifest fails at the dry run.
+
+THE DECK REEL (owner, November 30th, 2026, rebuilt December 2nd, 2026). Instagram, Facebook,
+YouTube and TikTok on its Reel days (THE DECK FORMAT, above) receive the deck as a vertical
+video, not as photos. Thirty days of analytics read on
 November 30th: image decks reached 0 to 92 views each on Instagram and Facebook, while Reels from
 the same account reached about 1,200. On December 2nd the owner said the first deck Reels had no
 real music and moved too fast to read: "the videos have to actually be good." After the release
@@ -241,12 +256,15 @@ run report so the next run can fix the log. Probe the file and look at one frame
 the end card before upload. Publish it with REST `POST /api/upload` as `media_type` `video`: Instagram as a Reel,
 Facebook as a Reel on the bound Page (the helper sets `facebook_media_type=REELS` for a deck), and
 YouTube as a Short with a plain, searchable title of about 60 characters, no colon, and the caption
-as `youtube_description`. LinkedIn keeps the PDF and TikTok keeps the photo carousel. If the Reel
-fails to render, post the photo carousel to Instagram and Facebook as before and report the Reel
-as blocked. Captions carry no follow line (owner, December 3rd, 2026). Never end a caption, a title or
+as `youtube_description`. TikTok on a Reel day gets the same file through `POST /api/upload` with
+the TikTok caption as `title`. LinkedIn keeps the PDF. If the Reel fails to render, post the photo
+slides to Facebook, Instagram and TikTok with `"fallback": "render_failed"` in each manifest, skip
+YouTube, and report the Reel as blocked. Captions carry no follow line (owner, December 3rd, 2026). Never end a caption, a title or
 an end card with a line like "Follow for a new Alaska AI story every day" or any other follow
-for daily or weekly AI line. It makes the publication read like an automation. The upload
-helper strips any such line it finds.
+for daily or weekly AI line. It makes the publication read like an automation. Since December
+6th the caption gate refuses any such line at the dry run (follow us, follow for, follow along,
+subscribe for, hit follow, like and follow, "a new Alaska AI story every day"), so delete it
+from the copy where it was written and dry run again.
 
 THE VOICE (owner, December 5th, 2026: "idk why ur not using gemini tts and giving voice to the
 videos"). Every Reel is narrated with Gemini text to speech by deck_reel.py through
@@ -269,8 +287,14 @@ deck_reel.py refuses a narration.json that breaks a rule; without one it derives
 the slides, which reads worse, so always write it. The music stays under the voice (about 15 dB
 down, ducked further on every word, lifted for the end card) and each slide holds at least as long
 as its line takes to say. Record the printed `voice`, `narration_source` and
-`voice_over_music_db` in social_delivery.json. If `voice` starts with "none", the Reel still ships
-with music only; name the reason in the run report so it gets fixed. Before upload read the
+`voice_over_music_db` in social_delivery.json. Every video has a Gemini voice (owner, December
+6th, 2026). If the voice fails (no key, every model failed, or no line to speak) deck_reel.py
+renders nothing, prints `"voice": "none: <why>"` with `"rendered": false` and exits 3. Then the
+photo slides post on Facebook, Instagram and TikTok with `"fallback": "no_voice"` in each nightly
+deck manifest, YouTube skips the deck that night, and social_delivery.json and the run report say
+`reel: no voice, photos posted` with the reason so it gets fixed. Never post a silent Reel. The
+helper refuses a Reel unless the `<video>.reel.json` deck_reel.py writes beside it matches the file
+and names a voice, so a Reel must reach the helper exactly as deck_reel.py made it. Before upload read the
 printed `heard` list, which is what a listener hears for each line: if a name came out wrong, add
 it to `pronunciations` and render again (lines that did not change are cached and cost nothing). If a platform must
 carry no music (Pinterest, owner, December 3rd, 2026), add `--voice-only-out <path>` and post that
@@ -352,7 +376,9 @@ Prepare one JSON manifest per logical destination in the existing ignored run sc
 `repository` (the full owner/repo above), `edition_id`, `user`, `platform`, `placement` (`feed` or
 `story`), `segment_index` (zero-based; 0 for feed), `media_type` (`video`, `photos` or `document`),
 `media` (ordered objects with local `path` and released `sha256`), `title`, and `options`
-containing the official REST fields. Keep YouTube title/description separate. Never include keys,
+containing the official REST fields. A nightly deck manifest that posts photo slides on Facebook,
+Instagram or TikTok in place of the Reel adds `"fallback": "no_voice"` or `"render_failed"`
+(THE DECK FORMAT); no other manifest carries `fallback`, and the receipt records it. Keep YouTube title/description separate. Never include keys,
 headers, signed upload URLs or credentials in a manifest. Only use documented REST field names
 (such as `target_linkedin_page_id` and YouTube `privacyStatus`), not MCP aliases such as platformOptions.
 
@@ -2201,6 +2227,13 @@ those six words. `caption_check.py` fails a caption that doesn't, and the upload
 on LinkedIn, Facebook and TikTok. The same run also writes `instagram_caption` into copy.json, at
 most 55 words, number first, with the deck's hashtags, which is the Instagram manifest's title.
 No caption calls Alaska AI the best, the only, number one or the most trusted.
+
+LinkedIn's own numbers agree (view loop, read December 6th, 2026). Posts whose first sentence
+carries a number drew a median of 27 views over 11 posts against 14 for a named-actor opening (19
+posts) and 16 for a plain statement (15 posts), a median lift of 2.0 against 0.81 and 0.92, and it
+held inside the films alone (26 against 13). Format and length on LinkedIn stay as they are: the
+PDF (lift 1.08 over 21) and the films (0.92 over 25) are level, and long captions (1.10 over 33)
+edge medium ones (0.86 over 13) by less than the scorecard's 1.3 bar.
 
 1. THE ASSIGNMENTS. FIRST run
    `python scripts/caption_check.py --burns ledger/captions.json`

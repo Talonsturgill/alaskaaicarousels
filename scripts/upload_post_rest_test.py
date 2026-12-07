@@ -19,6 +19,11 @@ SECOND = Path(FIXTURES.name) / 'second.jpg'
 SECOND.write_bytes(b'second')
 SHA = rest.file_hash(MEDIA)
 SECOND_SHA = rest.file_hash(SECOND)
+# Every Reel carries the Gemini voice: deck_reel.py writes this beside each video it renders.
+Path(str(MEDIA) + rest.REEL_FACTS_SUFFIX).write_text(json.dumps({'sha256': SHA, 'voice': 'Sulafat via test'}))
+# The deck format follows the live scorecard; tests start from none, so the defaults hold and
+# TikTok alternates by the edition's date (2026-11-10 is a photos day).
+rest.DECK_SCORECARD = Path(FIXTURES.name) / 'no-scorecard.json'
 
 
 # A full post, the length the caption gate wants on LinkedIn and Facebook (scripts/caption_gate.py).
@@ -181,7 +186,7 @@ class RestTests(unittest.TestCase):
         self.assertEqual(fields['privacyStatus'], 'public')
 
     def test_deck_reel_refused_elsewhere(self):
-        for platform in ('linkedin', 'tiktok'):
+        for platform in ('linkedin', 'tiktok'):      # 2026-11-10 is a TikTok photos day
             with self.assertRaises(ValueError): rest.build(manifest(platform, 'video', repo='alaskaaicarousels'))
         with self.assertRaises(ValueError): rest.build(manifest('instagram', 'video', placement='story', repo='alaskaaicarousels'))
 
@@ -307,6 +312,8 @@ class RestTests(unittest.TestCase):
             ('tiktok', 'photos', 'feed'), ('linkedin', 'document', 'feed'),
         ):
             m = manifest(platform, kind, placement, repo='alaskaaicarousels')
+            if kind == 'photos' and placement == 'feed' and platform in ('facebook', 'instagram'):
+                m['fallback'] = 'no_voice'          # photos stand in for the deck Reel
             if platform == 'youtube':
                 m['options']['youtube_description'] = 'The project costs $4.2 million.'
             if platform == 'tiktok' or placement == 'story':
@@ -363,6 +370,8 @@ class RestTests(unittest.TestCase):
                                           ('tiktok', 'photos', 'feed')):
             with self.subTest(platform=platform), tempfile.TemporaryDirectory() as d:
                 m = manifest(platform, kind, placement, repo='alaskaaicarousels')
+                if platform == 'facebook':
+                    m['fallback'] = 'no_voice'
                 m['title'] = tagged
                 with self.assertRaisesRegex(ValueError, 'only in LinkedIn text'):
                     rest.upload(m, d, send=send, state_store=MemoryState())
@@ -1494,14 +1503,16 @@ class PostingWindowTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.build_at('2026-12-06T06:00:00Z', film)
 
-    def test_velocity_reel_may_go_to_tiktok_but_the_deck_reel_may_not(self):
+    def test_velocity_reel_may_go_to_tiktok_and_the_deck_reel_on_its_reel_days(self):
         m = manifest('tiktok', kind='video', repo='alaskaaicarousels')
         m['slot'], m['edition_id'] = 'velocity_3', '2026-12-05-velocity-3'
         _, fields, _, _ = self.build_at('2026-12-06T06:00:00Z', m)
         self.assertEqual(fields['scheduled_date'], '2026-12-07T02:45:00Z')
-        deck = manifest('tiktok', kind='video', repo='alaskaaicarousels')
+        deck = manifest('tiktok', kind='video', repo='alaskaaicarousels')   # 2026-11-10, a photos day
         with self.assertRaises(ValueError):
             self.build_at('2026-12-06T06:00:00Z', deck)
+        deck['edition_id'] = '2026-11-11'                                    # a Reel day
+        self.assertEqual(self.build_at('2026-11-12T06:00:00Z', deck)[1]['platform[]'], 'tiktok')
 
     def test_velocity_hero_art_may_go_to_linkedin(self):
         m = manifest('linkedin', kind='photos', repo='alaskaaicarousels')
@@ -1777,8 +1788,7 @@ class CaptionGateTests(unittest.TestCase):
         self.refused(FULL_POST + ' It costs more; much more.', 'semicolon')
         self.refused(FULL_POST + ' It costs more \u2014 much more.', 'dash')
         self.refused(FULL_POST + ' The vote comes at 4:00 p.m. Monday.', 'colon')
-        fields = self.upload(FULL_POST + '\n\nFollow for an AI story every day.')
-        self.assertNotIn('Follow', fields['description'])
+        self.refused(FULL_POST + '\n\nFollow for an AI story every day.', 'follow-for line')
 
     def test_gate_module_self_test(self):
         import caption_gate
@@ -1804,7 +1814,8 @@ class NumberFirstTests(unittest.TestCase):
 
     def post(self, platform, title, kind='photos', repo='alaskaaicarousels', placement='feed', **options):
         user = 'alaska_ai' if repo.startswith('alaska') else 'default'
-        m = {'repository': 'Talonsturgill/' + repo, 'edition_id': '2026-12-07', 'user': user,
+        # 2026-12-08 is a TikTok photos day for the nightly deck (DECK_FORMATS alternate by date).
+        m = {'repository': 'Talonsturgill/' + repo, 'edition_id': '2026-12-08', 'user': user,
              'platform': platform, 'placement': placement, 'segment_index': 0, 'media_type': kind,
              'media': self.slide if kind == 'photos' else [{'path': str(MEDIA), 'sha256': SHA}],
              'title': title, 'options': dict(options)}
@@ -1897,8 +1908,7 @@ class AlertAskTests(unittest.TestCase):
     def deck(self, platform='instagram', slot=None):
         m = manifest(platform, 'video', repo='alaskaaicarousels')
         # Instagram takes a short caption (caption_gate.py rule 10), Facebook the full post.
-        body = SHORT_POST if platform == 'instagram' else FULL_POST
-        m['title'] = body + '\n\nFollow for a new Alaska AI story every day.'
+        m['title'] = SHORT_POST if platform == 'instagram' else FULL_POST
         if slot:
             m['slot'] = slot
         return m
@@ -1932,36 +1942,168 @@ class AlertAskTests(unittest.TestCase):
         self.assertNotIn('ALERT', self.title_at('2026-12-09T05:00:00', self.deck()))
 
 class FollowLineTests(unittest.TestCase):
-    """No follow line on any Alaska post (owner, December 3rd, 2026)."""
+    """No follow line on any Alaska post (owner, December 3rd, 2026). Since December 6th the gate
+    refuses one at the dry run, so the writer that made it is fixed, never silently cleaned."""
 
-    def test_follow_lines_are_stripped(self):
+    def test_follow_lines_are_refused_on_every_alaska_field(self):
         for line in ('Follow for a new Alaska AI story every day.',
                      'Follow for what moves in Alaska AI every week.',
                      'Follow for every new Alaska agency AI find.',
                      'follow us for daily Alaska AI news',
                      'Follow @alaskaai_ for more.',
-                     'Follow along for the next one.'):
-            text = 'The avalanche model waits for the forecaster.\n\n' + line
-            self.assertEqual(rest.strip_follow_line(text), 'The avalanche model waits for the forecaster.')
-            self.assertEqual(rest.strip_follow_line(line + '\n\nSecond paragraph.'), 'Second paragraph.')
-            self.assertEqual(rest.strip_follow_line('No results came with it. ' + line), 'No results came with it.')
+                     'Follow along for the next one.',
+                     'A new Alaska AI story every day.'):
+            for field in ('title', 'youtube_description'):
+                with self.subTest(line=line, field=field):
+                    m = manifest('youtube', 'video', repo='alaskaaicarousels')
+                    m['title'] = 'An avalanche model built to wait.'
+                    m['options'] = {'youtube_title': 'Avalanche model for Alaska forecasters',
+                                    'youtube_description': 'Body.', 'privacyStatus': 'public'}
+                    target = m if field == 'title' else m['options']
+                    target[field] = target[field] + '\n\n' + line
+                    with self.assertRaisesRegex(ValueError, 'follow-for line'):
+                        rest.build(m)
 
-    def test_ordinary_copy_is_untouched(self):
+    def test_ordinary_copy_passes(self):
         for text in ('Follow the money to the borough assembly.\n\nMore below.',
                      'Readers who follow policy will want this.',
                      'The board voted. Follow the money from there.',
-                     'A plain caption.'):
-            self.assertEqual(rest.strip_follow_line(text), text)
+                     'Follow-up hearings happen weekly.'):
+            m = manifest('youtube', 'video', repo='alaskaaicarousels')
+            m['title'] = text
+            m['options'] = {'youtube_title': 'Avalanche model for Alaska forecasters',
+                            'youtube_description': 'Body.', 'privacyStatus': 'public'}
+            self.assertEqual(rest.build(m)[1]['title'], text)
 
-    def test_alaska_upload_drops_the_line_everywhere(self):
-        m = manifest('youtube', 'video', repo='alaskaaicarousels')
-        m['title'] = 'An avalanche model built to wait.\n\nFollow for a new Alaska AI story every day.'
-        m['options'] = {'youtube_title': 'Avalanche model for Alaska forecasters',
-                        'youtube_description': 'Body.\n\nFollow for a new Alaska AI story every day.',
-                        'privacyStatus': 'public'}
-        fields = rest.build(m)[1]
-        self.assertEqual(fields['title'], 'An avalanche model built to wait.')
-        self.assertEqual(fields['youtube_description'], 'Body.')
+
+class DeckFormatTests(unittest.TestCase):
+    """The deck on each platform (owner, December 6th, 2026): the voiced Reel on Facebook and
+    Instagram, TikTok tested both ways until its own numbers decide, photos only as a logged
+    fallback, and never a Reel without the Gemini voice."""
+
+    def card(self, platform, video, photos):
+        path = Path(FIXTURES.name) / ('card-%s.json' % platform)
+        values = {}
+        if video:
+            values['deck_reel'] = {'n': video[0], 'median_lift': video[1]}
+        if photos:
+            values['deck_photos'] = {'n': photos[0], 'median_lift': photos[1]}
+        path.write_text(json.dumps({'platforms': {platform: {'levers': {'format': {'values': values}}}}}))
+        return path
+
+    def deck(self, platform, kind, edition='2026-11-10'):
+        m = manifest(platform, kind, repo='alaskaaicarousels')
+        m['edition_id'] = edition
+        if kind == 'photos':
+            m['media'] = [{'path': str(SECOND), 'sha256': SECOND_SHA}]
+        return m
+
+    def test_facebook_and_instagram_take_the_reel_and_photos_only_as_a_logged_fallback(self):
+        for platform in ('facebook', 'instagram'):
+            with self.subTest(platform=platform):
+                self.assertEqual(rest.deck_format(platform, '2026-11-10')[0], 'video')
+                rest.build(self.deck(platform, 'video'))
+                photos = self.deck(platform, 'photos')
+                with self.assertRaisesRegex(ValueError, 'posts video on %s' % platform):
+                    rest.build(photos)
+                photos['fallback'] = 'because'
+                with self.assertRaises(ValueError):
+                    rest.build(photos)
+                photos['fallback'] = 'no_voice'
+                rest.FALLBACK_LOG.clear()
+                rest.build(photos)
+                self.assertTrue(any(platform in line and 'Gemini voice failed' in line for line in rest.FALLBACK_LOG))
+                video = self.deck(platform, 'video')
+                video['fallback'] = 'no_voice'
+                with self.assertRaisesRegex(ValueError, 'fallback is only'):
+                    rest.build(video)
+
+    def test_fallback_is_only_for_the_nightly_deck(self):
+        for slot, edition in (('news', '2026-11-10'), ('velocity_1', '2026-11-10-velocity-1'), (None, '2026-12-05-bitcoin')):
+            m = self.deck('instagram', 'photos', edition)
+            if slot:
+                m['slot'] = slot
+            rest.build(m)                      # other lanes keep their own formats
+            m['fallback'] = 'no_voice'
+            with self.assertRaisesRegex(ValueError, 'fallback is only'):
+                rest.build(m)
+
+    def test_the_fallback_reaches_the_receipt(self):
+        m = self.deck('facebook', 'photos')
+        m['fallback'] = 'render_failed'
+        sent = []
+        with tempfile.TemporaryDirectory() as d:
+            store = MemoryState()
+            info = rest.upload(m, d, send=lambda *a: sent.append(a) or (200, {'request_id': 'r1'}),
+                               state_store=store)
+        self.assertEqual(info['fallback'], 'render_failed')
+        self.assertEqual(list(store.results.values())[0]['fallback'], 'render_failed')
+
+    def test_tiktok_alternates_until_its_scorecard_decides(self):
+        self.assertEqual(rest.deck_format('tiktok', '2026-11-10')[0], 'photos')
+        self.assertEqual(rest.deck_format('tiktok', '2026-11-11')[0], 'video')
+        rest.build(self.deck('tiktok', 'photos', '2026-11-10'))
+        rest.build(self.deck('tiktok', 'video', '2026-11-11'))
+        with self.assertRaisesRegex(ValueError, 'posts photos on tiktok'):
+            rest.build(self.deck('tiktok', 'video', '2026-11-10'))
+        late = self.deck('tiktok', 'photos', '2026-11-11')
+        with self.assertRaisesRegex(ValueError, 'posts video on tiktok'):
+            rest.build(late)
+        late['fallback'] = 'no_voice'
+        rest.build(late)
+        thin = self.card('tiktok', (4, 3.0), (21, 0.84))
+        self.assertEqual(rest.deck_format('tiktok', '2026-11-10', thin)[0], 'photos')
+        photos_win = self.card('tiktok', (5, 0.5), (21, 0.84))
+        for edition in ('2026-11-10', '2026-11-11'):
+            self.assertEqual(rest.deck_format('tiktok', edition, photos_win)[0], 'photos')
+        reel_wins = self.card('tiktok', (5, 1.4), (21, 0.84))
+        for edition in ('2026-11-10', '2026-11-11'):
+            self.assertEqual(rest.deck_format('tiktok', edition, reel_wins)[0], 'video')
+
+    def test_facebook_photos_win_back_only_on_their_own_numbers(self):
+        self.assertEqual(rest.deck_format('facebook', '2026-11-10', self.card('facebook', (1, 0.3), (18, 0.03)))[0], 'video')
+        self.assertEqual(rest.deck_format('facebook', '2026-11-10', self.card('facebook', (6, 0.3), (18, 0.03)))[0], 'video')
+        self.assertEqual(rest.deck_format('facebook', '2026-11-10', self.card('facebook', (6, 0.3), (18, 0.9)))[0], 'photos')
+
+    def test_deck_formats_names_every_feed_platform(self):
+        formats = rest.deck_formats('2026-11-11')
+        self.assertEqual({k: v['media_type'] for k, v in formats.items()},
+                         {'facebook': 'video', 'instagram': 'video', 'tiktok': 'video',
+                          'youtube': 'video', 'linkedin': 'document'})
+
+    def test_a_reel_without_the_voice_never_posts(self):
+        with tempfile.TemporaryDirectory() as d:
+            reel = Path(d) / 'deck_reel.mp4'
+            reel.write_bytes(b'reel')
+            sha = rest.file_hash(reel)
+            facts = Path(str(reel) + rest.REEL_FACTS_SUFFIX)
+            cases = ((None, 'no deck_reel.mp4.reel.json'),
+                     ({'sha256': '0' * 64, 'voice': 'Sulafat via test'}, 'another render'),
+                     ({'sha256': sha, 'voice': 'none: no GEMINI_API_KEY'}, 'no Gemini voice'),
+                     ({'sha256': sha}, 'no Gemini voice'))
+            for platform in ('instagram', 'youtube'):
+                for body, reason in cases:
+                    with self.subTest(platform=platform, reason=reason):
+                        if body is None:
+                            facts.unlink(missing_ok=True)
+                        else:
+                            facts.write_text(json.dumps(body))
+                        m = manifest(platform, 'video', repo='alaskaaicarousels')
+                        m['media'] = [{'path': str(reel), 'sha256': sha}]
+                        if platform == 'youtube':
+                            m['options'] = {'youtube_description': 'Released deck'}
+                        with self.assertRaisesRegex(ValueError, 'without the Gemini voice.*' + reason):
+                            rest.build(m)
+                facts.write_text(json.dumps({'sha256': sha, 'voice': 'Sulafat via gemini-2.5-pro-preview-tts'}))
+                m = manifest(platform, 'video', repo='alaskaaicarousels')
+                m['media'] = [{'path': str(reel), 'sha256': sha}]
+                if platform == 'youtube':
+                    m['options'] = {'youtube_description': 'Released deck'}
+                rest.build(m)
+            film = manifest('instagram', 'video', repo='alaska-ai-weekly')
+            film['media'] = [{'path': str(reel), 'sha256': sha}]
+            facts.unlink()
+            rest.build(film)                   # the film has its own voice pipeline
 
 
 class VoiceModeTests(unittest.TestCase):

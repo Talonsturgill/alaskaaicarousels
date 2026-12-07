@@ -7,9 +7,10 @@
 then why would you not put them in the code?" Every caption rule lives in `scripts/caption_gate.py`
 (identical in this repo, `alaska-ai-weekly` and `/mnt/project-files/tools/`). `upload_post_rest.py`
 `build()` runs it on every Alaska upload before anything reaches Upload-Post: a source line or bare
-link moves to the LinkedIn first comment, follow-for lines go, the LinkedIn opening becomes one
-paragraph past the 250-character fold, and it refuses a thin or headline-only post, a dash,
-semicolon or colon, a link in a sentence, a question hook, the word pattern and any disclosure.
+link moves to the LinkedIn first comment, the LinkedIn opening becomes one paragraph past the
+250-character fold, and it refuses a thin or headline-only post, a dash, semicolon or colon, a
+follow-for line (since December 6th, so the writer is fixed, never silently cleaned), a link in a
+sentence, a question hook, the word pattern and any disclosure.
 After every publish, PHASE 13.8 runs `scripts/caption_audit.py run`, which reads live and scheduled
 posts back and fixes what still breaks a rule. Never weaken the gate to get a post out; fix the copy.
 ## Number first, short Instagram, no brand claims, beat weight (owner, December 6th, 2026)
@@ -26,6 +27,17 @@ never holds older posts to the number and length rules. Story selection ranks fi
 `scripts/beat_weight.py rank`, which reads each beat's lift from `ledger/views/scorecard.json` at
 run time. See the top of `prompts/routine_instructions.md`. Self-tests:
 `python3 scripts/caption_gate.py --self-test`, `python3 scripts/beat_weight.py --self-test`.
+
+## Deck format per platform (owner, December 6th, 2026)
+
+Video over slide decks on Facebook, Instagram and TikTok, and on each platform what wins there.
+`python3 scripts/upload_post_rest.py deck-format --edition <date>` prints the nightly deck's
+media type per platform and the helper refuses any other: Facebook and Instagram the voiced Reel,
+TikTok photos and the Reel on alternate days until `ledger/views` holds 5 scored posts of each,
+then whichever has the higher median lift (the same rule can hand Facebook or Instagram back to
+photos only on their own numbers), YouTube the Reel, LinkedIn the PDF. Photos replace a Reel only
+with `"fallback": "no_voice"` or `"render_failed"` in the manifest, which the receipt records.
+Numbers and reasons are in THE DECK FORMAT in `prompts/routine_instructions.md`.
 
 ## Search (owner, December 6th, 2026)
 
@@ -65,8 +77,11 @@ weekly roundup uses `"slot": "roundup"`, and the helper allows it only for a `-w
 renders (deck, agency story, weekly roundup, one-off posts) is narrated by Gemini TTS through
 `scripts/reel_voice.py`, voice Sulafat, from a `narration.json` the run writes beside the
 edition's copy.json. See THE VOICE in `prompts/routine_instructions.md`. The key is
-`GEMINI_API_KEY` in the Alaska routine environment; with no key a Reel ships with music only and
-the run report says why. Music stays under the voice. Pinterest gets no music
+`GEMINI_API_KEY` in the Alaska routine environment. Every video has a voice (owner, December 6th,
+2026): with no key or a failed voice deck_reel.py renders nothing and exits 3, the photo slides post
+in place of the Reel (the nightly deck manifest says `"fallback": "no_voice"`), YouTube skips it,
+and the run report says why. The helper refuses any Reel whose `<video>.reel.json` (written by
+deck_reel.py) names no voice. Music stays under the voice. Pinterest gets no music
 (`--voice-only-out`). Self-test: `python3 scripts/reel_voice.py --selftest`.
 
 ## View loop (owner, December 3rd, 2026)
