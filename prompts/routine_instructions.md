@@ -94,6 +94,32 @@ the agency story lane. It makes the three posts at night from this run's researc
 them into the next Alaska day's velocity windows. The next run's startup reconciliation checks
 they landed and fixes what broke.
 
+## ONE-OFF POSTS, THE PUBLISH GUARD AND THE AI TELLS (OWNER, DECEMBER 7TH, 2026)
+
+On December 7th three one-off Alaska posts went out from a daytime session through the
+Upload-Post MCP tools, not through `scripts/upload_post_rest.py`, so the caption gate never ran on
+them. On photo posts LinkedIn, Facebook and Telegram publish the call's top-level `title` and
+ignore their own caption overrides, and the title was one line. The owner had caught the same
+failure on Texas a day earlier. His words: "we've already had this discussion before, and the same
+mistake happened... And it's literally happening again."
+
+1. Every Alaska post goes through the helper. A post sent any other way meets
+   `scripts/mcp_publish_guard.py`, a PreToolUse hook in `.claude/settings.json` on every
+   Upload-Post publish and edit tool for profile `alaska_ai`. It runs `caption_gate.review` on the
+   exact text each platform will publish and refuses the call before anything is sent when a
+   caption is thin, breaks a rule, matches the X post, or sits in an override that platform
+   ignores. Its PostToolUse half flags any override the provider reports as ignored. Never work
+   around a refusal; fix the copy.
+2. Read every platform back after a publish: PHASE 13.8 for helper posts, and for anything else
+   `get_media` (or the public page for Telegram) and
+   `python3 scripts/mcp_publish_guard.py readback <platform> <file>`.
+3. Every Alaska video, this run's Reel included, is checked for THE AI TELLS in
+   `prompts/velocity_routine.md` (`AI_TELLS` in `scripts/velocity.py`) by a reviewer that did not
+   make it, and a fail is fixed before it ships. A reader commented on December 6th that people
+   cover data centers "without just doing AI videos"; the owner: "if you make videos that just have
+   like AI tells and you don't go the extra mile for quality, people will fall back on saying, oh,
+   this is AI slop... I'm namely focused on LinkedIn because that's our hero platform."
+
 ## NIGHTLY CHECK AND FIX (OWNER, DECEMBER 7TH, 2026)
 
 Every normal daily run ends with PHASE 13.9, after the caption read-back audit: a check of the

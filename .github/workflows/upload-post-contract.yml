@@ -24,6 +24,8 @@ on:
       - 'scripts/coverage.py'
       - 'scripts/voice_mode.py'
       - 'scripts/caption_gate.py'
+      - 'scripts/mcp_publish_guard.py'
+      - '.claude/settings.json'
       - 'scripts/caption_audit.py'
       - 'scripts/caption_check.py'
       - 'scripts/beat_weight*.py'
@@ -58,6 +60,8 @@ on:
       - 'scripts/coverage.py'
       - 'scripts/voice_mode.py'
       - 'scripts/caption_gate.py'
+      - 'scripts/mcp_publish_guard.py'
+      - '.claude/settings.json'
       - 'scripts/caption_audit.py'
       - 'scripts/caption_check.py'
       - 'scripts/beat_weight*.py'
@@ -80,7 +84,7 @@ jobs:
       - name: Outbound media and native first-comment contract (no provider calls)
         run: python3 scripts/upload_post_rest_test.py
       - name: Caption gate and post-publish caption audit (no provider calls)
-        run: python3 scripts/caption_gate.py --self-test && python3 scripts/caption_audit.py --self-test
+        run: python3 scripts/caption_gate.py --self-test && python3 scripts/caption_audit.py --self-test && python3 scripts/mcp_publish_guard.py --self-test
       - name: Deck caption lint, number-first hook (local only)
         run: python3 scripts/caption_check.py --self-test && python3 tests/caption_check_noblock_verify.py
       - name: Beat weight for story selection, read from the view scorecard (local only)

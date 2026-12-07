@@ -50,7 +50,36 @@ X_CAP = 10                      # Upload-Post's per-profile X cap: 10 posts in a
 X_SPACING = timedelta(minutes=30)
 PROFILE = "alaska_ai"
 EDITION_RE = re.compile(r"(\d{4}-\d{2}-\d{2})-velocity-([123])")
-FORMATS = {"reel", "art", "slides"}
+FORMATS = {"film", "art"}
+# Before December 8th, 2026 a post could be a slide Reel ("reel") or "slides". The owner called
+# them "very like slideshowy, instead of like illustrative" on December 7th, so a new post is an
+# illustrated film, or illustrated still art with a written reason. Older ledger rows keep theirs.
+OLD_FORMATS = {"reel", "slides"}
+QUALITY_FROM = "2026-12-08"
+# What reads as an AI video (owner, December 7th, 2026: a LinkedIn reader said there are people
+# who cover data centers "without just doing AI videos"). Every film or still art passes each one
+# in film_review.json, judged on the rendered frames by a reviewer that did not make them.
+AI_TELLS = {
+    "story_specific": "every scene draws this story's own place, thing, document or number, never a "
+                      "stand-in scene that could front any story (a server rack for every data center)",
+    "no_slideshow": "every scene is staged motion with a purpose; no still frame held under a pan or "
+                    "zoom and no text card read aloud",
+    "clean_lettering": "every letter on screen is real, spelled right, readable at phone size and "
+                       "never mirrored, warped or an invented logo or sign",
+    "no_generic_people": "any person is drawn for this story with a job to do, never a stock or "
+                         "uncanny face, hand or crowd",
+    "true_geography": "maps, places, distances and directions match the claims",
+    "numbers_match": "every number on screen matches the narration and claims.json",
+    "voice_natural": "every name in the heard list is said right and the read sounds like a person",
+    "captions_earned": "the words on screen add to the voice, never the whole narration in blocks",
+    "linkedin_frame": "the LinkedIn cut was checked at feed size and its first frame reads as a still",
+    "polish": "a stranger scrolling LinkedIn would stop, would not call it AI slop, and it stands "
+              "beside the brand's daily film",
+}
+REVIEW_OK = {"pass", "n/a"}       # n/a only for the motion checks on still art
+STILL_NA = {"no_slideshow", "voice_natural", "captions_earned"}
+LINKEDIN_DEPTH = 800             # a reported LinkedIn post, owner December 7th: "our hero platform"
+LINKEDIN_PARAGRAPHS = 3
 OUTCOMES = {"published", "partial", "none", "blocked"}
 OWED = 3                        # three velocity posts every night (owner, December 6th and 7th)
 # The only reasons a night may make fewer than three. A story judged weak, thin or not strong
@@ -301,13 +330,71 @@ def validate(post, data):
     for field in ("headline", "entities", "sources", "format", "platforms"):
         if not post.get(field):
             errs.append(f"missing {field}")
-    if post.get("format") and post["format"] not in FORMATS:
-        errs.append(f"format must be one of {sorted(FORMATS)}")
+    m = EDITION_RE.fullmatch(eid)
+    new = bool(m) and m.group(1) >= QUALITY_FROM
+    allowed = FORMATS if new else FORMATS | OLD_FORMATS
+    if post.get("format") and post["format"] not in allowed:
+        errs.append(f"format must be one of {sorted(allowed)}; a slide Reel or slides read as a "
+                    "slideshow (owner, December 7th, 2026)")
+    if new:
+        errs += quality_problems(post)
     bad = [p for p in post.get("platforms", []) if p not in PLATFORMS]
     if bad:
         errs.append(f"unknown platforms {bad}")
     errs += copy_problems(post.get("headline", ""), "headline")
     return errs
+
+
+def quality_problems(post):
+    """Single-post depth on every velocity post (owner, December 7th, 2026: "when I give you tasks
+    that include doing multiple posts... your quality drops like 50%")."""
+    errs = []
+    fmt = post.get("format")
+    if fmt == "art" and len((post.get("static_reason") or "").strip()) < 20:
+        errs.append("still art needs static_reason: why a film would not serve this story better")
+    made = post.get("made_by") or {}
+    if not (isinstance(made, dict) and str(made.get("art", "")).strip()
+            and str(made.get("copy", "")).strip()):
+        errs.append("made_by needs the art and copy agent of this post (one agent per post)")
+    review = post.get("film_review")
+    checks, readable = {}, False
+    if not review:
+        errs.append("missing film_review (the AI tells review of the rendered frames)")
+    else:
+        path = Path(review)
+        path = path if path.is_absolute() else REPO / path
+        try:
+            checks = json.loads(path.read_text()).get("checks", {})
+            readable = True
+        except (OSError, ValueError) as exc:
+            errs.append(f"film_review {review} unreadable ({exc.__class__.__name__})")
+    if readable:
+        for key in AI_TELLS:
+            val = str(checks.get(key, "")).strip().lower()
+            if val == "n/a" and (fmt != "art" or key not in STILL_NA):
+                errs.append(f"film_review {key} can't be n/a on a {fmt}")
+            elif val not in REVIEW_OK:
+                errs.append(f"film_review {key} is {val or 'missing'}: {AI_TELLS[key]}")
+    rb = post.get("readback") or {}
+    missing = [p for p in post.get("platforms", []) if str(rb.get(p, "")).lower() != "ok"]
+    if missing:
+        errs.append(f"no clean read-back of the published or scheduled caption on {missing} "
+                    "(scripts/caption_audit.py run, or mcp_publish_guard.py readback)")
+    return errs
+
+
+def depth_problems(path, text):
+    """LinkedIn is the hero platform: a reported post, never a headline."""
+    if not Path(path).name.lower().startswith("linkedin"):
+        return []
+    body = text.strip()
+    paras = [p for p in re.split(r"\n\s*\n", body) if p.strip()]
+    probs = []
+    if len(body) < LINKEDIN_DEPTH:
+        probs.append(f"{path} is {len(body)} characters, a velocity LinkedIn post needs {LINKEDIN_DEPTH}")
+    if len(paras) < LINKEDIN_PARAGRAPHS:
+        probs.append(f"{path} has {len(paras)} paragraphs, a velocity LinkedIn post needs {LINKEDIN_PARAGRAPHS}")
+    return probs
 
 
 def record(post, data):
@@ -470,6 +557,37 @@ def self_test():
             "platforms": ["x", "youtube"]}
     ok(record(good, d) == [] and d["posts"][0]["published"] == "2026-12-05", "records a good post")
     ok(record(good, d) != [], "refuses the same edition twice")
+
+    # December 8th on: an illustrated film or still art with a reason, made by its own agents,
+    # reviewed for AI tells and read back on every platform.
+    import tempfile
+    tmp = Path(tempfile.mkdtemp())
+    rev = tmp / "film_review.json"
+    rev.write_text(json.dumps({"checks": {k: "pass" for k in AI_TELLS}}))
+    q = {"edition_id": "2026-12-08-velocity-1", "headline": "Juneau buys a tutor", "entities": ["Juneau"],
+         "sources": ["https://example.org"], "format": "film", "platforms": ["linkedin", "x"],
+         "made_by": {"art": "agent-a", "copy": "agent-b"}, "film_review": str(rev),
+         "readback": {"linkedin": "ok", "x": "ok"}}
+    dq = {"posts": [], "runs": []}
+    ok(record(dict(q), dq) == [], "records a reviewed, read-back film")
+    ok(any("slideshow" in e for e in record({**q, "edition_id": "2026-12-08-velocity-2", "format": "reel"}, dq)),
+       "refuses a slide Reel from December 8th")
+    ok(any("static_reason" in e for e in record({**q, "edition_id": "2026-12-08-velocity-2", "format": "art"}, dq)),
+       "refuses still art with no reason")
+    ok(any("made_by" in e for e in record({**q, "edition_id": "2026-12-08-velocity-2", "made_by": {}}, dq)),
+       "refuses a post with no agents of its own")
+    ok(any("read-back" in e for e in record({**q, "edition_id": "2026-12-08-velocity-2", "readback": {"x": "ok"}}, dq)),
+       "refuses a post not read back on every platform")
+    rev2 = tmp / "bad.json"
+    rev2.write_text(json.dumps({"checks": {**{k: "pass" for k in AI_TELLS}, "clean_lettering": "fail"}}))
+    ok(any("clean_lettering" in e for e in record({**q, "edition_id": "2026-12-08-velocity-2", "film_review": str(rev2)}, dq)),
+       "refuses a film with an AI tell")
+    ok(any("film_review" in e for e in record({**q, "edition_id": "2026-12-08-velocity-2", "film_review": str(tmp / "none.json")}, dq)),
+       "refuses a missing review file")
+    li = tmp / "linkedin.txt"
+    ok(depth_problems(li, "$40 an hour for Kodiak records") != [], "a one-line LinkedIn caption fails depth")
+    ok(depth_problems(li, ("A reported paragraph with facts. " * 9 + "\n\n") * 3) == [], "a reported LinkedIn post passes")
+    ok(depth_problems(tmp / "x.txt", "short") == [], "depth binds LinkedIn only")
     ok(record({**good, "edition_id": "2026-12-05-velocity-3", "headline": "Juneau: tutor"}, d) != [],
        "refuses a headline with a colon")
     ok(log_run(d, "maybe", "x") is not None, "refuses an unknown outcome")
@@ -563,9 +681,14 @@ def main(argv=None):
         print(json.dumps({"likely_repeat": bool(hits), "matches": hits}, indent=1, ensure_ascii=False))
         return 1 if hits else 0
     if a.cmd == "copy-check":
-        probs = []
+        probs, seen = [], {}
         for f in a.files:
-            probs += copy_problems(Path(f).read_text(), f)
+            text = Path(f).read_text()
+            probs += copy_problems(text, f) + depth_problems(f, text)
+            key = re.sub(r"\s+", " ", text).strip().lower()
+            if key and key in seen:
+                probs.append(f"{f} is the same caption as {seen[key]}; write each platform its own")
+            seen.setdefault(key, f)
         print("\n".join(probs) if probs else "copy rules OK")
         return 1 if probs else 0
     if a.cmd == "x-room":
