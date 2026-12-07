@@ -2,7 +2,7 @@
  *
  * A snow pad at the edge of an Interior Alaska town at night: a sealed data
  * hall (12 x 3.2 x 4 m), a ring of twelve survey stakes with lanterns
- * lettered A to L at radius 22 m, a perimeter fence of 180 posts on an
+ * lettered A to L at radius 14 m, a perimeter fence of 180 posts on an
  * ellipse (36 x 31 m semi-axes), a gate on the south side, one sodium mast,
  * and a surveying instrument that always stands OUTSIDE the fence.
  *
@@ -21,11 +21,11 @@
   "use strict";
   var W = {
     hall: { w: 12, h: 3.2, d: 4, x: 0, z: 0 },
-    ringR: 22,
+    ringR: 14,
     fence: { a: 36, b: 31, n: 180 },
     gateAngle: Math.PI / 2,            // south (+z), where the gate stands
-    mast: [18, 9, -14],
-    instrument: [-41, 0, 16],           // outside the fence ellipse (checked)
+    mast: [12, 9, -10],
+    instrument: [0, 0, -36],           // outside the fence ellipse (checked)
     letters: "ABCDEFGHIJKL"
   };
 
@@ -107,13 +107,15 @@
     // the door on the south face, hinge on its left edge, opened by st.door
     var doorPivot = new THREE.Group();
     doorPivot.position.set(1.2, 0.22, hd / 2 + 0.02);
-    var door = new THREE.Mesh(new THREE.BoxGeometry(1.1, 2.2, 0.08), steelLip);
+    var door = new THREE.Mesh(new THREE.BoxGeometry(1.1, 2.2, 0.08), new THREE.MeshStandardMaterial({ color: 0x55606c, roughness: 0.4, metalness: 0.6 }));
     door.position.set(0.55, 1.1, 0.04); doorPivot.add(door);
     doorPivot.rotation.y = -(st.door || 0); g.add(doorPivot);
     if (st.door) {
       var glowM = new THREE.MeshBasicMaterial({ color: 0xffb46a, toneMapped: false });
       glowM.color.multiplyScalar(1.6);
       var glow = new THREE.Mesh(new THREE.PlaneGeometry(1.04, 2.16), glowM);
+      var jamb = new THREE.Mesh(new THREE.BoxGeometry(1.24, 2.3, 0.05), new THREE.MeshStandardMaterial({ color: 0x6a5a48, roughness: 0.5, metalness: 0.5 }));
+      jamb.position.set(1.2 + 0.55, 0.22 + 1.12, hd / 2 + 0.004); g.add(jamb);
       glow.position.set(1.2 + 0.55, 0.22 + 1.1, hd / 2 + 0.012); g.add(glow);
       var spot = new THREE.SpotLight(0xffb46a, st.doorLight || 60, 26, 0.55, 0.7, 1.6);
       spot.position.set(1.75, 2.1, hd / 2 + 0.35);
@@ -123,7 +125,7 @@
     }
     // stakes and lanterns
     var stakeM = new THREE.MeshStandardMaterial({ color: 0x6b5a44, roughness: 0.85 });
-    var lampOff = new THREE.MeshStandardMaterial({ color: 0x4a5462, roughness: 0.35, metalness: 0.2, emissive: 0x27303c, emissiveIntensity: 1.0 });
+    var lampOff = new THREE.MeshStandardMaterial({ color: 0x4a5462, roughness: 0.35, metalness: 0.2, emissive: 0x34445a, emissiveIntensity: 1.0 });
     var lit = st.lit || 0;
     stakes().forEach(function (s, idx) {
       var p = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.07, 1.3, 10), stakeM);
