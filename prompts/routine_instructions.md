@@ -69,6 +69,12 @@ the agency story lane. It makes the three posts at night from this run's researc
 them into the next Alaska day's velocity windows. The next run's startup reconciliation checks
 they landed and fixes what broke.
 
+## NIGHTLY CHECK AND FIX (OWNER, DECEMBER 7TH, 2026)
+
+Every normal daily run ends with PHASE 13.9, after the caption read-back audit: a check of the
+last 24 hours of Alaska output that fixes what it finds. It replaces the separate Alaska daily
+check watch, which could not open the repositories. It never blocks or reopens the edition.
+
 ## VOICE MODE AND COMMENT PLAYBOOK (OWNER, DECEMBER 6TH, 2026)
 
 The owner switched on a voice that talks straight to the reader with confidence, on about one post
@@ -3551,11 +3557,100 @@ caption rule. Read the CAPTION GATE AND READ-BACK AUDIT section at the top first
    line per post in the Phase 14 summary. `edit-failed` or `patch-failed` goes in the summary too.
 4. This phase never blocks or reopens the edition.
 
+## PHASE 13.9 · NIGHTLY CHECK AND FIX (owner, December 7th, 2026)
+
+After the caption read-back audit and before the retro, check the last 24 hours of Alaska output
+and fix what is broken. The owner's separate "Alaska daily check" watch could not open the
+repositories, so it found problems and fixed none of them. Their rule is that a check fixes what it
+finds ("if they find something broken, then I want it fixed"), and that no second automation spends
+tokens beside this one, so the check lives here now.
+
+This phase never blocks or reopens the edition. If it errors, put one line in the Phase 14 summary
+and go on. Alaska only, never Texas AI Docket. Work cheaply: one look per item at Upload-Post
+history and the scheduled list for profile `alaska_ai`, the repositories' recent workflow runs, or
+the live page, and dig deeper only where something looks wrong. `talonsturgill/alaska-ai-weekly`
+makes the daily film. Attach it with `add_repo` when an item needs its files or runs. GitHub has
+skipped many scheduled workflow runs in these repositories since November 30th, so a missing run is
+worth one look at whether its schedule fired at all.
+
+**Captions are judged on the live post.** For LinkedIn and Facebook, read the caption the platform
+shows now, never the copy Upload-Post history kept from upload time, because a post the audit
+already fixed in place still carries the old text in history. `scripts/caption_audit.py` reads the
+live caption since PR 611. Only a rule broken in the live caption is a finding.
+
+The checklist:
+1. **Film.** Posted on every Alaska platform with no failures, opens on a known name plus a number,
+   readable captions, audio present, nothing cut off.
+2. **Film length.** The delivered film, end credits included, runs at or under 60 seconds on every
+   platform, read from the duration Upload-Post reports for each upload, not the voice length.
+   `build_scenes.py` and `ship_gate.py` in alaska-ai-weekly refuse a film over
+   `dispatch_delivered_max_seconds` in `config/state.yaml`. If one got past them, fix the gate or the
+   voice band, never by cutting the 10 second credits or speeding up the read.
+3. **Deck video** on Instagram, Facebook and YouTube posted, over 60 seconds, with music on every one
+   of them, Facebook included, ending on the end card.
+4. **Scheduling.** Film and deck posts landed within about 30 minutes of their windows, and posts that
+   normally get a site-link comment or reply got it.
+5. **X @alaskaaihq.** Posts near their slots, none failed, refused by the cap, back to back or
+   duplicated, never over 10 in any 24 hours by the live count.
+6. **Threads, Bluesky, Pinterest, Telegram.** Each got its post on time in the right format, and
+   Threads has its site-link reply. Decks and roundups go to Pinterest as still images, and only the
+   daily film goes as video.
+7. **Agency stories.** A story the lane posted is listed at alaskaaihq.com/agency-ai/, its page loads,
+   and every platform succeeded. A night with none is normal.
+8. **ALERT.** On Tuesday and Friday the deck's Instagram caption ends with the ALERT ask, and on no
+   other day. The ALERT auto-DM rule is active, and any ALERT comment got its DM in the logs.
+9. **Weekly roundup** (Friday). Posted on every Alaska platform with no failures, with three to five
+   sourced moves.
+10. **Coverage record** at alaskaaihq.com/coverage.json updated today, with no covered lead presented
+    as new.
+11. **Bill tracker** at alaskaaihq.com/bills.json generated within 26 hours, and its index and bill
+    pages load.
+12. **View tracker.** The daily view scorecard refreshed in the last 26 hours with real per-post
+    views, and the latest runs read it.
+13. **Music** (owner, December 3rd and 6th, 2026). The Pinterest film pin plays with no music, voice
+    and sound effects kept. Every other platform's copy, Facebook included, carries music, a Kevin
+    MacLeod track with its credit or a Lyria beat on its turn. Nothing is muted or copyright flagged,
+    and the Alaska mail has no new Pinterest, Meta or YouTube copyright notice. A skipped Pinterest
+    film pin gets its cause fixed so the next run posts.
+14. **Fresh tracks** (owner, December 5th, 2026). The newest Reel's track differs from the Reel before
+    it, no Lyria beat was reused, Lyria is on about one Reel in four and not every one, the newest
+    film's track differs from the newest Reel's, no film reused a track from the prior 30 days, and
+    every credit names the MacLeod track actually used. A run that fell back to a backup track, or a
+    Lyria that kept failing, gets its cause fixed.
+15. **Reel voice.** The newest run's `social_delivery.json` shows voice is not `none`,
+    `voice_over_music_db` at least 12, `voice_lufs` near -16, and a heard list that matches the
+    narration, Alaska names included (`scripts/reel_voice.py` PRONOUNCE). The Instagram Reel has the
+    voice with captions, and the Pinterest copy has the voice with no music. If voice is `none`
+    because no key was found, make `GEMINI_API_KEY` reach `scripts/deck_reel.py`. A misheard name
+    gets its PRONOUNCE entry. A failing model call gets its error read and fixed.
+16. **Velocity posts.** All three of last night's posts landed on every platform with no failures, on
+    stories no other post told, each Reel with its voice and a non-repeating track, Pinterest silent,
+    and X inside the live count by moving to a later free slot rather than failing.
+17. **Facebook music.** Each new Facebook video carries its music and voice. Search the Alaska mail
+    and Upload-Post Facebook data for any new claim or Rights Manager notice. A new claim is reported
+    with its post and track and never fixed by muting.
+18. **Caption gate.** Every Alaska post of the last 24 hours, on every platform, went through the
+    gate and its read-back and follows the CAPTION GATE AND READ-BACK AUDIT section at the top, judged
+    on the live caption as above. If a live post broke a rule, find why the gate or the read-back let
+    it through and fix that.
+
+**Fixing.** Anything broken gets fixed tonight, at its cause. Cut a fresh branch from the latest
+`main`, change only what the fix needs, push it, open a ready pull request and merge it once its
+checks pass, as the Delivery and merge policy in CLAUDE.md says. A fix in alaska-ai-weekly follows
+that repository's own CLAUDE.md the same way. A re-run of a failed workflow is a fix too. Never
+publish, delete or re-post social posts by hand, never send DMs, never change accounts,
+credentials, connections or posting schedules, never spend money, never bypass branch protection or
+skip checks.
+
+**Report.** One line in the Phase 14 summary starting "Nightly check:". If all was clean,
+"Nightly check: clean." Otherwise say what broke and that it is fixed, with the pull request
+number, or exactly what is still broken and what was tried.
+
 ## PHASE 14 — RETRO
 
 Already-committed ledger updates aside, end the run with a summary
 message: story, score, slide count, what the critics caught, what was
-learned, and the one thing to improve next run. Mark run_state complete.
+learned, the one thing to improve next run, and the PHASE 13.9 "Nightly check:" line. Mark run_state complete.
 
 ---
 
