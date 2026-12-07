@@ -542,9 +542,10 @@ def collect(config, send=None, now=None, log=print):
             break
         rid, platform = key.split(':', 1)
         if platform == 'x':
-            if live_x >= config['max_live_reads_x']:
-                continue
-            live_x += 1
+            # Live X reads spend the Upload-Post plan's daily X allowance, the one that pays for
+            # posting (10 X posts failed on Dec 7th, 2026 after X reads used it up). X views come
+            # from the free stored copies above only.
+            continue
         if rid in done_rids or not RID.match(rid):
             continue
         status, body = rest_get('/uploadposts/post-analytics/%s?platform=%s' % (rid, platform), send)
