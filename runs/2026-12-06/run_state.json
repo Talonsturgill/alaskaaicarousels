@@ -80,5 +80,12 @@
    "ledger/instincts.json"
   ]
  },
- "revision_rounds": 3
+ "revision_rounds": 3,
+ "phase_3_6": {
+  "site_signoff": "SITE SIGN-OFF: PASS, 337 pages, 18 checks",
+  "gaswatch_live": "GAS WATCH LIVE: WARN, upstream. CINGSA's dashboard prints the injection Available Capacity cell as '0]', so the collector exits 5 by design and leaves the two injection fields unavailable. Storage verified at 7,980,818 Mcf. Incident filed (gaswatch_incident.json); owner decision on exit 5 still open in the machine queue.",
+  "gaswatch_pagecheck": "gas watch page check: PASS",
+  "cron_health": "CRON HEALTH: WARN, gaswatch.yml completion and steps fail on the same upstream CINGSA cell (cron_incidents.json). Every other scheduled workflow healthy.",
+  "site_fixes": "none"
+ }
 }
