@@ -96,8 +96,12 @@ commit.
 
 View scorecard (owner, December 3rd, 2026). Before writing the copy, read `ledger/views/scorecard.json`
 (written by the daily run's Phase 3.7, public copy at alaskaaihq.com/views.json). Among choices that pass
-every rule above, lead the first line in a winning hook style for the platforms that carry the views and
-keep length near the winning band. On an `explore` day (`today.mode`) test one unproven lever instead.
+every rule above, keep length near the winning band. The first line is number first on every post
+(owner, December 6th, 2026). A hard number from the claims in its first six words on Facebook, Instagram,
+TikTok, X, Threads, LinkedIn and Bluesky, never a question, and the Reel's first spoken line opens with it
+too. Instagram's caption is at most 55 words. Pinterest titles stay keyword first. No post calls Alaska AI
+the best, the only or number one. The upload helper and the narration lint refuse each of these. On an
+`explore` day (`today.mode`) test one unproven length, format or beat instead.
 It is a tie-break only: sourcing, claims and every gate come first. If the file is missing or more than
 3 days old, carry on without it.
 
@@ -152,10 +156,11 @@ until it passes, as the daily routine's Phase 6 does. No caption carries a follo
 - **Instagram, Facebook and YouTube** get the Reel:
   `python3 scripts/deck_reel.py --out out/roundup/<edition>/reel.mp4 --copy roundups/<edition>/copy.json --edition <edition> out/roundup/<edition>/render/slide-*.png`.
   Write `roundups/<edition>/narration.json` first, exactly as THE VOICE in the daily routine
-  says (one spoken line per slide, the cover line names the week), so the Reel is narrated by
+  says (one spoken line per slide, the cover line names the week and opens with the count), so the Reel is narrated by
   the Gemini voice. Never pass `--music` or `--track`; deck_reel.py picks a fresh track that differs from the previous Reel. Put the music credit it prints where that section puts the deck Reel's
-  credit. The Instagram and Facebook captions open with the week in one line ("Five things moved
-  in Alaska AI this week") and list each move in one short line. YouTube gets a title under 100
+  credit. The Instagram and Facebook captions open with the week in one line that leads with the
+  count ("Five things moved in Alaska AI this week") and list each move in one short line, the
+  Instagram one inside 55 words. YouTube gets a title under 100
   characters that names the week and the biggest move.
 - **LinkedIn** gets the PDF document (`roundups/<edition>/carousel.pdf`) with a caption that
   reads like a short briefing: one line on the week, one line per move with its source named,
@@ -163,13 +168,13 @@ until it passes, as the daily routine's Phase 6 does. No caption carries a follo
   `scripts/linkedin_mentions.py` as that section says.
 - **TikTok** gets the photo carousel from the social JPEGs, with a short caption.
 - **X** gets ONE post, never a thread: the cover and the next three slides, four images at most,
-  and one line that names the week and the biggest move. Before the dry run, count X posts for
+  and one line that opens with the count and names the week and the biggest move. Before the dry run, count X posts for
   `alaska_ai` exactly as the X cap rule says (provider history, scheduled X receipts in the social
   state, and the film routine's 3 daily posts). The roundup uses the one daily post the X series
   keeps free. If posting it would leave fewer than 1 of the 10 free in the rolling 24 hours around
   its time, mark X BLOCKED with "held for the daily posts" and post everywhere else.
 - **Threads, Bluesky and Telegram** get the slides with captions by their own rules. Threads leads
-  with the biggest move as a plain question or statement. Bluesky stays under its character limit
+  with the biggest move as a plain statement with its number in the first six words. Bluesky stays under its character limit
   and lists the moves. Telegram's first line is the week in one plain sentence.
 - **Pinterest** gets 2:3 pins from `python3 scripts/pinterest_pins.py --out out/roundup/<edition>/pins out/roundup/<edition>/render/slide-*.png`,
   posted as that section says. The helper sets the pin link to the home page.

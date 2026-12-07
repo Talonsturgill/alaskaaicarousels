@@ -23,6 +23,8 @@ on:
       - 'scripts/voice_mode.py'
       - 'scripts/caption_gate.py'
       - 'scripts/caption_audit.py'
+      - 'scripts/caption_check.py'
+      - 'scripts/beat_weight*.py'
       - 'scripts/comment_replies.py'
       - 'scripts/linkedin_mentions*.py'
       - 'config/linkedin_org_mentions.json'
@@ -53,6 +55,8 @@ on:
       - 'scripts/voice_mode.py'
       - 'scripts/caption_gate.py'
       - 'scripts/caption_audit.py'
+      - 'scripts/caption_check.py'
+      - 'scripts/beat_weight*.py'
       - 'scripts/comment_replies.py'
       - 'scripts/linkedin_mentions*.py'
       - 'config/linkedin_org_mentions.json'
@@ -73,6 +77,10 @@ jobs:
         run: python3 scripts/upload_post_rest_test.py
       - name: Caption gate and post-publish caption audit (no provider calls)
         run: python3 scripts/caption_gate.py --self-test && python3 scripts/caption_audit.py --self-test
+      - name: Deck caption lint, number-first hook (local only)
+        run: python3 scripts/caption_check.py --self-test && python3 tests/caption_check_noblock_verify.py
+      - name: Beat weight for story selection, read from the view scorecard (local only)
+        run: python3 scripts/beat_weight.py --self-test && cd scripts && python3 beat_weight_test.py
       - name: Voice mode and comment playbook (no provider calls)
         run: python3 scripts/voice_mode.py --self-test && python3 scripts/comment_replies.py --self-test
       - name: LinkedIn organization tags, verified registry only (no provider calls)

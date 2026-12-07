@@ -10,6 +10,7 @@ import unittest
 from datetime import datetime, timezone
 from unittest.mock import patch
 import upload_post_rest as rest
+import caption_gate
 
 FIXTURES = tempfile.TemporaryDirectory()
 MEDIA = Path(FIXTURES.name) / 'released.mp4'
@@ -21,11 +22,16 @@ SECOND_SHA = rest.file_hash(SECOND)
 
 
 # A full post, the length the caption gate wants on LinkedIn and Facebook (scripts/caption_gate.py).
-FULL_POST = ('The Mat-Su Borough Assembly heard from residents on December 1 about data center limits, '
-             'and no vote was taken. The state conveyed about 6,800 acres north of Houston to AIDEA '
-             'in November at no cost, and the city pause on new permits cannot reach that land. '
+# It opens with a hard number, the number-first rule (scripts/caption_gate.py rule 9).
+FULL_POST = ('The state conveyed about 6,800 acres north of Houston to AIDEA in November at no cost, '
+             'and the city pause on new permits cannot reach that land. The Mat-Su Borough Assembly '
+             'heard from residents on December 1 about data center limits, and no vote was taken. '
              'The new governor takes office Monday and has said he backs a moratorium until the '
              'Legislature writes rules. The next Assembly meeting is the place to watch for a vote.')
+
+# A short Instagram caption, under the 55 word cap (scripts/caption_gate.py rule 10).
+SHORT_POST = ('About 6,800 acres north of Houston went to AIDEA in November at no cost. The Mat-Su '
+              'Assembly has no data center rules yet and the new governor backs a moratorium.')
 
 
 def manifest(platform='facebook', kind='video', placement='feed', repo='TexasAIDispatch'):
@@ -34,7 +40,7 @@ def manifest(platform='facebook', kind='video', placement='feed', repo='TexasAID
             'user': 'alaska_ai' if alaska else 'default', 'platform': platform,
             'placement': placement, 'segment_index': 0, 'media_type': kind,
             'media': [{'path': str(MEDIA), 'sha256': SHA}],
-            'title': FULL_POST if alaska and platform in ('facebook', 'linkedin') else 'Released daily edition',
+            'title': FULL_POST if alaska and platform in ('facebook', 'linkedin') else '9 slides in the released daily edition',
             'options': {'facebook_page_id': '2003130316607965' if alaska else '113073681274871'} if platform == 'facebook' else {}}
     if repo == 'alaskaaicarousels' and platform == 'linkedin' and kind == 'document':
         result['options'] = {'description': FULL_POST + '\n\n#AlaskaAI #AlaskaEnergy #AlaskaPolicy',
@@ -211,7 +217,7 @@ class RestTests(unittest.TestCase):
         for platform, code in (('facebook', 'fb'), ('instagram', 'ig'), ('youtube', 'yt')):
             m = manifest(platform, 'video', repo='alaska-ai-weekly')
             if platform == 'youtube':
-                m['options']['youtube_description'] = 'Released daily edition'
+                m['options']['youtube_description'] = '9 slides in the released daily edition'
             comment = rest.build(m)[1]['first_comment']
             self.assertIn('https://alaskaaihq.com/subscribe/?c=' + code, comment)
             self.assertNotIn(':', comment.replace('https://', ''))
@@ -581,7 +587,7 @@ class XTests(unittest.TestCase):
         for repo, (user, _, routine) in rest.BRANDS.items():
             yield repo, user, routine
 
-    def x_manifest(self, repo, user, routine, title='Texas just put AI on the grid desk.', **options):
+    def x_manifest(self, repo, user, routine, title='3 Texas desks just put AI on the grid.', **options):
         kind = 'video' if routine == 'video' else 'photos'
         media = self.film if kind == 'video' else self.slides[:4]
         return {'repository': repo, 'edition_id': '2026-11-30', 'user': user, 'platform': 'x',
@@ -622,13 +628,13 @@ class XTests(unittest.TestCase):
         self.assertEqual(rest.x_weight('abc'), 3)
         self.assertEqual(rest.x_weight('\U0001F916'), 2)
         for repo, user, routine in self.routes():
-            rest.build(self.x_manifest(repo, user, routine, title='a' * 280))
+            rest.build(self.x_manifest(repo, user, routine, title='9' + 'a' * 279))
             with self.assertRaises(ValueError):
-                rest.build(self.x_manifest(repo, user, routine, title='a' * 279 + '\U0001F916'))
+                rest.build(self.x_manifest(repo, user, routine, title='9' + 'a' * 278 + '\U0001F916'))
 
     def test_x_one_hashtag_is_allowed(self):
         for repo, user, routine in self.routes():
-            rest.build(self.x_manifest(repo, user, routine, title='Texas puts AI on the grid desk #TexasAI'))
+            rest.build(self.x_manifest(repo, user, routine, title='3 Texas desks put AI on the grid #TexasAI'))
 
     def test_x_deck_needs_a_layout_past_four_images(self):
         for repo, user, routine in self.routes():
@@ -740,7 +746,7 @@ class NewPlatformTests(unittest.TestCase):
             stream.truncate(int(megabytes * rest.MB))
         return [{'path': str(path), 'sha256': rest.file_hash(path)}]
 
-    def post(self, platform, repo, user, routine, title='Anchorage put AI on the borough agenda.', media=None, **options):
+    def post(self, platform, repo, user, routine, title='3 Anchorage seats put AI on the borough agenda.', media=None, **options):
         kind = 'video' if routine == 'video' else 'photos'
         if media is None:
             media = self.film if kind == 'video' else self.slides[:5 if platform == 'pinterest' else 10]
@@ -919,9 +925,9 @@ class NewPlatformTests(unittest.TestCase):
                                 ('telegram', 1024), ('discord', 2000)):
             for repo, user, routine in self.routes():
                 with self.subTest(platform=platform):
-                    rest.build(self.post(platform, repo, user, routine, title='a' * limit))
+                    rest.build(self.post(platform, repo, user, routine, title='9' + 'a' * (limit - 1)))
                     with self.assertRaises(ValueError):
-                        rest.build(self.post(platform, repo, user, routine, title='a' * (limit + 1)))
+                        rest.build(self.post(platform, repo, user, routine, title='9' + 'a' * limit))
 
     def test_telegram_counts_utf16_units(self):
         self.assertEqual(rest.copy_length('\U0001F916', 'utf16'), 2)
@@ -1113,8 +1119,8 @@ class NewPlatformTests(unittest.TestCase):
     def test_no_hashtag_in_threads_text(self):
         for repo, user, routine in self.routes():
             with self.assertRaises(ValueError):
-                rest.build(self.post('threads', repo, user, routine, title='Anchorage put AI on the agenda #AlaskaAI'))
-            rest.build(self.post('bluesky', repo, user, routine, title='Anchorage put AI on the agenda #AlaskaAI'))
+                rest.build(self.post('threads', repo, user, routine, title='3 Anchorage seats put AI on the agenda #AlaskaAI'))
+            rest.build(self.post('bluesky', repo, user, routine, title='3 Anchorage seats put AI on the agenda #AlaskaAI'))
 
     def test_signup_link_rides_in_the_reply(self):
         for repo, user, routine in self.routes():
@@ -1437,7 +1443,7 @@ class XSeriesTests(unittest.TestCase):
     def at(self, iso):
         return datetime.fromisoformat(iso.replace('Z', '+00:00'))
 
-    def m(self, repo, segment, kind, media, title='Fairbanks schools tested an AI tutor in 40 classrooms.'):
+    def m(self, repo, segment, kind, media, title='40 Fairbanks classrooms tested an AI tutor.'):
         return {'repository': 'Talonsturgill/' + repo, 'edition_id': '2026-12-03', 'user': 'alaska_ai',
                 'platform': 'x', 'placement': 'feed', 'segment_index': segment, 'media_type': kind,
                 'media': media, 'title': title, 'options': {}}
@@ -1578,7 +1584,7 @@ class CaptionGateTests(unittest.TestCase):
         self.assertEqual(fields['linkedin_first_comment'].count('Alston'), 1)
 
     def test_linkedin_opening_is_one_paragraph_past_the_fold(self):
-        fields = self.upload('Short opener.\n\n' + FULL_POST)
+        fields = self.upload('6,800 acres.\n\n' + FULL_POST)
         self.assertNotIn('\n', fields['description'][:250])
 
     def test_thin_headline_or_x_copy_is_refused(self):
@@ -1597,12 +1603,111 @@ class CaptionGateTests(unittest.TestCase):
         caption_gate.self_test()
 
 
+class NumberFirstTests(unittest.TestCase):
+    """Number first, short Instagram and no brand claims (owner, December 6th, 2026, from the view
+    scorecard: number openers 1.40, statements 0.34, questions 0.30, short Instagram 6.68 against
+    0.54 for long). Every Alaska feed post on Facebook, Instagram, TikTok, X, Threads, LinkedIn and
+    Bluesky opens with a hard number. Pinterest titles stay keyword first."""
+
+    def setUp(self):
+        self.dir = tempfile.TemporaryDirectory()
+        self.addCleanup(self.dir.cleanup)
+        slide = Path(self.dir.name) / 'slide-01.jpg'
+        slide.write_bytes(b'slide')
+        self.slide = [{'path': str(slide), 'sha256': rest.file_hash(slide)}]
+        for name, value in (('media_seconds', 60.0), ('image_size', (1000, 1500))):
+            mock = patch.object(rest, name, return_value=value)
+            mock.start()
+            self.addCleanup(mock.stop)
+
+    def post(self, platform, title, kind='photos', repo='alaskaaicarousels', placement='feed', **options):
+        user = 'alaska_ai' if repo.startswith('alaska') else 'default'
+        m = {'repository': 'Talonsturgill/' + repo, 'edition_id': '2026-12-07', 'user': user,
+             'platform': platform, 'placement': placement, 'segment_index': 0, 'media_type': kind,
+             'media': self.slide if kind == 'photos' else [{'path': str(MEDIA), 'sha256': SHA}],
+             'title': title, 'options': dict(options)}
+        if platform == 'facebook':
+            m['options']['facebook_page_id'] = '2003130316607965' if user == 'alaska_ai' else '113073681274871'
+        if platform == 'pinterest':
+            m['options']['pinterest_board_id'] = '987654321098765432'
+        return m
+
+    def opening(self, platform, first):
+        """A post of the right size for the platform, opening with first."""
+        rest_of = {'facebook': FULL_POST, 'linkedin': FULL_POST, 'instagram': 'The borough has no rules yet.'}
+        return first + ' ' + rest_of.get(platform, 'The borough has no rules yet.')
+
+    def build(self, platform, title, **kw):
+        kind = 'video' if platform in ('linkedin', 'instagram', 'facebook') else 'photos'
+        if platform == 'linkedin':
+            m = manifest('linkedin', 'document', repo='alaskaaicarousels')
+            m['options']['description'] = title
+            return rest.build(m)
+        return rest.build(self.post(platform, title, kind=kind, **kw))
+
+    def test_every_number_platform_refuses_an_opener_with_no_number(self):
+        for platform in sorted(caption_gate.NUMBER_FIRST):
+            with self.subTest(platform=platform):
+                with self.assertRaisesRegex(ValueError, 'does not open with a hard number'):
+                    self.build(platform, self.opening(platform, 'Mat-Su has the data center land.'))
+                self.build(platform, self.opening(platform, 'Mat-Su has 6,800 acres of data center land.'))
+
+    def test_every_kind_of_hard_number_counts(self):
+        for first in ('$54 million a year for LNG room at Nikiski.', 'Nine governors back a pause.',
+                      'About 45 percent of the pipeline could stall.', 'On Nov. 10 the state handed over land.',
+                      'A magnitude 7.4 hit the Aleutians.', 'Seventy-seven thousand trips need approval.',
+                      'December 7th is when the new board sits.', 'The 715-acre site already has a lease.'):
+            with self.subTest(first=first):
+                self.build('x', first + ' The borough has no rules yet.')
+
+    def test_question_openers_are_refused(self):
+        for first in ('Would you trust AI on the Slope? 6,800 acres say it is coming.',
+                      'How 3 utilities plan to buy LNG.'):
+            for platform in ('x', 'threads', 'facebook'):
+                with self.subTest(first=first, platform=platform):
+                    with self.assertRaisesRegex(ValueError, 'opens with a question'):
+                        self.build(platform, self.opening(platform, first))
+
+    def test_pinterest_titles_stay_keyword_first(self):
+        for platform, title in (('pinterest', 'Alaska AI data center land in Mat-Su'),
+                                ('telegram', 'Mat-Su has the data center land and no rules yet.')):
+            with self.subTest(platform=platform):
+                rest.build(self.post(platform, title))
+
+    def test_instagram_caption_is_short(self):
+        with self.assertRaisesRegex(ValueError, 'Instagram caption is at most 55'):
+            self.build('instagram', FULL_POST)
+        _, fields, _, _ = self.build('instagram', SHORT_POST + '\n\n#AlaskaAI #MatSu #DataCenters')
+        self.assertTrue(fields['title'].startswith('About 6,800 acres'))
+
+    def test_stories_and_texas_are_not_held_to_it(self):
+        rest.build(self.post('instagram', 'Mat-Su data center land', placement='story', kind='photos'))
+        rest.build(self.post('x', 'Texas puts AI on the grid desk.', repo='TexasAIDocket'))
+
+    def test_brand_superlatives_are_refused_and_sourced_ones_pass(self):
+        for claim in ('Alaska AI is the most trusted source for this.', 'We are the only newsroom tracking it.',
+                      'The best place to follow Alaska AI decisions.'):
+            with self.subTest(claim=claim):
+                with self.assertRaisesRegex(ValueError, 'unsourced claim about Alaska AI'):
+                    self.build('x', '6,800 acres went to AIDEA. ' + claim)
+        self.build('x', '3 months at sea. Saildrone says its Voyager is the first to cross the Arctic Circle.')
+        self.build('x', '6,800 acres went to AIDEA. Alaska is the only state with no rule.')
+
+    def test_audit_mode_never_holds_old_posts_to_the_new_hook_rules(self):
+        result = caption_gate.review('x', 'Mat-Su has the data center land.', rewrite=True)
+        self.assertTrue(result.ok, result.blocks)
+        result = caption_gate.review('instagram', FULL_POST, rewrite=True)
+        self.assertTrue(result.ok, result.blocks)
+
+
 class AlertAskTests(unittest.TestCase):
     """Comment ALERT ask (owner, December 2nd, 2026): deck Instagram feed, Tuesdays and Fridays only."""
 
     def deck(self, platform='instagram', slot=None):
         m = manifest(platform, 'video', repo='alaskaaicarousels')
-        m['title'] = FULL_POST + '\n\nFollow for a new Alaska AI story every day.'
+        # Instagram takes a short caption (caption_gate.py rule 10), Facebook the full post.
+        body = SHORT_POST if platform == 'instagram' else FULL_POST
+        m['title'] = body + '\n\nFollow for a new Alaska AI story every day.'
         if slot:
             m['slot'] = slot
         return m
