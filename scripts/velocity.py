@@ -52,6 +52,14 @@ PROFILE = "alaska_ai"
 EDITION_RE = re.compile(r"(\d{4}-\d{2}-\d{2})-velocity-([123])")
 FORMATS = {"reel", "art", "slides"}
 OUTCOMES = {"published", "partial", "none", "blocked"}
+OWED = 3                        # three velocity posts every night (owner, December 6th and 7th)
+# The only reasons a night may make fewer than three. A story judged weak, thin or not strong
+# enough is never one: on December 7th the run logged "none, no story cleared the bar" and the
+# owner called it out the same afternoon. Widen the pool instead (prompts/velocity_routine.md).
+CAUSES = {
+    "window_passed": "the run reached the Alaska daytime and that edition's windows had passed",
+    "outage": "a provider or tool was down after real retries (name it and its error in --note)",
+}
 RUN_LOG_KEEP = 120
 
 # The owner's writing rules (December 2nd and 3rd, 2026), checked on every caption.
@@ -313,11 +321,40 @@ def record(post, data):
     return []
 
 
-def log_run(data, outcome, note, now=None):
+def owed(now=None, data=None):
+    """What tonight still owes: the Alaska date, the editions recorded and the ones missing."""
+    data = data if data is not None else load()
+    p = plan(now, data)
+    missing = [e for e in p["editions"] if not e["recorded"]]
+    return {"alaska_date": p["alaska_date"], "owed": OWED,
+            "recorded": OWED - len(missing),
+            "missing": [e["edition_id"] for e in missing],
+            "window_passed": [e["edition_id"] for e in missing if e["would_post_now"]]}
+
+
+def log_run(data, outcome, note, now=None, cause=None):
     if outcome not in OUTCOMES:
         return f"outcome must be one of {sorted(OUTCOMES)}"
+    o = owed(now, data)
+    if outcome == "published" and o["missing"]:
+        return (f"published means all {OWED} editions are recorded, and {', '.join(o['missing'])} "
+                "is not. Make it, then record it.")
+    if outcome != "published":
+        if not o["missing"]:
+            return f"all {OWED} editions are recorded, so the outcome is published"
+        if cause not in CAUSES:
+            return ("three velocity posts are owed every night (owner, December 6th and 7th). "
+                    f"Only these causes excuse fewer: {', '.join(f'{k} ({v})' for k, v in CAUSES.items())}. "
+                    "A story judged weak, thin or not strong enough is never a cause: widen the pool "
+                    "(trackers, agency watch, bills, gas watch, national AI moves with an Alaska "
+                    "consequence) and make the missing editions.")
+        if cause == "window_passed" and set(o["missing"]) - set(o["window_passed"]):
+            left = sorted(set(o["missing"]) - set(o["window_passed"]))
+            return f"window_passed covers only passed editions, and {', '.join(left)} can still land"
+        if cause == "outage" and len(note.strip()) < 40:
+            return "an outage note names the provider or tool and the error it returned"
     data["runs"].append({"at": iso(now or datetime.now(timezone.utc)), "outcome": outcome,
-                         "note": note[:400]})
+                         "cause": cause, "recorded": o["recorded"], "note": note[:400]})
     data["runs"] = data["runs"][-RUN_LOG_KEEP:]
     return None
 
@@ -435,8 +472,33 @@ def self_test():
     ok(record(good, d) != [], "refuses the same edition twice")
     ok(record({**good, "edition_id": "2026-12-05-velocity-3", "headline": "Juneau: tutor"}, d) != [],
        "refuses a headline with a colon")
-    ok(log_run(d, "published", "3 of 3") is None and d["runs"][-1]["outcome"] == "published", "logs a run")
     ok(log_run(d, "maybe", "x") is not None, "refuses an unknown outcome")
+
+    # three every night (owner, December 6th and 7th): a weak-story "none" is refused
+    night = datetime(2026, 12, 7, 6, 30, tzinfo=timezone.utc)   # 9:30 PM Alaska, December 6th
+    d = {"posts": [], "runs": []}
+    ok(owed(night, d)["alaska_date"] == "2026-12-06" and owed(night, d)["recorded"] == 0, "owed reads tonight")
+    ok(log_run(d, "none", "no story cleared the bar", night) is not None, "refuses none with no cause")
+    ok(log_run(d, "partial", "only two good stories", night, "weak") is not None, "refuses an editorial cause")
+    ok(log_run(d, "none", "late", night, "window_passed") is not None,
+       "refuses window_passed while every window is still ahead")
+    ok(log_run(d, "none", "Upload-Post", night, "outage") is not None, "an outage note must name the error")
+    ok(log_run(d, "published", "3 of 3", night) is not None, "refuses published with editions missing")
+    for n in (1, 2, 3):
+        record({**good, "edition_id": f"2026-12-06-velocity-{n}", "entities": [f"Place{n}"],
+                "sources": [f"https://example.org/{n}"]}, d)
+    ok(log_run(d, "published", "3 of 3", night) is None and d["runs"][-1]["recorded"] == 3,
+       "logs published once all three are recorded")
+    ok(log_run(d, "partial", "x", night, "outage") is not None, "refuses partial when all three are recorded")
+    day = datetime(2026, 12, 7, 23, 0, tzinfo=timezone.utc)     # 2 PM Alaska, December 7th
+    d = {"posts": [], "runs": []}
+    o = owed(day, d)
+    ok(o["window_passed"] == ["2026-12-07-velocity-1", "2026-12-07-velocity-2"], "a daytime run sees passed windows")
+    ok(log_run(d, "partial", "woke at 2 PM", day, "window_passed") is not None,
+       "window_passed never excuses an edition that can still land")
+    record({**good, "edition_id": "2026-12-07-velocity-3"}, d)
+    ok(log_run(d, "partial", "woke at 2 PM", day, "window_passed") is None,
+       "window_passed excuses only the editions whose windows passed")
 
     led = load()
     ok(led["schema"] == "alaska-velocity/1" and all("edition_id" in p for p in led["posts"]),
@@ -476,9 +538,13 @@ def main(argv=None):
     c.add_argument("--now")
     c = sub.add_parser("record")
     c.add_argument("--post", required=True, help="JSON file with the published post")
+    c = sub.add_parser("owed")
+    c.add_argument("--now")
     c = sub.add_parser("log")
     c.add_argument("--outcome", required=True)
     c.add_argument("--note", required=True)
+    c.add_argument("--cause", choices=sorted(CAUSES))
+    c.add_argument("--now")
     a = ap.parse_args(argv)
     now = parse_time(getattr(a, "now", None)) or datetime.now(timezone.utc)
 
@@ -517,8 +583,12 @@ def main(argv=None):
         save(data)
         print("recorded")
         return 0
+    if a.cmd == "owed":
+        res = owed(now, data)
+        print(json.dumps(res, indent=1))
+        return 1 if res["missing"] and set(res["missing"]) - set(res["window_passed"]) else 0
     if a.cmd == "log":
-        err = log_run(data, a.outcome, a.note, now)
+        err = log_run(data, a.outcome, a.note, now, a.cause)
         if err:
             print(err)
             return 2

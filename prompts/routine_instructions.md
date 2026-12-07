@@ -3511,8 +3511,12 @@ After the agency story lane, and before the retro, make the next Alaska day's th
 posts. `git fetch origin main && git checkout -B main origin/main`, then execute
 `prompts/velocity_routine.md` from its Phase 0 through its Wrap in this same run. It goes last so
 its live X count sees every X post the deck, the film, the roundup and the agency lane already
-scheduled. A lane failure never reopens or changes today's edition: log it with
-`velocity.py log` and go on to Phase 14, and put one line about it in the Phase 14 summary.
+scheduled. Three editions are owed every night (owner,
+December 6th and 7th), and `velocity.py owed` must exit 0 before Phase 14. A story judged weak is
+never a reason to make fewer, and `velocity.py log` refuses that. Only a passed window or a real
+outage excuses a missing edition. A lane failure never reopens or changes today's edition: log it
+with `velocity.py log --cause` and go on to Phase 14, and put one line about it in the Phase 14
+summary.
 
 ## PHASE 13.7 — COMMENT PLAYBOOK (owner, December 6th, 2026)
 
