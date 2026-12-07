@@ -147,12 +147,26 @@ standard of `.claude/skills/carousel-engine/SKILL.md`. Never a template look.
   Never pass `--music`, `--track` or `--follow`. Read the printed `heard` list and fix any name
   the narrator missed. Record the printed `voice`, `track` and `voice_over_music_db`.
 - **Hero art** (when one strong image says it: a map, a single striking number, a place). One
-  bespoke composition made three ways: tall 1080x1350 (`hero_tall.jpg`), wide 1600x900
-  (`hero_wide.jpg`) and a 1000x1500 pin (`pin.jpg`). A hero-art story still gets a Reel for the
+  bespoke composition made two ways: tall 1080x1350 (`hero_tall.jpg`) and wide 1600x900
+  (`hero_wide.jpg`), plus the Pinterest pin below. A hero-art story still gets a Reel for the
   video platforms: the same art with two or three supporting frames, narrated, as above.
 - **Slides** only when a sequence wins. Five to seven slides through the carousel engine (render,
   qa, assemble), `carousel.pdf` for LinkedIn and the frames for the TikTok photo carousel, plus the
   Reel from the same frames for Instagram, Facebook and YouTube.
+
+**The Pinterest pin, every story, every format (owner, December 6th, 2026).** One tall 2:3 pin,
+1000 x 1500, designed for Pinterest and led by the story's own art or map. Render the art (the hero
+composition, or a Reel frame's art layer, or the map) without its words to
+`out/velocity/<edition>/pin_art.png`, then run
+`python3 scripts/pinterest_pins.py compose --hero out/velocity/<edition>/pin_art.png --title
+"<keyword title, Alaska first, at most 70 characters>" --number "<the story's hard number>"
+--number-label "<what it counts>" --out out/velocity/<edition>/pin.jpg`. Leave `--number` out
+only when the story has no number. The script fits and checks the title at the 564 pixel width
+Pinterest shows, holds the contrast and adds the small alaskaaihq.com mark, and the helper refuses
+a first image without its design mark, any size but 1000 x 1500 and a title that doesn't open with
+Alaska. The pin's link and board come from `python3 scripts/pinterest_route.py <edition>`
+(the agency record or topic page the story matches, the board for its subject). Pinterest is
+silent, never the Reel and never music.
 
 Review each visual once with `pixel-critic` and fix what it names. A low score is a work order,
 never a reason to drop a rendered post.
