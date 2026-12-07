@@ -195,7 +195,9 @@ through `deck_reel.py --lane velocity` so the voice and music rotation come with
 run's startup reconciliation checks yesterday's velocity posts and fixes what failed. Alaska only.
 Three are owed every night: `velocity.py log` refuses a short night unless a window passed or a
 provider was down, and `velocity.py owed` exits 1 while an edition can still land (owner,
-December 7th). Self-test: `python3 scripts/velocity.py --self-test`.
+December 7th). A daytime post the owner asks for is made by firing the Alaska routine with the
+first line `VELOCITY LANE FIRING` (see that section of `prompts/routine_instructions.md`), because
+only its environment holds the Gemini key. Self-test: `python3 scripts/velocity.py --self-test`.
 
 ## Weekly roundup lane (owner, December 2nd, 2026)
 
