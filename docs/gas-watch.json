@@ -32,7 +32,7 @@
         ]
       }
     },
-    "last_collection_utc": "2026-12-07T01:18:41Z",
+    "last_collection_utc": "2026-12-07T06:10:18Z",
     "maintenance_window": null,
     "source_url": "https://cingsa.com/operations/PublicDashBoard.html"
   },
@@ -20185,7 +20185,7 @@
     },
     {
       "date": "2026-12-06",
-      "collected_utc": "2026-12-07T01:18:41Z",
+      "collected_utc": "2026-12-07T06:10:18Z",
       "collector_version": "1.3",
       "verified": true,
       "cingsa": {
@@ -20207,16 +20207,16 @@
             ]
           }
         },
-        "source_timestamp": "2026-12-06T16:00:00",
-        "source_timestamp_utc": "2026-12-07T01:00:00Z",
-        "inventory_mcf": 7980818,
-        "inventory_delta_mcf": -23083,
+        "source_timestamp": "2026-12-06T20:54:00",
+        "source_timestamp_utc": "2026-12-07T05:54:00Z",
+        "inventory_mcf": 7984151,
+        "inventory_delta_mcf": -19750,
         "storage_design_mcf": 13000000,
         "inventory_pct_of_design": 61.4,
         "withdrawal_design_mcfd": 215000,
         "withdrawal_facility_mcfd": 166000,
         "withdrawal_operating_mcfd": 166000,
-        "withdrawal_available_mcfd": 142917,
+        "withdrawal_available_mcfd": 146250,
         "withdrawal_restriction_mcfd": 0,
         "injection_design_mcfd": 225000,
         "injection_facility_mcfd": 164050,
@@ -20256,37 +20256,37 @@
         {
           "date": "2026-12-10",
           "hours": 24,
-          "mean_temp_f": 12.0,
-          "min_temp_f": 8,
-          "hdd65": 53.0,
-          "modeled_demand_mmcfd": 263
+          "mean_temp_f": 11.6,
+          "min_temp_f": 6,
+          "hdd65": 53.4,
+          "modeled_demand_mmcfd": 265
         },
         {
           "date": "2026-12-11",
           "hours": 24,
-          "mean_temp_f": 12.1,
-          "min_temp_f": 8,
-          "hdd65": 52.9,
-          "modeled_demand_mmcfd": 263
+          "mean_temp_f": 11.0,
+          "min_temp_f": 6,
+          "hdd65": 54.0,
+          "modeled_demand_mmcfd": 267
         },
         {
           "date": "2026-12-12",
           "hours": 24,
-          "mean_temp_f": 18.3,
-          "min_temp_f": 13,
-          "hdd65": 46.7,
-          "modeled_demand_mmcfd": 241
+          "mean_temp_f": 19.6,
+          "min_temp_f": 15,
+          "hdd65": 45.4,
+          "modeled_demand_mmcfd": 237
         }
       ],
-      "forecast_source_updated": "2026-12-06T21:36:06+00:00",
+      "forecast_source_updated": "2026-12-07T05:02:47+00:00",
       "derived": {
-        "peak_forecast_date": "2026-12-10",
-        "peak_forecast_hdd": 53.0,
-        "peak_modeled_demand_mmcfd": 263,
+        "peak_forecast_date": "2026-12-11",
+        "peak_forecast_hdd": 54.0,
+        "peak_modeled_demand_mmcfd": 267,
         "forecast_window_demand_bcf": 1.44,
-        "storage_withdrawal_mmcfd": 23.1,
+        "storage_withdrawal_mmcfd": 19.8,
         "non_cingsa_supply_mmcfd": null,
-        "days_cover_at_peak": 30.3,
+        "days_cover_at_peak": 29.9,
         "days_cover_note": "Inventory divided by modeled peak demand. It is arithmetic on storage alone and takes no account of the withdrawal capacity ceiling, field supply, or deliverability. It is not a measure of adequacy."
       },
       "reconciliation": {
@@ -20332,11 +20332,11 @@
           "url": "https://cingsa.com/operations/PublicDashBoard.html",
           "method": "GET",
           "fetch_status": "partial",
-          "fetched_utc": "2026-12-07T01:18:42Z",
+          "fetched_utc": "2026-12-07T06:10:18Z",
           "http_status": 200,
           "attempts": 1,
           "error": "CINGSA fields unavailable: injection_available_mcfd, injection_in_progress_mcfd",
-          "sha256": "4e6e6ff4eed68e25c454de0963fed7001cfd9e98d55b7f04b17108fca8668e00",
+          "sha256": "5da8fec911f3a84d661a9e74b23579ed4447218838302617c5aa02d29806a924",
           "field_errors": {
             "injection_available_mcfd": {
               "status": "unavailable",
@@ -20359,7 +20359,7 @@
           "url": "https://api.weather.gov/gridpoints/AER/143,236/forecast/hourly",
           "method": "GET",
           "fetch_status": "ok",
-          "fetched_utc": "2026-12-07T01:18:42Z",
+          "fetched_utc": "2026-12-07T06:10:18Z",
           "http_status": 200,
           "attempts": 1
         },
@@ -20368,7 +20368,7 @@
           "url": "https://data.rcc-acis.org/StnData",
           "method": "POST",
           "fetch_status": "ok",
-          "fetched_utc": "2026-12-07T01:18:43Z",
+          "fetched_utc": "2026-12-07T06:10:19Z",
           "http_status": 200,
           "attempts": 1
         }
@@ -20377,7 +20377,8 @@
         "cingsa_fields_unavailable",
         "injection_restriction_active",
         "inventory_declined"
-      ]
+      ],
+      "supersedes_posting": "2026-12-06T16:00:00"
     }
   ]
 }
