@@ -1,0 +1,121 @@
+{
+ "edition_id": "2026-12-06",
+ "reel": {
+  "music": "Original warm house beat",
+  "track_id": "lyria-deck-2026-12-06-36ac8a0bcd",
+  "music_log": "recorded",
+  "credit": "Original music made for this video with Google Lyria",
+  "voice": "Sulafat via gemini-3.1-flash-tts-preview",
+  "narration_source": "runs/2026-12-06/narration.json",
+  "voice_over_music_db": 16.7,
+  "seconds": 84.08
+ },
+ "deck_format": {
+  "facebook": "video",
+  "instagram": "video",
+  "youtube": "video",
+  "tiktok": "photos",
+  "linkedin": "document"
+ },
+ "linkedin_mentions": "Fairbanks North Star Borough (urn:li:organization:7154212)",
+ "alert_ask": "not applicable, Monday",
+ "alert": "none (no deadline or window opening; the signing was December 3rd)",
+ "stories": "NOT_APPLICABLE (the deck posts no Story frames)",
+ "discord": "NOT_CONNECTED, no Discord account on profile alaska_ai",
+ "pinterest": {
+  "board": "routed by subject by the helper",
+  "pin": "runs/2026-12-06/pinterest/pin-01.jpg"
+ },
+ "deliveries": [
+  {
+   "destination": "linkedin",
+   "state": "SCHEDULED",
+   "scheduled_utc": "2026-12-07T20:30:00Z",
+   "alaska": "Mon 11:30 AM",
+   "job_id": "eedeae3103d44dffabfcddf9512d6e44",
+   "request_id": "9dd44f6a5b444804b0b63e4ff13f573c"
+  },
+  {
+   "destination": "instagram",
+   "state": "SCHEDULED",
+   "scheduled_utc": "2026-12-08T02:00:00Z",
+   "alaska": "Mon 5:00 PM",
+   "job_id": "c6ad9f2d666940a59fc571eb77f64834",
+   "request_id": "af65db74810d4915a8ca6c521c10d60a"
+  },
+  {
+   "destination": "facebook",
+   "state": "SCHEDULED",
+   "scheduled_utc": "2026-12-08T04:00:00Z",
+   "alaska": "Mon 7:00 PM",
+   "job_id": "3b60eebd07a041a688b796063b24810e",
+   "request_id": "47b5b84f2f634febaeb249c066d80fea"
+  },
+  {
+   "destination": "youtube",
+   "state": "SCHEDULED",
+   "scheduled_utc": "2026-12-07T22:00:00Z",
+   "alaska": "Mon 1:00 PM",
+   "job_id": "2ea2288d79e44171aec337a10a7e2cb8",
+   "request_id": "375679bc936d4fb3b14651d4e1365488"
+  },
+  {
+   "destination": "threads",
+   "state": "SCHEDULED",
+   "scheduled_utc": "2026-12-07T17:00:00Z",
+   "alaska": "Mon 8:00 AM",
+   "job_id": "348e9c3bbd404012805151f7b5769654",
+   "request_id": "1dfb9d13b6c048e79e61aed4d581bc78"
+  },
+  {
+   "destination": "bluesky",
+   "state": "SCHEDULED",
+   "scheduled_utc": "2026-12-08T05:00:00Z",
+   "alaska": "Mon 8:00 PM",
+   "job_id": "fff989cb0b5b4a94838ba7a19f5f3a67",
+   "request_id": "15ae909ebb304831bf3d125c6dd6eb95"
+  },
+  {
+   "destination": "pinterest",
+   "state": "SCHEDULED",
+   "scheduled_utc": "2026-12-08T03:00:00Z",
+   "alaska": "Mon 6:00 PM",
+   "job_id": "6244c423ce2549afa85a9adb3b1cf7ec",
+   "request_id": "ed480d50d8cf4322828992e68713a95d"
+  },
+  {
+   "destination": "telegram",
+   "state": "SCHEDULED",
+   "scheduled_utc": "2026-12-07T18:00:00Z",
+   "alaska": "Mon 9:00 AM",
+   "job_id": "aa67f915e55148aaa384de05fd3a9ac1",
+   "request_id": "fa549a4114264f69bd8ac913c69ac254"
+  },
+  {
+   "destination": "tiktok",
+   "state": "FAILED",
+   "http_status": 400,
+   "reason": "TikTok title is too long (244 characters). Maximum allowed is 90. The provider refused it, so no post was created. The claim stays and the helper allows no retry. Queued as a writer fix (photo posts need a title under 90 characters)."
+  },
+  {
+   "destination": "x0",
+   "state": "BLOCKED",
+   "reason": "X cap. Every deck X slot on December 7th (16:45Z, 19:30Z, 21:00Z, 22:30Z) sits in a rolling 24 hours that already holds 10 of 10 alaska_ai X posts (13 counted, published and scheduled). Not posted, nothing claimed."
+  },
+  {
+   "destination": "x1",
+   "state": "BLOCKED",
+   "reason": "X cap. Every deck X slot on December 7th (16:45Z, 19:30Z, 21:00Z, 22:30Z) sits in a rolling 24 hours that already holds 10 of 10 alaska_ai X posts (13 counted, published and scheduled). Not posted, nothing claimed."
+  },
+  {
+   "destination": "x2",
+   "state": "BLOCKED",
+   "reason": "X cap. Every deck X slot on December 7th (16:45Z, 19:30Z, 21:00Z, 22:30Z) sits in a rolling 24 hours that already holds 10 of 10 alaska_ai X posts (13 counted, published and scheduled). Not posted, nothing claimed."
+  },
+  {
+   "destination": "x3",
+   "state": "BLOCKED",
+   "reason": "X cap. Every deck X slot on December 7th (16:45Z, 19:30Z, 21:00Z, 22:30Z) sits in a rolling 24 hours that already holds 10 of 10 alaska_ai X posts (13 counted, published and scheduled). Not posted, nothing claimed."
+  }
+ ]
+}
