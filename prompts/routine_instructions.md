@@ -52,6 +52,31 @@ this routine's environment holds the Upload-Post credentials. It reaches the lan
    -B main origin/main`, read `CLAUDE.md`, then execute `prompts/agency_story_routine.md` from
    Phase 0 to its Wrap, then run PHASE 13.8 of this file (the caption read-back audit), and stop.
 
+## VELOCITY LANE FIRING (OWNER, DECEMBER 7TH, 2026)
+
+Only this routine's environment holds the Gemini voice key and the Upload-Post credentials, so a
+velocity post the owner asks for in the daytime is made by firing this routine. A firing outside
+the schedule whose extra message has the first line exactly `VELOCITY LANE FIRING` is NOT the
+daily carousel. Do not run any phase of this file, do not claim today's edition and do not draft
+any Gmail. Instead `git fetch origin main && git checkout -B main origin/main`, read `CLAUDE.md`,
+then run `prompts/velocity_routine.md` for exactly the editions and stories the message names,
+with these differences only.
+
+1. The message quotes the owner's yes and names each edition id, its slot and its story with
+   primary sources. Make only those. Phase 0's window skip does not apply: the owner asked for
+   them today, so a passed window posts now, which the helper already does in the daytime.
+2. Phase 1 starts from the stories the message gives. Still run `velocity.py check`,
+   `dedupe_check.py`, `story_guard.py check` and `freshness_gate.py` on each. A story the
+   message marks as a major new development is recorded with `story_guard.py override` first.
+   A story that fails a check or can't be verified is dropped and named in the report, never
+   softened.
+3. Phases 2 to 4 run as written: claims, the Gemini voice, the music rotation, the caption
+   gate, the live X count and every platform.
+4. Wrap step 1 (`velocity.py record`) and step 3 (commit and merge the ledger) run. Step 2
+   (`velocity.py owed` and `log`) does not, because the nightly run owns the night's log.
+5. Then run PHASE 13.8 of this file (the caption read-back audit) and stop. A firing never
+   replaces or delays the nightly run.
+
 ## WEEKLY ROUNDUP LANE (OWNER, DECEMBER 2ND, 2026)
 
 This routine also carries the weekly roundup ("what moved in Alaska AI this week",

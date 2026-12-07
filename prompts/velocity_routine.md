@@ -111,6 +111,15 @@ primary event. A repost date, an aggregator's date or a summary date never count
   action), `ledger/gaswatch.jsonl` (Cook Inlet gas and the data center power story) and the
   agency story lane's shortlist. A payment, a notice, an award or a bill action dated in the
   window is a story.
+- The state's own civic calendar, every run (owner, December 7th, 2026, after the run missed the
+  governor's swearing-in: "That's definitely worthy of a third story"). Read the governor's
+  newsroom (gov.alaska.gov/newsroom), the Legislature's press releases and the front pages of
+  Alaska Public Media, KTOO, the Alaska Beacon, the Juneau Independent and Alaska's News Source for
+  the last 72 hours. A major statewide event (an inauguration, a session opening, the governor's
+  budget, an election certified, a disaster declaration, a new commissioner, a first-day order)
+  is a candidate whenever it has a sourced AI angle: a stated position on AI, data centers, power
+  for compute, state IT or broadband, an order or a budget line. Say in the copy which part is a
+  stated position and which is context. An event with no sourced AI angle stays out.
 - National and global AI moves with a concrete Alaska consequence count (a federal rule, a
   contract, a model or product release that an Alaska agency, school, hospital, utility, fishery
   or Native corporation uses or must answer to). The Alaska consequence is the angle, sourced.
