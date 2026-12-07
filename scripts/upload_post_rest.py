@@ -527,16 +527,66 @@ def telegram_native(options, title, kind, reply, check, edition_id=None, repo=No
 
 
 def pinterest_destination(kind, edition_id):
-    """The page that matches the pin: the film page, the deck edition's archive page when it is
-    built, the agency tracker for an agency story, otherwise the home page."""
+    """The page that matches the pin (owner, December 6th, 2026: every pin links to its own page).
+    scripts/pinterest_route.py decides it from this checkout: the edition's archive page, the agency
+    story or record it tells, else the best matching topic page, and the home page only when no
+    page matches better. A video pin from this repository is the films page; the film repository
+    links its pins to each film's own watch page."""
+    return pinterest_route(kind, edition_id)['link']
+
+
+def pinterest_route(kind, edition_id):
+    """{'link', 'subject', 'board_name', ...} for an Alaska pin of this repository."""
     if kind == 'video':
-        return BRAND_SITE + 'videos/'
-    edition = edition_id if isinstance(edition_id, str) else ''
-    if '-agency-' in edition:
-        return BRAND_SITE + 'agency-ai/'
-    if re.fullmatch(r'\d{4}-\d{2}-\d{2}', edition) and (ARCHIVE_ROOT / edition / 'index.html').is_file():
-        return BRAND_SITE + 'archive/' + edition + '/'
-    return BRAND_SITE
+        return {'link': BRAND_SITE + 'videos/', 'subject': None, 'board_name': None}
+    import pinterest_route as routes
+    docs = ARCHIVE_ROOT.parent
+    found = routes.route(edition_id, docs, docs.parent / 'ledger')
+    # The page is always on alaskaaihq.com, whatever the route module returns.
+    require(urlsplit(found['link']).scheme == 'https' and urlsplit(found['link']).hostname == 'alaskaaihq.com',
+            'the Pinterest link must be a page on alaskaaihq.com')
+    return found
+
+
+# Pinterest-native pins (owner, December 6th, 2026). Each Alaska image pin is one tall 2:3 pin,
+# 1000 x 1500, its cover designed for Pinterest by scripts/pinterest_pins.py compose (the story's
+# own art, a large keyword title and the hard number, a small alaskaaihq.com mark), which writes
+# PIN_DESIGN_MARK into the file. The pin title opens with the words people search, which on this
+# account always name Alaska. The description is two or three plain sentences with no hashtag.
+PIN_SIZE = (1000, 1500)
+PIN_DESIGN_MARK = b'alaskaai-pin-design/1'
+PIN_TITLE_MIN = 20
+ALASKA_WORD = re.compile(r"^alaska(?:'s|n|ns)?$", re.I)
+
+
+def designed_pin(path):
+    """True when the image carries the compose mark scripts/pinterest_pins.py writes."""
+    with Path(path).open('rb') as stream:
+        return PIN_DESIGN_MARK in stream.read(256 * 1024)
+
+
+def pinterest_title_problems(title):
+    words = re.findall(r"[A-Za-z0-9'$,.%]+", title or '')
+    problems = []
+    if len((title or '').strip()) < PIN_TITLE_MIN:
+        problems.append('the Pinterest title is under %d characters, say what the pin is' % PIN_TITLE_MIN)
+    if not any(ALASKA_WORD.match(word.strip(".,'")) for word in words[:3]):
+        problems.append('the Pinterest title opens with the words people search, Alaska in the first '
+                        'three words ("Alaska data centers ...")')
+    if re.search(r'[?!]|\.\.\.|\u2026', title or ''):
+        problems.append('the Pinterest title is a plain search line, no question, exclamation or ellipsis')
+    return problems
+
+
+def pinterest_description_problems(text):
+    problems = []
+    sentences = re.findall(r'[.!?](?=\s+["A-Z0-9$]|\s*$)', (text or '').strip())
+    if not 2 <= len(sentences) <= 3:
+        problems.append('the Pinterest description is two or three sentences, it has %d' % len(sentences))
+    alaska = len(re.findall(r"\bAlaska(?:'s|n|ns)?\b", text or '', re.I))
+    if not 1 <= alaska <= 2:
+        problems.append('the Pinterest description names Alaska once, naturally (it does %d times)' % alaska)
+    return problems
 
 
 # Back to the full story (owner, December 6th, 2026). "We have to be on the first page of Google."
@@ -583,7 +633,8 @@ def velocity_number(edition_id):
     return int(match.group(1)) if match else None
 
 
-def new_platform_contract(platform, placement, kind, media, title, options, edition_id, user=None, repo=None):
+def new_platform_contract(platform, placement, kind, media, title, options, edition_id, user=None, repo=None,
+                          boards=None):
     """Validate a Threads, Bluesky, Pinterest, Telegram or Discord post in place; refuse their
     options anywhere else."""
     if platform not in NEW_PLATFORMS:
@@ -603,8 +654,9 @@ def new_platform_contract(platform, placement, kind, media, title, options, edit
         problems = new_copy_problems(text, label, edition_id, limit, measure, hashtags)
         require(not problems, '; '.join(problems))
 
+    alaska_pin = platform == 'pinterest' and user == 'alaska_ai'
     check(title, 'Pinterest title' if platform == 'pinterest' else name + ' post',
-          limits['text'], limits['measure'], hashtags=0 if platform == 'threads' else 1)
+          limits['text'], limits['measure'], hashtags=0 if platform == 'threads' or alaska_pin else 1)
     if platform == 'threads':
         threads_native(options, reply, check, user, edition_id, repo)
     elif platform == 'bluesky' and user == 'alaska_ai':
@@ -618,11 +670,29 @@ def new_platform_contract(platform, placement, kind, media, title, options, edit
         require(isinstance(board, str) and bool(re.fullmatch(r'[0-9]{1,32}', board)),
                 'Pinterest needs the brand board ID from the connected check')
         if 'pinterest_description' in options:
-            check(options['pinterest_description'], 'Pinterest description', PINTEREST_DESCRIPTION_MAX)
-        destination = pinterest_destination(kind, edition_id) if user == 'alaska_ai' else BRAND_SITE
+            check(options['pinterest_description'], 'Pinterest description', PINTEREST_DESCRIPTION_MAX,
+                  hashtags=0 if alaska_pin else 1)
+        found = pinterest_route(kind, edition_id) if alaska_pin else {'link': BRAND_SITE}
+        destination = found['link']
         require(options.get('pinterest_link', destination) in {BRAND_SITE, destination},
                 'the Pinterest link must be ' + destination)
         options['pinterest_link'] = destination
+        if alaska_pin:
+            # One board per pin, by subject, by name from the live board list (owner, December 6th,
+            # 2026), the brand board for anything unclear. Never a hard-coded board ID.
+            import pinterest_route as routes
+            brand = pick_pinterest_board(boards) if boards is not None else (None, 'not read')
+            require(brand[0] is not None, 'Alaska Pinterest needs the live board list (%s)' % brand[1])
+            board_id, board_name = routes.pick_board(boards, found.get('subject'), brand)
+            require(board in {brand[0], board_id},
+                    'this pin belongs on the board %s (%s), not %s' % (board_name, board_id, board))
+            options['pinterest_board_id'] = board_id
+            problems = pinterest_title_problems(title)
+            if kind == 'photos':
+                require('pinterest_description' in options, 'an Alaska pin carries pinterest_description')
+            if 'pinterest_description' in options:
+                problems += pinterest_description_problems(options['pinterest_description'])
+            require(not problems, '; '.join(problems))
         frame = options.get('pinterest_cover_image_key_frame_time')
         require(frame is None or (type(frame) is int and 0 <= frame <= 900),
                 'pinterest_cover_image_key_frame_time must be whole seconds into the video')
@@ -669,7 +739,14 @@ def new_platform_contract(platform, placement, kind, media, title, options, edit
                 (low_w, low_h), (high_w, high_h) = PINTEREST_IMAGE_BOX
                 require(low_w <= width <= high_w and low_h <= height <= high_h,
                         'Pinterest images must be 600x900 to 2000x3000 pixels')
+                if alaska_pin:
+                    require((width, height) == PIN_SIZE,
+                            'Alaska pins are 2:3, 1000 x 1500 (scripts/pinterest_pins.py), not %dx%d' % (width, height))
                 sizes.add((width, height))
+        if alaska_pin:
+            require(designed_pin(media[0]['path']),
+                    'the first Alaska pin is the designed cover from scripts/pinterest_pins.py compose, '
+                    'never a reused square or a deck slide on a blur')
         require(len(sizes) <= 1, 'a Pinterest carousel needs images of one size')
         if platform == 'discord':
             require(total <= limits['image_bytes'], 'Discord attachments over 10 MB in total')
@@ -737,7 +814,10 @@ def new_platform_status(users, user, boards=None):
     if result['pinterest']['state'] == 'CONNECTED':
         board_id, detail = pick_pinterest_board(boards)
         if board_id:
-            result['pinterest'] = {'state': 'CONNECTED', 'board_id': board_id, 'board_name': detail}
+            import pinterest_route as routes
+            subjects = {name: routes.pick_board(boards, key)[0] for key, name in routes.BOARDS.items()}
+            result['pinterest'] = {'state': 'CONNECTED', 'board_id': board_id, 'board_name': detail,
+                                   'subject_boards': {k: v for k, v in subjects.items() if v}}
         else:
             result['pinterest'] = {'state': 'NO_BOARD', 'reason': detail}
     return result
@@ -789,8 +869,9 @@ def gate_captions(manifest, options, platform, kind, placement):
     return dict(manifest, title=gated['title']), options
 
 
-def build(manifest):
-    """Validate a single bound destination and return path, fields, media, identity."""
+def build(manifest, boards=None):
+    """Validate a single bound destination and return path, fields, media, identity. `boards` is
+    the live Pinterest board list (GET pinterest/boards), which an Alaska pin needs."""
     require(isinstance(manifest, dict), 'manifest must be an object')
     required = {'repository', 'edition_id', 'user', 'platform', 'placement',
                 'segment_index', 'media_type', 'media', 'title'}
@@ -921,7 +1002,8 @@ def build(manifest):
                     'LinkedIn effective first comment must include https://alaskaaihq.com/')
 
     x_contract(platform, placement, kind, media, manifest['title'], options)
-    new_platform_contract(platform, placement, kind, media, manifest['title'], options, manifest['edition_id'], user, repo)
+    new_platform_contract(platform, placement, kind, media, manifest['title'], options, manifest['edition_id'], user, repo,
+                          boards)
 
     def fixed(key, value):
         require(key not in options or options[key] == value, 'conflicting placement/account option: ' + key)
@@ -1131,8 +1213,20 @@ def compact_receipt(info):
     return result
 
 
-def upload(manifest, receipt_dir, dry_run=False, send=transport, state_store=None):
-    path, fields, media, identity = build(manifest)
+def pinterest_boards(manifest, send=transport):
+    """The live board list for an Alaska pin (read-only), else None."""
+    if not (isinstance(manifest, dict) and manifest.get('platform') == 'pinterest'
+            and manifest.get('user') == 'alaska_ai'):
+        return None
+    status, response = read('pinterest-boards', {'profile': 'alaska_ai'}, send=send)
+    require(200 <= status < 300, 'Pinterest boards read failed with HTTP %d' % status)
+    return response
+
+
+def upload(manifest, receipt_dir, dry_run=False, send=transport, state_store=None, boards=None):
+    if boards is None:
+        boards = pinterest_boards(manifest, send)
+    path, fields, media, identity = build(manifest, boards)
     receipt = Path(receipt_dir) / ('upload-post-' + digest(identity) + '.json')
     fingerprint = digest({'identity': identity, 'media_sha256': [m['sha256'] for m in media],
                           'media_type': manifest['media_type'], 'fields': fields})
@@ -1165,7 +1259,7 @@ def upload(manifest, receipt_dir, dry_run=False, send=transport, state_store=Non
         write_json(stream, info)
     sync_directory(receipt.parent)
     try:
-        build(manifest)  # Verify bytes again after remote claim latency.
+        build(manifest, boards)  # Verify bytes again after remote claim latency.
         code, response = send(path, fields, media, ENDPOINTS[manifest['media_type']][1])
         info.update(http_status=code, response=redact(response))
         info['state'] = 'ACCEPTED' if 200 <= code < 300 else 'UNKNOWN'

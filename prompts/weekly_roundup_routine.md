@@ -176,8 +176,15 @@ until it passes, as the daily routine's Phase 6 does. No caption carries a follo
 - **Threads, Bluesky and Telegram** get the slides with captions by their own rules. Threads leads
   with the biggest move as a plain statement with its number in the first six words. Bluesky stays under its character limit
   and lists the moves. Telegram's first line is the week in one plain sentence.
-- **Pinterest** gets 2:3 pins from `python3 scripts/pinterest_pins.py --out out/roundup/<edition>/pins out/roundup/<edition>/render/slide-*.png`,
-  posted as that section says. The helper sets the pin link to the home page.
+- **Pinterest** gets one designed 2:3 pin (owner, December 6th, 2026). Compose the cover from the
+  week's lead art or map, with no slide text on it, by
+  `python3 scripts/pinterest_pins.py compose --hero <art> --title "<keyword title, Alaska first>"
+  --number "<the week's biggest number>" --number-label "<what it counts>" --out out/roundup/<edition>/pins/pin-01.jpg`,
+  then add up to four slides that carry the evidence with
+  `python3 scripts/pinterest_pins.py --out out/roundup/<edition>/pins --first 2 <slides>`, posted as
+  that section says (title, two or three sentence description, no hashtags, no music). The helper
+  links the pin to the topic page the week is most about, from `scripts/pinterest_route.py`, and
+  saves it to that subject's board, or the brand board when the week spans several.
 - **No Discord, no Stories and no Gmail draft** for the roundup.
 - Run the dry run for every manifest, then publish, poll and reconcile exactly as that section
   says. A platform problem never blocks another platform. Write the receipts to

@@ -735,6 +735,44 @@ class NewPlatformTests(unittest.TestCase):
         size = patch.object(rest, 'image_size', return_value=(1080, 1350))
         self.size = size.start()
         self.addCleanup(size.stop)
+        # Alaska pins (owner, December 6th, 2026): designed 1000 x 1500 covers, a page per pin and a
+        # board per subject from the live board list. The site tree here is a scratch copy.
+        self.pins = []
+        for n in range(5):
+            path = Path(self.dir.name) / ('pin-%02d.jpg' % (n + 1))
+            path.write_bytes((rest.PIN_DESIGN_MARK if n == 0 else b'') + b' pin %d' % n)
+            self.pins.append({'path': str(path), 'sha256': rest.file_hash(path)})
+        self.site = Path(self.dir.name) / 'site'
+        (self.site / 'docs' / 'archive').mkdir(parents=True)
+        (self.site / 'ledger').mkdir()
+        archive = patch.object(rest, 'ARCHIVE_ROOT', self.site / 'docs' / 'archive')
+        archive.start()
+        self.addCleanup(archive.stop)
+        self.page('archive/2026-12-01')  # the edition the posts below belong to has its page
+        self.boards = {'success': True, 'boards': [
+            {'id': '987654321098765432', 'name': 'Alaska AI'},
+            {'id': '257760847362354035', 'name': 'Alaska Data Centers'},
+            {'id': '257760847362354036', 'name': 'Alaska Power and Energy'},
+            {'id': '257760847362354037', 'name': 'Alaska Science and Ocean Tech'},
+            {'id': '257760847362354038', 'name': 'AI Policy in Alaska'},
+            {'id': '257760847362354039', 'name': 'AI in Alaska Government'}]}
+        original = rest.build
+        built = patch.object(rest, 'build', lambda m, boards=None: original(m, self.boards if boards is None else boards))
+        built.start()
+        self.addCleanup(built.stop)
+
+    auto_size = True  # an Alaska pin probes as 1000 x 1500 unless a test sets its own size
+
+    def page(self, rel):
+        path = self.site / 'docs' / rel / 'index.html'
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text('<html></html>')
+
+    def ledger(self, name, data):
+        (self.site / 'ledger' / name).write_text(json.dumps(data))
+
+    def pin_size(self, path, name):
+        return (1000, 1500) if Path(path).name.startswith('pin-') else (1080, 1350)
 
     def routes(self):
         for repo, (user, _, routine) in rest.BRANDS.items():
@@ -746,14 +784,28 @@ class NewPlatformTests(unittest.TestCase):
             stream.truncate(int(megabytes * rest.MB))
         return [{'path': str(path), 'sha256': rest.file_hash(path)}]
 
-    def post(self, platform, repo, user, routine, title='3 Anchorage seats put AI on the borough agenda.', media=None, **options):
+    def post(self, platform, repo, user, routine, title='3 Anchorage seats put AI on the borough agenda.', media=None,
+             keep_title=False, **options):
         kind = 'video' if routine == 'video' else 'photos'
+        alaska_pin = platform == 'pinterest' and user == 'alaska_ai'
         if media is None:
             media = self.film if kind == 'video' else self.slides[:5 if platform == 'pinterest' else 10]
-            if kind == 'video' and platform == 'pinterest' and user == 'alaska_ai':
+            if kind == 'video' and alaska_pin:
                 media = self.pinterest_film
+            elif alaska_pin:
+                media = self.pins
+        if alaska_pin and kind == 'photos' and self.auto_size and not self.size.side_effect:
+            self.size.side_effect = self.pin_size
         if platform == 'pinterest':
             options.setdefault('pinterest_board_id', '987654321098765432')
+        if alaska_pin and not keep_title:
+            # An Alaska pin title opens with the search words. Keep each generic test title's own
+            # content (and, for a long one, its length) behind them.
+            if not title.lower().startswith('alaska'):
+                title = ('Alaska ' + title)[:len(title)] if len(title) > 60 else 'Alaska ' + title
+        if alaska_pin and kind == 'photos':
+            options.setdefault('pinterest_description', 'Alaska put AI on the Anchorage borough agenda. '
+                                                        'The vote is next week.')
         return {'repository': repo, 'edition_id': '2026-12-01', 'user': user, 'platform': platform,
                 'placement': 'feed', 'segment_index': 0, 'media_type': kind, 'media': media,
                 'title': title, 'options': dict(options)}
@@ -862,29 +914,145 @@ class NewPlatformTests(unittest.TestCase):
                     rest.build(self.post('telegram', repo, user, routine, **{option: 'x'}))
 
     def test_pinterest_links_to_the_matching_page(self):
-        with tempfile.TemporaryDirectory() as root:
-            (Path(root) / '2026-12-01').mkdir()
-            (Path(root) / '2026-12-01' / 'index.html').write_text('<html></html>')
-            with patch.object(rest, 'ARCHIVE_ROOT', Path(root)):
-                for repo, user, routine in self.alaska_routes():
-                    _, fields, _, _ = rest.build(self.post('pinterest', repo, user, routine))
-                    expected = ('https://alaskaaihq.com/videos/' if routine == 'video'
-                                else 'https://alaskaaihq.com/archive/2026-12-01/')
-                    self.assertEqual(fields['pinterest_link'], expected)
-                    # The home page is still accepted and becomes the matching page.
-                    _, fields, _, _ = rest.build(self.post('pinterest', repo, user, routine,
-                                                           pinterest_link='https://alaskaaihq.com/'))
-                    self.assertEqual(fields['pinterest_link'], expected)
-                    with self.assertRaises(ValueError):
-                        rest.build(self.post('pinterest', repo, user, routine,
-                                             pinterest_link='https://alaskaaihq.com/archive/2026-11-30/'))
-                    if routine == 'video':
-                        continue
-                    m = self.post('pinterest', repo, user, routine)
-                    m['edition_id'] = '2026-12-02'  # no archive page built: the home page
-                    self.assertEqual(rest.build(m)[1]['pinterest_link'], 'https://alaskaaihq.com/')
-                    m['edition_id'] = '2026-12-02-agency-sb-14'
-                    self.assertEqual(rest.build(m)[1]['pinterest_link'], 'https://alaskaaihq.com/agency-ai/')
+        # Every pin links to its own page (owner, December 6th, 2026), never the home page while a
+        # better page exists, and always a page on alaskaaihq.com.
+        for page in ('topics/power-and-the-grid', 'topics/research-and-science', 'topics/state-policy',
+                     'agency-ai', 'agency-ai/legislature-vimeo-ai-captioning'):
+            self.page(page)
+        self.ledger('velocity.json', {'posts': [
+            {'edition_id': '2026-12-05-velocity-1', 'headline': 'Railbelt turbine AI', 'keywords': ['railbelt']},
+            {'edition_id': '2026-12-05-velocity-2', 'headline': "$47,642.93 for the Alaska Legislature's AI captions",
+             'angle': 'The Legislature paid for a Vimeo AI captioning license in the state checkbook'},
+            {'edition_id': '2026-12-05-velocity-3', 'headline': 'Kiska 7.4 and the AI that finds missed earthquakes'}]})
+        for repo, user, routine in self.alaska_routes():
+            if routine == 'video':
+                _, fields, _, _ = rest.build(self.post('pinterest', repo, user, routine))
+                self.assertEqual(fields['pinterest_link'], 'https://alaskaaihq.com/videos/')
+                continue
+            _, fields, _, _ = rest.build(self.post('pinterest', repo, user, routine))
+            self.assertEqual(fields['pinterest_link'], 'https://alaskaaihq.com/archive/2026-12-01/')
+            # The home page is still accepted and becomes the matching page; another page is refused.
+            _, fields, _, _ = rest.build(self.post('pinterest', repo, user, routine,
+                                                   pinterest_link='https://alaskaaihq.com/'))
+            self.assertEqual(fields['pinterest_link'], 'https://alaskaaihq.com/archive/2026-12-01/')
+            with self.assertRaises(ValueError):
+                rest.build(self.post('pinterest', repo, user, routine,
+                                     pinterest_link='https://alaskaaihq.com/archive/2026-11-30/'))
+            for edition, slot, link in (
+                    ('2026-12-05-velocity-1', 'velocity_1', 'topics/power-and-the-grid/'),
+                    ('2026-12-05-velocity-2', 'velocity_2', 'agency-ai/legislature-vimeo-ai-captioning/'),
+                    ('2026-12-05-velocity-3', 'velocity_3', 'topics/research-and-science/'),
+                    ('2026-12-02', 'carousel', ''),  # no page and no subject: nothing better than home
+                    ('2026-12-02-agency-sb-14', 'news', 'agency-ai/'),
+                    ('2026-12-02-agency-legislature-vimeo-ai-captioning', 'news',
+                     'agency-ai/legislature-vimeo-ai-captioning/')):
+                m = self.post('pinterest', repo, user, routine)
+                m['edition_id'], m['slot'] = edition, slot
+                with self.subTest(edition=edition):
+                    self.assertEqual(rest.build(m)[1]['pinterest_link'], 'https://alaskaaihq.com/' + link)
+            self.page('agency-ai/stories/2026-12-02-agency-sb-14')
+            m = self.post('pinterest', repo, user, routine)
+            m['edition_id'], m['slot'] = '2026-12-02-agency-sb-14', 'news'
+            self.assertEqual(rest.build(m)[1]['pinterest_link'],
+                             'https://alaskaaihq.com/agency-ai/stories/2026-12-02-agency-sb-14/')
+            with patch('pinterest_route.route', return_value={'link': 'https://example.org/', 'subject': None}):
+                with self.assertRaises(ValueError):
+                    rest.build(self.post('pinterest', repo, user, routine))
+
+    def test_pinterest_board_by_subject(self):
+        # One board per pin, by its name in the live list (owner, December 6th, 2026).
+        self.ledger('topics.json', {'entries': [
+            {'run_date': '2026-12-01', 'topic': 'A Railbelt turbine for a data center load', 'beats': ['power-and-the-grid']},
+            {'run_date': '2026-12-02', 'topic': 'STAK wants a North Slope data center lease near Deadhorse'},
+            {'run_date': '2026-12-03', 'topic': 'Dunleavy signs the AI bill the Legislature passed'},
+            {'run_date': '2026-12-04', 'topic': 'A shopping app sale hearing'}]})
+        self.ledger('agency_stories.json', {'stories': [
+            {'edition_id': '2026-12-05', 'record_id': 'troopers-closure-intelligence-license'}]})
+        expected = {'2026-12-01': '257760847362354036', '2026-12-02': '257760847362354035',
+                    '2026-12-03': '257760847362354038', '2026-12-04': '987654321098765432',
+                    '2026-12-05': '257760847362354039'}
+        for repo, user, routine in self.alaska_routes():
+            if routine == 'video':
+                continue
+            for edition, board in expected.items():
+                m = self.post('pinterest', repo, user, routine)
+                m['edition_id'] = edition
+                with self.subTest(edition=edition):
+                    self.assertEqual(rest.build(m)[1]['pinterest_board_id'], board)
+                    # The subject board itself is accepted too; any other board is refused.
+                    m['options']['pinterest_board_id'] = board
+                    rest.build(m)
+                    m['options']['pinterest_board_id'] = '257760847362354037'
+                    if board != '257760847362354037':
+                        with self.assertRaises(ValueError):
+                            rest.build(m)
+            # A subject board that is missing, or named twice, falls back to the brand board.
+            for boards in ({'boards': [b for b in self.boards['boards'] if b['name'] != 'AI Policy in Alaska']},
+                           {'boards': self.boards['boards'] + [{'id': '9', 'name': 'AI Policy in Alaska'}]}):
+                m = self.post('pinterest', repo, user, routine)
+                m['edition_id'] = '2026-12-03'
+                self.assertEqual(rest.build(m, boards)[1]['pinterest_board_id'], '987654321098765432')
+            # No live board list, or no brand board in it, refuses the pin.
+            for boards in ({'boards': []}, {'error': 'x'}):
+                with self.assertRaises(ValueError):
+                    rest.build(self.post('pinterest', repo, user, routine), boards)
+
+    def test_upload_reads_the_live_board_list(self):
+        calls = []
+
+        def send(path, *args):
+            calls.append(path)
+            return 200, {'success': True, 'boards': self.boards['boards']}
+        repo = 'Talonsturgill/alaskaaicarousels'
+        m = self.post('pinterest', repo, 'alaska_ai', 'carousel')
+        with patch.object(rest, 'build', wraps=rest.build) as build:
+            result = rest.upload(m, self.dir.name, True, send=send)
+        self.assertEqual(calls, ['/uploadposts/pinterest/boards?profile=alaska_ai'])
+        self.assertEqual(result['state'], 'DRY_RUN')
+        self.assertEqual(build.call_args[0][1]['boards'][0]['name'], 'Alaska AI')
+        calls.clear()
+        rest.upload(self.post('threads', repo, 'alaska_ai', 'carousel'), self.dir.name, True, send=send)
+        self.assertEqual(calls, [])
+        with self.assertRaises(ValueError):
+            rest.upload(m, self.dir.name, True, send=lambda path, *a: (500, {}))
+
+    def test_alaska_pin_title_description_and_art(self):
+        repo = 'Talonsturgill/alaskaaicarousels'
+
+        def pin(title='Alaska data centers and the North Slope lease', keep_title=True, **options):
+            return self.post('pinterest', repo, 'alaska_ai', 'carousel', title=title, keep_title=keep_title, **options)
+        rest.build(pin())
+        rest.build(pin('Alaska earthquake AI finds the quakes people missed'))
+        rest.build(pin("Alaska's Legislature paid $47,642.93 for AI captions"))
+        for title in ('Data centers on the North Slope of Alaska', 'Alaska AI', 'Is Alaska ready for AI data centers?',
+                      'Alaska data centers #AlaskaAI and leases', 'Alaska data centers, wait for it...'):
+            with self.subTest(title=title), self.assertRaises(ValueError):
+                rest.build(pin(title))
+        for description in ('Alaska has one sentence only.',
+                            'The North Slope lease went to STAK. The state signed it. Nobody voted on it. It runs ten years.',
+                            'The North Slope lease went to STAK. The state signed it.',
+                            'Alaska data centers. Alaska power. Alaska land.',
+                            'Alaska signed a North Slope lease. Read more #AlaskaAI.'):
+            with self.subTest(description=description), self.assertRaises(ValueError):
+                rest.build(pin(pinterest_description=description))
+        m = pin()
+        del m['options']['pinterest_description']
+        with self.assertRaises(ValueError):
+            rest.build(m)
+        # The first image is the designed cover; a deck slide on a blur or a reused square is refused.
+        with self.assertRaises(ValueError):
+            rest.build(pin(media=self.pins[1:]))
+        rest.build(pin(media=self.pins[:1]))
+        self.size.side_effect, self.auto_size = None, False
+        for box in ((1080, 1350), (1000, 1000), (2000, 3000)):
+            self.size.return_value = box
+            with self.subTest(box=box), self.assertRaises(ValueError):
+                rest.build(pin())
+        self.size.side_effect, self.auto_size = self.pin_size, True
+        # The Texas profile keeps its own rules, untouched.
+        texas = self.post('pinterest', 'Talonsturgill/TexasAIDocket', 'default', 'carousel',
+                          pinterest_description='Anchorage put AI on the borough agenda.')
+        self.assertEqual(rest.build(texas, {})[1]['pinterest_board_id'], '987654321098765432')
 
     def test_copy_rules_on_every_new_platform(self):
         bad = ['Read it at alaskaaihq.com today',
@@ -914,7 +1082,8 @@ class NewPlatformTests(unittest.TestCase):
     def test_good_copy_passes(self):
         for platform in rest.NEW_PLATFORMS:
             for repo, user, routine in self.routes():
-                tag = '' if platform == 'threads' else ' #AlaskaAI'  # Threads tags topics, never in text
+                # Threads tags topics, never in text, and an Alaska pin carries no hashtag at all.
+                tag = '' if platform == 'threads' or (platform == 'pinterest' and user == 'alaska_ai') else ' #AlaskaAI'
                 rest.build(self.post(platform, repo, user, routine,
                                      title="The vote is August 10th and it can't slip" + tag))
                 rest.build(self.post(platform, repo, user, routine,
@@ -974,8 +1143,10 @@ class NewPlatformTests(unittest.TestCase):
 
     def test_pinterest_board_link_and_description(self):
         for repo, user, routine in self.routes():
+            description = ('Alaska put AI on the Anchorage borough agenda. The vote is next week.'
+                           if user == 'alaska_ai' else 'Anchorage put AI on the borough agenda.')
             _, fields, _, _ = rest.build(self.post('pinterest', repo, user, routine,
-                                                   pinterest_description='Anchorage put AI on the borough agenda.'))
+                                                   pinterest_description=description))
             if user != 'alaska_ai':
                 self.assertEqual(fields['pinterest_link'], 'https://alaskaaihq.com/')
             self.assertEqual(fields['pinterest_board_id'], '987654321098765432')
@@ -998,18 +1169,21 @@ class NewPlatformTests(unittest.TestCase):
         for repo, user, routine in self.routes():
             if routine == 'video':
                 continue
+            media = self.pins if user == 'alaska_ai' else self.slides
             with self.assertRaises(ValueError):
-                rest.build(self.post('pinterest', repo, user, routine, media=self.slides[:6]))
-            rest.build(self.post('pinterest', repo, user, routine, media=self.slides[:1]))
-            self.size.side_effect = [(1080, 1350), (1080, 1080)]
+                rest.build(self.post('pinterest', repo, user, routine, media=media + self.slides[:1]))
+            rest.build(self.post('pinterest', repo, user, routine, media=media[:1]))
+            self.size.side_effect = [(1000, 1500), (1000, 1000)] if user == 'alaska_ai' else [(1080, 1350), (1080, 1080)]
             with self.assertRaises(ValueError):
-                rest.build(self.post('pinterest', repo, user, routine, media=self.slides[:2]))
+                rest.build(self.post('pinterest', repo, user, routine, media=media[:2]))
             self.size.side_effect = None
+            self.size.side_effect, self.auto_size = None, False
             for box in ((2160, 2700), (500, 1000), (1080, 800)):
                 self.size.return_value = box
                 with self.assertRaises(ValueError, msg=box):
-                    rest.build(self.post('pinterest', repo, user, routine, media=self.slides[:2]))
+                    rest.build(self.post('pinterest', repo, user, routine, media=media[:2]))
             self.size.return_value = (1080, 1350)
+            self.size.side_effect, self.auto_size = self.pin_size, True
 
     def test_bluesky_gallery_and_alt_text(self):
         for repo, user, routine in self.routes():
@@ -1193,7 +1367,15 @@ class ConnectedTests(unittest.TestCase):
         self.assertEqual([c[0] for c in calls], ['/uploadposts/users', '/uploadposts/pinterest/boards?profile=alaska_ai'])
         self.assertTrue(all(c[1] == () for c in calls))
         self.assertEqual(status['pinterest']['board_id'], '77')
+        self.assertEqual(status['pinterest']['subject_boards'], {})
         self.assertEqual(status['threads']['state'], 'CONNECTED')
+        status = rest.new_platform_status(
+            self.users({'pinterest': {'handle': 'a'}}), 'alaska_ai', {'boards': [
+                {'id': '77', 'name': 'Alaska AI'}, {'id': '78', 'name': 'Alaska Data Centers'},
+                {'id': '79', 'name': 'AI in Alaska Government'}]})
+        self.assertEqual(status['pinterest']['board_id'], '77')  # the new names never read as the brand
+        self.assertEqual(status['pinterest']['subject_boards'],
+                         {'Alaska Data Centers': '78', 'AI in Alaska Government': '79'})
         calls.clear()
         rest.connected_status('alaska_ai', send=lambda path: calls.append(path) or (200, self.users({})))
         self.assertEqual(calls, ['/uploadposts/users'])
@@ -1669,10 +1851,19 @@ class NumberFirstTests(unittest.TestCase):
                         self.build(platform, self.opening(platform, first))
 
     def test_pinterest_titles_stay_keyword_first(self):
+        pin = Path(self.dir.name) / 'pin-01.jpg'
+        pin.write_bytes(b'\xff\xd8' + rest.PIN_DESIGN_MARK + b'pin')
+        boards = {'success': True, 'boards': [{'id': '987654321098765432', 'name': 'Alaska AI'},
+                                              {'id': '257760847362354035', 'name': 'Alaska Data Centers'}]}
         for platform, title in (('pinterest', 'Alaska AI data center land in Mat-Su'),
                                 ('telegram', 'Mat-Su has the data center land and no rules yet.')):
             with self.subTest(platform=platform):
-                rest.build(self.post(platform, title))
+                m = self.post(platform, title)
+                if platform == 'pinterest':
+                    m['media'] = [{'path': str(pin), 'sha256': rest.file_hash(pin)}]
+                    m['options']['pinterest_description'] = ('Mat-Su in Alaska has data center land and no rules yet. '
+                                                             'The borough votes next week.')
+                rest.build(m, boards)
 
     def test_instagram_caption_is_short(self):
         with self.assertRaisesRegex(ValueError, 'Instagram caption is at most 55'):

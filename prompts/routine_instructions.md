@@ -486,8 +486,9 @@ It reads `GET /api/uploadposts/users` and, when Pinterest is connected, the read
 `GET /api/uploadposts/pinterest/boards?profile=alaska_ai`. It writes nothing. Each platform comes
 back `CONNECTED` (the profile's `social_accounts` key is present, not empty and not flagged
 `reauth_required`), `NOT_CONNECTED` with the reason, or, for Pinterest, `NO_BOARD` when no single
-board is named like the brand (for example "Alaska AI" or "Alaska.Ai"). Pinterest posts only to the
-`board_id` this check returns. Record every result in run state and the delivery record. A platform
+board is named like the brand (for example "Alaska AI" or "Alaska.Ai"). The check also lists the
+subject boards it found by name (`subject_boards`). Pass the brand `board_id` it returns, and the
+helper moves the pin to its subject board (see Pinterest below). Record every result in run state and the delivery record. A platform
 that is not `CONNECTED` is skipped without a manifest, a dry run or a claim, and the Gmail draft
 and final report list it on its own line as NOT_CONNECTED (or NO_BOARD) with the reason. That is
 not a failure and never makes the edition's social delivery incomplete. If the check itself fails,
@@ -561,14 +562,28 @@ Per platform:
   exactly one alaskaaihq.com link, for example this edition's archive page
   `https://alaskaaihq.com/archive/<edition-id>/` once Phase 12 has published it. Send no
   `bluesky_langs`, `bluesky_link_url` or `bluesky_first_comment`; the helper refuses them.
-- **Pinterest**: `title` is the pin title, at most 100 characters, a plain searchable line that
-  starts with the words a person types into Pinterest search ("Alaska AI policy", the agency or the
-  town, the subject), never a teaser. The number-first rule does not apply to pin titles. `pinterest_description` is at most 500 characters, two or
-  three sentences on what the deck shows, with the same search words used naturally once each, and
-  no hashtags. `pinterest_alt_text` (at most 500 characters) describes the cover. Pass
-  `pinterest_board_id` from the connected check. The helper sets `pinterest_link` to this edition's
-  archive page when `docs/archive/<edition-id>/index.html` exists in the checkout, the agency
-  tracker page for an agency story, and the home page otherwise. Send no other link.
+- **Pinterest** (made Pinterest-native, owner, December 6th, 2026). Pinterest is a search engine,
+  so every pin is written to be found.
+  - `title` is the pin title, at most 100 characters and at least 20. It opens with the words a
+    person types into Pinterest search, Alaska in the first three words ("Alaska data centers on
+    the North Slope", "Alaska earthquake AI finds the quakes people missed"), then the agency, town
+    or subject. Never a teaser, a question, an exclamation or an ellipsis, and no hashtag.
+    The number-first rule does not apply to pin titles.
+  - `pinterest_description` is required, at most 500 characters, two or three natural sentences on
+    what the pin shows, with the search words used once each (Alaska once or twice at most) and no
+    hashtags. `pinterest_alt_text` (at most 500 characters) describes the cover.
+  - Pass the brand `pinterest_board_id` from the connected check. The helper reads the live board
+    list and saves the pin to one board by subject, by name, never by a written-down ID. Data
+    centers and land and permitting go to Alaska Data Centers. Power and the grid goes to Alaska
+    Power and Energy. Research and science, with maritime, ocean, fisheries and Arctic science, go
+    to Alaska Science and Ocean Tech. State policy, bills and the governor go to AI Policy in
+    Alaska. Agency spending, police and the Legislature's own purchases go to AI in Alaska
+    Government. Anything unclear stays on the brand board Alaska AI. It refuses any other board.
+  - The helper sets `pinterest_link` to the page that matches the pin, from
+    `scripts/pinterest_route.py`. That is this edition's archive page when it is built, the agency
+    story or tracker record an agency story tells, otherwise the best matching topic page, and the
+    home page only when no page matches better. Send no other link. Run
+    `python3 scripts/pinterest_route.py <edition-id>` to see the page and board before the dry run.
 - **Telegram**: the caption, at most 1,024 characters (UTF-16 units), aim for 300 to 700. The first
   line is the headline: the news in one plain sentence. The helper sets it in bold (HTML parse mode),
   so write plain text with no `<`, `>` or `&` (write "and"), and no markup of your own. Then a blank
@@ -581,7 +596,8 @@ Per platform:
   separated by `|`.
 
 **Media.** Post the deck as images, the same released slides in released order, never the deck
-Reel and never new artwork. Pinterest above all never takes the Reel (owner, December 3rd, 2026):
+Reel and never new artwork (the one exception is the designed Pinterest cover below, made from
+the deck's own art). Pinterest above all never takes the Reel (owner, December 3rd, 2026):
 Pinterest matched a Reel's Kevin MacLeod bed and muted the pin, and the helper refuses Alaska video
 on Pinterest unless it is the film's music-free cut. Every other platform keeps the Reel's track and
 its credit exactly as before.
@@ -589,17 +605,28 @@ its credit exactly as before.
   for Instagram. Threads takes JPEG or PNG up to 8 MB each and up to 20 a post. Bluesky takes up to
   10 as a gallery (the helper sets `bluesky_gallery`), and Upload-Post recompresses images over 1 MB.
   Telegram sends them as one album of up to 10, each under 10 MB.
-- Pinterest takes at most 5 images, 600x900 to 2000x3000 pixels, all one size. Make 2:3 pins of the
-  cover and the next four slides, in order, with
-  `python3 scripts/pinterest_pins.py --out runs/<date>/pinterest <slide 1> ... <slide 5>`. Each pin is
-  1000 x 1500, the whole slide scaled with no crop over a blurred, darkened copy of itself, the same
-  treatment as the deck Reel. Post the five pins in order. The pin links to the edition's page, where
-  the full deck lives.
+- Pinterest gets one tall 2:3 pin designed for Pinterest, never a reused square or a deck slide
+  on a blur. Compose the cover from the story's own art or map with
+  `python3 scripts/pinterest_pins.py compose --hero <art> [--crop x0,y0,x1,y1] --title "<keyword
+  title, Alaska first>" --number "<the story's hard number>" --number-label "<what it counts>"
+  [--kicker "<subject>"] --out runs/<date>/pinterest/pin-01.jpg`. Use the deck's art layer or map
+  render when the run kept one. Otherwise crop the cover slide to its art with `--crop` so no slide
+  text shows. The on-image title is a short version of the pin title, at most 70 characters, and
+  the number is the one the deck leads with. The script fits the title in three lines at most in
+  Manrope, sets the number in Fraunces gold, adds the small alaskaaihq.com mark, checks that the
+  title reads at the 564 pixel width Pinterest shows and holds 7 to 1 contrast, and refuses what
+  fails. It writes the design mark the helper requires on the first image. Look at the pin before
+  you post it.
+  After the cover you may add up to four slides that carry the evidence (the chart, the table),
+  as `python3 scripts/pinterest_pins.py --out runs/<date>/pinterest --first 2 <slide> ...`, when
+  they help a searcher. Pinterest's own guide gives no ideal count for a carousel
+  (create.pinterest.com/product-features/how-to-create-pins, read December 6th, 2026), so add them
+  only when each one earns its place. Every image is 1000 x 1500 and the helper refuses any other
+  size. Pinterest stays silent: no Reel and no music on Pinterest, ever.
 - Discord takes up to 10 attachments and 10 MB for the whole message on a server without boosts.
   Use the slides scaled to 1080x1350 JPEG so all of them fit.
 - A deck with more slides than a platform takes posts the first slides that fit, in order, and the
-  report says how many were sent. Pinterest is the only one of the five that cannot take a full
-  10-slide deck.
+  report says how many were sent. Pinterest takes the designed cover and at most four slides.
 
 Manifest example (shape only): `"platform": "bluesky", "placement": "feed", "segment_index": 0,
 "media_type": "photos", "media": [all slides in order], "title": "<Bluesky post>",
