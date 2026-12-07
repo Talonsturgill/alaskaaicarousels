@@ -88,6 +88,9 @@ live X count and the ledger. A refusal from it is a fix-and-retry, never a reaso
 
 ## Phase 1 — One research pass for all three (about 15 minutes)
 
+Read `prompts/VELOCITY_QUEUE.md` first. Entries queued for this run's Alaska date were approved
+by the owner and are made first, each still through every check below.
+
 The pool comes first from what this run already found, then from the publication's own trackers,
 then from a fresh sweep. Keep going until three stories hold up. There is no search budget for
 this lane beyond what three verified stories take.
