@@ -132,8 +132,11 @@
       p.position.set(s.x, 0.65, s.z); g.add(p);
       var on = (st.litSet ? st.litSet.indexOf(s.letter) >= 0 : idx < lit);
       var lm = on ? new THREE.MeshBasicMaterial({ color: 0xffd9a0, toneMapped: false }) : lampOff;
-      var lamp = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.42, 0.34), lm);
+      var lamp = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.34, 0.26), on ? lm : new THREE.MeshStandardMaterial({ color: 0x2a3440, roughness: 0.12, metalness: 0.3, emissive: 0x1c2430 }));
       lamp.position.set(s.x, 1.45, s.z); g.add(lamp);
+      var frameM = new THREE.MeshStandardMaterial({ color: 0x15181d, roughness: 0.5, metalness: 0.7 });
+      [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(function (c) { var bar = new THREE.Mesh(new THREE.BoxGeometry(0.035, 0.4, 0.035), frameM); bar.position.set(s.x + c[0] * 0.15, 1.45, s.z + c[1] * 0.15); g.add(bar); });
+      var base = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.05, 0.34), frameM); base.position.set(s.x, 1.27, s.z); g.add(base);
       var cap = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.05, 0.3), steelLip);
       cap.position.set(s.x, 1.62, s.z); g.add(cap);
       if (on && st.lanternLight !== false) {
