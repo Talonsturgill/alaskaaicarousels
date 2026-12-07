@@ -521,7 +521,10 @@ not a failure and never makes the edition's social delivery incomplete. If the c
 skip all five and report them BLOCKED with the helper message.
 
 **Order and isolation.** These five post after every other destination of this edition, X
-included, in this order: Threads, Bluesky, Pinterest, Telegram, Discord. A problem on any of them
+included, in this order: Threads, Bluesky, Pinterest, Telegram, Discord. The one exception is an
+alert, below: an edition whose manifests carry `alert` posts Telegram FIRST, before every other
+platform, and the helper refuses any other platform of that edition until its Telegram post is
+claimed (or Telegram is not connected). A problem on any of them
 (copy refused by the helper, a provider error, a rate or plan cap, a pending or unknown result)
 never delays, skips or retries another platform, and never fails the edition or the merge. Report
 each on its own line as PUBLISHED, FAILED, BLOCKED or UNKNOWN with the exact helper or provider
@@ -616,6 +619,19 @@ Per platform:
   line and a short paragraph with the key numbers and the date that is still ahead, if there is one.
   The helper posts the alerts signup link (`?c=tg`) as a reply under the album. You may send your
   own `first_comment` instead, one line with exactly one alaskaaihq.com link.
+- **Telegram gets breaking alerts first (owner, December 6th, 2026).** The channel is where an
+  alert-worthy item lands before anywhere else, which is the reason readers join it. An item is
+  alert-worthy when it carries a deadline, a public comment window opening, or a breaking
+  development (a vote taken, a deal signed, a permit granted, an agency decision announced). When
+  this edition's story is one, every one of its manifests carries
+  `"alert": {"kind": "deadline" | "window-open" | "breaking", "date": "<YYYY-MM-DD still ahead>"}`
+  (the date is required for a deadline or a window), and the Telegram post takes the alert angle.
+  Its bold first line is what just opened, landed or happened, and the next line names the date
+  that is still ahead in the house form ("Comments close December 14th."). Upload the Telegram
+  post FIRST. The helper posts it at once, at any hour, and holds every other platform at least
+  45 minutes after it (`post_windows.ALERT_GAP`). It refuses an alert whose date has passed, a
+  Telegram alert that does not name its date, and an alert on the weekly roundup. An edition
+  with no such item carries no `alert`, and its posts keep their windows and the order above.
 - **Discord**: skipped by the owner on December 2nd, 2026, so it stays NOT_CONNECTED and is
   reported that way. If it is ever connected, the message is at most 2,000 characters, aim for 300
   to 700, same shape as Telegram, with `discord_alt_text` one short description per slide in order,
@@ -3151,6 +3167,19 @@ JSON in its final message, which YOU persist to
    commit. If BUTTONDOWN_API_KEY is unset it prints SKIP; that is not a
    failure. Never compose subscriber email by hand; the script is the
    only sender and its house-style lint is the gate.
+   TELEGRAM FIRST (owner, December 6th, 2026). Before the email, the same
+   script posts the alert to the Telegram channel through
+   `upload_post_rest.py` (platform telegram, profile alaska_ai, slot
+   `alert`, edition `<date>-alert`, one text post that names the date still
+   ahead, with the decision page as its button). `deliver()` holds that
+   order in code. It prints one `telegram ...` line: ACCEPTED or UNKNOWN
+   with a request ID, `not connected`, `already has these alerts`, or
+   `BLOCKED` with the reason. A Telegram problem never stops the email and
+   is never retried by hand. Reconcile an ACCEPTED or UNKNOWN post like any
+   other upload (`state --edition-id <date>-alert`) and report the line in
+   the run report. Every email also carries one plain line with the channel
+   link. Never add a send of its own for Telegram: the list promises one
+   email per real event and nothing else.
 3a. Retention: run `python scripts/prune_runs.py --days 30 --apply`.
 
    It deletes review apparatus only, and only from runs older than 30 days:

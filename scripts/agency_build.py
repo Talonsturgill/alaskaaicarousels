@@ -276,7 +276,7 @@ def _story_list(stories, prefix, esc, house):
         f'{esc(fmt_date(st.get("published")))}</span></div></li>' for st in stories)
 
 
-def story_page(today, site_url, st, rec, queue, page, esc, house):
+def story_page(today, site_url, st, rec, queue, page, esc, house, join=""):
     prefix = "../../../"
     eid = st["edition_id"]
     canonical = f"{site_url}/agency-ai/stories/{eid}/"
@@ -315,7 +315,8 @@ def story_page(today, site_url, st, rec, queue, page, esc, house):
 <p class="prose" data-reveal>Alaska AI reads the state's public notices and checkbook several
 times a day. This story began as a new entry in that sweep. Every fact in it was checked
 against the official record before it was published.</p>
-<div class="ctarow" data-reveal><a class="cta ghost" href="{prefix}agency-ai/">EVERY AGENCY AI RECORD</a></div></article>"""
+<div class="ctarow" data-reveal><a class="cta ghost" href="{prefix}agency-ai/">EVERY AGENCY AI RECORD</a></div>
+{join}</article>"""
     org = {"@type": "Organization", "@id": f"{site_url}/#org",
            "name": "Alaska AI", "url": f"{site_url}/"}
     ld = {
@@ -533,7 +534,9 @@ def record_page(today, site_url, rec, queue, page, esc, house):
                 crumbs=[("Alaska AI", ""), ("Agencies and AI", "agency-ai/"),
                         (house(rec["title"]), f"agency-ai/{rec['id']}/")])
 
-def pages(today, site_url, page, esc, house, fail):
+def pages(today, site_url, page, esc, house, fail, join=""):
+    # join is site_build.telegram_join_html(), the Telegram join line that closes every article
+    # (owner, December 6th, 2026). Passed in because this module cannot import site_build.
     record = load(RECORD, {"records": []})
     queue = load(QUEUE, {})
     errs = validate(record)
@@ -546,7 +549,7 @@ def pages(today, site_url, page, esc, house, fail):
     by_id = {r["id"]: r for r in record.get("records", [])}
     for st in lane_stories():
         out[f"agency-ai/stories/{st['edition_id']}/index.html"] = story_page(
-            today, site_url, st, by_id.get(st.get("record_id")), queue, page, esc, house)
+            today, site_url, st, by_id.get(st.get("record_id")), queue, page, esc, house, join)
     feed = json.dumps(dataset(today, site_url, record, queue), indent=2)
     return out, feed, record.get("records", [])
 

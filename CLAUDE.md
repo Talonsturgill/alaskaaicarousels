@@ -583,8 +583,9 @@ unresolved cause. Retry it on the next daily run. No extra messages are sent.
   software-3D, Zdog, d3, topojson), true-lon/lat Alaska geodata, places
   gazetteer.
 - `scripts/` — gmail_draft.py, caption_check.py, docket_alerts.py (sends
-  at most one Buttondown subscriber email per run for live docket events;
-  SKIPs without BUTTONDOWN_API_KEY), site_build.py (builds the
+  at most one Buttondown subscriber email per run for live docket events,
+  after posting the same alert to the Telegram channel first;
+  SKIPs the email without BUTTONDOWN_API_KEY), site_build.py (builds the
   whole public site into docs/: home, docket, archive + per-deck pages,
   services, the Bottleneck Scanner at scan/ + its homepage section
   (backend lives in the alaska-ai-scanner repo; never remove them),

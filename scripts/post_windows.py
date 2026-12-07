@@ -30,6 +30,12 @@ so two posts never land on the same platform at once:
             each at least 45 minutes from every other Alaska slot on its platform, inside the same
             evidence windows below. X adds 5:15 AM (9:15 AM Eastern, Buffer's top hour for the
             Lower 48 readers), 2:15 PM and 7:30 PM (the first free time after the roundup), and posts only while the live X count leaves room.
+  alert     a breaking Alaska AI alert (owner, December 6th, 2026: breaking alerts land on
+            Telegram first). The Telegram post of an alert goes out at once, at any hour, and
+            every other platform of the same alert waits at least ALERT_GAP after it. The
+            docket alert (slot "alert", scripts/docket_alerts.py) is Telegram only and goes
+            out right before the subscriber email. A velocity post flagged as an alert keeps
+            its velocity slots on the other platforms, never earlier than ALERT_GAP after now.
 Stories follow their platform's feed slot, one minute apart per segment, in order.
 
 Evidence, read December 2nd, 2026 (Upload-Post get_best_times for profile alaska_ai in
@@ -110,6 +116,10 @@ LEAD = timedelta(minutes=30)           # Upload-Post needs a future time; upload
 # finished edition belongs to tomorrow: the routines fire about 8 to 9 PM, and a quick run must
 # not post at 8:45 PM just because the afternoon slots have passed.
 DAY_START, DAY_END = 6, 18
+# Telegram first (owner, December 6th, 2026). An alert's Telegram post goes out at once, and no
+# other platform of that alert may land within this long after it, so Telegram always has it first.
+ALERT_GAP = timedelta(minutes=45)
+ALERT_PLATFORM = 'telegram'
 
 
 def _sunday_of(year, month, nth):
@@ -160,18 +170,36 @@ def slot_on(local_date, platform, routine):
     return moment + (NEWS_2_DELAY if routine == 'news_2' else timedelta(0))
 
 
-def plan(platform, routine, placement='feed', segment_index=0, now=None):
+def plan(platform, routine, placement='feed', segment_index=0, now=None, alert=False):
     """Return {'scheduled_date': '<UTC ISO>Z'} or {} for immediate posting, plus the reason.
 
     The next slot at least LEAD away wins. A run that finished after today's slot posts at once
     while it is still daytime in Alaska (6 AM to 6 PM), so a late edition is not pushed into
     tomorrow's slot where the next edition will post. Evenings and nights wait for the next slot.
+
+    alert=True (or the alert routine) is a breaking alert. Telegram posts it at once and every
+    other platform is held to at least ALERT_GAP from now, never posting at once, so the
+    Telegram post (uploaded first, upload_post_rest.telegram_first) always lands first.
     """
     if platform not in WINDOWS:
         raise ValueError('no posting window for platform ' + str(platform))
-    if routine not in ROUTINES:
+    if routine != 'alert' and routine not in ROUTINES:
         raise ValueError('unknown posting routine ' + str(routine))
     now = (now or datetime.now(timezone.utc)).astimezone(timezone.utc)
+    if routine == 'alert' or alert:
+        if platform == ALERT_PLATFORM and placement == 'feed':
+            return {'scheduled_date': None, 'reason': 'breaking alert, Telegram first, posting now'}
+        if routine == 'alert':
+            raise ValueError('the alert slot is for the Telegram feed only')
+        result = plan(platform, routine, placement, segment_index, now)
+        floor = now + ALERT_GAP
+        when = (datetime.fromisoformat(result['scheduled_date'].replace('Z', '+00:00'))
+                if result.get('scheduled_date') else now)
+        if when < floor:
+            return {'scheduled_date': floor.strftime('%Y-%m-%dT%H:%M:%SZ'),
+                    'local': to_local(floor).strftime('%a %Y-%m-%d %H:%M %Z'),
+                    'reason': 'breaking alert, %s waits until Telegram has it' % platform}
+        return result
     local = to_local(now)
     today = local.date()
     stagger = timedelta(minutes=segment_index + 1) if placement == 'story' else timedelta(0)

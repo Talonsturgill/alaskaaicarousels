@@ -2160,5 +2160,155 @@ class StoryLinkTests(unittest.TestCase):
         self.assertNotIn(';', line)
         self.assertEqual(sum('https://' in w for w in line.split()), 1)
 
+
+class AlertTests(unittest.TestCase):
+    """Breaking alerts land on Telegram first (owner, December 6th, 2026). Offline."""
+
+    NOW = datetime(2026, 12, 7, 7, 0, tzinfo=timezone.utc)  # 10 PM Sunday December 6th in Alaska
+    PAGE = 'https://alaskaaihq.com/docket/aogcc-class-vi-carbon-storage/'
+
+    def setUp(self):
+        clock = patch.object(rest, 'CLOCK', return_value=self.NOW)
+        clock.start()
+        self.addCleanup(clock.stop)
+
+    def text_alert(self, **changes):
+        m = {'repository': 'Talonsturgill/alaskaaicarousels', 'edition_id': '2026-12-06-alert',
+             'user': 'alaska_ai', 'platform': 'telegram', 'placement': 'feed', 'segment_index': 0,
+             'slot': 'alert', 'media_type': 'text', 'media': [],
+             'title': 'Alaska carbon storage permits, deadline in 2 days\n\nComments due December 9th.',
+             'alert': {'kind': 'deadline', 'date': '2026-12-09', 'url': self.PAGE}}
+        m.update(changes)
+        return m
+
+    def velocity(self, platform, alert=True):
+        if platform == 'telegram':
+            m = manifest('instagram', repo='alaskaaicarousels')
+            m.update(platform='telegram', media_type='photos', options={},
+                     media=[{'path': str(SECOND), 'sha256': SECOND_SHA}],
+                     title='Alaska carbon storage permits, deadline December 9th\n\nComments go to the EPA.')
+        else:
+            m = manifest(platform, repo='alaskaaicarousels')
+        m['slot'], m['edition_id'] = 'velocity_1', '2026-12-06-velocity-1'
+        if alert:
+            m['alert'] = {'kind': 'deadline', 'date': '2026-12-09'}
+        return m
+
+    def test_docket_alert_is_one_telegram_text_post_now_with_its_page_as_a_button(self):
+        path, fields, media, _ = rest.build(self.text_alert())
+        self.assertEqual(path, '/upload_text')
+        self.assertEqual(media, [])
+        self.assertEqual(fields['platform[]'], 'telegram')
+        self.assertTrue(fields['telegram_title'].startswith('<b>Alaska carbon storage permits, deadline in 2 days</b>'))
+        self.assertEqual(fields['telegram_parse_mode'], 'HTML')
+        self.assertEqual(json.loads(fields['telegram_reply_markup']),
+                         {'inline_keyboard': [[{'text': 'Read the full record', 'url': self.PAGE + '?c=tg'}]]})
+        self.assertNotIn('scheduled_date', fields)  # Telegram has it first, at once
+        self.assertIs(fields['async_upload'], True)
+        self.assertNotIn('first_comment', fields)
+
+    def test_alert_names_its_date_and_the_date_is_still_ahead(self):
+        with self.assertRaises(ValueError):  # the date ahead is the alert angle
+            rest.build(self.text_alert(title='Alaska carbon storage permits, comments due soon'))
+        with self.assertRaises(ValueError):  # bare date, never the house form
+            rest.build(self.text_alert(title='Alaska carbon storage permits, comments due December 9'))
+        past = self.text_alert(title='Comments were due December 5th.')
+        past['alert'] = dict(past['alert'], date='2026-12-05')
+        with self.assertRaises(ValueError):
+            rest.build(past)
+        for alert in ({'kind': 'deadline', 'url': self.PAGE}, {'kind': 'rumor', 'url': self.PAGE},
+                      {'kind': 'deadline', 'date': '2026-12-09'},
+                      {'kind': 'deadline', 'date': '2026-12-09', 'url': 'https://example.org/x/'},
+                      {'kind': 'deadline', 'date': '2026-12-09', 'url': self.PAGE + '?c=tg'},
+                      {'kind': 'deadline', 'date': '2026-12-09', 'url': self.PAGE, 'extra': 1}):
+            with self.subTest(alert=alert), self.assertRaises(ValueError):
+                rest.build(self.text_alert(alert=alert))
+        breaking = self.text_alert(title='The Mat-Su Assembly passed the data center rules tonight')
+        breaking['alert'] = {'kind': 'breaking', 'url': self.PAGE}
+        rest.build(breaking)
+
+    def test_alert_slot_is_telegram_text_only_and_alaska_deck_only(self):
+        for changes in ({'platform': 'x'}, {'platform': 'bluesky'}, {'media_type': 'photos'},
+                        {'edition_id': '2026-12-06'}, {'alert': None},
+                        {'repository': 'Talonsturgill/alaska-ai-weekly', 'slot': 'video'},
+                        {'repository': 'Talonsturgill/TexasAIDocket', 'user': 'default'}):
+            m = self.text_alert(**changes)
+            if m.get('alert') is None:
+                m.pop('alert')
+            with self.subTest(changes=changes), self.assertRaises(ValueError):
+                rest.build(m)
+        weekly = self.velocity('instagram')
+        weekly['slot'], weekly['edition_id'] = 'roundup', '2026-12-06-weekly'
+        with self.assertRaises(ValueError):
+            rest.build(weekly)
+        with self.assertRaises(ValueError):  # an X text post is still only the X series
+            m = self.text_alert(slot='velocity_1', edition_id='2026-12-06-velocity-1')
+            rest.build(m)
+
+    def test_velocity_alert_telegram_now_every_other_platform_after_the_gap(self):
+        import post_windows as pw
+        _, fields, _, _ = rest.build(self.velocity('telegram'))
+        self.assertNotIn('scheduled_date', fields)
+        self.assertIn('December 9th', fields['telegram_title'])
+        for platform in ('instagram', 'facebook'):
+            _, fields, _, _ = rest.build(self.velocity(platform))
+            when = datetime.fromisoformat(fields['scheduled_date'].replace('Z', '+00:00'))
+            self.assertGreaterEqual(when, self.NOW + pw.ALERT_GAP, platform)
+        # Daytime, when a missed slot would post at once, the other platforms still wait.
+        noon = datetime(2026, 12, 7, 23, 0, tzinfo=timezone.utc)
+        self.assertEqual(pw.plan('telegram', 'velocity_1', now=noon, alert=True)['scheduled_date'], None)
+        planned = pw.plan('facebook', 'velocity_1', now=noon, alert=True)
+        self.assertEqual(planned['scheduled_date'], '2026-12-07T23:45:00Z')
+        self.assertIsNone(pw.plan('facebook', 'velocity_1', now=noon)['scheduled_date'])
+        with self.assertRaises(ValueError):
+            pw.plan('facebook', 'alert', now=noon)
+        # Without an alert, Telegram keeps its velocity window.
+        _, fields, _, _ = rest.build(self.velocity('telegram', alert=False))
+        self.assertIn('scheduled_date', fields)
+
+    def test_no_other_platform_uploads_before_telegram(self):
+        class Store(MemoryState):
+            def __init__(self, records=()):
+                super().__init__()
+                self.listed = list(records)
+
+            def records(self, edition_id=None):
+                return [r for r in self.listed if r['identity']['edition_id'] == edition_id]
+
+        def users(telegram):
+            accounts = {'telegram': 'bot'} if telegram else {}
+            return {'profiles': [{'username': 'alaska_ai', 'social_accounts': accounts}]}
+
+        def send_for(telegram_connected, calls):
+            def send(path, fields=None, media=(), media_field=None):
+                calls.append(path)
+                if fields is None:
+                    return 200, users(telegram_connected)
+                return 200, {'request_id': 'r1'}
+            return send
+
+        with tempfile.TemporaryDirectory() as d:
+            calls = []
+            with self.assertRaises(ValueError) as caught:
+                rest.upload(self.velocity('instagram'), d, send=send_for(True, calls), state_store=Store())
+            self.assertIn('Telegram first', str(caught.exception))
+            self.assertFalse([c for c in calls if 'users' not in c])  # nothing was posted
+        claimed = {'identity': {'edition_id': '2026-12-06-velocity-1', 'platform': 'telegram'}}
+        for store, connected, order in ((Store([claimed]), True, 'telegram claimed first'),
+                                        (Store(), False, 'telegram not_connected, posting without it')):
+            with tempfile.TemporaryDirectory() as d:
+                calls = []
+                info = rest.upload(self.velocity('instagram'), d, send=send_for(connected, calls), state_store=store)
+                self.assertEqual(info['alert_order'], order)
+                self.assertEqual(info['state'], 'ACCEPTED')
+        with tempfile.TemporaryDirectory() as d:  # Telegram itself never waits
+            info = rest.upload(self.velocity('telegram'), d, send=send_for(True, []), state_store=Store())
+            self.assertEqual(info['alert_order'], 'telegram first')
+        with tempfile.TemporaryDirectory() as d:  # a post with no alert never reads Telegram
+            calls = []
+            rest.upload(self.velocity('instagram', alert=False), d, send=send_for(True, calls), state_store=Store())
+            self.assertFalse([c for c in calls if 'users' in c])
+
+
 if __name__ == '__main__':
     unittest.main()
