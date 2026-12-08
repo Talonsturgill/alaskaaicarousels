@@ -3731,6 +3731,9 @@ caption rule. Read the CAPTION GATE AND READ-BACK AUDIT section at the top first
 - `needs_video` (YouTube with no Reel): render the voiced Reel, then queue YouTube.
 - `failed`: Upload-Post `retry_post` on its request id, or a fresh manifest if the media is gone.
 - `unknown`: reconcile the receipt against history and the schedule. Never resubmit blind.
+- A `film <id>` row is the daily film from alaska-ai-weekly, found by story because it leaves no
+  claim here. Retry a `failed` film copy with `retry_post`. Name a `missing` one in the Phase 14
+  summary, because the film routine queues its own posts and this repository never writes there.
 Then run the report again and put the per-edition result in the Phase 14 summary. This phase never
 blocks or reopens the edition, and a story the per-platform story guard refuses on a platform is
 reported, not forced.

@@ -30,8 +30,16 @@ platform lands in its own next window, never all at once. YouTube takes video on
 no Reel is reported as needing one (`needs_video`), which the run renders with deck_reel.py and its
 voice before it queues YouTube.
 
+The daily film (alaska-ai-weekly) posts through its own routine and leaves no claim here, so its
+copies are found by story instead: every film in docs/videos/videos.json dated inside the window is
+fingerprinted the way scripts/story_guard.py fingerprints a story, and each Alaska video post or
+scheduled video in the 48 hours from the film's Alaska day that tells the same story, and that no
+lane here claimed, counts for its platform. A failed film copy is retried here with retry_post. A
+missing one is named in the run report, because the film routine queues its own posts and this
+repository never writes to alaska-ai-weekly.
+
 Usage:
-  platform_coverage.py report  [--days 7] [--state FILE] [--history F ...] [--schedule F] [--json]
+  platform_coverage.py report  [--days 7] [--state FILE] [--history F ...] [--schedule F] [--films F] [--no-films] [--json]
   platform_coverage.py edition --edition <id> [same sources]
   platform_coverage.py --self-test
 With no --history and --schedule it reads them live through upload_post_rest.transport, which only
@@ -46,6 +54,9 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
+FILM_FEED = REPO / 'docs' / 'videos' / 'videos.json'
+FILM_HOURS = 48
+ALASKA_OFFSET = timedelta(hours=-9)
 PROFILE = 'alaska_ai'
 STATE_REF = 'refs/heads/claude/social-delivery-state-v1'
 PLATFORMS = ('youtube', 'facebook', 'instagram', 'tiktok', 'linkedin', 'bluesky', 'threads',
@@ -57,6 +68,10 @@ ACTION = {
     'failed': 'retry it with Upload-Post retry_post on its request_id, or queue a fresh manifest if the media is gone',
     'unknown': 'reconcile the receipt against history before anything else, never resubmit blind',
     'needs_video': 'render the voiced Reel (deck_reel.py), then queue YouTube',
+}
+FILM_ACTION = {
+    'failed': 'retry it with Upload-Post retry_post on its request_id',
+    'missing': 'film lane: name it in the run report, the film routine (alaska-ai-weekly) queues its own posts',
 }
 
 
@@ -189,11 +204,122 @@ def check(state, history, schedule, since, platforms=PLATFORMS):
     return report
 
 
+# ------------------------------------------------------------------ the film lane
+
+def read_films(path=None):
+    path = Path(path) if path else FILM_FEED
+    if not path.exists():
+        return []
+    data = json.loads(path.read_text())
+    return data.get('videos', []) if isinstance(data, dict) else data
+
+
+def _story_guard():
+    sys.path.insert(0, str(REPO / 'scripts'))
+    import story_guard
+    return story_guard
+
+
+def _row_text(row):
+    parts = [str(row.get(k) or '') for k in ('post_title', 'title', 'post_caption', 'caption', 'description')]
+    fields = row.get('fields')
+    if isinstance(fields, dict):
+        parts += [str(v) for k, v in fields.items() if isinstance(v, str) and
+                  any(w in k.lower() for w in ('title', 'description', 'caption'))]
+    return '\n'.join(p for p in parts if p)
+
+
+def _is_video(row):
+    kind = str(row.get('media_type') or row.get('post_type') or
+               (row.get('fields') or {}).get('media_type') or '').lower()
+    return 'video' in kind or kind == 'reels'
+
+
+def _is_story(row):
+    kinds = [row.get('facebook_media_type'), row.get('post_type'), (row.get('fields') or {}).get('media_type')]
+    return any('stor' in str(k or '').lower() for k in kinds)
+
+
+def film_check(films, state, history, schedule, since, platforms=PLATFORMS):
+    """[{edition: 'film <id>', title, first, platforms, gaps}] for every film dated at or after
+    `since`. A copy is an Alaska video, not a Story, posted or scheduled within FILM_HOURS of the
+    film's Alaska day, that no lane here claimed and that tells the film's story."""
+    sg = _story_guard()
+    claimed = set()
+    raw = state.get('deliveries', {})
+    for item in (raw.values() if isinstance(raw, dict) else raw):
+        result = item.get('result') or {}
+        claimed.update(v for v in (result.get('request_id'), result.get('job_id')) if v)
+    rows = []
+    for row in history:
+        if row.get('profile_username') in (None, PROFILE) and _is_video(row) and not _is_story(row):
+            if not ({row.get('request_id'), row.get('job_id')} & claimed):
+                at = _time(row.get('upload_timestamp'))
+                state_ = 'failed' if _failed(row.get('success')) else 'live'
+                if at:
+                    rows.append((at, [row.get('platform')], state_, row.get('request_id'), _row_text(row)))
+    for row in schedule:
+        if row.get('profile_username') in (None, PROFILE) and _is_video(row) and not _is_story(row):
+            if row.get('job_id') not in claimed:
+                at = _time(row.get('scheduled_date'))
+                if at:
+                    rows.append((at, list(row.get('platforms') or [row.get('platform')]), 'queued',
+                                 row.get('job_id'), _row_text(row)))
+    picked = []
+    for film in films:
+        try:
+            day = datetime.fromisoformat(str(film.get('date'))[:10]).replace(tzinfo=timezone.utc)
+        except ValueError:
+            continue
+        start = day - ALASKA_OFFSET
+        if start + timedelta(days=1) < since:
+            continue
+        picked.append((film, start))
+    if not picked:
+        return []
+    prints = [sg.fingerprint(' '.join([f.get('caption', ''), f.get('topic', '')]), f.get('entities', ()))
+              for f, _ in picked]
+    row_prints = [sg.fingerprint(text) for *_, text in rows]
+    days = [(start + timedelta(hours=12)).date() for _, start in picked] + \
+           [(at + ALASKA_OFFSET).date() for at, *_ in rows]
+    sg.promote_names(prints + row_prints)
+    idf = sg.idf_table(prints + row_prints, days)
+    owner = {}
+    for i, (at, plats, status, ref, _) in enumerate(rows):
+        best = None
+        for j, (film, start) in enumerate(picked):
+            if not (start - timedelta(hours=2) <= at <= start + timedelta(hours=FILM_HOURS)):
+                continue
+            hit, score, *_ = sg.same_story(prints[j], row_prints[i], idf)
+            if hit and (best is None or score > best[1]):
+                best = (j, score)
+        if best:
+            owner.setdefault(best[0], []).append((plats, status, ref))
+    rank = {'live': 3, 'queued': 2, 'failed': 1}
+    report = []
+    for j, (film, start) in sorted(enumerate(picked), key=lambda kv: kv[1][1]):
+        found = {}
+        for plats, status, ref in owner.get(j, []):
+            for platform in plats:
+                if platform not in found or rank[status] > rank[found[platform][0]]:
+                    found[platform] = (status, ref)
+        out, gaps = {}, []
+        for platform in platforms:
+            status, ref = found.get(platform, ('missing', None))
+            out[platform] = {'status': status, 'ref': ref}
+            if status not in DONE:
+                gaps.append({'platform': platform, 'status': status, 'ref': ref, 'action': FILM_ACTION[status]})
+        report.append({'edition': 'film %s' % film.get('id'), 'title': film.get('title'),
+                       'first': start.isoformat(), 'platforms': out, 'gaps': gaps})
+    return report
+
+
 def render(report):
     lines = []
     for row in report:
         done = sum(1 for v in row['platforms'].values() if v['status'] in DONE)
-        lines.append('%s  %d/%d platforms live or queued' % (row['edition'], done, len(row['platforms'])))
+        name = row['edition'] + ((' (%s)' % row['title']) if row.get('title') else '')
+        lines.append('%s  %d/%d platforms live or queued' % (name, done, len(row['platforms'])))
         for gap in row['gaps']:
             lines.append('    %-10s %-8s %s%s' % (gap['platform'], gap['status'], gap['action'],
                                                 ('  [' + gap['ref'] + ']') if gap['ref'] else ''))
@@ -257,7 +383,39 @@ def self_test():
     noise = [claim('2026-12-07', 'instagram', placement='story'), claim('2026-12-07', 'x', seg=2),
              claim('2026-12-07', 'x', user='default'), claim('2026-11-20', 'x', at='2026-11-21T08:00:00+00:00')]
     ok(check({'deliveries': noise}, [], [], since) == [], 'Stories, X series extras, Texas and old editions are ignored')
-    print('platform_coverage self-test: 11 checks passed')
+    film = {'id': 'two-piers', 'date': '2026-12-07', 'title': 'Two Piers',
+            'caption': 'Petersburg Assembly widened its data center pause 4 to 3 after a 7 to 0 vote, '
+                       'final vote December 14th at the former Ocean Beauty cannery site',
+            'topic': 'Petersburg data center moratorium', 'entities': ['Petersburg', 'Ocean Beauty']}
+    text = ('7 to 0, then 4 to 3. Petersburg Assembly widened its data center pause, final vote '
+            'December 14th, Ocean Beauty cannery')
+    other = 'Anchorage police Skydio drone pods, $50,000 memo, a public dashboard for every mission'
+    def row(platform, req, words, at='2026-12-07T16:00:00Z', **kw):
+        base = {'profile_username': PROFILE, 'platform': platform, 'request_id': req, 'success': True,
+                'media_type': 'video', 'upload_timestamp': at, 'post_title': words}
+        base.update(kw)
+        return base
+    live = [row(p, 'f-' + p, text) for p in PLATFORMS if p not in ('x', 'pinterest', 'telegram')]
+    live.append(row('telegram', 'f-tg', text, success='False'))
+    live.append(row('x', 'f-x-story', text, facebook_media_type='STORIES'))
+    live.append(row('x', 'f-x-tx', text, profile_username='default'))
+    live.append(row('pinterest', 'claimed', text))
+    live.append(row('x', 'f-x-other', other))
+    live.append(row('x', 'f-x-late', text, at='2026-12-10T12:00:00Z'))
+    sched = [{'job_id': 'pin', 'profile_username': PROFILE, 'platforms': ['pinterest'], 'post_type': 'video',
+              'scheduled_date': '2026-12-08T03:00:00', 'title': text}]
+    state = {'deliveries': [claim('2026-12-07', 'pinterest', req='claimed')]}
+    rep = film_check([film], state, live, [], since)
+    gaps = {g['platform']: g['status'] for g in rep[0]['gaps']}
+    ok(rep and rep[0]['edition'] == 'film two-piers', 'a film in the window gets its own row')
+    ok(gaps.get('telegram') == 'failed', 'a failed film copy reads failed')
+    ok(gaps.get('x') == 'missing', 'a Story, a Texas post, another story or a late post is no film copy')
+    ok(gaps.get('pinterest') == 'missing', 'a post another lane claimed is not the film')
+    ok(set(gaps) == {'x', 'pinterest', 'telegram'}, 'the film copies found count as live')
+    rep = film_check([film], state, live, sched, since)
+    ok('pinterest' not in {g['platform'] for g in rep[0]['gaps']}, 'a scheduled film copy reads queued')
+    ok(film_check([dict(film, date='2026-11-20')], state, live, [], since) == [], 'an old film is skipped')
+    print('platform_coverage self-test: 18 checks passed')
 
 
 def main():
@@ -271,6 +429,9 @@ def main():
         p.add_argument('--history', nargs='*')
         p.add_argument('--schedule')
         p.add_argument('--json', action='store_true')
+        if name == 'report':
+            p.add_argument('--films', help='videos.json, default docs/videos/videos.json')
+            p.add_argument('--no-films', action='store_true')
         if name == 'edition':
             p.add_argument('--edition', required=True)
     args = parser.parse_args()
@@ -280,7 +441,10 @@ def main():
         parser.error('report, edition or --self-test')
     since = datetime.now(timezone.utc) - timedelta(days=args.days if args.cmd == 'report' else 30)
     history, schedule = read_provider(args.history, args.schedule)
-    report = check(read_state(args.state), history, schedule, since)
+    state = read_state(args.state)
+    report = check(state, history, schedule, since)
+    if args.cmd == 'report' and not args.no_films:
+        report += film_check(read_films(args.films), state, history, schedule, since)
     if args.cmd == 'edition':
         report = [r for r in report if r['edition'] == args.edition]
         if not report:
