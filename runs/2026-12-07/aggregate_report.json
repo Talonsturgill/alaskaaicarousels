@@ -1,0 +1,108 @@
+{
+  "run_dir": "out/2026-12-07",
+  "render_report": "out/2026-12-07/render/render_report.json",
+  "aggregates_file": "out/2026-12-07/aggregates.json",
+  "detected": 8,
+  "declared": 8,
+  "detections": [
+    {
+      "slide": 1,
+      "kind": "count",
+      "fragment": "15 training subjects",
+      "at": 0,
+      "text": "15 training subjects on a DOT&PF list. One names AI.",
+      "n": 15,
+      "subject": "training subjects"
+    },
+    {
+      "slide": 2,
+      "kind": "ratio",
+      "fragment": "9 OF 15",
+      "at": 5,
+      "text": "LINE 9 OF 15",
+      "n": 9,
+      "of": 15
+    },
+    {
+      "slide": 2,
+      "kind": "count",
+      "fragment": "14, it lists",
+      "at": 58,
+      "text": "The only line in the notice that names AI. Like the other 14, it lists nothing under it.",
+      "n": 14,
+      "subject": "it lists"
+    },
+    {
+      "slide": 3,
+      "kind": "subset",
+      "fragment": "ALL 15",
+      "at": 0,
+      "text": "ALL 15, IN THE NOTICE'S ORDER",
+      "n": 15,
+      "of": 15
+    },
+    {
+      "slide": 3,
+      "kind": "subset",
+      "fragment": "all 15",
+      "at": 28,
+      "text": "Vendors don't have to cover all 15. Line 13 is the ferries.",
+      "n": 15,
+      "of": 15
+    },
+    {
+      "slide": 3,
+      "kind": "count",
+      "fragment": "13 is the ferries",
+      "at": 41,
+      "text": "Vendors don't have to cover all 15. Line 13 is the ferries.",
+      "n": 13,
+      "subject": "is the ferries"
+    },
+    {
+      "slide": 4,
+      "kind": "count",
+      "fragment": "13 names",
+      "at": 5,
+      "text": "Line 13 names the AK Marine Highway System. Is anyone buying any of it yet?",
+      "n": 13,
+      "subject": "names"
+    },
+    {
+      "slide": 6,
+      "kind": "duration",
+      "fragment": "11 days",
+      "at": 0,
+      "text": "11 days after the notice went up on December 7th.",
+      "n": 11,
+      "unit": "days"
+    }
+  ],
+  "not_rederived": [],
+  "subsets": [
+    {
+      "slide": 3,
+      "fragment": "ALL 15",
+      "member": "C06",
+      "predicate": null,
+      "terms": null,
+      "selected": null,
+      "remainder": null
+    },
+    {
+      "slide": 3,
+      "fragment": "all 15",
+      "member": "C06",
+      "predicate": null,
+      "terms": null,
+      "selected": null,
+      "remainder": null
+    }
+  ],
+  "fails": [],
+  "warns": [
+    "S4 'Line 13 names the AK Marine Highway System. Is a' [from_claim]: the noun 'name' does not appear in claim K13; check that the number is being attached to what the claim actually counts.",
+    "S3 \"Vendors don't have to cover all 15. Line 13 is t\" [from_claim]: the noun 'ferry' does not appear in claim C09; check that the number is being attached to what the claim actually counts."
+  ],
+  "verdict": "PASS"
+}

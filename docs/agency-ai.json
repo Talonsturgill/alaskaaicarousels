@@ -14,7 +14,7 @@
   ],
   "last_sweep": "2026-12-08T03:44:10Z",
   "checkbook_rows_updated": "2026-12-01",
-  "count": 8,
+  "count": 9,
   "records": [
     {
       "id": "myalaska-agentic-ai-rfi",
@@ -499,26 +499,64 @@
       ],
       "checkbook_payments": [],
       "checkbook_total": 0
+    },
+    {
+      "id": "dotpf-dmio-annual-training-rfi",
+      "title": "DOT&PF asks vendors about staff training, AI among 15 subjects",
+      "kind": "rfi",
+      "agency": "Transportation and Public Facilities",
+      "division": "Division of Program Management and Administration",
+      "status": "open",
+      "summary": "The Department of Transportation and Public Facilities asked vendors what annual staff training they can provide across 15 numbered categories. The ninth is Data Analytics, Artificial Intelligence, and Emerging Technologies, and nothing is listed under it. The request is for information and planning purposes only and says it does not constitute a solicitation. Responses are due December 18th at 2 p.m. Alaska time.",
+      "detail": [
+        "Category 13 is Marine and Multimodal Surface Transportation, including the AK Marine Highway System.",
+        "Vendors are not required to provide training on all items.",
+        "Responses will help DOT&PF evaluate procurement strategies, contract structure, equipment requirements, staffing expectations, mobilization requirements and market capacity.",
+        "The notice has no attachments."
+      ],
+      "key_dates": [
+        {
+          "date": "2026-12-07",
+          "label": "Request posted"
+        },
+        {
+          "date": "2026-12-18",
+          "label": "Responses due, 2 p.m. Alaska time"
+        }
+      ],
+      "notice_ids": [
+        226120
+      ],
+      "sources": [
+        {
+          "outlet": "Alaska Online Public Notices, notice 226120",
+          "url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=226120",
+          "date": "2026-12-07"
+        }
+      ],
+      "first_seen": "2026-12-07",
+      "last_updated": "2026-12-07",
+      "history": [
+        {
+          "date": "2026-12-07",
+          "note": "Added from the state notice, read in full."
+        }
+      ],
+      "url": "https://alaskaaihq.com/agency-ai/dotpf-dmio-annual-training-rfi/",
+      "coverage": [
+        {
+          "format": "carousel",
+          "date": "2026-12-07",
+          "title": "15 DOT&PF training subjects, one names AI",
+          "url": "https://alaskaaihq.com/archive/2026-12-07/"
+        }
+      ]
     }
   ],
   "coverage_note": "coverage lists the Alaska AI stories that already told a record or a find. A lead with coverage is not new. The full join of stories to leads is https://alaskaaihq.com/coverage.json.",
   "unreviewed": {
     "note": "Found by the daily sweep in an official record and not yet reviewed. Facts are copied from the source and linked to it.",
-    "notices": [
-      {
-        "id": 226120,
-        "url": "http://notice.alaska.gov/226120",
-        "title": "RFI 2527H198 DMIO Annual Training",
-        "department": "Transportation and Public Facilities",
-        "category": "Procurement",
-        "published": "2026-12-07",
-        "terms": [
-          "artificial intelligence"
-        ],
-        "first_seen": "2026-12-07",
-        "coverage": []
-      }
-    ],
+    "notices": [],
     "payments": []
   }
 }

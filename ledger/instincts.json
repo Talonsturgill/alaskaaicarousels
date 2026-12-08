@@ -3188,6 +3188,30 @@
       "evidence": "No.134 06 craft cycle: wrapping hatch on the posts read as mesh to the scorer; the flat-filled cyan instrument read as clip art",
       "confidence": 0.55,
       "last_confirmed": "2026-12-06"
+    },
+    {
+      "id": "painted-scene-needs-modelled-focal-not-flat-blocks",
+      "learned": "2026-12-07",
+      "instinct": "A PAINTED SCENE INSIDE A PBR DECK READS AS CLIP ART UNLESS ITS FOCAL OBJECT IS MODELLED; give the focal a lit flank and a lee, glow that blooms, and reflections that wobble and fade, never stacked flat rectangles and bar reflections.",
+      "evidence": "No.135 slide 04: the flat ferry and uniform runnels held art at 7 while the GPU frames carried it",
+      "confidence": 0.5,
+      "last_confirmed": "2026-12-07"
+    },
+    {
+      "id": "bookend-needs-a-new-camera",
+      "learned": "2026-12-07",
+      "instinct": "A BOOKEND IN THE SAME MATERIAL MUST CHANGE CAMERA AND LIGHT; the same pose and crop as the cover reads as the cover repeated, not as a landing.",
+      "evidence": "No.135 07: the first GPU close copied 01's camera and the flow critic read it as reuse; a near top-down camera in a tight 2700K pool fixed it",
+      "confidence": 0.5,
+      "last_confirmed": "2026-12-07"
+    },
+    {
+      "id": "dark-vinyl-needs-a-placed-sheen-light",
+      "learned": "2026-12-07",
+      "instinct": "A DARK GLOSSY COVER RENDERS AS A BLACK SLAB UNTIL A SOFT LIGHT SITS ON ITS MIRROR LINE FROM THE CAMERA; place one behind the object so the top face carries a ramp.",
+      "evidence": "No.135 01: one warm point light behind the binder gave the vinyl cover its lit far corner",
+      "confidence": 0.5,
+      "last_confirmed": "2026-12-07"
     }
   ]
 }

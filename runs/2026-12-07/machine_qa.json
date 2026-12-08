@@ -1,0 +1,88 @@
+{
+  "slides": [
+    {
+      "file": "slide-01.html",
+      "fails": [],
+      "warns": [],
+      "contacts": [
+        "'the closed binder on the lit bench': shadow L* 12.7 vs ground L* 61.8, dL 49.1 at 432w"
+      ],
+      "fits": [
+        "hl '15 training subjectson a DOT&PF list.One nam' fits 3/3 lines at 127.5px"
+      ]
+    },
+    {
+      "file": "slide-02.html",
+      "fails": [],
+      "warns": [],
+      "fits": [
+        "hl 'Data Analytics, Artificial Intelligence, and' fits 3/3 lines at 85.5px"
+      ]
+    },
+    {
+      "file": "slide-03.html",
+      "fails": [],
+      "warns": [
+        "low contrast ~2.0 on '1' (est.)",
+        "worst-point contrast 1.8 on '1' (box mean 2.0) -- below the rubric's 4.5 line somewhere along the run of the text",
+        "worst-point contrast 4.1 on '2' (box mean 4.5) -- below the rubric's 4.5 line somewhere along the run of the text",
+        "worst-point contrast 3.8 on '9' (box mean 4.1) -- below the rubric's 4.5 line somewhere along the run of the text",
+        "worst-point contrast 3.8 on 'Data Analytics, Artificial Intelligence,' (box mean 9.7) -- below the rubric's 4.5 line somewhere along the run of the text",
+        "worst-point contrast 4.4 on '14' (box mean 4.8) -- below the rubric's 4.5 line somewhere along the run of the text",
+        "worst-point contrast 4.3 on '15' (box mean 4.6) -- below the rubric's 4.5 line somewhere along the run of the text"
+      ]
+    },
+    {
+      "file": "slide-04.html",
+      "fails": [],
+      "warns": [],
+      "fits": [
+        "hl 'The notice is filedunder the Southcoast Regi' fits 2/2 lines at 83.5px"
+      ]
+    },
+    {
+      "file": "slide-05.html",
+      "fails": [],
+      "warns": [
+        "contact shadow: 'the envelope on the lit bench': shadow L* 4.7 vs ground L* 10.5, dL 5.9 at 432w -- under the 8.0 L* comfort band; it reads, barely -- and the declaration is aimed off the cast: the nearest band of dark rows over this object's own x span is y 1188-1195 (L* 1.6, dL 8.9 against the same ground) while the declaration points at y 1224-1234, which is 29 px clear of it. Move the band onto the cast, or move the cast under the object; darkening the shadow is the wrong fix here and it ends in a black bar"
+      ]
+    },
+    {
+      "file": "slide-06.html",
+      "fails": [],
+      "warns": []
+    },
+    {
+      "file": "slide-07.html",
+      "fails": [],
+      "warns": [
+        "ragged display line: line 1 of 4 in 'If you ran the department's training, which ' ends 'the' -- an article, conjunction or preposition left hanging at the line end. It reads at 99.5px, so the break is the first thing a feed sees. Author the break with <br> before 'department's' (AK.fitText honours an authored <br> and soft-wraps everything else), or shorten the line"
+      ],
+      "contacts": [
+        "'tab 9 of the closed binder on the lit bench': shadow L* 4.1 vs ground L* 50.9, dL 46.9 at 432w"
+      ],
+      "fits": [
+        "hl 'If you ran the department's training, which ' fits 4/4 lines at 99.5px"
+      ]
+    }
+  ],
+  "fails": 0,
+  "warns": 9,
+  "verdict": "WARN",
+  "reuse": {
+    "limit": 3,
+    "recorded": 7,
+    "helpers": [
+      {
+        "call": "AKPOST.reserve",
+        "slides": [
+          1,
+          2,
+          3,
+          7
+        ]
+      }
+    ],
+    "functions": []
+  }
+}

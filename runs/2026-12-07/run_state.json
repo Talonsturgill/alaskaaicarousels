@@ -1,0 +1,27 @@
+{
+ "run_date": "2026-12-07",
+ "carousel_no": 135,
+ "effort": "medium",
+ "date_note": "UTC date 2026-12-08 at wake 06:05Z; Anchorage date 2026-12-07 reads CLEAR, run date is the Anchorage date.",
+ "phases": {
+  "wake": "done: plan.md",
+  "craft_refresh": "done: nothing new (1 search)",
+  "research": "done: scouts/*.json",
+  "claims": "done: claims.json",
+  "docket": "done: 11 items refreshed",
+  "gas_watch": "done: gaswatch_health.json, cron_health.json (FAIL, upstream CINGSA cell)",
+  "selection": "done: selection.md, candidates.json, freshness.json",
+  "directors_room": "done: storyboard.md",
+  "copy": "done: copy.json, caption.txt",
+  "art_build": "done: slides/",
+  "pixel_review": "done: 4 pixel critics, round 2 repairs",
+  "flow_review": "done: flow critic, round 2 repairs",
+  "assemble": "done: final/",
+  "scoring": "done: score_report.json 8.35, craft cycle art 6 to 7",
+  "ship": "done: runs/2026-12-07, docs rebuilt, ledgers appended",
+  "upgrade": "done: weekly pass c828ebf72 (3 fixes, 1 escalation)",
+  "gmail": "pending",
+  "retro": "pending"
+ },
+ "revision_rounds": 2
+}
