@@ -667,6 +667,14 @@ def main(argv=None):
     now = parse_time(getattr(a, "now", None)) or datetime.now(timezone.utc)
 
     if a.cmd == "plan":
+        # A velocity firing's Phase 0. Name the run and bring back paid Gemini output an earlier
+        # run never published, to reuse before paying again (owner, December 8th, 2026).
+        try:
+            sys.path.insert(0, str(REPO / "scripts"))
+            import paid_outputs
+            paid_outputs.start()
+        except Exception as exc:  # noqa: BLE001
+            print(f"velocity: paid_outputs start failed ({exc}); carrying on.", file=sys.stderr)
         print(json.dumps(plan(now), indent=1))
         return 0
     if a.cmd in ("brief", "check"):

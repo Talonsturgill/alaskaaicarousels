@@ -35,6 +35,12 @@ never takes trapsoul; platform "linkedin" takes only POLISHED lanes.
 
 `sample` makes one 30-second clip with Lyria 3 Clip ($0.04) and never touches a pipeline.
 
+Paid output is never thrown away (owner, December 8th, 2026: "Don't you ever burn money and
+receive no output"). Every call passes scripts/paid_outputs.py first (no video model, and no paid
+call while an earlier paid output is unkept); the MP3 is written and kept on the paid-assets
+branch the moment Lyria returns it, before its length is checked or another model is tried. A
+402 or 403 (billing, quota or key) stops every model at once, no retry.
+
 The film (Talonsturgill/alaska-ai-weekly) keeps its own MacLeod pick through scripts/get_music.py.
 """
 from __future__ import annotations
@@ -53,6 +59,9 @@ from datetime import date
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(REPO / "scripts"))
+import paid_outputs  # noqa: E402  every paid output is kept before the next paid call
+
 CONFIG = REPO / "config" / "facebook_music.json"
 ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/interactions"
 # Lyria 3 Pro is the documented full-song model ($0.08 a song on the paid tier, read 2026-12-06);
@@ -171,16 +180,44 @@ def seconds_of(path: Path) -> float:
         return 0.0
 
 
+class StopSpending(RuntimeError):
+    """Billing, quota or key refused (402, 403), a refused model, or an unkept paid output.
+    Another model or another try would only be another paid attempt, so nothing more is tried."""
+
+
 def call_lyria(model: str, text: str, key: str, timeout: int = 300) -> bytes:
-    body = json.dumps({"model": model, "input": text}).encode()
-    req = urllib.request.Request(ENDPOINT, data=body, method="POST", headers={
+    """One paid Lyria request, no retry here. The real network path: it reports the paid bytes."""
+    payload = {"model": model, "input": text}
+    try:
+        paid_outputs.refuse_request(ENDPOINT, payload)
+        paid_outputs.may_spend(model)      # no video model, and nothing paid may be left unkept
+    except (paid_outputs.Refused, paid_outputs.NotSaved) as exc:
+        raise StopSpending(str(exc)) from exc
+    req = urllib.request.Request(ENDPOINT, data=json.dumps(payload).encode(), method="POST", headers={
         "Content-Type": "application/json", "x-goog-api-key": key})
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        data = json.loads(resp.read().decode())
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            data = json.loads(resp.read().decode())
+    except urllib.error.HTTPError as exc:
+        if exc.code in (402, 403):
+            raise StopSpending(f"HTTP {exc.code} from {model}, no retry") from None
+        raise
     found = find_audio(data)
     if not found:
         raise ValueError("the response carried no audio")
-    return base64.b64decode(found[0])
+    audio = base64.b64decode(found[0])
+    paid_outputs.paid(model)               # paid audio is in hand: it is kept before the next call
+    return audio
+
+
+def write_kept(out: Path, audio: bytes, model: str) -> None:
+    """Write the paid bytes and keep them on the paid-assets branch before anything else."""
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_bytes(audio)
+    try:
+        paid_outputs.keep(out, "music", model)
+    except paid_outputs.NotSaved as exc:
+        raise StopSpending(str(exc)) from exc
 
 
 def make(key: str, seconds: float, out: Path, mood: str | None = None,
@@ -201,17 +238,21 @@ def make(key: str, seconds: float, out: Path, mood: str | None = None,
         return record
     text = prompt(lane, seconds)
     errors = []
-    for model in ([env["FB_MUSIC_MODEL"]] if env.get("FB_MUSIC_MODEL") else []) + list(MODELS):
+    # At most three paid attempts: the override, then the two documented models, one try each.
+    for model in list(dict.fromkeys(([env["FB_MUSIC_MODEL"]] if env.get("FB_MUSIC_MODEL") else [])
+                                    + list(MODELS)))[:3]:
         try:
             audio = caller(model, text, api_key)
+            write_kept(out, audio, model)
+        except StopSpending as e:
+            errors.append(f"{model}: {str(e)[:160]}")
+            break
         except (urllib.error.URLError, urllib.error.HTTPError, ValueError, OSError) as e:
             errors.append(f"{model}: {str(e)[:160]}")
             continue
-        out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_bytes(audio)
         got = seconds_of(out)
         if got < 15:
-            errors.append(f"{model}: audio was {got:.1f}s")
+            errors.append(f"{model}: audio was {got:.1f}s (kept on the paid-assets branch)")
             out.unlink(missing_ok=True)
             continue
         record.update(source="lyria", model=model, path=str(out), seconds=round(got, 2),
@@ -231,9 +272,11 @@ def sample(lane: str, out: Path, extra: str = "", caller=call_lyria, env: dict |
     if not api_key:
         raise SystemExit("fb_music: no GEMINI_API_KEY in the environment")
     text = LANES[lane] + (" " + extra.strip() if extra.strip() else "") + " " + COMMON.format(seconds=30)
-    audio = caller(CLIP_MODEL, text, api_key)
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_bytes(audio)
+    try:
+        audio = caller(CLIP_MODEL, text, api_key)
+        write_kept(out, audio, CLIP_MODEL)
+    except StopSpending as exc:
+        raise SystemExit(f"fb_music: {exc}") from None
     got = seconds_of(out)
     if got < 10:
         raise SystemExit(f"fb_music: the sample came back {got:.1f}s long")
@@ -294,6 +337,18 @@ def self_test() -> int:
         bad = make("2026-12-06:deck", 80, Path(td) / "bad.mp3", cfg={"lyria": True},
                    env={"GEMINI_API_KEY": "k"}, caller=short)
         assert bad["source"] == "none" and "lyria failed" in bad["why"], bad
+        tried = []
+        def billing(model, text, key):
+            tried.append(model)
+            raise StopSpending("HTTP 403, no retry")
+        stop = make("2026-12-06:deck", 80, Path(td) / "stop.mp3", cfg={"lyria": True},
+                    env={"GEMINI_API_KEY": "k"}, caller=billing)
+        assert stop["source"] == "none" and tried == [MODELS[0]], (stop, tried)
+        try:
+            paid_outputs.refuse_request(ENDPOINT, {"model": "veo-3.1-generate-preview", "input": "x"})
+            raise AssertionError("a video model reached the Lyria endpoint")
+        except paid_outputs.Refused:
+            pass
         one = sample("pop_dance", Path(td) / "s.mp3", "light hip hop groove", env={"GEMINI_API_KEY": "k"},
                      caller=lambda m, t, k: (m == CLIP_MODEL and "light hip hop groove" in t
                                              and base64.b64decode(find_audio(payload)[0])))

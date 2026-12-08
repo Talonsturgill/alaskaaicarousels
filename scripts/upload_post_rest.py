@@ -1636,6 +1636,10 @@ def main():
             print(canonical({'http_status': status, 'response': response}))
             return 0 if 200 <= status < 300 else 2
         result = upload(json.loads(Path(args.manifest).read_text()), args.receipt_dir, args.dry_run)
+        if result.get('state') == 'ACCEPTED':
+            # This run published: its paid Gemini outputs shipped (owner, December 8th, 2026).
+            import paid_outputs
+            paid_outputs.count_published()
         print(canonical(result))
         return 0 if result['state'] == 'DRY_RUN' else 3  # 3 = reconciliation required, not publication success
     except (ValueError, OSError, RuntimeError, subprocess.TimeoutExpired) as error:

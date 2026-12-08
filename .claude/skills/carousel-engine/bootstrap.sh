@@ -93,6 +93,11 @@ if ls /opt/pw-browsers/chromium*/chrome-linux/chrome >/dev/null 2>&1 || \
 else
   echo "WARNING: no chromium found under /opt/pw-browsers — render.py may fail" >&2
 fi
+# Paid Gemini outputs (owner, December 8th, 2026: "Don't you ever burn money and receive no
+# output"). Name this run so every process shares one paid ledger, and bring back what an earlier
+# run paid for and never published (out/paid/carried/) to reuse before paying for anything new.
+python3 scripts/paid_outputs.py start || echo "WARNING: paid_outputs start failed" >&2
+
 echo "bootstrap complete"
 
 # Local permission mirror. The enforceable rules live in the TRACKED
