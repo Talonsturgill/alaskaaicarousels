@@ -236,6 +236,12 @@ class RestTests(unittest.TestCase):
                 return [{'identity': {'edition_id': '2026-11-10', 'platform': 'instagram'},
                          'result': {'job_id': 'a' * 32}}]
 
+        class Lost(MemoryState):
+            def records(self, edition_id=None):
+                rows = [{'identity': {'edition_id': '2026-11-10', 'platform': 'instagram'}, 'result': {}}]
+                return rows + ([] if edition_id else [
+                    {'identity': {'edition_id': '2026-11-09', 'platform': 'instagram'}, 'result': {'job_id': 'c' * 32}}])
+
         def sender(queued):
             calls = []
             def send(route, *args, **kwargs):
@@ -259,6 +265,16 @@ class RestTests(unittest.TestCase):
             send, calls = sender([])
             result = rest.upload(self.recut(), d, send=send, state_store=State())
             self.assertEqual(result['recut']['replaces'], ['a' * 32])
+        # A claim whose answer was lost may name its job, never another edition's.
+        with tempfile.TemporaryDirectory() as d:
+            send, calls = sender([])
+            self.assertEqual(rest.upload(self.recut(), d, send=send, state_store=Lost())['recut']['replaces'], ['a' * 32])
+        with tempfile.TemporaryDirectory() as d:
+            send, calls = sender([])
+            theirs = self.recut()
+            theirs['recut']['replaces'] = ['c' * 32]
+            with self.assertRaises(ValueError):
+                rest.upload(theirs, d, send=send, state_store=Lost())
 
     def test_film_facebook_stays_full_video(self):
         _, fields, _, _ = rest.build(manifest('facebook', 'video', repo='alaska-ai-weekly'))

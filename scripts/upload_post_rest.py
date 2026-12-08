@@ -759,10 +759,16 @@ def recut_check(manifest, store, send):
     """The stills a recut replaces were this edition's own claims on this platform and are gone
     from the schedule. Raises otherwise, before anything is claimed or sent."""
     replaces = set(manifest['recut']['replaces'])
-    own = {(entry.get('result') or {}).get('job_id') for entry in store.records(manifest['edition_id'])
-           if entry['identity']['platform'] == manifest['platform']}
-    require(replaces <= own, 'recut replaces %s, which are not this edition\'s own %s posts'
-            % (sorted(replaces - own), manifest['platform']))
+    mine = [entry for entry in store.records(manifest['edition_id'])
+            if entry['identity']['platform'] == manifest['platform']]
+    own = {(entry.get('result') or {}).get('job_id') for entry in mine}
+    # A claim whose provider answer was lost (UNKNOWN, no job id) may name its job only when no
+    # other delivery anywhere in the state holds that job.
+    lost = any(not (entry.get('result') or {}).get('job_id') for entry in mine)
+    taken = {(entry.get('result') or {}).get('job_id') for entry in store.records()} - own
+    strays = {job for job in replaces - own if not lost or job in taken}
+    require(not strays, 'recut replaces %s, which are not this edition\'s own %s posts'
+            % (sorted(strays), manifest['platform']))
     response = send('/uploadposts/schedule')
     require(isinstance(response, tuple) and 200 <= response[0] < 300, 'recut needs a readable schedule')
     queued = {item.get('job_id') for item in response_rows(response, 'scheduled_posts')}
