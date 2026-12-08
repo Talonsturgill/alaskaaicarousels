@@ -1,0 +1,40 @@
+{
+  "ok": true,
+  "voice": "Sulafat",
+  "models": [
+    "gemini-3.1-flash-tts-preview"
+  ],
+  "seconds": 39.59,
+  "takes": [
+    {
+      "line": "Three kinds of data, one mineral map of Nail Ridge, and not one labeled sample to train on.",
+      "file": "2dadccaf568af94311fa.wav",
+      "seconds": 6.56,
+      "model": "gemini-3.1-flash-tts-preview"
+    },
+    {
+      "line": "A University of Alaska Fairbanks team and the state geological survey posted the study December fourth.",
+      "file": "c3d5d1bb1ec696ca741d.wav",
+      "seconds": 7.1,
+      "model": "gemini-3.1-flash-tts-preview"
+    },
+    {
+      "line": "It fuses airborne hyperspectral imagery, the Alaska state geological map and geophysical data in one unsupervised deep learning model.",
+      "file": "af716255a7720ecdab2c.wav",
+      "seconds": 9.83,
+      "model": "gemini-3.1-flash-tts-preview"
+    },
+    {
+      "line": "Each source gets its own encoder, then an attention step joins them and the model estimates mineral abundance.",
+      "file": "a9747f5e68e2aac03628.wav",
+      "seconds": 7.82,
+      "model": "gemini-3.1-flash-tts-preview"
+    },
+    {
+      "line": "The authors pitch it for Alaska's huge survey areas with little ground truth. It is a preprint, not yet a journal article.",
+      "file": "2419169f3738b9c235bf.wav",
+      "seconds": 8.28,
+      "model": "gemini-3.1-flash-tts-preview"
+    }
+  ]
+}
