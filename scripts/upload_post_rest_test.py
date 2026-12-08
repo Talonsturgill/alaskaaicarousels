@@ -580,6 +580,17 @@ class RestTests(unittest.TestCase):
             with self.assertRaises(RuntimeError): rest.transport('/uploadposts/users')
 
 
+class GuardFieldsTests(unittest.TestCase):
+    def test_alert_ask_is_not_a_story_signal(self):
+        # No.135: the helper's own ALERT ask matched an unrelated Friday post as a repeat.
+        fields = {'title': 'Line 9 of 15 names AI.\n\n' + rest.ALERT_ASK, 'privacy': 1}
+        out = rest.guard_fields(fields)
+        self.assertNotIn('ALERT', out['title'])
+        self.assertEqual(out['title'], 'Line 9 of 15 names AI.')
+        self.assertEqual(out['privacy'], 1)
+        self.assertIn(rest.ALERT_ASK, fields['title'])  # the post itself keeps the ask
+
+
 class XProbeTests(unittest.TestCase):
     def test_missing_ffprobe_refuses_cleanly(self):
         with patch.object(rest.subprocess, 'run', side_effect=FileNotFoundError('ffprobe')):

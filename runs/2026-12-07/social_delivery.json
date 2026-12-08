@@ -1,0 +1,95 @@
+{
+ "edition_id": "2026-12-07",
+ "reel": "NOT RENDERED: deck_reel.py exit 3, Gemini TTS HTTP 402 Payment Required on every model (prepayment credits depleted). Photos posted in place of the Reel on Facebook, Instagram and TikTok with fallback no_voice; YouTube skipped.",
+ "deck_format": {
+  "facebook": "video -> photos (no_voice)",
+  "instagram": "video -> photos (no_voice)",
+  "youtube": "video -> SKIPPED (no_voice)",
+  "tiktok": "video -> photos (no_voice)",
+  "linkedin": "document"
+ },
+ "alert": {
+  "kind": "deadline",
+  "date": "2026-12-18",
+  "telegram": "first, published"
+ },
+ "alert_ask": "Tuesday: the helper added ALERT_ASK to the Instagram caption",
+ "x_series": {
+  "x1": "SKIPPED, X budget: 8 Alaska X posts already in the rolling 24 hours at the slots",
+  "x2": "SKIPPED, X budget",
+  "x3": "SKIPPED, X budget"
+ },
+ "story_guard": "Instagram was first refused as a REPEAT of 2026-12-04: the only shared signals were the helper's own ALERT_ASK sentence. Fixed in upload_post_rest.guard_fields (the guard reads the copy without the helper's boilerplate), regression test added, then posted clear.",
+ "stories": "NOT_APPLICABLE",
+ "discord": "NOT_CONNECTED, no Discord account on profile alaska_ai",
+ "pinterest": {
+  "board": "routed by subject by the helper",
+  "pin": "runs/2026-12-07/pinterest/pin-01.jpg"
+ },
+ "deliveries": [
+  {
+   "destination": "telegram",
+   "state": "PUBLISHED",
+   "scheduled_utc": "2026-12-08T07:59:35Z",
+   "alaska": "Sun 10:59 PM (alert, posted at once)",
+   "job_id": "7900fa3797674dd29f5612508d7897a1",
+   "url": "https://t.me/alaskaaihq/82"
+  },
+  {
+   "destination": "threads",
+   "state": "SCHEDULED",
+   "scheduled_utc": "2026-12-08T17:00:00Z",
+   "alaska": "Tue 8:00 AM",
+   "job_id": "ae5c55674f774cef8c52140cf4bad034"
+  },
+  {
+   "destination": "linkedin",
+   "state": "SCHEDULED",
+   "scheduled_utc": "2026-12-08T20:30:00Z",
+   "alaska": "Tue 11:30 AM",
+   "job_id": "eae3786013e148098b5236261fa403af"
+  },
+  {
+   "destination": "x",
+   "state": "SCHEDULED",
+   "scheduled_utc": "2026-12-08T21:00:00Z",
+   "alaska": "Tue noon (anchor, segment 0)",
+   "job_id": "07e00eff15eb4291bab5a1e3a9aa2e52"
+  },
+  {
+   "destination": "instagram",
+   "state": "SCHEDULED",
+   "scheduled_utc": "2026-12-09T02:00:00Z",
+   "alaska": "Tue 5:00 PM (photos, fallback no_voice, ALERT ask added by the helper)",
+   "job_id": "c892861c01e743b68eef2cbef6bc6239"
+  },
+  {
+   "destination": "pinterest",
+   "state": "SCHEDULED",
+   "scheduled_utc": "2026-12-09T03:00:00Z",
+   "alaska": "Tue 6:00 PM",
+   "job_id": "6c560f9b6bab49c8ad69d4f8195dbb5f"
+  },
+  {
+   "destination": "tiktok",
+   "state": "SCHEDULED",
+   "scheduled_utc": "2026-12-09T04:00:00Z",
+   "alaska": "Tue 7:00 PM (photos, fallback no_voice)",
+   "job_id": "682b54854cf6481d9e1c53cdb3fe3c02"
+  },
+  {
+   "destination": "facebook",
+   "state": "SCHEDULED",
+   "scheduled_utc": "2026-12-09T04:00:00Z",
+   "alaska": "Tue 7:00 PM (photos, fallback no_voice)",
+   "job_id": "ce387f03b85249bcbfc21c593aeea937"
+  },
+  {
+   "destination": "bluesky",
+   "state": "SCHEDULED",
+   "scheduled_utc": "2026-12-09T05:00:00Z",
+   "alaska": "Tue 8:00 PM",
+   "job_id": "8f14e38339794f14a251941154c1628f"
+  }
+ ]
+}
