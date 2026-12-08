@@ -20,12 +20,19 @@ class BeatWeightTests(unittest.TestCase):
     def test_weights_come_from_the_live_scorecard_not_constants(self):
         card = json.loads(bw.SCORECARD.read_text())
         live = card['overall']['beat']
+        follows = {b: r for b, r in ((card.get('follows') or {}).get('levers') or {}).get('beat', {}).items()
+                   if r['n'] >= 3} if (card.get('follows') or {}).get('total', 0) >= bw.MIN_FOLLOWS else {}
         table = bw.weights()
         for beat, row in live.items():
-            self.assertEqual(table[beat]['lift'], row['weighted_lift'])
-        # Move the scorecard and the weights move with it.
+            if beat in follows:     # follows outrank views (December 8th, 2026)
+                self.assertEqual(table[beat]['lift'], follows[beat]['lift'])
+                self.assertEqual(table[beat]['basis'], 'follows')
+            else:
+                self.assertEqual(table[beat]['lift'], row['weighted_lift'])
+        # Move the view scorecard and the view weights move with it.
         flipped = {'overall': {'beat': {b: {'n': r['n'], 'weighted_lift': 1 / r['weighted_lift']}
                                         for b, r in live.items()}}}
+        table = bw.weights({'overall': card['overall']})
         moved = bw.weights(flipped)
         for beat in live:
             if table[beat]['bonus']:

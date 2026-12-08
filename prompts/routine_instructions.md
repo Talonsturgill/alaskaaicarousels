@@ -2049,21 +2049,33 @@ python3 scripts/view_tracker.py score
 Network secret as the posting helper. It catalogs every Alaska post (platform, format, lane, beat,
 hook style, caption length, Alaska time of day) in `ledger/views/posts.json` and appends dated view
 snapshots to `ledger/views/snapshots.jsonl`. It reads stored copies first and spends live reads
-only on posts that crossed a 1, 3, 7 or 21 day checkpoint, at most 80 a run and 6 on X, because X
-reads share the account's daily X allowance with X posting. A BLOCKED line means Upload-Post could
+only on posts that crossed a 1, 3, 7 or 21 day checkpoint, at most 80 a run and none on X, because
+X reads share the account's daily X allowance with X posting. It also keeps each post's follows
+(TikTok's new_followers, Instagram's follows) and reads Facebook's daily new Page follows from
+Meta once a run into `ledger/views/follows_daily.json`, because Facebook counts follows per Page
+and not per post. A BLOCKED line means Upload-Post could
 not be read: carry on and score from the stored history. `score` projects each post to its 7 day
 views, divides by its platform's median (a lift of 1.0 is a typical post), writes
 `ledger/views/scorecard.json` and the public `docs/views.json` (alaskaaihq.com/views.json, which
 the film routine in alaska-ai-weekly reads), and prints the VIEW SCORECARD block. Keep that block
 in context for the rest of the run and commit both ledger files and docs/views.json with the run.
 
+FOLLOWS COME FIRST (owner's growth ask, December 8th, 2026). Growth is followers, and views alone
+pointed the wrong way: on the December 8th read, about 40 follows came in 30 days across TikTok,
+Facebook and Instagram, mostly from three posts, and the beats the view table weighed down
+(government policy 0.28, business 0.34) earned about 15 of them. So the block opens with a
+FOLLOWS line, the follows table by beat, format and hook, and the posts that earned follows.
+Facebook's share is an estimate (each day's Page follows shared among the posts of that day and
+the two before, by views) and the block says so. Instagram has earned no per-post follows yet.
+
 How the block steers the run. It is an input to choices the run already makes, never a gate and
 never a reason to bend a fact, a source, a house rule, a platform norm or the posting windows:
 
 1. Phase 4 story selection. Among candidates that pass every editorial and dedupe gate, a
-   candidate in a winning beat on the platforms that carry most of the views breaks a tie, and a
-   losing beat needs a clearly stronger story to win. Impact on Alaskans still ranks first.
-   `scripts/beat_weight.py` turns this into a number (PHASE 4, BEAT WEIGHT).
+   candidate in a beat that earns follows breaks a tie, and a beat that earns few needs a clearly
+   stronger story to win. Impact on Alaskans still ranks first. `scripts/beat_weight.py` turns
+   this into a number (PHASE 4, BEAT WEIGHT): it weighs beats by follows once the scorecard counts
+   10 or more, and by views for a beat with fewer than 3 posts measured for follows.
 2. Phase 5 and 6 cover line, first caption line and caption length. The opening is number first
    on every run (owner, December 6th, see the top of this file), and the code refuses anything
    else on Facebook, Instagram, TikTok, X, Threads, LinkedIn and Bluesky, so hook style is no
@@ -2077,7 +2089,7 @@ never a reason to bend a fact, a source, a house rule, a platform norm or the po
    `{"mode": "explore|exploit", "beat": "...", "hook": "...", "length": "...", "lever_tried": "...",
    "why": "one sentence"}`. Later scorecards measure whether the call paid off.
 5. Carry the VIEW SCORECARD block in the Gmail draft (Phase 13) and one line in the Phase 14
-   summary: the top platform's winner and today's call.
+   summary: the follows count, the beat that earns the most follows and today's call.
 6. Format and timing are slower levers. Phase 12 reads `ledger/views/scorecard.json` on its weekly
    upgrade: when a format or a time of day on one platform has lost (lift 0.7 or lower) over at
    least 6 posts in two consecutive weekly reads, it may change that platform's format or move its
