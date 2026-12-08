@@ -1,0 +1,40 @@
+{
+  "ok": true,
+  "voice": "Sulafat",
+  "models": [
+    "gemini-3.1-flash-tts-preview"
+  ],
+  "seconds": 41.59,
+  "takes": [
+    {
+      "line": "Thirteen explosive eruptions in four months at Shishaldin Volcano in 2023, and the warning signs started months earlier.",
+      "file": "9351fdced8b4de31eba3.wav",
+      "seconds": 8.71,
+      "model": "gemini-3.1-flash-tts-preview"
+    },
+    {
+      "line": "A paper published December fourth in the Bulletin of Volcanology ran a machine learning model over the volcano's seismic record.",
+      "file": "437ce6e4c0a8cb57e355.wav",
+      "seconds": 8.4,
+      "model": "gemini-3.1-flash-tts-preview"
+    },
+    {
+      "line": "It sorted two minute slices of that record into seven classes, from tremor to explosions and earthquakes.",
+      "file": "49e013c894f6c86d3eab.wav",
+      "seconds": 7.58,
+      "model": "gemini-3.1-flash-tts-preview"
+    },
+    {
+      "line": "It found subtle tremor building months before the first blast on July fourteenth, 2023.",
+      "file": "70d6379b09088ce4a36a.wav",
+      "seconds": 6.5,
+      "model": "gemini-3.1-flash-tts-preview"
+    },
+    {
+      "line": "That steady build helped the Alaska Volcano Observatory forecast some of the eruptions, which threw ash past fourteen kilometers high over Unimak Island.",
+      "file": "c30a699592610f704dec.wav",
+      "seconds": 10.4,
+      "model": "gemini-3.1-flash-tts-preview"
+    }
+  ]
+}
