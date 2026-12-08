@@ -72,10 +72,33 @@
     "tells Claude Code to add none, in a cloud session or routine on this",
     "repository alone. A session with several repositories ignores it. The",
     "object form is on purpose: `attribution: false` needs v2.1.281, and an",
-    "older CLI skips this whole file over it, permissions and all."
+    "older CLI skips this whole file over it, permissions and all.",
+    "",
+    "THE PUBLISH GUARD HOOKS (owner, 2026-12-07). Every Upload-Post publish or",
+    "edit tool call runs scripts/mcp_publish_guard.py first. It works out the",
+    "text each platform will really publish from the exact arguments and runs",
+    "the caption gate on that text, so a one-off post sent through the MCP tools",
+    "can no longer skip the gate that upload_post_rest.build() runs. It exists",
+    "because on December 7th LinkedIn, Facebook and Telegram published a one",
+    "line title while the full captions sat in ignored overrides. It only acts",
+    "on the alaska_ai profile and fails closed on a publish."
   ],
   "effortLevel": "high",
   "attribution": {"commit": "", "pr": "", "sessionUrl": false},
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "mcp__Upload-Post__upload_photos|mcp__Upload-Post__upload_video|mcp__Upload-Post__upload_document|mcp__Upload-Post__upload_text|mcp__Upload-Post__edit_post|mcp__Upload-Post__edit_scheduled",
+        "hooks": [{"type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR\"/scripts/mcp_publish_guard.py pre", "timeout": 30}]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "mcp__Upload-Post__upload_photos|mcp__Upload-Post__upload_video|mcp__Upload-Post__upload_document|mcp__Upload-Post__upload_text",
+        "hooks": [{"type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR\"/scripts/mcp_publish_guard.py post", "timeout": 30}]
+      }
+    ]
+  },
   "permissions": {
     "allow": [
       "Write(out/**)",

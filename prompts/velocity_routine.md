@@ -19,6 +19,65 @@ morning, midday and late afternoon.
 `scripts/velocity.py` holds the guarantees: edition ids, what is already told, the copy rules, the
 live X count and the ledger. A refusal from it is a fix-and-retry, never a reason to edit it.
 
+## THE BAR (owner, December 7th, 2026)
+
+His words on the call, after the three catch-up posts of that afternoon: "I want every single post
+that you do, I don't care if it's big or small... it has to be just brilliantly polished, it can't
+just be slop." On how the velocity posts looked: "very like slideshowy, instead of like
+illustrative", while the daily film "is like pure illustration of like the actual story". On doing
+several at once: "when I give you tasks that include doing multiple posts... your quality drops
+like 50%." And on LinkedIn, after a reader commented that people cover data centers "without just
+doing AI videos": "if you make videos that just have like AI tells and you don't go the extra mile
+for quality, people will fall back on saying, oh, this is AI slop... I'm namely focused on LinkedIn
+because that's our hero platform."
+
+So every velocity post gets the depth of a single hero post, and three in a night never means a
+third of the care each.
+
+- **One agent per post.** Each story gets its own art agent (the film or the art) and its own copy
+  agent (every platform's caption), started for that story alone and briefed with its claims.json,
+  this section and THE AI TELLS below. The three stories run side by side, never one agent making
+  all three. Record both agents' ids in `post.json` as `made_by`.
+- **LinkedIn first.** The LinkedIn caption is a reported post, at least 800 characters in three or
+  more paragraphs: the number, what it means for Alaska, who decides and when, the AI element, and
+  the next date. `velocity.py copy-check` refuses less, and refuses one caption pasted on two
+  platforms.
+- **Facts checked by research, not memory.** Every number, name and date on screen, in the voice and
+  in every caption is in claims.json with its source text (Phase 2). The art agent and copy agent
+  read claims.json, never each other's drafts, so a slip in one never spreads.
+- **Read back every copy.** After a publish or a schedule, read each platform's caption back from
+  the provider (PHASE 13.8 `caption_audit.py run` for helper posts, `get_media` and
+  `python3 scripts/mcp_publish_guard.py readback <platform> <file>` for anything sent another way)
+  and record `"readback": {"<platform>": "ok"}` for every platform. `velocity.py record` refuses a
+  post without it.
+
+### THE AI TELLS
+
+What makes a reader say "AI video". The film or art is reviewed for each one on its rendered frames
+by a `pixel-critic` that did not make it, and the review is saved as
+`out/velocity/<edition>/film_review.json`, `{"checks": {"<name>": "pass" | "fail", ...}, "notes"}`.
+A fail is a work order: fix the scene and review again. `velocity.py record` refuses anything but a
+pass on every one (`n/a` only for the three motion and voice checks on still art). The names and
+their test are `AI_TELLS` in `scripts/velocity.py`:
+
+- `story_specific`: every scene draws this story's own place, thing, document or number, never a
+  stand-in that could front any story (a server rack for every data center story is the classic).
+- `no_slideshow`: every scene is staged motion with a purpose. No still held under a pan or zoom, no
+  text card read aloud.
+- `clean_lettering`: every letter is real, spelled right, readable at phone size, never mirrored or
+  warped, and never an invented logo or sign.
+- `no_generic_people`: a person on screen is drawn for this story with a job to do, never a stock or
+  uncanny face, hand or crowd.
+- `true_geography`: maps, places, distances and directions match the claims.
+- `numbers_match`: every on-screen number matches the narration and claims.json.
+- `voice_natural`: every name in the narrator's `heard` list is said right and the read sounds like
+  a person.
+- `captions_earned`: the words on screen add to the voice, never the narration pasted in blocks.
+- `linkedin_frame`: the LinkedIn square was checked at feed size and its first frame reads as a
+  still.
+- `polish`: a stranger scrolling LinkedIn would stop, would not call it AI slop, and it stands beside
+  the brand's daily film.
+
 ## The rules that make this lane safe to run alone
 
 1. **Fresh and Alaska AI.** Each post is a real, recent Alaska story with an AI element (AI built,
@@ -32,8 +91,10 @@ live X count and the ledger. A refusal from it is a fix-and-retry, never a reaso
 3. **Every fact verified.** Every number, name and date in every caption, slide, frame and spoken
    line is a claim with its source and verbatim text, checked by `claims_check.py`. A story that
    can't be verified is dropped, never softened into a guess.
-4. **The best format per story.** A produced Reel, standalone hero art, or slides only when slides
-   truly win (a sequence the story needs, five or more numbers that build). Never slides by default.
+4. **An illustrated film per story (owner, December 7th, 2026).** Each post is a narrated film
+   drawn for its own story in the house engine of the daily film, never slides, never text cards
+   and never a still held under a pan. Still art only when a film truly would not serve the story,
+   with the reason written down, and then it is illustrated art. See THE BAR below.
 5. **Every video has the Gemini voice** (THE VOICE in the daily routine) and a MacLeod track picked
    by `scripts/music_log.py` through `deck_reel.py --lane velocity`, so no two posts in a row share a
    track. Pinterest carries no music, ever (owner, December 3rd).
@@ -181,26 +242,46 @@ and the Reel's first spoken line opens with it too. Instagram's caption is at mo
 Pinterest titles stay keyword first. No post calls Alaska AI the best, the only or number one.
 The helper refuses each of these, so write them right the first time.
 
-**Formats.** Built with the brand's own colors and type (`config/brand.yaml`) and the bespoke art
-standard of `.claude/skills/carousel-engine/SKILL.md`. Never a template look.
+**The film (every story, unless still art is truly better).** Made the way the daily film is made,
+in the house Remotion engine of `Talonsturgill/alaska-ai-weekly` (`video-engine/`, its 102
+drawing modules in `video-engine/src/lib`: characters with faces, Alaska maps, animals, vehicles,
+camera moves, captions). Read `prompts/dispatch_routine.md` there for the drawing standard (every
+narration line gets a drawing spec of "this thing does this action, with this emotion and this
+label"; no plain scenery backgrounds, no flat fills). That repository is reference only (CLAUDE.md,
+Scope guard), so the engine is cloned READ ONLY into this run's scratch and never written back:
 
-- **Reel** (default when the story has place, motion, a before and after or a number that
-  builds). Three to six bespoke 1080x1920 frames in `out/velocity/<edition>/frames/`, rendered
-  from HTML with the carousel engine's `render.py` and checked with its `qa.py`. Write
-  `copy.json` as `{"slides": [{"kicker", "headline", "body"} per frame, the words on that frame],
-  "document_title", "deck_summary_line"}` (deck_reel.py times each frame from it) and
-  `narration.json` beside it exactly as THE VOICE says, run
-  `python3 scripts/reel_voice.py --lint out/velocity/<edition>/narration.json`, then
-  `python3 scripts/deck_reel.py --out out/velocity/<edition>/reel.mp4 --lane velocity --edition <edition> --copy out/velocity/<edition>/copy.json <frames in order>`.
-  Never pass `--music`, `--track` or `--follow`. Read the printed `heard` list and fix any name
-  the narrator missed. Record the printed `voice`, `track` and `voice_over_music_db`.
-- **Hero art** (when one strong image says it: a map, a single striking number, a place). One
-  bespoke composition made two ways: tall 1080x1350 (`hero_tall.jpg`) and wide 1600x900
-  (`hero_wide.jpg`), plus the Pinterest pin below. A hero-art story still gets a Reel for the
-  video platforms: the same art with two or three supporting frames, narrated, as above.
-- **Slides** only when a sequence wins. Five to seven slides through the carousel engine (render,
-  qa, assemble), `carousel.pdf` for LinkedIn and the frames for the TikTok photo carousel, plus the
-  Reel from the same frames for Instagram, Facebook and YouTube.
+1. Once a night: `git clone --depth 1 https://github.com/Talonsturgill/alaska-ai-weekly out/velocity/engine`,
+   then in `out/velocity/engine/video-engine` run `npm ci` and, when `/opt/pw-browsers` is absent,
+   `npx remotion browser ensure`. Never touch its `out/dispatch`, `config/state.yaml`,
+   `config/music_reserved.json`, `publish_feed.py`, `ship_gate.py` or render locks.
+2. Write `out/velocity/<edition>/narration.json` (THE VOICE in the daily routine, about 20 to 35
+   seconds, four to six lines, the first opening with the story's hard number), a `copy.json`
+   beside it with `document_title` and `deck_summary_line`, lint it with
+   `python3 scripts/reel_voice.py --lint out/velocity/<edition>/narration.json`, then measure each
+   line with `python3 scripts/deck_reel.py --film x --measure --copy out/velocity/<edition>/copy.json`
+   (voiced once, cached, so the final mix reuses the same takes).
+3. The art agent writes ONE new scene file for this story, `src/velocity/<Edition>.tsx`, one scene
+   per narration line, timed to the measured lines, importing from `src/lib`, and registers it in a
+   separate entry `src/velocity-index.ts` so the engine's `Root.tsx` stays untouched. Keep the action
+   and every caption inside y 420 to 1500 so the LinkedIn square loses nothing. Render it silent at
+   1080x1920, 30 fps: `npx remotion render src/velocity-index.ts <Comp> <abs path>/out/velocity/<edition>/film_silent.mp4`.
+   Check stills of each scene first (`npx remotion still ... --frame=<n>`) and fix what reads wrong
+   before the full render.
+4. Voice and score it: `python3 scripts/deck_reel.py --film out/velocity/<edition>/film_silent.mp4 --starts <second each line starts> --copy out/velocity/<edition>/copy.json --lane velocity --edition <edition> --out out/velocity/<edition>/reel.mp4 --square-out out/velocity/<edition>/reel_square.mp4`.
+   It lays the same cached voice at each scene, picks the music through the rotation, writes the
+   `.reel.json` the helper needs for both cuts, and refuses a line that won't fit its scene. Read the
+   printed `heard` list and fix any name the narrator missed.
+5. Review it for THE AI TELLS on contact sheets of both cuts and save `film_review.json`.
+
+Budget it like the cost it is (owner, December 7th: cost per task is the top metric, with quality
+held high). One pixel review round and one fix round per film is the norm, not the daily film's
+judging panel. Reuse the night's engine install for all three.
+
+- **Still art** only when a film would not serve the story (a single document whose text is the
+  story, a map that needs to be read at rest). Write why in `post.json` as `static_reason`. It is
+  illustrated art drawn for the story with the same engine or the carousel engine's bespoke art
+  standard, never a text card, made tall 1080x1350 and wide 1600x900, and it passes the same AI
+  tells review.
 
 **The Pinterest pin, every story, every format (owner, December 6th, 2026).** One tall 2:3 pin,
 1000 x 1500, designed for Pinterest and led by the story's own art or map. Render the art (the hero
@@ -219,14 +300,15 @@ silent, never the Reel and never music.
 Review each visual once with `pixel-critic` and fix what it names. A low score is a work order,
 never a reason to drop a rendered post.
 
-**Where each piece goes** (the mapping the owner approved on December 5th):
+**Where each piece goes** (December 7th, 2026, after the owner asked for illustrated films on
+every post; it replaces the December 5th mapping):
 
 | platform | media |
 |---|---|
-| YouTube, Facebook, Instagram, TikTok | the Reel (`video`) |
-| LinkedIn page | tall hero (`photos`), or `carousel.pdf` (`document`) for slides |
-| Bluesky, Threads | tall hero (`photos`) |
-| X, Telegram | wide hero (`photos`), Telegram uploaded first on an alert |
+| YouTube, Facebook, Instagram, TikTok, Threads, Bluesky | the film, 9:16 (`video`) |
+| LinkedIn page | the film's 1:1 square cut (`video`): square lands in the home feed |
+| X, Telegram | the square cut (`video`), Telegram uploaded first on an alert |
+| still art stories | tall art on LinkedIn, Bluesky, Threads and Instagram, wide on X and Telegram (`photos`) |
 | Pinterest | the pin (`photos`), silent by its nature |
 
 **Copy.** Write each platform's caption fresh from the claims, by the platform rules in the
@@ -245,6 +327,15 @@ read of the gate itself in audit mode. The number-first and Instagram length rul
 dry run, which runs the gate in publish mode.
 
 ## Phase 4 — Publish (per story, per platform)
+
+Every Alaska post goes through `scripts/upload_post_rest.py`, whose `build()` runs the caption gate
+on the exact field each platform publishes. A post sent any other way (the Upload-Post MCP tools in
+a daytime session) is checked by `scripts/mcp_publish_guard.py`, a hook in `.claude/settings.json`
+that refuses the call before anything is sent when a platform would publish a thin or rule-breaking
+caption, or when a LinkedIn, Facebook or Telegram caption override would be ignored. Never work
+around a refusal; fix the copy. On December 7th, 2026 LinkedIn, Facebook and Telegram published a
+one-line title from such a call while the full captions sat in ignored overrides, a day after the
+owner caught the same thing on Texas.
 
 Follow the DAILY SOCIAL DELIVERY section in full (manifests, dry run, durable claim, upload,
 status, reconciliation, receipts), with these differences only.
@@ -282,8 +373,10 @@ status, reconciliation, receipts), with these differences only.
 
 1. For each story that went out, write `out/velocity/<edition>/post.json`:
    `{"edition_id", "headline", "angle", "entities", "keywords", "sources": [primary URLs],
-   "format": "reel|art|slides", "platforms": [where it was scheduled or posted], "track",
-   "voice", "x": "<scheduled UTC>" or "blocked <count>/10"}` and run
+   "format": "film|art", "static_reason" (art only), "made_by": {"art": "<agent id>", "copy": "<agent id>"},
+   "film_review": "out/velocity/<edition>/film_review.json", "readback": {"<platform>": "ok", ...},
+   "platforms": [where it was scheduled or posted], "track", "voice",
+   "x": "<scheduled UTC>" or "blocked <count>/10"}` and run
    `python3 scripts/velocity.py record --post out/velocity/<edition>/post.json`.
 2. `python3 scripts/velocity.py owed` must exit 0. While it exits 1, an edition is still missing:
    go back to Phase 1 for it. Then
@@ -310,5 +403,5 @@ lane's copy rules in that same run, so tomorrow's three land. Report each in the
 
 A refused fetch, a missing tool or a provider outage is a reason to try another route, never a
 reason to publish an unverified fact. If a story can't be verified, drop it. If a Reel can't
-render after real attempts, post the hero art where photos go and name the render failure in the
-log. Never fake a post, a receipt or a claim. A lane failure never touches today's deck.
+render after real attempts, make the story's still art to the same standard, post it where photos
+go with `static_reason` naming the render failure, and put it in the log. Never fake a post, a receipt or a claim. A lane failure never touches today's deck.

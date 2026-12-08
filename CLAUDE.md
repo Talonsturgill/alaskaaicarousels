@@ -199,6 +199,20 @@ December 7th). A daytime post the owner asks for is made by firing the Alaska ro
 first line `VELOCITY LANE FIRING` (see that section of `prompts/routine_instructions.md`), because
 only its environment holds the Gemini key. Self-test: `python3 scripts/velocity.py --self-test`.
 
+## Publish guard and the velocity bar (owner, December 7th, 2026)
+
+"it's literally happening again": one-off Alaska posts sent through the Upload-Post MCP tools
+skipped the caption gate, and LinkedIn, Facebook and Telegram published a one-line title while
+the full captions sat in overrides those platforms ignore on photo posts. `scripts/mcp_publish_guard.py`
+is now a PreToolUse hook (`.claude/settings.json`) on every Upload-Post publish and edit tool for
+`alaska_ai`: it gates the exact text each platform publishes and refuses the call before anything is
+sent. "it has to be just brilliantly polished, it can't just be slop": velocity posts are illustrated
+films drawn per story in the daily film's engine (cloned read only), one art agent and one copy agent
+per post, LinkedIn copy of 800 characters in three paragraphs, a reviewed AI tells checklist and a
+read-back of every platform, enforced by `velocity.py record` from December 8th. See THE BAR in
+`prompts/velocity_routine.md`. Self-tests: `python3 scripts/mcp_publish_guard.py --self-test`,
+`python3 scripts/velocity.py --self-test`, `python3 scripts/deck_reel.py --selftest`.
+
 ## Weekly roundup lane (owner, December 2nd, 2026)
 
 Once a week, `prompts/weekly_roundup_routine.md` builds "what moved in Alaska AI this week": three

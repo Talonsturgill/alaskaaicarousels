@@ -496,6 +496,68 @@ def to_level(src: Path, dst: Path, lufs: float, limit: bool = False) -> None:
          "-c:a", "pcm_s16le", str(dst)])
 
 
+def build_film(film: Path, out: Path, starts: list[float], track: dict, voice: list[dict],
+               narration_source: str = "") -> dict:
+    """An illustrated film (rendered silent by the Remotion engine, see the velocity lane) with the
+    Gemini voice laid at each scene's start and the rotation's music under it. Same mix, same checks
+    and the same <video>.reel.json as a slide Reel (owner, December 7th, 2026: velocity posts were
+    "very like slideshowy, instead of like illustrative")."""
+    if not film.is_file():
+        raise SystemExit(f"deck_reel: {film} is missing")
+    meta = probe(film)
+    v = next(s for s in meta["streams"] if s["codec_type"] == "video")
+    if (v["width"], v["height"]) != (W, H):
+        raise SystemExit(f"deck_reel: the film is {v['width']}x{v['height']}, not {W}x{H}")
+    total = float(meta["format"]["duration"])
+    if len(starts) != len(voice):
+        raise SystemExit(f"deck_reel: {len(starts)} starts for {len(voice)} narration lines")
+    ends = starts[1:] + [total - 1.0]
+    short = [f"line {i + 1} needs {round(v_['seconds'] + 0.3, 1)}s, its scene gives {round(e - st, 1)}s"
+             for i, (v_, st, e) in enumerate(zip(voice, starts, ends))
+             if v_.get("path") and st + v_["seconds"] + 0.3 > e]
+    if short:
+        raise SystemExit("deck_reel: re-time the film so every line fits its scene (run --measure for "
+                         "each line's length)\n  " + "\n  ".join(short))
+    spoken_end = max((st + v_["seconds"] for v_, st in zip(voice, starts) if v_.get("path")), default=0.0)
+    reading = min(total - 1.2, spoken_end + 0.5)
+    bed = Path(track["path"]) if track.get("path") else MUSIC_DIR / track["file"]
+    with tempfile.TemporaryDirectory(prefix="deck_film_") as tmp:
+        t = Path(tmp)
+        if duration(bed) < total + 1.0:
+            looped = t / "bed_looped.mp3"
+            run(["ffmpeg", "-y", "-v", "error", "-stream_loop", "-1", "-i", str(bed), "-t",
+                 f"{total + 1.0:.3f}", "-c:a", "libmp3lame", "-q:a", "2", str(looped)])
+            bed = looped
+        mix, level = narrated_mix(t, bed, voice, [st - VO_LEAD for st in starts], total, reading)
+        run(["ffmpeg", "-y", "-v", "error", "-i", str(film), "-i", str(mix), "-map", "0:v", "-map", "1:a",
+             "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-t", f"{total:.3f}",
+             "-movflags", "+faststart", str(out)])
+    meta = probe(out)
+    dur = float(meta["format"]["duration"])
+    facts = {"path": str(out), "seconds": round(dur, 2), "width": W, "height": H, "film": str(film),
+             "slides": 0, "starts": starts,
+             "audio": any(s["codec_type"] == "audio" for s in meta["streams"]),
+             "music": track["title"], "track_id": track["id"], "music_log": track.get("logged", ""),
+             "credit": " / ".join(credit_lines(track)),
+             "voice": f"{voice[0].get('voice') or 'Sulafat'} via {next(x['model'] for x in voice if x.get('path'))}",
+             "narration_source": narration_source,
+             "narration": [x.get("line", "") for x in voice], "heard": [x.get("heard") for x in voice],
+             "voice_seconds": round(sum(x.get("seconds", 0.0) for x in voice), 2)}
+    facts.update(level)
+    if level["voice_over_music_db"] < MIN_VOICE_OVER_MUSIC:
+        raise SystemExit(f"deck_reel: the music sits only {level['voice_over_music_db']} dB under the voice, "
+                         f"want at least {MIN_VOICE_OVER_MUSIC:.0f}")
+    if dur > MAX_SECONDS + 0.3:
+        raise SystemExit(f"deck_reel: rendered {dur:.1f}s, over the {MAX_SECONDS:.0f}s cap")
+    if not facts["audio"]:
+        raise SystemExit("deck_reel: the audio did not make it into the film")
+    loud = loudness(out)
+    facts["lufs"] = loud
+    if loud is None or loud < LUFS - 4:
+        raise SystemExit(f"deck_reel: the film measured {loud} LUFS, too quiet to hear")
+    return facts
+
+
 def narrated_mix(t: Path, bed: Path, voice: list[dict], starts: list[float], total: float,
                  reading: float) -> tuple[Path, dict]:
     """The voice laid on each slide, the music under it (ducked while words are spoken, lifted for
@@ -663,6 +725,27 @@ def selftest() -> int:
         results.append((lf["audio"] and abs(lf["seconds"] - want) < 0.3 and lf["lufs"] is not None
                         and abs(lf["lufs"] - LUFS) < 2.5,
                         f"a 12s Lyria beat loops under a {lf['seconds']}s Reel without cutting out ({lf['lufs']} LUFS)"))
+        # --film: an illustrated film keeps its own picture and gets the voice at each scene's start.
+        silent = t / "film.mp4"
+        run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", f"color=c=navy:s={W}x{H}:r={FPS}:d=9",
+             "-c:v", "libx264", "-pix_fmt", "yuv420p", str(silent)])
+        lines = []
+        for i, sec in enumerate((2.2, 2.6)):
+            w = t / f"line{i}.wav"
+            run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", f"sine=f={200 + 90 * i}:d={sec}", "-ar", "24000", str(w)])
+            lines.append({"line": f"line {i}", "path": str(w), "seconds": sec, "model": "test", "voice": "Sulafat"})
+        local = next(tr for tr in tracks if tr.get("file"))
+        try:
+            build_film(silent, t / "cramped.mp4", [0.5, 2.0], local, lines)
+            cramped = False
+        except SystemExit:
+            cramped = True
+        ff = build_film(silent, t / "film_out.mp4", [0.5, 4.0], local, lines)
+        square_cut(t / "film_out.mp4", t / "film_sq.mp4")
+        sq = next(x for x in probe(t / "film_sq.mp4")["streams"] if x["codec_type"] == "video")
+        results.append((cramped and (sq["width"], sq["height"]) == (1080, 1080) and ff["audio"] and abs(ff["seconds"] - 9.0) < 0.3
+                        and ff["voice_over_music_db"] >= MIN_VOICE_OVER_MUSIC and ff["voice"].startswith("Sulafat"),
+                        f"--film voices an illustrated film at its scene starts and refuses a line that won't fit ({ff['lufs']} LUFS)"))
     for ok, line in results:
         print(f"  {'ok' if ok else 'FAIL'}   {line}")
     good = all(ok for ok, _ in results)
@@ -687,12 +770,21 @@ def main() -> int:
     ap.add_argument("--voice-only-out", type=Path,
                     help="also write the video with the voice and no music (for Pinterest)")
     ap.add_argument("--no-voice", action="store_true", help="previews only: render without narration")
+    ap.add_argument("--film", type=Path, help="a silent illustrated film (1080x1920) to voice and score "
+                    "in place of slides; needs --copy beside narration.json and --starts")
+    ap.add_argument("--starts", help="with --film: the second each narration line starts, comma separated")
+    ap.add_argument("--measure", action="store_true", help="with --film: voice each line (cached) and "
+                    "print its seconds so the scenes can be timed to it; renders nothing")
+    ap.add_argument("--square-out", type=Path, help="with --film: also write the 1080x1080 LinkedIn cut, "
+                    "a center crop of y 420 to 1500 (the daily film's LinkedIn deliverable)")
     ap.add_argument("--selftest", action="store_true")
     a = ap.parse_args()
     if a.selftest:
         return selftest()
     if not a.out:
         ap.error("--out is required")
+    if a.film or a.measure:
+        return film_main(a)
     if a.music:
         print("deck_reel: --music is retired, using the licensed track library", file=sys.stderr)
     copy = None
@@ -737,6 +829,53 @@ def main() -> int:
     write_facts(a.out, facts)
     if a.voice_only_out and facts.get("voice_only_path"):
         write_facts(a.voice_only_out, dict(facts, path=str(a.voice_only_out), music=""))
+    print(json.dumps(facts))
+    return 0
+
+
+def square_cut(src: Path, dst: Path) -> None:
+    """LinkedIn routes any video taller than square into its Video tab; square lands in the home
+    feed (alaska-ai-weekly dispatch_routine.md, PLATFORMS). Keep the action inside y 420 to 1500."""
+    run(["ffmpeg", "-y", "-v", "error", "-i", str(src), "-vf", "crop=1080:1080:0:420",
+         "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p",
+         "-c:a", "copy", "-movflags", "+faststart", str(dst)])
+    v = next(s for s in probe(dst)["streams"] if s["codec_type"] == "video")
+    if (v["width"], v["height"]) != (1080, 1080):
+        raise SystemExit(f"deck_reel: the LinkedIn cut is {v['width']}x{v['height']}, not 1080x1080")
+
+
+def film_main(a) -> int:
+    """--film and --measure: an illustrated film's voice and music. Never a silent film."""
+    import reel_voice
+    if not a.copy:
+        raise SystemExit("deck_reel: --film needs --copy (narration.json sits beside it)")
+    narration = a.copy.parent / "narration.json"
+    if not narration.is_file():
+        raise SystemExit(f"deck_reel: write {narration} first, one line per scene")
+    n = len(json.loads(narration.read_text()).get("lines") or [])
+    plan = reel_voice.load(a.copy, None, n)
+    try:
+        voice = reel_voice.voice_all(plan)
+    except reel_voice.VoiceUnavailable as e:
+        print(f"deck_reel: NO VOICE ({e}). No film was made; every video has the voice.", file=sys.stderr)
+        return NO_VOICE_EXIT
+    for v in voice:
+        v["voice"] = plan.get("voice")
+    if a.measure:
+        print(json.dumps({"lines": [{"line": v["line"], "seconds": round(v["seconds"], 2), "heard": v.get("heard")}
+                                    for v in voice]}, indent=1))
+        return 0
+    if not a.starts:
+        raise SystemExit("deck_reel: --film needs --starts, one second mark per narration line")
+    starts = [float(x) for x in a.starts.split(",") if x.strip()]
+    edition = a.edition or a.copy.parent.name
+    track = pick_track(load_tracks(), edition, a.track, lane=a.lane or "velocity", log=not a.no_log)
+    facts = build_film(a.film, a.out, starts, track, voice, plan["source"])
+    write_facts(a.out, facts)
+    if a.square_out:
+        square_cut(a.out, a.square_out)
+        write_facts(a.square_out, dict(facts, path=str(a.square_out), width=1080, height=1080))
+        facts["square_path"] = str(a.square_out)
     print(json.dumps(facts))
     return 0
 
