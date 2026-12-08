@@ -1,0 +1,37 @@
+name: Voice takes
+# Gemini voice for Reels rendered outside the routine environment (owner, December 8th, 2026).
+# Push voice_jobs/<id>/narration.json on a voice/* branch. See scripts/voice_takes.py.
+on:
+  push:
+    branches: ['voice/**']
+    paths: ['voice_jobs/**']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: voice-takes-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Voice every job without a result
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python3 scripts/voice_takes.py --all || echo "VOICE_FAILED=1" >> "$GITHUB_ENV"
+      - name: Commit takes back to the branch
+        run: |
+          git config user.name "alaska-ai-bot"
+          git config user.email "docket@alaskaaihq.com"
+          git add voice_jobs
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -m "voice: takes for $(git diff --cached --name-only | grep -o 'voice_jobs/[^/]*' | sort -u | tr '\n' ' ')"
+          git push origin HEAD:${GITHUB_REF_NAME}
+      - name: Fail when a job could not be voiced
+        if: env.VOICE_FAILED == '1'
+        run: exit 1
