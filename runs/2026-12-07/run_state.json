@@ -20,8 +20,8 @@
   "scoring": "done: score_report.json 8.35, craft cycle art 6 to 7",
   "ship": "done: runs/2026-12-07, docs rebuilt, ledgers appended",
   "upgrade": "done: weekly pass c828ebf72 (3 fixes, 1 escalation)",
-  "gmail": "pending",
-  "retro": "pending"
+  "gmail": "done: draft r-5040914995156177780",
+  "retro": "done: automation_retro.md"
  },
  "revision_rounds": 2,
  "phase_3_6": {
@@ -30,5 +30,13 @@
   "cron_health": "CRON HEALTH: WARN, gaswatch.yml completion and steps fail on the same upstream CINGSA cell (cron_incidents.json). agency-watch.yml failed on a push race and was repaired by a fresh workflow_dispatch that succeeded. Every other scheduled workflow is healthy.",
   "site_fixes": "none",
   "gaswatch_pagecheck": "gas watch page check: PASS"
+ },
+ "status": "complete",
+ "social": "9 destinations: Telegram published (alert), 8 scheduled; YouTube skipped (no voice); X series 1 to 3 skipped (budget)",
+ "lanes": {
+  "agency": "none (deck covered notice 226120)",
+  "velocity": "delegated, still-art fallback (Gemini 402)",
+  "comments": "0 replies (1 substantive comment, left alone)",
+  "caption_audit": "0 fixed, 0 need the writer"
  }
 }

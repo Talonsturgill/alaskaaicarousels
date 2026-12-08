@@ -101,6 +101,17 @@ ALERT_ASK = ('Comment ALERT and we will DM you the free signup for Alaska AI dea
              'so you hear before a public comment window closes.')
 
 
+def guard_fields(fields):
+    """The copy the story guard reads: the fields without the helper's own ALERT_ASK.
+
+    No.135, December 7th, 2026: the Tuesday Instagram caption carried ALERT_ASK, and so did the
+    December 4th (Friday) Instagram post, so that fixed sentence alone made a new story read as a
+    repeat of an unrelated one and the post was refused. Boilerplate the helper adds is not the
+    story, so it never counts as a shared signal."""
+    return {k: (v.replace(ALERT_ASK, '').strip() if isinstance(v, str) else v)
+            for k, v in fields.items()}
+
+
 # No follow line (owner, December 3rd, 2026). A closing line like "Follow for a new Alaska AI
 # story every day." makes the publication read like an automation. Until December 6th this helper
 # deleted such a line silently, which hid the writer that kept making it. Now the caption gate
@@ -1467,7 +1478,7 @@ def upload(manifest, receipt_dir, dry_run=False, send=transport, state_store=Non
         return {**info, 'state': 'DRY_RUN', 'fields': fields, 'media': media}
     require(receipt.parent.is_dir(), 'existing edition scratch directory required')
     if STORY_GUARD is not None:
-        verdict = STORY_GUARD(manifest, fields, receipt_dir, send)
+        verdict = STORY_GUARD(manifest, guard_fields(fields), receipt_dir, send)
         info['story_guard'] = verdict['verdict'] if verdict else 'not checked: exempt or not Alaska'
     store = state_store or GitState(Path(__file__).resolve().parents[1], manifest['repository'])
     if manifest.get('alert') is not None:
