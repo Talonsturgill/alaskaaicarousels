@@ -2380,7 +2380,7 @@ class StoryGuardHookTests(unittest.TestCase):
         text = m['title'] if m['title'] != 'Released daily edition' else m['options']['description']
         now = datetime.now(timezone.utc)
         yesterday = (now - timedelta(hours=26)).strftime('%Y-%m-%dT%H:%M:%S')
-        history = {'history': [{'profile_username': 'alaska_ai', 'platform': 'facebook', 'success': True,
+        history = {'history': [{'profile_username': 'alaska_ai', 'platform': 'linkedin', 'success': True,
                                 'upload_timestamp': yesterday, 'post_title': text, 'request_id': 'older'}]}
         def send(path, fields=None, *rest_args):
             if fields is None and path.startswith('/uploadposts/history'):
@@ -2397,10 +2397,25 @@ class StoryGuardHookTests(unittest.TestCase):
             self.assertEqual(self.calls, [])
             logged = json.loads((Path(repo) / 'ledger' / 'story_guard.json').read_text())['log']
             self.assertEqual(logged[-1]['verdict'], 'repeat')
-            history['history'][0]['upload_timestamp'] = (now - timedelta(days=8)).strftime('%Y-%m-%dT%H:%M:%S')
+            # Per platform (owner, December 8th, 2026): the same story on another platform never blocks.
+            history['history'][0]['platform'] = 'x'
             (Path(repo) / 'cache.json').unlink()
             rest.upload(m, d, send=send, state_store=self.state)
             self.assertEqual(len(self.calls), 1)
+
+    def test_owner_ask_posts_now_and_skips_the_repeat_check(self):
+        m = dict(self.alaska(), operator={'message_id': 'cmsg_01M4z8ZnjUoMaWCrSz1skqkb', 'words': 'get it out now'})
+        _, fields, _, _ = rest.build(m)
+        self.assertNotIn('scheduled_date', fields)
+        def history(*args):
+            raise AssertionError('an owner ask must not wait on the repeat check')
+        with tempfile.TemporaryDirectory() as repo, tempfile.TemporaryDirectory() as d, \
+                patch.object(rest, 'STORY_GUARD', lambda man, f, r, s: story_guard.publish_check(man, f, r, history,
+                                                                                             repo=Path(repo))):
+            result = rest.upload(m, d, send=self.send, state_store=self.state)
+            self.assertEqual(result['story_guard'], 'operator')
+        with self.assertRaises(ValueError):
+            rest.build(dict(m, operator={'message_id': 'not-an-id', 'words': 'go'}))
 
     def test_texas_and_exempt_editions_are_not_checked(self):
         texas = manifest('linkedin')

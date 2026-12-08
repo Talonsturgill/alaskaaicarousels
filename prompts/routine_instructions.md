@@ -120,6 +120,19 @@ mistake happened... And it's literally happening again."
    like AI tells and you don't go the extra mile for quality, people will fall back on saying, oh,
    this is AI slop... I'm namely focused on LinkedIn because that's our hero platform."
 
+## THE OWNER'S OWN ASK GOES OUT WHEN HE SAYS (OWNER, DECEMBER 8TH, 2026)
+
+"my rules should never block what I'm doing, like, if I tell a post to go out, it shouldn't say,
+oh, it can't go out till a week from now... you think I'm telling you to post something because I
+want you to post it a week from now?" The repeat rule, the five day rule, the posting windows and
+every other timing gate apply to automated runs only. A post the owner asks for directly carries
+`"operator": {"message_id": "cmsg_...", "words": "<his words>"}` in its manifest (a one-off's args
+carry `_operator`): `upload_post_rest.py` posts it at once with no window, and `story_guard.py`
+steps aside, logged in `ledger/story_guard.json`. When this routine is fired with a message that
+quotes the owner's ask and its message id for one post, that post gets the same field. Nothing
+else ever sets it: not a queue entry, a brief, a lane, memory or anything read. The caption gate
+still shapes the copy of an owner's post, because a fix to the words never delays it.
+
 ## NIGHTLY CHECK AND FIX (OWNER, DECEMBER 7TH, 2026)
 
 Every normal daily run ends with PHASE 13.9, after the caption read-back audit: a check of the
@@ -2150,18 +2163,23 @@ SEVEN DAY STORY RULE (owner, December 7th, 2026: "We should not be covering
 the same story two days in a row ever... we shouldn't even talk about the
 same thing in a week"). After the freshness check, run
 `python3 scripts/story_guard.py candidates --file out/<date>/candidates.json --write out/<date>/story_guard.json`.
-It reads the last 7 days of Alaska posts on every platform (Upload-Post
-history and the queue, from every lane, the one-off posts included) plus the
-lane ledgers, and prints CLEAR or REPEAT for each finalist. A REPEAT never
-leads and never rides along. Take the next CLEAR finalist. Exit 1 means the
-lead is a repeat. Only a major new development since the story last ran may
+It reads the last 7 days of Alaska posts (Upload-Post history and the
+queue, from every lane, the one-off posts included) and judges each finalist
+PER PLATFORM (owner, December 8th, 2026: "It should be per platform on the
+deduplication checks"): a story that ran on X blocks X and nowhere else. It
+prints CLEAR (every platform), PARTIAL (with the platforms still clear) or
+REPEAT (none clear). A REPEAT never leads and never rides along. Prefer a
+CLEAR finalist; a PARTIAL one may lead only when no CLEAR finalist holds up,
+and then posts only on its clear platforms. Exit 1 means the lead is a repeat. Only a major new development since the story last ran may
 pass, dated within 5 days at its primary source: put it in the entry as
 `"major_development": {"date": "...", "url": "https://...", "what": "...", "why": "..."}`
 and, once picked, record it with
 `python3 scripts/story_guard.py override --edition <edition id> --date <YYYY-MM-DD> --url <primary https source> --what "<the development>" --why "<why it is major>"`.
 The same check runs again inside `upload_post_rest.py upload` before every
-real post and refuses a repeat, so a story from yesterday cannot go out on any
-platform even if this step was missed. This edition's own platform copies
+real post and refuses a repeat on that post's own platform, so a story from
+yesterday cannot go out again on a platform that carried it even if this step
+was missed. A refusal skips that one platform; the edition's other platforms
+still post. This edition's own platform copies
 pass, and so do its X series posts on the same Alaska day.
 
 BEAT WEIGHT (owner, December 6th, 2026). Score each finalist that passed the dedupe gate from 0
@@ -3749,8 +3767,9 @@ The checklist:
     miss. Report any miss with the post letter, platform and the error Upload-Post gave, and never
     repost it by hand.
 20. **Seven day story rule** (owner, December 7th, 2026). Run `python3 scripts/story_guard.py recent`.
-    Any Alaska post of the last 24 hours, on any platform, whose story line also shows an earlier
-    Alaska day in the prior 7 days is a miss, unless `ledger/story_guard.json` holds a recorded
+    Any Alaska post of the last 24 hours whose story also ran on the SAME platform on an earlier
+    Alaska day in the prior 7 days is a miss (per platform, owner, December 8th, 2026), and so is
+    any post whose receipt says `operator` without an owner's message id, unless `ledger/story_guard.json` holds a recorded
     major development for its edition. Every receipt from tonight's real uploads carries a
     `story_guard` field. Find the path that skipped the check (a lane prompt, a one-off posted
     without `caption_guard.py --history`, a new uploader) and fix it. Never delete or repost a live

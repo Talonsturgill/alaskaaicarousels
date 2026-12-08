@@ -79,6 +79,14 @@ talk about the same thing in a week" and "unless something is massive... that's 
   override is logged in `ledger/story_guard.json`.
 - The weekly roundup (`<date>-weekly`) and deadline alerts (`<date>-alert`) recap by design and are
   exempt.
+- Per platform (owner, December 8th, 2026, "It should be per platform on the deduplication
+  checks"): the rule keys on brand, story and platform. A story on X blocks X and nowhere else;
+  pick time prints CLEAR, PARTIAL (with the clear platforms) or REPEAT.
+- The owner's own ask (December 8th, 2026, "my rules should never block what I'm doing"): a post he
+  asks for directly carries `"operator": {"message_id": "cmsg_...", "words": ...}` (`_operator` on
+  a one-off) and goes out at once, with no posting window and no repeat check, logged. Only a
+  session acting on his own message sets it. See THE OWNER'S OWN ASK in
+  `prompts/routine_instructions.md`.
 - `scripts/story_guard.py` is shared and kept byte-identical in alaskaaicarousels, alaska-ai-weekly
   and the one-off posting tools. Change all copies together.
 

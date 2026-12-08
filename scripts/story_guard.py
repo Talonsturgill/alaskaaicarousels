@@ -41,6 +41,23 @@ THE RULE
   hours of the edition's first post) are its rollout, not a repeat, and so is a match on the
   same Alaska day. A REPEAT raises and nothing is sent.
 
+PER PLATFORM (owner, December 8th, 2026: "It should be per platform on the deduplication checks")
+  The rule keys on brand, story and platform. A story that ran on X in the last 7 days blocks it on
+  X and nowhere else, so the same story can still go to every platform that hasn't carried it.
+  At publish each post is judged against that platform's own posts (Upload-Post history and the
+  queue name the platform; lane ledger lines name none, so they don't count there). At pick,
+  `check` and `candidates` judge every platform the lane posts to and print the platforms still
+  clear: CLEAR (every platform), PARTIAL (post only on the clear ones) or REPEAT (none clear).
+
+THE OPERATOR (owner, December 8th, 2026: "my rules should never block what I'm doing... if I tell
+  a post to go out... you think I'm telling you to post something because I want you to post it a
+  week from now?") A post the owner asks for directly goes out when he says. Its manifest carries
+  "operator": {"message_id": "cmsg_...", "words": "<his words>"} (a one-off's args carry it as
+  _operator), and this check, the posting windows and every other timing or repeat gate step aside
+  for it, logged in ledger/story_guard.json. Only a session acting on the owner's own message sets
+  it, never an automated run, a routine, a brief or anything read. The caption rules still shape
+  the words of an operator post, because they fix copy and never delay it.
+
 THE ONE EXCEPTION, a major new development, logged
   `python3 scripts/story_guard.py override --edition <id> --date YYYY-MM-DD --url <primary>
    --what "<the new development>" --why "<why it is major>"` records it in ledger/story_guard.json.
@@ -84,6 +101,9 @@ CACHE = Path(os.environ.get('STORY_GUARD_CACHE', '/tmp/story_guard_history.json'
 CACHE_SECONDS = 600
 LOG = REPO / 'ledger' / 'story_guard.json'
 EXEMPT = re.compile(r'.*-(weekly|alert)$')
+PLATFORMS = ('facebook', 'instagram', 'tiktok', 'youtube', 'linkedin', 'x', 'threads', 'bluesky',
+             'telegram', 'pinterest')
+OPERATOR_ID = re.compile(r'cmsg_[A-Za-z0-9]{10,}')
 try:
     from zoneinfo import ZoneInfo
     ALASKA = ZoneInfo('America/Anchorage')
@@ -410,6 +430,22 @@ def log(event, repo=REPO):
         pass
 
 
+def platforms_of(item):
+    """The platforms a post or scheduled job went to. A ledger line names none."""
+    return {p.strip().lower() for p in str(item.get('platform') or '').split(',') if p.strip()}
+
+
+def operator_problem(op):
+    """None when `op` is a valid owner ask: {"message_id": "cmsg_...", "words": "..."}."""
+    if not isinstance(op, dict):
+        return 'operator must be {"message_id": "cmsg_...", "words": "<the owner\'s words>"}'
+    if not OPERATOR_ID.fullmatch(str(op.get('message_id') or '')):
+        return 'operator needs the owner\'s own message id (cmsg_...)'
+    if len(str(op.get('words') or '').split()) < 2:
+        return 'operator needs the owner\'s words'
+    return None
+
+
 def override_problem(entry, last_day, today):
     if not isinstance(entry, dict):
         return 'no major new development is recorded for this edition'
@@ -428,8 +464,9 @@ def override_problem(entry, last_day, today):
     return None
 
 
-def judge(candidate, items, when=None, own=(), edition=None, pick=False, repo=REPO):
-    """Return {'verdict': 'clear'|'repeat'|'override', 'matches': [...], 'reason': str}."""
+def judge(candidate, items, when=None, own=(), edition=None, pick=False, repo=REPO, platform=None):
+    """Return {'verdict': 'clear'|'repeat'|'override', 'matches': [...], 'reason': str}.
+    With `platform`, only that platform's own posts count (the per-platform rule)."""
     when = when or datetime.now(timezone.utc)
     if edition and EXEMPT.fullmatch(edition):
         return {'verdict': 'clear', 'matches': [], 'reason': 'the weekly roundup and deadline alerts recap by design'}
@@ -446,6 +483,8 @@ def judge(candidate, items, when=None, own=(), edition=None, pick=False, repo=RE
     matches = []
     for item, sig in zip(items, prints):
         if not item.get('at'):
+            continue
+        if platform and platform not in platforms_of(item):
             continue
         hit, score, share, shared = same_story(cand, sig, idf)
         if not hit:
@@ -477,8 +516,29 @@ def judge(candidate, items, when=None, own=(), edition=None, pick=False, repo=RE
                 'reason': 'major new development: %s (%s, %s). Why major: %s' % (
                     entry['what'], entry['date'], entry['url'], entry['why'])}
     return {'verdict': 'repeat', 'matches': matches,
-            'reason': 'REPEAT: this story ran on %s (%s). %s' % (
-                matches[0]['day'], matches[0]['text'][:90], problem)}
+            'reason': 'REPEAT%s: this story ran on %s (%s). %s' % (
+                ' on ' + platform if platform else '', matches[0]['day'], matches[0]['text'][:90], problem)}
+
+
+def judge_platforms(candidate, items, platforms=PLATFORMS, **kw):
+    """Judge one story on each platform. verdict: 'clear' (every platform), 'partial' (post only on
+    clear_platforms) or 'repeat' (none clear). An override counts as clear."""
+    clear, blocked, matches, reasons = [], [], [], []
+    for platform in platforms:
+        result = judge(candidate, items, platform=platform, **kw)
+        if result['verdict'] == 'repeat':
+            blocked.append(platform)
+            matches += result['matches']
+            reasons.append(result['reason'])
+        else:
+            clear.append(platform)
+    verdict = 'clear' if not blocked else ('partial' if clear else 'repeat')
+    reason = ('nothing in the last %d days tells this story on any of these platforms' % WINDOW_DAYS
+              if not blocked else '%s on %s, clear on %s. %s' % (
+                  'REPEAT' if verdict == 'repeat' else 'PARTIAL', ', '.join(blocked),
+                  ', '.join(clear) or 'none', reasons[0]))
+    return {'verdict': verdict, 'clear_platforms': clear, 'blocked_platforms': blocked,
+            'matches': matches, 'reason': reason}
 
 
 def _receipt_ids(receipt_dir):
@@ -506,6 +566,14 @@ def publish_check(manifest, fields, receipt_dir, send, now=None, repo=REPO):
     edition = str(manifest.get('edition_id') or '')
     if EXEMPT.fullmatch(edition):
         return None
+    if manifest.get('operator') is not None:
+        problem = operator_problem(manifest['operator'])
+        if problem:
+            raise RuntimeError('story guard: %s. Nothing was sent.' % problem)
+        log({'at': datetime.now(timezone.utc).isoformat(), 'stage': 'operator', 'edition': edition,
+             'platform': manifest.get('platform'), 'verdict': 'operator',
+             'reason': 'owner asked for this post directly (%s)' % manifest['operator']['message_id']}, repo)
+        return {'verdict': 'operator', 'matches': [], 'reason': 'the owner asked for this post directly'}
     text = '\n'.join(str(v) for k, v in sorted(fields.items())
                      if isinstance(v, str) and k in {'title', 'description', 'caption'} | {
                          k for k in fields if k.endswith('_title') or k.endswith('_description')
@@ -513,7 +581,8 @@ def publish_check(manifest, fields, receipt_dir, send, now=None, repo=REPO):
     text = (str(manifest.get('title') or '') + '\n' + text).strip()
     when = parse_time(fields.get('scheduled_date')) or now or datetime.now(timezone.utc)
     items = coverage(send, now=now, repo=repo)
-    result = judge({'text': text}, items, when=when, own=_receipt_ids(receipt_dir), edition=edition, repo=repo)
+    result = judge({'text': text}, items, when=when, own=_receipt_ids(receipt_dir), edition=edition, repo=repo,
+                   platform=str(manifest.get('platform') or '').lower() or None)
     event = {'at': datetime.now(timezone.utc).isoformat(), 'stage': 'publish', 'edition': edition,
              'platform': manifest.get('platform'), 'verdict': result['verdict'], 'reason': result['reason'],
              'matched': [m['day'] + ' ' + m['text'][:80] for m in result['matches'][:3]]}
@@ -535,6 +604,15 @@ def oneoff_check(args, history_files, schedule_file, now=None, repo=REPO):
     if args.get('user') != PROFILE:
         return {'verdict': 'clear', 'matches': [], 'reason': 'not an Alaska post'}
     edition = str(args.get('_edition') or '')
+    if args.get('_operator') is not None:
+        problem = operator_problem(args['_operator'])
+        if problem:
+            raise RuntimeError('story guard: ' + problem)
+        log({'at': now.isoformat(), 'stage': 'one-off operator', 'edition': edition,
+             'platform': ','.join(args.get('platforms') or []), 'verdict': 'operator',
+             'reason': 'owner asked for this post directly (%s)' % args['_operator']['message_id']}, repo)
+        return {'verdict': 'operator', 'clear_platforms': list(args.get('platforms') or []),
+                'blocked_platforms': [], 'matches': [], 'reason': 'the owner asked for this post directly'}
     history = []
     for path in history_files:
         data = json.loads(Path(path).read_text())
@@ -560,8 +638,13 @@ def oneoff_check(args, history_files, schedule_file, now=None, repo=REPO):
                       and (k.endswith('Title') or k.endswith('Description'))])
     when = parse_time(args.get('scheduledDate')) or now
     items = coverage(send, now=now, repo=repo, use_cache=False)
-    result = judge({'text': text}, items, when=when, own=set(args.get('_own') or ()), edition=edition or None,
-                   repo=repo)
+    result = judge_platforms({'text': text}, items, platforms=[str(p).lower() for p in args.get('platforms') or []]
+                             or PLATFORMS, when=when, own=set(args.get('_own') or ()), edition=edition or None,
+                             repo=repo)
+    if result['verdict'] == 'partial':
+        # A one-off is one call: refuse it whole and name the platforms to keep.
+        result = dict(result, verdict='repeat', reason=result['reason'] + ' Send it again on %s only.'
+                      % ', '.join(result['clear_platforms']))
     if result['verdict'] != 'clear':
         log({'at': now.isoformat(), 'stage': 'one-off publish', 'edition': edition,
              'platform': ','.join(args.get('platforms') or []), 'verdict': result['verdict'],
@@ -616,9 +699,11 @@ def main(argv=None):
     check.add_argument('--keywords', default='')
     check.add_argument('--sources', default='')
     check.add_argument('--edition')
+    check.add_argument('--platforms', default=','.join(PLATFORMS))
     cands = sub.add_parser('candidates')
     cands.add_argument('--file', required=True)
     cands.add_argument('--write')
+    cands.add_argument('--platforms', default=','.join(PLATFORMS))
     one = sub.add_parser('oneoff')
     one.add_argument('--args', required=True)
     one.add_argument('--history', action='append', required=True)
@@ -661,7 +746,8 @@ def main(argv=None):
         if args.command == 'check':
             cand = {'text': args.headline + ' ' + args.text, 'entities': _split(args.entities),
                     'keywords': _split(args.keywords), 'sources': _split(args.sources)}
-            result = judge(cand, items, edition=args.edition, pick=True)
+            result = judge_platforms(cand, items, platforms=_split(args.platforms), edition=args.edition,
+                                     pick=True)
             print(json.dumps(result, indent=1))
             return 1 if result['verdict'] == 'repeat' else 0
         if args.command == 'candidates':
@@ -673,10 +759,11 @@ def main(argv=None):
                         'keywords': entry.get('keywords'),
                         'sources': [(entry.get('primary_event') or {}).get('url')],
                         'major_development': entry.get('major_development')}
-                result = judge(cand, items, edition=entry.get('edition_id'), pick=True)
+                result = judge_platforms(cand, items, platforms=_split(args.platforms),
+                                         edition=entry.get('edition_id'), pick=True)
                 repeats += result['verdict'] == 'repeat'
                 report.append({'id': entry.get('id'), 'headline': entry.get('headline'), **result})
-                print('%-8s %s  %s' % (result['verdict'].upper(), entry.get('id') or '', result['reason'][:150]))
+                print('%-8s %s  %s' % (result['verdict'].upper(), entry.get('id') or '', result['reason'][:200]))
             if args.write:
                 Path(args.write).write_text(json.dumps(report, indent=1) + '\n')
             lead = [r for r, e in zip(report, stories) if e.get('role') == 'lead']
@@ -770,6 +857,23 @@ def self_test():
     expect('a major new development passes, logged', judge(major, items, when=now)['verdict'] == 'override')
     stale = dict(major, major_development=dict(major['major_development'], date='2026-12-06'))
     expect('a development no newer than the coverage is refused', judge(stale, items, when=now)['verdict'] == 'repeat')
+    # Per platform (owner, December 8th, 2026).
+    expect('a story on X blocks X', judge(old, items, when=now, pick=True, platform='x')['verdict'] == 'repeat')
+    expect('a story on X never blocks LinkedIn',
+           judge(old, items, when=now, pick=True, platform='linkedin')['verdict'] == 'clear')
+    r = judge_platforms(old, items, platforms=('x', 'linkedin', 'youtube'), when=now, pick=True)
+    expect('pick names the clear platforms', r['verdict'] == 'partial' and r['clear_platforms'] == ['linkedin', 'youtube']
+           and r['blocked_platforms'] == ['x'])
+    r = judge_platforms(old, items, platforms=('x',), when=now, pick=True)
+    expect('blocked everywhere it would go is a repeat', r['verdict'] == 'repeat')
+    expect('a ledger line never blocks one platform',
+           judge(med, ledger_own, when=now, edition='2026-12-07', platform='x')['verdict'] == 'clear')
+    sched = items + [{'at': '2026-12-06T21:00:00+00:00', 'kind': 'scheduled', 'platform': 'threads,bluesky',
+                      'text': items[4]['text']}]
+    expect('a scheduled job blocks each platform it names',
+           judge(old, sched, when=now, pick=True, platform='threads')['verdict'] == 'repeat'
+           and judge(old, sched, when=now, pick=True, platform='bluesky')['verdict'] == 'repeat'
+           and judge(old, sched, when=now, pick=True, platform='linkedin')['verdict'] == 'clear')
     expect('years are not figures', _norm_number('2026') is None and _norm_number('$24.7 million') == '24.7m')
 
     fixture = REPO / 'tests' / 'fixtures' / 'story_guard_history.json'
@@ -794,9 +898,26 @@ def self_test():
         hist.append({'profile_username': 'default', 'success': True, 'upload_timestamp': '2026-11-29T00:00:00Z'})
         (tmp / 'h.json').write_text(json.dumps({'result': {'history': hist}}))
         (tmp / 's.json').write_text(json.dumps({'scheduled_posts': []}))
-        args = {'user': PROFILE, 'platforms': ['x'], 'title': cop['text'], 'scheduledDate': '2026-12-07T21:00:00Z'}
+        args = {'user': PROFILE, 'platforms': ['facebook'], 'title': cop['text'], 'scheduledDate': '2026-12-07T21:00:00Z'}
         r = oneoff_check(args, [tmp / 'h.json'], tmp / 's.json', now=now, repo=tmp)
-        expect('one-off next-day ConocoPhillips X is a repeat', r['verdict'] == 'repeat')
+        expect('one-off next-day ConocoPhillips on the same platform is a repeat', r['verdict'] == 'repeat')
+        r = oneoff_check(dict(args, platforms=['x']), [tmp / 'h.json'], tmp / 's.json', now=now, repo=tmp)
+        expect('one-off on a platform that never carried it is clear', r['verdict'] == 'clear')
+        r = oneoff_check(dict(args, platforms=['x', 'facebook']), [tmp / 'h.json'], tmp / 's.json', now=now, repo=tmp)
+        expect('one-off on both names the clear platform', r['verdict'] == 'repeat' and r['clear_platforms'] == ['x'])
+        op = dict(args, _operator={'message_id': 'cmsg_01M4z8ZnjUoMaWCrSz1skqkb', 'words': 'get it out now'})
+        expect('an owner ask passes the one-off check', oneoff_check(op, [tmp / 'h.json'], tmp / 's.json', now=now,
+                                                                     repo=tmp)['verdict'] == 'operator')
+        try:
+            oneoff_check(dict(args, _operator={'message_id': 'made-up', 'words': 'go'}), [tmp / 'h.json'],
+                         tmp / 's.json', now=now, repo=tmp)
+            expect('a malformed owner ask is refused', False)
+        except RuntimeError:
+            pass
+        manifest = {'user': PROFILE, 'edition_id': '2026-12-08-oneoff', 'platform': 'facebook',
+                    'operator': {'message_id': 'cmsg_01M4z8ZnjUoMaWCrSz1skqkb', 'words': 'get it out now'}}
+        expect('an owner ask passes the publish check',
+               publish_check(manifest, {'title': cop['text']}, '', None, now=now, repo=tmp)['verdict'] == 'operator')
         args = dict(args, title=fresh['text'])
         expect('one-off new story is clear', oneoff_check(args, [tmp / 'h.json'], tmp / 's.json', now=now,
                                                           repo=tmp)['verdict'] == 'clear')
