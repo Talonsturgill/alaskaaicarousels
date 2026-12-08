@@ -60,6 +60,22 @@ article page when it has one (`site_cta()` in `scripts/upload_post_rest.py`, the
 `archive/<edition>/` or an agency story's page), and the deadline alert emails link each decision's
 own page on the site. Editions with no page keep the alerts signup.
 
+## Video first and every platform (owner, December 8th, 2026)
+
+"I want, like, video first... here and there is okay" and "No post should ever. skip platforms."
+Every Alaska post defaults to a coded, voiced video from the painted library. `scripts/format_mix.py`
+lets at most 1 of the last 5 Alaska feed posts on a platform be a still; `upload_post_rest.upload()`
+and `velocity.py record` refuse the next one unless a real fallback (no_voice, render_failed) is
+named. The nightly deck is the voiced Reel on every feed platform and a pin on Pinterest.
+`scripts/platform_coverage.py` reads the delivery claims, history and schedule, and lists every
+edition of the last 7 days missing, failed or unknown on any platform. PHASE 13.85 heals the gaps
+every run, through the helper, so each lands paced in its own window. A still that is only scheduled
+can be replaced by its Reel as a recut (segment 90, `recut.replaces`), only after the still is
+cancelled, through `upload_post_rest.py recut-cancel` (the one `DELETE /uploadposts/schedule/<job_id>` this
+repository may call, and only for that edition's own scheduled still). A daytime fix is fired with the first
+line `COVERAGE FIRING`. Self-tests:
+`python3 scripts/format_mix.py --self-test`, `python3 scripts/platform_coverage.py --self-test`.
+
 ## Seven day story rule (owner, December 7th, 2026)
 
 Owner, verbatim: "We should not be covering the same story two days in a row ever... we shouldn't even
