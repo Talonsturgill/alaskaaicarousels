@@ -27,6 +27,13 @@ What it does:
   also transcribed: under 70 percent of the script's words heard means a dropped or garbled read
   and the take is retried, and the words heard are returned so the run can see how names came out.
 
+PAID OUTPUT IS NEVER THROWN AWAY (owner, December 8th, 2026: "Don't you ever burn money and
+receive no output"). Every request passes scripts/paid_outputs.py first (no video model, no VIDEO
+output, and no paid call while an earlier paid take is unkept). Each take is written and kept on
+the paid-assets branch the moment Gemini returns it, before its speed and transcript checks, so a
+take that fails a check is still saved. A line gets at most MAX_ATTEMPTS paid tries across all
+models, and a 402 or 403 (billing, quota or key) stops the voice at once with no retry.
+
 Requires GEMINI_API_KEY (or GOOGLE_API_KEY), which the Alaska routine environment holds.
 Every video has a Gemini voice (owner, December 6th, 2026). With no key, or when every model
 fails, deck_reel.py renders nothing and exits 3, the run posts the photo slides in place of the
@@ -59,7 +66,11 @@ import wave
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(REPO / "scripts"))
+import paid_outputs  # noqa: E402  every paid take is kept before the next paid call
+
 CACHE = REPO / ".tmp" / "reel-voice"
+CARRIED = REPO / "out" / "paid" / "carried"   # paid takes an earlier run kept and never published
 
 VOICE = os.environ.get("REEL_GEMINI_VOICE", "Sulafat")
 MODELS = [m for m in dict.fromkeys([
@@ -72,6 +83,7 @@ CTX = ssl.create_default_context(cafile=CA) if os.path.exists(CA) else ssl.creat
 RATE = 24000                 # Gemini TTS returns 24 kHz mono int16
 MIN_SECONDS = 0.6
 WPS_MIN, WPS_MAX = 1.3, 4.6  # a take outside this reading speed is garbled or truncated
+MAX_ATTEMPTS = 3             # paid tries per line across every model, never more
 WORDS_PER_LINE_MAX = 30
 DECK_WORDS_MAX = 175         # about 70 seconds of speech, inside the Reel's 88 second cap
 
@@ -287,6 +299,8 @@ def synth_once(prompt: str, model: str, voice: str) -> bytes:
     body = {"contents": [{"parts": [{"text": prompt}]}],
             "generationConfig": {"responseModalities": ["AUDIO"],
                                  "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}}}}
+    paid_outputs.refuse_request(url, body)  # no video model and no VIDEO output, ever
+    paid_outputs.may_spend(model)           # and nothing paid may be left unkept
     headers = {"Content-Type": "application/json", "x-goog-api-key": key() or ""}
     req = urllib.request.Request(url, data=json.dumps(body).encode(), method="POST", headers=headers)
     audio = bytearray()
@@ -303,7 +317,16 @@ def synth_once(prompt: str, model: str, voice: str) -> bytes:
             _audio_parts(json.loads(r.read().decode()), audio)
     if not audio or len(audio) % 2:
         raise RuntimeError("TTS returned no audio")
+    paid_outputs.paid(model)                # paid audio is in hand: take() keeps it next
     return bytes(audio)
+
+
+def write_wav(path: Path, pcm: bytes) -> None:
+    with wave.open(str(path), "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(RATE)
+        w.writeframes(pcm)
 
 
 def seconds_of(pcm: bytes) -> float:
@@ -363,6 +386,47 @@ def match(script: str, got: str) -> float:
 ASR_MIN = 0.7
 
 
+def carried_take(digest: str, line: str, wav: Path, meta: Path, carried: Path = CARRIED):
+    """A take an earlier run paid for, kept and never published (paid_outputs.py start brings
+    them back), used before anything new is paid for. Same text, voice and guide give the same
+    digest. It passes the same speed and transcript checks as a new take, or is not used."""
+    if not carried.is_dir():
+        return None
+    n = max(words(line), 1)
+    for old in sorted(carried.rglob(f"{digest}-try*.wav"), reverse=True):
+        try:
+            with wave.open(str(old), "rb") as w:
+                if w.getframerate() != RATE or w.getsampwidth() != 2 or w.getnchannels() != 1:
+                    continue
+                pcm = w.readframes(w.getnframes())
+        except (OSError, wave.Error, EOFError):
+            continue
+        secs = seconds_of(pcm)
+        if secs < MIN_SECONDS or not (WPS_MIN <= n / secs <= WPS_MAX):
+            continue
+        model = "carried"
+        for led in old.parents:
+            if (led / "paid_ledger.jsonl").is_file():
+                for row in (led / "paid_ledger.jsonl").read_text().splitlines():
+                    try:
+                        entry = json.loads(row)
+                    except ValueError:
+                        continue
+                    if str(entry.get("file", "")).endswith(old.name):
+                        model = entry.get("model") or model
+                break
+        write_wav(wav, pcm)
+        got = heard(wav)
+        score = round(match(line, got), 2) if got is not None else None
+        if score is not None and score < ASR_MIN:
+            wav.unlink(missing_ok=True)
+            continue
+        meta.write_text(json.dumps({"seconds": round(secs, 3), "model": model, "line": line,
+                                    "heard": got, "heard_match": score, "carried_from": str(old)}))
+        return wav, round(secs, 3), model
+    return None
+
+
 def take(line: str, extra: dict, voice: str, cache: Path = CACHE) -> tuple[Path, float, str]:
     """A checked take of one line as a 24 kHz wav: (path, seconds, model)."""
     prompt = prompt_for(line, extra)
@@ -373,33 +437,50 @@ def take(line: str, extra: dict, voice: str, cache: Path = CACHE) -> tuple[Path,
     if wav.is_file() and meta.is_file():
         m = json.loads(meta.read_text())
         return wav, m["seconds"], m["model"]
+    reused = carried_take(digest, line, wav, meta)
+    if reused:
+        return reused
     if not key():
         raise VoiceUnavailable("no GEMINI_API_KEY or GOOGLE_API_KEY in this environment")
     n = max(words(line), 1)
     last = ""
+    tries = 0
     for model in MODELS:
-        for wait in (0, 6, 20, 45):
+        for wait in (0, 6):
+            if tries >= MAX_ATTEMPTS:
+                raise VoiceUnavailable(f"Gemini TTS failed after {tries} paid tries ({last})")
             if wait:
                 time.sleep(wait)
+            tries += 1
             try:
-                pcm = trim_silence(synth_once(prompt, model, voice))
+                raw = synth_once(prompt, model, voice)
+            except (paid_outputs.Refused, paid_outputs.NotSaved) as e:
+                raise VoiceUnavailable(f"paid_outputs stopped the call: {e}") from None
             except urllib.error.HTTPError as e:
                 last = f"HTTP {e.code} from {model}"
+                if e.code in (402, 403):     # billing, quota or key: no retry on any model
+                    raise VoiceUnavailable(f"{last}, no retry") from None
                 if e.code in (429, 500, 502, 503, 504):
                     continue
-                break                        # 400 or 403 will not change on a retry: next model
+                break                        # 400 or 404 will not change on a retry: next model
             except Exception as e:           # never print bodies, URLs or headers
                 last = f"{type(e).__name__} from {model}"
                 continue
+            # Paid audio is in hand. Write it and keep it before any check or the next paid call,
+            # so a take that fails a check is still saved (owner, December 8th, 2026).
+            pcm = trim_silence(raw)
+            attempt = cache / f"{digest}-try{tries}.wav"
+            write_wav(attempt, pcm)
+            try:
+                paid_outputs.keep(attempt, "voice", model)
+            except paid_outputs.NotSaved as e:
+                raise VoiceUnavailable(f"a paid take could not be saved, no further call: {e}") from None
             secs = seconds_of(pcm)
             if secs < MIN_SECONDS or not (WPS_MIN <= n / secs <= WPS_MAX):
                 last = f"{model} read {n} words in {secs:.1f}s"
+                attempt.unlink(missing_ok=True)
                 continue
-            with wave.open(str(wav), "wb") as w:
-                w.setnchannels(1)
-                w.setsampwidth(2)
-                w.setframerate(RATE)
-                w.writeframes(pcm)
+            attempt.replace(wav)
             got = heard(wav)
             score = round(match(line, got), 2) if got is not None else None
             if score is not None and score < ASR_MIN:
@@ -469,6 +550,63 @@ def selftest() -> int:
                           "Chugach booked 18 percent of the room on June 30, 2031") == 1.0
                     and match("Six holes near Bethel.", "Sick soles near") < ASR_MIN,
                     "the transcript check reads numbers and dates fairly and catches a dropped read"))
+    # Paid takes are kept before their checks, tries are capped, and 403 stops at once. The network
+    # is stubbed, so paid() never runs and keep() pushes nothing.
+    import tempfile
+    real_synth, real_key = globals()["synth_once"], os.environ.get("GEMINI_API_KEY")
+    calls = []
+    os.environ["GEMINI_API_KEY"] = "stub"
+    try:
+        def short_take(prompt, model, voice):
+            calls.append(model)
+            return array.array("h", [3000, -3000] * 600).tobytes()   # 0.05 s, fails the speed check
+        globals()["synth_once"] = short_take
+        with tempfile.TemporaryDirectory() as d:
+            try:
+                take("Six words read far too fast.", {}, VOICE, Path(d))
+                results.append((False, "a line stops after MAX_ATTEMPTS paid tries"))
+            except VoiceUnavailable:
+                results.append((len(calls) == MAX_ATTEMPTS, f"a line stops after {MAX_ATTEMPTS} paid tries ({len(calls)})"))
+        calls.clear()
+        def billing(prompt, model, voice):
+            calls.append(model)
+            raise urllib.error.HTTPError("u", 403, "Forbidden", None, None)
+        globals()["synth_once"] = billing
+        with tempfile.TemporaryDirectory() as d:
+            try:
+                take("A line.", {}, VOICE, Path(d))
+                results.append((False, "403 stops the voice with no retry"))
+            except VoiceUnavailable:
+                results.append((calls == [MODELS[0]], f"403 stops the voice with no retry ({len(calls)} call)"))
+    finally:
+        globals()["synth_once"] = real_synth
+        if real_key is None:
+            os.environ.pop("GEMINI_API_KEY", None)
+        else:
+            os.environ["GEMINI_API_KEY"] = real_key
+    with tempfile.TemporaryDirectory() as d:
+        line = "Seven words read at an ordinary pace."
+        digest = hashlib.sha256(f"{VOICE}\n{prompt_for(line, {})}".encode()).hexdigest()[:20]
+        old = Path(d) / "carried" / "paid-assets" / "carousels-x" / ".tmp" / "reel-voice" / f"{digest}-try1.wav"
+        old.parent.mkdir(parents=True)
+        write_wav(old, array.array("h", [2000, -2000] * (RATE * 2)).tobytes())   # 4 s of tone
+        (old.parents[2] / "paid_ledger.jsonl").write_text(json.dumps(
+            {"file": f".tmp/reel-voice/{old.name}", "model": "gemini-3.1-flash-tts-preview"}) + "\n")
+        wav, meta = Path(d) / "t.wav", Path(d) / "t.json"
+        saved_asr = list(_ASR)
+        _ASR[:] = [type("Deaf", (), {"transcribe": lambda self, *a, **k: (_ for _ in ()).throw(RuntimeError())})()]
+        try:
+            got = carried_take(digest, line, wav, meta, Path(d) / "carried")
+        finally:
+            _ASR[:] = saved_asr
+        results.append((bool(got) and got[2] == "gemini-3.1-flash-tts-preview" and wav.is_file(),
+                        "a take an earlier run paid for and never published is reused before paying again"))
+    try:
+        paid_outputs.refuse_request("https://generativelanguage.googleapis.com/v1beta/models/x:generateContent",
+                                    {"generationConfig": {"responseModalities": ["VIDEO"]}})
+        results.append((False, "a VIDEO response modality is refused before any request"))
+    except paid_outputs.Refused:
+        results.append((True, "a VIDEO response modality is refused before any request"))
     for ok, line in results:
         print(f"  {'ok' if ok else 'FAIL'}   {line}")
     good = all(ok for ok, _ in results)

@@ -93,13 +93,23 @@ def main():
 
     if not actions:
         print(f"wrap_run: {args.run_date} already wrapped, nothing to do")
-        return
-    verb = "would" if args.check else "did"
-    for a in actions:
-        print(f"  {verb}: {a}")
-    print(f"wrap_run: {args.run_date} {'checked' if args.check else 'wrapped'}, "
-          f"{len(actions)} action(s)")
+    else:
+        verb = "would" if args.check else "did"
+        for a in actions:
+            print(f"  {verb}: {a}")
+        print(f"wrap_run: {args.run_date} {'checked' if args.check else 'wrapped'}, "
+              f"{len(actions)} action(s)")
+    return paid_check()
+
+
+def paid_check():
+    """The end of the run. A run that paid Gemini and published nothing exits 3, loudly, and
+    names where its outputs are kept for the next run (owner, December 8th, 2026: "Don't you ever
+    burn money and receive no output")."""
+    sys.path.insert(0, str(REPO / "scripts"))
+    import paid_outputs
+    return paid_outputs.verify(paid_outputs.published_count())
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

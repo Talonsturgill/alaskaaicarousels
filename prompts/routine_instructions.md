@@ -1317,7 +1317,8 @@ it was declined on 2026-09-24 against the CLI's own resolver.
    has one, and the honest move there is to finish the outstanding work rather
    than manufacture a second deliverable to look busy.
 
-1. `bash .claude/skills/carousel-engine/bootstrap.sh`
+1. `bash .claude/skills/carousel-engine/bootstrap.sh` (it also restores paid Gemini takes an earlier run
+   never published into `out/paid/carried/`; `reel_voice.py` reuses them before paying again).
 2. Read the three ledgers + all knowledge/config files listed above.
 3. carousel_no = number of entries in ledger/topics.json + 1.
 4. Extract the TOP 5 instincts (confidence >= 0.7) from
@@ -3860,6 +3861,8 @@ number, or exactly what is still broken and what was tried.
 Already-committed ledger updates aside, end the run with a summary
 message: story, score, slide count, what the critics caught, what was
 learned, the one thing to improve next run, and the PHASE 13.9 "Nightly check:" line. Mark run_state complete.
+Then run `python3 scripts/wrap_run.py --run-date <date>`. Exit 3 means this run paid for Gemini output
+and published nothing: lead the summary with that and where `paid_outputs.py` says the outputs are kept.
 
 ---
 

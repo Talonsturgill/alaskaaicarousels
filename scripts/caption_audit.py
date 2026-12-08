@@ -501,7 +501,10 @@ def main(argv):
     open_items = [r for r in report if r['action'] in ('needs-writer', 'not-editable', 'edit-failed',
                                                        'patch-failed', 'comment-failed')]
     print('caption audit: %d fixed, %d need the writer or cannot be edited' % (fixed, len(open_items)))
-    return 0
+    # Every firing that publishes ends here. One that paid Gemini and published nothing fails
+    # loudly and names where its outputs are kept (owner, December 8th, 2026).
+    import paid_outputs
+    return paid_outputs.verify(paid_outputs.published_count())
 
 
 if __name__ == '__main__':
