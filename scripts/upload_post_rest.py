@@ -19,6 +19,7 @@ import subprocess
 import sys
 from datetime import datetime, timezone
 from upload_post_state import GitState
+import human_pace
 import post_windows
 import story_guard
 import x_series
@@ -29,6 +30,10 @@ BASE = 'https://api.upload-post.com/api'
 # 7 days of Upload-Post history, the queue and the lane ledgers before its claim. A repeat raises and
 # nothing is sent. Tests swap this hook; nothing else may.
 STORY_GUARD = story_guard.publish_check
+# HUMAN PACE (owner, December 8th, 2026): every real Alaska upload sits at least
+# human_pace.MIN_SPACING_MINUTES from that profile's other posts on the same platform, moved
+# later and never dropped. Tests swap this hook; None turns it off.
+HUMAN_PACE = True
 ROUTES = {
     'users': ('/uploadposts/users', set()),
     'facebook-pin': ('/uploadposts/users/facebook-page', {'profile_username'}),
@@ -1456,10 +1461,56 @@ def pinterest_boards(manifest, send=transport):
     return response
 
 
+def human_pace_fields(manifest, fields, send):
+    """HUMAN PACE (owner, December 8th, 2026). Move this post to the first time at least
+    human_pace.spacing() from every other post of its profile on its platform, from the history
+    and schedule the story guard reads (same cache) plus this container's own sends. Only later,
+    never dropped. Returns the record for the receipt, or None when the time stands."""
+    platform = manifest['platform']
+    profile = manifest['user']
+    now = CLOCK()
+    scheduled = fields.get('scheduled_date')
+    proposed = story_guard.parse_time(scheduled) if scheduled else now
+    unread = None
+    try:
+        items = story_guard.coverage(send, now=now)
+    except (RuntimeError, OSError, ValueError, subprocess.TimeoutExpired) as error:
+        # Never dropped: an unreadable history paces on this container's own sends alone, and
+        # the receipt says so. The story guard still refuses an ordinary post it can't check.
+        items, unread = [], type(error).__name__ + ': ' + str(error)[:160]
+    existing = [story_guard.parse_time(i.get('at')) for i in items
+                if i.get('kind') in ('live', 'scheduled') and platform in story_guard.platforms_of(i)]
+    existing += human_pace.recent_sends(platform, profile, now=now)
+    moved = human_pace.next_slot(platform, proposed, existing, now=now)
+    if moved <= proposed:
+        return {'unread': unread} if unread else None
+    when = human_pace.ceil_second(moved)
+    fields['scheduled_date'] = when.strftime('%Y-%m-%dT%H:%M:%SZ')
+    fields.pop('async_upload', None)
+    return {'from': scheduled or 'now', 'to': fields['scheduled_date'],
+            'local': post_windows.to_local(when).strftime('%a %Y-%m-%d %H:%M %Z'),
+            'minutes': int(human_pace.spacing(platform).total_seconds() // 60),
+            'reason': 'another %s post sits inside the human pace spacing' % platform,
+            **({'unread': unread} if unread else {})}
+
+
 def upload(manifest, receipt_dir, dry_run=False, send=transport, state_store=None, boards=None):
     if boards is None:
         boards = pinterest_boards(manifest, send)
     path, fields, media, identity = build(manifest, boards)
+    paced = None
+    guard_send = send
+    if HUMAN_PACE and not dry_run and manifest['user'] == 'alaska_ai':
+        # One read of the history and schedule serves both the pacing and the story guard.
+        reads = {}
+
+        def guard_send(route, *args, **kwargs):
+            if args or kwargs:
+                return send(route, *args, **kwargs)
+            if route not in reads:
+                reads[route] = send(route)
+            return reads[route]
+        paced = human_pace_fields(manifest, fields, guard_send)
     receipt = Path(receipt_dir) / ('upload-post-' + digest(identity) + '.json')
     fingerprint = digest({'identity': identity, 'media_sha256': [m['sha256'] for m in media],
                           'media_type': manifest['media_type'], 'fields': fields})
@@ -1469,6 +1520,8 @@ def upload(manifest, receipt_dir, dry_run=False, send=transport, state_store=Non
     if fields.get('scheduled_date'):
         # Accepted means queued for this time, not published. Verify after it passes.
         info['scheduled_date'] = fields['scheduled_date']
+    if paced:
+        info['human_pace'] = paced
     if manifest.get('fallback'):
         # Photos in place of the Reel (THE DECK FORMAT): the receipt names why, so the run report does.
         info['fallback'] = manifest['fallback']
@@ -1484,7 +1537,7 @@ def upload(manifest, receipt_dir, dry_run=False, send=transport, state_store=Non
         return {**info, 'state': 'DRY_RUN', 'fields': fields, 'media': media}
     require(receipt.parent.is_dir(), 'existing edition scratch directory required')
     if STORY_GUARD is not None:
-        verdict = STORY_GUARD(manifest, guard_fields(fields), receipt_dir, send)
+        verdict = STORY_GUARD(manifest, guard_fields(fields), receipt_dir, guard_send)
         info['story_guard'] = verdict['verdict'] if verdict else 'not checked: exempt or not Alaska'
     store = state_store or GitState(Path(__file__).resolve().parents[1], manifest['repository'])
     if manifest.get('alert') is not None:
@@ -1506,6 +1559,9 @@ def upload(manifest, receipt_dir, dry_run=False, send=transport, state_store=Non
         code, response = send(path, fields, media, ENDPOINTS[manifest['media_type']][1])
         info.update(http_status=code, response=redact(response))
         info['state'] = 'ACCEPTED' if 200 <= code < 300 else 'UNKNOWN'
+        if HUMAN_PACE and manifest['user'] == 'alaska_ai' and info['state'] == 'ACCEPTED':
+            sent_at = story_guard.parse_time(fields.get('scheduled_date')) or CLOCK()
+            human_pace.remember(manifest['platform'], manifest['user'], sent_at)
         if isinstance(response, dict):
             for key in ('request_id', 'job_id'):
                 if response.get(key):

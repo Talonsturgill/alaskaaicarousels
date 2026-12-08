@@ -4,6 +4,7 @@ on:
     paths:
       - 'scripts/upload_post*.py'
       - 'scripts/story_guard.py'
+      - 'scripts/human_pace.py'
       - 'tests/fixtures/story_guard_history.json'
       - 'scripts/music_log.py'
       - 'scripts/deck_reel.py'
@@ -40,6 +41,7 @@ on:
     paths:
       - 'scripts/upload_post*.py'
       - 'scripts/story_guard.py'
+      - 'scripts/human_pace.py'
       - 'tests/fixtures/story_guard_history.json'
       - 'scripts/music_log.py'
       - 'scripts/deck_reel.py'
@@ -109,3 +111,5 @@ jobs:
         run: python3 scripts/velocity.py --self-test && python3 scripts/coverage.py --self-test
       - name: Seven day story rule, no repeat within a week on any platform (no provider calls)
         run: python3 scripts/story_guard.py --self-test
+      - name: Human pace, spacing between posts on one platform (no provider calls)
+        run: python3 scripts/human_pace.py --self-test
