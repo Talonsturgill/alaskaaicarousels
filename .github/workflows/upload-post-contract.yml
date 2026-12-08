@@ -23,6 +23,8 @@ on:
       - 'ledger/velocity.json'
       - 'prompts/velocity_routine.md'
       - 'scripts/coverage.py'
+      - 'scripts/format_mix.py'
+      - 'scripts/platform_coverage.py'
       - 'scripts/voice_mode.py'
       - 'scripts/caption_gate.py'
       - 'scripts/mcp_publish_guard.py'
@@ -60,6 +62,8 @@ on:
       - 'ledger/velocity.json'
       - 'prompts/velocity_routine.md'
       - 'scripts/coverage.py'
+      - 'scripts/format_mix.py'
+      - 'scripts/platform_coverage.py'
       - 'scripts/voice_mode.py'
       - 'scripts/caption_gate.py'
       - 'scripts/mcp_publish_guard.py'
@@ -108,7 +112,7 @@ jobs:
       - name: View loop, classification, age projection and scorecard (no provider calls)
         run: python3 scripts/view_tracker.py self-test
       - name: Velocity lane, windows, live X count, dedupe and copy rules (no provider calls)
-        run: python3 scripts/velocity.py --self-test && python3 scripts/coverage.py --self-test
+        run: python3 scripts/velocity.py --self-test && python3 scripts/coverage.py --self-test && python3 scripts/format_mix.py --self-test && python3 scripts/platform_coverage.py --self-test
       - name: Seven day story rule, no repeat within a week on any platform (no provider calls)
         run: python3 scripts/story_guard.py --self-test
       - name: Human pace, spacing between posts on one platform (no provider calls)

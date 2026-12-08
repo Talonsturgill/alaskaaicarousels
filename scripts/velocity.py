@@ -338,11 +338,35 @@ def validate(post, data):
                     "slideshow (owner, December 7th, 2026)")
     if new:
         errs += quality_problems(post)
+        errs += coverage_problems(post)
+        mix = format_mix().velocity_problem(post, data["posts"])
+        if mix:
+            errs.append(mix)
     bad = [p for p in post.get("platforms", []) if p not in PLATFORMS]
     if bad:
         errs.append(f"unknown platforms {bad}")
     errs += copy_problems(post.get("headline", ""), "headline")
     return errs
+
+
+def format_mix():
+    sys.path.insert(0, str(REPO / "scripts"))
+    import format_mix as fm
+    return fm
+
+
+def coverage_problems(post):
+    """Every velocity post goes on every Alaska platform (owner, December 8th, 2026: "No post should
+    ever skip platforms"). YouTube takes video only, so still art made on a real fallback may skip
+    it; nothing else may be left off."""
+    need = set(PLATFORMS)
+    if post.get("format") == "art":
+        need.discard("youtube")
+    missing = sorted(need - set(post.get("platforms") or []))
+    if missing:
+        return [f"every story goes on every platform (owner, December 8th, 2026), and {missing} "
+                "is not queued. Queue it, or run scripts/platform_coverage.py heal"]
+    return []
 
 
 def quality_problems(post):
@@ -565,9 +589,9 @@ def self_test():
     rev = tmp / "film_review.json"
     rev.write_text(json.dumps({"checks": {k: "pass" for k in AI_TELLS}}))
     q = {"edition_id": "2026-12-08-velocity-1", "headline": "Juneau buys a tutor", "entities": ["Juneau"],
-         "sources": ["https://example.org"], "format": "film", "platforms": ["linkedin", "x"],
+         "sources": ["https://example.org"], "format": "film", "platforms": list(PLATFORMS),
          "made_by": {"art": "agent-a", "copy": "agent-b"}, "film_review": str(rev),
-         "readback": {"linkedin": "ok", "x": "ok"}}
+         "readback": {p: "ok" for p in PLATFORMS}}
     dq = {"posts": [], "runs": []}
     ok(record(dict(q), dq) == [], "records a reviewed, read-back film")
     ok(any("slideshow" in e for e in record({**q, "edition_id": "2026-12-08-velocity-2", "format": "reel"}, dq)),
@@ -578,6 +602,16 @@ def self_test():
        "refuses a post with no agents of its own")
     ok(any("read-back" in e for e in record({**q, "edition_id": "2026-12-08-velocity-2", "readback": {"x": "ok"}}, dq)),
        "refuses a post not read back on every platform")
+    ok(any("every platform" in e for e in record({**q, "edition_id": "2026-12-08-velocity-2",
+                                                   "platforms": ["linkedin", "x"]}, dq)),
+       "refuses a velocity post left off any Alaska platform")
+    art = {**q, "format": "art", "static_reason": "the Gemini voice returned 402, no film possible",
+           "platforms": [p for p in PLATFORMS if p != "youtube"]}
+    stills = {"posts": [{"format": "art"}], "runs": []}
+    ok(any("video first" in e for e in record({**art, "edition_id": "2026-12-08-velocity-2"}, stills)),
+       "refuses a second still in five velocity posts")
+    ok(record({**art, "edition_id": "2026-12-08-velocity-2", "fallback": "no_voice"}, stills) == [],
+       "takes still art on a named fallback, YouTube aside")
     rev2 = tmp / "bad.json"
     rev2.write_text(json.dumps({"checks": {**{k: "pass" for k in AI_TELLS}, "clean_lettering": "fail"}}))
     ok(any("clean_lettering" in e for e in record({**q, "edition_id": "2026-12-08-velocity-2", "film_review": str(rev2)}, dq)),

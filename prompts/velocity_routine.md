@@ -19,6 +19,17 @@ morning, midday and late afternoon.
 `scripts/velocity.py` holds the guarantees: edition ids, what is already told, the copy rules, the
 live X count and the ledger. A refusal from it is a fix-and-retry, never a reason to edit it.
 
+## VIDEO FIRST, EVERY PLATFORM (owner, December 8th, 2026)
+
+"I want, like, video first... here and there is okay." Every velocity post is the voiced
+illustrated film unless the voice or the render truly failed: still art takes `"fallback":
+"no_voice"` or `"render_failed"` in the ledger row and its manifests, and `velocity.py record`
+refuses a second still in any five velocity posts (`scripts/format_mix.py`). And "No post should
+ever. skip platforms": `velocity.py record` refuses a post that is not queued on all ten Alaska
+platforms (still art on a fallback may skip YouTube only). Before the Wrap, run
+`python3 scripts/platform_coverage.py edition --edition <id>` for each edition and queue whatever
+it names. See VIDEO FIRST AND EVERY PLATFORM at the top of `prompts/routine_instructions.md`.
+
 ## THE BAR (owner, December 7th, 2026)
 
 His words on the call, after the three catch-up posts of that afternoon: "I want every single post
