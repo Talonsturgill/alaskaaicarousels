@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-07T22:33:26Z",
+ "generated": "2026-12-08T04:41:48Z",
  "for_date": "2026-12-07",
  "source": "Alaska State Legislature, BASIS (www.akleg.gov)",
  "sessions": {
@@ -13,7 +13,12 @@
    "note": "BaoSystemFault Invalid Session Number."
   }
  },
- "failed": [],
+ "failed": [
+  {
+   "source": "basis detail HB 239",
+   "error": "XmlSchemaValidationException (12/7/2026 7:42:10 PM) Contact System Admin at shay.wilson@akleg.gov"
+  }
+ ],
  "bills": [
   {
    "id": "34-hb-47",
@@ -819,7 +824,7 @@
    "next_hearing": null,
    "first_seen": "2026-11-30",
    "moves": [],
-   "last_read": "2026-12-07T22:33:26Z",
+   "last_read": "2026-12-08T04:41:48Z",
    "last_changed": "2026-11-30",
    "stage": "ended"
   },
@@ -2021,9 +2026,10 @@
    "next_hearing": null,
    "first_seen": "2026-11-30",
    "moves": [],
-   "last_read": "2026-12-07T22:33:26Z",
+   "last_read": "2026-12-08T04:41:48Z",
    "last_changed": "2026-11-30",
-   "stage": "law"
+   "stage": "law",
+   "detail_stale": true
   },
   {
    "id": "34-hb-240",
@@ -2128,7 +2134,7 @@
    "next_hearing": null,
    "first_seen": "2026-11-30",
    "moves": [],
-   "last_read": "2026-12-07T22:33:26Z",
+   "last_read": "2026-12-08T04:41:48Z",
    "last_changed": "2026-11-30",
    "stage": "ended"
   },
@@ -2225,7 +2231,7 @@
      "note": "HB 251 joined the tracker"
     }
    ],
-   "last_read": "2026-12-07T22:33:26Z",
+   "last_read": "2026-12-08T04:41:48Z",
    "last_changed": "2026-12-01",
    "stage": "ended"
   },
@@ -2316,7 +2322,7 @@
    "next_hearing": null,
    "first_seen": "2026-11-30",
    "moves": [],
-   "last_read": "2026-12-07T22:33:26Z",
+   "last_read": "2026-12-08T04:41:48Z",
    "last_changed": "2026-11-30",
    "stage": "ended"
   },
@@ -2483,7 +2489,7 @@
    "next_hearing": null,
    "first_seen": "2026-11-30",
    "moves": [],
-   "last_read": "2026-12-07T22:33:26Z",
+   "last_read": "2026-12-08T04:41:48Z",
    "last_changed": "2026-11-30",
    "stage": "ended"
   },
@@ -2812,7 +2818,7 @@
      "note": "HJR 40 joined the tracker"
     }
    ],
-   "last_read": "2026-12-07T22:33:26Z",
+   "last_read": "2026-12-08T04:41:48Z",
    "last_changed": "2026-12-01",
    "stage": "ended"
   },
@@ -2918,7 +2924,7 @@
    "next_hearing": null,
    "first_seen": "2026-11-30",
    "moves": [],
-   "last_read": "2026-12-07T22:33:26Z",
+   "last_read": "2026-12-08T04:41:48Z",
    "last_changed": "2026-11-30",
    "stage": "ended"
   },
@@ -3019,7 +3025,7 @@
    "next_hearing": null,
    "first_seen": "2026-11-30",
    "moves": [],
-   "last_read": "2026-12-07T22:33:26Z",
+   "last_read": "2026-12-08T04:41:48Z",
    "last_changed": "2026-11-30",
    "stage": "ended"
   },
@@ -3690,7 +3696,7 @@
      "note": "SB 64 joined the tracker"
     }
    ],
-   "last_read": "2026-12-07T22:33:26Z",
+   "last_read": "2026-12-08T04:41:48Z",
    "last_changed": "2026-12-01",
    "stage": "vetoed"
   },
@@ -3920,7 +3926,7 @@
    "next_hearing": null,
    "first_seen": "2026-11-30",
    "moves": [],
-   "last_read": "2026-12-07T22:33:26Z",
+   "last_read": "2026-12-08T04:41:48Z",
    "last_changed": "2026-11-30",
    "stage": "ended"
   },
@@ -4177,7 +4183,7 @@
    "next_hearing": null,
    "first_seen": "2026-11-30",
    "moves": [],
-   "last_read": "2026-12-07T22:33:26Z",
+   "last_read": "2026-12-08T04:41:48Z",
    "last_changed": "2026-11-30",
    "stage": "ended"
   },
@@ -4272,6 +4278,6 @@
   }
  ],
  "count": 12,
- "last_success": "2026-12-07T22:33:26Z",
+ "last_success": "2026-12-08T04:41:48Z",
  "moved": []
 }
