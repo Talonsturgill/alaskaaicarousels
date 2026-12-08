@@ -26,9 +26,10 @@ to be queued."
    reconcile an unknown one against history before anything else. YouTube takes video only, so an
    edition with no Reel gets one rendered with its voice first. `velocity.py record` refuses a
    velocity post left off any platform.
-3. A still that is only scheduled may be replaced by its edition's voiced Reel: cancel the still
-   with Upload-Post `cancel_scheduled`, then upload the Reel with `"segment_index": 90` and
-   `"recut": {"replaces": ["<the still's job id>"], "reason": "..."}`. The helper refuses a recut
+3. A still that is only scheduled may be replaced by its edition's voiced Reel: write the Reel's
+   manifest with `"segment_index": 90` and `"recut": {"replaces": ["<the still's job id>"],
+   "reason": "..."}`, dry run it, cancel the still with
+   `python3 scripts/upload_post_rest.py recut-cancel --manifest <that manifest>`, then upload it. The helper refuses a recut
    while the still is in the schedule or if the job was not this edition's own post on that
    platform. A still already live stays live (never post a story twice on one platform).
 4. Every run, after PHASE 13.8, runs PHASE 13.85 (coverage heal) below.
@@ -41,8 +42,8 @@ today's edition and do not draft any Gmail. `git fetch origin main && git checko
 origin/main`, read `CLAUDE.md` and VIDEO FIRST AND EVERY PLATFORM above, then:
 1. For each still the message names as a recut (edition, platform, job id), render the edition's
    voiced Reel once from its released art and copy (THE VOICE, THE DECK REEL, the music rotation),
-   look at a frame from each part, cancel each named still with `cancel_scheduled`, and upload the
-   Reel per platform as a recut (item 3 above). Add YouTube for the edition if it is missing.
+   look at a frame from each part, and replace each named still per platform as a recut (item 3
+   above). A still whose window is under 20 minutes away when you reach it stays as it is. Add YouTube for the edition if it is missing.
 2. Run PHASE 13.85 for the window the message gives (7 days by default) and heal every gap.
 3. Run PHASE 13.8 (the caption read-back audit), commit the ledgers to main, and stop. The run
    report lists per edition what was queued, retried, reconciled or recut, with times.

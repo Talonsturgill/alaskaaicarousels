@@ -71,7 +71,9 @@ named. The nightly deck is the voiced Reel on every feed platform and a pin on P
 edition of the last 7 days missing, failed or unknown on any platform. PHASE 13.85 heals the gaps
 every run, through the helper, so each lands paced in its own window. A still that is only scheduled
 can be replaced by its Reel as a recut (segment 90, `recut.replaces`), only after the still is
-cancelled. A daytime fix is fired with the first line `COVERAGE FIRING`. Self-tests:
+cancelled, through `upload_post_rest.py recut-cancel` (the one `DELETE /uploadposts/schedule/<job_id>` this
+repository may call, and only for that edition's own scheduled still). A daytime fix is fired with the first
+line `COVERAGE FIRING`. Self-tests:
 `python3 scripts/format_mix.py --self-test`, `python3 scripts/platform_coverage.py --self-test`.
 
 ## Seven day story rule (owner, December 7th, 2026)

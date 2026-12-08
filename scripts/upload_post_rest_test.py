@@ -276,6 +276,30 @@ class RestTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 rest.upload(theirs, d, send=send, state_store=Lost())
 
+    def test_recut_cancel_only_this_editions_scheduled_still(self):
+        class State(MemoryState):
+            def records(self, edition_id=None):
+                return [{'identity': {'edition_id': '2026-11-10', 'platform': 'instagram'},
+                         'result': {'job_id': 'a' * 32}}]
+        deleted = []
+
+        def send(route):
+            return 200, {'scheduled_posts': [
+                {'job_id': 'a' * 32, 'profile_username': 'alaska_ai', 'platforms': ['instagram'], 'post_type': 'photo'},
+                {'job_id': 'b' * 32, 'profile_username': 'alaska_ai', 'platforms': ['instagram'], 'post_type': 'photo'},
+                {'job_id': 'd' * 32, 'profile_username': 'alaska_ai', 'platforms': ['instagram'], 'post_type': 'video'}]}
+
+        def delete(path):
+            deleted.append(path)
+            return 200, {'success': True}
+        self.assertEqual(rest.recut_cancel(self.recut(), State(), send, delete)['cancelled'], 'a' * 32)
+        for job in ('b' * 32, 'd' * 32, 'e' * 32):
+            m = self.recut()
+            m['recut']['replaces'] = [job]
+            with self.assertRaises(ValueError):
+                rest.recut_cancel(m, State(), send, delete)
+        self.assertEqual(deleted, ['/uploadposts/schedule/' + 'a' * 32])
+
     def test_film_facebook_stays_full_video(self):
         _, fields, _, _ = rest.build(manifest('facebook', 'video', repo='alaska-ai-weekly'))
         self.assertEqual(fields['facebook_media_type'], 'VIDEO')

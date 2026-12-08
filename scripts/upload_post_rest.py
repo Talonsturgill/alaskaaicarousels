@@ -775,6 +775,33 @@ def recut_check(manifest, store, send):
     require(not replaces & queued, 'cancel the still first: %s is still scheduled' % sorted(replaces & queued))
 
 
+def recut_cancel(manifest, store, send, delete):
+    """Cancel the scheduled still a recut replaces (DELETE /uploadposts/schedule/<job_id>). Only an
+    Alaska still of this edition, on this platform, still in the schedule. Run it only after the
+    edition's Reel rendered and its dry run passed, then upload the Reel."""
+    require(manifest.get('user') == 'alaska_ai' and manifest.get('recut'), 'recut-cancel takes an Alaska recut manifest')
+    job = manifest['recut']['replaces']
+    require(len(job) == 1, 'cancel one still per call')
+    job = job[0]
+    response = send('/uploadposts/schedule')
+    require(isinstance(response, tuple) and 200 <= response[0] < 300, 'recut-cancel needs a readable schedule')
+    rows = [r for r in response_rows(response, 'scheduled_posts') if r.get('job_id') == job]
+    require(rows, 'job %s is not scheduled (already published or cancelled)' % job)
+    row = rows[0]
+    require(row.get('profile_username') == 'alaska_ai' and row.get('platforms') == [manifest['platform']],
+            'job %s is not an Alaska %s post' % (job, manifest['platform']))
+    require(str(row.get('post_type')).lower() != 'video', 'job %s is already a video' % job)
+    mine = [entry for entry in store.records(manifest['edition_id'])
+            if entry['identity']['platform'] == manifest['platform']]
+    own = {(entry.get('result') or {}).get('job_id') for entry in mine}
+    lost = any(not (entry.get('result') or {}).get('job_id') for entry in mine)
+    taken = {(entry.get('result') or {}).get('job_id') for entry in store.records()} - own
+    require(job in own or (lost and job not in taken), 'job %s is not this edition\'s own post' % job)
+    status, body = delete('/uploadposts/schedule/' + job)
+    require(200 <= status < 300, 'cancel of %s answered HTTP %d' % (job, status))
+    return {'cancelled': job, 'platform': manifest['platform'], 'edition_id': manifest['edition_id']}
+
+
 def response_rows(response, key):
     data = response[1] if isinstance(response, tuple) else response
     data = data.get('result', data) if isinstance(data, dict) else data
@@ -1700,6 +1727,8 @@ def main():
     connected.add_argument('--repository', required=True, choices=BRANDS)
     formats = sub.add_parser('deck-format', help='Read-only: which media type the nightly deck posts on each feed platform')
     formats.add_argument('--edition', required=True, help='the nightly edition, YYYY-MM-DD')
+    cancel = sub.add_parser('recut-cancel', help='Cancel the one scheduled still a recut manifest replaces')
+    cancel.add_argument('--manifest', required=True)
     state = sub.add_parser('state')
     state.add_argument('--repository', required=True, choices=BRANDS)
     state.add_argument('--edition-id')
@@ -1711,6 +1740,14 @@ def main():
             if args.initialize:
                 store.initialize()
             print(canonical(store.records(args.edition_id)))
+            return 0
+        if args.command == 'recut-cancel':
+            import caption_audit
+            m = json.loads(Path(args.manifest).read_text())
+            build(m)
+            store = GitState(Path(__file__).resolve().parents[1], m['repository'])
+            print(canonical(recut_cancel(m, store, transport,
+                                         lambda path: caption_audit.transport(path, 'DELETE'))))
             return 0
         if args.command == 'deck-format':
             require(DECK_EDITION.fullmatch(args.edition) is not None, 'edition must be YYYY-MM-DD')
