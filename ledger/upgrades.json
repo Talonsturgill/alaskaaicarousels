@@ -4073,7 +4073,7 @@
       ],
       "verification": "python3 scripts/freshness_gate.py --self-test: PASS 38 checks (5 new: candidates read, a story under both keys counted once, a copied list can't fill a thin scout, stale candidates don't fill, a renamed list is THIN by name); python3 scripts/freshness_gate_test.py: 16 tests OK. Reconstruction: No.135's six scout files with the showrunner's `stories` copy removed, HEAD prints SCOUT GATE: FAIL (community 0 fresh), the fix prints PASS (community 2, policy 1 lead-eligible); the files as persisted (both keys) still read 2 and 1, not doubled. Engine untouched.",
       "rollback": "revert the upgrade(2026-12-07) commit, or restore scripts/freshness_gate.py and the Phase 2 paragraph",
-      "commit": "upgrade(2026-12-07)"
+      "commit": "c828ebf72"
     },
     {
       "run_date": "2026-12-07",
@@ -4088,7 +4088,7 @@
       ],
       "verification": "python3 tests/akpost_holdink_verify.py: all passed, 4 new checks (Chromium 158): the reconstruction (an orange strip, graded, then a fir bench drawn after the grade, held with a full-canvas rect) turns the wood up to 11.6 degrees toward the ink and the call console.errors 'AKPOST.holdInk spill' with spillShare 0.96; a rect tight to the strip is silent and leaves the wood byte for byte; the full-frame gold hold stays silent (spill 0); the 9 prior checks unchanged. A first cut counted feathered-edge pixels that never changed a byte (62,185 'moved', 14,400 changed) and was replaced by the 2 degree visible-turn rule before it counted. tests/akpost_grade_scale_verify.py ALL HOLD, tests/akpost_reserve_verify.py all passed, node --check clean. examples/demo-deck: render 4 OK 0 errors, qa 0 fails (WARN: the usual busy-art and ring warns). out/2026-12-07/slides rendered to scratch: 7 OK 0 errors, no holdInk call in any of them and no holdInk console error; qa's one FAIL (01 contact shadow) and 12 contrast warns on 03 belong to slides the showrunner was editing during the render (01 and 07 modified 07:13, 02 to 06 07:15, after its own 07:06 qa) and touch no akpost path changed here.",
       "rollback": "revert the upgrade(2026-12-07) commit, or restore holdInk's counter and console.error block in assets/js/akpost.js",
-      "commit": "upgrade(2026-12-07)"
+      "commit": "c828ebf72"
     },
     {
       "run_date": "2026-12-07",
@@ -4101,7 +4101,7 @@
       ],
       "verification": "python3 scripts/caption_audit.py --self-test: OK, with a new document case (a clean document reports nothing and writes nothing; a description with a bare link is PATCHed with caption equal to the clean text, platform_content {linkedin: {caption}}, no title). HEAD on the same fixture reports needs-writer 'body on linkedin is 42 characters, a full post needs 400'. The gate's rules are unchanged; the body rules now read the field that is the body.",
       "rollback": "revert the upgrade(2026-12-07) commit, or restore audit_scheduled and check in scripts/caption_audit.py",
-      "commit": "upgrade(2026-12-07)"
+      "commit": "c828ebf72"
     }
   ],
   "scan_log": [

@@ -136,7 +136,7 @@ export function init(THREE, AKT) {
     const lp = o.lamp || [0.05, 0.95, 0.12], aim = o.aim || [0.05, 0, 0];
     const spot = new THREE.SpotLight(SHOP.kelvin(k), o.lampI != null ? o.lampI : 7.5, 4, o.cone || 0.62, 0.55, 1.4);
     spot.position.set(lp[0], lp[1], lp[2]); spot.target.position.set(aim[0], aim[1], aim[2]);
-    spot.castShadow = true; spot.shadow.mapSize.set(2048, 2048); spot.shadow.bias = -0.0002;
+    spot.castShadow = true; spot.shadow.mapSize.set(4096, 4096); spot.shadow.bias = -0.0003; spot.shadow.normalBias = 0.02;
     if (R.softShadows) { spot.shadow.radius = R.softShadows.radius; spot.shadow.blurSamples = R.softShadows.blurSamples; }
     spot.shadow.camera.near = 0.2; spot.shadow.camera.far = 3;
     R.scene.add(spot); R.scene.add(spot.target);
@@ -174,10 +174,13 @@ export function init(THREE, AKT) {
     o = o || {};
     const N = o.tabs || 15, HI = o.hi || 9;
     const W = 0.30, D = 0.27, T = 0.0035, STACK = 0.034;
-    const vinyl = new THREE.MeshPhysicalMaterial({ color: 0x15181c, roughness: 0.52, metalness: 0, clearcoat: 0.35, clearcoatRoughness: 0.45 });
+    const vinyl = new THREE.MeshPhysicalMaterial({ color: 0x1d2128, roughness: 0.38, metalness: 0, clearcoat: 0.45, clearcoatRoughness: 0.3 });
     const card = new THREE.MeshStandardMaterial({ color: SHOP.GALV, roughness: 0.7, metalness: 0.05 });
     const hi = new THREE.MeshStandardMaterial({ color: o.hiColor || 0xff4f0a, roughness: 0.55, metalness: 0, emissive: SHOP.ORANGE, emissiveIntensity: o.hiGlow || 0.04 });
-    const paperMat = new THREE.MeshStandardMaterial({ color: SHOP.PAPER, roughness: 0.92 });
+    const tooth = document.createElement('canvas'); tooth.width = tooth.height = 512; { const tc = tooth.getContext('2d'), r = rng(1359), im = tc.createImageData(512, 512);
+      for (let i = 0; i < im.data.length; i += 4) { const v = 110 + r() * 70; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; } tc.putImageData(im, 0, 0); }
+    const toothTex = new THREE.CanvasTexture(tooth); toothTex.wrapS = toothTex.wrapT = THREE.RepeatWrapping; toothTex.repeat.set(3, 3);
+    const paperMat = new THREE.MeshStandardMaterial({ color: 0xded7c7, roughness: 0.95, bumpMap: toothTex, bumpScale: 0.6 });
     const nickel = new THREE.MeshStandardMaterial({ color: 0xc9ced3, metalness: 1, roughness: 0.22 });
     const G = new THREE.Group();
     const tabZ = i => -D / 2 + 0.012 + (i + 0.5) * ((D - 0.024) / N);   // staircase along the fore-edge
@@ -185,9 +188,9 @@ export function init(THREE, AKT) {
       const back = slab(W, D, T, 0.006, vinyl); back.position.set(0, T / 2, 0); G.add(back);
       for (let i = 0; i < N; i++) {
         const y = T + 0.003 + (i / (N - 1)) * (STACK - 0.006);
-        const sheet = slab(W - 0.02, D - 0.012, 0.0008, 0.002, (i === HI - 1) ? hi : card); sheet.position.set(0.004, y, 0); G.add(sheet);
+        const sheet = slab(W - 0.02, D - 0.012, 0.0008, 0.002, card); sheet.position.set(0.004, y, 0); G.add(sheet);
         const protrude = (i === HI - 1) ? (o.proud || 0.024) : (o.tabOut || 0.016);
-        const tab = slab(protrude + 0.012, (D - 0.024) / N - 0.0012, 0.0009, 0.0025, (i === HI - 1) ? hi : card);
+        const tab = slab(protrude + 0.012, (D - 0.024) / N - 0.0045, 0.0012, 0.0025, (i === HI - 1) ? hi : card);
         tab.position.set(W / 2 - 0.006 + protrude / 2, y, tabZ(i)); G.add(tab);
       }
       const front = slab(W, D, T, 0.006, vinyl); front.position.set(0, STACK + T * 1.5, 0); G.add(front);
@@ -230,7 +233,7 @@ export function init(THREE, AKT) {
   SHOP.hardhat = function (o) {
     o = o || {};
     const shell = new THREE.MeshPhysicalMaterial({ color: o.color || SHOP.LIME, roughness: 0.32, clearcoat: 1, clearcoatRoughness: 0.18 });
-    const band = new THREE.MeshStandardMaterial({ color: 0xb9c2c9, metalness: 0.15, roughness: 0.35, emissive: 0x2a3036, emissiveIntensity: 0.6 });
+    const band = new THREE.MeshStandardMaterial({ color: 0xc9d3dc, metalness: 0.9, roughness: 0.28 });
     const G = new THREE.Group();
     const prof = []; for (let i = 0; i <= 32; i++) { const a = (i / 32) * Math.PI / 2; prof.push(new THREE.Vector2(0.105 * Math.cos(a) + 0.0001, 0.115 * Math.sin(a))); }
     const dome = new THREE.Mesh(new THREE.LatheGeometry(prof, 96), shell); dome.scale.set(1, 1, 1.18); dome.position.y = 0.012; G.add(dome);
@@ -239,7 +242,7 @@ export function init(THREE, AKT) {
     const brimProf = [new THREE.Vector2(0.103, 0.016), new THREE.Vector2(0.112, 0.008), new THREE.Vector2(0.124, -0.001),
       new THREE.Vector2(0.131, -0.007), new THREE.Vector2(0.134, -0.004), new THREE.Vector2(0.133, 0.0), new THREE.Vector2(0.104, 0.008)];
     const brim = new THREE.Mesh(new THREE.LatheGeometry(brimProf, 128), shell); brim.scale.set(1, 1, 1.18); brim.position.y = 0.019; G.add(brim);
-    const bandM = new THREE.Mesh(new THREE.CylinderGeometry(0.1065, 0.1085, 0.018, 96, 1, true), band); bandM.scale.set(1, 1, 1.18); bandM.position.y = 0.04; G.add(bandM);
+    const bandM = new THREE.Mesh(new THREE.CylinderGeometry(0.1035, 0.1055, 0.018, 128, 1, true), band); bandM.scale.set(1, 1, 1.18); bandM.position.y = 0.034; G.add(bandM);
     return G;
   };
 
