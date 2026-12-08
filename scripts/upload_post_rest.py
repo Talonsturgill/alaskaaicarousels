@@ -1060,7 +1060,7 @@ def build(manifest, boards=None):
     require(isinstance(manifest, dict), 'manifest must be an object')
     required = {'repository', 'edition_id', 'user', 'platform', 'placement',
                 'segment_index', 'media_type', 'media', 'title'}
-    require(required <= manifest.keys() <= required | {'options', 'slot', 'fallback', 'alert'}, 'invalid manifest fields')
+    require(required <= manifest.keys() <= required | {'options', 'slot', 'fallback', 'alert', 'operator'}, 'invalid manifest fields')
     repo = manifest['repository']
     require(repo in BRANDS, 'repository is not an authorized daily routine')
     user, organization, routine = BRANDS[repo]
@@ -1263,7 +1263,13 @@ def build(manifest, boards=None):
         raise ValueError('YouTube privacy on another platform')
     fields = {'user': user, 'platform[]': platform, 'title': manifest['title'], **options}
     schedule = {}
-    if user == 'alaska_ai':
+    operator = manifest.get('operator')
+    if operator is not None:
+        # The owner's own ask (December 8th, 2026: "my rules should never block what I'm doing").
+        # It goes out now, with no posting window, and story_guard steps aside, logged.
+        problem = story_guard.operator_problem(operator)
+        require(problem is None, problem or '')
+    if user == 'alaska_ai' and operator is None:
         # Posting windows (owner, December 2nd, 2026). Every Alaska upload is scheduled into
         # its platform's best daily window in Alaska time. See scripts/post_windows.py.
         if series:

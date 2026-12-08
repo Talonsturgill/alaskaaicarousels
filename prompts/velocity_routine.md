@@ -85,7 +85,9 @@ their test are `AI_TELLS` in `scripts/velocity.py`:
    Alaska consequence). Nothing tonight's deck, the day's film, the agency lane or any velocity
    post already told. `velocity.py check`, `dedupe_check.py` and `story_guard.py check` all have to
    pass (SEVEN DAY STORY RULE, owner, December 7th, 2026: no story or topic again within 7 days on
-   any platform, unless a major new development, recorded with `story_guard.py override`).
+   the same platform, unless a major new development, recorded with `story_guard.py override`).
+   The rule is per platform (owner, December 8th, 2026): `story_guard.py check` prints the platforms
+   still clear, and a PARTIAL story posts only on those.
 2. **Three different stories.** Never two posts on one story, one agency, one company or one
    place on the same day. Spread the beats.
 3. **Every fact verified.** Every number, name and date in every caption, slide, frame and spoken
