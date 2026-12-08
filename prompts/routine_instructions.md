@@ -1,5 +1,52 @@
 # ALASKA.AI — LINKEDIN CAROUSEL — MASTER ROUTINE (DAILY TRIGGER)
 
+## VIDEO FIRST AND EVERY PLATFORM (OWNER, DECEMBER 8TH, 2026)
+
+Owner, verbatim: "I want, like, video first. I don't want a bunch of static images, like, here and
+there is okay... Not anybody can make really good AI generated video. And that's what we do well."
+And: "No post should ever. skip platforms... it should fix it and make sure the post is going to
+all platforms... they don't all have to get posted at the same time, but they at least all have
+to be queued."
+
+1. Every Alaska post in every lane (deck, velocity, agency story, roundup, one-off) defaults to a
+   coded, voiced video: `scripts/deck_reel.py` or the film engine from the painted library, the
+   Gemini voice and the music rotation. No paid video generation and no new painting for it.
+   `scripts/format_mix.py` holds the mix: on each platform at most 1 of the last 5 Alaska feed
+   posts, counting the one about to go, may be a still or a document. `upload_post_rest.upload()`
+   refuses the next still past that, unless the manifest carries `"fallback": "no_voice"` or
+   `"render_failed"`. Pinterest pins, Stories, text posts and the owner's own ask don't count.
+   `scripts/velocity.py record` refuses still art the same way. The nightly deck is the Reel on
+   every feed platform and a pin on Pinterest (`deck-format` prints it).
+2. Every story goes on every connected Alaska platform. `scripts/platform_coverage.py report`
+   lists each edition of the last 7 days with any platform missing, failed or unknown, and
+   `platform_coverage.py edition --edition <id>` exits 1 while one is. A lane is not done while its
+   edition exits 1: queue the missing platform with a fresh manifest through the helper (its own
+   window, human pace, caption gate, story guard and X allowance all apply, so a backfill lands in
+   its next window, never in a burst), retry a failed one with Upload-Post `retry_post`, and
+   reconcile an unknown one against history before anything else. YouTube takes video only, so an
+   edition with no Reel gets one rendered with its voice first. `velocity.py record` refuses a
+   velocity post left off any platform.
+3. A still that is only scheduled may be replaced by its edition's voiced Reel: cancel the still
+   with Upload-Post `cancel_scheduled`, then upload the Reel with `"segment_index": 90` and
+   `"recut": {"replaces": ["<the still's job id>"], "reason": "..."}`. The helper refuses a recut
+   while the still is in the schedule or if the job was not this edition's own post on that
+   platform. A still already live stays live (never post a story twice on one platform).
+4. Every run, after PHASE 13.8, runs PHASE 13.85 (coverage heal) below.
+
+## COVERAGE FIRING (OWNER, DECEMBER 8TH, 2026)
+
+A firing outside the schedule whose extra message has the first line exactly `COVERAGE FIRING` is
+NOT the daily carousel. Do not run any phase of this file except the ones named here, do not claim
+today's edition and do not draft any Gmail. `git fetch origin main && git checkout -B main
+origin/main`, read `CLAUDE.md` and VIDEO FIRST AND EVERY PLATFORM above, then:
+1. For each still the message names as a recut (edition, platform, job id), render the edition's
+   voiced Reel once from its released art and copy (THE VOICE, THE DECK REEL, the music rotation),
+   look at a frame from each part, cancel each named still with `cancel_scheduled`, and upload the
+   Reel per platform as a recut (item 3 above). Add YouTube for the edition if it is missing.
+2. Run PHASE 13.85 for the window the message gives (7 days by default) and heal every gap.
+3. Run PHASE 13.8 (the caption read-back audit), commit the ledgers to main, and stop. The run
+   report lists per edition what was queued, retried, reconciled or recut, with times.
+
 ## CAPTION GATE AND READ-BACK AUDIT (OWNER, DECEMBER 6TH, 2026)
 
 The owner caught a "Source." line ending a LinkedIn post and asked "Are you not checking them before
@@ -74,7 +121,7 @@ with these differences only.
    gate, the live X count and every platform.
 4. Wrap step 1 (`velocity.py record`) and step 3 (commit and merge the ledger) run. Step 2
    (`velocity.py owed` and `log`) does not, because the nightly run owns the night's log.
-5. Then run PHASE 13.8 of this file (the caption read-back audit) and stop. A firing never
+5. Then run PHASE 13.8 (the caption read-back audit) and PHASE 13.85 (coverage heal) of this file and stop. A firing never
    replaces or delays the nightly run.
 
 ## WEEKLY ROUNDUP LANE (OWNER, DECEMBER 2ND, 2026)
@@ -286,21 +333,18 @@ checking identical dimensions, full content and legibility; do not change the re
 YouTube does not accept an image carousel through this flow, so YouTube gets only the deck Reel.
 Never omit slides silently to fit a platform cap; report the unsupported format instead.
 
-THE DECK FORMAT (owner, December 6th, 2026: put the effort into video over slide decks on
-Facebook, Instagram and TikTok, and double down on what works on each platform). Before any
-manifest, run `python3 scripts/upload_post_rest.py deck-format --edition <date>` and post exactly
-the `media_type` it prints for each platform. ledger/views read that day: as photo slides the deck
-earned a median lift of 0.03 on Facebook and 0.04 on Instagram (18 posts each, the weakest format
-on the account) while films earned 1.22 and 1.54. So Facebook and Instagram always get the voiced
-Reel. On TikTok the photo carousel held level with the films (0.84 over 21 posts against 1.00 over
-29) and no deck Reel had run there yet, so TikTok gets the photos and the voiced Reel on alternate
-days until the scorecard holds 5 scored posts of each, and from then on whichever has the higher
-median lift there. The same rule lets photos win back Facebook or Instagram only on their own
-numbers. YouTube gets the Reel and LinkedIn the PDF. The helper refuses any other format for the
+THE DECK FORMAT (owner, December 8th, 2026: "I want, like, video first"). Before any manifest,
+run `python3 scripts/upload_post_rest.py deck-format --edition <date>` and post exactly the
+`media_type` it prints for each platform: the voiced deck Reel on Facebook, Instagram, TikTok,
+YouTube, LinkedIn, X, Threads, Bluesky and Telegram, and a pin on Pinterest. On December 8th four
+of the last five Alaska posts were stills, and as photo slides the deck had earned a median lift of
+0.03 on Facebook and 0.04 on Instagram against 1.22 and 1.54 for films. The PDF and the photo
+slides post only with `"fallback": "no_voice"` or `"render_failed"`, and `scripts/format_mix.py`
+refuses a still past one in five on any platform. The helper refuses any other format for the
 nightly deck, so a wrong manifest fails at the dry run.
 
 THE DECK REEL (owner, November 30th, 2026, rebuilt December 2nd, 2026). Instagram, Facebook,
-YouTube and TikTok on its Reel days (THE DECK FORMAT, above) receive the deck as a vertical
+YouTube, TikTok and every other feed platform but Pinterest (THE DECK FORMAT, above) receive the deck as a vertical
 video, not as photos. Thirty days of analytics read on
 November 30th: image decks reached 0 to 92 views each on Instagram and Facebook, while Reels from
 the same account reached about 1,200. On December 2nd the owner said the first deck Reels had no
@@ -327,8 +371,8 @@ run report so the next run can fix the log. Probe the file and look at one frame
 the end card before upload. Publish it with REST `POST /api/upload` as `media_type` `video`: Instagram as a Reel,
 Facebook as a Reel on the bound Page (the helper sets `facebook_media_type=REELS` for a deck), and
 YouTube as a Short with a plain, searchable title of about 60 characters, no colon, and the caption
-as `youtube_description`. TikTok on a Reel day gets the same file through `POST /api/upload` with
-the TikTok caption as `title`. LinkedIn keeps the PDF. If the Reel fails to render, post the photo
+as `youtube_description`. TikTok, LinkedIn, X, Threads, Bluesky and Telegram get the same file through `POST /api/upload`
+with each platform's own caption as `title` (VIDEO FIRST AND EVERY PLATFORM, December 8th). If the Reel fails to render, post the photo
 slides to Facebook, Instagram and TikTok with `"fallback": "render_failed"` in each manifest, skip
 YouTube, and report the Reel as blocked. Captions carry no follow line (owner, December 3rd, 2026). Never end a caption, a title or
 an end card with a line like "Follow for a new Alaska AI story every day" or any other follow
@@ -3673,6 +3717,21 @@ caption rule. Read the CAPTION GATE AND READ-BACK AUDIT section at the top first
    script wrote that copy and fix it in this run's PHASE 12 upgrade PR or the next one, and put one
    line per post in the Phase 14 summary. `edit-failed` or `patch-failed` goes in the summary too.
 4. This phase never blocks or reopens the edition.
+
+## PHASE 13.85 — COVERAGE HEAL (owner, December 8th, 2026)
+
+"No post should ever. skip platforms." After the caption read-back audit, run
+`python3 scripts/platform_coverage.py report --days 7`. For every gap it prints:
+- `missing`: write that platform's manifest from the edition's released files and copy (native
+  caption for the platform, the caption gate applies), dry run, then upload. A still past the
+  format mix gets the edition's voiced Reel instead. X past the day's allowance lands in a later
+  window, which the helper picks.
+- `needs_video` (YouTube with no Reel): render the voiced Reel, then queue YouTube.
+- `failed`: Upload-Post `retry_post` on its request id, or a fresh manifest if the media is gone.
+- `unknown`: reconcile the receipt against history and the schedule. Never resubmit blind.
+Then run the report again and put the per-edition result in the Phase 14 summary. This phase never
+blocks or reopens the edition, and a story the per-platform story guard refuses on a platform is
+reported, not forced.
 
 ## PHASE 13.9 · NIGHTLY CHECK AND FIX (owner, December 7th, 2026)
 

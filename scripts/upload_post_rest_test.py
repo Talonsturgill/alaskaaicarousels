@@ -17,6 +17,8 @@ rest.STORY_GUARD = None
 # HUMAN PACE reads the same history; HumanPaceTests covers it with a fake, every other test runs
 # with it off.
 rest.HUMAN_PACE = None
+# Video first has its own tests below; the rest of this file tests one post at a time.
+rest.FORMAT_MIX = None
 import human_pace
 import caption_gate
 
@@ -201,10 +203,62 @@ class RestTests(unittest.TestCase):
         _, fields, _, _ = rest.build(m)
         self.assertEqual(fields['privacyStatus'], 'public')
 
-    def test_deck_reel_refused_elsewhere(self):
-        for platform in ('linkedin', 'tiktok'):      # 2026-11-10 is a TikTok photos day
-            with self.assertRaises(ValueError): rest.build(manifest(platform, 'video', repo='alaskaaicarousels'))
+    def test_deck_reel_goes_to_every_feed_but_never_a_story(self):
+        # Video first (owner, December 8th, 2026): the deck Reel may go to LinkedIn and TikTok too.
+        for platform in ('linkedin', 'tiktok'):
+            rest.build(manifest(platform, 'video', repo='alaskaaicarousels'))
         with self.assertRaises(ValueError): rest.build(manifest('instagram', 'video', placement='story', repo='alaskaaicarousels'))
+
+    def recut(self, platform='instagram'):
+        m = manifest(platform, 'video', repo='alaskaaicarousels')
+        m.update(segment_index=rest.RECUT_SEGMENT,
+                 recut={'replaces': ['a' * 32], 'reason': 'the still is replaced by its voiced Reel'})
+        if platform == 'instagram':
+            m['title'] = SHORT_POST
+        return m
+
+    def test_recut_contract(self):
+        # Video first (owner, December 8th, 2026): a scheduled still may be replaced by its Reel.
+        rest.build(self.recut())
+        loose = manifest('instagram', 'video', repo='alaskaaicarousels')
+        loose['segment_index'] = rest.RECUT_SEGMENT
+        with self.assertRaises(ValueError): rest.build(loose)
+        still = self.recut()
+        still['media_type'] = 'photos'
+        with self.assertRaises(ValueError): rest.build(still)
+        bad = self.recut()
+        bad['recut'] = {'replaces': [], 'reason': 'the still is replaced by its voiced Reel'}
+        with self.assertRaises(ValueError): rest.build(bad)
+
+    def test_recut_only_after_the_still_is_cancelled_and_only_its_own(self):
+        class State(MemoryState):
+            def records(self, edition_id=None):
+                return [{'identity': {'edition_id': '2026-11-10', 'platform': 'instagram'},
+                         'result': {'job_id': 'a' * 32}}]
+
+        def sender(queued):
+            calls = []
+            def send(route, *args, **kwargs):
+                calls.append(route)
+                if route == '/uploadposts/schedule':
+                    return 200, {'scheduled_posts': [{'job_id': j} for j in queued]}
+                return 200, {'success': True, 'request_id': 'r9'}
+            return send, calls
+        with tempfile.TemporaryDirectory() as d:
+            send, calls = sender(['a' * 32])
+            with self.assertRaises(ValueError):
+                rest.upload(self.recut(), d, send=send, state_store=State())
+            self.assertEqual([c for c in calls if c != '/uploadposts/schedule'], [])
+        with tempfile.TemporaryDirectory() as d:
+            send, calls = sender([])
+            other = self.recut()
+            other['recut']['replaces'] = ['b' * 32]
+            with self.assertRaises(ValueError):
+                rest.upload(other, d, send=send, state_store=State())
+        with tempfile.TemporaryDirectory() as d:
+            send, calls = sender([])
+            result = rest.upload(self.recut(), d, send=send, state_store=State())
+            self.assertEqual(result['recut']['replaces'], ['a' * 32])
 
     def test_film_facebook_stays_full_video(self):
         _, fields, _, _ = rest.build(manifest('facebook', 'video', repo='alaska-ai-weekly'))
@@ -328,7 +382,7 @@ class RestTests(unittest.TestCase):
             ('tiktok', 'photos', 'feed'), ('linkedin', 'document', 'feed'),
         ):
             m = manifest(platform, kind, placement, repo='alaskaaicarousels')
-            if kind == 'photos' and placement == 'feed' and platform in ('facebook', 'instagram'):
+            if kind == 'photos' and placement == 'feed' and platform in ('facebook', 'instagram', 'tiktok'):
                 m['fallback'] = 'no_voice'          # photos stand in for the deck Reel
             if platform == 'youtube':
                 m['options']['youtube_description'] = 'The project costs $4.2 million.'
@@ -386,8 +440,8 @@ class RestTests(unittest.TestCase):
                                           ('tiktok', 'photos', 'feed')):
             with self.subTest(platform=platform), tempfile.TemporaryDirectory() as d:
                 m = manifest(platform, kind, placement, repo='alaskaaicarousels')
-                if platform == 'facebook':
-                    m['fallback'] = 'no_voice'
+                if platform in ('facebook', 'tiktok'):
+                    m['fallback'] = 'no_voice'      # photos stand in for the deck Reel (video first)
                 m['title'] = tagged
                 with self.assertRaisesRegex(ValueError, 'only in LinkedIn text'):
                     rest.upload(m, d, send=send, state_store=MemoryState())
@@ -1535,10 +1589,9 @@ class PostingWindowTests(unittest.TestCase):
         m['slot'], m['edition_id'] = 'velocity_3', '2026-12-05-velocity-3'
         _, fields, _, _ = self.build_at('2026-12-06T06:00:00Z', m)
         self.assertEqual(fields['scheduled_date'], '2026-12-07T02:45:00Z')
-        deck = manifest('tiktok', kind='video', repo='alaskaaicarousels')   # 2026-11-10, a photos day
-        with self.assertRaises(ValueError):
-            self.build_at('2026-12-06T06:00:00Z', deck)
-        deck['edition_id'] = '2026-11-11'                                    # a Reel day
+        deck = manifest('tiktok', kind='video', repo='alaskaaicarousels')   # video first, every day
+        self.assertEqual(self.build_at('2026-11-11T06:00:00Z', deck)[1]['platform[]'], 'tiktok')
+        deck['edition_id'] = '2026-11-11'
         self.assertEqual(self.build_at('2026-11-12T06:00:00Z', deck)[1]['platform[]'], 'tiktok')
 
     def test_velocity_hero_art_may_go_to_linkedin(self):
@@ -1841,7 +1894,7 @@ class NumberFirstTests(unittest.TestCase):
 
     def post(self, platform, title, kind='photos', repo='alaskaaicarousels', placement='feed', **options):
         user = 'alaska_ai' if repo.startswith('alaska') else 'default'
-        # 2026-12-08 is a TikTok photos day for the nightly deck (DECK_FORMATS alternate by date).
+        # Video first (December 8th, 2026): deck photos stand in for the Reel only with a fallback.
         m = {'repository': 'Talonsturgill/' + repo, 'edition_id': '2026-12-08', 'user': user,
              'platform': platform, 'placement': placement, 'segment_index': 0, 'media_type': kind,
              'media': self.slide if kind == 'photos' else [{'path': str(MEDIA), 'sha256': SHA}],
@@ -1850,6 +1903,8 @@ class NumberFirstTests(unittest.TestCase):
             m['options']['facebook_page_id'] = '2003130316607965' if user == 'alaska_ai' else '113073681274871'
         if platform == 'pinterest':
             m['options']['pinterest_board_id'] = '987654321098765432'
+        if platform == 'tiktok' and kind == 'photos' and user == 'alaska_ai' and placement == 'feed':
+            m['fallback'] = 'no_voice'
         return m
 
     def opening(self, platform, first):
@@ -2066,37 +2121,27 @@ class DeckFormatTests(unittest.TestCase):
         self.assertEqual(info['fallback'], 'render_failed')
         self.assertEqual(list(store.results.values())[0]['fallback'], 'render_failed')
 
-    def test_tiktok_alternates_until_its_scorecard_decides(self):
-        self.assertEqual(rest.deck_format('tiktok', '2026-11-10')[0], 'photos')
-        self.assertEqual(rest.deck_format('tiktok', '2026-11-11')[0], 'video')
-        rest.build(self.deck('tiktok', 'photos', '2026-11-10'))
-        rest.build(self.deck('tiktok', 'video', '2026-11-11'))
-        with self.assertRaisesRegex(ValueError, 'posts photos on tiktok'):
-            rest.build(self.deck('tiktok', 'video', '2026-11-10'))
+    def test_video_first_on_every_deck_platform_whatever_the_scorecard(self):
+        # Owner, December 8th, 2026: "I want, like, video first". The scorecard no longer hands a
+        # platform back to photos; a still goes only with a fallback or inside format_mix's allowance.
+        photos_win = self.card('tiktok', (5, 0.5), (21, 0.84))
+        for edition in ('2026-11-10', '2026-11-11'):
+            self.assertEqual(rest.deck_format('tiktok', edition)[0], 'video')
+            self.assertEqual(rest.deck_format('tiktok', edition, photos_win)[0], 'video')
+        self.assertEqual(rest.deck_format('facebook', '2026-11-10', self.card('facebook', (6, 0.3), (18, 0.9)))[0], 'video')
+        rest.build(self.deck('tiktok', 'video', '2026-11-10'))
         late = self.deck('tiktok', 'photos', '2026-11-11')
         with self.assertRaisesRegex(ValueError, 'posts video on tiktok'):
             rest.build(late)
         late['fallback'] = 'no_voice'
         rest.build(late)
-        thin = self.card('tiktok', (4, 3.0), (21, 0.84))
-        self.assertEqual(rest.deck_format('tiktok', '2026-11-10', thin)[0], 'photos')
-        photos_win = self.card('tiktok', (5, 0.5), (21, 0.84))
-        for edition in ('2026-11-10', '2026-11-11'):
-            self.assertEqual(rest.deck_format('tiktok', edition, photos_win)[0], 'photos')
-        reel_wins = self.card('tiktok', (5, 1.4), (21, 0.84))
-        for edition in ('2026-11-10', '2026-11-11'):
-            self.assertEqual(rest.deck_format('tiktok', edition, reel_wins)[0], 'video')
-
-    def test_facebook_photos_win_back_only_on_their_own_numbers(self):
-        self.assertEqual(rest.deck_format('facebook', '2026-11-10', self.card('facebook', (1, 0.3), (18, 0.03)))[0], 'video')
-        self.assertEqual(rest.deck_format('facebook', '2026-11-10', self.card('facebook', (6, 0.3), (18, 0.03)))[0], 'video')
-        self.assertEqual(rest.deck_format('facebook', '2026-11-10', self.card('facebook', (6, 0.3), (18, 0.9)))[0], 'photos')
 
     def test_deck_formats_names_every_feed_platform(self):
         formats = rest.deck_formats('2026-11-11')
         self.assertEqual({k: v['media_type'] for k, v in formats.items()},
-                         {'facebook': 'video', 'instagram': 'video', 'tiktok': 'video',
-                          'youtube': 'video', 'linkedin': 'document'})
+                         {'facebook': 'video', 'instagram': 'video', 'tiktok': 'video', 'youtube': 'video',
+                          'linkedin': 'video', 'x': 'video', 'threads': 'video', 'bluesky': 'video',
+                          'telegram': 'video', 'pinterest': 'photos'})
 
     def test_a_reel_without_the_voice_never_posts(self):
         with tempfile.TemporaryDirectory() as d:
@@ -2461,7 +2506,10 @@ class HumanPaceTests(unittest.TestCase):
             return 200, {'success': True, 'job_id': 'pace-test'}
         return send
 
-    def test_window_collision_30_seconds_apart_moves_by_the_spacing(self):
+    # A fixed evening before the LinkedIn window, so the planned time is a scheduled one whatever
+    # the day the suite runs (the window had passed by the afternoon of December 8th, 2026).
+    @patch.object(rest, 'CLOCK', return_value=datetime(2026, 12, 3, 7, 50, tzinfo=timezone.utc))
+    def test_window_collision_30_seconds_apart_moves_by_the_spacing(self, _clock):
         m = self.alaska()
         _, planned, _, _ = rest.build(m)
         window = datetime.fromisoformat(planned['scheduled_date'].replace('Z', '+00:00'))
@@ -2477,7 +2525,10 @@ class HumanPaceTests(unittest.TestCase):
         self.assertEqual(result['human_pace']['to'], sent)
         self.assertEqual(result['scheduled_date'], sent)
 
-    def test_another_platform_never_moves_it(self):
+    # A fixed evening before the LinkedIn window, so the planned time is a scheduled one whatever
+    # the day the suite runs (the window had passed by the afternoon of December 8th, 2026).
+    @patch.object(rest, 'CLOCK', return_value=datetime(2026, 12, 3, 7, 50, tzinfo=timezone.utc))
+    def test_another_platform_never_moves_it(self, _clock):
         m = self.alaska()
         _, planned, _, _ = rest.build(m)
         queue = [{'profile_username': 'alaska_ai', 'platforms': ['x'], 'scheduled_date': planned['scheduled_date'],

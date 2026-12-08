@@ -19,6 +19,7 @@ import subprocess
 import sys
 from datetime import datetime, timezone
 from upload_post_state import GitState
+import format_mix
 import human_pace
 import post_windows
 import story_guard
@@ -137,7 +138,7 @@ def guard_fields(fields):
 # so a format that loses stops being posted without anyone editing this file. It holds for the
 # nightly deck (an edition named <YYYY-MM-DD> in its own slot), never for the other lanes.
 DECK_SCORECARD = Path(__file__).resolve().parents[1] / 'ledger' / 'views' / 'scorecard.json'
-DECK_FORMATS = {'facebook': 'video', 'instagram': 'video', 'tiktok': 'photos'}
+DECK_FORMATS = {'facebook': 'video', 'instagram': 'video', 'tiktok': 'video'}
 DECK_FORMAT_MIN_N = 5
 DECK_EDITION = re.compile(r'\d{4}-\d{2}-\d{2}')
 # Photos may stand in for the Reel only for one of these, named in the manifest's "fallback".
@@ -166,23 +167,14 @@ def deck_format_stats(platform, scorecard=None):
 
 
 def deck_format(platform, edition_id, scorecard=None):
-    """(media_type, why) the nightly deck must post on this feed platform."""
-    default = DECK_FORMATS[platform]
+    """(media_type, why) the nightly deck must post on this feed platform. Video first on every
+    Alaska platform (owner, December 8th, 2026, "I want, like, video first... index toward that for
+    everything that we do"), so the scorecard no longer hands a platform back to photos. Photos
+    stand in only for a named fallback, and scripts/format_mix.py refuses a still past one in five."""
     stats = deck_format_stats(platform, scorecard)
-    video, photos = stats.get('video', {}), stats.get('photos', {})
-    n_video, n_photos = int(video.get('n') or 0), int(photos.get('n') or 0)
-    if n_video >= DECK_FORMAT_MIN_N and n_photos >= DECK_FORMAT_MIN_N:
-        lift_video = float(video.get('median_lift') or 0.0)
-        lift_photos = float(photos.get('median_lift') or 0.0)
-        kind = 'video' if lift_video > lift_photos else ('photos' if lift_photos > lift_video else default)
-        return kind, ('%s scorecard, deck Reel lift %.2f over %d posts against photos %.2f over %d'
-                      % (platform, lift_video, n_video, lift_photos, n_photos))
-    if default == 'photos':
-        day = datetime.strptime(edition_id[:10], '%Y-%m-%d').date()
-        kind = 'video' if day.toordinal() % 2 else 'photos'
-        return kind, ('%s test, photos and the Reel on alternate days until each has %d scored posts '
-                      '(Reel %d, photos %d so far)' % (platform, DECK_FORMAT_MIN_N, n_video, n_photos))
-    return default, ('%s default, the voiced Reel (deck Reel %d scored posts, photos %d)'
+    n_video = int((stats.get('video') or {}).get('n') or 0)
+    n_photos = int((stats.get('photos') or {}).get('n') or 0)
+    return 'video', ('%s video first, the voiced Reel (deck Reel %d scored posts, photos %d)'
                      % (platform, n_video, n_photos))
 
 
@@ -191,7 +183,11 @@ def deck_formats(edition_id, scorecard=None):
     result = {platform: dict(zip(('media_type', 'why'), deck_format(platform, edition_id, scorecard)))
               for platform in DECK_FORMATS}
     result['youtube'] = {'media_type': 'video', 'why': 'YouTube takes no photo carousel'}
-    result['linkedin'] = {'media_type': 'document', 'why': 'LinkedIn keeps the PDF'}
+    result['linkedin'] = {'media_type': 'video', 'why': 'video first, the square voiced Reel; the PDF '
+                          'only as the occasional still that scripts/format_mix.py allows'}
+    for platform in ('x', 'threads', 'bluesky', 'telegram'):
+        result[platform] = {'media_type': 'video', 'why': 'video first, the voiced Reel'}
+    result['pinterest'] = {'media_type': 'photos', 'why': 'a designed pin, silent; exempt from the mix'}
     return result
 
 
@@ -732,6 +728,54 @@ def site_cta(edition_id, tag, repo=STORY_REPO):
 
 VELOCITY_SLOTS = {'velocity_1', 'velocity_2', 'velocity_3'}
 
+# VIDEO FIRST RECUT (owner, December 8th, 2026: "I want, like, video first... out of our last 5
+# posts... 4 of them are static"). A still post of an edition that is still only SCHEDULED may be
+# replaced by that edition's voiced Reel. The manifest carries
+#   "recut": {"replaces": ["<job_id of the still on this platform>", ...], "reason": "..."}
+# and segment index RECUT_SEGMENT, so its delivery claim is new while the edition stays the same
+# (its ledger line and its story are its own). upload() refuses it unless every replaced job was
+# this edition's own claim on this platform and is no longer in the schedule: cancel the still
+# first, so the story never goes out twice on one platform.
+RECUT_SEGMENT = 90
+
+
+def recut_contract(manifest):
+    recut = manifest.get('recut')
+    if recut is None:
+        require(manifest.get('segment_index') != RECUT_SEGMENT, 'segment %d is only for a recut' % RECUT_SEGMENT)
+        return None
+    require(isinstance(recut, dict) and set(recut) == {'replaces', 'reason'}, 'recut takes replaces and reason')
+    require(isinstance(recut['replaces'], list) and recut['replaces']
+            and all(isinstance(j, str) and re.fullmatch(r'[0-9a-f]{32}', j) for j in recut['replaces']),
+            'recut replaces names the scheduled job ids of the stills it replaces')
+    require(isinstance(recut['reason'], str) and len(recut['reason'].strip()) >= 20, 'recut needs a reason')
+    require(manifest.get('user') == 'alaska_ai' and manifest.get('placement') == 'feed'
+            and manifest.get('media_type') == 'video' and manifest.get('segment_index') == RECUT_SEGMENT,
+            'a recut is an Alaska feed video in segment %d' % RECUT_SEGMENT)
+    return recut
+
+
+def recut_check(manifest, store, send):
+    """The stills a recut replaces were this edition's own claims on this platform and are gone
+    from the schedule. Raises otherwise, before anything is claimed or sent."""
+    replaces = set(manifest['recut']['replaces'])
+    own = {(entry.get('result') or {}).get('job_id') for entry in store.records(manifest['edition_id'])
+           if entry['identity']['platform'] == manifest['platform']}
+    require(replaces <= own, 'recut replaces %s, which are not this edition\'s own %s posts'
+            % (sorted(replaces - own), manifest['platform']))
+    response = send('/uploadposts/schedule')
+    require(isinstance(response, tuple) and 200 <= response[0] < 300, 'recut needs a readable schedule')
+    queued = {item.get('job_id') for item in response_rows(response, 'scheduled_posts')}
+    require(not replaces & queued, 'cancel the still first: %s is still scheduled' % sorted(replaces & queued))
+
+
+def response_rows(response, key):
+    data = response[1] if isinstance(response, tuple) else response
+    data = data.get('result', data) if isinstance(data, dict) else data
+    if isinstance(data, dict):
+        data = data.get(key) or data.get('items') or []
+    return data if isinstance(data, list) else []
+
 
 def velocity_number(edition_id):
     """1, 2 or 3 for a velocity edition <YYYY-MM-DD>-velocity-<n>, otherwise None."""
@@ -1065,7 +1109,8 @@ def build(manifest, boards=None):
     require(isinstance(manifest, dict), 'manifest must be an object')
     required = {'repository', 'edition_id', 'user', 'platform', 'placement',
                 'segment_index', 'media_type', 'media', 'title'}
-    require(required <= manifest.keys() <= required | {'options', 'slot', 'fallback', 'alert', 'operator'}, 'invalid manifest fields')
+    require(required <= manifest.keys() <= required | {'options', 'slot', 'fallback', 'alert', 'operator', 'recut'},
+            'invalid manifest fields')
     repo = manifest['repository']
     require(repo in BRANDS, 'repository is not an authorized daily routine')
     user, organization, routine = BRANDS[repo]
@@ -1097,7 +1142,8 @@ def build(manifest, boards=None):
     require(type(manifest['segment_index']) is int and manifest['segment_index'] >= 0, 'invalid segment index')
     # X series (owner, December 2nd, 2026): on Alaska X, feed segments 1 and up are the extra
     # standalone posts of one story, each in its own slot. See scripts/x_series.py.
-    series = placement == 'feed' and manifest['segment_index'] > 0
+    recut = recut_contract(manifest)
+    series = placement == 'feed' and manifest['segment_index'] > 0 and recut is None
     require(not series or (platform == 'x' and user == 'alaska_ai' and slot == routine
                            and manifest['segment_index'] in x_series.SERIES[routine]),
             'feed segment index must be zero, except an Alaska X series post in its x_series.py slot')
@@ -1112,17 +1158,16 @@ def build(manifest, boards=None):
     else:
         require(kind != 'text', 'text posts are only for the Alaska X series and the Telegram alert')
         require(kind == 'video' if routine == 'video' else kind in {'document', 'photos', 'video'}, 'media does not match routine')
-    # The deck also ships as a short Reel (owner, November 30th, 2026): Instagram, Facebook and
-    # YouTube feed, and TikTok on the nightly deck's Reel days (DECK_FORMATS, December 6th, 2026).
-    # LinkedIn keeps the PDF. A velocity post is a Reel first (owner, December 5th and 6th, 2026),
-    # so TikTok takes it too.
+    # The deck ships as a short voiced Reel (owner, November 30th, 2026), and from December 8th
+    # video first on every platform (scripts/format_mix.py holds stills to one in five).
     nightly_deck = (routine == 'carousel' and slot == routine and velocity is None and not series
                     and placement == 'feed' and manifest['user'] == user == 'alaska_ai'
                     and isinstance(manifest.get('edition_id'), str)
                     and DECK_EDITION.fullmatch(manifest['edition_id']) is not None)
-    reel_platforms = {'instagram', 'facebook', 'youtube'} | ({'tiktok'} if velocity is not None or nightly_deck else set())
+    # Video first on every Alaska platform (owner, December 8th, 2026): the Reel may go to any feed.
+    reel_platforms = {'instagram', 'facebook', 'youtube', 'tiktok', 'linkedin', 'x', *NEW_PLATFORMS}
     require(routine != 'carousel' or kind != 'video' or (placement == 'feed' and platform in reel_platforms),
-            'a deck Reel goes only to the Instagram, Facebook, YouTube or TikTok feed (a velocity Reel also to TikTok)')
+            'a deck Reel goes to a feed, never a Story')
     fallback = manifest.get('fallback')
     if nightly_deck and platform in DECK_FORMATS:
         expected, why = deck_format(platform, manifest['edition_id'])
@@ -1142,8 +1187,9 @@ def build(manifest, boards=None):
     require(kind != 'document' or (platform == 'linkedin' and placement == 'feed'), 'documents require LinkedIn feed')
     require(kind != 'photos' or platform != 'youtube', 'YouTube cannot publish a photo carousel')
     # A velocity post on LinkedIn is its standalone hero art, or the PDF when slides truly win.
-    require(routine != 'carousel' or platform != 'linkedin' or kind == 'document'
-            or (velocity is not None and kind == 'photos'), 'LinkedIn carousel requires released PDF')
+    # On LinkedIn the Reel is the default (video first, December 8th, 2026) and the PDF the occasional still.
+    require(routine != 'carousel' or platform != 'linkedin' or kind in {'document', 'video'}
+            or (velocity is not None and kind == 'photos'), 'LinkedIn carousel takes the Reel or the released PDF')
     require(placement != 'story' or platform in {'facebook', 'instagram'}, 'unsupported Story destination')
     media = manifest['media']
     require(isinstance(media, list) and (media or kind == 'text'), 'ordered media list required')
@@ -1494,6 +1540,40 @@ def human_pace_fields(manifest, fields, send):
             **({'unread': unread} if unread else {})}
 
 
+FORMAT_MIX = True
+
+
+def format_mix_check(manifest, fields, send):
+    """VIDEO FIRST (owner, December 8th, 2026). Refuse an Alaska still past the allowance in
+    scripts/format_mix.py, from the history page and schedule the story guard reads (same
+    memoized read). A still with a named fallback, a Pinterest pin, a Story and the owner's own
+    ask always go. An unreadable history never blocks a post here: the story guard already
+    refuses one it can't check."""
+    kind = manifest['media_type']
+    if format_mix.kind_of(kind) != 'static':
+        return
+    try:
+        status, history = send('/uploadposts/history?page=1&limit=100')
+        status2, schedule = send('/uploadposts/schedule')
+    except (RuntimeError, OSError, ValueError, subprocess.TimeoutExpired):
+        return
+    if not (200 <= status < 300 and 200 <= status2 < 300):
+        return
+
+    def rows(data, *keys):
+        data = data.get('result', data) if isinstance(data, dict) else {}
+        for key in keys:
+            if isinstance(data.get(key), list):
+                return data[key]
+        return []
+    problem = format_mix.check(manifest['platform'], kind, rows(history, 'history', 'items', 'posts'),
+                               rows(schedule, 'scheduled_posts', 'items', 'posts'),
+                               when=fields.get('scheduled_date'), fallback=manifest.get('fallback'),
+                               operator=bool(manifest.get('operator')), placement=manifest['placement'],
+                               profile=manifest['user'])
+    require(problem is None, problem or '')
+
+
 def upload(manifest, receipt_dir, dry_run=False, send=transport, state_store=None, boards=None):
     if boards is None:
         boards = pinterest_boards(manifest, send)
@@ -1511,6 +1591,8 @@ def upload(manifest, receipt_dir, dry_run=False, send=transport, state_store=Non
                 reads[route] = send(route)
             return reads[route]
         paced = human_pace_fields(manifest, fields, guard_send)
+    if FORMAT_MIX and not dry_run and manifest['user'] == 'alaska_ai':
+        format_mix_check(manifest, fields, guard_send)
     receipt = Path(receipt_dir) / ('upload-post-' + digest(identity) + '.json')
     fingerprint = digest({'identity': identity, 'media_sha256': [m['sha256'] for m in media],
                           'media_type': manifest['media_type'], 'fields': fields})
@@ -1540,6 +1622,9 @@ def upload(manifest, receipt_dir, dry_run=False, send=transport, state_store=Non
         verdict = STORY_GUARD(manifest, guard_fields(fields), receipt_dir, guard_send)
         info['story_guard'] = verdict['verdict'] if verdict else 'not checked: exempt or not Alaska'
     store = state_store or GitState(Path(__file__).resolve().parents[1], manifest['repository'])
+    if manifest.get('recut') is not None:
+        recut_check(manifest, store, guard_send)
+        info['recut'] = manifest['recut']
     if manifest.get('alert') is not None:
         info['alert_order'] = telegram_first(manifest, store, send)
     # Local receipts from older runs still block automatic re-submission. The
