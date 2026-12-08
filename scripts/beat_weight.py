@@ -20,6 +20,13 @@ How a candidate is ranked, in this order:
    government_policy candidate with neither in its text (or its "number" and "date_ahead"
    fields) is held out of the lead and kept as a runner-up.
 
+Follows come first (owner, December 8th, 2026: growth is followers). Once the scorecard's follows
+table counts at least MIN_FOLLOWS new follows, a beat's lift is its follow lift (follows its posts
+earned against what their platforms earn on average), shrunk the same way. A beat the follows
+table hasn't measured on at least 3 posts falls back to its view lift. The view read on December
+6th had government policy at 0.28 and business at 0.34, while those two beats earned about 15 of the 40
+follows counted on December 8th.
+
 The beat is read from the candidate's text with the same word lists scripts/view_tracker.py
 uses to label posts (config/view_tracker.json), so selection and the scorecard speak of the
 same beats. A missing or unreadable scorecard means every beat weighs 1.0 and the run goes on.
@@ -50,6 +57,7 @@ SCORECARD = REPO / 'ledger' / 'views' / 'scorecard.json'
 CONFIG = REPO / 'config' / 'view_tracker.json'
 SHRINK = 10          # a beat with 10 scored posts keeps half its measured log lift
 BONUS_CAP = 1.0      # beat weight moves a candidate at most one editorial point either way
+MIN_FOLLOWS = 10     # follows the scorecard must count before beats are weighed by follows
 POLICY = 'government_policy'
 MONTHS = ('january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september',
           'october', 'november', 'december')
@@ -72,13 +80,26 @@ def beat_lists(config=None):
 
 
 def weights(card=None, min_samples=3):
-    """{beat: {"lift", "n", "weight", "bonus"}} from the scorecard's cross-platform beat table."""
+    """{beat: {"lift", "n", "weight", "bonus", "basis"}} from the scorecard: the follows table
+    when it has enough follows, the cross-platform view table otherwise."""
     card = card if card is not None else load_json(SCORECARD)
-    table = ((card or {}).get('overall') or {}).get('beat') or {}
+    views = ((card or {}).get('overall') or {}).get('beat') or {}
+    follows = (card or {}).get('follows') or {}
+    by_follows = {}
+    try:
+        if float(follows.get('total') or 0) >= MIN_FOLLOWS:
+            by_follows = {b: r for b, r in ((follows.get('levers') or {}).get('beat') or {}).items()
+                          if int(r.get('n') or 0) >= min_samples}
+    except (TypeError, ValueError, AttributeError):
+        by_follows = {}
     out = {}
-    for beat, row in table.items():
+    for beat in set(views) | set(by_follows):
         try:
-            lift, n = float(row['weighted_lift']), int(row['n'])
+            if beat in by_follows:
+                lift, n, basis = float(by_follows[beat]['lift']), int(by_follows[beat]['n']), 'follows'
+            else:
+                row = views[beat]
+                lift, n, basis = float(row['weighted_lift']), int(row['n']), 'views'
         except (KeyError, TypeError, ValueError):
             continue
         if n < min_samples or lift <= 0:
@@ -86,7 +107,8 @@ def weights(card=None, min_samples=3):
         else:
             weight = 2 ** (math.log2(lift) * n / (n + SHRINK))
         bonus = max(-BONUS_CAP, min(BONUS_CAP, math.log2(weight)))
-        out[beat] = {'lift': lift, 'n': n, 'weight': round(weight, 3), 'bonus': round(bonus, 3)}
+        out[beat] = {'lift': lift, 'n': n, 'weight': round(weight, 3), 'bonus': round(bonus, 3),
+                     'basis': basis}
     return out
 
 
@@ -149,7 +171,8 @@ def rank(candidates, today=None, table=None, lists=None):
             can_lead = False
             why.append('straight government policy with no concrete number and no date still ahead')
         if row['bonus']:
-            why.append('%s beat lift %.2f over %d posts, %+.2f points' % (beat, row['lift'], row['n'], row['bonus']))
+            why.append('%s beat %s lift %.2f over %d posts, %+.2f points' % (
+                beat, row.get('basis', 'views'), row['lift'], row['n'], row['bonus']))
         ranked.append({'id': cand.get('id'), 'headline': cand.get('headline'), 'beat': beat,
                        'editorial': editorial, 'beat_weight': row['weight'], 'beat_bonus': row['bonus'],
                        'score': round(editorial + row['bonus'], 3), 'can_lead': can_lead,
@@ -193,6 +216,18 @@ def self_test():
     unverified = [dict(close[1], editorial=9.9, verified=False), close[0]]
     assert rank(unverified, today, table, lists)[0]['id'] == 'policy'
     assert weights({}) == {} and weights({'overall': None}) == {}
+    # follows outrank views once the scorecard counts enough of them
+    card['follows'] = {'total': 40, 'levers': {'beat': {
+        'government_policy': {'n': 34, 'follows': 9.0, 'expected': 6.0, 'lift': 1.43},
+        'science_climate': {'n': 15, 'follows': 0.0, 'expected': 4.0, 'lift': 0.2},
+        'education': {'n': 2, 'follows': 1.0, 'expected': 0.1, 'lift': 1.8}}}}
+    table = weights(card)
+    assert table['government_policy']['basis'] == 'follows' and table['government_policy']['bonus'] > 0, table
+    assert table['science_climate']['bonus'] < 0, table
+    assert table['maritime_arctic']['basis'] == 'views', table   # not in the follows table
+    assert table['education']['basis'] == 'views', table         # too few posts measured for follows
+    card['follows']['total'] = 5
+    assert weights(card)['government_policy']['basis'] == 'views'  # too few follows yet
     assert rank(close, today, {}, lists)[0]['id'] == 'policy'   # no scorecard, editorial alone
     print('beat_weight self-test OK')
 
@@ -214,8 +249,8 @@ def main(argv=None):
         if not table:
             print('no scorecard beat table on file, every beat weighs 1.0')
         for beat, row in sorted(table.items(), key=lambda item: -item[1]['weight']):
-            print('%-22s lift %.2f  n %3d  weight %.2f  %+.2f points' % (
-                beat, row['lift'], row['n'], row['weight'], row['bonus']))
+            print('%-22s %-7s lift %.2f  n %3d  weight %.2f  %+.2f points' % (
+                beat, row['basis'], row['lift'], row['n'], row['weight'], row['bonus']))
         return 0
     if a.cmd == 'rank':
         candidates = json.loads(a.file.read_text())

@@ -109,13 +109,18 @@ deck_reel.py) names no voice. Music stays under the voice. Pinterest gets no mus
 ## View loop (owner, December 3rd, 2026)
 
 The owner asked for "view driven development". `scripts/view_tracker.py` reads every Alaska AI
-post's views from Upload-Post (read only, stored copies first, live reads capped at 80 a run and 6
-on X because X reads share the daily X allowance with posting), keeps the history in
-`ledger/views/` (posts.json, snapshots.jsonl, scorecard.json), and publishes the scorecard at
+post's views and follows from Upload-Post (read only, stored copies first, live reads capped at 80
+a run and none on X because X reads share the daily X allowance with posting, plus one read of
+Facebook's daily Page follows from Meta), keeps the history in `ledger/views/` (posts.json,
+snapshots.jsonl, follows_daily.json, scorecard.json), and publishes the scorecard at
 `docs/views.json` (alaskaaihq.com/views.json) for the film routine in alaska-ai-weekly. It runs as
 PHASE 3.7 of the daily routine, before story selection, and its VIEW SCORECARD steers story beat,
 hook style, caption length and format toward what wins per platform, with one explore day in
-four so it doesn't overfit. No new automation. Only `view_tracker.py` writes `ledger/views/`.
+four so it doesn't overfit. Follows come first (owner's growth ask, December 8th, 2026): the
+block leads with what earns followers, `scripts/beat_weight.py` weighs beats by follows once 10
+are counted, and views break ties. Don't read Facebook followers from Upload-Post's profile
+snapshot: it jumped from 164 to 310 overnight on December 5th, 2026 while Meta's own count moved
+by one. A deck's Reel is matched to its deck by caption, so slide Reels score as decks. No new automation. Only `view_tracker.py` writes `ledger/views/`.
 Beats and thresholds live in `config/view_tracker.json`. Self-test:
 `python3 scripts/view_tracker.py self-test`.
 

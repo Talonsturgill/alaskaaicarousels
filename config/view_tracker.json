@@ -17,6 +17,8 @@
   "winner_lift": 1.3,
   "loser_lift": 0.7,
   "explore_share": 0.25,
+  "follow_cap_per_post": 5,
+  "_follow_cap_why": "Follow scoring counts at most this many follows from one post, so one breakout (Port MacKenzie earned 11 TikTok follows on November 26th, 2026) cannot decide a beat alone. A modeling choice, not a platform limit.",
   "age_curve_default": [
     [
       0,

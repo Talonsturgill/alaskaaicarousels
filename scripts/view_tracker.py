@@ -19,6 +19,9 @@ prompts/routine_instructions.md, no new automation):
             (defaults until enough posts have early and late snapshots), divides by the platform's
             median to get a lift (1.0 is a typical post), and ranks each lever per platform:
             beat, hook style, caption length, format, lane, local time of day, weekday.
+            Follows come first (owner's growth ask, December 8th, 2026): it also counts the
+            follows each post earned (per post on TikTok and Instagram, Facebook's daily Page
+            follows shared by views) and ranks beat, hook, length, format and lane by follows.
             Writes ledger/views/scorecard.json and the public docs/views.json, which the film
             routine in alaska-ai-weekly reads the same way it reads coverage.json.
   brief     Prints the plain text block the run reads before Phase 4 and carries in the Gmail
@@ -58,6 +61,7 @@ STORE = REPO / 'ledger' / 'views'
 POSTS = STORE / 'posts.json'
 SNAPS = STORE / 'snapshots.jsonl'
 SCORECARD = STORE / 'scorecard.json'
+FOLLOWS = STORE / 'follows_daily.json'
 PUBLIC = REPO / 'docs' / 'views.json'
 SITE = 'https://alaskaaihq.com'
 
@@ -79,6 +83,11 @@ VIEW_FIELDS = {
 ENGAGEMENT_FIELDS = ('likes', 'comments', 'shares', 'saves', 'reposts', 'retweets', 'replies',
                      'favorites', 'quotes')
 LEVERS = ('beat', 'hook', 'length', 'format', 'lane', 'daypart', 'weekday')
+# Followers a single post earned, as each platform reports it per post. Facebook reports follows
+# only for the whole Page per day, so its follows come from Meta's daily count (collect reads it)
+# and are shared out to the posts published in the days before (follow_credit below).
+FOLLOW_FIELDS = ('new_followers', 'follows')
+FOLLOW_LEVERS = ('beat', 'hook', 'length', 'format', 'lane')
 RID = re.compile(r'^[A-Za-z0-9]{16,64}$')
 
 
@@ -123,6 +132,38 @@ def save_posts(posts, path=POSTS):
     Path(path).write_text(json.dumps(body, indent=1, ensure_ascii=False) + '\n')
 
 
+def load_follows(path=FOLLOWS):
+    """{platform: {YYYY-MM-DD: follows that day}} from the platform's own account counts."""
+    if not Path(path).exists():
+        return {}
+    return json.loads(Path(path).read_text()).get('daily', {})
+
+
+def save_follows(daily, path=FOLLOWS):
+    Path(path).parent.mkdir(parents=True, exist_ok=True)
+    body = {'_spec': 'New follows per day from each platform\'s own account count, for platforms '
+                     'that report follows per Page rather than per post (Facebook, Meta Insights '
+                     'page_daily_follows_unique, the day is the Page\'s Pacific day). Written only '
+                     'by scripts/view_tracker.py.',
+            'daily': {k: dict(sorted(v.items())) for k, v in sorted(daily.items())}}
+    Path(path).write_text(json.dumps(body, indent=1) + '\n')
+
+
+def follows_from_meta(payload):
+    """Meta's page_daily_follows_unique series as {YYYY-MM-DD: count}. Each value's end_time is
+    the midnight that closes the Page's day, so the day it counts is the one before."""
+    out = {}
+    body = unwrap(payload)
+    for metric in (body.get('data') or []) if isinstance(body, dict) else []:
+        if metric.get('name') != 'page_daily_follows_unique':
+            continue
+        for item in metric.get('values') or []:
+            end, value = parse_time(item.get('end_time')), item.get('value')
+            if end and isinstance(value, (int, float)) and not isinstance(value, bool):
+                out[(end - timedelta(hours=12)).date().isoformat()] = int(value)
+    return out
+
+
 def load_snaps(path=SNAPS):
     if not Path(path).exists():
         return []
@@ -138,8 +179,13 @@ def load_snaps(path=SNAPS):
 
 
 def append_snaps(rows, path=SNAPS):
-    existing = {(r['key'], r['at']) for r in load_snaps(path)}
-    fresh = [r for r in rows if (r['key'], r['at']) not in existing]
+    old = load_snaps(path)
+    existing = {(r['key'], r['at']) for r in old}
+    with_follows = {(r['key'], r['at']) for r in old if 'follows' in r}
+    # A snapshot stored before December 8th, 2026 dropped the post's follows. The same reading
+    # with its follows is kept beside it, so follow scoring starts from the stored history.
+    fresh = [r for r in rows if (r['key'], r['at']) not in existing
+             or ('follows' in r and (r['key'], r['at']) not in with_follows)]
     if fresh:
         Path(path).parent.mkdir(parents=True, exist_ok=True)
         with open(path, 'a') as handle:
@@ -295,7 +341,27 @@ def story_index(repo=REPO):
     return decks, films
 
 
-def classify(row, config, deliveries, decks, films, scheduled=None):
+def caption_key(text):
+    """First 120 letters and digits of a caption, for matching one story's copies across formats."""
+    return re.sub(r'[^a-z0-9]', '', (text or '').lower())[:120]
+
+
+def deck_captions(history_rows):
+    """Caption keys of every photo or document post. A deck goes out as photos or a PDF on
+    TikTok and LinkedIn and as a voiced Reel on Facebook and Instagram with the same caption, so a
+    video with one of these captions is the deck's Reel, not a film. Without this, every deck Reel
+    from a run with no social_delivery.json (December 3rd and 4th, 2026, and the one-off posts)
+    was scored as a film, which hid how slide Reels do."""
+    keys = set()
+    for row in history_rows:
+        if row.get('media_type') in ('photo', 'document') and row.get('success') is True:
+            key = caption_key(row.get('post_caption') or row.get('post_title'))
+            if len(key) >= 60:
+                keys.add(key)
+    return keys
+
+
+def classify(row, config, deliveries, decks, films, scheduled=None, deck_keys=None):
     platform = row.get('platform')
     rid = row.get('request_id')
     uploaded = parse_time(row.get('upload_timestamp'))
@@ -318,6 +384,8 @@ def classify(row, config, deliveries, decks, films, scheduled=None):
             if film_title and film_title.lower() in lowered:
                 lane, story = 'film', film_story
                 break
+    if not lane and media == 'video' and deck_keys and caption_key(caption) in deck_keys:
+        lane = 'deck'
     if not lane:
         lane = 'film' if media == 'video' else ('deck' if media in ('photo', 'document') else 'other')
     if placement == 'story':
@@ -355,6 +423,7 @@ def classify(row, config, deliveries, decks, films, scheduled=None):
 def catalog(history_rows, config, posts, scheduled=None, repo=REPO):
     deliveries = delivery_index(repo)
     decks, films = story_index(repo)
+    deck_keys = deck_captions(history_rows)
     added = 0
     for row in history_rows:
         if row.get('profile_username') != config['profile'] or row.get('success') is not True:
@@ -363,7 +432,7 @@ def catalog(history_rows, config, posts, scheduled=None, repo=REPO):
         if not (isinstance(rid, str) and RID.match(rid)) or platform not in PLATFORMS:
             continue
         key = rid + ':' + platform
-        record = classify(row, config, deliveries, decks, films, scheduled)
+        record = classify(row, config, deliveries, decks, films, scheduled, deck_keys)
         if key not in posts:
             added += 1
         else:
@@ -415,6 +484,15 @@ def snapshot(key, platform, published, captured, metrics, source):
         value = metrics.get(field)
         if isinstance(value, (int, float)) and not isinstance(value, bool):
             row[field] = round(float(value), 3)
+    for field in ('shares', 'saves', 'profile_views'):
+        value = metrics.get(field)
+        if isinstance(value, (int, float)) and not isinstance(value, bool):
+            row[field] = int(value)
+    for field in FOLLOW_FIELDS:
+        value = metrics.get(field)
+        if isinstance(value, (int, float)) and not isinstance(value, bool):
+            row['follows'] = int(value)
+            break
     return row
 
 
@@ -558,8 +636,27 @@ def collect(config, send=None, now=None, log=print):
             stored += append_snaps(snaps_from_live(body, posts))
         time.sleep(0.5 if send is None else 0)
     save_posts(posts)
+
+    # Facebook has no per-post follow count, so read the Page's daily new follows once a run
+    # (one read, not an X read). Upload-Post's own profile snapshot is not used for this: its
+    # Facebook follower number jumped from 164 to 310 between December 4th and 5th, 2026 while
+    # Meta's own count moved from 310 to 311.
+    follow_days = 0
+    query = 'user=%s&metric=page_daily_follows_unique&period=day&since=%s&until=%s' % (
+        config['profile'], since, (now + timedelta(days=1)).strftime('%Y-%m-%d'))
+    status, body = rest_get('/uploadposts/facebook/insights?' + query, send)
+    if 200 <= status < 300:
+        series = follows_from_meta(body)
+        if series:
+            daily = load_follows()
+            daily.setdefault('facebook', {}).update(series)
+            save_follows(daily)
+            follow_days = len(series)
+    else:
+        log('Facebook daily follows read failed with HTTP %d, scoring with stored follows' % status)
     summary = {'posts_cataloged': len(posts), 'new_posts': added, 'history_rows_read': len(history),
-               'snapshots_added': stored, 'live_reads': live, 'live_reads_x': live_x}
+               'snapshots_added': stored, 'live_reads': live, 'live_reads_x': live_x,
+               'facebook_follow_days': follow_days}
     log('VIEW TRACKER collect ' + json.dumps(summary, sort_keys=True))
     return summary
 
@@ -622,10 +719,93 @@ def summarize(values):
             'mean_log2_lift': round(statistics.fmean(math.log2(max(v, 0.05)) for v in values), 2)}
 
 
-def score(config, now=None, posts=None, snaps=None):
+def follow_credit(posts, snaps, daily, window, now):
+    """{key: follows} for feed posts published in the window, and which platforms measured them.
+
+    TikTok (new_followers) and Instagram (follows) report follows per post: the latest snapshot
+    that carries the field counts. Facebook reports follows only per Page per day, so each day's
+    new follows are shared among the Facebook feed posts published that day or the two days
+    before, in proportion to their views. That sharing is an estimate, and the scorecard says so."""
+    credit, measured = {}, {}
+    best = {}
+    for row in snaps:
+        if 'follows' in row and row.get('age_h') is not None:
+            old = best.get(row['key'])
+            if old is None or row['age_h'] > old['age_h']:
+                best[row['key']] = row
+    latest = latest_by_key(snaps)
+    in_window = {k: p for k, p in posts.items() if p.get('placement') == 'feed' and p.get('published')
+                 and window <= parse_time(p['published']) <= now}
+    for key, post in in_window.items():
+        if post['platform'] != 'facebook' and key in best:
+            credit[key] = float(best[key]['follows'])
+            measured[post['platform']] = 'per post'
+    fb_days = (daily or {}).get('facebook') or {}
+    fb_posts = [(k, p) for k, p in in_window.items() if p['platform'] == 'facebook']
+    if fb_days and fb_posts:
+        measured['facebook'] = 'Page daily follows shared by views (estimate)'
+        for key, _ in fb_posts:
+            credit.setdefault(key, 0.0)
+        for day, count in fb_days.items():
+            if not count:
+                continue
+            end = datetime.fromisoformat(day).date()
+            near = [(k, max(1, latest.get(k, {}).get('views') or 1)) for k, p in fb_posts
+                    if 0 <= (end - parse_time(p['published']).date()).days <= 2]
+            total = sum(v for _, v in near)
+            for k, v in near:
+                credit[k] += count * v / total
+    return credit, measured
+
+
+def follow_card(posts, snaps, daily, config, now):
+    """Which beats, hooks, lengths, formats and lanes earn followers. A value's lift is its
+    follows against what its posts' platforms would earn on average, (follows + 1) / (expected + 1),
+    with each post capped at follow_cap_per_post so one breakout can't decide a beat alone."""
+    window = now - timedelta(days=config['baseline_days'])
+    credit, measured = follow_credit(posts, snaps, daily, window, now)
+    cap = float(config.get('follow_cap_per_post', 5))
+    by_platform = {}
+    for key, value in credit.items():
+        platform = posts[key]['platform']
+        row = by_platform.setdefault(platform, {'follows': 0.0, 'posts_measured': 0, 'capped': 0.0,
+                                                'source': measured.get(platform)})
+        row['follows'] += value
+        row['capped'] += min(value, cap)
+        row['posts_measured'] += 1
+    rate = {p: r['capped'] / r['posts_measured'] for p, r in by_platform.items() if r['posts_measured']}
+    levers = {}
+    for lever in FOLLOW_LEVERS:
+        groups = {}
+        for key, value in credit.items():
+            post = posts[key]
+            group = groups.setdefault(post.get(lever) or 'unknown', {'n': 0, 'follows': 0.0, 'expected': 0.0})
+            group['n'] += 1
+            group['follows'] += min(value, cap)
+            group['expected'] += rate.get(post['platform'], 0.0)
+        table = {v: {'n': g['n'], 'follows': round(g['follows'], 1), 'expected': round(g['expected'], 1),
+                     'lift': round((g['follows'] + 1) / (g['expected'] + 1), 2)} for v, g in groups.items()}
+        levers[lever] = dict(sorted(table.items(), key=lambda i: (-i[1]['lift'], -i[1]['n'])))
+    top = sorted(((v, k) for k, v in credit.items() if v >= 0.5), reverse=True)[:5]
+    total = sum(r['follows'] for r in by_platform.values())
+    return {
+        'window_days': config['baseline_days'],
+        'total': round(total, 1),
+        'by_platform': {p: {'follows': round(r['follows'], 1), 'posts_measured': r['posts_measured'],
+                            'source': r['source']}
+                        for p, r in sorted(by_platform.items(), key=lambda i: -i[1]['follows'])},
+        'levers': levers,
+        'top_posts': [{'title': posts[k]['title'][:90], 'platform': posts[k]['platform'],
+                       'beat': posts[k].get('beat'), 'format': posts[k].get('format'),
+                       'published': posts[k].get('published'), 'follows': round(v, 1)} for v, k in top],
+    }
+
+
+def score(config, now=None, posts=None, snaps=None, daily=None):
     now = now or now_utc()
     posts = load_posts() if posts is None else posts
     snaps = load_snaps() if snaps is None else snaps
+    daily = load_follows() if daily is None else daily
     curves = learn_curves(posts, snaps, config['age_curve_default'])
     latest = latest_by_key(snaps)
     window = now - timedelta(days=config['baseline_days'])
@@ -704,11 +884,13 @@ def score(config, now=None, posts=None, snaps=None):
         'platform_share_of_views': {k: round(v, 3) for k, v in sorted(weights.items(), key=lambda i: -i[1])},
         'overall': overall,
         'platforms': platforms,
+        'follows': follow_card(posts, snaps, daily, config, now),
         'today': explore_call(now, config),
-        'how_to_use': 'Lean the story, hook, length and format toward winners on the platforms that '
-                      'carry most of the views. Never trade a fact, a source, a house rule or a '
-                      'platform norm for a winner. On an explore day try one lever the scorecard '
-                      'has not proven, and say which.',
+        'how_to_use': 'Follows outrank views (owner, December 8th, 2026: growth is followers). Lean '
+                      'the story, hook, length and format toward what earns follows in the follows '
+                      'table, and use the view tables to break ties and to read format and timing. '
+                      'Never trade a fact, a source, a house rule or a platform norm for a winner. On '
+                      'an explore day try one lever the scorecard has not proven, and say which.',
     }
     return card
 
@@ -727,7 +909,9 @@ def write_score(card):
     SCORECARD.write_text(json.dumps(card, indent=1, ensure_ascii=False) + '\n')
     public = {k: card[k] for k in ('name', 'description', 'updated', 'canonical', 'baseline_days',
                                    'posts_scored', 'platform_share_of_views', 'overall', 'today',
-                                   'how_to_use')}
+                                   'how_to_use') if k in card}
+    if card.get('follows'):
+        public['follows'] = {k: card['follows'][k] for k in ('window_days', 'total', 'by_platform', 'levers')}
     public['platforms'] = {
         p: {'posts_scored': d['posts_scored'], 'baseline_7d_views': d['baseline_7d_views'],
             'winners': {lever: d['levers'][lever]['winners'] for lever in LEVERS},
@@ -748,6 +932,21 @@ def brief(card):
     lines.append('  %d posts scored over %d days. Share of projected views: %s' % (
         card['posts_scored'], card['baseline_days'],
         ', '.join('%s %d%%' % (p, round(s * 100)) for p, s in shares.items() if s >= 0.01) or 'none yet'))
+    follows = card.get('follows') or {}
+    if follows.get('by_platform'):
+        lines.append('  FOLLOWS COME FIRST. %s new follows over %d days: %s.' % (
+            follows['total'], follows['window_days'],
+            ', '.join('%s %s (%s)' % (p, r['follows'], r['source'])
+                      for p, r in follows['by_platform'].items())))
+        for lever in ('beat', 'format', 'hook'):
+            ranked = [(v, r) for v, r in follows['levers'].get(lever, {}).items() if r['n'] >= 3]
+            if len(ranked) >= 2:
+                lines.append('  follows by %s: best %s' % (lever, ', '.join(
+                    '%s %.2fx (%s follows, n=%d)' % (v, r['lift'], r['follows'], r['n']) for v, r in ranked[:3]))
+                    + '; worst %s' % ', '.join('%s %.2fx (n=%d)' % (v, r['lift'], r['n']) for v, r in ranked[-2:]))
+        for post in follows.get('top_posts', [])[:3]:
+            lines.append('  earned follows: "%s" (%s, %s, %s follows)' % (
+                post['title'][:60], post['platform'], post['beat'], post['follows']))
     for lever in ('beat', 'hook', 'length', 'format'):
         table = card['overall'].get(lever, {})
         ranked = [(v, s) for v, s in table.items() if s['n'] >= 3]
@@ -773,7 +972,7 @@ def brief(card):
                      'record it in runs/<date>/view_choices.json.')
     else:
         lines.append('  TODAY IS AN EXPLOIT DAY: among stories that pass every editorial gate, '
-                     'prefer the winning beat and hook on the platforms that carry the views.')
+                     'prefer the beat, format and hook that earn follows; views break ties.')
     return '\n'.join(lines)
 
 
@@ -865,6 +1064,45 @@ def self_test():
     finally:
         load_posts, load_snaps, save_posts, append_snaps = saved
     assert summary['live_reads'] == 0 and calls[0].startswith('/uploadposts/history')
+    # follows: TikTok per post, Facebook shared from the Page's daily count by views
+    posts3 = {
+        'a%015dtt:tiktok' % 1: {'platform': 'tiktok', 'placement': 'feed', 'published': iso(now - timedelta(days=5)),
+                                'title': 'rail', 'beat': 'business_economy', 'format': 'deck_photos', 'lane': 'deck',
+                                'hook': 'number', 'length': 'medium'},
+        'a%015dtt:tiktok' % 2: {'platform': 'tiktok', 'placement': 'feed', 'published': iso(now - timedelta(days=6)),
+                                'title': 'glacier', 'beat': 'science_climate', 'format': 'film', 'lane': 'film',
+                                'hook': 'number', 'length': 'medium'},
+        'a%015dfb:facebook' % 3: {'platform': 'facebook', 'placement': 'feed', 'published': iso(now - timedelta(days=4)),
+                                  'title': 'big film', 'beat': 'science_climate', 'format': 'film', 'lane': 'film',
+                                  'hook': 'number', 'length': 'medium'},
+        'a%015dfb:facebook' % 4: {'platform': 'facebook', 'placement': 'feed', 'published': iso(now - timedelta(days=4)),
+                                  'title': 'small deck', 'beat': 'business_economy', 'format': 'deck_reel', 'lane': 'deck',
+                                  'hook': 'number', 'length': 'medium'},
+    }
+    keys = sorted(posts3)
+    snaps3 = [{'key': keys[0], 'at': iso(now), 'age_h': 120, 'views': 1600, 'follows': 11},
+              {'key': keys[1], 'at': iso(now), 'age_h': 144, 'views': 700, 'follows': 0},
+              {'key': keys[2], 'at': iso(now), 'age_h': 96, 'views': 900},
+              {'key': keys[3], 'at': iso(now), 'age_h': 96, 'views': 100}]
+    day = (now - timedelta(days=3)).date().isoformat()
+    credit, measured = follow_credit(posts3, snaps3, {'facebook': {day: 10}}, now - timedelta(days=30), now)
+    assert credit[keys[0]] == 11 and credit[keys[1]] == 0, credit
+    assert abs(credit[keys[2]] - 9) < 1e-9 and abs(credit[keys[3]] - 1) < 1e-9, credit
+    assert measured['facebook'].endswith('(estimate)') and measured['tiktok'] == 'per post'
+    fcard = follow_card(posts3, snaps3, {'facebook': {day: 10}}, config, now)
+    assert fcard['total'] == 21.0 and fcard['top_posts'][0]['follows'] == 11.0, fcard
+    # the 11-follow post is capped at follow_cap_per_post, so one breakout can't decide a beat
+    assert fcard['levers']['beat']['business_economy']['follows'] == 6.0, fcard['levers']['beat']
+    assert 'FOLLOWS COME FIRST' in brief(dict(card, follows=fcard))
+    assert follows_from_meta({'data': [{'name': 'page_daily_follows_unique', 'values': [
+        {'value': 6, 'end_time': '2026-11-25T08:00:00+0000'}]}]}) == {'2026-11-24': 6}
+    # a deck's Reel carries the deck's caption, so it scores as a deck and not as a film
+    caption = 'H.R. 2347 cleared Congress December 1st with a final score of House 249 to 176 and more.'
+    rows = [{'media_type': 'photo', 'success': True, 'post_caption': caption}]
+    reel = {'platform': 'instagram', 'request_id': 'b' * 32, 'media_type': 'video', 'post_caption': caption,
+            'post_url': 'https://www.instagram.com/reel/x/', 'upload_timestamp': '2026-12-04 04:00:00'}
+    assert classify(reel, config, {}, {}, [], None, deck_captions(rows))['format'] == 'deck_reel'
+    assert classify(reel, config, {}, {}, [], None, set())['format'] == 'film'
     print('view_tracker self-test: OK')
     return 0
 
