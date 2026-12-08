@@ -585,8 +585,23 @@
    * family by then and moves with it; pass `rect` to keep it out.
    * Both window edges and the chroma floor feather over `soft` degrees and
    * chroma units, so nothing draws a seam. `rect` [x, y, w, h] in design px
-   * limits it to a region. Returns {px, meanShift}: the pixels moved and their
-   * mean hue turn in degrees. tests/akpost_holdink_verify.py holds the numbers. */
+   * limits it to a region. Returns {px, meanShift, spill, spillShare}: the
+   * pixels moved, their mean hue turn in degrees, and how many of them were
+   * PALER than any shade of the ink can be. tests/akpost_holdink_verify.py
+   * holds the numbers.
+   *
+   * SPILL (2026-12-07, weekly pass). An orange ink's window reaches the hue of
+   * lit fir plywood, kraft and tan (Lab hue 67 to 72 against #FF6A13's 52), and
+   * plywood's chroma clears the floor, so a rect over a wood bench turned the
+   * wood salmon (No.135 slides 01 and 02) and printed an olive seam (03). A
+   * shade of the ink keeps roughly the ink's chroma per unit of L*; wood, tan
+   * and a highlight's halo carry far less. A pixel turned 2 degrees or more
+   * whose C/L* is under 0.6 of the ink's own counts as spill, and when spill is
+   * at least 4000 device px AND a quarter of what turned that far, the call
+   * console.errors
+   * "AKPOST.holdInk spill: ..." (a qa WARN) naming the remedy: a rect drawn
+   * tight to the ink's own object, or a minChroma above the surface's chroma.
+   * Nothing about which pixels move changes. */
   const HOLD_OPTS = ["hex", "below", "above", "minChroma", "soft", "rect"];
   P.holdInk = function (ctx, o) {
     o = o || {};
@@ -638,7 +653,8 @@
     }
     if (x1 <= x0 || y1 <= y0) return { px: 0, meanShift: 0 };
     const img = ctx.getImageData(x0, y0, x1 - x0, y1 - y0), d = img.data;
-    let n = 0, turn = 0;
+    let n = 0, turn = 0, spill = 0, seen = 0;
+    const inkRatio = inkC / Math.max(1, ink[0]);
     for (let i = 0; i < d.length; i += 4) {
       const R = d[i], G = d[i + 1], B = d[i + 2];
       if (Math.max(R, G) - B < 24) continue;          // no warm chroma to speak of
@@ -680,9 +696,23 @@
       d[i + 1] = Math.round(255 * enc(Math.min(1, Math.max(0, rgb[1]))));
       d[i + 2] = Math.round(255 * enc(Math.min(1, Math.max(0, rgb[2]))));
       n++; turn += Math.abs(dh * w);
+      if (Math.abs(dh * w) >= 2) {                     // a visible turn, not a feathered edge
+        seen++;
+        if (C / Math.max(1, lab[0]) < 0.6 * inkRatio) spill++;
+      }
     }
     ctx.putImageData(img, x0, y0);
-    return { px: n, meanShift: n ? turn / n : 0 };
+    const spillShare = seen ? spill / seen : 0;
+    if (spill >= 4000 && spillShare >= 0.25) {
+      try {
+        console.error("AKPOST.holdInk spill: " + o.hex + " turned " + spill + " device px (" +
+          Math.round(100 * spillShare) + "% of the " + seen + " it turned 2 degrees or more) that are paler than any " +
+          "shade of the ink, a wood, tan or kraft surface inside the window; draw `rect` tight " +
+          "to the ink's own object, or raise minChroma above that surface's chroma " +
+          "(about " + Math.round(0.6 * inkC) + " for this ink)");
+      } catch (e) {}
+    }
+    return { px: n, meanShift: n ? turn / n : 0, spill: spill, spillShare: spillShare };
   };
 
   /* Atmospheric-perspective depth grade for LAYERED 2D scenes: call per layer

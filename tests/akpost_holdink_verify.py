@@ -24,6 +24,9 @@ defaults move a flat #FFC72C patch about 20 dE76 and turn its Lab hue from 85 to
             akpost.js says; `rect` keeps it out.)
   region    with `rect` only the pixels inside it move.
   contract  a bad hex or an unknown option throws.
+  spill     (2026-12-07) an orange hold over lit plywood turns the wood toward
+            the ink and console.errors "AKPOST.holdInk spill" (a qa WARN); a
+            rect tight to the ink is silent, and so is the gold hold.
 """
 
 import json
@@ -74,7 +77,41 @@ JS = r"""
   const sg = sh.getContext('2d'); sg.fillStyle = '#6C4C00'; sg.fillRect(0, 0, 40, 40);
   AKPOST.holdInk(sg, { hex: '#FFC72C' });
   const shadow = Array.from(sg.getImageData(20, 20, 1, 1).data.slice(0, 3));
-  return { before, after, ret, reg, contract, shadow };
+  // spill (2026-12-07, No.135 01 to 03): an orange #FF6A13 strip on a lit fir plywood bench,
+  // graded, then held with a rect over the whole bench and with one drawn tight to the strip
+  const errs = [], ce = console.error;
+  console.error = (m) => { errs.push(String(m)); };
+  const bench = (g) => {
+    const lg = g.createLinearGradient(0, 0, 600, 0);
+    lg.addColorStop(0, '#B07840'); lg.addColorStop(0.5, '#D9A066'); lg.addColorStop(1, '#E3A35F');
+    g.fillStyle = '#0A0E14'; g.fillRect(0, 0, 640, 240);
+    g.fillStyle = lg; g.fillRect(20, 60, 600, 160);
+    g.fillStyle = '#FF6A13'; g.fillRect(60, 20, 120, 30);
+  };
+  // the bench is drawn after the grade, as a lit GPU snapshot or a later pass lands: ungraded
+  // fir sits at Lab hue 67 to 72, inside #FF6A13's window (52, up to 67 plus the 3 degree feather)
+  const benchOnly = (g) => {
+    const lg = g.createLinearGradient(0, 0, 600, 0);
+    lg.addColorStop(0, '#B07840'); lg.addColorStop(0.5, '#D9A066'); lg.addColorStop(1, '#E3A35F');
+    g.fillStyle = lg; g.fillRect(20, 60, 600, 160);
+  };
+  const mkB = () => { const c = document.createElement('canvas'); c.width = 1280; c.height = 480;
+                      const g = c.getContext('2d'); g.scale(2, 2); bench(g); AKPOST.grade(g, G);
+                      benchOnly(g); return g; };
+  const row = (g) => [40, 100, 160, 220, 280, 340, 400, 460, 520, 580].map((x) => px(g, x, 140));
+  const bw = mkB(), woodBefore = row(bw);
+  errs.length = 0;
+  const wide = AKPOST.holdInk(bw, { hex: '#FF6A13', rect: [0, 0, 640, 240] });
+  const wideErrs = errs.slice(), woodAfter = row(bw);
+  const bt = mkB(); errs.length = 0;
+  const tight = AKPOST.holdInk(bt, { hex: '#FF6A13', rect: [60, 20, 120, 30] });
+  const tightErrs = errs.slice(), woodTight = row(bt), stripTight = px(bt, 120, 35);
+  const gg = mk(); AKPOST.grade(gg, G); errs.length = 0;
+  AKPOST.holdInk(gg, { hex: '#FFC72C' });
+  const goldErrs = errs.slice();
+  console.error = ce;
+  const spill = { wide, wideErrs, woodBefore, woodAfter, tight, tightErrs, woodTight, stripTight, goldErrs };
+  return { before, after, ret, reg, contract, shadow, spill };
 }
 """
 
@@ -148,6 +185,17 @@ def main():
        abs(lab(r["shadow"])[0] - lab(SH)[0]) <= 3, {"in": SH, "out": r["shadow"],
        "L": [round(lab(SH)[0], 1), round(lab(r["shadow"])[0], 1)]})
     ok("contract: a bad hex and an unknown option throw", all(r["contract"].values()), r["contract"])
+    sp = r["spill"]
+    turns = [hue(a) - hue(b) for a, b in zip(sp["woodBefore"], sp["woodAfter"])]
+    ok("spill defect: a wide orange hold turns lit plywood 8 degrees or more toward the ink",
+       max(turns) >= 8, {"hue_turn_along_bench": [round(t, 1) for t in turns]})
+    ok("spill: that call console.errors 'AKPOST.holdInk spill' (a qa WARN) and returns the share",
+       any(e.startswith("AKPOST.holdInk spill:") for e in sp["wideErrs"]) and sp["wide"]["spillShare"] >= 0.25,
+       {"ret": sp["wide"], "errs": [e[:90] for e in sp["wideErrs"]]})
+    ok("spill: a rect tight to the strip is silent and leaves the wood byte for byte",
+       not sp["tightErrs"] and sp["woodTight"] == sp["woodBefore"],
+       {"ret": sp["tight"], "wood": sp["woodTight"], "strip": sp["stripTight"]})
+    ok("spill: the full-frame gold hold above stays silent", not sp["goldErrs"], sp["goldErrs"])
     print("\nakpost_holdink_verify: " + ("all passed" if not bad else "%d FAILED" % bad))
     return 1 if bad else 0
 

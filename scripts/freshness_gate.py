@@ -327,6 +327,37 @@ def scout_story_event(story):
     return ev if isinstance(ev, dict) else None
 
 
+def _scout_key(story):
+    ev = scout_story_event(story) or {}
+    title = story.get("story_title") or story.get("headline") or story.get("id") or ""
+    return (str(ev.get("url", "")).strip(), str(ev.get("date", "")).strip(),
+            " ".join(str(title).lower().split()))
+
+
+def scout_stories(doc):
+    """A scout's story list. The scout agent returns `stories`; Phase 2's prose
+    says "fresh candidates", and a showrunner's brief that asked for a
+    `candidates` list made all six of No.135's scouts read 0 fresh and the gate
+    print "no lead can pass" (2026-12-07; No.134 hand-normalized the same keys
+    on 2026-12-06). Both keys are read. An entry under `candidates` that is the
+    same story as one under `stories` (same primary event url, date and title)
+    counts once, so a file carrying both copies is never counted double."""
+    out, seen = [], set()
+    for key in ("stories", "candidates"):
+        rows = doc.get(key) if isinstance(doc.get(key), list) else []
+        keys_here = set()
+        for s in rows:
+            if not isinstance(s, dict):
+                continue
+            k = _scout_key(s)
+            if key == "candidates" and k in seen:
+                continue
+            keys_here.add(k)
+            out.append(s)
+        seen |= keys_here
+    return out
+
+
 def judge_scout(doc, run_date, name="scout"):
     out = {"scout": name, "beat": None, "status": "THIN", "fresh": 0,
            "lead_eligible": 0, "need": DEFAULT_MIN_FRESH, "reasons": []}
@@ -337,13 +368,23 @@ def judge_scout(doc, run_date, name="scout"):
     # The beat text names the beat; the file name (out/<date>/scouts/<key>.json)
     # is the fallback, so a terse "beat" field cannot lower the minimum.
     out["need"] = need = max(min_fresh(doc.get("beat")), min_fresh(name))
-    stories = doc.get("stories") if isinstance(doc.get("stories"), list) else []
+    if not any(isinstance(doc.get(k), list) for k in ("stories", "candidates")):
+        # A renamed key reads as an empty list, and an empty list beside a plain
+        # nothing_new passes as EMPTY_DECLARED. Missing is not empty: fail at the
+        # boundary and name the key (2026-12-07 weekly pass, the consumer-checked
+        # contract in tianpan.co's "output coupling trap").
+        out["reasons"].append("the scout's JSON carries no `stories` list (keys: %s); "
+                              "re-brief it with the return shape in .claude/agents/scout.md"
+                              % ", ".join(sorted(map(str, doc.keys()))[:12]))
+        return out
+    stories = scout_stories(doc)
     fresh = lead_ok = 0
     for s in stories:
         ev = scout_story_event(s)
         if ev is None:
             continue
-        v = judge({"id": s.get("story_title", "?"), "role": "candidate",
+        v = judge({"id": s.get("story_title") or s.get("headline") or s.get("id") or "?",
+                   "role": "candidate",
                    "primary_event": ev, "new_development": s.get("new_development")},
                   run_date)
         if v["ok"]:
@@ -569,6 +610,25 @@ def self_test():
         ok(code == 1 and "no lead can pass" in rep["problem"], "a sweep with no lead-eligible story fails")
     with tempfile.TemporaryDirectory() as tmp:
         ok(evaluate_scouts(tmp, run)[0] == 2, "no scout files fails closed")
+    # 2026-12-07 (No.135): a scout that returned `candidates` is read, and a
+    # file carrying the same stories under both keys is not counted twice.
+    cands = {"beat": "Policy & money", "candidates": [
+        {"headline": "h%d" % i, "primary_event": dict(ev("2026-12-04"), url="https://a.gov/%d" % i)}
+        for i in range(3)]}
+    ok(judge_scout(cands, run)["status"] == "FULL" and judge_scout(cands, run)["lead_eligible"] == 3,
+       "a scout's `candidates` list is read")
+    both = dict(cands, stories=cands["candidates"][:2])
+    ok(judge_scout(both, run)["fresh"] == 3, "the same story under both keys counts once")
+    dup = {"beat": "Policy & money", "stories": cands["candidates"][:2],
+           "candidates": cands["candidates"][:2]}
+    ok(judge_scout(dup, run)["status"] == "THIN", "a copied list can't fill a thin scout")
+    ok(judge_scout({"beat": "Power", "candidates": [story("2026-09-04")] * 5}, run)["status"]
+       == "THIN", "stale candidates do not fill a scout")
+    renamed = {"beat": "Community", "results": [story("2026-12-04")] * 3,
+               "nothing_new": {"searched": 12, "queries": qs, "statement": "searched 12 queries, found nothing new"}}
+    r = judge_scout(renamed, run)
+    ok(r["status"] == "THIN" and "no `stories` list" in r["reasons"][0],
+       "a renamed list is THIN by name, never an EMPTY_DECLARED")
 
     if fails:
         print("FRESHNESS GATE SELF-TEST: FAIL")

@@ -4060,6 +4060,48 @@
       "verification": "python3 scripts/tonal_arc_check.py --self-test: 22/22 (5 new: 12-02 and 12-01 measured sheets WARN plateau 7 of 9, 12-04 pre-lift WARNs once, 12-04 as shipped and a stepped arc stay clean; the 17 prior cases unchanged). On shipped runs: runs/2026-12-02 and runs/2026-12-01 were PASS at HEAD and now WARN plateau 7 of 9; runs/2026-12-04 still PASS. Calibration over the 20 decks with a flow review, 2026-11-05 to 2026-12-04: the census now warns on 4 of the 15 the critic named e (11-22, 11-24, 12-01, 12-02; was 1, 11-24) and newly on 1 of 5 unnamed (11-15, 8 of 9 inside 8 L*); a 10 L* window was tried and rejected (3 of 5 unnamed decks fired). Engine unchanged; out/2026-12-04's 9 slides re-rendered (9 OK, 0 errors) and qa'd (0 fails, same warn classes as shipped) and examples/demo-deck rendered and qa'd (4 OK, 0 fails).",
       "rollback": "revert the upgrade(2026-12-04) commit",
       "commit": "2aa1492e6"
+    },
+    {
+      "run_date": "2026-12-07",
+      "kind": "fix",
+      "area": "scripts",
+      "change": "freshness_gate.judge_scout reads a scout's `stories` and `candidates` lists (a story under both keys, same primary event url, date and title, counts once), names the story by story_title, headline or id, and calls a scout carrying neither list THIN by name instead of letting a plain nothing_new pass it as EMPTY_DECLARED; Phase 2 names `stories` as the key a brief never renames.",
+      "trigger": "Queue 2026-12-06 (No.134 hand-normalized six scout files) and 2026-12-07 (No.135: all six scouts returned `candidates`, the gate printed FAIL 'no scout found a story within 5 days' over three lead-eligible stories): the same defect on two runs running. The missing-is-not-empty tightening follows the boundary-validation advice in https://tianpan.co/blog/2026-05-04-output-coupling-trap-multi-agent-systems.",
+      "files": [
+        "scripts/freshness_gate.py",
+        "prompts/routine_instructions.md"
+      ],
+      "verification": "python3 scripts/freshness_gate.py --self-test: PASS 38 checks (5 new: candidates read, a story under both keys counted once, a copied list can't fill a thin scout, stale candidates don't fill, a renamed list is THIN by name); python3 scripts/freshness_gate_test.py: 16 tests OK. Reconstruction: No.135's six scout files with the showrunner's `stories` copy removed, HEAD prints SCOUT GATE: FAIL (community 0 fresh), the fix prints PASS (community 2, policy 1 lead-eligible); the files as persisted (both keys) still read 2 and 1, not doubled. Engine untouched.",
+      "rollback": "revert the upgrade(2026-12-07) commit, or restore scripts/freshness_gate.py and the Phase 2 paragraph",
+      "commit": "upgrade(2026-12-07)"
+    },
+    {
+      "run_date": "2026-12-07",
+      "kind": "fix",
+      "area": "assets",
+      "change": "AKPOST.holdInk counts spill, pixels it turned 2 degrees or more whose C/L* is under 0.6 of the ink's own (wood, kraft, tan, a highlight halo, paler than any shade of the ink), returns {spill, spillShare} beside {px, meanShift}, and console.errors 'AKPOST.holdInk spill: ...' (a qa WARN) naming a tight rect or a minChroma when spill reaches 4000 device px and a quarter of what turned; which pixels move is unchanged. SKILL.md says hold an orange ink on a rect drawn tight to its object.",
+      "trigger": "Incident 2 and queue 2026-12-07: No.135 slides 01 and 02, an #FF6A13 hold over a fir bench printed a salmon rectangle, and 03 an olive seam. Measured: #FF6A13 at Lab hue 52, chroma 87; ungraded fir plywood at hue 67 to 72, chroma 36 to 50, inside the window's upper feather and over the 0.45 chroma floor.",
+      "files": [
+        "assets/js/akpost.js",
+        "tests/akpost_holdink_verify.py",
+        ".claude/skills/carousel-engine/SKILL.md"
+      ],
+      "verification": "python3 tests/akpost_holdink_verify.py: all passed, 4 new checks (Chromium 158): the reconstruction (an orange strip, graded, then a fir bench drawn after the grade, held with a full-canvas rect) turns the wood up to 11.6 degrees toward the ink and the call console.errors 'AKPOST.holdInk spill' with spillShare 0.96; a rect tight to the strip is silent and leaves the wood byte for byte; the full-frame gold hold stays silent (spill 0); the 9 prior checks unchanged. A first cut counted feathered-edge pixels that never changed a byte (62,185 'moved', 14,400 changed) and was replaced by the 2 degree visible-turn rule before it counted. tests/akpost_grade_scale_verify.py ALL HOLD, tests/akpost_reserve_verify.py all passed, node --check clean. examples/demo-deck: render 4 OK 0 errors, qa 0 fails (WARN: the usual busy-art and ring warns). out/2026-12-07/slides rendered to scratch: 7 OK 0 errors, no holdInk call in any of them and no holdInk console error; qa's one FAIL (01 contact shadow) and 12 contrast warns on 03 belong to slides the showrunner was editing during the render (01 and 07 modified 07:13, 02 to 06 07:15, after its own 07:06 qa) and touch no akpost path changed here.",
+      "rollback": "revert the upgrade(2026-12-07) commit, or restore holdInk's counter and console.error block in assets/js/akpost.js",
+      "commit": "upgrade(2026-12-07)"
+    },
+    {
+      "run_date": "2026-12-07",
+      "kind": "fix",
+      "area": "scripts",
+      "change": "caption_audit judges a scheduled document (the LinkedIn PDF) by its `description` under the full-post rules and its short document `title` under the short-field rules, and sends a rewrite of the description back as `caption`, the PATCH field Upload-Post's OpenAPI documents as 'caption/description'.",
+      "trigger": "Queue 2026-12-06: No.134 job eedeae31 reported needs-writer 'body is 46 characters' off the document title while the description held the full caption, a false alarm every scheduled LinkedIn deck would raise.",
+      "files": [
+        "scripts/caption_audit.py"
+      ],
+      "verification": "python3 scripts/caption_audit.py --self-test: OK, with a new document case (a clean document reports nothing and writes nothing; a description with a bare link is PATCHed with caption equal to the clean text, platform_content {linkedin: {caption}}, no title). HEAD on the same fixture reports needs-writer 'body on linkedin is 42 characters, a full post needs 400'. The gate's rules are unchanged; the body rules now read the field that is the body.",
+      "rollback": "revert the upgrade(2026-12-07) commit, or restore audit_scheduled and check in scripts/caption_audit.py",
+      "commit": "upgrade(2026-12-07)"
     }
   ],
   "scan_log": [
@@ -4643,6 +4685,13 @@
       "searches": "0 searches, 0 fetches",
       "found": "nothing from outside this week",
       "outcome": "nothing"
+    },
+    {
+      "run_date": "2026-12-07",
+      "focus": "(f) agent and automation workflow patterns for self-improving pipelines, narrowed to contracts between agents (a subagent's return read by a gate) and how settings reach a scheduled cloud session. Legal and distinct from the last three logged foci: 2026-12-04 none, 2026-11-27 (c), 2026-11-24 (b); (f) has not been scanned in the logged history. Chosen on relevance: the scout key drift bit two runs running and the effort setting has not taken for 22 runs.",
+      "searches": "2 searches, 4 fetches (Claude Code hooks reference; Claude Code settings and precedence; tianpan.co output coupling trap; Upload-Post OpenAPI for the schedule PATCH fields)",
+      "found": "(1) validate a handoff at the boundary and fail on a missing field rather than read it as empty (https://tianpan.co/blog/2026-05-04-output-coupling-trap-multi-agent-systems); (2) a SubagentStop hook carries agent_type and last_assistant_message and can block with a reason (https://code.claude.com/docs/en/hooks); (3) a cloud session with several repositories reads only enabledPlugins and extraKnownMarketplaces from each repository's .claude/settings.json, and takes a setting from an environment variable on the environment (https://code.claude.com/docs/en/settings); (4) the schedule PATCH documents `caption` as caption/description (https://docs.upload-post.com/openapi.json)",
+      "outcome": "applied (1) inside the 2026-12-07 freshness_gate fix (a scout with no story list is THIN by name) and (4) inside the caption_audit fix; parked (2) in knowledge/FIELD_NOTES.md '2026-12-07, No.135, weekly machine pass' with its unblock condition; (3) is the evidence behind escalating the effort item to the owner"
     }
   ]
 }

@@ -1132,7 +1132,11 @@ them or every archive page goes blank.
   rgb(236, 217, 0), 19.9 dE, hue 85 to 97 degrees. Draw the flag ink after the
   grade, or end the art with `AKPOST.holdInk(cx, {hex: '#FFC72C'})`, which
   turns the drifted family back to the ink's hue and keeps its light
-  (`python tests/akpost_holdink_verify.py`). `AKPOST.reserve` (above, under
+  (`python tests/akpost_holdink_verify.py`). An ORANGE ink's window reaches
+  lit fir plywood, kraft and tan (Lab hue 67 to 72), so hold an orange with a
+  `rect` drawn tight to its own object: No.135 turned a bench salmon. A hold
+  that turns a pale surface console.errors `AKPOST.holdInk spill` (a qa WARN)
+  and returns `spill` and `spillShare`. `AKPOST.reserve` (above, under
   the reserve punch) lives here too.
 - `assets/js/akcolor.js` — OKLCH engine (`AKC.*`): material ramps (chroma
   bell + warm-light/cool-shadow hue drift), OKLab gradient mixing,
