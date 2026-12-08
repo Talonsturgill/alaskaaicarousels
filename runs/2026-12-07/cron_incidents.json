@@ -1,0 +1,24 @@
+[
+ {
+  "check_ids": [
+   "gaswatch.yml:completion",
+   "gaswatch.yml:steps"
+  ],
+  "audit_checked_utc": "2026-12-08T07:09:30.476107Z",
+  "blocker": "upstream",
+  "reason": "CINGSA's public dashboard, last updated 12/07/2026 20:31, still prints the injection Available Capacity cell as '0]', which is not a whole Mcf/d value, so the collector correctly leaves injection_available_mcfd and injection_in_progress_mcfd unavailable and exits 5. Storage inventory itself was verified (ending inventory 7,970,751 Mcf on the dashboard). The defect is in the upstream page; the parser and data rules are working as designed and must not infer a value. The late-post diagnosis from the first audit cleared once the 06:28Z collection recorded the posting.",
+  "attempts": [
+   "Read failed run 47987822621 job log: exit status 5, 'Storage verified independently; CINGSA capacity fields remain unavailable'",
+   "Dispatched gaswatch.yml on main at 2026-12-08T06:10Z (run 48000005516); it failed with the same status 5",
+   "Scheduled run 48002457497 at 06:28Z failed with the same status 5",
+   "Fetched https://cingsa.com/operations/PublicDashBoard.html directly: 'Available Capacity 0] 151,767' still printed",
+   "Re-ran gaswatch_health.py and cron_health.py after the runs and the Pages deployment"
+  ],
+  "evidence_urls": [
+   "https://github.com/Talonsturgill/alaskaaicarousels/actions/runs/47987822621",
+   "https://github.com/Talonsturgill/alaskaaicarousels/actions/runs/48000005516",
+   "https://github.com/Talonsturgill/alaskaaicarousels/actions/runs/48002457497",
+   "https://cingsa.com/operations/PublicDashBoard.html"
+  ]
+ }
+]

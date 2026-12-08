@@ -1,48 +1,54 @@
 {
-  "last_pass": "2026-12-04",
+  "last_pass": "2026-12-07",
   "themes": [
     {
-      "theme": "flow critic cross-frame cause e, no tonal or density arc, 5 of 6 runs, 27 frames named; tonal_arc_check PASSED all five shipped sheets (11-28, 11-29, 12-01, 12-02, 12-04); queue 2026-12-04",
-      "runs": 5,
-      "frames": 27,
+      "theme": "scouts/freshness: the scout list under a key the gate didn't read, queue 2026-12-06 and 2026-12-07 (two runs running)",
+      "runs": 2,
+      "frames": 0,
       "action": "fixed",
-      "what": "tonal_arc_check WARNs a plateau when one 8 L* band holds all but two frames (two lifted frames over seven in one tone, the shape every extreme-based rule passed); it now WARNs on shipped 12-01 and 12-02, and on 12-04 before its round-3 lift; over 20 reviewed decks (11-05 to 12-04) the census warns on 4 of the 15 the critic named e (was 1) and newly on 1 unnamed deck (11-15, 8 of 9 inside 8 L*); self-test 22/22"
+      "what": "judge_scout reads stories and candidates, counts a story under both once, and a scout with neither list is THIN by name; Phase 2 names the key; No.135's raw files PASS where HEAD failed"
     },
     {
-      "theme": "flow critic cause c, dead lower third, 5 of 6 runs, 9 frames",
-      "runs": 5,
-      "frames": 9,
-      "action": "deferred",
-      "what": "measured a pixel signal before building one: lower-third edge density at thumb scale over 310 frames of 2026-10-15 to 12-04 does not separate the 49 frames the critic named c (under 0.06: 11 of 49) from the rest (17 of 261), so a gate would mostly fire on frames nobody named; it stays the critic's call, with the planned field 4a already in the brief"
+      "theme": "akpost holdInk spill: an orange hold turned lit plywood salmon, No.135 slides 01, 02, 03 (queue 2026-12-07)",
+      "runs": 1,
+      "frames": 3,
+      "action": "fixed",
+      "what": "holdInk counts pixels it turned that are paler than any shade of the ink and WARNs (console.error, qa WARN) past 4000 px and a quarter of the turn; reconstruction turns wood 11.6 degrees and fires, tight rect and gold silent"
     },
     {
-      "theme": "flow critic cause d, texture artifact, 5 of 6 runs, 8 frames",
-      "runs": 5,
-      "frames": 8,
-      "action": "deferred",
-      "what": "the eight frames are eight different causes (a matte edge, hillshade crinkle, a weave, grain, banding); no shared helper produced more than one, and the noise.js grain item is one run at repeat 0"
+      "theme": "caption_audit reads a scheduled LinkedIn document by its title (queue 2026-12-06)",
+      "runs": 1,
+      "frames": 0,
+      "action": "fixed",
+      "what": "documents are judged by description, the document title by the short-field rules, a rewrite goes back as caption"
     },
     {
-      "theme": "flow critic cause b, largest object least modelled, 4 of 6 runs, 8 frames",
+      "theme": "routine: effort medium against effortLevel high (queue repeat 3; every run since 2026-11-13)",
+      "runs": 22,
+      "frames": 0,
+      "action": "escalated",
+      "what": "not fixable in the repo: the drop began two days after Phase 5 started attaching a second repository, and Claude Code's settings page says a multi-repo cloud session reads only plugin keys from each repo's settings; owner sets CLAUDE_CODE_EFFORT_LEVEL=high on the routine environment or detaches the repo, and checks the settings hooks load"
+    },
+    {
+      "theme": "flow critic causes c (4 of 6 runs, 7 frames), d (4, 6), b (3, 6) and cross-frame e (4, 23)",
       "runs": 4,
-      "frames": 8,
+      "frames": 23,
       "action": "deferred",
-      "what": "each frame's own modelling (hulls, folders, a tape, a coin); no missing shared helper named, and this pass was held to a modest scope"
+      "what": "the 2026-12-04 pass measured c and d against 310 frames and found no separating pixel signal and no shared helper behind d; e got the plateau census that day, and the only runs since (12-05, 12-06) add no new shared cause. No art helper change this pass beyond holdInk"
     },
     {
-      "theme": "trend_check: busy art under text WARN shipping on 5 of 7 runs; queue 2026-12-03",
-      "runs": 5,
+      "theme": "trend_check stale offender: Artwork craft weakest 4 of 7, mean 7.23",
+      "runs": 4,
       "frames": 0,
       "action": "deferred",
-      "what": "read all 51 busy-art warns in runs/ since 2026-11-03: 37 measure 0.03 to 0.10 and the other 14 are one 11-20 map's label set (0.18 to 0.24) and one 11-03 label (0.34); nearly all sit on mono map labels and fixtures, not body text. The worst-point contrast FAIL and the crossed-label FAIL already guard legibility; promoting or tightening the warn without a legibility miss to calibrate against is not done here"
+      "what": "worked through the holdInk spill WARN only; the craft cycles this week moved art half a point each (7.0 to 7.5) on per-frame modelling, not a shared helper"
     },
     {
-      "theme": "trend_check stale: Artwork craft weakest 6 of 7",
-      "runs": 6,
+      "theme": "tiktok photo title over 90 characters (queue 2026-12-06)",
+      "runs": 1,
       "frames": 0,
-      "action": "deferred",
-      "what": "the plateau census is this pass's art change; the art criterion stays the craft cycle's work order"
+      "action": "fixed",
+      "what": "shipped in-run by the showrunner (0d1ceb8ed); queue item marked"
     }
-  ],
-  "note": "Written by the weekly machine pass (prompts/routine_instructions.md Phase 12) when it ships. Read by scripts/machine_due.py."
+  ]
 }

@@ -1,0 +1,34 @@
+{
+ "run_date": "2026-12-07",
+ "carousel_no": 135,
+ "effort": "medium",
+ "date_note": "UTC date 2026-12-08 at wake 06:05Z; Anchorage date 2026-12-07 reads CLEAR, run date is the Anchorage date.",
+ "phases": {
+  "wake": "done: plan.md",
+  "craft_refresh": "done: nothing new (1 search)",
+  "research": "done: scouts/*.json",
+  "claims": "done: claims.json",
+  "docket": "done: 11 items refreshed",
+  "gas_watch": "done: gaswatch_health.json, cron_health.json (FAIL, upstream CINGSA cell)",
+  "selection": "done: selection.md, candidates.json, freshness.json",
+  "directors_room": "done: storyboard.md",
+  "copy": "done: copy.json, caption.txt",
+  "art_build": "done: slides/",
+  "pixel_review": "done: 4 pixel critics, round 2 repairs",
+  "flow_review": "done: flow critic, round 2 repairs",
+  "assemble": "done: final/",
+  "scoring": "done: score_report.json 8.35, craft cycle art 6 to 7",
+  "ship": "done: runs/2026-12-07, docs rebuilt, ledgers appended",
+  "upgrade": "done: weekly pass c828ebf72 (3 fixes, 1 escalation)",
+  "gmail": "pending",
+  "retro": "pending"
+ },
+ "revision_rounds": 2,
+ "phase_3_6": {
+  "site_signoff": "SITE SIGN-OFF: PASS, 339 pages, 18 checks",
+  "gaswatch_live": "GAS WATCH LIVE: WARN, upstream. CINGSA's dashboard still prints the injection Available Capacity cell as '0]', so the collector exits 5 by design and leaves the two injection fields unavailable. Storage verified at 7,970,751 Mcf. The late-post diagnosis cleared after the 06:28Z collection. Incident filed (gaswatch_incident.json).",
+  "cron_health": "CRON HEALTH: WARN, gaswatch.yml completion and steps fail on the same upstream CINGSA cell (cron_incidents.json). agency-watch.yml failed on a push race and was repaired by a fresh workflow_dispatch that succeeded. Every other scheduled workflow is healthy.",
+  "site_fixes": "none",
+  "gaswatch_pagecheck": "gas watch page check: PASS"
+ }
+}

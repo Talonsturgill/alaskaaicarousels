@@ -5015,6 +5015,44 @@
         "weighted_total": 8.58,
         "artwork": 7.5
       }
+    },
+    {
+      "run_date": "2026-12-07",
+      "carousel_no": 135,
+      "slide_count": 7,
+      "hero_structure": "NEW: SHOP-BENCH STILL LIFE, one plywood bench in a DOT&PF maintenance shop at night under one hanging lamp, one object per frame: GPU closed binder 01, GPU open binder at tab 9 with depth blur 02, relief tab bank of 15 03, painted Southcoast rain window with a ferry 04, painted empty envelope 05, painted wall calendar with a steel clip 06, GPU top-down binder in a 2700K pool 07",
+      "atmosphere": "NEW: NIGHT SHOP TUNGSTEN (one lamp, Kelvin moving 3000 to 4500 to 6000 to 3400 to 2700 across the deck, cool rain outside)",
+      "depth_technique": "three.js akshop bench (01, 02 with depth-pass DOF, 07), akbench bas-relief (03), Canvas 2D gouache with glazes (04, 05, 06)",
+      "line_voice": "PBR and painted gouache, no engraving",
+      "continuity_device": "tab 9 in hi-vis orange, the only orange in the deck, as a progress bar",
+      "continuity_devices": [
+        "tab 9 state per frame",
+        "one bench, one lamp, one object per frame",
+        "lamp Kelvin arc"
+      ],
+      "hook_archetype": "NEW: ONE IN A LIST (a count and the single line that names AI)",
+      "palette_family": "NEW: HI-VIS SHOP (vinyl black #1D2128, fir #D69E68, hi-vis orange #FF6A13, night window blues #2A3F58/#0F1824)",
+      "type_pairing": "Fraunces opsz 144 + Manrope + JetBrains Mono 500",
+      "narrative_structure": "count hook, the line itself, all 15, the region and line 13, the planning-only limit, the deadline, one ask",
+      "variance_dials": {
+        "design_variance": 3,
+        "visual_density": 3,
+        "type_temperature": 3
+      },
+      "techniques": [
+        "GPU shared set (akthree + akshop)",
+        "depth-pass DOF compositing",
+        "AKBENCH relief",
+        "Canvas 2D gouache glazes",
+        "refracting rain drops"
+      ],
+      "new_techniques_logged": [
+        "akshop shop bench helper (plywood, rain glass, binder with proud tab)"
+      ],
+      "scores": {
+        "weighted_total": 8.35,
+        "artwork": 7
+      }
     }
   ]
 }

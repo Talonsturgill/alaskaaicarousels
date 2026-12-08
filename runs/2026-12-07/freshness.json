@@ -1,0 +1,37 @@
+{
+ "run_date": "2026-12-07",
+ "lead_days": 5,
+ "other_days": 14,
+ "verdict": "PASS",
+ "problems": [],
+ "stories": [
+  {
+   "id": "dotpf-rfi-2527H198-ai-training",
+   "role": "lead",
+   "ok": true,
+   "reasons": [],
+   "primary_event_age": 0
+  },
+  {
+   "id": "state-board-education-dec7",
+   "role": "candidate",
+   "ok": true,
+   "reasons": [],
+   "primary_event_age": 0
+  },
+  {
+   "id": "governor-sworn-in-moratorium-pledge",
+   "role": "candidate",
+   "ok": true,
+   "reasons": [],
+   "primary_event_age": 0
+  }
+ ],
+ "rejected": [],
+ "eligible": [
+  "dotpf-rfi-2527H198-ai-training",
+  "state-board-education-dec7",
+  "governor-sworn-in-moratorium-pledge"
+ ],
+ "lead": "dotpf-rfi-2527H198-ai-training"
+}

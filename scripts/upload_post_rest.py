@@ -1236,6 +1236,13 @@ def build(manifest, boards=None):
     if platform == 'tiktok':
         fixed('post_mode', 'DIRECT_POST')
         fixed('privacy_level', 'PUBLIC_TO_EVERYONE')
+        # TikTok refuses a photo post whose title runs past 90 characters (the 2026-12-06 deck
+        # failed at the provider with "Maximum allowed is 90" after its claim, so no retry was
+        # possible). Refuse it here, before the claim: a short title, the full caption in
+        # tiktok_description.
+        require(kind != 'photos' or len(manifest['title']) <= 90,
+                'TikTok photo title is %d characters, TikTok allows 90. Put a short number-first '
+                'title in title and the full caption in tiktok_description' % len(manifest['title']))
     else:
         require('post_mode' not in options and 'privacy_level' not in options, 'TikTok options on another platform')
     if platform == 'youtube':

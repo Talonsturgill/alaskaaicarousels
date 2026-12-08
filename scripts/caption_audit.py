@@ -103,8 +103,8 @@ def is_story(platform, media_type, caption):
     return platform in ('instagram', 'facebook') and len(text) < 60 and '\n' not in text
 
 
-def check(platform, text, kind):
-    allow = platform in SHORT
+def check(platform, text, kind, short=False):
+    allow = short or platform in SHORT
     return caption_gate.review(platform, text, kind=kind, rewrite=True, allow_short=allow)
 
 
@@ -293,13 +293,22 @@ def audit_scheduled(send, ledger, apply, skip, report):
         patch, moved, notes = {}, [], []
         for platform in job.get('platforms') or []:
             own = content.get(platform) or {}
-            for field in ('title', 'caption'):
-                text = own.get(field) if own else job.get(field)
+            # A document (the LinkedIn PDF) keeps its body in `description` and its short
+            # document title in `title` (No.134 job eedeae31 read 'body is 46 characters' off
+            # the title, 2026-12-06). The title is held to the short-field rules there, and a
+            # rewrite of the description goes back as `caption`, the PATCH field the API
+            # documents as "caption/description".
+            doc = kind == 'document'
+            for field in (('title', 'description') if doc else ('title', 'caption')):
+                if doc:
+                    text = (own.get(field) if own else None) or job.get(field)
+                else:
+                    text = own.get(field) if own else job.get(field)
                 if not text or is_story(platform, kind, text):
                     continue
-                result = check(platform, text, kind)
+                result = check(platform, text, kind, short=doc and field == 'title')
                 if result.text != text:
-                    patch.setdefault(platform, {})[field] = result.text
+                    patch.setdefault(platform, {})['caption' if field == 'description' else field] = result.text
                     notes += ['%s %s: %s' % (platform, field, f) for f in result.fixes]
                     if platform == 'linkedin':
                         moved += [s for s in result.sources if s not in moved]
@@ -311,8 +320,9 @@ def audit_scheduled(send, ledger, apply, skip, report):
         body = {'platform_content': patch}
         if len(job.get('platforms') or []) == 1:
             only = patch[job['platforms'][0]]
-            if 'title' in only:
-                body['title'] = only['title']
+            for key in ('title', 'caption') if kind == 'document' else ('title',):
+                if key in only:
+                    body[key] = only[key]
         entry = {'at': datetime.now(timezone.utc).isoformat(timespec='seconds'), 'job': job['job_id'],
                  'scheduled': job.get('scheduled_date'), 'fixes': notes}
         if not apply:
@@ -453,6 +463,24 @@ def self_test():
     report = run(apply=True, send=send, now=now)
     assert not [c for c in calls if c[0] != 'GET'], calls
     assert report == [], report
+    # A scheduled LinkedIn document is read by its description, its document title is a
+    # short field (No.134 job eedeae31, 2026-12-06), and a rewrite goes back as caption.
+    doc_title = 'What the Fairbanks power line bill changes'
+    sched['scheduled_posts'] = [
+        {'job_id': 'd1', 'profile_username': USER, 'post_type': 'document', 'platforms': ['linkedin'],
+         'title': doc_title, 'description': full}]
+    hist['history'] = []
+    calls.clear()
+    report = run(apply=True, send=send, now=now)
+    assert report == [], report  # neither 'body is 46 characters' nor a patch
+    assert not [c for c in calls if c[0] != 'GET'], calls
+    sched['scheduled_posts'][0]['description'] = full + '\n\nhttps://alaskaaihq.com'
+    calls.clear()
+    report = run(apply=True, send=send, now=now)
+    patch = [c for c in calls if c[0] == 'PATCH'][0]
+    assert patch[1] == '/uploadposts/schedule/d1' and patch[2]['caption'] == full, patch
+    assert patch[2]['platform_content'] == {'linkedin': {'caption': full}}, patch
+    assert 'title' not in patch[2], patch
     print('caption_audit self-test OK')
 
 

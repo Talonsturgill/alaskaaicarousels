@@ -1423,6 +1423,10 @@ after the whole ladder returns what it has PLUS
 `"nothing_new": {"searched": N, "queries": [...every query it ran...],
 "statement": "searched N queries, found nothing new"}`, and N is at least
 12. It says so plainly; it never pads with stale or undated stories.
+The list's key is `stories`, the return shape in `.claude/agents/scout.md`;
+a scout brief never renames it (No.135's brief asked for `candidates`, and
+the gate read every scout as empty until 2026-12-07, when it learned to read
+both keys and count a story under both once).
 
 Persist each scout's JSON verbatim to `out/<date>/scouts/<beat key>.json`
 as it lands, then run

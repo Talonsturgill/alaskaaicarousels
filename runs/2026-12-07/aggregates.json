@@ -1,0 +1,102 @@
+{
+ "run_date": "2026-12-07",
+ "aggregates": [
+  {
+   "kind": "count",
+   "slide": 1,
+   "text": "15 training subjects on a DOT&PF list. One names AI.",
+   "fragment": "15 training subjects",
+   "subject": "training categories in RFI 2527H198",
+   "members": [
+    "K01",
+    "K02",
+    "K03",
+    "K04",
+    "K05",
+    "K06",
+    "K07",
+    "K08",
+    "K09",
+    "K10",
+    "K11",
+    "K12",
+    "K13",
+    "K14",
+    "K15"
+   ]
+  },
+  {
+   "kind": "from_claim",
+   "slide": 2,
+   "text": "LINE 9 OF 15",
+   "fragment": "9 OF 15",
+   "member": "C07"
+  },
+  {
+   "kind": "count",
+   "slide": 2,
+   "text": "The only line in the notice that names AI. Like the other 14, it lists nothing under it.",
+   "fragment": "14, it lists",
+   "subject": "training categories other than category 9",
+   "members": [
+    "K01",
+    "K02",
+    "K03",
+    "K04",
+    "K05",
+    "K06",
+    "K07",
+    "K08",
+    "K10",
+    "K11",
+    "K12",
+    "K13",
+    "K14",
+    "K15"
+   ]
+  },
+  {
+   "kind": "from_claim",
+   "slide": 4,
+   "text": "Line 13 names the AK Marine Highway System. Is anyone buying any of it yet?",
+   "fragment": "13 names",
+   "member": "K13",
+   "note": "Tab 13 is the category's own number in the notice's numbered list, an address in the list."
+  },
+  {
+   "kind": "from_claim",
+   "slide": 6,
+   "text": "11 days after the notice went up on December 7th.",
+   "fragment": "11 days",
+   "member": "C14"
+  },
+  {
+   "kind": "subset",
+   "slide": 3,
+   "text": "ALL 15, IN THE NOTICE'S ORDER",
+   "fragment": "ALL 15",
+   "member": "C06",
+   "n": 15,
+   "of": 15,
+   "basis": "The notice lists its 15 categories as numbered lines, and claim C06 carries the count itself; all 15 is the whole list, not a selection from it."
+  },
+  {
+   "kind": "subset",
+   "slide": 3,
+   "text": "Vendors don't have to cover all 15. Line 13 is the ferries.",
+   "fragment": "all 15",
+   "member": "C06",
+   "n": 15,
+   "of": 15,
+   "basis": "The notice lists its 15 categories as numbered lines, and claim C06 carries the count itself; all 15 is the whole list, not a selection from it."
+  },
+  {
+   "kind": "from_claim",
+   "slide": 3,
+   "text": "Vendors don't have to cover all 15. Line 13 is the ferries.",
+   "fragment": "13 is the ferries",
+   "member": "C09",
+   "note": "Line 13 is the category's own number in the notice's numbered list, an address in the list; claim C09 quotes it including the AK Marine Highway System, the state ferries."
+  }
+ ]
+}

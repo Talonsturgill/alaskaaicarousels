@@ -6,6 +6,16 @@
  "how_to_use": "A lead under covered is not new. Do not run it again as news. It returns only under updates, when its record or bill has moved since the last story, and then only framed as an update. Leads under leads are uncovered tracker finds. They are one input among many for story selection, never the whole slate.",
  "stories": [
   {
+   "id": "carousel:2026-12-07",
+   "format": "carousel",
+   "date": "2026-12-07",
+   "title": "15 DOT&PF training subjects, one names AI",
+   "url": "https://alaskaaihq.com/archive/2026-12-07/",
+   "covers": [
+    "record:dotpf-dmio-annual-training-rfi"
+   ]
+  },
+  {
    "id": "velocity:2026-12-05-velocity-3",
    "format": "velocity",
    "date": "2026-12-05",
@@ -189,6 +199,16 @@
     "how": "explicit"
    }
   ],
+  "record:dotpf-dmio-annual-training-rfi": [
+   {
+    "story": "carousel:2026-12-07",
+    "format": "carousel",
+    "date": "2026-12-07",
+    "title": "15 DOT&PF training subjects, one names AI",
+    "url": "https://alaskaaihq.com/archive/2026-12-07/",
+    "how": "explicit"
+   }
+  ],
   "bill:34-hb-47": [
    {
     "story": "carousel:2026-08-15",
@@ -284,17 +304,6 @@
  },
  "updates": [],
  "leads": [
-  {
-   "key": "notice:226120",
-   "type": "state notice",
-   "title": "RFI 2527H198 DMIO Annual Training",
-   "agency": "Transportation and Public Facilities",
-   "amount": null,
-   "date": "2026-12-07",
-   "url": "https://alaskaaihq.com/agency-ai/",
-   "source": "http://notice.alaska.gov/226120",
-   "fresh": true
-  },
   {
    "key": "record:myalaska-agentic-ai-rfi",
    "type": "agency record",
@@ -429,9 +438,9 @@
   }
  ],
  "counts": {
-  "stories": 251,
+  "stories": 252,
   "leads": 24,
-  "covered": 11,
-  "open": 13
+  "covered": 12,
+  "open": 12
  }
 }

@@ -1,0 +1,151 @@
+{
+ "round": 2,
+ "hard_fails": [],
+ "hard_fail_checks": [
+  {
+   "rule": "em dash or en dash anywhere",
+   "status": "pass"
+  },
+  {
+   "rule": "emoji anywhere",
+   "status": "pass"
+  },
+  {
+   "rule": "factual claim without a claim-id",
+   "status": "pass"
+  },
+  {
+   "rule": "typo or misspelling",
+   "status": "pass"
+  },
+  {
+   "rule": "clipped, overlapping, or cut-off text",
+   "status": "pass"
+  },
+  {
+   "rule": "primary text contrast below 4.5:1",
+   "status": "pass"
+  },
+  {
+   "rule": "slide count outside 6-12",
+   "status": "pass"
+  },
+  {
+   "rule": "machine_qa verdict FAIL, or pdf_mode != vector",
+   "status": "pass"
+  },
+  {
+   "rule": "topic repeat within 30 days",
+   "status": "pass"
+  },
+  {
+   "rule": "hero visual structure identical to last 4 decks",
+   "status": "pass"
+  },
+  {
+   "rule": "banned phrase",
+   "status": "pass"
+  },
+  {
+   "rule": "hashtag count != 3, or link in post body",
+   "status": "pass"
+  },
+  {
+   "rule": "placeholder or unfinished element",
+   "status": "pass"
+  }
+ ],
+ "criteria": [
+  {
+   "name": "Thumb-stop cover",
+   "score": 8,
+   "weight": 0.14
+  },
+  {
+   "name": "Story arc & swipe momentum",
+   "score": 8,
+   "weight": 0.14
+  },
+  {
+   "name": "Artwork craft & genuine detail",
+   "score": 7,
+   "weight": 0.16
+  },
+  {
+   "name": "Story-art fusion",
+   "score": 8,
+   "weight": 0.14
+  },
+  {
+   "name": "Alaska authenticity & local relevance",
+   "score": 7,
+   "weight": 0.12
+  },
+  {
+   "name": "Insight density & factual weight",
+   "score": 7,
+   "weight": 0.1
+  },
+  {
+   "name": "Variety vs ledger",
+   "score": 8,
+   "weight": 0.08
+  },
+  {
+   "name": "Legibility & platform fitness",
+   "score": 7,
+   "weight": 0.07
+  },
+  {
+   "name": "Copy: voice & hook",
+   "score": 8,
+   "weight": 0.05
+  },
+  {
+   "name": "Deliverable completeness",
+   "score": 8,
+   "weight": 0.1
+  }
+ ],
+ "calculation": "(8x0.14)+(8x0.14)+(7x0.16)+(8x0.14)+(7x0.12)+(7x0.10)+(8x0.08)+(7x0.07)+(8x0.05)+(8x0.10) = 8.35",
+ "weighted_total": 8.35,
+ "threshold": 8.3,
+ "ship": true,
+ "weakest_criterion": "Artwork craft & genuine detail",
+ "one_sentence_fix": "Repaint slide 04's ferry and rain so they match the PBR frames: model the hull with a lit flank and shadowed lee and a flared bow, let the warm window glow bloom through the wet glass, and vary the runnels in width, opacity and wobble.",
+ "artwork_weakest_frames": [
+  {
+   "slide": 4,
+   "problem": "ferry of flat stacked rectangles, uniform straight runnels, flat ridge cutouts"
+  },
+  {
+   "slide": 6,
+   "problem": "flat UI calendar grid, regular dot pegboard"
+  },
+  {
+   "slide": 5,
+   "problem": "bench falls to near black, flat envelope ramp, contact off the cast"
+  },
+  {
+   "slide": 3,
+   "problem": "noisy grey slabs, low-contrast numerals, muddy vignette"
+  },
+  {
+   "slide": 7,
+   "problem": "dead black upper cover"
+  }
+ ],
+ "craft_cycle": {
+  "frames": [
+   1,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "art_before": 6,
+  "art_after": 7
+ },
+ "editor_notes_for_email": "Round 2 clears 8.35 against 8.3 with no hard fails. Artwork craft rose from 6 to 7 in the craft cycle, still under the 8.5 floor; the one owed craft cycle is spent. After scoring, slide 03's foot line was rewrapped inside the safe zone and its tab numerals darkened."
+}
