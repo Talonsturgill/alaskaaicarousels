@@ -3663,7 +3663,11 @@ worth one look at whether its schedule fired at all.
 **Captions are judged on the live post.** For LinkedIn and Facebook, read the caption the platform
 shows now, never the copy Upload-Post history kept from upload time, because a post the audit
 already fixed in place still carries the old text in history. `scripts/caption_audit.py` reads the
-live caption since PR 611. Only a rule broken in the live caption is a finding.
+live caption since PR 611. Only a rule broken in the live caption is a finding. When a post is past
+the live read, judge the longer of history's `post_title` and `post_caption`: for a LinkedIn or
+Facebook photo post the networks publish `post_title`, and `post_caption` holds only a short
+description, so a one-line `post_caption` is not a one-line post (two full posts were flagged that
+way on December 7th). The audit does the same since PR 623.
 
 The checklist:
 1. **Film.** Posted on every Alaska platform with no failures, opens on a known name plus a number,
