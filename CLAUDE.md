@@ -101,6 +101,23 @@ story through this repository's helper adds `"slot": "news"` (or `"news_2"` for 
 story that day) to its manifest, so it lands in its own window and not on top of the deck. The
 weekly roundup uses `"slot": "roundup"`, and the helper allows it only for a `-weekly` edition.
 
+## Human pace (owner, December 8th, 2026)
+
+"no platform should be uploading tons of things within 60 seconds. No platform should upload
+things faster than a human can, because we don't wanna trip the wires and show everybody that
+we're AI channels... we wanna make sure that we're not getting flagged as AI slop, 'cause we're
+really not." `scripts/human_pace.py` holds the spacing between two posts of one
+Upload-Post profile on one platform, 20 minutes on every platform and 120 on YouTube (YouTube
+locked a sibling brand's channel after 11 uploads in under a day). The owner changes them in
+`MIN_SPACING_MINUTES`. `upload_post_rest.upload()` applies it to every real `alaska_ai` upload
+after the posting window is picked and before the story guard and the claim, the owner's own ask
+included. It reads the history and schedule the story guard already reads (one read serves both)
+plus this container's own recent sends, and moves the post to the first spaced time. A post is
+moved later and never dropped, even past the end of the Alaska day. An owner ask with nothing close
+still goes at once. The receipt records any move under `human_pace`. The MCP publish guard has no
+history to read, so one-off MCP posts are spaced by hand from `get_history` and `list_scheduled`.
+Self-test `python3 scripts/human_pace.py --self-test`.
+
 ## Reel voice (owner, December 5th, 2026)
 
 "idk why ur not using gemini tts and giving voice to the videos." Every Reel `scripts/deck_reel.py`

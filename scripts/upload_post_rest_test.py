@@ -14,6 +14,10 @@ import story_guard
 # The seven day story rule reads live history; StoryGuardHookTests covers it with a fake. Every
 # other test here runs with the hook off so no test reads the network.
 rest.STORY_GUARD = None
+# HUMAN PACE reads the same history; HumanPaceTests covers it with a fake, every other test runs
+# with it off.
+rest.HUMAN_PACE = None
+import human_pace
 import caption_gate
 
 FIXTURES = tempfile.TemporaryDirectory()
@@ -2422,6 +2426,113 @@ class StoryGuardHookTests(unittest.TestCase):
         self.assertIsNone(story_guard.publish_check(texas, {}, None, lambda *a: self.fail('read')))
         weekly = dict(self.alaska(), edition_id='2026-12-13-weekly')
         self.assertIsNone(story_guard.publish_check(weekly, {}, None, lambda *a: self.fail('read')))
+
+
+class HumanPaceTests(unittest.TestCase):
+    """HUMAN PACE (owner, December 8th, 2026): "No platform should upload things faster than a
+    human can." A post that lands within the platform's spacing of another post on that platform
+    is moved later, never dropped."""
+
+    def alaska(self):
+        return manifest('linkedin', 'document', repo='alaskaaicarousels')
+
+    def setUp(self):
+        self.calls = []
+        self.state = MemoryState()
+        self.tmp = tempfile.TemporaryDirectory()
+        self.patches = [patch.object(rest, 'HUMAN_PACE', True),
+                        patch.object(story_guard, 'CACHE', Path(self.tmp.name) / 'cache.json'),
+                        patch.object(human_pace, 'LOG', Path(self.tmp.name) / 'sent.json')]
+        for p in self.patches:
+            p.start()
+
+    def tearDown(self):
+        for p in self.patches:
+            p.stop()
+        self.tmp.cleanup()
+
+    def sender(self, history=(), scheduled=()):
+        def send(path, fields=None, *args):
+            if fields is None and path.startswith('/uploadposts/history'):
+                return 200, {'history': list(history) if 'page=1&' in path else []}
+            if fields is None and path == '/uploadposts/schedule':
+                return 200, {'scheduled_posts': list(scheduled)}
+            self.calls.append((path, dict(fields or {})))
+            return 200, {'success': True, 'job_id': 'pace-test'}
+        return send
+
+    def test_window_collision_30_seconds_apart_moves_by_the_spacing(self):
+        m = self.alaska()
+        _, planned, _, _ = rest.build(m)
+        window = datetime.fromisoformat(planned['scheduled_date'].replace('Z', '+00:00'))
+        other = (window - timedelta(seconds=30)).strftime('%Y-%m-%dT%H:%M:%SZ')
+        queue = [{'profile_username': 'alaska_ai', 'platforms': ['linkedin'], 'scheduled_date': other,
+                  'job_id': 'other', 'post_title': 'an unrelated story about salmon counts'}]
+        with tempfile.TemporaryDirectory() as d:
+            result = rest.upload(m, d, send=self.sender(scheduled=queue), state_store=self.state)
+        sent = self.calls[-1][1]['scheduled_date']
+        moved = datetime.fromisoformat(sent.replace('Z', '+00:00'))
+        self.assertGreaterEqual(moved - (window - timedelta(seconds=30)), timedelta(minutes=20))
+        self.assertEqual(result['human_pace']['from'], planned['scheduled_date'])
+        self.assertEqual(result['human_pace']['to'], sent)
+        self.assertEqual(result['scheduled_date'], sent)
+
+    def test_another_platform_never_moves_it(self):
+        m = self.alaska()
+        _, planned, _, _ = rest.build(m)
+        queue = [{'profile_username': 'alaska_ai', 'platforms': ['x'], 'scheduled_date': planned['scheduled_date'],
+                  'job_id': 'other', 'post_title': 'an unrelated story about salmon counts'}]
+        with tempfile.TemporaryDirectory() as d:
+            result = rest.upload(m, d, send=self.sender(scheduled=queue), state_store=self.state)
+        self.assertEqual(self.calls[-1][1]['scheduled_date'], planned['scheduled_date'])
+        self.assertNotIn('human_pace', result)
+
+    def test_owner_ask_colliding_is_moved_not_dropped(self):
+        m = dict(self.alaska(), operator={'message_id': 'cmsg_01M4z8ZnjUoMaWCrSz1skqkb', 'words': 'get it out now'})
+        now = datetime.now(timezone.utc)
+        live = [{'profile_username': 'alaska_ai', 'platform': 'linkedin', 'success': True,
+                 'upload_timestamp': (now - timedelta(seconds=30)).strftime('%Y-%m-%dT%H:%M:%S'),
+                 'post_title': 'an unrelated story about salmon counts', 'request_id': 'earlier'}]
+        with tempfile.TemporaryDirectory() as d:
+            result = rest.upload(m, d, send=self.sender(history=live), state_store=self.state)
+        self.assertEqual(len(self.calls), 1)
+        sent = self.calls[0][1]
+        self.assertIn('scheduled_date', sent)
+        moved = datetime.fromisoformat(sent['scheduled_date'].replace('Z', '+00:00'))
+        self.assertGreaterEqual(moved - (now - timedelta(seconds=30)), timedelta(minutes=20) - timedelta(seconds=1))
+        self.assertLess(moved - now, timedelta(minutes=21))
+        self.assertEqual(result['human_pace']['from'], 'now')
+        self.assertEqual(result['state'], 'ACCEPTED')
+
+    def test_owner_ask_with_nothing_close_still_goes_now(self):
+        m = dict(self.alaska(), operator={'message_id': 'cmsg_01M4z8ZnjUoMaWCrSz1skqkb', 'words': 'get it out now'})
+        with tempfile.TemporaryDirectory() as d:
+            result = rest.upload(m, d, send=self.sender(), state_store=self.state)
+        self.assertNotIn('scheduled_date', self.calls[0][1])
+        self.assertNotIn('human_pace', result)
+
+    def test_a_send_from_this_container_spaces_the_next_one(self):
+        first = dict(self.alaska(), operator={'message_id': 'cmsg_01M4z8ZnjUoMaWCrSz1skqkb', 'words': 'get it out now'})
+        second = dict(first, edition_id='2026-11-11')
+        with tempfile.TemporaryDirectory() as d:
+            rest.upload(first, d, send=self.sender(), state_store=self.state)
+            rest.upload(second, d, send=self.sender(), state_store=self.state)
+        self.assertNotIn('scheduled_date', self.calls[0][1])
+        self.assertIn('scheduled_date', self.calls[1][1])
+
+    def test_dry_run_and_texas_never_read_history(self):
+        def boom(path, fields=None, *args):
+            raise AssertionError('no history read')
+        with tempfile.TemporaryDirectory() as d:
+            self.assertEqual(rest.upload(self.alaska(), d, dry_run=True, send=boom)['state'], 'DRY_RUN')
+        def texas_send(path, fields=None, *args):
+            if fields is None:
+                raise AssertionError('a Texas post never reads Alaska history')
+            self.calls.append((path, dict(fields)))
+            return 200, {'success': True, 'request_id': 'texas'}
+        with tempfile.TemporaryDirectory() as d:
+            self.assertNotIn('human_pace', rest.upload(manifest('linkedin'), d, send=texas_send,
+                                                       state_store=self.state))
 
 
 if __name__ == '__main__':

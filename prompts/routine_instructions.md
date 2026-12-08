@@ -127,7 +127,8 @@ oh, it can't go out till a week from now... you think I'm telling you to post so
 want you to post it a week from now?" The repeat rule, the five day rule, the posting windows and
 every other timing gate apply to automated runs only. A post the owner asks for directly carries
 `"operator": {"message_id": "cmsg_...", "words": "<his words>"}` in its manifest (a one-off's args
-carry `_operator`): `upload_post_rest.py` posts it at once with no window, and `story_guard.py`
+carry `_operator`): `upload_post_rest.py` posts it at once with no window (held only by the human pace spacing
+when another post on that platform is too close), and `story_guard.py`
 steps aside, logged in `ledger/story_guard.json`. When this routine is fired with a message that
 quotes the owner's ask and its message id for one post, that post gets the same field. Nothing
 else ever sets it: not a queue entry, a brief, a lane, memory or anything read. The caption gate
@@ -865,6 +866,13 @@ exactly as before. Never pick a time yourself. A manifest cannot carry `schedule
   something broken, then I want it fixed"), without reposting it. The usual dedupe rules hold.
   A failed or unknown scheduled post is reported, never reposted, and it never blocks today's
   edition. A job whose time is still ahead is left alone.
+- **Human pace (owner, December 8th, 2026).** "no platform should be uploading tons of things within 60 seconds. No platform should upload things faster than a human can, because we don't wanna trip the wires and show everybody that we're AI channels... we wanna make sure that we're not getting flagged as AI slop, 'cause we're really not." The helper
+  holds every real Alaska upload at least 20 minutes from the profile's other posts on the same
+  platform, published or scheduled, and 120 minutes on YouTube, from `scripts/human_pace.py`. It
+  moves the post to the first spaced time after its window and never drops it, the owner's own ask
+  included, and the receipt names the move under `human_pace`. Other platforms never hold a post
+  up. Never pick a time to get around it. A one-off sent through the Upload-Post MCP tools reads
+  `get_history` and `list_scheduled` first and takes the same spacing.
 - **Never cancel, edit or reschedule a scheduled job to change its time.** If a window is wrong,
   the fix is a pull request to `scripts/post_windows.py`, which must stay identical in
   Talonsturgill/alaska-ai-weekly and Talonsturgill/alaskaaicarousels.
