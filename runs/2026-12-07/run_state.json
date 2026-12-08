@@ -23,5 +23,12 @@
   "gmail": "pending",
   "retro": "pending"
  },
- "revision_rounds": 2
+ "revision_rounds": 2,
+ "phase_3_6": {
+  "site_signoff": "SITE SIGN-OFF: PASS, 339 pages, 18 checks",
+  "gaswatch_live": "GAS WATCH LIVE: WARN, upstream. CINGSA's dashboard still prints the injection Available Capacity cell as '0]', so the collector exits 5 by design and leaves the two injection fields unavailable. Storage verified at 7,970,751 Mcf. The late-post diagnosis cleared after the 06:28Z collection. Incident filed (gaswatch_incident.json).",
+  "cron_health": "CRON HEALTH: WARN, gaswatch.yml completion and steps fail on the same upstream CINGSA cell (cron_incidents.json). agency-watch.yml failed on a push race and was repaired by a fresh workflow_dispatch that succeeded. Every other scheduled workflow is healthy.",
+  "site_fixes": "none",
+  "gaswatch_pagecheck": "gas watch page check: PASS"
+ }
 }
