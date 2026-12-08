@@ -68,7 +68,8 @@ lets at most 1 of the last 5 Alaska feed posts on a platform be a still; `upload
 and `velocity.py record` refuse the next one unless a real fallback (no_voice, render_failed) is
 named. The nightly deck is the voiced Reel on every feed platform and a pin on Pinterest.
 `scripts/platform_coverage.py` reads the delivery claims, history and schedule, and lists every
-edition of the last 7 days missing, failed or unknown on any platform. PHASE 13.85 heals the gaps
+edition of the last 7 days missing, failed or unknown on any platform, plus each daily film from
+`docs/videos/videos.json`, matched to its posts by story. PHASE 13.85 heals the gaps
 every run, through the helper, so each lands paced in its own window. A still that is only scheduled
 can be replaced by its Reel as a recut (segment 90, `recut.replaces`), only after the still is
 cancelled, through `upload_post_rest.py recut-cancel` (the one `DELETE /uploadposts/schedule/<job_id>` this
