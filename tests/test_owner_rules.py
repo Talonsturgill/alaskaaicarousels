@@ -22,7 +22,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from unittest import mock
 
@@ -31,6 +31,7 @@ sys.path.insert(0, str(REPO / "scripts"))
 
 import numpy as np  # noqa: E402
 
+import beat_weight  # noqa: E402
 import caption_gate  # noqa: E402
 import director_room  # noqa: E402
 import format_mix  # noqa: E402
@@ -553,6 +554,35 @@ class OwnerRules(unittest.TestCase):
         with mock.patch.object(upload_post_rest, "CLOCK", return_value=base):
             fields = upload_post_rest.build(m)[1]
         self.assertTrue(fields.get("scheduled_date"))
+
+    def test_story_matters(self):
+        # The replay: the governor story (48 views) and Kodiak (57), abstract policy with no stated
+        # local stake, are refused at record and never lead the velocity pick.
+        base = {"edition_id": "2026-12-10-velocity-2", "platforms": ["x"], "source_date": "2026-12-09",
+                "lands": {"x": "2026-12-11T14:15:00Z"}}
+        governor = dict(base, stakes=[], who="The governor talked about AI policy.")
+        problems = velocity.story_problems(governor, "2026-12-10")
+        self.assertTrue(any("stakes" in p for p in problems))
+        self.assertTrue(any("who must" in p for p in problems))
+        power = dict(base, stakes=["power"],
+                     who="Kenai Peninsula and Anchorage households pay more for power when Cook Inlet gas runs short.")
+        self.assertEqual(velocity.story_problems(power, "2026-12-10"), [])
+        self.assertTrue(velocity.story_problems(dict(power, source_date="2026-11-30"), "2026-12-10"))
+        self.assertTrue(velocity.story_problems(dict(power, lands={"x": "2026-12-11T09:00:00Z"}), "2026-12-10"))
+        # The picker: the energy beat's 0.36 never pushes a local-stakes power story under the
+        # governor story, which has no stake and can't lead the velocity lane at all.
+        table = beat_weight.weights({"overall": {"beat": {
+            "energy_data_centers": {"n": 30, "weighted_lift": 0.36},
+            "government_policy": {"n": 65, "weighted_lift": 0.30}}}})
+        lists = {"energy_data_centers": ["power", "gas"], "government_policy": ["governor", "policy"]}
+        cands = [{"id": "governor", "headline": "The governor names 1 AI adviser", "editorial": 8.5,
+                  "verified": True, "source_date": "2026-12-08"},
+                 {"id": "cook-inlet", "headline": "A 70 mile power link under Cook Inlet", "editorial": 7.0,
+                  "verified": True, "source_date": "2026-12-07", "stakes": ["power"]}]
+        out = beat_weight.rank(cands, date(2026, 12, 9), table, lists, velocity_lane=True)
+        self.assertEqual(out[0]["id"], "cook-inlet")
+        self.assertFalse(out[1]["can_lead"])
+        self.assertGreaterEqual(out[0]["score"], 7.0)
 
 
 if __name__ == "__main__":

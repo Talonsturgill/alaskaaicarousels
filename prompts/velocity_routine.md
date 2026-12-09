@@ -143,6 +143,32 @@ their test are `AI_TELLS` in `scripts/velocity.py`:
 - `polish`: a stranger scrolling LinkedIn would stop, would not call it AI slop, and it stands beside
   the brand's daily film.
 
+## THE STORY MATTERS (owner, December 9th, 2026)
+
+"make that part of the requirement... the story matters. It's relevance matters. Timing matters."
+Each velocity post is a story that matters to people in Alaska now, and that is weighed above
+novelty. It touches at least one of their money, their power and energy bills, their jobs, their
+schools, their land, their fish and resources, or a local fight they are in (`STAKES` in
+`scripts/velocity.py`). Its primary source is dated inside the five day window. It lands on every
+platform while Alaskans are online (5 AM to 9 PM Alaska time). The analytics say why: the Alaska
+governor story drew 48 views in all and Kodiak 57, abstract policy with no stated local stake,
+while a plain photo post on the Cook Inlet power link, about what Alaskans pay for power, reached
+25,177 on Facebook on December 7th, the best post of that week. So a low beat lift never steers
+the pick away from a local-stakes story: the December 6th scorecard's energy and data centers 0.36
+and government policy 0.30 describe stories told without a stake, and `scripts/beat_weight.py`
+does not count a low beat against a candidate that names its stakes.
+
+`velocity.py record` refuses a post from December 10th on without all four:
+- `"stakes"`: one or more of `money`, `power`, `jobs`, `schools`, `land`, `fish_and_resources`,
+  `local_fight`.
+- `"who"`: one plain sentence, 40 to 240 characters, on who in Alaska is affected and how, naming
+  Alaska, Alaskans or an Alaska place ("Kenai Peninsula and Anchorage households on Chugach and HEA
+  pay more for power when Cook Inlet gas runs short.").
+- `"source_date"`: the primary source's date, within 5 days of the edition's Alaska date.
+- `"lands"`: `{"<platform>": "<UTC time scheduled or posted>"}` for every platform, each inside
+  the online hours. The helper's velocity windows all are, and a copy moved for a cap lands inside
+  them too (`velocity.py x-room` and `defer`).
+
 ## The rules that make this lane safe to run alone
 
 1. **Fresh and Alaska AI.** Each post is a real, recent Alaska story with an AI element (AI built,
@@ -265,15 +291,22 @@ primary event. A repost date, an aggregator's date or a summary date never count
   the Coast Guard Arctic District newsroom, the Alaska delegation's releases. ADN and Alaska Public
   Media refuse a fetch (config/sources.yaml), so read the primary source their story names.
 
-Rank by (1) concrete Alaska impact, (2) freshness, (3) how well it can look and sound, and (4)
-would an Alaskan send it to a coworker. Then weigh the beat (owner, December 6th, 2026). Score the
-finalists 0 to 10 on those four, write them to `out/velocity/candidates.json` in the shape the
-daily routine's PHASE 4 BEAT WEIGHT gives (`id`, `headline`, `summary` with the lead number,
-`editorial`, `verified`, `number`, `date_ahead`) and run
-`python3 scripts/beat_weight.py rank --file out/velocity/candidates.json --today <Alaska date>`.
+Rank by (1) what it means for people in Alaska now, named as its stakes (THE STORY MATTERS above:
+their money, power and energy bills, jobs, schools, land, fish and resources, or a local fight),
+(2) timing, how fresh the primary source is and whether a date is still ahead, (3) how well it can
+look and sound, and (4) would an Alaskan send it to a coworker. Novelty comes after all four: a new
+kind of AI with no local stake loses to a story about what Alaskans pay. Then weigh the beat (owner,
+December 6th, 2026). Score the finalists 0 to 10 on those four, write them to
+`out/velocity/candidates.json` in the shape the daily routine's PHASE 4 BEAT WEIGHT gives (`id`,
+`headline`, `summary` with the lead number, `editorial`, `verified`, `number`, `date_ahead`) plus
+`stakes`, `who` and `source_date`, and run
+`python3 scripts/beat_weight.py rank --file out/velocity/candidates.json --today <Alaska date> --velocity`.
 It reads each beat's lift from `ledger/views/scorecard.json` at run time and moves a candidate at
 most one point, so maritime and science stories win close calls, an unverified lead fact never
 leads, and straight government policy leads only with a concrete number or a date still ahead.
+Named stakes add 1.5 points and a low beat lift never counts against them, so an energy story
+about Alaskans' power bills is never pushed down by the energy beat's 0.36. With `--velocity` a
+candidate with no stakes or a source older than five days is never ranked to lead.
 Take its order unless the dedupe checks below drop one. For each of the top candidates run
 `python3 scripts/velocity.py check --entities "<names>" --keywords "<terms>" --sources "<urls>"`
 and `python3 scripts/dedupe_check.py --entities "<names>" --keywords "<terms>" --desc "<one line>"`
@@ -286,8 +319,9 @@ edition to make, three in all. When fewer than three hold up, go back to the tra
 sweep for more. Never pad with an unverified or stale story, and never stop short because a
 verified one feels small.
 
-Write `out/velocity/<edition>/pick.md`: the story in two lines, why it wins, primary source,
-format choice and why. Then write `out/velocity/<edition>/candidates.json` in the daily routine's
+Write `out/velocity/<edition>/pick.md`: the story in two lines, its stakes and the one sentence
+on who in Alaska is affected and how, why it wins, primary source and its date, format choice and
+why. Then write `out/velocity/<edition>/candidates.json` in the daily routine's
 Phase 4 shape with that story as the one `lead` (its `primary_event` kind, date, url and what) and
 run `python3 scripts/freshness_gate.py candidates --date <Alaska date> --file
 out/velocity/<edition>/candidates.json --write out/velocity/<edition>/freshness.json`. Exit 0 is the
@@ -458,7 +492,9 @@ status, reconciliation, receipts), with these differences only.
 ## Wrap
 
 1. For each story that went out, write `out/velocity/<edition>/post.json`:
-   `{"edition_id", "headline", "angle", "entities", "keywords", "sources": [primary URLs],
+   `{"edition_id", "headline", "angle", "stakes": [...], "who": "<one sentence>",
+   "source_date": "YYYY-MM-DD", "lands": {"<platform>": "<UTC scheduled or posted>", ...},
+   "entities", "keywords", "sources": [primary URLs],
    "format": "film|art", "static_reason" (art only), "made_by": {"art": "<agent id>", "copy": "<agent id>"},
    "film_review": "out/velocity/<edition>/film_review.json", "readback": {"<platform>": "ok", ...},
    "platforms": [where it was scheduled or posted], "track", "voice",

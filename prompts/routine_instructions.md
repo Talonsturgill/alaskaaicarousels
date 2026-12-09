@@ -166,6 +166,11 @@ The owner approved four changes from the view scorecard read December 6th (lift 
 account average). Posts that open with a number score 1.40, statements 0.34 and questions 0.30.
 On Instagram short captions score 6.68 and long ones 0.54. Maritime stories score 1.83 and science
 1.59, while straight government policy scores 0.30 over 65 posts and energy and data centers 0.36.
+Those two low lifts describe stories told without a local stake. A story that names what it means
+for Alaskans now (their money, power bills, jobs, schools, land, fish and resources, or a local
+fight) is never pushed down by its beat: the Cook Inlet power link photo post reached 25,177 on
+Facebook on December 7th (owner, December 9th, 2026, THE STORY MATTERS in
+`prompts/velocity_routine.md` and `stakes` in `scripts/beat_weight.py`).
 All four live in code, so a run that ignores them is refused, not warned.
 
 1. NUMBER FIRST. Every Alaska post on Facebook, Instagram, TikTok, X, Threads, LinkedIn and Bluesky
