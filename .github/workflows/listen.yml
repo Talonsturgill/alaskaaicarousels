@@ -26,7 +26,7 @@ jobs:
       - name: Install the speech model
         run: |
           sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
-          pip install -q requests faster-whisper==1.1.1
+          pip install -q requests av==13.1.0 faster-whisper==1.1.1
       - name: Transcribe every file without a transcript
         run: |
           python3 - <<'PY'
