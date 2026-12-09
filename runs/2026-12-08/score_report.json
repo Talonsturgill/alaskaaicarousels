@@ -1,0 +1,177 @@
+{
+ "hard_fails": [
+  {
+   "rule": "em dash or en dash anywhere (slides, post copy, comment block)",
+   "status": "pass",
+   "evidence": "I re-read copy.json, caption.txt, first_comment and all seven current renders. The only dashes are ASCII hyphens in 'at-sea' (03) and 'Freezer-longline' (06). There is no U+2013 or U+2014. caption_report.json verdict is PASS with 0 fails."
+  },
+  {
+   "rule": "emoji anywhere",
+   "status": "pass",
+   "evidence": "There are none in the copy, caption, first comment or renders. The gold four-point star is the drawn brand mark."
+  },
+  {
+   "rule": "factual claim without a claim-id resolving to a verified source",
+   "status": "pass",
+   "evidence": "Copy is unchanged since round 4, and every slide still carries claim_ids (01 C01/C11/C10, 02 C05/C10-C13, 03 C28-C30/C36, 04 C01/C05-C13, 05 C34/C35/C01/C22, 06 C19-C21/C40, 07 C05/C10). The craft cycle touched art only and added no new factual marks. 02's two bars and 04's four bars still encode 74/70 and 100/96/74/70."
+  },
+  {
+   "rule": "typo or misspelling in any rendered slide (critics transcribe and diff)",
+   "status": "pass",
+   "evidence": "I transcribed the current renders. 01 'UPDATE. PSMFC REPORT TO THE NORTH PACIFIC COUNCIL / 738 pollock camera drives from 2025. 74% reviewed. / 74% REVIEWED'. 02 'THE GOAL / 100% by March of the following year. / PSMFC's video review team reported 74% of 738 pollock drives from 2025 reviewed, and 70% of 574 from 2026 so far. / 2025 74% / 2026 70%'. 03 'TRAWL ELECTRONIC MONITORING / 105 trawl EM boats. 100% at-sea camera coverage. / In 2027 the Bering Sea and Gulf trawl EM fleets have 100% at-sea coverage. Catch and discard data come after video review.' 04 has four rows matching copy.json plus 'GOAL 100% BY MARCH'. 05, 06 and 07 match copy.json word for word. In copy.json the apostrophes in 'PSMFC's' on 02 and 05 are ASCII U+0027, which Space Grotesk draws slanted, so this isn't a curly-quote finding. I couldn't find the copy_sync census file under out/2026-12-08 to re-cite."
+  },
+  {
+   "rule": "clipped, overlapping, or cut-off text in any render",
+   "status": "pass",
+   "evidence": "machine_qa reports 0 fails and every headline and body fits its declared lines. New in this cycle, 02's frayed net tongue hangs from the reel down into the bar band (display y about 1480 to 1690) and passes behind the gold 2025 bar at about x 700 to 900. The bar draws on top of it, and no text is touched: the '2025 74%' and '2026 70%' labels sit left of x 330. That is a composition defect, not clipped text. It is charged under artwork."
+  },
+  {
+   "rule": "primary text contrast below 4.5:1 at worst point (critic-verified)",
+   "status": "pass",
+   "evidence": "machine_qa.json has no contrast warns. Its only 2 warns are ground-edge ray warns on 01 and 03. By eye, 03's body sits on the dark reserve above the horizon fog, and 04's sheen sits above the first bar row and away from all row text."
+  },
+  {
+   "rule": "slide count outside 6-12",
+   "status": "pass",
+   "evidence": "There are 7 slides (assemble_report slides: 7)."
+  },
+  {
+   "rule": "machine_qa verdict FAIL, or pdf_mode != vector",
+   "status": "pass",
+   "evidence": "machine_qa verdict is WARN (fails 0, warns 2). assemble_report pdf_mode is 'vector' at 4.76 MB, with 7 thumbs and render sha256s recorded (slide-02 dc4477..., slide-03 df57f4..., slide-04 e45979...)."
+  },
+  {
+   "rule": "topic repeats a ledger entry within 30 days without a material new development framed as an update",
+   "status": "pass",
+   "evidence": "This is the fourth EM deck since mid-October, framed explicitly as an UPDATE of No.127 (cover kicker 'UPDATE.'). The new development is PSMFC's B9 review-completion counts, uploaded November 25th, which no earlier deck carried."
+  },
+  {
+   "rule": "hero visual structure identical to any of the last 4 decks (artwork ledger)",
+   "status": "pass",
+   "evidence": "The storyboard variety check lists the last four as 12-04 one inlet one day, 12-05 split-flap board, 12-06 ice-fog set piece and 12-07 shop-bench still life. This hero is a GPU macro of an EM dome on a gantry pipe at sea, which is structurally distinct from all four."
+  },
+  {
+   "rule": "banned phrase from brand.yaml in copy or slides",
+   "status": "pass",
+   "evidence": "caption_check PASS (74 brand phrases loaded, 40 copy fields). I rescanned the caption, first comment and slide strings with fresh eyes and found no colon, semicolon, 'cannot', 'gap', 'matters' or 'pattern'."
+  },
+  {
+   "rule": "hashtag count != 3, or link in post body",
+   "status": "pass",
+   "evidence": "Exactly three: #AlaskaFisheries #ElectronicMonitoring #Pollock. The post body has no URL, and every link is in first_comment."
+  },
+  {
+   "rule": "any placeholder, lorem, TODO, or unfinished element in any artifact",
+   "status": "pass",
+   "evidence": "No placeholder text appears in copy.json, the caption, the storyboard header or the renders."
+  }
+ ],
+ "criteria": [
+  {
+   "name": "Thumb-stop cover",
+   "score": 7,
+   "weight": 0.14,
+   "notes": "01 was not touched this cycle. The 9-word number hook in huge Archivo and the gold 74% playhead still read at thumb size, and the dome is crisp. It stays at 7. The red pipe takes about 30% of the frame and pulls the eye from the dome. Two numbers split the hook. Nothing says Alaska: a generic dark sea, no coast or range on the horizon."
+  },
+  {
+   "name": "Story arc & swipe momentum",
+   "score": 7,
+   "weight": 0.14,
+   "notes": "This is unchanged from round 4. 05's June motion pulls into 06's AI line, and 06 turns on staff. 02 and 03 are still near-swappable text-over-hero blocks. 02's body restates the cover's 74% of 738, and 04 restates it again, so the middle repeats before it advances."
+  },
+  {
+   "name": "Artwork craft & genuine detail",
+   "score": 7,
+   "weight": 0.16,
+   "notes": "This cycle was a partial lift, uneven across the three frames. 03 improved most. The paper-cut wave band is gone and the near swell is now one water with the sea above, and there is a foam body at the stern. But the wake arms still read as thin white scribble ribbons, the outer arm a single streak running to the lower right corner. The bow wave is a short hatch dash, and the hull side reads near-orthographic. 04 improved a little. A faint diagonal sheen now crosses the glass's upper left, the smeared bars are gone, and the bezel has grain and a lip. At feed size it still reads as a flat chart in a dark frame, and the sheen is too faint to register at 432px. 02 regressed in places. The orange floats read as beads stuck on a striped green cylinder. The 'frayed tongue' is a leafy, cactus-like green cutout that drops into the bar band and behind the 2025 bar, crowding the data. The 'full-resolution wake' under the dome reads as a column of sparkling static or spray falling from the camera, not water. 07 (dashed vertical-tick reflections, a flat-shaded hull) and 01 (pipe dominance, no Alaska cue) were not touched. The hero is still GPU PBR and 01 still uses real depth well, so this holds at 7 and does not reach 8."
+  },
+  {
+   "name": "Story-art fusion",
+   "score": 8,
+   "weight": 0.14,
+   "notes": "The gold playhead encodes C10 (0.74) on 01 and 07. 02's bars and 04's four bars encode 1.00, 0.96, 0.74 and 0.70 against the March line, and 06's gold underline continues the motif. The anchors (dome, gantry, trawler, review monitor, plan page) let a stranger guess fishing-camera footage and how much has been watched. 05's map is still the one frame that could serve any Council story."
+  },
+  {
+   "name": "Alaska authenticity & local relevance",
+   "score": 8,
+   "weight": 0.12,
+   "notes": "Named throughout: PSMFC, the North Pacific Council, the Egan Center, Anchorage, the Bering Sea and Gulf trawl fleets, pollock, the Central Gulf of Alaska Rockfish Program, the Freezer-longline Coalition and pot cod. 05's geography is accurate. The sea frames 01 to 03 and 07 still carry no Alaskan visual cue. 07 has faint low islands on the horizon, but they barely register."
+  },
+  {
+   "name": "Insight density & factual weight",
+   "score": 7,
+   "weight": 0.1,
+   "notes": "04 is keepable, with four verified lines and their denominators. 03 adds 105 boats and review-before-data, 05 adds the June motion (C22), and 06 adds five named projects and the staff condition. 02 partly repeats the cover. 07 is a CTA."
+  },
+  {
+   "name": "Variety vs ledger",
+   "score": 7,
+   "weight": 0.08,
+   "notes": "The hero concept, the pewter-to-dusk palette and the Archivo, Space Grotesk and JetBrains Mono pairing are new against the last four. Against that: this is the fourth EM deck since mid-October, the hook is again number-led, and vessel-at-sea plus chart-in-frame are house staples."
+  },
+  {
+   "name": "Legibility & platform fitness",
+   "score": 8,
+   "weight": 0.07,
+   "notes": "The vector PDF is 4.76 MB with a title. Counters and footers are consistent across all seven. One squeaker: 02's bar band is now busier, with the net tongue behind the 2025 bar and its labels on diamond plate. It still reads at thumb size, as the slide-02 thumb shows. 05's 'BERING SEA' label is light mono on pale grey."
+  },
+  {
+   "name": "Copy: voice & hook",
+   "score": 7,
+   "weight": 0.05,
+   "notes": "Copy is unchanged. The hook is 74 characters and number-first. The post is 855 characters with a comma rate of 0.5 per 100, and the prediction question is real. The voice reports rather than takes a position. The summary line is meta filler. 05's 'In June it asked' has a soft antecedent, since 'it' could be read as PSMFC."
+  },
+  {
+   "name": "Deliverable completeness",
+   "score": 7,
+   "weight": 0.1,
+   "notes": "Present: copy, 3 hashtags, a 5-source first comment, the document title, 5 aftercare items, the vector PDF, the contact sheet and 7 thumbs. Not verified here: no gate_status evidence was found in out/2026-12-08. The round 4 site_fresh FAIL and the not-yet-created Gmail draft must both be cleared before merge."
+  }
+ ],
+ "calculation": "(7x0.14)+(7x0.14)+(7x0.16)+(8x0.14)+(8x0.12)+(7x0.10)+(7x0.08)+(8x0.07)+(7x0.05)+(7x0.10) = 0.98+0.98+1.12+1.12+0.96+0.70+0.56+0.56+0.35+0.70 = 8.03; no hard fail, so no cap",
+ "weighted_total": 8.03,
+ "threshold": 7.7,
+ "ship": true,
+ "weakest_criterion": "Artwork craft & genuine detail",
+ "one_sentence_fix": "On slide 02, cut the leafy net tongue back so nothing drops below the deck line into the bar band, replace the sparkling column under the dome with a dark, unremarkable fogged sea, and seat the floats as flattened lozenges caught in the wound mesh rather than beads on top of it.",
+ "artwork_weakest_frames": [
+  {
+   "slide": 2,
+   "problem": "This cycle's additions read wrong. The frayed tongue is a leafy, cactus-like green cutout that drops into the data band and behind the 2025 bar. The 'wake' under the dome is a vertical column of sparkling static that reads as spray or a glitch beam from the camera. The floats are round orange beads sitting on a striped cylinder.",
+   "fix": "End the net tongue at the deck plate above y about 1600 (display) as a sagging mesh drape with visible knots. Remove the sparkle column and let the fogged sea read plain behind the dome. Embed the floats as flattened lozenges partly covered by mesh."
+  },
+  {
+   "slide": 7,
+   "problem": "This frame was not touched. The deck-light reflections are dashed vertical ticks that read as a glitch, not light on swell, and the trawler is a flat-shaded silhouette.",
+   "fix": "Paint the reflections as warm horizontal glints that break on each swell back and widen toward the viewer. Add a rim light along the hull's sheer and a lit wheelhouse window band."
+  },
+  {
+   "slide": 3,
+   "problem": "The sea is now one water, but the wake arms are still thin white scribble ribbons, with the outer one a single streak to the lower right corner. The bow wave is a short hatch dash, and the hull side reads flat and near-orthographic.",
+   "fix": "Widen and soften the Kelvin arms into broken foam lace that fades into the sea well before the frame corner. Give the bow a rolled white bow wave with a dark shadowed trough behind it. Add a soft waterline shadow and wet sheen along the hull."
+  },
+  {
+   "slide": 4,
+   "problem": "The new window sheen is too faint to register at feed size, so the frame still reads as a flat chart inside a dark bezel on a flat desk.",
+   "fix": "Raise the sheen to about 10 to 12% with a crisp leading edge across the upper left glass above row 1. Light the desk with a soft pool and a monitor reflection so the object sits in a room."
+  },
+  {
+   "slide": 1,
+   "problem": "This frame was not touched. The pipe dominates about a third of the cover, the right flange bolts sit at odd angles, and nothing in the frame says Alaska.",
+   "fix": "Seat the flange bolts flush on the flange face, and drop a faint snow-ridged coastline into the fogged far horizon behind the dome."
+  }
+ ],
+ "craft_cycle": {
+  "frames": [
+   4,
+   3,
+   2
+  ],
+  "art_before": 7,
+  "art_after": 7
+ },
+ "editor_notes_for_email": "Round 5 re-grade after the owed craft cycle: 8.03 against the 7.7 threshold for 4+ revision rounds, no hard fails, SHIP. Artwork craft stays at 7, under the 8.5 craft floor. The single owed craft cycle has been spent and the run is at the five-round cap, so ship_gate owes no further cycle. 03 improved (the sea is one water now, with a foam body at the stern), and 04 improved only slightly (the sheen is too faint at feed size). 02 picked up new oddities: a leafy net tongue that drops behind the 2025 bar, and a sparkle column under the dome that reads like a glitch. Look at 02 before posting. If there is time for a cheap fix, cut the tongue above the bar band, which is a pure art change with no copy or claim impact. Carry over from round 4: keep replies from tying the AI project to PSMFC's backlog. 05's 'In June it asked' means the Council's June 6th motion. 04's 'Fixed gear is caught up' rests on 2025 at 100% while 2026 is at 96% so far. The B9 report is described as scheduled, never as presented. Confirm site_fresh is cleared and the Gmail draft exists before merge. I found no gate_status file in /home/user/alaskaaicarousels/out/2026-12-08 to verify either, and no copy_sync census file to re-cite for the apostrophe check. Renders judged: /home/user/alaskaaicarousels/out/2026-12-08/render/slide-01.png to slide-07.png and /home/user/alaskaaicarousels/out/2026-12-08/final/contact_sheet.png.",
+ "post_score_edits": [
+  "slide 02: removed the net tongue that dropped into the bar band and the sparkle wake under the dome, and flattened the floats, exactly the scorer's one_sentence_fix (removals only, no copy or claim change); qa.py ok on slide 02 after the re-render"
+ ]
+}

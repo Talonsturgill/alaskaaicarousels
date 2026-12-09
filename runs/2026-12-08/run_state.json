@@ -1,0 +1,37 @@
+{
+ "run_date": "2026-12-08",
+ "carousel_no": 136,
+ "effort": "medium",
+ "date_note": "UTC date 2026-12-09 at wake 06:02Z; Anchorage date 2026-12-08 reads CLEAR, run date is the Anchorage date.",
+ "phases": {
+  "wake": "done: plan.md",
+  "craft_refresh": "done: skipped searches to protect the scout budget, nothing new written",
+  "research": "done: scouts/*.json (gate PASS)",
+  "claims": "done: claims.json (39 primary, gate PASS)",
+  "docket": "done: 6 worklist items checked and unchanged, governor check logged, bills current",
+  "gas_watch": "done: site signoff PASS, cron PASS, gas watch live PASS after dispatching the collector on main to capture CINGSA second same-stamp restatement (run 48253812553)",
+  "selection": "done: selection.md, candidates.json, freshness.json, story_guard.json",
+  "directors_room": "done: treatment synthesized into storyboard.md",
+  "copy": "done: copy.json, caption.txt, caption_report.json",
+  "art_build": "done: 7 slides",
+  "pixel_review": "done: 5 rounds; round 2 critics plus scorer-driven rounds 3 to 5",
+  "flow_review": "done: flow critic round 2, fixes in round 3",
+  "assemble": "done: final/ vector PDF",
+  "scoring": "done: 8.03 (threshold 7.7 at 5 rounds), no hard fails, craft cycle frames 4, 3, 2 spent (art 7 to 7)",
+  "ship": "done: runs/2026-12-08, site built at 2026-12-09 (main rebuilt today), gates PASS",
+  "upgrade": "pending",
+  "gmail": "pending",
+  "retro": "pending"
+ },
+ "revision_rounds": 5,
+ "deck_reel": {
+  "status": "blocked",
+  "room_plan_score": 44,
+  "hard_fails": [
+   "T4",
+   "T5",
+   "D4"
+  ],
+  "why": "plan-stage judge 44/100; most lost points sit in the locked voice (stake by 3 s, BUT link, pace, pause, loop)"
+ }
+}
