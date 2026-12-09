@@ -19,11 +19,49 @@ morning, midday and late afternoon.
 `scripts/velocity.py` holds the guarantees: edition ids, what is already told, the copy rules, the
 live X count and the ledger. A refusal from it is a fix-and-retry, never a reason to edit it.
 
+## NO EXIT FROM THE LOOP (owner, December 9th, 2026)
+
+"I've told you a million times that it is a requirement to put up three quality posts per day. And
+you keep on finding like an exit from the loop that does not include getting the job done." A night
+is done only when three quality velocity editions are live, or scheduled with a job id for their
+day, on every Alaska platform, and recorded with `velocity.py record`. Holding, skipping, logging a
+cause and posting zero are never an end state. `scripts/wrap_run.py` refuses (exit 4) every night
+with fewer than three recorded, whatever `velocity.py log` says, and `velocity.py owed` exits 1 while
+any edition is missing. A cause in the log is a record of what was tried and nothing more.
+
+THE FALLBACK LADDER. Whenever anything fails on an edition, run
+`python3 scripts/velocity.py ladder --edition <id> --event <what failed> --detail "<the gate and its words>"`
+(add `--platform <p>` for a cap) and do the step it prints. It remembers the edition's earlier events
+in `out/velocity/<edition>/ladder.json`.
+
+| what failed | the next step |
+|---|---|
+| a gate refuses the film the first time (room, sound, motion, AI tells, a caption gate on the Reel) | fix exactly what it refused and rebuild, then run the same gate again |
+| a gate refuses it a second time | post the story as a photo post, `"fallback": "gate_refused"` |
+| the Gemini voice fails (HTTP 402 or 403, no key) | post the story as a photo post, `"fallback": "no_voice"` |
+| the film does not render, or the engine or video kit does not build | post the story as a photo post, `"fallback": "render_failed"` |
+| a real platform cap (X budget, YouTube daily limit, Instagram quota) | that platform's copy moves to its next paced slot with `"not_before"` from `velocity.py x-room` (X) or `velocity.py defer` (the rest). It is never dropped and the other platforms post on time |
+| the story fails a fact, freshness or repeat check | replace the story with the next verified candidate for the same edition |
+| a gate refuses the photo post's copy or image | fix what it named and post. The photo post is the bottom rung and has no exit |
+
+THE PHOTO POST. One strong image drawn for the story (a coded map when it shows places) and a full
+caption written for each platform, format `"art"` with the fallback named in `post.json` and in every
+photos manifest, where the helper takes it (`upload_post_rest.py` `VELOCITY_FALLBACKS`). A still photo
+post is not a video, so the voice rule does not apply to it. It is not a lesser post either: on
+December 7th a plain photo post about the Cook Inlet power link reached 25,177 on Facebook, the best
+post of that week. YouTube takes video only and is the one platform it skips. It still passes the AI
+tells review, the caption gate and the read-back.
+
+An outage of the publishing route itself (Upload-Post down after real retries) is the one failure no
+rung fixes from inside the run. Try the MCP route through the publish guard, retry with backoff, and
+keep working inside the turn while the wrap refuses. Never end the run on exit 4.
+
 ## VIDEO FIRST, EVERY PLATFORM (owner, December 8th, 2026)
 
 "I want, like, video first... here and there is okay." Every velocity post is the voiced
-illustrated film unless the voice or the render truly failed: still art takes `"fallback":
-"no_voice"` or `"render_failed"` in the ledger row and its manifests, and `velocity.py record`
+illustrated film unless the voice or the render truly failed or a gate refused it twice: still art
+takes `"fallback": "no_voice"`, `"render_failed"` or `"gate_refused"` in the ledger row and its
+manifests (THE FALLBACK LADDER above), and `velocity.py record`
 refuses a second still in any five velocity posts (`scripts/format_mix.py`). And "No post should
 ever. skip platforms": `velocity.py record` refuses a post that is not queued on all ten Alaska
 platforms (still art on a fallback may skip YouTube only). Before the Wrap, run
@@ -42,6 +80,9 @@ THE EDIT LOOP at the top of `prompts/routine_instructions.md` says. Init the roo
 story's claims are in, lock the voice before planning a shot, render only after `approved` exits 0,
 and run `cut` until the cut passes. No round cap ships a film, and the helper refuses a video with
 no passing verdict for its SHA-256. One room per film, each film its own, never one room for three.
+On a velocity edition the edit loop runs inside THE FALLBACK LADDER: a failing cut is fixed and cut
+again, and a second failing cut (or any gate refusing the film twice) sends the story to the photo
+post that same day, so the night never ends short on a film that would not pass.
 
 ## THE BAR (owner, December 7th, 2026)
 
@@ -133,12 +174,13 @@ their test are `AI_TELLS` in `scripts/velocity.py`:
    the run logged "none, no story cleared the bar" after one thin search pass, and the owner caught
    Alaska posting less than Texas that afternoon. A judgment that a story is weak, thin or not
    strong enough is a self-made limit and never a reason to make fewer than three.
-   `velocity.py log` refuses `none` and `partial` unless `--cause` is `window_passed` (the run woke
-   in the Alaska daytime and that edition's windows passed) or `outage` (a provider or tool was
-   down after real retries, named with its error), and refuses `published` until all three
-   editions are recorded. `velocity.py owed` exits 1 while an edition that can still land is
-   missing. The quality floor is the facts, never the size of the story: every claim verified,
-   a real Alaska AI element, and fresh under the five day and seven day rules below.
+   `velocity.py log` refuses `published` until all three editions are recorded, and records `none`
+   or `partial` only with a named cause from `CAUSES` in `scripts/velocity.py`. That record is never
+   a pass (owner, December 9th, 2026): `velocity.py owed` exits 1 while any edition is missing, and
+   `scripts/wrap_run.py` refuses the night (exit 4) until three are recorded. Every failure goes
+   down THE FALLBACK LADDER instead. The quality floor is the facts, never the size of the story:
+   every claim verified, a real Alaska AI element, and fresh under the five day and seven day rules
+   below.
 8. **No repeats inside seven days (owner, December 7th, 2026).** His words on the call: "We should
    not be covering the same story two days in a row ever. I mean, we shouldn't even talk about the
    same thing in a week" and "unless something is massive, like there's not even a, really a
@@ -163,11 +205,12 @@ their test are `AI_TELLS` in `scripts/velocity.py`:
 ## Phase 0 — Plan (about 2 minutes)
 
 1. `git fetch origin main && git checkout -B main origin/main`, then
-   `python3 scripts/velocity.py plan`. Each edition is `<Alaska date>-velocity-<n>`. Make only the
-   editions with `"make": true`. A recorded edition is done. An edition with `would_post_now`
-   means the run reached the Alaska daytime and its windows passed, so skip it rather than stack
-   posts. An edition is skipped only for that reason, logged with `--cause window_passed` (Wrap).
-   `python3 scripts/velocity.py owed` shows what tonight owes.
+   `python3 scripts/velocity.py plan`. Each edition is `<Alaska date>-velocity-<n>`. Make every
+   edition with `"make": true`, which is every one not yet recorded. A recorded edition is done. An
+   edition with `would_post_now` means the run reached the Alaska daytime and its windows passed:
+   it is still made and posts now, and the helper's human pace holds each platform 20 minutes
+   (YouTube 120) from the last post there, so three never stack. It is never skipped (owner,
+   December 9th, 2026). `python3 scripts/velocity.py owed` shows what tonight owes.
 2. `python3 scripts/upload_post_rest.py connected --repository Talonsturgill/alaskaaicarousels`
    and save it to `out/velocity/connected.json`.
 3. `python3 scripts/velocity.py brief --days 21 > out/velocity/told.json` and
@@ -395,8 +438,17 @@ status, reconciliation, receipts), with these differences only.
   `python3 scripts/velocity.py x-room --history <page1> [--history <page2>] --scheduled <scheduled> --edition <n>`.
   It counts every `alaska_ai` X post, published and scheduled, in every rolling 24 hours that
   would hold the new one. With `room` true use the `slot` it names (its own or a later velocity
-  slot) for the X manifest only. With `room` false mark X BLOCKED with the live numbers it printed
-  and post everywhere else. Run it again for each story, after the previous X post is scheduled.
+  slot) for the X manifest only. With `deferred` true every velocity slot is at the real cap, so the
+  X copy keeps its own slot and carries `"not_before": "<the not_before it printed>"`, the first
+  later time inside the hours Alaskans are online that the live count allows. The X copy is never
+  dropped (owner, December 9th, 2026). Run it again for each story, after the previous X post is
+  scheduled.
+- **Any other platform cap.** When a real platform cap refuses a copy now (YouTube's daily upload
+  limit, an Instagram quota, Upload-Post's `x_daily_budget_reached`), run
+  `python3 scripts/velocity.py ladder --edition <id> --event platform_cap --platform <p> --detail "<the error>"`,
+  then `python3 scripts/velocity.py defer --platform <p> --edition <n> --after <UTC time the cap clears>`
+  and upload that copy with the `"not_before"` it prints. The helper schedules it there, later only
+  and within 72 hours, with human pace on top.
 - Connected check: Threads, Bluesky, Pinterest and Telegram post when `connected.json` says
   `CONNECTED`. Discord is skipped (owner, December 2nd).
 - No Stories, no Gmail draft. The record is the social state branch, provider history and
@@ -410,14 +462,16 @@ status, reconciliation, receipts), with these differences only.
    "format": "film|art", "static_reason" (art only), "made_by": {"art": "<agent id>", "copy": "<agent id>"},
    "film_review": "out/velocity/<edition>/film_review.json", "readback": {"<platform>": "ok", ...},
    "platforms": [where it was scheduled or posted], "track", "voice",
-   "x": "<scheduled UTC>" or "blocked <count>/10"}` and run
+   "x": "<scheduled UTC>"` (a deferred X copy gives its not_before), and for a photo post
+   `"fallback"`}` and run
    `python3 scripts/velocity.py record --post out/velocity/<edition>/post.json`.
 2. `python3 scripts/velocity.py owed` must exit 0. While it exits 1, an edition is still missing:
-   go back to Phase 1 for it. Then
+   run `velocity.py ladder` for it and do the step it prints, back to Phase 1 for a new story if it
+   says so. Then
    `python3 scripts/velocity.py log --outcome published --note "<one line: editions, formats, X result>"`.
-   An X post blocked by the live count is still `published`. Only `--cause window_passed` or
-   `--cause outage` with `--outcome partial` or `none` excuses a missing edition, and the helper
-   refuses anything else.
+   Nothing excuses a missing edition. `--outcome partial` or `none` with a `--cause` writes down what
+   was tried and exits 1, and `scripts/wrap_run.py` still refuses the night (exit 4) until all three
+   are recorded.
 3. Commit `ledger/velocity.json` on `claude/velocity-<Alaska date>`, open a ready PR and merge it
    once its checks pass (CLAUDE.md's merge policy). A red check this change didn't cause never
    holds the record.
@@ -436,6 +490,10 @@ lane's copy rules in that same run, so tomorrow's three land. Report each in the
 ## Failure protocol
 
 A refused fetch, a missing tool or a provider outage is a reason to try another route, never a
-reason to publish an unverified fact. If a story can't be verified, drop it. If a Reel can't
-render after real attempts, make the story's still art to the same standard, post it where photos
-go with `static_reason` naming the render failure, and put it in the log. Never fake a post, a receipt or a claim. A lane failure never touches today's deck.
+reason to publish an unverified fact and never a reason to post fewer than three. If a story can't
+be verified, replace it with the next verified candidate for the same edition. Every other failure
+goes down THE FALLBACK LADDER at the top: a first gate refusal rebuilds, a second one or a voice,
+render or build failure posts the story as a photo post the same day, with `static_reason` and the
+`fallback` naming why, and a platform cap moves that platform's copy to its next paced slot. Never
+fake a post, a receipt or a claim. A lane failure never touches today's deck, and a deck failure
+never skips this lane.

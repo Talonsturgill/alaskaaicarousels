@@ -44,8 +44,10 @@ import scene_plan  # noqa: E402
 import sound_check  # noqa: E402
 import story_guard  # noqa: E402
 import upload_post_rest  # noqa: E402
+import velocity  # noqa: E402
 import voice_mode  # noqa: E402
 import word_ban  # noqa: E402
+import wrap_run  # noqa: E402
 
 RULES = json.loads((REPO / "config" / "owner_rules.json").read_text())["rules"]
 TMP: Path | None = None
@@ -505,6 +507,52 @@ class OwnerRules(unittest.TestCase):
             paid_outputs.refuse_request("https://generativelanguage.googleapis.com/v1beta/models/x:generateContent",
                                         {"generationConfig": {"responseModalities": ["VIDEO"]}})
         paid_outputs.refuse("gemini-2.5-pro-preview-tts")
+
+    # ------------------------------------------------------------------ the velocity lane
+
+    def test_three_posts_no_exit(self):
+        # The replay: December 8th's night logged a cause (Gemini TTS 402) and the wrap took it as
+        # done. Now a logged cause with fewer than three delivered is refused, whatever the cause.
+        night = {"posts": [{"edition_id": "2026-12-09-velocity-1"}],
+                 "runs": [{"at": "2026-12-10T07:40:00Z", "outcome": "partial", "cause": "outage",
+                           "note": "Gemini TTS HTTP 402 Payment Required on every model"}]}
+        with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
+            json.dump(night, f)
+        why = wrap_run.velocity_gate("2026-12-09", f.name)
+        self.assertTrue(why and "exit 4" in why and "1 of 3" in why)
+        night["posts"] += [{"edition_id": f"2026-12-09-velocity-{n}"} for n in (2, 3)]
+        Path(f.name).write_text(json.dumps(night))
+        self.assertIsNone(wrap_run.velocity_gate("2026-12-09", f.name))
+        # Every failure has a next step that still posts the story today.
+        self.assertEqual(velocity.next_step("gate_refused", [])["step"], "rebuild")
+        self.assertEqual(velocity.next_step("gate_refused", ["gate_refused"])["step"], "photo_post")
+        self.assertEqual(velocity.next_step("voice_failed", [])["fallback"], "no_voice")
+        for event in velocity.LADDER_EVENTS:
+            self.assertIn(velocity.next_step(event, [], "x")["step"],
+                          {"rebuild", "photo_post", "defer_platform", "replace_story", "fix_photo"})
+        # The December 8th X copy blocked at 10 of 10 now moves to a later online time.
+        base = datetime(2026, 12, 6, 6, 5, tzinfo=timezone.utc)
+        full = [{"profile_username": "alaska_ai", "platforms": ["x"],
+                 "scheduled_date": (datetime(2026, 12, 6, 12, 0, tzinfo=timezone.utc)
+                                    + timedelta(minutes=50 * i)).strftime("%Y-%m-%dT%H:%M:%SZ")}
+                for i in range(12)]
+        room = velocity.x_room([], full, 2, now=base)
+        self.assertTrue(room["room"] and room.get("deferred") and room.get("not_before"))
+        # The photo rung is a post the helper takes, never a refusal.
+        m = {"repository": "Talonsturgill/alaskaaicarousels", "edition_id": "2026-12-05-velocity-2", "user": "alaska_ai",
+             "platform": "facebook", "placement": "feed", "segment_index": 0, "media_type": "photos",
+             "slot": "velocity_2", "fallback": "no_voice", "title": FULL_LI,
+             "options": {"facebook_page_id": "2003130316607965"},
+             "media": [{"path": str(TMP / "photo_post.jpg"), "sha256": ""}]}
+        from PIL import Image
+        Image.new("RGB", (1080, 1350), (30, 60, 90)).save(TMP / "photo_post.jpg")
+        m["media"][0]["sha256"] = sound_check.sha256(TMP / "photo_post.jpg")
+        self.assertIsNone(format_mix.check("facebook", "photos", [{"profile_username": "alaska_ai",
+                          "platform": "facebook", "media_type": "photos",
+                          "upload_timestamp": base.isoformat()}], [], when=base, fallback="gate_refused"))
+        with mock.patch.object(upload_post_rest, "CLOCK", return_value=base):
+            fields = upload_post_rest.build(m)[1]
+        self.assertTrue(fields.get("scheduled_date"))
 
 
 if __name__ == "__main__":

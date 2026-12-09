@@ -27,8 +27,16 @@ serves all three posts. This script is the part of the lane that has to be a gua
              with the live number, never a guess.
   record     adds a published post to ledger/velocity.json. Refuses a second post on the same
              edition or a headline that breaks the copy rules.
-  log        one line per run in ledger/velocity.json, quiet runs included, so the daily check can
-             see every run.
+  owed       what tonight still owes. Exit 1 while any of the three editions is not recorded.
+  ladder     the fallback ladder (owner, December 9th, 2026: no exit from the loop). Takes what just
+             failed on an edition and prints the next step that still posts that story today:
+             rebuild after a first gate refusal, a photo post after a second one or after a
+             voice, render or build failure, and a later paced slot for a platform cap. Never stop.
+  defer      the next paced slot for one platform's copy when a real platform cap (X budget,
+             YouTube daily limit, Instagram quota) refuses it now. The copy moves, never drops.
+  log        one line per run in ledger/velocity.json, so the daily check can see every run. A
+             cause is a record of what was tried, never a pass: scripts/wrap_run.py refuses (exit 4)
+             any night with fewer than three editions recorded, whatever the log says.
   --self-test  hermetic checks, run in CI.
 """
 
@@ -82,13 +90,49 @@ LINKEDIN_DEPTH = 800             # a reported LinkedIn post, owner December 7th:
 LINKEDIN_PARAGRAPHS = 3
 OUTCOMES = {"published", "partial", "none", "blocked"}
 OWED = 3                        # three velocity posts every night (owner, December 6th and 7th)
-# The only reasons a night may make fewer than three. A story judged weak, thin or not strong
-# enough is never one: on December 7th the run logged "none, no story cleared the bar" and the
-# owner called it out the same afternoon. Widen the pool instead (prompts/velocity_routine.md).
+# What a run may write down about an edition it has not delivered yet. Owner, December 9th, 2026:
+# "I've told you a million times that it is a requirement to put up three quality posts per day.
+# And you keep on finding like an exit from the loop that does not include getting the job done."
+# So a cause is a RECORD of what was tried, never a pass. scripts/wrap_run.py refuses (exit 4)
+# every night with fewer than three editions recorded, whatever cause is logged, and each cause
+# below has its way back to a post in LADDER. A story judged weak, thin or not strong enough is
+# never a cause at all: widen the pool (prompts/velocity_routine.md).
 CAUSES = {
-    "window_passed": "the run reached the Alaska daytime and that edition's windows had passed",
+    "window_passed": "the run reached the Alaska daytime and that edition's windows had passed "
+                     "(it posts now, paced, never skipped)",
     "outage": "a provider or tool was down after real retries (name it and its error in --note)",
+    "gate_refused": "a gate refused the film or the copy (name the gate and what it refused)",
+    "voice_failed": "the Gemini voice failed (402, 403, no key), so the story goes as a photo post",
+    "render_failed": "the film did not render or the engine did not build, so the story goes as a "
+                     "photo post",
+    "platform_cap": "a real platform cap refused one platform now, so that copy moves to its next "
+                    "paced slot",
 }
+# Hours of the Alaska day when Alaskans are online (the earliest and latest velocity windows in
+# scripts/post_windows.py are 5:15 AM and 7:30 PM). A copy moved for a platform cap lands inside
+# them, never at 2 AM.
+ONLINE_HOURS = (5, 21)
+DEFER_HORIZON = timedelta(hours=72)
+DEFER_STEP = timedelta(minutes=15)
+# THE FALLBACK LADDER (owner, December 9th, 2026). Every failure on an edition has a next step that
+# still puts the story up that day. The bottom rung, the photo post (one strong image and full
+# per-platform captions), is a still photo post and not a video, so the voice rule does not bind
+# it. On December 7th a plain photo post about the Cook Inlet power link reached 25,177 on
+# Facebook, the best post of that week.
+LADDER_EVENTS = {
+    "gate_refused": "a gate refused the film (room, sound, motion, AI tells, caption gate on a Reel)",
+    "voice_failed": "the Gemini voice failed (HTTP 402 or 403, no key, every model refused)",
+    "render_failed": "the film did not render",
+    "build_missing": "the engine or the video kit did not build (clone, npm ci, browser)",
+    "video_failed": "any other failure of the video itself",
+    "story_failed": "the story failed a fact, freshness or repeat check",
+    "photo_refused": "a gate refused the photo post's copy or image",
+    "platform_cap": "a real platform cap refused one platform now (X budget, YouTube daily limit, "
+                    "Instagram quota)",
+}
+PHOTO_FALLBACK = {"voice_failed": "no_voice", "render_failed": "render_failed",
+                  "build_missing": "render_failed", "video_failed": "render_failed",
+                  "gate_refused": "gate_refused"}
 RUN_LOG_KEEP = 120
 
 # The owner's writing rules (December 2nd and 3rd, 2026), checked on every caption.
@@ -155,10 +199,12 @@ def plan(now=None, data=None):
             when[platform] = res.get("local") or res.get("reason")
             if not res.get("scheduled_date"):
                 late.append(platform)
-        # A run late enough to land in the Alaska daytime would post every passed slot at once,
-        # so three posts would stack. Such an edition is skipped, never stacked.
+        # A run that reaches the Alaska daytime after an edition's windows passed still makes it:
+        # the helper posts it now in daytime and scripts/human_pace.py holds every platform 20
+        # minutes (YouTube 120) from the last post there, so three never stack. Owner, December
+        # 9th, 2026: skipping is never a valid end state.
         out["editions"].append({"edition_id": eid, "slot": slot, "recorded": eid in done,
-                                "make": eid not in done and not late, "would_post_now": late,
+                                "make": eid not in done, "would_post_now": late,
                                 "lands": when})
     return out
 
@@ -315,7 +361,118 @@ def x_room(history, scheduled, edition, now=None):
             return {"room": True, "slot": slot, "scheduled_date": iso(at),
                     "live_count_before": count, "after": count + 1, "cap": X_CAP,
                     "counted": len(times), "tried": tried}
-    return {"room": False, "cap": X_CAP, "counted": len(times), "tried": tried}
+    # No velocity slot has room. The cap is real, so the X copy moves to the first later time the
+    # live count allows, inside the hours Alaskans are online, and never drops (owner, December
+    # 9th, 2026). The manifest keeps its own slot and carries this time as "not_before".
+    start = max(parse_time(t["scheduled_date"]) for t in tried) + DEFER_STEP
+    at = first_online(start)
+    while at < now + DEFER_HORIZON:
+        count = worst_window(times, at)
+        if count + 1 <= X_CAP and not any(abs(t - at) < X_SPACING for t in times):
+            return {"room": True, "deferred": True, "slot": SLOTS[edition - 1],
+                    "not_before": iso(at), "scheduled_date": iso(at),
+                    "local": pw.to_local(at).strftime("%a %Y-%m-%d %H:%M %Z"),
+                    "live_count_before": count, "after": count + 1, "cap": X_CAP,
+                    "counted": len(times), "tried": tried}
+        at = first_online(at + DEFER_STEP)
+    return {"room": False, "cap": X_CAP, "counted": len(times), "tried": tried,
+            "do": "no time inside 72 hours fits the real cap; read history again and rerun x-room "
+                  "(a post is never dropped)"}
+
+
+def first_online(at):
+    """`at`, or the start of the next Alaska online hours when `at` falls outside them."""
+    pw = windows()
+    local = pw.to_local(at)
+    lo, hi = ONLINE_HOURS
+    if lo <= local.hour < hi:
+        return at
+    day = local.date() + (timedelta(days=1) if local.hour >= hi else timedelta(0))
+    return pw.local_to_utc(day, f"{lo:02d}:00")
+
+
+def online(at):
+    lo, hi = ONLINE_HOURS
+    return lo <= windows().to_local(at).hour < hi
+
+
+def defer(platform, edition, after, now=None):
+    """The next paced slot for one platform's copy of a velocity edition once a real cap clears at
+    `after` (X budget resets at 00:00 UTC, a YouTube daily limit or an Instagram quota after a
+    day): that platform's own velocity_<n> window on the first Alaska day at or after `after`.
+    The copy moves, never drops. The helper still applies human pace on top."""
+    pw = windows()
+    now = now or datetime.now(timezone.utc)
+    after = max(after, now + pw.LEAD)
+    slot = SLOTS[edition - 1]
+    day = pw.to_local(after).date()
+    for n in range(0, 4):
+        at = pw.slot_on(day + timedelta(days=n), platform, slot)
+        if at >= after:
+            return {"platform": platform, "slot": slot, "not_before": iso(at),
+                    "local": pw.to_local(at).strftime("%a %Y-%m-%d %H:%M %Z"),
+                    "reason": f"{platform} cap clears at {iso(after)}; the copy moves to its next "
+                              f"{slot} window and is never dropped"}
+    raise ValueError("no window found")  # pragma: no cover, a daily window always exists
+
+
+def next_step(event, history, platform=None):
+    """The next rung of THE FALLBACK LADDER for one edition. `history` is the list of events
+    already logged for that edition, oldest first. There is always a next step that posts the
+    story that day; none of them is stop, hold or skip."""
+    if event not in LADDER_EVENTS:
+        raise ValueError(f"event must be one of {sorted(LADDER_EVENTS)}")
+    if event == "platform_cap":
+        if not platform:
+            raise ValueError("platform_cap names the platform")
+        cmd = ("velocity.py x-room" if platform == "x" else
+               f"velocity.py defer --platform {platform} --edition <n> --after <when the cap clears>")
+        return {"step": "defer_platform", "platform": platform,
+                "do": f"run {cmd} and post the {platform} copy at the not_before it prints, with "
+                      "\"not_before\" in that manifest. Every other platform posts on time. The "
+                      "copy is never dropped."}
+    if event == "story_failed":
+        return {"step": "replace_story",
+                "do": "drop this story for this edition and take the next verified candidate from "
+                      "Phase 1 (widen the pool if none is left). The edition still posts today."}
+    if event == "photo_refused":
+        return {"step": "fix_photo",
+                "do": "fix the copy or image the gate named and post the photo again. The photo post "
+                      "is the bottom rung and has no exit: its copy is text and its image is one "
+                      "frame, both always fixable."}
+    if event == "gate_refused" and history.count("gate_refused") == 0:
+        return {"step": "rebuild",
+                "do": "fix exactly what the gate refused and rebuild the film, then run the same "
+                      "gate again. A second refusal moves the story to a photo post."}
+    fallback = PHOTO_FALLBACK[event]
+    return {"step": "photo_post", "fallback": fallback,
+            "do": f"post this story today as a photo post: one strong image drawn for the story (a "
+                  f"coded map when it shows places) and full per-platform captions, format \"art\" "
+                  f"with \"fallback\": \"{fallback}\" in post.json and every photos manifest. A "
+                  "still photo post is not a video, so the voice rule does not bind it. YouTube takes "
+                  "video only and is the one platform a photo post skips."}
+
+
+def ladder_path(edition):
+    return REPO / "out" / "velocity" / edition / "ladder.json"
+
+
+def ladder(edition, event, detail="", platform=None, path=None):
+    """Log `event` for `edition` in its scratch ladder file and return the next step."""
+    if not EDITION_RE.fullmatch(edition or ""):
+        raise ValueError(f"edition id {edition!r} is not <date>-velocity-<1..3>")
+    path = Path(path) if path else ladder_path(edition)
+    try:
+        doc = json.loads(path.read_text())
+    except (OSError, ValueError):
+        doc = {"edition_id": edition, "events": []}
+    history = [e.get("event") for e in doc["events"]]
+    step = next_step(event, history, platform)
+    doc["events"].append({"at": iso(datetime.now(timezone.utc)), "event": event,
+                          "platform": platform, "detail": detail[:300], "next": step["step"]})
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(doc, indent=1) + "\n")
+    return step
 
 
 # ------------------------------------------------------------------ record and log
@@ -454,8 +611,9 @@ def log_run(data, outcome, note, now=None, cause=None):
         if not o["missing"]:
             return f"all {OWED} editions are recorded, so the outcome is published"
         if cause not in CAUSES:
-            return ("three velocity posts are owed every night (owner, December 6th and 7th). "
-                    f"Only these causes excuse fewer: {', '.join(f'{k} ({v})' for k, v in CAUSES.items())}. "
+            return ("three velocity posts are owed every night (owner, December 6th, 7th and 9th). "
+                    f"A short night may only be recorded with one of these causes, and the record is "
+                    f"never a pass: {', '.join(f'{k} ({v})' for k, v in CAUSES.items())}. "
                     "A story judged weak, thin or not strong enough is never a cause: widen the pool "
                     "(trackers, agency watch, bills, gas watch, national AI moves with an Alaska "
                     "consequence) and make the missing editions.")
@@ -517,8 +675,8 @@ def self_test():
     ok(p["editions"][0]["lands"]["x"].startswith("Sun 2026-12-06 05:15"), "velocity 1 X lands 5:15 AM Sunday")
     ok(p["editions"][1]["make"] and not p["editions"][0]["make"], "make is false for a recorded edition")
     late = plan(datetime(2026, 12, 6, 0, 0, tzinfo=timezone.utc), {"posts": [], "runs": []})
-    ok(not late["editions"][0]["make"] and late["editions"][0]["would_post_now"],
-       "a daytime run skips an edition whose slots already passed")
+    ok(all(e["make"] for e in late["editions"]) and late["editions"][0]["would_post_now"],
+       "a daytime run still makes an edition whose slots passed (it posts now, paced, never skipped)")
 
     # x-room: the cap counts history and the scheduled list, in every window holding the post.
     base = datetime(2026, 12, 6, 6, 5, tzinfo=timezone.utc)
@@ -550,7 +708,14 @@ def self_test():
               "scheduled_date": iso(datetime(2026, 12, 6, 12, 0, tzinfo=timezone.utc) + timedelta(minutes=50 * i))}
              for i in range(12)]
     r = x_room([], heavy, 1, now=base)
-    ok(not r["room"] and all(t["live_count"] >= 10 for t in r["tried"]), "no room anywhere says so with the counts")
+    ok(all(t["live_count"] >= 10 for t in r["tried"]), "every velocity slot full shows the live counts")
+    moved = parse_time(r.get("not_before"))
+    heavy_times = x_times([], heavy, base)
+    ok(r["room"] and r.get("deferred") and moved and moved > parse_time(r["tried"][-1]["scheduled_date"])
+       and worst_window(heavy_times, moved) + 1 <= X_CAP and online(moved)
+       and r["slot"] == "velocity_1",
+       f"X cap full on every velocity slot moves the X copy to a later online time, never drops it "
+       f"({r.get('local')})")
     ok(rows({"http_status": 200, "response": {"scheduled_posts": [{"a": 1}]}}) == [{"a": 1}],
        "reads the helper's wrapped scheduled list")
 
@@ -652,6 +817,39 @@ def self_test():
     ok(log_run(d, "partial", "woke at 2 PM", day, "window_passed") is None,
        "window_passed excuses only the editions whose windows passed")
 
+    # No exit from the loop (owner, December 9th, 2026). A logged cause is a record, and every
+    # failure has a next step that still posts the story that day.
+    d = {"posts": [], "runs": []}
+    ok(log_run(d, "none", "Gemini TTS HTTP 402 Payment Required on every model", night, "outage") is None,
+       "a cause can still be recorded (the wrap refuses the night, tests/wrap_run_velocity_verify.py)")
+    ok(owed(night, d)["missing"] == [f"2026-12-06-velocity-{n}" for n in (1, 2, 3)],
+       "a logged cause leaves all three editions owed")
+    hist = []
+    steps = []
+    for ev in ("gate_refused", "gate_refused"):
+        steps.append(next_step(ev, hist))
+        hist.append(ev)
+    ok(steps[0]["step"] == "rebuild" and steps[1]["step"] == "photo_post"
+       and steps[1]["fallback"] == "gate_refused", "first gate refusal rebuilds, the second posts a photo")
+    for ev, fb in (("voice_failed", "no_voice"), ("render_failed", "render_failed"),
+                   ("build_missing", "render_failed"), ("video_failed", "render_failed")):
+        st = next_step(ev, [])
+        ok(st["step"] == "photo_post" and st["fallback"] == fb, f"{ev} posts the story as a photo ({fb})")
+    ok(next_step("platform_cap", [], "youtube")["step"] == "defer_platform", "a platform cap defers that copy")
+    ok(next_step("story_failed", [])["step"] == "replace_story", "a failed story is replaced, not skipped")
+    ok(next_step("photo_refused", [])["step"] == "fix_photo", "the photo rung fixes and posts, no exit")
+    every = [next_step(ev, [], "x")["step"] for ev in LADDER_EVENTS]
+    ok(not any(w in " ".join(every) for w in ("stop", "hold", "skip", "none")), "no rung is stop, hold or skip")
+    lad = Path(tempfile.mkdtemp()) / "ladder.json"
+    ladder("2026-12-06-velocity-2", "gate_refused", "motion_check 3 compositions", path=lad)
+    second = ladder("2026-12-06-velocity-2", "gate_refused", "motion_check again", path=lad)
+    ok(second["step"] == "photo_post" and len(json.loads(lad.read_text())["events"]) == 2,
+       "the ladder file remembers the first refusal across calls")
+    cap = defer("youtube", 2, datetime(2026, 12, 7, 18, 0, tzinfo=timezone.utc), now=night)
+    at = parse_time(cap["not_before"])
+    ok(at >= datetime(2026, 12, 7, 18, 0, tzinfo=timezone.utc) and pw.to_local(at).strftime("%H:%M") == "11:45",
+       f"a YouTube daily limit moves that copy to its next velocity_2 window ({cap['local']})")
+
     led = load()
     ok(led["schema"] == "alaska-velocity/1" and all("edition_id" in p for p in led["posts"]),
        "ledger/velocity.json reads")
@@ -691,6 +889,16 @@ def main(argv=None):
     c = sub.add_parser("record")
     c.add_argument("--post", required=True, help="JSON file with the published post")
     c = sub.add_parser("owed")
+    c.add_argument("--now")
+    c = sub.add_parser("ladder")
+    c.add_argument("--edition", required=True, help="<date>-velocity-<n>")
+    c.add_argument("--event", required=True, choices=sorted(LADDER_EVENTS))
+    c.add_argument("--platform", choices=PLATFORMS)
+    c.add_argument("--detail", default="", help="what failed, the gate and its words")
+    c = sub.add_parser("defer")
+    c.add_argument("--platform", required=True, choices=PLATFORMS)
+    c.add_argument("--edition", type=int, choices=(1, 2, 3), required=True)
+    c.add_argument("--after", help="UTC ISO time the cap clears, default now")
     c.add_argument("--now")
     c = sub.add_parser("log")
     c.add_argument("--outcome", required=True)
@@ -751,14 +959,29 @@ def main(argv=None):
     if a.cmd == "owed":
         res = owed(now, data)
         print(json.dumps(res, indent=1))
-        return 1 if res["missing"] and set(res["missing"]) - set(res["window_passed"]) else 0
+        # Every missing edition is owed, a passed window included: it posts now, paced.
+        return 1 if res["missing"] else 0
     if a.cmd == "log":
         err = log_run(data, a.outcome, a.note, now, a.cause)
         if err:
             print(err)
             return 2
         save(data)
+        if a.outcome != "published":
+            left = owed(now, data)["missing"]
+            print(f"logged as a record of what was tried, not a pass. Still owed: {', '.join(left)}. "
+                  "Run `velocity.py ladder` for each and post them today; scripts/wrap_run.py refuses "
+                  "(exit 4) until three are recorded.")
+            return 1
         print("logged")
+        return 0
+    if a.cmd == "ladder":
+        step = ladder(a.edition, a.event, a.detail, a.platform)
+        print(json.dumps(step, indent=1))
+        return 0
+    if a.cmd == "defer":
+        after = parse_time(a.after) or now
+        print(json.dumps(defer(a.platform, a.edition, after, now=now), indent=1))
         return 0
     return 2
 
