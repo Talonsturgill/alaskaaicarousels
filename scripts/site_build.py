@@ -49,6 +49,7 @@ import ask_pack             # the same record as prose, for the written answer l
 import news_headlines      # bounded Alaska headlines and homepage carousel
 import ask_answers          # the query index and smart views the page ships with
 import agency_build as ab   # how Alaska state agencies buy and use AI
+import governor_build as gb  # the governor's AI promises, behind its own live switch
 import coverage as cov      # what Alaska AI already covered, joined to the tracker leads
 import web_images           # the article pages' og cards and web-weight slides
 
@@ -596,6 +597,8 @@ def footer(prefix, today):
         for name, url, d in SOCIALS)
     icons += (f'<a href="{prefix}contact/" aria-label="Email Alaska AI" title="Email us">'
               f'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="{MAIL_ICON}"/></svg></a>')
+    # The governor link sits beside GAS WATCH, only on builds that publish it.
+    gov = f'\n    <a href="{prefix}governor-ai/">GOVERNOR</a>' if GOV_LIVE else ""
     return f"""<footer>
 <div class="foot-grid">
   <div class="foot-brand">{ak_mark()}<span>ALASKA.AI</span></div>
@@ -605,7 +608,7 @@ def footer(prefix, today):
     <a href="{prefix}videos/">VIDEOS</a>
     <a href="{prefix}watch/">VIDEO INDEX</a>
     <a href="{prefix}sources/">SOURCES</a>
-    <a href="{prefix}gas-watch/">GAS WATCH</a>
+    <a href="{prefix}gas-watch/">GAS WATCH</a>{gov}
     <a href="{prefix}scan/">SCANNER</a>
     <a href="{prefix}services/">SERVICES</a>
     <a href="{prefix}about/">ABOUT</a>
@@ -7303,6 +7306,11 @@ def ordinal(n):
 # --date argument, never from the clock, so the output stays deterministic and
 # site_fresh_check's byte comparison keeps working.
 THIS_YEAR = None
+# True only when ledger/governor_ai.json says live. Set in build() before any
+# page renders, so the footer and the bills page link to /governor-ai/ only on
+# the builds that publish it, and a build with the switch off is byte for byte
+# the site it was before the tracker existed.
+GOV_LIVE = False
 
 
 def pretty_date(iso):
@@ -8638,6 +8646,8 @@ def bills_index_page(today, site_url, led, bills, sums):
         blocks.append(f'<h2 data-reveal>The {nth(sess)} Legislature, {y1} and {y1 + 1}</h2>'
                       + "".join(bill_row(b, today, "", sums) for b in rows))
     moved = led.get("moved") or []
+    gov_cta = (' <a class="cta ghost" href="../governor-ai/">THE GOVERNOR&#39;S AI PROMISES</a>'
+               if GOV_LIVE else "")
     moved_html = "".join(
         f'<li><p><strong>{esc(m["number"])}</strong> {esc(_sent(m["note"]))}</p>'
         f'<div class="cmeta"><span class="d">{esc(pretty_date(m["date"]))}</span></div></li>'
@@ -8678,7 +8688,7 @@ bill's official record. The tracker doesn't publish odds of a bill passing.</p><
 <div class="about-line" data-reveal><p>The data behind this page is public at
 <a href="../bills.json" style="color:var(--blue);text-decoration:none">bills.json</a>,
 reusable under {DATA_LICENSE_LABEL} with attribution.</p></div>
-<div class="ctarow" data-reveal><a class="cta ghost" href="../docket/">AI INFRASTRUCTURE DOCKET</a></div>"""
+<div class="ctarow" data-reveal><a class="cta ghost" href="../docket/">AI INFRASTRUCTURE DOCKET</a>{gov_cta}</div>"""
     ld = {
         "@context": "https://schema.org", "@type": "Dataset",
         "@id": f"{site_url}/bills/#dataset",
@@ -10966,7 +10976,7 @@ def watch_index_page(today, site_url, videos):
 
 
 def sitemap(site_url, runs, today, decisions=None, agency_records=None, bills=None,
-            videos=None):
+            videos=None, gov_updated=None):
     """Truthful lastmod only: home, videos, docket, and archive genuinely
     change every build (new deck, new dispatch video, docket updates), deck
     pages carry their publish date, and services/about omit lastmod rather
@@ -11010,6 +11020,10 @@ def sitemap(site_url, runs, today, decisions=None, agency_records=None, bills=No
         for st in ab.lane_stories():
             entries.append(f"<url><loc>{site_url}/agency-ai/stories/{st['edition_id']}/</loc>"
                            f"<lastmod>{st['published']}</lastmod></url>")
+    # The governor's AI promises, only on builds that publish it. Its lastmod
+    # is the day the record last changed or was last checked.
+    if gov_updated:
+        entries.append(f"<url><loc>{site_url}/governor-ai/</loc><lastmod>{gov_updated}</lastmod></url>")
     if videos:
         entries.append(f"<url><loc>{site_url}/watch/</loc><lastmod>{iso}</lastmod></url>")
         for v in videos:
@@ -11327,8 +11341,9 @@ def power_placement_gate(pages):
 
 
 def build(today, out_dir, site_url=None, domain="", run_date=None):
-    global THIS_YEAR
+    global THIS_YEAR, GOV_LIVE
     THIS_YEAR = today.year
+    GOV_LIVE = gb.is_live()
     site_url = site_url or db.DEFAULT_SITE
     docket = load_docket(today)
     runs = load_runs()
@@ -11454,6 +11469,12 @@ def build(today, out_dir, site_url=None, domain="", run_date=None):
     agency_pages, agency_feed, agency_records = ab.pages(
         today, site_url, page, esc, house, db.fail, join=telegram_join_html())
     pages.update(agency_pages)
+    # The governor's AI promises. Returns nothing while the ledger's live
+    # switch is off, so it adds no page, feed or sitemap entry until then.
+    gov_pages, gov_feed, gov_live = gb.pages(
+        today, site_url, page, esc, house, db.fail, pretty_date, bills, _bill_stage,
+        lambda b: bill_title(b, bill_sums))
+    pages.update(gov_pages)
 
     # The shared bundle, written once and linked by every page. FONTPREFIX is
     # empty because relative url() in a stylesheet resolves against the
@@ -11609,9 +11630,12 @@ def build(today, out_dir, site_url=None, domain="", run_date=None):
     ask_pack.write(str(out / "ask-pack.json"), today=today, site_url=site_url)
     touch_icon(out)
     (out / "sitemap.xml").write_text(sitemap(site_url, runs, today, docket[0],
-                                             agency_records, bills, videos))
+                                             agency_records, bills, videos,
+                                             gov_updated=gb.updated() if gov_live else None))
     (out / "news-sitemap.xml").write_text(news_sitemap(site_url, runs, today))
     (out / "agency-ai.json").write_text(agency_feed)
+    if gov_live:
+        (out / gb.FEED).write_text(gov_feed)
     (out / "robots.txt").write_text(
         "User-agent: *\nAllow: /\n\n"
         "# AI answer engines and their crawlers are welcome to read and cite this site.\n"
