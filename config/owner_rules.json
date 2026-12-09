@@ -301,6 +301,20 @@
     "scripts/paid_outputs.py refuse, refuse_request"
    ],
    "test": "test_no_paid_video"
+  },
+  {
+   "id": "three-posts-no-exit",
+   "date": "2026-12-09",
+   "words": "I've told you a million times that it is a requirement to put up three quality posts per day. And you keep on finding like an exit from the loop that does not include getting the job done.",
+   "basis": "A night is done only when three quality velocity posts are live or scheduled for that day. Holding, skipping, logging a cause or posting zero is never a valid end state: a gate refusal rebuilds, a second refusal or a voice, render or build failure posts the story as a photo post, and a platform cap moves that copy to its next paced slot.",
+   "failure": "December 7th to 9th, 2026: a night logged none with no story cleared the bar, a night of Gemini HTTP 402 shipped stills with an X copy blocked at 10 of 10, and run No.136 never started the lane, while the wrap passed any night whose log named a cause",
+   "check": [
+    "scripts/wrap_run.py velocity_gate (exit 4 below three delivered, whatever cause is logged)",
+    "scripts/velocity.py ladder, next_step, x_room, defer, owed",
+    "scripts/upload_post_rest.py build (velocity photo fallback, not_before)",
+    "scripts/format_mix.py check (gate_refused fallback)"
+   ],
+   "test": "test_three_posts_no_exit"
   }
  ]
 }

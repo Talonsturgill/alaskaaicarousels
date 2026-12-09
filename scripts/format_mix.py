@@ -32,7 +32,7 @@ VIDEO = {'video', 'reel', 'reels'}
 EXEMPT_PLATFORMS = {'pinterest'}
 VIDEO_PLATFORMS = ('facebook', 'instagram', 'tiktok', 'youtube', 'linkedin', 'x', 'threads',
                    'bluesky', 'telegram')
-FALLBACKS = {'no_voice', 'render_failed'}
+FALLBACKS = {'no_voice', 'render_failed', 'gate_refused'}  # gate_refused: the velocity ladder's photo rung (December 9th)
 
 
 def kind_of(media):

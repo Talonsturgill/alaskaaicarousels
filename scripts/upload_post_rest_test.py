@@ -10,6 +10,7 @@ import unittest
 from datetime import datetime, timedelta, timezone
 from unittest.mock import patch
 import upload_post_rest as rest
+VELOCITY_WHY = {k: v.split(',')[0] for k, v in rest.VELOCITY_FALLBACKS.items()}
 import story_guard
 # The seven day story rule reads live history; StoryGuardHookTests covers it with a fake. Every
 # other test here runs with the hook off so no test reads the network.
@@ -2145,7 +2146,7 @@ class DeckFormatTests(unittest.TestCase):
                     rest.build(video)
 
     def test_fallback_is_only_for_the_nightly_deck(self):
-        for slot, edition in (('news', '2026-11-10'), ('velocity_1', '2026-11-10-velocity-1'), (None, '2026-12-05-bitcoin')):
+        for slot, edition in (('news', '2026-11-10'), (None, '2026-12-05-bitcoin')):
             m = self.deck('instagram', 'photos', edition)
             if slot:
                 m['slot'] = slot
@@ -2153,6 +2154,42 @@ class DeckFormatTests(unittest.TestCase):
             m['fallback'] = 'no_voice'
             with self.assertRaisesRegex(ValueError, 'fallback is only'):
                 rest.build(m)
+
+    def test_velocity_photo_post_is_the_ladders_bottom_rung(self):
+        # No exit from the loop (owner, December 9th, 2026): a velocity film that can't post goes up
+        # the same day as a photo post naming why, and never as a video carrying a fallback.
+        for fallback in ('no_voice', 'render_failed', 'gate_refused'):
+            m = self.deck('instagram', 'photos', '2026-11-10-velocity-1')
+            m['slot'], m['fallback'] = 'velocity_1', fallback
+            rest.build(m)
+            self.assertTrue(any('2026-11-10-velocity-1' in line and VELOCITY_WHY[fallback] in line
+                                for line in rest.FALLBACK_LOG))
+        m = self.deck('instagram', 'photos', '2026-11-10-velocity-1')
+        m['slot'], m['fallback'] = 'velocity_1', 'because'
+        with self.assertRaisesRegex(ValueError, 'velocity fallback is the photo post'):
+            rest.build(m)
+        video = self.deck('instagram', 'video', '2026-11-10-velocity-1')
+        video['slot'], video['fallback'] = 'velocity_1', 'no_voice'
+        with self.assertRaisesRegex(ValueError, 'velocity fallback is the photo post'):
+            rest.build(video)
+
+    def test_a_platform_cap_moves_a_velocity_copy_later_and_never_drops_it(self):
+        m = self.deck('x', 'photos', '2026-12-05-velocity-1')
+        m['slot'] = 'velocity_1'
+        night = datetime(2026, 12, 6, 6, 0, tzinfo=timezone.utc)      # 9 PM Saturday in Alaska
+        with patch.object(rest, 'CLOCK', return_value=night):
+            own = rest.build(m)[1]['scheduled_date']
+            m['not_before'] = '2026-12-07T14:00:00Z'                  # the cap clears Monday morning
+            self.assertEqual(rest.build(m)[1]['scheduled_date'], '2026-12-07T14:00:00Z')
+            for bad in ('2026-12-06T07:00:00Z', '2026-12-12T14:00:00Z', 'tomorrow'):
+                m['not_before'] = bad                                 # earlier, too far, or no time
+                with self.assertRaises(ValueError, msg=bad):
+                    rest.build(m)
+            deck = self.deck('x', 'photos', '2026-12-05')
+            deck['not_before'] = '2026-12-07T14:00:00Z'
+            with self.assertRaisesRegex(ValueError, 'not_before is only'):
+                rest.build(deck)
+        self.assertLess(own, '2026-12-07T14:00:00Z')
 
     def test_the_fallback_reaches_the_receipt(self):
         m = self.deck('facebook', 'photos')

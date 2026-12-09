@@ -52,6 +52,13 @@ def main():
     if not ISO.match(args.run_date):
         sys.exit(f"wrap_run: --run-date must be ISO yyyy-mm-dd, got {args.run_date!r}")
 
+    # The velocity gate comes first, before any other refusal, so a run whose deck failed or that
+    # never wrote its state still meets it (owner, December 9th, 2026: no exit from the loop).
+    missed = velocity_gate(args.run_date)
+    if missed:
+        print(missed, file=sys.stderr)
+        return 4
+
     out_dir = REPO / "out" / args.run_date
     run_dir = REPO / "runs" / args.run_date
     if not run_dir.is_dir():
@@ -66,12 +73,6 @@ def main():
     if state.get("status") != "complete":
         sys.exit(f"wrap_run: run state says status={state.get('status')!r}, not "
                  f"'complete'. Finish the run before wrapping it.")
-
-    if not args.check:
-        missed = velocity_gate(args.run_date)
-        if missed:
-            print(missed, file=sys.stderr)
-            return 4
 
     actions = []
     dst = _guarded(run_dir, "run_state.json")
@@ -112,11 +113,14 @@ VELOCITY_GATE_FROM = "2026-12-09"
 
 
 def velocity_gate(run_date, ledger=None):
-    """The nightly run owes three velocity editions (owner, December 6th and 7th, 2026). Run
-    No.136 (2026-12-08) reached the retro without ever starting PHASE 13.6, logged nothing, and
-    Wednesday December 9th got no velocity posts. The prompt said `velocity.py owed` must pass
-    before Phase 14; nothing in code held it. Now the wrap refuses (exit 4) until every
-    <run_date>-velocity-<n> is recorded or the night's `velocity.py log` entry names a cause."""
+    """The nightly run owes three velocity editions (owner, December 6th and 7th, 2026), and on
+    December 9th: "I've told you a million times that it is a requirement to put up three quality
+    posts per day. And you keep on finding like an exit from the loop that does not include
+    getting the job done." Run No.136 (2026-12-08) never started PHASE 13.6 and Wednesday December
+    9th got no velocity posts. Earlier this gate passed any night whose `velocity.py log` entry
+    named a cause, so a logged cause was an exit. Now the wrap refuses (exit 4) every night with
+    fewer than three editions delivered, that is recorded by `velocity.py record` (queued on every
+    platform and read back), whatever cause is logged. Causes are a record of what was tried."""
     if run_date < VELOCITY_GATE_FROM:
         return None
     path = Path(ledger) if ledger else REPO / "ledger" / "velocity.json"
@@ -125,26 +129,30 @@ def velocity_gate(run_date, ledger=None):
     except (OSError, ValueError) as exc:
         return f"wrap_run: velocity ledger unreadable ({exc}); run PHASE 13.6, then wrap again"
     # A long run can reach PHASE 13.6 after Alaska midnight, when velocity.py names the editions
-    # for the next date, so either night's set counts.
+    # for the next date, so each edition number counts on either night.
     from datetime import date, datetime, timedelta
-    nights = {run_date, (date.fromisoformat(run_date) + timedelta(days=1)).isoformat()}
-    want = {f"{run_date}-velocity-{n}" for n in (1, 2, 3)}
+    nights = (run_date, (date.fromisoformat(run_date) + timedelta(days=1)).isoformat())
     done = {p.get("edition_id") for p in data.get("posts", [])}
-    if any({f"{d}-velocity-{n}" for n in (1, 2, 3)} <= done for d in nights):
+    delivered = [n for n in (1, 2, 3) if any(f"{d}-velocity-{n}" in done for d in nights)]
+    if len(delivered) == 3:
         return None
     sys.path.insert(0, str(REPO / "scripts"))
     import post_windows
+    tried = []
     for run in data.get("runs", []):
         try:
             at = datetime.fromisoformat(str(run.get("at", "")).replace("Z", "+00:00"))
         except ValueError:
             continue
-        if post_windows.to_local(at).date().isoformat() in nights and run.get("outcome"):
-            return None
-    missing = ", ".join(sorted(want - done))
-    return (f"wrap_run: exit 4. The velocity lane never ran tonight: {missing} not recorded and no "
-            f"`velocity.py log` entry for {run_date}. Go back to PHASE 13.6 now, make the three "
-            "editions (or log a real cause with --cause), then run this wrap again.")
+        if post_windows.to_local(at).date().isoformat() in nights and run.get("outcome") != "published":
+            tried.append(f"{run.get('outcome')}/{run.get('cause') or 'no cause'}")
+    missing = ", ".join(f"{run_date}-velocity-{n}" for n in (1, 2, 3) if n not in delivered)
+    record = (f" Logged tonight, as a record and never a pass: {'; '.join(tried)}." if tried else "")
+    return (f"wrap_run: exit 4. {len(delivered)} of 3 velocity editions delivered for {run_date}: "
+            f"{missing} not recorded.{record} Go back to PHASE 13.6 now and run "
+            "`velocity.py ladder` for each missing edition: a gate refusal rebuilds, a second refusal "
+            "or a voice, render or build failure posts the story as a photo post, and a platform cap "
+            "moves that copy to its next paced slot. Record each, then run this wrap again.")
 
 
 def paid_check():

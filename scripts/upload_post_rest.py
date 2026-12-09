@@ -17,7 +17,7 @@ from pathlib import Path
 import re
 import subprocess
 import sys
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from upload_post_state import GitState
 import format_mix
 import human_pace
@@ -161,6 +161,20 @@ DECK_FALLBACKS = {
     'no_voice': 'the Gemini voice failed, so the photo slides post in place of a silent Reel',
     'render_failed': 'the Reel did not render, so the photo slides post in its place',
 }
+# A velocity story whose film can't post still goes up that day as a photo post (THE FALLBACK
+# LADDER, owner, December 9th, 2026: "you keep on finding like an exit from the loop that does not
+# include getting the job done"). One strong image and full per-platform captions, never a silent
+# video, so it takes "photos" and names why.
+VELOCITY_FALLBACKS = {
+    'no_voice': 'the Gemini voice failed, so the story posts as one strong photo the same day',
+    'render_failed': 'the film did not render or build, so the story posts as one strong photo the same day',
+    'gate_refused': 'the film was refused twice by its gates, so the story posts as one strong photo the same day',
+}
+# A real platform cap (X budget, YouTube daily limit, Instagram quota) moves one platform's copy of
+# a velocity edition to a later paced time, scripts/velocity.py x-room or defer, never drops it.
+# The manifest carries that time as "not_before"; it may only be later than the window and at most
+# this far ahead.
+NOT_BEFORE_HORIZON = timedelta(hours=72)
 FALLBACK_LOG = []
 # deck_reel.py writes <video>.reel.json beside every Reel it renders: the video's SHA-256 and the
 # voice it carries. The helper reads it so an unvoiced Reel can never reach a platform.
@@ -824,6 +838,17 @@ def response_rows(response, key):
     return data if isinstance(data, list) else []
 
 
+def parse_utc(value):
+    """A UTC datetime from an ISO string, or None."""
+    if not isinstance(value, str) or not value.strip():
+        return None
+    try:
+        moment = datetime.fromisoformat(value.strip().replace('Z', '+00:00'))
+    except ValueError:
+        return None
+    return moment if moment.tzinfo else moment.replace(tzinfo=timezone.utc)
+
+
 def velocity_number(edition_id):
     """1, 2 or 3 for a velocity edition <YYYY-MM-DD>-velocity-<n>, otherwise None."""
     match = re.fullmatch(r'\d{4}-\d{2}-\d{2}-velocity-([123])', edition_id) if isinstance(edition_id, str) else None
@@ -1156,7 +1181,8 @@ def build(manifest, boards=None):
     require(isinstance(manifest, dict), 'manifest must be an object')
     required = {'repository', 'edition_id', 'user', 'platform', 'placement',
                 'segment_index', 'media_type', 'media', 'title'}
-    require(required <= manifest.keys() <= required | {'options', 'slot', 'fallback', 'alert', 'operator', 'recut'},
+    require(required <= manifest.keys() <= required | {'options', 'slot', 'fallback', 'alert', 'operator', 'recut',
+                                                        'not_before'},
             'invalid manifest fields')
     repo = manifest['repository']
     require(repo in BRANDS, 'repository is not an authorized daily routine')
@@ -1229,8 +1255,19 @@ def build(manifest, boards=None):
             if note not in FALLBACK_LOG:
                 FALLBACK_LOG.append(note)
                 print('deck fallback ' + note, file=sys.stderr)
+    elif velocity is not None and fallback is not None:
+        # The ladder's photo rung: the story posts as photos, never as a video carrying a fallback.
+        require(kind == 'photos' and fallback in VELOCITY_FALLBACKS,
+                'a velocity fallback is the photo post: media_type photos and "fallback" set to %s'
+                % ' or '.join(sorted(VELOCITY_FALLBACKS)))
+        note = '%s %s: a photo post in place of the film, %s' % (manifest['edition_id'], platform,
+                                                                 VELOCITY_FALLBACKS[fallback])
+        if note not in FALLBACK_LOG:
+            FALLBACK_LOG.append(note)
+            print('velocity fallback ' + note, file=sys.stderr)
     else:
-        require(fallback is None, 'fallback is only for the nightly deck on Facebook, Instagram or TikTok')
+        require(fallback is None, 'fallback is only for the nightly deck on Facebook, Instagram or TikTok, '
+                'and for a velocity photo post')
     require(kind != 'document' or (platform == 'linkedin' and placement == 'feed'), 'documents require LinkedIn feed')
     require(kind != 'photos' or platform != 'youtube', 'YouTube cannot publish a photo carousel')
     # A velocity post on LinkedIn is its standalone hero art, or the PDF when slides truly win.
@@ -1375,6 +1412,19 @@ def build(manifest, boards=None):
         else:
             schedule = post_windows.plan(platform, slot, placement, manifest['segment_index'], now=CLOCK(),
                                          alert=alert is not None)
+    not_before = manifest.get('not_before')
+    if not_before is not None:
+        # A platform cap moved this copy later (velocity.py x-room or defer). Later only, never
+        # earlier than its window, never dropped, and the human pace below still applies.
+        require(velocity is not None and user == 'alaska_ai' and operator is None,
+                'not_before is only for a velocity copy moved by a real platform cap')
+        moved = parse_utc(not_before)
+        require(moved is not None, 'not_before must be a UTC ISO time')
+        planned = parse_utc(schedule.get('scheduled_date')) or CLOCK()
+        require(moved >= planned and moved <= CLOCK() + NOT_BEFORE_HORIZON,
+                'not_before must be at or after the copy\'s own window and within 72 hours')
+        if moved > planned:
+            schedule = dict(schedule, scheduled_date=moved.strftime('%Y-%m-%dT%H:%M:%SZ'))
     if user == 'alaska_ai':
         for key in ('title', 'description'):
             if key in fields:

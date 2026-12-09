@@ -1422,7 +1422,9 @@ it was declined on 2026-09-24 against the CLI's own resolver.
      day, collide on `runs/<date>/`, and leave two decks in a mailbox whose job
      is to hold one postable deck per day. Instead: finish whatever is still
      outstanding (open PRs to green and merged, the Phase 3.6 site and gas
-     watch checks, the docket), report what you found, and stop.
+     watch checks, the docket, and PHASE 13.6 while `python3 scripts/velocity.py owed` exits 1,
+     since a re-fire never leaves the night short of its three velocity posts), report what you
+     found, and stop.
    - exit 1, PARTIAL: some of the run landed and some did not. RESUME the
      unfinished phases from the evidence on disk. Do not start over, and do not
      treat a partial run as a clean slate.
@@ -3835,11 +3837,17 @@ After the agency story lane, and before the retro, make the next Alaska day's th
 posts. `git fetch origin main && git checkout -B main origin/main`, then execute
 `prompts/velocity_routine.md` from its Phase 0 through its Wrap in this same run. It goes last so
 its live X count sees every X post the deck, the film, the roundup and the agency lane already
-scheduled. Three editions are owed every night (owner,
-December 6th and 7th), and `velocity.py owed` must exit 0 before Phase 14. A story judged weak is
-never a reason to make fewer, and `velocity.py log` refuses that. Only a passed window or a real
-outage excuses a missing edition. A lane failure never reopens or changes today's edition: log it
-with `velocity.py log --cause` and go on to Phase 14, and put one line about it in the Phase 14
+scheduled. Three editions are owed every night (owner, December 6th, 7th and 9th), and
+`velocity.py owed` must exit 0 before Phase 14. This phase runs on every nightly firing whatever the
+deck did: a failed deck, a NO_DECK night, a PARTIAL resume and an ALREADY_SHIPPED re-fire all still
+make the night's three. Nothing excuses a missing edition, a passed window and an outage included
+(owner, December 9th, 2026: "you keep on finding like an exit from the loop that does not include
+getting the job done"). Every failure goes down THE FALLBACK LADDER in `prompts/velocity_routine.md`
+(`velocity.py ladder`): a first gate refusal rebuilds, a second one or a voice, render or build
+failure posts the story as a photo post the same day, and a platform cap moves that copy to its
+next paced slot. A cause logged with `velocity.py log --cause` is a record of what was tried, and
+`scripts/wrap_run.py` still refuses the night (exit 4) until three are recorded. A lane failure
+never reopens or changes today's edition, and put one line about each rung taken in the Phase 14
 summary.
 
 ## PHASE 13.7 — COMMENT PLAYBOOK (owner, December 6th, 2026)
@@ -4025,9 +4033,11 @@ message: story, score, slide count, what the critics caught, what was
 learned, the one thing to improve next run, and the PHASE 13.9 "Nightly check:" line. Mark run_state complete.
 Then run `python3 scripts/wrap_run.py --run-date <date>`. Exit 3 means this run paid for Gemini output
 and published nothing: lead the summary with that and where `paid_outputs.py` says the outputs are kept. Exit 4 means
-PHASE 13.6 never ran or never logged tonight (run No.136 skipped it and Wednesday December 9th got
-no velocity posts): go back to PHASE 13.6 now, make the three editions or log a real cause, then
-run the wrap again. Never end the run on exit 4.
+fewer than three velocity editions are recorded for tonight, whatever cause is logged (run No.136
+skipped the lane and Wednesday December 9th got no velocity posts): go back to PHASE 13.6 now, run
+`velocity.py ladder` for each missing edition and do the step it prints, record it, then run the
+wrap again. Never end the run on exit 4. The wrap checks this first, so it binds a run whose deck
+failed too.
 
 ---
 

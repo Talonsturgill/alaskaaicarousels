@@ -298,9 +298,14 @@ the daily routine, after the agency lane, and reuses that run's research. Its gu
 against the real 10 in 24 hours, the ledger) and its memory is `ledger/velocity.json`. Reels go
 through `deck_reel.py --lane velocity` so the voice and music rotation come with them. The next
 run's startup reconciliation checks yesterday's velocity posts and fixes what failed. Alaska only.
-Three are owed every night: `velocity.py log` refuses a short night unless a window passed or a
-provider was down, and `velocity.py owed` exits 1 while an edition can still land (owner,
-December 7th). A daytime post the owner asks for is made by firing the Alaska routine with the
+Three are owed every night and nothing excuses fewer (owner, December 9th, 2026: "you keep on
+finding like an exit from the loop that does not include getting the job done"). `scripts/wrap_run.py`
+refuses (exit 4) every night with fewer than three recorded, whatever `velocity.py log` names as the
+cause, and `velocity.py owed` exits 1 while any edition is missing. A failure goes down THE FALLBACK
+LADDER (`velocity.py ladder`): a first gate refusal rebuilds, a second one or a voice, render or build
+failure posts the story as a photo post the same day (`"fallback"` `gate_refused`, `no_voice` or
+`render_failed`, taken by the helper), and a real platform cap moves that platform's copy to its next
+paced slot (`"not_before"` from `velocity.py x-room` or `defer`), never drops it. A daytime post the owner asks for is made by firing the Alaska routine with the
 first line `VELOCITY LANE FIRING` (see that section of `prompts/routine_instructions.md`), because
 only its environment holds the Gemini key. Self-test: `python3 scripts/velocity.py --self-test`.
 
