@@ -39,6 +39,8 @@ on:
       - 'config/linkedin_org_mentions.json'
       - 'prompts/routine_instructions.md'
       - 'CLAUDE.md'
+      - 'video-kit/**'
+      - 'scripts/video_kit.py'
       - '.github/workflows/upload-post-contract.yml'
   push:
     branches: [main]
@@ -80,6 +82,8 @@ on:
       - 'config/linkedin_org_mentions.json'
       - 'prompts/routine_instructions.md'
       - 'CLAUDE.md'
+      - 'video-kit/**'
+      - 'scripts/video_kit.py'
       - '.github/workflows/upload-post-contract.yml'
 permissions:
   contents: read
@@ -125,3 +129,8 @@ jobs:
         run: python3 scripts/story_guard.py --self-test
       - name: Human pace, spacing between posts on one platform (no provider calls)
         run: python3 scripts/human_pace.py --self-test
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Video kit, scene plan to coded film, rig, camera and the slideshow guard (no browser, no provider calls)
+        run: python3 scripts/video_kit.py --self-test

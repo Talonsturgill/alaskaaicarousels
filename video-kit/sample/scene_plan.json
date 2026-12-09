@@ -1,0 +1,319 @@
+{
+ "film_id": "kit-sample-2026-12-07",
+ "proposition": "One of fifteen DOT&PF training subjects names AI, and nothing is listed under it.",
+ "payoff_frame": "Row nine marked amber on the notice, an empty dashed slot open under it, the reader's palms up beside it.",
+ "hook_question": "Which of the fifteen is it, and what is under it?",
+ "hook_answered_at_s": 6.03,
+ "protagonist": {
+  "cast_id": "reader",
+  "named_in_line": "l1",
+  "objective": "put a finger on the line that names AI",
+  "obstacle": "the line has nothing under it"
+ },
+ "beats": [
+  {
+   "beat_id": "b1",
+   "summary": "Fifteen subjects on one state list, one names AI",
+   "link_to_next": "the pointed row",
+   "lines": [
+    {
+     "line_id": "l1",
+     "text": "Fifteen training subjects on one state transportation list. One of them names A I.",
+     "start_s": 0.1,
+     "end_s": 7.0,
+     "accent_word": "A",
+     "accent_word_s": 6.03,
+     "claim_ids": [
+      "C01",
+      "C02",
+      "C06",
+      "C07"
+     ],
+     "shots": [
+      {
+       "shot_id": "s1a",
+       "start_s": 0.0,
+       "duration_s": 2.3,
+       "framing": "insert",
+       "purpose": "hook",
+       "what_the_viewer_sees": "The notice titled RFI 2527H198 DMIO Annual Training, rows inking in as a counter rolls up to 15.",
+       "what_it_adds_beyond_the_words": "The list is real and it is long: fifteen rows, counted as they are said.",
+       "action": {
+        "who": "notice",
+        "verb": "counts up",
+        "peak_s": 1.4,
+        "peak_word": "subjects"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "counter",
+         "carries_words": "Fifteen training subjects",
+         "text_on_screen": "15 TRAINING SUBJECTS"
+        }
+       ],
+       "camera": {
+        "move": "push in slow",
+        "motivated_by": "the count",
+        "angle": "front"
+       },
+       "carry_into_next_cut": "the stamp lifting over the sheet",
+       "transition": "cut",
+       "sound": [],
+       "caption_chunk": "Fifteen training subjects"
+      },
+      {
+       "shot_id": "s1b",
+       "start_s": 2.3,
+       "duration_s": 2.1,
+       "framing": "wide",
+       "purpose": "context",
+       "what_the_viewer_sees": "The DOT&PF office at dusk, the notice on an easel, the reader beside it; the state stamp lands on the notice.",
+       "what_it_adds_beyond_the_words": "Where the list lives: a state office, a state stamp.",
+       "action": {
+        "who": "notice",
+        "verb": "is stamped",
+        "peak_s": 2.5,
+        "peak_word": "state"
+       },
+       "characters": [
+        {
+         "cast_id": "reader",
+         "acts_on_words": "list",
+         "verb": "presents",
+         "pose_card_meaning": "look at this part"
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "stamp",
+         "carries_words": "state transportation",
+         "text_on_screen": "STATE OF ALASKA DOT&PF"
+        }
+       ],
+       "camera": {
+        "move": "pull out",
+        "motivated_by": "the stamp landing",
+        "angle": "front"
+       },
+       "carry_into_next_cut": "the reader's open hand toward the board",
+       "transition": "cut on action",
+       "sound": [],
+       "caption_chunk": "on one state transportation list."
+      },
+      {
+       "shot_id": "s1c",
+       "start_s": 4.4,
+       "duration_s": 2.4,
+       "framing": "medium",
+       "purpose": "answer",
+       "what_the_viewer_sees": "The reader turns to the board and points straight at row nine as it rings amber.",
+       "what_it_adds_beyond_the_words": "Which line: the ninth, marked before it is read.",
+       "action": {
+        "who": "reader",
+        "verb": "points",
+        "peak_s": 6.03,
+        "peak_word": "A"
+       },
+       "characters": [
+        {
+         "cast_id": "reader",
+         "acts_on_words": "A I",
+         "verb": "points",
+         "pose_card_meaning": "this line, here, in the record"
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "tab",
+         "carries_words": "names A I",
+         "text_on_screen": "A I"
+        }
+       ],
+       "camera": {
+        "move": "push in",
+        "motivated_by": "the point",
+        "angle": "front"
+       },
+       "carry_into_next_cut": "the finger on row nine",
+       "transition": "cut on action",
+       "sound": [],
+       "caption_chunk": "One of them names A I."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat_id": "b2",
+   "summary": "Subject nine, read in full, has nothing under it",
+   "link_to_next": "",
+   "lines": [
+    {
+     "line_id": "l2",
+     "text": "Subject nine reads data analytics, artificial intelligence and emerging technologies. Like the other fourteen, nothing is listed under it.",
+     "start_s": 7.0,
+     "end_s": 18.4,
+     "accent_word": "nothing",
+     "accent_word_s": 15.53,
+     "claim_ids": [
+      "C07",
+      "K09"
+     ],
+     "shots": [
+      {
+       "shot_id": "s2a",
+       "start_s": 6.8,
+       "duration_s": 3.2,
+       "framing": "insert",
+       "purpose": "proof",
+       "what_the_viewer_sees": "Row nine close: the reader's finger taps it and an amber marker sweeps the words as they are read.",
+       "what_it_adds_beyond_the_words": "The exact wording, read on the page.",
+       "action": {
+        "who": "reader",
+        "verb": "taps",
+        "peak_s": 7.53,
+        "peak_word": "nine"
+       },
+       "characters": [
+        {
+         "cast_id": "reader",
+         "acts_on_words": "nine",
+         "verb": "taps",
+         "pose_card_meaning": "this line, here, in the record"
+        }
+       ],
+       "props_and_labels": [],
+       "camera": {
+        "move": "slow truck",
+        "motivated_by": "the marker sweeping the row",
+        "angle": "front"
+       },
+       "carry_into_next_cut": "the marker still running",
+       "transition": "match cut",
+       "sound": [],
+       "caption_chunk": "Subject nine reads data analytics,"
+      },
+      {
+       "shot_id": "s2b",
+       "start_s": 10.0,
+       "duration_s": 3.7,
+       "framing": "close",
+       "purpose": "proof",
+       "what_the_viewer_sees": "The reader reading the line aloud, focus pulling from the window to her.",
+       "what_it_adds_beyond_the_words": "A person reading the record, not a voice over a picture.",
+       "action": {
+        "who": "reader",
+        "verb": "talks",
+        "peak_s": 10.9,
+        "peak_word": "intelligence"
+       },
+       "characters": [
+        {
+         "cast_id": "reader",
+         "acts_on_words": "artificial intelligence",
+         "verb": "talks",
+         "pose_card_meaning": "reading aloud"
+        }
+       ],
+       "props_and_labels": [],
+       "camera": {
+        "move": "rack focus",
+        "motivated_by": "her reading",
+        "angle": "front"
+       },
+       "carry_into_next_cut": "her eyes going back to the board",
+       "transition": "cut on action",
+       "sound": [],
+       "caption_chunk": "artificial intelligence and emerging technologies."
+      },
+      {
+       "shot_id": "s2c",
+       "start_s": 13.7,
+       "duration_s": 1.7,
+       "framing": "medium",
+       "purpose": "turn",
+       "what_the_viewer_sees": "The reverse: the reader seen from behind the board, her hand sweeping across the other rows.",
+       "what_it_adds_beyond_the_words": "The other fourteen are in the same state.",
+       "action": {
+        "who": "reader",
+        "verb": "presents",
+        "peak_s": 14.33,
+        "peak_word": "other"
+       },
+       "characters": [
+        {
+         "cast_id": "reader",
+         "acts_on_words": "the other fourteen",
+         "verb": "presents",
+         "pose_card_meaning": "look at this part"
+        }
+       ],
+       "props_and_labels": [],
+       "camera": {
+        "move": "hold",
+        "motivated_by": "the sweep",
+        "angle": "reverse"
+       },
+       "carry_into_next_cut": "her open hand",
+       "transition": "whip",
+       "sound": [],
+       "caption_chunk": "Like the other fourteen,"
+      },
+      {
+       "shot_id": "s2d",
+       "start_s": 15.4,
+       "duration_s": 3.0,
+       "framing": "medium wide",
+       "purpose": "payoff",
+       "what_the_viewer_sees": "The rows below nine part to show an empty dashed slot under it; the reader shrugs, palms up.",
+       "what_it_adds_beyond_the_words": "Nothing is listed under it, shown as an empty place on the page.",
+       "action": {
+        "who": "reader",
+        "verb": "shrugs",
+        "peak_s": 15.53,
+        "peak_word": "nothing"
+       },
+       "characters": [
+        {
+         "cast_id": "reader",
+         "acts_on_words": "nothing",
+         "verb": "shrugs",
+         "pose_card_meaning": "the record says nothing more"
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "slot",
+         "carries_words": "nothing is listed under it",
+         "text_on_screen": "NOTHING LISTED"
+        }
+       ],
+       "camera": {
+        "move": "push in slow",
+        "motivated_by": "the empty slot",
+        "angle": "front"
+       },
+       "carry_into_next_cut": "the notice, as it was in frame 0",
+       "transition": "cut on action",
+       "sound": [],
+       "caption_chunk": "nothing is listed under it."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "music": {
+  "track_id": "rotation",
+  "bpm": 0,
+  "in_at_frame": 0,
+  "ending": "voice ends, music rings under the held payoff",
+  "edits_on_downbeats": false
+ },
+ "ending": {
+  "last_line_id": "l2",
+  "loops_to_frame_0": "the camera settles on the notice framed as in frame 0"
+ },
+ "length_s": 18.4
+}
