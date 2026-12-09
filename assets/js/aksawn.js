@@ -38,8 +38,9 @@
             flourLit: '#8A8574', foam: '#BDB6A0', sed0: '#2A2C28', sed1: '#3A342C', sed2: '#574D40',
             mud: '#4A3F33', mudLit: '#9A8B74', spruce: '#0F1B17', spruceLit: '#2A3A30',
             snow: '#DCE6EE', snowLee: '#6F8296', shadow: '#0A0F12', film: '#DDE4E8', ink: '#1B2530' };
-  /* place names the frames label; positions are the shores the DEM itself draws */
-  S.PLACES = { beluga: [-151.02, 61.17], nikiski: [-151.40, 60.70], soldotna: [-151.06, 60.488],
+  /* place names the frames label, at their USGS GNIS points (assets/geo/ak-gazetteer.json).
+     Nikiski was typed 6 km west, toward the inlet, until 2026-12-09) */
+  S.PLACES = { beluga: [-151.02, 61.17], nikiski: [-151.2889, 60.6903], soldotna: [-151.06, 60.488],
                kenai: [-151.258, 60.554], anchorage: [-149.90, 61.218], tyonek: [-151.137, 61.068] };
 
   S.lightVec = function (az, el) {

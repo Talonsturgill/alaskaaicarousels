@@ -106,6 +106,40 @@ def refuse_request(url: str, body: dict | None = None) -> None:
         list((body or {}).get("response_modalities") or [])
     if any(str(m).upper() == "VIDEO" for m in mods):
         raise Refused("video output is refused in code (owner, Dec 8 2026)")
+    model = str((body or {}).get("model") or "")
+    if any(str(m).upper() == "IMAGE" for m in mods) or IMAGE.search(url or "") or IMAGE.search(model):
+        problems = _geo().prompt_problems(prompt_text(body))
+        if problems:
+            raise Refused(problems[0])
+
+
+# Image models and endpoints. An image request may not paint a map (owner, Dec 9 2026).
+IMAGE = re.compile(r"(imagen|-image\b|image-preview|image-generation|:predict\b)", re.I)
+
+
+def prompt_text(body: dict | None) -> str:
+    """Every text a request body sends a model: contents parts, a prompt, instances' prompts."""
+    out = []
+
+    def walk(v, key=""):
+        if isinstance(v, dict):
+            for k, x in v.items():
+                walk(x, k)
+        elif isinstance(v, list):
+            for x in v:
+                walk(x, key)
+        elif isinstance(v, str) and key in ("text", "prompt", "negativePrompt", "system_instruction"):
+            out.append(v)
+    walk(body or {})
+    return "\n".join(out)
+
+
+def _geo():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("geo_check", Path(__file__).resolve().parent / "geo_check.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
 
 
 def may_spend(model_or_url: str = "") -> None:
@@ -427,6 +461,21 @@ def self_test() -> int:
         ok("refuses VIDEO output from any model", False)
     except Refused:
         ok("refuses VIDEO output from any model", True)
+    try:
+        refuse_request("https://x/v1beta/models/gemini-3-pro-image:generateContent",
+                       {"contents": [{"parts": [{"text": "A painted map of Cook Inlet, Nikiski labeled"}]}]})
+        ok("refuses an image model asked to paint a map", False)
+    except Refused:
+        ok("refuses an image model asked to paint a map", True)
+    try:
+        refuse_request("https://x/v1beta/models/gemini-3-pro-image:generateContent",
+                       {"contents": [{"parts": [{"text": "A welder checks a cable reel in a warehouse"}]}]})
+        refuse_request("https://x/v1beta/models/gemini-3.1-flash-tts-preview:generateContent",
+                       {"contents": [{"parts": [{"text": "Nikiski sits north of Kenai."}]}],
+                        "generationConfig": {"responseModalities": ["AUDIO"]}})
+        ok("allows an image with no geography, and a voice line that names places", True)
+    except Refused:
+        ok("allows an image with no geography, and a voice line that names places", False)
     for name in ("gemini-3.1-flash-tts-preview", "lyria-3-clip-preview", "gemini-3-pro-image", "gemini-3.8-flash"):
         try:
             refuse(name)

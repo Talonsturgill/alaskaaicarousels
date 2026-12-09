@@ -327,6 +327,10 @@ def plan_problems(plan: dict, kit: dict) -> list[str]:
         if fa != fb:
             out.append(f"shots {a['shot_id']} and {b['shot_id']} leave {fb - fa} frames between them")
     out += timer_problems(kit)
+    # a map pin names its place in assets/geo/ak-gazetteer.json and takes GNIS lon and lat from it
+    # (owner, December 9th, 2026: maps must be geographically correct)
+    import geo_check
+    out += geo_check.kit_problems(kit, resolve=True)
     return out
 
 
@@ -573,6 +577,12 @@ def selftest() -> int:
         got = plan_problems(bad, kit)
         ok(any("leave" in p for p in got) and any("purpose" in p for p in got) and any("peak" in p for p in got),
            "a hole between shots, a missing purpose and a peak outside its shot are refused")
+        mkit = {"scenes": {"office": {"set": "office", "actors": [], "props": [{"id": "m", "type": "map", "x": 0, "y": 0}],
+                                      "events": [{"prop": "m", "act": "pin", "at": {"s": 1}, "args": {"place": "Nikiski"}}]}}}
+        ok(plan_problems(plan, mkit) == [] and mkit["scenes"]["office"]["events"][0]["args"]["lat"] == 60.6902778,
+           "a map pin named Nikiski takes its GNIS lon and lat (60.69 N, east shore of Cook Inlet)")
+        mkit["scenes"]["office"]["events"][0]["args"] = {"place": "Nikiski", "lon": -151.8, "lat": 60.7}
+        ok(any("Nikiski" in p for p in plan_problems(plan, mkit)), "a map pin typed on the west shore is refused")
         ok(timer_problems({"scenes": {"x": {"events": [{"prop": "n", "act": "slide", "at_fraction": 0.5}]}}}),
            "a binding keyed to a fraction of a shot is refused")
         t = {"lines": [{"line_id": "l1", "words": [{"w": "One", "s": 0.2}, {"w": "of", "s": 0.4}, {"w": "them", "s": 0.5}, {"w": "One.", "s": 0.9}]}]}

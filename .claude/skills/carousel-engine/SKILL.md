@@ -1147,6 +1147,17 @@ them or every archive page goes blank.
 - `assets/geo/alaska-places.json` — 40+ places with lon/lat/tags + the
   canonical Alaska projection recipe:
   `d3.geoConicEqualArea().parallels([55,65]).rotate([154,0]).fitExtent(...)`
+- `assets/geo/ak-gazetteer.json`: the place list for every map label
+  (owner, 2026-12-09: maps must be geographically correct, after a map put
+  Nikiski on the wrong shore of Cook Inlet). Built from USGS GNIS by
+  `scripts/gazetteer_build.py`, never edited by hand. Label a place only
+  through `AKGeo.place(proj, gaz, "Nikiski", "NIKISKI")`, which projects its
+  GNIS point and declares it in `window.__akMap`. qa.py runs
+  `scripts/geo_check.py` on every frame: a label off its projected point, a
+  place not in the gazetteer, or a place label printed on a frame that loaded
+  geodata without declaring it, FAILs. For an area (Cook Inlet, a river) pass
+  the label's point as `{at: [x, y]}` and it must sit inside the area. Call
+  it after `zoomTo`/`fitAxis`, never before.
 - `assets/geo/us-states-10m.json` (pre-projected AlbersUsa TopoJSON, lower-48
   context only), `assets/geo/world-land-110m.json` (unprojected TopoJSON —
   use for globes/great-circle work)

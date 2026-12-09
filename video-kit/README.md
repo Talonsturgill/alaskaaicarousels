@@ -131,7 +131,7 @@ a gesture on the word it names.
 | counter | `count` rolling digits in step with a cascade, a pop when it lands |
 | chip | `show` a label that springs in on its word |
 | gauge | `swing` the needle overshoots and settles |
-| map | `draw` Alaska's coast draws on, `pin` drops with a ripple at a lon and lat |
+| map | `draw` Alaska's coast draws on, `pin` drops with a ripple at a place: `args.place` names it in `assets/geo/ak-gazetteer.json` (USGS GNIS), prep fills its lon and lat and its `label`, which the map draws at the projected point. A typed lon and lat off GNIS, a pin with no place, or a chip naming a place beside the map is refused (owner, December 9th, 2026: maps must be geographically correct) |
 | machine | `run` gears spin up and coast down, a piston pumps |
 | clock, mug | always alive: the second hand ticks with an overshoot, steam rises |
 

@@ -44,7 +44,8 @@ in `out/velocity/<edition>/ladder.json`.
 | the story fails a fact, freshness or repeat check | replace the story with the next verified candidate for the same edition |
 | a gate refuses the photo post's copy or image | fix what it named and post. The photo post is the bottom rung and has no exit |
 
-THE PHOTO POST. One strong image drawn for the story (a coded map when it shows places) and a full
+THE PHOTO POST. One strong image drawn for the story (a coded map when it shows places, every place
+plotted from `assets/geo/ak-gazetteer.json` through `scripts/geo_check.py`, never painted) and a full
 caption written for each platform, format `"art"` with the fallback named in `post.json` and in every
 photos manifest, where the helper takes it (`upload_post_rest.py` `VELOCITY_FALLBACKS`). A still photo
 post is not a video, so the voice rule does not apply to it. It is not a lesser post either: on
@@ -133,7 +134,10 @@ their test are `AI_TELLS` in `scripts/velocity.py`:
   warped, and never an invented logo or sign.
 - `no_generic_people`: a person on screen is drawn for this story with a job to do, never a stock or
   uncanny face, hand or crowd.
-- `true_geography`: maps, places, distances and directions match the claims.
+- `true_geography`: maps, places, distances and directions match the claims. Every labeled place
+  is plotted from `assets/geo/ak-gazetteer.json` (USGS GNIS) through the map's projection
+  (`geo_check.py plot`, `AKGeo.place`, a kit pin's `place`), and `post.json`'s `map` carries the
+  declaration the record checks. Never ask an image model for a map: the paid guard refuses it.
 - `numbers_match`: every on-screen number matches the narration and claims.json.
 - `voice_natural`: every name in the narrator's `heard` list is said right and the read sounds like
   a person.
@@ -494,6 +498,7 @@ status, reconciliation, receipts), with these differences only.
 1. For each story that went out, write `out/velocity/<edition>/post.json`:
    `{"edition_id", "headline", "angle", "stakes": [...], "who": "<one sentence>",
    "source_date": "YYYY-MM-DD", "lands": {"<platform>": "<UTC scheduled or posted>", ...},
+   "map": null or the map's declaration {"projection", "labels": [{"place", "text", "x", "y"}]},
    "entities", "keywords", "sources": [primary URLs],
    "format": "film|art", "static_reason" (art only), "made_by": {"art": "<agent id>", "copy": "<agent id>"},
    "film_review": "out/velocity/<edition>/film_review.json", "readback": {"<platform>": "ok", ...},
