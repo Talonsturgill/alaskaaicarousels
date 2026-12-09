@@ -1,0 +1,54 @@
+name: Listen
+# Hear a cut back before it posts (owner, December 8th, 2026: "all I want is for you to watch and
+# listen to the video before it goes out and make sure it's good"). The routine container can't
+# reach the speech model's host, so a session pushes the cut's audio to listen_jobs/<id>/ on a
+# listen/* branch and this job writes <file>.heard.txt beside it with faster-whisper, then commits
+# it back. scripts/director_room.py cut takes it with --transcript.
+on:
+  push:
+    branches: ['listen/**']
+    paths: ['listen_jobs/**']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: listen-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  listen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install the speech model
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+          pip install -q requests faster-whisper==1.1.1
+      - name: Transcribe every file without a transcript
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from faster_whisper import WhisperModel
+          model = WhisperModel("small.en", device="cpu", compute_type="int8")
+          for f in sorted(Path("listen_jobs").rglob("*")):
+              if f.suffix.lower() not in (".m4a", ".wav", ".mp3", ".mp4", ".aac"):
+                  continue
+              out = Path(str(f) + ".heard.txt")
+              if out.exists():
+                  continue
+              segs, _ = model.transcribe(str(f), language="en", vad_filter=False, beam_size=5)
+              text = " ".join(s.text.strip() for s in segs).strip()
+              out.write_text(text + "\n")
+              print(f, "->", text)
+          PY
+      - name: Commit transcripts back to the branch
+        run: |
+          git config user.name "alaska-ai-bot"
+          git config user.email "docket@alaskaaihq.com"
+          git add listen_jobs
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -m "listen: transcripts for $(git diff --cached --name-only | grep -o 'listen_jobs/[^/]*' | sort -u | tr '\n' ' ')"
+          git push origin HEAD:${GITHUB_REF_NAME}

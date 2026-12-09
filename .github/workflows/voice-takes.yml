@@ -1,6 +1,7 @@
 name: Voice takes
 # Gemini voice for Reels rendered outside the routine environment (owner, December 8th, 2026).
-# Push voice_jobs/<id>/narration.json on a voice/* branch. See scripts/voice_takes.py.
+# Push voice_jobs/<id>/narration.json (and music.json for a fresh Lyria bed) on a voice/* branch.
+# See scripts/voice_takes.py.
 on:
   push:
     branches: ['voice/**']
