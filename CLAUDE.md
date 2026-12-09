@@ -77,6 +77,27 @@ repository may call, and only for that edition's own scheduled still). A daytime
 line `COVERAGE FIRING`. Self-tests:
 `python3 scripts/format_mix.py --self-test`, `python3 scripts/platform_coverage.py --self-test`.
 
+## Sound check and motion check (owner, December 8th, 2026)
+
+About a Reel the owner said "the music doesn't like really come in until the end, and like the
+voice is clashing with the music... I need you to make it so that our automations actually go
+through sound check... so that this can't happen" and "all I want is for you to watch and listen
+to the video before it goes out and make sure it's good." About a still with a voice laid over it
+he said "Why did you take a still image and add a voice on it and music and call it a video?"
+Every Alaska video passes `scripts/sound_check.py` (loudness -16 to -12 LUFS, true peak at most -1
+dBTP, music there from the first second, no silence over 1.2 seconds, no bed that only comes up at
+the end, the voice 8 to 20 dB over the music while it speaks) and `scripts/motion_check.py` (at
+least 3 compositions, none over half the picture time, and for a film at least 4 percent of the
+frame moving once pan and zoom are removed, so a still under a push fails) plus a reviewer agent's
+look at the contact sheet `<video>.sheet.jpg` and a transcript against script comparison before it
+posts. `scripts/deck_reel.py` runs both on every render and exits non-zero on a fail,
+`upload_post_rest.upload()` and `scripts/mcp_publish_guard.py` run them before any Alaska video goes
+out, and the verdicts sit in `<video>.checks.json` with the video's SHA-256. The mix in
+`deck_reel.py` plays the bed from frame 0, ducks it by a sidechain on the voice to 13.5 dB under
+the voice while it speaks, and normalises in two passes to -14 LUFS at -1.5 dBTP. A fail re-renders,
+never posts. Self-tests `python3 scripts/sound_check.py --self-test`,
+`python3 scripts/motion_check.py --self-test`.
+
 ## Seven day story rule (owner, December 7th, 2026)
 
 Owner, verbatim: "We should not be covering the same story two days in a row ever... we shouldn't even

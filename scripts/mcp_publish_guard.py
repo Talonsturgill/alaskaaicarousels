@@ -24,6 +24,15 @@ ignored text override, so a mapping change on their side is caught on the first 
 `readback PLATFORM FILE` checks a caption read back from the live post (get_media, or the
 Telegram page) the same way, and every one-off and velocity post is read back that way.
 
+SOUND CHECK AND MOTION CHECK (owner, December 8th, 2026: "all I want is for you to watch and listen
+to the video before it goes out and make sure it's good"). On upload_video for alaska_ai the guard
+also reads the media and refuses it unless scripts/sound_check.py and scripts/motion_check.py pass.
+A local path or videoBase64 is checked directly (a passing <video>.checks.json with the same SHA-256
+is reused). A URL is checked through the local render it was staged from, recorded with
+`python3 scripts/sound_check.py --staged URL VIDEO` once both checks pass, whose <video>.checks.json
+must still match; failing that the guard downloads the URL and checks the bytes. Media it can
+neither find nor read is refused. The Pinterest-only cut skips only the music-from-the-start rule.
+
 Only the profile alaska_ai is checked. Anything else passes untouched.
 Self-test: python3 scripts/mcp_publish_guard.py --self-test
 """
@@ -109,6 +118,82 @@ def published_texts(args, kind):
     return out, problems
 
 
+VIDEO_PROBLEMS = None   # sound_check.video_problems, loaded on first use; the self-test swaps in a fake
+DOWNLOAD_LIMIT = 400 * 1024 * 1024
+
+
+def _video_problems():
+    global VIDEO_PROBLEMS
+    if VIDEO_PROBLEMS is None:
+        import sound_check
+        VIDEO_PROBLEMS = sound_check.video_problems
+    return VIDEO_PROBLEMS
+
+
+def _staged(url):
+    """(local path, sha256) recorded for a staged URL by sound_check.py --staged, or None."""
+    import hashlib
+    index = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                         'out', 'video_checks', 'staged.json')
+    try:
+        entry = json.load(open(index)).get(url)
+    except (OSError, ValueError, AttributeError):
+        return None
+    if not isinstance(entry, dict) or not os.path.isfile(entry.get('path') or ''):
+        return None
+    h = hashlib.sha256()
+    with open(entry['path'], 'rb') as stream:
+        for block in iter(lambda: stream.read(1 << 20), b''):
+            h.update(block)
+    if h.hexdigest() != entry.get('sha256'):
+        return None
+    return entry['path'], entry['sha256']
+
+
+def video_media_problems(args):
+    """Problems with the video an alaska_ai upload_video call would publish; [] when it may go."""
+    import base64
+    import tempfile
+    import urllib.request
+    platforms = args.get('platforms') or []
+    voice_only = bool(platforms) and all(p == 'pinterest' for p in platforms)
+    check = _video_problems()
+    where = args.get('videoPathOrUrl') or ''
+    if args.get('videoBase64'):
+        data = args['videoBase64']
+        if data.startswith('data:'):
+            data = data.split(',', 1)[-1]
+        with tempfile.TemporaryDirectory(prefix='guard_video_') as tmp:
+            path = os.path.join(tmp, args.get('videoFilename') or 'video.mp4')
+            with open(path, 'wb') as out:
+                out.write(base64.b64decode(data))
+            return list(check(path, voice_only=voice_only, use_sidecar=False))
+    if not where:
+        return ['the call names no video, so it cannot be listened to or watched']
+    if where.startswith(('http://', 'https://')):
+        staged = _staged(where)
+        if staged:
+            return list(check(staged[0], voice_only=voice_only))
+        try:
+            with tempfile.TemporaryDirectory(prefix='guard_video_') as tmp:
+                path = os.path.join(tmp, 'video.mp4')
+                with urllib.request.urlopen(where, timeout=60) as resp, open(path, 'wb') as out:
+                    got = 0
+                    for block in iter(lambda: resp.read(1 << 20), b''):
+                        got += len(block)
+                        if got > DOWNLOAD_LIMIT:
+                            raise ValueError('over %d MB' % (DOWNLOAD_LIMIT // (1024 * 1024)))
+                        out.write(block)
+                return list(check(path, voice_only=voice_only, use_sidecar=False))
+        except Exception as exc:  # noqa: BLE001 - any failure to read means refuse
+            return ['the video at %s could not be read (%s) and no checked local render is staged for it; '
+                    'run scripts/sound_check.py and scripts/motion_check.py on the render, then '
+                    '`python3 scripts/sound_check.py --staged URL VIDEO`' % (where, exc)]
+    if not os.path.isfile(where) or not os.access(where, os.R_OK):
+        return ['the video %s is not readable here, so it cannot be listened to or watched' % where]
+    return list(check(where, voice_only=voice_only))
+
+
 def check_call(tool, args):
     """Return a list of problems; empty means the call may go."""
     kind = TOOLS.get(tool)
@@ -138,6 +223,8 @@ def check_call(tool, args):
             problems += r.blocks
             if not short:
                 problems += _floor_block(platform, text, field)
+    if kind == 'video':
+        problems += ['sound and motion check: %s' % p for p in video_media_problems(args)]
     seen, unique = set(), []
     for p in problems:
         if p not in seen:
@@ -186,9 +273,10 @@ def hook(mode):
             problems = check_call(tool, args)
             if problems:
                 sys.stderr.write(
-                    'BLOCKED by scripts/mcp_publish_guard.py: this Alaska AI post would publish copy '
-                    'that breaks the owner\'s caption rules. Nothing was sent. Fix the copy and send '
-                    'again:\n- ' + '\n- '.join(problems) + '\n')
+                    'BLOCKED by scripts/mcp_publish_guard.py: this Alaska AI post breaks the owner\'s '
+                    'caption rules or failed its sound and motion check. Nothing was sent. Fix the copy, '
+                    'or re-render the video (never post it as it is), and send again:\n- '
+                    + '\n- '.join(problems) + '\n')
                 return 2
             return 0
         found = ignored_text_options(event.get('tool_response'))
@@ -248,6 +336,47 @@ def self_test():
     resp = {'result': {'ignored_platform_options': ['linkedinTitle', 'facebookPageId']}}
     assert ignored_text_options(resp) == ['linkedinTitle'], ignored_text_options(resp)
     assert ignored_text_options({'result': {'success': True}}) == []
+    # Video: the sound and motion check runs on the media the call would publish.
+    global VIDEO_PROBLEMS
+    seen = []
+
+    def fake(path, voice_only=False, kind='auto', use_sidecar=True):
+        seen.append((os.path.basename(path), voice_only))
+        return ['motion: only 1 composition(s), this is a still picture'] if 'still' in path else []
+    saved = VIDEO_PROBLEMS
+    VIDEO_PROBLEMS = fake
+    try:
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            still, film = os.path.join(tmp, 'still.mp4'), os.path.join(tmp, 'film.mp4')
+            for p in (still, film):
+                open(p, 'wb').write(b'x')
+            vbase = {'user': PROFILE, 'platforms': ['youtube'], 'title': full_li,
+                     'platformOptions': {'youtubeTitle': short}, 'description': full_li}
+            probs = check_call('mcp__Upload-Post__upload_video', dict(vbase, videoPathOrUrl=still))
+            assert any('still picture' in p for p in probs), probs
+            probs = check_call('mcp__Upload-Post__upload_video', dict(vbase, videoPathOrUrl=film))
+            assert not any('sound and motion' in p for p in probs), probs
+            probs = check_call('mcp__Upload-Post__upload_video',
+                               dict(vbase, videoPathOrUrl=os.path.join(tmp, 'gone.mp4')))
+            assert any('not readable here' in p for p in probs), probs
+            probs = check_call('mcp__Upload-Post__upload_video',
+                               dict(vbase, videoPathOrUrl='https://invalid.invalid/staged/abc.mp4'))
+            assert any('could not be read' in p for p in probs), probs
+            import base64
+            probs = check_call('mcp__Upload-Post__upload_video',
+                               dict(vbase, videoBase64=base64.b64encode(b'x').decode(), videoFilename='still.mp4'))
+            assert any('still picture' in p for p in probs), probs
+            check_call('mcp__Upload-Post__upload_video',
+                       dict(vbase, platforms=['pinterest'], videoPathOrUrl=film,
+                            platformOptions={'pinterestDescription': full_li}))
+            assert seen[-1] == ('film.mp4', True), seen
+            # Another profile's video is never opened.
+            n = len(seen)
+            check_call('mcp__Upload-Post__upload_video', dict(vbase, user='texas', videoPathOrUrl=still))
+            assert len(seen) == n
+    finally:
+        VIDEO_PROBLEMS = saved
     print('mcp_publish_guard self-test passed')
     return 0
 
