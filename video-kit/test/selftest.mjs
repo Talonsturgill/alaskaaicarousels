@@ -53,6 +53,8 @@ ok(core.VISEMES.length === 9 && core.VISEMES.every((v) => v in core.VISEME_OPEN)
 // ---------------------------------------------------------------- captions
 const cards = core.captionCards([{line_id: 'l', start_s: 0, end_s: 4, words: 'Subject nine reads data analytics, artificial intelligence and emerging technologies.'.split(' ').map((w, i) => ({w, s: i * 0.4, e: i * 0.4 + 0.35}))}]);
 ok(cards.every((c) => c.text.length <= 34) && cards.map((c) => c.text).join(' ').split(' ').length === 10, 'caption cards keep every word and stay under 34 characters');
+const cards20 = core.captionCards([{line_id: 'l', start_s: 0, end_s: 4, words: 'Seven hundred thirty eight drives of pollock boat camera video from 2025.'.split(' ').map((w, i) => ({w, s: i * 0.4, e: i * 0.4 + 0.35}))}], 20);
+ok(cards20.every((c) => c.text.length <= 20) && cards20.map((c) => c.text).join(' ').split(' ').length === 12, 'film captions run at most 20 characters a card (T2) and keep every word');
 ok(cards.every((c) => !/ (and|of|the|nine)$/.test(c.text)), 'no caption card ends on a word that points forward');
 
 // ---------------------------------------------------------------- gestures, IK, the rig

@@ -43,7 +43,7 @@ export function buildFilm(film: FilmData): Built {
   const cuts = cutFrames(nf, peaks);
   const idle = idleShots(nf, peaks, cuts);
   if (idle.length) throw new Error('video-kit: ' + idle.join('\n  '));
-  const cards = film.kit.captions === false ? [] : captionCards(film.timing.lines);
+  const cards = film.kit.captions === false ? [] : captionCards(film.timing.lines, 20);
   return {nf, scenes, cuts, cards};
 }
 
@@ -130,16 +130,16 @@ export function camAt(B: Built, film: FilmData, i: number, f: number, depth = 0)
 
 const Captions: React.FC<{cards: Built['cards']; f: number}> = ({cards, f}) => {
   const t = f / FPS;
-  const c = cards.find((x) => t >= x.t - 0.02 && t < x.t + x.d + 0.15);
+  const c = cards.find((x) => t >= x.t + 0.03 && t < x.t + x.d + 0.15);   // never ahead of its word (T1)
   if (!c) return null;
-  const fs = 34;
-  const w = Math.min(780, c.text.length * fs * 0.6 + 56);
-  const k = EASE.decel(clamp01((t - c.t + 0.02) / 0.12));
+  const fs = 64;                                    // T5: 60 to 72 px on 1080, one line of at most 20 characters (T2)
+  const w = Math.min(900, c.text.length * fs * 0.6 + 64);
+  const k = EASE.decel(clamp01((t - c.t - 0.03) / 0.12));
   return (
     <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{position: 'absolute', inset: 0}}>
       <g opacity={k} transform={`translate(0,${(1 - k) * 8})`}>
-        <rect x={510 - w / 2} y={1152} width={w} height={76} rx={14} fill="#0A1418" opacity={0.9} stroke="#F4EEE0" strokeWidth={3} />
-        <text x={510} y={1202} textAnchor="middle" fontFamily="'JetBrains Mono', monospace" fontWeight={700} fontSize={fs} fill="#F4EEE0">{c.text}</text>
+        <rect x={510 - w / 2} y={1130} width={w} height={104} rx={18} fill="#0A1418" opacity={0.9} stroke="#F4EEE0" strokeWidth={3} />
+        <text x={510} y={1204} textAnchor="middle" fontFamily="'JetBrains Mono', monospace" fontWeight={700} fontSize={fs} fill="#F4EEE0">{c.text}</text>
       </g>
     </svg>
   );

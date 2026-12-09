@@ -300,7 +300,7 @@ def credit_lines(t: dict) -> list[str]:
     url = t["licence_url"].split("//", 1)[-1].rstrip("/")
     return [f'Music "{t["title"]}" by {t["artist"]} ({t["source"]})',
             f"Licensed under {t['licence']}, {url}",
-            "Trimmed and faded for this video"]
+            "Trimmed and mixed for this video"]
 
 
 def font(name: str, size: int, axes: dict | None = None) -> ImageFont.FreeTypeFont:
@@ -563,7 +563,7 @@ def build_film(film: Path, out: Path, starts: list[float], track: dict, voice: l
             run(["ffmpeg", "-y", "-v", "error", "-stream_loop", "-1", "-i", str(bed), "-t",
                  f"{total + 1.0:.3f}", "-c:a", "libmp3lame", "-q:a", "2", str(looped)])
             bed = looped
-        mix, level = narrated_mix(t, bed, voice, [st - VO_LEAD for st in starts], total, reading)
+        mix, level = narrated_mix(t, bed, voice, [st - VO_LEAD for st in starts], total, reading, real_ending=True)
         mux = lambda audio: run(["ffmpeg", "-y", "-v", "error", "-i", str(film), "-i", str(audio), "-map", "0:v",
                                  "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-t", f"{total:.3f}",
                                  "-movflags", "+faststart", str(out)])
@@ -654,8 +654,31 @@ def voice_music_levels(voice_wav: Path, music_wav: Path, spans: list) -> dict:
             "music_in_pauses_lufs": sc.lufs_of(pm_pause) if len(pm_pause) > sc.RATE // 2 else None}
 
 
+def ending_offset(bed: Path, total: float) -> float | None:
+    """Seconds to skip so the track's own ending lands on the film's last frame (playbook A9, hard:
+    "the last 2s hold the track's real ending, never a fade of a sustained section"). The ending is
+    the last moment the track is still within 30 dB of its median loudness, so a long reverb tail of
+    near silence is not counted. None when the track is too short to cover the film from its head
+    offset, and the caller falls back to the fade."""
+    import numpy as np
+    import sound_check
+    x = sound_check.decode(bed)
+    if not len(x):
+        return None
+    t, mom = sound_check.momentary(sound_check.power(sound_check.kweight(x)))
+    audible = mom[mom > -70]
+    if not len(audible):
+        return None
+    alive = np.nonzero(mom >= float(np.median(audible)) - 30.0)[0]
+    if not len(alive):
+        return None
+    end = float(t[alive[-1]]) + 0.2
+    skip = end - total
+    return round(skip, 2) if skip >= bed_offset(bed) else None
+
+
 def narrated_mix(t: Path, bed: Path, voice: list[dict], starts: list[float], total: float,
-                 reading: float) -> tuple[Path, dict]:
+                 reading: float, real_ending: bool = False) -> tuple[Path, dict]:
     """The voice laid on each slide or scene, the music under it from the first frame, ducked under
     the voice by a sidechain keyed on the voice and back up in the pauses and on the end card, the
     sum normalised in two passes to -14 LUFS with the true peak under -1.5 dBTP (owner, December 8th,
@@ -680,6 +703,11 @@ def narrated_mix(t: Path, bed: Path, voice: list[dict], starts: list[float], tot
     to_level(raw, voice_wav, VOICE_LUFS)
     spans = sound_check.voiced_spans(sound_check.decode(voice_wav))
     skip = bed_offset(bed)
+    tail = f"afade=t=out:st={max(total - 2.2, 0):.3f}:d=2.2"
+    if real_ending:
+        end_skip = ending_offset(bed, total)
+        if end_skip is not None:
+            skip, tail = end_skip, f"afade=t=out:st={max(total - 0.12, 0):.3f}:d=0.12"
     ducked = t / "music_ducked.wav"
     run(["ffmpeg", "-y", "-v", "error", "-ss", f"{skip:.3f}", "-stream_loop", "-1", "-i", str(bed), "-i", str(voice_wav), "-filter_complex",
          f"[0:a]atrim=0:{total:.3f},asetpts=PTS-STARTPTS,aformat=channel_layouts=stereo,aresample=48000,"
@@ -687,7 +715,7 @@ def narrated_mix(t: Path, bed: Path, voice: list[dict], starts: list[float], tot
          f"[m0]loudnorm=I={BED_LUFS}:TP=-6:LRA=7,aresample=48000[m];"
          f"[m][1:a]{DUCK}[d];"
          f"[d]volume=volume={END_LIFT_DB}dB:enable='gte(t\\,{reading + 0.3:.3f})',"
-         f"afade=t=in:d=0.05,afade=t=out:st={max(total - 2.2, 0):.3f}:d=2.2[o]",
+         f"afade=t=in:d=0.05,{tail}[o]",
          "-map", "[o]", "-c:a", "pcm_f32le", str(ducked)])
     # Set the bed so the voice sits VOICE_OVER_MUSIC_TARGET dB over it while it speaks, measured.
     before = voice_music_levels(voice_wav, ducked, spans)
@@ -703,7 +731,7 @@ def narrated_mix(t: Path, bed: Path, voice: list[dict], starts: list[float], tot
     loudnorm_2pass(summed, mix)
     loudnorm_2pass(voice_wav, t / "voice_only.wav")
     gap = round(level["voice_lufs"] - level["music_under_voice_lufs"], 1)
-    level.update({"voice_over_music_db": gap, "bed_offset_seconds": skip,
+    level.update({"voice_over_music_db": gap, "bed_offset_seconds": skip, "real_ending": tail.endswith("d=0.12"),
                   "duck_db": (round(level["music_in_pauses_lufs"] - level["music_under_voice_lufs"], 1)
                               if level["music_in_pauses_lufs"] is not None else None),
                   "voiced": spans})
