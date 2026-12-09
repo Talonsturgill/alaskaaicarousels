@@ -112,6 +112,14 @@ def read_state(path=None):
     return json.loads(out)
 
 
+def _body(result):
+    """upload_post_rest.transport(path) returns (http_code, response); a non-200 read is refused."""
+    code, response = result if isinstance(result, tuple) else (200, result)
+    if code != 200:
+        raise RuntimeError('provider read answered HTTP %s' % code)
+    return response
+
+
 def read_provider(history_files, schedule_file, pages=6):
     if history_files or schedule_file:
         history = [row for f in history_files or [] for row in _items(json.loads(Path(f).read_text()), 'history')]
@@ -121,11 +129,11 @@ def read_provider(history_files, schedule_file, pages=6):
     import upload_post_rest as rest
     history = []
     for page in range(1, pages + 1):
-        rows = _items(rest.transport('GET', '/uploadposts/history?page=%d&limit=100' % page), 'history')
+        rows = _items(_body(rest.transport('/uploadposts/history?page=%d&limit=100' % page)), 'history')
         history += rows
         if len(rows) < 100:
             break
-    schedule = _items(rest.transport('GET', '/uploadposts/schedule'), 'scheduled_posts', 'items')
+    schedule = _items(_body(rest.transport('/uploadposts/schedule')), 'scheduled_posts', 'items')
     return history, schedule
 
 
