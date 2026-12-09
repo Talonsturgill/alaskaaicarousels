@@ -34,6 +34,44 @@ to be queued."
    platform. A still already live stays live (never post a story twice on one platform).
 4. Every run, after PHASE 13.8, runs PHASE 13.85 (coverage heal) below.
 
+## SOUND CHECK AND MOTION CHECK BEFORE ANY VIDEO POSTS (OWNER, DECEMBER 8TH, 2026)
+
+The owner said this about a Reel, verbatim. "the music doesn't like really come in until the end,
+and like the voice is clashing with the music... I need you to make it so that our automations
+actually go through sound check... so that this can't happen" and "all I want is for you to watch
+and listen to the video before it goes out and make sure it's good." About a still image with a
+voice laid over it he said "I told you to actually like make videos. Why did you take a still
+image and add a voice on it and music and call it a video?" The bar for every post is top-tier
+work "that other people can't just easily go over to Claude and say, hey, do this for me."
+
+1. Every Alaska video in every lane (deck, velocity, agency story, roundup, one-off, the daily
+   film through this helper) passes `scripts/sound_check.py` and `scripts/motion_check.py` before
+   it posts. Both live in code. `scripts/deck_reel.py` runs them on every render with the voice
+   stem, records the verdicts in `<video>.checks.json` beside the video and exits non-zero on a
+   fail, so a failed render never gets a `reel.json`. `upload_post_rest.upload()` runs them on
+   every real Alaska video and raises before the claim. `scripts/mcp_publish_guard.py` runs them on
+   every Alaska `upload_video` MCP call. A staged URL clears only through the checked local render
+   it came from, recorded with `python3 scripts/sound_check.py --staged URL VIDEO`.
+2. The sound check fails a video with no sound, music that is not there in the first second
+   (under -30 LUFS), a mix outside -16 to -12 LUFS or a true peak over -1 dBTP, any silence over
+   1.2 seconds before the final fade, a music bed more than 6 dB louder in the pauses of the last
+   20 percent than in the first 80 (music that only comes in at the end), and with the voice stem a
+   voice that does not sit 8 to 20 dB over the music while it speaks. The Pinterest cut, which
+   carries no music by design, skips only the first-second rule.
+3. The motion check fails a film with fewer than 3 compositions held 1.5 seconds, one composition
+   over half the picture time, or under 4 percent of the frame moving once pan and zoom are taken
+   out. A still under a slow push fails all three. A slide Reel (the nightly deck) is held to the
+   first two, since a slide holds still while it is read. It writes a contact sheet,
+   `<video>.sheet.jpg`, nine frames of the cut.
+4. Then a reviewer agent that did not make the video looks at the contact sheet and compares the
+   transcript against the script, the `heard` list in `<video>.reel.json` against `narration.json`
+   line by line, Alaska names included. It passes the video only when the cut reads as a real
+   animated film at that bar and every line is heard as written. Its verdict goes in the run report.
+5. A fail re-renders and never posts. Fix the cause (re-time the scenes, rebuild the film with
+   things that move, re-voice a line) and render again. Never loosen a threshold to get a video
+   out. When no passing video can be made that day, the post goes out the same day in another
+   format through the fallback the helper allows (`"fallback": "render_failed"`).
+
 ## COVERAGE FIRING (OWNER, DECEMBER 8TH, 2026)
 
 A firing outside the schedule whose extra message has the first line exactly `COVERAGE FIRING` is
@@ -400,9 +438,10 @@ pronunciation for any name a narrator could miss (company names, people, Native 
 common Alaska names (Mat-Su, Kenai, Utqiagvik, Kotzebue, Chugach and more) are built in. Run
 `python3 scripts/reel_voice.py --lint <folder>/narration.json` until it prints clean, then render.
 deck_reel.py refuses a narration.json that breaks a rule; without one it derives the lines from
-the slides, which reads worse, so always write it. The music stays under the voice (about 15 dB
-down, ducked further on every word, lifted for the end card) and each slide holds at least as long
-as its line takes to say. Record the printed `voice`, `narration_source` and
+the slides, which reads worse, so always write it. The music plays from the first frame and sits 12 to 15
+dB under the voice while it speaks, ducked by a sidechain on the voice and back up in the pauses
+and on the end card (SOUND CHECK AND MOTION CHECK above), and each slide holds at least as long as
+its line takes to say. Record the printed `voice`, `narration_source` and
 `voice_over_music_db` in social_delivery.json. Every video has a Gemini voice (owner, December
 6th, 2026). If the voice fails (no key, every model failed, or no line to speak) deck_reel.py
 renders nothing, prints `"voice": "none: <why>"` with `"rendered": false` and exits 3. Then the
@@ -3806,7 +3845,7 @@ The checklist:
     every credit names the MacLeod track actually used. A run that fell back to a backup track, or a
     Lyria that kept failing, gets its cause fixed.
 15. **Reel voice.** The newest run's `social_delivery.json` shows voice is not `none`,
-    `voice_over_music_db` at least 12, `voice_lufs` near -16, and a heard list that matches the
+    `voice_over_music_db` 12 to 15, `sound_check` and `motion_check` pass, `voice_lufs` near -16, and a heard list that matches the
     narration, Alaska names included (`scripts/reel_voice.py` PRONOUNCE). The Instagram Reel has the
     voice with captions, and the Pinterest copy has the voice with no music. If voice is `none`
     because no key was found, make `GEMINI_API_KEY` reach `scripts/deck_reel.py`. A misheard name

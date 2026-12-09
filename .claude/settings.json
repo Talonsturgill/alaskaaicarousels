@@ -89,7 +89,7 @@
     "PreToolUse": [
       {
         "matcher": "mcp__Upload-Post__upload_photos|mcp__Upload-Post__upload_video|mcp__Upload-Post__upload_document|mcp__Upload-Post__upload_text|mcp__Upload-Post__edit_post|mcp__Upload-Post__edit_scheduled",
-        "hooks": [{"type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR\"/scripts/mcp_publish_guard.py pre", "timeout": 30}]
+        "hooks": [{"type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR\"/scripts/mcp_publish_guard.py pre", "timeout": 300}]
       }
     ],
     "PostToolUse": [

@@ -35,6 +35,13 @@ STORY_GUARD = story_guard.publish_check
 # human_pace.MIN_SPACING_MINUTES from that profile's other posts on the same platform, moved
 # later and never dropped. Tests swap this hook; None turns it off.
 HUMAN_PACE = True
+# SOUND CHECK AND MOTION CHECK (owner, December 8th, 2026: "all I want is for you to watch and listen
+# to the video before it goes out and make sure it's good", and "Why did you take a still image and
+# add a voice on it and music and call it a video?"). Every real Alaska video is listened to by
+# scripts/sound_check.py and watched by scripts/motion_check.py before its claim; a failure raises
+# and nothing is sent. A passing <video>.checks.json with the video's SHA-256 is reused. Tests swap
+# this hook; None turns it off.
+VIDEO_CHECKS = True
 ROUTES = {
     'users': ('/uploadposts/users', set()),
     'facebook-pin': ('/uploadposts/users/facebook-page', {'profile_username'}),
@@ -1576,6 +1583,20 @@ def human_pace_fields(manifest, fields, send):
 FORMAT_MIX = True
 
 
+def video_check_problems(manifest):
+    """Why this Alaska video may not post (sound_check.py and motion_check.py), or []. The Pinterest
+    cut carries no music by design, so only its music-from-the-start rule is skipped."""
+    if manifest.get('media_type') != 'video' or manifest.get('user') != 'alaska_ai':
+        return []
+    import sound_check  # numpy and ffmpeg are needed only here
+    voice_only = manifest.get('platform') == 'pinterest'
+    problems = []
+    for item in manifest.get('media') or []:
+        path = Path(item['path'])
+        problems += ['%s %s' % (path.name, p) for p in sound_check.video_problems(path, voice_only=voice_only)]
+    return problems
+
+
 def format_mix_check(manifest, fields, send):
     """VIDEO FIRST (owner, December 8th, 2026). Refuse an Alaska still past the allowance in
     scripts/format_mix.py, from the history page and schedule the story guard reads (same
@@ -1626,6 +1647,11 @@ def upload(manifest, receipt_dir, dry_run=False, send=transport, state_store=Non
         paced = human_pace_fields(manifest, fields, guard_send)
     if FORMAT_MIX and not dry_run and manifest['user'] == 'alaska_ai':
         format_mix_check(manifest, fields, guard_send)
+    if VIDEO_CHECKS and not dry_run and manifest['user'] == 'alaska_ai':
+        problems = video_check_problems(manifest)
+        require(not problems, 'this Alaska video failed its sound and motion check, so it re-renders and '
+                'never posts (scripts/sound_check.py, scripts/motion_check.py; the contact sheet is '
+                '<video>.sheet.jpg):\n  ' + '\n  '.join(problems))
     receipt = Path(receipt_dir) / ('upload-post-' + digest(identity) + '.json')
     fingerprint = digest({'identity': identity, 'media_sha256': [m['sha256'] for m in media],
                           'media_type': manifest['media_type'], 'fields': fields})

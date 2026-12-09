@@ -19,6 +19,8 @@ rest.STORY_GUARD = None
 rest.HUMAN_PACE = None
 # Video first has its own tests below; the rest of this file tests one post at a time.
 rest.FORMAT_MIX = None
+# The sound and motion check needs numpy and real renders; VideoCheckTests covers it with fakes.
+rest.VIDEO_CHECKS = None
 import human_pace
 import caption_gate
 
@@ -2624,6 +2626,65 @@ class HumanPaceTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             self.assertNotIn('human_pace', rest.upload(manifest('linkedin'), d, send=texas_send,
                                                        state_store=self.state))
+
+
+class VideoCheckTests(unittest.TestCase):
+    """SOUND CHECK AND MOTION CHECK (owner, December 8th, 2026): "all I want is for you to watch and
+    listen to the video before it goes out and make sure it's good." A failing Alaska video raises
+    before the claim and nothing is sent; the Pinterest cut skips only the music-from-the-start rule."""
+
+    def setUp(self):
+        self.calls = []
+        self.state = MemoryState()
+        self.seen = []
+
+    def send(self, *args):
+        self.calls.append(args)
+        return 200, {'success': True, 'request_id': 'check-test'}
+
+    def fake(self, problems):
+        def video_problems(path, voice_only=False, kind='auto', use_sidecar=True):
+            self.seen.append((Path(path).name, voice_only))
+            return list(problems)
+        return video_problems
+
+    def test_failed_video_raises_before_claim_and_sends_nothing(self):
+        import sound_check
+        m = manifest('facebook', 'video', repo='alaska-ai-weekly')
+        with patch.object(rest, 'VIDEO_CHECKS', True), \
+                patch.object(sound_check, 'video_problems', self.fake(['motion: this is a still picture'])), \
+                tempfile.TemporaryDirectory() as d:
+            with self.assertRaisesRegex(ValueError, '(?s)failed its sound and motion check.*still picture'):
+                rest.upload(m, d, send=self.send, state_store=self.state)
+            self.assertEqual(self.calls, [])
+            self.assertEqual(self.state.entries, {})
+        self.assertEqual(self.seen, [(MEDIA.name, False)])
+
+    def test_passing_video_posts(self):
+        import sound_check
+        m = manifest('facebook', 'video', repo='alaska-ai-weekly')
+        with patch.object(rest, 'VIDEO_CHECKS', True), patch.object(sound_check, 'video_problems', self.fake([])), \
+                tempfile.TemporaryDirectory() as d:
+            rest.upload(m, d, send=self.send, state_store=self.state)
+        self.assertEqual(len(self.calls), 1)
+
+    def test_pinterest_cut_is_checked_as_voice_only_and_texas_is_untouched(self):
+        m = manifest('pinterest', 'video', repo='alaska-ai-weekly')
+        import sound_check
+        with patch.object(sound_check, 'video_problems', self.fake([])):
+            self.assertEqual(rest.video_check_problems(m), [])
+            self.assertEqual(rest.video_check_problems(manifest('facebook', 'video')), [])
+            self.assertEqual(rest.video_check_problems(manifest('linkedin', 'document', repo='alaskaaicarousels')), [])
+        self.assertEqual(self.seen, [(MEDIA.name, True)])
+
+    def test_dry_run_never_checks(self):
+        import sound_check
+        def boom(*a, **k):
+            raise AssertionError('a dry run must not run the checks')
+        with patch.object(rest, 'VIDEO_CHECKS', True), patch.object(sound_check, 'video_problems', boom), \
+                tempfile.TemporaryDirectory() as d:
+            m = manifest('facebook', 'video', repo='alaska-ai-weekly')
+            self.assertEqual(rest.upload(m, d, dry_run=True)['state'], 'DRY_RUN')
 
 
 if __name__ == '__main__':

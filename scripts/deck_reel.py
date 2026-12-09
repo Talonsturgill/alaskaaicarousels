@@ -31,9 +31,17 @@ What it does:
 - A VOICE (owner, December 5th, 2026: "idk why ur not using gemini tts and giving voice to the
   videos"). Every Reel is narrated by Gemini TTS through scripts/reel_voice.py, one line per
   slide from narration.json beside copy.json (or derived from the slides when there is none).
-  A slide holds at least as long as its line takes to say plus a breath. The music sits under
-  the voice: about 15 dB down, ducked further while a word is being spoken, and lifted for the
-  end card. --voice-only-out writes the same video with the voice and no music, for any
+  A slide holds at least as long as its line takes to say plus a breath. THE MIX (owner,
+  December 8th, 2026: "the music doesn't like really come in until the end, and like the voice
+  is clashing with the music"): the bed plays from the first frame (a track's quiet intro is
+  skipped), a sidechain keyed on the voice ducks it about 6 dB while a word is spoken, and it is
+  set so it sits 13.5 dB under the voice while the voice speaks (12 to 15 allowed), back up in
+  the pauses and 2 dB up for the end card. The voice runs through a high-pass at 80 Hz, a small
+  presence lift at 3 kHz and light compression. The sum is normalised in two passes to -14 LUFS
+  with the true peak under -1.5 dBTP.
+- SOUND CHECK AND MOTION CHECK. Every render is listened to by scripts/sound_check.py (with the
+  voice stem) and watched by scripts/motion_check.py before it gets a reel.json; any failure exits
+  non-zero, so it re-renders and never posts. The verdicts sit in <video>.checks.json. --voice-only-out writes the same video with the voice and no music, for any
   platform that must carry no music (Pinterest, owner, December 3rd, 2026). Every video has a
   Gemini voice (owner, December 6th, 2026): with no key or a failed voice, nothing renders, the
   script exits 3 and the run posts the photo slides in place of the Reel. Beside every Reel it
@@ -85,11 +93,20 @@ TRANSITION = 0.4
 END_CARD = 3.2
 LUFS = -14.0
 VOICE_LUFS = -16.0      # the voice stem before the final mix
-MUSIC_UNDER_LUFS = -31.0  # the music bed under a voice, before ducking
+MUSIC_UNDER_LUFS = -31.0  # retired December 8th, 2026; the bed is set by VOICE_OVER_MUSIC_TARGET
+BED_LUFS = -24.0        # the bed before ducking, the level it comes back to in the pauses
+VOICE_OVER_MUSIC_TARGET = 13.5   # dB the voice sits over the music while it speaks (owner, December 8th)
+VOICE_OVER_MUSIC_RANGE = (12.0, 15.0)
+TRUE_PEAK = -1.5
+VOICE_CHAIN = ("highpass=f=80,equalizer=f=3000:t=q:w=1.0:g=2.5,"
+               "acompressor=threshold=0.125:ratio=2.5:attack=8:release=120:makeup=1")
+BED_EVEN = "acompressor=threshold=0.1:ratio=2:attack=60:release=500:makeup=1"
+DUCK = "sidechaincompress=threshold=0.05:ratio=3:attack=15:release=400:knee=4:makeup=1"   # about 6 dB of ducking
 VO_LEAD = 0.45          # seconds after a slide lands before its line starts (the swipe is 0.4)
 VO_TAIL = 0.7           # seconds of air after the line before the next swipe begins
-END_LIFT_DB = 9.0       # the music comes up for the end card once the voice is done
-MIN_VOICE_OVER_MUSIC = 12.0
+END_LIFT_DB = 2.0       # the music comes up a touch for the end card (9 dB until December 8th, which
+                        # read as "the music doesn't like really come in until the end")
+MIN_VOICE_OVER_MUSIC = VOICE_OVER_MUSIC_RANGE[0]
 FOLLOW = ""  # retired December 3rd, 2026; --follow is accepted and ignored
 
 
@@ -372,6 +389,7 @@ def build(slides: list[Path], out: Path, copy: dict | None = None, track: dict |
           voice_only_out: Path | None = None) -> dict:
     if not slides:
         raise SystemExit("deck_reel: no slides given")
+    Path(str(out) + ".reel.json").unlink(missing_ok=True)   # a failed render leaves no passing facts
     for s in slides:
         if not s.is_file():
             raise SystemExit(f"deck_reel: {s} is missing")
@@ -435,12 +453,10 @@ def build(slides: list[Path], out: Path, copy: dict | None = None, track: dict |
         level = None
         if voice:
             mix, level = narrated_mix(t, bed, voice, starts, total, reading)
-            cmd += ["-i", str(mix)]
-            chain.append(f"[{a + 1}:a]anull[a]")
         else:
-            chain.append(f"[{a}:a]atrim=0:{total:.3f},asetpts=PTS-STARTPTS,aformat=channel_layouts=stereo,"
-                         f"afade=t=in:d=0.8,afade=t=out:st={max(total - 2.2, 0):.3f}:d=2.2,"
-                         f"loudnorm=I={LUFS}:TP=-1.5:LRA=11,aresample=48000[a]")
+            mix = music_mix(t, bed, total)
+        cmd += ["-i", str(mix)]
+        chain.append(f"[{a + 1}:a]anull[a]")
         cmd += ["-filter_complex", ";".join(chain), "-map", "[v]", "-map", "[a]",
                 "-t", f"{total:.3f}", "-c:v", "libx264", "-preset", "medium", "-crf", "18",
                 "-tune", "stillimage", "-pix_fmt", "yuv420p", "-r", str(FPS),
@@ -450,6 +466,16 @@ def build(slides: list[Path], out: Path, copy: dict | None = None, track: dict |
             run(["ffmpeg", "-y", "-v", "error", "-i", str(out), "-i", str(t / "voice_only.wav"),
                  "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
                  "-t", f"{total:.3f}", "-movflags", "+faststart", str(voice_only_out)])
+        checked = sound_and_motion(out, "slides", t / "voice.wav" if voice else None)
+        voice_only_check = None
+        if voice and voice_only_out:
+            # The music-free cut is checked on its own; a failure refuses that cut, not the Reel.
+            try:
+                sound_and_motion(voice_only_out, "slides", voice_only=True)
+                voice_only_check = "pass"
+            except SystemExit as exc:
+                voice_only_check = "fail: " + str(exc).split("\n", 1)[-1].strip()
+                print(f"deck_reel: the music-free cut {voice_only_out.name} may not post\n{exc}", file=sys.stderr)
     meta = probe(out)
     v = next(s for s in meta["streams"] if s["codec_type"] == "video")
     dur = float(meta["format"]["duration"])
@@ -464,13 +490,13 @@ def build(slides: list[Path], out: Path, copy: dict | None = None, track: dict |
              "narration": [v.get("line", "") for v in voice] if voice else [],
              "heard": [v.get("heard") for v in voice] if voice else [],
              "voice_seconds": round(sum(v.get("seconds", 0.0) for v in voice), 2) if voice else 0.0}
+    facts.update(checked)
     if level:
         facts.update(level)
-        if level["voice_over_music_db"] < MIN_VOICE_OVER_MUSIC:
-            raise SystemExit(f"deck_reel: the music sits only {level['voice_over_music_db']} dB under the voice, "
-                             f"want at least {MIN_VOICE_OVER_MUSIC:.0f}")
+        mix_problem(level)
     if voice and voice_only_out:
         facts["voice_only_path"] = str(voice_only_out)
+        facts["voice_only_check"] = voice_only_check
     if (v["width"], v["height"]) != (W, H):
         raise SystemExit(f"deck_reel: rendered {v['width']}x{v['height']}, not {W}x{H}")
     if dur > MAX_SECONDS + 0.3:
@@ -482,6 +508,14 @@ def build(slides: list[Path], out: Path, copy: dict | None = None, track: dict |
     if loud is None or loud < LUFS - 4:
         raise SystemExit(f"deck_reel: music measured {loud} LUFS, too quiet to hear")
     return facts
+
+
+def mix_problem(level: dict) -> None:
+    """The music under the voice sits VOICE_OVER_MUSIC_RANGE dB down while it speaks, or no Reel."""
+    lo, hi = VOICE_OVER_MUSIC_RANGE
+    if not lo <= level["voice_over_music_db"] <= hi:
+        raise SystemExit(f"deck_reel: the music sits {level['voice_over_music_db']} dB under the voice while it "
+                         f"speaks, want {lo:.0f} to {hi:.0f}")
 
 
 def to_level(src: Path, dst: Path, lufs: float, limit: bool = False) -> None:
@@ -504,6 +538,7 @@ def build_film(film: Path, out: Path, starts: list[float], track: dict, voice: l
     "very like slideshowy, instead of like illustrative")."""
     if not film.is_file():
         raise SystemExit(f"deck_reel: {film} is missing")
+    Path(str(out) + ".reel.json").unlink(missing_ok=True)   # a failed render leaves no passing facts
     meta = probe(film)
     v = next(s for s in meta["streams"] if s["codec_type"] == "video")
     if (v["width"], v["height"]) != (W, H):
@@ -532,6 +567,7 @@ def build_film(film: Path, out: Path, starts: list[float], track: dict, voice: l
         run(["ffmpeg", "-y", "-v", "error", "-i", str(film), "-i", str(mix), "-map", "0:v", "-map", "1:a",
              "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-t", f"{total:.3f}",
              "-movflags", "+faststart", str(out)])
+        checked = sound_and_motion(out, "film", t / "voice.wav")
     meta = probe(out)
     dur = float(meta["format"]["duration"])
     facts = {"path": str(out), "seconds": round(dur, 2), "width": W, "height": H, "film": str(film),
@@ -544,9 +580,8 @@ def build_film(film: Path, out: Path, starts: list[float], track: dict, voice: l
              "narration": [x.get("line", "") for x in voice], "heard": [x.get("heard") for x in voice],
              "voice_seconds": round(sum(x.get("seconds", 0.0) for x in voice), 2)}
     facts.update(level)
-    if level["voice_over_music_db"] < MIN_VOICE_OVER_MUSIC:
-        raise SystemExit(f"deck_reel: the music sits only {level['voice_over_music_db']} dB under the voice, "
-                         f"want at least {MIN_VOICE_OVER_MUSIC:.0f}")
+    facts.update(checked)
+    mix_problem(level)
     if dur > MAX_SECONDS + 0.3:
         raise SystemExit(f"deck_reel: rendered {dur:.1f}s, over the {MAX_SECONDS:.0f}s cap")
     if not facts["audio"]:
@@ -558,10 +593,67 @@ def build_film(film: Path, out: Path, starts: list[float], track: dict, voice: l
     return facts
 
 
+def loudnorm_2pass(src: Path, dst: Path, lufs: float = LUFS, tp: float = TRUE_PEAK) -> dict:
+    """Two-pass EBU R128 normalisation (owner, December 8th, 2026): measure, then apply the measured
+    values in linear mode so the mix keeps its shape and lands on lufs with a true peak under tp."""
+    first = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(src), "-af",
+                            f"loudnorm=I={lufs}:TP={tp}:LRA=11:print_format=json", "-f", "null", "-"],
+                           capture_output=True, text=True)
+    m = re.search(r"\{[^{}]*\"input_i\"[^{}]*\}", first.stderr)
+    if not m:
+        raise SystemExit("deck_reel: loudnorm could not measure the mix")
+    got = json.loads(m.group(0))
+    chain = (f"loudnorm=I={lufs}:TP={tp}:LRA=11:measured_I={got['input_i']}:measured_TP={got['input_tp']}:"
+             f"measured_LRA={got['input_lra']}:measured_thresh={got['input_thresh']}:"
+             f"offset={got['target_offset']}:linear=true:print_format=summary,aresample=48000")
+    run(["ffmpeg", "-y", "-v", "error", "-i", str(src), "-af", chain, "-c:a", "pcm_s16le", str(dst)])
+    return got
+
+
+def bed_offset(bed: Path, limit: float = 20.0) -> float:
+    """Seconds to skip at the head of a track so the bed is there from the first frame: the first
+    moment its momentary loudness comes within 6 dB of the track's median. Some library tracks
+    open on a near-silent swell, which is half of how the music read as coming in at the end."""
+    import numpy as np
+    import sound_check
+    x = sound_check.decode(bed)
+    if not len(x):
+        return 0.0
+    head = x[: int((limit + 30.0) * sound_check.RATE)]
+    t, mom = sound_check.momentary(sound_check.power(sound_check.kweight(head)))
+    audible = mom[mom > -70]
+    if not len(audible):
+        return 0.0
+    want = float(np.median(audible)) - 6.0
+    hit = np.nonzero(mom >= want)[0]
+    start = float(t[hit[0]]) - 0.4 if len(hit) else 0.0
+    return round(min(max(start, 0.0), limit), 2)
+
+
+def voice_music_levels(voice_wav: Path, music_wav: Path, spans: list) -> dict:
+    """K-weighted loudness of the voice and of the music while the voice speaks, and of the music
+    in the pauses, from the stems themselves (no estimation)."""
+    import sound_check as sc
+    v, mu = sc.decode(voice_wav), sc.decode(music_wav)
+    n = min(len(v), len(mu))
+    v, mu = v[:n], mu[:n]
+    speaking = sc._mask(spans, n)
+    pauses = ~sc._mask(spans, n, pad=0.4)
+    pv, pm = sc.power(sc.kweight(v)), sc.power(sc.kweight(mu))
+    pm_pause = pm[pauses]
+    return {"voice_lufs": sc.lufs_of(pv[speaking]), "music_under_voice_lufs": sc.lufs_of(pm[speaking]),
+            "music_in_pauses_lufs": sc.lufs_of(pm_pause) if len(pm_pause) > sc.RATE // 2 else None}
+
+
 def narrated_mix(t: Path, bed: Path, voice: list[dict], starts: list[float], total: float,
                  reading: float) -> tuple[Path, dict]:
-    """The voice laid on each slide, the music under it (ducked while words are spoken, lifted for
-    the end card), mixed to -14 LUFS. Writes voice_only.wav too. Returns (mix, levels)."""
+    """The voice laid on each slide or scene, the music under it from the first frame, ducked under
+    the voice by a sidechain keyed on the voice and back up in the pauses and on the end card, the
+    sum normalised in two passes to -14 LUFS with the true peak under -1.5 dBTP (owner, December 8th,
+    2026: "the music doesn't like really come in until the end, and like the voice is clashing with
+    the music"). Writes voice_only.wav and voice.wav (the stem sound_check.py listens with) too.
+    Returns (mix, levels)."""
+    import sound_check
     clips = [(v["path"], starts[i] + VO_LEAD) for i, v in enumerate(voice) if v.get("path")]
     cmd = ["ffmpeg", "-y", "-v", "error"]
     for path, _ in clips:
@@ -571,33 +663,75 @@ def narrated_mix(t: Path, bed: Path, voice: list[dict], starts: list[float], tot
         ms = int(round(at * 1000))
         parts.append(f"[{k}:a]aresample=48000,aformat=channel_layouts=stereo,adelay={ms}|{ms}[c{k}]")
     parts.append("".join(f"[c{k}]" for k in range(len(clips))) +
-                 f"amix=inputs={len(clips)}:normalize=0:dropout_transition=0,apad=whole_dur={total:.3f},"
-                 f"atrim=0:{total:.3f}[v]")
+                 f"amix=inputs={len(clips)}:normalize=0:dropout_transition=0,{VOICE_CHAIN},"
+                 f"apad=whole_dur={total:.3f},atrim=0:{total:.3f}[v]")
     raw = t / "voice_raw.wav"
     run(cmd + ["-filter_complex", ";".join(parts), "-map", "[v]", "-c:a", "pcm_f32le", str(raw)])
     voice_wav = t / "voice.wav"
     to_level(raw, voice_wav, VOICE_LUFS)
-    music_wav = t / "music_under.wav"
-    run(["ffmpeg", "-y", "-v", "error", "-i", str(bed), "-i", str(voice_wav), "-filter_complex",
-         f"[0:a]atrim=0:{total:.3f},asetpts=PTS-STARTPTS,aformat=channel_layouts=stereo,"
-         f"afade=t=in:d=0.8,loudnorm=I={MUSIC_UNDER_LUFS}:TP=-8:LRA=11,aresample=48000[m];"
-         f"[m][1:a]sidechaincompress=threshold=0.02:ratio=5:attack=20:release=450:makeup=1[d];"
+    spans = sound_check.voiced_spans(sound_check.decode(voice_wav))
+    skip = bed_offset(bed)
+    ducked = t / "music_ducked.wav"
+    run(["ffmpeg", "-y", "-v", "error", "-ss", f"{skip:.3f}", "-stream_loop", "-1", "-i", str(bed), "-i", str(voice_wav), "-filter_complex",
+         f"[0:a]atrim=0:{total:.3f},asetpts=PTS-STARTPTS,aformat=channel_layouts=stereo,aresample=48000,"
+         f"{BED_EVEN},apad=whole_dur={total:.3f},atrim=0:{total:.3f}[m0];"
+         f"[m0]loudnorm=I={BED_LUFS}:TP=-6:LRA=7,aresample=48000[m];"
+         f"[m][1:a]{DUCK}[d];"
          f"[d]volume=volume={END_LIFT_DB}dB:enable='gte(t\\,{reading + 0.3:.3f})',"
-         f"afade=t=out:st={max(total - 2.2, 0):.3f}:d=2.2[o]",
-         "-map", "[o]", "-c:a", "pcm_s16le", str(music_wav)])
+         f"afade=t=in:d=0.05,afade=t=out:st={max(total - 2.2, 0):.3f}:d=2.2[o]",
+         "-map", "[o]", "-c:a", "pcm_f32le", str(ducked)])
+    # Set the bed so the voice sits VOICE_OVER_MUSIC_TARGET dB over it while it speaks, measured.
+    before = voice_music_levels(voice_wav, ducked, spans)
+    gain = (before["voice_lufs"] - before["music_under_voice_lufs"]) - VOICE_OVER_MUSIC_TARGET
+    music_wav = t / "music_under.wav"
+    run(["ffmpeg", "-y", "-v", "error", "-i", str(ducked), "-af", f"volume={gain:.2f}dB",
+         "-c:a", "pcm_f32le", str(music_wav)])
+    level = voice_music_levels(voice_wav, music_wav, spans)
     summed = t / "mix_raw.wav"
     run(["ffmpeg", "-y", "-v", "error", "-i", str(voice_wav), "-i", str(music_wav), "-filter_complex",
          "[0:a][1:a]amix=inputs=2:normalize=0:duration=first[x]", "-map", "[x]", "-c:a", "pcm_f32le", str(summed)])
     mix = t / "mix.wav"
-    to_level(summed, mix, LUFS, limit=True)
-    to_level(voice_wav, t / "voice_only.wav", LUFS, limit=True)
-    v_lufs = loudness(voice_wav)
-    under = t / "music_reading.wav"
-    run(["ffmpeg", "-y", "-v", "error", "-i", str(music_wav), "-af", f"atrim=0:{reading:.3f}",
-         "-c:a", "pcm_s16le", str(under)])
-    m_lufs = loudness(under)
-    gap = round(v_lufs - m_lufs, 1) if v_lufs is not None and m_lufs is not None else 0.0
-    return mix, {"voice_lufs": v_lufs, "music_under_voice_lufs": m_lufs, "voice_over_music_db": gap}
+    loudnorm_2pass(summed, mix)
+    loudnorm_2pass(voice_wav, t / "voice_only.wav")
+    gap = round(level["voice_lufs"] - level["music_under_voice_lufs"], 1)
+    level.update({"voice_over_music_db": gap, "bed_offset_seconds": skip,
+                  "duck_db": (round(level["music_in_pauses_lufs"] - level["music_under_voice_lufs"], 1)
+                              if level["music_in_pauses_lufs"] is not None else None),
+                  "voiced": spans})
+    return mix, level
+
+
+def music_mix(t: Path, bed: Path, total: float) -> Path:
+    """The music alone (previews with --no-voice): there from the first frame, two-pass to -14 LUFS."""
+    skip = bed_offset(bed)
+    raw = t / "music_only_raw.wav"
+    run(["ffmpeg", "-y", "-v", "error", "-ss", f"{skip:.3f}", "-stream_loop", "-1", "-i", str(bed), "-af",
+         f"atrim=0:{total:.3f},asetpts=PTS-STARTPTS,aformat=channel_layouts=stereo,aresample=48000,{BED_EVEN},"
+         f"apad=whole_dur={total:.3f},atrim=0:{total:.3f},afade=t=in:d=0.05,"
+         f"afade=t=out:st={max(total - 2.2, 0):.3f}:d=2.2", "-c:a", "pcm_f32le", str(raw)])
+    out = t / "music_only.wav"
+    loudnorm_2pass(raw, out)
+    return out
+
+
+def sound_and_motion(video: Path, kind: str, voice_stem: Path | None = None,
+                     voice_only: bool = False) -> dict:
+    """Listen to and watch the render before anything may post it (owner, December 8th, 2026: "all I
+    want is for you to watch and listen to the video before it goes out and make sure it's good").
+    Records both verdicts in <video>.checks.json and raises on any failure, so a failed render exits
+    non-zero and never gets a reel.json."""
+    import motion_check
+    import sound_check
+    s = sound_check.check(video, voice=voice_stem, voice_only=voice_only, record_it=True)
+    m = motion_check.check(video, kind, sheet=None, record=True)
+    problems = [f"sound: {x}" for x in s["failures"]] + [f"motion: {x}" for x in m["failures"]]
+    if problems:
+        raise SystemExit(f"deck_reel: {video.name} failed its sound and motion check, so it must be re-rendered, "
+                         f"never posted:\n  " + "\n  ".join(problems))
+    return {"sound_check": "pass", "motion_check": "pass", "contact_sheet": m.get("contact_sheet", ""),
+            "motion": m["measurements"], "sound": {k: s["measurements"].get(k) for k in
+                                                  ("integrated_lufs", "true_peak_dbtp", "first_second_lufs",
+                                                   "longest_silence_seconds", "bed_jump_db", "voice_over_music_db")}}
 
 
 def loudness(path: Path) -> float | None:
@@ -652,6 +786,13 @@ def selftest() -> int:
         results.append((abs(float(vo_only["format"]["duration"]) - nf["seconds"]) < 0.3
                         and any(x["codec_type"] == "audio" for x in vo_only["streams"]),
                         "the voice-only copy matches the Reel's length"))
+        results.append((str(nf.get("voice_only_check", "")).startswith("fail") and "silence" in nf["voice_only_check"],
+                        "a music-free cut with a silent slide fails its own sound check and may not post"))
+        results.append((nf["sound_check"] == "pass" and nf["motion_check"] == "pass"
+                        and VOICE_OVER_MUSIC_RANGE[0] <= nf["voice_over_music_db"] <= VOICE_OVER_MUSIC_RANGE[1]
+                        and (nf.get("duck_db") or 0) >= 3 and nf["voiced"],
+                        f"the narrated Reel passes sound_check and motion_check: music {nf['voice_over_music_db']} dB "
+                        f"under the voice, ducked {nf.get('duck_db')} dB, back up in the pauses"))
         results.append((nf["voice"].startswith("Sulafat") and nf["narration"][2] == "",
                         f"the facts name the voice ({nf['voice']}) and keep a silent slide silent"))
         side = write_facts(t / "reel_vo.mp4", nf)
@@ -726,9 +867,11 @@ def selftest() -> int:
                         and abs(lf["lufs"] - LUFS) < 2.5,
                         f"a 12s Lyria beat loops under a {lf['seconds']}s Reel without cutting out ({lf['lufs']} LUFS)"))
         # --film: an illustrated film keeps its own picture and gets the voice at each scene's start.
-        silent = t / "film.mp4"
+        import motion_check
+        still = t / "still_film.mp4"
         run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", f"color=c=navy:s={W}x{H}:r={FPS}:d=9",
-             "-c:v", "libx264", "-pix_fmt", "yuv420p", str(silent)])
+             "-c:v", "libx264", "-pix_fmt", "yuv420p", str(still)])
+        silent = motion_check.make_test_film(t / "film.mp4", shots=3, seconds=3.0, size=(W, H), fps=FPS)
         lines = []
         for i, sec in enumerate((2.2, 2.6)):
             w = t / f"line{i}.wav"
@@ -740,6 +883,12 @@ def selftest() -> int:
             cramped = False
         except SystemExit:
             cramped = True
+        try:
+            build_film(still, t / "still_out.mp4", [0.5, 4.0], local, lines)
+            refused = False
+        except SystemExit as exc:
+            refused = "motion:" in str(exc) and not Path(str(t / "still_out.mp4") + ".reel.json").exists()
+        results.append((refused, "a still picture with a voice and music is refused as a film and gets no reel.json"))
         ff = build_film(silent, t / "film_out.mp4", [0.5, 4.0], local, lines)
         square_cut(t / "film_out.mp4", t / "film_sq.mp4")
         sq = next(x for x in probe(t / "film_sq.mp4")["streams"] if x["codec_type"] == "video")
@@ -827,7 +976,7 @@ def main() -> int:
                   each=a.each, first=a.first, voice=voice, voice_note=note,
                   narration_source=source, voice_only_out=a.voice_only_out)
     write_facts(a.out, facts)
-    if a.voice_only_out and facts.get("voice_only_path"):
+    if a.voice_only_out and facts.get("voice_only_path") and facts.get("voice_only_check") == "pass":
         write_facts(a.voice_only_out, dict(facts, path=str(a.voice_only_out), music=""))
     print(json.dumps(facts))
     return 0
