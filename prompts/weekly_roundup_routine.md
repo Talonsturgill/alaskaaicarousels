@@ -153,10 +153,17 @@ the owner's copy rules. Write the LinkedIn caption to `out/roundup/<edition>/cap
 until it passes, as the daily routine's Phase 6 does. No caption carries a follow line
 (owner, December 3rd, 2026).
 
-- **Instagram, Facebook and YouTube** get the Reel:
-  `python3 scripts/deck_reel.py --out out/roundup/<edition>/reel.mp4 --copy roundups/<edition>/copy.json --edition <edition> out/roundup/<edition>/render/slide-*.png`.
-  Write `roundups/<edition>/narration.json` first, exactly as THE VOICE in the daily routine
-  says (one spoken line per slide, the cover line names the week and opens with the count), so the Reel is narrated by
+- **Instagram, Facebook and YouTube** get the Reel, which from December 9th, 2026 is a planned,
+  coded film made through the director's room, never the slides swiped on a timer (owner,
+  December 8th, "I need a bullshit slideshow to never be made"). Open the room with
+  `python3 scripts/director_room.py init <edition> --lane roundup` when Phase 2 is written, so
+  the edit loop can finish the same night, and follow THE DIRECTOR'S ROOM AND THE EDIT LOOP at the
+  top of the daily routine. The voice is locked first, then the plan and the room, the render
+  only after `approved`, and `cut` until it passes. Voice and mix the approved film with
+  `python3 scripts/deck_reel.py --film <film_silent.mp4> --starts <seconds> --out out/roundup/<edition>/reel.mp4 --copy roundups/<edition>/copy.json --lane roundup --edition <edition>`.
+  The helper refuses a video with no passing verdict for its SHA-256, and a blocked film is rebuilt
+  the same night, never skipped. Write `roundups/<edition>/narration.json` first, exactly as THE VOICE in the daily routine
+  says (one spoken line per scene, the first line names the week and opens with the count), so the Reel is narrated by
   the Gemini voice. Never pass `--music` or `--track`; deck_reel.py picks a fresh track that differs from the previous Reel. Put the music credit it prints where that section puts the deck Reel's
   credit. The Instagram and Facebook captions open with the week in one line that leads with the
   count ("Five things moved in Alaska AI this week") and list each move in one short line, the

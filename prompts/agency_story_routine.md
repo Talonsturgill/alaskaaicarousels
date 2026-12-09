@@ -207,11 +207,18 @@ Follow the daily routine's DAILY SOCIAL DELIVERY section in full, with these dif
   (`slide-NN.webp`, `carousel.pdf`) plus the JPEGs from step 1 of Phase 4. Verify their SHA-256
   against what you upload.
 - LinkedIn gets the PDF document with the tagged caption and the subscribe comment
-  (`?c=li`). TikTok gets the photo carousel. Instagram, Facebook and YouTube get the deck Reel from
-  `scripts/deck_reel.py` built from the shipped slides with `--copy out/agency/<edition>/copy.json`
-  (music, reading pace and the end card credit come with it; never pass `--music`, `--track` or
-  `--follow`). Write `out/agency/<edition>/narration.json` first, exactly as THE VOICE in the
-  daily routine says, so the Reel is narrated by the Gemini voice. X gets ONE post, never a thread
+  (`?c=li`). TikTok gets the photo carousel. Instagram, Facebook and YouTube get the story's Reel,
+  which from December 9th, 2026 is a planned, coded film made through the director's room, never
+  the slides swiped on a timer (owner, December 8th, "I need a bullshit slideshow to never be
+  made"). Open the room with `python3 scripts/director_room.py init <edition> --lane agency` as soon
+  as Phase 2's claims are in, so the edit loop can finish the same day, and follow THE DIRECTOR'S
+  ROOM AND THE EDIT LOOP at the top of the daily routine. The voice is locked first, then the plan
+  and the room, the render only after `approved`, and `cut` until it passes. Write `out/agency/<edition>/narration.json` exactly
+  as THE VOICE in the daily routine says and voice and mix the film with `scripts/deck_reel.py
+  --film ... --copy out/agency/<edition>/copy.json --lane agency --edition <edition>` (music,
+  the end card credit and the Gemini voice come with it, and never pass `--music`, `--track` or
+  `--follow`). The helper refuses a video with no passing verdict for its SHA-256. A blocked film is
+  rebuilt the same day, never skipped and never swapped for slides because it scored low. X gets ONE post, never a thread
   (owner, December 2nd, 2026): the cover and the next three slides, four images at most. The
   helper refuses more than 4 images and any `x_thread_image_layout` on Alaska X. Threads, Bluesky, Pinterest, Telegram and
   Discord post when the connected check says `CONNECTED`. No Stories.

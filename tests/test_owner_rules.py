@@ -1,0 +1,511 @@
+#!/usr/bin/env python3
+"""Every owner rule in config/owner_rules.json, replayed against the check that enforces it.
+
+The owner, December 8th, 2026: "If I have to literally watch every single video and walk you
+through all the fixes... what is the really the purpose of you?" So each rule he set is proved in
+code. Each test below replays the failure that prompted a rule as a fixture (media synthesized with
+ffmpeg and numpy, or the real render when it is on this machine) and asserts the gate now blocks
+it, then asserts a good example passes. Hermetic: no network, no paid call, nothing posted.
+
+Run:  python3 tests/test_owner_rules.py
+Optional local replays of real renders: set OWNER_RULES_REPLAY_DIR to a checkout whose out/ holds
+recut/2026-12-07-velocity-2/reel.mp4 (the Nail Ridge still Reel). Without it, that replay is skipped
+and the synthesized fixture still runs.
+"""
+from __future__ import annotations
+
+import copy
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from unittest import mock
+
+REPO = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(REPO / "scripts"))
+
+import numpy as np  # noqa: E402
+
+import caption_gate  # noqa: E402
+import director_room  # noqa: E402
+import format_mix  # noqa: E402
+import human_pace  # noqa: E402
+import mcp_publish_guard  # noqa: E402
+import motion_check  # noqa: E402
+import music_log  # noqa: E402
+import paid_outputs  # noqa: E402
+import reel_voice  # noqa: E402
+import scene_plan  # noqa: E402
+import sound_check  # noqa: E402
+import story_guard  # noqa: E402
+import upload_post_rest  # noqa: E402
+import voice_mode  # noqa: E402
+import word_ban  # noqa: E402
+
+RULES = json.loads((REPO / "config" / "owner_rules.json").read_text())["rules"]
+TMP: Path | None = None
+MEDIA: dict[str, Path] = {}
+
+# A full LinkedIn post that clears every caption rule (the Kodiak records post, December 7th).
+FULL_LI = ("$40 an hour is the Kodiak Island Borough rate for public records research, with the first five "
+           "hours free each month. " * 3 + "\n\n" +
+           "A deputy clerk said many requests lately look AI generated. Public testimony is set for December "
+           "17th and the Assembly voted 4 to 0 to introduce it. " * 2).strip()
+SHORT = "$40 an hour for Kodiak records research"
+
+
+def blocks(platform, text, **kw):
+    kw.setdefault("kind", "video")
+    return caption_gate.review(platform, text, rewrite=False, **kw).blocks
+
+
+def setUpModule():
+    """Build every media fixture once."""
+    global TMP
+    if not shutil.which("ffmpeg"):
+        raise unittest.SkipTest("ffmpeg is needed for the media fixtures")
+    TMP = Path(tempfile.mkdtemp(prefix="owner_rules_"))
+    t, music, voice, lines = sound_check._parts()
+    secs = len(t) / sound_check.RATE
+
+    def mix(name, **kw):
+        x, v = sound_check._mix(t, music, voice, lines, **kw)
+        sound_check._wav(TMP / f"{name}.wav", x)
+        sound_check._wav(TMP / f"{name}_voice.wav", v)
+        sound_check._mux(TMP / f"{name}.wav", TMP / f"{name}.mp4", secs)
+        MEDIA[name] = TMP / f"{name}.mp4"
+        MEDIA[name + "_voice"] = TMP / f"{name}_voice.wav"
+    mix("good")
+    mix("buried", under=28.0)          # Petersburg, measured 26 to 30.5 dB under the voice
+    mix("lateband", music_gain_early=-30.0)
+    mix("late", lead=1.6)
+
+    w, h, fps = 270, 480, 10
+    rng = np.random.default_rng(7)
+    still = motion_check._still(rng, w, h)
+
+    def push():                        # one painting under a slow push, then a card: Nail Ridge
+        for i in range(20 * fps):
+            yield motion_check._zoom(still, 1.0 + 0.25 * i / (20 * fps))
+        for _ in range(3 * fps):
+            yield np.full((h, w), 30.0)
+    motion_check._write(push(), TMP / "still_push.mp4", w, h, fps)
+
+    def slides():                      # five slides held on a timer
+        for k in range(5):
+            s = motion_check._still(np.random.default_rng(40 + k), w, h)
+            for _ in range(4 * fps):
+                yield s
+    motion_check._write(slides(), TMP / "slides.mp4", w, h, fps)
+    motion_check.make_test_film(TMP / "film_silent.mp4")
+    for name, pic in (("still_voice", "still_push.mp4"), ("film", "film_silent.mp4")):
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(TMP / pic), "-i", str(TMP / "good.wav"),
+                        "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-shortest",
+                        str(TMP / f"{name}.mp4")], check=True)
+        MEDIA[name] = TMP / f"{name}.mp4"
+    MEDIA["still_push"] = TMP / "still_push.mp4"
+    MEDIA["slides"] = TMP / "slides.mp4"
+
+
+def tearDownModule():
+    if TMP:
+        shutil.rmtree(TMP, ignore_errors=True)
+
+
+def fresh_copy(name: str) -> Path:
+    """A copy with no sidecar, so every check runs from scratch on the bytes."""
+    d = Path(tempfile.mkdtemp(dir=TMP))
+    out = d / MEDIA[name].name
+    shutil.copy(MEDIA[name], out)
+    return out
+
+
+def replay(rel: str) -> Path | None:
+    for base in (os.environ.get("OWNER_RULES_REPLAY_DIR"), str(REPO)):
+        if base and (Path(base) / "out" / rel).is_file():
+            return Path(base) / "out" / rel
+    return None
+
+
+def timing_and_plan():
+    timing = scene_plan.lock_voice(scene_plan.TEST_NARRATION, scene_plan.TEST_TAKES, locked_utc="2026-12-09T00:00:00Z")
+    return timing, scene_plan.example(timing)
+
+
+def hard_ids(report) -> set[str]:
+    return {h.split()[0].rstrip(":") for h in report.hard}
+
+
+class Fakes:
+    """Measured checks stubbed for the room tests; the media tests above run the real ones."""
+    ok = {"sound": lambda v, stem=None, voice_only=False: {"failures": []},
+          "motion": lambda v: {"failures": []},
+          "duration": lambda v: 5.45,
+          "transcript": lambda v, d: (" ".join(scene_plan.TEST_NARRATION["lines"]), "test")}
+
+
+def room_to_render(root: Path, edition: str) -> dict:
+    """Drive one edition through the room to an approved plan, as the agents would."""
+    st = director_room.init(edition, "velocity", root)
+    brief = {"proposition": "A deck camera now counts the catch.", "viewer": "Alaskans on Instagram",
+             "payoff_frame": "Two tallies side by side.", "mandatories": [], "target_runtime_s": 20,
+             "claims": [{"id": "c1", "text": "90,000 tons", "source_url": "https://example.org/a",
+                         "quote": "ninety thousand tons"}],
+             "fact_check": {"by": "fact-checker", "signed": ["c1"], "open_flags": []}}
+    assert not director_room.submit_brief(st, brief, root)
+    beats = {"payoff_frame": "Two tallies.", "beats": [
+        {"beat_id": f"b{i}", "summary": "One cause.", "traces_to": "the count", "link_to_next": lk}
+        for i, lk in enumerate(["THEREFORE", "BUT", "BUT", "THEREFORE", "END"], 1)]}
+    assert not director_room.submit_beats(st, beats, root)
+    lines = scene_plan.TEST_NARRATION["lines"]
+    nar = dict(scene_plan.TEST_NARRATION, hook_options=[lines[0], "Ninety thousand tons a season.",
+                                                        "Ninety thousand tons, one deck camera."])
+    assert not director_room.submit_voice(st, nar, scene_plan.TEST_TAKES, root=root)
+    plan = scene_plan.example(director_room.timing_of(st, root))
+    assert not director_room.submit_plan(st, plan, root)
+    vid = root / "animatic.mp4"
+    vid.write_bytes(b"animatic")
+    assert not director_room.submit_animatic(st, vid, root=root, checks=Fakes.ok)
+    note = {"id": "n1", "rubric": "H3", "where": "s1-a t=0.8s", "note": "Stake is late.", "evidence": "frame 45 is sky"}
+    for role in director_room.ROLES:
+        director_room.submit_notes(st, role, {"agent": role, "premortem": "It flopped at second two.",
+                                              "notes": [note] if role == "critic-craft" else []}, root)
+    assert not director_room.submit_debate(st, {
+        "moderator": "room-moderator", "director": "director", "decision_log": ["kept the stake at 0.8s"],
+        "merged": [{"note_ids": ["critic-craft:n1"], "response": "reject", "reason": "it lands at 0.8s"}]}, root)
+    res = director_room.submit_score(st, director_room._good_score("plan"), root)
+    director_room.save(st, root)
+    assert res["pass"], res
+    return st
+
+
+class OwnerRules(unittest.TestCase):
+
+    # ------------------------------------------------------------------ the registry itself
+
+    def test_registry_and_tests_match_one_to_one(self):
+        ids = [r["id"] for r in RULES]
+        self.assertEqual(len(ids), len(set(ids)), "duplicate rule ids")
+        tests = sorted(n for n in dir(self) if n.startswith("test_") and n != "test_registry_and_tests_match_one_to_one")
+        named = sorted(r["test"] for r in RULES)
+        self.assertEqual(named, tests, "every rule names its test here, and every test here is a rule")
+        for r in RULES:
+            self.assertTrue(r["words"] or r["basis"], f"{r['id']} carries the owner's words or the basis")
+            self.assertRegex(r["date"], r"^\d{4}-\d{2}-\d{2}$")
+            self.assertTrue(r["check"], f"{r['id']} names the check that enforces it")
+            for c in r["check"]:
+                self.assertTrue((REPO / c.split()[0].rstrip(",")).exists(), f"{r['id']}: {c} is not in the repo")
+
+    # ------------------------------------------------------------------ video, sound and picture
+
+    def test_petersburg_sound_clash(self):
+        r = sound_check.check(MEDIA["buried"], voice=MEDIA["buried_voice"], record_it=False)
+        self.assertEqual(r["verdict"], "fail")
+        self.assertTrue(any("buried" in f for f in r["failures"]), r["failures"])
+        lo, hi = sound_check.VOICE_OVER_MUSIC
+        for measured in (26.2, 30.5):   # what the Petersburg film measured, December 8th
+            self.assertGreater(measured, hi)
+        good = sound_check.check(MEDIA["good"], voice=MEDIA["good_voice"], record_it=False)
+        self.assertEqual(good["verdict"], "pass", good["failures"])
+        self.assertTrue(lo <= good["measurements"]["voice_over_music_db"] <= hi)
+
+    def test_late_music(self):
+        r = sound_check.check(MEDIA["lateband"], voice=MEDIA["lateband_voice"], record_it=False)
+        self.assertTrue(any("only comes in at the end" in f for f in r["failures"]), r["failures"])
+        r = sound_check.check(MEDIA["late"], record_it=False)
+        self.assertTrue(any("from the start" in f for f in r["failures"]), r["failures"])
+        timing, plan = timing_and_plan()
+        late = copy.deepcopy(plan)
+        late["music"]["in_at_frame"] = 45
+        self.assertIn("A2", hard_ids(scene_plan.validate(late, timing)))
+        self.assertTrue(scene_plan.validate(plan, timing).ok)
+
+    def test_still_with_voice(self):
+        r = motion_check.check(MEDIA["still_voice"], "film", sheet=False, record=False)
+        self.assertEqual(r["verdict"], "fail")
+        self.assertTrue(any("still picture" in f for f in r["failures"]), r["failures"])
+        real = replay("recut/2026-12-07-velocity-2/reel.mp4")
+        if real:
+            rr = motion_check.check(real, "film", sheet=False, record=False)
+            self.assertEqual(rr["verdict"], "fail", "the real Nail Ridge Reel must fail")
+        good = motion_check.check(MEDIA["film"], "film", sheet=False, record=False)
+        self.assertEqual(good["verdict"], "pass", good["failures"])
+
+    def test_no_slideshow(self):
+        for kind in ("slides", "auto", "film"):
+            r = motion_check.check(MEDIA["slides"], kind, sheet=False, record=False)
+            self.assertEqual((r["verdict"], r["kind"]), ("fail", "film"), f"asked as {kind}")
+        timing, plan = timing_and_plan()
+        shot = plan["beats"][0]["lines"][0]["shots"][0]
+        zoom = copy.deepcopy(plan)
+        zoom["beats"][0]["lines"][0]["shots"][0]["action"] = dict(shot["action"], who="camera", verb="zooms in")
+        self.assertIn("SLIDESHOW", hard_ids(scene_plan.validate(zoom, timing)))
+        timer = copy.deepcopy(plan)
+        timer["beats"][0]["lines"][0]["shots"][1]["characters"][0]["then_at"] = 0.55
+        self.assertIn("C4", hard_ids(scene_plan.validate(timer, timing)))
+        same = copy.deepcopy(plan)
+        for _, s in scene_plan.shots_of(same)[:3]:
+            s["camera"]["angle"] = "wide"
+        self.assertIn("R4", hard_ids(scene_plan.validate(same, timing)))
+        self.assertTrue(scene_plan.validate(plan, timing).ok)
+
+    def test_characters_act_the_words(self):
+        timing, plan = timing_and_plan()
+        for verb in ("slides in", "appears"):
+            bad = copy.deepcopy(plan)
+            bad["beats"][0]["lines"][0]["shots"][1]["characters"][0]["verb"] = verb
+            self.assertIn("C1", hard_ids(scene_plan.validate(bad, timing)), verb)
+        elsewhere = copy.deepcopy(plan)
+        elsewhere["beats"][0]["lines"][0]["shots"][1]["characters"][0]["acts_on_words"] = "by hand"
+        self.assertIn("C2", hard_ids(scene_plan.validate(elsewhere, timing)))
+        side = copy.deepcopy(plan)
+        side["beats"][0]["lines"][0]["shots"][1]["characters"][0]["entrance"] = "slide-left"
+        self.assertIn("C3", hard_ids(scene_plan.validate(side, timing)))
+        echo = copy.deepcopy(plan)
+        echo["beats"][0]["lines"][0]["shots"][0]["what_it_adds_beyond_the_words"] = "Salmon."
+        self.assertIn("P5", hard_ids(scene_plan.validate(echo, timing)))
+        self.assertTrue(scene_plan.validate(plan, timing).ok)
+
+    def test_room_before_render(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            st = director_room.init("2026-12-09-rule", "velocity", root)
+            self.assertTrue(director_room.approved("2026-12-09-rule", root), "nothing renders before the room")
+            with self.assertRaises(director_room.RoomError):
+                director_room.submit_plan(st, {}, root)   # a plan before the voice is locked
+            timing, plan = timing_and_plan()
+            other = scene_plan.lock_voice(scene_plan.TEST_NARRATION, dict(scene_plan.TEST_TAKES, takes=[
+                dict(scene_plan.TEST_TAKES["takes"][0], seconds=3.1), scene_plan.TEST_TAKES["takes"][1]]))
+            self.assertIn("LAW1", hard_ids(scene_plan.validate(plan, other)))
+            self.assertFalse(scene_plan.validate(plan, None).ok)
+            room_to_render(root, "2026-12-09-good")
+            self.assertEqual(director_room.approved("2026-12-09-good", root), [])
+
+    def test_edit_loop_no_cap_ships(self):
+        with tempfile.TemporaryDirectory() as d:
+            root, index = Path(d) / "out", Path(d) / "index.json"
+            ed = "2026-12-09-loop"
+            room_to_render(root, ed)
+            film = Path(d) / "film.mp4"
+            buried = dict(Fakes.ok, sound=lambda v, stem=None, voice_only=False: {
+                "failures": ["the voice sits 28.0 dB over the music while it speaks (9 to 20): the music is buried"]})
+            outs = []
+            for n in range(1, 4):
+                film.write_bytes(b"cut %d" % n)
+                outs.append(director_room.cut(ed, film, director_room._good_score("cut", director_room.sha256_file(film)),
+                                              root=root, checks=buried, index=index))
+                self.assertTrue(director_room.verdict_problems(film, index), f"failing cut {n} has no verdict")
+            self.assertFalse(any(o["pass"] for o in outs))
+            self.assertEqual(outs[0]["fixes"][0]["route"], "remix")
+            self.assertEqual(outs[2].get("escalated_to"), "plan", "the cap sends it back, never out")
+            # The loop goes on: replan, room, render, cut again until it passes.
+            st = director_room.load(ed, root)
+            _, plan = timing_and_plan()
+            director_room.submit_plan(st, scene_plan.example(director_room.timing_of(st, root)), root)
+            director_room.submit_animatic(st, root / "animatic.mp4", root=root, checks=Fakes.ok)
+            for role in director_room.ROLES:
+                director_room.submit_notes(st, role, {"agent": role, "premortem": "Flopped at two.", "notes": [
+                    {"id": "n1", "rubric": "A3", "where": "4.0s", "note": "Bed too low.", "evidence": "28 dB"}]
+                    if role == "critic-craft" else []}, root)
+            director_room.submit_debate(st, {"moderator": "room-moderator", "director": "director",
+                                             "decision_log": ["remixed the bed at 14 dB"],
+                                             "merged": [{"note_ids": ["critic-craft:n1"], "response": "reject",
+                                                         "reason": "the remix fixes it, the plan stands"}]}, root)
+            self.assertTrue(director_room.submit_score(st, director_room._good_score("plan"), root)["pass"])
+            director_room.save(st, root)
+            low = director_room._good_score("cut")
+            film.write_bytes(b"cut 4")
+            low["video_sha256"] = director_room.sha256_file(film)
+            for k in ("hook_test", "pairs_mean", "adds_beyond_words"):
+                low["items"][k] = {"pass": False, "evidence": "s1-a"}
+            r = director_room.cut(ed, film, low, root=root, checks=Fakes.ok, index=index)
+            self.assertFalse(r["pass"])
+            self.assertEqual(r["total"], 82, "82 is under the bar of 85")
+            self.assertTrue(director_room.verdict_problems(film, index))
+
+    def test_watch_and_listen_before_posting(self):
+        still = fresh_copy("still_voice")
+        m = {"media_type": "video", "user": "alaska_ai", "platform": "facebook",
+             "media": [{"path": str(still)}]}
+        probs = upload_post_rest.video_check_problems(m)
+        self.assertTrue(any("motion:" in p for p in probs), probs)
+        self.assertTrue(upload_post_rest.room_verdict_problems(m))
+        film = fresh_copy("film")
+        self.assertEqual(upload_post_rest.video_check_problems(dict(m, media=[{"path": str(film)}])), [])
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(director_room, "INDEX", Path(d) / "none.json"):
+            args = {"user": "alaska_ai", "platforms": ["instagram"], "title": "$40 an hour for Kodiak records. " * 3,
+                    "videoPathOrUrl": str(still)}
+            mcp = mcp_publish_guard.check_call("mcp__Upload-Post__upload_video", args)
+            self.assertTrue(any("sound and motion check" in p for p in mcp), mcp)
+            self.assertTrue(any("director's room" in p for p in mcp), mcp)
+
+    def test_owner_ask_never_skips_quality(self):
+        film = fresh_copy("film")
+        m = {"media_type": "video", "user": "alaska_ai", "platform": "facebook", "media": [{"path": str(film)}],
+             "operator": {"message_id": "cmsg_test", "words": "get it out now"}}
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(director_room, "INDEX", Path(d) / "none.json"):
+            self.assertTrue(upload_post_rest.room_verdict_problems(m), "his ask still needs the room's verdict")
+            args = {"user": "alaska_ai", "platforms": ["instagram"], "videoPathOrUrl": str(film),
+                    "title": "$40 an hour for Kodiak records. " * 3, "_operator": {"message_id": "cmsg_test"}}
+            mcp = mcp_publish_guard.check_call("mcp__Upload-Post__upload_video", args)
+            self.assertTrue(any("director's room" in p for p in mcp), mcp)
+        still = fresh_copy("still_voice")
+        self.assertTrue(upload_post_rest.video_check_problems(dict(m, media=[{"path": str(still)}])))
+        # The ask still skips what it is meant to skip: the repeat check and the format mix.
+        self.assertIsNone(format_mix.check("facebook", "photos", [], [], operator=True))
+
+    # ------------------------------------------------------------------ captions
+
+    def test_thin_captions(self):
+        self.assertTrue(any("full post needs 400" in b for b in blocks("linkedin", SHORT, kind="photos")))
+        call = {"user": "alaska_ai", "photosPathsOrUrls": ["https://x/a.jpg"], "title": SHORT,
+                "platforms": ["linkedin", "facebook", "telegram", "instagram"],
+                "platformOptions": {"linkedinTitle": FULL_LI, "instagramTitle": SHORT}}
+        probs = mcp_publish_guard.check_call("mcp__Upload-Post__upload_photos", call)
+        self.assertTrue(any("linkedinTitle is ignored" in p for p in probs), probs)
+        self.assertTrue(any("on telegram" in p and "needs 150" in p for p in probs), probs)
+        self.assertEqual(blocks("linkedin", FULL_LI, kind="photos"), [])
+        good = mcp_publish_guard.check_call("mcp__Upload-Post__upload_photos",
+                                            dict(call, platforms=["linkedin"], title=FULL_LI, platformOptions={}))
+        self.assertFalse(any("needs 400" in p or "ignored" in p for p in good), good)
+
+    def test_sources_in_first_comment(self):
+        for tail in ("Sources: Kodiak Island Borough agenda packet, December 4th.", "https://kodiakak.us/agenda"):
+            r = caption_gate.review("linkedin", FULL_LI + "\n\n" + tail, kind="photos")
+            self.assertNotIn(tail, r.text)
+            self.assertIn(tail, r.sources)
+        r = caption_gate.review("linkedin", FULL_LI, kind="photos")
+        self.assertEqual(r.sources, [])
+        self.assertTrue(r.text.strip().endswith("introduce it."))
+
+    def test_seven_day_story_rule(self):
+        items = [{"at": "2026-12-06T20:15:00+00:00", "kind": "live", "platform": "x", "job_id": "g1",
+                  "text": "Alaska isn't alone. Nine states elected governors who back a pause on new data centers. "
+                          "Texas, Georgia, Ohio, Michigan, New Mexico and Alaska. Governor-elect Jonathan "
+                          "Kreiss-Tomkins ran on a moratorium."}]
+        again = {"text": "Nine incoming governors back a pause on new data centers. Alaska's is one of them. "
+                         "Kreiss-Tomkins, Texas, Georgia, Ohio."}
+        when = datetime(2026, 12, 7, 16, 0, tzinfo=timezone.utc)
+        self.assertEqual(story_guard.judge(again, items, when=when)["verdict"], "repeat")
+        later = when + timedelta(days=4)
+        self.assertEqual(story_guard.judge(again, items, when=later)["verdict"], "repeat", "inside the week")
+        fresh = {"text": "Petersburg Borough adopts a 90-day moratorium on cryptocurrency mining and names a task force."}
+        self.assertEqual(story_guard.judge(fresh, items, when=when, pick=True)["verdict"], "clear")
+
+    def test_per_platform_dedup(self):
+        items = [{"at": "2026-12-06T20:15:00+00:00", "kind": "live", "platform": "x", "job_id": "g1",
+                  "text": "Nine states elected governors who back a pause on new data centers. Texas, Georgia, "
+                          "Ohio, Michigan, New Mexico and Alaska. Kreiss-Tomkins ran on a moratorium."}]
+        again = {"text": "Nine incoming governors back a pause on new data centers. Alaska's is one of them. "
+                         "Kreiss-Tomkins, Texas, Georgia, Ohio."}
+        when = datetime(2026, 12, 7, 16, 0, tzinfo=timezone.utc)
+        self.assertEqual(story_guard.judge(again, items, when=when, platform="x")["verdict"], "repeat")
+        self.assertEqual(story_guard.judge(again, items, when=when, platform="facebook")["verdict"], "clear")
+
+    def test_human_pace(self):
+        t0 = datetime(2026, 12, 9, 18, 0, tzinfo=timezone.utc)
+        burst = [t0 + timedelta(seconds=20 * k) for k in range(3)]
+        slot = human_pace.next_slot("instagram", t0 + timedelta(seconds=30), burst)
+        self.assertGreaterEqual(slot - max(burst), timedelta(minutes=20))
+        yt = human_pace.next_slot("youtube", t0 + timedelta(minutes=30), [t0])
+        self.assertGreaterEqual(yt - t0, timedelta(minutes=120))
+        quiet = t0 + timedelta(hours=3)
+        self.assertEqual(human_pace.next_slot("instagram", quiet, burst), quiet)
+
+    def test_banned_words(self):
+        self.assertEqual(len(word_ban.hits("Nine governors and the gap that matters, a pattern.")), 3)
+        self.assertEqual(word_ban.hits("Singapore has no matter of patterned fabric."), [])
+        timing, plan = timing_and_plan()
+        bad = copy.deepcopy(plan)
+        bad["beats"][0]["lines"][0]["shots"][0]["props_and_labels"][0]["text_on_screen"] = "The gap"
+        self.assertIn("HOUSE", hard_ids(scene_plan.validate(bad, timing)))
+
+    def test_no_dashes(self):
+        self.assertTrue(any("dash" in b for b in blocks("facebook", FULL_LI.replace(", with", " — with"))))
+        self.assertTrue(any("dash" in b for b in blocks("facebook", FULL_LI.replace(", with", " – with"))))
+        timing, plan = timing_and_plan()
+        bad = copy.deepcopy(plan)
+        bad["beats"][0]["lines"][0]["shots"][0]["props_and_labels"][0]["text_on_screen"] = "90,000 — tons"
+        self.assertIn("HOUSE", hard_ids(scene_plan.validate(bad, timing)))
+        self.assertEqual(blocks("facebook", FULL_LI), [])
+
+    def test_no_follow_lines(self):
+        for line in ("Follow Alaska AI for more daily stories.", "Follow for a new Alaska AI story every day."):
+            self.assertTrue(any("follow-for line" in b for b in blocks("linkedin", FULL_LI + "\n\n" + line)), line)
+            self.assertTrue(reel_voice.lint(["$40 an hour for Kodiak records.", line]), line)
+        self.assertEqual(blocks("linkedin", FULL_LI + "\n\nCrews follow the river every day."), [])
+        timing, plan = timing_and_plan()
+        outro = copy.deepcopy(plan)
+        outro["beats"][1]["lines"][0]["shots"][1]["what_the_viewer_sees"] = "The end card with follow for more."
+        self.assertIn("L1", hard_ids(scene_plan.validate(outro, timing)))
+
+    def test_no_disclosures(self):
+        for line in ("Our one person newsroom built this with AI agents.", "This post was written by AI."):
+            self.assertTrue(voice_mode.problems(line), line)
+            self.assertTrue(blocks("linkedin", FULL_LI + " " + line), line)
+        self.assertEqual(voice_mode.problems("One person was hurt when the state's AI agents misrouted a call."), [])
+
+    def test_number_first(self):
+        self.assertTrue(any("hard number" in b for b in blocks("linkedin", FULL_LI.replace("$40 an hour is", "The hourly rate is", 1))))
+        self.assertTrue(any("question" in b for b in blocks("facebook", "Why do nine governors back a pause on data centers? " * 3)))
+        self.assertTrue(reel_voice.opener_problems(["The hourly rate for records research went up.", "It is $40."]))
+        self.assertEqual(blocks("linkedin", FULL_LI), [])
+
+    def test_short_instagram(self):
+        short = "$40 an hour for records in Kodiak. The first five hours stay free and the Assembly votes December 17th."
+        self.assertTrue(any("at most 55" in b for b in blocks("instagram", short + " More detail on the rate. " * 20)))
+        self.assertEqual(blocks("instagram", short), [])
+
+    def test_no_brand_claims(self):
+        claim = "$40 an hour for Kodiak records. Alaska AI is the fastest newsroom in the state on this. " * 2
+        self.assertTrue(any("unsourced claim about Alaska AI" in b for b in blocks("facebook", claim)))
+        story = "$40 an hour makes Kodiak the first borough in Alaska to charge for records research. " * 2
+        self.assertFalse(any("unsourced claim" in b for b in blocks("facebook", story)))
+
+    def test_music_never_back_to_back(self):
+        lib = [{"id": "a"}, {"id": "b"}, {"id": "c"}]
+        plays = [{"lane": "deck", "edition": "2026-12-08", "track": "a"},
+                 {"lane": "velocity", "edition": "2026-12-08-velocity-1", "track": "b"}]
+        order = [t["id"] for t in music_log.choose(lib, plays, "velocity", "2026-12-09-velocity-1")]
+        self.assertEqual(order, ["c", "a"], "the last track is never offered, the never played one comes first")
+        for n in range(6):
+            pick = music_log.choose(lib, plays, "velocity", f"2026-12-09-velocity-{n}")[0]["id"]
+            self.assertNotEqual(pick, plays[-1]["track"], "no two posts in a row share a track")
+            plays.append({"lane": "velocity", "edition": f"2026-12-09-velocity-{n}", "track": pick})
+
+    def test_every_video_has_a_voice(self):
+        film = fresh_copy("film")
+        digest = sound_check.sha256(film)
+        item = {"path": str(film), "sha256": digest}
+        self.assertIn("no ", upload_post_rest.reel_voice_problem(item))
+        facts = Path(str(film) + upload_post_rest.REEL_FACTS_SUFFIX)
+        facts.write_text(json.dumps({"sha256": digest, "voice": "none (no GEMINI_API_KEY)"}))
+        self.assertIn("no Gemini voice", upload_post_rest.reel_voice_problem(item))
+        facts.write_text(json.dumps({"sha256": digest, "voice": "gemini-2.5-pro-preview-tts Sulafat"}))
+        self.assertIsNone(upload_post_rest.reel_voice_problem(item))
+
+    def test_video_first(self):
+        base = datetime(2026, 12, 9, 0, 0, tzinfo=timezone.utc)
+        hist = [{"profile_username": "alaska_ai", "platform": "facebook", "media_type": "photos",
+                 "upload_timestamp": (base - timedelta(hours=k)).isoformat()} for k in (1, 2)]
+        why = format_mix.check("facebook", "photos", hist, [], when=base)
+        self.assertTrue(why and "video first" in why)
+        self.assertIsNone(format_mix.check("facebook", "video", hist, [], when=base))
+        self.assertIsNone(format_mix.check("facebook", "photos", hist, [], when=base, fallback="render_failed"))
+
+    def test_no_paid_video(self):
+        with self.assertRaises(paid_outputs.Refused):
+            paid_outputs.refuse("veo-3.0-generate-preview")
+        with self.assertRaises(paid_outputs.Refused):
+            paid_outputs.refuse_request("https://generativelanguage.googleapis.com/v1beta/models/x:generateContent",
+                                        {"generationConfig": {"responseModalities": ["VIDEO"]}})
+        paid_outputs.refuse("gemini-2.5-pro-preview-tts")
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

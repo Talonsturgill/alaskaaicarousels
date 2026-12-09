@@ -40,6 +40,14 @@ on:
       - 'prompts/routine_instructions.md'
       - 'CLAUDE.md'
       - '.github/workflows/upload-post-contract.yml'
+      - 'scripts/scene_plan.py'
+      - 'scripts/director_room.py'
+      - 'config/scene_plan.schema.json'
+      - 'config/owner_rules.json'
+      - 'tests/test_owner_rules.py'
+      - 'knowledge/VIDEO_PLAYBOOK.md'
+      - '.claude/agents/**'
+      - 'prompts/agency_story_routine.md'
   push:
     branches: [main]
     paths:
@@ -81,6 +89,14 @@ on:
       - 'prompts/routine_instructions.md'
       - 'CLAUDE.md'
       - '.github/workflows/upload-post-contract.yml'
+      - 'scripts/scene_plan.py'
+      - 'scripts/director_room.py'
+      - 'config/scene_plan.schema.json'
+      - 'config/owner_rules.json'
+      - 'tests/test_owner_rules.py'
+      - 'knowledge/VIDEO_PLAYBOOK.md'
+      - '.claude/agents/**'
+      - 'prompts/agency_story_routine.md'
 permissions:
   contents: read
 jobs:
@@ -97,6 +113,10 @@ jobs:
         run: python3 scripts/upload_post_rest_test.py
       - name: Sound check and motion check, every Alaska video listened to and watched (local only)
         run: python3 scripts/sound_check.py --self-test && python3 scripts/motion_check.py --self-test
+      - name: Director's room, voice-first scene plans and the edit loop (local only)
+        run: python3 scripts/scene_plan.py --self-test && python3 scripts/director_room.py --self-test
+      - name: Every owner rule replayed against the check that enforces it (local only)
+        run: python3 tests/test_owner_rules.py
       - name: Caption gate and post-publish caption audit (no provider calls)
         run: python3 scripts/caption_gate.py --self-test && python3 scripts/caption_audit.py --self-test && python3 scripts/mcp_publish_guard.py --self-test
       - name: Deck caption lint, number-first hook (local only)

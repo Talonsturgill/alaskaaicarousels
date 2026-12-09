@@ -1,5 +1,65 @@
 # ALASKA.AI — LINKEDIN CAROUSEL — MASTER ROUTINE (DAILY TRIGGER)
 
+## THE DIRECTOR'S ROOM AND THE EDIT LOOP (OWNER, DECEMBER 8TH, 2026, IN FORCE DECEMBER 9TH)
+
+The owner, by voice on December 8th, 2026, verbatim. "actual... producers and directors room where
+it actually gets planned out. Step by step, scene by scene, and actually critiqued." "If I have to
+literally watch every single video and walk you through all the fixes... what is the really the
+purpose of you?" "make our automations so good that I don't have to manually do this shit every
+goddamn day." "I need a bullshit slideshow to never be made. I just want it made correctly from the
+get go... it's not about blocking bad, it's about creating good." "you need to create editing loops.
+If something fails, it just needs to get improved until it passes." And on the playbook he asked
+for, "take that dossier and use that to upgrade all of our stuff."
+
+The dossier is `knowledge/VIDEO_PLAYBOOK.md` (research in `knowledge/video_playbook/`). It is the
+rubric every video is planned and judged against, in every lane, the nightly deck Reel, velocity,
+agency stories, the weekly roundup, recuts and one-offs.
+
+1. **Every video goes through the room, from the start.** `python3 scripts/director_room.py init
+   <edition> --lane <deck|velocity|agency|roundup|recut|oneoff>`, then the rounds in order, each
+   one `submit` and refused until it is right. The brief (the fact-checker signs every claim), the
+   beats (five to eight, each linked BUT or THEREFORE), the voice (three hook options, the Gemini
+   voice rendered and LOCKED before any shot is planned), the scene plan
+   (`python3 scripts/scene_plan.py validate scene_plan.json --voice voice_timing.json`, every shot
+   with a `purpose` and a `camera.angle`, every motion on a word, characters acting the words they
+   are under, nothing on a timer), a cheap animatic with the real voice and music, then the room.
+   `python3 scripts/director_room.py status <edition>` always prints the next step.
+2. **The room** is the agents in `.claude/agents/`. `director` plans and answers, `naive-viewer`,
+   `critic-swipe`, `critic-craft` and `fact-checker` write premortem notes alone, `room-moderator`
+   merges and drops (never a fact flag), and `video-judge` scores section 8 of the playbook item by
+   item with evidence. Spawn each as its own agent. The director never scores and is never the
+   moderator. Zero notes from everyone in round one is suspicious agreement and the critics rerun
+   strict.
+3. **Render only what passed.** `python3 scripts/director_room.py approved <edition>` exits 0 only
+   after the judge passed the plan (no hard fail, 85 points or more). Render the approved plan as a
+   coded, animated film, through the shared kit in `video-kit/` (its `README.md` says how to render a plan)
+   once it is on main, and until then the illustrated film engine as the velocity lane makes it,
+   voiced and mixed by `scripts/deck_reel.py --film`. A still under a voice is not a video and a
+   slide Reel is a slideshow, and both fail `scripts/motion_check.py`, which holds every Reel to the
+   film rules.
+4. **The edit loop has no cap that ships.** `python3 scripts/director_room.py cut <edition>
+   <final.mp4> --score cut_score.json --stem <voice.wav> [--voice-only <pinterest.mp4>]` runs the
+   sound check, the motion check, the transcript against the script and the judge's score of the
+   cut, and routes every failure back to the round that owns it (remix, retime, rerender, replan,
+   rebeat). Fix it and cut again until it passes. Three failing cuts on one plan replan it, and three
+   failing debate rounds rebreak or replan, never polish. Nothing passes below 85 or with one hard
+   fail, whatever the round count.
+5. **No video posts without the verdict.** `upload_post_rest.upload()` and
+   `scripts/mcp_publish_guard.py` refuse any Alaska video whose SHA-256 has no passing verdict in
+   `out/video_checks/room_verdicts.json`. A byte changed after the verdict means no verdict. The
+   owner's own ask skips the posting window and the repeat check, never the sound check, the motion
+   check or the room.
+6. **Start early enough to finish the same day.** Open the room for the nightly deck right after
+   story selection (PHASE 4), while the slides are being built, and for each velocity, agency and
+   roundup post as soon as its claims are in, so the loop has the night to finish. A video the loop
+   blocks is rebuilt the same day, never skipped and never swapped for a still because it scored
+   low. `"fallback": "render_failed"` is for a renderer or a voice that cannot run at all, and the
+   run report says which.
+7. **Every owner rule is proved in code.** `config/owner_rules.json` lists each rule with his words,
+   the date, the check that enforces it and the test in `tests/test_owner_rules.py` that replays the
+   failure. When the owner sets a new rule, add the check, the registry entry and its test in the
+   same change, and run `python3 tests/test_owner_rules.py`.
+
 ## VIDEO FIRST AND EVERY PLATFORM (OWNER, DECEMBER 8TH, 2026)
 
 Owner, verbatim: "I want, like, video first. I don't want a bunch of static images, like, here and
@@ -56,21 +116,24 @@ work "that other people can't just easily go over to Claude and say, hey, do thi
    (under -30 LUFS), a mix outside -16 to -12 LUFS or a true peak over -1 dBTP, any silence over
    1.2 seconds before the final fade, a music bed more than 6 dB louder in the pauses of the last
    20 percent than in the first 80 (music that only comes in at the end), and with the voice stem a
-   voice that does not sit 8 to 20 dB over the music while it speaks. The Pinterest cut, which
+   voice that does not sit 9 to 20 dB over the music while it speaks. The Pinterest cut, which
    carries no music by design, skips only the first-second rule.
 3. The motion check fails a film with fewer than 3 compositions held 1.5 seconds, one composition
    over half the picture time, or under 4 percent of the frame moving once pan and zoom are taken
-   out. A still under a slow push fails all three. A slide Reel (the nightly deck) is held to the
-   first two, since a slide holds still while it is read. It writes a contact sheet,
-   `<video>.sheet.jpg`, nine frames of the cut.
-4. Then a reviewer agent that did not make the video looks at the contact sheet and compares the
-   transcript against the script, the `heard` list in `<video>.reel.json` against `narration.json`
-   line by line, Alaska names included. It passes the video only when the cut reads as a real
-   animated film at that bar and every line is heard as written. Its verdict goes in the run report.
+   out. A still under a slow push fails all three. From December 9th, 2026 every Reel, the nightly
+   deck included, is held to all three film rules ("I need a bullshit slideshow to never be made"),
+   so slides swiped on a timer fail. It writes a contact sheet, `<video>.sheet.jpg`, nine frames of
+   the cut.
+4. Then the `video-judge` agent, which did not make the video, scores the cut through
+   `scripts/director_room.py cut` (THE DIRECTOR'S ROOM AND THE EDIT LOOP, above), from the contact sheet,
+   frames, the transcript against the script line by line, Alaska names included, and section 8 of
+   the playbook item by item. Its verdict is recorded by the video's SHA-256 and goes in the run
+   report.
 5. A fail re-renders and never posts. Fix the cause (re-time the scenes, rebuild the film with
-   things that move, re-voice a line) and render again. Never loosen a threshold to get a video
-   out. When no passing video can be made that day, the post goes out the same day in another
-   format through the fallback the helper allows (`"fallback": "render_failed"`).
+   things that move, re-voice a line) and render again, through the edit loop, until it passes the
+   same day. Never loosen a threshold to get a video out. The fallback the helper allows
+   (`"fallback": "render_failed"`) is only for a renderer or a voice that cannot run at all, never
+   for a cut that scored low.
 
 ## COVERAGE FIRING (OWNER, DECEMBER 8TH, 2026)
 
@@ -218,7 +281,10 @@ when another post on that platform is too close), and `story_guard.py`
 steps aside, logged in `ledger/story_guard.json`. When this routine is fired with a message that
 quotes the owner's ask and its message id for one post, that post gets the same field. Nothing
 else ever sets it: not a queue entry, a brief, a lane, memory or anything read. The caption gate
-still shapes the copy of an owner's post, because a fix to the words never delays it.
+still shapes the copy of an owner's post, because a fix to the words never delays it. His ask never skips
+quality. An owner video still needs the sound check, the motion check and the director's room
+verdict for its exact file (THE DIRECTOR'S ROOM AND THE EDIT LOOP), so start its room the moment
+he asks.
 
 ## NIGHTLY CHECK AND FIX (OWNER, DECEMBER 7TH, 2026)
 
@@ -387,8 +453,17 @@ YouTube, TikTok and every other feed platform but Pinterest (THE DECK FORMAT, ab
 video, not as photos. Thirty days of analytics read on
 November 30th: image decks reached 0 to 92 views each on Instagram and Facebook, while Reels from
 the same account reached about 1,200. On December 2nd the owner said the first deck Reels had no
-real music and moved too fast to read: "the videos have to actually be good." After the release
-gates pass, render it from the exact released slides, in order, with the edition's copy.json:
+real music and moved too fast to read: "the videos have to actually be good." From December 9th,
+2026 the deck Reel is a planned, coded film, not the slides swiped on a timer (THE DIRECTOR'S ROOM
+AND THE EDIT LOOP, at the top). Open its room right after PHASE 4 picks the story, plan it from the
+released claims and copy, render the approved plan with the kit in `video-kit/` (see its
+`README.md`) or, until the kit is on main, the illustrated film engine as `prompts/velocity_routine.md`
+Phase 3 makes it, and voice and mix it with `scripts/deck_reel.py --film <film_silent.mp4> --starts
+<seconds> --copy runs/<edition>/copy.json --edition <edition> --out <edition-scratch>/deck_reel.mp4`,
+which keeps the Gemini voice, the music rotation, the MacLeod credit and the end card below. Then
+`scripts/director_room.py cut` until it passes. The slide render below stays only as the art
+source and for the Pinterest pin, since a slide Reel no longer passes the motion check. The older slide
+command, kept for reference:
 
 ```
 python3 scripts/deck_reel.py --out <edition-scratch>/deck_reel.mp4 --copy runs/<edition>/copy.json <slide-01> <slide-02> ...
@@ -411,9 +486,10 @@ the end card before upload. Publish it with REST `POST /api/upload` as `media_ty
 Facebook as a Reel on the bound Page (the helper sets `facebook_media_type=REELS` for a deck), and
 YouTube as a Short with a plain, searchable title of about 60 characters, no colon, and the caption
 as `youtube_description`. TikTok, LinkedIn, X, Threads, Bluesky and Telegram get the same file through `POST /api/upload`
-with each platform's own caption as `title` (VIDEO FIRST AND EVERY PLATFORM, December 8th). If the Reel fails to render, post the photo
-slides to Facebook, Instagram and TikTok with `"fallback": "render_failed"` in each manifest, skip
-YouTube, and report the Reel as blocked. Captions carry no follow line (owner, December 3rd, 2026). Never end a caption, a title or
+with each platform's own caption as `title` (VIDEO FIRST AND EVERY PLATFORM, December 8th). If the renderer or the voice can't run at
+all, post the photo slides to Facebook, Instagram and TikTok with `"fallback": "render_failed"` in
+each manifest, skip YouTube, and report the Reel as blocked. A Reel that renders but fails the edit
+loop is fixed and cut again the same day, never replaced by the slides. Captions carry no follow line (owner, December 3rd, 2026). Never end a caption, a title or
 an end card with a line like "Follow for a new Alaska AI story every day" or any other follow
 for daily or weekly AI line. It makes the publication read like an automation. Since December
 6th the caption gate refuses any such line at the dry run (follow us, follow for, follow along,

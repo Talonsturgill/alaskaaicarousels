@@ -1,6 +1,42 @@
 # Alaska.Ai — LinkedIn Carousel (daily routine)
 
 
+## Director's room and the edit loop (owner, December 8th, 2026, in force December 9th)
+
+Owner, by voice. "actual... producers and directors room where it actually gets planned out. Step
+by step, scene by scene, and actually critiqued." "If I have to literally watch every single video
+and walk you through all the fixes... what is the really the purpose of you?" "make our automations
+so good that I don't have to manually do this shit every goddamn day." "I need a bullshit slideshow
+to never be made. I just want it made correctly from the get go... it's not about blocking bad,
+it's about creating good." "you need to create editing loops. If something fails, it just needs to
+get improved until it passes." "take that dossier and use that to upgrade all of our stuff."
+
+- `knowledge/VIDEO_PLAYBOOK.md` (research in `knowledge/video_playbook/`) is the rubric every Alaska
+  video is planned and judged against, in every lane.
+- `scripts/scene_plan.py validate plan.json --voice voice_timing.json` enforces voice first. The
+  Gemini voice is locked (`scene_plan.py lock`) before a shot is planned, and every shot carries a
+  `purpose` and a `camera.angle`, moves on a word, and has its characters act the words they are
+  under. Its schema, `config/scene_plan.schema.json`, is the one the kit in `video-kit/` imports.
+- `scripts/director_room.py` runs the room as a state machine over `out/<edition>/room/` with the
+  agents in `.claude/agents/` (director, critic-swipe, critic-craft, naive-viewer, room-moderator,
+  video-judge, fact-checker). `approved <edition>` exits 0 only after the judge passed the plan.
+  `cut` is the edit loop. It routes each failure back to the round that owns it and repeats until
+  the cut has no hard fail and 85 points or more. No round cap ships.
+- `upload_post_rest.upload()` and `scripts/mcp_publish_guard.py` refuse any Alaska video whose
+  SHA-256 has no passing verdict. The owner's own ask skips timing and the repeat check, never
+  quality. `scripts/motion_check.py` (version 2) holds every Reel, the nightly deck included, to
+  the film rules, so a slide Reel fails.
+- The nightly deck Reel is a planned coded film through the room, rendered by the kit (see
+  `video-kit/README.md` once it is on main) and voiced and mixed by `deck_reel.py --film`, keeping
+  the voice, the music rotation, Pinterest silent, the MacLeod credit, the deck format per
+  platform, human pace and the story guard. Runs open the room early enough to finish the same day,
+  and a blocked video is rebuilt the same day, never skipped.
+- `config/owner_rules.json` lists every owner rule with his words, the date, the check and the test
+  in `tests/test_owner_rules.py` that replays its failure. A new owner rule lands with its check,
+  its registry entry and its test together.
+- Self-tests are `python3 scripts/scene_plan.py --self-test`, `python3 scripts/director_room.py --self-test`,
+  `python3 tests/test_owner_rules.py`.
+
 ## CAPTION GATE AND READ-BACK AUDIT (OWNER, DECEMBER 6TH, 2026)
 
 "If I have rules and I give them to you and you put them in your notes and in your instructions,
@@ -86,11 +122,12 @@ to the video before it goes out and make sure it's good." About a still with a v
 he said "Why did you take a still image and add a voice on it and music and call it a video?"
 Every Alaska video passes `scripts/sound_check.py` (loudness -16 to -12 LUFS, true peak at most -1
 dBTP, music there from the first second, no silence over 1.2 seconds, no bed that only comes up at
-the end, the voice 8 to 20 dB over the music while it speaks) and `scripts/motion_check.py` (at
-least 3 compositions, none over half the picture time, and for a film at least 4 percent of the
-frame moving once pan and zoom are removed, so a still under a push fails) plus a reviewer agent's
-look at the contact sheet `<video>.sheet.jpg` and a transcript against script comparison before it
-posts. `scripts/deck_reel.py` runs both on every render and exits non-zero on a fail,
+the end, the voice 9 to 20 dB over the music while it speaks) and `scripts/motion_check.py` (at
+least 3 compositions, none over half the picture time, and at least 4 percent of the frame moving
+once pan and zoom are removed, so a still under a push fails, and since December 9th every Reel is
+held to these film rules, the deck included) plus the video-judge's scored look at the contact sheet
+`<video>.sheet.jpg` and a transcript against script comparison, through the director's room, before
+it posts. `scripts/deck_reel.py` runs both on every render and exits non-zero on a fail,
 `upload_post_rest.upload()` and `scripts/mcp_publish_guard.py` run them before any Alaska video goes
 out, and the verdicts sit in `<video>.checks.json` with the video's SHA-256. The mix in
 `deck_reel.py` plays the bed from frame 0, ducks it by a sidechain on the voice to 13.5 dB under

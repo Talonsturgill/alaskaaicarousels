@@ -466,12 +466,12 @@ def build(slides: list[Path], out: Path, copy: dict | None = None, track: dict |
             run(["ffmpeg", "-y", "-v", "error", "-i", str(out), "-i", str(t / "voice_only.wav"),
                  "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
                  "-t", f"{total:.3f}", "-movflags", "+faststart", str(voice_only_out)])
-        checked = sound_and_motion(out, "slides", t / "voice.wav" if voice else None)
+        checked = sound_and_motion(out, "film", t / "voice.wav" if voice else None)
         voice_only_check = None
         if voice and voice_only_out:
             # The music-free cut is checked on its own; a failure refuses that cut, not the Reel.
             try:
-                sound_and_motion(voice_only_out, "slides", voice_only=True)
+                sound_and_motion(voice_only_out, "film", voice_only=True)
                 voice_only_check = "pass"
             except SystemExit as exc:
                 voice_only_check = "fail: " + str(exc).split("\n", 1)[-1].strip()
@@ -757,6 +757,26 @@ def selftest() -> int:
                            {"headline": "x " * 6, "body": "word " * 20, "labels": ["a b c d"]},
                            {"headline": "x " * 4, "body": "word " * 60}]}
         tracks = load_tracks()
+        # Every Reel is held to the film rules (December 9th, 2026), so a slide Reel is refused.
+        try:
+            build(slides, t / "slides_as_film.mp4", copy=copy, track=next(tr for tr in tracks if tr.get("file")))
+            slide_refused = False
+        except SystemExit as exc:
+            slide_refused = "motion:" in str(exc) and not Path(str(t / "slides_as_film.mp4") + ".reel.json").exists()
+        results.append((slide_refused, "a slide Reel fails the motion check as a film and never gets a reel.json"))
+        # The slide renders below test the mix, pacing and facts with the motion verdict stubbed; the
+        # stub is removed before the --film cases, which use the real check.
+        import motion_check
+        real_motion = motion_check.check
+
+        def stubbed(video, kind="auto", sheet=None, record=True):
+            rep = {"check": "motion_check", "version": motion_check.VERSION, "kind": "film", "verdict": "pass",
+                   "failures": [], "measurements": {}, "contact_sheet": "", "stub": "deck_reel selftest"}
+            if record:
+                import sound_check
+                sound_check.record(Path(video), "motion_check", rep)
+            return rep
+        motion_check.check = stubbed
         facts = build(slides, t / "reel.mp4", copy=copy, track=next(tr for tr in tracks if tr.get("file")))
         holds = holds_from_copy(copy, 3)
         want = sum(holds) + END_CARD - TRANSITION * 3
@@ -791,7 +811,7 @@ def selftest() -> int:
         results.append((nf["sound_check"] == "pass" and nf["motion_check"] == "pass"
                         and VOICE_OVER_MUSIC_RANGE[0] <= nf["voice_over_music_db"] <= VOICE_OVER_MUSIC_RANGE[1]
                         and (nf.get("duck_db") or 0) >= 3 and nf["voiced"],
-                        f"the narrated Reel passes sound_check and motion_check: music {nf['voice_over_music_db']} dB "
+                        f"the narrated Reel passes sound_check (motion stubbed for this slide mix test): music {nf['voice_over_music_db']} dB "
                         f"under the voice, ducked {nf.get('duck_db')} dB, back up in the pauses"))
         results.append((nf["voice"].startswith("Sulafat") and nf["narration"][2] == "",
                         f"the facts name the voice ({nf['voice']}) and keep a silent slide silent"))
@@ -867,7 +887,7 @@ def selftest() -> int:
                         and abs(lf["lufs"] - LUFS) < 2.5,
                         f"a 12s Lyria beat loops under a {lf['seconds']}s Reel without cutting out ({lf['lufs']} LUFS)"))
         # --film: an illustrated film keeps its own picture and gets the voice at each scene's start.
-        import motion_check
+        motion_check.check = real_motion
         still = t / "still_film.mp4"
         run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", f"color=c=navy:s={W}x{H}:r={FPS}:d=9",
              "-c:v", "libx264", "-pix_fmt", "yuv420p", str(still)])

@@ -21,6 +21,8 @@ rest.HUMAN_PACE = None
 rest.FORMAT_MIX = None
 # The sound and motion check needs numpy and real renders; VideoCheckTests covers it with fakes.
 rest.VIDEO_CHECKS = None
+# The director's room verdict needs a room on disk; RoomVerdictTests covers it with fakes.
+rest.ROOM_VERDICT = None
 import human_pace
 import caption_gate
 
@@ -2685,6 +2687,56 @@ class VideoCheckTests(unittest.TestCase):
                 tempfile.TemporaryDirectory() as d:
             m = manifest('facebook', 'video', repo='alaska-ai-weekly')
             self.assertEqual(rest.upload(m, d, dry_run=True)['state'], 'DRY_RUN')
+
+
+class RoomVerdictTests(unittest.TestCase):
+    """THE DIRECTOR'S ROOM AND THE EDIT LOOP (owner, December 8th, 2026): "I need a bullshit slideshow
+    to never be made" and "If something fails, it just needs to get improved until it passes." An
+    Alaska video with no passing verdict for its SHA-256 raises before the claim, the owner's own ask
+    included, and nothing is sent."""
+
+    def setUp(self):
+        self.calls = []
+        self.state = MemoryState()
+
+    def send(self, *args):
+        self.calls.append(args)
+        return 200, {'success': True, 'request_id': 'room-test'}
+
+    def test_no_verdict_raises_and_sends_nothing(self):
+        import director_room
+        m = manifest('facebook', 'video', repo='alaska-ai-weekly')
+        with patch.object(rest, 'ROOM_VERDICT', True), \
+                patch.object(director_room, 'verdict_problems', lambda p: ['no passing director\'s room verdict']), \
+                tempfile.TemporaryDirectory() as d:
+            with self.assertRaisesRegex(ValueError, "(?s)director's room.*no passing"):
+                rest.upload(m, d, send=self.send, state_store=self.state)
+        self.assertEqual(self.calls, [])
+        self.assertEqual(self.state.entries, {})
+
+    def test_owner_ask_still_needs_the_verdict(self):
+        import director_room
+        m = dict(manifest('facebook', 'video', repo='alaska-ai-weekly'),
+                 operator={'message_id': 'cmsg_01M4z8ZnjUoMaWCrSz1skqkb', 'words': 'get it out now'})
+        with patch.object(rest, 'ROOM_VERDICT', True), \
+                patch.object(director_room, 'verdict_problems', lambda p: ['no passing director\'s room verdict']), \
+                tempfile.TemporaryDirectory() as d:
+            with self.assertRaisesRegex(ValueError, "director's room"):
+                rest.upload(m, d, send=self.send, state_store=self.state)
+        self.assertEqual(self.calls, [])
+
+    def test_passing_verdict_posts_and_others_are_untouched(self):
+        import director_room
+        seen = []
+        m = manifest('facebook', 'video', repo='alaska-ai-weekly')
+        with patch.object(rest, 'ROOM_VERDICT', True), \
+                patch.object(director_room, 'verdict_problems', lambda p: seen.append(Path(p).name) or []), \
+                tempfile.TemporaryDirectory() as d:
+            rest.upload(m, d, send=self.send, state_store=self.state)
+            self.assertEqual(rest.room_verdict_problems(manifest('facebook', 'video')), [])
+            self.assertEqual(rest.room_verdict_problems(manifest('linkedin', 'document', repo='alaskaaicarousels')), [])
+        self.assertEqual(len(self.calls), 1)
+        self.assertEqual(seen, [MEDIA.name])
 
 
 if __name__ == '__main__':

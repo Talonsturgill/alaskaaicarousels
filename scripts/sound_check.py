@@ -15,8 +15,9 @@ reads integrated loudness and true peak from ffmpeg's ebur128 meter, and FAILS w
 - any silence over 1.2 seconds (momentary loudness under -40 LUFS) before the final fade
 - the music bed in the pauses of the last 20 percent (before the final fade) sits more than 6 dB
   over the bed in the pauses of the first 80 percent, the "music only comes in at the end" mix
-- with the voice stem (--voice), the voice does not sit 8 to 20 dB over the music while it speaks
-  (under 8 the two clash, over 20 the bed is buried)
+- with the voice stem (--voice), the voice does not sit 9 to 20 dB over the music while it speaks
+  (under 9 the two clash, the playbook's A3 hard fail since December 9th; over 20 the bed is buried,
+  the Petersburg film of December 8th measured 26 to 30)
 - with narration.json (--narration) and a voice map, the speech runs under 1.3 or over 4.2 words
   a second, which means lines went missing or were cut
 
@@ -62,7 +63,7 @@ MAX_SILENCE = 1.2
 FADE_EXEMPT = 2.5          # the last seconds may fade to nothing
 BED_SPLIT = 0.8
 MAX_BED_JUMP = 6.0
-VOICE_OVER_MUSIC = (8.0, 20.0)
+VOICE_OVER_MUSIC = (9.0, 20.0)    # playbook A3: 12 to 15 is the aim, under 9 fails
 WORDS_PER_SECOND = (1.3, 4.2)
 SIDECAR = ".checks.json"
 
@@ -109,6 +110,9 @@ def sidecar_problem(video: Path, digest: str | None = None, voice_only: bool = F
             return f"{side.name} has no {name} verdict"
         if rep.get("verdict") != "pass":
             return f"{name} failed: " + "; ".join(rep.get("failures") or ["no reason recorded"])
+    m = data["motion_check"]
+    if m.get("kind") != "film" or int(m.get("version") or 0) < 2:
+        return "the motion check was judged as a slide Reel; every Reel is held to the film rules (December 9th, 2026)"
     if not voice_only and data["sound_check"].get("voice_only"):
         return "the sound check was run as a music-free cut; run it on the full mix"
     return None
@@ -139,7 +143,8 @@ def video_problems(path: Path, voice_only: bool = False, kind: str = "auto",
         s = check(path, voice_only=voice_only, record_it=use_sidecar)
     out += [f"sound: {x}" for x in s.get("failures") or []]
     m = recorded.get("motion_check")
-    if not (isinstance(m, dict) and m.get("verdict") in ("pass", "fail")):
+    if not (isinstance(m, dict) and m.get("verdict") in ("pass", "fail") and m.get("kind") == "film"
+            and int(m.get("version") or 0) >= 2):
         m = motion_check.check(path, kind, sheet=None, record=use_sidecar)
     out += [f"motion: {x}" for x in m.get("failures") or []]
     return out
@@ -565,7 +570,12 @@ def self_test() -> int:
                         and "motion_check" in (sidecar_problem(cases["good"]) or ""),
                         "the verdict is recorded with the video's SHA-256, and a missing motion verdict still blocks"))
         refused = stage("https://example.invalid/a.mp4", cases["good"], index=d / "staged.json")
-        side["motion_check"] = {"verdict": "pass", "failures": []}
+        side["motion_check"] = {"verdict": "pass", "failures": [], "kind": "slides", "version": 1}
+        Path(str(cases["good"]) + SIDECAR).write_text(json.dumps(side))
+        as_slides = stage("https://example.invalid/a.mp4", cases["good"], index=d / "staged.json")
+        results.append((as_slides and "film rules" in as_slides,
+                        "a motion pass judged as slides no longer clears a video (December 9th, 2026)"))
+        side["motion_check"] = {"verdict": "pass", "failures": [], "kind": "film", "version": 2}
         Path(str(cases["good"]) + SIDECAR).write_text(json.dumps(side))
         ok = stage("https://example.invalid/a.mp4", cases["good"], index=d / "staged.json")
         entry = json.loads((d / "staged.json").read_text())["https://example.invalid/a.mp4"]
