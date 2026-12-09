@@ -17,11 +17,12 @@ What it measures, from frames sampled at 2 a second, 96 pixels wide, in grey:
   removed (a Ken Burns move is only that), and what still changes is the motion of things in the
   picture: walking figures, rain, a line drawing itself. The median share of the frame that moves.
 
-The verdict depends on the kind of video. A FILM (the velocity films, one-off posts, the daily
-film, anything without slides) fails with fewer than 3 compositions, one composition over half
-the picture time, or a median live motion under 4 percent of the frame. A SLIDE REEL (the nightly
-deck, rendered from slides by scripts/deck_reel.py, whose <video>.reel.json counts its slides)
-fails on the first two only, because a slide holds still while it is read.
+Every Reel is held to the film rules (owner, December 8th, 2026: "I need a bullshit slideshow to
+never be made"). It fails with fewer than 3 compositions, one composition over half the picture
+time, or a median live motion under 4 percent of the frame. Until December 9th a SLIDE REEL (the
+nightly deck from scripts/deck_reel.py) was held to the first two only. That allowance is gone:
+`--kind slides` is still accepted so old callers run, and it is judged as a film. The nightly deck
+is now a planned film through scripts/director_room.py like every other video.
 
 Calibration, December 8th, 2026 (out/recut/, the three velocity recuts of December 7th, each one
 still under a push, against the daily film /tmp/snd/pete.mp4):
@@ -56,7 +57,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import sound_check  # noqa: E402  (shared sidecar writer)
 
-VERSION = 1
+VERSION = 2              # 2: every Reel is judged as a film, slides included
 FPS = 2.0
 WIDTH = 96
 MIN_COMPOSITIONS = 3
@@ -189,13 +190,7 @@ def analyse(path: Path, kind: str = "film") -> dict:
 
 
 def kind_for(path: Path) -> str:
-    """slides when deck_reel.py recorded slides for this render, film otherwise (the stricter rule)."""
-    try:
-        facts = json.loads(Path(str(path) + ".reel.json").read_text())
-        if int(facts.get("slides") or 0) > 0 and not facts.get("film"):
-            return "slides"
-    except (OSError, ValueError, TypeError):
-        pass
+    """Always film (December 9th, 2026). A slide Reel gets no softer rule."""
     return "film"
 
 
@@ -214,9 +209,11 @@ def contact_sheet(path: Path, out: Path, tiles: int = 9) -> Path:
 
 def check(path: Path, kind: str = "auto", sheet: Path | None = None, record: bool = True) -> dict:
     path = Path(path)
-    if kind == "auto":
-        kind = kind_for(path)
+    asked = kind
+    kind = "film"                      # every Reel is a film (December 9th, 2026)
     report = analyse(path, kind)
+    if asked == "slides":
+        report["note"] = "asked to judge as slides; every Reel is held to the film rules since December 9th, 2026"
     if sheet is not False:
         try:
             report["contact_sheet"] = str(contact_sheet(path, Path(sheet or str(path) + ".sheet.jpg")))
@@ -310,7 +307,7 @@ def self_test() -> int:
                         f"a coded film with moving things passes ({r['measurements']['compositions']} "
                         f"compositions, live motion {r['measurements']['live_motion_median']:.1%}) and "
                         f"writes its contact sheet"))
-        # 4. A slide Reel: five slides that hold still while read pass as slides and fail as a film.
+        # 4. A slide Reel: five held slides fail, asked as slides or as a film (December 9th, 2026).
 
         def slides():
             for k in range(5):
@@ -320,8 +317,8 @@ def self_test() -> int:
         _write(slides(), t / "slides.mp4", w, h, fps)
         rs = check(t / "slides.mp4", "slides", sheet=False, record=False)
         rf = check(t / "slides.mp4", "film", sheet=False, record=False)
-        results.append((rs["verdict"] == "pass" and rf["verdict"] == "fail",
-                        "five held slides pass as a slide Reel and fail as a film"))
+        results.append((rs["verdict"] == "fail" and rf["verdict"] == "fail" and rs["kind"] == "film",
+                        "five held slides fail: a slide Reel is held to the film rules"))
         # 5. The verdict lands in <video>.checks.json with the video's hash.
         check(t / "film.mp4", "film", sheet=False, record=True)
         side = json.loads(Path(str(t / "film.mp4") + ".checks.json").read_text())

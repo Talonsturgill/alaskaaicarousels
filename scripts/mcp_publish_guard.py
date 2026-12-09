@@ -33,6 +33,11 @@ is reused). A URL is checked through the local render it was staged from, record
 must still match; failing that the guard downloads the URL and checks the bytes. Media it can
 neither find nor read is refused. The Pinterest-only cut skips only the music-from-the-start rule.
 
+THE DIRECTOR'S ROOM (owner, December 8th, 2026: "I need a bullshit slideshow to never be made" and
+"If something fails, it just needs to get improved until it passes"). The same media must also carry
+a passing final verdict for its SHA-256 from scripts/director_room.py, the edit loop over the
+playbook in knowledge/VIDEO_PLAYBOOK.md. An owner-asked post (`_operator`) is not exempt.
+
 Only the profile alaska_ai is checked. Anything else passes untouched.
 Self-test: python3 scripts/mcp_publish_guard.py --self-test
 """
@@ -122,6 +127,17 @@ VIDEO_PROBLEMS = None   # sound_check.video_problems, loaded on first use; the s
 DOWNLOAD_LIMIT = 400 * 1024 * 1024
 
 
+ROOM_PROBLEMS = None    # director_room.verdict_problems, loaded on first use; the self-test swaps in a fake
+
+
+def _room_problems(path):
+    global ROOM_PROBLEMS
+    if ROOM_PROBLEMS is None:
+        import director_room
+        ROOM_PROBLEMS = director_room.verdict_problems
+    return ['director\'s room: %s' % p for p in ROOM_PROBLEMS(path)]
+
+
 def _video_problems():
     global VIDEO_PROBLEMS
     if VIDEO_PROBLEMS is None:
@@ -167,13 +183,13 @@ def video_media_problems(args):
             path = os.path.join(tmp, args.get('videoFilename') or 'video.mp4')
             with open(path, 'wb') as out:
                 out.write(base64.b64decode(data))
-            return list(check(path, voice_only=voice_only, use_sidecar=False))
+            return list(check(path, voice_only=voice_only, use_sidecar=False)) + _room_problems(path)
     if not where:
         return ['the call names no video, so it cannot be listened to or watched']
     if where.startswith(('http://', 'https://')):
         staged = _staged(where)
         if staged:
-            return list(check(staged[0], voice_only=voice_only))
+            return list(check(staged[0], voice_only=voice_only)) + _room_problems(staged[0])
         try:
             with tempfile.TemporaryDirectory(prefix='guard_video_') as tmp:
                 path = os.path.join(tmp, 'video.mp4')
@@ -184,14 +200,14 @@ def video_media_problems(args):
                         if got > DOWNLOAD_LIMIT:
                             raise ValueError('over %d MB' % (DOWNLOAD_LIMIT // (1024 * 1024)))
                         out.write(block)
-                return list(check(path, voice_only=voice_only, use_sidecar=False))
+                return list(check(path, voice_only=voice_only, use_sidecar=False)) + _room_problems(path)
         except Exception as exc:  # noqa: BLE001 - any failure to read means refuse
             return ['the video at %s could not be read (%s) and no checked local render is staged for it; '
                     'run scripts/sound_check.py and scripts/motion_check.py on the render, then '
                     '`python3 scripts/sound_check.py --staged URL VIDEO`' % (where, exc)]
     if not os.path.isfile(where) or not os.access(where, os.R_OK):
         return ['the video %s is not readable here, so it cannot be listened to or watched' % where]
-    return list(check(where, voice_only=voice_only))
+    return list(check(where, voice_only=voice_only)) + _room_problems(where)
 
 
 def check_call(tool, args):
@@ -343,8 +359,11 @@ def self_test():
     def fake(path, voice_only=False, kind='auto', use_sidecar=True):
         seen.append((os.path.basename(path), voice_only))
         return ['motion: only 1 composition(s), this is a still picture'] if 'still' in path else []
+    global ROOM_PROBLEMS
     saved = VIDEO_PROBLEMS
+    saved_room = ROOM_PROBLEMS
     VIDEO_PROBLEMS = fake
+    ROOM_PROBLEMS = lambda path: [] if 'roomed' in str(path) or 'film' in str(path) else ['no passing verdict']
     try:
         import tempfile
         with tempfile.TemporaryDirectory() as tmp:
@@ -371,12 +390,19 @@ def self_test():
                        dict(vbase, platforms=['pinterest'], videoPathOrUrl=film,
                             platformOptions={'pinterestDescription': full_li}))
             assert seen[-1] == ('film.mp4', True), seen
+            # A video that passes both checks still needs the room's verdict, owner ask or not.
+            loose = os.path.join(tmp, 'clean.mp4')
+            open(loose, 'wb').write(b'x')
+            probs = check_call('mcp__Upload-Post__upload_video', dict(vbase, videoPathOrUrl=loose,
+                                                                       _operator={'message_id': 'cmsg_x', 'words': 'post it'}))
+            assert any("director's room" in p for p in probs), probs
             # Another profile's video is never opened.
             n = len(seen)
             check_call('mcp__Upload-Post__upload_video', dict(vbase, user='texas', videoPathOrUrl=still))
             assert len(seen) == n
     finally:
         VIDEO_PROBLEMS = saved
+        ROOM_PROBLEMS = saved_room
     print('mcp_publish_guard self-test passed')
     return 0
 

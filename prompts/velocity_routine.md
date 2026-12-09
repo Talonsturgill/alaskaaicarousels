@@ -30,6 +30,19 @@ platforms (still art on a fallback may skip YouTube only). Before the Wrap, run
 `python3 scripts/platform_coverage.py edition --edition <id>` for each edition and queue whatever
 it names. See VIDEO FIRST AND EVERY PLATFORM at the top of `prompts/routine_instructions.md`.
 
+## THE DIRECTOR'S ROOM AND THE EDIT LOOP (owner, December 8th, 2026)
+
+"actual... producers and directors room where it actually gets planned out. Step by step, scene by
+scene, and actually critiqued." "I need a bullshit slideshow to never be made. I just want it made
+correctly from the get go." "you need to create editing loops. If something fails, it just needs to
+get improved until it passes." Every velocity film goes through `scripts/director_room.py` with the
+room's agents (`director`, `naive-viewer`, `critic-swipe`, `critic-craft`, `fact-checker`,
+`room-moderator`, `video-judge`), against `knowledge/VIDEO_PLAYBOOK.md`, as THE DIRECTOR'S ROOM AND
+THE EDIT LOOP at the top of `prompts/routine_instructions.md` says. Init the room as soon as the
+story's claims are in, lock the voice before planning a shot, render only after `approved` exits 0,
+and run `cut` until the cut passes. No round cap ships a film, and the helper refuses a video with
+no passing verdict for its SHA-256. One room per film, each film its own, never one room for three.
+
 ## THE BAR (owner, December 7th, 2026)
 
 His words on the call, after the three catch-up posts of that afternoon: "I want every single post
@@ -272,8 +285,12 @@ Scope guard), so the engine is cloned READ ONLY into this run's scratch and neve
    beside it with `document_title` and `deck_summary_line`, lint it with
    `python3 scripts/reel_voice.py --lint out/velocity/<edition>/narration.json`, then measure each
    line with `python3 scripts/deck_reel.py --film x --measure --copy out/velocity/<edition>/copy.json`
-   (voiced once, cached, so the final mix reuses the same takes).
-3. The art agent writes ONE new scene file for this story, `src/velocity/<Edition>.tsx`, one scene
+   (voiced once, cached, so the final mix reuses the same takes). Submit the brief, the beats and
+   the voice to the room (`director_room.py submit <edition> brief|beats|voice`), then the
+   director writes `scene_plan.json` against `voice_timing.json` and the room runs on its animatic.
+3. Once `python3 scripts/director_room.py approved <edition>` exits 0, the art agent renders exactly
+   the approved plan, shot by shot. When the kit in `video-kit/` is on main, render through it (its
+   `README.md`). Until then it writes ONE new scene file for this story, `src/velocity/<Edition>.tsx`, one scene
    per narration line, timed to the measured lines, importing from `src/lib`, and registers it in a
    separate entry `src/velocity-index.ts` so the engine's `Root.tsx` stays untouched. Keep the action
    and every caption inside y 420 to 1500 so the LinkedIn square loses nothing. Render it silent at
@@ -284,11 +301,15 @@ Scope guard), so the engine is cloned READ ONLY into this run's scratch and neve
    It lays the same cached voice at each scene, picks the music through the rotation, writes the
    `.reel.json` the helper needs for both cuts, and refuses a line that won't fit its scene. Read the
    printed `heard` list and fix any name the narrator missed.
-5. Review it for THE AI TELLS on contact sheets of both cuts and save `film_review.json`.
+5. Review it for THE AI TELLS on contact sheets of both cuts and save `film_review.json`, then run
+   `python3 scripts/director_room.py cut <edition> out/velocity/<edition>/reel.mp4 --score cut_score.json
+   --stem <voice stem> --voice-only <the Pinterest cut, if any>` with the `video-judge` agent's score
+   of that exact file. Fix what it routes back and cut again until it passes.
 
 Budget it like the cost it is (owner, December 7th: cost per task is the top metric, with quality
-held high). One pixel review round and one fix round per film is the norm, not the daily film's
-judging panel. Reuse the night's engine install for all three.
+held high). The room is text and one cheap animatic, so the money goes on the final render only
+after the plan has passed, and the edit loop then runs until the cut passes, with no cap that ships.
+Reuse the night's engine install for all three.
 
 - **Still art** only when a film would not serve the story (a single document whose text is the
   story, a map that needs to be read at rest). Write why in `post.json` as `static_reason`. It is

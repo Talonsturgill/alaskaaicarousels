@@ -1,0 +1,306 @@
+{
+ "about": "Every rule the owner set for Alaska AI posts, the failure that prompted it, the check that enforces it in code, and the test in tests/test_owner_rules.py that replays the failure and proves the check blocks it and passes a good example. Add a rule here and its test together; the meta test fails when either is missing.",
+ "updated": "2026-12-09",
+ "rules": [
+  {
+   "id": "petersburg-sound-clash",
+   "date": "2026-12-08",
+   "words": "all I want is for you to watch and listen to the video before it goes out and make sure it's good.",
+   "basis": "The Petersburg film went out with the music buried 26 to 30 dB under the voice. The playbook's A3 holds the voice 9 to 20 dB over the bed.",
+   "failure": "the Petersburg film (December 8th, 2026), music 26 to 30 dB under the voice",
+   "check": [
+    "scripts/sound_check.py check (VOICE_OVER_MUSIC 9 to 20 dB)",
+    "scripts/director_room.py cut (routes it to a remix)"
+   ],
+   "test": "test_petersburg_sound_clash"
+  },
+  {
+   "id": "late-music",
+   "date": "2026-12-08",
+   "words": "the music doesn't like really come in until the end, and like the voice is clashing with the music... I need you to make it so that our automations actually go through sound check... so that this can't happen",
+   "basis": null,
+   "failure": "a Reel whose bed was near silent until the last seconds",
+   "check": [
+    "scripts/sound_check.py check (from the start, bed jump)",
+    "scripts/scene_plan.py validate (A2, music in at frame 0)"
+   ],
+   "test": "test_late_music"
+  },
+  {
+   "id": "still-with-voice",
+   "date": "2026-12-08",
+   "words": "Why did you take a still image and add a voice on it and music and call it a video?",
+   "basis": null,
+   "failure": "the Nail Ridge velocity Reel (2026-12-07-velocity-2), one painting under a slow push with a voice",
+   "check": [
+    "scripts/motion_check.py check (film rules, VERSION 2)",
+    "scripts/upload_post_rest.py video_check_problems",
+    "scripts/mcp_publish_guard.py video_media_problems"
+   ],
+   "test": "test_still_with_voice"
+  },
+  {
+   "id": "no-slideshow",
+   "date": "2026-12-08",
+   "words": "I need a bullshit slideshow to never be made. I just want it made correctly from the get go... it's not about blocking bad, it's about creating good.",
+   "basis": null,
+   "failure": "slide Reels held to slide rules, and scene plans that move pictures on a timer",
+   "check": [
+    "scripts/motion_check.py check (slides held to the film rules)",
+    "scripts/scene_plan.py validate (SLIDESHOW, C4, R4)"
+   ],
+   "test": "test_no_slideshow"
+  },
+  {
+   "id": "characters-act-the-words",
+   "date": "2026-12-08",
+   "words": "you just, like, have characters sliding on screen that are completely irrelevant to the words being said ... It's like you're trying to smash assets into the story instead of integrating them",
+   "basis": null,
+   "failure": "the December 7th warehouse film, characters sliding in under unrelated lines",
+   "check": [
+    "scripts/scene_plan.py validate (C1, C2, C3, P4, P5)"
+   ],
+   "test": "test_characters_act_the_words"
+  },
+  {
+   "id": "room-before-render",
+   "date": "2026-12-08",
+   "words": "actual... producers and directors room where it actually gets planned out. Step by step, scene by scene, and actually critiqued.",
+   "basis": "The voice is locked first and the plan is written against its word times (playbook law 1). The kit renders only a plan the room passed.",
+   "failure": "films rendered straight from a script with no plan and no critique",
+   "check": [
+    "scripts/director_room.py approved",
+    "scripts/scene_plan.py validate (LAW1)",
+    ".claude/agents/director.md, critic-swipe.md, critic-craft.md, naive-viewer.md, room-moderator.md, video-judge.md"
+   ],
+   "test": "test_room_before_render"
+  },
+  {
+   "id": "edit-loop-no-cap-ships",
+   "date": "2026-12-08",
+   "words": "you need to create editing loops. If something fails, it just needs to get improved until it passes.",
+   "basis": null,
+   "failure": "a film that shipped below its bar because review hit a round cap",
+   "check": [
+    "scripts/director_room.py cut (routes each failure back, escalates at 3, never passes below 85 or with a hard fail)",
+    "scripts/director_room.py verdict_problems"
+   ],
+   "test": "test_edit_loop_no_cap_ships"
+  },
+  {
+   "id": "watch-and-listen-before-posting",
+   "date": "2026-12-08",
+   "words": "If I have to literally watch every single video and walk you through all the fixes... what is the really the purpose of you?",
+   "basis": "make our automations so good that I don't have to manually do this shit every goddamn day.",
+   "failure": "videos that reached Upload-Post with nobody having watched or listened to them",
+   "check": [
+    "scripts/upload_post_rest.py upload (VIDEO_CHECKS and ROOM_VERDICT)",
+    "scripts/mcp_publish_guard.py (sound, motion and room verdict on every video call)"
+   ],
+   "test": "test_watch_and_listen_before_posting"
+  },
+  {
+   "id": "owner-ask-never-skips-quality",
+   "date": "2026-12-08",
+   "words": "my rules should never block what I'm doing",
+   "basis": "His own ask skips the posting window and the repeat check. It never skips the sound check, the motion check or the room's verdict.",
+   "failure": "an owner ask is the easiest place to wave a bad video through",
+   "check": [
+    "scripts/upload_post_rest.py room_verdict_problems (operator not exempt)",
+    "scripts/mcp_publish_guard.py (_operator not exempt)"
+   ],
+   "test": "test_owner_ask_never_skips_quality"
+  },
+  {
+   "id": "thin-captions",
+   "date": "2026-12-07",
+   "words": "it's literally happening again",
+   "basis": "it has to be just brilliantly polished, it can't just be slop",
+   "failure": "LinkedIn, Facebook and Telegram published a one-line title while the full captions sat in ignored overrides",
+   "check": [
+    "scripts/caption_gate.py review (LinkedIn full post 400)",
+    "scripts/mcp_publish_guard.py (TITLE_ONLY, Telegram floor 150)"
+   ],
+   "test": "test_thin_captions"
+  },
+  {
+   "id": "sources-in-first-comment",
+   "date": "2026-12-06",
+   "words": "I previously told you to put the sources in as the first comment on the post. You're like adding this weird line that's definitely gonna draw down our engagement.",
+   "basis": null,
+   "failure": "a LinkedIn post ending in a Sources line",
+   "check": [
+    "scripts/caption_gate.py review (moves sources and links out of the post)",
+    "scripts/upload_post_rest.py sources_to_comment"
+   ],
+   "test": "test_sources_in_first_comment"
+  },
+  {
+   "id": "seven-day-story-rule",
+   "date": "2026-12-07",
+   "words": "We should not be covering the same story two days in a row ever... we shouldn't even talk about the same thing in a week",
+   "basis": "unless something is massive... that's just lazy publication.",
+   "failure": "the governors, Medicaid, ConocoPhillips and drone stories posted again the next day",
+   "check": [
+    "scripts/story_guard.py judge",
+    "scripts/upload_post_rest.py upload (raises on REPEAT)"
+   ],
+   "test": "test_seven_day_story_rule"
+  },
+  {
+   "id": "per-platform-dedup",
+   "date": "2026-12-08",
+   "words": "It should be per platform on the deduplication checks",
+   "basis": null,
+   "failure": "a story on X blocking every other platform",
+   "check": [
+    "scripts/story_guard.py judge (platform=)"
+   ],
+   "test": "test_per_platform_dedup"
+  },
+  {
+   "id": "human-pace",
+   "date": "2026-12-08",
+   "words": "no platform should be uploading tons of things within 60 seconds. No platform should upload things faster than a human can",
+   "basis": null,
+   "failure": "bursts of uploads within a minute, and YouTube locking a sibling brand after 11 uploads in under a day",
+   "check": [
+    "scripts/human_pace.py next_slot (20 minutes, YouTube 120)",
+    "scripts/upload_post_rest.py upload"
+   ],
+   "test": "test_human_pace"
+  },
+  {
+   "id": "banned-words",
+   "date": "2026-09-27",
+   "words": "on both automations ban the words 'gap' and 'matters' and 'pattern'",
+   "basis": null,
+   "failure": "captions and slides using gap, matters and pattern",
+   "check": [
+    "scripts/word_ban.py hits",
+    "scripts/caption_check.py",
+    "scripts/scene_plan.py validate (HOUSE)"
+   ],
+   "test": "test_banned_words"
+  },
+  {
+   "id": "no-dashes",
+   "date": "2026-07-08",
+   "words": "Never use em dashes or en dashes, ever, in post copy OR on-slide text. Write ranges as 'X to Y'. Straight quotes only.",
+   "basis": "config/brand.yaml, the house rule since the studio was built",
+   "failure": "dashes in captions and on screen",
+   "check": [
+    "scripts/caption_gate.py review",
+    "scripts/scene_plan.py validate (HOUSE)"
+   ],
+   "test": "test_no_dashes"
+  },
+  {
+   "id": "no-follow-lines",
+   "date": "2026-12-03",
+   "words": null,
+   "basis": "Captions carry no follow line. Six Facebook film posts at 0 views were traced to one (December 6th).",
+   "failure": "\"Follow for a new Alaska AI story every day\" on captions and end cards",
+   "check": [
+    "scripts/caption_gate.py review (refused at publish)",
+    "scripts/reel_voice.py lint",
+    "scripts/scene_plan.py validate (L1, no outro card)"
+   ],
+   "test": "test_no_follow_lines"
+  },
+  {
+   "id": "no-disclosures",
+   "date": "2026-12-06",
+   "words": "we would never say that publicly",
+   "basis": "The brand never says or hints how big the newsroom is or how the work gets done.",
+   "failure": "copy that described the newsroom's size or its use of agents",
+   "check": [
+    "scripts/voice_mode.py problems",
+    "scripts/caption_gate.py review",
+    "scripts/scene_plan.py validate (HOUSE)"
+   ],
+   "test": "test_no_disclosures"
+  },
+  {
+   "id": "number-first",
+   "date": "2026-12-06",
+   "words": null,
+   "basis": "Approved from the view scorecard read December 6th: number openers 1.40, statements 0.34, questions 0.30.",
+   "failure": "captions opening on a statement or a question",
+   "check": [
+    "scripts/caption_gate.py review",
+    "scripts/reel_voice.py opener_problems"
+   ],
+   "test": "test_number_first"
+  },
+  {
+   "id": "short-instagram",
+   "date": "2026-12-06",
+   "words": null,
+   "basis": "Approved from the same scorecard: short Instagram captions 6.68, long 0.54. At most 55 words.",
+   "failure": "long Instagram captions",
+   "check": [
+    "scripts/caption_gate.py review"
+   ],
+   "test": "test_short_instagram"
+  },
+  {
+   "id": "no-brand-claims",
+   "date": "2026-12-06",
+   "words": null,
+   "basis": "Approved the same day: no unsourced superlative or comparative about Alaska AI itself.",
+   "failure": "captions calling the brand the best or the fastest",
+   "check": [
+    "scripts/caption_gate.py review"
+   ],
+   "test": "test_no_brand_claims"
+  },
+  {
+   "id": "music-never-back-to-back",
+   "date": "2026-12-05",
+   "words": "I do want you to start rotating fresh tracks and ... no two posts ever should use like the same track back to back.",
+   "basis": null,
+   "failure": "the same bed under consecutive Reels",
+   "check": [
+    "scripts/music_log.py choose",
+    "scripts/deck_reel.py"
+   ],
+   "test": "test_music_never_back_to_back"
+  },
+  {
+   "id": "every-video-has-a-voice",
+   "date": "2026-12-05",
+   "words": "idk why ur not using gemini tts and giving voice to the videos.",
+   "basis": null,
+   "failure": "Reels posted with music and no narration",
+   "check": [
+    "scripts/upload_post_rest.py reel_voice_problem",
+    "scripts/deck_reel.py (exit 3 with no voice)"
+   ],
+   "test": "test_every_video_has_a_voice"
+  },
+  {
+   "id": "video-first",
+   "date": "2026-12-08",
+   "words": "I want, like, video first. I don't want a bunch of static images, like, here and there is okay",
+   "basis": null,
+   "failure": "runs of still posts on the video platforms",
+   "check": [
+    "scripts/format_mix.py check",
+    "scripts/upload_post_rest.py upload"
+   ],
+   "test": "test_video_first"
+  },
+  {
+   "id": "no-paid-video",
+   "date": "2026-12-08",
+   "words": "Don't you ever burn money and receive no output.",
+   "basis": "And the same day, no paid video anywhere. A nightly run paid $17.73 for 13 video clips and published nothing.",
+   "failure": "paid video generation calls",
+   "check": [
+    "scripts/paid_outputs.py refuse, refuse_request"
+   ],
+   "test": "test_no_paid_video"
+  }
+ ]
+}

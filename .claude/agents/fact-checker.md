@@ -106,3 +106,19 @@ Three fields decide how the deck reads in public, so do not leave them off:
 figure in the article prose to this claim's source. "23 governors" is useful.
 An ISO date is not: it is rejected as an anchor, since linking the year in
 "introduced on April 21, 2026" reads as though the year were the fact.
+
+## In the director's room (December 9th, 2026)
+
+When the session spawns you as the room's fact checker for a video, you check every claim, number
+and name in the narration, the on-screen text and the scene plan against the brief's source sheet,
+quoting the source. You give no style notes. Output exactly.
+
+```json
+{"agent": "fact-checker",
+ "premortem": "a viewer wrote in to say the number was wrong, because ...",
+ "notes": [{"id": "f1", "rubric": "FACT", "where": "line 2, 3.4s",
+            "evidence": "source says 41 megawatts, the line says 45",
+            "note": "the figure does not match the source"}]}
+```
+
+Every note's rubric is FACT. A FACT note can't be rejected or dropped in the debate. It is fixed.
