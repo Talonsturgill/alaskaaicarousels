@@ -19,6 +19,14 @@ so the caller reads why from the branch.
 
   python3 scripts/voice_takes.py voice_jobs/<id>     voice one job
   python3 scripts/voice_takes.py --all               voice every job without result.json
+
+A job may also ask for music (owner, December 6th, 2026, Lyria approved for about one Reel in
+four). A music.json of {"key": "<edition>:<lane>", "seconds": 45, "mood": "serious"} makes one
+fresh Lyria bed with scripts/fb_music.make(), the same call the routine uses, written to
+voice_jobs/<id>/bed.mp3 and kept on the paid-assets branch the moment it returns, with its
+record in music_result.json. A job with music_result.json is skipped, so a push never pays twice.
+Lyria composes to the length asked and ends on its last bar, so the Reel holds a real ending
+(knowledge/VIDEO_PLAYBOOK.md, A9) where a library excerpt only stops.
 """
 from __future__ import annotations
 
@@ -52,9 +60,24 @@ def run(job: Path) -> dict:
                        "seconds": v["seconds"], "model": v["model"]} for v in voiced]}
 
 
+def run_music(job: Path, maker=None) -> dict:
+    raw = json.loads((job / "music.json").read_text())
+    if maker is None:
+        import fb_music
+        maker = fb_music.make
+    seconds = float(raw.get("seconds") or 0)
+    if not 15 <= seconds <= 180 or not str(raw.get("key") or "").strip():
+        return {"source": "none", "why": "music.json needs a key and 15 to 180 seconds"}
+    record = maker(str(raw["key"]), seconds, job / "bed.mp3", raw.get("mood"))
+    if record.get("path"):
+        record["path"] = "bed.mp3"
+    return record
+
+
 def main(argv: list[str]) -> int:
     if argv[:1] == ["--all"]:
-        jobs = sorted(p.parent for p in (REPO / "voice_jobs").glob("*/narration.json"))
+        root = REPO / "voice_jobs"
+        jobs = sorted({p.parent for p in list(root.glob("*/narration.json")) + list(root.glob("*/music.json"))})
     else:
         jobs = [Path(a) for a in argv]
     if not jobs:
@@ -62,6 +85,13 @@ def main(argv: list[str]) -> int:
         return 0
     bad = 0
     for job in jobs:
+        if (job / "music.json").is_file() and not (job / "music_result.json").is_file():
+            music = run_music(job)
+            (job / "music_result.json").write_text(json.dumps(music, indent=2) + "\n")
+            print(f"voice_takes: {job.name} music {music.get('source')} {music.get('why', '')}".rstrip())
+            bad += 0 if music.get("source") == "lyria" else 1
+        if not (job / "narration.json").is_file():
+            continue
         if (job / "result.json").is_file():
             print(f"voice_takes: {job.name} already voiced, skipped")
             continue
