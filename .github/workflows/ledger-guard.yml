@@ -46,3 +46,13 @@ jobs:
         run: |
           git fetch --no-tags origin "$BASE"
           python3 scripts/ledger_guard.py --base "origin/$BASE"
+
+      # The governor's AI promises (2026-12-09). A run moves a promise only
+      # through governor_build.py, which refuses a bad move, but a hand edit to
+      # the JSON skips that. Re-checking the record that actually merges keeps a
+      # move without an official source, or a note that breaks house style, off
+      # main whether or not the page is live yet.
+      - name: The governor promise record is valid
+        run: |
+          python3 scripts/governor_build.py --self-test
+          python3 scripts/governor_build.py validate
