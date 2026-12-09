@@ -986,6 +986,14 @@ def encoding_reads(img_arr, enc, design_w, design_h, text_boxes=None):
 LEADER_LAND_PX = 24.0
 
 
+def geo_check_module():
+    """scripts/geo_check.py, the map check every slide that draws geography passes."""
+    if str(REPO / "scripts") not in sys.path:
+        sys.path.insert(0, str(REPO / "scripts"))
+    import geo_check
+    return geo_check
+
+
 def leader_lands(ld):
     """CHECK A DECLARED LEADER AGAINST ITS DECLARED TARGET (2026-08-07).
 
@@ -4457,6 +4465,14 @@ def main():
                     res["warns"].append("leader label unverifiable: " + detail)
                 else:
                     res.setdefault("leaders", []).append(detail)
+
+        # MAPS MUST BE GEOGRAPHICALLY CORRECT (owner, 2026-12-09). A map put
+        # Nikiski on the wrong shore of Cook Inlet. Every labeled place on a
+        # slide that draws geography comes from assets/geo/ak-gazetteer.json
+        # (USGS GNIS) through the slide's declared projection, see
+        # scripts/geo_check.py deck_problems for the contract.
+        for msg in geo_check_module().deck_problems(rec):
+            res["fails"].append("map: " + msg)
 
         # AND HOW FAR THE LINE REACHES (2026-09-18). Both checks above are about
         # the leader's ENDS; this one is about the MARK. Run No.62's slide 02

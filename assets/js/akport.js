@@ -87,7 +87,7 @@
     portMacKenzie: [-149.913, 61.268],
     anchorage: [-149.9003, 61.2181],
     portOfAlaska: [-149.882, 61.237],
-    skwentna: [-151.18, 61.965],
+    skwentna: [-151.3978, 61.9903],    // USGS GNIS 1866975 (was typed 12 km off, 2026-12-09)
   };
 
   AKPORT.fixtures = function (no, total, o) {

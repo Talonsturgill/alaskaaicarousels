@@ -76,7 +76,8 @@ AI_TELLS = {
                        "never mirrored, warped or an invented logo or sign",
     "no_generic_people": "any person is drawn for this story with a job to do, never a stock or "
                          "uncanny face, hand or crowd",
-    "true_geography": "maps, places, distances and directions match the claims",
+    "true_geography": "maps, places, distances and directions match the claims, every labeled place "
+                      "plotted from assets/geo/ak-gazetteer.json and the map declared in post.json's map",
     "numbers_match": "every number on screen matches the narration and claims.json",
     "voice_natural": "every name in the heard list is said right and the read sounds like a person",
     "captions_earned": "the words on screen add to the voice, never the whole narration in blocks",
@@ -129,6 +130,7 @@ STAKES = {
     "local_fight": "a local fight: a vote, a lawsuit, a hearing or a dispute Alaskans are in now",
 }
 STORY_FROM = "2026-12-10"
+MAPS_FROM = "2026-12-10"         # every post says whether it shows a map, and a map is checked
 FRESH_DAYS = 5                  # the five day rule, freshness_gate.LEAD_DAYS (owner, December 6th)
 FUTURE_DAYS = 1                 # a source dated tomorrow in Alaska time still counts
 WHO_MIN, WHO_MAX = 40, 240
@@ -521,11 +523,28 @@ def validate(post, data):
             errs.append(mix)
     if m and m.group(1) >= STORY_FROM:
         errs += story_problems(post, m.group(1))
+    if m and m.group(1) >= MAPS_FROM:
+        errs += map_problems(post)
     bad = [p for p in post.get("platforms", []) if p not in PLATFORMS]
     if bad:
         errs.append(f"unknown platforms {bad}")
     errs += copy_problems(post.get("headline", ""), "headline")
     return errs
+
+
+def map_problems(post):
+    """A velocity post that shows a map carries the map's declaration, and the map is correct
+    (owner, December 9th, 2026: maps must be geographically correct). `map` is null when the post
+    shows no map, or the declaration scripts/geo_check.py checks: the projection and each labeled
+    place's drawn point, every place from assets/geo/ak-gazetteer.json (USGS GNIS)."""
+    if "map" not in post:
+        return ["map must be null (the post shows no map) or the map's declaration "
+                "({projection, labels}, see scripts/geo_check.py), so its places can be checked"]
+    if post["map"] is None:
+        return []
+    sys.path.insert(0, str(REPO / "scripts"))
+    import geo_check
+    return [f"map: {x}" for x in geo_check.map_problems(post["map"])]
 
 
 def alaska_names():
@@ -932,7 +951,7 @@ def self_test():
           "stakes": ["power"], "source_date": "2026-12-09",
           "who": "Kenai Peninsula and Anchorage households on Chugach and HEA pay more for power when Cook "
                  "Inlet gas runs short.",
-          "lands": {p: "2026-12-11T19:30:00Z" for p in PLATFORMS}}
+          "lands": {p: "2026-12-11T19:30:00Z" for p in PLATFORMS}, "map": None}
     ok(record(dict(sq), {"posts": [], "runs": []}) == [], "records a story with stakes, who, a fresh source and online slots")
     gov = {**sq, "stakes": [], "who": "The governor named an AI adviser."}
     errs = record(dict(gov), {"posts": [], "runs": []})
@@ -949,6 +968,20 @@ def self_test():
        "refuses a post that does not say when it lands on every platform")
     two = {**sq, "who": "Homer pays more. Kenai pays more too and the Assembly votes Tuesday."}
     ok(any("one plain sentence" in e for e in record(two, {"posts": [], "runs": []})), "who is one sentence")
+    # Maps must be geographically correct (owner, December 9th, 2026): Nikiski on the east shore.
+    proj = {"type": "conicEqualArea", "parallels": [55, 65], "rotate": [154, 0], "scale": 15000, "translate": [0, 0]}
+    sys.path.insert(0, str(REPO / "scripts"))
+    import geo_check
+    fwd, _ = geo_check.projector(proj)
+    east, west = fwd(-151.2888889, 60.6902778), fwd(-151.80, 60.70)
+    good_map = {"projection": proj, "labels": [{"place": "Nikiski", "text": "NIKISKI", "x": east[0], "y": east[1]}]}
+    ok(record({**sq, "map": good_map}, {"posts": [], "runs": []}) == [], "records a post whose map plots Nikiski from GNIS")
+    wrong = {**good_map, "labels": [{"place": "Nikiski", "text": "NIKISKI", "x": west[0], "y": west[1]}]}
+    ok(any(e.startswith("map: Nikiski") for e in record({**sq, "map": wrong}, {"posts": [], "runs": []})),
+       "refuses a map with Nikiski on the west shore of Cook Inlet")
+    ok(any(e.startswith("map must be") for e in record({k: v for k, v in sq.items() if k != "map"},
+                                                        {"posts": [], "runs": []})),
+       "refuses a post that doesn't say whether it shows a map")
     ok(story_problems({}, "2026-12-08") and record({**q, "edition_id": "2026-12-09-velocity-3"},
                                                    {"posts": [], "runs": []}) == [],
        "editions before December 10th keep their old record shape")

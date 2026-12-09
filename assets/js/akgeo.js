@@ -99,6 +99,46 @@
     return proj;
   }
 
+  /* Plot a place from the gazetteer and declare it for qa.py (2026-12-09).
+   *
+   * The owner: maps must be geographically correct. A map put Nikiski on the
+   * wrong shore of Cook Inlet. Every labeled place now comes from
+   * assets/geo/ak-gazetteer.json (USGS GNIS, built by scripts/gazetteer_build.py)
+   * through the slide's own projection, never a lon/lat or a screen point typed
+   * by hand. Each call records the place in window.__akMap, and qa.py runs
+   * scripts/geo_check.py on it: a label drawn away from its projected point, a
+   * place not in the gazetteer, or a place label the slide prints without
+   * declaring it, FAILs the frame.
+   *
+   *   const gaz = await (await fetch("@@ASSETS@@/geo/ak-gazetteer.json")).json();
+   *   const [x, y] = AKGeo.place(proj, gaz, "Nikiski", "NIKISKI");
+   *   // then draw the dot at x, y and the label beside it
+   *
+   * An area (Cook Inlet, Kenai Peninsula, a river) has no single point: pass the
+   * label's own point as opts.at, and qa.py checks it sits inside the area.
+   * Call it after every zoomTo/fitAxis, so the declared projection is the one
+   * the slide drew with. */
+  function norm(s) {
+    return String(s || "").toLowerCase().replace(/\u0121/g, "g").replace(/['\u2019.]/g, "")
+      .replace(/[^a-z0-9]+/g, " ").trim();
+  }
+  function place(proj, gaz, name, label, opts) {
+    var key = norm(name), hit = null;
+    ((gaz && gaz.places) || []).forEach(function (p) {
+      [p.name, p.gnis_name].concat(p.aliases || []).forEach(function (n) {
+        if (n && norm(n) === key && !hit) hit = p;
+      });
+    });
+    if (!hit) throw new Error("AKGeo.place: " + name + " is not in assets/geo/ak-gazetteer.json; add it from USGS GNIS first");
+    if (typeof proj.parallels !== "function") throw new Error("AKGeo.place: declare a conicEqualArea projection (AKGeo.alaskaProjection)");
+    var xy = (opts && opts.at) ? opts.at : proj([hit.lon, hit.lat]);
+    var m = global.__akMap || (global.__akMap = { projection: null, places: [] });
+    m.projection = { type: "conicEqualArea", parallels: proj.parallels(), rotate: proj.rotate(),
+                     center: proj.center(), scale: proj.scale(), translate: proj.translate() };
+    m.places.push({ place: hit.name, at: [xy[0], xy[1]], label: label || hit.name });
+    return [xy[0], xy[1]];
+  }
+
   global.AKGeo = { alaskaProjection: alaskaProjection, zoomTo: zoomTo,
-                   fitAxis: fitAxis, bounds: bounds };
+                   fitAxis: fitAxis, bounds: bounds, place: place };
 })(typeof window !== "undefined" ? window : globalThis);

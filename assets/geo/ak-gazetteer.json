@@ -1,0 +1,1364 @@
+{
+ "_source": {
+  "name": "U.S. Geological Survey, Geographic Names Information System (GNIS), Domestic Names, Alaska",
+  "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/GeographicNames/DomesticNames/DomesticNames_AK_Text.zip",
+  "file": "Text/DomesticNames_AK.txt",
+  "release": "2026-11-02",
+  "retrieved": "2026-12-09",
+  "datum": "NAD83, decimal degrees, the feature's primary point (prim_lat_dec, prim_long_dec)"
+ },
+ "_note": "Built by scripts/gazetteer_build.py from the GNIS file named in _source. Never edit a position by hand. A point is drawn at lat/lon. An area's label sits inside extent [west, south, east, north], widened by margin_km. scripts/geo_check.py checks every map against this file.",
+ "places": [
+  {
+   "name": "Adak",
+   "gnis_id": 1418109,
+   "class": "Populated Place",
+   "county": "Aleutians West (CA)",
+   "lat": 51.88,
+   "lon": -176.6580556,
+   "kind": "point"
+  },
+  {
+   "name": "Aleutian Islands",
+   "gnis_id": 1397822,
+   "class": "Island",
+   "county": "Aleutians West (CA)",
+   "lat": 52.0969444,
+   "lon": -173.5005556,
+   "kind": "area",
+   "extent": [
+    -176.6580556,
+    51.88,
+    -164.1866667,
+    54.7683333
+   ],
+   "extent_from": [
+    1418109,
+    1419424,
+    1411540
+   ],
+   "margin_km": 150
+  },
+  {
+   "name": "Anchor Point",
+   "gnis_id": 1412516,
+   "class": "Populated Place",
+   "county": "Kenai Peninsula",
+   "lat": 59.7766667,
+   "lon": -151.8313889,
+   "kind": "point"
+  },
+  {
+   "name": "Anchorage",
+   "gnis_id": 1398242,
+   "class": "Populated Place",
+   "county": "Anchorage",
+   "lat": 61.2180556,
+   "lon": -149.9002778,
+   "kind": "point"
+  },
+  {
+   "name": "Augustine Island",
+   "gnis_id": 1412553,
+   "class": "Island",
+   "county": "Kenai Peninsula",
+   "lat": 59.3627778,
+   "lon": -153.4305556,
+   "kind": "area",
+   "extent": [
+    -153.4305556,
+    59.3627778,
+    -153.4305556,
+    59.3627778
+   ],
+   "extent_from": [],
+   "margin_km": 8
+  },
+  {
+   "name": "Beaufort Sea",
+   "gnis_id": 1398774,
+   "class": "Sea",
+   "county": "North Slope",
+   "lat": 70.1374822,
+   "lon": -142.6809287,
+   "kind": "area",
+   "extent": [
+    -156.4811111,
+    70.1319444,
+    -142.6809287,
+    71.3875
+   ],
+   "extent_from": [
+    1408093,
+    1404349,
+    1412442
+   ],
+   "margin_km": 150
+  },
+  {
+   "name": "Beluga",
+   "gnis_id": 1865548,
+   "class": "Populated Place",
+   "county": "Kenai Peninsula",
+   "lat": 61.1411111,
+   "lon": -151.0827778,
+   "kind": "point"
+  },
+  {
+   "name": "Bering Sea",
+   "gnis_id": 1397835,
+   "class": "Sea",
+   "county": "Bethel",
+   "lat": 59.1402778,
+   "lon": -163.6597222,
+   "kind": "area",
+   "extent": [
+    -170.4469444,
+    53.8736111,
+    -160.6307338,
+    64.5011111
+   ],
+   "extent_from": [
+    1407125,
+    1419424,
+    1408970,
+    1418276
+   ],
+   "margin_km": 200
+  },
+  {
+   "name": "Bethel",
+   "gnis_id": 1398908,
+   "class": "Populated Place",
+   "county": "Bethel (CA)",
+   "lat": 60.7922222,
+   "lon": -161.7558333,
+   "kind": "point"
+  },
+  {
+   "name": "Big Lake",
+   "gnis_id": 1866933,
+   "class": "Populated Place",
+   "county": "Matanuska-Susitna",
+   "lat": 61.544989,
+   "lon": -149.817958,
+   "kind": "point"
+  },
+  {
+   "name": "Brevig Mission",
+   "gnis_id": 1420670,
+   "class": "Populated Place",
+   "county": "Nome (CA)",
+   "lat": 65.3347222,
+   "lon": -166.4891667,
+   "kind": "point"
+  },
+  {
+   "name": "Bristol Bay",
+   "gnis_id": 1418276,
+   "class": "Bay",
+   "county": "Aleutians East",
+   "lat": 55.9944949,
+   "lon": -160.6307338,
+   "kind": "area",
+   "extent": [
+    -160.6307338,
+    55.9886111,
+    -156.6613889,
+    59.0397222
+   ],
+   "extent_from": [
+    1401203,
+    1406798,
+    1404738,
+    1419074,
+    1399849
+   ],
+   "margin_km": 25
+  },
+  {
+   "name": "Cape Constantine",
+   "gnis_id": 1399849,
+   "class": "Cape",
+   "county": "Dillingham (CA)",
+   "lat": 58.3930556,
+   "lon": -158.8938889,
+   "kind": "point"
+  },
+  {
+   "name": "Cape Elizabeth",
+   "gnis_id": 1412719,
+   "class": "Cape",
+   "county": "Kenai Peninsula",
+   "lat": 59.1558333,
+   "lon": -151.8822222,
+   "kind": "point"
+  },
+  {
+   "name": "Cape Hinchinbrook",
+   "gnis_id": 1397640,
+   "class": "Cape",
+   "county": "Chugach",
+   "lat": 60.2347222,
+   "lon": -146.6416667,
+   "kind": "point"
+  },
+  {
+   "name": "Cape Lisburne",
+   "gnis_id": 1399894,
+   "class": "Cape",
+   "county": "North Slope",
+   "lat": 68.8811111,
+   "lon": -166.21,
+   "kind": "point"
+  },
+  {
+   "name": "Chugiak",
+   "gnis_id": 1400378,
+   "class": "Populated Place",
+   "county": "Anchorage",
+   "lat": 61.3888889,
+   "lon": -149.4819444,
+   "kind": "point"
+  },
+  {
+   "name": "Chukchi Sea",
+   "gnis_id": 1412788,
+   "class": "Sea",
+   "county": "North Slope",
+   "lat": 67.5984455,
+   "lon": -164.4473764,
+   "kind": "area",
+   "extent": [
+    -166.7347222,
+    67.5984455,
+    -156.4811111,
+    71.3875
+   ],
+   "extent_from": [
+    1408110,
+    1399894,
+    1411728,
+    1408093
+   ],
+   "margin_km": 150
+  },
+  {
+   "name": "Clam Gulch",
+   "gnis_id": 1412797,
+   "class": "Populated Place",
+   "county": "Kenai Peninsula",
+   "lat": 60.2311111,
+   "lon": -151.3936111,
+   "kind": "point"
+  },
+  {
+   "name": "Clear Space Force Station",
+   "gnis_id": 2512408,
+   "class": "Military",
+   "county": "Denali",
+   "lat": 64.3002876,
+   "lon": -149.1332,
+   "aliases": [
+    "Clear SFS",
+    "Clear"
+   ],
+   "kind": "point"
+  },
+  {
+   "name": "Cook Inlet",
+   "gnis_id": 1400652,
+   "class": "Bay",
+   "county": "Kenai Peninsula",
+   "lat": 58.9419444,
+   "lon": -153.1855556,
+   "kind": "area",
+   "extent": [
+    -153.9163889,
+    58.9419444,
+    -149.7947222,
+    61.3658333
+   ],
+   "extent_from": [
+    1404854,
+    1415450,
+    1413248,
+    1419700,
+    1414259,
+    1412955,
+    1413271,
+    1413783,
+    1413259
+   ],
+   "margin_km": 15
+  },
+  {
+   "name": "Cooper Landing",
+   "gnis_id": 1421192,
+   "class": "Populated Place",
+   "county": "Kenai Peninsula",
+   "lat": 60.49,
+   "lon": -149.8341667,
+   "kind": "point"
+  },
+  {
+   "name": "Cordova",
+   "gnis_id": 1421215,
+   "class": "Populated Place",
+   "county": "Chugach",
+   "lat": 60.5427778,
+   "lon": -145.7575,
+   "kind": "point"
+  },
+  {
+   "name": "Deadhorse",
+   "gnis_id": 1866941,
+   "class": "Populated Place",
+   "county": "North Slope",
+   "lat": 70.2055556,
+   "lon": -148.5116667,
+   "kind": "point"
+  },
+  {
+   "name": "Delta Junction",
+   "gnis_id": 1401104,
+   "class": "Populated Place",
+   "county": "Southeast Fairbanks (CA)",
+   "lat": 64.0377778,
+   "lon": -145.7322222,
+   "kind": "point"
+  },
+  {
+   "name": "Denali",
+   "gnis_id": 1414314,
+   "class": "Summit",
+   "county": "Denali",
+   "lat": 63.0691018,
+   "lon": -151.0062617,
+   "gnis_name": "Mount McKinley",
+   "aliases": [
+    "Mount McKinley"
+   ],
+   "kind": "point"
+  },
+  {
+   "name": "Dillingham",
+   "gnis_id": 1401203,
+   "class": "Populated Place",
+   "county": "Dillingham (CA)",
+   "lat": 59.0397222,
+   "lon": -158.4575,
+   "kind": "point"
+  },
+  {
+   "name": "Drift River",
+   "gnis_id": 1419700,
+   "class": "Populated Place",
+   "county": "Kenai Peninsula",
+   "lat": 60.5916667,
+   "lon": -152.1611111,
+   "kind": "point"
+  },
+  {
+   "name": "Dutch Harbor",
+   "gnis_id": 1419726,
+   "class": "Populated Place",
+   "county": "Aleutians West (CA)",
+   "lat": 53.8898,
+   "lon": -166.5422,
+   "kind": "point"
+  },
+  {
+   "name": "Eagle River",
+   "gnis_id": 1401545,
+   "class": "Populated Place",
+   "county": "Anchorage",
+   "lat": 61.3213889,
+   "lon": -149.5677778,
+   "kind": "point"
+  },
+  {
+   "name": "East Foreland",
+   "gnis_id": 1412955,
+   "class": "Cape",
+   "county": "Kenai Peninsula",
+   "lat": 60.7202778,
+   "lon": -151.4061111,
+   "kind": "point"
+  },
+  {
+   "name": "Eielson Air Force Base",
+   "gnis_id": 1417703,
+   "class": "Military",
+   "county": "Fairbanks North Star",
+   "lat": 64.6530556,
+   "lon": -147.0547222,
+   "aliases": [
+    "Eielson AFB",
+    "Eielson"
+   ],
+   "kind": "point"
+  },
+  {
+   "name": "Eklutna",
+   "gnis_id": 1401727,
+   "class": "Populated Place",
+   "county": "Anchorage",
+   "lat": 61.4580556,
+   "lon": -149.3622222,
+   "kind": "point"
+  },
+  {
+   "name": "Fairbanks",
+   "gnis_id": 1401958,
+   "class": "Populated Place",
+   "county": "Fairbanks North Star",
+   "lat": 64.8377778,
+   "lon": -147.7163889,
+   "kind": "point"
+  },
+  {
+   "name": "Fire Island",
+   "gnis_id": 1412459,
+   "class": "Island",
+   "county": "Anchorage",
+   "lat": 61.1594444,
+   "lon": -150.1986111,
+   "kind": "area",
+   "extent": [
+    -150.1986111,
+    61.1594444,
+    -150.1986111,
+    61.1594444
+   ],
+   "extent_from": [],
+   "margin_km": 6
+  },
+  {
+   "name": "Fort Yukon",
+   "gnis_id": 1402276,
+   "class": "Populated Place",
+   "county": "Yukon-Koyukuk (CA)",
+   "lat": 66.5647222,
+   "lon": -145.2738889,
+   "kind": "point"
+  },
+  {
+   "name": "Galena",
+   "gnis_id": 1402457,
+   "class": "Populated Place",
+   "county": "Yukon-Koyukuk (CA)",
+   "lat": 64.7333333,
+   "lon": -156.9275,
+   "kind": "point"
+  },
+  {
+   "name": "Gambell",
+   "gnis_id": 1402463,
+   "class": "Populated Place",
+   "county": "Nome (CA)",
+   "lat": 63.7797222,
+   "lon": -171.7411111,
+   "kind": "point"
+  },
+  {
+   "name": "Girdwood",
+   "gnis_id": 1422161,
+   "class": "Populated Place",
+   "county": "Anchorage",
+   "lat": 60.9425,
+   "lon": -149.1663889,
+   "kind": "point"
+  },
+  {
+   "name": "Gulf of Alaska",
+   "gnis_id": 1413097,
+   "class": "Sea",
+   "county": "Chugach",
+   "lat": 59.9270447,
+   "lon": -145.4882479,
+   "kind": "area",
+   "extent": [
+    -152.4072222,
+    57.79,
+    -145.4882479,
+    60.5427778
+   ],
+   "extent_from": [
+    1404875,
+    1421215,
+    1414598,
+    1397640
+   ],
+   "margin_km": 300
+  },
+  {
+   "name": "Healy",
+   "gnis_id": 1403275,
+   "class": "Populated Place",
+   "county": "Denali",
+   "lat": 63.8569444,
+   "lon": -148.9661111,
+   "kind": "point"
+  },
+  {
+   "name": "Homer",
+   "gnis_id": 1413141,
+   "class": "Populated Place",
+   "county": "Kenai Peninsula",
+   "lat": 59.6425,
+   "lon": -151.5483333,
+   "kind": "point"
+  },
+  {
+   "name": "Hope",
+   "gnis_id": 1422645,
+   "class": "Populated Place",
+   "county": "Kenai Peninsula",
+   "lat": 60.9202778,
+   "lon": -149.6402778,
+   "kind": "point"
+  },
+  {
+   "name": "Houston",
+   "gnis_id": 1416613,
+   "class": "Populated Place",
+   "county": "Matanuska-Susitna",
+   "lat": 61.6302778,
+   "lon": -149.8180556,
+   "kind": "point"
+  },
+  {
+   "name": "Iliamna Volcano",
+   "gnis_id": 1413180,
+   "class": "Summit",
+   "county": "Kenai Peninsula",
+   "lat": 60.0317271,
+   "lon": -153.0911662,
+   "aliases": [
+    "Iliamna"
+   ],
+   "kind": "point"
+  },
+  {
+   "name": "Joint Base Elmendorf-Richardson",
+   "gnis_id": 2813905,
+   "class": "Military",
+   "county": "Anchorage",
+   "lat": 61.252735,
+   "lon": -149.793434,
+   "gnis_name": "Joint Base Elemendorf-Richardson",
+   "aliases": [
+    "JBER",
+    "Elmendorf"
+   ],
+   "kind": "point"
+  },
+  {
+   "name": "Juneau",
+   "gnis_id": 1404263,
+   "class": "Populated Place",
+   "county": "Juneau",
+   "lat": 58.3019444,
+   "lon": -134.4197222,
+   "kind": "point"
+  },
+  {
+   "name": "Kachemak Bay",
+   "gnis_id": 1413248,
+   "class": "Bay",
+   "county": "Kenai Peninsula",
+   "lat": 59.6091667,
+   "lon": -151.3475,
+   "kind": "area",
+   "extent": [
+    -151.7113889,
+    59.4380556,
+    -151.3475,
+    59.6425
+   ],
+   "extent_from": [
+    1413141,
+    1413937
+   ],
+   "margin_km": 10
+  },
+  {
+   "name": "Kaktovik",
+   "gnis_id": 1404349,
+   "class": "Populated Place",
+   "county": "North Slope",
+   "lat": 70.1319444,
+   "lon": -143.6238889,
+   "kind": "point"
+  },
+  {
+   "name": "Kalgin Island",
+   "gnis_id": 1413259,
+   "class": "Island",
+   "county": "Kenai Peninsula",
+   "lat": 60.4647222,
+   "lon": -151.9308333,
+   "kind": "area",
+   "extent": [
+    -151.9308333,
+    60.4647222,
+    -151.9308333,
+    60.4647222
+   ],
+   "extent_from": [],
+   "margin_km": 12
+  },
+  {
+   "name": "Kasilof",
+   "gnis_id": 1413283,
+   "class": "Populated Place",
+   "county": "Kenai Peninsula",
+   "lat": 60.3375,
+   "lon": -151.2744444,
+   "kind": "point"
+  },
+  {
+   "name": "Kenai",
+   "gnis_id": 1413299,
+   "class": "Populated Place",
+   "county": "Kenai Peninsula",
+   "lat": 60.5544444,
+   "lon": -151.2583333,
+   "kind": "point"
+  },
+  {
+   "name": "Kenai Mountains",
+   "gnis_id": 1413301,
+   "class": "Range",
+   "county": "Kenai Peninsula",
+   "lat": 59.6922222,
+   "lon": -150.6155556,
+   "kind": "area",
+   "extent": [
+    -150.6155556,
+    59.6922222,
+    -149.3688889,
+    60.49
+   ],
+   "extent_from": [
+    1421192,
+    1417076
+   ],
+   "margin_km": 40
+  },
+  {
+   "name": "Kenai Peninsula",
+   "gnis_id": 1404582,
+   "class": "Cape",
+   "county": "Kenai Peninsula",
+   "lat": 60.1666667,
+   "lon": -150.25,
+   "kind": "area",
+   "extent": [
+    -151.9208333,
+    59.1558333,
+    -148.6838889,
+    61.0380556
+   ],
+   "extent_from": [
+    1413783,
+    1422645,
+    1414598,
+    1412986,
+    1413141,
+    1416651,
+    1412719,
+    1415757
+   ],
+   "margin_km": 15
+  },
+  {
+   "name": "Kenai River",
+   "gnis_id": 1413302,
+   "class": "Stream",
+   "county": "Kenai Peninsula",
+   "lat": 60.5438889,
+   "lon": -151.2786111,
+   "kind": "area",
+   "extent": [
+    -151.2786111,
+    60.3996327,
+    -149.4681019,
+    60.5438889
+   ],
+   "extent_from": [
+    1414025,
+    1414063,
+    1421192,
+    1423027
+   ],
+   "margin_km": 8
+  },
+  {
+   "name": "Ketchikan",
+   "gnis_id": 1423039,
+   "class": "Populated Place",
+   "county": "Ketchikan Gateway",
+   "lat": 55.3422222,
+   "lon": -131.6461111,
+   "kind": "point"
+  },
+  {
+   "name": "King Salmon",
+   "gnis_id": 1404738,
+   "class": "Populated Place",
+   "county": "Bristol Bay",
+   "lat": 58.6883333,
+   "lon": -156.6613889,
+   "kind": "point"
+  },
+  {
+   "name": "Knik",
+   "gnis_id": 1404853,
+   "class": "Populated Place",
+   "county": "Matanuska-Susitna",
+   "lat": 61.4577778,
+   "lon": -149.7288889,
+   "kind": "point"
+  },
+  {
+   "name": "Knik Arm",
+   "gnis_id": 1404854,
+   "class": "Bay",
+   "county": "Anchorage",
+   "lat": 61.3658333,
+   "lon": -149.7994444,
+   "kind": "area",
+   "extent": [
+    -149.9866807,
+    61.2382281,
+    -149.3622222,
+    61.4580556
+   ],
+   "extent_from": [
+    1416771,
+    1404853,
+    1401727
+   ],
+   "margin_km": 8
+  },
+  {
+   "name": "Kodiak",
+   "gnis_id": 1404875,
+   "class": "Populated Place",
+   "county": "Kodiak Island",
+   "lat": 57.79,
+   "lon": -152.4072222,
+   "aliases": [
+    "Kodiak City"
+   ],
+   "kind": "point"
+  },
+  {
+   "name": "Kodiak Island",
+   "gnis_id": 1404877,
+   "class": "Island",
+   "county": "Kodiak Island",
+   "lat": 57.3961111,
+   "lon": -153.4833333,
+   "kind": "area",
+   "extent": [
+    -153.4833333,
+    57.1269444,
+    -152.1566667,
+    57.79
+   ],
+   "extent_from": [
+    1404875,
+    1399847,
+    1411478,
+    1409620
+   ],
+   "margin_km": 30
+  },
+  {
+   "name": "Kotzebue",
+   "gnis_id": 1413378,
+   "class": "Populated Place",
+   "county": "Northwest Arctic",
+   "lat": 66.8983333,
+   "lon": -162.5966667,
+   "kind": "point"
+  },
+  {
+   "name": "Kuskokwim River",
+   "gnis_id": 1416402,
+   "class": "Stream",
+   "county": "Bethel (CA)",
+   "lat": 60.0830556,
+   "lon": -162.3338889,
+   "kind": "area",
+   "extent": [
+    -162.3338889,
+    60.0830556,
+    -155.5958333,
+    62.9563889
+   ],
+   "extent_from": [
+    1398908,
+    1406131
+   ],
+   "margin_km": 40
+  },
+  {
+   "name": "Matanuska River",
+   "gnis_id": 1406051,
+   "class": "Stream",
+   "county": "Matanuska-Susitna",
+   "lat": 61.4969444,
+   "lon": -149.2697222,
+   "kind": "area",
+   "extent": [
+    -149.2697222,
+    61.4969444,
+    -148.8941667,
+    61.7113889
+   ],
+   "extent_from": [
+    1407737,
+    1410456
+   ],
+   "margin_km": 10
+  },
+  {
+   "name": "McGrath",
+   "gnis_id": 1406131,
+   "class": "Populated Place",
+   "county": "Yukon-Koyukuk (CA)",
+   "lat": 62.9563889,
+   "lon": -155.5958333,
+   "kind": "point"
+  },
+  {
+   "name": "Moose Pass",
+   "gnis_id": 1417076,
+   "class": "Populated Place",
+   "county": "Kenai Peninsula",
+   "lat": 60.4875,
+   "lon": -149.3688889,
+   "kind": "point"
+  },
+  {
+   "name": "Mount Spurr",
+   "gnis_id": 1414051,
+   "class": "Summit",
+   "county": "Kenai Peninsula",
+   "lat": 61.2988141,
+   "lon": -152.2530825,
+   "aliases": [
+    "Spurr"
+   ],
+   "kind": "point"
+  },
+  {
+   "name": "Mount Susitna",
+   "gnis_id": 1410444,
+   "class": "Summit",
+   "county": "Matanuska-Susitna",
+   "lat": 61.4728945,
+   "lon": -150.7364991,
+   "aliases": [
+    "Sleeping Lady"
+   ],
+   "kind": "point"
+  },
+  {
+   "name": "Naknek",
+   "gnis_id": 1406798,
+   "class": "Populated Place",
+   "county": "Bristol Bay",
+   "lat": 58.7283333,
+   "lon": -157.0138889,
+   "kind": "point"
+  },
+  {
+   "name": "Nanwalek",
+   "gnis_id": 1412986,
+   "class": "Populated Place",
+   "county": "Kenai Peninsula",
+   "lat": 59.3563889,
+   "lon": -151.9208333,
+   "kind": "point"
+  },
+  {
+   "name": "Nenana",
+   "gnis_id": 1406940,
+   "class": "Populated Place",
+   "county": "Yukon-Koyukuk (CA)",
+   "lat": 64.5638889,
+   "lon": -149.0930556,
+   "kind": "point"
+  },
+  {
+   "name": "Nikiski",
+   "gnis_id": 1416651,
+   "class": "Populated Place",
+   "county": "Kenai Peninsula",
+   "lat": 60.6902778,
+   "lon": -151.2888889,
+   "kind": "point"
+  },
+  {
+   "name": "Nikolaevsk",
+   "gnis_id": 1417063,
+   "class": "Populated Place",
+   "county": "Kenai Peninsula",
+   "lat": 59.8119444,
+   "lon": -151.6105556,
+   "kind": "point"
+  },
+  {
+   "name": "Ninilchik",
+   "gnis_id": 1413634,
+   "class": "Populated Place",
+   "county": "Kenai Peninsula",
+   "lat": 60.0513889,
+   "lon": -151.6688889,
+   "kind": "point"
+  },
+  {
+   "name": "Nome",
+   "gnis_id": 1407125,
+   "class": "Populated Place",
+   "county": "Nome (CA)",
+   "lat": 64.5011111,
+   "lon": -165.4063889,
+   "kind": "point"
+  },
+  {
+   "name": "North Pole",
+   "gnis_id": 1407230,
+   "class": "Populated Place",
+   "county": "Fairbanks North Star",
+   "lat": 64.7511111,
+   "lon": -147.3494444,
+   "kind": "point"
+  },
+  {
+   "name": "Palmer",
+   "gnis_id": 1407737,
+   "class": "Populated Place",
+   "county": "Matanuska-Susitna",
+   "lat": 61.5997222,
+   "lon": -149.1127778,
+   "kind": "point"
+  },
+  {
+   "name": "Petersburg",
+   "gnis_id": 1424228,
+   "class": "Populated Place",
+   "county": "Petersburg Borough",
+   "lat": 56.811298,
+   "lon": -132.951307,
+   "kind": "point"
+  },
+  {
+   "name": "Point Barrow",
+   "gnis_id": 1408093,
+   "class": "Cape",
+   "county": "North Slope",
+   "lat": 71.3875,
+   "lon": -156.4811111,
+   "kind": "point"
+  },
+  {
+   "name": "Point Hope",
+   "gnis_id": 1408110,
+   "class": "Populated Place",
+   "county": "North Slope",
+   "lat": 68.3486111,
+   "lon": -166.7347222,
+   "kind": "point"
+  },
+  {
+   "name": "Point MacKenzie",
+   "gnis_id": 1865561,
+   "class": "Populated Place",
+   "county": "Matanuska-Susitna",
+   "lat": 61.3597222,
+   "lon": -149.9783333,
+   "kind": "point"
+  },
+  {
+   "name": "Point Possession",
+   "gnis_id": 1413783,
+   "class": "Cape",
+   "county": "Kenai Peninsula",
+   "lat": 61.0380556,
+   "lon": -150.3747222,
+   "kind": "point"
+  },
+  {
+   "name": "Port Graham",
+   "gnis_id": 1413800,
+   "class": "Populated Place",
+   "county": "Kenai Peninsula",
+   "lat": 59.3513889,
+   "lon": -151.8297222,
+   "kind": "point"
+  },
+  {
+   "name": "Port Moller",
+   "gnis_id": 1419074,
+   "class": "Populated Place",
+   "county": "Aleutians East",
+   "lat": 55.9886111,
+   "lon": -160.5769444,
+   "kind": "point"
+  },
+  {
+   "name": "Prince William Sound",
+   "gnis_id": 1424654,
+   "class": "Sea",
+   "county": "Chugach",
+   "lat": 60.6689197,
+   "lon": -146.395929,
+   "kind": "area",
+   "extent": [
+    -148.6838889,
+    60.2347222,
+    -145.7575,
+    61.1308333
+   ],
+   "extent_from": [
+    1415757,
+    1412465,
+    1421215,
+    1397640
+   ],
+   "margin_km": 15
+  },
+  {
+   "name": "Prudhoe Bay",
+   "gnis_id": 1408327,
+   "class": "Populated Place",
+   "county": "North Slope",
+   "lat": 70.2552778,
+   "lon": -148.3372222,
+   "kind": "point"
+  },
+  {
+   "name": "Redoubt Volcano",
+   "gnis_id": 1413853,
+   "class": "Summit",
+   "county": "Kenai Peninsula",
+   "lat": 60.4850863,
+   "lon": -152.743591,
+   "aliases": [
+    "Redoubt"
+   ],
+   "kind": "point"
+  },
+  {
+   "name": "Saint Lawrence Island",
+   "gnis_id": 1408970,
+   "class": "Island",
+   "county": "Nome (CA)",
+   "lat": 63.5027778,
+   "lon": -170.4469444,
+   "kind": "area",
+   "extent": [
+    -171.7411111,
+    63.5027778,
+    -170.4469444,
+    63.7797222
+   ],
+   "extent_from": [
+    1402463,
+    1409106
+   ],
+   "margin_km": 40
+  },
+  {
+   "name": "Savoonga",
+   "gnis_id": 1409106,
+   "class": "Populated Place",
+   "county": "Nome (CA)",
+   "lat": 63.6941667,
+   "lon": -170.4788889,
+   "kind": "point"
+  },
+  {
+   "name": "Seldovia",
+   "gnis_id": 1413937,
+   "class": "Populated Place",
+   "county": "Kenai Peninsula",
+   "lat": 59.4380556,
+   "lon": -151.7113889,
+   "kind": "point"
+  },
+  {
+   "name": "Seward",
+   "gnis_id": 1414598,
+   "class": "Populated Place",
+   "county": "Kenai Peninsula",
+   "lat": 60.1041667,
+   "lon": -149.4422222,
+   "kind": "point"
+  },
+  {
+   "name": "Shishaldin Volcano",
+   "gnis_id": 1419236,
+   "class": "Summit",
+   "county": "Aleutians East",
+   "lat": 54.7562844,
+   "lon": -163.9697987,
+   "aliases": [
+    "Shishaldin"
+   ],
+   "kind": "point"
+  },
+  {
+   "name": "Sitka",
+   "gnis_id": 1414736,
+   "class": "Populated Place",
+   "county": "Sitka",
+   "lat": 57.0530556,
+   "lon": -135.33,
+   "kind": "point"
+  },
+  {
+   "name": "Skwentna",
+   "gnis_id": 1866975,
+   "class": "Populated Place",
+   "county": "Matanuska-Susitna",
+   "lat": 61.9902778,
+   "lon": -151.3977778,
+   "kind": "point"
+  },
+  {
+   "name": "Soldotna",
+   "gnis_id": 1414025,
+   "class": "Populated Place",
+   "county": "Kenai Peninsula",
+   "lat": 60.4877778,
+   "lon": -151.0583333,
+   "kind": "point"
+  },
+  {
+   "name": "Sterling",
+   "gnis_id": 1414063,
+   "class": "Populated Place",
+   "county": "Kenai Peninsula",
+   "lat": 60.5372222,
+   "lon": -150.7647222,
+   "kind": "point"
+  },
+  {
+   "name": "Susitna River",
+   "gnis_id": 1416406,
+   "class": "Stream",
+   "county": "Matanuska-Susitna",
+   "lat": 61.2705556,
+   "lon": -150.5758333,
+   "kind": "area",
+   "extent": [
+    -150.5758333,
+    61.2705556,
+    -150.1094444,
+    62.3238889
+   ],
+   "extent_from": [
+    1410591
+   ],
+   "margin_km": 15
+  },
+  {
+   "name": "Sutton",
+   "gnis_id": 1410456,
+   "class": "Populated Place",
+   "county": "Matanuska-Susitna",
+   "lat": 61.7113889,
+   "lon": -148.8941667,
+   "kind": "point"
+  },
+  {
+   "name": "Talkeetna",
+   "gnis_id": 1410591,
+   "class": "Populated Place",
+   "county": "Matanuska-Susitna",
+   "lat": 62.3238889,
+   "lon": -150.1094444,
+   "kind": "point"
+  },
+  {
+   "name": "Tanana",
+   "gnis_id": 1410629,
+   "class": "Populated Place",
+   "county": "Yukon-Koyukuk (CA)",
+   "lat": 65.1719444,
+   "lon": -152.0788889,
+   "kind": "point"
+  },
+  {
+   "name": "Tok",
+   "gnis_id": 1411046,
+   "class": "Populated Place",
+   "county": "Southeast Fairbanks (CA)",
+   "lat": 63.3366667,
+   "lon": -142.9855556,
+   "kind": "point"
+  },
+  {
+   "name": "Turnagain Arm",
+   "gnis_id": 1415450,
+   "class": "Bay",
+   "county": "Kenai Peninsula",
+   "lat": 60.9872222,
+   "lon": -149.7947222,
+   "kind": "area",
+   "extent": [
+    -150.3747222,
+    60.9202778,
+    -149.1663889,
+    61.0380556
+   ],
+   "extent_from": [
+    1422645,
+    1422161,
+    1413783
+   ],
+   "margin_km": 8
+  },
+  {
+   "name": "Tyonek",
+   "gnis_id": 1414206,
+   "class": "Populated Place",
+   "county": "Kenai Peninsula",
+   "lat": 61.0680556,
+   "lon": -151.1369444,
+   "kind": "point"
+  },
+  {
+   "name": "Unalaska",
+   "gnis_id": 1419424,
+   "class": "Populated Place",
+   "county": "Aleutians West (CA)",
+   "lat": 53.8736111,
+   "lon": -166.5366667,
+   "kind": "point"
+  },
+  {
+   "name": "Unimak Island",
+   "gnis_id": 1411540,
+   "class": "Island",
+   "county": "Aleutians East",
+   "lat": 54.7683333,
+   "lon": -164.1866667,
+   "kind": "area",
+   "extent": [
+    -164.1866667,
+    54.7562844,
+    -163.9697987,
+    54.7683333
+   ],
+   "extent_from": [
+    1419236
+   ],
+   "margin_km": 40
+  },
+  {
+   "name": "Utqiaġvik",
+   "gnis_id": 1398635,
+   "class": "Populated Place",
+   "county": "North Slope",
+   "lat": 71.2905556,
+   "lon": -156.7886111,
+   "aliases": [
+    "Utqiagvik",
+    "Barrow"
+   ],
+   "kind": "point"
+  },
+  {
+   "name": "Valdez",
+   "gnis_id": 1412465,
+   "class": "Populated Place",
+   "county": "Chugach",
+   "lat": 61.1308333,
+   "lon": -146.3483333,
+   "kind": "point"
+  },
+  {
+   "name": "Wainwright",
+   "gnis_id": 1411728,
+   "class": "Populated Place",
+   "county": "North Slope",
+   "lat": 70.6369444,
+   "lon": -160.0383333,
+   "kind": "point"
+  },
+  {
+   "name": "Wasilla",
+   "gnis_id": 1411788,
+   "class": "Populated Place",
+   "county": "Matanuska-Susitna",
+   "lat": 61.5813889,
+   "lon": -149.4394444,
+   "kind": "point"
+  },
+  {
+   "name": "West Foreland",
+   "gnis_id": 1414259,
+   "class": "Cape",
+   "county": "Kenai Peninsula",
+   "lat": 60.7630556,
+   "lon": -151.7875,
+   "kind": "point"
+  },
+  {
+   "name": "Whittier",
+   "gnis_id": 1415757,
+   "class": "Populated Place",
+   "county": "Chugach",
+   "lat": 60.7730556,
+   "lon": -148.6838889,
+   "kind": "point"
+  },
+  {
+   "name": "Willow",
+   "gnis_id": 1417146,
+   "class": "Populated Place",
+   "county": "Matanuska-Susitna",
+   "lat": 61.7472222,
+   "lon": -150.0375,
+   "kind": "point"
+  },
+  {
+   "name": "Wrangell",
+   "gnis_id": 1415843,
+   "class": "Populated Place",
+   "county": "Wrangell",
+   "lat": 56.4708333,
+   "lon": -132.3766667,
+   "kind": "point"
+  },
+  {
+   "name": "Yukon River",
+   "gnis_id": 1416412,
+   "class": "Stream",
+   "county": "Kusilvak (CA)",
+   "lat": 62.5986111,
+   "lon": -164.8,
+   "kind": "area",
+   "extent": [
+    -164.8,
+    62.5986111,
+    -145.2738889,
+    66.5647222
+   ],
+   "extent_from": [
+    1402457,
+    1402276,
+    1410629
+   ],
+   "margin_km": 40
+  }
+ ]
+}

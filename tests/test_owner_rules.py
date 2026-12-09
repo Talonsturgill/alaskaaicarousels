@@ -35,6 +35,7 @@ import beat_weight  # noqa: E402
 import caption_gate  # noqa: E402
 import director_room  # noqa: E402
 import format_mix  # noqa: E402
+import geo_check  # noqa: E402
 import human_pace  # noqa: E402
 import mcp_publish_guard  # noqa: E402
 import motion_check  # noqa: E402
@@ -583,6 +584,58 @@ class OwnerRules(unittest.TestCase):
         self.assertEqual(out[0]["id"], "cook-inlet")
         self.assertFalse(out[1]["can_lead"])
         self.assertGreaterEqual(out[0]["score"], 7.0)
+
+    def test_maps_geographically_correct(self):
+        # The replay: a map put Nikiski on the west shore of Cook Inlet. GNIS puts it on the east
+        # shore, on the Kenai Peninsula, at 60.69 N 151.29 W (feature 1416651).
+        nikiski = geo_check.lookup("Nikiski")
+        self.assertEqual(nikiski["gnis_id"], 1416651)
+        self.assertEqual(nikiski["county"], "Kenai Peninsula")
+        self.assertAlmostEqual(nikiski["lat"], 60.69, places=2)
+        self.assertAlmostEqual(nikiski["lon"], -151.29, places=2)
+        self.assertIn("GNIS", geo_check.gazetteer()["_source"]["name"])
+        # Cook Inlet zoomed to read, the house projection (d3.geoConicEqualArea, 55/65, 154 W)
+        proj = {"type": "conicEqualArea", "parallels": [55, 65], "rotate": [154, 0], "scale": 15000,
+                "translate": [0, 0]}
+        fwd, _ = geo_check.projector(proj)
+        kx, ky = fwd(-151.2583333, 60.5544444)
+        proj["translate"] = [540 - kx, 675 - ky]
+        fwd, _ = geo_check.projector(proj)
+        west = fwd(-151.80, 60.70)                 # across the inlet, toward the West Foreland
+        right = geo_check.plot(proj, ["Nikiski"])[0]
+        wrong = {"projection": proj, "labels": [{"place": "Nikiski", "text": "NIKISKI", "x": west[0], "y": west[1]}]}
+        problems = geo_check.map_problems(wrong)
+        self.assertTrue(problems and "Nikiski is drawn" in problems[0] and "W of where USGS GNIS" in problems[0])
+        good = {"projection": proj, "labels": [{"place": "Nikiski", "text": "NIKISKI", "x": right["x"], "y": right["y"]}]}
+        self.assertEqual(geo_check.map_problems(good), [])
+        # the same map on every route a map is made
+        post = {"edition_id": "2026-12-10-velocity-1", "map": wrong}
+        self.assertTrue(velocity.map_problems(post))
+        self.assertEqual(velocity.map_problems(dict(post, map=good)), [])
+        self.assertTrue(velocity.map_problems({"edition_id": "2026-12-10-velocity-1"}))
+        rec = {"map": {"projection": proj, "places": [{"place": "Nikiski", "at": list(west), "label": "NIKISKI"}]},
+               "text_nodes": [{"text": "NIKISKI"}], "geo_loaded": True}
+        self.assertTrue(geo_check.deck_problems(rec))
+        rec["map"]["places"][0]["at"] = [right["x"], right["y"]]
+        self.assertEqual(geo_check.deck_problems(rec), [])
+        rec["text_nodes"].append({"text": "Beluga"})              # printed by hand, never declared
+        self.assertTrue(any("Beluga" in p for p in geo_check.deck_problems(rec)))
+        kit = {"scenes": {"s": {"props": [{"id": "m", "type": "map"}], "events": [
+            {"prop": "m", "act": "pin", "at": {"s": 1}, "args": {"place": "Nikiski", "lon": -151.80, "lat": 60.70}}]}}}
+        self.assertTrue(geo_check.kit_problems(kit))
+        del kit["scenes"]["s"]["events"][0]["args"]["lon"], kit["scenes"]["s"]["events"][0]["args"]["lat"]
+        self.assertEqual(geo_check.kit_problems(kit, resolve=True), [])
+        self.assertEqual(kit["scenes"]["s"]["events"][0]["args"]["lon"], nikiski["lon"])
+        svg = (f'<svg xmlns="http://www.w3.org/2000/svg" data-map=\'{json.dumps({"projection": proj})}\'>'
+               f'<text data-place="Nikiski" x="{west[0]}" y="{west[1]}">NIKISKI</text></svg>')
+        self.assertTrue(geo_check.svg_problems(svg))
+        # a painted map is refused before any money is spent
+        with self.assertRaises(paid_outputs.Refused):
+            paid_outputs.refuse_request(
+                "https://generativelanguage.googleapis.com/v1beta/models/gemini-3-pro-image:generateContent",
+                {"contents": [{"parts": [{"text": "A painted map of Cook Inlet with Nikiski on its shore"}]}]})
+        # and no hand-typed place in the repo's own tables sits off GNIS
+        self.assertEqual(geo_check.tables_problems(), [])
 
 
 if __name__ == "__main__":

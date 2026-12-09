@@ -3331,6 +3331,32 @@ IN_PAGE_QA_JS = """
      leader arrives. The authoring is again the point, you can't write `label`
      without having written the label.
   */
+  /* MAPS MUST BE GEOGRAPHICALLY CORRECT (owner, 2026-12-09). A map put Nikiski on
+     the wrong shore of Cook Inlet. A slide that labels places declares them in
+     window.__akMap = {projection, places: [{place, at: [x, y], label}]}, which
+     AKGeo.place writes as it plots each place from assets/geo/ak-gazetteer.json
+     (USGS GNIS) through the slide's own projection. qa.py hands both to
+     scripts/geo_check.py: a place drawn away from its projected point, a place
+     not in the gazetteer, or a place label printed on a slide that loaded
+     geographic data without declaring it, FAILs. */
+  out.map = null;
+  out.geo_loaded = false;
+  try {
+    const m = window.__akMap;
+    if (m && typeof m === "object") {
+      out.map = JSON.parse(JSON.stringify({
+        projection: m.projection || null,
+        places: (Array.isArray(m.places) ? m.places : []).slice(0, 80) }));
+    }
+  } catch (e) {
+    out.map = { projection: null, places: [], error: String(e).slice(0, 140) };
+  }
+  try {
+    out.geo_loaded = typeof window.AKGeo !== "undefined" ||
+      (performance.getEntriesByType("resource") || []).some(
+        (r) => String(r.name).indexOf("/geo/") >= 0 && String(r.name).indexOf(".json") >= 0);
+  } catch (e) {}
+
   out.leaders = [];
   try {
     const pt = (v) => Array.isArray(v) && v.length === 2 &&
@@ -4892,7 +4918,7 @@ def render_slide(browser, path: Path, out_png: Path, width: int, height: int,
                                        "lit_edges_frames",
                                        "path_discards", "discard_count",
                                        "evenodd_ops", "upscaled_layers",
-                                       "declaration_misses",
+                                       "declaration_misses", "map", "geo_loaded",
                                        "ink_law", "inks", "ink_cap",
                                        "paint")})
         page.screenshot(path=str(out_png), clip={"x": 0, "y": 0, "width": width, "height": height})

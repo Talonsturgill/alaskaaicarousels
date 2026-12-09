@@ -327,6 +327,21 @@
     "scripts/beat_weight.py rank (stakes outrank the beat, --velocity never leads without them)"
    ],
    "test": "test_story_matters"
+  },
+  {
+   "id": "maps-geographically-correct",
+   "date": "2026-12-09",
+   "words": "maps must be geographically correct",
+   "basis": "Every labeled place on a map comes from assets/geo/ak-gazetteer.json, built by scripts/gazetteer_build.py from USGS GNIS Domestic Names (Alaska), and is plotted through the map's declared projection, never placed by hand. A label drawn away from its projected point, a place not in the gazetteer, or a map painted by an image model is refused. Nikiski is on the east shore of Cook Inlet, on the Kenai Peninsula, at 60.69 N 151.29 W (GNIS feature 1416651).",
+   "failure": "a map that put Nikiski on the wrong (west) shore of Cook Inlet",
+   "check": [
+    "scripts/geo_check.py map_problems, svg_problems, deck_problems, kit_problems, tables_problems",
+    "scripts/velocity.py map_problems (record: every post says whether it shows a map, and a map is checked)",
+    "scripts/video_kit.py plan_problems (a map pin names its gazetteer place and takes GNIS lon and lat)",
+    ".claude/skills/carousel-engine/qa.py (window.__akMap through geo_check.deck_problems)",
+    "scripts/paid_outputs.py refuse_request (an image model asked to paint a map)"
+   ],
+   "test": "test_maps_geographically_correct"
   }
  ]
 }

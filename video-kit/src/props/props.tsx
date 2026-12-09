@@ -318,6 +318,8 @@ const MapDraw: React.FC<{p: PropSpec; c: PropCtx}> = ({p, c}) => {
     <g>
       <path d={AK_GEO_PATH} transform={`scale(${s})`} pathLength={1} fill="#e7dfc9" fillOpacity={fill}
             stroke={INK} strokeWidth={3} strokeDasharray="1 1" strokeDashoffset={1 - k} vectorEffect="non-scaling-stroke" />
+      {/* a pin's lon and lat are its gazetteer place's (scripts/geo_check.py kit_problems fills them in
+          prep), and its label is drawn here at the projected point, never placed by hand */}
       {actsOf(c.acts, 'pin').map((pn, i) => {
         const [x, y] = akProject(Number(pn.args.lon), Number(pn.args.lat), {w});
         const d = c.f - pn.at;
@@ -331,6 +333,10 @@ const MapDraw: React.FC<{p: PropSpec; c: PropCtx}> = ({p, c}) => {
               <path d="M0,0 C-10,-14 -14,-22 -14,-30 A14,14 0 1 1 14,-30 C14,-22 10,-14 0,0 Z" fill="#c0392b" stroke={INK} strokeWidth={3} />
               <circle cx={0} cy={-30} r={5} fill="#fff" />
             </g>
+            {pn.args.label ? (
+              <text x={20} y={-26 + drop} fontFamily={MONO} fontWeight={700} fontSize={22} fill={INK}
+                    stroke="#f7f1e1" strokeWidth={5} paintOrder="stroke">{String(pn.args.label)}</text>
+            ) : null}
           </g>
         );
       })}

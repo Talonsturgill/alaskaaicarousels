@@ -374,6 +374,21 @@ included, gets the same released Reel with its music. Pinterest stays silent. Se
 to stop. The film in `Talonsturgill/alaska-ai-weekly` keeps its MacLeod pick.
 Self-test: `python3 scripts/fb_music.py --self-test`.
 
+## Maps are geographically correct (owner, December 9th, 2026)
+
+A map put Nikiski on the wrong shore of Cook Inlet. Nikiski is on the east shore, on the Kenai
+Peninsula, at 60.69 N 151.29 W (USGS GNIS feature 1416651). Every labeled place on any map, in a
+carousel slide, a velocity still, a video-kit film or an SVG, now comes from
+`assets/geo/ak-gazetteer.json`, built by `scripts/gazetteer_build.py` from USGS GNIS Domestic Names
+(Alaska) and never edited by hand. A place that isn't there is added from GNIS before it is
+labeled. Every place is plotted through the map's declared projection, never placed by eye:
+`AKGeo.place` in slide code (it writes `window.__akMap`, which `qa.py` checks), a map pin's
+`place` in the video kit (prep fills its lon and lat), `geo_check.py plot` for anything else, and a
+velocity post records its map in `post.json`'s `map`. `scripts/geo_check.py` refuses a label drawn
+away from its projected point, a place not in the gazetteer and a place label printed without its
+declaration, and `paid_outputs.refuse_request` refuses an image model asked to paint a map. A map
+is code. Owner rule `maps-geographically-correct`, test `test_maps_geographically_correct`.
+
 ## The governor's AI promises (December 9th, 2026)
 
 `/governor-ai/` tracks the ten AI and data center promises in Governor

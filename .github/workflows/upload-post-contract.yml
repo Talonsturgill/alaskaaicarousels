@@ -52,6 +52,13 @@ on:
       - 'knowledge/VIDEO_PLAYBOOK.md'
       - '.claude/agents/**'
       - 'prompts/agency_story_routine.md'
+      - 'scripts/geo_check.py'
+      - 'scripts/gazetteer_build.py'
+      - 'assets/geo/ak-gazetteer.json'
+      - 'assets/geo/alaska-places.json'
+      - 'assets/js/**'
+      - 'scripts/paid_outputs.py'
+      - '.claude/skills/carousel-engine/**'
   push:
     branches: [main]
     paths:
@@ -105,6 +112,13 @@ on:
       - 'knowledge/VIDEO_PLAYBOOK.md'
       - '.claude/agents/**'
       - 'prompts/agency_story_routine.md'
+      - 'scripts/geo_check.py'
+      - 'scripts/gazetteer_build.py'
+      - 'assets/geo/ak-gazetteer.json'
+      - 'assets/geo/alaska-places.json'
+      - 'assets/js/**'
+      - 'scripts/paid_outputs.py'
+      - '.claude/skills/carousel-engine/**'
 permissions:
   contents: read
 jobs:
@@ -149,6 +163,8 @@ jobs:
         run: python3 scripts/view_tracker.py self-test
       - name: Velocity lane, windows, live X count, dedupe and copy rules (no provider calls)
         run: python3 scripts/velocity.py --self-test && python3 tests/wrap_run_velocity_verify.py && python3 scripts/coverage.py --self-test && python3 scripts/format_mix.py --self-test && python3 scripts/platform_coverage.py --self-test
+      - name: Maps plotted from the USGS GNIS gazetteer, no painted maps (local only)
+        run: python3 scripts/geo_check.py --self-test
       - name: Seven day story rule, no repeat within a week on any platform (no provider calls)
         run: python3 scripts/story_guard.py --self-test
       - name: Human pace, spacing between posts on one platform (no provider calls)
