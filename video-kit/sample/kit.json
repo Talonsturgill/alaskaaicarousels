@@ -1,0 +1,337 @@
+{
+ "scenes": {
+  "office": {
+   "set": "office",
+   "set_args": {
+    "easel_x": 730,
+    "easel_y0": 585,
+    "easel_y1": 1385,
+    "easel_w": 500
+   },
+   "actors": [
+    {
+     "id": "reader",
+     "cast": "reader",
+     "x": 300,
+     "y": 1560,
+     "scale": 1.5,
+     "speaks": true,
+     "look_at": "camera"
+    }
+   ],
+   "props": [
+    {
+     "id": "notice",
+     "type": "notice",
+     "x": 510,
+     "y": 640,
+     "args": {
+      "ref": "RFI 2527H198  /  DOT&PF",
+      "title": "DMIO Annual Training",
+      "subtitle": "Training subjects, Southcoast Region",
+      "rows": [
+       "Leadership, Supervision, and Management",
+       "Professional Skills and Career Development",
+       "Project, Program, and Contract Management",
+       "Engineering, Design, Infrastructure, and Technical Disciplines",
+       "Construction, Maintenance, and Field Operations",
+       "Occupational Health and Workplace Safety",
+       "Transportation Safety and Traffic Operations",
+       "Information Technology and Digital Skills",
+       "Data Analytics, Artificial Intelligence, and Emerging Technologies",
+       "Regulatory Compliance, Environmental Review, Right-of-way, Government Operations",
+       "Emergency Management and Incident Response",
+       "Planning and Infrastructure Resilience",
+       "Marine and Multimodal Surface Transportation",
+       "Skilled Trades, Equipment Operation, and Technical Certifications",
+       "Public Engagement, Communications, and Customer Service"
+      ],
+      "wrap_row": 9
+     }
+    },
+    {
+     "id": "counter",
+     "type": "counter",
+     "x": 730,
+     "y": 440,
+     "args": {
+      "to": 15,
+      "from": 1,
+      "label": "TRAINING SUBJECTS"
+     }
+    },
+    {
+     "id": "mug",
+     "type": "mug",
+     "x": 900,
+     "y": 1610,
+     "z": 1.32
+    }
+   ],
+   "events": [
+    {
+     "prop": "notice",
+     "act": "cascade",
+     "at": {
+      "s": 0
+     },
+     "until": {
+      "line": "l1",
+      "word": "subjects"
+     }
+    },
+    {
+     "prop": "counter",
+     "act": "count",
+     "at": {
+      "s": 0
+     },
+     "until": {
+      "line": "l1",
+      "word": "subjects"
+     }
+    },
+    {
+     "prop": "notice",
+     "act": "stamp",
+     "at": {
+      "line": "l1",
+      "word": "state"
+     },
+     "args": {
+      "text": "STATE OF ALASKA",
+      "sub": "DOT&PF",
+      "x": 270,
+      "y": 26,
+      "rot": -7
+     }
+    },
+    {
+     "actor": "reader",
+     "gesture": "present",
+     "at": {
+      "line": "l1",
+      "word": "list"
+     },
+     "target": "prop:notice.row5"
+    },
+    {
+     "actor": "reader",
+     "gesture": "look",
+     "at": {
+      "line": "l1",
+      "word": "One",
+      "occurrence": 2
+     },
+     "target": "prop:notice.row9"
+    },
+    {
+     "prop": "notice",
+     "act": "mark",
+     "at": {
+      "line": "l1",
+      "word": "names"
+     },
+     "args": {
+      "row": 9,
+      "tab": "A I"
+     }
+    },
+    {
+     "actor": "reader",
+     "gesture": "point",
+     "at": {
+      "line": "l1",
+      "word": "A"
+     },
+     "target": "prop:notice.row9"
+    },
+    {
+     "actor": "reader",
+     "gesture": "tap",
+     "at": {
+      "line": "l2",
+      "word": "nine"
+     },
+     "target": "prop:notice.row9",
+     "hold_s": 0.9
+    },
+    {
+     "prop": "notice",
+     "act": "highlight",
+     "at": {
+      "line": "l2",
+      "word": "data"
+     },
+     "until": {
+      "line": "l2",
+      "word": "technologies",
+      "offset_s": 0.6
+     },
+     "args": {
+      "row": 9
+     }
+    },
+    {
+     "actor": "reader",
+     "gesture": "talk",
+     "at": {
+      "line": "l2",
+      "word": "intelligence"
+     }
+    },
+    {
+     "actor": "reader",
+     "gesture": "nod",
+     "at": {
+      "line": "l2",
+      "word": "technologies"
+     }
+    },
+    {
+     "actor": "reader",
+     "gesture": "present",
+     "at": {
+      "line": "l2",
+      "word": "other"
+     },
+     "target": "prop:notice.row12",
+     "hold_s": 0.7
+    },
+    {
+     "prop": "notice",
+     "act": "ripple",
+     "at": {
+      "line": "l2",
+      "word": "other"
+     },
+     "until": {
+      "line": "l2",
+      "word": "nothing"
+     },
+     "args": {
+      "except": 9
+     }
+    },
+    {
+     "prop": "notice",
+     "act": "dim",
+     "at": {
+      "line": "l2",
+      "word": "nothing"
+     },
+     "args": {
+      "except": 9
+     }
+    },
+    {
+     "actor": "reader",
+     "gesture": "shrug",
+     "at": {
+      "line": "l2",
+      "word": "nothing"
+     }
+    },
+    {
+     "prop": "notice",
+     "act": "open",
+     "at": {
+      "line": "l2",
+      "word": "listed"
+     },
+     "args": {
+      "row": 9,
+      "text": "NOTHING LISTED"
+     }
+    },
+    {
+     "actor": "reader",
+     "gesture": "look",
+     "at": {
+      "s": 17.3
+     },
+     "target": "camera"
+    }
+   ]
+  }
+ },
+ "shots": {
+  "s1a": {
+   "scene": "office",
+   "subject": "prop:notice.center",
+   "camera": [
+    {
+     "zoom": 1.75,
+     "dy": -70,
+     "aperture": 0.35
+    }
+   ]
+  },
+  "s1b": {
+   "scene": "office"
+  },
+  "s1c": {
+   "scene": "office",
+   "subject": "actor:reader.medium",
+   "camera": [
+    {
+     "dx": 170,
+     "dy": 40
+    }
+   ]
+  },
+  "s2a": {
+   "scene": "office",
+   "subject": "prop:notice.row9.mid",
+   "match": "prop:notice.row9",
+   "camera": [
+    {
+     "zoom": 2.35,
+     "dx": 0,
+     "dy": 70
+    }
+   ]
+  },
+  "s2b": {
+   "scene": "office",
+   "subject": "actor:reader.face",
+   "camera": [
+    {
+     "dx": 30,
+     "dy": 75
+    }
+   ]
+  },
+  "s2c": {
+   "scene": "office",
+   "subject": "actor:reader.medium",
+   "camera": [
+    {
+     "dx": 200
+    }
+   ]
+  },
+  "s2d": {
+   "scene": "office",
+   "subject": "prop:notice.row9",
+   "camera": [
+    {
+     "dx": -10,
+     "dy": 80
+    },
+    {
+     "at": {
+      "s": 17.6
+     },
+     "subject": "prop:notice.center",
+     "framing": "insert",
+     "zoom": 1.75,
+     "dy": -70,
+     "aperture": 0.35
+    }
+   ]
+  }
+ },
+ "captions": true,
+ "tag": "ILLUSTRATION"
+}

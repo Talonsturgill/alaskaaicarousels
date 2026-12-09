@@ -1,0 +1,98 @@
+{
+  "_about": "The kit's rigged cast. Each skeleton is a part table: every part names its parent, its pivot in the parent's space (rig px, feet at 0,0, y down), its length or size and its draw order. Each cast member picks a skeleton and a look, and carries the character card the playbook asks for (C8): role, three words, what each pose means, banned uses. The puppets are vector parts drawn in the house style of lib/Character.tsx (ink outline, four-tone form shading from lib/lighting, cel-stepped hands), not cut from single images, because the Alaska cast in the engine is already vector and a vector part table can be posed at any joint angle with no inpainting and no seams.",
+  "required_parts": ["root", "pelvis", "torso", "neck", "head", "jaw", "eye_l", "eye_r", "lid_l", "lid_r", "brow_l", "brow_r", "mouth", "upper_arm_n", "fore_arm_n", "hand_n", "upper_arm_f", "fore_arm_f", "hand_f", "thigh_n", "shin_n", "foot_n", "thigh_f", "shin_f", "foot_f"],
+  "skeletons": {
+    "adult": {
+      "height": 530,
+      "parts": {
+        "root": {"parent": null, "pivot": [0, 0], "z": 0},
+        "pelvis": {"parent": "root", "pivot": [0, -204], "z": 2},
+        "thigh_n": {"parent": "pelvis", "pivot": [22, 0], "len": 104, "w": 40, "z": 3},
+        "shin_n": {"parent": "thigh_n", "pivot": [0, 104], "len": 92, "w": 34, "z": 3},
+        "foot_n": {"parent": "shin_n", "pivot": [0, 92], "len": 44, "w": 22, "z": 3},
+        "thigh_f": {"parent": "pelvis", "pivot": [-22, 0], "len": 104, "w": 40, "z": 1},
+        "shin_f": {"parent": "thigh_f", "pivot": [0, 104], "len": 92, "w": 34, "z": 1},
+        "foot_f": {"parent": "shin_f", "pivot": [0, 92], "len": 44, "w": 22, "z": 1},
+        "torso": {"parent": "pelvis", "pivot": [0, 0], "len": 192, "w": 150, "z": 5},
+        "upper_arm_f": {"parent": "torso", "pivot": [-50, -176], "len": 84, "w": 32, "z": 4},
+        "fore_arm_f": {"parent": "upper_arm_f", "pivot": [0, 84], "len": 74, "w": 27, "z": 4},
+        "hand_f": {"parent": "fore_arm_f", "pivot": [0, 74], "len": 30, "w": 30, "z": 4},
+        "neck": {"parent": "torso", "pivot": [2, -192], "len": 18, "w": 34, "z": 6},
+        "head": {"parent": "neck", "pivot": [0, -14], "len": 132, "w": 124, "z": 7},
+        "jaw": {"parent": "head", "pivot": [2, -36], "len": 20, "w": 50, "z": 8},
+        "eye_l": {"parent": "head", "pivot": [-17, -74], "len": 22, "w": 20, "z": 8},
+        "eye_r": {"parent": "head", "pivot": [21, -74], "len": 22, "w": 20, "z": 8},
+        "lid_l": {"parent": "eye_l", "pivot": [0, -11], "len": 22, "w": 22, "z": 9},
+        "lid_r": {"parent": "eye_r", "pivot": [0, -11], "len": 22, "w": 22, "z": 9},
+        "brow_l": {"parent": "head", "pivot": [-18, -92], "len": 22, "w": 6, "z": 9},
+        "brow_r": {"parent": "head", "pivot": [22, -92], "len": 22, "w": 6, "z": 9},
+        "mouth": {"parent": "jaw", "pivot": [0, 0], "len": 14, "w": 36, "z": 9},
+        "upper_arm_n": {"parent": "torso", "pivot": [50, -178], "len": 84, "w": 32, "z": 10},
+        "fore_arm_n": {"parent": "upper_arm_n", "pivot": [0, 84], "len": 74, "w": 27, "z": 10},
+        "hand_n": {"parent": "fore_arm_n", "pivot": [0, 74], "len": 30, "w": 30, "z": 10}
+      }
+    },
+    "tall": {
+      "extends": "adult",
+      "height": 572,
+      "scale_parts": {"thigh_n": 1.1, "shin_n": 1.1, "thigh_f": 1.1, "shin_f": 1.1, "torso": 1.06, "upper_arm_n": 1.07, "fore_arm_n": 1.07, "upper_arm_f": 1.07, "fore_arm_f": 1.07}
+    },
+    "compact": {
+      "extends": "adult",
+      "height": 496,
+      "scale_parts": {"thigh_n": 0.9, "shin_n": 0.9, "thigh_f": 0.9, "shin_f": 0.9, "torso": 0.95, "upper_arm_n": 0.94, "fore_arm_n": 0.94, "upper_arm_f": 0.94, "fore_arm_f": 0.94}
+    }
+  },
+  "cast": {
+    "reader": {
+      "skeleton": "adult",
+      "look": {"skin": "#c68a5e", "hair": "#1f1712", "hair_style": "bun", "eyes": "#3b2a1c", "coat": "#2f6f76", "coat_style": "cardigan", "shirt": "#efe4cf", "trim": "#e3a33b", "pants": "#2b3140", "shoes": "#1b1a20", "glasses": true, "headgear": "bare"},
+      "card": {
+        "role": "Alaska AI's recurring reader. Reads the public record out loud to the viewer and puts a finger on the exact line. Fixed job: the record itself, never commentary.",
+        "personality": ["exact", "dry", "unhurried"],
+        "poses": {"point": "this line, here, in the record", "holdup": "here is the document itself", "shrug": "the record says nothing more", "react": "the record surprised even me", "present": "look at this part", "talk": "reading aloud", "nod": "confirmed"},
+        "banned": ["standing in a shot the voice is not about", "opinions the record does not carry", "entering by sliding in", "reacting to a number before it is said"]
+      }
+    },
+    "deckhand": {
+      "skeleton": "tall",
+      "look": {"skin": "#e2b08a", "hair": "#6b4a2b", "hair_style": "short", "eyes": "#41607d", "coat": "#e8a423", "coat_style": "workjacket", "shirt": "#3a4250", "trim": "#1d2a3a", "pants": "#323a48", "shoes": "#2a2018", "glasses": false, "headgear": "beanie", "hat": "#b23a3a"},
+      "card": {
+        "role": "A ferry or port worker, cast only when the voice names marine work or the Marine Highway.",
+        "personality": ["practical", "weathered", "wry"],
+        "poses": {"reach": "doing the work", "shrug": "the plan doesn't reach the deck", "nod": "agreed", "walk": "on the job"},
+        "banned": ["office stories that never name marine work", "comic relief"]
+      }
+    },
+    "official": {
+      "skeleton": "adult",
+      "look": {"skin": "#f0c9a8", "hair": "#8c8a86", "hair_style": "short", "eyes": "#41607d", "coat": "#2e4a6b", "coat_style": "suit", "shirt": "#e9e4da", "trim": "#7a8aa0", "pants": "#22374f", "shoes": "#14161c", "glasses": false, "headgear": "bare"},
+      "card": {
+        "role": "An agency official or lawmaker, cast only when the voice names the office that acts.",
+        "personality": ["guarded", "formal", "busy"],
+        "poses": {"present": "the agency's position", "holdup": "the filing", "headshake": "declines", "turn": "moves on"},
+        "banned": ["a named real person's likeness", "villain framing"]
+      }
+    },
+    "trainee": {
+      "skeleton": "compact",
+      "look": {"skin": "#8d5a3b", "hair": "#14100c", "hair_style": "long", "eyes": "#2a1d14", "coat": "#b23a3a", "coat_style": "flannel", "shirt": "#2b2f3a", "trim": "#e0d2c0", "pants": "#38404e", "shoes": "#1c1a1a", "glasses": false, "headgear": "bare"},
+      "card": {
+        "role": "A state employee on the receiving end of a policy, cast when the voice names the workforce or the people trained.",
+        "personality": ["curious", "earnest", "quick"],
+        "poses": {"react": "news lands on me", "nod": "understood", "look": "taking it in", "reach": "trying it"},
+        "banned": ["decoration in a crowd", "reacting before the fact is said"]
+      }
+    },
+    "engineer": {
+      "skeleton": "tall",
+      "look": {"skin": "#d9a37c", "hair": "#2b2118", "hair_style": "short", "eyes": "#41607d", "coat": "#e3c247", "coat_style": "vest", "shirt": "#5d7fae", "trim": "#3f4a33", "pants": "#3f4a33", "shoes": "#2a2018", "glasses": true, "headgear": "hardhat", "hat": "#f2efe6"},
+      "card": {
+        "role": "A field engineer or technician, cast when the voice names roads, bridges, sensors or field work.",
+        "personality": ["methodical", "skeptical", "steady"],
+        "poses": {"tap": "checking the reading", "point": "there, on the structure", "headshake": "the number doesn't hold"},
+        "banned": ["office scenes", "holding a tool the story never mentions"]
+      }
+    }
+  }
+}

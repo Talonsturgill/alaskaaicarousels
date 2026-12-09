@@ -564,9 +564,18 @@ def build_film(film: Path, out: Path, starts: list[float], track: dict, voice: l
                  f"{total + 1.0:.3f}", "-c:a", "libmp3lame", "-q:a", "2", str(looped)])
             bed = looped
         mix, level = narrated_mix(t, bed, voice, [st - VO_LEAD for st in starts], total, reading)
-        run(["ffmpeg", "-y", "-v", "error", "-i", str(film), "-i", str(mix), "-map", "0:v", "-map", "1:a",
-             "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-t", f"{total:.3f}",
-             "-movflags", "+faststart", str(out)])
+        mux = lambda audio: run(["ffmpeg", "-y", "-v", "error", "-i", str(film), "-i", str(audio), "-map", "0:v",
+                                 "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-t", f"{total:.3f}",
+                                 "-movflags", "+faststart", str(out)])
+        mux(mix)
+        # AAC overshoots a -1.5 dBTP wav by up to a dB on sharp voice transients (the video kit's
+        # first sample measured -0.9 dBTP after encoding). Same mix, one fixed trim, encoded again.
+        peak = true_peak(out)
+        if peak is not None and peak > AAC_CEILING:
+            trimmed = t / "mix_headroom.wav"
+            run(["ffmpeg", "-y", "-v", "error", "-i", str(mix), "-af", f"volume={AAC_CEILING - 0.3 - peak:.2f}dB",
+                 "-c:a", "pcm_s16le", str(trimmed)])
+            mux(trimmed)
         checked = sound_and_motion(out, "film", t / "voice.wav")
     meta = probe(out)
     dur = float(meta["format"]["duration"])
@@ -732,6 +741,16 @@ def sound_and_motion(video: Path, kind: str, voice_stem: Path | None = None,
             "motion": m["measurements"], "sound": {k: s["measurements"].get(k) for k in
                                                   ("integrated_lufs", "true_peak_dbtp", "first_second_lufs",
                                                    "longest_silence_seconds", "bed_jump_db", "voice_over_music_db")}}
+
+
+AAC_CEILING = -1.2   # dBTP an encoded film may reach before its audio is trimmed and encoded again
+
+
+def true_peak(path: Path) -> float | None:
+    proc = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(path), "-map", "0:a", "-af",
+                           "ebur128=peak=true", "-f", "null", "-"], capture_output=True, text=True)
+    m = re.findall(r"Peak:\s+(-?[\d.]+|-inf) dBFS", proc.stderr)
+    return float(m[-1]) if m and m[-1] != "-inf" else None
 
 
 def loudness(path: Path) -> float | None:
