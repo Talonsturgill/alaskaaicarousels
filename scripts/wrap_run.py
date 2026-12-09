@@ -67,6 +67,12 @@ def main():
         sys.exit(f"wrap_run: run state says status={state.get('status')!r}, not "
                  f"'complete'. Finish the run before wrapping it.")
 
+    if not args.check:
+        missed = velocity_gate(args.run_date)
+        if missed:
+            print(missed, file=sys.stderr)
+            return 4
+
     actions = []
     dst = _guarded(run_dir, "run_state.json")
     if not dst.is_file() or json.loads(dst.read_text()) != state:
@@ -100,6 +106,45 @@ def main():
         print(f"wrap_run: {args.run_date} {'checked' if args.check else 'wrapped'}, "
               f"{len(actions)} action(s)")
     return paid_check()
+
+
+VELOCITY_GATE_FROM = "2026-12-09"
+
+
+def velocity_gate(run_date, ledger=None):
+    """The nightly run owes three velocity editions (owner, December 6th and 7th, 2026). Run
+    No.136 (2026-12-08) reached the retro without ever starting PHASE 13.6, logged nothing, and
+    Wednesday December 9th got no velocity posts. The prompt said `velocity.py owed` must pass
+    before Phase 14; nothing in code held it. Now the wrap refuses (exit 4) until every
+    <run_date>-velocity-<n> is recorded or the night's `velocity.py log` entry names a cause."""
+    if run_date < VELOCITY_GATE_FROM:
+        return None
+    path = Path(ledger) if ledger else REPO / "ledger" / "velocity.json"
+    try:
+        data = json.loads(path.read_text())
+    except (OSError, ValueError) as exc:
+        return f"wrap_run: velocity ledger unreadable ({exc}); run PHASE 13.6, then wrap again"
+    # A long run can reach PHASE 13.6 after Alaska midnight, when velocity.py names the editions
+    # for the next date, so either night's set counts.
+    from datetime import date, datetime, timedelta
+    nights = {run_date, (date.fromisoformat(run_date) + timedelta(days=1)).isoformat()}
+    want = {f"{run_date}-velocity-{n}" for n in (1, 2, 3)}
+    done = {p.get("edition_id") for p in data.get("posts", [])}
+    if any({f"{d}-velocity-{n}" for n in (1, 2, 3)} <= done for d in nights):
+        return None
+    sys.path.insert(0, str(REPO / "scripts"))
+    import post_windows
+    for run in data.get("runs", []):
+        try:
+            at = datetime.fromisoformat(str(run.get("at", "")).replace("Z", "+00:00"))
+        except ValueError:
+            continue
+        if post_windows.to_local(at).date().isoformat() in nights and run.get("outcome"):
+            return None
+    missing = ", ".join(sorted(want - done))
+    return (f"wrap_run: exit 4. The velocity lane never ran tonight: {missing} not recorded and no "
+            f"`velocity.py log` entry for {run_date}. Go back to PHASE 13.6 now, make the three "
+            "editions (or log a real cause with --cause), then run this wrap again.")
 
 
 def paid_check():

@@ -4024,7 +4024,10 @@ Already-committed ledger updates aside, end the run with a summary
 message: story, score, slide count, what the critics caught, what was
 learned, the one thing to improve next run, and the PHASE 13.9 "Nightly check:" line. Mark run_state complete.
 Then run `python3 scripts/wrap_run.py --run-date <date>`. Exit 3 means this run paid for Gemini output
-and published nothing: lead the summary with that and where `paid_outputs.py` says the outputs are kept.
+and published nothing: lead the summary with that and where `paid_outputs.py` says the outputs are kept. Exit 4 means
+PHASE 13.6 never ran or never logged tonight (run No.136 skipped it and Wednesday December 9th got
+no velocity posts): go back to PHASE 13.6 now, make the three editions or log a real cause, then
+run the wrap again. Never end the run on exit 4.
 
 ---
 
