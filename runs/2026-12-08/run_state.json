@@ -19,9 +19,9 @@
   "assemble": "done: final/ vector PDF",
   "scoring": "done: 8.03 (threshold 7.7 at 5 rounds), no hard fails, craft cycle frames 4, 3, 2 spent (art 7 to 7)",
   "ship": "done: runs/2026-12-08, site built at 2026-12-09 (main rebuilt today), gates PASS",
-  "upgrade": "pending",
-  "gmail": "pending",
-  "retro": "pending"
+  "upgrade": "not due (weekly pass ran 2026-12-07); three run fixes logged in ledger/upgrades.json",
+  "gmail": "done: draft r1259038023582755195",
+  "retro": "done: automation_retro.md, machine queue"
  },
  "revision_rounds": 5,
  "deck_reel": {
@@ -33,5 +33,8 @@
    "D4"
   ],
   "why": "plan-stage judge 44/100; most lost points sit in the locked voice (stake by 3 s, BUT link, pace, pause, loop)"
- }
+ },
+ "site_signoff": "PASS, 345 pages, 18 of 18 checks clean (site_signoff.py after the 2026-12-09 build)",
+ "cron_health": "PASS",
+ "gas_watch_verdict": "PASS at 2026-12-09T08:1x after dispatching gaswatch.yml on main (run 48253812553) to record CINGSA's second same-stamp restatement of December 8th (7.97 Bcf); before that FAIL, source value changed in place after the 04:40Z cron"
 }
