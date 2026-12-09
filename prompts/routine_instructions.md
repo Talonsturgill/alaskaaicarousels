@@ -1886,6 +1886,50 @@ drives alaskaaihq.com/bills/. You READ it and never write it. Your two jobs:
    `last_success` is more than a day old, say so in selection.md and treat
    the bill status as of `last_success`, never as today's.
 
+## PHASE 3.56 — THE GOVERNOR'S AI PROMISES (one short check a night)
+
+`ledger/governor_ai.json` is the record behind alaskaaihq.com/governor-ai/:
+the ten AI and data center promises Governor Jonathan Kreiss-Tomkins made in
+his campaign platform, and where each stands. Its `live` field is the
+owner's publish switch. While it is false the page and feed are not built,
+and you still keep the record current, so it is right on the day it goes
+live. NEVER change `live` yourself. Only the owner turns it on.
+
+Keep this phase lean. It is one check, not research.
+
+1. READ, in this order. The governor's press releases
+   (`https://gov.alaska.gov/newsroom/category/press-releases/`), then `moved` in `ledger/bills.json`
+   for any bill filed by the governor or at his request, or any bill named in
+   a promise's `bills`, then ONE news search for the governor's name with
+   "AI" or "data center" for the last day. Open each result itself, never a
+   snippet.
+
+2. RECORD a move only through the script, never by editing the JSON by hand:
+
+       python3 scripts/governor_build.py record --pledge <id> --status <status> \
+           --date <YYYY-MM-DD the act happened> --url <the source you read> \
+           --outlet "<who published it>" --note "<one plain sentence>"
+
+   Statuses are promised, in_motion, partial, delivered and dropped. The
+   script refuses in_motion, partial or delivered without a source on
+   gov.alaska.gov or akleg.gov, because only the state's own record shows an
+   act of state. News of a plan is a story lead, not a move. Dropped needs
+   him or his office saying so on the record. When a promise moves, rewrite
+   its `standing` line to match, in one or two plain sentences, through the
+   same commit, and carry the move into Phase 4 as a strong Alaska AI lead.
+
+3. When nothing moved, log the check, so the page can say when it was last
+   checked:
+
+       python3 scripts/governor_build.py checked --date <today> \
+           --found "<one plain sentence on what you found>" --read <each url you read>
+
+4. Run `python3 scripts/governor_build.py validate` and commit
+   `ledger/governor_ai.json` with the run. Every note and standing line
+   follows the site house rules (no dashes, colons or semicolons, "can't",
+   none of the banned words), and the script refuses any that don't. Write
+   only what the source says. No grades, odds or guesses at motive.
+
 ## PHASE 3.6 — SITE SIGN-OFF (daily eyes on every live page)
 
 You sign off the WHOLE SITE every run, not one page of it.

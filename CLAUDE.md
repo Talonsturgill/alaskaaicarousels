@@ -325,6 +325,19 @@ included, gets the same released Reel with its music. Pinterest stays silent. Se
 to stop. The film in `Talonsturgill/alaska-ai-weekly` keeps its MacLeod pick.
 Self-test: `python3 scripts/fb_music.py --self-test`.
 
+## The governor's AI promises (December 9th, 2026)
+
+`/governor-ai/` tracks the ten AI and data center promises in Governor
+Jonathan Kreiss-Tomkins's campaign platform. `ledger/governor_ai.json` is the
+record and `scripts/governor_build.py` renders it, validates it and is the
+only way a run moves a promise (`record`) or logs a check (`checked`). A move
+past PROMISED needs a dated source on gov.alaska.gov or akleg.gov, and every
+promise names the bills it depends on by their ids in `ledger/bills.json`, so
+those lines update from the bill tracker with no model call. The nightly
+check is routine Phase 3.56. `live` is the owner's publish switch: while it
+is false the build emits no page, feed, sitemap entry or link, and only the
+owner turns it on.
+
 ## Work in progress
 
 The worklog lives at `out/<date>/WORKLOG.md`. If one exists for the run you are
