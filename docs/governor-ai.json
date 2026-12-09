@@ -1,0 +1,408 @@
+{
+  "name": "Alaska Governor AI Promise Tracker",
+  "description": "What Governor Jonathan Kreiss-Tomkins promised on AI and data centers, and where each promise stands.",
+  "version": "1.0",
+  "updated": "2026-12-09",
+  "canonical": "https://alaskaaihq.com/governor-ai.json",
+  "page": "https://alaskaaihq.com/governor-ai/",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "license_label": "CC BY 4.0",
+  "attribution": "Alaska AI, https://alaskaaihq.com",
+  "official": {
+    "name": "Jonathan Kreiss-Tomkins",
+    "office": "Governor of Alaska",
+    "took_office": "2026-12-07",
+    "place": "Sitka",
+    "note": "He took the oath on December 7th in his hometown of Sitka as Alaska's 13th governor. News coverage of the inaugural address and his first day reported no action on AI or data centers. He named public school funding as his first priority.",
+    "sources": [
+      {
+        "outlet": "Alaska Public Media and KCAW",
+        "url": "https://alaskapublic.org/news/politics/2026-12-07/gov-jonathan-kreiss-tomkins-takes-office-promising-today-we-are-changing-course",
+        "date": "2026-12-07"
+      },
+      {
+        "outlet": "Juneau Empire",
+        "url": "https://www.juneauempire.com/2026/12/08/jonathan-kreiss-tomkins-sworn-in-as-alaska-governor/",
+        "date": "2026-12-08"
+      }
+    ]
+  },
+  "statuses": {
+    "promised": "PROMISED",
+    "in_motion": "IN MOTION",
+    "partial": "PARTLY DELIVERED",
+    "delivered": "DELIVERED",
+    "dropped": "DROPPED"
+  },
+  "pledges": [
+    {
+      "id": "data-center-pause",
+      "area": "data-centers",
+      "title": "Pause new data centers until the Legislature regulates them",
+      "promise": "Stop approving new data centers statewide until the Legislature passes full rules for how they get built. His platform models the pause on New York's.",
+      "quote": {
+        "text": "We need a moratorium on all data centers until regulation can be passed.",
+        "outlet": "Kreiss-Tomkins campaign release",
+        "url": "https://www.jktforak.com/press/kreiss-tomkins-unveils-platform-to-institute-moratorium-on-data-centers-and-regulate-ai",
+        "date": "2026-07-23"
+      },
+      "status": "promised",
+      "standing": "No pause has been ordered or filed since he took office. The Senate passed a data center bill 14 to 5 in May and the House never took it up, so it died with the session.",
+      "bills": [
+        "34-sb-250",
+        "34-hb-259"
+      ],
+      "sources": [
+        {
+          "outlet": "Kreiss-Tomkins campaign release",
+          "url": "https://www.jktforak.com/press/kreiss-tomkins-unveils-platform-to-institute-moratorium-on-data-centers-and-regulate-ai",
+          "date": "2026-07-23"
+        },
+        {
+          "outlet": "Kreiss-Tomkins campaign platform",
+          "url": "https://www.jktforak.com/platform",
+          "date": "2026-12-09"
+        },
+        {
+          "outlet": "Alaska Public Media",
+          "url": "https://alaskapublic.org/news/politics/elections/2026-09-21/where-do-alaskas-four-governor-candidates-stand-on-data-centers",
+          "date": "2026-09-21"
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-07-23",
+          "status": "promised",
+          "note": "Promised in his campaign platform on data centers and AI.",
+          "url": "https://www.jktforak.com/press/kreiss-tomkins-unveils-platform-to-institute-moratorium-on-data-centers-and-regulate-ai"
+        }
+      ],
+      "url": "https://alaskaaihq.com/governor-ai/#data-center-pause"
+    },
+    {
+      "id": "data-center-local-say",
+      "area": "data-centers",
+      "title": "Give communities a binding say over data centers",
+      "promise": "Require local approval before a data center is built, with binding community benefit agreements.",
+      "status": "promised",
+      "standing": "No action since he took office. A House bill on large energy use facilities and community benefit agreements sat in committee and died with the session.",
+      "bills": [
+        "34-hb-259"
+      ],
+      "sources": [
+        {
+          "outlet": "Kreiss-Tomkins campaign platform",
+          "url": "https://www.jktforak.com/platform",
+          "date": "2026-12-09"
+        },
+        {
+          "outlet": "Kreiss-Tomkins campaign release",
+          "url": "https://www.jktforak.com/press/kreiss-tomkins-unveils-platform-to-institute-moratorium-on-data-centers-and-regulate-ai",
+          "date": "2026-07-23"
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-07-23",
+          "status": "promised",
+          "note": "Promised in his campaign platform on data centers and AI.",
+          "url": "https://www.jktforak.com/press/kreiss-tomkins-unveils-platform-to-institute-moratorium-on-data-centers-and-regulate-ai"
+        }
+      ],
+      "url": "https://alaskaaihq.com/governor-ai/#data-center-local-say"
+    },
+    {
+      "id": "data-center-power-costs",
+      "area": "data-centers",
+      "title": "Make data centers pay the full cost of their power",
+      "promise": "Data centers pay the full cost of the electricity they use, with no subsidy from existing ratepayers, so Alaskans don't carry higher electric rates for them.",
+      "status": "promised",
+      "standing": "No action since he took office. The Senate's data center bill would have set rules for utility service to data centers and died in the House.",
+      "bills": [
+        "34-sb-250",
+        "34-hb-259"
+      ],
+      "sources": [
+        {
+          "outlet": "Kreiss-Tomkins campaign platform",
+          "url": "https://www.jktforak.com/platform",
+          "date": "2026-12-09"
+        },
+        {
+          "outlet": "Kreiss-Tomkins campaign release",
+          "url": "https://www.jktforak.com/press/kreiss-tomkins-unveils-platform-to-institute-moratorium-on-data-centers-and-regulate-ai",
+          "date": "2026-07-23"
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-07-23",
+          "status": "promised",
+          "note": "Promised in his campaign platform on data centers and AI.",
+          "url": "https://www.jktforak.com/press/kreiss-tomkins-unveils-platform-to-institute-moratorium-on-data-centers-and-regulate-ai"
+        }
+      ],
+      "url": "https://alaskaaihq.com/governor-ai/#data-center-power-costs"
+    },
+    {
+      "id": "ai-company-liability",
+      "area": "ai-law",
+      "title": "Hold AI companies liable in Alaska courts",
+      "promise": "Champion a law that lets Alaskans hold AI companies liable in Alaska courts when their products cause harm.",
+      "status": "promised",
+      "standing": "No bill has been filed since he took office. The closest bills in the last Legislature were narrower. One covered defamation claims over synthetic media and one set civil penalties for an organization that helps generate child sexual abuse material. Neither passed.",
+      "bills": [
+        "34-sb-33",
+        "34-hb-47"
+      ],
+      "sources": [
+        {
+          "outlet": "Kreiss-Tomkins campaign platform",
+          "url": "https://www.jktforak.com/platform",
+          "date": "2026-12-09"
+        },
+        {
+          "outlet": "Kreiss-Tomkins campaign release",
+          "url": "https://www.jktforak.com/press/kreiss-tomkins-unveils-platform-to-institute-moratorium-on-data-centers-and-regulate-ai",
+          "date": "2026-07-23"
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-07-23",
+          "status": "promised",
+          "note": "Promised in his campaign platform on data centers and AI.",
+          "url": "https://www.jktforak.com/press/kreiss-tomkins-unveils-platform-to-institute-moratorium-on-data-centers-and-regulate-ai"
+        }
+      ],
+      "url": "https://alaskaaihq.com/governor-ai/#ai-company-liability"
+    },
+    {
+      "id": "deepfake-ban",
+      "area": "ai-law",
+      "title": "Ban deepfakes made to mislead the public",
+      "promise": "Prohibit deepfakes used to mislead the public. During the campaign he endorsed a bill that would ban AI generated fake images meant to mislead.",
+      "status": "promised",
+      "standing": "No bill has been filed since he took office. Two Senate bills on election deepfakes and synthetic media sat in committee and died with the session.",
+      "bills": [
+        "34-sb-2",
+        "34-sb-33"
+      ],
+      "sources": [
+        {
+          "outlet": "Kreiss-Tomkins campaign platform",
+          "url": "https://www.jktforak.com/platform",
+          "date": "2026-12-09"
+        },
+        {
+          "outlet": "Kreiss-Tomkins campaign release",
+          "url": "https://www.jktforak.com/press/kreiss-tomkins-unveils-platform-to-institute-moratorium-on-data-centers-and-regulate-ai",
+          "date": "2026-07-23"
+        },
+        {
+          "outlet": "Alaska Public Media",
+          "url": "https://alaskapublic.org/news/politics/elections/2026-09-21/where-do-alaskas-four-governor-candidates-stand-on-data-centers",
+          "date": "2026-09-21"
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-07-23",
+          "status": "promised",
+          "note": "Promised in his campaign platform on data centers and AI.",
+          "url": "https://www.jktforak.com/press/kreiss-tomkins-unveils-platform-to-institute-moratorium-on-data-centers-and-regulate-ai"
+        },
+        {
+          "date": "2026-09-21",
+          "status": "promised",
+          "note": "Alaska Public Media reported he had endorsed a bill banning AI generated fake images meant to mislead the public.",
+          "url": "https://alaskapublic.org/news/politics/elections/2026-09-21/where-do-alaskas-four-governor-candidates-stand-on-data-centers"
+        }
+      ],
+      "url": "https://alaskaaihq.com/governor-ai/#deepfake-ban"
+    },
+    {
+      "id": "ai-political-ads",
+      "area": "ai-law",
+      "title": "Require AI disclosure in political ads",
+      "promise": "Political advertisers must disclose AI generated content. During the campaign he endorsed a bill that would require it.",
+      "status": "promised",
+      "standing": "No bill has been filed since he took office. Two Senate bills that would have covered AI in election ads sat in committee and died with the session.",
+      "bills": [
+        "34-sb-2",
+        "34-sb-33"
+      ],
+      "sources": [
+        {
+          "outlet": "Kreiss-Tomkins campaign platform",
+          "url": "https://www.jktforak.com/platform",
+          "date": "2026-12-09"
+        },
+        {
+          "outlet": "Kreiss-Tomkins campaign release",
+          "url": "https://www.jktforak.com/press/kreiss-tomkins-unveils-platform-to-institute-moratorium-on-data-centers-and-regulate-ai",
+          "date": "2026-07-23"
+        },
+        {
+          "outlet": "Alaska Public Media",
+          "url": "https://alaskapublic.org/news/politics/elections/2026-09-21/where-do-alaskas-four-governor-candidates-stand-on-data-centers",
+          "date": "2026-09-21"
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-07-23",
+          "status": "promised",
+          "note": "Promised in his campaign platform on data centers and AI.",
+          "url": "https://www.jktforak.com/press/kreiss-tomkins-unveils-platform-to-institute-moratorium-on-data-centers-and-regulate-ai"
+        },
+        {
+          "date": "2026-09-21",
+          "status": "promised",
+          "note": "Alaska Public Media reported he had endorsed a bill requiring political advertisers to disclose AI generated content.",
+          "url": "https://alaskapublic.org/news/politics/elections/2026-09-21/where-do-alaskas-four-governor-candidates-stand-on-data-centers"
+        }
+      ],
+      "url": "https://alaskaaihq.com/governor-ai/#ai-political-ads"
+    },
+    {
+      "id": "ai-fraud-kids-seniors",
+      "area": "safety",
+      "title": "Crack down on AI fraud and voice cloning aimed at kids and seniors",
+      "promise": "Defend Alaskans from AI enabled crime, including scammers, voice cloning and deepfakes that target children and seniors.",
+      "status": "promised",
+      "standing": "No action since he took office. A House bill on forged digital likenesses passed the House and stalled in the Senate.",
+      "bills": [
+        "34-hb-47"
+      ],
+      "sources": [
+        {
+          "outlet": "Kreiss-Tomkins campaign platform",
+          "url": "https://www.jktforak.com/platform",
+          "date": "2026-12-09"
+        },
+        {
+          "outlet": "Kreiss-Tomkins campaign release",
+          "url": "https://www.jktforak.com/press/kreiss-tomkins-unveils-platform-to-institute-moratorium-on-data-centers-and-regulate-ai",
+          "date": "2026-07-23"
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-07-23",
+          "status": "promised",
+          "note": "Promised in his campaign platform on data centers and AI.",
+          "url": "https://www.jktforak.com/press/kreiss-tomkins-unveils-platform-to-institute-moratorium-on-data-centers-and-regulate-ai"
+        }
+      ],
+      "url": "https://alaskaaihq.com/governor-ai/#ai-fraud-kids-seniors"
+    },
+    {
+      "id": "child-protection",
+      "area": "safety",
+      "title": "Enforce protections for children against harmful AI content",
+      "promise": "Enforce the laws that protect children from harmful AI content.",
+      "status": "promised",
+      "standing": "Part of the law is already on the books. A crime bill that became law in June made AI generated child sexual abuse material a crime. The governor's part is enforcement, and his office has announced nothing on it yet.",
+      "bills": [
+        "34-hb-239",
+        "34-sb-247",
+        "34-hb-47"
+      ],
+      "sources": [
+        {
+          "outlet": "Kreiss-Tomkins campaign platform",
+          "url": "https://www.jktforak.com/platform",
+          "date": "2026-12-09"
+        },
+        {
+          "outlet": "Kreiss-Tomkins campaign release",
+          "url": "https://www.jktforak.com/press/kreiss-tomkins-unveils-platform-to-institute-moratorium-on-data-centers-and-regulate-ai",
+          "date": "2026-07-23"
+        },
+        {
+          "outlet": "Alaska Beacon",
+          "url": "https://alaskabeacon.com/2026/05/21/alaska-legislature-adjourns-regular-session-with-special-gasline-session-set-for-thursday/",
+          "date": "2026-05-21"
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-07-23",
+          "status": "promised",
+          "note": "Promised in his campaign platform on data centers and AI.",
+          "url": "https://www.jktforak.com/press/kreiss-tomkins-unveils-platform-to-institute-moratorium-on-data-centers-and-regulate-ai"
+        }
+      ],
+      "url": "https://alaskaaihq.com/governor-ai/#child-protection"
+    },
+    {
+      "id": "human-in-state-decisions",
+      "area": "state-ai",
+      "title": "Put a human behind every state decision made with AI",
+      "promise": "Require a human decision maker whenever a state agency uses AI in a decision that affects Alaskans.",
+      "status": "promised",
+      "standing": "No order or bill since he took office. A Senate bill on AI use by state agencies sat in committee and died with the session.",
+      "bills": [
+        "34-sb-2"
+      ],
+      "sources": [
+        {
+          "outlet": "Kreiss-Tomkins campaign platform",
+          "url": "https://www.jktforak.com/platform",
+          "date": "2026-12-09"
+        },
+        {
+          "outlet": "Kreiss-Tomkins campaign release",
+          "url": "https://www.jktforak.com/press/kreiss-tomkins-unveils-platform-to-institute-moratorium-on-data-centers-and-regulate-ai",
+          "date": "2026-07-23"
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-07-23",
+          "status": "promised",
+          "note": "Promised in his campaign platform on data centers and AI.",
+          "url": "https://www.jktforak.com/press/kreiss-tomkins-unveils-platform-to-institute-moratorium-on-data-centers-and-regulate-ai"
+        }
+      ],
+      "url": "https://alaskaaihq.com/governor-ai/#human-in-state-decisions"
+    },
+    {
+      "id": "surveillance-camera-ban",
+      "area": "surveillance",
+      "title": "Ban AI mass surveillance cameras statewide",
+      "promise": "Issue a statewide ban on Flock cameras and similar AI driven mass surveillance technology.",
+      "status": "promised",
+      "standing": "No ban has been issued since he took office, and none of the AI bills this site tracked in the last Legislature proposed one.",
+      "bills": [],
+      "sources": [
+        {
+          "outlet": "Kreiss-Tomkins campaign platform",
+          "url": "https://www.jktforak.com/platform",
+          "date": "2026-12-09"
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-12-09",
+          "status": "promised",
+          "note": "Listed in his campaign platform, read December 9th.",
+          "url": "https://www.jktforak.com/platform"
+        }
+      ],
+      "url": "https://alaskaaihq.com/governor-ai/#surveillance-camera-ban"
+    }
+  ],
+  "last_check": {
+    "date": "2026-12-09",
+    "by": "person",
+    "found": "No action on AI or data centers from the governor's office since December 7th. Inauguration coverage reported none.",
+    "read": [
+      "https://gov.alaska.gov/newsroom/category/press-releases/",
+      "https://alaskapublic.org/news/politics/2026-12-07/gov-jonathan-kreiss-tomkins-takes-office-promising-today-we-are-changing-course",
+      "https://www.juneauempire.com/2026/12/08/jonathan-kreiss-tomkins-sworn-in-as-alaska-governor/",
+      "https://thealaskacurrent.com/2026/12/08/alaska-kreiss-tomkins-inauguration/"
+    ]
+  }
+}
