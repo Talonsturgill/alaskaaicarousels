@@ -315,6 +315,18 @@
     "scripts/format_mix.py check (gate_refused fallback)"
    ],
    "test": "test_three_posts_no_exit"
+  },
+  {
+   "id": "story-matters",
+   "date": "2026-12-09",
+   "words": "make that part of the requirement... the story matters. It's relevance matters. Timing matters.",
+   "basis": "Each velocity post is a story that matters to people in Alaska now (their money, power and energy bills, jobs, schools, land, fish and resources, or a local fight), with a primary source inside the five day window, scheduled when Alaskans are online, and weighed above novelty. The Cook Inlet power link photo post reached 25,177 on Facebook on December 7th, so a low energy beat lift never steers the pick away from a local-stakes story.",
+   "failure": "the Alaska governor story (48 views in all) and Kodiak (57), abstract policy with no stated local stake",
+   "check": [
+    "scripts/velocity.py story_problems (stakes, who, source_date, lands inside the online hours)",
+    "scripts/beat_weight.py rank (stakes outrank the beat, --velocity never leads without them)"
+   ],
+   "test": "test_story_matters"
   }
  ]
 }

@@ -112,6 +112,26 @@ CAUSES = {
 # scripts/post_windows.py are 5:15 AM and 7:30 PM). A copy moved for a platform cap lands inside
 # them, never at 2 AM.
 ONLINE_HOURS = (5, 21)
+# THE STORY MATTERS (owner, December 9th, 2026): "make that part of the requirement... the story
+# matters. It's relevance matters. Timing matters." Every velocity post from STORY_FROM on names
+# what it touches in Alaskans' lives now, in one plain sentence says who in Alaska is affected and
+# how, has a primary source dated inside the freshness window, and lands on every platform while
+# Alaskans are online. Weighed above novelty. The weak examples it answers are the Alaska governor
+# story (48 views in all) and Kodiak (57), abstract policy with no stated local stake, while a plain
+# photo post on the Cook Inlet power link, Alaskans' power costs, reached 25,177 on Facebook.
+STAKES = {
+    "money": "what Alaskans pay or are paid: taxes, prices, the PFD, budgets, contracts",
+    "power": "power and energy bills, gas supply, the grid, heating",
+    "jobs": "jobs, wages, hiring and layoffs in Alaska",
+    "schools": "Alaska schools, students, teachers and the university",
+    "land": "land, housing, permits, roads and what gets built where",
+    "fish_and_resources": "fish, game, oil, gas, minerals, timber and subsistence",
+    "local_fight": "a local fight: a vote, a lawsuit, a hearing or a dispute Alaskans are in now",
+}
+STORY_FROM = "2026-12-10"
+FRESH_DAYS = 5                  # the five day rule, freshness_gate.LEAD_DAYS (owner, December 6th)
+FUTURE_DAYS = 1                 # a source dated tomorrow in Alaska time still counts
+WHO_MIN, WHO_MAX = 40, 240
 DEFER_HORIZON = timedelta(hours=72)
 DEFER_STEP = timedelta(minutes=15)
 # THE FALLBACK LADDER (owner, December 9th, 2026). Every failure on an edition has a next step that
@@ -499,10 +519,66 @@ def validate(post, data):
         mix = format_mix().velocity_problem(post, data["posts"])
         if mix:
             errs.append(mix)
+    if m and m.group(1) >= STORY_FROM:
+        errs += story_problems(post, m.group(1))
     bad = [p for p in post.get("platforms", []) if p not in PLATFORMS]
     if bad:
         errs.append(f"unknown platforms {bad}")
     errs += copy_problems(post.get("headline", ""), "headline")
+    return errs
+
+
+def alaska_names():
+    """Alaska, Alaskans and every place in assets/geo/alaska-places.json, lower case."""
+    names = {"alaska", "alaskan", "alaskans"}
+    try:
+        doc = json.loads((REPO / "assets" / "geo" / "alaska-places.json").read_text())
+        names |= {str(p.get("name", "")).lower() for p in doc.get("places", []) if p.get("name")}
+    except (OSError, ValueError):
+        pass
+    return names
+
+
+def story_problems(post, edition_date):
+    """Why a velocity post's story does not matter to people in Alaska now, or [] (owner,
+    December 9th, 2026). Stakes, who is affected, a fresh source date and an online slot."""
+    errs = []
+    stakes = post.get("stakes")
+    stakes = [stakes] if isinstance(stakes, str) else (stakes or [])
+    if not stakes or any(k not in STAKES for k in stakes):
+        errs.append(f"stakes must name what the story touches in Alaskans' lives now, one or more of "
+                    f"{sorted(STAKES)} (owner, December 9th, 2026: the story matters, its relevance "
+                    f"matters). Got {post.get('stakes')!r}. Abstract policy with no local stake is the "
+                    "governor post that drew 48 views: pick a story with one")
+    who = str(post.get("who") or "").strip()
+    sentences = [x for x in re.split(r"(?<=[.!?])\s+", who) if x.strip()]
+    low = f" {norm(who)} "
+    if not (WHO_MIN <= len(who) <= WHO_MAX) or len(sentences) != 1:
+        errs.append(f"who must be one plain sentence of {WHO_MIN} to {WHO_MAX} characters on who in "
+                    "Alaska is affected and how")
+    elif not any(f" {norm(n)} " in low for n in alaska_names()):
+        errs.append("who must name the Alaskans affected (Alaska, Alaskans or an Alaska place)")
+    errs += copy_problems(who, "who") if who else []
+    try:
+        src = datetime.fromisoformat(str(post.get("source_date") or "")).date()
+        age = (datetime.fromisoformat(edition_date).date() - src).days
+        if not -FUTURE_DAYS <= age <= FRESH_DAYS:
+            errs.append(f"source_date {src.isoformat()} is {age} days from the edition's Alaska date, and a "
+                        f"velocity story's primary source falls within {FRESH_DAYS} days (timing matters)")
+    except ValueError:
+        errs.append("source_date must be the primary source's date, YYYY-MM-DD")
+    lands = post.get("lands") or {}
+    missing = sorted(set(post.get("platforms") or []) - set(lands))
+    if missing:
+        errs.append(f"lands must give the scheduled or posted UTC time on every platform, missing {missing}")
+    lo, hi = ONLINE_HOURS
+    for platform, when in sorted(lands.items()):
+        at = parse_time(when)
+        if not at:
+            errs.append(f"lands {platform} {when!r} is not a time")
+        elif not online(at):
+            errs.append(f"{platform} lands {windows().to_local(at).strftime('%a %H:%M %Z')}, outside the "
+                        f"Alaska online hours {lo}:00 to {hi}:00. Schedule it when Alaskans are online")
     return errs
 
 
@@ -849,6 +925,33 @@ def self_test():
     at = parse_time(cap["not_before"])
     ok(at >= datetime(2026, 12, 7, 18, 0, tzinfo=timezone.utc) and pw.to_local(at).strftime("%H:%M") == "11:45",
        f"a YouTube daily limit moves that copy to its next velocity_2 window ({cap['local']})")
+
+    # The story matters (owner, December 9th, 2026): stakes, who, a fresh source and online slots.
+    land = {"x": "2026-12-11T14:15:00Z", "linkedin": "2026-12-11T18:45:00Z"}
+    sq = {**q, "edition_id": "2026-12-10-velocity-1", "platforms": list(PLATFORMS),
+          "stakes": ["power"], "source_date": "2026-12-09",
+          "who": "Kenai Peninsula and Anchorage households on Chugach and HEA pay more for power when Cook "
+                 "Inlet gas runs short.",
+          "lands": {p: "2026-12-11T19:30:00Z" for p in PLATFORMS}}
+    ok(record(dict(sq), {"posts": [], "runs": []}) == [], "records a story with stakes, who, a fresh source and online slots")
+    gov = {**sq, "stakes": [], "who": "The governor named an AI adviser."}
+    errs = record(dict(gov), {"posts": [], "runs": []})
+    ok(any("stakes" in e for e in errs) and any("who must" in e for e in errs),
+       "refuses the governor story with no local stake (48 views) and a who that names no Alaskans")
+    ok(any("stakes" in e for e in record({**sq, "stakes": ["novelty"]}, {"posts": [], "runs": []})),
+       "refuses a stake outside the list")
+    ok(any("source_date" in e for e in record({**sq, "source_date": "2026-12-01"}, {"posts": [], "runs": []})),
+       "refuses a source older than the five day window")
+    late = {**sq["lands"], "x": "2026-12-11T09:00:00Z"}                 # midnight in Alaska
+    ok(any("online hours" in e for e in record({**sq, "lands": late}, {"posts": [], "runs": []})),
+       "refuses a slot when Alaskans are asleep")
+    ok(any("lands must give" in e for e in record({**sq, "lands": land}, {"posts": [], "runs": []})),
+       "refuses a post that does not say when it lands on every platform")
+    two = {**sq, "who": "Homer pays more. Kenai pays more too and the Assembly votes Tuesday."}
+    ok(any("one plain sentence" in e for e in record(two, {"posts": [], "runs": []})), "who is one sentence")
+    ok(story_problems({}, "2026-12-08") and record({**q, "edition_id": "2026-12-09-velocity-3"},
+                                                   {"posts": [], "runs": []}) == [],
+       "editions before December 10th keep their old record shape")
 
     led = load()
     ok(led["schema"] == "alaska-velocity/1" and all("edition_id" in p for p in led["posts"]),

@@ -53,7 +53,9 @@ posts back and fixes what still breaks a rule. Never weaken the gate to get a po
 
 From the view scorecard read that day (number openers 1.40, statements 0.34, questions 0.30,
 short Instagram 6.68 against 0.54 for long, maritime 1.83, science 1.59, government policy 0.30,
-energy and data centers 0.36). `scripts/caption_gate.py` refuses at upload any Alaska post on
+energy and data centers 0.36, which describe stories told without a local stake, and since
+December 9th a story that names its stakes is never pushed down by its beat, see THE STORY MATTERS
+in `prompts/velocity_routine.md`). `scripts/caption_gate.py` refuses at upload any Alaska post on
 Facebook, Instagram, TikTok, X, Threads, LinkedIn or Bluesky without a hard number from the story
 in the first six words of its first line, an opener that is a question, an Instagram caption over
 55 words, and any unsourced superlative or comparative claim about Alaska AI itself. Pinterest
@@ -305,7 +307,12 @@ cause, and `velocity.py owed` exits 1 while any edition is missing. A failure go
 LADDER (`velocity.py ladder`): a first gate refusal rebuilds, a second one or a voice, render or build
 failure posts the story as a photo post the same day (`"fallback"` `gate_refused`, `no_voice` or
 `render_failed`, taken by the helper), and a real platform cap moves that platform's copy to its next
-paced slot (`"not_before"` from `velocity.py x-room` or `defer`), never drops it. A daytime post the owner asks for is made by firing the Alaska routine with the
+paced slot (`"not_before"` from `velocity.py x-room` or `defer`), never drops it. The story matters (owner, December 9th, 2026: "the story matters. It's relevance
+matters. Timing matters"): from December 10th `velocity.py record` refuses a post without `stakes`
+(money, power, jobs, schools, land, fish and resources, a local fight), a one sentence `who` naming
+the Alaskans affected, a `source_date` inside five days and `lands` inside the Alaska online hours,
+and `beat_weight.py rank --velocity` weighs named stakes above any beat and never leads with a story
+that has none. A daytime post the owner asks for is made by firing the Alaska routine with the
 first line `VELOCITY LANE FIRING` (see that section of `prompts/routine_instructions.md`), because
 only its environment holds the Gemini key. Self-test: `python3 scripts/velocity.py --self-test`.
 
