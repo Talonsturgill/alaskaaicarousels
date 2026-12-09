@@ -801,6 +801,50 @@ def follow_card(posts, snaps, daily, config, now):
     }
 
 
+HOLD_TARGET = 30.0      # percent of Instagram viewers gone by second 3; the daily film's November range was 19 to 46
+HOLD_BAD = 50.0
+
+
+def hold_card(posts, latest, window):
+    """The first 3 seconds (December 9th, 2026). Instagram's reels_skip_rate is the share of viewers
+    who leave a Reel before second 3. Through November the daily film lost 19 to 46 percent there;
+    from December 2nd the slide deck Reels and the still one-off posts lost 68 to 96 percent and none
+    passed 180 views, and the view tables alone did not show why. This card puts that number in front
+    of every lane each night: the median by lane, format and hook, and every Reel over 50 percent."""
+    rows = []
+    for key, post in posts.items():
+        if post.get('platform') != 'instagram' or post.get('placement') != 'feed':
+            continue
+        published = parse_time(post.get('published'))
+        if published is None or published < window:
+            continue
+        skip = (latest.get(key) or {}).get('reels_skip_rate')
+        if not isinstance(skip, (int, float)):
+            continue
+        rows.append((post, float(skip), (latest.get(key) or {}).get('views')))
+    if not rows:
+        return {}
+    by = {}
+    for lever in ('lane', 'format', 'hook'):
+        groups = {}
+        for post, skip, _ in rows:
+            groups.setdefault(post.get(lever) or 'unknown', []).append(skip)
+        by[lever] = dict(sorted(((v, {'n': len(x), 'median_skip_3s': round(statistics.median(x), 1)})
+                                 for v, x in groups.items()), key=lambda i: i[1]['median_skip_3s']))
+    worst = sorted((r for r in rows if r[1] >= HOLD_BAD), key=lambda r: -r[1])
+    return {
+        'platform': 'instagram',
+        'what': 'percent of viewers who left before second 3 (lower is better)',
+        'target_under': HOLD_TARGET,
+        'reels': len(rows),
+        'median_skip_3s': round(statistics.median(r[1] for r in rows), 1),
+        'by': by,
+        'over_50': [{'title': p['title'][:90], 'lane': p.get('lane'), 'format': p.get('format'),
+                     'published': p.get('published'), 'skip_3s': round(sk, 1), 'views': v, 'url': p.get('url')}
+                    for p, sk, v in worst[:8]],
+    }
+
+
 def score(config, now=None, posts=None, snaps=None, daily=None):
     now = now or now_utc()
     posts = load_posts() if posts is None else posts
@@ -885,6 +929,7 @@ def score(config, now=None, posts=None, snaps=None, daily=None):
         'overall': overall,
         'platforms': platforms,
         'follows': follow_card(posts, snaps, daily, config, now),
+        'first_3_seconds': hold_card(posts, latest, window),
         'today': explore_call(now, config),
         'how_to_use': 'Follows outrank views (owner, December 8th, 2026: growth is followers). Lean '
                       'the story, hook, length and format toward what earns follows in the follows '
@@ -910,6 +955,9 @@ def write_score(card):
     public = {k: card[k] for k in ('name', 'description', 'updated', 'canonical', 'baseline_days',
                                    'posts_scored', 'platform_share_of_views', 'overall', 'today',
                                    'how_to_use') if k in card}
+    if card.get('first_3_seconds'):
+        public['first_3_seconds'] = {k: card['first_3_seconds'][k]
+                                     for k in ('platform', 'what', 'target_under', 'reels', 'median_skip_3s', 'by')}
     if card.get('follows'):
         public['follows'] = {k: card['follows'][k] for k in ('window_days', 'total', 'by_platform', 'levers')}
     public['platforms'] = {
@@ -947,6 +995,19 @@ def brief(card):
         for post in follows.get('top_posts', [])[:3]:
             lines.append('  earned follows: "%s" (%s, %s, %s follows)' % (
                 post['title'][:60], post['platform'], post['beat'], post['follows']))
+    hold = card.get('first_3_seconds') or {}
+    if hold:
+        lines.append('  FIRST 3 SECONDS (Instagram, share of viewers gone by second 3, want under %d%%): '
+                     'median %s%% over %d Reels; by lane %s; by format %s.' % (
+                         hold['target_under'], hold['median_skip_3s'], hold['reels'],
+                         ', '.join('%s %s%% (n=%d)' % (v, r['median_skip_3s'], r['n'])
+                                   for v, r in hold['by']['lane'].items()),
+                         ', '.join('%s %s%% (n=%d)' % (v, r['median_skip_3s'], r['n'])
+                                   for v, r in hold['by']['format'].items())))
+        for post in hold['over_50'][:3]:
+            lines.append('  lost %s%% by second 3: "%s" (%s, %s views). Open the next one moving from '
+                         'frame 0, never on a held slide, title or still.' % (
+                             post['skip_3s'], post['title'][:60], post['format'], post['views']))
     for lever in ('beat', 'hook', 'length', 'format'):
         table = card['overall'].get(lever, {})
         ranked = [(v, s) for v, s in table.items() if s['n'] >= 3]
@@ -1042,6 +1103,18 @@ def self_test():
     assert ig['levers']['hook']['losers'] == ['statement'], ig['levers']['hook']
     assert card['overall']['hook']['number']['weighted_lift'] > card['overall']['hook']['statement']['weighted_lift']
     assert 'instagram' in brief(card)
+    assert card['first_3_seconds'] == {}, card['first_3_seconds']
+    # the first 3 seconds: slide deck Reels that lose 85 percent show up above the films that lose 30
+    for i, key in enumerate(sorted(posts)):
+        snaps.append({'key': key, 'at': iso(now), 'age_h': 200 + i, 'views': 100,
+                      'reels_skip_rate': 85.0 if i < 4 else 30.0})
+        if i >= 4:
+            posts[key] = dict(posts[key], format='film', lane='film')
+    hcard = score(config, now=now, posts=posts, snaps=snaps)['first_3_seconds']
+    assert hcard['by']['format']['deck_reel']['median_skip_3s'] == 85.0, hcard
+    assert hcard['by']['format']['film']['median_skip_3s'] == 30.0, hcard
+    assert len(hcard['over_50']) == 4 and hcard['over_50'][0]['format'] == 'deck_reel', hcard
+    assert 'FIRST 3 SECONDS' in brief(dict(card, first_3_seconds=hcard))
     # due reads: a 30 hour old post with only a 2 hour snapshot is due at the 24 hour checkpoint
     key = 'a%016d:facebook' % 1
     posts2 = {key: {'platform': 'facebook', 'placement': 'feed', 'published': iso(now - timedelta(hours=30))}}

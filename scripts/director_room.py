@@ -664,6 +664,14 @@ def _fix(rule: str, problem: str) -> dict:
     return {"rule": rule, "problem": problem, "route": r, "fix": FIXES[r]}
 
 
+def _motion_rule(text: str) -> str:
+    """An opening that does not move goes back to the plan's first shots (December 9th, 2026: the
+    Reels that sat still in their first 3 seconds lost 68 to 96 percent of Instagram viewers there)."""
+    if text.startswith("opening:"):
+        return "first_change_1_5s"
+    return "D4" if "moves" in text else "D2"
+
+
 def _sound_rule(text: str) -> str:
     t = text.lower()
     if "first second" in t or "from the start" in t or "comes in at the end" in t or "louder" in t:
@@ -699,7 +707,7 @@ def cut(edition: str, video: Path, score: dict | None, stem: Path | None = None,
     s = checks["sound"](video, stem)
     fixes += [_fix(_sound_rule(x), f"sound: {x}") for x in s.get("failures") or []]
     m = checks["motion"](video)
-    fixes += [_fix("D4" if "moves" in x else "D2", f"motion (film rules, slideshow detector): {x}")
+    fixes += [_fix(_motion_rule(x), f"motion (film rules, slideshow detector): {x}")
               for x in m.get("failures") or []]
     dur = checks["duration"](video)
     if abs(dur - float(plan["length_s"])) > 0.5:
@@ -994,6 +1002,10 @@ def self_test() -> int:
         c1 = cut(ed, film, _good_score("cut", sha256_file(film)), root=root, checks=motion_fail, index=index)
         expect(not c1["pass"] and c1["fixes"][0]["route"] == "plan" and load(ed, root)["round"] == "plan",
                "a still in the cut routes back to replanning the shots")
+        expect(_motion_rule("opening: nothing in the picture changes in the first second") == "first_change_1_5s"
+               and route_for(_motion_rule("opening: a median 0.0% of the frame changes")) == "plan"
+               and _motion_rule("once pan and zoom are taken out, a median 0.0% of the frame moves") == "D4",
+               "an opening that does not move routes back to replanning the first shots")
         expect(verdict_problems(film, index), "the failed cut has no verdict")
         expect(cut_refused(ed, film, root, index), "a replanned film can't be cut before the room passes it again")
         through_room()

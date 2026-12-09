@@ -94,6 +94,9 @@ def record(video: Path, name: str, report: dict) -> Path:
     return side
 
 
+MOTION_VERSION = 3   # motion_check.VERSION that judges the first 3 seconds; older verdicts are re-run
+
+
 def sidecar_problem(video: Path, digest: str | None = None, voice_only: bool = False) -> str | None:
     """Why <video>.checks.json does not clear this video to post, or None."""
     side = Path(str(video) + SIDECAR)
@@ -113,6 +116,9 @@ def sidecar_problem(video: Path, digest: str | None = None, voice_only: bool = F
     m = data["motion_check"]
     if m.get("kind") != "film" or int(m.get("version") or 0) < 2:
         return "the motion check was judged as a slide Reel; every Reel is held to the film rules (December 9th, 2026)"
+    if int(m.get("version") or 0) < MOTION_VERSION:
+        return ("the motion check predates the opening rule; run scripts/motion_check.py again so the first "
+                "3 seconds are judged (December 9th, 2026)")
     if not voice_only and data["sound_check"].get("voice_only"):
         return "the sound check was run as a music-free cut; run it on the full mix"
     return None
@@ -144,7 +150,7 @@ def video_problems(path: Path, voice_only: bool = False, kind: str = "auto",
     out += [f"sound: {x}" for x in s.get("failures") or []]
     m = recorded.get("motion_check")
     if not (isinstance(m, dict) and m.get("verdict") in ("pass", "fail") and m.get("kind") == "film"
-            and int(m.get("version") or 0) >= 2):
+            and int(m.get("version") or 0) >= MOTION_VERSION):
         m = motion_check.check(path, kind, sheet=None, record=use_sidecar)
     out += [f"motion: {x}" for x in m.get("failures") or []]
     return out
@@ -576,6 +582,11 @@ def self_test() -> int:
         results.append((as_slides and "film rules" in as_slides,
                         "a motion pass judged as slides no longer clears a video (December 9th, 2026)"))
         side["motion_check"] = {"verdict": "pass", "failures": [], "kind": "film", "version": 2}
+        Path(str(cases["good"]) + SIDECAR).write_text(json.dumps(side))
+        stale = stage("https://example.invalid/a.mp4", cases["good"], index=d / "staged.json")
+        results.append((stale and "opening rule" in stale,
+                        "a motion pass from before the opening rule no longer clears a video"))
+        side["motion_check"] = {"verdict": "pass", "failures": [], "kind": "film", "version": MOTION_VERSION}
         Path(str(cases["good"]) + SIDECAR).write_text(json.dumps(side))
         ok = stage("https://example.invalid/a.mp4", cases["good"], index=d / "staged.json")
         entry = json.loads((d / "staged.json").read_text())["https://example.invalid/a.mp4"]
