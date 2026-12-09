@@ -36,7 +36,12 @@ agency stories, the weekly roundup, recuts and one-offs.
    once it is on main, and until then the illustrated film engine as the velocity lane makes it,
    voiced and mixed by `scripts/deck_reel.py --film`. A still under a voice is not a video and a
    slide Reel is a slideshow, and both fail `scripts/motion_check.py`, which holds every Reel to the
-   film rules.
+   film rules. It also judges the first 3 seconds on their own (December 9th, 2026): the first frame
+   is a picture, never black, something moves inside the first second, and the opening keeps moving
+   to second 3. Through November the daily film, moving from frame 0, lost 19 to 46 percent of
+   Instagram viewers by second 3; from December 2nd the held-slide deck Reels and the still one-offs
+   lost 68 to 96 percent and none passed 180 views. Plan the first shot already acting at frame 0.
+   The view brief's FIRST 3 SECONDS line shows each lane's skip rate every night.
 4. **The edit loop has no cap that ships.** `python3 scripts/director_room.py cut <edition>
    <final.mp4> --score cut_score.json --stem <voice.wav> [--voice-only <pinterest.mp4>]` runs the
    sound check, the motion check, the transcript against the script and the judge's score of the

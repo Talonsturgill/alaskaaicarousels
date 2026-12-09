@@ -17,9 +17,19 @@ What it measures, from frames sampled at 2 a second, 96 pixels wide, in grey:
   removed (a Ken Burns move is only that), and what still changes is the motion of things in the
   picture: walking figures, rain, a line drawing itself. The median share of the frame that moves.
 
+- THE OPENING (December 9th, 2026). Instagram counts how many viewers leave in the first 3 seconds.
+  Through November the daily film, coded and moving from its first frame, lost 19 to 46 percent
+  there. From December 2nd the deck Reel (the carousel slides held still, a slide counter in the
+  corner) and the one-off and velocity posts that were a still under a voice lost 68 to 96 percent,
+  and none passed 180 views. The whole-video median above can pass a film that opens on a held title
+  card or a fade from black and only starts moving at second 4, so the first 3 seconds are judged
+  on their own: the first frame is a picture (not black), something in the picture moves inside the
+  first second, and the median live motion over the first 3 seconds is at least 3 percent of the
+  frame (a cut counts as change, a pan or zoom alone does not).
+
 Every Reel is held to the film rules (owner, December 8th, 2026: "I need a bullshit slideshow to
 never be made"). It fails with fewer than 3 compositions, one composition over half the picture
-time, or a median live motion under 4 percent of the frame. Until December 9th a SLIDE REEL (the
+time, a median live motion under 4 percent of the frame, or an opening that does not move. Until December 9th a SLIDE REEL (the
 nightly deck from scripts/deck_reel.py) was held to the first two only. That allowance is gone:
 `--kind slides` is still accepted so old callers run, and it is judged as a film. The nightly deck
 is now a planned film through scripts/director_room.py like every other video.
@@ -57,7 +67,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import sound_check  # noqa: E402  (shared sidecar writer)
 
-VERSION = 2              # 2: every Reel is judged as a film, slides included
+VERSION = 3              # 3: the first 3 seconds are judged on their own (December 9th, 2026)
 FPS = 2.0
 WIDTH = 96
 MIN_COMPOSITIONS = 3
@@ -69,6 +79,9 @@ CUT_RAW = 14.0                 # mean grey change between two samples that may b
 CUT_RESIDUAL = 8.0             # and that no pan or zoom explains
 CUT_SHARE = 0.3                # over at least this share of the frame (moving things are not a cut)
 BLACK_MEAN, BLACK_STD = 14.0, 6.0
+OPEN_SECONDS = 3.0             # the window Instagram's 3 second skip rate counts
+OPEN_FIRST_SECOND = 0.02       # something in the picture moves inside the first second
+OPEN_MIN_LIVE = 0.03           # median live motion over the first 3 seconds (a cut counts as change)
 SCALES = (0.97, 0.98, 0.99, 1.0, 1.01, 1.02, 1.03)
 SHIFT = 3
 MARGIN = 5
@@ -159,6 +172,19 @@ def analyse(path: Path, kind: str = "film") -> dict:
     longest = max((len(s) * step for s in shots), default=0.0)
     share = longest / picture if picture else 1.0
     live_med = float(np.median(live)) if live else 0.0
+    # The opening, judged on its own: the share of the frame that changes between each pair of
+    # samples in the first 3 seconds once pan and zoom are taken out. A cut is full change.
+    open_pairs = min(int(round(OPEN_SECONDS * FPS)), n - 1)
+    opening = []
+    for i in range(open_pairs):
+        if cuts[i]:
+            opening.append(1.0)
+        elif black[i] or black[i + 1]:
+            opening.append(0.0)
+        else:
+            opening.append(float((residual(f[i], f[i + 1]) > MOVE_LEVEL).mean()))
+    first_second = max(opening[:int(round(FPS))], default=0.0)
+    open_med = float(np.median(opening)) if opening else 0.0
     m = {
         "seconds_sampled": round(n * step, 1),
         "samples": n,
@@ -171,6 +197,9 @@ def analyse(path: Path, kind: str = "film") -> dict:
         "live_motion_median": round(live_med, 4),
         "live_motion_mean": round(float(np.mean(live)) if live else 0.0, 4),
         "black_seconds": round(sum(black) * step, 1),
+        "opening_first_frame_black": bool(black[0]) if n else True,
+        "opening_first_second_motion": round(first_second, 4),
+        "opening_live_motion_median": round(open_med, 4),
     }
     failures = []
     if len(held) < MIN_COMPOSITIONS:
@@ -182,11 +211,24 @@ def analyse(path: Path, kind: str = "film") -> dict:
     if kind == "film" and live_med < MIN_LIVE_SHARE:
         failures.append(f"once pan and zoom are taken out, a median {live_med:.1%} of the frame moves, want at "
                         f"least {MIN_LIVE_SHARE:.0%}: nothing in the picture is animated")
+    if n and black[0]:
+        failures.append("opening: the first frame is black, so the Reel opens on nothing; open on the "
+                        "picture, never a fade in from black")
+    if first_second < OPEN_FIRST_SECOND:
+        failures.append(f"opening: nothing in the picture changes in the first second ({first_second:.1%} "
+                        f"of the frame, want at least {OPEN_FIRST_SECOND:.0%}); viewers swipe before second 3, "
+                        f"so the first shot must already be acting at frame 0")
+    if open_med < OPEN_MIN_LIVE:
+        failures.append(f"opening: a median {open_med:.1%} of the frame changes in the first "
+                        f"{OPEN_SECONDS:.0f} seconds, want at least {OPEN_MIN_LIVE:.0%}; a held title, a held "
+                        f"slide or a still under a push loses most viewers before second 3")
     return {"check": "motion_check", "version": VERSION, "file": str(path), "kind": kind,
             "verdict": "fail" if failures else "pass", "failures": failures, "measurements": m,
             "thresholds": {"min_compositions": MIN_COMPOSITIONS, "min_shot_seconds": MIN_SHOT_SECONDS,
                            "max_dominant_share": MAX_DOMINANT_SHARE,
-                           "min_live_motion_median_film": MIN_LIVE_SHARE}}
+                           "min_live_motion_median_film": MIN_LIVE_SHARE,
+                           "opening_seconds": OPEN_SECONDS, "opening_first_second_min": OPEN_FIRST_SECOND,
+                           "opening_live_motion_median_min": OPEN_MIN_LIVE}}
 
 
 def kind_for(path: Path) -> str:
@@ -319,7 +361,38 @@ def self_test() -> int:
         rf = check(t / "slides.mp4", "film", sheet=False, record=False)
         results.append((rs["verdict"] == "fail" and rf["verdict"] == "fail" and rs["kind"] == "film",
                         "five held slides fail: a slide Reel is held to the film rules"))
-        # 5. The verdict lands in <video>.checks.json with the video's hash.
+        # 5. The opening (December 9th, 2026): the same coded film behind a 3 second held title
+        #    card, and behind a 2 second fade in from black, fails; the film itself opens moving.
+        film = frames(t / "film.mp4", fps=fps, width=w)
+        title = np.full((h, w), 40.0)
+        title[180:300, 30:240] = 220
+
+        def held_title():
+            for _ in range(3 * fps):
+                yield title
+            for fr in film:
+                yield fr
+
+        def fade_in():
+            for i in range(2 * fps):
+                yield film[0] * (i / (2 * fps))
+            for fr in film:
+                yield fr
+        _write(held_title(), t / "title.mp4", w, h, fps)
+        _write(fade_in(), t / "fade.mp4", w, h, fps)
+        rt = check(t / "title.mp4", "film", sheet=False, record=False)
+        rk = check(t / "fade.mp4", "film", sheet=False, record=False)
+        rg = check(t / "film.mp4", "film", sheet=False, record=False)
+        results.append((rt["verdict"] == "fail" and any(x.startswith("opening:") for x in rt["failures"])
+                        and rk["verdict"] == "fail" and any(x.startswith("opening:") for x in rk["failures"])
+                        and not any(x.startswith("opening:") for x in rg["failures"]),
+                        f"a 3 second held title fails the opening (median "
+                        f"{rt['measurements']['opening_live_motion_median']:.1%}), a fade from black fails it, "
+                        f"and a film moving from frame 0 passes it "
+                        f"({rg['measurements']['opening_live_motion_median']:.1%})"))
+        results.append((sound_check.MOTION_VERSION == VERSION,
+                        f"the upload gate asks for this version of the verdict ({VERSION})"))
+        # 6. The verdict lands in <video>.checks.json with the video's hash.
         check(t / "film.mp4", "film", sheet=False, record=True)
         side = json.loads(Path(str(t / "film.mp4") + ".checks.json").read_text())
         results.append((side.get("sha256") == sound_check.sha256(t / "film.mp4")
