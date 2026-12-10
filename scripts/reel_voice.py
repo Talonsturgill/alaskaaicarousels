@@ -86,6 +86,11 @@ WPS_MIN, WPS_MAX = 1.3, 4.6  # a take outside this reading speed is garbled or t
 MAX_ATTEMPTS = 3             # paid tries per line across every model, never more
 WORDS_PER_LINE_MAX = 30
 DECK_WORDS_MAX = 175         # about 70 seconds of speech, inside the Reel's 88 second cap
+FILM_WORDS_MAX = 95          # a velocity film, 35 seconds at the playbook's 160 to 185 words a minute
+HOOK_SECONDS = 3.0           # playbook law 7 and H3: the who and the stake are said by 3.0 seconds
+HOOK_WORDS = 9               # what 3 seconds holds at about 170 words a minute, when no word times exist yet
+STOPWORDS = frozenset("a an the of to in on at for and or but by with from as is are was were be its it "
+                      "this that these those their his her our your my".split())
 
 PROFILE = (
     "# AUDIO PROFILE: the Alaska AI narrator. Warm, grounded and clear, a neutral American "
@@ -151,6 +156,43 @@ def lint(lines: list[str]) -> list[str]:
     if total > DECK_WORDS_MAX:
         errors.append(f"the script is {total} words, keep it to {DECK_WORDS_MAX} or fewer so the Reel stays under its cap")
     return errors
+
+
+def _content(text: str) -> list[str]:
+    return [t for t in _tokens(text) if t not in STOPWORDS]
+
+
+def film_problems(narration: dict, timed_words: list[dict] | None = None, lead_s: float = 0.0) -> list[str]:
+    """A velocity film's script (December 10th, 2026: the first three plans scored 37, 51 and 55,
+    and the voice script was the main gap). narration.json names the hook's who and its stake in
+    hook_who and hook_stake, both said in the first 3 seconds (H3), and the script stays inside
+    FILM_WORDS_MAX words so the film fits 35 seconds (L3). With the locked word times the window is
+    the words that start by 3.0 seconds after the lead; without them, the first HOOK_WORDS words."""
+    lines = [str(x or "") for x in narration.get("lines") or []]
+    errs = []
+    total = sum(words(l) for l in lines)
+    if total > FILM_WORDS_MAX:
+        errs.append(f"L3: the script is {total} words; a velocity film keeps it to {FILM_WORDS_MAX} or fewer "
+                    "(35 seconds at 160 to 185 a minute). Cut a line, never speed up")
+    if timed_words:
+        window = [str(w.get("w") or w.get("norm") or "") for w in timed_words
+                  if float(w.get("start_s", 99)) <= lead_s + HOOK_SECONDS]
+        where = f"the words said by {HOOK_SECONDS:.0f} seconds"
+    else:
+        window = _tokens(" ".join(lines))[:HOOK_WORDS]
+        where = f"the first {HOOK_WORDS} words (about {HOOK_SECONDS:.0f} seconds)"
+    heard = set(_tokens(" ".join(window)))
+    for field, what in (("hook_who", "who the story is about (a person, a town, a group, a company)"),
+                        ("hook_stake", "the stake (a number, money, a consequence for Alaskans)")):
+        val = str(narration.get(field) or "").strip()
+        if not val:
+            errs.append(f"H3: narration.json has no {field}; name {what}, in the words the voice says")
+            continue
+        missing = [t for t in _content(val) if t not in heard]
+        if missing or not _content(val):
+            errs.append(f"H3: {field} \"{val}\" is not in {where} (missing {missing or [val]}); "
+                        "move it into the hook")
+    return errs
 
 
 def opener_problems(lines: list[str]) -> list[str]:
@@ -519,6 +561,19 @@ def selftest() -> int:
     results.append((opener_problems(clean) != [] and opener_problems(["Seventy seven thousand trips need approval."]) == []
                     and opener_problems(["How does the state decide?"]) != [],
                     "the first spoken line opens with a hard number, said or written, never a question"))
+    film = {"lines": ["Ninety thousand tons of salmon came aboard in Dillingham.", "A crew once counted it by hand."],
+            "hook_who": "salmon", "hook_stake": "ninety thousand tons"}
+    results.append((film_problems(film) == [], "a film hook with its who and stake in the first 9 words passes"))
+    late = dict(film, hook_who="crew")
+    results.append((any("hook_who" in e for e in film_problems(late)), "a who said after 3 seconds is refused (H3)"))
+    results.append((any("hook_stake" in e for e in film_problems(dict(film, hook_stake=""))),
+                    "a film with no named stake is refused"))
+    long_ = dict(film, lines=film["lines"] + ["word " * 30] * 3)
+    results.append((any("L3" in e for e in film_problems(long_)), "a film script over 95 words is refused"))
+    tw = [{"w": w, "norm": w.lower(), "start_s": 0.15 + 0.4 * i} for i, w in enumerate(
+        "Ninety thousand tons of salmon came aboard in Dillingham A crew".split())]
+    results.append((film_problems(film, tw, 0.15) == [] and film_problems(dict(film, hook_who="Dillingham"), tw, 0.15) != [],
+                    "with word times the window is the words that start by 3.0 seconds"))
     fixed = [repair(x) for x in bad[:3]]
     results.append((lint(fixed) == [], f"repair clears the mechanical breaks ({fixed})"))
     copy = {"slides": [{"headline": "$54 million a year for LNG terminal space. No LNG bought yet.", "body": ""},
@@ -619,14 +674,19 @@ def main() -> int:
     import argparse
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--lint", type=Path, help="check a narration.json against the writing rules")
+    ap.add_argument("--film", action="store_true",
+                    help="with --lint, a velocity film: hook_who and hook_stake in the first 3 seconds, 95 words at most")
     ap.add_argument("--derive", type=Path, help="print the script deck_reel.py would derive from a copy.json")
     ap.add_argument("--selftest", action="store_true")
     a = ap.parse_args()
     if a.selftest:
         return selftest()
     if a.lint:
-        lines = json.loads(a.lint.read_text()).get("lines") or []
+        nar = json.loads(a.lint.read_text())
+        lines = nar.get("lines") or []
         problems = lint([str(x or "") for x in lines]) + opener_problems([str(x or "") for x in lines])
+        if a.film:
+            problems += film_problems(nar)
         print("\n".join(problems) if problems else f"clean, {sum(words(l) for l in lines)} words")
         return 1 if problems else 0
     if a.derive:
