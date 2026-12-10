@@ -21,7 +21,8 @@ get improved until it passes." "take that dossier and use that to upgrade all of
   agents in `.claude/agents/` (director, critic-swipe, critic-craft, naive-viewer, room-moderator,
   video-judge, fact-checker). `approved <edition>` exits 0 only after the judge passed the plan.
   `cut` is the edit loop. It routes each failure back to the round that owns it and repeats until
-  the cut has no hard fail and 85 points or more. No round cap ships.
+  the cut has no hard fail and 85 points or more, up to five review rounds (owner, December 9th):
+  at round five the best-scoring cut is released with `released_at_cap`, never held.
 - `upload_post_rest.upload()` and `scripts/mcp_publish_guard.py` refuse any Alaska video whose
   SHA-256 has no passing verdict. The owner's own ask skips timing and the repeat check, never
   quality. `scripts/motion_check.py` (version 2) holds every Reel, the nightly deck included, to

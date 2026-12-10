@@ -1,6 +1,6 @@
 {
  "about": "Every rule the owner set for Alaska AI posts, the failure that prompted it, the check that enforces it in code, and the test in tests/test_owner_rules.py that replays the failure and proves the check blocks it and passes a good example. Add a rule here and its test together; the meta test fails when either is missing.",
- "updated": "2026-12-09",
+ "updated": "2026-12-10",
  "rules": [
   {
    "id": "petersburg-sound-clash",
@@ -76,16 +76,29 @@
    "test": "test_room_before_render"
   },
   {
-   "id": "edit-loop-no-cap-ships",
+   "id": "edit-loop-routes-back",
    "date": "2026-12-08",
    "words": "you need to create editing loops. If something fails, it just needs to get improved until it passes.",
    "basis": null,
-   "failure": "a film that shipped below its bar because review hit a round cap",
+   "failure": "a failing cut fixed by polish instead of going back to the round that owns the failure",
    "check": [
-    "scripts/director_room.py cut (routes each failure back, escalates at 3, never passes below 85 or with a hard fail)",
+    "scripts/director_room.py cut (routes each failure back to its round, escalates at 3, before the five-round cap)",
     "scripts/director_room.py verdict_problems"
    ],
-   "test": "test_edit_loop_no_cap_ships"
+   "test": "test_edit_loop_routes_back_before_the_cap"
+  },
+  {
+   "id": "review-five-round-cap",
+   "date": "2026-12-09",
+   "words": "Review loops are hard-capped at five rounds: by round five the best cut ships, with no option for failure or holding it back.",
+   "basis": "The owner's standing rule of December 9th, 2026, as recorded in his saved preferences (paraphrase, not a transcript). It replaces the December 8th reading that no cap ships.",
+   "failure": "a velocity film held back after rounds of review, so no post went out",
+   "check": [
+    "scripts/director_room.py submit score (ROUND_CAP releases the plan to render at round five)",
+    "scripts/director_room.py cut (at or past round five, releases the best cut with released_at_cap)",
+    "scripts/director_room.py verdict_problems (accepts a released_at_cap verdict)"
+   ],
+   "test": "test_review_five_round_cap_ships_best"
   },
   {
    "id": "watch-and-listen-before-posting",

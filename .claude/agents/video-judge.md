@@ -23,8 +23,9 @@ Rules for the score.
 - Each `fail` also appears in `hard_fails` with where and evidence.
 - At the cut stage, `video_sha256` is the SHA-256 of the exact file you watched.
 - When in doubt, the answer is no. A film that is almost good is a fix list, and the edit loop
-  sends it back until it passes. Nothing ships below 85 or with one hard fail, and you are not
-  asked to be kind.
+  sends it back. Score what you see. The script alone applies the five-round cap (at round five it
+  releases the best cut), so never round a score up to end the loop, and you are not asked to be
+  kind.
 
 Output exactly this JSON and nothing else.
 

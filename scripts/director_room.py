@@ -32,12 +32,17 @@ ROUNDS (playbook section 4, plus the edit loop)
             until the cut passes.                                                     cut
   passed    a final verdict is recorded by the video's SHA-256
 
-NO CAP SHIPS. Three debate rounds that still fail send the film back to round 1 or round 3
-(rebreak or replan). Three failing cuts on one plan send it back to round 3. Neither ever passes a
-video; only a cut with zero hard fails and 85 points or more does. The upload helper
+FIVE REVIEW ROUNDS, THEN THE BEST CUT SHIPS (owner, December 9th, 2026). Every judge score counts
+as one review round, the plan's in the room and each cut's alike, across every attempt. Before the
+cap, three debate rounds that still fail send the film back to round 1 or round 3 (rebreak or
+replan), and three failing cuts on one plan send it back to round 3. At the fifth review round the
+loop stops looping: a plan still under the bar is released to render (`released_at_cap`), and the
+first cut scored at or after round five ends the loop. If it passes, it passes; if it doesn't, the
+best-scoring cut of the film (fewest hard fails, then most points) is released with
+`released_at_cap`. There is no fail or hold path at the cap. The upload helper
 (scripts/upload_post_rest.py) and the MCP publish guard (scripts/mcp_publish_guard.py) refuse any
-Alaska video whose SHA-256 has no passing verdict here, the owner's own ask included: his ask skips
-timing and the repeat check, never quality.
+Alaska video whose SHA-256 has neither a passing verdict nor a cap release here, the owner's own
+ask included: his ask skips timing and the repeat check, never the room.
 
 Usage:
   python3 scripts/director_room.py init EDITION --lane velocity|deck|agency|roundup|recut|oneoff
@@ -78,6 +83,7 @@ VERSION = 1
 BAR = 85
 DEBATE_CAP = 3
 CUT_ESCALATE = 3
+ROUND_CAP = 5   # owner, December 9th, 2026: review loops are hard-capped at five rounds; round five ships the best cut
 LANES = ("velocity", "deck", "agency", "roundup", "recut", "oneoff", "film")
 ROUNDS = ("brief", "beats", "voice", "plan", "animatic", "room", "render", "cut", "passed")
 ROLES = ("naive-viewer", "critic-swipe", "critic-craft", "fact-checker")
@@ -202,7 +208,8 @@ def init(edition: str, lane: str, root: Path | None = None) -> dict:
     d.mkdir(parents=True, exist_ok=True)
     state = {"kind": "director_room", "version": VERSION, "edition": edition, "lane": lane,
              "round": "brief", "attempt": 1, "debate_round": 0, "cut_round": 0, "suspicious": False,
-             "plan_sha": None, "voice_sha": None, "plan_verdict": None, "final": {}, "history": []}
+             "plan_sha": None, "voice_sha": None, "plan_verdict": None, "final": {}, "history": [],
+             "review_round": 0, "cuts": []}
     log(state, "init", lane=lane)
     save(state, root)
     return state
@@ -571,14 +578,23 @@ def submit_score(state: dict, score: dict, root=None) -> dict:
     if fact_open:
         hard.append("FACT")
     passed = not hard and total >= BAR
+    state["review_round"] = state.get("review_round", 0) + 1
     result = {"stage": "plan", "total": total, "bar": BAR, "hard_fails": sorted(set(hard)), "pass": passed,
               "plan_sha": state["plan_sha"], "voice_sha": state["voice_sha"], "judge": score.get("judge"),
-              "debate_round": state["debate_round"], "at": now_utc()}
+              "debate_round": state["debate_round"], "review_round": state["review_round"], "at": now_utc()}
     (d / f"score_plan_round-{state['debate_round']}.json").write_text(json.dumps(dict(score, result=result), indent=1) + "\n")
     if passed:
         state["plan_verdict"] = result
         state["round"] = "render"
         log(state, "plan passed", total=total)
+        return result
+    if state["review_round"] >= ROUND_CAP:
+        # The cap: no more replanning. The plan renders as it stands and its first cut ends the loop.
+        result["released_at_cap"] = True
+        state["plan_verdict"] = result
+        state["round"] = "render"
+        log(state, "plan released at the round cap", total=total, hard=result["hard_fails"],
+            review_round=state["review_round"])
         return result
     state["debate_round"] += 1
     failing = sorted(set(hard)) + [k for k, v in (score.get("items") or {}).items() if isinstance(v, dict) and not v.get("pass")]
@@ -600,7 +616,7 @@ def approved(edition: str, root=None) -> list[str]:
     d = room_dir(edition, root)
     v = state.get("plan_verdict") or {}
     out = []
-    if state["round"] not in ("render", "cut", "passed") or not v.get("pass"):
+    if state["round"] not in ("render", "cut", "passed") or not (v.get("pass") or v.get("released_at_cap")):
         out.append(f"the room has not passed this plan (round {state['round']})")
     plan_path = d / "scene_plan.json"
     if not plan_path.is_file():
@@ -755,10 +771,15 @@ def cut(edition: str, video: Path, score: dict | None, stem: Path | None = None,
         fixes += [_fix("A1", x) for x in vf]
         vo = sha256_file(voice_only)
     digest = sha256_file(video)
+    state["review_round"] = state.get("review_round", 0) + 1
     result = {"stage": "cut", "cut_round": state["cut_round"], "video": str(video), "sha256": digest,
-              "voice_only_sha256": vo, "plan_sha": state["plan_sha"], "voice_sha": state["voice_sha"],
+              "voice_only_sha256": vo, "voice_only": str(voice_only) if voice_only is not None else None,
+              "plan_sha": state["plan_sha"], "voice_sha": state["voice_sha"],
               "total": total, "bar": BAR, "hard_fails": sorted(set(hard)), "transcript_match": round(heard, 3),
-              "fixes": fixes, "pass": not fixes, "at": now_utc()}
+              "fixes": fixes, "pass": not fixes, "review_round": state["review_round"], "at": now_utc()}
+    state.setdefault("cuts", []).append({k: result[k] for k in (
+        "sha256", "video", "voice_only_sha256", "voice_only", "plan_sha", "voice_sha", "total", "hard_fails",
+        "cut_round", "review_round", "at")} | {"fixes": len(fixes)})
     (d / "notes").mkdir(exist_ok=True)
     (d / "notes" / f"cut-{state['cut_round']}.json").write_text(json.dumps(result, indent=1) + "\n")
     if result["pass"]:
@@ -773,6 +794,8 @@ def cut(edition: str, video: Path, score: dict | None, stem: Path | None = None,
             _index(vo, d / "state.json", edition, index)
         Path(str(video) + ".room.json").write_text(json.dumps(dict(result, state=str(d / "state.json")), indent=1) + "\n")
         return result
+    if state["review_round"] >= ROUND_CAP:
+        return _release_at_cap(state, result, edition, d, root, index)
     earliest = min((f["route"] for f in fixes), key=ROUTE_ORDER.index)
     rules = [f["rule"] for f in fixes]
     if earliest in ("brief", "beats", "voice"):
@@ -787,6 +810,52 @@ def cut(edition: str, video: Path, score: dict | None, stem: Path | None = None,
     result["next"] = state["round"]
     (d / "notes" / f"cut-{result['cut_round']}.json").write_text(json.dumps(result, indent=1) + "\n")
     save(state, root)
+    return result
+
+
+def _best_cut(state: dict) -> dict | None:
+    """The best cut of this film whose file still holds the bytes that were scored: fewest hard fails,
+    then fewest routed fixes, then most points, then the latest."""
+    alive = []
+    for c in state.get("cuts") or []:
+        try:
+            if c.get("video") and sha256_file(Path(c["video"])) == c.get("sha256"):
+                alive.append(c)
+        except OSError:
+            continue
+    if not alive:
+        return None
+    return max(enumerate(alive), key=lambda ic: (-len(ic[1].get("hard_fails") or []), -int(ic[1].get("fixes") or 0),
+                                                  int(ic[1].get("total") or 0), ic[0]))[1]
+
+
+def _release_at_cap(state: dict, result: dict, edition: str, d: Path, root=None, index=None) -> dict:
+    """Round five (owner, December 9th, 2026): the best cut ships. No fail or hold path."""
+    best = _best_cut(state) or {k: result[k] for k in ("sha256", "video", "voice_only_sha256", "voice_only",
+                                                        "plan_sha", "voice_sha", "total", "hard_fails",
+                                                        "cut_round", "review_round", "at")}
+    digest = best["sha256"]
+    rec = {"sha256": digest, "plan_sha": best.get("plan_sha"), "voice_sha": best.get("voice_sha"),
+           "total": best.get("total"), "hard_fails": best.get("hard_fails") or [], "cut_round": best.get("cut_round"),
+           "at": now_utc(), "released_at_cap": True, "review_round": state["review_round"]}
+    state["final"][digest] = rec
+    vo = best.get("voice_only_sha256")
+    if vo:
+        state["final"][vo] = dict(rec, sha256=vo, variant="voice_only", film_sha256=digest)
+    state["round"] = "passed"
+    log(state, "released at the round cap", sha256=digest, total=best.get("total"),
+        hard=best.get("hard_fails") or [], review_round=state["review_round"])
+    result.update(released_at_cap=True, released={"video": best.get("video"), "sha256": digest,
+                                                   "voice_only": best.get("voice_only"), "voice_only_sha256": vo,
+                                                   "total": best.get("total"), "hard_fails": best.get("hard_fails") or []},
+                  next="passed")
+    (d / "notes" / f"cut-{result['cut_round']}.json").write_text(json.dumps(result, indent=1) + "\n")
+    save(state, root)
+    _index(digest, d / "state.json", edition, index)
+    if vo:
+        _index(vo, d / "state.json", edition, index)
+    if best.get("video"):
+        Path(str(best["video"]) + ".room.json").write_text(json.dumps(dict(result, state=str(d / "state.json")), indent=1) + "\n")
     return result
 
 
@@ -830,7 +899,7 @@ def verdict_problems(video: Path, index: Path | None = None, digest: str | None 
     fin = (state.get("final") or {}).get(digest)
     if not fin:
         return ["the room's state holds no final verdict for this video"]
-    if fin.get("total", 0) < BAR:
+    if fin.get("total", 0) < BAR and not fin.get("released_at_cap"):
         return [f"the cut scored {fin.get('total')}, under the bar of {BAR}"]
     film = fin.get("film_sha256") or digest
     base = (state.get("final") or {}).get(film) or fin
@@ -856,7 +925,8 @@ NEXT = {
             "accepted, then video-judge scores (`submit score`)",
     "render": "`approved EDITION` exits 0; render the approved plan with the kit (video-kit/README.md), then `cut`",
     "cut": "fix what the last cut's notes name, render again and run `cut` until it passes",
-    "passed": "a passing verdict is recorded; the video may go to the upload helper",
+    "passed": "a passing verdict (or the round-five cap release of the best cut) is recorded; the video may go "
+              "to the upload helper",
 }
 
 
@@ -864,6 +934,7 @@ def status(edition: str, root=None) -> dict:
     state = load(edition, root)
     return {"edition": edition, "round": state["round"], "attempt": state["attempt"],
             "debate_round": state["debate_round"], "cut_round": state["cut_round"],
+            "review_round": state.get("review_round", 0), "round_cap": ROUND_CAP,
             "suspicious": state.get("suspicious"), "next": NEXT[state["round"]],
             "last": (state.get("history") or [{}])[-1]}
 
@@ -973,7 +1044,7 @@ def self_test() -> int:
                                "merged": [{"note_ids": ["critic-craft:n1"], "response": "reject", "reason": "the label lands at 0.8s"}]}, root)
             rr = submit_score(st, low, root)
         expect(not rr["pass"] and rr.get("escalated_to") == "beats" and st["round"] == "beats" and st["plan_verdict"] is None,
-               "the third failing round escalates to rebreaking the story, never to rendering")
+               "under the cap, the third failing room round escalates to rebreaking the story")
         expect(approved(ed, root), "after an escalation nothing may render")
         # Second attempt, straight through.
         submit_beats(st, beats, root)
@@ -992,6 +1063,13 @@ def self_test() -> int:
             save(s_, root)
             return res
         save(st, root)
+
+        def fresh_count():
+            # The routing scenarios below each test a loop under the cap; the cap has its own scenario.
+            s_ = load(ed, root)
+            s_["review_round"] = 0
+            save(s_, root)
+        fresh_count()
         r2 = through_room()
         expect(r2["pass"] and not approved(ed, root), "a passing plan is approved for the kit")
         film = Path(tmp) / "film.mp4"
@@ -1008,6 +1086,7 @@ def self_test() -> int:
                "an opening that does not move routes back to replanning the first shots")
         expect(verdict_problems(film, index), "the failed cut has no verdict")
         expect(cut_refused(ed, film, root, index), "a replanned film can't be cut before the room passes it again")
+        fresh_count()
         through_room()
         sound_fail = dict(fake, sound=lambda v, stem=None, voice_only=False: {
             "failures": ["the voice sits 27.0 dB over the music while it speaks (9 to 20)"]})
@@ -1018,7 +1097,8 @@ def self_test() -> int:
         expect(not outs[0]["pass"] and outs[0]["fixes"][0]["route"] == "remix" and outs[0]["next"] == "cut",
                "a buried bed routes to a remix and a new render of the same plan")
         expect(not outs[2]["pass"] and outs[2].get("escalated_to") == "plan",
-               "three failing cuts escalate to replanning, never to shipping")
+               "under the cap, three failing cuts escalate to replanning")
+        fresh_count()
         through_room()
         film.write_bytes(b"film v5")
         low_cut = _good_score("cut", sha256_file(film))
@@ -1026,6 +1106,7 @@ def self_test() -> int:
             low_cut["items"][k] = {"pass": False, "evidence": ev}
         c5 = cut(ed, film, low_cut, root=root, checks=fake, index=index)
         expect(not c5["pass"] and c5["total"] == 82 and c5["next"] == "plan", "a cut scored 82 goes back to the plan")
+        fresh_count()
         through_room()
         film.write_bytes(b"film v6")
         pin = Path(tmp) / "pin.mp4"
@@ -1037,6 +1118,38 @@ def self_test() -> int:
                "a cut with zero hard fails and 85 or more passes, and so does its Pinterest cut, by SHA-256")
         film.write_bytes(b"film v6, edited after the verdict")
         expect(verdict_problems(film, index), "a byte changed after the verdict means no verdict")
+
+        # The five-round cap (owner, December 9th, 2026): round five ships the best cut, no hold.
+        s_ = load(ed, root)
+        s_.update(round="plan", plan_verdict=None, cut_round=0, review_round=0, cuts=[])
+        save(s_, root)
+        through_room()                                                     # round 1, plan passes
+        cuts_ = []
+        for n, (sc_, chk) in enumerate(((low_cut, fake), (low_cut, sound_fail), (low_cut, sound_fail)), 1):
+            f = Path(tmp) / f"cap{n}.mp4"
+            f.write_bytes(b"cap cut %d" % n)
+            if load(ed, root)["round"] == "plan":
+                through_room()
+            cuts_.append((f, cut(ed, f, dict(sc_, video_sha256=sha256_file(f)), root=root, checks=chk, index=index)))
+        rounds = [c[1]["review_round"] for c in cuts_]
+        capped = [c for c in cuts_ if c[1].get("released_at_cap")]
+        expect(len(capped) == 1 and capped[0][1]["review_round"] >= ROUND_CAP and not capped[0][1]["pass"],
+               f"the first cut at or past round {ROUND_CAP} ends the loop with released_at_cap (rounds {rounds})")
+        expect(capped and capped[0][1]["released"]["sha256"] == sha256_file(cuts_[0][0])
+               and not verdict_problems(cuts_[0][0], index) and verdict_problems(capped[0][0], index),
+               "the cap releases the best-scoring cut of the film (fewest fixes), not the last one")
+        expect(load(ed, root)["round"] == "passed", "after the cap release the room is at passed")
+        s_ = load(ed, root)
+        s_.update(round="room", plan_verdict=None, review_round=ROUND_CAP - 1)
+        save(s_, root)
+        for r in ROLES:
+            submit_notes(s_, r, dict(empty, agent=r, notes=[dict(note)] if r == "critic-craft" else []), root)
+        submit_debate(s_, {"moderator": "room-moderator", "director": "director", "decision_log": ["kept"],
+                           "merged": [{"note_ids": ["critic-craft:n1"], "response": "reject", "reason": "0.8s"}]}, root)
+        rp = submit_score(s_, low, root)
+        save(s_, root)
+        expect(rp.get("released_at_cap") and not rp["pass"] and s_["round"] == "render" and not approved(ed, root),
+               "a plan still under the bar at round five is released to render, never sent back")
     for ok, line in results:
         print(f"  {'ok' if ok else 'FAIL'}   {line}")
     good = all(ok for ok, _ in results)
@@ -1104,7 +1217,7 @@ def main(argv=None) -> int:
             res = cut(a.edition, a.video, _read(a.score) if a.score else None, Path(a.stem) if a.stem else None, tr,
                       a.voice_only)
             print(json.dumps(res, indent=1))
-            return 0 if res["pass"] else 1
+            return 0 if res["pass"] or res.get("released_at_cap") else 1
         state = load(a.edition)
         f = a.files
         if a.what == "brief":
@@ -1129,7 +1242,7 @@ def main(argv=None) -> int:
             res = submit_score(state, _read(f[0]))
             save(state)
             print(json.dumps(res, indent=1))
-            return 0 if res["pass"] else 1
+            return 0 if res["pass"] or res.get("released_at_cap") else 1
         save(state)
         if errs:
             print("REFUSED\n  " + "\n  ".join(errs))
