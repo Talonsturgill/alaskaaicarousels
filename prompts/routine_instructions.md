@@ -42,13 +42,17 @@ agency stories, the weekly roundup, recuts and one-offs.
    Instagram viewers by second 3; from December 2nd the held-slide deck Reels and the still one-offs
    lost 68 to 96 percent and none passed 180 views. Plan the first shot already acting at frame 0.
    The view brief's FIRST 3 SECONDS line shows each lane's skip rate every night.
-4. **The edit loop has no cap that ships.** `python3 scripts/director_room.py cut <edition>
-   <final.mp4> --score cut_score.json --stem <voice.wav> [--voice-only <pinterest.mp4>]` runs the
-   sound check, the motion check, the transcript against the script and the judge's score of the
-   cut, and routes every failure back to the round that owns it (remix, retime, rerender, replan,
-   rebeat). Fix it and cut again until it passes. Three failing cuts on one plan replan it, and three
-   failing debate rounds rebreak or replan, never polish. Nothing passes below 85 or with one hard
-   fail, whatever the round count.
+4. **The edit loop is hard-capped at five review rounds (owner, December 9th, 2026).**
+   `python3 scripts/director_room.py cut <edition> <final.mp4> --score cut_score.json --stem
+   <voice.wav> [--voice-only <pinterest.mp4>]` runs the sound check, the motion check, the
+   transcript against the script and the judge's score of the cut, and routes every failure back to
+   the round that owns it (remix, retime, rerender, replan, rebeat). Fix it and cut again. Three
+   failing cuts on one plan replan it, and three failing debate rounds rebreak or replan, never
+   polish. Every judge score (the plan's and each cut's) is one review round. At round five the
+   loop stops: a plan still under the bar is released to render, and the first cut scored at or
+   after round five ends it. A cut with no hard fail and 85 points passes; otherwise the room
+   releases the film's best-scoring cut with `released_at_cap` (the cut's JSON names it under
+   `released`), and that is the file that posts. There is no fail or hold path at the cap.
 5. **No video posts without the verdict.** `upload_post_rest.upload()` and
    `scripts/mcp_publish_guard.py` refuse any Alaska video whose SHA-256 has no passing verdict in
    `out/video_checks/room_verdicts.json`. A byte changed after the verdict means no verdict. The
@@ -136,7 +140,7 @@ work "that other people can't just easily go over to Claude and say, hey, do thi
    report.
 5. A fail re-renders and never posts. Fix the cause (re-time the scenes, rebuild the film with
    things that move, re-voice a line) and render again, through the edit loop, until it passes the
-   same day. Never loosen a threshold to get a video out. The fallback the helper allows
+   same day or the five-round cap releases the best cut (THE DIRECTOR'S ROOM item 4). Never loosen a threshold to get a video out. The fallback the helper allows
    (`"fallback": "render_failed"`) is only for a renderer or a voice that cannot run at all, never
    for a cut that scored low.
 

@@ -290,7 +290,7 @@ class OwnerRules(unittest.TestCase):
             room_to_render(root, "2026-12-09-good")
             self.assertEqual(director_room.approved("2026-12-09-good", root), [])
 
-    def test_edit_loop_no_cap_ships(self):
+    def test_edit_loop_routes_back_before_the_cap(self):
         with tempfile.TemporaryDirectory() as d:
             root, index = Path(d) / "out", Path(d) / "index.json"
             ed = "2026-12-09-loop"
@@ -327,10 +327,59 @@ class OwnerRules(unittest.TestCase):
             low["video_sha256"] = director_room.sha256_file(film)
             for k in ("hook_test", "pairs_mean", "adds_beyond_words"):
                 low["items"][k] = {"pass": False, "evidence": "s1-a"}
+            # That plan score was review round five, so this cut is past the cap: it ends the loop.
+            self.assertEqual(director_room.load(ed, root)["review_round"], 5)
             r = director_room.cut(ed, film, low, root=root, checks=Fakes.ok, index=index)
             self.assertFalse(r["pass"])
             self.assertEqual(r["total"], 82, "82 is under the bar of 85")
-            self.assertTrue(director_room.verdict_problems(film, index))
+            self.assertTrue(r.get("released_at_cap"), "past round five the best cut ships, no hold")
+            self.assertEqual(director_room.verdict_problems(film, index), [])
+
+    def test_review_five_round_cap_ships_best(self):
+        with tempfile.TemporaryDirectory() as d:
+            root, index = Path(d) / "out", Path(d) / "index.json"
+            ed = "2026-12-09-cap"
+            room_to_render(root, ed)                       # review round 1, the plan passed
+            low = director_room._good_score("cut")
+            for k in ("hook_test", "pairs_mean", "adds_beyond_words"):
+                low["items"][k] = {"pass": False, "evidence": "s1-a"}
+            worse = director_room._good_score("cut")
+            for k in ("hook_test", "pairs_mean", "adds_beyond_words", "stake_line", "pace_pause"):
+                worse["items"][k] = {"pass": False, "evidence": "s1-a"}
+            buried = dict(Fakes.ok, sound=lambda v, stem=None, voice_only=False: {
+                "failures": ["the voice sits 28.0 dB over the music while it speaks (9 to 20): the music is buried"]})
+            films, outs = [], []
+            for n, (score, checks) in enumerate(((low, buried), (low, Fakes.ok), (worse, buried)), 2):
+                f = Path(d) / f"cut{n}.mp4"
+                f.write_bytes(b"cut %d" % n)
+                films.append(f)
+                st = director_room.load(ed, root)
+                if st["round"] == "plan":                  # round two replanned it; through the room again
+                    director_room.submit_plan(st, scene_plan.example(director_room.timing_of(st, root)), root)
+                    director_room.submit_animatic(st, root / "animatic.mp4", root=root, checks=Fakes.ok)
+                    for role in director_room.ROLES:
+                        director_room.submit_notes(st, role, {"agent": role, "premortem": "Flopped.", "notes": [
+                            {"id": "n1", "rubric": "H3", "where": "0.8s", "note": "Late.", "evidence": "sky"}]
+                            if role == "critic-craft" else []}, root)
+                    director_room.submit_debate(st, {"moderator": "room-moderator", "director": "director",
+                                                     "decision_log": ["kept"], "merged": [{"note_ids": ["critic-craft:n1"],
+                                                     "response": "reject", "reason": "lands at 0.8s"}]}, root)
+                    self.assertTrue(director_room.submit_score(st, director_room._good_score("plan"), root)["pass"])
+                    director_room.save(st, root)
+                sc = dict(score, video_sha256=director_room.sha256_file(f))
+                outs.append(director_room.cut(ed, f, sc, root=root, checks=checks, index=index))
+                if n < 4:
+                    self.assertTrue(director_room.verdict_problems(f, index), f"{f.name} does not ship before the cap")
+            self.assertFalse(any(o.get("released_at_cap") for o in outs[:-1]), "nothing ships before round five")
+            self.assertTrue(director_room.verdict_problems(films[0], index), "a worse earlier cut stays unreleased")
+            last = outs[-1]
+            self.assertEqual(last["review_round"], 6)
+            self.assertTrue(last["released_at_cap"] and not last["pass"])
+            # The best cut is the one with no routed sound fix and 82 points (cut3), not the last one.
+            self.assertEqual(last["released"]["sha256"], director_room.sha256_file(films[1]))
+            self.assertEqual(director_room.verdict_problems(films[1], index), [])
+            self.assertTrue(director_room.verdict_problems(films[-1], index), "the worse cut is not released")
+            self.assertEqual(director_room.load(ed, root)["round"], "passed")
 
     def test_watch_and_listen_before_posting(self):
         still = fresh_copy("still_voice")

@@ -82,8 +82,9 @@ room's agents (`director`, `naive-viewer`, `critic-swipe`, `critic-craft`, `fact
 `room-moderator`, `video-judge`), against `knowledge/VIDEO_PLAYBOOK.md`, as THE DIRECTOR'S ROOM AND
 THE EDIT LOOP at the top of `prompts/routine_instructions.md` says. Init the room as soon as the
 story's claims are in, lock the voice before planning a shot, render only after `approved` exits 0,
-and run `cut` until the cut passes. No round cap ships a film, and the helper refuses a video with
-no passing verdict for its SHA-256. One room per film, each film its own, never one room for three.
+and run `cut` until the cut passes or the five-round cap (owner, December 9th) releases the best
+cut (`released_at_cap`, the file named under `released`). The helper refuses a video with neither
+for its SHA-256. One room per film, each film its own, never one room for three.
 On a velocity edition the edit loop runs inside THE FALLBACK LADDER: a failing cut is fixed and cut
 again, and a second failing cut (or any gate refusing the film twice) sends the story to the photo
 post that same day, so the night never ends short on a film that would not pass.
@@ -391,11 +392,13 @@ Scope guard), so the engine is cloned READ ONLY into this run's scratch and neve
 5. Review it for THE AI TELLS on contact sheets of both cuts and save `film_review.json`, then run
    `python3 scripts/director_room.py cut <edition> out/velocity/<edition>/reel.mp4 --score cut_score.json
    --stem <voice stem> --voice-only <the Pinterest cut, if any>` with the `video-judge` agent's score
-   of that exact file. Fix what it routes back and cut again until it passes.
+   of that exact file. Fix what it routes back and cut again until it passes or the five-round cap
+   releases the best cut; post the file the cut's JSON names under `released`.
 
 Budget it like the cost it is (owner, December 7th: cost per task is the top metric, with quality
 held high). The room is text and one cheap animatic, so the money goes on the final render only
-after the plan has passed, and the edit loop then runs until the cut passes, with no cap that ships.
+after the plan has passed, and the edit loop then runs until the cut passes or round five releases
+the best cut.
 Reuse the night's engine install for all three.
 
 - **Still art** only when a film would not serve the story (a single document whose text is the
