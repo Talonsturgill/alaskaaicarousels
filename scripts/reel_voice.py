@@ -90,7 +90,8 @@ DECK_WORDS_MAX = 175         # about 70 seconds of speech, inside the Reel's 88 
 PROFILE = (
     "# AUDIO PROFILE: the Alaska AI narrator. Warm, grounded and clear, a neutral American "
     "accent, conversational and quietly confident, never an announcer or an advert.\n"
-    "Style: tell one person a true story about their state. Natural pace, crisp consonants, "
+    "Style: tell one person a true story about their state. A brisk, lively pace of about 170 "
+    "words a minute, never rushed or clipped, crisp consonants, "
     "every number said in full and landed. Short breath between sentences, no long pauses.")
 
 # How Alaska names are said, so the narrator never guesses. Only entries that appear in a line
