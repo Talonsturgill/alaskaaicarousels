@@ -568,14 +568,27 @@ def build_film(film: Path, out: Path, starts: list[float], track: dict, voice: l
                                  "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-t", f"{total:.3f}",
                                  "-movflags", "+faststart", str(out)])
         mux(mix)
-        # AAC overshoots a -1.5 dBTP wav by up to a dB on sharp voice transients (the video kit's
-        # first sample measured -0.9 dBTP after encoding). Same mix, one fixed trim, encoded again.
+        # AAC overshoots a -1.5 dBTP wav on sharp voice transients: by up to a dB on the video kit's
+        # first sample, by 2.8 dB on a December 10th film. A plain gain trim that size drops the
+        # film under -16 LUFS and sound_check refuses it, so the transients are limited first
+        # (oversampled, so the limiter sees inter-sample peaks) and the level is kept. A gain trim
+        # is the last resort only when limiting cannot bring the encode under the ceiling.
         peak = true_peak(out)
         if peak is not None and peak > AAC_CEILING:
-            trimmed = t / "mix_headroom.wav"
-            run(["ffmpeg", "-y", "-v", "error", "-i", str(mix), "-af", f"volume={AAC_CEILING - 0.3 - peak:.2f}dB",
-                 "-c:a", "pcm_s16le", str(trimmed)])
-            mux(trimmed)
+            limited = t / "mix_limited.wav"
+            for ceiling in AAC_LIMITS:
+                run(["ffmpeg", "-y", "-v", "error", "-i", str(mix), "-af",
+                     f"aresample=192000,alimiter=limit={10 ** (ceiling / 20):.4f}:attack=1:release=40:"
+                     f"level=disabled,aresample=48000", "-c:a", "pcm_s16le", str(limited)])
+                mux(limited)
+                peak = true_peak(out)
+                if peak is None or peak <= AAC_CEILING:
+                    break
+            if peak is not None and peak > AAC_CEILING:
+                trimmed = t / "mix_headroom.wav"
+                run(["ffmpeg", "-y", "-v", "error", "-i", str(limited), "-af",
+                     f"volume={AAC_CEILING - 0.3 - peak:.2f}dB", "-c:a", "pcm_s16le", str(trimmed)])
+                mux(trimmed)
         checked = sound_and_motion(out, "film", t / "voice.wav")
     meta = probe(out)
     dur = float(meta["format"]["duration"])
@@ -772,6 +785,7 @@ def sound_and_motion(video: Path, kind: str, voice_stem: Path | None = None,
 
 
 AAC_CEILING = -1.2   # dBTP an encoded film may reach before its audio is trimmed and encoded again
+AAC_LIMITS = (-3.0, -4.5, -6.0)  # dBTP sample ceilings tried in turn before any gain trim
 
 
 def true_peak(path: Path) -> float | None:
