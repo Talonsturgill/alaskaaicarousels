@@ -41,7 +41,7 @@ flowchart TD
 ```
 
 The dotted edge is the part that compounds. The upgrade engineer runs on
-the strongest model available, diffs the run against the spec, and gets a
+Claude Opus 5.5 at medium effort, diffs the run against the spec, and gets a
 small budget of changes per day. Fixes for real defects come first. When
 there is room left it applies what its frontier scan found, a timeboxed
 web search across a rotating set of craft areas, from LinkedIn algorithm
