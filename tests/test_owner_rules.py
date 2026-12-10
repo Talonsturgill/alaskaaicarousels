@@ -646,6 +646,11 @@ class OwnerRules(unittest.TestCase):
         self.assertIn("prompts/velocity_routine.md", body)
         self.assertIn("git worktree add --detach", body)
         self.assertIn("--reserve carousel", body)
+        # December 10th: the run died on the usage limit before PHASE 4.6, so PHASE 0 runs it first,
+        # right after bootstrap and before the ledgers, research and deck.
+        wake = text[text.index("\n## PHASE 0 — WAKE"):text.index("\n## PHASE 1 — CRAFT REFRESH")]
+        first = wake.index("Run PHASE 4.6 now")
+        self.assertTrue(wake.index("carousel-engine/bootstrap.sh") < first < wake.index("2. Read the three ledgers"))
         backstop = text[text.index("\n## PHASE 13.6 — VELOCITY BACKSTOP"):]
         self.assertIn("velocity.py owed", backstop[:1500])
         # The lane merges its ledger to main from its worktree, so the wrap counts main's copy.

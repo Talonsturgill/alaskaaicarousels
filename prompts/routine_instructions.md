@@ -252,9 +252,9 @@ week's is still missing. Every other day it is one command that says not due.
 
 This routine also carries the velocity lane, three fresh Alaska AI posts a day on every platform
 (`prompts/velocity_routine.md`). The owner: "great may as well have an automation that puts 3 posts
-per day on each brand, ur good at it". Every normal daily run makes them in PHASE 4.6, right after
-selection and before the film (owner, December 9th, 2026: "Yes, move it"), with PHASE 13.6 as the
-backstop. It makes the three posts at night from this run's research and schedules them into the
+per day on each brand, ur good at it". Every normal daily run makes them in PHASE 4.6, run first
+from PHASE 0 step 1.5 before any deck work (owner, December 9th, 2026: "Yes, move it", moved to
+the start after the December 10th run died before them), with PHASE 13.6 as the backstop. It makes the three posts at night from this run's research and schedules them into the
 next Alaska day's velocity windows. The next run's startup reconciliation checks
 they landed and fixes what broke.
 
@@ -1452,6 +1452,10 @@ it was declined on 2026-09-24 against the CLI's own resolver.
 
 1. `bash .claude/skills/carousel-engine/bootstrap.sh` (it also restores paid Gemini takes an earlier run
    never published into `out/paid/carried/`; `reel_voice.py` reuses them before paying again).
+1.5. **VELOCITY FIRST.** Run PHASE 4.6 now, before step 2 and before any deck work, then come back
+   here. On December 10th, 2026 the nightly run did the deck first, died on the usage limit, and no
+   velocity post went out. PHASE 4.6 runs again in its place after selection, where `velocity.py
+   owed` exiting 0 makes it a no-op.
 2. Read the three ledgers + all knowledge/config files listed above.
 3. carousel_no = number of entries in ledger/topics.json + 1.
 4. Extract the TOP 5 instincts (confidence >= 0.7) from
@@ -2467,7 +2471,7 @@ so the lane never covers it again:
 "<date>", "headline": "<document_title>", "dek": "<caption's first line>",
 "keys": ["record:<id>"]}`, committed with the run.
 
-## PHASE 4.6 — VELOCITY LANE, BEFORE THE FILM (owner, December 9th, 2026)
+## PHASE 4.6 — VELOCITY LANE, BEFORE THE FILM (owner, December 9th, 2026; run first since December 10th)
 
 The owner was asked "Should Alaska's three velocity posts run before the film each night, starting
 tonight?" and answered "Yes, move it". So the night's three velocity posts are made here, right
@@ -2476,8 +2480,9 @@ Until December 9th they were PHASE 13.6, the last step of a long run, and a run 
 time or stopped early left the night without them (run No.136). PHASE 13.6 is now the backstop.
 
 Run it on every nightly firing whatever Phase 4 decided: a deck, a NO_DECK night and a PARTIAL
-resume all make the night's three here. First `python3 scripts/velocity.py owed`: exit 0 means the
-night's three are already recorded (a resume), so go on to Phase 5.
+resume all make the night's three here. It runs first, from PHASE 0 step 1.5, and again here after
+selection as the catch-up. First `python3 scripts/velocity.py owed`: exit 0 means the night's three
+are already recorded, so go back to PHASE 0 step 2 (first pass) or on to Phase 5 (after selection).
 
 The deck's working checkout stays exactly as it is. The lane runs in its own worktree on a fresh
 copy of main, so nothing it commits touches the deck's branch:
@@ -2491,10 +2496,13 @@ these differences only.
 
 1. Phase 0 step 1 skips its `git fetch` and `git checkout -B main origin/main`: the worktree is
    already a fresh copy of main. Run `velocity.py plan` and the rest of Phase 0 as written.
-2. Phase 1's first source is this run's own research, read from the run checkout by absolute
-   path: `$RUN/out/<date>/selection.md` (Runner-up and Considered and set aside) and the scout
-   findings in `$RUN/out/<date>/scouts/`. Tonight's deck lead in that selection.md is told and is
-   never a velocity story, even though no ledger records it yet.
+2. On the first pass (PHASE 0 step 1.5) there is no research yet, so Phase 1 finds its stories
+   as written. On the catch-up pass after selection, Phase 1's first source is this run's own
+   research, read from the run checkout by absolute path: `$RUN/out/<date>/selection.md`
+   (Runner-up and Considered and set aside) and the scout findings in `$RUN/out/<date>/scouts/`,
+   and tonight's deck lead in that selection.md is told and is never a velocity story, even though
+   no ledger records it yet. The deck's own selection (PHASE 4) treats the velocity stories
+   already recorded tonight as told.
 3. Every `velocity.py x-room` call adds `--reserve carousel`, because tonight's deck has not
    scheduled its X post yet. The reservation counts the deck's X window, so the deck keeps its
    room. The film routine's X posts count as always from the scheduled list.
