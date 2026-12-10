@@ -369,12 +369,17 @@ Scope guard), so the engine is cloned READ ONLY into this run's scratch and neve
    `npx remotion browser ensure`. Never touch its `out/dispatch`, `config/state.yaml`,
    `config/music_reserved.json`, `publish_feed.py`, `ship_gate.py` or render locks.
 2. Write `out/velocity/<edition>/narration.json` (THE VOICE in the daily routine, about 20 to 35
-   seconds, four to six lines, the first opening with the story's hard number), a `copy.json`
+   seconds, four to six lines, 95 words at most, the first opening with the story's hard number),
+   with `hook_who` and `hook_stake` naming, in the voice's own words, who the story is about and
+   what is at stake, both said in the first 3 seconds (about nine words). The voice tells the story
+   and the pictures show what the words don't. Add a `copy.json`
    beside it with `document_title` and `deck_summary_line`, lint it with
-   `python3 scripts/reel_voice.py --lint out/velocity/<edition>/narration.json`, then measure each
+   `python3 scripts/reel_voice.py --lint out/velocity/<edition>/narration.json --film`, then measure each
    line with `python3 scripts/deck_reel.py --film x --measure --copy out/velocity/<edition>/copy.json`
    (voiced once, cached, so the final mix reuses the same takes). Submit the brief, the beats and
-   the voice to the room (`director_room.py submit <edition> brief|beats|voice`), then the
+   the voice to the room (`director_room.py submit <edition> brief|beats|voice`). The voice locks
+   only at 160 to 185 words a minute, 35 seconds at most, with the who and the stake said by 3.0
+   seconds; a refusal means rewrite or re-voice the lines, never stretch the audio. Then the
    director writes `scene_plan.json` against `voice_timing.json` and the room runs on its animatic.
 3. Once `python3 scripts/director_room.py approved <edition>` exits 0, the art agent renders exactly
    the approved plan, shot by shot. When the kit in `video-kit/` is on main, render through it (its

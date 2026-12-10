@@ -83,6 +83,8 @@ VERSION = 1
 BAR = 85
 DEBATE_CAP = 3
 CUT_ESCALATE = 3
+PACE_WPM = (160, 185)   # playbook A11, refused before the voice locks (December 10th: 138 to 144 cost every film)
+VELOCITY_MAX_S = 35.0   # playbook L3 default; a 36.3s take passed on December 10th
 ROUND_CAP = 5   # owner, December 9th, 2026: review loops are hard-capped at five rounds; round five ships the best cut
 LANES = ("velocity", "deck", "agency", "roundup", "recut", "oneoff", "film")
 ROUNDS = ("brief", "beats", "voice", "plan", "animatic", "room", "render", "cut", "passed")
@@ -348,11 +350,17 @@ def submit_voice(state: dict, narration: dict, takes: dict, words=None, root=Non
     if timing:
         n = len(timing["words"])
         wpm = 60.0 * n / max(timing["length_s"] - timing["lead_s"], 0.1)
-        if not 150 <= wpm <= 195:
-            notes.append(f"A11: {wpm:.0f} words a minute (160 to 185)")
+        if not PACE_WPM[0] <= wpm <= PACE_WPM[1]:
+            errs.append(f"A11: the takes read at {wpm:.0f} words a minute; the voice locks only at {PACE_WPM[0]} to "
+                        f"{PACE_WPM[1]}. Voice the lines again (reel_voice asks for about 170), never time-stretch")
         rt = brief.get("target_runtime_s")
         if isinstance(rt, (int, float)) and timing["length_s"] > rt * 1.3:
             errs.append(f"the voice runs {timing['length_s']}s against a {rt}s target; cut lines, never speed up")
+        if state.get("lane") == "velocity":
+            if timing["length_s"] > VELOCITY_MAX_S:
+                errs.append(f"L3: the voice runs {timing['length_s']}s; a velocity film is {VELOCITY_MAX_S:.0f}s at most. "
+                            "Cut words, never speed up")
+            errs += reel_voice.film_problems(narration, timing["words"], timing["lead_s"])
     if errs:
         return errs
     (d / "narration.json").write_text(json.dumps(narration, indent=1) + "\n")
@@ -598,7 +606,12 @@ def submit_score(state: dict, score: dict, root=None) -> dict:
         return result
     state["debate_round"] += 1
     failing = sorted(set(hard)) + [k for k, v in (score.get("items") or {}).items() if isinstance(v, dict) and not v.get("pass")]
-    if state["debate_round"] >= DEBATE_CAP:
+    upstream = [r for r in failing if route_for(r) in ("beats", "voice")]
+    if upstream:
+        # A story or voice failure can't be fixed by replanning shots; it goes back now, not after three debates.
+        result["escalated_to"] = escalate(state, upstream, "the judge failed the story or the voice: "
+                                          + ", ".join(sorted(set(upstream))), root)
+    elif state["debate_round"] >= DEBATE_CAP:
         result["escalated_to"] = escalate(state, failing or ["plan"], f"the room hit its {DEBATE_CAP}-round cap below the bar", root)
     else:
         log(state, "plan below the bar", total=total, hard=result["hard_fails"])
@@ -915,8 +928,10 @@ NEXT = {
              "claims with source_url and quote); fact-checker signs every claim. `submit EDITION brief brief.json`",
     "beats": "director breaks the story: beats.json with five to eight beats, each one sentence, link_to_next BUT or "
              "THEREFORE, traces_to, and payoff_frame. `submit EDITION beats beats.json`",
-    "voice": "write narration.json for the ear with three hook_options (the hook test picks lines[0]), voice it with "
-             "Gemini Sulafat (reel_voice / voice_takes), then `submit EDITION voice narration.json result.json`",
+    "voice": "write narration.json for the ear with three hook_options (the hook test picks lines[0]) and, for velocity, "
+             "hook_who and hook_stake said by 3.0s and 95 words at most (`reel_voice.py --lint narration.json --film`), "
+             "voice it with Gemini Sulafat (reel_voice / voice_takes) at 160 to 185 words a minute, then "
+             "`submit EDITION voice narration.json result.json`",
     "plan": "director writes scene_plan.json against voice_timing.json (knowledge/VIDEO_PLAYBOOK.md section 5), "
             "`scene_plan.py validate` until clean, then `submit EDITION plan scene_plan.json`",
     "animatic": "render a cheap animatic with the real voice, timing and music; `submit EDITION animatic animatic.mp4 --stem voice.wav`",
@@ -997,8 +1012,17 @@ def self_test() -> int:
         beats["beats"][0]["link_to_next"] = "THEREFORE"
         expect(not submit_beats(st, beats, root), "beats linked by BUT and THEREFORE pass")
         nar = dict(scene_plan.TEST_NARRATION, hook_options=[scene_plan.TEST_NARRATION["lines"][0], "Ninety thousand tons a season.",
-                                                            "Ninety thousand tons, one deck camera."])
+                                                            "Ninety thousand tons, one deck camera."],
+                   hook_who="salmon", hook_stake="ninety thousand tons")
         expect(refused(submit_plan, st, {}, root), "a scene plan before the voice is refused (voice first)")
+        slow = dict(scene_plan.TEST_TAKES, takes=[dict(t, seconds=t["seconds"] * 1.25) for t in scene_plan.TEST_TAKES["takes"]])
+        expect(any("A11" in e for e in submit_voice(st, nar, slow, root=root) or []),
+               "takes read under 160 words a minute are refused before the voice locks")
+        longer = dict(scene_plan.TEST_TAKES, takes=[dict(t, seconds=t["seconds"] * 8) for t in scene_plan.TEST_TAKES["takes"]])
+        expect(any("L3" in e for e in submit_voice(st, nar, longer, root=root)),
+               "a velocity voice over 35 seconds is refused")
+        expect(any("hook_who" in e for e in submit_voice(st, dict(nar, hook_who="crew"), scene_plan.TEST_TAKES, root=root)),
+               "a velocity hook whose who is said after 3 seconds is refused before the voice locks")
         expect(not submit_voice(st, nar, scene_plan.TEST_TAKES, root=root), "the voice locks")
         timing = timing_of(st, root)
         plan = scene_plan.example(timing)
@@ -1032,7 +1056,7 @@ def self_test() -> int:
         plan2["notes"] = "stake label moved to 0.8s"
         expect(not submit_plan(st, plan2, root) and st["round"] == "room", "the changed plan is resubmitted inside the room")
         low = _good_score("plan")
-        for k in ("hook_test", "adds_beyond_words", "three_metaphors"):
+        for k in ("hook_test", "adds_beyond_words", "pairs_mean"):
             low["items"][k] = {"pass": False, "evidence": "s1-a"}
         r1 = submit_score(st, low, root)
         expect(not r1["pass"] and r1["total"] == 82 and st["round"] == "room", "82 points is under the bar and stays in the room")
@@ -1043,9 +1067,23 @@ def self_test() -> int:
             submit_debate(st, {"moderator": "room-moderator", "director": "director", "decision_log": ["kept"],
                                "merged": [{"note_ids": ["critic-craft:n1"], "response": "reject", "reason": "the label lands at 0.8s"}]}, root)
             rr = submit_score(st, low, root)
-        expect(not rr["pass"] and rr.get("escalated_to") == "beats" and st["round"] == "beats" and st["plan_verdict"] is None,
-               "under the cap, the third failing room round escalates to rebreaking the story")
+        expect(not rr["pass"] and rr.get("escalated_to") == "plan" and st["round"] == "plan" and st["plan_verdict"] is None,
+               "under the cap, the third failing room round of shot notes escalates to replanning")
         expect(approved(ed, root), "after an escalation nothing may render")
+        # A story failure goes back to the beats on its first round, not after three debates.
+        submit_plan(st, plan, root)
+        submit_animatic(st, vid, root=root, checks=fake)
+        for r in ROLES:
+            submit_notes(st, r, dict(empty, agent=r, strict=True, notes=[dict(note)] if r == "critic-craft" else []), root)
+        submit_debate(st, {"moderator": "room-moderator", "director": "director", "decision_log": ["kept"],
+                           "merged": [{"note_ids": ["critic-craft:n1"], "response": "reject", "reason": "0.8s"}]}, root)
+        story = _good_score("plan")
+        story["items"]["three_metaphors"] = {"pass": False, "evidence": "b2 uses the first metaphor that came"}
+        story["items"]["hook_test"] = {"pass": False, "evidence": "the hook names no stake"}
+        story["items"]["adds_beyond_words"] = {"pass": False, "evidence": "s2-a repeats its words"}
+        rs = submit_score(st, story, root)
+        expect(not rs["pass"] and rs.get("escalated_to") == "beats" and st["round"] == "beats",
+               "a judge's story failure goes back to the beats on the first round")
         # Second attempt, straight through.
         submit_beats(st, beats, root)
         submit_voice(st, nar, scene_plan.TEST_TAKES, root=root)

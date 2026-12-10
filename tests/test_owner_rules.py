@@ -168,7 +168,8 @@ def room_to_render(root: Path, edition: str) -> dict:
     assert not director_room.submit_beats(st, beats, root)
     lines = scene_plan.TEST_NARRATION["lines"]
     nar = dict(scene_plan.TEST_NARRATION, hook_options=[lines[0], "Ninety thousand tons a season.",
-                                                        "Ninety thousand tons, one deck camera."])
+                                                        "Ninety thousand tons, one deck camera."],
+               hook_who="salmon", hook_stake="ninety thousand tons")
     assert not director_room.submit_voice(st, nar, scene_plan.TEST_TAKES, root=root)
     plan = scene_plan.example(director_room.timing_of(st, root))
     assert not director_room.submit_plan(st, plan, root)

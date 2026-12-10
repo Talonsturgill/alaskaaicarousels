@@ -517,9 +517,11 @@ scripts/reel_voice.py, voice Sulafat, the same narrator as the daily film. Befor
 write `narration.json` in the same folder as the copy.json you pass with `--copy`:
 `{"lines": ["...one spoken line per slide, in slide order..."], "pronunciations": {"Name": "SAY-it"}}`.
 One line per slide ("" leaves a slide silent), 8 to 22 words a line, 175 words at most for the
-whole Reel. Write it to be heard, not read: the cover line is the hook, each line says what its
-slide shows in plain spoken words (numbers as they are said, no abbreviations a listener can't
-parse), and the last slide's line lands the point. The cover line opens with the story's hard
+whole Reel. Write it to be heard, not read: the cover line is the hook, the voice tells the story
+in plain spoken words (numbers as they are said, no abbreviations a listener can't parse) and the
+pictures show what the words don't, never the same thing twice (playbook F2, "say robot, show
+robot"), and the last line lands the point. The hook names who the story is about and its stake
+in the first 3 seconds (playbook H3). The cover line opens with the story's hard
 number in its first six words, said as a person says it ("Seventy seven thousand trips"), never a
 question (number first, owner December 6th, refused by the lint). Never copy a slide's text word for word when
 it reads badly aloud. The owner's writing rules hold for every line: no em dashes, colons or
