@@ -294,8 +294,9 @@ message `AGENCY STORY LANE FIRING`.
 `prompts/velocity_routine.md` makes three fresh, verified Alaska AI posts a night, each in the
 format that serves it best (a narrated Reel, standalone hero art, slides only when they win), with
 copy written for each platform, and schedules them into the next Alaska day's `velocity_1..3`
-windows in `scripts/post_windows.py`. No review step, no new automation: it runs as PHASE 13.6 of
-the daily routine, after the agency lane, and reuses that run's research. Its guarantees are
+windows in `scripts/post_windows.py`. No review step, no new automation: it runs as PHASE 4.6 of
+the daily routine, right after selection and before the film (owner, December 9th, 2026: "Yes, move
+it"), in its own worktree off main, with PHASE 13.6 as its backstop, and reuses that run's research. Its guarantees are
 `scripts/velocity.py` (edition ids, what is already told, the owner's copy rules, the live X count
 against the real 10 in 24 hours, the ledger) and its memory is `ledger/velocity.json`. Reels go
 through `deck_reel.py --lane velocity` so the voice and music rotation come with them. The next

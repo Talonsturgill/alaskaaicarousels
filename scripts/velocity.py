@@ -8,8 +8,9 @@ film did not tell, checked fast, made in whatever format serves it best (a produ
 hero art, slides only when they truly win), with copy written for each platform and posted in each
 platform's best window. Fully autonomous, no review step, Alaska AI only.
 
-The lane runs inside the nightly Alaska AI Docket routine as PHASE 13.6 of
-prompts/routine_instructions.md, and its steps are prompts/velocity_routine.md. One research pass
+The lane runs inside the nightly Alaska AI Docket routine as PHASE 4.6 of
+prompts/routine_instructions.md, before the film (owner, December 9th, 2026: "Yes, move it"), with
+PHASE 13.6 as its backstop, and its steps are prompts/velocity_routine.md. One research pass
 serves all three posts. This script is the part of the lane that has to be a guarantee:
 
   plan       the run's three edition ids (<Alaska date>-velocity-1..3), which are already
@@ -367,10 +368,19 @@ def worst_window(times, at):
     return best
 
 
-def x_room(history, scheduled, edition, now=None):
+def x_room(history, scheduled, edition, now=None, reserve=()):
+    """`reserve` names routines whose X post this run still has to schedule. Since December 10th,
+    2026 the lane runs before the film (PHASE 4.6, owner: "Yes, move it"), so tonight's deck X
+    post is not in the scheduled list yet. Each reserved routine counts at the time its own
+    window gives, so the velocity posts leave the deck its room."""
     pw = windows()
     now = now or datetime.now(timezone.utc)
     times = x_times(history, scheduled, now)
+    for routine in reserve:
+        at = parse_time(pw.plan("x", routine, now=now).get("scheduled_date"))
+        if at and at > now:
+            times.append(at)
+    times.sort()
     tried = []
     for n in range(edition, len(SLOTS) + 1):
         slot = SLOTS[n - 1]
@@ -795,6 +805,14 @@ def self_test():
     r = x_room(full, sched, 1, now=base)
     ok(r["room"] and r["slot"] != "velocity_1", f"full window at velocity 1 moves to a later slot {r.get('slot')}")
     ok(r["tried"][0]["live_count"] == 10, "live count shown for the full slot")
+    # PHASE 4.6 runs before the deck is scheduled: a reserved routine counts at its own window.
+    deck_at = parse_time(windows().plan("x", "carousel", now=base).get("scheduled_date"))
+    nine = [{"platform": "x", "profile_username": PROFILE, "success": True,
+             "upload_timestamp": iso(base - timedelta(minutes=m))} for m in (10, 20, 30)]
+    r_free = x_room(hist + nine[:2], sched, 1, now=base)
+    r_held = x_room(hist + nine[:2], sched, 1, now=base, reserve=("carousel",))
+    ok(deck_at is not None and r_held["counted"] == r_free["counted"] + 1,
+       "a reserved carousel X post is counted before the deck schedules it")
     crowd = [{"profile_username": PROFILE, "platforms": ["x"],
               "scheduled_date": iso(datetime(2026, 12, 6, 14, 30, tzinfo=timezone.utc))}]
     r = x_room([], crowd, 1, now=base)
@@ -1021,6 +1039,9 @@ def main(argv=None):
     c.add_argument("--history", action="append", default=[], help="a saved `read history` result; repeat per page")
     c.add_argument("--scheduled", required=True, help="a saved `read scheduled` result")
     c.add_argument("--edition", type=int, choices=(1, 2, 3), required=True)
+    c.add_argument("--reserve", action="append", default=[],
+                   choices=("carousel", "video", "news", "news_2", "roundup"),
+                   help="a routine whose X post this run has not scheduled yet (PHASE 4.6: carousel)")
     c.add_argument("--now")
     c = sub.add_parser("record")
     c.add_argument("--post", required=True, help="JSON file with the published post")
@@ -1080,7 +1101,7 @@ def main(argv=None):
     if a.cmd == "x-room":
         history = [r for h in a.history for r in rows(read_json(h))]
         scheduled = rows(read_json(a.scheduled))
-        res = x_room(history, scheduled, a.edition, now=now)
+        res = x_room(history, scheduled, a.edition, now=now, reserve=a.reserve)
         print(json.dumps(res, indent=1))
         return 0 if res["room"] else 1
     data = load()

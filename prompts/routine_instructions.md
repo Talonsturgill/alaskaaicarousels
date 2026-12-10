@@ -248,9 +248,10 @@ week's is still missing. Every other day it is one command that says not due.
 
 This routine also carries the velocity lane, three fresh Alaska AI posts a day on every platform
 (`prompts/velocity_routine.md`). The owner: "great may as well have an automation that puts 3 posts
-per day on each brand, ur good at it". Every normal daily run reaches it through PHASE 13.6, after
-the agency story lane. It makes the three posts at night from this run's research and schedules
-them into the next Alaska day's velocity windows. The next run's startup reconciliation checks
+per day on each brand, ur good at it". Every normal daily run makes them in PHASE 4.6, right after
+selection and before the film (owner, December 9th, 2026: "Yes, move it"), with PHASE 13.6 as the
+backstop. It makes the three posts at night from this run's research and schedules them into the
+next Alaska day's velocity windows. The next run's startup reconciliation checks
 they landed and fixes what broke.
 
 ## ONE-OFF POSTS, THE PUBLISH GUARD AND THE AI TELLS (OWNER, DECEMBER 7TH, 2026)
@@ -2461,6 +2462,48 @@ so the lane never covers it again:
 "<date>", "headline": "<document_title>", "dek": "<caption's first line>",
 "keys": ["record:<id>"]}`, committed with the run.
 
+## PHASE 4.6 — VELOCITY LANE, BEFORE THE FILM (owner, December 9th, 2026)
+
+The owner was asked "Should Alaska's three velocity posts run before the film each night, starting
+tonight?" and answered "Yes, move it". So the night's three velocity posts are made here, right
+after selection and before the Directors Room, while the run is fresh and has the most time left.
+Until December 9th they were PHASE 13.6, the last step of a long run, and a run that ran short of
+time or stopped early left the night without them (run No.136). PHASE 13.6 is now the backstop.
+
+Run it on every nightly firing whatever Phase 4 decided: a deck, a NO_DECK night and a PARTIAL
+resume all make the night's three here. First `python3 scripts/velocity.py owed`: exit 0 means the
+night's three are already recorded (a resume), so go on to Phase 5.
+
+The deck's working checkout stays exactly as it is. The lane runs in its own worktree on a fresh
+copy of main, so nothing it commits touches the deck's branch:
+
+    RUN="$(pwd)"; VW="$(dirname "$RUN")/velocity-worktree"
+    git fetch origin main && git worktree remove --force "$VW" 2>/dev/null; git worktree add --detach "$VW" origin/main
+    cd "$VW"
+
+Then execute `prompts/velocity_routine.md` from its Phase 0 through its Wrap inside `$VW`, with
+these differences only.
+
+1. Phase 0 step 1 skips its `git fetch` and `git checkout -B main origin/main`: the worktree is
+   already a fresh copy of main. Run `velocity.py plan` and the rest of Phase 0 as written.
+2. Phase 1's first source is this run's own research, read from the run checkout by absolute
+   path: `$RUN/out/<date>/selection.md` (Runner-up and Considered and set aside) and the scout
+   findings in `$RUN/out/<date>/scouts/`. Tonight's deck lead in that selection.md is told and is
+   never a velocity story, even though no ledger records it yet.
+3. Every `velocity.py x-room` call adds `--reserve carousel`, because tonight's deck has not
+   scheduled its X post yet. The reservation counts the deck's X window, so the deck keeps its
+   room. The film routine's X posts count as always from the scheduled list.
+4. The Wrap commits `ledger/velocity.json` from inside the worktree: `git checkout -B
+   claude/velocity-<Alaska date>`, commit, push, open a ready PR and merge it once its checks pass.
+   Wrap step 4's summary lines are kept for Phase 14.
+5. Then copy the lane's working files back and remove the worktree:
+   `mkdir -p "$RUN/out" && cp -r "$VW/out/velocity" "$RUN/out/" ; cd "$RUN" && git worktree remove --force "$VW"`.
+
+Everything in PHASE 13.6 about the no-exit rule holds here unchanged: every failure goes down THE
+FALLBACK LADDER in `prompts/velocity_routine.md` (`velocity.py ladder`), and the phase ends only
+when `velocity.py owed` exits 0. A lane failure never changes the deck: the deck starts Phase 5
+once the three are recorded.
+
 ## PHASE 5 — DIRECTORS ROOM (the 10x planning phase)
 
 ### Optional weekly presentation feedback
@@ -3841,13 +3884,15 @@ most, in this same run. Today's carousel has already shipped and posted, so the 
 counts its posts. A lane failure never reopens or changes today's edition: log it and go on to
 Phase 13.6, and put one line about it in the Phase 14 summary.
 
-## PHASE 13.6 — VELOCITY LANE (owner, December 6th, 2026)
+## PHASE 13.6 — VELOCITY BACKSTOP (owner, December 6th and 9th, 2026)
 
-After the agency story lane, and before the retro, make the next Alaska day's three velocity
-posts. `git fetch origin main && git checkout -B main origin/main`, then execute
-`prompts/velocity_routine.md` from its Phase 0 through its Wrap in this same run. It goes last so
-its live X count sees every X post the deck, the film, the roundup and the agency lane already
-scheduled. Three editions are owed every night (owner, December 6th, 7th and 9th), and
+The night's three velocity posts are made in PHASE 4.6, before the film (owner, December 9th,
+2026: "Yes, move it"). This phase makes sure they landed. `git fetch origin main && git checkout -B
+main origin/main`, then `python3 scripts/velocity.py owed`. Exit 0 is one line in the Phase 14
+summary and nothing more. Exit 1 means an edition is still missing (PHASE 4.6 was skipped, cut short
+or this is an ALREADY_SHIPPED re-fire): execute `prompts/velocity_routine.md` from its Phase 0
+through its Wrap in this same run for the missing editions only. Here the deck is shipped, so no
+`--reserve` is needed. Three editions are owed every night (owner, December 6th, 7th and 9th), and
 `velocity.py owed` must exit 0 before Phase 14. This phase runs on every nightly firing whatever the
 deck did: a failed deck, a NO_DECK night, a PARTIAL resume and an ALREADY_SHIPPED re-fire all still
 make the night's three. Nothing excuses a missing edition, a passed window and an outage included
@@ -4044,7 +4089,8 @@ learned, the one thing to improve next run, and the PHASE 13.9 "Nightly check:" 
 Then run `python3 scripts/wrap_run.py --run-date <date>`. Exit 3 means this run paid for Gemini output
 and published nothing: lead the summary with that and where `paid_outputs.py` says the outputs are kept. Exit 4 means
 fewer than three velocity editions are recorded for tonight, whatever cause is logged (run No.136
-skipped the lane and Wednesday December 9th got no velocity posts): go back to PHASE 13.6 now, run
+skipped the lane and Wednesday December 9th got no velocity posts). The wrap counts the ledger on
+main too, where PHASE 4.6 merged it. On exit 4 go back to PHASE 13.6 now, run
 `velocity.py ladder` for each missing edition and do the step it prints, record it, then run the
 wrap again. Never end the run on exit 4. The wrap checks this first, so it binds a run whose deck
 failed too.
