@@ -15,7 +15,9 @@ here"). It runs inside the nightly Alaska AI Docket routine as PHASE 4.6 of
 2026, asked whether the three should run before the film each night: "Yes, move it"), so it reuses
 the run's research, credentials and token budget while the run has the most time left. PHASE 4.6
 runs it in its own worktree off main and lists the few differences that brings. PHASE 13.6 is the
-backstop and runs it again only for an edition still missing. No other routine or automation carries it. The posts land in the
+backstop and runs it again only for an edition still missing. From December 10th, 2026 the Alaska Velocity routine runs this lane first, on its own, through
+`prompts/velocity_standalone_routine.md` (owner: "Build them"), so PHASE 4.6 finds the night's three
+recorded and goes on to the deck. PHASE 4.6 and 13.6 still make any edition that routine left missing. The posts land in the
 next Alaska day's three velocity windows, so the run makes all three at night and they go out
 morning, midday and late afternoon.
 
