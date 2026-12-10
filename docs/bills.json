@@ -7,8 +7,13 @@
   "license_label": "CC BY 4.0",
   "attribution": "Alaska AI, https://alaskaaihq.com",
   "source": "Alaska State Legislature, BASIS (www.akleg.gov)",
-  "last_success": "2026-12-09T21:02:36Z",
-  "failed_today": [],
+  "last_success": "2026-12-10T06:01:30Z",
+  "failed_today": [
+    {
+      "source": "basis bills 34",
+      "error": "CommunicationException (12/9/2026 9:06:13 PM) Contact System Admin at shay.wilson@akleg.gov"
+    }
+  ],
   "count": 12,
   "moved": [],
   "bills": [
