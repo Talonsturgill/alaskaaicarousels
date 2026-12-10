@@ -74,6 +74,9 @@ WHOLE_IMAGE_VERB = re.compile(
 TIMER_KEYS = ("then_at", "at_fraction", "swap_at_fraction", "swap_fraction", "at_pct", "pose_at", "timer")
 OPEN_BAD = re.compile(r"\b(black( frame)?|fade[- ]?in|logo|title card|empty (backdrop|stage|scene)|"
                       r"waiting for)\b", re.I)
+AMBIENT_WHO = re.compile(r"^\s*(the\s+)?(sky|skies|clouds?|water|sea|ocean|waves?|snow|snowfall|rain|fog|mist|"
+                         r"landscape|scenery|backdrop|background|mountains?|trees?|forest|aurora|light|sunlight|"
+                         r"weather|wind|horizon|ambience|ambient)\b", re.I)
 OUTRO = re.compile(r"\b(outro|end card|follow (us|for|along)|subscribe|fade(s)? to black|logo card|"
                    r"like and follow|thanks for watching)\b", re.I)
 GENERIC_HOOK = re.compile(r"^\s*(big news|breaking|here'?s (what|why|how)|you won'?t believe|"
@@ -725,7 +728,38 @@ def validate(plan: dict, timing: dict | None) -> Report:
         if float(s.get("duration_s") or 0) > lim and not s.get("hold"):
             rep.note("R1", s.get("shot_id", "?"), f"held {s.get('duration_s')}s with no named hold")
     if len(durs) >= 4 and max(durs) < 2 * min(durs):
-        rep.note("R2", "shots", "shot lengths barely vary (a cut every N seconds)")
+        rep.fail("R2", "shots", f"shot lengths barely vary ({min(durs):.2f} to {max(durs):.2f}s, a cut every N "
+                 "seconds); hold the payoff at least twice as long as the quickest cut")
+
+    # --- mechanical rubric checks (playbook section 8), so a plan is right before the judge sees it
+    if pairs:
+        first_shot = pairs[0][1]
+        fa, fd = float(first_shot.get("start_s") or 0), float(first_shot.get("duration_s") or 0)
+        firsts = [e for e in events if fa + frame / 2 < e <= 1.5 + 1e-6]
+        if fa + fd <= 1.5 + 1e-6 and len(pairs) > 1:
+            firsts.append(fa + fd)
+        if not firsts:
+            rep.fail("H8", first_shot.get("shot_id", "?"), "no visual change by 1.5s (a cut, an action peak, a pose "
+                     "swap or a label landing); the rubric's first_change_1_5s")
+        ambient = [s.get("shot_id", "?") for _, s in pairs
+                   if s.get("ambient") is True or (not s.get("characters") and not s.get("props_and_labels")
+                                                   and AMBIENT_WHO.match(str((s.get("action") or {}).get("who") or "")))]
+        if ambient and len(ambient) * 4 > len(pairs):
+            rep.fail("R5", "shots", f"{len(ambient)} of {len(pairs)} shots are ambient only ({', '.join(ambient)}); "
+                     "at most 1 in 4 (the rubric's ambient_quarter)")
+        last_shot = pairs[-1][1]
+        loop = str((plan.get("ending") or {}).get("loops_to_frame_0") or "")
+        first_cast = {c.get("cast_id") for c in first_shot.get("characters") or []}
+        last_cast = {c.get("cast_id") for c in last_shot.get("characters") or []}
+        first_props = {p.get("id") for p in first_shot.get("props_and_labels") or []}
+        last_props = {p.get("id") for p in last_shot.get("props_and_labels") or []}
+        seen0 = {norm(t) for t in tokens(" ".join(str(first_shot.get(k, "")) for k in
+                                                   ("what_the_viewer_sees", "what_it_adds_beyond_the_words")))} - STOP
+        said = {norm(t) for t in tokens(loop + " " + str(last_shot.get("what_the_viewer_sees", "")) + " " +
+                                        str(last_shot.get("carry_into_next_cut", "")))} - STOP
+        if not ((first_cast & last_cast) or (first_props & last_props) or (seen0 & said)):
+            rep.fail("L2", "ending.loops_to_frame_0", "the last frame shares nothing with frame 0 (no character, "
+                     "label or object of the first shot); name what returns (the rubric's loops_to_frame_0)")
     trans = [str(s.get("transition") or "").lower() for _, s in pairs[1:]]
     if trans:
         top = max(set(trans), key=trans.count)
@@ -897,6 +931,33 @@ def self_test() -> int:
             s["camera"]["angle"] = "wide"
     broken(same_angle, "R4", "three shots in a row from one angle")
     broken(lambda p: p["stake"].__setitem__("words", "by hand"), "H3", "a stake said after 3 seconds")
+
+    def late_change(p):
+        s0 = shots_of(p)[0][1]
+        s0["duration_s"] = 1.6
+        s0["action"]["peak_s"] = 1.55
+        s0["props_and_labels"][0]["at_s"] = 1.55
+        s0["camera"].pop("peak_s", None)
+        s1 = shots_of(p)[1][1]
+        s1["start_s"] = 1.6
+        s1["action"]["peak_s"] = 1.7
+    broken(late_change, "H8", "a first shot with no visual change by 1.5 seconds")
+
+    def ambient(p):
+        for _, s in shots_of(p)[:2]:
+            s["ambient"] = True
+    broken(ambient, "R5", "half the shots ambient only")
+
+    def no_loop(p):
+        p["ending"]["loops_to_frame_0"] = "A gull lifts off the rail."
+        last = shots_of(p)[-1][1]
+        last["carry_into_next_cut"] = "Hard cut."
+    broken(no_loop, "L2", "a last frame that shares nothing with frame 0")
+
+    def even(p):
+        for _, s in shots_of(p):
+            s["duration_s"] = 1.2
+    broken(even, "R2", "every shot the same length")
     broken(lambda p: p["music"].__setitem__("in_at_frame", 45), "A2", "music arriving late")
     broken(lambda p: p["music"].__setitem__("ending", "fade out the loop"), "A9", "a faded ending")
     broken(lambda p: p["beats"][0].__setitem__("link_to_next", "AND"), "S2", "a link that is not but or therefore")
