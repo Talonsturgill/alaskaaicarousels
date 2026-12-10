@@ -39,6 +39,7 @@ REPO = Path(__file__).resolve().parent.parent
 KIT = REPO / "video-kit"
 FPS = 30
 NO_VOICE_EXIT = 3
+LINE_END_TOL = 0.15   # wider than scene_plan.TOL (0.10), so a plan that validates never fails prep's end_s check
 sys.path.insert(0, str(REPO / "scripts"))
 
 # ------------------------------------------------------------------ audio analysis
@@ -385,6 +386,13 @@ def word_at(timing: dict, line: str, word: str, occ: int = 1) -> float | None:
     return None
 
 
+def line_end_problems(pl: dict, start: float, seconds: float) -> list[str]:
+    """[] when the take, laid at the line's start, ends by the plan's end_s (within LINE_END_TOL)."""
+    if start + seconds > float(pl.get("end_s", start + seconds)) + LINE_END_TOL:
+        return [f"line {pl.get('line_id')} runs {seconds}s from {start}s, past its end_s {pl.get('end_s')}"]
+    return []
+
+
 def prep(plan_path: Path, kit_path: Path | None, copy: Path, out: Path) -> dict:
     import reel_voice
     plan = json.loads(plan_path.read_text())
@@ -425,8 +433,10 @@ def prep(plan_path: Path, kit_path: Path | None, copy: Path, out: Path) -> dict:
             if 0 <= f0 + k < total_f:
                 vis[f0 + k] = v[k]
                 loud[f0 + k] = lt[k]
-        if st + tk["seconds"] + 0.3 > float(pl.get("end_s", st + tk["seconds"] + 0.3)) + 0.05:
-            problems.append(f"line {pl['line_id']} runs {tk['seconds']}s from {st}s, past its end_s {pl.get('end_s')}")
+        # The plan's end_s is the last word's end, which scene_plan.validate holds to within TOL of the
+        # take (start plus its seconds); the breath between lines is the voice's gap, not part of end_s.
+        # Asking for end_s plus 0.3s here contradicted validate on every line (December 10th, 2026).
+        problems += line_end_problems(pl, st, tk["seconds"])
     problems += plan_problems(plan, kit)
     for line, word, occ, given in event_words(kit):
         if word_at(timing, line, word, occ) is None:
@@ -570,6 +580,13 @@ def selftest() -> int:
             {"shot_id": "b", "start_s": 2.0, "duration_s": 2.0, "purpose": "proof", "camera": {"angle": "reverse", "move": "hold"}, "action": {"peak_s": 2.4}}]}]}]}
         kit = {"scenes": {"office": {"set": "office", "actors": [], "props": [], "events": []}}}
         ok(plan_problems(plan, kit) == [], "a tiled plan with purposes, angles and peaks passes")
+        import scene_plan
+        tm = scene_plan.lock_voice(scene_plan.TEST_NARRATION, scene_plan.TEST_TAKES)
+        agree = all(not line_end_problems({"line_id": f"l{n}", "end_s": ln["end_s"] + dt}, ln["start_s"], ln["seconds"])
+                    for n, ln in enumerate(tm["lines"]) for dt in (-scene_plan.TOL, 0.0, scene_plan.TOL))
+        ok(agree and LINE_END_TOL > scene_plan.TOL and line_end_problems({"line_id": "l1", "end_s": 1.0}, 0.2, 1.5),
+           "prep's end_s check agrees with scene_plan validate (any end_s validate takes, prep takes) and still "
+           "refuses a take that runs past its line")
         bad = json.loads(json.dumps(plan))
         bad["beats"][0]["lines"][0]["shots"][1]["start_s"] = 2.2
         bad["beats"][0]["lines"][0]["shots"][0]["purpose"] = ""
