@@ -973,6 +973,12 @@ def selftest() -> int:
         ff = build_film(silent, t / "film_out.mp4", [0.5, 4.0], local, lines)
         square_cut(t / "film_out.mp4", t / "film_sq.mp4")
         sq = next(x for x in probe(t / "film_sq.mp4")["streams"] if x["codec_type"] == "video")
+        tag_top, cap_bottom = kit_bands()
+        results.append(((tag_top, cap_bottom) == (KIT_TAG_TOP, KIT_CAPTION_BOTTOM)
+                        and SQUARE_Y + 40 <= tag_top and cap_bottom + 40 <= SQUARE_Y + SQUARE_H
+                        and any(x["codec_type"] == "audio" for x in probe(t / "film_sq.mp4")["streams"]),
+                        f"the LinkedIn square (y {SQUARE_Y} to {SQUARE_Y + SQUARE_H}) keeps its sound and holds the kit's tag from y {tag_top} "
+                        f"and its captions to y {cap_bottom}"))
         results.append((cramped and (sq["width"], sq["height"]) == (1080, 1080) and ff["audio"] and abs(ff["seconds"] - 9.0) < 0.3
                         and ff["voice_over_music_db"] >= MIN_VOICE_OVER_MUSIC and ff["voice"].startswith("Sulafat"),
                         f"--film voices an illustrated film at its scene starts and refuses a line that won't fit ({ff['lufs']} LUFS)"))
@@ -1006,7 +1012,7 @@ def main() -> int:
     ap.add_argument("--measure", action="store_true", help="with --film: voice each line (cached) and "
                     "print its seconds so the scenes can be timed to it; renders nothing")
     ap.add_argument("--square-out", type=Path, help="with --film: also write the 1080x1080 LinkedIn cut, "
-                    "a center crop of y 420 to 1500 (the daily film's LinkedIn deliverable)")
+                    "the window y 70 to 1290 scaled into a square, which holds the kit's labels, tag and captions (the daily film's LinkedIn deliverable)")
     ap.add_argument("--selftest", action="store_true")
     a = ap.parse_args()
     if a.selftest:
@@ -1063,11 +1069,46 @@ def main() -> int:
     return 0
 
 
-def square_cut(src: Path, dst: Path) -> None:
+# The LinkedIn square is cut from the 1080x1920 film. It has to hold what the video kit always draws,
+# the corner tag (video-kit/src/PlanFilm.tsx Tag, from y 252) and the caption box (Captions, y 1130 to
+# 1234), and the story's labels, which the kit's plans and camera moves put as high as y 150 (the
+# December 10th Permanent Fund film's CIRCULAR FINANCING chip and its December 31 calendar). That span
+# is taller than 1080, so no plain crop holds it: on December 10th, 2026 a crop from y 420 cut the top
+# label off every square's first frame. The square takes the window y 70 to 1290 at full width,
+# scales it to 956x1080 and centres it on a blurred, dimmed copy of the same frame.
+SQUARE_Y = 70
+SQUARE_H = 1220
+KIT_TAG_TOP = 252
+KIT_CAPTION_BOTTOM = 1234
+KIT_FILE = REPO / "video-kit" / "src" / "PlanFilm.tsx"
+
+
+def kit_bands() -> tuple[int, int]:
+    """Read the tag top and the caption box bottom from the kit itself, so a kit layout change that
+    would fall outside the square fails the selftest instead of a live post."""
+    src = KIT_FILE.read_text()
+    tag = re.search(r"const Tag[\s\S]*?<rect[^>]*?y=\{(\d+)\}", src)
+    cap = re.search(r"const Captions[\s\S]*?<rect[^>]*?y=\{(\d+)\}[^>]*?height=\{(\d+)\}", src)
+    if not tag or not cap:
+        raise SystemExit(f"deck_reel: could not read the tag and caption bands from {KIT_FILE}")
+    return int(tag.group(1)), int(cap.group(1)) + int(cap.group(2))
+
+
+def square_filter(y: int = SQUARE_Y, h: int = SQUARE_H) -> str:
+    if not (1080 <= h and 0 <= y and y + h <= H):
+        raise SystemExit(f"deck_reel: the LinkedIn window y {y} to {y + h} is not inside the 1080x{H} film")
+    fw = round(1080 * 1080 / h / 2) * 2
+    return (f"[0:v]split[a][b];[a]crop=1080:{h}:0:{y},scale={fw}:1080:flags=lanczos[fg];"
+            f"[b]crop=1080:1080:0:{y + (h - 1080) // 2},boxblur=28:2,eq=brightness=-0.07:saturation=0.85[bg];"
+            f"[bg][fg]overlay={(1080 - fw) // 2}:0,format=yuv420p[v]")
+
+
+def square_cut(src: Path, dst: Path, y: int = SQUARE_Y, h: int = SQUARE_H) -> None:
     """LinkedIn routes any video taller than square into its Video tab; square lands in the home
-    feed (alaska-ai-weekly dispatch_routine.md, PLATFORMS). Keep the action inside y 420 to 1500."""
-    run(["ffmpeg", "-y", "-v", "error", "-i", str(src), "-vf", "crop=1080:1080:0:420",
-         "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p",
+    feed (alaska-ai-weekly dispatch_routine.md, PLATFORMS). The square shows the film's window
+    y 70 to 1290, which holds the kit's labels, its tag and its captions (SQUARE_Y above)."""
+    run(["ffmpeg", "-y", "-v", "error", "-i", str(src), "-filter_complex", square_filter(y, h),
+         "-map", "[v]", "-map", "0:a?", "-c:v", "libx264", "-preset", "medium", "-crf", "18",
          "-c:a", "copy", "-movflags", "+faststart", str(dst)])
     v = next(s for s in probe(dst)["streams"] if s["codec_type"] == "video")
     if (v["width"], v["height"]) != (1080, 1080):

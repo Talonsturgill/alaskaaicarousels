@@ -386,7 +386,7 @@ Scope guard), so the engine is cloned READ ONLY into this run's scratch and neve
    `README.md`). Until then it writes ONE new scene file for this story, `src/velocity/<Edition>.tsx`, one scene
    per narration line, timed to the measured lines, importing from `src/lib`, and registers it in a
    separate entry `src/velocity-index.ts` so the engine's `Root.tsx` stays untouched. Keep the action
-   and every caption inside y 420 to 1500 so the LinkedIn square loses nothing. Render it silent at
+   and every caption inside y 90 to 1270 so the LinkedIn square (the window y 70 to 1290, scripts/deck_reel.py SQUARE_Y) loses nothing. Render it silent at
    1080x1920, 30 fps: `npx remotion render src/velocity-index.ts <Comp> <abs path>/out/velocity/<edition>/film_silent.mp4`.
    Check stills of each scene first (`npx remotion still ... --frame=<n>`) and fix what reads wrong
    before the full render.
