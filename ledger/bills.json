@@ -1,18 +1,19 @@
 {
- "generated": "2026-12-10T17:23:51Z",
+ "generated": "2026-12-10T20:18:20Z",
  "for_date": "2026-12-10",
  "source": "Alaska State Legislature, BASIS (www.akleg.gov)",
- "sessions": {},
- "failed": [
-  {
-   "source": "basis bills 34",
-   "error": "HTTP Error 403: Forbidden"
+ "sessions": {
+  "34": {
+   "state": "read",
+   "bills": 857,
+   "text_unread": 0
   },
-  {
-   "source": "basis bills 35",
-   "error": "HTTP Error 403: Forbidden"
+  "35": {
+   "state": "not-open",
+   "note": "BaoSystemFault Invalid Session Number."
   }
- ],
+ },
+ "failed": [],
  "bills": [
   {
    "id": "34-hb-47",
@@ -818,7 +819,7 @@
    "next_hearing": null,
    "first_seen": "2026-11-30",
    "moves": [],
-   "last_read": "2026-12-09T21:02:36Z",
+   "last_read": "2026-12-10T20:18:20Z",
    "last_changed": "2026-11-30",
    "stage": "ended"
   },
@@ -2020,7 +2021,7 @@
    "next_hearing": null,
    "first_seen": "2026-11-30",
    "moves": [],
-   "last_read": "2026-12-09T21:02:36Z",
+   "last_read": "2026-12-10T20:18:20Z",
    "last_changed": "2026-11-30",
    "stage": "law"
   },
@@ -2127,7 +2128,7 @@
    "next_hearing": null,
    "first_seen": "2026-11-30",
    "moves": [],
-   "last_read": "2026-12-09T21:02:36Z",
+   "last_read": "2026-12-10T20:18:20Z",
    "last_changed": "2026-11-30",
    "stage": "ended"
   },
@@ -2224,7 +2225,7 @@
      "note": "HB 251 joined the tracker"
     }
    ],
-   "last_read": "2026-12-09T21:02:36Z",
+   "last_read": "2026-12-10T20:18:20Z",
    "last_changed": "2026-12-01",
    "stage": "ended"
   },
@@ -2315,7 +2316,7 @@
    "next_hearing": null,
    "first_seen": "2026-11-30",
    "moves": [],
-   "last_read": "2026-12-09T21:02:36Z",
+   "last_read": "2026-12-10T20:18:20Z",
    "last_changed": "2026-11-30",
    "stage": "ended"
   },
@@ -2482,7 +2483,7 @@
    "next_hearing": null,
    "first_seen": "2026-11-30",
    "moves": [],
-   "last_read": "2026-12-09T21:02:36Z",
+   "last_read": "2026-12-10T20:18:20Z",
    "last_changed": "2026-11-30",
    "stage": "ended"
   },
@@ -2605,7 +2606,7 @@
    "last_read": "2026-12-02T06:15:55Z",
    "last_changed": "2026-12-01",
    "stage": "ended",
-   "dropped": "2026-12-09"
+   "dropped": "2026-12-10"
   },
   {
    "id": "34-hcr-28",
@@ -2687,7 +2688,7 @@
    "last_read": "2026-12-02T06:15:55Z",
    "last_changed": "2026-12-01",
    "stage": "ended",
-   "dropped": "2026-12-09"
+   "dropped": "2026-12-10"
   },
   {
    "id": "34-hjr-40",
@@ -2811,7 +2812,7 @@
      "note": "HJR 40 joined the tracker"
     }
    ],
-   "last_read": "2026-12-09T21:02:36Z",
+   "last_read": "2026-12-10T20:18:20Z",
    "last_changed": "2026-12-01",
    "stage": "ended"
   },
@@ -2917,7 +2918,7 @@
    "next_hearing": null,
    "first_seen": "2026-11-30",
    "moves": [],
-   "last_read": "2026-12-09T21:02:36Z",
+   "last_read": "2026-12-10T20:18:20Z",
    "last_changed": "2026-11-30",
    "stage": "ended"
   },
@@ -3018,7 +3019,7 @@
    "next_hearing": null,
    "first_seen": "2026-11-30",
    "moves": [],
-   "last_read": "2026-12-09T21:02:36Z",
+   "last_read": "2026-12-10T20:18:20Z",
    "last_changed": "2026-11-30",
    "stage": "ended"
   },
@@ -3689,7 +3690,7 @@
      "note": "SB 64 joined the tracker"
     }
    ],
-   "last_read": "2026-12-09T21:02:36Z",
+   "last_read": "2026-12-10T20:18:20Z",
    "last_changed": "2026-12-01",
    "stage": "vetoed"
   },
@@ -3919,7 +3920,7 @@
    "next_hearing": null,
    "first_seen": "2026-11-30",
    "moves": [],
-   "last_read": "2026-12-09T21:02:36Z",
+   "last_read": "2026-12-10T20:18:20Z",
    "last_changed": "2026-11-30",
    "stage": "ended"
   },
@@ -4176,7 +4177,7 @@
    "next_hearing": null,
    "first_seen": "2026-11-30",
    "moves": [],
-   "last_read": "2026-12-09T21:02:36Z",
+   "last_read": "2026-12-10T20:18:20Z",
    "last_changed": "2026-11-30",
    "stage": "ended"
   },
@@ -4267,10 +4268,10 @@
    "last_read": "2026-12-02T06:15:55Z",
    "last_changed": "2026-12-01",
    "stage": "ended",
-   "dropped": "2026-12-09"
+   "dropped": "2026-12-10"
   }
  ],
  "count": 12,
- "last_success": "2026-12-10T06:01:30Z",
+ "last_success": "2026-12-10T20:18:20Z",
  "moved": []
 }
