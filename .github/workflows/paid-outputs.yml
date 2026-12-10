@@ -29,6 +29,6 @@ jobs:
         env:
           PAID_OUTPUTS_OFFLINE: "1"
         run: |
-          sudo apt-get install -y -qq ffmpeg >/dev/null
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
           python3 scripts/reel_voice.py --selftest
           python3 scripts/fb_music.py --self-test
