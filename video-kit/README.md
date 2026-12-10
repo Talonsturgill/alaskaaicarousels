@@ -185,8 +185,10 @@ the library can't stage yet, then fold what it proves into the library.
 ## Sound
 
 deck_reel.py mixes the voice at each plan line's `start_s` and the rotation's music under it, and
-sound_check and motion_check must both pass before a reel.json is written. The plan's `sound`
-entries (impacts, room tone) are not mixed yet.
+sound_check and motion_check must both pass before a reel.json is written. With `--plan
+<scene_plan.json>` it also mixes the plan's `sound` entries at their `at_s` (scripts/sfx_mix.py,
+the 30 CC0 Kenney takes in assets/sfx/), each peaking at -10 dBFS under the voice. Ambience and
+room tone entries are left to the bed.
 
 ## Sample
 
