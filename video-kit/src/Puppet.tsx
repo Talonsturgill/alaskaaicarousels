@@ -165,6 +165,11 @@ export const Puppet: React.FC<{st: ActorState; sk: Skeleton; look: Look; uid: st
     const a = side === 'n' ? ch.near : ch.far;
     const up = P[`upper_arm_${side}`], fo = P[`fore_arm_${side}`];
     const col = side === 'f' ? tones(sleeve).core : sleeve;
+    // A pointing hand aimed upward reads as a raised middle finger at phone size, whatever the
+    // finger's side (room notes on three films, December 10th, 2026). Fingers run along +y; past
+    // about 70 degrees from straight up the point stays, closer to up it becomes an open palm.
+    const aim = (-(a.sh + a.el + a.wr) * Math.PI) / 180;
+    const shape = a.hand === 'point' && Math.cos(aim) < -0.34 ? 'palm' : a.hand;
     return (
       <g transform={`translate(${up.pivot[0]},${up.pivot[1] - a.lift}) rotate(${-a.sh})`}>
         <Tube len={up.len!} w={up.w!} color={col} ls={ls} lit={side === 'f' ? 0 : 1} />
@@ -172,7 +177,7 @@ export const Puppet: React.FC<{st: ActorState; sk: Skeleton; look: Look; uid: st
           <Tube len={fo.len! - 6} w={fo.w!} color={col} taper={0.88} ls={ls} lit={side === 'f' ? 0 : 1} />
           <path d={`M${-fo.w! * 0.4},6 q${fo.w! * 0.4},-5 ${fo.w! * 0.8},0`} stroke={INK} strokeWidth={2.4} opacity={0.3} fill="none" />
           <g transform={`translate(0,${fo.len}) rotate(${-a.wr})`}>
-            <Hand shape={a.hand} skin={side === 'f' ? tSkin.core : skin} cuff={L.coat_style === 'vest' || L.coat_style === 'cardigan' ? L.shirt : L.trim} id={g(`h${side}`)} ls={ls} />
+            <Hand shape={shape} skin={side === 'f' ? tSkin.core : skin} cuff={L.coat_style === 'vest' || L.coat_style === 'cardigan' ? L.shirt : L.trim} id={g(`h${side}`)} ls={ls} />
           </g>
         </g>
       </g>

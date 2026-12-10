@@ -131,8 +131,14 @@ const OverheadArm: React.FC<{from: [number, number]; to: [number, number]; look:
       <ellipse cx={14} cy={-len / 2 + 30} rx={44} ry={len / 2 + 40} fill="#000" opacity={0.16} />
       <rect x={-38} y={-len + 40} width={76} height={len + 80} rx={36} fill={look.coat} stroke="#101423" strokeWidth={6} />
       <rect x={-34} y={-len + 26} width={68} height={26} rx={8} fill={look.shirt} stroke="#101423" strokeWidth={5} />
-      <path d={`M-26,${-len + 30} C-34,${-len - 20} -20,${-len - 52} -4,${-len - 50} L-2,${-len - 96} C-2,${-len - 106} 10,${-len - 106} 10,${-len - 96} L12,${-len - 44} C26,${-len - 40} 32,${-len - 10} 26,${-len + 30} Z`}
+      {/* a flat hand, fingers together, thumb out to the side. The old single raised finger in the
+          middle of the fist read as a rude gesture at phone size in every overhead reach (room notes,
+          December 10th, 2026). */}
+      <path d={`M-40,${-len - 6} C-52,${-len - 22} -54,${-len - 46} -42,${-len - 52} C-34,${-len - 56} -26,${-len - 44} -20,${-len - 30} Z`}
             fill={look.skin} stroke="#101423" strokeWidth={5} strokeLinejoin="round" />
+      <path d={`M-26,${-len + 30} C-30,${-len - 10} -30,${-len - 60} -26,${-len - 82} C-20,${-len - 102} 20,${-len - 102} 26,${-len - 82} C30,${-len - 60} 30,${-len - 10} 26,${-len + 30} Z`}
+            fill={look.skin} stroke="#101423" strokeWidth={5} strokeLinejoin="round" />
+      <path d={`M-9,${-len - 64} v-26 M4,${-len - 64} v-28 M16,${-len - 64} v-24`} stroke="#101423" strokeWidth={3} opacity={0.45} strokeLinecap="round" />
     </g>
   );
 };
