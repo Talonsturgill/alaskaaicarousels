@@ -60,7 +60,9 @@ const HAND: Record<HandShape, string> = {
   relaxed: 'M-12,-2 C-16,8 -15,22 -9,30 C-4,35 6,35 11,29 C15,23 16,14 14,8 C19,7 21,2 18,-3 C15,-7 10,-5 9,-2 C3,-5 -6,-5 -12,-2 Z',
   open: 'M-13,-2 C-17,8 -17,16 -16,22 L-19,38 C-20,43 -14,44 -13,40 L-9,27 L-9,44 C-9,49 -3,49 -3,44 L-2,28 L1,45 C2,50 8,49 7,44 L6,27 L11,40 C13,45 18,42 16,37 L13,22 C14,14 15,8 14,4 C20,4 25,-1 22,-6 C19,-10 13,-7 9,-3 C3,-6 -7,-6 -13,-2 Z',
   palm: 'M-13,-2 C-17,8 -17,16 -16,22 L-20,36 C-21,41 -15,42 -14,38 L-9,26 L-9,42 C-9,47 -3,47 -3,42 L-2,27 L1,43 C2,48 8,47 7,42 L6,26 L11,37 C13,42 18,39 16,34 L13,21 C14,14 15,8 14,4 C22,6 28,0 24,-5 C20,-10 13,-7 9,-3 C3,-6 -7,-6 -13,-2 Z',
-  point: 'M-12,-2 C-16,6 -15,16 -11,22 C-8,26 -4,26 -3,24 L-4,46 C-4,52 4,52 4,46 L5,22 C10,23 14,19 14,13 C19,11 20,5 17,1 C14,-4 9,-4 8,-1 C2,-5 -6,-5 -12,-2 Z',
+  // index finger on the thumb side (+x), never from the middle of the fist: a lone finger out of the
+  // centre reads as a rude gesture at phone size (room notes, December 10th, 2026)
+  point: 'M-12,-2 C-16,6 -15,18 -10,24 C-6,28 -1,28 3,26 L3,47 C3,53 12,53 12,47 L12,22 C15,18 16,10 14,6 C18,4 19,-1 16,-4 C13,-7 9,-5 8,-2 C2,-5 -6,-5 -12,-2 Z',
   fist: 'M-12,-2 C-16,6 -15,18 -10,24 C-5,28 7,28 12,23 C16,18 16,10 14,6 C18,4 19,-1 16,-4 C13,-7 9,-5 8,-2 C2,-5 -6,-5 -12,-2 Z',
   hold: 'M-12,-2 C-17,8 -16,22 -10,30 C-6,34 2,34 5,30 L4,22 C1,22 -2,18 -2,12 C-2,7 3,5 7,8 L10,14 C14,12 16,6 14,2 C18,0 19,-4 16,-6 C13,-8 9,-5 8,-2 C2,-5 -6,-5 -12,-2 Z',
 };
@@ -77,7 +79,9 @@ const Hand: React.FC<{shape: HandShape; skin: string; cuff: string; id: string; 
         <rect x={-ls > 0 ? 2 : -30} y={-10} width={28} height={70} fill={t.shade} opacity={0.6} />
         <ellipse cx={ls * 6} cy={6} rx={6} ry={4} fill="#fff" opacity={0.28} />
       </g>
-      {shape !== 'open' && shape !== 'palm' && <path d="M-6,16 v8 M0,17 v8 M6,16 v7" stroke={INK} strokeWidth={2.2} opacity={0.45} strokeLinecap="round" />}
+      {shape === 'point'
+        ? <path d="M-8,15 v8 M-2,16 v8 M15,6 C11,10 7,14 4,19" stroke={INK} strokeWidth={2.2} opacity={0.5} strokeLinecap="round" fill="none" />
+        : shape !== 'open' && shape !== 'palm' && <path d="M-6,16 v8 M0,17 v8 M6,16 v7" stroke={INK} strokeWidth={2.2} opacity={0.45} strokeLinecap="round" />}
     </g>
   );
 };
