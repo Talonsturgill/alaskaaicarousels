@@ -385,7 +385,9 @@ Scope guard), so the engine is cloned READ ONLY into this run's scratch and neve
    1080x1920, 30 fps: `npx remotion render src/velocity-index.ts <Comp> <abs path>/out/velocity/<edition>/film_silent.mp4`.
    Check stills of each scene first (`npx remotion still ... --frame=<n>`) and fix what reads wrong
    before the full render.
-4. Voice and score it: `python3 scripts/deck_reel.py --film out/velocity/<edition>/film_silent.mp4 --starts <second each line starts> --copy out/velocity/<edition>/copy.json --lane velocity --edition <edition> --out out/velocity/<edition>/reel.mp4 --square-out out/velocity/<edition>/reel_square.mp4`.
+4. Voice and score it: `python3 scripts/deck_reel.py --film out/velocity/<edition>/film_silent.mp4 --starts <second each line starts> --copy out/velocity/<edition>/copy.json --plan out/<edition>/room/scene_plan.json --lane velocity --edition <edition> --out out/velocity/<edition>/reel.mp4 --square-out out/velocity/<edition>/reel_square.mp4`.
+   `--plan` mixes every sound effect the approved plan names at its `at_s` (the printed `effects`
+   list says which take played where).
    It lays the same cached voice at each scene, picks the music through the rotation, writes the
    `.reel.json` the helper needs for both cuts, and refuses a line that won't fit its scene. Read the
    printed `heard` list and fix any name the narrator missed.

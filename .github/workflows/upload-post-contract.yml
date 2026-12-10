@@ -8,6 +8,8 @@ on:
       - 'tests/fixtures/story_guard_history.json'
       - 'scripts/music_log.py'
       - 'scripts/deck_reel.py'
+      - 'scripts/sfx_mix.py'
+      - 'assets/sfx/**'
       - 'scripts/sound_check.py'
       - 'scripts/motion_check.py'
       - 'scripts/fb_music.py'
@@ -68,6 +70,8 @@ on:
       - 'tests/fixtures/story_guard_history.json'
       - 'scripts/music_log.py'
       - 'scripts/deck_reel.py'
+      - 'scripts/sfx_mix.py'
+      - 'assets/sfx/**'
       - 'scripts/sound_check.py'
       - 'scripts/motion_check.py'
       - 'scripts/fb_music.py'
@@ -154,7 +158,7 @@ jobs:
       - name: Reel music never repeats back to back (local Git only)
         run: python3 scripts/music_log.py --selftest
       - name: Deck Reel render, reading pace and track library (local only)
-        run: sudo apt-get install -y -qq ffmpeg >/dev/null && pip install --quiet Pillow && python3 scripts/deck_reel.py --selftest && python3 scripts/reel_voice.py --selftest && python3 scripts/fb_music.py --self-test
+        run: sudo apt-get install -y -qq ffmpeg >/dev/null && pip install --quiet Pillow && python3 scripts/deck_reel.py --selftest && python3 scripts/sfx_mix.py --self-test && python3 scripts/reel_voice.py --selftest && python3 scripts/fb_music.py --self-test
       - name: Durable ownership, contention and interrupted delivery (local Git only)
         run: python3 scripts/upload_post_state_test.py
       - name: Weekly roundup lane, shape, copy rules and slide render (local only)

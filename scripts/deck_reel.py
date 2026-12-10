@@ -531,7 +531,7 @@ def to_level(src: Path, dst: Path, lufs: float, limit: bool = False) -> None:
 
 
 def build_film(film: Path, out: Path, starts: list[float], track: dict, voice: list[dict],
-               narration_source: str = "") -> dict:
+               narration_source: str = "", effects: list[dict] | None = None) -> dict:
     """An illustrated film (rendered silent by the Remotion engine, see the velocity lane) with the
     Gemini voice laid at each scene's start and the rotation's music under it. Same mix, same checks
     and the same <video>.reel.json as a slide Reel (owner, December 7th, 2026: velocity posts were
@@ -563,7 +563,12 @@ def build_film(film: Path, out: Path, starts: list[float], track: dict, voice: l
             run(["ffmpeg", "-y", "-v", "error", "-stream_loop", "-1", "-i", str(bed), "-t",
                  f"{total + 1.0:.3f}", "-c:a", "libmp3lame", "-q:a", "2", str(looped)])
             bed = looped
-        mix, level = narrated_mix(t, bed, voice, [st - VO_LEAD for st in starts], total, reading, real_ending=True)
+        fx_stem = None
+        if effects:
+            import sfx_mix
+            fx_stem = sfx_mix.render_stem(effects, total, t / "effects.wav")
+        mix, level = narrated_mix(t, bed, voice, [st - VO_LEAD for st in starts], total, reading, real_ending=True,
+                                  effects=fx_stem)
         mux = lambda audio: run(["ffmpeg", "-y", "-v", "error", "-i", str(film), "-i", str(audio), "-map", "0:v",
                                  "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-t", f"{total:.3f}",
                                  "-movflags", "+faststart", str(out)])
@@ -600,7 +605,8 @@ def build_film(film: Path, out: Path, starts: list[float], track: dict, voice: l
              "voice": f"{voice[0].get('voice') or 'Sulafat'} via {next(x['model'] for x in voice if x.get('path'))}",
              "narration_source": narration_source,
              "narration": [x.get("line", "") for x in voice], "heard": [x.get("heard") for x in voice],
-             "voice_seconds": round(sum(x.get("seconds", 0.0) for x in voice), 2)}
+             "voice_seconds": round(sum(x.get("seconds", 0.0) for x in voice), 2),
+             "effects": [{k: e[k] for k in ("at_s", "what", "kind", "file")} for e in effects or [] if e["at_s"] < total]}
     facts.update(level)
     facts.update(checked)
     mix_problem(level)
@@ -691,7 +697,7 @@ def ending_offset(bed: Path, total: float) -> float | None:
 
 
 def narrated_mix(t: Path, bed: Path, voice: list[dict], starts: list[float], total: float,
-                 reading: float, real_ending: bool = False) -> tuple[Path, dict]:
+                 reading: float, real_ending: bool = False, effects: Path | None = None) -> tuple[Path, dict]:
     """The voice laid on each slide or scene, the music under it from the first frame, ducked under
     the voice by a sidechain keyed on the voice and back up in the pauses and on the end card, the
     sum normalised in two passes to -14 LUFS with the true peak under -1.5 dBTP (owner, December 8th,
@@ -738,8 +744,14 @@ def narrated_mix(t: Path, bed: Path, voice: list[dict], starts: list[float], tot
          "-c:a", "pcm_f32le", str(music_wav)])
     level = voice_music_levels(voice_wav, music_wav, spans)
     summed = t / "mix_raw.wav"
-    run(["ffmpeg", "-y", "-v", "error", "-i", str(voice_wav), "-i", str(music_wav), "-filter_complex",
-         "[0:a][1:a]amix=inputs=2:normalize=0:duration=first[x]", "-map", "[x]", "-c:a", "pcm_f32le", str(summed)])
+    if effects is not None:
+        # The plan's sound effects at their at_s (scripts/sfx_mix.py), over the bed and under the voice.
+        run(["ffmpeg", "-y", "-v", "error", "-i", str(voice_wav), "-i", str(music_wav), "-i", str(effects),
+             "-filter_complex", "[0:a][1:a][2:a]amix=inputs=3:normalize=0:duration=first[x]", "-map", "[x]",
+             "-c:a", "pcm_f32le", str(summed)])
+    else:
+        run(["ffmpeg", "-y", "-v", "error", "-i", str(voice_wav), "-i", str(music_wav), "-filter_complex",
+             "[0:a][1:a]amix=inputs=2:normalize=0:duration=first[x]", "-map", "[x]", "-c:a", "pcm_f32le", str(summed)])
     mix = t / "mix.wav"
     loudnorm_2pass(summed, mix)
     loudnorm_2pass(voice_wav, t / "voice_only.wav")
@@ -970,7 +982,12 @@ def selftest() -> int:
         except SystemExit as exc:
             refused = "motion:" in str(exc) and not Path(str(t / "still_out.mp4") + ".reel.json").exists()
         results.append((refused, "a still picture with a voice and music is refused as a film and gets no reel.json"))
-        ff = build_film(silent, t / "film_out.mp4", [0.5, 4.0], local, lines)
+        import sfx_mix
+        fx = sfx_mix.plan_effects({"beats": [{"lines": [{"shots": [{"shot_id": "a", "sound": [
+            {"what": "clank", "at_s": 1.2, "why": "t"}, {"what": "page flip", "at_s": 6.0, "why": "t"}]}]}]}]}, "selftest")
+        ff = build_film(silent, t / "film_out.mp4", [0.5, 4.0], local, lines, effects=fx)
+        results.append(([e["at_s"] for e in ff["effects"]] == [1.2, 6.0] and ff["voice_over_music_db"] >= MIN_VOICE_OVER_MUSIC,
+                        "--film mixes the plan's sound effects at their at_s and the voice still sits over the music"))
         square_cut(t / "film_out.mp4", t / "film_sq.mp4")
         sq = next(x for x in probe(t / "film_sq.mp4")["streams"] if x["codec_type"] == "video")
         results.append((cramped and (sq["width"], sq["height"]) == (1080, 1080) and ff["audio"] and abs(ff["seconds"] - 9.0) < 0.3
@@ -1003,6 +1020,8 @@ def main() -> int:
     ap.add_argument("--film", type=Path, help="a silent illustrated film (1080x1920) to voice and score "
                     "in place of slides; needs --copy beside narration.json and --starts")
     ap.add_argument("--starts", help="with --film: the second each narration line starts, comma separated")
+    ap.add_argument("--plan", type=Path, help="with --film: the room's scene_plan.json; its shots' sound effects are "
+                                              "mixed at their at_s under the voice (scripts/sfx_mix.py)")
     ap.add_argument("--measure", action="store_true", help="with --film: voice each line (cached) and "
                     "print its seconds so the scenes can be timed to it; renders nothing")
     ap.add_argument("--square-out", type=Path, help="with --film: also write the 1080x1080 LinkedIn cut, "
@@ -1100,7 +1119,11 @@ def film_main(a) -> int:
     starts = [float(x) for x in a.starts.split(",") if x.strip()]
     edition = a.edition or a.copy.parent.name
     track = pick_track(load_tracks(), edition, a.track, lane=a.lane or "velocity", log=not a.no_log)
-    facts = build_film(a.film, a.out, starts, track, voice, plan["source"])
+    effects = None
+    if a.plan:
+        import sfx_mix
+        effects = sfx_mix.plan_effects(json.loads(a.plan.read_text()), edition)
+    facts = build_film(a.film, a.out, starts, track, voice, plan["source"], effects)
     write_facts(a.out, facts)
     if a.square_out:
         square_cut(a.out, a.square_out)
