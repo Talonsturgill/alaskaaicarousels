@@ -342,6 +342,19 @@
     "scripts/paid_outputs.py refuse_request (an image model asked to paint a map)"
    ],
    "test": "test_maps_geographically_correct"
+  },
+  {
+   "id": "velocity-before-film",
+   "date": "2026-12-09",
+   "words": "Yes, move it",
+   "basis": "Asked \"Should Alaska's three velocity posts run before the film each night, starting tonight?\", the owner answered \"Yes, move it\". The nightly run makes the three velocity posts in PHASE 4.6, right after selection and before the Directors Room, in its own worktree off main, and PHASE 13.6 is the backstop for any edition still missing. While the deck has not scheduled its X post, velocity's X room reserves the deck's window.",
+   "failure": "the lane ran last, as PHASE 13.6, and a run that ran short or stopped early left the night with no velocity posts (run No.136, Wednesday December 9th)",
+   "check": [
+    "prompts/routine_instructions.md (PHASE 4.6 between PHASE 4 and PHASE 5; PHASE 13.6 is the backstop)",
+    "scripts/wrap_run.py velocity_gate (counts the ledger merged to origin/main)",
+    "scripts/velocity.py x_room reserve (the deck's X window is counted before the deck schedules it)"
+   ],
+   "test": "test_velocity_before_film"
   }
  ]
 }

@@ -585,6 +585,32 @@ class OwnerRules(unittest.TestCase):
         self.assertFalse(out[1]["can_lead"])
         self.assertGreaterEqual(out[0]["score"], 7.0)
 
+    def test_velocity_before_film(self):
+        # The replay: the lane ran last (PHASE 13.6) and run No.136 never reached it. Now the
+        # routine makes the three right after selection, before the Directors Room.
+        text = (REPO / "prompts" / "routine_instructions.md").read_text()
+        p4 = text.index("\n## PHASE 4 — SELECTION")
+        p46 = text.index("\n## PHASE 4.6 — VELOCITY LANE, BEFORE THE FILM")
+        p5 = text.index("\n## PHASE 5 — DIRECTORS ROOM")
+        self.assertTrue(p4 < p46 < p5)
+        body = text[p46:p5]
+        self.assertIn("prompts/velocity_routine.md", body)
+        self.assertIn("git worktree add --detach", body)
+        self.assertIn("--reserve carousel", body)
+        backstop = text[text.index("\n## PHASE 13.6 — VELOCITY BACKSTOP"):]
+        self.assertIn("velocity.py owed", backstop[:1500])
+        # The lane merges its ledger to main from its worktree, so the wrap counts main's copy.
+        eds = [{"edition_id": f"2026-12-09-velocity-{n}"} for n in (1, 2, 3)]
+        with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
+            json.dump({"posts": [], "runs": []}, f)
+        self.assertIsNone(wrap_run.velocity_gate("2026-12-09", f.name, main={"posts": eds, "runs": []}))
+        self.assertTrue(wrap_run.velocity_gate("2026-12-09", f.name, main={"posts": eds[:2], "runs": []}))
+        # Before the deck schedules its X post, its window is counted in the X room.
+        base = datetime(2026, 12, 6, 6, 5, tzinfo=timezone.utc)
+        free = velocity.x_room([], [], 1, now=base)
+        held = velocity.x_room([], [], 1, now=base, reserve=("carousel",))
+        self.assertEqual(held["counted"], free["counted"] + 1)
+
     def test_maps_geographically_correct(self):
         # The replay: a map put Nikiski on the west shore of Cook Inlet. GNIS puts it on the east
         # shore, on the Kenai Peninsula, at 60.69 N 151.29 W (feature 1416651).

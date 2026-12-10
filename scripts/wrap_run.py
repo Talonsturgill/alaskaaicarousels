@@ -112,7 +112,23 @@ def main():
 VELOCITY_GATE_FROM = "2026-12-09"
 
 
-def velocity_gate(run_date, ledger=None):
+def main_ledger():
+    """ledger/velocity.json as origin/main holds it. Since December 10th, 2026 the velocity lane
+    runs before the film (PHASE 4.6, owner: "Yes, move it") in its own worktree and merges its
+    ledger to main, so the run's own checkout can hold an older copy. Fetches first and returns
+    {} when git or the file can't be read."""
+    import subprocess
+    try:
+        subprocess.run(["git", "-C", str(REPO), "fetch", "-q", "origin", "main"],
+                       capture_output=True, timeout=60)
+        out = subprocess.run(["git", "-C", str(REPO), "show", "origin/main:ledger/velocity.json"],
+                             capture_output=True, text=True, timeout=60)
+        return json.loads(out.stdout) if out.returncode == 0 else {}
+    except (OSError, ValueError, subprocess.SubprocessError):
+        return {}
+
+
+def velocity_gate(run_date, ledger=None, main=None):
     """The nightly run owes three velocity editions (owner, December 6th and 7th, 2026), and on
     December 9th: "I've told you a million times that it is a requirement to put up three quality
     posts per day. And you keep on finding like an exit from the loop that does not include
@@ -128,6 +144,11 @@ def velocity_gate(run_date, ledger=None):
         data = json.loads(path.read_text())
     except (OSError, ValueError) as exc:
         return f"wrap_run: velocity ledger unreadable ({exc}); run PHASE 13.6, then wrap again"
+    # The lane merges its ledger to main from its own worktree (PHASE 4.6), so count what main
+    # holds too. A test passes `main` in place of reading git.
+    upstream = main if main is not None else (main_ledger() if ledger is None else {})
+    data = {"posts": list(data.get("posts", [])) + list(upstream.get("posts", [])),
+            "runs": list(data.get("runs", [])) + list(upstream.get("runs", []))}
     # A long run can reach PHASE 13.6 after Alaska midnight, when velocity.py names the editions
     # for the next date, so each edition number counts on either night.
     from datetime import date, datetime, timedelta

@@ -49,4 +49,15 @@ print(("ok  " if good else "FAIL") + " the refusal counts what was delivered, na
 case("last night's log does not cover tonight", "2026-12-09",
      {"posts": [], "runs": [{"at": "2026-12-09T07:40:00Z", "outcome": "published"}]}, True)
 case("dates before the gate are not judged", "2026-12-08", {"posts": [], "runs": []}, False)
+# Velocity runs before the film in its own worktree and merges its ledger to main (owner,
+# December 9th, 2026: "Yes, move it"), so the run's checkout can be behind main.
+for name, local, upstream, blocked in (
+        ("three on main and none in the run's checkout passes", [], eds("2026-12-09"), False),
+        ("two local and the third only on main passes", eds("2026-12-09")[:2], eds("2026-12-09")[2:], False),
+        ("two on main and none local still blocks", [], eds("2026-12-09")[:2], True)):
+    with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
+        json.dump({"posts": local, "runs": []}, f)
+    got = w.velocity_gate("2026-12-09", f.name, main={"posts": upstream, "runs": []}) is not None
+    fails += 0 if got == blocked else 1
+    print(("ok  " if got == blocked else "FAIL") + f" {name}")
 sys.exit(1 if fails else 0)

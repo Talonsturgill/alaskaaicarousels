@@ -10,9 +10,12 @@ that puts 3 posts per day on each brand, ur good at it". This lane is that autom
 AI. Texas runs its own, in its own repositories, and this lane never touches them.
 
 It is fully autonomous with no review step (owner, November 30th: "There's no human in the loop
-here"). It runs inside the nightly Alaska AI Docket routine as PHASE 13.6 of
-`prompts/routine_instructions.md`, after the agency story lane, so it reuses the run's research,
-credentials and token budget. No other routine or automation carries it. The posts land in the
+here"). It runs inside the nightly Alaska AI Docket routine as PHASE 4.6 of
+`prompts/routine_instructions.md`, right after selection and before the film (owner, December 9th,
+2026, asked whether the three should run before the film each night: "Yes, move it"), so it reuses
+the run's research, credentials and token budget while the run has the most time left. PHASE 4.6
+runs it in its own worktree off main and lists the few differences that brings. PHASE 13.6 is the
+backstop and runs it again only for an edition still missing. No other routine or automation carries it. The posts land in the
 next Alaska day's three velocity windows, so the run makes all three at night and they go out
 morning, midday and late afternoon.
 
@@ -234,7 +237,8 @@ does not count a low beat against a candidate that names its stakes.
 
 ## Phase 0 — Plan (about 2 minutes)
 
-1. `git fetch origin main && git checkout -B main origin/main`, then
+1. `git fetch origin main && git checkout -B main origin/main` (skip this inside PHASE 4.6's
+   worktree, which is already a fresh copy of main), then
    `python3 scripts/velocity.py plan`. Each edition is `<Alaska date>-velocity-<n>`. Make every
    edition with `"make": true`, which is every one not yet recorded. A recorded edition is done. An
    edition with `would_post_now` means the run reached the Alaska daytime and its windows passed:
@@ -262,8 +266,10 @@ its primary source (a filing, a vote, a release, a payment, a launch, a publicat
 before qualifies only through a new dated action inside those 5 days, and then that action is the
 primary event. A repost date, an aggregator's date or a summary date never counts.
 
-- Tonight's `runs/<Alaska date>/selection.md` (Runner-up and Considered and set aside) and the
-  run's merged scout findings. Most set-aside stories were dropped for the deck's needs (visual
+- Tonight's selection.md (Runner-up and Considered and set aside) and the run's merged scout
+  findings: in PHASE 4.6 `$RUN/out/<date>/selection.md` and `$RUN/out/<date>/scouts/`, in the
+  PHASE 13.6 backstop `runs/<Alaska date>/selection.md`. Tonight's deck lead is told and is never a
+  velocity story. Most set-aside stories were dropped for the deck's needs (visual
   depth, an update too soon), not because they were not news. A story set aside for "no AI
   element" stays out.
 - `python3 scripts/coverage.py leads` for tracker leads nobody told yet, and the agency lane's
@@ -473,7 +479,8 @@ status, reconciliation, receipts), with these differences only.
   `python3 scripts/upload_post_rest.py read history --query page=1 --query limit=100` (and page 2
   when page 1 still reaches back inside 24 hours of the latest velocity slot) and
   `python3 scripts/upload_post_rest.py read scheduled`, then run
-  `python3 scripts/velocity.py x-room --history <page1> [--history <page2>] --scheduled <scheduled> --edition <n>`.
+  `python3 scripts/velocity.py x-room --history <page1> [--history <page2>] --scheduled <scheduled> --edition <n>`,
+  with `--reserve carousel` added in PHASE 4.6, before tonight's deck has scheduled its X post.
   It counts every `alaska_ai` X post, published and scheduled, in every rolling 24 hours that
   would hold the new one. With `room` true use the `slot` it names (its own or a later velocity
   slot) for the X manifest only. With `deferred` true every velocity slot is at the real cap, so the
@@ -513,7 +520,8 @@ status, reconciliation, receipts), with these differences only.
    Nothing excuses a missing edition. `--outcome partial` or `none` with a `--cause` writes down what
    was tried and exits 1, and `scripts/wrap_run.py` still refuses the night (exit 4) until all three
    are recorded.
-3. Commit `ledger/velocity.json` on `claude/velocity-<Alaska date>`, open a ready PR and merge it
+3. Commit `ledger/velocity.json` on `claude/velocity-<Alaska date>` (`git checkout -B` it, inside
+   PHASE 4.6's worktree too), open a ready PR and merge it
    once its checks pass (CLAUDE.md's merge policy). A red check this change didn't cause never
    holds the record.
 4. Add one line per edition to the Phase 14 summary: headline, format, and when it lands.
