@@ -1,17 +1,16 @@
 {
- "generated": "2026-12-10T06:01:30Z",
+ "generated": "2026-12-10T08:53:12Z",
  "for_date": "2026-12-09",
  "source": "Alaska State Legislature, BASIS (www.akleg.gov)",
- "sessions": {
-  "35": {
-   "state": "not-open",
-   "note": "BaoSystemFault Invalid Session Number."
-  }
- },
+ "sessions": {},
  "failed": [
   {
    "source": "basis bills 34",
-   "error": "CommunicationException (12/9/2026 9:06:13 PM) Contact System Admin at shay.wilson@akleg.gov"
+   "error": "HTTP Error 403: Forbidden"
+  },
+  {
+   "source": "basis bills 35",
+   "error": "HTTP Error 403: Forbidden"
   }
  ],
  "bills": [
