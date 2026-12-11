@@ -1,0 +1,14 @@
+{
+ "blocker": "upstream",
+ "reason": "CINGSA's public dashboard prints the injection Available Capacity cell as '0]' (a stray bracket in its own HTML), so injection_available_mcfd and the derived injection_in_progress_mcfd are unparseable. Storage is verified independently and published; the collector correctly keeps the two rates unavailable and exits 5, which fails the job by design. Read live at 2026-12-11T06:20Z: the cell still reads '0]'.",
+ "attempts": [
+  "Read the failed job log of run 48680771361: exit 5, storage verified, capacity fields unavailable",
+  "Fetched https://cingsa.com/operations/PublicDashBoard.html directly at 06:20Z and confirmed the Available Capacity cell reads '0]'",
+  "No correction inferred, per CLAUDE.md; next scheduled collection will recover on its own when CINGSA fixes the cell"
+ ],
+ "evidence_urls": [
+  "https://github.com/Talonsturgill/alaskaaicarousels/actions/runs/48680771361",
+  "https://cingsa.com/operations/PublicDashBoard.html"
+ ],
+ "audit_checked_utc": "2026-12-11T06:05:58Z"
+}

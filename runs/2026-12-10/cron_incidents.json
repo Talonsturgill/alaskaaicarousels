@@ -1,0 +1,20 @@
+[
+  {
+    "check_ids": [
+      "gaswatch.yml:completion",
+      "gaswatch.yml:steps"
+    ],
+    "audit_checked_utc": "2026-12-11T07:16:55.540494Z",
+    "blocker": "upstream",
+    "reason": "CINGSA's public dashboard prints the injection Available Capacity cell as '0]', so the collector keeps the capacity and injection rates unavailable and exits 5 by design. Storage is verified and published each run; only the two upstream fields are missing.",
+    "attempts": [
+      "Read the log of run 48731269735 (06:48Z): status 5, 'Storage verified independently; CINGSA capacity fields remain unavailable'",
+      "Confirmed the same cell on the live CINGSA dashboard at 06:20Z (see gaswatch_incident.json)",
+      "No value inferred or hand-typed; the next scheduled collection recovers when CINGSA fixes the cell"
+    ],
+    "evidence_urls": [
+      "https://github.com/Talonsturgill/alaskaaicarousels/actions/runs/48731269735",
+      "https://cingsa.com/operations/PublicDashBoard.html"
+    ]
+  }
+]

@@ -11,7 +11,7 @@
   "publisher": "Alaska AI",
   "spatial_coverage": "Alaska, United States",
   "temporal_coverage": "2022-02-02/2032-08-31",
-  "count": 45,
+  "count": 46,
   "fields": {
     "id": "Stable kebab-case identifier. Never reused, never renamed.",
     "url": "Canonical page for this decision on alaskaaihq.com.",
@@ -444,7 +444,7 @@
         }
       ],
       "first_seen": "2026-07-08",
-      "last_updated": "2026-12-06",
+      "last_updated": "2026-12-10",
       "history": [
         {
           "date": "2026-07-08",
@@ -629,6 +629,10 @@
         {
           "date": "2026-12-06",
           "note": "A Federal Register search today for Air Force documents naming Alaska published since December 2nd found none. Checked and unchanged."
+        },
+        {
+          "date": "2026-12-10",
+          "note": "A Federal Register search today for Alaska documents published December 7th to December 10th found none from the Air Force. Checked and unchanged."
         }
       ],
       "url": "https://alaskaaihq.com/docket/air-force-eul-ai-data-centers/"
@@ -1725,7 +1729,7 @@
         }
       ],
       "first_seen": "2026-07-17",
-      "last_updated": "2026-12-05",
+      "last_updated": "2026-12-10",
       "history": [
         {
           "date": "2026-07-17",
@@ -2002,6 +2006,10 @@
         {
           "date": "2026-12-05",
           "note": "The DNR notice for ADL 234762, read today, carries no new attachment or amendment since August 19th. Checked and unchanged."
+        },
+        {
+          "date": "2026-12-10",
+          "note": "The DNR notice for ADL 234762, read today, was last modified August 19th and posts no reconsideration decision and no new attachment. Checked and unchanged."
         }
       ],
       "url": "https://alaskaaihq.com/docket/aidea-houston-industrial-park/"
@@ -2241,7 +2249,7 @@
         }
       ],
       "first_seen": "2026-07-26",
-      "last_updated": "2026-12-05",
+      "last_updated": "2026-12-10",
       "history": [
         {
           "date": "2026-07-26",
@@ -2362,6 +2370,10 @@
         {
           "date": "2026-12-05",
           "note": "The White House pledge page, read today, lists 327 signatories and none is an Alaska utility. Checked and unchanged."
+        },
+        {
+          "date": "2026-12-10",
+          "note": "The White House pledge page, read today, lists 327 signatories and none is an Alaska utility. Checked and unchanged."
         }
       ],
       "url": "https://alaskaaihq.com/docket/ratepayer-protection-pledge-alaska-utilities/"
@@ -2395,7 +2407,7 @@
         }
       ],
       "first_seen": "2026-08-02",
-      "last_updated": "2026-12-05",
+      "last_updated": "2026-12-10",
       "history": [
         {
           "date": "2026-08-02",
@@ -2528,6 +2540,10 @@
         {
           "date": "2026-12-05",
           "note": "The state's online notice for RFP 2026-0200-0064, read today, still shows Amendment 1 and the August 28th due date, with no intent to award posted. Checked and unchanged."
+        },
+        {
+          "date": "2026-12-10",
+          "note": "The state's online notice for RFP 2026-0200-0064, read today, still shows Amendment 1 and the August 28th due date, with no intent to award posted. Checked and unchanged."
         }
       ],
       "url": "https://alaskaaihq.com/docket/alaska-statewide-transcription-rfp/"
@@ -2561,7 +2577,7 @@
         }
       ],
       "first_seen": "2026-08-02",
-      "last_updated": "2026-12-05",
+      "last_updated": "2026-12-10",
       "history": [
         {
           "date": "2026-08-02",
@@ -2694,6 +2710,10 @@
         {
           "date": "2026-12-05",
           "note": "The state's online notice for RFI 02-101-27, read today, still shows Amendment One as its latest change and lists no follow-on solicitation. Checked and unchanged."
+        },
+        {
+          "date": "2026-12-10",
+          "note": "The state's online notice for RFI 02-101-27, read today, still shows Amendment One as its latest change, last modified August 7th, and lists no follow-on solicitation. Checked and unchanged."
         }
       ],
       "url": "https://alaskaaihq.com/docket/dmv-automated-compliance-rfi/"
@@ -4012,7 +4032,7 @@
         }
       ],
       "first_seen": "2026-08-06",
-      "last_updated": "2026-12-07",
+      "last_updated": "2026-12-10",
       "history": [
         {
           "date": "2026-08-06",
@@ -4133,6 +4153,10 @@
         {
           "date": "2026-12-07",
           "note": "Searched the Federal Register today for Alaska documents published December 3rd to December 7th, 20 in all, and found no correction or extension to EPA's October 29th proposed approval, document 2026-22085. Comments remain due December 14th. Checked and unchanged."
+        },
+        {
+          "date": "2026-12-10",
+          "note": "A Federal Register search today for Alaska documents published December 7th to December 10th, 19 in all, found no correction or extension to EPA's October 29th proposed approval. Comments remain due December 14th. Checked and unchanged."
         }
       ],
       "url": "https://alaskaaihq.com/docket/aogcc-class-vi-carbon-storage/"
@@ -8033,6 +8057,49 @@
         }
       ],
       "url": "https://alaskaaihq.com/docket/hr-2347-senate-energy-bill-alaska-subsection/"
+    },
+    {
+      "id": "rca-chugach-lng-bru-dockets",
+      "title": "Chugach's LNG costs and Beluga River sale at the RCA",
+      "kind": "regulatory-docket",
+      "status": "open-for-comment",
+      "decider": "Regulatory Commission of Alaska",
+      "public_access": "open",
+      "access_note": "Public comments are open until 5 p.m. December 23rd. Reference U-26-030 or U-26-031 and say a copy was filed with Chugach.",
+      "summary": "Chugach Electric asks the commission to let it recover LNG import costs (U-26-030) and to sell its 66.67 percent Beluga River Unit interest to Hilcorp (U-26-031), and to keep parts of the deal confidential.",
+      "key_dates": [
+        {
+          "date": "2026-12-03",
+          "label": "Chugach files both petitions",
+          "kind": "milestone"
+        },
+        {
+          "date": "2026-12-23",
+          "label": "Public comments due by 5 p.m.",
+          "kind": "deadline"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=226151",
+          "outlet": "Regulatory Commission of Alaska, Alaska Online Public Notices",
+          "date": "2026-12-09"
+        },
+        {
+          "url": "https://www.chugachelectric.com/your-cooperative/news-community/news-releases/2026/12/3/chugach-signs-agreements-to-secure-future-natural-gas-supply",
+          "outlet": "Chugach Electric Association",
+          "date": "2026-12-03"
+        }
+      ],
+      "first_seen": "2026-12-10",
+      "last_updated": "2026-12-10",
+      "history": [
+        {
+          "date": "2026-12-10",
+          "note": "Tracked from the commission's December 9th notice, read today, which opens comment on both Chugach petitions until December 23rd. The agreements themselves were announced by Chugach on December 3rd."
+        }
+      ],
+      "url": "https://alaskaaihq.com/docket/rca-chugach-lng-bru-dockets/"
     }
   ]
 }
