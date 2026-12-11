@@ -1,6 +1,35 @@
 {
  "_about": "The weekly roundup lane's memory, written only by scripts/weekly_roundup.py. roundups lists every published weekly roundup, one per week, so a week is never posted twice. runs is the log a daily check reads.",
- "roundups": [],
+ "roundups": [
+  {
+   "edition_id": "2026-12-10-weekly",
+   "published": "2026-12-10",
+   "cover": "Alaska's 13th governor took office this week",
+   "summary": "Alaska's 13th governor took the oath, the RCA opened review of Chugach's Beluga River sale, and state and federal agencies put AI into their plans.",
+   "items": [
+    {
+     "lead_key": "news:kreiss-tomkins-sworn-in",
+     "headline": "Jonathan Kreiss-Tomkins took the oath as Alaska's 13th governor in Sitka.",
+     "source_url": "https://alaskapublic.org/news/politics/2026-12-07/gov-jonathan-kreiss-tomkins-takes-office-promising-today-we-are-changing-course"
+    },
+    {
+     "lead_key": "docket:rca-chugach-lng-bru-dockets",
+     "headline": "The RCA opened review of Chugach's sale of its 66.67% Beluga River share to Hilcorp.",
+     "source_url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=226151"
+    },
+    {
+     "lead_key": "deck:2026-12-08",
+     "headline": "Fisheries reviewers said 74% of 738 pollock camera drives from 2025 were checked.",
+     "source_url": "https://meetings.npfmc.org/CommentReview/DownloadFile?p=6ee41ecd-55d3-419c-9ef0-a03eb555596f.pdf&fileName=PPT%20B9%20PSMFC%20Update.pdf"
+    },
+    {
+     "lead_key": "agency:dotpf-dmio-annual-training-rfi",
+     "headline": "DOT&PF asked vendors about staff training and listed AI among the subjects.",
+     "source_url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=226120"
+    }
+   ]
+  }
+ ],
  "runs": [
   {
    "at": "2026-12-04T08:21:34Z",

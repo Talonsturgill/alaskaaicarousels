@@ -1,0 +1,50 @@
+{
+ "lines": [
+  "Four Alaska moves this week, starting with a new governor who campaigned on a data center pause.",
+  "But gas moved too, as regulators took comment on Chugach selling its Beluga River share to Hilcorp.",
+  "Still, last year's pollock camera video is seventy four percent reviewed, and managers list an AI project.",
+  "Now the transportation department asked vendors about staff training, and AI made the list.",
+  "So vendors answer by December eighteenth. Comments on the Chugach sale close December twenty third."
+ ],
+ "pause_before_s": [
+  0,
+  0.3,
+  0.3,
+  0.3,
+  0.7
+ ],
+ "pronunciations": {
+  "Kreiss-Tomkins": "KRICE TOM-kins",
+  "Hilcorp": "HILL-corp"
+ },
+ "voice": "Sulafat",
+ "hook_options": [
+  "Four Alaska moves this week, starting with a new governor who campaigned on a data center pause.",
+  "Four Alaska moves this week, and the first is a governor who campaigned on a data center pause.",
+  "Four Alaska moves this week, from a new governor's data center pledge to a gas sale."
+ ],
+ "hook_who": "new governor",
+ "hook_stake": "four Alaska moves",
+ "claim_map": {
+  "l1": [
+   "c1",
+   "c2"
+  ],
+  "l2": [
+   "c3",
+   "c4"
+  ],
+  "l3": [
+   "c5",
+   "c6"
+  ],
+  "l4": [
+   "c7"
+  ],
+  "l5": [
+   "c8",
+   "c4"
+  ]
+ },
+ "fact_check": {"by": "fact-checker", "lines_sha256": "984c916eafb96383f88068f59c3fb4d391a8a0c994f9982b6c7cc03226cee00e", "open_flags": []}
+}
