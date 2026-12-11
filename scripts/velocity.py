@@ -31,8 +31,8 @@ serves all three posts. This script is the part of the lane that has to be a gua
   owed       what tonight still owes. Exit 1 while any of the three editions is not recorded.
   ladder     the fallback ladder (owner, December 9th, 2026: no exit from the loop). Takes what just
              failed on an edition and prints the next step that still posts that story today:
-             rebuild after a first gate refusal, a photo post after a second one or after a
-             voice, render or build failure, and a later paced slot for a platform cap. Never stop.
+             rebuild after every gate refusal (the room's cap ships the best cut), a photo post only after a
+             dead voice or a render that breaks three times, a later paced slot for a platform cap. Never stop.
   defer      the next paced slot for one platform's copy when a real platform cap (X budget,
              YouTube daily limit, Instagram quota) refuses it now. The copy moves, never drops.
   log        one line per run in ledger/velocity.json, so the daily check can see every run. A
@@ -152,7 +152,13 @@ LADDER_EVENTS = {
     "photo_refused": "a gate refused the photo post's copy or image",
     "platform_cap": "a real platform cap refused one platform now (X budget, YouTube daily limit, "
                     "Instagram quota)",
+    "budget_spent": "reel_voice refused a paid take: the post's or the run's Gemini budget is spent",
 }
+# How many times a broken render or build is rebuilt before the photo post (owner, December 10th, 2026:
+# a refusal is never a reason to stop making the film; only a dead voice or a render that keeps
+# breaking is).
+REBUILDS = {"render_failed": 2, "build_missing": 2, "video_failed": 2}
+REVIEW_ROUNDS = 2       # AI tells reviews of one film; at the second, its open fails are recorded, not blocking
 PHOTO_FALLBACK = {"voice_failed": "no_voice", "render_failed": "render_failed",
                   "build_missing": "render_failed", "video_failed": "render_failed",
                   "gate_refused": "gate_refused"}
@@ -472,10 +478,24 @@ def next_step(event, history, platform=None):
                 "do": "fix the copy or image the gate named and post the photo again. The photo post "
                       "is the bottom rung and has no exit: its copy is text and its image is one "
                       "frame, both always fixable."}
-    if event == "gate_refused" and history.count("gate_refused") == 0:
+    if event == "gate_refused":
+        # Owner, December 10th, 2026: "the purpose of this automation is to make a damn video" and "Exiting
+        # the loops without success is not an option". A refusal is a fix list. The room's round cap (three
+        # for velocity) and its deadline release the best cut, so this loop always ends in a film.
         return {"step": "rebuild",
-                "do": "fix exactly what the gate refused and rebuild the film, then run the same "
-                      "gate again. A second refusal moves the story to a photo post."}
+                "do": "fix exactly what the gate refused and rebuild the film, then run the same gate again. "
+                      "Never a photo post for a refusal: the room's round cap and its deadline release the "
+                      "best cut, and the AI tells review records its open items at its second round."}
+    if event == "budget_spent":
+        return {"step": "keep_voice",
+                "do": "the Gemini budget is spent: put narration.json back to the locked lines (their takes "
+                      "are cached and cost nothing) and fix the picture instead. The room locks what it has "
+                      "and scores the rest. Never a photo post for a spent budget."}
+    if event in REBUILDS and history.count(event) < REBUILDS[event]:
+        return {"step": "rebuild",
+                "do": "render again: reinstall the kit (video_kit.py install keeps every custom shot), "
+                      "render stills of the failing frames first, then the film with --concurrency 2. "
+                      f"After {REBUILDS[event]} rebuilds of one break the story posts as a photo post."}
     fallback = PHOTO_FALLBACK[event]
     return {"step": "photo_post", "fallback": fallback,
             "do": f"post this story today as a photo post: one strong image drawn for the story (a "
@@ -654,12 +674,19 @@ def quality_problems(post):
             readable = True
         except (OSError, ValueError) as exc:
             errs.append(f"film_review {review} unreadable ({exc.__class__.__name__})")
+    rounds = 0
+    if readable:
+        try:
+            rounds = int(json.loads(path.read_text()).get("rounds") or 1)
+        except (OSError, ValueError, TypeError):
+            rounds = 1
     if readable:
         for key in AI_TELLS:
             val = str(checks.get(key, "")).strip().lower()
             if val == "n/a" and (fmt != "art" or key not in STILL_NA):
                 errs.append(f"film_review {key} can't be n/a on a {fmt}")
-            elif val not in REVIEW_OK:
+            elif val not in REVIEW_OK and not (rounds >= REVIEW_ROUNDS and val == "fail"):
+                # A film reviewed twice posts with its open items recorded, never stuck after publishing.
                 errs.append(f"film_review {key} is {val or 'missing'}: {AI_TELLS[key]}")
     rb = post.get("readback") or {}
     missing = [p for p in post.get("platforms", []) if str(rb.get(p, "")).lower() != "ok"]
@@ -939,25 +966,33 @@ def self_test():
        "a logged cause leaves all three editions owed")
     hist = []
     steps = []
-    for ev in ("gate_refused", "gate_refused"):
+    for ev in ("gate_refused",) * 6:
         steps.append(next_step(ev, hist))
         hist.append(ev)
-    ok(steps[0]["step"] == "rebuild" and steps[1]["step"] == "photo_post"
-       and steps[1]["fallback"] == "gate_refused", "first gate refusal rebuilds, the second posts a photo")
-    for ev, fb in (("voice_failed", "no_voice"), ("render_failed", "render_failed"),
-                   ("build_missing", "render_failed"), ("video_failed", "render_failed")):
-        st = next_step(ev, [])
-        ok(st["step"] == "photo_post" and st["fallback"] == fb, f"{ev} posts the story as a photo ({fb})")
+    ok(all(st_["step"] == "rebuild" for st_ in steps),
+       "a gate refusal always rebuilds the film, never a photo (the room's cap releases the best cut)")
+    ok(next_step("voice_failed", [])["fallback"] == "no_voice", "a dead voice posts the story as a photo (no_voice)")
+    for ev in ("render_failed", "build_missing", "video_failed"):
+        h_ = []
+        got = []
+        for _ in range(3):
+            got.append(next_step(ev, h_))
+            h_.append(ev)
+        ok([g["step"] for g in got] == ["rebuild", "rebuild", "photo_post"] and got[2]["fallback"] == "render_failed",
+           f"{ev} rebuilds twice, then posts the story as a photo")
+    ok(next_step("budget_spent", ["budget_spent"])["step"] == "keep_voice",
+       "a spent Gemini budget keeps the locked voice, never a photo")
     ok(next_step("platform_cap", [], "youtube")["step"] == "defer_platform", "a platform cap defers that copy")
     ok(next_step("story_failed", [])["step"] == "replace_story", "a failed story is replaced, not skipped")
     ok(next_step("photo_refused", [])["step"] == "fix_photo", "the photo rung fixes and posts, no exit")
     every = [next_step(ev, [], "x")["step"] for ev in LADDER_EVENTS]
     ok(not any(w in " ".join(every) for w in ("stop", "hold", "skip", "none")), "no rung is stop, hold or skip")
     lad = Path(tempfile.mkdtemp()) / "ladder.json"
-    ladder("2026-12-06-velocity-2", "gate_refused", "motion_check 3 compositions", path=lad)
-    second = ladder("2026-12-06-velocity-2", "gate_refused", "motion_check again", path=lad)
-    ok(second["step"] == "photo_post" and len(json.loads(lad.read_text())["events"]) == 2,
-       "the ladder file remembers the first refusal across calls")
+    ladder("2026-12-06-velocity-2", "render_failed", "remotion crashed", path=lad)
+    ladder("2026-12-06-velocity-2", "render_failed", "remotion crashed again", path=lad)
+    third = ladder("2026-12-06-velocity-2", "render_failed", "and again", path=lad)
+    ok(third["step"] == "photo_post" and len(json.loads(lad.read_text())["events"]) == 3,
+       "the ladder file remembers earlier breaks across calls")
     cap = defer("youtube", 2, datetime(2026, 12, 7, 18, 0, tzinfo=timezone.utc), now=night)
     at = parse_time(cap["not_before"])
     ok(at >= datetime(2026, 12, 7, 18, 0, tzinfo=timezone.utc) and pw.to_local(at).strftime("%H:%M") == "11:45",
@@ -1091,6 +1126,12 @@ def main(argv=None):
         probs, seen = [], {}
         for f in a.files:
             text = Path(f).read_text()
+            stem = Path(f).stem
+            if stem.endswith(("_comment", "_title")):
+                # A first comment or a title is not a post: it keeps the owner's word rules but not the
+                # LinkedIn depth rule (December 10th, 2026: linkedin_comment.txt failed as a short post).
+                probs += copy_problems(text, f)
+                continue
             probs += copy_problems(text, f) + depth_problems(f, text)
             key = re.sub(r"\s+", " ", text).strip().lower()
             if key and key in seen:
