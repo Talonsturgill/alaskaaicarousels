@@ -1210,6 +1210,10 @@ def film_main(a) -> int:
     plan = reel_voice.load(a.copy, None, n)
     try:
         voice = reel_voice.voice_all(plan)
+    except reel_voice.BudgetSpent as e:
+        print(f"deck_reel: GEMINI BUDGET SPENT ({e}). Put narration.json back to the locked lines (cached, free) "
+              "and run again; ladder event budget_spent. Never a photo post for this.", file=sys.stderr)
+        return reel_voice.BUDGET_EXIT
     except reel_voice.VoiceUnavailable as e:
         print(f"deck_reel: NO VOICE ({e}). No film was made; every video has the voice.", file=sys.stderr)
         return NO_VOICE_EXIT

@@ -407,6 +407,10 @@ def prep(plan_path: Path, kit_path: Path | None, copy: Path, out: Path) -> dict:
     vplan = reel_voice.load(copy, None, n)
     try:
         takes = reel_voice.voice_all(vplan)
+    except reel_voice.BudgetSpent as e:
+        print(f"video_kit: GEMINI BUDGET SPENT ({e}). Put narration.json back to the locked lines (cached, free); "
+              "ladder event budget_spent.", file=sys.stderr)
+        raise SystemExit(reel_voice.BUDGET_EXIT)
     except reel_voice.VoiceUnavailable as e:
         print(f"video_kit: NO VOICE ({e}). Nothing to time the film to.", file=sys.stderr)
         raise SystemExit(NO_VOICE_EXIT)

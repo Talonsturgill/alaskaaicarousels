@@ -483,6 +483,10 @@ def submit_animatic(state: dict, video: Path, stem: Path | None = None, root=Non
     rec = {"video": str(video), "sha256": sha256_file(video), "sound": s, "motion_info": m, "duration_s": dur}
     (d / "animatic.json").write_text(json.dumps(rec, indent=1) + "\n")
     pf = checks.get("preflight")
+    still = [f"motion: {x}" for x in (m or {}).get("failures") or []]
+    if still and state.get("lane") in PREFLIGHT_LANES:
+        # A picture the final mix's motion check would refuse is caught here, where fixing it costs nothing.
+        errs += still
     if pf and state.get("lane") in PREFLIGHT_LANES and not errs:
         timing = timing_of(state, root)
         narration = json.loads((d / "narration.json").read_text()) if (d / "narration.json").is_file() else None
@@ -499,6 +503,13 @@ def submit_animatic(state: dict, video: Path, stem: Path | None = None, root=Non
             errs.append(f"preflight: the film scores {r.get('estimate')} on what a machine can measure (bar "
                         f"{r.get('bar')}); the room sees only films that clear it. Fix and measure again:")
             errs += [f"  {x}" for x in (r.get("hard") or []) + (r.get("fixes") or [])]
+    if errs and still and state.get("lane") in PREFLIGHT_LANES and not [e for e in errs if not e.startswith("motion")]:
+        tries = state.get("preflight_refusals", 0)
+        if tries >= PREFLIGHT_TRIES:
+            log(state, "motion below the film rules, room takes it", tries=tries)
+            errs = []
+        else:
+            state["preflight_refusals"] = tries + 1
     if errs:
         log(state, "animatic refused", failures=errs)
         return errs
@@ -917,7 +928,7 @@ def cut(edition: str, video: Path, score: dict | None, stem: Path | None = None,
     else:
         log(state, "cut failed", route=earliest, fixes=len(fixes))
     result["next"] = state["round"]
-    (d / "notes" / f"cut-{result['cut_round']}.json").write_text(json.dumps(result, indent=1) + "\n")
+    (d / "notes").mkdir(parents=True, exist_ok=True) or (d / "notes" / f"cut-{result['cut_round']}.json").write_text(json.dumps(result, indent=1) + "\n")
     save(state, root)
     return result
 
@@ -958,7 +969,7 @@ def _release_at_cap(state: dict, result: dict, edition: str, d: Path, root=None,
                                                    "voice_only": best.get("voice_only"), "voice_only_sha256": vo,
                                                    "total": best.get("total"), "hard_fails": best.get("hard_fails") or []},
                   next="passed")
-    (d / "notes" / f"cut-{result['cut_round']}.json").write_text(json.dumps(result, indent=1) + "\n")
+    (d / "notes").mkdir(parents=True, exist_ok=True) or (d / "notes" / f"cut-{result['cut_round']}.json").write_text(json.dumps(result, indent=1) + "\n")
     save(state, root)
     _index(digest, d / "state.json", edition, index)
     if vo:

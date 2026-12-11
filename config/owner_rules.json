@@ -368,6 +368,21 @@
     "scripts/velocity.py x_room reserve (the deck's X window is counted before the deck schedules it)"
    ],
    "test": "test_velocity_before_film"
+  },
+  {
+   "id": "video-is-done",
+   "date": "2026-12-10",
+   "words": "the purpose of this automation is to make a damn video ... The definition of done is amazing videos, nothing less. ... there is no excuse for failure ... The most important thing is outputting a video and not wasting my money ... no runaway loops ... Exiting the loops without success is not an option here.",
+   "basis": "After the first standalone Alaska Velocity night every film failed the director's room and all three stories posted as stills, while the run paid for 96 Gemini voice takes for films that needed about 18. The owner asked for every reason given that night to be resolved in the automation: the kit now mixes the plan's sound effects (scripts/sfx_kit.py), cuts on the music (deck_reel.py --music-plan, video_kit.py music, scene_plan.py snap), gives the payoff line its pause (narration.json pause_before_s), the room takes a new voice without burning a judge round (director_room.py revoice) and re-measures a changed plan's animatic, a film must clear scripts/film_preflight.py (92 on everything a machine can measure) before reviewers see it, a gate refusal never becomes a still (the room's three-round cap and three-hour deadline release the best cut), and Gemini takes are capped at 18 a post and 60 a run with a spent budget keeping the locked voice instead of stopping the film.",
+   "failure": "December 10th, 2026 standalone velocity run: three stills, 96 paid Gemini takes, room deadlocks on a voice it could not re-take",
+   "check": [
+    "scripts/film_preflight.py (director_room.py submit animatic refuses a velocity film under 92, at most three times)",
+    "scripts/director_room.py revoice, round_cap (velocity 3), deadline_utc, can_revoice and the budget-aware escalate",
+    "scripts/reel_voice.py TAKES_PER_POST, TAKES_PER_RUN, BudgetSpent (exit 5)",
+    "scripts/velocity.py next_step (gate_refused always rebuilds, budget_spent keeps the voice)",
+    "tests/test_velocity_no_exit.py (512 simulated bad-luck runs all end in a postable film)"
+   ],
+   "test": "test_video_is_done"
   }
  ]
 }

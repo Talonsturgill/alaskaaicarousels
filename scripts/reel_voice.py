@@ -55,6 +55,7 @@ import base64
 import hashlib
 import io
 import json
+import tempfile
 import os
 import re
 import ssl
@@ -138,6 +139,14 @@ BANNED_PUNCT = re.compile(r"[—–:;]|(?<=\s)-(?=\s)|--")
 
 class VoiceUnavailable(Exception):
     """No key, or every model failed. No Reel renders; the photo slides post and the reason is logged."""
+
+
+class BudgetSpent(VoiceUnavailable):
+    """THE GEMINI BUDGET refused a new paid take. Not a dead voice: the film keeps its locked lines,
+    whose takes are cached, and the ladder's budget_spent step says so (exit BUDGET_EXIT)."""
+
+
+BUDGET_EXIT = 5
 
 
 def words(text: str) -> int:
@@ -544,7 +553,7 @@ def take(line: str, extra: dict, voice: str, cache: Path = CACHE) -> tuple[Path,
             tries += 1
             over = budget_problem()
             if over:
-                raise VoiceUnavailable(over)
+                raise BudgetSpent(over)
             charge()
             try:
                 raw = synth_once(prompt, model, voice)
@@ -717,6 +726,24 @@ def selftest() -> int:
         results.append((False, "a VIDEO response modality is refused before any request"))
     except paid_outputs.Refused:
         results.append((True, "a VIDEO response modality is refused before any request"))
+    # THE GEMINI BUDGET: paid takes are counted per post and per run and refused past the caps.
+    global budget_path
+    real_budget = budget_path
+    with tempfile.TemporaryDirectory() as bd:
+        budget_path = lambda: Path(bd) / "voice_budget.json"
+        try:
+            ok0 = budget_problem("2026-12-11-velocity-1") is None
+            for _ in range(TAKES_PER_POST):
+                charge("2026-12-11-velocity-1")
+            post_full = budget_problem("2026-12-11-velocity-1")
+            other_ok = budget_problem("2026-12-11-velocity-2") is None
+            for _ in range(TAKES_PER_RUN):
+                charge("2026-12-11-velocity-3")
+            run_full = budget_problem("2026-12-11-velocity-2")
+            results.append((ok0 and bool(post_full) and "cached" in post_full and other_ok and bool(run_full),
+                            f"Gemini takes are capped at {TAKES_PER_POST} a post and {TAKES_PER_RUN} a run"))
+        finally:
+            budget_path = real_budget
     for ok, line in results:
         print(f"  {'ok' if ok else 'FAIL'}   {line}")
     good = all(ok for ok, _ in results)

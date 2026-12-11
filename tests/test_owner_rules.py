@@ -28,6 +28,7 @@ from unittest import mock
 
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / "scripts"))
+sys.path.insert(0, str(REPO / "tests"))
 
 import numpy as np  # noqa: E402
 
@@ -153,9 +154,9 @@ class Fakes:
           "transcript": lambda v, d: (" ".join(scene_plan.TEST_NARRATION["lines"]), "test")}
 
 
-def room_to_render(root: Path, edition: str) -> dict:
+def room_to_render(root: Path, edition: str, lane: str = "velocity") -> dict:
     """Drive one edition through the room to an approved plan, as the agents would."""
-    st = director_room.init(edition, "velocity", root)
+    st = director_room.init(edition, lane, root)
     brief = {"proposition": "A deck camera now counts the catch.", "viewer": "Alaskans on Instagram",
              "payoff_frame": "Two tallies side by side.", "mandatories": [], "target_runtime_s": 20,
              "claims": [{"id": "c1", "text": "90,000 tons", "source_url": "https://example.org/a",
@@ -169,7 +170,8 @@ def room_to_render(root: Path, edition: str) -> dict:
     lines = scene_plan.TEST_NARRATION["lines"]
     nar = dict(scene_plan.TEST_NARRATION, hook_options=[lines[0], "Ninety thousand tons a season.",
                                                         "Ninety thousand tons, one deck camera."],
-               hook_who="salmon", hook_stake="ninety thousand tons")
+               hook_who="salmon", hook_stake="ninety thousand tons",
+               fact_check={"by": "fact-checker", "lines_sha256": scene_plan.sha_of(lines)})
     assert not director_room.submit_voice(st, nar, scene_plan.TEST_TAKES, root=root)
     plan = scene_plan.example(director_room.timing_of(st, root))
     assert not director_room.submit_plan(st, plan, root)
@@ -295,7 +297,7 @@ class OwnerRules(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             root, index = Path(d) / "out", Path(d) / "index.json"
             ed = "2026-12-09-loop"
-            room_to_render(root, ed)
+            room_to_render(root, ed, "film")           # the five-round lanes; velocity caps at three
             film = Path(d) / "film.mp4"
             buried = dict(Fakes.ok, sound=lambda v, stem=None, voice_only=False: {
                 "failures": ["the voice sits 28.0 dB over the music while it speaks (9 to 20): the music is buried"]})
@@ -340,7 +342,7 @@ class OwnerRules(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             root, index = Path(d) / "out", Path(d) / "index.json"
             ed = "2026-12-09-cap"
-            room_to_render(root, ed)                       # review round 1, the plan passed
+            room_to_render(root, ed, "film")               # review round 1, the plan passed (a five-round lane)
             low = director_room._good_score("cut")
             for k in ("hook_test", "pairs_mean", "adds_beyond_words"):
                 low["items"][k] = {"pass": False, "evidence": "s1-a"}
@@ -577,11 +579,12 @@ class OwnerRules(unittest.TestCase):
         self.assertIsNone(wrap_run.velocity_gate("2026-12-09", f.name))
         # Every failure has a next step that still posts the story today.
         self.assertEqual(velocity.next_step("gate_refused", [])["step"], "rebuild")
-        self.assertEqual(velocity.next_step("gate_refused", ["gate_refused"])["step"], "photo_post")
+        # A refusal is never a photo post (owner, December 10th, 2026): the room's cap ships the best cut.
+        self.assertEqual(velocity.next_step("gate_refused", ["gate_refused"] * 4)["step"], "rebuild")
         self.assertEqual(velocity.next_step("voice_failed", [])["fallback"], "no_voice")
         for event in velocity.LADDER_EVENTS:
             self.assertIn(velocity.next_step(event, [], "x")["step"],
-                          {"rebuild", "photo_post", "defer_platform", "replace_story", "fix_photo"})
+                          {"rebuild", "photo_post", "defer_platform", "replace_story", "fix_photo", "keep_voice"})
         # The December 8th X copy blocked at 10 of 10 now moves to a later online time.
         base = datetime(2026, 12, 6, 6, 5, tzinfo=timezone.utc)
         full = [{"profile_username": "alaska_ai", "platforms": ["x"],
@@ -660,6 +663,31 @@ class OwnerRules(unittest.TestCase):
         free = velocity.x_room([], [], 1, now=base)
         held = velocity.x_room([], [], 1, now=base, reserve=("carousel",))
         self.assertEqual(held["counted"], free["counted"] + 1)
+
+    def test_video_is_done(self):
+        # December 10th, 2026: every bad-luck path of a velocity film ends in a film that can post, inside
+        # the review cap and the Gemini budget, and no refusal becomes a still.
+        import test_velocity_no_exit as sim
+        real_left = director_room.voice_budget_left
+        try:
+            for combo in ((True, True, True, 0, False, True, True, True), (True, True, False, 40, True, True, False, False),
+                          (False, False, False, None, False, False, False, False)):
+                judge, cutf, pre, bud, late, revo, slow, mot = combo
+                with tempfile.TemporaryDirectory() as d:
+                    res = sim.run_film(Path(d), judge_fails=judge, cut_fails=cutf, preflight_fails=pre, budget_left=bud,
+                                       deadline_passed=late, notes_want_revoice=revo, slow_takes=slow, motion_fails=mot)
+                self.assertEqual(res["round"], "passed", combo)
+                self.assertTrue(res["video"], combo)
+        finally:
+            director_room.voice_budget_left = real_left
+        self.assertEqual(director_room.ROUND_CAPS.get("velocity"), 3)
+        self.assertEqual(velocity.next_step("gate_refused", ["gate_refused"] * 5)["step"], "rebuild")
+        self.assertEqual(velocity.next_step("budget_spent", [])["step"], "keep_voice")
+        import reel_voice
+        self.assertLessEqual(reel_voice.TAKES_PER_POST, 18)
+        self.assertTrue(issubclass(reel_voice.BudgetSpent, reel_voice.VoiceUnavailable))
+        import film_preflight
+        self.assertGreaterEqual(film_preflight.PREFLIGHT_BAR, 85)
 
     def test_maps_geographically_correct(self):
         # The replay: a map put Nikiski on the west shore of Cook Inlet. GNIS puts it on the east
