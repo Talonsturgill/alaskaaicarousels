@@ -151,6 +151,25 @@ def _take_words(line: str, start: float, seconds: float, whisper: list | None) -
     return out
 
 
+PAUSE_MAX_S = 1.2        # a held breath longer than this is dead air (A12)
+
+
+def pause_before(narration: dict, i: int) -> float:
+    """narration.json pause_before_s: the silence before line i (a list, one per line, or {"<i>": s}).
+    The payoff line takes a longer breath than the 0.3s between the others (owner, December 10th, 2026:
+    every film lost pace_pause because the lock forced the same gap everywhere)."""
+    p = narration.get("pause_before_s")
+    v = None
+    if isinstance(p, list) and i < len(p):
+        v = p[i]
+    elif isinstance(p, dict):
+        v = p.get(str(i), p.get(i))
+    try:
+        return min(max(float(v), 0.0), PAUSE_MAX_S) if v is not None else 0.0
+    except (TypeError, ValueError):
+        return 0.0
+
+
 def lock_voice(narration: dict, takes: dict, words: list | None = None,
                lead_s: float = LEAD_S, gap_s: float = GAP_S, locked_utc: str | None = None) -> dict:
     """voice_timing.json from narration.json and the takes result.json."""
@@ -178,10 +197,13 @@ def lock_voice(narration: dict, takes: dict, words: list | None = None,
         out_lines.append({"index": i, "text": line, "start_s": ws[0]["start_s"], "end_s": ws[-1]["end_s"],
                           "take": take.get("file"), "seconds": secs})
         t = t + secs + gap_s
+        if i + 1 < len(lines):
+            t += max(0.0, pause_before(narration, i + 1) - gap_s)
     if not out_words:
         raise ValueError("the narration has no spoken words")
     body = {"voice": takes.get("voice") or narration.get("voice") or "Sulafat",
             "narration_sha256": sha_of(lines),
+            "pauses": [round(pause_before(narration, i), 3) for i in range(len(lines))],
             "takes_sha256": sha_of([[x.get("line"), x.get("file"), x.get("seconds"), x.get("model")] for x in tk]),
             "lead_s": lead_s, "gap_s": gap_s,
             "method": "whisper" if words else "syllable_estimate",
@@ -266,7 +288,10 @@ SCHEMA = {
             {"beat_id": STR, "summary": STR, "link_to_next": {"type": ["string", "null"]},
              "lines": {"type": "array", "minItems": 1, "items": LINE}})},
         "music": _obj({"track_id": STR, "in_at_frame": {"type": "integer"}, "ending": STR,
-                       "edits_on_downbeats": {"type": "boolean"}}, {"bpm": NUM}),
+                       "edits_on_downbeats": {"type": "boolean"}},
+                      {"bpm": NUM, "skip_s": NUM, "real_ending": {"type": "boolean"}, "title": {"type": "string"},
+                       "beats": {"type": "array", "items": {"type": "number"}},
+                       "downbeats": {"type": "array", "items": {"type": "number"}}}),
         "ending": _obj({"last_line_id": STR, "loops_to_frame_0": STR}),
         "length_s": {"type": "number", "exclusiveMinimum": 0},
     }, {"planned_utc": {"type": "string"}, "notes": {"type": "string"}}),
@@ -662,6 +687,13 @@ def validate(plan: dict, timing: dict | None) -> Report:
         rep.fail("A9", "music.ending", "the last two seconds hold the track's real ending, never a fade")
     if music.get("edits_on_downbeats") is False:
         rep.note("A8", "music", "music edits not on downbeats")
+    grid = [float(x) for x in (music.get("beats") or music.get("downbeats") or []) if isinstance(x, (int, float))]
+    if music.get("edits_on_downbeats") is True and grid and len(pairs) > 1:
+        cuts = [float(s.get("start_s") or 0) for _, s in pairs[1:]]
+        on = [c for c in cuts if min(abs(c - b) for b in grid) <= 2 * frame + 1e-6]
+        if len(on) * 2 < len(cuts):
+            rep.note("A8", "music", f"edits_on_downbeats says true but {len(on)} of {len(cuts)} cuts sit on a beat "
+                     "(run scene_plan.py snap)")
     if pairs:
         first = pairs[0][1]
         if OPEN_BAD.search(str(first.get("what_the_viewer_sees", ""))) or \
@@ -768,6 +800,72 @@ def validate(plan: dict, timing: dict | None) -> Report:
     if not any(s.get("hold") for _, s in pairs):
         rep.note("R3", "shots", "no named payoff hold")
     return rep
+
+
+# ------------------------------------------------------------------------------------- snap
+
+SNAP_MAX_S = 0.25        # a cut moves at most this far to meet the music (the J and L allowance)
+MIN_SHOT_S = 0.5
+
+
+def snap(plan: dict, timing: dict | None) -> tuple[dict, dict]:
+    """Move each cut onto the nearest downbeat (or beat) of plan.music within SNAP_MAX_S, keeping every
+    shot at least MIN_SHOT_S long and every action peak inside its shot; a move that adds a hard fail
+    is undone. Returns (plan, report). Owner, December 10th, 2026: films lost downbeats_real_ending
+    every night because nothing put the cuts on the music."""
+    p = copy.deepcopy(plan)
+    music = p.get("music") or {}
+    downs = sorted(float(x) for x in music.get("downbeats") or [])
+    beats = sorted(float(x) for x in music.get("beats") or []) or downs
+    pairs = shots_of(p)
+    base_hard = set(validate(p, timing).hard)
+    moved, kept = [], []
+    for k in range(1, len(pairs)):
+        prev, cur = pairs[k - 1][1], pairs[k][1]
+        cut = float(cur["start_s"])
+        cands = [b for b in downs if abs(b - cut) <= SNAP_MAX_S] or [b for b in beats if abs(b - cut) <= SNAP_MAX_S * 0.6]
+        if not cands:
+            kept.append(cut)
+            continue
+        new = min(cands, key=lambda b: abs(b - cut))
+        if abs(new - cut) < 1e-3:
+            moved.append((cut, new))
+            continue
+        end = float(cur["start_s"]) + float(cur["duration_s"])
+        pstart = float(prev["start_s"])
+        if new - pstart < MIN_SHOT_S or end - new < MIN_SHOT_S:
+            kept.append(cut)
+            continue
+        peaks_prev = [t for t in _peaks(prev)]
+        peaks_cur = [t for t in _peaks(cur)]
+        if any(t >= new for t in peaks_prev) or any(t < new for t in peaks_cur):
+            kept.append(cut)
+            continue
+        save = (prev["duration_s"], cur["start_s"], cur["duration_s"])
+        prev["duration_s"] = round(new - pstart, 3)
+        cur["start_s"] = round(new, 3)
+        cur["duration_s"] = round(end - new, 3)
+        if set(validate(p, timing).hard) - base_hard:
+            prev["duration_s"], cur["start_s"], cur["duration_s"] = save
+            kept.append(cut)
+        else:
+            moved.append((cut, new))
+    total = len(pairs) - 1
+    music["edits_on_downbeats"] = bool(total) and len(moved) * 2 >= total
+    p["music"] = music
+    return p, {"cuts": total, "on_beat": len(moved), "left": kept,
+               "edits_on_downbeats": music.get("edits_on_downbeats")}
+
+
+def _peaks(shot: dict) -> list[float]:
+    out = []
+    a = shot.get("action") or {}
+    if isinstance(a.get("peak_s"), (int, float)):
+        out.append(float(a["peak_s"]))
+    for c in shot.get("characters") or []:
+        if isinstance(c.get("peak_s"), (int, float)):
+            out.append(float(c["peak_s"]))
+    return out
 
 
 # ---------------------------------------------------------------------------------- self-test
@@ -879,6 +977,20 @@ def self_test() -> int:
     expect(timing_ok(timing) and timing["words"][0]["start_s"] == LEAD_S and len(timing["words"]) == 14,
            "the voice locks to 14 timed words with a stable sha")
     plan = example(timing)
+    paused = lock_voice(dict(TEST_NARRATION, pause_before_s=[0, 0.7]), TEST_TAKES, locked_utc="2026-12-09T00:00:00Z")
+    gap = paused["lines"][1]["start_s"] - paused["lines"][0]["end_s"]
+    expect(abs(gap - 0.7) < 0.02 and paused["pauses"] == [0.0, 0.7],
+           f"pause_before_s gives the payoff line a 0.7s breath ({gap:.3f}s)")
+    sp = copy.deepcopy(plan)
+    cut1 = float(shots_of(sp)[1][1]["start_s"])
+    sp["music"].update(beats=[cut1 - 0.1], downbeats=[cut1 - 0.1], edits_on_downbeats=False)
+    snapped, srep = snap(sp, timing)
+    expect(srep["on_beat"] == 1 and abs(float(shots_of(snapped)[1][1]["start_s"]) - (cut1 - 0.1)) < 1e-6,
+           "snap moves a cut onto a downbeat 0.1s away")
+    sp["music"].update(beats=[cut1 + 0.1], downbeats=[cut1 + 0.1])
+    _, srep2 = snap(sp, timing)
+    expect(srep2["on_beat"] == 0 and srep2["edits_on_downbeats"] is False,
+           "snap never moves a cut past the next shot's action peak, and says the edits are not on the beat")
     r = validate(plan, timing)
     expect(r.ok, "the example plan passes" + ("" if r.ok else ": " + "; ".join(r.hard)))
 
@@ -1007,6 +1119,10 @@ def main(argv=None) -> int:
     va.add_argument("plan", type=Path)
     va.add_argument("--voice", type=Path, nargs="+", required=True)
     va.add_argument("--json", action="store_true")
+    sn = sub.add_parser("snap", help="move cuts onto the plan's music beats (after video_kit.py music)")
+    sn.add_argument("plan", type=Path)
+    sn.add_argument("--voice", type=Path, nargs="+", required=True)
+    sn.add_argument("--out", type=Path)
     sc = sub.add_parser("schema")
     sc.add_argument("--write", action="store_true")
     a = ap.parse_args(argv)
@@ -1036,6 +1152,11 @@ def main(argv=None) -> int:
     except (OSError, ValueError) as exc:
         print(f"scene_plan validate: {exc}", file=sys.stderr)
         return 2
+    if a.cmd == "snap":
+        snapped, report = snap(plan, timing)
+        (a.out or a.plan).write_text(json.dumps(snapped, indent=1) + "\n")
+        print(json.dumps(report))
+        return 0
     rep = validate(plan, timing)
     if a.json:
         print(json.dumps(rep.as_dict(), indent=1))

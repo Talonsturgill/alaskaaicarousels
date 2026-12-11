@@ -407,6 +407,10 @@ def prep(plan_path: Path, kit_path: Path | None, copy: Path, out: Path) -> dict:
     vplan = reel_voice.load(copy, None, n)
     try:
         takes = reel_voice.voice_all(vplan)
+    except reel_voice.BudgetSpent as e:
+        print(f"video_kit: GEMINI BUDGET SPENT ({e}). Put narration.json back to the locked lines (cached, free); "
+              "ladder event budget_spent.", file=sys.stderr)
+        raise SystemExit(reel_voice.BUDGET_EXIT)
     except reel_voice.VoiceUnavailable as e:
         print(f"video_kit: NO VOICE ({e}). Nothing to time the film to.", file=sys.stderr)
         raise SystemExit(NO_VOICE_EXIT)
@@ -467,10 +471,21 @@ def install(engine: Path, custom: Path | None = None) -> Path:
     if not (src / "lib" / "lighting.tsx").is_file():
         raise SystemExit(f"video_kit: {engine} is not the video-engine (no src/lib/lighting.tsx)")
     dst = src / "kit"
+    # Every edition's custom shot files survive a reinstall: three producers share one engine on a
+    # velocity night, and a wipe of src/kit deleted the others' scenes (December 10th, 2026).
+    keep = {}
+    if (dst / "custom").is_dir():
+        keep = {f.name: f.read_bytes() for f in (dst / "custom").iterdir()
+                if f.is_file() and f.name != "index.ts" and not (KIT / "src" / "custom" / f.name).exists()}
     if dst.exists():
         shutil.rmtree(dst)
     shutil.copytree(KIT / "src", dst)
+    for name, data in keep.items():
+        (dst / "custom" / name).write_bytes(data)
     if custom:
+        for f in custom.glob("*.ts"):
+            if f.name != "index.ts":
+                shutil.copy2(f, dst / "custom" / f.name)
         for f in custom.glob("*.tsx"):
             shutil.copy2(f, dst / "custom" / f.name)
     (dst / "custom" / "index.ts").write_text(custom_index(dst / "custom"))
@@ -519,14 +534,51 @@ def render(engine: Path, film: Path, out: Path, concurrency: int = 4) -> Path:
 
 def voice(film: Path, silent: Path, copy: Path, out: Path, lane: str, edition: str, no_log: bool, square: Path | None) -> int:
     data = json.loads(film.read_text())
-    starts = ",".join(f"{s:.2f}" for s in data["starts"])
+    starts = ",".join(f"{s:.3f}" for s in data["starts"])
     cmd = [sys.executable, str(REPO / "scripts" / "deck_reel.py"), "--film", str(silent), "--starts", starts,
            "--copy", str(copy), "--out", str(out), "--lane", lane, "--edition", edition]
+    import sfx_kit
+    events = sfx_kit.events_from_plan(data.get("plan") or {})
+    if events:
+        fx = Path(str(out) + ".sfx.json")
+        fx.write_text(json.dumps(events, indent=1))
+        cmd += ["--sfx", str(fx)]
     if no_log:
         cmd.append("--no-log")
     if square:
         cmd += ["--square-out", str(square)]
     return subprocess.run(cmd).returncode
+
+
+def music(plan_path: Path, edition: str, lane: str, voice: list[Path] | None, no_log: bool) -> dict:
+    """Pick the post's track now (recorded in the music log, so the final mix keeps it), write its
+    BPM, beats, downbeats and real ending into plan.music, and with --voice snap the cuts onto the
+    beats (scene_plan.snap). Run it after the plan is written and before the animatic."""
+    import scene_plan
+    plan = json.loads(plan_path.read_text())
+    length = float(plan.get("length_s") or 0)
+    if length <= 0:
+        raise SystemExit("video_kit: the plan has no length_s")
+    cmd = [sys.executable, str(REPO / "scripts" / "deck_reel.py"), "--music-plan", f"{length:.3f}",
+           "--edition", edition, "--lane", lane] + (["--no-log"] if no_log else [])
+    r = subprocess.run(cmd, capture_output=True, text=True)
+    if r.returncode:
+        raise SystemExit(f"video_kit: the music pick failed: {r.stderr.strip()[-400:]}")
+    m = json.loads(r.stdout.strip().splitlines()[-1])
+    music_ = dict(plan.get("music") or {})
+    music_.update(track_id=m["track_id"], in_at_frame=0, bpm=m["bpm"] or 0, skip_s=m["skip_s"],
+                  real_ending=bool(m["real_ending"]), beats=m["beats"], downbeats=m["downbeats"],
+                  ending=("The track's real ending lands on the last frame." if m["real_ending"]
+                          else "The bed plays to the last frame (the track is too short for its real ending)."))
+    music_.setdefault("edits_on_downbeats", False)
+    plan["music"] = music_
+    report = {"track_id": m["track_id"], "bpm": m["bpm"], "beats": len(m["beats"]), "real_ending": m["real_ending"]}
+    if voice:
+        timing = scene_plan.load_voice([str(v) for v in voice])
+        plan, snapped = scene_plan.snap(plan, timing)
+        report.update(snapped)
+    plan_path.write_text(json.dumps(plan, indent=1) + "\n")
+    return report
 
 
 # ------------------------------------------------------------------ self-test
@@ -653,6 +705,10 @@ def main() -> int:
     p.add_argument("--copy", type=Path, required=True); p.add_argument("--out", type=Path, required=True)
     p.add_argument("--lane", default="velocity"); p.add_argument("--edition", required=True)
     p.add_argument("--no-log", action="store_true"); p.add_argument("--square-out", type=Path)
+    p = sub.add_parser("music", help="pick and log the post's track, write its beat grid into the plan, snap cuts")
+    p.add_argument("--plan", type=Path, required=True); p.add_argument("--edition", required=True)
+    p.add_argument("--lane", default="velocity"); p.add_argument("--voice", type=Path, nargs="+")
+    p.add_argument("--no-log", action="store_true", help="previews only")
     a = ap.parse_args()
     if a.self_test:
         return selftest()
@@ -670,6 +726,8 @@ def main() -> int:
             print(p_)
     elif a.cmd == "render":
         print(render(a.engine, a.film, a.out, a.concurrency))
+    elif a.cmd == "music":
+        print(json.dumps(music(a.plan, a.edition, a.lane, a.voice, a.no_log)))
     elif a.cmd == "voice":
         return voice(a.film, a.silent, a.copy, a.out, a.lane, a.edition, a.no_log, a.square_out)
     else:

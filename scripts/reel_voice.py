@@ -55,6 +55,7 @@ import base64
 import hashlib
 import io
 import json
+import tempfile
 import os
 import re
 import ssl
@@ -84,6 +85,14 @@ RATE = 24000                 # Gemini TTS returns 24 kHz mono int16
 MIN_SECONDS = 0.6
 WPS_MIN, WPS_MAX = 1.3, 4.6  # a take outside this reading speed is garbled or truncated
 MAX_ATTEMPTS = 3             # paid tries per line across every model, never more
+# THE GEMINI BUDGET (owner, December 10th, 2026: "96 Gemini calls sounds crazy for one automation"). The
+# first standalone velocity night paid for 96 takes to voice three films that needed about 18, mostly
+# re-voicing lines to reach the room's 160 words a minute (Sulafat measured a 159 median when asked for
+# 170) and re-voicing lines a fact check refused after they were paid for. Paid takes are counted per
+# post and per run in out/paid/voice_budget.json and refused past these caps, whatever the caller.
+TAKES_PER_POST = 18          # six lines voiced, one re-voice of all six, and six retries
+TAKES_PER_RUN = 60           # three velocity films with room to spare; the nightly run is its own run id
+SHORT_LINE_WORDS = 10        # lines under this read at about 139 words a minute (December 10th takes)
 WORDS_PER_LINE_MAX = 30
 DECK_WORDS_MAX = 175         # about 70 seconds of speech, inside the Reel's 88 second cap
 FILM_WORDS_MAX = 95          # a velocity film, 35 seconds at the playbook's 160 to 185 words a minute
@@ -95,7 +104,7 @@ STOPWORDS = frozenset("a an the of to in on at for and or but by with from as is
 PROFILE = (
     "# AUDIO PROFILE: the Alaska AI narrator. Warm, grounded and clear, a neutral American "
     "accent, conversational and quietly confident, never an announcer or an advert.\n"
-    "Style: tell one person a true story about their state. A brisk, lively pace of about 170 "
+    "Style: tell one person a true story about their state. A brisk, lively pace of about 182 "
     "words a minute, never rushed or clipped, crisp consonants, "
     "every number said in full and landed. Short breath between sentences, no long pauses.")
 
@@ -130,6 +139,14 @@ BANNED_PUNCT = re.compile(r"[—–:;]|(?<=\s)-(?=\s)|--")
 
 class VoiceUnavailable(Exception):
     """No key, or every model failed. No Reel renders; the photo slides post and the reason is logged."""
+
+
+class BudgetSpent(VoiceUnavailable):
+    """THE GEMINI BUDGET refused a new paid take. Not a dead voice: the film keeps its locked lines,
+    whose takes are cached, and the ladder's budget_spent step says so (exit BUDGET_EXIT)."""
+
+
+BUDGET_EXIT = 5
 
 
 def words(text: str) -> int:
@@ -470,6 +487,45 @@ def carried_take(digest: str, line: str, wav: Path, meta: Path, carried: Path = 
     return None
 
 
+BUDGET_TAG = "untagged"      # voice_all sets the post this run is voicing (its narration folder)
+
+
+def budget_path() -> Path:
+    return REPO / "out" / "paid" / "voice_budget.json"
+
+
+def spent(tag: str | None = None) -> tuple[int, int]:
+    """(takes paid for this post, takes paid in this run) from out/paid/voice_budget.json."""
+    try:
+        data = json.loads(budget_path().read_text())
+    except (OSError, ValueError):
+        data = {}
+    run = data.get(paid_outputs.run_id(), {})
+    return int(run.get(tag or BUDGET_TAG, 0)), int(sum(run.values()))
+
+
+def charge(tag: str | None = None) -> None:
+    p = budget_path()
+    try:
+        data = json.loads(p.read_text())
+    except (OSError, ValueError):
+        data = {}
+    run = data.setdefault(paid_outputs.run_id(), {})
+    run[tag or BUDGET_TAG] = int(run.get(tag or BUDGET_TAG, 0)) + 1
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(json.dumps(data, indent=1))
+
+
+def budget_problem(tag: str | None = None) -> str | None:
+    post, run = spent(tag)
+    if post >= TAKES_PER_POST:
+        return (f"the Gemini budget for {tag or BUDGET_TAG} is spent ({post} paid takes, cap {TAKES_PER_POST}); "
+                "reuse the cached takes, change only the lines that must change")
+    if run >= TAKES_PER_RUN:
+        return f"the run's Gemini budget is spent ({run} paid takes, cap {TAKES_PER_RUN})"
+    return None
+
+
 def take(line: str, extra: dict, voice: str, cache: Path = CACHE) -> tuple[Path, float, str]:
     """A checked take of one line as a 24 kHz wav: (path, seconds, model)."""
     prompt = prompt_for(line, extra)
@@ -495,6 +551,10 @@ def take(line: str, extra: dict, voice: str, cache: Path = CACHE) -> tuple[Path,
             if wait:
                 time.sleep(wait)
             tries += 1
+            over = budget_problem()
+            if over:
+                raise BudgetSpent(over)
+            charge()
             try:
                 raw = synth_once(prompt, model, voice)
             except (paid_outputs.Refused, paid_outputs.NotSaved) as e:
@@ -538,6 +598,9 @@ def take(line: str, extra: dict, voice: str, cache: Path = CACHE) -> tuple[Path,
 
 def voice_all(plan: dict, cache: Path = CACHE) -> list[dict]:
     """One entry per slide: {"line", "path", "seconds", "model"}; path None for a silent slide."""
+    global BUDGET_TAG
+    src = str(plan.get("source") or "")
+    BUDGET_TAG = Path(src).parent.name if src else BUDGET_TAG
     out = []
     for line in plan["lines"]:
         if not line.strip():
@@ -663,6 +726,24 @@ def selftest() -> int:
         results.append((False, "a VIDEO response modality is refused before any request"))
     except paid_outputs.Refused:
         results.append((True, "a VIDEO response modality is refused before any request"))
+    # THE GEMINI BUDGET: paid takes are counted per post and per run and refused past the caps.
+    global budget_path
+    real_budget = budget_path
+    with tempfile.TemporaryDirectory() as bd:
+        budget_path = lambda: Path(bd) / "voice_budget.json"
+        try:
+            ok0 = budget_problem("2026-12-11-velocity-1") is None
+            for _ in range(TAKES_PER_POST):
+                charge("2026-12-11-velocity-1")
+            post_full = budget_problem("2026-12-11-velocity-1")
+            other_ok = budget_problem("2026-12-11-velocity-2") is None
+            for _ in range(TAKES_PER_RUN):
+                charge("2026-12-11-velocity-3")
+            run_full = budget_problem("2026-12-11-velocity-2")
+            results.append((ok0 and bool(post_full) and "cached" in post_full and other_ok and bool(run_full),
+                            f"Gemini takes are capped at {TAKES_PER_POST} a post and {TAKES_PER_RUN} a run"))
+        finally:
+            budget_path = real_budget
     for ok, line in results:
         print(f"  {'ok' if ok else 'FAIL'}   {line}")
     good = all(ok for ok, _ in results)

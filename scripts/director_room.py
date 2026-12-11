@@ -70,7 +70,7 @@ import os
 import re
 import shutil
 import sys
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
@@ -86,6 +86,48 @@ CUT_ESCALATE = 3
 PACE_WPM = (160, 185)   # playbook A11, refused before the voice locks (December 10th: 138 to 144 cost every film)
 VELOCITY_MAX_S = 35.0   # playbook L3 default; a 36.3s take passed on December 10th
 ROUND_CAP = 5   # owner, December 9th, 2026: review loops are hard-capped at five rounds; round five ships the best cut
+# The Alaska Velocity routine caps its room at three (owner, December 10th, 2026, velocity_standalone_routine.md):
+# "At round three the best-scoring cut with its hard fails fixed ships. There is no fourth round."
+ROUND_CAPS = {"velocity": 3}
+REVOICE_CAP = 2     # times a film may go back to its voice without a judge round (each re-voice is paid Gemini)
+PREFLIGHT_LANES = ("velocity",)   # lanes whose animatic must clear scripts/film_preflight.py before the room
+
+
+PREFLIGHT_TRIES = 3     # refused animatics before the room takes the film anyway, preflight score recorded
+ROOM_HOURS = {"velocity": 3.0}   # a velocity film's room closes this long after init: the best work ships
+
+
+def past_deadline(state: dict) -> bool:
+    dl = state.get("deadline_utc")
+    return bool(dl) and datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ") >= dl
+
+
+def round_cap(state: dict) -> int:
+    """The review rounds this film may use. Past its deadline the cap is the round it is on, so the next
+    score releases the best work (owner, December 10th, 2026: "Exiting the loops without success is not an
+    option")."""
+    cap = ROUND_CAPS.get(state.get("lane"), ROUND_CAP)
+    return min(cap, max(state.get("review_round", 0), 1)) if past_deadline(state) else cap
+
+
+def voice_budget_left(state: dict) -> int | None:
+    """Paid Gemini takes this film may still spend (scripts/reel_voice.py THE GEMINI BUDGET), or None
+    when the budget can't be read (a test room)."""
+    try:
+        import reel_voice
+        post, run = reel_voice.spent(state["edition"])
+        return max(0, min(reel_voice.TAKES_PER_POST - post, reel_voice.TAKES_PER_RUN - run))
+    except Exception:
+        return None
+
+
+def can_revoice(state: dict) -> bool:
+    """Room for one more voice of every line: under REVOICE_CAP and with the Gemini budget to pay for it."""
+    if state.get("revoices", 0) >= REVOICE_CAP:
+        return False
+    left = voice_budget_left(state)
+    lines = int(state.get("voice_lines") or 6)
+    return left is None or left >= lines
 LANES = ("velocity", "deck", "agency", "roundup", "recut", "oneoff", "film")
 ROUNDS = ("brief", "beats", "voice", "plan", "animatic", "room", "render", "cut", "passed")
 ROLES = ("naive-viewer", "critic-swipe", "critic-craft", "fact-checker")
@@ -212,6 +254,8 @@ def init(edition: str, lane: str, root: Path | None = None) -> dict:
              "round": "brief", "attempt": 1, "debate_round": 0, "cut_round": 0, "suspicious": False,
              "plan_sha": None, "voice_sha": None, "plan_verdict": None, "final": {}, "history": [],
              "review_round": 0, "cuts": []}
+    if lane in ROOM_HOURS:
+        state["deadline_utc"] = (datetime.now(timezone.utc) + timedelta(hours=ROOM_HOURS[lane])).strftime("%Y-%m-%dT%H:%M:%SZ")
     log(state, "init", lane=lane)
     save(state, root)
     return state
@@ -249,6 +293,10 @@ def escalate(state: dict, rules: list[str], why: str, root: Path | None = None) 
     target = min(routes, key=ROUTE_ORDER.index)
     if target not in ("brief", "beats", "voice"):
         target = "plan"
+    if target in ("brief", "beats", "voice") and state.get("voice_sha") and not can_revoice(state):
+        # No paid re-voice is left: the film keeps its locked voice and the fix happens in the picture.
+        log(state, "voice kept", wanted=target, why="no re-voice left in the Gemini budget or the revoice cap")
+        target = "plan"
     archive(state, why, root)
     state["round"] = target
     state["debate_round"] = 0
@@ -257,6 +305,7 @@ def escalate(state: dict, rules: list[str], why: str, root: Path | None = None) 
     state["plan_verdict"] = None
     if target in ("brief", "beats", "voice"):
         state["voice_sha"] = None
+        state["revoices"] = state.get("revoices", 0) + 1
     state["plan_sha"] = None
     log(state, "escalated", to=target, rules=sorted(set(rules)), why=why)
     return target
@@ -334,6 +383,16 @@ def submit_voice(state: dict, narration: dict, takes: dict, words=None, root=Non
     import reel_voice
     lines = [str(x or "") for x in narration.get("lines") or []]
     errs = list(reel_voice.lint(lines)) + list(reel_voice.opener_problems(lines))
+    if state.get("lane") in PREFLIGHT_LANES:
+        # The fact checker reads the script before Gemini voices it (December 10th, 2026: three films each
+        # paid to re-voice lines a room fact-checker later refused: "towns losing spruce", "under Kodiak homes").
+        fc = narration.get("fact_check") or {}
+        if fc.get("by") in (None, "", "director", "producer") or fc.get("lines_sha256") != scene_plan.sha_of(lines):
+            errs.append("the fact-checker signs these exact lines before they are voiced: narration.json fact_check "
+                        "{by: <the fact-checker agent>, lines_sha256: scene_plan.sha_of(lines)} (a changed line is "
+                        "signed again)")
+        if fc.get("open_flags"):
+            errs.append(f"open fact flags on the script: {fc['open_flags']}")
     hooks = narration.get("hook_options") or []
     if len(hooks) < 3:
         errs.append("round 2 writes three hook options (narration.json hook_options); the hook test picks one")
@@ -361,8 +420,15 @@ def submit_voice(state: dict, narration: dict, takes: dict, words=None, root=Non
                 errs.append(f"L3: the voice runs {timing['length_s']}s; a velocity film is {VELOCITY_MAX_S:.0f}s at most. "
                             "Cut words, never speed up")
             errs += reel_voice.film_problems(narration, timing["words"], timing["lead_s"])
+    soft = [e for e in errs if e.startswith(("A11", "L3", "H3"))]
+    if soft and timing and not can_revoice(dict(state, voice_lines=len(lines))):
+        # Another voicing can't be paid for: lock the takes in hand and let the score carry the miss,
+        # never stall the film (owner, December 10th, 2026).
+        errs = [e for e in errs if e not in soft]
+        notes += [f"locked over budget: {e}" for e in soft]
     if errs:
         return errs
+    state["voice_lines"] = len([l for l in lines if l.strip()])
     (d / "narration.json").write_text(json.dumps(narration, indent=1) + "\n")
     (d / "takes_result.json").write_text(json.dumps(takes, indent=1) + "\n")
     (d / "voice_timing.json").write_text(json.dumps(timing, indent=1) + "\n")
@@ -402,7 +468,9 @@ def submit_plan(state: dict, plan: dict, root=None) -> list[str]:
 
 
 def submit_animatic(state: dict, video: Path, stem: Path | None = None, root=None, checks=None) -> list[str]:
-    need(state, "animatic")
+    need(state, "animatic", "room")
+    if state["round"] == "room" and state.get("animatic_plan_sha") == state.get("plan_sha"):
+        return ["this plan's animatic is already measured; a new animatic follows a changed plan (submit plan)"]
     checks = checks or CHECKS
     d = room_dir(state["edition"], root)
     plan = json.loads((d / "scene_plan.json").read_text())
@@ -414,12 +482,42 @@ def submit_animatic(state: dict, video: Path, stem: Path | None = None, root=Non
         errs.append(f"the animatic runs {dur:.2f}s and the plan {plan['length_s']}s (render the plan's timing)")
     rec = {"video": str(video), "sha256": sha256_file(video), "sound": s, "motion_info": m, "duration_s": dur}
     (d / "animatic.json").write_text(json.dumps(rec, indent=1) + "\n")
+    pf = checks.get("preflight")
+    still = [f"motion: {x}" for x in (m or {}).get("failures") or []]
+    if still and state.get("lane") in PREFLIGHT_LANES:
+        # A picture the final mix's motion check would refuse is caught here, where fixing it costs nothing.
+        errs += still
+    if pf and state.get("lane") in PREFLIGHT_LANES and not errs:
+        timing = timing_of(state, root)
+        narration = json.loads((d / "narration.json").read_text()) if (d / "narration.json").is_file() else None
+        brief = json.loads((d / "brief.json").read_text()) if (d / "brief.json").is_file() else {}
+        claims = {"claims": [{"value": c.get("text"), "verbatim": c.get("quote")} for c in brief.get("claims") or []]}
+        r = pf(plan, timing, narration, video, claims)
+        rec["preflight"] = {k: r.get(k) for k in ("estimate", "bar", "pass", "hard", "fixes")}
+        (d / "animatic.json").write_text(json.dumps(rec, indent=1) + "\n")
+        tries = state.get("preflight_refusals", 0)
+        if not r.get("pass") and tries >= PREFLIGHT_TRIES:
+            log(state, "preflight below the bar, room takes it", estimate=r.get("estimate"), tries=tries)
+        elif not r.get("pass"):
+            state["preflight_refusals"] = tries + 1
+            errs.append(f"preflight: the film scores {r.get('estimate')} on what a machine can measure (bar "
+                        f"{r.get('bar')}); the room sees only films that clear it. Fix and measure again:")
+            errs += [f"  {x}" for x in (r.get("hard") or []) + (r.get("fixes") or [])]
+    if errs and still and state.get("lane") in PREFLIGHT_LANES and not [e for e in errs if not e.startswith("motion")]:
+        tries = state.get("preflight_refusals", 0)
+        if tries >= PREFLIGHT_TRIES:
+            log(state, "motion below the film rules, room takes it", tries=tries)
+            errs = []
+        else:
+            state["preflight_refusals"] = tries + 1
     if errs:
         log(state, "animatic refused", failures=errs)
         return errs
-    state["round"] = "room"
-    state["debate_round"] = 0
-    state["notes_plan_sha"] = state["plan_sha"]
+    if state["round"] == "animatic":
+        state["round"] = "room"
+        state["debate_round"] = 0
+        state["notes_plan_sha"] = state["plan_sha"]
+    state["animatic_plan_sha"] = state["plan_sha"]
     log(state, "animatic measured")
     return []
 
@@ -575,6 +673,9 @@ def submit_score(state: dict, score: dict, root=None) -> dict:
         raise RoomError("the judge scores after the debate")
     if state.get("needs_replan") and state["plan_sha"] == state.get("debate_plan_sha"):
         raise RoomError("the director accepted notes; resubmit the changed plan (submit plan) before the judge scores")
+    if state.get("animatic_plan_sha") and state.get("animatic_plan_sha") != state.get("plan_sha"):
+        raise RoomError("the judge watches the animatic of the plan it scores; measure the changed plan's animatic "
+                        "(submit animatic) first")
     debate = json.loads((_notes_dir(state, root) / "debate.json").read_text())
     total, hard, refusals = _score(score, "plan", debate.get("director"))
     if refusals:
@@ -596,7 +697,7 @@ def submit_score(state: dict, score: dict, root=None) -> dict:
         state["round"] = "render"
         log(state, "plan passed", total=total)
         return result
-    if state["review_round"] >= ROUND_CAP:
+    if state["review_round"] >= round_cap(state):
         # The cap: no more replanning. The plan renders as it stands and its first cut ends the loop.
         result["released_at_cap"] = True
         state["plan_verdict"] = result
@@ -685,7 +786,13 @@ def _real_transcript(video, root_dir: Path) -> tuple[str | None, str]:
     return None, "no transcript"
 
 
-CHECKS = {"sound": _real_sound, "motion": _real_motion, "duration": _real_duration, "transcript": _real_transcript}
+def _real_preflight(plan, timing, narration, video, claims):
+    import film_preflight
+    return film_preflight.check(plan, timing, narration, Path(video), claims)
+
+
+CHECKS = {"sound": _real_sound, "motion": _real_motion, "duration": _real_duration, "transcript": _real_transcript,
+          "preflight": _real_preflight}
 
 
 def _fix(rule: str, problem: str) -> dict:
@@ -807,7 +914,7 @@ def cut(edition: str, video: Path, score: dict | None, stem: Path | None = None,
             _index(vo, d / "state.json", edition, index)
         Path(str(video) + ".room.json").write_text(json.dumps(dict(result, state=str(d / "state.json")), indent=1) + "\n")
         return result
-    if state["review_round"] >= ROUND_CAP:
+    if state["review_round"] >= round_cap(state):
         return _release_at_cap(state, result, edition, d, root, index)
     earliest = min((f["route"] for f in fixes), key=ROUTE_ORDER.index)
     rules = [f["rule"] for f in fixes]
@@ -821,7 +928,7 @@ def cut(edition: str, video: Path, score: dict | None, stem: Path | None = None,
     else:
         log(state, "cut failed", route=earliest, fixes=len(fixes))
     result["next"] = state["round"]
-    (d / "notes" / f"cut-{result['cut_round']}.json").write_text(json.dumps(result, indent=1) + "\n")
+    (d / "notes").mkdir(parents=True, exist_ok=True) or (d / "notes" / f"cut-{result['cut_round']}.json").write_text(json.dumps(result, indent=1) + "\n")
     save(state, root)
     return result
 
@@ -862,7 +969,7 @@ def _release_at_cap(state: dict, result: dict, edition: str, d: Path, root=None,
                                                    "voice_only": best.get("voice_only"), "voice_only_sha256": vo,
                                                    "total": best.get("total"), "hard_fails": best.get("hard_fails") or []},
                   next="passed")
-    (d / "notes" / f"cut-{result['cut_round']}.json").write_text(json.dumps(result, indent=1) + "\n")
+    (d / "notes").mkdir(parents=True, exist_ok=True) or (d / "notes" / f"cut-{result['cut_round']}.json").write_text(json.dumps(result, indent=1) + "\n")
     save(state, root)
     _index(digest, d / "state.json", edition, index)
     if vo:
@@ -870,6 +977,26 @@ def _release_at_cap(state: dict, result: dict, edition: str, d: Path, root=None,
     if best.get("video"):
         Path(str(best["video"]) + ".room.json").write_text(json.dumps(dict(result, state=str(d / "state.json")), indent=1) + "\n")
     return result
+
+
+def revoice(state: dict, to: str, why: str, root=None) -> str:
+    """Back to the voice (or the beats, or the brief) from the room when the debate accepted notes that
+    change spoken words. No judge round is spent: on December 10th, 2026 every film had to lose a judge
+    round on purpose just to get its fact fixes into the voice, and two of three never got the round back."""
+    need(state, "plan", "animatic", "room", "render", "cut")
+    if to not in ("brief", "beats", "voice"):
+        raise RoomError("revoice goes back to brief, beats or voice")
+    if not str(why or "").strip():
+        raise RoomError("revoice says why (the accepted notes that change the words)")
+    if not can_revoice(state):
+        raise RoomError(f"no re-voice left (cap {REVOICE_CAP}, Gemini takes left {voice_budget_left(state)}); the "
+                        "voice stays locked. Fix the picture and let the judge score it; the round cap ships the best cut")
+    state["revoices"] = state.get("revoices", 0) + 1
+    archive(state, f"revoice: {why}", root)
+    state.update(round=to, debate_round=0, cut_round=0, suspicious=False, plan_verdict=None, plan_sha=None,
+                 voice_sha=None, needs_replan=False, animatic_plan_sha=None)
+    log(state, "revoiced", to=to, why=why, revoices=state["revoices"])
+    return to
 
 
 def _replan(state: dict, why: str) -> str:
@@ -930,17 +1057,21 @@ NEXT = {
              "THEREFORE, traces_to, and payoff_frame. `submit EDITION beats beats.json`",
     "voice": "write narration.json for the ear with three hook_options (the hook test picks lines[0]) and, for velocity, "
              "hook_who and hook_stake said by 3.0s and 95 words at most (`reel_voice.py --lint narration.json --film`), "
-             "voice it with Gemini Sulafat (reel_voice / voice_takes) at 160 to 185 words a minute, then "
+             "for velocity the fact-checker signs the exact lines first (narration.json fact_check {by, lines_sha256}) "
+             "and the last line takes pause_before_s 0.6 to 0.8; voice it ONCE with Gemini Sulafat (reel_voice, "
+             "18 paid takes a post, 60 a run) at 160 to 185 words a minute, then "
              "`submit EDITION voice narration.json result.json`",
     "plan": "director writes scene_plan.json against voice_timing.json (knowledge/VIDEO_PLAYBOOK.md section 5), "
             "`scene_plan.py validate` until clean, then `submit EDITION plan scene_plan.json`",
-    "animatic": "render a cheap animatic with the real voice, timing and music; `submit EDITION animatic animatic.mp4 --stem voice.wav`",
+    "animatic": "`video_kit.py music` (track, beats, snapped cuts), `film_preflight.py` until 92, then render a cheap "
+                "animatic with the real voice, timing, music and effects; `submit EDITION animatic animatic.mp4 --stem voice.wav`",
     "room": "naive-viewer, critic-swipe, critic-craft and fact-checker each write notes alone (`submit notes ROLE`), "
             "room-moderator merges and the director answers (`submit debate`), resubmit the plan if notes were "
-            "accepted, then video-judge scores (`submit score`)",
+            "accepted (and its animatic: `submit animatic` again), then video-judge scores (`submit score`). Accepted notes "
+            "that change spoken words: `revoice EDITION --why ...` (no judge round spent; twice at most, budget permitting)",
     "render": "`approved EDITION` exits 0; render the approved plan with the kit (video-kit/README.md), then `cut`",
     "cut": "fix what the last cut's notes name, render again and run `cut` until it passes",
-    "passed": "a passing verdict (or the round-five cap release of the best cut) is recorded; the video may go "
+    "passed": "a passing verdict (or the round cap release of the best cut: three for velocity, five otherwise) is recorded; the video may go "
               "to the upload helper",
 }
 
@@ -949,7 +1080,8 @@ def status(edition: str, root=None) -> dict:
     state = load(edition, root)
     return {"edition": edition, "round": state["round"], "attempt": state["attempt"],
             "debate_round": state["debate_round"], "cut_round": state["cut_round"],
-            "review_round": state.get("review_round", 0), "round_cap": ROUND_CAP,
+            "review_round": state.get("review_round", 0), "round_cap": round_cap(state),
+            "revoices": state.get("revoices", 0),
             "suspicious": state.get("suspicious"), "next": NEXT[state["round"]],
             "last": (state.get("history") or [{}])[-1]}
 
@@ -996,6 +1128,8 @@ def self_test() -> int:
                 "duration": lambda v: 5.45,
                 "transcript": lambda v, d: (" ".join(scene_plan.TEST_NARRATION["lines"]), "test")}
         ed = "2026-12-09-test"
+        caps_saved = dict(ROUND_CAPS)
+        ROUND_CAPS.clear()          # the long flows below exercise the five-round default; the velocity cap is tested last
         st = init(ed, "velocity", root)
         brief = {"proposition": "A deck camera now counts the catch.", "viewer": "Alaskans on Instagram",
                  "payoff_frame": "Two tallies side by side.", "mandatories": [], "target_runtime_s": 20,
@@ -1014,6 +1148,9 @@ def self_test() -> int:
         nar = dict(scene_plan.TEST_NARRATION, hook_options=[scene_plan.TEST_NARRATION["lines"][0], "Ninety thousand tons a season.",
                                                             "Ninety thousand tons, one deck camera."],
                    hook_who="salmon", hook_stake="ninety thousand tons")
+        expect(any("fact-checker signs" in e for e in submit_voice(st, nar, scene_plan.TEST_TAKES, root=root)),
+               "a velocity script the fact checker has not signed is refused before Gemini voices it")
+        nar["fact_check"] = {"by": "fact-checker", "lines_sha256": scene_plan.sha_of(nar["lines"])}
         expect(refused(submit_plan, st, {}, root), "a scene plan before the voice is refused (voice first)")
         slow = dict(scene_plan.TEST_TAKES, takes=[dict(t, seconds=t["seconds"] * 1.25) for t in scene_plan.TEST_TAKES["takes"]])
         expect(any("A11" in e for e in submit_voice(st, nar, slow, root=root) or []),
@@ -1055,6 +1192,12 @@ def self_test() -> int:
         plan2 = _copy.deepcopy(plan)
         plan2["notes"] = "stake label moved to 0.8s"
         expect(not submit_plan(st, plan2, root) and st["round"] == "room", "the changed plan is resubmitted inside the room")
+        expect(refused(submit_score, st, _good_score("plan"), root),
+               "the judge won't score a changed plan until its animatic is measured")
+        expect(not submit_animatic(st, vid, root=root, checks=fake) and st["round"] == "room",
+               "the changed plan's animatic is measured inside the room")
+        expect(any("already measured" in e for e in submit_animatic(st, vid, root=root, checks=fake)),
+               "one animatic per plan")
         low = _good_score("plan")
         for k in ("hook_test", "adds_beyond_words", "pairs_mean"):
             low["items"][k] = {"pass": False, "evidence": "s1-a"}
@@ -1157,7 +1300,8 @@ def self_test() -> int:
         film.write_bytes(b"film v6, edited after the verdict")
         expect(verdict_problems(film, index), "a byte changed after the verdict means no verdict")
 
-        # The five-round cap (owner, December 9th, 2026): round five ships the best cut, no hold.
+        # The round cap (owner, December 9th, 2026, five; December 10th, three for velocity): the best cut ships.
+        ROUND_CAPS.update(caps_saved)
         s_ = load(ed, root)
         s_.update(round="plan", plan_verdict=None, cut_round=0, review_round=0, cuts=[])
         save(s_, root)
@@ -1166,19 +1310,22 @@ def self_test() -> int:
         for n, (sc_, chk) in enumerate(((low_cut, fake), (low_cut, sound_fail), (low_cut, sound_fail)), 1):
             f = Path(tmp) / f"cap{n}.mp4"
             f.write_bytes(b"cap cut %d" % n)
+            if load(ed, root)["round"] == "passed":
+                break
             if load(ed, root)["round"] == "plan":
                 through_room()
             cuts_.append((f, cut(ed, f, dict(sc_, video_sha256=sha256_file(f)), root=root, checks=chk, index=index)))
         rounds = [c[1]["review_round"] for c in cuts_]
         capped = [c for c in cuts_ if c[1].get("released_at_cap")]
-        expect(len(capped) == 1 and capped[0][1]["review_round"] >= ROUND_CAP and not capped[0][1]["pass"],
-               f"the first cut at or past round {ROUND_CAP} ends the loop with released_at_cap (rounds {rounds})")
+        cap_ = ROUND_CAPS["velocity"]
+        expect(len(capped) == 1 and capped[0][1]["review_round"] >= cap_ and not capped[0][1]["pass"],
+               f"the first cut at or past round {cap_} ends the loop with released_at_cap (rounds {rounds})")
         expect(capped and capped[0][1]["released"]["sha256"] == sha256_file(cuts_[0][0])
                and not verdict_problems(cuts_[0][0], index) and verdict_problems(capped[0][0], index),
                "the cap releases the best-scoring cut of the film (fewest fixes), not the last one")
         expect(load(ed, root)["round"] == "passed", "after the cap release the room is at passed")
         s_ = load(ed, root)
-        s_.update(round="room", plan_verdict=None, review_round=ROUND_CAP - 1)
+        s_.update(round="room", plan_verdict=None, review_round=ROUND_CAPS["velocity"] - 1)
         save(s_, root)
         for r in ROLES:
             submit_notes(s_, r, dict(empty, agent=r, notes=[dict(note)] if r == "critic-craft" else []), root)
@@ -1188,6 +1335,18 @@ def self_test() -> int:
         save(s_, root)
         expect(rp.get("released_at_cap") and not rp["pass"] and s_["round"] == "render" and not approved(ed, root),
                "a plan still under the bar at round five is released to render, never sent back")
+        # Revoice (December 10th, 2026): accepted notes that change the words go back to the voice with no
+        # judge round spent, at most REVOICE_CAP times a film.
+        ed2 = "2026-12-10-revoice-test"
+        sv = init(ed2, "velocity", root)
+        sv.update(round="room", review_round=1, plan_sha="x", voice_sha="y")
+        expect(revoice(sv, "voice", "fact-checker f1 changes line 1", root) == "voice" and sv["round"] == "voice"
+               and sv["review_round"] == 1 and sv["voice_sha"] is None, "revoice sends the room to the voice, no round spent")
+        expect(refused(revoice, sv, "voice", "", root), "revoice says why")
+        sv["round"] = "room"
+        revoice(sv, "beats", "the turn needs a new beat", root)
+        sv["round"] = "room"
+        expect(refused(revoice, sv, "voice", "again", root), f"a film goes back to its voice at most {REVOICE_CAP} times")
     for ok, line in results:
         print(f"  {'ok' if ok else 'FAIL'}   {line}")
     good = all(ok for ok, _ in results)
@@ -1225,6 +1384,10 @@ def main(argv=None) -> int:
     c.add_argument("--stem")
     c.add_argument("--transcript")
     c.add_argument("--voice-only", type=Path)
+    rv = sub.add_parser("revoice", help="back to the voice after an accepted debate changes spoken words")
+    rv.add_argument("edition")
+    rv.add_argument("--to", default="voice", choices=("brief", "beats", "voice"))
+    rv.add_argument("--why", required=True)
     v = sub.add_parser("verdict")
     v.add_argument("video", type=Path)
     a = ap.parse_args(argv)
@@ -1239,6 +1402,12 @@ def main(argv=None) -> int:
             probs = approved(a.edition)
             print("approved: the kit may render this plan" if not probs else "NOT APPROVED\n  " + "\n  ".join(probs))
             return 0 if not probs else 1
+        if a.cmd == "revoice":
+            st_ = load(a.edition)
+            to = revoice(st_, a.to, a.why)
+            save(st_)
+            print(json.dumps(status(a.edition), indent=1))
+            return 0
         if a.cmd == "verdict":
             probs = verdict_problems(a.video)
             print("pass" if not probs else "NO VERDICT\n  " + "\n  ".join(probs))

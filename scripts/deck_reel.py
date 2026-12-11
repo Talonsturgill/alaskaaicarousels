@@ -102,6 +102,7 @@ VOICE_CHAIN = ("highpass=f=80,equalizer=f=3000:t=q:w=1.0:g=2.5,"
                "acompressor=threshold=0.125:ratio=2.5:attack=8:release=120:makeup=1")
 BED_EVEN = "acompressor=threshold=0.1:ratio=2:attack=60:release=500:makeup=1"
 DUCK = "sidechaincompress=threshold=0.05:ratio=3:attack=15:release=400:knee=4:makeup=1"   # about 6 dB of ducking
+START_TOLERANCE = 0.02  # line starts travel rounded to the hundredth; a 20 ms overlap with the 0.3s breath is no clash
 VO_LEAD = 0.45          # seconds after a slide lands before its line starts (the swipe is 0.4)
 VO_TAIL = 0.7           # seconds of air after the line before the next swipe begins
 END_LIFT_DB = 2.0       # the music comes up a touch for the end card (9 dB until December 8th, which
@@ -222,7 +223,16 @@ def pick_track(tracks: list[dict], edition: str | None, track_id: str | None,
         except music_log.LogUnavailable as e:
             why = str(e)
             print(f"deck_reel: music log unreadable ({e}); rotating without it", file=sys.stderr)
-    if not track_id and log and not why:   # Lyria's turn is read from the log, so no log, no Lyria
+    mine = music_log.already(plays, lane, edition) if plays else None
+    if mine and mine.startswith("lyria-") and not track_id:
+        # The plan-time pick (video_kit.py music) composed this post's Lyria beat already: reuse its file,
+        # never pay Lyria twice for one post (December 10th, 2026 spend caps).
+        slug = re.sub(r"[^A-Za-z0-9-]+", "-", f"{lane}-{edition}").strip("-")[:80]
+        kept = cache / f"lyria-{slug}.mp3"
+        if kept.is_file():
+            return {"id": mine, "lyria": True, "title": "Original beat", "artist": "Google Lyria", "source": "Lyria",
+                    "path": str(kept), "logged": "kept"}
+    if not track_id and log and not why and not mine:   # Lyria's turn is read from the log, so no log, no Lyria
         fresh = lyria_track(plays, lane, edition, cache)
         if fresh:
             try:
@@ -531,7 +541,7 @@ def to_level(src: Path, dst: Path, lufs: float, limit: bool = False) -> None:
 
 
 def build_film(film: Path, out: Path, starts: list[float], track: dict, voice: list[dict],
-               narration_source: str = "") -> dict:
+               narration_source: str = "", sfx: list[dict] | None = None) -> dict:
     """An illustrated film (rendered silent by the Remotion engine, see the velocity lane) with the
     Gemini voice laid at each scene's start and the rotation's music under it. Same mix, same checks
     and the same <video>.reel.json as a slide Reel (owner, December 7th, 2026: velocity posts were
@@ -549,7 +559,7 @@ def build_film(film: Path, out: Path, starts: list[float], track: dict, voice: l
     ends = starts[1:] + [total - 1.0]
     short = [f"line {i + 1} needs {round(v_['seconds'] + 0.3, 1)}s, its scene gives {round(e - st, 1)}s"
              for i, (v_, st, e) in enumerate(zip(voice, starts, ends))
-             if v_.get("path") and st + v_["seconds"] + 0.3 > e]
+             if v_.get("path") and st + v_["seconds"] + 0.3 > e + START_TOLERANCE]
     if short:
         raise SystemExit("deck_reel: re-time the film so every line fits its scene (run --measure for "
                          "each line's length)\n  " + "\n  ".join(short))
@@ -563,7 +573,8 @@ def build_film(film: Path, out: Path, starts: list[float], track: dict, voice: l
             run(["ffmpeg", "-y", "-v", "error", "-stream_loop", "-1", "-i", str(bed), "-t",
                  f"{total + 1.0:.3f}", "-c:a", "libmp3lame", "-q:a", "2", str(looped)])
             bed = looped
-        mix, level = narrated_mix(t, bed, voice, [st - VO_LEAD for st in starts], total, reading, real_ending=True)
+        mix, level = narrated_mix(t, bed, voice, [st - VO_LEAD for st in starts], total, reading, real_ending=True,
+                                  sfx=sfx)
         mux = lambda audio: run(["ffmpeg", "-y", "-v", "error", "-i", str(film), "-i", str(audio), "-map", "0:v",
                                  "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-t", f"{total:.3f}",
                                  "-movflags", "+faststart", str(out)])
@@ -691,7 +702,7 @@ def ending_offset(bed: Path, total: float) -> float | None:
 
 
 def narrated_mix(t: Path, bed: Path, voice: list[dict], starts: list[float], total: float,
-                 reading: float, real_ending: bool = False) -> tuple[Path, dict]:
+                 reading: float, real_ending: bool = False, sfx: list[dict] | None = None) -> tuple[Path, dict]:
     """The voice laid on each slide or scene, the music under it from the first frame, ducked under
     the voice by a sidechain keyed on the voice and back up in the pauses and on the end card, the
     sum normalised in two passes to -14 LUFS with the true peak under -1.5 dBTP (owner, December 8th,
@@ -738,8 +749,16 @@ def narrated_mix(t: Path, bed: Path, voice: list[dict], starts: list[float], tot
          "-c:a", "pcm_f32le", str(music_wav)])
     level = voice_music_levels(voice_wav, music_wav, spans)
     summed = t / "mix_raw.wav"
-    run(["ffmpeg", "-y", "-v", "error", "-i", str(voice_wav), "-i", str(music_wav), "-filter_complex",
-         "[0:a][1:a]amix=inputs=2:normalize=0:duration=first[x]", "-map", "[x]", "-c:a", "pcm_f32le", str(summed)])
+    if sfx:
+        # The plan's sound effects (scripts/sfx_kit.py), each on its visual event, under the voice.
+        import sfx_kit
+        fx = sfx_kit.track(sfx, total, t / "sfx.wav")
+        run(["ffmpeg", "-y", "-v", "error", "-i", str(voice_wav), "-i", str(music_wav), "-i", str(fx), "-filter_complex",
+             "[2:a]aresample=48000,aformat=channel_layouts=stereo[f];"
+             "[0:a][1:a][f]amix=inputs=3:normalize=0:duration=first[x]", "-map", "[x]", "-c:a", "pcm_f32le", str(summed)])
+    else:
+        run(["ffmpeg", "-y", "-v", "error", "-i", str(voice_wav), "-i", str(music_wav), "-filter_complex",
+             "[0:a][1:a]amix=inputs=2:normalize=0:duration=first[x]", "-map", "[x]", "-c:a", "pcm_f32le", str(summed)])
     mix = t / "mix.wav"
     loudnorm_2pass(summed, mix)
     loudnorm_2pass(voice_wav, t / "voice_only.wav")
@@ -747,8 +766,62 @@ def narrated_mix(t: Path, bed: Path, voice: list[dict], starts: list[float], tot
     level.update({"voice_over_music_db": gap, "bed_offset_seconds": skip, "real_ending": tail.endswith("d=0.12"),
                   "duck_db": (round(level["music_in_pauses_lufs"] - level["music_under_voice_lufs"], 1)
                               if level["music_in_pauses_lufs"] is not None else None),
-                  "voiced": spans})
+                  "voiced": spans, "effects": len(sfx or [])})
     return mix, level
+
+
+def beat_grid(bed: Path, skip: float, total: float) -> dict:
+    """The track's beats and downbeats in film seconds, given the seconds skipped into the track.
+    Tempo from the autocorrelation of an onset envelope (spectral flux, 10 ms hops), 70 to 180 BPM;
+    phase from the strongest comb of onsets; the downbeat from the beat of the four with the most
+    low end. Owner, December 10th, 2026: the kit could not cut on the music, and every film lost
+    downbeats_real_ending."""
+    import numpy as np
+    import sound_check
+    x = sound_check.decode(bed, channels=1)[:, 0]
+    sr = sound_check.RATE
+    hop = sr // 100
+    n = len(x) // hop
+    if n < 400:
+        return {"bpm": None, "beats": [], "downbeats": []}
+    frames = x[: n * hop].reshape(n, hop)
+    spec = np.abs(np.fft.rfft(frames * np.hanning(hop), axis=1))
+    flux = np.maximum(np.diff(np.log1p(spec), axis=0), 0).sum(axis=1)
+    flux = np.concatenate([[0.0], flux])
+    flux = flux - np.convolve(flux, np.ones(50) / 50, mode="same")
+    flux = np.maximum(flux, 0)
+    ac = np.correlate(flux, flux, mode="full")[n - 1:]
+    lags = np.arange(len(ac))
+    lo, hi = int(100 * 60 / 180), int(100 * 60 / 70)
+    lag = int(lo + np.argmax(ac[lo:hi + 1] * (1 + 0.15 * np.exp(-((60 * 100 / lags[lo:hi + 1] - 120) / 40) ** 2))))
+    period = lag / 100.0
+    phases = np.arange(lag)
+    score = [flux[p::lag].sum() for p in phases]
+    phase = int(phases[int(np.argmax(score))]) / 100.0
+    low = np.abs(np.fft.rfft(frames * np.hanning(hop), axis=1))[:, :max(2, int(150 * hop / sr))].sum(axis=1)
+    beat_t = np.arange(phase, n / 100.0, period)
+    idx = np.clip((beat_t * 100).astype(int), 0, n - 1)
+    weights = [low[idx[k::4]].sum() for k in range(4)]
+    first_down = int(np.argmax(weights))
+    film = lambda t: round(float(t) - skip, 3)
+    beats = [film(t) for t in beat_t if 0 <= t - skip <= total]
+    downs = [film(t) for t in beat_t[first_down::4] if 0 <= t - skip <= total]
+    return {"bpm": round(60.0 / period, 1), "beats": beats, "downbeats": downs}
+
+
+def music_plan(edition: str, lane: str, total: float, log: bool = True) -> dict:
+    """Pick this post's track now and return what the plan needs to cut on it: track id, BPM, the
+    skip that lands the track's real ending on the last frame, and the beats and downbeats in film
+    seconds. The pick is recorded in the music log, so the final mix (pick_track) keeps the same
+    track: a post's own earlier play always comes first."""
+    track = pick_track(load_tracks(), edition, None, lane=lane, log=log)
+    bed = Path(track["path"]) if track.get("path") else MUSIC_DIR / track["file"]
+    end_skip = ending_offset(bed, total) if duration(bed) >= total + 1.0 else None
+    skip = end_skip if end_skip is not None else bed_offset(bed)
+    grid = beat_grid(bed, skip, total)
+    return {"track_id": track["id"], "title": track.get("title"), "bpm": grid["bpm"], "skip_s": skip,
+            "real_ending": end_skip is not None, "beats": grid["beats"], "downbeats": grid["downbeats"],
+            "logged": track.get("logged", "")}
 
 
 def music_mix(t: Path, bed: Path, total: float) -> Path:
@@ -1013,10 +1086,20 @@ def main() -> int:
                     "print its seconds so the scenes can be timed to it; renders nothing")
     ap.add_argument("--square-out", type=Path, help="with --film: also write the 1080x1080 LinkedIn cut, "
                     "the window y 70 to 1290 scaled into a square, which holds the kit's labels, tag and captions (the daily film's LinkedIn deliverable)")
+    ap.add_argument("--sfx", type=Path, help="with --film: a JSON list of sound effects [{at_s, what|kind, gain_db}] "
+                    "(scripts/sfx_kit.py) mixed under the voice")
+    ap.add_argument("--music-plan", type=float, metavar="SECONDS",
+                    help="pick this post's track now (logged, so the final mix keeps it) and print its beat grid "
+                         "for a film of SECONDS; needs --edition and --lane")
     ap.add_argument("--selftest", action="store_true")
     a = ap.parse_args()
     if a.selftest:
         return selftest()
+    if a.music_plan:
+        if not a.edition:
+            raise SystemExit("deck_reel: --music-plan needs --edition")
+        print(json.dumps(music_plan(a.edition, a.lane or "velocity", a.music_plan, log=not a.no_log)))
+        return 0
     if not a.out:
         ap.error("--out is required")
     if a.film or a.measure:
@@ -1127,6 +1210,10 @@ def film_main(a) -> int:
     plan = reel_voice.load(a.copy, None, n)
     try:
         voice = reel_voice.voice_all(plan)
+    except reel_voice.BudgetSpent as e:
+        print(f"deck_reel: GEMINI BUDGET SPENT ({e}). Put narration.json back to the locked lines (cached, free) "
+              "and run again; ladder event budget_spent. Never a photo post for this.", file=sys.stderr)
+        return reel_voice.BUDGET_EXIT
     except reel_voice.VoiceUnavailable as e:
         print(f"deck_reel: NO VOICE ({e}). No film was made; every video has the voice.", file=sys.stderr)
         return NO_VOICE_EXIT
@@ -1141,7 +1228,8 @@ def film_main(a) -> int:
     starts = [float(x) for x in a.starts.split(",") if x.strip()]
     edition = a.edition or a.copy.parent.name
     track = pick_track(load_tracks(), edition, a.track, lane=a.lane or "velocity", log=not a.no_log)
-    facts = build_film(a.film, a.out, starts, track, voice, plan["source"])
+    sfx = json.loads(a.sfx.read_text()) if a.sfx else None
+    facts = build_film(a.film, a.out, starts, track, voice, plan["source"], sfx=sfx)
     write_facts(a.out, facts)
     if a.square_out:
         square_cut(a.out, a.square_out)
