@@ -1,0 +1,33 @@
+{
+  "round": 4,
+  "verdict": "revise",
+  "score_0_10": 7.4,
+  "arc_assessment": "The sequence keeps its promise from the cover's 23 to the single gold ask on 07. The weak beat is the AI turn: the data center reason first appears on 06 and nothing on 03 to 05 plants it.",
+  "junction_pulls": [
+    {"from": 1, "to": 2, "strength": "strong"},
+    {"from": 2, "to": 3, "strength": "weak"},
+    {"from": 3, "to": 4, "strength": "weak"},
+    {"from": 4, "to": 5, "strength": "strong", "pull": "the slab corner on 04's sill becomes 05's slab field"},
+    {"from": 5, "to": 6, "strength": "none"},
+    {"from": 6, "to": 7, "strength": "weak"}
+  ],
+  "consistency_findings": [
+    {"severity": "major", "where": "slide 06 JBER line and slide 02 plate B", "problem": "quotes and apostrophe read curly", "resolution": "not a defect: copy_sync_check's census shows U+0022 and U+0027 only; Space Grotesk draws the neutral marks slanted. Recorded, no change."},
+    {"severity": "polish", "where": "slide 04 year ruler", "problem": "March 31st 2028 marker sits on the 8 of the inset 2028 label"}
+  ],
+  "predicted_bail_point": {"slide": 4, "why": "no AI on frames 02 to 05; the data center quote is two swipes away"},
+  "craft": {
+    "predicted_artwork_score": 7.0,
+    "weakest_frames": [
+      {"slide": 4, "score": 6.5, "cause": "b", "fix": "make the true-scale strip a modelled extrusion with a lit lip, darker lee front, grooved year ticks, the sliver as a raised nib and a two-part cast; give the slab corner its own cast"},
+      {"slide": 3, "score": 7.0, "cause": "d", "fix": "give each sheet edge its own tone (jitter, bow, warm left third, cool lee) and a longer two-part cast"},
+      {"slide": 2, "score": 7.0, "cause": "c", "fix": "carry the map plate's cast down onto the sill right of the 66.67% square"},
+      {"slide": 6, "score": 7.0, "cause": "b", "fix": "shade the liquid as a cylinder with a lit band, core, lee band and meniscus rim; delete the vertical hairline comb"}
+    ],
+    "cross_frame": [
+      {"cause": "e", "slides": [1, 2, 3, 4, 5, 6, 7], "problem": "six frames in one L* band; no felt climb 05 to 07", "fix": "lift 07 to L* 30 or more and 06 to about 24"},
+      {"cause": "a", "slides": [1, 2, 4, 5, 7], "problem": "none: the slab motif is drawn differently on each frame; reuse census clean"}
+    ],
+    "masterful_depth_frame": 5
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "slides": [
+    {
+      "file": "slide-01.html",
+      "fails": [],
+      "warns": [],
+      "contacts": [
+        "'the 23 numeral standing on the sill': shadow L* 16.1 vs ground L* 38.3, dL 22.2 at 432w"
+      ],
+      "fits": [
+        "hl 'December 23rd closescomment on Chugach'sLNG ' fits 3/3 lines at 95.5px"
+      ]
+    },
+    {
+      "file": "slide-02.html",
+      "fails": [],
+      "warns": [
+        "busy art under text (bg edge density 0.03) beneath 'NIKISKI' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility",
+        "busy art under text (bg edge density 0.05) beneath 'ANCHORAGE' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility"
+      ],
+      "contacts": [
+        "'the two thirds square seated on the sill': shadow L* 7.1 vs ground L* 27.2, dL 20.0 at 432w"
+      ],
+      "fits": [
+        "hl 'Two dockets, one on eachside of Cook Inlet' fits 2/2 lines at 95.5px"
+      ]
+    },
+    {
+      "file": "slide-03.html",
+      "fails": [],
+      "warns": [],
+      "fits": [
+        "hl 'About $54 million a yearto reserve the termi' fits 2/2 lines at 95.5px"
+      ],
+      "asserts": [
+        "'54 sheet edges, one per million dollars of the reserved terminal fee' holds: 54 vs 54 marks, counted over 54 declared marks (within 0)",
+        "'54 sheet edges, one per million dollars of the reserved terminal fee': 54 mark centres probed at r=4px, cohort median 65.9 dE, all present (weakest 56.1 dE)",
+        "'the 18 percent rise on a 700 px bill bar' holds: 126 vs 126 px (within 0.5)",
+        "'the 22 percent rise on a 700 px bill bar' holds: 154 vs 154 px (within 0.5)"
+      ]
+    },
+    {
+      "file": "slide-04.html",
+      "fails": [],
+      "warns": [],
+      "contacts": [
+        "'the true-scale strip lying on the sill': shadow L* 6.7 vs ground L* 18.2, dL 11.5 at 432w"
+      ],
+      "scales": [
+        "'the day ruler' runs 3 day of December 2026 at 100 to 23 day of December 2026 at 980; 21 declared mark(s), and the band's census finds no others",
+        "'the year ruler' runs 2,028 year at 100 to 2,032 year at 980; 9 declared mark(s), and the band's census finds no others"
+      ],
+      "fits": [
+        "hl 'Two weeks to weigha 10-year deal' fits 2/2 lines at 93.5px"
+      ],
+      "asserts": [
+        "'two weeks against 3,652 days, the sliver on an 880 px strip' holds: 3.37 vs 3.37349 px (within 0.05)"
+      ]
+    },
+    {
+      "file": "slide-05.html",
+      "fails": [],
+      "warns": [],
+      "motifs": [
+        "'the focal redaction slab': canvas 30.6 dE, page 53.8 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "fits": [
+        "hl 'Chugach asked to keep partsof the sale agree' fits 2/3 lines at 83.5px"
+      ]
+    },
+    {
+      "file": "slide-06.html",
+      "fails": [],
+      "warns": [],
+      "contacts": [
+        "'the storage cylinder standing on the sill': shadow L* 11.6 vs ground L* 26.7, dL 15.0 at 432w"
+      ],
+      "fits": [
+        "hl 'In May, Chugach saidit had no gas for a larg' fits 2/2 lines at 83px"
+      ],
+      "asserts": [
+        "'the fill line at 60.6 percent of the interior height' holds: 290.88 vs 290.88 px (within 1)"
+      ]
+    },
+    {
+      "file": "slide-07.html",
+      "fails": [],
+      "warns": [],
+      "motifs": [
+        "'the standing redaction slab': canvas 62.0 dE, page 60.4 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "fits": [
+        "hl 'Comment by 5 p.m.December 23rd' fits 2/2 lines at 117px"
+      ]
+    }
+  ],
+  "fails": 0,
+  "warns": 2,
+  "verdict": "WARN",
+  "reuse": {
+    "limit": 3,
+    "recorded": 7,
+    "helpers": [],
+    "functions": []
+  }
+}

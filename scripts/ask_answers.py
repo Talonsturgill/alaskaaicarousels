@@ -1416,6 +1416,13 @@ def ship(out):
         # over the ceiling with only 292 bytes of headroom that morning).
         if isinstance(r.get("dates"), list):
             r = dict(r, dates=[d[:2] for d in r["dates"]])
+        # statusLabel is a fixed function of status (STATUS_LABEL), so the
+        # shipped row drops it when it matches and the page puts it back from
+        # the same table (site_build.py, beside the `h` seed rebuild). Lossless,
+        # and it bought the room No.137's RCA docket item needed under the
+        # inline ceiling (2026-12-10, 194 bytes over).
+        if r.get("statusLabel") and r.get("statusLabel") == STATUS_LABEL.get(r.get("status")):
+            r = {k: v for k, v in r.items() if k != "statusLabel"}
         rows.append(r)
     # A catalogued question names its decision by id, and every decision
     # carries about seventeen of them, so each id went out seventeen times

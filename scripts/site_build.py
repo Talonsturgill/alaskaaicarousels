@@ -2755,6 +2755,13 @@ ASK_JS = r"""
       }
       IDX[i].hay = h + (IDX[i].hay ? ' ' + IDX[i].hay : '');
     }
+    /* statusLabel ships only when it differs from the fixed label of its
+       status (ask_answers.py STATUS_LABEL), so put the label back here. */
+    var SL = {'open-for-comment': 'open for comment', 'pending-decision': 'pending a decision',
+              'decided': 'decided', 'closed': 'closed', 'watching': 'being watched'};
+    for (i = 0; i < NALL; i++) {
+      if (!IDX[i].statusLabel) IDX[i].statusLabel = SL[IDX[i].status] || IDX[i].status;
+    }
   })();
   var byId = {}, bi;
   for (bi = 0; bi < NALL; bi++) byId[IDX[bi].id] = IDX[bi];

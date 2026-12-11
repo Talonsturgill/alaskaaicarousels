@@ -1,330 +1,388 @@
 {
  "name": "Alaska AI view scorecard",
  "description": "Which Alaska AI posts earn views on which platform, projected to 7 days and divided by each platform median. A lift of 1.0 is a typical post.",
- "updated": "2026-12-08T06:09:59Z",
+ "updated": "2026-12-11T06:08:53Z",
  "canonical": "https://alaskaaihq.com/views.json",
  "baseline_days": 30,
- "posts_scored": 316,
+ "posts_scored": 367,
  "platform_share_of_views": {
-  "facebook": 0.472,
-  "instagram": 0.277,
-  "tiktok": 0.167,
-  "youtube": 0.029,
-  "x": 0.028,
-  "linkedin": 0.026,
-  "threads": 0.002,
+  "facebook": 0.697,
+  "instagram": 0.144,
+  "tiktok": 0.111,
+  "linkedin": 0.017,
+  "youtube": 0.016,
+  "x": 0.015,
+  "threads": 0.001,
   "pinterest": 0.0
  },
  "overall": {
   "beat": {
-   "science_climate": {
-    "n": 45,
-    "weighted_lift": 1.64
-   },
    "public_safety": {
-    "n": 28,
-    "weighted_lift": 1.58
+    "n": 25,
+    "weighted_lift": 2.07
    },
    "maritime_arctic": {
     "n": 11,
-    "weighted_lift": 1.33
+    "weighted_lift": 1.38
    },
-   "transportation": {
-    "n": 34,
-    "weighted_lift": 0.75
-   },
-   "health": {
-    "n": 14,
-    "weighted_lift": 0.53
+   "science_climate": {
+    "n": 39,
+    "weighted_lift": 1.24
    },
    "energy_data_centers": {
-    "n": 41,
-    "weighted_lift": 0.43
+    "n": 63,
+    "weighted_lift": 0.84
    },
-   "government_policy": {
-    "n": 78,
-    "weighted_lift": 0.38
+   "transportation": {
+    "n": 43,
+    "weighted_lift": 0.75
+   },
+   "education": {
+    "n": 13,
+    "weighted_lift": 0.59
+   },
+   "health": {
+    "n": 16,
+    "weighted_lift": 0.5
    },
    "wildlife_fisheries": {
     "n": 20,
-    "weighted_lift": 0.37
+    "weighted_lift": 0.32
    },
-   "education": {
-    "n": 7,
-    "weighted_lift": 0.33
+   "government_policy": {
+    "n": 99,
+    "weighted_lift": 0.3
    },
    "business_economy": {
-    "n": 38,
-    "weighted_lift": 0.28
+    "n": 37,
+    "weighted_lift": 0.22
+   },
+   "other": {
+    "n": 1,
+    "weighted_lift": 0.05
    }
   },
   "hook": {
    "number": {
-    "n": 62,
-    "weighted_lift": 1.25
+    "n": 118,
+    "weighted_lift": 1.24
    },
    "named_actor": {
-    "n": 133,
-    "weighted_lift": 0.57
-   },
-   "callback": {
-    "n": 12,
-    "weighted_lift": 0.56
+    "n": 144,
+    "weighted_lift": 0.4
    },
    "statement": {
-    "n": 102,
-    "weighted_lift": 0.43
+    "n": 96,
+    "weighted_lift": 0.34
+   },
+   "callback": {
+    "n": 4,
+    "weighted_lift": 0.32
    },
    "question": {
-    "n": 7,
-    "weighted_lift": 0.27
+    "n": 5,
+    "weighted_lift": 0.11
    }
   },
   "length": {
    "short": {
-    "n": 71,
-    "weighted_lift": 1.48
+    "n": 105,
+    "weighted_lift": 0.97
    },
    "medium": {
-    "n": 106,
-    "weighted_lift": 0.6
+    "n": 147,
+    "weighted_lift": 0.61
    },
    "long": {
-    "n": 139,
-    "weighted_lift": 0.47
+    "n": 115,
+    "weighted_lift": 0.38
    }
   },
   "format": {
    "film": {
-    "n": 180,
-    "weighted_lift": 1.39
+    "n": 195,
+    "weighted_lift": 1.5
    },
    "deck_reel": {
-    "n": 14,
-    "weighted_lift": 1.13
+    "n": 21,
+    "weighted_lift": 1.25
    },
    "deck_pdf": {
-    "n": 26,
-    "weighted_lift": 1.06
+    "n": 28,
+    "weighted_lift": 0.98
    },
    "text_post": {
     "n": 6,
     "weighted_lift": 0.41
    },
    "deck_photos": {
-    "n": 90,
+    "n": 117,
     "weighted_lift": 0.11
    }
   },
   "lane": {
    "film": {
-    "n": 180,
-    "weighted_lift": 1.39
+    "n": 195,
+    "weighted_lift": 1.5
    },
    "other": {
     "n": 6,
     "weighted_lift": 0.41
    },
    "deck": {
-    "n": 130,
-    "weighted_lift": 0.17
+    "n": 166,
+    "weighted_lift": 0.18
    }
   }
  },
  "today": {
-  "alaska_date": "2026-12-07",
-  "mode": "exploit"
+  "alaska_date": "2026-12-10",
+  "mode": "explore"
  },
  "how_to_use": "Follows outrank views (owner, December 8th, 2026: growth is followers). Lean the story, hook, length and format toward what earns follows in the follows table, and use the view tables to break ties and to read format and timing. Never trade a fact, a source, a house rule or a platform norm for a winner. On an explore day try one lever the scorecard has not proven, and say which.",
+ "first_3_seconds": {
+  "platform": "instagram",
+  "what": "percent of viewers who left before second 3 (lower is better)",
+  "target_under": 30.0,
+  "reels": 45,
+  "median_skip_3s": 40.8,
+  "by": {
+   "lane": {
+    "film": {
+     "n": 39,
+     "median_skip_3s": 37.8
+    },
+    "deck": {
+     "n": 6,
+     "median_skip_3s": 78.8
+    }
+   },
+   "format": {
+    "film": {
+     "n": 39,
+     "median_skip_3s": 37.8
+    },
+    "deck_reel": {
+     "n": 6,
+     "median_skip_3s": 78.8
+    }
+   },
+   "hook": {
+    "named_actor": {
+     "n": 16,
+     "median_skip_3s": 32.4
+    },
+    "statement": {
+     "n": 10,
+     "median_skip_3s": 41.1
+    },
+    "number": {
+     "n": 18,
+     "median_skip_3s": 54.1
+    },
+    "callback": {
+     "n": 1,
+     "median_skip_3s": 90.0
+    }
+   }
+  }
+ },
  "follows": {
   "window_days": 30,
-  "total": 40.0,
+  "total": 44.0,
   "by_platform": {
    "tiktok": {
-    "follows": 22.0,
-    "posts_measured": 57,
+    "follows": 26.0,
+    "posts_measured": 65,
     "source": "per post"
    },
    "facebook": {
     "follows": 18.0,
-    "posts_measured": 73,
+    "posts_measured": 80,
     "source": "Page daily follows shared by views (estimate)"
    },
    "instagram": {
     "follows": 0.0,
-    "posts_measured": 20,
+    "posts_measured": 23,
     "source": "per post"
    },
    "pinterest": {
     "follows": 0.0,
-    "posts_measured": 13,
+    "posts_measured": 14,
     "source": "per post"
    }
   },
   "levers": {
    "beat": {
     "business_economy": {
-     "n": 23,
-     "follows": 7.7,
-     "expected": 4.3,
-     "lift": 1.64
+     "n": 22,
+     "follows": 7.4,
+     "expected": 3.8,
+     "lift": 1.75
     },
     "science_climate": {
-     "n": 19,
-     "follows": 7.8,
-     "expected": 4.6,
-     "lift": 1.56
+     "n": 18,
+     "follows": 7.5,
+     "expected": 4.1,
+     "lift": 1.66
     },
     "maritime_arctic": {
      "n": 2,
      "follows": 1.1,
      "expected": 0.5,
-     "lift": 1.42
+     "lift": 1.41
     },
     "wildlife_fisheries": {
      "n": 10,
-     "follows": 3.3,
+     "follows": 3.2,
      "expected": 2.1,
-     "lift": 1.39
+     "lift": 1.37
     },
     "public_safety": {
-     "n": 12,
-     "follows": 3.6,
-     "expected": 2.8,
-     "lift": 1.2
+     "n": 10,
+     "follows": 3.4,
+     "expected": 2.4,
+     "lift": 1.28
     },
-    "government_policy": {
-     "n": 43,
-     "follows": 7.1,
-     "expected": 8.2,
-     "lift": 0.88
+    "energy_data_centers": {
+     "n": 34,
+     "follows": 5.9,
+     "expected": 6.3,
+     "lift": 0.94
     },
     "other": {
      "n": 1,
      "follows": 0.0,
      "expected": 0.3,
-     "lift": 0.78
+     "lift": 0.76
+    },
+    "government_policy": {
+     "n": 51,
+     "follows": 6.8,
+     "expected": 10.0,
+     "lift": 0.71
+    },
+    "transportation": {
+     "n": 20,
+     "follows": 1.9,
+     "expected": 4.7,
+     "lift": 0.51
     },
     "education": {
-     "n": 2,
+     "n": 6,
      "follows": 0.1,
-     "expected": 0.5,
-     "lift": 0.7
-    },
-    "energy_data_centers": {
-     "n": 26,
-     "follows": 1.7,
-     "expected": 4.5,
-     "lift": 0.5
+     "expected": 1.5,
+     "lift": 0.43
     },
     "health": {
      "n": 8,
-     "follows": 0.1,
+     "follows": 0.0,
      "expected": 1.6,
-     "lift": 0.42
-    },
-    "transportation": {
-     "n": 17,
-     "follows": 0.8,
-     "expected": 3.9,
-     "lift": 0.38
+     "lift": 0.4
     }
    },
    "hook": {
     "question": {
-     "n": 4,
+     "n": 3,
      "follows": 5.0,
-     "expected": 0.8,
-     "lift": 3.34
+     "expected": 0.5,
+     "lift": 3.94
     },
     "number": {
-     "n": 36,
-     "follows": 15.2,
-     "expected": 7.5,
-     "lift": 1.9
-    },
-    "statement": {
-     "n": 50,
-     "follows": 5.9,
-     "expected": 9.8,
-     "lift": 0.63
+     "n": 61,
+     "follows": 19.0,
+     "expected": 13.2,
+     "lift": 1.41
     },
     "callback": {
-     "n": 5,
-     "follows": 0.3,
-     "expected": 1.0,
-     "lift": 0.63
+     "n": 1,
+     "follows": 0.0,
+     "expected": 0.0,
+     "lift": 1.0
+    },
+    "statement": {
+     "n": 45,
+     "follows": 5.7,
+     "expected": 8.6,
+     "lift": 0.7
     },
     "named_actor": {
-     "n": 68,
-     "follows": 6.9,
-     "expected": 14.1,
-     "lift": 0.52
+     "n": 72,
+     "follows": 7.6,
+     "expected": 14.9,
+     "lift": 0.54
     }
    },
    "length": {
     "long": {
-     "n": 73,
-     "follows": 17.9,
-     "expected": 15.5,
-     "lift": 1.15
-    },
-    "medium": {
-     "n": 54,
-     "follows": 12.9,
-     "expected": 11.6,
-     "lift": 1.1
+     "n": 58,
+     "follows": 16.3,
+     "expected": 11.5,
+     "lift": 1.38
     },
     "short": {
-     "n": 36,
-     "follows": 2.5,
-     "expected": 6.1,
-     "lift": 0.49
+     "n": 52,
+     "follows": 8.6,
+     "expected": 10.4,
+     "lift": 0.84
+    },
+    "medium": {
+     "n": 72,
+     "follows": 12.4,
+     "expected": 15.3,
+     "lift": 0.82
     }
    },
    "format": {
     "film": {
-     "n": 71,
-     "follows": 23.5,
-     "expected": 18.2,
-     "lift": 1.28
+     "n": 79,
+     "follows": 26.8,
+     "expected": 20.5,
+     "lift": 1.3
     },
     "deck_reel": {
      "n": 7,
-     "follows": 1.6,
-     "expected": 1.7,
-     "lift": 0.98
+     "follows": 1.4,
+     "expected": 1.5,
+     "lift": 0.94
+    },
+    "photo_post": {
+     "n": 1,
+     "follows": 0.0,
+     "expected": 0.2,
+     "lift": 0.82
     },
     "deck_photos": {
-     "n": 85,
-     "follows": 8.1,
-     "expected": 13.4,
+     "n": 95,
+     "follows": 9.1,
+     "expected": 15.1,
      "lift": 0.63
     }
    },
    "lane": {
     "film": {
-     "n": 71,
-     "follows": 23.5,
-     "expected": 18.2,
+     "n": 80,
+     "follows": 26.8,
+     "expected": 20.7,
      "lift": 1.28
     },
     "deck": {
-     "n": 92,
-     "follows": 9.8,
-     "expected": 15.1,
-     "lift": 0.67
+     "n": 102,
+     "follows": 10.5,
+     "expected": 16.6,
+     "lift": 0.65
     }
    }
   }
  },
  "platforms": {
   "instagram": {
-   "posts_scored": 55,
-   "baseline_7d_views": 147.0,
+   "posts_scored": 66,
+   "baseline_7d_views": 79.6,
    "winners": {
     "beat": [
      "transportation",
+     "public_safety",
      "science_climate"
     ],
     "hook": [
@@ -339,7 +397,10 @@
     "lane": [
      "film"
     ],
-    "daypart": [],
+    "daypart": [
+     "evening",
+     "midday"
+    ],
     "weekday": []
    },
    "losers": {
@@ -348,12 +409,11 @@
      "energy_data_centers",
      "business_economy"
     ],
-    "hook": [
-     "callback"
+    "hook": [],
+    "length": [
+     "long"
     ],
-    "length": [],
     "format": [
-     "deck_reel",
      "deck_photos"
     ],
     "lane": [
@@ -371,16 +431,16 @@
      "format": "film",
      "beat": "transportation",
      "hook": "named_actor",
-     "projected_7d_views": 1550,
-     "lift": 10.54
+     "projected_7d_views": 1364,
+     "lift": 17.13
     },
     {
      "title": "About 99% of this drone's swamp grass flags were real. It caught only 29% of the items. A ",
      "format": "film",
      "beat": "public_safety",
      "hook": "number",
-     "projected_7d_views": 1243,
-     "lift": 8.46
+     "projected_7d_views": 1245,
+     "lift": 15.64
     },
     {
      "title": "Waymo is winter testing in Fairbanks. The paper answer to black ice is specific, and the q",
@@ -388,13 +448,13 @@
      "beat": "transportation",
      "hook": "named_actor",
      "projected_7d_views": 1198,
-     "lift": 8.15
+     "lift": 15.05
     }
    ]
   },
   "facebook": {
-   "posts_scored": 60,
-   "baseline_7d_views": 238.5,
+   "posts_scored": 71,
+   "baseline_7d_views": 242.3,
    "winners": {
     "beat": [],
     "hook": [],
@@ -404,19 +464,20 @@
     ],
     "lane": [],
     "daypart": [
-     "afternoon",
-     "morning"
+     "evening"
     ],
     "weekday": []
    },
    "losers": {
     "beat": [
-     "energy_data_centers",
      "wildlife_fisheries",
+     "education",
      "government_policy",
      "business_economy"
     ],
-    "hook": [],
+    "hook": [
+     "statement"
+    ],
     "length": [],
     "format": [
      "deck_photos"
@@ -425,44 +486,43 @@
      "deck"
     ],
     "daypart": [
+     "midday",
      "night"
     ],
     "weekday": []
    },
    "top_posts": [
     {
+     "title": "200 MW is the full build planned for the Cook Inlet power link, a direct current line from",
+     "format": "deck_photos",
+     "beat": "energy_data_centers",
+     "hook": "number",
+     "projected_7d_views": 34952,
+     "lift": 144.25
+    },
+    {
+     "title": "200 MW is the full build planned for the Cook Inlet power link between Beluga and Soldotna",
+     "format": "film",
+     "beat": "energy_data_centers",
+     "hook": "number",
+     "projected_7d_views": 7206,
+     "lift": 29.74
+    },
+    {
      "title": "The Bird That Says No, an AI Canary for Rare Earths in Alaska",
      "format": "film",
      "beat": "science_climate",
      "hook": "number",
      "projected_7d_views": 5475,
-     "lift": 22.96
-    },
-    {
-     "title": "About 99% of this drone's swamp grass flags were real. It caught only 29% of the items. A ",
-     "format": "film",
-     "beat": "public_safety",
-     "hook": "number",
-     "projected_7d_views": 5441,
-     "lift": 22.81
-    },
-    {
-     "title": "A magnitude 7.4 hit under the sea southwest of Kiska Island on Nov. 29. The tsunami center",
-     "format": "film",
-     "beat": "science_climate",
-     "hook": "number",
-     "projected_7d_views": 1797,
-     "lift": 7.54
+     "lift": 22.6
     }
    ]
   },
   "youtube": {
-   "posts_scored": 38,
-   "baseline_7d_views": 19.6,
+   "posts_scored": 42,
+   "baseline_7d_views": 19.4,
    "winners": {
-    "beat": [
-     "transportation"
-    ],
+    "beat": [],
     "hook": [],
     "length": [
      "short"
@@ -470,6 +530,7 @@
     "format": [],
     "lane": [],
     "daypart": [
+     "evening",
      "morning"
     ],
     "weekday": []
@@ -480,9 +541,7 @@
      "business_economy"
     ],
     "hook": [],
-    "length": [
-     "long"
-    ],
+    "length": [],
     "format": [
      "deck_reel"
     ],
@@ -490,7 +549,6 @@
      "deck"
     ],
     "daypart": [
-     "evening",
      "afternoon",
      "midday"
     ],
@@ -503,15 +561,15 @@
      "beat": "maritime_arctic",
      "hook": "statement",
      "projected_7d_views": 389,
-     "lift": 19.86
+     "lift": 20.09
     },
     {
-     "title": "Take a Number · a Cook Inlet subsea data center study permit",
+     "title": "Anchorage police drone pods and the rules written first · Rules First",
      "format": "film",
-     "beat": "science_climate",
+     "beat": "government_policy",
      "hook": "number",
-     "projected_7d_views": 140,
-     "lift": 7.13
+     "projected_7d_views": 149,
+     "lift": 7.68
     },
     {
      "title": "Two Pixels, One New Name, NOAA's seal finder gets a new label",
@@ -519,15 +577,18 @@
      "beat": "wildlife_fisheries",
      "hook": "statement",
      "projected_7d_views": 114,
-     "lift": 5.81
+     "lift": 5.87
     }
    ]
   },
   "tiktok": {
-   "posts_scored": 53,
-   "baseline_7d_views": 124.0,
+   "posts_scored": 64,
+   "baseline_7d_views": 131.0,
    "winners": {
-    "beat": [],
+    "beat": [
+     "business_economy",
+     "energy_data_centers"
+    ],
     "hook": [],
     "length": [],
     "format": [],
@@ -543,7 +604,9 @@
     "length": [],
     "format": [],
     "lane": [],
-    "daypart": [],
+    "daypart": [
+     "midday"
+    ],
     "weekday": []
    },
    "top_posts": [
@@ -553,7 +616,15 @@
      "beat": "business_economy",
      "hook": "question",
      "projected_7d_views": 1605,
-     "lift": 12.94
+     "lift": 12.25
+    },
+    {
+     "title": "200 MW under Cook Inlet starts with two converter stations, and AEA just put their design ",
+     "format": "film",
+     "beat": "business_economy",
+     "hook": "number",
+     "projected_7d_views": 788,
+     "lift": 6.02
     },
     {
      "title": "A 50-year state land lease, a gas-powered data center on the North Slope, and a notice tha",
@@ -561,21 +632,13 @@
      "beat": "energy_data_centers",
      "hook": "statement",
      "projected_7d_views": 569,
-     "lift": 4.59
-    },
-    {
-     "title": "Waymo in Fairbanks, what's on the record and what isn't",
-     "format": "deck_photos",
-     "beat": "transportation",
-     "hook": "named_actor",
-     "projected_7d_views": 353,
-     "lift": 2.85
+     "lift": 4.34
     }
    ]
   },
   "linkedin": {
-   "posts_scored": 55,
-   "baseline_7d_views": 19.0,
+   "posts_scored": 65,
+   "baseline_7d_views": 19.3,
    "winners": {
     "beat": [
      "energy_data_centers",
@@ -584,17 +647,22 @@
     "hook": [
      "number"
     ],
-    "length": [],
-    "format": [],
+    "length": [
+     "short"
+    ],
+    "format": [
+     "deck_photos"
+    ],
     "lane": [],
     "daypart": [
-     "afternoon",
-     "morning"
+     "morning",
+     "midday"
     ],
     "weekday": []
    },
    "losers": {
     "beat": [
+     "public_safety",
      "health"
     ],
     "hook": [],
@@ -613,23 +681,23 @@
      "beat": "energy_data_centers",
      "hook": "number",
      "projected_7d_views": 156,
-     "lift": 8.21
+     "lift": 8.08
     },
     {
-     "title": "Two Runs Out of Nenana",
+     "title": "200 MW is what the Cook Inlet power link is built to carry under the water between Beluga ",
      "format": "film",
-     "beat": "transportation",
-     "hook": "statement",
-     "projected_7d_views": 68,
-     "lift": 3.58
-    },
-    {
-     "title": "Alaska could get 116% to 594% more lightning strikes by 2100, under high emissions. Lightn",
-     "format": "film",
-     "beat": "public_safety",
+     "beat": "energy_data_centers",
      "hook": "number",
-     "projected_7d_views": 57,
-     "lift": 3.0
+     "projected_7d_views": 86,
+     "lift": 4.48
+    },
+    {
+     "title": "200 MW is the full build planned for the Cook Inlet power link, and on November 30th the A",
+     "format": "deck_photos",
+     "beat": "energy_data_centers",
+     "hook": "number",
+     "projected_7d_views": 74,
+     "lift": 3.88
     }
    ]
   },
@@ -701,30 +769,22 @@
    ]
   },
   "threads": {
-   "posts_scored": 14,
-   "baseline_7d_views": 3.3,
+   "posts_scored": 17,
+   "baseline_7d_views": 3.2,
    "winners": {
     "beat": [],
     "hook": [],
     "length": [],
-    "format": [
-     "deck_photos"
-    ],
-    "lane": [
-     "deck"
-    ],
-    "daypart": [
-     "midday"
-    ],
+    "format": [],
+    "lane": [],
+    "daypart": [],
     "weekday": [
      "weekend"
     ]
    },
    "losers": {
     "beat": [],
-    "hook": [
-     "statement"
-    ],
+    "hook": [],
     "length": [],
     "format": [],
     "lane": [],
@@ -738,7 +798,7 @@
      "beat": "government_policy",
      "hook": "callback",
      "projected_7d_views": 20,
-     "lift": 5.99
+     "lift": 6.33
     },
     {
      "title": "Chugach Electric booked LNG import room at Nikiski for about $54 million a year. It hasn't",
@@ -746,7 +806,7 @@
      "beat": "energy_data_centers",
      "hook": "named_actor",
      "projected_7d_views": 17,
-     "lift": 5.17
+     "lift": 5.47
     },
     {
      "title": "Alaska owns a $20 million data center company and on Monday it gets a new board. AIDEA vot",
@@ -754,12 +814,12 @@
      "beat": "business_economy",
      "hook": "number",
      "projected_7d_views": 12,
-     "lift": 3.78
+     "lift": 4.0
     }
    ]
   },
   "pinterest": {
-   "posts_scored": 14,
+   "posts_scored": 15,
    "baseline_7d_views": 0.0,
    "winners": {
     "beat": [],
@@ -773,7 +833,8 @@
    "losers": {
     "beat": [
      "energy_data_centers",
-     "government_policy"
+     "government_policy",
+     "business_economy"
     ],
     "hook": [
      "named_actor",
@@ -790,9 +851,9 @@
      "film"
     ],
     "daypart": [
+     "midday",
      "afternoon",
-     "evening",
-     "midday"
+     "evening"
     ],
     "weekday": [
      "weekend",

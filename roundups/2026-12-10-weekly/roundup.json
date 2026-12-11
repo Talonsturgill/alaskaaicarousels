@@ -1,0 +1,61 @@
+{
+ "edition_id": "2026-12-10-weekly",
+ "cover": {
+  "headline": "Alaska's 13th governor took office this week"
+ },
+ "summary": "Alaska's 13th governor took the oath, the RCA opened review of Chugach's Beluga River sale, and state and federal agencies put AI into their plans.",
+ "items": [
+  {
+   "tag": "New governor",
+   "short": "Kreiss-Tomkins sworn in",
+   "lead_key": "news:kreiss-tomkins-sworn-in",
+   "headline": "Jonathan Kreiss-Tomkins took the oath as Alaska's 13th governor in Sitka.",
+   "body": "He pledged this summer to halt data center development until lawmakers write rules that protect Alaskans. He named school funding his top priority.",
+   "source_name": "Alaska Public Media",
+   "source_url": "https://alaskapublic.org/news/politics/2026-12-07/gov-jonathan-kreiss-tomkins-takes-office-promising-today-we-are-changing-course",
+   "evidence": "Jonathan Kreiss-Tomkins was sworn in as Alaska’s 13th governor Monday in his hometown of Sitka, after winning a four-way race with 51% of the vote last month."
+  },
+  {
+   "tag": "Power and gas",
+   "short": "RCA opens Chugach gas dockets",
+   "lead_key": "docket:rca-chugach-lng-bru-dockets",
+   "headline": "The RCA opened review of Chugach's sale of its 66.67% Beluga River share to Hilcorp.",
+   "body": "Chugach also asked to recover what it will pay to import LNG and to keep parts of the deal confidential. Gas sets the price of Railbelt power for homes and any data center.",
+   "source_name": "Regulatory Commission of Alaska",
+   "source_url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=226151",
+   "evidence": "Chugach’s 66.67% ownership interest in the Beluga River Unit (BRU)"
+  },
+  {
+   "tag": "Fisheries",
+   "short": "Pollock video review at 74%",
+   "lead_key": "deck:2026-12-08",
+   "headline": "Fisheries reviewers said 74% of 738 pollock camera drives from 2025 were checked.",
+   "body": "The review team's goal is every drive by March of the following year. NMFS lists a project to scale AI tools for this video, which is how the fleet's catch gets counted.",
+   "source_name": "PSMFC at the North Pacific Council",
+   "source_url": "https://meetings.npfmc.org/CommentReview/DownloadFile?p=6ee41ecd-55d3-419c-9ef0-a03eb555596f.pdf&fileName=PPT%20B9%20PSMFC%20Update.pdf",
+   "evidence": "Pollock • 2025 – 74% reviewed (of 738 drives) • 2026 – 70% reviewed to date (of 574 drives)"
+  },
+  {
+   "tag": "State agencies",
+   "short": "DOT&PF lists AI training",
+   "lead_key": "agency:dotpf-dmio-annual-training-rfi",
+   "headline": "DOT&PF asked vendors about staff training and listed AI among the subjects.",
+   "body": "The request names Data Analytics, Artificial Intelligence, and Emerging Technologies as one subject. It is for planning only, not a solicitation.",
+   "source_name": "Alaska DOT&PF public notice",
+   "source_url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=226120",
+   "evidence": "9. Data Analytics, Artificial Intelligence, and Emerging Technologies"
+  }
+ ],
+ "watch": [
+  {
+   "date": "2026-12-18",
+   "what": "DOT&PF takes vendor answers on staff training, AI included",
+   "source_url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=226120"
+  },
+  {
+   "date": "2026-12-23",
+   "what": "Comments close at the RCA on Chugach's Beluga River sale and LNG costs",
+   "source_url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=226151"
+  }
+ ]
+}
