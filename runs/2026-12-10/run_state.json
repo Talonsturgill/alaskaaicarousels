@@ -18,10 +18,35 @@
     "flow_review": "pending",
     "assemble": "pending",
     "scoring": "pending",
-    "ship": "pending",
+    "ship": "done",
     "upgrade": "pending",
     "gmail": "pending",
-    "retro": "pending"
+    "retro": "done",
+    "pr": "done",
+    "merge": "done",
+    "gmail_draft": "done",
+    "social": "done",
+    "roundup": "done",
+    "agency_lane": "done",
+    "velocity_backstop": "done",
+    "comments": "done",
+    "caption_audit": "done",
+    "coverage_heal": "done",
+    "nightly_check": "done"
   },
-  "revision_rounds": 5
+  "revision_rounds": 5,
+  "phase_3_6": {
+    "site_signoff": "SITE SIGN-OFF: PASS, 348 pages, 18 checks (re-run after the build, 2026-12-11)",
+    "gaswatch_live": "GAS WATCH LIVE: WARN, upstream: CINGSA prints the Available Capacity cell as '0]', storage verified and published, capacity rates kept unavailable; incident filed",
+    "gaswatch_pagecheck": "gas watch page check: PASS",
+    "cron_health": "CRON HEALTH: gaswatch.yml failing on the upstream CINGSA cell (incident filed); docket-watch missed run dispatched and succeeded; everything else PASS",
+    "site_fixes": "ask box payload packed losslessly back under its 190,000 byte ceiling"
+  },
+  "pr": 666,
+  "merged_sha": "35c6c56de9bee5b1d36b0f826f56f7e1cef1829a",
+  "status": "complete",
+  "social": {
+    "deck": "6 platforms scheduled Friday, 4 skipped as story-guard repeats",
+    "roundup": "10 platforms scheduled Friday, Discord not connected"
+  }
 }

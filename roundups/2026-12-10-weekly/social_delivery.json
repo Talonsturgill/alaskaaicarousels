@@ -1,0 +1,149 @@
+{
+ "edition": "2026-12-10-weekly",
+ "slot": "roundup",
+ "reel": {
+  "path": "out/roundup/2026-12-10-weekly/reel.mp4",
+  "sha256": "c9d3f9bef4d35938a2d65c386d874a15aa02c3f3782f204e3cba8d625895b12d",
+  "verdict": "released_at_cap (cut 61, hard fails T4 and T5, review round 6)",
+  "sound_check": "pass",
+  "motion_check": "pass",
+  "voice": "Sulafat via gemini-3.1-flash-tts-preview",
+  "narration_source": "roundups/2026-12-10-weekly/narration.json",
+  "voice_over_music_db": 13.5,
+  "music": "Original beat",
+  "track_id": "lyria-roundup-2026-12-10-weekly-a1de8c9add",
+  "music_log": "kept",
+  "credit": "Original music made for this video with Google Lyria"
+ },
+ "linkedin_caption_check": "PASS (846 chars, hook 92), deck summary rewritten to avoid \"opened review\"",
+ "linkedin_mentions": [
+  "Alaska Public Media",
+  "NOAA Fisheries"
+ ],
+ "x_cap": "trailing 24h before 2026-12-12T03:45Z: 2 published + 3 scheduled X posts + this = 6 of 10",
+ "story_guard": "exempt (weekly roundup)",
+ "instagram_alert_ask": "helper decides by Alaska date (Friday); not verified in caption until live",
+ "platforms": {
+  "facebook": {
+   "state": "SCHEDULED",
+   "media_type": "video",
+   "request_id": "f5643ab87c1b442dbb507f23b17b5b60",
+   "job_id": "267676c40baa4701a434d311abffd806",
+   "scheduled_utc": "2026-12-12T01:00:00Z",
+   "scheduled_alaska": "Fri Dec 11 04:00 PM AKST",
+   "receipt": "out/roundup/2026-12-10-weekly/social/upload-post-e2ca50a376555f12ef51076cfe5bfa5809891846db5bee6ea157489152898c39.json",
+   "job_confirmed": "queued (read status, 2026-12-11)",
+   "first_comment": "UNKNOWN until published (verify next run)"
+  },
+  "instagram": {
+   "state": "SCHEDULED",
+   "media_type": "video",
+   "request_id": "ddc1e2cfeb964ff698e7af492c6de852",
+   "job_id": "f09b7a48590b4d15ad25f93c981f38ae",
+   "scheduled_utc": "2026-12-11T23:30:00Z",
+   "scheduled_alaska": "Fri Dec 11 02:30 PM AKST",
+   "receipt": "out/roundup/2026-12-10-weekly/social/upload-post-e6f4e7408961be1df1b8ad5384478ecbd886da3b1c5f9c8f6d5a4f46a6c8e653.json",
+   "job_confirmed": "queued (read status, 2026-12-11)",
+   "first_comment": "UNKNOWN until published (verify next run)"
+  },
+  "youtube": {
+   "state": "SCHEDULED",
+   "media_type": "video",
+   "request_id": "c53237d0071f4db98d2d01d5db95d4d2",
+   "job_id": "713352a6c86a41b185ed32dbfd0294c1",
+   "scheduled_utc": "2026-12-11T19:30:00Z",
+   "scheduled_alaska": "Fri Dec 11 10:30 AM AKST",
+   "receipt": "out/roundup/2026-12-10-weekly/social/upload-post-6112c27ff88830e623615b0a4569f148ed45b3299b4c5ed47806cbc93ec9500b.json",
+   "job_confirmed": "queued (read status, 2026-12-11)",
+   "first_comment": "UNKNOWN until published (verify next run)"
+  },
+  "linkedin": {
+   "state": "SCHEDULED",
+   "media_type": "video",
+   "request_id": "e4ef5fbb2ceb46c18e36e18ffb8aa213",
+   "job_id": "bc22cf3bfc754709bddd25617c2e794f",
+   "scheduled_utc": "2026-12-11T17:30:00Z",
+   "scheduled_alaska": "Fri Dec 11 08:30 AM AKST",
+   "receipt": "out/roundup/2026-12-10-weekly/social/upload-post-7a89872dd55cf80f9fa299db2bb3101598aaea8ca3fccb5c27ac10913042e39d.json",
+   "job_confirmed": "queued (read status, 2026-12-11)",
+   "first_comment": "UNKNOWN until published (verify next run)",
+   "note": "Reel instead of the PDF: format_mix refused a still (would be still 4 of the last 5 LinkedIn posts)"
+  },
+  "tiktok": {
+   "state": "SCHEDULED",
+   "media_type": "video",
+   "request_id": "dfceaa40029e4adaa7b750e801f571b4",
+   "job_id": "2f2ca84dad024b259a10db20e82b4e3f",
+   "scheduled_utc": "2026-12-11T22:30:00Z",
+   "scheduled_alaska": "Fri Dec 11 01:30 PM AKST",
+   "receipt": "out/roundup/2026-12-10-weekly/social/upload-post-95fcc0044672caec6d1cc20c7490924f61c8b3a3bef149aa72615062b72fe6d0.json",
+   "job_confirmed": "queued (read status, 2026-12-11)",
+   "note": "Reel instead of photo slides: format_mix refused a still (would be still 4 of the last 5 posts on this platform); no legitimate fallback for a roundup"
+  },
+  "x": {
+   "state": "SCHEDULED",
+   "media_type": "video",
+   "request_id": "a35209b079584deab5a0a51ccf551861",
+   "job_id": "d20eb54071234fcdaffe41d726656eeb",
+   "scheduled_utc": "2026-12-12T03:45:00Z",
+   "scheduled_alaska": "Fri Dec 11 06:45 PM AKST",
+   "receipt": "out/roundup/2026-12-10-weekly/social/upload-post-ded0b981ddea390eb590f02dcd0be8d63a2b6365dff62fb1ce4208160c62f7e9.json",
+   "job_confirmed": "queued (read status, 2026-12-11)",
+   "note": "Reel instead of photo slides: format_mix refused a still (would be still 4 of the last 5 posts on this platform); no legitimate fallback for a roundup"
+  },
+  "threads": {
+   "state": "SCHEDULED",
+   "media_type": "video",
+   "request_id": "def53a0bb6244505a944198e50c15a94",
+   "job_id": "79e8d4b06b9e4747961edb34eab0fb52",
+   "scheduled_utc": "2026-12-11T22:00:00Z",
+   "scheduled_alaska": "Fri Dec 11 01:00 PM AKST",
+   "receipt": "out/roundup/2026-12-10-weekly/social/upload-post-103fd39a43502c9fed0f71cbd650e793091e835955ed668e24f11043eb5641df.json",
+   "job_confirmed": "queued (read status, 2026-12-11)",
+   "first_comment": "UNKNOWN until published (verify next run)",
+   "note": "Reel instead of photo slides: format_mix refused a still (would be still 4 of the last 5 posts on this platform); no legitimate fallback for a roundup"
+  },
+  "bluesky": {
+   "state": "SCHEDULED",
+   "media_type": "video",
+   "request_id": "ec308121c9ec4a6290a9fa0e4f606170",
+   "job_id": "63baa0123495434ca5dd2185e111f8bb",
+   "scheduled_utc": "2026-12-12T03:00:00Z",
+   "scheduled_alaska": "Fri Dec 11 06:00 PM AKST",
+   "receipt": "out/roundup/2026-12-10-weekly/social/upload-post-401a86b05e043e45693a228665fdee9672c138e10cd191c37c8282f93e6b9164.json",
+   "job_confirmed": "queued (read status, 2026-12-11)",
+   "first_comment": "UNKNOWN until published (verify next run)",
+   "note": "Reel instead of photo slides: format_mix refused a still (would be still 4 of the last 5 posts on this platform); no legitimate fallback for a roundup"
+  },
+  "pinterest": {
+   "state": "SCHEDULED",
+   "media_type": "photos",
+   "request_id": "d28f70801a5a45f69e4bd3c345b0dbe4",
+   "job_id": "757dc567aeb54efe97ccf19086b4841e",
+   "scheduled_utc": "2026-12-12T05:00:00Z",
+   "scheduled_alaska": "Fri Dec 11 08:00 PM AKST",
+   "receipt": "out/roundup/2026-12-10-weekly/social/upload-post-afaff0971b2cd78a70bbf5145827e319d0402059bb03102eb3cc7305c0d986eb.json",
+   "job_confirmed": "queued (read status, 2026-12-11)",
+   "note": "designed 2:3 pin only (out/roundup/2026-12-10-weekly/pins/pin-01.jpg), no slides added because slides 1, 3 and 4 carry wording the brief bars (RCA opened review, pollock); board AI Policy in Alaska, link /topics/state-policy/",
+   "music": "none (silent)"
+  },
+  "telegram": {
+   "state": "SCHEDULED",
+   "media_type": "video",
+   "request_id": "fd8e46f8020245078e878eb69968cc76",
+   "job_id": "b6d134223e4340628b0a088e3cfd5c60",
+   "scheduled_utc": "2026-12-11T20:00:00Z",
+   "scheduled_alaska": "Fri Dec 11 11:00 AM AKST",
+   "receipt": "out/roundup/2026-12-10-weekly/social/upload-post-fce4983f20d4dca28ff856f3ccabe8a0510e341ed2b027bae80bf25d8a4b931e.json",
+   "job_confirmed": "queued (read status, 2026-12-11)",
+   "note": "Reel instead of photo slides: format_mix refused a still (would be still 4 of the last 5 posts on this platform); no legitimate fallback for a roundup"
+  },
+  "discord": {
+   "state": "NOT_CONNECTED",
+   "reason": "no Discord account on profile alaska_ai"
+  },
+  "stories": {
+   "state": "NOT_APPLICABLE"
+  }
+ }
+}

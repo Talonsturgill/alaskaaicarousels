@@ -1,44 +1,49 @@
 {
  "lines": [
-  "Four Alaska moves this week, starting with a new governor who campaigned on a data center pause.",
-  "But gas moved too, as regulators took comment on Chugach selling its Beluga River share to Hilcorp.",
-  "Still, last year's pollock camera video is seventy four percent reviewed, and managers list an AI project.",
-  "Now the transportation department asked vendors about staff training, and AI made the list.",
-  "So vendors answer by December eighteenth. Comments on the Chugach sale close December twenty third."
+  "Chugach bills could rise eighteen to twenty two percent by twenty thirty, the utility says.",
+  "But regulators opened comment this week on its LNG import costs and its Beluga River sale.",
+  "And the new governor campaigned on pausing new data centers until the Legislature writes rules.",
+  "But agencies already list AI, in a federal fishing video project and a state staff training request.",
+  "So vendors answer the state by December eighteenth, and Chugach comments close December twenty third."
  ],
  "pause_before_s": [
   0,
   0.3,
   0.3,
   0.3,
-  0.7
+  0.6
  ],
  "pronunciations": {
   "Kreiss-Tomkins": "KRICE TOM-kins",
-  "Hilcorp": "HILL-corp"
+  "Hilcorp": "HILL-corp",
+  "LNG": "L N G",
+  "AI": "ay eye",
+  "Beluga": "buh-LOO-guh",
+  "vendors": "VEN-durz"
  },
  "voice": "Sulafat",
  "hook_options": [
-  "Four Alaska moves this week, starting with a new governor who campaigned on a data center pause.",
-  "Four Alaska moves this week, and the first is a governor who campaigned on a data center pause.",
-  "Four Alaska moves this week, from a new governor's data center pledge to a gas sale."
+  "Chugach bills could rise eighteen to twenty two percent by twenty thirty, the utility says.",
+  "Eighteen to twenty two percent higher Chugach bills by twenty thirty, the utility estimates.",
+  "Chugach bills could climb eighteen to twenty two percent by twenty thirty, the utility estimates."
  ],
- "hook_who": "new governor",
- "hook_stake": "four Alaska moves",
+ "hook_who": "Chugach",
+ "hook_stake": "bills could rise eighteen",
  "claim_map": {
   "l1": [
-   "c1",
-   "c2"
+   "c9"
   ],
   "l2": [
+   "c11",
    "c3",
    "c4"
   ],
   "l3": [
-   "c5",
-   "c6"
+   "c1",
+   "c2"
   ],
   "l4": [
+   "c6",
    "c7"
   ],
   "l5": [
@@ -46,5 +51,9 @@
    "c4"
   ]
  },
- "fact_check": {"by": "fact-checker", "lines_sha256": "984c916eafb96383f88068f59c3fb4d391a8a0c994f9982b6c7cc03226cee00e", "open_flags": []}
+ "fact_check": {
+  "by": "fact-checker",
+  "lines_sha256": "2f60d08921be7fcc97904da95cda5fd2f87750ea46114c9b7f640ddc7dd4e444",
+  "open_flags": []
+ }
 }
