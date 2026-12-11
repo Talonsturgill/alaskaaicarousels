@@ -534,6 +534,96 @@
    "voice": null,
    "x": "2026-12-11T01:15:30Z",
    "published": "2026-12-10"
+  },
+  {
+   "edition_id": "2026-12-10-velocity-2",
+   "headline": "679 earthquakes in 25 days around Kodiak Island, found by machine learning",
+   "angle": "An AGU poster (December 9th) retrained machine learning phase pickers on 2019 data from a 398-instrument array and found 679 quakes in 25 days, more than twice the routine catalog, revealing an active upper-plate fault above the 1964 megathrust",
+   "stakes": [
+    "land"
+   ],
+   "who": "Kodiak Island residents in Alaska, who live above the megathrust that broke in 1964 and where hazard estimates stay uncertain.",
+   "source_date": "2026-12-09",
+   "lands": {
+    "instagram": "2026-12-11T01:49:43Z",
+    "threads": "2026-12-11T01:35:40Z",
+    "tiktok": "2026-12-11T01:36:13Z",
+    "bluesky": "2026-12-11T02:05:00Z",
+    "telegram": "2026-12-11T01:35:29Z",
+    "x": "2026-12-11T05:00:00Z",
+    "facebook": "2026-12-11T01:34:53Z",
+    "linkedin": "2026-12-11T01:34:40Z",
+    "pinterest": "2026-12-11T01:50:24Z"
+   },
+   "map": {
+    "projection": {
+     "type": "plan",
+     "lon0": -153.4,
+     "lat0": 57.6,
+     "k": 525.0,
+     "x0": 540.0,
+     "y0": 550.0
+    },
+    "labels": [
+     {
+      "place": "Kodiak Island",
+      "text": "KODIAK ISLAND",
+      "x": 652.5,
+      "y": 628.7
+     }
+    ]
+   },
+   "entities": [
+    "Kodiak Island",
+    "Hanqi Zhu",
+    "Cornell University",
+    "AACSE",
+    "AGU"
+   ],
+   "keywords": [
+    "machine learning",
+    "earthquake catalog",
+    "megathrust",
+    "upper-plate fault",
+    "nodal array"
+   ],
+   "sources": [
+    "https://studio.m-anage.com/agu/agu26/meetingapp.cgi/Paper/2094129"
+   ],
+   "format": "art",
+   "static_reason": "The director's room refused the film three times (video-judge 46, 62 and 78 at this run's three-round cap, the last with hard fail T1), so the ladder moved the story to a photo post the same day.",
+   "fallback": "gate_refused",
+   "made_by": {
+    "art": "a518cc5804a61145c",
+    "copy": "ae38eda7bd2eecc2f"
+   },
+   "film_review": "out/velocity/2026-12-10-velocity-2/film_review.json",
+   "readback": {
+    "instagram": "ok",
+    "threads": "ok",
+    "tiktok": "ok",
+    "bluesky": "ok",
+    "telegram": "ok",
+    "x": "ok",
+    "facebook": "ok",
+    "linkedin": "ok",
+    "pinterest": "ok"
+   },
+   "platforms": [
+    "bluesky",
+    "facebook",
+    "instagram",
+    "linkedin",
+    "pinterest",
+    "telegram",
+    "threads",
+    "tiktok",
+    "x"
+   ],
+   "track": null,
+   "voice": null,
+   "x": "2026-12-11T05:00:00Z",
+   "published": "2026-12-10"
   }
  ],
  "runs": [
@@ -553,6 +643,13 @@
    "cause": null,
    "recorded": 3,
    "note": "3 of 3, all still art (Gemini TTS HTTP 402, no voiced Reel): velocity-1 Shishaldin 13 eruptions read by VOISS-Net machine learning, velocity-2 Nail Ridge deep learning mineral map from 3 data sources, velocity-3 118 federal school guides rescinded incl. the AI bias guide and Alaska guidance keeps its bias line; 9 platforms each, YouTube skipped (no photos); X for 1 and 3, velocity-2 X blocked 10/10"
+  },
+  {
+   "at": "2026-12-11T01:33:38Z",
+   "outcome": "published",
+   "cause": null,
+   "recorded": 3,
+   "note": "3 editions as photo posts (fallback gate_refused, the director's room refused each film): AIDEA Houston land agenda, Kodiak ML quake catalog, Interior spruce beetle deep learning map; 9 platforms each, YouTube skipped; X live count room, Kodiak X deferred to 20:00 AKST"
   }
  ]
 }
