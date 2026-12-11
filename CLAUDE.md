@@ -38,6 +38,20 @@ get improved until it passes." "take that dossier and use that to upgrade all of
 - Self-tests are `python3 scripts/scene_plan.py --self-test`, `python3 scripts/director_room.py --self-test`,
   `python3 tests/test_owner_rules.py`.
 
+## The video is the job, inside a real budget (owner, December 10th, 2026)
+
+After the first standalone velocity night (three stills, 96 paid Gemini takes): "the purpose of this
+automation is to make a damn video ... The definition of done is amazing videos, nothing less", "96 Gemini
+calls sounds crazy", and "Exiting the loops without success is not an option." So: the kit mixes plan
+effects (`scripts/sfx_kit.py`), cuts on the music (`video_kit.py music`, `scene_plan.py snap`), and gives
+the payoff its pause (narration.json `pause_before_s`); a velocity film clears `scripts/film_preflight.py`
+(92 on everything measurable) before reviewers see it; the room has `revoice`, re-measures a changed
+plan's animatic, caps velocity at three rounds and three hours and then releases the best cut; Gemini
+takes are capped at 18 a post and 60 a run (`scripts/reel_voice.py`, exit 5 keeps the locked voice); a
+gate refusal never becomes a still (`velocity.py ladder`). Films are made by `velocity-producer` agents
+from `knowledge/VELOCITY_FILM_CRAFT.md`, and the orchestrator runs every reviewer. Owner rule
+`video-is-done`; `tests/test_velocity_no_exit.py` simulates 512 bad-luck runs, each ending in a film.
+
 ## CAPTION GATE AND READ-BACK AUDIT (OWNER, DECEMBER 6TH, 2026)
 
 "If I have rules and I give them to you and you put them in your notes and in your instructions,

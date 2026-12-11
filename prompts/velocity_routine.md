@@ -41,10 +41,10 @@ in `out/velocity/<edition>/ladder.json`.
 
 | what failed | the next step |
 |---|---|
-| a gate refuses the film the first time (room, sound, motion, AI tells, a caption gate on the Reel) | fix exactly what it refused and rebuild, then run the same gate again |
-| a gate refuses it a second time | post the story as a photo post, `"fallback": "gate_refused"` |
+| a gate refuses the film, any time (room, preflight, sound, motion, AI tells, a caption gate on the Reel) | fix exactly what it refused and rebuild, then run the same gate again. Never a photo post: the room's three-round cap and three-hour deadline release the best cut, and the AI tells review records its open items at its second round |
+| the Gemini budget is spent (`reel_voice`, `video_kit.py prep` or `deck_reel.py` exits 5) | `budget_spent`: keep the locked lines (their takes are cached and free) and fix the picture. Never a photo post |
 | the Gemini voice fails (HTTP 402 or 403, no key) | post the story as a photo post, `"fallback": "no_voice"` |
-| the film does not render, or the engine or video kit does not build | post the story as a photo post, `"fallback": "render_failed"` |
+| the film does not render, or the engine or video kit does not build | rebuild (reinstall the kit, stills first, `--concurrency 2`), twice; a third break posts the photo post, `"fallback": "render_failed"` |
 | a real platform cap (X budget, YouTube daily limit, Instagram quota) | that platform's copy moves to its next paced slot with `"not_before"` from `velocity.py x-room` (X) or `velocity.py defer` (the rest). It is never dropped and the other platforms post on time |
 | the story fails a fact, freshness or repeat check | replace the story with the next verified candidate for the same edition |
 | a gate refuses the photo post's copy or image | fix what it named and post. The photo post is the bottom rung and has no exit |
@@ -61,6 +61,37 @@ tells review, the caption gate and the read-back.
 An outage of the publishing route itself (Upload-Post down after real retries) is the one failure no
 rung fixes from inside the run. Try the MCP route through the publish guard, retry with backoff, and
 keep working inside the turn while the wrap refuses. Never end the run on exit 4.
+
+## THE VIDEO IS THE JOB, AND THE BUDGET IS REAL (owner, December 10th, 2026)
+
+After the first standalone night ended with three stills and 96 paid Gemini takes: "the purpose of this
+automation is to make a damn video ... The definition of done is amazing videos, nothing less", "96 Gemini
+calls sounds crazy for one automation", and "there is no excuse for failure ... The most important thing
+is outputting a video and not wasting my money ... no runaway loops ... Exiting the loops without success
+is not an option." What that means in code, so plan for it from the first step:
+
+- **Read `knowledge/VELOCITY_FILM_CRAFT.md` before the beats.** It lists every point the judges took that
+  night and the first-draft move that wins it. Each film is made by a `velocity-producer` agent.
+- **The Gemini budget** is 18 paid takes a post and 60 a run (`scripts/reel_voice.py`). Cached takes are
+  free. The fact-checker signs narration.json before the first take (the room refuses an unsigned velocity
+  script), lines run 13 to 18 words so Sulafat reads them at pace, and the voice is paid for once. A spent
+  budget exits 5 and keeps the locked voice; it never stops the film.
+- **The room** (`scripts/director_room.py`): three review rounds and three hours a film, then the best
+  work is released and posts. `revoice` takes accepted word changes back to the voice without spending a
+  judge round (twice at most, only when the budget can pay). A changed plan gets a new animatic inside
+  the room. The animatic must clear `scripts/film_preflight.py` (92 on what a machine can measure) and
+  the motion check before reviewers see it, three tries, then the room takes it as it stands.
+- **The kit now does what the rubric asks**: plan `sound` effects are mixed (`scripts/sfx_kit.py`), the
+  track is picked at plan time and the cuts snap to its beats (`video_kit.py music`), and the payoff line
+  takes its pause (narration.json `pause_before_s`).
+- **Who runs the room**: a producer agent can't start agents. The orchestrator (the routine's own
+  session) runs the fact-checker on the script, then naive-viewer, critic-swipe, critic-craft,
+  fact-checker and video-judge on the animatic, the pixel-critic on the cut and the cut judge, submits
+  their files, and resumes the producer to answer as director. The producer never writes a reviewer's
+  or the judge's file.
+- `tests/test_velocity_no_exit.py` simulates 512 combinations of bad luck (judges and cuts that always
+  fail, a preflight that never passes, a spent budget, a passed deadline, notes that want a new voice,
+  slow takes, a static animatic) and every one ends in a film the upload helper accepts.
 
 ## VIDEO FIRST, EVERY PLATFORM (owner, December 8th, 2026)
 
@@ -84,12 +115,13 @@ room's agents (`director`, `naive-viewer`, `critic-swipe`, `critic-craft`, `fact
 `room-moderator`, `video-judge`), against `knowledge/VIDEO_PLAYBOOK.md`, as THE DIRECTOR'S ROOM AND
 THE EDIT LOOP at the top of `prompts/routine_instructions.md` says. Init the room as soon as the
 story's claims are in, lock the voice before planning a shot, render only after `approved` exits 0,
-and run `cut` until the cut passes or the five-round cap (owner, December 9th) releases the best
-cut (`released_at_cap`, the file named under `released`). The helper refuses a video with neither
+and run `cut` until the cut passes or the round cap releases the best cut (`released_at_cap`, the file
+named under `released`): three rounds or three hours for a velocity film (owner, December 10th), five for
+the nightly lanes (December 9th). The helper refuses a video with neither
 for its SHA-256. One room per film, each film its own, never one room for three.
 On a velocity edition the edit loop runs inside THE FALLBACK LADDER: a failing cut is fixed and cut
-again, and a second failing cut (or any gate refusing the film twice) sends the story to the photo
-post that same day, so the night never ends short on a film that would not pass.
+again until it passes or the cap releases the best cut, so the night never ends short and never ends
+on a still because a reviewer said no (owner, December 10th, 2026).
 
 ## THE BAR (owner, December 7th, 2026)
 
@@ -378,11 +410,17 @@ Scope guard), so the engine is cloned READ ONLY into this run's scratch and neve
    beside it with `document_title` and `deck_summary_line`, lint it with
    `python3 scripts/reel_voice.py --lint out/velocity/<edition>/narration.json --film`, then measure each
    line with `python3 scripts/deck_reel.py --film x --measure --copy out/velocity/<edition>/copy.json`
-   (voiced once, cached, so the final mix reuses the same takes). Submit the brief, the beats and
+   (voiced once, cached, so the final mix reuses the same takes). BEFORE that first paid take the
+   orchestrator's fact-checker signs the exact lines (narration.json `fact_check: {by, lines_sha256}`,
+   the room refuses an unsigned velocity script), lines run 13 to 18 words, and the last line carries
+   `pause_before_s` 0.6 to 0.8 (knowledge/VELOCITY_FILM_CRAFT.md). Submit the brief, the beats and
    the voice to the room (`director_room.py submit <edition> brief|beats|voice`). The voice locks
    only at 160 to 185 words a minute, 35 seconds at most, with the who and the stake said by 3.0
-   seconds; a refusal means rewrite or re-voice the lines, never stretch the audio. Then the
-   director writes `scene_plan.json` against `voice_timing.json` and the room runs on its animatic.
+   seconds, unless the Gemini budget can't pay another voicing, when it locks what it has and the
+   score carries the miss. Never stretch the audio. Then the director writes `scene_plan.json`
+   against `voice_timing.json`, runs `video_kit.py music --plan scene_plan.json --edition <edition>
+   --voice voice_timing.json` (picks and logs the track, writes its beats, snaps the cuts) and
+   `scripts/film_preflight.py` until it reaches 92, and the room runs on its animatic.
 3. Once `python3 scripts/director_room.py approved <edition>` exits 0, the art agent renders exactly
    the approved plan, shot by shot. When the kit in `video-kit/` is on main, render through it (its
    `README.md`). Until then it writes ONE new scene file for this story, `src/velocity/<Edition>.tsx`, one scene
@@ -399,13 +437,15 @@ Scope guard), so the engine is cloned READ ONLY into this run's scratch and neve
 5. Review it for THE AI TELLS on contact sheets of both cuts and save `film_review.json`, then run
    `python3 scripts/director_room.py cut <edition> out/velocity/<edition>/reel.mp4 --score cut_score.json
    --stem <voice stem> --voice-only <the Pinterest cut, if any>` with the `video-judge` agent's score
-   of that exact file. Fix what it routes back and cut again until it passes or the five-round cap
-   releases the best cut; post the file the cut's JSON names under `released`.
+   of that exact file. Fix what it routes back and cut again until it passes or the three-round cap
+   (or the room's three-hour deadline) releases the best cut; post the file the cut's JSON names under
+   `released`. `video_kit.py voice` mixes the plan's sound effects. The AI tells review runs at most two
+   rounds (`"rounds"` in film_review.json); at the second its open items are recorded and the film posts.
 
 Budget it like the cost it is (owner, December 7th: cost per task is the top metric, with quality
 held high). The room is text and one cheap animatic, so the money goes on the final render only
-after the plan has passed, and the edit loop then runs until the cut passes or round five releases
-the best cut.
+after the plan has passed, and the edit loop then runs until the cut passes or round three releases
+the best cut. Gemini takes are capped at 18 a post and 60 a run in code.
 Reuse the night's engine install for all three.
 
 - **Still art** only when a film would not serve the story (a single document whose text is the
@@ -469,7 +509,11 @@ one-line title from such a call while the full captions sat in ignored overrides
 owner caught the same thing on Texas.
 
 Follow the DAILY SOCIAL DELIVERY section in full (manifests, dry run, durable claim, upload,
-status, reconciliation, receipts), with these differences only.
+status, reconciliation, receipts), with these differences only. `scripts/velocity_publish.py` does it
+for one edition from anywhere: `manifests --edition <id> [--format art --fallback ...] [--x-not-before
+...]` (the film the room released, the square cut on LinkedIn, X and Telegram, the brand pin board),
+`send --edition <id> [--dry-run]`, and after the send `readback --edition <id>`, which writes
+readback.json and lands.json for post.json.
 
 - `edition_id` is `<Alaska date>-velocity-<n>` and every manifest carries `"slot": "velocity_<n>"`.
   The helper schedules each platform into its velocity window on the next Alaska day and refuses

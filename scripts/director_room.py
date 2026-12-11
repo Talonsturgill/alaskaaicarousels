@@ -1057,17 +1057,21 @@ NEXT = {
              "THEREFORE, traces_to, and payoff_frame. `submit EDITION beats beats.json`",
     "voice": "write narration.json for the ear with three hook_options (the hook test picks lines[0]) and, for velocity, "
              "hook_who and hook_stake said by 3.0s and 95 words at most (`reel_voice.py --lint narration.json --film`), "
-             "voice it with Gemini Sulafat (reel_voice / voice_takes) at 160 to 185 words a minute, then "
+             "for velocity the fact-checker signs the exact lines first (narration.json fact_check {by, lines_sha256}) "
+             "and the last line takes pause_before_s 0.6 to 0.8; voice it ONCE with Gemini Sulafat (reel_voice, "
+             "18 paid takes a post, 60 a run) at 160 to 185 words a minute, then "
              "`submit EDITION voice narration.json result.json`",
     "plan": "director writes scene_plan.json against voice_timing.json (knowledge/VIDEO_PLAYBOOK.md section 5), "
             "`scene_plan.py validate` until clean, then `submit EDITION plan scene_plan.json`",
-    "animatic": "render a cheap animatic with the real voice, timing and music; `submit EDITION animatic animatic.mp4 --stem voice.wav`",
+    "animatic": "`video_kit.py music` (track, beats, snapped cuts), `film_preflight.py` until 92, then render a cheap "
+                "animatic with the real voice, timing, music and effects; `submit EDITION animatic animatic.mp4 --stem voice.wav`",
     "room": "naive-viewer, critic-swipe, critic-craft and fact-checker each write notes alone (`submit notes ROLE`), "
             "room-moderator merges and the director answers (`submit debate`), resubmit the plan if notes were "
-            "accepted, then video-judge scores (`submit score`)",
+            "accepted (and its animatic: `submit animatic` again), then video-judge scores (`submit score`). Accepted notes "
+            "that change spoken words: `revoice EDITION --why ...` (no judge round spent; twice at most, budget permitting)",
     "render": "`approved EDITION` exits 0; render the approved plan with the kit (video-kit/README.md), then `cut`",
     "cut": "fix what the last cut's notes name, render again and run `cut` until it passes",
-    "passed": "a passing verdict (or the round-five cap release of the best cut) is recorded; the video may go "
+    "passed": "a passing verdict (or the round cap release of the best cut: three for velocity, five otherwise) is recorded; the video may go "
               "to the upload helper",
 }
 
