@@ -1,6 +1,13 @@
 {
  "_about": "Written only by scripts/story_guard.py. overrides are the major new developments a run named, by edition; log is every block and every override pass, newest last.",
- "overrides": {},
+ "overrides": {
+  "2026-12-10-velocity-1": {
+   "date": "2026-12-10",
+   "url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=226156",
+   "what": "AIDEA's new board named Becky Windt Pearson executive director December 9th after Randy Ruaro resigned; she pledged a public review of recent actions, and the December 15th agenda puts DNR Land Transfer ADL 234762 (the Houston conveyance) back before the board",
+   "why": "A new agency head and a new board reopen the 6,800 acre Houston data center land transfer for review, a change in who decides it"
+  }
+ },
  "log": [
   {
    "at": "2026-12-08T06:07:43.762669+00:00",
@@ -36,6 +43,15 @@
    "matched": [
     "2026-12-04 In September 2025 Anchorage voted in public on Closure's AI. On October 28th the"
    ]
+  },
+  {
+   "at": "2026-12-11T00:11:03.085045+00:00",
+   "stage": "override recorded",
+   "edition": "2026-12-10-velocity-1",
+   "date": "2026-12-10",
+   "url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=226156",
+   "what": "AIDEA's new board named Becky Windt Pearson executive director December 9th after Randy Ruaro resigned; she pledged a public review of recent actions, and the December 15th agenda puts DNR Land Transfer ADL 234762 (the Houston conveyance) back before the board",
+   "why": "A new agency head and a new board reopen the 6,800 acre Houston data center land transfer for review, a change in who decides it"
   }
  ]
 }
