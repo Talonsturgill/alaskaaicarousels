@@ -74,15 +74,30 @@ await page.waitForTimeout(400);
 
 // ---- collapsed
 const shellBox = await page.locator('.hask').boundingBox();
-ok('the box starts small', shellBox.height < 190, `${Math.round(shellBox.height)}px tall`);
+ok('the box starts compact', shellBox.height < 400, `${Math.round(shellBox.height)}px tall`);
 ok('the thread is hidden until asked', await page.locator('#haskout').isHidden());
+// THE FOCAL POINT (owner, December 12th, 2026: "it should be the focal point...
+// That should be the main thing that you see when you go to our website").
+// The box used to be the last thing in the hero, under the buttons, the
+// signup and the stats, about 800 pixels down. These three hold it at the top.
+{
+  const cta = await page.locator('.hero .ctarow').first().boundingBox();
+  const field = await page.locator('#haskq').boundingBox();
+  ok('the box comes before the buttons', shellBox.y < cta.y, `${Math.round(shellBox.y)} vs ${Math.round(cta.y)}`);
+  ok('the field is on the first screen of a phone', field.y + field.height < 900,
+    `field ends at ${Math.round(field.y + field.height)}`);
+  ok('it is the first thing in the hero a reader can type into',
+    await page.evaluate(() => document.querySelector('.hero input') === document.getElementById('haskq')));
+  ok('it offers real questions', (await page.locator('.hasktry').count()) >= 2,
+    `${await page.locator('.hasktry').count()} starters`);
+}
 await page.screenshot({ path: process.env.OUT1 || '/tmp/hask-collapsed.png' });
 
 // ---- ask
 // The widget, stubbed the way Cloudflare drives it: the box arms on focus and
 // hands render() a callback, so this is the real token path with the network
-// taken out. (With no widget at all the client waits its 15s fallback and
-// then posts without a token, which is a separate case and not this one.)
+// taken out. (With no widget at all the client reports the check as blocked
+// and posts nothing, which has its own case at the end of this file.)
 await page.focus('#haskq');
 await page.evaluate(() => {
   window.turnstile = {
@@ -105,6 +120,7 @@ ok('every sentence landed', ans.includes('Air Force') && ans.includes('Want the 
 ok('the citation became a docket link',
   (await page.locator('.haska a.cite').first().getAttribute('href')) === 'docket/eielson-oklo-microreactor/');
 ok('the starter line stepped aside', await page.locator('.hasknote').isHidden());
+ok('and so did the starters', await page.locator('.hasktries').isHidden());
 ok('provenance appears', (await page.locator('.haskfrom').textContent()).includes('Every figure checked'));
 ok('the field is ready again', (await page.inputValue('#haskq')) === '');
 ok('it sent only the question the first time', seen[0].messages.length === 1, JSON.stringify(seen[0].messages));
@@ -147,8 +163,13 @@ ok('two exchanges are on screen', (await page.locator('.haskq').count()) === 2);
    never offered. */
 ok('a cut answer gets no chip', (await page.locator('.hasknext').count()) === 0);
 const grown = await page.locator('.hask').boundingBox();
-ok('the box grew with the conversation', grown.height > shellBox.height + 150,
-  `${Math.round(shellBox.height)} -> ${Math.round(grown.height)}`);
+// The starters and the note step aside when a thread opens, so the box's own
+// height is no longer the measure of the conversation. The thread's is, and
+// the box as a whole must still end up taller than it was at rest.
+const threadBox = await page.locator('#haskout').boundingBox();
+ok('the box grew with the conversation',
+  threadBox.height > 150 && grown.height > shellBox.height,
+  `box ${Math.round(shellBox.height)} -> ${Math.round(grown.height)}, thread ${Math.round(threadBox.height)}`);
 // Settled, not mid-flight: the second ask starts a smooth scroll and a
 // screenshot taken during it shows the page halfway between two positions.
 await page.waitForTimeout(900);
@@ -220,6 +241,191 @@ ok('feedback reaches the forwarder', fbSent && fbSent.feedback === 'it missed a 
   JSON.stringify(fbSent));
 ok('and is labelled for this product', fbSent && /Alaska AI/.test(fbSent._subject),
   fbSent && fbSent._subject);
+
+// =====================================================================
+// THE HUMAN CHECK, IN EVERY WAY IT CAN GO (owner, December 12th, 2026: "I put
+// a question and it just errors out on pass the human check. It doesn't even
+// work").
+//
+// What shipped before waited 15 seconds for a pass, then posted the question
+// with no pass at all, which the worker refuses every time. The comment above
+// the first ask in this file called that "a separate case and not this one",
+// and no test covered it, so it reached the owner instead. Each case below is
+// a fresh page with Cloudflare's script replaced by a stub that behaves the
+// way the real widget does in that situation.
+// =====================================================================
+const TS_STUB = `
+  window.__ts = { opts: null, resets: 0, renders: 0 };
+  window.turnstile = {
+    render: function(el, o){ window.__ts.opts = o; window.__ts.renders++;
+      (window.__tsPlan || function(){})(o, 'render'); return 'w1'; },
+    reset: function(){ window.__ts.resets++;
+      (window.__tsPlan || function(){})(window.__ts.opts, 'reset'); }
+  };
+  if (window.haskTurnstileReady) window.haskTurnstileReady();
+`;
+const ANSWER = [{ stage: 'Reading the record' },
+  { sentence: 'Two comment windows are open.' }, { done: true }]
+  .map(l => JSON.stringify(l)).join('\n') + '\n';
+async function fresh(plan, { script = 'stub', answers = null } = {}) {
+  const pg = await b.newPage({ viewport: { width: 430, height: 900 }, deviceScaleFactor: 2, timezoneId: 'America/Anchorage' });
+  pg.on('pageerror', e => { if (!/turnstile/i.test(String(e))) errs.push(String(e)); });
+  // A stubbed 403 is logged by the browser as a failed resource. That is the
+  // refusal these cases ask for, not a fault in the page.
+  pg.on('console', m => { if (m.type() === 'error' && !HARNESS.test(m.text()) &&
+    !(answers && /status of 403/.test(m.text()))) errs.push(m.text()); });
+  await pg.route('**://challenges.cloudflare.com/**', r => r.abort());
+  if (script === 'stub') {
+    await pg.route('**://challenges.cloudflare.com/turnstile/v0/api.js*', r => r.fulfill({
+      status: 200, contentType: 'application/javascript', body: TS_STUB }));
+  }
+  await pg.route('**/news-data/ledger/news/latest.json*', r => r.fulfill({
+    status: 200, contentType: 'application/json', body: newsSeed,
+    headers: { 'access-control-allow-origin': '*' } }));
+  const sent = [];
+  await pg.route('**/answer', async (route) => {
+    sent.push(JSON.parse(route.request().postData()));
+    const a = answers ? answers[Math.min(sent.length, answers.length) - 1] : 200;
+    if (a === 403) {
+      await route.fulfill({ status: 403, contentType: 'application/json',
+        body: JSON.stringify({ error: 'finish the human check first' }) });
+    } else {
+      await route.fulfill({ status: 200, contentType: 'application/x-ndjson', body: ANSWER });
+    }
+  });
+  await pg.addInitScript(`window.__tsPlan = ${plan};`);
+  let cloudflare = 0;
+  pg.on('request', q => { if (/challenges\.cloudflare\.com/.test(q.url())) cloudflare++; });
+  await pg.goto('file://' + SITE + '/index.html');
+  // NOTHING LEAVES UNTIL THE READER REACHES FOR THE BOX. The privacy page
+  // promises that, so a visitor who only reads never meets Cloudflare.
+  await pg.waitForTimeout(700);
+  ok('a page that is only read does not start the check',
+    cloudflare === 0 && !(await pg.evaluate(() => document.getElementById('hask').dataset.ts)),
+    `${cloudflare} requests to Cloudflare`);
+  // A pointer over the box is the first sign of a question, before any focus.
+  await pg.dispatchEvent('#hask', 'pointerenter');
+  await pg.waitForFunction(() => document.getElementById('hask').dataset.ts === '1', null, { timeout: 8000 });
+  await pg.waitForTimeout(250);
+  return { pg, sent };
+}
+
+// ---- a pass is earned while the reader is still reaching, and a starter asks in one press
+{
+  const { pg, sent } = await fresh(`function(o){ setTimeout(function(){ o.callback('pass-' + (++window.__n || (window.__n = 1))); }, 5); }`);
+  ok('reaching for the box starts the check, before any focus', await pg.evaluate(() => window.__ts && window.__ts.renders === 1));
+  const first = await pg.locator('.hasktry').first().textContent();
+  await pg.locator('.hasktry').first().click();
+  await pg.waitForSelector('.haskfrom', { timeout: 8000 });
+  ok('a starter asks in one press', sent.length === 1 && sent[0].messages[0].content === first,
+    JSON.stringify(sent.map(x => x.messages)));
+  ok('and carries a real pass', sent.length === 1 && /^pass-/.test(sent[0].turnstile_token || ''),
+    JSON.stringify(sent.map(x => x.turnstile_token)));
+  ok('the answer landed', (await pg.locator('.haska').first().textContent()).includes('Two comment windows'));
+  await pg.close();
+}
+
+// ---- Cloudflare wants one tap
+{
+  const { pg, sent } = await fresh(`function(o){ setTimeout(function(){ o['before-interactive-callback'](); }, 5); }`);
+  ok('a tap it wants is not shown to a reader who has not asked',
+    (await pg.locator('#haskcheck').isHidden()) &&
+    await pg.evaluate(() => document.getElementById('hask').classList.contains('holdtap') &&
+      document.getElementById('haskts').getBoundingClientRect().height === 0));
+  await pg.fill('#haskq', 'what can i still comment on');
+  await pg.click('#haskgo');
+  await pg.waitForFunction(() => /One tap needed/.test(document.getElementById('haskout').textContent), null, { timeout: 8000 });
+  ok('the reader is told one tap is needed', true);
+  ok('the widget is brought out from hiding',
+    await pg.evaluate(() => document.getElementById('hask').classList.contains('needtap') &&
+      getComputedStyle(document.getElementById('haskts')).overflow === 'visible'));
+  ok('with a plain line above it', await pg.locator('#haskcheck').isVisible());
+  // Longer than the old 15 second cutoff and longer than the new 20 second
+  // one. A person reading a checkbox is not a stalled check.
+  await pg.waitForTimeout(21500);
+  ok('nothing is sent while the tap is outstanding', sent.length === 0, `${sent.length} sent`);
+  ok('and the wait does not give up on a person',
+    (await pg.locator('.haskfail').count()) === 0 &&
+    /One tap needed/.test(await pg.locator('#haskout').textContent()));
+  await pg.evaluate(() => { window.__ts.opts['after-interactive-callback'](); window.__ts.opts.callback('tapped'); });
+  await pg.waitForSelector('.haskfrom', { timeout: 8000 });
+  ok('the tap sends the question', sent.length === 1 && sent[0].turnstile_token === 'tapped',
+    JSON.stringify(sent.map(x => x.turnstile_token)));
+  ok('and the widget is put away again', await pg.locator('#haskcheck').isHidden());
+  ok('the answer follows the tap', (await pg.locator('.haska').first().textContent()).includes('Two comment windows'));
+  await pg.close();
+}
+
+// ---- the check fails outright, the way it does in a browser Cloudflare rejects
+{
+  const { pg, sent } = await fresh(`function(o){ setTimeout(function(){
+    if (window.__tsOK) o.callback('second-try'); else o['error-callback']('600010'); }, 5); }`);
+  const q = 'who decides the eielson microreactor';
+  await pg.fill('#haskq', q);
+  await pg.click('#haskgo');
+  await pg.waitForSelector('.haskfail', { timeout: 26000 });
+  ok('a failed check posts NOTHING', sent.length === 0, `${sent.length} sent`);
+  const said = await pg.locator('.haskfail').textContent();
+  ok('the reader is told what happened', said.includes('did not finish in this browser'), said);
+  ok('never in the worker\'s words', !/finish the human check first/.test(await pg.locator('#haskout').textContent()));
+  ok('Cloudflare\'s code is on the page', (await pg.locator('.haskwhy').textContent()).includes('600010'));
+  ok('the run was restarted twice before giving up',
+    await pg.evaluate(() => window.__ts.resets) >= 2, `${await pg.evaluate(() => window.__ts.resets)} resets`);
+  ok('the docket answers the same question with no check',
+    (await pg.locator('.haskdocket').getAttribute('href')) === 'docket/?q=' + encodeURIComponent(q),
+    await pg.locator('.haskdocket').getAttribute('href'));
+  ok('the question is back in the field', (await pg.inputValue('#haskq')) === q);
+  await pg.evaluate(() => { window.__tsOK = true; });
+  await pg.click('.haskretry');
+  await pg.waitForSelector('.haska p', { timeout: 8000 });
+  ok('try again really tries again', sent.length === 1 && sent[0].turnstile_token === 'second-try' &&
+    sent[0].messages.length === 1 && sent[0].messages[0].content === q, JSON.stringify(sent));
+  ok('and the failure is cleared away', (await pg.locator('.haskfail').count()) === 0 &&
+    (await pg.locator('.haskq').count()) === 1);
+  await pg.close();
+}
+
+// ---- Cloudflare's script never arrives (a content blocker, a filtered network)
+{
+  const { pg, sent } = await fresh('null', { script: 'blocked' });
+  await pg.fill('#haskq', 'what changed this week');
+  const t0 = Date.now();
+  await pg.click('#haskgo');
+  await pg.waitForSelector('.haskfail', { timeout: 8000 });
+  ok('a blocked check is reported at once', Date.now() - t0 < 4000, `${Date.now() - t0} ms`);
+  ok('and named', (await pg.locator('.haskfail').getAttribute('data-why')) === 'blocked');
+  ok('with nothing sent', sent.length === 0);
+  await pg.close();
+}
+
+// ---- the worker refuses a pass once (stale or already used)
+{
+  const { pg, sent } = await fresh(`function(o){ setTimeout(function(){ window.__n = (window.__n || 0) + 1; o.callback('pass-' + window.__n); }, 5); }`,
+    { answers: [403, 200] });
+  await pg.fill('#haskq', 'what deadlines are coming up');
+  await pg.click('#haskgo');
+  await pg.waitForSelector('.haskfrom', { timeout: 8000 });
+  ok('a refused pass is replaced and the question sent again', sent.length === 2 &&
+    sent[0].turnstile_token !== sent[1].turnstile_token, JSON.stringify(sent.map(x => x.turnstile_token)));
+  ok('the reader only ever sees the answer',
+    (await pg.locator('.haska').first().textContent()).includes('Two comment windows') &&
+    !/human check first/.test(await pg.locator('#haskout').textContent()));
+  await pg.close();
+}
+
+// ---- the worker refuses twice
+{
+  const { pg, sent } = await fresh(`function(o){ setTimeout(function(){ window.__n = (window.__n || 0) + 1; o.callback('pass-' + window.__n); }, 5); }`,
+    { answers: [403, 403] });
+  await pg.fill('#haskq', 'what is already decided');
+  await pg.click('#haskgo');
+  await pg.waitForSelector('.haskfail', { timeout: 8000 });
+  ok('two refusals stop there', sent.length === 2, `${sent.length} sent`);
+  ok('and are named as the service\'s refusal, not the reader\'s',
+    (await pg.locator('.haskfail').getAttribute('data-why')) === 'refused' &&
+    (await pg.locator('.haskfail').textContent()).includes('turned the human check down'));
+  await pg.close();
+}
 
 ok('nothing threw', errs.length === 0, errs.join(' | '));
 console.log(`\n${fail ? fail + ' FAILED of ' : ''}${pass + fail} checks${fail ? '' : ' clean'}`);

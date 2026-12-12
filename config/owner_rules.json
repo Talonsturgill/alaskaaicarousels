@@ -1,6 +1,6 @@
 {
  "about": "Every rule the owner set for Alaska AI posts, the failure that prompted it, the check that enforces it in code, and the test in tests/test_owner_rules.py that replays the failure and proves the check blocks it and passes a good example. Add a rule here and its test together; the meta test fails when either is missing.",
- "updated": "2026-12-10",
+ "updated": "2026-12-12",
  "rules": [
   {
    "id": "petersburg-sound-clash",
@@ -383,6 +383,18 @@
     "tests/test_velocity_no_exit.py (512 simulated bad-luck runs all end in a postable film)"
    ],
    "test": "test_video_is_done"
+  },
+  {
+   "id": "ask-is-the-focal-point",
+   "date": "2026-12-12",
+   "words": "we have an LLM there that's literally an AI that's supposed to answer questions. But the website, like, it doesn't even highlight it ... I put a question and it just errors out on pass the human check. It doesn't even work ... raise it up on the homepage. Like, it should be the focal point. Like, this is the future. Ask being able to query the database is everything. That should be the main thing that you see when you go to our website.",
+   "basis": "The front page's ask box comes first in the hero, right under the headline and ahead of the buttons, the signup and the stats, lit at rest, with starter questions built from the docket's own lists. Its human check starts when the reader reaches for the box (never on page load, because the privacy page promises nothing leaves the site until the reader acts), shows Cloudflare's widget with one plain line when a tap is wanted and waits for the person, restarts an errored or stalled run twice, replaces a pass the worker refused and sends once more, and never posts a question without a pass. When the check can't finish, the reader gets the reason, Cloudflare's code, a retry and the docket's in-page engine, which answers the same question with no check.",
+   "failure": "December 12th, 2026: the box was the last thing in the hero, about 800 pixels down. A question that got no pass waited 15 seconds on 'Passing the human check', was posted with no pass, and came back 'finish the human check first', with the widget hidden and no retry. The worker showed 0 of 500 answers used for the month.",
+   "check": [
+    "scripts/site_build.py home_ask_gate (the build fails when the box is not first in the hero or its client can post without a pass)",
+    "tests/home_ask.mjs (a real browser: placement, a starter in one press, one tap wanted, an outright failure, a blocked script, a refused pass once and twice)"
+   ],
+   "test": "test_ask_is_the_focal_point"
   }
  ]
 }

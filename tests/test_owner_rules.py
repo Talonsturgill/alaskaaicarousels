@@ -44,6 +44,7 @@ import music_log  # noqa: E402
 import paid_outputs  # noqa: E402
 import reel_voice  # noqa: E402
 import scene_plan  # noqa: E402
+import site_build  # noqa: E402
 import sound_check  # noqa: E402
 import story_guard  # noqa: E402
 import upload_post_rest  # noqa: E402
@@ -688,6 +689,27 @@ class OwnerRules(unittest.TestCase):
         self.assertTrue(issubclass(reel_voice.BudgetSpent, reel_voice.VoiceUnavailable))
         import film_preflight
         self.assertGreaterEqual(film_preflight.PREFLIGHT_BAR, 85)
+
+    def test_ask_is_the_focal_point(self):
+        # The replay: on December 12th the front page's ask box was the last thing in the hero,
+        # under the buttons, the signup and the stats, and a question that got no pass from the
+        # human check was posted with none after 15 seconds, which the worker refuses every time.
+        home = (REPO / "docs" / "index.html").read_text()
+        self.assertEqual(site_build.home_ask_problems(home), [], "the published front page")
+        a = home.index('<div class="hask"')
+        b = home.index('<div class="ctarow">', a)
+        block, rest = home[a:b], home[:a] + home[b:]
+        k = rest.index("</div>", rest.index('class="statrow"')) + len("</div>")
+        buried = site_build.home_ask_problems(rest[:k] + block + rest[k:])
+        for under in ("under the buttons", "under the signup", "under the stats"):
+            self.assertTrue(any(under in p for p in buried), f"{under}: {buried}")
+        gave_up = "end(); reject(humanErr('slow'));"
+        self.assertIn(gave_up, home)
+        empty = site_build.home_ask_problems(home.replace(gave_up, "end(); resolve('');"))
+        self.assertTrue(any("empty pass" in p for p in empty), empty)
+        self.assertTrue(site_build.home_ask_problems(home.replace('id="hask"', 'id="gone"')))
+        blind = site_build.home_ask_problems(home.replace("before-interactive-callback", "x"))
+        self.assertTrue(any("wants a tap" in p for p in blind), blind)
 
     def test_maps_geographically_correct(self):
         # The replay: a map put Nikiski on the west shore of Cook Inlet. GNIS puts it on the east

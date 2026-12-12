@@ -2117,49 +2117,88 @@ line-height:1.5;}
 # answer standing in its place. Same shape as the docket box, one twentieth
 # of the surface.
 HOMEASK_CSS = """
-.hask{max-width:720px;margin:40px auto 0;position:relative;text-align:left;}
-.hasklab{font-family:JBMono,ui-monospace,monospace;font-size:11px;
-letter-spacing:.15em;color:var(--mute);margin:0 0 11px;}
-/* A gold bloom only while the field has focus, so the resting state stays as
-   quiet as the rest of the hero and the active state is unmistakable. Drawn
-   behind, blurred, because a shadow traces the rectangle and reads as a
-   border while this reads as light. */
-.haskshell{position:relative;display:flex;align-items:center;gap:11px;
-border:1px solid var(--line);border-radius:15px;padding:0 7px 0 15px;
-background:rgba(255,255,255,.018);transition:border-color .25s ease;}
+/* THE FOCAL POINT (owner, December 12th, 2026: "it should be the focal
+   point... Ask being able to query the database is everything. That should be
+   the main thing that you see when you go to our website"). The box sits
+   directly under the headline, ahead of the buttons, the signup and the
+   stats, at the hero's own left edge, and it is lit at rest rather than only
+   on focus. */
+.hask{max-width:780px;margin:34px 0 0;position:relative;text-align:left;}
+.hasklab{font-family:JBMono,ui-monospace,monospace;font-size:12.5px;
+letter-spacing:.17em;color:var(--gold);margin:0 0 12px;}
+/* A gold bloom behind the field, brighter while it has focus. Drawn behind,
+   blurred, because a shadow traces the rectangle and reads as a border while
+   this reads as light. */
+.haskshell{position:relative;display:flex;align-items:center;gap:13px;
+border:1px solid rgba(255,199,44,.45);border-radius:18px;padding:0 9px 0 19px;
+background:rgba(8,14,28,.72);transition:border-color .25s ease;}
 .haskshell::before{content:"";position:absolute;z-index:-1;pointer-events:none;
-left:8%;right:8%;top:-10px;bottom:-10px;border-radius:20px;
+left:6%;right:6%;top:-12px;bottom:-12px;border-radius:24px;
 background:radial-gradient(60% 100% at 50% 50%,
   rgba(255,199,44,.4),rgba(255,199,44,.09) 55%,transparent 76%);
-filter:blur(28px);opacity:0;transition:opacity .3s ease;}
-.hask.on .haskshell{border-color:rgba(255,199,44,.32);}
-.hask.on .haskshell::before{opacity:.2;}
+filter:blur(28px);opacity:.16;transition:opacity .3s ease;}
+.hask.on .haskshell{border-color:var(--gold);}
+.hask.on .haskshell::before{opacity:.3;}
 @media (prefers-reduced-motion:reduce){.haskshell::before{transition:none;}}
-.haskicon{width:17px;height:17px;flex:none;color:var(--mute);
+.haskicon{width:20px;height:20px;flex:none;color:var(--gold);
 transition:color .25s ease;}
 .hask.on .haskicon{color:var(--gold);}
 .haskshell input{flex:1;min-width:0;background:none;border:0;color:var(--snow);
-font:inherit;font-size:15.5px;padding:15px 0;text-overflow:ellipsis;}
+font:inherit;font-size:19px;padding:21px 0;text-overflow:ellipsis;}
 .haskshell input:focus{outline:none;}
 /* Same reason as #qq. On a phone this one read "Who decides the Eielson
    microreac" with the word snapped in half. */
 .haskshell input::placeholder{color:var(--mute);text-overflow:ellipsis;}
-.haskgo{flex:none;width:38px;height:38px;border-radius:50%;cursor:pointer;
-border:1px solid rgba(255,199,44,.4);background:rgba(255,199,44,.08);
-color:var(--gold);display:flex;align-items:center;justify-content:center;
+.haskgo{flex:none;width:48px;height:48px;border-radius:50%;cursor:pointer;
+border:1px solid var(--gold);background:var(--gold);
+color:#0a0f1c;display:flex;align-items:center;justify-content:center;
 transition:background .2s ease,transform .2s ease;touch-action:manipulation;}
-.haskgo svg{width:17px;height:17px;}
-.haskgo:hover{background:rgba(255,199,44,.16);}
+.haskgo svg{width:20px;height:20px;}
+.haskgo:hover{background:#ffd75e;}
 .haskgo:active{transform:scale(.94);}
 .haskgo:disabled{opacity:.5;cursor:default;}
 .haskgo.busy svg{animation:haskspin .8s linear infinite;}
 @keyframes haskspin{to{transform:rotate(360deg);}}
 @media (prefers-reduced-motion:reduce){.haskgo.busy svg{animation:none;}}
 .haskgo:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
-.hasknote{font-size:12.5px;line-height:1.5;color:var(--mute);margin:11px 0 0;}
+.hasknote{font-size:12.5px;line-height:1.5;color:var(--mute);margin:12px 0 0;}
 /* Once an answer is standing there, the starter line has been replaced by
    something better than itself. */
-.hask.answering .hasknote{display:none;}
+.hask.answering .hasknote,.hask.answering .hasktries{display:none;}
+/* THE STARTERS. Real questions the record answers today, built from the same
+   ledger the docket's own starters come from, so a stranger learns what the
+   box does by pressing one. */
+.hasktries{display:flex;flex-wrap:wrap;gap:9px;margin:15px 0 0;}
+.hasktry{background:rgba(255,255,255,.035);border:1px solid var(--line);
+color:var(--body);border-radius:999px;padding:9px 15px;font:inherit;font-size:13.5px;
+line-height:1.2;cursor:pointer;touch-action:manipulation;
+-webkit-tap-highlight-color:transparent;
+transition:background .18s ease,border-color .18s ease,color .18s ease;}
+.hasktry:hover,.hasktry:focus-visible{border-color:var(--gold);color:var(--snow);
+background:rgba(255,199,44,.08);outline:none;}
+/* THE HUMAN CHECK, WHEN IT NEEDS A PERSON. Cloudflare keeps the widget
+   invisible unless it wants one tap. When it does, the widget and one plain
+   line are shown right under the field, never left off screen under a phone
+   keyboard, which is how a reader used to wait out a check they could not
+   see. */
+.haskcheck{margin:12px 0 0;font-size:13.5px;line-height:1.5;color:var(--snow);}
+.haskcheck[hidden]{display:none;}
+#haskts{margin:0;}
+.hask.holdtap #haskts{height:0;overflow:hidden;}
+.hask.needtap #haskts{margin:10px 0 0;}
+/* What a reader gets when the check can't finish here: the reason, and two
+   ways forward that both work. */
+.haskfail{font-size:15px;line-height:1.6;color:var(--snow);}
+.haskfail .haskwhy{display:block;margin-top:6px;font-family:JBMono,ui-monospace,monospace;
+font-size:11px;letter-spacing:.06em;color:var(--mute);}
+.haskways{display:flex;flex-wrap:wrap;gap:10px;margin-top:13px;}
+.haskway{display:inline-block;background:rgba(255,199,44,.07);
+border:1px solid rgba(255,199,44,.4);color:var(--gold);border-radius:999px;
+padding:9px 16px;font-family:JBMono,ui-monospace,monospace;font-size:11px;
+letter-spacing:.08em;cursor:pointer;text-decoration:none;touch-action:manipulation;
+-webkit-tap-highlight-color:transparent;
+transition:background .18s ease,border-color .18s ease;}
+.haskway:hover{background:rgba(255,199,44,.14);border-color:var(--gold);}
 /* The thread. Above the field, because what was said scrolls up and the thing
    you type into stays at the bottom. */
 .haskout{margin:0 0 18px;}
@@ -2202,8 +2241,11 @@ text-decoration:none;background:none;border:0;padding:0;cursor:pointer;
 border-bottom:1px solid rgba(255,199,44,.35);touch-action:manipulation;}
 .haskfrom a:hover,.haskagain:hover{border-bottom-color:var(--gold);}
 @media (max-width:620px){
-  .hask{margin-top:30px;}
-  .haskshell input{font-size:15px;padding:13px 0;}
+  .hask{margin-top:26px;}
+  .haskshell{padding:0 7px 0 15px;gap:10px;}
+  .haskshell input{font-size:16px;padding:17px 0;}
+  .haskgo{width:44px;height:44px;}
+  .hasktry{font-size:13px;padding:10px 14px;}
 }
 """
 
@@ -2263,46 +2305,131 @@ HOMEASK_JS = r"""
   };
 
 
-  /* THE HUMAN CHECK, rendered explicitly so reset() and the callback have a
-     widget to act on. Invisible unless a human is genuinely needed, and armed
-     on first focus rather than on load, because a reader who never asks
-     anything should not pay for a third party script. */
-  var tsId = null, tsToken = '';
+  /* THE HUMAN CHECK.
+     Rendered explicitly so reset() and the callbacks have a widget to act on,
+     and invisible unless Cloudflare wants a person.
+
+     WHAT BROKE (owner, December 12th, 2026: "I put a question and it just
+     errors out on pass the human check. It doesn't even work"). The old
+     client waited 15 seconds for a pass, and when none came it posted the
+     question with NO pass at all. The worker refuses that every time, by
+     design, so the reader waited out a check they could not see and was then
+     told "finish the human check first". Three things were missing and are
+     here now.
+       - When Cloudflare asks for a tap, the widget is hidden until then and
+         it used to appear under the field, behind a phone keyboard. Now the
+         keyboard is dropped, the widget is scrolled into view with one plain
+         line above it, and the clock stops while a person is being asked.
+       - A run that errors or stalls is restarted, twice, before giving up.
+       - A question is NEVER posted without a pass. If the check can't finish
+         in this browser the reader is told so, with a retry and with the
+         docket's own engine, which answers in the page and needs no check. */
+  var tsId = null, tsToken = '', tsErr = '', tsTap = false, tsBlocked = false;
+  var tsShown = false, waiting = false;
+  var check = document.getElementById('haskcheck');
+  var slot = document.getElementById('haskts');
+  /* The check starts when a pointer first crosses the box, so a tap it wants
+     is held back until the reader is in the field or has a question waiting.
+     A mouse passing over on its way down the page is not met by a checkbox.
+     Once shown it stays until it is done, because tapping it takes focus off
+     the field. The widget is only clipped while a tap is being held back, so
+     an ordinary run is laid out exactly as Cloudflare left it. */
+  function syncCheck(){
+    if (!tsTap) tsShown = false;
+    else if (waiting || document.activeElement === input) tsShown = true;
+    box.classList.toggle('needtap', tsShown);
+    box.classList.toggle('holdtap', tsTap && !tsShown);
+    if (check) check.hidden = !tsShown;
+  }
+  function needTap(on){ tsTap = !!on; syncCheck(); }
   function armTurnstile(){
     if (box.dataset.ts || !TS_SITEKEY) return;
     box.dataset.ts = '1';
     window.haskTurnstileReady = function(){
+      tsBlocked = false;
       try {
-        tsId = turnstile.render(document.getElementById('haskts'), {
+        tsId = turnstile.render(slot, {
           sitekey: TS_SITEKEY, theme: 'dark', size: 'flexible',
           appearance: 'interaction-only',
-          callback: function(t){ tsToken = t || ''; },
-          'error-callback': function(){ tsToken = ''; },
-          'expired-callback': function(){ tsToken = ''; }
+          callback: function(t){ tsToken = t || ''; tsErr = ''; needTap(false); },
+          /* Returning true tells the widget the page is handling it, which
+             this page does by restarting the run in token(). */
+          'error-callback': function(code){ tsToken = ''; tsErr = String(code || 'error'); return true; },
+          'expired-callback': function(){ tsToken = ''; },
+          'timeout-callback': function(){
+            tsToken = ''; needTap(false);
+            try { turnstile.reset(tsId); } catch (e) {}
+          },
+          'before-interactive-callback': function(){ needTap(true); },
+          'after-interactive-callback': function(){ needTap(false); },
+          'unsupported-callback': function(){ tsErr = 'unsupported'; }
         });
-      } catch (e) { tsId = null; }
+      } catch (e) { tsId = null; tsErr = 'render'; }
     };
     var s = document.createElement('script');
-    s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?onload=haskTurnstileReady';
-    s.async = true; s.defer = true; document.head.appendChild(s);
+    s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?onload=haskTurnstileReady&render=explicit';
+    s.async = true; s.defer = true;
+    /* A content blocker or a network that drops Cloudflare. Known at once,
+       so the reader is not made to wait out a script that is never coming. */
+    s.onerror = function(){ tsBlocked = true; };
+    document.head.appendChild(s);
   }
   /* Single use. Cleared after every send and the widget reset, which re-runs
      it and has the next one ready before the next question is finished. */
   function spendToken(){
-    tsToken = '';
+    tsToken = ''; tsErr = '';
     if (TS_SITEKEY && window.turnstile && tsId !== null) {
       try { turnstile.reset(tsId); } catch (e) {}
     }
   }
+  function humanErr(why){
+    var e = new Error('human check');
+    e.human = why || 'slow';
+    return e;
+  }
+  /* Resolves with a real pass or rejects. It never resolves empty while a
+     sitekey is set, because an empty pass is a guaranteed refusal. */
   function token(setStage){
     if (!TS_SITEKEY) return Promise.resolve('');
+    armTurnstile();
     if (tsToken) return Promise.resolve(tsToken);
     setStage('Passing the human check');
-    return new Promise(function(resolve){
-      var tries = 0;
+    waiting = true; syncCheck();
+    return new Promise(function(resolve, reject){
+      var quiet = 0, held = 0, restarts = 0, showing = false;
+      function end(){ clearInterval(t); waiting = false; }
+      function restart(){
+        restarts += 1; tsErr = '';
+        setStage('Finishing the human check');
+        try { turnstile.reset(tsId); } catch (e) {}
+      }
       var t = setInterval(function(){
-        if (tsToken) { clearInterval(t); resolve(tsToken); return; }
-        if (++tries > 150) { clearInterval(t); resolve(''); }
+        if (tsToken) { end(); needTap(false); resolve(tsToken); return; }
+        if (tsBlocked && !window.turnstile) { end(); reject(humanErr('blocked')); return; }
+        if (tsTap) {
+          /* A person is being asked for one tap. That is not a stall, so the
+             twenty second clock below does not run while they are. */
+          if (!showing) {
+            showing = true; syncCheck();
+            setStage('One tap needed. Confirm you are a person in the box under the field');
+            try { input.blur(); } catch (e) {}
+            if (slot && slot.scrollIntoView) slot.scrollIntoView({behavior: 'smooth', block: 'center'});
+          }
+          if (++held > 1800) { end(); needTap(false); reject(humanErr('untapped')); }
+          return;
+        }
+        if (showing) { showing = false; setStage('Finishing the human check'); }
+        quiet += 1;
+        var live = window.turnstile && tsId !== null;
+        /* An errored run is restarted, twice. A third error is the answer. */
+        if (tsErr) {
+          if (live && restarts < 2) { restart(); return; }
+          end(); reject(humanErr(tsErr)); return;
+        }
+        /* No pass and no error after six seconds is a run that stalled
+           between loading and executing. One clean start clears it. */
+        if (live && quiet === 60 && restarts === 0) { restart(); return; }
+        if (quiet > 200) { end(); reject(humanErr('slow')); }
       }, 100);
     });
   }
@@ -2448,12 +2575,49 @@ HOMEASK_JS = r"""
       out.appendChild(f);
     }
 
-    token(setStage).then(function(tok){
-      setStage('Reading the record');
-      return fetch(ENDPOINT + '/answer', {
-        method: 'POST', headers: {'content-type': 'application/json'},
-        body: JSON.stringify({ messages: thread, turnstile_token: tok || null })});
-    }).then(function(r){
+    /* WHEN THE CHECK CAN'T FINISH HERE. Said plainly, with the question put
+       back in the field, a retry, and the docket's engine, which answers in
+       the reader's own browser and needs no check at all. The short code is
+       Cloudflare's own, so a report of this names its cause. */
+    function checkFailed(why){
+      if (stage) { stage.remove(); stage = null; }
+      needTap(false);
+      body.textContent = '';
+      var f = document.createElement('div'); f.className = 'haskfail';
+      f.setAttribute('data-why', why);
+      f.appendChild(document.createTextNode(
+        why === 'blocked'
+          ? 'This browser blocked the human check, so the question was not sent.'
+          : why === 'refused'
+            ? 'The answer service turned the human check down twice, so no answer was written.'
+            : why === 'untapped'
+              ? 'The human check was left waiting, so the question was not sent.'
+              : 'The human check did not finish in this browser, so the question was not sent.'));
+      var code = document.createElement('span'); code.className = 'haskwhy';
+      code.textContent = 'CHECK ' + String(why).toUpperCase();
+      f.appendChild(code);
+      var ways = document.createElement('div'); ways.className = 'haskways';
+      var again = document.createElement('button');
+      again.type = 'button'; again.className = 'haskway haskretry';
+      again.textContent = 'TRY AGAIN';
+      again.addEventListener('click', function(){
+        if (busy) return;
+        asked.remove(); body.remove();
+        var n = out.querySelector('.haskfrom'); if (n) n.remove();
+        input.value = q; spendToken(); ask();
+      });
+      ways.appendChild(again);
+      var a = document.createElement('a');
+      a.className = 'haskway haskdocket';
+      a.href = 'docket/?q=' + encodeURIComponent(q);
+      a.textContent = 'ANSWER IT ON THE DOCKET';
+      ways.appendChild(a);
+      f.appendChild(ways);
+      body.appendChild(f);
+      input.value = q;
+    }
+
+    function read(r){
       if (!r.body || !r.body.getReader) {
         return r.text().then(function(t){
           t.split('\n').forEach(function(l){
@@ -2476,13 +2640,57 @@ HOMEASK_JS = r"""
           return pump();
         });
       })();
-    }).catch(function(){
+    }
+    /* A 403 is the worker refusing the pass, and nothing else returns one. A
+       pass is single use and short lived, so a refused one is replaced and
+       the question sent once more before anybody is told anything. */
+    function send(attempt){
+      return token(setStage).then(function(tok){
+        setStage('Reading the record');
+        return fetch(ENDPOINT + '/answer', {
+          method: 'POST', headers: {'content-type': 'application/json'},
+          body: JSON.stringify({ messages: thread, turnstile_token: tok || null })});
+      }).then(function(r){
+        if (r.status === 403 && TS_SITEKEY) {
+          spendToken();
+          if (attempt < 2) return send(attempt + 1);
+          throw humanErr('refused');
+        }
+        return read(r);
+      });
+    }
+    send(1).catch(function(e){
+      if (e && e.human) { if (!started) checkFailed(e.human); return; }
       if (stage) { stage.remove(); stage = null; }
       if (!started) body.textContent = 'That answer did not come back. Try again in a moment.';
     }).then(finish, finish);
   }
 
-  input.addEventListener('focus', function(){ box.classList.add('on'); armTurnstile(); });
+  /* THE STARTERS ASK IN ONE PRESS. Unlike the closing offer above, which only
+     fills the field, because that one is a different question every time and
+     a mis-tap would spend. These are the same few questions for every reader,
+     and the worker serves an identical question from its cache, so a press
+     here costs a model call at most once per question per edition of the
+     record. */
+  Array.prototype.forEach.call(box.querySelectorAll('.hasktry'), function(b){
+    b.addEventListener('click', function(){
+      if (busy) return;
+      input.value = b.textContent;
+      ask();
+    });
+  });
+
+  /* THE CHECK STARTS WHEN A READER REACHES FOR THE BOX, AND NOT BEFORE. A
+     pointer over it, a touch on it or focus in it, whichever comes first, so
+     the pass is usually earned before the question is finished. It does not
+     start on page load, though that would be faster, because the privacy page
+     promises that nothing leaves this site until the reader does something,
+     and a visitor who only came to read has not. */
+  ['pointerenter', 'pointerdown', 'touchstart', 'focusin'].forEach(function(ev){
+    box.addEventListener(ev, armTurnstile, {passive: true});
+  });
+
+  input.addEventListener('focus', function(){ box.classList.add('on'); armTurnstile(); syncCheck(); });
   input.addEventListener('blur', function(){ box.classList.remove('on'); });
   input.addEventListener('keydown', function(e){
     if (e.key === 'Enter') { e.preventDefault(); ask(); }
@@ -2492,7 +2700,27 @@ HOMEASK_JS = r"""
 """
 
 
-def home_ask_html(n):
+def home_ask_starters(today):
+    """Up to four questions the front page offers, from the docket's own lists.
+
+    The docket's smart views and its starter strip are built from the ledger
+    and gated by ask_answers.py's self-test, so a question offered here is one
+    the record answers today. Nothing is hand-typed, so nothing goes stale.
+    """
+    try:
+        data = ask_answers.build(today)
+    except Exception:
+        return []
+    out = []
+    for q in [v.get("q") for v in data.get("views", []) if v.get("ids")] + list(data.get("try", [])):
+        if q and q not in out and len(q) <= 34:
+            out.append(q)
+        if len(out) == 4:
+            break
+    return out
+
+
+def home_ask_html(n, today=None):
     """The homepage ask box. Emitted only when there is an endpoint to ask.
 
     A field that cannot answer is worse than no field, so with ASK_ENDPOINT
@@ -2501,25 +2729,30 @@ def home_ask_html(n):
     """
     if not ASK_ENDPOINT:
         return ""
+    tries = "".join('<button type="button" class="hasktry">%s</button>' % esc(q)
+                    for q in (home_ask_starters(today) if today else []))
+    tries_html = f'<div class="hasktries" id="hasktries">{tries}</div>' if tries else ""
     return f"""<div class="hask" id="hask" data-reveal
      data-endpoint="{esc(ASK_ENDPOINT)}" data-sitekey="{esc(TS_SITEKEY)}">
-<p class="hasklab">ASK THE RECORD</p>
+<p class="hasklab">ASK ALASKA AI</p>
 <div class="haskout" id="haskout" hidden></div>
 <div class="haskshell">
   <svg class="haskicon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="9" cy="9"
     r="6" stroke="currentColor" stroke-width="1.7"/><path d="m13.5 13.5 4 4"
     stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
-  <label class="vh" for="haskq">Ask about a tracked decision</label>
-  <input id="haskq" type="text" autocomplete="off" spellcheck="false"
-         placeholder="Who decides the Eielson microreactor?">
+  <label class="vh" for="haskq">Ask about any AI decision in Alaska</label>
+  <input id="haskq" type="text" autocomplete="off" spellcheck="false" enterkeyhint="send"
+         placeholder="Ask about any AI decision in Alaska">
   <button type="button" class="haskgo" id="haskgo" aria-label="Ask this question">
     <svg viewBox="0 0 24 24" aria-hidden="true" fill="none"><path d="M5 12h12M12 6l6 6-6 6"
       stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
   </button>
 </div>
-<p class="hasknote">Model in training.
-<button type="button" class="askfblink" data-askfb>Send feedback</button></p>
+<p class="haskcheck" id="haskcheck" hidden>One tap on the box below confirms you are a person. Your answer starts right after.</p>
 <div id="haskts"></div>
+{tries_html}
+<p class="hasknote">Answers are written from the {n} tracked decisions and checked against the record. Model in training.
+<button type="button" class="askfblink" data-askfb>Send feedback</button></p>
 </div>
 """ + feedback_dialog()
 
@@ -7665,6 +7898,7 @@ width="960" height="480" alt="" aria-hidden="true" loading="lazy" decoding="asyn
 {news_headlines.markup(today.isoformat())}
 <h1>Alaska <em>AI news</em></h1>
 <p class="tag">Every AI decision in Alaska and the source behind it.</p>
+{home_ask_html(len(live) + len(done), today)}
 <div class="ctarow">
   <a class="cta gold" href="docket/">DOCKET</a>
   <a class="cta ghost" href="archive/">ARTICLES</a>
@@ -7674,7 +7908,6 @@ width="960" height="480" alt="" aria-hidden="true" loading="lazy" decoding="asyn
 <p class="sub herosub">One email when Alaskans can still weigh in on an AI decision. Free.</p>
 {subscribe_form("bd-email-hero")}
 {stats}
-{home_ask_html(len(live) + len(done))}
 </div>
 {closing}
 {video_html}
@@ -11347,6 +11580,65 @@ def power_placement_gate(pages):
                     "else. See power_placement_gate.")
 
 
+def home_ask_problems(home):
+    """What is wrong with the front page's ask box, as a list. Empty is right.
+
+    THE BOX IS THE FOCAL POINT (owner, December 12th, 2026: "it should be the
+    focal point... Ask being able to query the database is everything. That
+    should be the main thing that you see when you go to our website"). It had
+    been the last thing in the hero, under the buttons, the signup and the
+    stats, about 800 pixels down, and the owner could barely find it.
+
+    AND IT NEVER POSTS WITHOUT A PASS (the same night: "I put a question and it
+    just errors out on pass the human check. It doesn't even work"). The client
+    used to wait 15 seconds for the human check and then send the question
+    with no pass, which the worker refuses every time. A reader waited out a
+    check they could not see and was told to finish it.
+
+    Gated rather than merely fixed, because the hero is where new sections get
+    added and the next one would land above the box the same way the last four
+    did. tests/home_ask.mjs holds the behaviour in a real browser, and this
+    holds the page.
+    """
+    if not ASK_ENDPOINT:
+        return []
+    out = []
+    at = home.find('<div class="hero')
+    hero = home[at:] if at >= 0 else ""
+    box = hero.find('id="hask"')
+    if box < 0:
+        return ["the front page has no ask box in its hero"]
+    for mark, name in (('class="ctarow"', "the buttons"), ('class="subscribe"', "the signup"),
+                       ('class="statrow"', "the stats")):
+        other = hero.find(mark)
+        if 0 <= other < box:
+            out.append(f"the ask box sits under {name}. It is the focal point of the front "
+                       "page and comes first in the hero, right under the headline.")
+    if 'class="hasktry"' not in hero:
+        out.append("the ask box offers no starter questions")
+    js_at = home.find("function token(setStage)")
+    js = home[js_at:home.find("/* A cited decision", js_at)] if js_at >= 0 else ""
+    if not js:
+        out.append("the ask box has no human check client")
+    else:
+        if "resolve('')" in js.split("if (!TS_SITEKEY) return Promise.resolve('');", 1)[-1]:
+            out.append("the ask box gives up on the human check by resolving an empty pass, "
+                       "which posts a question the worker always refuses")
+        if "reject(humanErr(" not in js:
+            out.append("the ask box has no failure path for the human check")
+    for need, why in (("before-interactive-callback", "does not show the check when Cloudflare wants a tap"),
+                      ("r.status === 403", "does not replace a pass the worker refused"),
+                      ("docket/?q=", "offers no answer when the check can't finish")):
+        if need not in home:
+            out.append(f"the ask box {why}")
+    return out
+
+
+def home_ask_gate(pages):
+    for problem in home_ask_problems(pages.get("index.html", "")):
+        db.fail(problem + " See home_ask_problems.")
+
+
 def build(today, out_dir, site_url=None, domain="", run_date=None):
     global THIS_YEAR, GOV_LIVE
     THIS_YEAR = today.year
@@ -11514,6 +11806,7 @@ def build(today, out_dir, site_url=None, domain="", run_date=None):
         contraction_gate(rel, html)
     tracked_count_gate(pages)
     power_placement_gate(pages)
+    home_ask_gate(pages)
     out.mkdir(parents=True, exist_ok=True)
     # Pillow is the one soft dependency, and without it grain_data_uri() returns
     # "" and this quietly wrote url(none) into the sheet every page loads. A
