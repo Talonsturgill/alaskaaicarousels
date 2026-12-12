@@ -1,7 +1,7 @@
 {
  "name": "Alaska AI coverage",
  "description": "What Alaska AI has published, which tracker leads each story covers, and which leads no story has covered yet.",
- "updated": "2026-12-11",
+ "updated": "2026-12-12",
  "canonical": "https://alaskaaihq.com/coverage.json",
  "how_to_use": "A lead under covered is not new. Do not run it again as news. It returns only under updates, when its record or bill has moved since the last story, and then only framed as an update. Leads under leads are uncovered tracker finds. They are one input among many for story selection, never the whole slate.",
  "stories": [
