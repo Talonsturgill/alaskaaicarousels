@@ -626,9 +626,10 @@ each taken from Anthropic's published guidance for that model and from the
 Claude Code CLI itself rather than from memory.
 
 - **Effort is the only thinking control, and `.claude/settings.json` carries
-  `effortLevel: medium`.** The model always thinks. Owner rule, 2026-12-09:
-  every run and every subagent runs on Claude Opus 5.5 (`claude-opus-5-5`) at
-  medium effort by default, never Fable or Sonnet unless the owner names one.
+  `effortLevel: medium`.** The model always thinks. Owner rule, 2026-12-12
+  ("Just turn my automations ... on Fable"): every run and every subagent runs
+  on Claude Fable 5.2 (`claude-fable-5-2`) at medium effort. It replaces the
+  2026-12-09 Opus 5.5 default. Never Opus or Sonnet unless the owner names one.
   Subagents inherit the level unless their frontmatter names one, and none do.
   The routine records `$CLAUDE_EFFORT` in run_state.json at wake.
 - **It can end a turn on a progress report**, which in a scheduled run ends
@@ -791,9 +792,9 @@ unresolved cause. Retry it on the next daily run. No extra messages are sent.
   monthly and near current and the other is a year that ended).
 - `.claude/agents/` — scout, fact-checker, treatment-director, copywriter,
   pixel-critic, flow-critic, scorer, upgrade-engineer (Phase 12 machine
-  upgrades). scout, pixel-critic and upgrade-engineer name `claude-opus-5-5`
+  upgrades). scout, pixel-critic and upgrade-engineer name `claude-fable-5-2`
   in their frontmatter and the rest inherit the session model, which is also
-  Opus 5.5 (owner, 2026-12-09: Opus 5.5 medium everywhere, no Fable or Sonnet).
+  Fable 5.2 (owner, 2026-12-12: Fable 5.2 medium everywhere).
 - `.claude/skills/carousel-engine/` — render + QA + assembly harness
   (SKILL.md documents the slide contract).
 - `assets/` — committed fonts (8 families), art libraries (noise, AK3D
