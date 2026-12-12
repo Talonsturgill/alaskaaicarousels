@@ -92,6 +92,24 @@ photos only on their own numbers), YouTube the Reel, LinkedIn the PDF. Photos re
 with `"fallback": "no_voice"` or `"render_failed"` in the manifest, which the receipt records.
 Numbers and reasons are in THE DECK FORMAT in `prompts/routine_instructions.md`.
 
+## The ask box is the focal point, and it works (owner, December 12th, 2026)
+
+"it should be the focal point. Like, this is the future. Ask being able to query the database is
+everything. That should be the main thing that you see when you go to our website" and "I put a
+question and it just errors out on pass the human check. It doesn't even work."
+The front page's ask box comes first in the hero, right under the headline, ahead of the buttons,
+the signup and the stats, with starter questions from the docket's own lists. Nothing new goes
+above it. Its client never posts a question without a pass from the human check: it shows
+Cloudflare's widget with one plain line when a tap is wanted and waits for the person, restarts an
+errored or stalled run twice, replaces a pass the worker refused and sends once more, and when the
+check can't finish it says so with Cloudflare's code, a retry and the docket's in-page engine
+(`docket/?q=`), which needs no check. `home_ask_gate` in `scripts/site_build.py` fails the build
+on either, `tests/home_ask.mjs` holds every outcome of the check in a real browser, and the rule is
+`ask-is-the-focal-point` in `config/owner_rules.json`. The worker still refuses a question with no
+pass, so a browser Cloudflare rejects outright gets the docket's answer and not the written one.
+Changing that is a change to `workers/ask/worker.js`, which is deployed from the Cloudflare
+dashboard and not from this repository.
+
 ## Search (owner, December 6th, 2026)
 
 "We have to be on the first page of Google." Every article page's `<title>` is its search title,
