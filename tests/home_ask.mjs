@@ -163,8 +163,13 @@ ok('two exchanges are on screen', (await page.locator('.haskq').count()) === 2);
    never offered. */
 ok('a cut answer gets no chip', (await page.locator('.hasknext').count()) === 0);
 const grown = await page.locator('.hask').boundingBox();
-ok('the box grew with the conversation', grown.height > shellBox.height + 150,
-  `${Math.round(shellBox.height)} -> ${Math.round(grown.height)}`);
+// The starters and the note step aside when a thread opens, so the box's own
+// height is no longer the measure of the conversation. The thread's is, and
+// the box as a whole must still end up taller than it was at rest.
+const threadBox = await page.locator('#haskout').boundingBox();
+ok('the box grew with the conversation',
+  threadBox.height > 150 && grown.height > shellBox.height,
+  `box ${Math.round(shellBox.height)} -> ${Math.round(grown.height)}, thread ${Math.round(threadBox.height)}`);
 // Settled, not mid-flight: the second ask starts a smooth scroll and a
 // screenshot taken during it shows the page halfway between two positions.
 await page.waitForTimeout(900);
