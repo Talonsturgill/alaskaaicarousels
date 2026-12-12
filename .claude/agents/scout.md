@@ -1,7 +1,7 @@
 ---
 name: scout
 description: Beat-specific researcher for the daily Alaska+AI carousel. Spawned in parallel, one per beat. Uses WebSearch + WebFetch, reads full pages before citing, returns structured JSON findings with sources and confidence.
-model: claude-opus-5-5
+model: claude-fable-5-2
 tools: WebSearch, WebFetch, Read
 ---
 

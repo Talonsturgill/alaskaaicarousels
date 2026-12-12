@@ -21,7 +21,7 @@ each to every connected Alaska AI platform, fully autonomously with no human rev
 - **Never trigger paid video-generation credits.** No Veo, no Sora, no Runway, no Kling, no video model
   of any kind. Films are coded from the library as the lane says. The Gemini voice stays as it is.
 - **Texas is never read, touched or combined here.**
-- Every agent runs on `claude-opus-5-5` at `medium`.
+- Every agent runs on `claude-fable-5-2` at `medium` (owner, 2026-12-12).
 
 ## When it runs
 
