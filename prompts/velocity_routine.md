@@ -11,9 +11,10 @@ AI. Texas runs its own, in its own repositories, and this lane never touches the
 
 It is fully autonomous with no review step (owner, November 30th: "There's no human in the loop
 here"). It runs inside the nightly Alaska AI Docket routine as PHASE 4.6 of
-`prompts/routine_instructions.md`, right after selection and before the film (owner, December 9th,
-2026, asked whether the three should run before the film each night: "Yes, move it"), so it reuses
-the run's research, credentials and token budget while the run has the most time left. PHASE 4.6
+`prompts/routine_instructions.md`, run first, from PHASE 0 step 1.5 before any deck work (owner,
+December 9th, 2026, asked whether the three should run before the film each night: "Yes, move
+it"; moved to the start after the December 10th run died on the usage limit before them), so it
+uses the run's credentials and token budget while the run has the most time left. PHASE 4.6
 runs it in its own worktree off main and lists the few differences that brings. PHASE 13.6 is the
 backstop and runs it again only for an edition still missing. From December 10th, 2026 the Alaska Velocity routine runs this lane first, on its own, through
 `prompts/velocity_standalone_routine.md` (owner: "Build them"), so PHASE 4.6 finds the night's three
@@ -302,7 +303,9 @@ before qualifies only through a new dated action inside those 5 days, and then t
 primary event. A repost date, an aggregator's date or a summary date never counts.
 
 - Tonight's selection.md (Runner-up and Considered and set aside) and the run's merged scout
-  findings: in PHASE 4.6 `$RUN/out/<date>/selection.md` and `$RUN/out/<date>/scouts/`, in the
+  findings, once they exist: in PHASE 4.6's catch-up pass after selection
+  `$RUN/out/<date>/selection.md` and `$RUN/out/<date>/scouts/` (the first pass, before any
+  research, skips this source), in the
   PHASE 13.6 backstop `runs/<Alaska date>/selection.md`. Tonight's deck lead is told and is never a
   velocity story. Most set-aside stories were dropped for the deck's needs (visual
   depth, an update too soon), not because they were not news. A story set aside for "no AI
