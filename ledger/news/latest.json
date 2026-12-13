@@ -1,8 +1,8 @@
 {
   "_spec": 2,
-  "checked_at": "2026-12-12T10:12:01Z",
+  "checked_at": "2026-12-13T05:17:53Z",
   "provider": "Publisher feeds and news indexes",
-  "response_sha256": "c6c53932633e4be195afd1c126c3e69e59653ab3f3ce1fcf423c149b9ccb50cd",
+  "response_sha256": "f02f8ea5680e94d8b02bd51a89cc7f05fc935979fff1653210d86d3de81f399e",
   "articles": [
     {
       "title": "OPINION: The future of energy is the future of Alaska",
@@ -55,22 +55,268 @@
     }
   ],
   "selected": {
-    "title": "Study predicts 15.9% of jobs in Juneau could be taken over by AI",
-    "url": "https://www.juneauempire.com/2026/12/11/study-predicts-15-9-of-jobs-in-juneau-could-be-taken-over-by-ai/",
-    "first_seen_at": "2026-12-11T20:47:00Z",
-    "summary": "Juneau’s rate is slightly higher than the statewide average due to the region’s more urbanized jobs",
-    "feed": "https://www.juneauempire.com/feed/",
-    "publisher": "Juneau Empire",
+    "title": "OPINION: The future of energy is the future of Alaska",
+    "url": "https://www.homernews.com/2026/12/02/opinion-the-future-of-energy-is-the-future-of-alaska/",
+    "first_seen_at": "2026-12-02T12:30:00Z",
+    "summary": "The election is over, and a new administration and Legislature will soon get to work. Whatever else divides them, Alaska’s leaders and the voters who elected them share a goal: a stable, affordable energy future for this state. A gas line is how we get there.",
+    "feed": "https://www.homernews.com/feed/",
+    "publisher": "Homer News",
     "coverage": 1,
-    "score": 0.678754,
-    "priority": 0
+    "score": 0.000601,
+    "priority": 4
   },
-  "expires_at": "2026-12-25T20:47:00Z",
+  "expires_at": "2026-12-16T12:30:00Z",
   "rotation_version": 1,
   "carousel_version": 1,
   "editions": [
     {
-      "starts_at": "2026-12-12T07:23:00Z",
+      "starts_at": "2026-12-13T01:23:00Z",
+      "selected": {
+        "title": "OPINION: The future of energy is the future of Alaska",
+        "url": "https://www.homernews.com/2026/12/02/opinion-the-future-of-energy-is-the-future-of-alaska/",
+        "first_seen_at": "2026-12-02T12:30:00Z",
+        "summary": "The election is over, and a new administration and Legislature will soon get to work. Whatever else divides them, Alaska’s leaders and the voters who elected them share a goal: a stable, affordable energy future for this state. A gas line is how we get there.",
+        "feed": "https://www.homernews.com/feed/",
+        "publisher": "Homer News",
+        "coverage": 1,
+        "score": 0.000601,
+        "priority": 4
+      },
+      "stories": [
+        {
+          "title": "OPINION: The future of energy is the future of Alaska",
+          "url": "https://www.homernews.com/2026/12/02/opinion-the-future-of-energy-is-the-future-of-alaska/",
+          "first_seen_at": "2026-12-02T12:30:00Z",
+          "summary": "The election is over, and a new administration and Legislature will soon get to work. Whatever else divides them, Alaska’s leaders and the voters who elected them share a goal: a stable, affordable energy future for this state. A gas line is how we get there.",
+          "feed": "https://www.homernews.com/feed/",
+          "publisher": "Homer News",
+          "coverage": 1,
+          "score": 0.000601,
+          "priority": 4
+        },
+        {
+          "title": "Study predicts 15.9% of jobs in Juneau could be taken over by AI",
+          "url": "https://www.juneauempire.com/2026/12/11/study-predicts-15-9-of-jobs-in-juneau-could-be-taken-over-by-ai/",
+          "first_seen_at": "2026-12-11T20:47:00Z",
+          "summary": "Juneau’s rate is slightly higher than the statewide average due to the region’s more urbanized jobs",
+          "feed": "https://www.juneauempire.com/feed/",
+          "publisher": "Juneau Empire",
+          "coverage": 1,
+          "score": 0.390994,
+          "priority": 0
+        },
+        {
+          "title": "$413M Cook Inlet power link advances with Soldotna station plans",
+          "url": "https://www.homernews.com/2026/12/04/413m-cook-inlet-power-link-advances-with-soldotna-station-plans/",
+          "first_seen_at": "2026-12-04T19:30:00Z",
+          "summary": "State seeks engineering proposals as project faces $142.3M funding gap",
+          "feed": "https://www.homernews.com/feed/",
+          "publisher": "Homer News",
+          "coverage": 1,
+          "score": 0.002943,
+          "priority": 4
+        },
+        {
+          "title": "New program will strengthen Alaska's energy instructor workforce",
+          "url": "https://www.uaf.edu/news/new-program-will-strengthen-alaskas-energy-instructor-workforce.php",
+          "first_seen_at": "2026-12-03T09:00:00Z",
+          "summary": "A new University of Alaska Fairbanks program will increase the number of instructors in energy-related technical career fields, addressing a shortage in Alaska.",
+          "feed": "https://www.uaf.edu/news/",
+          "publisher": "UAF",
+          "coverage": 1,
+          "score": 0.001087,
+          "priority": 4
+        },
+        {
+          "title": "New research examines Arctic energy security gaps",
+          "url": "https://www.uaf.edu/news/new-research-examines-arctic-energy-security-gaps.php",
+          "first_seen_at": "2026-12-01T09:00:00Z",
+          "summary": "Two new studies by University of Alaska researchers explore why energy security remains elusive in the resource-rich Arctic and what can be done to address the challenge.",
+          "feed": "https://www.uaf.edu/news/",
+          "publisher": "UAF",
+          "coverage": 1,
+          "score": 0.000272,
+          "priority": 4
+        },
+        {
+          "title": "Juneau company turns methane elimination technology into $250,000 prize",
+          "url": "https://www.juneauempire.com/2026/12/07/juneau-company-turns-methane-elimination-technology-into-250000-prize/",
+          "first_seen_at": "2026-12-07T14:30:00Z",
+          "summary": "Frost Methane Labs turns greenhouse gas into revenue for farmers",
+          "feed": "https://www.juneauempire.com/feed/",
+          "publisher": "Juneau Empire",
+          "coverage": 1,
+          "score": 0.020382,
+          "priority": 5
+        }
+      ]
+    },
+    {
+      "starts_at": "2026-12-13T07:23:00Z",
+      "selected": {
+        "title": "Juneau company turns methane elimination technology into $250,000 prize",
+        "url": "https://www.juneauempire.com/2026/12/07/juneau-company-turns-methane-elimination-technology-into-250000-prize/",
+        "first_seen_at": "2026-12-07T14:30:00Z",
+        "summary": "Frost Methane Labs turns greenhouse gas into revenue for farmers",
+        "feed": "https://www.juneauempire.com/feed/",
+        "publisher": "Juneau Empire",
+        "coverage": 1,
+        "score": 0.01919,
+        "priority": 5
+      },
+      "stories": [
+        {
+          "title": "Juneau company turns methane elimination technology into $250,000 prize",
+          "url": "https://www.juneauempire.com/2026/12/07/juneau-company-turns-methane-elimination-technology-into-250000-prize/",
+          "first_seen_at": "2026-12-07T14:30:00Z",
+          "summary": "Frost Methane Labs turns greenhouse gas into revenue for farmers",
+          "feed": "https://www.juneauempire.com/feed/",
+          "publisher": "Juneau Empire",
+          "coverage": 1,
+          "score": 0.01919,
+          "priority": 5
+        },
+        {
+          "title": "Study predicts 15.9% of jobs in Juneau could be taken over by AI",
+          "url": "https://www.juneauempire.com/2026/12/11/study-predicts-15-9-of-jobs-in-juneau-could-be-taken-over-by-ai/",
+          "first_seen_at": "2026-12-11T20:47:00Z",
+          "summary": "Juneau’s rate is slightly higher than the statewide average due to the region’s more urbanized jobs",
+          "feed": "https://www.juneauempire.com/feed/",
+          "publisher": "Juneau Empire",
+          "coverage": 1,
+          "score": 0.368142,
+          "priority": 0
+        },
+        {
+          "title": "$413M Cook Inlet power link advances with Soldotna station plans",
+          "url": "https://www.homernews.com/2026/12/04/413m-cook-inlet-power-link-advances-with-soldotna-station-plans/",
+          "first_seen_at": "2026-12-04T19:30:00Z",
+          "summary": "State seeks engineering proposals as project faces $142.3M funding gap",
+          "feed": "https://www.homernews.com/feed/",
+          "publisher": "Homer News",
+          "coverage": 1,
+          "score": 0.002771,
+          "priority": 4
+        },
+        {
+          "title": "OPINION: The future of energy is the future of Alaska",
+          "url": "https://www.homernews.com/2026/12/02/opinion-the-future-of-energy-is-the-future-of-alaska/",
+          "first_seen_at": "2026-12-02T12:30:00Z",
+          "summary": "The election is over, and a new administration and Legislature will soon get to work. Whatever else divides them, Alaska’s leaders and the voters who elected them share a goal: a stable, affordable energy future for this state. A gas line is how we get there.",
+          "feed": "https://www.homernews.com/feed/",
+          "publisher": "Homer News",
+          "coverage": 1,
+          "score": 0.000566,
+          "priority": 4
+        },
+        {
+          "title": "New program will strengthen Alaska's energy instructor workforce",
+          "url": "https://www.uaf.edu/news/new-program-will-strengthen-alaskas-energy-instructor-workforce.php",
+          "first_seen_at": "2026-12-03T09:00:00Z",
+          "summary": "A new University of Alaska Fairbanks program will increase the number of instructors in energy-related technical career fields, addressing a shortage in Alaska.",
+          "feed": "https://www.uaf.edu/news/",
+          "publisher": "UAF",
+          "coverage": 1,
+          "score": 0.001023,
+          "priority": 4
+        },
+        {
+          "title": "New research examines Arctic energy security gaps",
+          "url": "https://www.uaf.edu/news/new-research-examines-arctic-energy-security-gaps.php",
+          "first_seen_at": "2026-12-01T09:00:00Z",
+          "summary": "Two new studies by University of Alaska researchers explore why energy security remains elusive in the resource-rich Arctic and what can be done to address the challenge.",
+          "feed": "https://www.uaf.edu/news/",
+          "publisher": "UAF",
+          "coverage": 1,
+          "score": 0.000256,
+          "priority": 4
+        }
+      ]
+    },
+    {
+      "starts_at": "2026-12-13T13:23:00Z",
+      "selected": {
+        "title": "New research examines Arctic energy security gaps",
+        "url": "https://www.uaf.edu/news/new-research-examines-arctic-energy-security-gaps.php",
+        "first_seen_at": "2026-12-01T09:00:00Z",
+        "summary": "Two new studies by University of Alaska researchers explore why energy security remains elusive in the resource-rich Arctic and what can be done to address the challenge.",
+        "feed": "https://www.uaf.edu/news/",
+        "publisher": "UAF",
+        "coverage": 1,
+        "score": 0.000215,
+        "priority": 4
+      },
+      "stories": [
+        {
+          "title": "New research examines Arctic energy security gaps",
+          "url": "https://www.uaf.edu/news/new-research-examines-arctic-energy-security-gaps.php",
+          "first_seen_at": "2026-12-01T09:00:00Z",
+          "summary": "Two new studies by University of Alaska researchers explore why energy security remains elusive in the resource-rich Arctic and what can be done to address the challenge.",
+          "feed": "https://www.uaf.edu/news/",
+          "publisher": "UAF",
+          "coverage": 1,
+          "score": 0.000215,
+          "priority": 4
+        },
+        {
+          "title": "Study predicts 15.9% of jobs in Juneau could be taken over by AI",
+          "url": "https://www.juneauempire.com/2026/12/11/study-predicts-15-9-of-jobs-in-juneau-could-be-taken-over-by-ai/",
+          "first_seen_at": "2026-12-11T20:47:00Z",
+          "summary": "Juneau’s rate is slightly higher than the statewide average due to the region’s more urbanized jobs",
+          "feed": "https://www.juneauempire.com/feed/",
+          "publisher": "Juneau Empire",
+          "coverage": 1,
+          "score": 0.309569,
+          "priority": 0
+        },
+        {
+          "title": "$413M Cook Inlet power link advances with Soldotna station plans",
+          "url": "https://www.homernews.com/2026/12/04/413m-cook-inlet-power-link-advances-with-soldotna-station-plans/",
+          "first_seen_at": "2026-12-04T19:30:00Z",
+          "summary": "State seeks engineering proposals as project faces $142.3M funding gap",
+          "feed": "https://www.homernews.com/feed/",
+          "publisher": "Homer News",
+          "coverage": 1,
+          "score": 0.002331,
+          "priority": 4
+        },
+        {
+          "title": "OPINION: The future of energy is the future of Alaska",
+          "url": "https://www.homernews.com/2026/12/02/opinion-the-future-of-energy-is-the-future-of-alaska/",
+          "first_seen_at": "2026-12-02T12:30:00Z",
+          "summary": "The election is over, and a new administration and Legislature will soon get to work. Whatever else divides them, Alaska’s leaders and the voters who elected them share a goal: a stable, affordable energy future for this state. A gas line is how we get there.",
+          "feed": "https://www.homernews.com/feed/",
+          "publisher": "Homer News",
+          "coverage": 1,
+          "score": 0.000476,
+          "priority": 4
+        },
+        {
+          "title": "New program will strengthen Alaska's energy instructor workforce",
+          "url": "https://www.uaf.edu/news/new-program-will-strengthen-alaskas-energy-instructor-workforce.php",
+          "first_seen_at": "2026-12-03T09:00:00Z",
+          "summary": "A new University of Alaska Fairbanks program will increase the number of instructors in energy-related technical career fields, addressing a shortage in Alaska.",
+          "feed": "https://www.uaf.edu/news/",
+          "publisher": "UAF",
+          "coverage": 1,
+          "score": 0.00086,
+          "priority": 4
+        },
+        {
+          "title": "Juneau company turns methane elimination technology into $250,000 prize",
+          "url": "https://www.juneauempire.com/2026/12/07/juneau-company-turns-methane-elimination-technology-into-250000-prize/",
+          "first_seen_at": "2026-12-07T14:30:00Z",
+          "summary": "Frost Methane Labs turns greenhouse gas into revenue for farmers",
+          "feed": "https://www.juneauempire.com/feed/",
+          "publisher": "Juneau Empire",
+          "coverage": 1,
+          "score": 0.016137,
+          "priority": 5
+        }
+      ]
+    },
+    {
+      "starts_at": "2026-12-13T19:23:00Z",
       "selected": {
         "title": "Study predicts 15.9% of jobs in Juneau could be taken over by AI",
         "url": "https://www.juneauempire.com/2026/12/11/study-predicts-15-9-of-jobs-in-juneau-could-be-taken-over-by-ai/",
@@ -79,7 +325,7 @@
         "feed": "https://www.juneauempire.com/feed/",
         "publisher": "Juneau Empire",
         "coverage": 1,
-        "score": 0.678754,
+        "score": 0.260316,
         "priority": 0
       },
       "stories": [
@@ -91,7 +337,7 @@
           "feed": "https://www.juneauempire.com/feed/",
           "publisher": "Juneau Empire",
           "coverage": 1,
-          "score": 0.678754,
+          "score": 0.260316,
           "priority": 0
         },
         {
@@ -102,7 +348,7 @@
           "feed": "https://www.homernews.com/feed/",
           "publisher": "Homer News",
           "coverage": 1,
-          "score": 0.00511,
+          "score": 0.00196,
           "priority": 4
         },
         {
@@ -113,7 +359,7 @@
           "feed": "https://www.homernews.com/feed/",
           "publisher": "Homer News",
           "coverage": 1,
-          "score": 0.001044,
+          "score": 0.0004,
           "priority": 4
         },
         {
@@ -124,7 +370,7 @@
           "feed": "https://www.uaf.edu/news/",
           "publisher": "UAF",
           "coverage": 1,
-          "score": 0.001887,
+          "score": 0.000724,
           "priority": 4
         },
         {
@@ -135,7 +381,7 @@
           "feed": "https://www.uaf.edu/news/",
           "publisher": "UAF",
           "coverage": 1,
-          "score": 0.000472,
+          "score": 0.000181,
           "priority": 4
         },
         {
@@ -146,274 +392,13 @@
           "feed": "https://www.juneauempire.com/feed/",
           "publisher": "Juneau Empire",
           "coverage": 1,
-          "score": 0.035382,
-          "priority": 5
-        }
-      ]
-    },
-    {
-      "starts_at": "2026-12-12T13:23:00Z",
-      "selected": {
-        "title": "New program will strengthen Alaska's energy instructor workforce",
-        "url": "https://www.uaf.edu/news/new-program-will-strengthen-alaskas-energy-instructor-workforce.php",
-        "first_seen_at": "2026-12-03T09:00:00Z",
-        "summary": "A new University of Alaska Fairbanks program will increase the number of instructors in energy-related technical career fields, addressing a shortage in Alaska.",
-        "feed": "https://www.uaf.edu/news/",
-        "publisher": "UAF",
-        "coverage": 1,
-        "score": 0.001721,
-        "priority": 4
-      },
-      "stories": [
-        {
-          "title": "New program will strengthen Alaska's energy instructor workforce",
-          "url": "https://www.uaf.edu/news/new-program-will-strengthen-alaskas-energy-instructor-workforce.php",
-          "first_seen_at": "2026-12-03T09:00:00Z",
-          "summary": "A new University of Alaska Fairbanks program will increase the number of instructors in energy-related technical career fields, addressing a shortage in Alaska.",
-          "feed": "https://www.uaf.edu/news/",
-          "publisher": "UAF",
-          "coverage": 1,
-          "score": 0.001721,
-          "priority": 4
-        },
-        {
-          "title": "Study predicts 15.9% of jobs in Juneau could be taken over by AI",
-          "url": "https://www.juneauempire.com/2026/12/11/study-predicts-15-9-of-jobs-in-juneau-could-be-taken-over-by-ai/",
-          "first_seen_at": "2026-12-11T20:47:00Z",
-          "summary": "Juneau’s rate is slightly higher than the statewide average due to the region’s more urbanized jobs",
-          "feed": "https://www.juneauempire.com/feed/",
-          "publisher": "Juneau Empire",
-          "coverage": 1,
-          "score": 0.619138,
-          "priority": 0
-        },
-        {
-          "title": "$413M Cook Inlet power link advances with Soldotna station plans",
-          "url": "https://www.homernews.com/2026/12/04/413m-cook-inlet-power-link-advances-with-soldotna-station-plans/",
-          "first_seen_at": "2026-12-04T19:30:00Z",
-          "summary": "State seeks engineering proposals as project faces $142.3M funding gap",
-          "feed": "https://www.homernews.com/feed/",
-          "publisher": "Homer News",
-          "coverage": 1,
-          "score": 0.004661,
-          "priority": 4
-        },
-        {
-          "title": "OPINION: The future of energy is the future of Alaska",
-          "url": "https://www.homernews.com/2026/12/02/opinion-the-future-of-energy-is-the-future-of-alaska/",
-          "first_seen_at": "2026-12-02T12:30:00Z",
-          "summary": "The election is over, and a new administration and Legislature will soon get to work. Whatever else divides them, Alaska’s leaders and the voters who elected them share a goal: a stable, affordable energy future for this state. A gas line is how we get there.",
-          "feed": "https://www.homernews.com/feed/",
-          "publisher": "Homer News",
-          "coverage": 1,
-          "score": 0.000952,
-          "priority": 4
-        },
-        {
-          "title": "New research examines Arctic energy security gaps",
-          "url": "https://www.uaf.edu/news/new-research-examines-arctic-energy-security-gaps.php",
-          "first_seen_at": "2026-12-01T09:00:00Z",
-          "summary": "Two new studies by University of Alaska researchers explore why energy security remains elusive in the resource-rich Arctic and what can be done to address the challenge.",
-          "feed": "https://www.uaf.edu/news/",
-          "publisher": "UAF",
-          "coverage": 1,
-          "score": 0.00043,
-          "priority": 4
-        },
-        {
-          "title": "Juneau company turns methane elimination technology into $250,000 prize",
-          "url": "https://www.juneauempire.com/2026/12/07/juneau-company-turns-methane-elimination-technology-into-250000-prize/",
-          "first_seen_at": "2026-12-07T14:30:00Z",
-          "summary": "Frost Methane Labs turns greenhouse gas into revenue for farmers",
-          "feed": "https://www.juneauempire.com/feed/",
-          "publisher": "Juneau Empire",
-          "coverage": 1,
-          "score": 0.032274,
-          "priority": 5
-        }
-      ]
-    },
-    {
-      "starts_at": "2026-12-12T19:23:00Z",
-      "selected": {
-        "title": "$413M Cook Inlet power link advances with Soldotna station plans",
-        "url": "https://www.homernews.com/2026/12/04/413m-cook-inlet-power-link-advances-with-soldotna-station-plans/",
-        "first_seen_at": "2026-12-04T19:30:00Z",
-        "summary": "State seeks engineering proposals as project faces $142.3M funding gap",
-        "feed": "https://www.homernews.com/feed/",
-        "publisher": "Homer News",
-        "coverage": 1,
-        "score": 0.003919,
-        "priority": 4
-      },
-      "stories": [
-        {
-          "title": "$413M Cook Inlet power link advances with Soldotna station plans",
-          "url": "https://www.homernews.com/2026/12/04/413m-cook-inlet-power-link-advances-with-soldotna-station-plans/",
-          "first_seen_at": "2026-12-04T19:30:00Z",
-          "summary": "State seeks engineering proposals as project faces $142.3M funding gap",
-          "feed": "https://www.homernews.com/feed/",
-          "publisher": "Homer News",
-          "coverage": 1,
-          "score": 0.003919,
-          "priority": 4
-        },
-        {
-          "title": "Study predicts 15.9% of jobs in Juneau could be taken over by AI",
-          "url": "https://www.juneauempire.com/2026/12/11/study-predicts-15-9-of-jobs-in-juneau-could-be-taken-over-by-ai/",
-          "first_seen_at": "2026-12-11T20:47:00Z",
-          "summary": "Juneau’s rate is slightly higher than the statewide average due to the region’s more urbanized jobs",
-          "feed": "https://www.juneauempire.com/feed/",
-          "publisher": "Juneau Empire",
-          "coverage": 1,
-          "score": 0.520631,
-          "priority": 0
-        },
-        {
-          "title": "OPINION: The future of energy is the future of Alaska",
-          "url": "https://www.homernews.com/2026/12/02/opinion-the-future-of-energy-is-the-future-of-alaska/",
-          "first_seen_at": "2026-12-02T12:30:00Z",
-          "summary": "The election is over, and a new administration and Legislature will soon get to work. Whatever else divides them, Alaska’s leaders and the voters who elected them share a goal: a stable, affordable energy future for this state. A gas line is how we get there.",
-          "feed": "https://www.homernews.com/feed/",
-          "publisher": "Homer News",
-          "coverage": 1,
-          "score": 0.000801,
-          "priority": 4
-        },
-        {
-          "title": "New program will strengthen Alaska's energy instructor workforce",
-          "url": "https://www.uaf.edu/news/new-program-will-strengthen-alaskas-energy-instructor-workforce.php",
-          "first_seen_at": "2026-12-03T09:00:00Z",
-          "summary": "A new University of Alaska Fairbanks program will increase the number of instructors in energy-related technical career fields, addressing a shortage in Alaska.",
-          "feed": "https://www.uaf.edu/news/",
-          "publisher": "UAF",
-          "coverage": 1,
-          "score": 0.001447,
-          "priority": 4
-        },
-        {
-          "title": "New research examines Arctic energy security gaps",
-          "url": "https://www.uaf.edu/news/new-research-examines-arctic-energy-security-gaps.php",
-          "first_seen_at": "2026-12-01T09:00:00Z",
-          "summary": "Two new studies by University of Alaska researchers explore why energy security remains elusive in the resource-rich Arctic and what can be done to address the challenge.",
-          "feed": "https://www.uaf.edu/news/",
-          "publisher": "UAF",
-          "coverage": 1,
-          "score": 0.000362,
-          "priority": 4
-        },
-        {
-          "title": "Juneau company turns methane elimination technology into $250,000 prize",
-          "url": "https://www.juneauempire.com/2026/12/07/juneau-company-turns-methane-elimination-technology-into-250000-prize/",
-          "first_seen_at": "2026-12-07T14:30:00Z",
-          "summary": "Frost Methane Labs turns greenhouse gas into revenue for farmers",
-          "feed": "https://www.juneauempire.com/feed/",
-          "publisher": "Juneau Empire",
-          "coverage": 1,
-          "score": 0.027139,
-          "priority": 5
-        }
-      ]
-    },
-    {
-      "starts_at": "2026-12-13T01:23:00Z",
-      "selected": {
-        "title": "OPINION: The future of energy is the future of Alaska",
-        "url": "https://www.homernews.com/2026/12/02/opinion-the-future-of-energy-is-the-future-of-alaska/",
-        "first_seen_at": "2026-12-02T12:30:00Z",
-        "summary": "The election is over, and a new administration and Legislature will soon get to work. Whatever else divides them, Alaska’s leaders and the voters who elected them share a goal: a stable, affordable energy future for this state. A gas line is how we get there.",
-        "feed": "https://www.homernews.com/feed/",
-        "publisher": "Homer News",
-        "coverage": 1,
-        "score": 0.000673,
-        "priority": 4
-      },
-      "stories": [
-        {
-          "title": "OPINION: The future of energy is the future of Alaska",
-          "url": "https://www.homernews.com/2026/12/02/opinion-the-future-of-energy-is-the-future-of-alaska/",
-          "first_seen_at": "2026-12-02T12:30:00Z",
-          "summary": "The election is over, and a new administration and Legislature will soon get to work. Whatever else divides them, Alaska’s leaders and the voters who elected them share a goal: a stable, affordable energy future for this state. A gas line is how we get there.",
-          "feed": "https://www.homernews.com/feed/",
-          "publisher": "Homer News",
-          "coverage": 1,
-          "score": 0.000673,
-          "priority": 4
-        },
-        {
-          "title": "Study predicts 15.9% of jobs in Juneau could be taken over by AI",
-          "url": "https://www.juneauempire.com/2026/12/11/study-predicts-15-9-of-jobs-in-juneau-could-be-taken-over-by-ai/",
-          "first_seen_at": "2026-12-11T20:47:00Z",
-          "summary": "Juneau’s rate is slightly higher than the statewide average due to the region’s more urbanized jobs",
-          "feed": "https://www.juneauempire.com/feed/",
-          "publisher": "Juneau Empire",
-          "coverage": 1,
-          "score": 0.437797,
-          "priority": 0
-        },
-        {
-          "title": "$413M Cook Inlet power link advances with Soldotna station plans",
-          "url": "https://www.homernews.com/2026/12/04/413m-cook-inlet-power-link-advances-with-soldotna-station-plans/",
-          "first_seen_at": "2026-12-04T19:30:00Z",
-          "summary": "State seeks engineering proposals as project faces $142.3M funding gap",
-          "feed": "https://www.homernews.com/feed/",
-          "publisher": "Homer News",
-          "coverage": 1,
-          "score": 0.003296,
-          "priority": 4
-        },
-        {
-          "title": "New program will strengthen Alaska's energy instructor workforce",
-          "url": "https://www.uaf.edu/news/new-program-will-strengthen-alaskas-energy-instructor-workforce.php",
-          "first_seen_at": "2026-12-03T09:00:00Z",
-          "summary": "A new University of Alaska Fairbanks program will increase the number of instructors in energy-related technical career fields, addressing a shortage in Alaska.",
-          "feed": "https://www.uaf.edu/news/",
-          "publisher": "UAF",
-          "coverage": 1,
-          "score": 0.001217,
-          "priority": 4
-        },
-        {
-          "title": "New research examines Arctic energy security gaps",
-          "url": "https://www.uaf.edu/news/new-research-examines-arctic-energy-security-gaps.php",
-          "first_seen_at": "2026-12-01T09:00:00Z",
-          "summary": "Two new studies by University of Alaska researchers explore why energy security remains elusive in the resource-rich Arctic and what can be done to address the challenge.",
-          "feed": "https://www.uaf.edu/news/",
-          "publisher": "UAF",
-          "coverage": 1,
-          "score": 0.000304,
-          "priority": 4
-        },
-        {
-          "title": "Juneau company turns methane elimination technology into $250,000 prize",
-          "url": "https://www.juneauempire.com/2026/12/07/juneau-company-turns-methane-elimination-technology-into-250000-prize/",
-          "first_seen_at": "2026-12-07T14:30:00Z",
-          "summary": "Frost Methane Labs turns greenhouse gas into revenue for farmers",
-          "feed": "https://www.juneauempire.com/feed/",
-          "publisher": "Juneau Empire",
-          "coverage": 1,
-          "score": 0.022821,
+          "score": 0.01357,
           "priority": 5
         }
       ]
     }
   ],
   "history": [
-    {
-      "url": "https://www.uaf.edu/news/new-research-examines-arctic-energy-security-gaps.php",
-      "title": "New research examines Arctic energy security gaps",
-      "shown_at": "2026-12-04T13:23:00Z"
-    },
-    {
-      "url": "https://alaska-native-news.com/uaf-installs-final-u-s-piece-in-nuclear-treaty-monitoring-system/87278/",
-      "title": "UAF installs final U.S. piece in nuclear treaty monitoring system",
-      "shown_at": "2026-12-04T19:23:00Z"
-    },
-    {
-      "url": "https://www.uaf.edu/news/new-program-will-strengthen-alaskas-energy-instructor-workforce.php",
-      "title": "New program will strengthen Alaska's energy instructor workforce",
-      "shown_at": "2026-12-05T01:23:00Z"
-    },
     {
       "url": "https://www.uaf.edu/news/new-research-examines-arctic-energy-security-gaps.php",
       "title": "New research examines Arctic energy security gaps",
@@ -558,6 +543,21 @@
       "url": "https://www.juneauempire.com/2026/12/11/study-predicts-15-9-of-jobs-in-juneau-could-be-taken-over-by-ai/",
       "title": "Study predicts 15.9% of jobs in Juneau could be taken over by AI",
       "shown_at": "2026-12-12T07:23:00Z"
+    },
+    {
+      "url": "https://www.uaf.edu/news/new-program-will-strengthen-alaskas-energy-instructor-workforce.php",
+      "title": "New program will strengthen Alaska's energy instructor workforce",
+      "shown_at": "2026-12-12T13:23:00Z"
+    },
+    {
+      "url": "https://www.homernews.com/2026/12/04/413m-cook-inlet-power-link-advances-with-soldotna-station-plans/",
+      "title": "$413M Cook Inlet power link advances with Soldotna station plans",
+      "shown_at": "2026-12-12T19:23:00Z"
+    },
+    {
+      "url": "https://www.homernews.com/2026/12/02/opinion-the-future-of-energy-is-the-future-of-alaska/",
+      "title": "OPINION: The future of energy is the future of Alaska",
+      "shown_at": "2026-12-13T01:23:00Z"
     }
   ],
   "feeds": [
@@ -565,7 +565,7 @@
       "url": "https://www.ktoo.org/feed/",
       "status": "ok",
       "items": 20,
-      "sha256": "aaec8d1f90341557d08b7dd8526f636cb44c1d655de6151d13adc50cfbe2a46d"
+      "sha256": "9448ee734afcda9ff5035532222db1984853ea8626f402a6ef195db357bcfd58"
     },
     {
       "url": "https://www.ktoo.org/feed/?paged=2",
@@ -606,7 +606,9 @@
     },
     {
       "url": "https://www.sciencedaily.com/rss/top/technology.xml",
-      "status": "not_modified"
+      "status": "ok",
+      "items": 60,
+      "sha256": "7b09d0a100065ca9ffcf68eebfe03fc8075421c6339cf3b3ae68e55842510ab4"
     },
     {
       "url": "https://www.uaf.edu/news/",
@@ -622,7 +624,9 @@
     },
     {
       "url": "https://www.juneauempire.com/feed/",
-      "status": "not_modified"
+      "status": "ok",
+      "items": 20,
+      "sha256": "c1f06f516b2a563bd6cce32d053834b75ce426bb89b6703de4c02ff0b4236e18"
     },
     {
       "url": "https://www.homernews.com/feed/",
@@ -630,14 +634,15 @@
     },
     {
       "url": "https://thecordovatimes.com/feed/",
-      "status": "backoff",
-      "retry_at": "2026-12-12T12:09:52Z"
+      "status": "unavailable",
+      "retry_at": "2026-12-13T17:17:51Z",
+      "reason": "not well-formed (invalid token): line 1, column 119"
     },
     {
       "url": "https://www.nomenugget.net/rss.xml",
       "status": "ok",
       "items": 10,
-      "sha256": "172a83820b1a1683aa171ab4d26c1912e04bf5b33c1f0faca0a088d3130d0e3e"
+      "sha256": "5fe08923801bd9a86d1cb04aecac5c3d8a04cd71dfd0880e5f9a783b3f4523b3"
     },
     {
       "url": "https://alaskaseagrant.org/feed/",
@@ -646,34 +651,34 @@
   ],
   "feed_state": {
     "https://www.ktoo.org/feed/": {
-      "ok_at": "2026-12-12T10:11:52Z",
+      "ok_at": "2026-12-13T05:17:51Z",
       "failures": 0,
       "parser_version": 2,
-      "sha256": "aaec8d1f90341557d08b7dd8526f636cb44c1d655de6151d13adc50cfbe2a46d",
-      "etag": "\"97722af6daccba24bdc08da3568b6e73\"",
-      "last_modified": "Sat, 12 Dec 2026 08:43:25 GMT"
+      "sha256": "9448ee734afcda9ff5035532222db1984853ea8626f402a6ef195db357bcfd58",
+      "etag": "\"39177b3365c914186057eb47e8c6c7b8\"",
+      "last_modified": "Sun, 13 Dec 2026 01:52:38 GMT"
     },
     "https://www.ktoo.org/feed/?paged=2": {
-      "ok_at": "2026-12-12T10:11:52Z",
+      "ok_at": "2026-12-13T05:17:51Z",
       "failures": 0,
       "parser_version": 2,
       "sha256": "f744946e4ea488bef4464a3a3d08bba041e1d686f4804e6de63aa45deb04105f",
-      "etag": "\"97722af6daccba24bdc08da3568b6e73\"",
-      "last_modified": "Sat, 12 Dec 2026 08:43:25 GMT"
+      "etag": "\"39177b3365c914186057eb47e8c6c7b8\"",
+      "last_modified": "Sun, 13 Dec 2026 01:52:38 GMT"
     },
     "https://www.ktoo.org/feed/?paged=3": {
-      "ok_at": "2026-12-12T10:11:52Z",
+      "ok_at": "2026-12-13T05:17:51Z",
       "failures": 0,
       "parser_version": 2,
       "sha256": "30f76a759b070c1cc480791f7b04880b72821ccd4f8cd14e998f32096d0ab46c",
-      "etag": "\"97722af6daccba24bdc08da3568b6e73\"",
-      "last_modified": "Sat, 12 Dec 2026 08:43:25 GMT"
+      "etag": "\"39177b3365c914186057eb47e8c6c7b8\"",
+      "last_modified": "Sun, 13 Dec 2026 01:52:38 GMT"
     },
     "https://www.akbizmag.com/feed/": {
       "etag": "W/\"237a979fea8bc5882335263b9a71aafa\"",
       "last_modified": "Fri, 11 Dec 2026 17:25:20 GMT",
       "failures": 0,
-      "ok_at": "2026-12-12T10:11:52Z",
+      "ok_at": "2026-12-13T05:17:51Z",
       "sha256": "0a794e3ba544fa1eb618a8db03763e0e42358ee9e54d39fd4ad7188af9e91290",
       "parser_version": 2
     },
@@ -681,18 +686,18 @@
       "etag": "W/\"237a979fea8bc5882335263b9a71aafa\"",
       "last_modified": "Fri, 11 Dec 2026 17:25:20 GMT",
       "failures": 0,
-      "ok_at": "2026-12-12T10:11:52Z",
+      "ok_at": "2026-12-13T05:17:51Z",
       "sha256": "b2907a577df0f6816c71564a98184a0cca03c46578d51356e18042d7f8348be0",
       "parser_version": 2
     },
     "https://alaska-native-news.com/feed/": {
-      "ok_at": "2026-12-12T10:11:52Z",
+      "ok_at": "2026-12-13T05:17:51Z",
       "failures": 0,
       "parser_version": 2,
       "sha256": "074957b604ffd99144001d7e6078ff49e9b0d5a7c387326c415866b0bca2565b"
     },
     "https://alaska-native-news.com/category/science/feed/": {
-      "ok_at": "2026-12-12T10:11:52Z",
+      "ok_at": "2026-12-13T05:17:51Z",
       "failures": 0,
       "parser_version": 2,
       "sha256": "fe0c6fc76f80de00bcc8620ccc68bd036a87b0b5f5985d1fa8079ba897feb617"
@@ -706,62 +711,62 @@
       "parser_version": 2
     },
     "https://www.sciencedaily.com/rss/top/technology.xml": {
-      "last_modified": "Fri, 11 Dec 2026 13:45:17 GMT",
+      "ok_at": "2026-12-13T05:17:51Z",
       "failures": 0,
-      "ok_at": "2026-12-12T10:11:52Z",
-      "sha256": "c609e4ca0ce1b74d090f8c90084b4497fe2c8d2696f1b72277a6956a3622698b",
-      "parser_version": 2
+      "parser_version": 2,
+      "sha256": "7b09d0a100065ca9ffcf68eebfe03fc8075421c6339cf3b3ae68e55842510ab4",
+      "last_modified": "Sat, 12 Dec 2026 13:52:24 GMT"
     },
     "https://www.uaf.edu/news/": {
-      "ok_at": "2026-12-12T10:11:52Z",
+      "ok_at": "2026-12-13T05:17:51Z",
       "failures": 0,
       "parser_version": 3,
       "sha256": "04142213d3f2e1c65d7550d023fda12efc4dac479ed4761623c46f4f20a79f36"
     },
     "https://www.ktoo.org/author/kucb/feed/": {
-      "ok_at": "2026-12-12T10:11:52Z",
+      "ok_at": "2026-12-13T05:17:51Z",
       "failures": 0,
       "parser_version": 2,
       "sha256": "ae2db82766374ac200d6020f7e1bca0481f29dda2283e9f7b40df510b5d7d06f",
-      "etag": "\"97722af6daccba24bdc08da3568b6e73\"",
-      "last_modified": "Sat, 12 Dec 2026 08:43:25 GMT"
+      "etag": "\"39177b3365c914186057eb47e8c6c7b8\"",
+      "last_modified": "Sun, 13 Dec 2026 01:52:38 GMT"
     },
     "https://www.juneauempire.com/feed/": {
-      "etag": "\"a9899aa5255b99ab2aa88daf87d5eef1\"",
-      "last_modified": "Fri, 11 Dec 2026 22:33:17 GMT",
+      "ok_at": "2026-12-13T05:17:51Z",
       "failures": 0,
-      "ok_at": "2026-12-12T10:11:52Z",
-      "sha256": "1473dd8466a768dc3b1594d78ffb007e19b6ed4a4c088e302e1bdce6d99970ef",
-      "parser_version": 2
+      "parser_version": 2,
+      "sha256": "c1f06f516b2a563bd6cce32d053834b75ce426bb89b6703de4c02ff0b4236e18",
+      "etag": "\"6faff50d4240dbe95461b48d31cc38f4\"",
+      "last_modified": "Sat, 12 Dec 2026 13:30:12 GMT"
     },
     "https://www.homernews.com/feed/": {
       "etag": "\"b9654efd7a0d42e6ba608c187c489e03\"",
       "last_modified": "Fri, 11 Dec 2026 23:19:40 GMT",
       "failures": 0,
-      "ok_at": "2026-12-12T10:11:52Z",
+      "ok_at": "2026-12-13T05:17:51Z",
       "sha256": "02d335b1b1520d2d71f7212f26250d832a7367988662bf060a590c7c04d8defd",
       "parser_version": 2
     },
     "https://thecordovatimes.com/feed/": {
       "etag": "\"82871401da9ed78e77b1bb93022ccb08\"",
       "last_modified": "Thu, 10 Dec 2026 20:47:12 GMT",
-      "retry_at": "2026-12-12T12:09:52Z",
-      "failures": 1,
+      "retry_at": "2026-12-13T17:17:51Z",
+      "failures": 2,
       "ok_at": "2026-12-11T16:31:58Z",
       "sha256": "855eb8de140cfeca7803264062e4139968d02a0ab94dd015ee6a0a6d706a7c05",
       "parser_version": 2
     },
     "https://www.nomenugget.net/rss.xml": {
-      "ok_at": "2026-12-12T10:11:52Z",
+      "ok_at": "2026-12-13T05:17:51Z",
       "failures": 0,
       "parser_version": 2,
-      "sha256": "172a83820b1a1683aa171ab4d26c1912e04bf5b33c1f0faca0a088d3130d0e3e"
+      "sha256": "5fe08923801bd9a86d1cb04aecac5c3d8a04cd71dfd0880e5f9a783b3f4523b3"
     },
     "https://alaskaseagrant.org/feed/": {
       "etag": "\"df6cc16e0d8e9d5587708dbd6fbb1e1c\"",
       "last_modified": "Fri, 11 Dec 2026 20:43:14 GMT",
       "failures": 0,
-      "ok_at": "2026-12-12T10:11:52Z",
+      "ok_at": "2026-12-13T05:17:51Z",
       "sha256": "f9abad1f3eb30ba3d9fb96ed06e4e108726c5559b751c0cb965405d58240f002",
       "parser_version": 2
     }
