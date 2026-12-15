@@ -32,7 +32,7 @@
         ]
       }
     },
-    "last_collection_utc": "2026-12-14T21:35:52Z",
+    "last_collection_utc": "2026-12-15T03:49:49Z",
     "maintenance_window": null,
     "source_url": "https://cingsa.com/operations/PublicDashBoard.html"
   },
@@ -21667,7 +21667,7 @@
     },
     {
       "date": "2026-12-14",
-      "collected_utc": "2026-12-14T21:35:52Z",
+      "collected_utc": "2026-12-15T03:49:49Z",
       "collector_version": "1.3",
       "verified": true,
       "cingsa": {
@@ -21689,26 +21689,26 @@
             ]
           }
         },
-        "source_timestamp": "2026-12-14T07:59:00",
-        "source_timestamp_utc": "2026-12-14T16:59:00Z",
-        "inventory_mcf": 7865006,
-        "inventory_delta_mcf": -28150,
+        "source_timestamp": "2026-12-14T14:44:00",
+        "source_timestamp_utc": "2026-12-14T23:44:00Z",
+        "inventory_mcf": 7796040,
+        "inventory_delta_mcf": -68966,
         "storage_design_mcf": 13000000,
-        "inventory_pct_of_design": 60.5,
+        "inventory_pct_of_design": 60.0,
         "withdrawal_design_mcfd": 215000,
         "withdrawal_facility_mcfd": 166000,
         "withdrawal_operating_mcfd": 166000,
-        "withdrawal_available_mcfd": 137850,
+        "withdrawal_available_mcfd": 97033,
         "withdrawal_restriction_mcfd": 0,
         "injection_design_mcfd": 225000,
-        "injection_facility_mcfd": 164050,
-        "injection_operating_mcfd": 119525,
+        "injection_facility_mcfd": 200400,
+        "injection_operating_mcfd": 137700,
         "injection_available_mcfd": null,
         "injection_in_progress_mcfd": null,
-        "injection_restriction_mcfd": 44525,
+        "injection_restriction_mcfd": 62700,
         "capacity_identity_mismatches": [],
         "operational_note": "Injection Compressor B is down for needed maintenance and checks. This maintenance only effects initial/legacy injection customers only.",
-        "source_age_hours": 4.6
+        "source_age_hours": 4.1
       },
       "forecast": [
         {
@@ -21760,15 +21760,15 @@
           "modeled_demand_mmcfd": 305
         }
       ],
-      "forecast_source_updated": "2026-12-14T14:33:16+00:00",
+      "forecast_source_updated": "2026-12-14T23:27:58+00:00",
       "derived": {
         "peak_forecast_date": "2026-12-20",
         "peak_forecast_hdd": 65.1,
         "peak_modeled_demand_mmcfd": 305,
         "forecast_window_demand_bcf": 1.64,
-        "storage_withdrawal_mmcfd": 28.1,
+        "storage_withdrawal_mmcfd": 69.0,
         "non_cingsa_supply_mmcfd": null,
-        "days_cover_at_peak": 25.8,
+        "days_cover_at_peak": 25.6,
         "days_cover_note": "Inventory divided by modeled peak demand. It is arithmetic on storage alone and takes no account of the withdrawal capacity ceiling, field supply, or deliverability. It is not a measure of adequacy."
       },
       "reconciliation": {
@@ -21814,11 +21814,11 @@
           "url": "https://cingsa.com/operations/PublicDashBoard.html",
           "method": "GET",
           "fetch_status": "partial",
-          "fetched_utc": "2026-12-14T21:35:52Z",
+          "fetched_utc": "2026-12-15T03:49:49Z",
           "http_status": 200,
           "attempts": 1,
           "error": "CINGSA fields unavailable: injection_available_mcfd, injection_in_progress_mcfd",
-          "sha256": "2cd079631adeb63a5f422d2d870af577ca96c75da41c23e7acb01f4f9c6c260b",
+          "sha256": "8acc5b180ac53d18bef6f1efe4a5c09ef274865a4d67ac65783de4dca68830f6",
           "field_errors": {
             "injection_available_mcfd": {
               "status": "unavailable",
@@ -21841,7 +21841,7 @@
           "url": "https://api.weather.gov/gridpoints/AER/143,236/forecast/hourly",
           "method": "GET",
           "fetch_status": "ok",
-          "fetched_utc": "2026-12-14T21:35:52Z",
+          "fetched_utc": "2026-12-15T03:49:49Z",
           "http_status": 200,
           "attempts": 1
         },
@@ -21850,7 +21850,7 @@
           "url": "https://data.rcc-acis.org/StnData",
           "method": "POST",
           "fetch_status": "ok",
-          "fetched_utc": "2026-12-14T21:35:52Z",
+          "fetched_utc": "2026-12-15T03:49:49Z",
           "http_status": 200,
           "attempts": 1
         }
@@ -21860,7 +21860,8 @@
         "injection_restriction_active",
         "inventory_declined",
         "sustained_cold_in_forecast"
-      ]
+      ],
+      "supersedes_posting": "2026-12-14T07:59:00"
     }
   ]
 }
