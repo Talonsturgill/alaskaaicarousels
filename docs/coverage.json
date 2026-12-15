@@ -1,7 +1,7 @@
 {
  "name": "Alaska AI coverage",
  "description": "What Alaska AI has published, which tracker leads each story covers, and which leads no story has covered yet.",
- "updated": "2026-12-14",
+ "updated": "2026-12-15",
  "canonical": "https://alaskaaihq.com/coverage.json",
  "how_to_use": "A lead under covered is not new. Do not run it again as news. It returns only under updates, when its record or bill has moved since the last story, and then only framed as an update. Leads under leads are uncovered tracker finds. They are one input among many for story selection, never the whole slate.",
  "stories": [
@@ -313,7 +313,7 @@
    "date": "2026-11-30",
    "url": "https://alaskaaihq.com/agency-ai/myalaska-agentic-ai-rfi/",
    "source": "http://notice.alaska.gov/221842",
-   "fresh": true
+   "fresh": false
   },
   {
    "key": "record:sourcewell-ai-readiness-cooperative",
@@ -324,7 +324,7 @@
    "date": "2026-11-30",
    "url": "https://alaskaaihq.com/agency-ai/sourcewell-ai-readiness-cooperative/",
    "source": "http://notice.alaska.gov/216833",
-   "fresh": true
+   "fresh": false
   },
   {
    "key": "record:state-employee-copilot-rollout",
@@ -335,7 +335,7 @@
    "date": "2026-11-30",
    "url": "https://alaskaaihq.com/agency-ai/state-employee-copilot-rollout/",
    "source": "https://oit.alaska.gov/home/news-service-announcements/new-ai-features-for-state-of-alaska-employees/",
-   "fresh": true
+   "fresh": false
   },
   {
    "key": "bill:34-hb-239",
