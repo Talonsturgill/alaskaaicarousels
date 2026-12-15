@@ -1,14 +1,14 @@
 {
- "generated": "2026-12-14T05:11:57Z",
- "for_date": "2026-12-14",
+ "generated": "2026-12-15T11:33:47Z",
+ "for_date": "2026-12-15",
  "session": "34",
  "counted": {
   "basis_bills": 857,
-  "basis_meetings": 2875,
+  "basis_meetings": 2876,
   "fedreg_federal-energy-regulatory-commission": 3,
   "fedreg_land-management-bureau": 3,
   "fedreg_air-force-department": 0,
-  "fedreg_energy-department": 3,
+  "fedreg_energy-department": 4,
   "fedreg_army-department": 0
  },
  "bills": [
@@ -334,8 +334,22 @@
     "Energy Department",
     "Federal Energy Regulatory Commission"
    ]
+  },
+  {
+   "source": "federal-register",
+   "why": "the US DOE notice on beat",
+   "doc": "2026-25446",
+   "title": "Agency Information Collection Extension",
+   "type": "Notice",
+   "published": "2026-12-15",
+   "comments_close_on": "2027-01-14",
+   "url": "https://www.federalregister.gov/documents/2026/12/15/2026-25446/agency-information-collection-extension",
+   "agencies": [
+    "Energy Department",
+    "Energy Information Administration"
+   ]
   }
  ],
  "failed": [],
- "note_hearings": "No upcoming hearing for a committee holding a tracked bill. The feed carried 2875 meetings and 0 of them are still ahead, so this is the Legislature being out of session rather than the sweep failing."
+ "note_hearings": "No upcoming hearing for a committee holding a tracked bill. The feed carried 2876 meetings and 1 of them are still ahead, so this is the Legislature being out of session rather than the sweep failing."
 }
