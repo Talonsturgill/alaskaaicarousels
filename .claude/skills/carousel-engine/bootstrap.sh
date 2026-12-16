@@ -80,6 +80,19 @@ if subprocess.run(probe, capture_output=True).returncode != 0:
         print("Pillow import: repaired")
 else:
     print("Pillow import: ok")
+
+# faster-whisper for the film room's transcript check (2026-12-16, No.138):
+# director_room.cut hard-fails T1 without a transcript, and this container
+# shipped without it. faster-whisper needs av below 14 (av 19 raises on the
+# `metadata_errors` keyword it passes). Best effort: a failure here leaves
+# the room's own "no transcript" refusal to say so.
+probe = [sys.executable, "-c", "import faster_whisper, av; assert int(av.__version__.split('.')[0]) < 14"]
+if subprocess.run(probe, capture_output=True).returncode != 0:
+    r = subprocess.run([sys.executable, "-m", "pip", "install", "--break-system-packages",
+                        "-q", "faster-whisper", "av>=11,<14"])
+    print("faster-whisper:", "installed" if r.returncode == 0 else "INSTALL FAILED")
+else:
+    print("faster-whisper: ok")
 EOF
 
 # sanity: a launchable chromium must exist
