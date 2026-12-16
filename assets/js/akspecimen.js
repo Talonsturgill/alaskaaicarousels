@@ -86,7 +86,21 @@
     const spruce = hex(o.spruce || '#142420'), R = rng(o.seed || 1);
     const H = (px, py) => { const ll = V.ll(px, py); return Math.max(0, o.dem.at(ll[0], ll[1])); };
     const hClamp = o.hClamp || 400;
-    const hh = (px, py) => { const h = H(px, py); return h > hClamp ? hClamp + (h - hClamp) * 0.25 : h; };
+    const hc = (h) => h > hClamp ? hClamp + (h - hClamp) * 0.25 : h;
+    // heights on a grid over the plan, smoothed twice with a 3x3 box, so steep cells never alias into moire
+    const G = 4, gx0 = x0 - 3 * G, gy0 = y0 - 3 * G, gw = Math.ceil((x1 - x0) / G) + 7, gh = Math.ceil((y1 - y0) / G) + 7;
+    let hg = new Float32Array(gw * gh);
+    for (let j = 0; j < gh; j++) for (let i = 0; i < gw; i++) hg[j * gw + i] = hc(H(gx0 + i * G, gy0 + j * G));
+    for (let pass = 0; pass < (o.smooth == null ? 2 : o.smooth); pass++) {
+      const t = new Float32Array(gw * gh);
+      for (let j = 0; j < gh; j++) for (let i = 0; i < gw; i++) { let a = 0, n = 0; for (let dj = -1; dj <= 1; dj++) for (let di = -1; di <= 1; di++) { const ii = i + di, jj = j + dj; if (ii >= 0 && jj >= 0 && ii < gw && jj < gh) { a += hg[jj * gw + ii]; n++; } } t[j * gw + i] = a / n; }
+      hg = t;
+    }
+    const hh = (px, py) => {
+      const fx = (px - gx0) / G, fy = (py - gy0) / G, i = Math.max(0, Math.min(gw - 2, Math.floor(fx))), j = Math.max(0, Math.min(gh - 2, Math.floor(fy)));
+      const tx = Math.max(0, Math.min(1, fx - i)), ty = Math.max(0, Math.min(1, fy - j));
+      return (hg[j * gw + i] * (1 - tx) + hg[j * gw + i + 1] * tx) * (1 - ty) + (hg[(j + 1) * gw + i] * (1 - tx) + hg[(j + 1) * gw + i + 1] * tx) * ty;
+    };
     const toScreen = (px, py, h) => [px * sxk + sx0, hz + (py - y0) * sq - (h == null ? hh(px, py) : h) * ve];
     const slab = o.slab, mPerPx = 1000 / V.kmPx;
     const forest = o.forest == null ? 0.18 : o.forest, mask = o.textMask || (() => 0);
@@ -97,11 +111,14 @@
       const hazeT = Math.pow(1 - depth, 1.4) * (o.hazeAmt == null ? 0.7 : o.hazeAmt);
       for (let px = x0; px <= x1; px += step) {
         const h = hh(px, py), dzdx = (hh(px + step, py) - hh(px - step, py)) / (2 * step * mPerPx), dzdy = -(hh(px, py + step) - hh(px, py - step)) / (2 * step * mPerPx);
-        const sh = skyShade(dzdx * (o.reliefK || 6), dzdy * (o.reliefK || 6));
+        const sh = Math.max(0.42, skyShade(dzdx * (o.reliefK || 6), dzdy * (o.reliefK || 6)));
         const n = (global.AK && AK.fbm2) ? AK.fbm2(px * 0.02, py * 0.05, 3) : 0;
         let c = mix(snowSh, snowLit, Math.max(0, Math.min(1, (sh - 0.55) * 1.6 + n * 0.08)));
         const inS = slab && slab.mask.get(px, py);
-        if (inS && slab.lift > 0) c = mix(hex(slab.socket || '#0B1119'), hex('#1A2533'), Math.max(0, sh - 0.6));
+        if (inS && slab.lift > 0) {
+          const lip = !slab.mask.get(px, py - step * 3);
+          c = lip ? mix(hex('#8EA2B8'), snowLit, 0.4) : mix(hex(slab.socket || '#0B1119'), hex('#22303F'), Math.min(1, Math.max(0, (py - y0) % 1) + 0.15));
+        }
         c = mix(c, haze, hazeT);
         const [sx, sy] = toScreen(px, py, h);
         ctx.fillStyle = rgb(c); ctx.fillRect(sx, sy, step * sxk + 0.6, step * sq + 2.2);
@@ -112,6 +129,7 @@
       while (trees.length) {
         const [tx, ty, d, ht] = trees.shift(), s = 3 + d * (o.treeScale || 9);
         const col = mix(spruce, haze, ht), cap = mix(snowLit, haze, ht * 0.8);
+        ctx.fillStyle = rgb(mix(snowSh, haze, ht), 0.45); ctx.beginPath(); ctx.ellipse(tx + s * 0.35, ty + s * 0.12, s * 0.75, s * 0.22, 0, 0, Math.PI * 2); ctx.fill();
         ctx.fillStyle = rgb(col);
         ctx.beginPath(); ctx.moveTo(tx, ty - s * 2.4); ctx.lineTo(tx - s * 0.45, ty); ctx.lineTo(tx + s * 0.45, ty); ctx.closePath(); ctx.fill();
         ctx.fillStyle = rgb(cap, 0.85);
@@ -133,8 +151,11 @@
           for (let b = 0; b < 4; b++) {
             const yB = top + T * bands[b];
             const occl = 0.55 + 0.45 * (1 - bands[b]);
-            ctx.fillStyle = rgb(mix([6, 10, 16], strata[b], occl * (front ? 1 : 0.7)));
-            ctx.fillRect(sx, yA, step * sxk + 0.6, yB - yA + 0.6); yA = yB;
+            const gn = (global.AK && AK.fbm2) ? AK.fbm2(px * 0.08, yA * 0.3 + b * 7, 2) * 0.18 : 0;
+            ctx.fillStyle = rgb(mix([6, 10, 16], strata[b], Math.max(0, occl * (front ? 1 : 0.7) + gn)));
+            ctx.fillRect(sx, yA, step * sxk + 0.6, yB - yA + 0.6);
+            if (b > 0) { ctx.fillStyle = 'rgba(4,7,12,0.55)'; ctx.fillRect(sx, yA, step * sxk + 0.6, 1); }
+            yA = yB;
           }
         }
         const dzdx = (hh(px + step, py) - hh(px - step, py)) / (2 * step * mPerPx), dzdy = -(hh(px, py + step) - hh(px, py - step)) / (2 * step * mPerPx);
@@ -198,6 +219,25 @@
     }
     return pts;
   };
+
+  /* Draw a per-cell colour field smoothly: fn(x, y) -> [r, g, b] (or null to leave the cell clear),
+   * sampled every `step` px over rect, written one pixel per cell to an offscreen canvas and
+   * scaled up with high-quality smoothing, so a coarse grid never prints as visible squares. */
+  S.rasterize = function (ctx, rect, step, fn) {
+    const [rx, ry, rw, rh] = rect, cw = Math.ceil(rw / step) + 1, ch = Math.ceil(rh / step) + 1;
+    const c = document.createElement('canvas'); c.width = cw; c.height = ch;
+    const x = c.getContext('2d'), im = x.createImageData(cw, ch), d = im.data;
+    for (let j = 0; j < ch; j++) for (let i = 0; i < cw; i++) {
+      const v = fn(rx + i * step, ry + j * step), k = (j * cw + i) * 4;
+      if (v) { d[k] = v[0]; d[k + 1] = v[1]; d[k + 2] = v[2]; d[k + 3] = v[3] == null ? 255 : v[3]; }
+    }
+    x.putImageData(im, 0, 0);
+    ctx.save(); ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(c, 0, 0, cw, ch, rx - step / 2, ry - step / 2, cw * step, ch * step); ctx.restore();
+  };
+
+  /* A gradient or tint laid over a band of the frame (furniture: sky, haze, fades). */
+  S.wash = function (ctx, style, x, y, w, h) { ctx.save(); ctx.fillStyle = style; ctx.fillRect(x, y, w, h); ctx.restore(); };
 
   global.AKSPEC = S;
 })(typeof window !== "undefined" ? window : globalThis);
