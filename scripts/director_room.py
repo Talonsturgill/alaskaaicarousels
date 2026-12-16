@@ -984,7 +984,7 @@ def _release_at_cap(state: dict, result: dict, edition: str, d: Path, root=None,
     return result
 
 
-def revoice(state: dict, to: str, why: str, root=None) -> str:
+def revoice(state: dict, to: str, why: str, root=None, lines: int | None = None) -> str:
     """Back to the voice (or the beats, or the brief) from the room when the debate accepted notes that
     change spoken words. No judge round is spent: on December 10th, 2026 every film had to lose a judge
     round on purpose just to get its fact fixes into the voice, and two of three never got the round back."""
@@ -993,7 +993,10 @@ def revoice(state: dict, to: str, why: str, root=None) -> str:
         raise RoomError("revoice goes back to brief, beats or voice")
     if not str(why or "").strip():
         raise RoomError("revoice says why (the accepted notes that change the words)")
-    if not can_revoice(state):
+    # `lines`: how many lines the accepted notes change. The cached takes of the others cost nothing, so a
+    # one-line fact fix needs budget for one take, not six (2026-12-16: a FACT note on the deck Reel's last
+    # line was refused with 2 takes left because the check assumed every line is paid again).
+    if not can_revoice(dict(state, voice_lines=lines) if lines else state):
         raise RoomError(f"no re-voice left (cap {REVOICE_CAP}, Gemini takes left {voice_budget_left(state)}); the "
                         "voice stays locked. Fix the picture and let the judge score it; the round cap ships the best cut")
     state["revoices"] = state.get("revoices", 0) + 1
@@ -1393,6 +1396,7 @@ def main(argv=None) -> int:
     rv.add_argument("edition")
     rv.add_argument("--to", default="voice", choices=("brief", "beats", "voice"))
     rv.add_argument("--why", required=True)
+    rv.add_argument("--lines", type=int, default=None, help="lines whose words change (default: all)")
     v = sub.add_parser("verdict")
     v.add_argument("video", type=Path)
     a = ap.parse_args(argv)
@@ -1409,7 +1413,7 @@ def main(argv=None) -> int:
             return 0 if not probs else 1
         if a.cmd == "revoice":
             st_ = load(a.edition)
-            to = revoice(st_, a.to, a.why)
+            to = revoice(st_, a.to, a.why, lines=a.lines)
             save(st_)
             print(json.dumps(status(a.edition), indent=1))
             return 0
