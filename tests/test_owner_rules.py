@@ -791,5 +791,13 @@ class OwnerRules(unittest.TestCase):
             self.assertEqual(director_room.round_roles(st), director_room.ROLES)
 
 
+    def test_deck_reel_three_rounds(self):
+        # Owner, December 16th, 2026: "Cap it at three". The deck Reel's room stops at round three
+        # like velocity's, and its third score releases the best cut.
+        self.assertEqual(director_room.round_cap({"lane": "deck"}), 3)
+        self.assertEqual(director_room.round_cap({"lane": "velocity"}), 3)
+        self.assertLessEqual(director_room.round_cap({"lane": "deck", "review_round": 2,
+                                                      "deadline_utc": "2000-01-01T00:00:00Z"}), 3)
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

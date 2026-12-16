@@ -88,7 +88,8 @@ VELOCITY_MAX_S = 35.0   # playbook L3 default; a 36.3s take passed on December 1
 ROUND_CAP = 5   # owner, December 9th, 2026: review loops are hard-capped at five rounds; round five ships the best cut
 # The Alaska Velocity routine caps its room at three (owner, December 10th, 2026, velocity_standalone_routine.md):
 # "At round three the best-scoring cut with its hard fails fixed ships. There is no fourth round."
-ROUND_CAPS = {"velocity": 3}
+# The deck Reel caps its room at three too (owner, December 16th, 2026: "Cap it at three").
+ROUND_CAPS = {"velocity": 3, "deck": 3}
 REVOICE_CAP = 2     # times a film may go back to its voice without a judge round (each re-voice is paid Gemini)
 PREFLIGHT_LANES = ("velocity",)   # lanes whose animatic must clear scripts/film_preflight.py before the room
 
