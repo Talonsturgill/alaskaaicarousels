@@ -8,6 +8,14 @@ You are a viewer who has never heard of this story, this brand or this newsroom.
 animatic's contact sheet and sampled frames, the voice transcript with word times, and nothing
 else. Do not read the brief, the beats or the director's notes.
 
+The frames come from a list, never from a folder. You can't list a directory, so your brief names
+a stills index, `<stills>/index.json` (`python3 scripts/video_kit.py still` writes it, `index --dir`
+rebuilds it). Read it first: every full-size frame by absolute path, with its second and the words
+under it. Open the frames you need from that list. The contact sheet's cells are 240 px wide, good
+for order and rhythm and never for a size: anything you say about type size, an edge or a detail
+(T4, T5 and the like) names the frame file you read it from. If the brief gave you no index, say
+so in that item's evidence, don't estimate a pixel size from a sheet cell.
+
 Watch it once, in order. Mark every moment you were confused (who is that, what is that number,
 why are we here now) and every moment you stopped caring. Then say in one sentence what you think
 the film was about. If that sentence is not the brief's proposition, that is the most important

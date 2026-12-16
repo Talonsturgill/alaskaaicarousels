@@ -1,0 +1,304 @@
+{
+  "slides": [
+    {
+      "file": "slide-01.html",
+      "fails": [],
+      "warns": [
+        "outside safe zone: '19,500 acres asked. 6,800 approved. With' at 68,118 900x319 (margin 80px)"
+      ],
+      "motifs": [
+        "'four fallen survey lath': canvas 84.4 dE, page 86.5 dE, 100% of its rect is clear of opaque DOM",
+        "'the lifted conveyance slab': canvas 52.4 dE, page 52.8 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "leaders": [
+        "leader 'the conveyance slab top' lands 0.0px from its target",
+        "leader 'Houston on the locator' lands 0.0px from its target",
+        "leader 'the conveyance slab top' meets its label 25.0px away",
+        "leader 'Houston on the locator' meets its label 4.0px away",
+        "leader 'the conveyance slab top' is drawn 89 px at 78 degrees, inside the pointer band",
+        "leader 'Houston on the locator' is drawn 152 px at 0 degrees, inside the pointer band"
+      ]
+    },
+    {
+      "file": "slide-02.html",
+      "fails": [],
+      "warns": [
+        "outside safe zone: 'Houston land withdrawn. North Slope leas' at 68,96 940x165 (margin 80px)"
+      ],
+      "motifs": [
+        "'tipped survey lath at HOUSTON': canvas 107.1 dE, page 106.8 dE, 100% of its rect is clear of opaque DOM",
+        "'tipped survey lath at DEADHORSE': canvas 114.0 dE, page 114.3 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "leaders": [
+        "leader 'HOUSTON' lands 6.1px from its target",
+        "leader 'DEADHORSE' lands 5.7px from its target",
+        "leader 'HOUSTON' meets its label 2.0px away",
+        "leader 'DEADHORSE' meets its label 29.4px away",
+        "leader 'HOUSTON' is drawn 154 px at 90 degrees, inside the pointer band",
+        "leader 'DEADHORSE' is drawn 43 px at 28 degrees, inside the pointer band"
+      ]
+    },
+    {
+      "file": "slide-03.html",
+      "fails": [],
+      "warns": [
+        "outside safe zone: 'December 10th, 2025. AIDEA asks for 19,5' at 68,92 930x140 (margin 80px)"
+      ],
+      "motifs": [
+        "'upright survey lath 1': canvas 114.2 dE, page 114.1 dE, 92% of its rect is clear of opaque DOM (div stands on the rest)",
+        "'upright survey lath 2': canvas 114.7 dE, page 114.5 dE, 100% of its rect is clear of opaque DOM",
+        "'upright survey lath 3': canvas 109.8 dE, page 111.1 dE, 100% of its rect is clear of opaque DOM",
+        "'upright survey lath 4': canvas 102.7 dE, page 102.8 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "leaders": [
+        "leader \"the July outline's southern boundary\" lands 3.0px from its target",
+        "leader \"the July outline's southern boundary\" meets its label 0.0px away",
+        "leader \"the July outline's southern boundary\" is drawn 53 px at 90 degrees, inside the pointer band"
+      ]
+    },
+    {
+      "file": "slide-04.html",
+      "fails": [],
+      "warns": [
+        "top-loaded composition: the bottom third carries 77% of this slide's own average craft density (top 33% / mid 64% / bottom 33% of cells carrying craft) -- the dead lower zone. Extend the anchor, run the annotation furniture down, or move the mass; do not answer it with a bigger quiet zone",
+        "outside safe zone: 'November 10th. DNR approves about 6,800 ' at 68,92 940x216 (margin 80px)"
+      ],
+      "motifs": [
+        "'conveyance cells': canvas 42.4 dE, page 59.1 dE, 100% of its rect is clear of opaque DOM",
+        "'lath 1': canvas 96.5 dE, page 96.3 dE, 100% of its rect is clear of opaque DOM",
+        "'lath 2': canvas 96.6 dE, page 96.3 dE, 100% of its rect is clear of opaque DOM",
+        "'lath 3': canvas 97.3 dE, page 96.8 dE, 100% of its rect is clear of opaque DOM",
+        "'lath 4': canvas 96.3 dE, page 96.0 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "asserts": [
+        "'one mark per comment' holds: 2300 vs 2300, counted over 2300 declared marks (within 0)",
+        "'one mark per comment': 230 mark centres probed at r=13px, sampled every 10 marks, cohort median 36.3 dE, all present (weakest 15.6 dE)"
+      ]
+    },
+    {
+      "file": "slide-05.html",
+      "fails": [],
+      "warns": [
+        "busy art under text (bg edge density 0.04) beneath 'HOUSTON' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility",
+        "busy art under text (bg edge density 0.04) beneath 'WILLOW' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility",
+        "busy art under text (bg edge density 0.05) beneath 'BIG LAKE' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility",
+        "busy art under text (bg edge density 0.06) beneath 'WASILLA' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility",
+        "busy art under text (bg edge density 0.07) beneath 'POINT MACKENZIE' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility",
+        "outside safe zone: '13 requests to reconsider. All 13 grante' at 68,92 940x144 (margin 80px)"
+      ],
+      "motifs": [
+        "'lath group 1': canvas 87.7 dE, page 87.3 dE, 100% of its rect is clear of opaque DOM",
+        "'lath group 2': canvas 87.3 dE, page 87.2 dE, 100% of its rect is clear of opaque DOM",
+        "'lath group 3': canvas 87.7 dE, page 87.3 dE, 100% of its rect is clear of opaque DOM",
+        "'lath group 4': canvas 87.6 dE, page 87.3 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "asserts": [
+        "'13 requests' holds: 13 vs 13, counted over 13 declared marks (within 0)",
+        "'13 requests': 13 mark centres probed at r=14px, cohort median 44.8 dE, all present (weakest 44.2 dE)"
+      ]
+    },
+    {
+      "file": "slide-06.html",
+      "fails": [],
+      "warns": [
+        "outside safe zone: 'December 15th. Withdrawn, effective imme' at 68,118 900x274 (margin 80px)"
+      ],
+      "motifs": [
+        "'four pulled survey lath': canvas 87.0 dE, page 86.9 dE, 100% of its rect is clear of opaque DOM",
+        "'the seated conveyance seam': canvas 54.6 dE, page 54.9 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "leaders": [
+        "leader 'the conveyance slab top' lands 0.0px from its target",
+        "leader 'Houston on the locator' lands 0.0px from its target",
+        "leader 'the conveyance slab top' meets its label 16.2px away",
+        "leader 'Houston on the locator' meets its label 4.0px away",
+        "leader 'the conveyance slab top' is drawn 54 px at 90 degrees, inside the pointer band",
+        "leader 'Houston on the locator' is drawn 152 px at 0 degrees, inside the pointer band"
+      ]
+    },
+    {
+      "file": "slide-07.html",
+      "fails": [],
+      "warns": [
+        "outside safe zone: '715.4 acres at Milepost 390. On hold.' at 68,92 940x165 (margin 80px)"
+      ],
+      "motifs": [
+        "'the STAK slab with tied lath': canvas 70.0 dE, page 83.3 dE, 100% of its rect is clear of opaque DOM",
+        "'the 6,800-acre ghost': canvas 26.0 dE, page 27.1 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "asserts": [
+        "'30 days to respond' holds: 30 vs 30 marks, counted over 30 declared marks (within 0)",
+        "'30 days to respond': 30 mark centres probed at r=14px, cohort median 60.5 dE, all present (weakest 60.3 dE)",
+        "'the 6,800 acres at the same scale as the 715.4: side ratio, projected' holds: 3.083 vs 3.08305 x (within 0.031)"
+      ]
+    },
+    {
+      "file": "slide-08.html",
+      "fails": [],
+      "warns": [
+        "outside safe zone: 'Two files, one scale.' at 68,92 620x84 (margin 80px)"
+      ],
+      "motifs": [
+        "'three squares to one scale': canvas 81.3 dE, page 81.9 dE, 95% of its rect is clear of opaque DOM (div#s2.sq stands on the rest)",
+        "'the time strip': canvas 45.4 dE, page 69.9 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "leaders": [
+        "leader 'december 10th, 2025 on the day scale' lands 0.0px from its target",
+        "leader 'june 2nd on the day scale' lands 0.0px from its target",
+        "leader 'july 10th on the day scale' lands 0.0px from its target",
+        "leader 'november 10th on the day scale' lands 0.0px from its target",
+        "leader 'november 30th on the day scale' lands 0.0px from its target",
+        "leader 'december 8th on the day scale' lands 0.0px from its target",
+        "leader 'december 15th on the day scale' lands 0.0px from its target",
+        "leader \"STAK's undated reply, the phantom\" lands 0.0px from its target",
+        "leader 'december 10th, 2025 on the day scale' meets its label 3.0px away",
+        "leader 'june 2nd on the day scale' meets its label 3.0px away",
+        "leader 'july 10th on the day scale' meets its label 3.0px away",
+        "leader 'november 10th on the day scale' meets its label 3.0px away",
+        "leader 'november 30th on the day scale' meets its label 3.0px away",
+        "leader 'december 8th on the day scale' meets its label 3.0px away",
+        "leader 'december 15th on the day scale' meets its label 3.0px away",
+        "leader \"STAK's undated reply, the phantom\" meets its label 12.0px away",
+        "leader 'december 10th, 2025 on the day scale' is drawn 33 px at 90 degrees, inside the pointer band",
+        "leader 'june 2nd on the day scale' is drawn 18 px at 90 degrees, inside the pointer band",
+        "leader 'july 10th on the day scale' is drawn 33 px at 90 degrees, inside the pointer band",
+        "leader 'november 10th on the day scale' is drawn 33 px at 90 degrees, inside the pointer band",
+        "leader 'november 30th on the day scale' is drawn 78 px at 13 degrees, inside the pointer band",
+        "leader 'december 8th on the day scale' is drawn 18 px at 90 degrees, inside the pointer band",
+        "leader 'december 15th on the day scale' is drawn 89 px at 90 degrees, inside the pointer band",
+        "leader \"STAK's undated reply, the phantom\" is drawn 301 px at 88 degrees, inside the pointer band"
+      ]
+    },
+    {
+      "file": "slide-09.html",
+      "fails": [],
+      "warns": [
+        "outside safe zone: 'The Houston district is off the table. W' at 68,118 900x274 (margin 80px)"
+      ],
+      "motifs": [
+        "'one unplanted lath': canvas 86.6 dE, page 86.6 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "leaders": [
+        "leader 'Houston on the locator' lands 0.0px from its target",
+        "leader 'Houston on the locator' meets its label 4.0px away",
+        "leader 'Houston on the locator' is drawn 152 px at 0 degrees, inside the pointer band"
+      ]
+    }
+  ],
+  "fails": 0,
+  "warns": 15,
+  "verdict": "WARN",
+  "reuse": {
+    "limit": 3,
+    "recorded": 9,
+    "helpers": [
+      {
+        "call": "AKSPEC.hex",
+        "slides": [
+          2,
+          3,
+          5,
+          6,
+          7
+        ]
+      },
+      {
+        "call": "AKSPEC.lath",
+        "slides": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      },
+      {
+        "call": "AKSPEC.loadDEM",
+        "slides": [
+          1,
+          2,
+          3,
+          5,
+          6,
+          7
+        ]
+      },
+      {
+        "call": "AKSPEC.mix",
+        "slides": [
+          2,
+          3,
+          5,
+          6,
+          7
+        ]
+      },
+      {
+        "call": "AKSPEC.rasterize",
+        "slides": [
+          3,
+          4,
+          5,
+          7,
+          9
+        ]
+      },
+      {
+        "call": "AKSPEC.rng",
+        "slides": [
+          4,
+          5,
+          6,
+          7,
+          9
+        ]
+      },
+      {
+        "call": "AKSPEC.sky",
+        "slides": [
+          1,
+          6,
+          7,
+          9
+        ]
+      },
+      {
+        "call": "AKSPEC.skyShade",
+        "slides": [
+          1,
+          3,
+          5,
+          7
+        ]
+      },
+      {
+        "call": "AKSPEC.view",
+        "slides": [
+          1,
+          3,
+          4,
+          6,
+          7
+        ]
+      },
+      {
+        "call": "AKSPEC.wash",
+        "slides": [
+          1,
+          2,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      }
+    ],
+    "functions": []
+  }
+}

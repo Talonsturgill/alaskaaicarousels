@@ -515,6 +515,44 @@ def remotion(engine: Path, args: list[str]) -> None:
     subprocess.run(["npx", "remotion", *args], cwd=engine, env=browser_env(), check=True)
 
 
+def stills_index(out_dir: Path, film: Path | dict | None = None) -> Path:
+    """Write <out_dir>/index.json: every full-size still in the folder by absolute path, with its frame,
+    its second, its pixel size and the words under it.
+
+    The room's reviewers and the judge hold Read and Write and nothing else, so they can't list a folder.
+    Handed a stills directory they fell back to the contact sheet, whose cells are 240 px wide, and scored
+    type sizes (T4, T5) from those (No.138, December 15th, 2026). One named file lists the frames, so a
+    brief carries one path and every size is read off a full frame."""
+    out_dir = Path(out_dir)
+    data = film if isinstance(film, dict) else (json.loads(Path(film).read_text()) if film else {})
+    fps = int((data.get("visemes") or {}).get("fps") or (data.get("plan") or {}).get("fps") or FPS)
+    lines = (data.get("timing") or {}).get("lines") or []
+    frames = []
+    for p in sorted(out_dir.glob("f*.png")):
+        if not p.stem[1:].isdigit():
+            continue
+        n = int(p.stem[1:])
+        t = round(n / fps, 3)
+        with p.open("rb") as fh:
+            head = fh.read(24)
+        row = {"frame": n, "t_s": t, "file": str(p.resolve())}
+        if len(head) == 24 and head[:8] == b"\x89PNG\r\n\x1a\n":
+            row["width"], row["height"] = int.from_bytes(head[16:20], "big"), int.from_bytes(head[20:24], "big")
+        for ln in lines:
+            if float(ln.get("start_s", 0)) <= t <= float(ln.get("end_s", 0)):
+                row["line_id"] = ln.get("line_id")
+                near = [w for w in ln.get("words") or [] if w["s"] - 0.6 <= t <= w["e"] + 0.6]
+                row["words"] = " ".join(w["w"] for w in near)
+                break
+        frames.append(row)
+    index = out_dir / "index.json"
+    index.write_text(json.dumps({
+        "note": "Full-size frames. Open `file` to judge type size, edges and detail; a contact sheet cell is "
+                "a thumbnail and is never evidence of a pixel size.",
+        "dir": str(out_dir.resolve()), "fps": fps, "count": len(frames), "frames": frames}, indent=1) + "\n")
+    return index
+
+
 def still(engine: Path, film: Path, frames: list[int], out_dir: Path) -> list[Path]:
     out_dir.mkdir(parents=True, exist_ok=True)
     got = []
@@ -522,6 +560,7 @@ def still(engine: Path, film: Path, frames: list[int], out_dir: Path) -> list[Pa
         p = out_dir / f"f{f:04d}.png"
         remotion(engine, ["still", "src/kit-index.ts", "PlanFilm", str(p.resolve()), f"--frame={f}", f"--props={film.resolve()}"])
         got.append(p)
+    stills_index(out_dir, film)
     return got
 
 
@@ -677,6 +716,26 @@ def selftest() -> int:
         ok(r.returncode == 0, "video-kit/test/selftest.mjs passes")
     else:
         ok(False, "node is on the PATH (the kit's TypeScript self-test needs Node 22.6 or later)")
+    with tempfile.TemporaryDirectory() as d:
+        d = Path(d)
+        png = b"\x89PNG\r\n\x1a\n" + (13).to_bytes(4, "big") + b"IHDR" + (1080).to_bytes(4, "big") + (1920).to_bytes(4, "big")
+        for n in (0, 75, 300):
+            (d / f"f{n:04d}.png").write_bytes(png)
+        (d / "fnotes.png").write_bytes(png)
+        fake = {"visemes": {"fps": 30}, "timing": {"lines": [
+            {"line_id": "l1", "start_s": 0.1, "end_s": 4.0, "words": [{"w": "Six", "s": 2.3, "e": 2.6}, {"w": "thousand", "s": 2.6, "e": 3.0},
+                                                                    {"w": "late", "s": 3.7, "e": 4.0}]}]}}
+        ix = json.loads(stills_index(d, fake).read_text())
+        rows = {r["frame"]: r for r in ix["frames"]}
+        ok(ix["count"] == 3 and sorted(rows) == [0, 75, 300], "the stills index lists every fNNNN.png and nothing else")
+        ok(all(Path(r["file"]).is_absolute() and Path(r["file"]).is_file() for r in rows.values()),
+           "each still is named by an absolute path a reviewer can open without listing the folder")
+        ok(rows[75]["t_s"] == 2.5 and (rows[75]["width"], rows[75]["height"]) == (1080, 1920),
+           "a still carries its second and its full pixel size")
+        ok(rows[75].get("line_id") == "l1" and rows[75]["words"] == "Six thousand" and "line_id" not in rows[300],
+           "a still carries the words under it, and none when the voice is silent")
+        (d / "f0900.png").write_bytes(png)
+        ok(json.loads(stills_index(d).read_text())["count"] == 4, "the index is rebuilt for a folder with no film.json")
     bad = [m for good, m in results if not good]
     for good, m in results:
         print(("ok   " if good else "FAIL ") + m)
@@ -697,6 +756,8 @@ def main() -> int:
     p = sub.add_parser("still")
     p.add_argument("--engine", type=Path, required=True); p.add_argument("--film", type=Path, required=True)
     p.add_argument("--frames", required=True, help="comma separated frame numbers"); p.add_argument("--out", type=Path, required=True)
+    p = sub.add_parser("index", help="(re)write index.json for a folder of fNNNN.png stills, for the room's reviewers")
+    p.add_argument("--dir", type=Path, required=True); p.add_argument("--film", type=Path)
     p = sub.add_parser("render")
     p.add_argument("--engine", type=Path, required=True); p.add_argument("--film", type=Path, required=True)
     p.add_argument("--out", type=Path, required=True); p.add_argument("--concurrency", type=int, default=4)
@@ -724,6 +785,9 @@ def main() -> int:
     elif a.cmd == "still":
         for p_ in still(a.engine, a.film, [int(x) for x in a.frames.split(",")], a.out):
             print(p_)
+        print(a.out / "index.json")
+    elif a.cmd == "index":
+        print(stills_index(a.dir, a.film))
     elif a.cmd == "render":
         print(render(a.engine, a.film, a.out, a.concurrency))
     elif a.cmd == "music":

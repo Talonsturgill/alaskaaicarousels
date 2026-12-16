@@ -707,7 +707,7 @@
         }
       ],
       "first_seen": "2026-07-08",
-      "last_updated": "2026-12-06",
+      "last_updated": "2026-12-15",
       "history": [
         {
           "date": "2026-07-08",
@@ -864,6 +864,10 @@
         {
           "date": "2026-12-06",
           "note": "GVEA's newsroom, read today, still shows the November 24th board recap as its newest item, with no turbine purchase vote. Checked and unchanged."
+        },
+        {
+          "date": "2026-12-15",
+          "note": "GVEA's newsroom, read today, still lists the November 24th board recap as its newest board item and nothing on a turbine purchase. Checked and unchanged."
         }
       ]
     },
@@ -1479,7 +1483,7 @@
       "id": "aidea-houston-industrial-park",
       "title": "AIDEA's free state land near Houston, cut to about 6,800 acres",
       "kind": "state-land-lease",
-      "status": "decided",
+      "status": "closed",
       "decider": "Alaska DNR, Commissioner John Crowther, on AIDEA's application",
       "public_access": "indirect",
       "access_note": "The decision is made. People who sent timely written comment may ask the commissioner to reconsider within 20 calendar days of the November 10th decision, which runs to November 30th, with a $200 fee, by mail, fax or dnr.appeals@alaska.gov. If the commissioner does not act within 30 days of the decision the request is considered denied, and a court challenge must start with that request. Anyone else can no longer change the decision at DNR. The lawsuit filed October 22nd in Superior Court at Juneau is still pending, and the next governor is sworn in December 7th.",
@@ -1569,6 +1573,16 @@
           "date": "2026-12-10",
           "label": "A reconsideration request not acted on within 30 days of the decision is considered denied",
           "kind": "milestone"
+        },
+        {
+          "date": "2026-12-08",
+          "label": "DNR's commissioner grants the 13 reconsideration requests and stays the decision",
+          "kind": "decision"
+        },
+        {
+          "date": "2026-12-15",
+          "label": "AIDEA's board adopts Resolution G26-17 and withdraws its application",
+          "kind": "decision"
         }
       ],
       "location": {
@@ -1706,10 +1720,15 @@
           "url": "https://alaskapublic.org/news/economy/2026-11-17/mat-su-borough-asks-state-to-reverse-aidea-land-transfer-consider-point-mackenzie-instead",
           "outlet": "Alaska Public Media (Mat-Su Sentinel)",
           "date": "2026-11-17"
+        },
+        {
+          "url": "https://www.aidea.org/Portals/0/Meeting%20Docs/2026BoardMeetings/121526/Signed_Resolution_G26-17_Houston_DNR_Land_Transfer_12152026.pdf?ver=x26PGGvOx9OyiH1hgq3TxA%3d%3d",
+          "outlet": "AIDEA",
+          "date": "2026-12-15"
         }
       ],
       "first_seen": "2026-07-17",
-      "last_updated": "2026-12-10",
+      "last_updated": "2026-12-15",
       "history": [
         {
           "date": "2026-07-17",
@@ -1990,6 +2009,10 @@
         {
           "date": "2026-12-10",
           "note": "The DNR notice for ADL 234762, read today, was last modified August 19th and posts no reconsideration decision and no new attachment. Checked and unchanged."
+        },
+        {
+          "date": "2026-12-15",
+          "note": "AIDEA's board adopted Resolution G26-17 on December 15th, read today in its signed form. It withdraws AIDEA's original and revised application for the land near Houston and directs the executive director to tell DNR at once. Its recitals say DNR received over 2,300 public comments, most against, and 13 timely requests for reconsideration, which the commissioner granted on December 8th while staying the decision on about 6,800 acres."
         }
       ]
     },
@@ -3008,7 +3031,7 @@
         }
       ],
       "first_seen": "2026-08-05",
-      "last_updated": "2026-12-06",
+      "last_updated": "2026-12-15",
       "history": [
         {
           "date": "2026-08-05",
@@ -3157,6 +3180,10 @@
         {
           "date": "2026-12-06",
           "note": "The Grants.gov listing for HHS-2026-ACF-ANA-NAI-0035, read today, is still archived with one expected award and no recipient named. Checked and unchanged."
+        },
+        {
+          "date": "2026-12-15",
+          "note": "The Grants.gov listing for HHS-2026-ACF-ANA-NAI-0035, read today, is archived with one expected award of up to $3.5 million and no recipient named. Checked and unchanged."
         }
       ]
     },
@@ -3943,10 +3970,10 @@
       "id": "aogcc-class-vi-carbon-storage",
       "title": "Alaska's bid to run its own carbon storage permits",
       "kind": "regulatory-docket",
-      "status": "open-for-comment",
+      "status": "pending-decision",
       "decider": "Alaska Oil and Gas Conservation Commission applies; the U.S. Environmental Protection Agency decides",
-      "public_access": "open",
-      "access_note": "The Environmental Protection Agency is taking written comments on its proposed approval until December 14th, under docket EPA-HQ-OW-2026-4588, and will hold one virtual public hearing during that period. The state's own comment window closed at its May 14th hearing.",
+      "public_access": "closed",
+      "access_note": "The Environmental Protection Agency took written comments on its proposed approval until December 14th, under docket EPA-HQ-OW-2026-4588. The state's own comment window closed at its May 14th hearing. EPA's final decision is next.",
       "summary": "The Alaska Oil and Gas Conservation Commission is applying to the Environmental Protection Agency for primary enforcement authority over Class VI wells, the wells used to inject carbon dioxide for permanent underground storage. If the application succeeds the state, not the federal government, would permit and police every carbon storage well in Alaska.",
       "key_dates": [
         {
@@ -3998,7 +4025,7 @@
         }
       ],
       "first_seen": "2026-08-06",
-      "last_updated": "2026-12-10",
+      "last_updated": "2026-12-15",
       "history": [
         {
           "date": "2026-08-06",
@@ -4123,6 +4150,10 @@
         {
           "date": "2026-12-10",
           "note": "A Federal Register search today for Alaska documents published December 7th to December 10th, 19 in all, found no correction or extension to EPA's October 29th proposed approval. Comments remain due December 14th. Checked and unchanged."
+        },
+        {
+          "date": "2026-12-15",
+          "note": "Comments on EPA's proposed approval closed December 14th. A Federal Register search today for Alaska Class VI documents published since December 1st found no final approval and no extension. EPA's decision is pending."
         }
       ]
     },
@@ -5886,7 +5917,7 @@
         }
       ],
       "first_seen": "2026-09-13",
-      "last_updated": "2026-12-06",
+      "last_updated": "2026-12-15",
       "history": [
         {
           "date": "2026-09-13",
@@ -6003,6 +6034,10 @@
         {
           "date": "2026-12-06",
           "note": "GovInfo, read today, still lists only the version reported in the House on September 10th. Checked and unchanged."
+        },
+        {
+          "date": "2026-12-15",
+          "note": "GovInfo, read today, carries the engrossed House text and the version placed on the Senate calendar, and no Senate-passed or enrolled text. Checked and unchanged."
         }
       ]
     },
@@ -6886,7 +6921,7 @@
       "id": "petersburg-data-center-moratorium",
       "title": "Petersburg drafts a nine-month data center pause",
       "kind": "other",
-      "status": "pending-decision",
+      "status": "decided",
       "decider": "Petersburg Borough Assembly",
       "public_access": "indirect",
       "access_note": "The Assembly has directed staff to draft the moratorium and zoning ordinances. KFSK reports both must return to the Assembly for consideration and public hearings before either can take effect, so residents can testify then. No hearing date has been set.",
@@ -6920,7 +6955,7 @@
         {
           "date": "2026-12-14",
           "kind": "vote",
-          "label": "Assembly takes up the heavily amended moratorium once more, tentatively, to decide whether it officially passes"
+          "label": "Assembly adopts the temporary moratorium on data center permits, through September 2027"
         }
       ],
       "location": {
@@ -6973,10 +7008,15 @@
           "outlet": "KFSK",
           "url": "https://www.kfsk.org/2026/11/30/petersburg-borough-assembly-expected-to-take-deciding-vote-on-revised-data-center-moratorium-monday/",
           "date": "2026-11-30"
+        },
+        {
+          "url": "https://www.kfsk.org/2026/12/15/southeast-alaska-hydropower-company-declines-sale-to-data-center-developer/",
+          "outlet": "KFSK",
+          "date": "2026-12-15"
         }
       ],
       "first_seen": "2026-09-30",
-      "last_updated": "2026-12-07",
+      "last_updated": "2026-12-15",
       "history": [
         {
           "date": "2026-09-30",
@@ -7029,6 +7069,10 @@
         {
           "date": "2026-12-07",
           "note": "KFSK's news listing, read today, has nothing newer than its November 30th report on the revised moratorium. The borough has said one more round of consideration is tentatively set for December 14th. Checked and unchanged."
+        },
+        {
+          "date": "2026-12-15",
+          "note": "KFSK reported on December 15th that the Assembly approved the temporary moratorium on permits for any data center project on December 14th. It runs through September 2027. The same report says the Southeast Alaska Power Agency board declined on December 2nd to sell surplus hydropower directly to the developer."
         }
       ]
     },
@@ -7626,7 +7670,7 @@
         }
       ],
       "first_seen": "2026-11-02",
-      "last_updated": "2026-12-07",
+      "last_updated": "2026-12-15",
       "history": [
         {
           "date": "2026-11-02",
@@ -7667,6 +7711,10 @@
         {
           "date": "2026-12-07",
           "note": "Correction. Between December 5th and today this entry gave December 15th as the due date for cable responses. AEA's Addendum 3 to RFI 27025, dated December 2nd and read today on the procurement portal, extends it to December 22nd at 2 p.m. Alaska time. RFP 27037 for the converter stations is unchanged, with a pre-response conference December 15th and proposals due January 28th."
+        },
+        {
+          "date": "2026-12-15",
+          "note": "AEA's procurement portal, read today, lists RFI 27025 for the submarine cable as due December 22nd at 2 p.m. Alaska time with three addenda, and RFP 27037 for converter station design as due January 28th, 2027, with an estimated range of $1.5 million to $2 million. Checked and unchanged."
         }
       ]
     },
@@ -7887,7 +7935,7 @@
         }
       ],
       "first_seen": "2026-11-20",
-      "last_updated": "2026-12-06",
+      "last_updated": "2026-12-15",
       "history": [
         {
           "date": "2026-10-23",
@@ -7916,6 +7964,10 @@
         {
           "date": "2026-12-06",
           "note": "The Division of Oil and Gas newsroom, read today, lists no final decision on the right-of-way lease conversions. Checked and unchanged."
+        },
+        {
+          "date": "2026-12-15",
+          "note": "The Division of Oil and Gas newsroom, read today, lists items through December 9th and no final decision on the right-of-way lease conversions. Checked and unchanged."
         }
       ]
     },

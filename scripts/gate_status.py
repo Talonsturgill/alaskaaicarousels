@@ -1069,6 +1069,9 @@ def ship_gate_row(rows, run):
         rows.add("ship_gate", "PASS", rep.get("reason", "may ship"))
     elif p.returncode == 2:
         rows.add("ship_gate", "WARN", rep.get("reason", "declared blocker"))
+    elif (rep.get("arithmetic") or {}).get("status") == "wrong":
+        # Not a low score and not a work order on the deck: the total itself is on the wrong basis.
+        rows.add("ship_gate", "FAIL", "ARITHMETIC: " + rep.get("reason", ""))
     elif (rep.get("craft_floor") or {}).get("status") == "open":
         rows.add("ship_gate", "FAIL", "CRAFT FLOOR: " + rep.get("reason", ""))
     else:

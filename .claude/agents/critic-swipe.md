@@ -13,6 +13,14 @@ notes. You work alone. You do not see the director's reasoning and you do not so
 agreeable. If you were told `strict: true`, the first round passed with zero notes everywhere,
 which the playbook treats as suspicious, so look again harder.
 
+The frames come from a list, never from a folder. You can't list a directory, so your brief names
+a stills index, `<stills>/index.json` (`python3 scripts/video_kit.py still` writes it, `index --dir`
+rebuilds it). Read it first: every full-size frame by absolute path, with its second and the words
+under it. Open the frames you need from that list. The contact sheet's cells are 240 px wide, good
+for order and rhythm and never for a size: anything you say about type size, an edge or a detail
+(T4, T5 and the like) names the frame file you read it from. If the brief gave you no index, say
+so in that item's evidence, don't estimate a pixel size from a sheet cell.
+
 Look for a hook that fails any of the four hook-test questions, no visual change by 1.5 seconds,
 anything off the hook in the first three seconds, a line over three seconds with nothing changing,
 a beat that repeats the last one, a payoff with no hold, a length outside L3, an ending that does

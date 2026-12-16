@@ -1,0 +1,51 @@
+[
+ {
+  "check_ids": [
+   "gaswatch.yml:completion",
+   "gaswatch.yml:steps"
+  ],
+  "audit_checked_utc": "2026-12-16T06:22:13.430423Z",
+  "blocker": "upstream",
+  "reason": "CINGSA's dashboard prints the injection Available Capacity cell as '0]', so the collector keeps two rates unavailable and exits 5 by design; storage is verified and published.",
+  "attempts": [
+   "Read the job logs of runs 49706121920 and 49732570975",
+   "Confirmed the live cell reads '0]'"
+  ],
+  "evidence_urls": [
+   "https://github.com/Talonsturgill/alaskaaicarousels/actions/runs/49732570975",
+   "https://cingsa.com/operations/PublicDashBoard.html"
+  ]
+ },
+ {
+  "check_ids": [
+   "docket-watch.yml:schedule"
+  ],
+  "audit_checked_utc": "2026-12-16T06:22:13.430423Z",
+  "blocker": "github",
+  "reason": "GitHub did not fire the 14:20Z scheduled run of docket-watch.yml on December 15th. A manual dispatch on main succeeded and refreshed the queue.",
+  "attempts": [
+   "Dispatched docket-watch.yml on main at 06:10Z December 16th",
+   "Run 49732574366 completed with success"
+  ],
+  "evidence_urls": [
+   "https://github.com/Talonsturgill/alaskaaicarousels/actions/runs/49732574366",
+   "https://github.com/Talonsturgill/alaskaaicarousels/actions/workflows/docket-watch.yml"
+  ]
+ },
+ {
+  "check_ids": [
+   "news.yml:schedule"
+  ],
+  "audit_checked_utc": "2026-12-16T06:22:13.430423Z",
+  "blocker": "github",
+  "reason": "GitHub did not fire the 19:23Z scheduled run of news.yml on December 15th. A manual dispatch on main succeeded.",
+  "attempts": [
+   "Dispatched news.yml on main at 06:10Z December 16th",
+   "Run 49732577436 completed with success"
+  ],
+  "evidence_urls": [
+   "https://github.com/Talonsturgill/alaskaaicarousels/actions/runs/49732577436",
+   "https://github.com/Talonsturgill/alaskaaicarousels/actions/workflows/news.yml"
+  ]
+ }
+]
