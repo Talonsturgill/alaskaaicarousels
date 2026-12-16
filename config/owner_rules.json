@@ -429,6 +429,17 @@
     "scripts/director_room.py ROUND_CAPS and round_cap (the deck lane's third score releases the best cut)"
    ],
    "test": "test_deck_reel_three_rounds"
+  },
+  {
+   "id": "reel-stops-when-flat",
+   "date": "2026-12-16",
+   "words": "I need Alaska's reel to be way cheaper",
+   "basis": "The owner's ask of December 16th, 2026 (by voice). The December 16th deck Reel cost about $150 to $180 of the $505 run (estimate from the session record): plan rounds 2 to 5 all scored 81 on a voice that could no longer change, and the cut shipped at 84 released at the cap.",
+   "failure": "December 16th, 2026: the deck Reel paid for three more plan rounds that could not raise its score.",
+   "check": [
+    "scripts/director_room.py plateau_reason and submit_score (a plan with no hard fail is released when its score did not rise or every lost point is in the locked voice or story)"
+   ],
+   "test": "test_reel_stops_when_flat"
   }
  ]
 }

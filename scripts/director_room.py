@@ -90,6 +90,7 @@ ROUND_CAP = 5   # owner, December 9th, 2026: review loops are hard-capped at fiv
 # "At round three the best-scoring cut with its hard fails fixed ships. There is no fourth round."
 # The deck Reel caps its room at three too (owner, December 16th, 2026: "Cap it at three").
 ROUND_CAPS = {"velocity": 3, "deck": 3}
+PLATEAU_RELEASE = True   # a plan round that can't raise the score releases the plan (plateau_reason)
 REVOICE_CAP = 2     # times a film may go back to its voice without a judge round (each re-voice is paid Gemini)
 PREFLIGHT_LANES = ("velocity",)   # lanes whose animatic must clear scripts/film_preflight.py before the room
 
@@ -109,6 +110,20 @@ def round_cap(state: dict) -> int:
     option")."""
     cap = ROUND_CAPS.get(state.get("lane"), ROUND_CAP)
     return min(cap, max(state.get("review_round", 0), 1)) if past_deadline(state) else cap
+
+
+def plateau_reason(state: dict, total: int, hard: list, failing: list, upstream: list, best) -> str | None:
+    """Why another plan round can't buy points, or None. Only a plan with no hard fail is released early:
+    a hard fail is always fixed first. Either every point it lost is in the story or the voice and no
+    paid re-voice is left (a replan of the shots can't win them back), or this round scored no higher
+    than an earlier one on the same voice."""
+    if hard or not PLATEAU_RELEASE:
+        return None
+    if failing and len(upstream) == len(failing) and state.get("voice_sha") and not can_revoice(state):
+        return "every lost point is in the locked voice or story"
+    if best is not None and total <= best:
+        return f"the score did not rise ({total}, best {best})"
+    return None
 
 
 def voice_budget_left(state: dict) -> int | None:
@@ -325,6 +340,7 @@ def escalate(state: dict, rules: list[str], why: str, root: Path | None = None) 
     if target in ("brief", "beats"):
         state["panel_done"] = False   # a new story: the panel never read it
     if target in ("brief", "beats", "voice"):
+        state["best_plan_total"] = None   # a new voice or story starts its own score line
         state["voice_sha"] = None
         state["revoices"] = state.get("revoices", 0) + 1
     state["plan_sha"] = None
@@ -761,17 +777,24 @@ def submit_score(state: dict, score: dict, root=None) -> dict:
         state["round"] = "render"
         log(state, "plan passed", total=total)
         return result
-    if state["review_round"] >= round_cap(state):
-        # The cap: no more replanning. The plan renders as it stands and its first cut ends the loop.
-        result["released_at_cap"] = True
-        state["plan_verdict"] = result
-        state["round"] = "render"
-        log(state, "plan released at the round cap", total=total, hard=result["hard_fails"],
-            review_round=state["review_round"])
-        return result
-    state["debate_round"] += 1
     failing = sorted(set(hard)) + [k for k, v in (score.get("items") or {}).items() if isinstance(v, dict) and not v.get("pass")]
     upstream = [r for r in failing if route_for(r) in ("beats", "voice")]
+    best = state.get("best_plan_total")
+    state["best_plan_total"] = total if best is None else max(best, total)
+    stop = plateau_reason(state, total, hard, failing, upstream, best)
+    if state["review_round"] >= round_cap(state) or stop:
+        # The cap: no more replanning. The plan renders as it stands and its first cut ends the loop.
+        # December 16th, 2026 (owner: the Alaska Reel "way cheaper"): a round that can't raise the score
+        # ends the loop too. That night rounds 2 to 5 all scored 81 with the voice locked.
+        result["released_at_cap"] = True
+        if stop:
+            result["released_why"] = stop
+        state["plan_verdict"] = result
+        state["round"] = "render"
+        log(state, "plan released at the round cap" if not stop else "plan released: " + stop, total=total,
+            hard=result["hard_fails"], review_round=state["review_round"])
+        return result
+    state["debate_round"] += 1
     if upstream:
         # A story or voice failure can't be fixed by replanning shots; it goes back now, not after three debates.
         result["escalated_to"] = escalate(state, upstream, "the judge failed the story or the voice: "
@@ -1189,6 +1212,7 @@ def cut_refused(edition, video, root, index) -> bool:
 
 
 def self_test() -> int:
+    global PLATEAU_RELEASE
     import copy as _copy
     import tempfile
     results = []
@@ -1211,6 +1235,7 @@ def self_test() -> int:
                 "transcript": lambda v, d: (" ".join(scene_plan.TEST_NARRATION["lines"]), "test")}
         ed = "2026-12-09-test"
         caps_saved = dict(ROUND_CAPS)
+        PLATEAU_RELEASE = False     # the long flows below repeat one failing score on purpose; tested last
         ROUND_CAPS.clear()          # the long flows below exercise the five-round default; the velocity cap is tested last
         st = init(ed, "velocity", root)
         brief = {"proposition": "A deck camera now counts the catch.", "viewer": "Alaskans on Instagram",
@@ -1415,6 +1440,28 @@ def self_test() -> int:
         save(s_, root)
         expect(rp.get("released_at_cap") and not rp["pass"] and s_["round"] == "render" and not approved(ed, root),
                "a plan still under the bar at round five is released to render, never sent back")
+
+        # December 16th, 2026: a round that can't raise the score ends the loop (owner: the Reel "way cheaper").
+        PLATEAU_RELEASE = True
+        ROUND_CAPS.clear()
+        s_.update(round="room", plan_verdict=None, review_round=0, best_plan_total=None)
+        _look(s_, root, note, empty)
+        first = submit_score(s_, low, root)
+        expect(not first.get("released_at_cap") and s_["round"] == "room",
+               "the first failing plan round with no hard fail goes on to another round")
+        _look(s_, root, note, empty)
+        flat = submit_score(s_, low, root)
+        expect(flat.get("released_at_cap") and "did not rise" in flat.get("released_why", "") and s_["round"] == "render",
+               "a second round that scores no higher releases the plan instead of paying for a third")
+        s_.update(round="room", plan_verdict=None, review_round=0, best_plan_total=None)
+        _look(s_, root, note, empty)
+        hard_low = _copy.deepcopy(low)
+        hard_low["hard_checked"] = dict(hard_low["hard_checked"], P4="fail")
+        submit_score(s_, hard_low, root)
+        _look(s_, root, note, empty)
+        hr = submit_score(s_, hard_low, root)
+        expect(not hr.get("released_why"), "a plan with a hard fail is never released early, even with a flat score")
+        ROUND_CAPS.update(caps_saved)
         # Revoice (December 10th, 2026): accepted notes that change the words go back to the voice with no
         # judge round spent, at most REVOICE_CAP times a film.
         ed2 = "2026-12-10-revoice-test"
