@@ -21,7 +21,7 @@ each to every connected Alaska AI platform, fully autonomously with no human rev
 - **Never trigger paid video-generation credits.** No Veo, no Sora, no Runway, no Kling, no video model
   of any kind. Films are coded from the library as the lane says. The Gemini voice stays as it is.
 - **Texas is never read, touched or combined here.**
-- Every agent runs on `claude-fable-5-2` at `medium` (owner, 2026-12-12).
+- Every agent runs on `claude-opus-5-5` at `medium` (owner, 2026-12-09). Never Fable or Sonnet unless the owner names one.
 
 ## When it runs
 
@@ -63,10 +63,13 @@ differences win over it:
    `velocity-producer` and one copy agent per story, side by side; runs the `fact-checker` on each
    narration.json before it is voiced and writes its signature (`fact_check: {by, lines_sha256}`);
    runs `naive-viewer`, `critic-swipe`, `critic-craft`, `fact-checker` and `video-judge` on each
-   animatic (asking each for at most 8 notes, one sentence of evidence each) and submits their files
-   with `director_room.py submit`; resumes the producer to answer as director; runs the `pixel-critic`
-   (AI tells, two rounds at most) and the cut judge. The producer stops and hands back at each of
-   those points. Keep agent prompts short and point them at files, so review stays cheap.
+   film's first animatic and the fact-checker and judge on every later look (asking each for at most
+   8 notes, one sentence of evidence each) and submits their files with `director_room.py submit`;
+   starts a NEW producer, briefed with the room's `handoff.md`, to answer as director; runs the
+   `pixel-critic` (AI tells, two rounds at most) and the cut judge, each a fresh agent. The producer
+   writes handoff.md and ends at each of those points: never resume a producer or a judge with
+   SendMessage, and run each stage's agents as parallel foreground Agent calls, never background
+   agents polled with sleep (THE COST OF A RUN at the top of `prompts/routine_instructions.md`). Keep agent prompts short and point them at files, so review stays cheap.
 7. **The Gemini budget is enforced in code**: 18 paid takes a post, 60 a run (`scripts/reel_voice.py`).
    Plan the voice once. A spent budget exits 5: keep the locked lines (cached, free) and fix the picture
    (`velocity.py ladder --event budget_spent`). Never a still because of the budget.

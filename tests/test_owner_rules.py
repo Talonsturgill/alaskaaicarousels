@@ -17,6 +17,8 @@ from __future__ import annotations
 import copy
 import json
 import os
+import re
+from unittest import mock
 import shutil
 import subprocess
 import sys
@@ -316,14 +318,8 @@ class OwnerRules(unittest.TestCase):
             _, plan = timing_and_plan()
             director_room.submit_plan(st, scene_plan.example(director_room.timing_of(st, root)), root)
             director_room.submit_animatic(st, root / "animatic.mp4", root=root, checks=Fakes.ok)
-            for role in director_room.ROLES:
-                director_room.submit_notes(st, role, {"agent": role, "premortem": "Flopped at two.", "notes": [
-                    {"id": "n1", "rubric": "A3", "where": "4.0s", "note": "Bed too low.", "evidence": "28 dB"}]
-                    if role == "critic-craft" else []}, root)
-            director_room.submit_debate(st, {"moderator": "room-moderator", "director": "director",
-                                             "decision_log": ["remixed the bed at 14 dB"],
-                                             "merged": [{"note_ids": ["critic-craft:n1"], "response": "reject",
-                                                         "reason": "the remix fixes it, the plan stands"}]}, root)
+            director_room._look(st, root, {"id": "n1", "rubric": "H3", "where": "0.8s", "note": "Late.", "evidence": "sky"},
+                               {"premortem": "Flopped at two.", "agent": "x", "notes": []})
             self.assertTrue(director_room.submit_score(st, director_room._good_score("plan"), root)["pass"])
             director_room.save(st, root)
             low = director_room._good_score("cut")
@@ -361,13 +357,8 @@ class OwnerRules(unittest.TestCase):
                 if st["round"] == "plan":                  # round two replanned it; through the room again
                     director_room.submit_plan(st, scene_plan.example(director_room.timing_of(st, root)), root)
                     director_room.submit_animatic(st, root / "animatic.mp4", root=root, checks=Fakes.ok)
-                    for role in director_room.ROLES:
-                        director_room.submit_notes(st, role, {"agent": role, "premortem": "Flopped.", "notes": [
-                            {"id": "n1", "rubric": "H3", "where": "0.8s", "note": "Late.", "evidence": "sky"}]
-                            if role == "critic-craft" else []}, root)
-                    director_room.submit_debate(st, {"moderator": "room-moderator", "director": "director",
-                                                     "decision_log": ["kept"], "merged": [{"note_ids": ["critic-craft:n1"],
-                                                     "response": "reject", "reason": "lands at 0.8s"}]}, root)
+                    director_room._look(st, root, {"id": "n1", "rubric": "H3", "where": "0.8s", "note": "Late.", "evidence": "sky"},
+                                       {"premortem": "Flopped at two.", "agent": "x", "notes": []})
                     self.assertTrue(director_room.submit_score(st, director_room._good_score("plan"), root)["pass"])
                     director_room.save(st, root)
                 sc = dict(score, video_sha256=director_room.sha256_file(f))
@@ -762,6 +753,42 @@ class OwnerRules(unittest.TestCase):
                 {"contents": [{"parts": [{"text": "A painted map of Cook Inlet with Nikiski on its shore"}]}]})
         # and no hand-typed place in the repo's own tables sits off GNIS
         self.assertEqual(geo_check.tables_problems(), [])
+
+    # ------------------------------------------------------------------ cost per task
+
+    def test_every_agent_runs_on_opus_medium(self):
+        for f in sorted((REPO / ".claude" / "agents").glob("*.md")):
+            head = f.read_text().split("---")[1]
+            models = re.findall(r"^model:\s*(\S+)", head, re.M)
+            self.assertTrue(all(m == "claude-opus-5-5" for m in models), f"{f.name} names {models}, not Opus 5.5")
+        settings = json.loads((REPO / ".claude" / "settings.json").read_text())
+        self.assertEqual(settings.get("effortLevel"), "medium")
+        self.assertIn(settings.get("model", "claude-opus-5-5"), ("claude-opus-5-5", "opus"))
+        for prompt in ("prompts/routine_instructions.md", "prompts/velocity_standalone_routine.md", "CLAUDE.md"):
+            self.assertNotIn("claude-fable-5-2", (REPO / prompt).read_text(), f"{prompt} still names Fable")
+
+    def test_review_panel_reads_once(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d) / "out"
+            room_to_render(root, "2026-12-16-panel", "deck")
+            st = director_room.load("2026-12-16-panel", root)
+            self.assertTrue(st.get("panel_done"))
+            # the cut fails and the film is replanned: the next look is the fact checker alone
+            st["round"] = "plan"
+            director_room.submit_plan(st, scene_plan.example(director_room.timing_of(st, root)), root)
+            director_room.submit_animatic(st, root / "animatic.mp4", root=root, checks=Fakes.ok)
+            self.assertEqual(director_room.round_roles(st), ("fact-checker",))
+            empty = {"premortem": "Flopped at two.", "notes": []}
+            self.assertTrue(director_room.submit_notes(st, "critic-craft", dict(empty, agent="critic-craft"), root))
+            self.assertFalse(director_room.submit_notes(st, "fact-checker", dict(empty, agent="fact-checker"), root))
+            self.assertFalse(director_room.submit_debate(st, {"director": "director", "decision_log": ["fixed"],
+                                                              "merged": []}, root), "no moderator without a flag")
+            self.assertTrue(director_room.submit_score(st, director_room._good_score("plan"), root)["pass"])
+            # a new story is a film the panel never read
+            with mock.patch.object(director_room, "voice_budget_left", lambda state: None):
+                director_room.escalate(st, ["S2"], "test: the story itself fails", root)
+            self.assertEqual(st["round"], "beats")
+            self.assertEqual(director_room.round_roles(st), director_room.ROLES)
 
 
 if __name__ == "__main__":

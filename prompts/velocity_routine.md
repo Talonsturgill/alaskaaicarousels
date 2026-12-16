@@ -87,7 +87,11 @@ is not an option." What that means in code, so plan for it from the first step:
 - **Who runs the room**: a producer agent can't start agents. The orchestrator (the routine's own
   session) runs the fact-checker on the script, then naive-viewer, critic-swipe, critic-craft,
   fact-checker and video-judge on the animatic, the pixel-critic on the cut and the cut judge, submits
-  their files, and resumes the producer to answer as director. The producer never writes a reviewer's
+  their files, and starts a NEW `velocity-producer` for the next stage (the debate as director, the
+  replan, the cut fixes), briefed with the edition, the stage and the producer's `handoff.md`. Never
+  resume a producer or a judge with SendMessage, and run each stage's reviewers as parallel foreground
+  Agent calls (THE COST OF A RUN at the top of `prompts/routine_instructions.md`). The full panel reads
+  a film once; later looks are the fact-checker and the judge. The producer never writes a reviewer's
   or the judge's file.
 - `tests/test_velocity_no_exit.py` simulates 512 combinations of bad luck (judges and cuts that always
   fail, a preflight that never passes, a spent budget, a passed deadline, notes that want a new voice,

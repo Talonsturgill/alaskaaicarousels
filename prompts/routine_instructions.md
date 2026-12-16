@@ -1,5 +1,42 @@
 # ALASKA.AI — LINKEDIN CAROUSEL — MASTER ROUTINE (DAILY TRIGGER)
 
+## THE COST OF A RUN (OWNER, DECEMBER 7TH AND 10TH, 2026, IN FORCE DECEMBER 17TH)
+
+The owner: "cost per task is like the most important thing for you and your system to keep that as
+low as possible. while keeping output uh, quality high." (December 7th) and "At most, you should be
+hitting three rounds. Ever. And really only one or two." and "You can spend no more than like ten
+percent of runs on review." (December 10th). The December 16th run cost $505, three times the Texas
+deck run. Most of it was not the work but the way agents were kept alive and waited on. Every rule
+here keeps the work and the quality exactly as they are and removes the waste.
+
+1. **An agent works one stage and ends. Never resume one.** A film producer (`velocity-producer`, and
+   whichever agent makes the deck Reel) does one stage, writes `handoff.md` in its room folder
+   (`out/<...>/room/` or the edition's working folder: what is done and locked with its file names,
+   the next step `director_room.py status` prints, every open note, the Gemini takes left) and
+   returns. The next stage is a NEW agent of the same type, briefed with the edition, the lane, the
+   stage and the handoff path. Never use SendMessage to wake a producer, a judge or a reviewer. An agent
+   left idle for more than five minutes loses its prompt cache, and the next message pays its whole
+   context again. On December 16th that was about $110 of rewrites, and four producers that carried
+   600K to 780K tokens for three to five hours cost about $215 of the $505.
+2. **Every score is a fresh judge.** Each `video-judge` score (the plan's and each cut's), each
+   `pixel-critic` pass and each room reviewer is its own new agent that writes its JSON and ends.
+3. **The full panel reads a film once.** naive-viewer, critic-swipe, critic-craft and fact-checker
+   read the film on its first look. Every later look (a failing round, a replan) is the fact-checker
+   and the judge, and the judge's failing items are the director's fix list. `director_room.py`
+   refuses a critic the room won't read and needs no moderator when nothing is flagged; `status`
+   prints this look's `panel`. A new story (escalated back to its brief or beats) gets the panel again.
+4. **Wait without polling.** Start independent agents as parallel foreground Agent calls in one
+   message: the call returns when every one is done and costs nothing while it waits. Never start
+   them in the background and check on them with `sleep` loops, `TaskGet` or repeated status reads.
+   On December 16th the main session made 113 checks and 134 sleeps, 85 requests between 09:45 and
+   11:55 UTC alone, each one re-reading about 400K tokens. A render or a long command that must run
+   in the background gets one blocking wait (`wait <pid>`, or one `sleep` sized to the expected time),
+   never a loop of short ones.
+5. **Read this file by phase.** `grep -n '^## PHASE' prompts/routine_instructions.md`, then read the
+   phase you are starting, once, with `sed -n`. After a compaction read only the phase you are in.
+   Brief an agent with the paths it needs, never with pasted sections of this file.
+6. **Models.** Every agent runs on Opus 5.5 at medium effort (Scripts and agents, under PHASE 0).
+
 ## THE DIRECTOR'S ROOM AND THE EDIT LOOP (OWNER, DECEMBER 8TH, 2026, IN FORCE DECEMBER 9TH)
 
 The owner, by voice on December 8th, 2026, verbatim. "actual... producers and directors room where
@@ -29,7 +66,8 @@ agency stories, the weekly roundup, recuts and one-offs.
    merges and drops (never a fact flag), and `video-judge` scores section 8 of the playbook item by
    item with evidence. Spawn each as its own agent. The director never scores and is never the
    moderator. Zero notes from everyone in round one is suspicious agreement and the critics rerun
-   strict.
+   strict. The full panel reads each film once; every later look is the fact-checker and the judge
+   (THE COST OF A RUN, item 3).
    Every reviewer's and the judge's brief names the stills index by path,
    `out/<edition>/.../stills/index.json`, which `scripts/video_kit.py still` writes (and `video_kit.py
    index --dir <stills>` rebuilds for frames sampled from a cut). They can't list a folder, and on
@@ -1343,12 +1381,16 @@ of this overrides the three things CLAUDE.md says stop and ask.
   under `assets/` (see SKILL.md).
 - Subagents (Task tool): `scout`, `fact-checker`, `treatment-director`,
   `caption-director`, `caption-critic`, `copywriter`, `pixel-critic`, `flow-critic`, `scorer`,
-  `upgrade-engineer` (Phase 12). Every agent runs on Claude Fable 5.2
-  (`claude-fable-5-2`) at medium effort (owner, 2026-12-12, replacing
-  the 2026-12-09 Opus 5.5 default): `scout`,
-  `pixel-critic` and `upgrade-engineer` name that id in their frontmatter and
-  the rest inherit the session model. Never pass a model override at launch,
-  and never launch an agent on Opus or Sonnet unless the owner names one.
+  `upgrade-engineer` (Phase 12). Every agent runs on Claude Opus 5.5
+  (`claude-opus-5-5`) at medium effort (owner, 2026-12-09: "Don't ever run
+  anything on Fable unless I explicitly say so" and "Everything should run on
+  Opus 5.5 medium by default"): `scout`, `pixel-critic` and `upgrade-engineer`
+  name that id in their frontmatter and the rest inherit the session model.
+  Never pass a model override at launch, and never launch an agent on Fable,
+  Sonnet or Haiku unless the owner names one. The December 12th move to
+  Fable is withdrawn (owner, December 16th: "I didn't mean it ... I do want
+  them on Opus 5.5 Medium as like default"); `tests/test_owner_rules.py`
+  fails on any agent that names a model other than Opus 5.5.
 - Scripts: `scripts/caption_check.py`, `scripts/gmail_draft.py`.
 - Built-in WebSearch/WebFetch for all research (they route through
   Anthropic and work regardless of network policy). Gmail MCP
