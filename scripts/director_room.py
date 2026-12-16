@@ -115,7 +115,12 @@ def voice_budget_left(state: dict) -> int | None:
     when the budget can't be read (a test room)."""
     try:
         import reel_voice
-        post, run = reel_voice.spent(state["edition"])
+        # reel_voice charges a post under its narration folder's name: out/velocity/<edition>/ for a
+        # velocity film, out/<date>/reel/ for the nightly deck (2026-12-16: the deck room read the
+        # edition's key, saw 0 of 18 spent while 16 were paid, and so could never lock over budget).
+        tags = [state["edition"]] + (["reel"] if state.get("lane") == "deck" else [])
+        post = max(reel_voice.spent(t)[0] for t in tags)
+        run = reel_voice.spent(tags[0])[1]
         return max(0, min(reel_voice.TAKES_PER_POST - post, reel_voice.TAKES_PER_RUN - run))
     except Exception:
         return None
