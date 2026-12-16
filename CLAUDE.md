@@ -23,7 +23,9 @@ get improved until it passes." "take that dossier and use that to upgrade all of
   `cut` is the edit loop. It routes each failure back to the round that owns it and repeats until
   the cut has no hard fail and 85 points or more, up to five review rounds (owner, December 9th),
   three for the deck Reel and velocity (owner, December 16th: "Cap it at three"): at the cap the
-  best-scoring cut is released with `released_at_cap`, never held.
+  best-scoring cut is released with `released_at_cap`, never held. A plan round with no hard fail
+  that can't raise the score (flat, or every lost point in a locked voice) releases the plan at once
+  (owner, December 16th: "I need Alaska's reel to be way cheaper").
 - `upload_post_rest.upload()` and `scripts/mcp_publish_guard.py` refuse any Alaska video whose
   SHA-256 has no passing verdict. The owner's own ask skips timing and the repeat check, never
   quality. `scripts/motion_check.py` (version 2) holds every Reel, the nightly deck included, to

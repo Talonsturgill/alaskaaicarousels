@@ -799,5 +799,19 @@ class OwnerRules(unittest.TestCase):
         self.assertLessEqual(director_room.round_cap({"lane": "deck", "review_round": 2,
                                                       "deadline_utc": "2000-01-01T00:00:00Z"}), 3)
 
+    def test_reel_stops_when_flat(self):
+        # Owner, December 16th, 2026: "I need Alaska's reel to be way cheaper". That night rounds 2 to 5
+        # of the deck Reel all scored 81 on a locked voice. A round that can't raise the score ends the loop.
+        pr = director_room.plateau_reason
+        st = {"voice_sha": "v"}
+        self.assertIsNone(pr(st, 81, [], ["hook_test"], [], None), "the first failing round goes on")
+        self.assertIn("did not rise", pr(st, 81, [], ["hook_test"], [], 81))
+        self.assertIsNone(pr(st, 81, ["P4"], ["P4"], [], 81), "a hard fail is always fixed first")
+        self.assertIsNone(pr(st, 83, [], ["hook_test"], [], 81), "a rising score goes on")
+        with mock.patch.object(director_room, "can_revoice", lambda state: False):
+            self.assertIn("locked voice", pr(st, 81, [], ["S2"], ["S2"], None))
+        with mock.patch.object(director_room, "can_revoice", lambda state: True):
+            self.assertIsNone(pr(st, 81, [], ["S2"], ["S2"], None), "a voice fix is still possible")
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

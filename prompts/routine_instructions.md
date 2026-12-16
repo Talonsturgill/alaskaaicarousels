@@ -93,7 +93,10 @@ agency stories, the weekly roundup, recuts and one-offs.
    polish. Every judge score (the plan's and each cut's) is one review round. The deck Reel and
    velocity films stop at round three (owner, December 16th, 2026: "Cap it at three"), every other
    lane at round five: a plan still under the bar is released to render, and the first cut scored
-   at or after the cap ends it. A cut with no hard fail and 85 points passes; otherwise the room
+   at or after the cap ends it. A plan round that can't buy points ends it sooner (owner, December
+   16th, 2026: "I need Alaska's reel to be way cheaper"): with no hard fail, a score no higher than
+   an earlier one on the same voice, or lost points that are all in a voice no paid re-voice can
+   change, releases the plan to render at once (`released_why` in the score). A cut with no hard fail and 85 points passes; otherwise the room
    releases the film's best-scoring cut with `released_at_cap` (the cut's JSON names it under
    `released`), and that is the file that posts. There is no fail or hold path at the cap.
 5. **No video posts without the verdict.** `upload_post_rest.upload()` and
