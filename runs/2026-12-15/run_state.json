@@ -1,27 +1,50 @@
 {
- "run_date": "2026-12-15",
- "carousel_no": 138,
- "effort": "medium",
- "date_note": "Woke 2026-12-16 06:02 UTC = 2026-12-15 21:05 AKST; Anchorage date 2026-12-15 CLEAR. No runs dir exists for 12-11 to 12-14.",
- "phases": {
-  "wake": "done",
-  "craft_refresh": "done",
-  "research": "done",
-  "claims": "done",
-  "docket": "done",
-  "gas_watch": "done",
-  "selection": "done",
-  "directors_room": "done",
-  "copy": "done",
-  "art_build": "done",
-  "pixel_review": "done",
-  "flow_review": "done",
-  "assemble": "done",
-  "scoring": "done",
-  "ship": "done",
-  "upgrade": "pending",
-  "gmail": "pending",
-  "retro": "pending"
- },
- "revision_rounds": 4
+  "run_date": "2026-12-15",
+  "carousel_no": 138,
+  "effort": "medium",
+  "date_note": "Woke 2026-12-16 06:02 UTC = 2026-12-15 21:05 AKST; Anchorage date 2026-12-15 CLEAR. No runs dir exists for 12-11 to 12-14.",
+  "phases": {
+    "wake": "done",
+    "craft_refresh": "done",
+    "research": "done",
+    "claims": "done",
+    "docket": "done",
+    "gas_watch": "done",
+    "selection": "done",
+    "directors_room": "done",
+    "copy": "done",
+    "art_build": "done",
+    "pixel_review": "done",
+    "flow_review": "done",
+    "assemble": "done",
+    "scoring": "done",
+    "ship": "done",
+    "upgrade": "done",
+    "gmail": "done",
+    "retro": "done"
+  },
+  "revision_rounds": 4,
+  "phase_3_6": {
+    "site_signoff": "PASS: 349 pages, 18 checks, nothing unfixed",
+    "gaswatch_live": "WARN, UNRESOLVED upstream: CINGSA's dashboard prints the injection Available Capacity cell as '0]', so the collector exits 5 by design and the two injection fields stay unavailable; storage verified and published (gaswatch_incident.json, blocker upstream)",
+    "gaswatch_pagecheck": "PASS: 133 days on record, latest 2026-12-15, no gaps",
+    "cron_health": "WARN: gaswatch.yml failed on the same upstream cell (re-dispatch failed the same way); docket-watch.yml and news.yml missed their scheduled fires and were dispatched by hand (runs 49732574366, 49732577436 succeeded); cron_incidents.json records all three",
+    "site_fixes": "docket: AOGCC Class VI access marked closed after its December 14th EPA comment deadline (docket_dates gate)"
+  },
+  "status": "complete",
+  "gmail_draft_id": "r-3918303290308052291",
+  "deck_reel": {
+    "verdict": "released_at_cap",
+    "cut": 84,
+    "platforms": [
+      "youtube",
+      "linkedin",
+      "bluesky"
+    ],
+    "story_guard": "partial"
+  },
+  "velocity": {
+    "recorded": 3,
+    "pr": 672
+  }
 }
