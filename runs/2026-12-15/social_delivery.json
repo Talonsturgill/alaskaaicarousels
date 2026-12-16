@@ -1,0 +1,64 @@
+{
+ "edition_id": "2026-12-15",
+ "reel": "released_at_cap: director's room review round 5 of 5, final cut 84 (bar 85), no hard fails; 16 of 16 lost points sit in the locked voice (links, stake line, one fact per sentence, pace 157 wpm, length 43.4s). Transcript match 0.778 (line 1 only transcribed; AIDEA heard as 'idea').",
+ "video": {
+  "path": "out/2026-12-15/reel/deck_reel.mp4",
+  "sha256": "8d05ab7efab71e6acf87d9886af0ae48a7101f555b80a46e2f9bea564be18c2a",
+  "square_sha256": "2ee807fa8ab2ea7a32dccd948257062c49fa45e357d35d24fe3bbf10e66d1638",
+  "seconds": 43.4
+ },
+ "music": "Autumn Day",
+ "track_id": "autumn_day",
+ "music_log": "kept",
+ "credit": "Music \"Autumn Day\" by Kevin MacLeod (incompetech.com) / Licensed under CC BY 4.0, creativecommons.org/licenses/by/4.0 / Trimmed and mixed for this video",
+ "voice": "Sulafat via gemini-3.1-flash-tts-preview",
+ "narration_source": "out/2026-12-15/reel/narration.json",
+ "voice_over_music_db": 13.1,
+ "sound_check": "pass",
+ "motion_check": "pass",
+ "story_guard": "PARTIAL: clear on youtube, linkedin, bluesky; REPEAT on facebook, instagram, tiktok, x, threads, telegram, pinterest because the daily film 'On Hold' (alaska-ai-weekly) carries the STAK lease story on those platforms on December 16th. Reported, not forced.",
+ "platforms": {
+  "youtube": {
+   "state": "SCHEDULED",
+   "request_id": "9526ec58e1a6462ea8f67f93b2007ad5",
+   "scheduled_utc": "2026-12-17T01:30:00Z"
+  },
+  "linkedin": {
+   "state": "SCHEDULED",
+   "request_id": "dd2883ae1ef04b4dac893238e2da6031",
+   "scheduled_utc": "2026-12-16T20:30:00Z",
+   "media": "square reel"
+  },
+  "bluesky": {
+   "state": "SCHEDULED",
+   "request_id": "6774266f7530440892efe9b3021faa0d",
+   "scheduled_utc": "2026-12-17T05:00:00Z"
+  },
+  "facebook": {
+   "state": "SKIPPED_REPEAT"
+  },
+  "instagram": {
+   "state": "SKIPPED_REPEAT"
+  },
+  "tiktok": {
+   "state": "SKIPPED_REPEAT"
+  },
+  "x": {
+   "state": "SKIPPED_REPEAT"
+  },
+  "threads": {
+   "state": "SKIPPED_REPEAT"
+  },
+  "telegram": {
+   "state": "SKIPPED_REPEAT"
+  },
+  "pinterest": {
+   "state": "SKIPPED_REPEAT"
+  }
+ },
+ "x_series": "NOT POSTED: X is REPEAT under the per-platform story guard",
+ "alert_ask": "not applicable (no Instagram post; Tuesday edition)",
+ "comments": "0 candidates (comment_replies.py), nothing sent",
+ "caption_audit": "0 fixed, 0 need the writer",
+ "velocity": "3 films published to all 10 platforms and recorded (PR #672)"
+}
