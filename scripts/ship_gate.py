@@ -127,6 +127,72 @@ def _art_score(score):
     return None
 
 
+# THE TOTAL IS THE RUBRIC'S OWN SUM (2026-12-15, weekly pass).
+#
+# config/scoring_rubric.yaml's ten weights add to 1.10, and every threshold in
+# its ladder was calibrated on totals computed that way. Scorers kept finding
+# the 1.10 and reporting a second, "normalised" total beside the first (queue
+# item 2026-10-11, filed by six runs), and one run, 2026-09-21, wrote the
+# normalised figure into weighted_total: 7.98 where the rubric's sum was 8.78,
+# judged against the same 8.3. A total on a different basis moves the ship bar
+# by ten percent in whichever direction the scorer happened to pick. Whether
+# the weights are renormalised is the owner's call; until then there is ONE
+# arithmetic, and this checks it: the reported total is the sum of score times
+# the rubric's weight (or the rubric's hard-fail cap when that sum is over it).
+# 130 of the 135 shipped reports that carry ten scored criteria agree to the
+# cent, four more are capped at 6.9, and 2026-09-21 is the one that doesn't.
+ARITHMETIC_FROM = "2026-12-16"    # runs before the check are not re-judged by it
+ARITHMETIC_TOLERANCE = 0.025      # a scorer rounds to two places
+HARD_FAIL_CAP = 6.9
+
+
+def _crit_key(name):
+    return " ".join(w for w in re.findall(
+        r"[a-z0-9]+", html.unescape(str(name)).lower()) if w not in ("and", "amp"))
+
+
+def rubric_weights(path=None):
+    """{normalised criterion name: weight}, read without a YAML dependency."""
+    text = Path(path or REPO / "config" / "scoring_rubric.yaml").read_text()
+    out = {}
+    for m in re.finditer(r'-\s*name:\s*"([^"]+)"\s*\n\s*weight:\s*([0-9.]+)', text):
+        out[_crit_key(m.group(1))] = float(m.group(2))
+    return out
+
+
+def arithmetic(run, score, total, weights=None):
+    """{'status': 'n/a'|'ok'|'unchecked'|'wrong', 'reason': str, 'rubric_sum': float|None}."""
+    date = run.name
+    if len(date) == 10 and date[4] == "-" and date < ARITHMETIC_FROM:
+        return {"status": "n/a", "reason": "run predates the arithmetic check", "rubric_sum": None}
+    try:
+        weights = weights if weights is not None else rubric_weights()
+    except OSError:
+        weights = {}
+    crit = score.get("criteria")
+    rows = {}
+    for c in crit if isinstance(crit, list) else []:
+        v = c.get("score") if isinstance(c, dict) else None
+        if isinstance(v, (int, float)) and not isinstance(v, bool) and 0 <= v <= 10:
+            rows[_crit_key(c.get("name", ""))] = float(v)
+    if not weights or total is None or set(rows) != set(weights):
+        missing = sorted(set(weights) - set(rows))
+        return {"status": "unchecked", "rubric_sum": None, "reason": (
+            "the report's criteria don't match the rubric's by name%s, so the total "
+            "could not be recomputed" % (" (missing: %s)" % ", ".join(missing) if missing else ""))}
+    want = sum(rows[k] * w for k, w in weights.items())
+    if abs(total - want) <= ARITHMETIC_TOLERANCE or (
+            want > HARD_FAIL_CAP and abs(total - HARD_FAIL_CAP) <= ARITHMETIC_TOLERANCE):
+        return {"status": "ok", "rubric_sum": round(want, 3), "reason": "total matches the rubric's sum"}
+    return {"status": "wrong", "rubric_sum": round(want, 3), "reason": (
+        "score_report.json says weighted_total %.2f, but score times weight over the rubric's "
+        "ten criteria is %.2f. The total is that sum as config/scoring_rubric.yaml writes the "
+        "weights (they add to %.2f, and the ladder was calibrated on it): never divide by the "
+        "weight sum, never round a criterion first. Write %.2f (or %.1f under a hard fail) as "
+        "weighted_total, judge it against the ladder again, and rerun this gate."
+        % (total, want, sum(weights.values()), want, HARD_FAIL_CAP))}
+
+
 # Past runs recorded the editing-round count under several names (a survey of
 # runs/ on 2026-09-25 found these, Codex on PR #401). The routine asks for
 # revision_rounds; the others are read so a run that wrote an older shape is
@@ -330,6 +396,31 @@ def self_test():
             ok &= got == want
             print("  %s %s art=%s rounds=%s -> %s (want %s)" % (
                 flag, date, _art_score(sc), rs.get("revision_rounds"), got, want))
+    # the total is the rubric's own sum
+    w = rubric_weights()
+    okw = len(w) == 10
+    print("  %s rubric_weights reads ten criteria (%d, sum %.2f)" % ("ok " if okw else "BAD", len(w), sum(w.values())))
+    ok &= okw
+    names = {"thumb stop cover": "Thumb-stop cover", "artwork craft genuine detail": "Artwork craft &amp; genuine detail"}
+    def card(total, scores=None, drop=None):
+        cs = [{"name": names.get(k, k.title()), "score": (scores or {}).get(k, 8), "weight": v}
+              for k, v in w.items() if k != drop]
+        return {"criteria": cs, "weighted_total": total}
+    lit = sum(8 * v for v in w.values())
+    acases = [
+        ("2026-12-15", card(1.0), "n/a", "a run before the check is not re-judged"),
+        ("2026-12-16", card(round(lit, 2)), "ok", "the rubric's sum passes"),
+        ("2026-12-16", card(round(lit / sum(w.values()), 2)), "wrong", "a normalised total is refused (2026-09-21's 7.98 for 8.78)"),
+        ("2026-12-16", card(6.9), "ok", "the hard-fail cap passes when the sum is over it"),
+        ("2026-12-16", card(6.9, scores={k: 5 for k in w}), "wrong", "the cap is not a total for a sum under it"),
+        ("2026-12-16", card(round(lit, 2) + 0.2), "wrong", "an inflated total is refused"),
+        ("2026-12-16", card(round(lit, 2), drop="variety vs ledger"), "unchecked", "a report missing a criterion is not guessed at"),
+    ]
+    for date, sc, want, label in acases:
+        got = arithmetic(Path("/nonexistent") / date, sc, sc["weighted_total"], w)["status"]
+        flag = "ok " if got == want else "BAD"
+        ok &= got == want
+        print("  %s arithmetic %s -> %s (want %s): %s" % (flag, date, got, want, label))
     print("ship_gate self-test: %s" % ("PASS" if ok else "FAIL"))
     return 0 if ok else 1
 
@@ -396,6 +487,13 @@ def main() -> int:
 
     out.update({"weighted_total": total, "threshold": threshold, "ship": bool(ship),
                 "slides": len(slides), "renders": len(renders)})
+
+    arith = arithmetic(run, score, total)
+    out["arithmetic"] = arith
+    if arith["status"] == "wrong":
+        out["reason"] = arith["reason"]
+        _emit(out, args.json)
+        return 1
 
     if ship:
         floor = craft_floor(run, score)

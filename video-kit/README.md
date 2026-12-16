@@ -26,6 +26,10 @@ python3 scripts/video_kit.py timing --film out/<ed>/film.json        # each word
 
 # look first, then render the silent picture
 python3 scripts/video_kit.py still  --engine <clone>/video-engine --film out/<ed>/film.json --frames 0,90,180 --out out/<ed>/stills
+# still also writes out/<ed>/stills/index.json (each frame's absolute path, second, pixel size and words).
+# Name that file in every reviewer's and the judge's brief: they hold Read and Write only and can't list
+# a folder, and a contact sheet cell (240 px) is not evidence of a type size. For frames made another way:
+python3 scripts/video_kit.py index  --dir out/<ed>/stills [--film out/<ed>/film.json]
 python3 scripts/video_kit.py render --engine <clone>/video-engine --film out/<ed>/film.json --out out/<ed>/silent.mp4
 
 # voice, music, sound check, motion check, <video>.reel.json (runs deck_reel.py --film with the

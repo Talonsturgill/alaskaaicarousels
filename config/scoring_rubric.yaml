@@ -3,6 +3,16 @@
 # hard-fail penalty: ANY hard fail caps the total at 6.9 (cannot ship).
 # Ship threshold 8.3. Scores must be honest; the iteration ladder relaxes
 # the THRESHOLD, never the scores.
+#
+# THE WEIGHTS ADD TO 1.10, AND THE TOTAL IS THE PLAIN SUM (2026-12-15). Every
+# threshold below was calibrated on totals computed that way, across every run
+# since No.1, so a total divided by 1.10 is on a different scale from the ladder
+# it is judged against. Compute score x weight, add the ten, and stop: never
+# normalise, never report a second total. scripts/ship_gate.py recomputes the
+# sum from the criteria and refuses a report whose weighted_total is anything
+# else. Renormalising the weights and rescaling the ladder by 1/1.10 together
+# is the owner's decision (knowledge/MACHINE_QUEUE.md, 2026-10-11), so a scorer
+# that notices the 1.10 does not file it again.
 
 rubric:
   ship_threshold: 8.3

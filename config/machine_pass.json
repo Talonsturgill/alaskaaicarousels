@@ -1,54 +1,54 @@
 {
-  "last_pass": "2026-12-07",
+  "last_pass": "2026-12-15",
   "themes": [
     {
-      "theme": "scouts/freshness: the scout list under a key the gate didn't read, queue 2026-12-06 and 2026-12-07 (two runs running)",
-      "runs": 2,
+      "theme": "rubric weights sum to 1.10 (queue 2026-10-11, repeat 5; filed again by No.138)",
+      "runs": 7,
       "frames": 0,
       "action": "fixed",
-      "what": "judge_scout reads stories and candidates, counts a story under both once, and a scout with neither list is THIN by name; Phase 2 names the key; No.135's raw files PASS where HEAD failed"
+      "what": "the arithmetic, not the bar: ship_gate recomputes the total from the criteria and the rubric's weights and refuses any other figure (2026-09-21 was judged on a normalised 7.98 for a rubric sum of 8.78); rubric header and scorer brief state the plain sum. Renormalising weights and ladder together stays escalated to the owner"
     },
     {
-      "theme": "akpost holdInk spill: an orange hold turned lit plywood salmon, No.135 slides 01, 02, 03 (queue 2026-12-07)",
+      "theme": "film room reviewers and the judge can't list a folder and read sizes off 240 px sheet cells (No.138, FIELD_NOTES 2026-12-15)",
       "runs": 1,
+      "frames": 0,
+      "action": "fixed",
+      "what": "video_kit.py still writes stills/index.json and index rebuilds it; four reviewer briefs, the judge's, the kit README and the routine name it"
+    },
+    {
+      "theme": "room notes refused on word tags (queue 2026-12-10, No.137)",
+      "runs": 1,
+      "frames": 0,
+      "action": "fixed",
+      "what": "'detector item N' is read as DN, a glossed id as the id; a word tag is refused with the accepted forms named"
+    },
+    {
+      "theme": "flow critic cause d, a texture artifact: 2 of 2 runs, 3 frames (2026-12-10 slide 3; 2026-12-15 slides 5 and 7)",
+      "runs": 2,
       "frames": 3,
       "action": "fixed",
-      "what": "holdInk counts pixels it turned that are paler than any shade of the ink and WARNs (console.error, qa WARN) past 4000 px and a quarter of the turn; reconstruction turns wood 11.6 degrees and fires, tight rect and gold silent"
+      "what": "the fur form only, which has a shared cause (one fall-line stroke per lattice cell: No.68, No.101, No.138 slide 05): AK.rankHachure draws contour-ranked strokes that can't knot, with a reconstruction test and technique 92's recipe. The week's other d frames (a dark ghost ream, a streaky sheen) share no helper"
     },
     {
-      "theme": "caption_audit reads a scheduled LinkedIn document by its title (queue 2026-12-06)",
-      "runs": 1,
+      "theme": "flow critic causes b (2 of 2 runs, 3 frames) and c (2 of 2, 2 frames), cross-frame a (2, 9) and e (2, 13)",
+      "runs": 2,
+      "frames": 13,
+      "action": "deferred",
+      "what": "two shipped runs in the window. b was a flat strip and corner slab on 12-10 and a stencil-framed parcel and tiled voxel grid on 12-15, each modelled by hand in its own slide with no shared helper behind it; c and e were measured against 310 frames and 20 decks on 2026-12-04 with no separating signal, and two more runs add none. The 12-10 cross-frame a entry reads 'none', so a is one run"
+    },
+    {
+      "theme": "trend_check stale offender: Artwork craft weakest 3 of 7, mean 7.21",
+      "runs": 3,
       "frames": 0,
-      "action": "fixed",
-      "what": "documents are judged by description, the document title by the short-field rules, a rewrite goes back as caption"
+      "action": "deferred",
+      "what": "worked through rankHachure only; both craft cycles this week again moved art half a point (6.8 to 7.2, 7.0 to 7.5) on per-frame modelling"
     },
     {
-      "theme": "routine: effort medium against effortLevel high (queue repeat 3; every run since 2026-11-13)",
-      "runs": 22,
+      "theme": "the room owes a full four-reviewer notes round after every judge fail, even when the judge's fixes are small (showrunner's question, No.138)",
+      "runs": 1,
       "frames": 0,
       "action": "escalated",
-      "what": "not fixable in the repo: the drop began two days after Phase 5 started attaching a second repository, and Claude Code's settings page says a multi-repo cloud session reads only plugin keys from each repo's settings; owner sets CLAUDE_CODE_EFFORT_LEVEL=high on the routine environment or detaches the repo, and checks the settings hooks load"
-    },
-    {
-      "theme": "flow critic causes c (4 of 6 runs, 7 frames), d (4, 6), b (3, 6) and cross-frame e (4, 23)",
-      "runs": 4,
-      "frames": 23,
-      "action": "deferred",
-      "what": "the 2026-12-04 pass measured c and d against 310 frames and found no separating pixel signal and no shared helper behind d; e got the plateau census that day, and the only runs since (12-05, 12-06) add no new shared cause. No art helper change this pass beyond holdInk"
-    },
-    {
-      "theme": "trend_check stale offender: Artwork craft weakest 4 of 7, mean 7.23",
-      "runs": 4,
-      "frames": 0,
-      "action": "deferred",
-      "what": "worked through the holdInk spill WARN only; the craft cycles this week moved art half a point each (7.0 to 7.5) on per-frame modelling, not a shared helper"
-    },
-    {
-      "theme": "tiktok photo title over 90 characters (queue 2026-12-06)",
-      "runs": 1,
-      "frames": 0,
-      "action": "fixed",
-      "what": "shipped in-run by the showrunner (0d1ceb8ed); queue item marked"
+      "what": "left as it is. The notes round is the only independent look a changed plan gets before the judge scores it again, so skipping it for a 'small' change removes review from exactly the plans that just failed; the cost is bounded by the five-round cap and the three-hour velocity cap. Shortening it is the owner's call"
     }
   ]
 }

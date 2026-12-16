@@ -21,7 +21,13 @@ Method:
 2. Score each criterion 1-10 against its descriptors. Be harsh: 9-10 means
    best-in-class on LinkedIn that week; most good work is 7-8.
 3. Compute weighted = Σ(score × weight). Show the arithmetic. If ANY hard
-   fail exists, cap at 6.9.
+   fail exists, cap at 6.9. The rubric's weights add to 1.10 and the ladder
+   was calibrated on that sum, so the total is the plain sum: never divide
+   by 1.10, never report a normalised total beside it, and don't file the
+   1.10 as a finding (it is an open owner decision, stated at the top of the
+   rubric). `scripts/ship_gate.py` recomputes the sum from your `criteria`
+   and refuses a `weighted_total` that is anything else, so name every
+   criterion exactly as the rubric does.
 4. Verdict vs the CURRENT threshold (iteration ladder from the rubric,
    provided by the orchestrator with the revision count).
 

@@ -533,6 +533,21 @@ def _notes_dir(state: dict, root=None) -> Path:
     return p
 
 
+def note_rule(tag) -> str:
+    """A reviewer's rubric tag as the id it names. "detector 2" and "detector item 2" are D2, and an id
+    keeps its id through stray case or a trailing gloss ("P2 (clarity)"). A word that names no rule
+    ("hook", "clarity") stays as written and is refused, with the accepted form in the refusal: No.137's
+    reviewers were refused three times in two rounds on tags the room could have read (December 10th)."""
+    t = str(tag or "").strip()
+    m = re.match(r"^(?:slideshow\s+)?detector(?:\s+item)?\s*#?(\d+)$", t, re.I)
+    if m:
+        return "D" + m.group(1)
+    head = re.match(r"^([A-Za-z]+\d+|FACT|HOUSE)\b", t)
+    if head and NOTE_RULE.match(head.group(1).upper()) and not NOTE_RULE.match(t):
+        return head.group(1).upper()
+    return t
+
+
 def submit_notes(state: dict, role: str, notes: dict, root=None) -> list[str]:
     need(state, "room")
     if role not in ROLES:
@@ -544,8 +559,11 @@ def submit_notes(state: dict, role: str, notes: dict, root=None) -> list[str]:
         errs.append("notes name the agent that wrote them, never the director")
     for i, n in enumerate(notes.get("notes") or []):
         nid = n.get("id") or f"#{i + 1}"
-        if not NOTE_RULE.match(str(n.get("rubric") or "")):
-            errs.append(f"note {nid} cites no rubric item or playbook rule")
+        n["rubric"] = note_rule(n.get("rubric"))
+        if not NOTE_RULE.match(n["rubric"]):
+            errs.append(f"note {nid} cites no rubric item or playbook rule: \"{n['rubric']}\" is not an id. Write one "
+                        "playbook id, a letter and its number (H2, S2, P4, C1, M1, A7, T4, L3), the slideshow "
+                        "detector's item N as DN (D2), FACT, LAW<n>, HOUSE or a section 8 rubric key, and nothing else")
         if not str(n.get("where") or "").strip():
             errs.append(f"note {nid} cites no timestamp or plan field")
         if not str(n.get("evidence") or "").strip() or not str(n.get("note") or "").strip():
@@ -1187,6 +1205,12 @@ def self_test() -> int:
         expect(refused(submit_notes, st, "critic-swipe", dict(empty, agent="critic-swipe"), root),
                "the critics rerun strict")
         note = {"id": "n1", "rubric": "H3", "where": "s1-a t=0.8s", "note": "Stake is late.", "evidence": "frame 45 shows only sky"}
+        expect(note_rule("detector item 2") == "D2" and note_rule("Detector 9") == "D9" and note_rule("p2 (clarity)") == "P2"
+               and note_rule("H2") == "H2" and note_rule("hook") == "hook",
+               "a note tagged 'detector item 2' is read as D2, and a word that names no rule stays a word")
+        worded = submit_notes(st, "critic-swipe", dict(empty, agent="critic-swipe", strict=True, notes=[dict(note, rubric="hook")]), root)
+        expect(len(worded) == 1 and "cites no rubric item" in worded[0] and "DN (D2)" in worded[0],
+               "a note tagged with a word is refused, and the refusal names the accepted ids")
         submit_notes(st, "critic-swipe", dict(empty, agent="critic-swipe", strict=True, notes=[note]), root)
         submit_notes(st, "critic-craft", dict(empty, agent="critic-craft", strict=True), root)
         expect(refused(submit_notes, st, "critic-craft", dict(empty, agent="critic-craft", notes=[{"id": "x", "note": "meh"}]), root),

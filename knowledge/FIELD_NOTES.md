@@ -9855,3 +9855,9 @@ refuses a plain WebFetch from this container (HTTP 403), same as
 - THE FILM ROOM'S REVIEWERS CAN'T LIST A FOLDER. Every critic and judge scored pixel sizes off 242 px contact-sheet cells until v3 named its stills by frame. Name the stills in the brief or write stills/index.json.
 - A STAY IS NOT AN UNDOING. The first slide 02 headline said "Both November land decisions are undone"; a granted reconsideration stays a decision and does not reverse it. The copywriter caught it, and the film's fact-checker caught the same overreach in "in neither case did DNR rule on the merits".
 - SHORT LINES READ SLOW. Gemini read the 12-word hook at 131 to 149 words a minute and the 18-word lines at 172 to 177. Lengthening the hook to 17 words got it to 149; the voice locked at 156 over budget. Write the hook as a full sentence from the start.
+
+## 2026-12-15, No.138, weekly machine pass
+- ONE ARITHMETIC, AND THE GATE CHECKS IT. The rubric's weights add to 1.10 and the ladder was calibrated on that sum. Six runs filed the 1.10 and one, 2026-09-21, wrote the normalised total as its score: 7.98 judged against 8.3 where the rubric's sum was 8.78. `ship_gate.py` now recomputes the sum and refuses any other figure. Moving the weights and the ladder together is the owner's.
+- A LATTICE OF FALL-LINE STROKES IS FUR. One stroke per cell feathers both flanks of every ridge and knots where fall lines meet (No.68, No.101, No.138 slide 05). Hachures stand in ranks: start on a contour, run to the next. `AK.rankHachure`, technique 92, with No.138's measured parameters.
+- A REVIEWER THAT CAN'T LIST A FOLDER NEEDS A LIST. `video_kit.py still` writes `stills/index.json`; name it in every room brief. A 240 px sheet cell is order and rhythm, never a size.
+- SCAN (a) LINKEDIN, NOTHING NEW. LinkedIn's March 12th feed post demotes "comment to agree" prompts and recycled posts; the 2026 benchmarks still put native documents first on engagement. No figure worth a change.

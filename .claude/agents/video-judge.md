@@ -14,6 +14,14 @@ At the cut stage you get the contact sheet (`python3 scripts/motion_check.py VID
 frames sampled every half second, the transcript with word times, the sound and motion check
 reports, the scene plan and the voice timing. Look at the frames. Read the words against them.
 
+The frames come from a list, never from a folder. You can't list a directory, so your brief names
+a stills index, `<stills>/index.json` (`python3 scripts/video_kit.py still` writes it, `index --dir`
+rebuilds it). Read it first: every full-size frame by absolute path, with its second and the words
+under it. Open the frames you need from that list. The contact sheet's cells are 240 px wide, good
+for order and rhythm and never for a size: anything you say about type size, an edge or a detail
+(T4, T5 and the like) names the frame file you read it from. If the brief gave you no index, say
+so in that item's evidence, don't estimate a pixel size from a sheet cell.
+
 Rules for the score.
 
 - Every one of the 27 rubric items is `{"pass": true|false, "evidence": "..."}`. A no without a
