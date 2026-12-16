@@ -6,6 +6,16 @@
  "how_to_use": "A lead under covered is not new. Do not run it again as news. It returns only under updates, when its record or bill has moved since the last story, and then only framed as an update. Leads under leads are uncovered tracker finds. They are one input among many for story selection, never the whole slate.",
  "stories": [
   {
+   "id": "velocity:2026-12-15-velocity-3",
+   "format": "velocity",
+   "date": "2026-12-15",
+   "title": "Alaska House majority names its chairs and puts AI legislation on its 2027 list",
+   "url": "https://alaskaaihq.com/",
+   "covers": [
+    "bill:34-sb-250"
+   ]
+  },
+  {
    "id": "carousel:2026-12-07",
    "format": "carousel",
    "date": "2026-12-07",
@@ -261,6 +271,14 @@
   ],
   "bill:34-sb-250": [
    {
+    "story": "velocity:2026-12-15-velocity-3",
+    "format": "velocity",
+    "date": "2026-12-15",
+    "title": "Alaska House majority names its chairs and puts AI legislation on its 2027 list",
+    "url": "https://alaskaaihq.com/",
+    "how": "bill"
+   },
+   {
     "story": "carousel:2026-10-30",
     "format": "carousel",
     "date": "2026-10-30",
@@ -438,7 +456,7 @@
   }
  ],
  "counts": {
-  "stories": 266,
+  "stories": 269,
   "leads": 24,
   "covered": 12,
   "open": 12
