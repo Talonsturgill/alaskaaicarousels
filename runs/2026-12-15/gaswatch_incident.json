@@ -1,0 +1,16 @@
+{
+ "blocker": "upstream",
+ "reason": "CINGSA's public dashboard still prints the injection Available Capacity cell as '0]' (a stray bracket in its own HTML), so injection_available_mcfd and injection_in_progress_mcfd stay unavailable and the collector exits 5 by design. Storage is verified independently and published. Same cause as the December 10th incident.",
+ "attempts": [
+  "Read the failed log of scheduled run 49706121920 (exit 5, storage verified, capacity fields unavailable)",
+  "Dispatched gaswatch.yml on main at 06:10Z December 16th (run 49732570975); it collected the late 21:00 reading and failed the same way",
+  "Fetched https://cingsa.com/operations/PublicDashBoard.html at about 06:40Z; the Available Capacity cell reads '0]'",
+  "No value inferred or typed, per CLAUDE.md"
+ ],
+ "evidence_urls": [
+  "https://github.com/Talonsturgill/alaskaaicarousels/actions/runs/49732570975",
+  "https://github.com/Talonsturgill/alaskaaicarousels/actions/runs/49706121920",
+  "https://cingsa.com/operations/PublicDashBoard.html"
+ ],
+ "audit_checked_utc": "2026-12-16T06:22:33Z"
+}
