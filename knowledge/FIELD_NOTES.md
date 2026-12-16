@@ -9848,3 +9848,16 @@ refuses a plain WebFetch from this container (HTTP 403), same as
 - A TOY HULL IS A BOX WITH NO SHEER. The trawler stopped reading as a toy only when the topsides flared toward a raked stem with a rubbing strake, a boot-top and rust runs under the scuppers; window glazing alone did nothing.
 - A FILM'S DOCUMENTS NEED READING SIZE. The kit's notice prop draws rows near 22 px on 1080; the judge failed T4 and T5 until a full-frame sheet set rows at 50 px and labels at 48 px.
 - A FILM'S VOICE IS WHERE MOST OF ITS POINTS LIVE. With every kit fix in, the judge still held 19 points on the locked voice (stake by 3 s, a BUT turn, pace 160 plus, a pause before the payoff, a loop). Write those into the script before the lock, not after.
+
+## 2026-12-15 (No.138, the lifted parcel, UPDATE of No.120)
+- A SHARED HELPER'S FILL IS STILL A RECT TO THE BESPOKE GATE. Thirty-six `fillRect` calls (washes, per-pixel snow flecks, tick blocks) put the deck at 43 percent drawn. Washes moved into one `AKSPEC.wash` and texture into `AKSPEC.rasterize` fields; the share went to 99 percent. A 3x2 ellipse grid that replaced the flecks read as a screen door until it became a continuous field.
+- PARALLEL BUILDERS NEED ONE OWNER PER FILE, AND A FULL RENDER AFTER. Three builders on disjoint slides worked fast, but render_report.json is shared, so each saw the others' "stale render" FAILs. Re-render the whole deck before any review reads it.
+- THE FILM ROOM'S REVIEWERS CAN'T LIST A FOLDER. Every critic and judge scored pixel sizes off 242 px contact-sheet cells until v3 named its stills by frame. Name the stills in the brief or write stills/index.json.
+- A STAY IS NOT AN UNDOING. The first slide 02 headline said "Both November land decisions are undone"; a granted reconsideration stays a decision and does not reverse it. The copywriter caught it, and the film's fact-checker caught the same overreach in "in neither case did DNR rule on the merits".
+- SHORT LINES READ SLOW. Gemini read the 12-word hook at 131 to 149 words a minute and the 18-word lines at 172 to 177. Lengthening the hook to 17 words got it to 149; the voice locked at 156 over budget. Write the hook as a full sentence from the start.
+
+## 2026-12-15, No.138, weekly machine pass
+- ONE ARITHMETIC, AND THE GATE CHECKS IT. The rubric's weights add to 1.10 and the ladder was calibrated on that sum. Six runs filed the 1.10 and one, 2026-09-21, wrote the normalised total as its score: 7.98 judged against 8.3 where the rubric's sum was 8.78. `ship_gate.py` now recomputes the sum and refuses any other figure. Moving the weights and the ladder together is the owner's.
+- A LATTICE OF FALL-LINE STROKES IS FUR. One stroke per cell feathers both flanks of every ridge and knots where fall lines meet (No.68, No.101, No.138 slide 05). Hachures stand in ranks: start on a contour, run to the next. `AK.rankHachure`, technique 92, with No.138's measured parameters.
+- A REVIEWER THAT CAN'T LIST A FOLDER NEEDS A LIST. `video_kit.py still` writes `stills/index.json`; name it in every room brief. A 240 px sheet cell is order and rhythm, never a size.
+- SCAN (a) LINKEDIN, NOTHING NEW. LinkedIn's March 12th feed post demotes "comment to agree" prompts and recycled posts; the 2026 benchmarks still put native documents first on engagement. No figure worth a change.

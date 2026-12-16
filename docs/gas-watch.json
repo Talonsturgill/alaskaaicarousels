@@ -2,7 +2,7 @@
   "name": "Cook Inlet Gas Watch",
   "description": "A daily numeric record of Southcentral Alaska's natural gas position. Measured storage inventory and deliverability from the CINGSA public dashboard, modeled regional demand from Anchorage degree days, and the derived non CINGSA supply that falls out of the mass balance. It publishes no safety verdict of any kind.",
   "version": "1.1",
-  "updated": "2026-12-15",
+  "updated": "2026-12-16",
   "canonical": "https://alaskaaihq.com/gas-watch.json",
   "documentation": "https://alaskaaihq.com/gas-watch/",
   "license": "https://creativecommons.org/licenses/by/4.0/",
@@ -32,7 +32,7 @@
         ]
       }
     },
-    "last_collection_utc": "2026-12-16T00:44:20Z",
+    "last_collection_utc": "2026-12-16T06:12:04Z",
     "maintenance_window": null,
     "source_url": "https://cingsa.com/operations/PublicDashBoard.html"
   },
@@ -21865,7 +21865,7 @@
     },
     {
       "date": "2026-12-15",
-      "collected_utc": "2026-12-16T00:44:20Z",
+      "collected_utc": "2026-12-16T06:12:04Z",
       "collector_version": "1.3",
       "verified": true,
       "cingsa": {
@@ -21887,16 +21887,16 @@
             ]
           }
         },
-        "source_timestamp": "2026-12-15T15:19:00",
-        "source_timestamp_utc": "2026-12-16T00:19:00Z",
-        "inventory_mcf": 7753040,
-        "inventory_delta_mcf": -63833,
+        "source_timestamp": "2026-12-15T21:00:00",
+        "source_timestamp_utc": "2026-12-16T06:00:00Z",
+        "inventory_mcf": 7751373,
+        "inventory_delta_mcf": -65500,
         "storage_design_mcf": 13000000,
         "inventory_pct_of_design": 59.6,
         "withdrawal_design_mcfd": 215000,
         "withdrawal_facility_mcfd": 166000,
         "withdrawal_operating_mcfd": 166000,
-        "withdrawal_available_mcfd": 102167,
+        "withdrawal_available_mcfd": 100500,
         "withdrawal_restriction_mcfd": 0,
         "injection_design_mcfd": 225000,
         "injection_facility_mcfd": 200400,
@@ -21906,7 +21906,7 @@
         "injection_restriction_mcfd": 62700,
         "capacity_identity_mismatches": [],
         "operational_note": "Injection Compressor B is down for needed maintenance and checks. This maintenance only effects initial/legacy injection customers only.",
-        "source_age_hours": 0.4
+        "source_age_hours": 0.2
       },
       "forecast": [
         {
@@ -21936,37 +21936,37 @@
         {
           "date": "2026-12-19",
           "hours": 24,
-          "mean_temp_f": 7.8,
-          "min_temp_f": 2,
-          "hdd65": 57.2,
-          "modeled_demand_mmcfd": 278
+          "mean_temp_f": 8.9,
+          "min_temp_f": 4,
+          "hdd65": 56.1,
+          "modeled_demand_mmcfd": 274
         },
         {
           "date": "2026-12-20",
           "hours": 24,
-          "mean_temp_f": -0.7,
-          "min_temp_f": -3,
-          "hdd65": 65.7,
-          "modeled_demand_mmcfd": 307
+          "mean_temp_f": 2.2,
+          "min_temp_f": 0,
+          "hdd65": 62.8,
+          "modeled_demand_mmcfd": 297
         },
         {
           "date": "2026-12-21",
           "hours": 24,
-          "mean_temp_f": 7.0,
-          "min_temp_f": -2,
-          "hdd65": 58.0,
-          "modeled_demand_mmcfd": 280
+          "mean_temp_f": 9.1,
+          "min_temp_f": 2,
+          "hdd65": 55.9,
+          "modeled_demand_mmcfd": 273
         }
       ],
-      "forecast_source_updated": "2026-12-15T22:27:50+00:00",
+      "forecast_source_updated": "2026-12-16T06:02:46+00:00",
       "derived": {
         "peak_forecast_date": "2026-12-20",
-        "peak_forecast_hdd": 65.7,
-        "peak_modeled_demand_mmcfd": 307,
-        "forecast_window_demand_bcf": 1.61,
-        "storage_withdrawal_mmcfd": 63.8,
+        "peak_forecast_hdd": 62.8,
+        "peak_modeled_demand_mmcfd": 297,
+        "forecast_window_demand_bcf": 1.59,
+        "storage_withdrawal_mmcfd": 65.5,
         "non_cingsa_supply_mmcfd": null,
-        "days_cover_at_peak": 25.3,
+        "days_cover_at_peak": 26.1,
         "days_cover_note": "Inventory divided by modeled peak demand. It is arithmetic on storage alone and takes no account of the withdrawal capacity ceiling, field supply, or deliverability. It is not a measure of adequacy."
       },
       "reconciliation": {
@@ -22012,11 +22012,11 @@
           "url": "https://cingsa.com/operations/PublicDashBoard.html",
           "method": "GET",
           "fetch_status": "partial",
-          "fetched_utc": "2026-12-16T00:44:20Z",
+          "fetched_utc": "2026-12-16T06:12:04Z",
           "http_status": 200,
           "attempts": 1,
           "error": "CINGSA fields unavailable: injection_available_mcfd, injection_in_progress_mcfd",
-          "sha256": "c40c2243e27ac2adfa4f4c6a09f4fb3494b6c42b1bccc523e967979837164079",
+          "sha256": "e0f24391cbd1730ffb96d2b81b03757980c203df5e1bcfd3a59fb03d84b8bff6",
           "field_errors": {
             "injection_available_mcfd": {
               "status": "unavailable",
@@ -22039,7 +22039,7 @@
           "url": "https://api.weather.gov/gridpoints/AER/143,236/forecast/hourly",
           "method": "GET",
           "fetch_status": "ok",
-          "fetched_utc": "2026-12-16T00:44:21Z",
+          "fetched_utc": "2026-12-16T06:12:04Z",
           "http_status": 200,
           "attempts": 1
         },
@@ -22048,7 +22048,7 @@
           "url": "https://data.rcc-acis.org/StnData",
           "method": "POST",
           "fetch_status": "ok",
-          "fetched_utc": "2026-12-16T00:44:21Z",
+          "fetched_utc": "2026-12-16T06:12:04Z",
           "http_status": 200,
           "attempts": 1
         }
@@ -22059,7 +22059,7 @@
         "inventory_declined",
         "sustained_cold_in_forecast"
       ],
-      "supersedes_posting": "2026-12-15T03:37:00"
+      "supersedes_posting": "2026-12-15T15:19:00"
     }
   ]
 }

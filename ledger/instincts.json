@@ -3244,6 +3244,22 @@
       "evidence": "No.137 Reel: l3 'once its Hilcorp contract ends' refused because firm supply runs through June 30th, 2031 and first LNG is July 2029",
       "confidence": 0.6,
       "last_confirmed": "2026-12-10"
+    },
+    {
+      "id": "stills-index-for-reviewers",
+      "learned": "2026-12-15",
+      "instinct": "WRITE stills/index.json WITH EVERY STILL FILENAME BEFORE A ROOM ROUND; reviewers can't list folders, so without it every size and safe-area note is a contact-sheet guess.",
+      "evidence": "No.138: six reviewers and two judges said they could not open stills/ and scored from 242 px cells",
+      "confidence": 0.6,
+      "last_confirmed": "2026-12-15"
+    },
+    {
+      "id": "merits-wording",
+      "learned": "2026-12-15",
+      "instinct": "A RECONSIDERATION GRANT IS NOT A MERITS RULING, BUT THE DECISION IT RECONSIDERS WAS ONE; never write 'neither was decided on the merits' across two files.",
+      "evidence": "No.138 Reel l6 'in neither case did DNR rule on the merits' refused: DNR's November 10th approval was a merits decision (C09)",
+      "confidence": 0.6,
+      "last_confirmed": "2026-12-15"
     }
   ]
 }

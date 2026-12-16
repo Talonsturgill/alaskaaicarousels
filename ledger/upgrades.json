@@ -4136,6 +4136,65 @@
     "scripts/deck_reel.py"
    ],
    "verification": "python3 scripts/deck_reel.py --selftest clean; the re-rendered animatic passed sound_check with real_ending true and the judge cleared A9"
+  },
+  {
+   "run_date": "2026-12-15",
+   "kind": "fix",
+   "area": "scripts",
+   "change": "ship_gate recomputes the weighted total from the score report's criteria and the rubric's own weights, and refuses a report whose weighted_total is anything else (a total divided by the 1.10 weight sum, an inflated one, a 6.9 cap on a sum under it); the rubric header and the scorer brief state the one arithmetic, and gate_status names the failure ARITHMETIC instead of a work order. No weight and no threshold moved.",
+   "trigger": "Queue item 2026-10-11 (repeat 4, filed again by No.138): the weights sum to 1.10 and scorers keep reporting a second normalised total. Replaying every shipped report found one, 2026-09-21, that wrote the normalised figure as its total (7.98 where the rubric's sum was 8.78) and was judged on it.",
+   "files": [
+    "scripts/ship_gate.py",
+    "scripts/gate_status.py",
+    "config/scoring_rubric.yaml",
+    ".claude/agents/scorer.md"
+   ],
+   "verification": "python3 scripts/ship_gate.py --self-test PASS with seven new arithmetic cases; replay over 138 shipped score reports: 133 ok, 4 unchecked (July and August reports missing a criterion by name), 1 wrong (2026-09-21); a copy of No.138's report dated 2026-12-16 passes at 8.71 and exits 1 with weighted_total set to 7.92; out/2026-12-15 itself still passes (runs before 2026-12-16 are not re-judged); gate_status --self-test 27 of 27.",
+   "rollback": "git revert the upgrade(2026-12-15) commit"
+  },
+  {
+   "run_date": "2026-12-15",
+   "kind": "fix",
+   "area": "scripts",
+   "change": "video_kit.py still writes stills/index.json (every full frame by absolute path with its frame, second, pixel size and the words under it) and video_kit.py index rebuilds it for any folder of fNNNN.png; the four room reviewers' and the judge's briefs say to open frames from that list and never read a size off a contact sheet cell.",
+   "trigger": "No.138 film room (FIELD_NOTES 2026-12-15): reviewers and the judge hold Read and Write only, can't list a folder, and scored type sizes from 240 px contact sheet cells until round 3 named the stills by frame.",
+   "files": [
+    "scripts/video_kit.py",
+    "video-kit/README.md",
+    "prompts/routine_instructions.md",
+    ".claude/agents/video-judge.md",
+    ".claude/agents/critic-craft.md",
+    ".claude/agents/critic-swipe.md",
+    ".claude/agents/naive-viewer.md"
+   ],
+   "verification": "python3 scripts/video_kit.py --self-test 26 of 26 (five new: only fNNNN.png listed, absolute paths that exist, second and 1080 by 1920 read from the PNG header, words under the frame, rebuild with no film.json); video_kit.py index on a scratch copy of two of No.138's stills with its film.json wrote frame 75 at 2.5 s with line l1.",
+   "rollback": "git revert the upgrade(2026-12-15) commit"
+  },
+  {
+   "run_date": "2026-12-15",
+   "kind": "fix",
+   "area": "scripts",
+   "change": "director_room submit notes reads 'detector item 2' as D2 and an id with a gloss ('P2 (clarity)') as the id, and a tag that names no rule is still refused, now with the accepted forms in the refusal.",
+   "trigger": "Queue item 2026-12-10: No.137's naive viewer was refused twice and the craft critic once on word tags, a round trip each.",
+   "files": [
+    "scripts/director_room.py"
+   ],
+   "verification": "python3 scripts/director_room.py --self-test passed with two new cases (the mapping; a note tagged 'hook' refused with the id forms named); python3 tests/test_owner_rules.py 33 tests OK.",
+   "rollback": "git revert the upgrade(2026-12-15) commit"
+  },
+  {
+   "run_date": "2026-12-15",
+   "kind": "fix",
+   "area": "assets",
+   "change": "AK.rankHachure in akhachure.js draws relief hachures in ranks: each stroke starts on a contour and runs down the fall line to the next, seeds stand sep apart along the contour, no stroke comes within clear of another, and ground too flat to reach the next contour gets none. Technique 92 carries the recipe and the parameters measured on No.138's map.",
+   "trigger": "Flow critic cause d on 2 of 2 runs this week (3 frames) and 4 of 6 the week before; the fur form of it on No.68, No.101 and No.138 slide 05 (scorer: 'upland hachure still clumps into radial starburst fur tufts'), each time from one fall-line stroke per lattice cell.",
+   "files": [
+    "assets/js/akhachure.js",
+    "tests/akhachure_rank_verify.mjs",
+    "knowledge/TECHNIQUE_LIBRARY.md"
+   ],
+   "verification": "node tests/akhachure_rank_verify.mjs all passed: the reconstruction of slide 05's lattice loop on a test hill puts 3,436 of 4,784 strokes within 1.5 px of another, the ranked strokes none (closest 3.00 px, the clear distance), all 1,448 start on a contour, the gentlest quarter runs 13.9 px against 7.2 for the steepest, none falls under 0.4 of a contour step; tests/akhachure_verify.py still 4 gates. A scratch copy of No.138 slide 05 with the loop swapped for the helper rendered clean (0 warnings, 0 errors) and its upland reads as contour ranks at 100 percent. No shipped slide loads the new function, so render.py and qa.py on No.138's slides and examples/demo-deck are unchanged (both WARN, 0 fails, before and after).",
+   "rollback": "git revert the upgrade(2026-12-15) commit"
   }
  ],
  "scan_log": [
@@ -4726,6 +4785,13 @@
    "searches": "2 searches, 4 fetches (Claude Code hooks reference; Claude Code settings and precedence; tianpan.co output coupling trap; Upload-Post OpenAPI for the schedule PATCH fields)",
    "found": "(1) validate a handoff at the boundary and fail on a missing field rather than read it as empty (https://tianpan.co/blog/2026-05-04-output-coupling-trap-multi-agent-systems); (2) a SubagentStop hook carries agent_type and last_assistant_message and can block with a reason (https://code.claude.com/docs/en/hooks); (3) a cloud session with several repositories reads only enabledPlugins and extraKnownMarketplaces from each repository's .claude/settings.json, and takes a setting from an environment variable on the environment (https://code.claude.com/docs/en/settings); (4) the schedule PATCH documents `caption` as caption/description (https://docs.upload-post.com/openapi.json)",
    "outcome": "applied (1) inside the 2026-12-07 freshness_gate fix (a scout with no story list is THIN by name) and (4) inside the caption_audit fix; parked (2) in knowledge/FIELD_NOTES.md '2026-12-07, No.135, weekly machine pass' with its unblock condition; (3) is the evidence behind escalating the effort item to the owner"
+  },
+  {
+   "run_date": "2026-12-15",
+   "focus": "(a) LinkedIn platform and algorithm changes that move the craft numbers. Legal and distinct from the last three logged foci: 2026-12-07 (f), 2026-12-04 none, 2026-11-27 (c). Chosen because (a) had gone longest without a scan.",
+   "searches": "4 searches, 2 fetches (LinkedIn newsroom, March 12th feed post; one Substack essay on carousels; a third fetch aborted)",
+   "found": "nothing new that is measured. LinkedIn's own post (https://news.linkedin.com/2026/ImprovingTheFeed) says the feed demotes 'comment to agree' prompts, recycled and click-driven posts and comment automation, which FIELD_NOTES already carries and which our LinkedIn copy does not do (the ALERT ask is Instagram only). Socialinsider's 2026 benchmark keeps native documents the top format at about 7.0 percent engagement and reports video views down 36 percent year over year on LinkedIn, from a gated report whose pages disagree on sample size (https://www.socialinsider.io/blog/linkedin-engagement-report/). The essay claiming carousels are losing reach gives no figures.",
+   "outcome": "nothing usable; nothing parked"
   }
  ]
 }

@@ -625,6 +625,25 @@ annotation is the strongest pair):
     under type without an opaque knockout plate, because qa.py's collision check
     is DOM-only and text-against-geometry is a recurring hard fail. Verified by
     `tests/akhachure_verify.py`. D2
+    **ON A DEM, USE THE RANKED FORM, `AK.rankHachure`** (added 2026-12-15 by the
+    weekly pass, after fur on No.68, No.101 and No.138 slide 05). One stroke per
+    lattice cell, here or hand-rolled, feathers both flanks of every ridge like a
+    fern and knots where fall lines meet: on a test hill 3,436 of 4,784 lattice
+    strokes came within 1.5 px of another. `AK.rankHachure(cx, {x,y,w,h, height,
+    interval, sep, maxLen, minLen, seed, skip, style})` starts each stroke on a
+    contour and runs it down the fall line to the next, so strokes stand in ranks
+    along the contours, steep ground gets short strokes and gentle ground long
+    ones, ground too flat to reach the next contour inside `maxLen` gets none,
+    and no stroke comes within `clear` (0.6 of `sep`) of another. `height(x, y)`
+    is the DEM in the context's own pixels, smoothed to a few stroke lengths
+    first; `style(k, x, y, gx, gy)` returns `{color, width}` with k at 0 for
+    gentle and 1 for steep. Measured on No.138's Susitna window at 1080 wide,
+    relief to 1,400 m: `interval: 45, sep: 3.2, maxLen: 18, minLen: 3.5, reach:
+    0.9`, width 0.5 + 1.1k, alpha 0.34 + 0.5k in the lee and 0.2 + 0.3k lit,
+    read as engraved relief at 100 percent and as mountain texture at thumb;
+    `interval: 70, sep: 5` read as scattered grains. Pick `interval` so the
+    ranks on the steepest ground stand 5 to 8 px apart. Never write a lattice of
+    fall-line strokes by hand. Verified by `node tests/akhachure_rank_verify.mjs`.
 
 93. **White-Line Intaglio Surface (akengrave)** — `assets/js/akengrave.js`. THE
     ENGRAVER'S BENCH, and the answer to modelled tone with genuine detail

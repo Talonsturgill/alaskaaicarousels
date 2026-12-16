@@ -1,0 +1,171 @@
+{
+ "hard_fails": [
+  {
+   "rule": "em dash or en dash anywhere (slides, post copy, comment block)",
+   "status": "pass",
+   "evidence": "I re-read all 9 current renders, copy.json (including the new slide 09 headline), caption.txt and first_comment. There is no U+2014 or U+2013. Hyphens appear only in compounds: Rail-Served, On-site, land-value, Mat-Su, 50-year, G26-17. caption_check PASS."
+  },
+  {
+   "rule": "emoji anywhere",
+   "status": "pass",
+   "evidence": "None in any render, the caption or the first comment."
+  },
+  {
+   "rule": "factual claim without a claim-id resolving to a verified source",
+   "status": "pass",
+   "evidence": "New 09 headline 'The Houston district is off the table. Where should one go?' carries C02 (the resolution withdraws the application), C06 (district, six uses) and C26. All three are in claims.json, fetched:true. It also removes the old line's implication that the STAK lease is a data center site. All other slide claim ids resolve as before. plan_drift PASS, aggregate PASS (23/23)."
+  },
+  {
+   "rule": "typo or misspelling in any rendered slide (critics transcribe and diff)",
+   "status": "pass",
+   "evidence": "I transcribed the current renders. 04 now breaks 'November 10th. DNR approves / about 6,800 acres, / at no land-value cost.' 05 now breaks '13 requests to reconsider. / All 13 granted December 8th.' 09 reads 'The Houston district / is off the table. / Where should one go?' All match copy.json. copy_sync PASS on 53 strings."
+  },
+  {
+   "rule": "clipped, overlapping, or cut-off text in any render",
+   "status": "pass",
+   "evidence": "render reports 0 overflow warnings and machine_qa 0 fails. One near miss: on 04, a comment prick sits on or touching the 'h' of the alaskaaihq.com fixture at bottom left. The fixture stays fully legible, so I do not count it as text collision, but it should be masked (see fixes). WASILLA is now inside the safe margin."
+  },
+  {
+   "rule": "primary text contrast below 4.5:1 at worst point (critic-verified)",
+   "status": "pass",
+   "evidence": "Headlines are #F4F8FF on navy, at least 12:1. Body copy on 01 (the Belt band) and 06 (#2E3F5E) is about 5.5-6.5:1. 05's map labels now carry a dark halo at 24px."
+  },
+  {
+   "rule": "slide count outside 6-12",
+   "status": "pass",
+   "evidence": "9 slides, counters 01 / 09 to 09 / 09."
+  },
+  {
+   "rule": "machine_qa verdict FAIL, or pdf_mode != vector",
+   "status": "pass",
+   "evidence": "qa is WARN with 0 fails and 15 warns (down from 36). assemble_report pdf_mode 'vector', 15.22 MB, with title."
+  },
+  {
+   "rule": "topic repeats a ledger entry within 30 days without a material new development framed as an update",
+   "status": "pass",
+   "evidence": "Explicit UPDATE TO NO.120 on the cover and 'An update to No.120.' in the caption. The material development is the December 15th withdrawal (C01) and the December 10th STAK stay (C28)."
+  },
+  {
+   "rule": "hero visual structure identical to any of the last 4 decks (artwork ledger)",
+   "status": "pass",
+   "evidence": "The lifted DEM specimen slab differs from the last four heroes (ice-fog set piece, shop-bench still life, EM-dome, solstice letterpress). bespoke PASS, median similarity 0.080, 100% drawn."
+  },
+  {
+   "rule": "banned phrase from brand.yaml in copy or slides",
+   "status": "pass",
+   "evidence": "word_ban 0 hits and caption_check PASS with 74 phrases. My scan of the new 09 copy found none."
+  },
+  {
+   "rule": "hashtag count != 3, or link in post body",
+   "status": "pass",
+   "evidence": "#AIDEA #MatSuBorough #AlaskaLand. The links are in first_comment only."
+  },
+  {
+   "rule": "any placeholder, lorem, TODO, or unfinished element in any artifact",
+   "status": "pass",
+   "evidence": "None. Slide quote marks on 06 and 07 are straight U+0022 in Archivo, and copy_sync says 'no curl'. Space Grotesk and Manrope, the faces that draw straight marks slanted, are not used."
+  }
+ ],
+ "criteria": [
+  {
+   "name": "Thumb-stop cover",
+   "score": 8,
+   "weight": 0.14,
+   "notes": "Unchanged. '19,500 acres asked. 6,800 approved. Withdrawn.' is 6 words at 118px and reads at thumb size. Held at 8: the uniform spruce carpet competes with the slab, and the slab's black socket voids read as missing pixels at 432px."
+  },
+  {
+   "name": "Story arc & swipe momentum",
+   "score": 8,
+   "weight": 0.14,
+   "notes": "Beats are clean and the forward plants on 02 and 06 carry the turns. The new 09 closes on a planted open question that follows from 06's 'specifically about this parcel'. Held below 9: 03 is still a rewind after 02 gives away both outcomes, and 06 repeats 'withdrawn' a third time."
+  },
+  {
+   "name": "Artwork craft & genuine detail",
+   "score": 7.5,
+   "weight": 0.16,
+   "notes": "The craft cycle landed on three of four frames. 07 now has a visible ice-wedge Voronoi net and moon sheen, so the tundra reads as ground. 04 has round shaded pricks, shaded cells and a hazed treeline. 05's relief is crisp at device pixels with fall-line hachure in the lowlands. 02, 08 and the rebuilt 09 stay strong, and 01 is the depth frame. Still holding it under 8.5: 05's upland hachure still clumps into radial fur tufts (upper right, left margin). 06's 'seated slab' now has a groove and rim but its interior is identical to the surrounding snow, so it reads as a stencil frame, not a modelled slab. 01's socket is flat black rectangles. 04's conveyance is still a tiled voxel grid."
+  },
+  {
+   "name": "Story-art fusion",
+   "score": 8,
+   "weight": 0.14,
+   "notes": "The real conveyance outline, the traced July outline, 2,300 marks (QA: 2300 vs 2300), 13 lath split 5/4/2/2 (13 vs 13), a true 3.08 side ratio on 07, 30 unfilled boxes, and sqrt-scale squares on 08. 09 is a lath with no data, by design."
+  },
+  {
+   "name": "Alaska authenticity & local relevance",
+   "score": 9,
+   "weight": 0.12,
+   "notes": "Houston, Willow, Big Lake, Wasilla, Point MacKenzie, West Susitna, Milepost 390 and Deadhorse are gazetteer-placed. AIDEA, DNR, Crowther, Windt Pearson, ADL 234762 and G26-17 are named. The question on 09 asks Alaskans where they would put it."
+  },
+  {
+   "name": "Insight density & factual weight",
+   "score": 8,
+   "weight": 0.1,
+   "notes": "Each content slide adds a new verified specific. 02 and 06 restate the withdrawal, and 08's Houston row repeats dates already on the time strip."
+  },
+  {
+   "name": "Variety vs ledger",
+   "score": 7,
+   "weight": 0.08,
+   "notes": "Hero, atmosphere, palette and type are new against the last four. But this is the fourth or fifth Houston parcel deck, a cousin of the earlier hillshade-with-gold-parcel deck, and the oblique snowfield subsystem repeats on 01 and 06."
+  },
+  {
+   "name": "Legibility & platform fitness",
+   "score": 8,
+   "weight": 0.07,
+   "notes": "Floors now met. 03's legend, 05's map labels and 08's source register are 24px, and every tiny-text warn is gone. WASILLA is inside the margin and both ragged display breaks are fixed. Remaining squeakers: 05's labels sit on busy hachure (qa edge-density warns, rescued by halos), and a prick touches 04's fixture."
+  },
+  {
+   "name": "Copy: voice & hook",
+   "score": 7,
+   "weight": 0.05,
+   "notes": "The caption is unchanged: 104-char number hook, 893 chars, deck-summary line, real closing question. One soft line remains: the opener's '19,500 acres ... was AIDEA's own ask'. The middle paragraph recites counts rather than taking a position."
+  },
+  {
+   "name": "Deliverable completeness",
+   "score": 8,
+   "weight": 0.1,
+   "notes": "Present: vector PDF (15.22 MB) with title, thumbs and contact sheet, primary-first source block, 3 hashtags, aftercare, search title. Not yet complete: gate_status still shows site_fresh FAIL, and the Gmail draft is not yet built."
+  }
+ ],
+ "calculation": "(8x0.14)+(8x0.14)+(7.5x0.16)+(8x0.14)+(9x0.12)+(8x0.10)+(7x0.08)+(8x0.07)+(7x0.05)+(8x0.10) = 1.12+1.12+1.20+1.12+1.08+0.80+0.56+0.56+0.35+0.80 = 8.71. No hard fail, no cap. NOTE: the rubric's weights sum to 1.10, so the normalised total is 8.71/1.10 = 7.92, which also clears the round-4 threshold of 7.7.",
+ "weighted_total": 8.71,
+ "threshold": 7.7,
+ "ship": true,
+ "weakest_criterion": "Copy: voice & hook",
+ "one_sentence_fix": "Rewrite the caption opener to take a position in one clean sentence (e.g. '19,500 acres near Houston were AIDEA's ask, and on December 15th its own board gave every acre back.') and cut one count sentence from the middle paragraph to make room.",
+ "artwork_weakest_frames": [
+  {
+   "slide": 6,
+   "problem": "The seated conveyance has a groove and rim now, but its interior is the same snow wash as the field outside. It reads as a stencil frame laid on the snow, not a set-back slab, and it is the breather's subject.",
+   "fix": "Give the slab top its own sky-shaded snow tone (1-2 L* off the field, with a soft fbm drift and a few 01-style spruce on it), so the inside reads as a solid object sitting in its socket."
+  },
+  {
+   "slide": 5,
+   "problem": "Upland hachure on the right and left margins still clumps into radial starburst fur tufts. It reads as texture noise, not slope.",
+   "fix": "Apply the fall-line rule everywhere: orient every stroke along the local downslope gradient, cap stroke density per cell, and drop strokes where slope is below threshold so tufts can't form."
+  },
+  {
+   "slide": 1,
+   "problem": "The lifted slab's socket and wall shadows render as flat pure-black rectangles under and beside the slab. At thumb scale they read as missing pixels, and the uniform spruce carpet competes with the slab as focal point.",
+   "fix": "Shade the socket as a graded hole (strata walls visible inside, sky-dome falloff toward the bottom). Thin the spruce stipple by 40% within about 200px of the slab so the slab owns the focus."
+  },
+  {
+   "slide": 4,
+   "problem": "The conveyance is still a uniform tiled voxel grid with identical cell fills. One comment prick sits on the 'h' of the alaskaaihq.com fixture.",
+   "fix": "Vary the cell tops with a low-amplitude DEM or fbm tone so the parcel reads as land in 40-acre cells, not tiles. Mask the Poisson pricks out of the fixture's rect plus 12px."
+  }
+ ],
+ "editor_notes_for_email": "Round 4 of 5. Scored 8.71 against a threshold of 7.7, with no hard fails. The rubric weights sum to 1.10, so the normalised total is 7.92, which still clears; the rubric file should be fixed. Craft cycle: artwork went from 7.0 to 7.5 on frames 5, 6, 4 and 7. That is still under the 8.5 floor, but the floor owes one cycle and it is done; record score_report.craft_cycle {frames:[5,6,4,7], art_before:7.0, art_after:7.5}. Still open before merge: site_fresh FAIL in gate_status (rebuild docs/ with site_build.py), and the Gmail draft. Sourcing: the STAK half rests on Anchorage Press and The Alaska Story (DNR's letter returned 403), and unanimity on the Mat-Su Sentinel, all attributed on the slides. Never print a computed STAK due date. Slide 09's headline was changed this round so it no longer implies the STAK lease is a data center site.",
+ "revision_rounds": 4,
+ "craft_cycle": {
+  "frames": [
+   5,
+   6,
+   4,
+   7
+  ],
+  "art_before": 7.0,
+  "art_after": 7.5
+ }
+}

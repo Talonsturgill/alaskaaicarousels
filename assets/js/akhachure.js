@@ -315,6 +315,119 @@
     };
   }
 
+  /* RANKED HACHURES: fall-line strokes that can't turn to fur (2026-12-15).
+   *
+   * "Fur" is the texture artifact critics have named longest: No.68, No.101
+   * (state-scale relief, two rounds), and No.138 slide 05, where a hand-rolled
+   * loop seeded one short fall-line stroke per cell of a jittered 6 px lattice.
+   * A lattice knows nothing about the hill, so strokes of one length stand at
+   * every height, feather both flanks of each ridge like a fern, and pile into
+   * each other where the fall lines converge. hachureField above has the same
+   * seeding (one stroke per cell); it suits a smooth data field and not a DEM.
+   *
+   * Lehmann's hachures are drawn in RANKS: a stroke starts on a contour and runs
+   * down the fall line to the next one. That one rule does the work a lattice
+   * can't. Strokes line up along the contours, so the eye reads form. Stroke
+   * length is the horizontal distance between two contours, so steep ground gets
+   * short strokes and gentle ground long ones, and ground too flat to reach the
+   * next contour inside `maxLen` gets none and stays clean. This draws that, and
+   * holds two distances while it does: seeds along a contour stand `sep` apart,
+   * and no stroke comes within `clear` of another's, so converging fall lines
+   * stop short and never knot.
+   *
+   *   const st = AK.rankHachure(cx, {
+   *     x: 0, y: 300, w: 1080, h: 780,        // CSS px, in the context's own space
+   *     height: (x, y) => demMetres(x, y),     // REQUIRED, any unit, SMOOTHED to
+   *                                            // a few stroke lengths first
+   *     interval: 60,                          // contour step, in height's unit
+   *     sep: 5, maxLen: 16, minLen: 3, seed: 505,
+   *     skip: (x, y) => isWater(x, y),
+   *     style: (k, x, y, gx, gy) => ({ color: 'rgba(6,12,22,' + (0.2 + 0.5 * k) + ')',
+   *                                    width: 0.45 + 0.85 * k })   // k: 0 gentle, 1 steep
+   *   });
+   *   // st.strokes, st.ranks, st.tooFlat, st.crowded, st.stubs, st.minGap (px, never under
+   *   // `clear`), st.meanLen. tests/akhachure_rank_verify.mjs measures it against
+   *   // a lattice on the same hill.
+   * Deterministic per seed, no Math.random. Art only: never under type.
+   */
+  function rankHachure(cx, o) {
+    if (typeof o.height !== "function") throw new Error("AK.rankHachure: height(x, y) is required (the DEM, smoothed)");
+    if (!(o.interval > 0)) throw new Error("AK.rankHachure: interval, the contour step in height's unit, is required");
+    var X0 = o.x || 0, Y0 = o.y || 0, W = o.w, Hh = o.h, H = o.height, iv = o.interval;
+    var sep = o.sep || 5, clear = o.clear == null ? sep * 0.6 : o.clear, step = o.step || 1.5;
+    var maxLen = o.maxLen || 16, minLen = o.minLen == null ? 3 : o.minLen, scan = o.scan || Math.max(1.5, sep / 3);
+    var reach = o.reach == null ? 0.82 : o.reach, turn = o.turn == null ? 0.9 : o.turn, skip = o.skip, e = o.eps || 1.5;
+    var gauss = gaussianFrom(mulberry32((o.seed || 1) >>> 0));
+    function grad(x, y) { return [(H(x + e, y) - H(x - e, y)) / (2 * e), (H(x, y + e) - H(x, y - e)) / (2 * e)]; }
+    var cell = Math.max(sep, clear), gw = Math.ceil(W / cell) + 1, gh = Math.ceil(Hh / cell) + 1;
+    var seedGrid = new Array(gw * gh), ptGrid = new Array(gw * gh);
+    function near(grid, x, y, d, self) {
+      var ci = Math.floor((x - X0) / cell), cj = Math.floor((y - Y0) / cell), best = Infinity;
+      for (var j = Math.max(0, cj - 1); j <= Math.min(gh - 1, cj + 1); j++) for (var i = Math.max(0, ci - 1); i <= Math.min(gw - 1, ci + 1); i++) {
+        var b = grid[j * gw + i]; if (!b) continue;
+        for (var k = 0; k < b.length; k += 3) { if (b[k + 2] === self) continue; var dx = b[k] - x, dy = b[k + 1] - y, q = dx * dx + dy * dy; if (q < best) best = q; }
+      }
+      return best < d * d ? Math.sqrt(best) : (d === Infinity ? Math.sqrt(best) : -1);
+    }
+    function put(grid, x, y, id) {
+      var i = Math.min(gw - 1, Math.max(0, Math.floor((x - X0) / cell))), j = Math.min(gh - 1, Math.max(0, Math.floor((y - Y0) / cell)));
+      (grid[j * gw + i] || (grid[j * gw + i] = [])).push(x, y, id);
+    }
+    var st = { candidates: 0, seeds: 0, strokes: 0, tooFlat: 0, crowded: 0, stubs: 0, minGap: Infinity, meanLen: 0, ranks: 0 };
+    var levels = {}, lines = [], id = 0, total = 0;
+    for (var y = Y0; y < Y0 + Hh; y += scan) for (var x = X0; x < X0 + W; x += scan) {
+      var px = x + gauss() * scan * 0.25, py = y + gauss() * scan * 0.25;
+      if (skip && skip(px, py)) continue;
+      var g = grad(px, py), gs = Math.sqrt(g[0] * g[0] + g[1] * g[1]); if (gs < 1e-9) continue;
+      var h0 = H(px, py), up = Math.floor(H(px + g[0] / gs * scan, py + g[1] / gs * scan) / iv);
+      if (up <= Math.floor(h0 / iv)) continue;                  /* no contour between here and one step uphill */
+      st.candidates++;
+      if (near(seedGrid, px, py, sep, -1) >= 0) continue;       /* a seed already stands on this stretch of the contour */
+      if (near(ptGrid, px, py, clear, -1) >= 0) { st.crowded++; continue; }
+      st.seeds++; id++;
+      var floorH = up * iv - iv * reach, pts = [px, py], qx = px, qy = py, run = 0, stop = "";
+      while (true) {
+        var gg = grad(qx, qy), s2 = Math.sqrt(gg[0] * gg[0] + gg[1] * gg[1]);
+        if (s2 < 1e-9 || (gg[0] * g[0] + gg[1] * g[1]) / (s2 * gs) < turn) { stop = "turn"; break; }
+        var nx = qx - gg[0] / s2 * step, ny = qy - gg[1] / s2 * step;
+        if (nx < X0 || ny < Y0 || nx >= X0 + W || ny >= Y0 + Hh || (skip && skip(nx, ny))) { stop = "edge"; break; }
+        if (near(ptGrid, nx, ny, clear, id) >= 0) { stop = "crowded"; break; }
+        qx = nx; qy = ny; run += step; pts.push(qx, qy);
+        if (H(qx, qy) <= floorH && run >= minLen) { stop = "rank"; break; }
+        if (run >= maxLen) { stop = "flat"; break; }
+      }
+      put(seedGrid, px, py, id);
+      if (stop === "flat") { st.tooFlat++; continue; }           /* too gentle to reach the next contour: clean ground */
+      if (run < minLen) { if (stop === "crowded") st.crowded++; continue; }
+      /* a stroke cut off before its contour is kept only if it fell half the way; a shorter one is a stub */
+      if (stop !== "rank" && h0 - H(qx, qy) < (h0 - floorH) * 0.5) { st.stubs++; continue; }
+      for (var n = 0; n < pts.length; n += 2) {
+        var gap = near(ptGrid, pts[n], pts[n + 1], Infinity, id); if (gap < st.minGap) st.minGap = gap;
+      }
+      for (n = 0; n < pts.length; n += 2) put(ptGrid, pts[n], pts[n + 1], id);
+      levels[up] = 1; total += run;
+      lines.push({ pts: pts, k: clamp01(1 - (run - minLen) / Math.max(1e-6, maxLen - minLen)), g: g });
+    }
+    cx.save(); cx.lineCap = "round"; cx.lineJoin = "round";
+    for (var a = 0; a < lines.length; a++) {
+      var L = lines[a], sty = o.style ? o.style(L.k, L.pts[0], L.pts[1], L.g[0], L.g[1]) : null;
+      if (o.style && !sty) continue;
+      cx.strokeStyle = (sty && sty.color) || o.color || "rgba(13,27,42," + (0.2 + 0.45 * L.k).toFixed(3) + ")";
+      cx.lineWidth = (sty && sty.width) || (0.45 + 0.85 * L.k);
+      cx.beginPath(); cx.moveTo(L.pts[0], L.pts[1]);
+      for (var m = 2; m < L.pts.length; m += 2) cx.lineTo(L.pts[m], L.pts[m + 1]);
+      cx.stroke();
+    }
+    cx.restore();
+    st.strokes = lines.length; st.ranks = Object.keys(levels).length;
+    st.meanLen = lines.length ? +(total / lines.length).toFixed(2) : 0;
+    st.minGap = isFinite(st.minGap) ? +st.minGap.toFixed(2) : null;
+    st.clear = clear; st.sep = sep;
+    if (o.returnLines) st.lines = lines;
+    return st;
+  }
+
   AK.hachureField = hachureField;
+  AK.rankHachure = rankHachure;
   AK.hachureFromGrid = heightFromGrid;
 })(typeof window !== "undefined" ? window : globalThis);

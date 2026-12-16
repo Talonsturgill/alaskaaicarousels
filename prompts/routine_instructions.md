@@ -30,6 +30,10 @@ agency stories, the weekly roundup, recuts and one-offs.
    item with evidence. Spawn each as its own agent. The director never scores and is never the
    moderator. Zero notes from everyone in round one is suspicious agreement and the critics rerun
    strict.
+   Every reviewer's and the judge's brief names the stills index by path,
+   `out/<edition>/.../stills/index.json`, which `scripts/video_kit.py still` writes (and `video_kit.py
+   index --dir <stills>` rebuilds for frames sampled from a cut). They can't list a folder, and on
+   December 15th they scored type sizes from 240 px contact sheet cells. A size is read off a full frame.
 3. **Render only what passed.** `python3 scripts/director_room.py approved <edition>` exits 0 only
    after the judge passed the plan (no hard fail, 85 points or more). Render the approved plan as a
    coded, animated film, through the shared kit in `video-kit/` (its `README.md` says how to render a plan)

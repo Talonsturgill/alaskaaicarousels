@@ -115,7 +115,12 @@ def voice_budget_left(state: dict) -> int | None:
     when the budget can't be read (a test room)."""
     try:
         import reel_voice
-        post, run = reel_voice.spent(state["edition"])
+        # reel_voice charges a post under its narration folder's name: out/velocity/<edition>/ for a
+        # velocity film, out/<date>/reel/ for the nightly deck (2026-12-16: the deck room read the
+        # edition's key, saw 0 of 18 spent while 16 were paid, and so could never lock over budget).
+        tags = [state["edition"]] + (["reel"] if state.get("lane") == "deck" else [])
+        post = max(reel_voice.spent(t)[0] for t in tags)
+        run = reel_voice.spent(tags[0])[1]
         return max(0, min(reel_voice.TAKES_PER_POST - post, reel_voice.TAKES_PER_RUN - run))
     except Exception:
         return None
@@ -528,6 +533,21 @@ def _notes_dir(state: dict, root=None) -> Path:
     return p
 
 
+def note_rule(tag) -> str:
+    """A reviewer's rubric tag as the id it names. "detector 2" and "detector item 2" are D2, and an id
+    keeps its id through stray case or a trailing gloss ("P2 (clarity)"). A word that names no rule
+    ("hook", "clarity") stays as written and is refused, with the accepted form in the refusal: No.137's
+    reviewers were refused three times in two rounds on tags the room could have read (December 10th)."""
+    t = str(tag or "").strip()
+    m = re.match(r"^(?:slideshow\s+)?detector(?:\s+item)?\s*#?(\d+)$", t, re.I)
+    if m:
+        return "D" + m.group(1)
+    head = re.match(r"^([A-Za-z]+\d+|FACT|HOUSE)\b", t)
+    if head and NOTE_RULE.match(head.group(1).upper()) and not NOTE_RULE.match(t):
+        return head.group(1).upper()
+    return t
+
+
 def submit_notes(state: dict, role: str, notes: dict, root=None) -> list[str]:
     need(state, "room")
     if role not in ROLES:
@@ -539,8 +559,11 @@ def submit_notes(state: dict, role: str, notes: dict, root=None) -> list[str]:
         errs.append("notes name the agent that wrote them, never the director")
     for i, n in enumerate(notes.get("notes") or []):
         nid = n.get("id") or f"#{i + 1}"
-        if not NOTE_RULE.match(str(n.get("rubric") or "")):
-            errs.append(f"note {nid} cites no rubric item or playbook rule")
+        n["rubric"] = note_rule(n.get("rubric"))
+        if not NOTE_RULE.match(n["rubric"]):
+            errs.append(f"note {nid} cites no rubric item or playbook rule: \"{n['rubric']}\" is not an id. Write one "
+                        "playbook id, a letter and its number (H2, S2, P4, C1, M1, A7, T4, L3), the slideshow "
+                        "detector's item N as DN (D2), FACT, LAW<n>, HOUSE or a section 8 rubric key, and nothing else")
         if not str(n.get("where") or "").strip():
             errs.append(f"note {nid} cites no timestamp or plan field")
         if not str(n.get("evidence") or "").strip() or not str(n.get("note") or "").strip():
@@ -979,7 +1002,7 @@ def _release_at_cap(state: dict, result: dict, edition: str, d: Path, root=None,
     return result
 
 
-def revoice(state: dict, to: str, why: str, root=None) -> str:
+def revoice(state: dict, to: str, why: str, root=None, lines: int | None = None) -> str:
     """Back to the voice (or the beats, or the brief) from the room when the debate accepted notes that
     change spoken words. No judge round is spent: on December 10th, 2026 every film had to lose a judge
     round on purpose just to get its fact fixes into the voice, and two of three never got the round back."""
@@ -988,7 +1011,10 @@ def revoice(state: dict, to: str, why: str, root=None) -> str:
         raise RoomError("revoice goes back to brief, beats or voice")
     if not str(why or "").strip():
         raise RoomError("revoice says why (the accepted notes that change the words)")
-    if not can_revoice(state):
+    # `lines`: how many lines the accepted notes change. The cached takes of the others cost nothing, so a
+    # one-line fact fix needs budget for one take, not six (2026-12-16: a FACT note on the deck Reel's last
+    # line was refused with 2 takes left because the check assumed every line is paid again).
+    if not can_revoice(dict(state, voice_lines=lines) if lines else state):
         raise RoomError(f"no re-voice left (cap {REVOICE_CAP}, Gemini takes left {voice_budget_left(state)}); the "
                         "voice stays locked. Fix the picture and let the judge score it; the round cap ships the best cut")
     state["revoices"] = state.get("revoices", 0) + 1
@@ -1179,6 +1205,12 @@ def self_test() -> int:
         expect(refused(submit_notes, st, "critic-swipe", dict(empty, agent="critic-swipe"), root),
                "the critics rerun strict")
         note = {"id": "n1", "rubric": "H3", "where": "s1-a t=0.8s", "note": "Stake is late.", "evidence": "frame 45 shows only sky"}
+        expect(note_rule("detector item 2") == "D2" and note_rule("Detector 9") == "D9" and note_rule("p2 (clarity)") == "P2"
+               and note_rule("H2") == "H2" and note_rule("hook") == "hook",
+               "a note tagged 'detector item 2' is read as D2, and a word that names no rule stays a word")
+        worded = submit_notes(st, "critic-swipe", dict(empty, agent="critic-swipe", strict=True, notes=[dict(note, rubric="hook")]), root)
+        expect(len(worded) == 1 and "cites no rubric item" in worded[0] and "DN (D2)" in worded[0],
+               "a note tagged with a word is refused, and the refusal names the accepted ids")
         submit_notes(st, "critic-swipe", dict(empty, agent="critic-swipe", strict=True, notes=[note]), root)
         submit_notes(st, "critic-craft", dict(empty, agent="critic-craft", strict=True), root)
         expect(refused(submit_notes, st, "critic-craft", dict(empty, agent="critic-craft", notes=[{"id": "x", "note": "meh"}]), root),
@@ -1388,6 +1420,7 @@ def main(argv=None) -> int:
     rv.add_argument("edition")
     rv.add_argument("--to", default="voice", choices=("brief", "beats", "voice"))
     rv.add_argument("--why", required=True)
+    rv.add_argument("--lines", type=int, default=None, help="lines whose words change (default: all)")
     v = sub.add_parser("verdict")
     v.add_argument("video", type=Path)
     a = ap.parse_args(argv)
@@ -1404,7 +1437,7 @@ def main(argv=None) -> int:
             return 0 if not probs else 1
         if a.cmd == "revoice":
             st_ = load(a.edition)
-            to = revoice(st_, a.to, a.why)
+            to = revoice(st_, a.to, a.why, lines=a.lines)
             save(st_)
             print(json.dumps(status(a.edition), indent=1))
             return 0
