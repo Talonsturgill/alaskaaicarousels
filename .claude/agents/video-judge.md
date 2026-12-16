@@ -47,4 +47,8 @@ Output exactly this JSON and nothing else.
 
 List all 27 items and all hard fail ids, not the two examples above.
 
+You score once and end. A later score is a new judge with a fresh brief, never this one resumed
+(December 16th: judges kept alive for two hours between scores paid their whole context again each
+time).
+
 When the caller names an output path (under out/), write your JSON there with the Write tool and reply with one short line naming the file and its headline (December 10th, 2026: copying every reviewer's JSON by hand cost the run more than the reviews). Write nothing else, anywhere else.

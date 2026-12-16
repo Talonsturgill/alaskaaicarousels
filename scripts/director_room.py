@@ -136,6 +136,19 @@ def can_revoice(state: dict) -> bool:
 LANES = ("velocity", "deck", "agency", "roundup", "recut", "oneoff", "film")
 ROUNDS = ("brief", "beats", "voice", "plan", "animatic", "room", "render", "cut", "passed")
 ROLES = ("naive-viewer", "critic-swipe", "critic-craft", "fact-checker")
+# THE PANEL LOOKS ONCE (owner, December 16th, 2026: cost per task is the top metric, review should be
+# passed in one or two rounds and three at most, and five is only a safety cap). The full panel of four
+# reviewers reads a film once per room. After that first debate the judge's failing items are the fix list,
+# and each later look is the fact checker (facts are a hard rule) and the judge. On December 16th the deck
+# Reel and the three velocity films called the full panel 16 times, each replan and escalation calling all
+# four again on a film they had already read. A new story (escalated back to its brief or beats) gets the
+# full panel again, because the panel never read it.
+LATER_ROLES = ("fact-checker",)
+
+
+def round_roles(state: dict) -> tuple:
+    """The reviewers this look of the room needs before the debate."""
+    return LATER_ROLES if state.get("panel_done") else ROLES
 
 # Section 8, the 100 points. Every item is yes or no.
 RUBRIC = {
@@ -308,6 +321,8 @@ def escalate(state: dict, rules: list[str], why: str, root: Path | None = None) 
     state["cut_round"] = 0
     state["suspicious"] = False
     state["plan_verdict"] = None
+    if target in ("brief", "beats"):
+        state["panel_done"] = False   # a new story: the panel never read it
     if target in ("brief", "beats", "voice"):
         state["voice_sha"] = None
         state["revoices"] = state.get("revoices", 0) + 1
@@ -522,9 +537,23 @@ def submit_animatic(state: dict, video: Path, stem: Path | None = None, root=Non
         state["round"] = "room"
         state["debate_round"] = 0
         state["notes_plan_sha"] = state["plan_sha"]
+        _new_look(state, root)
     state["animatic_plan_sha"] = state["plan_sha"]
     log(state, "animatic measured")
     return []
+
+
+def _new_look(state: dict, root=None) -> None:
+    """A new plan opens a new look of the room. Notes from an earlier look move under notes/look-<n>/ (kept,
+    never deleted), so a later look reads only its own reviewers."""
+    notes = room_dir(state["edition"], root) / "notes"
+    old = sorted(notes.glob("round-*")) if notes.is_dir() else []
+    if old:
+        state["look"] = state.get("look", 0) + 1
+        dest = notes / f"look-{state['look']}"
+        dest.mkdir(parents=True, exist_ok=True)
+        for r in old:
+            shutil.move(str(r), str(dest / r.name))
 
 
 def _notes_dir(state: dict, root=None) -> Path:
@@ -552,6 +581,9 @@ def submit_notes(state: dict, role: str, notes: dict, root=None) -> list[str]:
     need(state, "room")
     if role not in ROLES:
         return [f"role must be one of {ROLES}"]
+    if role not in round_roles(state):
+        return [f"the full panel already read this film; this look is {list(round_roles(state))} and the judge "
+                "(the judge's failing items are the fix list). Don't spend a reviewer the room won't read"]
     errs = []
     if not str(notes.get("premortem") or "").strip():
         errs.append("each reviewer writes a premortem first: this film flopped, why?")
@@ -589,16 +621,17 @@ def submit_notes(state: dict, role: str, notes: dict, root=None) -> list[str]:
 
 def _round_notes(state: dict, root=None) -> dict:
     nd = _notes_dir(state, root)
-    return {r: json.loads((nd / f"{r}.json").read_text()) for r in ROLES if (nd / f"{r}.json").is_file()}
+    return {r: json.loads((nd / f"{r}.json").read_text()) for r in round_roles(state) if (nd / f"{r}.json").is_file()}
 
 
 def submit_debate(state: dict, debate: dict, root=None) -> list[str]:
     need(state, "room")
     notes = _round_notes(state, root)
-    missing = [r for r in ROLES if r not in notes]
+    roles = round_roles(state)
+    missing = [r for r in roles if r not in notes]
     if missing:
         return [f"notes are missing from {missing}; every reviewer writes independently before the debate"]
-    if state["debate_round"] == 0 and all(not n.get("notes") for n in notes.values()) and not state.get("strict_done"):
+    if roles == ROLES and state["debate_round"] == 0 and all(not n.get("notes") for n in notes.values()) and not state.get("strict_done"):
         state["suspicious"] = True
         state["strict_done"] = True
         log(state, "suspicious agreement")
@@ -608,7 +641,12 @@ def submit_debate(state: dict, debate: dict, root=None) -> list[str]:
         return ["the strict rerun of both critics is still owed"]
     errs = []
     mod, director = debate.get("moderator"), debate.get("director")
-    if not mod or not director or mod == director:
+    no_notes = not any(doc.get("notes") for doc in notes.values())
+    if roles != ROLES and no_notes:
+        # A later look with no fact flag has nothing to merge: no moderator is spent on it.
+        if not director:
+            errs.append("the director is named")
+    elif not mod or not director or mod == director:
         errs.append("the moderator and the director are different agents, both named")
     all_ids = {f"{r}:{n.get('id')}": n for r, doc in notes.items() for n in doc.get("notes") or []}
     answered = set()
@@ -649,6 +687,8 @@ def submit_debate(state: dict, debate: dict, root=None) -> list[str]:
     nd = _notes_dir(state, root)
     (nd / "debate.json").write_text(json.dumps(debate, indent=1) + "\n")
     state["needs_replan"] = changed
+    if roles == ROLES:
+        state["panel_done"] = True
     state["director"] = director
     state["debate_plan_sha"] = state["plan_sha"]
     log(state, "debated", accepted=changed, notes=len(all_ids))
@@ -1091,8 +1131,9 @@ NEXT = {
             "`scene_plan.py validate` until clean, then `submit EDITION plan scene_plan.json`",
     "animatic": "`video_kit.py music` (track, beats, snapped cuts), `film_preflight.py` until 92, then render a cheap "
                 "animatic with the real voice, timing, music and effects; `submit EDITION animatic animatic.mp4 --stem voice.wav`",
-    "room": "naive-viewer, critic-swipe, critic-craft and fact-checker each write notes alone (`submit notes ROLE`), "
-            "room-moderator merges and the director answers (`submit debate`), resubmit the plan if notes were "
+    "room": "first look: naive-viewer, critic-swipe, critic-craft and fact-checker each write notes alone (`submit notes ROLE`), "
+            "room-moderator merges and the director answers (`submit debate`). Every later look (status `panel`): the "
+            "fact-checker alone, the director fixes the judge's failing items, no moderator when there is no flag. Resubmit the plan if notes were "
             "accepted (and its animatic: `submit animatic` again), then video-judge scores (`submit score`). Accepted notes "
             "that change spoken words: `revoice EDITION --why ...` (no judge round spent; twice at most, budget permitting)",
     "render": "`approved EDITION` exits 0; render the approved plan with the kit (video-kit/README.md), then `cut`",
@@ -1108,11 +1149,25 @@ def status(edition: str, root=None) -> dict:
             "debate_round": state["debate_round"], "cut_round": state["cut_round"],
             "review_round": state.get("review_round", 0), "round_cap": round_cap(state),
             "revoices": state.get("revoices", 0),
-            "suspicious": state.get("suspicious"), "next": NEXT[state["round"]],
+            "suspicious": state.get("suspicious"), "panel": list(round_roles(state)), "next": NEXT[state["round"]],
             "last": (state.get("history") or [{}])[-1]}
 
 
 # ------------------------------------------------------------------------------- self-test
+
+def _look(state: dict, root, note: dict, empty: dict) -> None:
+    """One look of the room in the self-test: the full panel with one craft note on the first look, then the
+    fact checker alone with nothing flagged."""
+    if round_roles(state) == ROLES:
+        for r in ROLES:
+            submit_notes(state, r, dict(empty, agent=r, strict=True, notes=[dict(note)] if r == "critic-craft" else []), root)
+        submit_debate(state, {"moderator": "room-moderator", "director": "director", "decision_log": ["kept"],
+                              "merged": [{"note_ids": ["critic-craft:n1"], "response": "reject",
+                                          "reason": "the label lands at 0.8s"}]}, root)
+    else:
+        submit_notes(state, "fact-checker", dict(empty, agent="fact-checker"), root)
+        submit_debate(state, {"director": "director", "decision_log": ["fixed the judge's failing items"], "merged": []}, root)
+
 
 def _good_score(stage: str, video_sha: str | None = None) -> dict:
     s = {"stage": stage, "judge": "video-judge", "items": {k: {"pass": True, "evidence": "seen"} for k in RUBRIC},
@@ -1220,6 +1275,10 @@ def self_test() -> int:
         debate = {"moderator": "room-moderator", "director": "director", "decision_log": ["changed s1-a"],
                   "merged": [{"note_ids": ["critic-swipe:n1"], "response": "accept", "change": "stake label at 0.8s"}]}
         expect(not submit_debate(st, debate, root), "every note answered, the debate is logged")
+        expect(st.get("panel_done") and round_roles(st) == LATER_ROLES,
+               "after the first debate the full panel has read the film; later looks are the fact checker alone")
+        expect(refused(submit_notes, st, "critic-craft", dict(empty, agent="critic-craft", strict=True), root),
+               "a critic the room won't read again is refused, so the run never pays for it")
         expect(refused(submit_score, st, _good_score("plan"), root), "an accepted note means the plan is resubmitted first")
         plan2 = _copy.deepcopy(plan)
         plan2["notes"] = "stake label moved to 0.8s"
@@ -1237,10 +1296,7 @@ def self_test() -> int:
         expect(not r1["pass"] and r1["total"] == 82 and st["round"] == "room", "82 points is under the bar and stays in the room")
         # Two more failing rounds hit the cap, which escalates back and never passes.
         for _ in range(2):
-            for r in ROLES:
-                submit_notes(st, r, dict(empty, agent=r, strict=True, notes=[dict(note)] if r == "critic-craft" else []), root)
-            submit_debate(st, {"moderator": "room-moderator", "director": "director", "decision_log": ["kept"],
-                               "merged": [{"note_ids": ["critic-craft:n1"], "response": "reject", "reason": "the label lands at 0.8s"}]}, root)
+            _look(st, root, note, empty)
             rr = submit_score(st, low, root)
         expect(not rr["pass"] and rr.get("escalated_to") == "plan" and st["round"] == "plan" and st["plan_verdict"] is None,
                "under the cap, the third failing room round of shot notes escalates to replanning")
@@ -1248,10 +1304,7 @@ def self_test() -> int:
         # A story failure goes back to the beats on its first round, not after three debates.
         submit_plan(st, plan, root)
         submit_animatic(st, vid, root=root, checks=fake)
-        for r in ROLES:
-            submit_notes(st, r, dict(empty, agent=r, strict=True, notes=[dict(note)] if r == "critic-craft" else []), root)
-        submit_debate(st, {"moderator": "room-moderator", "director": "director", "decision_log": ["kept"],
-                           "merged": [{"note_ids": ["critic-craft:n1"], "response": "reject", "reason": "0.8s"}]}, root)
+        _look(st, root, note, empty)
         story = _good_score("plan")
         story["items"]["three_metaphors"] = {"pass": False, "evidence": "b2 uses the first metaphor that came"}
         story["items"]["hook_test"] = {"pass": False, "evidence": "the hook names no stake"}
@@ -1259,6 +1312,7 @@ def self_test() -> int:
         rs = submit_score(st, story, root)
         expect(not rs["pass"] and rs.get("escalated_to") == "beats" and st["round"] == "beats",
                "a judge's story failure goes back to the beats on the first round")
+        expect(round_roles(st) == ROLES, "a new story gets the full panel again, because the panel never read it")
         # Second attempt, straight through.
         submit_beats(st, beats, root)
         submit_voice(st, nar, scene_plan.TEST_TAKES, root=root)
@@ -1267,11 +1321,7 @@ def self_test() -> int:
             s_ = load(ed, root)
             submit_plan(s_, plan, root)
             submit_animatic(s_, vid, root=root, checks=fake)
-            for r in ROLES:
-                submit_notes(s_, r, dict(empty, agent=r, notes=[dict(note)] if r == "critic-craft" else []), root)
-            submit_debate(s_, {"moderator": "room-moderator", "director": "director", "decision_log": ["kept"],
-                               "merged": [{"note_ids": ["critic-craft:n1"], "response": "reject",
-                                           "reason": "lands at 0.8s"}]}, root)
+            _look(s_, root, note, empty)
             res = submit_score(s_, _good_score("plan"), root)
             save(s_, root)
             return res
@@ -1359,10 +1409,7 @@ def self_test() -> int:
         s_ = load(ed, root)
         s_.update(round="room", plan_verdict=None, review_round=ROUND_CAPS["velocity"] - 1)
         save(s_, root)
-        for r in ROLES:
-            submit_notes(s_, r, dict(empty, agent=r, notes=[dict(note)] if r == "critic-craft" else []), root)
-        submit_debate(s_, {"moderator": "room-moderator", "director": "director", "decision_log": ["kept"],
-                           "merged": [{"note_ids": ["critic-craft:n1"], "response": "reject", "reason": "0.8s"}]}, root)
+        _look(s_, root, note, empty)
         rp = submit_score(s_, low, root)
         save(s_, root)
         expect(rp.get("released_at_cap") and not rp["pass"] and s_["round"] == "render" and not approved(ed, root),

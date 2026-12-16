@@ -122,13 +122,15 @@ def run_film(tmp: Path, *, judge_fails: bool, cut_fails: bool, preflight_fails: 
         elif r == "animatic":
             dr.submit_animatic(st, vid, root=root, checks=anim)
         elif r == "room":
-            for role in dr.ROLES:
+            roles = dr.round_roles(st)      # the full panel once, then the fact checker alone
+            for role in roles:
                 ns = [dict(fact)] if (role == "fact-checker" and notes_want_revoice) else \
                      ([dict(note)] if role == "critic-craft" else [])
                 errs = dr.submit_notes(st, role, dict(empty, agent=role, strict=True, notes=ns), root)
                 assert not errs, errs
             st["suspicious"] = False
-            merged = [{"note_ids": ["critic-craft:n1"], "response": "reject", "reason": "lands at 0.8s"}]
+            merged = [{"note_ids": ["critic-craft:n1"], "response": "reject", "reason": "lands at 0.8s"}] \
+                if "critic-craft" in roles else []
             if notes_want_revoice:
                 merged.append({"note_ids": ["fact-checker:f1"], "response": "accept", "change": "line 1 rewritten"})
             errs = dr.submit_debate(st, {"moderator": "room-moderator", "director": "director",

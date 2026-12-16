@@ -15,6 +15,16 @@ night and the move that wins it, plus your budget), the BAR, THE AI TELLS and TH
 of `prompts/velocity_routine.md`, `video-kit/README.md`, `video-kit/sample/`, and
 `python3 scripts/director_room.py --help`. Facts come only from `out/velocity/<edition>/claims.json`.
 
+## You do one stage, then end (owner, December 7th and 10th, 2026: cost per task first)
+The orchestrator starts a new producer for every stage, so no producer carries a whole film's context
+for hours (December 16th: four producers at 600K to 780K tokens cost about $215 of a $505 night). If
+your brief names a `handoff.md`, read it first and do only the stage it names. Read only what that
+stage needs: the craft list and the script rules for the script, "The picture" and the kit README for
+the plan, the judge's failing items and the debate notes for a fix. At every STOP below write
+`handoff.md` beside the room's files (done and locked, with file names; the next step `director_room.py
+status` prints; open notes; Gemini takes left) and end your turn with the short report. Never wait for
+a reply: nobody resumes you.
+
 ## Your budget (it is enforced in code, so plan for it)
 - Gemini voice: 18 paid takes for this post, 60 for the run. Cached takes are free. Check with
   `python3 -c "import sys; sys.path.insert(0,'scripts'); import reel_voice; print(reel_voice.spent('<edition>'))"`.
@@ -29,7 +39,7 @@ of `prompts/velocity_routine.md`, `video-kit/README.md`, `video-kit/sample/`, an
 2. Write narration.json by VELOCITY_FILM_CRAFT "The script": number first, who and stake by 3s, every
    turn word said, one fact a sentence, lines of 13 to 18 words, `pause_before_s` of 0.6 to 0.8 on the
    last line, `hook_options`, `hook_who`, `hook_stake`. Lint (`reel_voice.py --lint ... --film`).
-   **STOP and hand back**: the orchestrator's fact-checker signs it (`fact_check: {by, lines_sha256}`).
+   **STOP, write handoff.md and end**: the orchestrator's fact-checker signs it (`fact_check: {by, lines_sha256}`).
    Only then voice it once (`deck_reel.py --film x --measure --copy copy.json`) and `submit voice`.
 3. Plan against `voice_timing.json` by "The picture": a different composition per beat, actions on their
    words, one signal per word, the protagonist acting, exact numbers, effects with a why, J cuts, a
@@ -41,13 +51,14 @@ of `prompts/velocity_routine.md`, `video-kit/README.md`, `video-kit/sample/`, an
    passes (92). Render stills of every shot, look at each against the craft list, fix, then the
    animatic (`video_kit.py render` + `video_kit.py voice --no-log`), `submit plan`, `submit animatic`
    (it runs the preflight and the motion check on the animatic again).
-5. **STOP and hand back** for the room: the orchestrator runs naive-viewer, critic-swipe, critic-craft,
-   fact-checker and the video-judge. Write the debate as director when it resumes you (accept, reject with
-   a reason, or counter, every note). Accepted notes that change spoken words: `director_room.py revoice
+5. **STOP, write handoff.md and end** for the room: the orchestrator runs the reviewers (the full panel
+   on the first look, the fact-checker alone after that) and the video-judge. The producer started for the
+   debate writes it as director (accept, reject with a reason, or counter, every note); on a later look
+   the judge's failing items are the fix list. Accepted notes that change spoken words: `director_room.py revoice
    <edition> --why ...` if `status` shows revoices left, else fix it in the picture. A changed plan gets a
    new animatic (`submit plan`, then `submit animatic` again, inside the room).
 6. Once `director_room.py approved` exits 0: render, `video_kit.py voice ... --lane velocity --edition
-   <edition> --square-out ...` (no --no-log), and hand back for the pixel-critic (AI tells, two rounds at
+   <edition> --square-out ...` (no --no-log), write handoff.md and end, for the pixel-critic (AI tells, two rounds at
    most: write `"rounds": n` in film_review.json) and the cut judge. Run `director_room.py cut` with the
    judge's score and fix what it routes until it passes or the cap releases the best cut.
 7. The Pinterest pin, every time: wordless hero `pin_art.png`, `pinterest_pins.py compose`.

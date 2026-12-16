@@ -395,6 +395,29 @@
     "tests/home_ask.mjs (a real browser: placement, a starter in one press, one tap wanted, an outright failure, a blocked script, a refused pass once and twice)"
    ],
    "test": "test_ask_is_the_focal_point"
+  },
+  {
+   "id": "opus-medium-everywhere",
+   "date": "2026-12-16",
+   "words": "Don't ever run anything on Fable unless I explicitly say so. (December 9th) ... I do want them on Opus 5.5 Medium as like default. (December 16th, withdrawing the December 12th Fable switch: \"I think I said that, but I didn't mean it\")",
+   "basis": "Every agent in .claude/agents names claude-opus-5-5 or inherits the session's Opus 5.5 at medium effort. No Fable, Sonnet or Haiku in this repo's agents unless the owner names one.",
+   "failure": "December 16th, 2026: scout, pixel-critic and upgrade-engineer ran on claude-fable-5-2 (about $26 of the $505 night, roughly twice the Opus price).",
+   "check": [
+    ".claude/agents (frontmatter model)",
+    ".claude/settings.json (effortLevel medium)"
+   ],
+   "test": "test_every_agent_runs_on_opus_medium"
+  },
+  {
+   "id": "review-one-or-two-rounds",
+   "date": "2026-12-10",
+   "words": "At most, you should be hitting three rounds. Ever. And really only one or two. ... You can spend no more than like ten percent of runs on review.",
+   "basis": "The full panel (naive-viewer, critic-swipe, critic-craft, fact-checker) reads a film once per room. Every later look is the fact checker and the judge, with no moderator when nothing is flagged, so a replan or a failing round never pays for the whole panel again. A new story (escalated to its brief or beats) gets the panel again.",
+   "failure": "December 16th, 2026: the deck Reel and three velocity films called the full panel 16 times, every replan and escalation calling all four reviewers again on a film they had read.",
+   "check": [
+    "scripts/director_room.py round_roles, submit_notes and submit_debate (later looks refuse a critic and need no moderator without a flag)"
+   ],
+   "test": "test_review_panel_reads_once"
   }
  ]
 }
