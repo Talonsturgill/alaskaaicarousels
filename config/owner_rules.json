@@ -418,6 +418,17 @@
     "scripts/director_room.py round_roles, submit_notes and submit_debate (later looks refuse a critic and need no moderator without a flag)"
    ],
    "test": "test_review_panel_reads_once"
+  },
+  {
+   "id": "deck-reel-three-rounds",
+   "date": "2026-12-16",
+   "words": "Cap it at three",
+   "basis": "The owner's answer of December 16th, 2026 to whether the deck Reel's review cap should drop from five rounds to three like the velocity films, under his December 10th rule: \"At most, you should be hitting three rounds. Ever. And really only one or two.\"",
+   "failure": "Before December 16th, 2026, the deck Reel's room allowed five review rounds while velocity films stopped at three.",
+   "check": [
+    "scripts/director_room.py ROUND_CAPS and round_cap (the deck lane's third score releases the best cut)"
+   ],
+   "test": "test_deck_reel_three_rounds"
   }
  ]
 }

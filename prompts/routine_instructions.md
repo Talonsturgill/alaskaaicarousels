@@ -90,9 +90,10 @@ agency stories, the weekly roundup, recuts and one-offs.
    transcript against the script and the judge's score of the cut, and routes every failure back to
    the round that owns it (remix, retime, rerender, replan, rebeat). Fix it and cut again. Three
    failing cuts on one plan replan it, and three failing debate rounds rebreak or replan, never
-   polish. Every judge score (the plan's and each cut's) is one review round. At round five the
-   loop stops: a plan still under the bar is released to render, and the first cut scored at or
-   after round five ends it. A cut with no hard fail and 85 points passes; otherwise the room
+   polish. Every judge score (the plan's and each cut's) is one review round. The deck Reel and
+   velocity films stop at round three (owner, December 16th, 2026: "Cap it at three"), every other
+   lane at round five: a plan still under the bar is released to render, and the first cut scored
+   at or after the cap ends it. A cut with no hard fail and 85 points passes; otherwise the room
    releases the film's best-scoring cut with `released_at_cap` (the cut's JSON names it under
    `released`), and that is the file that posts. There is no fail or hold path at the cap.
 5. **No video posts without the verdict.** `upload_post_rest.upload()` and
@@ -182,7 +183,7 @@ work "that other people can't just easily go over to Claude and say, hey, do thi
    report.
 5. A fail re-renders and never posts. Fix the cause (re-time the scenes, rebuild the film with
    things that move, re-voice a line) and render again, through the edit loop, until it passes the
-   same day or the five-round cap releases the best cut (THE DIRECTOR'S ROOM item 4). Never loosen a threshold to get a video out. The fallback the helper allows
+   same day or the round cap (three for the deck Reel and velocity, five otherwise) releases the best cut (THE DIRECTOR'S ROOM item 4). Never loosen a threshold to get a video out. The fallback the helper allows
    (`"fallback": "render_failed"`) is only for a renderer or a voice that cannot run at all, never
    for a cut that scored low.
 
