@@ -729,6 +729,10 @@ def selftest() -> int:
     # THE GEMINI BUDGET: paid takes are counted per post and per run and refused past the caps.
     global budget_path
     real_budget = budget_path
+    # Pin the run id: with no RUN_ID file (a CI checkout) run_id() mints one per second, so the
+    # 18 charges could straddle a second and land under two runs, failing the cap test by timing.
+    saved_rid = os.environ.get("PAID_RUN_ID")
+    os.environ["PAID_RUN_ID"] = "selftest-budget"
     with tempfile.TemporaryDirectory() as bd:
         budget_path = lambda: Path(bd) / "voice_budget.json"
         try:
@@ -744,6 +748,10 @@ def selftest() -> int:
                             f"Gemini takes are capped at {TAKES_PER_POST} a post and {TAKES_PER_RUN} a run"))
         finally:
             budget_path = real_budget
+            if saved_rid is None:
+                os.environ.pop("PAID_RUN_ID", None)
+            else:
+                os.environ["PAID_RUN_ID"] = saved_rid
     for ok, line in results:
         print(f"  {'ok' if ok else 'FAIL'}   {line}")
     good = all(ok for ok, _ in results)
