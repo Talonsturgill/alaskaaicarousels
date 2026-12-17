@@ -67,12 +67,13 @@ SOURCE_REASON = (
 # video-judge read the same cuts 56, 57 and 81; MACHINE_QUEUE 2026-12-16). Without a judge's score,
 # `director_room.py cut` records the cut as unjudged and the round cap still releases the best cut, so
 # refusing this never stops a film.
-SCORE_PATH = re.compile(r"(?:^|/)(?:cut_score[\w-]*|score_[\w-]*|[\w-]*judge[\w-]*)\.json$")
+# The AI tells review is the judge's too (owner, December 17th, 2026: the judge alone reviews a velocity cut).
+SCORE_PATH = re.compile(r"(?:^|/)(?:cut_score[\w-]*|score_[\w-]*|[\w-]*judge[\w-]*|film_review[\w-]*)\.json$")
 JUDGE_KEY = re.compile(r"""["']judge["']\s*:""")
 WRITES_FILE = re.compile(r"json\.dump|write_text|\btee\b|>\s*['\"]?[\w./$-]+\.json")
 
 SCORE_REASON = (
-    "Only the video-judge writes a score, and only the orchestrator starts it. A producer never writes "
+    "Only the video-judge writes a score or film_review.json, and only the orchestrator starts it. A producer never writes "
     "or edits a judge's file. If no judge has scored this cut, run `director_room.py cut` without "
     "--score: the cut is recorded as unjudged and the round cap releases the best cut. Then write "
     "handoff.md and end, so the orchestrator can start the judge."
@@ -183,7 +184,7 @@ def decide(event):
         command = inp.get("command") or ""
         if JUDGE_KEY.search(command) and WRITES_FILE.search(command):
             return SCORE_REASON
-        if re.search(r"(?:>|\bcp\b[^|;&]*|\bmv\b[^|;&]*)\s*['\"]?[\w./$-]*(?:cut_score|/score_)[\w-]*\.json", command):
+        if re.search(r"(?:>|\bcp\b[^|;&]*|\bmv\b[^|;&]*)\s*['\"]?[\w./$-]*(?:cut_score|/score_|film_review)[\w-]*\.json", command):
             return SCORE_REASON
         if reads_source(command):
             return SOURCE_REASON
@@ -249,6 +250,8 @@ def self_test():
         ("producer refused the whole routine", ev("Bash", {"command": "sed -n 1,400p prompts/routine_instructions.md"}), SOURCE_REASON),
         ("producer refused writing a cut score", ev("Write", {"file_path": "/w/out/velocity/e/cut_score.json", "content": "{}"}), SCORE_REASON),
         ("producer refused a judge key in any file", ev("Write", {"file_path": "/w/out/velocity/e/x.json", "content": '{"judge": "video-judge", "items": {}}'}), SCORE_REASON),
+        ("producer refused writing the AI tells review", ev("Write", {"file_path": "/w/out/velocity/e/film_review.json", "content": '{"checks": {}}'}), SCORE_REASON),
+        ("the judge may write the AI tells review", ev("Write", {"file_path": "/w/out/velocity/e/film_review.json", "content": '{"checks": {}}'}, agent="video-judge"), None),
         ("producer refused editing a judge file", ev("Edit", {"file_path": "/w/out/velocity/e/judge_cut_1.json", "old_string": "false", "new_string": "true"}), SCORE_REASON),
         ("producer refused a score by heredoc", ev("Bash", {"command": "cat > out/velocity/e/cut_score.json <<'EOF'\n{\"judge\": \"video-judge\"}\nEOF"}), SCORE_REASON),
         ("producer refused a score by python", ev("Bash", {"command": "python3 -c \"import json; json.dump({'judge':'video-judge'}, open('s.json','w'))\""}), SCORE_REASON),

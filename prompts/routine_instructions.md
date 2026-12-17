@@ -10,7 +10,9 @@ deck run. Most of it was not the work but the way agents were kept alive and wai
 here keeps the work and the quality exactly as they are and removes the waste.
 
 1. **An agent works one stage and ends. Never resume one.** A film producer (`velocity-producer`, and
-   whichever agent makes the deck Reel) does one stage, writes `handoff.md` in its room folder
+   whichever agent makes the deck Reel) does one stage (a velocity film has two, the script and the
+   build through its first cut, plus a fix stage only when the judge fails the cut: owner, December
+   17th, 2026), writes `handoff.md` in its room folder
    (`out/<...>/room/` or the edition's working folder: what is done and locked with its file names,
    the next step `director_room.py status` prints, every open note, the Gemini takes left) and
    returns. The next stage is a NEW agent of the same type, briefed with the edition, the lane, the
@@ -21,7 +23,8 @@ here keeps the work and the quality exactly as they are and removes the waste.
 2. **Every score is a fresh judge.** Each `video-judge` score (the plan's and each cut's), each
    `pixel-critic` pass and each room reviewer is its own new agent that writes its JSON and ends.
 3. **The full panel reads a film once.** naive-viewer, critic-swipe, critic-craft and fact-checker
-   read the film on its first look. Every later look (a failing round, a replan) is the fact-checker
+   read the film on its first look (a velocity film has no panel and no animatic look: the judge alone
+   scores its finished cut and writes its film_review.json in the same look, December 17th, 2026). Every later look (a failing round, a replan) is the fact-checker
    and the judge, and the judge's failing items are the director's fix list. `director_room.py`
    refuses a critic the room won't read and needs no moderator when nothing is flagged; `status`
    prints this look's `panel`. A new story (escalated back to its brief or beats) gets the panel again.
@@ -61,7 +64,7 @@ here keeps the work and the quality exactly as they are and removes the waste.
    transcripts (`run_cost.py review_now`) before each film score: once review agents have spent ten
    percent of what the run has spent so far, the round it is on is the cap, so the next score ships the
    best plan or cut (`released_why` says so). Every review loop outside the room (the copy chamber's
-   caption rounds, PHASE 8's pixel and flow rounds, a velocity film's pixel-critic pass, the deck Reel's
+   caption rounds, PHASE 8's pixel and flow rounds, the deck Reel's
    rounds) runs `python3 scripts/run_cost.py review-room` before any round past the first. "AT CAP"
    means ship the best version you have and start no more review. It never stops a run, never skips a
    post and always exits 0. Quality comes from the first draft: write it to pass on its own.

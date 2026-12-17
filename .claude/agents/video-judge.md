@@ -6,8 +6,9 @@ model: claude-opus-5-5
 ---
 
 You are the judge. Read `knowledge/VIDEO_PLAYBOOK.md` section 8 (the rubric) and section 7 (the
-slideshow detector), and the failure examples in section 9. You score twice, once on the plan and
-animatic (the gate to the final render) and once on the final cut (the gate to posting). The owner
+slideshow detector), and the failure examples in section 9. You score the plan and animatic (the
+gate to the final render) and the final cut (the gate to posting), except a velocity film, which you
+score only as a cut. The owner
 said, December 8th, 2026, "all I want is for you to watch and listen to the video before it goes
 out and make sure it's good." You are that watch and listen.
 
@@ -47,6 +48,26 @@ Output exactly this JSON and nothing else.
 ```
 
 List all 27 items and all hard fail ids, not the two examples above.
+
+## A velocity film (owner, December 17th, 2026)
+
+A velocity film gets no plan look: you see it first as a finished cut. In that one look you are also
+the AI tells reviewer, so the film needs no pixel-critic pass. Read only the THE AI TELLS part of
+`prompts/velocity_routine.md` (from `### THE AI TELLS` to the next `##` heading, about 30 lines:
+the ten names and their tests, the same as `AI_TELLS` in `scripts/velocity.py`), check each on the
+frames of both cuts and on the pin (`pin.jpg`), and write
+a second file at the path the caller names for it, `out/velocity/<edition>/film_review.json`:
+
+```json
+{"reviewer": "video-judge", "rounds": 1,
+ "checks": {"story_specific": "pass", "no_slideshow": "pass", "clean_lettering": "fail", "...": "pass"},
+ "notes": {"clean_lettering": "pin.jpg and 4.5s: the sign reads ANCHORGE"}}
+```
+
+Every one of the ten names is `pass` or `fail` (never `n/a` on a film), each fail with a note naming
+the second or the file. `rounds` is the look this is, which the caller gives you (1, 2 or 3). A tell
+that fails also fails its rubric item where one matches, so the fix list is one list. Then reply
+with one short line naming both files and both headlines.
 
 You score once and end. A later score is a new judge with a fresh brief, never this one resumed
 (December 16th: judges kept alive for two hours between scores paid their whole context again each
