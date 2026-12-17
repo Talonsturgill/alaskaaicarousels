@@ -1,0 +1,1 @@
+systems-illustrator: THE DEVICE, EXPLODED (exploded generic phone, akthree PBR, LAB GRAPHITE palette, Fraunces+Manrope+JetBrains Mono, hook THE VERDICT AND THE CODE). Full text in session transcript; synthesized into storyboard.md.

@@ -4,14 +4,14 @@
  "effort": "medium",
  "date_note": "UTC 2026-12-17 06:02; Anchorage date 2026-12-16 CLEAR",
  "phases": {
-  "wake": "pending",
-  "craft_refresh": "pending",
-  "research": "pending",
-  "claims": "pending",
-  "docket": "pending",
-  "gas_watch": "pending",
-  "selection": "pending",
-  "directors_room": "pending",
+  "wake": "done",
+  "craft_refresh": "skipped: no searches spent, scouts given the budget; nothing written to FIELD_NOTES",
+  "research": "done",
+  "claims": "done",
+  "docket": "done",
+  "gas_watch": "done",
+  "selection": "done",
+  "directors_room": "done",
   "copy": "pending",
   "art_build": "pending",
   "pixel_review": "pending",
@@ -22,5 +22,11 @@
   "upgrade": "pending",
   "gmail": "pending",
   "retro": "pending"
+ },
+ "artifacts": {
+  "plan": "out/2026-12-16/plan.md",
+  "claims": "out/2026-12-16/claims.json",
+  "selection": "out/2026-12-16/selection.md",
+  "storyboard": "out/2026-12-16/storyboard.md"
  }
 }

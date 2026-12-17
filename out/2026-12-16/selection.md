@@ -15,6 +15,15 @@ SOMBER STORY. Child victim. voice_mode gets --somber. No victim detail beyond wh
 needs, no imagery of children, the deck is about law and the tool, not the crime. Sources: KTUU
 December 16th (sentence), DOJ June 24th plea release (plea terms and the AI method), BASIS for HB 47.
 
+## Reframe after claims (fact-checker C26, showrunner C27 to C34)
+HB 47 is NOT the state's answer. HB 239 (Chapter 9 SLA 26, signed June 18th, in force July 1st, 2026)
+wrote two new crimes into AS 11.61, distribution of generated obscene child sexual abuse material
+(class B felony, class A on a repeat) and possession (class C), "regardless of whether an actual
+child was used". The deck: a federal court gave 15 years for AI-altered abuse images made from
+ordinary photos; since July 1st Alaska's own code names the generated material as its own crime.
+Never say the federal case was charged under or would fall under HB 239 (its conduct predates it).
+HB 47 stays a footnote at most.
+
 ## Ranking (scripts/beat_weight.py rank)
 - jber-ai-csam-sentence-hb47 7.9 can_lead (public_safety follows lift 0.87, -0.10)
 - fnsb-ordinance-2026-42-introduction 6.766 (energy_data_centers 1.97, +0.77)
