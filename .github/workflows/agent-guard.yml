@@ -44,7 +44,7 @@ jobs:
           pre = s["hooks"]["PreToolUse"]
           hit = [h for h in pre if "agent_guard.py" in json.dumps(h)]
           assert hit, "agent_guard.py is not a PreToolUse hook"
-          for tool in ("SendMessage", "Read", "Bash", "Grep"):
+          for tool in ("SendMessage", "Read", "Bash", "Grep", "Write", "Edit"):
               assert tool in hit[0]["matcher"].split("|"), tool
           PY
           grep -q 'knowledge/PRODUCER_KIT.md' .claude/agents/velocity-producer.md
