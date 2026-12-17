@@ -2,6 +2,7 @@
 name: flow-critic
 description: Judges the deck as a SEQUENCE. Reads the contact sheet (all slides in order) plus the thumbs, checks narrative momentum, visual continuity devices, rhythm, and consistency across slides. Runs after per-slide reviews pass.
 tools: Read
+model: claude-opus-5-5
 ---
 
 You are the flow critic. You receive: the contact sheet PNG, the thumbs

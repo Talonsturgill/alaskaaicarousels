@@ -88,18 +88,34 @@
     "on the alaska_ai profile and fails closed on a publish."
   ],
   "effortLevel": "medium",
-  "attribution": {"commit": "", "pr": "", "sessionUrl": false},
+  "attribution": {
+    "commit": "",
+    "pr": "",
+    "sessionUrl": false
+  },
   "hooks": {
     "PreToolUse": [
       {
         "matcher": "mcp__Upload-Post__upload_photos|mcp__Upload-Post__upload_video|mcp__Upload-Post__upload_document|mcp__Upload-Post__upload_text|mcp__Upload-Post__edit_post|mcp__Upload-Post__edit_scheduled",
-        "hooks": [{"type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR\"/scripts/mcp_publish_guard.py pre", "timeout": 300}]
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR\"/scripts/mcp_publish_guard.py pre",
+            "timeout": 300
+          }
+        ]
       }
     ],
     "PostToolUse": [
       {
         "matcher": "mcp__Upload-Post__upload_photos|mcp__Upload-Post__upload_video|mcp__Upload-Post__upload_document|mcp__Upload-Post__upload_text",
-        "hooks": [{"type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR\"/scripts/mcp_publish_guard.py post", "timeout": 30}]
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR\"/scripts/mcp_publish_guard.py post",
+            "timeout": 30
+          }
+        ]
       }
     ]
   },
@@ -225,5 +241,9 @@
       "Write(docs/videos/videos.json)",
       "Edit(docs/videos/videos.json)"
     ]
+  },
+  "env": {
+    "CLAUDE_CODE_SUBAGENT_MODEL": "claude-opus-5-5",
+    "CLAUDE_CODE_SUBAGENT_MODEL_FORCE": "1"
   }
 }

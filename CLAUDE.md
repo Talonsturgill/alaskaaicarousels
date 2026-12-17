@@ -1,6 +1,14 @@
 # Alaska.Ai — LinkedIn Carousel (daily routine)
 
 
+## Model lock (owner, December 9th, 16th and 17th, 2026)
+
+Every session, agent and subagent runs on Opus 5.5 (`claude-opus-5-5`) at medium effort, never
+Fable, Sonnet or Haiku unless the owner names one himself. No run and no pull request may change a
+model setting: an agent's `model:` line, the `env` model keys or `effortLevel` in
+`.claude/settings.json`, or the routine's own model. `scripts/model_guard.py` runs first in every
+run and puts anything that moved back, and the `model-lock` workflow fails any change that breaks it.
+
 ## Director's room and the edit loop (owner, December 8th, 2026, in force December 9th)
 
 Owner, by voice. "actual... producers and directors room where it actually gets planned out. Step
