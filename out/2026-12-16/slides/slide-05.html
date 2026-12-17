@@ -41,7 +41,7 @@ window.renderReady = new Promise(async function (resolve) {
   var L = { x: 120, y: 400, w: 840, h: 440 }, lift = 40;
   AKV.table(cx, { slide: 5, pools: [{ x: 120, y: 520, w: 840, h: 600, pad: 40 }] });
   // no sheet: the pool alone, brighter at its core, its edge soft, the clause still inside it
-  AKV.pool(cx, L, { lift: lift, throw: 240, alpha: 0.42, edge: 40, inkEls: [document.getElementById('g')], inkAlpha: 0.7, inkBlur: 4 });
+  AKV.pool(cx, L, { lift: lift, throw: 240, alpha: 0.42, edge: 72, inkEls: [document.getElementById('g')], inkAlpha: 0.7, inkBlur: 4 });
   var v = AKV.shadowVec(lift); v.dy += 240;
   var core = cx.createRadialGradient(L.x + v.dx + L.w / 2, L.y + v.dy + L.h * 0.4, 40, L.x + v.dx + L.w / 2, L.y + v.dy + L.h * 0.4, L.w * 0.7);
   core.addColorStop(0, 'rgba(150,166,178,0.18)'); core.addColorStop(1, 'rgba(96,110,122,0)');

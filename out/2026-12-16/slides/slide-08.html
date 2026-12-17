@@ -22,7 +22,7 @@ body{background:#03060A;position:relative;font-family:"Manrope",sans-serif}
 .mono{font-family:"JetBrains Mono";font-weight:400}
 .off{color:#DDE3E7}
 .q{left:120px;top:300px;width:640px;font-size:60px;line-height:1.12}
-.at{left:122px;top:700px;font-size:24px;letter-spacing:.07em;color:#3D4852}
+.at{left:122px;top:560px;font-size:24px;letter-spacing:.07em;color:#3D4852}
 .body{left:82px;top:960px;width:900px;font-size:31px;line-height:1.38}
 .seat{left:82px;top:1128px;font-size:24px;letter-spacing:.05em}
 </style></head>
@@ -79,7 +79,6 @@ window.renderReady = new Promise(async function (resolve) {
   // the shadow the curl throws back onto the sheet along the fold
   cx.save(); cx.beginPath(); AKV.leafPath(cx, L); cx.clip(); cx.filter = AKV.blurPx(cx, 10);
   cx.strokeStyle = 'rgba(14,19,24,0.35)'; cx.lineWidth = 18; cx.beginPath(); cx.moveTo(fx - 12, fy - 4); cx.quadraticCurveTo(fx + cs * 0.5 - 14, fy - cs * 0.5 - 6, fx + cs - 8, fy - cs - 6); cx.stroke(); cx.restore();
-  cx.strokeStyle = 'rgba(14,19,24,0.35)'; cx.lineWidth = 1; cx.stroke();
   cx.restore();
   // the seat row, 40 ticks: 39 solid and 1 open for the excused member, drawn from the array
   var pts = []; for (var i = 0; i < 40; i++) pts.push([88 + i * 22, 1200]);

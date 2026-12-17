@@ -1,0 +1,92 @@
+{
+ "producer": "producer-stage1",
+ "proposition": "Two Alaska House members say a shopper's own personal data should not set the price they pay, and they plan legislation on it in the coming session.",
+ "viewer": "An Alaskan scrolling LinkedIn who shops online and in town and has never heard the term surveillance pricing.",
+ "payoff_frame": "Two Alaska House seats, District 14 and District 16, beside a calendar marked the coming session and two concerns on a desk, held 2.5 seconds, then settling back into the opening checkout frame.",
+ "target_runtime_s": 32,
+ "mandatories": [
+  "Never say a bill was filed, introduced or prefiled",
+  "Never call them Anchorage legislators or name a party",
+  "Never put AI inside the quoted list in C06; the AI line is C11 in their own words",
+  "Never name which other communities",
+  "The op-ed is an opinion piece, framed as what they wrote"
+ ],
+ "claims": [
+  {
+   "id": "C01",
+   "text": "Alyse Galvin represents House District 14 in the Alaska House of Representatives.",
+   "source_url": "https://www.adn.com/opinions/2026/12/16/opinion-alaskans-deserve-the-benefits-of-new-technology-while-upholding-our-right-to-privacy/",
+   "quote": "Alyse Galvin represents House District 14 and"
+  },
+  {
+   "id": "C02",
+   "text": "Carolyn Hall represents House District 16 in the Alaska House of Representatives.",
+   "source_url": "https://www.adn.com/opinions/2026/12/16/opinion-alaskans-deserve-the-benefits-of-new-technology-while-upholding-our-right-to-privacy/",
+   "quote": "Carolyn Hall represents House District 16 in the Alaska House of Representatives."
+  },
+  {
+   "id": "C03",
+   "text": "Galvin and Hall published an opinion piece in the Anchorage Daily News on December 16th titled Alaskans deserve the benefits of new technology while upholding our right to privacy.",
+   "source_url": "https://www.adn.com/opinions/2026/12/16/opinion-alaskans-deserve-the-benefits-of-new-technology-while-upholding-our-right-to-privacy/",
+   "quote": "Opinion: Alaskans deserve the benefits of new technology while upholding our right to privacy"
+  },
+  {
+   "id": "C04",
+   "text": "Galvin and Hall say they will work to advance legislation in the coming session.",
+   "source_url": "https://www.adn.com/opinions/2026/12/16/opinion-alaskans-deserve-the-benefits-of-new-technology-while-upholding-our-right-to-privacy/",
+   "quote": "In the coming session, we will work to advance legislation"
+  },
+  {
+   "id": "C05",
+   "text": "The legislation they describe addresses two distinct concerns.",
+   "source_url": "https://www.adn.com/opinions/2026/12/16/opinion-alaskans-deserve-the-benefits-of-new-technology-while-upholding-our-right-to-privacy/",
+   "quote": "we will work to advance legislation that addresses two distinct concerns"
+  },
+  {
+   "id": "C06",
+   "text": "The lawmakers say a business should not use a shopper's browsing history, location, purchases or a guess about how urgently they need something.",
+   "source_url": "https://www.adn.com/opinions/2026/12/16/opinion-alaskans-deserve-the-benefits-of-new-technology-while-upholding-our-right-to-privacy/",
+   "quote": "A business should not use your browsing history, location, purchases or a guess about how urgently you need something"
+  },
+  {
+   "id": "C07",
+   "text": "The lawmakers say a shopper should be able to get an advertised sale price without handing over personal information.",
+   "source_url": "https://www.adn.com/opinions/2026/12/16/opinion-alaskans-deserve-the-benefits-of-new-technology-while-upholding-our-right-to-privacy/",
+   "quote": "If a store advertises a sale, you should be able to get the sale price without handing over personal information"
+  },
+  {
+   "id": "C08",
+   "text": "The lawmakers distinguish real cost increases after an emergency from raising the price of essentials because families have nowhere else to go.",
+   "source_url": "https://www.adn.com/opinions/2026/12/16/opinion-alaskans-deserve-the-benefits-of-new-technology-while-upholding-our-right-to-privacy/",
+   "quote": "That's different from raising the price of essentials simply because families have nowhere else to go."
+  },
+  {
+   "id": "C09",
+   "text": "The op-ed calls the practice of pricing by personal data surveillance pricing and says other communities are tackling it.",
+   "source_url": "https://www.adn.com/opinions/2026/12/16/opinion-alaskans-deserve-the-benefits-of-new-technology-while-upholding-our-right-to-privacy/",
+   "quote": "Other communities are tackling this practice, known as surveillance pricing."
+  },
+  {
+   "id": "C11",
+   "text": "The lawmakers write that they see both promise and cause for concern in artificial intelligence.",
+   "source_url": "https://www.adn.com/opinions/2026/12/16/opinion-alaskans-deserve-the-benefits-of-new-technology-while-upholding-our-right-to-privacy/",
+   "quote": "Like many Alaskans, we see both promise and cause for concern in artificial intelligence."
+  }
+ ],
+ "fact_check": {
+  "by": "fact-checker (orchestrator, claims.json 2026-12-16)",
+  "signed": [
+   "C01",
+   "C02",
+   "C03",
+   "C04",
+   "C05",
+   "C06",
+   "C07",
+   "C08",
+   "C09",
+   "C11"
+  ],
+  "open_flags": []
+ }
+}

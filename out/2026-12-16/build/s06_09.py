@@ -34,7 +34,7 @@ script='''  var L = { x: 96, y: 200, w: 888, h: 920 }, lift = 40;
 def X(y, m, d=1): return 100 + 18 * ((y - 2022) * 12 + (m - 12) + (d - 1) / 30.0)
 CASE = [("DECEMBER 2022", "AI TOOLS", X(2022,12), "A", "left"), ("AUGUST 2023", "TO ALASKA", X(2023,8), "B", "left"),
         ("AUGUST 2024", "ARRESTED AT JBER", X(2024,8), "A", "left"), ("DECEMBER 16TH", "SENTENCE REPORTED", X(2026,12,16), "B", "right")]
-LAW = [("JUNE 18TH, HB 239 CHAPTERED", X(2026,6,18), 952), ("JULY 1ST, IN FORCE", X(2026,7,1), 990)]
+LAW = [("JUNE 18TH, HB 239 CHAPTERED", X(2026,6,18), 864), ("JULY 1ST, IN FORCE", X(2026,7,1), 898)]
 marks = [{"at": round(x,1), "means": (d + " " + e).lower()} for d, e, x, _, _ in CASE] + [{"at": round(x,1), "means": l.lower()} for l, x, _ in LAW]
 for k in range(1, 49, 12):
     marks.append({"at": round(100 + 18 * k, 1), "means": "january %d" % (2022 + (11 + k) // 12)})
@@ -45,7 +45,7 @@ for i, (d, e, x, tier, al) in enumerate(CASE):
     pos = ("left:%dpx" % int(x)) if al == "left" else ("right:%dpx" % (1080 - int(x) - 2))
     labs += '<div class="t mono lab" id="c%d" style="%s;top:%dpx;text-align:%s">%s<br>%s</div>' % (i, pos, TIER[tier], al, d, e)
 for i, (l, x, y) in enumerate(LAW):
-    labs += '<div class="t mono lab law" id="w%d" style="right:80px;top:%dpx;text-align:right">%s</div>' % (i, y, l)
+    labs += '<div class="t mono lab law" id="w%d" style="right:236px;top:%dpx;text-align:right">%s</div>' % (i, y, l)
 js = json.dumps([[d + " " + e, round(x,1)] for d, e, x, _, _ in CASE]); jl = json.dumps([[l, round(x,1)] for l, x, _ in LAW])
 write(7, "TWO CLOCKS. The leaf as a timeline strip at lift 12 at 18 px a month; the statute is its own short strip that starts in June.",
 bodyattrs=" data-scale='%s'" % json.dumps(scale, separators=(',',':')),
@@ -55,7 +55,7 @@ css='''#h{left:80px;top:170px;font-size:84px;line-height:1;color:#F4F8FF}
 .cap{font-size:20px;letter-spacing:.08em;color:#7F8B95}
 .body{left:82px;top:1110px;width:900px;font-size:32px;line-height:1.36}''',
 html='''<div class="t fr" id="h">Two clocks.</div>
-<div class="t mono cap" data-decorative style="left:82px;top:500px">THE CASE</div><div class="t mono cap" data-decorative style="right:80px;top:916px">THE STATUTE</div>
+<div class="t mono cap" data-decorative style="left:82px;top:500px">THE CASE</div><div class="t mono cap" data-decorative style="right:236px;top:938px">THE STATUTE</div>
 ''' + labs + '''
 <div class="t body off" id="b">He was arrested in August 2024. Alaska's statute took effect July 1st. His sentence is federal.</div>''',
 script='''  var L = { x: 80, y: 760, w: 920, h: 80 }, lift = 12;
@@ -70,14 +70,14 @@ script='''  var L = { x: 80, y: 760, w: 920, h: 80 }, lift = 12;
   CASE.forEach(function (e) { cx.beginPath(); cx.moveTo(e[1], 762); cx.lineTo(e[1], 800); cx.stroke(); });
   // the statute's own clock: a second, short strip that only starts in June
   var S = { x: LAW[0][1] - 6, y: 876, w: 982 - LAW[0][1] + 18, h: 34 };
-  AKV.shadow(cx, S, { lift: 6 }); AKV.leaf(cx, S, { seed: 20261216 + 70, fibres: 60 });
+  AKV.shadow(cx, S, { lift: 6 }); AKV.leaf(cx, S, { seed: 20261216 + 70, fibres: 60, lobe: false });
   cx.strokeStyle = '#3D4852'; cx.lineWidth = 2;
   LAW.forEach(function (e) { cx.beginPath(); cx.moveTo(e[1], 876); cx.lineTo(e[1], 910); cx.stroke(); });
   var leaders = [];
   CASE.forEach(function (e, i) { var b = document.getElementById('c' + i).getBoundingClientRect();
     leaders.push({ target: e[0].toLowerCase(), at: [e[1], 760], from: [e[1], b.bottom + 2], label: e[0].split(' ').slice(0, 2).join(' ') }); });
   LAW.forEach(function (e, i) { var b = document.getElementById('w' + i).getBoundingClientRect();
-    leaders.push({ target: e[0].toLowerCase(), at: [e[1], 912], from: [e[1], b.top - 2], label: e[0] }); });
+    var ly = b.top + b.height / 2; leaders.push({ target: e[0].toLowerCase(), at: [e[1], Math.min(906, Math.max(880, ly))], from: [b.right + 4, ly], label: e[0] }); });
   cx.strokeStyle = 'rgba(221,227,231,0.6)'; cx.lineWidth = 1;
   leaders.forEach(function (d) { cx.beginPath(); cx.moveTo(d.from[0], d.from[1]); cx.lineTo(d.at[0], d.at[1]); cx.stroke(); d.to = d.at; });
   window.__akLeaders = leaders;
@@ -85,7 +85,7 @@ script='''  var L = { x: 80, y: 760, w: 920, h: 80 }, lift = 12;
 # ---------- 08 the tool
 write(8, "THE TOOL. The leaf's lower right corner curls off the glass; a 40 tick seat row lies under it.",
 css='''.q{left:120px;top:300px;width:640px;font-size:60px;line-height:1.12}
-.at{left:122px;top:700px;font-size:24px;letter-spacing:.07em;color:#3D4852}
+.at{left:122px;top:560px;font-size:24px;letter-spacing:.07em;color:#3D4852}
 .body{left:82px;top:960px;width:900px;font-size:31px;line-height:1.38}
 .seat{left:82px;top:1128px;font-size:24px;letter-spacing:.05em}''',
 html='''<div class="t fr q ink" id="q">"Powerful technology<br>like this can also<br>be used for powerful evil."</div>
@@ -113,7 +113,6 @@ script='''  var L = { x: 80, y: 220, w: 1080, h: 680, curl: { size: 300 } }, lif
   // the shadow the curl throws back onto the sheet along the fold
   cx.save(); cx.beginPath(); AKV.leafPath(cx, L); cx.clip(); cx.filter = AKV.blurPx(cx, 10);
   cx.strokeStyle = 'rgba(14,19,24,0.35)'; cx.lineWidth = 18; cx.beginPath(); cx.moveTo(fx - 12, fy - 4); cx.quadraticCurveTo(fx + cs * 0.5 - 14, fy - cs * 0.5 - 6, fx + cs - 8, fy - cs - 6); cx.stroke(); cx.restore();
-  cx.strokeStyle = 'rgba(14,19,24,0.35)'; cx.lineWidth = 1; cx.stroke();
   cx.restore();
   // the seat row, 40 ticks: 39 solid and 1 open for the excused member, drawn from the array
   var pts = []; for (var i = 0; i < 40; i++) pts.push([88 + i * 22, 1200]);

@@ -32,8 +32,8 @@ body{background:#03060A;position:relative;font-family:"Manrope",sans-serif}
 <div class="grain" id="grain"></div>
 <div class="t ctr" data-decorative><b>07</b> / 09</div>
 <div class="t fr" id="h">Two clocks.</div>
-<div class="t mono cap" data-decorative style="left:82px;top:500px">THE CASE</div><div class="t mono cap" data-decorative style="right:80px;top:916px">THE STATUTE</div>
-<div class="t mono lab" id="c0" style="left:100px;top:566px;text-align:left">DECEMBER 2022<br>AI TOOLS</div><div class="t mono lab" id="c1" style="left:244px;top:650px;text-align:left">AUGUST 2023<br>TO ALASKA</div><div class="t mono lab" id="c2" style="left:460px;top:566px;text-align:left">AUGUST 2024<br>ARRESTED AT JBER</div><div class="t mono lab" id="c3" style="right:105px;top:650px;text-align:right">DECEMBER 16TH<br>SENTENCE REPORTED</div><div class="t mono lab law" id="w0" style="right:80px;top:952px;text-align:right">JUNE 18TH, HB 239 CHAPTERED</div><div class="t mono lab law" id="w1" style="right:80px;top:990px;text-align:right">JULY 1ST, IN FORCE</div>
+<div class="t mono cap" data-decorative style="left:82px;top:500px">THE CASE</div><div class="t mono cap" data-decorative style="right:236px;top:938px">THE STATUTE</div>
+<div class="t mono lab" id="c0" style="left:100px;top:566px;text-align:left">DECEMBER 2022<br>AI TOOLS</div><div class="t mono lab" id="c1" style="left:244px;top:650px;text-align:left">AUGUST 2023<br>TO ALASKA</div><div class="t mono lab" id="c2" style="left:460px;top:566px;text-align:left">AUGUST 2024<br>ARRESTED AT JBER</div><div class="t mono lab" id="c3" style="right:105px;top:650px;text-align:right">DECEMBER 16TH<br>SENTENCE REPORTED</div><div class="t mono lab law" id="w0" style="right:236px;top:864px;text-align:right">JUNE 18TH, HB 239 CHAPTERED</div><div class="t mono lab law" id="w1" style="right:236px;top:898px;text-align:right">JULY 1ST, IN FORCE</div>
 <div class="t body off" id="b">He was arrested in August 2024. Alaska's statute took effect July 1st. His sentence is federal.</div>
 <div class="t site" data-decorative>alaskaaihq.com</div>
 <script>
@@ -72,14 +72,14 @@ window.renderReady = new Promise(async function (resolve) {
   CASE.forEach(function (e) { cx.beginPath(); cx.moveTo(e[1], 762); cx.lineTo(e[1], 800); cx.stroke(); });
   // the statute's own clock: a second, short strip that only starts in June
   var S = { x: LAW[0][1] - 6, y: 876, w: 982 - LAW[0][1] + 18, h: 34 };
-  AKV.shadow(cx, S, { lift: 6 }); AKV.leaf(cx, S, { seed: 20261216 + 70, fibres: 60 });
+  AKV.shadow(cx, S, { lift: 6 }); AKV.leaf(cx, S, { seed: 20261216 + 70, fibres: 60, lobe: false });
   cx.strokeStyle = '#3D4852'; cx.lineWidth = 2;
   LAW.forEach(function (e) { cx.beginPath(); cx.moveTo(e[1], 876); cx.lineTo(e[1], 910); cx.stroke(); });
   var leaders = [];
   CASE.forEach(function (e, i) { var b = document.getElementById('c' + i).getBoundingClientRect();
     leaders.push({ target: e[0].toLowerCase(), at: [e[1], 760], from: [e[1], b.bottom + 2], label: e[0].split(' ').slice(0, 2).join(' ') }); });
   LAW.forEach(function (e, i) { var b = document.getElementById('w' + i).getBoundingClientRect();
-    leaders.push({ target: e[0].toLowerCase(), at: [e[1], 912], from: [e[1], b.top - 2], label: e[0] }); });
+    var ly = b.top + b.height / 2; leaders.push({ target: e[0].toLowerCase(), at: [e[1], Math.min(906, Math.max(880, ly))], from: [b.right + 4, ly], label: e[0] }); });
   cx.strokeStyle = 'rgba(221,227,231,0.6)'; cx.lineWidth = 1;
   leaders.forEach(function (d) { cx.beginPath(); cx.moveTo(d.from[0], d.from[1]); cx.lineTo(d.at[0], d.at[1]); cx.stroke(); d.to = d.at; });
   window.__akLeaders = leaders;

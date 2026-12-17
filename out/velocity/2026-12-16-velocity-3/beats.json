@@ -1,0 +1,64 @@
+{
+ "payoff_frame": "A parent's hand and a school's hand each flip a clearly labelled Gemini switch to off on a child's Search screen, which settles back to the opening frame, with 'in the coming months, Google says' in small type.",
+ "beats": [
+  {
+   "n": 1,
+   "summary": "A one billion dollar FTC order gives parents, Alaska parents among them, on and off controls for Gemini on kids' accounts.",
+   "traces_to": [
+    "C01",
+    "C07"
+   ],
+   "link_to_next": "BUT",
+   "line": 1
+  },
+  {
+   "n": 2,
+   "summary": "Until now, the FTC says, Google turned Gemini on by default for children under thirteen.",
+   "traces_to": [
+    "C03"
+   ],
+   "link_to_next": "BUT",
+   "line": 2
+  },
+  {
+   "n": 3,
+   "summary": "Yet the FTC alleges Google gave parents and schools no adequate notice and got no consent.",
+   "traces_to": [
+    "C04"
+   ],
+   "link_to_next": "THEREFORE",
+   "line": 3
+  },
+  {
+   "n": 4,
+   "summary": "So the FTC calls the one billion dollars the largest penalty ever under the children's privacy rule.",
+   "traces_to": [
+    "C01",
+    "C02"
+   ],
+   "link_to_next": "THEREFORE",
+   "line": 4
+  },
+  {
+   "n": 5,
+   "summary": "Now the order requires a Search for users under thirteen without any chatbot modes.",
+   "traces_to": [
+    "C05",
+    "C06"
+   ],
+   "link_to_next": "THEREFORE",
+   "line": 5
+  },
+  {
+   "n": 6,
+   "summary": "Then, in the coming months, Google says the choice of AI Search features belongs to schools and to parents at home.",
+   "traces_to": [
+    "C12",
+    "C13",
+    "C14",
+    "C15"
+   ],
+   "line": 6
+  }
+ ]
+}

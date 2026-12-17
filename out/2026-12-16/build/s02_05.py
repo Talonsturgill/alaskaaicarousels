@@ -88,18 +88,13 @@ css='''.st{left:170px;top:430px;font-size:24px;letter-spacing:.08em;color:#3D485
 .body{left:122px;top:1150px;width:860px;font-size:32px;line-height:1.36}''',
 html='''<div class="t mono st ink" id="m">AS 11.61.121 AND .122, IN FORCE JULY 1ST</div>
 <div class="t fr cl ink" id="c">"<span>regardless</span> of whether<br>an actual child<br>was used"</div>
-<div class="t body off" id="b">HB 239 wrote it into Alaska's code. Here is what it makes a crime.</div>''',
+<div class="t body off" id="b">HB 239 wrote it into Alaska's code.<br>Here is what it makes a crime.</div>''',
 fit="  AK.fitText(document.getElementById('c'), { min: 80, max: 96, maxLines: 3 });",
 script='''  var L = { x: 120, y: 400, w: 840, h: 440 }, lift = 40;
   AKV.table(cx, { slide: 4, pools: [{ x: 120, y: 420, w: 840, h: 700, pad: 120 }] });
   AKV.shadow(cx, L, { lift: lift, ambient: 0.75, contact: 0.0 });
-  AKV.pool(cx, L, { lift: lift, throw: 240, alpha: 0.7, edge: 18, inkEls: [document.getElementById('c'), document.getElementById('m')], inkAlpha: 0.8, inkBlur: 2 });
+  AKV.pool(cx, L, { lift: lift, throw: 240, alpha: 0.7, edge: 18, inkEls: [document.getElementById('c'), document.getElementById('m')], inkAlpha: 0.42, inkBlur: 5 });
   AKV.leaf(cx, L, { seed: 20261216 + 4, fibres: 2200, reserve: [R('c'), R('m')] });
-  // the softbox lobe passing under the sheet, visible where the pool shows past the leaf foot
-  var v = AKV.shadowVec(lift);
-  var g = cx.createLinearGradient(0, L.y + L.h, 0, L.y + L.h + v.dy + 30);
-  g.addColorStop(0, 'rgba(58,68,76,0.55)'); g.addColorStop(1, 'rgba(58,68,76,0)');
-  cx.fillStyle = g; cx.beginPath(); cx.moveTo(L.x + v.dx, L.y + L.h); cx.lineTo(L.x + v.dx + L.w, L.y + L.h); cx.quadraticCurveTo(L.x + v.dx + L.w / 2, L.y + L.h + v.dy + 50, L.x + v.dx, L.y + L.h); cx.fill();
   window.__akMotifs = [{ what: "the leaf at lift 40 with its separated shadow", rect: [130, 250, 820, 780] }];''')
 # ---------- 05
 write(5, "BREATHER. The leaf is gone; only its transmitted pool and the clause's ink shadow remain.",
@@ -112,7 +107,7 @@ fit="  AK.fitText(document.getElementById('ln'), { min: 46, max: 56, maxLines: 2
 script='''  var L = { x: 120, y: 400, w: 840, h: 440 }, lift = 40;
   AKV.table(cx, { slide: 5, pools: [{ x: 120, y: 520, w: 840, h: 600, pad: 40 }] });
   // no sheet: the pool alone, brighter at its core, its edge soft, the clause still inside it
-  AKV.pool(cx, L, { lift: lift, throw: 240, alpha: 0.42, edge: 40, inkEls: [document.getElementById('g')], inkAlpha: 0.7, inkBlur: 4 });
+  AKV.pool(cx, L, { lift: lift, throw: 240, alpha: 0.42, edge: 72, inkEls: [document.getElementById('g')], inkAlpha: 0.7, inkBlur: 4 });
   var v = AKV.shadowVec(lift); v.dy += 240;
   var core = cx.createRadialGradient(L.x + v.dx + L.w / 2, L.y + v.dy + L.h * 0.4, 40, L.x + v.dx + L.w / 2, L.y + v.dy + L.h * 0.4, L.w * 0.7);
   core.addColorStop(0, 'rgba(150,166,178,0.18)'); core.addColorStop(1, 'rgba(96,110,122,0)');

@@ -1,0 +1,47 @@
+{
+ "payoff_frame": "Two Alaska House seats, District 14 and District 16, beside a calendar marked the coming session and two concerns on a desk, held 2.5 seconds, then settling back into the opening checkout frame.",
+ "beats": [
+  {
+   "summary": "Two Alaska lawmakers say the price a shopper pays should not be set by that shopper's own personal data.",
+   "traces_to": [
+    "C01",
+    "C02",
+    "C03",
+    "C06"
+   ],
+   "link_to_next": "BUT"
+  },
+  {
+   "summary": "They are not against the technology, writing that they see both promise and cause for concern in artificial intelligence.",
+   "traces_to": [
+    "C11"
+   ],
+   "link_to_next": "THEREFORE"
+  },
+  {
+   "summary": "They call the practice surveillance pricing and say other communities are already tackling it.",
+   "traces_to": [
+    "C09"
+   ],
+   "link_to_next": "THEREFORE"
+  },
+  {
+   "summary": "Their proposal says no business should use browsing history, location, purchases or a guess at how urgently someone needs something.",
+   "traces_to": [
+    "C06",
+    "C07"
+   ],
+   "link_to_next": "THEREFORE"
+  },
+  {
+   "summary": "In the coming session Representatives Galvin and Hall say they will work to advance legislation on two distinct concerns.",
+   "traces_to": [
+    "C04",
+    "C05",
+    "C08",
+    "C01",
+    "C02"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,87 @@
+{
+ "producer": "velocity-producer-2026-12-16-velocity-2",
+ "proposition": "A Fairbanks ordinance on the Assembly's December 17th agenda would bar land use permits for large data centers through June 30th, 2028, because the borough plan predates growing AI demand.",
+ "viewer": "Interior Alaskans and Fairbanks North Star Borough residents scrolling LinkedIn, who decide at a scheduled January 14th public hearing whether big data centers can build there.",
+ "payoff_frame": "The Assembly agenda page with Ordinance 2026-42 and the January 14th public hearing date landing on the borough calendar, held 2.5 seconds, settling back to the frame 0 map of the borough.",
+ "mandatories": [
+  "Say the ordinance is on the December 17th agenda, never that it was introduced or passed",
+  "Committee of the Whole January 7th and public hearing January 14th are scheduled, say scheduled",
+  "Any one of three triggers qualifies: 5 MW demand, 5 MW onsite generation, more than 40,000 square feet",
+  "AI appears only as the whereas clause's own words, attributed to the ordinance",
+  "Proposed, so would, never does"
+ ],
+ "target_runtime_s": 32,
+ "claims": [
+  {
+   "id": "C01",
+   "text": "Ordinance No. 2026-42 would establish a temporary moratorium on land use permits for large scale data centers in the Fairbanks North Star Borough.",
+   "source_url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13528,plainText=true)",
+   "quote": "*ORDINANCE NO. 2026-42. An Ordinance Establishing A Temporary Moratorium On Land Use Permits For Large Scale Data Centers."
+  },
+  {
+   "id": "C02",
+   "text": "The ordinance is on the agenda of the Assembly's regular meeting on December 17th.",
+   "source_url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13528,plainText=true)",
+   "quote": "Fairbanks North Star Borough December 17, 2026"
+  },
+  {
+   "id": "C03",
+   "text": "The ordinance is sponsored by Mayor Hopkins and Assemblymember Armstrong.",
+   "source_url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13528,plainText=true)",
+   "quote": "(Sponsors: Mayor Hopkins and Assemblymember Armstrong)"
+  },
+  {
+   "id": "C04",
+   "text": "The ordinance is set to be referred to the Committee of the Whole on January 7th, 2027.",
+   "source_url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13528,plainText=true)",
+   "quote": "(Refer to the Committee of the Whole on January 7, 2027; Advance to January 14, 2027 for Public Hearing)"
+  },
+  {
+   "id": "C05",
+   "text": "A public hearing on the ordinance is scheduled for January 14th, 2027.",
+   "source_url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13528,plainText=true)",
+   "quote": "Advance to January 14, 2027 for Public Hearing"
+  },
+  {
+   "id": "C06",
+   "text": "Under the revised text a data center occupying more than 40,000 square feet of gross floor area for data center operations counts as large scale.",
+   "source_url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13545,plainText=true)",
+   "quote": "occupies more than 40,000 square feet of gross floor area devoted to data center operations"
+  },
+  {
+   "id": "C07",
+   "text": "Under the revised text a data center with aggregate peak electrical demand of 5 MW or greater counts as large scale.",
+   "source_url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13545,plainText=true)",
+   "quote": "has an aggregate peak electrical demand of five megawatts (5 MW) or greater"
+  },
+  {
+   "id": "C08",
+   "text": "Under the revised text a data center with onsite generation capacity of 5 MW or greater counts as large scale.",
+   "source_url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13545,plainText=true)",
+   "quote": "includes onsite electrical generation facilities with a generating capacity of five megawatts (5 MW) or greater."
+  },
+  {
+   "id": "C09",
+   "text": "The revised moratorium would stay in effect through June 30th, 2028 unless the Assembly ends or extends it sooner.",
+   "source_url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13545,plainText=true)",
+   "quote": "The prohibition imposed by Section 2 of this ordinance shall be in effect through June 30, 2028, unless terminated sooner or extended by ordinance of the Assembly."
+  },
+  {
+   "id": "C10",
+   "text": "A whereas clause says the borough comprehensive plan was last updated in 2005, before growing demand from artificial intelligence created a need for physical infrastructure.",
+   "source_url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13545,plainText=true)",
+   "quote": "was last updated in 2005, prior to growing demand from artificial intelligence creating a need for physical infrastructure,"
+  },
+  {
+   "id": "C11",
+   "text": "The Planning Commission voted 11 to 0 to recommend approval of the ordinance to the Assembly.",
+   "source_url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13545,plainText=true)",
+   "quote": "After said amendments, the Commission voted 11 in favor, zero (0) opposed, to recommend approval of the ordinance to the Borough Assembly."
+  }
+ ],
+ "fact_check": {
+  "by": "fact-checker",
+  "signed": ["C01", "C02", "C03", "C04", "C05", "C06", "C07", "C08", "C09", "C10", "C11"],
+  "open_flags": []
+ }
+}
