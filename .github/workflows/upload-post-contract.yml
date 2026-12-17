@@ -22,6 +22,7 @@ on:
       - 'scripts/weekly_roundup.py'
       - 'prompts/weekly_roundup_routine.md'
       - 'scripts/velocity.py'
+      - 'scripts/velocity_publish*.py'
       - 'scripts/wrap_run.py'
       - 'tests/wrap_run_velocity_verify.py'
       - 'ledger/velocity.json'
@@ -88,6 +89,7 @@ on:
       - 'scripts/weekly_roundup.py'
       - 'prompts/weekly_roundup_routine.md'
       - 'scripts/velocity.py'
+      - 'scripts/velocity_publish*.py'
       - 'scripts/wrap_run.py'
       - 'tests/wrap_run_velocity_verify.py'
       - 'ledger/velocity.json'
@@ -176,7 +178,7 @@ jobs:
       - name: View loop, classification, age projection and scorecard (no provider calls)
         run: python3 scripts/view_tracker.py self-test
       - name: Velocity lane, windows, live X count, dedupe and copy rules (no provider calls)
-        run: python3 scripts/velocity.py --self-test && python3 tests/wrap_run_velocity_verify.py && python3 scripts/coverage.py --self-test && python3 scripts/format_mix.py --self-test && python3 scripts/platform_coverage.py --self-test
+        run: python3 scripts/velocity.py --self-test && python3 scripts/velocity_publish_test.py && python3 tests/wrap_run_velocity_verify.py && python3 scripts/coverage.py --self-test && python3 scripts/format_mix.py --self-test && python3 scripts/platform_coverage.py --self-test
       - name: Maps plotted from the USGS GNIS gazetteer, no painted maps (local only)
         run: python3 scripts/geo_check.py --self-test
       - name: Seven day story rule, no repeat within a week on any platform (no provider calls)
