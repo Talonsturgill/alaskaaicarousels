@@ -36,6 +36,14 @@ here keeps the work and the quality exactly as they are and removes the waste.
    phase you are starting, once, with `sed -n`. After a compaction read only the phase you are in.
    Brief an agent with the paths it needs, never with pasted sections of this file.
 6. **Models.** Every agent runs on Opus 5.5 at medium effort (Scripts and agents, under PHASE 0).
+7. **The run measures itself.** At the start of every PHASE run `python3 scripts/run_cost.py phase
+   <number>` (`phase 0` at wake starts the marks over, then `phase 2`, `phase 4.6`, and so on, one call
+   each, never in a loop). In PHASE 12, before the merge, `python3 scripts/run_cost.py report --run-id
+   <date>` writes `runs/<date>/cost.json`, the cost by phase, by agent and by model and the share that
+   went on review against the owner's ten percent cap, and it rides the run's own PR to main. PHASE 14
+   runs the report once more and puts its line in the summary. The meter only reads, always exits 0
+   and never stops a run. When the line says review is over the cap, PHASE 12's retro names the agents
+   that spent it, from `by_agent`.
 
 ## THE DIRECTOR'S ROOM AND THE EDIT LOOP (OWNER, DECEMBER 8TH, 2026, IN FORCE DECEMBER 9TH)
 
@@ -3811,6 +3819,10 @@ step 4 (the separate commit) is the showrunner's.
    A follow-up commit is the only self-consistent option, and the ledger
    entry then points at the commit that carries the code, which is what a
    rollback needs.
+4b. **The cost record.** `python3 scripts/run_cost.py report --run-id <date>`, then commit
+   `runs/<date>/cost.json` to the run branch (`cost(<date>):`) and push it with the follow-up commit, so
+   the merge below carries it. It covers the run up to this point. The session's final total is read
+   afterwards from the session record.
 5. **Wait for branch CI, then MERGE THE PR TO MAIN.** Ready, not draft, no human review gate; this repo's CLAUDE.md
    policy overrides any draft-PR default. Everything the run produced is on the
    branch by now, so this is the run's single merge. If CI is red, fix it and
@@ -4144,7 +4156,8 @@ number, or exactly what is still broken and what was tried.
 Already-committed ledger updates aside, end the run with a summary
 message: story, score, slide count, what the critics caught, what was
 learned, the one thing to improve next run, and the PHASE 13.9 "Nightly check:" line. Mark run_state complete.
-Then run `python3 scripts/wrap_run.py --run-date <date>`. Exit 3 means this run paid for Gemini output
+Run `python3 scripts/run_cost.py report --run-id <date> --out out/cost_final.json` and put the
+line it prints at the end of the summary. Then run `python3 scripts/wrap_run.py --run-date <date>`. Exit 3 means this run paid for Gemini output
 and published nothing: lead the summary with that and where `paid_outputs.py` says the outputs are kept. Exit 4 means
 fewer than three velocity editions are recorded for tonight, whatever cause is logged (run No.136
 skipped the lane and Wednesday December 9th got no velocity posts). The wrap counts the ledger on
