@@ -11,6 +11,7 @@ on:
       - "scripts/run_cost.py"
       - ".github/workflows/run-cost.yml"
       - "prompts/routine_instructions.md"
+      - "scripts/director_room.py"
   push:
     branches: [main]
     paths:
@@ -31,3 +32,8 @@ jobs:
         run: |
           grep -q 'run_cost.py phase' prompts/routine_instructions.md
           grep -q 'run_cost.py report --run-id <date>' prompts/routine_instructions.md
+          grep -q 'run_cost.py review-room' prompts/routine_instructions.md
+          grep -q 'run_cost.py' prompts/velocity_routine.md
+      - name: The room releases the best work once review reaches ten percent
+        working-directory: scripts
+        run: python3 director_room.py --self-test

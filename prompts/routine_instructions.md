@@ -45,6 +45,14 @@ here keeps the work and the quality exactly as they are and removes the waste.
    runs the report once more and puts its line in the summary. The meter only reads, always exits 0
    and never stops a run. When the line says review is over the cap, PHASE 12's retro names the agents
    that spent it, from `by_agent`.
+10. **Review stays under ten percent of the run, in code.** `director_room.py` reads the run's own
+   transcripts (`run_cost.py review_now`) before each film score: once review agents have spent ten
+   percent of what the run has spent so far, the round it is on is the cap, so the next score ships the
+   best plan or cut (`released_why` says so). Every review loop outside the room (the copy chamber's
+   caption rounds, PHASE 8's pixel and flow rounds, a velocity film's pixel-critic pass, the deck Reel's
+   rounds) runs `python3 scripts/run_cost.py review-room` before any round past the first. "AT CAP"
+   means ship the best version you have and start no more review. It never stops a run, never skips a
+   post and always exits 0. Quality comes from the first draft: write it to pass on its own.
 
 ## THE DIRECTOR'S ROOM AND THE EDIT LOOP (OWNER, DECEMBER 8TH, 2026, IN FORCE DECEMBER 9TH)
 

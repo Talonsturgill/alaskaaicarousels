@@ -60,7 +60,7 @@ a reply: nobody resumes you.
    new animatic (`submit plan`, then `submit animatic` again, inside the room).
 6. Once `director_room.py approved` exits 0: render, `video_kit.py voice ... --lane velocity --edition
    <edition> --square-out ...` (no --no-log), write handoff.md and end, for the pixel-critic (AI tells, two rounds at
-   most: write `"rounds": n` in film_review.json) and the cut judge. Run `director_room.py cut` with the
+   most, and only if `run_cost.py review-room` says open: write `"rounds": n` in film_review.json) and the cut judge. Run `director_room.py cut` with the
    judge's score and fix what it routes until it passes or the cap releases the best cut.
 7. The Pinterest pin, every time: wordless hero `pin_art.png`, `pinterest_pins.py compose`.
 

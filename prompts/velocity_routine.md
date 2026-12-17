@@ -142,6 +142,10 @@ because that's our hero platform."
 So every velocity post gets the depth of a single hero post, and three in a night never means a
 third of the care each.
 
+- **Review under ten percent**: before any review round past a film's first look (a second
+  pixel-critic pass, another cut judge, another room look), run `python3 scripts/run_cost.py
+  review-room`. "AT CAP" means the best cut ships now; `director_room.py` already releases it on the
+  next score. A post is never skipped for it.
 - **One agent per post.** Each story gets its own art agent (the film or the art) and its own copy
   agent (every platform's caption), started for that story alone and briefed with its claims.json,
   this section and THE AI TELLS below. The three stories run side by side, never one agent making
