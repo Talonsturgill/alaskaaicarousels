@@ -534,12 +534,23 @@ around a refusal; fix the copy. On December 7th, 2026 LinkedIn, Facebook and Tel
 one-line title from such a call while the full captions sat in ignored overrides, a day after the
 owner caught the same thing on Texas.
 
-Follow the DAILY SOCIAL DELIVERY section in full (manifests, dry run, durable claim, upload,
-status, reconciliation, receipts), with these differences only. `scripts/velocity_publish.py` does it
-for one edition from anywhere: `manifests --edition <id> [--format art --fallback ...] [--x-not-before
-...]` (the film the room released, the square cut on LinkedIn, X and Telegram, the brand pin board),
-`send --edition <id> [--dry-run]`, and after the send `readback --edition <id>`, which writes
-readback.json and lands.json for post.json.
+**One command publishes an edition** (owner, December 17th, 2026: the cost of a run is
+architecture, so no agent re-learns the procedure each night). Write the captions, then run
+
+    python3 scripts/velocity_publish.py publish --edition <id> [--format art --fallback <why>]
+        [--alert <deadline|window-open|breaking>:<YYYY-MM-DD>] [--reserve carousel]
+
+It refuses an edition whose `film_review.json` has not passed (or reached its round cap), reads
+which platforms are connected, counts X live and takes the slot or `not_before` x-room gives,
+writes the manifests (the film the room released, the square cut on LinkedIn, X and Telegram, the
+brand pin board), dry-runs every platform, sends every platform that passed (Telegram first for an
+alert), reads every caption back into readback.json and lands.json for post.json, and prints at
+most a dozen lines. Exit 0 is a clean edition. Exit 1 prints one line per platform that needs you:
+fix the named caption file and run `publish` again (sent platforms have receipts and never resend),
+or take the step the line names. Exit 2 means nothing was sent. Do not run the steps below by hand
+and do not read the DAILY SOCIAL DELIVERY section unless a printed line names a refusal that a
+caption fix cannot clear. The rules below are what the command enforces; they explain its lines.
+`manifests`, `send --dry-run` and `readback` stay available for that case.
 
 - `edition_id` is `<Alaska date>-velocity-<n>` and every manifest carries `"slot": "velocity_<n>"`.
   The helper schedules each platform into its velocity window on the next Alaska day and refuses

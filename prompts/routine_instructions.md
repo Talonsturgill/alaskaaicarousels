@@ -96,6 +96,10 @@ here keeps the work and the quality exactly as they are and removes the waste.
      told to read its brief file, then start a new phase runner at that step with their result paths.
      This holds inside the velocity lane (`prompts/velocity_routine.md`) and the director's room too:
      a velocity runner's brief names both the run checkout and the lane's worktree path.
+   - Publishing is a command, never an agent. A velocity edition publishes with one
+     `scripts/velocity_publish.py publish` run (`prompts/velocity_routine.md` Phase 4), done by the
+     runner itself. On December 16th five general-purpose publish agents each started at 43K tokens
+     and re-read velocity.py 27 times and the routine 21 times to learn the same steps.
    - The main session does not run a phase's commands, does not read phase files and does not open an
      agent's results itself: the runner's report is all it needs. Where a phase file says "you", the
      work is the runner's and the spawning is the main session's.
@@ -2657,7 +2661,7 @@ few seconds), so a killed session keeps every stage it finished.
    path: `$RUN/out/<date>/selection.md` (Runner-up and Considered and set aside) and the scout
    findings in `$RUN/out/<date>/scouts/`. Tonight's deck lead in that selection.md is told and is
    never a velocity story, even though no ledger records it yet.
-3. Every `velocity.py x-room` call adds `--reserve carousel`, because tonight's deck has not
+3. Every `velocity_publish.py publish` and `velocity.py x-room` call adds `--reserve carousel`, because tonight's deck has not
    scheduled its X post yet. The reservation counts the deck's X window, so the deck keeps its
    room. The film routine's X posts count as always from the scheduled list.
 4. The Wrap commits `ledger/velocity.json` from inside the worktree: `git checkout -B
