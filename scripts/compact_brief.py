@@ -83,8 +83,9 @@ def brief(root: Path) -> str:
         out.extend(eds)
         out.append("Ask the code, not memory: `python3 scripts/velocity.py owed` and "
                    "`python3 scripts/director_room.py status <edition>`.")
-    out.append("Next: re-read prompts/run/START.md and the file of the PHASE you are in from its index "
-               "(prompts/run/phase_<n>.md), and prompts/rules/run.md if a rule is unclear. Never redo a phase marked done; "
+    out.append("Next: re-read prompts/run/START.md and out/<date>/HANDOFF.md, then start a phase-runner "
+               "at the step you are on (rule 11 of THE COST OF A RUN: the main session directs, a runner reads "
+               "prompts/run/phase_<n>.md and does the work). Never redo a phase marked done; "
                "the work is on disk and in `python3 scripts/run_checkpoint.py save` branches.")
     text = "\n".join(out)
     return text if len(text) <= LIMIT else text[:LIMIT - 20] + "\n[brief cut short]"

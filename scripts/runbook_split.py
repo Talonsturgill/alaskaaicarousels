@@ -54,12 +54,13 @@ held). Every word of the runbook is in one of these files, unchanged.
 How to use them:
 
 1. Read this whole file once at wake. Its rules hold for the whole run.
-2. When you reach a phase, read that phase's file from the index below, whole, and only then. Do not
-   read a phase file before its phase, and do not read prompts/routine_instructions.md: it is the
+2. The main session only directs: each phase's work runs in a fresh `phase-runner` agent (rule 11 of
+   THE COST OF A RUN), which reads that phase's file from the index below, whole, and only then. Do
+   not read a phase file before its phase, and do not read prompts/routine_instructions.md: it is the
    same text in one file.
 3. When a step names another section (for example "DAILY SOCIAL DELIVERY" or "Phase 11 step 4"),
    open that section's file from the index, or `grep -n` it there.
-4. After a compaction, read this file again and the file of the phase you are in.
+4. After a compaction, read this file again and `out/<date>/HANDOFF.md`.
 5. Keep the loop's own context small: an agent's last message is a short report of at most about
    ten lines that names its files, and the details stay in those files. Read a file's lines you need
    rather than printing whole logs or JSON into the conversation.
