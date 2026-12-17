@@ -85,14 +85,20 @@ is not an option." What that means in code, so plan for it from the first step:
   track is picked at plan time and the cuts snap to its beats (`video_kit.py music`), and the payoff line
   takes its pause (narration.json `pause_before_s`).
 - **Who runs the room**: a producer agent can't start agents. The orchestrator (the routine's own
-  session) runs the fact-checker on the script, then naive-viewer, critic-swipe, critic-craft,
-  fact-checker and video-judge on the animatic, the pixel-critic on the cut and the cut judge, submits
+  session) runs the fact-checker on the script, then the fact-checker and the video-judge on the
+  animatic, the pixel-critic on the cut and the cut judge, submits
   their files, and starts a NEW `velocity-producer` for the next stage (the debate as director, the
   replan, the cut fixes), briefed with the edition, the stage and the producer's `handoff.md`. Never
   resume a producer or a judge with SendMessage, and run each stage's reviewers as parallel foreground
-  Agent calls (THE COST OF A RUN at the top of `prompts/routine_instructions.md`). The full panel reads
-  a film once; later looks are the fact-checker and the judge. The producer never writes a reviewer's
-  or the judge's file.
+  Agent calls (THE COST OF A RUN at the top of `prompts/routine_instructions.md`). **A velocity film
+  has no critic panel** (owner, December 17th, 2026, picking "Judge alone"): never start naive-viewer,
+  critic-swipe, critic-craft or a room-moderator for a velocity film, and `director_room.py` refuses
+  their notes. Every look is the fact-checker and the judge, the judge's failing items are the fix list,
+  and a debate with the fact-checker alone names no moderator. When the fact-checker flags nothing, the
+  debate has nothing to answer: submit it yourself (`"director": "director"`, an empty `merged`, a
+  decision_log line saying no fact flags) and start no producer for it. Each film gets two judge looks even once
+  review reaches ten percent of the run; its three-hour deadline still releases the best work. The
+  producer never writes a reviewer's or the judge's file, and a hook refuses it.
 - `tests/test_velocity_no_exit.py` simulates 512 combinations of bad luck (judges and cuts that always
   fail, a preflight that never passes, a spent budget, a passed deadline, notes that want a new voice,
   slow takes, a static animatic) and every one ends in a film the upload helper accepts.
@@ -115,8 +121,8 @@ it names. See VIDEO FIRST AND EVERY PLATFORM at the top of `prompts/routine_inst
 scene, and actually critiqued." "I need a bullshit slideshow to never be made. I just want it made
 correctly from the get go." "you need to create editing loops. If something fails, it just needs to
 get improved until it passes." Every velocity film goes through `scripts/director_room.py` with the
-room's agents (`director`, `naive-viewer`, `critic-swipe`, `critic-craft`, `fact-checker`,
-`room-moderator`, `video-judge`), against `knowledge/VIDEO_PLAYBOOK.md`, as THE DIRECTOR'S ROOM AND
+room's agents (`director`, `fact-checker` and `video-judge`; a velocity film has no critic panel,
+owner December 17th, 2026), against `knowledge/VIDEO_PLAYBOOK.md`, as THE DIRECTOR'S ROOM AND
 THE EDIT LOOP at the top of `prompts/routine_instructions.md` says. Init the room as soon as the
 story's claims are in, lock the voice before planning a shot, render only after `approved` exits 0,
 and run `cut` until the cut passes or the round cap releases the best cut (`released_at_cap`, the file

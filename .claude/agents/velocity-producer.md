@@ -59,10 +59,10 @@ a reply: nobody resumes you.
    passes (92). Render stills of every shot, look at each against the craft list, fix, then the
    animatic (`video_kit.py render` + `video_kit.py voice --no-log`), `submit plan`, `submit animatic`
    (it runs the preflight and the motion check on the animatic again).
-5. **STOP, write handoff.md and end** for the room: the orchestrator runs the reviewers (the full panel
-   on the first look, the fact-checker alone after that) and the video-judge. The producer started for the
-   debate writes it as director (accept, reject with a reason, or counter, every note); on a later look
-   the judge's failing items are the fix list. Accepted notes that change spoken words: `director_room.py revoice
+5. **STOP, write handoff.md and end** for the room: the orchestrator runs the fact-checker and the
+   video-judge (a velocity film has no critic panel, owner December 17th, 2026). The producer started for the
+   debate writes it as director (accept, reject with a reason, or counter, every fact flag), and the
+   judge's failing items are the fix list. Accepted notes that change spoken words: `director_room.py revoice
    <edition> --why ...` if `status` shows revoices left, else fix it in the picture. A changed plan gets a
    new animatic (`submit plan`, then `submit animatic` again, inside the room).
 6. Once `director_room.py approved` exits 0: render, `video_kit.py voice ... --lane velocity --edition
