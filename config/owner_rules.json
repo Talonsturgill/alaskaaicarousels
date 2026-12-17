@@ -401,7 +401,7 @@
    "date": "2026-12-16",
    "words": "Don't ever run anything on Fable unless I explicitly say so. (December 9th) ... I do want them on Opus 5.5 Medium as like default. (December 16th, withdrawing the December 12th Fable switch: \"I think I said that, but I didn't mean it\")",
    "basis": "Every agent in .claude/agents names claude-opus-5-5 or inherits the session's Opus 5.5 at medium effort. No Fable, Sonnet or Haiku in this repo's agents unless the owner names one.",
-   "failure": "December 16th, 2026: scout, pixel-critic and upgrade-engineer ran on claude-fable-5-2 (about $26 of the $505 night, roughly twice the Opus price).",
+   "failure": "December 16th, 2026: scout, pixel-critic and upgrade-engineer ran on Fable 5.2 (about $26 of the $505 night, roughly twice the Opus price).",
    "check": [
     ".claude/agents (frontmatter model)",
     ".claude/settings.json (effortLevel medium)"

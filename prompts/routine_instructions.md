@@ -35,7 +35,8 @@ here keeps the work and the quality exactly as they are and removes the waste.
 5. **Read this file by phase.** `grep -n '^## PHASE' prompts/routine_instructions.md`, then read the
    phase you are starting, once, with `sed -n`. After a compaction read only the phase you are in.
    Brief an agent with the paths it needs, never with pasted sections of this file.
-6. **Models.** Every agent runs on Opus 5.5 at medium effort (Scripts and agents, under PHASE 0).
+6. **Models.** Every agent runs on Opus 5.5 at medium effort, locked by `scripts/model_guard.py` at the
+   start of PHASE 0. No run changes a model setting.
 7. **The run measures itself.** At the start of every PHASE run `python3 scripts/run_cost.py phase
    <number>` (`phase 0` at wake starts the marks over, then `phase 2`, `phase 4.6`, and so on, one call
    each, never in a loop). In PHASE 12, before the merge, `python3 scripts/run_cost.py report --run-id
@@ -1461,6 +1462,21 @@ it was declined on 2026-09-24 against the CLI's own resolver.
 ---
 
 ## PHASE 0 — WAKE
+
+**MODEL LOCK, BEFORE ANYTHING ELSE (owner, December 9th, 16th and 17th, 2026).** The owner: "Don't
+ever run anything on Fable unless I explicitly say so." "Everything should run on Opus 5.5 medium by
+default." And on December 17th, after a run moved agents to Fable by itself on December 12th: "There
+better not fucking be a Fable agent to burn my fucking money." The first command of every run, before
+any agent starts, is `python3 scripts/model_guard.py`. It puts every agent file and
+`.claude/settings.json` back on Opus 5.5 medium if anything moved them and prints what it put back:
+commit that and name it in the retro. Exit 2 means a prompt or a config names another Claude model:
+replace it with claude-opus-5-5, commit, run the guard again, and only then go on. No run may change
+any model setting: an agent's `model:` line, the `env` model keys or `effortLevel` in
+`.claude/settings.json`, or the routine's own model. Never pass a model to an Agent call. A run that
+thinks another model would help writes that in its retro for the owner and changes nothing.
+`.claude/settings.json` sets CLAUDE_CODE_SUBAGENT_MODEL to claude-opus-5-5 with
+CLAUDE_CODE_SUBAGENT_MODEL_FORCE on, so every subagent runs on Opus 5.5 whatever an agent file or a
+call names, and the `model-lock` CI check fails any pull request or push that breaks this.
 
 0. **CHECK FOR A QUEUED ASSIGNMENT FIRST.** If `prompts/NEXT_RUN.md` exists,
    READ IT BEFORE ANYTHING ELSE. It is a maintainer directive written by an
