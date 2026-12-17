@@ -88,7 +88,7 @@
     "on the alaska_ai profile and fails closed on a publish.",
     "",
     "THE AGENT GUARD HOOK (owner, 2026-12-17, cost per task). Every SendMessage,",
-    "Read, Bash and Grep call runs scripts/agent_guard.py first. It refuses",
+    "Read, Bash, Grep, Write and Edit call runs scripts/agent_guard.py first. It refuses",
     "SendMessage, so no agent is resumed after its cache went cold, and it",
     "stops a velocity-producer from reading the tools' source, which on",
     "December 16th was about 1.1M characters a night re-learned by every",
@@ -128,7 +128,7 @@
     ],
     "PreToolUse": [
       {
-        "matcher": "SendMessage|Read|Bash|Grep",
+        "matcher": "SendMessage|Read|Bash|Grep|Write|Edit|MultiEdit",
         "hooks": [
           {
             "type": "command",

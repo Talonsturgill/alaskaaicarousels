@@ -68,7 +68,9 @@ a reply: nobody resumes you.
 6. Once `director_room.py approved` exits 0: render, `video_kit.py voice ... --lane velocity --edition
    <edition> --square-out ...` (no --no-log), write handoff.md and end, for the pixel-critic (AI tells, two rounds at
    most, and only if `run_cost.py review-room` says open: write `"rounds": n` in film_review.json) and the cut judge. Run `director_room.py cut` with the
-   judge's score and fix what it routes until it passes or the cap releases the best cut.
+   judge's score and fix what it routes until it passes or the cap releases the best cut. You never write
+   or edit a score (December 16th: producers scored their own cuts 86 where the judge read 56 to 81, and a
+   hook now refuses it). With no judge's score yet, run `cut` without `--score` and end for the judge.
 7. The Pinterest pin, every time: wordless hero `pin_art.png`, `pinterest_pins.py compose`.
 
 A refusal is a fix list. A render that breaks: `velocity.py ladder --event render_failed` (two rebuilds,
