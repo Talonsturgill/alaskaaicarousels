@@ -104,12 +104,36 @@ def past_deadline(state: dict) -> bool:
     return bool(dl) and datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ") >= dl
 
 
+def review_at_cap() -> bool:
+    """True when review has reached the owner's ten percent of what the run has spent so far (December
+    10th, 2026: "You can spend no more than like ten percent of runs on review."), read from the run's own
+    transcripts by scripts/run_cost.py. Any trouble reading them answers False, so the loop goes on as
+    written and nothing ever stops on it. DIRECTOR_ROOM_REVIEW_CHECK=0 turns it off for tests."""
+    if os.environ.get("DIRECTOR_ROOM_REVIEW_CHECK") == "0":
+        return False
+    key = os.environ.get("RUN_COST_REVIEW_SHARE", "")
+    if key not in _REVIEW_SEEN:   # one read of the transcripts per command
+        try:
+            import run_cost
+            r = run_cost.review_now()
+            _REVIEW_SEEN[key] = bool(r and r["at_cap"])
+        except Exception:  # noqa: BLE001
+            _REVIEW_SEEN[key] = False
+    return _REVIEW_SEEN[key]
+
+
+_REVIEW_SEEN: dict = {}
+REVIEW_WHY = "review reached ten percent of the run's spend (owner, December 10th, 2026)"
+
+
 def round_cap(state: dict) -> int:
-    """The review rounds this film may use. Past its deadline the cap is the round it is on, so the next
-    score releases the best work (owner, December 10th, 2026: "Exiting the loops without success is not an
-    option")."""
+    """The review rounds this film may use. Past its deadline, or once review has reached ten percent of
+    the run's spend, the cap is the round it is on, so the next score releases the best work (owner,
+    December 10th, 2026: "Exiting the loops without success is not an option")."""
     cap = ROUND_CAPS.get(state.get("lane"), ROUND_CAP)
-    return min(cap, max(state.get("review_round", 0), 1)) if past_deadline(state) else cap
+    if past_deadline(state) or review_at_cap():
+        return min(cap, max(state.get("review_round", 0), 1))
+    return cap
 
 
 def plateau_reason(state: dict, total: int, hard: list, failing: list, upstream: list, best) -> str | None:
@@ -787,6 +811,8 @@ def submit_score(state: dict, score: dict, root=None) -> dict:
         # December 16th, 2026 (owner: the Alaska Reel "way cheaper"): a round that can't raise the score
         # ends the loop too. That night rounds 2 to 5 all scored 81 with the voice locked.
         result["released_at_cap"] = True
+        if not stop and review_at_cap():
+            stop = REVIEW_WHY
         if stop:
             result["released_why"] = stop
         state["plan_verdict"] = result
@@ -1050,7 +1076,9 @@ def _release_at_cap(state: dict, result: dict, edition: str, d: Path, root=None,
     if vo:
         state["final"][vo] = dict(rec, sha256=vo, variant="voice_only", film_sha256=digest)
     state["round"] = "passed"
-    log(state, "released at the round cap", sha256=digest, total=best.get("total"),
+    if review_at_cap():
+        result["released_why"] = REVIEW_WHY
+    log(state, "released at the round cap" + (": " + REVIEW_WHY if review_at_cap() else ""), sha256=digest, total=best.get("total"),
         hard=best.get("hard_fails") or [], review_round=state["review_round"])
     result.update(released_at_cap=True, released={"video": best.get("video"), "sha256": digest,
                                                    "voice_only": best.get("voice_only"), "voice_only_sha256": vo,
@@ -1216,6 +1244,7 @@ def self_test() -> int:
     import copy as _copy
     import tempfile
     results = []
+    os.environ["DIRECTOR_ROOM_REVIEW_CHECK"] = "0"   # the flows below run on the round caps alone
 
     def expect(ok, line):
         results.append((bool(ok), line))
@@ -1474,6 +1503,17 @@ def self_test() -> int:
         revoice(sv, "beats", "the turn needs a new beat", root)
         sv["round"] = "room"
         expect(refused(revoice, sv, "voice", "again", root), f"a film goes back to its voice at most {REVOICE_CAP} times")
+    os.environ["DIRECTOR_ROOM_REVIEW_CHECK"] = "1"
+    os.environ["RUN_COST_REVIEW_SHARE"] = "0.12"
+    expect(round_cap({"lane": "velocity", "review_round": 1}) == 1,
+           "review at ten percent of the run makes this round the cap, so the next score ships the best work")
+    os.environ["RUN_COST_REVIEW_SHARE"] = "0.05"
+    expect(round_cap({"lane": "velocity", "review_round": 1}) == ROUND_CAPS.get("velocity", ROUND_CAP),
+           "review under ten percent keeps the lane's round cap")
+    os.environ["RUN_COST_REVIEW_SHARE"] = "not a number"
+    expect(round_cap({"lane": "velocity", "review_round": 1}) == ROUND_CAPS.get("velocity", ROUND_CAP),
+           "a share that can't be read never stops the loop")
+    del os.environ["RUN_COST_REVIEW_SHARE"]
     for ok, line in results:
         print(f"  {'ok' if ok else 'FAIL'}   {line}")
     good = all(ok for ok, _ in results)

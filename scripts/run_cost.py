@@ -24,6 +24,8 @@ USAGE
   python3 scripts/run_cost.py phase 4.6        # at the start of each PHASE (0 starts a new run)
   python3 scripts/run_cost.py report --run-id 2026-12-17
       writes runs/<run-id>/cost.json and out/cost_line.txt and prints the line
+  python3 scripts/run_cost.py review-room      # before any review round outside director_room.py:
+      "AT CAP" means ship the best version now. Always exits 0.
   python3 scripts/run_cost.py --self-test
 
 PRICES
@@ -52,6 +54,8 @@ STALE_S = 18 * 3600  # a mark this much older than the newest belongs to an earl
 REVIEW_AGENTS = {"video-judge", "pixel-critic", "naive-viewer", "critic-swipe", "critic-craft",
                  "caption-critic", "flow-critic", "room-moderator", "scorer"}
 REVIEW_CAP = 0.10
+# Below this much spend a share says little: the first look of the first film is always read.
+REVIEW_FLOOR_USD = 10.0
 
 # model id prefix: (input, cache write 5m, cache write 1h, cache read, output), $/MTok
 PRICES = {
@@ -279,6 +283,40 @@ def cost_line(report):
     return " ".join(parts)
 
 
+def review_now(transcript=None):
+    """The review share of what this run has spent so far, for the loops that decide whether another
+    review round fits under the owner's ten percent. None when no transcript can be read.
+    RUN_COST_REVIEW_SHARE overrides it, for tests."""
+    forced = os.environ.get("RUN_COST_REVIEW_SHARE")
+    if forced:
+        share = float(forced)
+        return {"review_usd": None, "total_usd": None, "share": share, "cap": REVIEW_CAP,
+                "at_cap": share >= REVIEW_CAP}
+    transcript = Path(transcript) if transcript else find_transcript()
+    if not transcript or not transcript.exists():
+        return None
+    calls, _, _, _ = load_session(transcript)
+    total = review = 0.0
+    for c in calls:
+        cost = usd(c["model"], c["tokens"]) or 0.0
+        total += cost
+        if c["agent"] in REVIEW_AGENTS:
+            review += cost
+    share = review / total if total else 0.0
+    return {"review_usd": round(review, 2), "total_usd": round(total, 2), "share": round(share, 3),
+            "cap": REVIEW_CAP, "at_cap": total >= REVIEW_FLOOR_USD and share >= REVIEW_CAP}
+
+
+def review_room_line(r):
+    if r is None:
+        return "review room: no transcript to read, so the loop goes on as written."
+    pct = round(r["share"] * 100, 1)
+    if r["at_cap"]:
+        return (f"review room: AT CAP. Review is {pct} percent of the run so far, at the owner's ten percent. "
+                "Ship the best version you have now. Do not start another review round.")
+    return f"review room: open. Review is {pct} percent of the run so far, under the owner's ten percent."
+
+
 def report(run_id, root=REPO, transcript=None, out=None):
     transcript = Path(transcript) if transcript else find_transcript()
     if not transcript or not transcript.exists():
@@ -348,6 +386,14 @@ def self_test():
         checks.append((len(mark_phase("0", root, now=2000)) == 1, "PHASE 0 starts the marks over"))
         checks.append((len(mark_phase("1", root, now=2000 + STALE_S + 5)) == 1,
                        "a mark from an earlier run is dropped"))
+        now = review_now(sess)
+        checks.append((now["share"] == 0.258 and now["at_cap"] and "AT CAP" in review_room_line(now),
+                       "review-room reads the share so far and says ship the best version"))
+        checks.append((review_now(root / "missing.jsonl") is None and "goes on" in review_room_line(None),
+                       "no transcript leaves the loop as written"))
+        os.environ["RUN_COST_REVIEW_SHARE"] = "0.04"
+        checks.append((not review_now()["at_cap"], "a share under ten percent leaves room"))
+        del os.environ["RUN_COST_REVIEW_SHARE"]
         checks.append((report("x", root, transcript=root / "missing.jsonl") is None,
                        "a missing transcript writes nothing and does not stop the run"))
         for model, tok, cli in (
@@ -372,6 +418,7 @@ def main():
     r.add_argument("--run-id", required=True)
     r.add_argument("--transcript")
     r.add_argument("--out")
+    sub.add_parser("review-room", help="is there room for another review round under the 10 percent cap")
     a = ap.parse_args()
     if a.self_test:
         return self_test()
@@ -379,6 +426,8 @@ def main():
         if a.cmd == "phase":
             mark_phase(a.name)
             print(f"phase {a.name} marked")
+        elif a.cmd == "review-room":
+            print(review_room_line(review_now()))
         elif a.cmd == "report":
             report(a.run_id, transcript=a.transcript, out=a.out)
         else:

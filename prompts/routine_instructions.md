@@ -57,6 +57,14 @@ here keeps the work and the quality exactly as they are and removes the waste.
 9. **No run stops on cost, and no run loses its work.** Cost targets shape how the run is built and
    are never a kill switch: nothing here aborts, skips a post or discards work because of spend. The
    run saves as it goes (RUN STATE, SAVE AS YOU GO) and a re-fire brings it back (PHASE 0 step 0.6).
+10. **Review stays under ten percent of the run, in code.** `director_room.py` reads the run's own
+   transcripts (`run_cost.py review_now`) before each film score: once review agents have spent ten
+   percent of what the run has spent so far, the round it is on is the cap, so the next score ships the
+   best plan or cut (`released_why` says so). Every review loop outside the room (the copy chamber's
+   caption rounds, PHASE 8's pixel and flow rounds, a velocity film's pixel-critic pass, the deck Reel's
+   rounds) runs `python3 scripts/run_cost.py review-room` before any round past the first. "AT CAP"
+   means ship the best version you have and start no more review. It never stops a run, never skips a
+   post and always exits 0. Quality comes from the first draft: write it to pass on its own.
 
 ## THE DIRECTOR'S ROOM AND THE EDIT LOOP (OWNER, DECEMBER 8TH, 2026, IN FORCE DECEMBER 9TH)
 
