@@ -91,6 +91,20 @@ def narrow_lines(part):
     return sum(spans)
 
 
+# A part whose first command runs a script prints that script's output, not its source, so a head or
+# tail after the pipe reads output (December 17th: producers were refused `deck_reel.py --help | head -60`
+# about fifteen times in one night, though the prompt tells them to run --help, and paid a turn each).
+RUNS_SCRIPT = re.compile(r"^(?:\w+=\S*\s+)*(?:timeout\s+\S+\s+)?python3?\s+(?:-[A-Za-z]\s+)*[\w./-]+\.py\b")
+
+
+def runs_script(part):
+    """True when this part runs a .py file and only pipes its output on."""
+    segments = part.split("|")
+    if not RUNS_SCRIPT.match(segments[0].strip()) or re.search(r"\bopen\(", part):
+        return False
+    return not any(SOURCE.search(" " + seg) for seg in segments[1:])
+
+
 def reads_source(command):
     """True when a shell command would print source a producer should take from the sheet.
 
@@ -105,7 +119,7 @@ def reads_source(command):
             in_source_dir = bool(SOURCE_DIR.search(part))
             continue
         touches = SOURCE.search(part) or (in_source_dir and BARE_FILE.search(part))
-        if not touches:
+        if not touches or runs_script(part):
             continue
         if READERS.search(" " + part):
             lines = narrow_lines(part)
@@ -178,6 +192,11 @@ def self_test():
         ("SendMessage refused in a subagent", ev("SendMessage", {"to": "x"}, agent="video-judge"), RESUME_REASON),
         ("producer may run a script", ev("Bash", {"command": "python3 scripts/director_room.py status 2026-12-17-velocity-1"}), None),
         ("producer may run help", ev("Bash", {"command": "python3 scripts/scene_plan.py --help"}), None),
+        ("producer may page a script's help", ev("Bash", {"command": "cd /w && python3 scripts/deck_reel.py --help 2>&1 | head -60"}), None),
+        ("producer may run two helps", ev("Bash", {"command": "python3 scripts/director_room.py --help 2>&1 | head -30; python3 scripts/director_room.py submit --help 2>&1 | head -20"}), None),
+        ("producer may tail a script's output", ev("Bash", {"command": "python3 scripts/film_preflight.py --plan p --timing t 2>&1 | tail -30"}), None),
+        ("producer refused source after a script runs", ev("Bash", {"command": "python3 scripts/x.py --help | cat scripts/scene_plan.py"}), SOURCE_REASON),
+        ("producer refused cat of a script beside its help", ev("Bash", {"command": "cat scripts/voice_mode.py | head -80; python3 scripts/voice_mode.py --help"}), SOURCE_REASON),
         ("producer may check spend", ev("Bash", {"command": "python3 -c \"import sys; sys.path.insert(0,'scripts'); import reel_voice; print(reel_voice.spent('e'))\""}), None),
         ("producer may read its own work", ev("Read", {"file_path": "/home/user/velocity-worktree/out/velocity/e/narration.json"}), None),
         ("producer may read its custom shot", ev("Read", {"file_path": "/w/video-kit/src/custom/V1Harbor.tsx"}), None),
