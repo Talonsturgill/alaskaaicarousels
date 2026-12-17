@@ -1,0 +1,89 @@
+<!doctype html>
+<!-- No.139 slide 08. THE TOOL. The leaf's lower right corner curls off the glass; a 40 tick seat row lies under it. -->
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/aktype.js"></script>
+<script src="@@ASSETS@@/js/akpost.js"></script>
+<script src="@@ASSETS@@/js/akvellum.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden}
+body{background:#03060A;position:relative;font-family:"Manrope",sans-serif}
+#art{position:absolute;left:0;top:0;z-index:1}
+.grain{position:absolute;inset:0;z-index:2;pointer-events:none;mix-blend-mode:overlay;opacity:.07}
+.t{position:absolute;z-index:3}
+.mark{left:80px;top:78px;font-family:"Fraunces";font-weight:600;font-size:28px;letter-spacing:.04em;color:#DDE3E7;display:flex;align-items:center;gap:12px}
+.mark svg{width:22px;height:22px}
+.ctr{right:80px;top:82px;font-family:"JetBrains Mono";font-size:22px;color:#7F8B95;letter-spacing:.06em}
+.ctr b{color:#FFC72C;font-weight:400}
+.site{left:80px;bottom:44px;font-family:"JetBrains Mono";font-size:20px;color:#46545F;letter-spacing:.04em}
+.fr{font-family:"Fraunces";font-weight:300;font-variation-settings:"opsz" 144,"SOFT" 0,"WONK" 0;color:#0E1318}
+.mono{font-family:"JetBrains Mono";font-weight:400}
+.off{color:#DDE3E7}
+.q{left:120px;top:300px;width:640px;font-size:60px;line-height:1.12}
+.at{left:122px;top:700px;font-size:24px;letter-spacing:.07em;color:#3D4852}
+.body{left:82px;top:960px;width:900px;font-size:31px;line-height:1.38}
+</style></head>
+<body>
+<canvas id="art"></canvas>
+<div class="grain" id="grain"></div>
+<div class="t ctr" data-decorative><b>08</b> / 09</div>
+<div class="t fr q ink" id="q">"Powerful technology<br>like this can also<br>be used for powerful evil."</div>
+<div class="t mono at ink" id="a">U.S. ATTORNEY MICHAEL HEYMAN, TO KTUU</div>
+<div class="t body off" id="b">HB 47 passed the House 39 to 0. Its House title also named civil penalties for an organization that facilitates generating this material. It was sent to Senate Judiciary April 10th.</div>
+<div class="t site" data-decorative>alaskaaihq.com</div>
+<script>
+function R(id){var b=document.getElementById(id).getBoundingClientRect();return [b.left-18,b.top-10,b.width+36,b.height+20];}
+window.renderReady = new Promise(async function (resolve) {
+  await document.fonts.ready;
+  AK.fitText(document.getElementById('q'), { min: 50, max: 60, maxLines: 5 });
+  await new Promise(function (r) { setTimeout(r, 0); });
+  var c = AKV.canvas('art'), cx = c.cx;
+  var L = { x: 80, y: 220, w: 1080, h: 680, curl: { size: 300 } }, lift = 18;
+  AKV.table(cx, { slide: 8, pools: [{ x: 80, y: 220, w: 1000, h: 700, pad: 120 }] });
+  AKV.shadow(cx, L, { lift: lift });
+  AKV.pool(cx, L, { lift: lift, alpha: 0.85, inkEls: [document.getElementById('q')], inkAlpha: 0.6 });
+  AKV.leaf(cx, L, { seed: 20261216 + 8, fibres: 2000, reserve: [R('q'), R('a')], noRightEdge: true });
+  // vellum cockle: the sheet is not perfectly flat, so soft light and dark lobes sit where a
+  // simplex field crests; seeded per frame, clipped to the sheet
+  (function () {
+    var Lc = {x:L.x,y:L.y,w:L.w,h:L.h,curl:L.curl}; AK.reseed(2026121608);
+    cx.save(); cx.beginPath(); AKV.leafPath(cx, Lc); cx.clip();
+    for (var k = 0; k < 14; k++) {
+      var u = (k * 0.618034) % 1, w = ((k * 0.754877) % 1);
+      var x = Lc.x + u * Lc.w, y = Lc.y + w * Lc.h;
+      var s = AK.simplex2(x / 240, y / 240), r = 60 + 80 * Math.abs(AK.simplex2(y / 300, x / 300));
+      var g = cx.createRadialGradient(x - r * 0.25, y - r * 0.35, 4, x, y, r);
+      if (s > 0) { g.addColorStop(0, 'rgba(240,244,246,' + (0.06 * s).toFixed(3) + ')'); g.addColorStop(1, 'rgba(240,244,246,0)'); }
+      else { g.addColorStop(0, 'rgba(70,82,92,' + (-0.05 * s).toFixed(3) + ')'); g.addColorStop(1, 'rgba(70,82,92,0)'); }
+      cx.fillStyle = g; cx.beginPath(); cx.arc(x, y, r, 0, Math.PI * 2); cx.fill();
+    }
+    cx.restore();
+  })();
+
+  // the curl: the folded-back corner as a quarter cylinder, lit edge to shaded fold, with contact occlusion
+  var cs = 300, fx = L.x + L.w - cs, fy = L.y + L.h;
+  cx.save();
+  cx.filter = AKV.blurPx(cx, 14); cx.fillStyle = 'rgba(2,4,7,0.65)';
+  cx.beginPath(); cx.moveTo(fx - 20, fy + 30); cx.lineTo(fx + cs + 40, fy - cs + 10); cx.lineTo(fx + cs + 40, fy + 60); cx.closePath(); cx.fill();
+  cx.restore();
+  cx.save();
+  cx.beginPath(); cx.moveTo(fx, fy); cx.lineTo(fx + cs, fy - cs); cx.lineTo(fx + cs * 0.55, fy - cs * 0.30); cx.closePath();
+  var g = cx.createLinearGradient(fx + cs * 0.5, fy - cs * 0.5, fx + cs * 0.72, fy - cs * 0.28);
+  g.addColorStop(0, '#8C959B'); g.addColorStop(0.55, '#C8CFD3'); g.addColorStop(1, '#E6EBEE');
+  cx.fillStyle = g; cx.fill();
+  cx.strokeStyle = 'rgba(14,19,24,0.35)'; cx.lineWidth = 1; cx.stroke();
+  cx.restore();
+  // the seat row, 40 ticks: 39 solid and 1 open for the excused member, drawn from the array
+  var pts = []; for (var i = 0; i < 40; i++) pts.push([82 + i * 22, 1196]);
+  pts.forEach(function (p, i) { cx.beginPath(); cx.moveTo(p[0] - 3, p[1] + 9); cx.lineTo(p[0] - 3, p[1] - 9); cx.arc(p[0], p[1] - 9, 3, Math.PI, 0); cx.lineTo(p[0] + 3, p[1] + 9); cx.arc(p[0], p[1] + 9, 3, 0, Math.PI);
+    if (i < 39) { cx.fillStyle = '#C8CFD3'; cx.fill(); } else { cx.strokeStyle = '#C8CFD3'; cx.lineWidth = 1.5; cx.stroke(); } });
+  window.__akAssert = [{ what: "40 House seats, 39 yes and 1 excused", expect: 40, points: pts, unit: "marks" }];
+  window.__akMotifs = [{ what: "the curling corner", rect: [870, 620, 200, 260] }, { what: "the 40 seat row", rect: [78, 1182, 868, 28] }];
+  AKPOST.grade(cx, { w: 1080, h: 1350, exposure: 0, saturation: 1, contrast: 1.04, filmic: false, lift: [0.006, 0.008, 0.012], gain: [1, 1, 1], vignette: 0.12, dither: true, sharpen: 0 });
+  AK.grainOn(document.getElementById('grain'), { size: 280, strength: 45, seed: 1390 + 8 });
+  resolve(true);
+});
+</script>
+</body></html>

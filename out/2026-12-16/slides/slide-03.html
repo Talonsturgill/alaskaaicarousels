@@ -1,0 +1,103 @@
+<!doctype html>
+<!-- No.139 slide 03. THE ARITHMETIC. The leaf narrowed to a ruler strip at lift 8: 0 to 240 months at 3.6 px a month. -->
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/aktype.js"></script>
+<script src="@@ASSETS@@/js/akpost.js"></script>
+<script src="@@ASSETS@@/js/akvellum.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden}
+body{background:#03060A;position:relative;font-family:"Manrope",sans-serif}
+#art{position:absolute;left:0;top:0;z-index:1}
+.grain{position:absolute;inset:0;z-index:2;pointer-events:none;mix-blend-mode:overlay;opacity:.07}
+.t{position:absolute;z-index:3}
+.mark{left:80px;top:78px;font-family:"Fraunces";font-weight:600;font-size:28px;letter-spacing:.04em;color:#DDE3E7;display:flex;align-items:center;gap:12px}
+.mark svg{width:22px;height:22px}
+.ctr{right:80px;top:82px;font-family:"JetBrains Mono";font-size:22px;color:#7F8B95;letter-spacing:.06em}
+.ctr b{color:#FFC72C;font-weight:400}
+.site{left:80px;bottom:44px;font-family:"JetBrains Mono";font-size:20px;color:#46545F;letter-spacing:.04em}
+.fr{font-family:"Fraunces";font-weight:300;font-variation-settings:"opsz" 144,"SOFT" 0,"WONK" 0;color:#0E1318}
+.mono{font-family:"JetBrains Mono";font-weight:400}
+.off{color:#DDE3E7}
+#h{left:80px;top:170px;width:900px;font-size:84px;line-height:1.0;color:#F4F8FF}
+.body{left:82px;top:380px;width:900px;font-size:34px;line-height:1.38}
+.n{font-size:20px;color:#3D4852;top:700px}
+.lab{font-size:24px;letter-spacing:.05em;color:#DDE3E7;white-space:nowrap}
+.loop{left:80px;top:1168px;width:900px;font-size:32px;font-weight:500}
+</style></head>
+<body data-scale='[{"what":"months of prison on the ruler strip","axis":"x","unit":"months","from":[100,0],"to":[964,240],"band":[652,692],"marks":[{"at":100.0,"means":"0 months"},{"at":143.2,"means":"12 months"},{"at":186.4,"means":"24 months"},{"at":229.6,"means":"36 months"},{"at":272.8,"means":"48 months"},{"at":316.0,"means":"60 months"},{"at":359.2,"means":"72 months"},{"at":402.4,"means":"84 months"},{"at":445.6,"means":"96 months"},{"at":488.8,"means":"108 months"},{"at":532.0,"means":"120 months"},{"at":575.2,"means":"132 months"},{"at":618.4,"means":"144 months"},{"at":661.6,"means":"156 months"},{"at":704.8,"means":"168 months"},{"at":748.0,"means":"180 months, the sentence, 180 months"},{"at":791.2,"means":"192 months"},{"at":834.4,"means":"204 months"},{"at":877.6,"means":"216 months"},{"at":920.8,"means":"228 months"},{"at":964.0,"means":"240 months, the plea ceiling of 20 years"},{"at":820.0,"means":"prosecutors asked 200 months"}]}]'>
+<canvas id="art"></canvas>
+<div class="grain" id="grain"></div>
+<div class="t ctr" data-decorative><b>03</b> / 09</div>
+<h2 class="t fr" id="h">The bottom<br>of the agreed range.</h2>
+<div class="t body off" id="b">The plea set 15 to 20 years. Prosecutors asked for 200 months. The defense asked for 180. The court gave 180.</div>
+<div class="t mono n" style="left:104px" data-decorative>0</div><div class="t mono n" style="left:320px" data-decorative>60</div><div class="t mono n" style="left:536px" data-decorative>120</div><div class="t mono n" style="left:754px" data-decorative>180</div><div class="t mono n" style="left:922px" data-decorative>240</div>
+<div class="t mono n" style="left:94px;top:760px" data-decorative>MONTHS</div>
+<div class="t mono lab" id="l200" style="right:262px;top:584px">200 PROSECUTORS ASKED</div>
+<div class="t mono lab" id="l180" style="right:334px;top:846px">180 DEFENSE ASKED, COURT IMPOSED</div>
+<div class="t mono lab" id="l240" style="right:118px;top:892px">20 YEARS, PLEA CEILING</div>
+<div class="t loop off" id="l">Those are federal numbers. Alaska's code counts another way.</div>
+<div class="t site" data-decorative>alaskaaihq.com</div>
+<script>
+function R(id){var b=document.getElementById(id).getBoundingClientRect();return [b.left-18,b.top-10,b.width+36,b.height+20];}
+window.renderReady = new Promise(async function (resolve) {
+  await document.fonts.ready;
+
+  await new Promise(function (r) { setTimeout(r, 0); });
+  var c = AKV.canvas('art'), cx = c.cx;
+  var L = { x: 80, y: 640, w: 920, h: 180 }, lift = 8;
+  AKV.table(cx, { slide: 3, pools: [{ x: 80, y: 560, w: 920, h: 340, pad: 90 }] });
+  AKV.shadow(cx, L, { lift: lift });
+  AKV.pool(cx, L, { lift: lift, alpha: 0.85 });
+  AKV.leaf(cx, L, { seed: 20261216 + 3, fibres: 900 });
+  // vellum cockle: the sheet is not perfectly flat, so soft light and dark lobes sit where a
+  // simplex field crests; seeded per frame, clipped to the sheet
+  (function () {
+    var Lc = {x:L.x,y:L.y,w:L.w,h:L.h,curl:L.curl}; AK.reseed(2026121603);
+    cx.save(); cx.beginPath(); AKV.leafPath(cx, Lc); cx.clip();
+    for (var k = 0; k < 6; k++) {
+      var u = (k * 0.618034) % 1, w = ((k * 0.754877) % 1);
+      var x = Lc.x + u * Lc.w, y = Lc.y + w * Lc.h;
+      var s = AK.simplex2(x / 160, y / 160), r = 60 + 80 * Math.abs(AK.simplex2(y / 300, x / 300));
+      var g = cx.createRadialGradient(x - r * 0.25, y - r * 0.35, 4, x, y, r);
+      if (s > 0) { g.addColorStop(0, 'rgba(240,244,246,' + (0.06 * s).toFixed(3) + ')'); g.addColorStop(1, 'rgba(240,244,246,0)'); }
+      else { g.addColorStop(0, 'rgba(70,82,92,' + (-0.05 * s).toFixed(3) + ')'); g.addColorStop(1, 'rgba(70,82,92,0)'); }
+      cx.fillStyle = g; cx.beginPath(); cx.arc(x, y, r, 0, Math.PI * 2); cx.fill();
+    }
+    cx.restore();
+  })();
+
+  var X = function (m) { return 100 + 3.6 * m; };
+  // the agreed range, 180 to 240, a light wash below the tick band
+  cx.fillStyle = 'rgba(14,19,24,0.10)'; cx.beginPath(); cx.moveTo(X(180), 724); cx.lineTo(X(240), 724); cx.quadraticCurveTo(X(240) + 6, 769, X(240), 814); cx.lineTo(X(180), 814); cx.closePath(); cx.fill();
+  // graduations every 12 months, drawn from the same list the scale declares
+  for (var m = 0; m <= 240; m += 12) {
+    var big = m % 60 === 0;
+    cx.strokeStyle = big ? 'rgba(14,19,24,0.75)' : 'rgba(14,19,24,0.45)';
+    cx.lineWidth = big ? 1.5 : 0.75;
+    cx.beginPath(); cx.moveTo(X(m), 652); cx.lineTo(X(m), big ? 692 : 676); cx.stroke();
+  }
+  // the decisive marks: 180 full height and heaviest, 200 and 240 at 1.5 px
+  cx.strokeStyle = '#0E1318'; cx.lineWidth = 2.5;
+  cx.beginPath(); cx.moveTo(X(180), 652); cx.lineTo(X(180), 818); cx.stroke();
+  cx.lineWidth = 1.5;
+  cx.beginPath(); cx.moveTo(X(200), 652); cx.lineTo(X(200), 818); cx.stroke();
+  cx.beginPath(); cx.moveTo(X(240), 652); cx.lineTo(X(240), 818); cx.stroke();
+  // leaders, landing on the marks they name
+  var leaders = [
+    { target: "the 200 month mark", at: [X(200), 640], from: [X(200), 612], label: "200 PROSECUTORS ASKED" },
+    { target: "the 180 month mark", at: [X(180), 822], from: [X(180) - 2, 846], label: "180 DEFENSE ASKED, COURT IMPOSED" },
+    { target: "the 240 month mark", at: [X(240), 822], from: [X(240), 892], label: "20 YEARS, PLEA CEILING" }];
+  cx.strokeStyle = 'rgba(221,227,231,0.7)'; cx.lineWidth = 1;
+  leaders.forEach(function (d) { cx.beginPath(); cx.moveTo(d.from[0], d.from[1]); cx.lineTo(d.at[0], d.at[1]); cx.stroke(); d.to = d.at; });
+  window.__akLeaders = leaders;
+  window.__akAssert = [{ what: "180 months at 3.6 px a month from x 100", expect: 748, actual: X(180), tol: 1, unit: "px" }];
+  window.__akMotifs = [{ what: "the ruler strip at lift 8", rect: [90, 700, 880, 110] }];
+  AKPOST.grade(cx, { w: 1080, h: 1350, exposure: 0, saturation: 1, contrast: 1.04, filmic: false, lift: [0.006, 0.008, 0.012], gain: [1, 1, 1], vignette: 0.12, dither: true, sharpen: 0 });
+  AK.grainOn(document.getElementById('grain'), { size: 280, strength: 45, seed: 1390 + 3 });
+  resolve(true);
+});
+</script>
+</body></html>

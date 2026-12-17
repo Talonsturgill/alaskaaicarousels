@@ -1,0 +1,61 @@
+<!doctype html>
+<!-- No.139 slide 05. BREATHER. The leaf is gone; only its transmitted pool and the clause's ink shadow remain. -->
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/aktype.js"></script>
+<script src="@@ASSETS@@/js/akpost.js"></script>
+<script src="@@ASSETS@@/js/akvellum.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden}
+body{background:#03060A;position:relative;font-family:"Manrope",sans-serif}
+#art{position:absolute;left:0;top:0;z-index:1}
+.grain{position:absolute;inset:0;z-index:2;pointer-events:none;mix-blend-mode:overlay;opacity:.07}
+.t{position:absolute;z-index:3}
+.mark{left:80px;top:78px;font-family:"Fraunces";font-weight:600;font-size:28px;letter-spacing:.04em;color:#DDE3E7;display:flex;align-items:center;gap:12px}
+.mark svg{width:22px;height:22px}
+.ctr{right:80px;top:82px;font-family:"JetBrains Mono";font-size:22px;color:#7F8B95;letter-spacing:.06em}
+.ctr b{color:#FFC72C;font-weight:400}
+.site{left:80px;bottom:44px;font-family:"JetBrains Mono";font-size:20px;color:#46545F;letter-spacing:.04em}
+.fr{font-family:"Fraunces";font-weight:300;font-variation-settings:"opsz" 144,"SOFT" 0,"WONK" 0;color:#0E1318}
+.mono{font-family:"JetBrains Mono";font-weight:400}
+.off{color:#DDE3E7}
+.ghost{left:168px;top:500px;width:760px;font-size:90px;line-height:1.02;visibility:hidden}
+.line{left:120px;top:1124px;width:880px;font-size:56px;line-height:1.1;color:#DDE3E7}
+</style></head>
+<body data-breather>
+<canvas id="art"></canvas>
+<div class="grain" id="grain"></div>
+<div class="t ctr" data-decorative><b>05</b> / 09</div>
+<div class="t fr ghost" id="g" data-decorative>"regardless of whether<br>an actual child<br>was used"</div>
+<div class="t fr line" id="ln">Since July 1st, the law doesn't<br>ask for an original.</div>
+<div class="t site" data-decorative>alaskaaihq.com</div>
+<script>
+function R(id){var b=document.getElementById(id).getBoundingClientRect();return [b.left-18,b.top-10,b.width+36,b.height+20];}
+window.renderReady = new Promise(async function (resolve) {
+  await document.fonts.ready;
+  AK.fitText(document.getElementById('ln'), { min: 46, max: 56, maxLines: 2 });
+  await new Promise(function (r) { setTimeout(r, 0); });
+  var c = AKV.canvas('art'), cx = c.cx;
+  var L = { x: 120, y: 240, w: 840, h: 800 }, lift = 40;
+  AKV.table(cx, { slide: 5, pools: [{ x: 120, y: 240, w: 840, h: 820, pad: 60 }] });
+  // no sheet: the pool alone, brighter at its core, its edge soft, the clause still inside it
+  AKV.pool(cx, L, { lift: lift, alpha: 0.62, edge: 22, inkEls: [document.getElementById('g')], inkAlpha: 0.55, inkBlur: 14 });
+  var v = AKV.shadowVec(lift);
+  var core = cx.createRadialGradient(L.x + v.dx + L.w / 2, L.y + v.dy + L.h * 0.4, 40, L.x + v.dx + L.w / 2, L.y + v.dy + L.h * 0.4, L.w * 0.7);
+  core.addColorStop(0, 'rgba(120,136,150,0.34)'); core.addColorStop(1, 'rgba(96,110,122,0)');
+  cx.save(); cx.beginPath(); AKV.leafPath(cx, { x: L.x + v.dx, y: L.y + v.dy, w: L.w, h: L.h }); cx.clip();
+  cx.fillStyle = core; cx.beginPath(); cx.arc(L.x + v.dx + L.w / 2, L.y + v.dy + L.h * 0.4, L.w * 0.75, 0, Math.PI * 2); cx.fill();
+  // the sheet's fibre, transmitted, very faint
+  var rnd = AK.rng(20261216 + 5); cx.lineWidth = 0.6;
+  for (var i = 0; i < 1600; i++) { var x = L.x + v.dx + rnd() * L.w, y = L.y + v.dy + rnd() * L.h, a = (rnd() - .5) * .5;
+    cx.strokeStyle = 'rgba(150,162,170,0.05)'; cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x + Math.cos(a) * 8, y + Math.sin(a) * 8); cx.stroke(); }
+  cx.restore();
+  window.__akMotifs = [{ what: "the empty transmitted pool", rect: [140, 270, 800, 760] }];
+  AKPOST.grade(cx, { w: 1080, h: 1350, exposure: 0, saturation: 1, contrast: 1.04, filmic: false, lift: [0.006, 0.008, 0.012], gain: [1, 1, 1], vignette: 0.12, dither: true, sharpen: 0 });
+  AK.grainOn(document.getElementById('grain'), { size: 280, strength: 45, seed: 1390 + 5 });
+  resolve(true);
+});
+</script>
+</body></html>

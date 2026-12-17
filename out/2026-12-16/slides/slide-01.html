@@ -1,0 +1,85 @@
+<!doctype html>
+<!-- No.139 slide 01, COVER. The vellum leaf lies flat (lift 4) on honed glass under one
+     cold softbox, cut by the right edge; 180 hairline rulings, one per month of the
+     sentence, are the leaf's ruled ground. -->
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/aktype.js"></script>
+<script src="@@ASSETS@@/js/akpost.js"></script>
+<script src="@@ASSETS@@/js/akvellum.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden}
+body{background:#03060A;position:relative;font-family:"Manrope",sans-serif}
+#art{position:absolute;left:0;top:0;z-index:1}
+.grain{position:absolute;inset:0;z-index:2;pointer-events:none;mix-blend-mode:overlay;opacity:.07}
+.t{position:absolute;z-index:3}
+.mark{left:80px;top:78px;font-family:"Fraunces";font-weight:600;font-size:28px;letter-spacing:.04em;color:#DDE3E7;display:flex;align-items:center;gap:12px}
+.mark svg{width:22px;height:22px}
+.ctr{right:80px;top:82px;font-family:"JetBrains Mono";font-size:22px;color:#7F8B95;letter-spacing:.06em}
+.ctr b{color:#FFC72C;font-weight:400}
+h1{left:220px;top:360px;font-family:"Fraunces";font-weight:300;font-variation-settings:"opsz" 144,"SOFT" 0,"WONK" 0;font-size:220px;line-height:.9;letter-spacing:-.02em;color:#0E1318;white-space:nowrap}
+.sub{left:226px;top:640px;width:760px;font-family:"Fraunces";font-weight:300;font-variation-settings:"opsz" 72,"SOFT" 0,"WONK" 0;font-size:62px;line-height:1.1;color:#1A2128}
+.site{left:80px;bottom:44px;font-family:"JetBrains Mono";font-size:20px;color:#46545F;letter-spacing:.04em}
+</style></head>
+<body>
+<canvas id="art"></canvas>
+<div class="grain" id="grain"></div>
+<div class="t mark"><svg viewBox="-12 -12 24 24"><path d="M0,-11 L2.2,-2.2 L11,0 L2.2,2.2 L0,11 L-2.2,2.2 L-11,0 L-2.2,-2.2Z" fill="#FFC72C"/></svg>ALASKA.AI</div>
+<div class="t ctr" data-decorative><b>01</b> / 09</div>
+<h1 class="t ink" id="h">15 years.</h1>
+<div class="t sub ink" id="s">for AI abuse images made<br>from nonexplicit photos of children.</div>
+<div class="t site" data-decorative>alaskaaihq.com</div>
+<script>
+window.renderReady = new Promise(async function (resolve) {
+  await document.fonts.ready;
+  AK.fitText(document.getElementById('s'), { min: 48, max: 62, maxLines: 2 });
+  await new Promise(function (r) { setTimeout(r, 0); });
+  var c = AKV.canvas('art'), cx = c.cx;
+  var L = { x: 152, y: 300, w: 1048, h: 850 }, lift = 4;
+  AKV.table(cx, { slide: 1, pools: [L] });
+  AKV.shadow(cx, L, { lift: lift });
+  AKV.pool(cx, L, { lift: lift, inkEls: [document.getElementById('h'), document.getElementById('s')], alpha: 0.8 });
+  var rect = function (el) { var b = el.getBoundingClientRect(); return [b.left - 20, b.top - 10, b.width + 40, b.height + 20]; };
+  var res = [rect(document.getElementById('h')), rect(document.getElementById('s'))];
+  AKV.leaf(cx, L, { seed: 20261216 + 1, fibres: 2400, reserve: res, noRightEdge: true });
+  // vellum cockle: the sheet is not perfectly flat, so soft light and dark lobes sit where a
+  // simplex field crests; seeded per frame, clipped to the sheet
+  (function () {
+    var Lc = {x:L.x,y:L.y,w:L.w,h:L.h,curl:L.curl}; AK.reseed(2026121601);
+    cx.save(); cx.beginPath(); AKV.leafPath(cx, Lc); cx.clip();
+    for (var k = 0; k < 14; k++) {
+      var u = (k * 0.618034) % 1, w = ((k * 0.754877) % 1);
+      var x = Lc.x + u * Lc.w, y = Lc.y + w * Lc.h;
+      var s = AK.simplex2(x / 260, y / 260), r = 60 + 80 * Math.abs(AK.simplex2(y / 300, x / 300));
+      var g = cx.createRadialGradient(x - r * 0.25, y - r * 0.35, 4, x, y, r);
+      if (s > 0) { g.addColorStop(0, 'rgba(240,244,246,' + (0.06 * s).toFixed(3) + ')'); g.addColorStop(1, 'rgba(240,244,246,0)'); }
+      else { g.addColorStop(0, 'rgba(70,82,92,' + (-0.05 * s).toFixed(3) + ')'); g.addColorStop(1, 'rgba(70,82,92,0)'); }
+      cx.fillStyle = g; cx.beginPath(); cx.arc(x, y, r, 0, Math.PI * 2); cx.fill();
+    }
+    cx.restore();
+  })();
+
+  // 180 hairline rulings, one per month of the sentence, at 4.4 px pitch, drawn from the array
+  var pts = [];
+  for (var i = 0; i < 180; i++) pts.push([L.x + 520, L.y + 30 + i * 4.4]);
+  cx.save(); cx.beginPath(); AKV.leafPath(cx, L); cx.clip();
+  cx.lineWidth = 0.75;
+  pts.forEach(function (p) {
+    var inRes = res.some(function (r) { return p[1] > r[1] && p[1] < r[1] + r[3]; });
+    cx.strokeStyle = inRes ? 'rgba(126,136,142,0.10)' : 'rgba(126,136,142,0.26)';
+    cx.beginPath(); cx.moveTo(L.x + 40, p[1]); cx.lineTo(L.x + L.w, p[1]); cx.stroke();
+  });
+  // one heavier ruling closes the 180th month
+  cx.lineWidth = 1.6; cx.strokeStyle = 'rgba(61,72,82,0.55)';
+  cx.beginPath(); cx.moveTo(L.x + 40, pts[179][1] + 4.4); cx.lineTo(L.x + L.w, pts[179][1] + 4.4); cx.stroke();
+  cx.restore();
+  window.__akAssert = [{ what: "180 rulings, one per month of the 15 year sentence", expect: 180, points: pts, unit: "marks" }];
+  window.__akMotifs = [{ what: "the vellum leaf at lift 4, cut by the right edge", rect: [160, 320, 900, 800] }];
+  AKPOST.grade(cx, { w: 1080, h: 1350, exposure: 0, saturation: 1, contrast: 1.04, filmic: false, lift: [0.006, 0.008, 0.012], gain: [1, 1, 1], vignette: 0.12, dither: true, sharpen: 0 });
+  AK.grainOn(document.getElementById('grain'), { size: 280, strength: 45, seed: 1391 });
+  resolve(true);
+});
+</script>
+</body></html>

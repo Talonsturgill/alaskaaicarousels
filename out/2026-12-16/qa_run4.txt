@@ -1,0 +1,14 @@
+[ok  ] slide-01.html  fails=0 warns=0
+[warn] slide-02.html  fails=0 warns=1
+    warn: top-loaded composition: the bottom third carries 61% of this slide's own average craft density (top 11% / mid 14% / bottom 6% of cells carrying craft) -- the dead lower zone. Extend the anchor, run the annotation furniture down, or move the mass; do not answer it with a bigger quiet zone
+[ok  ] slide-03.html  fails=0 warns=0
+[ok  ] slide-04.html  fails=0 warns=0
+[warn] slide-05.html  fails=0 warns=1
+    warn: top-loaded composition: the bottom third carries 57% of this slide's own average craft density (top 10% / mid 33% / bottom 10% of cells carrying craft) -- the dead lower zone. Extend the anchor, run the annotation furniture down, or move the mass; do not answer it with a bigger quiet zone [data-breather]
+[ok  ] slide-06.html  fails=0 warns=0
+[warn] slide-07.html  fails=0 warns=1
+    warn: top-loaded composition: the bottom third carries 74% of this slide's own average craft density (top 5% / mid 14% / bottom 6% of cells carrying craft) -- the dead lower zone. Extend the anchor, run the annotation furniture down, or move the mass; do not answer it with a bigger quiet zone
+[ok  ] slide-08.html  fails=0 warns=0
+[ok  ] slide-09.html  fails=0 warns=0
+reuse census (a record for the flow critic, not a gate): on more than 3 frames: AKV.canvas on 01,02,03,04,05,06,07,08,09; AKV.leaf on 01,02,03,04,06,07,08,09; AKV.leafPath on 01,02,03,04,05,06,07,08,09; AKV.pool on 01,02,03,04,05,06,07,08,09; AKV.shadow on 01,02,03,04,06,07,08,09; AKV.table on 01,02,03,04,05,06,07,08,09
+verdict: WARN  (report -> out/2026-12-16/render/machine_qa.json)

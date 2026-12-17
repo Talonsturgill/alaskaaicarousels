@@ -1,0 +1,252 @@
+{
+  "slides": [
+    {
+      "file": "slide-01.html",
+      "fails": [],
+      "warns": [],
+      "motifs": [
+        "'the vellum leaf at lift 4, cut by the right edge': canvas 11.5 dE, page 78.1 dE, 66% of its rect is clear of opaque DOM (h1#h.t stands on the rest)"
+      ],
+      "fits": [
+        "s 'for AI abuse images madefrom nonexplicit pho' fits 2/2 lines at 51.5px"
+      ],
+      "asserts": [
+        "'180 rulings, one per month of the 15 year sentence' holds: 180 vs 180 marks, counted over 180 declared marks (within 0)",
+        "'180 rulings, one per month of the 15 year sentence': 180 mark centres probed at r=4px, cohort median 6.6 dE, all present (weakest 2.8 dE)"
+      ]
+    },
+    {
+      "file": "slide-02.html",
+      "fails": [],
+      "warns": [
+        "top-loaded composition: the bottom third carries 61% of this slide's own average craft density (top 11% / mid 14% / bottom 6% of cells carrying craft) -- the dead lower zone. Extend the anchor, run the annotation furniture down, or move the mass; do not answer it with a bigger quiet zone"
+      ],
+      "motifs": [
+        "'the leaf at lift 4 entering from the left edge': canvas 11.4 dE, page 78.6 dE, 61% of its rect is clear of opaque DOM (div#b.t stands on the rest)"
+      ],
+      "fits": [
+        "h 'A former JBER soldier,sentenced to 15 years.' fits 2/2 lines at 75.5px",
+        "b 'Seth Herrera used AI tools to alter nonexpli' fits 4/6 lines at 33.5px"
+      ]
+    },
+    {
+      "file": "slide-03.html",
+      "fails": [],
+      "warns": [],
+      "motifs": [
+        "'the ruler strip at lift 8': canvas 11.8 dE, page 61.9 dE, 92% of its rect is clear of opaque DOM (div.t stands on the rest)"
+      ],
+      "scales": [
+        "'months of prison on the ruler strip' runs 0 months at 100 to 240 months at 964; 22 declared mark(s), and the band's census finds no others"
+      ],
+      "leaders": [
+        "leader 'the 200 month mark' lands 0.0px from its target",
+        "leader 'the 180 month mark' lands 0.0px from its target",
+        "leader 'the 240 month mark' lands 0.0px from its target",
+        "leader 'the 200 month mark' meets its label 2.0px away",
+        "leader 'the 180 month mark' meets its label 0.0px away",
+        "leader 'the 240 month mark' meets its label 2.0px away",
+        "leader 'the 200 month mark' is drawn 28 px at 90 degrees, inside the pointer band",
+        "leader 'the 180 month mark' is drawn 24 px at 85 degrees, inside the pointer band",
+        "leader 'the 240 month mark' is drawn 70 px at 90 degrees, inside the pointer band"
+      ],
+      "asserts": [
+        "'180 months at 3.6 px a month from x 100' holds: 748 vs 748 px (within 1)"
+      ]
+    },
+    {
+      "file": "slide-04.html",
+      "fails": [],
+      "warns": [],
+      "motifs": [
+        "'the leaf at lift 40 with its separated shadow': canvas 10.3 dE, page 79.6 dE, 65% of its rect is clear of opaque DOM (div#c.t stands on the rest)"
+      ],
+      "fits": [
+        "c '\"regardless of whetheran actual childwas use' fits 3/3 lines at 95.5px"
+      ]
+    },
+    {
+      "file": "slide-05.html",
+      "fails": [],
+      "warns": [
+        "top-loaded composition: the bottom third carries 57% of this slide's own average craft density (top 10% / mid 33% / bottom 10% of cells carrying craft) -- the dead lower zone. Extend the anchor, run the annotation furniture down, or move the mass; do not answer it with a bigger quiet zone [data-breather]"
+      ],
+      "motifs": [
+        "'the empty transmitted pool': canvas 10.6 dE, page 10.5 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "fits": [
+        "ln 'Since July 1st, the law doesn'task for an or' fits 2/2 lines at 55.5px"
+      ]
+    },
+    {
+      "file": "slide-06.html",
+      "fails": [],
+      "warns": [],
+      "motifs": [
+        "'the statute card leaf at lift 40': canvas 14.7 dE, page 78.6 dE, 51% of its rect is clear of opaque DOM (div.a stands on the rest)"
+      ],
+      "asserts": [
+        "'100 margin ticks, the 100 item presumption' holds: 100 vs 100 marks, counted over 100 declared marks (within 0)",
+        "'100 margin ticks, the 100 item presumption': 100 mark centres probed at r=4px, cohort median 43.3 dE, all present (weakest 36.8 dE)"
+      ]
+    },
+    {
+      "file": "slide-07.html",
+      "fails": [],
+      "warns": [
+        "top-loaded composition: the bottom third carries 74% of this slide's own average craft density (top 5% / mid 14% / bottom 6% of cells carrying craft) -- the dead lower zone. Extend the anchor, run the annotation furniture down, or move the mass; do not answer it with a bigger quiet zone"
+      ],
+      "motifs": [
+        "'the timeline strip at lift 12': canvas 29.7 dE, page 65.9 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "scales": [
+        "'the case and the statute on one calendar' runs 0 months since December 2022 at 100 to 49 months since December 2022 at 982; 12 declared mark(s), and the band's census finds no others"
+      ],
+      "leaders": [
+        "leader 'december 2022, ai tools' lands 0.0px from its target",
+        "leader 'august 2023, moves to alaska' lands 0.0px from its target",
+        "leader 'may 2024, devices seized' lands 0.0px from its target",
+        "leader 'august 2024, arrested at jber' lands 0.0px from its target",
+        "leader 'june 24th, pleads guilty' lands 0.0px from its target",
+        "leader 'december 16th, sentence reported' lands 0.0px from its target",
+        "leader 'june 18th, hb 239 chaptered' lands 0.0px from its target",
+        "leader 'july 1st, in force' lands 0.0px from its target",
+        "leader 'december 2022, ai tools' meets its label 1.0px away",
+        "leader 'august 2023, moves to alaska' meets its label 1.0px away",
+        "leader 'may 2024, devices seized' meets its label 1.0px away",
+        "leader 'august 2024, arrested at jber' meets its label 1.0px away",
+        "leader 'june 24th, pleads guilty' meets its label 1.0px away",
+        "leader 'december 16th, sentence reported' meets its label 1.0px away",
+        "leader 'june 18th, hb 239 chaptered' meets its label 1.0px away",
+        "leader 'july 1st, in force' meets its label 1.0px away",
+        "leader 'december 2022, ai tools' is drawn 8 px at 75 degrees, inside the pointer band",
+        "leader 'august 2023, moves to alaska' is drawn 8 px at 75 degrees, inside the pointer band",
+        "leader 'may 2024, devices seized' is drawn 8 px at 75 degrees, inside the pointer band",
+        "leader 'august 2024, arrested at jber' is drawn 32 px at 86 degrees, inside the pointer band",
+        "leader 'june 24th, pleads guilty' is drawn 8 px at 80 degrees, inside the pointer band",
+        "leader 'december 16th, sentence reported' is drawn 8 px at 75 degrees, inside the pointer band",
+        "leader 'june 18th, hb 239 chaptered' is drawn 16 px at 45 degrees, inside the pointer band",
+        "leader 'july 1st, in force' is drawn 43 px at 72 degrees, inside the pointer band"
+      ]
+    },
+    {
+      "file": "slide-08.html",
+      "fails": [],
+      "warns": [],
+      "motifs": [
+        "'the curling corner': canvas 75.4 dE, page 75.1 dE, 100% of its rect is clear of opaque DOM",
+        "'the 40 seat row': canvas 77.7 dE, page 77.8 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "fits": [
+        "q '\"Powerful technologylike this can alsobe use' fits 3/5 lines at 59.5px"
+      ],
+      "asserts": [
+        "'40 House seats, 39 yes and 1 excused' holds: 40 vs 40 marks, counted over 40 declared marks (within 0)",
+        "'40 House seats, 39 yes and 1 excused': 40 mark centres probed at r=11px, cohort median 77.3 dE, all present (weakest 75.8 dE)"
+      ]
+    },
+    {
+      "file": "slide-09.html",
+      "fails": [],
+      "warns": [],
+      "motifs": [
+        "'the flat leaf at lift 4': canvas 13.6 dE, page 79.6 dE, 67% of its rect is clear of opaque DOM (div#q.t stands on the rest)"
+      ],
+      "fits": [
+        "q 'Should the companybehind the toolshare the l' fits 3/4 lines at 71.5px"
+      ]
+    }
+  ],
+  "fails": 0,
+  "warns": 3,
+  "verdict": "WARN",
+  "reuse": {
+    "limit": 3,
+    "recorded": 9,
+    "helpers": [
+      {
+        "call": "AKV.canvas",
+        "slides": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      },
+      {
+        "call": "AKV.leaf",
+        "slides": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          7,
+          8,
+          9
+        ]
+      },
+      {
+        "call": "AKV.leafPath",
+        "slides": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      },
+      {
+        "call": "AKV.pool",
+        "slides": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      },
+      {
+        "call": "AKV.shadow",
+        "slides": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          7,
+          8,
+          9
+        ]
+      },
+      {
+        "call": "AKV.table",
+        "slides": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      }
+    ],
+    "functions": []
+  }
+}

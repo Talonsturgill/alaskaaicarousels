@@ -1,0 +1,77 @@
+<!doctype html>
+<!-- No.139 slide 04. THE HINGE. The leaf lifted to 40: its shadow separates and the clause falls through as soft letters. -->
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/aktype.js"></script>
+<script src="@@ASSETS@@/js/akpost.js"></script>
+<script src="@@ASSETS@@/js/akvellum.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden}
+body{background:#03060A;position:relative;font-family:"Manrope",sans-serif}
+#art{position:absolute;left:0;top:0;z-index:1}
+.grain{position:absolute;inset:0;z-index:2;pointer-events:none;mix-blend-mode:overlay;opacity:.07}
+.t{position:absolute;z-index:3}
+.mark{left:80px;top:78px;font-family:"Fraunces";font-weight:600;font-size:28px;letter-spacing:.04em;color:#DDE3E7;display:flex;align-items:center;gap:12px}
+.mark svg{width:22px;height:22px}
+.ctr{right:80px;top:82px;font-family:"JetBrains Mono";font-size:22px;color:#7F8B95;letter-spacing:.06em}
+.ctr b{color:#FFC72C;font-weight:400}
+.site{left:80px;bottom:44px;font-family:"JetBrains Mono";font-size:20px;color:#46545F;letter-spacing:.04em}
+.fr{font-family:"Fraunces";font-weight:300;font-variation-settings:"opsz" 144,"SOFT" 0,"WONK" 0;color:#0E1318}
+.mono{font-family:"JetBrains Mono";font-weight:400}
+.off{color:#DDE3E7}
+.st{left:170px;top:430px;font-size:24px;letter-spacing:.08em;color:#3D4852}
+.cl{left:168px;top:500px;width:760px;font-size:96px;line-height:1.02}
+.cl span{text-decoration:underline 5px #FFC72C;text-underline-offset:14px}
+.body{left:122px;top:1108px;width:860px;font-size:32px;line-height:1.36}
+</style></head>
+<body>
+<canvas id="art"></canvas>
+<div class="grain" id="grain"></div>
+<div class="t ctr" data-decorative><b>04</b> / 09</div>
+<div class="t mono st ink" id="m">AS 11.61.121 AND .122, IN FORCE JULY 1ST</div>
+<div class="t fr cl ink" id="c">"<span>regardless</span> of whether<br>an actual child<br>was used"</div>
+<div class="t body off" id="b">HB 239 wrote it into Alaska's code this year. A generated image is now its own state crime.</div>
+<div class="t site" data-decorative>alaskaaihq.com</div>
+<script>
+function R(id){var b=document.getElementById(id).getBoundingClientRect();return [b.left-18,b.top-10,b.width+36,b.height+20];}
+window.renderReady = new Promise(async function (resolve) {
+  await document.fonts.ready;
+  AK.fitText(document.getElementById('c'), { min: 80, max: 96, maxLines: 3 });
+  await new Promise(function (r) { setTimeout(r, 0); });
+  var c = AKV.canvas('art'), cx = c.cx;
+  var L = { x: 120, y: 240, w: 840, h: 800 }, lift = 40;
+  AKV.table(cx, { slide: 4, pools: [{ x: 120, y: 240, w: 840, h: 820, pad: 140 }] });
+  AKV.shadow(cx, L, { lift: lift, ambient: 0.6, contact: 0.0 });
+  AKV.pool(cx, L, { lift: lift, alpha: 0.9, inkEls: [document.getElementById('c'), document.getElementById('m')], inkAlpha: 0.85 });
+  AKV.leaf(cx, L, { seed: 20261216 + 4, fibres: 2200, reserve: [R('c'), R('m')] });
+  // vellum cockle: the sheet is not perfectly flat, so soft light and dark lobes sit where a
+  // simplex field crests; seeded per frame, clipped to the sheet
+  (function () {
+    var Lc = {x:L.x,y:L.y,w:L.w,h:L.h,curl:L.curl}; AK.reseed(2026121604);
+    cx.save(); cx.beginPath(); AKV.leafPath(cx, Lc); cx.clip();
+    for (var k = 0; k < 14; k++) {
+      var u = (k * 0.618034) % 1, w = ((k * 0.754877) % 1);
+      var x = Lc.x + u * Lc.w, y = Lc.y + w * Lc.h;
+      var s = AK.simplex2(x / 280, y / 280), r = 60 + 80 * Math.abs(AK.simplex2(y / 300, x / 300));
+      var g = cx.createRadialGradient(x - r * 0.25, y - r * 0.35, 4, x, y, r);
+      if (s > 0) { g.addColorStop(0, 'rgba(240,244,246,' + (0.06 * s).toFixed(3) + ')'); g.addColorStop(1, 'rgba(240,244,246,0)'); }
+      else { g.addColorStop(0, 'rgba(70,82,92,' + (-0.05 * s).toFixed(3) + ')'); g.addColorStop(1, 'rgba(70,82,92,0)'); }
+      cx.fillStyle = g; cx.beginPath(); cx.arc(x, y, r, 0, Math.PI * 2); cx.fill();
+    }
+    cx.restore();
+  })();
+
+  // the softbox lobe passing under the sheet, visible where the pool shows past the leaf foot
+  var v = AKV.shadowVec(lift);
+  var g = cx.createLinearGradient(0, L.y + L.h, 0, L.y + L.h + v.dy + 30);
+  g.addColorStop(0, 'rgba(58,68,76,0.55)'); g.addColorStop(1, 'rgba(58,68,76,0)');
+  cx.fillStyle = g; cx.beginPath(); cx.moveTo(L.x + v.dx, L.y + L.h); cx.lineTo(L.x + v.dx + L.w, L.y + L.h); cx.quadraticCurveTo(L.x + v.dx + L.w / 2, L.y + L.h + v.dy + 50, L.x + v.dx, L.y + L.h); cx.fill();
+  window.__akMotifs = [{ what: "the leaf at lift 40 with its separated shadow", rect: [130, 250, 820, 780] }];
+  AKPOST.grade(cx, { w: 1080, h: 1350, exposure: 0, saturation: 1, contrast: 1.04, filmic: false, lift: [0.006, 0.008, 0.012], gain: [1, 1, 1], vignette: 0.12, dither: true, sharpen: 0 });
+  AK.grainOn(document.getElementById('grain'), { size: 280, strength: 45, seed: 1390 + 4 });
+  resolve(true);
+});
+</script>
+</body></html>

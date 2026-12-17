@@ -1,0 +1,93 @@
+<!doctype html>
+<!-- No.139 slide 07. TWO CLOCKS. The leaf as a timeline strip at lift 12, December 2022 to December 2026 at 18 px a month; ticks keyed by number. -->
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/aktype.js"></script>
+<script src="@@ASSETS@@/js/akpost.js"></script>
+<script src="@@ASSETS@@/js/akvellum.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden}
+body{background:#03060A;position:relative;font-family:"Manrope",sans-serif}
+#art{position:absolute;left:0;top:0;z-index:1}
+.grain{position:absolute;inset:0;z-index:2;pointer-events:none;mix-blend-mode:overlay;opacity:.07}
+.t{position:absolute;z-index:3}
+.mark{left:80px;top:78px;font-family:"Fraunces";font-weight:600;font-size:28px;letter-spacing:.04em;color:#DDE3E7;display:flex;align-items:center;gap:12px}
+.mark svg{width:22px;height:22px}
+.ctr{right:80px;top:82px;font-family:"JetBrains Mono";font-size:22px;color:#7F8B95;letter-spacing:.06em}
+.ctr b{color:#FFC72C;font-weight:400}
+.site{left:80px;bottom:44px;font-family:"JetBrains Mono";font-size:20px;color:#46545F;letter-spacing:.04em}
+.fr{font-family:"Fraunces";font-weight:300;font-variation-settings:"opsz" 144,"SOFT" 0,"WONK" 0;color:#0E1318}
+.mono{font-family:"JetBrains Mono";font-weight:400}
+.off{color:#DDE3E7}
+#h{left:80px;top:170px;font-size:84px;line-height:1;color:#F4F8FF}
+.key{font-size:24px;letter-spacing:.03em;color:#DDE3E7;white-space:nowrap}
+.key b{display:inline-block;width:30px;color:#9AA6B0;font-weight:400}
+.num{font-size:24px;color:#DDE3E7}
+.law{color:#AEB9C2}
+.cap{font-size:20px;letter-spacing:.08em;color:#7F8B95}
+.body{left:82px;top:1010px;width:880px;font-size:32px;line-height:1.36}
+</style></head>
+<body data-scale='[{"what":"the case and the statute on one calendar","axis":"x","unit":"months since December 2022","from":[100,0],"to":[982,49],"band":[602,640],"marks":[{"at":100.0,"means":"december 2022, ai tools"},{"at":244.0,"means":"august 2023, moves to alaska"},{"at":406.0,"means":"may 2024, devices seized"},{"at":460.0,"means":"august 2024, arrested at jber"},{"at":869.8,"means":"june 24th, pleads guilty"},{"at":973.0,"means":"december 16th, sentence reported"},{"at":866.2,"means":"june 18th, hb 239 chaptered"},{"at":874.0,"means":"july 1st, in force"},{"at":118.0,"means":"january 2023"},{"at":334.0,"means":"january 2024"},{"at":550.0,"means":"january 2025"},{"at":766.0,"means":"january 2026"}]}]'>
+<canvas id="art"></canvas>
+<div class="grain" id="grain"></div>
+<div class="t ctr" data-decorative><b>07</b> / 09</div>
+<div class="t fr" id="h">Two clocks.</div>
+<div class="t mono cap" data-decorative style="left:82px;top:262px">THE CASE</div><div class="t mono cap" data-decorative style="left:82px;top:782px">THE STATUTE</div>
+<div class="t mono key" style="left:82px;top:300px"><b>1</b>DECEMBER 2022, AI TOOLS</div><div class="t mono key" style="left:82px;top:340px"><b>2</b>AUGUST 2023, MOVES TO ALASKA</div><div class="t mono key" style="left:82px;top:380px"><b>3</b>MAY 2024, DEVICES SEIZED</div><div class="t mono key" style="left:82px;top:420px"><b>4</b>AUGUST 2024, ARRESTED AT JBER</div><div class="t mono key" style="left:82px;top:460px"><b>5</b>JUNE 24TH, PLEADS GUILTY</div><div class="t mono key" style="left:82px;top:500px"><b>6</b>DECEMBER 16TH, SENTENCE REPORTED</div><div class="t mono key law" style="left:82px;top:820px"><b>A</b>JUNE 18TH, HB 239 CHAPTERED</div><div class="t mono key law" style="left:82px;top:860px"><b>B</b>JULY 1ST, IN FORCE</div><div class="t mono num" id="n0" style="left:95px;top:560px">1</div><div class="t mono num" id="n1" style="left:239px;top:560px">2</div><div class="t mono num" id="n2" style="left:401px;top:560px">3</div><div class="t mono num" id="n3" style="left:455px;top:536px">4</div><div class="t mono num" id="n4" style="left:864px;top:560px">5</div><div class="t mono num" id="n5" style="left:968px;top:560px">6</div><div class="t mono num law" id="m0" style="left:848px;top:694px">A</div><div class="t mono num law" id="m1" style="left:880px;top:724px">B</div>
+<div class="t body off" id="b">His arrest came nearly two years before Alaska's statute took effect. His sentence is federal.</div>
+<div class="t site" data-decorative>alaskaaihq.com</div>
+<script>
+function R(id){var b=document.getElementById(id).getBoundingClientRect();return [b.left-18,b.top-10,b.width+36,b.height+20];}
+window.renderReady = new Promise(async function (resolve) {
+  await document.fonts.ready;
+
+  await new Promise(function (r) { setTimeout(r, 0); });
+  var c = AKV.canvas('art'), cx = c.cx;
+  var L = { x: 80, y: 600, w: 920, h: 80 }, lift = 12;
+  AKV.table(cx, { slide: 7, pools: [{ x: 80, y: 520, w: 920, h: 300, pad: 90 }] });
+  AKV.shadow(cx, L, { lift: lift });
+  AKV.pool(cx, L, { lift: lift, alpha: 0.85 });
+  AKV.leaf(cx, L, { seed: 20261216 + 7, fibres: 500 });
+  // vellum cockle: the sheet is not perfectly flat, so soft light and dark lobes sit where a
+  // simplex field crests; seeded per frame, clipped to the sheet
+  (function () {
+    var Lc = {x:L.x,y:L.y,w:L.w,h:L.h,curl:L.curl}; AK.reseed(2026121607);
+    cx.save(); cx.beginPath(); AKV.leafPath(cx, Lc); cx.clip();
+    for (var k = 0; k < 6; k++) {
+      var u = (k * 0.618034) % 1, w = ((k * 0.754877) % 1);
+      var x = Lc.x + u * Lc.w, y = Lc.y + w * Lc.h;
+      var s = AK.simplex2(x / 150, y / 150), r = 60 + 80 * Math.abs(AK.simplex2(y / 300, x / 300));
+      var g = cx.createRadialGradient(x - r * 0.25, y - r * 0.35, 4, x, y, r);
+      if (s > 0) { g.addColorStop(0, 'rgba(240,244,246,' + (0.06 * s).toFixed(3) + ')'); g.addColorStop(1, 'rgba(240,244,246,0)'); }
+      else { g.addColorStop(0, 'rgba(70,82,92,' + (-0.05 * s).toFixed(3) + ')'); g.addColorStop(1, 'rgba(70,82,92,0)'); }
+      cx.fillStyle = g; cx.beginPath(); cx.arc(x, y, r, 0, Math.PI * 2); cx.fill();
+    }
+    cx.restore();
+  })();
+
+  var CASE = [["DECEMBER 2022, AI TOOLS", 100.0], ["AUGUST 2023, MOVES TO ALASKA", 244.0], ["MAY 2024, DEVICES SEIZED", 406.0], ["AUGUST 2024, ARRESTED AT JBER", 460.0], ["JUNE 24TH, PLEADS GUILTY", 869.8], ["DECEMBER 16TH, SENTENCE REPORTED", 973.0]], LAW = [["JUNE 18TH, HB 239 CHAPTERED", 866.2], ["JULY 1ST, IN FORCE", 874.0]];
+  var X = function (yr, m) { return 100 + 18 * ((yr - 2022) * 12 + (m - 12)); };
+  cx.strokeStyle = 'rgba(14,19,24,0.55)'; cx.lineWidth = 1.5;
+  [2023, 2024, 2025, 2026].forEach(function (yr) { var x = X(yr, 1); cx.beginPath(); cx.moveTo(x, 602); cx.lineTo(x, 626); cx.stroke(); });
+  cx.lineWidth = 2; cx.strokeStyle = '#0E1318';
+  CASE.forEach(function (e) { cx.beginPath(); cx.moveTo(e[1], 602); cx.lineTo(e[1], 640); cx.stroke(); });
+  cx.strokeStyle = '#3D4852';
+  LAW.forEach(function (e) { cx.beginPath(); cx.moveTo(e[1], 602); cx.lineTo(e[1], 640); cx.stroke(); });
+  // short leaders from each key numeral to its tick
+  var leaders = [];
+  CASE.forEach(function (e, i) { var b = document.getElementById('n' + i).getBoundingClientRect();
+    leaders.push({ target: e[0].toLowerCase(), at: [e[1], 600], from: [b.left + b.width / 2, b.bottom + 1], label: String(i + 1) }); });
+  LAW.forEach(function (e, i) { var b = document.getElementById('m' + i).getBoundingClientRect();
+    leaders.push({ target: e[0].toLowerCase(), at: [e[1], 682], from: [b.left + b.width / 2, b.top - 1], label: 'AB'[i] }); });
+  cx.strokeStyle = 'rgba(221,227,231,0.6)'; cx.lineWidth = 1;
+  leaders.forEach(function (d) { cx.beginPath(); cx.moveTo(d.from[0], d.from[1]); cx.lineTo(d.at[0], d.at[1]); cx.stroke(); d.to = d.at; });
+  window.__akLeaders = leaders;
+  window.__akMotifs = [{ what: "the timeline strip at lift 12", rect: [90, 606, 900, 70] }];
+  AKPOST.grade(cx, { w: 1080, h: 1350, exposure: 0, saturation: 1, contrast: 1.04, filmic: false, lift: [0.006, 0.008, 0.012], gain: [1, 1, 1], vignette: 0.12, dither: true, sharpen: 0 });
+  AK.grainOn(document.getElementById('grain'), { size: 280, strength: 45, seed: 1390 + 7 });
+  resolve(true);
+});
+</script>
+</body></html>

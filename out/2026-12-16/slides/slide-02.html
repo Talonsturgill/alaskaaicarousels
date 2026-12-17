@@ -1,0 +1,80 @@
+<!doctype html>
+<!-- No.139 slide 02. PAYOFF. The cover's leaf enters from the left edge (lift 4); the body's ink falls into the cool transmitted pool. -->
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/aktype.js"></script>
+<script src="@@ASSETS@@/js/akpost.js"></script>
+<script src="@@ASSETS@@/js/akvellum.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden}
+body{background:#03060A;position:relative;font-family:"Manrope",sans-serif}
+#art{position:absolute;left:0;top:0;z-index:1}
+.grain{position:absolute;inset:0;z-index:2;pointer-events:none;mix-blend-mode:overlay;opacity:.07}
+.t{position:absolute;z-index:3}
+.mark{left:80px;top:78px;font-family:"Fraunces";font-weight:600;font-size:28px;letter-spacing:.04em;color:#DDE3E7;display:flex;align-items:center;gap:12px}
+.mark svg{width:22px;height:22px}
+.ctr{right:80px;top:82px;font-family:"JetBrains Mono";font-size:22px;color:#7F8B95;letter-spacing:.06em}
+.ctr b{color:#FFC72C;font-weight:400}
+.site{left:80px;bottom:44px;font-family:"JetBrains Mono";font-size:20px;color:#46545F;letter-spacing:.04em}
+.fr{font-family:"Fraunces";font-weight:300;font-variation-settings:"opsz" 144,"SOFT" 0,"WONK" 0;color:#0E1318}
+.mono{font-family:"JetBrains Mono";font-weight:400}
+.off{color:#DDE3E7}
+h2{left:80px;top:372px;width:760px;font-size:76px;line-height:1.02}
+.body{left:82px;top:590px;width:740px;font-size:34px;line-height:1.38;color:#1F272E}
+.loop{left:80px;top:1168px;width:900px;font-size:32px;font-weight:500}
+</style></head>
+<body>
+<canvas id="art"></canvas>
+<div class="grain" id="grain"></div>
+<div class="t ctr" data-decorative><b>02</b> / 09</div>
+<h2 class="t fr ink" id="h">A former JBER soldier,<br>sentenced to 15 years.</h2>
+<div class="t body ink" id="b">Seth Herrera used AI tools to alter nonexplicit images of children, including some he knew. The court added 20 years of supervised release. KTUU reported the sentence December 16th.</div>
+<div class="t loop off" id="l">That was federal law. Alaska's own code changed July 1st.</div>
+<div class="t site" data-decorative>alaskaaihq.com</div>
+<script>
+function R(id){var b=document.getElementById(id).getBoundingClientRect();return [b.left-18,b.top-10,b.width+36,b.height+20];}
+window.renderReady = new Promise(async function (resolve) {
+  await document.fonts.ready;
+  AK.fitText(document.getElementById('h'), { min: 60, max: 76, maxLines: 2 });
+  AK.fitText(document.getElementById('b'), { min: 30, max: 34, maxLines: 6 });
+  await new Promise(function (r) { setTimeout(r, 0); });
+  var c = AKV.canvas('art'), cx = c.cx;
+  var L = { x: -2, y: 300, w: 882, h: 800 }, lift = 4;
+  AKV.table(cx, { slide: 2, pools: [L] });
+  AKV.shadow(cx, L, { lift: lift });
+  AKV.pool(cx, L, { lift: lift, inkEls: [document.getElementById('h'), document.getElementById('b')], alpha: 0.8 });
+  AKV.leaf(cx, L, { seed: 20261216 + 2, fibres: 2000, reserve: [R('h'), R('b')] });
+  // vellum cockle: the sheet is not perfectly flat, so soft light and dark lobes sit where a
+  // simplex field crests; seeded per frame, clipped to the sheet
+  (function () {
+    var Lc = {x:L.x,y:L.y,w:L.w,h:L.h,curl:L.curl}; AK.reseed(2026121602);
+    cx.save(); cx.beginPath(); AKV.leafPath(cx, Lc); cx.clip();
+    for (var k = 0; k < 12; k++) {
+      var u = (k * 0.618034) % 1, w = ((k * 0.754877) % 1);
+      var x = Lc.x + u * Lc.w, y = Lc.y + w * Lc.h;
+      var s = AK.simplex2(x / 240, y / 240), r = 60 + 80 * Math.abs(AK.simplex2(y / 300, x / 300));
+      var g = cx.createRadialGradient(x - r * 0.25, y - r * 0.35, 4, x, y, r);
+      if (s > 0) { g.addColorStop(0, 'rgba(240,244,246,' + (0.06 * s).toFixed(3) + ')'); g.addColorStop(1, 'rgba(240,244,246,0)'); }
+      else { g.addColorStop(0, 'rgba(70,82,92,' + (-0.05 * s).toFixed(3) + ')'); g.addColorStop(1, 'rgba(70,82,92,0)'); }
+      cx.fillStyle = g; cx.beginPath(); cx.arc(x, y, r, 0, Math.PI * 2); cx.fill();
+    }
+    cx.restore();
+  })();
+
+  // the cover's last rulings run in from the bleed: the same 4.4 px pitch, fading out across the first 120 px
+  cx.save(); cx.beginPath(); cx.moveTo(0, L.y); cx.lineTo(120, L.y); cx.lineTo(120, L.y + L.h); cx.lineTo(0, L.y + L.h); cx.closePath(); cx.clip();
+  for (var i = 0; i < 180; i++) {
+    var y = 330 + i * 4.4, g = cx.createLinearGradient(0, 0, 120, 0);
+    g.addColorStop(0, 'rgba(126,136,142,0.24)'); g.addColorStop(1, 'rgba(126,136,142,0)');
+    cx.strokeStyle = g; cx.lineWidth = 0.75; cx.beginPath(); cx.moveTo(0, y); cx.lineTo(120, y); cx.stroke();
+  }
+  cx.restore();
+  window.__akMotifs = [{ what: "the leaf at lift 4 entering from the left edge", rect: [20, 320, 840, 760] }];
+  AKPOST.grade(cx, { w: 1080, h: 1350, exposure: 0, saturation: 1, contrast: 1.04, filmic: false, lift: [0.006, 0.008, 0.012], gain: [1, 1, 1], vignette: 0.12, dither: true, sharpen: 0 });
+  AK.grainOn(document.getElementById('grain'), { size: 280, strength: 45, seed: 1390 + 2 });
+  resolve(true);
+});
+</script>
+</body></html>
