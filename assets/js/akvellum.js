@@ -105,7 +105,7 @@
   function shadow(cx, L, o) {
     var v = shadowVec(o.lift || 4);
     cx.save();
-    cx.filter = blurPx(cx, v.sigma * 3.2 + 10);
+    cx.filter = blurPx(cx, v.sigma * 1.6 + 6);
     cx.fillStyle = 'rgba(2,4,7,' + (o.ambient != null ? o.ambient : 0.55) + ')';
     cx.beginPath(); leafPath(cx, { x: L.x + v.dx - 6, y: L.y + v.dy + 4, w: L.w + 12, h: L.h + 10, curl: L.curl });
     cx.fill();
@@ -123,6 +123,7 @@
    * that sit on the leaf; each word is re-set on the canvas at its laid-out box. */
   function pool(cx, L, o) {
     var v = shadowVec(o.lift || 4);
+    if (o.throw) v = { dx: v.dx, dy: v.dy + o.throw, sigma: v.sigma };
     var a = o.alpha != null ? o.alpha : 0.85;
     cx.save();
     cx.filter = blurPx(cx, Math.max(1.2, v.sigma * 0.8) + (o.edge || 0));
@@ -139,7 +140,7 @@
       cx.save();
       cx.globalAlpha = o.inkAlpha != null ? o.inkAlpha : 0.75;
       cx.filter = blurPx(cx, v.sigma + (o.inkBlur || 0));
-      cx.drawImage(off, v.dx * s, v.dy * s, off.width, off.height, v.dx, v.dy, off.width / s, off.height / s);
+      cx.drawImage(off, 0, 0, off.width, off.height, v.dx, v.dy, off.width / s, off.height / s);  // offset by the light vector
       cx.restore();
     }
   }
@@ -181,9 +182,9 @@
     gr.addColorStop(0, P.lit); gr.addColorStop(0.55, '#C8CFD3'); gr.addColorStop(1, P.mid);
     cx.fillStyle = gr; cx.fillRect(L.x, L.y, L.w, L.h);
     // the softbox reflection on the sheet: a broad soft lobe at the top centre
-    var lb = cx.createRadialGradient(L.x + L.w * 0.48, L.y - L.h * 0.15, 20, L.x + L.w * 0.48, L.y - L.h * 0.15, L.h * 0.9);
+    if (o.lobe !== false) { var lb = cx.createRadialGradient(L.x + L.w * 0.48, L.y - L.h * 0.15, 20, L.x + L.w * 0.48, L.y - L.h * 0.15, L.h * 0.9);
     lb.addColorStop(0, 'rgba(236,240,242,0.45)'); lb.addColorStop(1, 'rgba(236,240,242,0)');
-    cx.fillStyle = lb; cx.fillRect(L.x, L.y, L.w, L.h);
+    cx.fillStyle = lb; cx.fillRect(L.x, L.y, L.w, L.h); }
     // fibre: short strokes at low alpha, thinner inside reserves
     var res = o.reserve || [];
     var nF = o.fibres != null ? o.fibres : 2200;

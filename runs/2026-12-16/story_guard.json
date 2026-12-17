@@ -1,0 +1,135 @@
+[
+ {
+  "id": "jber-ai-csam-sentence-hb47",
+  "headline": "15 years for AI-altered images of Alaska kids. The state bill to make that a felony died in committee.",
+  "verdict": "clear",
+  "clear_platforms": [
+   "facebook",
+   "instagram",
+   "tiktok",
+   "youtube",
+   "linkedin",
+   "x",
+   "threads",
+   "bluesky",
+   "telegram",
+   "pinterest"
+  ],
+  "blocked_platforms": [],
+  "matches": [],
+  "reason": "nothing in the last 7 days tells this story on any of these platforms"
+ },
+ {
+  "id": "fnsb-ordinance-2026-42-introduction",
+  "headline": "Fairbanks' data center pause goes to the Assembly December 17th with two 5 MW triggers",
+  "verdict": "clear",
+  "clear_platforms": [
+   "facebook",
+   "instagram",
+   "tiktok",
+   "youtube",
+   "linkedin",
+   "x",
+   "threads",
+   "bluesky",
+   "telegram",
+   "pinterest"
+  ],
+  "blocked_platforms": [],
+  "matches": [],
+  "reason": "nothing in the last 7 days tells this story on any of these platforms"
+ },
+ {
+  "id": "aidea-ag-review-final-14-days",
+  "headline": "The Attorney General's office joins AIDEA's review of the last 14 days of deals",
+  "verdict": "partial",
+  "clear_platforms": [
+   "facebook",
+   "youtube",
+   "linkedin",
+   "x",
+   "threads",
+   "telegram",
+   "pinterest"
+  ],
+  "blocked_platforms": [
+   "instagram",
+   "tiktok",
+   "bluesky"
+  ],
+  "matches": [
+   {
+    "at": "2026-12-11T01:29:42.429000+00:00",
+    "day": "2026-12-10",
+    "kind": "live",
+    "platform": "instagram",
+    "score": 4.1,
+    "share": 0.34,
+    "shared": [
+     "name:becky",
+     "name:windt",
+     "name:aidea",
+     "name:pearson",
+     "word:director",
+     "word:review"
+    ],
+    "text": "About 6,800 acres near Houston return to AIDEA's agenda December 15th. DNR decided last month to convey the state land to AIDEA at no cost. "
+   },
+   {
+    "at": "2026-12-11T01:16:12.329000+00:00",
+    "day": "2026-12-10",
+    "kind": "live",
+    "platform": "tiktok",
+    "score": 4.1,
+    "share": 0.37,
+    "shared": [
+     "name:becky",
+     "name:windt",
+     "name:aidea",
+     "name:pearson",
+     "word:director",
+     "word:review"
+    ],
+    "text": "About 6,800 acres of state land near Houston are on AIDEA's December 15th agenda. DNR deci About 6,800 acres of state land near Houston are "
+   },
+   {
+    "at": "2026-12-11T01:15:21.295000+00:00",
+    "day": "2026-12-10",
+    "kind": "live",
+    "platform": "bluesky",
+    "score": 4.1,
+    "share": 0.39,
+    "shared": [
+     "name:becky",
+     "name:windt",
+     "name:aidea",
+     "name:pearson",
+     "word:director",
+     "word:review"
+    ],
+    "text": "About 6,800 acres of state land near Houston, Alaska are on the AIDEA board's December 15th agenda. New director Becky Windt Pearson pledged"
+   }
+  ],
+  "reason": "PARTIAL on instagram, tiktok, bluesky, clear on facebook, youtube, linkedin, x, threads, telegram, pinterest. REPEAT on instagram: this story ran on 2026-12-10 (About 6,800 acres near Houston return to AIDEA's agenda December 15th. DNR decided last mo). no major new development is recorded for this edition"
+ },
+ {
+  "id": "gain-coalition-town-hall",
+  "headline": "5 issues on the agenda of Alaska's new AI guardrails coalition",
+  "verdict": "clear",
+  "clear_platforms": [
+   "facebook",
+   "instagram",
+   "tiktok",
+   "youtube",
+   "linkedin",
+   "x",
+   "threads",
+   "bluesky",
+   "telegram",
+   "pinterest"
+  ],
+  "blocked_platforms": [],
+  "matches": [],
+  "reason": "nothing in the last 7 days tells this story on any of these platforms"
+ }
+]

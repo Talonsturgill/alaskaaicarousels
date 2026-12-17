@@ -3260,6 +3260,22 @@
       "evidence": "No.138 Reel l6 'in neither case did DNR rule on the merits' refused: DNR's November 10th approval was a merits decision (C09)",
       "confidence": 0.6,
       "last_confirmed": "2026-12-15"
+    },
+    {
+      "id": "draw-offset-is-the-light",
+      "learned": "2026-12-16",
+      "instinct": "WHEN A HELPER OFFSETS A LAYER BY A LIGHT VECTOR, OFFSET THE DESTINATION ONLY. drawImage(src, v.dx, v.dy, w, h, v.dx, v.dy, ...) moves the source window and the destination together, so the layer lands exactly where it started, under the object, and every critic reads the effect as missing.",
+      "evidence": "No.139: the transmitted ink was invisible on 02, 04 and 05 for three rounds; one argument fixed it",
+      "confidence": 0.7,
+      "last_confirmed": "2026-12-16"
+    },
+    {
+      "id": "cast-must-clear-the-object",
+      "learned": "2026-12-16",
+      "instinct": "A SHADOW VECTOR SMALLER THAN THE OBJECT'S OWN EDGE DRAWS NOTHING. Size the cast offset from what must be SEEN past the foot (8 px plus the lift), never from a physical ratio of the lift alone.",
+      "evidence": "No.139 round 1: dy = lift x 0.47 left every cast under its sheet; pixel critics scored causes b and c down on all nine frames",
+      "confidence": 0.65,
+      "last_confirmed": "2026-12-16"
     }
   ]
 }

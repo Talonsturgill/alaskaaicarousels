@@ -5162,6 +5162,45 @@
         "weighted_total": 8.71,
         "artwork": 7.5
       }
+    },
+    {
+      "run_date": "2026-12-16",
+      "carousel_no": 139,
+      "slide_count": 9,
+      "hero_structure": "NEW: THE SUSPENDED LEAF, one translucent vellum sheet over black honed glass, its lift read from the cast, and light passing through it lands the type on the glass as soft word shapes",
+      "atmosphere": "NEW: COLD TRANSMITTED LIGHT (one cold overhead softbox beyond the top edge, light falling from above and through the sheet, no sun, lamp, sky or fog)",
+      "depth_technique": "cast shadow offset and penumbra growing with lift, a two-part ambient and contact shadow, a lit pool on the glass, transmitted light thrown further down the glass than the cast, vellum cockle lobes",
+      "line_voice": "hairline rulings and draftsman's ticks, hatched tolerance band, mono labels",
+      "continuity_device": "the leaf's lift, a different state on each frame (flat, strip, lifted, absent, card, curl, flat)",
+      "continuity_devices": [
+        "leaf lift per frame",
+        "panorama table lobe by global x",
+        "edge tease 01 to 02 with rulings carried across",
+        "the clause's transmitted shadow 04 to 05"
+      ],
+      "hook_archetype": "NEW: THE SENTENCE AND ITS RAW MATERIAL (a hard penalty beside how ordinary the input was)",
+      "palette_family": "NEW: NIGHT VELLUM (table #03060A, pool #1E252C to #3B4651, vellum #D3D9DC to #B9C1C6, ink #0E1318, gold #FFC72C on the counter digit, the Polaris and one underline)",
+      "type_pairing": "Fraunces opsz 144 wght 300 display + Manrope body + JetBrains Mono 400 (same families as No.135)",
+      "narrative_structure": "hook, payoff, arithmetic, hinge clause, breather, statute card, two clocks, the tool, single ask",
+      "variance_dials": {
+        "design_variance": 2,
+        "visual_density": 2,
+        "type_temperature": 2
+      },
+      "techniques": [
+        "AKV vellum leaf (assets/js/akvellum.js)",
+        "transmitted ink word shapes",
+        "throw of transmitted light",
+        "simplex cockle lobes",
+        "counted rulings and ticks"
+      ],
+      "new_techniques_logged": [
+        "akvellum.js: suspended translucent sheet with cast and transmitted light"
+      ],
+      "scores": {
+        "weighted_total": 8.382,
+        "artwork": 7.2
+      }
     }
   ]
 }

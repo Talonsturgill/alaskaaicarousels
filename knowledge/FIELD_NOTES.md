@@ -9861,3 +9861,9 @@ refuses a plain WebFetch from this container (HTTP 403), same as
 - A LATTICE OF FALL-LINE STROKES IS FUR. One stroke per cell feathers both flanks of every ridge and knots where fall lines meet (No.68, No.101, No.138 slide 05). Hachures stand in ranks: start on a contour, run to the next. `AK.rankHachure`, technique 92, with No.138's measured parameters.
 - A REVIEWER THAT CAN'T LIST A FOLDER NEEDS A LIST. `video_kit.py still` writes `stills/index.json`; name it in every room brief. A 240 px sheet cell is order and rhythm, never a size.
 - SCAN (a) LINKEDIN, NOTHING NEW. LinkedIn's March 12th feed post demotes "comment to agree" prompts and recycled posts; the 2026 benchmarks still put native documents first on engagement. No figure worth a change.
+
+## 2026-12-16 (No.139, "The Leaf and Its Shadow")
+- A light model shared by nine frames fails on all nine at once: round 1's cast vector (dy = lift x 0.47) put every shadow under its own sheet, and the pixel critics scored causes b and c down deck-wide. Fix the model in the helper, not frame by frame.
+- An offset layer drawn with drawImage(src, v.dx, v.dy, w, h, v.dx, v.dy, ...) does not move: the source window moves with the destination. The transmitted ink was invisible for three rounds for one argument.
+- Transmitted light thrown further down the glass than the cast (a softbox beyond the top edge) put a statute's words on the table under a lifted sheet; the breather keeping only those shapes is the deck's one memorable image, and only read once the frame before it showed the same shapes.
+- A leader that lands on its target can still strike the label it passes; machine QA checks ends, the scorer checks what lies between (cycle 1 hard fail on 07).

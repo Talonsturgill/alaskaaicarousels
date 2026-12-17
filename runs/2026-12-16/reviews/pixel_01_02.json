@@ -1,0 +1,126 @@
+[
+  {
+    "slide": 1,
+    "verdict": "revise",
+    "encoding_reads": "n/a, the dossier declares no field 11a wordless claim. The stated mapping (180 rulings = 180 months) is unlabeled and nothing in the art tells a stranger it is a count, so it reads as stationery ruling, not as a sentence measured in months.",
+    "transcription": [
+      "ALASKA.AI",
+      "01 / 09",
+      "15 years.",
+      "for AI abuse images made",
+      "from nonexplicit photos of children.",
+      "alaskaaihq.com"
+    ],
+    "transcription_diffs": [
+      {"expected": "sub at 64 px (type spec)", "rendered": "sub fitted at 51.5 px (machine_qa fits line), same words, same 2-line break as BUILD RECONCILIATION", "severity": "minor"}
+    ],
+    "frame_causes": {
+      "b": {"ok": true, "object": "the vellum leaf, x 152 to 1080 (bleeds right), y 299 to 1150", "where": "x 152-1080, y 299-1150", "why": "Top-lit ramp is present (about #D9DFE2 at the top to #B6BEC5 at the foot), faint fibre strokes and cockle lobes are visible in tile r1c1 (x 152-540, y 300-450), 180 rulings, a darker 1 px foot edge and a dark ambient band at the left and below the foot. Weak spots: the 1 px #E6EBEE lit top edge does not read in r1c1/r1c2 at y 299, and the contact shadow is only dL 5.1 at 432w per machine QA, so at thumb the sheet reads as a lit grey card more than a sheet lying on glass."},
+      "c": {"ok": false, "where": "x 192-1080, y 760-1120 (ruled field under the sub) and x 0-1080, y 1152-1350 (glass)", "why": "4a promises the leaf's lower third with its ramp, the two-part cast shadow and the lobe falloff. The ramp is there but y 760-1120 is 360 px of identical rulings with nothing happening (tiles r2c1, r2c2, r3c1, r3c2), outside the dossier's quiet zone (above y 300 only). Below the foot the two-part shadow is a hairline plus a faint dark band (r3c2, y 1150-1175) and the lobe is a barely visible lift, so y 1175-1350 reads as near-flat dark glass carrying only the fixture."},
+      "d": {"ok": false, "where": "tiles r1c2 (x 540-1080, y 330-450), r2c1 (x 192-540, y 560-900), r3c2 (x 540-1080, y 900-1120)", "why": "The 4.4 px design pitch is 8.8 device px, so the 0.75 px rulings land on changing sub-pixel phases. At 100 percent this gives a periodic weight beat: groups of lines come out darker and crisper, then paler and doubled. You can see it in r1c2 at crop y 655-700 (four dark lines stacked at the top of the field) and in r2c1 as lighter bands at crop y 240-320 and 630-700. That is stripe banding across the surface, not an even ruled field."}
+    },
+    "checklist_results": [
+      {"item": "\"15 years.\" reads at 432 px", "pass": true},
+      {"item": "the leaf reads as a sheet lying just above glass, shadow visible at its foot", "pass": false},
+      {"item": "the leaf is cut by the right edge", "pass": true},
+      {"item": "180 rulings countable at full size, invisible as texture at thumb", "pass": true},
+      {"item": "gold only on the Polaris and counter digit", "pass": true}
+    ],
+    "issues": [
+      {
+        "severity": "major",
+        "where": "ruling field, x 192-1080, y 330-1121 (tiles r1c2, r2c1, r2c2, r3c2)",
+        "problem": "The ruling weight beats because the 4.4 px pitch (8.8 device px) puts the 0.75 px lines on fractional device rows. Lines alternate between crisp-dark and soft-doubled, which shows as periodic horizontal banding (cause d).",
+        "fix": "In the slide-01 ruling loop, snap each line to the device grid: y_dev = Math.round((330 + i*4.4) * 2); ctx.fillRect(x0*2, y_dev, w*2, 1) on the untransformed 2x context with fillStyle #A9B2B8 and globalAlpha 0.30. That gives one full device row per ruling at a constant weight. Keep the count at 180 and the base rule at y 1121."
+      },
+      {
+        "severity": "major",
+        "where": "lower third, x 192-1080, y 760-1120 and the glass at y 1152-1350",
+        "problem": "The lower third has no event (cause c). 360 px of undifferentiated rulings sit under the sub, and below the foot the promised two-part cast shadow and lobe falloff barely register (machine QA: contact dL 5.1 at 432w, under the 8.0 band).",
+        "fix": "Give the month count its event in the ruling field: draw every 12th ruling (i % 12 == 11, 15 lines) at 1.5 px #8C959B alpha 0.55 as year rules, and add a JetBrains Mono 20 px #3D4852 label '180 MONTHS' right-aligned at x 1040 just above the base rule (y 1100, with a claim-id for C01/C05). Then deepen the cast: ambient shadow #020407 at 0.75 (from 0.55) with sigma 28 and offset dy +10, contact shadow alpha 0.9, and raise the specular lobe to #2C353D at 0.55, centred at (700, 1260) under the foot, so y 1160-1350 carries a visible falloff."
+      },
+      {
+        "severity": "polish",
+        "where": "leaf top edge, y 299, x 152-1080",
+        "problem": "The 1 px #E6EBEE lit top edge in the anchor spec isn't visible in tiles r1c1/r1c2, so the sheet has no lit lip and reads as a cut rectangle.",
+        "fix": "Stroke the top edge at y 299.5 with #EEF2F4 at 1.5 px and alpha 0.9, and add a 6 px inner gradient #FFFFFF 0.12 to 0 below it."
+      },
+      {
+        "severity": "polish",
+        "where": "tonal arc, whole frame",
+        "problem": "gate_status tonal_arc: 01 (L* 47.1) ties the declared peak 06 (L* 48.7).",
+        "fix": "Darken the slide-01 leaf ramp end stop from #B9C1C6 to #A9B2B8 over the lower 40 percent. That also strengthens the top-lit read the 4a band needs."
+      }
+    ],
+    "strengths": [
+      "Fraunces 300 '15 years.' at 220 px is elegant and severe, and it reads instantly at the 432 thumb",
+      "Exactly 180 rulings, confirmed by machine QA, ending on a base rule at y 1121 with an unruled foot margin",
+      "Restrained gold: only the Polaris and the '01' counter digit",
+      "The right-edge bleed sets up the swipe",
+      "Somber register held: paper, light and type, no imagery of people"
+    ],
+    "score_0_10": 7.0
+  },
+  {
+    "slide": 2,
+    "verdict": "revise",
+    "encoding_reads": "n/a, the dossier declares no field 11a wordless claim and no data mapping on this frame.",
+    "transcription": [
+      "02 / 09",
+      "A former JBER soldier,",
+      "sentenced to 15 years.",
+      "Seth Herrera used AI tools to alter nonexplicit",
+      "images of children, including some he knew. The",
+      "court added 20 years of supervised release.",
+      "KTUU reported the sentence December 16th.",
+      "That was federal law. Alaska's own code changed July 1st.",
+      "alaskaaihq.com"
+    ],
+    "transcription_diffs": [],
+    "frame_causes": {
+      "b": {"ok": false, "object": "the vellum leaf, x 0 to 881, y 299 to 1100", "where": "x 0-881, y 299-1100", "why": "The ramp and faint fibre are present (tiles r1c1, r2c1), but the plan's defining modelling, the body's ink silhouettes transmitted into a cool pool on the glass, didn't survive the build. At lift 4 the pool sits under the opaque leaf, about 2 px offset, so no letter-shape is visible anywhere (r3c1, r3c2, y 1100-1350). What is left is a grey gradient rectangle with a hairline foot edge."},
+      "c": {"ok": false, "where": "x 0-881, y 780-1100 (empty leaf) and x 0-1080, y 1100-1170 (glass above the loop line)", "why": "4a promises the leaf's foot with its transmitted pool and soft dark letter-shapes. What renders is 320 px of plain ramp with nothing in it below the body (r2c1, r2c2 lower halves, r3c1 top), then plain dark glass. Machine QA independently flags 'top-loaded composition, bottom 6% of cells carrying craft'."},
+      "d": {"ok": false, "where": "x 0-110, y 330-1100 (tiles r1c1, r2c1, r3c1)", "why": "The edge-tease rulings fade out horizontally over about 60-110 px into the unruled leaf. At 100 percent this reads as a soft smeared seam where the ruled fill meets the plain fill, not as the continuation of a sheet whose rulings run to its edge. It also breaks continuity with 01: 01's leaf foot is at y 1150 with a base rule at y 1121, 02's foot is at y 1100 with no base rule, so the swipe shows a 50 px step."}
+    },
+    "checklist_results": [
+      {"item": "name, base and both terms legible at thumb", "pass": true},
+      {"item": "ink silhouettes visible in the pool, never legible enough to double the text", "pass": false},
+      {"item": "the left edge continues 01's leaf", "pass": false},
+      {"item": "loop line sits on the table, not the leaf", "pass": true}
+    ],
+    "issues": [
+      {
+        "severity": "major",
+        "where": "pool and lower band, x 0-1080, y 780-1350",
+        "problem": "No transmitted ink silhouettes are visible. At lift 4 the shadow-offset pool (dy 1.9) is hidden under the opaque sheet, so 4a and the CRAFT PLAN row for 02 don't render (causes b and c), and the leaf's lower 320 px is an empty gradient.",
+        "fix": "Treat the vellum as translucent rather than offsetting a pool behind it. After the leaf ramp, composite the body's word-shape silhouettes onto the leaf itself in #3A444C at alpha 0.10 with 'multiply', blurred 6 px on the 2x canvas, offset dx +4 dy +26 design px so they fall below their lines. Also continue a second, fainter copy (alpha 0.18, blur 10 px) onto the glass just under the foot, at y 1100-1160 inside a #3A444C pool at 0.6 that extends 60 px below the foot. Then the band shows letters falling through the sheet without doubling the text."
+      },
+      {
+        "severity": "major",
+        "where": "left edge tease, x 0-120, y 299-1150",
+        "problem": "The edge doesn't continue 01. The rulings fade out over a soft gradient (seam, cause d), the leaf foot is at y 1100 against 01's 1150, and 01's base rule at y 1121 is missing, so the swipe shows a step.",
+        "fix": "Draw the edge strip as a hard-clipped continuation of 01's leaf: same y span 299-1150, the same 180 snapped rulings from y 330 to 1121 plus the base rule at 1121, clipped at x 120 with a 1 px #8C959B right edge and its own contact shadow. Then start 02's 880 px sheet as a second sheet overlapping it, or align 02's leaf foot to y 1150 and draw the rulings at full alpha to x 120 with a hard stop (no horizontal alpha ramp)."
+      },
+      {
+        "severity": "polish",
+        "where": "foot contact shadow, y 1100-1115",
+        "problem": "The contact shadow is a hairline, so the sheet barely sits on the glass at thumb.",
+        "fix": "Ambient shadow #020407 at 0.75, sigma 28, dy +10. Contact shadow sigma 2 at alpha 0.9."
+      },
+      {
+        "severity": "polish",
+        "where": "loop line apostrophe 'Alaska's', x 590-650, y 1180",
+        "problem": "The apostrophe renders comma-shaped. That is Manrope's drawing of U+0027, but no copy_sync census was available (copy.json missing), so the codepoint is unverified.",
+        "fix": "Confirm U+0027 in the slide-02 source when copy_sync_check.py runs. No change if it is the straight codepoint."
+      }
+    ],
+    "strengths": [
+      "Clear type hierarchy: Fraunces headline, Manrope body at a comfortable measure (about 735 px), the loop line off the leaf on the table",
+      "Every fact legible at the 432 thumb: JBER, 15 years, 20 years supervised, KTUU, December 16th",
+      "The ordinal date is correct and no year is shown",
+      "The right edge of the leaf, its lip and its cast to the right read as a sheet",
+      "Gold confined to the '02' counter digit"
+    ],
+    "score_0_10": 6.0
+  }
+]

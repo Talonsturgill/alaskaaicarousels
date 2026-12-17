@@ -1,0 +1,47 @@
+{
+ "run_date": "2026-12-16",
+ "lead_days": 5,
+ "other_days": 14,
+ "verdict": "PASS",
+ "problems": [],
+ "stories": [
+  {
+   "id": "jber-ai-csam-sentence-hb47",
+   "role": "lead",
+   "ok": true,
+   "reasons": [],
+   "primary_event_age": 0
+  },
+  {
+   "id": "fnsb-ordinance-2026-42-introduction",
+   "role": "candidate",
+   "ok": true,
+   "reasons": [],
+   "primary_event_age": 1
+  },
+  {
+   "id": "aidea-ag-review-final-14-days",
+   "role": "candidate",
+   "ok": false,
+   "reasons": [
+    "primary_event.kind 'statement' is not a dated action (announcement, award, contract, dataset, decision, deployment, filing, grant, hearing, incident, launch, measurement, meeting, notice, order, paper, payment, permit, publication, release, report, ruling, signing, testimony, vote)"
+   ]
+  },
+  {
+   "id": "gain-coalition-town-hall",
+   "role": "candidate",
+   "ok": true,
+   "reasons": [],
+   "primary_event_age": 6
+  }
+ ],
+ "rejected": [
+  "aidea-ag-review-final-14-days"
+ ],
+ "eligible": [
+  "jber-ai-csam-sentence-hb47",
+  "fnsb-ordinance-2026-42-introduction",
+  "gain-coalition-town-hall"
+ ],
+ "lead": "jber-ai-csam-sentence-hb47"
+}
