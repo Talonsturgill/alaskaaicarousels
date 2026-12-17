@@ -3,6 +3,12 @@
 This file is the whole contract for the **Alaska Velocity** routine. The routine's trigger text only
 points here. If the two disagree, this file wins.
 
+`CLAUDE.md` holds the house law and a one-line index of every other rule (December 17th, 2026).
+At wake, read `prompts/rules/run.md` once. The velocity lane's own rules are in
+`prompts/rules/lanes.md`, video rules in `prompts/rules/video.md` and posting rules in
+`prompts/rules/publishing.md`: open one when a step needs the rule in full, and brief no producer
+to read them, since `knowledge/PRODUCER_KIT.md` already carries what a producer needs.
+
 The owner, December 10th, 2026: "are u capable of building the velocity posts into their own claude
 routines? i dont want them to harm the videos quality that we already got", then "Build them". So the
 night's three velocity posts are made by this routine, in its own session, and no longer share the

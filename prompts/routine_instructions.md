@@ -1247,7 +1247,7 @@ with whatever does not depend on an answer. If you notice yourself inviting
 somebody to redirect you or offering to wait, delete it and do the next
 thing. If something you started is still running, a subagent or a
 background command, the task is not done until it has returned and you
-have used what it returned (CLAUDE.md, "A ROUTINE RUN NEVER YIELDS").
+have used what it returned (`prompts/rules/run.md`, "A ROUTINE RUN NEVER YIELDS").
 
 The run ends in three places only: the Phase 14 summary after the draft
 exists, an ALREADY_SHIPPED re-fire once its outstanding work is finished
@@ -1373,7 +1373,7 @@ of this overrides the three things CLAUDE.md says stop and ask.
    time series that cannot be rebuilt, because CINGSA keeps no archive.
    Editorial edits are limited to PRESENTATION (`scripts/gaswatch_build.py`
    HTML and CSS, `site_build.gas_watch_page`, `scripts/power_panel.py`). The
-   owner's September 18th daily scheduled-job maintenance procedure in CLAUDE.md
+   owner's September 18th daily scheduled-job maintenance procedure in `prompts/rules/gaswatch.md`
    authorizes a separate, tested maintenance branch when the live audit finds
    a collector/workflow defect. It never authorizes invented or rewritten data.
    Phase 3.6 is the daily
@@ -1504,6 +1504,12 @@ replace it with claude-opus-5-5, commit, run the guard again, and only then go o
 any model setting: an agent's `model:` line, the `env` model keys or `effortLevel` in
 `.claude/settings.json`, or the routine's own model. Never pass a model to an Agent call. A run that
 thinks another model would help writes that in its retro for the owner and changes nothing.
+
+**THE RULES THIS SESSION CARRIES (December 17th, 2026).** `CLAUDE.md` now holds only the house law
+and a one-line index, so every subagent loads a few thousand tokens of it instead of seventeen
+thousand. Right after the guard, read `prompts/rules/run.md` once (never yields, never dirty, a low
+score is a work order, the worklog). Every other moved rule is in this file already or in the
+`prompts/rules/` file its index line names. Brief no agent to read a rules file it does not need.
 `.claude/settings.json` sets CLAUDE_CODE_SUBAGENT_MODEL to claude-opus-5-5 with
 CLAUDE_CODE_SUBAGENT_MODEL_FORCE on, so every subagent runs on Opus 5.5 whatever an agent file or a
 call names, and the `model-lock` CI check fails any pull request or push that breaks this.
@@ -2159,11 +2165,11 @@ PUBLISHED bytes against the CURRENT ledgers can see that, and that is what
 
 Within that, `/gas-watch/` still gets its own deeper read, because Cook Inlet
 Gas Watch carries hard rules no generic checker knows. Read the Gas Watch
-section of CLAUDE.md before touching anything there.
+hard rules in `prompts/rules/gaswatch.md` before touching anything there.
 
 **THE HARD LINE. Editorial work does not produce or edit the numbers.**
 Off limits to editorial edits (the separate scheduled-job maintenance exception
-in CLAUDE.md applies only to a diagnosed collector/workflow defect):
+in `prompts/rules/gaswatch.md` applies only to a diagnosed collector/workflow defect):
 
     scripts/gaswatch_collect.py     the parser, the model arithmetic, the
                                     derivations, the flags
@@ -2196,7 +2202,7 @@ maintenance procedure for any diagnosed scheduled-job failure, not just Gas Watc
    successful collection. A retry still running is not a verified recovery.
 
    Read the failed logs and fix the cause in this run. Retry transient failures;
-   repair code/workflows on an isolated maintenance branch under CLAUDE.md's
+   repair code/workflows on an isolated maintenance branch under `prompts/rules/gaswatch.md`'s
    policy, pass CI, merge, and run the owning
    production workflow. Verify actual output and deployment, then repeat this
    audit. Never hand-edit protected ledgers, relax checks, or change schedules
@@ -2204,7 +2210,7 @@ maintenance procedure for any diagnosed scheduled-job failure, not just Gas Watc
 
    From September 19th, `gate_status.py --require` rejects missing, stale or
    incomplete cron evidence and undiagnosed failures. Real external blockers
-   use `cron_incidents.json` as specified in CLAUDE.md. Preserve both artifacts
+   use `cron_incidents.json` as specified in `prompts/rules/gaswatch.md`. Preserve both artifacts
    in the shipped run, name unresolved causes in the existing draft/completion
    report, and retry next day. Fixable failures do not qualify as blockers.
 
@@ -2219,7 +2225,7 @@ maintenance procedure for any diagnosed scheduled-job failure, not just Gas Watc
    Inspect the live page at desktop and phone width as well.
 
    On FAIL, act on the printed remedies now. Repair and deploy presentation
-   drift, retry transient workflow failures, or use CLAUDE.md's isolated
+   drift, retry transient workflow failures, or use `prompts/rules/gaswatch.md`'s isolated
    maintenance branch to fix a collector/workflow defect. Run the production
    collector, verify its result and Pages, then repeat the LIVE audit. Commit
    the audit to the dated run artifacts and include its actual verdict in the
@@ -2245,9 +2251,9 @@ maintenance procedure for any diagnosed scheduled-job failure, not just Gas Watc
    source pause allowance expires on the announced return date.
 
    A genuine upstream/GitHub/credential blocker follows the incident JSON
-   procedure in CLAUDE.md. Keep the failed evidence and name the blocker in
+   procedure in `prompts/rules/gaswatch.md`. Keep the failed evidence and name the blocker in
    the existing draft and completion report. The record carries FIVE fields,
-   not the four CLAUDE.md lists: `blocker`, `reason`, `attempts`,
+   not the four `prompts/rules/gaswatch.md` lists: `blocker`, `reason`, `attempts`,
    `evidence_urls` AND `audit_checked_utc`, copied from the failing
    gaswatch_health.json's `checked_utc` (ISO with a Z, re-copied whenever you
    re-run the audit). The PR's `checks` job runs `site_signoff.py --ci`, which
@@ -2383,7 +2389,7 @@ why. The default is repair, and the report is what survived the repair.
    is not one. Either it is a REPORT case, or you could not fix it safely and
    you say what you tried.
 
-**This phase NEVER fails the run.** CLAUDE.md keeps the collectors independent
+**This phase NEVER fails the run.** `prompts/rules/gaswatch.md` keeps the collectors independent
 of this routine precisely so neither holds the other hostage. A site problem is
 reported and carried in the draft; it does not block the deck, and a bad deck
 does not stop the site being checked. If something is broken in a way you must
@@ -3716,7 +3722,7 @@ JSON in its final message, which YOU persist to
    196-byte caption_report.json against a 200-byte size threshold). A
    below-threshold score is a FAIL row, not a WARN (2026-08-15, run No.34),
    and so is `ship_gate`: a low score sends the run back to Phase 8, never
-   to a disclosed-shortfall stop (CLAUDE.md, "A LOW SCORE IS A WORK ORDER").
+   to a disclosed-shortfall stop (`prompts/rules/run.md`, "A LOW SCORE IS A WORK ORDER").
    Then `python scripts/gate_status.py --run-dir out/<date>
    --verify-pasted out/<date>/storyboard.md` must exit 0: it regenerates the
    block and diffs it row by row against the one in the run record, so a
@@ -3749,7 +3755,7 @@ JSON in its final message, which YOU persist to
 GAS WATCH GUARDRAIL, read before proposing any upgrade that touches it. The
 collectors, the model config and the two gas ledgers are off limits to this
 routine's editorial upgrades (non-negotiable 19). A diagnosed incident follows
-the separate maintenance procedure in CLAUDE.md and Phase 3.6 step 0a. That is
+the separate maintenance procedure in `prompts/rules/gaswatch.md` and Phase 3.6 step 0a. That is
 not permission for speculative collector changes or model refits. An upgrade may improve the PAGE, the checker or
 the gates around them. If an upgrade would change a coefficient, a parser, a
 derivation or a committed record, it is not an upgrade this routine makes;
