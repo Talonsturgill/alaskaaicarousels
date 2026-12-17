@@ -444,7 +444,9 @@ Scope guard), so the engine is cloned READ ONLY into this run's scratch and neve
    printed `heard` list and fix any name the narrator missed.
 5. Review it for THE AI TELLS on contact sheets of both cuts and save `film_review.json`, then run
    `python3 scripts/director_room.py cut <edition> out/velocity/<edition>/reel.mp4 --score cut_score.json
-   --stem <voice stem> --voice-only <the Pinterest cut, if any>` with the `video-judge` agent's score
+   --stem <voice stem> --voice-only <the Pinterest cut, if any> --square out/velocity/<edition>/reel_square.mp4`
+   (`--square` records the square cut's verdict with the film's, since LinkedIn, X and Telegram post it
+   and the helper refuses a video with no verdict of its own: December 16th, 2026) with the `video-judge` agent's score
    of that exact file. Fix what it routes back and cut again until it passes or the three-round cap
    (or the room's three-hour deadline) releases the best cut; post the file the cut's JSON names under
    `released`. `video_kit.py voice` mixes the plan's sound effects. The AI tells review runs at most two
