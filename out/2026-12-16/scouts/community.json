@@ -1,0 +1,61 @@
+{
+  "beat": "community",
+  "stories": [
+    {
+      "story_title": "Fairbanks puts its data center moratorium on the Assembly's agenda, with a public hearing January 14th",
+      "summary_2_sentences": "The FNSB Assembly's December 17th regular meeting agenda lists Ordinance No. 2026-42, a temporary moratorium on land use permits for large scale data centers, as consent item 18.c, sponsored by Mayor Hopkins and Assemblymember Armstrong. It is referred to the Committee of the Whole on January 7th, 2027 and advanced to a public hearing on January 14th, 2027.",
+      "why_it_matters_to_alaskans": "Turns the Planning Commission's November recommendation into an Assembly vote with public testimony; sets two January dates when residents can testify.",
+      "the_numbers": [
+        {"value": "18.c", "what": "consent agenda item number", "source_url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13528,plainText=true)"},
+        {"value": "January 7th, 2027", "what": "Committee of the Whole referral", "source_url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13528,plainText=true)"},
+        {"value": "January 14th, 2027", "what": "public hearing date", "source_url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13528,plainText=true)"}
+      ],
+      "primary_event": {"kind": "notice", "date": "2026-12-17", "url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13528,plainText=true)", "what": "FNSB Regular Assembly agenda for December 17th lists Ordinance 2026-42 for introduction; the date is the meeting date."},
+      "new_development": {"kind": "notice", "date": "2026-12-17", "url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13528,plainText=true)", "what": "UPDATE of No.125: formally on the Assembly agenda, Armstrong co-sponsor, COW January 7th, hearing January 14th."},
+      "sources": [
+        {"url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13528,plainText=true)", "outlet": "FNSB CivicClerk agenda", "pub_date": "2026-12-17", "primary_source": true},
+        {"url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13545,plainText=true)", "outlet": "FNSB CivicClerk packet", "pub_date": "2026-12-17", "primary_source": true}
+      ],
+      "confidence": "medium",
+      "is_in_window": true
+    },
+    {
+      "story_title": "Guardrails for A.I. Now held its kickoff town hall in Anchorage on December 10th",
+      "summary_2_sentences": "Guardrails for A.I. Now (GAIN), a new coalition of Alaskan organizations and individuals, held a kickoff town hall December 10th at the Wilda Marston Theatre in Anchorage on how AI is already impacting Alaskans. Topics were healthcare, driverless vehicles, surveillance pricing, children's mental health and workers' rights.",
+      "why_it_matters_to_alaskans": "An organized AI-guardrails lobby forming a month before session.",
+      "the_numbers": [{"value": "5", "what": "featured discussion areas", "source_url": "https://actionnetwork.org/events/ai-policy-town-hall"}],
+      "primary_event": {"kind": "launch", "date": "2026-12-10", "url": "https://actionnetwork.org/events/ai-policy-town-hall", "what": "GAIN kickoff event and AI policy town hall"},
+      "new_development": null,
+      "sources": [{"url": "https://actionnetwork.org/events/ai-policy-town-hall", "outlet": "Action Network event page", "pub_date": "2026-12-10", "primary_source": true}],
+      "confidence": "low",
+      "is_in_window": true
+    },
+    {
+      "story_title": "ADN op-ed: Alaska's AI debate and its data center debate are the same debate",
+      "summary_2_sentences": "Roger Kaye argues in a December 10th ADN op-ed that UA's postponed AI Engaged framework and the state's data center fights are one issue. He calls for a coordinated policy approach.",
+      "why_it_matters_to_alaskans": "Angle signal, not sole sourcing.",
+      "the_numbers": [{"value": "February", "what": "when the UA regents' AI Engaged vote may return", "source_url": "https://www.adn.com/opinions/2026/12/10/opinion-alaskas-ai-debate-and-data-center-debate-are-the-same-debate/"}],
+      "primary_event": {"kind": "publication", "date": "2026-12-10", "url": "https://www.adn.com/opinions/2026/12/10/opinion-alaskas-ai-debate-and-data-center-debate-are-the-same-debate/", "what": "Op-ed published"},
+      "new_development": null,
+      "sources": [{"url": "https://www.adn.com/opinions/2026/12/10/opinion-alaskas-ai-debate-and-data-center-debate-are-the-same-debate/", "outlet": "Anchorage Daily News", "pub_date": "2026-12-10", "primary_source": true}],
+      "confidence": "medium",
+      "is_in_window": true
+    },
+    {
+      "story_title": "BACKGROUND: ProPublica/ADN on GCI E-Rate billing (no AI angle)",
+      "primary_event": null,
+      "new_development": null,
+      "sources": [{"url": "https://www.propublica.org/article/alaska-schools-internet-gci", "outlet": "ProPublica / ADN", "pub_date": "2026-12-15", "primary_source": false}],
+      "confidence": "high",
+      "is_in_window": false,
+      "background_context": true
+    }
+  ],
+  "searches_used": 14,
+  "dead_ends": [
+    "Juneau Empire 15.9% jobs AI study already covered December 12th",
+    "webapi.legistar.com returns 403 for kpb and matanuska",
+    "FNSB packet 13545 is 1.7M chars; ordinance body not reached",
+    "adn.com opinion URL fetched cleanly on December 17th despite sources.yaml refusal entry"
+  ]
+}

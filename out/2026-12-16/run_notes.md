@@ -1,0 +1,1 @@
+- ask payload headroom only 1,224 bytes (under 5,000) at docket preflight 2026-12-16

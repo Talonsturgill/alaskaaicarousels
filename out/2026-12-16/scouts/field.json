@@ -1,0 +1,68 @@
+{
+  "beat": "field",
+  "stories": [
+    {
+      "story_title": "Former JBER soldier who used AI to make abuse images sentenced to 15 years",
+      "summary_2_sentences": "Alaska's News Source (KTUU) reported on December 16th that Seth Herrera, 36, a former Army soldier at Joint Base Elmendorf-Richardson, was sentenced in federal court to 15 years in prison and 20 years of supervised release. Herrera had pleaded guilty on June 24th to attempted sexual exploitation of a minor and receipt of child sexual abuse material, and prosecutors said he used AI tools to alter non-explicit photos of children so they looked sexually explicit.",
+      "why_it_matters_to_alaskans": "Likely the first sentence in an Alaska federal case where generative AI was central to the conduct; tests whether state law covers AI-altered images of real children.",
+      "the_numbers": [
+        {"value": "15 years", "what": "prison sentence, followed by 20 years of supervised release", "source_url": "https://www.alaskasnewssource.com/2026/12/16/former-jber-soldier-sentenced-15-years-ai-child-exploitation-case/"},
+        {"value": "200 months vs 180 months", "what": "prosecution request vs defense request", "source_url": "https://www.alaskasnewssource.com/2026/12/16/former-jber-soldier-sentenced-15-years-ai-child-exploitation-case/"},
+        {"value": "March 4th", "what": "restitution hearing scheduled", "source_url": "https://www.alaskasnewssource.com/2026/12/16/former-jber-soldier-sentenced-15-years-ai-child-exploitation-case/"}
+      ],
+      "primary_event": {"kind": "decision", "date": "2026-12-16", "url": "https://www.alaskasnewssource.com/2026/12/16/former-jber-soldier-sentenced-15-years-ai-child-exploitation-case/", "what": "Federal sentencing in the District of Alaska: 15 years plus 20 years supervised release. DOJ release could not be fetched."},
+      "new_development": null,
+      "sources": [{"url": "https://www.alaskasnewssource.com/2026/12/16/former-jber-soldier-sentenced-15-years-ai-child-exploitation-case/", "outlet": "Alaska's News Source (KTUU)", "pub_date": "2026-12-16", "primary_source": false}],
+      "confidence": "medium",
+      "is_in_window": true,
+      "notes_for_showrunner": "Single secondary source; justice.gov USAO-AK pages returned empty. Sensitive story (child victim); somber."
+    },
+    {
+      "story_title": "New AIDEA director and the Attorney General's office review last-14-days deals, including Alaska Data Corporation",
+      "summary_2_sentences": "KTUU reported December 16th that new AIDEA Executive Director Becky Windt Pearson is working with the Attorney General's Office to review transactions from the last 14 days of the Dunleavy administration, including the Alaska Data Corporation subsidiary's data center investments and the Houston land transfer. The $175 million ANWR seismic program, the fiber project and Ambler agreements are also under review.",
+      "why_it_matters_to_alaskans": "The state data center subsidiary and the fiber cap (No.113, No.119) and the Houston parcel (No.138) are under formal legal review.",
+      "the_numbers": [
+        {"value": "14 days", "what": "final stretch of the Dunleavy administration under review", "source_url": "https://www.alaskasnewssource.com/2026/12/16/ak-attorney-general-joins-investigation-regarding-projects-promoted-by-aidea-during-final-days-dunleavy-administration/"},
+        {"value": "$175 million", "what": "proposed ANWR 3D seismic program", "source_url": "https://www.alaskasnewssource.com/2026/12/16/ak-attorney-general-joins-investigation-regarding-projects-promoted-by-aidea-during-final-days-dunleavy-administration/"}
+      ],
+      "primary_event": null,
+      "new_development": {"kind": "statement", "date": "2026-12-16", "url": "https://www.alaskasnewssource.com/2026/12/16/ak-attorney-general-joins-investigation-regarding-projects-promoted-by-aidea-during-final-days-dunleavy-administration/", "what": "AIDEA director says the AG's office is working with her on a review of final-14-days transactions. Interview statement, not a primary document."},
+      "sources": [
+        {"url": "https://www.alaskasnewssource.com/2026/12/16/ak-attorney-general-joins-investigation-regarding-projects-promoted-by-aidea-during-final-days-dunleavy-administration/", "outlet": "Alaska's News Source (KTUU)", "pub_date": "2026-12-16", "primary_source": false},
+        {"url": "https://www.akbizmag.com/industry/government/new-executive-director-for-aidea/", "outlet": "Alaska Business", "pub_date": "2026-12-16", "primary_source": false}
+      ],
+      "confidence": "low",
+      "is_in_window": true,
+      "notes_for_showrunner": "Off-beat (policy). UPDATE of No.113, No.119, No.138 only."
+    }
+  ],
+  "nothing_new": {
+    "searched": 20,
+    "queries": [
+      "FAA Alaska aviation weather cameras December 2026",
+      "Alaska drone delivery December 2026",
+      "North Slope operator artificial intelligence December 2026 Hilcorp ConocoPhillips Alaska",
+      "Alaska Native Tribal Health Consortium artificial intelligence announces December 2026",
+      "\"Alaska\" AI camera wildlife count study published December 2026",
+      "Alaska mine machine learning exploration announces December 2026",
+      "Waymo Alaska snow testing Anchorage Fairbanks update December",
+      "11th Airborne Division drones Alaska exercise December 2026",
+      "Providence Alaska OR Southcentral Foundation AI tool launches December 2026",
+      "Alaska \"artificial intelligence\" news December 14 2026",
+      "site:uaf.edu news ACUASI OR \"machine learning\" OR drone December 2026",
+      "site:dvidshub.net Alaska unmanned OR drone OR autonomous December 2026",
+      "NOAA Alaska Fisheries Science Center AI detection seals belugas whales December 2026",
+      "Alaska Beacon artificial intelligence December 2026",
+      "Alaska Airlines AI announcement December 2026",
+      "Alaska robot OR robotic OR autonomous deployed \"Alaska\" December 2026 Kodiak OR Anchorage OR Juneau OR Nome",
+      "Seth Herrera sentenced Anchorage AI child sexual abuse material Justice Department December 2026",
+      "\"Herrera\" JBER soldier sentenced 15 years AI images"
+    ],
+    "statement": "searched 20 queries, found nothing new beyond 1 in-beat candidate and 1 off-beat lead"
+  },
+  "dead_ends": [
+    "justice.gov/usao-ak/pr returned empty pages",
+    "anthc.org/news returned an empty page",
+    "Federal Register API: 0 hits for Alaska unmanned aircraft since December 2nd"
+  ]
+}

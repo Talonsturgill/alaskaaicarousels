@@ -1,0 +1,848 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="p:domain_verify" content="eafc7f7dca098d70c355cbbd4cd98073">
+<title>Cook Inlet Gas Watch</title>
+<meta name="description" content="A daily numeric record of Southcentral Alaska's natural gas position. Measured Cook Inlet storage, modeled regional demand, the derived supply nobody else publishes, and what retail power costs. No safety verdict, ever.">
+<meta name="robots" content="max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<meta name="theme-color" content="#02060f">
+<meta property="og:site_name" content="Alaska AI">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Cook Inlet Gas Watch">
+<meta property="og:description" content="A daily numeric record of Southcentral Alaska's natural gas position. Measured Cook Inlet storage, modeled regional demand, the derived supply nobody else publishes, and what retail power costs. No safety verdict, ever.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://alaskaaihq.com/gas-watch/">
+<meta property="og:image" content="https://alaskaaihq.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cook Inlet Gas Watch">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://alaskaaihq.com/gas-watch/">
+<link rel="alternate" type="application/rss+xml" title="Alaska AI, articles" href="https://alaskaaihq.com/feed.xml">
+<link rel="alternate" type="application/atom+xml" title="Alaska AI, articles" href="https://alaskaaihq.com/atom.xml">
+<link rel="alternate" type="application/feed+json" title="Alaska AI, articles" href="https://alaskaaihq.com/feed.json">
+<link rel="alternate" type="application/rss+xml" title="Alaska AI, docket changes" href="https://alaskaaihq.com/docket/feed.xml">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Crect%20width%3D%27100%27%20height%3D%27100%27%20rx%3D%2716%27%20fill%3D%27%2302060f%27%2F%3E%3Cpath%20d%3D%27M53.3%2C19.6%20L58.7%2C46.7%20L64.5%2C59.3%20L71.1%2C63.5%20L75.0%2C60.7%20L79.8%2C63.8%20L86.9%2C70.3%20L91.4%2C72.9%20L92.0%2C76.3%20L91.2%2C77.0%20L91.1%2C75.1%20L90.7%2C74.8%20L88.5%2C72.5%20L87.1%2C73.5%20L86.8%2C75.0%20L87.3%2C72.0%20L84.4%2C70.8%20L83.2%2C69.8%20L82.3%2C69.3%20L81.4%2C68.8%20L81.0%2C68.0%20L82.1%2C67.5%20L80.3%2C66.3%20L79.7%2C65.3%20L78.8%2C65.5%20L78.7%2C64.2%20L77.1%2C65.0%20L76.0%2C63.7%20L74.5%2C61.8%20L74.9%2C62.8%20L76.5%2C65.9%20L74.4%2C65.3%20L73.8%2C63.6%20L73.5%2C64.2%20L71.2%2C63.5%20L72.3%2C64.3%20L72.7%2C64.6%20L73.7%2C65.1%20L73.5%2C66.1%20L73.2%2C66.4%20L72.5%2C66.6%20L70.8%2C65.5%20L67.9%2C63.8%20L65.5%2C63.4%20L64.9%2C61.6%20L65.6%2C61.8%20L64.6%2C61.0%20L60.9%2C61.3%20L55.1%2C62.4%20L53.2%2C61.5%20L53.0%2C60.5%20L52.5%2C60.7%20L50.8%2C60.3%20L50.3%2C59.9%20L49.0%2C60.2%20L49.5%2C59.5%20L49.0%2C58.8%20L48.0%2C59.0%20L47.1%2C59.2%20L46.8%2C59.1%20L46.5%2C59.9%20L46.4%2C57.9%20L45.5%2C58.9%20L45.0%2C60.1%20L45.2%2C60.6%20L44.9%2C61.4%20L45.8%2C61.3%20L46.0%2C61.9%20L45.6%2C62.7%20L45.4%2C63.9%20L43.7%2C63.8%20L43.2%2C64.0%20L42.8%2C64.6%20L42.1%2C65.2%20L41.3%2C66.3%20L40.6%2C66.1%20L39.7%2C67.3%20L38.6%2C67.8%20L39.0%2C66.6%20L38.9%2C65.9%20L39.0%2C60.7%20L42.8%2C59.5%20L41.8%2C58.2%20L39.0%2C59.5%20L36.8%2C61.9%20L35.2%2C62.9%20L35.7%2C64.7%20L34.7%2C65.8%20L34.1%2C66.0%20L33.1%2C67.2%20L33.6%2C68.4%20L34.4%2C69.9%20L33.0%2C71.3%20L32.8%2C71.9%20L31.9%2C72.7%20L30.1%2C73.8%20L29.0%2C75.0%20L27.2%2C75.9%20L27.1%2C77.2%20L26.1%2C77.5%20L24.9%2C78.4%20L23.8%2C78.8%20L22.9%2C79.6%20L22.6%2C80.3%20L22.6%2C80.9%20L22.0%2C81.6%20L21.7%2C80.9%20L21.2%2C81.5%20L19.6%2C82.2%20L18.9%2C83.2%20L18.3%2C82.1%20L17.2%2C83.0%20L15.9%2C83.2%20L14.1%2C82.7%20L12.9%2C84.8%20L11.9%2C84.4%20L11.3%2C84.9%20L10.1%2C84.2%20L9.6%2C85.1%20L10.8%2C83.7%20L13.9%2C81.3%20L15.9%2C81.8%20L17.2%2C82.1%20L18.0%2C79.6%20L21.4%2C78.1%20L24.5%2C74.8%20L24.6%2C74.5%20L25.8%2C72.1%20L26.7%2C68.6%20L23.2%2C69.5%20L24.0%2C69.0%20L22.8%2C68.4%20L22.1%2C69.1%20L21.5%2C70.6%20L19.8%2C69.0%20L18.9%2C68.1%20L16.5%2C68.6%20L15.4%2C69.3%20L15.6%2C68.5%20L16.0%2C67.3%20L15.5%2C65.8%20L15.2%2C62.2%20L14.9%2C62.3%20L15.7%2C60.1%20L14.5%2C61.5%20L10.8%2C63.2%20L9.7%2C61.0%20L9.5%2C59.1%20L11.1%2C59.2%20L11.9%2C59.2%20L12.3%2C58.5%20L9.8%2C58.1%20L9.6%2C56.7%20L10.1%2C55.8%20L10.0%2C55.7%20L9.0%2C57.4%20L8.5%2C55.2%20L8.3%2C54.3%20L10.8%2C51.1%20L11.2%2C51.4%20L11.5%2C50.1%20L12.1%2C48.6%20L14.5%2C49.5%20L17.4%2C47.8%20L19.5%2C44.4%20L19.9%2C43.3%20L19.4%2C42.0%20L17.9%2C42.5%20L16.2%2C42.9%20L14.6%2C42.5%20L9.8%2C41.0%20L9.3%2C38.8%20L10.3%2C38.5%20L8.0%2C36.2%20L10.2%2C35.3%20L13.2%2C34.0%20L15.6%2C34.5%20L17.1%2C36.1%20L18.9%2C36.7%20L20.4%2C35.9%20L19.4%2C35.1%20L18.3%2C33.2%20L19.7%2C34.9%20L21.7%2C34.3%20L19.4%2C33.2%20L18.9%2C32.1%20L17.7%2C32.0%20L13.3%2C26.2%20L13.4%2C24.1%20L18.8%2C21.7%20L19.6%2C19.7%20L21.4%2C18.3%20L22.5%2C18.2%20L24.2%2C17.5%20L24.3%2C18.2%20L24.6%2C17.6%20L25.5%2C16.2%20L28.6%2C15.0%20L30.4%2C14.9%20L30.2%2C16.2%20L30.9%2C16.0%20L31.6%2C15.7%20L32.2%2C16.5%20L34.9%2C16.3%20L35.5%2C17.5%20L37.7%2C18.0%20L40.0%2C17.6%20L42.3%2C18.3%20L45.7%2C18.7%20L48.4%2C18.9%20L49.5%2C18.4%20L51.0%2C18.9%20Z%20M37.5%2C74.7%20L36.5%2C75.5%20L35.9%2C75.4%20L35.1%2C76.1%20L34.3%2C76.8%20L33.7%2C78.1%20L33.6%2C77.7%20L32.9%2C77.5%20L32.6%2C77.9%20L31.7%2C76.4%20L31.9%2C75.3%20L33.9%2C76.2%20L33.3%2C74.3%20L34.5%2C74.2%20L35.4%2C73.8%20L35.8%2C74.3%20L36.8%2C73.8%20Z%20M88.3%2C77.9%20L87.5%2C78.4%20L86.9%2C78.0%20L86.4%2C77.5%20L85.4%2C76.8%20L85.5%2C76.5%20L83.7%2C75.5%20L83.7%2C74.2%20L83.0%2C72.8%20L83.8%2C73.5%20L85.8%2C74.4%20L85.8%2C75.2%20L86.5%2C75.7%20L87.1%2C76.4%20L87.6%2C77.1%20L88.2%2C77.8%20Z%27%20fill%3D%27%23ffc72c%27%2F%3E%3C%2Fsvg%3E">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="../fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../fonts/manrope.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../fonts/jbmono-md.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","@id":"https://alaskaaihq.com/gas-watch/#dataset","name":"Cook Inlet Gas Watch","alternateName":["Southcentral Alaska natural gas storage tracker","Cook Inlet gas storage daily record"],"description":"A daily numeric record of Southcentral Alaska's natural gas position. Measured Cook Inlet storage inventory and deliverability from the CINGSA public dashboard, modeled regional demand from Anchorage heating degree days, and the derived non CINGSA supply that falls out of the mass balance and is published nowhere else. CINGSA keeps no archive, so this series exists only because it is collected daily. It publishes no safety verdict, no shortfall prediction and no all clear.","url":"https://alaskaaihq.com/gas-watch/","dateModified":"2026-12-16","datePublished":"2026-08-05","creator":{"@type":"Organization","@id":"https://alaskaaihq.com/#org","name":"Alaska AI","url":"https://alaskaaihq.com/"},"publisher":{"@type":"Organization","@id":"https://alaskaaihq.com/#org","name":"Alaska AI","url":"https://alaskaaihq.com/"},"maintainer":{"@type":"Organization","@id":"https://alaskaaihq.com/#org","name":"Alaska AI","url":"https://alaskaaihq.com/"},"license":"https://creativecommons.org/licenses/by/4.0/","isAccessibleForFree":true,"version":"1.1","inLanguage":"en-US","creativeWorkStatus":"Published","accrualPeriodicity":"P1D","keywords":["Cook Inlet","Southcentral Alaska","natural gas storage","CINGSA","Alaska energy","gas supply","Enstar","Anchorage","heating degree days","gas deliverability","energy data","open data","Railbelt","Alaska natural gas","storage inventory","gas shortfall","Kenai"],"spatialCoverage":{"@type":"Place","name":"Southcentral Alaska, United States","geo":{"@type":"GeoShape","box":"58.9 -154.0 62.5 -145.0"}},"temporalCoverage":"2026-08-05/2026-12-16","measurementTechnique":"Storage inventory and deliverability are read daily from the CINGSA public dashboard and stamped with the source timestamp. Regional demand is modeled from the National Weather Service Anchorage forecast, least squares against 131 months of observed EIA Alaska deliveries to residential, commercial and electric power consumers. Non CINGSA supply is derived from the mass balance, demand less measured storage withdrawal, using observed degree days one day in arrears. A failed fetch writes an explicit unverified record and carries no number forward.","variableMeasured":[{"@type":"PropertyValue","name":"date","description":"The CINGSA nomination day the record describes, ISO 8601."},{"@type":"PropertyValue","name":"cingsa.inventory_mcf","description":"Measured working gas in Cook Inlet storage at end of day, thousand cubic feet."},{"@type":"PropertyValue","name":"cingsa.inventory_pct_of_design","description":"Measured inventory as a percent of the field's design volume."},{"@type":"PropertyValue","name":"cingsa.withdrawal_operating_mcfd","description":"Measured maximum daily withdrawal the field can deliver, thousand cubic feet per day."},{"@type":"PropertyValue","name":"cingsa.inventory_delta_mcf","description":"Measured change in inventory across the day. Negative is a withdrawal."},{"@type":"PropertyValue","name":"forecast","description":"Per day Anchorage forecast, mean temperature, heating degree days and modeled demand."},{"@type":"PropertyValue","name":"derived.peak_modeled_demand_mmcfd","description":"Highest modeled regional demand in the forecast window, million cubic feet per day. Model output, not a measurement."},{"@type":"PropertyValue","name":"reconciliation.non_cingsa_supply_mmcfd","description":"Derived daily gas supply from everything that is not CINGSA storage, obtained from the mass balance. Field production plus any Hilcorp storage movement combined. Published nowhere else."},{"@type":"PropertyValue","name":"reconciliation.error","description":"Forecast heating degree days minus observed, the model's own daily accuracy check."},{"@type":"PropertyValue","name":"model","description":"The demand coefficients that produced this record, carried per record so an old number stays reproducible."},{"@type":"PropertyValue","name":"sources","description":"Provenance for every external fetch, with url, timestamp, http status and attempt count."},{"@type":"PropertyValue","name":"verified","description":"True for fresh, validated inventory, design volume and inventory change. Capacity fields are validated independently and may be null. An unverified record carries no number forward from the day before."},{"@type":"PropertyValue","name":"cingsa.data_status","description":"Complete or partial for validated inventory, unavailable for unverified storage. Partial means capacity fields could not be read; no replacement is inferred."},{"@type":"PropertyValue","name":"cingsa.field_errors","description":"Unavailable capacity fields and dependent rates, with the source row, raw cell when available, or missing dependencies. A null is not zero."}],"distribution":[{"@type":"DataDownload","name":"The full series as JSON","encodingFormat":"application/json","contentUrl":"https://alaskaaihq.com/gas-watch.json"}],"includedInDataCatalog":{"@type":"DataCatalog","name":"Alaska AI open data","url":"https://alaskaaihq.com/data/"},"isRelatedTo":{"@type":"Dataset","@id":"https://alaskaaihq.com/docket/#dataset","name":"The Alaska AI Docket","description":"Every AI infrastructure decision in Alaska, with the deciding body, the dates that matter and a primary source for every fact.","creator":{"@type":"Organization","@id":"https://alaskaaihq.com/#org","name":"Alaska AI","url":"https://alaskaaihq.com/"},"license":"https://creativecommons.org/licenses/by/4.0/","url":"https://alaskaaihq.com/docket/enstar-cook-inlet-gas-storage/"},"citation":"Alaska AI, Cook Inlet Gas Watch, https://alaskaaihq.com/gas-watch/, read 2026-12-16.","distributionSize":134}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://alaskaaihq.com/"},{"@type":"ListItem","position":2,"name":"Gas Watch","item":"https://alaskaaihq.com/gas-watch/"}]}</script>
+<link rel="stylesheet" href="../site.css">
+<style>
+.gw-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));
+gap:12px;margin:26px 0 30px;}
+.gw-stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;
+padding:16px 15px;border-top:2px solid var(--gold);}
+.gw-stat.gw-blue{border-top-color:var(--blue);}
+.gw-num{font-size:clamp(26px,3.6vw,36px);color:var(--snow);line-height:1.05;
+font-weight:600;}
+.gw-lab{font-size:12px;letter-spacing:.05em;text-transform:uppercase;
+color:var(--body);margin-top:8px;line-height:1.35;}
+.gw-note{font-size:11px;letter-spacing:.08em;text-transform:uppercase;
+color:var(--mute);margin-top:6px;}
+.gw-lede{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+gap:16px;margin:16px 0 30px;}
+.gw-lede>div{background:var(--panel);border:1px solid var(--line);
+border-radius:12px;padding:18px 17px;}
+.gw-lede h3{font-family:Fraunces,Georgia,serif;font-size:19px;color:var(--gold);
+margin-bottom:8px;font-weight:500;}
+.gw-lede p{font-size:15px;color:var(--body);line-height:1.6;}
+/* THE METER.
+   A bar and never a dial, because a dial implies a red zone and a red zone is
+   a verdict this page does not get to publish. For the same reason the fill
+   carries no severity ramp: the standard meter runs accent to warning to
+   danger with magnitude, and doing that here would colour 30 percent as alarm
+   and 80 as safe, which is exactly the judgement the data cannot support. One
+   hue at one intensity at every value. The LENGTH is the whole message.
+
+   The unfilled track is meant to be a lighter step of the fill's own ramp, so
+   the vessel reads across its full width instead of the fill floating on a
+   void. On this palette that rule cannot be followed literally: gold over navy
+   composites to olive at every alpha worth using, #263237 at ten percent and
+   #323a36 at fifteen, which is mud. So the track is a lighter step of the
+   SURFACE and the gold family is carried by a warm rim and the fill itself.
+   The purpose of the rule is kept; the letter of it would have looked worse.
+
+   No outer glow on the fill. The first pass had a 26px gold bloom that spilled
+   across the empty track and turned the boundary between full and empty, the
+   one edge a reader actually measures, into a brown smear. */
+.gw-gauge{position:relative;overflow:hidden;
+background:
+  radial-gradient(130% 160% at 0% 0%,rgba(255,199,44,.09),transparent 55%),
+  linear-gradient(180deg,var(--panel2),var(--panel));
+border:1px solid var(--line);border-radius:18px;
+padding:20px 24px 18px;margin:20px 0 22px;
+box-shadow:0 18px 44px -28px rgba(0,0,0,.9);}
+.gw-gauge::before{content:"";position:absolute;inset:0 0 auto 0;height:1px;
+background:linear-gradient(90deg,var(--gold),rgba(255,199,44,.16) 62%,transparent);}
+.gw-cta{margin-bottom:34px;}
+
+.gw-gauge-head{display:flex;justify-content:space-between;align-items:baseline;
+gap:12px;flex-wrap:wrap;font-size:11px;letter-spacing:.14em;
+text-transform:uppercase;font-family:JBMono,ui-monospace,monospace;}
+.gw-gauge-what{color:var(--halo);}
+.gw-gauge-when{color:var(--mute);}
+
+/* The hero and its qualifiers sit together on the left and share a baseline.
+   Right-aligning the second block put 500px of nothing between two numbers
+   that describe the same reading. */
+.gw-gauge-read{display:flex;align-items:flex-end;gap:20px;flex-wrap:wrap;
+margin:10px 0 18px;}
+.gw-hero{font-size:clamp(56px,9vw,88px);line-height:.82;color:var(--gold);
+font-weight:800;letter-spacing:-.035em;font-variant-numeric:proportional-nums;}
+.gw-hero span{font-size:.34em;color:var(--halo);margin-left:3px;font-weight:600;
+letter-spacing:0;}
+.gw-gauge-of{display:flex;flex-direction:column;gap:4px;padding-bottom:5px;
+border-left:1px solid var(--line);padding-left:20px;}
+.gw-gauge-of-lab{font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+color:var(--mute);font-family:JBMono,ui-monospace,monospace;}
+.gw-gauge-of-num{font-size:clamp(20px,2.4vw,26px);color:var(--snow);
+font-weight:600;font-variant-numeric:proportional-nums;line-height:1.1;}
+.gw-gauge-of-num i{color:var(--mute);font-size:.7em;font-weight:400;
+font-style:normal;}
+/* Pushed to the far right so the reading row reads left to right as level,
+   then volume, then what it did today. */
+.gw-gauge-move{margin-left:auto;text-align:right;display:flex;
+flex-direction:column;gap:4px;padding-bottom:5px;}
+.gw-gauge-move-num{font-size:clamp(18px,2.1vw,23px);color:var(--halo);
+font-weight:600;font-variant-numeric:proportional-nums;line-height:1.15;}
+.gw-gauge-move-num i{display:block;color:var(--mute);font-size:.55em;
+font-weight:400;font-style:normal;letter-spacing:.08em;text-transform:uppercase;
+margin-top:2px;}
+
+.gw-gauge-track{position:relative;height:38px;border-radius:7px;
+background:linear-gradient(180deg,#22314a,#1a2740);
+box-shadow:inset 0 1px 0 rgba(255,218,110,.22),
+           inset 0 -1px 0 rgba(0,0,0,.35),
+           inset 0 12px 20px -14px rgba(0,0,0,.75);}
+.gw-gauge-fill{position:absolute;inset:0 auto 0 0;width:var(--pct);
+border-radius:6px 2px 2px 6px;
+background:linear-gradient(180deg,var(--halo),var(--gold) 58%,#e6a911);
+animation:gwfill .9s cubic-bezier(.2,.75,.25,1) both;}
+/* The meniscus. The one pixel a reader measures against the ticks below, so it
+   is the brightest thing on the bar and nothing blooms across it. */
+.gw-gauge-fill::after{content:"";position:absolute;inset:0 0 0 auto;width:2px;
+background:#fff6d8;}
+@keyframes gwfill{from{width:0;}to{width:var(--pct);}}
+@media(prefers-reduced-motion:reduce){.gw-gauge-fill{animation:none;}}
+
+/* The reading rides inside the fill, against its leading edge, which is where
+   a reader is already looking. A flag floating above the bar collided with the
+   track and needed the value repeated a third time to make sense. */
+.gw-gauge-flag{position:absolute;top:0;bottom:0;left:0;width:var(--pct);
+display:flex;align-items:center;justify-content:flex-end;
+padding-right:10px;pointer-events:none;}
+.gw-gauge-flag-num{font-size:12px;font-weight:700;letter-spacing:.06em;
+color:#3a2a02;font-variant-numeric:proportional-nums;
+font-family:JBMono,ui-monospace,monospace;}
+/* Too little gas to letter inside, so the number steps out onto the track. */
+.gw-gauge-flag.is-left{width:auto;left:var(--pct);padding-right:0;padding-left:10px;
+justify-content:flex-start;}
+.gw-gauge-flag.is-left .gw-gauge-flag-num{color:var(--halo);}
+
+.gw-gauge-axis{display:flex;justify-content:space-between;height:8px;}
+.gw-gauge-axis span{width:1px;height:4px;background:#22344e;}
+.gw-gauge-axis span:first-child,.gw-gauge-axis span:last-child,
+.gw-gauge-axis span:nth-child(3){height:8px;background:#2c4a6e;}
+.gw-gauge-foot{display:flex;justify-content:space-between;gap:10px;margin-top:1px;
+font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);
+font-family:JBMono,ui-monospace,monospace;}
+.gw-gauge-cap{color:var(--body);}
+@media(max-width:560px){
+  .gw-gauge{padding:18px 15px 16px;}
+  .gw-gauge-read{gap:14px;}
+  .gw-gauge-of{border-left:0;padding-left:0;}
+  .gw-gauge-move{margin-left:0;text-align:left;flex-direction:row;
+  align-items:baseline;gap:8px;flex-wrap:wrap;}
+  /* One line on a phone. Stacked, the unit and its direction cost three rows
+     for a figure that is a footnote to the level above it. */
+  .gw-gauge-move-num i{display:inline;font-size:.6em;margin-top:0;}
+}
+.gw-chart{background:var(--panel);border:1px solid var(--line);border-radius:14px;
+padding:16px 12px 8px;margin:18px 0;}
+/* THE READOUT LAYER. An HTML chart is interactive by default, and without this
+   the only way to read a middle day was to count gridlines. The crosshair
+   snaps to the nearest date so the pointer aims at a day rather than at a 2px
+   line, and one readout carries every panel for that day. Everything it shows
+   is also in the table below, so it enhances and never gates. */
+.gw-plot{position:relative;}
+.gw-plot svg{display:block;width:100%;height:auto;}
+/* WHICH FRAME IS IN THE LAYOUT. Exactly one, so the other leaves the tab order
+   and the accessibility tree with it and nothing is announced twice.
+
+   The old rule floored the plot at 600px and let the CARD scroll sideways,
+   which kept the type legible and cost a phone reader the thing the picture is
+   for. At 390px they saw a little over half the series and had to swipe to
+   learn the shape of the rest. The narrow frame is drawn at phone proportions
+   instead, so the whole record fits with no scroll at any width and the type
+   is bigger than it was before. The breakpoint is where the wide frame stops
+   fitting comfortably rather than a round number, and above it the wide frame
+   renders exactly as it always has. */
+.gw-narrow{display:none;}
+@media(max-width:760px){
+  .gw-wide{display:none;}
+  .gw-narrow{display:block;}
+  /* Past about a 560px card the narrow frame is scaling type up rather than
+     showing more, so it stops growing and centres. */
+  .gw-narrow svg{max-width:560px;margin:0 auto;}
+}
+/* pan-y, not none. A drag across the chart reads it day by day, and a swipe up
+   the page still scrolls the page, which is the gesture a reader is far more
+   likely to want on a surface this tall. */
+.gw-hit{cursor:crosshair;touch-action:pan-y;}
+.gw-hit:focus{outline:none;}
+.gw-hit:focus-visible{outline:2px solid var(--halo);outline-offset:-2px;}
+.gw-tip{position:absolute;z-index:3;pointer-events:none;min-width:190px;
+background:rgba(5,11,22,.97);border:1px solid var(--line);border-radius:10px;
+padding:10px 12px;box-shadow:0 18px 40px -20px #000;
+transform:translate(-50%,0);}
+/* On the narrow frame the readout is a line of type above the plot, not a card
+   over it. A floating tooltip under a thumb covers the panel it is describing,
+   and on a 316px chart there is nowhere to move it to. */
+.gw-narrow .gw-tip{position:static;transform:none;min-width:0;z-index:auto;
+background:none;border:0;border-radius:0;box-shadow:none;padding:0 2px 10px;
+display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;}
+.gw-narrow .gw-tip-d{margin-bottom:0;width:100%;}
+.gw-narrow .gw-tip-r{margin-top:0;}
+/* An author display beats the hidden attribute, so the strip needs this or a
+   reader with no script gets an empty box holding open space under a heading.
+   The chart degrades to the picture and the table, which is the whole point of
+   the readout being an enhancement. */
+.gw-tip[hidden]{display:none;}
+.gw-tip-d{font-size:11px;letter-spacing:.09em;text-transform:uppercase;
+color:var(--mute);font-family:JBMono,ui-monospace,monospace;
+margin-bottom:7px;white-space:nowrap;}
+.gw-tip-r{display:flex;align-items:baseline;gap:9px;white-space:nowrap;
+margin-top:5px;}
+/* A short stroke of the series colour, not a filled box. At tooltip density a
+   box is data-weight ink doing a label's job. */
+.gw-tip-k{width:12px;height:2px;border-radius:1px;flex:none;}
+/* Value leads, series name follows. The reader has the series and wants the
+   number, which is the legend's hierarchy inverted. */
+.gw-tip-v{color:var(--snow);font-weight:700;font-size:14px;
+font-variant-numeric:proportional-nums;}
+.gw-tip-n{color:var(--mute);font-size:11px;letter-spacing:.05em;
+text-transform:uppercase;}
+/* Five numeric columns do not fit a phone, so the wrapper scrolls. A reader
+   who cannot see that it scrolls is a reader for whom the last two columns do
+   not exist, so the edges carry the standard local-background scroll shadow.
+   background-attachment local on the covers and scroll on the shadows is what
+   makes it self-cancelling, the shadow showing only while there is more to
+   reach, with no script and nothing to keep in sync. */
+.gw-table{margin:18px 0 8px;overflow-x:auto;
+background:
+ linear-gradient(to right,var(--deep) 40%,rgba(2,6,15,0)) left center,
+ linear-gradient(to left,var(--deep) 40%,rgba(2,6,15,0)) right center,
+ radial-gradient(farthest-side at 0 50%,rgba(141,162,190,.42),rgba(141,162,190,0)) left center,
+ radial-gradient(farthest-side at 100% 50%,rgba(141,162,190,.42),rgba(141,162,190,0)) right center;
+background-repeat:no-repeat;
+background-size:26px 100%,26px 100%,16px 100%,16px 100%;
+background-attachment:local,local,scroll,scroll;}
+.gw-table table{width:100%;border-collapse:collapse;font-size:14px;
+font-variant-numeric:tabular-nums;}
+.gw-vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;
+overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0;}
+.gw-tnote{margin:10px 0 8px;text-align:left;color:var(--mute);
+font-size:13px;line-height:1.5;}
+.gw-table th,.gw-table td{padding:9px 11px;border-bottom:1px solid var(--line);
+text-align:right;white-space:nowrap;}
+.gw-table th:first-child,.gw-table td:first-child{text-align:left;}
+.gw-table thead th{color:var(--mute);font-size:11px;letter-spacing:.05em;
+text-transform:uppercase;font-weight:500;}
+.gw-table tbody tr:hover{background:var(--panel);}
+
+/* CURRENT POWER COSTS. A measurement, presented as one. The three sectors sit
+   side by side on purpose, because the gap between what a household pays and
+   what an industrial customer pays is the thing a reader on this page is
+   actually trying to see, and no sentence would say it as plainly. */
+.pw{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px;}
+.pwc{background:var(--panel);border:1px solid var(--line);border-radius:14px;
+padding:17px 18px 15px;}
+.pwc .l{font-family:JBMono,ui-monospace,monospace;font-size:10.5px;
+letter-spacing:.15em;color:var(--mute);}
+.pwc .v{font-family:Fraunces,serif;font-weight:560;font-size:clamp(26px,4vw,36px);
+color:var(--snow);line-height:1.05;margin-top:9px;font-variant-numeric:tabular-nums;}
+.pwc .u{font-size:12.5px;color:var(--mute);margin-top:3px;}
+.pwc .d{font-family:JBMono,ui-monospace,monospace;font-size:11px;
+letter-spacing:.05em;margin-top:10px;color:var(--mute);}
+.pwc .d b{font-weight:500;font-variant-numeric:tabular-nums;}
+.pwc .d.up b{color:var(--amber);}
+.pwc .d.down b{color:var(--green);}
+
+/* THE READOUT SITS ABOVE THE LINE AND IS ALWAYS THERE. A floating tooltip was
+   the obvious build and it is the wrong one here. The line is 96px tall inside
+   a column of prose, so a tooltip either covers the data it describes or hangs
+   over the paragraph below it, and on a phone there is no hover to summon it
+   with at all. A fixed readout row costs one line of vertical space, never
+   clips, never covers anything, and shows the latest month before anyone has
+   touched it. Pointing at the line changes what it says; leaving puts the
+   latest month back. */
+.pwread{display:flex;align-items:baseline;gap:13px;margin-top:24px;
+min-height:27px;flex-wrap:wrap;}
+.pwread-m{font-family:JBMono,ui-monospace,monospace;font-size:10.5px;
+letter-spacing:.15em;color:var(--mute);text-transform:uppercase;}
+.pwread-v{font-family:Fraunces,serif;font-size:19px;color:var(--mute);
+font-variant-numeric:tabular-nums;}
+.pwread-v b{font-weight:560;color:var(--gold);font-size:22px;}
+.pwchart{position:relative;margin-top:4px;}
+.pwspark{display:block;width:100%;height:96px;overflow:visible;
+touch-action:pan-y;}
+.pwspark path{fill:none;stroke:var(--gold);stroke-width:1.6;
+stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke;}
+.pwspark .fill{fill:url(#pwgrad);stroke:none;}
+.pwspark .end{fill:var(--gold);}
+/* The crosshair says WHERE on the line the readout is reading from. Without it
+   the reader has a number and no idea which of 120 months it belongs to. */
+.pwrule{stroke:var(--snow);stroke-width:1;vector-effect:non-scaling-stroke;}
+.pwdot{fill:var(--snow);}
+.pwhit{cursor:crosshair;}
+.pwhit:focus{outline:none;}
+.pwhit:focus-visible{outline:2px solid var(--halo);outline-offset:-2px;}
+/* Endpoint months as HTML rather than SVG text. The line is drawn with
+   preserveAspectRatio none so it can fill any width, which stretches type
+   horizontally, and at phone width a 640 unit viewBox takes 10px mono down to
+   about 5px. Outside the svg both problems disappear. */
+.pwaxis{display:flex;justify-content:space-between;
+font-family:JBMono,ui-monospace,monospace;font-size:10px;letter-spacing:.12em;
+color:var(--mute);text-transform:uppercase;margin-top:7px;}
+.pwnote{font-size:13.5px;color:var(--mute);line-height:1.62;margin-top:16px;}
+/* The instruction has to match the device holding it. A phone was being told
+   to press arrow keys it does not have, next to a line it could not scrub,
+   which reads as a page written for somebody else's hardware. hover:none is
+   the honest test here, because it asks what the input can DO rather than how
+   wide the screen is. */
+.pwtouch{display:none;}
+@media (hover:none){.pwtouch{display:inline;}.pwpoint{display:none;}}
+
+/* WHAT EACH UTILITY CHARGED. The state average answers a question nobody asks.
+   Alaska is eleven retail systems that share a flag and not a grid, and the
+   spread between the cheapest and the dearest is more than five to one, which
+   is the single most useful fact on this page and the one a single average
+   destroys. The bar carries that spread, because 12 against 70 in a column of
+   numerals is arithmetic and the same pair as two lengths is obvious. */
+.pwh3{font-family:Fraunces,serif;font-weight:560;font-size:clamp(19px,2.4vw,23px);
+color:var(--snow);margin-top:34px;line-height:1.25;}
+.pwu{margin-top:16px;overflow-x:auto;}
+.pwu table{width:100%;border-collapse:collapse;font-size:14px;min-width:520px;}
+.pwu th{font-family:JBMono,ui-monospace,monospace;font-size:10px;
+letter-spacing:.15em;color:var(--mute);text-transform:uppercase;
+text-align:left;padding:0 11px 9px;font-weight:400;border-bottom:1px solid var(--line);}
+.pwu td{padding:11px;border-bottom:1px solid var(--line);vertical-align:baseline;}
+.pwu tr:last-child td{border-bottom:none;}
+.pwu .n{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap;}
+.pwu th.n{text-align:right;}
+.pwu .u{color:var(--snow);}
+.pwu .a{color:var(--mute);font-size:12.5px;line-height:1.45;}
+.pwu .p{color:var(--snow);font-weight:600;font-variant-numeric:tabular-nums;}
+.pwu .bar{display:block;height:3px;border-radius:2px;background:var(--gold);
+margin-top:6px;min-width:2px;opacity:.75;}
+.pwu .barcell{width:132px;}
+@media (max-width:640px){
+.pw{grid-template-columns:1fr;}
+/* THE PRICE IS THE COLUMN THE READER CAME FOR, so on a phone it is the one
+   that stays. Three columns in a 520px table put it off the right edge behind
+   a horizontal scroll, which meant the answer was the only thing hidden and
+   the household count, which is context, was the thing on screen. The count
+   yields instead and nothing scrolls. */
+.pwu{overflow-x:visible;}
+.pwu table{min-width:0;}
+.pwu .hh{display:none;}
+.pwu .barcell{width:96px;}
+}
+</style>
+<script>document.documentElement.classList.add('js');window.__revealFallback=setTimeout(function(){document.documentElement.classList.add('reveal-fallback')},3000)</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="sky"><div class="stars"></div><div class="curtain"></div><div class="curtain c2"></div>
+<div class="veil v1"></div><div class="veil v2"></div><div class="veil v3"></div>
+<div class="meteor"></div></div>
+<div class="wrap">
+<nav class="topnav">
+  <a class="wordmark" href=".././"><svg class="akmark" viewBox="0 0 100 100" aria-hidden="true"><path d="M58.4,18.5 L60.3,28.2 L62.3,38.0 L64.2,47.8 L66.2,57.6 L68.4,57.7 L70.1,57.9 L73.1,59.8 L75.4,61.2 L76.7,58.9 L78.7,57.3 L79.6,58.6 L81.0,59.2 L82.5,60.3 L85.4,62.8 L89.7,66.9 L90.7,67.5 L93.9,68.4 L95.0,69.5 L95.3,70.4 L96.0,71.7 L95.9,72.7 L95.4,73.7 L95.1,73.7 L95.0,74.0 L94.5,73.7 L94.5,72.9 L95.0,71.7 L94.4,72.7 L93.9,72.4 L94.1,72.1 L93.2,70.3 L92.5,69.8 L92.4,69.4 L91.4,70.1 L91.0,70.7 L91.4,71.4 L91.3,71.9 L90.3,71.5 L90.5,70.8 L90.4,69.5 L90.5,69.2 L89.4,68.5 L88.4,68.1 L88.5,67.2 L87.9,67.5 L87.1,66.9 L87.2,66.4 L86.5,66.7 L86.3,66.4 L85.7,66.6 L85.5,66.1 L86.1,65.7 L85.6,65.4 L85.1,65.0 L84.6,64.5 L85.9,64.7 L85.7,64.5 L84.8,63.5 L84.4,63.6 L84.0,63.8 L84.1,63.3 L83.9,62.7 L83.5,63.4 L83.1,63.1 L83.0,62.6 L82.9,62.0 L82.9,61.4 L82.7,62.4 L81.8,62.4 L81.3,62.4 L80.4,61.3 L80.3,60.8 L79.9,60.6 L79.1,59.3 L78.7,59.2 L79.2,59.7 L78.7,59.5 L79.3,60.4 L80.1,61.7 L80.8,62.9 L80.2,63.2 L79.8,62.9 L78.7,62.8 L78.8,62.2 L78.0,61.5 L78.2,61.1 L77.7,60.7 L77.8,61.0 L77.6,61.8 L76.9,61.1 L76.2,61.3 L76.1,61.4 L76.2,61.6 L76.7,61.7 L76.9,61.8 L77.1,62.1 L77.5,62.1 L77.6,62.5 L77.7,62.2 L78.1,62.7 L78.4,62.9 L77.9,63.3 L77.5,63.6 L77.8,63.5 L77.5,63.7 L77.4,64.3 L77.1,64.0 L76.7,63.7 L75.7,63.6 L75.1,63.0 L74.2,62.7 L72.8,61.6 L72.6,61.2 L71.3,61.1 L70.6,60.8 L70.4,60.7 L69.5,60.2 L69.7,59.4 L69.7,58.4 L70.3,59.7 L70.3,59.3 L70.9,58.9 L69.6,58.2 L68.8,59.4 L65.5,59.6 L65.9,59.2 L65.4,58.8 L63.5,59.2 L60.1,59.9 L59.5,59.4 L58.6,59.3 L58.2,59.0 L58.0,58.8 L58.0,58.3 L58.1,57.8 L58.4,57.2 L57.7,58.1 L56.7,58.7 L56.2,58.0 L55.8,57.8 L55.7,57.6 L55.3,57.6 L55.4,57.3 L54.9,57.6 L54.2,57.8 L54.5,57.6 L55.0,57.1 L54.3,57.2 L54.0,57.1 L54.0,56.7 L54.8,56.1 L53.6,56.7 L53.2,56.7 L52.9,56.7 L52.7,57.1 L52.5,56.7 L52.3,56.4 L52.1,56.5 L52.0,56.9 L51.9,57.2 L51.8,57.4 L51.2,57.1 L51.4,56.4 L51.7,55.6 L51.0,56.5 L50.5,56.8 L50.9,56.9 L50.7,57.5 L50.2,57.7 L49.9,58.3 L50.4,57.9 L50.5,58.1 L50.9,57.9 L50.8,58.8 L50.1,59.3 L50.7,59.1 L51.0,58.9 L51.3,58.5 L51.5,59.0 L51.3,59.3 L51.0,59.7 L50.8,60.1 L51.2,60.1 L51.4,60.2 L50.7,61.1 L50.5,61.3 L50.0,61.4 L49.3,61.0 L49.0,61.8 L48.7,60.9 L48.6,61.6 L48.4,62.3 L48.3,62.3 L48.0,61.9 L48.0,62.8 L47.5,62.5 L47.2,62.8 L47.1,63.4 L46.7,63.6 L46.9,63.0 L46.5,63.7 L46.2,63.8 L45.6,64.4 L45.3,64.6 L45.1,64.7 L44.6,64.8 L44.2,65.1 L43.5,64.8 L43.6,64.0 L44.5,63.5 L45.0,63.0 L44.3,63.1 L43.5,62.2 L44.6,59.9 L44.6,58.3 L47.1,57.5 L49.1,57.6 L47.3,56.7 L47.5,55.7 L47.5,55.3 L46.4,56.0 L45.8,55.9 L44.7,57.0 L43.5,57.9 L43.0,58.7 L42.4,59.8 L41.8,60.7 L41.1,60.3 L41.2,60.7 L41.9,61.3 L41.4,62.1 L40.6,62.4 L40.7,63.1 L40.3,63.2 L40.1,62.8 L39.7,63.0 L39.2,63.6 L39.0,64.2 L39.0,64.4 L38.4,65.2 L38.5,65.6 L39.6,65.7 L40.3,66.2 L40.5,66.5 L39.7,67.5 L39.0,68.0 L38.7,68.4 L38.5,68.8 L38.2,69.1 L38.4,69.1 L38.1,69.6 L37.9,69.5 L37.5,70.1 L37.1,70.2 L36.1,70.9 L35.9,71.4 L35.2,71.3 L34.9,72.0 L34.4,72.1 L34.0,72.6 L33.0,73.2 L33.3,73.5 L33.1,74.1 L33.0,74.5 L32.4,74.3 L32.1,74.6 L31.7,75.1 L30.9,74.9 L30.9,75.3 L30.5,75.6 L30.2,75.9 L29.4,76.0 L29.8,76.3 L29.1,76.5 L28.2,76.9 L28.3,77.0 L28.9,77.3 L28.5,77.6 L28.9,77.7 L28.4,77.7 L28.2,78.1 L28.1,78.3 L28.0,78.1 L28.2,77.7 L27.7,77.8 L27.8,78.5 L27.6,78.4 L26.9,78.7 L26.7,78.7 L25.9,79.2 L25.7,79.1 L25.5,79.7 L25.2,79.9 L25.1,79.7 L24.9,78.9 L24.5,79.1 L24.2,79.5 L23.4,79.6 L23.2,80.3 L22.7,80.1 L22.2,80.0 L20.8,80.0 L21.3,79.7 L20.3,79.9 L19.6,81.1 L19.4,81.3 L19.1,81.3 L18.5,81.6 L18.4,81.3 L17.7,80.8 L17.8,81.2 L17.8,81.5 L17.0,81.8 L16.7,81.1 L16.4,81.2 L16.4,82.1 L16.1,81.9 L16.2,81.2 L16.8,80.9 L17.7,80.4 L18.3,80.1 L19.3,78.8 L21.3,78.0 L22.3,78.0 L22.3,78.5 L22.8,79.3 L22.6,78.5 L23.5,78.9 L23.8,78.7 L23.5,77.6 L25.9,75.7 L27.1,74.9 L27.3,74.8 L28.0,74.9 L29.5,72.7 L30.4,71.9 L31.1,72.0 L30.6,72.2 L30.6,71.6 L30.7,69.9 L31.7,69.3 L30.9,68.5 L32.1,67.0 L32.6,65.9 L32.5,65.8 L31.0,66.8 L28.8,66.4 L29.1,65.7 L29.9,65.9 L30.0,65.8 L29.0,64.9 L28.9,65.7 L28.4,65.7 L28.1,66.7 L28.1,66.5 L28.3,67.7 L27.6,68.0 L26.7,66.2 L26.3,65.7 L26.1,66.3 L25.5,65.9 L25.1,65.8 L25.2,65.3 L24.2,65.5 L23.1,66.0 L22.8,66.1 L22.1,66.7 L21.7,66.5 L20.8,66.4 L21.4,66.4 L21.8,65.9 L21.7,64.9 L21.9,64.9 L22.3,64.4 L21.4,63.9 L21.6,63.3 L22.2,62.9 L21.5,60.6 L21.6,59.7 L21.4,59.5 L21.5,60.0 L21.2,59.5 L21.7,58.3 L22.4,57.6 L21.7,57.9 L21.2,58.8 L20.8,59.0 L20.6,59.4 L20.7,60.6 L17.3,60.2 L16.8,59.4 L16.4,58.6 L15.8,57.8 L15.2,57.4 L16.0,56.8 L16.4,55.9 L17.0,56.4 L17.6,56.9 L17.3,57.3 L17.9,57.1 L18.5,57.3 L19.3,57.0 L19.1,56.3 L18.5,56.2 L17.0,55.9 L16.0,55.8 L16.8,55.1 L16.0,54.9 L16.1,54.7 L16.1,54.1 L16.5,53.6 L17.1,53.3 L17.1,53.0 L16.4,53.5 L16.0,53.9 L15.7,54.3 L15.1,54.7 L15.2,54.1 L15.1,53.2 L14.4,53.0 L14.5,52.4 L14.9,52.1 L15.6,51.5 L16.3,49.8 L17.6,49.2 L17.8,49.8 L18.0,49.3 L17.7,48.9 L17.8,48.2 L17.9,48.0 L18.3,47.0 L19.0,47.2 L19.0,46.3 L20.4,46.9 L20.5,47.0 L21.8,47.0 L23.1,45.8 L23.6,45.8 L24.6,46.0 L26.0,45.1 L25.6,42.2 L25.0,42.0 L25.4,41.5 L26.5,40.8 L26.2,39.8 L25.6,40.2 L25.1,40.5 L24.7,40.4 L23.9,40.7 L23.0,41.7 L22.7,41.3 L22.2,40.8 L22.3,41.2 L21.7,41.0 L18.9,40.8 L18.9,40.9 L16.3,39.0 L16.3,38.3 L15.8,37.0 L16.1,37.5 L16.6,37.1 L17.1,36.9 L15.9,36.3 L14.1,34.8 L14.5,34.6 L15.3,34.5 L15.9,34.3 L16.7,33.9 L18.0,33.4 L18.6,32.9 L20.0,32.6 L22.5,32.3 L22.0,33.0 L21.5,33.7 L21.9,34.1 L23.7,34.5 L24.1,34.8 L24.7,34.8 L25.3,35.2 L25.7,34.4 L26.5,34.3 L26.6,34.7 L26.7,34.1 L25.3,33.6 L25.3,33.7 L24.6,31.9 L24.5,31.1 L25.0,31.0 L25.5,32.9 L26.9,33.3 L28.2,32.8 L27.8,32.9 L26.6,32.8 L25.9,32.6 L25.9,31.3 L26.1,30.9 L25.1,30.7 L24.7,30.7 L24.9,30.2 L24.0,30.6 L22.7,29.0 L21.4,26.7 L18.6,24.0 L19.3,23.9 L19.7,23.1 L19.9,22.0 L23.7,21.9 L25.0,20.5 L25.2,19.8 L25.4,19.2 L26.3,18.2 L26.8,17.5 L27.4,17.1 L27.3,17.5 L27.5,17.4 L28.6,17.2 L29.9,16.1 L30.3,16.3 L30.1,16.9 L30.2,17.3 L30.3,17.5 L30.3,16.7 L31.1,16.5 L30.6,16.5 L30.1,16.0 L30.9,15.2 L31.1,15.4 L31.3,15.5 L33.4,15.2 L35.5,13.1 L35.7,13.6 L36.2,13.8 L36.5,14.6 L36.0,14.9 L36.1,15.4 L36.1,15.5 L36.5,15.3 L37.0,14.6 L37.3,14.4 L37.4,14.6 L37.6,14.4 L38.0,15.0 L38.1,15.5 L39.0,15.2 L40.3,15.1 L40.6,15.3 L41.2,15.8 L41.7,16.5 L41.1,16.6 L42.2,17.1 L43.3,17.0 L43.9,16.7 L44.4,17.0 L45.7,16.7 L46.7,17.0 L47.6,17.3 L48.0,17.4 L49.0,17.8 L51.0,17.7 L51.7,18.0 L53.1,17.8 L53.6,17.8 L53.9,17.5 L54.6,17.3 L55.1,17.3 L55.8,17.6 L56.1,17.8 L56.9,18.2 L58.0,18.5 Z M43.1,71.8 L42.5,72.6 L42.3,72.6 L42.0,72.5 L41.5,72.3 L41.1,72.6 L42.0,73.0 L41.5,73.1 L40.8,73.1 L40.7,73.6 L40.2,73.9 L40.0,74.1 L39.7,74.5 L39.7,74.8 L39.4,75.2 L38.6,75.6 L39.4,74.6 L39.0,74.5 L39.3,73.9 L38.7,74.3 L37.8,74.2 L38.5,74.6 L38.2,75.0 L38.1,74.9 L37.6,73.7 L37.1,73.3 L37.3,72.9 L37.7,72.1 L38.3,71.7 L39.1,72.8 L39.3,72.8 L39.5,72.2 L39.6,71.6 L39.5,70.7 L40.0,71.7 L40.3,71.4 L40.1,71.0 L40.7,71.1 L40.9,70.7 L41.1,70.5 L41.4,71.1 L41.7,70.9 L42.1,70.5 L42.4,70.9 L42.3,71.4 L42.5,71.9 Z M92.2,74.9 L92.3,75.5 L91.7,75.3 L91.5,75.1 L91.1,74.9 L91.0,74.8 L90.8,74.6 L90.6,74.6 L90.4,74.5 L90.2,74.0 L89.6,73.9 L89.3,73.9 L88.6,73.9 L88.7,73.6 L88.8,73.4 L88.7,72.6 L87.8,72.7 L87.9,72.3 L88.0,71.5 L87.7,71.2 L86.6,70.6 L86.5,70.1 L87.2,69.9 L87.8,70.0 L87.9,70.4 L88.3,70.6 L88.8,70.8 L89.8,71.6 L90.2,72.0 L90.2,72.4 L89.9,72.7 L90.0,72.7 L90.7,72.7 L90.4,72.9 L91.0,72.9 L91.0,73.4 L91.5,73.2 L91.6,73.9 L91.5,74.3 L91.9,74.1 L92.0,74.6 Z M80.1,67.2 L80.1,66.9 L79.5,66.3 L79.3,66.1 L78.4,65.8 L78.5,65.0 L78.1,64.4 L78.3,64.2 L78.6,64.3 L78.9,63.9 L79.9,63.8 L79.5,64.5 L79.9,64.8 L80.2,63.9 L81.0,63.9 L81.5,64.5 L81.3,64.7 L80.4,65.0 L80.2,65.0 L80.8,65.5 L81.4,65.2 L82.1,65.9 L80.7,66.0 L80.0,65.9 L80.4,66.3 L80.6,66.8 L80.5,67.1 Z M7.9,85.7 L7.1,86.0 L6.7,86.3 L6.5,86.2 L6.2,86.5 L5.6,86.6 L4.6,86.9 L4.0,86.9 L4.2,86.5 L4.9,86.4 L5.5,86.3 L5.7,86.1 L5.9,85.9 L6.4,85.5 L6.7,85.6 L5.9,85.0 L5.9,84.7 L7.0,84.3 L7.2,84.7 L7.6,84.9 L8.0,84.7 L8.0,85.1 L7.4,85.3 L7.4,85.6 L7.7,85.6 Z" fill="#ffc72c"/></svg><span>ALASKA.AI</span></a>
+  <button class="navtoggle" type="button" aria-expanded="false"
+  aria-controls="site-nav-links" aria-label="Open site menu">
+    <span class="navtoggle-copy" aria-hidden="true"><span>MENU</span><b>CLOSE</b></span>
+    <span class="navtoggle-icon" aria-hidden="true"><i></i><i></i></span>
+  </button>
+  <div class="navlinks" id="site-nav-links"><a href=".././">HOME</a><a href="../docket/">DOCKET</a><a href="../bills/">BILLS</a><a href="../gas-watch/" class="on">GAS WATCH</a><a href="../agency-ai/">AGENCIES</a><a href="../archive/">ARTICLES</a><a href="../videos/">VIDEOS</a><a href="../services/">SERVICES</a><a href="../about/">ABOUT</a></div>
+</nav>
+<main id="main">
+<div class="hero" style="min-height:auto;padding-top:9vh">
+<div class="chip kind">LIVE INSTRUMENT &middot; CC BY 4.0</div>
+<h1 style="font-size:clamp(34px,5vw,60px);margin-top:14px">Cook Inlet Gas Watch</h1>
+<p class="tag">A daily numeric record of Southcentral Alaska's gas position.
+Measured storage, modeled demand, and the supply nobody publishes. Read
+December 16th, 134 days on record.</p>
+</div>
+
+<figure class="gw-gauge" data-reveal>
+<figcaption class="gw-gauge-head">
+  <span class="gw-gauge-what">Cook Inlet storage</span>
+  <span class="gw-gauge-when">read December 16th</span>
+</figcaption>
+<div class="gw-gauge-read">
+  <div class="gw-hero">59.7<span>%</span></div>
+  <div class="gw-gauge-of">
+    <span class="gw-gauge-of-lab">of design capacity</span>
+    <span class="gw-gauge-of-num">7.76 <i>of 13.0 Bcf</i></span>
+  </div>
+  <div class="gw-gauge-move">
+    <span class="gw-gauge-of-lab">Since the last reading</span>
+    <span class="gw-gauge-move-num">54.7
+      <i>MMcf out of storage</i></span>
+  </div>
+</div>
+<div class="gw-gauge-track" role="img"
+ aria-label="Storage at 59.7 percent of design capacity, 7.76 of 13.0 Bcf, read December 16th.">
+  <div class="gw-gauge-fill" style="--pct:59.7%"></div>
+  <div class="gw-gauge-flag " style="--pct:59.7%">
+    <span class="gw-gauge-flag-num">7.76</span>
+  </div>
+</div>
+<div class="gw-gauge-axis" aria-hidden="true">
+  <span></span><span></span><span></span><span></span><span></span>
+</div>
+<div class="gw-gauge-foot">
+  <span>Empty</span>
+  <span class="gw-gauge-cap">Full, 13.0 Bcf</span>
+</div>
+</figure>
+
+<!-- The primary action under the meter used to be GET THE JSON, which asks a
+     reader to know what JSON is before they know what the needle means. Most
+     people arriving here are reporters and Alaskans, not developers. The plain
+     question they actually have goes first, and the file moves down beside the
+     citation, where somebody who wants it is already looking. -->
+<div class="ctarow gw-cta">
+  <a class="cta gold" href="#what-this-is">WHAT THIS MEANS</a>
+  <a class="cta ghost" href="../docket/enstar-cook-inlet-gas-storage/">THE STORAGE DECISION</a>
+</div>
+
+<div class="gw-stats" data-reveal>
+<div class="gw-stat gw-gold"><div class="gw-num">166.0</div><div class="gw-lab">MMcf/d withdrawal capacity</div><div class="gw-note">measured December 16th</div></div>
+<div class="gw-stat gw-gold"><div class="gw-num">Unavailable</div><div class="gw-lab">MMcf/d injection rate</div><div class="gw-note">source field unreadable</div></div>
+<div class="gw-stat gw-blue"><div class="gw-num">297</div><div class="gw-lab">MMcf/d modeled peak ahead</div><div class="gw-note">model output</div></div>
+<div class="gw-stat gw-gold"><div class="gw-num">134</div><div class="gw-lab">days on record</div><div class="gw-note">collected daily</div></div>
+</div>
+<p class="sub" id="gw-capacity-status" data-reveal>CINGSA published unreadable capacity fields. Affected rates are unavailable. The storage reading was validated independently from the inventory table. No capacity value has been inferred.</p>
+
+
+<h2 id="what-this-is" data-reveal>What you are looking at</h2>
+<div class="gw-lede" data-reveal>
+<div><h3>The reserve</h3><p>Southcentral Alaska keeps gas in an underground field
+near Kenai, run by CINGSA. Utilities fill it in summer and draw on it in winter.
+The level is published once a day and never archived, so this page reads it and
+keeps the history.</p></div>
+<div><h3>The demand</h3><p>How much gas the region burns is not published at all.
+We estimate it from the Anchorage forecast. The model and its error history
+are included in the raw data linked below.</p></div>
+<div><h3>The gap</h3><p>Subtract what came out of storage from what the region
+likely burned, and what is left came from somewhere nobody reports daily. That
+residual is the number no other source publishes.</p></div>
+</div>
+
+
+<h2 data-reveal>This page will never tell you whether the lights stay on</h2>
+<p class="prose" data-reveal>Measured storage, modeled demand, and missing data
+offer no verdict on reliability. Equipment failures can disrupt supply despite
+reassuring figures. Supply side deliverability is not public, so these numbers
+can't predict whether the lights stay on.</p>
+
+<h2 data-reveal>Day by day</h2>
+<div class="gw-chart" data-reveal><div class="gw-plot gw-wide" data-gw-plot='{&quot;n&quot;: 120, &quot;w&quot;: 920, &quot;x0&quot;: 62, &quot;dx&quot;: 7.0588, &quot;m&quot;: &quot;wide&quot;, &quot;d&quot;: [&quot;August 5th&quot;, &quot;August 6th&quot;, &quot;August 7th&quot;, &quot;August 8th&quot;, &quot;August 9th&quot;, &quot;August 10th&quot;, &quot;August 11th&quot;, &quot;August 12th&quot;, &quot;August 13th&quot;, &quot;August 14th&quot;, &quot;August 15th&quot;, &quot;August 16th&quot;, &quot;August 17th&quot;, &quot;August 18th&quot;, &quot;August 19th&quot;, &quot;August 20th&quot;, &quot;August 21st&quot;, &quot;August 22nd&quot;, &quot;August 23rd&quot;, &quot;August 24th&quot;, &quot;August 25th&quot;, &quot;August 26th&quot;, &quot;August 27th&quot;, &quot;August 28th&quot;, &quot;August 29th&quot;, &quot;August 30th&quot;, &quot;August 31st&quot;, &quot;September 1st&quot;, &quot;September 2nd&quot;, &quot;September 3rd&quot;, &quot;September 4th&quot;, &quot;September 7th&quot;, &quot;September 9th&quot;, &quot;September 10th&quot;, &quot;September 11th&quot;, &quot;September 12th&quot;, &quot;September 13th&quot;, &quot;September 24th&quot;, &quot;September 25th&quot;, &quot;September 26th&quot;, &quot;September 27th&quot;, &quot;September 28th&quot;, &quot;September 29th&quot;, &quot;September 30th&quot;, &quot;October 1st&quot;, &quot;October 2nd&quot;, &quot;October 3rd&quot;, &quot;October 4th&quot;, &quot;October 5th&quot;, &quot;October 6th&quot;, &quot;October 7th&quot;, &quot;October 8th&quot;, &quot;October 9th&quot;, &quot;October 10th&quot;, &quot;October 11th&quot;, &quot;October 12th&quot;, &quot;October 13th&quot;, &quot;October 14th&quot;, &quot;October 15th&quot;, &quot;October 16th&quot;, &quot;October 17th&quot;, &quot;October 18th&quot;, &quot;October 20th&quot;, &quot;October 21st&quot;, &quot;October 22nd&quot;, &quot;October 23rd&quot;, &quot;October 24th&quot;, &quot;October 25th&quot;, &quot;October 26th&quot;, &quot;October 27th&quot;, &quot;October 28th&quot;, &quot;October 29th&quot;, &quot;October 30th&quot;, &quot;October 31st&quot;, &quot;November 1st&quot;, &quot;November 2nd&quot;, &quot;November 3rd&quot;, &quot;November 4th&quot;, &quot;November 5th&quot;, &quot;November 6th&quot;, &quot;November 7th&quot;, &quot;November 8th&quot;, &quot;November 9th&quot;, &quot;November 10th&quot;, &quot;November 11th&quot;, &quot;November 12th&quot;, &quot;November 13th&quot;, &quot;November 14th&quot;, &quot;November 15th&quot;, &quot;November 16th&quot;, &quot;November 17th&quot;, &quot;November 18th&quot;, &quot;November 19th&quot;, &quot;November 20th&quot;, &quot;November 21st&quot;, &quot;November 22nd&quot;, &quot;November 23rd&quot;, &quot;November 24th&quot;, &quot;November 25th&quot;, &quot;November 26th&quot;, &quot;November 27th&quot;, &quot;November 28th&quot;, &quot;November 29th&quot;, &quot;November 30th&quot;, &quot;December 1st&quot;, &quot;December 2nd&quot;, &quot;December 3rd&quot;, &quot;December 4th&quot;, &quot;December 5th&quot;, &quot;December 6th&quot;, &quot;December 7th&quot;, &quot;December 8th&quot;, &quot;December 9th&quot;, &quot;December 10th&quot;, &quot;December 11th&quot;, &quot;December 12th&quot;, &quot;December 13th&quot;, &quot;December 14th&quot;, &quot;December 15th&quot;, &quot;December 16th&quot;], &quot;s&quot;: [{&quot;t&quot;: &quot;MEASURED STORAGE&quot;, &quot;c&quot;: &quot;#ffc72c&quot;, &quot;v&quot;: [&quot;6.5&quot;, &quot;6.54&quot;, &quot;6.58&quot;, &quot;6.63&quot;, &quot;6.67&quot;, &quot;6.71&quot;, &quot;6.74&quot;, &quot;6.78&quot;, &quot;6.83&quot;, &quot;6.88&quot;, &quot;6.92&quot;, &quot;6.96&quot;, &quot;7&quot;, &quot;7.03&quot;, &quot;7.07&quot;, &quot;7.09&quot;, &quot;7.14&quot;, &quot;7.18&quot;, &quot;7.21&quot;, &quot;7.25&quot;, &quot;7.29&quot;, &quot;7.29&quot;, &quot;7.35&quot;, &quot;7.39&quot;, &quot;7.43&quot;, &quot;7.43&quot;, &quot;7.45&quot;, &quot;7.48&quot;, &quot;7.49&quot;, &quot;7.5&quot;, &quot;7.51&quot;, &quot;7.62&quot;, &quot;7.64&quot;, &quot;7.65&quot;, &quot;7.69&quot;, &quot;7.72&quot;, &quot;7.72&quot;, &quot;7.73&quot;, &quot;7.74&quot;, &quot;7.76&quot;, &quot;7.76&quot;, &quot;7.76&quot;, &quot;7.77&quot;, &quot;7.76&quot;, &quot;7.74&quot;, &quot;7.73&quot;, &quot;7.72&quot;, &quot;7.74&quot;, &quot;7.74&quot;, &quot;7.75&quot;, &quot;7.76&quot;, &quot;7.76&quot;, &quot;7.77&quot;, &quot;7.81&quot;, &quot;7.81&quot;, &quot;7.81&quot;, &quot;7.81&quot;, &quot;7.8&quot;, &quot;7.81&quot;, &quot;7.81&quot;, &quot;7.81&quot;, &quot;7.8&quot;, &quot;7.76&quot;, &quot;7.72&quot;, &quot;7.69&quot;, &quot;7.67&quot;, &quot;7.65&quot;, &quot;7.66&quot;, &quot;7.65&quot;, &quot;7.62&quot;, &quot;7.6&quot;, &quot;7.59&quot;, &quot;7.57&quot;, &quot;7.6&quot;, &quot;7.62&quot;, &quot;7.61&quot;, &quot;7.63&quot;, &quot;7.68&quot;, &quot;7.71&quot;, &quot;7.73&quot;, &quot;7.75&quot;, &quot;7.79&quot;, &quot;7.81&quot;, &quot;7.87&quot;, &quot;7.91&quot;, &quot;7.93&quot;, &quot;7.95&quot;, &quot;7.95&quot;, &quot;7.98&quot;, &quot;8.01&quot;, &quot;8.03&quot;, &quot;8.06&quot;, &quot;8.09&quot;, &quot;8.11&quot;, &quot;8.14&quot;, &quot;8.14&quot;, &quot;8.09&quot;, &quot;8.04&quot;, &quot;8.06&quot;, &quot;8.07&quot;, &quot;8.09&quot;, &quot;8.09&quot;, &quot;8.06&quot;, &quot;8.05&quot;, &quot;8.04&quot;, &quot;8.03&quot;, &quot;8.03&quot;, &quot;8.03&quot;, &quot;8&quot;, &quot;7.98&quot;, &quot;7.97&quot;, &quot;7.97&quot;, &quot;7.92&quot;, &quot;7.88&quot;, &quot;7.87&quot;, &quot;7.88&quot;, &quot;7.87&quot;, &quot;7.8&quot;, &quot;7.75&quot;, &quot;7.76&quot;], &quot;y&quot;: [110.0, 108.2, 106.5, 104.3, 102.5, 100.8, 99.4, 97.7, 95.5, 93.3, 91.5, 89.8, 88.0, 86.7, 84.9, 84.0, 81.8, 80.1, 78.8, 77.0, 75.2, 75.2, 72.6, 70.8, 69.1, 69.1, 68.2, 66.9, 66.4, 66.0, 65.6, 60.7, 59.8, 59.4, 57.6, 56.3, 56.3, 55.9, 55.4, 54.6, 54.6, 54.6, 54.1, 54.6, 55.4, 55.9, 56.3, 55.4, 55.4, 55.0, 54.6, 54.6, 54.1, 52.4, 52.4, 52.4, 52.4, 52.8, 52.4, 52.4, 52.4, 52.8, 54.6, 56.3, 57.6, 58.5, 59.4, 59.0, 59.4, 60.7, 61.6, 62.0, 62.9, 61.6, 60.7, 61.2, 60.3, 58.1, 56.8, 55.9, 55.0, 53.2, 52.4, 49.7, 48.0, 47.1, 46.2, 46.2, 44.9, 43.6, 42.7, 41.4, 40.0, 39.2, 37.8, 37.8, 40.0, 42.2, 41.4, 40.9, 40.0, 40.0, 41.4, 41.8, 42.2, 42.7, 42.7, 42.7, 44.0, 44.9, 45.3, 45.3, 47.5, 49.3, 49.7, 49.3, 49.7, 52.8, 55.0, 54.6]}, {&quot;t&quot;: &quot;MODELED PEAK DEMAND&quot;, &quot;c&quot;: &quot;#5ac8f0&quot;, &quot;v&quot;: [&quot;104&quot;, &quot;103&quot;, &quot;101&quot;, &quot;101&quot;, &quot;97&quot;, &quot;97&quot;, &quot;100&quot;, &quot;105&quot;, &quot;115&quot;, &quot;117&quot;, &quot;117&quot;, &quot;116&quot;, &quot;119&quot;, &quot;119&quot;, &quot;118&quot;, &quot;118&quot;, &quot;119&quot;, &quot;120&quot;, &quot;124&quot;, &quot;124&quot;, &quot;131&quot;, &quot;133&quot;, &quot;133&quot;, &quot;137&quot;, &quot;136&quot;, &quot;134&quot;, &quot;136&quot;, &quot;137&quot;, &quot;122&quot;, &quot;124&quot;, &quot;127&quot;, &quot;125&quot;, &quot;127&quot;, &quot;120&quot;, &quot;134&quot;, &quot;138&quot;, &quot;142&quot;, &quot;160&quot;, &quot;162&quot;, &quot;164&quot;, &quot;174&quot;, &quot;174&quot;, &quot;177&quot;, &quot;185&quot;, &quot;187&quot;, &quot;181&quot;, &quot;171&quot;, &quot;173&quot;, &quot;173&quot;, &quot;171&quot;, &quot;175&quot;, &quot;176&quot;, &quot;174&quot;, &quot;175&quot;, &quot;178&quot;, &quot;187&quot;, &quot;183&quot;, &quot;180&quot;, &quot;180&quot;, &quot;195&quot;, &quot;212&quot;, &quot;209&quot;, &quot;214&quot;, &quot;215&quot;, &quot;214&quot;, &quot;178&quot;, &quot;186&quot;, &quot;182&quot;, &quot;186&quot;, &quot;196&quot;, &quot;183&quot;, &quot;183&quot;, &quot;185&quot;, &quot;191&quot;, &quot;195&quot;, &quot;201&quot;, &quot;201&quot;, &quot;211&quot;, &quot;211&quot;, &quot;220&quot;, &quot;216&quot;, &quot;232&quot;, &quot;239&quot;, &quot;234&quot;, &quot;219&quot;, &quot;219&quot;, &quot;220&quot;, &quot;212&quot;, &quot;209&quot;, &quot;212&quot;, &quot;218&quot;, &quot;222&quot;, &quot;231&quot;, &quot;232&quot;, &quot;230&quot;, &quot;248&quot;, &quot;250&quot;, &quot;247&quot;, &quot;241&quot;, &quot;232&quot;, &quot;241&quot;, &quot;241&quot;, &quot;235&quot;, &quot;218&quot;, &quot;235&quot;, &quot;235&quot;, &quot;241&quot;, &quot;247&quot;, &quot;263&quot;, &quot;267&quot;, &quot;271&quot;, &quot;271&quot;, &quot;276&quot;, &quot;280&quot;, &quot;289&quot;, &quot;289&quot;, &quot;290&quot;, &quot;305&quot;, &quot;297&quot;, &quot;297&quot;], &quot;y&quot;: [251.4, 251.7, 252.2, 252.2, 253.3, 253.3, 252.5, 251.1, 248.4, 247.8, 247.8, 248.1, 247.3, 247.3, 247.6, 247.6, 247.3, 247.0, 245.9, 245.9, 244.0, 243.4, 243.4, 242.3, 242.6, 243.2, 242.6, 242.3, 246.4, 245.9, 245.1, 245.6, 245.1, 247.0, 243.2, 242.1, 240.9, 236.0, 235.4, 234.9, 232.2, 232.2, 231.3, 229.1, 228.6, 230.2, 233.0, 232.4, 232.4, 233.0, 231.9, 231.6, 232.2, 231.9, 231.1, 228.6, 229.7, 230.5, 230.5, 226.4, 221.7, 222.5, 221.2, 220.9, 221.2, 231.1, 228.8, 229.9, 228.8, 226.1, 229.7, 229.7, 229.1, 227.5, 226.4, 224.7, 224.7, 222.0, 222.0, 219.5, 220.6, 216.2, 214.3, 215.7, 219.8, 219.8, 219.5, 221.7, 222.5, 221.7, 220.1, 218.9, 216.5, 216.2, 216.8, 211.8, 211.2, 212.1, 213.7, 216.2, 213.7, 213.7, 215.4, 220.1, 215.4, 215.4, 213.7, 212.1, 207.7, 206.6, 205.5, 205.5, 204.1, 203.0, 200.5, 200.5, 200.2, 196.1, 198.3, 198.3]}, {&quot;t&quot;: &quot;NON CINGSA SUPPLY, DERIVED&quot;, &quot;c&quot;: &quot;#9664e6&quot;, &quot;v&quot;: [&quot;141.7&quot;, &quot;136.8&quot;, &quot;143.3&quot;, &quot;146.1&quot;, &quot;143.6&quot;, &quot;132.9&quot;, &quot;135.4&quot;, &quot;136.9&quot;, &quot;132.1&quot;, &quot;126.4&quot;, &quot;136.4&quot;, &quot;119.1&quot;, &quot;136.5&quot;, &quot;135.3&quot;, &quot;151.6&quot;, &quot;141.2&quot;, &quot;141.4&quot;, &quot;151.7&quot;, &quot;136.7&quot;, &quot;140.9&quot;, &quot;138.2&quot;, &quot;143.4&quot;, &quot;146.4&quot;, &quot;152.5&quot;, &quot;143.4&quot;, &quot;161.3&quot;, &quot;156.7&quot;, &quot;155.1&quot;, &quot;150&quot;, &quot;143.8&quot;, &quot;125.5&quot;, &quot;136.9&quot;, &quot;138.3&quot;, &quot;129.3&quot;, &quot;144.1&quot;, &quot;141.8&quot;, &quot;128.6&quot;, &quot;163.4&quot;, &quot;157.1&quot;, &quot;147.8&quot;, &quot;151.5&quot;, &quot;146.8&quot;, &quot;154.5&quot;, &quot;164.9&quot;, &quot;168.5&quot;, &quot;174.3&quot;, &quot;179.9&quot;, &quot;179.4&quot;, &quot;156.7&quot;, &quot;157.9&quot;, &quot;161&quot;, &quot;161.9&quot;, &quot;165.7&quot;, &quot;162.1&quot;, &quot;159.1&quot;, &quot;156.9&quot;, &quot;164.9&quot;, &quot;175.2&quot;, &quot;148&quot;, &quot;167.6&quot;, &quot;165&quot;, &quot;166.6&quot;, &quot;153.2&quot;, &quot;145.4&quot;, &quot;163&quot;, &quot;194.1&quot;, &quot;159.2&quot;, &quot;161.9&quot;, &quot;156.1&quot;, &quot;162.6&quot;, &quot;171.3&quot;, &quot;154.4&quot;, &quot;145.5&quot;, &quot;188.8&quot;, &quot;196.5&quot;, &quot;188.9&quot;, &quot;189.4&quot;, &quot;222.9&quot;, &quot;221.6&quot;, &quot;231.2&quot;, &quot;239.4&quot;, &quot;233.5&quot;, &quot;222.1&quot;, &quot;223.9&quot;, &quot;231.9&quot;, &quot;211.9&quot;, &quot;230.6&quot;, &quot;228.1&quot;, &quot;237.9&quot;, &quot;237.4&quot;, &quot;244.8&quot;, &quot;233.3&quot;, &quot;197.7&quot;, &quot;221.3&quot;, &quot;217.6&quot;, &quot;225&quot;, &quot;211.8&quot;, &quot;206&quot;, &quot;238&quot;, &quot;243.1&quot;, &quot;221.5&quot;, &quot;211.7&quot;, &quot;224.3&quot;, &quot;224.5&quot;, &quot;207.8&quot;, &quot;208.3&quot;, &quot;208.5&quot;, &quot;182.6&quot;, &quot;208.3&quot;, &quot;223.2&quot;, &quot;200.8&quot;, &quot;192&quot;, &quot;183.2&quot;, &quot;202.8&quot;, &quot;222.2&quot;, &quot;201.4&quot;, &quot;180.7&quot;, &quot;170&quot;, &quot;201.5&quot;, null], &quot;y&quot;: [397.4, 401.0, 396.2, 394.2, 396.0, 403.9, 402.0, 400.9, 404.5, 408.6, 401.3, 414.0, 401.2, 402.1, 390.2, 397.8, 397.6, 390.1, 401.1, 398.0, 400.0, 396.2, 394.0, 389.5, 396.2, 383.0, 386.4, 387.6, 391.3, 395.9, 409.3, 400.9, 399.9, 406.5, 395.7, 397.3, 407.0, 381.5, 386.1, 392.9, 390.2, 393.7, 388.0, 380.4, 377.8, 373.5, 369.4, 369.8, 386.4, 385.5, 383.3, 382.6, 379.8, 382.5, 384.7, 386.3, 380.4, 372.9, 392.8, 378.4, 380.3, 379.2, 389.0, 394.7, 381.8, 359.0, 384.6, 382.6, 386.9, 382.1, 375.7, 388.1, 394.6, 362.9, 357.2, 362.8, 362.4, 337.9, 338.8, 331.8, 325.8, 330.1, 338.5, 337.1, 331.3, 345.9, 332.2, 334.1, 326.9, 327.2, 321.8, 330.2, 356.4, 339.0, 341.8, 336.3, 346.0, 350.3, 326.8, 323.1, 338.9, 346.1, 336.8, 336.7, 348.9, 348.6, 348.4, 367.4, 348.6, 337.7, 354.1, 360.5, 367.0, 352.6, 338.4, 353.6, 368.8, 376.7, 353.6, null]}]}'>
+<div class="gw-tip" hidden></div>
+<svg viewBox="0 0 920 462" width="100%" role="img"
+ aria-label="3 charts sharing one time axis, covering
+ August 5th to December 16th. Measured Cook Inlet
+ storage in Bcf, modeled peak daily demand, and derived non CINGSA supply, both
+ in MMcf per day. Drag or use the arrow keys for daily readings.">
+<defs><linearGradient id="gwA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc72c" stop-opacity=".10"/><stop offset="1" stop-color="#ffc72c" stop-opacity="0"/></linearGradient><linearGradient id="gwB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5ac8f0" stop-opacity=".10"/><stop offset="1" stop-color="#5ac8f0" stop-opacity="0"/></linearGradient><linearGradient id="gwC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9664e6" stop-opacity=".10"/><stop offset="1" stop-color="#9664e6" stop-opacity="0"/></linearGradient></defs>
+<path d="M62.0,110.0 L69.1,108.2 L76.1,106.5 L83.2,104.3 L90.2,102.5 L97.3,100.8 L104.4,99.4 L111.4,97.7 L118.5,95.5 L125.5,93.3 L132.6,91.5 L139.6,89.8 L146.7,88.0 L153.8,86.7 L160.8,84.9 L167.9,84.0 L174.9,81.8 L182.0,80.1 L189.1,78.8 L196.1,77.0 L203.2,75.2 L210.2,75.2 L217.3,72.6 L224.4,70.8 L231.4,69.1 L238.5,69.1 L245.5,68.2 L252.6,66.9 L259.6,66.4 L266.7,66.0 L273.8,65.6 L280.8,60.7 L287.9,59.8 L294.9,59.4 L302.0,57.6 L309.1,56.3 L316.1,56.3 L323.2,55.9 L330.2,55.4 L337.3,54.6 L344.4,54.6 L351.4,54.6 L358.5,54.1 L365.5,54.6 L372.6,55.4 L379.6,55.9 L386.7,56.3 L393.8,55.4 L400.8,55.4 L407.9,55.0 L414.9,54.6 L422.0,54.6 L429.1,54.1 L436.1,52.4 L443.2,52.4 L450.2,52.4 L457.3,52.4 L464.4,52.8 L471.4,52.4 L478.5,52.4 L485.5,52.4 L492.6,52.8 L499.6,54.6 L506.7,56.3 L513.8,57.6 L520.8,58.5 L527.9,59.4 L534.9,59.0 L542.0,59.4 L549.1,60.7 L556.1,61.6 L563.2,62.0 L570.2,62.9 L577.3,61.6 L584.4,60.7 L591.4,61.2 L598.5,60.3 L605.5,58.1 L612.6,56.8 L619.6,55.9 L626.7,55.0 L633.8,53.2 L640.8,52.4 L647.9,49.7 L654.9,48.0 L662.0,47.1 L669.1,46.2 L676.1,46.2 L683.2,44.9 L690.2,43.6 L697.3,42.7 L704.4,41.4 L711.4,40.0 L718.5,39.2 L725.5,37.8 L732.6,37.8 L739.6,40.0 L746.7,42.2 L753.8,41.4 L760.8,40.9 L767.9,40.0 L774.9,40.0 L782.0,41.4 L789.1,41.8 L796.1,42.2 L803.2,42.7 L810.2,42.7 L817.3,42.7 L824.4,44.0 L831.4,44.9 L838.5,45.3 L845.5,45.3 L852.6,47.5 L859.6,49.3 L866.7,49.7 L873.8,49.3 L880.8,49.7 L887.9,52.8 L894.9,55.0 L902.0,54.6 L902.0,132 L62.0,132 Z" fill="url(#gwA)"/><line x1="62" y1="132.0" x2="902" y2="132.0" stroke="#152a44" stroke-width="1"/><text x="52" y="136.0" text-anchor="end" fill="#8da2be" font-size="11" font-family="JBMono,monospace">6</text><line x1="62" y1="110.0" x2="902" y2="110.0" stroke="#152a44" stroke-width="1"/><text x="52" y="114.0" text-anchor="end" fill="#8da2be" font-size="11" font-family="JBMono,monospace">6.5</text><line x1="62" y1="88.0" x2="902" y2="88.0" stroke="#152a44" stroke-width="1"/><text x="52" y="92.0" text-anchor="end" fill="#8da2be" font-size="11" font-family="JBMono,monospace">7</text><line x1="62" y1="66.0" x2="902" y2="66.0" stroke="#152a44" stroke-width="1"/><text x="52" y="70.0" text-anchor="end" fill="#8da2be" font-size="11" font-family="JBMono,monospace">7.5</text><line x1="62" y1="44.0" x2="902" y2="44.0" stroke="#152a44" stroke-width="1"/><text x="52" y="48.0" text-anchor="end" fill="#8da2be" font-size="11" font-family="JBMono,monospace">8</text><line x1="62" y1="22.0" x2="902" y2="22.0" stroke="#152a44" stroke-width="1"/><text x="52" y="26.0" text-anchor="end" fill="#8da2be" font-size="11" font-family="JBMono,monospace">8.5</text>
+<path d="M62.0,110.0 L69.1,108.2 L76.1,106.5 L83.2,104.3 L90.2,102.5 L97.3,100.8 L104.4,99.4 L111.4,97.7 L118.5,95.5 L125.5,93.3 L132.6,91.5 L139.6,89.8 L146.7,88.0 L153.8,86.7 L160.8,84.9 L167.9,84.0 L174.9,81.8 L182.0,80.1 L189.1,78.8 L196.1,77.0 L203.2,75.2 L210.2,75.2 L217.3,72.6 L224.4,70.8 L231.4,69.1 L238.5,69.1 L245.5,68.2 L252.6,66.9 L259.6,66.4 L266.7,66.0 L273.8,65.6 L280.8,60.7 L287.9,59.8 L294.9,59.4 L302.0,57.6 L309.1,56.3 L316.1,56.3 L323.2,55.9 L330.2,55.4 L337.3,54.6 L344.4,54.6 L351.4,54.6 L358.5,54.1 L365.5,54.6 L372.6,55.4 L379.6,55.9 L386.7,56.3 L393.8,55.4 L400.8,55.4 L407.9,55.0 L414.9,54.6 L422.0,54.6 L429.1,54.1 L436.1,52.4 L443.2,52.4 L450.2,52.4 L457.3,52.4 L464.4,52.8 L471.4,52.4 L478.5,52.4 L485.5,52.4 L492.6,52.8 L499.6,54.6 L506.7,56.3 L513.8,57.6 L520.8,58.5 L527.9,59.4 L534.9,59.0 L542.0,59.4 L549.1,60.7 L556.1,61.6 L563.2,62.0 L570.2,62.9 L577.3,61.6 L584.4,60.7 L591.4,61.2 L598.5,60.3 L605.5,58.1 L612.6,56.8 L619.6,55.9 L626.7,55.0 L633.8,53.2 L640.8,52.4 L647.9,49.7 L654.9,48.0 L662.0,47.1 L669.1,46.2 L676.1,46.2 L683.2,44.9 L690.2,43.6 L697.3,42.7 L704.4,41.4 L711.4,40.0 L718.5,39.2 L725.5,37.8 L732.6,37.8 L739.6,40.0 L746.7,42.2 L753.8,41.4 L760.8,40.9 L767.9,40.0 L774.9,40.0 L782.0,41.4 L789.1,41.8 L796.1,42.2 L803.2,42.7 L810.2,42.7 L817.3,42.7 L824.4,44.0 L831.4,44.9 L838.5,45.3 L845.5,45.3 L852.6,47.5 L859.6,49.3 L866.7,49.7 L873.8,49.3 L880.8,49.7 L887.9,52.8 L894.9,55.0 L902.0,54.6" fill="none" stroke="#ffc72c" stroke-width="2"
+ stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="902.0" cy="54.6" r="4.5" fill="#ffc72c"
+ stroke="#0a1626" stroke-width="2"/>
+<text x="62" y="13" fill="#f4f8ff" font-size="11" font-family="JBMono,monospace">MEASURED STORAGE</text>
+<text x="902" y="13" text-anchor="end" fill="#8da2be" font-size="11" font-family="JBMono,monospace">Bcf</text>
+<text x="892.0" y="43.6" text-anchor="end" fill="#f4f8ff"
+ stroke="#0a1626" stroke-width="4" stroke-linejoin="round" paint-order="stroke"
+ font-size="11" font-family="JBMono,monospace">7.76</text><path d="M62.0,251.4 L69.1,251.7 L76.1,252.2 L83.2,252.2 L90.2,253.3 L97.3,253.3 L104.4,252.5 L111.4,251.1 L118.5,248.4 L125.5,247.8 L132.6,247.8 L139.6,248.1 L146.7,247.3 L153.8,247.3 L160.8,247.6 L167.9,247.6 L174.9,247.3 L182.0,247.0 L189.1,245.9 L196.1,245.9 L203.2,244.0 L210.2,243.4 L217.3,243.4 L224.4,242.3 L231.4,242.6 L238.5,243.2 L245.5,242.6 L252.6,242.3 L259.6,246.4 L266.7,245.9 L273.8,245.1 L280.8,245.6 L287.9,245.1 L294.9,247.0 L302.0,243.2 L309.1,242.1 L316.1,240.9 L323.2,236.0 L330.2,235.4 L337.3,234.9 L344.4,232.2 L351.4,232.2 L358.5,231.3 L365.5,229.1 L372.6,228.6 L379.6,230.2 L386.7,233.0 L393.8,232.4 L400.8,232.4 L407.9,233.0 L414.9,231.9 L422.0,231.6 L429.1,232.2 L436.1,231.9 L443.2,231.1 L450.2,228.6 L457.3,229.7 L464.4,230.5 L471.4,230.5 L478.5,226.4 L485.5,221.7 L492.6,222.5 L499.6,221.2 L506.7,220.9 L513.8,221.2 L520.8,231.1 L527.9,228.8 L534.9,229.9 L542.0,228.8 L549.1,226.1 L556.1,229.7 L563.2,229.7 L570.2,229.1 L577.3,227.5 L584.4,226.4 L591.4,224.7 L598.5,224.7 L605.5,222.0 L612.6,222.0 L619.6,219.5 L626.7,220.6 L633.8,216.2 L640.8,214.3 L647.9,215.7 L654.9,219.8 L662.0,219.8 L669.1,219.5 L676.1,221.7 L683.2,222.5 L690.2,221.7 L697.3,220.1 L704.4,218.9 L711.4,216.5 L718.5,216.2 L725.5,216.8 L732.6,211.8 L739.6,211.2 L746.7,212.1 L753.8,213.7 L760.8,216.2 L767.9,213.7 L774.9,213.7 L782.0,215.4 L789.1,220.1 L796.1,215.4 L803.2,215.4 L810.2,213.7 L817.3,212.1 L824.4,207.7 L831.4,206.6 L838.5,205.5 L845.5,205.5 L852.6,204.1 L859.6,203.0 L866.7,200.5 L873.8,200.5 L880.8,200.2 L887.9,196.1 L894.9,198.3 L902.0,198.3 L902.0,280 L62.0,280 Z" fill="url(#gwB)"/><line x1="62" y1="280.0" x2="902" y2="280.0" stroke="#152a44" stroke-width="1"/><text x="52" y="284.0" text-anchor="end" fill="#8da2be" font-size="11" font-family="JBMono,monospace">0</text><line x1="62" y1="252.5" x2="902" y2="252.5" stroke="#152a44" stroke-width="1"/><text x="52" y="256.5" text-anchor="end" fill="#8da2be" font-size="11" font-family="JBMono,monospace">100</text><line x1="62" y1="225.0" x2="902" y2="225.0" stroke="#152a44" stroke-width="1"/><text x="52" y="229.0" text-anchor="end" fill="#8da2be" font-size="11" font-family="JBMono,monospace">200</text><line x1="62" y1="197.5" x2="902" y2="197.5" stroke="#152a44" stroke-width="1"/><text x="52" y="201.5" text-anchor="end" fill="#8da2be" font-size="11" font-family="JBMono,monospace">300</text><line x1="62" y1="170.0" x2="902" y2="170.0" stroke="#152a44" stroke-width="1"/><text x="52" y="174.0" text-anchor="end" fill="#8da2be" font-size="11" font-family="JBMono,monospace">400</text>
+<path d="M62.0,251.4 L69.1,251.7 L76.1,252.2 L83.2,252.2 L90.2,253.3 L97.3,253.3 L104.4,252.5 L111.4,251.1 L118.5,248.4 L125.5,247.8 L132.6,247.8 L139.6,248.1 L146.7,247.3 L153.8,247.3 L160.8,247.6 L167.9,247.6 L174.9,247.3 L182.0,247.0 L189.1,245.9 L196.1,245.9 L203.2,244.0 L210.2,243.4 L217.3,243.4 L224.4,242.3 L231.4,242.6 L238.5,243.2 L245.5,242.6 L252.6,242.3 L259.6,246.4 L266.7,245.9 L273.8,245.1 L280.8,245.6 L287.9,245.1 L294.9,247.0 L302.0,243.2 L309.1,242.1 L316.1,240.9 L323.2,236.0 L330.2,235.4 L337.3,234.9 L344.4,232.2 L351.4,232.2 L358.5,231.3 L365.5,229.1 L372.6,228.6 L379.6,230.2 L386.7,233.0 L393.8,232.4 L400.8,232.4 L407.9,233.0 L414.9,231.9 L422.0,231.6 L429.1,232.2 L436.1,231.9 L443.2,231.1 L450.2,228.6 L457.3,229.7 L464.4,230.5 L471.4,230.5 L478.5,226.4 L485.5,221.7 L492.6,222.5 L499.6,221.2 L506.7,220.9 L513.8,221.2 L520.8,231.1 L527.9,228.8 L534.9,229.9 L542.0,228.8 L549.1,226.1 L556.1,229.7 L563.2,229.7 L570.2,229.1 L577.3,227.5 L584.4,226.4 L591.4,224.7 L598.5,224.7 L605.5,222.0 L612.6,222.0 L619.6,219.5 L626.7,220.6 L633.8,216.2 L640.8,214.3 L647.9,215.7 L654.9,219.8 L662.0,219.8 L669.1,219.5 L676.1,221.7 L683.2,222.5 L690.2,221.7 L697.3,220.1 L704.4,218.9 L711.4,216.5 L718.5,216.2 L725.5,216.8 L732.6,211.8 L739.6,211.2 L746.7,212.1 L753.8,213.7 L760.8,216.2 L767.9,213.7 L774.9,213.7 L782.0,215.4 L789.1,220.1 L796.1,215.4 L803.2,215.4 L810.2,213.7 L817.3,212.1 L824.4,207.7 L831.4,206.6 L838.5,205.5 L845.5,205.5 L852.6,204.1 L859.6,203.0 L866.7,200.5 L873.8,200.5 L880.8,200.2 L887.9,196.1 L894.9,198.3 L902.0,198.3" fill="none" stroke="#5ac8f0" stroke-width="2"
+ stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="902.0" cy="198.3" r="4.5" fill="#5ac8f0"
+ stroke="#0a1626" stroke-width="2"/>
+<text x="62" y="161" fill="#f4f8ff" font-size="11" font-family="JBMono,monospace">MODELED PEAK DEMAND</text>
+<text x="902" y="161" text-anchor="end" fill="#8da2be" font-size="11" font-family="JBMono,monospace">MMcf per day</text>
+<text x="892.0" y="187.3" text-anchor="end" fill="#f4f8ff"
+ stroke="#0a1626" stroke-width="4" stroke-linejoin="round" paint-order="stroke"
+ font-size="11" font-family="JBMono,monospace">297</text><path d="M62.0,397.4 L69.1,401.0 L76.1,396.2 L83.2,394.2 L90.2,396.0 L97.3,403.9 L104.4,402.0 L111.4,400.9 L118.5,404.5 L125.5,408.6 L132.6,401.3 L139.6,414.0 L146.7,401.2 L153.8,402.1 L160.8,390.2 L167.9,397.8 L174.9,397.6 L182.0,390.1 L189.1,401.1 L196.1,398.0 L203.2,400.0 L210.2,396.2 L217.3,394.0 L224.4,389.5 L231.4,396.2 L238.5,383.0 L245.5,386.4 L252.6,387.6 L259.6,391.3 L266.7,395.9 L273.8,409.3 L280.8,400.9 L287.9,399.9 L294.9,406.5 L302.0,395.7 L309.1,397.3 L316.1,407.0 L323.2,381.5 L330.2,386.1 L337.3,392.9 L344.4,390.2 L351.4,393.7 L358.5,388.0 L365.5,380.4 L372.6,377.8 L379.6,373.5 L386.7,369.4 L393.8,369.8 L400.8,386.4 L407.9,385.5 L414.9,383.3 L422.0,382.6 L429.1,379.8 L436.1,382.5 L443.2,384.7 L450.2,386.3 L457.3,380.4 L464.4,372.9 L471.4,392.8 L478.5,378.4 L485.5,380.3 L492.6,379.2 L499.6,389.0 L506.7,394.7 L513.8,381.8 L520.8,359.0 L527.9,384.6 L534.9,382.6 L542.0,386.9 L549.1,382.1 L556.1,375.7 L563.2,388.1 L570.2,394.6 L577.3,362.9 L584.4,357.2 L591.4,362.8 L598.5,362.4 L605.5,337.9 L612.6,338.8 L619.6,331.8 L626.7,325.8 L633.8,330.1 L640.8,338.5 L647.9,337.1 L654.9,331.3 L662.0,345.9 L669.1,332.2 L676.1,334.1 L683.2,326.9 L690.2,327.2 L697.3,321.8 L704.4,330.2 L711.4,356.4 L718.5,339.0 L725.5,341.8 L732.6,336.3 L739.6,346.0 L746.7,350.3 L753.8,326.8 L760.8,323.1 L767.9,338.9 L774.9,346.1 L782.0,336.8 L789.1,336.7 L796.1,348.9 L803.2,348.6 L810.2,348.4 L817.3,367.4 L824.4,348.6 L831.4,337.7 L838.5,354.1 L845.5,360.5 L852.6,367.0 L859.6,352.6 L866.7,338.4 L873.8,353.6 L880.8,368.8 L887.9,376.7 L894.9,353.6 L894.9,428 L62.0,428 Z" fill="url(#gwC)"/><line x1="62" y1="428.0" x2="902" y2="428.0" stroke="#152a44" stroke-width="1"/><text x="52" y="432.0" text-anchor="end" fill="#8da2be" font-size="11" font-family="JBMono,monospace">100</text><line x1="62" y1="391.3" x2="902" y2="391.3" stroke="#152a44" stroke-width="1"/><text x="52" y="395.3" text-anchor="end" fill="#8da2be" font-size="11" font-family="JBMono,monospace">150</text><line x1="62" y1="354.7" x2="902" y2="354.7" stroke="#152a44" stroke-width="1"/><text x="52" y="358.7" text-anchor="end" fill="#8da2be" font-size="11" font-family="JBMono,monospace">200</text><line x1="62" y1="318.0" x2="902" y2="318.0" stroke="#152a44" stroke-width="1"/><text x="52" y="322.0" text-anchor="end" fill="#8da2be" font-size="11" font-family="JBMono,monospace">250</text>
+<path d="M62.0,397.4 L69.1,401.0 L76.1,396.2 L83.2,394.2 L90.2,396.0 L97.3,403.9 L104.4,402.0 L111.4,400.9 L118.5,404.5 L125.5,408.6 L132.6,401.3 L139.6,414.0 L146.7,401.2 L153.8,402.1 L160.8,390.2 L167.9,397.8 L174.9,397.6 L182.0,390.1 L189.1,401.1 L196.1,398.0 L203.2,400.0 L210.2,396.2 L217.3,394.0 L224.4,389.5 L231.4,396.2 L238.5,383.0 L245.5,386.4 L252.6,387.6 L259.6,391.3 L266.7,395.9 L273.8,409.3 L280.8,400.9 L287.9,399.9 L294.9,406.5 L302.0,395.7 L309.1,397.3 L316.1,407.0 L323.2,381.5 L330.2,386.1 L337.3,392.9 L344.4,390.2 L351.4,393.7 L358.5,388.0 L365.5,380.4 L372.6,377.8 L379.6,373.5 L386.7,369.4 L393.8,369.8 L400.8,386.4 L407.9,385.5 L414.9,383.3 L422.0,382.6 L429.1,379.8 L436.1,382.5 L443.2,384.7 L450.2,386.3 L457.3,380.4 L464.4,372.9 L471.4,392.8 L478.5,378.4 L485.5,380.3 L492.6,379.2 L499.6,389.0 L506.7,394.7 L513.8,381.8 L520.8,359.0 L527.9,384.6 L534.9,382.6 L542.0,386.9 L549.1,382.1 L556.1,375.7 L563.2,388.1 L570.2,394.6 L577.3,362.9 L584.4,357.2 L591.4,362.8 L598.5,362.4 L605.5,337.9 L612.6,338.8 L619.6,331.8 L626.7,325.8 L633.8,330.1 L640.8,338.5 L647.9,337.1 L654.9,331.3 L662.0,345.9 L669.1,332.2 L676.1,334.1 L683.2,326.9 L690.2,327.2 L697.3,321.8 L704.4,330.2 L711.4,356.4 L718.5,339.0 L725.5,341.8 L732.6,336.3 L739.6,346.0 L746.7,350.3 L753.8,326.8 L760.8,323.1 L767.9,338.9 L774.9,346.1 L782.0,336.8 L789.1,336.7 L796.1,348.9 L803.2,348.6 L810.2,348.4 L817.3,367.4 L824.4,348.6 L831.4,337.7 L838.5,354.1 L845.5,360.5 L852.6,367.0 L859.6,352.6 L866.7,338.4 L873.8,353.6 L880.8,368.8 L887.9,376.7 L894.9,353.6" fill="none" stroke="#9664e6" stroke-width="2"
+ stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="894.9" cy="353.6" r="4.5" fill="#9664e6"
+ stroke="#0a1626" stroke-width="2"/>
+<text x="62" y="309" fill="#f4f8ff" font-size="11" font-family="JBMono,monospace">NON CINGSA SUPPLY, DERIVED</text>
+<text x="902" y="309" text-anchor="end" fill="#8da2be" font-size="11" font-family="JBMono,monospace">MMcf per day</text>
+<text x="884.9" y="342.6" text-anchor="end" fill="#f4f8ff"
+ stroke="#0a1626" stroke-width="4" stroke-linejoin="round" paint-order="stroke"
+ font-size="11" font-family="JBMono,monospace">201.5</text><text x="64.0" y="451" text-anchor="start" fill="#8da2be" font-size="11" font-family="JBMono,monospace">Aug 5th</text><text x="203.2" y="451" text-anchor="middle" fill="#8da2be" font-size="11" font-family="JBMono,monospace">Aug 25th</text><text x="344.4" y="451" text-anchor="middle" fill="#8da2be" font-size="11" font-family="JBMono,monospace">Sep 27th</text><text x="485.5" y="451" text-anchor="middle" fill="#8da2be" font-size="11" font-family="JBMono,monospace">Oct 17th</text><text x="626.7" y="451" text-anchor="middle" fill="#8da2be" font-size="11" font-family="JBMono,monospace">Nov 7th</text><text x="767.9" y="451" text-anchor="middle" fill="#8da2be" font-size="11" font-family="JBMono,monospace">Nov 27th</text><text x="900.0" y="451" text-anchor="end" fill="#8da2be" font-size="11" font-family="JBMono,monospace">Dec 16th</text><line class="gw-cross" x1="0" y1="16" x2="0" y2="428.0" stroke="#f4f8ff" stroke-width="1" opacity="0"/><circle class="gw-mk" cx="0" cy="0" r="4" fill="#ffc72c" stroke="#0a1626" stroke-width="2" opacity="0"/><circle class="gw-mk" cx="0" cy="0" r="4" fill="#5ac8f0" stroke="#0a1626" stroke-width="2" opacity="0"/><circle class="gw-mk" cx="0" cy="0" r="4" fill="#9664e6" stroke="#0a1626" stroke-width="2" opacity="0"/><rect class="gw-hit" x="0" y="16" width="920" height="412.0" fill="transparent" tabindex="0" role="slider" aria-label="Day by day readout, drag or use the arrow keys to read one day" aria-valuemin="0" aria-valuemax="119" aria-valuenow="119" aria-valuetext="December 16th"/></svg>
+</div><div class="gw-plot gw-narrow" data-gw-plot='{&quot;n&quot;: 120, &quot;w&quot;: 370, &quot;x0&quot;: 42, &quot;dx&quot;: 2.605, &quot;m&quot;: &quot;narrow&quot;, &quot;d&quot;: [&quot;August 5th&quot;, &quot;August 6th&quot;, &quot;August 7th&quot;, &quot;August 8th&quot;, &quot;August 9th&quot;, &quot;August 10th&quot;, &quot;August 11th&quot;, &quot;August 12th&quot;, &quot;August 13th&quot;, &quot;August 14th&quot;, &quot;August 15th&quot;, &quot;August 16th&quot;, &quot;August 17th&quot;, &quot;August 18th&quot;, &quot;August 19th&quot;, &quot;August 20th&quot;, &quot;August 21st&quot;, &quot;August 22nd&quot;, &quot;August 23rd&quot;, &quot;August 24th&quot;, &quot;August 25th&quot;, &quot;August 26th&quot;, &quot;August 27th&quot;, &quot;August 28th&quot;, &quot;August 29th&quot;, &quot;August 30th&quot;, &quot;August 31st&quot;, &quot;September 1st&quot;, &quot;September 2nd&quot;, &quot;September 3rd&quot;, &quot;September 4th&quot;, &quot;September 7th&quot;, &quot;September 9th&quot;, &quot;September 10th&quot;, &quot;September 11th&quot;, &quot;September 12th&quot;, &quot;September 13th&quot;, &quot;September 24th&quot;, &quot;September 25th&quot;, &quot;September 26th&quot;, &quot;September 27th&quot;, &quot;September 28th&quot;, &quot;September 29th&quot;, &quot;September 30th&quot;, &quot;October 1st&quot;, &quot;October 2nd&quot;, &quot;October 3rd&quot;, &quot;October 4th&quot;, &quot;October 5th&quot;, &quot;October 6th&quot;, &quot;October 7th&quot;, &quot;October 8th&quot;, &quot;October 9th&quot;, &quot;October 10th&quot;, &quot;October 11th&quot;, &quot;October 12th&quot;, &quot;October 13th&quot;, &quot;October 14th&quot;, &quot;October 15th&quot;, &quot;October 16th&quot;, &quot;October 17th&quot;, &quot;October 18th&quot;, &quot;October 20th&quot;, &quot;October 21st&quot;, &quot;October 22nd&quot;, &quot;October 23rd&quot;, &quot;October 24th&quot;, &quot;October 25th&quot;, &quot;October 26th&quot;, &quot;October 27th&quot;, &quot;October 28th&quot;, &quot;October 29th&quot;, &quot;October 30th&quot;, &quot;October 31st&quot;, &quot;November 1st&quot;, &quot;November 2nd&quot;, &quot;November 3rd&quot;, &quot;November 4th&quot;, &quot;November 5th&quot;, &quot;November 6th&quot;, &quot;November 7th&quot;, &quot;November 8th&quot;, &quot;November 9th&quot;, &quot;November 10th&quot;, &quot;November 11th&quot;, &quot;November 12th&quot;, &quot;November 13th&quot;, &quot;November 14th&quot;, &quot;November 15th&quot;, &quot;November 16th&quot;, &quot;November 17th&quot;, &quot;November 18th&quot;, &quot;November 19th&quot;, &quot;November 20th&quot;, &quot;November 21st&quot;, &quot;November 22nd&quot;, &quot;November 23rd&quot;, &quot;November 24th&quot;, &quot;November 25th&quot;, &quot;November 26th&quot;, &quot;November 27th&quot;, &quot;November 28th&quot;, &quot;November 29th&quot;, &quot;November 30th&quot;, &quot;December 1st&quot;, &quot;December 2nd&quot;, &quot;December 3rd&quot;, &quot;December 4th&quot;, &quot;December 5th&quot;, &quot;December 6th&quot;, &quot;December 7th&quot;, &quot;December 8th&quot;, &quot;December 9th&quot;, &quot;December 10th&quot;, &quot;December 11th&quot;, &quot;December 12th&quot;, &quot;December 13th&quot;, &quot;December 14th&quot;, &quot;December 15th&quot;, &quot;December 16th&quot;], &quot;s&quot;: [{&quot;t&quot;: &quot;MEASURED STORAGE&quot;, &quot;c&quot;: &quot;#ffc72c&quot;, &quot;v&quot;: [&quot;6.5&quot;, &quot;6.54&quot;, &quot;6.58&quot;, &quot;6.63&quot;, &quot;6.67&quot;, &quot;6.71&quot;, &quot;6.74&quot;, &quot;6.78&quot;, &quot;6.83&quot;, &quot;6.88&quot;, &quot;6.92&quot;, &quot;6.96&quot;, &quot;7&quot;, &quot;7.03&quot;, &quot;7.07&quot;, &quot;7.09&quot;, &quot;7.14&quot;, &quot;7.18&quot;, &quot;7.21&quot;, &quot;7.25&quot;, &quot;7.29&quot;, &quot;7.29&quot;, &quot;7.35&quot;, &quot;7.39&quot;, &quot;7.43&quot;, &quot;7.43&quot;, &quot;7.45&quot;, &quot;7.48&quot;, &quot;7.49&quot;, &quot;7.5&quot;, &quot;7.51&quot;, &quot;7.62&quot;, &quot;7.64&quot;, &quot;7.65&quot;, &quot;7.69&quot;, &quot;7.72&quot;, &quot;7.72&quot;, &quot;7.73&quot;, &quot;7.74&quot;, &quot;7.76&quot;, &quot;7.76&quot;, &quot;7.76&quot;, &quot;7.77&quot;, &quot;7.76&quot;, &quot;7.74&quot;, &quot;7.73&quot;, &quot;7.72&quot;, &quot;7.74&quot;, &quot;7.74&quot;, &quot;7.75&quot;, &quot;7.76&quot;, &quot;7.76&quot;, &quot;7.77&quot;, &quot;7.81&quot;, &quot;7.81&quot;, &quot;7.81&quot;, &quot;7.81&quot;, &quot;7.8&quot;, &quot;7.81&quot;, &quot;7.81&quot;, &quot;7.81&quot;, &quot;7.8&quot;, &quot;7.76&quot;, &quot;7.72&quot;, &quot;7.69&quot;, &quot;7.67&quot;, &quot;7.65&quot;, &quot;7.66&quot;, &quot;7.65&quot;, &quot;7.62&quot;, &quot;7.6&quot;, &quot;7.59&quot;, &quot;7.57&quot;, &quot;7.6&quot;, &quot;7.62&quot;, &quot;7.61&quot;, &quot;7.63&quot;, &quot;7.68&quot;, &quot;7.71&quot;, &quot;7.73&quot;, &quot;7.75&quot;, &quot;7.79&quot;, &quot;7.81&quot;, &quot;7.87&quot;, &quot;7.91&quot;, &quot;7.93&quot;, &quot;7.95&quot;, &quot;7.95&quot;, &quot;7.98&quot;, &quot;8.01&quot;, &quot;8.03&quot;, &quot;8.06&quot;, &quot;8.09&quot;, &quot;8.11&quot;, &quot;8.14&quot;, &quot;8.14&quot;, &quot;8.09&quot;, &quot;8.04&quot;, &quot;8.06&quot;, &quot;8.07&quot;, &quot;8.09&quot;, &quot;8.09&quot;, &quot;8.06&quot;, &quot;8.05&quot;, &quot;8.04&quot;, &quot;8.03&quot;, &quot;8.03&quot;, &quot;8.03&quot;, &quot;8&quot;, &quot;7.98&quot;, &quot;7.97&quot;, &quot;7.97&quot;, &quot;7.92&quot;, &quot;7.88&quot;, &quot;7.87&quot;, &quot;7.88&quot;, &quot;7.87&quot;, &quot;7.8&quot;, &quot;7.75&quot;, &quot;7.76&quot;], &quot;y&quot;: [76.4, 75.3, 74.2, 72.9, 71.8, 70.7, 69.9, 68.8, 67.4, 66.1, 65.0, 63.9, 62.8, 62.0, 60.9, 60.4, 59.0, 57.9, 57.1, 56.0, 54.9, 54.9, 53.3, 52.2, 51.1, 51.1, 50.6, 49.7, 49.5, 49.2, 48.9, 45.9, 45.4, 45.1, 44.0, 43.2, 43.2, 42.9, 42.7, 42.1, 42.1, 42.1, 41.9, 42.1, 42.7, 42.9, 43.2, 42.7, 42.7, 42.4, 42.1, 42.1, 41.9, 40.8, 40.8, 40.8, 40.8, 41.0, 40.8, 40.8, 40.8, 41.0, 42.1, 43.2, 44.0, 44.6, 45.1, 44.8, 45.1, 45.9, 46.5, 46.8, 47.3, 46.5, 45.9, 46.2, 45.7, 44.3, 43.5, 42.9, 42.4, 41.3, 40.8, 39.1, 38.0, 37.5, 37.0, 37.0, 36.1, 35.3, 34.8, 34.0, 33.2, 32.6, 31.8, 31.8, 33.2, 34.5, 34.0, 33.7, 33.2, 33.2, 34.0, 34.2, 34.5, 34.8, 34.8, 34.8, 35.6, 36.1, 36.4, 36.4, 37.8, 38.9, 39.1, 38.9, 39.1, 41.0, 42.4, 42.1]}, {&quot;t&quot;: &quot;MODELED PEAK DEMAND&quot;, &quot;c&quot;: &quot;#5ac8f0&quot;, &quot;v&quot;: [&quot;104&quot;, &quot;103&quot;, &quot;101&quot;, &quot;101&quot;, &quot;97&quot;, &quot;97&quot;, &quot;100&quot;, &quot;105&quot;, &quot;115&quot;, &quot;117&quot;, &quot;117&quot;, &quot;116&quot;, &quot;119&quot;, &quot;119&quot;, &quot;118&quot;, &quot;118&quot;, &quot;119&quot;, &quot;120&quot;, &quot;124&quot;, &quot;124&quot;, &quot;131&quot;, &quot;133&quot;, &quot;133&quot;, &quot;137&quot;, &quot;136&quot;, &quot;134&quot;, &quot;136&quot;, &quot;137&quot;, &quot;122&quot;, &quot;124&quot;, &quot;127&quot;, &quot;125&quot;, &quot;127&quot;, &quot;120&quot;, &quot;134&quot;, &quot;138&quot;, &quot;142&quot;, &quot;160&quot;, &quot;162&quot;, &quot;164&quot;, &quot;174&quot;, &quot;174&quot;, &quot;177&quot;, &quot;185&quot;, &quot;187&quot;, &quot;181&quot;, &quot;171&quot;, &quot;173&quot;, &quot;173&quot;, &quot;171&quot;, &quot;175&quot;, &quot;176&quot;, &quot;174&quot;, &quot;175&quot;, &quot;178&quot;, &quot;187&quot;, &quot;183&quot;, &quot;180&quot;, &quot;180&quot;, &quot;195&quot;, &quot;212&quot;, &quot;209&quot;, &quot;214&quot;, &quot;215&quot;, &quot;214&quot;, &quot;178&quot;, &quot;186&quot;, &quot;182&quot;, &quot;186&quot;, &quot;196&quot;, &quot;183&quot;, &quot;183&quot;, &quot;185&quot;, &quot;191&quot;, &quot;195&quot;, &quot;201&quot;, &quot;201&quot;, &quot;211&quot;, &quot;211&quot;, &quot;220&quot;, &quot;216&quot;, &quot;232&quot;, &quot;239&quot;, &quot;234&quot;, &quot;219&quot;, &quot;219&quot;, &quot;220&quot;, &quot;212&quot;, &quot;209&quot;, &quot;212&quot;, &quot;218&quot;, &quot;222&quot;, &quot;231&quot;, &quot;232&quot;, &quot;230&quot;, &quot;248&quot;, &quot;250&quot;, &quot;247&quot;, &quot;241&quot;, &quot;232&quot;, &quot;241&quot;, &quot;241&quot;, &quot;235&quot;, &quot;218&quot;, &quot;235&quot;, &quot;235&quot;, &quot;241&quot;, &quot;247&quot;, &quot;263&quot;, &quot;267&quot;, &quot;271&quot;, &quot;271&quot;, &quot;276&quot;, &quot;280&quot;, &quot;289&quot;, &quot;289&quot;, &quot;290&quot;, &quot;305&quot;, &quot;297&quot;, &quot;297&quot;], &quot;y&quot;: [174.3, 174.5, 174.8, 174.8, 175.5, 175.5, 175.0, 174.2, 172.4, 172.1, 172.1, 172.3, 171.8, 171.8, 171.9, 171.9, 171.8, 171.6, 170.9, 170.9, 169.7, 169.4, 169.4, 168.7, 168.9, 169.2, 168.9, 168.7, 171.3, 170.9, 170.4, 170.8, 170.4, 171.6, 169.2, 168.5, 167.9, 164.8, 164.5, 164.1, 162.4, 162.4, 161.9, 160.6, 160.2, 161.2, 162.9, 162.6, 162.6, 162.9, 162.2, 162.1, 162.4, 162.2, 161.7, 160.2, 160.9, 161.4, 161.4, 158.8, 156.0, 156.5, 155.6, 155.4, 155.6, 161.7, 160.4, 161.1, 160.4, 158.7, 160.9, 160.9, 160.6, 159.5, 158.8, 157.8, 157.8, 156.1, 156.1, 154.6, 155.3, 152.6, 151.4, 152.2, 154.8, 154.8, 154.6, 156.0, 156.5, 156.0, 154.9, 154.3, 152.7, 152.6, 152.9, 149.8, 149.5, 150.0, 151.0, 152.6, 151.0, 151.0, 152.1, 154.9, 152.1, 152.1, 151.0, 150.0, 147.3, 146.6, 145.9, 145.9, 145.1, 144.4, 142.9, 142.9, 142.7, 140.2, 141.5, 141.5]}, {&quot;t&quot;: &quot;NON CINGSA SUPPLY, DERIVED&quot;, &quot;c&quot;: &quot;#9664e6&quot;, &quot;v&quot;: [&quot;141.7&quot;, &quot;136.8&quot;, &quot;143.3&quot;, &quot;146.1&quot;, &quot;143.6&quot;, &quot;132.9&quot;, &quot;135.4&quot;, &quot;136.9&quot;, &quot;132.1&quot;, &quot;126.4&quot;, &quot;136.4&quot;, &quot;119.1&quot;, &quot;136.5&quot;, &quot;135.3&quot;, &quot;151.6&quot;, &quot;141.2&quot;, &quot;141.4&quot;, &quot;151.7&quot;, &quot;136.7&quot;, &quot;140.9&quot;, &quot;138.2&quot;, &quot;143.4&quot;, &quot;146.4&quot;, &quot;152.5&quot;, &quot;143.4&quot;, &quot;161.3&quot;, &quot;156.7&quot;, &quot;155.1&quot;, &quot;150&quot;, &quot;143.8&quot;, &quot;125.5&quot;, &quot;136.9&quot;, &quot;138.3&quot;, &quot;129.3&quot;, &quot;144.1&quot;, &quot;141.8&quot;, &quot;128.6&quot;, &quot;163.4&quot;, &quot;157.1&quot;, &quot;147.8&quot;, &quot;151.5&quot;, &quot;146.8&quot;, &quot;154.5&quot;, &quot;164.9&quot;, &quot;168.5&quot;, &quot;174.3&quot;, &quot;179.9&quot;, &quot;179.4&quot;, &quot;156.7&quot;, &quot;157.9&quot;, &quot;161&quot;, &quot;161.9&quot;, &quot;165.7&quot;, &quot;162.1&quot;, &quot;159.1&quot;, &quot;156.9&quot;, &quot;164.9&quot;, &quot;175.2&quot;, &quot;148&quot;, &quot;167.6&quot;, &quot;165&quot;, &quot;166.6&quot;, &quot;153.2&quot;, &quot;145.4&quot;, &quot;163&quot;, &quot;194.1&quot;, &quot;159.2&quot;, &quot;161.9&quot;, &quot;156.1&quot;, &quot;162.6&quot;, &quot;171.3&quot;, &quot;154.4&quot;, &quot;145.5&quot;, &quot;188.8&quot;, &quot;196.5&quot;, &quot;188.9&quot;, &quot;189.4&quot;, &quot;222.9&quot;, &quot;221.6&quot;, &quot;231.2&quot;, &quot;239.4&quot;, &quot;233.5&quot;, &quot;222.1&quot;, &quot;223.9&quot;, &quot;231.9&quot;, &quot;211.9&quot;, &quot;230.6&quot;, &quot;228.1&quot;, &quot;237.9&quot;, &quot;237.4&quot;, &quot;244.8&quot;, &quot;233.3&quot;, &quot;197.7&quot;, &quot;221.3&quot;, &quot;217.6&quot;, &quot;225&quot;, &quot;211.8&quot;, &quot;206&quot;, &quot;238&quot;, &quot;243.1&quot;, &quot;221.5&quot;, &quot;211.7&quot;, &quot;224.3&quot;, &quot;224.5&quot;, &quot;207.8&quot;, &quot;208.3&quot;, &quot;208.5&quot;, &quot;182.6&quot;, &quot;208.3&quot;, &quot;223.2&quot;, &quot;200.8&quot;, &quot;192&quot;, &quot;183.2&quot;, &quot;202.8&quot;, &quot;222.2&quot;, &quot;201.4&quot;, &quot;180.7&quot;, &quot;170&quot;, &quot;201.5&quot;, null], &quot;y&quot;: [275.1, 277.3, 274.4, 273.1, 274.2, 279.1, 278.0, 277.3, 279.4, 282.0, 277.5, 285.3, 277.5, 278.0, 270.6, 275.3, 275.2, 270.6, 277.4, 275.5, 276.7, 274.3, 273.0, 270.2, 274.3, 266.2, 268.3, 269.0, 271.3, 274.1, 282.4, 277.3, 276.6, 280.7, 274.0, 275.1, 281.0, 265.3, 268.1, 272.3, 270.7, 272.8, 269.3, 264.6, 262.9, 260.3, 257.8, 258.0, 268.3, 267.8, 266.3, 265.9, 264.2, 265.8, 267.2, 268.2, 264.6, 259.9, 272.2, 263.4, 264.5, 263.8, 269.9, 273.4, 265.4, 251.3, 267.2, 265.9, 268.6, 265.6, 261.7, 269.3, 273.4, 253.7, 250.3, 253.7, 253.5, 238.3, 238.9, 234.5, 230.8, 233.5, 238.6, 237.8, 234.2, 243.3, 234.8, 235.9, 231.5, 231.7, 228.4, 233.6, 249.7, 239.0, 240.7, 237.3, 243.3, 245.9, 231.4, 229.1, 238.9, 243.4, 237.7, 237.6, 245.1, 244.9, 244.8, 256.6, 244.9, 238.1, 248.3, 252.3, 256.3, 247.4, 238.6, 248.0, 257.4, 262.3, 248.0, null]}]}'>
+<div class="gw-tip" hidden></div>
+<svg viewBox="0 0 370 328" width="100%" role="img"
+ aria-label="3 charts sharing one time axis, covering
+ August 5th to December 16th. Measured Cook Inlet
+ storage in Bcf, modeled peak daily demand, and derived non CINGSA supply, both
+ in MMcf per day. Drag or use the arrow keys for daily readings.">
+<defs><linearGradient id="gwA-narrow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc72c" stop-opacity=".10"/><stop offset="1" stop-color="#ffc72c" stop-opacity="0"/></linearGradient><linearGradient id="gwB-narrow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5ac8f0" stop-opacity=".10"/><stop offset="1" stop-color="#5ac8f0" stop-opacity="0"/></linearGradient><linearGradient id="gwC-narrow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9664e6" stop-opacity=".10"/><stop offset="1" stop-color="#9664e6" stop-opacity="0"/></linearGradient></defs>
+<path d="M42.0,76.4 L44.6,75.3 L47.2,74.2 L49.8,72.9 L52.4,71.8 L55.0,70.7 L57.6,69.9 L60.2,68.8 L62.8,67.4 L65.4,66.1 L68.1,65.0 L70.7,63.9 L73.3,62.8 L75.9,62.0 L78.5,60.9 L81.1,60.4 L83.7,59.0 L86.3,57.9 L88.9,57.1 L91.5,56.0 L94.1,54.9 L96.7,54.9 L99.3,53.3 L101.9,52.2 L104.5,51.1 L107.1,51.1 L109.7,50.6 L112.3,49.7 L114.9,49.5 L117.5,49.2 L120.2,48.9 L122.8,45.9 L125.4,45.4 L128.0,45.1 L130.6,44.0 L133.2,43.2 L135.8,43.2 L138.4,42.9 L141.0,42.7 L143.6,42.1 L146.2,42.1 L148.8,42.1 L151.4,41.9 L154.0,42.1 L156.6,42.7 L159.2,42.9 L161.8,43.2 L164.4,42.7 L167.0,42.7 L169.6,42.4 L172.3,42.1 L174.9,42.1 L177.5,41.9 L180.1,40.8 L182.7,40.8 L185.3,40.8 L187.9,40.8 L190.5,41.0 L193.1,40.8 L195.7,40.8 L198.3,40.8 L200.9,41.0 L203.5,42.1 L206.1,43.2 L208.7,44.0 L211.3,44.6 L213.9,45.1 L216.5,44.8 L219.1,45.1 L221.7,45.9 L224.4,46.5 L227.0,46.8 L229.6,47.3 L232.2,46.5 L234.8,45.9 L237.4,46.2 L240.0,45.7 L242.6,44.3 L245.2,43.5 L247.8,42.9 L250.4,42.4 L253.0,41.3 L255.6,40.8 L258.2,39.1 L260.8,38.0 L263.4,37.5 L266.0,37.0 L268.6,37.0 L271.2,36.1 L273.8,35.3 L276.5,34.8 L279.1,34.0 L281.7,33.2 L284.3,32.6 L286.9,31.8 L289.5,31.8 L292.1,33.2 L294.7,34.5 L297.3,34.0 L299.9,33.7 L302.5,33.2 L305.1,33.2 L307.7,34.0 L310.3,34.2 L312.9,34.5 L315.5,34.8 L318.1,34.8 L320.7,34.8 L323.3,35.6 L325.9,36.1 L328.6,36.4 L331.2,36.4 L333.8,37.8 L336.4,38.9 L339.0,39.1 L341.6,38.9 L344.2,39.1 L346.8,41.0 L349.4,42.4 L352.0,42.1 L352.0,90 L42.0,90 Z" fill="url(#gwA-narrow)"/><line x1="42" y1="90.0" x2="352" y2="90.0" stroke="#152a44" stroke-width="1"/><text x="32" y="94.0" text-anchor="end" fill="#8da2be" font-size="11" font-family="JBMono,monospace">6</text><line x1="42" y1="76.4" x2="352" y2="76.4" stroke="#152a44" stroke-width="1"/><line x1="42" y1="62.8" x2="352" y2="62.8" stroke="#152a44" stroke-width="1"/><text x="32" y="66.8" text-anchor="end" fill="#8da2be" font-size="11" font-family="JBMono,monospace">7</text><line x1="42" y1="49.2" x2="352" y2="49.2" stroke="#152a44" stroke-width="1"/><line x1="42" y1="35.6" x2="352" y2="35.6" stroke="#152a44" stroke-width="1"/><text x="32" y="39.6" text-anchor="end" fill="#8da2be" font-size="11" font-family="JBMono,monospace">8</text><line x1="42" y1="22.0" x2="352" y2="22.0" stroke="#152a44" stroke-width="1"/>
+<path d="M42.0,76.4 L44.6,75.3 L47.2,74.2 L49.8,72.9 L52.4,71.8 L55.0,70.7 L57.6,69.9 L60.2,68.8 L62.8,67.4 L65.4,66.1 L68.1,65.0 L70.7,63.9 L73.3,62.8 L75.9,62.0 L78.5,60.9 L81.1,60.4 L83.7,59.0 L86.3,57.9 L88.9,57.1 L91.5,56.0 L94.1,54.9 L96.7,54.9 L99.3,53.3 L101.9,52.2 L104.5,51.1 L107.1,51.1 L109.7,50.6 L112.3,49.7 L114.9,49.5 L117.5,49.2 L120.2,48.9 L122.8,45.9 L125.4,45.4 L128.0,45.1 L130.6,44.0 L133.2,43.2 L135.8,43.2 L138.4,42.9 L141.0,42.7 L143.6,42.1 L146.2,42.1 L148.8,42.1 L151.4,41.9 L154.0,42.1 L156.6,42.7 L159.2,42.9 L161.8,43.2 L164.4,42.7 L167.0,42.7 L169.6,42.4 L172.3,42.1 L174.9,42.1 L177.5,41.9 L180.1,40.8 L182.7,40.8 L185.3,40.8 L187.9,40.8 L190.5,41.0 L193.1,40.8 L195.7,40.8 L198.3,40.8 L200.9,41.0 L203.5,42.1 L206.1,43.2 L208.7,44.0 L211.3,44.6 L213.9,45.1 L216.5,44.8 L219.1,45.1 L221.7,45.9 L224.4,46.5 L227.0,46.8 L229.6,47.3 L232.2,46.5 L234.8,45.9 L237.4,46.2 L240.0,45.7 L242.6,44.3 L245.2,43.5 L247.8,42.9 L250.4,42.4 L253.0,41.3 L255.6,40.8 L258.2,39.1 L260.8,38.0 L263.4,37.5 L266.0,37.0 L268.6,37.0 L271.2,36.1 L273.8,35.3 L276.5,34.8 L279.1,34.0 L281.7,33.2 L284.3,32.6 L286.9,31.8 L289.5,31.8 L292.1,33.2 L294.7,34.5 L297.3,34.0 L299.9,33.7 L302.5,33.2 L305.1,33.2 L307.7,34.0 L310.3,34.2 L312.9,34.5 L315.5,34.8 L318.1,34.8 L320.7,34.8 L323.3,35.6 L325.9,36.1 L328.6,36.4 L331.2,36.4 L333.8,37.8 L336.4,38.9 L339.0,39.1 L341.6,38.9 L344.2,39.1 L346.8,41.0 L349.4,42.4 L352.0,42.1" fill="none" stroke="#ffc72c" stroke-width="2"
+ stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="352.0" cy="42.1" r="4.5" fill="#ffc72c"
+ stroke="#0a1626" stroke-width="2"/>
+<text x="42" y="13" fill="#f4f8ff" font-size="11" font-family="JBMono,monospace">MEASURED STORAGE</text>
+<text x="352" y="13" text-anchor="end" fill="#8da2be" font-size="11" font-family="JBMono,monospace">Bcf</text>
+<text x="342.0" y="59.1" text-anchor="end" fill="#f4f8ff"
+ stroke="#0a1626" stroke-width="4" stroke-linejoin="round" paint-order="stroke"
+ font-size="11" font-family="JBMono,monospace">7.76</text><path d="M42.0,174.3 L44.6,174.5 L47.2,174.8 L49.8,174.8 L52.4,175.5 L55.0,175.5 L57.6,175.0 L60.2,174.2 L62.8,172.4 L65.4,172.1 L68.1,172.1 L70.7,172.3 L73.3,171.8 L75.9,171.8 L78.5,171.9 L81.1,171.9 L83.7,171.8 L86.3,171.6 L88.9,170.9 L91.5,170.9 L94.1,169.7 L96.7,169.4 L99.3,169.4 L101.9,168.7 L104.5,168.9 L107.1,169.2 L109.7,168.9 L112.3,168.7 L114.9,171.3 L117.5,170.9 L120.2,170.4 L122.8,170.8 L125.4,170.4 L128.0,171.6 L130.6,169.2 L133.2,168.5 L135.8,167.9 L138.4,164.8 L141.0,164.5 L143.6,164.1 L146.2,162.4 L148.8,162.4 L151.4,161.9 L154.0,160.6 L156.6,160.2 L159.2,161.2 L161.8,162.9 L164.4,162.6 L167.0,162.6 L169.6,162.9 L172.3,162.2 L174.9,162.1 L177.5,162.4 L180.1,162.2 L182.7,161.7 L185.3,160.2 L187.9,160.9 L190.5,161.4 L193.1,161.4 L195.7,158.8 L198.3,156.0 L200.9,156.5 L203.5,155.6 L206.1,155.4 L208.7,155.6 L211.3,161.7 L213.9,160.4 L216.5,161.1 L219.1,160.4 L221.7,158.7 L224.4,160.9 L227.0,160.9 L229.6,160.6 L232.2,159.5 L234.8,158.8 L237.4,157.8 L240.0,157.8 L242.6,156.1 L245.2,156.1 L247.8,154.6 L250.4,155.3 L253.0,152.6 L255.6,151.4 L258.2,152.2 L260.8,154.8 L263.4,154.8 L266.0,154.6 L268.6,156.0 L271.2,156.5 L273.8,156.0 L276.5,154.9 L279.1,154.3 L281.7,152.7 L284.3,152.6 L286.9,152.9 L289.5,149.8 L292.1,149.5 L294.7,150.0 L297.3,151.0 L299.9,152.6 L302.5,151.0 L305.1,151.0 L307.7,152.1 L310.3,154.9 L312.9,152.1 L315.5,152.1 L318.1,151.0 L320.7,150.0 L323.3,147.3 L325.9,146.6 L328.6,145.9 L331.2,145.9 L333.8,145.1 L336.4,144.4 L339.0,142.9 L341.6,142.9 L344.2,142.7 L346.8,140.2 L349.4,141.5 L352.0,141.5 L352.0,192 L42.0,192 Z" fill="url(#gwB-narrow)"/><line x1="42" y1="192.0" x2="352" y2="192.0" stroke="#152a44" stroke-width="1"/><text x="32" y="196.0" text-anchor="end" fill="#8da2be" font-size="11" font-family="JBMono,monospace">0</text><line x1="42" y1="175.0" x2="352" y2="175.0" stroke="#152a44" stroke-width="1"/><text x="32" y="179.0" text-anchor="end" fill="#8da2be" font-size="11" font-family="JBMono,monospace">100</text><line x1="42" y1="158.0" x2="352" y2="158.0" stroke="#152a44" stroke-width="1"/><text x="32" y="162.0" text-anchor="end" fill="#8da2be" font-size="11" font-family="JBMono,monospace">200</text><line x1="42" y1="141.0" x2="352" y2="141.0" stroke="#152a44" stroke-width="1"/><text x="32" y="145.0" text-anchor="end" fill="#8da2be" font-size="11" font-family="JBMono,monospace">300</text><line x1="42" y1="124.0" x2="352" y2="124.0" stroke="#152a44" stroke-width="1"/><text x="32" y="128.0" text-anchor="end" fill="#8da2be" font-size="11" font-family="JBMono,monospace">400</text>
+<path d="M42.0,174.3 L44.6,174.5 L47.2,174.8 L49.8,174.8 L52.4,175.5 L55.0,175.5 L57.6,175.0 L60.2,174.2 L62.8,172.4 L65.4,172.1 L68.1,172.1 L70.7,172.3 L73.3,171.8 L75.9,171.8 L78.5,171.9 L81.1,171.9 L83.7,171.8 L86.3,171.6 L88.9,170.9 L91.5,170.9 L94.1,169.7 L96.7,169.4 L99.3,169.4 L101.9,168.7 L104.5,168.9 L107.1,169.2 L109.7,168.9 L112.3,168.7 L114.9,171.3 L117.5,170.9 L120.2,170.4 L122.8,170.8 L125.4,170.4 L128.0,171.6 L130.6,169.2 L133.2,168.5 L135.8,167.9 L138.4,164.8 L141.0,164.5 L143.6,164.1 L146.2,162.4 L148.8,162.4 L151.4,161.9 L154.0,160.6 L156.6,160.2 L159.2,161.2 L161.8,162.9 L164.4,162.6 L167.0,162.6 L169.6,162.9 L172.3,162.2 L174.9,162.1 L177.5,162.4 L180.1,162.2 L182.7,161.7 L185.3,160.2 L187.9,160.9 L190.5,161.4 L193.1,161.4 L195.7,158.8 L198.3,156.0 L200.9,156.5 L203.5,155.6 L206.1,155.4 L208.7,155.6 L211.3,161.7 L213.9,160.4 L216.5,161.1 L219.1,160.4 L221.7,158.7 L224.4,160.9 L227.0,160.9 L229.6,160.6 L232.2,159.5 L234.8,158.8 L237.4,157.8 L240.0,157.8 L242.6,156.1 L245.2,156.1 L247.8,154.6 L250.4,155.3 L253.0,152.6 L255.6,151.4 L258.2,152.2 L260.8,154.8 L263.4,154.8 L266.0,154.6 L268.6,156.0 L271.2,156.5 L273.8,156.0 L276.5,154.9 L279.1,154.3 L281.7,152.7 L284.3,152.6 L286.9,152.9 L289.5,149.8 L292.1,149.5 L294.7,150.0 L297.3,151.0 L299.9,152.6 L302.5,151.0 L305.1,151.0 L307.7,152.1 L310.3,154.9 L312.9,152.1 L315.5,152.1 L318.1,151.0 L320.7,150.0 L323.3,147.3 L325.9,146.6 L328.6,145.9 L331.2,145.9 L333.8,145.1 L336.4,144.4 L339.0,142.9 L341.6,142.9 L344.2,142.7 L346.8,140.2 L349.4,141.5 L352.0,141.5" fill="none" stroke="#5ac8f0" stroke-width="2"
+ stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="352.0" cy="141.5" r="4.5" fill="#5ac8f0"
+ stroke="#0a1626" stroke-width="2"/>
+<text x="42" y="115" fill="#f4f8ff" font-size="11" font-family="JBMono,monospace">MODELED PEAK DEMAND</text>
+<text x="352" y="115" text-anchor="end" fill="#8da2be" font-size="11" font-family="JBMono,monospace">MMcf per day</text>
+<text x="342.0" y="158.5" text-anchor="end" fill="#f4f8ff"
+ stroke="#0a1626" stroke-width="4" stroke-linejoin="round" paint-order="stroke"
+ font-size="11" font-family="JBMono,monospace">297</text><path d="M42.0,275.1 L44.6,277.3 L47.2,274.4 L49.8,273.1 L52.4,274.2 L55.0,279.1 L57.6,278.0 L60.2,277.3 L62.8,279.4 L65.4,282.0 L68.1,277.5 L70.7,285.3 L73.3,277.5 L75.9,278.0 L78.5,270.6 L81.1,275.3 L83.7,275.2 L86.3,270.6 L88.9,277.4 L91.5,275.5 L94.1,276.7 L96.7,274.3 L99.3,273.0 L101.9,270.2 L104.5,274.3 L107.1,266.2 L109.7,268.3 L112.3,269.0 L114.9,271.3 L117.5,274.1 L120.2,282.4 L122.8,277.3 L125.4,276.6 L128.0,280.7 L130.6,274.0 L133.2,275.1 L135.8,281.0 L138.4,265.3 L141.0,268.1 L143.6,272.3 L146.2,270.7 L148.8,272.8 L151.4,269.3 L154.0,264.6 L156.6,262.9 L159.2,260.3 L161.8,257.8 L164.4,258.0 L167.0,268.3 L169.6,267.8 L172.3,266.3 L174.9,265.9 L177.5,264.2 L180.1,265.8 L182.7,267.2 L185.3,268.2 L187.9,264.6 L190.5,259.9 L193.1,272.2 L195.7,263.4 L198.3,264.5 L200.9,263.8 L203.5,269.9 L206.1,273.4 L208.7,265.4 L211.3,251.3 L213.9,267.2 L216.5,265.9 L219.1,268.6 L221.7,265.6 L224.4,261.7 L227.0,269.3 L229.6,273.4 L232.2,253.7 L234.8,250.3 L237.4,253.7 L240.0,253.5 L242.6,238.3 L245.2,238.9 L247.8,234.5 L250.4,230.8 L253.0,233.5 L255.6,238.6 L258.2,237.8 L260.8,234.2 L263.4,243.3 L266.0,234.8 L268.6,235.9 L271.2,231.5 L273.8,231.7 L276.5,228.4 L279.1,233.6 L281.7,249.7 L284.3,239.0 L286.9,240.7 L289.5,237.3 L292.1,243.3 L294.7,245.9 L297.3,231.4 L299.9,229.1 L302.5,238.9 L305.1,243.4 L307.7,237.7 L310.3,237.6 L312.9,245.1 L315.5,244.9 L318.1,244.8 L320.7,256.6 L323.3,244.9 L325.9,238.1 L328.6,248.3 L331.2,252.3 L333.8,256.3 L336.4,247.4 L339.0,238.6 L341.6,248.0 L344.2,257.4 L346.8,262.3 L349.4,248.0 L349.4,294 L42.0,294 Z" fill="url(#gwC-narrow)"/><line x1="42" y1="294.0" x2="352" y2="294.0" stroke="#152a44" stroke-width="1"/><text x="32" y="298.0" text-anchor="end" fill="#8da2be" font-size="11" font-family="JBMono,monospace">100</text><line x1="42" y1="271.3" x2="352" y2="271.3" stroke="#152a44" stroke-width="1"/><text x="32" y="275.3" text-anchor="end" fill="#8da2be" font-size="11" font-family="JBMono,monospace">150</text><line x1="42" y1="248.7" x2="352" y2="248.7" stroke="#152a44" stroke-width="1"/><text x="32" y="252.7" text-anchor="end" fill="#8da2be" font-size="11" font-family="JBMono,monospace">200</text><line x1="42" y1="226.0" x2="352" y2="226.0" stroke="#152a44" stroke-width="1"/><text x="32" y="230.0" text-anchor="end" fill="#8da2be" font-size="11" font-family="JBMono,monospace">250</text>
+<path d="M42.0,275.1 L44.6,277.3 L47.2,274.4 L49.8,273.1 L52.4,274.2 L55.0,279.1 L57.6,278.0 L60.2,277.3 L62.8,279.4 L65.4,282.0 L68.1,277.5 L70.7,285.3 L73.3,277.5 L75.9,278.0 L78.5,270.6 L81.1,275.3 L83.7,275.2 L86.3,270.6 L88.9,277.4 L91.5,275.5 L94.1,276.7 L96.7,274.3 L99.3,273.0 L101.9,270.2 L104.5,274.3 L107.1,266.2 L109.7,268.3 L112.3,269.0 L114.9,271.3 L117.5,274.1 L120.2,282.4 L122.8,277.3 L125.4,276.6 L128.0,280.7 L130.6,274.0 L133.2,275.1 L135.8,281.0 L138.4,265.3 L141.0,268.1 L143.6,272.3 L146.2,270.7 L148.8,272.8 L151.4,269.3 L154.0,264.6 L156.6,262.9 L159.2,260.3 L161.8,257.8 L164.4,258.0 L167.0,268.3 L169.6,267.8 L172.3,266.3 L174.9,265.9 L177.5,264.2 L180.1,265.8 L182.7,267.2 L185.3,268.2 L187.9,264.6 L190.5,259.9 L193.1,272.2 L195.7,263.4 L198.3,264.5 L200.9,263.8 L203.5,269.9 L206.1,273.4 L208.7,265.4 L211.3,251.3 L213.9,267.2 L216.5,265.9 L219.1,268.6 L221.7,265.6 L224.4,261.7 L227.0,269.3 L229.6,273.4 L232.2,253.7 L234.8,250.3 L237.4,253.7 L240.0,253.5 L242.6,238.3 L245.2,238.9 L247.8,234.5 L250.4,230.8 L253.0,233.5 L255.6,238.6 L258.2,237.8 L260.8,234.2 L263.4,243.3 L266.0,234.8 L268.6,235.9 L271.2,231.5 L273.8,231.7 L276.5,228.4 L279.1,233.6 L281.7,249.7 L284.3,239.0 L286.9,240.7 L289.5,237.3 L292.1,243.3 L294.7,245.9 L297.3,231.4 L299.9,229.1 L302.5,238.9 L305.1,243.4 L307.7,237.7 L310.3,237.6 L312.9,245.1 L315.5,244.9 L318.1,244.8 L320.7,256.6 L323.3,244.9 L325.9,238.1 L328.6,248.3 L331.2,252.3 L333.8,256.3 L336.4,247.4 L339.0,238.6 L341.6,248.0 L344.2,257.4 L346.8,262.3 L349.4,248.0" fill="none" stroke="#9664e6" stroke-width="2"
+ stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="349.4" cy="248.0" r="4.5" fill="#9664e6"
+ stroke="#0a1626" stroke-width="2"/>
+<text x="42" y="217" fill="#f4f8ff" font-size="11" font-family="JBMono,monospace">NON CINGSA SUPPLY, DERIVED</text>
+<text x="352" y="217" text-anchor="end" fill="#8da2be" font-size="11" font-family="JBMono,monospace">MMcf per day</text>
+<text x="339.4" y="265.0" text-anchor="end" fill="#f4f8ff"
+ stroke="#0a1626" stroke-width="4" stroke-linejoin="round" paint-order="stroke"
+ font-size="11" font-family="JBMono,monospace">201.5</text><text x="44.0" y="317" text-anchor="start" fill="#8da2be" font-size="11" font-family="JBMono,monospace">Aug 5th</text><text x="146.2" y="317" text-anchor="middle" fill="#8da2be" font-size="11" font-family="JBMono,monospace">Sep 27th</text><text x="250.4" y="317" text-anchor="middle" fill="#8da2be" font-size="11" font-family="JBMono,monospace">Nov 7th</text><text x="350.0" y="317" text-anchor="end" fill="#8da2be" font-size="11" font-family="JBMono,monospace">Dec 16th</text><line class="gw-cross" x1="0" y1="16" x2="0" y2="294.0" stroke="#f4f8ff" stroke-width="1" opacity="0"/><circle class="gw-mk" cx="0" cy="0" r="4" fill="#ffc72c" stroke="#0a1626" stroke-width="2" opacity="0"/><circle class="gw-mk" cx="0" cy="0" r="4" fill="#5ac8f0" stroke="#0a1626" stroke-width="2" opacity="0"/><circle class="gw-mk" cx="0" cy="0" r="4" fill="#9664e6" stroke="#0a1626" stroke-width="2" opacity="0"/><rect class="gw-hit" x="0" y="16" width="370" height="278.0" fill="transparent" tabindex="0" role="slider" aria-label="Day by day readout, drag or use the arrow keys to read one day" aria-valuemin="0" aria-valuemax="119" aria-valuenow="119" aria-valuetext="December 16th"/></svg>
+</div></div><p class="sub" data-reveal>CINGSA keeps no archive, so this series exists only because it is collected daily and committed. It begins August 5th. Storage is measured. The peak is model output, shown on its own scale because the two quantities are different in kind and sharing one axis would imply a relationship the data does not claim.</p>
+
+
+<h2 data-reveal>What is not measured by anyone</h2>
+<p class="prose" data-reveal>Subtract measured storage withdrawals from modeled
+demand to estimate non CINGSA supply. On December 15th, the result
+was 201.5 MMcf per day against modeled demand of
+267, or 75.5 percent. Storage withdrawals cover the remaining demand.
+This includes field production and Hilcorp storage movement, which public data
+can't separate.</p>
+
+<h2 data-reveal>Current Power Costs</h2>
+<p class="sub" data-reveal>The average retail price of electricity in Alaska, measured by the
+US Energy Information Administration and published monthly. It is one number for the whole
+state, so it shows which way prices are moving and not what any one utility charges.</p>
+<div class="pw" data-reveal><div class="pwc"><div class="l">HOUSEHOLDS</div><div class="v">28.00</div><div class="u">cents per kilowatthour</div><div class="d up">up <b>0.78</b> cents from a year ago</div></div><div class="pwc"><div class="l">BUSINESSES</div><div class="v">23.30</div><div class="u">cents per kilowatthour</div><div class="d down">down <b>0.01</b> cents from a year ago</div></div><div class="pwc"><div class="l">INDUSTRIAL</div><div class="v">19.43</div><div class="u">cents per kilowatthour</div><div class="d up">up <b>0.16</b> cents from a year ago</div></div></div>
+<div data-reveal>
+<div class="pwread"><span class="pwread-m">September 2026</span>
+<span class="pwread-v"><b>28.00</b> cents per kilowatthour, households</span></div>
+<div class="pwchart" data-pw="[[&quot;October 2016&quot;, &quot;20.73&quot;], [&quot;November 2016&quot;, &quot;20.93&quot;], [&quot;December 2016&quot;, &quot;20.17&quot;], [&quot;January 2017&quot;, &quot;20.29&quot;], [&quot;February 2017&quot;, &quot;20.33&quot;], [&quot;March 2017&quot;, &quot;21.31&quot;], [&quot;April 2017&quot;, &quot;21.19&quot;], [&quot;May 2017&quot;, &quot;21.73&quot;], [&quot;June 2017&quot;, &quot;21.78&quot;], [&quot;July 2017&quot;, &quot;21.90&quot;], [&quot;August 2017&quot;, &quot;21.43&quot;], [&quot;September 2017&quot;, &quot;21.28&quot;], [&quot;October 2017&quot;, &quot;21.78&quot;], [&quot;November 2017&quot;, &quot;21.64&quot;], [&quot;December 2017&quot;, &quot;21.36&quot;], [&quot;January 2018&quot;, &quot;21.52&quot;], [&quot;February 2018&quot;, &quot;20.97&quot;], [&quot;March 2018&quot;, &quot;21.32&quot;], [&quot;April 2018&quot;, &quot;21.44&quot;], [&quot;May 2018&quot;, &quot;21.98&quot;], [&quot;June 2018&quot;, &quot;22.31&quot;], [&quot;July 2018&quot;, &quot;23.24&quot;], [&quot;August 2018&quot;, &quot;22.51&quot;], [&quot;September 2018&quot;, &quot;22.59&quot;], [&quot;October 2018&quot;, &quot;22.35&quot;], [&quot;November 2018&quot;, &quot;21.66&quot;], [&quot;December 2018&quot;, &quot;22.18&quot;], [&quot;January 2019&quot;, &quot;21.79&quot;], [&quot;February 2019&quot;, &quot;21.90&quot;], [&quot;March 2019&quot;, &quot;22.59&quot;], [&quot;April 2019&quot;, &quot;23.01&quot;], [&quot;May 2019&quot;, &quot;22.61&quot;], [&quot;June 2019&quot;, &quot;23.41&quot;], [&quot;July 2019&quot;, &quot;23.88&quot;], [&quot;August 2019&quot;, &quot;23.48&quot;], [&quot;September 2019&quot;, &quot;23.94&quot;], [&quot;October 2019&quot;, &quot;23.43&quot;], [&quot;November 2019&quot;, &quot;23.03&quot;], [&quot;December 2019&quot;, &quot;22.94&quot;], [&quot;January 2020&quot;, &quot;22.33&quot;], [&quot;February 2020&quot;, &quot;21.90&quot;], [&quot;March 2020&quot;, &quot;22.06&quot;], [&quot;April 2020&quot;, &quot;22.01&quot;], [&quot;May 2020&quot;, &quot;22.87&quot;], [&quot;June 2020&quot;, &quot;23.55&quot;], [&quot;July 2020&quot;, &quot;23.62&quot;], [&quot;August 2020&quot;, &quot;23.41&quot;], [&quot;September 2020&quot;, &quot;23.18&quot;], [&quot;October 2020&quot;, &quot;23.17&quot;], [&quot;November 2020&quot;, &quot;22.26&quot;], [&quot;December 2020&quot;, &quot;21.64&quot;], [&quot;January 2021&quot;, &quot;21.42&quot;], [&quot;February 2021&quot;, &quot;21.73&quot;], [&quot;March 2021&quot;, &quot;22.00&quot;], [&quot;April 2021&quot;, &quot;22.27&quot;], [&quot;May 2021&quot;, &quot;23.02&quot;], [&quot;June 2021&quot;, &quot;23.58&quot;], [&quot;July 2021&quot;, &quot;23.39&quot;], [&quot;August 2021&quot;, &quot;23.27&quot;], [&quot;September 2021&quot;, &quot;23.18&quot;], [&quot;October 2021&quot;, &quot;23.19&quot;], [&quot;November 2021&quot;, &quot;22.56&quot;], [&quot;December 2021&quot;, &quot;22.14&quot;], [&quot;January 2022&quot;, &quot;22.17&quot;], [&quot;February 2022&quot;, &quot;22.08&quot;], [&quot;March 2022&quot;, &quot;22.89&quot;], [&quot;April 2022&quot;, &quot;22.83&quot;], [&quot;May 2022&quot;, &quot;24.13&quot;], [&quot;June 2022&quot;, &quot;24.11&quot;], [&quot;July 2022&quot;, &quot;24.36&quot;], [&quot;August 2022&quot;, &quot;23.86&quot;], [&quot;September 2022&quot;, &quot;23.18&quot;], [&quot;October 2022&quot;, &quot;23.66&quot;], [&quot;November 2022&quot;, &quot;23.14&quot;], [&quot;December 2022&quot;, &quot;22.20&quot;], [&quot;January 2023&quot;, &quot;21.73&quot;], [&quot;February 2023&quot;, &quot;22.92&quot;], [&quot;March 2023&quot;, &quot;23.45&quot;], [&quot;April 2023&quot;, &quot;23.44&quot;], [&quot;May 2023&quot;, &quot;24.91&quot;], [&quot;June 2023&quot;, &quot;24.79&quot;], [&quot;July 2023&quot;, &quot;24.96&quot;], [&quot;August 2023&quot;, &quot;25.14&quot;], [&quot;September 2023&quot;, &quot;24.57&quot;], [&quot;October 2023&quot;, &quot;24.04&quot;], [&quot;November 2023&quot;, &quot;24.13&quot;], [&quot;December 2023&quot;, &quot;24.22&quot;], [&quot;January 2024&quot;, &quot;23.91&quot;], [&quot;February 2024&quot;, &quot;23.00&quot;], [&quot;March 2024&quot;, &quot;24.84&quot;], [&quot;April 2024&quot;, &quot;25.01&quot;], [&quot;May 2024&quot;, &quot;25.15&quot;], [&quot;June 2024&quot;, &quot;25.53&quot;], [&quot;July 2024&quot;, &quot;25.81&quot;], [&quot;August 2024&quot;, &quot;26.44&quot;], [&quot;September 2024&quot;, &quot;25.84&quot;], [&quot;October 2024&quot;, &quot;25.64&quot;], [&quot;November 2024&quot;, &quot;24.81&quot;], [&quot;December 2024&quot;, &quot;23.65&quot;], [&quot;January 2025&quot;, &quot;24.78&quot;], [&quot;February 2025&quot;, &quot;24.82&quot;], [&quot;March 2025&quot;, &quot;25.83&quot;], [&quot;April 2025&quot;, &quot;25.99&quot;], [&quot;May 2025&quot;, &quot;26.10&quot;], [&quot;June 2025&quot;, &quot;26.99&quot;], [&quot;July 2025&quot;, &quot;27.36&quot;], [&quot;August 2025&quot;, &quot;27.79&quot;], [&quot;September 2025&quot;, &quot;27.22&quot;], [&quot;October 2025&quot;, &quot;26.50&quot;], [&quot;November 2025&quot;, &quot;25.94&quot;], [&quot;December 2025&quot;, &quot;25.54&quot;], [&quot;January 2026&quot;, &quot;25.44&quot;], [&quot;February 2026&quot;, &quot;25.86&quot;], [&quot;March 2026&quot;, &quot;27.16&quot;], [&quot;April 2026&quot;, &quot;27.35&quot;], [&quot;May 2026&quot;, &quot;28.19&quot;], [&quot;June 2026&quot;, &quot;28.21&quot;], [&quot;July 2026&quot;, &quot;28.83&quot;], [&quot;August 2026&quot;, &quot;29.41&quot;], [&quot;September 2026&quot;, &quot;28.00&quot;]]"><svg class="pwspark" viewBox="0 0 640 96" preserveAspectRatio="none" role="img" aria-label="Alaska residential electricity price, 120 months from October 2016 to September 2026"><defs><linearGradient id="pwgrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc72c" stop-opacity=".16"/><stop offset="1" stop-color="#ffc72c" stop-opacity="0"/></linearGradient></defs><path class="fill" d="M0.0 85.8 L5.4 83.9 L10.8 91.0 L16.1 89.9 L21.5 89.5 L26.9 80.4 L32.3 81.5 L37.6 76.5 L43.0 76.0 L48.4 74.9 L53.8 79.3 L59.2 80.7 L64.5 76.0 L69.9 77.3 L75.3 79.9 L80.7 78.4 L86.1 83.6 L91.4 80.3 L96.8 79.2 L102.2 74.2 L107.6 71.1 L112.9 62.4 L118.3 69.2 L123.7 68.5 L129.1 70.7 L134.5 77.1 L139.8 72.3 L145.2 75.9 L150.6 74.9 L156.0 68.5 L161.3 64.6 L166.7 68.3 L172.1 60.8 L177.5 56.5 L182.9 60.2 L188.2 55.9 L193.6 60.7 L199.0 64.4 L204.4 65.2 L209.7 70.9 L215.1 74.9 L220.5 73.4 L225.9 73.9 L231.3 65.9 L236.6 59.5 L242.0 58.9 L247.4 60.8 L252.8 63.0 L258.2 63.1 L263.5 71.5 L268.9 77.3 L274.3 79.4 L279.7 76.5 L285.0 74.0 L290.4 71.5 L295.8 64.5 L301.2 59.3 L306.6 61.0 L311.9 62.1 L317.3 63.0 L322.7 62.9 L328.1 68.8 L333.4 72.7 L338.8 72.4 L344.2 73.2 L349.6 65.7 L355.0 66.2 L360.3 54.1 L365.7 54.3 L371.1 52.0 L376.5 56.7 L381.8 63.0 L387.2 58.5 L392.6 63.4 L398.0 72.1 L403.4 76.5 L408.7 65.4 L414.1 60.5 L419.5 60.6 L424.9 46.9 L430.3 48.0 L435.6 46.4 L441.0 44.7 L446.4 50.0 L451.8 55.0 L457.1 54.1 L462.5 53.3 L467.9 56.2 L473.3 64.7 L478.7 47.5 L484.0 46.0 L489.4 44.6 L494.8 41.1 L500.2 38.5 L505.5 32.6 L510.9 38.2 L516.3 40.1 L521.7 47.8 L527.1 58.6 L532.4 48.1 L537.8 47.7 L543.2 38.3 L548.6 36.8 L553.9 35.8 L559.3 27.5 L564.7 24.1 L570.1 20.1 L575.5 25.4 L580.8 32.1 L586.2 37.3 L591.6 41.0 L597.0 42.0 L602.4 38.0 L607.7 25.9 L613.1 24.2 L618.5 16.4 L623.9 16.2 L629.2 10.4 L634.6 5.0 L640.0 18.1 L640 96 L0 96 Z"/><path d="M0.0 85.8 L5.4 83.9 L10.8 91.0 L16.1 89.9 L21.5 89.5 L26.9 80.4 L32.3 81.5 L37.6 76.5 L43.0 76.0 L48.4 74.9 L53.8 79.3 L59.2 80.7 L64.5 76.0 L69.9 77.3 L75.3 79.9 L80.7 78.4 L86.1 83.6 L91.4 80.3 L96.8 79.2 L102.2 74.2 L107.6 71.1 L112.9 62.4 L118.3 69.2 L123.7 68.5 L129.1 70.7 L134.5 77.1 L139.8 72.3 L145.2 75.9 L150.6 74.9 L156.0 68.5 L161.3 64.6 L166.7 68.3 L172.1 60.8 L177.5 56.5 L182.9 60.2 L188.2 55.9 L193.6 60.7 L199.0 64.4 L204.4 65.2 L209.7 70.9 L215.1 74.9 L220.5 73.4 L225.9 73.9 L231.3 65.9 L236.6 59.5 L242.0 58.9 L247.4 60.8 L252.8 63.0 L258.2 63.1 L263.5 71.5 L268.9 77.3 L274.3 79.4 L279.7 76.5 L285.0 74.0 L290.4 71.5 L295.8 64.5 L301.2 59.3 L306.6 61.0 L311.9 62.1 L317.3 63.0 L322.7 62.9 L328.1 68.8 L333.4 72.7 L338.8 72.4 L344.2 73.2 L349.6 65.7 L355.0 66.2 L360.3 54.1 L365.7 54.3 L371.1 52.0 L376.5 56.7 L381.8 63.0 L387.2 58.5 L392.6 63.4 L398.0 72.1 L403.4 76.5 L408.7 65.4 L414.1 60.5 L419.5 60.6 L424.9 46.9 L430.3 48.0 L435.6 46.4 L441.0 44.7 L446.4 50.0 L451.8 55.0 L457.1 54.1 L462.5 53.3 L467.9 56.2 L473.3 64.7 L478.7 47.5 L484.0 46.0 L489.4 44.6 L494.8 41.1 L500.2 38.5 L505.5 32.6 L510.9 38.2 L516.3 40.1 L521.7 47.8 L527.1 58.6 L532.4 48.1 L537.8 47.7 L543.2 38.3 L548.6 36.8 L553.9 35.8 L559.3 27.5 L564.7 24.1 L570.1 20.1 L575.5 25.4 L580.8 32.1 L586.2 37.3 L591.6 41.0 L597.0 42.0 L602.4 38.0 L607.7 25.9 L613.1 24.2 L618.5 16.4 L623.9 16.2 L629.2 10.4 L634.6 5.0 L640.0 18.1"/><line class="pwrule" x1="0" y1="0" x2="0" y2="96" opacity="0"/><circle class="pwdot" cx="0" cy="0" r="3.4" opacity="0"/><circle class="end" cx="640.0" cy="18.1" r="3"/><rect class="pwhit" x="0.0" y="0" width="2.7" height="96" fill="transparent" data-i="0" data-x="0.0" data-y="85.8" tabindex="0" role="button" aria-label="October 2016, 20.73 cents per kilowatthour"/><rect class="pwhit" x="2.7" y="0" width="5.4" height="96" fill="transparent" data-i="1" data-x="5.4" data-y="83.9" tabindex="-1" role="button" aria-label="November 2016, 20.93 cents per kilowatthour"/><rect class="pwhit" x="8.1" y="0" width="5.4" height="96" fill="transparent" data-i="2" data-x="10.8" data-y="91.0" tabindex="-1" role="button" aria-label="December 2016, 20.17 cents per kilowatthour"/><rect class="pwhit" x="13.4" y="0" width="5.4" height="96" fill="transparent" data-i="3" data-x="16.1" data-y="89.9" tabindex="-1" role="button" aria-label="January 2017, 20.29 cents per kilowatthour"/><rect class="pwhit" x="18.8" y="0" width="5.4" height="96" fill="transparent" data-i="4" data-x="21.5" data-y="89.5" tabindex="-1" role="button" aria-label="February 2017, 20.33 cents per kilowatthour"/><rect class="pwhit" x="24.2" y="0" width="5.4" height="96" fill="transparent" data-i="5" data-x="26.9" data-y="80.4" tabindex="-1" role="button" aria-label="March 2017, 21.31 cents per kilowatthour"/><rect class="pwhit" x="29.6" y="0" width="5.4" height="96" fill="transparent" data-i="6" data-x="32.3" data-y="81.5" tabindex="-1" role="button" aria-label="April 2017, 21.19 cents per kilowatthour"/><rect class="pwhit" x="35.0" y="0" width="5.4" height="96" fill="transparent" data-i="7" data-x="37.6" data-y="76.5" tabindex="-1" role="button" aria-label="May 2017, 21.73 cents per kilowatthour"/><rect class="pwhit" x="40.3" y="0" width="5.4" height="96" fill="transparent" data-i="8" data-x="43.0" data-y="76.0" tabindex="-1" role="button" aria-label="June 2017, 21.78 cents per kilowatthour"/><rect class="pwhit" x="45.7" y="0" width="5.4" height="96" fill="transparent" data-i="9" data-x="48.4" data-y="74.9" tabindex="-1" role="button" aria-label="July 2017, 21.90 cents per kilowatthour"/><rect class="pwhit" x="51.1" y="0" width="5.4" height="96" fill="transparent" data-i="10" data-x="53.8" data-y="79.3" tabindex="-1" role="button" aria-label="August 2017, 21.43 cents per kilowatthour"/><rect class="pwhit" x="56.5" y="0" width="5.4" height="96" fill="transparent" data-i="11" data-x="59.2" data-y="80.7" tabindex="-1" role="button" aria-label="September 2017, 21.28 cents per kilowatthour"/><rect class="pwhit" x="61.8" y="0" width="5.4" height="96" fill="transparent" data-i="12" data-x="64.5" data-y="76.0" tabindex="-1" role="button" aria-label="October 2017, 21.78 cents per kilowatthour"/><rect class="pwhit" x="67.2" y="0" width="5.4" height="96" fill="transparent" data-i="13" data-x="69.9" data-y="77.3" tabindex="-1" role="button" aria-label="November 2017, 21.64 cents per kilowatthour"/><rect class="pwhit" x="72.6" y="0" width="5.4" height="96" fill="transparent" data-i="14" data-x="75.3" data-y="79.9" tabindex="-1" role="button" aria-label="December 2017, 21.36 cents per kilowatthour"/><rect class="pwhit" x="78.0" y="0" width="5.4" height="96" fill="transparent" data-i="15" data-x="80.7" data-y="78.4" tabindex="-1" role="button" aria-label="January 2018, 21.52 cents per kilowatthour"/><rect class="pwhit" x="83.4" y="0" width="5.4" height="96" fill="transparent" data-i="16" data-x="86.1" data-y="83.6" tabindex="-1" role="button" aria-label="February 2018, 20.97 cents per kilowatthour"/><rect class="pwhit" x="88.7" y="0" width="5.4" height="96" fill="transparent" data-i="17" data-x="91.4" data-y="80.3" tabindex="-1" role="button" aria-label="March 2018, 21.32 cents per kilowatthour"/><rect class="pwhit" x="94.1" y="0" width="5.4" height="96" fill="transparent" data-i="18" data-x="96.8" data-y="79.2" tabindex="-1" role="button" aria-label="April 2018, 21.44 cents per kilowatthour"/><rect class="pwhit" x="99.5" y="0" width="5.4" height="96" fill="transparent" data-i="19" data-x="102.2" data-y="74.2" tabindex="-1" role="button" aria-label="May 2018, 21.98 cents per kilowatthour"/><rect class="pwhit" x="104.9" y="0" width="5.4" height="96" fill="transparent" data-i="20" data-x="107.6" data-y="71.1" tabindex="-1" role="button" aria-label="June 2018, 22.31 cents per kilowatthour"/><rect class="pwhit" x="110.3" y="0" width="5.4" height="96" fill="transparent" data-i="21" data-x="112.9" data-y="62.4" tabindex="-1" role="button" aria-label="July 2018, 23.24 cents per kilowatthour"/><rect class="pwhit" x="115.6" y="0" width="5.4" height="96" fill="transparent" data-i="22" data-x="118.3" data-y="69.2" tabindex="-1" role="button" aria-label="August 2018, 22.51 cents per kilowatthour"/><rect class="pwhit" x="121.0" y="0" width="5.4" height="96" fill="transparent" data-i="23" data-x="123.7" data-y="68.5" tabindex="-1" role="button" aria-label="September 2018, 22.59 cents per kilowatthour"/><rect class="pwhit" x="126.4" y="0" width="5.4" height="96" fill="transparent" data-i="24" data-x="129.1" data-y="70.7" tabindex="-1" role="button" aria-label="October 2018, 22.35 cents per kilowatthour"/><rect class="pwhit" x="131.8" y="0" width="5.4" height="96" fill="transparent" data-i="25" data-x="134.5" data-y="77.1" tabindex="-1" role="button" aria-label="November 2018, 21.66 cents per kilowatthour"/><rect class="pwhit" x="137.1" y="0" width="5.4" height="96" fill="transparent" data-i="26" data-x="139.8" data-y="72.3" tabindex="-1" role="button" aria-label="December 2018, 22.18 cents per kilowatthour"/><rect class="pwhit" x="142.5" y="0" width="5.4" height="96" fill="transparent" data-i="27" data-x="145.2" data-y="75.9" tabindex="-1" role="button" aria-label="January 2019, 21.79 cents per kilowatthour"/><rect class="pwhit" x="147.9" y="0" width="5.4" height="96" fill="transparent" data-i="28" data-x="150.6" data-y="74.9" tabindex="-1" role="button" aria-label="February 2019, 21.90 cents per kilowatthour"/><rect class="pwhit" x="153.3" y="0" width="5.4" height="96" fill="transparent" data-i="29" data-x="156.0" data-y="68.5" tabindex="-1" role="button" aria-label="March 2019, 22.59 cents per kilowatthour"/><rect class="pwhit" x="158.7" y="0" width="5.4" height="96" fill="transparent" data-i="30" data-x="161.3" data-y="64.6" tabindex="-1" role="button" aria-label="April 2019, 23.01 cents per kilowatthour"/><rect class="pwhit" x="164.0" y="0" width="5.4" height="96" fill="transparent" data-i="31" data-x="166.7" data-y="68.3" tabindex="-1" role="button" aria-label="May 2019, 22.61 cents per kilowatthour"/><rect class="pwhit" x="169.4" y="0" width="5.4" height="96" fill="transparent" data-i="32" data-x="172.1" data-y="60.8" tabindex="-1" role="button" aria-label="June 2019, 23.41 cents per kilowatthour"/><rect class="pwhit" x="174.8" y="0" width="5.4" height="96" fill="transparent" data-i="33" data-x="177.5" data-y="56.5" tabindex="-1" role="button" aria-label="July 2019, 23.88 cents per kilowatthour"/><rect class="pwhit" x="180.2" y="0" width="5.4" height="96" fill="transparent" data-i="34" data-x="182.9" data-y="60.2" tabindex="-1" role="button" aria-label="August 2019, 23.48 cents per kilowatthour"/><rect class="pwhit" x="185.5" y="0" width="5.4" height="96" fill="transparent" data-i="35" data-x="188.2" data-y="55.9" tabindex="-1" role="button" aria-label="September 2019, 23.94 cents per kilowatthour"/><rect class="pwhit" x="190.9" y="0" width="5.4" height="96" fill="transparent" data-i="36" data-x="193.6" data-y="60.7" tabindex="-1" role="button" aria-label="October 2019, 23.43 cents per kilowatthour"/><rect class="pwhit" x="196.3" y="0" width="5.4" height="96" fill="transparent" data-i="37" data-x="199.0" data-y="64.4" tabindex="-1" role="button" aria-label="November 2019, 23.03 cents per kilowatthour"/><rect class="pwhit" x="201.7" y="0" width="5.4" height="96" fill="transparent" data-i="38" data-x="204.4" data-y="65.2" tabindex="-1" role="button" aria-label="December 2019, 22.94 cents per kilowatthour"/><rect class="pwhit" x="207.1" y="0" width="5.4" height="96" fill="transparent" data-i="39" data-x="209.7" data-y="70.9" tabindex="-1" role="button" aria-label="January 2020, 22.33 cents per kilowatthour"/><rect class="pwhit" x="212.4" y="0" width="5.4" height="96" fill="transparent" data-i="40" data-x="215.1" data-y="74.9" tabindex="-1" role="button" aria-label="February 2020, 21.90 cents per kilowatthour"/><rect class="pwhit" x="217.8" y="0" width="5.4" height="96" fill="transparent" data-i="41" data-x="220.5" data-y="73.4" tabindex="-1" role="button" aria-label="March 2020, 22.06 cents per kilowatthour"/><rect class="pwhit" x="223.2" y="0" width="5.4" height="96" fill="transparent" data-i="42" data-x="225.9" data-y="73.9" tabindex="-1" role="button" aria-label="April 2020, 22.01 cents per kilowatthour"/><rect class="pwhit" x="228.6" y="0" width="5.4" height="96" fill="transparent" data-i="43" data-x="231.3" data-y="65.9" tabindex="-1" role="button" aria-label="May 2020, 22.87 cents per kilowatthour"/><rect class="pwhit" x="233.9" y="0" width="5.4" height="96" fill="transparent" data-i="44" data-x="236.6" data-y="59.5" tabindex="-1" role="button" aria-label="June 2020, 23.55 cents per kilowatthour"/><rect class="pwhit" x="239.3" y="0" width="5.4" height="96" fill="transparent" data-i="45" data-x="242.0" data-y="58.9" tabindex="-1" role="button" aria-label="July 2020, 23.62 cents per kilowatthour"/><rect class="pwhit" x="244.7" y="0" width="5.4" height="96" fill="transparent" data-i="46" data-x="247.4" data-y="60.8" tabindex="-1" role="button" aria-label="August 2020, 23.41 cents per kilowatthour"/><rect class="pwhit" x="250.1" y="0" width="5.4" height="96" fill="transparent" data-i="47" data-x="252.8" data-y="63.0" tabindex="-1" role="button" aria-label="September 2020, 23.18 cents per kilowatthour"/><rect class="pwhit" x="255.5" y="0" width="5.4" height="96" fill="transparent" data-i="48" data-x="258.2" data-y="63.1" tabindex="-1" role="button" aria-label="October 2020, 23.17 cents per kilowatthour"/><rect class="pwhit" x="260.8" y="0" width="5.4" height="96" fill="transparent" data-i="49" data-x="263.5" data-y="71.5" tabindex="-1" role="button" aria-label="November 2020, 22.26 cents per kilowatthour"/><rect class="pwhit" x="266.2" y="0" width="5.4" height="96" fill="transparent" data-i="50" data-x="268.9" data-y="77.3" tabindex="-1" role="button" aria-label="December 2020, 21.64 cents per kilowatthour"/><rect class="pwhit" x="271.6" y="0" width="5.4" height="96" fill="transparent" data-i="51" data-x="274.3" data-y="79.4" tabindex="-1" role="button" aria-label="January 2021, 21.42 cents per kilowatthour"/><rect class="pwhit" x="277.0" y="0" width="5.4" height="96" fill="transparent" data-i="52" data-x="279.7" data-y="76.5" tabindex="-1" role="button" aria-label="February 2021, 21.73 cents per kilowatthour"/><rect class="pwhit" x="282.4" y="0" width="5.4" height="96" fill="transparent" data-i="53" data-x="285.0" data-y="74.0" tabindex="-1" role="button" aria-label="March 2021, 22.00 cents per kilowatthour"/><rect class="pwhit" x="287.7" y="0" width="5.4" height="96" fill="transparent" data-i="54" data-x="290.4" data-y="71.5" tabindex="-1" role="button" aria-label="April 2021, 22.27 cents per kilowatthour"/><rect class="pwhit" x="293.1" y="0" width="5.4" height="96" fill="transparent" data-i="55" data-x="295.8" data-y="64.5" tabindex="-1" role="button" aria-label="May 2021, 23.02 cents per kilowatthour"/><rect class="pwhit" x="298.5" y="0" width="5.4" height="96" fill="transparent" data-i="56" data-x="301.2" data-y="59.3" tabindex="-1" role="button" aria-label="June 2021, 23.58 cents per kilowatthour"/><rect class="pwhit" x="303.9" y="0" width="5.4" height="96" fill="transparent" data-i="57" data-x="306.6" data-y="61.0" tabindex="-1" role="button" aria-label="July 2021, 23.39 cents per kilowatthour"/><rect class="pwhit" x="309.2" y="0" width="5.4" height="96" fill="transparent" data-i="58" data-x="311.9" data-y="62.1" tabindex="-1" role="button" aria-label="August 2021, 23.27 cents per kilowatthour"/><rect class="pwhit" x="314.6" y="0" width="5.4" height="96" fill="transparent" data-i="59" data-x="317.3" data-y="63.0" tabindex="-1" role="button" aria-label="September 2021, 23.18 cents per kilowatthour"/><rect class="pwhit" x="320.0" y="0" width="5.4" height="96" fill="transparent" data-i="60" data-x="322.7" data-y="62.9" tabindex="-1" role="button" aria-label="October 2021, 23.19 cents per kilowatthour"/><rect class="pwhit" x="325.4" y="0" width="5.4" height="96" fill="transparent" data-i="61" data-x="328.1" data-y="68.8" tabindex="-1" role="button" aria-label="November 2021, 22.56 cents per kilowatthour"/><rect class="pwhit" x="330.8" y="0" width="5.4" height="96" fill="transparent" data-i="62" data-x="333.4" data-y="72.7" tabindex="-1" role="button" aria-label="December 2021, 22.14 cents per kilowatthour"/><rect class="pwhit" x="336.1" y="0" width="5.4" height="96" fill="transparent" data-i="63" data-x="338.8" data-y="72.4" tabindex="-1" role="button" aria-label="January 2022, 22.17 cents per kilowatthour"/><rect class="pwhit" x="341.5" y="0" width="5.4" height="96" fill="transparent" data-i="64" data-x="344.2" data-y="73.2" tabindex="-1" role="button" aria-label="February 2022, 22.08 cents per kilowatthour"/><rect class="pwhit" x="346.9" y="0" width="5.4" height="96" fill="transparent" data-i="65" data-x="349.6" data-y="65.7" tabindex="-1" role="button" aria-label="March 2022, 22.89 cents per kilowatthour"/><rect class="pwhit" x="352.3" y="0" width="5.4" height="96" fill="transparent" data-i="66" data-x="355.0" data-y="66.2" tabindex="-1" role="button" aria-label="April 2022, 22.83 cents per kilowatthour"/><rect class="pwhit" x="357.6" y="0" width="5.4" height="96" fill="transparent" data-i="67" data-x="360.3" data-y="54.1" tabindex="-1" role="button" aria-label="May 2022, 24.13 cents per kilowatthour"/><rect class="pwhit" x="363.0" y="0" width="5.4" height="96" fill="transparent" data-i="68" data-x="365.7" data-y="54.3" tabindex="-1" role="button" aria-label="June 2022, 24.11 cents per kilowatthour"/><rect class="pwhit" x="368.4" y="0" width="5.4" height="96" fill="transparent" data-i="69" data-x="371.1" data-y="52.0" tabindex="-1" role="button" aria-label="July 2022, 24.36 cents per kilowatthour"/><rect class="pwhit" x="373.8" y="0" width="5.4" height="96" fill="transparent" data-i="70" data-x="376.5" data-y="56.7" tabindex="-1" role="button" aria-label="August 2022, 23.86 cents per kilowatthour"/><rect class="pwhit" x="379.2" y="0" width="5.4" height="96" fill="transparent" data-i="71" data-x="381.8" data-y="63.0" tabindex="-1" role="button" aria-label="September 2022, 23.18 cents per kilowatthour"/><rect class="pwhit" x="384.5" y="0" width="5.4" height="96" fill="transparent" data-i="72" data-x="387.2" data-y="58.5" tabindex="-1" role="button" aria-label="October 2022, 23.66 cents per kilowatthour"/><rect class="pwhit" x="389.9" y="0" width="5.4" height="96" fill="transparent" data-i="73" data-x="392.6" data-y="63.4" tabindex="-1" role="button" aria-label="November 2022, 23.14 cents per kilowatthour"/><rect class="pwhit" x="395.3" y="0" width="5.4" height="96" fill="transparent" data-i="74" data-x="398.0" data-y="72.1" tabindex="-1" role="button" aria-label="December 2022, 22.20 cents per kilowatthour"/><rect class="pwhit" x="400.7" y="0" width="5.4" height="96" fill="transparent" data-i="75" data-x="403.4" data-y="76.5" tabindex="-1" role="button" aria-label="January 2023, 21.73 cents per kilowatthour"/><rect class="pwhit" x="406.1" y="0" width="5.4" height="96" fill="transparent" data-i="76" data-x="408.7" data-y="65.4" tabindex="-1" role="button" aria-label="February 2023, 22.92 cents per kilowatthour"/><rect class="pwhit" x="411.4" y="0" width="5.4" height="96" fill="transparent" data-i="77" data-x="414.1" data-y="60.5" tabindex="-1" role="button" aria-label="March 2023, 23.45 cents per kilowatthour"/><rect class="pwhit" x="416.8" y="0" width="5.4" height="96" fill="transparent" data-i="78" data-x="419.5" data-y="60.6" tabindex="-1" role="button" aria-label="April 2023, 23.44 cents per kilowatthour"/><rect class="pwhit" x="422.2" y="0" width="5.4" height="96" fill="transparent" data-i="79" data-x="424.9" data-y="46.9" tabindex="-1" role="button" aria-label="May 2023, 24.91 cents per kilowatthour"/><rect class="pwhit" x="427.6" y="0" width="5.4" height="96" fill="transparent" data-i="80" data-x="430.3" data-y="48.0" tabindex="-1" role="button" aria-label="June 2023, 24.79 cents per kilowatthour"/><rect class="pwhit" x="432.9" y="0" width="5.4" height="96" fill="transparent" data-i="81" data-x="435.6" data-y="46.4" tabindex="-1" role="button" aria-label="July 2023, 24.96 cents per kilowatthour"/><rect class="pwhit" x="438.3" y="0" width="5.4" height="96" fill="transparent" data-i="82" data-x="441.0" data-y="44.7" tabindex="-1" role="button" aria-label="August 2023, 25.14 cents per kilowatthour"/><rect class="pwhit" x="443.7" y="0" width="5.4" height="96" fill="transparent" data-i="83" data-x="446.4" data-y="50.0" tabindex="-1" role="button" aria-label="September 2023, 24.57 cents per kilowatthour"/><rect class="pwhit" x="449.1" y="0" width="5.4" height="96" fill="transparent" data-i="84" data-x="451.8" data-y="55.0" tabindex="-1" role="button" aria-label="October 2023, 24.04 cents per kilowatthour"/><rect class="pwhit" x="454.5" y="0" width="5.4" height="96" fill="transparent" data-i="85" data-x="457.1" data-y="54.1" tabindex="-1" role="button" aria-label="November 2023, 24.13 cents per kilowatthour"/><rect class="pwhit" x="459.8" y="0" width="5.4" height="96" fill="transparent" data-i="86" data-x="462.5" data-y="53.3" tabindex="-1" role="button" aria-label="December 2023, 24.22 cents per kilowatthour"/><rect class="pwhit" x="465.2" y="0" width="5.4" height="96" fill="transparent" data-i="87" data-x="467.9" data-y="56.2" tabindex="-1" role="button" aria-label="January 2024, 23.91 cents per kilowatthour"/><rect class="pwhit" x="470.6" y="0" width="5.4" height="96" fill="transparent" data-i="88" data-x="473.3" data-y="64.7" tabindex="-1" role="button" aria-label="February 2024, 23.00 cents per kilowatthour"/><rect class="pwhit" x="476.0" y="0" width="5.4" height="96" fill="transparent" data-i="89" data-x="478.7" data-y="47.5" tabindex="-1" role="button" aria-label="March 2024, 24.84 cents per kilowatthour"/><rect class="pwhit" x="481.3" y="0" width="5.4" height="96" fill="transparent" data-i="90" data-x="484.0" data-y="46.0" tabindex="-1" role="button" aria-label="April 2024, 25.01 cents per kilowatthour"/><rect class="pwhit" x="486.7" y="0" width="5.4" height="96" fill="transparent" data-i="91" data-x="489.4" data-y="44.6" tabindex="-1" role="button" aria-label="May 2024, 25.15 cents per kilowatthour"/><rect class="pwhit" x="492.1" y="0" width="5.4" height="96" fill="transparent" data-i="92" data-x="494.8" data-y="41.1" tabindex="-1" role="button" aria-label="June 2024, 25.53 cents per kilowatthour"/><rect class="pwhit" x="497.5" y="0" width="5.4" height="96" fill="transparent" data-i="93" data-x="500.2" data-y="38.5" tabindex="-1" role="button" aria-label="July 2024, 25.81 cents per kilowatthour"/><rect class="pwhit" x="502.9" y="0" width="5.4" height="96" fill="transparent" data-i="94" data-x="505.5" data-y="32.6" tabindex="-1" role="button" aria-label="August 2024, 26.44 cents per kilowatthour"/><rect class="pwhit" x="508.2" y="0" width="5.4" height="96" fill="transparent" data-i="95" data-x="510.9" data-y="38.2" tabindex="-1" role="button" aria-label="September 2024, 25.84 cents per kilowatthour"/><rect class="pwhit" x="513.6" y="0" width="5.4" height="96" fill="transparent" data-i="96" data-x="516.3" data-y="40.1" tabindex="-1" role="button" aria-label="October 2024, 25.64 cents per kilowatthour"/><rect class="pwhit" x="519.0" y="0" width="5.4" height="96" fill="transparent" data-i="97" data-x="521.7" data-y="47.8" tabindex="-1" role="button" aria-label="November 2024, 24.81 cents per kilowatthour"/><rect class="pwhit" x="524.4" y="0" width="5.4" height="96" fill="transparent" data-i="98" data-x="527.1" data-y="58.6" tabindex="-1" role="button" aria-label="December 2024, 23.65 cents per kilowatthour"/><rect class="pwhit" x="529.7" y="0" width="5.4" height="96" fill="transparent" data-i="99" data-x="532.4" data-y="48.1" tabindex="-1" role="button" aria-label="January 2025, 24.78 cents per kilowatthour"/><rect class="pwhit" x="535.1" y="0" width="5.4" height="96" fill="transparent" data-i="100" data-x="537.8" data-y="47.7" tabindex="-1" role="button" aria-label="February 2025, 24.82 cents per kilowatthour"/><rect class="pwhit" x="540.5" y="0" width="5.4" height="96" fill="transparent" data-i="101" data-x="543.2" data-y="38.3" tabindex="-1" role="button" aria-label="March 2025, 25.83 cents per kilowatthour"/><rect class="pwhit" x="545.9" y="0" width="5.4" height="96" fill="transparent" data-i="102" data-x="548.6" data-y="36.8" tabindex="-1" role="button" aria-label="April 2025, 25.99 cents per kilowatthour"/><rect class="pwhit" x="551.3" y="0" width="5.4" height="96" fill="transparent" data-i="103" data-x="553.9" data-y="35.8" tabindex="-1" role="button" aria-label="May 2025, 26.10 cents per kilowatthour"/><rect class="pwhit" x="556.6" y="0" width="5.4" height="96" fill="transparent" data-i="104" data-x="559.3" data-y="27.5" tabindex="-1" role="button" aria-label="June 2025, 26.99 cents per kilowatthour"/><rect class="pwhit" x="562.0" y="0" width="5.4" height="96" fill="transparent" data-i="105" data-x="564.7" data-y="24.1" tabindex="-1" role="button" aria-label="July 2025, 27.36 cents per kilowatthour"/><rect class="pwhit" x="567.4" y="0" width="5.4" height="96" fill="transparent" data-i="106" data-x="570.1" data-y="20.1" tabindex="-1" role="button" aria-label="August 2025, 27.79 cents per kilowatthour"/><rect class="pwhit" x="572.8" y="0" width="5.4" height="96" fill="transparent" data-i="107" data-x="575.5" data-y="25.4" tabindex="-1" role="button" aria-label="September 2025, 27.22 cents per kilowatthour"/><rect class="pwhit" x="578.2" y="0" width="5.4" height="96" fill="transparent" data-i="108" data-x="580.8" data-y="32.1" tabindex="-1" role="button" aria-label="October 2025, 26.50 cents per kilowatthour"/><rect class="pwhit" x="583.5" y="0" width="5.4" height="96" fill="transparent" data-i="109" data-x="586.2" data-y="37.3" tabindex="-1" role="button" aria-label="November 2025, 25.94 cents per kilowatthour"/><rect class="pwhit" x="588.9" y="0" width="5.4" height="96" fill="transparent" data-i="110" data-x="591.6" data-y="41.0" tabindex="-1" role="button" aria-label="December 2025, 25.54 cents per kilowatthour"/><rect class="pwhit" x="594.3" y="0" width="5.4" height="96" fill="transparent" data-i="111" data-x="597.0" data-y="42.0" tabindex="-1" role="button" aria-label="January 2026, 25.44 cents per kilowatthour"/><rect class="pwhit" x="599.7" y="0" width="5.4" height="96" fill="transparent" data-i="112" data-x="602.4" data-y="38.0" tabindex="-1" role="button" aria-label="February 2026, 25.86 cents per kilowatthour"/><rect class="pwhit" x="605.0" y="0" width="5.4" height="96" fill="transparent" data-i="113" data-x="607.7" data-y="25.9" tabindex="-1" role="button" aria-label="March 2026, 27.16 cents per kilowatthour"/><rect class="pwhit" x="610.4" y="0" width="5.4" height="96" fill="transparent" data-i="114" data-x="613.1" data-y="24.2" tabindex="-1" role="button" aria-label="April 2026, 27.35 cents per kilowatthour"/><rect class="pwhit" x="615.8" y="0" width="5.4" height="96" fill="transparent" data-i="115" data-x="618.5" data-y="16.4" tabindex="-1" role="button" aria-label="May 2026, 28.19 cents per kilowatthour"/><rect class="pwhit" x="621.2" y="0" width="5.4" height="96" fill="transparent" data-i="116" data-x="623.9" data-y="16.2" tabindex="-1" role="button" aria-label="June 2026, 28.21 cents per kilowatthour"/><rect class="pwhit" x="626.6" y="0" width="5.4" height="96" fill="transparent" data-i="117" data-x="629.2" data-y="10.4" tabindex="-1" role="button" aria-label="July 2026, 28.83 cents per kilowatthour"/><rect class="pwhit" x="631.9" y="0" width="5.4" height="96" fill="transparent" data-i="118" data-x="634.6" data-y="5.0" tabindex="-1" role="button" aria-label="August 2026, 29.41 cents per kilowatthour"/><rect class="pwhit" x="637.3" y="0" width="2.7" height="96" fill="transparent" data-i="119" data-x="640.0" data-y="18.1" tabindex="-1" role="button" aria-label="September 2026, 28.00 cents per kilowatthour"/></svg></div>
+<div class="pwaxis"><span>October 2016</span><span>September 2026</span></div>
+</div>
+<p class="pwnote" data-reveal>EIA's latest household reading is
+September 2026. The chart shows monthly prices since October 2016.
+<span class="pwtouch">Drag a finger along it to inspect a month.</span><span class="pwpoint">Point
+along it or use Tab and arrow keys to inspect a month.</span> These are observed prices
+only; the data doesn't explain why they changed.</p>
+<h3 class="pwh3" data-reveal>What each utility charged in 2025</h3>
+<p class="pwnote" data-reveal>These 10 utilities
+reported annual household prices and the boroughs they serve. Each price divides
+annual revenue by electricity sold, giving an average billed price, not a tariff.
+Your own utility bill is the authority on your rate.</p>
+<div class="pwu" data-reveal><table>
+<thead><tr><th>Utility and the boroughs it serves</th><th class="n hh">Households</th>
+<th class="n">Cents per kilowatthour</th></tr></thead>
+<tbody><tr><td class="u">Chugach Electric Assn Inc<div class="a">Anchorage, Kenai Peninsula</div></td><td class="n hh">97,742</td><td class="n barcell"><span class="p">22.97</span><span class="bar" style="width:35%"></span></td></tr><tr><td class="u">Matanuska Electric Assn Inc<div class="a">Anchorage, Matanuska Susitna</div></td><td class="n hh">65,371</td><td class="n barcell"><span class="p">24.54</span><span class="bar" style="width:37%"></span></td></tr><tr><td class="u">Golden Valley Elec Assn Inc<div class="a">Denali, Fairbanks North Star, Southeast Fairbanks, Yukon Koyukuk</div></td><td class="n hh">40,931</td><td class="n barcell"><span class="p">31.47</span><span class="bar" style="width:48%"></span></td></tr><tr><td class="u">Homer Electric Assn Inc<div class="a">Kenai Peninsula</div></td><td class="n hh">30,143</td><td class="n barcell"><span class="p">31.51</span><span class="bar" style="width:48%"></span></td></tr><tr><td class="u">Alaska Electric Light &amp; Power Co.<div class="a">Juneau</div></td><td class="n hh">15,516</td><td class="n barcell"><span class="p">13.73</span><span class="bar" style="width:21%"></span></td></tr><tr><td class="u">Alaska Village Elec Coop, Inc<div class="a">Bethel, Dillingham, Kodiak Island, Kusilvak, Nome, Northwest Arctic, Yakutat, Yukon Koyukuk</div></td><td class="n hh">7,853</td><td class="n barcell"><span class="p">65.93</span><span class="bar" style="width:100%"></span></td></tr><tr><td class="u">Ketchikan Public Utilities<div class="a">Ketchikan Gateway</div></td><td class="n hh">6,608</td><td class="n barcell"><span class="p">13.88</span><span class="bar" style="width:21%"></span></td></tr><tr><td class="u">Alaska Power and Telephone Co<div class="a">Haines, Prince of Wales Ketchikan, Skagway Hoonah Angoon, Yukon Koyukuk</div></td><td class="n hh">5,798</td><td class="n barcell"><span class="p">41.78</span><span class="bar" style="width:63%"></span></td></tr><tr><td class="u">Kodiak Electric Assn Inc<div class="a">Kodiak Island</div></td><td class="n hh">4,676</td><td class="n barcell"><span class="p">19.47</span><span class="bar" style="width:30%"></span></td></tr><tr><td class="u">Kotzebue Electric Assn Inc<div class="a">Northwest Arctic</div></td><td class="n hh">1,217</td><td class="n barcell"><span class="p">52.23</span><span class="bar" style="width:79%"></span></td></tr></tbody></table></div>
+<p class="pwnote" data-reveal>A household paid 13.73 cents
+on Alaska Electric Light &amp; Power Co. and 65.93 cents on
+Alaska Village Elec Coop, Inc. That spread is the reason the single state figure above answers almost
+nobody, and it is why this page shows both.</p>
+<p class="pwnote" data-reveal>The decisions behind Alaska's grid are tracked on
+<a class="proselink" href="../docket/">the Alaska AI Docket</a>.</p>
+
+<h2 data-reveal>How to cite it</h2>
+<p class="prose" data-reveal>The whole series is one JSON document at
+<a class="proselink" href="../gas-watch.json">/gas-watch.json</a>, licensed
+CC BY 4.0
+(<a class="proselink" href="https://creativecommons.org/licenses/by/4.0/">license text</a>). It carries
+the schema version, the model block with its full history, and one object per
+day with the provenance of every external fetch behind it. Storage is measured,
+demand is modeled, and each record says which is which. Version
+1.1. The related tracked decision is
+<a class="proselink" href="../docket/enstar-cook-inlet-gas-storage/">Enstar's
+Cook Inlet gas storage plan</a>.</p>
+<div class="ctarow" data-reveal>
+  <a class="cta ghost" href="../gas-watch.json">GET THE RAW DATA</a>
+</div>
+</main>
+<footer>
+<div class="foot-grid">
+  <div class="foot-brand"><svg class="akmark" viewBox="0 0 100 100" aria-hidden="true"><path d="M58.4,18.5 L60.3,28.2 L62.3,38.0 L64.2,47.8 L66.2,57.6 L68.4,57.7 L70.1,57.9 L73.1,59.8 L75.4,61.2 L76.7,58.9 L78.7,57.3 L79.6,58.6 L81.0,59.2 L82.5,60.3 L85.4,62.8 L89.7,66.9 L90.7,67.5 L93.9,68.4 L95.0,69.5 L95.3,70.4 L96.0,71.7 L95.9,72.7 L95.4,73.7 L95.1,73.7 L95.0,74.0 L94.5,73.7 L94.5,72.9 L95.0,71.7 L94.4,72.7 L93.9,72.4 L94.1,72.1 L93.2,70.3 L92.5,69.8 L92.4,69.4 L91.4,70.1 L91.0,70.7 L91.4,71.4 L91.3,71.9 L90.3,71.5 L90.5,70.8 L90.4,69.5 L90.5,69.2 L89.4,68.5 L88.4,68.1 L88.5,67.2 L87.9,67.5 L87.1,66.9 L87.2,66.4 L86.5,66.7 L86.3,66.4 L85.7,66.6 L85.5,66.1 L86.1,65.7 L85.6,65.4 L85.1,65.0 L84.6,64.5 L85.9,64.7 L85.7,64.5 L84.8,63.5 L84.4,63.6 L84.0,63.8 L84.1,63.3 L83.9,62.7 L83.5,63.4 L83.1,63.1 L83.0,62.6 L82.9,62.0 L82.9,61.4 L82.7,62.4 L81.8,62.4 L81.3,62.4 L80.4,61.3 L80.3,60.8 L79.9,60.6 L79.1,59.3 L78.7,59.2 L79.2,59.7 L78.7,59.5 L79.3,60.4 L80.1,61.7 L80.8,62.9 L80.2,63.2 L79.8,62.9 L78.7,62.8 L78.8,62.2 L78.0,61.5 L78.2,61.1 L77.7,60.7 L77.8,61.0 L77.6,61.8 L76.9,61.1 L76.2,61.3 L76.1,61.4 L76.2,61.6 L76.7,61.7 L76.9,61.8 L77.1,62.1 L77.5,62.1 L77.6,62.5 L77.7,62.2 L78.1,62.7 L78.4,62.9 L77.9,63.3 L77.5,63.6 L77.8,63.5 L77.5,63.7 L77.4,64.3 L77.1,64.0 L76.7,63.7 L75.7,63.6 L75.1,63.0 L74.2,62.7 L72.8,61.6 L72.6,61.2 L71.3,61.1 L70.6,60.8 L70.4,60.7 L69.5,60.2 L69.7,59.4 L69.7,58.4 L70.3,59.7 L70.3,59.3 L70.9,58.9 L69.6,58.2 L68.8,59.4 L65.5,59.6 L65.9,59.2 L65.4,58.8 L63.5,59.2 L60.1,59.9 L59.5,59.4 L58.6,59.3 L58.2,59.0 L58.0,58.8 L58.0,58.3 L58.1,57.8 L58.4,57.2 L57.7,58.1 L56.7,58.7 L56.2,58.0 L55.8,57.8 L55.7,57.6 L55.3,57.6 L55.4,57.3 L54.9,57.6 L54.2,57.8 L54.5,57.6 L55.0,57.1 L54.3,57.2 L54.0,57.1 L54.0,56.7 L54.8,56.1 L53.6,56.7 L53.2,56.7 L52.9,56.7 L52.7,57.1 L52.5,56.7 L52.3,56.4 L52.1,56.5 L52.0,56.9 L51.9,57.2 L51.8,57.4 L51.2,57.1 L51.4,56.4 L51.7,55.6 L51.0,56.5 L50.5,56.8 L50.9,56.9 L50.7,57.5 L50.2,57.7 L49.9,58.3 L50.4,57.9 L50.5,58.1 L50.9,57.9 L50.8,58.8 L50.1,59.3 L50.7,59.1 L51.0,58.9 L51.3,58.5 L51.5,59.0 L51.3,59.3 L51.0,59.7 L50.8,60.1 L51.2,60.1 L51.4,60.2 L50.7,61.1 L50.5,61.3 L50.0,61.4 L49.3,61.0 L49.0,61.8 L48.7,60.9 L48.6,61.6 L48.4,62.3 L48.3,62.3 L48.0,61.9 L48.0,62.8 L47.5,62.5 L47.2,62.8 L47.1,63.4 L46.7,63.6 L46.9,63.0 L46.5,63.7 L46.2,63.8 L45.6,64.4 L45.3,64.6 L45.1,64.7 L44.6,64.8 L44.2,65.1 L43.5,64.8 L43.6,64.0 L44.5,63.5 L45.0,63.0 L44.3,63.1 L43.5,62.2 L44.6,59.9 L44.6,58.3 L47.1,57.5 L49.1,57.6 L47.3,56.7 L47.5,55.7 L47.5,55.3 L46.4,56.0 L45.8,55.9 L44.7,57.0 L43.5,57.9 L43.0,58.7 L42.4,59.8 L41.8,60.7 L41.1,60.3 L41.2,60.7 L41.9,61.3 L41.4,62.1 L40.6,62.4 L40.7,63.1 L40.3,63.2 L40.1,62.8 L39.7,63.0 L39.2,63.6 L39.0,64.2 L39.0,64.4 L38.4,65.2 L38.5,65.6 L39.6,65.7 L40.3,66.2 L40.5,66.5 L39.7,67.5 L39.0,68.0 L38.7,68.4 L38.5,68.8 L38.2,69.1 L38.4,69.1 L38.1,69.6 L37.9,69.5 L37.5,70.1 L37.1,70.2 L36.1,70.9 L35.9,71.4 L35.2,71.3 L34.9,72.0 L34.4,72.1 L34.0,72.6 L33.0,73.2 L33.3,73.5 L33.1,74.1 L33.0,74.5 L32.4,74.3 L32.1,74.6 L31.7,75.1 L30.9,74.9 L30.9,75.3 L30.5,75.6 L30.2,75.9 L29.4,76.0 L29.8,76.3 L29.1,76.5 L28.2,76.9 L28.3,77.0 L28.9,77.3 L28.5,77.6 L28.9,77.7 L28.4,77.7 L28.2,78.1 L28.1,78.3 L28.0,78.1 L28.2,77.7 L27.7,77.8 L27.8,78.5 L27.6,78.4 L26.9,78.7 L26.7,78.7 L25.9,79.2 L25.7,79.1 L25.5,79.7 L25.2,79.9 L25.1,79.7 L24.9,78.9 L24.5,79.1 L24.2,79.5 L23.4,79.6 L23.2,80.3 L22.7,80.1 L22.2,80.0 L20.8,80.0 L21.3,79.7 L20.3,79.9 L19.6,81.1 L19.4,81.3 L19.1,81.3 L18.5,81.6 L18.4,81.3 L17.7,80.8 L17.8,81.2 L17.8,81.5 L17.0,81.8 L16.7,81.1 L16.4,81.2 L16.4,82.1 L16.1,81.9 L16.2,81.2 L16.8,80.9 L17.7,80.4 L18.3,80.1 L19.3,78.8 L21.3,78.0 L22.3,78.0 L22.3,78.5 L22.8,79.3 L22.6,78.5 L23.5,78.9 L23.8,78.7 L23.5,77.6 L25.9,75.7 L27.1,74.9 L27.3,74.8 L28.0,74.9 L29.5,72.7 L30.4,71.9 L31.1,72.0 L30.6,72.2 L30.6,71.6 L30.7,69.9 L31.7,69.3 L30.9,68.5 L32.1,67.0 L32.6,65.9 L32.5,65.8 L31.0,66.8 L28.8,66.4 L29.1,65.7 L29.9,65.9 L30.0,65.8 L29.0,64.9 L28.9,65.7 L28.4,65.7 L28.1,66.7 L28.1,66.5 L28.3,67.7 L27.6,68.0 L26.7,66.2 L26.3,65.7 L26.1,66.3 L25.5,65.9 L25.1,65.8 L25.2,65.3 L24.2,65.5 L23.1,66.0 L22.8,66.1 L22.1,66.7 L21.7,66.5 L20.8,66.4 L21.4,66.4 L21.8,65.9 L21.7,64.9 L21.9,64.9 L22.3,64.4 L21.4,63.9 L21.6,63.3 L22.2,62.9 L21.5,60.6 L21.6,59.7 L21.4,59.5 L21.5,60.0 L21.2,59.5 L21.7,58.3 L22.4,57.6 L21.7,57.9 L21.2,58.8 L20.8,59.0 L20.6,59.4 L20.7,60.6 L17.3,60.2 L16.8,59.4 L16.4,58.6 L15.8,57.8 L15.2,57.4 L16.0,56.8 L16.4,55.9 L17.0,56.4 L17.6,56.9 L17.3,57.3 L17.9,57.1 L18.5,57.3 L19.3,57.0 L19.1,56.3 L18.5,56.2 L17.0,55.9 L16.0,55.8 L16.8,55.1 L16.0,54.9 L16.1,54.7 L16.1,54.1 L16.5,53.6 L17.1,53.3 L17.1,53.0 L16.4,53.5 L16.0,53.9 L15.7,54.3 L15.1,54.7 L15.2,54.1 L15.1,53.2 L14.4,53.0 L14.5,52.4 L14.9,52.1 L15.6,51.5 L16.3,49.8 L17.6,49.2 L17.8,49.8 L18.0,49.3 L17.7,48.9 L17.8,48.2 L17.9,48.0 L18.3,47.0 L19.0,47.2 L19.0,46.3 L20.4,46.9 L20.5,47.0 L21.8,47.0 L23.1,45.8 L23.6,45.8 L24.6,46.0 L26.0,45.1 L25.6,42.2 L25.0,42.0 L25.4,41.5 L26.5,40.8 L26.2,39.8 L25.6,40.2 L25.1,40.5 L24.7,40.4 L23.9,40.7 L23.0,41.7 L22.7,41.3 L22.2,40.8 L22.3,41.2 L21.7,41.0 L18.9,40.8 L18.9,40.9 L16.3,39.0 L16.3,38.3 L15.8,37.0 L16.1,37.5 L16.6,37.1 L17.1,36.9 L15.9,36.3 L14.1,34.8 L14.5,34.6 L15.3,34.5 L15.9,34.3 L16.7,33.9 L18.0,33.4 L18.6,32.9 L20.0,32.6 L22.5,32.3 L22.0,33.0 L21.5,33.7 L21.9,34.1 L23.7,34.5 L24.1,34.8 L24.7,34.8 L25.3,35.2 L25.7,34.4 L26.5,34.3 L26.6,34.7 L26.7,34.1 L25.3,33.6 L25.3,33.7 L24.6,31.9 L24.5,31.1 L25.0,31.0 L25.5,32.9 L26.9,33.3 L28.2,32.8 L27.8,32.9 L26.6,32.8 L25.9,32.6 L25.9,31.3 L26.1,30.9 L25.1,30.7 L24.7,30.7 L24.9,30.2 L24.0,30.6 L22.7,29.0 L21.4,26.7 L18.6,24.0 L19.3,23.9 L19.7,23.1 L19.9,22.0 L23.7,21.9 L25.0,20.5 L25.2,19.8 L25.4,19.2 L26.3,18.2 L26.8,17.5 L27.4,17.1 L27.3,17.5 L27.5,17.4 L28.6,17.2 L29.9,16.1 L30.3,16.3 L30.1,16.9 L30.2,17.3 L30.3,17.5 L30.3,16.7 L31.1,16.5 L30.6,16.5 L30.1,16.0 L30.9,15.2 L31.1,15.4 L31.3,15.5 L33.4,15.2 L35.5,13.1 L35.7,13.6 L36.2,13.8 L36.5,14.6 L36.0,14.9 L36.1,15.4 L36.1,15.5 L36.5,15.3 L37.0,14.6 L37.3,14.4 L37.4,14.6 L37.6,14.4 L38.0,15.0 L38.1,15.5 L39.0,15.2 L40.3,15.1 L40.6,15.3 L41.2,15.8 L41.7,16.5 L41.1,16.6 L42.2,17.1 L43.3,17.0 L43.9,16.7 L44.4,17.0 L45.7,16.7 L46.7,17.0 L47.6,17.3 L48.0,17.4 L49.0,17.8 L51.0,17.7 L51.7,18.0 L53.1,17.8 L53.6,17.8 L53.9,17.5 L54.6,17.3 L55.1,17.3 L55.8,17.6 L56.1,17.8 L56.9,18.2 L58.0,18.5 Z M43.1,71.8 L42.5,72.6 L42.3,72.6 L42.0,72.5 L41.5,72.3 L41.1,72.6 L42.0,73.0 L41.5,73.1 L40.8,73.1 L40.7,73.6 L40.2,73.9 L40.0,74.1 L39.7,74.5 L39.7,74.8 L39.4,75.2 L38.6,75.6 L39.4,74.6 L39.0,74.5 L39.3,73.9 L38.7,74.3 L37.8,74.2 L38.5,74.6 L38.2,75.0 L38.1,74.9 L37.6,73.7 L37.1,73.3 L37.3,72.9 L37.7,72.1 L38.3,71.7 L39.1,72.8 L39.3,72.8 L39.5,72.2 L39.6,71.6 L39.5,70.7 L40.0,71.7 L40.3,71.4 L40.1,71.0 L40.7,71.1 L40.9,70.7 L41.1,70.5 L41.4,71.1 L41.7,70.9 L42.1,70.5 L42.4,70.9 L42.3,71.4 L42.5,71.9 Z M92.2,74.9 L92.3,75.5 L91.7,75.3 L91.5,75.1 L91.1,74.9 L91.0,74.8 L90.8,74.6 L90.6,74.6 L90.4,74.5 L90.2,74.0 L89.6,73.9 L89.3,73.9 L88.6,73.9 L88.7,73.6 L88.8,73.4 L88.7,72.6 L87.8,72.7 L87.9,72.3 L88.0,71.5 L87.7,71.2 L86.6,70.6 L86.5,70.1 L87.2,69.9 L87.8,70.0 L87.9,70.4 L88.3,70.6 L88.8,70.8 L89.8,71.6 L90.2,72.0 L90.2,72.4 L89.9,72.7 L90.0,72.7 L90.7,72.7 L90.4,72.9 L91.0,72.9 L91.0,73.4 L91.5,73.2 L91.6,73.9 L91.5,74.3 L91.9,74.1 L92.0,74.6 Z M80.1,67.2 L80.1,66.9 L79.5,66.3 L79.3,66.1 L78.4,65.8 L78.5,65.0 L78.1,64.4 L78.3,64.2 L78.6,64.3 L78.9,63.9 L79.9,63.8 L79.5,64.5 L79.9,64.8 L80.2,63.9 L81.0,63.9 L81.5,64.5 L81.3,64.7 L80.4,65.0 L80.2,65.0 L80.8,65.5 L81.4,65.2 L82.1,65.9 L80.7,66.0 L80.0,65.9 L80.4,66.3 L80.6,66.8 L80.5,67.1 Z M7.9,85.7 L7.1,86.0 L6.7,86.3 L6.5,86.2 L6.2,86.5 L5.6,86.6 L4.6,86.9 L4.0,86.9 L4.2,86.5 L4.9,86.4 L5.5,86.3 L5.7,86.1 L5.9,85.9 L6.4,85.5 L6.7,85.6 L5.9,85.0 L5.9,84.7 L7.0,84.3 L7.2,84.7 L7.6,84.9 L8.0,84.7 L8.0,85.1 L7.4,85.3 L7.4,85.6 L7.7,85.6 Z" fill="#ffc72c"/></svg><span>ALASKA.AI</span></div>
+  <div class="foot-links">
+    <a href="../docket/">DOCKET</a>
+    <a href="../archive/">ARTICLES</a><a href="../topics/">BEATS</a>
+    <a href="../videos/">VIDEOS</a>
+    <a href="../watch/">VIDEO INDEX</a>
+    <a href="../sources/">SOURCES</a>
+    <a href="../gas-watch/">GAS WATCH</a>
+    <a href="../governor-ai/">GOVERNOR</a>
+    <a href="../scan/">SCANNER</a>
+    <a href="../services/">SERVICES</a>
+    <a href="../about/">ABOUT</a>
+    <a href="../questions/">QUESTIONS</a>
+    <a href="../feed.xml">RSS</a>
+    <a href="../data/">DATA</a>
+    <a href="../privacy/">PRIVACY</a>
+  </div>
+</div>
+<div class="socials"><a href="https://www.linkedin.com/company/alaska-ai/" target="_blank" rel="noopener" aria-label="Alaska AI on LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/></svg></a><a href="https://www.tiktok.com/@alaskaai_" target="_blank" rel="noopener" aria-label="Alaska AI on TikTok" title="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a><a href="https://youtube.com/@alaska_ai" target="_blank" rel="noopener" aria-label="Alaska AI on YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a><a href="https://www.instagram.com/alaskaai_" target="_blank" rel="noopener" aria-label="Alaska AI on Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.14.63c-.789.306-1.459.717-2.126 1.384S.935 3.35.63 4.14C.333 4.905.131 5.775.072 7.053.012 8.333 0 8.74 0 12s.015 3.667.072 4.947c.06 1.277.261 2.148.558 2.913.306.788.717 1.459 1.384 2.126.667.666 1.336 1.079 2.126 1.384.766.296 1.636.499 2.913.558C8.333 23.988 8.74 24 12 24s3.667-.015 4.947-.072c1.277-.06 2.148-.262 2.913-.558.788-.306 1.459-.718 2.126-1.384.666-.667 1.079-1.335 1.384-2.126.296-.765.499-1.636.558-2.913.06-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.262-2.149-.558-2.913-.306-.789-.718-1.459-1.384-2.126C21.319 1.347 20.651.935 19.86.63c-.765-.297-1.636-.499-2.913-.558C15.667.012 15.26 0 12 0zm0 2.16c3.203 0 3.585.016 4.85.071 1.17.055 1.805.249 2.227.415.562.217.96.477 1.382.896.419.42.679.819.896 1.381.164.422.36 1.057.413 2.227.057 1.266.07 1.646.07 4.85s-.015 3.585-.074 4.85c-.061 1.17-.256 1.805-.421 2.227-.224.562-.479.96-.899 1.382-.419.419-.824.679-1.38.896-.42.164-1.065.36-2.235.413-1.274.057-1.649.07-4.859.07-3.211 0-3.586-.015-4.859-.074-1.171-.061-1.816-.256-2.236-.421-.569-.224-.96-.479-1.379-.899-.421-.419-.69-.824-.9-1.38-.165-.42-.359-1.065-.42-2.235-.045-1.26-.061-1.649-.061-4.844 0-3.196.016-3.586.061-4.861.061-1.17.255-1.814.42-2.234.21-.57.479-.96.9-1.381.419-.419.81-.689 1.379-.898.42-.166 1.051-.361 2.221-.421 1.275-.045 1.65-.06 4.859-.06l.045.03zm0 3.678c-3.405 0-6.162 2.76-6.162 6.162 0 3.405 2.76 6.162 6.162 6.162 3.405 0 6.162-2.76 6.162-6.162 0-3.405-2.76-6.162-6.162-6.162zM12 16c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4zm7.846-10.405c0 .795-.646 1.44-1.44 1.44-.795 0-1.44-.646-1.44-1.44 0-.794.646-1.439 1.44-1.439.793-.001 1.44.645 1.44 1.439z"/></svg></a><a href="https://www.facebook.com/share/1GMRTzE1tK/" target="_blank" rel="noopener" aria-label="Alaska AI on Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a><a href="https://x.com/alaskaaihq" target="_blank" rel="noopener" aria-label="Alaska AI on X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a><a href="../contact/" aria-label="Email Alaska AI" title="Email us"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1.5 5.25A2.25 2.25 0 0 1 3.75 3h16.5a2.25 2.25 0 0 1 2.25 2.25v13.5A2.25 2.25 0 0 1 20.25 21H3.75a2.25 2.25 0 0 1-2.25-2.25V5.25Zm2.68-.75L12 11.19 19.82 4.5H4.18ZM21 6.31l-8.46 7.24a.75.75 0 0 1-.98 0L3 6.31v12.44c0 .41.34.75.75.75h16.5c.41 0 .75-.34.75-.75V6.31Z"/></svg></a></div>
+<div class="foot-line foot-tg"><a href="https://t.me/alaskaaihq" target="_blank" rel="noopener">Breaking Alaska AI alerts hit our Telegram first. Join the channel</a></div>
+<div class="foot-line"><a href="https://www.google.com/preferences/favorites?q=alaskaaihq.com" target="_blank" rel="noopener">Add Alaska AI to your Google favorites</a></div>
+<div class="foot-line">Built by <a href="https://www.linkedin.com/in/talonsturgill" rel="author noopener" target="_blank">Talon</a></div>
+<!-- UPDATED 2026-12-16 (build stamp read by site_fresh_check and the date workflows) -->
+</footer>
+</div>
+<script src="../site.js" defer></script>
+<script>
+(function(){
+  var plots = document.querySelectorAll('.gw-plot');
+  for (var p = 0; p < plots.length; p++) wire(plots[p]);
+
+  function wire(plot){
+    var g;
+    try { g = JSON.parse(plot.getAttribute('data-gw-plot')); } catch (e) { return; }
+    if (!g || !g.n) return;
+    var tip   = plot.querySelector('.gw-tip');
+    var svg   = plot.querySelector('svg');
+    var hit   = plot.querySelector('.gw-hit');
+    var cross = plot.querySelector('.gw-cross');
+    var marks = plot.querySelectorAll('.gw-mk');
+    if (!tip || !svg || !hit || !cross) return;
+
+    // On the narrow frame the readout is a line of type above the plot rather
+    // than a card floating over it, so it never covers the shape a phone
+    // reader is trying to see. It also stays put when the finger lifts, since
+    // a touch pointer stops existing the moment it is raised and a readout
+    // that vanishes with the thumb can never be read.
+    var kept = g.m === 'narrow';
+    var at = -1;
+
+    function clear(){
+      if (kept) return;
+      cross.setAttribute('opacity', '0');
+      for (var i = 0; i < marks.length; i++) marks[i].setAttribute('opacity', '0');
+      tip.hidden = true;
+      at = -1;
+    }
+
+    function show(i){
+      i = i < 0 ? 0 : (i > g.n - 1 ? g.n - 1 : i);
+      if (i === at) return;
+      at = i;
+      var x = g.x0 + g.dx * i;
+      cross.setAttribute('x1', x);
+      cross.setAttribute('x2', x);
+      cross.setAttribute('opacity', '.5');
+      for (var k = 0; k < marks.length; k++){
+        var y = g.s[k] ? g.s[k].y[i] : null;
+        if (y === null || y === undefined){ marks[k].setAttribute('opacity','0'); continue; }
+        marks[k].setAttribute('cx', x);
+        marks[k].setAttribute('cy', y);
+        marks[k].setAttribute('opacity', '1');
+      }
+      hit.setAttribute('aria-valuenow', String(i));
+      hit.setAttribute('aria-valuetext', g.d[i]);
+
+      // textContent throughout. Series names are data, never markup.
+      tip.textContent = '';
+      var d = document.createElement('div');
+      d.className = 'gw-tip-d';
+      d.textContent = g.d[i];
+      tip.appendChild(d);
+      for (var s = 0; s < g.s.length; s++){
+        var v = g.s[s].v[i];
+        if (v === null || v === undefined) continue;
+        var r  = document.createElement('div');  r.className = 'gw-tip-r';
+        var ky = document.createElement('span'); ky.className = 'gw-tip-k';
+        ky.style.background = g.s[s].c;
+        var val = document.createElement('span'); val.className = 'gw-tip-v';
+        val.textContent = v;
+        var nm = document.createElement('span'); nm.className = 'gw-tip-n';
+        nm.textContent = g.s[s].t;
+        r.appendChild(ky); r.appendChild(val); r.appendChild(nm);
+        tip.appendChild(r);
+      }
+      tip.hidden = false;
+      place(x);
+    }
+
+    // The floating readout is anchored to the top of the plot rather than to
+    // the day under the pointer. The surface spans every panel, so hanging the
+    // readout above it put the whole card off the top edge. Pinned inside and
+    // clamped horizontally, it can never be clipped on any day. The kept
+    // readout sits in the flow and needs none of this.
+    function place(x){
+      if (kept) return;
+      var pr = plot.getBoundingClientRect(), sr = svg.getBoundingClientRect();
+      if (!sr.width) return;
+      var px = (sr.left - pr.left) + sr.width * x / g.w, half = tip.offsetWidth / 2;
+      tip.style.left = Math.max(half + 6, Math.min(pr.width - half - 6, px)) + 'px';
+      tip.style.top = '6px';
+    }
+
+    // Screen pixels back to the day under them, through the frame's own scale.
+    function dayAt(ev){
+      var sr = svg.getBoundingClientRect();
+      if (!sr.width || !g.dx) return 0;
+      return Math.round(((ev.clientX - sr.left) * g.w / sr.width - g.x0) / g.dx);
+    }
+
+    hit.addEventListener('pointerdown', function(ev){
+      show(dayAt(ev));
+      try { hit.setPointerCapture(ev.pointerId); } catch (e) {}
+    });
+    // A mouse reads on hover. A touch pointer only exists while the finger is
+    // down, so the same handler covers the drag without a mode of its own.
+    hit.addEventListener('pointermove', function(ev){ show(dayAt(ev)); });
+    hit.addEventListener('pointerleave', clear);
+    hit.addEventListener('focus', function(){ show(at < 0 ? g.n - 1 : at); });
+    hit.addEventListener('blur', clear);
+    hit.addEventListener('keydown', function(ev){
+      var to = ev.key === 'ArrowLeft'  ? at - 1
+             : ev.key === 'ArrowRight' ? at + 1
+             : ev.key === 'Home'       ? 0
+             : ev.key === 'End'        ? g.n - 1 : null;
+      if (to === null) return;
+      ev.preventDefault();
+      show(to);
+    });
+
+    // The kept readout opens on the latest day, so the strip is never an empty
+    // box waiting to be discovered and the layout does not jump when it fills.
+    if (kept) show(g.n - 1);
+  }
+})();
+
+(function(){
+  var c = document.querySelector('.pwchart');
+  if (!c) return;
+  var data;
+  try { data = JSON.parse(c.getAttribute('data-pw')); } catch (e) { return; }
+  var hits = c.querySelectorAll('.pwhit');
+  var svg = c.querySelector('svg');
+  var rule = c.querySelector('.pwrule'), dot = c.querySelector('.pwdot');
+  if (!svg) return;
+  var mo = document.querySelector('.pwread-m');
+  var val = document.querySelector('.pwread-v b');
+  if (!hits.length || !rule || !dot || !mo || !val) return;
+  var home = [mo.textContent, val.textContent];
+
+  function rest(){
+    rule.setAttribute('opacity','0');
+    dot.setAttribute('opacity','0');
+    mo.textContent = home[0];
+    val.textContent = home[1];
+  }
+
+  function show(i, el){
+    var row = data[i];
+    if (!row) return;
+    var x = el.getAttribute('data-x'), y = el.getAttribute('data-y');
+    rule.setAttribute('x1', x); rule.setAttribute('x2', x);
+    rule.setAttribute('opacity','.5');
+    dot.setAttribute('cx', x); dot.setAttribute('cy', y);
+    dot.setAttribute('opacity','1');
+    // textContent, never innerHTML. These strings are data.
+    mo.textContent = row[0];
+    val.textContent = row[1];
+  }
+
+  // Roving tabindex, one stop for the whole line. Ten years is 120 months and
+  // a tab stop per month would be 120 presses to get past a sparkline.
+  function rove(i){
+    if (i < 0 || i >= hits.length) return;
+    for (var a=0;a<hits.length;a++) hits[a].setAttribute('tabindex', a===i ? '0' : '-1');
+    hits[i].focus();
+  }
+
+  for (var i=0;i<hits.length;i++){
+    (function(el){
+      var idx = parseInt(el.getAttribute('data-i'), 10);
+      el.addEventListener('focus', function(){ show(idx, el); });
+      el.addEventListener('blur', rest);
+      el.addEventListener('keydown', function(ev){
+        var to = ev.key === 'ArrowLeft' ? idx - 1
+               : ev.key === 'ArrowRight' ? idx + 1
+               : ev.key === 'Home' ? 0
+               : ev.key === 'End' ? hits.length - 1 : null;
+        if (to === null) return;
+        ev.preventDefault();
+        rove(to);
+      });
+    })(hits[i]);
+  }
+
+  // DRAGGING A FINGER ALONG THE LINE, which is how anyone actually reads a
+  // chart on a phone. It used to be one pointerenter listener per month, and
+  // that is a mouse-only design wearing pointer events: touch captures the
+  // pointer on whatever element received the press, so every later move is
+  // delivered to THAT rect and the eleven rects the finger crossed never hear
+  // anything. The reading changed where you tapped and then froze.
+  //
+  // So the position is hit tested instead. One listener on the svg, the x
+  // turned into viewBox units, nearest month wins. Same code path for a mouse,
+  // a finger and a stylus, and 120 listeners become two.
+  var xs = [];
+  for (var k=0;k<hits.length;k++) xs.push(parseFloat(hits[k].getAttribute('data-x')));
+  var vbw = (svg.viewBox && svg.viewBox.baseVal && svg.viewBox.baseVal.width) || 640;
+  var dragging = false;
+
+  function nearest(clientX){
+    var r = svg.getBoundingClientRect();
+    if (!r.width) return 0;
+    var vx = (clientX - r.left) / r.width * vbw, best = 0, bd = Infinity;
+    for (var i=0;i<xs.length;i++){
+      var d = Math.abs(xs[i] - vx);
+      if (d < bd){ bd = d; best = i; }
+    }
+    return best;
+  }
+
+  function track(ev){
+    var i = nearest(ev.clientX);
+    show(i, hits[i]);
+  }
+
+  svg.addEventListener('pointerdown', function(ev){
+    dragging = true;
+    // Capture, so a finger that wanders off the 96px band vertically keeps
+    // scrubbing instead of dropping the reading mid-drag.
+    if (svg.setPointerCapture) { try { svg.setPointerCapture(ev.pointerId); } catch (e) {} }
+    track(ev);
+  });
+  svg.addEventListener('pointermove', function(ev){
+    // A mouse reads on hover. A finger reads only while it is down, or the
+    // page would jump to a month the moment a scroll passed over the chart.
+    if (ev.pointerType === 'mouse' || dragging) track(ev);
+  });
+  function release(){ dragging = false; }
+  svg.addEventListener('pointerup', release);
+  svg.addEventListener('pointercancel', release);
+
+  // Lifting a finger LEAVES the reading up, because on touch there is no
+  // hover to hold it there and a value that vanishes the instant you stop
+  // touching it is a value you can never read. A mouse leaving still resets,
+  // since the pointer is elsewhere and the latest month is the honest default.
+  c.addEventListener('pointerleave', function(ev){
+    if (ev.pointerType === 'mouse') rest();
+  });
+})();
+</script>
+</body>
+</html>

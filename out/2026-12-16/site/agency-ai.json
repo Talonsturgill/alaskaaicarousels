@@ -1,0 +1,562 @@
+{
+  "name": "Alaska Agency AI Tracker",
+  "description": "How Alaska state agencies buy and use AI. Solicitations, contracts, pilots, policies and payments, each checked against the state's own record.",
+  "version": "1.0",
+  "updated": "2026-12-16",
+  "canonical": "https://alaskaaihq.com/agency-ai.json",
+  "page": "https://alaskaaihq.com/agency-ai/",
+  "publisher": "Alaska AI",
+  "attribution": "Alaska AI, https://alaskaaihq.com",
+  "spatial_coverage": "Alaska, United States",
+  "sources_swept_daily": [
+    "Alaska Online Public Notices, https://aws.state.ak.us/OnlinePublicNotices/",
+    "Checkbook Alaska expense details, https://stateofalaska.data.socrata.com/d/qdjq-crxc"
+  ],
+  "last_sweep": "2026-12-17T01:36:32Z",
+  "checkbook_rows_updated": "2026-12-01",
+  "count": 9,
+  "records": [
+    {
+      "id": "myalaska-agentic-ai-rfi",
+      "title": "myAlaska agentic AI request for information",
+      "kind": "rfi",
+      "agency": "Department of Administration",
+      "division": "Office of Information Technology",
+      "status": "closed",
+      "summary": "The Office of Information Technology asked vendors how they would add agentic AI to the myAlaska mobile app, the app residents use to reach state services. Responses were due December 8, 2025. A request for information gathers ideas and prices and awards no contract by itself.",
+      "detail": [
+        "The request, RFI 02-107-26, describes agentic AI modules and a desired timeline of 120 days for the first phase.",
+        "The state amended the request on December 4, 2025.",
+        "The Anchorage Daily News reported on December 11, 2025 that myAlaska launched with about 50 services and a chatbot."
+      ],
+      "key_dates": [
+        {
+          "date": "2025-11-25",
+          "label": "Request posted"
+        },
+        {
+          "date": "2025-12-04",
+          "label": "Amendment 1 posted"
+        },
+        {
+          "date": "2025-12-08",
+          "label": "Responses due"
+        }
+      ],
+      "notice_ids": [
+        221842
+      ],
+      "sources": [
+        {
+          "outlet": "Alaska Online Public Notices, notice 221842",
+          "url": "http://notice.alaska.gov/221842",
+          "date": "2025-11-25"
+        },
+        {
+          "outlet": "RFI 02-107-26, the request itself",
+          "url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=158363",
+          "date": "2025-11-25"
+        },
+        {
+          "outlet": "Amendment 1",
+          "url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=158591",
+          "date": "2025-12-04"
+        },
+        {
+          "outlet": "Anchorage Daily News",
+          "url": "https://www.adn.com/alaska-news/2025/12/11/uncharted-territory-state-weighs-major-ai-overhaul-for-myalaska/",
+          "date": "2025-12-11"
+        }
+      ],
+      "first_seen": "2026-11-30",
+      "last_updated": "2026-11-30",
+      "history": [
+        {
+          "date": "2026-11-30",
+          "note": "Added from the state notice and the request document."
+        }
+      ],
+      "url": "https://alaskaaihq.com/agency-ai/myalaska-agentic-ai-rfi/",
+      "coverage": []
+    },
+    {
+      "id": "myalaska-ai-chatbot-payments",
+      "title": "myAlaska AI chatbot payments",
+      "kind": "spending",
+      "agency": "Department of Administration",
+      "division": "Office of Information Technology",
+      "status": "active",
+      "summary": "The Office of Information Technology has been paying Carahsoft Technology Corporation, a government technology contractor, for work the state checkbook describes as MyAlaska Support and AI Chatbot. The total updates whenever the checkbook adds a payment.",
+      "detail": [
+        "The checkbook lists these as information technology consulting. It doesn't say which product the chatbot runs on or how the work was contracted."
+      ],
+      "payment_match": {
+        "vendor": "Carahsoft",
+        "department": "Administration",
+        "description_contains": "AI Chatbot"
+      },
+      "sources": [
+        {
+          "outlet": "Checkbook Alaska expense details",
+          "url": "https://stateofalaska.data.socrata.com/d/qdjq-crxc",
+          "date": "2026-11-09"
+        }
+      ],
+      "first_seen": "2026-11-30",
+      "last_updated": "2026-11-30",
+      "history": [
+        {
+          "date": "2026-11-30",
+          "note": "Added from five checkbook payments, July 7 to October 7, 2026."
+        }
+      ],
+      "url": "https://alaskaaihq.com/agency-ai/myalaska-ai-chatbot-payments/",
+      "coverage": [
+        {
+          "format": "velocity",
+          "date": "2026-12-05",
+          "title": "$25,659.25 so far for the myAlaska AI chatbot",
+          "url": "https://alaskaaihq.com/"
+        }
+      ],
+      "checkbook_payments": [
+        {
+          "date": "2026-07-07",
+          "department": "Department of Administration",
+          "division": "Office of Information Technology",
+          "vendor": "Carahsoft Technology Corporation",
+          "description": "MyAlaska Support and AI Chatbot",
+          "amount": 5573.24
+        },
+        {
+          "date": "2026-07-08",
+          "department": "Department of Administration",
+          "division": "Office of Information Technology",
+          "vendor": "Carahsoft Technology Corporation",
+          "description": "MyAlaska Support and AI Chatbot",
+          "amount": 1546.95
+        },
+        {
+          "date": "2026-09-08",
+          "department": "Department of Administration",
+          "division": "Office of Information Technology",
+          "vendor": "Carahsoft Technology Corporation",
+          "description": "MyAlaska Support and AI Chatbot",
+          "amount": 876.54
+        },
+        {
+          "date": "2026-09-22",
+          "department": "Department of Administration",
+          "division": "Office of Information Technology",
+          "vendor": "Carahsoft Technology Corporation",
+          "description": "MyAlaska Support and AI Chatbot",
+          "amount": 5511.16
+        },
+        {
+          "date": "2026-10-07",
+          "department": "Department of Administration",
+          "division": "Office of Information Technology",
+          "vendor": "Carahsoft Technology Corporation",
+          "description": "MyAlaska Support and AI Chatbot",
+          "amount": 307.9
+        },
+        {
+          "date": "2026-10-29",
+          "department": "Department of Administration",
+          "division": "Office of Information Technology",
+          "vendor": "Carahsoft Technology Corporation",
+          "description": "MyAlaska Support and AI Chatbot",
+          "amount": 7982.52
+        },
+        {
+          "date": "2026-10-29",
+          "department": "Department of Administration",
+          "division": "Office of Information Technology",
+          "vendor": "Carahsoft Technology Corporation",
+          "description": "MyAlaska Support and AI Chatbot",
+          "amount": 2161.42
+        },
+        {
+          "date": "2026-11-18",
+          "department": "Department of Administration",
+          "division": "Office of Information Technology",
+          "vendor": "Carahsoft Technology Corporation",
+          "description": "MyAlaska Support and AI Chatbot",
+          "amount": 1667.28
+        },
+        {
+          "date": "2026-11-18",
+          "department": "Department of Administration",
+          "division": "Office of Information Technology",
+          "vendor": "Carahsoft Technology Corporation",
+          "description": "MyAlaska Support and AI Chatbot",
+          "amount": 32.24
+        }
+      ],
+      "checkbook_total": 25659.25
+    },
+    {
+      "id": "legislature-vimeo-ai-captioning",
+      "title": "Legislature Vimeo AI captioning license",
+      "kind": "spending",
+      "agency": "Alaska Legislature",
+      "division": "Legislative Affairs",
+      "status": "active",
+      "summary": "The Legislature paid Insight Public Sector $47,642.93 on August 27, 2026 for what the state checkbook lists as a fiscal year 2027 Vimeo AI captioning software license.",
+      "detail": [
+        "The checkbook records it as software licensing paid from the general fund, against an invoice dated July 30, 2026."
+      ],
+      "payment_match": {
+        "vendor": "Insight Public Sector",
+        "department": "Legislature",
+        "description_contains": "AI CAPTIONING"
+      },
+      "sources": [
+        {
+          "outlet": "Checkbook Alaska expense details",
+          "url": "https://stateofalaska.data.socrata.com/d/qdjq-crxc",
+          "date": "2026-11-09"
+        }
+      ],
+      "first_seen": "2026-11-30",
+      "last_updated": "2026-11-30",
+      "history": [
+        {
+          "date": "2026-11-30",
+          "note": "Added from the checkbook payment record."
+        }
+      ],
+      "url": "https://alaskaaihq.com/agency-ai/legislature-vimeo-ai-captioning/",
+      "coverage": [
+        {
+          "format": "velocity",
+          "date": "2026-12-05",
+          "title": "$47,642.93 for the Alaska Legislature's AI captions",
+          "url": "https://alaskaaihq.com/"
+        }
+      ],
+      "checkbook_payments": [
+        {
+          "date": "2026-08-27",
+          "department": "Legislature",
+          "division": "Legislative Affairs",
+          "vendor": "Insight Public Sector Inc",
+          "description": "DO 3127 610/ ACCT 11363792/ INSIGHT PUBLIC SECTOR/ FY27 VIMEO AI CAPTIONING",
+          "amount": 47642.93
+        }
+      ],
+      "checkbook_total": 47642.93
+    },
+    {
+      "id": "health-service-authorization-rfp",
+      "title": "Health Care Services electronic service authorization RFP",
+      "kind": "rfp",
+      "agency": "Department of Health",
+      "division": "Division of Health Care Services",
+      "status": "announced",
+      "summary": "The Division of Health Care Services asked for proposals for an electronic system to handle Medicaid service authorizations, and on September 4th it named Telligen the most advantageous offeror. The solicitation puts priority on automatic decisions on authorizations, starting with non-emergency travel, and names the potential use of artificial intelligence to review authorizations and claim payment history.",
+      "detail": [
+        "The request, RFP 2026-1600-0073, was issued December 8, 2025 and updated January 30, 2026. It is a fixed price incentive contract that pays an automation incentive of 25 percent of the difference between the manual and automated rates on authorizations automated during operations.",
+        "The Notice of Intent to Award dated September 4, 2026 scored Telligen at 787.92, Conduent at 611.32 and Comagine at 594.97, and found Concourse Tech and Gainwell non-responsive. The notice tells the offeror not to proceed until a contract award or notice to proceed.",
+        "No contract award has been posted on the state's notice for this RFP."
+      ],
+      "key_dates": [
+        {
+          "date": "2025-12-08",
+          "label": "Request issued"
+        },
+        {
+          "date": "2026-01-30",
+          "label": "Request updated"
+        },
+        {
+          "date": "2026-09-04",
+          "label": "Notice of intent to award names Telligen"
+        }
+      ],
+      "sources": [
+        {
+          "outlet": "RFP 2026-1600-0073, Alaska Online Public Notices attachment",
+          "url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=159552",
+          "date": "2026-01-30"
+        },
+        {
+          "outlet": "Notice of Intent to Award, Alaska Online Public Notices attachment",
+          "url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=163856",
+          "date": "2026-09-04"
+        }
+      ],
+      "first_seen": "2026-11-30",
+      "last_updated": "2026-12-05",
+      "history": [
+        {
+          "date": "2026-11-30",
+          "note": "Added from the solicitation document."
+        },
+        {
+          "date": "2026-12-05",
+          "note": "Read the September 4th notice of intent to award, which names Telligen the most advantageous offeror at 787.92 points. No contract award is posted."
+        }
+      ],
+      "url": "https://alaskaaihq.com/agency-ai/health-service-authorization-rfp/",
+      "coverage": [
+        {
+          "format": "carousel",
+          "date": "2026-12-05",
+          "title": "77,540 travel authorizations in one year. Alaska plans to automate them.",
+          "url": "https://alaskaaihq.com/archive/2026-12-05/"
+        }
+      ]
+    },
+    {
+      "id": "sourcewell-ai-readiness-cooperative",
+      "title": "Sourcewell AI readiness cooperative solicitation",
+      "kind": "cooperative",
+      "agency": "Department of Administration",
+      "status": "closed",
+      "summary": "The state posted Sourcewell's solicitation for artificial intelligence readiness, implementation and support services on its public notice site. Sourcewell is a Minnesota government agency that awards cooperative contracts other public bodies can buy from. Proposals were due November 7, 2024.",
+      "detail": [
+        "The posting alone doesn't show whether any Alaska agency has bought through the contracts that came out of it."
+      ],
+      "key_dates": [
+        {
+          "date": "2024-09-23",
+          "label": "Posted on the state notice site"
+        },
+        {
+          "date": "2024-11-07",
+          "label": "Proposals due"
+        }
+      ],
+      "notice_ids": [
+        216833
+      ],
+      "sources": [
+        {
+          "outlet": "Alaska Online Public Notices, notice 216833",
+          "url": "http://notice.alaska.gov/216833",
+          "date": "2024-09-23"
+        }
+      ],
+      "first_seen": "2026-11-30",
+      "last_updated": "2026-11-30",
+      "history": [
+        {
+          "date": "2026-11-30",
+          "note": "Added from the state notice."
+        }
+      ],
+      "url": "https://alaskaaihq.com/agency-ai/sourcewell-ai-readiness-cooperative/",
+      "coverage": []
+    },
+    {
+      "id": "state-employee-copilot-rollout",
+      "title": "Copilot and Teams transcription for state employees",
+      "kind": "policy",
+      "agency": "Department of Administration",
+      "division": "Office of Information Technology",
+      "status": "announced",
+      "summary": "The Office of Information Technology told state employees that Teams meeting transcription was available at no extra cost and that Copilot Chat, Microsoft's AI chat, was coming. Full Microsoft 365 Copilot licenses cost extra. Staff are told to review AI output and follow the state's acceptable use policy.",
+      "detail": [
+        "The announcement says records made with Microsoft 365 Copilot may be subject to review and disclosure like any other state record."
+      ],
+      "key_dates": [
+        {
+          "date": "2025-06-18",
+          "label": "Announced to state employees"
+        }
+      ],
+      "sources": [
+        {
+          "outlet": "Office of Information Technology, New AI Features for State of Alaska Employees",
+          "url": "https://oit.alaska.gov/home/news-service-announcements/new-ai-features-for-state-of-alaska-employees/",
+          "date": "2025-06-18"
+        }
+      ],
+      "first_seen": "2026-11-30",
+      "last_updated": "2026-11-30",
+      "history": [
+        {
+          "date": "2026-11-30",
+          "note": "Added from the state's announcement."
+        }
+      ],
+      "url": "https://alaskaaihq.com/agency-ai/state-employee-copilot-rollout/",
+      "coverage": []
+    },
+    {
+      "id": "deed-ai-ready-minecraft-licenses",
+      "title": "AI Ready Program Minecraft licenses",
+      "kind": "spending",
+      "agency": "Department of Education and Early Development",
+      "division": "Teaching and Learning Support",
+      "status": "active",
+      "summary": "The education department paid Insight Public Sector Inc for licenses the state checkbook describes as the FY27 AI Ready Program, Minecraft Licenses. AI Ready Skills is a Prodigy Learning program that teaches artificial intelligence through Minecraft Education, which the department told schools in May 2025 was available at no cost to Alaska public schools. The total updates whenever the checkbook adds a payment.",
+      "detail": [
+        "The checkbook lists the payment from the General Fund as information technology consulting. It doesn't say how many licenses it buys or for how long."
+      ],
+      "payment_match": {
+        "vendor": "Insight Public Sector",
+        "department": "Education",
+        "description_contains": "AI Ready"
+      },
+      "sources": [
+        {
+          "outlet": "Checkbook Alaska expense details",
+          "url": "https://stateofalaska.data.socrata.com/d/qdjq-crxc",
+          "date": "2026-11-18"
+        },
+        {
+          "outlet": "Alaska DEED Information Exchange",
+          "url": "https://content.govdelivery.com/accounts/AKDEED/bulletins/3e04b9c",
+          "date": "2025-05-20"
+        }
+      ],
+      "first_seen": "2026-12-01",
+      "last_updated": "2026-12-01",
+      "history": [
+        {
+          "date": "2026-12-01",
+          "note": "Added from one checkbook payment dated November 18th, 2026."
+        }
+      ],
+      "url": "https://alaskaaihq.com/agency-ai/deed-ai-ready-minecraft-licenses/",
+      "coverage": [
+        {
+          "format": "carousel",
+          "date": "2026-12-01",
+          "title": "Free to schools. $498,946.90 from the General Fund.",
+          "url": "https://alaskaaihq.com/archive/2026-12-01/"
+        }
+      ],
+      "checkbook_payments": [
+        {
+          "date": "2026-11-18",
+          "department": "Department of Education and Early Development",
+          "division": "Teaching and Learning Support",
+          "vendor": "Insight Public Sector Inc",
+          "description": "FY27 AI Ready Program- Minecraft Licenses",
+          "amount": 498946.9
+        }
+      ],
+      "checkbook_total": 498946.9
+    },
+    {
+      "id": "troopers-closure-intelligence-license",
+      "title": "Alaska State Troopers Closure Intelligence license",
+      "kind": "spending",
+      "agency": "Department of Public Safety",
+      "division": "Alaska State Troopers",
+      "status": "active",
+      "summary": "The Alaska State Troopers paid Closure Intelligence, Inc. $61,000 on October 28, 2026 under what the state checkbook lists as a license agreement, purchase order 270003644. Closure Intelligence sells an AI platform for law enforcement that its reseller says transcribes and searches jail communications, analyzes phone extractions and drafts warrants. The Anchorage Police Department adopted the same company's software in September 2025.",
+      "detail": [
+        "The checkbook records the payment from the general fund against an invoice dated October 9, 2026, under business equipment valued under $5,000.",
+        "The Anchorage Assembly unanimously approved a five-year, $375,000 contract with Closure in September 2025, the first AI software the Anchorage Police Department adopted."
+      ],
+      "payment_match": {
+        "vendor": "Closure Intelligence",
+        "department": "Public Safety",
+        "description_contains": "CLOSURE INTELLIGENCE"
+      },
+      "sources": [
+        {
+          "outlet": "Checkbook Alaska expense details",
+          "url": "https://stateofalaska.data.socrata.com/d/qdjq-crxc",
+          "date": "2026-10-28"
+        },
+        {
+          "outlet": "Carahsoft, Closure Intelligence product page",
+          "url": "https://www.carahsoft.com/closure-intelligence",
+          "date": "2026-12-03"
+        },
+        {
+          "outlet": "Alaska Public Media",
+          "url": "https://alaskapublic.org/news/public-safety/2025-09-23/anchorage-police-adopt-ai-to-analyze-investigative-data",
+          "date": "2025-09-23"
+        },
+        {
+          "outlet": "Alaska's News Source",
+          "url": "https://www.alaskasnewssource.com/2025/09/25/can-ai-help-solve-murder-an-anchorage-18-year-old/",
+          "date": "2025-09-24"
+        }
+      ],
+      "first_seen": "2026-12-03",
+      "last_updated": "2026-12-03",
+      "history": [
+        {
+          "date": "2026-12-03",
+          "note": "Added from the checkbook payment record, read today, and the vendor's product description."
+        }
+      ],
+      "url": "https://alaskaaihq.com/agency-ai/troopers-closure-intelligence-license/",
+      "coverage": [
+        {
+          "format": "carousel",
+          "date": "2026-12-03",
+          "title": "$61,000. State Troopers licensed Closure. Anchorage put it to a vote.",
+          "url": "https://alaskaaihq.com/archive/2026-12-03/"
+        }
+      ],
+      "checkbook_payments": [],
+      "checkbook_total": 0
+    },
+    {
+      "id": "dotpf-dmio-annual-training-rfi",
+      "title": "DOT&PF asks vendors about staff training, AI among 15 subjects",
+      "kind": "rfi",
+      "agency": "Transportation and Public Facilities",
+      "division": "Division of Program Management and Administration",
+      "status": "open",
+      "summary": "The Department of Transportation and Public Facilities asked vendors what annual staff training they can provide across 15 numbered categories. The ninth is Data Analytics, Artificial Intelligence, and Emerging Technologies, and nothing is listed under it. The request is for information and planning purposes only and says it does not constitute a solicitation. Responses are due December 18th at 2 p.m. Alaska time.",
+      "detail": [
+        "Category 13 is Marine and Multimodal Surface Transportation, including the AK Marine Highway System.",
+        "Vendors are not required to provide training on all items.",
+        "Responses will help DOT&PF evaluate procurement strategies, contract structure, equipment requirements, staffing expectations, mobilization requirements and market capacity.",
+        "The notice has no attachments."
+      ],
+      "key_dates": [
+        {
+          "date": "2026-12-07",
+          "label": "Request posted"
+        },
+        {
+          "date": "2026-12-18",
+          "label": "Responses due, 2 p.m. Alaska time"
+        }
+      ],
+      "notice_ids": [
+        226120
+      ],
+      "sources": [
+        {
+          "outlet": "Alaska Online Public Notices, notice 226120",
+          "url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=226120",
+          "date": "2026-12-07"
+        }
+      ],
+      "first_seen": "2026-12-07",
+      "last_updated": "2026-12-07",
+      "history": [
+        {
+          "date": "2026-12-07",
+          "note": "Added from the state notice, read in full."
+        }
+      ],
+      "url": "https://alaskaaihq.com/agency-ai/dotpf-dmio-annual-training-rfi/",
+      "coverage": [
+        {
+          "format": "carousel",
+          "date": "2026-12-07",
+          "title": "15 DOT&PF training subjects, one names AI",
+          "url": "https://alaskaaihq.com/archive/2026-12-07/"
+        }
+      ]
+    }
+  ],
+  "coverage_note": "coverage lists the Alaska AI stories that already told a record or a find. A lead with coverage is not new. The full join of stories to leads is https://alaskaaihq.com/coverage.json.",
+  "unreviewed": {
+    "note": "Found by the daily sweep in an official record and not yet reviewed. Facts are copied from the source and linked to it.",
+    "notices": [],
+    "payments": []
+  }
+}
