@@ -1,18 +1,18 @@
 {
  "name": "Alaska AI view scorecard",
  "description": "Which Alaska AI posts earn views on which platform, projected to 7 days and divided by each platform median. A lift of 1.0 is a typical post.",
- "updated": "2026-12-16T06:11:46Z",
+ "updated": "2026-12-17T06:12:49Z",
  "canonical": "https://alaskaaihq.com/views.json",
  "baseline_days": 30,
- "posts_cataloged": 1135,
- "posts_scored": 347,
+ "posts_cataloged": 1187,
+ "posts_scored": 349,
  "platform_share_of_views": {
-  "facebook": 0.736,
-  "instagram": 0.122,
-  "tiktok": 0.096,
+  "facebook": 0.745,
+  "instagram": 0.12,
+  "tiktok": 0.091,
   "x": 0.016,
-  "linkedin": 0.015,
-  "youtube": 0.014,
+  "linkedin": 0.014,
+  "youtube": 0.013,
   "threads": 0.001,
   "pinterest": 0.0
  },
@@ -20,35 +20,35 @@
   "beat": {
    "public_safety": {
     "n": 25,
-    "weighted_lift": 2.04
+    "weighted_lift": 2.1
    },
    "maritime_arctic": {
     "n": 11,
-    "weighted_lift": 1.32
+    "weighted_lift": 1.35
    },
    "science_climate": {
-    "n": 45,
-    "weighted_lift": 1.2
+    "n": 40,
+    "weighted_lift": 1.24
    },
    "energy_data_centers": {
-    "n": 58,
-    "weighted_lift": 1.11
+    "n": 64,
+    "weighted_lift": 1.19
    },
    "transportation": {
     "n": 37,
-    "weighted_lift": 0.83
+    "weighted_lift": 0.77
    },
    "education": {
-    "n": 13,
-    "weighted_lift": 0.57
+    "n": 14,
+    "weighted_lift": 0.47
    },
    "health": {
     "n": 18,
-    "weighted_lift": 0.44
+    "weighted_lift": 0.45
    },
    "government_policy": {
     "n": 95,
-    "weighted_lift": 0.28
+    "weighted_lift": 0.31
    },
    "wildlife_fisheries": {
     "n": 15,
@@ -65,51 +65,51 @@
   },
   "hook": {
    "number": {
-    "n": 123,
-    "weighted_lift": 1.38
+    "n": 131,
+    "weighted_lift": 1.25
    },
    "named_actor": {
     "n": 129,
     "weighted_lift": 0.36
    },
-   "callback": {
-    "n": 4,
+   "statement": {
+    "n": 80,
     "weighted_lift": 0.33
    },
-   "statement": {
-    "n": 86,
-    "weighted_lift": 0.3
+   "callback": {
+    "n": 4,
+    "weighted_lift": 0.27
    },
    "question": {
     "n": 5,
-    "weighted_lift": 0.1
+    "weighted_lift": 0.09
    }
   },
   "length": {
    "short": {
-    "n": 109,
-    "weighted_lift": 0.76
+    "n": 111,
+    "weighted_lift": 0.79
    },
    "medium": {
-    "n": 137,
-    "weighted_lift": 0.68
+    "n": 142,
+    "weighted_lift": 0.65
    },
    "long": {
-    "n": 101,
-    "weighted_lift": 0.41
+    "n": 96,
+    "weighted_lift": 0.43
    }
   },
   "format": {
    "film": {
-    "n": 176,
-    "weighted_lift": 1.47
+    "n": 181,
+    "weighted_lift": 1.37
    },
    "deck_reel": {
     "n": 21,
-    "weighted_lift": 1.24
+    "weighted_lift": 1.25
    },
    "deck_pdf": {
-    "n": 23,
+    "n": 22,
     "weighted_lift": 0.88
    },
    "text_post": {
@@ -117,89 +117,90 @@
     "weighted_lift": 0.41
    },
    "deck_photos": {
-    "n": 121,
+    "n": 119,
     "weighted_lift": 0.11
    }
   },
   "lane": {
    "film": {
-    "n": 176,
-    "weighted_lift": 1.47
+    "n": 181,
+    "weighted_lift": 1.37
    },
    "other": {
     "n": 6,
     "weighted_lift": 0.41
    },
    "deck": {
-    "n": 165,
-    "weighted_lift": 0.19
+    "n": 162,
+    "weighted_lift": 0.2
    }
   }
  },
  "platforms": {
   "instagram": {
-   "posts_scored": 56,
-   "baseline_7d_views": 79.6,
-   "total_projected_7d_views": 11113,
-   "age_curve_learned_from": 0,
+   "posts_scored": 55,
+   "baseline_7d_views": 73.0,
+   "total_projected_7d_views": 10871,
+   "age_curve_learned_from": 8,
    "levers": {
     "beat": {
      "values": {
-      "transportation": {
-       "n": 7,
-       "median_lift": 2.88,
-       "mean_log2_lift": 0.64
-      },
       "public_safety": {
        "n": 4,
-       "median_lift": 2.22,
-       "mean_log2_lift": 1.75
+       "median_lift": 2.42,
+       "mean_log2_lift": 1.88
       },
-      "science_climate": {
+      "transportation": {
        "n": 7,
-       "median_lift": 2.1,
-       "mean_log2_lift": 0.99
+       "median_lift": 2.33,
+       "mean_log2_lift": 0.57
       },
       "maritime_arctic": {
        "n": 1,
-       "median_lift": 1.81,
-       "mean_log2_lift": 0.85
+       "median_lift": 1.9,
+       "mean_log2_lift": 0.93
+      },
+      "science_climate": {
+       "n": 6,
+       "median_lift": 1.63,
+       "mean_log2_lift": 0.89
+      },
+      "energy_data_centers": {
+       "n": 9,
+       "median_lift": 1.45,
+       "mean_log2_lift": -0.38
       },
       "health": {
        "n": 3,
-       "median_lift": 0.97,
-       "mean_log2_lift": -0.35
-      },
-      "energy_data_centers": {
-       "n": 8,
-       "median_lift": 0.88,
-       "mean_log2_lift": -0.64
+       "median_lift": 0.89,
+       "mean_log2_lift": -0.38
       },
       "education": {
        "n": 2,
-       "median_lift": 0.74,
-       "mean_log2_lift": -0.45
+       "median_lift": 0.63,
+       "mean_log2_lift": -0.68
       },
       "government_policy": {
-       "n": 16,
-       "median_lift": 0.31,
-       "mean_log2_lift": -1.8
+       "n": 15,
+       "median_lift": 0.44,
+       "mean_log2_lift": -1.66
       },
       "business_economy": {
        "n": 5,
-       "median_lift": 0.13,
-       "mean_log2_lift": -2.46
+       "median_lift": 0.1,
+       "mean_log2_lift": -2.56
       },
       "wildlife_fisheries": {
        "n": 3,
        "median_lift": 0.08,
-       "mean_log2_lift": -2.25
+       "mean_log2_lift": -2.22
       }
      },
      "winners": [
-      "transportation",
       "public_safety",
-      "science_climate"
+      "transportation",
+      "science_climate",
+      "energy_data_centers"
      ],
      "losers": [
       "government_policy",
@@ -210,29 +211,29 @@
     "hook": {
      "values": {
       "number": {
-       "n": 20,
-       "median_lift": 1.52,
-       "mean_log2_lift": -0.15
+       "n": 21,
+       "median_lift": 1.47,
+       "mean_log2_lift": -0.18
+      },
+      "statement": {
+       "n": 13,
+       "median_lift": 1.0,
+       "mean_log2_lift": -1.18
       },
       "named_actor": {
        "n": 18,
-       "median_lift": 1.06,
-       "mean_log2_lift": -0.38
-      },
-      "statement": {
-       "n": 15,
-       "median_lift": 1.03,
-       "mean_log2_lift": -1.26
+       "median_lift": 0.98,
+       "mean_log2_lift": -0.33
       },
       "callback": {
        "n": 2,
-       "median_lift": 0.45,
-       "mean_log2_lift": -1.65
+       "median_lift": 0.4,
+       "mean_log2_lift": -1.93
       },
       "question": {
        "n": 1,
        "median_lift": 0.08,
-       "mean_log2_lift": -3.73
+       "mean_log2_lift": -3.6
       }
      },
      "winners": [
@@ -243,19 +244,19 @@
     "length": {
      "values": {
       "short": {
-       "n": 11,
-       "median_lift": 2.32,
-       "mean_log2_lift": -0.21
+       "n": 12,
+       "median_lift": 1.63,
+       "mean_log2_lift": -0.12
       },
       "medium": {
-       "n": 25,
-       "median_lift": 1.15,
-       "mean_log2_lift": -0.28
+       "n": 24,
+       "median_lift": 1.03,
+       "mean_log2_lift": -0.41
       },
       "long": {
-       "n": 20,
-       "median_lift": 0.39,
-       "mean_log2_lift": -1.32
+       "n": 19,
+       "median_lift": 0.66,
+       "mean_log2_lift": -1.12
       }
      },
      "winners": [
@@ -269,18 +270,18 @@
      "values": {
       "film": {
        "n": 32,
-       "median_lift": 2.1,
-       "mean_log2_lift": 1.13
+       "median_lift": 1.99,
+       "mean_log2_lift": 1.12
       },
       "deck_reel": {
        "n": 6,
-       "median_lift": 0.8,
-       "mean_log2_lift": -0.43
+       "median_lift": 0.79,
+       "mean_log2_lift": -0.49
       },
       "deck_photos": {
-       "n": 18,
-       "median_lift": 0.06,
-       "mean_log2_lift": -3.84
+       "n": 17,
+       "median_lift": 0.05,
+       "mean_log2_lift": -3.86
       }
      },
      "winners": [
@@ -294,13 +295,13 @@
      "values": {
       "film": {
        "n": 32,
-       "median_lift": 2.1,
-       "mean_log2_lift": 1.13
+       "median_lift": 1.99,
+       "mean_log2_lift": 1.12
       },
       "deck": {
-       "n": 24,
+       "n": 23,
        "median_lift": 0.08,
-       "mean_log2_lift": -2.99
+       "mean_log2_lift": -2.98
       }
      },
      "winners": [
@@ -314,28 +315,28 @@
      "values": {
       "evening": {
        "n": 4,
-       "median_lift": 1.88,
-       "mean_log2_lift": 1.28
+       "median_lift": 2.05,
+       "mean_log2_lift": 1.41
       },
       "midday": {
        "n": 13,
-       "median_lift": 1.68,
-       "mean_log2_lift": -0.44
+       "median_lift": 1.56,
+       "mean_log2_lift": -0.61
+      },
+      "night": {
+       "n": 24,
+       "median_lift": 1.06,
+       "mean_log2_lift": -0.59
       },
       "afternoon": {
        "n": 10,
-       "median_lift": 0.73,
-       "mean_log2_lift": -0.85
+       "median_lift": 0.61,
+       "mean_log2_lift": -1.04
       },
       "morning": {
        "n": 4,
-       "median_lift": 0.45,
-       "mean_log2_lift": -1.11
-      },
-      "night": {
-       "n": 25,
-       "median_lift": 0.15,
-       "mean_log2_lift": -0.88
+       "median_lift": 0.4,
+       "mean_log2_lift": -1.39
       }
      },
      "winners": [
@@ -343,21 +344,21 @@
       "midday"
      ],
      "losers": [
-      "morning",
-      "night"
+      "afternoon",
+      "morning"
      ]
     },
     "weekday": {
      "values": {
-      "weekend": {
-       "n": 24,
-       "median_lift": 1.0,
-       "mean_log2_lift": -0.49
-      },
       "weekday": {
-       "n": 32,
-       "median_lift": 0.99,
-       "mean_log2_lift": -0.74
+       "n": 33,
+       "median_lift": 1.15,
+       "mean_log2_lift": -0.7
+      },
+      "weekend": {
+       "n": 22,
+       "median_lift": 0.95,
+       "mean_log2_lift": -0.42
       }
      },
      "winners": [],
@@ -373,7 +374,7 @@
      "published": "2026-11-30T08:15:06Z",
      "url": "https://www.instagram.com/reel/DgW8zqFqQMN/",
      "projected_7d_views": 1364,
-     "lift": 17.13
+     "lift": 18.68
     },
     {
      "title": "About 99% of this drone's swamp grass flags were real. It caught only 29% of the items. A ",
@@ -383,7 +384,7 @@
      "published": "2026-11-24T07:40:57Z",
      "url": "https://www.instagram.com/reel/DgHcIkHFGkB/",
      "projected_7d_views": 1245,
-     "lift": 15.64
+     "lift": 17.05
     },
     {
      "title": "Extracting rare earths can take 200 steps, a UAA biologist says. His goal is four or five.",
@@ -393,7 +394,7 @@
      "published": "2026-11-22T08:29:46Z",
      "url": "https://www.instagram.com/reel/DgCYH6oAZQR/",
      "projected_7d_views": 1173,
-     "lift": 14.73
+     "lift": 16.07
     },
     {
      "title": "Fairbanks may pause big data centers for 18 months. The research is due at month 10. The b",
@@ -403,7 +404,7 @@
      "published": "2026-11-18T08:32:33Z",
      "url": "https://www.instagram.com/reel/Df4FTI_Effi/",
      "projected_7d_views": 969,
-     "lift": 12.17
+     "lift": 13.27
     },
     {
      "title": "Alaska added about half the world's new lake area at glacier edges, by a tally of the auth",
@@ -413,67 +414,67 @@
      "published": "2026-11-28T09:32:20Z",
      "url": "https://www.instagram.com/reel/DgR8ELcRodp/",
      "projected_7d_views": 942,
-     "lift": 11.83
+     "lift": 12.9
     }
    ]
   },
   "facebook": {
-   "posts_scored": 61,
-   "baseline_7d_views": 252.7,
-   "total_projected_7d_views": 67179,
+   "posts_scored": 62,
+   "baseline_7d_views": 249.4,
+   "total_projected_7d_views": 67722,
    "age_curve_learned_from": 0,
    "levers": {
     "beat": {
      "values": {
       "energy_data_centers": {
-       "n": 11,
-       "median_lift": 1.69,
-       "mean_log2_lift": 0.34
+       "n": 12,
+       "median_lift": 1.77,
+       "mean_log2_lift": 0.46
       },
       "maritime_arctic": {
        "n": 1,
-       "median_lift": 1.18,
-       "mean_log2_lift": 0.24
+       "median_lift": 1.2,
+       "mean_log2_lift": 0.26
       },
       "public_safety": {
        "n": 4,
-       "median_lift": 1.1,
-       "mean_log2_lift": 1.1
+       "median_lift": 1.12,
+       "mean_log2_lift": 1.12
       },
       "transportation": {
        "n": 7,
-       "median_lift": 1.09,
-       "mean_log2_lift": -0.41
+       "median_lift": 1.07,
+       "mean_log2_lift": -0.52
+      },
+      "science_climate": {
+       "n": 6,
+       "median_lift": 1.07,
+       "mean_log2_lift": 0.32
       },
       "health": {
        "n": 3,
-       "median_lift": 0.97,
-       "mean_log2_lift": -1.26
-      },
-      "science_climate": {
-       "n": 7,
-       "median_lift": 0.84,
-       "mean_log2_lift": 0.21
+       "median_lift": 0.99,
+       "mean_log2_lift": -1.24
       },
       "education": {
        "n": 3,
-       "median_lift": 0.43,
-       "mean_log2_lift": -0.9
+       "median_lift": 0.44,
+       "mean_log2_lift": -1.16
       },
       "government_policy": {
-       "n": 16,
-       "median_lift": 0.11,
-       "mean_log2_lift": -2.0
+       "n": 17,
+       "median_lift": 0.12,
+       "mean_log2_lift": -1.84
       },
       "wildlife_fisheries": {
        "n": 3,
        "median_lift": 0.05,
-       "mean_log2_lift": -2.88
+       "mean_log2_lift": -2.87
       },
       "business_economy": {
        "n": 6,
        "median_lift": 0.04,
-       "mean_log2_lift": -2.74
+       "mean_log2_lift": -2.73
       }
      },
      "winners": [
@@ -489,19 +490,19 @@
     "hook": {
      "values": {
       "number": {
-       "n": 23,
-       "median_lift": 1.26,
-       "mean_log2_lift": 0.75
+       "n": 25,
+       "median_lift": 1.08,
+       "mean_log2_lift": 0.56
       },
       "named_actor": {
        "n": 24,
-       "median_lift": 0.53,
-       "mean_log2_lift": -1.74
+       "median_lift": 0.54,
+       "mean_log2_lift": -1.73
       },
       "statement": {
-       "n": 13,
-       "median_lift": 0.11,
-       "mean_log2_lift": -2.13
+       "n": 12,
+       "median_lift": 0.54,
+       "mean_log2_lift": -1.93
       },
       "question": {
        "n": 1,
@@ -518,19 +519,19 @@
     "length": {
      "values": {
       "medium": {
-       "n": 31,
-       "median_lift": 1.08,
-       "mean_log2_lift": -0.61
+       "n": 34,
+       "median_lift": 1.06,
+       "mean_log2_lift": -0.66
       },
       "long": {
-       "n": 26,
-       "median_lift": 0.91,
-       "mean_log2_lift": -1.45
+       "n": 24,
+       "median_lift": 1.0,
+       "mean_log2_lift": -1.36
       },
       "short": {
        "n": 4,
-       "median_lift": 0.46,
-       "mean_log2_lift": -0.0
+       "median_lift": 0.47,
+       "mean_log2_lift": 0.02
       }
      },
      "winners": [],
@@ -542,18 +543,18 @@
      "values": {
       "deck_reel": {
        "n": 7,
-       "median_lift": 1.75,
-       "mean_log2_lift": 0.45
+       "median_lift": 1.78,
+       "mean_log2_lift": 0.47
       },
       "film": {
-       "n": 31,
-       "median_lift": 1.18,
-       "mean_log2_lift": 0.59
+       "n": 33,
+       "median_lift": 1.11,
+       "mean_log2_lift": 0.46
       },
       "deck_photos": {
-       "n": 23,
-       "median_lift": 0.05,
-       "mean_log2_lift": -3.39
+       "n": 22,
+       "median_lift": 0.06,
+       "mean_log2_lift": -3.34
       }
      },
      "winners": [
@@ -566,14 +567,14 @@
     "lane": {
      "values": {
       "film": {
-       "n": 31,
-       "median_lift": 1.18,
-       "mean_log2_lift": 0.59
+       "n": 33,
+       "median_lift": 1.11,
+       "mean_log2_lift": 0.46
       },
       "deck": {
-       "n": 30,
+       "n": 29,
        "median_lift": 0.08,
-       "mean_log2_lift": -2.49
+       "mean_log2_lift": -2.42
       }
      },
      "winners": [],
@@ -583,49 +584,49 @@
     },
     "daypart": {
      "values": {
+      "morning": {
+       "n": 11,
+       "median_lift": 1.2,
+       "mean_log2_lift": -0.4
+      },
       "evening": {
        "n": 10,
-       "median_lift": 1.29,
-       "mean_log2_lift": 0.37
-      },
-      "morning": {
-       "n": 9,
-       "median_lift": 1.18,
-       "mean_log2_lift": -0.08
+       "median_lift": 1.17,
+       "mean_log2_lift": 0.3
       },
       "afternoon": {
        "n": 7,
        "median_lift": 1.08,
-       "mean_log2_lift": -0.47
+       "mean_log2_lift": -0.58
+      },
+      "night": {
+       "n": 24,
+       "median_lift": 0.47,
+       "mean_log2_lift": -1.79
       },
       "midday": {
        "n": 10,
-       "median_lift": 0.27,
-       "mean_log2_lift": -0.68
-      },
-      "night": {
-       "n": 25,
-       "median_lift": 0.11,
-       "mean_log2_lift": -1.98
+       "median_lift": 0.28,
+       "mean_log2_lift": -0.67
       }
      },
      "winners": [],
      "losers": [
-      "midday",
-      "night"
+      "night",
+      "midday"
      ]
     },
     "weekday": {
      "values": {
-      "weekday": {
-       "n": 32,
-       "median_lift": 1.04,
-       "mean_log2_lift": -0.5
-      },
       "weekend": {
-       "n": 29,
-       "median_lift": 0.84,
-       "mean_log2_lift": -1.4
+       "n": 27,
+       "median_lift": 1.01,
+       "mean_log2_lift": -1.31
+      },
+      "weekday": {
+       "n": 35,
+       "median_lift": 0.99,
+       "mean_log2_lift": -0.56
       }
      },
      "winners": [],
@@ -641,7 +642,7 @@
      "published": "2026-12-07T23:19:51Z",
      "url": "https://www.facebook.com/2003130316607965_1184144607912669",
      "projected_7d_views": 34952,
-     "lift": 138.3
+     "lift": 140.17
     },
     {
      "title": "200 MW is the full build planned for the Cook Inlet power link between Beluga and Soldotna",
@@ -651,7 +652,7 @@
      "published": "2026-12-08T20:01:12Z",
      "url": "https://www.facebook.com/reel/2204798993446911",
      "projected_7d_views": 7206,
-     "lift": 28.51
+     "lift": 28.9
     },
     {
      "title": "The Bird That Says No, an AI Canary for Rare Earths in Alaska",
@@ -661,7 +662,7 @@
      "published": "2026-11-22T08:28:24Z",
      "url": "https://www.facebook.com/2003130316607965/videos/1457549536502803",
      "projected_7d_views": 5475,
-     "lift": 21.66
+     "lift": 21.96
     },
     {
      "title": "About 99% of this drone's swamp grass flags were real. It caught only 29% of the items. A ",
@@ -671,7 +672,7 @@
      "published": "2026-11-24T07:38:44Z",
      "url": "https://www.facebook.com/2003130316607965/videos/1115462211260997",
      "projected_7d_views": 5441,
-     "lift": 21.53
+     "lift": 21.82
     },
     {
      "title": "7 to 0 on November 16th, then 4 to 3 on November 30th. That's Petersburg's data center pau",
@@ -681,67 +682,67 @@
      "published": "2026-12-08T18:00:27Z",
      "url": "https://www.facebook.com/2003130316607965/videos/2112613172874291",
      "projected_7d_views": 1598,
-     "lift": 6.33
+     "lift": 6.41
     }
    ]
   },
   "youtube": {
    "posts_scored": 37,
-   "baseline_7d_views": 18.7,
-   "total_projected_7d_views": 1244,
+   "baseline_7d_views": 17.0,
+   "total_projected_7d_views": 1140,
    "age_curve_learned_from": 0,
    "levers": {
     "beat": {
      "values": {
       "maritime_arctic": {
        "n": 1,
-       "median_lift": 20.87,
-       "mean_log2_lift": 4.38
+       "median_lift": 22.93,
+       "mean_log2_lift": 4.52
       },
       "wildlife_fisheries": {
        "n": 1,
-       "median_lift": 2.6,
-       "mean_log2_lift": 1.38
+       "median_lift": 2.86,
+       "mean_log2_lift": 1.52
       },
       "science_climate": {
-       "n": 6,
-       "median_lift": 1.23,
-       "mean_log2_lift": 0.08
+       "n": 5,
+       "median_lift": 1.18,
+       "mean_log2_lift": -0.43
       },
       "education": {
        "n": 3,
-       "median_lift": 1.05,
-       "mean_log2_lift": -0.31
+       "median_lift": 1.15,
+       "mean_log2_lift": -0.15
       },
       "energy_data_centers": {
        "n": 5,
-       "median_lift": 1.0,
-       "mean_log2_lift": -1.29
+       "median_lift": 1.1,
+       "mean_log2_lift": -1.18
       },
       "public_safety": {
        "n": 2,
-       "median_lift": 0.98,
-       "mean_log2_lift": -0.04
+       "median_lift": 1.07,
+       "mean_log2_lift": 0.1
       },
       "transportation": {
        "n": 4,
-       "median_lift": 0.97,
-       "mean_log2_lift": -0.09
+       "median_lift": 1.06,
+       "mean_log2_lift": 0.05
       },
       "government_policy": {
-       "n": 11,
-       "median_lift": 0.6,
-       "mean_log2_lift": -0.65
+       "n": 12,
+       "median_lift": 0.68,
+       "mean_log2_lift": -0.47
       },
       "health": {
        "n": 2,
-       "median_lift": 0.5,
-       "mean_log2_lift": -1.53
+       "median_lift": 0.55,
+       "mean_log2_lift": -1.4
       },
       "business_economy": {
        "n": 2,
        "median_lift": 0.08,
-       "mean_log2_lift": -3.71
+       "mean_log2_lift": -3.57
       }
      },
      "winners": [],
@@ -752,19 +753,19 @@
     "hook": {
      "values": {
       "statement": {
-       "n": 12,
-       "median_lift": 1.13,
-       "mean_log2_lift": 0.21
+       "n": 11,
+       "median_lift": 1.18,
+       "mean_log2_lift": 0.13
+      },
+      "number": {
+       "n": 15,
+       "median_lift": 1.0,
+       "mean_log2_lift": -0.85
       },
       "named_actor": {
        "n": 11,
-       "median_lift": 0.86,
-       "mean_log2_lift": -0.72
-      },
-      "number": {
-       "n": 14,
-       "median_lift": 0.74,
-       "mean_log2_lift": -0.99
+       "median_lift": 0.94,
+       "mean_log2_lift": -0.58
       }
      },
      "winners": [],
@@ -774,18 +775,18 @@
      "values": {
       "short": {
        "n": 1,
-       "median_lift": 1.28,
-       "mean_log2_lift": 0.36
+       "median_lift": 1.41,
+       "mean_log2_lift": 0.5
       },
       "medium": {
        "n": 31,
        "median_lift": 1.0,
-       "mean_log2_lift": -0.58
+       "mean_log2_lift": -0.55
       },
       "long": {
        "n": 5,
-       "median_lift": 0.86,
-       "mean_log2_lift": -0.34
+       "median_lift": 0.94,
+       "mean_log2_lift": -0.2
       }
      },
      "winners": [],
@@ -795,13 +796,13 @@
      "values": {
       "film": {
        "n": 29,
-       "median_lift": 1.03,
-       "mean_log2_lift": -0.24
+       "median_lift": 1.12,
+       "mean_log2_lift": -0.19
       },
       "deck_reel": {
        "n": 8,
-       "median_lift": 0.28,
-       "mean_log2_lift": -1.55
+       "median_lift": 0.31,
+       "mean_log2_lift": -1.51
       }
      },
      "winners": [],
@@ -813,13 +814,13 @@
      "values": {
       "film": {
        "n": 29,
-       "median_lift": 1.03,
-       "mean_log2_lift": -0.24
+       "median_lift": 1.12,
+       "mean_log2_lift": -0.19
       },
       "deck": {
        "n": 8,
-       "median_lift": 0.28,
-       "mean_log2_lift": -1.55
+       "median_lift": 0.31,
+       "mean_log2_lift": -1.51
       }
      },
      "winners": [],
@@ -830,34 +831,33 @@
     "daypart": {
      "values": {
       "morning": {
-       "n": 8,
-       "median_lift": 1.96,
-       "mean_log2_lift": 0.71
+       "n": 9,
+       "median_lift": 1.58,
+       "mean_log2_lift": 0.73
+      },
+      "night": {
+       "n": 11,
+       "median_lift": 1.18,
+       "mean_log2_lift": 0.13
       },
       "evening": {
        "n": 3,
-       "median_lift": 1.87,
-       "mean_log2_lift": 0.68
-      },
-      "night": {
-       "n": 12,
-       "median_lift": 1.13,
-       "mean_log2_lift": 0.21
+       "median_lift": 1.18,
+       "mean_log2_lift": 0.54
       },
       "afternoon": {
        "n": 4,
-       "median_lift": 0.4,
-       "mean_log2_lift": -1.62
+       "median_lift": 0.45,
+       "mean_log2_lift": -1.47
       },
       "midday": {
        "n": 10,
-       "median_lift": 0.14,
-       "mean_log2_lift": -2.29
+       "median_lift": 0.15,
+       "mean_log2_lift": -2.15
       }
      },
      "winners": [
-      "morning",
-      "evening"
+      "morning"
      ],
      "losers": [
       "afternoon",
@@ -866,15 +866,15 @@
     },
     "weekday": {
      "values": {
-      "weekend": {
-       "n": 17,
-       "median_lift": 1.0,
-       "mean_log2_lift": -0.75
-      },
       "weekday": {
-       "n": 20,
+       "n": 21,
+       "median_lift": 1.0,
+       "mean_log2_lift": -0.22
+      },
+      "weekend": {
+       "n": 16,
        "median_lift": 0.96,
-       "mean_log2_lift": -0.32
+       "mean_log2_lift": -0.82
       }
      },
      "winners": [],
@@ -890,7 +890,7 @@
      "published": "2026-12-03T16:01:42Z",
      "url": "https://www.youtube.com/watch?v=ch_IbkzL5rk",
      "projected_7d_views": 389,
-     "lift": 20.87
+     "lift": 22.93
     },
     {
      "title": "Anchorage police drone pods and the rules written first · Rules First",
@@ -900,17 +900,7 @@
      "published": "2026-12-07T16:00:19Z",
      "url": "https://www.youtube.com/watch?v=FUyRShRy1JU",
      "projected_7d_views": 149,
-     "lift": 7.97
-    },
-    {
-     "title": "The Forest Can't Stand on the Ice · a random forest maps 30,774 Alaska lakes",
-     "format": "film",
-     "beat": "science_climate",
-     "hook": "statement",
-     "published": "2026-11-16T08:43:48Z",
-     "url": "https://www.youtube.com/watch?v=UVLPEyzJEQs",
-     "projected_7d_views": 106,
-     "lift": 5.67
+     "lift": 8.77
     },
     {
      "title": "The FAA Ground Stop, the AI, and the Router | Alaska.Ai Dispatch",
@@ -920,7 +910,7 @@
      "published": "2026-11-19T08:54:59Z",
      "url": "https://www.youtube.com/watch?v=Y1UTckuel24",
      "projected_7d_views": 49,
-     "lift": 2.62
+     "lift": 2.88
     },
     {
      "title": "AI counts Alaska caribou from Fish and Game survey photos",
@@ -930,67 +920,77 @@
      "published": "2026-12-05T17:01:56Z",
      "url": "https://www.youtube.com/watch?v=i4hpR74aEdw",
      "projected_7d_views": 48,
-     "lift": 2.6
+     "lift": 2.86
+    },
+    {
+     "title": "Army seeks robot mules and sleds for Alaska's 11th Airborne",
+     "format": "film",
+     "beat": "transportation",
+     "hook": "statement",
+     "published": "2026-12-06T17:01:01Z",
+     "url": "https://www.youtube.com/watch?v=NncCNUUbLGs",
+     "projected_7d_views": 46,
+     "lift": 2.73
     }
    ]
   },
   "tiktok": {
-   "posts_scored": 55,
-   "baseline_7d_views": 124.0,
-   "total_projected_7d_views": 8780,
+   "posts_scored": 54,
+   "baseline_7d_views": 117.8,
+   "total_projected_7d_views": 8279,
    "age_curve_learned_from": 0,
    "levers": {
     "beat": {
      "values": {
       "business_economy": {
        "n": 4,
-       "median_lift": 3.44,
-       "mean_log2_lift": 0.28
+       "median_lift": 3.62,
+       "mean_log2_lift": 0.34
       },
       "maritime_arctic": {
        "n": 1,
-       "median_lift": 1.48,
-       "mean_log2_lift": 0.56
-      },
-      "energy_data_centers": {
-       "n": 8,
-       "median_lift": 1.4,
-       "mean_log2_lift": -0.76
+       "median_lift": 1.55,
+       "mean_log2_lift": 0.64
       },
       "wildlife_fisheries": {
        "n": 3,
+       "median_lift": 1.42,
+       "mean_log2_lift": 0.4
+      },
+      "energy_data_centers": {
+       "n": 9,
        "median_lift": 1.35,
-       "mean_log2_lift": 0.33
+       "mean_log2_lift": -1.0
       },
       "science_climate": {
-       "n": 7,
-       "median_lift": 1.19,
-       "mean_log2_lift": -0.17
+       "n": 6,
+       "median_lift": 1.15,
+       "mean_log2_lift": -0.31
       },
       "public_safety": {
        "n": 5,
-       "median_lift": 0.97,
-       "mean_log2_lift": 0.08
+       "median_lift": 1.02,
+       "mean_log2_lift": 0.15
       },
       "transportation": {
        "n": 7,
-       "median_lift": 0.96,
-       "mean_log2_lift": -0.49
-      },
-      "education": {
-       "n": 2,
-       "median_lift": 0.91,
-       "mean_log2_lift": -0.43
+       "median_lift": 0.94,
+       "mean_log2_lift": -0.56
       },
       "government_policy": {
-       "n": 14,
-       "median_lift": 0.83,
+       "n": 13,
+       "median_lift": 0.86,
        "mean_log2_lift": -0.91
       },
       "health": {
        "n": 3,
-       "median_lift": 0.63,
-       "mean_log2_lift": -1.66
+       "median_lift": 0.66,
+       "mean_log2_lift": -1.61
+      },
+      "education": {
+       "n": 2,
+       "median_lift": 0.6,
+       "mean_log2_lift": -0.82
       },
       "other": {
        "n": 1,
@@ -1000,8 +1000,8 @@
      },
      "winners": [
       "business_economy",
-      "energy_data_centers",
-      "wildlife_fisheries"
+      "wildlife_fisheries",
+      "energy_data_centers"
      ],
      "losers": [
       "health"
@@ -1011,23 +1011,23 @@
      "values": {
       "question": {
        "n": 1,
-       "median_lift": 12.94,
-       "mean_log2_lift": 3.69
-      },
-      "number": {
-       "n": 21,
-       "median_lift": 1.21,
-       "mean_log2_lift": -0.96
+       "median_lift": 13.62,
+       "mean_log2_lift": 3.77
       },
       "statement": {
-       "n": 12,
-       "median_lift": 1.14,
-       "mean_log2_lift": -0.18
+       "n": 11,
+       "median_lift": 1.24,
+       "mean_log2_lift": -0.14
+      },
+      "number": {
+       "n": 22,
+       "median_lift": 0.98,
+       "mean_log2_lift": -1.14
       },
       "named_actor": {
-       "n": 21,
-       "median_lift": 0.84,
-       "mean_log2_lift": -0.57
+       "n": 20,
+       "median_lift": 0.93,
+       "mean_log2_lift": -0.52
       }
      },
      "winners": [],
@@ -1035,20 +1035,20 @@
     },
     "length": {
      "values": {
-      "medium": {
-       "n": 15,
-       "median_lift": 1.1,
-       "mean_log2_lift": -0.4
-      },
       "short": {
-       "n": 25,
-       "median_lift": 1.02,
-       "mean_log2_lift": -1.03
+       "n": 24,
+       "median_lift": 1.01,
+       "mean_log2_lift": -1.05
       },
       "long": {
        "n": 15,
-       "median_lift": 0.96,
-       "mean_log2_lift": 0.08
+       "median_lift": 1.01,
+       "mean_log2_lift": 0.15
+      },
+      "medium": {
+       "n": 15,
+       "median_lift": 0.99,
+       "mean_log2_lift": -0.69
       }
      },
      "winners": [],
@@ -1058,13 +1058,13 @@
      "values": {
       "film": {
        "n": 32,
-       "median_lift": 1.15,
-       "mean_log2_lift": -0.23
+       "median_lift": 1.04,
+       "mean_log2_lift": -0.36
       },
       "deck_photos": {
-       "n": 23,
-       "median_lift": 0.75,
-       "mean_log2_lift": -1.01
+       "n": 22,
+       "median_lift": 0.73,
+       "mean_log2_lift": -0.99
       }
      },
      "winners": [],
@@ -1074,13 +1074,13 @@
      "values": {
       "film": {
        "n": 32,
-       "median_lift": 1.15,
-       "mean_log2_lift": -0.23
+       "median_lift": 1.04,
+       "mean_log2_lift": -0.36
       },
       "deck": {
-       "n": 23,
-       "median_lift": 0.75,
-       "mean_log2_lift": -1.01
+       "n": 22,
+       "median_lift": 0.73,
+       "mean_log2_lift": -0.99
       }
      },
      "winners": [],
@@ -1090,33 +1090,31 @@
      "values": {
       "morning": {
        "n": 1,
-       "median_lift": 6.36,
-       "mean_log2_lift": 2.67
+       "median_lift": 6.69,
+       "mean_log2_lift": 2.74
       },
       "afternoon": {
        "n": 14,
-       "median_lift": 1.46,
-       "mean_log2_lift": -1.07
+       "median_lift": 1.22,
+       "mean_log2_lift": -1.14
       },
       "night": {
-       "n": 25,
-       "median_lift": 0.96,
-       "mean_log2_lift": 0.01
+       "n": 24,
+       "median_lift": 0.98,
+       "mean_log2_lift": -0.05
       },
       "evening": {
        "n": 8,
-       "median_lift": 0.96,
-       "mean_log2_lift": -0.5
+       "median_lift": 0.95,
+       "mean_log2_lift": -0.56
       },
       "midday": {
        "n": 7,
-       "median_lift": 0.04,
-       "mean_log2_lift": -2.08
+       "median_lift": 0.05,
+       "mean_log2_lift": -2.05
       }
      },
-     "winners": [
-      "afternoon"
-     ],
+     "winners": [],
      "losers": [
       "midday"
      ]
@@ -1124,14 +1122,14 @@
     "weekday": {
      "values": {
       "weekday": {
-       "n": 31,
-       "median_lift": 1.02,
-       "mean_log2_lift": -0.28
+       "n": 32,
+       "median_lift": 1.01,
+       "mean_log2_lift": -0.39
       },
       "weekend": {
-       "n": 24,
-       "median_lift": 0.93,
-       "mean_log2_lift": -0.92
+       "n": 22,
+       "median_lift": 0.98,
+       "mean_log2_lift": -0.95
       }
      },
      "winners": [],
@@ -1147,7 +1145,7 @@
      "published": "2026-11-26T08:20:17Z",
      "url": "https://www.tiktok.com/@alaskaai_/video/7712391551594368287",
      "projected_7d_views": 1605,
-     "lift": 12.94
+     "lift": 13.62
     },
     {
      "title": "200 MW under Cook Inlet starts with two converter stations, and AEA just put their design ",
@@ -1157,7 +1155,7 @@
      "published": "2026-12-08T19:46:15Z",
      "url": "https://www.tiktok.com/@alaskaai_/video/7717021550926482719",
      "projected_7d_views": 788,
-     "lift": 6.36
+     "lift": 6.69
     },
     {
      "title": "13 Shishaldin eruptions, and a model caught the tremor months before",
@@ -1167,7 +1165,7 @@
      "published": "2026-12-08T20:31:13Z",
      "url": "https://www.tiktok.com/@alaskaai_/video/7717033044263128333",
      "projected_7d_views": 293,
-     "lift": 2.37
+     "lift": 2.49
     },
     {
      "title": "Alaska State Troopers paid $61,000 for Closure's AI license",
@@ -1177,7 +1175,7 @@
      "published": "2026-12-05T04:01:18Z",
      "url": "https://www.tiktok.com/@alaskaai_/video/7715664754894736654",
      "projected_7d_views": 256,
-     "lift": 2.07
+     "lift": 2.18
     },
     {
      "title": "Alaska Fish and Game marked 107,527 caribou in 25 survey photos. An AI trained on those do",
@@ -1187,32 +1185,32 @@
      "published": "2026-12-06T00:01:19Z",
      "url": "https://www.tiktok.com/@alaskaai_/video/7715974013620653325",
      "projected_7d_views": 242,
-     "lift": 1.96
+     "lift": 2.06
     }
    ]
   },
   "linkedin": {
-   "posts_scored": 55,
-   "baseline_7d_views": 19.3,
-   "total_projected_7d_views": 1330,
+   "posts_scored": 54,
+   "baseline_7d_views": 19.4,
+   "total_projected_7d_views": 1317,
    "age_curve_learned_from": 0,
    "levers": {
     "beat": {
      "values": {
       "maritime_arctic": {
        "n": 1,
-       "median_lift": 1.61,
+       "median_lift": 1.6,
        "mean_log2_lift": 0.68
       },
       "energy_data_centers": {
-       "n": 9,
-       "median_lift": 1.59,
-       "mean_log2_lift": 0.35
+       "n": 10,
+       "median_lift": 1.57,
+       "mean_log2_lift": 0.38
       },
       "science_climate": {
-       "n": 7,
-       "median_lift": 1.42,
-       "mean_log2_lift": 0.58
+       "n": 6,
+       "median_lift": 1.44,
+       "mean_log2_lift": 0.61
       },
       "wildlife_fisheries": {
        "n": 3,
@@ -1222,7 +1220,7 @@
       "education": {
        "n": 1,
        "median_lift": 1.0,
-       "mean_log2_lift": 0.0
+       "mean_log2_lift": -0.0
       },
       "business_economy": {
        "n": 5,
@@ -1235,14 +1233,14 @@
        "mean_log2_lift": 0.06
       },
       "government_policy": {
-       "n": 14,
+       "n": 13,
        "median_lift": 0.77,
-       "mean_log2_lift": -0.23
+       "mean_log2_lift": -0.26
       },
       "public_safety": {
        "n": 4,
        "median_lift": 0.58,
-       "mean_log2_lift": -0.34
+       "mean_log2_lift": -0.35
       },
       "health": {
        "n": 3,
@@ -1263,18 +1261,18 @@
      "values": {
       "number": {
        "n": 20,
-       "median_lift": 1.44,
-       "mean_log2_lift": 0.42
+       "median_lift": 1.5,
+       "mean_log2_lift": 0.4
       },
       "question": {
        "n": 1,
-       "median_lift": 1.09,
+       "median_lift": 1.08,
        "mean_log2_lift": 0.12
       },
       "statement": {
-       "n": 14,
-       "median_lift": 0.96,
-       "mean_log2_lift": -0.05
+       "n": 13,
+       "median_lift": 1.03,
+       "mean_log2_lift": -0.02
       },
       "named_actor": {
        "n": 20,
@@ -1291,18 +1289,18 @@
      "values": {
       "short": {
        "n": 3,
-       "median_lift": 2.3,
+       "median_lift": 2.29,
        "mean_log2_lift": 1.37
       },
       "long": {
-       "n": 35,
+       "n": 33,
        "median_lift": 1.0,
-       "mean_log2_lift": 0.08
+       "mean_log2_lift": 0.06
       },
       "medium": {
-       "n": 17,
-       "median_lift": 0.83,
-       "mean_log2_lift": -0.28
+       "n": 18,
+       "median_lift": 0.9,
+       "mean_log2_lift": -0.23
       }
      },
      "winners": [
@@ -1315,17 +1313,17 @@
       "deck_photos": {
        "n": 8,
        "median_lift": 1.68,
-       "mean_log2_lift": 0.7
+       "mean_log2_lift": 0.69
       },
       "film": {
        "n": 24,
        "median_lift": 0.97,
-       "mean_log2_lift": 0.04
+       "mean_log2_lift": 0.02
       },
       "deck_pdf": {
-       "n": 23,
-       "median_lift": 0.95,
-       "mean_log2_lift": -0.19
+       "n": 22,
+       "median_lift": 0.96,
+       "mean_log2_lift": -0.18
       }
      },
      "winners": [
@@ -1336,14 +1334,14 @@
     "lane": {
      "values": {
       "deck": {
-       "n": 31,
-       "median_lift": 1.0,
-       "mean_log2_lift": 0.04
+       "n": 30,
+       "median_lift": 1.02,
+       "mean_log2_lift": 0.05
       },
       "film": {
        "n": 24,
        "median_lift": 0.97,
-       "mean_log2_lift": 0.04
+       "mean_log2_lift": 0.02
       }
      },
      "winners": [],
@@ -1364,12 +1362,12 @@
       "afternoon": {
        "n": 4,
        "median_lift": 0.89,
-       "mean_log2_lift": -0.1
+       "mean_log2_lift": -0.25
       },
       "night": {
-       "n": 25,
-       "median_lift": 0.83,
-       "mean_log2_lift": -0.15
+       "n": 24,
+       "median_lift": 0.85,
+       "mean_log2_lift": -0.13
       },
       "evening": {
        "n": 4,
@@ -1388,13 +1386,13 @@
     "weekday": {
      "values": {
       "weekend": {
-       "n": 23,
-       "median_lift": 1.05,
-       "mean_log2_lift": 0.08
+       "n": 21,
+       "median_lift": 1.04,
+       "mean_log2_lift": 0.09
       },
       "weekday": {
-       "n": 32,
-       "median_lift": 0.99,
+       "n": 33,
+       "median_lift": 1.0,
        "mean_log2_lift": 0.0
       }
      },
@@ -1411,7 +1409,7 @@
      "published": "2026-12-08T19:57:35Z",
      "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7536156957544607744/",
      "projected_7d_views": 86,
-     "lift": 4.48
+     "lift": 4.47
     },
     {
      "title": "200 MW is the full build planned for the Cook Inlet power link, and on November 30th the A",
@@ -1421,7 +1419,7 @@
      "published": "2026-12-07T23:19:55Z",
      "url": "https://www.linkedin.com/feed/update/urn:li:share:7535845552689725442/",
      "projected_7d_views": 74,
-     "lift": 3.88
+     "lift": 3.87
     },
     {
      "title": "Two Runs Out of Nenana",
@@ -1431,7 +1429,7 @@
      "published": "2026-11-23T08:12:35Z",
      "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7530543722166673408/",
      "projected_7d_views": 68,
-     "lift": 3.52
+     "lift": 3.51
     },
     {
      "title": "13 explosive events in four months. That is what Shishaldin Volcano on Unimak Island produ",
@@ -1441,7 +1439,7 @@
      "published": "2026-12-08T18:45:11Z",
      "url": "https://www.linkedin.com/feed/update/urn:li:share:7536138802025779202/",
      "projected_7d_views": 62,
-     "lift": 3.26
+     "lift": 3.25
     },
     {
      "title": "Alaska could get 116% to 594% more lightning strikes by 2100, under high emissions. Lightn",
@@ -1451,7 +1449,7 @@
      "published": "2026-11-27T08:26:26Z",
      "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7531996756453064705/",
      "projected_7d_views": 57,
-     "lift": 2.95
+     "lift": 2.94
     }
    ]
   },
@@ -1702,57 +1700,57 @@
    ]
   },
   "threads": {
-   "posts_scored": 26,
-   "baseline_7d_views": 2.6,
-   "total_projected_7d_views": 123,
+   "posts_scored": 28,
+   "baseline_7d_views": 2.9,
+   "total_projected_7d_views": 130,
    "age_curve_learned_from": 0,
    "levers": {
     "beat": {
      "values": {
       "business_economy": {
        "n": 2,
-       "median_lift": 3.84,
-       "mean_log2_lift": 1.89
-      },
-      "education": {
-       "n": 1,
-       "median_lift": 2.46,
-       "mean_log2_lift": 1.3
+       "median_lift": 3.48,
+       "mean_log2_lift": 1.75
       },
       "science_climate": {
        "n": 2,
-       "median_lift": 2.43,
-       "mean_log2_lift": 1.27
+       "median_lift": 2.2,
+       "mean_log2_lift": 1.13
       },
       "wildlife_fisheries": {
        "n": 1,
-       "median_lift": 2.33,
-       "mean_log2_lift": 1.22
+       "median_lift": 2.11,
+       "mean_log2_lift": 1.08
+      },
+      "education": {
+       "n": 2,
+       "median_lift": 1.63,
+       "mean_log2_lift": 0.61
       },
       "energy_data_centers": {
-       "n": 6,
-       "median_lift": 1.13,
-       "mean_log2_lift": 0.17
+       "n": 7,
+       "median_lift": 1.09,
+       "mean_log2_lift": 0.09
       },
       "government_policy": {
        "n": 9,
-       "median_lift": 0.93,
-       "mean_log2_lift": -0.66
+       "median_lift": 0.84,
+       "mean_log2_lift": -0.77
       },
       "transportation": {
        "n": 2,
-       "median_lift": 0.86,
-       "mean_log2_lift": -0.22
+       "median_lift": 0.78,
+       "mean_log2_lift": -0.36
       },
       "maritime_arctic": {
        "n": 2,
-       "median_lift": 0.73,
-       "mean_log2_lift": -0.48
+       "median_lift": 0.66,
+       "mean_log2_lift": -0.62
       },
       "health": {
        "n": 1,
-       "median_lift": 0.58,
-       "mean_log2_lift": -0.79
+       "median_lift": 0.52,
+       "mean_log2_lift": -0.94
       }
      },
      "winners": [],
@@ -1762,23 +1760,23 @@
      "values": {
       "callback": {
        "n": 2,
-       "median_lift": 5.53,
-       "mean_log2_lift": 2.35
+       "median_lift": 5.01,
+       "mean_log2_lift": 2.21
       },
       "named_actor": {
        "n": 8,
-       "median_lift": 1.28,
-       "mean_log2_lift": 0.7
+       "median_lift": 1.16,
+       "mean_log2_lift": 0.56
+      },
+      "number": {
+       "n": 15,
+       "median_lift": 0.8,
+       "mean_log2_lift": -0.57
       },
       "statement": {
        "n": 3,
-       "median_lift": 0.88,
-       "mean_log2_lift": -0.36
-      },
-      "number": {
-       "n": 13,
-       "median_lift": 0.84,
-       "mean_log2_lift": -0.57
+       "median_lift": 0.8,
+       "mean_log2_lift": -0.5
       }
      },
      "winners": [],
@@ -1787,19 +1785,17 @@
     "length": {
      "values": {
       "medium": {
-       "n": 16,
-       "median_lift": 1.75,
-       "mean_log2_lift": 0.8
+       "n": 18,
+       "median_lift": 1.29,
+       "mean_log2_lift": 0.62
       },
       "short": {
        "n": 10,
-       "median_lift": 0.69,
-       "mean_log2_lift": -1.11
+       "median_lift": 0.62,
+       "mean_log2_lift": -1.22
       }
      },
-     "winners": [
-      "medium"
-     ],
+     "winners": [],
      "losers": [
       "short"
      ]
@@ -1808,13 +1804,13 @@
      "values": {
       "deck_photos": {
        "n": 17,
-       "median_lift": 1.21,
-       "mean_log2_lift": 0.15
+       "median_lift": 1.09,
+       "mean_log2_lift": 0.02
       },
       "film": {
-       "n": 9,
-       "median_lift": 0.88,
-       "mean_log2_lift": -0.08
+       "n": 11,
+       "median_lift": 0.85,
+       "mean_log2_lift": -0.13
       }
      },
      "winners": [],
@@ -1824,13 +1820,13 @@
      "values": {
       "deck": {
        "n": 17,
-       "median_lift": 1.21,
-       "mean_log2_lift": 0.15
+       "median_lift": 1.09,
+       "mean_log2_lift": 0.02
       },
       "film": {
-       "n": 9,
-       "median_lift": 0.88,
-       "mean_log2_lift": -0.08
+       "n": 11,
+       "median_lift": 0.85,
+       "mean_log2_lift": -0.13
       }
      },
      "winners": [],
@@ -1838,30 +1834,30 @@
     },
     "daypart": {
      "values": {
-      "afternoon": {
-       "n": 3,
-       "median_lift": 2.67,
-       "mean_log2_lift": -0.46
-      },
       "evening": {
        "n": 1,
-       "median_lift": 2.46,
-       "mean_log2_lift": 1.3
+       "median_lift": 2.23,
+       "mean_log2_lift": 1.16
+      },
+      "afternoon": {
+       "n": 4,
+       "median_lift": 1.73,
+       "mean_log2_lift": -0.4
       },
       "night": {
        "n": 1,
-       "median_lift": 1.23,
-       "mean_log2_lift": 0.3
+       "median_lift": 1.12,
+       "mean_log2_lift": 0.16
       },
       "midday": {
        "n": 6,
-       "median_lift": 1.13,
-       "mean_log2_lift": 0.05
+       "median_lift": 1.03,
+       "mean_log2_lift": -0.06
       },
       "morning": {
-       "n": 15,
-       "median_lift": 0.88,
-       "mean_log2_lift": 0.08
+       "n": 16,
+       "median_lift": 0.82,
+       "mean_log2_lift": -0.03
       }
      },
      "winners": [
@@ -1873,13 +1869,13 @@
      "values": {
       "weekend": {
        "n": 10,
-       "median_lift": 2.6,
-       "mean_log2_lift": 0.68
+       "median_lift": 2.35,
+       "mean_log2_lift": 0.55
       },
       "weekday": {
-       "n": 16,
-       "median_lift": 0.9,
-       "mean_log2_lift": -0.31
+       "n": 18,
+       "median_lift": 0.84,
+       "mean_log2_lift": -0.37
       }
      },
      "winners": [
@@ -1897,7 +1893,7 @@
      "published": "2026-12-05T20:30:31Z",
      "url": "https://www.threads.com/@alaskaai_/post/DglJDXQjGPn",
      "projected_7d_views": 20,
-     "lift": 7.64
+     "lift": 6.92
     },
     {
      "title": "Chugach Electric booked LNG import room at Nikiski for about $54 million a year. It hasn't",
@@ -1907,7 +1903,7 @@
      "published": "2026-12-05T18:01:19Z",
      "url": "https://www.threads.com/@alaskaai_/post/Dgk39lgjCem",
      "projected_7d_views": 17,
-     "lift": 6.6
+     "lift": 5.98
     },
     {
      "title": "Alaska owns a $20 million data center company and on Monday it gets a new board. AIDEA vot",
@@ -1917,7 +1913,7 @@
      "published": "2026-12-05T23:42:14Z",
      "url": "https://www.threads.com/@alaskaai_/post/Dgle_qWDPV6",
      "projected_7d_views": 12,
-     "lift": 4.83
+     "lift": 4.37
     },
     {
      "title": "We read the state checkbook so you don't have to. Nine payments since July 7th for MyAlask",
@@ -1927,7 +1923,7 @@
      "published": "2026-12-06T16:45:24Z",
      "url": "https://www.threads.com/@alaskaai_/post/DgnUEeijMze",
      "projected_7d_views": 8,
-     "lift": 3.42
+     "lift": 3.1
     },
     {
      "title": "Character AI has a buyer. Smirks and Pangs won the auction with $24.7 million in cash, and",
@@ -1937,12 +1933,12 @@
      "published": "2026-12-07T00:03:31Z",
      "url": "https://www.threads.com/@alaskaai_/post/DgoGMWuDLoS",
      "projected_7d_views": 7,
-     "lift": 2.86
+     "lift": 2.59
     }
    ]
   },
   "pinterest": {
-   "posts_scored": 30,
+   "posts_scored": 32,
    "baseline_7d_views": 0.0,
    "total_projected_7d_views": 18,
    "age_curve_learned_from": 0,
@@ -1955,14 +1951,14 @@
        "mean_log2_lift": 1.1
       },
       "government_policy": {
-       "n": 8,
+       "n": 9,
        "median_lift": 0.0,
-       "mean_log2_lift": -3.45
+       "mean_log2_lift": -3.54
       },
       "energy_data_centers": {
-       "n": 8,
+       "n": 9,
        "median_lift": 0.0,
-       "mean_log2_lift": -3.57
+       "mean_log2_lift": -3.65
       },
       "science_climate": {
        "n": 5,
@@ -2006,7 +2002,7 @@
     "hook": {
      "values": {
       "named_actor": {
-       "n": 14,
+       "n": 15,
        "median_lift": 0.0,
        "mean_log2_lift": -4.32
       },
@@ -2016,9 +2012,9 @@
        "mean_log2_lift": -1.82
       },
       "number": {
-       "n": 5,
+       "n": 6,
        "median_lift": 0.0,
-       "mean_log2_lift": -3.24
+       "mean_log2_lift": -3.42
       },
       "question": {
        "n": 1,
@@ -2041,9 +2037,9 @@
        "mean_log2_lift": -1.61
       },
       "short": {
-       "n": 28,
+       "n": 30,
        "median_lift": 0.0,
-       "mean_log2_lift": -3.43
+       "mean_log2_lift": -3.49
       }
      },
      "winners": [],
@@ -2054,14 +2050,14 @@
     "format": {
      "values": {
       "deck_photos": {
-       "n": 25,
+       "n": 26,
        "median_lift": 0.0,
-       "mean_log2_lift": -3.34
+       "mean_log2_lift": -3.38
       },
       "film": {
-       "n": 5,
+       "n": 6,
        "median_lift": 0.0,
-       "mean_log2_lift": -3.12
+       "mean_log2_lift": -3.32
       }
      },
      "winners": [],
@@ -2073,14 +2069,14 @@
     "lane": {
      "values": {
       "deck": {
-       "n": 25,
+       "n": 26,
        "median_lift": 0.0,
-       "mean_log2_lift": -3.34
+       "mean_log2_lift": -3.38
       },
       "film": {
-       "n": 5,
+       "n": 6,
        "median_lift": 0.0,
-       "mean_log2_lift": -3.12
+       "mean_log2_lift": -3.32
       }
      },
      "winners": [],
@@ -2091,15 +2087,15 @@
     },
     "daypart": {
      "values": {
+      "afternoon": {
+       "n": 13,
+       "median_lift": 0.0,
+       "mean_log2_lift": -1.98
+      },
       "midday": {
        "n": 12,
        "median_lift": 0.0,
        "mean_log2_lift": -4.32
-      },
-      "afternoon": {
-       "n": 12,
-       "median_lift": 0.0,
-       "mean_log2_lift": -1.79
       },
       "evening": {
        "n": 5,
@@ -2107,15 +2103,15 @@
        "mean_log2_lift": -4.32
       },
       "morning": {
-       "n": 1,
+       "n": 2,
        "median_lift": 0.0,
        "mean_log2_lift": -4.32
       }
      },
      "winners": [],
      "losers": [
-      "midday",
       "afternoon",
+      "midday",
       "evening"
      ]
     },
@@ -2127,7 +2123,7 @@
        "mean_log2_lift": -2.53
       },
       "weekday": {
-       "n": 13,
+       "n": 15,
        "median_lift": 0.0,
        "mean_log2_lift": -4.32
       }
@@ -2195,72 +2191,66 @@
  },
  "follows": {
   "window_days": 30,
-  "total": 39.0,
+  "total": 87.0,
   "by_platform": {
+   "facebook": {
+    "follows": 64.0,
+    "posts_measured": 77,
+    "source": "Page daily follows shared by views (estimate)"
+   },
    "tiktok": {
     "follows": 23.0,
-    "posts_measured": 55,
+    "posts_measured": 54,
     "source": "per post"
-   },
-   "facebook": {
-    "follows": 16.0,
-    "posts_measured": 74,
-    "source": "Page daily follows shared by views (estimate)"
    },
    "instagram": {
     "follows": 0.0,
-    "posts_measured": 18,
+    "posts_measured": 17,
     "source": "per post"
    },
    "pinterest": {
     "follows": 0.0,
-    "posts_measured": 25,
+    "posts_measured": 26,
     "source": "per post"
    }
   },
   "levers": {
    "beat": {
+    "energy_data_centers": {
+     "n": 36,
+     "follows": 25.5,
+     "expected": 12.5,
+     "lift": 1.97
+    },
     "science_climate": {
-     "n": 21,
-     "follows": 7.9,
-     "expected": 4.0,
-     "lift": 1.78
+     "n": 19,
+     "follows": 8.6,
+     "expected": 6.7,
+     "lift": 1.24
     },
     "business_economy": {
      "n": 19,
-     "follows": 5.4,
-     "expected": 2.9,
-     "lift": 1.64
+     "follows": 7.1,
+     "expected": 6.1,
+     "lift": 1.14
     },
     "maritime_arctic": {
      "n": 2,
      "follows": 1.1,
-     "expected": 0.5,
-     "lift": 1.42
+     "expected": 0.9,
+     "lift": 1.12
     },
     "public_safety": {
      "n": 10,
      "follows": 3.4,
-     "expected": 2.4,
-     "lift": 1.29
+     "expected": 4.0,
+     "lift": 0.87
     },
     "wildlife_fisheries": {
      "n": 8,
      "follows": 2.2,
-     "expected": 1.5,
-     "lift": 1.27
-    },
-    "energy_data_centers": {
-     "n": 33,
-     "follows": 5.3,
-     "expected": 5.4,
-     "lift": 0.99
-    },
-    "government_policy": {
-     "n": 49,
-     "follows": 6.3,
-     "expected": 8.7,
-     "lift": 0.76
+     "expected": 2.7,
+     "lift": 0.86
     },
     "other": {
      "n": 1,
@@ -2268,22 +2258,28 @@
      "expected": 0.3,
      "lift": 0.76
     },
+    "government_policy": {
+     "n": 50,
+     "follows": 12.2,
+     "expected": 17.9,
+     "lift": 0.7
+    },
     "education": {
      "n": 6,
-     "follows": 0.1,
-     "expected": 1.4,
-     "lift": 0.44
-    },
-    "health": {
-     "n": 8,
-     "follows": 0.0,
-     "expected": 1.5,
-     "lift": 0.4
+     "follows": 1.4,
+     "expected": 3.0,
+     "lift": 0.6
     },
     "transportation": {
      "n": 15,
-     "follows": 0.5,
-     "expected": 3.6,
+     "follows": 1.5,
+     "expected": 6.4,
+     "lift": 0.34
+    },
+    "health": {
+     "n": 8,
+     "follows": 0.2,
+     "expected": 2.7,
      "lift": 0.32
     }
    },
@@ -2291,14 +2287,14 @@
     "question": {
      "n": 3,
      "follows": 5.0,
-     "expected": 0.5,
-     "lift": 3.96
+     "expected": 0.9,
+     "lift": 3.13
     },
     "number": {
-     "n": 62,
-     "follows": 19.5,
-     "expected": 13.1,
-     "lift": 1.45
+     "n": 65,
+     "follows": 45.1,
+     "expected": 27.4,
+     "lift": 1.62
     },
     "callback": {
      "n": 1,
@@ -2307,92 +2303,100 @@
      "lift": 1.0
     },
     "statement": {
-     "n": 38,
-     "follows": 4.2,
-     "expected": 6.4,
-     "lift": 0.7
+     "n": 37,
+     "follows": 6.7,
+     "expected": 11.9,
+     "lift": 0.6
     },
     "named_actor": {
      "n": 68,
-     "follows": 3.6,
-     "expected": 12.3,
-     "lift": 0.35
+     "follows": 6.5,
+     "expected": 23.1,
+     "lift": 0.31
     }
    },
    "length": {
-    "long": {
-     "n": 52,
-     "follows": 16.3,
-     "expected": 10.2,
-     "lift": 1.54
-    },
     "medium": {
-     "n": 65,
-     "follows": 11.2,
-     "expected": 13.5,
-     "lift": 0.84
+     "n": 70,
+     "follows": 37.8,
+     "expected": 33.6,
+     "lift": 1.12
     },
     "short": {
      "n": 55,
-     "follows": 4.8,
-     "expected": 8.6,
-     "lift": 0.61
+     "follows": 9.0,
+     "expected": 10.0,
+     "lift": 0.91
+    },
+    "long": {
+     "n": 49,
+     "follows": 16.5,
+     "expected": 19.8,
+     "lift": 0.84
     }
    },
    "format": {
-    "film": {
-     "n": 71,
-     "follows": 22.0,
-     "expected": 17.9,
-     "lift": 1.21
+    "roundup_video": {
+     "n": 1,
+     "follows": 1.3,
+     "expected": 0.6,
+     "lift": 1.41
     },
-    "deck_reel": {
-     "n": 8,
-     "follows": 1.4,
-     "expected": 1.7,
-     "lift": 0.89
+    "film": {
+     "n": 74,
+     "follows": 41.9,
+     "expected": 35.3,
+     "lift": 1.18
     },
     "photo_post": {
      "n": 1,
-     "follows": 0.0,
-     "expected": 0.2,
-     "lift": 0.83
+     "follows": 0.6,
+     "expected": 0.6,
+     "lift": 0.99
     },
-    "roundup_video": {
-     "n": 1,
-     "follows": 0.0,
-     "expected": 0.2,
-     "lift": 0.83
+    "deck_reel": {
+     "n": 9,
+     "follows": 5.1,
+     "expected": 5.4,
+     "lift": 0.96
     },
     "deck_photos": {
-     "n": 91,
-     "follows": 8.9,
-     "expected": 12.3,
-     "lift": 0.75
+     "n": 89,
+     "follows": 14.4,
+     "expected": 21.4,
+     "lift": 0.69
     }
    },
    "lane": {
-    "film": {
-     "n": 72,
-     "follows": 22.0,
-     "expected": 18.1,
-     "lift": 1.2
-    },
     "roundup": {
      "n": 1,
-     "follows": 0.0,
-     "expected": 0.2,
-     "lift": 0.83
+     "follows": 1.3,
+     "expected": 0.6,
+     "lift": 1.41
+    },
+    "film": {
+     "n": 75,
+     "follows": 42.5,
+     "expected": 35.9,
+     "lift": 1.18
     },
     "deck": {
-     "n": 99,
-     "follows": 10.3,
-     "expected": 13.9,
-     "lift": 0.76
+     "n": 98,
+     "follows": 19.6,
+     "expected": 26.8,
+     "lift": 0.74
     }
    }
   },
   "top_posts": [
+   {
+    "title": "200 MW is the full build planned for the Cook Inlet power link, a direct current line from",
+    "platform": "facebook",
+    "beat": "energy_data_centers",
+    "format": "deck_photos",
+    "published": "2026-12-07T23:19:51Z",
+    "follows": 20.5
+   },
    {
     "title": "Port MacKenzie's $311 million line, and its unnamed ends",
     "platform": "tiktok",
@@ -2400,6 +2404,14 @@
     "format": "deck_photos",
     "published": "2026-11-26T08:20:17Z",
     "follows": 11.0
+   },
+   {
+    "title": "200 MW is the full build planned for the Cook Inlet power link between Beluga and Soldotna",
+    "platform": "facebook",
+    "beat": "energy_data_centers",
+    "format": "film",
+    "published": "2026-12-08T20:01:12Z",
+    "follows": 6.5
    },
    {
     "title": "The Bird That Says No, an AI Canary for Rare Earths in Alaska",
@@ -2416,22 +2428,6 @@
     "format": "film",
     "published": "2026-11-25T08:17:27Z",
     "follows": 4.0
-   },
-   {
-    "title": "About 99% of this drone's swamp grass flags were real. It caught only 29% of the items. A ",
-    "platform": "facebook",
-    "beat": "public_safety",
-    "format": "film",
-    "published": "2026-11-24T07:38:44Z",
-    "follows": 2.9
-   },
-   {
-    "title": "The state gave AIDEA 6,800 acres in Mat-Su for possible data centers. The borough has no r",
-    "platform": "tiktok",
-    "beat": "energy_data_centers",
-    "format": "film",
-    "published": "2026-12-06T02:13:41Z",
-    "follows": 2.0
    }
   ]
  },
@@ -2439,13 +2435,13 @@
   "platform": "instagram",
   "what": "percent of viewers who left before second 3 (lower is better)",
   "target_under": 30.0,
-  "reels": 40,
-  "median_skip_3s": 43.5,
+  "reels": 39,
+  "median_skip_3s": 43.6,
   "by": {
    "lane": {
     "film": {
-     "n": 34,
-     "median_skip_3s": 39.1
+     "n": 33,
+     "median_skip_3s": 38.9
     },
     "deck": {
      "n": 6,
@@ -2454,8 +2450,8 @@
    },
    "format": {
     "film": {
-     "n": 34,
-     "median_skip_3s": 39.1
+     "n": 33,
+     "median_skip_3s": 38.9
     },
     "deck_reel": {
      "n": 6,
@@ -2468,8 +2464,8 @@
      "median_skip_3s": 37.8
     },
     "statement": {
-     "n": 8,
-     "median_skip_3s": 42.3
+     "n": 7,
+     "median_skip_3s": 43.3
     },
     "number": {
      "n": 18,
@@ -2557,7 +2553,7 @@
   ]
  },
  "today": {
-  "alaska_date": "2026-12-15",
+  "alaska_date": "2026-12-16",
   "mode": "exploit"
  },
  "how_to_use": "Follows outrank views (owner, December 8th, 2026: growth is followers). Lean the story, hook, length and format toward what earns follows in the follows table, and use the view tables to break ties and to read format and timing. Never trade a fact, a source, a house rule or a platform norm for a winner. On an explore day try one lever the scorecard has not proven, and say which."
