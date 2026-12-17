@@ -1,0 +1,78 @@
+[
+  {
+    "slide": 9,
+    "verdict": "revise",
+    "encoding_reads": "n/a, the dossier declares no field 11a wordless claim for the ask slide (field 8 says none, because this is the ask).",
+    "transcription": [
+      "ALASKA.AI",
+      "09 / 09",
+      "Should the company",
+      "behind the tool",
+      "share the liability?",
+      "Say where you land in the comments.",
+      "alaskaaihq.com"
+    ],
+    "transcription_diffs": [],
+    "frame_causes": {
+      "b": {
+        "ok": true,
+        "object": "the flat vellum leaf, about 760 x 700",
+        "where": "x 160-920, y 359-1060",
+        "why": "The CRAFT PLAN row asks for a top-lit ramp with the softbox lobe falling off across the table below it, and both survived the build. The sheet runs from about #DDE3E7 at the top to about #B9C1C6 at the foot. Fibre strokes and soft cockle lobes show in tiles r1c1, r1c2 and r2c1, there is a 1 px lit top edge and a darker 1 px lower edge, and the lobe glows on the glass under the foot (tiles r3c1 and r3c2, y 1060-1250). It is still the best-modelled thing on the frame. Its cast shadow is a separate failure, logged under c and in the issues."
+      },
+      "c": {
+        "ok": false,
+        "where": "y 900-1350 (leaf foot x 160-920 y 900-1060; glass x 0-1080 y 1060-1350)",
+        "why": "Field 4a promises three things in this band. The darkening ramp at the foot renders. The tight two-part contact shadow does not read: machine QA measures dL 4.8 at 432w, and at native size (tiles r3c1 and r3c2, y 1060-1075) there is only a 1 px dark rule under the foot with no visible offset shadow. The softbox lobe falloff renders. The lower leaf band, y 860-1030, is not ramp either. It carries an unplanned field of horizontal rulings. Under the ask line, y 1180-1350 across the full width, the glass is a featureless dark gradient with only the URL fixture in it. The dossier reserves no quiet zone there and 4a declares no breather."
+      },
+      "d": {
+        "ok": false,
+        "where": "x 200-880, y 860-1030 (tiles r2c1 and r2c2 bottom edge, r3c1 and r3c2 top)",
+        "why": "At native size the lower leaf carries a hard-edged rectangle of horizontal hairline stripes at about 4 to 5 px pitch, x 200 to 880 and y 860 to 1030. That is stripe lay where a plain vellum surface was meant. Its four edges are a reserve and seam boundary where the ruled fill stops dead against the fibre field: the left edge sits at x 200 in r3c1, the right edge at x 880 in r3c2, and the top edge at y 862 in r2c1 and r2c2. The dossier says the leaf is 'blank except the question', and the BUILD RECONCILIATION records no rulings on 09. It looks like slide 01's 180-ruling pass, or a stray ruled-field call, left switched on. No other banding, stair-stepping or upscale blur shows in the six tiles. The fibre strokes in the top tiles are fine and run with the sheet."
+      }
+    },
+    "checklist_results": [
+      {"item": "one ask, no source note", "pass": true},
+      {"item": "gold only on the Polaris and counter digit", "pass": true},
+      {"item": "leaf blank except the question (layout map field 4)", "pass": false},
+      {"item": "lift 4 two-part contact shadow at the leaf foot (4a, depth plan 'as 01')", "pass": false},
+      {"item": "leaf at x 160-920, y 360-1060; ask on the table at about y 1120", "pass": true},
+      {"item": "question breaks per BUILD RECONCILIATION", "pass": true},
+      {"item": "counter reads 09 / 09", "pass": true}
+    ],
+    "issues": [
+      {
+        "severity": "major",
+        "where": "the leaf's lower band, x 200-880, y 860-1030",
+        "problem": "An unplanned rectangle of horizontal hairline rulings (about 4 to 5 px pitch) sits on the leaf the dossier calls 'blank except the question'. It has hard reserve edges on all four sides and reads as stripes or scratch lay at 100 percent (tiles r3c1 and r3c2). At thumb it reads as a greyer slab on the lower sheet.",
+        "fix": "In slide-09.html, remove the ruled-field call from the leaf build: delete the rulings pass or set its count to 0. It is the same helper slide 01 uses for its 180 rulings, so the call or its option was probably copied from 01's AKV.leaf. Let the plain top-lit ramp, fibre (1,800 strokes, seed + 9) and cockle carry the lower sheet."
+      },
+      {
+        "severity": "major",
+        "where": "leaf foot and the glass under it, x 160-930, y 1058-1080",
+        "problem": "The lift 4 two-part contact shadow barely renders (machine QA: shadow L* 10.1 vs ground L* 14.9, dL 4.8). At native size the foot shows only a 1 px dark rule. Meanwhile the darkest ambient halo sits above and to the left of the sheet (tile r1c1 y 330-359, tile r2c1 x 120-160), which contradicts the overhead softbox and the downward shadow vector (dy 1.9, dx 0.5). The sheet reads as laid on rather than lying on glass.",
+        "fix": "In the leaf shadow pass, raise the contact layer to #020407 at 0.85 alpha with sigma 2 at 2x (4 device px) and the ambient layer to 0.6 alpha with sigma 28. Offset both by (dx 0.5, dy 1.9) x 2 and add a +6 px y bias to the ambient layer so its mass falls below the foot, not above the top edge. Target at least 8 L* between shadow and ground at 432w, measured under the foot at y 1062-1072."
+      },
+      {
+        "severity": "major",
+        "where": "glass under the ask, x 0-1080, y 1180-1350",
+        "problem": "A 170 px band runs the full width with nothing in it but a dark gradient and the URL fixture. 4a promises the lobe 'falling off across the honed glass toward the frame foot', but the falloff ends by about y 1200 and the band below is eventless. The dossier reserves no quiet zone there.",
+        "fix": "Extend the specular lobe so its falloff reaches the frame foot. Move the radial gradient centre to (540 + phase, 1180), raise its radius to 520 and its stop to #2C353D at 0.40, and add the honed-glass micro-grain at globalX (spine x 8640-9720) at alpha 0.04 so the band carries modelled sheen into y 1340. Keep the URL legible above it."
+      },
+      {
+        "severity": "polish",
+        "where": "fixture 'alaskaaihq.com', x 80-260, y 1120-1135",
+        "problem": "The mono fixture reads at roughly 3:1 on #0C1116. It is acceptable as furniture but faint at thumb.",
+        "fix": "Set the fixture colour to the header's mono meta #7F8B95 rather than the watermark tone."
+      }
+    ],
+    "strengths": [
+      "The question is set in Fraunces 300 with the reconciled three-line break, dark ink on lit vellum at about 13:1, and it reads cleanly in the 432 px thumb. Keep the size, leading and position at y 565-790.",
+      "The gold budget is exact: only the Polaris and the '09' counter digit.",
+      "The top-lit vellum ramp with fine fibre strokes and soft cockle (tiles r1c1, r1c2, r2c1) is a calm, honest material for the somber close.",
+      "The ask line, Manrope in #DDE3E7, sits on the lobe glow under the leaf and reads at thumb.",
+      "No em or en dashes, no emojis, and the counter is correct."
+    ],
+    "score_0_10": 6.6
+  }
+]

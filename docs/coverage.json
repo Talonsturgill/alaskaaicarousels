@@ -6,6 +6,17 @@
  "how_to_use": "A lead under covered is not new. Do not run it again as news. It returns only under updates, when its record or bill has moved since the last story, and then only framed as an update. Leads under leads are uncovered tracker finds. They are one input among many for story selection, never the whole slate.",
  "stories": [
   {
+   "id": "carousel:2026-12-16",
+   "format": "carousel",
+   "date": "2026-12-16",
+   "title": "15 years, and the clause Alaska added July 1st",
+   "url": "https://alaskaaihq.com/archive/2026-12-16/",
+   "covers": [
+    "bill:34-hb-239",
+    "bill:34-hb-47"
+   ]
+  },
+  {
    "id": "velocity:2026-12-15-velocity-3",
    "format": "velocity",
    "date": "2026-12-15",
@@ -221,12 +232,30 @@
   ],
   "bill:34-hb-47": [
    {
+    "story": "carousel:2026-12-16",
+    "format": "carousel",
+    "date": "2026-12-16",
+    "title": "15 years, and the clause Alaska added July 1st",
+    "url": "https://alaskaaihq.com/archive/2026-12-16/",
+    "how": "explicit"
+   },
+   {
     "story": "carousel:2026-08-15",
     "format": "carousel",
     "date": "2026-08-15",
     "title": "S. 5171, the Children's AI Toy Safety Act of 2026, taken up by the Senate Commerce Committee at 10:00 a.m. on August 5th, 2026 in room SR-253 on an agenda of five bills, three of which carry AI or a chatbot in the title. Duckworth's office says the bill cleared committee that day with Alaska's Lisa Murkowski as the Republican cosponsor. The release describes an FTC and CPSC coordinated plan and a National Academies study; it names no rule, no ban and no standard. The committee's own meeting page publishes the agenda with every result row blank and no tally for any of the five bills. The bill text returned 403 on August 15th, so no statutory deadline for the plan or the study could be read.",
     "url": "https://alaskaaihq.com/archive/2026-08-15/",
     "how": "bill"
+   }
+  ],
+  "bill:34-hb-239": [
+   {
+    "story": "carousel:2026-12-16",
+    "format": "carousel",
+    "date": "2026-12-16",
+    "title": "15 years, and the clause Alaska added July 1st",
+    "url": "https://alaskaaihq.com/archive/2026-12-16/",
+    "how": "explicit"
    }
   ],
   "bill:34-hb-259": [
@@ -356,17 +385,6 @@
    "fresh": false
   },
   {
-   "key": "bill:34-hb-239",
-   "type": "bill",
-   "title": "HB 239 CRIME/CNTRL SUBST/ADDRESS CONFIDENTIALITY",
-   "agency": "Alaska Legislature",
-   "amount": null,
-   "date": "2026-06-18",
-   "url": "https://alaskaaihq.com/bills/34-hb-239/",
-   "source": "https://www.akleg.gov/basis/Bill/Detail/34?Root=HB239",
-   "fresh": false
-  },
-  {
    "key": "bill:34-hcr-28",
    "type": "bill",
    "title": "HCR 28 SUSPEND UNIFORM RULES FOR SB 250",
@@ -456,9 +474,9 @@
   }
  ],
  "counts": {
-  "stories": 270,
+  "stories": 271,
   "leads": 24,
-  "covered": 12,
-  "open": 12
+  "covered": 13,
+  "open": 11
  }
 }

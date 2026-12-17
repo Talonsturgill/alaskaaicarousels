@@ -1,0 +1,16 @@
+{
+ "blocker": "upstream",
+ "reason": "CINGSA's public dashboard prints the injection Available Capacity cell as \"0]\" (read directly at https://cingsa.com/operations/PublicDashBoard.html, last updated 12/16/2026 20:46, with Compressor B down for maintenance). The collector correctly refuses a malformed value and keeps those two fields unavailable rather than inferring a number, so every collection since December 16th exits 5 after verifying storage independently. Inventory is verified and published.",
+ "attempts": [
+  "Read failed job logs for runs 49946227509 and 49989773024: both end at exit 5, CINGSA capacity fields unavailable, no code defect",
+  "Read the CINGSA dashboard directly and confirmed the source cell itself reads 0]",
+  "Dispatched gaswatch.yml on main at 2026-12-17T06:11Z for the late posting; the run collected the 20:46 reading and failed the same way",
+  "Re-ran the live audit after Pages; the late_post diagnosis cleared and only the upstream field failure remains"
+ ],
+ "evidence_urls": [
+  "https://github.com/Talonsturgill/alaskaaicarousels/actions/runs/49989773024",
+  "https://github.com/Talonsturgill/alaskaaicarousels/actions/runs/49946227509",
+  "https://cingsa.com/operations/PublicDashBoard.html"
+ ],
+ "audit_checked_utc": "2026-12-17T06:15:08Z"
+}

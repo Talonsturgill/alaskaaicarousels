@@ -1,0 +1,153 @@
+[
+  {
+    "slide": 5,
+    "verdict": "revise",
+    "encoding_reads": "n/a: the dossier declares no field 11a. Informally, at 432 px the frame reads as a grey rectangle with three smudged bars in it (a redacted document) rather than light left on glass after the page was lifted; the cause is position and edge: the pool's hard rectangular boundary reads as an object, not as light.",
+    "transcription": [
+      "05 / 09",
+      "Since July 1st, the law doesn't",
+      "ask for an original.",
+      "alaskaaihq.com"
+    ],
+    "transcription_diffs": [],
+    "frame_causes": {
+      "b": {
+        "ok": false,
+        "object": "the empty transmitted pool, a mid-grey rectangle with a soft halo outside it and three blurred clause bars inside",
+        "where": "x 124-964, y 259-1059",
+        "why": "The plan promises graded cool light on honed glass. As rendered the pool is an almost uniform #343E47 to #424B54 panel whose left, top and right sides are hard straight edges (crops r1c1, r2c1, r2c2 show a 1 px step at x 124 and x 964, and at y 259), with the falloff glow painted OUTSIDE that boundary. Light does not have a cut edge with a halo beyond it; this reads as a grey box with a box-shadow, exactly the risk flag 13 named and checklist item 1 forbids."
+      },
+      "c": {
+        "ok": true,
+        "where": "y 1060-1350",
+        "why": "Field 4a declares this frame the breather and the band carries the line of type over the pool's lower falloff and the lobe darkening to the foot. A declared breather's quiet field passes."
+      },
+      "d": {
+        "ok": false,
+        "where": "r1c1 (x 0-540, y 0-450) and r2c1 (x 0-540, y 450-900): vertical step at x 124 from y 259 down; r2c2 (x 540-1080, y 450-900): vertical step at x 964; r3c1/r3c2 (y 900-1350): horizontal step at about y 1059 across x 124-964; r1c2: top step at y 259",
+        "why": "At 100 percent the pool boundary is a reserve edge: a crisp 1 px value step where the pool fill meets the table, with the soft blur applied to a separate halo rather than to the pool fill itself. The transmitted fibre also lies as long parallel horizontal scratches across the whole pool (visible in r2c1 and r2c2), a brushed-metal lay rather than vellum fibre."
+      }
+    },
+    "checklist_results": [
+      {"item": "the pool is clearly light, not a grey box", "pass": false},
+      {"item": "no leaf is drawn", "pass": true},
+      {"item": "the line reads at thumb", "pass": true}
+    ],
+    "issues": [
+      {
+        "severity": "major",
+        "where": "pool boundary, x 124-964, y 259-1059 (crops r1c1, r1c2, r2c1, r2c2, r3c1, r3c2)",
+        "problem": "The pool fill has hard straight edges on all four sides with the glow drawn outside them, so it reads as a grey rectangle with a drop glow, not as transmitted light. The dossier asked for 'soft edge blur 10 px' and the edge is not blurred at all.",
+        "fix": "Draw the pool fill itself through the blur: rasterise the #3A444C rect to an offscreen canvas and apply ctx.filter = 'blur(20px)' (10 px design at 2x) before compositing, or build it as a radial/rounded falloff (inner 70 percent at full alpha, alpha to 0 over the outer 40 px design). Remove the separate outer halo pass so there is one continuous falloff from the pool core to the table."
+      },
+      {
+        "severity": "major",
+        "where": "pool interior, x 124-964, y 259-1059",
+        "problem": "Tone is nearly flat mid-grey; the brightest core (around x 500-700, y 500-750) is only a few L* above the corners, so the pool does not read as luminous. The plan's 'graded cool light' and the tonal arc both want a glow with a core, not a panel.",
+        "fix": "Add a radial gradient over the pool centred on the softbox lobe phase for this spine (about x 560, y 560), core #46525C at 0.6 alpha to transparent at radius 520, composited 'screen', and darken the pool corners by about 4 L* so the light visibly falls off from the core outward."
+      },
+      {
+        "severity": "major",
+        "where": "pool interior texture (crops r2c1, r2c2)",
+        "problem": "The transmitted fibre renders as long, parallel, horizontal scratch lines spanning the pool, reading as brushed metal rather than paper fibre seen through light.",
+        "fix": "Use the leaf fibre generator's settings (length 6-10 px, angle jitter 0.25 rad) for the transmitted fibre instead of long horizontal strokes, and blur the fibre layer by sigma 1.5 since it is transmitted, alpha 0.02 as specified."
+      },
+      {
+        "severity": "polish",
+        "where": "blurred clause silhouettes, x 180-900, y 500-760",
+        "problem": "At the 432 px thumb the three silhouette bands read as redaction bars, which the BUILD RECONCILIATION says the extra 14 px blur was meant to prevent.",
+        "fix": "Lower the silhouette alpha by about a third and raise the blur on the vertical axis only (anisotropic, e.g. scale the offscreen layer 1x0.6, blur, scale back) so they read as soft letter-band shadows rather than rectangular bars."
+      }
+    ],
+    "strengths": [
+      "The line 'Since July 1st, the law doesn't ask for an original.' in Fraunces 300, #DDE3E7 on dark glass, high contrast and legible at thumb; keep its position and size.",
+      "Gold only on the counter digit.",
+      "Restraint: no leaf drawn, the darkest frame in the arc, the metaphor is right; fix the light, not the concept."
+    ],
+    "score_0_10": 6.0
+  },
+  {
+    "slide": 6,
+    "verdict": "revise",
+    "encoding_reads": "n/a: the dossier declares no field 11a. The card reads at 432 px as a lit, keepable statute card and the class column carries the takeaway.",
+    "transcription": [
+      "06 / 09",
+      "What Alaska's code says now",
+      "AS 11.61.121",
+      "Distributing generated material",
+      "Class B felony",
+      "After a prior distribution conviction",
+      "Class A felony",
+      "AS 11.61.122",
+      "Possessing it",
+      "Class C felony",
+      "100 or more items",
+      "Prima facie evidence of",
+      "distribution",
+      "Exempt, provider staff who handle it",
+      "only to prevent, detect or report",
+      "IN FORCE JULY 1ST. CLASSES, NOT MONTHS.",
+      "alaskaaihq.com"
+    ],
+    "transcription_diffs": [
+      {"expected": "row `Exempt` | `Provider staff who handle it only to prevent, detect or report` (two cells)", "rendered": "Exempt, provider staff who handle it / only to prevent, detect or report (one cell, comma joined)", "severity": "minor"},
+      {"expected": "In force July 1st. Classes, not months.", "rendered": "IN FORCE JULY 1ST. CLASSES, NOT MONTHS. (mono uppercase transform)", "severity": "minor"}
+    ],
+    "frame_causes": {
+      "b": {
+        "ok": true,
+        "object": "the statute card leaf",
+        "where": "x 96-984, y 200-1120",
+        "why": "Top-lit OKLCH ramp from about #D9DEE1 at the head to #B4BBC2 at the foot, visible fibre and cockle at 100 percent, a 1 px lit edge, 100 margin ticks with longer tens (machine QA counts 100 of 100), and the lift read from the offset transmitted pool along the foot and right edge. It is the best-modelled object on the frame."
+      },
+      "c": {
+        "ok": true,
+        "where": "y 900-1350",
+        "why": "The band carries the exempt row and mono foot on the darkening ramp, the card foot at y 1120 with the offset pool under it at about y 1120-1150, and the lobe's falloff on the glass below. The glass below y 1160 is thin (see polish) but carries a graded sheen, not a flat plate."
+      },
+      "d": {
+        "ok": true,
+        "where": "all six tiles r1c1 to r3c2",
+        "why": "Read every tile: rule lines crisp at 0.75 px, ticks clean with consistent caps, card edges anti-aliased with no stair-step, fibre runs with the sheet at low alpha, no banding in the table gradient in r3c1/r3c2, no seam where the pool meets the glass."
+      }
+    },
+    "checklist_results": [
+      {"item": "every row reads at full size, classes at thumb", "pass": true},
+      {"item": "exactly 100 margin ticks", "pass": true},
+      {"item": "no two strings share a column on a line", "pass": true}
+    ],
+    "issues": [
+      {
+        "severity": "major",
+        "where": "card foot and right edge, x 96-1000, y 1120-1160 (crops r3c1, r3c2, r2c2)",
+        "problem": "The only separation cue under the card is a LIGHTER band (the transmitted pool) hugging the foot and right edge with no dark gap or penumbra between sheet and pool, so at full size and thumb the card reads as a UI card with an outer glow rather than a sheet hanging 40 px above glass. The plan's 'crisp separated penumbra at lift 40' does not survive; compare 04, where the separation is visible.",
+        "fix": "Offset the transmitted pool by the full lift-40 vector (dx 4.8, dy 18.8 design px) and reduce its alpha by about 30 percent, then draw the ambient shadow #020407 at 0.6, sigma 8.2, offset by the same vector BEFORE the pool, so a dark sliver shows between the card's lit foot edge and the pool's leading edge (about 6-8 px of darker glass at y 1121-1128)."
+      },
+      {
+        "severity": "polish",
+        "where": "glass below the card, y 1160-1350",
+        "problem": "The lobe falloff is so faint that the bottom 190 px reads close to flat dark except for the watermark; the tonal arc gate also warns that 06 only ties 01 for the lit peak.",
+        "fix": "Raise the specular lobe alpha on this spine from 0.35 to about 0.5 with its centre under the card at about (560, 1240), and lift the card's head ramp stop toward #DCE2E5 so 06 clears 01 by more than 3 L*."
+      },
+      {
+        "severity": "polish",
+        "where": "row 4 right cell, x 660-940, y 750-810",
+        "problem": "'Prima facie evidence of / distribution' strands 'of' at the line end and leaves one word on the second line.",
+        "fix": "Set a max-width of about 300 px on that cell so it breaks 'Prima facie evidence' / 'of distribution', or insert a non-breaking space between 'of' and 'distribution'."
+      },
+      {
+        "severity": "polish",
+        "where": "row 5, x 150-640, y 870-940",
+        "problem": "The exemption is one comma-joined sentence; the dossier set 'Exempt' as a label cell. The class column is empty on this row, so the row loses the card's two-column logic.",
+        "fix": "Put 'Exempt' in the right-aligned class column in Manrope 600 at x 940 and set the left cell to 'Provider staff who handle it only to prevent, detect or report'."
+      }
+    ],
+    "strengths": [
+      "A genuinely keepable card: three felony classes right-aligned in Manrope 600 form a clean column that reads at 432 px.",
+      "100 margin ticks with longer tens, counted exactly, quiet enough not to compete with the rows.",
+      "Top-lit vellum ramp with fibre and cockle, crisp 0.75 px rules and mono statute numbers; leave the interior typography alone.",
+      "Gold only on the counter digit."
+    ],
+    "score_0_10": 7.6
+  }
+]
