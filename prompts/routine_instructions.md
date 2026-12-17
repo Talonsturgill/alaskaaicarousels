@@ -1,5 +1,13 @@
 # ALASKA.AI — LINKEDIN CAROUSEL — MASTER ROUTINE (DAILY TRIGGER)
 
+<!-- RUN REDIRECT -->
+**STOP READING THIS FILE HERE.** On December 16th the main session read this whole file again after
+each compaction, about 75K tokens a time. This file is the source of truth, but a run reads it in parts. Run
+`python3 scripts/runbook_split.py` now, then read `prompts/run/START.md` and execute the run from
+Phase 0, reading each phase file only when you reach that phase. Never read this file whole. If the
+script fails or `prompts/run/START.md` is missing, read on below and execute this file as it stands.
+<!-- /RUN REDIRECT -->
+
 ## THE COST OF A RUN (OWNER, DECEMBER 7TH AND 10TH, 2026, IN FORCE DECEMBER 17TH)
 
 The owner: "cost per task is like the most important thing for you and your system to keep that as
