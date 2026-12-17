@@ -24,7 +24,7 @@ body{background:#03060A;position:relative;font-family:"Manrope",sans-serif}
 .st{left:170px;top:430px;font-size:24px;letter-spacing:.08em;color:#3D4852}
 .cl{left:168px;top:500px;width:760px;font-size:96px;line-height:1.02}
 .cl span{text-decoration:underline 5px #FFC72C;text-underline-offset:14px}
-.body{left:122px;top:1108px;width:860px;font-size:32px;line-height:1.36}
+.body{left:122px;top:1150px;width:860px;font-size:32px;line-height:1.36}
 </style></head>
 <body>
 <canvas id="art"></canvas>
@@ -32,7 +32,7 @@ body{background:#03060A;position:relative;font-family:"Manrope",sans-serif}
 <div class="t ctr" data-decorative><b>04</b> / 09</div>
 <div class="t mono st ink" id="m">AS 11.61.121 AND .122, IN FORCE JULY 1ST</div>
 <div class="t fr cl ink" id="c">"<span>regardless</span> of whether<br>an actual child<br>was used"</div>
-<div class="t body off" id="b">HB 239 wrote it into Alaska's code this year. A generated image is now its own state crime.</div>
+<div class="t body off" id="b">HB 239 wrote it into Alaska's code. Here is what it makes a crime.</div>
 <div class="t site" data-decorative>alaskaaihq.com</div>
 <script>
 function R(id){var b=document.getElementById(id).getBoundingClientRect();return [b.left-18,b.top-10,b.width+36,b.height+20];}
@@ -41,10 +41,10 @@ window.renderReady = new Promise(async function (resolve) {
   AK.fitText(document.getElementById('c'), { min: 80, max: 96, maxLines: 3 });
   await new Promise(function (r) { setTimeout(r, 0); });
   var c = AKV.canvas('art'), cx = c.cx;
-  var L = { x: 120, y: 360, w: 840, h: 600 }, lift = 40;
-  AKV.table(cx, { slide: 4, pools: [{ x: 120, y: 360, w: 840, h: 620, pad: 140 }] });
-  AKV.shadow(cx, L, { lift: lift, ambient: 0.6, contact: 0.0 });
-  AKV.pool(cx, L, { lift: lift, alpha: 0.9, inkEls: [document.getElementById('c'), document.getElementById('m')], inkAlpha: 0.85 });
+  var L = { x: 120, y: 400, w: 840, h: 440 }, lift = 40;
+  AKV.table(cx, { slide: 4, pools: [{ x: 120, y: 420, w: 840, h: 700, pad: 120 }] });
+  AKV.shadow(cx, L, { lift: lift, ambient: 0.75, contact: 0.0 });
+  AKV.pool(cx, L, { lift: lift, throw: 240, alpha: 0.7, edge: 18, inkEls: [document.getElementById('c'), document.getElementById('m')], inkAlpha: 0.8, inkBlur: 2 });
   AKV.leaf(cx, L, { seed: 20261216 + 4, fibres: 2200, reserve: [R('c'), R('m')] });
   // vellum cockle: the sheet is not perfectly flat, so soft light and dark lobes sit where a
   // simplex field crests; seeded per frame, clipped to the sheet

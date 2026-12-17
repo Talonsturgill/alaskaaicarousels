@@ -2,8 +2,8 @@
   "run_dir": "out/2026-12-16",
   "render_report": "out/2026-12-16/render/render_report.json",
   "aggregates_file": "out/2026-12-16/aggregates.json",
-  "detected": 13,
-  "declared": 14,
+  "detected": 11,
+  "declared": 11,
   "detections": [
     {
       "slide": 1,
@@ -89,29 +89,11 @@
     {
       "slide": 7,
       "kind": "count",
-      "fragment": "2022, AI TOOLS",
-      "at": 10,
-      "text": "1DECEMBER 2022, AI TOOLS",
+      "fragment": "2022 AI TOOLS",
+      "at": 9,
+      "text": "DECEMBER 2022 AI TOOLS",
       "n": 2022,
       "subject": "ai tools"
-    },
-    {
-      "slide": 7,
-      "kind": "count",
-      "fragment": "2023, MOVES",
-      "at": 8,
-      "text": "2AUGUST 2023, MOVES TO ALASKA",
-      "n": 2023,
-      "subject": "moves"
-    },
-    {
-      "slide": 7,
-      "kind": "count",
-      "fragment": "2024, DEVICES",
-      "at": 5,
-      "text": "3MAY 2024, DEVICES SEIZED",
-      "n": 2024,
-      "subject": "devices"
     },
     {
       "slide": 8,
@@ -132,8 +114,6 @@
   ],
   "subsets": [],
   "fails": [],
-  "warns": [
-    "STALE declaration, no rendered string matches it: S8 'HOUSE VOTE ON HB 47, 39 YES, 1 EXCUSED' [from_claim]"
-  ],
+  "warns": [],
   "verdict": "PASS"
 }

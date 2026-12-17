@@ -32,61 +32,56 @@ script='''  var L = { x: 96, y: 200, w: 888, h: 920 }, lift = 40;
   window.__akMotifs = [{ what: "the statute card leaf at lift 40", rect: [106, 210, 868, 900] }];''')
 # ---------- 07 two clocks
 def X(y, m, d=1): return 100 + 18 * ((y - 2022) * 12 + (m - 12) + (d - 1) / 30.0)
-ev_case = [("DECEMBER 2022, AI TOOLS", X(2022,12)), ("AUGUST 2023, MOVES TO ALASKA", X(2023,8)), ("MAY 2024, DEVICES SEIZED", X(2024,5)),
-           ("AUGUST 2024, ARRESTED AT JBER", X(2024,8)), ("JUNE 24TH, PLEADS GUILTY", X(2026,6,24)), ("DECEMBER 16TH, SENTENCE REPORTED", X(2026,12,16))]
-ev_law = [("JUNE 18TH, HB 239 CHAPTERED", X(2026,6,18)), ("JULY 1ST, IN FORCE", X(2026,7,1))]
-marks = [{"at": round(x,1), "means": lab.lower()} for lab, x in ev_case + ev_law]
-for k in range(0, 49):
-    yy, mm = 2022 + (11 + k) // 12, (11 + k) % 12 + 1
-    marks.append({"at": round(100 + 18 * k, 1), "means": "%s %d" % (["january","february","march","april","may","june","july","august","september","october","november","december"][mm-1], yy)})
+CASE = [("DECEMBER 2022", "AI TOOLS", X(2022,12), "A", "left"), ("AUGUST 2023", "TO ALASKA", X(2023,8), "B", "left"),
+        ("AUGUST 2024", "ARRESTED AT JBER", X(2024,8), "A", "left"), ("DECEMBER 16TH", "SENTENCE REPORTED", X(2026,12,16), "B", "right")]
+LAW = [("JUNE 18TH, HB 239 CHAPTERED", X(2026,6,18), 952), ("JULY 1ST, IN FORCE", X(2026,7,1), 990)]
+marks = [{"at": round(x,1), "means": (d + " " + e).lower()} for d, e, x, _, _ in CASE] + [{"at": round(x,1), "means": l.lower()} for l, x, _ in LAW]
+for k in range(1, 49, 12):
+    marks.append({"at": round(100 + 18 * k, 1), "means": "january %d" % (2022 + (11 + k) // 12)})
 scale = [{"what":"the case and the statute on one calendar","axis":"x","unit":"months since December 2022","from":[100,0],"to":[982,49],"band":[762,800],"marks":marks}]
-keyc = "".join('<div class="t mono key" style="left:82px;top:%dpx"><b>%d</b>%s</div>' % (300 + i * 40, i + 1, t) for i, (t, x) in enumerate(ev_case))
-keyl = "".join('<div class="t mono key law" style="left:82px;top:%dpx"><b>%s</b>%s</div>' % (1048 + i * 40, "AB"[i], t) for i, (t, x) in enumerate(ev_law))
-numc = "".join('<div class="t mono num" id="n%d" style="left:%dpx;top:%dpx">%d</div>' % (i, int(x) - 5, 720 if i not in (3,) else 696, i + 1) for i, (t, x) in enumerate(ev_case))
-numl = '<div class="t mono num law" id="m0" style="left:%dpx;top:930px">A</div><div class="t mono num law" id="m1" style="left:%dpx;top:960px">B</div>' % (int(ev_law[0][1]) - 18, int(ev_law[1][1]) + 6)
-js = json.dumps([[t, round(x,1)] for t, x in ev_case]); jl = json.dumps([[t, round(x,1)] for t, x in ev_law])
-write(7, "TWO CLOCKS. The leaf as a timeline strip at lift 12, December 2022 to December 2026 at 18 px a month; ticks keyed by number.",
+TIER = {"A": 566, "B": 650}
+labs = ""
+for i, (d, e, x, tier, al) in enumerate(CASE):
+    pos = ("left:%dpx" % int(x)) if al == "left" else ("right:%dpx" % (1080 - int(x) - 2))
+    labs += '<div class="t mono lab" id="c%d" style="%s;top:%dpx;text-align:%s">%s<br>%s</div>' % (i, pos, TIER[tier], al, d, e)
+for i, (l, x, y) in enumerate(LAW):
+    labs += '<div class="t mono lab law" id="w%d" style="right:80px;top:%dpx;text-align:right">%s</div>' % (i, y, l)
+js = json.dumps([[d + " " + e, round(x,1)] for d, e, x, _, _ in CASE]); jl = json.dumps([[l, round(x,1)] for l, x, _ in LAW])
+write(7, "TWO CLOCKS. The leaf as a timeline strip at lift 12 at 18 px a month; the statute is its own short strip that starts in June.",
 bodyattrs=" data-scale='%s'" % json.dumps(scale, separators=(',',':')),
 css='''#h{left:80px;top:170px;font-size:84px;line-height:1;color:#F4F8FF}
-.key{font-size:24px;letter-spacing:.03em;color:#DDE3E7;white-space:nowrap}
-.key b{display:inline-block;width:30px;color:#9AA6B0;font-weight:400}
-.num{font-size:24px;color:#DDE3E7}
-.law{color:#AEB9C2}
+.lab{font-size:24px;letter-spacing:.02em;color:#DDE3E7;white-space:nowrap;line-height:1.3}
+.law{color:#C3CCD3}
 .cap{font-size:20px;letter-spacing:.08em;color:#7F8B95}
-.body{left:82px;top:1180px;width:880px;font-size:32px;line-height:1.36}''',
+.body{left:82px;top:1110px;width:900px;font-size:32px;line-height:1.36}''',
 html='''<div class="t fr" id="h">Two clocks.</div>
-<div class="t mono cap" data-decorative style="left:82px;top:262px">THE CASE</div><div class="t mono cap" data-decorative style="left:82px;top:1012px">THE STATUTE</div>
-''' + keyc + keyl + numc + numl + '''
+<div class="t mono cap" data-decorative style="left:82px;top:500px">THE CASE</div><div class="t mono cap" data-decorative style="right:80px;top:916px">THE STATUTE</div>
+''' + labs + '''
 <div class="t body off" id="b">He was arrested in August 2024. Alaska's statute took effect July 1st. His sentence is federal.</div>''',
 script='''  var L = { x: 80, y: 760, w: 920, h: 80 }, lift = 12;
-  AKV.table(cx, { slide: 7, pools: [{ x: 80, y: 680, w: 920, h: 300, pad: 90 }] });
+  AKV.table(cx, { slide: 7, pools: [{ x: 80, y: 700, w: 920, h: 300, pad: 90 }] });
   AKV.shadow(cx, L, { lift: lift });
   AKV.pool(cx, L, { lift: lift, alpha: 0.85 });
   AKV.leaf(cx, L, { seed: 20261216 + 7, fibres: 500 });
   var CASE = ''' + js + ''', LAW = ''' + jl + ''';
-  var X = function (yr, m) { return 100 + 18 * ((yr - 2022) * 12 + (m - 12)); };
-  cx.strokeStyle = 'rgba(14,19,24,0.55)'; cx.lineWidth = 1.5;
-  for (var k = 0; k <= 48; k++) { var x = 100 + 18 * k, jan = ((11 + k) % 12) === 0;
-    cx.lineWidth = jan ? 1.5 : 0.75; cx.strokeStyle = jan ? 'rgba(14,19,24,0.6)' : 'rgba(14,19,24,0.32)';
-    cx.beginPath(); cx.moveTo(x, 762); cx.lineTo(x, jan ? 788 : 774); cx.stroke(); }
+  for (var k = 1; k <= 48; k += 12) { var x = 100 + 18 * k;   // the January of each year
+    cx.lineWidth = 1.5; cx.strokeStyle = 'rgba(14,19,24,0.6)'; cx.beginPath(); cx.moveTo(x, 762); cx.lineTo(x, 790); cx.stroke(); }
+  cx.lineWidth = 2.5; cx.strokeStyle = '#0E1318';
+  CASE.forEach(function (e) { cx.beginPath(); cx.moveTo(e[1], 762); cx.lineTo(e[1], 800); cx.stroke(); });
   // the statute's own clock: a second, short strip that only starts in June
   var S = { x: LAW[0][1] - 6, y: 876, w: 982 - LAW[0][1] + 18, h: 34 };
   AKV.shadow(cx, S, { lift: 6 }); AKV.leaf(cx, S, { seed: 20261216 + 70, fibres: 60 });
   cx.strokeStyle = '#3D4852'; cx.lineWidth = 2;
   LAW.forEach(function (e) { cx.beginPath(); cx.moveTo(e[1], 876); cx.lineTo(e[1], 910); cx.stroke(); });
-  cx.lineWidth = 2; cx.strokeStyle = '#0E1318';
-  CASE.forEach(function (e) { cx.beginPath(); cx.moveTo(e[1], 762); cx.lineTo(e[1], 800); cx.stroke(); });
-
-  // short leaders from each key numeral to its tick
   var leaders = [];
-  CASE.forEach(function (e, i) { var b = document.getElementById('n' + i).getBoundingClientRect();
-    leaders.push({ target: e[0].toLowerCase(), at: [e[1], 760], from: [b.left + b.width / 2, b.bottom + 1], label: String(i + 1) }); });
-  LAW.forEach(function (e, i) { var b = document.getElementById('m' + i).getBoundingClientRect();
-    leaders.push({ target: e[0].toLowerCase(), at: [e[1], 912], from: [b.left + b.width / 2, b.top - 1], label: 'AB'[i] }); });
+  CASE.forEach(function (e, i) { var b = document.getElementById('c' + i).getBoundingClientRect();
+    leaders.push({ target: e[0].toLowerCase(), at: [e[1], 760], from: [e[1], b.bottom + 2], label: e[0].split(' ').slice(0, 2).join(' ') }); });
+  LAW.forEach(function (e, i) { var b = document.getElementById('w' + i).getBoundingClientRect();
+    leaders.push({ target: e[0].toLowerCase(), at: [e[1], 912], from: [e[1], b.top - 2], label: e[0] }); });
   cx.strokeStyle = 'rgba(221,227,231,0.6)'; cx.lineWidth = 1;
   leaders.forEach(function (d) { cx.beginPath(); cx.moveTo(d.from[0], d.from[1]); cx.lineTo(d.at[0], d.at[1]); cx.stroke(); d.to = d.at; });
   window.__akLeaders = leaders;
-  window.__akMotifs = [{ what: "the timeline strip at lift 12", rect: [90, 766, 900, 70] }];''')
+  window.__akMotifs = [{ what: "the timeline strip at lift 12", rect: [90, 766, 900, 70] }, { what: "the statute strip", rect: [S.x + 4, 880, S.w - 8, 26] }];''')
 # ---------- 08 the tool
 write(8, "THE TOOL. The leaf's lower right corner curls off the glass; a 40 tick seat row lies under it.",
 css='''.q{left:120px;top:300px;width:640px;font-size:60px;line-height:1.12}
@@ -140,4 +135,9 @@ script='''  var L = { x: 160, y: 360, w: 760, h: 700 }, lift = 4;
   AKV.pool(cx, L, { lift: lift, alpha: 0.8 });
   AKV.leaf(cx, L, { seed: 20261216 + 9, fibres: 1800, reserve: [R('q')] });
 
+  // the cover's rulings return across the sheet's lower half, faint and snapped to device rows
+  cx.save(); cx.beginPath(); cx.moveTo(L.x, 860); cx.lineTo(L.x + L.w, 860); cx.lineTo(L.x + L.w, L.y + L.h - 20); cx.lineTo(L.x, L.y + L.h - 20); cx.closePath(); cx.clip();
+  cx.lineWidth = 0.75; cx.strokeStyle = 'rgba(110,120,128,0.34)';
+  for (var y = 862; y < L.y + L.h - 20; y += 4.4) { var yy = Math.round(y * 2) / 2 + 0.25; cx.beginPath(); cx.moveTo(L.x + 30, yy); cx.lineTo(L.x + L.w - 30, yy); cx.stroke(); }
+  cx.restore();
   window.__akMotifs = [{ what: "the flat leaf at lift 4", rect: [170, 370, 740, 680] }];''')

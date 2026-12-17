@@ -22,7 +22,7 @@ body{background:#03060A;position:relative;font-family:"Manrope",sans-serif}
 .mono{font-family:"JetBrains Mono";font-weight:400}
 .off{color:#DDE3E7}
 .ghost{left:168px;top:500px;width:760px;font-size:90px;line-height:1.02;visibility:hidden}
-.line{left:120px;top:1124px;width:880px;font-size:56px;line-height:1.1;color:#DDE3E7}
+.line{left:120px;top:1150px;width:860px;font-size:46px;line-height:1.1;color:#DDE3E7}
 </style></head>
 <body data-breather>
 <canvas id="art"></canvas>
@@ -38,13 +38,13 @@ window.renderReady = new Promise(async function (resolve) {
   AK.fitText(document.getElementById('ln'), { min: 46, max: 56, maxLines: 2 });
   await new Promise(function (r) { setTimeout(r, 0); });
   var c = AKV.canvas('art'), cx = c.cx;
-  var L = { x: 120, y: 240, w: 840, h: 800 }, lift = 40;
-  AKV.table(cx, { slide: 5, pools: [{ x: 120, y: 240, w: 840, h: 820, pad: 60 }] });
+  var L = { x: 120, y: 400, w: 840, h: 440 }, lift = 40;
+  AKV.table(cx, { slide: 5, pools: [{ x: 120, y: 520, w: 840, h: 600, pad: 40 }] });
   // no sheet: the pool alone, brighter at its core, its edge soft, the clause still inside it
-  AKV.pool(cx, L, { lift: lift, alpha: 0.5, edge: 44, inkEls: [document.getElementById('g')], inkAlpha: 0.55, inkBlur: 14 });
-  var v = AKV.shadowVec(lift);
+  AKV.pool(cx, L, { lift: lift, throw: 240, alpha: 0.42, edge: 40, inkEls: [document.getElementById('g')], inkAlpha: 0.7, inkBlur: 4 });
+  var v = AKV.shadowVec(lift); v.dy += 240;
   var core = cx.createRadialGradient(L.x + v.dx + L.w / 2, L.y + v.dy + L.h * 0.4, 40, L.x + v.dx + L.w / 2, L.y + v.dy + L.h * 0.4, L.w * 0.7);
-  core.addColorStop(0, 'rgba(150,166,178,0.42)'); core.addColorStop(1, 'rgba(96,110,122,0)');
+  core.addColorStop(0, 'rgba(150,166,178,0.18)'); core.addColorStop(1, 'rgba(96,110,122,0)');
   cx.save(); cx.beginPath(); AKV.leafPath(cx, { x: L.x + v.dx, y: L.y + v.dy, w: L.w, h: L.h }); cx.clip();
   cx.fillStyle = core; cx.beginPath(); cx.arc(L.x + v.dx + L.w / 2, L.y + v.dy + L.h * 0.4, L.w * 0.75, 0, Math.PI * 2); cx.fill();
   // the sheet's fibre, transmitted, very faint

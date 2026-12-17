@@ -1,0 +1,52 @@
+# ---------- 07 two clocks
+def X(y, m, d=1): return 100 + 18 * ((y - 2022) * 12 + (m - 12) + (d - 1) / 30.0)
+CASE = [("DECEMBER 2022", "AI TOOLS", X(2022,12), "A", "left"), ("AUGUST 2023", "TO ALASKA", X(2023,8), "B", "left"),
+        ("AUGUST 2024", "ARRESTED AT JBER", X(2024,8), "A", "left"), ("DECEMBER 16TH", "SENTENCE REPORTED", X(2026,12,16), "B", "right")]
+LAW = [("JUNE 18TH, HB 239 CHAPTERED", X(2026,6,18), 952), ("JULY 1ST, IN FORCE", X(2026,7,1), 990)]
+marks = [{"at": round(x,1), "means": (d + " " + e).lower()} for d, e, x, _, _ in CASE] + [{"at": round(x,1), "means": l.lower()} for l, x, _ in LAW]
+for k in range(1, 49, 12):
+    marks.append({"at": round(100 + 18 * k, 1), "means": "january %d" % (2022 + (11 + k) // 12)})
+scale = [{"what":"the case and the statute on one calendar","axis":"x","unit":"months since December 2022","from":[100,0],"to":[982,49],"band":[762,800],"marks":marks}]
+TIER = {"A": 566, "B": 650}
+labs = ""
+for i, (d, e, x, tier, al) in enumerate(CASE):
+    pos = ("left:%dpx" % int(x)) if al == "left" else ("right:%dpx" % (1080 - int(x) - 2))
+    labs += '<div class="t mono lab" id="c%d" style="%s;top:%dpx;text-align:%s">%s<br>%s</div>' % (i, pos, TIER[tier], al, d, e)
+for i, (l, x, y) in enumerate(LAW):
+    labs += '<div class="t mono lab law" id="w%d" style="right:80px;top:%dpx;text-align:right">%s</div>' % (i, y, l)
+js = json.dumps([[d + " " + e, round(x,1)] for d, e, x, _, _ in CASE]); jl = json.dumps([[l, round(x,1)] for l, x, _ in LAW])
+write(7, "TWO CLOCKS. The leaf as a timeline strip at lift 12 at 18 px a month; the statute is its own short strip that starts in June.",
+bodyattrs=" data-scale='%s'" % json.dumps(scale, separators=(',',':')),
+css='''#h{left:80px;top:170px;font-size:84px;line-height:1;color:#F4F8FF}
+.lab{font-size:22px;letter-spacing:.03em;color:#DDE3E7;white-space:nowrap;line-height:1.3}
+.law{color:#C3CCD3}
+.cap{font-size:20px;letter-spacing:.08em;color:#7F8B95}
+.body{left:82px;top:1110px;width:900px;font-size:32px;line-height:1.36}''',
+html='''<div class="t fr" id="h">Two clocks.</div>
+<div class="t mono cap" data-decorative style="left:82px;top:500px">THE CASE</div><div class="t mono cap" data-decorative style="right:80px;top:916px">THE STATUTE</div>
+''' + labs + '''
+<div class="t body off" id="b">He was arrested in August 2024. Alaska's statute took effect July 1st. His sentence is federal.</div>''',
+script='''  var L = { x: 80, y: 760, w: 920, h: 80 }, lift = 12;
+  AKV.table(cx, { slide: 7, pools: [{ x: 80, y: 700, w: 920, h: 300, pad: 90 }] });
+  AKV.shadow(cx, L, { lift: lift });
+  AKV.pool(cx, L, { lift: lift, alpha: 0.85 });
+  AKV.leaf(cx, L, { seed: 20261216 + 7, fibres: 500 });
+  var CASE = ''' + js + ''', LAW = ''' + jl + ''';
+  for (var k = 1; k <= 48; k += 12) { var x = 100 + 18 * k;   // the January of each year
+    cx.lineWidth = 1.5; cx.strokeStyle = 'rgba(14,19,24,0.6)'; cx.beginPath(); cx.moveTo(x, 762); cx.lineTo(x, 790); cx.stroke(); }
+  cx.lineWidth = 2.5; cx.strokeStyle = '#0E1318';
+  CASE.forEach(function (e) { cx.beginPath(); cx.moveTo(e[1], 762); cx.lineTo(e[1], 800); cx.stroke(); });
+  // the statute's own clock: a second, short strip that only starts in June
+  var S = { x: LAW[0][1] - 6, y: 876, w: 982 - LAW[0][1] + 18, h: 34 };
+  AKV.shadow(cx, S, { lift: 6 }); AKV.leaf(cx, S, { seed: 20261216 + 70, fibres: 60 });
+  cx.strokeStyle = '#3D4852'; cx.lineWidth = 2;
+  LAW.forEach(function (e) { cx.beginPath(); cx.moveTo(e[1], 876); cx.lineTo(e[1], 910); cx.stroke(); });
+  var leaders = [];
+  CASE.forEach(function (e, i) { var b = document.getElementById('c' + i).getBoundingClientRect();
+    leaders.push({ target: e[0].toLowerCase(), at: [e[1], 760], from: [e[1], b.bottom + 2], label: e[0].split(' ').slice(0, 2).join(' ') }); });
+  LAW.forEach(function (e, i) { var b = document.getElementById('w' + i).getBoundingClientRect();
+    leaders.push({ target: e[0].toLowerCase(), at: [e[1], 912], from: [e[1], b.top - 2], label: e[0] }); });
+  cx.strokeStyle = 'rgba(221,227,231,0.6)'; cx.lineWidth = 1;
+  leaders.forEach(function (d) { cx.beginPath(); cx.moveTo(d.from[0], d.from[1]); cx.lineTo(d.at[0], d.at[1]); cx.stroke(); d.to = d.at; });
+  window.__akLeaders = leaders;
+  window.__akMotifs = [{ what: "the timeline strip at lift 12", rect: [90, 766, 900, 70] }, { what: "the statute strip", rect: [S.x + 4, 880, S.w - 8, 26] }];''')

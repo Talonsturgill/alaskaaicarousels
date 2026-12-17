@@ -1,0 +1,14 @@
+[warn] slide-01.html  fails=0 warns=1
+    warn: contact shadow: 'the vellum leaf foot on the honed glass': shadow L* 12.5 vs ground L* 19.7, dL 7.2 at 432w -- under the 8.0 L* comfort band; it reads, barely
+[ok  ] slide-02.html  fails=0 warns=0
+[ok  ] slide-03.html  fails=0 warns=0
+[ok  ] slide-04.html  fails=0 warns=0
+[ok  ] slide-05.html  fails=0 warns=0
+[ok  ] slide-06.html  fails=0 warns=0
+[warn] slide-07.html  fails=0 warns=1
+    warn: axis census: 'the case and the statute on one calendar': 2 of this axis's 10 declared mark(s) carry no more ink than the band's own texture (1.0), while the strongest declared mark reads 60.1. Per mark: 100 (0 months since December 2022): ink 34.3, 244 (8 months since December 2022): ink 59.9, 460 (20 months since December 2022): ink 59.6, 973 (48.50 months since December 2022): ink 60.1, 866 (42.56 months since December 2022): ink 1.0, 874 (43 months since December 2022): ink 0.8, 118 (1 months since December 2022): ink 23.3, 334 (13 months since December 2022): ink 22.3, 550 (25 months since December 2022): ink 21.7, 766 (37 months since December 2022): ink 22.3. That spread is not a drawing-weight problem; it is a mark that is not where it is declared. The nearest mark-strength ink to the mark declared at 866 is at 972, 106 px away (ink 60.1, and that position reads as 48.44 months since December 2022). The nearest mark-strength ink to the mark declared at 874 is at 972, 98 px away (ink 60.1, and that position reads as 48.44 months since December 2022). A constant offset across several marks is the signature of a scale corrected in `data-scale` and left alone in the code that DRAWS it: check the axis endpoint the canvas uses against the `to` this slide declares, before touching any stroke weight.
+[ok  ] slide-08.html  fails=0 warns=0
+[warn] slide-09.html  fails=0 warns=1
+    warn: contact shadow: 'the flat leaf foot on the honed glass': shadow L* 12.8 vs ground L* 20.7, dL 7.9 at 432w -- under the 8.0 L* comfort band; it reads, barely
+reuse census (a record for the flow critic, not a gate): on more than 3 frames: AKV.canvas on 01,02,03,04,05,06,07,08,09; AKV.leaf on 01,02,03,04,06,07,08,09; AKV.leafPath on 01,02,03,04,05,06,07,08,09; AKV.pool on 01,02,03,04,05,06,07,08,09; AKV.shadow on 01,02,03,04,06,07,08,09; AKV.table on 01,02,03,04,05,06,07,08,09
+verdict: WARN  (report -> out/2026-12-16/render/machine_qa.json)

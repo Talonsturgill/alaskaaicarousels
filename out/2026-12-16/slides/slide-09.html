@@ -62,6 +62,11 @@ window.renderReady = new Promise(async function (resolve) {
   })();
 
 
+  // the cover's rulings return across the sheet's lower half, faint and snapped to device rows
+  cx.save(); cx.beginPath(); cx.moveTo(L.x, 860); cx.lineTo(L.x + L.w, 860); cx.lineTo(L.x + L.w, L.y + L.h - 20); cx.lineTo(L.x, L.y + L.h - 20); cx.closePath(); cx.clip();
+  cx.lineWidth = 0.75; cx.strokeStyle = 'rgba(110,120,128,0.34)';
+  for (var y = 862; y < L.y + L.h - 20; y += 4.4) { var yy = Math.round(y * 2) / 2 + 0.25; cx.beginPath(); cx.moveTo(L.x + 30, yy); cx.lineTo(L.x + L.w - 30, yy); cx.stroke(); }
+  cx.restore();
   window.__akMotifs = [{ what: "the flat leaf at lift 4", rect: [170, 370, 740, 680] }];
   AKPOST.grade(cx, { w: 1080, h: 1350, exposure: 0, saturation: 1, contrast: 1.04, filmic: false, lift: [0.006, 0.008, 0.012], gain: [1, 1, 1], vignette: 0.12, dither: true, sharpen: 0 });
   AK.grainOn(document.getElementById('grain'), { size: 280, strength: 45, seed: 1390 + 9 });
