@@ -90,8 +90,15 @@ def sections(text: str) -> tuple[str, list[tuple[str, str]]]:
     return pre, out
 
 
+# The deck trigger's stored prompt says to read prompts/routine_instructions.md, and only the owner can
+# change a stored prompt. So the runbook opens with a short note that sends the run to the phase files,
+# and the split leaves that note out of START.md.
+REDIRECT = re.compile(r"<!-- RUN REDIRECT -->.*?<!-- /RUN REDIRECT -->\n*", re.S)
+
+
 def build(text: str) -> dict[str, str]:
     pre, secs = sections(text)
+    pre = REDIRECT.sub("", pre)
     core, files = [pre.rstrip("\n") + "\n"], []
     before_phases = True
     for title, body in secs:
@@ -168,12 +175,17 @@ def self_test() -> int:
     t("phase text not in start", "docket\n" not in files["START.md"].split("## PHASE FILE INDEX")[1])
     t("index lists phase files", "prompts/run/phase_3_5.md" in files["START.md"])
     t("every section once", not check_complete(src, files))
+    red = build(src.replace("# T\n", "# T\n\n<!-- RUN REDIRECT -->\nrun the split first\n<!-- /RUN REDIRECT -->\n"))
+    t("redirect note left out of START.md", "run the split first" not in red["START.md"]
+      and "intro" in red["START.md"])
     with tempfile.TemporaryDirectory() as d:
         write(Path(d), files)
         t("fresh write is current", not stale(Path(d), files))
         (Path(d) / "phase_0.md").write_text("changed")
         t("edit is caught", stale(Path(d), files) == ["phase_0.md"])
     real = build(SOURCE.read_text())
+    t("real runbook opens with the redirect note", REDIRECT.search(SOURCE.read_text()[:4000]) is not None)
+    t("real START.md has no redirect note", "RUN REDIRECT" not in real["START.md"])
     t("real runbook complete", not check_complete(SOURCE.read_text(), real))
     start = len(real["START.md"])
     t(f"real START.md is under a quarter of the runbook ({start} bytes)",
