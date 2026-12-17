@@ -85,7 +85,16 @@
     "can no longer skip the gate that upload_post_rest.build() runs. It exists",
     "because on December 7th LinkedIn, Facebook and Telegram published a one",
     "line title while the full captions sat in ignored overrides. It only acts",
-    "on the alaska_ai profile and fails closed on a publish."
+    "on the alaska_ai profile and fails closed on a publish.",
+    "",
+    "THE AGENT GUARD HOOK (owner, 2026-12-17, cost per task). Every SendMessage,",
+    "Read, Bash and Grep call runs scripts/agent_guard.py first. It refuses",
+    "SendMessage, so no agent is resumed after its cache went cold, and it",
+    "stops a velocity-producer from reading the tools' source, which on",
+    "December 16th was about 1.1M characters a night re-learned by every",
+    "producer. The producer reads knowledge/PRODUCER_KIT.md instead, may look",
+    "at one function of 40 lines or fewer, and still runs every script. The",
+    "guard fails open: if it breaks, it allows the call and the run goes on."
   ],
   "effortLevel": "medium",
   "attribution": {
@@ -95,6 +104,16 @@
   },
   "hooks": {
     "PreToolUse": [
+      {
+        "matcher": "SendMessage|Read|Bash|Grep",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR\"/scripts/agent_guard.py",
+            "timeout": 10
+          }
+        ]
+      },
       {
         "matcher": "mcp__Upload-Post__upload_photos|mcp__Upload-Post__upload_video|mcp__Upload-Post__upload_document|mcp__Upload-Post__upload_text|mcp__Upload-Post__edit_post|mcp__Upload-Post__edit_scheduled",
         "hooks": [
