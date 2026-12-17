@@ -9,6 +9,7 @@ on:
   pull_request:
     paths:
       - "scripts/agent_guard.py"
+      - "scripts/compact_brief.py"
       - "knowledge/PRODUCER_KIT.md"
       - ".claude/settings.json"
       - ".claude/agents/velocity-producer.md"
@@ -17,6 +18,7 @@ on:
     branches: [main]
     paths:
       - "scripts/agent_guard.py"
+      - "scripts/compact_brief.py"
       - "knowledge/PRODUCER_KIT.md"
 
 jobs:
@@ -53,3 +55,16 @@ jobs:
             grep -q "$s.py" knowledge/PRODUCER_KIT.md || { echo "sheet lacks $s.py"; exit 1; }
             test -f "scripts/$s.py" || { echo "scripts/$s.py is gone, update the sheet"; exit 1; }
           done
+      - name: The loop compacts near 400K and resumes from disk
+        run: |
+          python3 scripts/compact_brief.py --self-test
+          echo '{}' | python3 scripts/compact_brief.py >/dev/null
+          python3 - <<'PY'
+          import json
+          s = json.load(open(".claude/settings.json"))
+          assert s["autoCompactWindow"] == 400000, "autoCompactWindow"
+          assert s["env"]["CLAUDE_CODE_AUTO_COMPACT_WINDOW"] == "400000", "env window"
+          hit = [h for h in s["hooks"]["SessionStart"] if h["matcher"] == "compact"
+                 and "compact_brief.py" in json.dumps(h)]
+          assert hit, "compact_brief.py is not the SessionStart compact hook"
+          PY

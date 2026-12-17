@@ -94,15 +94,38 @@
     "December 16th was about 1.1M characters a night re-learned by every",
     "producer. The producer reads knowledge/PRODUCER_KIT.md instead, may look",
     "at one function of 40 lines or fewer, and still runs every script. The",
-    "guard fails open: if it breaks, it allows the call and the run goes on."
+    "guard fails open: if it breaks, it allows the call and the run goes on.",
+    "",
+    "AUTO-COMPACT AT 400K (owner, 2026-12-17, cost per task). A cloud scheduled task",
+    "runs with a 1M auto-compact window, so run No.139's main loop grew to 778K",
+    "before it compacted once, and its 532 calls re-read about 375K tokens each",
+    "($39.72 of cache reads). autoCompactWindow and CLAUDE_CODE_AUTO_COMPACT_WINDOW",
+    "set it to 400K, the size Anthropic tunes for 1M models, so the loop compacts",
+    "near 367K (code.claude.com/docs/en/model-config). The SessionStart hook with",
+    "matcher compact runs scripts/compact_brief.py, which prints the run's phases",
+    "and velocity editions from disk so a compacted loop resumes where it was.",
+    "It reads files only and always exits 0."
   ],
   "effortLevel": "medium",
+  "autoCompactWindow": 400000,
   "attribution": {
     "commit": "",
     "pr": "",
     "sessionUrl": false
   },
   "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR\"/scripts/compact_brief.py",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
     "PreToolUse": [
       {
         "matcher": "SendMessage|Read|Bash|Grep",
@@ -263,6 +286,7 @@
   },
   "env": {
     "CLAUDE_CODE_SUBAGENT_MODEL": "claude-opus-5-5",
-    "CLAUDE_CODE_SUBAGENT_MODEL_FORCE": "1"
+    "CLAUDE_CODE_SUBAGENT_MODEL_FORCE": "1",
+    "CLAUDE_CODE_AUTO_COMPACT_WINDOW": "400000"
   }
 }
