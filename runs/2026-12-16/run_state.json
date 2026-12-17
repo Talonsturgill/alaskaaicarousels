@@ -20,14 +20,21 @@
   "scoring": "done",
   "ship": "done",
   "upgrade": "done: weekly pass not due, 4 items queued",
-  "gmail": "pending",
+  "gmail": "done: r8994048688609252444",
   "retro": "pending"
  },
  "artifacts": {
   "plan": "out/2026-12-16/plan.md",
   "claims": "out/2026-12-16/claims.json",
   "selection": "out/2026-12-16/selection.md",
-  "storyboard": "out/2026-12-16/storyboard.md"
+  "storyboard": "out/2026-12-16/storyboard.md",
+  "site_signoff": "SITE SIGN-OFF: PASS, 351 pages, 18 checks",
+  "gaswatch_pagecheck": "GAS WATCH: PASS, read 2026-12-16, 134 days on record, chart present",
+  "gaswatch_live": "GAS WATCH LIVE: FAIL, checked 2026-12-17T06:15:08Z, external blocker upstream. CINGSA's own dashboard prints the injection Available Capacity cell as \"0]\", so every collection since December 16th exits 5 after verifying storage independently; storage is verified and published, the two capacity fields stay unavailable. The late posting was dispatched and collected. Incident JSON in runs/2026-12-16/gaswatch_incident.json.",
+  "cron_health": "FAIL, 10 scheduled workflows checked, one external blocker (gaswatch.yml completion and steps, the same CINGSA 0] cell), recorded in the run folder's cron_incidents.json; every other workflow PASS",
+  "site_fixes": "none needed; the site rebuilt clean at 2026-12-17 after merging main twice",
+  "gas_watch_verdict": "LIVE FAIL, external blocker upstream (checked 2026-12-17 UTC). CINGSA's own dashboard prints the injection Available Capacity cell as 0], so every collection since December 16th exits 5 after verifying storage independently; storage is verified and published, the two capacity fields stay unavailable, the late posting was dispatched and collected. Local page check PASS, 134 days on record, chart present. The incident record is in the run folder.",
+  "gas_watch": "PASS, read 2026-12-16, 134 days on record, chart present"
  },
  "revision_rounds": 4
 }

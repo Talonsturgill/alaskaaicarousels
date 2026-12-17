@@ -236,6 +236,7 @@ Allowed from plan, animatic, room, render or cut. Needs `--why`, fewer than 2 re
 - Transcript match at least 0.9 (`reel_voice.match`, faster-whisper or the takes' heard text).
 - `score.video_sha256` must equal the video's sha256. No score gives a JUDGE fix.
 - `--voice-only V` also checks that music-free cut (sound with voice_only, motion, within 0.3 s of the length).
+- `--square S` checks the square cut (sound, motion, within 0.3 s of the length) and records its verdict with the film's. Pass it on every velocity cut: LinkedIn, X and Telegram post the square cut and the helper refuses a file with no verdict of its own (December 16th, 2026).
 - Passes, or at the round cap releases the best cut (fewest hard fails, then fewest fixes, then most points, then latest).
 - Writes `<video>.room.json`. Exit 0 on pass or cap release.
 

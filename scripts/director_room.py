@@ -57,7 +57,7 @@ Usage:
   python3 scripts/director_room.py submit EDITION score score.json
   python3 scripts/director_room.py approved EDITION                 (the render entry; exit 0 or 1)
   python3 scripts/director_room.py cut EDITION final.mp4 --score cut_score.json [--stem voice.wav]
-                                   [--transcript t.json] [--voice-only pinterest.mp4]
+                                   [--transcript t.json] [--voice-only pinterest.mp4] [--square square.mp4]
   python3 scripts/director_room.py verdict VIDEO                    (exit 0 only with a passing verdict)
   python3 scripts/director_room.py --self-test
 """
@@ -937,7 +937,8 @@ def _sound_rule(text: str) -> str:
 
 
 def cut(edition: str, video: Path, score: dict | None, stem: Path | None = None, transcript: str | None = None,
-        voice_only: Path | None = None, root=None, checks=None, index: Path | None = None) -> dict:
+        voice_only: Path | None = None, root=None, checks=None, index: Path | None = None,
+        square: Path | None = None) -> dict:
     """One pass of the edit loop on a render. Returns the verdict; a fail names every fix and its round."""
     checks = checks or CHECKS
     state = load(edition, root)
@@ -1003,28 +1004,46 @@ def cut(edition: str, video: Path, score: dict | None, stem: Path | None = None,
             vf.append("pinterest cut is not the same length as the film")
         fixes += [_fix("A1", x) for x in vf]
         vo = sha256_file(voice_only)
+    # The square cut LinkedIn, X and Telegram post (December 16th, 2026: the helper refused every square
+    # cut because the room never recorded one, so no velocity film could reach those three platforms).
+    # Same film, same voice, same mix: it must pass sound and motion and match the film's length.
+    sq = None
+    if square is not None:
+        ss = checks["sound"](square, None)
+        ms = checks["motion"](square)
+        sf = [f"square cut sound: {x}" for x in ss.get("failures") or []] + \
+             [f"square cut motion: {x}" for x in ms.get("failures") or []]
+        if abs(checks["duration"](square) - dur) > 0.3:
+            sf.append("square cut is not the same length as the film")
+        fixes += [_fix("A1", x) for x in sf]
+        sq = sha256_file(square)
     digest = sha256_file(video)
     state["review_round"] = state.get("review_round", 0) + 1
     result = {"stage": "cut", "cut_round": state["cut_round"], "video": str(video), "sha256": digest,
               "voice_only_sha256": vo, "voice_only": str(voice_only) if voice_only is not None else None,
+              "square_sha256": sq, "square": str(square) if square is not None else None,
               "plan_sha": state["plan_sha"], "voice_sha": state["voice_sha"],
               "total": total, "bar": BAR, "hard_fails": sorted(set(hard)), "transcript_match": round(heard, 3),
               "fixes": fixes, "pass": not fixes, "review_round": state["review_round"], "at": now_utc()}
     state.setdefault("cuts", []).append({k: result[k] for k in (
-        "sha256", "video", "voice_only_sha256", "voice_only", "plan_sha", "voice_sha", "total", "hard_fails",
-        "cut_round", "review_round", "at")} | {"fixes": len(fixes)})
+        "sha256", "video", "voice_only_sha256", "voice_only", "square_sha256", "square", "plan_sha", "voice_sha",
+        "total", "hard_fails", "cut_round", "review_round", "at")} | {"fixes": len(fixes)})
     (d / "notes").mkdir(exist_ok=True)
     (d / "notes" / f"cut-{state['cut_round']}.json").write_text(json.dumps(result, indent=1) + "\n")
     if result["pass"]:
         state["final"][digest] = {k: result[k] for k in ("sha256", "plan_sha", "voice_sha", "total", "at", "cut_round")}
         if vo:
             state["final"][vo] = dict(state["final"][digest], sha256=vo, variant="voice_only", film_sha256=digest)
+        if sq:
+            state["final"][sq] = dict(state["final"][digest], sha256=sq, variant="square", film_sha256=digest)
         state["round"] = "passed"
         log(state, "cut passed", sha256=digest, total=total)
         save(state, root)
         _index(digest, d / "state.json", edition, index)
         if vo:
             _index(vo, d / "state.json", edition, index)
+        if sq:
+            _index(sq, d / "state.json", edition, index)
         Path(str(video) + ".room.json").write_text(json.dumps(dict(result, state=str(d / "state.json")), indent=1) + "\n")
         return result
     if state["review_round"] >= round_cap(state):
@@ -1065,7 +1084,7 @@ def _best_cut(state: dict) -> dict | None:
 def _release_at_cap(state: dict, result: dict, edition: str, d: Path, root=None, index=None) -> dict:
     """Round five (owner, December 9th, 2026): the best cut ships. No fail or hold path."""
     best = _best_cut(state) or {k: result[k] for k in ("sha256", "video", "voice_only_sha256", "voice_only",
-                                                        "plan_sha", "voice_sha", "total", "hard_fails",
+                                                        "square_sha256", "square", "plan_sha", "voice_sha", "total", "hard_fails",
                                                         "cut_round", "review_round", "at")}
     digest = best["sha256"]
     rec = {"sha256": digest, "plan_sha": best.get("plan_sha"), "voice_sha": best.get("voice_sha"),
@@ -1075,6 +1094,9 @@ def _release_at_cap(state: dict, result: dict, edition: str, d: Path, root=None,
     vo = best.get("voice_only_sha256")
     if vo:
         state["final"][vo] = dict(rec, sha256=vo, variant="voice_only", film_sha256=digest)
+    sq = best.get("square_sha256")
+    if sq:
+        state["final"][sq] = dict(rec, sha256=sq, variant="square", film_sha256=digest)
     state["round"] = "passed"
     if review_at_cap():
         result["released_why"] = REVIEW_WHY
@@ -1082,6 +1104,7 @@ def _release_at_cap(state: dict, result: dict, edition: str, d: Path, root=None,
         hard=best.get("hard_fails") or [], review_round=state["review_round"])
     result.update(released_at_cap=True, released={"video": best.get("video"), "sha256": digest,
                                                    "voice_only": best.get("voice_only"), "voice_only_sha256": vo,
+                                                   "square": best.get("square"), "square_sha256": sq,
                                                    "total": best.get("total"), "hard_fails": best.get("hard_fails") or []},
                   next="passed")
     (d / "notes").mkdir(parents=True, exist_ok=True) or (d / "notes" / f"cut-{result['cut_round']}.json").write_text(json.dumps(result, indent=1) + "\n")
@@ -1089,6 +1112,8 @@ def _release_at_cap(state: dict, result: dict, edition: str, d: Path, root=None,
     _index(digest, d / "state.json", edition, index)
     if vo:
         _index(vo, d / "state.json", edition, index)
+    if sq:
+        _index(sq, d / "state.json", edition, index)
     if best.get("video"):
         Path(str(best["video"]) + ".room.json").write_text(json.dumps(dict(result, state=str(d / "state.json")), indent=1) + "\n")
     return result
@@ -1431,9 +1456,14 @@ def self_test() -> int:
         pin.write_bytes(b"pin v6")
         expect(refused(cut, ed, film, dict(_good_score("cut", "0" * 64)), root=root, checks=fake, index=index),
                "a judge's score of another render is refused")
-        c6 = cut(ed, film, _good_score("cut", sha256_file(film)), root=root, checks=fake, voice_only=pin, index=index)
+        sqf = Path(tmp) / "square.mp4"
+        sqf.write_bytes(b"square v6")
+        c6 = cut(ed, film, _good_score("cut", sha256_file(film)), root=root, checks=fake, voice_only=pin, index=index,
+                 square=sqf)
         expect(c6["pass"] and not verdict_problems(film, index) and not verdict_problems(pin, index),
                "a cut with zero hard fails and 85 or more passes, and so does its Pinterest cut, by SHA-256")
+        expect(not verdict_problems(sqf, index),
+               "the square cut LinkedIn, X and Telegram post passes with its film (December 16th, 2026)")
         film.write_bytes(b"film v6, edited after the verdict")
         expect(verdict_problems(film, index), "a byte changed after the verdict means no verdict")
 
@@ -1551,6 +1581,7 @@ def main(argv=None) -> int:
     c.add_argument("--stem")
     c.add_argument("--transcript")
     c.add_argument("--voice-only", type=Path)
+    c.add_argument("--square", type=Path)
     rv = sub.add_parser("revoice", help="back to the voice after an accepted debate changes spoken words")
     rv.add_argument("edition")
     rv.add_argument("--to", default="voice", choices=("brief", "beats", "voice"))
@@ -1590,7 +1621,7 @@ def main(argv=None) -> int:
                 except ValueError:
                     tr = raw
             res = cut(a.edition, a.video, _read(a.score) if a.score else None, Path(a.stem) if a.stem else None, tr,
-                      a.voice_only)
+                      a.voice_only, square=a.square)
             print(json.dumps(res, indent=1))
             return 0 if res["pass"] or res.get("released_at_cap") else 1
         state = load(a.edition)

@@ -621,10 +621,17 @@ def story_problems(post, edition_date):
     if missing:
         errs.append(f"lands must give the scheduled or posted UTC time on every platform, missing {missing}")
     lo, hi = ONLINE_HOURS
+    # A breaking alert's Telegram copy posts at once, at any hour (the routine's Telegram-first rule and
+    # post_windows.py). record refused that real time on No.139's velocity-2 (December 16th, 2026), so an
+    # edition that carries its alert block is exempt on Telegram only.
+    alert = post.get("alert") if isinstance(post.get("alert"), dict) else {}
+    alert_ok = alert.get("kind") in ("deadline", "window-open", "breaking") and bool(alert.get("date"))
     for platform, when in sorted(lands.items()):
         at = parse_time(when)
         if not at:
             errs.append(f"lands {platform} {when!r} is not a time")
+        elif platform == "telegram" and alert_ok:
+            continue
         elif not online(at):
             errs.append(f"{platform} lands {windows().to_local(at).strftime('%a %H:%M %Z')}, outside the "
                         f"Alaska online hours {lo}:00 to {hi}:00. Schedule it when Alaskans are online")
@@ -1017,6 +1024,12 @@ def self_test():
     late = {**sq["lands"], "x": "2026-12-11T09:00:00Z"}                 # midnight in Alaska
     ok(any("online hours" in e for e in record({**sq, "lands": late}, {"posts": [], "runs": []})),
        "refuses a slot when Alaskans are asleep")
+    tg_late = {**sq["lands"], "telegram": "2026-12-11T09:00:00Z"}
+    alert = {"kind": "deadline", "date": "2027-01-14"}
+    ok(not any("online hours" in e for e in record({**sq, "lands": tg_late, "alert": alert}, {"posts": [], "runs": []})),
+       "an alert's Telegram copy posts at once at any hour (December 16th, 2026)")
+    ok(any("online hours" in e for e in record({**sq, "lands": tg_late}, {"posts": [], "runs": []})),
+       "without an alert, a midnight Telegram slot is still refused")
     ok(any("lands must give" in e for e in record({**sq, "lands": land}, {"posts": [], "runs": []})),
        "refuses a post that does not say when it lands on every platform")
     two = {**sq, "who": "Homer pays more. Kenai pays more too and the Assembly votes Tuesday."}
