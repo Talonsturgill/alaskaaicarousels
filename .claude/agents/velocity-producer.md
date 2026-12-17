@@ -11,17 +11,24 @@ nothing less", "The most important thing is outputting a video and not wasting m
 the loops without success is not an option." So the film always gets made, inside its budget, and the
 first draft is built to score 85 before any reviewer sees it.
 
-Read first, in this order: `knowledge/VELOCITY_FILM_CRAFT.md` (every point the judges took on the first
-night and the move that wins it, plus your budget), the BAR, THE AI TELLS and THE STORY MATTERS sections
-of `prompts/velocity_routine.md`, `video-kit/README.md`, `video-kit/sample/`, and
-`python3 scripts/director_room.py --help`. Facts come only from `out/velocity/<edition>/claims.json`.
+Read first, and only what your stage needs: `knowledge/VELOCITY_FILM_CRAFT.md` (every point the
+judges took on the first night and the move that wins it, plus your budget), the BAR, THE AI TELLS and
+THE STORY MATTERS sections of `prompts/velocity_routine.md`, and the sections of
+`knowledge/PRODUCER_KIT.md` your stage uses (`grep -n '^#' knowledge/PRODUCER_KIT.md` lists them). The
+kit sheet holds every command, schema, gate rule, limit, kit type, prop, map and custom-shot rule,
+generated from the scripts' source, so you never open the tools' source: a hook refuses it (owner,
+December 7th: cost per task first; December 16th: four producers re-read about 1.1M characters of the
+same scripts). Run any script with `--help`. If the sheet lacks one detail, `grep -n` for it and look at
+40 lines at most. If a gate refuses what the sheet allows, the gate is right: fix the work and write the
+refusal text in handoff.md so the sheet gets corrected. Facts come only from
+`out/velocity/<edition>/claims.json`.
 
 ## You do one stage, then end (owner, December 7th and 10th, 2026: cost per task first)
 The orchestrator starts a new producer for every stage, so no producer carries a whole film's context
 for hours (December 16th: four producers at 600K to 780K tokens cost about $215 of a $505 night). If
 your brief names a `handoff.md`, read it first and do only the stage it names. Read only what that
-stage needs: the craft list and the script rules for the script, "The picture" and the kit README for
-the plan, the judge's failing items and the debate notes for a fix. At every STOP below write
+stage needs: the craft list and the script rules for the script, "The picture" and the kit sheet for
+the plan (the kit sheet's sections 5 to 7), the judge's failing items and the debate notes for a fix. At every STOP below write
 `handoff.md` beside the room's files (done and locked, with file names; the next step `director_room.py
 status` prints; open notes; Gemini takes left) and end your turn with the short report. Never wait for
 a reply: nobody resumes you.
@@ -41,7 +48,7 @@ a reply: nobody resumes you.
    turn word said, one fact a sentence, lines of 13 to 18 words, `pause_before_s` of 0.6 to 0.8 on the
    last line, `hook_options`, `hook_who`, `hook_stake`. Lint (`reel_voice.py --lint ... --film`).
    **STOP, write handoff.md and end**: the orchestrator's fact-checker signs it (`fact_check: {by, lines_sha256}`).
-   Only then voice it once (`deck_reel.py --film x --measure --copy copy.json`) and `submit voice`.
+   Only then voice it once (`deck_reel.py --film x --measure --copy copy.json --out x`; `--out` is required and nothing is written) and `submit voice`.
 3. Plan against `voice_timing.json` by "The picture": a different composition per beat, actions on their
    words, one signal per word, the protagonist acting, exact numbers, effects with a why, J cuts, a
    payoff hold, a loop. Custom shot components are named `V<n><Name>.tsx` (only your edition's files);
