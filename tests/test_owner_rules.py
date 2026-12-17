@@ -181,6 +181,10 @@ def room_to_render(root: Path, edition: str, lane: str = "velocity") -> dict:
     vid = root / "animatic.mp4"
     vid.write_bytes(b"animatic")
     assert not director_room.submit_animatic(st, vid, root=root, checks=Fakes.ok)
+    if lane in director_room.ROOM_FREE_LANES:   # a velocity animatic goes straight to render (Dec 17)
+        assert st["round"] == "render", st["round"]
+        director_room.save(st, root)
+        return st
     note = {"id": "n1", "rubric": "H3", "where": "s1-a t=0.8s", "note": "Stake is late.", "evidence": "frame 45 is sky"}
     roles = director_room.round_roles(st)   # a velocity film reads with the judge alone (Dec 17)
     for role in roles:

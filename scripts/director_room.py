@@ -197,6 +197,11 @@ LATER_ROLES = ("fact-checker",)
 
 
 PANEL_FREE_LANES = ("velocity",)   # owner, December 17th, 2026: "Judge alone" (THE JUDGE ALONE above)
+# NO ANIMATIC REVIEW (owner, December 17th, 2026, asked whether velocity films skip the animatic review so
+# the judge sees only the finished cut: "Skip it"). A velocity animatic that clears the preflight (92 on
+# what a machine can measure) and the motion check goes straight to render, and the judge's first look is
+# the finished cut. The cut loop, its three rounds, its floors and its deadline are unchanged.
+ROOM_FREE_LANES = {"velocity"}
 
 
 def round_roles(state: dict) -> tuple:
@@ -590,6 +595,15 @@ def submit_animatic(state: dict, video: Path, stem: Path | None = None, root=Non
     if errs:
         log(state, "animatic refused", failures=errs)
         return errs
+    if state["round"] == "animatic" and state.get("lane") in ROOM_FREE_LANES:
+        state["animatic_plan_sha"] = state["plan_sha"]
+        state["review_round"] = state.get("review_round", 0)
+        state["plan_verdict"] = {"stage": "plan", "pass": True, "room_skipped": True,
+                                 "why": "owner, December 17th, 2026: velocity skips the animatic review",
+                                 "plan_sha": state["plan_sha"], "voice_sha": state["voice_sha"], "at": now_utc()}
+        state["round"] = "render"
+        log(state, "animatic measured, renders without a room look (velocity)")
+        return []
     if state["round"] == "animatic":
         state["round"] = "room"
         state["debate_round"] = 0
@@ -1315,6 +1329,8 @@ def self_test() -> int:
         caps_saved = dict(ROUND_CAPS)
         PLATEAU_RELEASE = False     # the long flows below repeat one failing score on purpose; tested last
         ROUND_CAPS.clear()          # the long flows below exercise the five-round default; the velocity cap is tested last
+        free_saved = set(ROOM_FREE_LANES)
+        ROOM_FREE_LANES.clear()     # the long flows below walk the room; velocity's skip of it is tested last
         st = init(ed, "velocity", root)
         expect(st.get("panel") == "judge", "a velocity room starts with the judge alone, no critic panel")
         st["panel"] = "full"        # the flows below walk the full panel, as the deck Reel's room runs it
@@ -1547,6 +1563,22 @@ def self_test() -> int:
         hr = submit_score(s_, hard_low, root)
         expect(not hr.get("released_why"), "a plan with a hard fail is never released early, even with a flat score")
         ROUND_CAPS.update(caps_saved)
+        ROOM_FREE_LANES.update(free_saved)
+        # No animatic review for velocity (owner, December 17th, 2026: "Skip it").
+        ed3 = "2026-12-17-skip-test"
+        s3 = init(ed3, "velocity", root)
+        submit_brief(s3, brief, root)
+        beats["beats"][0]["link_to_next"] = "THEREFORE"
+        submit_beats(s3, beats, root)
+        expect(not submit_voice(s3, nar, scene_plan.TEST_TAKES, root=root), "the skip test's voice locks")
+        expect(not submit_plan(s3, scene_plan.example(timing_of(s3, root)), root), "the skip test's plan validates")
+        expect(approved(ed3, root), "a velocity plan does not render before its animatic is measured")
+        expect(not submit_animatic(s3, vid, root=root, checks=fake) and s3["round"] == "render",
+               "a velocity animatic that clears the checks goes straight to render, no room look")
+        save(s3, root)
+        expect(not approved(ed3, root), "the kit may render it")
+        expect((s3.get("plan_verdict") or {}).get("room_skipped"), "the verdict records that the room was skipped")
+        expect(s3.get("review_round", 0) == 0, "no review round is spent before the finished cut")
         # Revoice (December 10th, 2026): accepted notes that change the words go back to the voice with no
         # judge round spent, at most REVOICE_CAP times a film.
         ed2 = "2026-12-10-revoice-test"

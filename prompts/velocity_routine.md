@@ -76,28 +76,34 @@ is not an option." What that means in code, so plan for it from the first step:
   free. The fact-checker signs narration.json before the first take (the room refuses an unsigned velocity
   script), lines run 13 to 18 words so Sulafat reads them at pace, and the voice is paid for once. A spent
   budget exits 5 and keeps the locked voice; it never stops the film.
-- **The room** (`scripts/director_room.py`): three review rounds and three hours a film, then the best
-  work is released and posts. `revoice` takes accepted word changes back to the voice without spending a
+- **The room** (`scripts/director_room.py`): three review rounds of the cut and three hours a film,
+  then the best work is released and posts. `revoice` takes accepted word changes back to the voice without spending a
   judge round (twice at most, only when the budget can pay). A changed plan gets a new animatic inside
   the room. The animatic must clear `scripts/film_preflight.py` (92 on what a machine can measure) and
-  the motion check before reviewers see it, three tries, then the room takes it as it stands.
+  the motion check before the room moves to render, three tries, then the room takes it as it stands.
 - **The kit now does what the rubric asks**: plan `sound` effects are mixed (`scripts/sfx_kit.py`), the
   track is picked at plan time and the cuts snap to its beats (`video_kit.py music`), and the payoff line
   takes its pause (narration.json `pause_before_s`).
 - **Who runs the room**: a producer agent can't start agents. The orchestrator (the routine's own
-  session) runs the fact-checker on the script, then the fact-checker and the video-judge on the
-  animatic, the pixel-critic on the cut and the cut judge, submits
-  their files, and starts a NEW `velocity-producer` for the next stage (the debate as director, the
-  replan, the cut fixes), briefed with the edition, the stage and the producer's `handoff.md`. Never
-  resume a producer or a judge with SendMessage, and run each stage's reviewers as parallel foreground
-  Agent calls (THE COST OF A RUN at the top of `prompts/routine_instructions.md`). **A velocity film
-  has no critic panel** (owner, December 17th, 2026, picking "Judge alone"): never start naive-viewer,
-  critic-swipe, critic-craft or a room-moderator for a velocity film, and `director_room.py` refuses
-  their notes. Every look is the fact-checker and the judge, the judge's failing items are the fix list,
-  and a debate with the fact-checker alone names no moderator. When the fact-checker flags nothing, the
-  debate has nothing to answer: submit it yourself (`"director": "director"`, an empty `merged`, a
-  decision_log line saying no fact flags) and start no producer for it. Each film gets two judge looks even once
-  review reaches ten percent of the run; its three-hour deadline still releases the best work. The
+  session) runs each film in two producers and two kinds of look (owner, December 17th, 2026: the
+  redesign that cut the 30 producers of December 16th). Start a **script** `velocity-producer`
+  (brief, beats, narration, lint), run the fact-checker on its narration, then start one **build**
+  `velocity-producer` that voices, plans, previews, renders, voices the cut and runs `cut` without a
+  score. **A velocity animatic gets no room look** (owner, December 17th, 2026: "Skip it"): it still
+  clears the preflight and the motion check, and the room moves straight to render. The judge's first
+  look is the finished cut, and in that same look it scores the cut and writes `film_review.json`
+  (THE AI TELLS), so a velocity film has no separate pixel-critic pass. Submit the judge's files. A
+  failing cut gets a **fix** `velocity-producer` with the judge's failing items, and the judge looks
+  again, three rounds at most. Each producer is briefed with the edition, its stage and the last
+  producer's `handoff.md`. Never resume a producer or a judge with SendMessage, and run the three
+  films' looks as parallel foreground Agent calls (THE COST OF A RUN at the top of
+  `prompts/routine_instructions.md`). **A velocity film has no critic panel** (owner, December 17th,
+  2026, picking "Judge alone"): never start naive-viewer, critic-swipe, critic-craft, pixel-critic or
+  a room-moderator for a velocity film, and `director_room.py` refuses their notes. Every look is the
+  fact-checker on the script and the judge on the cut, and the judge's failing items are the fix list.
+  When a fact-check debate is needed and the fact-checker flags nothing, submit it yourself
+  (`"director": "director"`, an empty `merged`, a decision_log line saying no fact flags) and start no producer for it. Each film gets two judge looks at its cut even
+  once review reaches ten percent of the run; its three-hour deadline still releases the best work. The
   producer never writes a reviewer's or the judge's file, and a hook refuses it.
 - `tests/test_velocity_no_exit.py` simulates 512 combinations of bad luck (judges and cuts that always
   fail, a preflight that never passes, a spent budget, a passed deadline, notes that want a new voice,
@@ -148,8 +154,8 @@ because that's our hero platform."
 So every velocity post gets the depth of a single hero post, and three in a night never means a
 third of the care each.
 
-- **Review under ten percent**: before any review round past a film's first look (a second
-  pixel-critic pass, another cut judge, another room look), run `python3 scripts/run_cost.py
+- **Review under ten percent**: before any review round past a film's first look (another cut judge
+  look), run `python3 scripts/run_cost.py
   review-room`. "AT CAP" means the best cut ships now; `director_room.py` already releases it on the
   next score. A post is never skipped for it.
 - **One agent per post.** Each story gets its own art agent (the film or the art) and its own copy
@@ -172,7 +178,8 @@ third of the care each.
 ### THE AI TELLS
 
 What makes a reader say "AI video". The film or art is reviewed for each one on its rendered frames
-by a `pixel-critic` that did not make it, and the review is saved as
+by a reviewer that did not make it (for a film, the `video-judge` in the same look that scores the
+cut, owner December 17th, 2026; for still art, a `pixel-critic`), and the review is saved as
 `out/velocity/<edition>/film_review.json`, `{"checks": {"<name>": "pass" | "fail", ...}, "notes"}`.
 A fail is a work order: fix the scene and review again. `velocity.py record` refuses anything but a
 pass on every one (`n/a` only for the three motion and voice checks on still art). The names and
@@ -434,7 +441,8 @@ Scope guard), so the engine is cloned READ ONLY into this run's scratch and neve
    score carries the miss. Never stretch the audio. Then the director writes `scene_plan.json`
    against `voice_timing.json`, runs `video_kit.py music --plan scene_plan.json --edition <edition>
    --voice voice_timing.json` (picks and logs the track, writes its beats, snaps the cuts) and
-   `scripts/film_preflight.py` until it reaches 92, and the room runs on its animatic.
+   `scripts/film_preflight.py` until it reaches 92, and the animatic clears the preflight and the
+   motion check (a velocity animatic gets no room look, owner December 17th, 2026).
 3. Once `python3 scripts/director_room.py approved <edition>` exits 0, the art agent renders exactly
    the approved plan, shot by shot. When the kit in `video-kit/` is on main, render through it (its
    `README.md`). Until then it writes ONE new scene file for this story, `src/velocity/<Edition>.tsx`, one scene
@@ -448,7 +456,8 @@ Scope guard), so the engine is cloned READ ONLY into this run's scratch and neve
    It lays the same cached voice at each scene, picks the music through the rotation, writes the
    `.reel.json` the helper needs for both cuts, and refuses a line that won't fit its scene. Read the
    printed `heard` list and fix any name the narrator missed.
-5. Review it for THE AI TELLS on contact sheets of both cuts and save `film_review.json`, then run
+5. The `video-judge` reviews THE AI TELLS on contact sheets of both cuts and the pin in the same look
+   that scores the cut, and saves `film_review.json` beside its score. Then run
    `python3 scripts/director_room.py cut <edition> out/velocity/<edition>/reel.mp4 --score cut_score.json
    --stem <voice stem> --voice-only <the Pinterest cut, if any> --square out/velocity/<edition>/reel_square.mp4`
    (`--square` records the square cut's verdict with the film's, since LinkedIn, X and Telegram post it
@@ -484,7 +493,8 @@ Alaska. The pin's link and board come from `python3 scripts/pinterest_route.py <
 (the agency record or topic page the story matches, the board for its subject). Pinterest is
 silent, never the Reel and never music.
 
-Review each visual once with `pixel-critic` and fix what it names. A low score is a work order,
+Review still art once with `pixel-critic` and fix what it names. A film's frames and its pin are
+reviewed in the judge's cut look (step 5), with no separate pixel-critic pass. A low score is a work order,
 never a reason to drop a rendered post.
 
 **Where each piece goes** (December 7th, 2026, after the owner asked for illustrated films on
