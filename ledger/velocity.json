@@ -889,6 +889,195 @@
    "voice": "Sulafat",
    "x": "2026-12-16T23:15:00Z",
    "published": "2026-12-15"
+  },
+  {
+   "edition_id": "2026-12-16-velocity-2",
+   "headline": "Fairbanks data center permit moratorium goes to the Assembly December 17th",
+   "angle": "Ordinance No. 2026-42, a proposed temporary moratorium, would allow no land use permits in the Fairbanks North Star Borough for data centers with 5 MW or more of peak demand or onsite generation or more than 40,000 square feet of floor area, through June 30th, 2028 unless the Assembly ends or extends it; it is on the December 17th Assembly agenda with a public hearing scheduled for January 14th, 2027",
+   "stakes": [
+    "land",
+    "power",
+    "local_fight"
+   ],
+   "who": "Fairbanks North Star Borough residents, who would see no land use permits issued for large data centers under the proposal and can weigh in at the January 14th, 2027 public hearing.",
+   "source_date": "2026-12-16",
+   "lands": {
+    "tiktok": "2026-12-18T01:15:00Z",
+    "youtube": "2026-12-18T00:00:00Z",
+    "telegram": "2026-12-17T09:34:08Z",
+    "pinterest": "2026-12-17T23:00:00Z",
+    "linkedin": "2026-12-17T21:45:00Z",
+    "threads": "2026-12-18T00:15:00Z",
+    "bluesky": "2026-12-17T22:00:00Z",
+    "x": "2026-12-17T23:15:00Z",
+    "facebook": "2026-12-17T23:30:00Z",
+    "instagram": "2026-12-17T22:30:00Z"
+   },
+   "map": {
+    "projection": {
+     "type": "conicEqualArea",
+     "parallels": [
+      55,
+      65
+     ],
+     "rotate": [
+      154,
+      0
+     ],
+     "center": [
+      0,
+      50
+     ],
+     "scale": 1327.7073473131888,
+     "translate": [
+      450.09178506436416,
+      495.1593389903682
+     ]
+    },
+    "labels": [
+     {
+      "place": "Fairbanks",
+      "text": "FAIRBANKS",
+      "x": 511.89,
+      "y": 148.27
+     }
+    ]
+   },
+   "entities": [
+    "Fairbanks North Star Borough",
+    "Fairbanks North Star Borough Assembly",
+    "Fairbanks North Star Borough Planning Commission",
+    "Mayor Hopkins",
+    "Assemblymember Armstrong",
+    "Ordinance No. 2026-42"
+   ],
+   "keywords": [
+    "data center moratorium",
+    "land use permits",
+    "Fairbanks",
+    "5 MW",
+    "public hearing",
+    "AI infrastructure",
+    "comprehensive plan"
+   ],
+   "sources": [
+    "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13528,plainText=true)",
+    "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13545,plainText=true)"
+   ],
+   "format": "film",
+   "made_by": {
+    "art": "aa7cb6d697bb79855",
+    "copy": "publisher-velocity-2"
+   },
+   "film_review": "out/velocity/2026-12-16-velocity-2/film_review.json",
+   "readback": {
+    "tiktok": "ok",
+    "youtube": "ok",
+    "telegram": "ok",
+    "pinterest": "ok",
+    "linkedin": "ok",
+    "threads": "ok",
+    "bluesky": "ok",
+    "x": "ok",
+    "facebook": "ok",
+    "instagram": "ok"
+   },
+   "platforms": [
+    "bluesky",
+    "facebook",
+    "instagram",
+    "linkedin",
+    "pinterest",
+    "telegram",
+    "threads",
+    "tiktok",
+    "x",
+    "youtube"
+   ],
+   "track": "lyria-velocity-2026-12-16-velocity-2-6032821030",
+   "voice": "Sulafat",
+   "x": "2026-12-17T23:15:00Z",
+   "alert": {
+    "kind": "deadline",
+    "date": "2027-01-14"
+   },
+   "published": "2026-12-16"
+  },
+  {
+   "edition_id": "2026-12-16-velocity-3",
+   "headline": "$1 billion FTC order requires Google to give parents a Gemini on and off control for kids under 13",
+   "angle": "On December 16th the FTC announced an order requiring Google to pay $1 billion, the largest amount ever obtained for a COPPA Rule violation, after alleging Google switched Gemini on for kids under 13 without adequate notice or consent. The order requires a parental Gemini on and off control and an under-13 Search without chatbot modes, and Google says schools worldwide and parents at home get that choice in the coming months",
+   "stakes": [
+    "schools"
+   ],
+   "who": "Alaska parents of kids under 13, like families anywhere, who the FTC order says must get a control to turn Google Gemini on and off.",
+   "source_date": "2026-12-16",
+   "lands": {
+    "facebook": "2026-12-18T02:30:00Z",
+    "pinterest": "2026-12-18T01:00:00Z",
+    "telegram": "2026-12-18T03:15:00Z",
+    "x": "2026-12-18T04:30:00Z",
+    "instagram": "2026-12-18T00:45:00Z",
+    "bluesky": "2026-12-18T01:45:00Z",
+    "linkedin": "2026-12-18T02:15:00Z",
+    "youtube": "2026-12-18T02:00:00Z",
+    "threads": "2026-12-18T02:00:00Z",
+    "tiktok": "2026-12-18T02:45:00Z"
+   },
+   "map": null,
+   "entities": [
+    "Federal Trade Commission",
+    "Google",
+    "Gemini",
+    "Christopher Mufarrige",
+    "COPPA"
+   ],
+   "keywords": [
+    "COPPA",
+    "children's privacy",
+    "Gemini",
+    "parental controls",
+    "Google Search",
+    "kids under 13"
+   ],
+   "sources": [
+    "https://www.ftc.gov/news-events/news/press-releases/2026/12/ftc-will-require-google-pay-record-1-billion-settle-charges-it-violated-childrens-privacy-law",
+    "https://www.adn.com/business-economy/2026/12/16/google-says-it-will-let-schools-turn-off-its-ai-features-following-a-1b-settlement/"
+   ],
+   "format": "film",
+   "made_by": {
+    "art": "a46cf2308c9d2889d",
+    "copy": "velocity-3-publish-copy"
+   },
+   "film_review": "out/velocity/2026-12-16-velocity-3/film_review.json",
+   "readback": {
+    "facebook": "ok",
+    "pinterest": "ok",
+    "telegram": "ok",
+    "x": "ok",
+    "instagram": "ok",
+    "bluesky": "ok",
+    "linkedin": "ok",
+    "youtube": "ok",
+    "threads": "ok",
+    "tiktok": "ok"
+   },
+   "platforms": [
+    "bluesky",
+    "facebook",
+    "instagram",
+    "linkedin",
+    "pinterest",
+    "telegram",
+    "threads",
+    "tiktok",
+    "x",
+    "youtube"
+   ],
+   "track": "clear_air",
+   "voice": "Sulafat",
+   "x": "2026-12-18T04:30:00Z",
+   "published": "2026-12-16"
   }
  ],
  "runs": [
@@ -922,6 +1111,13 @@
    "cause": null,
    "recorded": 3,
    "note": "Three films published to all 10 platforms: Petersburg moratorium and SEAPA (v1, cut 87), IRIS offline amid CGI attack (v2, cut 90), House majority and AI bills (v3, cut 92). All released at the room's round cap; AI-tells round 2 open items recorded (polish fail on v1 and v3; clean_lettering, linkedin_frame, polish on v2)."
+  },
+  {
+   "at": "2026-12-17T06:00:00Z",
+   "outcome": "partial",
+   "cause": "gate_refused",
+   "recorded": 2,
+   "note": "2026-12-16: velocity-2 (Fairbanks data center moratorium, film, Telegram alert) and velocity-3 (FTC Gemini order, film) recorded. velocity-1 (Galvin and Hall surveillance pricing op-ed, film) is scheduled on all 10 platforms with clean read-backs, but its AI tells review ran after scheduling and failed 5 checks, so velocity.py record refuses it; the film can't be swapped once scheduled. X at the 1"
   }
  ]
 }
