@@ -138,6 +138,76 @@ def read_calls(path, agent):
     return list(calls.values()), compactions, cost_state
 
 
+IMAGE_TOKENS_EST = 1600  # a full-size still after the API's downscale, roughly
+
+
+def tool_weights(path):
+    """The tool results that filled an agent's context, heaviest first (December 17th: the night's
+    cost record said where the money went by agent, not by what each agent read, so the biggest
+    lane, $70 of producers, could not be taken apart the next morning)."""
+    uses, results = {}, []
+    with open(path, encoding="utf-8") as fh:
+        for line in fh:
+            try:
+                e = json.loads(line)
+            except ValueError:
+                continue
+            content = (e.get("message") or {}).get("content")
+            if not isinstance(content, list):
+                continue
+            for b in content:
+                if not isinstance(b, dict):
+                    continue
+                if b.get("type") == "tool_use":
+                    inp = b.get("input") or {}
+                    what = inp.get("command") or inp.get("file_path") or inp.get("pattern") \
+                        or inp.get("description") or ""
+                    uses[b.get("id")] = (b.get("name") or "?", " ".join(str(what).split())[:120])
+                elif b.get("type") == "tool_result":
+                    body = b.get("content")
+                    parts = body if isinstance(body, list) else [{"type": "text", "text": body or ""}]
+                    chars = sum(len(str(x.get("text") or "")) for x in parts if isinstance(x, dict))
+                    images = sum(1 for x in parts if isinstance(x, dict) and x.get("type") == "image")
+                    tool, what = uses.get(b.get("tool_use_id"), ("?", ""))
+                    results.append({"tool": tool, "input": what, "chars": chars, "images": images,
+                                    "est_tokens": chars // 4 + images * IMAGE_TOKENS_EST})
+    results.sort(key=lambda r: -r["est_tokens"])
+    return results
+
+
+def spawn_rows(transcript, limit=15):
+    """The costliest single agents of the night, each with what it read most of. Never raises."""
+    rows = []
+    try:
+        sub_dir = transcript.with_suffix("") / "subagents"
+        for path in sorted(sub_dir.glob("agent-*.jsonl")) if sub_dir.is_dir() else []:
+            meta = {}
+            try:
+                meta = json.loads(path.with_suffix(".meta.json").read_text())
+            except (OSError, ValueError):
+                pass
+            calls, _, _ = read_calls(path, meta.get("agentType") or "subagent")
+            if not calls:
+                continue
+            cost = sum(usd(c["model"], c["tokens"]) or 0.0 for c in calls)
+            ctx = [c["tokens"]["input"] + c["tokens"]["read"] + c["tokens"]["write_5m"]
+                   + c["tokens"]["write_1h"] for c in calls]
+            weights = tool_weights(path)
+            rows.append({
+                "agent": meta.get("agentType") or "subagent",
+                "description": str(meta.get("description") or "")[:100],
+                "calls": len(calls), "usd": round(cost, 2),
+                "peak_context": max(ctx), "output": sum(c["tokens"]["output"] for c in calls),
+                "images_read": sum(w["images"] for w in weights),
+                "tool_result_est_tokens": sum(w["est_tokens"] for w in weights),
+                "heaviest": weights[:4],
+            })
+    except Exception as exc:  # a meter never stops a run
+        return [{"error": f"{type(exc).__name__}: {exc}"}]
+    rows.sort(key=lambda r: -r["usd"])
+    return rows[:limit]
+
+
 def find_transcript(session_id=None):
     sid = session_id or os.environ.get("CLAUDE_CODE_SESSION_ID")
     root = Path.home() / ".claude" / "projects"
@@ -328,6 +398,11 @@ def report(run_id, root=REPO, transcript=None, out=None):
     rep.update({"run_id": run_id, "session": transcript.stem,
                 "remote_session": ("session_" + remote.split("_", 1)[1]) if "_" in remote else None,
                 "generated_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")})
+    rep["spawns_costliest"] = spawn_rows(transcript)
+    try:
+        rep["main_heaviest_results"] = tool_weights(transcript)[:10]
+    except Exception as exc:  # a meter never stops a run
+        rep["main_heaviest_results"] = [{"error": f"{type(exc).__name__}: {exc}"}]
     rep["line"] = cost_line(rep)
     out = Path(out) if out else root / "runs" / run_id / "cost.json"
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -363,7 +438,13 @@ def self_test():
             "claude-opus-5-5": {"costUSD": 19.40}}}
         sess.write_text(main + json.dumps(state) + "\n")
         subs = root / "proj" / "s1" / "subagents"
-        (subs / "agent-a1.jsonl").write_text(call("j1", 1250, "claude-opus-5-5", 0, 1_000_000, 0, 0, 0))
+        use = json.dumps({"type": "assistant", "message": {"content": [
+            {"type": "tool_use", "id": "t1", "name": "Read", "input": {"file_path": "/w/stills/f0001.png"}}]}})
+        res = json.dumps({"type": "user", "message": {"content": [
+            {"type": "tool_result", "tool_use_id": "t1", "content": [{"type": "image", "source": {}},
+                                                                     {"type": "text", "text": "x" * 400}]}]}})
+        (subs / "agent-a1.jsonl").write_text(call("j1", 1250, "claude-opus-5-5", 0, 1_000_000, 0, 0, 0)
+                                             + use + "\n" + res + "\n")
         (subs / "agent-a1.meta.json").write_text(json.dumps({"agentType": "video-judge"}))
         (subs / "agent-a2.jsonl").write_text(call("f1", 1260, "claude-opus-5-5", 1_000_000, 0, 0, 0, 0))
         (subs / "agent-a2.meta.json").write_text(json.dumps({"agentType": "fact-checker"}))
@@ -381,6 +462,12 @@ def self_test():
             (rep["review_share"] == 0.258 and "OVER THE CAP" in rep["line"],
              "review above ten percent is called out"),
             (rep["by_agent"]["video-judge"]["spawns"] == 1, "a subagent is named by its type"),
+            (rep["spawns_costliest"][0]["agent"] == "video-judge"
+             and rep["spawns_costliest"][0]["usd"] == 5.0
+             and rep["spawns_costliest"][0]["heaviest"][0] == {"tool": "Read", "input": "/w/stills/f0001.png",
+                                                               "chars": 400, "images": 1,
+                                                               "est_tokens": 100 + IMAGE_TOKENS_EST},
+             "each costly agent lists what it read most of"),
             (":" not in rep["line"] and ";" not in rep["line"], "the line has no colon or semicolon"),
         ]
         checks.append((len(mark_phase("0", root, now=2000)) == 1, "PHASE 0 starts the marks over"))
