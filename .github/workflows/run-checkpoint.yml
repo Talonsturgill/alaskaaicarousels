@@ -1,0 +1,33 @@
+name: Run checkpoint
+
+# scripts/run_checkpoint.py saves a run's working files to claude/checkpoint-<date> as it goes and
+# brings them back on a re-fire (owner, December 17th, 2026: a run must never lose its work). The
+# self-test runs save and restore against a local bare repository and checks both never stop a run.
+
+on:
+  pull_request:
+    paths:
+      - "scripts/run_checkpoint.py"
+      - ".github/workflows/run-checkpoint.yml"
+      - "prompts/routine_instructions.md"
+  push:
+    branches: [main]
+    paths:
+      - "scripts/run_checkpoint.py"
+
+jobs:
+  checkpoint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Checkpoint self-test
+        run: python3 scripts/run_checkpoint.py --self-test
+      - name: The routine saves and restores
+        run: |
+          grep -q 'run_checkpoint.py save <date>' prompts/routine_instructions.md
+          grep -q 'run_checkpoint.py' prompts/routine_instructions.md
+          grep -q 'restore <date>' prompts/routine_instructions.md
