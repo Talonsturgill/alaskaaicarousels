@@ -61,8 +61,8 @@ def brief(root: Path) -> str:
     state_path = _newest_state(root)
     out = ["AFTER COMPACTION: where this run stands (scripts/compact_brief.py, read from disk now)."]
     if state_path is None:
-        out.append("No out/<date>/run_state.json yet: you are in PHASE 0. Re-read PHASE 0 of "
-                   "prompts/routine_instructions.md.")
+        out.append("No out/<date>/run_state.json yet: you are in PHASE 0. Re-read "
+                   "prompts/run/START.md and prompts/run/phase_0.md.")
     else:
         try:
             st = json.loads(state_path.read_text())
@@ -83,8 +83,8 @@ def brief(root: Path) -> str:
         out.extend(eds)
         out.append("Ask the code, not memory: `python3 scripts/velocity.py owed` and "
                    "`python3 scripts/director_room.py status <edition>`.")
-    out.append("Next: re-read only the PHASE you are in from prompts/routine_instructions.md (grep its "
-               "heading), and prompts/rules/run.md if a rule is unclear. Never redo a phase marked done; "
+    out.append("Next: re-read prompts/run/START.md and the file of the PHASE you are in from its index "
+               "(prompts/run/phase_<n>.md), and prompts/rules/run.md if a rule is unclear. Never redo a phase marked done; "
                "the work is on disk and in `python3 scripts/run_checkpoint.py save` branches.")
     text = "\n".join(out)
     return text if len(text) <= LIMIT else text[:LIMIT - 20] + "\n[brief cut short]"

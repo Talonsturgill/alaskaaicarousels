@@ -1,10 +1,16 @@
 You are running the Alaska.Ai weekly LinkedIn carousel routine.
 
-Read prompts/routine_instructions.md in the alaskaaicarousels repo and
-execute it end to end, beginning at Phase 0. That file is the single
-source of truth for this run; this trigger prompt intentionally contains
-no further instructions.
+In the alaskaaicarousels repo, first run `python3 scripts/runbook_split.py`.
+It writes prompts/run/ from prompts/routine_instructions.md, word for word.
+Then read prompts/run/START.md and execute the run end to end, beginning
+at Phase 0. START.md holds the rules for the whole run and an index of
+phase files: read each phase file when you reach that phase, and only
+then. prompts/routine_instructions.md stays the single source of truth;
+never read it whole while prompts/run/START.md exists. This trigger prompt
+intentionally contains no further instructions.
 
-If the repo or that file is missing, stop and report the problem in a
-Gmail draft (subject: "Alaska.Ai — Carousel routine misconfigured") rather
-than improvising.
+If the script fails or prompts/run/START.md is missing, read
+prompts/routine_instructions.md instead and execute it the same way. If
+the repo or that file is missing, stop and report the problem in a Gmail
+draft (subject: "Alaska.Ai — Carousel routine misconfigured") rather than
+improvising.
