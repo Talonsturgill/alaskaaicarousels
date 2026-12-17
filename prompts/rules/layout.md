@@ -39,7 +39,8 @@ here. Every rule below binds exactly as it did there.
   monthly and near current and the other is a year that ended).
 - `.claude/agents/` — scout, fact-checker, treatment-director, copywriter,
   pixel-critic, flow-critic, scorer, upgrade-engineer (Phase 12 machine
-  upgrades). scout, pixel-critic and upgrade-engineer name `claude-opus-5-5`
+  upgrades), phase-runner (does each phase's work so the main session only
+  directs, December 17th, 2026). scout, pixel-critic and upgrade-engineer name `claude-opus-5-5`
   in their frontmatter and the rest inherit the session model, which is also
   Opus 5.5 (owner, 2026-12-09: Opus 5.5 medium everywhere, never Fable).
 - `.claude/skills/carousel-engine/` — render + QA + assembly harness

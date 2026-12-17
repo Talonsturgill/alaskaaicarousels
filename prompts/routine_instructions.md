@@ -3,8 +3,9 @@
 <!-- RUN REDIRECT -->
 **STOP READING THIS FILE HERE.** On December 16th the main session read this whole file again after
 each compaction, about 75K tokens a time. This file is the source of truth, but a run reads it in parts. Run
-`python3 scripts/runbook_split.py` now, then read `prompts/run/START.md` and execute the run from
-Phase 0, reading each phase file only when you reach that phase. Never read this file whole. If the
+`python3 scripts/runbook_split.py` now, then read `prompts/run/START.md` and direct the run from
+Phase 0: each phase's work runs in a fresh `phase-runner` agent that reads that phase's file (rule 11
+of THE COST OF A RUN), and you start the agents it asks for. Never read this file whole. If the
 script fails or `prompts/run/START.md` is missing, read on below and execute this file as it stands.
 <!-- /RUN REDIRECT -->
 
@@ -43,7 +44,7 @@ here keeps the work and the quality exactly as they are and removes the waste.
    11:55 UTC alone, each one re-reading about 400K tokens. A render or a long command that must run
    in the background gets one blocking wait (`wait <pid>`, or one `sleep` sized to the expected time),
    never a loop of short ones.
-5. **Read this file by phase.** `grep -n '^## PHASE' prompts/routine_instructions.md`, then read the
+5. **Read this file by phase** (the main session reads only START.md; a phase runner, rule 11, reads its phase file). `grep -n '^## PHASE' prompts/routine_instructions.md`, then read the
    phase you are starting, once, with `sed -n`. After a compaction read only the phase you are in.
    Brief an agent with the paths it needs, never with pasted sections of this file.
 6. **Models.** Every agent runs on Opus 5.5 at medium effort, locked by `scripts/model_guard.py` at the
@@ -76,6 +77,31 @@ here keeps the work and the quality exactly as they are and removes the waste.
    rounds) runs `python3 scripts/run_cost.py review-room` before any round past the first. "AT CAP"
    means ship the best version you have and start no more review. It never stops a run, never skips a
    post and always exits 0. Quality comes from the first draft: write it to pass on its own.
+11. **The main session directs, and a fresh `phase-runner` does the work (owner, December 17th, 2026:
+   about $250 a night for all four runs, quality held).** On December 17th the main session made 493
+   calls, each re-reading 90K to 760K tokens of its own history, and about three quarters of its spend
+   was scripts, file reads, git, gh and CI waits that need none of that history. So the main session
+   does only what needs it: it starts agents, sends the push notification and the owner's summary,
+   reads notifications and picks the next step. All other work runs in a `phase-runner` agent, the
+   same work by the same model under the same rules, in a context of tens of thousands of tokens.
+   - At each phase, start ONE `phase-runner` in the foreground with a brief of at most five lines: the
+     run date, the phase file, the step to start at, and the paths of any agent results it must read.
+     It reads START.md, `out/<date>/HANDOFF.md` and its phase file, does every step that needs no new
+     agent (and `run_cost.py phase`), appends at most ten lines to HANDOFF.md, and returns at most ten
+     lines: `STATUS: DONE`, `NEXT <phase> <step>` or `SPAWN`.
+   - A phase runner cannot start agents. When a step needs them (scouts, fact-checkers, the director,
+     the copy chamber, critics, the scorer, a producer, the judge, the upgrade engineer), it writes each
+     brief to `out/<date>/briefs/` and returns one `SPAWN: <agent type> <brief path>` line per agent
+     and the step to go on from. Start those agents as parallel foreground calls in one message, each
+     told to read its brief file, then start a new phase runner at that step with their result paths.
+     This holds inside the velocity lane (`prompts/velocity_routine.md`) and the director's room too:
+     a velocity runner's brief names both the run checkout and the lane's worktree path.
+   - The main session does not run a phase's commands, does not read phase files and does not open an
+     agent's results itself: the runner's report is all it needs. Where a phase file says "you", the
+     work is the runner's and the spawning is the main session's.
+   - When a runner returns without a STATUS line or fails, start one new runner at the same step. If
+     the second one fails too, the main session does that step itself as the phase file says, so a
+     runner can never stop the run.
 
 ## THE DIRECTOR'S ROOM AND THE EDIT LOOP (OWNER, DECEMBER 8TH, 2026, IN FORCE DECEMBER 9TH)
 
