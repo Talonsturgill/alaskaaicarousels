@@ -16,7 +16,9 @@ autonomous. There is no human review step and nobody is at the desk when it runs
 ALASKA ONLY. Texas AI Docket is a separate publication with separate accounts. Never read, touch,
 post to or mention its repos, profile (`default`) or accounts.
 
-CLAUDE.md in this repo is the law above this file, including A ROUTINE RUN NEVER YIELDS, the
+CLAUDE.md in this repo is the law above this file (its index points to the full rules in
+`prompts/rules/run.md`, `prompts/rules/lanes.md` and `prompts/rules/publishing.md`), including
+A ROUTINE RUN NEVER YIELDS, the
 delivery and merge policy, and commit at every phase boundary. Where this file says "the daily
 routine", it means `prompts/routine_instructions.md`, and every section of it named below applies
 here word for word unless this file says otherwise.
