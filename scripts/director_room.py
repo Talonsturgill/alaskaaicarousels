@@ -90,6 +90,13 @@ ROUND_CAP = 5   # owner, December 9th, 2026: review loops are hard-capped at fiv
 # "At round three the best-scoring cut with its hard fails fixed ships. There is no fourth round."
 # The deck Reel caps its room at three too (owner, December 16th, 2026: "Cap it at three").
 ROUND_CAPS = {"velocity": 3, "deck": 3}
+# THE JUDGE ALONE ON A VELOCITY FILM (owner, December 17th, 2026, picking "Judge alone": the velocity
+# film's review is the fact checker and the video-judge, no critic panel, so a judge's second look fits in
+# the ten percent). On December 16th one look of the four-reviewer panel cost about a fifth of each film,
+# the cap then held every film to one round, and the judges read the shipped cuts 56, 57 and 81. A
+# velocity film always gets two judge looks before review spend can close its room; its deadline still
+# releases the best work.
+ROUND_FLOORS = {"velocity": 2}
 PLATEAU_RELEASE = True   # a plan round that can't raise the score releases the plan (plateau_reason)
 REVOICE_CAP = 2     # times a film may go back to its voice without a judge round (each re-voice is paid Gemini)
 PREFLIGHT_LANES = ("velocity",)   # lanes whose animatic must clear scripts/film_preflight.py before the room
@@ -131,8 +138,11 @@ def round_cap(state: dict) -> int:
     the run's spend, the cap is the round it is on, so the next score releases the best work (owner,
     December 10th, 2026: "Exiting the loops without success is not an option")."""
     cap = ROUND_CAPS.get(state.get("lane"), ROUND_CAP)
-    if past_deadline(state) or review_at_cap():
+    if past_deadline(state):
         return min(cap, max(state.get("review_round", 0), 1))
+    if review_at_cap():
+        floor = ROUND_FLOORS.get(state.get("lane"), 1)
+        return min(cap, max(state.get("review_round", 0), floor))
     return cap
 
 
@@ -186,8 +196,14 @@ ROLES = ("naive-viewer", "critic-swipe", "critic-craft", "fact-checker")
 LATER_ROLES = ("fact-checker",)
 
 
+PANEL_FREE_LANES = ("velocity",)   # owner, December 17th, 2026: "Judge alone" (THE JUDGE ALONE above)
+
+
 def round_roles(state: dict) -> tuple:
-    """The reviewers this look of the room needs before the debate."""
+    """The reviewers this look of the room needs before the debate. A velocity film never gets the critic
+    panel: every look is the fact checker and the judge."""
+    if state.get("panel") == "judge":
+        return LATER_ROLES
     return LATER_ROLES if state.get("panel_done") else ROLES
 
 # Section 8, the 100 points. Every item is yes or no.
@@ -311,7 +327,7 @@ def init(edition: str, lane: str, root: Path | None = None) -> dict:
     state = {"kind": "director_room", "version": VERSION, "edition": edition, "lane": lane,
              "round": "brief", "attempt": 1, "debate_round": 0, "cut_round": 0, "suspicious": False,
              "plan_sha": None, "voice_sha": None, "plan_verdict": None, "final": {}, "history": [],
-             "review_round": 0, "cuts": []}
+             "review_round": 0, "cuts": [], "panel": "judge" if lane in PANEL_FREE_LANES else "full"}
     if lane in ROOM_HOURS:
         state["deadline_utc"] = (datetime.now(timezone.utc) + timedelta(hours=ROOM_HOURS[lane])).strftime("%Y-%m-%dT%H:%M:%SZ")
     log(state, "init", lane=lane)
@@ -623,6 +639,10 @@ def submit_notes(state: dict, role: str, notes: dict, root=None) -> list[str]:
     if role not in ROLES:
         return [f"role must be one of {ROLES}"]
     if role not in round_roles(state):
+        if state.get("panel") == "judge":
+            return [f"a velocity film's review is {list(round_roles(state))} and the video-judge, no critic panel "
+                    "(owner, December 17th, 2026). The judge's failing items are the fix list. Don't spend a "
+                    "reviewer the room won't read"]
         return [f"the full panel already read this film; this look is {list(round_roles(state))} and the judge "
                 "(the judge's failing items are the fix list). Don't spend a reviewer the room won't read"]
     errs = []
@@ -683,10 +703,14 @@ def submit_debate(state: dict, debate: dict, root=None) -> list[str]:
     errs = []
     mod, director = debate.get("moderator"), debate.get("director")
     no_notes = not any(doc.get("notes") for doc in notes.values())
-    if roles != ROLES and no_notes:
-        # A later look with no fact flag has nothing to merge: no moderator is spent on it.
+    if roles != ROLES:
+        # A look read by the fact checker alone has nothing to merge, flag or no flag: no moderator is spent
+        # on it (December 16th: a velocity debate named an "orchestrator-passthrough" moderator to get past
+        # this, and other looks paid a room-moderator to merge one reviewer's notes).
         if not director:
             errs.append("the director is named")
+        elif mod and mod == director:
+            errs.append("the moderator and the director are different agents")
     elif not mod or not director or mod == director:
         errs.append("the moderator and the director are different agents, both named")
     all_ids = {f"{r}:{n.get('id')}": n for r, doc in notes.items() for n in doc.get("notes") or []}
@@ -1292,6 +1316,8 @@ def self_test() -> int:
         PLATEAU_RELEASE = False     # the long flows below repeat one failing score on purpose; tested last
         ROUND_CAPS.clear()          # the long flows below exercise the five-round default; the velocity cap is tested last
         st = init(ed, "velocity", root)
+        expect(st.get("panel") == "judge", "a velocity room starts with the judge alone, no critic panel")
+        st["panel"] = "full"        # the flows below walk the full panel, as the deck Reel's room runs it
         brief = {"proposition": "A deck camera now counts the catch.", "viewer": "Alaskans on Instagram",
                  "payoff_frame": "Two tallies side by side.", "mandatories": [], "target_runtime_s": 20,
                  "claims": [{"id": "c1", "text": "90,000 tons", "source_url": "https://example.org/a",
@@ -1535,8 +1561,17 @@ def self_test() -> int:
         expect(refused(revoice, sv, "voice", "again", root), f"a film goes back to its voice at most {REVOICE_CAP} times")
     os.environ["DIRECTOR_ROOM_REVIEW_CHECK"] = "1"
     os.environ["RUN_COST_REVIEW_SHARE"] = "0.12"
-    expect(round_cap({"lane": "velocity", "review_round": 1}) == 1,
+    expect(round_cap({"lane": "deck", "review_round": 1}) == 1,
            "review at ten percent of the run makes this round the cap, so the next score ships the best work")
+    expect(round_cap({"lane": "velocity", "review_round": 1}) == 2,
+           "a velocity film still gets its second judge look at the review cap (owner, December 17th)")
+    expect(round_cap({"lane": "velocity", "review_round": 2}) == 2,
+           "a velocity film at the review cap ships after its second look")
+    expect(round_cap({"lane": "velocity", "review_round": 1, "deadline_utc": "2000-01-01T00:00:00Z"}) == 1,
+           "a velocity film past its deadline ships the best work now")
+    expect(round_roles({"lane": "velocity", "panel": "judge"}) == LATER_ROLES,
+           "a velocity film's every look is the fact checker and the judge, no critic panel")
+    expect(round_roles({"lane": "deck", "panel": "full"}) == ROLES, "the deck Reel keeps the full panel on its first look")
     os.environ["RUN_COST_REVIEW_SHARE"] = "0.05"
     expect(round_cap({"lane": "velocity", "review_round": 1}) == ROUND_CAPS.get("velocity", ROUND_CAP),
            "review under ten percent keeps the lane's round cap")
