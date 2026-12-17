@@ -38,6 +38,7 @@ SOURCE = re.compile(
     r"|src/kit/(?!custom/V\d)[\w./-]+\.(?:tsx?|json)"
     r"|(?:core|World|PlanFilm|Puppet|rig|props|sets|akgeo)\.tsx?"
     r"|prompts/routine_instructions\.md"
+    r"|prompts/run/[\w.-]+\.md"
     r")"
 )
 
