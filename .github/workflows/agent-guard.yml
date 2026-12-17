@@ -1,0 +1,55 @@
+name: Agent guard
+
+# scripts/agent_guard.py is a PreToolUse hook (owner, December 7th, 2026: cost per task first). It
+# refuses SendMessage, so no agent is resumed after its prompt cache went cold, and it keeps a
+# velocity-producer on knowledge/PRODUCER_KIT.md instead of the tools' source. It fails open, so
+# it can never stop a run.
+
+on:
+  pull_request:
+    paths:
+      - "scripts/agent_guard.py"
+      - "knowledge/PRODUCER_KIT.md"
+      - ".claude/settings.json"
+      - ".claude/agents/velocity-producer.md"
+      - ".github/workflows/agent-guard.yml"
+  push:
+    branches: [main]
+    paths:
+      - "scripts/agent_guard.py"
+      - "knowledge/PRODUCER_KIT.md"
+
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Guard self-test
+        run: python3 scripts/agent_guard.py --self-test
+      - name: The guard fails open
+        run: |
+          out=$(echo 'not json' | python3 scripts/agent_guard.py); test -z "$out"
+          out=$(echo '{}' | python3 scripts/agent_guard.py); test -z "$out"
+      - name: The hook is registered and the producer reads the sheet
+        run: |
+          python3 - <<'PY'
+          import json
+          s = json.load(open(".claude/settings.json"))
+          pre = s["hooks"]["PreToolUse"]
+          hit = [h for h in pre if "agent_guard.py" in json.dumps(h)]
+          assert hit, "agent_guard.py is not a PreToolUse hook"
+          for tool in ("SendMessage", "Read", "Bash", "Grep"):
+              assert tool in hit[0]["matcher"].split("|"), tool
+          PY
+          grep -q 'knowledge/PRODUCER_KIT.md' .claude/agents/velocity-producer.md
+          grep -q 'PRODUCER_KIT.md' prompts/routine_instructions.md
+      - name: The sheet covers every film tool
+        run: |
+          for s in director_room reel_voice deck_reel scene_plan film_preflight video_kit; do
+            grep -q "$s.py" knowledge/PRODUCER_KIT.md || { echo "sheet lacks $s.py"; exit 1; }
+            test -f "scripts/$s.py" || { echo "scripts/$s.py is gone, update the sheet"; exit 1; }
+          done

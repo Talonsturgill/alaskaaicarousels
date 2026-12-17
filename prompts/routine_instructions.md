@@ -45,6 +45,18 @@ here keeps the work and the quality exactly as they are and removes the waste.
    runs the report once more and puts its line in the summary. The meter only reads, always exits 0
    and never stops a run. When the line says review is over the cap, PHASE 12's retro names the agents
    that spent it, from `by_agent`.
+8. **A producer works from the kit sheet, never the tools' source.** `knowledge/PRODUCER_KIT.md`
+   holds every command, schema, gate rule, limit, kit type, prop, map and custom-shot rule the film
+   tools enforce, generated from their source. On December 16th the four producers re-read about
+   1.1M characters of the same scripts to rediscover those rules. Brief a producer with the sheet's
+   path. `scripts/agent_guard.py` (a PreToolUse hook in `.claude/settings.json`) refuses SendMessage
+   for every agent and refuses a producer's reads of the tools' source beyond a 40-line look at one
+   function. Scripts still run. The guard fails open, so it can never stop a run. When a gate refuses
+   what the sheet allows, the gate is right: the producer fixes the work, notes the refusal in
+   `handoff.md`, and PHASE 12's retro corrects the sheet in the run's PR.
+9. **No run stops on cost, and no run loses its work.** Cost targets shape how the run is built and
+   are never a kill switch: nothing here aborts, skips a post or discards work because of spend. The
+   run saves as it goes (RUN STATE, SAVE AS YOU GO) and a re-fire brings it back (PHASE 0 step 0.6).
 10. **Review stays under ten percent of the run, in code.** `director_room.py` reads the run's own
    transcripts (`run_cost.py review_now`) before each film score: once review agents have spent ten
    percent of what the run has spent so far, the round it is on is the cap, so the next score ships the
@@ -1456,6 +1468,16 @@ Update each phase to "done" WITH its artifact paths as you complete it.
 The COMPLETION GATE (before merge) requires every phase done and every
 artifact existing. If the session restarts, resume from run_state.
 
+**SAVE AS YOU GO (owner, December 17th, 2026).** The owner: "I definitely don't want any runs to
+like fail in the middle because they go over the cost and then just delete my whole run and I lose
+everything, because that's happened before too." out/ lives only in this container, so every time
+a phase is marked done in run_state.json, run `python3 scripts/run_checkpoint.py save <date> --note
+<phase>`. It copies the night's working files (out/<date>/ and the night's velocity editions, from
+this checkout and the velocity worktree) to the branch `claude/checkpoint-<date>` without touching
+the working tree, and PHASE 0 brings them back on a re-fire. It always exits 0, so a failed save
+never stops the run. No step of this routine stops, aborts or throws away work over what the run
+has cost: the meter only reads, and a long run still finishes and posts everything.
+
 Fill `effort` at wake from `echo $CLAUDE_EFFORT`, the level this session
 reasons at. The repo's settings carry `high`, because the routine's model
 defaults to `medium` and a scheduled run passes no level of its own. Any
@@ -1534,6 +1556,13 @@ call names, and the `model-lock` CI check fails any pull request or push that br
    RUNS is about a day that has no deck. ALREADY_SHIPPED is a day that already
    has one, and the honest move there is to finish the outstanding work rather
    than manufacture a second deliverable to look busy.
+
+0.6. **BRING BACK SAVED WORK.** Once the run date is settled, run `python3 scripts/run_checkpoint.py
+   restore <date>`. A fresh night prints "fresh run" and changes nothing. A re-fire after a crash or
+   a killed session gets every file it saved back on disk (it never overwrites a file that is
+   there), so PARTIAL resumes from run_state.json and the locked scripts, plans and renders instead
+   of paying for them again. Then `python3 scripts/run_checkpoint.py prune` drops checkpoint branches
+   older than seven days.
 
 1. `bash .claude/skills/carousel-engine/bootstrap.sh` (it also restores paid Gemini takes an earlier run
    never published into `out/paid/carried/`; `reel_voice.py` reuses them before paying again).
@@ -2571,8 +2600,13 @@ copy of main, so nothing it commits touches the deck's branch:
     git fetch origin main && git worktree remove --force "$VW" 2>/dev/null; git worktree add --detach "$VW" origin/main
     cd "$VW"
 
+On a re-fire, put back the editions PHASE 0 restored before going on:
+`[ -d "$RUN/out/velocity" ] && mkdir -p "$VW/out" && cp -rn "$RUN/out/velocity" "$VW/out/"`.
+
 Then execute `prompts/velocity_routine.md` from its Phase 0 through its Wrap inside `$VW`, with
-these differences only.
+these differences only. Each time a producer or a review stage returns, run `python3
+"$RUN"/scripts/run_checkpoint.py save <date> --note "<edition> <stage>"` from `$RUN` (one call, a
+few seconds), so a killed session keeps every stage it finished.
 
 1. Phase 0 step 1 skips its `git fetch` and `git checkout -B main origin/main`: the worktree is
    already a fresh copy of main. Run `velocity.py plan` and the rest of Phase 0 as written.
