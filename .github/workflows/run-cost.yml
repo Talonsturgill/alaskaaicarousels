@@ -1,0 +1,33 @@
+name: Run cost meter
+
+# scripts/run_cost.py prices every call of a routine run from its transcripts and records the
+# share spent on review against the owner's ten percent cap (December 10th, 2026). Its self-test
+# holds the Opus 5.5 price row to the CLI's own dollar figure and checks the meter can never stop
+# a run.
+
+on:
+  pull_request:
+    paths:
+      - "scripts/run_cost.py"
+      - ".github/workflows/run-cost.yml"
+      - "prompts/routine_instructions.md"
+  push:
+    branches: [main]
+    paths:
+      - "scripts/run_cost.py"
+
+jobs:
+  meter:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Meter self-test
+        run: python3 scripts/run_cost.py --self-test
+      - name: The routine marks phases and records the cost
+        run: |
+          grep -q 'run_cost.py phase' prompts/routine_instructions.md
+          grep -q 'run_cost.py report --run-id <date>' prompts/routine_instructions.md
