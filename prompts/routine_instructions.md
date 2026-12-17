@@ -45,6 +45,15 @@ here keeps the work and the quality exactly as they are and removes the waste.
    runs the report once more and puts its line in the summary. The meter only reads, always exits 0
    and never stops a run. When the line says review is over the cap, PHASE 12's retro names the agents
    that spent it, from `by_agent`.
+8. **A producer works from the kit sheet, never the tools' source.** `knowledge/PRODUCER_KIT.md`
+   holds every command, schema, gate rule, limit, kit type, prop, map and custom-shot rule the film
+   tools enforce, generated from their source. On December 16th the four producers re-read about
+   1.1M characters of the same scripts to rediscover those rules. Brief a producer with the sheet's
+   path. `scripts/agent_guard.py` (a PreToolUse hook in `.claude/settings.json`) refuses SendMessage
+   for every agent and refuses a producer's reads of the tools' source beyond a 40-line look at one
+   function. Scripts still run. The guard fails open, so it can never stop a run. When a gate refuses
+   what the sheet allows, the gate is right: the producer fixes the work, notes the refusal in
+   `handoff.md`, and PHASE 12's retro corrects the sheet in the run's PR.
 9. **No run stops on cost, and no run loses its work.** Cost targets shape how the run is built and
    are never a kill switch: nothing here aborts, skips a post or discards work because of spend. The
    run saves as it goes (RUN STATE, SAVE AS YOU GO) and a re-fire brings it back (PHASE 0 step 0.6).
