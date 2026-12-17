@@ -182,12 +182,16 @@ def room_to_render(root: Path, edition: str, lane: str = "velocity") -> dict:
     vid.write_bytes(b"animatic")
     assert not director_room.submit_animatic(st, vid, root=root, checks=Fakes.ok)
     note = {"id": "n1", "rubric": "H3", "where": "s1-a t=0.8s", "note": "Stake is late.", "evidence": "frame 45 is sky"}
-    for role in director_room.ROLES:
+    roles = director_room.round_roles(st)   # a velocity film reads with the judge alone (Dec 17)
+    for role in roles:
         director_room.submit_notes(st, role, {"agent": role, "premortem": "It flopped at second two.",
                                               "notes": [note] if role == "critic-craft" else []}, root)
+    full = "critic-craft" in roles
     assert not director_room.submit_debate(st, {
-        "moderator": "room-moderator", "director": "director", "decision_log": ["kept the stake at 0.8s"],
-        "merged": [{"note_ids": ["critic-craft:n1"], "response": "reject", "reason": "it lands at 0.8s"}]}, root)
+        "moderator": "room-moderator" if full else "", "director": "director",
+        "decision_log": ["kept the stake at 0.8s" if full else "no fact flags"],
+        "merged": [{"note_ids": ["critic-craft:n1"], "response": "reject", "reason": "it lands at 0.8s"}]
+                  if full else []}, root)
     res = director_room.submit_score(st, director_room._good_score("plan"), root)
     director_room.save(st, root)
     assert res["pass"], res
