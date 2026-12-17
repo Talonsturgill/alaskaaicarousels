@@ -5,7 +5,8 @@
  * shadow and, inside it, a cool transmitted pool in which the ink on the leaf
  * lands as soft dark letter shapes. Lift (design px above the glass) drives the
  * shadow offset and the penumbra, so a reader sees height from the shadow alone:
- *     dy = lift * 0.47, dx = lift * 0.12, sigma = 1 + lift * 0.18
+ *     dy = 8 + lift * 0.85, dx = 2 + lift * 0.15, sigma = 3 + lift * 0.3 (round 2: the round 1
+ *     vector hid the cast under the sheet)
  *
  * Every blur here is written in DESIGN px and converted to bitmap px (x scale),
  * because ctx.filter ignores the transform (SKILL.md, 2026-10-21).
@@ -40,7 +41,7 @@
     return { cv: cv, cx: cx, W: W, H: H, S: 2 };
   }
 
-  function shadowVec(lift) { return { dx: lift * 0.12, dy: lift * 0.47, sigma: 1 + lift * 0.18 }; }
+  function shadowVec(lift) { return { dx: 2 + lift * 0.15, dy: 8 + lift * 0.85, sigma: 3 + lift * 0.3 }; }
 
   /* the honed glass: far black, a lit rim pool that follows where the leaves sit
    * (o.pools: rects to light under), and the softbox lobe. The lobe brightness is a
@@ -62,15 +63,15 @@
       var k = 0.5 + 0.5 * Math.sin(gx / 1650 + 0.6);
       hm.addColorStop(i / 8, 'rgba(3,6,10,' + (0.35 * (1 - k)).toFixed(3) + ')');
     }
-    cx.fillStyle = hm; cx.fillRect(0, 0, W, H * 0.6);
+    cx.fillStyle = hm; cx.fillRect(0, 0, W, H);
     // a lit ground under every leaf, wider than the leaf, so a shadow has light to subtract from
     (o.pools || []).forEach(function (r) {
       var pad = r.pad || 110;
       // an elliptical pool of light on the glass, brightest just below the leaf's foot
-      var cxp = r.x + r.w / 2, cyp = r.y + r.h * 0.78, rx = r.w * 0.62 + pad, ry = r.h * 0.55 + pad * 0.6;
+      var cxp = r.x + r.w / 2, cyp = r.y + r.h * 0.92, rx = r.w * 0.66 + pad, ry = r.h * 0.5 + pad * 0.6;
       cx.save(); cx.translate(cxp, cyp); cx.scale(1, ry / rx);
       var c = cx.createRadialGradient(0, 0, 10, 0, 0, rx);
-      c.addColorStop(0, rgba('#2E3740', 1));
+      c.addColorStop(0, rgba('#3B4651', 1));
       c.addColorStop(0.5, rgba(P.poolCore, 0.95));
       c.addColorStop(0.8, rgba(P.poolRim, 0.8));
       c.addColorStop(1, rgba(P.poolRim, 0));
