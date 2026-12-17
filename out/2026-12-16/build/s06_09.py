@@ -36,13 +36,14 @@ ev_case = [("DECEMBER 2022, AI TOOLS", X(2022,12)), ("AUGUST 2023, MOVES TO ALAS
            ("AUGUST 2024, ARRESTED AT JBER", X(2024,8)), ("JUNE 24TH, PLEADS GUILTY", X(2026,6,24)), ("DECEMBER 16TH, SENTENCE REPORTED", X(2026,12,16))]
 ev_law = [("JUNE 18TH, HB 239 CHAPTERED", X(2026,6,18)), ("JULY 1ST, IN FORCE", X(2026,7,1))]
 marks = [{"at": round(x,1), "means": lab.lower()} for lab, x in ev_case + ev_law]
-for yr in (2023, 2024, 2025, 2026):
-    marks.append({"at": round(X(yr,1),1), "means": "january %d" % yr})
-scale = [{"what":"the case and the statute on one calendar","axis":"x","unit":"months since December 2022","from":[100,0],"to":[982,49],"band":[602,640],"marks":marks}]
+for k in range(0, 49):
+    yy, mm = 2022 + (11 + k) // 12, (11 + k) % 12 + 1
+    marks.append({"at": round(100 + 18 * k, 1), "means": "%s %d" % (["january","february","march","april","may","june","july","august","september","october","november","december"][mm-1], yy)})
+scale = [{"what":"the case and the statute on one calendar","axis":"x","unit":"months since December 2022","from":[100,0],"to":[982,49],"band":[762,800],"marks":marks}]
 keyc = "".join('<div class="t mono key" style="left:82px;top:%dpx"><b>%d</b>%s</div>' % (300 + i * 40, i + 1, t) for i, (t, x) in enumerate(ev_case))
-keyl = "".join('<div class="t mono key law" style="left:82px;top:%dpx"><b>%s</b>%s</div>' % (820 + i * 40, "AB"[i], t) for i, (t, x) in enumerate(ev_law))
-numc = "".join('<div class="t mono num" id="n%d" style="left:%dpx;top:%dpx">%d</div>' % (i, int(x) - 5, 560 if i not in (3,) else 536, i + 1) for i, (t, x) in enumerate(ev_case))
-numl = '<div class="t mono num law" id="m0" style="left:%dpx;top:694px">A</div><div class="t mono num law" id="m1" style="left:%dpx;top:724px">B</div>' % (int(ev_law[0][1]) - 18, int(ev_law[1][1]) + 6)
+keyl = "".join('<div class="t mono key law" style="left:82px;top:%dpx"><b>%s</b>%s</div>' % (1048 + i * 40, "AB"[i], t) for i, (t, x) in enumerate(ev_law))
+numc = "".join('<div class="t mono num" id="n%d" style="left:%dpx;top:%dpx">%d</div>' % (i, int(x) - 5, 720 if i not in (3,) else 696, i + 1) for i, (t, x) in enumerate(ev_case))
+numl = '<div class="t mono num law" id="m0" style="left:%dpx;top:930px">A</div><div class="t mono num law" id="m1" style="left:%dpx;top:960px">B</div>' % (int(ev_law[0][1]) - 18, int(ev_law[1][1]) + 6)
 js = json.dumps([[t, round(x,1)] for t, x in ev_case]); jl = json.dumps([[t, round(x,1)] for t, x in ev_law])
 write(7, "TWO CLOCKS. The leaf as a timeline strip at lift 12, December 2022 to December 2026 at 18 px a month; ticks keyed by number.",
 bodyattrs=" data-scale='%s'" % json.dumps(scale, separators=(',',':')),
@@ -52,41 +53,49 @@ css='''#h{left:80px;top:170px;font-size:84px;line-height:1;color:#F4F8FF}
 .num{font-size:24px;color:#DDE3E7}
 .law{color:#AEB9C2}
 .cap{font-size:20px;letter-spacing:.08em;color:#7F8B95}
-.body{left:82px;top:1010px;width:880px;font-size:32px;line-height:1.36}''',
+.body{left:82px;top:1180px;width:880px;font-size:32px;line-height:1.36}''',
 html='''<div class="t fr" id="h">Two clocks.</div>
-<div class="t mono cap" data-decorative style="left:82px;top:262px">THE CASE</div><div class="t mono cap" data-decorative style="left:82px;top:782px">THE STATUTE</div>
+<div class="t mono cap" data-decorative style="left:82px;top:262px">THE CASE</div><div class="t mono cap" data-decorative style="left:82px;top:1012px">THE STATUTE</div>
 ''' + keyc + keyl + numc + numl + '''
-<div class="t body off" id="b">His arrest came nearly two years before Alaska's statute took effect. His sentence is federal.</div>''',
-script='''  var L = { x: 80, y: 600, w: 920, h: 80 }, lift = 12;
-  AKV.table(cx, { slide: 7, pools: [{ x: 80, y: 520, w: 920, h: 300, pad: 90 }] });
+<div class="t body off" id="b">He was arrested in August 2024. Alaska's statute took effect July 1st. His sentence is federal.</div>''',
+script='''  var L = { x: 80, y: 760, w: 920, h: 80 }, lift = 12;
+  AKV.table(cx, { slide: 7, pools: [{ x: 80, y: 680, w: 920, h: 300, pad: 90 }] });
   AKV.shadow(cx, L, { lift: lift });
   AKV.pool(cx, L, { lift: lift, alpha: 0.85 });
   AKV.leaf(cx, L, { seed: 20261216 + 7, fibres: 500 });
   var CASE = ''' + js + ''', LAW = ''' + jl + ''';
   var X = function (yr, m) { return 100 + 18 * ((yr - 2022) * 12 + (m - 12)); };
   cx.strokeStyle = 'rgba(14,19,24,0.55)'; cx.lineWidth = 1.5;
-  [2023, 2024, 2025, 2026].forEach(function (yr) { var x = X(yr, 1); cx.beginPath(); cx.moveTo(x, 602); cx.lineTo(x, 626); cx.stroke(); });
+  for (var k = 0; k <= 48; k++) { var x = 100 + 18 * k, jan = ((11 + k) % 12) === 0;
+    cx.lineWidth = jan ? 1.5 : 0.75; cx.strokeStyle = jan ? 'rgba(14,19,24,0.6)' : 'rgba(14,19,24,0.32)';
+    cx.beginPath(); cx.moveTo(x, 762); cx.lineTo(x, jan ? 788 : 774); cx.stroke(); }
+  // the statute's own clock: a second, short strip that only starts in June
+  var S = { x: LAW[0][1] - 6, y: 876, w: 982 - LAW[0][1] + 18, h: 34 };
+  AKV.shadow(cx, S, { lift: 6 }); AKV.leaf(cx, S, { seed: 20261216 + 70, fibres: 60 });
+  cx.strokeStyle = '#3D4852'; cx.lineWidth = 2;
+  LAW.forEach(function (e) { cx.beginPath(); cx.moveTo(e[1], 876); cx.lineTo(e[1], 910); cx.stroke(); });
   cx.lineWidth = 2; cx.strokeStyle = '#0E1318';
-  CASE.forEach(function (e) { cx.beginPath(); cx.moveTo(e[1], 602); cx.lineTo(e[1], 640); cx.stroke(); });
-  cx.strokeStyle = '#3D4852';
-  LAW.forEach(function (e) { cx.beginPath(); cx.moveTo(e[1], 602); cx.lineTo(e[1], 640); cx.stroke(); });
+  CASE.forEach(function (e) { cx.beginPath(); cx.moveTo(e[1], 762); cx.lineTo(e[1], 800); cx.stroke(); });
+
   // short leaders from each key numeral to its tick
   var leaders = [];
   CASE.forEach(function (e, i) { var b = document.getElementById('n' + i).getBoundingClientRect();
-    leaders.push({ target: e[0].toLowerCase(), at: [e[1], 600], from: [b.left + b.width / 2, b.bottom + 1], label: String(i + 1) }); });
+    leaders.push({ target: e[0].toLowerCase(), at: [e[1], 760], from: [b.left + b.width / 2, b.bottom + 1], label: String(i + 1) }); });
   LAW.forEach(function (e, i) { var b = document.getElementById('m' + i).getBoundingClientRect();
-    leaders.push({ target: e[0].toLowerCase(), at: [e[1], 682], from: [b.left + b.width / 2, b.top - 1], label: 'AB'[i] }); });
+    leaders.push({ target: e[0].toLowerCase(), at: [e[1], 912], from: [b.left + b.width / 2, b.top - 1], label: 'AB'[i] }); });
   cx.strokeStyle = 'rgba(221,227,231,0.6)'; cx.lineWidth = 1;
   leaders.forEach(function (d) { cx.beginPath(); cx.moveTo(d.from[0], d.from[1]); cx.lineTo(d.at[0], d.at[1]); cx.stroke(); d.to = d.at; });
   window.__akLeaders = leaders;
-  window.__akMotifs = [{ what: "the timeline strip at lift 12", rect: [90, 606, 900, 70] }];''')
+  window.__akMotifs = [{ what: "the timeline strip at lift 12", rect: [90, 766, 900, 70] }];''')
 # ---------- 08 the tool
 write(8, "THE TOOL. The leaf's lower right corner curls off the glass; a 40 tick seat row lies under it.",
 css='''.q{left:120px;top:300px;width:640px;font-size:60px;line-height:1.12}
 .at{left:122px;top:700px;font-size:24px;letter-spacing:.07em;color:#3D4852}
-.body{left:82px;top:960px;width:900px;font-size:31px;line-height:1.38}''',
+.body{left:82px;top:960px;width:900px;font-size:31px;line-height:1.38}
+.seat{left:82px;top:1128px;font-size:24px;letter-spacing:.05em}''',
 html='''<div class="t fr q ink" id="q">"Powerful technology<br>like this can also<br>be used for powerful evil."</div>
 <div class="t mono at ink" id="a">U.S. ATTORNEY MICHAEL HEYMAN, TO KTUU</div>
+<div class="t mono seat off" id="sl">HOUSE VOTE ON HB 47, 39 YES, 1 EXCUSED</div>
 <div class="t body off" id="b">HB 47 passed the House 39 to 0. Its House title also named civil penalties for an organization that facilitates generating this material. It was sent to Senate Judiciary April 10th.</div>''',
 fit="  AK.fitText(document.getElementById('q'), { min: 50, max: 60, maxLines: 5 });",
 script='''  var L = { x: 80, y: 220, w: 1080, h: 680, curl: { size: 300 } }, lift = 18;
@@ -102,13 +111,17 @@ script='''  var L = { x: 80, y: 220, w: 1080, h: 680, curl: { size: 300 } }, lif
   cx.restore();
   cx.save();
   cx.beginPath(); cx.moveTo(fx, fy); cx.lineTo(fx + cs, fy - cs); cx.lineTo(fx + cs * 0.55, fy - cs * 0.30); cx.closePath();
-  var g = cx.createLinearGradient(fx + cs * 0.5, fy - cs * 0.5, fx + cs * 0.72, fy - cs * 0.28);
-  g.addColorStop(0, '#8C959B'); g.addColorStop(0.55, '#C8CFD3'); g.addColorStop(1, '#E6EBEE');
+  // a rolled sheet: shaded at the fold, a bright crest, falling off to the lifted edge
+  var g = cx.createLinearGradient(fx + cs * 0.5, fy - cs * 0.5, fx + cs * 0.78, fy - cs * 0.22);
+  g.addColorStop(0, '#5E676E'); g.addColorStop(0.18, '#8C959B'); g.addColorStop(0.5, '#E6EBEE'); g.addColorStop(0.8, '#C8CFD3'); g.addColorStop(1, '#9AA3A9');
   cx.fillStyle = g; cx.fill();
+  // the shadow the curl throws back onto the sheet along the fold
+  cx.save(); cx.beginPath(); AKV.leafPath(cx, L); cx.clip(); cx.filter = AKV.blurPx(cx, 10);
+  cx.strokeStyle = 'rgba(14,19,24,0.35)'; cx.lineWidth = 18; cx.beginPath(); cx.moveTo(fx - 12, fy - 4); cx.quadraticCurveTo(fx + cs * 0.5 - 14, fy - cs * 0.5 - 6, fx + cs - 8, fy - cs - 6); cx.stroke(); cx.restore();
   cx.strokeStyle = 'rgba(14,19,24,0.35)'; cx.lineWidth = 1; cx.stroke();
   cx.restore();
   // the seat row, 40 ticks: 39 solid and 1 open for the excused member, drawn from the array
-  var pts = []; for (var i = 0; i < 40; i++) pts.push([82 + i * 22, 1196]);
+  var pts = []; for (var i = 0; i < 40; i++) pts.push([88 + i * 22, 1200]);
   pts.forEach(function (p, i) { cx.beginPath(); cx.moveTo(p[0] - 3, p[1] + 9); cx.lineTo(p[0] - 3, p[1] - 9); cx.arc(p[0], p[1] - 9, 3, Math.PI, 0); cx.lineTo(p[0] + 3, p[1] + 9); cx.arc(p[0], p[1] + 9, 3, 0, Math.PI);
     if (i < 39) { cx.fillStyle = '#C8CFD3'; cx.fill(); } else { cx.strokeStyle = '#C8CFD3'; cx.lineWidth = 1.5; cx.stroke(); } });
   window.__akAssert = [{ what: "40 House seats, 39 yes and 1 excused", expect: 40, points: pts, unit: "marks" }];
@@ -120,15 +133,11 @@ css='''.qq{left:220px;top:560px;width:660px;font-size:72px;line-height:1.08}
 html='''<div class="t fr qq ink" id="q">Should the company<br>behind the tool<br>share the liability?</div>
 <div class="t ask off" id="k">Say where you land in the comments.</div>''',
 fit="  AK.fitText(document.getElementById('q'), { min: 60, max: 72, maxLines: 4 });",
-mark=True,
+mark=True, bodyattrs=" data-contacts='%s'" % '[{"what":"the flat leaf foot on the honed glass","shadow":[[527,1071,26,10]],"ground":[[527,1106,26,10]]}]',
 script='''  var L = { x: 160, y: 360, w: 760, h: 700 }, lift = 4;
   AKV.table(cx, { slide: 9, pools: [L] });
   AKV.shadow(cx, L, { lift: lift });
   AKV.pool(cx, L, { lift: lift, alpha: 0.8 });
   AKV.leaf(cx, L, { seed: 20261216 + 9, fibres: 1800, reserve: [R('q')] });
-  // the cover's rulings return, faint, below the question: the same 4.4 px pitch, now unnumbered
-  cx.save(); cx.beginPath(); cx.moveTo(L.x, 860); cx.lineTo(L.x + L.w, 860); cx.lineTo(L.x + L.w, 1030); cx.lineTo(L.x, 1030); cx.closePath(); cx.clip();
-  cx.strokeStyle = 'rgba(126,136,142,0.22)'; cx.lineWidth = 0.75;
-  for (var y = 862; y < 1030; y += 4.4) { cx.beginPath(); cx.moveTo(L.x + 40, y); cx.lineTo(L.x + L.w - 40, y); cx.stroke(); }
-  cx.restore();
+
   window.__akMotifs = [{ what: "the flat leaf at lift 4", rect: [170, 370, 740, 680] }];''')

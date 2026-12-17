@@ -1,0 +1,142 @@
+[
+  {
+    "slide": 7,
+    "verdict": "revise",
+    "encoding_reads": "n/a: the dossier has no field 11a. The deck arc's claim for 07 is 'two clocks, never touching', and a stranger at 432 px does not see it. The cause is position and scale: the statute's two dates (A, B) are crushed into a 9 px triple tick under case event 5 at x 866-874, so the frame draws one clock, and the case/statute split survives only in the two text keys.",
+    "transcription": [
+      "07 / 09",
+      "Two clocks.",
+      "THE CASE",
+      "1 DECEMBER 2022, AI TOOLS",
+      "2 AUGUST 2023, MOVES TO ALASKA",
+      "3 MAY 2024, DEVICES SEIZED",
+      "4 AUGUST 2024, ARRESTED AT JBER",
+      "5 JUNE 24TH, PLEADS GUILTY",
+      "6 DECEMBER 16TH, SENTENCE REPORTED",
+      "1", "2", "3", "4", "5", "6", "A", "B",
+      "THE STATUTE",
+      "A JUNE 18TH, HB 239 CHAPTERED",
+      "B JULY 1ST, IN FORCE",
+      "He was arrested in August 2024. Alaska's statute took effect July 1st. His sentence is federal.",
+      "alaskaaihq.com"
+    ],
+    "transcription_diffs": [
+      {"expected": "direct labels above/below the strip with leaders", "rendered": "numbered keys '1'..'6', 'A', 'B' on the strip, with the full strings in two keyed lists (declared in BUILD RECONCILIATION)", "severity": "minor"},
+      {"expected": "(not in dossier copy)", "rendered": "'THE CASE' and 'THE STATUTE' key headers", "severity": "minor"}
+    ],
+    "frame_causes": {
+      "b": {"ok": false, "object": "the timeline strip, x 80-1000, y 599-680", "where": "x 80-1000, y 599-690", "why": "It reads as a plain light-grey bar. The ramp runs from about #DDE2E5 to #C5CBD0, nearly flat, and it has a 1 px lower edge but no shaded lee or thickness band. The contact shadow is faint, and no transmitted pool shows offset under it. The plan's 'leader lines landing on dated ticks' rendered as 8 px stubs (machine QA: six of eight leaders are 8 px). The month ticks the technique stack names (0.75 px at 18 px pitch) are missing: only four short year ticks render, at x 118, 334, 550 and 766."},
+      "c": {"ok": false, "where": "y 1090-1350, full width (also y 885-1000 right of x 600)", "why": "4a promised the strip's cast shadow and pool, then the lobe's graded falloff, with the body on a quiet rim. The pool glow does render, but it sits at y 690-900, directly under the strip. Below the body (ends y 1080), about 260 px of flat near-black #0A0E13 has nothing happening except the 22 px fixture. Machine QA independently warns of a top-loaded composition: the bottom third carries 69 percent of the slide's average craft density."},
+      "d": {"ok": true, "where": "all six tiles checked (r1c1 to r3c2)", "why": "At native 2x, the strip edges, ticks and leaders are crisp with no stair-stepping, and the pool gradient in r2c1/r2c2 (x 0-1080, y 450-900) is smooth with no banding. Fibre on the strip runs with the sheet. The faint table mottle in r1c2 (x 540-1080, y 0-450) reads as glass grain, not a seam."}
+    },
+    "checklist_results": [
+      {"item": "every label's leader ends on its tick", "pass": true},
+      {"item": "no label collision", "pass": true},
+      {"item": "the body says nothing about how the state law would apply", "pass": true},
+      {"item": "gold only on the counter digit", "pass": true},
+      {"item": "no em/en dashes, straight quotes by codepoint (Manrope draws U+0027 comma-shaped in 'Alaska's')", "pass": true},
+      {"item": "counter reads 07 / 09", "pass": true}
+    ],
+    "issues": [
+      {
+        "severity": "major",
+        "where": "lower third, y 1090-1350",
+        "problem": "About 260 px of flat, eventless black below the body copy. The second clock, the slide's whole subject, is not drawn there or anywhere else.",
+        "fix": "Draw the statute's clock as its own short vellum strip on the same x scale: x 867 (June 18th) to 1000, y 1150-1210, lift 12 (dy 5.6, dx 1.4, sigma 3.2), with its contact shadow and transmitted pool on the glass. Put ticks A at x 867 and B at x 875 (2.5 px rule for B), each direct-labelled under the strip in 20 px mono ('JUNE 18TH, CHAPTERED', 'JULY 1ST, IN FORCE'). Leave the glass x 80-860 to its left empty except a 0.75 px #3D4852 dotted baseline, so the absence of a state clock before 2026 is drawn. Move the THE STATUTE key into this band (right-aligned ending x 840, y 1150-1210) and the body up to y 880-980."
+      },
+      {
+        "severity": "major",
+        "where": "timeline strip, x 80-1000, y 599-690",
+        "problem": "The largest object is a plain bar. Its ramp is nearly flat, it has no lee band, its cast shadow is barely visible, and the month ticks named in the technique stack are absent.",
+        "fix": "Add a 4 px lower-edge lee band, #8C959B to #B9C1C6 gradient, at y 676-680. Raise the ambient cast shadow to #020407 at 0.7, sigma 3.2 at the 2x canvas, offset (1.4, 5.6). Draw the transmitted pool #3A444C at 0.5 offset under the strip. Draw 48 month ticks, 0.75 px, 12 px tall, #3D4852 at 0.6, at x = 100 + 18n."
+      },
+      {
+        "severity": "major",
+        "where": "strip axis, x 100-982",
+        "problem": "The axis has no year labels. The four year ticks at x 118, 334, 550 and 766 are unlabelled, so the reader can't see that 1-4 sit in 2022-2024 and the statute in mid 2026 without the key.",
+        "fix": "Set '2023', '2024', '2025' and '2026' in JetBrains Mono 18 px, tabular, #3D4852, inside the strip at y 668 (baseline), left-aligned 6 px right of each year tick."
+      },
+      {
+        "severity": "major",
+        "where": "x 866-875, y 600-680 (ticks 5, A, B)",
+        "problem": "Case event 5 and statute events A and B share a 9 px triple tick. At the 432 px thumb it is one grey smudge, so the statute's moment is invisible and the 'two clocks' argument is lost (see encoding_reads).",
+        "fix": "Besides the second strip above, shade the in-force span on the case strip from x 875 to 1000 with a 10 percent #0E1318 wash, and make tick B the heaviest mark (2.5 px, full strip height). The wash then visibly sits right of ticks 1-4."
+      },
+      {
+        "severity": "polish",
+        "where": "case key, x 120-600, y 255-525",
+        "problem": "Six lines of 24 px tracked mono make a legend the reader must cross-reference by number. It is the heaviest mass on the frame and pulls the eye away from the strip.",
+        "fix": "Drop the key to 20 px at #B9C1C6, or put the date only (e.g. 'AUG 2024') as each tick's direct label and keep the event words in the key."
+      }
+    ],
+    "strengths": [
+      "Every leader lands on its tick with 0 px error (machine QA), and tick x positions match the 18 px/month mapping (Dec 2022 at 100, Aug 2024 at 460, Dec 16th at 973).",
+      "'Two clocks.' in Fraunces 300 is beautiful and crisp at native size. Keep its size and position.",
+      "The body copy is honest and holds the federal/state boundary. Keep it verbatim.",
+      "Gold is restrained to the counter digit."
+    ],
+    "score_0_10": 5.5
+  },
+  {
+    "slide": 8,
+    "verdict": "revise",
+    "encoding_reads": "n/a: the dossier has no field 11a. Of the arc's open-edge intent, the lifted corner reads at 432 px as a page peeling. The 40-seat row does not carry 'passed 39 to 0, then stopped' without the body, because it reads as a UI progress indicator (cause: position and value, flat light capsules with no label).",
+    "transcription": [
+      "08 / 09",
+      "\"Powerful technology",
+      "like this can also",
+      "be used for powerful evil.\"",
+      "U.S. ATTORNEY MICHAEL HEYMAN, TO KTUU",
+      "HB 47 passed the House 39 to 0. Its House title also named civil penalties for an organization that facilitates generating this material. It was sent to Senate Judiciary April 10th.",
+      "alaskaaihq.com"
+    ],
+    "transcription_diffs": [],
+    "frame_causes": {
+      "b": {"ok": false, "object": "the curling vellum leaf, x 80-1080 (bleeds right), y 219-900, with the turned corner x 861-1080, y 682-900", "where": "x 861-1080, y 682-900 (curl); x 80-1080, y 219-900 (leaf)", "why": "The flat leaf's top-lit ramp and fibre are good. The plan's quarter-cylinder curl did not survive. At native (r2c2) the flap is a straight-edged polygon with a hard kinked vertex near (1025, 809) and a 1 px dark crease stroke, shaded by one linear gradient. It reads as a flat folded dog-ear, not a cylinder rolling from lit edge to core. No contact occlusion shows on the leaf along the crease, and no long shadow from the lifted corner shows on the glass."},
+      "c": {"ok": false, "where": "y 1090-1350, full width", "why": "4a promised engraved ticks lying on the glass, the long shadow under the lifted corner and the lobe's graded falloff. The ticks render as flat, unshaded, light-grey capsules: no groove, no lip, no shadow. They read as pagination dots. No long shadow from the corner reaches this band. Above the row (y 1090-1175) and below it (y 1215-1350) the glass is flat near-black with only a trace of lobe at the left. One event that looks pasted in is not modelled tone."},
+      "d": {"ok": true, "where": "all six tiles checked (r1c1 to r3c2)", "why": "At native 2x, sheet edges, the crease stroke and the capsule ends are clean with no aliasing. The leaf ramp in r2c1 (x 0-540, y 450-900) shows no banding, and fibre runs with the sheet. The fold's geometry is a modelling failure (cause b), not a texture artifact."}
+    },
+    "checklist_results": [
+      {"item": "the quote is verbatim", "pass": true},
+      {"item": "the curl reads as paper lifting, with shadow under it", "pass": false},
+      {"item": "39 solid and 1 open tick (counted 21 + 18 solid across r3c1/r3c2, open at x 940)", "pass": true},
+      {"item": "quote text max x under 760, clear of the curl", "pass": true},
+      {"item": "straight quotes by codepoint in the Fraunces quote; no em/en dashes", "pass": true},
+      {"item": "gold only on the counter digit", "pass": true},
+      {"item": "counter reads 08 / 09", "pass": true}
+    ],
+    "issues": [
+      {
+        "severity": "major",
+        "where": "curl, x 861-1080, y 682-900",
+        "problem": "The curl is a flat dog-ear polygon with a kinked vertex near (1025, 809) and one linear gradient. It has no cylindrical shading, no contact AO along the crease and no cast shadow under the lift.",
+        "fix": "Replace the polygon's free edge with a quadraticCurveTo arc from (861, 900) to (1080, 700), control near (1040, 860), so the rolled edge is round. Shade with a linear gradient perpendicular to the crease axis: stops #E6EBEE 0, #B9C1C6 0.35, #8C959B 0.7 (core), #A9B2B8 1.0 (reflected light at the rolled lip). Drop the 1 px dark crease stroke. Add contact AO on the flat leaf along the crease line: #020407 at 0.45, sigma 14, clipped to the sheet. Cast the lifted corner's shadow on the glass at lift 64 (offset dx 7.7, dy 30, sigma 12.5, #020407 at 0.7), over a slightly lifted #0C1116 pool so it reads on black."
+      },
+      {
+        "severity": "major",
+        "where": "seat row, x 80-950, y 1185-1205, and band y 1090-1350",
+        "problem": "The 40 ticks are flat light capsules that read as a carousel progress bar. The band around them is flat black, and the 4a engraving and lobe falloff did not render.",
+        "fix": "Render each tick as engraved in the glass: a #03060A groove 4 x 20 px, a 1 px #2C353D lit lower lip and a 1 px #000 upper shadow lip. Draw the 39 yes seats as vellum slips (#B9C1C6 with a contact shadow sigma 2); for the open seat use a 1 px #7F8B95 outline only. Run the specular lobe radial (centre x 540 + phase, y 1250, radius 900, #2C353D at 0.35) under the row so the band carries graded tone."
+      },
+      {
+        "severity": "major",
+        "where": "seat row, y 1185-1205",
+        "problem": "The data mark has no label. Nothing on the frame says these are 40 House seats with 39 yes and 1 excused.",
+        "fix": "Add a JetBrains Mono 20 px #7F8B95 label at x 80, y 1240: 'HOUSE VOTE, 39 TO 0, 1 EXCUSED' (claim C21). Keep it clear of the fixture at y 1290 by moving the row up to y 1170."
+      },
+      {
+        "severity": "polish",
+        "where": "attribution, x 120-710, y 700-730; leaf field x 700-1060, y 220-680",
+        "problem": "The attribution floats about 210 px below the quote's last line (ends y 495), so it detaches from the quote. It leaves a dead light gap on the sheet.",
+        "fix": "Move the attribution to y 560 (about 64 px under the quote baseline). Let the freed space below it carry the leaf's ramp down to the lifting corner."
+      }
+    ],
+    "strengths": [
+      "The quote set in Fraunces 300 on lit vellum is elegant and crisp at native size, with straight quote marks and the declared line breaks. Keep it.",
+      "The flat leaf's top-lit ramp and fine fibre strokes read as real vellum at 100 percent (r1c1, r2c1).",
+      "The seat row is counted exactly: 39 solid and 1 open (machine QA 40 of 40).",
+      "Gold is restrained to the counter digit, and the body copy is clear and legible at thumb."
+    ],
+    "score_0_10": 6.0
+  }
+]

@@ -41,8 +41,8 @@ window.renderReady = new Promise(async function (resolve) {
   AK.fitText(document.getElementById('c'), { min: 80, max: 96, maxLines: 3 });
   await new Promise(function (r) { setTimeout(r, 0); });
   var c = AKV.canvas('art'), cx = c.cx;
-  var L = { x: 120, y: 240, w: 840, h: 800 }, lift = 40;
-  AKV.table(cx, { slide: 4, pools: [{ x: 120, y: 240, w: 840, h: 820, pad: 140 }] });
+  var L = { x: 120, y: 360, w: 840, h: 600 }, lift = 40;
+  AKV.table(cx, { slide: 4, pools: [{ x: 120, y: 360, w: 840, h: 620, pad: 140 }] });
   AKV.shadow(cx, L, { lift: lift, ambient: 0.6, contact: 0.0 });
   AKV.pool(cx, L, { lift: lift, alpha: 0.9, inkEls: [document.getElementById('c'), document.getElementById('m')], inkAlpha: 0.85 });
   AKV.leaf(cx, L, { seed: 20261216 + 4, fibres: 2200, reserve: [R('c'), R('m')] });

@@ -24,7 +24,7 @@ body{background:#03060A;position:relative;font-family:"Manrope",sans-serif}
 .qq{left:220px;top:560px;width:660px;font-size:72px;line-height:1.08}
 .ask{left:162px;top:1118px;width:820px;font-size:32px;font-weight:500}
 </style></head>
-<body>
+<body data-contacts='[{"what":"the flat leaf foot on the honed glass","shadow":[[527,1071,26,10]],"ground":[[527,1106,26,10]]}]'>
 <canvas id="art"></canvas>
 <div class="grain" id="grain"></div>
 <div class="t mark"><svg viewBox="-12 -12 24 24"><path d="M0,-11 L2.2,-2.2 L11,0 L2.2,2.2 L0,11 L-2.2,2.2 L-11,0 L-2.2,-2.2Z" fill="#FFC72C"/></svg>ALASKA.AI</div>
@@ -61,11 +61,7 @@ window.renderReady = new Promise(async function (resolve) {
     cx.restore();
   })();
 
-  // the cover's rulings return, faint, below the question: the same 4.4 px pitch, now unnumbered
-  cx.save(); cx.beginPath(); cx.moveTo(L.x, 860); cx.lineTo(L.x + L.w, 860); cx.lineTo(L.x + L.w, 1030); cx.lineTo(L.x, 1030); cx.closePath(); cx.clip();
-  cx.strokeStyle = 'rgba(126,136,142,0.22)'; cx.lineWidth = 0.75;
-  for (var y = 862; y < 1030; y += 4.4) { cx.beginPath(); cx.moveTo(L.x + 40, y); cx.lineTo(L.x + L.w - 40, y); cx.stroke(); }
-  cx.restore();
+
   window.__akMotifs = [{ what: "the flat leaf at lift 4", rect: [170, 370, 740, 680] }];
   AKPOST.grade(cx, { w: 1080, h: 1350, exposure: 0, saturation: 1, contrast: 1.04, filmic: false, lift: [0.006, 0.008, 0.012], gain: [1, 1, 1], vignette: 0.12, dither: true, sharpen: 0 });
   AK.grainOn(document.getElementById('grain'), { size: 280, strength: 45, seed: 1390 + 9 });

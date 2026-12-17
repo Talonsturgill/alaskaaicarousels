@@ -27,7 +27,7 @@ body{background:#03060A;position:relative;font-family:"Manrope",sans-serif}
 .lab{font-size:24px;letter-spacing:.05em;color:#DDE3E7;white-space:nowrap}
 .loop{left:80px;top:1168px;width:900px;font-size:32px;font-weight:500}
 </style></head>
-<body data-scale='[{"what":"months of prison on the ruler strip","axis":"x","unit":"months","from":[100,0],"to":[964,240],"band":[652,692],"marks":[{"at":100.0,"means":"0 months"},{"at":143.2,"means":"12 months"},{"at":186.4,"means":"24 months"},{"at":229.6,"means":"36 months"},{"at":272.8,"means":"48 months"},{"at":316.0,"means":"60 months"},{"at":359.2,"means":"72 months"},{"at":402.4,"means":"84 months"},{"at":445.6,"means":"96 months"},{"at":488.8,"means":"108 months"},{"at":532.0,"means":"120 months"},{"at":575.2,"means":"132 months"},{"at":618.4,"means":"144 months"},{"at":661.6,"means":"156 months"},{"at":704.8,"means":"168 months"},{"at":748.0,"means":"180 months, the sentence, 180 months"},{"at":791.2,"means":"192 months"},{"at":834.4,"means":"204 months"},{"at":877.6,"means":"216 months"},{"at":920.8,"means":"228 months"},{"at":964.0,"means":"240 months, the plea ceiling of 20 years"},{"at":820.0,"means":"prosecutors asked 200 months"}]}]'>
+<body data-scale='[{"what":"months of prison on the ruler strip","axis":"x","unit":"months","from":[100,0],"to":[964,240],"band":[652,692],"marks":[{"at":100.0,"means":"0 months"},{"at":143.2,"means":"12 months"},{"at":186.4,"means":"24 months"},{"at":229.6,"means":"36 months"},{"at":272.8,"means":"48 months"},{"at":316.0,"means":"60 months"},{"at":359.2,"means":"72 months"},{"at":402.4,"means":"84 months"},{"at":445.6,"means":"96 months"},{"at":488.8,"means":"108 months"},{"at":532.0,"means":"120 months"},{"at":575.2,"means":"132 months"},{"at":618.4,"means":"144 months"},{"at":661.6,"means":"156 months"},{"at":704.8,"means":"168 months"},{"at":748.0,"means":"180 months, the sentence, 180 months"},{"at":791.2,"means":"192 months"},{"at":834.4,"means":"204 months"},{"at":877.6,"means":"216 months"},{"at":920.8,"means":"228 months"},{"at":964.0,"means":"240 months, the plea ceiling of 20 years"},{"at":820.0,"means":"prosecutors asked 200 months"}]}]' data-contacts='[{"what":"the ruler strip foot on the honed glass","shadow":[[527,834,26,10]],"ground":[[527,879,26,10]]}]'>
 <canvas id="art"></canvas>
 <div class="grain" id="grain"></div>
 <div class="t ctr" data-decorative><b>03</b> / 09</div>
@@ -38,7 +38,7 @@ body{background:#03060A;position:relative;font-family:"Manrope",sans-serif}
 <div class="t mono lab" id="l200" style="right:262px;top:584px">200 PROSECUTORS ASKED</div>
 <div class="t mono lab" id="l180" style="right:334px;top:846px">180 DEFENSE ASKED, COURT IMPOSED</div>
 <div class="t mono lab" id="l240" style="right:118px;top:892px">20 YEARS, PLEA CEILING</div>
-<div class="t loop off" id="l">Those are federal numbers. Alaska's code counts another way.</div>
+<div class="t loop off" id="l">Federal numbers. Alaska's code counts another way.</div>
 <div class="t site" data-decorative>alaskaaihq.com</div>
 <script>
 function R(id){var b=document.getElementById(id).getBoundingClientRect();return [b.left-18,b.top-10,b.width+36,b.height+20];}
@@ -80,7 +80,7 @@ window.renderReady = new Promise(async function (resolve) {
     cx.beginPath(); cx.moveTo(X(m), 652); cx.lineTo(X(m), big ? 692 : 676); cx.stroke();
   }
   // the decisive marks: 180 full height and heaviest, 200 and 240 at 1.5 px
-  cx.strokeStyle = '#0E1318'; cx.lineWidth = 2.5;
+  cx.strokeStyle = '#0E1318'; cx.lineWidth = 4.5;
   cx.beginPath(); cx.moveTo(X(180), 652); cx.lineTo(X(180), 818); cx.stroke();
   cx.lineWidth = 1.5;
   cx.beginPath(); cx.moveTo(X(200), 652); cx.lineTo(X(200), 818); cx.stroke();

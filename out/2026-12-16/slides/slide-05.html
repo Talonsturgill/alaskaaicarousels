@@ -41,16 +41,14 @@ window.renderReady = new Promise(async function (resolve) {
   var L = { x: 120, y: 240, w: 840, h: 800 }, lift = 40;
   AKV.table(cx, { slide: 5, pools: [{ x: 120, y: 240, w: 840, h: 820, pad: 60 }] });
   // no sheet: the pool alone, brighter at its core, its edge soft, the clause still inside it
-  AKV.pool(cx, L, { lift: lift, alpha: 0.62, edge: 22, inkEls: [document.getElementById('g')], inkAlpha: 0.55, inkBlur: 14 });
+  AKV.pool(cx, L, { lift: lift, alpha: 0.5, edge: 44, inkEls: [document.getElementById('g')], inkAlpha: 0.55, inkBlur: 14 });
   var v = AKV.shadowVec(lift);
   var core = cx.createRadialGradient(L.x + v.dx + L.w / 2, L.y + v.dy + L.h * 0.4, 40, L.x + v.dx + L.w / 2, L.y + v.dy + L.h * 0.4, L.w * 0.7);
-  core.addColorStop(0, 'rgba(120,136,150,0.34)'); core.addColorStop(1, 'rgba(96,110,122,0)');
+  core.addColorStop(0, 'rgba(150,166,178,0.42)'); core.addColorStop(1, 'rgba(96,110,122,0)');
   cx.save(); cx.beginPath(); AKV.leafPath(cx, { x: L.x + v.dx, y: L.y + v.dy, w: L.w, h: L.h }); cx.clip();
   cx.fillStyle = core; cx.beginPath(); cx.arc(L.x + v.dx + L.w / 2, L.y + v.dy + L.h * 0.4, L.w * 0.75, 0, Math.PI * 2); cx.fill();
   // the sheet's fibre, transmitted, very faint
   var rnd = AK.rng(20261216 + 5); cx.lineWidth = 0.6;
-  for (var i = 0; i < 1600; i++) { var x = L.x + v.dx + rnd() * L.w, y = L.y + v.dy + rnd() * L.h, a = (rnd() - .5) * .5;
-    cx.strokeStyle = 'rgba(150,162,170,0.05)'; cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x + Math.cos(a) * 8, y + Math.sin(a) * 8); cx.stroke(); }
   cx.restore();
   window.__akMotifs = [{ what: "the empty transmitted pool", rect: [140, 270, 800, 760] }];
   AKPOST.grade(cx, { w: 1080, h: 1350, exposure: 0, saturation: 1, contrast: 1.04, filmic: false, lift: [0.006, 0.008, 0.012], gain: [1, 1, 1], vignette: 0.12, dither: true, sharpen: 0 });

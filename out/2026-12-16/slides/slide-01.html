@@ -23,7 +23,7 @@ h1{left:220px;top:360px;font-family:"Fraunces";font-weight:300;font-variation-se
 .sub{left:226px;top:640px;width:760px;font-family:"Fraunces";font-weight:300;font-variation-settings:"opsz" 72,"SOFT" 0,"WONK" 0;font-size:62px;line-height:1.1;color:#1A2128}
 .site{left:80px;bottom:44px;font-family:"JetBrains Mono";font-size:20px;color:#46545F;letter-spacing:.04em}
 </style></head>
-<body>
+<body data-contacts='[{"what":"the vellum leaf foot on the honed glass","shadow":[[663,1161,26,10]],"ground":[[663,1209,26,10]]}]'>
 <canvas id="art"></canvas>
 <div class="grain" id="grain"></div>
 <div class="t mark"><svg viewBox="-12 -12 24 24"><path d="M0,-11 L2.2,-2.2 L11,0 L2.2,2.2 L0,11 L-2.2,2.2 L-11,0 L-2.2,-2.2Z" fill="#FFC72C"/></svg>ALASKA.AI</div>
@@ -63,12 +63,14 @@ window.renderReady = new Promise(async function (resolve) {
 
   // 180 hairline rulings, one per month of the sentence, at 4.4 px pitch, drawn from the array
   var pts = [];
-  for (var i = 0; i < 180; i++) pts.push([L.x + 520, L.y + 30 + i * 4.4]);
+  for (var i = 0; i < 180; i++) pts.push([L.x + 520, Math.round((L.y + 30 + i * 4.4) * 2) / 2 + 0.25]);  // snapped to a device row
   cx.save(); cx.beginPath(); AKV.leafPath(cx, L); cx.clip();
   cx.lineWidth = 0.75;
   pts.forEach(function (p) {
     var inRes = res.some(function (r) { return p[1] > r[1] && p[1] < r[1] + r[3]; });
-    cx.strokeStyle = inRes ? 'rgba(126,136,142,0.10)' : 'rgba(126,136,142,0.26)';
+    var yr = (pts.indexOf(p) + 1) % 12 === 0;  // every twelfth month closes a year
+    cx.lineWidth = yr ? 1.25 : 0.5;
+    cx.strokeStyle = inRes ? 'rgba(126,136,142,0.10)' : (yr ? 'rgba(61,72,82,0.42)' : 'rgba(126,136,142,0.30)');
     cx.beginPath(); cx.moveTo(L.x + 40, p[1]); cx.lineTo(L.x + L.w, p[1]); cx.stroke();
   });
   // one heavier ruling closes the 180th month

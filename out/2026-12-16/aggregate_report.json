@@ -1,0 +1,139 @@
+{
+  "run_dir": "out/2026-12-16",
+  "render_report": "out/2026-12-16/render/render_report.json",
+  "aggregates_file": "out/2026-12-16/aggregates.json",
+  "detected": 13,
+  "declared": 14,
+  "detections": [
+    {
+      "slide": 1,
+      "kind": "duration",
+      "fragment": "15 years",
+      "at": 0,
+      "text": "15 years.",
+      "n": 15,
+      "unit": "years"
+    },
+    {
+      "slide": 2,
+      "kind": "duration",
+      "fragment": "15 years",
+      "at": 36,
+      "text": "A former JBER soldier, sentenced to 15 years.",
+      "n": 15,
+      "unit": "years"
+    },
+    {
+      "slide": 2,
+      "kind": "duration",
+      "fragment": "20 years",
+      "at": 108,
+      "text": "Seth Herrera used AI tools to alter nonexplicit images of children, including some he knew. The court added 20 years of supervised release. KTUU reported the sentence December 16th.",
+      "n": 20,
+      "unit": "years"
+    },
+    {
+      "slide": 3,
+      "kind": "duration",
+      "fragment": "20 years",
+      "at": 19,
+      "text": "The plea set 15 to 20 years. Prosecutors asked for 200 months. The defense asked for 180. The court gave 180.",
+      "n": 20,
+      "unit": "years"
+    },
+    {
+      "slide": 3,
+      "kind": "duration",
+      "fragment": "200 months",
+      "at": 51,
+      "text": "The plea set 15 to 20 years. Prosecutors asked for 200 months. The defense asked for 180. The court gave 180.",
+      "n": 200,
+      "unit": "months"
+    },
+    {
+      "slide": 3,
+      "kind": "count",
+      "fragment": "200 PROSECUTORS",
+      "at": 0,
+      "text": "200 PROSECUTORS ASKED",
+      "n": 200,
+      "subject": "prosecutors"
+    },
+    {
+      "slide": 3,
+      "kind": "duration",
+      "fragment": "20 YEARS",
+      "at": 0,
+      "text": "20 YEARS, PLEA CEILING",
+      "n": 20,
+      "unit": "years"
+    },
+    {
+      "slide": 6,
+      "kind": "count",
+      "fragment": "100 or more items",
+      "at": 0,
+      "text": "100 or more items",
+      "n": 100,
+      "subject": "or more items"
+    },
+    {
+      "slide": 7,
+      "kind": "count",
+      "fragment": "Two clocks",
+      "at": 0,
+      "text": "Two clocks.",
+      "n": 2,
+      "subject": "clocks"
+    },
+    {
+      "slide": 7,
+      "kind": "count",
+      "fragment": "2022, AI TOOLS",
+      "at": 10,
+      "text": "1DECEMBER 2022, AI TOOLS",
+      "n": 2022,
+      "subject": "ai tools"
+    },
+    {
+      "slide": 7,
+      "kind": "count",
+      "fragment": "2023, MOVES",
+      "at": 8,
+      "text": "2AUGUST 2023, MOVES TO ALASKA",
+      "n": 2023,
+      "subject": "moves"
+    },
+    {
+      "slide": 7,
+      "kind": "count",
+      "fragment": "2024, DEVICES",
+      "at": 5,
+      "text": "3MAY 2024, DEVICES SEIZED",
+      "n": 2024,
+      "subject": "devices"
+    },
+    {
+      "slide": 8,
+      "kind": "span",
+      "fragment": "39 to 0",
+      "at": 23,
+      "text": "HB 47 passed the House 39 to 0. Its House title also named civil penalties for an organization that facilitates generating this material. It was sent to Senate Judiciary April 10th.",
+      "from_n": 39,
+      "to_n": 0
+    }
+  ],
+  "not_rederived": [
+    {
+      "slide": 7,
+      "text": "Two clocks.",
+      "note": "the deck's frame for two timelines on one strip, the case and the statute; not a count of anything in the world"
+    }
+  ],
+  "subsets": [],
+  "fails": [],
+  "warns": [
+    "STALE declaration, no rendered string matches it: S8 'HOUSE VOTE ON HB 47, 39 YES, 1 EXCUSED' [from_claim]"
+  ],
+  "verdict": "PASS"
+}

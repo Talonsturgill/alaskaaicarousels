@@ -2,25 +2,26 @@ import sys; sys.path.insert(0,'.')
 from head import write
 # ---------- 02
 write(2, "PAYOFF. The cover's leaf enters from the left edge (lift 4); the body's ink falls into the cool transmitted pool.",
-css='''h2{left:80px;top:372px;width:760px;font-size:76px;line-height:1.02}
-.body{left:82px;top:590px;width:740px;font-size:34px;line-height:1.38;color:#1F272E}
+css='''h2{left:80px;top:520px;width:760px;font-size:76px;line-height:1.02}
+.body{left:82px;top:744px;width:740px;font-size:34px;line-height:1.38;color:#1F272E}
 .loop{left:80px;top:1168px;width:900px;font-size:32px;font-weight:500}''',
 html='''<h2 class="t fr ink" id="h">A former JBER soldier,<br>sentenced to 15 years.</h2>
 <div class="t body ink" id="b">Seth Herrera used AI tools to alter nonexplicit images of children, including some he knew. The court added 20 years of supervised release. KTUU reported the sentence December 16th.</div>
 <div class="t loop off" id="l">That was federal law. Alaska's own code changed July 1st.</div>''',
 fit="  AK.fitText(document.getElementById('h'), { min: 60, max: 76, maxLines: 2 });\n  AK.fitText(document.getElementById('b'), { min: 30, max: 34, maxLines: 6 });",
-script='''  var L = { x: -2, y: 300, w: 882, h: 800 }, lift = 4;
+script='''  var L = { x: -2, y: 300, w: 882, h: 850 }, lift = 4;
   AKV.table(cx, { slide: 2, pools: [L] });
   AKV.shadow(cx, L, { lift: lift });
   AKV.pool(cx, L, { lift: lift, inkEls: [document.getElementById('h'), document.getElementById('b')], alpha: 0.8 });
   AKV.leaf(cx, L, { seed: 20261216 + 2, fibres: 2000, reserve: [R('h'), R('b')] });
   // the cover's last rulings run in from the bleed: the same 4.4 px pitch, fading out across the first 120 px
   cx.save(); cx.beginPath(); cx.moveTo(0, L.y); cx.lineTo(120, L.y); cx.lineTo(120, L.y + L.h); cx.lineTo(0, L.y + L.h); cx.closePath(); cx.clip();
-  for (var i = 0; i < 180; i++) {
-    var y = 330 + i * 4.4, g = cx.createLinearGradient(0, 0, 120, 0);
-    g.addColorStop(0, 'rgba(126,136,142,0.24)'); g.addColorStop(1, 'rgba(126,136,142,0)');
-    cx.strokeStyle = g; cx.lineWidth = 0.75; cx.beginPath(); cx.moveTo(0, y); cx.lineTo(120, y); cx.stroke();
+  for (var i = 0; i < 180; i++) {   // the cover's rulings, continued hard-clipped across its cut edge
+    var y = Math.round((330 + i * 4.4) * 2) / 2 + 0.25, yr = (i + 1) % 12 === 0;
+    cx.strokeStyle = yr ? 'rgba(61,72,82,0.42)' : 'rgba(126,136,142,0.30)'; cx.lineWidth = yr ? 1.25 : 0.5;
+    cx.beginPath(); cx.moveTo(0, y); cx.lineTo(120, y); cx.stroke();
   }
+  cx.strokeStyle = 'rgba(61,72,82,0.55)'; cx.lineWidth = 1.6; cx.beginPath(); cx.moveTo(0, 1122.5); cx.lineTo(120, 1122.5); cx.stroke();
   cx.restore();
   window.__akMotifs = [{ what: "the leaf at lift 4 entering from the left edge", rect: [20, 320, 840, 760] }];''')
 # ---------- 03
@@ -31,7 +32,7 @@ marks = [{"at": round(X(m),1), "means": ("%d months" % m) + (", the sentence, 18
 marks.append({"at": round(X(200),1), "means": "prosecutors asked 200 months"})
 scale = [{"what":"months of prison on the ruler strip","axis":"x","unit":"months","from":[100,0],"to":[964,240],"band":[652,692],"marks":marks}]
 write(3, "THE ARITHMETIC. The leaf narrowed to a ruler strip at lift 8: 0 to 240 months at 3.6 px a month.",
-bodyattrs=" data-scale='%s'" % json.dumps(scale, separators=(',',':')),
+bodyattrs=" data-scale='%s' data-contacts='%s'" % (json.dumps(scale, separators=(',',':')), '[{"what":"the ruler strip foot on the honed glass","shadow":[[527,834,26,10]],"ground":[[527,879,26,10]]}]'),
 css='''#h{left:80px;top:170px;width:900px;font-size:84px;line-height:1.0;color:#F4F8FF}
 .body{left:82px;top:380px;width:900px;font-size:34px;line-height:1.38}
 .n{font-size:20px;color:#3D4852;top:700px}
@@ -44,7 +45,7 @@ html='''<h2 class="t fr" id="h">The bottom<br>of the agreed range.</h2>
 <div class="t mono lab" id="l200" style="right:262px;top:584px">200 PROSECUTORS ASKED</div>
 <div class="t mono lab" id="l180" style="right:334px;top:846px">180 DEFENSE ASKED, COURT IMPOSED</div>
 <div class="t mono lab" id="l240" style="right:118px;top:892px">20 YEARS, PLEA CEILING</div>
-<div class="t loop off" id="l">Those are federal numbers. Alaska's code counts another way.</div>''',
+<div class="t loop off" id="l">Federal numbers. Alaska's code counts another way.</div>''',
 script='''  var L = { x: 80, y: 640, w: 920, h: 180 }, lift = 8;
   AKV.table(cx, { slide: 3, pools: [{ x: 80, y: 560, w: 920, h: 340, pad: 90 }] });
   AKV.shadow(cx, L, { lift: lift });
@@ -61,7 +62,7 @@ script='''  var L = { x: 80, y: 640, w: 920, h: 180 }, lift = 8;
     cx.beginPath(); cx.moveTo(X(m), 652); cx.lineTo(X(m), big ? 692 : 676); cx.stroke();
   }
   // the decisive marks: 180 full height and heaviest, 200 and 240 at 1.5 px
-  cx.strokeStyle = '#0E1318'; cx.lineWidth = 2.5;
+  cx.strokeStyle = '#0E1318'; cx.lineWidth = 4.5;
   cx.beginPath(); cx.moveTo(X(180), 652); cx.lineTo(X(180), 818); cx.stroke();
   cx.lineWidth = 1.5;
   cx.beginPath(); cx.moveTo(X(200), 652); cx.lineTo(X(200), 818); cx.stroke();
@@ -86,8 +87,8 @@ html='''<div class="t mono st ink" id="m">AS 11.61.121 AND .122, IN FORCE JULY 1
 <div class="t fr cl ink" id="c">"<span>regardless</span> of whether<br>an actual child<br>was used"</div>
 <div class="t body off" id="b">HB 239 wrote it into Alaska's code this year. A generated image is now its own state crime.</div>''',
 fit="  AK.fitText(document.getElementById('c'), { min: 80, max: 96, maxLines: 3 });",
-script='''  var L = { x: 120, y: 240, w: 840, h: 800 }, lift = 40;
-  AKV.table(cx, { slide: 4, pools: [{ x: 120, y: 240, w: 840, h: 820, pad: 140 }] });
+script='''  var L = { x: 120, y: 360, w: 840, h: 600 }, lift = 40;
+  AKV.table(cx, { slide: 4, pools: [{ x: 120, y: 360, w: 840, h: 620, pad: 140 }] });
   AKV.shadow(cx, L, { lift: lift, ambient: 0.6, contact: 0.0 });
   AKV.pool(cx, L, { lift: lift, alpha: 0.9, inkEls: [document.getElementById('c'), document.getElementById('m')], inkAlpha: 0.85 });
   AKV.leaf(cx, L, { seed: 20261216 + 4, fibres: 2200, reserve: [R('c'), R('m')] });
@@ -108,15 +109,13 @@ fit="  AK.fitText(document.getElementById('ln'), { min: 46, max: 56, maxLines: 2
 script='''  var L = { x: 120, y: 240, w: 840, h: 800 }, lift = 40;
   AKV.table(cx, { slide: 5, pools: [{ x: 120, y: 240, w: 840, h: 820, pad: 60 }] });
   // no sheet: the pool alone, brighter at its core, its edge soft, the clause still inside it
-  AKV.pool(cx, L, { lift: lift, alpha: 0.62, edge: 22, inkEls: [document.getElementById('g')], inkAlpha: 0.55, inkBlur: 14 });
+  AKV.pool(cx, L, { lift: lift, alpha: 0.5, edge: 44, inkEls: [document.getElementById('g')], inkAlpha: 0.55, inkBlur: 14 });
   var v = AKV.shadowVec(lift);
   var core = cx.createRadialGradient(L.x + v.dx + L.w / 2, L.y + v.dy + L.h * 0.4, 40, L.x + v.dx + L.w / 2, L.y + v.dy + L.h * 0.4, L.w * 0.7);
-  core.addColorStop(0, 'rgba(120,136,150,0.34)'); core.addColorStop(1, 'rgba(96,110,122,0)');
+  core.addColorStop(0, 'rgba(150,166,178,0.42)'); core.addColorStop(1, 'rgba(96,110,122,0)');
   cx.save(); cx.beginPath(); AKV.leafPath(cx, { x: L.x + v.dx, y: L.y + v.dy, w: L.w, h: L.h }); cx.clip();
   cx.fillStyle = core; cx.beginPath(); cx.arc(L.x + v.dx + L.w / 2, L.y + v.dy + L.h * 0.4, L.w * 0.75, 0, Math.PI * 2); cx.fill();
   // the sheet's fibre, transmitted, very faint
   var rnd = AK.rng(20261216 + 5); cx.lineWidth = 0.6;
-  for (var i = 0; i < 1600; i++) { var x = L.x + v.dx + rnd() * L.w, y = L.y + v.dy + rnd() * L.h, a = (rnd() - .5) * .5;
-    cx.strokeStyle = 'rgba(150,162,170,0.05)'; cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x + Math.cos(a) * 8, y + Math.sin(a) * 8); cx.stroke(); }
   cx.restore();
   window.__akMotifs = [{ what: "the empty transmitted pool", rect: [140, 270, 800, 760] }];''')

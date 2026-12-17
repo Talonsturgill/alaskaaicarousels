@@ -1,0 +1,94 @@
+[
+  {
+    "slide": 3,
+    "verdict": "revise",
+    "encoding_reads": "n/a (no field 11a declared); for the record the shaded 180 to 240 band with the court's rule on its left edge does read 'the floor of the range' at 432 px before the labels are read, though the 180 rule doesn't stand out from the 200 and 240 rules by weight",
+    "transcription": [
+      "03 / 09",
+      "The bottom",
+      "of the agreed range.",
+      "The plea set 15 to 20 years. Prosecutors asked for 200 months. The defense asked for 180. The court gave 180.",
+      "200 PROSECUTORS ASKED",
+      "0", "60", "120", "180", "240",
+      "MONTHS",
+      "180 DEFENSE ASKED, COURT IMPOSED",
+      "20 YEARS, PLEA CEILING",
+      "Those are federal numbers. Alaska's code counts another",
+      "way.",
+      "alaskaaihq.com"
+    ],
+    "transcription_diffs": [
+      {"expected": "The bottom of / the agreed range.", "rendered": "The bottom / of the agreed range.", "severity": "minor"}
+    ],
+    "frame_causes": {
+      "b": {"ok": false, "object": "the ruler strip, x 80-1000, y 640-820", "where": "x 80-1000, y 640-840", "why": "The ramp, fibre and a 1 to 2 px shaded lower bevel are there. The plan's 'long soft shadow raked into the table sheen' didn't survive the build: at 100 percent (tiles r2c1 and r2c2, y 815-840) all that sits under the strip is a hairline dark contact line and then a LIGHTER glow. Machine QA measures the contact shadow at dL 5.6, under the 8.0 comfort band. The strip reads as a flat brushed-aluminium bar laid on the glass, not as a vellum strip at lift 8."},
+      "c": {"ok": false, "where": "x 0-1080, y 950-1150", "why": "4a promises the pool falling to y 1000 and then the lobe's falloff 'with modelled tone'. The pool glow ends at about y 940 (tile r3c1 and r3c2 top). From y 950 to the loop line at y 1160 the frame is a near-uniform dark gradient about 200 px tall with nothing in it, and no quiet zone is reserved there. The composition goes dead between the chart and the loop line."},
+      "d": {"ok": false, "where": "x 540-1080, y 60-260 (tile r1c2); also x 0-540, y 120-200 (tile r1c1)", "why": "At 100 percent the table micro-grain and cockle pass show as faint smeared horizontal blotches and streaks across the black glass, most visible in r1c2 at y 150-250. They are stripes where a smooth honed surface was meant. Faint but real. The strip's fibre, the graduations and the 180 leader are clean, with no stair-stepping."}
+    },
+    "checklist_results": [
+      {"item": "180, 200 and 240 marks land at their computed x (748, 820, 964)", "pass": true},
+      {"item": "the 180 rule is the heaviest mark", "pass": false},
+      {"item": "no label collides with another", "pass": true},
+      {"item": "strip shadow visible below the strip", "pass": false}
+    ],
+    "issues": [
+      {"severity": "major", "where": "strip cast shadow, x 80-1000, y 820-860", "problem": "The lift-8 cast shadow is a hairline (QA dL 5.6). The plan's long soft shadow isn't readable at full size or at the thumb, so the strip sits as a flat bar.", "fix": "In slide-03's AKV.shadow call, raise the shadow alpha to 0.7 with #020407 and draw a second, wider ambient layer (sigma 10, dy 8, alpha 0.45). Clip the pool glow so it starts after the shadow (pool offset dy +14), so a dark band of at least 8 L* below the ground separates the strip from the glow."},
+      {"severity": "major", "where": "180 rule vs 200 and 240 rules, x 748/820/964, y 645-815", "problem": "The focal 180 rule is drawn at nearly the same weight as the 200 and 240 rules (about 2.5 vs 2 design px at 100 percent), so the heaviest-mark checklist item fails and the focal point at (728, 700) doesn't pull.", "fix": "Set the 180 rule to 4 px in #0E1318. Drop the 200 and 240 rules to 1.25 px in #3D4852. Optionally add a 2 px lit highlight (#E6EBEE, alpha 0.5) on the 180 rule's left side so it reads as engraved."},
+      {"severity": "major", "where": "lower band x 0-1080, y 950-1150", "problem": "There is a 200 px eventless dark gradient between the chart labels and the loop line. 4a's promised pool and lobe end at y 940.", "fix": "Extend the transmitted pool's falloff to y 1000 as 4a says (pool radius y +80), and centre the specular lobe phase so its brightest sheen lands at y 1000-1080 (lobe centre y -200 -> +1020 for this frame, alpha 0.35). Alternatively move the strip down to y 700-880 and run the plea-range bracket as an engraved hairline on the glass below it."},
+      {"severity": "major", "where": "table surface, tiles r1c1 and r1c2, y 60-260", "problem": "Faint smeared horizontal blotches and streaks in the black glass at 100 percent.", "fix": "Clip the cockle pass to the strip path (it is leaking onto AKV.table) and make the table grain isotropic (aspect 1:1, not stretched horizontally). Re-dither after AKPOST.grade."},
+      {"severity": "major", "where": "loop line, x 80-1000, y 1160-1240", "problem": "'Those are federal numbers. Alaska's code counts another' / 'way.' leaves a one-word widow.", "fix": "Set the loop width to 820 px and break it as 'Those are federal numbers.' / 'Alaska's code counts another way.', or drop to 30 px. Keep it on one line pair with no widow."},
+      {"severity": "polish", "where": "range wash, x 748-964, y 725-815", "problem": "The 10 percent ink wash is a hard-edged rectangle that covers only the lower half of the strip, so it reads as a UI box.", "fix": "Run the wash the full strip height under the graduations, or feather its top edge 6 px so it reads as a tint in the vellum."}
+    ],
+    "strengths": [
+      "Data-true scale: 180, 200 and 240 land exactly at 748, 820 and 964, leaders 0 px from targets",
+      "Fraunces 300 headline is beautifully set and the cold palette is exact",
+      "Gold confined to the counter digit",
+      "Fibre texture on the strip is present and subtle, graduations crisp",
+      "Label stagger (200 above, 180 and 240 below) avoids collision"
+    ],
+    "score_0_10": 6.4
+  },
+  {
+    "slide": 4,
+    "verdict": "revise",
+    "encoding_reads": "n/a (no field 11a declared); the lift itself doesn't read without labels: at 432 px the leaf looks like a card resting on a lit shelf, not a sheet hanging 40 px above glass (cause: value, because the area under the leaf is lighter than the table instead of a separated dark penumbra)",
+    "transcription": [
+      "04 / 09",
+      "AS 11.61.121 AND .122, IN FORCE JULY 1ST",
+      "\"regardless of whether",
+      "an actual child",
+      "was used\"",
+      "HB 239 wrote it into Alaska's code this year. A generated",
+      "image is now its own state crime.",
+      "alaskaaihq.com"
+    ],
+    "transcription_diffs": [
+      {"expected": "\"regardless\" set in #8A6A00 ink (palette field 9)", "rendered": "\"regardless\" in the same near-black #0E1318 ink as the clause, with only the gold underline", "severity": "minor"}
+    ],
+    "frame_causes": {
+      "b": {"ok": false, "object": "the lifted leaf, x 120-960, y 240-1040", "where": "x 120-1000, y 1040-1080 (tiles r3c1, r3c2)", "why": "The ramp and fibre are good. The modelling that makes this the deck's masterful depth frame didn't survive the build. Under the foot (y 1040-1065) is a flat slate band brighter than the table, bounded by a hard elliptical arc, so it reads as the slab's thickness or a lit shelf. There is no dark shadow separated from the sheet by the planned 19 px offset and 8 px penumbra. Only the right side shows a faint dark offset strip. Nothing reads as hanging."},
+      "c": {"ok": false, "where": "x 120-1080, y 1040-1110 and y 1200-1350; on-leaf y 790-1040", "why": "4a promised the clause's letters falling through as soft shapes in the pool. None are visible anywhere: the clause sits mid-leaf, so its transmitted silhouettes land under the opaque sheet. The band is the slate shelf, the body text and then a flat dark gradient. The leaf's own lower 250 px (y 790-1040) is an empty ramp with no event."},
+      "d": {"ok": false, "where": "x 120-1000, y 1045-1075 (tiles r3c1, r3c2); table x 0-1080, y 100-230 (tiles r1c1, r1c2)", "why": "The pool under the leaf ends on a hard-edged elliptical arc: a reserve edge where the pool fill meets the table, clearly visible at 100 percent from x 120 to 960. The black table above the leaf also shows faint smeared horizontal blotches (r1c1 y 140-200, r1c2 y 100-230)."}
+    },
+    "checklist_results": [
+      {"item": "the clause reads verbatim with straight quotes", "pass": true},
+      {"item": "the shadow is visibly separated from the leaf", "pass": false},
+      {"item": "ink letters in the pool are soft, not legible", "pass": false},
+      {"item": "gold appears only on the underline bar and the counter digit", "pass": true}
+    ],
+    "issues": [
+      {"severity": "major", "where": "under the leaf foot, x 120-1000, y 1040-1080", "problem": "The planned separated cast shadow (dy 18.8, dx 4.8, sigma 8.2) reads as a lit slate shelf with a hard elliptical lower edge. The depth frame doesn't show lift.", "fix": "In slide-04, draw AKV.pool BEFORE AKV.shadow and offset the pool further (dy 34) so the dark #020407 shadow at alpha 0.6, sigma 8.2, dy 18.8, dx 4.8 sits between the sheet's foot and the pool. Leave a 4-6 px band of bare table between the leaf's lower edge and the shadow's core so the separation reads. Replace the pool's hard ellipse with a radial falloff (feather 24 px or more)."},
+      {"severity": "major", "where": "pool below the leaf, x 120-1000, y 1040-1110", "problem": "No ink silhouettes of the clause are visible anywhere (checklist item and 4a). They are occluded by the opaque sheet.", "fix": "Either make the sheet translucent so the transmitted ink shows through its lower half (draw the clause silhouettes at #12171C, alpha 0.18, blurred 16 px on the 2x canvas, offset dy 18.8, composited OVER the leaf ramp below the clause, y 800-1030), or move the clause up (display top y 380) and raise the lift so the silhouette tail emerges past the foot into the pool. The first option also fills the empty lower leaf."},
+      {"severity": "major", "where": "leaf lower half, x 120-960, y 790-1040", "problem": "There are 250 px of empty ramp under 'was used\"' with nothing happening in it.", "fix": "Fill it with the transmitted clause ghost described above, or bring the cockle lobes up in amplitude (dL 2-3) in that zone. Don't fill it with more copy."},
+      {"severity": "major", "where": "table surface, tiles r1c1 and r1c2, y 100-230", "problem": "Faint smeared horizontal blotches in the black glass at 100 percent (the same artifact as slide 03).", "fix": "Clip the cockle pass to the leaf path and make the table grain isotropic. Re-dither after the grade."},
+      {"severity": "polish", "where": "\"regardless\", x 280-810, y 520-600", "problem": "Field 9 specifies #8A6A00 ink for 'regardless'. It renders in body-ink black, so the only emphasis is the underline.", "fix": "Set the 'regardless' span color to #8A6A00 (contrast on #D3D9DC is about 4.6:1, fine at 96 px) and keep the 4 px #FFC72C underline bar."}
+    ],
+    "strengths": [
+      "The clause is verbatim with straight U+0022 quotes, and the Fraunces 300 at 96 px is gorgeous and reads clearly at the 432 px thumb",
+      "The gold underline breaks cleanly around the g descender (skip-ink); gold budget respected",
+      "Leaf geometry matches the dossier (x 120-960, y 240-1040); vellum fibre visible and subtle",
+      "Body copy on the table has high contrast, and the right-side dark offset is consistent with one overhead light"
+    ],
+    "score_0_10": 6.2
+  }
+]

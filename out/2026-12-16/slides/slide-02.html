@@ -21,8 +21,8 @@ body{background:#03060A;position:relative;font-family:"Manrope",sans-serif}
 .fr{font-family:"Fraunces";font-weight:300;font-variation-settings:"opsz" 144,"SOFT" 0,"WONK" 0;color:#0E1318}
 .mono{font-family:"JetBrains Mono";font-weight:400}
 .off{color:#DDE3E7}
-h2{left:80px;top:372px;width:760px;font-size:76px;line-height:1.02}
-.body{left:82px;top:590px;width:740px;font-size:34px;line-height:1.38;color:#1F272E}
+h2{left:80px;top:520px;width:760px;font-size:76px;line-height:1.02}
+.body{left:82px;top:744px;width:740px;font-size:34px;line-height:1.38;color:#1F272E}
 .loop{left:80px;top:1168px;width:900px;font-size:32px;font-weight:500}
 </style></head>
 <body>
@@ -41,7 +41,7 @@ window.renderReady = new Promise(async function (resolve) {
   AK.fitText(document.getElementById('b'), { min: 30, max: 34, maxLines: 6 });
   await new Promise(function (r) { setTimeout(r, 0); });
   var c = AKV.canvas('art'), cx = c.cx;
-  var L = { x: -2, y: 300, w: 882, h: 800 }, lift = 4;
+  var L = { x: -2, y: 300, w: 882, h: 850 }, lift = 4;
   AKV.table(cx, { slide: 2, pools: [L] });
   AKV.shadow(cx, L, { lift: lift });
   AKV.pool(cx, L, { lift: lift, inkEls: [document.getElementById('h'), document.getElementById('b')], alpha: 0.8 });
@@ -65,11 +65,12 @@ window.renderReady = new Promise(async function (resolve) {
 
   // the cover's last rulings run in from the bleed: the same 4.4 px pitch, fading out across the first 120 px
   cx.save(); cx.beginPath(); cx.moveTo(0, L.y); cx.lineTo(120, L.y); cx.lineTo(120, L.y + L.h); cx.lineTo(0, L.y + L.h); cx.closePath(); cx.clip();
-  for (var i = 0; i < 180; i++) {
-    var y = 330 + i * 4.4, g = cx.createLinearGradient(0, 0, 120, 0);
-    g.addColorStop(0, 'rgba(126,136,142,0.24)'); g.addColorStop(1, 'rgba(126,136,142,0)');
-    cx.strokeStyle = g; cx.lineWidth = 0.75; cx.beginPath(); cx.moveTo(0, y); cx.lineTo(120, y); cx.stroke();
+  for (var i = 0; i < 180; i++) {   // the cover's rulings, continued hard-clipped across its cut edge
+    var y = Math.round((330 + i * 4.4) * 2) / 2 + 0.25, yr = (i + 1) % 12 === 0;
+    cx.strokeStyle = yr ? 'rgba(61,72,82,0.42)' : 'rgba(126,136,142,0.30)'; cx.lineWidth = yr ? 1.25 : 0.5;
+    cx.beginPath(); cx.moveTo(0, y); cx.lineTo(120, y); cx.stroke();
   }
+  cx.strokeStyle = 'rgba(61,72,82,0.55)'; cx.lineWidth = 1.6; cx.beginPath(); cx.moveTo(0, 1122.5); cx.lineTo(120, 1122.5); cx.stroke();
   cx.restore();
   window.__akMotifs = [{ what: "the leaf at lift 4 entering from the left edge", rect: [20, 320, 840, 760] }];
   AKPOST.grade(cx, { w: 1080, h: 1350, exposure: 0, saturation: 1, contrast: 1.04, filmic: false, lift: [0.006, 0.008, 0.012], gain: [1, 1, 1], vignette: 0.12, dither: true, sharpen: 0 });

@@ -1,0 +1,162 @@
+{
+  "run_date": "2026-12-16",
+  "story": "Fairbanks North Star Borough Assembly takes up a temporary moratorium on large scale data center land use permits on December 17th",
+  "source_fetch_summary": {
+    "webfetch_calls": 4,
+    "distinct_urls_fetched": 2,
+    "repeat_reasons": [
+      {"url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13545,plainText=true)", "reason": "First response paraphrased the Planning Commission vote and truncated the artificial intelligence whereas clause; targeted repeat at the same offset to capture exact verbatim strings."},
+      {"url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13528,plainText=true)", "reason": "First response paraphrased the referral and public hearing wording of item 18.c; targeted repeat to capture the exact agenda text."}
+    ]
+  },
+  "claims": [
+    {
+      "id": "C01",
+      "claim": "Ordinance No. 2026-42 would establish a temporary moratorium on land use permits for large scale data centers in the Fairbanks North Star Borough.",
+      "value": "Ordinance No. 2026-42",
+      "verbatim": "*ORDINANCE NO. 2026-42. An Ordinance Establishing A Temporary Moratorium On Land Use Permits For Large Scale Data Centers.",
+      "source_url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13528,plainText=true)",
+      "source_outlet": "Fairbanks North Star Borough Assembly (CivicClerk agenda)",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-15",
+      "fetched": true,
+      "confidence": 0.97,
+      "notes": "Agenda item 18.c. Title also appears verbatim in the packet (fileId 13545) as AN ORDINANCE ESTABLISHING A TEMPORARY MORATORIUM ON LAND USE PERMITS FOR LARGE SCALE DATA CENTERS. date_of_source taken from the pick record; the agenda itself is for the December 17th, 2026 meeting."
+    },
+    {
+      "id": "C02",
+      "claim": "The ordinance is on the agenda of the Assembly's regular meeting on December 17th.",
+      "value": "December 17th",
+      "verbatim": "Fairbanks North Star Borough December 17, 2026",
+      "source_url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13528,plainText=true)",
+      "source_outlet": "Fairbanks North Star Borough Assembly (CivicClerk agenda)",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-15",
+      "fetched": true,
+      "confidence": 0.95,
+      "notes": "Agenda header; fetch also reported the meeting as a Regular Assembly Meeting at 6:00 p.m. The item is asterisked, marking it a consent item under ordinances introduced and advanced to public hearing. Packet header corroborates introduction on 12/17/2026."
+    },
+    {
+      "id": "C03",
+      "claim": "The ordinance is sponsored by Mayor Hopkins and Assemblymember Armstrong.",
+      "value": "Mayor Hopkins and Assemblymember Armstrong",
+      "verbatim": "(Sponsors: Mayor Hopkins and Assemblymember Armstrong)",
+      "source_url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13528,plainText=true)",
+      "source_outlet": "Fairbanks North Star Borough Assembly (CivicClerk agenda)",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-15",
+      "fetched": true,
+      "confidence": 0.96,
+      "notes": "Packet staff report lists Sponsor: Mayor Hopkins; revised ordinance header also lists Armstrong. Use surnames as printed; first names (Grier Hopkins, Garrett Armstrong) appear only in the fetch summary of the packet, not verbatim-captured."
+    },
+    {
+      "id": "C04",
+      "claim": "The ordinance is set to be referred to the Committee of the Whole on January 7th, 2027.",
+      "value": "January 7th, 2027",
+      "verbatim": "(Refer to the Committee of the Whole on January 7, 2027; Advance to January 14, 2027 for Public Hearing)",
+      "source_url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13528,plainText=true)",
+      "source_outlet": "Fairbanks North Star Borough Assembly (CivicClerk agenda)",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-15",
+      "fetched": true,
+      "confidence": 0.95,
+      "notes": "Scheduled, not yet happened; the referral depends on the consent agenda passing December 17th. Hedge as scheduled. Year kept because it is a different calendar year."
+    },
+    {
+      "id": "C05",
+      "claim": "A public hearing on the ordinance is scheduled for January 14th, 2027.",
+      "value": "January 14th, 2027",
+      "verbatim": "Advance to January 14, 2027 for Public Hearing",
+      "source_url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13528,plainText=true)",
+      "source_outlet": "Fairbanks North Star Borough Assembly (CivicClerk agenda)",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-15",
+      "fetched": true,
+      "confidence": 0.95,
+      "notes": "Scheduled date; phrase as scheduled or expected. Year kept because it is a different calendar year."
+    },
+    {
+      "id": "C06",
+      "claim": "Under the revised text a data center occupying more than 40,000 square feet of gross floor area for data center operations counts as large scale.",
+      "value": "40,000 square feet",
+      "verbatim": "occupies more than 40,000 square feet of gross floor area devoted to data center operations",
+      "source_url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13545,plainText=true)",
+      "source_outlet": "Fairbanks North Star Borough Assembly meeting packet (CivicClerk)",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-15",
+      "fetched": true,
+      "confidence": 0.92,
+      "notes": "Read at offset 1640000. Any one of the three triggers (C06, C07, C08) qualifies. Note the text says more than 40,000, not 40,000 or more."
+    },
+    {
+      "id": "C07",
+      "claim": "Under the revised text a data center with aggregate peak electrical demand of 5 MW or greater counts as large scale.",
+      "value": "5 MW",
+      "verbatim": "has an aggregate peak electrical demand of five megawatts (5 MW) or greater",
+      "source_url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13545,plainText=true)",
+      "source_outlet": "Fairbanks North Star Borough Assembly meeting packet (CivicClerk)",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-15",
+      "fetched": true,
+      "confidence": 0.92,
+      "notes": "Read at offset 1640000. Revised for introduction version."
+    },
+    {
+      "id": "C08",
+      "claim": "Under the revised text a data center with onsite generation capacity of 5 MW or greater counts as large scale.",
+      "value": "5 MW onsite generation",
+      "verbatim": "includes onsite electrical generation facilities with a generating capacity of five megawatts (5 MW) or greater.",
+      "source_url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13545,plainText=true)",
+      "source_outlet": "Fairbanks North Star Borough Assembly meeting packet (CivicClerk)",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-15",
+      "fetched": true,
+      "confidence": 0.92,
+      "notes": "Read at offset 1640000."
+    },
+    {
+      "id": "C09",
+      "claim": "The revised moratorium would stay in effect through June 30th, 2028 unless the Assembly ends or extends it sooner.",
+      "value": "June 30th, 2028",
+      "verbatim": "The prohibition imposed by Section 2 of this ordinance shall be in effect through June 30, 2028, unless terminated sooner or extended by ordinance of the Assembly.",
+      "source_url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13545,plainText=true)",
+      "source_outlet": "Fairbanks North Star Borough Assembly meeting packet (CivicClerk)",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-15",
+      "fetched": true,
+      "confidence": 0.93,
+      "notes": "The earlier Attachment A version in the same packet said December 31, 2027; June 30, 2028 is the revised text. Proposed, not enacted; say would."
+    },
+    {
+      "id": "C10",
+      "claim": "A whereas clause says the borough comprehensive plan was last updated in 2005, before growing demand from artificial intelligence created a need for physical infrastructure.",
+      "value": "2005",
+      "verbatim": "was last updated in 2005, prior to growing demand from artificial intelligence creating a need for physical infrastructure,",
+      "source_url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13545,plainText=true)",
+      "source_outlet": "Fairbanks North Star Borough Assembly meeting packet (CivicClerk)",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-15",
+      "fetched": true,
+      "confidence": 0.92,
+      "notes": "Clause continues that the borough zoning code does not address data centers as a permitted or conditional use. Whereas language is the sponsors' framing; attribute it to the ordinance."
+    },
+    {
+      "id": "C11",
+      "claim": "The Planning Commission voted 11 to 0 to recommend approval of the ordinance to the Assembly.",
+      "value": "11 to 0",
+      "verbatim": "After said amendments, the Commission voted 11 in favor, zero (0) opposed, to recommend approval of the ordinance to the Borough Assembly.",
+      "source_url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13545,plainText=true)",
+      "source_outlet": "Fairbanks North Star Borough Assembly meeting packet (CivicClerk)",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-15",
+      "fetched": true,
+      "confidence": 0.9,
+      "notes": "Vote followed amendments. Packet fetch reports the Planning Commission public hearing was November 10th, 2026; the date of the vote itself was not verbatim-captured, so do not state it."
+    }
+  ],
+  "stories_surviving": ["Fairbanks data center moratorium goes to the Assembly December 17th"],
+  "killed": [
+    {"claim": "The ordinance was referred to the Planning Commission on a specific October date", "why": "Packet conflicts internally (ordinance header 10/22/2026, staff report October 26, 2026) and no verbatim captured; do not use."},
+    {"claim": "Sponsor first names Grier Hopkins and Garrett Armstrong", "why": "Appeared only in fetch summary, not captured verbatim; use surnames as printed on the agenda."}
+  ]
+}

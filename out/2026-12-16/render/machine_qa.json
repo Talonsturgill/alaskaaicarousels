@@ -3,26 +3,29 @@
     {
       "file": "slide-01.html",
       "fails": [],
-      "warns": [],
+      "warns": [
+        "contact shadow: 'the vellum leaf foot on the honed glass': shadow L* 13.5 vs ground L* 18.9, dL 5.5 at 432w -- under the 8.0 L* comfort band; it reads, barely"
+      ],
       "motifs": [
-        "'the vellum leaf at lift 4, cut by the right edge': canvas 11.5 dE, page 78.1 dE, 66% of its rect is clear of opaque DOM (h1#h.t stands on the rest)"
+        "'the vellum leaf at lift 4, cut by the right edge': canvas 11.8 dE, page 78.2 dE, 66% of its rect is clear of opaque DOM (h1#h.t stands on the rest)"
       ],
       "fits": [
         "s 'for AI abuse images madefrom nonexplicit pho' fits 2/2 lines at 51.5px"
       ],
       "asserts": [
         "'180 rulings, one per month of the 15 year sentence' holds: 180 vs 180 marks, counted over 180 declared marks (within 0)",
-        "'180 rulings, one per month of the 15 year sentence': 180 mark centres probed at r=4px, cohort median 6.6 dE, all present (weakest 2.8 dE)"
+        "'180 rulings, one per month of the 15 year sentence': 180 mark centres probed at r=4px, cohort median 8.5 dE, all present (weakest 3.3 dE)"
       ]
     },
     {
       "file": "slide-02.html",
       "fails": [],
       "warns": [
-        "top-loaded composition: the bottom third carries 61% of this slide's own average craft density (top 11% / mid 14% / bottom 6% of cells carrying craft) -- the dead lower zone. Extend the anchor, run the annotation furniture down, or move the mass; do not answer it with a bigger quiet zone"
+        "canvas mark near reserved text: line 1 of 2 at (80,512) of 'A former JBER soldier, sentenced to 15 y' carries 80 px^2 of hard-edged canvas ink (densest 40px window 2.5%) while this block's other lines sit on clean paper (0.1%) -- the art is crossing type the layout reserved space for; move the mark, move the line, or mark the element data-overlap-ok if the overlap is intended",
+        "canvas mark near reserved text: line 2 of 2 at (80,589) of 'A former JBER soldier, sentenced to 15 y' carries 80 px^2 of hard-edged canvas ink (densest 40px window 2.5%) while this block's other lines sit on clean paper (0.1%) -- the art is crossing type the layout reserved space for; move the mark, move the line, or mark the element data-overlap-ok if the overlap is intended"
       ],
       "motifs": [
-        "'the leaf at lift 4 entering from the left edge': canvas 11.4 dE, page 78.6 dE, 61% of its rect is clear of opaque DOM (div#b.t stands on the rest)"
+        "'the leaf at lift 4 entering from the left edge': canvas 16.1 dE, page 79.5 dE, 61% of its rect is clear of opaque DOM (div#b.t stands on the rest)"
       ],
       "fits": [
         "h 'A former JBER soldier,sentenced to 15 years.' fits 2/2 lines at 75.5px",
@@ -33,8 +36,11 @@
       "file": "slide-03.html",
       "fails": [],
       "warns": [],
+      "contacts": [
+        "'the ruler strip foot on the honed glass': shadow L* 15.7 vs ground L* 26.5, dL 10.9 at 432w"
+      ],
       "motifs": [
-        "'the ruler strip at lift 8': canvas 11.8 dE, page 61.9 dE, 92% of its rect is clear of opaque DOM (div.t stands on the rest)"
+        "'the ruler strip at lift 8': canvas 59.7 dE, page 67.3 dE, 92% of its rect is clear of opaque DOM (div.t stands on the rest)"
       ],
       "scales": [
         "'months of prison on the ruler strip' runs 0 months at 100 to 240 months at 964; 22 declared mark(s), and the band's census finds no others"
@@ -59,7 +65,7 @@
       "fails": [],
       "warns": [],
       "motifs": [
-        "'the leaf at lift 40 with its separated shadow': canvas 10.3 dE, page 79.6 dE, 65% of its rect is clear of opaque DOM (div#c.t stands on the rest)"
+        "'the leaf at lift 40 with its separated shadow': canvas 77.7 dE, page 77.8 dE, 65% of its rect is clear of opaque DOM (div#c.t stands on the rest)"
       ],
       "fits": [
         "c '\"regardless of whetheran actual childwas use' fits 3/3 lines at 95.5px"
@@ -68,11 +74,9 @@
     {
       "file": "slide-05.html",
       "fails": [],
-      "warns": [
-        "top-loaded composition: the bottom third carries 57% of this slide's own average craft density (top 10% / mid 33% / bottom 10% of cells carrying craft) -- the dead lower zone. Extend the anchor, run the annotation furniture down, or move the mass; do not answer it with a bigger quiet zone [data-breather]"
-      ],
+      "warns": [],
       "motifs": [
-        "'the empty transmitted pool': canvas 10.6 dE, page 10.5 dE, 100% of its rect is clear of opaque DOM"
+        "'the empty transmitted pool': canvas 13.5 dE, page 17.3 dE, 100% of its rect is clear of opaque DOM"
       ],
       "fits": [
         "ln 'Since July 1st, the law doesn'task for an or' fits 2/2 lines at 55.5px"
@@ -94,13 +98,10 @@
       "file": "slide-07.html",
       "fails": [],
       "warns": [
-        "top-loaded composition: the bottom third carries 74% of this slide's own average craft density (top 5% / mid 14% / bottom 6% of cells carrying craft) -- the dead lower zone. Extend the anchor, run the annotation furniture down, or move the mass; do not answer it with a bigger quiet zone"
+        "axis census: 'the case and the statute on one calendar': 28 of this axis's 57 declared mark(s) carry no more ink than the band's own texture (0.9), while the strongest declared mark reads 53.9. Per mark: 100 (0 months since December 2022): ink 28.2, 244 (8 months since December 2022): ink 53.7, 406 (17 months since December 2022): ink 53.4, 460 (20 months since December 2022): ink 53.6, 870 (42.78 months since December 2022): ink 52.7, 973 (48.50 months since December 2022): ink 53.9, 866 (42.56 months since December 2022): ink 52.7, 874 (43 months since December 2022): ink 47.9, 100 (0 months since December 2022): ink 28.2, 118 (1 months since December 2022): ink 23.1, 136 (2 months since December 2022): ink 1.6, 154 (3 months since December 2022): ink 1.1, 172 (4 months since December 2022): ink 1.1, 190 (5 months since December 2022): ink 1.1, 208 (6 months since December 2022): ink 1.1, 226 (7 months since December 2022): ink 1.1, 244 (8 months since December 2022): ink 53.7, 262 (9 months since December 2022): ink 1.0, 280 (10 months since December 2022): ink 0.9, 298 (11 months since December 2022): ink 0.8, 316 (12 months since December 2022): ink 0.9, 334 (13 months since December 2022): ink 22.2, 352 (14 months since December 2022): ink 0.9, 370 (15 months since December 2022): ink 0.8, 388 (16 months since December 2022): ink 0.9, 406 (17 months since December 2022): ink 53.4, 424 (18 months since December 2022): ink 1.0, 442 (19 months since December 2022): ink 1.0, 460 (20 months since December 2022): ink 53.6, 478 (21 months since December 2022): ink 2.7, 496 (22 months since December 2022): ink 3.7, 514 (23 months since December 2022): ink 4.2, 532 (24 months since December 2022): ink 4.2, 550 (25 months since December 2022): ink 21.5, 568 (26 months since December 2022): ink 2.2, 586 (27 months since December 2022): ink 1.2, 604 (28 months since December 2022): ink 1.0, 622 (29 months since December 2022): ink 1.1, 640 (30 months since December 2022): ink 1.1, 658 (31 months since December 2022): ink 1.1, 676 (32 months since December 2022): ink 0.9, 694 (33 months since December 2022): ink 0.9, 712 (34 months since December 2022): ink 0.8, 730 (35 months since December 2022): ink 0.9, 748 (36 months since December 2022): ink 1.0, 766 (37 months since December 2022): ink 22.2, 784 (38 months since December 2022): ink 0.9, 802 (39 months since December 2022): ink 1.0, 820 (40 months since December 2022): ink 0.9, 838 (41 months since December 2022): ink 0.9, 856 (42 months since December 2022): ink 1.1, 874 (43 months since December 2022): ink 47.9, 892 (44 months since December 2022): ink 0.9, 910 (45 months since December 2022): ink 1.3, 928 (46 months since December 2022): ink 1.3, 946 (47 months since December 2022): ink 1.7, 964 (48 months since December 2022): ink 1.7. That spread is not a drawing-weight problem; it is a mark that is not where it is declared. The nearest mark-strength ink to the mark declared at 154 is at 243, 89 px away (ink 53.7, and that position reads as 7.94 months since December 2022). The nearest mark-strength ink to the mark declared at 172 is at 243, 71 px away (ink 53.7, and that position reads as 7.94 months since December 2022). The nearest mark-strength ink to the mark declared at 190 is at 243, 53 px away (ink 53.7, and that position reads as 7.94 months since December 2022). A constant offset across several marks is the signature of a scale corrected in `data-scale` and left alone in the code that DRAWS it: check the axis endpoint the canvas uses against the `to` this slide declares, before touching any stroke weight."
       ],
       "motifs": [
-        "'the timeline strip at lift 12': canvas 29.7 dE, page 65.9 dE, 100% of its rect is clear of opaque DOM"
-      ],
-      "scales": [
-        "'the case and the statute on one calendar' runs 0 months since December 2022 at 100 to 49 months since December 2022 at 982; 12 declared mark(s), and the band's census finds no others"
+        "'the timeline strip at lift 12': canvas 29.6 dE, page 59.9 dE, 100% of its rect is clear of opaque DOM"
       ],
       "leaders": [
         "leader 'december 2022, ai tools' lands 0.0px from its target",
@@ -125,8 +126,8 @@
         "leader 'august 2024, arrested at jber' is drawn 32 px at 86 degrees, inside the pointer band",
         "leader 'june 24th, pleads guilty' is drawn 8 px at 80 degrees, inside the pointer band",
         "leader 'december 16th, sentence reported' is drawn 8 px at 75 degrees, inside the pointer band",
-        "leader 'june 18th, hb 239 chaptered' is drawn 16 px at 45 degrees, inside the pointer band",
-        "leader 'july 1st, in force' is drawn 43 px at 72 degrees, inside the pointer band"
+        "leader 'june 18th, hb 239 chaptered' is drawn 20 px at 57 degrees, inside the pointer band",
+        "leader 'july 1st, in force' is drawn 49 px at 74 degrees, inside the pointer band"
       ]
     },
     {
@@ -134,23 +135,25 @@
       "fails": [],
       "warns": [],
       "motifs": [
-        "'the curling corner': canvas 75.4 dE, page 75.1 dE, 100% of its rect is clear of opaque DOM",
-        "'the 40 seat row': canvas 77.7 dE, page 77.8 dE, 100% of its rect is clear of opaque DOM"
+        "'the curling corner': canvas 72.0 dE, page 71.9 dE, 100% of its rect is clear of opaque DOM",
+        "'the 40 seat row': canvas 76.0 dE, page 76.0 dE, 100% of its rect is clear of opaque DOM"
       ],
       "fits": [
         "q '\"Powerful technologylike this can alsobe use' fits 3/5 lines at 59.5px"
       ],
       "asserts": [
         "'40 House seats, 39 yes and 1 excused' holds: 40 vs 40 marks, counted over 40 declared marks (within 0)",
-        "'40 House seats, 39 yes and 1 excused': 40 mark centres probed at r=11px, cohort median 77.3 dE, all present (weakest 75.8 dE)"
+        "'40 House seats, 39 yes and 1 excused': 40 mark centres probed at r=11px, cohort median 75.6 dE, all present (weakest 75.3 dE)"
       ]
     },
     {
       "file": "slide-09.html",
       "fails": [],
-      "warns": [],
+      "warns": [
+        "contact shadow: 'the flat leaf foot on the honed glass': shadow L* 13.9 vs ground L* 19.4, dL 5.5 at 432w -- under the 8.0 L* comfort band; it reads, barely"
+      ],
       "motifs": [
-        "'the flat leaf at lift 4': canvas 13.6 dE, page 79.6 dE, 67% of its rect is clear of opaque DOM (div#q.t stands on the rest)"
+        "'the flat leaf at lift 4': canvas 10.7 dE, page 79.6 dE, 67% of its rect is clear of opaque DOM (div#q.t stands on the rest)"
       ],
       "fits": [
         "q 'Should the companybehind the toolshare the l' fits 3/4 lines at 71.5px"
@@ -158,7 +161,7 @@
     }
   ],
   "fails": 0,
-  "warns": 3,
+  "warns": 5,
   "verdict": "WARN",
   "reuse": {
     "limit": 3,

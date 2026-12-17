@@ -1,0 +1,184 @@
+{
+  "run_date": "2026-12-16",
+  "story": "Reps. Alyse Galvin and Carolyn Hall say in an ADN op-ed they will advance legislation against surveillance pricing and emergency price spikes on essentials",
+  "source_fetch_summary": {
+    "webfetch_calls": 2,
+    "distinct_urls_fetched": 1,
+    "repeat_reasons": [
+      {
+        "url": "https://www.adn.com/opinions/2026/12/16/opinion-alaskans-deserve-the-benefits-of-new-technology-while-upholding-our-right-to-privacy/",
+        "reason": "First response was a paraphrased summary that withheld most verbatim text; one targeted repeat retrieved exact sentence excerpts for the proposal, sale price, emergency pricing, bio and session passages."
+      }
+    ]
+  },
+  "claims": [
+    {
+      "id": "C01",
+      "claim": "Alyse Galvin represents House District 14 in the Alaska House of Representatives.",
+      "value": "House District 14",
+      "verbatim": "Alyse Galvin represents House District 14 and",
+      "source_url": "https://www.adn.com/opinions/2026/12/16/opinion-alaskans-deserve-the-benefits-of-new-technology-while-upholding-our-right-to-privacy/",
+      "source_outlet": "Anchorage Daily News (op-ed by Reps. Alyse Galvin and Carolyn Hall)",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-16",
+      "fetched": true,
+      "confidence": 0.95,
+      "notes": "Author bio line at the foot of the op-ed. Primary because it is the authors' own signed statement. Party and city are not stated on the page; do not add them."
+    },
+    {
+      "id": "C02",
+      "claim": "Carolyn Hall represents House District 16 in the Alaska House of Representatives.",
+      "value": "House District 16",
+      "verbatim": "Carolyn Hall represents House District 16 in the Alaska House of Representatives.",
+      "source_url": "https://www.adn.com/opinions/2026/12/16/opinion-alaskans-deserve-the-benefits-of-new-technology-while-upholding-our-right-to-privacy/",
+      "source_outlet": "Anchorage Daily News (op-ed by Reps. Alyse Galvin and Carolyn Hall)",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-16",
+      "fetched": true,
+      "confidence": 0.95,
+      "notes": "Author bio line. Party and city not on the page."
+    },
+    {
+      "id": "C03",
+      "claim": "Galvin and Hall published an opinion piece in the Anchorage Daily News on December 16th titled Alaskans deserve the benefits of new technology while upholding our right to privacy.",
+      "value": "December 16th",
+      "verbatim": "Opinion: Alaskans deserve the benefits of new technology while upholding our right to privacy",
+      "source_url": "https://www.adn.com/opinions/2026/12/16/opinion-alaskans-deserve-the-benefits-of-new-technology-while-upholding-our-right-to-privacy/",
+      "source_outlet": "Anchorage Daily News (op-ed by Reps. Alyse Galvin and Carolyn Hall)",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-16",
+      "fetched": true,
+      "confidence": 0.9,
+      "notes": "Headline and byline 'By Alyse Galvin and Carolyn Hall' confirmed. Date comes from the URL path (/2026/12/16/) and a relative stamp ('2 hours ago'); no absolute dateline text was returned. It is an opinion piece, not ADN reporting; frame as 'wrote in the Anchorage Daily News'."
+    },
+    {
+      "id": "C04",
+      "claim": "Galvin and Hall say they will work to advance legislation in the coming session.",
+      "value": "the coming session",
+      "verbatim": "In the coming session, we will work to advance legislation",
+      "source_url": "https://www.adn.com/opinions/2026/12/16/opinion-alaskans-deserve-the-benefits-of-new-technology-while-upholding-our-right-to-privacy/",
+      "source_outlet": "Anchorage Daily News (op-ed by Reps. Alyse Galvin and Carolyn Hall)",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-16",
+      "fetched": true,
+      "confidence": 0.93,
+      "notes": "needs_softening: true. This is a stated intention, not a filed bill. No bill number, prefiling or co-sponsor is on the page. Say 'say they will push for' or 'plan to', never 'introduced' or 'filed'."
+    },
+    {
+      "id": "C05",
+      "claim": "The legislation they describe addresses two distinct concerns.",
+      "value": "two distinct concerns",
+      "verbatim": "we will work to advance legislation that addresses two distinct concerns",
+      "source_url": "https://www.adn.com/opinions/2026/12/16/opinion-alaskans-deserve-the-benefits-of-new-technology-while-upholding-our-right-to-privacy/",
+      "source_outlet": "Anchorage Daily News (op-ed by Reps. Alyse Galvin and Carolyn Hall)",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-16",
+      "fetched": true,
+      "confidence": 0.9,
+      "notes": "Per the page summary, the two concerns are prices tailored to personal information and unjustified price spikes during emergencies (see C06 and C08)."
+    },
+    {
+      "id": "C06",
+      "claim": "The lawmakers say a business should not use a shopper's browsing history, location, purchases or a guess about how urgently they need something.",
+      "value": "browsing history, location, purchases",
+      "verbatim": "A business should not use your browsing history, location, purchases or a guess about how urgently you need something",
+      "source_url": "https://www.adn.com/opinions/2026/12/16/opinion-alaskans-deserve-the-benefits-of-new-technology-while-upholding-our-right-to-privacy/",
+      "source_outlet": "Anchorage Daily News (op-ed by Reps. Alyse Galvin and Carolyn Hall)",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-16",
+      "fetched": true,
+      "confidence": 0.88,
+      "notes": "needs_softening: true. In the paragraph beginning 'On privacy, our proposal is straightforward.' The returned excerpt stops before the rest of the sentence, so the exact object (prices, discounts) was not captured verbatim; the page summary says they object to companies using AI to set individualized prices. The urgency element is worded as 'a guess', not as an AI estimate; do not put 'AI' inside a quotation of this sentence."
+    },
+    {
+      "id": "C07",
+      "claim": "The lawmakers say a shopper should be able to get an advertised sale price without handing over personal information.",
+      "value": "sale price",
+      "verbatim": "If a store advertises a sale, you should be able to get the sale price without handing over personal information",
+      "source_url": "https://www.adn.com/opinions/2026/12/16/opinion-alaskans-deserve-the-benefits-of-new-technology-while-upholding-our-right-to-privacy/",
+      "source_outlet": "Anchorage Daily News (op-ed by Reps. Alyse Galvin and Carolyn Hall)",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-16",
+      "fetched": true,
+      "confidence": 0.92,
+      "notes": "Same 'On privacy' paragraph. Summary adds 'or agreeing to be tracked', not captured verbatim."
+    },
+    {
+      "id": "C08",
+      "claim": "The lawmakers distinguish real cost increases after an emergency from raising the price of essentials because families have nowhere else to go.",
+      "value": "price of essentials",
+      "verbatim": "That's different from raising the price of essentials simply because families have nowhere else to go.",
+      "source_url": "https://www.adn.com/opinions/2026/12/16/opinion-alaskans-deserve-the-benefits-of-new-technology-while-upholding-our-right-to-privacy/",
+      "source_outlet": "Anchorage Daily News (op-ed by Reps. Alyse Galvin and Carolyn Hall)",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-16",
+      "fetched": true,
+      "confidence": 0.88,
+      "notes": "Paragraph beginning 'Emergency pricing raises a different issue.' The storm and shipping example and 'stronger protections' come from the page summary, not verbatim. The phrase 'price gouging' was not confirmed verbatim on the page; use 'emergency price spikes on essentials' or attribute paraphrase."
+    },
+    {
+      "id": "C09",
+      "claim": "The op-ed calls the practice of pricing by personal data surveillance pricing and says other communities are tackling it.",
+      "value": "surveillance pricing",
+      "verbatim": "Other communities are tackling this practice, known as surveillance pricing.",
+      "source_url": "https://www.adn.com/opinions/2026/12/16/opinion-alaskans-deserve-the-benefits-of-new-technology-while-upholding-our-right-to-privacy/",
+      "source_outlet": "Anchorage Daily News (op-ed by Reps. Alyse Galvin and Carolyn Hall)",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-16",
+      "fetched": true,
+      "confidence": 0.92,
+      "notes": "Which other communities was not captured; do not name any."
+    },
+    {
+      "id": "C10",
+      "claim": "The lawmakers cite Article I, Section 22 of the Alaska Constitution, which says the right of the people to privacy is recognized and shall not be infringed.",
+      "value": "Article I, Section 22",
+      "verbatim": "Article I, Section 22 of our state constitution says plainly that",
+      "source_url": "https://www.adn.com/opinions/2026/12/16/opinion-alaskans-deserve-the-benefits-of-new-technology-while-upholding-our-right-to-privacy/",
+      "source_outlet": "Anchorage Daily News (op-ed by Reps. Alyse Galvin and Carolyn Hall)",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-16",
+      "fetched": true,
+      "confidence": 0.9,
+      "notes": "Paragraph beginning 'Alaska has a strong foundation'. The clause text 'the right of the people to privacy is recognized and shall not be infringed' was returned in quotes in the first fetch. Not independently checked against the constitution text."
+    },
+    {
+      "id": "C11",
+      "claim": "The lawmakers write that they see both promise and cause for concern in artificial intelligence.",
+      "value": "promise and cause for concern",
+      "verbatim": "Like many Alaskans, we see both promise and cause for concern in artificial intelligence.",
+      "source_url": "https://www.adn.com/opinions/2026/12/16/opinion-alaskans-deserve-the-benefits-of-new-technology-while-upholding-our-right-to-privacy/",
+      "source_outlet": "Anchorage Daily News (op-ed by Reps. Alyse Galvin and Carolyn Hall)",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-16",
+      "fetched": true,
+      "confidence": 0.9,
+      "notes": "Opening line. This is the AI element in their own words; the AI tie to pricing beyond this line is paraphrase from the page summary."
+    }
+  ],
+  "stories_surviving": [
+    "2 Anchorage legislators say they will bring a bill against AI personalized pricing"
+  ],
+  "killed": [
+    {
+      "claim": "The proposal bans AI estimates of a shopper's urgency in pricing.",
+      "why": "The page says 'a guess about how urgently you need something'; it does not say AI or estimate in that sentence. Use the verbatim wording (C06)."
+    },
+    {
+      "claim": "The lawmakers are from Anchorage, or are Democrats or independents.",
+      "why": "Neither city nor party appears on the page. The pick headline's 'Anchorage legislators' is unsupported by the fetched source; drop or verify elsewhere."
+    },
+    {
+      "claim": "The bill has been introduced or prefiled.",
+      "why": "The page only states intent to advance legislation in the coming session; no bill number or filing."
+    },
+    {
+      "claim": "The op-ed uses the term price gouging.",
+      "why": "Not found verbatim in returned text; only paraphrased as unjustified price spikes during emergencies."
+    },
+    {
+      "claim": "Grocery, fuel and shipping bills are the stakes named by the lawmakers.",
+      "why": "Not on the page as such; only a storm shipping example appears in summary. No figures for any of these."
+    }
+  ]
+}
