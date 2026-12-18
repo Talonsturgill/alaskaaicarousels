@@ -1,0 +1,80 @@
+{
+ "producer": "velocity-producer",
+ "proposition": "Alaska's energy authority is buying the Cook Inlet power link before $142.3 million of its matching share is found, and the governor's December 15th capital list carries no line for it.",
+ "viewer": "An Alaskan scrolling past who pays for Railbelt power and has never heard the project's name.",
+ "payoff_frame": "The whole cable drawn on the chart of upper Cook Inlet, with the separate dollar scale in the margin whose phantom $142.3 million segment sits beside the options AEA lists, held for the last line.",
+ "mandatories": [
+  "$142.3 million in the first six words, said as words",
+  "who (Alaska's energy authority) and stake by 3.0 s",
+  "the cable drawn whole, the money only on a separate dollar scale",
+  "no stretch of cable or water shown as the unfunded part",
+  "no CIPLink to data center or AI link",
+  "no pair of cables, no landfall town, no conference time, no derived percentages",
+  "C51 as an intention, C61 as the December 15th proposal only"
+ ],
+ "target_runtime_s": 35,
+ "claims": [
+  {
+   "id": "C49",
+   "text": "A non-federal cost share of $142.3 million remains to be found.",
+   "source_url": "https://www.aideaaeaprocurement.org/Home/File/10634",
+   "quote": "leaving a remaining non-federal cost-share requirement of $142.3 million."
+  },
+  {
+   "id": "C47",
+   "text": "The budget includes a $206.5 million DOE Grid Resilience and Innovation Partnerships award with an equal $206.5 million non-federal cost share.",
+   "source_url": "https://www.aideaaeaprocurement.org/Home/File/10634",
+   "quote": "consisting of a $206.5 million federal award from the U.S. Department of Energy (DOE) under the Grid Resilience and Innovation Partnerships (GRIP) Program and a corresponding $206.5 million non-federal cost-share requirement."
+  },
+  {
+   "id": "C48",
+   "text": "AEA has secured $64.2 million of the non-federal share through state appropriations and AEA bond proceeds.",
+   "source_url": "https://www.aideaaeaprocurement.org/Home/File/10634",
+   "quote": "To date, AEA has secured $64.2 million in non-federal cost share through State appropriations and AEA bond proceeds."
+  },
+  {
+   "id": "C61",
+   "text": "The governor's FY2028 capital project list carries two AEA lines, bulk fuel upgrades and Round 19 renewable energy grants, and no CIPLink line.",
+   "source_url": "https://omb.alaska.gov/ombfiles/28_budget/FY28Gov_capital_projects_by_dept_12-15-26.pdf",
+   "quote": "Alaska Energy Authority - Bulk Fuel Upgrades AP 2,000,000 ... Alaska Energy Authority - Round 19 Renewable Energy Project Grants (AS 42.45.045)"
+  },
+  {
+   "id": "C78",
+   "text": "OMB released Governor Kreiss-Tomkins' FY2028 proposed budget on December 15th.",
+   "source_url": "https://omb.alaska.gov/fiscal-year-2028-proposed-budget/",
+   "quote": "Dec 15, 2026 - Governor's Proposed budget released"
+  },
+  {
+   "id": "C51",
+   "text": "AEA says it does not intend to defer procurement until the full project is funded and aims to secure submarine cable manufacturing capacity in 2027.",
+   "source_url": "https://www.aideaaeaprocurement.org/Home/File/10634",
+   "quote": "AEA does not intend to defer procurement activities pending resolution of the entire project funding requirement."
+  },
+  {
+   "id": "C44",
+   "text": "CIPLink prequalification responses remain due December 22nd at 2 p.m. Alaska time.",
+   "source_url": "https://www.aideaaeaprocurement.org/Home/File/10636",
+   "quote": "There is no revision to the response date. Responses remain due by December 22nd, 2:00 pm Alaska Time (Addendum #3)."
+  },
+  {
+   "id": "C50",
+   "text": "AEA lists additional state capital appropriations, USDA and DOE loan programs, more AEA bonds and general obligation bonds among the options to close the shortfall.",
+   "source_url": "https://www.aideaaeaprocurement.org/Home/File/10634",
+   "quote": "Additional State capital appropriations; Federal loan and financing programs, including those administered by the U.S. Department of Agriculture and U.S. Department of Energy; Additional bond financing through AEA's existing bonding authority"
+  }
+ ],
+ "fact_check": {
+  "by": "fact-checker",
+  "signed": [
+   "C49",
+   "C47",
+   "C48",
+   "C61",
+   "C78",
+   "C51",
+   "C44",
+   "C50"
+  ],
+  "open_flags": []
+ }
+}

@@ -12,7 +12,14 @@
   "gas_watch": "done",
   "selection": "done",
   "directors_room": "done",
-  "copy": "pending",
+  "copy": {
+   "status": "done",
+   "artifacts": [
+    "out/2026-12-17/caption.txt",
+    "out/2026-12-17/copy.json",
+    "out/2026-12-17/caption_report.json"
+   ]
+  },
   "art_build": "pending",
   "pixel_review": "pending",
   "flow_review": "pending",

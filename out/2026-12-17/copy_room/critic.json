@@ -1,0 +1,17 @@
+{ "winner": "B",
+  "verdicts": {
+    "A": { "passes": false,
+           "fails": [
+             "ANTI-TEMPLATE. The body is a stacked block of date-led one-line entries ('December 22nd at 2 p.m. ...', 'January 28th, 2027. ...', 'Around April 2027. ...', '2027. ...', 'June 2032. ...'). The ledger burned exactly this shape on 2026-11-25 ('the four-line date-led countdown block'). The critic on 2026-12-16, last run, also flagged 'the stacked one-line proof block' as an echo. Here it is five lines instead of four.",
+             "ANTI-TEMPLATE. The close 'What arrives first, X or Y?' is the 2026-11-26 close ('which reaches the Assembly's desk first, finished rules or a request to extend') with new nouns. It is also nearly word for word the example prediction in CAPTION_CRAFT.md ('what lands first, the tenants or the lawsuits?'). PREDICTION is a legal kind of close, but this wording isn't fresh.",
+             "Facts, house rules and the deck summary all pass. C51 is hedged ('aims to', 'if funding allows'), C56 says 'expected', and C61 is stated as what the list contains. The bar it misses is shape. A regular reader would see this one coming."
+           ] },
+    "B": { "passes": false,
+           "fails": [
+             "ANTI-TEMPLATE, deck summary only. 'Inside, the crossing charted, ...' uses the 'Inside are' list opener. The ledger burned it on 2026-11-25, and the critic flagged it as a soft list head on 2026-12-16, last run. The one_fix below replaces it. The rest of the shape is new. MAP MOVE was last used 2026-11-28 and BRAID 2026-11-29, both outside their windows. The PRICE close ('cheapest way to carry $142.3 million' across AEA's own four options) doesn't echo the 2026-12-01 or 2026-11-25 PRICE closes. The braid does its job: water and money alternate and meet in 'The crossing is specified. The money isn't.'",
+             "Not fatal, but the showrunner should know. 'The project area has none known' is a fair shortening of C53, but it's terse. 'The project area has no known shutdown window' would be more literal (Director 2 offered it). It can't go in alongside the summary fix, because that leaves about 3 characters under the cap. 'between converter stations near Beluga and Soldotna' quotes C59's own wording and names no landfall town, so it passes the guardrail. 'Cable makers' answers' leaves out 'prequalification' but matches slide 02's own copy. Also, the hook leads on 35 miles, not the $142.3 million in tonight's view call. Number-first still passes, and $142.3 million lands in the second paragraph."
+           ] }
+  },
+  "one_fix": "Replace the deck summary line 'Inside, the crossing charted, the budget line by line, the December 15th list and the bid calendar.' with 'A Cook Inlet chart sets the budget in three parts beside the tide, the Susitna shutdown, the December 15th list and the bid dates.' That is 99 characters out and 130 in, so B goes from 866 to about 897, under the 900 cap. Commas drop from 7 to 6. It also avoids every burned summary opener ('Inside are', 'The carousel holds', 'The slides set', 'Mapped here are', 'make up the slides', 'The record runs from') and the word 'carries', which the CIPLink-list line already uses. Re-run caption_check.py with the new --deck-summary, because the margin is only about 3 characters.",
+  "deck_summary": "A Cook Inlet chart sets the budget in three parts beside the tide, the Susitna shutdown, the December 15th list and the bid dates.",
+  "if_neither": "" }

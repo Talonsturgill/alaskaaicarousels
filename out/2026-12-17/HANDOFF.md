@@ -205,3 +205,53 @@
 - Guardrail: no claim ties CIPLink to data centers or AI (C43 to C61); nothing may print that link. Alaska.AI relevance rests on selection.md only.
 - Deck Reel room OPENED: `director_room.py init 2026-12-17 --lane deck` -> out/2026-12-17/room, round brief. round_cap 1, because run_cost review-room says AT CAP (12.0 percent): the first judge score releases. No Reel producer brief yet: plan it from the storyboard thesis and claims after step 3 (next runner writes the script-stage velocity-producer brief, lane deck, folder out/2026-12-17/reel/).
 - Next runner: phase 5 step 2 (judge treatments, synthesize into selection.md), step 3 storyboard.md, step 4 dossier_check.py; then the deck Reel script brief.
+
+## phase 5 steps 2 to 4 (Directors Room): DONE; deck Reel script: SPAWN 1 producer
+- Synthesis in out/2026-12-17/selection.md: WINNER cartographer "The Corrected Chart" (code-drawn Cook Inlet chart, gazetteer labels, akrelief from ak-cookinlet-dem), plus data-journalist's one fixed dollar scale and systems-illustrator's gold rule, revision cloud and 48-fibre section.
+- FALSE READING RULED: the cable is drawn WHOLE on every frame (uniform magenta, never partitioned); the money lives only on a separate horizontal DOLLAR SCALE in the chart's lower margin (840 px = $413M; 420 / 130.6 / 289.4 px, last segment phantom). No landfall town, no "pair", no derived percent, no AI/data center link.
+- Light deck allowance: open (No.132 to No.139 all dark), taken as the dial-5 move. Dials 5 / 3 / 4 (recorded in run_state.json). Palette "four plates on chart buff"; Instrument Serif + Bricolage Grotesque + JetBrains Mono 400.
+- out/2026-12-17/storyboard.md: header, claims index, CRAFT PLAN (depth frame 01 PBR dividers; darkest 04, brightest 08), 9 dossiers. Breather 07 (data-breather). Contact shadows promised on 01, 05, 06, 08, 09: declare data-contacts at build. dossier_check PASS 9/9, 0 warns.
+- Cover (12 words): `$142.3 million unfunded.` / `The December 15th capital list carries no CIPLink line.` PDF title `CIPLink is out to bid with $142.3 million still unfunded`.
+- run_state directors_room done; checkpoint saved. Deck Reel room round brief, round_cap 1 (AT CAP: first judge score releases).
+- Brief: out/2026-12-17/briefs/5-reel-script-velocity-producer-1.md (folder out/2026-12-17/reel/, no init, zero Gemini takes).
+- Next runner: brief a fact-checker to sign out/2026-12-17/reel/narration.json (lines_sha256 from scene_plan.sha_of, like 4.6-sign-fact-checker-2.md), then the deck Reel build producer. Phase 6 (copy chamber) needs nothing from the Reel and can run alongside.
+
+## phase 6 step 1 (copy chamber): SPAWN 2 caption-directors (deck Reel producer under out/2026-12-17/reel/ untouched)
+- run_cost phase 6 marked. review-room: AT CAP (11.1 percent), so the critic's verdict is final: no extra director round; on "neither" the showrunner writes the caption itself under the same laws.
+- voice_mode.py pick 2026-12-17: voice TRUE (instagram, facebook, tiktok, youtube, threads, bluesky, telegram, x; loosest x; never linkedin/pinterest). Record "voice": true in copy.json; copywriter writes the voiced platform copy + instagram_caption (<=55 words, number first).
+- Burns: out/2026-12-17/briefs/6-burns.txt (pasted verbatim into both briefs). Forbidden opens: DEFINITION SUBVERSION, COLD NUMBER, THE DEADLINE, THE SHARE, THE LINE ITEM, LETTER FRAME; structures PUNCH THEN PROOF, COLD OPEN WARM CLOSE, DATE...; close not FORK.
+- Briefs: briefs/6-1-caption-director-1.md (CONTRADICTION + COUNTDOWN + PREDICTION close, $142.3M in first six words) and 6-1-caption-director-2.md (MAP MOVE + BRAID + PRICE close on C50's four options). Main saves each JSON verbatim to out/2026-12-17/copy_room/director-{1,2}.json (folder made).
+- Next runner (phase 6 step 3): brief caption-critic with both candidate paths, ledger/captions.json, claims.json; then step 4 copywriter. Guardrails: no AI/data center link, no "pair", no derived percent, C51 as intention, C61 as the list's content.
+
+## phase 5 deck Reel sign: SPAWN 1 fact-checker
+- Script stage done (reel/handoff.md): narration.json 5 lines, 86 words, lint clean, unsigned. lines_sha256 now = 54fd405a9869ad6a2714133059d67f586912a7f9ea9d85c816824c607afc0d7c (scene_plan.sha_of).
+- Brief: out/2026-12-17/briefs/5-reel-sign-fact-checker-1.md; result out/2026-12-17/reel/sign.json (on "signed" the checker adds fact_check to narration.json itself).
+- Flags handed to the checker: line 4 "cable makers"/"call for qualifications" vs C44 prequalification; line 5 "the options it lists" vs C50 "among the options"; line 1 "needs" vs C49 non-federal share.
+- Next runner: if signed_with_edits, apply fixes, `reel_voice.py --lint narration.json --film`, recompute sha_of and write fact_check; then brief the deck Reel BUILD velocity-producer (voice once, deck_reel.py --film --measure, submit voice), round_cap 1 (AT CAP).
+- Retro: automation_retro.md notes agent_guard blocked the producer from daily_social_delivery_owner.md (owner review, no hook change).
+
+## phase 6 step 3 (copy chamber judge): SPAWN 1 caption-critic
+- caption_check.py --ledger --deck-summary on both candidates: A (director-1) PASS 878 chars, hook 118, 5 commas; B (director-2) PASS 866 chars, hook 100, 7 commas; no fails, no warns. Reports copy_room/caption_report-{1,2}.json, captions copy_room/candidate-{1,2}.txt.
+- Brief: out/2026-12-17/briefs/6-3-caption-critic-1.md. Main saves the critic's JSON verbatim to out/2026-12-17/copy_room/critic.json. AT CAP: verdict final, one fix as exact text; on "neither" the showrunner writes the caption.
+- Next runner (phase 6 step 4): apply the one fix, re-lint, write out/2026-12-17/caption.txt, brief the copywriter (voice true, instagram_caption, search_title, deck summary from critic.json). Deck Reel fact-checker under out/2026-12-17/reel/ untouched.
+
+## phase 5 deck Reel build: signed, SPAWN 1 build producer
+- sign.json signed_with_edits applied verbatim: reel/narration.json lines 4 (cable suppliers, prequalification and request for information, "December twenty second") and 5 ("its options include ... federal loan programs ... and ..."); lint --film clean, 88 words. fact_check {by fact-checker, lines_sha256 7830021ffbd8fa5419070a2a8f34f877c00bc8866ae36db1198458cf937c6c9e, open_flags []} written.
+- reel/copy.json: document_title now "CIPLink seeks cable suppliers with $142.3 million of its match unfunded" + checker's deck_summary_line. OPEN: storyboard.md PDF title still says "out to bid" (f3: wrong, the cable bid request is around April 2027); Phase 6/7 must use the new title and never print "out to bid".
+- review-room AT CAP (11.0 percent), room round_cap 1. Gemini spent (0, 0).
+- Brief: out/2026-12-17/briefs/5-reel-build-velocity-producer-1.md (voice once, plan, animatic, render, voice with square, cut without --score; A1 at -16 LUFS, Sulafat, credit line with no domain, no Pinterest cut).
+- Next runner: brief the video-judge (full panel first look per room status) on out/2026-12-17/reel/ from the producer's handoff.md.
+
+## phase 6 step 4 (copy chamber): critic fix applied, SPAWN 1 copywriter
+- Winner B + critic's one fix (deck summary line replaced) -> out/2026-12-17/caption.txt LOCKED. caption_check.py --ledger --deck-summary PASS, 897 chars (cap 900), hook 100; report out/2026-12-17/caption_report.json, log copy_room/caption_check-final.txt.
+- Deck summary (verbatim): "A Cook Inlet chart sets the budget in three parts beside the tide, the Susitna shutdown, the December 15th list and the bid dates."
+- document_title LOCKED to the fact-checker's: "CIPLink seeks cable suppliers with $142.3 million of its match unfunded" (71 chars; storyboard's "out to bid" title is wrong, never print it).
+- Brief: out/2026-12-17/briefs/6-4-copywriter-1.md; main saves the reply verbatim to out/2026-12-17/copy_room/copywriter.json.
+- Next runner (phase 6 steps 5 to 6): build out/2026-12-17/copy.json (post_copy = caption.txt byte for byte, caption_meta MAP MOVE / BRAID / PRICE from copy_room/director-2.json, voice true, instagram_caption, search_title, deck_summary_line, document_title above), style_lint first_comment, then caption_check --copy LAST; mark copy done + checkpoint.
+- Deck Reel build producer under out/2026-12-17/reel/ untouched.
+
+## phase 5 deck Reel re-sign: SPAWN 1 fact-checker
+- Build producer stopped at the voice gate (reel/handoff.md): line 1 now "$142.3 million" in digits; old signature in narration.json fact_check_superseded. Current lines sha_of = e071bc64f954db7640df82287745743ed4e31a1cf24168fccf5b974371793344; lint --film clean, 82 words.
+- Brief: out/2026-12-17/briefs/5-reel-resign-fact-checker-1.md; result out/2026-12-17/reel/sign2.json (sign.json kept). Checker may trim spoken length (A11 pace near 160) but never spells a number out.
+- Next runner: on signed_with_edits apply fixes (hook_options[0]/hook_stake with line 1), `reel_voice.py --lint narration.json --film`, recompute sha_of, write fact_check; then brief a NEW deck Reel build producer from brief step 1 (Gemini left 15 post / 57 run; spend booked under tag "reel").
+- automation_retro.md: voice gate digit mismatch, A11 digit count, Gemini spend under "reel" not the edition, failed takes not cached. copy_room/ untouched.

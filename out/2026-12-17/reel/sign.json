@@ -1,0 +1,41 @@
+{"agent": "fact-checker",
+ "edition": "2026-12-17",
+ "lane": "deck",
+ "verdict": "signed_with_edits",
+ "lines": [
+  {"n": 1, "claims": ["C49", "C47", "C48"], "ok": true,
+   "evidence": "To date, AEA has secured $64.2 million in non-federal cost share ... leaving a remaining non-federal cost-share requirement of $142.3 million. (Addendum 03, Answer 7, p.2; AEA Dec 1 release per C49 notes: 'remaining identified funding need of $142.3 million')",
+   "fix": null},
+  {"n": 2, "claims": ["C61", "C78"], "ok": true,
+   "evidence": "Alaska Energy Authority - Bulk Fuel Upgrades AP 2,000,000 ... Alaska Energy Authority - Round 19 Renewable Energy Project Grants (AS 42.45.045) [FY28Gov_capital_projects_by_dept_12-15-26]; Dec 15, 2026 - Governor's Proposed budget released. Line says only what that list carries, present tense, no permanent absence claimed.",
+   "fix": null},
+  {"n": 3, "claims": ["C51"], "ok": true,
+   "evidence": "AEA does not intend to defer procurement activities pending resolution of the entire project funding requirement. (Answer 8) ... AEA is aligning its funding strategy with critical procurement milestones, including securing submarine cable manufacturing capacity in 2027. (Answer 13). Attributed with 'says' and 'aims', so it stays an intention.",
+   "fix": null},
+  {"n": 4, "claims": ["C44", "C45"], "ok": false,
+   "evidence": "Prequalification (PQ) and Request for Information (RFI) Documents ... Responses remain due by December 22nd, 2:00 pm Alaska Time (Addendum 04); The cable supplier / installer is responsible for determining the means and methods of landfall (Addendum 03, Answer 3). The source never calls it a call for qualifications, and respondents are cable suppliers and installers, not only makers.",
+   "fix": "So cable suppliers face a December twenty second deadline to answer the authority's prequalification and request for information."},
+  {"n": 5, "claims": ["C50"], "ok": false,
+   "evidence": "actively evaluating these options, which include: Additional State capital appropriations; Federal loan and financing programs ...; Additional bond financing through AEA's existing bonding authority; and Other potential State financing mechanisms, including general obligation bonds. (Answer 7). 'Which include' is not a closed list, and the source says loan programs, not loans.",
+   "fix": "Now its options include more state money, federal loan programs, more authority bonds and general obligation bonds."}
+ ],
+ "copy_json_ok": false,
+ "copy_json_fix": {
+  "document_title": "CIPLink seeks cable suppliers with $142.3 million of its match unfunded",
+  "deck_summary_line": "AEA's cable prequalification for the Cook Inlet power link takes answers until December 22nd, while $142.3 million of its matching share is not yet secured and the December 15th capital list carries no line for it."
+ },
+ "notes": [
+  {"id": "f1", "rubric": "FACT", "where": "line 4",
+   "evidence": "Addendum 04: 'made part of the Prequalification (PQ) and Request for Information (RFI) Documents'; Addendum 03 Answer 3: 'The cable supplier / installer is responsible'",
+   "note": "the solicitation is a prequalification and RFI, not a call for qualifications, and it is addressed to cable suppliers and installers"},
+  {"id": "f2", "rubric": "FACT", "where": "line 5",
+   "evidence": "Answer 7: 'these options, which include' ... 'Federal loan and financing programs'",
+   "note": "the list is open ('include'), so 'the options it lists are' overstates it; 'federal loans' narrows 'loan and financing programs'"},
+  {"id": "f3", "rubric": "FACT", "where": "copy.json document_title",
+   "evidence": "Addendum 03 Answer 17: 'The data will be provided with the request for cable supply bids on or about April of 2027.'",
+   "note": "solicitation 27025 is a PQ/RFI; the cable bid request comes around April 2027, so 'out to bid' is wrong"},
+  {"id": "f4", "rubric": "FACT", "where": "copy.json deck_summary_line",
+   "evidence": "Answer 7: 'AEA has identified multiple viable funding and financing pathways ... and is actively evaluating these options'",
+   "note": "'has no source' contradicts the listed pathways; the $142.3 million is not yet secured, and 'out to cable makers' should name the prequalification"}
+ ]
+}
