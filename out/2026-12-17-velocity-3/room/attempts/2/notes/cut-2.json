@@ -1,0 +1,100 @@
+{
+ "stage": "cut",
+ "cut_round": 2,
+ "video": "out/velocity/2026-12-17-velocity-3/reel.mp4",
+ "sha256": "81dbb00eeb20be538e42a661deeee9b61ee2b60b273b1d4e7154c6b9759f1487",
+ "voice_only_sha256": null,
+ "voice_only": null,
+ "square_sha256": "d1f59db55de30cb711dfbf088ddadb5799727733db962ea31dbeb3394d30fb4d",
+ "square": "out/velocity/2026-12-17-velocity-3/reel_square.mp4",
+ "plan_sha": "3fa177df5546263eddbdfa18ca8603feb1b30dc35eb5ad2fef6d4bcd92ef6eb3",
+ "voice_sha": "6a7a6ffbb66518b2bd3f386d613668f73357c77e5cb4043474bfeb42563e0a82",
+ "total": 63,
+ "bar": 85,
+ "hard_fails": [
+  "A1",
+  "A9",
+  "T4",
+  "T5"
+ ],
+ "transcript_match": 0.914,
+ "fixes": [
+  {
+   "rule": "A1",
+   "problem": "judge hard fail A1: integrated -16.0 LUFS (reel.mp4.checks.json), outside playbook A1's -14 plus or minus 1. sound_check targets -17 to -15, so a mix at -15.0 LUFS clears both.",
+   "route": "remix",
+   "fix": "remix the sound (bed from frame 0, voice 18 LU over the music and at least 10 over it between the lines, -16 LUFS, real ending) and render again"
+  },
+  {
+   "rule": "A9",
+   "problem": "judge hard fail A9: scene_plan music.real_ending false, fade_s 1.88; the bed 'Night Owl' fades out under the hold instead of landing the track's real ending.",
+   "route": "remix",
+   "fix": "remix the sound (bed from frame 0, voice 18 LU over the music and at least 10 over it between the lines, -16 LUFS, real ending) and render again"
+  },
+  {
+   "rule": "T4",
+   "problem": "judge hard fail T4: Source footer runs y 1385 to 1480 on every frame (f0000.png), below the y 1248 line; the FROM OMB BUDGET RECORDS tag sits at y 158 to 200, above y 240; FIGURES IN THOUSANDS at y 225 to 275 (f0165.png, 5.5s); calendar text RELEASED starts at x 57 and FEB/17 runs to x 965 (f0675.png, 22.5s), outside x 120 to 900.",
+   "route": "retime",
+   "fix": "re-time the named shots, captions or effects to the word times and render again"
+  },
+  {
+   "rule": "T5",
+   "problem": "judge hard fail T5: Row text 'Salary Adjustments' / 'Alaska Care Adj.' is about 30 px (f0480.png 16s, f0390.png 13s), 'Change Record Detail' about 30 px (f0105.png 3.5s), the FY28 folder label about 28 px (f0675.png), all under 48 px; key numbers $45,958.1 (f0045.png) and $260.1 (f0285.png) are about 60 to 70 px, under the 90 px floor.",
+   "route": "retime",
+   "fix": "re-time the named shots, captions or effects to the word times and render again"
+  },
+  {
+   "rule": "hook_test",
+   "problem": "judge: no on Passes all four hook-test questions (Q4 fails: frame 0 (f0000.png) is a labelled bar chart with no number, face or motion; the figure only lands at 1.2s (f0045.png). Q2 fails: the first 3s (0.15 to 3.0s, 'Forty six million dollars pays Alaska's state IT office for servers') name a budget line but no stake for an Alaskan; who gains is not said until 'salaries' at 9.27s and the AI absence until 15.77s. Q1 and Q3 pass.)",
+   "route": "plan",
+   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
+  },
+  {
+   "rule": "links_but_therefore",
+   "problem": "judge: no on Every link BUT or THEREFORE (b4 to b5: l5 opens 'Then on February seventeenth' at 24.29s, an AND THEN link, though the plan labels b4 link_to_next THEREFORE.)",
+   "route": "beats",
+   "fix": "rebreak the story (round 1): five to eight beats linked by BUT or THEREFORE, then re-voice and replan"
+  },
+  {
+   "rule": "one_fact_per_sentence",
+   "problem": "judge: no on One new fact per sentence (l4 (17.54 to 23.59s) carries two facts joined by 'and' ('this plan isn't final' and 'lawmakers open the session ... January nineteenth'); l5 (24.29s) carries a date, a day count and an event.)",
+   "route": "beats",
+   "fix": "rebreak the story (round 1): five to eight beats linked by BUT or THEREFORE, then re-voice and replan"
+  },
+  {
+   "rule": "three_metaphors",
+   "problem": "judge: no on Key idea chose among three metaphors (plan key_idea_metaphors.chosen is 'all three, one per beat': no pick and no written reason for one; the sliver (s3) even pictures a different idea (small new money) than the absence.)",
+   "route": "beats",
+   "fix": "rebreak the story (round 1): five to eight beats linked by BUT or THEREFORE, then re-voice and replan"
+  },
+  {
+   "rule": "adds_beyond_words",
+   "problem": "judge: no on Every shot adds something beyond its words (s9 (24.43 to 26.8s): the planned DAY 30 OF SESSION label never renders; at 26.5s (f0795.png) the voice says 'the thirtieth day' over JAN 19 / FEB 17 with SESSION OPENS under Jan 19, and at 27.0s (f0810.png) the cut is already on the plain chart, so the shot only repeats 'February seventeenth'.)",
+   "route": "remix",
+   "fix": "remix the sound (bed from frame 0, voice 18 LU over the music and at least 10 over it between the lines, -16 LUFS, real ending) and render again"
+  },
+  {
+   "rule": "sound_off_ease",
+   "problem": "judge: no on Sound-off test passes with ease, not barely (Muted, the numbers need arithmetic: $45,958.1 THOUSAND at 1.2s (f0045.png) for 'forty six million', and SALARY $260.1 / ALASKACARE $31.0 at 9.5 to 10.5s (f0285.png, f0330.png) read as dollars, with IN THOUSANDS in small grey type 200 px above.)",
+   "route": "plan",
+   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
+  },
+  {
+   "rule": "verb_objective_obstacle",
+   "problem": "judge: no on Every appearance has verb, objective and obstacle that make sense together (s10 characters[0] (oit) verb 'waits beside its open AI row' is an idle; and its objective 'Fund the state's servers and licenses' is not opposed by its obstacle 'new money covers pay and health care, not new tools' (s1, s3, s10).)",
+   "route": "plan",
+   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
+  },
+  {
+   "rule": "downbeats_real_ending",
+   "problem": "judge: no on Music edits on downbeats and a real ending (music.real_ending false and fade_s 1.88: 'Night Owl' is a bed faded under the last 1.9s (29.6 to 31.5s), not the track's real ending (reel.json real_ending false).)",
+   "route": "remix",
+   "fix": "remix the sound (bed from frame 0, voice 18 LU over the music and at least 10 over it between the lines, -16 LUFS, real ending) and render again"
+  }
+ ],
+ "pass": false,
+ "review_round": 2,
+ "at": "2026-12-18T07:57:43Z",
+ "escalated_to": "beats",
+ "next": "beats"
+}

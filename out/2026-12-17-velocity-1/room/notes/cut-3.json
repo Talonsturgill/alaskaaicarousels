@@ -1,0 +1,115 @@
+{
+ "stage": "cut",
+ "cut_round": 3,
+ "video": "out/velocity/2026-12-17-velocity-1/reel.mp4",
+ "sha256": "f52dfba19d063e4b4db8c3b0cadc820b6bf45e2570c9ef3d0eda5eff9f8ab4c3",
+ "voice_only_sha256": null,
+ "voice_only": null,
+ "square_sha256": "656ac72b0fbf619b4e8a3c6d9bd0e4f367568d8a527a53eadeb1c6d71e61ed98",
+ "square": "out/velocity/2026-12-17-velocity-1/reel_square.mp4",
+ "plan_sha": "7949887045299a783c2830dd36233f133b347586a04d7e56322710c2f23f92de",
+ "voice_sha": "9b3b83e2c8b2f802c35b47eb4c1d7151076e254e78359f9156d65112a4f38889",
+ "total": 58,
+ "bar": 85,
+ "hard_fails": [
+  "S2",
+  "T4",
+  "T5"
+ ],
+ "transcript_match": 0.968,
+ "fixes": [
+  {
+   "rule": "S2",
+   "problem": "judge hard fail S2: Two AND THEN links in a row. 'Yet he pointed to a proposed five hundred million dollar data center' contrasts with nothing in the DNR line before it, and 'So he hopes public and industry voices converge' is not caused by the data center. The plan's BUT and THEREFORE labels are not borne out by the words.",
+   "route": "beats",
+   "fix": "rebreak the story (round 1): five to eight beats linked by BUT or THEREFORE, then re-voice and replan"
+  },
+  {
+   "rule": "T4",
+   "problem": "judge hard fail T4: SOURCE: JUNEAU INDEPENDENT sits at y about 160 to 195 and runs x 513 to 1025 on every frame (f0000.png), above y 240 and past x 900. The DATA CENTERS? card starts at x 22 (f0090.png, 3.0s). EXECUTIVE BRANCH runs to x 1070 (f0450.png, 15.0s). The JANUARY calendar runs to x 970 (f1020.png, 34.0s).",
+   "route": "retime",
+   "fix": "re-time the named shots, captions or effects to the word times and render again"
+  },
+  {
+   "rule": "T5",
+   "problem": "judge hard fail T5: The ILLUSTRATION tag is about 18 px on every frame (f0000.png). DATA CENTER RULES on the s5 page is about 14 px (f0330.png, 11.0s). NORTH SLOPE SHADING IS ILLUSTRATIVE is about 28 px of grey on navy (f0840.png, 28.0s). The payoff page heading is about 16 px and cropped to 'ATA CENTER RULE' (f1020.png, 34.0s). All are under 48 px.",
+   "route": "retime",
+   "fix": "re-time the named shots, captions or effects to the word times and render again"
+  },
+  {
+   "rule": "hook_test",
+   "problem": "judge: no on Passes all four hook-test questions (Q2 fails. The first 3s (0.15 to 3.0s, 'December 15th, Alaska's governor fielded data centers') open on a date and a press event, and nothing in words or picture says why an Alaskan should care: no money, power, land or jobs stake (f0000.png, f0060.png, f0090.png). Q1, Q3 and Q4 pass: frame 0 (f0000.png) shows the governor at a lectern before the columned house with the press, and the DATA CENTERS? card is up by 3.0s (f0090.png).)",
+   "route": "plan",
+   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
+  },
+  {
+   "rule": "hook_answered",
+   "problem": "judge: no on Question answered at the named second (hook_answered_at_s 8.53 is the plan's lbl-rules 'DATA CENTER RULES' heading, but at 8.5s (f0255.png) the s4 page still has no heading, and after the 8.67s cut it is a thumbnail in the map's corner with lettering about 14 px high (f0270.png, 9.0s). The voice answers ('interested in legislation') but the picture never does at the named second.)",
+   "route": "plan",
+   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
+  },
+  {
+   "rule": "links_but_therefore",
+   "problem": "judge: no on Every link BUT or THEREFORE (b4 to b5: l5 at 23.29s opens 'Yet he pointed to a proposed five hundred million dollar data center', which contrasts with nothing in l4 (a conversation with DNR). b5 to b6: l6 at 28.97s 'So he hopes public and industry voices converge' does not follow from the North Slope data center. Both are AND THEN links with a 'yet' and a 'so' pasted on, though the plan labels them BUT and THEREFORE.)",
+   "route": "beats",
+   "fix": "rebreak the story (round 1): five to eight beats linked by BUT or THEREFORE, then re-voice and replan"
+  },
+  {
+   "rule": "stake_line",
+   "problem": "judge: no on Stake line present (No line says who gains or loses. Plan stake.words is 'data' (s2, 2.61s). l1 to l6 report what he was asked and what he said, and no line names a cost, a bill, a place or a group of Alaskans affected.)",
+   "route": "beats",
+   "fix": "rebreak the story (round 1): five to eight beats linked by BUT or THEREFORE, then re-voice and replan"
+  },
+  {
+   "rule": "adds_beyond_words",
+   "problem": "judge: no on Every shot adds something beyond its words (s3 (4.59 to 6.63s): the PRESS badge reads JUNEAU INDEPENDENT while the voice says 'the Juneau Independent reported' and SOURCE: JUNEAU INDEPENDENT already sits above it (f0165.png), so the shot repeats the words. s9 (19.38 to 23.46s): the 'conversation' speech bubbles pop inside the framed mountain painting on the wall, and the two men face the camera, not each other (f0600.png, f0675.png), so the shot does not show a conversation.)",
+   "route": "remix",
+   "fix": "remix the sound (bed from frame 0, voice 18 LU over the music and at least 10 over it between the lines, -16 LUFS, real ending) and render again"
+  },
+  {
+   "rule": "one_signal_per_word",
+   "problem": "judge: no on One signal per key word (Around 'million' (25.78s): f0750.png (25.0s) is a bare map and f0780.png (26.0s) already has the price tag, the Juneau pin and the JUNEAU label all landed, plus the planned hit at 25.81s. That is several signals on one word.)",
+   "route": "plan",
+   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
+  },
+  {
+   "rule": "sound_off_ease",
+   "problem": "judge: no on Sound-off test passes with ease, not barely (Muted, a viewer gets 'governor, data center rules, TBD, $500 MILLION PROPOSED, JANUARY', but not who it affects. s9 reads as two men at a table under a painting (f0630.png), and nothing shows an Alaskan stake. It passes only barely, on the burned-in captions.)",
+   "route": "plan",
+   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
+  },
+  {
+   "rule": "verb_objective_obstacle",
+   "problem": "judge: no on Every appearance has verb, objective and obstacle that make sense together (s9 dnr obstacle 'No order is on the table yet', but the dashed executive order folder lies on the table between them (f0600.png, 20.0s). s13 governor verb 'lifts the page': the page covers his whole head from about 33s to the last frame (f1020.png, f1065.png), so the payoff character has no face.)",
+   "route": "plan",
+   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
+  },
+  {
+   "rule": "moving_holds_one_focal",
+   "problem": "judge: no on Moving holds, one focal motion at a time (s9: the governor is drawn navy on navy with his torso nearly invisible, his tie split in two with the tip floating below it, and his hands as loose circles (f0630.png 21.0s, f0675.png 22.5s). s13 payoff hold: he is headless behind the page (f1020.png, f1065.png). And three elements arrive together at 25.0 to 26.0s (f0750.png, f0780.png).)",
+   "route": "plan",
+   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
+  },
+  {
+   "rule": "length_l3",
+   "problem": "judge: no on Length within L3 (35.83s (reel.json seconds), over L3's 20 to 35s and the velocity 35s max.)",
+   "route": "plan",
+   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
+  }
+ ],
+ "pass": false,
+ "review_round": 3,
+ "at": "2026-12-18T08:16:52Z",
+ "released_at_cap": true,
+ "released": {
+  "video": "out/velocity/2026-12-17-velocity-1/reel.mp4",
+  "sha256": "f52dfba19d063e4b4db8c3b0cadc820b6bf45e2570c9ef3d0eda5eff9f8ab4c3",
+  "voice_only": null,
+  "voice_only_sha256": null,
+  "square": "out/velocity/2026-12-17-velocity-1/reel_square.mp4",
+  "square_sha256": "656ac72b0fbf619b4e8a3c6d9bd0e4f367568d8a527a53eadeb1c6d71e61ed98",
+  "total": 0,
+  "hard_fails": []
+ },
+ "next": "passed"
+}

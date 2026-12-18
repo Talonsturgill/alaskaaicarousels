@@ -1,5 +1,6 @@
 import React from 'react';
-import {FPS, H, W, resolveAt} from '../core';
+import {FPS, H, W} from '../core';
+import {V3_WORDS} from './V3Times';
 import type {Cam, FilmData, NShot} from '../core';
 import type {RScene} from '../World';
 
@@ -105,8 +106,13 @@ const Stamp: React.FC<{x: number; y: number; k: number; text: string; s?: number
 const V3Ledger: React.FC<Props> = ({film, shot, frame}) => {
   const anyFilm = film as unknown as {plan?: {length_s?: number}};
   const total = Math.round(((anyFilm.plan && anyFilm.plan.length_s) || 31.4) * FPS);
-  const at = (line: string, word: string, off = 0, occurrence?: number) =>
-    resolveAt(occurrence ? {line, word, occurrence, offset_s: off} : {line, word, offset_s: off}, film.timing);
+  // Keyed to the room's locked whisper word starts (V3Times.ts), not prep's estimate.
+  const at = (line: string, word: string, off = 0) => {
+    const want = word.toLowerCase().replace(/[^a-z0-9']/g, '');
+    const hit = (V3_WORDS[line] || []).find((x) => x[0] === want);
+    if (!hit) throw new Error(`V3Ledger: no word ${word} in ${line}`);
+    return Math.round((hit[1] + off) * FPS);
+  };
   const prog = (start: number, durS: number) => c01((frame - start) / (durS * FPS));
   const id = shot.shot_id;
   const local = frame - shot.from;
@@ -253,7 +259,7 @@ const V3Ledger: React.FC<Props> = ({film, shot, frame}) => {
     const k = inOut(c01((frame - start) / Math.max(1, arrive - start)));
     const rows = ['SALARY', 'ALASKACARE', 'SALARY', 'ALASKACARE', 'SALARY', 'ALASKACARE', 'SALARY', 'ALASKACARE'];
     const step = 120;
-    const off = lerp(0, rows.length * step, k);
+    const off = lerp(0, (rows.length + 1) * step, k);
     const nk = prog(ai, 0.25);
     body = (
       <g>
@@ -273,7 +279,8 @@ const V3Ledger: React.FC<Props> = ({film, shot, frame}) => {
               </g>
             );
           })}
-          <g transform={`translate(0 ${(1 - k) * 1000})`}>
+          <g transform={`translate(0 ${700 + rows.length * step - off + step - 700})`}>
+            <rect x={X0} y={625} width={X1 - X0} height={110} rx={10} fill={NAVY} />
             <AiRow y={625} frame={frame} total={total} pulse={0.6} zero={0} label={false} h={110} />
             <Txt x={X0 + 30} y={700} s={48} c={CORAL}>AI OR AUTOMATION</Txt>
           </g>
@@ -283,8 +290,8 @@ const V3Ledger: React.FC<Props> = ({film, shot, frame}) => {
     );
   } else if (id === 's8') {
     // Every number flies into the governor's proposed budget, landing on "sits".
-    const nu = at('l4', 'numbers', -0.2);
-    const fl = inOut(prog(nu, 0.75));
+    const nu = at('l4', 'numbers', -0.95);
+    const fl = prog(nu, 1.2);
     const nums = [
       {t: '$45,958.1K', c: GOLD},
       {t: '$260.1K', c: TEAL},
@@ -295,9 +302,9 @@ const V3Ledger: React.FC<Props> = ({film, shot, frame}) => {
       <g>
         {nums.map((n, i) => {
           const y0 = 370 + i * 120;
-          const kk = c01(fl * 1.3 - i * 0.1);
+          const kk = inOut(c01((fl - (3 - i) * 0.25) / 0.25));
           return (
-            <g key={n.t} transform={`translate(${lerp(0, 0, kk)} ${lerp(0, 820 - y0, kk)}) scale(1)`} opacity={1 - c01((kk - 0.75) * 4)}>
+            <g key={n.t} transform={`translate(0 ${lerp(0, 900 - y0, kk)})`} opacity={1 - c01((kk - 0.6) * 2.5)}>
               <Txt x={X0} y={y0} s={90} c={n.c} f={MONOF}>{n.t}</Txt>
             </g>
           );
@@ -317,13 +324,13 @@ const V3Ledger: React.FC<Props> = ({film, shot, frame}) => {
     body = (
       <g>
         <rect x={X0} y={280} width={X1 - X0} height={810} rx={16} fill={PAPER} />
-        <Txt x={CX} y={400} s={64} c={INK} a="middle">FY2028</Txt>
-        <Txt x={CX} y={500} s={64} c={INK} a="middle">GOVERNOR'S</Txt>
-        <Txt x={CX} y={640} s={100} c={INK} a="middle">PROPOSED</Txt>
-        <Txt x={CX} y={740} s={64} c={INK} a="middle">BUDGET</Txt>
-        <ellipse cx={CX} cy={606} rx={330} ry={95} fill="none" stroke={RED} strokeWidth={8}
-          strokeDasharray={L} strokeDashoffset={L * (1 - ring)} transform={`rotate(-3 ${CX} 606)`} />
-        <Stamp x={CX} y={940} k={fi} text="NOT FINAL" s={90} rot={-4} />
+        <Txt x={CX} y={390} s={64} c={INK} a="middle">FY2028</Txt>
+        <Txt x={CX} y={480} s={64} c={INK} a="middle">GOVERNOR'S</Txt>
+        <Txt x={CX} y={652} s={100} c={INK} a="middle">PROPOSED</Txt>
+        <Txt x={CX} y={800} s={64} c={INK} a="middle">BUDGET</Txt>
+        <ellipse cx={CX} cy={617} rx={330} ry={82} fill="none" stroke={RED} strokeWidth={8}
+          strokeDasharray={L} strokeDashoffset={L * (1 - ring)} transform={`rotate(-3 ${CX} 617)`} />
+        <Stamp x={CX} y={970} k={fi} text="NOT FINAL" s={84} rot={-4} />
       </g>
     );
     sc = lerp(1.0, 1.025, lk);
@@ -381,7 +388,7 @@ const V3Ledger: React.FC<Props> = ({film, shot, frame}) => {
     const bar = 1 - back * 0.96;
     body = (
       <g>
-        <g opacity={1 - back}>
+        <g opacity={1 - c01(back * 2.2)}>
           <g transform={`translate(0 ${(1 - tile) * -200})`} opacity={c01(tile * 2)}>
             <rect x={X0 + 90} y={270} width={X1 - X0 - 180} height={330} rx={16} fill={PAPER} />
             <rect x={X0 + 90} y={270} width={X1 - X0 - 180} height={80} rx={16} fill={RED} />
@@ -392,16 +399,16 @@ const V3Ledger: React.FC<Props> = ({film, shot, frame}) => {
             </g>
           </g>
         </g>
-        <g opacity={back}>
+        <g opacity={c01(back * 2.2 - 1.2)}>
           <Txt x={X0} y={330} s={64}>ALASKA STATE IT</Txt>
           <Txt x={X0} y={400} s={48} c={MUTED}>SERVERS AND LICENSES</Txt>
         </g>
-        <g transform={`translate(0 ${lerp(150, 0, back)})`}>
+        <g transform={`translate(0 ${lerp(190, 0, back)})`}>
           <Txt x={X0} y={540} s={100} c={GOLD} f={MONOF}>$45,958.1</Txt>
           <Txt x={X0} y={610} s={48} c={GOLD}>THOUSAND DOLLARS</Txt>
           <rect x={X0} y={650} width={(X1 - X0) * bar} height={56} rx={8} fill={GOLD} />
         </g>
-        <g transform={`translate(0 ${lerp(90, 0, back)})`}>
+        <g transform={`translate(0 ${lerp(120, 0, back)})`}>
           <AiRow y={880} frame={frame} total={total} pulse={0.5 + 0.5 * Math.sin(frame / 6)} />
         </g>
       </g>

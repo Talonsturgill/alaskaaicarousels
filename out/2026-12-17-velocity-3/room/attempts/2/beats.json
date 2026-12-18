@@ -1,0 +1,44 @@
+{
+ "payoff_frame": "The calendar lands on January 19th, the day Alaska lawmakers open the session that takes up the budget, with the empty AI row still open on the proposed budget beside it.",
+ "beats": [
+  {
+   "summary": "Nearly $46 million for the state IT office's servers and licenses line adds not one new dollar for AI in the FY2028 budget.",
+   "traces_to": [
+    "C06",
+    "C07",
+    "C13",
+    "C19"
+   ],
+   "link_to_next": "BUT"
+  },
+  {
+   "summary": "Every new dollar on that line goes to state worker salaries and AlaskaCare health coverage.",
+   "traces_to": [
+    "C13",
+    "C14"
+   ],
+   "link_to_next": "THEREFORE"
+  },
+  {
+   "summary": "Across all four parts of the state IT office, no FY2028 change record names AI or automation.",
+   "traces_to": [
+    "C12"
+   ],
+   "link_to_next": "BUT"
+  },
+  {
+   "summary": "Every one of these numbers sits in the governor's proposed budget, not a final one.",
+   "traces_to": [
+    "C01",
+    "C03"
+   ],
+   "link_to_next": "THEREFORE"
+  },
+  {
+   "summary": "Alaska lawmakers take up the plan when their session opens on January 19th.",
+   "traces_to": [
+    "C05"
+   ]
+  }
+ ]
+}

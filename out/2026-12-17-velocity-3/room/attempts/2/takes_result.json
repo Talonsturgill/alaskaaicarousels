@@ -1,0 +1,41 @@
+{
+ "ok": true,
+ "voice": "Sulafat",
+ "models": [
+  "gemini-3.1-flash-tts-preview"
+ ],
+ "seconds": 28.22,
+ "takes": [
+  {
+   "line": "Nearly forty six million dollars for Alaska state IT servers adds not one new dollar for AI.",
+   "file": "b795c3786f188dc366d7.wav",
+   "seconds": 6.48,
+   "model": "gemini-3.1-flash-tts-preview"
+  },
+  {
+   "line": "But every new dollar on that line goes to state worker salaries and their health care.",
+   "file": "3dec3bc43e490291f7a0.wav",
+   "seconds": 4.81,
+   "model": "gemini-3.1-flash-tts-preview"
+  },
+  {
+   "line": "So across all four parts of the state IT office, no new change names AI or automation.",
+   "file": "fde7885168adba85dbd5.wav",
+   "seconds": 6.26,
+   "model": "gemini-3.1-flash-tts-preview"
+  },
+  {
+   "line": "Still, every one of these numbers sits in the governor's proposed budget, not a final one.",
+   "file": "541ba2bf5c315a158a81.wav",
+   "seconds": 5.4,
+   "model": "gemini-3.1-flash-tts-preview"
+  },
+  {
+   "line": "So Alaska lawmakers take up the whole plan in the session that opens on January nineteenth.",
+   "file": "0f1d653389e5b0342190.wav",
+   "seconds": 5.27,
+   "model": "gemini-3.1-flash-tts-preview"
+  }
+ ],
+ "source": "deck_reel --measure takes in .tmp/reel-voice"
+}

@@ -4,12 +4,12 @@
  "edition": "2026-12-17-velocity-3",
  "lane": "velocity",
  "round": "plan",
- "attempt": 2,
+ "attempt": 3,
  "debate_round": 0,
  "cut_round": 0,
  "suspicious": false,
  "plan_sha": null,
- "voice_sha": "ecebdcb98892463d5eee2362ecbc5e13edc64dcaf7c63bb2eda894c36e7cad56",
+ "voice_sha": "1cc291ddc6ad16e4750239b39ed3e639e7b93abc1e7473bab3fe85cfa538d022",
  "plan_verdict": null,
  "final": {},
  "history": [
@@ -99,6 +99,29 @@
    "voice_sha": "ecebdcb98892463d5eee2362ecbc5e13edc64dcaf7c63bb2eda894c36e7cad56",
    "seconds": 29.94,
    "notes": []
+  },
+  {
+   "at": "2026-12-18T08:15:01Z",
+   "round": "plan",
+   "event": "archived",
+   "why": "revoice: Re-lock the same cached takes (no new Gemini take): the whisper word lock set each line's end_s at its last word, 0.16 to 0.42 s before the take ends, and video_kit prep refuses every line (line l1 runs 6.48s from 0.15s, past its end_s 6.29). Same takes, last word end set to the take's end.",
+   "to": "attempts/2"
+  },
+  {
+   "at": "2026-12-18T08:15:01Z",
+   "round": "voice",
+   "event": "revoiced",
+   "to": "voice",
+   "why": "Re-lock the same cached takes (no new Gemini take): the whisper word lock set each line's end_s at its last word, 0.16 to 0.42 s before the take ends, and video_kit prep refuses every line (line l1 runs 6.48s from 0.15s, past its end_s 6.29). Same takes, last word end set to the take's end.",
+   "revoices": 2
+  },
+  {
+   "at": "2026-12-18T08:15:02Z",
+   "round": "plan",
+   "event": "voice locked",
+   "voice_sha": "1cc291ddc6ad16e4750239b39ed3e639e7b93abc1e7473bab3fe85cfa538d022",
+   "seconds": 29.97,
+   "notes": []
   }
  ],
  "review_round": 2,
@@ -144,8 +167,9 @@
  "panel": "judge",
  "deadline_utc": "2026-12-18T10:16:04Z",
  "voice_lines": 5,
- "animatic_plan_sha": "3fa177df5546263eddbdfa18ca8603feb1b30dc35eb5ad2fef6d4bcd92ef6eb3",
+ "animatic_plan_sha": null,
  "panel_done": false,
  "best_plan_total": null,
- "revoices": 1
+ "revoices": 2,
+ "needs_replan": false
 }

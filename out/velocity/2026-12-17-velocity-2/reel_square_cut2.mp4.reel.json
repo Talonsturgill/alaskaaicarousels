@@ -1,0 +1,119 @@
+{
+  "path": "out/velocity/2026-12-17-velocity-2/reel_square.mp4",
+  "seconds": 35.8,
+  "width": 1080,
+  "height": 1080,
+  "film": "out/velocity/2026-12-17-velocity-2/build/reel_silent.mp4",
+  "slides": 0,
+  "starts": [
+    0.15,
+    6.67,
+    13.56,
+    18.07,
+    24.49,
+    29.87
+  ],
+  "audio": true,
+  "music": "Sankalpa Trailhead",
+  "track_id": "mylar_man_sankalpa_trailhead",
+  "music_log": "kept",
+  "credit": "Music \"Sankalpa Trailhead\" by Mylar Man (Internet Archive) / Licensed under CC BY 3.0, creativecommons.org/licenses/by/3.0 / Trimmed and mixed for this video",
+  "voice": "Sulafat via gemini-3.1-flash-tts-preview",
+  "narration_source": "out/velocity/2026-12-17-velocity-2/narration.json",
+  "narration": [
+    "Two hundred million dollars of Alaska state money, committed by AIDEA's board since October, the governor says.",
+    "But four days in, KTUU reports, AIDEA's Becky Windt Pearson is looking at how decisions were made.",
+    "So she told the station the agency is working with the Attorney General's Office on that review.",
+    "Which means the data center investments of AIDEA's Alaska Data Corporation subsidiary are under review.",
+    "Yet the review also takes in thirty square miles of state land in Houston.",
+    "So while it reviews, the agency has pledged to pause all discretionary action."
+  ],
+  "heard": [
+    "$200 million of Alaska State money, committed by ideas board since October, the governor says.",
+    "But four days in, KTUU reports, ADS Becky Wint Pearson is looking at how decisions were made.",
+    "So she told the station the agency is working with the Attorney General's Office on that review.",
+    "which means the data center investments of ideas Alaska Data Corporation subsidiary are under review.",
+    "Yet the review also takes in 30 square miles of state land in Houston.",
+    "So, while it reviews, the agency has pledged to pause all discretionary action."
+  ],
+  "voice_seconds": 32.43,
+  "voice_lufs": -15.8,
+  "music_under_voice_lufs": -33.8,
+  "music_in_pauses_lufs": -40.4,
+  "voice_over_music_db": 18.0,
+  "bed_offset_seconds": 102.6,
+  "real_ending": true,
+  "drop_at_s": null,
+  "duck_db": -6.6,
+  "pause_under_voice_db": 24.6,
+  "voiced": [
+    [
+      0.16,
+      6.32
+    ],
+    [
+      6.68,
+      13.2
+    ],
+    [
+      13.58,
+      17.7
+    ],
+    [
+      18.18,
+      24.12
+    ],
+    [
+      24.52,
+      29.06
+    ],
+    [
+      29.96,
+      34.42
+    ]
+  ],
+  "effects": 6,
+  "sound_check": "pass",
+  "motion_check": "pass",
+  "contact_sheet": "out/velocity/2026-12-17-velocity-2/reel.mp4.sheet.jpg",
+  "motion": {
+    "seconds_sampled": 36.0,
+    "samples": 72,
+    "mean_frame_change": 11.37,
+    "mean_change_after_pan_zoom": 11.98,
+    "cuts": 14,
+    "compositions": 13,
+    "composition_seconds": [
+      3.0,
+      4.0,
+      1.5,
+      3.5,
+      1.5,
+      1.5,
+      3.5,
+      4.0,
+      2.5,
+      1.5,
+      1.5,
+      2.0,
+      4.5
+    ],
+    "dominant_share": 0.125,
+    "live_motion_median": 0.073,
+    "live_motion_mean": 0.0837,
+    "black_seconds": 0.0,
+    "opening_first_frame_black": false,
+    "opening_first_second_motion": 0.1419,
+    "opening_live_motion_median": 0.0615
+  },
+  "sound": {
+    "integrated_lufs": -16.0,
+    "true_peak_dbtp": -2.0,
+    "first_second_lufs": -14.6,
+    "longest_silence_seconds": 0.0,
+    "bed_jump_db": -8.4,
+    "voice_over_music_db": 16.8
+  },
+  "lufs": -16.0,
+  "sha256": "8e54d0ff42a8eb4fe013b5acb79180b3e8396f711eaaabdf617d20db9c48cee9"
+}
