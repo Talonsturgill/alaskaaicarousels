@@ -110,6 +110,27 @@ def previous(plays: list[dict], lane: str, edition: str) -> str | None:
     return None
 
 
+# How many of the latest other posts' tracks a new post avoids. Renders don't always run in the order
+# the posts go out (a night may render velocity-3 before velocity-1), so avoiding only the single
+# previous play could still put one track on two neighbouring posts. Five covers a whole night
+# (three velocity posts, the deck and a one-off) in any render order.
+RECENT = 5
+
+
+def recent(plays: list[dict], lane: str, edition: str, n: int = RECENT) -> set:
+    """The tracks of the last n other posts, newest first, whatever lane they played in."""
+    seen_posts, tracks = [], set()
+    for p in reversed(plays):
+        post = (p.get("lane"), p.get("edition"))
+        if post == (lane, edition) or post in seen_posts:
+            continue
+        seen_posts.append(post)
+        tracks.add(p.get("track"))
+        if len(seen_posts) >= n:
+            break
+    return tracks
+
+
 def already(plays: list[dict], lane: str, edition: str) -> str | None:
     """The track this same post already used, so a re-render keeps its music."""
     for p in reversed(plays):
@@ -121,9 +142,11 @@ def already(plays: list[dict], lane: str, edition: str) -> str | None:
 def choose(library: list[dict], plays: list[dict], lane: str, edition: str) -> list[dict]:
     """Every allowed track for this post, best first.
 
-    The post's own earlier track comes first (a re-render). The last other post's track is never
-    offered. Fresh tracks come before fallbacks, then the longest-unplayed first (never played
-    beats everything), ties broken by a hash of the edition so lanes don't line up.
+    The post's own earlier track comes first (a re-render). No track of the last RECENT other posts
+    comes before a fresh track outside that window, so neighbouring posts never share one whatever
+    order they were rendered in. The very last other post's track is never offered at all. Fresh
+    tracks come before fallbacks, then the longest-unplayed first (never played beats everything),
+    ties broken by a hash of the edition so lanes don't line up.
     """
     last = previous(plays, lane, edition)
     mine = already(plays, lane, edition)
@@ -131,9 +154,11 @@ def choose(library: list[dict], plays: list[dict], lane: str, edition: str) -> l
     # A track that names its lanes plays only there, and comes first there (owner, December 18th,
     # 2026: the velocity lane plays its own curated Creative Commons tracks, "I want some bangers").
     pool = [t for t in library if t["id"] != last and (not t.get("lanes") or lane in t["lanes"])]
+    avoid = recent(plays, lane, edition) - {mine}
 
     def key(t: dict) -> tuple:
-        return (t["id"] != mine, lane not in (t.get("lanes") or []), bool(t.get("fallback")), seen.get(t["id"], -1),
+        return (t["id"] != mine, lane not in (t.get("lanes") or []), bool(t.get("fallback")), t["id"] in avoid,
+                seen.get(t["id"], -1),
                 hashlib.sha1(f"{edition}/{t['id']}".encode()).hexdigest())
     return sorted(pool, key=key)
 
@@ -184,6 +209,33 @@ def selftest() -> int:
             ps.append({"lane": lane, "edition": f"2026-12-{day:02d}", "track": pick})
             seq.append(pick)
     check(all(x != y for x, y in zip(seq, seq[1:])), "90 posts across three lanes, no track twice in a row")
+
+    # A real night: three velocity posts rendered in any order but posted 1, 2, 3, then the deck.
+    import random
+    vel = [{"id": f"v{i}", "lanes": ["velocity"]} for i in range(22)]
+    deck = [{"id": f"d{i}"} for i in range(14)] + [{"id": f"f{i}", "fallback": True} for i in range(4)]
+    rng, ps, posted = random.Random(7), [], []
+    for day in range(1, 61):
+        ed = f"2026-{1 + day // 31:02d}-{day % 31 + 1:02d}"
+        picks = {}
+        for n in rng.sample([1, 2, 3], 3):
+            e = f"{ed}-velocity-{n}"
+            picks[n] = choose(vel + deck, ps, "velocity", e)[0]["id"]
+            ps.append({"lane": "velocity", "edition": e, "track": picks[n]})
+        posted += [picks[1], picks[2], picks[3]]
+        d = choose(vel + deck, ps, "deck", ed)[0]["id"]
+        ps.append({"lane": "deck", "edition": ed, "track": d})
+        posted.append(d)
+    check(all(x != y for x, y in zip(posted, posted[1:])),
+          "60 nights rendered out of order: no two posts in posting order share a track")
+    check(all(len(set(posted[i:i + 4])) == 4 for i in range(0, len(posted), 4)),
+          "each night's three velocity posts and its deck use four different tracks")
+    check(not any(t.startswith("v") for t in posted[3::4]) and all(t.startswith("v") for i, t in enumerate(posted) if i % 4 != 3),
+          "velocity plays only its own tracks and the deck never plays them")
+    small = [{"id": "x"}, {"id": "y"}]
+    sp = [{"lane": "deck", "edition": "e1", "track": "x"}, {"lane": "deck", "edition": "e2", "track": "y"}]
+    check([t["id"] for t in choose(small, sp, "deck", "e3")] == ["x"],
+          "a lane smaller than the window still gets a track, never the last post's")
     check("old" not in seq, "fallbacks never play while fresh tracks are available")
 
     with tempfile.TemporaryDirectory() as d:

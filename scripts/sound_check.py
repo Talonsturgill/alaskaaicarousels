@@ -328,6 +328,10 @@ def check(path: Path, voice: Path | None = None, narration: Path | None = None,
     k = kweight(mix)
     p = power(k)
     t, mom = momentary(p)
+    # The loudest 3-second stretch (EBU short-term maximum). Recorded, not judged: it shows whether a
+    # mix at -14 integrated still has a hot passage that would feel louder than the feed.
+    _, short = momentary(p, win=3.0)
+    m["short_term_max_lufs"] = round(float(short.max()), 1)
     # Loudness and peak.
     i = meter["integrated_lufs"]
     if i is None or not LUFS_LOW <= i <= LUFS_HIGH:
