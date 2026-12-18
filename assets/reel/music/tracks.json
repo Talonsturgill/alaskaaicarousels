@@ -1,5 +1,5 @@
 {
-  "note": "Music for every Alaska AI Reel rendered by scripts/deck_reel.py (daily deck, agency story, weekly roundup, one-offs). Owner, December 5th, 2026: rotate fresh tracks and never use the same track on two posts in a row. Fresh tracks are downloaded at render time from incompetech.com, then from the archive.org mirror item abook-music-incompetech-cc-by-4.0-b, and refused unless the file is exactly size_bytes long (sizes read from that item's file list on December 5th, 2026), so a credit can never name one track while another plays. The four files kept in this folder (first 100 seconds, copied from the verified library in Talonsturgill/TexasAIDispatch) are fallbacks, used only when no fresh track downloads. scripts/music_log.py picks the longest-unplayed track that differs from the previous Reel. Every title here is reserved in Talonsturgill/alaska-ai-weekly config/music_reserved.json so the film never shares a track with a Reel; add a title there whenever one is added here. The licence requires the credit wherever the video is shown, so deck_reel.py renders it on the end card of every Reel.",
+  "note": "Music for every Alaska AI Reel rendered by scripts/deck_reel.py (daily deck, agency story, weekly roundup, one-offs). Owner, December 5th, 2026: rotate fresh tracks and never use the same track on two posts in a row. Fresh tracks are downloaded at render time from incompetech.com, then from the archive.org mirror item abook-music-incompetech-cc-by-4.0-b, and refused unless the file is exactly size_bytes long (sizes read from that item's file list on December 5th, 2026), so a credit can never name one track while another plays. The four files kept in this folder (first 100 seconds, copied from the verified library in Talonsturgill/TexasAIDispatch) are fallbacks, used only when no fresh track downloads. scripts/music_log.py picks the longest-unplayed track that differs from the previous Reel. Every title here is reserved in Talonsturgill/alaska-ai-weekly config/music_reserved.json so the film never shares a track with a Reel; add a title there whenever one is added here. The licence requires the credit wherever the video is shown, so deck_reel.py renders it on the end card of every Reel. Owner, December 18th, 2026: the velocity Reels play real Creative Commons tracks a 20-year-old would stop on (hip-hop, boom bap, trap, electro disco, EDM, lo-fi), never generated beats, credited on the end card. Those tracks carry lanes [\"velocity\"] and play only there; each is downloaded from its archive.org item and refused unless the file is exactly size_bytes long, and scripts/track_verify.py (CI workflow track-verify) checks each item's licence and file before it can merge.",
   "tracks": [
     {
       "id": "cool_hard_facts",
@@ -284,6 +284,336 @@
         "investigative"
       ],
       "fallback": true
+    },
+    {
+      "id": "bff_caught_in_the_beat",
+      "title": "Caught In The Beat",
+      "artist": "Broke For Free",
+      "source": "Free Music Archive",
+      "licence": "CC BY 3.0",
+      "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+      "url": "https://archive.org/download/Slam_Funk-7603/Broke_For_Free_-_04_-_Caught_In_The_Beat.mp3",
+      "archive_item": "Slam_Funk-7603",
+      "size_bytes": 10803543,
+      "lanes": [
+        "velocity"
+      ],
+      "genre": "hip-hop"
+    },
+    {
+      "id": "bff_hella",
+      "title": "Hella",
+      "artist": "Broke For Free",
+      "source": "Free Music Archive",
+      "licence": "CC BY 3.0",
+      "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+      "url": "https://archive.org/download/Slam_Funk-7603/Broke_For_Free_-_05_-_Hella.mp3",
+      "archive_item": "Slam_Funk-7603",
+      "size_bytes": 11037600,
+      "lanes": [
+        "velocity"
+      ],
+      "genre": "hip-hop"
+    },
+    {
+      "id": "bff_simple_hop",
+      "title": "Simple Hop",
+      "artist": "Broke For Free",
+      "source": "Free Music Archive",
+      "licence": "CC BY 3.0",
+      "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+      "url": "https://archive.org/download/Slam_Funk-7603/Broke_For_Free_-_11_-_Simple_Hop.mp3",
+      "archive_item": "Slam_Funk-7603",
+      "size_bytes": 12561061,
+      "lanes": [
+        "velocity"
+      ],
+      "genre": "boom bap"
+    },
+    {
+      "id": "kuromaru_k_for_kool",
+      "title": "K For Kool",
+      "artist": "Kuromaru",
+      "source": "auboutdufil.com",
+      "licence": "CC BY 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+      "url": "https://archive.org/download/kuromaru-k-for-kool/Kuromaru-KForKool.mp3",
+      "archive_item": "kuromaru-k-for-kool",
+      "size_bytes": 8059764,
+      "lanes": [
+        "velocity"
+      ],
+      "genre": "hip-hop"
+    },
+    {
+      "id": "aries_beats_chill_trap",
+      "title": "Chill Trap",
+      "artist": "Aries Beats",
+      "source": "auboutdufil.com",
+      "licence": "CC BY 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+      "url": "https://archive.org/download/ariesbeatschilltrap/Aries_Beats_-_Chill_Trap.mp3",
+      "archive_item": "ariesbeatschilltrap",
+      "size_bytes": 9731406,
+      "lanes": [
+        "velocity"
+      ],
+      "genre": "trap"
+    },
+    {
+      "id": "punch_deck_i_cant_stop",
+      "title": "I Can't Stop",
+      "artist": "Punch Deck",
+      "source": "Punch Deck",
+      "licence": "CC BY 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+      "url": "https://archive.org/download/punch-deck-icant-stop/PunchDeck-ICantStop.mp3",
+      "archive_item": "punch-deck-icant-stop",
+      "size_bytes": 10923473,
+      "lanes": [
+        "velocity"
+      ],
+      "genre": "electro disco"
+    },
+    {
+      "id": "punch_deck_walking_in",
+      "title": "Walking In Like You Own The Place",
+      "artist": "Punch Deck",
+      "source": "Punch Deck",
+      "licence": "CC BY 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+      "url": "https://archive.org/download/punch-deck-walking-in-like-you-own-the-place/PunchDeck-WalkingInLikeYouOwnThePlace.mp3",
+      "archive_item": "punch-deck-walking-in-like-you-own-the-place",
+      "size_bytes": 5497161,
+      "lanes": [
+        "velocity"
+      ],
+      "genre": "electro"
+    },
+    {
+      "id": "reatch_funk_city",
+      "title": "Funk City",
+      "artist": "Reatch",
+      "source": "auboutdufil.com",
+      "licence": "CC BY 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+      "url": "https://archive.org/download/reatch-funk-city/Reatch-FunkCity.mp3",
+      "archive_item": "reatch-funk-city",
+      "size_bytes": 11201350,
+      "lanes": [
+        "velocity"
+      ],
+      "genre": "disco funk"
+    },
+    {
+      "id": "daniel_matzinas_street_coffee",
+      "title": "Street Coffee",
+      "artist": "Daniel Matzinas",
+      "source": "auboutdufil.com",
+      "licence": "CC BY 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+      "url": "https://archive.org/download/daniel-matzinas-street-coffee/DanielMatzinas-StreetCoffee.mp3",
+      "archive_item": "daniel-matzinas-street-coffee",
+      "size_bytes": 10212749,
+      "lanes": [
+        "velocity"
+      ],
+      "genre": "soul hip-hop"
+    },
+    {
+      "id": "lfm_roller_fever",
+      "title": "Roller Fever",
+      "artist": "Loyalty Freak Music",
+      "source": "Free Music Archive",
+      "licence": "CC0 1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://archive.org/download/LoyaltyFreakMusic-ROLLERDISCODANCEDANCE/Loyalty%20Freak%20Music%20-%20ROLLER%20DISCO%20DANCE%20DANCE%20-%2001%20Roller%20Fever.mp3",
+      "archive_item": "LoyaltyFreakMusic-ROLLERDISCODANCEDANCE",
+      "size_bytes": 3503816,
+      "lanes": [
+        "velocity"
+      ],
+      "genre": "electro disco"
+    },
+    {
+      "id": "lfm_cant_stop_my_feet",
+      "title": "Can't Stop My Feet !",
+      "artist": "Loyalty Freak Music",
+      "source": "Free Music Archive",
+      "licence": "CC0 1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://archive.org/download/LoyaltyFreakMusic-ROLLERDISCODANCEDANCE/Loyalty%20Freak%20Music%20-%20ROLLER%20DISCO%20DANCE%20DANCE%20-%2004%20Can%27t%20Stop%20My%20Feet%20%21.mp3",
+      "archive_item": "LoyaltyFreakMusic-ROLLERDISCODANCEDANCE",
+      "size_bytes": 4813782,
+      "lanes": [
+        "velocity"
+      ],
+      "genre": "electro disco"
+    },
+    {
+      "id": "vexento_spark",
+      "title": "Spark",
+      "artist": "Vexento",
+      "source": "auboutdufil.com",
+      "licence": "CC BY 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+      "url": "https://archive.org/download/vexento-spark/Vexento-Spark.mp3",
+      "archive_item": "vexento-spark",
+      "size_bytes": 9725954,
+      "lanes": [
+        "velocity"
+      ],
+      "genre": "EDM"
+    },
+    {
+      "id": "creo_showdown",
+      "title": "Showdown",
+      "artist": "Creo",
+      "source": "Creo",
+      "licence": "CC BY 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+      "url": "https://archive.org/download/auboutdufil-archives/500/Creo-Showdown.mp3",
+      "archive_item": "auboutdufil-archives",
+      "size_bytes": 7995568,
+      "lanes": [
+        "velocity"
+      ],
+      "genre": "EDM"
+    },
+    {
+      "id": "romos_helios",
+      "title": "Helios",
+      "artist": "Romos",
+      "source": "auboutdufil.com",
+      "licence": "CC BY 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+      "url": "https://archive.org/download/romoshelios/Romos_-_Helios.mp3",
+      "archive_item": "romoshelios",
+      "size_bytes": 8966314,
+      "lanes": [
+        "velocity"
+      ],
+      "genre": "EDM"
+    },
+    {
+      "id": "wontolla_laser_pointer",
+      "title": "Laser Pointer",
+      "artist": "Wontolla",
+      "source": "auboutdufil.com",
+      "licence": "CC BY 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+      "url": "https://archive.org/download/wontolla-laser-pointer/Wontolla-LaserPointer.mp3",
+      "archive_item": "wontolla-laser-pointer",
+      "size_bytes": 11026939,
+      "lanes": [
+        "velocity"
+      ],
+      "genre": "EDM"
+    },
+    {
+      "id": "from_the_dust_soryntheria_vip",
+      "title": "Soryntheria VIP",
+      "artist": "From The Dust",
+      "source": "auboutdufil.com",
+      "licence": "CC BY 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+      "url": "https://archive.org/download/fromthedustsoryntheriavip/FromTheDust-SoryntheriaVIP.mp3",
+      "archive_item": "fromthedustsoryntheriavip",
+      "size_bytes": 13796886,
+      "lanes": [
+        "velocity"
+      ],
+      "genre": "EDM"
+    },
+    {
+      "id": "rexlambo_stay_with_me",
+      "title": "Stay With Me",
+      "artist": "Rexlambo",
+      "source": "auboutdufil.com",
+      "licence": "CC BY 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+      "url": "https://archive.org/download/rexlambo-stay-with-me/Rexlambo-StayWithMe.mp3",
+      "archive_item": "rexlambo-stay-with-me",
+      "size_bytes": 3700191,
+      "lanes": [
+        "velocity"
+      ],
+      "genre": "future bass"
+    },
+    {
+      "id": "lyvo_vice",
+      "title": "Vice",
+      "artist": "Lyvo",
+      "source": "Lyvo",
+      "licence": "CC BY 3.0",
+      "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+      "url": "https://archive.org/download/Lyvo-Chapter1/Lyvo%20-%20Chapter%201%20-%2005%20Vice.mp3",
+      "archive_item": "Lyvo-Chapter1",
+      "size_bytes": 5442048,
+      "lanes": [
+        "velocity"
+      ],
+      "genre": "EDM"
+    },
+    {
+      "id": "lyvo_unreal",
+      "title": "Unreal",
+      "artist": "Lyvo",
+      "source": "Lyvo",
+      "licence": "CC BY 3.0",
+      "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+      "url": "https://archive.org/download/Lyvo-Chapter1/Lyvo%20-%20Chapter%201%20-%2001%20Unreal.mp3",
+      "archive_item": "Lyvo-Chapter1",
+      "size_bytes": 4945408,
+      "lanes": [
+        "velocity"
+      ],
+      "genre": "EDM"
+    },
+    {
+      "id": "bff_night_owl",
+      "title": "Night Owl",
+      "artist": "Broke For Free",
+      "source": "Free Music Archive",
+      "licence": "CC BY 3.0",
+      "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+      "url": "https://archive.org/download/DirectionlessEP/Broke%20For%20Free%20-%20Directionless%20EP%20-%2001%20Night%20Owl.mp3",
+      "archive_item": "DirectionlessEP",
+      "size_bytes": 4203520,
+      "lanes": [
+        "velocity"
+      ],
+      "genre": "lo-fi hip-hop"
+    },
+    {
+      "id": "bff_my_always_mood",
+      "title": "My Always Mood",
+      "artist": "Broke For Free",
+      "source": "Free Music Archive",
+      "licence": "CC BY 3.0",
+      "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+      "url": "https://archive.org/download/DirectionlessEP/Broke%20For%20Free%20-%20Directionless%20EP%20-%2002%20My%20Always%20Mood.mp3",
+      "archive_item": "DirectionlessEP",
+      "size_bytes": 4599808,
+      "lanes": [
+        "velocity"
+      ],
+      "genre": "lo-fi hip-hop"
+    },
+    {
+      "id": "lofi_lion_tame_the_beast",
+      "title": "Tame The Beast",
+      "artist": "Lofi Lion",
+      "source": "auboutdufil.com",
+      "licence": "CC BY 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+      "url": "https://archive.org/download/lofi-lion-tame-the-beast/LofiLion-TameTheBeast.mp3",
+      "archive_item": "lofi-lion-tame-the-beast",
+      "size_bytes": 6963270,
+      "lanes": [
+        "velocity"
+      ],
+      "genre": "lo-fi hip-hop"
     }
   ]
 }

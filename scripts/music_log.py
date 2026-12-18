@@ -128,10 +128,12 @@ def choose(library: list[dict], plays: list[dict], lane: str, edition: str) -> l
     last = previous(plays, lane, edition)
     mine = already(plays, lane, edition)
     seen = {p.get("track"): i for i, p in enumerate(plays)}
-    pool = [t for t in library if t["id"] != last]
+    # A track that names its lanes plays only there, and comes first there (owner, December 18th,
+    # 2026: the velocity lane plays its own curated Creative Commons tracks, "I want some bangers").
+    pool = [t for t in library if t["id"] != last and (not t.get("lanes") or lane in t["lanes"])]
 
     def key(t: dict) -> tuple:
-        return (t["id"] != mine, bool(t.get("fallback")), seen.get(t["id"], -1),
+        return (t["id"] != mine, lane not in (t.get("lanes") or []), bool(t.get("fallback")), seen.get(t["id"], -1),
                 hashlib.sha1(f"{edition}/{t['id']}".encode()).hexdigest())
     return sorted(pool, key=key)
 
