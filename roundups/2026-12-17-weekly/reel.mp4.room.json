@@ -1,0 +1,41 @@
+{
+ "stage": "cut",
+ "cut_round": 1,
+ "video": "out/roundup/2026-12-17-weekly/reel/build/final.mp4",
+ "sha256": "9f3a4017304ba03640b2436b414d23b31e238a927f0ec8d30a5941f53aa43965",
+ "voice_only_sha256": null,
+ "voice_only": null,
+ "square_sha256": "8b90045d992173c4b8c06b4b6c89e0d5910d1ba32ace36ded1d784004b1c7813",
+ "square": "out/roundup/2026-12-17-weekly/reel/build/final_square.mp4",
+ "plan_sha": "1f75fc1b3982338bb4e553d32416caf7cc175ba3d7fd2b2f10f3950e3c0a4997",
+ "voice_sha": "de996e2ddd34af77279563f0555ef854851151929ff6d7467df24f41dea6bb05",
+ "total": 0,
+ "bar": 85,
+ "hard_fails": [],
+ "transcript_match": 0.958,
+ "fixes": [
+  {
+   "rule": "JUDGE",
+   "problem": "the video-judge has not scored this cut",
+   "route": "rerender",
+   "fix": "have video-judge score the cut from its contact sheet, sampled frames and transcript, then run cut again"
+  }
+ ],
+ "pass": false,
+ "review_round": 2,
+ "at": "2026-12-18T13:43:35Z",
+ "released_why": "review reached ten percent of the run's spend (owner, December 10th, 2026)",
+ "released_at_cap": true,
+ "released": {
+  "video": "out/roundup/2026-12-17-weekly/reel/build/final.mp4",
+  "sha256": "9f3a4017304ba03640b2436b414d23b31e238a927f0ec8d30a5941f53aa43965",
+  "voice_only": null,
+  "voice_only_sha256": null,
+  "square": "out/roundup/2026-12-17-weekly/reel/build/final_square.mp4",
+  "square_sha256": "8b90045d992173c4b8c06b4b6c89e0d5910d1ba32ace36ded1d784004b1c7813",
+  "total": 0,
+  "hard_fails": []
+ },
+ "next": "passed",
+ "state": "/home/user/alaskaaicarousels/out/2026-12-17-weekly/room/state.json"
+}
