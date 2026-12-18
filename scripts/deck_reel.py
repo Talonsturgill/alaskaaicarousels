@@ -40,8 +40,9 @@ What it does:
   voice in the pauses (owner, December 18th, 2026: "The music is so loud... it's like over the
   voice"), and 2 dB up for the end card. The voice stem is kept beside the render as
   <video>.voice.flac so the sound check at upload measures the voice over the music too. The voice runs through a high-pass at 80 Hz, a small
-  presence lift at 3 kHz and light compression. The sum is normalised in two passes to -14 LUFS
-  with the true peak under -1.5 dBTP.
+  presence lift at 3 kHz and light compression. The sum is normalised in two passes to -16 LUFS
+  (speech over music, the level the Texas Reels hold too, December 18th, 2026) with the true peak
+  under -1.5 dBTP.
 - SOUND CHECK AND MOTION CHECK. Every render is listened to by scripts/sound_check.py (with the
   voice stem) and watched by scripts/motion_check.py before it gets a reel.json; any failure exits
   non-zero, so it re-renders and never posts. The verdicts sit in <video>.checks.json. --voice-only-out writes the same video with the voice and no music, for any
@@ -94,7 +95,9 @@ DEFAULT_HOLD, DEFAULT_COVER = 6.0, 4.0
 NO_VOICE_EXIT = 3        # the Gemini voice failed: no Reel, the photos post instead
 TRANSITION = 0.4
 END_CARD = 3.2
-LUFS = -14.0
+LUFS = -14.0            # music alone (a preview with no voice)
+NARRATED_LUFS = -16.0   # every narrated Reel, velocity and deck (December 18th, 2026: speech over music
+                        # sits at -16, the level the Texas Reels hold, so both brands match in the feed)
 VOICE_LUFS = -16.0      # the voice stem before the final mix
 MUSIC_UNDER_LUFS = -31.0  # retired December 8th, 2026; the bed is set by VOICE_OVER_MUSIC_TARGET
 BED_LUFS = -24.0        # the bed before ducking, the level it comes back to in the pauses
@@ -600,7 +603,7 @@ def build_film(film: Path, out: Path, starts: list[float], track: dict, voice: l
         mux(mix)
         # AAC overshoots a -1.5 dBTP wav on sharp voice transients: by up to a dB on the video kit's
         # first sample, by 2.8 dB on a December 10th film. A plain gain trim that size drops the
-        # film under -16 LUFS and sound_check refuses it, so the transients are limited first
+        # film under -17 LUFS and sound_check refuses it, so the transients are limited first
         # (oversampled, so the limiter sees inter-sample peaks) and the level is kept. A gain trim
         # is the last resort only when limiting cannot bring the encode under the ceiling.
         peak = true_peak(out)
@@ -724,7 +727,7 @@ def narrated_mix(t: Path, bed: Path, voice: list[dict], starts: list[float], tot
                  reading: float, real_ending: bool = False, sfx: list[dict] | None = None) -> tuple[Path, dict]:
     """The voice laid on each slide or scene, the music under it from the first frame, ducked under
     the voice by a sidechain keyed on the voice and back up in the pauses and on the end card, the
-    sum normalised in two passes to -14 LUFS with the true peak under -1.5 dBTP (owner, December 8th,
+    sum normalised in two passes to -16 LUFS with the true peak under -1.5 dBTP (owner, December 8th,
     2026: "the music doesn't like really come in until the end, and like the voice is clashing with
     the music"). Writes voice_only.wav and voice.wav (the stem sound_check.py listens with) too.
     Returns (mix, levels)."""
@@ -782,8 +785,8 @@ def narrated_mix(t: Path, bed: Path, voice: list[dict], starts: list[float], tot
         run(["ffmpeg", "-y", "-v", "error", "-i", str(voice_wav), "-i", str(music_wav), "-filter_complex",
              "[0:a][1:a]amix=inputs=2:normalize=0:duration=first[x]", "-map", "[x]", "-c:a", "pcm_f32le", str(summed)])
     mix = t / "mix.wav"
-    loudnorm_2pass(summed, mix)
-    loudnorm_2pass(voice_wav, t / "voice_only.wav")
+    loudnorm_2pass(summed, mix, NARRATED_LUFS)
+    loudnorm_2pass(voice_wav, t / "voice_only.wav", NARRATED_LUFS)
     gap = round(level["voice_lufs"] - level["music_under_voice_lufs"], 1)
     level.update({"voice_over_music_db": gap, "bed_offset_seconds": skip, "real_ending": tail.endswith("d=0.12"),
                   "duck_db": (round(level["music_in_pauses_lufs"] - level["music_under_voice_lufs"], 1)
@@ -968,9 +971,9 @@ def selftest() -> int:
                    voice=clips, narration_source="test", voice_only_out=t / "reel_vo_only.mp4")
         results.append((nf["holds"][1] >= round(VO_LEAD + 7.5 + VO_TAIL, 1) - 0.05,
                         f"a slide holds long enough for its line ({nf['holds'][1]}s for a 7.5s line)"))
-        results.append((nf["voice_over_music_db"] >= MIN_VOICE_OVER_MUSIC and abs((nf["lufs"] or 0) - LUFS) < 2.5,
-                        f"the music sits {nf['voice_over_music_db']} dB under the voice and the mix lands near "
-                        f"{LUFS:.0f} LUFS ({nf['lufs']})"))
+        results.append((nf["voice_over_music_db"] >= MIN_VOICE_OVER_MUSIC and abs((nf["lufs"] or 0) - NARRATED_LUFS) < 1.0,
+                        f"the music sits {nf['voice_over_music_db']} dB under the voice and the narrated mix lands on "
+                        f"{NARRATED_LUFS:.0f} LUFS ({nf['lufs']})"))
         vo_only = probe(t / "reel_vo_only.mp4")
         results.append((abs(float(vo_only["format"]["duration"]) - nf["seconds"]) < 0.3
                         and any(x["codec_type"] == "audio" for x in vo_only["streams"]),
@@ -1099,7 +1102,8 @@ def selftest() -> int:
                         f"the LinkedIn square (y {SQUARE_Y} to {SQUARE_Y + SQUARE_H}) keeps its sound and holds the kit's tag from y {tag_top} "
                         f"and its captions to y {cap_bottom}"))
         results.append((cramped and (sq["width"], sq["height"]) == (1080, 1080) and ff["audio"] and abs(ff["seconds"] - 9.0) < 0.3
-                        and ff["voice_over_music_db"] >= MIN_VOICE_OVER_MUSIC and ff["voice"].startswith("Sulafat"),
+                        and ff["voice_over_music_db"] >= MIN_VOICE_OVER_MUSIC and ff["voice"].startswith("Sulafat")
+                        and ff["lufs"] is not None and abs(ff["lufs"] - NARRATED_LUFS) < 1.0,
                         f"--film voices an illustrated film at its scene starts and refuses a line that won't fit ({ff['lufs']} LUFS)"))
     for ok, line in results:
         print(f"  {'ok' if ok else 'FAIL'}   {line}")

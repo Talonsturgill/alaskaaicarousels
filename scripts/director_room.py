@@ -276,7 +276,7 @@ FIXES = {
     "voice": "rewrite and re-voice the line (round 2), relock the word times, then replan its shots",
     "plan": "replan the named shots (round 3) against their words, then animatic and the room again",
     "retime": "re-time the named shots, captions or effects to the word times and render again",
-    "remix": "remix the sound (bed from frame 0, voice 18 LU over the music and at least 10 over it between the lines, -14 LUFS, real ending) and render again",
+    "remix": "remix the sound (bed from frame 0, voice 18 LU over the music and at least 10 over it between the lines, -16 LUFS, real ending) and render again",
     "rerender": "render the approved plan again",
 }
 

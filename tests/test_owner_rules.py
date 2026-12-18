@@ -115,6 +115,9 @@ def setUpModule():
         subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(TMP / pic), "-i", str(TMP / "good.wav"),
                         "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-shortest",
                         str(TMP / f"{name}.mp4")], check=True)
+        # A narrated render always ships with its voice stem beside it (deck_reel.keep_stem).
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(TMP / "good_voice.wav"),
+                        str(TMP / f"{name}.mp4") + sound_check.STEM_SUFFIX], check=True)
         MEDIA[name] = TMP / f"{name}.mp4"
     MEDIA["still_push"] = TMP / "still_push.mp4"
     MEDIA["slides"] = TMP / "slides.mp4"
@@ -130,6 +133,9 @@ def fresh_copy(name: str) -> Path:
     d = Path(tempfile.mkdtemp(dir=TMP))
     out = d / MEDIA[name].name
     shutil.copy(MEDIA[name], out)
+    stem = Path(str(MEDIA[name]) + sound_check.STEM_SUFFIX)
+    if stem.is_file():
+        shutil.copy(stem, Path(str(out) + sound_check.STEM_SUFFIX))
     return out
 
 
