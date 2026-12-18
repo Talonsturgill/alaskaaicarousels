@@ -1,0 +1,58 @@
+{
+  "agent": "fact-checker",
+  "edition": "2026-12-17-velocity-2",
+  "judged": "/home/user/velocity-worktree/out/velocity/2026-12-17-velocity-2/narration_proposed.json",
+  "supersedes_lines_of": "sign.json",
+  "verdict": "signed",
+  "lines": [
+    {
+      "n": 1,
+      "claims": ["C12", "C11"],
+      "ok": true,
+      "evidence": "In a written statement, JKT said AIDEA's board has made $200 million in financial commitments since October. (C12) / The new governor Jonathan Kreiss-Tomkins (C11). 'The governor' is the sitting governor, the one who issued the statement. No other governor is named anywhere in the narration, so the referent is unambiguous. hook_who 'Alaska' and hook_stake 'state money' sit in the first nine words.",
+      "fix": null
+    },
+    {
+      "n": 2,
+      "claims": ["C01", "C02"],
+      "ok": true,
+      "evidence": "Four days on the job and the new boss at Alaska Industrial Development and Export Authority (C01, attributed to KTUU as sign.json required) / look at how decisions were made (C02). Identical to the line sign.json signed.",
+      "fix": null
+    },
+    {
+      "n": 3,
+      "claims": ["C02"],
+      "ok": true,
+      "evidence": "working with the Attorney General's Office to ensure that we do look at how decisions were made (C02). 'The agency' replaces 'AIDEA'. The only agency named so far is AIDEA, in line 2's 'AIDEA's Becky Windt Pearson', so a listener resolves it to AIDEA. 'The station' still points to KTUU in line 2.",
+      "fix": null
+    },
+    {
+      "n": 4,
+      "claims": ["C03"],
+      "ok": true,
+      "evidence": "the data center investments that were part of that Alaska Data Corporation subsidiary (C03). Identical to the line sign.json signed.",
+      "fix": null
+    },
+    {
+      "n": 5,
+      "claims": ["C05"],
+      "ok": true,
+      "evidence": "a 30-square-mile parcel of state land in the city of Houston (C05). Dropping 'the city of' changes neither the place nor the figure. 'State land' in an Alaska narration keeps it as the Alaska community. No data center link is asserted, so the killed claim stays out.",
+      "fix": null
+    },
+    {
+      "n": 6,
+      "claims": ["C15"],
+      "ok": true,
+      "evidence": "AIDEA will pause all discretionary agency action while it reviews recent actions and approvals (C15). 'The agency' = AIDEA (lines 2 and 3). It is still a pledge ('has pledged to pause'), not a completed pause.",
+      "fix": null
+    }
+  ],
+  "copy_json_ok": null,
+  "notes": [],
+  "advisories": [
+    "Not a FACT issue. narration_proposed.json still says 'AIDEA' in lines 1, 2 and 4 and still spells out numbers (Two hundred million, four, thirty), so the reword doesn't remove every token the brief says the voice gate's transcription can't match. Any further reword needs a fresh sign. Line 1 and line 4 must keep a named AIDEA or an equally clear referent, because line 1 is the first mention.",
+    "Hash. The narration files weren't edited, as instructed. The runner must compute lines_sha256 (scene_plan.sha_of) over these six lines exactly as they stand in narration_proposed.json. The hash in the 4.6 brief is for the old lines and is wrong for these.",
+    "No source was refetched. The verbatim text in claims.json settles every line."
+  ]
+}

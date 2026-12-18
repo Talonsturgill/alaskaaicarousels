@@ -1,0 +1,85 @@
+{
+ "producer": "velocity-producer",
+ "proposition": "Asked on December 15th about data centers and AI in Alaska, the governor said he is very interested in legislation regulating data center development, its source still to be determined, and he hopes public and industry voices converge in the session that opens January 19th.",
+ "viewer": "Alaskans on the North Slope and across the state whose land, power and local say in data center projects would be shaped by a state data center law.",
+ "payoff_frame": "A calendar turning to January 19th, the session opening, where he hopes public and industry participation converge (C12, C01).",
+ "mandatories": [
+  "Attribute every governor statement to the Juneau Independent's report of the December 15th press conference (C04)",
+  "AI only as the reporter's question (C05); data centers on screen, never AI data centers",
+  "$500 million only as his reference to a proposed North Slope data center (C10)",
+  "Never a law on where and how data centers get built; never that he proposed regulating AI",
+  "No AIDEA, no budget, no OIT (owned by velocity-2 and velocity-3)"
+ ],
+ "target_runtime_s": 34,
+ "claims": [
+  {
+   "id": "C04",
+   "text": "Gov. Jonathan Kreiss-Tomkins took questions from reporters at a press conference at the Governor's House on Tuesday, December 15th, before the holiday open house.",
+   "source_url": "https://www.juneauindependent.com/post/governor-explores-priorities-after-revealing-budget-and-before-hosting-holiday-open-house",
+   "quote": "Gov. Jonathan Kreiss-Tomkins takes questions from media before opening the Governor's House to the public on Tuesday, Dec. 15, 2026."
+  },
+  {
+   "id": "C05",
+   "text": "At the press conference Kreiss-Tomkins was asked about his stance on data centers and AI in Alaska.",
+   "source_url": "https://www.juneauindependent.com/post/governor-explores-priorities-after-revealing-budget-and-before-hosting-holiday-open-house",
+   "quote": "Kreiss-Tomkins was also asked about his stance on data centers and AI in Alaska."
+  },
+  {
+   "id": "C07",
+   "text": "Kreiss-Tomkins said he is very interested in legislation regulating data center development in Alaska, with the source of that legislation, the Legislature or the administration, still to be determined.",
+   "source_url": "https://www.juneauindependent.com/post/governor-explores-priorities-after-revealing-budget-and-before-hosting-holiday-open-house",
+   "quote": "I'm very interested in there being legislation around regulation of data center development in Alaska, and whether that comes from the Legislature, the administration, TBD"
+  },
+  {
+   "id": "C09",
+   "text": "Asked whether he would consider an executive order in the meantime, Kreiss-Tomkins said there would have to be a conversation with the Department of Natural Resources.",
+   "source_url": "https://www.juneauindependent.com/post/governor-explores-priorities-after-revealing-budget-and-before-hosting-holiday-open-house",
+   "quote": "have to be a conversation with the Department of Natural Resources"
+  },
+  {
+   "id": "C10",
+   "text": "Kreiss-Tomkins referenced a proposed $500 million data center on the North Slope.",
+   "source_url": "https://www.juneauindependent.com/post/governor-explores-priorities-after-revealing-budget-and-before-hosting-holiday-open-house",
+   "quote": "referenced a proposed $500 million data center on the North Slope."
+  },
+  {
+   "id": "C11",
+   "text": "Kreiss-Tomkins said the additional time for reconsideration of a North Slope proposal speaks to the interest in the public having an opportunity to participate in the process.",
+   "source_url": "https://www.juneauindependent.com/post/governor-explores-priorities-after-revealing-budget-and-before-hosting-holiday-open-house",
+   "quote": "I think the additional time for reconsideration of a proposal on the North Slope sort of speaks to the interest of there being an opportunity for the public to participate in the process"
+  },
+  {
+   "id": "C12",
+   "text": "Kreiss-Tomkins said he hopes public and industry participation on data center regulation can converge in the legislative session.",
+   "source_url": "https://www.juneauindependent.com/post/governor-explores-priorities-after-revealing-budget-and-before-hosting-holiday-open-house",
+   "quote": "so I hope that can all converge in the legislative session."
+  },
+  {
+   "id": "C01",
+   "text": "The Alaska Legislature's 2027 session opens on January 19th, according to the state Office of Management and Budget timeline.",
+   "source_url": "https://omb.alaska.gov/fiscal-year-2028-proposed-budget/",
+   "quote": "Jan 19, 2027 \u2013 First day of session"
+  },
+  {
+   "id": "C02",
+   "text": "The statutory end of the 2027 legislative session is April 18th, the 90th day, according to the OMB timeline.",
+   "source_url": "https://omb.alaska.gov/fiscal-year-2028-proposed-budget/",
+   "quote": "April 18, 2027 \u2013 90th day of session, statutory end of session"
+  }
+ ],
+ "fact_check": {
+  "by": "fact-checker",
+  "signed": [
+   "C04",
+   "C05",
+   "C07",
+   "C09",
+   "C10",
+   "C11",
+   "C12",
+   "C01",
+   "C02"
+  ],
+  "open_flags": []
+ }
+}

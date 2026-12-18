@@ -1,0 +1,50 @@
+{
+ "payoff_frame": "A calendar turning to January 19th, the session opening, where he hopes public and industry participation converge (C12, C01).",
+ "beats": [
+  {
+   "summary": "On December 15th reporters asked the governor about data centers and AI in Alaska, the Juneau Independent reported.",
+   "traces_to": [
+    "C04",
+    "C05"
+   ],
+   "link_to_next": "THEREFORE"
+  },
+  {
+   "summary": "He said he is very interested in legislation regulating data center development in Alaska.",
+   "traces_to": [
+    "C07"
+   ],
+   "link_to_next": "BUT"
+  },
+  {
+   "summary": "Whether that legislation comes from the Legislature or his administration is still to be determined.",
+   "traces_to": [
+    "C07"
+   ],
+   "link_to_next": "THEREFORE"
+  },
+  {
+   "summary": "An executive order in the meantime would need a conversation with the Department of Natural Resources, he said.",
+   "traces_to": [
+    "C09"
+   ],
+   "link_to_next": "BUT"
+  },
+  {
+   "summary": "He pointed to a proposed five hundred million dollar data center on the North Slope.",
+   "traces_to": [
+    "C10",
+    "C11"
+   ],
+   "link_to_next": "THEREFORE"
+  },
+  {
+   "summary": "He hopes public and industry participation converge in the legislative session that opens January 19th.",
+   "traces_to": [
+    "C12",
+    "C01",
+    "C02"
+   ]
+  }
+ ]
+}
