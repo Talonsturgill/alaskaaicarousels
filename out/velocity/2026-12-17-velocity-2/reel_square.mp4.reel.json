@@ -3,7 +3,7 @@
   "seconds": 35.8,
   "width": 1080,
   "height": 1080,
-  "film": "out/velocity/2026-12-17-velocity-2/build/reel_silent.mp4",
+  "film": "out/velocity/2026-12-17-velocity-2/build/reel_fix_silent.mp4",
   "slides": 0,
   "starts": [
     0.15,
@@ -79,10 +79,10 @@
   "motion": {
     "seconds_sampled": 36.0,
     "samples": 72,
-    "mean_frame_change": 11.37,
-    "mean_change_after_pan_zoom": 11.98,
-    "cuts": 14,
-    "compositions": 13,
+    "mean_frame_change": 10.36,
+    "mean_change_after_pan_zoom": 11.34,
+    "cuts": 13,
+    "compositions": 14,
     "composition_seconds": [
       3.0,
       4.0,
@@ -94,17 +94,18 @@
       4.0,
       2.5,
       1.5,
-      1.5,
       2.0,
+      1.5,
+      1.5,
       4.5
     ],
     "dominant_share": 0.125,
-    "live_motion_median": 0.073,
-    "live_motion_mean": 0.0837,
+    "live_motion_median": 0.0626,
+    "live_motion_mean": 0.0823,
     "black_seconds": 0.0,
     "opening_first_frame_black": false,
-    "opening_first_second_motion": 0.1419,
-    "opening_live_motion_median": 0.0615
+    "opening_first_second_motion": 0.1355,
+    "opening_live_motion_median": 0.0581
   },
   "sound": {
     "integrated_lufs": -16.0,
@@ -115,5 +116,5 @@
     "voice_over_music_db": 16.8
   },
   "lufs": -16.0,
-  "sha256": "8e54d0ff42a8eb4fe013b5acb79180b3e8396f711eaaabdf617d20db9c48cee9"
+  "sha256": "1e596091ab52e8b0befb708241bc9b3c8eda7a6f37a010773e320ac7bd674851"
 }

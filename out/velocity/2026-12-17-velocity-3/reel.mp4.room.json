@@ -1,6 +1,6 @@
 {
  "stage": "cut",
- "cut_round": 1,
+ "cut_round": 2,
  "video": "out/velocity/2026-12-17-velocity-3/reel.mp4",
  "sha256": "8172ac03b8e5f70e74fb026e09a047ce61719950990d074c321a838a43f0ada9",
  "voice_only_sha256": null,
@@ -9,21 +9,30 @@
  "square": "out/velocity/2026-12-17-velocity-3/reel_square.mp4",
  "plan_sha": "b2750b049d3432a2b9ae50874438d8321cf59ade8adcc59c7dd6f7bf12b75fcc",
  "voice_sha": "1cc291ddc6ad16e4750239b39ed3e639e7b93abc1e7473bab3fe85cfa538d022",
- "total": 0,
+ "total": 89,
  "bar": 85,
- "hard_fails": [],
+ "hard_fails": [
+  "T4",
+  "T5"
+ ],
  "transcript_match": 0.927,
  "fixes": [
   {
-   "rule": "JUDGE",
-   "problem": "the video-judge has not scored this cut",
-   "route": "rerender",
-   "fix": "have video-judge score the cut from its contact sheet, sampled frames and transcript, then run cut again"
+   "rule": "T4",
+   "problem": "judge hard fail T4: The first change record card is dealt in from the right with its text running to the frame edge: 'SERVERS AND' and 'PAY, HEALTH C' run from x 740 to x 1080 and are cut off by the frame, outside x 120 to 900. Deal the cards in from inside the safe box or hold their text until they settle.",
+   "route": "retime",
+   "fix": "re-time the named shots, captions or effects to the word times and render again"
+  },
+  {
+   "rule": "T5",
+   "problem": "judge hard fail T5: Contrast under 4.5 to 1 on the cream (about rgb 242,234,216) cards, read from the rendered colors in the full frames: the mid grey 'PAY, HEALTH CARE' on all four cards (about rgb 125,128,135, near 3.4 to 1, f0390.png), the coral 'AI OR AUTOMATION' and 'NONE' inside THE WHOLE PLAN (about rgb 205,95,75, near 3.3 to 1, f0810.png), the teal 'SALARY PAY' and 'ALASKACARE HEALTH' there (near 3.9 to 1, f0810.png) and red 'RELEASED DECEMBER 15TH' (near 3.9 to 1, f0090.png). Sizes now clear 48 px and key numbers 90 px (f0000.png, f0330.png).",
+   "route": "retime",
+   "fix": "re-time the named shots, captions or effects to the word times and render again"
   }
  ],
  "pass": false,
- "review_round": 3,
- "at": "2026-12-18T08:21:40Z",
+ "review_round": 4,
+ "at": "2026-12-18T08:29:53Z",
  "released_at_cap": true,
  "released": {
   "video": "out/velocity/2026-12-17-velocity-3/reel.mp4",

@@ -212,16 +212,16 @@ const V2Film: React.FC<Props> = ({film, shot, frame}) => {
         {id === 's14' ? (
           <g>
             <defs>
-              <clipPath id="v2band"><rect x={150} y={660} width={780} height={180} /></clipPath>
+              <clipPath id="v2band"><rect x={150} y={706} width={780} height={200} /></clipPath>
             </defs>
-            <g transform={`translate(540 750) rotate(-4) scale(${lerp(1.25, 1, band)}) translate(-540 -750)`} opacity={band}>
-              <rect x={150} y={660} width={780} height={180} fill="#000" opacity={0.3} transform="translate(8 10)" />
-              <rect x={150} y={660} width={780} height={180} fill={RED} />
+            <g transform={`translate(540 806) rotate(-1) scale(${lerp(1.25, 1, band)}) translate(-540 -806)`} opacity={band}>
+              <rect x={150} y={706} width={780} height={200} fill="#000" opacity={0.3} transform="translate(8 10)" />
+              <rect x={150} y={706} width={780} height={200} fill={RED} />
               <g clipPath="url(#v2band)">
-                <rect x={lerp(-120, 1000, sheen)} y={600} width={90} height={300} fill="#ffffff" opacity={0.16} transform={`skewX(-20)`} />
+                <rect x={lerp(-120, 1000, sheen)} y={650} width={90} height={320} fill="#ffffff" opacity={0.16} transform={`skewX(-20)`} />
               </g>
-              <text x={540} y={748} textAnchor="middle" fontFamily={SANS} fontWeight={900} fontSize={76} letterSpacing={3} fill={PAPER}>PAUSED</text>
-              <MT x={540} y={812} text="ALL DISCRETIONARY ACTION" fill={PAPER} anchor="middle" />
+              <text x={540} y={804} textAnchor="middle" fontFamily={SANS} fontWeight={900} fontSize={76} letterSpacing={3} fill={PAPER}>PAUSED</text>
+              <MT x={540} y={870} text="ALL DISCRETIONARY ACTION" fill={PAPER} anchor="middle" />
             </g>
             <g opacity={k(fP + sec(0.5), 0.35)}>
               <rect x={540 - 230} y={1010} width={460} height={72} rx={8} fill="#000000" opacity={0.45} />
@@ -248,7 +248,7 @@ const V2Film: React.FC<Props> = ({film, shot, frame}) => {
         {['OCT', 'NOV', 'DEC'].map((m, i) => (
           <g key={m}>
             <line x1={x0 + i * 260} x2={x0 + i * 260} y1={560} y2={760} stroke={INK} strokeOpacity={0.35} strokeWidth={3} />
-            <MT x={x0 + i * 260 + 14} y={815} text={m} size={52} o={k(fO + i * 4, 0.2)} />
+            <MT x={x0 + i * 260 + 14} y={815} text={m} size={52} />
           </g>
         ))}
         <rect x={x0} y={620} width={(x1 - x0) * bar} height={96} rx={6} fill={GOLD} />
@@ -297,7 +297,7 @@ const V2Film: React.FC<Props> = ({film, shot, frame}) => {
     // between rows, so it never cuts a letter) and magnifies that row; her hand grips its handle from
     // the cut on (E1). s4 reads the full list; s13 comes back to the rows still being checked.
     const s4 = id === 's4';
-    const c = s4 ? camOf(1.0, 1.05, 0, 0, 0, -10) : camOf(1.0, 1.04, 0, 0, -30, -40);
+    const c = s4 ? camOf(1.0, 1.05, 0, 0, 0, -10) : camOf(1.0, 1.04, 0, 0, 0, 10);
     const rows = ['DATA CENTER INVESTMENTS', 'HOUSTON LAND TRANSFER', 'SEISMIC PROGRAM', 'FIBER DECISIONS', 'GAINS AND LOSSES'];
     const rowY = (i: number) => 520 + i * 90;
     const rowC = (i: number) => rowY(i) - 17;
@@ -321,7 +321,7 @@ const V2Film: React.FC<Props> = ({film, shot, frame}) => {
         ))}
       </g>
     );
-    const BX0 = 128, BX1 = 892, cxm = 500, mag = 1.12;
+    const BX0 = 128, BX1 = 892, cxm = 500, mag = 1.08;
     const hx = BX1, hy = yc;
     const ang = 68;
     const rad = (ang * Math.PI) / 180;
@@ -362,6 +362,7 @@ const V2Film: React.FC<Props> = ({film, shot, frame}) => {
         </g>
         <rect x={BX0} y={yc - 40} width={BX1 - BX0} height={80} rx={10} fill="none" stroke="#56616b" strokeWidth={4} />
         <g transform={`translate(${hx} ${hy}) rotate(${ang})`}>
+          <rect x={-14} y={-16} width={30} height={32} rx={5} fill="#56616b" />
           <Grip />
         </g>
       </g>
@@ -427,18 +428,18 @@ const V2Film: React.FC<Props> = ({film, shot, frame}) => {
         <Table />
         <Folder x={150} y={470} w={420} h={420} />
         <g transform={`translate(${(1 - d) * 400} ${(1 - d) * -500}) rotate(${(1 - d) * 18} 760 650)`} opacity={clamp01(d * 4)}>
-          <Folder x={380} y={530} w={520} h={420} label="ATTORNEY" color={NAVY} dark="#1a2f4f" ink={PAPER} sub="GENERAL'S OFFICE" />
+          <Folder x={380} y={650} w={520} h={360} label="ATTORNEY" color={NAVY} dark="#1a2f4f" ink={PAPER} sub="GENERAL'S OFFICE" />
         </g>
         {/* a wire paper clip slides down over both folders' top edges */}
-        <g transform={`translate(455 ${lerp(250, 400, clip)}) scale(1.5)`} opacity={clamp01(clip * 3)}>
+        <g transform={`translate(316 ${lerp(470, 600, clip)}) scale(1.5)`} opacity={clamp01(clip * 3)}>
           <path d="M14 46 L14 150 A13 13 0 0 0 40 150 L40 26 A22 22 0 0 0 -4 26 L-4 160 A30 30 0 0 0 56 160 L56 56"
             fill="none" stroke="#4e555c" strokeWidth={9} strokeLinecap="round" strokeLinejoin="round" />
           <path d="M14 46 L14 150 A13 13 0 0 0 40 150 L40 26 A22 22 0 0 0 -4 26 L-4 160 A30 30 0 0 0 56 160 L56 56"
             fill="none" stroke="#d3d9de" strokeWidth={5} strokeLinecap="round" strokeLinejoin="round" />
         </g>
         <g opacity={k(fR, 0.3)}>
-          <rect x={540 - 270} y={985} width={540} height={76} rx={8} fill="#000000" opacity={0.45} />
-          <MT x={540} y={1040} text="AS TOLD TO KTUU" size={54} fill={PAPER} anchor="middle" />
+          <rect x={540 - 270} y={1030} width={540} height={76} rx={8} fill="#000000" opacity={0.55} />
+          <MT x={540} y={1085} text="AS TOLD TO KTUU" size={54} fill={PAPER} anchor="middle" />
         </g>
       </g>
     ));
@@ -469,11 +470,11 @@ const V2Film: React.FC<Props> = ({film, shot, frame}) => {
         <rect x={110} y={980} width={860} height={300} rx={10} fill={MANILA} />
         <text x={175} y={1060} fontFamily={SANS} fontWeight={800} fontSize={60} fill={INK} letterSpacing={4}>AIDEA</text>
         {s8 ? (
-          <g opacity={k(fC, 0.2)} transform={`translate(${(1 - k(fC, 0.3, EASE.decel)) * -60} 0) rotate(-2 520 420)`}>
-            <rect x={170} y={305} width={700} height={228} rx={6} fill={GOLD} />
-            <MT x={520} y={372} text="ALASKA DATA" size={58} anchor="middle" weight={800} />
-            <MT x={520} y={434} text="CORPORATION" size={58} anchor="middle" weight={800} />
-            <MT x={520} y={500} text="TO ATTRACT DATA CENTERS" anchor="middle" />
+          <g opacity={k(fC, 0.2)} transform={`translate(${(1 - k(fC, 0.3, EASE.decel)) * -60} 0) rotate(-2 520 720)`}>
+            <rect x={170} y={605} width={700} height={228} rx={6} fill={GOLD} />
+            <MT x={520} y={672} text="ALASKA DATA" size={58} anchor="middle" weight={800} />
+            <MT x={520} y={734} text="CORPORATION" size={58} anchor="middle" weight={800} />
+            <MT x={520} y={800} text="TO ATTRACT DATA CENTERS" anchor="middle" />
           </g>
         ) : null}
       </g>
@@ -543,7 +544,7 @@ const V2Film: React.FC<Props> = ({film, shot, frame}) => {
               <path d={AK_GEO_PATH} fill="#2d4a5e" stroke="#8fb3c4" strokeWidth={2.4} vectorEffect="non-scaling-stroke" />
             </g>
             <circle cx={ax} cy={ay} r={10} fill={PAPER} />
-            <MT x={ax + 24} y={ay + 18} text="ANCHORAGE" size={50} fill={PAPER} o={k(fH + 10, 0.25)} />
+            <MT x={ax + 24} y={ay + 18} text="ANCHORAGE" size={50} fill={PAPER} />
           </g>
           <g opacity={paperO}>
             <rect x={190} y={330} width={700} height={740} rx={6} fill={PAPER} />
@@ -568,7 +569,7 @@ const V2Film: React.FC<Props> = ({film, shot, frame}) => {
             </g>
           ) : null}
         </g>
-        <g opacity={k(fH + 12, 0.25)}>
+        <g opacity={mapO}>
           <MT x={540} y={392} text="TRUE SCALE, NOT THE" fill={PAPER} anchor="middle" />
           <MT x={540} y={450} text="PARCEL'S SHAPE" fill={PAPER} anchor="middle" />
         </g>
