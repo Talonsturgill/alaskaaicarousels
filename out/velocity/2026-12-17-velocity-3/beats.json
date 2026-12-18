@@ -1,0 +1,43 @@
+{
+ "payoff_frame": "The calendar marks February 17th, when the governor's amended budget is due, with the empty AI row still open beside it.",
+ "beats": [
+  {
+   "summary": "About $46 million funds the state IT office's licensing, infrastructure and servers line in the FY2028 budget.",
+   "traces_to": [
+    "C06",
+    "C01",
+    "C19"
+   ],
+   "link_to_next": "BUT"
+  },
+  {
+   "summary": "Every new dollar on that line is a salary or AlaskaCare adjustment for state workers.",
+   "traces_to": [
+    "C13",
+    "C14"
+   ],
+   "link_to_next": "THEREFORE"
+  },
+  {
+   "summary": "Across all four OIT components, no FY2028 change record names AI or automation.",
+   "traces_to": [
+    "C12"
+   ],
+   "link_to_next": "BUT"
+  },
+  {
+   "summary": "The plan is not final, because lawmakers open the session that takes it up on January 19th.",
+   "traces_to": [
+    "C05"
+   ],
+   "link_to_next": "THEREFORE"
+  },
+  {
+   "summary": "The next dated step is the governor's amended budget, due February 17th.",
+   "traces_to": [
+    "C02",
+    "C04"
+   ]
+  }
+ ]
+}

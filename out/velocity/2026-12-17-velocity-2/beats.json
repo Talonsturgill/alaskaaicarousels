@@ -1,0 +1,48 @@
+{
+ "payoff_frame": "While the review runs, AIDEA has pledged to pause all discretionary agency action (C15).",
+ "beats": [
+  {
+   "summary": "The governor says AIDEA's board made two hundred million dollars in financial commitments since October.",
+   "traces_to": [
+    "C12"
+   ],
+   "link_to_next": "BUT"
+  },
+  {
+   "summary": "Four days into the job, new AIDEA director Becky Windt Pearson is looking at how decisions were made.",
+   "traces_to": [
+    "C01",
+    "C02"
+   ],
+   "link_to_next": "THEREFORE"
+  },
+  {
+   "summary": "She told KTUU she is working with the Attorney General's Office on that review.",
+   "traces_to": [
+    "C02"
+   ],
+   "link_to_next": "THEREFORE"
+  },
+  {
+   "summary": "The review covers the data center investments of AIDEA's Alaska Data Corporation subsidiary.",
+   "traces_to": [
+    "C03",
+    "C13"
+   ],
+   "link_to_next": "BUT"
+  },
+  {
+   "summary": "The review reaches beyond data centers to a thirty square mile parcel of state land in Houston.",
+   "traces_to": [
+    "C05"
+   ],
+   "link_to_next": "THEREFORE"
+  },
+  {
+   "summary": "While it reviews, AIDEA has pledged to pause all discretionary agency action.",
+   "traces_to": [
+    "C15"
+   ]
+  }
+ ]
+}

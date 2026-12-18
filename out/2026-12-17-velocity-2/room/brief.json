@@ -1,0 +1,84 @@
+{
+ "producer": "velocity-producer",
+ "proposition": "AIDEA's new director says she is working with the Attorney General's Office to review how decisions were made, including the Alaska Data Corporation's data center investments, after the governor says AIDEA's board made $200 million in commitments since October.",
+ "viewer": "Alaskans whose state development authority money and state land were committed in the Dunleavy administration's final weeks.",
+ "payoff_frame": "While the review runs, AIDEA has pledged to pause all discretionary agency action (C15).",
+ "mandatories": [
+  "Lead number $200 million attributed to the governor (C12)",
+  "Say data centers, never AI compute or AI data centers",
+  "Attorney General role attributed to Windt Pearson as KTUU reported (C02, C03)",
+  "No Houston data center link, no seismic status, no date ahead"
+ ],
+ "target_runtime_s": 32,
+ "claims": [
+  {
+   "id": "C12",
+   "text": "The governor's office said in a written statement that AIDEA's board has made $200 million in financial commitments since October.",
+   "source_url": "https://www.alaskasnewssource.com/2026/12/15/data-centers-ambler-road-nuclear-energy-where-has-state-money-been-spent/",
+   "quote": "In a written statement, JKT said AIDEA\u2019s board has made $200 million in financial commitments since October."
+  },
+  {
+   "id": "C01",
+   "text": "On December 16th KTUU reported that Becky Windt Pearson was four days into the job as head of the Alaska Industrial Development and Export Authority.",
+   "source_url": "https://www.alaskasnewssource.com/2026/12/16/ak-attorney-general-joins-investigation-regarding-projects-promoted-by-aidea-during-final-days-dunleavy-administration/",
+   "quote": "Four days on the job and the new boss at Alaska Industrial Development and Export Authority"
+  },
+  {
+   "id": "C02",
+   "text": "Windt Pearson said AIDEA is working with the Attorney General's Office to look at how decisions were made.",
+   "source_url": "https://www.alaskasnewssource.com/2026/12/16/ak-attorney-general-joins-investigation-regarding-projects-promoted-by-aidea-during-final-days-dunleavy-administration/",
+   "quote": "working with the Attorney General\u2019s Office to ensure that we do look at how decisions were made"
+  },
+  {
+   "id": "C03",
+   "text": "The review covers the data center investments of AIDEA's Alaska Data Corporation subsidiary.",
+   "source_url": "https://www.alaskasnewssource.com/2026/12/16/ak-attorney-general-joins-investigation-regarding-projects-promoted-by-aidea-during-final-days-dunleavy-administration/",
+   "quote": "the data center investments that were part of that Alaska Data Corporation subsidiary"
+  },
+  {
+   "id": "C05",
+   "text": "A 30-square-mile parcel of state land in Houston is among the matters under review.",
+   "source_url": "https://www.alaskasnewssource.com/2026/12/16/ak-attorney-general-joins-investigation-regarding-projects-promoted-by-aidea-during-final-days-dunleavy-administration/",
+   "quote": "a 30-square-mile parcel of state land in the city of Houston"
+  },
+  {
+   "id": "C13",
+   "text": "Dunleavy's administration formed a public corporation intended to attract data centers to Alaska.",
+   "source_url": "https://www.alaskasnewssource.com/2026/12/15/data-centers-ambler-road-nuclear-energy-where-has-state-money-been-spent/",
+   "quote": "Dunleavy\u2019s office also announced his administration formed a public corporation intended to attract data centers to Alaska."
+  },
+  {
+   "id": "C15",
+   "text": "AIDEA said it will pause all discretionary agency action while it reviews recent actions and approvals.",
+   "source_url": "https://www.aidea.org/Portals/0/PressReleases/27-2026%20AIDEA%20Board%20Appoints%20Becky%20Windt%20Pearson%20as%20Executive%20Director.pdf",
+   "quote": "Under Windt Pearson\u2019s leadership, AIDEA will pause all discretionary agency action while it reviews recent actions and approvals to ensure public funds are spent in the public interest."
+  },
+  {
+   "id": "C10",
+   "text": "Windt Pearson said she has no conclusions yet.",
+   "source_url": "https://www.alaskasnewssource.com/2026/12/16/ak-attorney-general-joins-investigation-regarding-projects-promoted-by-aidea-during-final-days-dunleavy-administration/",
+   "quote": "I don\u2019t have any conclusions at this point."
+  },
+  {
+   "id": "C11",
+   "text": "Gov. Jonathan Kreiss-Tomkins replaced all five public members of AIDEA's board.",
+   "source_url": "https://www.alaskasnewssource.com/2026/12/16/ak-attorney-general-joins-investigation-regarding-projects-promoted-by-aidea-during-final-days-dunleavy-administration/",
+   "quote": "The new governor Jonathan Kreiss-Tomkins replaced all five public members of AIDEA\u2019s board of directors"
+  }
+ ],
+ "fact_check": {
+  "by": "fact-checker",
+  "signed": [
+   "C12",
+   "C01",
+   "C02",
+   "C03",
+   "C05",
+   "C13",
+   "C15",
+   "C10",
+   "C11"
+  ],
+  "open_flags": []
+ }
+}

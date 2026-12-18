@@ -1,0 +1,84 @@
+{
+ "producer": "velocity-producer",
+ "proposition": "The state IT office's biggest FY2028 budget line is about $46 million, and its only new money is salary and AlaskaCare adjustments, with no change record naming AI.",
+ "viewer": "Alaskans on LinkedIn who follow how the state spends on technology and AI.",
+ "payoff_frame": "The calendar marks February 17th, when the governor's amended budget is due, with the empty AI row still open beside it.",
+ "mandatories": [
+  "number first",
+  "claims only from claims.json",
+  "no AI position attributed to the governor",
+  "no IRIS outage or House AI list"
+ ],
+ "target_runtime_s": 30,
+ "claims": [
+  {
+   "id": "C01",
+   "text": "Governor Jonathan Kreiss-Tomkins unveiled his FY2028 baseline budget on December 15th.",
+   "source_url": "https://gov.alaska.gov/governor-kreiss-tomkins-releases-fy2028-baseline-budget-restoring-public-education-funding/",
+   "quote": "Today, Governor Jonathan Kreiss-Tomkins unveiled his Fiscal Year (FY) 2028 baseline budget"
+  },
+  {
+   "id": "C02",
+   "text": "The governor will release his amended budget on February 17th, 2027.",
+   "source_url": "https://gov.alaska.gov/governor-kreiss-tomkins-releases-fy2028-baseline-budget-restoring-public-education-funding/",
+   "quote": "Governor Kreiss-Tomkins will release his amended budget on February 17, 2027"
+  },
+  {
+   "id": "C04",
+   "text": "OMB lists February 17th, 2027, the 30th day of session, as the day the governor's amended budget is introduced.",
+   "source_url": "https://omb.alaska.gov/fiscal-year-2028-proposed-budget/",
+   "quote": "Feb 17, 2027 - 30th day of session, Governor's Amended budget introduced"
+  },
+  {
+   "id": "C05",
+   "text": "The legislative session that takes up the budget opens on January 19th, 2027.",
+   "source_url": "https://omb.alaska.gov/fiscal-year-2028-proposed-budget/",
+   "quote": "Jan 19, 2027 - First day of session"
+  },
+  {
+   "id": "C06",
+   "text": "The OIT Licensing, Infrastructure and Servers component totals $45,958.1 thousand in the FY2028 governor's budget.",
+   "source_url": "https://omb.alaska.gov/ombfiles/28_budget/Admin/Proposed/28crdetail_admin.pdf",
+   "quote": "Component: Licensing, Infrastructure & Servers (3414) RDU: Office of Information Technology (653) ... Totals 45,958.1"
+  },
+  {
+   "id": "C12",
+   "text": "The FY2028 change records for the four OIT components are salary and AlaskaCare adjustments, and none names AI or automation.",
+   "source_url": "https://omb.alaska.gov/ombfiles/28_budget/Admin/Proposed/28crdetail_admin.pdf",
+   "quote": "FY2028 Salary Adjustments SalAdj ... FY2028 Alaska Care Adjustment SalAdj ... Changes From FY2028 Governor Adjusted Base To FY2028 Governor"
+  },
+  {
+   "id": "C13",
+   "text": "The Licensing, Infrastructure and Servers increase consists of a $260.1 thousand salary adjustment and a $31.0 thousand AlaskaCare adjustment.",
+   "source_url": "https://omb.alaska.gov/ombfiles/28_budget/Admin/Proposed/28crdetail_admin.pdf",
+   "quote": "FY2028 Salary Adjustments: $260.1 ... Adjust the State's Alaska Care contribution from $2,160 to $2,332 per member per month: $31.0"
+  },
+  {
+   "id": "C14",
+   "text": "Each OIT component's salary adjustment includes a 5 percent cost of living adjustment for Alaska State Employees Association members.",
+   "source_url": "https://omb.alaska.gov/ombfiles/28_budget/Admin/Proposed/28crdetail_admin.pdf",
+   "quote": "Cost of living adjustment of 5% for members of the Alaska State Employees Association"
+  },
+  {
+   "id": "C19",
+   "text": "OMB stamped the Department of Administration change record detail as released on December 15th.",
+   "source_url": "https://omb.alaska.gov/ombfiles/28_budget/Admin/Proposed/28crdetail_admin.pdf",
+   "quote": "State of Alaska Office of Management and Budget Released December 15, 2026"
+  }
+ ],
+ "fact_check": {
+  "by": "fact-checker (orchestrator, claims_check.py PASS)",
+  "signed": [
+   "C01",
+   "C02",
+   "C04",
+   "C05",
+   "C06",
+   "C12",
+   "C13",
+   "C14",
+   "C19"
+  ],
+  "open_flags": []
+ }
+}

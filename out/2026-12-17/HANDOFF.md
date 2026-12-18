@@ -42,3 +42,10 @@
 - RISK v1: its AI element (RCA approval step for data center rate classes) is unverified; if the fact-checker kills it, run velocity.py ladder --event story_failed and replace v1 (next: a fresh sweep; thin night).
 - Briefs: out/2026-12-17/briefs/4.6-claims-fact-checker-{1,2,3}.md -> each writes /home/user/velocity-worktree/out/velocity/2026-12-17-velocity-<n>/claims.json.
 - Next runner: claims_check.py --file each until exit 0, read lead fact at primary, voice_mode.py pick per edition, then brief 3 script velocity-producers (knowledge/PRODUCER_KIT.md, VELOCITY_FILM_CRAFT.md) and the engine clone/npm ci once.
+
+## phase 4.6 velocity Phase 2 (claims) to Phase 3 script stage: SPAWN 2 script producers; v1 still OPEN
+- claims_check.py --file PASS: v1 18/18, v2 16/16, v3 19/19. Lead facts read at primary: v2 $200 million (KTUU Dec 14/15, C12) and ADC review (KTUU Dec 16); v3 $45,958.1K LIS total in OMB 28crdetail_admin.pdf stamped Dec 15 (fetch_pdf_text TLS fails on omb.alaska.gov; WebFetch saves the PDF, pdftotext reads it).
+- voice_mode.py pick: v2 and v3 voice false (saved as voice_mode.json in each edition folder). Engine cloned read-only at /home/user/velocity-worktree/out/velocity/engine, npm ci done, /opt/pw-browsers present.
+- v1: velocity.py ladder --event story_failed -> replace_story. Existing pool and a ~40-call fresh sweep found NO in-window Alaska AI story that clears rule 2 (v2 AIDEA, v3 budget) and the repeat checks. Notes: /home/user/velocity-worktree/out/velocity/2026-12-17-velocity-1/replacement_sweep.md (dropped list + routes not yet tried). No fact-checker brief written for v1 (no story yet).
+- Briefs: out/2026-12-17/briefs/4.6-script-velocity-producer-{2,3}.md. Checkpoint saved.
+- Next runner: v1 sweep from the untried routes in replacement_sweep.md (pick.md, candidates.json, freshness_gate, velocity.py check/dedupe/story_guard, then a fact-checker brief), and for v2/v3 after the script producers: fact-checker signs each narration.json, then brief build producers.
