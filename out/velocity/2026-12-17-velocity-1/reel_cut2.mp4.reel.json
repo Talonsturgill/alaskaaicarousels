@@ -1,0 +1,118 @@
+{
+  "path": "out/velocity/2026-12-17-velocity-1/reel.mp4",
+  "seconds": 35.83,
+  "width": 1080,
+  "height": 1920,
+  "film": "out/velocity/2026-12-17-velocity-1/build/reel_silent.mp4",
+  "slides": 0,
+  "starts": [
+    0.15,
+    6.61,
+    12.38,
+    17.78,
+    23.29,
+    28.97
+  ],
+  "audio": true,
+  "music": "Spark",
+  "track_id": "vexento_spark",
+  "music_log": "kept",
+  "credit": "Music \"Spark\" by Vexento (auboutdufil.com) / Licensed under CC BY 4.0, creativecommons.org/licenses/by/4.0 / Trimmed and mixed for this video",
+  "voice": "Sulafat via gemini-3.1-flash-tts-preview",
+  "narration_source": "out/velocity/2026-12-17-velocity-1/narration.json",
+  "narration": [
+    "December 15th, Alaska's governor fielded data centers and AI questions, the Juneau Independent reported.",
+    "So he said he's very interested in legislation regulating data center development in Alaska.",
+    "But whether it comes from the Legislature or his administration, he said, is still to be determined.",
+    "So an executive order meanwhile would need a conversation with the Department of Natural Resources, he said.",
+    "Yet he pointed to a proposed five hundred million dollar data center on the North Slope.",
+    "So he hopes public and industry voices converge in the legislative session that opens in January."
+  ],
+  "heard": [
+    "December 15th, Alaska's governor fielded data centers and AI questions. The Juno Independent reported.",
+    "So he said he's very interested in legislation regulating data center development in Alaska.",
+    "But whether it comes from the legislature or his administration, he said, is still to be determined.",
+    "So an executive order, meanwhile, would need a conversation with the Department of Natural Resources, he said.",
+    "Yet, he pointed to a proposed $500 million data center on the North Slope.",
+    "So he hopes public and industry voices converge in the legislative session that opens in January."
+  ],
+  "voice_seconds": 32.47,
+  "voice_lufs": -15.9,
+  "music_under_voice_lufs": -33.9,
+  "music_in_pauses_lufs": -36.9,
+  "voice_over_music_db": 18.0,
+  "bed_offset_seconds": 203.42,
+  "real_ending": true,
+  "drop_at_s": null,
+  "duck_db": -3.0,
+  "pause_under_voice_db": 21.0,
+  "voiced": [
+    [
+      0.16,
+      6.24
+    ],
+    [
+      6.62,
+      12.02
+    ],
+    [
+      12.4,
+      17.42
+    ],
+    [
+      17.8,
+      22.94
+    ],
+    [
+      23.3,
+      28.12
+    ],
+    [
+      29.14,
+      34.46
+    ]
+  ],
+  "effects": 6,
+  "sound_check": "pass",
+  "motion_check": "pass",
+  "contact_sheet": "out/velocity/2026-12-17-velocity-1/reel.mp4.sheet.jpg",
+  "motion": {
+    "seconds_sampled": 36.0,
+    "samples": 72,
+    "mean_frame_change": 15.94,
+    "mean_change_after_pan_zoom": 16.55,
+    "cuts": 13,
+    "compositions": 12,
+    "composition_seconds": [
+      1.5,
+      3.0,
+      2.0,
+      4.5,
+      2.5,
+      2.5,
+      1.5,
+      4.0,
+      1.5,
+      4.0,
+      2.0,
+      5.0
+    ],
+    "dominant_share": 0.139,
+    "live_motion_median": 0.0762,
+    "live_motion_mean": 0.0812,
+    "black_seconds": 0.0,
+    "opening_first_frame_black": false,
+    "opening_first_second_motion": 0.1482,
+    "opening_live_motion_median": 0.1289
+  },
+  "sound": {
+    "integrated_lufs": -16.0,
+    "true_peak_dbtp": -2.9,
+    "first_second_lufs": -15.7,
+    "longest_silence_seconds": 0.0,
+    "bed_jump_db": -2.7,
+    "voice_over_music_db": 16.5
+  },
+  "lufs": -16.0,
+  "sha256": "f52dfba19d063e4b4db8c3b0cadc820b6bf45e2570c9ef3d0eda5eff9f8ab4c3"
+}

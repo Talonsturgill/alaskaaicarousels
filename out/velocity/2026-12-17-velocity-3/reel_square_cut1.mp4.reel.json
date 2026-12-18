@@ -1,0 +1,105 @@
+{
+  "path": "out/velocity/2026-12-17-velocity-3/reel_square.mp4",
+  "seconds": 31.5,
+  "width": 1080,
+  "height": 1080,
+  "film": "out/velocity/2026-12-17-velocity-3/build/reel_silent.mp4",
+  "slides": 0,
+  "starts": [
+    0.15,
+    5.95,
+    11.06,
+    17.54,
+    24.29
+  ],
+  "audio": true,
+  "music": "Night Owl",
+  "track_id": "bff_night_owl",
+  "music_log": "kept",
+  "credit": "Music \"Night Owl\" by Broke For Free (Free Music Archive) / Licensed under CC BY 3.0, creativecommons.org/licenses/by/3.0 / Trimmed and mixed for this video",
+  "voice": "Sulafat via gemini-3.1-flash-tts-preview",
+  "narration_source": "out/velocity/2026-12-17-velocity-3/narration.json",
+  "narration": [
+    "Forty six million dollars pays Alaska's state IT office for servers and licenses in the new budget.",
+    "But every new dollar on that line goes to state worker salaries and their health care.",
+    "So across the IT office's four budget parts, not one new change names AI or automation.",
+    "Still, this plan isn't final, and Alaska lawmakers open the session that takes it up January nineteenth.",
+    "Then on February seventeenth, the thirtieth day of session, the governor's amended budget is due."
+  ],
+  "heard": [
+    "$46 million pays Alaska State IT Office for servers and licenses in the new budget.",
+    "But every new dollar on that line goes to state worker salaries and their health care.",
+    "So across the IT offices, four budget parts, not one new change, names AI or automation.",
+    "Still, this plan isn't final, and Alaska Lawmakers open the session that takes it up January 19th.",
+    "Then, on February 17, the 30th day of session, the governor's amended budget is due."
+  ],
+  "voice_seconds": 28.36,
+  "voice_lufs": -15.9,
+  "music_under_voice_lufs": -33.9,
+  "music_in_pauses_lufs": -40.3,
+  "voice_over_music_db": 18.0,
+  "bed_offset_seconds": 51.44,
+  "real_ending": false,
+  "drop_at_s": null,
+  "duck_db": -6.4,
+  "pause_under_voice_db": 24.4,
+  "voiced": [
+    [
+      0.18,
+      5.6
+    ],
+    [
+      5.98,
+      10.7
+    ],
+    [
+      11.08,
+      17.18
+    ],
+    [
+      17.56,
+      23.52
+    ],
+    [
+      24.3,
+      30.06
+    ]
+  ],
+  "effects": 5,
+  "sound_check": "pass",
+  "motion_check": "pass",
+  "contact_sheet": "out/velocity/2026-12-17-velocity-3/reel.mp4.sheet.jpg",
+  "motion": {
+    "seconds_sampled": 31.5,
+    "samples": 63,
+    "mean_frame_change": 9.63,
+    "mean_change_after_pan_zoom": 10.85,
+    "cuts": 5,
+    "compositions": 6,
+    "composition_seconds": [
+      3.0,
+      3.0,
+      7.5,
+      4.5,
+      1.5,
+      12.0
+    ],
+    "dominant_share": 0.381,
+    "live_motion_median": 0.0666,
+    "live_motion_mean": 0.0865,
+    "black_seconds": 0.0,
+    "opening_first_frame_black": false,
+    "opening_first_second_motion": 0.0756,
+    "opening_live_motion_median": 0.0689
+  },
+  "sound": {
+    "integrated_lufs": -16.0,
+    "true_peak_dbtp": -2.7,
+    "first_second_lufs": -15.1,
+    "longest_silence_seconds": 0.0,
+    "bed_jump_db": -1.3,
+    "voice_over_music_db": 16.8
+  },
+  "lufs": -16.0,
+  "sha256": "d1f59db55de30cb711dfbf088ddadb5799727733db962ea31dbeb3394d30fb4d"
+}
