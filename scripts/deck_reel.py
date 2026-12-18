@@ -1135,8 +1135,13 @@ def selftest() -> int:
         local = [tr for tr in tracks if tr.get("file")]
         fresh = [tr for tr in tracks if not tr.get("file")]
         files_ok = all((MUSIC_DIR / tr["file"]).is_file() and tr.get("fallback") for tr in local)
+        # A full-length track: over 3.4 MB, or, where the entry states its seconds, at least 100 seconds
+        # at 128 kbps or more (so a short or thin netlabel file never loops or plays dull under a film).
+        full = lambda tr: (int(tr.get("size_bytes") or 0) > 3_400_000 or
+                           (float(tr.get("seconds") or 0) >= 100
+                            and int(tr.get("size_bytes") or 0) / float(tr["seconds"]) >= 16_000))
         sized = all(tr.get("url") and (tr.get("mirror") or tr.get("archive_item"))
-                    and int(tr.get("size_bytes") or 0) > 3_400_000 and not tr.get("fallback") for tr in fresh)
+                    and full(tr) and not tr.get("fallback") for tr in fresh)
         curated = [tr for tr in fresh if "velocity" in (tr.get("lanes") or [])]
         credit_ok = all(not re.search(r"[;:\u2014]", " ".join(credit_lines(tr))) for tr in tracks)
         ids_ok = len({tr["id"] for tr in tracks}) == len(tracks)
