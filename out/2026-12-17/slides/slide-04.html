@@ -1,0 +1,141 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#F4EFE3}
+canvas#art{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:0}
+.t{position:absolute;z-index:3;color:#1C2531}
+h1{left:80px;top:88px;width:920px;font-family:"Instrument Serif",serif;font-weight:400;font-size:64px;line-height:1.04;letter-spacing:-0.02em}
+.body{left:80px;top:300px;width:316px;font-family:"Bricolage Grotesque",sans-serif;font-weight:400;font-stretch:100%;font-size:30px;line-height:1.36}
+.call{width:300px;font-family:"JetBrains Mono",monospace;font-size:24px;line-height:1.25;letter-spacing:.02em;background:#FBF9F3;padding:8px 10px;border:1px solid #1C2531}
+.legend{left:776px;top:1216px;font-family:"JetBrains Mono",monospace;font-size:24px;letter-spacing:.1em}
+.topo{position:absolute;z-index:3;font-family:"Bricolage Grotesque",sans-serif;font-weight:600;font-stretch:75%;font-size:24px;letter-spacing:.08em;color:#1C2531;white-space:nowrap;text-shadow:0 0 3px #F3E8C6,0 0 3px #F3E8C6,0 0 6px #F3E8C6}
+.water{position:absolute;z-index:3;font-family:"Instrument Serif",serif;font-style:italic;font-size:34px;letter-spacing:.06em;color:#1C2531;white-space:nowrap;text-shadow:0 0 3px #FBF9F3,0 0 6px #FBF9F3}
+.fx{position:absolute;z-index:3;top:1278px;font-family:"JetBrains Mono",monospace;font-size:18px;color:#8B8577;letter-spacing:.04em}
+</style></head>
+<body data-ink='[{"hex":"#FFC72C","means":"on paper and certain, the secured money and the Polaris","state":"present"},{"hex":"#A81F7D","means":"the schematic cable and chart symbols, here the restricted hatch","state":"present"}]'
+ data-scale='[{"what":"the dollar scale, $413 million over 840 px","axis":"x","unit":"million dollars","from":[120,0],"to":[960,413],"band":[1203,1211],"marks":[{"at":120,"means":"$0, the start of the budget"},{"at":540,"means":"$206.5 million, the end of the DOE GRIP award (C47)"},{"at":670.6,"means":"$270.7 million, the end of the $64.2 million secured, where the $142.3 million to be found begins (C48, C49)"},{"at":960,"means":"$413 million, the whole budget (C46)"}]}]'>
+<canvas id="art" width="2160" height="2700"></canvas>
+<h1 class="t" id="hl">Up-inlet, the Susitna zone shuts down<br>April 15th to November 15th.</h1>
+<div class="t body" id="bd">AEA says the cable's own project area has no known exclusion window. So no known season blocks the work. The money is the open question.</div>
+<div class="t call" id="hc">SUSITNA EXCLUSION ZONE, NORTH OF THE PROJECT AREA</div>
+<div class="t legend">DOLLAR SCALE</div>
+<div id="labels"></div>
+<div class="fx" style="left:80px" data-decorative>alaskaaihq.com</div>
+<div class="fx" style="left:0;width:1080px;text-align:center" data-decorative>61&deg;08'N 151&deg;05'W</div>
+<div class="fx" style="right:80px" data-decorative>04 / 09</div>
+<script src="@@ASSETS@@/js/d3.v7.min.js"></script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/akhachure.js"></script>
+<script src="@@ASSETS@@/js/akgeo.js"></script>
+<script src="@@ASSETS@@/js/akscribe.js"></script>
+<script src="@@ASSETS@@/js/akpost.js"></script>
+<script src="@@ASSETS@@/js/aktype.js"></script>
+<script src="@@ASSETS@@/js/akchart.js"></script>
+<script>
+window.renderReady = (async () => {
+  const A = '@@ASSETS@@';
+  if (document.readyState !== 'complete') await new Promise(r => window.addEventListener('load', r, { once: true }));
+  await new Promise(r => setTimeout(r, 0));
+  await document.fonts.ready;
+  // the headline takes the full measure, two authored lines (the 3-line rule, at 58 to 64 px)
+  AK.fitText(document.getElementById('hl'), { min: 58, max: 64, maxLines: 3, authored: true });
+  AK.fitText(document.getElementById('bd'), { min: 28, max: 30, maxLines: 9 });
+
+  const cv = document.getElementById('art'), cx = cv.getContext('2d');
+  cx.setTransform(2, 0, 0, 2, 0, 0);
+  cx.fillStyle = CH.PAL.paper; cx.fillRect(0, 0, 1080, 1350);
+  const D = await CH.load(A);
+  // viewport D: north, the window a side column of chart
+  const WIN = { x: 420, y: 290, w: 610, h: 870 };
+  const V = CH.view(D.ak, [-150.62, 61.14], 10.5, [725, 760]);
+  const G = CH.paint(cx, V, D.dem, Object.assign({ exag: 2.2 }, WIN));
+  cx.save(); cx.beginPath(); cx.rect(WIN.x, WIN.y, WIN.w, WIN.h); cx.clip();
+
+  // Mount Susitna in hachures from the DEM: strokes on the faces turned from the key, length by slope
+  AKS.relief(cx, V.proj, D.dem, { x: WIN.x, y: WIN.y, w: WIN.w, h: WIN.h, cell: 6, passes: 3,
+    keyAz: 315, keyEl: 50, color: '#6E5434', alpha: 0.55, minWidth: 0.35, maxWidth: 1.6,
+    lenScale: 1.5, hRef: 1400, seed: CH.SEED + 4, sampler: 'cubic' });
+  CH.iso(cx, G, [-10], { color: CH.PAL.ink, width: 0.5, alpha: 0.3, dash: [5, 3] });
+  CH.iso(cx, G, d3.range(200, 1600, 200), { color: CH.PAL.contour, width: 0.5, alpha: 0.55 });
+
+  // the restricted hatch: water only, north of the project area, feathered at its south edge
+  // the zone is the water north of the project area: up-inlet of the cable's north landfall
+  const cab = CH.cable(V);
+  const N = cab.xy.reduce((a, b) => b[1] < a[1] ? b : a);
+  const ySouth = N[1] + 40, xWest = N[0] + 10;
+  const msk = new ImageData(WIN.w * 2, WIN.h * 2), md = msk.data;
+  for (let y = 0; y < WIN.h * 2; y++) for (let x = 0; x < WIN.w * 2; x++) {
+    const gx = x >> 1, gy = y >> 1, z = G.z[gy * G.w + gx];
+    const a = (z < -0.5 ? 1 : 0) * (1 - CH.sstep(ySouth - 60, ySouth, WIN.y + gy)) * CH.sstep(xWest, xWest + 60, WIN.x + gx);
+    md[(y * WIN.w * 2 + x) * 4 + 3] = Math.round(255 * a);
+  }
+  const hc = document.createElement('canvas'); hc.width = WIN.w * 2; hc.height = WIN.h * 2;
+  const hx = hc.getContext('2d');
+  // all hatch lines first, then the mask cuts them (destination-in), so no stroke wipes another
+  hx.strokeStyle = CH.PAL.magenta; hx.lineWidth = 1.6; hx.globalAlpha = 0.8;
+  hx.beginPath();
+  for (let k = -WIN.h * 2; k < WIN.w * 2; k += 20) { hx.moveTo(k, 0); hx.lineTo(k + WIN.h * 2, WIN.h * 2); }
+  hx.stroke(); hx.globalAlpha = 1;
+  const mc = document.createElement('canvas'); mc.width = WIN.w * 2; mc.height = WIN.h * 2;
+  mc.getContext('2d').putImageData(msk, 0, 0);
+  hx.globalCompositeOperation = 'destination-in'; hx.drawImage(mc, 0, 0);
+  cx.save(); cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(hc, WIN.x * 2, WIN.y * 2); cx.restore();
+  CH.iso(cx, G, [0.5], { color: CH.PAL.ink, width: 1.1 });
+  CH.drawCable(cx, cab, { wave: 18, amp: 3, width: 2.5 });
+
+  // the edge-tease: a paper slip's deckle corner pokes in from the right edge
+  cx.save(); cx.translate(1080, 1000); cx.rotate(-0.12);
+  const rs = AK.rng(CH.SEED + 41);
+  const slip = [[-46, -40]]; for (let i = 0; i <= 10; i++) slip.push([-46 + rs() * 3, -40 + i * 9]); slip.push([30, 52], [30, -40]);
+  cx.fillStyle = 'rgba(28,24,18,0.22)'; cx.beginPath(); slip.forEach((p, i) => i ? cx.lineTo(p[0] + 4, p[1] + 5) : cx.moveTo(p[0] + 4, p[1] + 5)); cx.fill();
+  cx.fillStyle = CH.PAL.deep; cx.beginPath(); slip.forEach((p, i) => i ? cx.lineTo(p[0], p[1]) : cx.moveTo(p[0], p[1])); cx.fill();
+  cx.strokeStyle = 'rgba(28,37,49,0.35)'; cx.lineWidth = 0.6; cx.stroke();
+  cx.restore();
+  cx.restore();
+  CH.neatline(cx, WIN);
+  CH.locator(cx, D.dem, { x: 80, y: 1020, w: 150, h: 140 }, V, WIN);
+
+  // labels from the gazetteer
+  const lay = document.getElementById('labels');
+  const su = CH.label(lay, V, D.gaz, 'Mount Susitna', 'MOUNT SUSITNA', 14, -36);
+  const be = CH.label(lay, V, D.gaz, 'Beluga', 'BELUGA', -104, -14);
+  const tyo = CH.label(lay, V, D.gaz, 'Tyonek', 'TYONEK', -108, -12);
+  [su, be, tyo].forEach(p => CH.dot(cx, p.xy));
+  CH.label(lay, V, D.gaz, 'Susitna River', 'Susitna River', -100, -50, 'water', { at: V.proj([-150.40, 61.30]) });
+  CH.label(lay, V, D.gaz, 'Cook Inlet', 'Cook Inlet', 0, 0, 'water', { at: V.proj([-150.80, 61.02]) });
+
+  // the hatch callout, plated, with a leader that lands inside the hatch
+  const call = document.getElementById('hc');
+  call.style.left = '700px'; call.style.top = '318px';
+  const cb = call.getBoundingClientRect();
+  // the leader lands on the hatch: the first hatched water cell found from a target point, so the claim is derived from the mask
+  let HIT = null;
+  { const T = [N[0] + 230, N[1] - 30];
+    for (let r = 0; r < 200 && !HIT; r += 2) for (let a = 0; a < 360 && !HIT; a += 10) {
+      const x = Math.round(T[0] + r * Math.cos(a * Math.PI / 180)), y = Math.round(T[1] + r * Math.sin(a * Math.PI / 180));
+      const gx = x - WIN.x, gy = y - WIN.y; if (gx < 0 || gy < 0 || gx >= WIN.w || gy >= WIN.h) continue;
+      if (md[((gy * 2) * WIN.w * 2 + gx * 2) * 4 + 3] > 230) HIT = [x, y];
+    } }
+  const leg = [[cb.right - 40, cb.bottom + 2], [cb.right - 40, HIT[1] - 40], HIT];
+  cx.save(); cx.strokeStyle = CH.PAL.ink; cx.lineWidth = 1.2;
+  cx.beginPath(); leg.forEach((p, i) => i ? cx.lineTo(p[0], p[1]) : cx.moveTo(p[0], p[1])); cx.stroke();
+  cx.fillStyle = CH.PAL.ink; cx.beginPath(); cx.arc(HIT[0], HIT[1], 3, 0, Math.PI * 2); cx.fill(); cx.restore();
+  window.__akLeaders = [{ target: "the restricted hatch north of the project area", at: HIT, to: leg[2], from: leg[0], label: "SUSITNA EXCLUSION ZONE, NORTH OF THE PROJECT AREA" }];
+
+  AKPOST.grade(cx, { w: 1080, h: 1350, exposure: -0.02, filmic: false, saturation: 1.0, contrast: 1.05,
+    lift: [0.004, 0.004, 0.008], gain: [1.0, 0.997, 0.99], vignette: 0.07,
+    grain: { amount: 0.03, size: 1, seed: CH.SEED + 4 }, dither: true });
+  const ds = CH.dollarScale(cx, CH.STD);
+
+  window.__akAssert = [
+    { what: "the cable, 35 statute miles at 14 px a mile", expect: CH.CABLE_MILES * V.ppm, actual: cab.lengthPx, tol: 4, unit: "px" },
+    { what: "the restricted hatch's leader lands in the hatch, on water", expect: 1, actual: (md[(((HIT[1] - WIN.y) * 2) * WIN.w * 2 + (HIT[0] - WIN.x) * 2) * 4 + 3] > 230 && G.z[(HIT[1] - G.y) * G.w + (HIT[0] - G.x)] < 0) ? 1 : 0, tol: 0, unit: "flag" }
+  ];
+  window.__akMotifs = [
+    { what: "Mount Susitna in hachured relief", rect: [su.xy[0] - 90, su.xy[1] - 30, 180, 140] },
+    { what: "the unhatched project area around the cable", rect: [Math.min(...cab.xy.map(p => p[0])), ySouth + 20, 160, 200] }
+  ];
+  return true;
+})();
+</script></body></html>

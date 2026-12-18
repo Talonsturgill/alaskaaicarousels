@@ -1,0 +1,254 @@
+{
+  "slides": [
+    {
+      "file": "slide-01.html",
+      "fails": [],
+      "warns": [],
+      "contacts": [
+        "'the left divider point on $0': shadow L* 86.4 vs ground L* 94.9, dL 8.5 at 432w",
+        "'the right divider point on the end of the secured money': shadow L* 85.8 vs ground L* 95.5, dL 9.7 at 432w"
+      ],
+      "motifs": [
+        "'the whole schematic cable, one uniform magenta': canvas 82.4 dE, page 82.6 dE, 94% of its rect is clear of opaque DOM (div.topo stands on the rest)",
+        "'the phantom $142.3 million on the dollar scale': canvas 27.6 dE, page 37.1 dE, 100% of its rect is clear of opaque DOM",
+        "'the left divider point on $0': canvas 61.1 dE, page 63.2 dE, 100% of its rect is clear of opaque DOM",
+        "'the right divider point on the end of the secured money': canvas 63.1 dE, page 63.6 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "scales": [
+        "'the dollar scale, $413 million over 840 px' runs 0 million dollars at 120 to 413 million dollars at 960; 4 declared mark(s), and the band's census finds no others"
+      ],
+      "fits": [
+        "hl '$142.3 millionunfunded.' fits 2/2 lines at 155.5px",
+        "sub 'The December 15th capital listcarries no CIP' fits 2/2 lines at 39.5px"
+      ],
+      "asserts": [
+        "'the cable, 35 statute miles at 13 px a mile' holds: 455 vs 454.836 px (within 3)",
+        "\"the dollar scale's secured end, $270.7 million of $413 million\" holds: 670.58 vs 670.576 px (within 0.5)",
+        "'the left divider point on $0' holds: 120 vs 120 px (within 4)",
+        "'the right divider point on the end of the secured money' holds: 670.576 vs 670.576 px (within 4)"
+      ]
+    },
+    {
+      "file": "slide-02.html",
+      "fails": [],
+      "warns": [
+        "busy art under text (bg edge density 0.03) beneath 'SCHEMATIC ROUTE, NOT AS SURVEYED' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility",
+        "busy art under text (bg edge density 0.06) beneath 'CONVERTER STATION NEAR BELUGA' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility",
+        "busy art under text (bg edge density 0.07) beneath 'CONVERTER STATION NEAR SOLDOTNA' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility"
+      ],
+      "motifs": [
+        "'the whole schematic cable': canvas 82.8 dE, page 83.0 dE, 95% of its rect is clear of opaque DOM (div.cs stands on the rest)",
+        "'the phantom $142.3 million on the hero scale': canvas 37.1 dE, page 37.1 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "scales": [
+        "'the hero dollar scale, $413 million over 920 px' runs 0 million dollars at 80 to 413 million dollars at 1000; 4 declared mark(s), and the band's census finds no others"
+      ],
+      "leaders": [
+        "leader 'the converter station symbol near Beluga' lands 7.6px from its target",
+        "leader 'the converter station symbol near Soldotna' lands 7.6px from its target",
+        "leader 'the converter station symbol near Beluga' meets its label 6.0px away",
+        "leader 'the converter station symbol near Soldotna' meets its label 6.5px away",
+        "leader 'the converter station symbol near Beluga' is drawn 50 px at 19 degrees, inside the pointer band",
+        "leader 'the converter station symbol near Soldotna' is drawn 66 px at 45 degrees, inside the pointer band"
+      ],
+      "fits": [
+        "hl 'CIPLink's budget is about $413 million.' fits 1/1 lines at 74.5px",
+        "bd 'A $206.5 million DOE grant needs an equal ma' fits 4/6 lines at 33.5px"
+      ],
+      "asserts": [
+        "'the cable, 35 statute miles at 8 px a mile' holds: 280 vs 279.895 px (within 3)",
+        "'the federal segment, $206.5 million of $413 million on 920 px' holds: 460 vs 460 px (within 0.5)",
+        "'the secured segment, $64.2 million' holds: 143 vs 143.012 px (within 0.5)",
+        "'the phantom segment, $142.3 million' holds: 317 vs 316.988 px (within 0.5)"
+      ]
+    },
+    {
+      "file": "slide-03.html",
+      "fails": [],
+      "warns": [
+        "top-loaded composition: the bottom third carries 74% of this slide's own average craft density (top 21% / mid 28% / bottom 16% of cells carrying craft) -- the dead lower zone. Extend the anchor, run the annotation furniture down, or move the mass; do not answer it with a bigger quiet zone",
+        "busy art under text (bg edge density 0.05) beneath 'SCHEMATIC ROUTE, NOT AS SURVEYED' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility"
+      ],
+      "motifs": [
+        "'the streamline field over the tide, trails 36 to 72 px': canvas 53.2 dE, page 85.7 dE, 93% of its rect is clear of opaque DOM (div#k2.t stands on the rest)",
+        "'the feathered Susitna hatch entering top right': canvas 50.2 dE, page 56.7 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "scales": [
+        "'the dollar scale, $413 million over 840 px' runs 0 million dollars at 120 to 413 million dollars at 960; 4 declared mark(s), and the band's census finds no others"
+      ],
+      "fits": [
+        "hl 'The tide here runs 3 to 6 knots.' fits 1/1 lines at 83.5px",
+        "bd 'That's AEA's figure for the project area, wi' fits 3/4 lines at 33.5px"
+      ],
+      "asserts": [
+        "'the cable, 35 statute miles at 30 px a mile' holds: 1050 vs 1049.63 px (within 6)"
+      ]
+    },
+    {
+      "file": "slide-04.html",
+      "fails": [],
+      "warns": [
+        "busy art under text (bg edge density 0.03) beneath 'TYONEK' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility"
+      ],
+      "motifs": [
+        "'Mount Susitna in hachured relief': canvas 36.6 dE, page 78.6 dE, 80% of its rect is clear of opaque DOM (div.water stands on the rest)",
+        "'the unhatched project area around the cable': canvas 85.3 dE, page 85.8 dE, 96% of its rect is clear of opaque DOM (div.topo stands on the rest)"
+      ],
+      "scales": [
+        "'the dollar scale, $413 million over 840 px' runs 0 million dollars at 120 to 413 million dollars at 960; 4 declared mark(s), and the band's census finds no others"
+      ],
+      "leaders": [
+        "leader 'the restricted hatch north of the project area' lands 0.0px from its target",
+        "leader 'the restricted hatch north of the project area' meets its label 2.0px away",
+        "leader 'the restricted hatch north of the project area' is drawn 328 px at 62 degrees, inside the pointer band"
+      ],
+      "fits": [
+        "hl 'Up-inlet, the Susitna zone shuts downApril 1' fits 2/3 lines at 63.5px",
+        "bd 'AEA says the cable's own project area has no' fits 7/9 lines at 29.5px"
+      ],
+      "asserts": [
+        "'the cable, 35 statute miles at 14 px a mile' holds: 367.5 vs 367.387 px (within 4)",
+        "\"the restricted hatch's leader lands in the hatch, on water\" holds: 1 vs 1 flag (within 0)"
+      ]
+    },
+    {
+      "file": "slide-05.html",
+      "fails": [],
+      "warns": [],
+      "contacts": [
+        "'the pasted correction slip on the chart': shadow L* 73.9 vs ground L* 89.4, dL 15.5 at 432w"
+      ],
+      "motifs": [
+        "'the pasted correction slip with its lifted corner': canvas 67.5 dE, page 85.4 dE, 81% of its rect is clear of opaque DOM (div#s4.ln stands on the rest)",
+        "'the sepia revision cloud around NO CIPLINK LINE': canvas 61.5 dE, page 85.4 dE, 74% of its rect is clear of opaque DOM (div#s5.ln stands on the rest)"
+      ],
+      "scales": [
+        "'the dollar scale, $413 million over 840 px' runs 0 million dollars at 120 to 413 million dollars at 960; 4 declared mark(s), and the band's census finds no others"
+      ],
+      "fits": [
+        "hl 'December 15th. The governor's capital listca' fits 2/3 lines at 70px",
+        "bd 'Neither is CIPLink. AEA's own list of ways t' fits 2/3 lines at 33.5px"
+      ],
+      "asserts": [
+        "'the cable, 35 statute miles at 9 px a mile' holds: 315 vs 314.889 px (within 4)",
+        "'the revision cloud clears slip line 4 by 24 px or more' holds: 24 vs 24 px (within 0)"
+      ]
+    },
+    {
+      "file": "slide-06.html",
+      "fails": [],
+      "warns": [
+        "canvas mark near reserved text: line 1 of 3 at (584,949) of 'AROUND APRIL 2027, CABLE BID REQUEST EXP' carries 67 px^2 of hard-edged canvas ink (densest 40px window 5.2%) while this block's other lines sit on clean paper (0.2%) -- the art is crossing type the layout reserved space for; move the mark, move the line, or mark the element data-overlap-ok if the overlap is intended",
+        "busy art under text (bg edge density 0.05) beneath 'SCHEMATIC ROUTE, NOT AS SURVEYED' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility"
+      ],
+      "contacts": [
+        "'the acrylic parallel rule on the chart': shadow L* 65.5 vs ground L* 87.5, dL 21.9 at 432w"
+      ],
+      "motifs": [
+        "'the plotted course with fixes and dead reckoning': canvas 80.5 dE, page 80.9 dE, 82% of its rect is clear of opaque DOM (div#L3.lb stands on the rest)",
+        "'the acrylic parallel rule and its contact shadow': page 78.0 dE, 69% of its rect is clear of opaque DOM (div#L5.lb stands on the rest)"
+      ],
+      "scales": [
+        "'the dollar scale, $413 million over 840 px' runs 0 million dollars at 120 to 413 million dollars at 960; 4 declared mark(s), and the band's census finds no others"
+      ],
+      "leaders": [
+        "leader 'the course symbol for DECEMBER 17TH, ADDENDUM 04' lands 11.1px from its target",
+        "leader 'the course symbol for DECEMBER 22ND, 2 P.M., PREQUALIFICATION DUE' lands 11.0px from its target",
+        "leader 'the course symbol for AROUND APRIL 2027, CABLE BID REQUEST EXPECTED' lands 11.0px from its target",
+        "leader \"the course symbol for 2027, FACTORY CAPACITY, AEA'S AIM\" lands 11.0px from its target",
+        "leader 'the course symbol for JUNE 2032, IN SERVICE, SCHEDULED' lands 11.0px from its target",
+        "leader 'the course symbol for DECEMBER 17TH, ADDENDUM 04' meets its label 4.0px away",
+        "leader 'the course symbol for DECEMBER 22ND, 2 P.M., PREQUALIFICATION DUE' meets its label 3.5px away",
+        "leader 'the course symbol for AROUND APRIL 2027, CABLE BID REQUEST EXPECTED' meets its label 4.0px away",
+        "leader \"the course symbol for 2027, FACTORY CAPACITY, AEA'S AIM\" meets its label 3.5px away",
+        "leader 'the course symbol for JUNE 2032, IN SERVICE, SCHEDULED' meets its label 4.0px away",
+        "leader 'the course symbol for DECEMBER 17TH, ADDENDUM 04' is drawn 33 px at 20 degrees, inside the pointer band",
+        "leader 'the course symbol for DECEMBER 22ND, 2 P.M., PREQUALIFICATION DUE' is drawn 93 px at 90 degrees, inside the pointer band",
+        "leader 'the course symbol for AROUND APRIL 2027, CABLE BID REQUEST EXPECTED' is drawn 69 px at 60 degrees, inside the pointer band",
+        "leader \"the course symbol for 2027, FACTORY CAPACITY, AEA'S AIM\" is drawn 99 px at 90 degrees, inside the pointer band",
+        "leader 'the course symbol for JUNE 2032, IN SERVICE, SCHEDULED' is drawn 87 px at 90 degrees, inside the pointer band"
+      ],
+      "fits": [
+        "hl 'AEA says it won't wait for full funding.' fits 1/1 lines at 75.5px",
+        "bd 'It aims, if funding allows, to secure submar' fits 3/4 lines at 33.5px"
+      ],
+      "asserts": [
+        "'the cable, 35 statute miles at 11 px a mile' holds: 385 vs 384.849 px (within 4)",
+        "'two fixes and three dead-reckoning marks on the course' holds: 5 vs 5 symbols (within 0)"
+      ]
+    },
+    {
+      "file": "slide-07.html",
+      "fails": [],
+      "warns": [],
+      "motifs": [
+        "'the whole chart sheet pinned to the wall': canvas 48.4 dE, page 52.5 dE, 100% of its rect is clear of opaque DOM",
+        "'the small magenta cable across the inlet': canvas 83.0 dE, page 83.1 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "fits": [
+        "ln '35 miles of cable under a tidethat runs 3 to' fits 2/2 lines at 71.5px"
+      ],
+      "asserts": [
+        "'the cable, 35 statute miles at 6 px a mile' holds: 210 vs 209.923 px (within 4)"
+      ]
+    },
+    {
+      "file": "slide-08.html",
+      "fails": [],
+      "warns": [],
+      "contacts": [
+        "'the cartouche card on the chart': shadow L* 71.3 vs ground L* 89.4, dL 18.1 at 432w"
+      ],
+      "motifs": [
+        "'the engraved fibre section with 48 fibres': canvas 84.3 dE, page 84.7 dE, 100% of its rect is clear of opaque DOM",
+        "'the brass divider point entering at the right edge': canvas 46.4 dE, page 52.3 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "scales": [
+        "'the hero dollar scale on the card, $413 million over 920 px' runs 0 million dollars at 80 to 413 million dollars at 1000; 4 declared mark(s), and the band's census finds no others"
+      ],
+      "fits": [
+        "hl 'Keep this. CIPLink's money and plan, per AEA' fits 1/1 lines at 62.5px"
+      ],
+      "asserts": [
+        "'48 fibres in the section, one dot each' holds: 48 vs 48 fibres, counted over 48 declared marks (within 0)",
+        "'48 fibres in the section, one dot each': 48 mark centres probed at r=4px, cohort median 85.0 dE, all present (weakest 84.4 dE)",
+        "\"the hero scale's secured segment ends at $270.7 million\" holds: 683.04 vs 683.012 px (within 0.5)",
+        "\"the hero scale's federal segment, $206.5 million\" holds: 460 vs 460 px (within 0.5)"
+      ]
+    },
+    {
+      "file": "slide-09.html",
+      "fails": [],
+      "warns": [
+        "contact shadow: 'the closed dividers lying on the paper': shadow L* 87.6 vs ground L* 94.2, dL 6.6 at 432w -- under the 8.0 L* comfort band; it reads, barely"
+      ],
+      "motifs": [
+        "'the whole schematic cable, one uniform magenta': canvas 82.5 dE, page 82.6 dE, 94% of its rect is clear of opaque DOM (div.topo stands on the rest)",
+        "'the closed dividers lying along the phantom $142.3 million': canvas 59.4 dE, page 79.4 dE, 75% of its rect is clear of opaque DOM (div.t stands on the rest)",
+        "'the closed dividers' knurl end on $270.7 million': canvas 63.6 dE, page 75.3 dE, 100% of its rect is clear of opaque DOM",
+        "'the closed dividers' points on $413 million': canvas 31.3 dE, page 80.4 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "scales": [
+        "'the dollar scale, $413 million over 840 px' runs 0 million dollars at 120 to 413 million dollars at 960; 4 declared mark(s), and the band's census finds no others"
+      ],
+      "fits": [
+        "ask 'State capital money, federal loans, more AEA' fits 4/6 lines at 67.5px"
+      ],
+      "asserts": [
+        "'the cable, 35 statute miles at 13 px a mile' holds: 455 vs 454.836 px (within 3)",
+        "\"the dollar scale's secured end, $270.7 million of $413 million\" holds: 670.58 vs 670.576 px (within 0.5)",
+        "\"the closed dividers' knurl end on $270.7 million\" holds: 670.576 vs 670.576 px (within 4)",
+        "\"the closed dividers' points on $413 million\" holds: 960 vs 960 px (within 4)"
+      ]
+    }
+  ],
+  "fails": 0,
+  "warns": 9,
+  "verdict": "WARN",
+  "reuse": {
+    "limit": 3,
+    "recorded": 9,
+    "helpers": [],
+    "functions": []
+  }
+}

@@ -1,0 +1,130 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#F4EFE3}
+canvas#art{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:0}
+.t{position:absolute;z-index:3;color:#1C2531}
+.line{left:80px;top:96px;width:920px;font-family:"Instrument Serif",serif;font-weight:400;font-size:64px;line-height:1.08;letter-spacing:-0.01em}
+.topo{position:absolute;z-index:3;font-family:"Bricolage Grotesque",sans-serif;font-weight:600;font-stretch:75%;font-size:24px;letter-spacing:.08em;color:#1C2531;white-space:nowrap;text-shadow:0 0 3px #F3E8C6,0 0 3px #F3E8C6,0 0 6px #F3E8C6}
+.water{position:absolute;z-index:3;font-family:"Instrument Serif",serif;font-style:italic;font-size:30px;letter-spacing:.06em;color:#1C2531;white-space:nowrap;text-shadow:0 0 3px #FBF9F3,0 0 6px #FBF9F3}
+.fx{position:absolute;z-index:3;top:1278px;font-family:"JetBrains Mono",monospace;font-size:18px;color:#8B8577;letter-spacing:.04em}
+</style></head>
+<body data-breather data-ink='[{"hex":"#FFC72C","means":"on paper and certain, the Polaris on the rose","state":"present"},{"hex":"#A81F7D","means":"the schematic cable","state":"present"}]'>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="t line" id="ln">35 miles of cable under a tide<br>that runs 3 to 6 knots.</div>
+<div id="labels"></div>
+<div class="fx" style="left:80px" data-decorative>alaskaaihq.com</div>
+<div class="fx" style="left:0;width:1080px;text-align:center" data-decorative>61&deg;08'N 151&deg;05'W</div>
+<div class="fx" style="right:80px" data-decorative>07 / 09</div>
+<script src="@@ASSETS@@/js/d3.v7.min.js"></script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/akgeo.js"></script>
+<script src="@@ASSETS@@/js/akscribe.js"></script>
+<script src="@@ASSETS@@/js/akpost.js"></script>
+<script src="@@ASSETS@@/js/aktype.js"></script>
+<script src="@@ASSETS@@/js/akchart.js"></script>
+<script>
+window.renderReady = (async () => {
+  const A = '@@ASSETS@@';
+  if (document.readyState !== 'complete') await new Promise(r => window.addEventListener('load', r, { once: true }));
+  await new Promise(r => setTimeout(r, 0));
+  await document.fonts.ready;
+  AK.fitText(document.getElementById('ln'), { min: 60, max: 72, maxLines: 2, authored: true });
+
+  const cv = document.getElementById('art'), cx = cv.getContext('2d');
+  cx.setTransform(2, 0, 0, 2, 0, 0);
+  cx.fillStyle = CH.PAL.paper; cx.fillRect(0, 0, 1080, 1350);
+  const D = await CH.load(A);
+  // viewport F: the widest, 6 px a statute mile. The whole DEM sheet, pinned to the wall
+  const V = CH.view(D.ak, [-150.75, 60.85], 6, [540, 790]);
+  const m = D.dem.meta, E = [];
+  for (let i = 0; i <= 40; i++) E.push(V.proj([m.west + (m.east - m.west) * i / 40, m.north]));
+  for (let i = 0; i <= 40; i++) E.push(V.proj([m.east, m.north - (m.north - m.south) * i / 40]));
+  for (let i = 0; i <= 40; i++) E.push(V.proj([m.east - (m.east - m.west) * i / 40, m.south]));
+  for (let i = 0; i <= 40; i++) E.push(V.proj([m.west, m.south + (m.north - m.south) * i / 40]));
+  const inset = (p, k) => { const c = [540, 790]; return [p[0] + (c[0] - p[0]) * k, p[1] + (c[1] - p[1]) * k]; };
+  const SH = E.map(p => inset(p, 0.006));                       // a hair inside the DEM's edge, so no fade shows
+  const sheet = () => { cx.beginPath(); SH.forEach((p, i) => i ? cx.lineTo(p[0], p[1]) : cx.moveTo(p[0], p[1])); cx.closePath(); };
+  // the sheet's cast on the wall: ambient, then tight
+  cx.save(); cx.filter = 'blur(14px)'; cx.fillStyle = 'rgba(40,30,15,0.22)'; cx.translate(8, 14); sheet(); cx.fill(); cx.restore();
+  cx.save(); cx.filter = 'blur(2px)'; cx.fillStyle = 'rgba(40,30,15,0.30)'; cx.translate(1.5, 2.5); sheet(); cx.fill(); cx.restore();
+  const xs = SH.map(p => p[0]), ys = SH.map(p => p[1]);
+  const WIN = { x: Math.floor(Math.min(...xs)), y: Math.floor(Math.min(...ys)), w: 0, h: 0 };
+  WIN.w = Math.ceil(Math.max(...xs)) - WIN.x; WIN.h = Math.ceil(Math.max(...ys)) - WIN.y;
+  // aerial haze: the far (north) shore lighter, up to 30 percent toward paper
+  const haze = (x, y) => 0.30 * Math.min(1, Math.max(0, (1000 - y) / 700));
+  cx.save(); sheet(); cx.clip();
+  cx.fillStyle = CH.PAL.deep; cx.fillRect(WIN.x, WIN.y, WIN.w, WIN.h);
+  const G = CH.paint(cx, V, D.dem, Object.assign({ haze }, WIN));
+  CH.iso(cx, G, [-40, -20], { color: CH.PAL.ink, width: 0.4, alpha: 0.2, dash: [4, 3] });
+  const wet = (x, y) => { const i = Math.round(x - G.x), j = Math.round(y - G.y);
+    return i >= 0 && j >= 0 && i < G.w && j < G.h && G.z[j * G.w + i] < -0.5; };
+
+  // labels first, so the streamlines can stay clear of them
+  const lay = document.getElementById('labels');
+  const anc = CH.label(lay, V, D.gaz, 'Anchorage', 'ANCHORAGE', 12, -30); CH.dot(cx, anc.xy);
+  const kal = CH.label(lay, V, D.gaz, 'Kalgin Island', 'KALGIN ISLAND', 22, -10);
+  const fi = CH.label(lay, V, D.gaz, 'Fire Island', 'FIRE ISLAND', -128, 8);
+  const ka = CH.label(lay, V, D.gaz, 'Knik Arm', 'Knik Arm', 0, 0, 'water', { at: V.proj([-149.80, 61.40]) });
+  const ta = CH.label(lay, V, D.gaz, 'Turnagain Arm', 'Turnagain Arm', 0, 0, 'water', { at: V.proj([-149.80, 60.99]) });
+  const pad = 10;
+  const boxes = [anc.el, kal.el, fi.el, ka.el, ta.el, document.getElementById('ln')].map(e => { const b = e.getBoundingClientRect(); return [b.left - pad, b.top - pad, b.width + 2 * pad, b.height + 2 * pad]; });
+  const reserved = (x, y) => boxes.some(b => x > b[0] && x < b[0] + b[2] && y > b[1] && y < b[1] + b[3]);
+
+  // faint streamlines, 160 of them, along the inlet's own bearing, as on 03 (3 to 6 knots, 12 px a knot scaled by 6/30)
+  AK.reseed(CH.SEED + 7);
+  const rnd = AK.rng(CH.SEED + 7), up = Math.atan2(-0.60, 0.80);
+  const field = (x, y) => { const e = 0.5, f = (a, b) => AK.fbm2(a * 0.008, b * 0.008, { octaves: 2 });
+    const cxl = (f(x, y + e) - f(x, y - e)) / (2 * e), cyl = -(f(x + e, y) - f(x - e, y)) / (2 * e);
+    const vx = Math.cos(up) + 40 * cxl, vy = Math.sin(up) + 40 * cyl, n = Math.hypot(vx, vy) || 1; return [vx / n, vy / n]; };
+  const trails = []; let tries = 0;
+  while (trails.length < 160 && tries < 30000) { tries++;
+    const x0 = WIN.x + rnd() * WIN.w, y0 = WIN.y + rnd() * WIN.h;
+    if (!wet(x0, y0) || reserved(x0, y0)) continue;
+    const L = 12 * (3 + 3 * rnd()) * 0.6, pts = [[x0, y0]]; let x = x0, y = y0, s = 0;
+    while (s < L) { const v = field(x, y); x += v[0] * 1.5; y += v[1] * 1.5; s += 1.5; if (!wet(x, y) || reserved(x, y)) break; pts.push([x, y]); }
+    if (pts.length > 6) trails.push(pts); }
+  cx.strokeStyle = CH.PAL.ink; cx.lineCap = 'round'; cx.lineWidth = 0.8; cx.globalAlpha = 0.25;
+  trails.forEach(t => { cx.beginPath(); t.forEach((p, i) => i ? cx.lineTo(p[0], p[1]) : cx.moveTo(p[0], p[1])); cx.stroke(); });
+  cx.globalAlpha = 1;
+  CH.iso(cx, G, [0.5], { color: CH.PAL.ink, width: 0.9 });
+  const cab = CH.cable(V);
+  CH.drawCable(cx, cab, { wave: 10, amp: 1.8, width: 1.8 });
+  cx.restore();
+  cx.save(); cx.strokeStyle = 'rgba(28,37,49,0.45)'; cx.lineWidth = 0.7; sheet(); cx.stroke(); cx.restore();
+
+  // the pins: brass, one at each corner of the sheet, each with its own short cast
+  const corners = [E[0], E[41], E[82], E[123]].map(p => inset(p, 0.035));
+  corners.forEach(p => {
+    cx.save(); cx.filter = 'blur(2px)'; cx.fillStyle = 'rgba(30,22,10,0.40)'; cx.beginPath(); cx.ellipse(p[0] + 4, p[1] + 6, 8, 6, 0, 0, Math.PI * 2); cx.fill(); cx.restore();
+    const g = cx.createRadialGradient(p[0] - 3, p[1] - 3, 1, p[0], p[1], 9);
+    g.addColorStop(0, '#F4DFA6'); g.addColorStop(0.45, '#C9A050'); g.addColorStop(1, '#6E5122');
+    cx.fillStyle = g; cx.beginPath(); cx.arc(p[0], p[1], 9, 0, Math.PI * 2); cx.fill();
+    cx.strokeStyle = 'rgba(28,37,49,0.5)'; cx.lineWidth = 0.6; cx.stroke();
+  });
+
+  // the edge-tease: slide 08's cartouche card corner slides in at the bottom right
+  cx.save(); cx.translate(1080, 1096); cx.rotate(-0.05);
+  cx.save(); cx.filter = 'blur(6px)'; cx.fillStyle = 'rgba(30,22,10,0.28)'; cx.fillRect(-126, 6, 160, 140); cx.restore();
+  cx.fillStyle = CH.PAL.deep; cx.fillRect(-130, 0, 160, 140);
+  cx.strokeStyle = CH.PAL.ink; cx.lineWidth = 1.2; cx.strokeRect(-130, 0, 160, 140);
+  cx.lineWidth = 0.6; cx.strokeRect(-122, 8, 150, 130);
+  cx.restore();
+
+  AKPOST.grade(cx, { w: 1080, h: 1350, exposure: 0, filmic: false, saturation: 1.0, contrast: 1.02,
+    lift: [0.004, 0.004, 0.008], gain: [1.0, 0.997, 0.99], vignette: 0.05,
+    grain: { amount: 0.03, size: 1, seed: CH.SEED + 7 }, dither: true });
+  // the rose and its gold Polaris, drawn after the grade so the gold stays true
+  CH.rose(cx, 840, 1010, 46);
+
+  window.__akAssert = [
+    { what: "the cable, 35 statute miles at 6 px a mile", expect: CH.CABLE_MILES * V.ppm, actual: cab.lengthPx, tol: 4, unit: "px" }
+  ];
+  window.__akMotifs = [
+    { what: "the whole chart sheet pinned to the wall", rect: [WIN.x, WIN.y + 300, 300, 300] },
+    { what: "the small magenta cable across the inlet", rect: [Math.min(...cab.xy.map(p => p[0])) - 10, Math.min(...cab.xy.map(p => p[1])) - 10, 80, 200] }
+  ];
+  return true;
+})();
+</script></body></html>

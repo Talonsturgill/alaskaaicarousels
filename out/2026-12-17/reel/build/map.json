@@ -1,0 +1,42 @@
+{
+ "projection": {
+  "type": "conicEqualArea",
+  "parallels": [
+   55,
+   65
+  ],
+  "rotate": [
+   154,
+   0
+  ],
+  "center": [
+   0,
+   50
+  ],
+  "scale": 54150.0,
+  "translate": [
+   18356.808983965177,
+   20194.870699923624
+  ]
+ },
+ "labels": [
+  {
+   "place": "Anchorage",
+   "text": "ANCHORAGE",
+   "x": 20214.28,
+   "y": 9538.99
+  },
+  {
+   "place": "Kenai",
+   "text": "KENAI",
+   "x": 19625.4,
+   "y": 10199.69
+  },
+  {
+   "place": "Cook Inlet",
+   "text": "Cook Inlet",
+   "x": 19947.32,
+   "y": 9680.43
+  }
+ ]
+}

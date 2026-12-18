@@ -1,0 +1,133 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#F4EFE3}
+canvas#art{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:0}
+.t{position:absolute;z-index:3;color:#1C2531}
+h1{left:80px;top:80px;width:920px;font-family:"Instrument Serif",serif;font-weight:400;font-size:64px;line-height:1.02;letter-spacing:-0.02em;white-space:nowrap}
+.ttl{left:104px;top:234px;font-family:"JetBrains Mono",monospace;font-size:24px;letter-spacing:.12em}
+.rl{left:112px;width:520px;font-family:"Bricolage Grotesque",sans-serif;font-size:28px;line-height:1.22}
+.rf{right:104px;font-family:"JetBrains Mono",monospace;font-size:30px;font-variant-numeric:tabular-nums lining-nums;text-align:right;white-space:nowrap}
+.sp{left:128px;width:660px;font-family:"Bricolage Grotesque",sans-serif;font-size:24px;line-height:1.4}
+.fx{position:absolute;z-index:3;top:1278px;font-family:"JetBrains Mono",monospace;font-size:18px;color:#8B8577;letter-spacing:.04em}
+</style></head>
+<body data-contacts='[{"what":"the cartouche card on the chart","shadow":[[527,1146,26,10]],"ground":[[527,1184,26,10]]}]' data-ink='[{"hex":"#FFC72C","means":"on paper and certain, the secured money: row 4 marker and the secured segment, and the Polaris","state":"present"},{"hex":"#A81F7D","means":"the schematic cable under the card","state":"present"}]'
+ data-scale='[{"what":"the hero dollar scale on the card, $413 million over 920 px","axis":"x","unit":"million dollars","from":[80,0],"to":[1000,413],"band":[687,699],"marks":[{"at":80,"means":"$0, the start of the budget"},{"at":540,"means":"$206.5 million, the end of the DOE GRIP award (C47)"},{"at":683.04,"means":"$270.7 million, the end of the $64.2 million secured, where the $142.3 million to be found begins (C48, C49)"},{"at":1000,"means":"$413 million, the whole budget (C46)"}]}]'>
+<canvas id="art" width="2160" height="2700"></canvas>
+<h1 class="t" id="hl">Keep this. CIPLink's money and plan, per AEA.</h1>
+<div class="t ttl">CIPLINK CAPITAL STACK, ADDENDUM 03</div>
+<div class="t rl" style="top:300px">Total budget</div><div class="t rf" style="top:298px">about $413 million</div>
+<div class="t rl" style="top:358px">DOE GRIP award</div><div class="t rf" style="top:356px">$206.5 million</div>
+<div class="t rl" style="top:416px">Non-federal share required</div><div class="t rf" style="top:414px">$206.5 million</div>
+<div class="t rl" id="r4" style="top:474px">Secured, state appropriations and AEA bonds</div><div class="t rf" style="top:472px">$64.2 million</div>
+<div class="t rl" id="r5" style="top:568px">Still to be found</div><div class="t rf" style="top:566px">$142.3 million</div>
+<div class="t sp" id="p1" style="top:752px">35-mile subsea cable, converter stations near Beluga and Soldotna</div>
+<div class="t sp" id="p2" style="top:840px">100 MW at start, designed for 200 MW</div>
+<div class="t sp" id="p3" style="top:894px">A separate 48-fiber armored optic cable</div>
+<div class="t sp" id="p4" style="top:948px">Three procurement packages, converter design proposals due January 28th, 2027</div>
+<div class="fx" style="left:80px" data-decorative>alaskaaihq.com</div>
+<div class="fx" style="left:0;width:1080px;text-align:center" data-decorative>61&deg;08'N 151&deg;05'W</div>
+<div class="fx" style="right:80px" data-decorative>08 / 09</div>
+<script src="@@ASSETS@@/js/d3.v7.min.js"></script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/akgeo.js"></script>
+<script src="@@ASSETS@@/js/akscribe.js"></script>
+<script src="@@ASSETS@@/js/akpost.js"></script>
+<script src="@@ASSETS@@/js/aktype.js"></script>
+<script src="@@ASSETS@@/js/akchart.js"></script>
+<script>
+window.renderReady = (async () => {
+  const A = '@@ASSETS@@';
+  if (document.readyState !== 'complete') await new Promise(r => window.addEventListener('load', r, { once: true }));
+  await new Promise(r => setTimeout(r, 0));
+  await document.fonts.ready;
+  AK.fitText(document.getElementById('hl'), { min: 54, max: 64, maxLines: 1 });
+
+  const cv = document.getElementById('art'), cx = cv.getContext('2d');
+  cx.setTransform(2, 0, 0, 2, 0, 0);
+  cx.fillStyle = CH.PAL.paper; cx.fillRect(0, 0, 1080, 1350);
+  const D = await CH.load(A);
+  // viewport B muted 30 percent toward paper: the chart the card is laid on
+  const WIN = { x: 0, y: 176, w: 1080, h: 1048 };
+  const V = CH.view(D.ak, [-150.95, 60.90], 9, [540, 700]);
+  const G = CH.paint(cx, V, D.dem, Object.assign({ haze: () => 0.30 }, WIN));
+  cx.save(); cx.beginPath(); cx.rect(WIN.x, WIN.y, WIN.w, WIN.h); cx.clip();
+  CH.iso(cx, G, d3.range(200, 2600, 200), { color: CH.PAL.contour, width: 0.5, alpha: 0.35 });
+  CH.iso(cx, G, [0.5], { color: CH.PAL.ink, width: 0.9, alpha: 0.7 });
+  const cab = CH.cable(V);
+  CH.drawCable(cx, cab, { wave: 16, amp: 2.6, width: 2.3 });
+  cx.restore();
+  cx.save(); cx.strokeStyle = CH.PAL.ink; cx.lineWidth = 1.4;
+  [WIN.y, WIN.y + WIN.h].forEach(y => { cx.beginPath(); cx.moveTo(0, y); cx.lineTo(1080, y); cx.stroke(); });
+  cx.restore();
+
+  // the cartouche card, with a two-part contact shadow on the chart
+  const C = { x: 56, y: 206, w: 968, h: 940 };
+  cx.save(); cx.filter = 'blur(8px)'; cx.fillStyle = 'rgba(30,22,10,0.26)'; cx.fillRect(C.x + 4, C.y + 10, C.w, C.h); cx.restore();
+  cx.save(); cx.filter = 'blur(1px)'; cx.fillStyle = 'rgba(30,22,10,0.40)'; cx.fillRect(C.x + 1, C.y + 2, C.w, C.h); cx.restore();
+  cx.fillStyle = CH.PAL.deep; cx.fillRect(C.x, C.y, C.w, C.h);
+  const rs = AK.rng(CH.SEED + 8);
+  for (let i = 0; i < 5000; i++) { cx.fillStyle = rs() < 0.5 ? 'rgba(120,100,70,0.05)' : 'rgba(255,255,255,0.3)'; cx.fillRect(C.x + rs() * C.w, C.y + rs() * C.h, 0.8, 0.8); }
+  cx.strokeStyle = CH.PAL.ink; cx.lineWidth = 1.6; cx.strokeRect(C.x + 10, C.y + 10, C.w - 20, C.h - 20);
+  cx.lineWidth = 0.6; cx.strokeRect(C.x + 16, C.y + 16, C.w - 32, C.h - 32);
+  // hairline rules: under the title, between rows, above the spec strip
+  cx.strokeStyle = CH.PAL.ink; cx.lineWidth = 0.6;
+  [278, 340, 398, 456, 552, 728].forEach(y => { cx.beginPath(); cx.moveTo(104, y); cx.lineTo(976, y); cx.stroke(); });
+  // row 5 carries a phantom-dash underline: still to be found
+  cx.save(); cx.strokeStyle = CH.PAL.phantom; cx.lineWidth = 1.4; cx.setLineDash([30, 5, 6, 5, 6, 5]);
+  cx.beginPath(); cx.moveTo(112, 606); cx.lineTo(976, 606); cx.stroke(); cx.restore();
+  // spec ticks
+  ['p1', 'p2', 'p3', 'p4'].forEach(id => { const e = document.getElementById(id);
+    cx.fillStyle = CH.PAL.ink; cx.fillRect(104, e.offsetTop + 14, 10, 2); });
+
+  // the fibre section: a cable cross-section, 48 fibres in a 6 x 8 hex pack, armour as engraved wires
+  const FX = 880, FY = 900;
+  const fib = [];
+  for (let r = 0; r < 6; r++) for (let c = 0; c < 8; c++) fib.push([FX - 31.5 + c * 9 + (r % 2 ? 4.5 : 0) - 2.25, FY - 19.5 + r * 7.8]);
+  cx.save();
+  cx.fillStyle = '#E4DED0'; cx.beginPath(); cx.arc(FX, FY, 62, 0, Math.PI * 2); cx.fill();
+  cx.strokeStyle = CH.PAL.ink; cx.lineWidth = 1.2; cx.stroke();
+  for (let i = 0; i < 40; i++) { const a = i / 40 * Math.PI * 2;
+    cx.beginPath(); cx.arc(FX + Math.cos(a) * 54, FY + Math.sin(a) * 54, 4.1, 0, Math.PI * 2);
+    cx.fillStyle = '#C9C3B4'; cx.fill(); cx.lineWidth = 0.6; cx.stroke(); }
+  cx.fillStyle = CH.PAL.deep; cx.beginPath(); cx.arc(FX, FY, 46, 0, Math.PI * 2); cx.fill(); cx.lineWidth = 0.9; cx.stroke();
+  cx.beginPath(); cx.arc(FX, FY, 42, 0, Math.PI * 2); cx.lineWidth = 0.5; cx.stroke();
+  cx.fillStyle = CH.PAL.ink; fib.forEach(p => { cx.beginPath(); cx.arc(p[0], p[1], 2.6, 0, Math.PI * 2); cx.fill(); });
+  cx.restore();
+
+  // the edge-tease: a brass divider point enters the right edge at y 1180
+  cx.save(); cx.translate(1080, 1184); cx.rotate(Math.PI - 0.16);
+  cx.save(); cx.filter = 'blur(3px)'; cx.fillStyle = 'rgba(30,22,10,0.35)';
+  cx.beginPath(); cx.moveTo(-6, -8); cx.lineTo(150, -1); cx.lineTo(-6, 14); cx.closePath(); cx.fill(); cx.restore();
+  const bg = cx.createLinearGradient(0, -10, 0, 10);
+  bg.addColorStop(0, '#E8CF8A'); bg.addColorStop(0.5, '#B8903E'); bg.addColorStop(1, '#6E5122');
+  cx.fillStyle = bg; cx.beginPath(); cx.moveTo(-10, -10); cx.lineTo(96, -5); cx.lineTo(96, 5); cx.lineTo(-10, 10); cx.closePath(); cx.fill();
+  const sg = cx.createLinearGradient(0, -5, 0, 5);
+  sg.addColorStop(0, '#F2F4F5'); sg.addColorStop(0.5, '#9AA3A8'); sg.addColorStop(1, '#4E565B');
+  cx.fillStyle = sg; cx.beginPath(); cx.moveTo(96, -5); cx.lineTo(146, 0); cx.lineTo(96, 5); cx.closePath(); cx.fill();
+  cx.strokeStyle = 'rgba(28,37,49,0.6)'; cx.lineWidth = 0.6; cx.beginPath(); cx.moveTo(-10, -10); cx.lineTo(96, -5); cx.lineTo(146, 0); cx.lineTo(96, 5); cx.lineTo(-10, 10); cx.stroke();
+  cx.restore();
+
+  AKPOST.grade(cx, { w: 1080, h: 1350, exposure: 0, filmic: false, saturation: 1.0, contrast: 1.02,
+    lift: [0.004, 0.004, 0.008], gain: [1.0, 0.997, 0.99], vignette: 0.05,
+    grain: { amount: 0.03, size: 1, seed: CH.SEED + 8 }, dither: true });
+  // gold after the grade: row 4's marker, the secured segment (in the scale) and the Polaris
+  const r4 = document.getElementById('r4');
+  cx.fillStyle = CH.PAL.gold; cx.fillRect(86, r4.offsetTop + 8, 16, 16);
+  cx.strokeStyle = CH.PAL.ink; cx.lineWidth = 1.2; cx.strokeRect(86, r4.offsetTop + 8, 16, 16);
+  const ds = CH.dollarScale(cx, { x0: 80, x1: 1000, y: 640, h: 44 }, { phantomFill: CH.PAL.deep });
+  CH.rose(cx, 900, 1062, 34);
+
+  window.__akAssert = [
+    { what: "48 fibres in the section, one dot each", expect: 48, points: fib, unit: "fibres" },
+    { what: "the hero scale's secured segment ends at $270.7 million", expect: 683.04, actual: ds.xSec, tol: 0.5, unit: "px" },
+    { what: "the hero scale's federal segment, $206.5 million", expect: 460, actual: ds.xFed - ds.x0, tol: 0.5, unit: "px" }
+  ];
+  window.__akMotifs = [
+    { what: "the engraved fibre section with 48 fibres", rect: [FX - 64, FY - 64, 128, 128] },
+    { what: "the brass divider point entering at the right edge", rect: [930, 1150, 150, 60] }
+  ];
+  return true;
+})();
+</script></body></html>

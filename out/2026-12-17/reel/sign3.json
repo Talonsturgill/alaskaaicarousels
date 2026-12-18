@@ -1,0 +1,25 @@
+{"agent": "fact-checker",
+ "edition": "2026-12-17",
+ "lane": "deck",
+ "round": "resign3",
+ "verdict": "signed",
+ "lines": [
+  {"n": 1, "claims": ["C49", "C47", "C48"], "ok": true,
+   "evidence": "leaving a remaining non-federal cost-share requirement of $142.3 million. (Addendum 03, Answer 7, C49; AEA December 1st release 'remaining identified funding need of $142.3 million'). Word for word as signed in sign2.json; hook_options[0] and hook_stake 'needs $142.3 million' unchanged and still match.",
+   "fix": null},
+  {"n": 2, "claims": ["C61", "C78"], "ok": true,
+   "evidence": "Alaska Energy Authority - Bulk Fuel Upgrades AP 2,000,000 ... Alaska Energy Authority - Round 19 Renewable Energy Project Grants (AS 42.45.045) [FY28Gov_capital_projects_by_dept_12-15-26]; Dec 15, 2026 - Governor's Proposed budget released. Word for word as signed in sign2.json, C61 only as the December 15th list's content.",
+   "fix": null},
+  {"n": 3, "claims": ["C51"], "ok": true,
+   "evidence": "AEA does not intend to defer procurement activities pending resolution of the entire project funding requirement. (Answer 8) ... including securing submarine cable manufacturing capacity in 2027 (Answer 13). 'says it won't wait for the full sum' renders 'does not intend to defer ... pending resolution of the entire project funding requirement' as an attributed intention; 'aims to lock in cable factory capacity in twenty twenty seven' renders 'securing submarine cable manufacturing capacity in 2027' (lock in = secure, factory = manufacturing). Answer 9 'subject to funding availability' is carried by 'says' and 'aims'.",
+   "fix": null},
+  {"n": 4, "claims": ["C44", "C45"], "ok": true,
+   "evidence": "Responses remain due by December 22nd, 2:00 pm Alaska Time (Addendum #3). (Addendum 04, C44); The prequalification (PQ) in this solicitation is an expression of interest under Alaska Statute 36.30.265 as part of a multi-step process. There will be a later request for proposals issued that is limited to the offerors (C45); The cable supplier / installer is responsible (Addendum 03, Answer 3). 'to prequalify' is a purpose clause naming AEA's own PQ step, not a promise of qualification; 'must ... by December 22nd' holds because the later RFP is limited to PQ offerors and responses are due that date. No 'bid', 'call' or 'cable makers'.",
+   "fix": null},
+  {"n": 5, "claims": ["C50"], "ok": true,
+   "evidence": "these options, which include: Additional State capital appropriations; Federal loan and financing programs, including those administered by the U.S. Department of Agriculture and U.S. Department of Energy; Additional bond financing through AEA's existing bonding authority; and Other potential State financing mechanisms, including general obligation bonds. (Answer 7). 'state bonds' fairly renders state general obligation bonds under the State financing mechanisms bullet and stays distinct from 'more of its own bonds' (AEA bonding authority); 'more state money' = additional State capital appropriations; 'federal loan programs' = Federal loan and financing programs. List open with 'include' twice.",
+   "fix": null}
+ ],
+ "hook_stake_fix": null,
+ "notes": []
+}

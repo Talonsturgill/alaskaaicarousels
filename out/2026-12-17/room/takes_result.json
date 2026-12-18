@@ -1,0 +1,46 @@
+{
+ "ok": true,
+ "voice": "Sulafat",
+ "models": [
+  "gemini-3.1-flash-tts-preview"
+ ],
+ "seconds": 32.25,
+ "source": ".tmp/reel-voice (deck_reel --measure takes, the cache the final mix reuses)",
+ "takes": [
+  {
+   "line": "Alaska's energy authority needs $142.3 million more to build the Cook Inlet power link.",
+   "file": "8031333f41a98f900a06.wav",
+   "seconds": 6.11,
+   "model": "gemini-3.1-flash-tts-preview",
+   "heard": "Alaska's Energy Authority needs 142.3 million more to build the Cook Inlet Powerlink."
+  },
+  {
+   "line": "But the governor's December 15th capital list carries two energy authority lines, and none for the link.",
+   "file": "398ebf4136b1642a56dc.wav",
+   "seconds": 5.38,
+   "model": "gemini-3.1-flash-tts-preview",
+   "heard": "But the governor's December 15th capitalist carries two energy authority lines and none for the link."
+  },
+  {
+   "line": "Still, the authority says it won't wait for the full sum. It aims to lock in a cable plant slot in twenty twenty seven.",
+   "file": "c75cf35a1ab835a80ff9.wav",
+   "seconds": 6.77,
+   "model": "gemini-3.1-flash-tts-preview",
+   "heard": "Still, the authority says it won't wait for the full sun. It aims to lock in a cable plant slot in 2027."
+  },
+  {
+   "line": "So cable suppliers and installers must turn in their answers by December 22nd to prequalify for the work.",
+   "file": "793cefe950f178138444.wav",
+   "seconds": 6.32,
+   "model": "gemini-3.1-flash-tts-preview",
+   "heard": "So cable suppliers and installers must turn in their answers by December 22 to pre-qualified for the work."
+  },
+  {
+   "line": "Now its options include more state money and federal loan programs. They also include more of its own bonds and state bonds.",
+   "file": "eff565036de35f112b69.wav",
+   "seconds": 7.67,
+   "model": "gemini-3.1-flash-tts-preview",
+   "heard": "Now, its options include more state money and federal loan programs. They also include more of its own bonds and state bonds."
+  }
+ ]
+}

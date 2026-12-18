@@ -255,3 +255,51 @@
 - Brief: out/2026-12-17/briefs/5-reel-resign-fact-checker-1.md; result out/2026-12-17/reel/sign2.json (sign.json kept). Checker may trim spoken length (A11 pace near 160) but never spells a number out.
 - Next runner: on signed_with_edits apply fixes (hook_options[0]/hook_stake with line 1), `reel_voice.py --lint narration.json --film`, recompute sha_of, write fact_check; then brief a NEW deck Reel build producer from brief step 1 (Gemini left 15 post / 57 run; spend booked under tag "reel").
 - automation_retro.md: voice gate digit mismatch, A11 digit count, Gemini spend under "reel" not the edition, failed takes not cached. copy_room/ untouched.
+
+## phase 6 steps 5 to 6 (copy chamber): DONE (copy locked)
+- caption.txt: "Cable makers' answers" -> "Cable suppliers' answers" (fact-checker term, C44). 900 chars, at the 900 cap, no trim needed. caption_check PASS, 0 fails, 0 warns.
+- out/2026-12-17/copy.json built: post_copy = caption.txt byte for byte, voice true, instagram_caption, search_title, search_description, document_title (cable suppliers), caption_meta MAP MOVE / BRAID / PRICE, 9 slides with all 7 copywriter corrections applied (slide 08 spec 5 dropped). media_credits "" until the deck Reel's track is known (music_log, MacLeod credit block).
+- style_lint clean on every prose field. caption_check --copy LAST: PASS, 67 copy fields, report out/2026-12-17/caption_report.json, log copy_room/caption_check-copy.txt.
+- FOR PHASE 7: slide 04 headline at 64 px in a 320 px column wraps to about 5 lines (3-line rule). Widen the column or drop the size (storyboard risk flag says 58 px). Slide 08 is over the 50-word budget even without spec 5. Never print "out to bid" (storyboard PDF title is wrong); PDF metadata takes copy.json document_title.
+- run_state copy = done; checkpoint saved. Deck Reel re-sign under reel/ untouched.
+
+## phase 5 deck Reel re-sign applied: SPAWN 1 build producer (second)
+- sign2.json "signed", no edits. narration.json fact_check lines_sha256 e071bc64...3344 verified by shell (scene_plan.sha_of(lines) matches); lint --film clean, 82 words. No file changed.
+- Brief: out/2026-12-17/briefs/5-reel-build2-velocity-producer-1.md (restart at build step 1; Gemini 15 post / 57 run under tag "reel"; 2 re-voices left; A11 pace note for "$142.3"; round_cap 1 AT CAP).
+- Next runner: brief the video-judge (full panel first look per room status) on out/2026-12-17/reel/ from the producer's handoff.md; if the producer stopped at the voice gate again, re-sign route as before.
+- copy_room/ and out/2026-12-17/copy.json untouched (Phase 6 runner).
+
+## phase 5 deck Reel: A11 refused (147 wpm), denser re-signed script route, SPAWN 1 script producer
+- Build producer 2 voiced the signed lines once; room refused A11 at 147 wpm (L1 "$142.3 million" counts 2, spoken about 8; L5 comma list 140). Room still round voice, attempt 1, 2 re-voices left. Nothing built.
+- Decision (main session): line 1, hook_options, hook_who, hook_stake kept; lines 2 to 5 rewritten as plain short-word prose, 16 to 18 words each, no comma list, dollar figure once, same claims (C61 C78 / C51 / C44 C45 / C50).
+- Brief: out/2026-12-17/briefs/5-reel-script2-velocity-producer-1.md (moves fact_check to fact_check_superseded_2, lint clean, new sha in reel/handoff.md, no takes, never voice_takes.py).
+- Next runner: brief a fact-checker re-sign (result out/2026-12-17/reel/sign3.json, same shape as 5-reel-resign-fact-checker-1.md), apply fixes, lint, write fact_check with the new sha; then a NEW build producer from build step 1 (Gemini 10 post / 47 run under tag "reel"; result.json from .tmp/reel-voice cache, never voice_takes.py).
+- Retro: automation_retro.md logs the voice_takes.py cache miss (5 takes paid and unused, booked "untagged") and the A11 digit count. Phase 7 art files untouched.
+
+## phase 5 deck Reel re-sign 3 (denser script): SPAWN 1 fact-checker
+- reel/narration.json unchanged; sha_of(lines) = ef11256da4a46c2af5de1bdd426724cbd8dea33eb62078e9c4418272abf25a60 verified by shell; lint clean 92 words (line 2 kept for its free cached take).
+- Brief: out/2026-12-17/briefs/5-reel-resign2-fact-checker-1.md (checks "won't wait for the full sum" C51, "prequalify" C45/C44, "state bonds" = GO bonds C50); result out/2026-12-17/reel/sign3.json.
+- Beats fixed (no hash in the room, submit_beats validation re-run, still one sentence each): reel/beats.json and room/beats.json beat 4 "Cable makers'" -> "Cable suppliers'", beat 5 "must come from" -> "AEA's options include ..." (open list).
+- Next runner: on signed_with_edits apply fixes, `reel_voice.py --lint narration.json --film`, recompute sha_of, write fact_check; on signed confirm fact_check; then brief a NEW deck Reel build producer from build step 1 (Gemini 10 post / 47 run under tag "reel"; result.json from .tmp/reel-voice cache, never voice_takes.py).
+- Phase 7 art files untouched.
+
+## phase 5 deck Reel re-sign 3 applied: SPAWN 1 build producer (third)
+- sign3.json "signed", no fixes, hook_stake_fix null. narration.json fact_check lines_sha256 ef11256d...a60 verified by shell (scene_plan.sha_of(lines) matches); lint --film clean, 92 words. No reel file changed.
+- Room: round voice, attempt 1, revoices 0, round_cap 1. Gemini spent('reel') (8, 13): 10 post / 47 run; lines 1 and 2 cached free.
+- Brief: out/2026-12-17/briefs/5-reel-build3-velocity-producer-1.md (build step 1; result.json from .tmp/reel-voice cache, replace the old-lines result.json, never voice_takes.py).
+- Next runner: brief the video-judge (full panel first look per room status) on out/2026-12-17/reel/ from the producer's handoff.md; if the producer stopped at the voice gate again, re-sign route as before.
+- Phase 7 art files, copy_room/ and copy.json untouched.
+
+## phase 5 deck Reel: A11 refused at 157 wpm (line 1 at 107), line 1 lengthened: SPAWN 1 fact-checker (sign4)
+- reel/narration.json: line 1 = hook_options[0] "Alaska's energy authority needs $142.3 million more to build the Cook Inlet power link."; line 3 "... It aims to lock in a cable plant slot in twenty twenty seven."; pause_before_s[4] 0.6. hook_who/hook_stake unchanged. Lint --film clean 95 words. sha_of(lines) = f5acf9a46427accbfdf0a9a040425ecdf61048c1e4866e0a8a1a89883c4aff6d. Pre-edit copy reel/work/narration_preline1.json; reel/handoff.md updated.
+- Honest pace math: with 95 words fixed, the 2 words added to line 1 and 2 trimmed in line 3 are close to time neutral; the gain rests on line 1 re-voicing faster as a longer line plus 0.1 s of pause. Expect about 163 to 165 wpm.
+- Brief: out/2026-12-17/briefs/5-reel-resign4-fact-checker-1.md; result out/2026-12-17/reel/sign4.json.
+- Next runner: on signed_with_edits apply fixes, lint --film, recompute sha_of, write fact_check; then brief a NEW deck Reel build producer from build step 1 (voice once; lines 1 and 3 cost 2 takes; Gemini 7 post / 44 run under tag "reel"; result.json via reel/work/build_result.py, never voice_takes.py).
+
+## phase 5 deck Reel re-sign 4 applied: SPAWN 1 build producer (fourth)
+- sign4.json "signed", no fixes, hook_stake_fix null. narration.json fact_check lines_sha256 f5acf9a4...ff6d verified by shell (scene_plan.sha_of(lines) matches); lint --film clean, 95 words. No reel file changed.
+- Room: round voice, attempt 1, revoices 0 (2 left). Gemini spent('reel') (11, 16): 7 post / 44 run; next voicing costs 2 takes (lines 1, 3). run_cost review-room 9.6 percent, open.
+- Brief: out/2026-12-17/briefs/5-reel-build4-velocity-producer-1.md (build step 1; result.json via reel/work/build_result.py, never voice_takes.py).
+- A11 fallback in the brief: director_room.revoice is refused in round voice (needs plan..cut) and same words hit the cache, so the producer archives the slowest line's cache pair to reel/work/cache_archive/ and pays ONE fresh take of the same signed words (no reword, no new sign); still refused after that = STOP with numbers.
+- Next runner: brief the video-judge (full panel first look per room status) from reel/handoff.md; if the producer stopped at the voice gate again, the main session decides (no further rewording planned).
+- Phase 7 art files, copy_room/ and copy.json untouched.

@@ -1,0 +1,25 @@
+{"agent": "fact-checker",
+ "edition": "2026-12-17",
+ "lane": "deck",
+ "round": "resign4",
+ "verdict": "signed",
+ "lines": [
+  {"n": 1, "claims": ["C49", "C47", "C48"], "ok": true,
+   "evidence": "leaving a remaining non-federal cost-share requirement of $142.3 million. (Addendum 03, Answer 7, C49; AEA December 1st release 'remaining identified funding need of $142.3 million'). 'more' is the remaining need: C47 'a corresponding $206.5 million non-federal cost-share requirement' less C48 'AEA has secured $64.2 million in non-federal cost share' is 142.3, so the figure is what is left, not the whole cost (C46 'The current CIPLink project budget is approximately $413 million'). 'to build the Cook Inlet power link' holds because the requirement is the project's cost share against the whole CIPLink project budget, which covers the converter stations, the submarine cable and the overhead lines (C55), not the cable alone. No fix. hook_options[0] equals line 1; hook_who 'Alaska's energy authority' and hook_stake 'needs $142.3 million' are unchanged and sit in words 1 to 6.",
+   "fix": null},
+  {"n": 2, "claims": ["C61", "C78"], "ok": true,
+   "evidence": "Alaska Energy Authority - Bulk Fuel Upgrades AP 2,000,000 ... Alaska Energy Authority - Round 19 Renewable Energy Project Grants (AS 42.45.045) [FY28Gov_capital_projects_by_dept_12-15-26]; Dec 15, 2026 - Governor's Proposed budget released. Word for word as signed in sign3.json.",
+   "fix": null},
+  {"n": 3, "claims": ["C51"], "ok": true,
+   "evidence": "AEA does not intend to defer procurement activities pending resolution of the entire project funding requirement. (Answer 8) ... including securing submarine cable manufacturing capacity in 2027 (Answer 13). Sentence 1 is word for word as signed. 'aims to lock in a cable plant slot in twenty twenty seven' renders 'securing submarine cable manufacturing capacity in 2027': lock in = secure, a cable plant slot = reserved production capacity at a cable manufacturing plant, and the year attaches to the securing, as in the source. 'aims' with 'says' keeps it an intention, carrying Answer 9 'subject to funding availability'. No 'cable makers', no 'pair', no bid language.",
+   "fix": null},
+  {"n": 4, "claims": ["C44", "C45"], "ok": true,
+   "evidence": "Responses remain due by December 22nd, 2:00 pm Alaska Time (Addendum #3). (Addendum 04, C44); The prequalification (PQ) in this solicitation is an expression of interest under Alaska Statute 36.30.265 as part of a multi-step process (C45). Word for word as signed in sign3.json.",
+   "fix": null},
+  {"n": 5, "claims": ["C50"], "ok": true,
+   "evidence": "Additional State capital appropriations; Federal loan and financing programs, including those administered by the U.S. Department of Agriculture and U.S. Department of Energy; Additional bond financing through AEA's existing bonding authority (Answer 7, fourth bullet 'Other potential State financing mechanisms, including general obligation bonds'). Word for word as signed in sign3.json; list open with 'include'.",
+   "fix": null}
+ ],
+ "hook_stake_fix": null,
+ "notes": []
+}

@@ -1,0 +1,800 @@
+{
+ "kind": "voice_timing",
+ "version": 1,
+ "voice_sha256": "cedb4c9827ebf1753ba7ba6960459abb4baf00cb917a3d7add3059f4d46b3d1b",
+ "locked_utc": "2026-12-18T09:39:30Z",
+ "voice": "Sulafat",
+ "narration_sha256": "ef11256da4a46c2af5de1bdd426724cbd8dea33eb62078e9c4418272abf25a60",
+ "pauses": [
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.7
+ ],
+ "takes_sha256": "8ada283a15468cab3fce03809be390b1c0e63d11a68ee34f7893d11c5b1f661d",
+ "lead_s": 0.15,
+ "gap_s": 0.3,
+ "method": "syllable_estimate",
+ "lines": [
+  {
+   "index": 0,
+   "text": "Alaska's energy authority needs $142.3 million for the Cook Inlet power link.",
+   "start_s": 0.15,
+   "end_s": 6.88,
+   "take": "dbe5abc9086d610856a0.wav",
+   "seconds": 6.73
+  },
+  {
+   "index": 1,
+   "text": "But the governor's December 15th capital list carries two energy authority lines, and none for the link.",
+   "start_s": 7.18,
+   "end_s": 12.56,
+   "take": "398ebf4136b1642a56dc.wav",
+   "seconds": 5.38
+  },
+  {
+   "index": 2,
+   "text": "Still, the authority says it won't wait for the full sum. It aims to lock in cable factory capacity in twenty twenty seven.",
+   "start_s": 12.86,
+   "end_s": 20.29,
+   "take": "9ba076f1de4ad8294a82.wav",
+   "seconds": 7.43
+  },
+  {
+   "index": 3,
+   "text": "So cable suppliers and installers must turn in their answers by December 22nd to prequalify for the work.",
+   "start_s": 20.59,
+   "end_s": 26.91,
+   "take": "793cefe950f178138444.wav",
+   "seconds": 6.32
+  },
+  {
+   "index": 4,
+   "text": "Now its options include more state money and federal loan programs. They also include more of its own bonds and state bonds.",
+   "start_s": 27.61,
+   "end_s": 35.28,
+   "take": "eff565036de35f112b69.wav",
+   "seconds": 7.67
+  }
+ ],
+ "words": [
+  {
+   "w": "Alaska's",
+   "norm": "alaskas",
+   "start_s": 0.15,
+   "end_s": 0.958,
+   "line": 0,
+   "i": 0
+  },
+  {
+   "w": "energy",
+   "norm": "energy",
+   "start_s": 0.958,
+   "end_s": 1.765,
+   "line": 0,
+   "i": 1
+  },
+  {
+   "w": "authority",
+   "norm": "authority",
+   "start_s": 1.765,
+   "end_s": 2.842,
+   "line": 0,
+   "i": 2
+  },
+  {
+   "w": "needs",
+   "norm": "needs",
+   "start_s": 2.842,
+   "end_s": 3.111,
+   "line": 0,
+   "i": 3
+  },
+  {
+   "w": "$142.3",
+   "norm": "$142.3",
+   "start_s": 3.111,
+   "end_s": 4.188,
+   "line": 0,
+   "i": 4
+  },
+  {
+   "w": "million",
+   "norm": "million",
+   "start_s": 4.188,
+   "end_s": 4.726,
+   "line": 0,
+   "i": 5
+  },
+  {
+   "w": "for",
+   "norm": "for",
+   "start_s": 4.726,
+   "end_s": 4.996,
+   "line": 0,
+   "i": 6
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 4.996,
+   "end_s": 5.265,
+   "line": 0,
+   "i": 7
+  },
+  {
+   "w": "Cook",
+   "norm": "cook",
+   "start_s": 5.265,
+   "end_s": 5.534,
+   "line": 0,
+   "i": 8
+  },
+  {
+   "w": "Inlet",
+   "norm": "inlet",
+   "start_s": 5.534,
+   "end_s": 6.072,
+   "line": 0,
+   "i": 9
+  },
+  {
+   "w": "power",
+   "norm": "power",
+   "start_s": 6.072,
+   "end_s": 6.611,
+   "line": 0,
+   "i": 10
+  },
+  {
+   "w": "link",
+   "norm": "link",
+   "start_s": 6.611,
+   "end_s": 6.88,
+   "line": 0,
+   "i": 11
+  },
+  {
+   "w": "But",
+   "norm": "but",
+   "start_s": 7.18,
+   "end_s": 7.356,
+   "line": 1,
+   "i": 12
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 7.356,
+   "end_s": 7.533,
+   "line": 1,
+   "i": 13
+  },
+  {
+   "w": "governor's",
+   "norm": "governors",
+   "start_s": 7.533,
+   "end_s": 8.062,
+   "line": 1,
+   "i": 14
+  },
+  {
+   "w": "December",
+   "norm": "december",
+   "start_s": 8.062,
+   "end_s": 8.591,
+   "line": 1,
+   "i": 15
+  },
+  {
+   "w": "15th",
+   "norm": "15th",
+   "start_s": 8.591,
+   "end_s": 8.768,
+   "line": 1,
+   "i": 16
+  },
+  {
+   "w": "capital",
+   "norm": "capital",
+   "start_s": 8.768,
+   "end_s": 9.297,
+   "line": 1,
+   "i": 17
+  },
+  {
+   "w": "list",
+   "norm": "list",
+   "start_s": 9.297,
+   "end_s": 9.473,
+   "line": 1,
+   "i": 18
+  },
+  {
+   "w": "carries",
+   "norm": "carries",
+   "start_s": 9.473,
+   "end_s": 9.826,
+   "line": 1,
+   "i": 19
+  },
+  {
+   "w": "two",
+   "norm": "two",
+   "start_s": 9.826,
+   "end_s": 10.002,
+   "line": 1,
+   "i": 20
+  },
+  {
+   "w": "energy",
+   "norm": "energy",
+   "start_s": 10.002,
+   "end_s": 10.531,
+   "line": 1,
+   "i": 21
+  },
+  {
+   "w": "authority",
+   "norm": "authority",
+   "start_s": 10.531,
+   "end_s": 11.237,
+   "line": 1,
+   "i": 22
+  },
+  {
+   "w": "lines",
+   "norm": "lines",
+   "start_s": 11.237,
+   "end_s": 11.59,
+   "line": 1,
+   "i": 23
+  },
+  {
+   "w": "and",
+   "norm": "and",
+   "start_s": 11.678,
+   "end_s": 11.854,
+   "line": 1,
+   "i": 24
+  },
+  {
+   "w": "none",
+   "norm": "none",
+   "start_s": 11.854,
+   "end_s": 12.031,
+   "line": 1,
+   "i": 25
+  },
+  {
+   "w": "for",
+   "norm": "for",
+   "start_s": 12.031,
+   "end_s": 12.207,
+   "line": 1,
+   "i": 26
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 12.207,
+   "end_s": 12.384,
+   "line": 1,
+   "i": 27
+  },
+  {
+   "w": "link",
+   "norm": "link",
+   "start_s": 12.384,
+   "end_s": 12.56,
+   "line": 1,
+   "i": 28
+  },
+  {
+   "w": "Still",
+   "norm": "still",
+   "start_s": 12.86,
+   "end_s": 13.065,
+   "line": 2,
+   "i": 29
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 13.167,
+   "end_s": 13.372,
+   "line": 2,
+   "i": 30
+  },
+  {
+   "w": "authority",
+   "norm": "authority",
+   "start_s": 13.372,
+   "end_s": 14.19,
+   "line": 2,
+   "i": 31
+  },
+  {
+   "w": "says",
+   "norm": "says",
+   "start_s": 14.19,
+   "end_s": 14.395,
+   "line": 2,
+   "i": 32
+  },
+  {
+   "w": "it",
+   "norm": "it",
+   "start_s": 14.395,
+   "end_s": 14.6,
+   "line": 2,
+   "i": 33
+  },
+  {
+   "w": "won't",
+   "norm": "wont",
+   "start_s": 14.6,
+   "end_s": 14.804,
+   "line": 2,
+   "i": 34
+  },
+  {
+   "w": "wait",
+   "norm": "wait",
+   "start_s": 14.804,
+   "end_s": 15.009,
+   "line": 2,
+   "i": 35
+  },
+  {
+   "w": "for",
+   "norm": "for",
+   "start_s": 15.009,
+   "end_s": 15.214,
+   "line": 2,
+   "i": 36
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 15.214,
+   "end_s": 15.419,
+   "line": 2,
+   "i": 37
+  },
+  {
+   "w": "full",
+   "norm": "full",
+   "start_s": 15.419,
+   "end_s": 15.623,
+   "line": 2,
+   "i": 38
+  },
+  {
+   "w": "sum",
+   "norm": "sum",
+   "start_s": 15.623,
+   "end_s": 15.828,
+   "line": 2,
+   "i": 39
+  },
+  {
+   "w": "It",
+   "norm": "it",
+   "start_s": 15.992,
+   "end_s": 16.196,
+   "line": 2,
+   "i": 40
+  },
+  {
+   "w": "aims",
+   "norm": "aims",
+   "start_s": 16.196,
+   "end_s": 16.401,
+   "line": 2,
+   "i": 41
+  },
+  {
+   "w": "to",
+   "norm": "to",
+   "start_s": 16.401,
+   "end_s": 16.606,
+   "line": 2,
+   "i": 42
+  },
+  {
+   "w": "lock",
+   "norm": "lock",
+   "start_s": 16.606,
+   "end_s": 16.81,
+   "line": 2,
+   "i": 43
+  },
+  {
+   "w": "in",
+   "norm": "in",
+   "start_s": 16.81,
+   "end_s": 17.015,
+   "line": 2,
+   "i": 44
+  },
+  {
+   "w": "cable",
+   "norm": "cable",
+   "start_s": 17.015,
+   "end_s": 17.424,
+   "line": 2,
+   "i": 45
+  },
+  {
+   "w": "factory",
+   "norm": "factory",
+   "start_s": 17.424,
+   "end_s": 18.038,
+   "line": 2,
+   "i": 46
+  },
+  {
+   "w": "capacity",
+   "norm": "capacity",
+   "start_s": 18.038,
+   "end_s": 18.857,
+   "line": 2,
+   "i": 47
+  },
+  {
+   "w": "in",
+   "norm": "in",
+   "start_s": 18.857,
+   "end_s": 19.062,
+   "line": 2,
+   "i": 48
+  },
+  {
+   "w": "twenty",
+   "norm": "twenty",
+   "start_s": 19.062,
+   "end_s": 19.471,
+   "line": 2,
+   "i": 49
+  },
+  {
+   "w": "twenty",
+   "norm": "twenty",
+   "start_s": 19.471,
+   "end_s": 19.881,
+   "line": 2,
+   "i": 50
+  },
+  {
+   "w": "seven",
+   "norm": "seven",
+   "start_s": 19.881,
+   "end_s": 20.29,
+   "line": 2,
+   "i": 51
+  },
+  {
+   "w": "So",
+   "norm": "so",
+   "start_s": 20.59,
+   "end_s": 20.816,
+   "line": 3,
+   "i": 52
+  },
+  {
+   "w": "cable",
+   "norm": "cable",
+   "start_s": 20.816,
+   "end_s": 21.267,
+   "line": 3,
+   "i": 53
+  },
+  {
+   "w": "suppliers",
+   "norm": "suppliers",
+   "start_s": 21.267,
+   "end_s": 21.719,
+   "line": 3,
+   "i": 54
+  },
+  {
+   "w": "and",
+   "norm": "and",
+   "start_s": 21.719,
+   "end_s": 21.944,
+   "line": 3,
+   "i": 55
+  },
+  {
+   "w": "installers",
+   "norm": "installers",
+   "start_s": 21.944,
+   "end_s": 22.621,
+   "line": 3,
+   "i": 56
+  },
+  {
+   "w": "must",
+   "norm": "must",
+   "start_s": 22.621,
+   "end_s": 22.847,
+   "line": 3,
+   "i": 57
+  },
+  {
+   "w": "turn",
+   "norm": "turn",
+   "start_s": 22.847,
+   "end_s": 23.073,
+   "line": 3,
+   "i": 58
+  },
+  {
+   "w": "in",
+   "norm": "in",
+   "start_s": 23.073,
+   "end_s": 23.299,
+   "line": 3,
+   "i": 59
+  },
+  {
+   "w": "their",
+   "norm": "their",
+   "start_s": 23.299,
+   "end_s": 23.524,
+   "line": 3,
+   "i": 60
+  },
+  {
+   "w": "answers",
+   "norm": "answers",
+   "start_s": 23.524,
+   "end_s": 23.976,
+   "line": 3,
+   "i": 61
+  },
+  {
+   "w": "by",
+   "norm": "by",
+   "start_s": 23.976,
+   "end_s": 24.201,
+   "line": 3,
+   "i": 62
+  },
+  {
+   "w": "December",
+   "norm": "december",
+   "start_s": 24.201,
+   "end_s": 24.879,
+   "line": 3,
+   "i": 63
+  },
+  {
+   "w": "22nd",
+   "norm": "22nd",
+   "start_s": 24.879,
+   "end_s": 25.104,
+   "line": 3,
+   "i": 64
+  },
+  {
+   "w": "to",
+   "norm": "to",
+   "start_s": 25.104,
+   "end_s": 25.33,
+   "line": 3,
+   "i": 65
+  },
+  {
+   "w": "prequalify",
+   "norm": "prequalify",
+   "start_s": 25.33,
+   "end_s": 26.233,
+   "line": 3,
+   "i": 66
+  },
+  {
+   "w": "for",
+   "norm": "for",
+   "start_s": 26.233,
+   "end_s": 26.459,
+   "line": 3,
+   "i": 67
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 26.459,
+   "end_s": 26.684,
+   "line": 3,
+   "i": 68
+  },
+  {
+   "w": "work",
+   "norm": "work",
+   "start_s": 26.684,
+   "end_s": 26.91,
+   "line": 3,
+   "i": 69
+  },
+  {
+   "w": "Now",
+   "norm": "now",
+   "start_s": 27.61,
+   "end_s": 27.859,
+   "line": 4,
+   "i": 70
+  },
+  {
+   "w": "its",
+   "norm": "its",
+   "start_s": 27.859,
+   "end_s": 28.108,
+   "line": 4,
+   "i": 71
+  },
+  {
+   "w": "options",
+   "norm": "options",
+   "start_s": 28.108,
+   "end_s": 28.606,
+   "line": 4,
+   "i": 72
+  },
+  {
+   "w": "include",
+   "norm": "include",
+   "start_s": 28.606,
+   "end_s": 29.104,
+   "line": 4,
+   "i": 73
+  },
+  {
+   "w": "more",
+   "norm": "more",
+   "start_s": 29.104,
+   "end_s": 29.353,
+   "line": 4,
+   "i": 74
+  },
+  {
+   "w": "state",
+   "norm": "state",
+   "start_s": 29.353,
+   "end_s": 29.602,
+   "line": 4,
+   "i": 75
+  },
+  {
+   "w": "money",
+   "norm": "money",
+   "start_s": 29.602,
+   "end_s": 30.1,
+   "line": 4,
+   "i": 76
+  },
+  {
+   "w": "and",
+   "norm": "and",
+   "start_s": 30.1,
+   "end_s": 30.349,
+   "line": 4,
+   "i": 77
+  },
+  {
+   "w": "federal",
+   "norm": "federal",
+   "start_s": 30.349,
+   "end_s": 31.096,
+   "line": 4,
+   "i": 78
+  },
+  {
+   "w": "loan",
+   "norm": "loan",
+   "start_s": 31.096,
+   "end_s": 31.345,
+   "line": 4,
+   "i": 79
+  },
+  {
+   "w": "programs",
+   "norm": "programs",
+   "start_s": 31.345,
+   "end_s": 31.843,
+   "line": 4,
+   "i": 80
+  },
+  {
+   "w": "They",
+   "norm": "they",
+   "start_s": 32.043,
+   "end_s": 32.292,
+   "line": 4,
+   "i": 81
+  },
+  {
+   "w": "also",
+   "norm": "also",
+   "start_s": 32.292,
+   "end_s": 32.79,
+   "line": 4,
+   "i": 82
+  },
+  {
+   "w": "include",
+   "norm": "include",
+   "start_s": 32.79,
+   "end_s": 33.288,
+   "line": 4,
+   "i": 83
+  },
+  {
+   "w": "more",
+   "norm": "more",
+   "start_s": 33.288,
+   "end_s": 33.537,
+   "line": 4,
+   "i": 84
+  },
+  {
+   "w": "of",
+   "norm": "of",
+   "start_s": 33.537,
+   "end_s": 33.786,
+   "line": 4,
+   "i": 85
+  },
+  {
+   "w": "its",
+   "norm": "its",
+   "start_s": 33.786,
+   "end_s": 34.035,
+   "line": 4,
+   "i": 86
+  },
+  {
+   "w": "own",
+   "norm": "own",
+   "start_s": 34.035,
+   "end_s": 34.284,
+   "line": 4,
+   "i": 87
+  },
+  {
+   "w": "bonds",
+   "norm": "bonds",
+   "start_s": 34.284,
+   "end_s": 34.533,
+   "line": 4,
+   "i": 88
+  },
+  {
+   "w": "and",
+   "norm": "and",
+   "start_s": 34.533,
+   "end_s": 34.782,
+   "line": 4,
+   "i": 89
+  },
+  {
+   "w": "state",
+   "norm": "state",
+   "start_s": 34.782,
+   "end_s": 35.031,
+   "line": 4,
+   "i": 90
+  },
+  {
+   "w": "bonds",
+   "norm": "bonds",
+   "start_s": 35.031,
+   "end_s": 35.28,
+   "line": 4,
+   "i": 91
+  }
+ ],
+ "length_s": 35.28
+}

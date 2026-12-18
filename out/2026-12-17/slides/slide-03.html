@@ -1,0 +1,150 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#F4EFE3}
+canvas#art{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:0}
+.t{position:absolute;z-index:3;color:#1C2531}
+h1{left:80px;top:92px;width:920px;font-family:"Instrument Serif",serif;font-weight:400;font-size:84px;line-height:1.02;letter-spacing:-0.02em}
+.body{left:80px;top:218px;width:900px;font-family:"Bricolage Grotesque",sans-serif;font-weight:400;font-stretch:100%;font-size:34px;line-height:1.34}
+.kn{font-family:"JetBrains Mono",monospace;font-size:24px;letter-spacing:.04em;white-space:nowrap;background:#FBF9F3;padding:1px 6px;border:1px solid #1C2531}
+.note{font-family:"JetBrains Mono",monospace;font-size:24px;letter-spacing:.04em;text-shadow:0 0 3px #FBF9F3,0 0 3px #FBF9F3,0 0 6px #FBF9F3}
+.legend{left:776px;top:1216px;font-family:"JetBrains Mono",monospace;font-size:24px;letter-spacing:.1em}
+.topo{position:absolute;z-index:3;font-family:"Bricolage Grotesque",sans-serif;font-weight:600;font-stretch:75%;font-size:24px;letter-spacing:.08em;color:#1C2531;white-space:nowrap;text-shadow:0 0 3px #F3E8C6,0 0 3px #F3E8C6,0 0 6px #F3E8C6}
+.water{position:absolute;z-index:3;font-family:"Instrument Serif",serif;font-style:italic;font-size:36px;letter-spacing:.06em;color:#1C2531;white-space:nowrap;text-shadow:0 0 3px #FBF9F3,0 0 6px #FBF9F3}
+.fx{position:absolute;z-index:3;top:1278px;font-family:"JetBrains Mono",monospace;font-size:18px;color:#8B8577;letter-spacing:.04em}
+</style></head>
+<body data-ink='[{"hex":"#FFC72C","means":"on paper and certain, the secured money and the Polaris","state":"present"},{"hex":"#A81F7D","means":"the schematic cable and chart symbols","state":"present"}]'
+ data-scale='[{"what":"the dollar scale, $413 million over 840 px","axis":"x","unit":"million dollars","from":[120,0],"to":[960,413],"band":[1203,1211],"marks":[{"at":120,"means":"$0, the start of the budget"},{"at":540,"means":"$206.5 million, the end of the DOE GRIP award (C47)"},{"at":670.6,"means":"$270.7 million, the end of the $64.2 million secured, where the $142.3 million to be found begins (C48, C49)"},{"at":960,"means":"$413 million, the whole budget (C46)"}]}]'>
+<canvas id="art" width="2160" height="2700"></canvas>
+<h1 class="t" id="hl">The tide here runs 3 to 6 knots.</h1>
+<div class="t body" id="bd">That's AEA's figure for the project area, with higher local peaks possible. AEA expects to release its marine survey data with the cable supply bid request around April 2027.</div>
+<div class="t kn" id="k1">3 TO 6 KN</div>
+<div class="t kn" id="k2">3 TO 6 KN</div>
+<div class="t note" id="nt" style="left:80px;top:456px">SCHEMATIC ROUTE, NOT AS SURVEYED</div>
+<div class="t legend">DOLLAR SCALE</div>
+<div id="labels"></div>
+<div class="fx" style="left:80px" data-decorative>alaskaaihq.com</div>
+<div class="fx" style="left:0;width:1080px;text-align:center" data-decorative>61&deg;08'N 151&deg;05'W</div>
+<div class="fx" style="right:80px" data-decorative>03 / 09</div>
+<script src="@@ASSETS@@/js/d3.v7.min.js"></script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/akgeo.js"></script>
+<script src="@@ASSETS@@/js/akscribe.js"></script>
+<script src="@@ASSETS@@/js/akpost.js"></script>
+<script src="@@ASSETS@@/js/aktype.js"></script>
+<script src="@@ASSETS@@/js/akchart.js"></script>
+<script>
+window.renderReady = (async () => {
+  const A = '@@ASSETS@@';
+  if (document.readyState !== 'complete') await new Promise(r => window.addEventListener('load', r, { once: true }));
+  await new Promise(r => setTimeout(r, 0));
+  await document.fonts.ready;
+  AK.fitText(document.getElementById('hl'), { min: 72, max: 84, maxLines: 1 });
+  AK.fitText(document.getElementById('bd'), { min: 30, max: 34, maxLines: 4 });
+
+  const cv = document.getElementById('art'), cx = cv.getContext('2d');
+  cx.setTransform(2, 0, 0, 2, 0, 0);
+  cx.fillStyle = CH.PAL.paper; cx.fillRect(0, 0, 1080, 1350);
+  const D = await CH.load(A);
+  // viewport C: mid-crossing at 30 px a statute mile, the window bleeding off the left edge
+  const WIN = { x: 0, y: 440, w: 1080, h: 720 };
+  const V = CH.view(D.ak, [-151.2, 60.94], 30, [540, 800]);
+  const G = CH.paint(cx, V, D.dem, WIN);
+  const wet = (x, y) => {
+    const i = Math.round(x - G.x), j = Math.round(y - G.y);
+    return i >= 0 && j >= 0 && i < G.w && j < G.h && G.z[j * G.w + i] < -0.5;
+  };
+  cx.save(); cx.beginPath(); cx.rect(WIN.x, WIN.y, WIN.w, WIN.h); cx.clip();
+  CH.iso(cx, G, [-20, -10], { color: CH.PAL.ink, width: 0.6, alpha: 0.3, dash: [6, 3] });
+  CH.iso(cx, G, d3.range(20, 400, 20), { color: CH.PAL.contour, width: 0.6, index: 100, alpha: 0.8 });
+
+  // ---- reserves: every label box this frame sets over the water
+  const lay = document.getElementById('labels');
+  const ty = CH.label(lay, V, D.gaz, 'Tyonek', 'TYONEK', -104, -14);
+  CH.dot(cx, ty.xy);
+  const ci = V.proj([-151.47, 60.835]);
+  const cil = CH.label(lay, V, D.gaz, 'Cook Inlet', 'Cook Inlet', 0, 0, 'water', { at: ci });
+  // the flood arrows (feathered, up-inlet) and ebb arrows (plain, down-inlet), along the channel
+  const up = Math.atan2(-0.60, 0.80);                 // the channel's own bearing on this projection
+  const flood = [[600, 640], [800, 860], [300, 900]], ebb = [[880, 640], [470, 770], [660, 1050]];
+  const k1 = document.getElementById('k1'), k2 = document.getElementById('k2');
+  k1.style.left = (flood[1][0] + 34) + 'px'; k1.style.top = (flood[1][1] + 6) + 'px';
+  k2.style.left = (ebb[1][0] - 160) + 'px'; k2.style.top = (ebb[1][1] + 14) + 'px';
+  const pad = 14;
+  const boxes = [k1, k2, cil.el, ty.el, document.getElementById('nt')].map(e => { const b = e.getBoundingClientRect(); return [b.left - pad, b.top - pad, b.width + 2 * pad, b.height + 2 * pad]; });
+  flood.concat(ebb).forEach(p => boxes.push([p[0] - 44, p[1] - 30, 88, 60]));
+  const reserved = (x, y) => boxes.some(b => x > b[0] && x < b[0] + b[2] && y > b[1] && y < b[1] + b[3]);
+
+  // ---- the streamline field: one stroke a line, trail 12 px a knot, speeds 3 to 6 knots
+  AK.reseed(CH.SEED + 3);
+  const rnd = AK.rng(CH.SEED + 3);
+  const field = (x, y) => {
+    const e = 0.5, f = (a, b) => AK.fbm2(a * 0.004, b * 0.004, { octaves: 2 });
+    const cxl = (f(x, y + e) - f(x, y - e)) / (2 * e), cyl = -(f(x + e, y) - f(x - e, y)) / (2 * e);
+    const vx = Math.cos(up) + 70 * cxl, vy = Math.sin(up) + 70 * cyl, n = Math.hypot(vx, vy) || 1;
+    return [vx / n, vy / n];
+  };
+  const trails = [];
+  let tries = 0;
+  while (trails.length < 420 && tries < 20000) {
+    tries++;
+    const x0 = rnd() * 1080, y0 = WIN.y + rnd() * WIN.h;
+    if (!wet(x0, y0) || reserved(x0, y0)) continue;
+    const knots = 3 + 3 * rnd(), L = 12 * knots;
+    const pts = [[x0, y0]];
+    let x = x0, y = y0, s = 0;
+    while (s < L) {
+      const v = field(x, y); x += v[0] * 2; y += v[1] * 2; s += 2;
+      if (!wet(x, y) || reserved(x, y)) break;
+      pts.push([x, y]);
+    }
+    if (pts.length > 6) trails.push({ pts, knots });
+  }
+  cx.strokeStyle = CH.PAL.ink; cx.lineCap = 'round'; cx.lineWidth = 1;
+  trails.forEach(t => {
+    cx.globalAlpha = 0.5;
+    cx.beginPath(); t.pts.forEach((p, i) => i ? cx.lineTo(p[0], p[1]) : cx.moveTo(p[0], p[1])); cx.stroke();
+    const h = t.pts[t.pts.length - 1]; cx.globalAlpha = 0.6;
+    cx.beginPath(); cx.arc(h[0], h[1], 0.9, 0, Math.PI * 2); cx.fillStyle = CH.PAL.ink; cx.fill();
+  });
+  cx.globalAlpha = 1;
+  flood.forEach(p => CH.arrow(cx, p[0], p[1], up, 64, { flood: true, width: 2 }));
+  ebb.forEach(p => CH.arrow(cx, p[0], p[1], up + Math.PI, 64, { width: 2 }));
+  CH.iso(cx, G, [0.5], { color: CH.PAL.ink, width: 1.25 });
+  const cab = CH.cable(V);
+  CH.drawCable(cx, cab, { wave: 22, amp: 3.6, width: 2.8 });
+
+  // the edge-tease: the Susitna restricted hatch entering at the top right, feathered, no boundary line
+  const hatch = document.createElement('canvas'); hatch.width = 2160; hatch.height = 2700;
+  const hx = hatch.getContext('2d'); hx.setTransform(2, 0, 0, 2, 0, 0);
+  hx.strokeStyle = CH.PAL.magenta; hx.lineWidth = 0.8;
+  for (let k = -400; k < 700; k += 10) { hx.beginPath(); hx.moveTo(760 + k, WIN.y); hx.lineTo(760 + k + 260, WIN.y + 260); hx.stroke(); }
+  hx.globalCompositeOperation = 'destination-in';
+  const hg = hx.createRadialGradient(1120, WIN.y - 40, 0, 1120, WIN.y - 40, 260);
+  hg.addColorStop(0, 'rgba(0,0,0,0.85)'); hg.addColorStop(0.55, 'rgba(0,0,0,0.35)'); hg.addColorStop(1, 'rgba(0,0,0,0)');
+  hx.fillStyle = hg; hx.fillRect(0, 0, 1080, 1350);
+  cx.save(); cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(hatch, 0, 0); cx.restore();
+  cx.restore();
+  cx.save(); cx.strokeStyle = CH.PAL.ink; cx.lineWidth = 1.4;
+  [WIN.y, WIN.y + WIN.h].forEach(y => { cx.beginPath(); cx.moveTo(0, y); cx.lineTo(1080, y); cx.stroke(); });
+  cx.restore();
+  CH.locator(cx, D.dem, { x: 956, y: 1046, w: 100, h: 98 }, V, WIN);
+
+  AKPOST.grade(cx, { w: 1080, h: 1350, exposure: 0, filmic: false, saturation: 1.0, contrast: 1.03,
+    lift: [0.004, 0.004, 0.007], gain: [1.0, 0.998, 0.99], vignette: 0.05,
+    grain: { amount: 0.03, size: 1, seed: CH.SEED + 3 }, dither: true });
+  const ds = CH.dollarScale(cx, CH.STD);
+
+  const lens = trails.map(t => t.pts.length * 2);
+  window.__akAssert = [
+    { what: "the cable, 35 statute miles at 30 px a mile", expect: CH.CABLE_MILES * V.ppm, actual: cab.lengthPx, tol: 6, unit: "px" }
+  ];
+  window.__akMotifs = [
+    { what: "the streamline field over the tide, trails 36 to 72 px", rect: [300, 800, 300, 200] },
+    { what: "the feathered Susitna hatch entering top right", rect: [960, WIN.y + 4, 116, 90] }
+  ];
+  window.__tide = { trails: trails.length, minLen: Math.min(...lens), maxLen: Math.max(...lens) };
+  return true;
+})();
+</script></body></html>
