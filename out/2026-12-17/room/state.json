@@ -3,13 +3,13 @@
  "version": 1,
  "edition": "2026-12-17",
  "lane": "deck",
- "round": "room",
- "attempt": 1,
+ "round": "plan",
+ "attempt": 2,
  "debate_round": 0,
  "cut_round": 0,
  "suspicious": false,
- "plan_sha": "93c94d93d416334d676c25067551d746c0e80ec05bc9b1893ee4fe41bf99a05f",
- "voice_sha": "9103e752bbdb093c4a2e3a26e85236a2fe00e872575fa0212d2f5de223c0cde7",
+ "plan_sha": null,
+ "voice_sha": "73bb59737e38e6f1de193894a17b0730c8656e17518167010abee3ae0c6eb30a",
  "plan_verdict": null,
  "final": {},
  "history": [
@@ -78,6 +78,36 @@
    "event": "notes",
    "role": "fact-checker",
    "count": 1
+  },
+  {
+   "at": "2026-12-18T10:32:18Z",
+   "round": "room",
+   "event": "debated",
+   "accepted": true,
+   "notes": 42
+  },
+  {
+   "at": "2026-12-18T10:33:29Z",
+   "round": "room",
+   "event": "archived",
+   "why": "revoice: fact-checker:f1, line 4 rewritten to the words signed in sign5.json fallback",
+   "to": "attempts/1"
+  },
+  {
+   "at": "2026-12-18T10:33:29Z",
+   "round": "voice",
+   "event": "revoiced",
+   "to": "voice",
+   "why": "fact-checker:f1, line 4 rewritten to the words signed in sign5.json fallback",
+   "revoices": 1
+  },
+  {
+   "at": "2026-12-18T10:33:44Z",
+   "round": "plan",
+   "event": "voice locked",
+   "voice_sha": "73bb59737e38e6f1de193894a17b0730c8656e17518167010abee3ae0c6eb30a",
+   "seconds": 32.37,
+   "notes": []
   }
  ],
  "review_round": 0,
@@ -85,5 +115,10 @@
  "panel": "full",
  "voice_lines": 5,
  "notes_plan_sha": "93c94d93d416334d676c25067551d746c0e80ec05bc9b1893ee4fe41bf99a05f",
- "animatic_plan_sha": "93c94d93d416334d676c25067551d746c0e80ec05bc9b1893ee4fe41bf99a05f"
+ "animatic_plan_sha": null,
+ "needs_replan": false,
+ "panel_done": true,
+ "director": "director",
+ "debate_plan_sha": "93c94d93d416334d676c25067551d746c0e80ec05bc9b1893ee4fe41bf99a05f",
+ "revoices": 1
 }

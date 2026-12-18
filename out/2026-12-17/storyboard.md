@@ -2,7 +2,7 @@
 
 ## Deck header
 
-- **Thesis.** CIPLink's 35-mile Cook Inlet cable is specified and out to cable makers, answers due December 22nd, while $142.3 million of AEA's matching share has no source and the governor's December 15th capital list carries no line for it.
+- **Thesis.** CIPLink's 35-mile Cook Inlet cable is specified and its prequalification answers are due December 22nd, while $142.3 million of AEA's matching share has no source and the governor's December 15th capital list carries no line for it.
 - **PDF title (56 chars).** `CIPLink is out to bid with $142.3 million still unfunded`
 - **Arc.** 01 hook, the number and the empty list line, over a chart whose cable is whole and whose dollar scale is not. 02 pays: the $413 million budget at hero scale, federal, secured, to be found. 03 the water (3 to 6 knots, survey data due around April 2027). 04 the rule on the water (Susitna shutdown north of the project, none in the project area), so the sea allows the work. 05 the correction slip: December 15th list, two AEA lines, no CIPLink line; temperature turns. 06 the turn: AEA won't wait, the course is plotted anyway (December 17th, December 22nd, 2027). 07 breather on the widest chart. 08 keepable cartouche. 09 single ask, which money carries $142.3 million. Temperature: calm and factual 01 to 04, tightens on 05, drives on 06, rests 07, closes on a choice.
 - **Slide count rationale.** 9. One dataset (five numbers) and one place; 02 pays the money at once, three frames give the place its real constraints, two frames carry the new development (list and procurement), one rest, one keepable, one ask. A tenth frame would repeat the chart without a new fact.

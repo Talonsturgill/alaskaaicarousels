@@ -332,3 +332,17 @@
 - Briefs: 5-reel-room1-room-moderator-1.md -> reel/review/room1-merged.json; 5-reel-room1-director-1.md (after both) -> reel/review/room1-debate.json.
 - Next runner: if sign5 current_words signed, append C111 to claims.json and reel/brief.json claims; `submit debate` with room1-debate.json; then brief a NEW build producer to apply accepted changes (make_plan.py, submit plan + animatic; revoice line 4 only on the fallback), then the video-judge once.
 - Phase 8 slide files untouched.
+- Phase 8 step 3 to 7 (runner): round 1 fixes applied: akchart.js shared fixes (commit 63b5e8ae3: CH.fit DEM fit, lowland Lambert gain, no shoal bleed, ink rose, phantom hatch, label halos) plus per-slide edits on all 9 slides; NIKISKI dropped (01, 02, 09); slide 04 hatch to C53 (Knik Arm clear).
+- All 9 re-rendered, qa.py 0 FAIL (10 warns), assembled to final/carousel.pdf, contact_probe verified, bespoke PASS, copy_sync PASS, aggregate PASS (aggregates.json written, 6 declared), plan_drift PASS (storyboard claims index: 08 dropped from C43, C44, C60).
+- Slide 08: hero scale now x 104 to 975 (secured 674.9); magenta dropped from data-ink (cable wholly under card). Slide 09 contact probe at (962,1182). BUILD RECONCILIATION has r2 rows.
+- run_cost review-room: AT CAP (11.1 percent). No round 2 pixel critics, no flow critic (rule 10); run_state flow_review = skipped_at_cap. Main session may override.
+- Open gate rows: ship_gate (no score_report yet), site_fresh (site build later). Shortfalls kept: 01 leg 380 px vs 520, 04 depth stripes, tonal_arc WARN.
+- Checkpoint saved: claude/checkpoint-2026-12-17 (note pixel_review_r1_fixes). Next: phase 9 (scoring).
+
+## phase 5 deck Reel room, debate submitted: SPAWN rebuild velocity-producer
+- reel/narration.json line 4 = sign5 fallback ("So firms must turn in their answers by December 22nd to prequalify for the work."), fact_check by fact-checker, lines_sha256 2372cc14...aac7, old sign kept as fact_check_superseded_4; lint clean 92 words. C111 NOT appended (current words not signed; director: never cite C111).
+- reel/beats.json and room/beats.json: b4 summary "Firms' answers ...", traces_to C44 C45, link_to_next BUT (chain BUT, BUT, THEREFORE, BUT).
+- `submit debate` accepted (42 notes, needs_replan). Room still round room, attempt 1, round_cap 1, panel now [fact-checker]. run_cost review-room AT CAP 11.0 percent.
+- Brief: briefs/5-reel-rebuild-velocity-producer-1.md (revoice line 4 only, 1 take of 5 left post / 42 run; rebuild per room1-debate.json; submit plan + animatic; STOP for the judge). Revoice not yet run: the producer runs it.
+- Next runner: brief ONE video-judge (plan score on the new animatic, stills index reel/build/stills/index.json); status may also ask a fact-checker look first. After the score the room releases at cap; a new producer renders and cuts per reel/handoff.md.
+- Phase 9 files (caption.txt, copy.json, slides) untouched. No commit made (Phase 9 runner active in the checkout).

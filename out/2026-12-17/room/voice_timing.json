@@ -1,10 +1,10 @@
 {
  "kind": "voice_timing",
  "version": 1,
- "voice_sha256": "9103e752bbdb093c4a2e3a26e85236a2fe00e872575fa0212d2f5de223c0cde7",
- "locked_utc": "2026-12-18T09:47:53Z",
+ "voice_sha256": "73bb59737e38e6f1de193894a17b0730c8656e17518167010abee3ae0c6eb30a",
+ "locked_utc": "2026-12-18T10:33:44Z",
  "voice": "Sulafat",
- "narration_sha256": "f5acf9a46427accbfdf0a9a040425ecdf61048c1e4866e0a8a1a89883c4aff6d",
+ "narration_sha256": "2372cc141004f46941f0789e776e0cc6aa1082179014c651afe35a6fa7deaac7",
  "pauses": [
   0.0,
   0.0,
@@ -12,7 +12,7 @@
   0.0,
   0.6
  ],
- "takes_sha256": "e199bd1f33cc072f50e600d7c0179c4e3f41f754630757db98e5ff1c57b9bd29",
+ "takes_sha256": "2b8e4a214ba4514662c7ebc9fc89f0230a61944ded89a1e26bed9742b17c7b44",
  "lead_s": 0.15,
  "gap_s": 0.3,
  "method": "syllable_estimate",
@@ -43,17 +43,17 @@
   },
   {
    "index": 3,
-   "text": "So cable suppliers and installers must turn in their answers by December 22nd to prequalify for the work.",
+   "text": "So firms must turn in their answers by December 22nd to prequalify for the work.",
    "start_s": 19.31,
-   "end_s": 25.63,
-   "take": "793cefe950f178138444.wav",
-   "seconds": 6.32
+   "end_s": 24.1,
+   "take": "5adae01bf30c423fd438.wav",
+   "seconds": 4.79
   },
   {
    "index": 4,
    "text": "Now its options include more state money and federal loan programs. They also include more of its own bonds and state bonds.",
-   "start_s": 26.23,
-   "end_s": 33.9,
+   "start_s": 24.7,
+   "end_s": 32.37,
    "take": "eff565036de35f112b69.wav",
    "seconds": 7.67
   }
@@ -503,322 +503,298 @@
    "w": "So",
    "norm": "so",
    "start_s": 19.31,
-   "end_s": 19.536,
+   "end_s": 19.538,
    "line": 3,
    "i": 55
   },
   {
-   "w": "cable",
-   "norm": "cable",
-   "start_s": 19.536,
-   "end_s": 19.987,
+   "w": "firms",
+   "norm": "firms",
+   "start_s": 19.538,
+   "end_s": 19.766,
    "line": 3,
    "i": 56
   },
   {
-   "w": "suppliers",
-   "norm": "suppliers",
-   "start_s": 19.987,
-   "end_s": 20.439,
+   "w": "must",
+   "norm": "must",
+   "start_s": 19.766,
+   "end_s": 19.994,
    "line": 3,
    "i": 57
   },
   {
-   "w": "and",
-   "norm": "and",
-   "start_s": 20.439,
-   "end_s": 20.664,
+   "w": "turn",
+   "norm": "turn",
+   "start_s": 19.994,
+   "end_s": 20.222,
    "line": 3,
    "i": 58
   },
   {
-   "w": "installers",
-   "norm": "installers",
-   "start_s": 20.664,
-   "end_s": 21.341,
+   "w": "in",
+   "norm": "in",
+   "start_s": 20.222,
+   "end_s": 20.45,
    "line": 3,
    "i": 59
   },
   {
-   "w": "must",
-   "norm": "must",
-   "start_s": 21.341,
-   "end_s": 21.567,
+   "w": "their",
+   "norm": "their",
+   "start_s": 20.45,
+   "end_s": 20.679,
    "line": 3,
    "i": 60
   },
   {
-   "w": "turn",
-   "norm": "turn",
-   "start_s": 21.567,
-   "end_s": 21.793,
+   "w": "answers",
+   "norm": "answers",
+   "start_s": 20.679,
+   "end_s": 21.135,
    "line": 3,
    "i": 61
   },
   {
-   "w": "in",
-   "norm": "in",
-   "start_s": 21.793,
-   "end_s": 22.019,
+   "w": "by",
+   "norm": "by",
+   "start_s": 21.135,
+   "end_s": 21.363,
    "line": 3,
    "i": 62
   },
   {
-   "w": "their",
-   "norm": "their",
-   "start_s": 22.019,
-   "end_s": 22.244,
+   "w": "December",
+   "norm": "december",
+   "start_s": 21.363,
+   "end_s": 22.047,
    "line": 3,
    "i": 63
   },
   {
-   "w": "answers",
-   "norm": "answers",
-   "start_s": 22.244,
-   "end_s": 22.696,
+   "w": "22nd",
+   "norm": "22nd",
+   "start_s": 22.047,
+   "end_s": 22.275,
    "line": 3,
    "i": 64
   },
   {
-   "w": "by",
-   "norm": "by",
-   "start_s": 22.696,
-   "end_s": 22.921,
+   "w": "to",
+   "norm": "to",
+   "start_s": 22.275,
+   "end_s": 22.503,
    "line": 3,
    "i": 65
   },
   {
-   "w": "December",
-   "norm": "december",
-   "start_s": 22.921,
-   "end_s": 23.599,
+   "w": "prequalify",
+   "norm": "prequalify",
+   "start_s": 22.503,
+   "end_s": 23.416,
    "line": 3,
    "i": 66
   },
   {
-   "w": "22nd",
-   "norm": "22nd",
-   "start_s": 23.599,
-   "end_s": 23.824,
+   "w": "for",
+   "norm": "for",
+   "start_s": 23.416,
+   "end_s": 23.644,
    "line": 3,
    "i": 67
   },
   {
-   "w": "to",
-   "norm": "to",
-   "start_s": 23.824,
-   "end_s": 24.05,
+   "w": "the",
+   "norm": "the",
+   "start_s": 23.644,
+   "end_s": 23.872,
    "line": 3,
    "i": 68
   },
   {
-   "w": "prequalify",
-   "norm": "prequalify",
-   "start_s": 24.05,
-   "end_s": 24.953,
+   "w": "work",
+   "norm": "work",
+   "start_s": 23.872,
+   "end_s": 24.1,
    "line": 3,
    "i": 69
   },
   {
-   "w": "for",
-   "norm": "for",
-   "start_s": 24.953,
-   "end_s": 25.179,
-   "line": 3,
-   "i": 70
-  },
-  {
-   "w": "the",
-   "norm": "the",
-   "start_s": 25.179,
-   "end_s": 25.404,
-   "line": 3,
-   "i": 71
-  },
-  {
-   "w": "work",
-   "norm": "work",
-   "start_s": 25.404,
-   "end_s": 25.63,
-   "line": 3,
-   "i": 72
-  },
-  {
    "w": "Now",
    "norm": "now",
-   "start_s": 26.23,
-   "end_s": 26.479,
+   "start_s": 24.7,
+   "end_s": 24.949,
    "line": 4,
-   "i": 73
+   "i": 70
   },
   {
    "w": "its",
    "norm": "its",
-   "start_s": 26.479,
-   "end_s": 26.728,
+   "start_s": 24.949,
+   "end_s": 25.198,
    "line": 4,
-   "i": 74
+   "i": 71
   },
   {
    "w": "options",
    "norm": "options",
-   "start_s": 26.728,
-   "end_s": 27.226,
+   "start_s": 25.198,
+   "end_s": 25.696,
    "line": 4,
-   "i": 75
+   "i": 72
   },
   {
    "w": "include",
    "norm": "include",
-   "start_s": 27.226,
-   "end_s": 27.724,
+   "start_s": 25.696,
+   "end_s": 26.194,
    "line": 4,
-   "i": 76
+   "i": 73
   },
   {
    "w": "more",
    "norm": "more",
-   "start_s": 27.724,
-   "end_s": 27.973,
+   "start_s": 26.194,
+   "end_s": 26.443,
    "line": 4,
-   "i": 77
+   "i": 74
   },
   {
    "w": "state",
    "norm": "state",
-   "start_s": 27.973,
-   "end_s": 28.222,
+   "start_s": 26.443,
+   "end_s": 26.692,
    "line": 4,
-   "i": 78
+   "i": 75
   },
   {
    "w": "money",
    "norm": "money",
-   "start_s": 28.222,
-   "end_s": 28.72,
+   "start_s": 26.692,
+   "end_s": 27.19,
    "line": 4,
-   "i": 79
+   "i": 76
   },
   {
    "w": "and",
    "norm": "and",
-   "start_s": 28.72,
-   "end_s": 28.969,
+   "start_s": 27.19,
+   "end_s": 27.439,
    "line": 4,
-   "i": 80
+   "i": 77
   },
   {
    "w": "federal",
    "norm": "federal",
-   "start_s": 28.969,
-   "end_s": 29.716,
+   "start_s": 27.439,
+   "end_s": 28.186,
    "line": 4,
-   "i": 81
+   "i": 78
   },
   {
    "w": "loan",
    "norm": "loan",
-   "start_s": 29.716,
-   "end_s": 29.965,
+   "start_s": 28.186,
+   "end_s": 28.435,
    "line": 4,
-   "i": 82
+   "i": 79
   },
   {
    "w": "programs",
    "norm": "programs",
-   "start_s": 29.965,
-   "end_s": 30.463,
+   "start_s": 28.435,
+   "end_s": 28.933,
    "line": 4,
-   "i": 83
+   "i": 80
   },
   {
    "w": "They",
    "norm": "they",
-   "start_s": 30.663,
-   "end_s": 30.912,
+   "start_s": 29.133,
+   "end_s": 29.382,
    "line": 4,
-   "i": 84
+   "i": 81
   },
   {
    "w": "also",
    "norm": "also",
-   "start_s": 30.912,
-   "end_s": 31.41,
+   "start_s": 29.382,
+   "end_s": 29.88,
    "line": 4,
-   "i": 85
+   "i": 82
   },
   {
    "w": "include",
    "norm": "include",
-   "start_s": 31.41,
-   "end_s": 31.908,
+   "start_s": 29.88,
+   "end_s": 30.378,
    "line": 4,
-   "i": 86
+   "i": 83
   },
   {
    "w": "more",
    "norm": "more",
-   "start_s": 31.908,
-   "end_s": 32.157,
+   "start_s": 30.378,
+   "end_s": 30.627,
    "line": 4,
-   "i": 87
+   "i": 84
   },
   {
    "w": "of",
    "norm": "of",
-   "start_s": 32.157,
-   "end_s": 32.406,
+   "start_s": 30.627,
+   "end_s": 30.876,
    "line": 4,
-   "i": 88
+   "i": 85
   },
   {
    "w": "its",
    "norm": "its",
-   "start_s": 32.406,
-   "end_s": 32.655,
+   "start_s": 30.876,
+   "end_s": 31.125,
    "line": 4,
-   "i": 89
+   "i": 86
   },
   {
    "w": "own",
    "norm": "own",
-   "start_s": 32.655,
-   "end_s": 32.904,
+   "start_s": 31.125,
+   "end_s": 31.374,
+   "line": 4,
+   "i": 87
+  },
+  {
+   "w": "bonds",
+   "norm": "bonds",
+   "start_s": 31.374,
+   "end_s": 31.623,
+   "line": 4,
+   "i": 88
+  },
+  {
+   "w": "and",
+   "norm": "and",
+   "start_s": 31.623,
+   "end_s": 31.872,
+   "line": 4,
+   "i": 89
+  },
+  {
+   "w": "state",
+   "norm": "state",
+   "start_s": 31.872,
+   "end_s": 32.121,
    "line": 4,
    "i": 90
   },
   {
    "w": "bonds",
    "norm": "bonds",
-   "start_s": 32.904,
-   "end_s": 33.153,
+   "start_s": 32.121,
+   "end_s": 32.37,
    "line": 4,
    "i": 91
-  },
-  {
-   "w": "and",
-   "norm": "and",
-   "start_s": 33.153,
-   "end_s": 33.402,
-   "line": 4,
-   "i": 92
-  },
-  {
-   "w": "state",
-   "norm": "state",
-   "start_s": 33.402,
-   "end_s": 33.651,
-   "line": 4,
-   "i": 93
-  },
-  {
-   "w": "bonds",
-   "norm": "bonds",
-   "start_s": 33.651,
-   "end_s": 33.9,
-   "line": 4,
-   "i": 94
   }
  ],
- "length_s": 33.9
+ "length_s": 32.37
 }

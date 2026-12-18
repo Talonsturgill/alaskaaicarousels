@@ -1,0 +1,216 @@
+{
+ "moderator": "room-moderator",
+ "director": "director",
+ "merged": [
+  {
+   "note_ids": [
+    "naive-viewer:n1",
+    "naive-viewer:n2",
+    "critic-swipe:s1",
+    "critic-swipe:s2",
+    "critic-craft:c6",
+    "critic-craft:c7"
+   ],
+   "response": "accept",
+   "change": "s1 rebuilt so frame 0 carries the stake and every s1 element carries hook words. (1) s1 props_and_labels: delete 'fed' ($206.5 MILLION FEDERAL) and 'sec' ($64.2 MILLION SECURED) as figures. The two bars stay as ink and gold lengths labelled FEDERAL and SECURED at 48 px, carries_words 'more' (they are what the $142.3 million is more than), on screen from frame 0. (2) 'need' label $142.3 MILLION: on screen from frame 0 at 96 px under the empty dashed segment, at_s 0.0, carries_words '$142.3 million'. Frame 0 now holds a number for the thumb stop and the stake is in picture long before 3.0 s. (3) 'aea' label becomes text_on_screen 'ENERGY AUTHORITY COST SHARE' (48 px, inside x 120 to 900), carries_words 'Alaska's energy authority', drawn with its bracket on 'energy' (0.869 s). This ties the authority to the money in the voice's own words. A thin pencil leader runs from the bracket up to the cable in the strip, drawn with the bracket, so the money is visibly for that cable. (4) New label 'anc' text 'ANCHORAGE' on the strip from frame 0, carries_words 'Cook Inlet power link' (where the link lands for a cold viewer). (5) Delete the 'DOLLAR SCALE' caption and the four blank ruled rows at frame 0 (both carried no words). (6) s1 action: the drafting hand (cast 'aea', now drawn, see critic-craft:c8) holds the brass dividers at the segment's left end from frame 0 (E1), and steps them across the empty segment on 'needs' (2.413 s), points landing on the far end at 2.68 s on the '$142.3' onset. The stamp sfx moves to at_s 2.68 with what 'divider points land on the far end of the empty segment'. 'more' label STILL TO BE FOUND stays on 'more' (4.037 s). (7) Stills: the producer adds frames 81 (2.70 s) and 89 (2.967 s) to stills/index.json so the judge can see the stake before 3.0 s. SHEET LAYOUT (V140Film.tsx, frame 0 and s10 share it, every y on the 1080x1920 frame): ILLUSTRATION tag y 244 to 304 at x 120, 48 px, on bare paper. Cable strip y 312 to 532 (art may bleed to x 60 and x 1020, the whole magenta cable in it, ANCHORAGE 48 px inside x 120 to 900). Cost share bracket and its label y 548 to 600. Dollar bar y 612 to 680, x 120 to 900, lengths in proportion to C47 federal, C48 secured, C49 empty. $142.3 MILLION y 690 to 786 at 96 px, right edge x 900. STILL TO BE FOUND y 792 to 840 at 48 px. Options rows y 860 to 1084, four rows on a 56 px pitch, 48 px, then one blank dashed row at y 1096. Captions stay in their box, bottom edge at or above y 1240. Nothing with text above y 240, below y 1248, left of x 120 or right of x 900.",
+   "rubric": [
+    "H3",
+    "H1",
+    "hook_test",
+    "H7",
+    "P1",
+    "P2",
+    "P4"
+   ]
+  },
+  {
+   "note_ids": [
+    "critic-swipe:s6"
+   ],
+   "response": "counter",
+   "change": "Voice is locked, so the causal links are carried by a link word and the picture. (1) beats.json b4 link_to_next THEREFORE to BUT (the only link word changed). b3 to b4 stays THEREFORE. Chain is now BUT, BUT, THEREFORE, BUT, so no two AND THEN links exist. make_plan.py links list becomes ['BUT', 'BUT', 'THEREFORE', 'BUT', 'END']. (2) b3 THEREFORE b4 in picture: s6 ends with the clamped 2027 slot at the right end of the course line. s7 opens on that same course line (match cut, carry_into_next_cut 'the course line from the slot runs back left to the gold fix and the tray'), so the deadline reads as the step that gets the slot. (3) b4 BUT b5 in picture: s8 keeps the empty $142.3 million segment at the top edge of frame, still dashed, while the course inks on past the fix. s9 cuts to that same empty segment close (carry 'the empty segment held at the top of s8 becomes the subject'), so the procurement moving on BUT the money still missing is the pair's meaning.",
+   "rubric": [
+    "S2"
+   ]
+  },
+  {
+   "note_ids": [
+    "naive-viewer:n5",
+    "naive-viewer:n11"
+   ],
+   "response": "accept",
+   "change": "Every label is rewritten into the voice's words where the voice says the thing, and kept only where it adds a fact the words leave out. s4 label 'cloud' text 'NO CIPLINK LINE' becomes 'NONE FOR THE LINK', carries_words 'none for the link', at the cloud's ring on 'none' (11.274 s). Options rows (s9, s10): o1 'STATE MONEY' on 'state' first occurrence, o2 'USDA AND DOE LOANS' on 'federal' (adds who lends, C50 verbatim names USDA and DOE), o3 'ITS OWN BONDS' on 'own', o4 'STATE BONDS' on 'state' second occurrence. 'OPTIONS INCLUDE' header deleted (repeats the voice). s1 'AEA COST SHARE' becomes 'ENERGY AUTHORITY COST SHARE'. Every 'AEA' tag on screen (s5 rule, s8 tray) becomes 'AUTHORITY', the word lines 2 and 3 say. s5 'PROCUREMENT' label deleted (unsaid, the course line carries 'won't wait').",
+   "rubric": [
+    "P2"
+   ]
+  },
+  {
+   "note_ids": [
+    "critic-swipe:s3",
+    "critic-craft:c4",
+    "critic-craft:c5",
+    "naive-viewer:n3",
+    "naive-viewer:n4"
+   ],
+   "response": "accept",
+   "change": "Kill the lower band map. In V140Film.tsx delete the clipPath 'low' group that draws Chart under y 1310 and the 'Cook Inlet' label in it. Below y 1290 the frame is bare chart table paper (PAPER fill, no map, no line, no label, no drift) on every shot. Also kill the chart inset windows in s5, s6 and s8, so the cable is on screen once at a time: in s1 and s10 the strip, in s2 the full chart, nowhere else. s6's coil of magenta cable in the slot stands for the cable there. Motion now comes from in-frame action only. The producer runs motion_check on the new animatic, and if opening live motion falls under 0.03 the fix is the s1 camera creep (1.00 to 1.04 scale over s1) and the hand's breath (C9, 1 percent on a 3 s period), never a return of the band.",
+   "rubric": [
+    "P4",
+    "H7",
+    "M5",
+    "P3"
+   ]
+  },
+  {
+   "note_ids": [
+    "naive-viewer:n6"
+   ],
+   "response": "counter",
+   "change": "No new words. The picture makes 'moving ahead without the money' plain. s5: the drafting hand (E1, already on the parallel rule) draws the course line forward on 'wait' (14.271 s), and the line runs under the empty $142.3 million segment and past it with an arrowhead. New prop 'sum' in s5 props_and_labels, carries_words 'the full sum': the empty segment's dashed outline pulses once on 'full' (14.9 s), one signal, no new text. So muted the viewer sees the authority's line go on while the money segment stays empty, which is what the line says. The story does not judge good or bad and the picture shouldn't either. s5 labels 'rule' (AEA) and 'proc' (PROCUREMENT) are deleted.",
+   "rubric": [
+    "P4"
+   ]
+  },
+  {
+   "note_ids": [
+    "critic-craft:c11",
+    "naive-viewer:n7"
+   ],
+   "response": "accept",
+   "change": "s6 rebuilt so it reads muted. (1) Delete the half dome glyph and the hatching (the hatching implied other bookings no claim supports). The band is a plain cream calendar strip, the slot a dashed outline in it holding a magenta cable coil. (2) Labels: 'aim' text 'THE AUTHORITY'S AIM' at 48 px on 'aims' (15.696 s). 'cap' text 'SUBMARINE CABLE MANUFACTURING CAPACITY' becomes 'CABLE PLANT CAPACITY' (48 px, one line, carries 'a cable plant slot') on 'plant' (17.164 s). 'yr' text '2027' at 120 px inside the slot, moved from 'seven' to the first 'twenty' (17.792 s), so it holds 1.4 s on screen before the cut. (3) Action: the drafting hand pushes the brass clamps shut on the slot on 'lock' (16.116 s), clamp click sfx at that frame. The slot stays dashed after the clamp, so it reads as held, not filled. (4) s6 start moves to 15.36 s (the pause between 'sum' and 'It').",
+   "rubric": [
+    "P7",
+    "P4"
+   ]
+  },
+  {
+   "note_ids": [
+    "critic-craft:c8"
+   ],
+   "response": "accept",
+   "change": "Draw the hand. V140Film.tsx gains a drafting hand cutout (port the Grip component from out/velocity/engine/video-engine/src/kit/custom/V2Film.tsx: a hand gripping the tool's handle, breath 1 percent on a 3 s period, no face, no person). It appears in s1, s5, s6, s9 and s10, E1 each time, carried across no cut it did not start in. Each appearance gets its own objective and obstacle (char() in make_plan.py takes them as arguments): s1 on 'needs', verb 'steps the dividers across the empty segment', objective 'measure how much of the match is missing', obstacle 'the segment has no money in it'. s5 on 'wait', verb 'draws the course line forward under the empty segment', objective 'keep the cable purchase moving', obstacle 'the full sum is not there yet'. s6 on 'lock', verb 'pushes the brass clamps shut on the 2027 slot', objective 'hold a cable plant slot in 2027', obstacle 'it is only an aim while the money is missing'. s9 on 'state' (first), verb 'draws a pencil leader from the empty segment to each option', objective 'find money to fill the $142.3 million segment', obstacle 'none of the options is settled'. s10 on 'own', verb 'draws leaders to its own bonds and state bonds, then lifts the pencil', objective 'fill the segment', obstacle 'the list stays open, nothing is inked in'. The hand is not in s7 or s8 (line 4's subject is the firms).",
+   "rubric": [
+    "C1"
+   ]
+  },
+  {
+   "note_ids": [
+    "critic-swipe:s10",
+    "critic-craft:c2",
+    "critic-craft:c3",
+    "critic-craft:c10"
+   ],
+   "response": "accept",
+   "change": "Cuts move off the beat grid onto word boundaries, and every cut is a real change of scale or subject so motion_check counts it. New starts (lines 1 to 3 from the locked timing): s1 0.0, s2 4.90 (onset of 'Cook'), s3 6.40 (pause before 'But'), s4 10.62 (onset of 'lines'), s5 12.15 (pause before 'Still'), s6 15.36 (pause before 'It'). Lines 4 and 5 take the re-voiced timing: s7 at the middle of the pause before 'So', s8 at the onset of 'by', s9 at the middle of the 0.6 s pause before 'Now', s10 at the middle of the pause before 'They'. No cut inside a word, every shot at least 1.5 s. Run make_plan.py WITHOUT --keep-cuts and re-run music for the new cuts and length. camera.angle values made true and distinct: s1 wide, s2 overhead (full chart at 1.6x the strip), s3 insert (slip fills the frame, 2.5x), s4 medium (pull back to slip on chart), s5 close (segment and hand, 2x), s6 insert (slot band, 2.5x), s7 pov (the sheet tilted rotateX 28 degrees with perspective 1400 px, seen from the authority's side of the table, tray in the foreground, card text at least 60 px before the tilt so it projects at 48 px or more), s8 close (gold fix, flat, 2x), s9 insert (segment and hand, 2.2x), s10 wide (frame 0's framing). Gate before submit animatic: motion_check compositions at least 9 and no composition over 4.5 s.",
+   "rubric": [
+    "D1",
+    "D8",
+    "R1",
+    "R2"
+   ]
+  },
+  {
+   "note_ids": [
+    "critic-craft:c9"
+   ],
+   "response": "accept",
+   "change": "s7 rebuilt, no slide in. The two cards are already on the sheet when s7 opens (E1), resting at the lip of the tray marked AUTHORITY in the pov foreground. Card texts are the signed fallback: 'RESPONDENT' (prop 'resp', carries 'firms') and 'RESPONSE' (prop 'res', carries 'their answers'). Action: on 'turn' the cards drop into the tray (action.peak_word 'turn', verb 'drop into the authority's tray'), the drop sfx on that frame. Their target is the tray, in frame from the first frame of s7.",
+   "rubric": [
+    "D2"
+   ]
+  },
+  {
+   "note_ids": [
+    "critic-swipe:s4",
+    "critic-craft:c14",
+    "critic-craft:c15",
+    "naive-viewer:n10"
+   ],
+   "response": "accept",
+   "change": "All text inside x 120 to 900 and y 240 to 1248, at 48 px or more, key numbers at 90 px or more: $142.3 MILLION 96 px, 2027 120 px, DECEMBER 22ND 96 px. Fixes by element: 'AEA COST SHARE' now 'ENERGY AUTHORITY COST SHARE' at y 548 to 600, right edge x 900. 'SCHEMATIC ROUTE, NOT AS SURVEYED' shown in s2 only, 48 px on two lines ('SCHEMATIC ROUTE,' and 'NOT AS SURVEYED'), lower left of the chart inside x 120 to 900 and y 240 to 1248. 'Cook Inlet' in s2 placed inside the safe zone. The federal label never clips: s9's insert frames the empty segment and the rows only, with the FEDERAL bar off frame entirely rather than cut. KENAI pill kept whole inside the frame. Sizes: 'DOLLAR SCALE' deleted. The cards' small 'ANSWER' line deleted, card words at 60 px before the s7 tilt. ILLUSTRATION tag at 48 px. Watermark deleted (critic-swipe:s5). SHEET LAYOUT (V140Film.tsx, frame 0 and s10 share it, every y on the 1080x1920 frame): ILLUSTRATION tag y 244 to 304 at x 120, 48 px, on bare paper. Cable strip y 312 to 532 (art may bleed to x 60 and x 1020, the whole magenta cable in it, ANCHORAGE 48 px inside x 120 to 900). Cost share bracket and its label y 548 to 600. Dollar bar y 612 to 680, x 120 to 900, lengths in proportion to C47 federal, C48 secured, C49 empty. $142.3 MILLION y 690 to 786 at 96 px, right edge x 900. STILL TO BE FOUND y 792 to 840 at 48 px. Options rows y 860 to 1084, four rows on a 56 px pitch, 48 px, then one blank dashed row at y 1096. Captions stay in their box, bottom edge at or above y 1240. Nothing with text above y 240, below y 1248, left of x 120 or right of x 900.",
+   "rubric": [
+    "T4",
+    "T5"
+   ]
+  },
+  {
+   "note_ids": [
+    "critic-swipe:s8",
+    "critic-swipe:s9",
+    "critic-craft:c16",
+    "naive-viewer:n12",
+    "critic-craft:c1",
+    "critic-swipe:s11",
+    "critic-craft:c12"
+   ],
+   "response": "accept",
+   "change": "The payoff is rebuilt as an image that acts, held long enough. Voice is locked, so line 5 stays and the cut lands on it with no outro or card. (1) s9 (insert, 2.2x on the empty segment): the hand draws a pencil leader from the empty segment down to each row as it is spoken, 'STATE MONEY' on 'state' (first), 'USDA AND DOE LOANS' on 'federal'. (2) s10 (wide, frame 0's exact framing, the cable strip back in view): the hand draws leaders to 'ITS OWN BONDS' on 'own' and 'STATE BONDS' on 'state' (second), then lifts the pencil clear of the sheet on 'bonds' (last word). The four leaders fan from the one empty segment, the segment stays dashed and empty, a blank dashed row sits under the list. That fan of pencil lines converging on an unfilled length is the landing image: four ways in, none inked. (3) Payoff hold: plan.length_s becomes the re-voiced voice end plus 2.7 s, capped at 35.0. Nothing new after the pencil lifts, no camera move, the chime sfx moves to the pencil lift on 'bonds'. The finished frame then holds at least 3.0 s. s10.hold reads 'Payoff hold from the pencil lift to the last frame, at least 3 s, no camera move, named emotional hold'. (4) s9 and s10 now pair for scale: close, the pencil tries each option against the hole, wide, the hole is still the same size in the whole cost. s9 carry 'the leaders drawn close stay as the camera returns to frame 0's framing'. (5) s6 to s7 under 'So' pairs for cause via the shared course line (see critic-swipe:s6).",
+   "rubric": [
+    "L1",
+    "R3",
+    "D10",
+    "P6",
+    "P8",
+    "pairs_mean"
+   ]
+  },
+  {
+   "note_ids": [
+    "fact-checker:f1"
+   ],
+   "response": "accept",
+   "change": "sign5.json current_words.verdict is 'not_signed', so the signed fallback is used exactly. (1) One re-voice of line 4 only: python3 scripts/director_room.py revoice 2026-12-17 --lines 4 --why 'fact-checker:f1, line 4 rewritten to the words signed in sign5.json fallback' (1 Gemini take of the 5 left, re-voice 1 of 2). New line 4: 'So firms must turn in their answers by December 22nd to prequalify for the work.' (reel_voice.py --lint on the fallback narration: clean, 92 words). line4 claim_ids ['C44', 'C45']. Do not cite C111 for who responds. (2) s7 cards: 'CABLE SUPPLIER' becomes 'RESPONDENT' (carries 'firms'), 'INSTALLER' becomes 'RESPONSE' (carries 'their answers'). Labels 'sup' and 'ins' renamed 'resp' and 'res'. s7 caption_chunk 'firms must turn in'. (3) beats.json b4 summary becomes 'Firms' answers to the prequalification are due December 22nd.' with traces_to ['C44', 'C45'], and make_plan.py summ[3] the same, so no plan or beat string says cable suppliers or installers. (4) Lines 4 and 5 shift with the new take. Every line 4 and line 5 event in make_plan.py is keyed by word, so it re-times from the new voice_timing.json.",
+   "rubric": [
+    "FACT"
+   ]
+  },
+  {
+   "note_ids": [
+    "critic-swipe:s5",
+    "critic-craft:c13"
+   ],
+   "response": "accept",
+   "change": "Delete the 'alaskaaihq.com' Txt at y 1278 in V140Film.tsx (brand before the payoff, H6, and 22 px fails T5). The site rides in the post copy and the reel.json credit. ILLUSTRATION: set kit.json 'tag' to '' so the kit chip at x 714 to 900, y 252 to 288 is gone, and draw the tag in V140Film.tsx at 48 px on bare paper at x 120, y 244 to 304, above the cable strip and over no art on any shot (s2, s3, s6 and s7 keep that header row clear).",
+   "rubric": [
+    "H6",
+    "D13"
+   ]
+  },
+  {
+   "note_ids": [
+    "critic-swipe:s7",
+    "naive-viewer:n8",
+    "naive-viewer:n9"
+   ],
+   "response": "counter",
+   "change": "Line 4 can't be cut (the fact fix re-voices it and no beat is removed), so the beat is made to move the money question in picture rather than read as a notice. (1) Kill s8's 'EXPRESSION OF INTEREST' and 'THEN A LIMITED RFP' notes (unsaid words, T6). (2) s8 (close on the gold fix): DECEMBER 22ND stamps under the fix on '22nd', then on 'prequalify' the course line inks on past the fix toward the right edge where the 2027 slot from s6 sits. The empty $142.3 million segment stays dashed at the top edge of the frame the whole shot (prop 'seg', carries 'for the work': the work the money is still missing for). (3) Muted, the viewer sees the authority's process run to a firm date while the money segment above it is still empty, which is the stake the hook set up, and s9 then cuts to that same empty segment (b4 BUT b5).",
+   "rubric": [
+    "S5",
+    "P5"
+   ]
+  },
+  {
+   "note_ids": [
+    "critic-swipe:s12"
+   ],
+   "response": "accept",
+   "change": "The re-voiced line 4 drops 'cable suppliers and installers' for 'firms', about 1.5 s shorter. plan.length_s = new voice end plus 2.7 s, hard capped at 35.0 s (if the new take runs long, the tail shortens to keep 35.0 and the payoff hold still at least 3.0 s from the pencil lift). Re-run music for the new length.",
+   "rubric": [
+    "L3"
+   ]
+  },
+  {
+   "note_ids": [
+    "critic-swipe:s13"
+   ],
+   "response": "accept",
+   "change": "s10 uses frame 0's exact framing and layout (same strip, bar, $142.3 MILLION figure at the same place and size, same hand). Frame 0 now carries the $142.3 MILLION figure and the hand with the dividers, and the four blank rules are gone from frame 0. The only difference on replay is the options rows and pencil leaders, which sit on bare paper at frame 0, so the loop reads as the same sheet with the question reopened, not a reset. plan.ending.loops_to_frame_0 says so.",
+   "rubric": [
+    "L2"
+   ]
+  }
+ ],
+ "dropped": [],
+ "decision_log": "Room 1, director answers, at cap. Voice stays locked except the one fact fix: line 4 re-voiced to the sign5.json fallback ('So firms must turn in their answers by December 22nd to prequalify for the work.'), cards RESPONDENT and RESPONSE. KILLED: the duplicate drifting Cook Inlet map in the lower band, the alaskaaihq.com watermark, the kit ILLUSTRATION chip at its old spot (redrawn at 48 px on bare paper at x 120, y 244), the $206.5 and $64.2 figures (bars kept as FEDERAL and SECURED), the DOLLAR SCALE caption, the four blank rows at frame 0, the PROCUREMENT label, every AEA tag (now AUTHORITY), the s6 half dome glyph and hatching, the chart inset windows in s5, s6 and s8, the CABLE SUPPLIER and INSTALLER cards, the EXPRESSION OF INTEREST and THEN A LIMITED RFP notes, the OPTIONS INCLUDE header, and the beat grid cut snapping. CHANGED: frame 0 now holds $142.3 MILLION at 96 px and the drafting hand with the dividers (stake in picture from frame 0, number for the thumb stop). The drafting hand is drawn and acts in s1, s5, s6, s9 and s10 with its own objective and obstacle each time. Labels speak the voice's words (NONE FOR THE LINK, STATE MONEY, USDA AND DOE LOANS, ITS OWN BONDS, STATE BONDS, CABLE PLANT CAPACITY, ENERGY AUTHORITY COST SHARE). Cuts sit on word boundaries with real scale changes and one true angle change (s7 pov tilt). s7 cards drop into the AUTHORITY tray on 'turn' instead of sliding in. s8 keeps the empty segment in frame so b4 turns into b5. The payoff is the hand's pencil leaders fanning from the one empty segment to four options, then the pencil lifts and the frame holds at least 3.0 s with no move. Length becomes voice end plus 2.7 s, capped at 35.0. beats.json: b4 link_to_next THEREFORE to BUT (link word only), and b4 summary rewritten for the fact fix ('Firms' answers to the prequalification are due December 22nd.', traces_to C44, C45). KEPT: five beats, five lines, lines 1, 2, 3 and 5 as voiced, the dollar scale as the key metaphor, the whole cable drawn uniform and schematic, the map declaration and projection, six effects (dividers land, slip lands, clamp click, cards drop, date stamp, pencil lift chime). Producer order: revoice line 4, update narration line 4 and its sign (sign5 fallback), edit make_plan.py and V140Film.tsx and kit.json per each change above, run make_plan.py without --keep-cuts, validate until clean, music for the new length, prep, animatic, motion_check at 9 or more compositions, then submit plan and animatic.",
+ "needs_replan": true
+}

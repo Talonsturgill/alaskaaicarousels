@@ -3,7 +3,7 @@
   "Alaska's energy authority needs $142.3 million more to build the Cook Inlet power link.",
   "But the governor's December 15th capital list carries two energy authority lines, and none for the link.",
   "Still, the authority says it won't wait for the full sum. It aims to lock in a cable plant slot in twenty twenty seven.",
-  "So cable suppliers and installers must turn in their answers by December 22nd to prequalify for the work.",
+  "So firms must turn in their answers by December 22nd to prequalify for the work.",
   "Now its options include more state money and federal loan programs. They also include more of its own bonds and state bonds."
  ],
  "hook_options": [
@@ -42,7 +42,18 @@
  },
  "fact_check": {
   "by": "fact-checker",
+  "lines_sha256": "2372cc141004f46941f0789e776e0cc6aa1082179014c651afe35a6fa7deaac7",
+  "open_flags": [],
+  "sign": "out/2026-12-17/reel/sign5.json (fallback, signed_with_edits)",
+  "line4_claims": [
+   "C44",
+   "C45"
+  ]
+ },
+ "fact_check_superseded_4": {
+  "by": "fact-checker",
   "lines_sha256": "f5acf9a46427accbfdf0a9a040425ecdf61048c1e4866e0a8a1a89883c4aff6d",
-  "open_flags": []
+  "open_flags": [],
+  "why": "line 4 rewritten to the sign5.json fallback (fact-checker:f1, room 1), needs a fresh sign"
  }
 }

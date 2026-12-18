@@ -1,0 +1,43 @@
+{
+ "payoff_frame": "The whole cable drawn on the chart of upper Cook Inlet, with the separate dollar scale in the margin whose phantom $142.3 million segment sits beside the options AEA lists, held for the last line.",
+ "beats": [
+  {
+   "summary": "Alaska's energy authority needs $142.3 million more in matching money for the Cook Inlet power link.",
+   "traces_to": [
+    "C49",
+    "C47",
+    "C48"
+   ],
+   "link_to_next": "BUT"
+  },
+  {
+   "summary": "The governor's December 15th capital list carries two AEA lines and no line for the link.",
+   "traces_to": [
+    "C61",
+    "C78"
+   ],
+   "link_to_next": "BUT"
+  },
+  {
+   "summary": "AEA says it won't wait for full funding and aims to secure cable factory capacity in 2027.",
+   "traces_to": [
+    "C51"
+   ],
+   "link_to_next": "THEREFORE"
+  },
+  {
+   "summary": "Firms' answers to the prequalification are due December 22nd.",
+   "traces_to": [
+    "C44",
+    "C45"
+   ],
+   "link_to_next": "BUT"
+  },
+  {
+   "summary": "AEA's options include more state money, federal loans, more AEA bonds and general obligation bonds.",
+   "traces_to": [
+    "C50"
+   ]
+  }
+ ]
+}
