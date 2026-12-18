@@ -175,3 +175,16 @@
 - Square facts were stale (35e03024): rewritten with deck_reel.write_facts to ca74b854 (stale copy v1/reel_square.mp4.reel_stale35e030.json). reel.mp4.reel.json already a41327ae.
 - No captions existed. Brief: out/2026-12-17/briefs/4.6-copy-general-purpose-1.md (13 files, must-not-claim list, one URL-free "Spark" Vexento CC BY 4.0 line on every platform but Pinterest).
 - Next runner: confirm captions pass copy-check, then from the worktree `python3 scripts/velocity_publish.py publish --edition 2026-12-17-velocity-1 --reserve carousel` (story_guard PARTIAL linkedin: helper decides; if refused, ladder it); then post.json (made_by art = v1 fix producer id, copy = copy agent id), `velocity.py record`, checkpoint.
+
+## phase 4.6 velocity v2 after judge cut 3: cut score recorded, pin redone; SPAWN 1 copy agent (v2 only; v1 and v3 untouched)
+- `director_room.py cut ... --score` on cut 3 (a15f9882...d296): hard T4/M1, review_round 5 past cap, RELEASED cut 3 (released_at_cap; reel a15f9882, square 6070cf12, both in room_verdicts.json). film_review.json rounds 2, so publish accepts its open fails. reel_square.mp4.reel.json already carried 6070cf12 (no rewrite needed).
+- pin.jpg redone (sha 0a914c2e...df9): Manrope draws the straight U+0027 as a slanted wedge that reads curly, so the title was reworded with no apostrophe ("New AIDEA director reviews its data center investments with the AG"); the red band and magnifier ring were painted out of the art (pin_art_clean.png, original pin_art.png kept; old pin kept as pin_curly.jpg). No judge look.
+- No captions existed. Brief: out/2026-12-17/briefs/4.6-copy-general-purpose-2.md (13 files, must-not-claim list, one URL-free "Sankalpa Trailhead" Mylar Man CC BY 3.0 line on every platform but Pinterest). Checkpoint saved.
+- Next runner: confirm captions pass copy-check, then from the worktree `python3 scripts/velocity_publish.py publish --edition 2026-12-17-velocity-2 --reserve carousel`; then post.json (made_by art = v2 fix producer id, copy = copy agent id), `velocity.py record`, checkpoint.
+
+## phase 4.6 velocity v1 PUBLISHED + RECORDED (v2 untouched, v3 already recorded)
+- Credit: each non-Pinterest caption carries one URL-free line `Music "Spark" by Vexento / Licensed under CC BY 4.0`; pinterest, pinterest_title, youtube_title, linkedin_comment none. Satisfies video.md (credit on every platform, Pinterest silent), same form v3 shipped.
+- `velocity_publish.py publish --edition 2026-12-17-velocity-1 --reserve carousel`: exit 0, sent 10, read back ok 10, X velocity_1 at 2026-12-18T14:15Z (live 9 -> 10 of cap 10). LinkedIn story_guard PARTIAL was accepted by the helper. platform_coverage edition: 10/10.
+- post.json written (made_by art aadff3107cc72082a v1 fix producer, copy ae8451e80e03a1131; map from map.json; track vexento_spark); `velocity.py record` = recorded. Ledger now holds v3 and v1 for 2026-12-17.
+- Checkpoint tip b5159d764 already contains v1 post.json/publish.json/lands.json (v2's concurrent save); my save reported unchanged.
+- Open: v2 still to publish and record; X is at cap 10 in v1's window, so v2's X copy may come back deferred (not_before). Then Wrap: owed, log, commit ledger/velocity.json + story_guard.json on claude/velocity-2026-12-17, PR, merge.
