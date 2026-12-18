@@ -49,6 +49,20 @@ Output exactly this JSON and nothing else.
 
 List all 27 items and all hard fail ids, not the two examples above.
 
+The `items` keys are exactly these 27 rubric ids from `RUBRIC` in `scripts/director_room.py`, spelled
+as written. `submit score` refuses a score that misses any of them, and a key of your own is never
+read (December 17th, 2026: a judge wrote `hook_noun` and 17 more names of its own and its score was
+refused).
+
+`hook_test`, `hook_concrete_noun`, `hook_answered`, `first_change_1_5s`, `nothing_off_hook`, `links_but_therefore`, `stake_line`, `one_fact_per_sentence`, `three_metaphors`, `adds_beyond_words`, `no_static_line_over_3s`, `one_signal_per_word`, `pairs_mean`, `sound_off_ease`, `verb_objective_obstacle`, `entrances_fit`, `recurring_job`, `moving_holds_one_focal`, `lengths_vary_payoff_hold`, `half_cuts_carry`, `ambient_quarter`, `j_l_cuts`, `effects_count_reason`, `downbeats_real_ending`, `pace_pause`, `loops_to_frame_0`, `length_l3`
+
+The `hard_checked` keys are exactly these ids from `HARD` in the same file.
+
+H1 H2 H3 S2 P1 P2 P4 P7 C1 C2 C4 M1 A1 A2 A3 A5 A7 A9 T1 T2 T4 T5 L1 D1 D2 D4 D9 FACT
+
+A1 is the sound check's own loudness reading: -16 LUFS integrated for a narrated video, -14 with no
+narration, plus or minus 1 LU. A narrated mix at -16.0 is clear, never a fail.
+
 ## A velocity film (owner, December 17th, 2026)
 
 A velocity film gets no plan look: you see it first as a finished cut. In that one look you are also

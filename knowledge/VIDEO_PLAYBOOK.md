@@ -410,7 +410,7 @@ A linear slide in from off screen is not on the list. Re-entering a character wh
 
 | # | Rule | Check | Basis |
 | --- | --- | --- | --- |
-| A1 | Final mix at -14 LUFS integrated, plus or minus 1 LU. True peak at or below -1 dBTP | ffmpeg ebur128. **Hard** | Instagram normalizes near -14, TikTok and Shorts play what you send `[S shortformkit, Spotify]` |
+| A1 | Final mix at -16 LUFS integrated for a narrated video, -14 with no narration, plus or minus 1 LU (the targets in `scripts/sound_check.py`). True peak at or below -1 dBTP | ffmpeg ebur128, the same reading as the sound check. **Hard** | Instagram normalizes near -14, TikTok and Shorts play what you send `[S shortformkit, Spotify]`. Narration at -16 is the owner's (December 18th, 2026) |
 | A2 | Music in from frame 0, any fade-in 6 frames at most | Stem. **Hard** | Owner rule |
 | A3 | Voice sits 12 to 15 LU above the music while speaking, measured in 3s windows. Under 9 LU in any window fails | Separate stems. **Hard** under 9 | AES, Torcoli et al. 2019, 10 LU minimum and 15 LU upper limit `[S]` |
 | A4 | Ducking starts 60 to 120 ms before each phrase. No release inside a gap under 700 ms | Gain curve from word timestamps | Sound On Sound, 15 to 20 ms attack and 600 to 700 ms release `[S]`, adapted |

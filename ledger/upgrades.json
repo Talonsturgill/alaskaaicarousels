@@ -4195,6 +4195,34 @@
    ],
    "verification": "node tests/akhachure_rank_verify.mjs all passed: the reconstruction of slide 05's lattice loop on a test hill puts 3,436 of 4,784 strokes within 1.5 px of another, the ranked strokes none (closest 3.00 px, the clear distance), all 1,448 start on a contour, the gentlest quarter runs 13.9 px against 7.2 for the steepest, none falls under 0.4 of a contour step; tests/akhachure_verify.py still 4 gates. A scratch copy of No.138 slide 05 with the loop swapped for the helper rendered clean (0 warnings, 0 errors) and its upland reads as contour ranks at 100 percent. No shipped slide loads the new function, so render.py and qa.py on No.138's slides and examples/demo-deck are unchanged (both WARN, 0 fails, before and after).",
    "rollback": "git revert the upgrade(2026-12-15) commit"
+  },
+  {
+   "run_date": "2026-12-17",
+   "kind": "fix",
+   "area": "video rubric",
+   "change": "VIDEO_PLAYBOOK A1 now reads -16 LUFS integrated for a narrated video and -14 with no narration, plus or minus 1 LU, the targets scripts/sound_check.py v3 enforces. The stale loudness and voice-over-music figures in prompts/rules/video.md (-16 to -12 band, 9 to 20 dB, 13.5 dB ducking, -14 final normalise) and knowledge/PRODUCER_KIT.md's sound_check section were brought to the code. director_room.py --self-test now fails when the playbook's A1 row stops naming sound_check's two targets.",
+   "trigger": "No.140: two video-judges hard-failed A1 on correct -16.0 LUFS mixes (velocity-3 cut 1, deck Reel room 2) citing the playbook's -14, while sound_check.py and deck_reel.py target -16 for narration (owner, December 18th, 2026).",
+   "files": [
+    "knowledge/VIDEO_PLAYBOOK.md",
+    "prompts/rules/video.md",
+    "knowledge/PRODUCER_KIT.md",
+    "scripts/director_room.py"
+   ],
+   "verification": "director_room.py --self-test passed with the new A1 check; the same check against HEAD's playbook row finds no '-16 LUFS' (the reconstruction fails). tests/test_owner_rules.py 37 tests OK with DIRECTOR_ROOM_REVIEW_CHECK=0 (without it the same 3 round-cap tests fail before and after this change, because review_now reads this run's own transcripts at 11 percent). No engine file touched, so render.py and qa.py are unaffected.",
+   "rollback": "git revert the upgrade(2026-12-17) commit"
+  },
+  {
+   "run_date": "2026-12-17",
+   "kind": "fix",
+   "area": "agents",
+   "change": ".claude/agents/video-judge.md lists the 27 rubric ids of RUBRIC and the 28 hard fail ids of HARD in scripts/director_room.py by name, and says a narrated -16.0 mix is A1 clear. director_room.py --self-test fails when the judge file misses any id the room reads. The model line is untouched.",
+   "trigger": "No.140 deck Reel room 2: the video-judge wrote 18 keys of its own (hook_noun and others), `submit score` refused it, and the runner renamed them one to one by hand (reel/review/room2-video-judge.rubric.json).",
+   "files": [
+    ".claude/agents/video-judge.md",
+    "scripts/director_room.py"
+   ],
+   "verification": "director_room.py --self-test passed; HEAD's video-judge.md does not contain `hook_concrete_noun`, so the check fails on the old file. scripts/model_guard.py exit 0 (no model setting moved).",
+   "rollback": "git revert the upgrade(2026-12-17) commit"
   }
  ],
  "scan_log": [
