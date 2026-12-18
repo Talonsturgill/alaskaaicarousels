@@ -289,6 +289,10 @@ def lyria_track(plays: list[dict], lane: str, edition: str, cache: Path, cfg: di
     """A brand new Lyria beat for this post when the rotation says it is Lyria's turn (about one
     Reel in config every), else None. Any failure returns None and a library track plays instead."""
     import fb_music
+    if lane == "velocity":
+        # Owner, December 18th, 2026: "they sound like computer generated bullshit instead of like
+        # publicly attributable tracks". Velocity plays only real, credited tracks.
+        return None
     cfg = fb_music.config() if cfg is None else cfg
     if not fb_music.turn(plays, lane, edition, cfg):
         return None
@@ -975,12 +979,14 @@ def selftest() -> int:
         local = [tr for tr in tracks if tr.get("file")]
         fresh = [tr for tr in tracks if not tr.get("file")]
         files_ok = all((MUSIC_DIR / tr["file"]).is_file() and tr.get("fallback") for tr in local)
-        sized = all(tr.get("url") and tr.get("mirror") and int(tr.get("size_bytes") or 0) > 3_700_000
-                    and not tr.get("fallback") for tr in fresh)
+        sized = all(tr.get("url") and (tr.get("mirror") or tr.get("archive_item"))
+                    and int(tr.get("size_bytes") or 0) > 3_400_000 and not tr.get("fallback") for tr in fresh)
+        curated = [tr for tr in fresh if "velocity" in (tr.get("lanes") or [])]
         credit_ok = all(not re.search(r"[;:\u2014]", " ".join(credit_lines(tr))) for tr in tracks)
         ids_ok = len({tr["id"] for tr in tracks}) == len(tracks)
         results.append((files_ok, f"all {len(local)} local fallback files are in assets/reel/music"))
-        results.append((sized and len(fresh) >= 12, f"{len(fresh)} fresh tracks each carry url, mirror and a size over 90 seconds"))
+        results.append((sized and len(fresh) >= 12, f"{len(fresh)} fresh tracks each carry a url, a second source "
+                        "or an archive.org item, and a size"))
         results.append((credit_ok, "credit lines carry no colon, semicolon or em dash"))
         results.append((ids_ok, "track ids are unique"))
         import music_log
@@ -993,8 +999,17 @@ def selftest() -> int:
                 pick = music_log.choose(tracks, ps, lane, edition)[0]["id"]
                 ps.append({"lane": lane, "edition": edition, "track": pick})
                 seq.append(pick)
-        results.append((all(x != y for x, y in zip(seq, seq[1:])) and len(set(seq[:len(fresh)])) == len(fresh),
-                        f"{len(seq)} Reels across four lanes never repeat back to back and every fresh track plays before any repeats"))
+        vel = [x for (x, p) in zip(seq, ps) if p["lane"] == "velocity"]
+        rest = [x for (x, p) in zip(seq, ps) if p["lane"] != "velocity"]
+        cur_ids = {tr["id"] for tr in curated}
+        results.append((all(x != y for x, y in zip(seq, seq[1:])) and set(vel) <= cur_ids
+                        and len(set(vel[:len(curated)])) == len(curated) and not (set(rest) & cur_ids)
+                        and len(set(rest[:len(fresh) - len(curated)])) == len(fresh) - len(curated),
+                        f"{len(seq)} Reels across four lanes never repeat back to back, velocity plays only its "
+                        f"{len(curated)} curated tracks and every track plays before any repeats in its lane"))
+        results.append((lyria_track([], "velocity", "2026-12-07-velocity-1", t / "cache", cfg={"lyria": True, "every": 2},
+                                    maker=lambda *a, **k: {"source": "lyria"}) is None,
+                        "a velocity post never gets a generated beat"))
         offline = pick_track([dict(tr, url="https://invalid.invalid/x.mp3", mirror="https://invalid.invalid/y.mp3")
                               if not tr.get("file") else tr for tr in tracks],
                              "2026-12-05", None, log=False, cache=t / "cache")

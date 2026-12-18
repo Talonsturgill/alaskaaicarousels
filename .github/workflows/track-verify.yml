@@ -1,0 +1,30 @@
+name: track-verify
+# Checks every curated velocity track (assets/reel/music/tracks.json, lanes velocity) against its
+# archive.org item: licence, exact file and size, and what it sounds like (loudness, tempo, low end).
+# Owner, December 18th, 2026: real, credited Creative Commons tracks instead of generated beats.
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - assets/reel/music/tracks.json
+      - scripts/track_verify.py
+      - .github/workflows/track-verify.yml
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: pip install -q numpy
+      - run: python3 scripts/track_verify.py --lane velocity --notices --out track_verify.json
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: track-verify
+          path: track_verify.json
