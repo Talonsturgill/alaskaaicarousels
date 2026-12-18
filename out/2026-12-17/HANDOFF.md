@@ -34,3 +34,11 @@
 - 3.7: view scorecard in out/2026-12-17/view_scorecard.txt (EXPLOIT day; Upload-Post analytics hit rate limit after 43 reads, FB follows 429). Ledgers committed.
 - 4: LEAD ciplink-unfunded-share ($142.3 million unfunded, no CIPLink line in FY2028 capital list, PQ due Dec 22nd). out/2026-12-17/selection.md, candidates.json, freshness.json (PASS), story_guard.json (CLEAR), beat_rank.json, view_choices.json (copy to runs/ at ship). Cover must name the new development (90-day dedupe: No.65/93/103 DeepGreen).
 - Commits on branch tsturg/amazing-newton-yrt42h (not pushed): docket+packing, governor, docs rebuild, views. Next: PHASE 4.6 velocity lane.
+
+## phase 4.6 (velocity lane) steps 1 to velocity Phase 2: SPAWN 3 fact-checkers
+- run_cost phase 4.6 marked; velocity.py owed exit 1 (0 of 3). Worktree /home/user/velocity-worktree (detached origin/main 9ce05ebfc); no out/velocity to restore. Phase 0 done there: plan, out/velocity/connected.json (bluesky, threads, telegram, pinterest CONNECTED; discord not), told.json, told_deck.txt.
+- Phase 1 picks (out/velocity/candidates.json, beat_rank.json, checks/): v1 rca-chair-reappointment-review (8.77, Dec 17), v2 aidea-adc-ag-review (8.62, Dec 16), v3 fy2028-oit-no-ai-line (7.5, Dec 15, date ahead Feb 17th). Freshness PASS all three; story_guard CLEAR all; overrides recorded in worktree ledger/story_guard.json (velocity.py check/dedupe flagged entity repeats). pick.md per edition.
+- Dropped: ANWR seismic (model is statistical, not AI), AOOS tech day (no AI), Google FTC schools (REPEAT all 10), FNSBSD AI talk (event Dec 10, stale), FNSB ordinance (LinkedIn REPEAT), GAIN (stale).
+- RISK v1: its AI element (RCA approval step for data center rate classes) is unverified; if the fact-checker kills it, run velocity.py ladder --event story_failed and replace v1 (next: a fresh sweep; thin night).
+- Briefs: out/2026-12-17/briefs/4.6-claims-fact-checker-{1,2,3}.md -> each writes /home/user/velocity-worktree/out/velocity/2026-12-17-velocity-<n>/claims.json.
+- Next runner: claims_check.py --file each until exit 0, read lead fact at primary, voice_mode.py pick per edition, then brief 3 script velocity-producers (knowledge/PRODUCER_KIT.md, VELOCITY_FILM_CRAFT.md) and the engine clone/npm ci once.

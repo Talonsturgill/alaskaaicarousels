@@ -1,0 +1,265 @@
+{
+  "run_date": "2026-12-17",
+  "story": "Alaska's Attorney General's Office joins AIDEA's new director in reviewing the Alaska Data Corporation data center subsidiary and other last-weeks Dunleavy deals",
+  "source_fetch_summary": {
+    "webfetch_calls": 9,
+    "distinct_urls_fetched": 7,
+    "repeat_reasons": [
+      {
+        "url": "https://www.alaskasnewssource.com/2026/12/16/ak-attorney-general-joins-investigation-regarding-projects-promoted-by-aidea-during-final-days-dunleavy-administration/",
+        "reason": "First response was a paraphrased summary without verbatim passages for most claims (incomplete response); one targeted repeat retrieved the exact sentences."
+      },
+      {
+        "url": "https://www.alaskasnewssource.com/2026/12/15/data-centers-ambler-road-nuclear-energy-where-has-state-money-been-spent/",
+        "reason": "First response was a paraphrased summary without the verbatim $200 million and public corporation sentences (incomplete response); one targeted repeat retrieved them."
+      }
+    ]
+  },
+  "claims": [
+    {
+      "id": "C01",
+      "claim": "On December 16th KTUU reported that Becky Windt Pearson was four days into the job as head of the Alaska Industrial Development and Export Authority.",
+      "value": "four days",
+      "verbatim": "Four days on the job and the new boss at Alaska Industrial Development and Export Authority",
+      "source_url": "https://www.alaskasnewssource.com/2026/12/16/ak-attorney-general-joins-investigation-regarding-projects-promoted-by-aidea-during-final-days-dunleavy-administration/",
+      "source_outlet": "KTUU Alaska's News Source",
+      "source_is_primary": false,
+      "date_of_source": "2026-12-16",
+      "fetched": true,
+      "confidence": 0.9,
+      "needs_softening": true,
+      "suggested_phrasing": "four days into the job, according to KTUU",
+      "notes": "Primary event article, Rebecca Palsha, published Dec. 16, 2026 12:47 PM AKST. AIDEA's own release (C13) says her appointment was effective December 10, so 'four days' likely counts working days; attribute the count to KTUU."
+    },
+    {
+      "id": "C02",
+      "claim": "Windt Pearson said AIDEA is working with the Attorney General's Office to look at how decisions were made.",
+      "value": "Attorney General's Office",
+      "verbatim": "working with the Attorney General’s Office to ensure that we do look at how decisions were made",
+      "source_url": "https://www.alaskasnewssource.com/2026/12/16/ak-attorney-general-joins-investigation-regarding-projects-promoted-by-aidea-during-final-days-dunleavy-administration/",
+      "source_outlet": "KTUU Alaska's News Source",
+      "source_is_primary": false,
+      "date_of_source": "2026-12-16",
+      "fetched": true,
+      "confidence": 0.93,
+      "notes": "Reported speech. This is the primary event (dated 2026-12-16 at source, on or after 2026-12-12). No Department of Law release found; law.alaska.gov press page returned 403. Describe as a review with the AG's Office, not as a formal AG investigation, since the only formal-sounding wording is KTUU's headline."
+    },
+    {
+      "id": "C03",
+      "claim": "The review covers the data center investments of AIDEA's Alaska Data Corporation subsidiary.",
+      "value": "Alaska Data Corporation",
+      "verbatim": "the data center investments that were part of that Alaska Data Corporation subsidiary",
+      "source_url": "https://www.alaskasnewssource.com/2026/12/16/ak-attorney-general-joins-investigation-regarding-projects-promoted-by-aidea-during-final-days-dunleavy-administration/",
+      "source_outlet": "KTUU Alaska's News Source",
+      "source_is_primary": false,
+      "date_of_source": "2026-12-16",
+      "fetched": true,
+      "confidence": 0.9,
+      "notes": "AI element anchor (data centers). No AIDEA page on the Alaska Data Corporation was found; aidea.org home page does not mention it."
+    },
+    {
+      "id": "C04",
+      "claim": "KTUU reported a flurry of work started in the last 14 days of the Dunleavy administration.",
+      "value": "14 days",
+      "verbatim": "a flurry of work started in the last 14 days of the Dunleavy administration",
+      "source_url": "https://www.alaskasnewssource.com/2026/12/16/ak-attorney-general-joins-investigation-regarding-projects-promoted-by-aidea-during-final-days-dunleavy-administration/",
+      "source_outlet": "KTUU Alaska's News Source",
+      "source_is_primary": false,
+      "date_of_source": "2026-12-16",
+      "fetched": true,
+      "confidence": 0.92,
+      "needs_softening": true,
+      "suggested_phrasing": "work begun in the last 14 days of the Dunleavy administration, KTUU reports",
+      "notes": "'Flurry' is KTUU's characterization."
+    },
+    {
+      "id": "C05",
+      "claim": "A 30-square-mile parcel of state land in Houston is among the matters under review.",
+      "value": "30-square-mile",
+      "verbatim": "a 30-square-mile parcel of state land in the city of Houston",
+      "source_url": "https://www.alaskasnewssource.com/2026/12/16/ak-attorney-general-joins-investigation-regarding-projects-promoted-by-aidea-during-final-days-dunleavy-administration/",
+      "source_outlet": "KTUU Alaska's News Source",
+      "source_is_primary": false,
+      "date_of_source": "2026-12-16",
+      "fetched": true,
+      "confidence": 0.9,
+      "notes": "Page summary also describes it as proposed for a possible data center and paused; that link is paraphrase, not verbatim. Pick says copy must not retell Houston as the lead."
+    },
+    {
+      "id": "C06",
+      "claim": "Windt Pearson said she could not find a rationale for why the Houston land was selected.",
+      "value": "Houston land transfer",
+      "verbatim": "I couldn’t find a rationale for the Houston land transfer that indicated why that land was selected",
+      "source_url": "https://www.alaskasnewssource.com/2026/12/16/ak-attorney-general-joins-investigation-regarding-projects-promoted-by-aidea-during-final-days-dunleavy-administration/",
+      "source_outlet": "KTUU Alaska's News Source",
+      "source_is_primary": false,
+      "date_of_source": "2026-12-16",
+      "fetched": true,
+      "confidence": 0.95,
+      "notes": "Named-person quote, verbatim on the fetched page (returned identically in both fetches)."
+    },
+    {
+      "id": "C07",
+      "claim": "A proposed $175 million 3D seismic exploration program is among the projects under review.",
+      "value": "$175 million",
+      "verbatim": "a proposed $175 million, 3D seismic exploration program",
+      "source_url": "https://www.alaskasnewssource.com/2026/12/16/ak-attorney-general-joins-investigation-regarding-projects-promoted-by-aidea-during-final-days-dunleavy-administration/",
+      "source_outlet": "KTUU Alaska's News Source",
+      "source_is_primary": false,
+      "date_of_source": "2026-12-16",
+      "fetched": true,
+      "confidence": 0.88,
+      "notes": "Page places it in the ANWR Coastal Plain per the summary response; the verbatim string carries the figure and 'proposed'. Its status (delayed or possibly terminated) was paraphrase only, so do not state the status."
+    },
+    {
+      "id": "C08",
+      "claim": "Windt Pearson is reviewing decisions made in the last month on the fiber project.",
+      "value": "last month",
+      "verbatim": "There were some decisions made in the last month regarding the fiber project.",
+      "source_url": "https://www.alaskasnewssource.com/2026/12/16/ak-attorney-general-joins-investigation-regarding-projects-promoted-by-aidea-during-final-days-dunleavy-administration/",
+      "source_outlet": "KTUU Alaska's News Source",
+      "source_is_primary": false,
+      "date_of_source": "2026-12-16",
+      "fetched": true,
+      "confidence": 0.88,
+      "notes": "Page does not name which fiber project in the retrieved passages; keep generic."
+    },
+    {
+      "id": "C09",
+      "claim": "The review includes how AIDEA has accounted for its financial successes or losses.",
+      "value": "financial successes or losses",
+      "verbatim": "how the agency has accounted for its financial successes or losses",
+      "source_url": "https://www.alaskasnewssource.com/2026/12/16/ak-attorney-general-joins-investigation-regarding-projects-promoted-by-aidea-during-final-days-dunleavy-administration/",
+      "source_outlet": "KTUU Alaska's News Source",
+      "source_is_primary": false,
+      "date_of_source": "2026-12-16",
+      "fetched": true,
+      "confidence": 0.9,
+      "notes": ""
+    },
+    {
+      "id": "C10",
+      "claim": "Windt Pearson said she has no conclusions yet.",
+      "value": "no conclusions",
+      "verbatim": "I don’t have any conclusions at this point.",
+      "source_url": "https://www.alaskasnewssource.com/2026/12/16/ak-attorney-general-joins-investigation-regarding-projects-promoted-by-aidea-during-final-days-dunleavy-administration/",
+      "source_outlet": "KTUU Alaska's News Source",
+      "source_is_primary": false,
+      "date_of_source": "2026-12-16",
+      "fetched": true,
+      "confidence": 0.93,
+      "notes": "Also on page: 'I don’t know at this time.' (her answer when asked whether legal action could follow, per the page summary; the question wording was not retrieved verbatim, so present it as her answer on possible legal action, attributed to KTUU)."
+    },
+    {
+      "id": "C11",
+      "claim": "Gov. Jonathan Kreiss-Tomkins replaced all five public members of AIDEA's board.",
+      "value": "all five public members",
+      "verbatim": "The new governor Jonathan Kreiss-Tomkins replaced all five public members of AIDEA’s board of directors",
+      "source_url": "https://www.alaskasnewssource.com/2026/12/16/ak-attorney-general-joins-investigation-regarding-projects-promoted-by-aidea-during-final-days-dunleavy-administration/",
+      "source_outlet": "KTUU Alaska's News Source",
+      "source_is_primary": false,
+      "date_of_source": "2026-12-16",
+      "fetched": true,
+      "confidence": 0.9,
+      "notes": "Consistent with the AIDEA release (C13), which says the new board was sworn in on Dec. 7 and lists public members including Kroloff, Vanderburg, Hoffman, Kern and Rutherford."
+    },
+    {
+      "id": "C12",
+      "claim": "The governor's office said in a written statement that AIDEA's board has made $200 million in financial commitments since October.",
+      "value": "$200 million",
+      "verbatim": "In a written statement, JKT said AIDEA’s board has made $200 million in financial commitments since October.",
+      "source_url": "https://www.alaskasnewssource.com/2026/12/15/data-centers-ambler-road-nuclear-energy-where-has-state-money-been-spent/",
+      "source_outlet": "KTUU Alaska's News Source",
+      "source_is_primary": false,
+      "date_of_source": "2026-12-14",
+      "fetched": true,
+      "confidence": 0.88,
+      "needs_softening": true,
+      "suggested_phrasing": "$200 million in commitments since October, according to Gov. Kreiss-Tomkins",
+      "notes": "LEAD NUMBER. Attribute to the governor; it is his figure, not an audited total. Page dateline reads 'Published: Dec. 14, 2026 at 5:35 PM AKST' although the URL path says 12/15; background context, not the primary event. Governor's newsroom carried no AIDEA release through Dec 16. Not to be summed with the $175 million (C07), which is a proposed program."
+    },
+    {
+      "id": "C13",
+      "claim": "Dunleavy's administration formed a public corporation intended to attract data centers to Alaska.",
+      "value": "public corporation",
+      "verbatim": "Dunleavy’s office also announced his administration formed a public corporation intended to attract data centers to Alaska.",
+      "source_url": "https://www.alaskasnewssource.com/2026/12/15/data-centers-ambler-road-nuclear-energy-where-has-state-money-been-spent/",
+      "source_outlet": "KTUU Alaska's News Source",
+      "source_is_primary": false,
+      "date_of_source": "2026-12-14",
+      "fetched": true,
+      "confidence": 0.85,
+      "needs_softening": true,
+      "suggested_phrasing": "a state public corporation set up to attract data centers",
+      "notes": "AI ELEMENT purpose claim. This page does not use the name 'Alaska Data Corporation'; the name comes from C03 (KTUU Dec 16, 'Alaska Data Corporation subsidiary'). Neither source says 'AI'; say 'data centers', not 'AI compute', unless another sourced claim is added."
+    },
+    {
+      "id": "C14",
+      "claim": "The AIDEA board appointed Becky Windt Pearson executive director on December 9th, effective December 10th.",
+      "value": "effective December 10",
+      "verbatim": "Today, Dec. 9, at a special meeting of the Alaska Industrial Development and Export Authority (AIDEA) Board of Directors, the board accepted the resignation of Randy Ruaro as Executive Director and voted to appoint Becky Windt Pearson to lead the agency, effective December 10.",
+      "source_url": "https://www.aidea.org/Portals/0/PressReleases/27-2026%20AIDEA%20Board%20Appoints%20Becky%20Windt%20Pearson%20as%20Executive%20Director.pdf",
+      "source_outlet": "Alaska Industrial Development and Export Authority",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-09",
+      "fetched": true,
+      "confidence": 0.95,
+      "notes": "PRIMARY, background (before the 2026-12-12 window; label as background). Release header reads 'FOR IMMEDIATE RELEASE: December 07, 2026' but body says 'Today, Dec. 9' and aidea.org lists it 12-09-2026; PDF metadata creation date is 2026-12-09. Verbatim is 47 words; shorten on display to 'voted to appoint Becky Windt Pearson to lead the agency, effective December 10.'"
+    },
+    {
+      "id": "C15",
+      "claim": "AIDEA said it will pause all discretionary agency action while it reviews recent actions and approvals.",
+      "value": "all discretionary agency action",
+      "verbatim": "Under Windt Pearson’s leadership, AIDEA will pause all discretionary agency action while it reviews recent actions and approvals to ensure public funds are spent in the public interest.",
+      "source_url": "https://www.aidea.org/Portals/0/PressReleases/27-2026%20AIDEA%20Board%20Appoints%20Becky%20Windt%20Pearson%20as%20Executive%20Director.pdf",
+      "source_outlet": "Alaska Industrial Development and Export Authority",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-09",
+      "fetched": true,
+      "confidence": 0.96,
+      "notes": "Primary, background. Same release says lending, loan servicing and bondholder obligations continue uninterrupted."
+    },
+    {
+      "id": "C16",
+      "claim": "Windt Pearson said Alaskans should be able to see where their money is being invested.",
+      "value": "where their money is being invested",
+      "verbatim": "Alaskans should be able to see where their money is being invested, why those investments are being made, and how they stand to benefit.",
+      "source_url": "https://www.aidea.org/Portals/0/PressReleases/27-2026%20AIDEA%20Board%20Appoints%20Becky%20Windt%20Pearson%20as%20Executive%20Director.pdf",
+      "source_outlet": "Alaska Industrial Development and Export Authority",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-09",
+      "fetched": true,
+      "confidence": 0.97,
+      "notes": "Named-person quote verbatim in AIDEA's own release; also quoted by KTUU (Dec 14 article)."
+    }
+  ],
+  "stories_surviving": [
+    "AG review of AIDEA's data center subsidiary (aidea-adc-ag-review)"
+  ],
+  "killed": [
+    {
+      "claim": "The Alaska Data Corporation exists to attract AI compute to Alaska.",
+      "why": "No fetched page says AI or AI compute; the sourced purpose is 'attract data centers' (C13). Use data centers."
+    },
+    {
+      "claim": "The $175 million ANWR seismic program has been delayed or may be terminated.",
+      "why": "Status came only in the tool's paraphrase, not in a retrieved verbatim passage."
+    },
+    {
+      "claim": "Work connected to San Francisco finance firm Plural is paused.",
+      "why": "Paraphrase only; no verbatim passage retrieved."
+    },
+    {
+      "claim": "The Houston parcel was proposed for a data center.",
+      "why": "Data center link to the parcel appeared only in paraphrase; verbatim passage covers size and location only."
+    },
+    {
+      "claim": "A next decision date for the review or the Alaska Data Corporation.",
+      "why": "No fetched page carries a date ahead; none can be stated."
+    },
+    {
+      "claim": "Alaska Department of Law or AIDEA release on the Attorney General review.",
+      "why": "No such release found: law.alaska.gov press page 403, aidea.org/News 404, aidea.org home and gov.alaska.gov newsroom list none. The AG involvement rests on KTUU reported speech only."
+    }
+  ]
+}
