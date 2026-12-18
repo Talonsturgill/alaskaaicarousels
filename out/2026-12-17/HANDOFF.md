@@ -18,3 +18,10 @@
 - Gate (out/2026-12-17/scouts_pass1/gate_pass1.txt): maritime FULL 5/4; science, policy, field EMPTY_DECLARED; power THIN 2/3; community THIN 2/3. Exit 1 for THIN only; leads exist (maritime, policy, field, power, community each lead-eligible), so no showrunner fallback ladder needed.
 - First passes kept at out/2026-12-17/scouts_pass1/{power,community}.json. Re-briefs: out/2026-12-17/briefs/2-rebrief-scout-power-1.md (3 searches left), 2-rebrief-scout-community-1.md (0 searches, WebFetch only).
 - Next runner: main session saves each re-brief JSON verbatim over out/2026-12-17/scouts/<beat>.json; rerun freshness_gate.py scouts; a scout still THIN goes in automation_retro.md with the gate's line and the run goes on. Then mark research done, checkpoint, run_cost phase 3, merge scouts, write fact-checker brief (phase_3.md + SOURCE FETCH SCOPE).
+
+## phase 2 step "freshness_gate.py scouts" pass 2: DONE; phase 3 (claims): SPAWN fact-checker
+- Gate pass 2 (out/2026-12-17/scouts/gate_pass2.txt): community still THIN 2/3 (re-brief had 0 searches, nothing_new under 12 queries), power now EMPTY_DECLARED 2/3. Recorded in out/2026-12-17/automation_retro.md; run goes on.
+- research marked done in run_state.json; checkpoint saved; run_cost phase 3 marked.
+- Merged all six scout JSONs verbatim into out/2026-12-17/merged_findings.json.
+- Fact-checker brief: out/2026-12-17/briefs/3-claims-fact-checker-1.md (writes out/2026-12-17/claims.json itself, short report).
+- Next runner (phase 3 after fact-checker): confirm claims.json exists (else main persists the agent's JSON), run `python scripts/claims_check.py --date 2026-12-17`, apply phase_3.md survival rules (<2 stories surviving => rerun fallback ladder once), mark claims done, checkpoint, go on to phase 3.5.

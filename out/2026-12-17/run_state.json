@@ -7,7 +7,7 @@
   "wake": "done",
   "craft_refresh": "done",
   "research": "done",
-  "claims": "pending",
+  "claims": "done",
   "docket": "pending",
   "gas_watch": "pending",
   "selection": "pending",
@@ -40,6 +40,10 @@
    "out/2026-12-17/scouts/gate_pass2.txt",
    "out/2026-12-17/scouts_pass1/gate_pass1.txt",
    "out/2026-12-17/merged_findings.json"
+  ],
+  "claims": [
+   "out/2026-12-17/claims.json",
+   "claims_check PASS 110/110 usable, 102 primary; 13 stories surviving, 13 killed claims"
   ]
  }
 }
