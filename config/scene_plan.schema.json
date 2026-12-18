@@ -549,6 +549,18 @@
     "title": {
      "type": "string"
     },
+    "fade_s": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "drop_at_s": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
     "beats": {
      "type": "array",
      "items": {
