@@ -25,3 +25,12 @@
 - Merged all six scout JSONs verbatim into out/2026-12-17/merged_findings.json.
 - Fact-checker brief: out/2026-12-17/briefs/3-claims-fact-checker-1.md (writes out/2026-12-17/claims.json itself, short report).
 - Next runner (phase 3 after fact-checker): confirm claims.json exists (else main persists the agent's JSON), run `python scripts/claims_check.py --date 2026-12-17`, apply phase_3.md survival rules (<2 stories surviving => rerun fallback ladder once), mark claims done, checkpoint, go on to phase 3.5.
+
+## phases 3 to 4: DONE (claims, docket, bills, governor, site sign-off, views, selection)
+- Phase 3: claims_check PASS 110/110 usable, 102 primary; 13 stories survive. claims done, checkpointed.
+- 3.5: docket.json re-verified 18 items (all 17 rotten + CIPLink), FNSB Ord. 2026-42 dates added (Jan 7th COW, Jan 14th hearing), new item fnsbsd-ai-policy. Deferred (30-day items, decided/closed): anchorage-rtcc, cvea, ua-port-mackenzie; put them first tomorrow. Ask payload was 1,641 B over ceiling: lossless packing in scripts/ask_answers.py + site_build.py (kind, agency, outlet table), headroom now 1,815 B (under 5,000, say so in ship note). All 4 browser suites + ask_memberships pass. watch.json/agency_watch: nothing failed, no candidates.
+- 3.55 bills: all summaries current, moved empty. 3.56 governor: checked logged, nothing moved.
+- 3.6: SITE SIGN-OFF PASS 354 pages; GAS WATCH LIVE FAIL + CRON HEALTH FAIL, both the upstream CINGSA "0]" cell (dispatched run 50241945544, late post cleared, Pages redeployed); incidents in out/2026-12-17/gaswatch_incident.json and cron_incidents.json (gate rows WARN). Draft lines: out/2026-12-17/site_signoff_lines.txt.
+- 3.7: view scorecard in out/2026-12-17/view_scorecard.txt (EXPLOIT day; Upload-Post analytics hit rate limit after 43 reads, FB follows 429). Ledgers committed.
+- 4: LEAD ciplink-unfunded-share ($142.3 million unfunded, no CIPLink line in FY2028 capital list, PQ due Dec 22nd). out/2026-12-17/selection.md, candidates.json, freshness.json (PASS), story_guard.json (CLEAR), beat_rank.json, view_choices.json (copy to runs/ at ship). Cover must name the new development (90-day dedupe: No.65/93/103 DeepGreen).
+- Commits on branch tsturg/amazing-newton-yrt42h (not pushed): docket+packing, governor, docs rebuild, views. Next: PHASE 4.6 velocity lane.
