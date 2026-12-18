@@ -408,3 +408,83 @@
 - CI all 16 checks green, ledger_guard PASS, merged. Spot URLs on main 200: slide-01.webp, carousel.pdf.
 - Local note: test_owner_rules 3 round-cap tests fail in this container only (review_now reads tonight's transcripts); pass with DIRECTOR_ROOM_REVIEW_CHECK=0 and in CI.
 - Owner: prune_runs --days 30 --apply NOT run (stop-and-ask, frees 0.97M). Next: phase 13 step 1 (Gmail draft).
+
+## phase 13 + 13.3 social delivery (runner): DONE; 13.4 roundup DUE, Phase 0 + leads done
+- Gmail draft r-9063045594357215898 created from gmail_payload.json (--preview-mode remote, to docket@alaskaaihq.com; all 14 raw URLs 200). out/copy.json editor_notes_for_email got 8 honest items (auto-mode block, prune_runs, review over cap, Reel unscored + P4, velocity hard fails, CINGSA, deferred docket items); out/run_state.json got phase_3_6 lines (draft showed UNREPORTED before). runs/2026-12-17/gmail_draft_id.txt committed to main fd275dc51. Draft later updated with the social receipt (body otherwise byte-identical).
+- NOTE: the Gmail connector reports account talon.sturgill@gmail.com, not docket@alaskaaihq.com as phase_13.md says; remote <img> tags may be stripped by the connector (links stay).
+- Deck social: 10 SCHEDULED, all confirmed queued by job id (out/2026-12-17/social_delivery.json, manifests/captions/receipts under out/2026-12-17/social/). Reel square on LinkedIn/X/Telegram, designed pin on Pinterest (Alaska Power and Energy). YouTube moved to 16:30 AKST by human pace. X series 1-3 SKIPPED on cap budget (window ending 2026-12-19T04:30Z). Discord NOT_CONNECTED. No alert (contractor deadline). Credit 'Music "Laser Pointer" by Wontolla / Licensed under CC BY 4.0' on all but Pinterest.
+- 13.4: weekly_roundup due (catch-up, 2026-12-17-weekly, week December 11th to 17th). out/roundup/due.json, out/roundup/2026-12-17-weekly/leads.json (9 leads). X for the roundup (6:45 PM Fri, 03:45Z) likely leaves 0 free in the 04:30Z window: mark X BLOCKED "held for the daily posts" unless a recount says otherwise.
+- Next runner: roundup Phase 1 step 2 (searches, read sources in full, evidence), Phase 2 write/check/render, Phase 3 ship+merge, then room init --lane roundup and brief its agents. Then 13.5 to 13.9. On main checkout, clean.
+
+## phase 13.4 roundup, Phase 1 step 2 to room open (runner): SHIPPED + MERGED, SPAWN script producer
+- 7 searches. 3 moves, each source read in full this run (scratch in session scratchpad): AIDEA Res. G26-17 Dec 15 (page images read), Petersburg moratorium Dec 14 (KFSK Dec 15), Herrera 15 years Dec 16 (KTUU). Dropped: STAK lease reconsideration (Dec 10, last week), FNSBSD AI talk (Dec 10), FNSB Ord. 2026-42 (only on the Dec 17 agenda, unconfirmed: on watch Jan 14), CIPLink addendum (watch Dec 22), AOGCC (no decision).
+- out/roundup/2026-12-17-weekly/roundup.json check ok; render 5 slides looked at (cover "AIDEA withdrew its Houston land bid"). voice_mode --somber: voice false (item 3 is a child abuse image case).
+- roundups/2026-12-17-weekly/ + ledger/weekly_roundups.json (record) merged: PR #709, merge fe6c993e0. No narration.json yet (comes from the room; commit it with the Reel).
+- Room: init 2026-12-17-weekly --lane roundup (out/2026-12-17-weekly/room/), round brief, round_cap 1 (review AT CAP 10.6 percent). Gemini 19 of 60 spent.
+- Brief: briefs/13.4-roundup-script-velocity-producer-1.md -> out/roundup/2026-12-17-weekly/reel/. Then fact-checker signs, voice, plan, animatic, one judge (releases at cap), render, cut.
+- Publishing (lane Phase 4) not started. Friday roundup windows are today (X 6:45 PM AKST); X likely BLOCKED "held for the daily posts" after a recount. Then 13.5 to 13.9.
+
+## phase 13.4 roundup Reel, sign step (runner): SPAWN fact-checker
+- Script stage done (out/roundup/2026-12-17-weekly/reel/ brief, beats, narration, handoff); room refused brief: R1 R2 R3 W1 W2 unsigned.
+- Brief: briefs/13.4-sign-fact-checker-1.md -> reel/sign.json; it fills brief.json fact_check.signed itself. Flags: line 3 causal "So" (refuse = "Now", it may apply that one word and sign with hash e5edf9fb...), watch close line 6/W2 (Jan 14 hearing only scheduled if the Dec 17 introduction passed; W1/W2 quotes are our wording, need verbatim), payoff "held".
+- Lines unchanged hash 105a9f9b... Any other fix: next runner applies, lints (reel_voice.py --lint --film), signs with new hash; if line 3 changes, beats.json beat 2 link THEREFORE may need to become BUT.
+- Next runner: submit brief, submit beats, copy narration.json to roundups/2026-12-17-weekly/, then brief the voice stage. No commit.
+
+## phase 13.4 roundup Reel, after sign (runner): SPAWN build producer
+- sign.json edits applied exactly (line 2 transfer, line 3 Now, line 6 "Fairbanks may hear the public on pausing large data center permits January 14th.", payoff "proposed" in beats.json + brief.json; beat 2/6 summaries, R1/W2 claim text matched). Beat 2 link THEREFORE -> BUT.
+- narration.json lint clean 90 words, lines_sha256 3c675e4a...7004. `submit brief` + `submit beats` accepted, room round `voice`, round_cap 1. Copied to roundups/2026-12-17-weekly/narration.json (uncommitted, rides with the Reel).
+- No trim: lines are hash-signed and the roundup length gate is 45.5 s (L3 35 s is velocity only); est. 31 to 35 s.
+- Budget tag trap: reel_voice tags by folder name; `reel` already has 14 takes (deck Reel), so the producer voices from roundups/2026-12-17-weekly/ (tag 0 of 18; run 19 of 60). Retro item: tag collision.
+- Brief: briefs/13.4-roundup-build-velocity-producer-1.md (steps 3 to 4, stop for judge). No commit.
+
+## phase 13.4 roundup Reel, after A11 refusal (runner): SPAWN producer then fact-checker
+- submit voice refused A11 148 wpm (speech alone 157.5): no trim or override. Room stays round voice attempt 1; no reset needed (refusal does not move it; revoice not allowed from voice).
+- Brief 1: briefs/13.4-roundup-script2-velocity-producer-1.md: denser rewrite of lines 2 to 6 (line 1 kept, cached 188 wpm), 93 to 95 words, 13/15 in digits, line 3 AIDEA slur fix, line 6 opens Now/Then. Writes narration.json in both places + new hash in handoff.md.
+- Brief 2 (after it): briefs/13.4-resign-fact-checker-1.md -> reel/sign2.json; signs with the producer's hash if clean.
+- Next runner: verify hash, apply any fixes, brief a build producer (voice from roundups/2026-12-17-weekly/, 5 takes, 12 left on tag, run 25 of 60).
+
+## phase 13.4 roundup Reel, after re-sign (runner): SPAWN build producer
+- sign2.json signed_with_edits; only fix applied: line 5 "But a judge gave a former Army soldier 15 years in an AI child exploitation case." Line 2 "sixty eight hundred" kept as signed.
+- narration.json fact_check lines_sha256 c7beedbc...e42c, lint clean (plain + --film) 95 words; reel/ and roundups/2026-12-17-weekly/ copies byte identical (file sha adee92ae...2b15). Room still round voice attempt 1, round_cap 1.
+- Fallbacks in the brief: line 2 voice-match fail -> "6,800" + re-sign; A11 refusal -> pause_before_s [0,0,0,0,0.3,0.6] in both copies, resubmit same takes.
+- Brief: briefs/13.4-roundup-build2-velocity-producer-1.md (voice, submit voice, plan, animatic, stills index, stop for the judge). No commit (narration rides with the Reel).
+
+## phase 13.4 roundup Reel room, first look (runner): SPAWN 4 panel reviewers
+- Panel check: fact-checker alone is NOT accepted on this look. Room panel "full", panel_done false, so round_roles = all four; submit_debate refuses missing roles (the deck Reel's fact-checker-alone was attempt 2, after panel_done). Only velocity is panel-free. AT CAP (review-room 10.1 percent): this is the one panel look.
+- Briefs (out/2026-12-17/briefs/): 13.4-roundup-room1-{naive-viewer,critic-swipe,critic-craft,fact-checker}-1.md -> out/roundup/2026-12-17-weekly/reel/review/room1-<role>.json (review/ folder created).
+- Pre-written, start in order: 13.4-roundup-room1-room-moderator-1.md (after notes submitted) -> review/room1-merged.json; 13.4-roundup-room1-director-1.md -> review/room1-debate.json; 13.4-roundup-room1-video-judge-1.md -> review/room1-video-judge.json (after submit debate and any rebuild; update its numbers from the new animatic first).
+- Next runner: `submit notes ROLE` x4 from those files, then SPAWN room-moderator. After the director: `submit debate` (moderator room-moderator); if needs_replan, brief the producer for one rebuild + `submit plan`/`submit animatic`; then the judge, `submit score`, release at cap, render.
+- MUSIC CREDIT (for the render producer and caption writer): logged pick is Lyria `lyria-roundup-2026-12-17-weekly-5baa8ab97a`; the animatic used MacLeod "Comfortable Mystery" via --no-log. Credit ONLY from the final render's <video>.reel.json `credit`. brief.json mandatory "MacLeod credit" is superseded; put this in the render producer's brief.
+- No commit (per brief). Room state unchanged: round room, attempt 1, round_cap 1.
+
+## phase 13.4 roundup Reel room, notes submitted (runner): SPAWN room-moderator
+- `submit 2026-12-17-weekly notes ROLE` accepted x4 (room/notes/round-0): naive-viewer 11, critic-swipe 7, critic-craft 18, fact-checker 0 (no FACT flags).
+- Format fix only: naive-viewer tags were plain words; mapped in room1-naive-viewer.json as "ID (word)": n1 H1, n2 H5, n3 S3, n4 S5, n5 S3, n6 S6, n7 S2, n8 P5, n9 S2, n10 L1, n11 T6. Note text untouched.
+- Moderator brief updated (Read-only agent returns raw JSON; full HARD order incl. H1; tag notes). Main session saves its reply verbatim to out/roundup/2026-12-17-weekly/reel/review/room1-merged.json.
+- Next runner: after merged.json, start director (briefs/13.4-roundup-room1-director-1.md) -> review/room1-debate.json, then `submit debate`, per the earlier plan. Room state: round room, attempt 1, round_cap 1. No commit.
+
+## phase 13.4 roundup Reel room, after director (runner): SPAWN rebuild producer
+- beats.json link edits applied in reel/beats.json and room/beats.json: b2 BUT->THEREFORE, b5 THEREFORE->BUT (now BUT, THEREFORE, BUT, BUT, BUT). No spoken word changed; voice sha de996e2d... stays locked.
+- `submit 2026-12-17-weekly debate review/room1-debate.json` accepted (moderator room-moderator). Status: round room, attempt 1, round_cap 1, panel now [fact-checker]; needs_replan true.
+- Brief: briefs/13.4-roundup-room1-rebuild-velocity-producer-1.md (one rebuild: make_plan.py + V1217Film.tsx per all 21 debate items, validate, `submit plan`, --no-log animatic, `submit animatic`, stills incl. 9.3/13.2/20.37; music-credit warning; stop for judge).
+- Judge brief 13.4-roundup-room1-video-judge-1.md now lists the exact 27 rubric keys and 28 hard-fail ids; next runner must fill [N] shots and the rebuilt animatic's measured numbers (and animatic path if renamed) from reel/handoff.md before spawning it.
+- Next runner: verify `status` round room with the new plan_sha/animatic, update judge brief, SPAWN video-judge, then `submit score`, release at cap, render. No commit.
+
+## phase 13.4 roundup Reel room, after rebuild (runner): SPAWN video-judge
+- Status: round room, attempt 1, round_cap 1, panel [fact-checker], panel_done true; plan_sha 1f75fc1b... = animatic_plan_sha, debate_plan_sha is the old plan, so `submit score` is open now. No fact-checker look first: that is for a look after a failed score (deck Reel attempt 2); round 0 fact-checker had 0 flags.
+- tsx drift (animatic from 606d7fa8, current 941db29a, <=3 frames): nothing in the room or render checks the tsx sha, and `submit animatic` refuses a second animatic for the same plan_sha. No re-render; the judge brief notes the drift and that the stills are from current code.
+- Judge brief filled: briefs/13.4-roundup-room1-video-judge-1.md (12 shots, 36.2 s, 1086 frames, measured sound/motion) -> reel/review/room1-video-judge.json.
+- Next runner: `director_room.py submit 2026-12-17-weekly score reel/review/room1-video-judge.json` (releases at cap), then final logged render (video_kit render, voice --lane roundup --edition 2026-12-17-weekly --square-out, no --no-log), `cut`, credit from final <video>.reel.json only. No commit.
+
+## phase 13.4 roundup Reel room, after judge (runner): SPAWN render producer
+- `submit score` accepted as written (no key fixes needed): total 56, hard D9 S2 T4 T5, released_at_cap (review ten percent). `approved` exits 0. Room round render, review_round 1 = cap 1: the first `cut` (no --score) releases.
+- T5 CONFIRMED by pixel read: unlit tracker tab text #5f7383 on plate 3.25 to 3.74:1 (s6 stills f0396/f0410 3.74/3.53); s7 mini red DEC 3.38:1; s7 "14" INK on red tile 2.9:1 (extra, not in judge list). Done tabs 6.9:1 OK. T4 confirmed: s5 DEC at about x 105 after -6 degree rotation.
+- Brief: briefs/13.4-roundup-render-velocity-producer-1.md (tsx-only fixes, install, logged render, voice --lane roundup --square-out with copy roundups/2026-12-17-weekly/copy.json, `cut` with --stem and --square, verdicts, credit from final.mp4.reel.json without domains).
+- Next runner: read reel/handoff.md, then caption/publish steps of the roundup routine. No commit.
+
+## phase 13.4 roundup publish + 13.5 to 13.9 (runner): DONE
+- Roundup 2026-12-17-weekly: 10/10 SCHEDULED Fri Dec 18 (LinkedIn PDF 17:30Z, Telegram 20:00Z, Threads 22:00Z, TikTok photos 22:30Z, IG Reel 23:30Z, FB Reel 01:00Z, Bluesky 03:00Z, YouTube 03:30Z (human pace), X 4 slides 03:45Z, Pinterest pin 05:00Z board Alaska Data Centers). Jobs confirmed queued. Discord NOT_CONNECTED. Credit Lyria line on video posts. X recount 8 of 10 (worst 9). Record: roundups/2026-12-17-weekly/social_delivery.json; manifests/receipts out/roundup/2026-12-17-weekly/social/.
+- PR #710 merged (33553b75): Reel mp4s + room/check/mix json, narration.json, pin-01.jpg, social_delivery.json, weekly_roundups.json log "published".
+- 13.5 agency: shortlist empty, logged none (PR #711). 13.6: velocity.py owed --now 2026-12-18T08:30Z exit 0 (3/3 for Dec 17); plain `owed` now reads Alaska Dec 18 (0/3) = next run's night, not this run's.
+- 13.7: 0 outside comments, nothing sent. 13.8: caption_audit 0 fixed, 0 needs-writer. 13.85: every Alaska edition 10/10; film gaps only (alaska-ai-weekly): page-three X failed cost_cap Dec 11 (retry_post 404 snapshot/job gone), the-card-stays TikTok missing, on-hold Bluesky missing, two-jobs X missing.
+- 13.9 nightly check: 54 Alaska posts in 24h, 0 failures, X live 8 in 24h, story_guard recent exit 0, coverage/bills (12)/views fresh Dec 18. Open: film platform gaps above (film routine's), roundup used Lyria two weeks running (music_log pick).
