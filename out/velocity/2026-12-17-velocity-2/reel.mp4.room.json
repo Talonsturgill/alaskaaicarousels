@@ -1,6 +1,6 @@
 {
  "stage": "cut",
- "cut_round": 4,
+ "cut_round": 5,
  "video": "out/velocity/2026-12-17-velocity-2/reel.mp4",
  "sha256": "a15f9882d07a4bf22796581b9aad4d1326987b931af844b2dd27c4fb43bed296",
  "voice_only_sha256": null,
@@ -9,21 +9,31 @@
  "square": "out/velocity/2026-12-17-velocity-2/reel_square.mp4",
  "plan_sha": "a29e0d79bcdffbcc50a054ee00f825a22c0151302a8550512e68163b3667d635",
  "voice_sha": "d6fc4b1a3381c2bd90c3399ce53216db14b31dcd8d6f94aa2954bb5ad4be2472",
- "total": 0,
+ "total": 86,
  "bar": 85,
- "hard_fails": [],
+ "hard_fails": [
+  "M1",
+  "T4"
+ ],
  "transcript_match": 0.903,
  "fixes": [
   {
-   "rule": "JUDGE",
-   "problem": "the video-judge has not scored this cut",
-   "route": "rerender",
-   "fix": "have video-judge score the cut from its contact sheet, sampled frames and transcript, then run cut again"
+   "rule": "M1",
+   "problem": "judge hard fail M1: The producer's handoff says the payoff hold has a 'linear 3.5% push'. The frames show an even rate: the folder's left edge is at x 247 in f0990.png (33.0s), 243 in f1035.png (34.5s) and 240 in f1065.png (35.5s). This is a camera scale on the subject, not background drift, and M1 allows linear only for opacity under 6 frames and constant background drift. Fix: ease it (cubic-bezier(0.2, 0, 0, 1)) or make it a breath.",
+   "route": "plan",
+   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
+  },
+  {
+   "rule": "T4",
+   "problem": "judge hard fail T4: f0750.png: as the STATE LAND, HOUSTON sheet rises, its bottom hangs out below the AIDEA folder's front, and the line SKETCH, NOT A SURVEY sits at y about 1315 to 1355. That is below the y 1248 safe limit, readable in frame. By f0780.png at 26.0s it is hidden. Every other text I measured is inside x 120 to 900 / y 240 to 1248: GENERAL'S OFFICE ends at x about 888 (f0495.png), DATA CENTER INVESTMENTS at about 888 (f0660.png), ANCHORAGE at about 838 (f0870.png), ALL DISCRETIONARY ACTION at about 895 (f1065.png), the ILLUSTRATION tag at about 530 to 873, y 260 to 300.",
+   "route": "retime",
+   "fix": "re-time the named shots, captions or effects to the word times and render again"
   }
  ],
  "pass": false,
- "review_round": 4,
- "at": "2026-12-18T08:36:57Z",
+ "review_round": 5,
+ "at": "2026-12-18T08:45:27Z",
+ "released_why": "review reached ten percent of the run's spend (owner, December 10th, 2026)",
  "released_at_cap": true,
  "released": {
   "video": "out/velocity/2026-12-17-velocity-2/reel.mp4",

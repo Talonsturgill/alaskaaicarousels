@@ -169,3 +169,9 @@
 - Stills: v2/judge2/stills (72, every 0.5 s) and judge2/stills_square (36, every 1 s), indexed with build/film_fix.json. Cut 2 judge files copied to cut_score_cut2.json, film_review_cut2.json.
 - Brief: out/2026-12-17/briefs/4.6-judge-cut3-velocity-2.md (A1 at -16; film_review.json "rounds": 2; notes "BETTER CUT: cut 3|cut 2").
 - Next runner: read BETTER CUT. Cut 3: `director_room.py cut 2026-12-17-velocity-2 out/velocity/2026-12-17-velocity-2/reel.mp4 --score .../cut_score.json --stem .../reel.mp4.voice.flac --square .../reel_square.mp4` (worktree). Cut 2: restore *_cut2 files by script, cut_score_cut2.json as cut_score.json, keep new film_review.json (rounds 2) re-stamped to 71b9109b only if publish demands, then `cut ... --score`. Then publish (velocity_routine Phase 4, --reserve carousel). Not published.
+
+## phase 4.6 velocity v1 after judge cut 3: cut score recorded; SPAWN 1 copy agent (v1 only; v2 untouched, v3 published)
+- Judge picked BETTER CUT: cut 3. `director_room.py cut ... --score` on a41327ae: hard S2 (signed words), review_round 5 past cap, RELEASED cut 3 (released_at_cap; reel a41327ae, square ca74b854; released total shows 0 again, already in retro). film_review.json rounds 2 (polish fail), so publish accepts it.
+- Square facts were stale (35e03024): rewritten with deck_reel.write_facts to ca74b854 (stale copy v1/reel_square.mp4.reel_stale35e030.json). reel.mp4.reel.json already a41327ae.
+- No captions existed. Brief: out/2026-12-17/briefs/4.6-copy-general-purpose-1.md (13 files, must-not-claim list, one URL-free "Spark" Vexento CC BY 4.0 line on every platform but Pinterest).
+- Next runner: confirm captions pass copy-check, then from the worktree `python3 scripts/velocity_publish.py publish --edition 2026-12-17-velocity-1 --reserve carousel` (story_guard PARTIAL linkedin: helper decides; if refused, ladder it); then post.json (made_by art = v1 fix producer id, copy = copy agent id), `velocity.py record`, checkpoint.
