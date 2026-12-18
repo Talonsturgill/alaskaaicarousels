@@ -584,6 +584,12 @@ def voice(film: Path, silent: Path, copy: Path, out: Path, lane: str, edition: s
         cmd += ["--sfx", str(fx)]
     if no_log:
         cmd.append("--no-log")
+    music_ = (data.get("plan") or {}).get("music") or {}
+    if music_.get("skip_s") is not None:
+        # The mix plays the exact cut the plan was timed to: the drop on the story's line.
+        cmd += ["--music-skip", f"{float(music_['skip_s']):.3f}"]
+        if music_.get("fade_s"):
+            cmd += ["--music-fade", f"{float(music_['fade_s']):.3f}"]
     if square:
         cmd += ["--square-out", str(square)]
     return subprocess.run(cmd).returncode
@@ -600,12 +606,15 @@ def music(plan_path: Path, edition: str, lane: str, voice: list[Path] | None, no
         raise SystemExit("video_kit: the plan has no length_s")
     cmd = [sys.executable, str(REPO / "scripts" / "deck_reel.py"), "--music-plan", f"{length:.3f}",
            "--edition", edition, "--lane", lane] + (["--no-log"] if no_log else [])
+    if plan.get("hook_answered_at_s") is not None:
+        cmd += ["--key-at", f"{float(plan['hook_answered_at_s']):.3f}"]   # the track's drop lands on the answer
     r = subprocess.run(cmd, capture_output=True, text=True)
     if r.returncode:
         raise SystemExit(f"video_kit: the music pick failed: {r.stderr.strip()[-400:]}")
     m = json.loads(r.stdout.strip().splitlines()[-1])
     music_ = dict(plan.get("music") or {})
     music_.update(track_id=m["track_id"], in_at_frame=0, bpm=m["bpm"] or 0, skip_s=m["skip_s"],
+                  fade_s=m.get("fade_s"), drop_at_s=m.get("drop_at_s"),
                   real_ending=bool(m["real_ending"]), beats=m["beats"], downbeats=m["downbeats"],
                   ending=("The track's real ending lands on the last frame." if m["real_ending"]
                           else "The bed plays to the last frame (the track is too short for its real ending)."))

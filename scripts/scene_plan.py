@@ -290,6 +290,7 @@ SCHEMA = {
         "music": _obj({"track_id": STR, "in_at_frame": {"type": "integer"}, "ending": STR,
                        "edits_on_downbeats": {"type": "boolean"}},
                       {"bpm": NUM, "skip_s": NUM, "real_ending": {"type": "boolean"}, "title": {"type": "string"},
+                       "fade_s": {"type": ["number", "null"]}, "drop_at_s": {"type": ["number", "null"]},
                        "beats": {"type": "array", "items": {"type": "number"}},
                        "downbeats": {"type": "array", "items": {"type": "number"}}}),
         "ending": _obj({"last_line_id": STR, "loops_to_frame_0": STR}),

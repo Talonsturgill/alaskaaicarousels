@@ -83,7 +83,10 @@ is not an option." What that means in code, so plan for it from the first step:
   the motion check before the room moves to render, three tries, then the room takes it as it stands.
 - **The kit now does what the rubric asks**: plan `sound` effects are mixed (`scripts/sfx_kit.py`), the
   track is picked at plan time and the cuts snap to its beats (`video_kit.py music`), and the payoff line
-  takes its pause (narration.json `pause_before_s`).
+  takes its pause (narration.json `pause_before_s`). The track is cut to the story in code
+  (`deck_reel.beat_cut`): the film opens on a beat with the track already in, the track's drop lands
+  on the plan's `hook_answered_at_s`, and the last bars hold under the end credit. Set
+  `hook_answered_at_s` before `video_kit.py music` runs, since the cut is chosen there.
 - **Who runs the room**: a producer agent can't start agents. The orchestrator (the routine's own
   session) runs each film in two producers and two kinds of look (owner, December 17th, 2026: the
   redesign that cut the 30 producers of December 16th). Start a **script** `velocity-producer`

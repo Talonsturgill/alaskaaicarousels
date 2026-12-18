@@ -560,7 +560,7 @@ def to_level(src: Path, dst: Path, lufs: float, limit: bool = False) -> None:
 
 
 def build_film(film: Path, out: Path, starts: list[float], track: dict, voice: list[dict],
-               narration_source: str = "", sfx: list[dict] | None = None) -> dict:
+               narration_source: str = "", sfx: list[dict] | None = None, cut: dict | None = None) -> dict:
     """An illustrated film (rendered silent by the Remotion engine, see the velocity lane) with the
     Gemini voice laid at each scene's start and the rotation's music under it. Same mix, same checks
     and the same <video>.reel.json as a slide Reel (owner, December 7th, 2026: velocity posts were
@@ -592,8 +592,10 @@ def build_film(film: Path, out: Path, starts: list[float], track: dict, voice: l
             run(["ffmpeg", "-y", "-v", "error", "-stream_loop", "-1", "-i", str(bed), "-t",
                  f"{total + 1.0:.3f}", "-c:a", "libmp3lame", "-q:a", "2", str(looped)])
             bed = looped
+        if cut is None:
+            cut = beat_cut(bed, total)
         mix, level = narrated_mix(t, bed, voice, [st - VO_LEAD for st in starts], total, reading, real_ending=True,
-                                  sfx=sfx)
+                                  sfx=sfx, cut=cut)
         mux = lambda audio: run(["ffmpeg", "-y", "-v", "error", "-i", str(film), "-i", str(audio), "-map", "0:v",
                                  "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-t", f"{total:.3f}",
                                  "-movflags", "+faststart", str(out)])
@@ -720,8 +722,98 @@ def ending_offset(bed: Path, total: float) -> float | None:
     return round(skip, 2) if skip >= bed_offset(bed) else None
 
 
+DROP_RISE_DB = 3.0       # a downbeat where the next bar is at least this much louder than the last is a drop
+KEY_SHARE = 0.4          # with no hook_answered_at_s, the story's line is taken to land 40% of the way in
+
+
+def track_sections(bed: Path) -> dict:
+    """The track's own map, in track seconds: its beats and downbeats, the drops (downbeats where the
+    four seconds after are DROP_RISE_DB louder than the four before and sit in the track's loud half),
+    where it is first fully in (bed_offset) and where its real ending is."""
+    import numpy as np
+    import sound_check
+    x = sound_check.decode(bed)
+    length = len(x) / sound_check.RATE if len(x) else 0.0
+    if length < 8:
+        return {"length": length, "beats": [], "downbeats": [], "drops": [], "first_in": 0.0, "end": length}
+    t, mom = sound_check.momentary(sound_check.power(sound_check.kweight(x)), hop=0.1, win=1.0)
+    audible = mom[mom > -70]
+    med = float(np.median(audible)) if len(audible) else -99.0
+    loud_half = float(np.percentile(audible, 50)) if len(audible) else -99.0
+    alive = np.nonzero(mom >= med - 30.0)[0]
+    end = float(t[alive[-1]]) + 0.2 if len(alive) else length
+    grid = beat_grid(bed, 0.0, length)
+
+    def level(a: float, b: float) -> float:
+        m = (t > a) & (t <= b)
+        return float(np.mean(mom[m])) if m.any() else -99.0
+
+    drops = []
+    for d in grid["downbeats"]:
+        if d < 4.0 or d > end - 4.0:
+            continue
+        after, before = level(d, d + 4.0), level(d - 4.0, d)
+        if after - before >= DROP_RISE_DB and after >= loud_half:
+            drops.append({"at": round(d, 3), "rise_db": round(after - before, 1)})
+    return {"length": round(length, 3), "bpm": grid["bpm"], "beats": grid["beats"], "downbeats": grid["downbeats"],
+            "drops": drops, "first_in": bed_offset(bed), "end": round(end, 3), "median_lufs": med,
+            "momentary": (t, mom)}
+
+
+def beat_cut(bed: Path, total: float, key_at: float | None = None) -> dict:
+    """How the track is cut to the film (coordinator brief, December 18th, 2026, for T's Gen Z sound
+    from free tracks): the film opens on one of the track's beats with the track already in, never a
+    fade-up; the track's biggest drop lands on the line that carries the story (the plan's
+    hook_answered_at_s, else 40% in); the last bars hold under the end credit and fade out on the
+    final frame, or the track's real ending lands there when the cut allows it.
+    Returns skip_s (track seconds at the film's first frame), drop_at_s (film seconds, or None),
+    real_ending, and fade_s (the closing fade; 0.12 on a real ending)."""
+    import numpy as np
+    sec = track_sections(bed)
+    key = float(key_at) if key_at is not None else round(KEY_SHARE * total, 3)
+    beats = sec["beats"]
+    bar = 4 * 60.0 / sec["bpm"] if sec.get("bpm") else 2.2
+    fade = round(min(max(bar, 1.5), 3.0), 2)
+
+    def opens_in(s: float) -> bool:
+        if "momentary" not in sec:
+            return True
+        t, mom = sec["momentary"]
+        m = (t > s) & (t <= s + 1.0)
+        return bool(m.any()) and float(np.mean(mom[m])) >= sec["median_lufs"] - 6.0
+
+    def on_beat(s: float) -> float:
+        return min(beats, key=lambda b: abs(b - s)) if beats else s
+
+    best = None
+    for d in sec["drops"]:
+        s = on_beat(d["at"] - key)
+        if s < sec["first_in"] - 0.5 or s < 0 or s + total > sec["end"] + 0.5 or not opens_in(s):
+            continue
+        real = 0.0 <= sec["end"] - (s + total) <= bar
+        score = d["rise_db"] + (2.0 if real else 0.0) - abs((d["at"] - s) - key)
+        if best is None or score > best[0]:
+            best = (score, s, d, real)
+    if best:
+        _, s, d, real = best
+        return {"skip_s": round(s, 3), "drop_at_s": round(d["at"] - s, 3), "drop_rise_db": d["rise_db"],
+                "key_at_s": key, "real_ending": real, "fade_s": 0.12 if real else fade, "bpm": sec.get("bpm")}
+    # No drop fits: open on the first beat once the track is fully in, and land its real ending when
+    # the track is long enough, as before.
+    end_skip = ending_offset(bed, total) if sec["length"] >= total + 1.0 else None
+    if end_skip is not None:
+        return {"skip_s": end_skip, "drop_at_s": None, "key_at_s": key, "real_ending": True, "fade_s": 0.12,
+                "bpm": sec.get("bpm")}
+    start = sec["first_in"]
+    later = [b for b in beats if b >= start - 0.05]
+    s = later[0] if later else start
+    return {"skip_s": round(s, 3), "drop_at_s": None, "key_at_s": key, "real_ending": False, "fade_s": fade,
+            "bpm": sec.get("bpm")}
+
+
 def narrated_mix(t: Path, bed: Path, voice: list[dict], starts: list[float], total: float,
-                 reading: float, real_ending: bool = False, sfx: list[dict] | None = None) -> tuple[Path, dict]:
+                 reading: float, real_ending: bool = False, sfx: list[dict] | None = None,
+                 cut: dict | None = None) -> tuple[Path, dict]:
     """The voice laid on each slide or scene, the music under it from the first frame, ducked under
     the voice by a sidechain keyed on the voice and back up in the pauses and on the end card, the
     sum normalised in two passes to -14 LUFS with the true peak under -1.5 dBTP (owner, December 8th,
@@ -747,7 +839,12 @@ def narrated_mix(t: Path, bed: Path, voice: list[dict], starts: list[float], tot
     spans = sound_check.voiced_spans(sound_check.decode(voice_wav))
     skip = bed_offset(bed)
     tail = f"afade=t=out:st={max(total - 2.2, 0):.3f}:d=2.2"
-    if real_ending:
+    if cut is not None:
+        # The beat cut (beat_cut): open on a beat, the drop on the story's line, the close on the last frame.
+        skip = float(cut["skip_s"])
+        fade = float(cut.get("fade_s") or 2.2)
+        tail = f"afade=t=out:st={max(total - fade, 0):.3f}:d={fade:.3f}"
+    elif real_ending:
         end_skip = ending_offset(bed, total)
         if end_skip is not None:
             skip, tail = end_skip, f"afade=t=out:st={max(total - 0.12, 0):.3f}:d=0.12"
@@ -785,7 +882,9 @@ def narrated_mix(t: Path, bed: Path, voice: list[dict], starts: list[float], tot
     loudnorm_2pass(summed, mix)
     loudnorm_2pass(voice_wav, t / "voice_only.wav")
     gap = round(level["voice_lufs"] - level["music_under_voice_lufs"], 1)
-    level.update({"voice_over_music_db": gap, "bed_offset_seconds": skip, "real_ending": tail.endswith("d=0.12"),
+    level.update({"voice_over_music_db": gap, "bed_offset_seconds": skip,
+                  "real_ending": tail.endswith("d=0.12") or tail.endswith("d=0.120"),
+                  "drop_at_s": (cut or {}).get("drop_at_s"),
                   "duck_db": (round(level["music_in_pauses_lufs"] - level["music_under_voice_lufs"], 1)
                               if level["music_in_pauses_lufs"] is not None else None),
                   "pause_under_voice_db": (round(level["voice_lufs"] - level["music_in_pauses_lufs"], 1)
@@ -833,18 +932,19 @@ def beat_grid(bed: Path, skip: float, total: float) -> dict:
     return {"bpm": round(60.0 / period, 1), "beats": beats, "downbeats": downs}
 
 
-def music_plan(edition: str, lane: str, total: float, log: bool = True) -> dict:
+def music_plan(edition: str, lane: str, total: float, log: bool = True, key_at: float | None = None) -> dict:
     """Pick this post's track now and return what the plan needs to cut on it: track id, BPM, the
-    skip that lands the track's real ending on the last frame, and the beats and downbeats in film
-    seconds. The pick is recorded in the music log, so the final mix (pick_track) keeps the same
-    track: a post's own earlier play always comes first."""
+    beat cut (beat_cut: where the film enters the track, where its drop lands, how it closes) and the
+    beats and downbeats in film seconds. The pick is recorded in the music log, so the final mix
+    (pick_track) keeps the same track: a post's own earlier play always comes first. The final mix
+    takes skip_s and fade_s from the plan (--music-skip, --music-fade), so it plays this exact cut."""
     track = pick_track(load_tracks(), edition, None, lane=lane, log=log)
     bed = Path(track["path"]) if track.get("path") else MUSIC_DIR / track["file"]
-    end_skip = ending_offset(bed, total) if duration(bed) >= total + 1.0 else None
-    skip = end_skip if end_skip is not None else bed_offset(bed)
-    grid = beat_grid(bed, skip, total)
-    return {"track_id": track["id"], "title": track.get("title"), "bpm": grid["bpm"], "skip_s": skip,
-            "real_ending": end_skip is not None, "beats": grid["beats"], "downbeats": grid["downbeats"],
+    cut = beat_cut(bed, total, key_at)
+    grid = beat_grid(bed, cut["skip_s"], total)
+    return {"track_id": track["id"], "title": track.get("title"), "bpm": grid["bpm"], "skip_s": cut["skip_s"],
+            "real_ending": cut["real_ending"], "fade_s": cut["fade_s"], "drop_at_s": cut["drop_at_s"],
+            "key_at_s": cut["key_at_s"], "beats": grid["beats"], "downbeats": grid["downbeats"],
             "logged": track.get("logged", "")}
 
 
@@ -908,6 +1008,31 @@ def loudness(path: Path) -> float | None:
                            "-f", "null", "-"], capture_output=True, text=True)
     m = re.findall(r"I:\s+(-?[\d.]+) LUFS", proc.stderr)
     return float(m[-1]) if m else None
+
+
+def synth_beat(path: Path, bpm: float, drop_at: float | None, intro: float, seconds: float = 90.0) -> None:
+    """a fake track for the beat-cut test: kicks on the beat (deeper on the downbeat), hats, a pad, a
+    near-silent intro and, from drop_at, everything 6 dB up"""
+    import wave
+    import numpy as np
+    sr, per = 48000, 60.0 / bpm
+    t = np.arange(int(seconds * sr)) / sr
+    a = np.zeros_like(t)
+    rng = np.random.default_rng(1)
+    k = 0
+    while k * per < seconds:
+        st = k * per
+        i = int(st * sr)
+        seg = np.arange(min(int(0.25 * sr), len(t) - i)) / sr
+        lvl = (0.5 if drop_at is not None and st >= drop_at else 0.25) * (0.05 if st < intro else 1.0)
+        kick = np.sin(2 * np.pi * (55 if k % 4 == 0 else 80) * seg) * np.exp(-seg * 14) * (1.0 if k % 4 == 0 else 0.6)
+        a[i:i + len(seg)] += lvl * (kick + rng.normal(size=len(seg)) * np.exp(-seg * 60) * 0.2)
+        k += 1
+    up = np.where(t >= drop_at, 1.0, 0.5) if drop_at is not None else 0.5
+    a += 0.05 * np.sin(2 * np.pi * 220 * t) * up * np.where(t < intro, 0.05, 1.0)
+    pcm = (np.clip(a, -1, 1) * 32767).astype("<i2")
+    with wave.open(str(path), "wb") as w:
+        w.setnchannels(2); w.setsampwidth(2); w.setframerate(sr); w.writeframes(np.stack([pcm, pcm], 1).tobytes())
 
 
 def selftest() -> int:
@@ -1101,6 +1226,23 @@ def selftest() -> int:
         results.append((cramped and (sq["width"], sq["height"]) == (1080, 1080) and ff["audio"] and abs(ff["seconds"] - 9.0) < 0.3
                         and ff["voice_over_music_db"] >= MIN_VOICE_OVER_MUSIC and ff["voice"].startswith("Sulafat"),
                         f"--film voices an illustrated film at its scene starts and refuses a line that won't fit ({ff['lufs']} LUFS)"))
+        # The beat cut: a 90 BPM track with a near-silent 6 s intro and a drop at 40 s.
+        drop_track, flat_track = t / "drop.wav", t / "flat.wav"
+        synth_beat(drop_track, 90.0, drop_at=40.0, intro=6.0)
+        synth_beat(flat_track, 90.0, drop_at=None, intro=6.0)
+        bc = beat_cut(drop_track, 45.0, 20.0)
+        beats_ = track_sections(drop_track)["beats"]
+        results.append((bc["drop_at_s"] is not None and abs(bc["drop_at_s"] - 20.0) <= 0.4
+                        and min(abs(b - bc["skip_s"]) for b in beats_) < 0.01 and bc["skip_s"] >= 6.0
+                        and 1.5 <= bc["fade_s"] <= 3.0,
+                        f"the drop lands on the story's line (20.0 s, got {bc['drop_at_s']}), the film opens on a beat "
+                        f"past the quiet intro ({bc['skip_s']} s) and the close fades over a bar ({bc['fade_s']} s)"))
+        early = beat_cut(drop_track, 45.0, 38.0)
+        results.append((early["drop_at_s"] is None and early["skip_s"] >= 6.0,
+                        "a drop that would put the film's start in the quiet intro is passed over, never a fade-up"))
+        flat = beat_cut(flat_track, 45.0, 20.0)
+        results.append((flat["drop_at_s"] is None and flat["skip_s"] >= 6.0 and flat["real_ending"],
+                        "a track with no drop keeps its real ending on the last frame and still skips the quiet intro"))
     for ok, line in results:
         print(f"  {'ok' if ok else 'FAIL'}   {line}")
     good = all(ok for ok, _ in results)
@@ -1137,6 +1279,11 @@ def main() -> int:
     ap.add_argument("--music-plan", type=float, metavar="SECONDS",
                     help="pick this post's track now (logged, so the final mix keeps it) and print its beat grid "
                          "for a film of SECONDS; needs --edition and --lane")
+    ap.add_argument("--key-at", type=float, help="with --music-plan or --film: the film second of the line that "
+                    "carries the story (the plan's hook_answered_at_s); the track's drop lands there")
+    ap.add_argument("--music-skip", type=float, help="with --film: the plan's music.skip_s, so the mix plays the "
+                    "beat cut the plan was timed to")
+    ap.add_argument("--music-fade", type=float, help="with --film: the plan's music.fade_s")
     ap.add_argument("--selftest", action="store_true")
     a = ap.parse_args()
     if a.selftest:
@@ -1144,7 +1291,8 @@ def main() -> int:
     if a.music_plan:
         if not a.edition:
             raise SystemExit("deck_reel: --music-plan needs --edition")
-        print(json.dumps(music_plan(a.edition, a.lane or "velocity", a.music_plan, log=not a.no_log)))
+        print(json.dumps(music_plan(a.edition, a.lane or "velocity", a.music_plan, log=not a.no_log,
+                                    key_at=a.key_at)))
         return 0
     if not a.out:
         ap.error("--out is required")
@@ -1275,7 +1423,14 @@ def film_main(a) -> int:
     edition = a.edition or a.copy.parent.name
     track = pick_track(load_tracks(), edition, a.track, lane=a.lane or "velocity", log=not a.no_log)
     sfx = json.loads(a.sfx.read_text()) if a.sfx else None
-    facts = build_film(a.film, a.out, starts, track, voice, plan["source"], sfx=sfx)
+    cut = None
+    if a.music_skip is not None:
+        cut = {"skip_s": a.music_skip, "fade_s": a.music_fade or 2.2, "drop_at_s": None,
+               "real_ending": bool(a.music_fade is not None and a.music_fade <= 0.2)}
+    elif a.key_at is not None:
+        bed = Path(track["path"]) if track.get("path") else MUSIC_DIR / track["file"]
+        cut = beat_cut(bed, float(probe(a.film)["format"]["duration"]), a.key_at)
+    facts = build_film(a.film, a.out, starts, track, voice, plan["source"], sfx=sfx, cut=cut)
     write_facts(a.out, facts)
     if a.square_out:
         square_cut(a.out, a.square_out)
