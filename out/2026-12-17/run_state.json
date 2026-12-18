@@ -10,7 +10,7 @@
   "claims": "done",
   "docket": "done",
   "gas_watch": "done",
-  "selection": "pending",
+  "selection": "done",
   "directors_room": "pending",
   "copy": "pending",
   "art_build": "pending",
@@ -56,6 +56,15 @@
    "out/2026-12-17/gaswatch_health.json",
    "out/2026-12-17/gaswatch_incident.json",
    "out/2026-12-17/site_signoff_lines.txt"
+  ],
+  "selection": [
+   "out/2026-12-17/selection.md",
+   "out/2026-12-17/candidates.json",
+   "out/2026-12-17/freshness.json",
+   "out/2026-12-17/story_guard.json",
+   "out/2026-12-17/beat_rank.json",
+   "out/2026-12-17/view_choices.json",
+   "out/2026-12-17/view_scorecard.txt"
   ]
  }
 }

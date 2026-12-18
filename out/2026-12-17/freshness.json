@@ -1,0 +1,62 @@
+{
+ "run_date": "2026-12-17",
+ "lead_days": 5,
+ "other_days": 14,
+ "verdict": "PASS",
+ "problems": [],
+ "stories": [
+  {
+   "id": "ciplink-unfunded-share",
+   "role": "lead",
+   "ok": true,
+   "reasons": [],
+   "primary_event_age": 2,
+   "new_development_age": 0
+  },
+  {
+   "id": "fnsb-ordinance-2026-42-hearing",
+   "role": "candidate",
+   "ok": true,
+   "reasons": [],
+   "primary_event_age": 0
+  },
+  {
+   "id": "fy2028-oit-no-ai-line",
+   "role": "candidate",
+   "ok": true,
+   "reasons": [],
+   "primary_event_age": 2
+  },
+  {
+   "id": "aidea-anwr-seismic-delay",
+   "role": "candidate",
+   "ok": true,
+   "reasons": [],
+   "primary_event_age": 2
+  },
+  {
+   "id": "aoos-ocean-tech-day",
+   "role": "candidate",
+   "ok": true,
+   "reasons": [],
+   "primary_event_age": 1
+  },
+  {
+   "id": "fnsbsd-ai-conversation",
+   "role": "candidate",
+   "ok": true,
+   "reasons": [],
+   "primary_event_age": 7
+  }
+ ],
+ "rejected": [],
+ "eligible": [
+  "ciplink-unfunded-share",
+  "fnsb-ordinance-2026-42-hearing",
+  "fy2028-oit-no-ai-line",
+  "aidea-anwr-seismic-delay",
+  "aoos-ocean-tech-day",
+  "fnsbsd-ai-conversation"
+ ],
+ "lead": "ciplink-unfunded-share"
+}
