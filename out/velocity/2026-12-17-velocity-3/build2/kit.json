@@ -114,6 +114,16 @@
       "text": ".",
       "fill": "#000"
      }
+    },
+    {
+     "id": "k_s12",
+     "type": "chip",
+     "x": -400,
+     "y": -400,
+     "args": {
+      "text": ".",
+      "fill": "#000"
+     }
     }
    ],
    "events": [
@@ -202,6 +212,14 @@
      "act": "show",
      "at": {
       "line": "l5",
+      "word": "take"
+     }
+    },
+    {
+     "prop": "k_s12",
+     "act": "show",
+     "at": {
+      "line": "l5",
       "word": "nineteenth"
      }
     }
@@ -250,6 +268,10 @@
    "component": "V3Ledger"
   },
   "s11": {
+   "scene": "ledger",
+   "component": "V3Ledger"
+  },
+  "s12": {
    "scene": "ledger",
    "component": "V3Ledger"
   }

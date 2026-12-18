@@ -143,7 +143,7 @@ const V3Ledger: React.FC<Props> = ({film, shot, frame}) => {
     // The OMB change record page: the FY2028 total is highlighted on "servers".
     const hs = at('l1', 'servers', -0.15);
     const hl = outCubic(prog(hs, 0.45));
-    const st = prog(at('l1', 'adds', -0.6), 0.3);
+    const st = prog(shot.from + 0.1 * FPS, 0.3);
     body = (
       <g>
         <rect x={X0 - 10} y={270} width={X1 - X0 + 20} height={820} rx={14} fill={PAPER} />
@@ -328,32 +328,50 @@ const V3Ledger: React.FC<Props> = ({film, shot, frame}) => {
     );
     sc = lerp(1.0, 1.025, lk);
   } else if (id === 's10') {
-    // Lawmakers take up the plan: the cover crosses to their desk on "lawmakers" and opens on "take".
+    // Lawmakers take the plan: the stamped folder crosses to their desk, landing on "lawmakers".
     const lw = at('l5', 'lawmakers', -0.2);
-    const mv = inOut(prog(lw - 0.3 * FPS, 0.7));
-    const op = outCubic(prog(at('l5', 'take', -0.1), 0.5));
-    const desk = outCubic(prog(shot.from, 0.4));
+    const mv = inOut(prog(lw - 0.35 * FPS, 0.6));
+    const desk = outCubic(prog(shot.from, 0.3));
     body = (
       <g>
         <g opacity={desk}>
           <Txt x={X0} y={330} s={56}>ALASKA LAWMAKERS</Txt>
-          <rect x={X0} y={960} width={X1 - X0} height={40} rx={8} fill="#4b5d78" />
+          <rect x={X0} y={1000} width={X1 - X0} height={40} rx={8} fill="#4b5d78" />
         </g>
-        <g transform={`translate(${lerp(-760, 0, mv)} 0)`}>
-          <rect x={X0 + 40} y={420} width={X1 - X0 - 80} height={530} rx={14} fill={PAPER} />
-          <Txt x={CX} y={500} s={48} c={INK} a="middle">THE WHOLE PLAN</Txt>
-          <g opacity={op}>
-            <Txt x={X0 + 80} y={610} s={48} c="#2b7f75">SALARY</Txt>
-            <Txt x={X0 + 80} y={700} s={48} c="#2b7f75">ALASKACARE</Txt>
-            <rect x={X0 + 70} y={750} width={X1 - X0 - 140} height={150} rx={10} fill="none" stroke={CORAL} strokeWidth={5}
-              strokeDasharray="16 10" strokeDashoffset={-((frame / Math.max(1, total)) * 60 * 26)} />
-            <Txt x={X0 + 95} y={845} s={48} c="#c4553d">AI, AUTOMATION</Txt>
+        <g transform={`translate(${lerp(-760, 0, mv)} ${lerp(-60, 0, mv)}) rotate(${lerp(-8, 0, mv)} ${CX} 700)`}>
+          <rect x={X0 + 60} y={420} width={X1 - X0 - 120} height={560} rx={14} fill={PAPER} />
+          <Txt x={CX} y={560} s={56} c={INK} a="middle">GOVERNOR'S</Txt>
+          <Txt x={CX} y={650} s={56} c={INK} a="middle">PROPOSED</Txt>
+          <Txt x={CX} y={740} s={56} c={INK} a="middle">BUDGET</Txt>
+          <g transform={`rotate(-4 ${CX} 870)`}>
+            <rect x={CX - 210} y={820} width={420} height={90} rx={8} fill="none" stroke={RED} strokeWidth={6} />
+            <Txt x={CX} y={885} s={56} c={RED} a="middle">NOT FINAL</Txt>
           </g>
         </g>
       </g>
     );
     dx = lerp(8, -8, lk);
   } else if (id === 's11') {
+    // Inside the plan: it opens on "take" and the AI row is still empty in the middle of the whole plan.
+    const op = outCubic(prog(at('l5', 'take', -0.15), 0.4));
+    const rowsIn = (i: number) => outCubic(prog(at('l5', 'take', -0.05 + i * 0.12), 0.3));
+    body = (
+      <g>
+        <rect x={X0} y={280} width={X1 - X0} height={800} rx={14} fill={PAPER} />
+        <Txt x={X0 + 40} y={370} s={48} c={INK}>THE WHOLE PLAN</Txt>
+        <rect x={X0 + 40} y={400} width={(X1 - X0 - 80) * op} height={4} fill="#c9bfa8" />
+        <g opacity={rowsIn(0)}><Txt x={X0 + 40} y={500} s={48} c="#2b7f75">SALARY</Txt><Txt x={X1 - 40} y={500} s={48} c="#2b7f75" a="end">PAY</Txt></g>
+        <g opacity={rowsIn(1)}><Txt x={X0 + 40} y={600} s={48} c="#2b7f75">ALASKACARE</Txt><Txt x={X1 - 40} y={600} s={48} c="#2b7f75" a="end">HEALTH</Txt></g>
+        <g opacity={rowsIn(2)}>
+          <Txt x={X0 + 40} y={720} s={48} c="#c4553d">AI OR AUTOMATION</Txt>
+          <rect x={X0 + 40} y={750} width={X1 - X0 - 80} height={130} rx={10} fill="#f07a5f" fillOpacity={0.12 + 0.1 * Math.sin(frame / 5)} stroke={CORAL} strokeWidth={5}
+            strokeDasharray="16 10" strokeDashoffset={-((frame / Math.max(1, total)) * 60 * 26)} />
+          <Txt x={X1 - 70} y={838} s={64} c="#c4553d" a="end">NONE</Txt>
+        </g>
+      </g>
+    );
+    sc = lerp(1.0, 1.02, lk);
+  } else if (id === 's12') {
     // Payoff: the January 19th tile drops on "nineteenth", then the ledger closes back to frame 0.
     const ni = at('l5', 'nineteenth', -0.1);
     const se = at('l5', 'session', -0.1);
