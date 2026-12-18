@@ -1,165 +1,201 @@
 {
- "run_date": "2026-12-17",
- "carousel_no": 140,
- "effort": "medium",
- "date_note": "Fired 2026-12-18 06:03 UTC; run_guard UTC date 2026-12-18 CLEAR, Anchorage date 2026-12-17 CLEAR, so the run date is 2026-12-17 (the Anchorage date).",
- "phases": {
-  "wake": "done",
-  "craft_refresh": "done",
-  "research": "done",
-  "claims": "done",
-  "docket": "done",
-  "gas_watch": "done",
-  "selection": "done",
-  "directors_room": "done",
-  "copy": {
-   "status": "done",
-   "artifacts": [
-    "out/2026-12-17/caption.txt",
-    "out/2026-12-17/copy.json",
-    "out/2026-12-17/caption_report.json"
-   ]
+  "run_date": "2026-12-17",
+  "carousel_no": 140,
+  "effort": "medium",
+  "date_note": "Fired 2026-12-18 06:03 UTC; run_guard UTC date 2026-12-18 CLEAR, Anchorage date 2026-12-17 CLEAR, so the run date is 2026-12-17 (the Anchorage date).",
+  "phases": {
+    "wake": "done",
+    "craft_refresh": "done",
+    "research": "done",
+    "claims": "done",
+    "docket": "done",
+    "gas_watch": "done",
+    "selection": "done",
+    "directors_room": "done",
+    "copy": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-12-17/caption.txt",
+        "out/2026-12-17/copy.json",
+        "out/2026-12-17/caption_report.json"
+      ]
+    },
+    "art_build": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-12-17/slides/slide-01.html",
+        "out/2026-12-17/slides/slide-02.html",
+        "out/2026-12-17/slides/slide-03.html",
+        "out/2026-12-17/slides/slide-04.html",
+        "out/2026-12-17/slides/slide-05.html",
+        "out/2026-12-17/slides/slide-06.html",
+        "out/2026-12-17/slides/slide-07.html",
+        "out/2026-12-17/slides/slide-08.html",
+        "out/2026-12-17/slides/slide-09.html",
+        "assets/js/akchart.js",
+        "out/2026-12-17/render/render_report.json",
+        "out/2026-12-17/render/machine_qa.json"
+      ]
+    },
+    "pixel_review": {
+      "status": "done",
+      "note": "round 1 reviewed, all 9 revise; round 2 fixes applied, re-rendered, qa 0 fails; no round 2 critics: run_cost review-room AT CAP 11.1 percent"
+    },
+    "flow_review": {
+      "status": "skipped_at_cap",
+      "note": "run_cost review-room AT CAP; START rule 10 ships the best version"
+    },
+    "assemble": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-12-17/final/carousel.pdf",
+        "out/2026-12-17/final/contact_sheet.png"
+      ],
+      "note": "re-assembled 2026-12-18 after the C111 fact fix (caption + slide 02 + document_title reworded); vector 5.66 MB"
+    },
+    "scoring": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-12-17/score_report.json",
+        "out/2026-12-17/score_report_2.json",
+        "out/2026-12-17/craft_before/score_report.json"
+      ],
+      "note": "score 1: 8.93 art 7.5; craft cycle on 04, 08, 06, 01, 02 (round 2 of 5); re-score 9.16 art 8.5, repaired slides kept; craft_cycle recorded; ship_gate PASS; gate_status FAIL only site_fresh (ship-phase rebuild)"
+    },
+    "ship": {
+      "status": "done",
+      "artifacts": [
+        "runs/2026-12-17/",
+        "docs/archive/2026-12-17/",
+        "ledger/topics.json",
+        "ledger/artwork.json",
+        "ledger/instincts.json"
+      ],
+      "note": "site built at 2026-12-18 (main's cron build date), site_fresh OK; gate_status --require 0 FAIL; docket_alerts dry run: no alerts due; prune_runs --apply refused by the auto-mode classifier (dry run: 0.97M in 1 run), left for the main session; branch claude/carousel-2026-12-17"
+    },
+    "upgrade": "done",
+    "gmail": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-12-17/gmail_payload.json",
+        "runs/2026-12-17/gmail_draft_id.txt"
+      ],
+      "draft_id": "r-9063045594357215898",
+      "note": "Gmail connector account reads talon.sturgill@gmail.com, not docket@alaskaaihq.com; to=docket@alaskaaihq.com. The connector strips remote img tags, so the contact sheet preview may not show; every link stays."
+    },
+    "retro": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-12-17/automation_retro.md",
+        "runs/2026-12-17/automation_retro.md",
+        "out/cost_final.json"
+      ]
+    },
+    "velocity_lane": "done",
+    "deck_reel": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-12-17/reel/reel.mp4",
+        "out/2026-12-17/reel/reel_square.mp4",
+        "out/2026-12-17/reel/reel.mp4.checks.json",
+        "out/2026-12-17/reel/reel_square.mp4.checks.json",
+        "out/2026-12-17/reel/reel.mp4.room.json",
+        "out/2026-12-17/reel/handoff.md"
+      ],
+      "note": "reel.mp4 sha 4d138b67, square 544b9ecf; sound and motion pass; director_room cut released at the round cap (review ten percent, run_cost review-room AT CAP 11.2 percent) with no judge score on the cut; verdict recorded in out/video_checks/room_verdicts.json; open P4 and judge rubric-id mismatch logged in automation_retro.md"
+    },
+    "social_delivery": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-12-17/social_delivery.json"
+      ],
+      "note": "10 SCHEDULED, X series skipped on budget, Discord NOT_CONNECTED"
+    }
   },
-  "art_build": {
-   "status": "done",
-   "artifacts": [
-    "out/2026-12-17/slides/slide-01.html",
-    "out/2026-12-17/slides/slide-02.html",
-    "out/2026-12-17/slides/slide-03.html",
-    "out/2026-12-17/slides/slide-04.html",
-    "out/2026-12-17/slides/slide-05.html",
-    "out/2026-12-17/slides/slide-06.html",
-    "out/2026-12-17/slides/slide-07.html",
-    "out/2026-12-17/slides/slide-08.html",
-    "out/2026-12-17/slides/slide-09.html",
-    "assets/js/akchart.js",
-    "out/2026-12-17/render/render_report.json",
-    "out/2026-12-17/render/machine_qa.json"
-   ]
+  "artifacts": {
+    "wake": [
+      "out/2026-12-17/plan.md"
+    ],
+    "craft_refresh": [
+      "no FIELD_NOTES entry: 4 searches, nothing new (LinkedIn vendor benchmarks March 2026 already noted Dec 15th; riso warm-ground craft already in notes)"
+    ],
+    "research": [
+      "out/2026-12-17/scouts/maritime.json",
+      "out/2026-12-17/scouts/science.json",
+      "out/2026-12-17/scouts/power.json",
+      "out/2026-12-17/scouts/policy.json",
+      "out/2026-12-17/scouts/field.json",
+      "out/2026-12-17/scouts/community.json",
+      "out/2026-12-17/scouts/gate_pass2.txt",
+      "out/2026-12-17/scouts_pass1/gate_pass1.txt",
+      "out/2026-12-17/merged_findings.json"
+    ],
+    "claims": [
+      "out/2026-12-17/claims.json",
+      "claims_check PASS 110/110 usable, 102 primary; 13 stories surviving, 13 killed claims"
+    ],
+    "docket": [
+      "ledger/docket.json (18 items re-verified incl. 17 rotten, FNSB Ordinance 2026-42 hearing dates added, new item fnsbsd-ai-policy)",
+      "scripts/ask_answers.py + scripts/site_build.py lossless payload packing (kind, agency, outlet table): headroom 1,815 bytes, under 5,000",
+      "watch.json failed none; agency_watch candidates none, failed none"
+    ],
+    "gas_watch": [
+      "out/2026-12-17/cron_health.json",
+      "out/2026-12-17/cron_incidents.json",
+      "out/2026-12-17/gaswatch_health.json",
+      "out/2026-12-17/gaswatch_incident.json",
+      "out/2026-12-17/site_signoff_lines.txt"
+    ],
+    "selection": [
+      "out/2026-12-17/selection.md",
+      "out/2026-12-17/candidates.json",
+      "out/2026-12-17/freshness.json",
+      "out/2026-12-17/story_guard.json",
+      "out/2026-12-17/beat_rank.json",
+      "out/2026-12-17/view_choices.json",
+      "out/2026-12-17/view_scorecard.txt"
+    ],
+    "velocity_lane": [
+      "out/velocity/2026-12-17-velocity-1/post.json",
+      "out/velocity/2026-12-17-velocity-2/post.json",
+      "out/velocity/2026-12-17-velocity-3/post.json",
+      "ledger/velocity.json + ledger/story_guard.json merged to main in PR #707 (5001157)",
+      "velocity.py owed: 0 missing; velocity.py log: published"
+    ],
+    "directors_room": [
+      "out/2026-12-17/treatments/1-cartographer.md",
+      "out/2026-12-17/treatments/2-data-journalist.md",
+      "out/2026-12-17/treatments/3-systems-illustrator.md",
+      "out/2026-12-17/selection.md (Directors room synthesis)",
+      "out/2026-12-17/storyboard.md",
+      "dossier_check PASS 9 dossiers, 0 fails, 0 warns",
+      "deck Reel room open: out/2026-12-17/room (lane deck, round_cap 1); script brief out/2026-12-17/briefs/5-reel-script-velocity-producer-1.md"
+    ],
+    "upgrade": [
+      "out/2026-12-17/automation_retro.md",
+      "runs/2026-12-17/cost.json",
+      "ledger/upgrades.json"
+    ]
   },
-  "pixel_review": {
-   "status": "done",
-   "note": "round 1 reviewed, all 9 revise; round 2 fixes applied, re-rendered, qa 0 fails; no round 2 critics: run_cost review-room AT CAP 11.1 percent"
+  "social_feedback": {
+    "status": "no_action",
+    "reader_output": [],
+    "archive": "write runs/2026-12-17/social_feedback.json as [] at the archive step"
   },
-  "flow_review": {
-   "status": "skipped_at_cap",
-   "note": "run_cost review-room AT CAP; START rule 10 ships the best version"
+  "variance_dials": {
+    "design_variance": 5,
+    "visual_density": 3,
+    "type_temperature": 4,
+    "note": "light deck allowance taken (no light ground in No.132 to No.139) as the dial-5 move"
   },
-  "assemble": {
-   "status": "done",
-   "artifacts": [
-    "out/2026-12-17/final/carousel.pdf",
-    "out/2026-12-17/final/contact_sheet.png"
-   ],
-   "note": "re-assembled 2026-12-18 after the C111 fact fix (caption + slide 02 + document_title reworded); vector 5.66 MB"
+  "revision_rounds": 2,
+  "phase_3_6": {
+    "site_signoff": "SITE SIGN-OFF: PASS, 354 pages, 18 checks",
+    "gaswatch_live": "GAS WATCH: FAIL, checked 2026-12-18T06:51:39Z, upstream blocker: CINGSA's dashboard prints the injection Available Capacity cell as \"0]\" (Compressor B maintenance), so the collector keeps both injection capacity fields unavailable and exits 5; the late post was dispatched (run 50241945544), collected and deployed, inventory verified and published",
+    "gaswatch_pagecheck": "GAS WATCH: PASS, read December 17th, 135 days on record, chart present",
+    "cron_health": "CRON HEALTH: FAIL, all scheduled workflows checked, every failure is gaswatch.yml exiting 5 on the same upstream CINGSA cell (cron_incidents.json); Pages redeployed clean",
+    "site_fixes": "SITE FIXES: ask box payload packed losslessly (kind, agency and an outlet table) so the new docket item fits under the 190,000 byte inline ceiling, 1,815 bytes of headroom left",
+    "source": "out/2026-12-17/site_signoff_lines.txt (Phase 3.6), recorded into run_state at Phase 13"
   },
-  "scoring": {
-   "status": "done",
-   "artifacts": [
-    "out/2026-12-17/score_report.json",
-    "out/2026-12-17/score_report_2.json",
-    "out/2026-12-17/craft_before/score_report.json"
-   ],
-   "note": "score 1: 8.93 art 7.5; craft cycle on 04, 08, 06, 01, 02 (round 2 of 5); re-score 9.16 art 8.5, repaired slides kept; craft_cycle recorded; ship_gate PASS; gate_status FAIL only site_fresh (ship-phase rebuild)"
-  },
-  "ship": {
-   "status": "done",
-   "artifacts": [
-    "runs/2026-12-17/",
-    "docs/archive/2026-12-17/",
-    "ledger/topics.json",
-    "ledger/artwork.json",
-    "ledger/instincts.json"
-   ],
-   "note": "site built at 2026-12-18 (main's cron build date), site_fresh OK; gate_status --require 0 FAIL; docket_alerts dry run: no alerts due; prune_runs --apply refused by the auto-mode classifier (dry run: 0.97M in 1 run), left for the main session; branch claude/carousel-2026-12-17"
-  },
-  "upgrade": "pending",
-  "gmail": "pending",
-  "retro": "pending",
-  "velocity_lane": "done",
-  "deck_reel": {
-   "status": "done",
-   "artifacts": [
-    "out/2026-12-17/reel/reel.mp4",
-    "out/2026-12-17/reel/reel_square.mp4",
-    "out/2026-12-17/reel/reel.mp4.checks.json",
-    "out/2026-12-17/reel/reel_square.mp4.checks.json",
-    "out/2026-12-17/reel/reel.mp4.room.json",
-    "out/2026-12-17/reel/handoff.md"
-   ],
-   "note": "reel.mp4 sha 4d138b67, square 544b9ecf; sound and motion pass; director_room cut released at the round cap (review ten percent, run_cost review-room AT CAP 11.2 percent) with no judge score on the cut; verdict recorded in out/video_checks/room_verdicts.json; open P4 and judge rubric-id mismatch logged in automation_retro.md"
-  }
- },
- "artifacts": {
-  "wake": [
-   "out/2026-12-17/plan.md"
-  ],
-  "craft_refresh": [
-   "no FIELD_NOTES entry: 4 searches, nothing new (LinkedIn vendor benchmarks March 2026 already noted Dec 15th; riso warm-ground craft already in notes)"
-  ],
-  "research": [
-   "out/2026-12-17/scouts/maritime.json",
-   "out/2026-12-17/scouts/science.json",
-   "out/2026-12-17/scouts/power.json",
-   "out/2026-12-17/scouts/policy.json",
-   "out/2026-12-17/scouts/field.json",
-   "out/2026-12-17/scouts/community.json",
-   "out/2026-12-17/scouts/gate_pass2.txt",
-   "out/2026-12-17/scouts_pass1/gate_pass1.txt",
-   "out/2026-12-17/merged_findings.json"
-  ],
-  "claims": [
-   "out/2026-12-17/claims.json",
-   "claims_check PASS 110/110 usable, 102 primary; 13 stories surviving, 13 killed claims"
-  ],
-  "docket": [
-   "ledger/docket.json (18 items re-verified incl. 17 rotten, FNSB Ordinance 2026-42 hearing dates added, new item fnsbsd-ai-policy)",
-   "scripts/ask_answers.py + scripts/site_build.py lossless payload packing (kind, agency, outlet table): headroom 1,815 bytes, under 5,000",
-   "watch.json failed none; agency_watch candidates none, failed none"
-  ],
-  "gas_watch": [
-   "out/2026-12-17/cron_health.json",
-   "out/2026-12-17/cron_incidents.json",
-   "out/2026-12-17/gaswatch_health.json",
-   "out/2026-12-17/gaswatch_incident.json",
-   "out/2026-12-17/site_signoff_lines.txt"
-  ],
-  "selection": [
-   "out/2026-12-17/selection.md",
-   "out/2026-12-17/candidates.json",
-   "out/2026-12-17/freshness.json",
-   "out/2026-12-17/story_guard.json",
-   "out/2026-12-17/beat_rank.json",
-   "out/2026-12-17/view_choices.json",
-   "out/2026-12-17/view_scorecard.txt"
-  ],
-  "velocity_lane": [
-   "out/velocity/2026-12-17-velocity-1/post.json",
-   "out/velocity/2026-12-17-velocity-2/post.json",
-   "out/velocity/2026-12-17-velocity-3/post.json",
-   "ledger/velocity.json + ledger/story_guard.json merged to main in PR #707 (5001157)",
-   "velocity.py owed: 0 missing; velocity.py log: published"
-  ],
-  "directors_room": [
-   "out/2026-12-17/treatments/1-cartographer.md",
-   "out/2026-12-17/treatments/2-data-journalist.md",
-   "out/2026-12-17/treatments/3-systems-illustrator.md",
-   "out/2026-12-17/selection.md (Directors room synthesis)",
-   "out/2026-12-17/storyboard.md",
-   "dossier_check PASS 9 dossiers, 0 fails, 0 warns",
-   "deck Reel room open: out/2026-12-17/room (lane deck, round_cap 1); script brief out/2026-12-17/briefs/5-reel-script-velocity-producer-1.md"
-  ]
- },
- "social_feedback": {
-  "status": "no_action",
-  "reader_output": [],
-  "archive": "write runs/2026-12-17/social_feedback.json as [] at the archive step"
- },
- "variance_dials": {
-  "design_variance": 5,
-  "visual_density": 3,
-  "type_temperature": 4,
-  "note": "light deck allowance taken (no light ground in No.132 to No.139) as the dial-5 move"
- },
- "revision_rounds": 2
+  "status": "complete"
 }
