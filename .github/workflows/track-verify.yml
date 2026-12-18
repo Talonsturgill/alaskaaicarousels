@@ -22,7 +22,11 @@ jobs:
           python-version: "3.11"
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - run: pip install -q numpy
-      - run: python3 scripts/track_verify.py --lane velocity --notices --out track_verify.json
+      - run: python3 scripts/track_verify.py --lane velocity --notices --part 1/3
+      - if: always()
+        run: python3 scripts/track_verify.py --lane velocity --notices --part 2/3
+      - if: always()
+        run: python3 scripts/track_verify.py --lane velocity --notices --part 3/3 --out track_verify.json
       - if: always()
         uses: actions/upload-artifact@v4
         with:

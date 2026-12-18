@@ -142,9 +142,13 @@ def main(argv=None) -> int:
     ap.add_argument("--tracks", type=Path, default=TRACKS)
     ap.add_argument("--out", type=Path)
     ap.add_argument("--notices", action="store_true", help="print GitHub ::notice and ::error lines")
+    ap.add_argument("--part", default="1/1", help="check only this share of the tracks, as i/n (GitHub keeps 10 "
+                    "notices a step, so the workflow splits the list across steps)")
     a = ap.parse_args(argv)
     tracks = json.loads(a.tracks.read_text())["tracks"]
     pick = [t for t in tracks if a.lane == "all" or a.lane in (t.get("lanes") or [])]
+    i, n = (int(x) for x in a.part.split("/"))
+    pick = pick[i - 1::n]
     reports = []
     with tempfile.TemporaryDirectory() as tmp:
         for t in pick:
