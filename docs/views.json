@@ -1,7 +1,7 @@
 {
  "name": "Alaska AI view scorecard",
  "description": "Which Alaska AI posts earn views on which platform, projected to 7 days and divided by each platform median. A lift of 1.0 is a typical post.",
- "updated": "2026-12-17T06:12:49Z",
+ "updated": "2026-12-18T06:52:51Z",
  "canonical": "https://alaskaaihq.com/views.json",
  "baseline_days": 30,
  "posts_scored": 349,
@@ -136,7 +136,7 @@
   }
  },
  "today": {
-  "alaska_date": "2026-12-16",
+  "alaska_date": "2026-12-17",
   "mode": "exploit"
  },
  "how_to_use": "Follows outrank views (owner, December 8th, 2026: growth is followers). Lean the story, hook, length and format toward what earns follows in the follows table, and use the view tables to break ties and to read format and timing. Never trade a fact, a source, a house rule or a platform norm for a winner. On an explore day try one lever the scorecard has not proven, and say which.",
@@ -193,7 +193,7 @@
   "by_platform": {
    "facebook": {
     "follows": 64.0,
-    "posts_measured": 77,
+    "posts_measured": 82,
     "source": "Page daily follows shared by views (estimate)"
    },
    "tiktok": {
@@ -215,40 +215,40 @@
   "levers": {
    "beat": {
     "energy_data_centers": {
-     "n": 36,
+     "n": 37,
      "follows": 25.5,
-     "expected": 12.5,
-     "lift": 1.97
+     "expected": 12.4,
+     "lift": 1.98
     },
     "science_climate": {
-     "n": 19,
+     "n": 20,
      "follows": 8.6,
-     "expected": 6.7,
-     "lift": 1.24
+     "expected": 7.0,
+     "lift": 1.2
     },
     "business_economy": {
      "n": 19,
      "follows": 7.1,
-     "expected": 6.1,
-     "lift": 1.14
+     "expected": 5.8,
+     "lift": 1.19
     },
     "maritime_arctic": {
      "n": 2,
      "follows": 1.1,
      "expected": 0.9,
-     "lift": 1.12
+     "lift": 1.14
     },
     "public_safety": {
      "n": 10,
      "follows": 3.4,
-     "expected": 4.0,
-     "lift": 0.87
+     "expected": 3.8,
+     "lift": 0.9
     },
     "wildlife_fisheries": {
      "n": 8,
      "follows": 2.2,
-     "expected": 2.7,
-     "lift": 0.86
+     "expected": 2.6,
+     "lift": 0.89
     },
     "other": {
      "n": 1,
@@ -257,28 +257,28 @@
      "lift": 0.76
     },
     "government_policy": {
-     "n": 50,
+     "n": 52,
      "follows": 12.2,
-     "expected": 17.9,
-     "lift": 0.7
+     "expected": 18.2,
+     "lift": 0.69
     },
     "education": {
-     "n": 6,
+     "n": 7,
      "follows": 1.4,
-     "expected": 3.0,
-     "lift": 0.6
+     "expected": 3.5,
+     "lift": 0.55
     },
     "transportation": {
      "n": 15,
      "follows": 1.5,
-     "expected": 6.4,
-     "lift": 0.34
+     "expected": 6.2,
+     "lift": 0.35
     },
     "health": {
      "n": 8,
      "follows": 0.2,
-     "expected": 2.7,
-     "lift": 0.32
+     "expected": 2.6,
+     "lift": 0.33
     }
    },
    "hook": {
@@ -286,13 +286,13 @@
      "n": 3,
      "follows": 5.0,
      "expected": 0.9,
-     "lift": 3.13
+     "lift": 3.19
     },
     "number": {
-     "n": 65,
+     "n": 69,
      "follows": 45.1,
-     "expected": 27.4,
-     "lift": 1.62
+     "expected": 28.4,
+     "lift": 1.57
     },
     "callback": {
      "n": 1,
@@ -303,34 +303,34 @@
     "statement": {
      "n": 37,
      "follows": 6.7,
-     "expected": 11.9,
-     "lift": 0.6
+     "expected": 11.4,
+     "lift": 0.63
     },
     "named_actor": {
-     "n": 68,
+     "n": 69,
      "follows": 6.5,
-     "expected": 23.1,
-     "lift": 0.31
+     "expected": 22.7,
+     "lift": 0.32
     }
    },
    "length": {
     "medium": {
-     "n": 70,
+     "n": 75,
      "follows": 37.8,
-     "expected": 33.6,
-     "lift": 1.12
+     "expected": 34.6,
+     "lift": 1.09
     },
     "short": {
      "n": 55,
      "follows": 9.0,
-     "expected": 10.0,
-     "lift": 0.91
+     "expected": 9.8,
+     "lift": 0.93
     },
     "long": {
      "n": 49,
      "follows": 16.5,
-     "expected": 19.8,
-     "lift": 0.84
+     "expected": 18.8,
+     "lift": 0.88
     }
    },
    "format": {
@@ -338,31 +338,31 @@
      "n": 1,
      "follows": 1.3,
      "expected": 0.6,
-     "lift": 1.41
+     "lift": 1.44
     },
     "film": {
-     "n": 74,
+     "n": 78,
      "follows": 41.9,
-     "expected": 35.3,
-     "lift": 1.18
+     "expected": 36.0,
+     "lift": 1.16
     },
     "photo_post": {
      "n": 1,
      "follows": 0.6,
      "expected": 0.6,
-     "lift": 0.99
+     "lift": 1.02
     },
     "deck_reel": {
-     "n": 9,
+     "n": 10,
      "follows": 5.1,
-     "expected": 5.4,
-     "lift": 0.96
+     "expected": 5.6,
+     "lift": 0.92
     },
     "deck_photos": {
      "n": 89,
      "follows": 14.4,
-     "expected": 21.4,
-     "lift": 0.69
+     "expected": 20.5,
+     "lift": 0.72
     }
    },
    "lane": {
@@ -370,19 +370,19 @@
      "n": 1,
      "follows": 1.3,
      "expected": 0.6,
-     "lift": 1.41
+     "lift": 1.44
     },
     "film": {
-     "n": 75,
+     "n": 79,
      "follows": 42.5,
-     "expected": 35.9,
-     "lift": 1.18
+     "expected": 36.6,
+     "lift": 1.16
     },
     "deck": {
-     "n": 98,
+     "n": 99,
      "follows": 19.6,
-     "expected": 26.8,
-     "lift": 0.74
+     "expected": 26.1,
+     "lift": 0.76
     }
    }
   }
