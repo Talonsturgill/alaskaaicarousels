@@ -1,0 +1,34 @@
+{"agent": "fact-checker",
+ "edition": "2026-12-17",
+ "fetched_url": "https://www.aideaaeaprocurement.org/Home/File/10634",
+ "verbatim_found": true,
+ "claim": {
+  "id": "C111",
+  "claim": "Addendum 03 says the cable supplier or installer is responsible for determining the means and methods of landfall and providing the construction.",
+  "value": "cable supplier / installer",
+  "verbatim": "The solicitation does not specifically require HDD. The cable supplier / installer is responsible for determining the means and methods of landfall and providing the appropriate construction.",
+  "source_url": "https://www.aideaaeaprocurement.org/Home/File/10634",
+  "source_outlet": "Alaska Energy Authority procurement (Addendum 03, RFI 27025)",
+  "source_is_primary": true,
+  "date_of_source": "2026-12-02",
+  "fetched": true,
+  "confidence": 0.97,
+  "needs_softening": true,
+  "notes": "Answer 3, page 1. This sentence names the role of the eventual cable contractor. It does not say who may respond to the PQ/RFI. The addendum is addressed 'TO ALL PLAN HOLDERS' and calls responders 'Respondents' (Answers 5, 6, 16, 21) and 'proposers' (Answer 18). Answer 20 calls 'the submarine cable supply and installation scope' 'this procurement', and Answer 8 says the PQ/RFI seeks 'industry input regarding manufacturing capacity'. So cable supply and installation is the scope, but no sentence limits respondents to cable suppliers and installers. Do not cite C111 for who responds. Fetch note: WebFetch returned the raw PDF, so the text was read from the saved copy of the same response. The fetch made no second request."
+ },
+ "current_words": {
+  "verdict": "not_signed",
+  "line4_claims": ["C44", "C45", "C111"],
+  "cards": ["CABLE SUPPLIER", "INSTALLER"],
+  "evidence": "C111, Answer 3: 'The cable supplier / installer is responsible for determining the means and methods of landfall and providing the appropriate construction.' Page 1: 'TO ALL PLAN HOLDERS'. Answer 5: 'for all Respondents'. Answer 20: 'the submarine cable supply and installation scope ... The magnitude of this procurement is under consideration'.",
+  "why": "Answer 3 says who will be responsible for landfall work once a contract exists. It doesn't say who is answering the prequalification. The page addresses plan holders and Respondents and never says the respondents are cable suppliers and installers. The procurement's scope is cable supply and installation (Answer 20), but bidders could be teams, consortia or general contractors, so 'cable suppliers and installers must turn in their answers' says more than the source does. The date (C44, December 22nd, 2 p.m. Alaska Time) and 'to prequalify for the work' (C45) are supported. The CABLE SUPPLIER and INSTALLER cards label respondents, so they fail for the same reason. 'cable makers' stays killed."
+ },
+ "fallback": {
+  "verdict": "signed_with_edits",
+  "line4": "So firms must turn in their answers by December 22nd to prequalify for the work.",
+  "line4_claims": ["C44", "C45"],
+  "cards": ["RESPONSE", "RESPONDENT"],
+  "evidence": "C44 (Addendum 04): 'Responses remain due by December 22nd, 2:00 pm Alaska Time (Addendum #3).' Addendum 03, page 1: 'The response date for this RFI has been extended to December 22, 2026 @ 2:00pm AK Time.' C45: 'The prequalification (PQ) in this solicitation is an expression of interest ... There will be a later request for proposals issued that is limited to the offerors'. Answer 12: 'Confirm that your company and operations ...'. Answer 5: 'for all Respondents'.",
+  "edit": "Line 4 is signed as written. 'Firms' fits 'your company' (Answer 12) and 'the responding team' (Answer 21). On the second card, RESPONDENT is the source's own word. On the first card, ANSWER is replaced with RESPONSE because the source calls what firms submit a 'response'. In the addendum, 'Answers' are AEA's replies to questions, so an ANSWER card could be read as AEA's answer. If the director keeps ANSWER, it isn't false, because line 4 says 'their answers', but RESPONSE is the version signed."
+ }
+}

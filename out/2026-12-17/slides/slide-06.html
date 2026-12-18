@@ -52,7 +52,8 @@ window.renderReady = (async () => {
   const D = await CH.load(A);
   // viewport E: the lower inlet toward Kalgin Island
   const WIN = { x: 0, y: 400, w: 1080, h: 760 };
-  const V = CH.view(D.ak, [-151.30, 60.66], 11, [560, 760]);
+  const V0 = CH.view(D.ak, [-151.30, 60.66], 11, [560, 760]);
+  const V = CH.fit(D.ak, V0, D.dem, WIN);   // round 2: slid until the DEM fills the window (no edge smear)
   const haze = (x, y) => 0.10 * Math.min(1, Math.hypot((x - 560) / 560, (y - 780) / 380));
   const G = CH.paint(cx, V, D.dem, Object.assign({ haze }, WIN));
   cx.save(); cx.beginPath(); cx.rect(WIN.x, WIN.y, WIN.w, WIN.h); cx.clip();
@@ -62,44 +63,57 @@ window.renderReady = (async () => {
   const cab = CH.cable(V);
   CH.drawCable(cx, cab, { wave: 16, amp: 2.6, width: 2.3 });
 
-  // the course: a straight plotted line, symbols in order along it (spacing is order, not time)
-  const P0 = [96, 1112], P1 = [1100, 600];
-  const at = (t) => [P0[0] + (P1[0] - P0[0]) * t, P0[1] + (P1[1] - P0[1]) * t];
+  // the course (round 2): a plotted polyline that stays in water, up the Kalgin channel, through the Forelands
+  // narrows and up the inlet to leave the top edge over open water. Laid out in lon/lat so it rides the view.
+  const C0 = [[96, 1112], [300, 1116], [432, 1048], [452, 860], [470, 700], [830, 400]].map(p => V.proj(V0.proj.invert(p)));
+  const segL = C0.slice(1).map((p, i) => Math.hypot(p[0] - C0[i][0], p[1] - C0[i][1]));
+  const CL = segL.reduce((a, b) => a + b, 0);
+  const at = (t) => { let d = t * CL; for (let i = 0; i < segL.length; i++) { if (d <= segL[i] || i === segL.length - 1) { const u = d / segL[i]; return [C0[i][0] + (C0[i + 1][0] - C0[i][0]) * u, C0[i][1] + (C0[i + 1][1] - C0[i][1]) * u]; } d -= segL[i]; } };
   const S = [0.08, 0.26, 0.46, 0.64, 0.84].map(at);
-  const dl = Math.hypot(P1[0] - P0[0], P1[1] - P0[1]), dir = [(P1[0] - P0[0]) / dl, (P1[1] - P0[1]) / dl], nrm = [-dir[1], dir[0]];
+  const P0 = C0[0], LA = C0[C0.length - 2], LB = C0[C0.length - 1];
+  const dl = Math.hypot(LB[0] - LA[0], LB[1] - LA[1]), dir = [(LB[0] - LA[0]) / dl, (LB[1] - LA[1]) / dl], nrm = [-dir[1], dir[0]];
+  let landHits = 0;
+  for (let k = 0; k <= 400; k++) { const p = at(k / 400), gx = Math.round(p[0] - G.x), gy = Math.round(p[1] - G.y);
+    if (gx >= 0 && gy >= 0 && gx < G.w && gy < G.h && G.z[gy * G.w + gx] > 0.5) landHits++; }
 
-  // the parallel rule, acrylic, lying along the course below it, with a two-part contact shadow
-  const RC = [at(0.82)[0] + nrm[0] * 232, at(0.82)[1] + nrm[1] * 232];
-  const RL = 440, RW = 58, ang = Math.atan2(dir[1], dir[0]);
+  // the parallel rule, acrylic, lying along the course's last leg on its north-west side, with a two-part contact shadow
+  const mid = [LA[0] + dir[0] * dl * 0.36, LA[1] + dir[1] * dl * 0.36];
+  const RL = 330, RW = 58, ang = Math.atan2(dir[1], dir[0]);
+  const RC = [mid[0] - nrm[0] * 52, mid[1] - nrm[1] * 52];
   cx.save(); cx.translate(RC[0], RC[1]); cx.rotate(ang);
-  cx.save(); cx.filter = 'blur(8px)'; cx.fillStyle = 'rgba(30,24,14,0.20)'; cx.fillRect(-RL / 2 + 4, -RW / 2 + 9, RL, RW); cx.restore();
-  cx.save(); cx.filter = 'blur(1.2px)'; cx.fillStyle = 'rgba(30,24,14,0.38)'; cx.fillRect(-RL / 2 + 1, -RW / 2 + 2, RL, RW); cx.restore();
+  cx.save(); cx.filter = 'blur(8px)'; cx.fillStyle = 'rgba(30,24,14,0.24)'; cx.fillRect(-RL / 2 + 4, -RW / 2 + 9, RL, RW); cx.restore();
+  cx.save(); cx.filter = 'blur(1.2px)'; cx.fillStyle = 'rgba(30,24,14,0.42)'; cx.fillRect(-RL / 2 + 1, -RW / 2 + 2, RL, RW); cx.restore();
   const ag = cx.createLinearGradient(0, -RW / 2, 0, RW / 2);
-  ag.addColorStop(0, 'rgba(255,255,255,0.78)'); ag.addColorStop(0.08, 'rgba(233,238,240,0.62)');
-  ag.addColorStop(0.9, 'rgba(214,222,226,0.62)'); ag.addColorStop(1, 'rgba(150,160,166,0.75)');
+  ag.addColorStop(0, 'rgba(255,255,255,0.72)'); ag.addColorStop(0.08, 'rgba(233,238,240,0.55)');
+  ag.addColorStop(0.9, 'rgba(214,222,226,0.55)'); ag.addColorStop(1, 'rgba(150,160,166,0.72)');
   cx.fillStyle = ag; cx.fillRect(-RL / 2, -RW / 2, RL, RW);
   cx.strokeStyle = 'rgba(28,37,49,0.45)'; cx.lineWidth = 0.7; cx.strokeRect(-RL / 2, -RW / 2, RL, RW);
   cx.strokeStyle = 'rgba(28,37,49,0.55)';
-  for (let i = 0; i <= 40; i++) { const x = -RL / 2 + 20 + i * 10, h = i % 10 === 0 ? 14 : i % 5 === 0 ? 10 : 6;
-    cx.lineWidth = i % 10 === 0 ? 0.9 : 0.6; cx.beginPath(); cx.moveTo(x, -RW / 2 + 1); cx.lineTo(x, -RW / 2 + 1 + h); cx.stroke(); }
-  // brass hinge plates
+  for (let i = 0; i <= 29; i++) { const x = -RL / 2 + 20 + i * 10, h = i % 10 === 0 ? 14 : i % 5 === 0 ? 10 : 6;
+    cx.lineWidth = i % 10 === 0 ? 0.9 : 0.6; cx.beginPath(); cx.moveTo(x, RW / 2 - 1); cx.lineTo(x, RW / 2 - 1 - h); cx.stroke(); }
+  // steel hinge plates (fixture grey: gold stays on the December 22nd fix)
   [-RL / 4, RL / 4].forEach(x => { const bg = cx.createLinearGradient(x - 12, 0, x + 12, 0);
-    bg.addColorStop(0, '#8E6B2E'); bg.addColorStop(0.5, '#D9B66A'); bg.addColorStop(1, '#7C5C25');
-    cx.fillStyle = bg; cx.fillRect(x - 12, RW / 2 - 16, 24, 12); cx.strokeStyle = 'rgba(28,37,49,0.5)'; cx.lineWidth = 0.6; cx.strokeRect(x - 12, RW / 2 - 16, 24, 12); });
+    bg.addColorStop(0, '#6F6A60'); bg.addColorStop(0.5, '#C9C5BB'); bg.addColorStop(1, '#615C53');
+    cx.fillStyle = bg; cx.fillRect(x - 12, -RW / 2 + 4, 24, 12); cx.strokeStyle = 'rgba(28,37,49,0.5)'; cx.lineWidth = 0.6; cx.strokeRect(x - 12, -RW / 2 + 4, 24, 12); });
   cx.restore();
+  { const sh = [RC[0] + nrm[0] * (RW / 2 + 6), RC[1] + nrm[1] * (RW / 2 + 6)];
+    const gr = [sh[0] - dir[0] * (RL / 2 + 40), sh[1] - dir[1] * (RL / 2 + 40)];
+    document.body.dataset.contacts = JSON.stringify([{ what: "the acrylic parallel rule on the chart",
+      shadow: [[Math.round(sh[0] - 13), Math.round(sh[1] - 5), 26, 10]], ground: [[Math.round(gr[0] - 13), Math.round(gr[1] - 5), 26, 10]] }]); }
 
   cx.save(); cx.strokeStyle = CH.PAL.ink; cx.lineWidth = 2.2; cx.lineCap = 'butt';
-  cx.beginPath(); cx.moveTo(P0[0], P0[1]); cx.lineTo(P1[0], P1[1]); cx.stroke();
+  cx.lineJoin = 'round'; cx.beginPath(); C0.forEach((p, i) => i ? cx.lineTo(p[0], p[1]) : cx.moveTo(p[0], p[1])); cx.stroke();
   cx.beginPath(); cx.moveTo(P0[0] - 8, P0[1] - 8); cx.lineTo(P0[0] + 8, P0[1] + 8); cx.stroke();
   cx.restore();
   // fixes: circle with dot (firm dated documents); dead reckoning: half circle on the line (plans)
   S.forEach((p, i) => {
     cx.save(); cx.strokeStyle = CH.PAL.ink; cx.lineWidth = 2; cx.fillStyle = CH.PAL.deep;
     if (i < 2) {
-      cx.beginPath(); cx.arc(p[0], p[1], 9, 0, Math.PI * 2); cx.fill(); cx.stroke();
+      cx.beginPath(); cx.arc(p[0], p[1], 11, 0, Math.PI * 2); cx.fill(); cx.stroke();
       cx.fillStyle = CH.PAL.ink; cx.beginPath(); cx.arc(p[0], p[1], 2.6, 0, Math.PI * 2); cx.fill();
     } else {
-      cx.beginPath(); cx.arc(p[0], p[1], 9, ang + Math.PI, ang + 2 * Math.PI); cx.closePath(); cx.fill(); cx.stroke();
+      { const q = at(Math.min(1, [0.08, 0.26, 0.46, 0.64, 0.84][i] + 0.004)), a2 = Math.atan2(q[1] - p[1], q[0] - p[0]);
+        cx.beginPath(); cx.arc(p[0], p[1], 11, a2 + Math.PI, a2 + 2 * Math.PI); cx.closePath(); cx.fill(); cx.stroke(); }
     }
     cx.restore();
   });
@@ -110,21 +124,27 @@ window.renderReady = (async () => {
   cx.restore();
 
   const lay = document.getElementById('labels');
+  CH.locator(cx, D.dem, { x: 956, y: 412, w: 100, h: 98 }, V, WIN);   // round 2: continuity device 1 restored
   const kal = CH.label(lay, V, D.gaz, 'Kalgin Island', 'KALGIN ISLAND', -172, -12);
   const ef = CH.label(lay, V, D.gaz, 'East Foreland', 'EAST FORELAND', 14, -10);
   const wf = CH.label(lay, V, D.gaz, 'West Foreland', 'WEST FORELAND', -190, -12);
   [ef, wf].forEach(p => CH.dot(cx, p.xy));
 
   // leaders from each label to its symbol's own coordinates
+  // round 2: each label set beside its own symbol, clear of the rule and the course
+  const LP = [[-160, -100], [90, -110], [60, -40], [-360, -90], [56, 46]];
+  ['L1', 'L2', 'L3', 'L4', 'L5'].forEach((id, i) => { const el = document.getElementById(id);
+    el.style.left = Math.round(Math.max(24, Math.min(1056 - el.offsetWidth, S[i][0] + LP[i][0]))) + 'px';
+    el.style.top = Math.round(Math.max(410, Math.min(1150 - el.offsetHeight, S[i][1] + LP[i][1]))) + 'px'; });
   const leaders = [];
   const ids = ['L1', 'L2', 'L3', 'L4', 'L5'];
-  const above = [false, true, false, true, false];
+  const above = [true, true, false, true, false];
   ids.forEach((id, i) => {
     const el = document.getElementById(id), b = el.getBoundingClientRect(), p = S[i];
     const fx = Math.min(Math.max(p[0], b.left + 14), b.right - 14);
     const from = [fx, above[i] ? b.bottom + 4 : b.top - 4];
     const ux = p[0] - from[0], uy = p[1] - from[1], ul = Math.hypot(ux, uy);
-    const to = [p[0] - ux / ul * 11, p[1] - uy / ul * 11];
+    const to = [p[0] - ux / ul * 13, p[1] - uy / ul * 13];
     cx.save(); cx.strokeStyle = CH.PAL.ink; cx.lineWidth = 1.1; cx.beginPath(); cx.moveTo(from[0], from[1]); cx.lineTo(to[0], to[1]); cx.stroke(); cx.restore();
     const lt = el.innerText.replace(/\s+/g, " ").trim();
     leaders.push({ target: "the course symbol for " + lt, at: p, from, to, label: lt });
@@ -139,14 +159,16 @@ window.renderReady = (async () => {
   cx.save(); cx.lineWidth = 6.5; cx.strokeStyle = CH.PAL.ink; cx.beginPath(); cx.arc(g2[0], g2[1], 16, 0, Math.PI * 2); cx.stroke();
   cx.lineWidth = 4.5; cx.strokeStyle = CH.PAL.gold; cx.beginPath(); cx.arc(g2[0], g2[1], 16, 0, Math.PI * 2); cx.stroke(); cx.restore();
   const ds = CH.dollarScale(cx, CH.STD);
+  CH.rose(cx, 984, 1078, 42);   // round 2: the deck fixture with its gold Polaris
 
   window.__akAssert = [
     { what: "the cable, 35 statute miles at 11 px a mile", expect: CH.CABLE_MILES * V.ppm, actual: cab.lengthPx, tol: 4, unit: "px" },
-    { what: "two fixes and three dead-reckoning marks on the course", expect: 5, actual: S.length, tol: 0, unit: "symbols" }
+    { what: "two fixes and three dead-reckoning marks on the course", expect: 5, actual: S.length, tol: 0, unit: "symbols" },
+    { what: "the course stays in water (land samples along it)", expect: 0, actual: landHits, tol: 2, unit: "samples" }
   ];
   window.__akMotifs = [
     { what: "the plotted course with fixes and dead reckoning", rect: [S[0][0] - 20, S[4][1] - 20, S[4][0] - S[0][0] + 40, S[0][1] - S[4][1] + 40] },
-    { what: "the acrylic parallel rule and its contact shadow", rect: [RC[0] - 200, RC[1] - 110, 300, 200] }
+    { what: "the acrylic parallel rule and its contact shadow", rect: [RC[0] - 185, RC[1] - 110, 370, 220] }
   ];
   return true;
 })();

@@ -22,7 +22,7 @@ h1{left:80px;top:88px;width:920px;font-family:"Instrument Serif",serif;font-weig
 <div class="t call" id="c1" style="left:80px;top:548px">$206.5 MILLION DOE GRIP AWARD</div>
 <div class="t call" id="c2" style="left:548px;top:548px">$64.2 MILLION SECURED</div>
 <div class="t call" id="c3" style="right:80px;top:686px">$142.3 MILLION TO BE FOUND</div>
-<div class="t note" style="left:100px;top:1054px">SCHEMATIC ROUTE, NOT AS SURVEYED</div>
+<div class="t note" style="left:80px;top:1180px">SCHEMATIC ROUTE, NOT AS SURVEYED</div>
 <div id="labels"></div>
 <div class="fx" style="left:80px" data-decorative>alaskaaihq.com</div>
 <div class="fx" style="left:0;width:1080px;text-align:center" data-decorative>61&deg;08'N 151&deg;05'W</div>
@@ -48,7 +48,7 @@ window.renderReady = (async () => {
   const D = await CH.load(A);
   // viewport B, pulled back so both converter-station towns sit in the window
   const WIN = { x: 0, y: 760, w: 1080, h: 400 };
-  const V = CH.view(D.ak, [-151.15, 60.815], 8, [540, 960]);
+  const V = CH.fit(D.ak, CH.view(D.ak, [-151.15, 60.815], 8, [540, 960]), D.dem, WIN);   // round 2: slid east until the DEM fills the window
   // aerial lightening of the far relief: 12 percent toward paper by distance from the window centre
   const haze = (x, y) => 0.12 * Math.min(1, Math.hypot((x - 540) / 540, (y - 960) / 200) / 1.2);
   const G = CH.paint(cx, V, D.dem, Object.assign({ haze }, WIN));
@@ -71,9 +71,9 @@ window.renderReady = (async () => {
   const lay = document.getElementById('labels');
   const stB = AKGeo.place(V.proj, D.gaz, 'Beluga', 'CONVERTER STATION NEAR BELUGA');
   const stS = AKGeo.place(V.proj, D.gaz, 'Soldotna', 'CONVERTER STATION NEAR SOLDOTNA');
-  const nik = CH.label(lay, V, D.gaz, 'Nikiski', 'NIKISKI', 12, -12);
+  // round 2: NIKISKI dropped (no landfall town is printed); Tyonek left off, it would sit under the Beluga call
   const ken = CH.label(lay, V, D.gaz, 'Kenai', 'KENAI', -78, -14);
-  [nik, ken].forEach(p => CH.dot(cx, p.xy, { r: 2.8 }));
+  [ken].forEach(p => CH.dot(cx, p.xy, { r: 2.8 }));
   const ci = V.proj([-150.88, 60.97]);
   CH.label(lay, V, D.gaz, 'Cook Inlet', 'Cook Inlet', 0, 0, 'water', { at: ci });
   const callB = document.createElement('div'); callB.className = 'cs'; callB.textContent = 'CONVERTER STATION NEAR BELUGA';
@@ -87,6 +87,10 @@ window.renderReady = (async () => {
   cx.save(); cx.strokeStyle = CH.PAL.ink; cx.lineWidth = 1.1;
   [legB, legS].forEach(l => { cx.beginPath(); l.forEach((p, i) => i ? cx.lineTo(p[0], p[1]) : cx.moveTo(p[0], p[1])); cx.stroke(); });
   cx.restore();
+  // round 2: the Kenai end of the cable ties to the Soldotna station by a dashed land line
+  { const e = cab.xy[cab.xy.length - 1];
+    cx.save(); cx.strokeStyle = CH.PAL.ink; cx.globalAlpha = 0.8; cx.lineWidth = 1; cx.setLineDash([4, 4]);
+    cx.beginPath(); cx.moveTo(e[0], e[1]); cx.lineTo(stS[0], stS[1] - 8); cx.stroke(); cx.restore(); }
   [stB, stS].forEach(p => {
     cx.save(); cx.fillStyle = CH.PAL.deep; cx.fillRect(p[0] - 7, p[1] - 7, 14, 14);
     cx.strokeStyle = CH.PAL.magenta; cx.lineWidth = 2; cx.strokeRect(p[0] - 7, p[1] - 7, 14, 14);

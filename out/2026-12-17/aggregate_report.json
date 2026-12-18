@@ -3,7 +3,7 @@
   "render_report": "out/2026-12-17/render/render_report.json",
   "aggregates_file": "out/2026-12-17/aggregates.json",
   "detected": 6,
-  "declared": 0,
+  "declared": 6,
   "detections": [
     {
       "slide": 3,
@@ -62,9 +62,7 @@
   ],
   "not_rederived": [],
   "subsets": [],
-  "fails": [
-    "DECLARATION: 6 aggregate assertion(s) are printed on the slides but out/2026-12-17/aggregates.json does not exist. Every number a slide derives from claims has to be declared and re-derivable."
-  ],
+  "fails": [],
   "warns": [],
-  "verdict": "FAIL"
+  "verdict": "PASS"
 }

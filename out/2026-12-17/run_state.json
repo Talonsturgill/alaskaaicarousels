@@ -37,9 +37,21 @@
         "out/2026-12-17/render/machine_qa.json"
       ]
     },
-    "pixel_review": "pending",
-    "flow_review": "pending",
-    "assemble": "pending",
+    "pixel_review": {
+      "status": "done",
+      "note": "round 1 reviewed, all 9 revise; round 2 fixes applied, re-rendered, qa 0 fails; no round 2 critics: run_cost review-room AT CAP 11.1 percent"
+    },
+    "flow_review": {
+      "status": "skipped_at_cap",
+      "note": "run_cost review-room AT CAP; START rule 10 ships the best version"
+    },
+    "assemble": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-12-17/final/carousel.pdf",
+        "out/2026-12-17/final/contact_sheet.png"
+      ]
+    },
     "scoring": "pending",
     "ship": "pending",
     "upgrade": "pending",

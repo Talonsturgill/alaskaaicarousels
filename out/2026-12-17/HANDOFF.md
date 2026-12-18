@@ -309,3 +309,26 @@
 - Contacts declared and verified (contact_probe --verify): 01 two tips, 05 slip, 06 parallel rule, 08 card, 09 dividers (dL 6.6, under the 8.0 comfort band: warn).
 - Open warns for the critics: 02 busy art under three callouts/note; 03 top-loaded composition and note over art; 04 TYONEK over hachures; 06 coastline under the L3 label and note; 09 weak contact.
 - PDF title must come from copy.json document_title (assemble.py reads it; never type --title). Nothing in the slides says "out to bid". Reel under out/2026-12-17/reel/ untouched.
+
+## phase 8 steps 1 to 2 (pixel review, round 1): SPAWN 5 pixel-critics
+- run_cost phase 8 marked. assemble.py (no --title): out/2026-12-17/final/ carousel.pdf vector 5.45 MB, 9 pages, title from copy.json document_title, contact_sheet.png, thumbs/.
+- 1b: storyboard.md now ends with BUILD RECONCILIATION (11-row table from the phase 7 deviations: conic projection, mono 24 px, 01 tip targets x 120 / 670.6, 02 8 px a mile, 04 full-width headline, 05 slip 720x360, 06 labels, 07 wall sheet, 08 4 specs + scale y 640, 09 knurl 670.6 / points 960) and a GATE STATUS block (gate_status --sync). reconciled PASS.
+- Open gate rows for later steps: aggregate FAIL (no aggregates.json, step 6), plan_drift FAIL (storyboard claims index puts C43 on slide 08 and 4 more; fix in step 7), site_fresh FAIL (docs/ rebuild before ship), tonal_arc WARN (sheet spans only 3.3 L*, 87.2 to 90.6: hand to the flow critic; the declared dark 04 / bright 08 arc does not measure).
+- Briefs: out/2026-12-17/briefs/8-2-pixel-critic-{1..5}.md for slides 01-02, 03-04, 05-06, 07-08, 09; results out/2026-12-17/review/pixel-r1-{01-02,03-04,05-06,07-08,09}.json.
+- Next runner (8 step 3): match each result's slide numbers to its assignment (missing = unreviewed, resend), apply real defects, re-render changed slides only, qa.py, critic_brief after re-render, gate_status --sync again. Round 1 of the five-round cap used by this review.
+- Checkpoint saved (pixel_review_1b). Reel under out/2026-12-17/reel/ untouched.
+
+## phase 5 deck Reel room, first look: SPAWN 4 panel reviewers
+- Room round `room`, attempt 1, round_cap 1, panel = naive-viewer, critic-swipe, critic-craft, fact-checker (all four required: submit_debate refuses missing roles). Animatic sha 4cb64b24...2942 (room/animatic.json).
+- Briefs: out/2026-12-17/briefs/5-reel-room1-{naive-viewer,critic-swipe,critic-craft,fact-checker}-1.md; results out/2026-12-17/reel/review/room1-<role>.json.
+- Flags given to critics and fact-checker (naive viewer kept blind per its agent file): length 35.2 s > L3 35 s; "million" spoken 3.544 to 3.997 s, after H3's 3.0 s (plan.stake.words cut to "Alaska's energy authority needs").
+- run_cost review-room says AT CAP (10.4 percent). The room's first look still runs; director_room will release at the score per released_why. Start no round past this one.
+- Next runner: `director_room.py submit 2026-12-17 notes ROLE <result>` for each of the four, then brief room-moderator (only if any note) and director for `submit debate`, then video-judge.
+- Phase 8 slide files untouched.
+
+## phase 5 deck Reel room, notes submitted: SPAWN moderator + fact-checker (parallel), then director
+- `submit notes` accepted for all four (naive-viewer 12, critic-swipe 13, critic-craft 16, fact-checker 1). Room still round room, attempt 1, round_cap 1. AT CAP: this is the one panel look; judge scores once after the fix, then release.
+- f1 (respondents unsourced): Addendum 03 Answer 3 verbatim "The cable supplier / installer is responsible ..." exists only in reel/sign.json, not claims.json and no cached page. Fact-checker brief 5-reel-room1-fact-checker-2.md fetches File 10634, proposes C111 and rules on current words, and pre-signs the "firms" / ANSWER, RESPONDENT fallback -> reel/sign5.json.
+- Briefs: 5-reel-room1-room-moderator-1.md -> reel/review/room1-merged.json; 5-reel-room1-director-1.md (after both) -> reel/review/room1-debate.json.
+- Next runner: if sign5 current_words signed, append C111 to claims.json and reel/brief.json claims; `submit debate` with room1-debate.json; then brief a NEW build producer to apply accepted changes (make_plan.py, submit plan + animatic; revoice line 4 only on the fallback), then the video-judge once.
+- Phase 8 slide files untouched.

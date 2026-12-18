@@ -1,0 +1,104 @@
+{
+  "slide": 9,
+  "verdict": "revise",
+  "encoding_reads": "n/a, no field 11a on this dossier",
+  "transcription": [
+    "State capital money, federal loans, more",
+    "AEA bonds or a general obligation bond.",
+    "Which should carry CIPLink's",
+    "$142.3 million?",
+    "ALASKA.AI",
+    "BELUGA",
+    "TYONEK",
+    "NIKISKI",
+    "Cook Inlet",
+    "SCHEMATIC ROUTE, NOT AS SURVEYED",
+    "DOLLAR SCALE",
+    "alaskaaihq.com",
+    "61°08'N 151°05'W",
+    "09 / 09"
+  ],
+  "transcription_diffs": [],
+  "frame_causes": {
+    "b": {
+      "ok": false,
+      "object": "the chart window (plan chart, x 0-1080, y 600-1160); the closed brass dividers the plan names as largest are a 287 x 14 px sliver at x 671-958, y 1158-1172",
+      "where": "x 0-1080, y 600-1160 (chart); dividers x 671-958, y 1158-1172",
+      "why": "The CRAFT PLAN row makes the closed dividers the largest, best-modelled object. As rendered they are a hairline rod about 6 px thick. The hinge is a flat cream disc with a white dot and no brass shading, lit face, lee or environment reflection (tile r3c2, x 700-735, y 1150-1185). The 'two-part contact shadow' is a faint grey smear that reads as nothing at 432 px (qa dL 6.6). What actually dominates the frame is the flat chart window, whose largest areas (the white mid-channel and the eastern land buff) are flat fills."
+    },
+    "c": {
+      "ok": false,
+      "where": "y 1100-1240, x 600-1000 (dividers and phantom segment); Polaris at x 860, y 628",
+      "why": "4a promises the closed dividers lying along the phantom segment with a two-part contact shadow on the paper and the gold Polaris beside them. As rendered the dividers sit on the chart neatline at y 1160-1172, 12 to 27 px above the phantom bar (y 1184-1199), so they lie on the frame border, not on the segment. The contact shadow can't be read. The Polaris is about 530 px away at the top of the window, not beside them. The relief only lives at the far left and right edges, and x 600-1000, y 900-1100 is mostly flat buff with a few contour islets."
+    },
+    "d": {
+      "ok": false,
+      "where": "tile r3c2 x 930-960, y 1160-1178 (divider points); tile r3c1 x 165-245, y 1035-1080 (blue smear on land); tile r3c2 x 700-735, y 1150-1185 (hinge)",
+      "why": "At 100 percent the divider points render as a fan of three or four grey streaks that diverge from the tip, like ghosted or jittered samples, not a pair of steel points. A soft cyan blurred wash bleeds onto the land buff west of the southwest bay shoreline, an unregistered blur patch with no edge. The hinge disc is a flat fill with a hard white dot, so it reads as an unrendered placeholder, not PBR brass. The rest of the tiles are clean: type is crisp, the contours have no stair-stepping, and there is no banding in the paper."
+    }
+  },
+  "checklist_results": [
+    {"item": "one question only, no source note", "pass": true},
+    {"item": "closed dividers lie on the phantom segment, contact shadow visible", "pass": false},
+    {"item": "site fixture present, small, low contrast", "pass": true},
+    {"item": "bookend matches 01's viewport", "pass": true}
+  ],
+  "issues": [
+    {
+      "severity": "major",
+      "where": "closed dividers, x 671-958, y 1158-1172",
+      "problem": "The dividers lie on the chart's bottom neatline (y 1160) and not on the phantom segment (y 1184-1199). The knurl head overlaps the chart border and the read is 'an object on the frame line', not 'the instrument laid on the unfunded $142.3 million'. Item 8's mapping (span exactly the phantom segment) holds in x but fails in y, and the checklist item fails.",
+      "fix": "In the slide 09 akthree placement, move the divider axis from y 1168 to y 1191 (the phantom band centre) so the legs lie on the dashed bar with the band visible through the 2 degree leg opening. Keep knurl end x 670.6 and points x 960. Re-run contact_probe --verify against the paper plane of the margin, not the chart neatline."
+    },
+    {
+      "severity": "major",
+      "where": "divider scale and modelling, x 671-958",
+      "problem": "As the planned largest object the dividers are about 6 px thick and read as a single rod. The hinge is a flat cream disc (#EADBB0-like) with a white dot and has no brass material. At 432 px the instrument nearly vanishes (feed thumb: a 1 px line over the scale).",
+      "fix": "Raise the divider model scale about 2.5x in thickness (leg diameter about 14 px design, hinge disc about 56 px) while keeping the tip-to-knurl span at 289.4 px. Give the hinge the same brass PBR material preset as the legs (metalness 1, roughness about 0.3, env map on) with a lit upper-left face from az 315 and a lee lower-right. Replace the white dot with a recessed steel rivet. Re-render at native 2x device pixels."
+    },
+    {
+      "severity": "major",
+      "where": "contact shadow under the dividers, y 1172-1200",
+      "problem": "The two-part contact shadow (tight occlusion plus soft penumbra) is not readable at full size or at the thumb (qa dL 6.6, under 8.0).",
+      "fix": "Composite a tight occlusion line (opacity 0.55, blur 1.5 px, offset +2 px toward az 135) plus a soft cast (opacity 0.22, blur 10 px, offset 6 px toward az 135) onto the margin paper under the full leg length, so dL is 8.0 or more at 432 px."
+    },
+    {
+      "severity": "major",
+      "where": "divider points, x 930-960, y 1160-1178 (tile r3c2)",
+      "problem": "The points render as a fan of three or four diverging grey streaks, a ghosting or jitter artifact, not two steel points.",
+      "fix": "Disable the per-sample jitter or motion accumulation on the point meshes (or raise TAA samples so they converge). Render the two steel points as two closed cones meeting at the 2 degree opening, steel material roughness 0.25."
+    },
+    {
+      "severity": "major",
+      "where": "land west of the southwest bay, x 165-245, y 1035-1080 (tile r3c1)",
+      "problem": "A soft cyan blurred wash bleeds onto the land buff past the shoreline, an unregistered blur patch.",
+      "fix": "Clip the water tint layer to the coastline path (clip-path on the water group) or remove the feathered shoal blur in that cell so the land buff stays clean up to the ink coastline."
+    },
+    {
+      "severity": "major",
+      "where": "4a lower band, Polaris at x 860, y 628 vs dividers at y 1168",
+      "problem": "4a promises the gold Polaris beside the dividers in the bottom band. It sits about 530 px above at the top of the chart window, so the bottom band's promised pairing is absent and x 600-1000, y 900-1100 is mostly flat buff.",
+      "fix": "Either move the compass rose (120 px) to the lower-right land at about (930, 1060) so its gold Polaris sits beside the divider points, or amend 4a in the BUILD RECONCILIATION. Add the plan-oblique Lambert relief shading to the eastern Kenai lowland (x 620-1000, y 950-1140) so the band carries modelled tone and not flat buff."
+    },
+    {
+      "severity": "major",
+      "where": "NIKISKI label, x 520-600, y 1080; Kenai end of the cable at about (460, 1045)",
+      "problem": "Route honesty says no landfall town is printed, and aftercare says name nothing beyond 'near Beluga and Soldotna'. NIKISKI with its dot sits about 50 px from the cable's Kenai end, so it reads as the landfall.",
+      "fix": "Drop the NIKISKI toponym and dot from slide 09 (and from 01 if it is shared), or move the cable's Kenai end so no town label sits within 150 px of it. Re-run geo_check."
+    },
+    {
+      "severity": "polish",
+      "where": "ask block, y 100-375",
+      "problem": "The ask sets 4 lines at about 70 px with a ragged 'Which should carry CIPLink's' line and leaves y 380-540 empty. That area is inside the declared quiet zone, but the ask could sit lower or larger to tighten its relation to the wordmark.",
+      "fix": "Optional: lower the ask's top by about 60 px, or set it at 72 px, so the gap to ALASKA.AI at y 560 is about 120 px."
+    }
+  ],
+  "strengths": [
+    "The ask is set crisply in Instrument Serif and transcribes exactly from copy.json (U+0027 apostrophe, no dashes), legible at the 432 px thumb.",
+    "The dollar scale's federal ink, cased gold secured and dashed phantom segments are honest and read at the thumb. Gold is limited to the secured bar and the cased Polaris, within budget.",
+    "Contour engraving on the left and right relief is fine and clean at 100 percent, with no stair-stepping. The cable symbol is a crisp magenta wavy line drawn whole.",
+    "Fixtures are correct: alaskaaihq.com and 09 / 09 are low-contrast mono, and the gazetteer coordinate is centred.",
+    "The knurl end and points land exactly at x 670.6 and x 960 in x, so the data mapping in x is right. Keep it when moving in y."
+  ],
+  "score_0_10": 5.5
+}

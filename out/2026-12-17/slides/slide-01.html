@@ -18,7 +18,7 @@ h1{left:80px;top:92px;width:920px;font-family:"Instrument Serif",serif;font-weig
 <canvas id="art" width="2160" height="2700"></canvas>
 <h1 class="t" id="hl">$142.3 million<br>unfunded.</h1>
 <div class="t sub" id="sub">The December 15th capital list<br>carries no CIPLink line.</div>
-<div class="t note" style="right:80px;top:1118px">SCHEMATIC ROUTE, NOT AS SURVEYED</div>
+<div class="t note" style="right:80px;top:1046px">SCHEMATIC ROUTE, NOT AS SURVEYED</div>
 <div class="t legend">DOLLAR SCALE</div>
 <div id="labels"></div>
 <div class="fx" style="left:80px" data-decorative>alaskaaihq.com</div>
@@ -67,9 +67,8 @@ window.renderReady = (async () => {
   const lay = document.getElementById('labels');
   const pts = [
     CH.label(lay, V, D.gaz, 'Beluga', 'BELUGA', -112, -34),
-    CH.label(lay, V, D.gaz, 'Tyonek', 'TYONEK', -108, 4),
-    CH.label(lay, V, D.gaz, 'Nikiski', 'NIKISKI', 12, 2)
-  ];
+    CH.label(lay, V, D.gaz, 'Tyonek', 'TYONEK', -108, 4)
+  ];   // round 2: NIKISKI dropped, no landfall town is printed (route honesty)
   pts.forEach(p => CH.dot(cx, p.xy));
   const ci = V.proj([-150.99, 60.985]);
   CH.label(lay, V, D.gaz, 'Cook Inlet', 'Cook Inlet', 0, 0, 'water', { at: ci });
@@ -93,7 +92,7 @@ window.renderReady = (async () => {
     const renderer = new THREE.WebGLRenderer({ canvas: gl, antialias: true, alpha: true, preserveDrawingBuffer: true });
     renderer.setPixelRatio(2); renderer.setSize(1080, 1350, false);
     renderer.setClearColor(0x000000, 0);
-    renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
     renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(28, 1080 / 1350, 0.1, 200);
@@ -112,19 +111,19 @@ window.renderReady = (async () => {
     const steel = new THREE.MeshPhysicalMaterial({ color: 0xC9CDD2, metalness: 1, roughness: 0.22 });
     const L = 6.0, a = 4.5, h = Math.sqrt(L * L - a * a);
     const div = new THREE.Group();
-    const head = new THREE.Mesh(new THREE.CylinderGeometry(0.44, 0.44, 0.34, 64), brass);
+    const head = AKT.lathe([[0, -0.2], [0.5, -0.2], [0.56, -0.14], [0.56, 0.12], [0.5, 0.2], [0, 0.2]], brass, { segments: 72 });
     head.rotation.x = Math.PI / 2; head.position.set(0, h, 0); div.add(head);
-    const boss = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 0.42, 32), steel);
-    boss.rotation.x = Math.PI / 2; boss.position.set(0, h, 0); div.add(boss);
-    const knurl = AKT.lathe([[0, 0], [0.16, 0], [0.16, 0.08], [0.12, 0.12], [0.13, 0.62], [0.17, 0.7], [0.15, 0.8], [0.06, 0.86], [0, 0.86]], brass, { segments: 48 });
-    knurl.position.set(0, h + 0.36, 0); div.add(knurl);
+    const boss = AKT.lathe([[0, 0], [0.3, 0], [0.3, 0.05], [0.26, 0.12], [0.16, 0.19], [0, 0.22]], brass, { segments: 48 });
+    boss.rotation.x = Math.PI / 2; boss.position.set(0, h, 0.2); div.add(boss);
+    const knurl = AKT.lathe([[0, 0], [0.2, 0], [0.2, 0.06], [0.17, 0.1], [0.17, 0.3], [0.2, 0.34], [0.12, 0.4], [0, 0.4]], brass, { segments: 48 });
+    knurl.position.set(0, h + 0.2, 0); div.add(knurl);
     [-1, 1].forEach(sd => {
       const leg = new THREE.Group();
-      const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.07, L - 1.25, 40), brass);
+      const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.25, 0.11, L - 1.25, 12), brass);
       shaft.position.y = -0.35 - (L - 1.25) / 2; leg.add(shaft);
-      const collar = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.085, 0.16, 24), brass);
+      const collar = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.13, 0.18, 24), brass);
       collar.position.y = -(L - 0.83); leg.add(collar);
-      const point = new THREE.Mesh(new THREE.ConeGeometry(0.07, 0.9, 24), steel);
+      const point = new THREE.Mesh(new THREE.ConeGeometry(0.1, 0.9, 24), steel);
       point.rotation.x = Math.PI; point.position.y = -(L - 0.45); leg.add(point);
       leg.position.set(0, h, 0);
       leg.rotation.z = sd * Math.atan2(a, h);
@@ -138,7 +137,7 @@ window.renderReady = (async () => {
     // key from the upper left of the frame (az 315, el 50), soft sky fill
     const key = new THREE.DirectionalLight(0xfff4e2, 3.0);
     key.position.set(-3.2, 13.5, -3.2); key.castShadow = true;
-    key.shadow.mapSize.set(4096, 4096); key.shadow.bias = -0.0003; key.shadow.normalBias = 0.02;
+    key.shadow.mapSize.set(4096, 4096); key.shadow.radius = 7; key.shadow.blurSamples = 16; key.shadow.bias = -0.0003; key.shadow.normalBias = 0.02;
     Object.assign(key.shadow.camera, { left: -9, right: 9, top: 9, bottom: -9, near: 0.5, far: 40 });
     scene.add(key);
     scene.add(new THREE.HemisphereLight(0xf6f1e6, 0x9c8e74, 0.9));
@@ -164,7 +163,9 @@ window.renderReady = (async () => {
     const tx = TIP_A[0] - (c * pa.x - s * pa.y), ty = TIP_A[1] - (s * pa.x + c * pa.y);
     // a lit pool on the paper under each point, then the render over it
     [TIP_A, TIP_B].forEach(p => {
-      cx.save(); cx.translate(p[0] + 10, p[1] + 4); cx.scale(1, 0.5);
+      cx.save();
+      cx.beginPath(); cx.rect(0, 0, 1080, 1350); cx.rect(ds.x0 - 1, ds.y - 1, ds.x1 - ds.x0 + 2, ds.h + 2); cx.clip('evenodd');
+      cx.translate(p[0] + 10, p[1] + 4); cx.scale(1, 0.5);
       const g = cx.createRadialGradient(0, 0, 0, 0, 0, 70);
       g.addColorStop(0, 'rgba(255,252,242,0.55)'); g.addColorStop(1, 'rgba(255,252,242,0)');
       cx.fillStyle = g; cx.beginPath(); cx.arc(0, 0, 70, 0, Math.PI * 2); cx.fill(); cx.restore();

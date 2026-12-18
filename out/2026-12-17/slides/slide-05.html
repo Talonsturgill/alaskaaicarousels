@@ -53,7 +53,7 @@ window.renderReady = (async () => {
   const D = await CH.load(A);
   // viewport B again, muted 15 percent toward paper: the chart the correction is pasted onto
   const WIN = { x: 0, y: 450, w: 1080, h: 710 };
-  const V = CH.view(D.ak, [-151.22, 60.94], 9, [110, 840]);
+  const V = CH.fit(D.ak, CH.view(D.ak, [-151.22, 60.94], 11, [110, 840]), D.dem, WIN);   // round 2: 11 px a mile so the DEM reaches the right edge
   const G = CH.paint(cx, V, D.dem, Object.assign({ haze: () => 0.15 }, WIN));
   cx.save(); cx.beginPath(); cx.rect(WIN.x, WIN.y, WIN.w, WIN.h); cx.clip();
   CH.iso(cx, G, [-40, -20, -10], { color: CH.PAL.ink, width: 0.45, alpha: 0.22, dash: [4, 3] });
@@ -73,12 +73,13 @@ window.renderReady = (async () => {
   cx.lineWidth = 0.6; [WIN.y - 6, WIN.y + WIN.h + 6].forEach(y => { cx.beginPath(); cx.moveTo(0, y); cx.lineTo(1080, y); cx.stroke(); });
   cx.restore();
   const lay = document.getElementById('labels');
+  CH.locator(cx, D.dem, { x: 900, y: 470, w: 100, h: 98 }, V, WIN);   // round 2: continuity device 1 restored
 
   // the pasted slip: same frame as the DOM #slip (rotate -1.2 deg about its centre)
   const SX = 180, SY = 640, SW = 720, SH = 360, ROT = -1.2 * Math.PI / 180;
   const rs = AK.rng(CH.SEED + 5);
   const deckle = (t) => 3 * (Math.sin(t * 0.08 * 6.283 + 1.3) * 0.5 + Math.sin(t * 0.21 + 4.1) * 0.3 + (rs() - 0.5) * 0.4);
-  const CURL = 18;
+  const CURL = 32;   // round 2: the lift reads at the feed thumb
   const outline = [];
   for (let x = 0; x <= SW; x += 6) outline.push([x, deckle(x)]);
   for (let y = 0; y <= SH - CURL; y += 6) outline.push([SW + deckle(y + 900), y]);
@@ -93,7 +94,7 @@ window.renderReady = (async () => {
     cx.save(); cx.translate(1.5, 2); cx.filter = 'blur(1.5px)'; cx.fillStyle = 'rgba(30,22,10,0.42)'; path(); cx.fill(); cx.restore();
     // the lifted corner casts further than the pasted body
     cx.save(); cx.filter = 'blur(5px)'; cx.fillStyle = 'rgba(30,22,10,0.30)';
-    cx.beginPath(); cx.moveTo(SW - CURL - 30, SH + 2); cx.lineTo(SW + 8, SH + 10); cx.lineTo(SW + 2, SH - CURL - 30); cx.closePath(); cx.fill(); cx.restore();
+    cx.beginPath(); cx.moveTo(SW - CURL - 34, SH + 2); cx.lineTo(SW + 14, SH + 18); cx.lineTo(SW + 2, SH - CURL - 34); cx.closePath(); cx.fill(); cx.restore();
     cx.fillStyle = CH.PAL.deep; path(); cx.fill();
     // paper tooth: a seeded speckle, faint
     cx.save(); path(); cx.clip();
@@ -107,7 +108,7 @@ window.renderReady = (async () => {
     cx.strokeStyle = 'rgba(28,37,49,0.28)'; cx.lineWidth = 0.6; path(); cx.stroke();
     // the curl: the underside of the lifted corner, lit along its fold
     const g = cx.createLinearGradient(SW - CURL, SH - CURL, SW - CURL / 2, SH - CURL / 2);
-    g.addColorStop(0, '#E9E2D0'); g.addColorStop(1, '#FFFFFF');
+    g.addColorStop(0, '#D6CDB6'); g.addColorStop(1, '#FFFFFF');
     cx.fillStyle = g; cx.beginPath(); cx.moveTo(SW - CURL, SH); cx.lineTo(SW, SH - CURL); cx.lineTo(SW - CURL - 4, SH - CURL - 4); cx.closePath(); cx.fill();
     cx.strokeStyle = 'rgba(28,37,49,0.3)'; cx.lineWidth = 0.6; cx.stroke();
   });
@@ -159,6 +160,7 @@ window.renderReady = (async () => {
     });
   });
   const ds = CH.dollarScale(cx, CH.STD);
+  CH.rose(cx, 992, 1092, 42);   // round 2: the deck fixture with its gold Polaris
 
   window.__akAssert = [
     { what: "the cable, 35 statute miles at 9 px a mile", expect: CH.CABLE_MILES * V.ppm, actual: cab.lengthPx, tol: 4, unit: "px" },

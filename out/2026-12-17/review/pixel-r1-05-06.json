@@ -1,0 +1,162 @@
+[
+  {
+    "slide": 5,
+    "verdict": "revise",
+    "encoding_reads": "n/a",
+    "transcription": [
+      "December 15th. The governor's capital list carries two AEA lines.",
+      "Neither is CIPLink. AEA's own list of ways to close the shortfall starts with more state capital money.",
+      "FY2028 CAPITAL LIST",
+      "ALASKA ENERGY AUTHORITY",
+      "BULK FUEL UPGRADES",
+      "ROUND 19 RENEWABLE ENERGY PROJECT GRANTS",
+      "NO CIPLINK LINE",
+      "DOLLAR SCALE",
+      "alaskaaihq.com",
+      "61°08'N 151°05'W",
+      "05 / 09"
+    ],
+    "transcription_diffs": [],
+    "frame_causes": {
+      "b": {"ok": true, "object": "the pasted correction slip, about 720 x 360 at x 180 to 900, y 635 to 1010, rotated slightly", "where": "x 180 to 900, y 635 to 1010", "why": "Deckle edge reads at 100 percent (crops r2c1, r2c2, r3c1), faint paper tooth on the face, a soft down-right cast shadow along the bottom and right edges, and a small lifted corner with a highlight at bottom-right (r3c2, about x 880 to 905, y 970 to 995). It is the best-modelled thing on the frame. The lifted corner is small and close to invisible at 432 px (see issues)."},
+      "c": {"ok": true, "where": "y 900 to 1160", "why": "The band carries the slip's lower half with the cloud, its cast shadow, the lifted corner, the course tease, the shaded relief to the right and the shore and cable at left. The only weak patch is flat land buff at x 95 to 410, y 1005 to 1160 (crop r3c1), about 315 x 155 px with only faint tooth, noted as polish."},
+      "d": {"ok": false, "where": "x 930 to 1000, y 560 to 1160 (crops r2c2 and r3c2, right edge of the relief)", "why": "The DEM relief does not reach the right edge of the chart window. At its east edge the hillshade smears into horizontal streaks, the classic clamp-to-edge stretch of the last pixel column, and then fades through a blurred strip into blank paper. Beyond about x 990 the chart window is empty paper. It reads as a broken raster edge, not a chart, and it shows at the 432 px thumb as a blurred vertical strip."}
+    },
+    "checklist_results": [
+      {"item": "slip has visible lifted corner and contact shadow at 432 px", "pass": false},
+      {"item": "revision cloud rings only NO CIPLINK LINE", "pass": true},
+      {"item": "gold only on the two AEA lines", "pass": true},
+      {"item": "no dollar amount on the slip except none", "pass": true},
+      {"item": "course line tease at right", "pass": true}
+    ],
+    "issues": [
+      {
+        "severity": "major",
+        "where": "chart window right edge, x 930 to 1080, y 560 to 1160 (crops r2c2, r3c2)",
+        "problem": "The hillshade raster ends short of the window. Its last columns are stretched into horizontal smear streaks and then a soft fade to bare paper, so the right 90 px of the chart window carries no chart. This is cause d (a clamp or upscale seam) and also breaks the 'one chart sheet' continuity.",
+        "fix": "In the slide 05 chart call, widen the DEM sample bbox (or the akgeo view extent) by at least 15 percent east so the hillshade canvas covers x 0 to 1080 of the window, set the hillshade texture sampling so it never clamps (draw it only inside its real extent and clip the window to it), and remove the edge fade mask on the relief layer."
+      },
+      {
+        "severity": "major",
+        "where": "deck fixtures, upper-right margin and compass rose",
+        "problem": "Neither the gold Polaris on the compass rose (a fixture 'on every frame' in the deck header) nor the 120 x 96 locator inset (continuity device 1) appears anywhere on the frame. The build reconciliation does not record dropping either.",
+        "fix": "Restore CH.locator in the upper-right margin (x 880 to 1000, y 470 to 540 fits between the body and the window rule) and draw the compass rose with its cased gold Polaris in open relief, for example centred near (1000, 1090) clear of the slip shadow. Or, if the build dropped them deck-wide, record that in BUILD RECONCILIATION."
+      },
+      {
+        "severity": "polish",
+        "where": "slip lifted corner, about x 880 to 905, y 970 to 995",
+        "problem": "The curl is about 18 px and reads as a speck at 432 px. The checklist asks for it to be visible at thumb size.",
+        "fix": "Raise the curl to 30 to 34 px, darken its underside crease by 10 percent, and lengthen the ambient shadow under the corner to about 30 px so the lift reads at thumb size."
+      },
+      {
+        "severity": "polish",
+        "where": "x 95 to 410, y 1005 to 1160",
+        "problem": "A flat land-buff patch under the slip's lower-left with no relief or contour event.",
+        "fix": "Shift the chart re-centre 40 px west or lower the relief exaggeration threshold so the west-shore contours continue into this patch, or let the slip's ambient shadow fall farther down-left."
+      },
+      {
+        "severity": "polish",
+        "where": "DOLLAR SCALE tag, x 775 to 975, y 1225 to 1240",
+        "problem": "The legend tag sits below the bar's right end. The deck header puts it left of the bar.",
+        "fix": "If this is the deck-wide build placement, record it in BUILD RECONCILIATION. Otherwise move the tag to the left of x 120 on the bar's baseline."
+      }
+    ],
+    "strengths": [
+      "The slip's deckle edge, tooth and down-right cast shadow are real paper. Keep the rotation and the shadow direction.",
+      "The gold highlighter strips sit under lines 3 and 4 only, with ink on gold well over 4.5:1. They carry the takeaway at 432 px.",
+      "The hand-drawn sepia revision cloud rings only NO CIPLINK LINE, and the delta tag on its leader reads as a Notice to Mariners mark.",
+      "The quiet text field above the window is clean, and the headline and body read at thumb size.",
+      "The dollar scale geometry is exact: federal ends at x 540, secured at x 670.6, phantom at x 960."
+    ],
+    "score_0_10": 7.0
+  },
+  {
+    "slide": 6,
+    "verdict": "revise",
+    "encoding_reads": "n/a",
+    "transcription": [
+      "AEA says it won't wait for full funding.",
+      "It aims, if funding allows, to secure submarine cable factory capacity in 2027. Only firms found technically qualified get the later RFP.",
+      "SCHEMATIC ROUTE, NOT AS SURVEYED",
+      "WEST FORELAND",
+      "EAST FORELAND",
+      "KALGIN ISLAND",
+      "2027, FACTORY CAPACITY, AEA'S AIM",
+      "JUNE 2032, IN SERVICE, SCHEDULED",
+      "DECEMBER 22ND, 2 P.M., PREQUALIFICATION DUE",
+      "AROUND APRIL 2027, CABLE BID REQUEST EXPECTED",
+      "DECEMBER 17TH, ADDENDUM 04",
+      "DOLLAR SCALE",
+      "alaskaaihq.com",
+      "61°08'N 151°05'W",
+      "06 / 09"
+    ],
+    "transcription_diffs": [
+      {"expected": "Cook Inlet (italic water label, dossier item 11)", "rendered": "absent", "severity": "minor"}
+    ],
+    "frame_causes": {
+      "b": {"ok": false, "object": "the lower Cook Inlet water body, x 30 to 570, y 400 to 1160, in flat graded tint bands. The plan's largest object, the course plot, renders as a 2.2 px hairline.", "where": "x 30 to 570, y 400 to 1160; course line x 95 to 1080, y 610 to 1105", "why": "The planned object is an unmodelled stroke with symbols. The only modelled thing, the parallel rule with its contact shadow, is about 170 px off the course on dry land at x 830 to 1080, y 830 to 1020, and the right edge cuts it. So the largest object is neither the best modelled nor the plan's item."},
+      "c": {"ok": false, "where": "y 900 to 1160, Kalgin Island x 300 to 405, y 950 to 1110 and the parallel rule x 830 to 1080, y 830 to 1020", "why": "4a promised Kalgin Island's relief and a parallel rule lying ALONG the course. As rendered, Kalgin Island is a flat buff shape with no hillshade or contours (crop r3c1), and the rule lies parallel but off the course, over Kenai land. The fixes, water grading and west-shore relief are present."},
+      "d": {"ok": false, "where": "x 0 to 15, y 560 to 1110 (crops r2c1 left edge, r3c1 left edge); label collision x 820 to 850, y 955 to 985 (crop r3c2)", "why": "The west-edge hillshade shows the same horizontal clamp smear as slide 05, short streaks along the window's left edge. Separately, the parallel rule's upper-left corner runs over the comma of 'AROUND APRIL 2027,' and the right end of 'REQUEST', and the coastline runs through '22ND' in the 'DECEMBER 22ND, 2 P.M.,' label (crop r2c1, about x 215 to 250, y 825 to 850)."}
+    },
+    "checklist_results": [
+      {"item": "two filled fixes and three half circles, distinct at thumb", "pass": false},
+      {"item": "gold only on the December 22nd fix and the Polaris", "pass": false},
+      {"item": "every leader ends on its symbol", "pass": true},
+      {"item": "body ends above y 500", "pass": true},
+      {"item": "parallel rule casts a contact shadow", "pass": true}
+    ],
+    "issues": [
+      {
+        "severity": "major",
+        "where": "course line, x 95 to 1080, y 610 to 1105",
+        "problem": "The plotted 'course' crosses dry land. It runs from the west shore over the south tip of Kalgin Island and then across the Kenai lowlands east of East Foreland, leaving the right edge on land at about y 610. The dossier puts the exit at (1080, 760) into open water, and edge-tease row 06 says 'into open water'. A navigator's course over land is the one thing a chart reader will catch.",
+        "fix": "Re-route the course polyline so it stays in water: start near (120, 1080) and run up-inlet through the Kalgin Island channel west of East Foreland, keeping the land polygon clear by about 12 px (test with the coastline path), to exit the right edge over water. If the viewport has no water at the right edge, shift viewport E's centre about 0.08 degrees east so open inlet water reaches x 1080 between y 700 and 820. Re-space the five symbols in order along the new path."
+      },
+      {
+        "severity": "major",
+        "where": "parallel rule, x 830 to 1080, y 830 to 1020",
+        "problem": "The rule is the frame's only modelled object, but it lies about 170 px off the course over land, the right edge crops it, and its upper-left corner collides with the 'AROUND APRIL 2027,' label (the comma and the 'T' of REQUEST touch the rule's edge).",
+        "fix": "Lay the rule along the re-routed course, offset 26 to 34 px to one side, length about 520 px, fully inside the window (for example x 470 to 990), with its contact shadow (2 part, cast down-right). Move the April label to the opposite side of the course or below its symbol so it clears the rule by 16 px or more. Make the rule the acrylic #E9EEF0 at alpha 0.6 the dossier names, so the chart reads through it. That gives the frame a modelled, refracting largest object."
+      },
+      {
+        "severity": "major",
+        "where": "Kalgin Island, x 300 to 405, y 950 to 1110",
+        "problem": "4a promises Kalgin Island's relief. The island renders as a flat buff silhouette with no hillshade or contour.",
+        "fix": "Include Kalgin Island in the DEM hillshade mask (the relief layer appears clipped to the mainland polygon) and draw its 100 m contours, so the island carries lit face and lee like the west shore."
+      },
+      {
+        "severity": "major",
+        "where": "window left edge x 0 to 15, y 560 to 1110",
+        "problem": "The hillshade raster smears horizontally at the left edge (clamp streaks), the same seam as slide 05's right edge.",
+        "fix": "Extend the DEM sample extent past the window on both sides and clip, rather than letting the sampler clamp the edge column."
+      },
+      {
+        "severity": "major",
+        "where": "deck fixtures",
+        "problem": "No compass rose or gold Polaris and no locator inset, so checklist item 'gold only on the December 22nd fix and the Polaris' can't pass as written. The rule's brass grip (about x 1010 to 1030, y 1050 to 1060, a gold-brown fill) is a second gold-family mark.",
+        "fix": "Restore the compass rose with its cased gold Polaris (and CH.locator) per the deck header, or record their removal in BUILD RECONCILIATION. Recolour the rule's grip to fixture grey #8B8577 or an engraved ink tick so gold stays on the December 22nd fix."
+      },
+      {
+        "severity": "polish",
+        "where": "half circles at about (556, 958), (810, 858) and (1030, 744)",
+        "problem": "The dead-reckoning half circles are open semicircles about 14 px wide. At 432 px they read as faint bumps on the line and don't separate clearly from the two fixes.",
+        "fix": "Raise the symbol diameter to 22 px with a 2 px ink stroke and a paper fill, keeping the fix circles at 22 px with their dot, so the fix versus plan encoding survives the thumb."
+      },
+      {
+        "severity": "polish",
+        "where": "'DECEMBER 22ND, 2 P.M.,' label, x 120 to 445, y 815 to 860",
+        "problem": "The coastline and the west-shore relief edge run through '22ND' (the qa.py warn class). The paper halo holds legibility, but the line visibly crosses the glyphs.",
+        "fix": "Move the label 30 px right into open water (x 150 to 475) or widen the halo to 6 px with 0.9 paper alpha."
+      }
+    ],
+    "strengths": [
+      "The headline and the three-line body are clean in the quiet field and read at the 432 px thumb.",
+      "The gold-ringed December 22nd fix is the clear focal point near (356, 979), and its leader ends on the symbol.",
+      "The west-shore relief (crop r2c1) is the best mark-making in the deck so far: lit face and lee with fine contours.",
+      "The magenta cable stays whole beside the plot, and the graded water tints read as hydrography.",
+      "The symbol order along the course (Dec 17, Dec 22, April 2027, 2027, June 2032) matches the data mapping."
+    ],
+    "score_0_10": 6.0
+  }
+]

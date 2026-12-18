@@ -5,7 +5,7 @@
 html,body{width:1080px;height:1350px;overflow:hidden;background:#F4EFE3}
 canvas#art{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:0}
 .t{position:absolute;z-index:3;color:#1C2531}
-.ask{left:80px;top:96px;width:920px;font-family:"Instrument Serif",serif;font-weight:400;font-size:68px;line-height:1.06;letter-spacing:-0.01em}
+.ask{left:80px;top:140px;width:920px;font-family:"Instrument Serif",serif;font-weight:400;font-size:68px;line-height:1.06;letter-spacing:-0.01em}
 .wm{left:80px;top:540px;font-family:"JetBrains Mono",monospace;font-size:24px;letter-spacing:.2em;font-weight:600}
 .note{font-family:"JetBrains Mono",monospace;font-size:24px;letter-spacing:.04em;text-shadow:0 0 3px #FBF9F3,0 0 3px #FBF9F3,0 0 6px #FBF9F3}
 .legend{left:776px;top:1216px;font-family:"JetBrains Mono",monospace;font-size:24px;letter-spacing:.1em;color:#1C2531}
@@ -13,7 +13,7 @@ canvas#art{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:0}
 .water{position:absolute;z-index:3;font-family:"Instrument Serif",serif;font-style:italic;font-size:34px;letter-spacing:.06em;color:#1C2531;white-space:nowrap;text-shadow:0 0 3px #FBF9F3,0 0 6px #FBF9F3}
 .fx{position:absolute;z-index:3;top:1278px;font-family:"JetBrains Mono",monospace;font-size:18px;color:#8B8577;letter-spacing:.04em}
 </style></head>
-<body data-contacts='[{"what":"the closed dividers lying on the paper","shadow":[[802,1176,26,10]],"ground":[[802,1186,26,10]]}]' data-ink='[{"hex":"#FFC72C","means":"on paper and certain, the secured money and the Polaris","state":"present"},{"hex":"#A81F7D","means":"the schematic cable and chart symbols","state":"present"}]'
+<body data-contacts='[{"what":"the closed dividers lying on the paper, cast past the steel tip","shadow":[[962,1182,10,8]],"ground":[[988,1182,10,8]]}]' data-ink='[{"hex":"#FFC72C","means":"on paper and certain, the secured money and the Polaris","state":"present"},{"hex":"#A81F7D","means":"the schematic cable and chart symbols","state":"present"}]'
  data-scale='[{"what":"the dollar scale, $413 million over 840 px","axis":"x","unit":"million dollars","from":[120,0],"to":[960,413],"band":[1203,1211],"marks":[{"at":120,"means":"$0, the start of the budget"},{"at":540,"means":"$206.5 million, the end of the DOE GRIP award (C47)"},{"at":670.6,"means":"$270.7 million, the end of the $64.2 million secured, where the $142.3 million to be found begins (C48, C49)"},{"at":960,"means":"$413 million, the whole budget (C46)"}]}]'>
 <canvas id="art" width="2160" height="2700"></canvas>
 <div class="t ask" id="ask">State capital money, federal loans, more AEA bonds or a general obligation bond. Which should carry CIPLink's $142.3&nbsp;million?</div>
@@ -65,9 +65,8 @@ window.renderReady = (async () => {
   const lay = document.getElementById('labels');
   const pts = [
     CH.label(lay, V, D.gaz, 'Beluga', 'BELUGA', -112, -34),
-    CH.label(lay, V, D.gaz, 'Tyonek', 'TYONEK', -108, 4),
-    CH.label(lay, V, D.gaz, 'Nikiski', 'NIKISKI', 12, 2)
-  ];
+    CH.label(lay, V, D.gaz, 'Tyonek', 'TYONEK', -108, 4)
+  ];   // round 2: NIKISKI dropped, no landfall town is printed (route honesty)
   pts.forEach(p => CH.dot(cx, p.xy));
   const ci = V.proj([-150.99, 60.985]);
   CH.label(lay, V, D.gaz, 'Cook Inlet', 'Cook Inlet', 0, 0, 'water', { at: ci });
@@ -79,10 +78,10 @@ window.renderReady = (async () => {
 
   // gold after the grade: the dollar scale and the Polaris
   const ds = CH.dollarScale(cx, CH.STD);
-  CH.rose(cx, 862, 690, 50);
+  CH.rose(cx, 934, 1044, 50);   // round 2: the Polaris sits in the lower band, beside the dividers
 
   // ---- the brass dividers, closed and lying flat along the phantom $142.3 million: knurl end on $270.7 million, points on $413 million
-  const YA = ds.y - 16;                                       // the instrument's axis, laid on the paper just above the bar
+  const YA = ds.y - 3;                                        // round 2: the instrument lies on the phantom bar's top edge, the hatch still reads below it
   const END_K = [ds.xSec, YA], END_T = [ds.x1, YA];
   let endsDrawn = null;
   const THREE = await import(A + '/js/three.module.min.js');
@@ -92,7 +91,7 @@ window.renderReady = (async () => {
     const renderer = new THREE.WebGLRenderer({ canvas: gl, antialias: true, alpha: true, preserveDrawingBuffer: true });
     renderer.setPixelRatio(2); renderer.setSize(1080, 1350, false);
     renderer.setClearColor(0x000000, 0);
-    renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
     renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(28, 1080 / 1350, 0.1, 200);
@@ -108,21 +107,21 @@ window.renderReady = (async () => {
     const brass = new THREE.MeshPhysicalMaterial({ color: 0xB08D57, metalness: 1, roughness: 0.32, clearcoat: 0.2 });
     const steel = new THREE.MeshPhysicalMaterial({ color: 0xC9CDD2, metalness: 1, roughness: 0.22 });
     // the same instrument as the cover, closed: each leg 1 degree off the axis
-    const L = 6.0, a = L * Math.sin(Math.PI / 180), h = Math.sqrt(L * L - a * a);
+    const L = 6.0, a = L * Math.sin(2.5 * Math.PI / 180), h = Math.sqrt(L * L - a * a);
     const div = new THREE.Group();
-    const head = new THREE.Mesh(new THREE.CylinderGeometry(0.44, 0.44, 0.34, 64), brass);
+    const head = AKT.lathe([[0, -0.2], [0.38, -0.2], [0.42, -0.15], [0.42, 0.13], [0.37, 0.2], [0, 0.2]], new THREE.MeshPhysicalMaterial({ color: 0xA07C48, metalness: 1, roughness: 0.42, clearcoat: 0.2 }), { segments: 72 });
     head.rotation.x = Math.PI / 2; head.position.set(0, h, 0); div.add(head);
-    const boss = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 0.42, 32), steel);
-    boss.rotation.x = Math.PI / 2; boss.position.set(0, h, 0); div.add(boss);
-    const knurl = AKT.lathe([[0, 0], [0.16, 0], [0.16, 0.08], [0.12, 0.12], [0.13, 0.62], [0.17, 0.7], [0.15, 0.8], [0.06, 0.86], [0, 0.86]], brass, { segments: 48 });
+    const boss = AKT.lathe([[0, 0], [0.2, 0], [0.2, 0.04], [0.16, 0.1], [0.08, 0.14], [0, 0.15]], steel, { segments: 48 });
+    boss.rotation.x = Math.PI / 2; boss.position.set(0, h, 0.2); div.add(boss);
+    const knurl = AKT.lathe([[0, 0], [0.2, 0], [0.2, 0.08], [0.16, 0.12], [0.16, 0.5], [0.2, 0.56], [0.2, 0.74], [0.1, 0.86], [0, 0.86]], brass, { segments: 48 });
     knurl.position.set(0, h + 0.36, 0); div.add(knurl);
     [-1, 1].forEach(sd => {
       const leg = new THREE.Group();
-      const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.07, L - 1.25, 40), brass);
+      const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.23, 0.11, L - 1.25, 12), brass);
       shaft.position.y = -0.35 - (L - 1.25) / 2; leg.add(shaft);
-      const collar = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.085, 0.16, 24), brass);
+      const collar = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, 0.18, 24), brass);
       collar.position.y = -(L - 0.83); leg.add(collar);
-      const point = new THREE.Mesh(new THREE.ConeGeometry(0.07, 0.9, 24), steel);
+      const point = new THREE.Mesh(new THREE.ConeGeometry(0.12, 0.9, 32), steel);
       point.rotation.x = Math.PI; point.position.y = -(L - 0.45); leg.add(point);
       leg.position.set(0, h, 0);
       leg.rotation.z = sd * Math.atan2(a, h);
@@ -130,14 +129,14 @@ window.renderReady = (async () => {
     });
     // lay it down: the axis along world x (points toward +x), the legs side by side in the table plane
     div.rotation.set(Math.PI / 2, 0, Math.PI / 2);
-    div.position.set(h / 2, 0.17, 0);
+    div.position.set(h / 2, 0.45, 0);
     div.traverse(m => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
     scene.add(div);
     const catcher = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), new THREE.ShadowMaterial({ opacity: 0.30 }));
     catcher.rotation.x = -Math.PI / 2; catcher.receiveShadow = true; scene.add(catcher);
     const key = new THREE.DirectionalLight(0xfff4e2, 3.0);
     key.position.set(-3.2, 13.5, -3.2); key.castShadow = true;
-    key.shadow.mapSize.set(4096, 4096); key.shadow.bias = -0.0003; key.shadow.normalBias = 0.02;
+    key.shadow.mapSize.set(4096, 4096); key.shadow.radius = 6; key.shadow.blurSamples = 16; key.shadow.bias = -0.0003; key.shadow.normalBias = 0.02;
     Object.assign(key.shadow.camera, { left: -9, right: 9, top: 9, bottom: -9, near: 0.5, far: 40 });
     scene.add(key);
     scene.add(new THREE.HemisphereLight(0xf6f1e6, 0x9c8e74, 0.9));
@@ -160,6 +159,13 @@ window.renderReady = (async () => {
     const sc = Math.hypot(wx, wy) / Math.hypot(vx, vy), rot = Math.atan2(wy, wx) - Math.atan2(vy, vx);
     const c = sc * Math.cos(rot), s = sc * Math.sin(rot);
     const tx = END_K[0] - (c * pa.x - s * pa.y), ty = END_K[1] - (s * pa.x + c * pa.y);
+    // the two-part contact on the paper under the whole length: a tight occlusion line and a soft cast to the lower right
+    cx.save(); cx.lineCap = 'round';
+    cx.filter = 'blur(6px)'; cx.strokeStyle = 'rgba(28,30,34,0.30)'; cx.lineWidth = 16;
+    cx.beginPath(); cx.moveTo(END_K[0] + 8, YA + 8); cx.lineTo(END_T[0] + 4, YA + 6); cx.stroke();
+    cx.filter = 'blur(1.5px)'; cx.strokeStyle = 'rgba(28,30,34,0.62)'; cx.lineWidth = 5;
+    cx.beginPath(); cx.moveTo(END_K[0] + 4, YA + 6); cx.lineTo(END_T[0] - 2, YA + 3); cx.stroke();
+    cx.restore();
     const lay2 = document.createElement('canvas'); lay2.width = 2160; lay2.height = 2700;
     const lx = lay2.getContext('2d');
     lx.setTransform(2 * c, 2 * s, -2 * s, 2 * c, 2 * tx, 2 * ty);
@@ -167,9 +173,9 @@ window.renderReady = (async () => {
     lx.setTransform(2, 0, 0, 2, 0, 0);
     // keep the instrument and its cast clear of the scale's tick band
     lx.globalCompositeOperation = 'destination-out';
-    const fade = lx.createLinearGradient(0, ds.y + ds.h - 6, 0, ds.tickTop);
+    const fade = lx.createLinearGradient(0, ds.y + ds.h, 0, ds.tickTop);
     fade.addColorStop(0, 'rgba(0,0,0,0)'); fade.addColorStop(1, 'rgba(0,0,0,1)');
-    lx.fillStyle = fade; lx.fillRect(0, ds.y + ds.h - 6, 1080, 1350);
+    lx.fillStyle = fade; lx.fillRect(0, ds.y + ds.h, 1080, 1350);
     cx.save(); cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(lay2, 0, 0); cx.restore();
     endsDrawn = [[c * pa.x - s * pa.y + tx, s * pa.x + c * pa.y + ty], [c * pb.x - s * pb.y + tx, s * pb.x + c * pb.y + ty]];
     window.__dividers = { snap, scale: sc, rot };

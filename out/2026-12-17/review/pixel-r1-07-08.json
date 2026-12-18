@@ -1,0 +1,170 @@
+[
+  {
+    "slide": 7,
+    "verdict": "revise",
+    "encoding_reads": "n/a",
+    "transcription": [
+      "35 miles of cable under a tide",
+      "that runs 3 to 6 knots.",
+      "Knik Arm",
+      "ANCHORAGE",
+      "FIRE ISLAND",
+      "Turnagain Arm",
+      "KALGIN ISLAND",
+      "alaskaaihq.com",
+      "61°08'N 151°05'W",
+      "07 / 09"
+    ],
+    "transcription_diffs": [
+      {"expected": "label 'Kenai Peninsula' (dossier item 11)", "rendered": "absent; copy.json carries only the counter and fixture as labels for 07, so not a copy-lock fail", "severity": "minor"}
+    ],
+    "frame_causes": {
+      "b": {"ok": true, "object": "the pinned whole-DEM chart sheet (Chigmit foothills, Susitna flats, Kenai lowlands and mountains)", "where": "x 135 to 1035, y 360 to 1240", "why": "Hillshade from the DEM carries a clear lit face and lee at az 315 across both mountain blocks (tiles r2c1, r2c2, r3c2), the sheet casts a soft shadow onto the wall on its right and lower edges, and the brass pins are lit with their own cast. Modelled as the CRAFT PLAN row asks; the aerial haze is present but weak (see polish)."},
+      "c": {"ok": true, "where": "y 900 to 1350", "why": "4a declares the breather. The band carries Kalgin Island water with depth tints and streamlines, the Kenai lowlands and mountains hillshade, the compass rose with its gold Polaris, the Prince William Sound fjords and the card-corner tease; the wall strip below the sheet is about 115 px, under 150."},
+      "d": {"ok": false, "where": "tile r2c2 (x 540 to 1080, y 450 to 900): specks at about (890, 774) and (1006, 780); tile r2c2 Knik Arm head about (775 to 790, 518 to 528); tile r2c1/r3c1 west shore about (280 to 320, 848 to 858)", "why": "Two stray marks in r2c2: a one-pixel dot in the Kenai Mountains under the Turnagain label and a tiny open ring sitting on the sheet's right edge, which reads as a coastline or lake fragment leaking through the sheet clip. The pale water tint also spills past the inked coastline at the head of Knik Arm and on the west shore below the cable (a fill and stroke registration miss, a reserve edge). Hillshade itself is clean: no banding, no stair-stepping."}
+    },
+    "checklist_results": [
+      {"item": "line legible at thumb on open water (reconciled: on the wall above the sheet)", "pass": true},
+      {"item": "no streamline or label inside the type box", "pass": true},
+      {"item": "haze reads, far shore lighter", "pass": true},
+      {"item": "card corner tease at bottom-right", "pass": true}
+    ],
+    "issues": [
+      {
+        "severity": "major",
+        "where": "x 885 to 1010, y 770 to 785 (tile r2c2)",
+        "problem": "Stray marks: a lone dot at about (890, 774) and a small open ring at about (1006, 780) sitting on the sheet's right edge, outside the drawn chart content. They read as unclipped coastline or lake fragments or orphan label anchors.",
+        "fix": "Clip every chart layer (coast, lakes, label anchors) to the sheet's rotated rect path, not the viewport rect; drop polygons under 6 design px in extent (minArea filter in the coast/lake pass) and delete any label anchor dot whose label is not drawn."
+      },
+      {
+        "severity": "major",
+        "where": "Turnagain Arm label x 795 to 1010, y 730 to 760; FIRE ISLAND x 510 to 640, y 665 to 685; Knik Arm x 785 to 915, y 555 to 580",
+        "problem": "Labels overprint linework: the inked coastline of Turnagain Arm runs straight through 'gain A' of 'Turnagain Arm'; the D of 'FIRE ISLAND' butts into Fire Island's coastline; the K of 'Knik Arm' sits on the Knik Arm shore. On the deck's breather the map is the only art, and the collisions read as unfinished cartography.",
+        "fix": "Give every chart label a 3 px paper halo (paint-order stroke #F3E8C6 on land, #DDEDF3 on water, stroke-width 6 design px) and nudge positions: 'Turnagain Arm' down 28 px so it sits on land south of the arm, 'FIRE ISLAND' left 14 px, 'Knik Arm' right 10 px clear of the shore."
+      },
+      {
+        "severity": "polish",
+        "where": "Knik Arm head x 770 to 790, y 515 to 530; west shore x 280 to 320, y 845 to 860",
+        "problem": "Pale water-tint wedges extend beyond the inked coastline.",
+        "fix": "Clip the depth-tint fills to the same coast polygon used for the ink stroke (one clipPath shared by fill and stroke), or draw the tint first and the coast stroke 0.5 px wider."
+      },
+      {
+        "severity": "polish",
+        "where": "land south-east of the inlet, about x 700 to 900, y 900 to 1050",
+        "problem": "Dossier item 11 lists 'Kenai Peninsula'; it is not printed, so the reader cannot name the shore the cable lands on.",
+        "fix": "Add 'KENAI PENINSULA' in Bricolage caps toponym style 20 px tracking +8% at about (720, 960), clear of the cable and Kalgin labels."
+      },
+      {
+        "severity": "polish",
+        "where": "sheet top band x 140 to 1000, y 365 to 560",
+        "problem": "Aerial haze is faint: the far (top) relief is only slightly paler than the near Kenai relief, so the depth cue the CRAFT PLAN names barely registers at thumb.",
+        "fix": "Raise the haze lerp toward #F4EFE3 from 0..30% to 0..42% along the sheet's y, keeping the bottom 25% of the sheet at 0."
+      },
+      {
+        "severity": "polish",
+        "where": "card corner x 1045 to 1080, y 1095 to 1240",
+        "problem": "The tease card is a blank white rectangle with a double rule; it reads as a placeholder.",
+        "fix": "Print the first 40 px of slide 08's mono title rule and the start of the hairline under it inside the corner, and give the card the same two-part contact shadow it carries on 08."
+      }
+    ],
+    "strengths": [
+      "Headline in Instrument Serif reads instantly at the 432 px thumb and the takeaway lands in one glance",
+      "DEM hillshade relief is genuinely modelled, single light from the north-west, crisp at 100 percent",
+      "Pinned-sheet device with lit brass pins and a soft wall cast gives the breather a physical object",
+      "Gold budget held to the cased Polaris only; magenta only on the cable and the rose",
+      "Cable length reads as about 210 design px at 6 px a mile, honest to C59"
+    ],
+    "score_0_10": 7.3
+  },
+  {
+    "slide": 8,
+    "verdict": "revise",
+    "encoding_reads": "n/a",
+    "transcription": [
+      "Keep this. CIPLink's money and plan, per AEA.",
+      "CIPLINK CAPITAL STACK, ADDENDUM 03",
+      "Total budget",
+      "about $413 million",
+      "DOE GRIP award",
+      "$206.5 million",
+      "Non-federal share required",
+      "$206.5 million",
+      "Secured, state appropriations and AEA bonds",
+      "$64.2 million",
+      "Still to be found",
+      "$142.3 million",
+      "35-mile subsea cable, converter stations near Beluga and Soldotna",
+      "100 MW at start, designed for 200 MW",
+      "A separate 48-fiber armored optic cable",
+      "Three procurement packages, converter design proposals due January 28th, 2027",
+      "alaskaaihq.com",
+      "61°08'N 151°05'W",
+      "08 / 09"
+    ],
+    "transcription_diffs": [],
+    "frame_causes": {
+      "b": {"ok": false, "object": "the cartouche card", "where": "x 62 to 1012, y 205 to 1145", "why": "The card renders as a flat #FBF9F3 fill with a double rule. Paper tooth is barely perceptible at 100 percent (tiles r1c1, r2c1), the contact shadow is a faint soft halo on the right and bottom only (r3c1, r3c2) with no tight 2 px dark contact line, and the graded seam into the chart the CRAFT PLAN names is absent. It is not the best-modelled thing on the frame; the brass divider point is."},
+      "c": {"ok": false, "where": "y 1145 to 1222 (chart band under the card), x 0 to 1080", "why": "4a promised the card's contact shadow and graded seam, relief and water tints, and a brass divider point with its own cast. The divider point enters at about y 1180 to 1200 but casts no shadow on the chart (tile r3c2), the seam is missing, and the water tints at x 75 to 390 are soft smeared bands (see d)."},
+      "d": {"ok": false, "where": "tile r3c1 (x 0 to 540, y 900 to 1350): water band x 75 to 390, y 1147 to 1222", "why": "The muted water depth tints render as blurred vertical streaks with a faint pink smear at about x 240 to 265 (the muted magenta cable, blurred), next to crisp ink coastlines, which reads as an upscale or filter blur rather than chart tint. The rest of the frame is clean at 100 percent: type crisp, contours sharp, no banding."}
+    },
+    "checklist_results": [
+      {"item": "all five figures legible at thumb", "pass": true},
+      {"item": "48 fibre dots exactly (asserted by __akAssert; visually about 48 in five rows, not the 6 x 8 pack specified)", "pass": true},
+      {"item": "card contact shadow reads", "pass": false},
+      {"item": "gold only on row 4 marker, the secured segment and the Polaris", "pass": true},
+      {"item": "no figure without its claim", "pass": true}
+    ],
+    "issues": [
+      {
+        "severity": "major",
+        "where": "card edges x 62 to 1012, y 205 to 1145",
+        "problem": "Largest object is a flat plate: no tight contact line, faint ambient shadow, no graded seam, paper tooth near invisible. Checklist 'card contact shadow reads' fails at thumb.",
+        "fix": "Two-part shadow per the depth plan: tight layer offset (1, 2) blur 2 design px rgba(28,37,49,0.32), ambient offset (6, 10) blur 16 rgba(28,37,49,0.16), both cast to the south-east for the az 315 key; add a 1 px lit top and left edge #FFFFFF at 0.7 and a 10 px multiply gradient on the chart just outside the card (the graded seam); raise paper-tooth noise opacity from its current value to about 0.06."
+      },
+      {
+        "severity": "major",
+        "where": "brass divider point x 990 to 1080, y 1180 to 1200 (tile r3c2)",
+        "problem": "The divider point carries no cast shadow, so it floats over the chart; 4a promised 'its own cast'.",
+        "fix": "Add the point's cast: duplicate the leg path filled rgba(28,37,49,0.28), offset (+4, +6) design px, blur 3, clipped to the chart window, plus a 2 px contact dot under the steel tip at alpha 0.4."
+      },
+      {
+        "severity": "major",
+        "where": "water band x 75 to 390, y 1147 to 1222 (tile r3c1)",
+        "problem": "Depth tints are soft blurred streaks with a pink smear where the muted cable sits; they look upscaled next to the crisp coastline.",
+        "fix": "Draw the muted chart's depth-tint polygons as vector fills with their dashed boundary lines (as on 07) and apply the 30% mute as a flat paper overlay, not a blur filter; render the muted cable as its 2.5 px wavy magenta line at 30% opacity, unblurred."
+      },
+      {
+        "severity": "major",
+        "where": "hero dollar scale x 80 to 1000, y 632 to 675",
+        "problem": "The scale runs within about 8 design px of the card's inner double rule on both sides and breaks the card's text measure (rules and figures run x 104 to 975), so it crowds the frame and looks pasted across the border.",
+        "fix": "Keep the 460 / 143 / 317 proportions but set the scale on the text measure: x 104 to 975 (871 px, 2.109 px per $1 million): federal 104 to 539.5, secured to 674.9, phantom to 975; move the end ticks to match and note the new px-per-million in the reconciliation."
+      },
+      {
+        "severity": "polish",
+        "where": "row 2 label x 78 to 104, y 370; scale black segment",
+        "problem": "Gold has a key (row 4 marker) and the phantom has one (row 5 dashed rule) but the ink federal segment has none.",
+        "fix": "Add a 14 px solid #1C2531 square marker left of 'DOE GRIP award' at the same x as the row 4 gold marker."
+      },
+      {
+        "severity": "polish",
+        "where": "gold to phantom junction x 680 to 686, y 632 to 675",
+        "problem": "Double vertical line where the gold segment's ink casing meets the phantom outline's start.",
+        "fix": "Start the phantom outline path at the gold casing's outer edge (x + 1 px) and omit its left side stroke."
+      },
+      {
+        "severity": "polish",
+        "where": "fibre section about (900, 885), 120 px",
+        "problem": "Fibres sit in five rows rather than the specified 6 x 8 hex pack, and the armour reads as round beads rather than engraved hairlines.",
+        "fix": "Lay the 48 dots as 8 rows of 6 offset hex (keep __akAssert 48) and draw the armour ring as 36 radial hairlines 0.6 px ink over a #DCD3BD ring."
+      }
+    ],
+    "strengths": [
+      "Five figures in JetBrains Mono tabular, right-aligned on one edge, all legible at the 432 px thumb",
+      "Row 5's dash pattern rhymes with the phantom segment, so 'still to be found' is tied to the empty bar without a label",
+      "Gold budget exact: row 4 marker, secured segment and the Polaris, all cased in ink; row 5 figure stays ink",
+      "Headline holds one line in Instrument Serif with clean margins at x 80 to 1000",
+      "Rendered brass and steel divider point is the right continuity tease into 09"
+    ],
+    "score_0_10": 7.2
+  }
+]

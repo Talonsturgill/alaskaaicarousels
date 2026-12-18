@@ -67,13 +67,14 @@ window.renderReady = (async () => {
   const cil = CH.label(lay, V, D.gaz, 'Cook Inlet', 'Cook Inlet', 0, 0, 'water', { at: ci });
   // the flood arrows (feathered, up-inlet) and ebb arrows (plain, down-inlet), along the channel
   const up = Math.atan2(-0.60, 0.80);                 // the channel's own bearing on this projection
-  const flood = [[600, 640], [800, 860], [300, 900]], ebb = [[880, 640], [470, 770], [660, 1050]];
+  const flood = [[600, 640], [800, 860], [300, 900]], ebb = [[880, 640], [500, 735], [660, 1050]];
   const k1 = document.getElementById('k1'), k2 = document.getElementById('k2');
   k1.style.left = (flood[1][0] + 34) + 'px'; k1.style.top = (flood[1][1] + 6) + 'px';
-  k2.style.left = (ebb[1][0] - 160) + 'px'; k2.style.top = (ebb[1][1] + 14) + 'px';
+  k2.style.left = '310px'; k2.style.top = '784px';   // round 2: the box stays put, the ebb arrow moved up and right off it
   const pad = 14;
   const boxes = [k1, k2, cil.el, ty.el, document.getElementById('nt')].map(e => { const b = e.getBoundingClientRect(); return [b.left - pad, b.top - pad, b.width + 2 * pad, b.height + 2 * pad]; });
   flood.concat(ebb).forEach(p => boxes.push([p[0] - 44, p[1] - 30, 88, 60]));
+  boxes.push([806, 1012, 112, 126]);   // the rose's reserve
   const reserved = (x, y) => boxes.some(b => x > b[0] && x < b[0] + b[2] && y > b[1] && y < b[1] + b[3]);
 
   // ---- the streamline field: one stroke a line, trail 12 px a knot, speeds 3 to 6 knots
@@ -82,7 +83,7 @@ window.renderReady = (async () => {
   const field = (x, y) => {
     const e = 0.5, f = (a, b) => AK.fbm2(a * 0.004, b * 0.004, { octaves: 2 });
     const cxl = (f(x, y + e) - f(x, y - e)) / (2 * e), cyl = -(f(x + e, y) - f(x - e, y)) / (2 * e);
-    const vx = Math.cos(up) + 70 * cxl, vy = Math.sin(up) + 70 * cyl, n = Math.hypot(vx, vy) || 1;
+    const vx = Math.cos(up) + 16 * cxl, vy = Math.sin(up) + 16 * cyl, n = Math.hypot(vx, vy) || 1;   // round 2: the channel axis dominates, curl only perturbs
     return [vx / n, vy / n];
   };
   const trails = [];
@@ -91,6 +92,7 @@ window.renderReady = (async () => {
     tries++;
     const x0 = rnd() * 1080, y0 = WIN.y + rnd() * WIN.h;
     if (!wet(x0, y0) || reserved(x0, y0)) continue;
+    { const v0 = field(x0, y0); if (v0[0] * Math.cos(up) + v0[1] * Math.sin(up) < Math.cos(35 * Math.PI / 180)) continue; }
     const knots = 3 + 3 * rnd(), L = 12 * knots;
     const pts = [[x0, y0]];
     let x = x0, y = y0, s = 0;
@@ -119,7 +121,7 @@ window.renderReady = (async () => {
   const hatch = document.createElement('canvas'); hatch.width = 2160; hatch.height = 2700;
   const hx = hatch.getContext('2d'); hx.setTransform(2, 0, 0, 2, 0, 0);
   hx.strokeStyle = CH.PAL.magenta; hx.lineWidth = 0.8;
-  for (let k = -400; k < 700; k += 10) { hx.beginPath(); hx.moveTo(760 + k, WIN.y); hx.lineTo(760 + k + 260, WIN.y + 260); hx.stroke(); }
+  for (let k = -1200; k < 700; k += 10) { hx.beginPath(); hx.moveTo(760 + k, WIN.y); hx.lineTo(760 + k + 720, WIN.y + 720); hx.stroke(); }   // round 2: full-length strokes, no end seam
   hx.globalCompositeOperation = 'destination-in';
   const hg = hx.createRadialGradient(1120, WIN.y - 40, 0, 1120, WIN.y - 40, 260);
   hg.addColorStop(0, 'rgba(0,0,0,0.85)'); hg.addColorStop(0.55, 'rgba(0,0,0,0.35)'); hg.addColorStop(1, 'rgba(0,0,0,0)');
@@ -135,6 +137,7 @@ window.renderReady = (async () => {
     lift: [0.004, 0.004, 0.007], gain: [1.0, 0.998, 0.99], vignette: 0.05,
     grain: { amount: 0.03, size: 1, seed: CH.SEED + 3 }, dither: true });
   const ds = CH.dollarScale(cx, CH.STD);
+  CH.rose(cx, 862, 1082, 44);   // round 2: the deck fixture, on the Kenai shore beside the locator
 
   const lens = trails.map(t => t.pts.length * 2);
   window.__akAssert = [

@@ -171,7 +171,7 @@ const V140Film: React.FC<Props> = ({film, shot, frame}) => {
     const fMore = F('s1_more');
     const s1 = id === 's1';
     const spanK = s1 ? sp(fDiv - sec(0.3), 0.55) : 1;
-    const span = lerp(40, SX1 - SSEC, spanK);
+    const span = lerp(110, SX1 - SSEC, spanK);
     const needO = s1 ? k(fNeed, 0.18, EASE.decel) : 1;
     const needS = s1 ? lerp(1.25, 1, k(fNeed, 0.22, EASE.decel)) : 1;
     const aeaO = s1 ? k(fAea, 0.3) : 1;
@@ -503,8 +503,12 @@ const V140Film: React.FC<Props> = ({film, shot, frame}) => {
         </defs>
         {body}
         <rect x={0} y={1290} width={W} height={H - 1290} fill={PAPER} />
-        <line x1={60} y1={1300} x2={1020} y2={1300} stroke={INK} strokeOpacity={0.3} strokeWidth={1.5} />
-        <Compass rot={t * 2} />
+        {/* the chart sheet continues below the square window: the whole inlet, drifting under the table lamp */}
+        <defs><clipPath id="low"><rect x={0} y={1310} width={W} height={H - 1310} /></clipPath></defs>
+        <g clipPath="url(#low)">
+          <Chart v={{s: 1.0, cx: 500 + 100 * Math.sin(t * 0.45), cy: 600 + 40 * Math.cos(t * 0.33), X: 540, Y: 1615}} labels={false} cookO={1} />
+        </g>
+        <line x1={0} y1={1310} x2={W} y2={1310} stroke={INK} strokeWidth={2} />
         <Txt x={80} y={1278} t="alaskaaihq.com" size={22} fill={FIX} weight={400} />
         <rect x={0} y={0} width={W} height={H} fill="url(#lamp)" />
       </svg>

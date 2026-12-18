@@ -180,7 +180,7 @@ shot(4, "s10", 30.75, "medium", "wide", "hold", "No move, the payoff holds on th
      carry="The dollar scale and the cable strip are frame 0's; the loop returns to them",
      caption="its own bonds and state bonds")
 
-LENGTH = T['length_s']
+LENGTH = round(T['length_s'] + 1.3, 2)
 KEEP = '--keep-cuts' in sys.argv
 pp = B / 'scene_plan.json'
 old = json.loads(pp.read_text()) if pp.exists() else {}

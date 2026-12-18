@@ -1,0 +1,110 @@
+[
+  {
+    "slide": 3,
+    "verdict": "revise",
+    "encoding_reads": "n/a, the dossier has no field 11a",
+    "transcription": [
+      "The tide here runs 3 to 6 knots.",
+      "That's AEA's figure for the project area, with higher local peaks possible. AEA expects to release its marine survey data with the cable supply bid request around April 2027.",
+      "SCHEMATIC ROUTE, NOT AS SURVEYED",
+      "TYONEK",
+      "3 TO 6 KN",
+      "3 TO 6 KN",
+      "Cook Inlet",
+      "DOLLAR SCALE",
+      "alaskaaihq.com",
+      "61°08'N 151°05'W",
+      "03 / 09"
+    ],
+    "transcription_diffs": [
+      {"expected": "toponyms Tyonek, Nikiski, East Foreland, Cook Inlet (dossier item 11)", "rendered": "TYONEK and Cook Inlet only; NIKISKI and EAST FORELAND absent", "severity": "minor"}
+    ],
+    "frame_causes": {
+      "b": {"ok": false, "object": "the mid-crossing water body (graded tint bands with streamlines, x 0-1080, y 440-1160)", "where": "x 0-1080, y 440-1160; shores at x 0-640, y 440-690 and x 640-1080, y 700-1160", "why": "The tint bands and feathered arrows survived, but the CRAFT PLAN's 'lit relief shoreline' did not: both shores are flat #EADBB0 buff with thin contours and a pale halo, no Lambert lit face or lee anywhere (tiles r2c1 and r3c2). The water itself is three flat tint steps with dashed boundaries, not a graded depth."
+      },
+      "c": {"ok": false, "where": "x 640-1080, y 1000-1160 (Kenai shore, tile r3c2)", "why": "4a promised lit relief and the densest modelled tone on the frame in the bottom band. The lower-right 440 x 160 px is flat buff with sparse hairline contours and the locator box: no shading, no event. The water half of the band has streamlines and one ebb arrow, so the band is half modelled, half empty."
+      },
+      "d": {"ok": false, "where": "x 990-1080, y 450-580 (tile r2c2); streamlines across the channel throughout x 0-1080, y 440-1160 (tiles r2c1, r2c2, r3c1)", "why": "Read all six tiles. (1) At the top-right tease the magenta Susitna hatch meets a second blue-grey diagonal hatch along a hard diagonal seam at about x 995-1080, y 540-580. (2) Streamline marks run across the form: many trails are vertical or cross-channel, and there are closed eddy curls (x 270-300, y 640-700; x 20-40, y 1000-1020) in a field the dossier biases up-inlet, so at 100 percent the tide reads as random hair, not a current running along the channel. No banding, stair-stepping or upscale blur seen."
+      }
+    },
+    "checklist_results": [
+      {"item": "flood feathered, ebb plain, directions up and down the inlet", "pass": true},
+      {"item": "no streamline inside any label box or the text field", "pass": true},
+      {"item": "trails visibly vary in length within the 36 to 72 px band", "pass": true},
+      {"item": "cable whole and magenta", "pass": true},
+      {"item": "hatch tease at top-right", "pass": true}
+    ],
+    "issues": [
+      {"severity": "major", "where": "shores, x 0-640, y 440-690 and x 640-1080, y 700-1160", "problem": "No lit relief on either shore: flat buff fill with contours only. CRAFT PLAN and 4a both name a lit relief shoreline (akrelief plan-oblique, Lambert az 315 el 50) and it did not render. Cause b and cause c.", "fix": "In slide-03's chart build, run the same akrelief plan-oblique Lambert multiply over #EADBB0 used on 01 and 02 (sampleCubic, VE 1.6, light az 315 el 50) for every land polygon in viewport C, toned #F3E8C6 lit to #B89F6E lee, and confirm the lower-right Kenai land shows a readable lit/lee gradient. Ship a visible shoreline relief step (lit bank on the NW-facing shore, lee on the SE-facing)."},
+      {"severity": "major", "where": "streamline field, x 0-1080, y 440-1160", "problem": "Streamlines do not flow with the inlet: cross-channel and vertical trails and closed eddies dominate (tiles r2c1, r2c2, r3c1). At 432 px the field reads as grey hair texture, not a 3 to 6 knot tide running up and down the channel. Cause d (marks across the form).", "fix": "Increase the up-inlet bias in the flow field: add a constant channel-axis vector (bearing about 45 degrees on screen, along the inlet) with weight 0.75 to the curl term, lower fbm amplitude so curl only perturbs (weight 0.25), and reject seeds whose initial heading is more than 35 degrees off the channel axis. Fade streamline alpha 0.5 to 0.25 with distance from the shore so the deep-channel band carries the longest, straightest trails."},
+      {"severity": "major", "where": "top-right tease, x 990-1080, y 450-580", "problem": "Two hatch fills (magenta and a blue-grey diagonal) meet along a hard diagonal seam. The dossier promises one soft magenta Susitna hatch entering top-right.", "fix": "Draw the tease hatch as a single #A81F7D 0.8 px 45 degree, 10 px pitch layer with one radial alpha feather (60 px), and remove the second blue-grey hatch layer (or the tint mask that recolours it) so no seam is left."},
+      {"severity": "major", "where": "lower-right land, x 640-1080, y 1000-1160", "problem": "Eventless 440 x 160 px flat buff band outside any declared quiet zone (cause c).", "fix": "With relief added (above), also bring the Kenai-shore cable landfall context into the band: lit relief and the 100 m contours toned as on 02, and move the locator inset from x 945-1040, y 1035-1130 into the upper-right paper margin as the deck header specifies, so the band carries terrain, not a box."},
+      {"severity": "major", "where": "whole frame", "problem": "No compass rose and no gold Polaris. The deck header lists the gold Polaris on the compass rose as a fixture on every frame.", "fix": "Add the 120 px compass rose with the cased #FFC72C Polaris (drawn after AKPOST.grade) in the chart window clear of streamlines, e.g. centred at (960, 600), with a punched reserve so streamlines stop 12 px short of it."},
+      {"severity": "polish", "where": "upper-left arrow label, x 310-460, y 750-820", "problem": "The ebb arrow's head lands on the top edge of the '3 TO 6 KN' box, so the arrow reads as a leader into the label.", "fix": "Move that ebb arrow 30 px up and right (tail about (500, 735), head about (455, 770)) or shift the box 20 px down so 12 px clears between arrowhead and box."},
+      {"severity": "polish", "where": "toponyms", "problem": "Nikiski and East Foreland from dossier item 11 are not drawn.", "fix": "If they fall in viewport C, place both from the gazetteer via geo_check in Bricolage caps 22 px with punched reserves; if they fall outside, record the drop in BUILD RECONCILIATION."}
+    ],
+    "strengths": [
+      "Headline and body are clean, quiet and well set: Instrument Serif headline on one line, Bricolage body in four lines with a calm paper field.",
+      "Feathered flood and plain ebb arrows follow Chart No.1 and point the right ways.",
+      "The 3 TO 6 KN label boxes are punched cleanly out of the streamlines.",
+      "The dollar scale reads exactly as specified: 120 to 960, gold to x 670.6, phantom dashed, cased gold.",
+      "The cable is whole, uniform magenta, wavy and crisp."
+    ],
+    "score_0_10": 6.0
+  },
+  {
+    "slide": 4,
+    "verdict": "revise",
+    "encoding_reads": "n/a, the dossier has no field 11a",
+    "transcription": [
+      "Up-inlet, the Susitna zone shuts down",
+      "April 15th to November 15th.",
+      "AEA says the cable's own project area has no known exclusion window. So no known season blocks the work. The money is the open question.",
+      "SUSITNA EXCLUSION ZONE, NORTH OF THE PROJECT AREA",
+      "MOUNT SUSITNA",
+      "Susitna River",
+      "BELUGA",
+      "TYONEK",
+      "Cook Inlet",
+      "DOLLAR SCALE",
+      "alaskaaihq.com",
+      "61°08'N 151°05'W",
+      "04 / 09"
+    ],
+    "transcription_diffs": [],
+    "frame_causes": {
+      "b": {"ok": false, "object": "the Kenai and Susitna lowland land fill, a uniform hachure-fur field (x 420-1035, y 290-1160 minus water); the Mount Susitna massif itself is x 450-700, y 290-640", "where": "x 450-700, y 290-640 (massif); x 540-1000, y 900-1160 (lowland fur)", "why": "The largest rendered object is the land fill, covered edge to edge with randomly oriented hachure strokes that do not follow slope, so it is not the best-modelled thing on the frame. The massif the CRAFT PLAN names has a lee tone on its SE side but its hachures are low-contrast and sit on a blurred brown smudge, so it reads as a soft stain rather than a ranked hachure relief, and nowhere near the deck's darkest value the tonal arc promises."
+      },
+      "c": {"ok": false, "where": "x 540-960, y 900-1160 (tile r3c2)", "why": "4a promised lit relief on the lowland and modelled chart down the full window. The lower band of the window is a 420 x 260 px field of uniform directionless hachure noise with nothing in it; only the cable landfall at x 460-540 and the hachured edge at x 960-1030 carry an event."
+      },
+      "d": {"ok": false, "where": "x 420-1035, y 290-1160 land fill (tiles r1c2, r2c1, r2c2, r3c2); water x 420-800, y 800-1160 (tile r3c1)", "why": "Read all six tiles. Hachure strokes run in every direction across flat lowland instead of down the fall line, so the surface reads as scratch lay or fur, not relief. The water tints carry fine horizontal hairline striping (tile r3c1, x 420-560, y 900-1080), a stripe texture where a flat tint was meant. The massif's tone under the hachures is an upscaled-looking blur at 100 percent (tile r2c2, x 540-700, y 450-560)."
+      }
+    },
+    "checklist_results": [
+      {"item": "hatch feathered, no hard edge line", "pass": true},
+      {"item": "project area around the cable unhatched", "pass": true},
+      {"item": "Mount Susitna reads as relief at thumb", "pass": false},
+      {"item": "column text clear of the window by 20 px", "pass": true},
+      {"item": "slip corner tease at right", "pass": false}
+    ],
+    "issues": [
+      {"severity": "major", "where": "land fill, x 420-1035, y 290-1160", "problem": "akhachure is laying strokes over all land, including flat lowland, with random orientation (fur texture), instead of ranks along the fall line scaled by slope. Causes b, c and d.", "fix": "In slide-04's akhachure call, set a slope threshold (skip ranks where |grad h| is under the 30th percentile of the DEM in view), orient every stroke along -grad h, set length proportional to slope (2 to 9 px), keep rank spacing 6 px, and tone each stroke by Lambert az 315 el 50 between #F3E8C6 and #B89F6E. Lowland then shows plain buff with Lambert tone only, and the massif concentrates the marks."},
+      {"severity": "major", "where": "Mount Susitna massif, x 450-700, y 290-640", "problem": "The hero massif is too soft and light to be the darkest frame of the deck: lee tone barely reaches mid-buff, hachures are hairline and faint, and a blurred brown shade sits under them. At 432 px it is a smudge, not a mountain.", "fix": "Raise hachure stroke width to 1.1 px on the massif with alpha 0.85, push the lee tone to #B89F6E at full strength and a 12 percent darker ink core (#8C7450) in the steepest lee ranks, and drop the blurred shade layer (or render it at device pixel ratio 2, not upscaled). Consider zooming viewport D so the massif spans about 360 px of the window."},
+      {"severity": "major", "where": "right edge, y 1000", "problem": "The edge-tease slip corner that sets up slide 05 is missing (checklist item fails). The window also stops at x 1035 with a double neatline instead of running to x 1080 as the dossier sets it.", "fix": "Draw the deckle corner of the 05 correction slip (paper #FBF9F3 with a 2-part shadow) entering from the right edge at y 960-1040, about 60 px in, over the window; either run the window to the bleed at x 1080 or keep the 80 px right margin (window ending x 1000) to match the counter. 1035 matches neither."},
+      {"severity": "major", "where": "'Cook Inlet' label, x 665-800, y 855-890", "problem": "The italic 'Cook' sits across the shoreline stroke; the coast line runs through the label.", "fix": "Move the Cook Inlet label into open water, e.g. anchor at (720, 830) on the channel's white band, and punch its box out of the shoreline and tint layers with a 6 px halo."},
+      {"severity": "major", "where": "'Susitna River' label, x 690-890, y 590-625", "problem": "The hydrography label sits on plain land with no river drawn under it, so it names nothing on the chart.", "fix": "Draw the Susitna River channel from the gazetteer / hydrography geometry (blue 1.5 to 3 px, tapering) and set the italic label along it, or drop the label and record the drop in BUILD RECONCILIATION."},
+      {"severity": "major", "where": "hatched channel at the right edge, x 950-1030, y 510-740", "problem": "The magenta exclusion hatch runs up the narrow NE channel at the right edge, which by its position reads as Knik Arm. If it is Knik Arm the hatch claims more than C53's Susitna zone.", "fix": "Clip the hatch to the Susitna zone polygon from the source (or the documented approximation) and leave any Knik Arm water unhatched; geo_check the channel name before drawing."},
+      {"severity": "major", "where": "whole frame", "problem": "No compass rose and no gold Polaris; the deck header lists it as a fixture on every frame.", "fix": "Add the 120 px compass rose with the cased #FFC72C Polaris (after AKPOST.grade) in the window's open upper-left land, e.g. centred at (500, 1060) over the lowland, or in the text column at (240, 760)."},
+      {"severity": "polish", "where": "water tints, x 420-800, y 800-1160", "problem": "Fine horizontal hairline stripes over the water tints read as scan noise at 100 percent.", "fix": "Remove the horizontal stroke texture from the water layer (or set its alpha under 0.04); keep the grain tile only."},
+      {"severity": "polish", "where": "text column, x 80-400, y 590-1000", "problem": "410 px of empty paper between the body and the floating locator; the column looks unfinished, not composed.", "fix": "Move the locator to the upper-right margin as specified in the deck header and set the body 30 px lower, or anchor the locator directly under the body at y 620 so the column reads as one block."}
+    ],
+    "strengths": [
+      "The two-line full-width headline in Instrument Serif is strong and fits the 3-line rule.",
+      "The exclusion hatch feathers out over the channel and leaves the project area around the cable unhatched, so both halves of C53 are drawn.",
+      "The callout box with its leader is clean and legible at thumb.",
+      "The cable crosses whole from the Beluga shore to the Kenai side in uniform magenta.",
+      "The dollar scale geometry is identical to 03 and correct."
+    ],
+    "score_0_10": 5.5
+  }
+]

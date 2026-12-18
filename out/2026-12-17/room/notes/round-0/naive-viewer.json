@@ -1,0 +1,91 @@
+{
+ "agent": "naive-viewer",
+ "premortem": "I scrolled away at second 18.5 because the film had told me there is a $142.3 million hole and the governor didn't fill it, and then instead of saying what happens to anyone if the link isn't built it showed me a pink spiral between two brass brackets labeled SUBMARINE CABLE MANUFACTURING CAPACITY and said 'a cable plant slot in twenty twenty seven', which I didn't understand and which turned the story into a procurement notice for cable companies, not for me.",
+ "understood": "Alaska's energy authority is $142.3 million short on an undersea power cable across Cook Inlet that the governor's December 15th budget didn't fund, but it is going ahead anyway, asking cable suppliers and installers to sign up by December 22nd while it looks for state money, federal loans and bonds.",
+ "notes": [
+  {
+   "id": "n1",
+   "rubric": "P1",
+   "where": "0.0s",
+   "evidence": "f0000.png: before any voice, the frame shows a map strip, DOLLAR SCALE, a dark bar '$206.5 MILLION FEDERAL', a yellow block '$64.2 MILLION SECURED', an empty dashed box and a brass compass",
+   "note": "The first thing I saw was two dollar figures and an empty box with no subject. I didn't know whose money, for what, or what the empty box was. Nothing told me why to stay."
+  },
+  {
+   "id": "n2",
+   "rubric": "P2",
+   "where": "3.3s",
+   "evidence": "f0100.png: voice 'needs $142.3 million more'; screen adds 'AEA COST SHARE' bracket over the yellow and dashed blocks and a large '$142.3 MILLION'",
+   "note": "Three numbers in four seconds and none of them is the total. I couldn't tell if $142.3 million is a lot or a little of the project, and 'AEA' meant nothing to me; the voice says 'energy authority', the screen says 'AEA', and nothing connects the two."
+  },
+  {
+   "id": "n3",
+   "rubric": "P3",
+   "where": "6.0s",
+   "evidence": "f0180.png: a full map labeled Cook Inlet, ANCHORAGE and KENAI with the pink wavy line highlighted, and below the caption a second, separate map also labeled 'Cook Inlet' with the same pink line",
+   "note": "Two copies of the same map on screen at once, both saying Cook Inlet. I spent the moment working out which one I was meant to look at instead of what the link is. I never learned what the link does or who it powers."
+  },
+  {
+   "id": "n4",
+   "rubric": "P3",
+   "where": "0.0s to 35.2s",
+   "evidence": "every frame in the index (f0000 through f1055) carries the same Cook Inlet map with the pink line in the bottom third under the alaskaaihq.com line",
+   "note": "The bottom map never changes while the top changes every few seconds. After a while I stopped seeing it, and when the top also showed a map (f0180, f0625) it was confusing which was the story."
+  },
+  {
+   "id": "n5",
+   "rubric": "P2",
+   "where": "11.8s",
+   "evidence": "f0355.png: card 'FY2028 PROPOSED CAPITAL PROJECTS', 'ALASKA ENERGY AUTHORITY', two yellow lines 'BULK FUEL UPGRADES' and 'ROUND 19 RENEWABLE ENERGY GRANTS', then a scalloped stamp 'NO CIPLINK LINE'; voice 'none for the link'",
+   "note": "This was the clearest moment and I got it: the budget left it out. But 'CIPLINK' is a word I had never seen and nobody says it aloud; I guessed it meant the same 'link'."
+  },
+  {
+   "id": "n6",
+   "rubric": "P4",
+   "where": "14.8s",
+   "evidence": "f0445.png: dollar bar, 'PROCUREMENT' arrow line, a bar labeled 'AEA', a pencil, and a smaller map box; voice 'won't wait for the full sum'",
+   "note": "I didn't understand why not waiting is good or bad news. Is the authority being bold or reckless? The film didn't tell me how to feel about it."
+  },
+  {
+   "id": "n7",
+   "rubric": "P4",
+   "where": "18.5s",
+   "evidence": "f0555.png: 'AEA'S AIM' over a pink spiral between two brass brackets in a hatched band, label 'SUBMARINE CABLE MANUFACTURING CAPACITY'; voice 'lock in a cable plant slot in twenty twenty seven'",
+   "note": "I didn't know what a cable plant slot is or why 2027 is the year that counts. The spiral looked decorative. This is where I stopped caring."
+  },
+  {
+   "id": "n8",
+   "rubric": "P5",
+   "where": "20.8s",
+   "evidence": "f0625.png: map with two tilted tags 'ANSWER CABLE SUPPLIER' and 'ANSWER INSTALLER' placed on land, caption 'and installers must'",
+   "note": "The story turned to telling cable companies to file paperwork. I'm not a cable company, so I didn't see what this had to do with me."
+  },
+  {
+   "id": "n9",
+   "rubric": "P5",
+   "where": "25.7s",
+   "evidence": "f0770.png: timeline with a yellow dot 'DECEMBER 22ND', an inbox tray labeled 'AEA' with papers, text 'EXPRESSION OF INTEREST' and 'THEN A LIMITED RFP'; no caption, between voice lines",
+   "note": "Jargon on jargon: expression of interest, limited RFP, AEA. I couldn't read what the deadline meant for anyone outside the industry."
+  },
+  {
+   "id": "n10",
+   "rubric": "T5",
+   "where": "29.3s",
+   "evidence": "f0880.png: the dark federal bar runs off the left edge so its label reads 'LLION'; the 'ILLUSTRATION' tag sits on top of the dashed outline of the empty box",
+   "note": "The chart is cropped mid-word and the tag sits on the chart, which made it look like a mistake rather than a zoom."
+  },
+  {
+   "id": "n11",
+   "rubric": "P2",
+   "where": "30.7s to 33.9s",
+   "evidence": "voice 'more of its own bonds and state bonds'; f1055.png screen list reads 'AEA BONDING AUTHORITY' and 'GENERAL OBLIGATION BONDS'",
+   "note": "The voice and the screen say the same thing in different words, so I read one and heard another and wasn't sure they matched."
+  },
+  {
+   "id": "n12",
+   "rubric": "P6",
+   "where": "33.9s to 35.2s",
+   "evidence": "f1055.png: the final frame is the funding chart with the four-item OPTIONS INCLUDE list and the duplicate map below; voice ends on 'state bonds'",
+   "note": "It ended on a list of maybes. No landing and no reason to remember it; I didn't know if the link will get built or what happens if it doesn't."
+  }
+ ]
+}

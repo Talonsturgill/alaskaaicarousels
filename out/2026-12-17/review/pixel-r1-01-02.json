@@ -1,0 +1,112 @@
+[
+  {
+    "slide": 1,
+    "verdict": "revise",
+    "encoding_reads": "no, the claim only reads once the display line is read: at 432 px the phantom segment [670,1176,290,32] is a hairline #8A8D91 dash-dot on #F4EFE3 paper that breaks into a few pale flecks, while the near-white mid-channel of the inlet is the loudest value on the chart, so the empty third of the scale doesn't register against the whole cable (cause: value, then scale, since the trough is 16 px tall against a 1080 px chart)",
+    "transcription": [
+      "$142.3 million",
+      "unfunded.",
+      "The December 15th capital list",
+      "carries no CIPLink line.",
+      "BELUGA",
+      "TYONEK",
+      "NIKISKI",
+      "Cook Inlet",
+      "SCHEMATIC ROUTE, NOT AS SURVEYED",
+      "DOLLAR SCALE",
+      "alaskaaihq.com",
+      "61°08'N 151°05'W",
+      "01 / 09"
+    ],
+    "transcription_diffs": [
+      {"expected": "toponyms Kenai and Kalgin Island (dossier item 11)", "rendered": "absent from the chart window", "severity": "minor"}
+    ],
+    "frame_causes": {
+      "b": {"ok": false, "object": "the open brass dividers (hinge about x 380-430, y 1040-1085; legs to tips at x 120 and x 672, y 1210)", "where": "x 115-680, y 1035-1270", "why": "The plan item was only partly built. The legs are thin ochre cylinders, about 8 px, with a single soft highlight and no environment reflection, so they read as matte painted rod, not brass metalness 1. The hinge face carries a flat grey-white disc (x 398-423, y 1060-1078, tile r3c1) with no shading, and the ball-topped stem above it reads as a map pin. The thin-lens fall-off at the hinge (#99) is not visible. The cast shadow is one hard-edged flat grey polygon (x 140-670, y 1210-1265) that passes under the ink bar instead of crossing it. At about 380 px of leg it is also well short of the planned 520 px, so the most-modelled thing on the frame is outweighed by the chart."},
+      "c": {"ok": false, "where": "x 560-1000, y 880-1110", "why": "Field 4a promised Kenai lowland plan-oblique relief with Lambert shading. Tiles r2c2/r3c2 show this 440 x 230 region as flat #EADBB0 buff with a few unshaded contour loops and no tonal modelling at all. That is an eventless region well over 150 px, outside the reserved quiet zone (y 96-560). The band from y 1160 down (scale, dividers, shadow) does carry the event."},
+      "d": {"ok": false, "where": "x 165-240, y 1030-1080 (tile r3c1); x 120-190, y 1183-1201 (tile r3c1); x 140-670, y 1210-1265 (tiles r3c1/r3c2)", "why": "Read all six tiles. There are three artifacts. (1) A pale blue water-tint halo bleeds onto the land outside the west-shore bight, a reserve edge where the water mask's feather overruns the coastline. (2) A soft dark smear sits on the left end of the ink bar where the leg crosses it, so the bar fades grey-to-black instead of staying solid #1C2531. (3) The cast shadow is a straight-edged grey trapezoid with uniform density, a 2D polygon fill, not a soft penumbra. r1c2 also shows faint concentric vignette rings in the top-right paper (x 700-1080, y 0-300), which is mild banding."}
+    },
+    "checklist_results": [
+      {"item": "cable drawn whole, uniform magenta, no partition and no phantom on it", "pass": true},
+      {"item": "the phantom appears only on the dollar scale", "pass": true},
+      {"item": "divider points land on the scale's start and the gold-to-phantom junction (reconciled: x 120 and x 670.6)", "pass": true},
+      {"item": "contact shadow under both points reads at 432 px", "pass": true},
+      {"item": "quiet field std 1.2 or less, no chart ink within 24 px of type", "pass": true},
+      {"item": "gold only on the secured segment and the Polaris", "pass": true}
+    ],
+    "issues": [
+      {"severity": "major", "where": "dividers, x 115-680, y 1035-1270", "problem": "The masterful depth frame's instrument reads as a matte toy: flat grey hinge disc, no environment reflection on the legs, no visible thin-lens focus, pin-like stem, about 380 px of leg against a planned 520.", "fix": "In the akthree divider scene, load an RGBE/PMREM environment (or a RoomEnvironment) so MeshPhysicalMaterial brass metalness 1 roughness 0.32 actually reflects. Replace the hinge's flat disc with a lathe-turned boss (bevelled, same brass, clearcoat 0.3) and drop the ball stem, or shorten it to a knurled screw. Raise leg radius to 1.6x with a faceted taper. Enable the #99 thin-lens pass with focus on the tips, so the hinge softens by 1.5-2 px. Solve camera distance for a 520 px leg length, keeping the tips at x 120 and x 670.6."},
+      {"severity": "major", "where": "cast shadow, x 140-670, y 1210-1265", "problem": "The shadow is a hard-edged uniform grey polygon that runs under the ink bar instead of crossing it, which doesn't agree with a key at az 315 el 50.", "fix": "Render the shadow from the akthree shadow catcher only (PCFSoftShadowMap, shadow.radius 6, mapSize 2048) and composite it with multiply over the scale layer, so it darkens the bar and the gold where the legs cross. Delete the hand-drawn 2D trapezoid. Keep the two point contact blobs as the AO part."},
+      {"severity": "major", "where": "Kenai lowland, x 560-1000, y 880-1110", "problem": "4a's Lambert-shaded lowland is a flat buff fill with unshaded contour loops.", "fix": "Run akrelief Lambert multiply over the full land mask, not just the western hills. Raise vertical exaggeration for this window to about 3.0 so the lowland's low relief carries tone (lee to #B89F6E at 25 percent). Add 20 m intermediate contours at 0.4 px across the lowland."},
+      {"severity": "major", "where": "west-shore bight, x 165-240, y 1030-1080", "problem": "A blue water-tint halo bleeds over the land edge.", "fix": "Clip the water-tint feather to the coastline path (ctx.clip with the water polygon before the blur), or erode the feather mask 6 px before blurring."},
+      {"severity": "major", "where": "ink bar left end, x 120-190, y 1183-1201", "problem": "A dark soft smudge sits on the federal segment where the leg crosses, so the bar is no longer a solid fill.", "fix": "Draw the dollar scale after the divider alpha canvas's blurred edge, or set the divider canvas's DOF/blur pass to exclude the scale band. The leg should occlude the bar cleanly, with only the shadow-catcher multiply on it."},
+      {"severity": "major", "where": "phantom segment, x 670-960, y 1176-1208", "problem": "Wordless claim fails at 432 px: the phantom is a faint hairline and the empty third doesn't read.", "fix": "Raise the phantom outline to 2 px #8A8D91 and fill the interior with a 10 percent #8A8D91 diagonal pencil hatch (2 px pitch at 45 deg), or carve it as a debossed paper trough (inner shadow 1 px #B8B2A4 top, 1 px #FFFFFF bottom). Increase scale height from 16 px to 24 px so the trough reads beside the gold."},
+      {"severity": "polish", "where": "compass rose, centre about (862, 690)", "problem": "The rose's rings and ticks are drawn in chart magenta #A81F7D, but the palette reserves magenta for the cable and its symbols only.", "fix": "Recolour the rose rings and ticks to ink #1C2531 at 70 percent, or to #8B8577, and keep the gold Polaris as is."},
+      {"severity": "polish", "where": "SCHEMATIC ROUTE note at x 508-1000, y 1110-1140", "problem": "The right divider leg passes through the 'SC' of the note.", "fix": "Shift the note to x 560 (right-aligned to 1000) or move it to y 1085 so the leg clears it."},
+      {"severity": "polish", "where": "quiet field top-right, x 700-1080, y 0-300", "problem": "Faint concentric vignette rings are visible at 100 percent.", "fix": "Apply the IGN dither to the vignette gradient layer as well, or add 1/255 blue-noise before quantising."}
+    ],
+    "strengths": [
+      "Display type: Instrument Serif at 150 px with tight tracking is a confident, editorial cover. Keep the size and the two-line break.",
+      "Type lives entirely in the paper margin, and the quiet field is clean.",
+      "The gold is cased and drawn after the grade, so the secured segment pops on buff. The gold budget is respected.",
+      "The divider tips land exactly on $0 and the secured end, which is honest data-in-art.",
+      "The western hill relief with Lambert shading and 100 m contours is lovely engraved chart work.",
+      "Uniform whole magenta cable symbol, the right-edge flood-arrow tease and the locator inset all work."
+    ],
+    "score_0_10": 6.0
+  },
+  {
+    "slide": 2,
+    "verdict": "revise",
+    "encoding_reads": "n/a",
+    "transcription": [
+      "CIPLink's budget is about $413 million.",
+      "A $206.5 million DOE grant needs an equal match. AEA has",
+      "secured $64.2 million of it through state appropriations and",
+      "AEA bonds. The other $142.3 million is still to be found. Cable",
+      "suppliers' prequalification answers are due December 22nd.",
+      "$206.5 MILLION DOE GRIP AWARD",
+      "$64.2 MILLION SECURED",
+      "$142.3 MILLION TO BE FOUND",
+      "CONVERTER STATION",
+      "NEAR BELUGA",
+      "Cook Inlet",
+      "NIKISKI",
+      "SCHEMATIC ROUTE, NOT AS SURVEYED",
+      "KENAI",
+      "CONVERTER STATION",
+      "NEAR SOLDOTNA",
+      "alaskaaihq.com",
+      "61°08'N 151°05'W",
+      "02 / 09"
+    ],
+    "transcription_diffs": [
+      {"expected": "toponyms Beluga, Tyonek and Soldotna (dossier item 11)", "rendered": "Tyonek absent; Beluga and Soldotna appear only inside the station callouts", "severity": "minor"}
+    ],
+    "frame_causes": {
+      "b": {"ok": true, "object": "the upper inlet chart window, x 0-1080, y 760-1160", "where": "x 0-1080, y 760-1160", "why": "Plan-oblique relief with Lambert shading and dense 100 m contours reads clearly on both the west hills and the Kenai mountains (tiles r2c2, r3c2). Water tint bands step properly and the whole cable crosses them. It is the best-modelled thing on the frame."},
+      "c": {"ok": true, "where": "y 900-1160", "why": "The band 4a names renders as promised: shaded relief and contours on both shores, the whole magenta cable, both station symbols with leaders (tiles r3c1, r3c2). The paper strip from y 1165 to the footer is about 115 px, under the 150 px threshold."},
+      "d": {"ok": false, "where": "x 0-105, y 762-1158 (tiles r2c1 bottom, r3c1)", "why": "Read all six tiles. The relief raster stops about 75-100 px short of the chart window's left neatline. Bare paper shows from x 0 to about 75, then there's a blurred seam with horizontal streak marks (x 75-105) where the relief image's edge was smeared or upscaled. It reads as an unfilled window and a reserve edge, not as a chart sheet running to the neatline. Everything else is clean at 100 percent: sharp contours, crisp scale casing, crisp dimension arrowheads."}
+    },
+    "checklist_results": [
+      {"item": "three scale calls legible at thumb, none overlapping", "pass": true},
+      {"item": "cable whole, the money only on the scale", "pass": true},
+      {"item": "body ends above y 520", "pass": true},
+      {"item": "station callouts carry \"near\", no landfall town printed", "pass": true},
+      {"item": "right-edge flood arrow cut cleanly", "pass": true}
+    ],
+    "issues": [
+      {"severity": "major", "where": "chart window left edge, x 0-105, y 762-1158", "problem": "The relief raster doesn't reach the neatline: bare paper strip plus a blurred, horizontally streaked seam.", "fix": "Size the akrelief canvas and its DEM sample bounds to the full window (x 0 to 1080), with a 16 px overscan clipped by the window rect. If the DEM tile doesn't cover the western extent at 8 px a mile, extend the sample bbox west, or shift the view centre east so the DEM fills it. Remove any edge-feather or ctx.filter blur on the relief layer's border."},
+      {"severity": "polish", "where": "label cluster x 440-600, y 1030-1110", "problem": "The 'SURVEYED' end of the chart note, the NIKISKI dot and label, and the KENAI label stack within about 20 px of each other and read as one clump at thumb.", "fix": "Move the SCHEMATIC ROUTE note to the left in the west-water field (x 100, baseline 1140) or lift it to y 1000 on the west hills with its halo kept, so it clears NIKISKI and KENAI by 30 px or more."},
+      {"severity": "polish", "where": "Soldotna station, about (572, 1139)", "problem": "The cable reaches the Kenai shore near (470, 1015) and the Soldotna station sits about 150 px away with no link, so the 'converter stations at each end' read is weaker than the Beluga end, where the cable starts on its symbol.", "fix": "Add a 1 px ink dashed land-line (dash 4 4) from the cable's Kenai landfall to the Soldotna station symbol, or note it as overhead tie, so both ends visibly terminate on a station."}
+    ],
+    "strengths": [
+      "The hero dollar scale is excellent: 460 / 143 / 317 px measured (x 80, 540, 682, 999), dimension calls with clean 3:1 arrowheads, and the empty phantom with a paper interior reads instantly at 432 px. Do not touch it.",
+      "The headline and four-line body sit in a calm margin. The body ends around y 405, far above 520.",
+      "Relief and contour engraving on both shores is the best chart craft in the pair.",
+      "Gold is used once, on the secured segment, with ink casing. Magenta is on the cable and stations only.",
+      "The feed thumb yields the takeaway on its own: $413 million, a black half, a gold sliver, an empty third."
+    ],
+    "score_0_10": 7.2
+  }
+]

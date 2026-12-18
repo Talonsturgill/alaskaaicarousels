@@ -1,0 +1,14 @@
+# Brief: fact-checker, PHASE 5 deck Reel room, fix for your note f1 (run 2026-12-17, edition 2026-12-17)
+
+You are the `fact-checker` (/home/user/alaskaaicarousels/.claude/agents/fact-checker.md). Your room note f1 (/home/user/alaskaaicarousels/out/2026-12-17/reel/review/room1-fact-checker.json) flags line 4 "So cable suppliers and installers must turn in their answers by December 22nd to prequalify for the work." and the s7 answer cards CABLE SUPPLIER and INSTALLER as unsourced. The first signer (/home/user/alaskaaicarousels/out/2026-12-17/reel/sign.json, line 4 evidence and note f1) quoted Addendum 03, Answer 3: "The cable supplier / installer is responsible for determining the means and methods of landfall". That verbatim is not in claims.json. The run prefers your option (a), adding it with its source, over rewording.
+
+Do this:
+1. WebFetch once https://www.aideaaeaprocurement.org/Home/File/10634 (Addendum 03, RFI/PQ 27025; File 10636 is Addendum 04 if 10634 fails) and find that verbatim, plus any sentence that names who the prequalification or RFI is addressed to or who may respond.
+2. If the verbatim is on the page, write it as claim C111 in the claims.json schema (id, claim, value, verbatim, source_url, source_outlet, source_is_primary, date_of_source, fetched, confidence, needs_softening, notes), the way C54 is written (/home/user/alaskaaicarousels/out/2026-12-17/claims.json; read C44, C45, C54, C56 and the "killed" list there).
+3. Rule on the current words with C44, C45 and C111: line 4 as spoken, and the cards CABLE SUPPLIER and INSTALLER. Signed only if the source supports that the respondents are cable suppliers and installers. "cable makers" stays killed.
+4. Whatever you rule in 3, also sign the fallback so the director can choose without another look: line 4 as "So firms must turn in their answers by December 22nd to prequalify for the work." and cards reading ANSWER and RESPONDENT (or your exact supported replacement words, short enough for a card).
+
+Write exactly this JSON to /home/user/alaskaaicarousels/out/2026-12-17/reel/sign5.json:
+{"agent": "fact-checker", "edition": "2026-12-17", "fetched_url": "...", "verbatim_found": true|false, "claim": {C111 object, or null}, "current_words": {"verdict": "signed|not_signed", "line4_claims": ["C44","C45","C111"], "cards": ["CABLE SUPPLIER","INSTALLER"], "evidence": "quoted", "why": "..."}, "fallback": {"verdict": "signed|signed_with_edits", "line4": "...", "line4_claims": [...], "cards": ["...","..."], "evidence": "quoted"}}
+
+Fetch only that one page (two if the first fails). Write only that file; never edit claims.json, narration.json, the plan or anything else, never voice, render, submit, commit or publish, never spawn agents, and never touch out/2026-12-17/slides, render, final or review. Your final message is one line: the file path and your ruling on the current words.
