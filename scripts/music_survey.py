@@ -66,7 +66,8 @@ def seconds(text) -> float:
 
 def lanes_of(words: str) -> list[str]:
     w = words.lower().replace("_", " ")
-    out = [lane for lane, terms in LANES.items() if any(t.replace("_", " ") in w for t in terms)]
+    out = [lane for lane, terms in LANES.items()
+           if any(re.search(r"\b" + re.escape(t.replace("_", " ")) + r"\b", w) for t in terms)]
     # soul + trap tagged separately is soul trap too
     if "trap" in out and re.search(r"\bsoul\b", w) and "soul_trap" not in out:
         out.append("soul_trap")
@@ -77,7 +78,16 @@ def ccmixter() -> list[dict]:
     rows = []
     for tags in ("trap", "boom_bap", "soul,trap", "boombap", "soul_trap"):
         q = urllib.parse.urlencode({"tags": tags, "type": "all", "f": "json", "limit": 500, "sort": "rank"})
-        items = json.loads(get("https://ccmixter.org/api/query?" + q))
+        items = None
+        for base in ("https://ccmixter.org/api/query?", "http://ccmixter.org/api/query?",
+                     "https://ccmixter.org/api/query?dataview=default&"):
+            try:
+                items = json.loads(get(base + q))
+                break
+            except Exception as e:
+                print(f"::notice::ccmixter {tags} via {base}: {e}"[:300])
+        if items is None:
+            continue
         for it in items:
             files = it.get("files") or []
             dur = max([seconds(((f.get("file_format_info") or {}).get("ps"))) for f in files] or [0])
@@ -89,8 +99,10 @@ def ccmixter() -> list[dict]:
 
 
 def internet_archive() -> list[dict]:
-    q = ('mediatype:audio AND (subject:trap OR subject:"boom bap" OR subject:boombap OR subject:"soul trap" '
-         'OR title:trap OR title:"boom bap") AND licenseurl:*creativecommons.org*')
+    # Netlabel releases only: open uploads elsewhere carry chart records mislabelled CC0.
+    q = ('collection:netlabels AND (subject:trap OR subject:"boom bap" OR subject:boombap OR subject:"soul trap" '
+         'OR subject:"hip hop" OR subject:hiphop OR subject:"hip-hop" OR subject:beats OR subject:instrumental) '
+         'AND licenseurl:*creativecommons.org*')
     params = [("q", q), ("rows", "2000"), ("output", "json"), ("sort[]", "downloads desc")]
     params += [("fl[]", f) for f in ("identifier", "title", "creator", "licenseurl", "downloads", "subject")]
     data = json.loads(get("https://archive.org/advancedsearch.php?" + urllib.parse.urlencode(params)))
@@ -102,11 +114,19 @@ def internet_archive() -> list[dict]:
                      "page": "https://archive.org/details/" + d.get("identifier", ""),
                      "licence_url": d.get("licenseurl"), "seconds": None, "rank": d.get("downloads") or 0,
                      "words": " ".join(map(str, subj + [d.get("title") or ""])), "item": True})
+    print("archive: netlabel items read " + str(len(rows)), file=sys.stderr)
     return rows
 
 
 def macleod() -> list[dict]:
     pieces = json.loads(get("https://incompetech.com/music/royalty-free/pieces.json"))
+    genres = {}
+    for p in pieces:
+        genres[str(p.get("genre"))] = genres.get(str(p.get("genre")), 0) + 1
+    print("::notice::macleod genres " + json.dumps(sorted(genres.items(), key=lambda x: -x[1])[:40]))
+    hh = [p for p in pieces if re.search(r"hip|urban|rap|funk", str(p.get("genre")), re.I)]
+    print("::notice::macleod hip-hop/urban/funk pieces " + str(len(hh)) + ": " + "; ".join(
+        f"{p.get('title')} ({p.get('genre')}, {p.get('bpm')} bpm, {p.get('feel')})" for p in hh[:40])[:1800])
     rows = []
     for p in pieces:
         words = " ".join(str(p.get(k) or "") for k in ("genre", "feel", "title", "description"))
@@ -130,7 +150,10 @@ def fma() -> list[dict]:
                 break
             infos = re.findall(r"data-track-info='([^']+)'", text) or re.findall(r'data-track-info="([^"]+)"', text)
             if not infos:
-                print(f"fma: {genre} page {page}: no track info in {len(text)} bytes", file=sys.stderr)
+                snippet = re.sub(r"\s+", " ", text[:300])
+                attrs = sorted(set(re.findall(r"data-[a-z-]+", text)))[:30]
+                print(f"::notice::fma {genre} page {page}: no track info in {len(text)} bytes, data attrs "
+                      f"{attrs}, starts {snippet}"[:900])
                 break
             for raw in infos:
                 try:
