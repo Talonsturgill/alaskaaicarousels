@@ -400,3 +400,11 @@
 - Phase 11: branch claude/carousel-2026-12-17 (origin/main merged in, generated-page conflicts rebuilt; ledger/velocity.json = main's). runs/2026-12-17 copied, webp + og.jpg, PDF shrink declined (0 percent). Site built at --date 2026-12-18 (main's cron build date), site_fresh OK, seo 0 problems, parsers/scanner/docket dates PASS. topics/artwork/instincts (2) appended, FIELD_NOTES + TECHNIQUE_LIBRARY (revision cloud, dollar scale). gate_status --require 0 FAIL, --verify-pasted PASS after --sync. Commit 515559047 pushed, PR https://github.com/Talonsturgill/alaskaaicarousels/pull/708 (not draft). run_state ship done, checkpoint saved.
 - docket_alerts: dry run "No alerts due" (the real run was blocked together with prune in one call by the auto-mode classifier). prune_runs --days 30 --apply NOT run: classifier refused (deletes under runs/, a CLAUDE.md stop-and-ask item); dry run would free 0.97M in 1 run. Main session decides.
 - Next runner: phase 12 step 1 (retro + upgrade brief; merge at its foot). runs/2026-12-17/automation_retro.md is a copy from before phase 12; re-copy after the retro.
+
+## phase 12 (runner): DONE, PR #708 merged (8192a8e28)
+- Retro: out/2026-12-17/automation_retro.md Phase 12 section (copied to runs/). trend_check top offender Artwork craft (4/10, STALE) deferred to the weekly pass, reason stated. machine_due exit 1 (next pass 2026-12-22): no upgrade-engineer.
+- In-run fixes, commit upgrade(2026-12-17) 05835e920 + SHA follow-up 40576e337: VIDEO_PLAYBOOK A1 -16 narrated / -14 music-only, rules/video.md and PRODUCER_KIT loudness figures, video-judge.md exact RUBRIC and HARD ids, director_room --self-test guards both. 2 fix entries in ledger/upgrades.json. Model guard exit 0.
+- MACHINE_QUEUE: 11 new items, 2 repeats raised to 1. cost.json committed (cost(2026-12-17)): $206.08, review 11 percent OVER cap (video-judge $14.72 mostly).
+- CI all 16 checks green, ledger_guard PASS, merged. Spot URLs on main 200: slide-01.webp, carousel.pdf.
+- Local note: test_owner_rules 3 round-cap tests fail in this container only (review_now reads tonight's transcripts); pass with DIRECTOR_ROOM_REVIEW_CHECK=0 and in CI.
+- Owner: prune_runs --days 30 --apply NOT run (stop-and-ask, frees 0.97M). Next: phase 13 step 1 (Gmail draft).
