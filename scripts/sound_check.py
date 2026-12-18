@@ -11,9 +11,12 @@ reads integrated loudness and true peak from ffmpeg's ebur128 meter, and FAILS w
 - there is no sound at all
 - the music is not there from the start: the first second measures under -30 LUFS (skipped for
   the music-free Pinterest cut, --voice-only)
-- the finished file's integrated loudness is more than 1 LU off -14 LUFS, or its true peak is above
+- the finished file's integrated loudness is more than 1 LU off its target, or its true peak is above
   -1 dBTP (owner, December 18th, 2026: "I have to turn my phone down because it's just so fucking
-  loud"; the old band ran -16 to -12, so one video could sit 4 dB hotter than the next)
+  loud"; the old band ran -16 to -12, so one video could sit 4 dB hotter than the next). A narrated
+  video (a voice stem, a reel.json voice map or the voice-only cut) targets -16 LUFS, the level for
+  speech over music and the level the Texas Reels check holds, so both brands measure the same in the
+  feed. A video with no narration targets -14
 - any silence over 1.2 seconds (momentary loudness under -40 LUFS) before the final fade
 - the music bed in the pauses of the last 20 percent (before the final fade) sits more than 6 dB
   over the bed in the pauses of the first 80 percent, the "music only comes in at the end" mix
@@ -60,10 +63,12 @@ from pathlib import Path
 
 import numpy as np
 
-VERSION = 2   # December 18th, 2026: one loudness target, the voice over the music always measured
+VERSION = 3   # December 18th, 2026: narrated videos at -16 LUFS (v2 held every video at -14)
 RATE = 48000
-LUFS_TARGET = -14.0
-LUFS_LOW, LUFS_HIGH = LUFS_TARGET - 1.0, LUFS_TARGET + 1.0
+LUFS_TARGET = -14.0            # a video with no narration
+NARRATED_LUFS_TARGET = -16.0   # speech over music, both brands
+LUFS_BAND = 1.0
+LUFS_LOW, LUFS_HIGH = LUFS_TARGET - LUFS_BAND, LUFS_TARGET + LUFS_BAND
 MAX_TRUE_PEAK = -1.0
 START_SECONDS = 1.0
 START_MIN_LUFS = -30.0
@@ -328,15 +333,28 @@ def check(path: Path, voice: Path | None = None, narration: Path | None = None,
     k = kweight(mix)
     p = power(k)
     t, mom = momentary(p)
+    # Narrated or not decides the loudness target, so read the voice stem and voice map first.
+    facts = None
+    try:
+        facts = json.loads(Path(str(path) + ".reel.json").read_text())
+    except (OSError, ValueError):
+        pass
+    if not voice and Path(str(path) + STEM_SUFFIX).is_file():
+        voice = Path(str(path) + STEM_SUFFIX)
+    narrated = bool(voice) or voice_only or (isinstance(facts, dict) and bool(facts.get("voiced")))
+    target = NARRATED_LUFS_TARGET if narrated else LUFS_TARGET
+    low, high = target - LUFS_BAND, target + LUFS_BAND
+    m["narrated"], m["lufs_target"] = narrated, target
     # The loudest 3-second stretch (EBU short-term maximum). Recorded, not judged: it shows whether a
-    # mix at -14 integrated still has a hot passage that would feel louder than the feed.
+    # mix on its integrated target still has a hot passage that would feel louder than the feed.
     _, short = momentary(p, win=3.0)
     m["short_term_max_lufs"] = round(float(short.max()), 1)
     # Loudness and peak.
     i = meter["integrated_lufs"]
-    if i is None or not LUFS_LOW <= i <= LUFS_HIGH:
-        failures.append(f"integrated loudness {i} LUFS, want {LUFS_TARGET:.0f} (within {LUFS_LOW:.0f} to "
-                        f"{LUFS_HIGH:.0f}), so no video plays louder than the rest")
+    if i is None or not low <= i <= high:
+        failures.append(f"integrated loudness {i} LUFS, want {target:.0f} (within {low:.0f} to "
+                        f"{high:.0f}){' for a narrated video' if narrated else ''}, so no video plays "
+                        f"louder than the rest")
     tp = meter["true_peak_dbtp"]
     if tp is None or tp > MAX_TRUE_PEAK:
         failures.append(f"true peak {tp} dBTP, want {MAX_TRUE_PEAK:.0f} or lower")
@@ -364,13 +382,6 @@ def check(path: Path, voice: Path | None = None, narration: Path | None = None,
         failures.append(f"{longest:.1f}s of silence starting at {worst_at}s, the most allowed is {MAX_SILENCE}s")
     # Where the voice speaks.
     spans, source, stem = None, None, None
-    facts = None
-    try:
-        facts = json.loads(Path(str(path) + ".reel.json").read_text())
-    except (OSError, ValueError):
-        pass
-    if not voice and Path(str(path) + STEM_SUFFIX).is_file():
-        voice = Path(str(path) + STEM_SUFFIX)
     if (not voice and not voice_only and isinstance(facts, dict) and facts.get("voiced")):
         failures.append(f"no voice stem beside this narrated video ({path.name}{STEM_SUFFIX}), so the voice "
                         f"over the music can't be measured: render it again with scripts/deck_reel.py")
@@ -466,7 +477,7 @@ def check(path: Path, voice: Path | None = None, narration: Path | None = None,
                 failures.append(f"{words} narration words over {m['voiced_seconds']}s of voice is {wps:.1f} a second, "
                                 f"want {lo} to {hi}: lines are missing or cut")
     report.update(verdict="fail" if failures else "pass", failures=failures, measurements=m,
-                  thresholds={"lufs": [LUFS_LOW, LUFS_HIGH], "max_true_peak": MAX_TRUE_PEAK,
+                  thresholds={"lufs": [low, high], "max_true_peak": MAX_TRUE_PEAK,
                               "first_second_min_lufs": START_MIN_LUFS, "silence_lufs": SILENCE_LUFS,
                               "max_silence_seconds": MAX_SILENCE, "max_bed_jump_db": MAX_BED_JUMP,
                               "voice_over_music_db": list(VOICE_OVER_MUSIC),
@@ -531,7 +542,7 @@ def _parts(seconds=20.0, seed=3):
     return tt, music, voice, lines
 
 
-def _mix(t, music, voice, lines, under=18.0, music_gain_early=0.0, hole=None, lead=0.0, swell=5.0, level=-14.0):
+def _mix(t, music, voice, lines, under=18.0, music_gain_early=0.0, hole=None, lead=0.0, swell=5.0, level=-16.0):
     """Voice at -16, music `under` dB below it while it speaks and `swell` dB back up in pauses."""
     v = _to_lufs(voice, -16.0)
     speaking = np.zeros(len(t))
@@ -585,7 +596,7 @@ def self_test() -> int:
         r = check(d / "quiet.mp4")
         results.append((any("integrated loudness" in f for f in r["failures"]),
                         f"a mix at {r['measurements']['integrated_lufs']} LUFS fails"))
-        _wav(d / "hot.wav", np.clip(x * 10 ** (6 / 20), -1, 1))
+        _wav(d / "hot.wav", np.clip(x * 10 ** (8 / 20), -1, 1))
         _mux(d / "hot.wav", d / "hot.mp4", secs)
         r = check(d / "hot.mp4")
         results.append((any("true peak" in f for f in r["failures"]),
@@ -607,6 +618,19 @@ def self_test() -> int:
         results.append((any("integrated loudness" in f for f in r["failures"]),
                         f"a mix at {r['measurements']['integrated_lufs']} LUFS plays louder than the feed and fails "
                         f"(the old -16 to -12 band passed it)"))
+        make("at14", level=-14.0)
+        r = check(cases["at14"], voice=d / "at14_voice.wav")
+        results.append((any("for a narrated video" in f for f in r["failures"]) and r["measurements"]["lufs_target"] == -16,
+                        f"a narrated mix at the old -14 target ({r['measurements']['integrated_lufs']} LUFS) fails, "
+                        f"narrated videos sit at -16"))
+        r = check(cases["at14"])
+        results.append((r["measurements"]["lufs_target"] == -14 and not any("integrated loudness" in f for f in r["failures"]),
+                        f"a video with no narration keeps the -14 target ({r['measurements']['integrated_lufs']} LUFS)"))
+        r = check(cases["good"], voice=d / "good_voice.wav")
+        results.append((r["measurements"].get("short_term_max_lufs") is not None
+                        and r["measurements"]["short_term_max_lufs"] >= r["measurements"]["integrated_lufs"],
+                        f"the loudest 3 seconds are recorded ({r['measurements'].get('short_term_max_lufs')} LUFS short-term "
+                        f"over {r['measurements']['integrated_lufs']} integrated)"))
         make("swell", under=18.0, swell=14.0)
         r = check(cases["swell"], voice=d / "swell_voice.wav")
         results.append((any("between the lines" in f for f in r["failures"]),

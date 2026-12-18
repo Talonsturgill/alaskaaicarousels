@@ -238,8 +238,9 @@ work "that other people can't just easily go over to Claude and say, hey, do thi
    every Alaska `upload_video` MCP call. A staged URL clears only through the checked local render
    it came from, recorded with `python3 scripts/sound_check.py --staged URL VIDEO`.
 2. The sound check fails a video with no sound, music that is not there in the first second
-   (under -30 LUFS), a finished file more than 1 LU off -14 LUFS or a true peak over -1 dBTP (so no
-   post plays louder than the rest of the feed), any silence over 1.2 seconds before the final fade,
+   (under -30 LUFS), a finished file more than 1 LU off its target (-16 LUFS for a narrated video,
+   -14 with no narration) or a true peak over -1 dBTP (so no post plays louder than the rest of the
+   feed), any silence over 1.2 seconds before the final fade,
    a music bed more than 6 dB louder in the pauses of the last 20 percent than in the first 80
    (music that only comes in at the end), a voice that does not sit 15 to 24 dB over the music while
    it speaks, and music that comes back closer than 8 dB to the voice between the lines. The voice
@@ -605,8 +606,8 @@ python3 scripts/deck_reel.py --out <edition-scratch>/deck_reel.mp4 --copy runs/<
 
 Each slide is held long enough to read it (timed from its own words, 3.5 to 10 seconds, the cover
 3 to 5), shown still at 110 percent of the frame width with a gold progress bar above it, and
-swiped to the next. A Kevin MacLeod track under CC BY 4.0 from assets/reel/music/tracks.json plays
-under it at about -14 LUFS, and the last 3 seconds are an end card with the mark, the site and the
+swiped to the next. A Creative Commons track from assets/reel/music/tracks.json plays under the
+voice, the narrated mix at -16 LUFS, and the last 3 seconds are an end card with the mark, the site and the
 music credit the licence requires. The whole video stays under 88 seconds.
 It changes no artwork and no slide words. Owner, December 5th, 2026: rotate fresh tracks and
 never use the same track on two posts in a row. deck_reel.py picks through scripts/music_log.py,
