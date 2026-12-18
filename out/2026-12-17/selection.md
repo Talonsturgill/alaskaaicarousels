@@ -17,3 +17,26 @@ fnsb-ordinance-2026-42-hearing (8.0). Held back: it is an UPDATE of No.125 (Nove
 
 ## View call (EXPLOIT day)
 Energy and power stories earn the most follows (energy_data_centers 1.98x on follows), film is the best follow format, and number hooks win across platforms. Cover and caption open on $142.3 million, short Instagram, the Reel moving from frame 0 (the deck lane lost 78.8 percent of Instagram viewers by second 3).
+
+## Directors room synthesis (Phase 5 step 2, showrunner)
+
+Three treatments read: 1 cartographer "Drawn to the Dollar" (The Corrected Chart), 2 data-journalist "Swipe Through the Money" (ledger ingot in the silt), 3 systems-illustrator "The Bid Set" (cut-back cable specimen). Saved verbatim in out/2026-12-17/treatments/.
+
+Sharpest thesis: 2 (CIPLink is being bought before it is paid for), carried by 3's framing (a fully specified machine with one unfunded share) and 1's procurement-calendar turn. Most swipeable and most feasible visual: 1. A code-drawn chart of upper Cook Inlet from the committed Cook Inlet DEM (assets/geo/ak-cookinlet-dem.json) and gazetteer labels is local, honest about place (maps are code, geo_check) and breaks cleanly from three dark night decks. 2's ingot and 3's specimen are both inventions that hide the inlet; 3's akthree armored cable and two converter halls are the costliest build of the three.
+
+WINNER: treatment 1's chart sheet, with organs from 2 and 3.
+
+THE FALSE READING, decided. All three flagged it: laying the dollar split on the cable's own geography (1's partitioned cable, 3's specimen cut to the budget) tells a reader that a stretch of water or a part of the cable is the unfunded part. No claim says so. Ruling: the cable is drawn WHOLE on every frame, one uniform Chart No.1 magenta submarine-cable line, never partitioned and never phantomed. The money lives only on a separate DOLLAR SCALE printed in the chart's lower margin like a graphic scale, labelled in dollars and visibly not geographic (straight, horizontal, ticked in dollars, outside the water). Its last 34.5 percent is the phantom. The wordless claim becomes the honest one: the line is fully drawn and out to bid, the money to build it is not all found. The "LENGTH DRAWN TO DOLLARS" and "SEGMENT ORDER IS EDITORIAL" notes are cut because nothing needs patching. 1's cover punch ("the line that doesn't reach shore") is given up for this.
+
+Organs taken.
+- From 2: one dataset at one fixed scale (2.034 px per $1 million, the whole $413 million on 840 px), the plan-view money bar paying slide 02 at hero size, the empty-volume idea as the phantom segment's unfilled paper interior, and its rule that the Round 19 line prints no amount.
+- From 3: gold means "on paper and certain" (the secured $64.2 million, the two AEA lines that are on the list, the firm December 22nd fix, the Polaris); the sepia revision cloud ringing NO CIPLINK LINE on the correction slip; the 48-fiber cross-section as the keepable frame's micro-detail; its fact flag that claims say "HVDC cables" with no count, so no "pair" prints anywhere.
+- From 1 kept whole: Chart No.1 voice, the camera over one chart with a locator inset, fixes for dated documents and dead-reckoning marks for plans (firm against planned), the brass dividers on 01 and 09, the Susitna exclusion hatch, the paste-up correction slip.
+
+Cover. 1's cover A, 12 words: `$142.3 million unfunded.` / `The December 15th capital list carries no CIPLink line.` December 22nd moves to 02 and 06 (1's own reasoning). C61 prints as the dated list's content, never as a permanent absence.
+
+Light ground. brand.yaml allows a light deck once per 8 runs as a design_variance 5 move. ledger/artwork.json entries No.132 to No.139 (the last 8) are all dark grounds, and none since No.128 is light, so the allowance is open and this deck takes it: dials 5 / 3 / 4 (design_variance raised from the plan's 4 to 5 because the light ground is the dial-5 move).
+
+Cut from the treatments: 2's ten-frame panorama (03 to 05 risk "grey block, grey block"), 2's "about 31 percent" and "three of the four are the state's own" (derived, no claim), 3's converter halls and overhead towers (illustrative internals no claim supports), every landfall town name (no claim names one), the conference time (C57 notes), any CIPLink to data center or AI link (no claim, C43 to C61).
+
+Weekly social feedback: [] (no action this week), recorded in run_state.

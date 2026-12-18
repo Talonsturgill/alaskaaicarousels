@@ -188,3 +188,20 @@
 - post.json written (made_by art aadff3107cc72082a v1 fix producer, copy ae8451e80e03a1131; map from map.json; track vexento_spark); `velocity.py record` = recorded. Ledger now holds v3 and v1 for 2026-12-17.
 - Checkpoint tip b5159d764 already contains v1 post.json/publish.json/lands.json (v2's concurrent save); my save reported unchanged.
 - Open: v2 still to publish and record; X is at cap 10 in v1's window, so v2's X copy may come back deferred (not_before). Then Wrap: owed, log, commit ledger/velocity.json + story_guard.json on claude/velocity-2026-12-17, PR, merge.
+
+## phase 4.6 velocity v2 PUBLISHED + RECORDED; lane Wrap DONE (4.6 done)
+- `velocity_publish.py publish --edition 2026-12-17-velocity-2 --reserve carousel`: exit 0, sent 10, read back ok 10, X slot velocity_2 at 2026-12-18T23:15Z (no deferral). platform_coverage edition 10/10.
+- post.json written (made_by art a6160f22159808d62, copy a50969d59ad4b1ace; track mylar_man_sankalpa_trailhead; map build/map.json); `velocity.py record` = recorded. `owed`: 3 of 3, missing none. `log --outcome published` = logged.
+- Ledgers (velocity.json, story_guard.json) committed on claude/velocity-2026-12-17, PR #707 ready, checks green (ledgers, model-lock, offline-contract, guard), squash-merged to main as 5001157.
+- Lane files copied back to out/velocity/, worktree /home/user/velocity-worktree removed. run_state phases.velocity_lane = done; checkpoint saved.
+- Phase 14 lines: v1 governor data center legislation (film, X 2026-12-18T14:15Z); v2 AIDEA/AG review of Alaska Data Corporation (film, lands 2026-12-18T20:45Z to 2026-12-19T01:15Z); v3 FY2028 OIT budget (film, X 2026-12-19T04:30Z).
+- Note: the run checkout's own ledger/velocity.json predates PR #707; the deck branch should rebase or take main's copy before its Phase 11 commit.
+- Next: Phase 5 (Directors Room) for the CIPLink deck.
+
+## phase 5 step 1 (Directors Room): SPAWN 3 treatment-directors
+- Took main's ledger/velocity.json + ledger/story_guard.json (PR #707, 500115712) onto the run branch: commit daec9ed8c. run_cost phase 5 marked.
+- Weekly feedback: repo attached, read_social_feedback.py printed [] (no action); run_state.social_feedback recorded; archive writes runs/2026-12-17/social_feedback.json as [].
+- Lenses: cartographer, data-journalist, systems-illustrator (Dec 15th trio was cartographer, field-documentarian, historian-of-the-future). Briefs out/2026-12-17/briefs/5-1-treatment-director-{1,2,3}.md; main saves each reply verbatim to out/2026-12-17/treatments/{1-cartographer,2-data-journalist,3-systems-illustrator}.md.
+- Guardrail: no claim ties CIPLink to data centers or AI (C43 to C61); nothing may print that link. Alaska.AI relevance rests on selection.md only.
+- Deck Reel room OPENED: `director_room.py init 2026-12-17 --lane deck` -> out/2026-12-17/room, round brief. round_cap 1, because run_cost review-room says AT CAP (12.0 percent): the first judge score releases. No Reel producer brief yet: plan it from the storyboard thesis and claims after step 3 (next runner writes the script-stage velocity-producer brief, lane deck, folder out/2026-12-17/reel/).
+- Next runner: phase 5 step 2 (judge treatments, synthesize into selection.md), step 3 storyboard.md, step 4 dossier_check.py; then the deck Reel script brief.

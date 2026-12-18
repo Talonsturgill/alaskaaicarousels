@@ -11,7 +11,7 @@
   "docket": "done",
   "gas_watch": "done",
   "selection": "done",
-  "directors_room": "pending",
+  "directors_room": "done",
   "copy": "pending",
   "art_build": "pending",
   "pixel_review": "pending",
@@ -73,6 +73,26 @@
    "out/velocity/2026-12-17-velocity-3/post.json",
    "ledger/velocity.json + ledger/story_guard.json merged to main in PR #707 (5001157)",
    "velocity.py owed: 0 missing; velocity.py log: published"
+  ],
+  "directors_room": [
+   "out/2026-12-17/treatments/1-cartographer.md",
+   "out/2026-12-17/treatments/2-data-journalist.md",
+   "out/2026-12-17/treatments/3-systems-illustrator.md",
+   "out/2026-12-17/selection.md (Directors room synthesis)",
+   "out/2026-12-17/storyboard.md",
+   "dossier_check PASS 9 dossiers, 0 fails, 0 warns",
+   "deck Reel room open: out/2026-12-17/room (lane deck, round_cap 1); script brief out/2026-12-17/briefs/5-reel-script-velocity-producer-1.md"
   ]
+ },
+ "social_feedback": {
+  "status": "no_action",
+  "reader_output": [],
+  "archive": "write runs/2026-12-17/social_feedback.json as [] at the archive step"
+ },
+ "variance_dials": {
+  "design_variance": 5,
+  "visual_density": 3,
+  "type_temperature": 4,
+  "note": "light deck allowance taken (no light ground in No.132 to No.139) as the dial-5 move"
  }
 }
