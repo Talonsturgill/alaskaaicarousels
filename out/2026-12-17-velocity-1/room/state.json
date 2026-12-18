@@ -6,7 +6,7 @@
  "round": "passed",
  "attempt": 2,
  "debate_round": 0,
- "cut_round": 4,
+ "cut_round": 5,
  "suspicious": false,
  "plan_sha": "7949887045299a783c2830dd36233f133b347586a04d7e56322710c2f23f92de",
  "voice_sha": "9b3b83e2c8b2f802c35b47eb4c1d7151076e254e78359f9156d65112a4f38889",
@@ -51,9 +51,9 @@
    "total": 0,
    "hard_fails": [],
    "cut_round": 4,
-   "at": "2026-12-18T08:35:10Z",
+   "at": "2026-12-18T08:41:43Z",
    "released_at_cap": true,
-   "review_round": 4
+   "review_round": 5
   },
   "ca74b8546fcc59fce2f1eff7f775c8b8cee24a102b723efd0d6b5f399b476c0d": {
    "sha256": "ca74b8546fcc59fce2f1eff7f775c8b8cee24a102b723efd0d6b5f399b476c0d",
@@ -62,9 +62,9 @@
    "total": 0,
    "hard_fails": [],
    "cut_round": 4,
-   "at": "2026-12-18T08:35:10Z",
+   "at": "2026-12-18T08:41:43Z",
    "released_at_cap": true,
-   "review_round": 4,
+   "review_round": 5,
    "variant": "square",
    "film_sha256": "a41327aef47da00a6cbe3f8e680db2acc8791293ec21c783724b392574624fb6"
   }
@@ -162,9 +162,18 @@
    "total": 0,
    "hard": [],
    "review_round": 4
+  },
+  {
+   "at": "2026-12-18T08:41:43Z",
+   "round": "passed",
+   "event": "released at the round cap: review reached ten percent of the run's spend (owner, December 10th, 2026)",
+   "sha256": "a41327aef47da00a6cbe3f8e680db2acc8791293ec21c783724b392574624fb6",
+   "total": 0,
+   "hard": [],
+   "review_round": 5
   }
  ],
- "review_round": 4,
+ "review_round": 5,
  "cuts": [
   {
    "sha256": "db72a89504984c557de8ccdeb9facac3bb246697bb689703ddf5ec5b15998c95",
@@ -233,6 +242,24 @@
    "review_round": 4,
    "at": "2026-12-18T08:35:10Z",
    "fixes": 1
+  },
+  {
+   "sha256": "a41327aef47da00a6cbe3f8e680db2acc8791293ec21c783724b392574624fb6",
+   "video": "out/velocity/2026-12-17-velocity-1/reel.mp4",
+   "voice_only_sha256": null,
+   "voice_only": null,
+   "square_sha256": "ca74b8546fcc59fce2f1eff7f775c8b8cee24a102b723efd0d6b5f399b476c0d",
+   "square": "out/velocity/2026-12-17-velocity-1/reel_square.mp4",
+   "plan_sha": "7949887045299a783c2830dd36233f133b347586a04d7e56322710c2f23f92de",
+   "voice_sha": "9b3b83e2c8b2f802c35b47eb4c1d7151076e254e78359f9156d65112a4f38889",
+   "total": 82,
+   "hard_fails": [
+    "S2"
+   ],
+   "cut_round": 5,
+   "review_round": 5,
+   "at": "2026-12-18T08:41:43Z",
+   "fixes": 5
   }
  ],
  "panel": "judge",

@@ -1,6 +1,6 @@
 {
  "stage": "cut",
- "cut_round": 4,
+ "cut_round": 5,
  "video": "out/velocity/2026-12-17-velocity-1/reel.mp4",
  "sha256": "a41327aef47da00a6cbe3f8e680db2acc8791293ec21c783724b392574624fb6",
  "voice_only_sha256": null,
@@ -9,21 +9,48 @@
  "square": "out/velocity/2026-12-17-velocity-1/reel_square.mp4",
  "plan_sha": "7949887045299a783c2830dd36233f133b347586a04d7e56322710c2f23f92de",
  "voice_sha": "9b3b83e2c8b2f802c35b47eb4c1d7151076e254e78359f9156d65112a4f38889",
- "total": 0,
+ "total": 82,
  "bar": 85,
- "hard_fails": [],
+ "hard_fails": [
+  "S2"
+ ],
  "transcript_match": 0.968,
  "fixes": [
   {
-   "rule": "JUDGE",
-   "problem": "the video-judge has not scored this cut",
-   "route": "rerender",
-   "fix": "have video-judge score the cut from its contact sheet, sampled frames and transcript, then run cut again"
+   "rule": "S2",
+   "problem": "judge hard fail S2: Two AND THEN links in a row in the signed and voiced words, unchanged from cut 2. 'Yet he pointed to a proposed five hundred million dollar data center' contrasts with nothing in the DNR line before it. 'So he hopes public and industry voices converge' is not caused by the data center. The plan's BUT and THEREFORE labels are not borne out by the words.",
+   "route": "beats",
+   "fix": "rebreak the story (round 1): five to eight beats linked by BUT or THEREFORE, then re-voice and replan"
+  },
+  {
+   "rule": "hook_test",
+   "problem": "judge: no on Passes all four hook-test questions (Q2 still fails. The voice is unchanged, and 0.15 to 3.0s says 'December 15th, Alaska's governor fielded data centers'. That is a date and a press event, with no money, power, land or jobs stake in the words or the picture (judge2/stills f0000.png, f0060.png, f0090.png). Q1, Q3 and Q4 pass: frame 0 (f0000.png) shows the governor at the lectern before the columned house with the press, and the DATA CENTERS? card is in his hand at 3.0s (f0090.png).)",
+   "route": "plan",
+   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
+  },
+  {
+   "rule": "links_but_therefore",
+   "problem": "judge: no on Every link BUT or THEREFORE (The signed words are unchanged. b4 to b5: l5 at 23.29s 'Yet he pointed to a proposed five hundred million dollar data center' contrasts with nothing in l4, the DNR line. b5 to b6: l6 at 28.97s 'So he hopes public and industry voices converge' does not follow from the North Slope data center. These are AND THEN links with BUT and THEREFORE labels on them.)",
+   "route": "beats",
+   "fix": "rebreak the story (round 1): five to eight beats linked by BUT or THEREFORE, then re-voice and replan"
+  },
+  {
+   "rule": "stake_line",
+   "problem": "judge: no on Stake line present (No line says who gains or loses. The plan's stake.words is 'data' (s2, 2.61s). l1 to l6 report what he was asked and what he said, and they name no cost, bill, place or group of Alaskans affected.)",
+   "route": "beats",
+   "fix": "rebreak the story (round 1): five to eight beats linked by BUT or THEREFORE, then re-voice and replan"
+  },
+  {
+   "rule": "length_l3",
+   "problem": "judge: no on Length within L3 (The cut runs 35.83s (checks seconds 35.84), over L3's 20 to 35s and the velocity maximum of 35s.)",
+   "route": "plan",
+   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
   }
  ],
  "pass": false,
- "review_round": 4,
- "at": "2026-12-18T08:35:10Z",
+ "review_round": 5,
+ "at": "2026-12-18T08:41:43Z",
+ "released_why": "review reached ten percent of the run's spend (owner, December 10th, 2026)",
  "released_at_cap": true,
  "released": {
   "video": "out/velocity/2026-12-17-velocity-1/reel.mp4",
