@@ -1,0 +1,38 @@
+{"agent": "fact-checker",
+ "edition": "2026-12-17-velocity-3",
+ "cut": 2,
+ "verdict": "signed_with_edits",
+ "lines": [
+  {"n": 1, "claims": ["C06", "C07", "C13", "C12"], "ok": true,
+   "evidence": "Licensing, Infrastructure & Servers (3414) ... Totals 45,958.1 | FY2027 Enrolled Enrolled 45,667.0 | FY2028 Salary Adjustments: $260.1 ... Alaska Care contribution ... $31.0",
+   "fix": null,
+   "remark": "Holds because of the word 'new'. 45,958.1 minus 45,667.0 is 291.1, exactly 260.1 salary plus 31.0 AlaskaCare (C07 and C13), and the Adjusted Base to Governor section is empty (C12), so this line's increase has no AI money. That covers only the increase on this one component. The line must not turn into 'no AI in the $46 million' or 'no AI in the budget', because the base and other departments are unknown. 'Nearly' is accurate for 45,958.1 thousand. 'Servers' shortens the component name Licensing, Infrastructure & Servers. That's not false, and copy.json's 'servers and licenses' covers the full name on screen."},
+  {"n": 2, "claims": ["C13", "C14", "C18"], "ok": true,
+   "evidence": "FY2028 Salary Adjustments: $260.1 ... Adjust the State's Alaska Care contribution from $2,160 to $2,332 per member per month: $31.0",
+   "fix": null,
+   "remark": "'On that line' means the Licensing, Infrastructure & Servers component. Its whole 291.1 increase is the salary and AlaskaCare records. AlaskaCare is the state's employee health plan contribution, so 'their health care' fits. Don't reuse this line for all four components without rechecking, because Helpdesk also carries a 477.9 LIT authority transfer in its FY2027 management plan rows."},
+  {"n": 3, "claims": ["C12", "C11"], "ok": true,
+   "evidence": "FY2028 Salary Adjustments SalAdj ... FY2028 Alaska Care Adjustment SalAdj ... Changes From FY2028 Governor Adjusted Base To FY2028 Governor",
+   "fix": null,
+   "remark": "This is scoped to the four RDU 653 components, and C11 confirms only four carry that RDU. 'No new change' refers to the FY2028 change records. The FY2027 management plan rows don't name AI either."},
+  {"n": 4, "claims": ["C03", "C01", "C05"], "ok": true,
+   "evidence": "Dec 15, 2026 - Governor's Proposed budget released",
+   "fix": null},
+  {"n": 5, "claims": ["C05"], "ok": false,
+   "evidence": "Jan 19, 2027 - First day of session",
+   "fix": "So Alaska lawmakers take up the whole plan in the session that opens on January nineteenth."}
+ ],
+ "copy_json_ok": true,
+ "notes": [
+  {"id": "f1", "rubric": "FACT", "where": "line 5",
+   "evidence": "OMB timeline says only 'Jan 19, 2027 - First day of session'. C05 supports that the session which takes up the budget opens then, not that lawmakers take the plan up on that day.",
+   "note": "'when their session opens on January nineteenth' times the legislative action to opening day, and no source supports that. The fix changes 'when their' to 'in the' plus 'that', so the line keeps C05's own scope."}
+ ],
+ "transcription_flags": [
+  {"line": 1, "spoken": "forty six million dollars", "risk": "The transcriber may write '46 million', '$46 million' or '46,000,000'. The gate has to normalize numbers before it compares them, or it should compare against a digit form."},
+  {"line": 1, "spoken": "IT", "risk": "This may come back as lowercase 'it' ('state it servers'). Match it without case, or add a pronunciations entry 'I.T.'."},
+  {"line": 1, "spoken": "AI", "risk": "This may come back as 'A.I.', 'A I' or 'AI'. Line 3 has the same risk."},
+  {"line": 5, "spoken": "January nineteenth", "risk": "This may come back as 'January 19th' or 'January 19'. The voice may also say 'nineteenth' with an unclear 'th'."},
+  {"line": 3, "spoken": "four", "risk": "This may come back as '4'. It's low risk if the gate normalizes digits."}
+ ]
+}

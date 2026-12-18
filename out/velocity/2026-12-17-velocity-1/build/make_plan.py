@@ -10,7 +10,10 @@ E = "2026-12-17-velocity-1"
 D = f"out/velocity/{E}"
 T = json.load(open(f"out/{E}/room/voice_timing.json"))
 NAR = json.load(open(f"{D}/narration.json"))
-LEN = T["length_s"]
+import math
+# deck_reel's film mix needs the last take plus 0.3 s breath to end 1.0 s before the film's end, so the
+# payoff hold runs 1.33 s past the last word (L1 allows 2.0 s).
+LEN = round(math.ceil((T["length_s"] + 1.32) * 30) / 30, 3)
 
 
 def norm(s):

@@ -421,7 +421,7 @@ const V1Film: React.FC<Props> = ({film, shot, frame}) => {
     body = (
       <>
         {body}
-        <Chip x={540} y={980} text="GOVERNOR'S HOUSE, JUNEAU" k={after(at('l1', '15th', 0.08) + 19, 0.35)} size={40} />
+        <Chip x={540} y={980} text="GOVERNOR'S HOUSE, JUNEAU" k={after(at('l1', '15th', 0.08) + 11, 0.3)} size={40} />
       </>
     );
   } else if (id === 's2') {
@@ -441,6 +441,7 @@ const V1Film: React.FC<Props> = ({film, shot, frame}) => {
           <rect x={-110} y={-70} width={220} height={140} rx={14} fill={GOLD} />
           <text x={0} y={22} textAnchor="middle" fontFamily={SANS} fontWeight={900} fontSize={64} fill={INK}>AI?</text>
         </g>
+        <Chip x={540} y={1010} text="GOVERNOR'S HOUSE, JUNEAU" k={1 - after(shot.from + 18, 0.3)} size={40} />
       </>
     );
   } else if (id === 's3') {
@@ -675,7 +676,9 @@ const V1Film: React.FC<Props> = ({film, shot, frame}) => {
     const conv = after(at('l6', 'converge', 0.06) - 12, 0.4);
     const lift = after(at('l6', 'session', 0.06) - 8, 0.4);
     const jan = after(at('l6', 'January') - 6, 0.35);
-    const gov = {l: [lerp(10, -20, lift), lerp(12, -70, lift)] as Arm, r: [lerp(-10, -20, lift), lerp(-12, -70, lift)] as Arm, head: 0};
+    const rest = after(at('l6', 'January') + 30, 0.6);
+    const lk = lift * (1 - inOut(rest));
+    const gov = {l: [lerp(10, -20, lk), lerp(12, -70, lk)] as Arm, r: [lerp(-10, -20, lk), lerp(-12, -70, lk)] as Arm, head: 0};
     body = <Podium f={f} mic={1} gov={gov} pageLift={lift} bubbles={conv} jan={jan} press />;
     body = (
       <>

@@ -3,10 +3,10 @@
  "version": 1,
  "edition": "2026-12-17-velocity-2",
  "lane": "velocity",
- "round": "render",
+ "round": "cut",
  "attempt": 1,
  "debate_round": 0,
- "cut_round": 0,
+ "cut_round": 1,
  "suspicious": false,
  "plan_sha": "a29e0d79bcdffbcc50a054ee00f825a22c0151302a8550512e68163b3667d635",
  "voice_sha": "d6fc4b1a3381c2bd90c3399ce53216db14b31dcd8d6f94aa2954bb5ad4be2472",
@@ -107,10 +107,34 @@
    "at": "2026-12-18T07:58:44Z",
    "round": "render",
    "event": "animatic measured, renders without a room look (velocity)"
+  },
+  {
+   "at": "2026-12-18T08:00:17Z",
+   "round": "cut",
+   "event": "cut failed",
+   "route": "rerender",
+   "fixes": 1
   }
  ],
- "review_round": 0,
- "cuts": [],
+ "review_round": 1,
+ "cuts": [
+  {
+   "sha256": "39df38df8339ad7fedd1eff7e03a172aff56eb9f87d8faff7e83f6f570e54ea8",
+   "video": "out/velocity/2026-12-17-velocity-2/reel.mp4",
+   "voice_only_sha256": null,
+   "voice_only": null,
+   "square_sha256": null,
+   "square": null,
+   "plan_sha": "a29e0d79bcdffbcc50a054ee00f825a22c0151302a8550512e68163b3667d635",
+   "voice_sha": "d6fc4b1a3381c2bd90c3399ce53216db14b31dcd8d6f94aa2954bb5ad4be2472",
+   "total": 0,
+   "hard_fails": [],
+   "cut_round": 1,
+   "review_round": 1,
+   "at": "2026-12-18T08:00:17Z",
+   "fixes": 1
+  }
+ ],
  "panel": "judge",
  "deadline_utc": "2026-12-18T10:16:01Z",
  "voice_lines": 6,

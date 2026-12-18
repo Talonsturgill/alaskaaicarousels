@@ -3,7 +3,7 @@
  "version": 1,
  "edition": "2026-12-17-velocity-3",
  "lane": "velocity",
- "round": "beats",
+ "round": "voice",
  "attempt": 2,
  "debate_round": 0,
  "cut_round": 0,
@@ -85,6 +85,12 @@
     "verb_objective_obstacle"
    ],
    "why": "the cut needs round beats"
+  },
+  {
+   "at": "2026-12-18T08:00:30Z",
+   "round": "voice",
+   "event": "beats broken",
+   "beats": 5
   }
  ],
  "review_round": 2,

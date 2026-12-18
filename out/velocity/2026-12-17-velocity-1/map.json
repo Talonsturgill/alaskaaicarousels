@@ -1,0 +1,31 @@
+{
+ "projection": {
+  "type": "conicEqualArea",
+  "parallels": [
+   55,
+   65
+  ],
+  "rotate": [
+   154,
+   0
+  ],
+  "center": [
+   0,
+   50
+  ],
+  "scale": 1607.2246835896497,
+  "translate": [
+   544.8479503410724,
+   599.4034103567615
+  ]
+ },
+ "labels": [
+  {
+   "place": "Juneau",
+   "text": "JUNEAU",
+   "x": 828.38,
+   "y": 324.83
+  }
+ ],
+ "note": "Shots s5 and s11 draw AK_GEO_PATH at w 920 (s11 at screen x 80, y 530). The only labeled place is Juneau, its pin from akProject with the gazetteer point; the label text sits beside the pin. The North Slope band is the part of the state north of 68.5 N, shaded and marked illustrative, with no place label."
+}
