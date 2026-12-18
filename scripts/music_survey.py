@@ -84,7 +84,7 @@ def lanes_of(words: str) -> list[str]:
 def ccmixter() -> list[dict]:
     rows = []
     for tags in ("trap", "boom_bap", "soul,trap", "boombap", "soul_trap"):
-        q = urllib.parse.urlencode({"tags": tags, "type": "all", "f": "json", "limit": 500, "sort": "rank"})
+        q = urllib.parse.urlencode({"tags": tags, "type": "all", "f": "json", "limit": 40, "sort": "rank"})
         items = None
         for base in ("http://ccmixter.org/api/query?", "https://ccmixter.org/api/query?",
                      "http://ccmixter.org/api/query?dataview=default&"):
@@ -152,6 +152,13 @@ def macleod() -> list[dict]:
 
 def fma() -> list[dict]:
     rows = []
+    for probe in ("https://freemusicarchive.org/genres", "https://freemusicarchive.org/"):
+        try:
+            text = get(probe).decode("utf-8", "replace")
+            links = sorted(set(re.findall(r'href="([^"]*genre[^"]*)"', text, re.I)))
+            print(f"::notice::fma {probe}: {len(text)} bytes, genre links " + " ".join(links[:60])[:1500])
+        except Exception as e:
+            print(f"::notice::fma {probe}: {e}"[:300])
     for genre in ("Trap", "Boom-Bap", "Hip-Hop-Beats"):
         for page in (1, 2, 3):
             url = f"https://freemusicarchive.org/genre/{genre}/?sort=track_interest&d=1&page={page}&pageSize=200"
@@ -183,7 +190,31 @@ def fma() -> list[dict]:
     return rows
 
 
-SOURCES = {"ccmixter": ccmixter, "archive": internet_archive, "macleod": macleod, "fma": fma}
+def producer_beats() -> list[dict]:
+    """Producers' own free beats on the Internet Archive (titles like FREE TYPE BEAT), CC BY or CC0.
+    Listed for a check of each uploader, since open uploads also carry mislabelled chart records."""
+    q = ('mediatype:audio AND (title:"type beat" OR title:"free beat" OR subject:"type beat" OR title:"instrumental" '
+         'AND (subject:trap OR subject:"boom bap" OR subject:boombap)) AND licenseurl:*creativecommons.org*')
+    params = [("q", q), ("rows", "1000"), ("output", "json"), ("sort[]", "downloads desc")]
+    params += [("fl[]", f) for f in ("identifier", "title", "creator", "licenseurl", "downloads", "subject")]
+    data = json.loads(get("https://archive.org/advancedsearch.php?" + urllib.parse.urlencode(params)))
+    rows = []
+    for d in data.get("response", {}).get("docs", []):
+        subj = d.get("subject") or []
+        subj = subj if isinstance(subj, list) else [subj]
+        title = str(d.get("title") or "")
+        words = " ".join(map(str, subj + [title]))
+        if re.search(r"type beat", words, re.I) and not lanes_of(words):
+            words += " trap"            # "X type beat" uploads are almost all trap-style instrumentals
+        rows.append({"source": "Internet Archive (producer uploads)", "title": title, "artist": d.get("creator"),
+                     "page": "https://archive.org/details/" + d.get("identifier", ""),
+                     "licence_url": d.get("licenseurl"), "seconds": None, "rank": d.get("downloads") or 0,
+                     "words": words})
+    return rows
+
+
+SOURCES = {"ccmixter": ccmixter, "archive": internet_archive, "macleod": macleod, "fma": fma,
+           "beats": producer_beats}
 
 
 def survey(rows: list[dict]) -> dict:

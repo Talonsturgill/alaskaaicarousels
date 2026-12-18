@@ -26,3 +26,5 @@ jobs:
         run: python3 scripts/music_survey.py --source macleod --notices
       - if: always()
         run: python3 scripts/music_survey.py --source fma --notices
+      - if: always()
+        run: python3 scripts/music_survey.py --source beats --notices
