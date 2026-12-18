@@ -9,7 +9,7 @@
   "research": "done",
   "claims": "done",
   "docket": "done",
-  "gas_watch": "pending",
+  "gas_watch": "done",
   "selection": "pending",
   "directors_room": "pending",
   "copy": "pending",
@@ -49,6 +49,13 @@
    "ledger/docket.json (18 items re-verified incl. 17 rotten, FNSB Ordinance 2026-42 hearing dates added, new item fnsbsd-ai-policy)",
    "scripts/ask_answers.py + scripts/site_build.py lossless payload packing (kind, agency, outlet table): headroom 1,815 bytes, under 5,000",
    "watch.json failed none; agency_watch candidates none, failed none"
+  ],
+  "gas_watch": [
+   "out/2026-12-17/cron_health.json",
+   "out/2026-12-17/cron_incidents.json",
+   "out/2026-12-17/gaswatch_health.json",
+   "out/2026-12-17/gaswatch_incident.json",
+   "out/2026-12-17/site_signoff_lines.txt"
   ]
  }
 }

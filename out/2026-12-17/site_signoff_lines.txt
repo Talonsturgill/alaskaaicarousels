@@ -1,0 +1,5 @@
+SITE SIGN-OFF: PASS, 354 pages, 18 checks
+GAS WATCH: PASS, read December 17th, 135 days on record, chart present
+GAS WATCH LIVE: FAIL, checked 2026-12-18T06:51:39Z, upstream blocker: CINGSA's dashboard prints the injection Available Capacity cell as "0]" (Compressor B maintenance), so the collector keeps both injection capacity fields unavailable and exits 5; the late post was dispatched (run 50241945544), collected and deployed, inventory verified and published
+CRON HEALTH: FAIL, all scheduled workflows checked, every failure is gaswatch.yml exiting 5 on the same upstream CINGSA cell (cron_incidents.json); Pages redeployed clean
+SITE FIXES: ask box payload packed losslessly (kind, agency and an outlet table) so the new docket item fits under the 190,000 byte inline ceiling, 1,815 bytes of headroom left
