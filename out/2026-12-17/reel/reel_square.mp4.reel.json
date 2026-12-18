@@ -1,0 +1,110 @@
+{
+  "path": "out/2026-12-17/reel/reel_square.mp4",
+  "seconds": 34.37,
+  "width": 1080,
+  "height": 1080,
+  "film": "out/2026-12-17/reel/build/reel_silent.mp4",
+  "slides": 0,
+  "starts": [
+    0.15,
+    6.56,
+    12.24,
+    19.31,
+    24.7
+  ],
+  "audio": true,
+  "music": "Laser Pointer",
+  "track_id": "wontolla_laser_pointer",
+  "music_log": "kept",
+  "credit": "Music \"Laser Pointer\" by Wontolla (auboutdufil.com) / Licensed under CC BY 4.0, creativecommons.org/licenses/by/4.0 / Trimmed and mixed for this video",
+  "voice": "Sulafat via gemini-3.1-flash-tts-preview",
+  "narration_source": "out/2026-12-17/reel/narration.json",
+  "narration": [
+    "Alaska's energy authority needs $142.3 million more to build the Cook Inlet power link.",
+    "But the governor's December 15th capital list carries two energy authority lines, and none for the link.",
+    "Still, the authority says it won't wait for the full sum. It aims to lock in a cable plant slot in twenty twenty seven.",
+    "So firms must turn in their answers by December 22nd to prequalify for the work.",
+    "Now its options include more state money and federal loan programs. They also include more of its own bonds and state bonds."
+  ],
+  "heard": [
+    "Alaska's Energy Authority needs 142.3 million more to build the Cook Inlet Powerlink.",
+    "But the governor's December 15th capitalist carries two energy authority lines and none for the link.",
+    "Still, the authority says it won't wait for the full sun. It aims to lock in a cable plant slot in 2027.",
+    "So firms must turn in their answers by December 22 to pre-qualify for the work.",
+    "Now, its options include more state money and federal loan programs. They also include more of its own bonds and state bonds."
+  ],
+  "voice_seconds": 30.72,
+  "voice_lufs": -15.9,
+  "music_under_voice_lufs": -33.9,
+  "music_in_pauses_lufs": -41.7,
+  "voice_over_music_db": 18.0,
+  "bed_offset_seconds": 238.54,
+  "real_ending": true,
+  "drop_at_s": null,
+  "duck_db": -7.8,
+  "pause_under_voice_db": 25.8,
+  "voiced": [
+    [
+      0.16,
+      6.2
+    ],
+    [
+      6.64,
+      11.88
+    ],
+    [
+      12.26,
+      18.94
+    ],
+    [
+      19.42,
+      24.04
+    ],
+    [
+      24.72,
+      32.32
+    ]
+  ],
+  "effects": 6,
+  "sound_check": "pass",
+  "motion_check": "pass",
+  "contact_sheet": "out/2026-12-17/reel/reel.mp4.sheet.jpg",
+  "motion": {
+    "seconds_sampled": 34.5,
+    "samples": 69,
+    "mean_frame_change": 6.36,
+    "mean_change_after_pan_zoom": 6.51,
+    "cuts": 10,
+    "compositions": 11,
+    "composition_seconds": [
+      4.5,
+      2.0,
+      4.0,
+      1.5,
+      3.0,
+      4.0,
+      1.5,
+      3.5,
+      2.0,
+      4.0,
+      4.5
+    ],
+    "dominant_share": 0.13,
+    "live_motion_median": 0.0441,
+    "live_motion_mean": 0.0525,
+    "black_seconds": 0.0,
+    "opening_first_frame_black": false,
+    "opening_first_second_motion": 0.0437,
+    "opening_live_motion_median": 0.0417
+  },
+  "sound": {
+    "integrated_lufs": -16.0,
+    "true_peak_dbtp": -1.3,
+    "first_second_lufs": -15.7,
+    "longest_silence_seconds": 0.0,
+    "bed_jump_db": 1.7,
+    "voice_over_music_db": 16.7
+  },
+  "lufs": -16.0,
+  "sha256": "544b9ecfa152e532c02b08966741a54640ea00c98dfdb2baa8f15ec052b8f245"
+}

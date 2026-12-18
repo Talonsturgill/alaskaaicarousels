@@ -2,20 +2,20 @@
  "film_id": "2026-12-17-deck-reel",
  "edition": "2026-12-17",
  "fps": 30,
- "planned_utc": "2026-12-18T10:30:00Z",
+ "planned_utc": "2026-12-18T10:45:00Z",
  "proposition": "Alaska's energy authority still needs $142.3 million of its match for the Cook Inlet power link, the December 15th capital list has no line for it, and it is buying ahead anyway.",
- "payoff_frame": "The dollar scale's empty $142.3 million segment beside the open list of options AEA names, under the whole cable on the chart.",
+ "payoff_frame": "Frame 0's sheet: four pencil leaders fan from the one empty $142.3 million segment to the four options the authority names, the pencil lifted, a blank dashed row under the list.",
  "hook_question": "Where would the rest of the money for the Cook Inlet power link come from?",
- "hook_answered_at_s": 26.768,
+ "hook_answered_at_s": 25.238,
  "voice": {
-  "sha256": "9103e752bbdb093c4a2e3a26e85236a2fe00e872575fa0212d2f5de223c0cde7",
+  "sha256": "73bb59737e38e6f1de193894a17b0730c8656e17518167010abee3ae0c6eb30a",
   "timing": "out/2026-12-17/room/voice_timing.json",
   "lead_s": 0.15,
   "gap_s": 0.3
  },
  "stake": {
   "words": "Alaska's energy authority needs",
-  "on_screen_s": 2.683,
+  "on_screen_s": 0.0,
   "shot_id": "s1"
  },
  "protagonist": {
@@ -63,52 +63,57 @@
       {
        "shot_id": "s1",
        "start_s": 0.0,
-       "duration_s": 4.78,
+       "duration_s": 4.41,
        "scene": "film",
        "framing": "medium",
        "purpose": "Opens on the money as a measured length, so the stake has a size before the place is named",
-       "what_the_viewer_sees": "A printed chart sheet: the whole magenta cable on a strip of upper Cook Inlet at the top, and below it a dollar scale in the margin, dark federal ink, a gold secured length and an empty dashed length that brass dividers step across",
-       "what_it_adds_beyond_the_words": "The split of the cost share on one fixed scale: $206.5 million federal, $64.2 million secured in gold, and the empty dashed length still to be found",
+       "what_the_viewer_sees": "A chart sheet: a strip of upper Cook Inlet with the whole magenta cable and Anchorage at the top; under it a dollar bar, dark ink FEDERAL, a gold SECURED length and an empty dashed length; the drafting hand holds brass dividers at the empty length's left end and steps them across it",
+       "what_it_adds_beyond_the_words": "How big the hole is against the federal award and the money already secured, on one fixed scale, and that the cost share is the authority's",
        "action": {
-        "who": "brass dividers",
-        "verb": "step open across the empty dashed segment",
-        "peak_s": 2.453,
+        "who": "the drafting hand",
+        "verb": "steps the brass dividers across the empty segment",
+        "peak_s": 2.683,
         "peak_word": "needs"
        },
        "characters": [
         {
          "cast_id": "aea",
          "acts_on_words": "needs",
-         "verb": "open the brass dividers across the empty segment",
-         "peak_s": 2.453,
-         "objective": "Build the Cook Inlet power link",
-         "obstacle": "$142.3 million of its match is not yet found",
+         "verb": "steps the dividers across the empty segment",
+         "peak_s": 2.683,
+         "objective": "measure how much of the match is missing",
+         "obstacle": "the segment has no money in it",
          "entrance": "E1",
          "entrance_why": "The authority's drafting hand is already at the chart table when the cut lands, mid task"
         }
        ],
        "props_and_labels": [
         {
+         "id": "need",
+         "carries_words": "$142.3 million",
+         "text_on_screen": "$142.3 MILLION",
+         "at_s": 0.0
+        },
+        {
          "id": "aea",
          "carries_words": "Alaska's energy authority",
-         "text_on_screen": "AEA COST SHARE",
+         "text_on_screen": "ENERGY AUTHORITY COST SHARE",
          "at_s": 0.869
         },
         {
          "id": "fed",
-         "carries_words": "Alaska's energy authority",
-         "text_on_screen": "$206.5 MILLION FEDERAL"
+         "carries_words": "more",
+         "text_on_screen": "FEDERAL"
         },
         {
          "id": "sec",
-         "carries_words": "Alaska's energy authority",
-         "text_on_screen": "$64.2 MILLION SECURED"
+         "carries_words": "more",
+         "text_on_screen": "SECURED"
         },
         {
-         "id": "need",
-         "carries_words": "$142.3 million",
-         "text_on_screen": "$142.3 MILLION",
-         "at_s": 2.683
+         "id": "anc",
+         "carries_words": "Cook Inlet power link",
+         "text_on_screen": "ANCHORAGE"
         },
         {
          "id": "more",
@@ -120,7 +125,7 @@
        "camera": {
         "angle": "wide",
         "move": "slow creep in",
-        "motivated_by": "The eye travels along the dollar scale to the open segment the dividers measure",
+        "motivated_by": "A slow creep toward the empty segment the dividers measure",
         "easing": "ease in out"
        },
        "carry_into_next_cut": "The cable strip at the top becomes the full chart",
@@ -129,17 +134,17 @@
         {
          "type": "sfx",
          "kind": "stamp",
-         "what": "the figure is stamped under the empty segment",
+         "what": "divider points land on the far end of the empty segment",
          "at_s": 2.683,
          "why": "The stake landing on its own length is the hook's weight"
         }
        ],
        "caption_chunk": "$142.3 million more",
-       "hold": "Moving hold while the dividers open and the figure lands"
+       "hold": "Moving hold while the dividers step across and the cost share is bracketed"
       },
       {
        "shot_id": "s2",
-       "start_s": 4.78,
+       "start_s": 4.41,
        "duration_s": 1.88,
        "scene": "film",
        "framing": "wide",
@@ -161,7 +166,7 @@
          "at_s": 5.169
         },
         {
-         "id": "anc",
+         "id": "anc2",
          "carries_words": "Cook Inlet power link",
          "text_on_screen": "ANCHORAGE"
         },
@@ -194,7 +199,7 @@
   },
   {
    "beat_id": "b2",
-   "summary": "The governor's December 15th capital list carries two AEA lines and no line for the link.",
+   "summary": "The governor's December 15th capital list carries two energy authority lines and no line for the link.",
    "link_to_next": "BUT",
    "lines": [
     {
@@ -211,12 +216,12 @@
      "shots": [
       {
        "shot_id": "s3",
-       "start_s": 6.66,
-       "duration_s": 3.76,
+       "start_s": 6.29,
+       "duration_s": 4.327,
        "scene": "film",
        "framing": "insert",
        "purpose": "Brings the governor's list onto the chart table as a document the viewer can read",
-       "what_the_viewer_sees": "A cream paper slip drops onto the chart, headed with the governor's proposed capital projects; its Alaska Energy Authority rows type in and two of them light gold",
+       "what_the_viewer_sees": "A cream paper slip drops onto the chart, headed FY2028 proposed capital projects; its energy authority rows type in and two of them light gold",
        "what_it_adds_beyond_the_words": "That the list is the FY2028 proposed capital budget, and what the two lines are: bulk fuel upgrades and Round 19 renewable energy grants",
        "action": {
         "who": "paper slip",
@@ -234,7 +239,7 @@
         {
          "id": "rows",
          "carries_words": "capital list",
-         "text_on_screen": "ALASKA ENERGY AUTHORITY",
+         "text_on_screen": "ENERGY AUTHORITY",
          "at_s": 8.717
         },
         {
@@ -251,11 +256,11 @@
        ],
        "camera": {
         "angle": "insert",
-        "move": "push in",
+        "move": "creep in",
         "motivated_by": "Closing on the slip's rows as they are read",
         "easing": "ease in out"
        },
-       "carry_into_next_cut": "The camera pulls back to the whole slip",
+       "carry_into_next_cut": "The camera pulls back to the whole slip on the chart",
        "transition": "J cut under the governor's",
        "sound": [
         {
@@ -271,13 +276,13 @@
       },
       {
        "shot_id": "s4",
-       "start_s": 10.42,
-       "duration_s": 1.88,
+       "start_s": 10.617,
+       "duration_s": 1.533,
        "scene": "film",
        "framing": "medium",
        "purpose": "Shows the list has no line for the link by ringing the empty row on the same slip",
-       "what_the_viewer_sees": "The whole slip on the chart; under the two gold rows an empty ruled row, and a sepia revision cloud draws itself round it",
-       "what_it_adds_beyond_the_words": "The name the list leaves out, CIPLink, written by the cloud as a chart correction",
+       "what_the_viewer_sees": "The whole slip on the chart; under the two gold rows an empty dashed row, and a sepia revision cloud draws itself round it",
+       "what_it_adds_beyond_the_words": "A chart correction mark round the empty row, so the missing line reads as a correction to the document",
        "action": {
         "who": "sepia revision cloud",
         "verb": "rings the empty row",
@@ -289,7 +294,8 @@
         {
          "id": "cloud",
          "carries_words": "none for the link",
-         "text_on_screen": "NO CIPLINK LINE"
+         "text_on_screen": "NONE FOR THE LINK",
+         "at_s": 11.804
         }
        ],
        "camera": {
@@ -298,7 +304,7 @@
         "motivated_by": "Pulling back so the empty row sits beside the lit ones",
         "easing": "ease in out"
        },
-       "carry_into_next_cut": "The slip lifts off and the dollar scale returns",
+       "carry_into_next_cut": "The slip lifts off and the empty segment returns close",
        "transition": "cut",
        "sound": [],
        "caption_chunk": "and none for the link"
@@ -309,7 +315,7 @@
   },
   {
    "beat_id": "b3",
-   "summary": "AEA says it won't wait for full funding and aims to secure cable plant capacity in 2027.",
+   "summary": "The authority says it won't wait for full funding and aims to secure cable plant capacity in 2027.",
    "link_to_next": "THEREFORE",
    "lines": [
     {
@@ -325,16 +331,16 @@
      "shots": [
       {
        "shot_id": "s5",
-       "start_s": 12.3,
-       "duration_s": 3.29,
+       "start_s": 12.15,
+       "duration_s": 3.07,
        "scene": "film",
-       "framing": "medium close",
-       "purpose": "Shows the authority acting: it keeps plotting procurement while the money segment stays empty",
-       "what_the_viewer_sees": "The dollar scale's empty dashed segment in the upper margin; a brass parallel rule and a pencil tagged AEA set down and draw an inked course line forward, under and past the empty segment, above a window of the chart with the whole cable",
-       "what_it_adds_beyond_the_words": "That the thing moving ahead is procurement, drawn as a course, while the empty segment stays unfilled",
+       "framing": "close",
+       "purpose": "Shows the authority acting: its course line runs on under the empty money segment and past it",
+       "what_the_viewer_sees": "Close on the empty dashed segment of the dollar bar, the secured gold running in off the left frame edge at its true length, a little under half the segment as $64.2 million is to $142.3 million; below it the drafting hand on a brass parallel rule tagged AUTHORITY draws an inked course line forward, under the segment and past it with an arrowhead",
+       "what_it_adds_beyond_the_words": "That the authority's line goes on while the money segment stays empty, drawn as a course on the chart table",
        "action": {
-        "who": "the authority's pencil",
-        "verb": "draws the course line past the empty segment",
+        "who": "the drafting hand",
+        "verb": "draws the course line forward under the empty segment",
         "peak_s": 14.271,
         "peak_word": "wait"
        },
@@ -342,10 +348,10 @@
         {
          "cast_id": "aea",
          "acts_on_words": "wait",
-         "verb": "draws the procurement course forward with its pencil",
+         "verb": "draws the course line forward under the empty segment",
          "peak_s": 14.271,
-         "objective": "Build the Cook Inlet power link",
-         "obstacle": "$142.3 million of its match is not yet found",
+         "objective": "keep the cable purchase moving",
+         "obstacle": "the full sum is not there yet",
          "entrance": "E1",
          "entrance_why": "The authority's drafting hand is already at the chart table when the cut lands, mid task"
         }
@@ -354,40 +360,39 @@
         {
          "id": "rule",
          "carries_words": "the authority",
-         "text_on_screen": "AEA",
+         "text_on_screen": "AUTHORITY",
          "at_s": 12.804
         },
         {
-         "id": "proc",
-         "carries_words": "it won't wait",
-         "text_on_screen": "PROCUREMENT",
-         "at_s": 13.642
+         "id": "sum",
+         "carries_words": "the full sum",
+         "at_s": 14.9
         }
        ],
        "camera": {
         "angle": "close",
         "move": "track right",
-        "motivated_by": "Travelling with the pencil as it plots past the empty segment",
+        "motivated_by": "Travelling with the pencil as it draws past the empty segment",
         "easing": "ease in out"
        },
-       "carry_into_next_cut": "The course line runs on into a 2027 calendar band",
-       "transition": "J cut under the authority",
+       "carry_into_next_cut": "The course line runs on into a cable plant calendar band",
+       "transition": "J cut under Still",
        "sound": [],
        "caption_chunk": "it won't wait for the full sum",
        "hold": "Moving hold while the course line draws"
       },
       {
        "shot_id": "s6",
-       "start_s": 15.59,
-       "duration_s": 3.76,
+       "start_s": 15.22,
+       "duration_s": 3.94,
        "scene": "film",
-       "framing": "close",
-       "purpose": "Makes the aim concrete: a reserved slot of cable plant time, clamped in pencil as a plan",
-       "what_the_viewer_sees": "A chart inset with the whole cable in the corner; below it a hatched band of cable plant time where a coil of magenta submarine cable sits in a dashed reserved slot, and brass clamps close round it",
-       "what_it_adds_beyond_the_words": "What the slot is, submarine cable manufacturing capacity, and that it is marked as an aim with a dead reckoning circle, not a firm fix",
+       "framing": "insert",
+       "purpose": "Makes the aim concrete: a reserved slot of cable plant time, clamped as a plan",
+       "what_the_viewer_sees": "A plain cream calendar band of cable plant time; in it a dashed reserved slot holding a coil of magenta submarine cable; the drafting hand pushes brass clamps shut on the slot, and the year lands inside it",
+       "what_it_adds_beyond_the_words": "That the slot is cable plant capacity, the year 2027, and that the slot stays dashed, held as an aim rather than filled",
        "action": {
-        "who": "brass clamps",
-        "verb": "close round the reserved slot",
+        "who": "the drafting hand",
+        "verb": "pushes the brass clamps shut on the slot",
         "peak_s": 16.116,
         "peak_word": "lock"
        },
@@ -395,10 +400,10 @@
         {
          "cast_id": "aea",
          "acts_on_words": "lock",
-         "verb": "clamps the reserved slot with brass clamps",
+         "verb": "pushes the brass clamps shut on the 2027 slot",
          "peak_s": 16.116,
-         "objective": "Build the Cook Inlet power link",
-         "obstacle": "$142.3 million of its match is not yet found",
+         "objective": "hold a cable plant slot in 2027",
+         "obstacle": "it is only an aim while the money is missing",
          "entrance": "E1",
          "entrance_why": "The authority's drafting hand is already at the chart table when the cut lands, mid task"
         }
@@ -407,29 +412,29 @@
         {
          "id": "aim",
          "carries_words": "It aims",
-         "text_on_screen": "AEA'S AIM",
-         "at_s": 15.896
+         "text_on_screen": "THE AUTHORITY'S AIM",
+         "at_s": 15.696
         },
         {
          "id": "cap",
          "carries_words": "a cable plant slot",
-         "text_on_screen": "SUBMARINE CABLE MANUFACTURING CAPACITY",
+         "text_on_screen": "CABLE PLANT CAPACITY",
          "at_s": 17.164
         },
         {
          "id": "yr",
          "carries_words": "twenty twenty seven",
          "text_on_screen": "2027",
-         "at_s": 18.631
+         "at_s": 17.792
         }
        ],
        "camera": {
         "angle": "insert",
-        "move": "creep",
+        "move": "creep in",
         "motivated_by": "Creeping toward the slot as the clamp closes on it",
         "easing": "ease in out"
        },
-       "carry_into_next_cut": "The calendar gives way to the chart and the answers coming in",
+       "carry_into_next_cut": "The course line from the slot runs back left to the gold fix and the tray",
        "transition": "cut",
        "sound": [
         {
@@ -449,16 +454,16 @@
   },
   {
    "beat_id": "b4",
-   "summary": "Cable suppliers' and installers' prequalification answers are due December 22nd.",
-   "link_to_next": "THEREFORE",
+   "summary": "Firms' answers to the prequalification are due December 22nd.",
+   "link_to_next": "BUT",
    "lines": [
     {
      "line_id": "l4",
-     "text": "So cable suppliers and installers must turn in their answers by December 22nd to prequalify for the work.",
+     "text": "So firms must turn in their answers by December 22nd to prequalify for the work.",
      "start_s": 19.31,
-     "end_s": 25.63,
+     "end_s": 24.1,
      "accent_word": "22nd",
-     "accent_word_s": 23.599,
+     "accent_word_s": 22.047,
      "claim_ids": [
       "C44",
       "C45"
@@ -466,111 +471,108 @@
      "shots": [
       {
        "shot_id": "s7",
-       "start_s": 19.35,
-       "duration_s": 1.88,
+       "start_s": 19.16,
+       "duration_s": 1.519,
        "scene": "film",
-       "framing": "medium wide",
-       "purpose": "Shows who must answer: two answer cards, a cable supplier and an installer, travel in across the chart toward the authority",
-       "what_the_viewer_sees": "The chart closer on the whole magenta cable; two paper answer cards marked CABLE SUPPLIER and INSTALLER travel in from the edges of the sheet",
-       "what_it_adds_beyond_the_words": "That the answers come from two kinds of firm and head to the authority as prequalification responses",
+       "framing": "medium",
+       "purpose": "Shows who must answer: two cards resting at the lip of the authority's tray drop in",
+       "what_the_viewer_sees": "The chart sheet tilted away from the authority's side of the table: the course line runs from the 2027 slot back to a gold fix; in the foreground a tray marked AUTHORITY with two paper cards, RESPONDENT and RESPONSE, resting at its lip that drop in",
+       "what_it_adds_beyond_the_words": "That the firms' answers are prequalification responses that go into the authority's tray, on the same course as the 2027 slot",
        "action": {
-        "who": "answer cards",
-        "verb": "travel in across the chart",
-        "peak_s": 20.704,
-        "peak_word": "installers"
-       },
-       "characters": [],
-       "props_and_labels": [
-        {
-         "id": "sup",
-         "carries_words": "cable suppliers",
-         "text_on_screen": "CABLE SUPPLIER",
-         "at_s": 20.027
-        },
-        {
-         "id": "ins",
-         "carries_words": "installers",
-         "text_on_screen": "INSTALLER"
-        }
-       ],
-       "camera": {
-        "angle": "medium",
-        "move": "push in",
-        "motivated_by": "Pushing toward the cable as the answers set off",
-        "easing": "ease in out"
-       },
-       "carry_into_next_cut": "The cards travel on into the tray beside the gold fix",
-       "transition": "J cut under cable",
-       "sound": [],
-       "caption_chunk": "cable suppliers and installers"
-      },
-      {
-       "shot_id": "s8",
-       "start_s": 21.23,
-       "duration_s": 5.17,
-       "scene": "film",
-       "framing": "close",
-       "purpose": "Lands the answers in the authority's tray and fixes the deadline as a firm gold fix on the course",
-       "what_the_viewer_sees": "Under a window of the chart with the whole cable, the answer cards drop into a tray marked AEA beside a gold chart fix cased in ink on the course line; the date stamps under the fix, then two short notes in mono type",
-       "what_it_adds_beyond_the_words": "That this step is an expression of interest, and that a limited request for proposals follows for those who qualify",
-       "action": {
-        "who": "gold fix",
-        "verb": "stamps the date onto the course",
-        "peak_s": 23.639,
-        "peak_word": "22nd"
+        "who": "two answer cards",
+        "verb": "drop into the authority's tray",
+        "peak_s": 20.034,
+        "peak_word": "turn"
        },
        "characters": [],
        "props_and_labels": [
         {
          "id": "tray",
          "carries_words": "turn in their answers",
-         "text_on_screen": "AEA",
-         "at_s": 22.284
+         "text_on_screen": "AUTHORITY"
         },
+        {
+         "id": "resp",
+         "carries_words": "firms",
+         "text_on_screen": "RESPONDENT"
+        },
+        {
+         "id": "res",
+         "carries_words": "their answers",
+         "text_on_screen": "RESPONSE"
+        }
+       ],
+       "camera": {
+        "angle": "pov",
+        "move": "tilt",
+        "motivated_by": "The sheet tilts as seen from the authority's side of the table, the tray coming toward us",
+        "easing": "ease in out"
+       },
+       "carry_into_next_cut": "The gold fix on the course line becomes the subject",
+       "transition": "J cut under So",
+       "sound": [
+        {
+         "type": "sfx",
+         "kind": "drop",
+         "what": "answer cards drop into the tray",
+         "at_s": 20.034,
+         "why": "The answers landing"
+        }
+       ],
+       "caption_chunk": "firms must turn in"
+      },
+      {
+       "shot_id": "s8",
+       "start_s": 20.679,
+       "duration_s": 3.471,
+       "scene": "film",
+       "framing": "close",
+       "purpose": "Fixes the deadline as a firm gold fix on the course while the money segment stays empty above it",
+       "what_the_viewer_sees": "Flat and close on a gold chart fix cased in ink on the course line; the date stamps under the fix, then the course inks on past it toward the 2027 slot at the right edge, while the empty $142.3 million segment stays dashed at the top of the frame, the secured gold running in off the left frame edge at its true length, a little under half the segment as $64.2 million is to $142.3 million",
+       "what_it_adds_beyond_the_words": "That the deadline moves the purchase on while the $142.3 million segment above it is still empty",
+       "action": {
+        "who": "gold fix",
+        "verb": "takes the date stamped under it",
+        "peak_s": 22.087,
+        "peak_word": "22nd"
+       },
+       "characters": [],
+       "props_and_labels": [
         {
          "id": "date",
          "carries_words": "December 22nd",
          "text_on_screen": "DECEMBER 22ND"
         },
         {
-         "id": "eoi",
+         "id": "course",
          "carries_words": "prequalify",
-         "text_on_screen": "EXPRESSION OF INTEREST",
-         "at_s": 24.09
+         "at_s": 22.543
         },
         {
-         "id": "rfp",
+         "id": "seg",
          "carries_words": "for the work",
-         "text_on_screen": "THEN A LIMITED RFP",
-         "at_s": 25.444
+         "text_on_screen": "$142.3 MILLION"
         }
        ],
        "camera": {
         "angle": "close",
-        "move": "hold",
-        "motivated_by": "Still frame so the tray, the fix and its notes are the only motion",
+        "move": "slow push in",
+        "motivated_by": "Easing toward the fix as its date is stamped and the course inks on",
         "easing": "ease in out"
        },
-       "carry_into_next_cut": "The course runs back to the dollar scale",
+       "carry_into_next_cut": "The empty segment held at the top of the frame becomes the subject",
        "transition": "cut",
        "sound": [
         {
          "type": "sfx",
-         "kind": "drop",
-         "what": "answer cards drop into the tray",
-         "at_s": 22.284,
-         "why": "The answers landing"
-        },
-        {
-         "type": "sfx",
          "kind": "stamp",
-         "what": "the date stamps beside the fix",
-         "at_s": 23.639,
+         "what": "the date stamps under the fix",
+         "at_s": 22.087,
          "why": "A firm date is stamped, not plotted"
         }
        ],
        "caption_chunk": "answers by December 22nd",
-       "hold": "Moving hold while the cards drop, the date stamps and the notes land"
+       "hold": "Moving hold while the date stamps and the course inks on"
       }
      ]
     }
@@ -578,115 +580,179 @@
   },
   {
    "beat_id": "b5",
-   "summary": "AEA's options include more state money, federal loans, more AEA bonds and state bonds.",
+   "summary": "The authority's options include more state money, federal loans, more of its own bonds and state bonds.",
    "link_to_next": "END",
    "lines": [
     {
      "line_id": "l5",
      "text": "Now its options include more state money and federal loan programs. They also include more of its own bonds and state bonds.",
-     "start_s": 26.23,
-     "end_s": 33.9,
+     "start_s": 24.7,
+     "end_s": 32.37,
      "accent_word": "options",
-     "accent_word_s": 26.728,
+     "accent_word_s": 25.198,
      "claim_ids": [
       "C50"
      ],
      "shots": [
       {
        "shot_id": "s9",
-       "start_s": 26.4,
-       "duration_s": 4.23,
+       "start_s": 24.15,
+       "duration_s": 2.044,
        "scene": "film",
        "framing": "insert",
-       "purpose": "Starts the answer to the hook: the open list of ways the empty segment could be filled",
-       "what_the_viewer_sees": "Close on the empty dashed segment of the dollar scale; a bracket drops from it to an open list whose first two rows type in",
-       "what_it_adds_beyond_the_words": "The options by name: state capital appropriations, and USDA and DOE loan programs",
+       "purpose": "Starts the answer to the hook: the authority's pencil goes to the empty segment to look for ways to fill it",
+       "what_the_viewer_sees": "Close on the empty dashed $142.3 million segment, the secured gold running in off the left frame edge at its true length, a little under half the segment as $64.2 million is to $142.3 million; the drafting hand sets its pencil point on the segment's far end",
+       "what_it_adds_beyond_the_words": "That the options are measured against that one empty length",
        "action": {
-        "who": "options list",
-        "verb": "opens under the empty segment",
-        "peak_s": 26.768,
+        "who": "the drafting hand",
+        "verb": "sets its pencil on the empty segment",
+        "peak_s": 25.238,
         "peak_word": "options"
        },
-       "characters": [],
+       "characters": [
+        {
+         "cast_id": "aea",
+         "acts_on_words": "options",
+         "verb": "sets its pencil point on the empty segment",
+         "peak_s": 25.238,
+         "objective": "find money to fill the $142.3 million segment",
+         "obstacle": "none of the options is settled",
+         "entrance": "E1",
+         "entrance_why": "The authority's drafting hand is already at the chart table when the cut lands, mid task"
+        }
+       ],
        "props_and_labels": [
         {
-         "id": "opt",
-         "carries_words": "its options include",
-         "text_on_screen": "OPTIONS INCLUDE"
-        },
-        {
-         "id": "o1",
-         "carries_words": "more state money",
-         "text_on_screen": "STATE CAPITAL APPROPRIATIONS",
-         "at_s": 28.013
-        },
-        {
-         "id": "o2",
-         "carries_words": "federal loan programs",
-         "text_on_screen": "USDA AND DOE LOAN PROGRAMS",
-         "at_s": 29.009
+         "id": "seg9",
+         "carries_words": "its options",
+         "text_on_screen": "$142.3 MILLION"
         }
        ],
        "camera": {
         "angle": "insert",
-        "move": "creep",
-        "motivated_by": "Creeping along the empty segment as the options are listed",
+        "move": "creep in",
+        "motivated_by": "Creeping onto the empty segment as the pencil meets it",
         "easing": "ease in out"
        },
-       "carry_into_next_cut": "The camera returns to frame 0's dollar scale",
-       "transition": "J cut under its",
+       "carry_into_next_cut": "The pencil leaves the segment for the first row",
+       "transition": "J cut under Now",
        "sound": [],
-       "caption_chunk": "its options include",
-       "hold": "Moving hold while the list opens and its first rows type in"
+       "caption_chunk": "its options include"
       },
       {
        "shot_id": "s10",
-       "start_s": 30.63,
+       "start_s": 26.194,
+       "duration_s": 3.596,
+       "scene": "film",
+       "framing": "medium",
+       "purpose": "Lists the first two options as the hand draws a pencil leader from the empty segment to each",
+       "what_the_viewer_sees": "The empty segment at the top with the secured gold running in off the left frame edge at its true length, a little under half the segment as $64.2 million is to $142.3 million, the drafting hand drawing a pencil leader from it down to a row, STATE MONEY, then a second leader to USDA AND DOE LOANS",
+       "what_it_adds_beyond_the_words": "Who the federal loans come from: the USDA and DOE programs",
+       "action": {
+        "who": "the drafting hand",
+        "verb": "draws a pencil leader from the empty segment to the first row",
+        "peak_s": 26.483,
+        "peak_word": "state"
+       },
+       "characters": [
+        {
+         "cast_id": "aea",
+         "acts_on_words": "state",
+         "verb": "draws a pencil leader from the empty segment to each option",
+         "peak_s": 26.483,
+         "objective": "find money to fill the $142.3 million segment",
+         "obstacle": "none of the options is settled",
+         "entrance": "E1",
+         "entrance_why": "The authority's drafting hand is already at the chart table when the cut lands, mid task"
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "o1",
+         "carries_words": "more state money",
+         "text_on_screen": "STATE MONEY"
+        },
+        {
+         "id": "o2",
+         "carries_words": "federal loan programs",
+         "text_on_screen": "USDA AND DOE LOANS",
+         "at_s": 27.479
+        }
+       ],
+       "camera": {
+        "angle": "medium",
+        "move": "creep in",
+        "motivated_by": "Following the pencil down to each row as it is named",
+        "easing": "ease in out"
+       },
+       "carry_into_next_cut": "The leaders drawn close stay as the camera returns to frame 0's framing",
+       "transition": "cut",
+       "sound": [],
+       "caption_chunk": "more state money and federal loans"
+      },
+      {
+       "shot_id": "s11",
+       "start_s": 29.79,
        "duration_s": 4.57,
        "scene": "film",
        "framing": "medium",
-       "purpose": "Payoff: the empty $142.3 million segment beside the four options, an open list with a blank row",
-       "what_the_viewer_sees": "Back on frame 0's chart sheet: the whole cable strip, the dollar scale with its empty dashed segment, and under it the open list completing with a blank ruled row",
-       "what_it_adds_beyond_the_words": "AEA's own bonding authority and general obligation bonds by name, and the blank row that keeps the list open",
+       "purpose": "Payoff: four pencil leaders fan from the one empty $142.3 million segment to four options, none inked in",
+       "what_the_viewer_sees": "Back on frame 0's chart sheet: the cable strip, the dollar bar with its empty dashed segment and $142.3 MILLION, and under it the hand drawing leaders to ITS OWN BONDS and STATE BONDS, then lifting the pencil clear, a blank dashed row left under the list",
+       "what_it_adds_beyond_the_words": "Four ways in, none settled: the segment stays dashed and empty and the list stays open with a blank row",
        "action": {
-        "who": "open list",
-        "verb": "completes under the empty segment",
-        "peak_s": 32.695,
-        "peak_word": "own"
+        "who": "the drafting hand",
+        "verb": "lifts the pencil clear of the sheet",
+        "peak_s": 31.852,
+        "peak_word": "state"
        },
-       "characters": [],
+       "characters": [
+        {
+         "cast_id": "aea",
+         "acts_on_words": "state",
+         "verb": "draws leaders to its own bonds and state bonds, then lifts the pencil",
+         "peak_s": 31.852,
+         "objective": "fill the segment",
+         "obstacle": "the list stays open, nothing is inked in",
+         "entrance": "E1",
+         "entrance_why": "The authority's drafting hand is already at the chart table when the cut lands, mid task"
+        }
+       ],
        "props_and_labels": [
         {
          "id": "o3",
          "carries_words": "more of its own bonds",
-         "text_on_screen": "AEA BONDING AUTHORITY"
+         "text_on_screen": "ITS OWN BONDS",
+         "at_s": 31.165
         },
         {
          "id": "o4",
          "carries_words": "state bonds",
-         "text_on_screen": "GENERAL OBLIGATION BONDS",
-         "at_s": 33.442
+         "text_on_screen": "STATE BONDS"
+        },
+        {
+         "id": "blank",
+         "carries_words": "state bonds"
         }
        ],
        "camera": {
         "angle": "wide",
         "move": "hold",
-        "motivated_by": "No move, the payoff holds on the scale and its open list",
+        "motivated_by": "No move, the payoff holds on frame 0's sheet and its open list",
         "easing": "ease in out"
        },
-       "carry_into_next_cut": "The dollar scale and the cable strip are frame 0's; the loop returns to them",
+       "carry_into_next_cut": "The dollar bar, $142.3 MILLION, the cable strip and the drafting hand are frame 0's; the loop returns to them",
        "transition": "cut",
        "sound": [
         {
          "type": "sfx",
          "kind": "chime",
-         "what": "soft chime as the list completes",
-         "at_s": 33.442,
-         "why": "Payoff, the options sit beside the need"
+         "what": "soft chime as the pencil lifts",
+         "at_s": 31.852,
+         "why": "Payoff, the options sit beside the empty segment"
         }
        ],
        "caption_chunk": "its own bonds and state bonds",
-       "hold": "Payoff hold on the dollar scale and the open list, over 3 seconds, no camera move"
+       "hold": "Payoff hold from the pencil lift to the last frame, no camera move, named emotional hold"
       }
      ]
     }
@@ -699,112 +765,109 @@
   "ending": "The track's real ending lands on the last frame.",
   "edits_on_downbeats": true,
   "bpm": 127.7,
-  "skip_s": 237.7,
+  "skip_s": 238.54,
   "fade_s": 0.12,
   "drop_at_s": null,
   "real_ending": true,
   "beats": [
-   0.08,
-   0.55,
-   1.02,
-   1.49,
-   1.96,
-   2.43,
-   2.9,
-   3.37,
-   3.84,
-   4.31,
-   4.78,
-   5.25,
-   5.72,
-   6.19,
-   6.66,
-   7.13,
-   7.6,
-   8.07,
-   8.54,
-   9.01,
-   9.48,
-   9.95,
-   10.42,
-   10.89,
-   11.36,
-   11.83,
-   12.3,
-   12.77,
-   13.24,
-   13.71,
-   14.18,
-   14.65,
-   15.12,
-   15.59,
-   16.06,
-   16.53,
-   17.0,
-   17.47,
-   17.94,
-   18.41,
-   18.88,
-   19.35,
-   19.82,
-   20.29,
-   20.76,
-   21.23,
-   21.7,
-   22.17,
-   22.64,
-   23.11,
-   23.58,
-   24.05,
-   24.52,
-   24.99,
-   25.46,
-   25.93,
-   26.4,
-   26.87,
-   27.34,
-   27.81,
-   28.28,
-   28.75,
-   29.22,
-   29.69,
-   30.16,
-   30.63,
-   31.1,
-   31.57,
-   32.04,
-   32.51,
-   32.98,
-   33.45,
-   33.92,
-   34.39,
-   34.86
+   0.18,
+   0.65,
+   1.12,
+   1.59,
+   2.06,
+   2.53,
+   3.0,
+   3.47,
+   3.94,
+   4.41,
+   4.88,
+   5.35,
+   5.82,
+   6.29,
+   6.76,
+   7.23,
+   7.7,
+   8.17,
+   8.64,
+   9.11,
+   9.58,
+   10.05,
+   10.52,
+   10.99,
+   11.46,
+   11.93,
+   12.4,
+   12.87,
+   13.34,
+   13.81,
+   14.28,
+   14.75,
+   15.22,
+   15.69,
+   16.16,
+   16.63,
+   17.1,
+   17.57,
+   18.04,
+   18.51,
+   18.98,
+   19.45,
+   19.92,
+   20.39,
+   20.86,
+   21.33,
+   21.8,
+   22.27,
+   22.74,
+   23.21,
+   23.68,
+   24.15,
+   24.62,
+   25.09,
+   25.56,
+   26.03,
+   26.5,
+   26.97,
+   27.44,
+   27.91,
+   28.38,
+   28.85,
+   29.32,
+   29.79,
+   30.26,
+   30.73,
+   31.2,
+   31.67,
+   32.14,
+   32.61,
+   33.08,
+   33.55,
+   34.02
   ],
   "downbeats": [
-   0.55,
-   2.43,
-   4.31,
-   6.19,
-   8.07,
-   9.95,
-   11.83,
-   13.71,
-   15.59,
-   17.47,
-   19.35,
-   21.23,
-   23.11,
-   24.99,
-   26.87,
-   28.75,
-   30.63,
-   32.51,
-   34.39
+   1.59,
+   3.47,
+   5.35,
+   7.23,
+   9.11,
+   10.99,
+   12.87,
+   14.75,
+   16.63,
+   18.51,
+   20.39,
+   22.27,
+   24.15,
+   26.03,
+   27.91,
+   29.79,
+   31.67,
+   33.55
   ]
  },
  "ending": {
   "last_line_id": "l5",
-  "loops_to_frame_0": "The dollar scale with its empty dashed segment and the whole cable strip return to frame 0's framing and state."
+  "loops_to_frame_0": "The last frame is frame 0's framing and layout: the same cable strip, dollar bar, empty dashed segment, $142.3 MILLION figure and drafting hand. Only the pencil leaders and option rows, on bare paper at frame 0, differ, so the replay reads as the same sheet with the question reopened."
  },
- "length_s": 35.2
+ "length_s": 34.36
 }

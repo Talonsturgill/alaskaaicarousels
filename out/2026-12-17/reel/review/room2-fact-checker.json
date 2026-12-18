@@ -1,0 +1,9 @@
+{"agent": "fact-checker",
+ "premortem": "a viewer wrote in to say the number was wrong, because the close-ups show the gold secured length as a small stub next to an empty $142.3 million box three to five times its size. AEA's own figures make the gap only about 2.2 times what it has secured, so the picture overstates the hole even though the printed number is right.",
+ "notes": [
+  {"id": "f1", "rubric": "FACT",
+   "where": "s5 (frame 445, 14.83s), s8 (frame 705, 23.5s), s9 (frame 770, 25.67s), s10 (frame 870, 29.0s)",
+   "evidence": "C48: 'To date, AEA has secured $64.2 million in non-federal cost share'. C49: 'leaving a remaining non-federal cost-share requirement of $142.3 million.' So the empty length should be 142.3 / 64.2 = 2.22 times the gold length. s1 and s11 hold that ratio (frames 0, 89, 125, 975, 1030: gold about x 510 to 630, 120 px, dashed about x 630 to 900, 270 px, ratio 2.25, FEDERAL 390 px for 206.5, all on one scale). The close-ups don't. Frame 445: gold x 15 to 185 (170 px) against dashed x 185 to 746 (561 px), ratio 3.3. Frame 705: gold 180 px against dashed 804 px, ratio 4.5. Frame 770: gold 172 px against dashed 626 px, ratio 3.6. Frame 870: gold 157 px against dashed 743 px, ratio 4.7. In every one the gold box is drawn whole with its left outline inside the frame, so it reads as the complete secured amount.",
+   "note": "In s5, s8, s9 and s10 the secured length and the $142.3 million segment are out of proportion to C48 and C49. The picture shows the shortfall as 3.3 to 4.7 times the secured money, but the sources make it 2.2 times. Fix it one of two ways. Draw the gold at 64.2/142.3 (0.45) of the dashed length in each close-up. Or let the gold run off the left frame edge with no left outline, so it reads as a cropped piece of the s1 bar and not as a whole amount. No figure beyond C49 is printed anywhere, and the wide shots s1 and s11 are correct."}
+ ]
+}

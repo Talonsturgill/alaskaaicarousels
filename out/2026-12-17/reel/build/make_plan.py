@@ -134,7 +134,7 @@ shot(1, "s4", onset(1, "lines"), "medium", "medium", "pull back", "Pulling back 
 # ---- line 3 ----
 shot(2, "s5", 12.15, "close", "close", "track right", "Travelling with the pencil as it draws past the empty segment",
      "Shows the authority acting: its course line runs on under the empty money segment and past it",
-     "Close on the empty dashed segment of the dollar bar, a gold sliver of secured money at its left; below it the drafting hand on a brass parallel rule tagged AUTHORITY draws an inked course line forward, under the segment and past it with an arrowhead",
+     "Close on the empty dashed segment of the dollar bar, the secured gold running in off the left frame edge at its true length, a little under half the segment as $64.2 million is to $142.3 million; below it the drafting hand on a brass parallel rule tagged AUTHORITY draws an inked course line forward, under the segment and past it with an arrowhead",
      "That the authority's line goes on while the money segment stays empty, drawn as a course on the chart table",
      "the drafting hand", "draws the course line forward under the empty segment", "wait",
      chars=[char(2, "wait", "draws the course line forward under the empty segment", "keep the cable purchase moving",
@@ -166,9 +166,9 @@ shot(3, "s7", mid_pause(2, 3), "medium", "pov", "tilt", "The sheet tilts as seen
              lab("resp", "firms", "RESPONDENT"), lab("res", "their answers", "RESPONSE")],
      sound=[snd("drop", "answer cards drop into the tray", wt(3, "turn"), "The answers landing")],
      carry="The gold fix on the course line becomes the subject", trans="J cut under So", caption="firms must turn in")
-shot(3, "s8", onset(3, "answers"), "close", "close", "hold", "Still frame so the stamp and the inking line are the only motion",
+shot(3, "s8", onset(3, "answers"), "close", "close", "slow push in", "Easing toward the fix as its date is stamped and the course inks on",
      "Fixes the deadline as a firm gold fix on the course while the money segment stays empty above it",
-     "Flat and close on a gold chart fix cased in ink on the course line; the date stamps under the fix, then the course inks on past it toward the 2027 slot at the right edge, while the empty $142.3 million segment stays dashed at the top of the frame",
+     "Flat and close on a gold chart fix cased in ink on the course line; the date stamps under the fix, then the course inks on past it toward the 2027 slot at the right edge, while the empty $142.3 million segment stays dashed at the top of the frame, the secured gold running in off the left frame edge at its true length, a little under half the segment as $64.2 million is to $142.3 million",
      "That the deadline moves the purchase on while the $142.3 million segment above it is still empty",
      "gold fix", "takes the date stamped under it", "22nd",
      labels=[lab("date", "December 22nd", "DECEMBER 22ND"),
@@ -179,7 +179,7 @@ shot(3, "s8", onset(3, "answers"), "close", "close", "hold", "Still frame so the
 # ---- line 5 ----
 shot(4, "s9", mid_pause(3, 4), "insert", "insert", "creep in", "Creeping onto the empty segment as the pencil meets it",
      "Starts the answer to the hook: the authority's pencil goes to the empty segment to look for ways to fill it",
-     "Close on the empty dashed $142.3 million segment, a gold sliver of secured money at its left; the drafting hand sets its pencil point on the segment's far end",
+     "Close on the empty dashed $142.3 million segment, the secured gold running in off the left frame edge at its true length, a little under half the segment as $64.2 million is to $142.3 million; the drafting hand sets its pencil point on the segment's far end",
      "That the options are measured against that one empty length",
      "the drafting hand", "sets its pencil on the empty segment", "options",
      chars=[char(4, "options", "sets its pencil point on the empty segment", "find money to fill the $142.3 million segment",
@@ -188,7 +188,7 @@ shot(4, "s9", mid_pause(3, 4), "insert", "insert", "creep in", "Creeping onto th
      carry="The pencil leaves the segment for the first row", trans="J cut under Now", caption="its options include")
 shot(4, "s10", onset(4, "more", 1), "medium", "medium", "creep in", "Following the pencil down to each row as it is named",
      "Lists the first two options as the hand draws a pencil leader from the empty segment to each",
-     "The empty segment at the top, the drafting hand drawing a pencil leader from it down to a row, STATE MONEY, then a second leader to USDA AND DOE LOANS",
+     "The empty segment at the top with the secured gold running in off the left frame edge at its true length, a little under half the segment as $64.2 million is to $142.3 million, the drafting hand drawing a pencil leader from it down to a row, STATE MONEY, then a second leader to USDA AND DOE LOANS",
      "Who the federal loans come from: the USDA and DOE programs",
      "the drafting hand", "draws a pencil leader from the empty segment to the first row", "state",
      chars=[char(4, "state", "draws a pencil leader from the empty segment to each option", "find money to fill the $142.3 million segment",

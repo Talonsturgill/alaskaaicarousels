@@ -25,7 +25,7 @@ const SERIF = "'Liberation Serif', 'DejaVu Serif', Georgia, serif";
 const MONO = "'JetBrains Mono', 'DejaVu Sans Mono', monospace";
 
 // sheet layout (frame 0 and s11 share it, every y on the 1080x1920 frame)
-const RX = 892; // right edge for right-aligned text (900 less the s1 creep)
+const RX = 886; // right edge for right-aligned text (900 less the s1 creep)
 const BX0 = 120, BFED = 510, BSEC = 631.25, BX1 = 900; // dollar bar, x in proportion to C47 206.5, C48 64.2, C49 142.3
 const BY0 = 612, BY1 = 680;
 const SEG_R: [number, number] = [BX1, (BY0 + BY1) / 2];
@@ -95,7 +95,7 @@ const Arm: React.FC<{grip: number}> = ({grip}) => (
 );
 
 type Tool = 'pencil' | 'dividers';
-const Hand: React.FC<{x: number; y: number; rot: number; tool: Tool; t: number; lift?: number}> = ({x, y, rot, tool, t, lift = 0}) => {
+const Hand: React.FC<{x: number; y: number; rot: number; tool: Tool; t: number; lift?: number; sc?: number}> = ({x, y, rot, tool, t, lift = 0, sc = 1}) => {
   const breath = Math.sin((2 * Math.PI * t) / 3);
   const grip = tool === 'pencil' ? 70 : 10;
   const body = (shadow: boolean) => (
@@ -122,7 +122,7 @@ const Hand: React.FC<{x: number; y: number; rot: number; tool: Tool; t: number; 
     </g>
   );
   return (
-    <g transform={`translate(${x} ${y}) rotate(${rot})`}>
+    <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${sc})`}>
       <g transform={`translate(${14 + lift * 30} ${20 + lift * 40})`}>{body(true)}</g>
       {body(false)}
     </g>
@@ -218,12 +218,16 @@ const V140Film: React.FC<Props> = ({film, shot, frame}) => {
     const fDiv = s1 ? F('s1_div') : -1e9;
     const aeaK = k(fAea, 0.4);
     const moreO = k(fMore, 0.3);
-    const view = s1 ? zoom(lerp(1.0, 1.01, EASE.inOut(u)), 540, 700) : '';
+    const view = s1 ? zoom(lerp(1.0, 1.035, EASE.inOut(u)), 514, 700) : '';
     // dividers: set slightly open from frame 0, opening as the authority is named, then stepped across on "needs"
-    const pre = s1 ? lerp(40, 92, EASE.inOut(clamp01(frame / Math.max(1, fDiv - sec(0.3))))) : 0;
+    // A7: the points land on the plan's own action peak (the stamp at action.peak_s), keyed to the plan's
+    // second, not to the word's film timing: they are down and still one frame before the stamp and hold.
+    const peakS: number = (shot as any).action?.peak_s ?? 2.683;
+    const fLand = s1 ? resolveAt({s: peakS, offset_s: -0.05} as any, film.timing) : -1e9;
+    const pre = s1 ? lerp(40, 92, EASE.inOut(clamp01(frame / Math.max(1, fLand - sec(0.4))))) : 0;
     const park = s1 ? k(fDiv + sec(0.5), 0.45, EASE.inOut) : 0;
     const pdx = park * 120, pdy = -park * 170;
-    const stepK = s1 ? sp(fDiv - sec(0.27), 0.27) : 0;
+    const stepK = s1 ? EASE.decel(clamp01((frame - (fLand - sec(0.3))) / sec(0.3))) : 0;
     const dRx = lerp(BSEC + pre, BX1, clamp01(stepK));
     const [hx, hy] = dividersHinge(BSEC, dRx, BY0);
     // s11: leaders to rows 3 and 4, then the pencil lifts
@@ -243,7 +247,7 @@ const V140Film: React.FC<Props> = ({film, shot, frame}) => {
         <g clipPath="url(#v140strip)"><Chart v={strip} lw={3.2} /></g>
         <rect x={260} y={312} width={560} height={220} fill="none" stroke={INK} strokeWidth={2} />
         <circle cx={ax} cy={ay} r={6} fill={INK} />
-        <Chip x={ax - 16} y={ay + 22} t="ANCHORAGE" anchor="end" />
+        <Chip x={ax - 16} y={ay + 40} t="ANCHORAGE" anchor="end" />
         {/* the authority's cost share, with a pencil leader to the cable it pays for */}
         <g opacity={aeaK}>
           <path d={`M ${BFED} ${BY0 - 2} L ${BFED} ${BY0 - 12} L ${BX1} ${BY0 - 12} L ${BX1} ${BY0 - 2}`} fill="none" stroke={INK} strokeWidth={2.5} />
@@ -304,13 +308,16 @@ const V140Film: React.FC<Props> = ({film, shot, frame}) => {
         [px, py] = leaderPoint(SEG_R[0], SEG_R[1], rowEnd(3), ROWS_Y[3] - 16, p4);
       }
       const lift = k(fLift, 0.45, EASE.decel);
-      hand = <Hand x={px + lift * 300} y={py + lift * 30} rot={12} tool="pencil" t={t} lift={lift} />;
+      // the payoff hold keeps living: the hand drifts back toward the list and the pencil tips, slowly, no new signal
+      const hold = EASE.inOut(clamp01((frame - (fLift + sec(0.45))) / Math.max(1, shot.from + shot.dur - fLift - sec(0.45))));
+      const sway = Math.sin((frame - fLift) / 11) * 4 * hold;
+      hand = <Hand x={px + lift * 300 - hold * 46 + sway} y={py + lift * 30 - hold * 22} rot={12 + hold * 6} tool="pencil" t={t} lift={lift} />;
     }
   }
 
   // ---------- CHART: the full chart of upper Cook Inlet from above (s2) ----------
   if (id === 's2') {
-    const v: V = {s: lerp(0.64, 0.665, EASE.inOut(u)), cx: 540, cy: 660, X: 540, Y: 780};
+    const v: V = {s: lerp(0.82, 0.88, EASE.inOut(u)), cx: 520, cy: 640, X: 540, Y: 800};
     const glow = k(F('s2_peak') - sec(0.05), 0.3) * (0.8 + 0.2 * Math.sin((frame - F('s2_peak')) / 5));
     const cookO = k(F('s2_cook'), 0.3);
     const [ax, ay] = tp(v, ANCHORAGE[0], ANCHORAGE[1]);
@@ -318,15 +325,15 @@ const V140Film: React.FC<Props> = ({film, shot, frame}) => {
     const [cx, cy] = tp(v, COOK[0], COOK[1]);
     body = (
       <>
-        <defs><clipPath id="v140full"><rect x={60} y={330} width={960} height={900} /></clipPath></defs>
+        <defs><clipPath id="v140full"><rect x={0} y={312} width={W} height={978} /></clipPath></defs>
         <g clipPath="url(#v140full)"><Chart v={v} glow={glow} lw={4 + glow} /></g>
         <circle cx={ax} cy={ay} r={7} fill={INK} />
         <Chip x={ax - 16} y={ay + 18} t="ANCHORAGE" anchor="end" />
         <circle cx={kx} cy={ky} r={7} fill={INK} />
         <Chip x={kx + 20} y={ky + 16} t="KENAI" />
         <Txt x={cx} y={cy} t="Cook Inlet" size={60} italic anchor="middle" fill="#2E5A75" o={cookO} />
-        <Chip x={150} y={1050} t="SCHEMATIC ROUTE," />
-        <Chip x={150} y={1106} t="NOT AS SURVEYED" />
+        <Chip x={150} y={392} t="SCHEMATIC ROUTE," />
+        <Chip x={150} y={448} t="NOT AS SURVEYED" />
       </>
     );
   }
@@ -336,7 +343,7 @@ const V140Film: React.FC<Props> = ({film, shot, frame}) => {
     const s3 = id === 's3';
     const fLand = F('s3_peak');
     const drop = s3 ? 1 - EASE.decel(clamp01((frame - (fLand - sec(0.2))) / sec(0.2))) : 0;
-    const v = s3 ? zoom(lerp(1.0, 1.03, EASE.inOut(u)), 540, 700) : zoom(lerp(0.82, 0.8, EASE.inOut(u)), 540, 700);
+    const v = s3 ? zoom(lerp(1.0, 1.07, EASE.inOut(u)), 540, 700) : zoom(lerp(0.84, 0.8, EASE.inOut(u)), 540, 700);
     const fRows = s3 ? F('s3_rows') : -1e9;
     const fTwo = s3 ? F('s3_two') : -1e9;
     const typed = (txt: string, f0: number) => txt.slice(0, Math.round(txt.length * clamp01((frame - f0) / sec(0.4))));
@@ -375,7 +382,7 @@ const V140Film: React.FC<Props> = ({film, shot, frame}) => {
 
   // ---------- COURSE: the authority draws its course on under the empty segment (s5 close) ----------
   if (id === 's5') {
-    const dx = lerp(14, -14, EASE.inOut(u));
+    const dx = lerp(26, -26, EASE.inOut(u));
     const fRule = F('s5_rule');
     const fPen = F('s5_pen');
     const fSum = F('s5_sum');
@@ -388,7 +395,7 @@ const V140Film: React.FC<Props> = ({film, shot, frame}) => {
     for (let x = 320; x < lineX - 30; x += 220) arrows.push(x);
     body = (
       <g transform={`translate(${dx} 0)`}>
-        <rect x={40} y={430} width={170} height={150} fill={GOLD} stroke={INK} strokeWidth={2} />
+        <rect x={-43} y={430} width={253} height={150} fill={GOLD} stroke={INK} strokeWidth={2} />
         <rect x={210} y={430} width={560} height={150} fill={PAPER} stroke={pulse > 0 ? INK : PHANTOM} strokeWidth={4 + pulse * 5}
           strokeDasharray="34 6 8 6 8 6" />
         <Txt x={490} y={530} t="$142.3 MILLION" size={60} anchor="middle" fill={GREY} />
@@ -402,16 +409,16 @@ const V140Film: React.FC<Props> = ({film, shot, frame}) => {
         <rect x={110} y={LY + 26} width={880} height={96} fill="rgba(200,220,228,0.55)" stroke="#5E7480" strokeWidth={2} rx={4} />
         <rect x={110} y={LY + 58} width={880} height={22} fill="url(#brass)" opacity={0.9} />
         <g opacity={k(fRule - sec(0.05), 0.25)}>
-          <Txt x={140} y={LY + 172} t="AUTHORITY" size={56} font={MONO} weight={700} fill="#2E3D48" />
+          <Txt x={160} y={LY + 172} t="AUTHORITY" size={56} font={MONO} weight={700} fill="#2E3D48" />
         </g>
       </g>
     );
-    hand = <g transform={`translate(${dx} 0)`}><Hand x={lineX} y={LY} rot={40} tool="pencil" t={t} /></g>;
+    hand = <g transform={`translate(${dx} 0)`}><Hand x={lineX} y={LY} rot={40} tool="pencil" t={t} sc={1.5} /></g>;
   }
 
   // ---------- SLOT: a cable plant slot in 2027, clamped and still dashed (s6 insert) ----------
   if (id === 's6') {
-    const v = zoom(lerp(1.0, 1.03, EASE.inOut(u)), 540, 680);
+    const v = zoom(lerp(1.0, 1.06, EASE.inOut(u)), 540, 680);
     const fAim = F('s6_aim');
     const fClamp = F('s6_clamp');
     const fCap = F('s6_cap');
@@ -427,12 +434,12 @@ const V140Film: React.FC<Props> = ({film, shot, frame}) => {
     const rcx = SX + SW + 14 + (1 - c) * 110;
     body = (
       <g transform={v}>
-        <Txt x={140} y={430} t="THE AUTHORITY'S AIM" o={k(fAim, 0.3)} />
-        <rect x={60} y={B0} width={960} height={B1 - B0} fill="#EFE6CF" stroke={INK} strokeOpacity={0.5} strokeWidth={2} />
+        <Txt x={160} y={430} t="THE AUTHORITY'S AIM" o={k(fAim, 0.3)} />
+        <rect x={-20} y={B0} width={1120} height={B1 - B0} fill="#E3D2A8" stroke={INK} strokeOpacity={0.5} strokeWidth={2} />
         {Array.from({length: 13}, (_, i) => 60 + i * 80).map((x) => <line key={x} x1={x} y1={B0} x2={x} y2={B0 + 22} stroke={INK} strokeOpacity={0.35} strokeWidth={2} />)}
-        <rect x={SX} y={B0 + 8} width={SW} height={B1 - B0 - 16} fill={PAPER} stroke={INK} strokeWidth={3} strokeDasharray="22 10" />
+        <rect x={SX} y={B0 + 8} width={SW} height={B1 - B0 - 16} fill="#EBDDBA" stroke={INK} strokeWidth={3} strokeDasharray="22 10" />
         <polyline points={coil.join(' ')} fill="none" stroke={MAG} strokeWidth={5} strokeLinejoin="round" />
-        <circle cx={540} cy={CY} r={14} fill={PAPER} stroke={INK} strokeWidth={2} />
+        <circle cx={540} cy={CY} r={14} fill="#EBDDBA" stroke={INK} strokeWidth={2} />
         <g transform={zoom(lerp(1.3, 1, yrK), 540, 610)}>
           <Txt x={540} y={640} t="2027" size={120} anchor="middle" o={yrK} />
         </g>
@@ -443,14 +450,14 @@ const V140Film: React.FC<Props> = ({film, shot, frame}) => {
             <path d={`M 0 ${B0 - 20} L -36 ${B0 - 20} L -36 ${B1 + 20} L 0 ${B1 + 20}`} fill="none" stroke="url(#brass)" strokeWidth={14} />
           </g>
         ))}
-        <Txt x={140} y={1088} t="CABLE PLANT CAPACITY" o={k(fCap, 0.3)} />
+        <Txt x={160} y={1088} t="CABLE PLANT CAPACITY" o={k(fCap, 0.3)} />
         <line x1={0} y1={990} x2={540} y2={990} stroke={INK} strokeWidth={5} />
         <line x1={540} y1={990} x2={540} y2={B1 + 34} stroke={INK} strokeWidth={5} />
         <Arrow x={160} y={990} />
         <Arrow x={380} y={990} />
       </g>
     );
-    hand = <g transform={v}><Hand x={rcx + 36} y={B0 - 20} rot={-40} tool="dividers" t={t} /></g>;
+    hand = <g transform={v}><Hand x={rcx + 36} y={B0 - 20} rot={-40} tool="dividers" t={t} sc={1.3} /></g>;
   }
 
   // ---------- TRAY: the sheet tilted from the authority's side, the answers drop in (s7 pov) ----------
@@ -470,10 +477,11 @@ const V140Film: React.FC<Props> = ({film, shot, frame}) => {
       );
     };
     layer = (
-      <div style={{position: 'absolute', left: 0, top: 312, width: W, height: 808}}>
+      <div style={{position: 'absolute', left: 0, top: 312, width: W, height: 978, background: '#4A3626'}}>
         <div style={{width: W, height: 808, transform: `perspective(1400px) rotateX(${tilt}deg)`, transformOrigin: '50% 100%'}}>
           <svg width={W} height={808} viewBox={`0 0 ${W} 808`}>
-            <rect x={0} y={0} width={W} height={808} fill={PAPER} />
+            <rect x={0} y={0} width={W} height={808} fill="#4A3626" />
+            <rect x={40} y={10} width={1000} height={798} fill={PAPER} />
             <line x1={0} y1={130} x2={760} y2={130} stroke={INK} strokeWidth={5} />
             {[90, 280, 620].map((x) => <Arrow key={x} x={x} y={130} />)}
             <circle cx={460} cy={130} r={40} fill={GOLD} stroke={INK} strokeWidth={3} />
@@ -500,9 +508,10 @@ const V140Film: React.FC<Props> = ({film, shot, frame}) => {
     const st = k(fDate - sec(0.05), 0.14, EASE.decel);
     const ink = EASE.inOut(clamp01((frame - (fCourse - sec(0.1))) / sec(0.6)));
     const lineX = lerp(540, 1080, ink);
+    const v8 = zoom(lerp(1.0, 1.06, EASE.inOut(u)), 520, 720);
     body = (
-      <>
-        <rect x={40} y={340} width={170} height={120} fill={GOLD} stroke={INK} strokeWidth={2} />
+      <g transform={v8}>
+        <rect x={-133} y={340} width={343} height={120} fill={GOLD} stroke={INK} strokeWidth={2} />
         <rect x={210} y={340} width={760} height={120} fill={PAPER} stroke={PHANTOM} strokeWidth={4} strokeDasharray="34 6 8 6 8 6" />
         <Txt x={590} y={420} t="$142.3 MILLION" size={52} anchor="middle" fill={GREY} />
         <rect x={970} y={620} width={150} height={200} fill={PAPER} stroke={INK} strokeWidth={3} strokeDasharray="16 8" />
@@ -514,29 +523,29 @@ const V140Film: React.FC<Props> = ({film, shot, frame}) => {
         <circle cx={540} cy={LY} r={84} fill="none" stroke={INK} strokeWidth={2} />
         <circle cx={540} cy={LY} r={9} fill={INK} />
         <g opacity={st} transform={zoom(lerp(1.4, 1, st), 510, 880)}>
-          <Txt x={510} y={900} t="DECEMBER 22ND" size={90} anchor="middle" weight={700} ls={-2} />
+          <Txt x={510} y={900} t="DECEMBER 22ND" size={90} anchor="middle" weight={700} ls={-4} />
         </g>
-      </>
+      </g>
     );
   }
 
   // ---------- OPTIONS: the pencil meets the empty segment (s9 insert), then leaders to rows 1 and 2 (s10 medium) ----------
   if (id === 's9') {
-    const v = zoom(lerp(1.0, 1.05, EASE.inOut(u)), 490, 660);
+    const v = zoom(lerp(1.0, 1.09, EASE.inOut(u)), 490, 660);
     const fPen = F('s9_pen');
     const reach = EASE.inOut(clamp01((frame - (fPen - sec(0.7))) / sec(0.7)));
-    const tx = lerp(900, 780, reach), ty = lerp(1010, 760, reach);
+    const tx = lerp(900, 780, reach), ty = lerp(420, 560, reach);
     body = (
       <g transform={v}>
-        <rect x={40} y={560} width={160} height={200} fill={GOLD} stroke={INK} strokeWidth={2} />
+        <rect x={-62} y={560} width={262} height={200} fill={GOLD} stroke={INK} strokeWidth={2} />
         <rect x={200} y={560} width={580} height={200} fill={PAPER} stroke={PHANTOM} strokeWidth={5} strokeDasharray="40 8 10 8 10 8" />
         <Txt x={490} y={686} t="$142.3 MILLION" size={72} anchor="middle" fill={GREY} />
       </g>
     );
-    hand = <g transform={v}><Hand x={tx} y={ty} rot={35} tool="pencil" t={t} /></g>;
+    hand = <g transform={v}><Hand x={tx} y={ty} rot={-38} tool="pencil" t={t} sc={2.0} /></g>;
   }
   if (id === 's10') {
-    const v = zoom(lerp(1.0, 1.025, EASE.inOut(u)), 540, 700);
+    const v = zoom(lerp(1.0, 1.05, EASE.inOut(u)), 520, 700);
     const fP1 = F('s10_pen');
     const fP2 = F('s10_o2');
     const S0: [number, number] = [900, 450];
@@ -552,7 +561,7 @@ const V140Film: React.FC<Props> = ({film, shot, frame}) => {
     const typed = (s: string, f0: number) => s.slice(0, Math.round(s.length * clamp01((frame - f0) / sec(0.3))));
     body = (
       <g transform={v}>
-        <rect x={40} y={380} width={150} height={140} fill={GOLD} stroke={INK} strokeWidth={2} />
+        <rect x={-130} y={380} width={320} height={140} fill={GOLD} stroke={INK} strokeWidth={2} />
         <rect x={190} y={380} width={710} height={140} fill={PAPER} stroke={PHANTOM} strokeWidth={4} strokeDasharray="34 6 8 6 8 6" />
         <Txt x={545} y={470} t="$142.3 MILLION" size={60} anchor="middle" fill={GREY} />
         <path d={leaderPath(S0[0], S0[1], r1[0], r1[1], 1010)} fill="none" stroke={GREY} strokeWidth={3} pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - p1} />
@@ -587,6 +596,8 @@ const V140Film: React.FC<Props> = ({film, shot, frame}) => {
         <defs><clipPath id="v140table"><rect x={0} y={0} width={W} height={1290} /></clipPath></defs>
         <g clipPath="url(#v140table)">{hand}</g>
         <rect x={0} y={0} width={W} height={H} fill="url(#v140lamp)" />
+        {/* each setup sits at its own distance from the table lamp: the setups of s2, s4, s6, s8 and s10 sit further from it, so each cut also changes the light */}
+        {['s2', 's4', 's6', 's8', 's10'].includes(id) && <rect x={0} y={0} width={W} height={H} fill="#3A2A14" opacity={0.09} />}
       </svg>
     </div>
   );

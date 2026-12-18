@@ -1,5 +1,5 @@
 {
- "sha256": "16d3be2c186fc17cc3a76d168202a5e81ce9bbb67acc1019e275b1a088da3697",
+ "sha256": "e4de0d3acc124ea5494edd049002f36a2cef0c9b60374e0fba50ae868f467415",
  "sound_check": {
   "check": "sound_check",
   "version": 3,
@@ -57,30 +57,35 @@
   "version": 3,
   "file": "out/2026-12-17/reel/build/animatic.mp4",
   "kind": "film",
-  "verdict": "fail",
-  "failures": [
-   "only 2 composition(s) held 1.5s or more, want at least 3: this is a still picture, not a video",
-   "one composition fills 65% of the picture time, the most allowed is 50%",
-   "once pan and zoom are taken out, a median 3.6% of the frame moves, want at least 4%: nothing in the picture is animated"
-  ],
+  "verdict": "pass",
+  "failures": [],
   "measurements": {
    "seconds_sampled": 34.5,
    "samples": 69,
-   "mean_frame_change": 3.36,
-   "mean_change_after_pan_zoom": 3.68,
-   "cuts": 1,
-   "compositions": 2,
+   "mean_frame_change": 6.35,
+   "mean_change_after_pan_zoom": 6.51,
+   "cuts": 10,
+   "compositions": 11,
    "composition_seconds": [
-    12.0,
-    22.5
+    4.5,
+    2.0,
+    4.0,
+    1.5,
+    3.0,
+    4.0,
+    1.5,
+    3.5,
+    2.0,
+    4.0,
+    4.5
    ],
-   "dominant_share": 0.652,
-   "live_motion_median": 0.036,
-   "live_motion_mean": 0.0622,
+   "dominant_share": 0.13,
+   "live_motion_median": 0.0449,
+   "live_motion_mean": 0.0524,
    "black_seconds": 0.0,
    "opening_first_frame_black": false,
-   "opening_first_second_motion": 0.036,
-   "opening_live_motion_median": 0.0336
+   "opening_first_second_motion": 0.039,
+   "opening_live_motion_median": 0.0428
   },
   "thresholds": {
    "min_compositions": 3,
