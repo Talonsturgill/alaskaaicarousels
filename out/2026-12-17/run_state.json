@@ -8,7 +8,7 @@
   "craft_refresh": "done",
   "research": "done",
   "claims": "done",
-  "docket": "pending",
+  "docket": "done",
   "gas_watch": "pending",
   "selection": "pending",
   "directors_room": "pending",
@@ -44,6 +44,11 @@
   "claims": [
    "out/2026-12-17/claims.json",
    "claims_check PASS 110/110 usable, 102 primary; 13 stories surviving, 13 killed claims"
+  ],
+  "docket": [
+   "ledger/docket.json (18 items re-verified incl. 17 rotten, FNSB Ordinance 2026-42 hearing dates added, new item fnsbsd-ai-policy)",
+   "scripts/ask_answers.py + scripts/site_build.py lossless payload packing (kind, agency, outlet table): headroom 1,815 bytes, under 5,000",
+   "watch.json failed none; agency_watch candidates none, failed none"
   ]
  }
 }
