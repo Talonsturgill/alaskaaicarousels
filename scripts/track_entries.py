@@ -28,8 +28,10 @@ PICKS = [
 
 def main() -> int:
     pre = "::notice::" if "--notices" in sys.argv else ""
+    half = sys.argv[sys.argv.index("--half") + 1] if "--half" in sys.argv else None
+    picks = PICKS if half is None else (PICKS[:7] if half == "1" else PICKS[7:])
     metas = {}
-    for item, want in PICKS:
+    for item, want in picks:
         if item not in metas:
             metas[item] = json.loads(ms.get("https://archive.org/metadata/" + urllib.parse.quote(item)))
         meta = metas[item]

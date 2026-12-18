@@ -41,4 +41,6 @@ jobs:
         with:
           python-version: '3.11'
       - name: Resolve the picked tracks
-        run: python3 scripts/track_entries.py --notices
+        run: python3 scripts/track_entries.py --notices --half 1
+      - if: always()
+        run: python3 scripts/track_entries.py --notices --half 2
