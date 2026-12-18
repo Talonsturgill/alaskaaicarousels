@@ -1,0 +1,817 @@
+{
+ "kind": "voice_timing",
+ "version": 1,
+ "voice_sha256": "d6fc4b1a3381c2bd90c3399ce53216db14b31dcd8d6f94aa2954bb5ad4be2472",
+ "locked_utc": "2026-12-18T07:36:23Z",
+ "voice": "Sulafat",
+ "narration_sha256": "ead5434410de175b3e047f90ef0bf0a58718a44dc412e2fcb82047c09cd4d599",
+ "pauses": [
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.7
+ ],
+ "takes_sha256": "48b451feccc168c77a6955764a9b040a4de5e58e82a25b2519179e6356e32dfa",
+ "lead_s": 0.15,
+ "gap_s": 0.3,
+ "method": "syllable_estimate",
+ "lines": [
+  {
+   "index": 0,
+   "text": "Two hundred million dollars of Alaska state money, committed by AIDEA's board since October, the governor says.",
+   "start_s": 0.15,
+   "end_s": 6.37,
+   "take": "810c82831df220de51e7.wav",
+   "seconds": 6.22
+  },
+  {
+   "index": 1,
+   "text": "But four days in, KTUU reports, AIDEA's Becky Windt Pearson is looking at how decisions were made.",
+   "start_s": 6.67,
+   "end_s": 13.26,
+   "take": "c2d9cd760b872d377177.wav",
+   "seconds": 6.59
+  },
+  {
+   "index": 2,
+   "text": "So she told the station the agency is working with the Attorney General's Office on that review.",
+   "start_s": 13.56,
+   "end_s": 17.77,
+   "take": "d39030b347c735936b01.wav",
+   "seconds": 4.21
+  },
+  {
+   "index": 3,
+   "text": "Which means the data center investments of AIDEA's Alaska Data Corporation subsidiary are under review.",
+   "start_s": 18.07,
+   "end_s": 24.19,
+   "take": "6739ba6112a34c4f7c7e.wav",
+   "seconds": 6.12
+  },
+  {
+   "index": 4,
+   "text": "Yet the review also takes in thirty square miles of state land in Houston.",
+   "start_s": 24.49,
+   "end_s": 29.17,
+   "take": "05ea78d7a5794eb03224.wav",
+   "seconds": 4.68
+  },
+  {
+   "index": 5,
+   "text": "So while it reviews, the agency has pledged to pause all discretionary action.",
+   "start_s": 29.87,
+   "end_s": 34.48,
+   "take": "31c44ce695920dcf4149.wav",
+   "seconds": 4.61
+  }
+ ],
+ "words": [
+  {
+   "w": "Two",
+   "norm": "two",
+   "start_s": 0.15,
+   "end_s": 0.351,
+   "line": 0,
+   "i": 0
+  },
+  {
+   "w": "hundred",
+   "norm": "hundred",
+   "start_s": 0.351,
+   "end_s": 0.752,
+   "line": 0,
+   "i": 1
+  },
+  {
+   "w": "million",
+   "norm": "million",
+   "start_s": 0.752,
+   "end_s": 1.153,
+   "line": 0,
+   "i": 2
+  },
+  {
+   "w": "dollars",
+   "norm": "dollars",
+   "start_s": 1.153,
+   "end_s": 1.555,
+   "line": 0,
+   "i": 3
+  },
+  {
+   "w": "of",
+   "norm": "of",
+   "start_s": 1.555,
+   "end_s": 1.755,
+   "line": 0,
+   "i": 4
+  },
+  {
+   "w": "Alaska",
+   "norm": "alaska",
+   "start_s": 1.755,
+   "end_s": 2.357,
+   "line": 0,
+   "i": 5
+  },
+  {
+   "w": "state",
+   "norm": "state",
+   "start_s": 2.357,
+   "end_s": 2.558,
+   "line": 0,
+   "i": 6
+  },
+  {
+   "w": "money",
+   "norm": "money",
+   "start_s": 2.558,
+   "end_s": 2.959,
+   "line": 0,
+   "i": 7
+  },
+  {
+   "w": "committed",
+   "norm": "committed",
+   "start_s": 3.059,
+   "end_s": 3.661,
+   "line": 0,
+   "i": 8
+  },
+  {
+   "w": "by",
+   "norm": "by",
+   "start_s": 3.661,
+   "end_s": 3.862,
+   "line": 0,
+   "i": 9
+  },
+  {
+   "w": "AIDEA's",
+   "norm": "aideas",
+   "start_s": 3.862,
+   "end_s": 4.263,
+   "line": 0,
+   "i": 10
+  },
+  {
+   "w": "board",
+   "norm": "board",
+   "start_s": 4.263,
+   "end_s": 4.464,
+   "line": 0,
+   "i": 11
+  },
+  {
+   "w": "since",
+   "norm": "since",
+   "start_s": 4.464,
+   "end_s": 4.665,
+   "line": 0,
+   "i": 12
+  },
+  {
+   "w": "October",
+   "norm": "october",
+   "start_s": 4.665,
+   "end_s": 5.266,
+   "line": 0,
+   "i": 13
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 5.367,
+   "end_s": 5.567,
+   "line": 0,
+   "i": 14
+  },
+  {
+   "w": "governor",
+   "norm": "governor",
+   "start_s": 5.567,
+   "end_s": 6.169,
+   "line": 0,
+   "i": 15
+  },
+  {
+   "w": "says",
+   "norm": "says",
+   "start_s": 6.169,
+   "end_s": 6.37,
+   "line": 0,
+   "i": 16
+  },
+  {
+   "w": "But",
+   "norm": "but",
+   "start_s": 6.67,
+   "end_s": 6.934,
+   "line": 1,
+   "i": 17
+  },
+  {
+   "w": "four",
+   "norm": "four",
+   "start_s": 6.934,
+   "end_s": 7.197,
+   "line": 1,
+   "i": 18
+  },
+  {
+   "w": "days",
+   "norm": "days",
+   "start_s": 7.197,
+   "end_s": 7.461,
+   "line": 1,
+   "i": 19
+  },
+  {
+   "w": "in",
+   "norm": "in",
+   "start_s": 7.461,
+   "end_s": 7.724,
+   "line": 1,
+   "i": 20
+  },
+  {
+   "w": "KTUU",
+   "norm": "ktuu",
+   "start_s": 7.856,
+   "end_s": 8.12,
+   "line": 1,
+   "i": 21
+  },
+  {
+   "w": "reports",
+   "norm": "reports",
+   "start_s": 8.12,
+   "end_s": 8.647,
+   "line": 1,
+   "i": 22
+  },
+  {
+   "w": "AIDEA's",
+   "norm": "aideas",
+   "start_s": 8.779,
+   "end_s": 9.306,
+   "line": 1,
+   "i": 23
+  },
+  {
+   "w": "Becky",
+   "norm": "becky",
+   "start_s": 9.306,
+   "end_s": 9.833,
+   "line": 1,
+   "i": 24
+  },
+  {
+   "w": "Windt",
+   "norm": "windt",
+   "start_s": 9.833,
+   "end_s": 10.097,
+   "line": 1,
+   "i": 25
+  },
+  {
+   "w": "Pearson",
+   "norm": "pearson",
+   "start_s": 10.097,
+   "end_s": 10.624,
+   "line": 1,
+   "i": 26
+  },
+  {
+   "w": "is",
+   "norm": "is",
+   "start_s": 10.624,
+   "end_s": 10.888,
+   "line": 1,
+   "i": 27
+  },
+  {
+   "w": "looking",
+   "norm": "looking",
+   "start_s": 10.888,
+   "end_s": 11.415,
+   "line": 1,
+   "i": 28
+  },
+  {
+   "w": "at",
+   "norm": "at",
+   "start_s": 11.415,
+   "end_s": 11.678,
+   "line": 1,
+   "i": 29
+  },
+  {
+   "w": "how",
+   "norm": "how",
+   "start_s": 11.678,
+   "end_s": 11.942,
+   "line": 1,
+   "i": 30
+  },
+  {
+   "w": "decisions",
+   "norm": "decisions",
+   "start_s": 11.942,
+   "end_s": 12.733,
+   "line": 1,
+   "i": 31
+  },
+  {
+   "w": "were",
+   "norm": "were",
+   "start_s": 12.733,
+   "end_s": 12.996,
+   "line": 1,
+   "i": 32
+  },
+  {
+   "w": "made",
+   "norm": "made",
+   "start_s": 12.996,
+   "end_s": 13.26,
+   "line": 1,
+   "i": 33
+  },
+  {
+   "w": "So",
+   "norm": "so",
+   "start_s": 13.56,
+   "end_s": 13.716,
+   "line": 2,
+   "i": 34
+  },
+  {
+   "w": "she",
+   "norm": "she",
+   "start_s": 13.716,
+   "end_s": 13.872,
+   "line": 2,
+   "i": 35
+  },
+  {
+   "w": "told",
+   "norm": "told",
+   "start_s": 13.872,
+   "end_s": 14.028,
+   "line": 2,
+   "i": 36
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 14.028,
+   "end_s": 14.184,
+   "line": 2,
+   "i": 37
+  },
+  {
+   "w": "station",
+   "norm": "station",
+   "start_s": 14.184,
+   "end_s": 14.496,
+   "line": 2,
+   "i": 38
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 14.496,
+   "end_s": 14.651,
+   "line": 2,
+   "i": 39
+  },
+  {
+   "w": "agency",
+   "norm": "agency",
+   "start_s": 14.651,
+   "end_s": 15.119,
+   "line": 2,
+   "i": 40
+  },
+  {
+   "w": "is",
+   "norm": "is",
+   "start_s": 15.119,
+   "end_s": 15.275,
+   "line": 2,
+   "i": 41
+  },
+  {
+   "w": "working",
+   "norm": "working",
+   "start_s": 15.275,
+   "end_s": 15.587,
+   "line": 2,
+   "i": 42
+  },
+  {
+   "w": "with",
+   "norm": "with",
+   "start_s": 15.587,
+   "end_s": 15.743,
+   "line": 2,
+   "i": 43
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 15.743,
+   "end_s": 15.899,
+   "line": 2,
+   "i": 44
+  },
+  {
+   "w": "Attorney",
+   "norm": "attorney",
+   "start_s": 15.899,
+   "end_s": 16.367,
+   "line": 2,
+   "i": 45
+  },
+  {
+   "w": "General's",
+   "norm": "generals",
+   "start_s": 16.367,
+   "end_s": 16.834,
+   "line": 2,
+   "i": 46
+  },
+  {
+   "w": "Office",
+   "norm": "office",
+   "start_s": 16.834,
+   "end_s": 17.146,
+   "line": 2,
+   "i": 47
+  },
+  {
+   "w": "on",
+   "norm": "on",
+   "start_s": 17.146,
+   "end_s": 17.302,
+   "line": 2,
+   "i": 48
+  },
+  {
+   "w": "that",
+   "norm": "that",
+   "start_s": 17.302,
+   "end_s": 17.458,
+   "line": 2,
+   "i": 49
+  },
+  {
+   "w": "review",
+   "norm": "review",
+   "start_s": 17.458,
+   "end_s": 17.77,
+   "line": 2,
+   "i": 50
+  },
+  {
+   "w": "Which",
+   "norm": "which",
+   "start_s": 18.07,
+   "end_s": 18.267,
+   "line": 3,
+   "i": 51
+  },
+  {
+   "w": "means",
+   "norm": "means",
+   "start_s": 18.267,
+   "end_s": 18.465,
+   "line": 3,
+   "i": 52
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 18.465,
+   "end_s": 18.662,
+   "line": 3,
+   "i": 53
+  },
+  {
+   "w": "data",
+   "norm": "data",
+   "start_s": 18.662,
+   "end_s": 19.057,
+   "line": 3,
+   "i": 54
+  },
+  {
+   "w": "center",
+   "norm": "center",
+   "start_s": 19.057,
+   "end_s": 19.452,
+   "line": 3,
+   "i": 55
+  },
+  {
+   "w": "investments",
+   "norm": "investments",
+   "start_s": 19.452,
+   "end_s": 20.044,
+   "line": 3,
+   "i": 56
+  },
+  {
+   "w": "of",
+   "norm": "of",
+   "start_s": 20.044,
+   "end_s": 20.242,
+   "line": 3,
+   "i": 57
+  },
+  {
+   "w": "AIDEA's",
+   "norm": "aideas",
+   "start_s": 20.242,
+   "end_s": 20.636,
+   "line": 3,
+   "i": 58
+  },
+  {
+   "w": "Alaska",
+   "norm": "alaska",
+   "start_s": 20.636,
+   "end_s": 21.229,
+   "line": 3,
+   "i": 59
+  },
+  {
+   "w": "Data",
+   "norm": "data",
+   "start_s": 21.229,
+   "end_s": 21.624,
+   "line": 3,
+   "i": 60
+  },
+  {
+   "w": "Corporation",
+   "norm": "corporation",
+   "start_s": 21.624,
+   "end_s": 22.413,
+   "line": 3,
+   "i": 61
+  },
+  {
+   "w": "subsidiary",
+   "norm": "subsidiary",
+   "start_s": 22.413,
+   "end_s": 23.203,
+   "line": 3,
+   "i": 62
+  },
+  {
+   "w": "are",
+   "norm": "are",
+   "start_s": 23.203,
+   "end_s": 23.4,
+   "line": 3,
+   "i": 63
+  },
+  {
+   "w": "under",
+   "norm": "under",
+   "start_s": 23.4,
+   "end_s": 23.795,
+   "line": 3,
+   "i": 64
+  },
+  {
+   "w": "review",
+   "norm": "review",
+   "start_s": 23.795,
+   "end_s": 24.19,
+   "line": 3,
+   "i": 65
+  },
+  {
+   "w": "Yet",
+   "norm": "yet",
+   "start_s": 24.49,
+   "end_s": 24.724,
+   "line": 4,
+   "i": 66
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 24.724,
+   "end_s": 24.958,
+   "line": 4,
+   "i": 67
+  },
+  {
+   "w": "review",
+   "norm": "review",
+   "start_s": 24.958,
+   "end_s": 25.426,
+   "line": 4,
+   "i": 68
+  },
+  {
+   "w": "also",
+   "norm": "also",
+   "start_s": 25.426,
+   "end_s": 25.894,
+   "line": 4,
+   "i": 69
+  },
+  {
+   "w": "takes",
+   "norm": "takes",
+   "start_s": 25.894,
+   "end_s": 26.362,
+   "line": 4,
+   "i": 70
+  },
+  {
+   "w": "in",
+   "norm": "in",
+   "start_s": 26.362,
+   "end_s": 26.596,
+   "line": 4,
+   "i": 71
+  },
+  {
+   "w": "thirty",
+   "norm": "thirty",
+   "start_s": 26.596,
+   "end_s": 27.064,
+   "line": 4,
+   "i": 72
+  },
+  {
+   "w": "square",
+   "norm": "square",
+   "start_s": 27.064,
+   "end_s": 27.298,
+   "line": 4,
+   "i": 73
+  },
+  {
+   "w": "miles",
+   "norm": "miles",
+   "start_s": 27.298,
+   "end_s": 27.766,
+   "line": 4,
+   "i": 74
+  },
+  {
+   "w": "of",
+   "norm": "of",
+   "start_s": 27.766,
+   "end_s": 28.0,
+   "line": 4,
+   "i": 75
+  },
+  {
+   "w": "state",
+   "norm": "state",
+   "start_s": 28.0,
+   "end_s": 28.234,
+   "line": 4,
+   "i": 76
+  },
+  {
+   "w": "land",
+   "norm": "land",
+   "start_s": 28.234,
+   "end_s": 28.468,
+   "line": 4,
+   "i": 77
+  },
+  {
+   "w": "in",
+   "norm": "in",
+   "start_s": 28.468,
+   "end_s": 28.702,
+   "line": 4,
+   "i": 78
+  },
+  {
+   "w": "Houston",
+   "norm": "houston",
+   "start_s": 28.702,
+   "end_s": 29.17,
+   "line": 4,
+   "i": 79
+  },
+  {
+   "w": "So",
+   "norm": "so",
+   "start_s": 29.87,
+   "end_s": 30.066,
+   "line": 5,
+   "i": 80
+  },
+  {
+   "w": "while",
+   "norm": "while",
+   "start_s": 30.066,
+   "end_s": 30.459,
+   "line": 5,
+   "i": 81
+  },
+  {
+   "w": "it",
+   "norm": "it",
+   "start_s": 30.459,
+   "end_s": 30.655,
+   "line": 5,
+   "i": 82
+  },
+  {
+   "w": "reviews",
+   "norm": "reviews",
+   "start_s": 30.655,
+   "end_s": 31.047,
+   "line": 5,
+   "i": 83
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 31.145,
+   "end_s": 31.341,
+   "line": 5,
+   "i": 84
+  },
+  {
+   "w": "agency",
+   "norm": "agency",
+   "start_s": 31.341,
+   "end_s": 31.93,
+   "line": 5,
+   "i": 85
+  },
+  {
+   "w": "has",
+   "norm": "has",
+   "start_s": 31.93,
+   "end_s": 32.126,
+   "line": 5,
+   "i": 86
+  },
+  {
+   "w": "pledged",
+   "norm": "pledged",
+   "start_s": 32.126,
+   "end_s": 32.518,
+   "line": 5,
+   "i": 87
+  },
+  {
+   "w": "to",
+   "norm": "to",
+   "start_s": 32.518,
+   "end_s": 32.714,
+   "line": 5,
+   "i": 88
+  },
+  {
+   "w": "pause",
+   "norm": "pause",
+   "start_s": 32.714,
+   "end_s": 32.911,
+   "line": 5,
+   "i": 89
+  },
+  {
+   "w": "all",
+   "norm": "all",
+   "start_s": 32.911,
+   "end_s": 33.107,
+   "line": 5,
+   "i": 90
+  },
+  {
+   "w": "discretionary",
+   "norm": "discretionary",
+   "start_s": 33.107,
+   "end_s": 34.088,
+   "line": 5,
+   "i": 91
+  },
+  {
+   "w": "action",
+   "norm": "action",
+   "start_s": 34.088,
+   "end_s": 34.48,
+   "line": 5,
+   "i": 92
+  }
+ ],
+ "length_s": 34.48
+}

@@ -1,0 +1,37 @@
+{
+  "agent": "fact-checker",
+  "edition": "2026-12-17-velocity-1",
+  "scope": "Re-sign of line 1 only (narration_proposed.json). Lines 2 to 6 are byte-identical to the lines signed in sign.json (line 6 is that sign's own fix) and stand as signed there.",
+  "verdict": "signed_with_edits",
+  "lines": [
+    {
+      "n": 1,
+      "claims": ["C04", "C05"],
+      "ok": false,
+      "proposed": "December 15th, Alaska's governor addressed data centers and AI, the Juneau Independent reported.",
+      "evidence": "C05 (capture line 42): \"Kreiss-Tomkins was also asked about his stance on data centers and AI in Alaska.\" His recorded answer (C07, capture line 43) is \"legislation around regulation of data center development in Alaska\"; no sentence on the page has him speaking about AI. C04 (capture line 23): \"takes questions from media before opening the Governor's House to the public on Tuesday, Dec. 15, 2026.\"",
+      "fix": "December 15th, Alaska's governor fielded data centers and AI questions, the Juneau Independent reported."
+    }
+  ],
+  "signed_line_1": "December 15th, Alaska's governor fielded data centers and AI questions, the Juneau Independent reported.",
+  "signed_alternatives": [
+    {
+      "line": "December 15th, data centers and AI came up for Alaska's governor, the Juneau Independent reported.",
+      "claims": ["C04", "C05"],
+      "fact_ok": true,
+      "evidence": "C05: \"was also asked about his stance on data centers and AI in Alaska.\" 'Came up for' says only that the topic was put to him, which is what the page says. Date from C04.",
+      "lint_warning": "hook_who 'Alaska's governor' starts at word 10, outside the first nine words the brief requires. Factually signed; it needs a lint waiver or a reword (e.g. 'the governor' only if hook_who is changed) before use."
+    }
+  ],
+  "copy_json_ok": true,
+  "copy_json_evidence": "copy.json was not part of this change and stands as checked in sign.json.",
+  "notes": [
+    {
+      "id": "f1",
+      "rubric": "FACT",
+      "where": "line 1",
+      "evidence": "Source: \"Kreiss-Tomkins was also asked about his stance on data centers and AI in Alaska.\" His quoted answer covers data center development only. claims.json killed list: \"Kreiss-Tomkins proposed regulating AI itself\" (AI words are the reporter's question, C05).",
+      "note": "'Addressed data centers and AI' says he spoke to AI. The page shows AI only in the question put to him, so the verb must carry the question, not an answer. 'Fielded ... questions' keeps 'data centers' at word 6, the same position as 'addressed', with a two-syllable verb."
+    }
+  ]
+}

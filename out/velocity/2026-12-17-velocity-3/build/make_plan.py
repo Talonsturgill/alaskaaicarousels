@@ -186,7 +186,7 @@ for li, d in S:
     events.append({"prop": pid, "act": "show", "at": {"line": f"l{li+1}", "word": pw}})
 kit = {"scenes": {"ledger": {"set": "office", "set_args": {}, "actors": [], "props": props, "events": events}},
        "shots": {d['shot_id']: {"scene": "ledger", "component": "V3Film"} for li, d in S},
-       "captions": True, "tag": "FROM OMB BUDGET RECORDS",
+       "captions": True, "tag": "",
        "grade": {"warmth": 0.03, "vignette": 0.35, "grain": 0.03, "bloom": 0.25}}
 (E / 'build/kit.json').write_text(json.dumps(kit, indent=1) + "\n")
 print('ok', LENGTH)

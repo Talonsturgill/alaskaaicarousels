@@ -73,3 +73,15 @@
 - reel_voice.match spelled-number/AIDEA/name gap logged in out/2026-12-17/automation_retro.md (fix owed weekly, plus PRODUCER_KIT warning).
 - Brief: out/2026-12-17/briefs/4.6-build2-velocity-producer-2.md (voice from handoff step 3, then steps 3 to 7; 15 Gemini takes left for v2; a line that still fails the gate is reworded, noted for a fresh sign, and the producer stops). Checkpoint saved.
 - Next runner: after the producer, the judge scores v2's cut (fresh video-judge), then publish per velocity_routine Phase 4.
+
+## phase 4.6 velocity v1 after script sign: SPAWN 1 build producer (v1 only; v2/v3 build producers untouched)
+- v1 sign.json signed_with_edits APPLIED: line 6 -> "...in the legislative session that opens in January." (January 19th was OMB, not the JI). copy.json document_title now ends ", the Juneau Independent reports".
+- reel_voice --lint --film clean, 95 words; fact_check {by fact-checker, lines_sha256 9c5505d3...38d2, open_flags []} (scene_plan.sha_of, method verified on v2). Room round voice. Gemini v1 0/18, run 22/60.
+- Brief: out/2026-12-17/briefs/4.6-build-velocity-producer-1.md (risk words Juneau / five hundred million dollar / December 15th / AI; v2 matcher lesson, 0.7 line floor, 0.9 cut; H3 "data centers" by 3.15 s; reword-and-stop path). Checkpoint saved.
+- Next runner: after the producer, a fresh video-judge scores v1's cut, then publish per velocity_routine Phase 4.
+
+## phase 4.6 velocity v1 after H3 block: SPAWN 1 build2 producer (v1 only; v2/v3 untouched)
+- sign2.json alternative ("data centers and AI came up for Alaska's governor") not usable: H3 needs hook_who AND hook_stake starting by lead+3.0 s, and any reorder putting the stake first pushes "Alaska's" past ~3.2 s. No reword tried; signed line used, so no re-sign owed.
+- narration.json line 1 + hook_options[0] = sign2 signed_line_1 ("...fielded data centers and AI questions..."); old kept as narration_signed_v1.json. lint --film clean 94 words; fact_check lines_sha256 50108a6d...63a2 (scene_plan.sha_of). Room still round voice.
+- Brief: out/2026-12-17/briefs/4.6-build2-velocity-producer-1.md (re-voice line 1 only, submit voice --words, through the cut). Gemini v1 6/18, run 31/60 at the stop.
+- Next runner: after the producer, a fresh video-judge scores v1's cut, then publish per velocity_routine Phase 4.

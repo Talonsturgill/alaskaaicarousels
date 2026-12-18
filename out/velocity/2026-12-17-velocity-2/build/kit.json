@@ -1,0 +1,384 @@
+{
+ "scenes": {
+  "film": {
+   "set": "office",
+   "set_args": {},
+   "actors": [],
+   "props": [
+    {
+     "id": "k_s1",
+     "type": "chip",
+     "x": -400,
+     "y": -400,
+     "args": {
+      "text": ".",
+      "fill": "#000"
+     }
+    },
+    {
+     "id": "k_s2",
+     "type": "chip",
+     "x": -400,
+     "y": -400,
+     "args": {
+      "text": ".",
+      "fill": "#000"
+     }
+    },
+    {
+     "id": "k_s3",
+     "type": "chip",
+     "x": -400,
+     "y": -400,
+     "args": {
+      "text": ".",
+      "fill": "#000"
+     }
+    },
+    {
+     "id": "k_s5",
+     "type": "chip",
+     "x": -400,
+     "y": -400,
+     "args": {
+      "text": ".",
+      "fill": "#000"
+     }
+    },
+    {
+     "id": "k_s6",
+     "type": "chip",
+     "x": -400,
+     "y": -400,
+     "args": {
+      "text": ".",
+      "fill": "#000"
+     }
+    },
+    {
+     "id": "k_s7",
+     "type": "chip",
+     "x": -400,
+     "y": -400,
+     "args": {
+      "text": ".",
+      "fill": "#000"
+     }
+    },
+    {
+     "id": "k_s8",
+     "type": "chip",
+     "x": -400,
+     "y": -400,
+     "args": {
+      "text": ".",
+      "fill": "#000"
+     }
+    },
+    {
+     "id": "k_s9",
+     "type": "chip",
+     "x": -400,
+     "y": -400,
+     "args": {
+      "text": ".",
+      "fill": "#000"
+     }
+    },
+    {
+     "id": "k_s10",
+     "type": "chip",
+     "x": -400,
+     "y": -400,
+     "args": {
+      "text": ".",
+      "fill": "#000"
+     }
+    },
+    {
+     "id": "k_s11",
+     "type": "chip",
+     "x": -400,
+     "y": -400,
+     "args": {
+      "text": ".",
+      "fill": "#000"
+     }
+    },
+    {
+     "id": "k_s14",
+     "type": "chip",
+     "x": -400,
+     "y": -400,
+     "args": {
+      "text": ".",
+      "fill": "#000"
+     }
+    }
+   ],
+   "events": [
+    {
+     "prop": "k_s1",
+     "act": "show",
+     "at": {
+      "line": "l1",
+      "word": "million"
+     }
+    },
+    {
+     "prop": "k_s2",
+     "act": "show",
+     "at": {
+      "line": "l1",
+      "word": "committed"
+     }
+    },
+    {
+     "prop": "k_s3",
+     "act": "show",
+     "at": {
+      "line": "l2",
+      "word": "four"
+     }
+    },
+    {
+     "prop": "k_s5",
+     "act": "show",
+     "at": {
+      "line": "l2",
+      "word": "decisions"
+     }
+    },
+    {
+     "prop": "k_s6",
+     "act": "show",
+     "at": {
+      "line": "l3",
+      "word": "station"
+     }
+    },
+    {
+     "prop": "k_s7",
+     "act": "show",
+     "at": {
+      "line": "l3",
+      "word": "Attorney"
+     }
+    },
+    {
+     "prop": "k_s8",
+     "act": "show",
+     "at": {
+      "line": "l4",
+      "word": "investments"
+     }
+    },
+    {
+     "prop": "k_s9",
+     "act": "show",
+     "at": {
+      "line": "l4",
+      "word": "review"
+     }
+    },
+    {
+     "prop": "k_s10",
+     "act": "show",
+     "at": {
+      "line": "l5",
+      "word": "also"
+     }
+    },
+    {
+     "prop": "k_s11",
+     "act": "show",
+     "at": {
+      "line": "l5",
+      "word": "thirty"
+     }
+    },
+    {
+     "prop": "k_s14",
+     "act": "show",
+     "at": {
+      "line": "l6",
+      "word": "pause"
+     }
+    }
+   ]
+  },
+  "office": {
+   "set": "office",
+   "set_args": {
+    "easel_x": 730,
+    "easel_y0": 585,
+    "easel_y1": 1385,
+    "easel_w": 500
+   },
+   "actors": [
+    {
+     "id": "wp",
+     "cast": "official",
+     "x": 300,
+     "y": 1560,
+     "scale": 1.5,
+     "speaks": false,
+     "emotion": "neutral",
+     "look_at": "prop:list"
+    }
+   ],
+   "props": [
+    {
+     "id": "list",
+     "type": "notice",
+     "x": 510,
+     "y": 640,
+     "args": {
+      "ref": "AIDEA  /  UNDER REVIEW",
+      "title": "Recent decisions",
+      "subtitle": "Reported by KTUU, December 16th",
+      "rows": [
+       "Alaska Data Corporation data center investments",
+       "Houston state land transfer",
+       "Proposed 3D seismic exploration program",
+       "Fiber project decisions, last month",
+       "How gains and losses were accounted"
+      ]
+     }
+    },
+    {
+     "id": "nameplate",
+     "type": "chip",
+     "x": 300,
+     "y": 1120,
+     "args": {
+      "text": "BECKY WINDT PEARSON",
+      "fill": "#1f3346"
+     }
+    }
+   ],
+   "events": [
+    {
+     "prop": "list",
+     "act": "cascade",
+     "at": {
+      "s": 0
+     },
+     "until": {
+      "s": 8.3
+     }
+    },
+    {
+     "prop": "nameplate",
+     "act": "show",
+     "at": {
+      "line": "l2",
+      "word": "Becky"
+     }
+    },
+    {
+     "actor": "wp",
+     "gesture": "lean",
+     "at": {
+      "line": "l2",
+      "word": "looking"
+     },
+     "target": "prop:list.row1"
+    },
+    {
+     "prop": "list",
+     "act": "highlight",
+     "at": {
+      "line": "l2",
+      "word": "decisions"
+     },
+     "args": {
+      "row": 1
+     }
+    },
+    {
+     "actor": "wp",
+     "gesture": "holdup",
+     "at": {
+      "line": "l6",
+      "word": "reviews"
+     },
+     "hold_s": 1.0
+    },
+    {
+     "prop": "list",
+     "act": "dim",
+     "at": {
+      "line": "l6",
+      "word": "agency"
+     },
+     "args": {
+      "except": -1
+     }
+    }
+   ]
+  }
+ },
+ "shots": {
+  "s1": {
+   "scene": "film",
+   "component": "V2Film"
+  },
+  "s2": {
+   "scene": "film",
+   "component": "V2Film"
+  },
+  "s3": {
+   "scene": "film",
+   "component": "V2Film"
+  },
+  "s4": {
+   "scene": "office",
+   "subject": "actor:wp.chest"
+  },
+  "s5": {
+   "scene": "film",
+   "component": "V2Film"
+  },
+  "s6": {
+   "scene": "film",
+   "component": "V2Film"
+  },
+  "s7": {
+   "scene": "film",
+   "component": "V2Film"
+  },
+  "s8": {
+   "scene": "film",
+   "component": "V2Film"
+  },
+  "s9": {
+   "scene": "film",
+   "component": "V2Film"
+  },
+  "s10": {
+   "scene": "film",
+   "component": "V2Film"
+  },
+  "s11": {
+   "scene": "film",
+   "component": "V2Film"
+  },
+  "s13": {
+   "scene": "office",
+   "subject": "actor:wp.chest"
+  },
+  "s14": {
+   "scene": "film",
+   "component": "V2Film"
+  }
+ },
+ "captions": true,
+ "tag": "ILLUSTRATION",
+ "grade": {
+  "warmth": 0.04,
+  "vignette": 0.35,
+  "grain": 0.03,
+  "bloom": 0.2
+ }
+}
