@@ -21,7 +21,8 @@
   "ship": "pending",
   "upgrade": "pending",
   "gmail": "pending",
-  "retro": "pending"
+  "retro": "pending",
+  "velocity_lane": "done"
  },
  "artifacts": {
   "wake": [
@@ -65,6 +66,13 @@
    "out/2026-12-17/beat_rank.json",
    "out/2026-12-17/view_choices.json",
    "out/2026-12-17/view_scorecard.txt"
+  ],
+  "velocity_lane": [
+   "out/velocity/2026-12-17-velocity-1/post.json",
+   "out/velocity/2026-12-17-velocity-2/post.json",
+   "out/velocity/2026-12-17-velocity-3/post.json",
+   "ledger/velocity.json + ledger/story_guard.json merged to main in PR #707 (5001157)",
+   "velocity.py owed: 0 missing; velocity.py log: published"
   ]
  }
 }
