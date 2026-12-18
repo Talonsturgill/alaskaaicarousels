@@ -49,3 +49,10 @@
 - v1: velocity.py ladder --event story_failed -> replace_story. Existing pool and a ~40-call fresh sweep found NO in-window Alaska AI story that clears rule 2 (v2 AIDEA, v3 budget) and the repeat checks. Notes: /home/user/velocity-worktree/out/velocity/2026-12-17-velocity-1/replacement_sweep.md (dropped list + routes not yet tried). No fact-checker brief written for v1 (no story yet).
 - Briefs: out/2026-12-17/briefs/4.6-script-velocity-producer-{2,3}.md. Checkpoint saved.
 - Next runner: v1 sweep from the untried routes in replacement_sweep.md (pick.md, candidates.json, freshness_gate, velocity.py check/dedupe/story_guard, then a fact-checker brief), and for v2/v3 after the script producers: fact-checker signs each narration.json, then brief build producers.
+
+## phase 4.6 velocity Phase 3 script sign-off + v1 replacement: SPAWN 3 fact-checkers
+- Sign briefs: briefs/4.6-sign-fact-checker-{2,3}.md -> each writes out/velocity/<ed>/sign.json; on "signed" it also adds fact_check {by, lines_sha256 (precomputed in brief), open_flags []} to narration.json. On "signed_with_edits" the NEXT RUNNER applies each fix, runs reel_voice.py --lint --film, computes scene_plan.sha_of(lines) and writes fact_check.
+- Build briefs ready: briefs/4.6-build-velocity-producer-{2,3}.md, start each only once its narration is signed (runner confirms director_room accepts).
+- v1 REPLACED: governor-data-center-regulation (Juneau Independent Dec 16, press conference Dec 15; Kreiss-Tomkins wants a data center regulation law, EO needs DNR). Freshness PASS; velocity.py check clear; story_guard PARTIAL linkedin (name-token match with Dec 16 STAK post, override refused: development not newer). LinkedIn copy goes through the helper's guard at publish; if refused, ladder it. RCA files moved to v1/dropped_rca/. Brief: briefs/4.6-claims-fact-checker-1.md -> v1/claims.json.
+- Rule 2 watch: v2 quotes the governor ($200M), v3 is his Dec 15 budget; v1 copy must carry no AIDEA, budget or OIT.
+- Next runner: claims_check.py --file v1 until 0; voice_mode.py pick v1; v1 script producer brief; v2/v3 sign check then SPAWN build producers. Checkpoint saved.

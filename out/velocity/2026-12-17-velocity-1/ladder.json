@@ -7,6 +7,13 @@
    "platform": null,
    "detail": "fact-checker killed the AI element: H.R. 2347 229(d) gives data center separate-class authority to 'a State' without naming the RCA; neither the Beacon nor the Anchorage Press article mentions data centers or AI. No sourced AI element.",
    "next": "replace_story"
+  },
+  {
+   "at": "2026-12-18T07:27:21Z",
+   "event": "story_failed",
+   "platform": null,
+   "detail": "second replacement (governor-data-center-regulation, Juneau Independent Dec 16) failed claims: 3 verified, 11 killed, article body not served to the fetcher, no sourced AI element",
+   "next": "replace_story"
   }
  ]
 }

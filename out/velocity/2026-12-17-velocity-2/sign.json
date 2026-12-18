@@ -1,0 +1,87 @@
+{
+  "agent": "fact-checker",
+  "edition": "2026-12-17-velocity-2",
+  "verdict": "signed_with_edits",
+  "lines": [
+    {
+      "n": 1,
+      "claims": ["C12"],
+      "ok": true,
+      "evidence": "In a written statement, JKT said AIDEA's board has made $200 million in financial commitments since October. (KTUU, URL slug 'where-has-state-money-been-spent'; JKT is Gov. Jonathan Kreiss-Tomkins per C11)",
+      "fix": null
+    },
+    {
+      "n": 2,
+      "claims": ["C01", "C02"],
+      "ok": false,
+      "evidence": "Four days on the job and the new boss at Alaska Industrial Development and Export Authority (KTUU, Dec 16). C01 carries needs_softening with 'according to KTUU', and C14 has her effective December 10, so an unattributed 'four days in' reads wrong to anyone counting calendar days.",
+      "fix": "But four days in, KTUU reports, AIDEA's Becky Windt Pearson is looking at how decisions were made."
+    },
+    {
+      "n": 3,
+      "claims": ["C02"],
+      "ok": false,
+      "evidence": "working with the Attorney General's Office to ensure that we do look at how decisions were made. She said 'we' (the agency), not that she personally is working with the office. KTUU is now named in line 2, so this line refers to the station.",
+      "fix": "So she told the station AIDEA is working with the Attorney General's Office on that review."
+    },
+    {
+      "n": 4,
+      "claims": ["C03"],
+      "ok": false,
+      "evidence": "the data center investments that were part of that Alaska Data Corporation subsidiary. The source puts the investments under review, not the subsidiary as a whole.",
+      "fix": "Which means the data center investments of AIDEA's Alaska Data Corporation subsidiary are under review."
+    },
+    {
+      "n": 5,
+      "claims": ["C05"],
+      "ok": false,
+      "evidence": "a 30-square-mile parcel of state land in the city of Houston. 'Beyond data centers' asserts the parcel has no data center link. That link is killed as unverified in both directions, and the page paraphrase actually suggested a data center proposal, so the line must not say either way.",
+      "fix": "Yet the review also takes in thirty square miles of state land in the city of Houston."
+    },
+    {
+      "n": 6,
+      "claims": ["C15"],
+      "ok": true,
+      "evidence": "Under Windt Pearson's leadership, AIDEA will pause all discretionary agency action while it reviews recent actions and approvals",
+      "fix": null
+    }
+  ],
+  "copy_json_ok": false,
+  "notes": [
+    {
+      "id": "f1",
+      "rubric": "FACT",
+      "where": "line 2",
+      "evidence": "C01: 'Four days on the job and the new boss at Alaska Industrial Development and Export Authority' (KTUU). C14: appointment 'effective December 10'.",
+      "note": "The four-day count is KTUU's and does not match a calendar count from December 10th, so the line attributes it to KTUU."
+    },
+    {
+      "id": "f2",
+      "rubric": "FACT",
+      "where": "line 3",
+      "evidence": "C02: 'working with the Attorney General's Office to ensure that we do look at how decisions were made'",
+      "note": "The speaker said 'we', meaning the agency, so the line now says AIDEA is working with the office."
+    },
+    {
+      "id": "f3",
+      "rubric": "FACT",
+      "where": "line 4",
+      "evidence": "C03: 'the data center investments that were part of that Alaska Data Corporation subsidiary'",
+      "note": "The source says the subsidiary's data center investments are under review. It doesn't say the whole subsidiary is."
+    },
+    {
+      "id": "f4",
+      "rubric": "FACT",
+      "where": "line 5",
+      "evidence": "C05: 'a 30-square-mile parcel of state land in the city of Houston'. Killed list: 'The Houston parcel was proposed for a data center' is unverified.",
+      "note": "'Beyond data centers' says something about the parcel's data center link that no verified claim supports. Removed."
+    },
+    {
+      "id": "f5",
+      "rubric": "FACT",
+      "where": "copy.json document_title",
+      "evidence": "C12: 'AIDEA's board has made $200 million in financial commitments since October.' No verified claim says the $200 million is under review. The review covers recent actions and approvals (C15) and the subsidiary's data center investments (C03).",
+      "note": "'Two hundred million dollars under review at AIDEA' merges the commitments figure with the review. Suggested title: 'Two hundred million dollars committed since October, and now a review at AIDEA'. deck_summary_line is accurate as written."
+    }
+  ]
+}

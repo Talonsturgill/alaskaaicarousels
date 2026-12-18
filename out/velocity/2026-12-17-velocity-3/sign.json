@@ -1,0 +1,27 @@
+{"agent": "fact-checker",
+ "edition": "2026-12-17-velocity-3",
+ "verdict": "signed_with_edits",
+ "lines": [
+  {"n": 1, "claims": ["C06"], "ok": true,
+   "evidence": "Component: Licensing, Infrastructure & Servers (3414) RDU: Office of Information Technology (653) ... Totals 45,958.1",
+   "fix": null},
+  {"n": 2, "claims": ["C07", "C13", "C18"], "ok": true,
+   "evidence": "FY2027 Enrolled Enrolled 45,667.0 ... FY2028 Salary Adjustments: $260.1 ... Adjust the State's Alaska Care contribution from $2,160 to $2,332 per member per month: $31.0",
+   "fix": null},
+  {"n": 3, "claims": ["C12"], "ok": true,
+   "evidence": "FY2028 Salary Adjustments SalAdj ... FY2028 Alaska Care Adjustment SalAdj ... Changes From FY2028 Governor Adjusted Base To FY2028 Governor",
+   "fix": null},
+  {"n": 4, "claims": ["C05", "C01"], "ok": true,
+   "evidence": "Jan 19, 2027 - First day of session",
+   "fix": null},
+  {"n": 5, "claims": ["C02", "C04"], "ok": false,
+   "evidence": "Feb 2, 2027 - 15th day of session, Supplemental bill introduced ... Feb 17, 2027 - 30th day of session, Governor's Amended budget introduced",
+   "fix": "Then on February seventeenth, the thirtieth day of session, the governor's amended budget is due."}
+ ],
+ "copy_json_ok": true,
+ "notes": [
+  {"id": "f1", "rubric": "FACT", "where": "line 5",
+   "evidence": "OMB FY2028 page (refetched 2026-12-18, once) lists 'Feb 2, 2027 - 15th day of session, Supplemental bill introduced' between Jan 19 and Feb 17",
+   "note": "'the next dated step comes February seventeenth' is false on the source timeline; February 2nd comes first. The fix drops 'next' and keeps C02 and C04's date and event."}
+ ]
+}

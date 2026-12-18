@@ -1,0 +1,72 @@
+{
+  "run_date": "2026-12-17",
+  "story": "The governor wants a data center regulation law (governor-data-center-regulation), velocity edition 2026-12-17-velocity-1. STORY FAILS, the Juneau Independent article body could not be retrieved, so no AI element, no quote and no lead number survive.",
+  "source_fetch_summary": {
+    "webfetch_calls": 5,
+    "distinct_urls_fetched": 4,
+    "repeat_reasons": [
+      {
+        "url": "https://www.juneauindependent.com/post/governor-explores-priorities-after-revealing-budget-and-before-hosting-holiday-open-house",
+        "reason": "Incomplete response. The first fetch returned only the headline. A second call with offset 2000 reported the page text is 172 characters long, so the article body is not served to the fetcher (Wix client-side render)."
+      }
+    ]
+  },
+  "claims": [
+    {
+      "id": "C01",
+      "claim": "The Alaska Legislature's 2027 session opens on January 19th, according to the state Office of Management and Budget timeline.",
+      "value": "January 19th",
+      "verbatim": "Jan 19, 2027 – First day of session",
+      "source_url": "https://omb.alaska.gov/fiscal-year-2028-proposed-budget/",
+      "source_outlet": "Alaska Office of Management and Budget",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-15",
+      "fetched": true,
+      "confidence": 0.97,
+      "needs_softening": false,
+      "notes": "Key dates list on the FY2028 Proposed Budget page. The page carries no explicit publication stamp; date_of_source is the listed budget release date (Dec 15, 2026). This is the only date-ahead claim and it is primary. The page is a budget page; use only the session date, per the brief (budget is owned by another post)."
+    },
+    {
+      "id": "C02",
+      "claim": "The statutory end of the 2027 legislative session is April 18th, the 90th day, according to the OMB timeline.",
+      "value": "April 18th",
+      "verbatim": "April 18, 2027 – 90th day of session, statutory end of session",
+      "source_url": "https://omb.alaska.gov/fiscal-year-2028-proposed-budget/",
+      "source_outlet": "Alaska Office of Management and Budget",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-15",
+      "fetched": true,
+      "confidence": 0.95,
+      "needs_softening": false,
+      "notes": "Same fetch as C01. Background for when any data center bill would have to pass; usable only if the story is rebuilt on a verified source."
+    },
+    {
+      "id": "C03",
+      "claim": "The governor's office announced the annual holiday open house in a December 16th press release.",
+      "value": "December 16th",
+      "verbatim": "Governor Kreiss-Tomkins and Lieutenant Governor Johnson Welcome Alaskans to Annual Holiday Open House",
+      "source_url": "https://gov.alaska.gov/newsroom/",
+      "source_outlet": "Office of Governor Jonathan Kreiss-Tomkins",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-16",
+      "fetched": true,
+      "confidence": 0.85,
+      "needs_softening": false,
+      "notes": "Newsroom listing, dated Dec 16. Checked once as the brief asked for a governor transcript or release on data centers. The listing shows no release, transcript or excerpt mentioning data centers, data center regulation or AI in December 2026, so the governor's words have no primary source. Listing items are truncated excerpts."
+    }
+  ],
+  "stories_surviving": [],
+  "killed": [
+    {"claim": "Gov. Kreiss-Tomkins held a press conference on Tuesday, December 15th, at the Governor's House before the holiday open house.", "why": "Juneau Independent article body not retrievable (page text 172 characters, headline only, after two fetches). The blog feed item for this article is absent. No passage seen, so killed. This also kills the primary event date."},
+    {"claim": "Kreiss-Tomkins was asked about his stance on data centers and AI in Alaska.", "why": "AI ELEMENT. Sentence not visible on any fetched page; the article body did not load. Killed."},
+    {"claim": "Kreiss-Tomkins has advocated for regulations and a possible moratorium on data centers.", "why": "Not visible on any fetched page. Killed."},
+    {"claim": "Quote: \"I'm very interested in there being legislation around regulation of data center development in Alaska, and whether that comes from the Legislature, the administration, TBD\"", "why": "Named-person quote must appear verbatim on a fetched page. It did not appear on the Juneau Independent fetch or the governor's newsroom. Killed."},
+    {"claim": "He said there are \"a couple of legislators who are interested in sort of leading the charge on that\".", "why": "Quote not visible on any fetched page. Killed."},
+    {"claim": "Asked about an executive order, he said it would take a conversation with the Department of Natural Resources.", "why": "Not visible on any fetched page. Killed."},
+    {"claim": "He referenced a proposed $500 million data center on the North Slope.", "why": "LEAD NUMBER. Not visible on any fetched page. Killed."},
+    {"claim": "His campaign received donations from employees of a California-based artificial intelligence company (Juneau Independent wording).", "why": "Not visible on any fetched page. Killed."},
+    {"claim": "Article deck: \"Many decisions from fisheries reform to AI regulation depend on collaboration with Alaska Legislature\".", "why": "AI ELEMENT. The deck was not in the fetched text (headline only). Killed. In any case, no fetched text says he proposed regulating AI itself; that reading is killed independently."},
+    {"claim": "Juneau Independent, by Ellie Ruel and Jasz Garrett, published the article on December 16th.", "why": "Byline and date not in the fetched text; the blog feed did not list the item. Killed."},
+    {"claim": "The governor wants a state law regulating where and how data centers get built, from the Legislature or the administration.", "why": "Story framing derived from the unverified quote. Killed."}
+  ]
+}
