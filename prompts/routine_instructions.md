@@ -238,11 +238,14 @@ work "that other people can't just easily go over to Claude and say, hey, do thi
    every Alaska `upload_video` MCP call. A staged URL clears only through the checked local render
    it came from, recorded with `python3 scripts/sound_check.py --staged URL VIDEO`.
 2. The sound check fails a video with no sound, music that is not there in the first second
-   (under -30 LUFS), a mix outside -16 to -12 LUFS or a true peak over -1 dBTP, any silence over
-   1.2 seconds before the final fade, a music bed more than 6 dB louder in the pauses of the last
-   20 percent than in the first 80 (music that only comes in at the end), and with the voice stem a
-   voice that does not sit 9 to 20 dB over the music while it speaks. The Pinterest cut, which
-   carries no music by design, skips only the first-second rule.
+   (under -30 LUFS), a finished file more than 1 LU off -14 LUFS or a true peak over -1 dBTP (so no
+   post plays louder than the rest of the feed), any silence over 1.2 seconds before the final fade,
+   a music bed more than 6 dB louder in the pauses of the last 20 percent than in the first 80
+   (music that only comes in at the end), a voice that does not sit 15 to 24 dB over the music while
+   it speaks, and music that comes back closer than 8 dB to the voice between the lines. The voice
+   stem is `<video>.voice.flac`, which `deck_reel.py` keeps beside every narrated render, and a
+   narrated render without it fails. The Pinterest cut, which carries no music by design, skips
+   only the first-second rule and the voice-over-music rules.
 3. The motion check fails a film with fewer than 3 compositions held 1.5 seconds, one composition
    over half the picture time, or under 4 percent of the frame moving once pan and zoom are taken
    out. A still under a slow push fails all three. From December 9th, 2026 every Reel, the nightly

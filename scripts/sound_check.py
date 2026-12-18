@@ -11,13 +11,21 @@ reads integrated loudness and true peak from ffmpeg's ebur128 meter, and FAILS w
 - there is no sound at all
 - the music is not there from the start: the first second measures under -30 LUFS (skipped for
   the music-free Pinterest cut, --voice-only)
-- the whole mix is outside -16 to -12 LUFS, or its true peak is above -1 dBTP
+- the finished file's integrated loudness is more than 1 LU off -14 LUFS, or its true peak is above
+  -1 dBTP (owner, December 18th, 2026: "I have to turn my phone down because it's just so fucking
+  loud"; the old band ran -16 to -12, so one video could sit 4 dB hotter than the next)
 - any silence over 1.2 seconds (momentary loudness under -40 LUFS) before the final fade
 - the music bed in the pauses of the last 20 percent (before the final fade) sits more than 6 dB
   over the bed in the pauses of the first 80 percent, the "music only comes in at the end" mix
-- with the voice stem (--voice), the voice does not sit 9 to 20 dB over the music while it speaks
-  (under 9 the two clash, the playbook's A3 hard fail since December 9th; over 20 the bed is buried,
-  the Petersburg film of December 8th measured 26 to 30)
+- with the voice stem, the voice does not sit 15 to 24 dB over the music while it speaks, or the
+  music comes back closer than 8 dB to the voice level in the pauses between lines (owner,
+  December 18th, 2026: "The music is so loud... it's like over the voice"; the old floor of 9 dB
+  passed mixes he heard as music over the narration; over 24 the bed is buried, the Petersburg
+  film of December 8th measured 26 to 30)
+- a narrated render (it has a <video>.reel.json with a voice map) has no voice stem: the stem comes
+  from --voice or from <video>.voice.flac, which deck_reel.py writes beside every narrated render.
+  Until December 18th, 2026 the upload check ran without a stem and never measured the voice
+  against the music at all
 - with narration.json (--narration) and a voice map, the speech runs under 1.3 or over 4.2 words
   a second, which means lines went missing or were cut
 
@@ -52,9 +60,10 @@ from pathlib import Path
 
 import numpy as np
 
-VERSION = 1
+VERSION = 2   # December 18th, 2026: one loudness target, the voice over the music always measured
 RATE = 48000
-LUFS_LOW, LUFS_HIGH = -16.0, -12.0
+LUFS_TARGET = -14.0
+LUFS_LOW, LUFS_HIGH = LUFS_TARGET - 1.0, LUFS_TARGET + 1.0
 MAX_TRUE_PEAK = -1.0
 START_SECONDS = 1.0
 START_MIN_LUFS = -30.0
@@ -63,7 +72,9 @@ MAX_SILENCE = 1.2
 FADE_EXEMPT = 2.5          # the last seconds may fade to nothing
 BED_SPLIT = 0.8
 MAX_BED_JUMP = 6.0
-VOICE_OVER_MUSIC = (9.0, 20.0)    # playbook A3: 12 to 15 is the aim, under 9 fails
+VOICE_OVER_MUSIC = (15.0, 24.0)   # deck_reel.py aims for 18 (December 18th, 2026)
+PAUSE_UNDER_VOICE_MIN = 8.0       # the music between the lines stays this far under the voice level
+STEM_SUFFIX = ".voice.flac"
 WORDS_PER_SECOND = (1.3, 4.2)
 SIDECAR = ".checks.json"
 
@@ -119,6 +130,9 @@ def sidecar_problem(video: Path, digest: str | None = None, voice_only: bool = F
     if int(m.get("version") or 0) < MOTION_VERSION:
         return ("the motion check predates the opening rule; run scripts/motion_check.py again so the first "
                 "3 seconds are judged (December 9th, 2026)")
+    if int(data["sound_check"].get("version") or 0) < VERSION:
+        return ("the sound check predates the loudness target and the voice-over-music rule of December 18th, "
+                "2026; run scripts/sound_check.py again")
     if not voice_only and data["sound_check"].get("voice_only"):
         return "the sound check was run as a music-free cut; run it on the full mix"
     return None
@@ -145,6 +159,7 @@ def video_problems(path: Path, voice_only: bool = False, kind: str = "auto",
     # voice stem is never cleared by a second listen without it.
     s = recorded.get("sound_check")
     if not (isinstance(s, dict) and s.get("verdict") in ("pass", "fail")
+            and int(s.get("version") or 0) >= VERSION
             and (bool(s.get("voice_only")) == voice_only or not s.get("voice_only"))):
         s = check(path, voice_only=voice_only, record_it=use_sidecar)
     out += [f"sound: {x}" for x in s.get("failures") or []]
@@ -316,7 +331,8 @@ def check(path: Path, voice: Path | None = None, narration: Path | None = None,
     # Loudness and peak.
     i = meter["integrated_lufs"]
     if i is None or not LUFS_LOW <= i <= LUFS_HIGH:
-        failures.append(f"integrated loudness {i} LUFS, want {LUFS_LOW:.0f} to {LUFS_HIGH:.0f}")
+        failures.append(f"integrated loudness {i} LUFS, want {LUFS_TARGET:.0f} (within {LUFS_LOW:.0f} to "
+                        f"{LUFS_HIGH:.0f}), so no video plays louder than the rest")
     tp = meter["true_peak_dbtp"]
     if tp is None or tp > MAX_TRUE_PEAK:
         failures.append(f"true peak {tp} dBTP, want {MAX_TRUE_PEAK:.0f} or lower")
@@ -344,16 +360,22 @@ def check(path: Path, voice: Path | None = None, narration: Path | None = None,
         failures.append(f"{longest:.1f}s of silence starting at {worst_at}s, the most allowed is {MAX_SILENCE}s")
     # Where the voice speaks.
     spans, source, stem = None, None, None
+    facts = None
+    try:
+        facts = json.loads(Path(str(path) + ".reel.json").read_text())
+    except (OSError, ValueError):
+        pass
+    if not voice and Path(str(path) + STEM_SUFFIX).is_file():
+        voice = Path(str(path) + STEM_SUFFIX)
+    if (not voice and not voice_only and isinstance(facts, dict) and facts.get("voiced")):
+        failures.append(f"no voice stem beside this narrated video ({path.name}{STEM_SUFFIX}), so the voice "
+                        f"over the music can't be measured: render it again with scripts/deck_reel.py")
     if voice:
         stem = _align(mix, _fit(decode(Path(voice)), len(mix)))
         spans, source = voiced_spans(stem), "voice stem"
     else:
-        try:
-            facts = json.loads(Path(str(path) + ".reel.json").read_text())
-            if isinstance(facts.get("voiced"), list) and facts["voiced"]:
-                spans, source = facts["voiced"], "reel.json"
-        except (OSError, ValueError):
-            pass
+        if isinstance(facts, dict) and isinstance(facts.get("voiced"), list) and facts["voiced"]:
+            spans, source = facts["voiced"], "reel.json"
     m["voice_map"] = source or "none"
     if spans:
         m["voiced_seconds"] = round(sum(b - a for a, b in spans), 2)
@@ -414,7 +436,16 @@ def check(path: Path, voice: Path | None = None, narration: Path | None = None,
             lo, hi = VOICE_OVER_MUSIC
             if not lo <= v_l - m_l <= hi:
                 failures.append(f"the voice sits {v_l - m_l:.1f} dB over the music while it speaks, want {lo:.0f} "
-                                f"to {hi:.0f} ({'they clash' if v_l - m_l < lo else 'the music is buried'})")
+                                f"to {hi:.0f} ({'the music is over the voice' if v_l - m_l < lo else 'the music is buried'})")
+            # Between the lines the music may come up, but never to the voice's level.
+            gaps = ~_mask(spans, len(mix), pad=0.4)
+            if gaps.sum() > RATE // 2:
+                g_l = lufs_of(p[gaps])
+                m["music_in_pauses_lufs"] = g_l
+                m["pause_music_under_voice_db"] = round(v_l - g_l, 1)
+                if v_l - g_l < PAUSE_UNDER_VOICE_MIN:
+                    failures.append(f"the music comes back up to {v_l - g_l:.1f} dB under the voice between the lines, "
+                                    f"want at least {PAUSE_UNDER_VOICE_MIN:.0f}: it swells over the narration")
     # Narration against what was spoken.
     if narration and spans:
         try:
@@ -434,7 +465,8 @@ def check(path: Path, voice: Path | None = None, narration: Path | None = None,
                   thresholds={"lufs": [LUFS_LOW, LUFS_HIGH], "max_true_peak": MAX_TRUE_PEAK,
                               "first_second_min_lufs": START_MIN_LUFS, "silence_lufs": SILENCE_LUFS,
                               "max_silence_seconds": MAX_SILENCE, "max_bed_jump_db": MAX_BED_JUMP,
-                              "voice_over_music_db": list(VOICE_OVER_MUSIC)})
+                              "voice_over_music_db": list(VOICE_OVER_MUSIC),
+                              "pause_music_under_voice_db": PAUSE_UNDER_VOICE_MIN})
     if record_it:
         record(path, "sound_check", report)
     return report
@@ -470,7 +502,11 @@ def _to_lufs(x: np.ndarray, target: float) -> np.ndarray:
     p = power(kweight(st))
     _, mom = momentary(p)
     gate = mom > -70
-    level = -0.691 + 10 * np.log10(np.mean(10 ** ((mom[gate] + 0.691) / 10))) if gate.any() else -99
+    if not gate.any():
+        return x
+    level = -0.691 + 10 * np.log10(np.mean(10 ** ((mom[gate] + 0.691) / 10)))
+    gate = gate & (mom > level - 10)          # EBU R128's relative gate, as ffmpeg measures it
+    level = -0.691 + 10 * np.log10(np.mean(10 ** ((mom[gate] + 0.691) / 10)))
     return x * 10 ** ((target - level) / 20)
 
 
@@ -491,14 +527,14 @@ def _parts(seconds=20.0, seed=3):
     return tt, music, voice, lines
 
 
-def _mix(t, music, voice, lines, under=14.0, music_gain_early=0.0, hole=None, lead=0.0):
-    """Voice at -16, music `under` dB below it while it speaks and 7 dB back up in pauses."""
+def _mix(t, music, voice, lines, under=18.0, music_gain_early=0.0, hole=None, lead=0.0, swell=5.0, level=-14.0):
+    """Voice at -16, music `under` dB below it while it speaks and `swell` dB back up in pauses."""
     v = _to_lufs(voice, -16.0)
     speaking = np.zeros(len(t))
     for a, b in lines:
         speaking[int(a * RATE):int(b * RATE)] = 1.0
     env = np.convolve(speaking, np.ones(int(0.15 * RATE)) / int(0.15 * RATE), mode="same")
-    m = _to_lufs(music, -16.0 - under + 7.0) * 10 ** ((-7.0 * env) / 20)
+    m = _to_lufs(music, -16.0 - under + swell) * 10 ** ((-swell * env) / 20)
     if music_gain_early:
         m = m * np.where(t < 0.8 * t[-1], 10 ** (music_gain_early / 20), 1.0)
     x = v + m
@@ -506,7 +542,7 @@ def _mix(t, music, voice, lines, under=14.0, music_gain_early=0.0, hole=None, le
         x[: int(lead * RATE)] = 0.0
     if hole:
         x[int(hole[0] * RATE):int(hole[1] * RATE)] = 0.0
-    x = _to_lufs(x, -14.0)
+    x = _to_lufs(x, level)
     return np.clip(x, -0.85, 0.85), v
 
 
@@ -560,8 +596,32 @@ def self_test() -> int:
                         f"music that only comes up at the end fails (jump {r['measurements'].get('bed_jump_db')} dB)"))
         make("clash", under=3.0)
         r = check(cases["clash"], voice=d / "clash_voice.wav")
-        results.append((any("they clash" in f for f in r["failures"]),
+        results.append((any("over the voice" in f for f in r["failures"]),
                         f"music 3 dB under the voice fails ({r['measurements'].get('voice_over_music_db')} dB)"))
+        make("hot2", level=-12.4)
+        r = check(cases["hot2"], voice=d / "hot2_voice.wav")
+        results.append((any("integrated loudness" in f for f in r["failures"]),
+                        f"a mix at {r['measurements']['integrated_lufs']} LUFS plays louder than the feed and fails "
+                        f"(the old -16 to -12 band passed it)"))
+        make("swell", under=18.0, swell=14.0)
+        r = check(cases["swell"], voice=d / "swell_voice.wav")
+        results.append((any("between the lines" in f for f in r["failures"]),
+                        f"music that swells back to {r['measurements'].get('pause_music_under_voice_db')} dB under the "
+                        f"voice between the lines fails"))
+        make("old", under=13.5, swell=7.0)
+        r = check(cases["old"], voice=d / "old_voice.wav")
+        results.append((r["verdict"] == "fail",
+                        f"the mix the engine made until December 18th fails ({r['failures']})"))
+        _wav(d / "stemmed.voice.wav", _to_lufs(voice, -16.0))
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(d / "stemmed.voice.wav"),
+                        str(cases["good"]) + STEM_SUFFIX], check=True)
+        r = check(cases["good"])
+        results.append((r["measurements"].get("voice_over_music_db") is not None and r["verdict"] == "pass",
+                        f"the stem beside the video is found on its own (voice {r['measurements'].get('voice_over_music_db')} dB over)"))
+        Path(str(cases["clash"]) + ".reel.json").write_text(json.dumps({"voiced": [[0.6, 3.6]]}))
+        r = check(cases["clash"])
+        results.append((any("no voice stem" in f for f in r["failures"]),
+                        "a narrated render with no voice stem beside it fails instead of skipping the voice check"))
         make("buried", under=27.0)
         r = check(cases["buried"], voice=d / "buried_voice.wav")
         results.append((any("buried" in f for f in r["failures"]),
@@ -592,7 +652,7 @@ def self_test() -> int:
         entry = json.loads((d / "staged.json").read_text())["https://example.invalid/a.mp4"]
         results.append((refused and ok is None and entry["sha256"] == side["sha256"],
                         "a URL is staged for the publish guard only once both checks have passed"))
-        side["sound_check"] = {"verdict": "fail", "voice_only": False,
+        side["sound_check"] = {"verdict": "fail", "voice_only": False, "version": VERSION,
                                "failures": ["the voice sits 26.5 dB over the music (recorded with the stem)"]}
         Path(str(cases["good"]) + SIDECAR).write_text(json.dumps(side))
         stood = video_problems(cases["good"])
