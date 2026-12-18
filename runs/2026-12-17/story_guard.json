@@ -1,0 +1,143 @@
+[
+ {
+  "id": "ciplink-unfunded-share",
+  "headline": "CIPLink's $142.3 million share is still unfunded, and the new governor's capital list has no line for it",
+  "verdict": "clear",
+  "clear_platforms": [
+   "facebook",
+   "instagram",
+   "tiktok",
+   "youtube",
+   "linkedin",
+   "x",
+   "threads",
+   "bluesky",
+   "telegram",
+   "pinterest"
+  ],
+  "blocked_platforms": [],
+  "matches": [],
+  "reason": "nothing in the last 7 days tells this story on any of these platforms"
+ },
+ {
+  "id": "fnsb-ordinance-2026-42-hearing",
+  "headline": "Fairbanks data center moratorium introduced December 17th, public hearing January 14th",
+  "verdict": "partial",
+  "clear_platforms": [
+   "facebook",
+   "instagram",
+   "tiktok",
+   "youtube",
+   "x",
+   "threads",
+   "bluesky",
+   "telegram",
+   "pinterest"
+  ],
+  "blocked_platforms": [
+   "linkedin"
+  ],
+  "matches": [
+   {
+    "at": "2026-12-17T21:45:21.299000+00:00",
+    "day": "2026-12-17",
+    "kind": "live",
+    "platform": "linkedin",
+    "score": 8.0,
+    "share": 0.37,
+    "shared": [
+     "name:ordinance",
+     "name:mayor",
+     "name:assemblymember",
+     "name:armstrong",
+     "name:hopkins",
+     "name:assembly",
+     "word:large",
+     "word:agenda"
+    ],
+    "text": "A data center drawing 5 MW or more at peak would get no land use permit in the Fairbanks North Star Borough under Ordinance No. 2026-42, a p"
+   }
+  ],
+  "reason": "PARTIAL on linkedin, clear on facebook, instagram, tiktok, youtube, x, threads, bluesky, telegram, pinterest. REPEAT on linkedin: this story ran on 2026-12-17 (A data center drawing 5 MW or more at peak would get no land use permit in the Fairbanks N). no major new development is recorded for this edition"
+ },
+ {
+  "id": "fy2028-oit-no-ai-line",
+  "headline": "The new governor's first budget asks for no new AI money in the state IT office",
+  "verdict": "clear",
+  "clear_platforms": [
+   "facebook",
+   "instagram",
+   "tiktok",
+   "youtube",
+   "linkedin",
+   "x",
+   "threads",
+   "bluesky",
+   "telegram",
+   "pinterest"
+  ],
+  "blocked_platforms": [],
+  "matches": [],
+  "reason": "nothing in the last 7 days tells this story on any of these platforms"
+ },
+ {
+  "id": "aidea-anwr-seismic-delay",
+  "headline": "AIDEA's board delays its ANWR seismic program to winter 2028",
+  "verdict": "clear",
+  "clear_platforms": [
+   "facebook",
+   "instagram",
+   "tiktok",
+   "youtube",
+   "linkedin",
+   "x",
+   "threads",
+   "bluesky",
+   "telegram",
+   "pinterest"
+  ],
+  "blocked_platforms": [],
+  "matches": [],
+  "reason": "nothing in the last 7 days tells this story on any of these platforms"
+ },
+ {
+  "id": "aoos-ocean-tech-day",
+  "headline": "About 90 Anchorage students fly ROVs and a UAF glider at AOOS Ocean Technology Day",
+  "verdict": "clear",
+  "clear_platforms": [
+   "facebook",
+   "instagram",
+   "tiktok",
+   "youtube",
+   "linkedin",
+   "x",
+   "threads",
+   "bluesky",
+   "telegram",
+   "pinterest"
+  ],
+  "blocked_platforms": [],
+  "matches": [],
+  "reason": "nothing in the last 7 days tells this story on any of these platforms"
+ },
+ {
+  "id": "fnsbsd-ai-conversation",
+  "headline": "Fairbanks schools open their AI policy work with a community conversation",
+  "verdict": "clear",
+  "clear_platforms": [
+   "facebook",
+   "instagram",
+   "tiktok",
+   "youtube",
+   "linkedin",
+   "x",
+   "threads",
+   "bluesky",
+   "telegram",
+   "pinterest"
+  ],
+  "blocked_platforms": [],
+  "matches": [],
+  "reason": "nothing in the last 7 days tells this story on any of these platforms"
+ }
+]

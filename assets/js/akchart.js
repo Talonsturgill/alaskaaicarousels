@@ -153,6 +153,13 @@
         cDeep = rgb(P.deep), cMid = rgb(P.mid), cShoal = rgb(P.shoal);
     var mute = o.mute || 0, haze = o.haze || null, water = o.water !== false;
     var lowGain = o.lowGain === undefined ? 5 : o.lowGain;
+    /* CRAFT CYCLE (2026-12-17, scorer): two opt-in options, both off by default
+     * so every frame that does not ask renders exactly as before.
+     *   bandSoft: half-width in metres over which the 10 m and 20 m depth
+     *     tints grade into each other (a printed graded tint, not hard stripes).
+     *   dark 0..1: the sheet in lee shade, land toward the lee buff and water
+     *     toward a slate tint, for the deck's one dark frame. Form only. */
+    var bandSoft = o.bandSoft || 0, dark = o.dark || 0, cSlate = [150, 176, 188];
     var img = new ImageData(DW, DH), d = img.data;
     for (y = 0; y < DH; y++) {
       for (x = 0; x < DW; x++) {
@@ -172,11 +179,14 @@
             s = 1 + (s - 1) * gain;
           }
           c = s >= 1 ? mix(cLand, cLit, clamp((s - 1) * 2.6, 0, 1)) : mix(cLee, cLand, Math.pow(clamp(s, 0, 1), 1.15));
+          if (dark) { c = mix(c, cLee, dark * 0.55); c = [c[0] * (1 - 0.14 * dark), c[1] * (1 - 0.15 * dark), c[2] * (1 - 0.17 * dark)]; }
           /* no shoal-tint foot on land: the water tint stops at the coastline
            * the ink draws (it bled past the ink on tidal flats in round 1) */
         } else if (water) {
           var dep = -z;
-          c = dep < 10 ? mix(cShoal, cMid, sstep(9.4, 10.6, dep)) : mix(cMid, cDeep, sstep(19.4, 20.6, dep));
+          if (bandSoft) c = mix(mix(cShoal, cMid, sstep(10 - bandSoft, 10 + bandSoft, dep)), cDeep, sstep(20 - bandSoft, 20 + bandSoft * 1.5, dep));
+          else c = dep < 10 ? mix(cShoal, cMid, sstep(9.4, 10.6, dep)) : mix(cMid, cDeep, sstep(19.4, 20.6, dep));
+          if (dark) c = mix(c, cSlate, dark * 0.5);
         } else { c = cPaper; a = 0; }
         var off = OUT[q];                            // past the DEM's edge the sheet fades to paper
         if (off > 0) { c = mix(c, cPaper, sstep(0, 0.05, off)); a = Math.round(a * (water ? 1 : 1 - sstep(0, 0.05, off))); }

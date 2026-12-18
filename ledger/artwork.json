@@ -5201,6 +5201,48 @@
         "weighted_total": 8.382,
         "artwork": 7.2
       }
+    },
+    {
+      "run_date": "2026-12-17",
+      "carousel_no": 140,
+      "slide_count": 9,
+      "hero_structure": "NEW: THE CORRECTED CHART, a printed NOAA-style nautical chart sheet of upper Cook Inlet drawn in code from the Cook Inlet DEM, with a pasted correction slip and rendered brass dividers, on a light chart-buff ground",
+      "atmosphere": "NEW: CHART-TABLE DAYLIGHT (a high soft north-window key, az 315 el 50, with paper bounce)",
+      "depth_technique": "plan-oblique relief from the DEM, PBR brass dividers standing on their points with a two-part contact shadow and thin-lens focus fall-off at the hinge, a paste-up slip with a lifted corner and deckle edge, graded depth tints",
+      "line_voice": "instrument (Chart No.1 symbols, magenta cable line, contours, course lines and fixes)",
+      "continuity_device": "camera over one chart plus edge-tease (a locator inset shows each viewport; one true chart feature cut by the right edge is the next frame's subject)",
+      "continuity_devices": [
+        "camera over one chart with an aklocator inset",
+        "edge-tease 01 to 08",
+        "the dollar scale as a fixed reference in the lower margin"
+      ],
+      "hook_archetype": "NEW: THE MEASURED HOLE (a big number laid against its own scale)",
+      "palette_family": "NEW: FOUR PLATES ON CHART BUFF (margin paper #F4EFE3, water #FBF9F3 to #C4E0EC, land buff #EADBB0, chart magenta #A81F7D on the cable only, ink #1C2531, sepia #7A5A3A markup, gold #FFC72C cased for what is on paper and certain)",
+      "type_pairing": "Instrument Serif display + Bricolage Grotesque (variable axes) body + JetBrains Mono 400",
+      "narrative_structure": "hook, payoff at hero scale, the water, the rule on the water, the correction slip, the procurement fix, breather, keepable card, single ask",
+      "variance_dials": {
+        "design_variance": 5,
+        "visual_density": 3,
+        "type_temperature": 4
+      },
+      "techniques": [
+        "akgeo Mercator over ak-cookinlet-dem",
+        "akrelief plan-oblique relief",
+        "akhachure massif",
+        "akthree brass dividers with shadow catcher",
+        "akstack paste-up slip",
+        "aklocator inset",
+        "streamline flow field over tinted water",
+        "dollar scale as a graphic scale"
+      ],
+      "new_techniques_logged": [
+        "hand double-stroked revision cloud (TECHNIQUE_LIBRARY, NEW 2026-12-17)",
+        "dollar scale printed as a chart's graphic scale (TECHNIQUE_LIBRARY, NEW 2026-12-17)"
+      ],
+      "scores": {
+        "weighted_total": 9.16,
+        "artwork": 8.5
+      }
     }
   ]
 }

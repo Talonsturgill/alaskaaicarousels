@@ -1,0 +1,171 @@
+{
+  "hard_fails": [
+    {
+      "rule": "em dash or en dash anywhere (slides, post copy, comment block)",
+      "status": "pass",
+      "evidence": "I re-read caption.txt line by line. The only connectors are commas, periods and ASCII hyphens ('Up-inlet', 'non-federal'). The touched frames add no new dash glyph: 04's year strip is labeled 'CLOSED, SUSITNA ZONE' with the month letters 'J F M A M J J A S O N D'. The bullets on 08 are the canvas fillRect bars confirmed last round, not U+2013 or U+2014. caption_report PASS."
+    },
+    {
+      "rule": "emoji anywhere",
+      "status": "pass",
+      "evidence": "There is no emoji in the caption or in any of the 9 renders. I viewed 01, 02, 03, 04, 06 and 08 at full size and the contact sheet for the rest."
+    },
+    {
+      "rule": "factual claim without a claim-id resolving to a verified source",
+      "status": "pass",
+      "evidence": "The copy is unchanged since the last score, which verified claims C43 to C61. The one new art fact is 04's year strip, hatched April 15th to November 15th. It is C53, and machine_qa confirms the hatch opens at 163.2 px and closes at 331.2 px, both exact."
+    },
+    {
+      "rule": "typo or misspelling in any rendered slide (critics transcribe and diff)",
+      "status": "pass",
+      "evidence": "I transcribed the touched frames: 'SUSITNA EXCLUSION ZONE, NORTH OF THE PROJECT AREA', 'CLOSED, SUSITNA ZONE', 'MOUNT SUSITNA' (04); 'CIPLINK CAPITAL STACK, ADDENDUM 03', 'Secured, state appropriations and AEA bonds', 'Three procurement packages, converter design proposals due January 28th, 2027' (08); '2027, FACTORY CAPACITY, AEA'S AIM', 'DECEMBER 17TH, ADDENDUM 04', 'DECEMBER 22ND, 2 P.M., PREQUALIFICATION DUE' (06); 'SCHEMATIC ROUTE, NOT AS SURVEYED' on two lines (01); 'CONVERTER STATION NEAR BELUGA' and 'CONVERTER STATION NEAR SOLDOTNA' (02). None is misspelled."
+    },
+    {
+      "rule": "clipped, overlapping, or cut-off text in any render",
+      "status": "pass",
+      "evidence": "On 06 the acrylic rule now sits well clear of 'AEA'S AIM', and 'DECEMBER 17TH, ADDENDUM 04' starts at x 120 in the 1600-wide view, inside the safe margin. On 01 the hinge rises into the chart and clears TYONEK. Near-misses, none of them clipping: a dashed depth contour crosses the haloed 'AROUND' and 'CABLE' on 06, and 'KENAI' sits beside the dotted Soldotna leader on 02. machine_qa fits all pass."
+    },
+    {
+      "rule": "primary text contrast below 4.5:1 at worst point (critic-verified)",
+      "status": "pass",
+      "evidence": "The darkest frame is 04, with its sheet at L* 78.1, and its ink #1C2531 body text still reads at roughly 10:1 or better. Everywhere else, primary text is ink on paper or card at about 14:1. The label box on 04 is ink on near-white."
+    },
+    {
+      "rule": "slide count outside 6-12",
+      "status": "pass",
+      "evidence": "assemble_report.json slides: 9."
+    },
+    {
+      "rule": "machine_qa verdict FAIL, or pdf_mode != vector",
+      "status": "pass",
+      "evidence": "machine_qa.json reports verdict WARN, fails 0, warns 8. assemble_report reports pdf_mode 'vector', 5.77 MB, with the title from copy.json."
+    },
+    {
+      "rule": "topic repeats a ledger entry within 30 days without a material new development framed as an update",
+      "status": "pass",
+      "evidence": "The topic is unchanged since last round. No CIPLink entry appears in No.125 to No.139, and the news peg is Addendum 04 of December 17th."
+    },
+    {
+      "rule": "hero visual structure identical to any of the last 4 decks (artwork ledger)",
+      "status": "pass",
+      "evidence": "The craft cycle kept the structure: PBR brass dividers on a printed nautical chart on a buff ground. That is still structurally distinct from heroes 136 to 139."
+    },
+    {
+      "rule": "banned phrase from brand.yaml in copy or slides",
+      "status": "pass",
+      "evidence": "caption_report PASS, with 74 brand phrases loaded and 68 copy fields checked. The new strings on 04 ('CLOSED, SUSITNA ZONE' and the month letters) contain no 'gap', 'matters', 'pattern' or 'cannot'."
+    },
+    {
+      "rule": "hashtag count != 3, or link in post body",
+      "status": "pass",
+      "evidence": "The caption has exactly #CookInlet #CIPLink #AlaskaGrid and no URL in the body."
+    },
+    {
+      "rule": "any placeholder, lorem, TODO, or unfinished element in any artifact",
+      "status": "pass",
+      "evidence": "There is no placeholder in any slide, the caption or the PDF title. The 04 slip tease is now a finished deckle slip with tooth and shadow, not a blank box. The Reel music-credit note belongs to the email and Reel layer, which is out of scope here, and is flagged below."
+    }
+  ],
+  "criteria": [
+    {
+      "name": "Thumb-stop cover",
+      "score": 8.5,
+      "weight": 0.14,
+      "notes": "The dividers now span about 470 px with the hinge inside the chart over the channel. The brass instrument is a real second focal point at thumb size, and its tips still sit on $0 and the end of the secured money. The dead band under the sub is gone. The 150 px '$142.3 million unfunded.' still holds the frame. Held below 9: the display never names CIPLink (only the sub does), and the right leg hides the cable where it lands, leaving a short stub of magenta separated from the main route."
+    },
+    {
+      "name": "Story arc & swipe momentum",
+      "score": 8,
+      "weight": 0.14,
+      "notes": "The beats are unchanged. 02 pays off the hook at once, and the dollar scale plus the one-chart camera bind the sequence. 04 now reads as a deliberate turn in tone, which helps the contact sheet. Still held: 03 and 04 are a geography side road that 04's last line has to pull back, 07 repeats 03's number, and 03 and 07 could swap places with little loss."
+    },
+    {
+      "name": "Artwork craft & genuine detail",
+      "score": 8.5,
+      "weight": 0.16,
+      "notes": "The cycle landed on every named frame. 04 is now a real dark frame (L* 78.1) with graded depth tints, hachured Mount Susitna, a 12-month strip hatched exactly to C53, and slide 05's deckle slip as the edge tease. 08's card ends under the spec lines, and relief, water, compass and brass point show across the exposed band with a clear contact shadow. 06's rule now reads as acrylic: bevel, engraved ticks, steel knobs, the cable visible through it, and a wide pool. 01's dividers are a proper PBR hero with long cast shadows. Below 9 because the other eight frames still sit on a near-identical light plateau (tonal span 11.7 L*, WARN). 08 is still a big flat white panel holding most of the frame, and its brass tease is a sliver. 03's land is flat plan relief beside 02's rich hachure, and its lower band is thin (qa top-loaded warn). 06's depth contours run through two label lines."
+    },
+    {
+      "name": "Story-art fusion",
+      "score": 8.5,
+      "weight": 0.14,
+      "notes": "The dollar scale is drawn to the dollar (asserted to 0.5 px on 01, 02, 08 and 09). The 01 dividers measure the funded span, and the 09 dividers lie on the phantom $142.3M. 08 shows 48 fibre dots, 03's trails are bounded to 3 to 6 knots, and 06 separates fixes from dead reckoning. The new 04 strip turns the April 15th to November 15th window into a calendar a stranger can read. Short of 10 because 03 and 04 encode geography and season rather than money."
+    },
+    {
+      "name": "Alaska authenticity & local relevance",
+      "score": 8.5,
+      "weight": 0.12,
+      "notes": "Beluga, Tyonek, Kalgin Island, East and West Foreland, Mount Susitna, Kenai, Knik and Turnagain Arm, AEA, and the governor's capital list all appear. Labels come from the gazetteer and the route is marked schematic. Minor: Turnagain Arm's label sits on land on 07, and KENAI PENINSULA is set at 20 px."
+    },
+    {
+      "name": "Insight density & factual weight",
+      "score": 8,
+      "weight": 0.1,
+      "notes": "Each content slide adds a new verified specific, unchanged from last round. 07 is a declared breather that repeats 03's number, 04's 'So no known season blocks the work' is a connective line, and 08 runs dense."
+    },
+    {
+      "name": "Variety vs ledger",
+      "score": 9,
+      "weight": 0.08,
+      "notes": "The light ground, Instrument Serif + Bricolage + JBM pairing, camera-over-one-chart continuity, the 'measured hole' hook and the chart-buff palette all diverge from Nos. 136 to 139 and are argued in the dossier."
+    },
+    {
+      "name": "Legibility & platform fitness",
+      "score": 8,
+      "weight": 0.07,
+      "notes": "Body copy runs 30 to 34 px and mono calls 24 px. Vector PDF, 5.77 MB, titled, with NN / 09 counters. The 06 safe-margin squeaker is fixed. Remaining squeakers: KENAI PENINSULA at 20 px on 07, busy relief under 02's station calls, and depth contours through 06's labels (all haloed and legible at 432 px)."
+    },
+    {
+      "name": "Copy: voice & hook",
+      "score": 8,
+      "weight": 0.05,
+      "notes": "The copy is unchanged. The hook is 100 chars, the total is 900 (at the cap), the deck-summary line is present, and the close is a real priced choice. 'The crossing is specified. The money isn't.' is strong. Soft spots: the hook leads with the miles rather than the $142.3M tension, and the long closing question chains a list."
+    },
+    {
+      "name": "Deliverable completeness",
+      "score": 8,
+      "weight": 0.1,
+      "notes": "Document title, five-URL first-comment block, 3 hashtags, IG caption, contact sheet, thumbs and the vector PDF are all present. Rough: the Gmail draft and its URLs are built later, the music credit is still to be filled, and site_fresh is FAIL pending the ship-phase rebuild."
+    }
+  ],
+  "calculation": "(8.5x0.14)+(8x0.14)+(8.5x0.16)+(8.5x0.14)+(8.5x0.12)+(8x0.10)+(9x0.08)+(8x0.07)+(8x0.05)+(8x0.10) = 1.19+1.12+1.36+1.19+1.02+0.80+0.72+0.56+0.40+0.80 = 9.16",
+  "weighted_total": 9.16,
+  "threshold": 8.3,
+  "ship": true,
+  "weakest_criterion": "Story arc & swipe momentum",
+  "one_sentence_fix": "Make 03 and 07 earn their places by giving each a money beat (03: what the 3 to 6 knot tide does to the cable and installation cost the $142.3M has to cover; 07: replace the repeated tide line with a new specific), so no two slides can swap without loss.",
+  "artwork_weakest_frames": [
+    {
+      "slide": 8,
+      "problem": "The cartouche is still a large flat near-white panel covering about 60 percent of the frame, with no paper tooth, aging or light falloff on its face. The brass divider tease in the lower right is a thin sliver that barely reads at thumb size.",
+      "fix": "Give the card face a faint paper tooth and a soft top-left-to-bottom-right light gradient (about 2 L*), and bring the brass divider point 120 px further into the frame so its knurl and point shadow read across the exposed chart band."
+    },
+    {
+      "slide": 3,
+      "problem": "The land masses are flat-lit plan relief with sparse contours beside 02's rich hachured relief, and the lower band of the map is thin (qa top-loaded warn: the bottom third carries 21 percent craft density).",
+      "fix": "Run the same Lambert-lit relief and hachure treatment used on 02 and 04 over 03's land, and extend the streamline field and its 3 to 6 KN annotation down to the neatline."
+    },
+    {
+      "slide": 6,
+      "problem": "Dashed depth contours run through the haloed 'AROUND' and 'CABLE' labels, and the acrylic rule sits directly on the magenta cable so the two instruments compete at the top of the chart.",
+      "fix": "Knock the depth contours out under the label halos, and slide the rule about 60 px up and to the left along its leg so it lies on open water beside the cable rather than on it."
+    },
+    {
+      "slide": 1,
+      "problem": "The right divider leg hides the cable at its landing, leaving a detached magenta stub on the lower left that reads as a stray mark.",
+      "fix": "Either end the cable visibly at the shore above the leg or rotate the open dividers 3 to 4 degrees so the cable's landing falls clear of the leg, with the tips still asserted on x 120 and x 670.6."
+    }
+  ],
+  "editor_notes_for_email": "Re-score after the craft cycle: 9.16 against the 8.3 threshold, up from 8.93. Art craft rose from 7.5 to 8.5, which clears the 8.5 craft floor, so it ships on score and craft. The cycle fixed 04 (now a real dark frame with a C53 year strip), 08 (the chart shows below the card), 06 (acrylic rule, safe margin restored), 01 (larger dividers, dead band closed) and 02. No pixel critic re-reviewed these frames because the review room hit its cap, so they rest on this score alone. Open items outside the deck: site_fresh FAIL until the ship-phase docs rebuild, and the Reel music credit is still marked 'to be filled', so fill or remove it before the email goes out. The caption is exactly at the 900-character cap, so any edit must keep it level. Prequalification answers close December 22nd at 2 p.m. Alaska time, so post by that morning. 'AEA's four options' follows AEA's Answer 7, which the source frames as 'among the options'. Describe the December 15th list only as carrying no CIPLink line, and never tie CIPLink to data centers or AI.",
+  "craft_cycle": {
+    "frames": [
+      4,
+      8,
+      6,
+      1,
+      2
+    ],
+    "art_before": 7.5,
+    "art_after": 8.5
+  }
+}

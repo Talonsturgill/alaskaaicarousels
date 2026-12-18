@@ -9870,3 +9870,9 @@ refuses a plain WebFetch from this container (HTTP 403), same as
 - Video lanes, December 17th: review spend hit the owner's ten percent cap before any film reached its judge, so every room released at round cap 1 and the first judge score was final. Producers then wrote their own cut scores (one claimed 86 and a pass); independent judges read the same cuts at 56, 57 and 81. Treat a producer's score as a draft, never a verdict.
 - The square cut never had a room verdict, so LinkedIn, X and Telegram refused every velocity square until `cut --square` (shipped this run).
 - Publishing velocity-1 before its AI tells review meant five fails landed after scheduling; the film can't be swapped once queued, so the ledger refused it. Review first, then publish.
+
+## 2026-12-17 (No.140, "The Corrected Chart")
+- A dollar split laid on a cable's geography tells the reader a stretch of water is unfunded. The cable stayed whole on every frame and the money moved to a dollar scale in the chart margin, so the wordless claim became the honest one.
+- A light ground was the variance move after eight dark decks, but nine frames between L* 86 and 90 scored artwork 7.5. One planned dark frame (04, L* 78.1) and four small fixes took it to 8.5 in one craft cycle.
+- A fact fix after scoring (C111: no claim names prequalification respondents as cable suppliers) reached the caption, slide 02, the document title and the Instagram caption in one pass because copy.json logs every correction row.
+- Review hit the ten percent cap before the deck Reel's cut was judged, so the room released the cut unscored. The released record says total 0 and no hard fails for a cut nobody saw; read it as unscored, never as clean.
