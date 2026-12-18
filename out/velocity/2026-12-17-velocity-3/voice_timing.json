@@ -1,0 +1,720 @@
+{
+ "kind": "voice_timing",
+ "version": 1,
+ "voice_sha256": "ecebdcb98892463d5eee2362ecbc5e13edc64dcaf7c63bb2eda894c36e7cad56",
+ "locked_utc": "2026-12-18T08:04:54Z",
+ "voice": "Sulafat",
+ "narration_sha256": "38eed0849d3e2f351b44df822310489cdccd9ba25f73a824cd432afd377f0e5a",
+ "pauses": [
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.7
+ ],
+ "takes_sha256": "e764b6d3729efee6f13787da3922597dd2a7d13a9a0c08756ea85aa180d6643e",
+ "lead_s": 0.15,
+ "gap_s": 0.3,
+ "method": "whisper",
+ "lines": [
+  {
+   "index": 0,
+   "text": "Nearly forty six million dollars for Alaska state IT servers adds not one new dollar for AI.",
+   "start_s": 0.15,
+   "end_s": 6.29,
+   "take": "b795c3786f188dc366d7.wav",
+   "seconds": 6.48
+  },
+  {
+   "index": 1,
+   "text": "But every new dollar on that line goes to state worker salaries and their health care.",
+   "start_s": 6.93,
+   "end_s": 11.55,
+   "take": "3dec3bc43e490291f7a0.wav",
+   "seconds": 4.81
+  },
+  {
+   "index": 2,
+   "text": "So across all four parts of the state IT office, no new change names AI or automation.",
+   "start_s": 12.04,
+   "end_s": 17.88,
+   "take": "fde7885168adba85dbd5.wav",
+   "seconds": 6.26
+  },
+  {
+   "index": 3,
+   "text": "Still, every one of these numbers sits in the governor's proposed budget, not a final one.",
+   "start_s": 18.6,
+   "end_s": 23.84,
+   "take": "541ba2bf5c315a158a81.wav",
+   "seconds": 5.4
+  },
+  {
+   "index": 4,
+   "text": "So Alaska lawmakers take up the whole plan in the session that opens on January nineteenth.",
+   "start_s": 24.7,
+   "end_s": 29.94,
+   "take": "0f1d653389e5b0342190.wav",
+   "seconds": 5.27
+  }
+ ],
+ "words": [
+  {
+   "w": "Nearly",
+   "norm": "nearly",
+   "start_s": 0.15,
+   "end_s": 0.43,
+   "line": 0,
+   "i": 0
+  },
+  {
+   "w": "forty",
+   "norm": "forty",
+   "start_s": 0.43,
+   "end_s": 0.82,
+   "line": 0,
+   "i": 1
+  },
+  {
+   "w": "six",
+   "norm": "six",
+   "start_s": 0.82,
+   "end_s": 1.21,
+   "line": 0,
+   "i": 2
+  },
+  {
+   "w": "million",
+   "norm": "million",
+   "start_s": 1.21,
+   "end_s": 1.79,
+   "line": 0,
+   "i": 3
+  },
+  {
+   "w": "dollars",
+   "norm": "dollars",
+   "start_s": 1.79,
+   "end_s": 2.25,
+   "line": 0,
+   "i": 4
+  },
+  {
+   "w": "for",
+   "norm": "for",
+   "start_s": 2.25,
+   "end_s": 2.53,
+   "line": 0,
+   "i": 5
+  },
+  {
+   "w": "Alaska",
+   "norm": "alaska",
+   "start_s": 2.53,
+   "end_s": 2.83,
+   "line": 0,
+   "i": 6
+  },
+  {
+   "w": "state",
+   "norm": "state",
+   "start_s": 2.83,
+   "end_s": 3.19,
+   "line": 0,
+   "i": 7
+  },
+  {
+   "w": "IT",
+   "norm": "it",
+   "start_s": 3.19,
+   "end_s": 3.47,
+   "line": 0,
+   "i": 8
+  },
+  {
+   "w": "servers",
+   "norm": "servers",
+   "start_s": 3.47,
+   "end_s": 4.01,
+   "line": 0,
+   "i": 9
+  },
+  {
+   "w": "adds",
+   "norm": "adds",
+   "start_s": 4.01,
+   "end_s": 4.41,
+   "line": 0,
+   "i": 10
+  },
+  {
+   "w": "not",
+   "norm": "not",
+   "start_s": 4.41,
+   "end_s": 4.69,
+   "line": 0,
+   "i": 11
+  },
+  {
+   "w": "one",
+   "norm": "one",
+   "start_s": 4.69,
+   "end_s": 5.13,
+   "line": 0,
+   "i": 12
+  },
+  {
+   "w": "new",
+   "norm": "new",
+   "start_s": 5.13,
+   "end_s": 5.51,
+   "line": 0,
+   "i": 13
+  },
+  {
+   "w": "dollar",
+   "norm": "dollar",
+   "start_s": 5.51,
+   "end_s": 5.83,
+   "line": 0,
+   "i": 14
+  },
+  {
+   "w": "for",
+   "norm": "for",
+   "start_s": 5.83,
+   "end_s": 6.07,
+   "line": 0,
+   "i": 15
+  },
+  {
+   "w": "AI",
+   "norm": "ai",
+   "start_s": 6.07,
+   "end_s": 6.29,
+   "line": 0,
+   "i": 16
+  },
+  {
+   "w": "But",
+   "norm": "but",
+   "start_s": 6.93,
+   "end_s": 7.13,
+   "line": 1,
+   "i": 17
+  },
+  {
+   "w": "every",
+   "norm": "every",
+   "start_s": 7.13,
+   "end_s": 7.55,
+   "line": 1,
+   "i": 18
+  },
+  {
+   "w": "new",
+   "norm": "new",
+   "start_s": 7.55,
+   "end_s": 7.89,
+   "line": 1,
+   "i": 19
+  },
+  {
+   "w": "dollar",
+   "norm": "dollar",
+   "start_s": 7.89,
+   "end_s": 8.25,
+   "line": 1,
+   "i": 20
+  },
+  {
+   "w": "on",
+   "norm": "on",
+   "start_s": 8.25,
+   "end_s": 8.47,
+   "line": 1,
+   "i": 21
+  },
+  {
+   "w": "that",
+   "norm": "that",
+   "start_s": 8.47,
+   "end_s": 8.67,
+   "line": 1,
+   "i": 22
+  },
+  {
+   "w": "line",
+   "norm": "line",
+   "start_s": 8.67,
+   "end_s": 8.95,
+   "line": 1,
+   "i": 23
+  },
+  {
+   "w": "goes",
+   "norm": "goes",
+   "start_s": 8.95,
+   "end_s": 9.23,
+   "line": 1,
+   "i": 24
+  },
+  {
+   "w": "to",
+   "norm": "to",
+   "start_s": 9.23,
+   "end_s": 9.45,
+   "line": 1,
+   "i": 25
+  },
+  {
+   "w": "state",
+   "norm": "state",
+   "start_s": 9.45,
+   "end_s": 9.81,
+   "line": 1,
+   "i": 26
+  },
+  {
+   "w": "worker",
+   "norm": "worker",
+   "start_s": 9.81,
+   "end_s": 10.09,
+   "line": 1,
+   "i": 27
+  },
+  {
+   "w": "salaries",
+   "norm": "salaries",
+   "start_s": 10.09,
+   "end_s": 10.63,
+   "line": 1,
+   "i": 28
+  },
+  {
+   "w": "and",
+   "norm": "and",
+   "start_s": 10.63,
+   "end_s": 10.97,
+   "line": 1,
+   "i": 29
+  },
+  {
+   "w": "their",
+   "norm": "their",
+   "start_s": 10.97,
+   "end_s": 11.07,
+   "line": 1,
+   "i": 30
+  },
+  {
+   "w": "health",
+   "norm": "health",
+   "start_s": 11.07,
+   "end_s": 11.31,
+   "line": 1,
+   "i": 31
+  },
+  {
+   "w": "care",
+   "norm": "care",
+   "start_s": 11.31,
+   "end_s": 11.55,
+   "line": 1,
+   "i": 32
+  },
+  {
+   "w": "So",
+   "norm": "so",
+   "start_s": 12.04,
+   "end_s": 12.28,
+   "line": 2,
+   "i": 33
+  },
+  {
+   "w": "across",
+   "norm": "across",
+   "start_s": 12.28,
+   "end_s": 12.68,
+   "line": 2,
+   "i": 34
+  },
+  {
+   "w": "all",
+   "norm": "all",
+   "start_s": 12.68,
+   "end_s": 13.16,
+   "line": 2,
+   "i": 35
+  },
+  {
+   "w": "four",
+   "norm": "four",
+   "start_s": 13.16,
+   "end_s": 13.44,
+   "line": 2,
+   "i": 36
+  },
+  {
+   "w": "parts",
+   "norm": "parts",
+   "start_s": 13.44,
+   "end_s": 13.82,
+   "line": 2,
+   "i": 37
+  },
+  {
+   "w": "of",
+   "norm": "of",
+   "start_s": 13.82,
+   "end_s": 13.94,
+   "line": 2,
+   "i": 38
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 13.94,
+   "end_s": 14.04,
+   "line": 2,
+   "i": 39
+  },
+  {
+   "w": "state",
+   "norm": "state",
+   "start_s": 14.04,
+   "end_s": 14.24,
+   "line": 2,
+   "i": 40
+  },
+  {
+   "w": "IT",
+   "norm": "it",
+   "start_s": 14.24,
+   "end_s": 14.48,
+   "line": 2,
+   "i": 41
+  },
+  {
+   "w": "office",
+   "norm": "office",
+   "start_s": 14.48,
+   "end_s": 14.94,
+   "line": 2,
+   "i": 42
+  },
+  {
+   "w": "no",
+   "norm": "no",
+   "start_s": 15.3,
+   "end_s": 15.64,
+   "line": 2,
+   "i": 43
+  },
+  {
+   "w": "new",
+   "norm": "new",
+   "start_s": 15.64,
+   "end_s": 15.92,
+   "line": 2,
+   "i": 44
+  },
+  {
+   "w": "change",
+   "norm": "change",
+   "start_s": 15.92,
+   "end_s": 16.24,
+   "line": 2,
+   "i": 45
+  },
+  {
+   "w": "names",
+   "norm": "names",
+   "start_s": 16.24,
+   "end_s": 16.66,
+   "line": 2,
+   "i": 46
+  },
+  {
+   "w": "AI",
+   "norm": "ai",
+   "start_s": 16.66,
+   "end_s": 17.1,
+   "line": 2,
+   "i": 47
+  },
+  {
+   "w": "or",
+   "norm": "or",
+   "start_s": 17.1,
+   "end_s": 17.58,
+   "line": 2,
+   "i": 48
+  },
+  {
+   "w": "automation",
+   "norm": "automation",
+   "start_s": 17.58,
+   "end_s": 17.88,
+   "line": 2,
+   "i": 49
+  },
+  {
+   "w": "Still",
+   "norm": "still",
+   "start_s": 18.6,
+   "end_s": 19.04,
+   "line": 3,
+   "i": 50
+  },
+  {
+   "w": "every",
+   "norm": "every",
+   "start_s": 19.44,
+   "end_s": 19.64,
+   "line": 3,
+   "i": 51
+  },
+  {
+   "w": "one",
+   "norm": "one",
+   "start_s": 19.64,
+   "end_s": 19.88,
+   "line": 3,
+   "i": 52
+  },
+  {
+   "w": "of",
+   "norm": "of",
+   "start_s": 19.88,
+   "end_s": 19.98,
+   "line": 3,
+   "i": 53
+  },
+  {
+   "w": "these",
+   "norm": "these",
+   "start_s": 19.98,
+   "end_s": 20.14,
+   "line": 3,
+   "i": 54
+  },
+  {
+   "w": "numbers",
+   "norm": "numbers",
+   "start_s": 20.14,
+   "end_s": 20.48,
+   "line": 3,
+   "i": 55
+  },
+  {
+   "w": "sits",
+   "norm": "sits",
+   "start_s": 20.48,
+   "end_s": 20.78,
+   "line": 3,
+   "i": 56
+  },
+  {
+   "w": "in",
+   "norm": "in",
+   "start_s": 20.78,
+   "end_s": 21.04,
+   "line": 3,
+   "i": 57
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 21.04,
+   "end_s": 21.14,
+   "line": 3,
+   "i": 58
+  },
+  {
+   "w": "governor's",
+   "norm": "governors",
+   "start_s": 21.14,
+   "end_s": 21.7,
+   "line": 3,
+   "i": 59
+  },
+  {
+   "w": "proposed",
+   "norm": "proposed",
+   "start_s": 21.7,
+   "end_s": 22.24,
+   "line": 3,
+   "i": 60
+  },
+  {
+   "w": "budget",
+   "norm": "budget",
+   "start_s": 22.24,
+   "end_s": 22.78,
+   "line": 3,
+   "i": 61
+  },
+  {
+   "w": "not",
+   "norm": "not",
+   "start_s": 22.92,
+   "end_s": 23.16,
+   "line": 3,
+   "i": 62
+  },
+  {
+   "w": "a",
+   "norm": "a",
+   "start_s": 23.16,
+   "end_s": 23.3,
+   "line": 3,
+   "i": 63
+  },
+  {
+   "w": "final",
+   "norm": "final",
+   "start_s": 23.3,
+   "end_s": 23.62,
+   "line": 3,
+   "i": 64
+  },
+  {
+   "w": "one",
+   "norm": "one",
+   "start_s": 23.62,
+   "end_s": 23.84,
+   "line": 3,
+   "i": 65
+  },
+  {
+   "w": "So",
+   "norm": "so",
+   "start_s": 24.7,
+   "end_s": 24.88,
+   "line": 4,
+   "i": 66
+  },
+  {
+   "w": "Alaska",
+   "norm": "alaska",
+   "start_s": 24.88,
+   "end_s": 25.4,
+   "line": 4,
+   "i": 67
+  },
+  {
+   "w": "lawmakers",
+   "norm": "lawmakers",
+   "start_s": 25.4,
+   "end_s": 25.9,
+   "line": 4,
+   "i": 68
+  },
+  {
+   "w": "take",
+   "norm": "take",
+   "start_s": 25.9,
+   "end_s": 26.34,
+   "line": 4,
+   "i": 69
+  },
+  {
+   "w": "up",
+   "norm": "up",
+   "start_s": 26.34,
+   "end_s": 26.52,
+   "line": 4,
+   "i": 70
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 26.52,
+   "end_s": 26.68,
+   "line": 4,
+   "i": 71
+  },
+  {
+   "w": "whole",
+   "norm": "whole",
+   "start_s": 26.68,
+   "end_s": 26.92,
+   "line": 4,
+   "i": 72
+  },
+  {
+   "w": "plan",
+   "norm": "plan",
+   "start_s": 26.92,
+   "end_s": 27.36,
+   "line": 4,
+   "i": 73
+  },
+  {
+   "w": "in",
+   "norm": "in",
+   "start_s": 27.36,
+   "end_s": 27.6,
+   "line": 4,
+   "i": 74
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 27.6,
+   "end_s": 27.7,
+   "line": 4,
+   "i": 75
+  },
+  {
+   "w": "session",
+   "norm": "session",
+   "start_s": 27.7,
+   "end_s": 28.0,
+   "line": 4,
+   "i": 76
+  },
+  {
+   "w": "that",
+   "norm": "that",
+   "start_s": 28.0,
+   "end_s": 28.2,
+   "line": 4,
+   "i": 77
+  },
+  {
+   "w": "opens",
+   "norm": "opens",
+   "start_s": 28.2,
+   "end_s": 28.48,
+   "line": 4,
+   "i": 78
+  },
+  {
+   "w": "on",
+   "norm": "on",
+   "start_s": 28.48,
+   "end_s": 28.74,
+   "line": 4,
+   "i": 79
+  },
+  {
+   "w": "January",
+   "norm": "january",
+   "start_s": 28.74,
+   "end_s": 29.12,
+   "line": 4,
+   "i": 80
+  },
+  {
+   "w": "nineteenth",
+   "norm": "nineteenth",
+   "start_s": 29.12,
+   "end_s": 29.94,
+   "line": 4,
+   "i": 81
+  }
+ ],
+ "length_s": 29.94
+}

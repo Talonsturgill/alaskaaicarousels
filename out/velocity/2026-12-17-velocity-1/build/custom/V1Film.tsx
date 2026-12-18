@@ -412,6 +412,7 @@ const V1Film: React.FC<Props> = ({film, shot, frame}) => {
   const ramp = (fr: number, s: number) => outCubic(after(fr, s));
   const local = (f - shot.from) / Math.max(1, shot.dur);
   const id = shot.shot_id;
+  const pinArt = (film as any).kit && (film as any).kit.pin_art === true; // wordless hero for the Pinterest pin
   let body: React.ReactNode = null;
   let snow = 1;
 
@@ -421,7 +422,7 @@ const V1Film: React.FC<Props> = ({film, shot, frame}) => {
     body = (
       <>
         {body}
-        <Chip x={540} y={980} text="GOVERNOR'S HOUSE, JUNEAU" k={after(at('l1', '15th', 0.08) + 11, 0.3)} size={40} />
+        <Chip x={540} y={980} text="GOVERNOR'S HOUSE, JUNEAU" k={pinArt ? 0 : after(at('l1', '15th', 0.08) + 11, 0.3)} size={40} />
       </>
     );
   } else if (id === 's2') {
@@ -692,7 +693,7 @@ const V1Film: React.FC<Props> = ({film, shot, frame}) => {
       <Sky />
       {body}
       {snow > 0 && <Snow f={f} o={snow} />}
-      <Credit />
+      {!pinArt && <Credit />}
     </svg>
   );
 };

@@ -1,5 +1,5 @@
 {
- "sha256": "39df38df8339ad7fedd1eff7e03a172aff56eb9f87d8faff7e83f6f570e54ea8",
+ "sha256": "71b9109b6cca8684a3bbe6b30b61c44992defb5720360c6ee8d8cb4b2e44073e",
  "sound_check": {
   "check": "sound_check",
   "version": 3,
@@ -11,7 +11,7 @@
    "seconds": 35.82,
    "integrated_lufs": -16.0,
    "lra": 2.4,
-   "true_peak_dbtp": -2.1,
+   "true_peak_dbtp": -2.0,
    "narrated": true,
    "lufs_target": -16.0,
    "short_term_max_lufs": -14.6,
@@ -24,16 +24,16 @@
     0.16,
     34.42
    ],
-   "bed_first_80_lufs": -19.3,
-   "bed_last_20_lufs": -28.3,
-   "bed_jump_db": -9.0,
+   "bed_first_80_lufs": -19.4,
+   "bed_last_20_lufs": -27.8,
+   "bed_jump_db": -8.4,
    "bed_read_from": "quietest tenth",
    "voice_stem_matched_seconds": 31.74,
    "voice_lufs_while_speaking": -15.9,
-   "music_lufs_while_speaking": -32.8,
-   "voice_over_music_db": 16.9,
-   "music_in_pauses_lufs": -38.1,
-   "pause_music_under_voice_db": 22.2
+   "music_lufs_while_speaking": -32.7,
+   "voice_over_music_db": 16.8,
+   "music_in_pauses_lufs": -40.8,
+   "pause_music_under_voice_db": 24.9
   },
   "thresholds": {
    "lufs": [

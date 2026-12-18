@@ -4,12 +4,12 @@
  "models": [
   "gemini-3.1-flash-tts-preview"
  ],
- "seconds": 28.36,
+ "seconds": 28.22,
  "takes": [
   {
-   "line": "Forty six million dollars pays Alaska's state IT office for servers and licenses in the new budget.",
-   "file": "a053d00ed44d2db503f3.wav",
-   "seconds": 5.5,
+   "line": "Nearly forty six million dollars for Alaska state IT servers adds not one new dollar for AI.",
+   "file": "b795c3786f188dc366d7.wav",
+   "seconds": 6.48,
    "model": "gemini-3.1-flash-tts-preview"
   },
   {
@@ -19,22 +19,23 @@
    "model": "gemini-3.1-flash-tts-preview"
   },
   {
-   "line": "So across the IT office's four budget parts, not one new change names AI or automation.",
-   "file": "2cd1443648c2cee633f9.wav",
-   "seconds": 6.18,
+   "line": "So across all four parts of the state IT office, no new change names AI or automation.",
+   "file": "fde7885168adba85dbd5.wav",
+   "seconds": 6.26,
    "model": "gemini-3.1-flash-tts-preview"
   },
   {
-   "line": "Still, this plan isn't final, and Alaska lawmakers open the session that takes it up January nineteenth.",
-   "file": "933effc5c4a20ae0d50c.wav",
-   "seconds": 6.05,
+   "line": "Still, every one of these numbers sits in the governor's proposed budget, not a final one.",
+   "file": "541ba2bf5c315a158a81.wav",
+   "seconds": 5.4,
    "model": "gemini-3.1-flash-tts-preview"
   },
   {
-   "line": "Then on February seventeenth, the thirtieth day of session, the governor's amended budget is due.",
-   "file": "b9920425bd4ad231f331.wav",
-   "seconds": 5.82,
+   "line": "So Alaska lawmakers take up the whole plan in the session that opens on January nineteenth.",
+   "file": "0f1d653389e5b0342190.wav",
+   "seconds": 5.27,
    "model": "gemini-3.1-flash-tts-preview"
   }
- ]
+ ],
+ "source": "deck_reel --measure takes in .tmp/reel-voice"
 }

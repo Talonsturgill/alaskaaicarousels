@@ -109,3 +109,14 @@
 - Judge brief drafted: out/2026-12-17/briefs/4.6-cut1-video-judge-2.DRAFT.md (A1 at sound_check's -16 narrated; fill SHAs, checks, match; sample stills reel every 0.5 s -> v2/judge1/stills/, square every 1 s -> judge1/stills_square/, `video_kit.py index --dir ... --film build/film.json`; rename without .DRAFT).
 - automation_retro.md: animatic refusal loop, 35.8 vs 35 s length conflict, voice_takes "voicejob" meter, beat_cut drop-over-ending.
 - Next runner: after the remix producer, finalize and SPAWN the judge; then `director_room.py cut ... --score cut_score.json --stem ... --square ...`; pass -> publish (Phase 4, --reserve carousel).
+
+## phase 4.6 velocity v2 cut 2 (remix) look: SPAWN 1 video-judge (v2 only; v1/v3 untouched)
+- Remix producer done: reel.mp4 71b9109b...073e, square 8e54d0ff...cee9 (both checks pass, -16.0 LUFS, TP -2.0, VoM 16.8 dB, 13 compositions, dominant 0.125); room cut-2.json match 0.903, no hard fails; cut_round 2, review_round 2 of cap 3. Cut 1 fallback files kept as *_cut1.*.
+- Sampled stills: v2/judge1/stills (72, every 0.5 s) and judge1/stills_square (36, every 1 s), indexed with words (video_kit.py index --film build/film.json).
+- Brief: out/2026-12-17/briefs/4.6-cut1-video-judge-2.md (DRAFT moved out). Writes v2/cut_score.json + film_review.json.
+- Next runner: `director_room.py cut 2026-12-17-velocity-2 out/velocity/2026-12-17-velocity-2/reel.mp4 --score out/velocity/2026-12-17-velocity-2/cut_score.json --stem out/velocity/2026-12-17-velocity-2/reel.mp4.voice.flac --square out/velocity/2026-12-17-velocity-2/reel_square.mp4` (worktree); pass -> publish (velocity_routine Phase 4, --reserve carousel); fail -> one fix round left (review_round 3 = cap releases best cut).
+
+## phase 4.6 velocity v1 before cut-1 judge: SPAWN 1 remix producer (v1 only; v2/v3 untouched)
+- v1 cut 1 (reel.mp4 db72a895...8c95, square 47873fc3...a59, 35.83 s) has the A9 fade: skip 53.99, fade 2.04, real_ending false. Spark is 243.1 s, last hit ~track 235.0; ending_offset = 203.67 but that puts every cut a half beat off. Chosen skip 203.42: 11/12 cuts on beat (same as cut 1), last 2 s = the ending's decay, silence rule safe (voice to ~34.5 s, last 2.5 s exempt). Drop at 8.67 s lost. Room plan sha 79498870...f92de untouched, zero Gemini takes.
+- Brief: out/2026-12-17/briefs/4.6-remix1-velocity-producer-1.md (film_remix.json, _cut1 fallback files, `cut` with --square, no score).
+- Next runner: sample stills (reel every 0.5 s -> v1/judge1/stills/, square every 1 s -> judge1/stills_square/, `video_kit.py index --dir ... --film build/film_remix.json`), write the v1 judge brief like 4.6-cut1-video-judge-3.md (A1 at sound_check's -16 narrated, new SHAs), then `director_room.py cut ... --score`; pass -> publish (Phase 4, --reserve carousel).
