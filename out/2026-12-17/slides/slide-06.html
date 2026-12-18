@@ -14,7 +14,7 @@ h1{left:80px;top:88px;width:920px;font-family:"Instrument Serif",serif;font-weig
 .legend{left:776px;top:1216px;font-family:"JetBrains Mono",monospace;font-size:24px;letter-spacing:.1em}
 .fx{position:absolute;z-index:3;top:1278px;font-family:"JetBrains Mono",monospace;font-size:18px;color:#8B8577;letter-spacing:.04em}
 </style></head>
-<body data-contacts='[{"what":"the acrylic parallel rule on the chart","shadow":[[916,970,26,10]],"ground":[[1031,970,26,10]]}]' data-ink='[{"hex":"#FFC72C","means":"on paper and certain, here the December 22nd due date and the secured money","state":"present"},{"hex":"#A81F7D","means":"the schematic cable","state":"present"}]'
+<body data-contacts='[{"what":"the acrylic parallel rule on the chart","shadow":[[589,548,26,10]],"ground":[[618,584,26,10]]}]' data-ink='[{"hex":"#FFC72C","means":"on paper and certain, here the December 22nd due date and the secured money","state":"present"},{"hex":"#A81F7D","means":"the schematic cable","state":"present"}]'
  data-scale='[{"what":"the dollar scale, $413 million over 840 px","axis":"x","unit":"million dollars","from":[120,0],"to":[960,413],"band":[1203,1211],"marks":[{"at":120,"means":"$0, the start of the budget"},{"at":540,"means":"$206.5 million, the end of the DOE GRIP award (C47)"},{"at":670.6,"means":"$270.7 million, the end of the $64.2 million secured, where the $142.3 million to be found begins (C48, C49)"},{"at":960,"means":"$413 million, the whole budget (C46)"}]}]'>
 <canvas id="art" width="2160" height="2700"></canvas>
 <h1 class="t" id="hl">AEA says it won't wait for full funding.</h1>
@@ -77,27 +77,43 @@ window.renderReady = (async () => {
     if (gx >= 0 && gy >= 0 && gx < G.w && gy < G.h && G.z[gy * G.w + gx] > 0.5) landHits++; }
 
   // the parallel rule, acrylic, lying along the course's last leg on its north-west side, with a two-part contact shadow
-  const mid = [LA[0] + dir[0] * dl * 0.36, LA[1] + dir[1] * dl * 0.36];
+  const mid = [LA[0] + dir[0] * (dl * 0.36 + 40), LA[1] + dir[1] * (dl * 0.36 + 40)];   // CRAFT CYCLE: slid 40 px up its leg, clear of AEA'S AIM
   const RL = 330, RW = 58, ang = Math.atan2(dir[1], dir[0]);
   const RC = [mid[0] - nrm[0] * 52, mid[1] - nrm[1] * 52];
   cx.save(); cx.translate(RC[0], RC[1]); cx.rotate(ang);
-  cx.save(); cx.filter = 'blur(8px)'; cx.fillStyle = 'rgba(30,24,14,0.24)'; cx.fillRect(-RL / 2 + 4, -RW / 2 + 9, RL, RW); cx.restore();
-  cx.save(); cx.filter = 'blur(1.2px)'; cx.fillStyle = 'rgba(30,24,14,0.42)'; cx.fillRect(-RL / 2 + 1, -RW / 2 + 2, RL, RW); cx.restore();
+  cx.save(); cx.filter = 'blur(12px)'; cx.fillStyle = 'rgba(30,24,14,0.18)'; cx.fillRect(-RL / 2 + 2, -RW / 2 + 12, RL + 8, RW + 6); cx.restore();   // CRAFT CYCLE: a wider contact pool
+  cx.save(); cx.filter = 'blur(1.5px)'; cx.fillStyle = 'rgba(30,24,14,0.45)'; cx.fillRect(-RL / 2 + 1, RW / 2 - 1, RL, 4); cx.fillRect(RL / 2 - 1, -RW / 2 + 2, 3, RW); cx.restore();   // CRAFT CYCLE: the tight contact only along the edges a clear sheet casts
+  cx.save(); cx.filter = 'blur(3px)'; cx.fillStyle = 'rgba(255,250,235,0.28)'; cx.fillRect(-RL / 2 + 10, -RW / 2 + 12, RL - 20, RW - 22); cx.restore();   // the caustic: light through the sheet
+  // CRAFT CYCLE: translucent acrylic. A faint cool body (the chart reads through it), the far edge
+  // refracting the chart a few px, a bright bevel on the lit edge, a dark polished edge, engraved ticks
+  cx.save(); cx.beginPath(); cx.rect(-RL / 2, -RW / 2, RL, RW); cx.clip();
   const ag = cx.createLinearGradient(0, -RW / 2, 0, RW / 2);
-  ag.addColorStop(0, 'rgba(255,255,255,0.72)'); ag.addColorStop(0.08, 'rgba(233,238,240,0.55)');
-  ag.addColorStop(0.9, 'rgba(214,222,226,0.55)'); ag.addColorStop(1, 'rgba(150,160,166,0.72)');
+  ag.addColorStop(0, 'rgba(236,244,246,0.30)'); ag.addColorStop(0.5, 'rgba(214,230,236,0.18)'); ag.addColorStop(1, 'rgba(190,210,218,0.32)');
   cx.fillStyle = ag; cx.fillRect(-RL / 2, -RW / 2, RL, RW);
-  cx.strokeStyle = 'rgba(28,37,49,0.45)'; cx.lineWidth = 0.7; cx.strokeRect(-RL / 2, -RW / 2, RL, RW);
-  cx.strokeStyle = 'rgba(28,37,49,0.55)';
+  // a diagonal sheen across the sheet
+  const sh2 = cx.createLinearGradient(-RL / 2, -RW / 2, -RL / 2 + 120, RW / 2);
+  sh2.addColorStop(0, 'rgba(255,255,255,0)'); sh2.addColorStop(0.45, 'rgba(255,255,255,0.28)'); sh2.addColorStop(0.55, 'rgba(255,255,255,0.28)'); sh2.addColorStop(1, 'rgba(255,255,255,0)');
+  cx.fillStyle = sh2; cx.fillRect(-RL / 2, -RW / 2, RL, RW);
+  cx.restore();
+  cx.fillStyle = 'rgba(255,255,255,0.85)'; cx.fillRect(-RL / 2, -RW / 2, RL, 2.2);            // the lit bevel
+  cx.fillStyle = 'rgba(120,150,160,0.55)'; cx.fillRect(-RL / 2, RW / 2 - 3, RL, 3);          // the polished far edge, catching the chart's tint
+  cx.strokeStyle = 'rgba(28,37,49,0.5)'; cx.lineWidth = 0.7; cx.strokeRect(-RL / 2, -RW / 2, RL, RW);
+  // engraved ticks: a dark cut with a white lip beside it
   for (let i = 0; i <= 29; i++) { const x = -RL / 2 + 20 + i * 10, h = i % 10 === 0 ? 14 : i % 5 === 0 ? 10 : 6;
-    cx.lineWidth = i % 10 === 0 ? 0.9 : 0.6; cx.beginPath(); cx.moveTo(x, RW / 2 - 1); cx.lineTo(x, RW / 2 - 1 - h); cx.stroke(); }
-  // steel hinge plates (fixture grey: gold stays on the December 22nd fix)
-  [-RL / 4, RL / 4].forEach(x => { const bg = cx.createLinearGradient(x - 12, 0, x + 12, 0);
-    bg.addColorStop(0, '#6F6A60'); bg.addColorStop(0.5, '#C9C5BB'); bg.addColorStop(1, '#615C53');
-    cx.fillStyle = bg; cx.fillRect(x - 12, -RW / 2 + 4, 24, 12); cx.strokeStyle = 'rgba(28,37,49,0.5)'; cx.lineWidth = 0.6; cx.strokeRect(x - 12, -RW / 2 + 4, 24, 12); });
+    cx.lineWidth = i % 10 === 0 ? 0.9 : 0.6;
+    cx.strokeStyle = 'rgba(28,37,49,0.6)'; cx.beginPath(); cx.moveTo(x, RW / 2 - 3); cx.lineTo(x, RW / 2 - 3 - h); cx.stroke();
+    cx.strokeStyle = 'rgba(255,255,255,0.7)'; cx.beginPath(); cx.moveTo(x + 0.8, RW / 2 - 3); cx.lineTo(x + 0.8, RW / 2 - 3 - h); cx.stroke(); }
+  // CRAFT CYCLE: two turned steel knobs (fixture grey: gold stays on the December 22nd fix), each with its own shadow
+  [-RL / 4, RL / 4].forEach(x => { const y = -RW / 2 + 15;
+    cx.save(); cx.filter = 'blur(1.5px)'; cx.fillStyle = 'rgba(30,24,14,0.45)'; cx.beginPath(); cx.arc(x + 1.5, y + 2.5, 8, 0, Math.PI * 2); cx.fill(); cx.restore();
+    const kg = cx.createRadialGradient(x - 3, y - 3, 1, x, y, 8);
+    kg.addColorStop(0, '#F2F1EC'); kg.addColorStop(0.6, '#A9A59C'); kg.addColorStop(1, '#5E5A52');
+    cx.fillStyle = kg; cx.beginPath(); cx.arc(x, y, 8, 0, Math.PI * 2); cx.fill();
+    cx.strokeStyle = 'rgba(28,37,49,0.55)'; cx.lineWidth = 0.6; cx.stroke();
+    cx.beginPath(); cx.moveTo(x - 4, y + 1.5); cx.lineTo(x + 4, y - 1.5); cx.stroke(); });
   cx.restore();
   { const sh = [RC[0] + nrm[0] * (RW / 2 + 6), RC[1] + nrm[1] * (RW / 2 + 6)];
-    const gr = [sh[0] - dir[0] * (RL / 2 + 40), sh[1] - dir[1] * (RL / 2 + 40)];
+    const gr = [sh[0] + nrm[0] * 46, sh[1] + nrm[1] * 46];   // CRAFT CYCLE: lit ground on the same plate, 46 px past the pool
     document.body.dataset.contacts = JSON.stringify([{ what: "the acrylic parallel rule on the chart",
       shadow: [[Math.round(sh[0] - 13), Math.round(sh[1] - 5), 26, 10]], ground: [[Math.round(gr[0] - 13), Math.round(gr[1] - 5), 26, 10]] }]); }
 
@@ -134,7 +150,7 @@ window.renderReady = (async () => {
   // round 2: each label set beside its own symbol, clear of the rule and the course
   const LP = [[-160, -100], [90, -110], [60, -40], [-360, -90], [56, 46]];
   ['L1', 'L2', 'L3', 'L4', 'L5'].forEach((id, i) => { const el = document.getElementById(id);
-    el.style.left = Math.round(Math.max(24, Math.min(1056 - el.offsetWidth, S[i][0] + LP[i][0]))) + 'px';
+    el.style.left = Math.round(Math.max(80, Math.min(1056 - el.offsetWidth, S[i][0] + LP[i][0]))) + 'px';
     el.style.top = Math.round(Math.max(410, Math.min(1150 - el.offsetHeight, S[i][1] + LP[i][1]))) + 'px'; });
   const leaders = [];
   const ids = ['L1', 'L2', 'L3', 'L4', 'L5'];

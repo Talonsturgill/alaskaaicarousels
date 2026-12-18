@@ -1,0 +1,175 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#F4EFE3}
+canvas#art{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:0}
+.t{position:absolute;z-index:3;color:#1C2531}
+h1{left:80px;top:88px;width:920px;font-family:"Instrument Serif",serif;font-weight:400;font-size:76px;line-height:1.02;letter-spacing:-0.02em}
+.body{left:80px;top:196px;width:920px;font-family:"Bricolage Grotesque",sans-serif;font-weight:400;font-stretch:100%;font-size:34px;line-height:1.34}
+.lb{position:absolute;z-index:3;font-family:"JetBrains Mono",monospace;font-size:24px;line-height:1.22;letter-spacing:.02em;color:#1C2531;text-shadow:0 0 3px #FBF9F3,0 0 3px #FBF9F3,0 0 6px #FBF9F3,0 0 8px #FBF9F3}
+.note{font-family:"JetBrains Mono",monospace;font-size:24px;letter-spacing:.04em;text-shadow:0 0 3px #FBF9F3,0 0 3px #FBF9F3,0 0 6px #FBF9F3}
+.topo{position:absolute;z-index:3;font-family:"Bricolage Grotesque",sans-serif;font-weight:600;font-stretch:75%;font-size:24px;letter-spacing:.08em;color:#1C2531;white-space:nowrap;text-shadow:0 0 3px #F3E8C6,0 0 3px #F3E8C6,0 0 6px #F3E8C6}
+.water{position:absolute;z-index:3;font-family:"Instrument Serif",serif;font-style:italic;font-size:32px;letter-spacing:.06em;color:#1C2531;white-space:nowrap;text-shadow:0 0 3px #FBF9F3,0 0 6px #FBF9F3}
+.legend{left:776px;top:1216px;font-family:"JetBrains Mono",monospace;font-size:24px;letter-spacing:.1em}
+.fx{position:absolute;z-index:3;top:1278px;font-family:"JetBrains Mono",monospace;font-size:18px;color:#8B8577;letter-spacing:.04em}
+</style></head>
+<body data-contacts='[{"what":"the acrylic parallel rule on the chart","shadow":[[916,970,26,10]],"ground":[[1031,970,26,10]]}]' data-ink='[{"hex":"#FFC72C","means":"on paper and certain, here the December 22nd due date and the secured money","state":"present"},{"hex":"#A81F7D","means":"the schematic cable","state":"present"}]'
+ data-scale='[{"what":"the dollar scale, $413 million over 840 px","axis":"x","unit":"million dollars","from":[120,0],"to":[960,413],"band":[1203,1211],"marks":[{"at":120,"means":"$0, the start of the budget"},{"at":540,"means":"$206.5 million, the end of the DOE GRIP award (C47)"},{"at":670.6,"means":"$270.7 million, the end of the $64.2 million secured, where the $142.3 million to be found begins (C48, C49)"},{"at":960,"means":"$413 million, the whole budget (C46)"}]}]'>
+<canvas id="art" width="2160" height="2700"></canvas>
+<h1 class="t" id="hl">AEA says it won't wait for full funding.</h1>
+<div class="t body" id="bd">It aims, if funding allows, to secure submarine cable factory capacity in 2027. Only firms found technically qualified get the later RFP.</div>
+<div class="lb" id="L1" style="left:204px;top:1090px;width:300px">DECEMBER 17TH,<br>ADDENDUM 04</div>
+<div class="lb" id="L2" style="left:120px;top:812px;width:330px">DECEMBER 22ND, 2 P.M.,<br>PREQUALIFICATION DUE</div>
+<div class="lb" id="L3" style="left:584px;top:950px;width:280px">AROUND APRIL 2027,<br>CABLE BID REQUEST<br>EXPECTED</div>
+<div class="lb" id="L4" style="left:690px;top:612px;width:300px">2027, FACTORY<br>CAPACITY, AEA'S AIM</div>
+<div class="lb" id="L5" style="left:800px;top:784px;width:200px">JUNE 2032,<br>IN SERVICE,<br>SCHEDULED</div>
+<div class="t note" style="left:80px;top:418px">SCHEMATIC ROUTE, NOT AS SURVEYED</div>
+<div class="t legend">DOLLAR SCALE</div>
+<div id="labels"></div>
+<div class="fx" style="left:80px" data-decorative>alaskaaihq.com</div>
+<div class="fx" style="left:0;width:1080px;text-align:center" data-decorative>61&deg;08'N 151&deg;05'W</div>
+<div class="fx" style="right:80px" data-decorative>06 / 09</div>
+<script src="@@ASSETS@@/js/d3.v7.min.js"></script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/akgeo.js"></script>
+<script src="@@ASSETS@@/js/akscribe.js"></script>
+<script src="@@ASSETS@@/js/akpost.js"></script>
+<script src="@@ASSETS@@/js/aktype.js"></script>
+<script src="@@ASSETS@@/js/akchart.js"></script>
+<script>
+window.renderReady = (async () => {
+  const A = '@@ASSETS@@';
+  if (document.readyState !== 'complete') await new Promise(r => window.addEventListener('load', r, { once: true }));
+  await new Promise(r => setTimeout(r, 0));
+  await document.fonts.ready;
+  AK.fitText(document.getElementById('hl'), { min: 64, max: 76, maxLines: 1 });
+  AK.fitText(document.getElementById('bd'), { min: 30, max: 34, maxLines: 4 });
+
+  const cv = document.getElementById('art'), cx = cv.getContext('2d');
+  cx.setTransform(2, 0, 0, 2, 0, 0);
+  cx.fillStyle = CH.PAL.paper; cx.fillRect(0, 0, 1080, 1350);
+  const D = await CH.load(A);
+  // viewport E: the lower inlet toward Kalgin Island
+  const WIN = { x: 0, y: 400, w: 1080, h: 760 };
+  const V0 = CH.view(D.ak, [-151.30, 60.66], 11, [560, 760]);
+  const V = CH.fit(D.ak, V0, D.dem, WIN);   // round 2: slid until the DEM fills the window (no edge smear)
+  const haze = (x, y) => 0.10 * Math.min(1, Math.hypot((x - 560) / 560, (y - 780) / 380));
+  const G = CH.paint(cx, V, D.dem, Object.assign({ haze }, WIN));
+  cx.save(); cx.beginPath(); cx.rect(WIN.x, WIN.y, WIN.w, WIN.h); cx.clip();
+  CH.iso(cx, G, [-40, -20, -10], { color: CH.PAL.ink, width: 0.45, alpha: 0.24, dash: [4, 3] });
+  CH.iso(cx, G, d3.range(100, 2600, 100), { color: CH.PAL.contour, width: 0.5, index: 500, alpha: 0.6 });
+  CH.iso(cx, G, [0.5], { color: CH.PAL.ink, width: 1.05 });
+  const cab = CH.cable(V);
+  CH.drawCable(cx, cab, { wave: 16, amp: 2.6, width: 2.3 });
+
+  // the course (round 2): a plotted polyline that stays in water, up the Kalgin channel, through the Forelands
+  // narrows and up the inlet to leave the top edge over open water. Laid out in lon/lat so it rides the view.
+  const C0 = [[96, 1112], [300, 1116], [432, 1048], [452, 860], [470, 700], [830, 400]].map(p => V.proj(V0.proj.invert(p)));
+  const segL = C0.slice(1).map((p, i) => Math.hypot(p[0] - C0[i][0], p[1] - C0[i][1]));
+  const CL = segL.reduce((a, b) => a + b, 0);
+  const at = (t) => { let d = t * CL; for (let i = 0; i < segL.length; i++) { if (d <= segL[i] || i === segL.length - 1) { const u = d / segL[i]; return [C0[i][0] + (C0[i + 1][0] - C0[i][0]) * u, C0[i][1] + (C0[i + 1][1] - C0[i][1]) * u]; } d -= segL[i]; } };
+  const S = [0.08, 0.26, 0.46, 0.64, 0.84].map(at);
+  const P0 = C0[0], LA = C0[C0.length - 2], LB = C0[C0.length - 1];
+  const dl = Math.hypot(LB[0] - LA[0], LB[1] - LA[1]), dir = [(LB[0] - LA[0]) / dl, (LB[1] - LA[1]) / dl], nrm = [-dir[1], dir[0]];
+  let landHits = 0;
+  for (let k = 0; k <= 400; k++) { const p = at(k / 400), gx = Math.round(p[0] - G.x), gy = Math.round(p[1] - G.y);
+    if (gx >= 0 && gy >= 0 && gx < G.w && gy < G.h && G.z[gy * G.w + gx] > 0.5) landHits++; }
+
+  // the parallel rule, acrylic, lying along the course's last leg on its north-west side, with a two-part contact shadow
+  const mid = [LA[0] + dir[0] * dl * 0.36, LA[1] + dir[1] * dl * 0.36];
+  const RL = 330, RW = 58, ang = Math.atan2(dir[1], dir[0]);
+  const RC = [mid[0] - nrm[0] * 52, mid[1] - nrm[1] * 52];
+  cx.save(); cx.translate(RC[0], RC[1]); cx.rotate(ang);
+  cx.save(); cx.filter = 'blur(8px)'; cx.fillStyle = 'rgba(30,24,14,0.24)'; cx.fillRect(-RL / 2 + 4, -RW / 2 + 9, RL, RW); cx.restore();
+  cx.save(); cx.filter = 'blur(1.2px)'; cx.fillStyle = 'rgba(30,24,14,0.42)'; cx.fillRect(-RL / 2 + 1, -RW / 2 + 2, RL, RW); cx.restore();
+  const ag = cx.createLinearGradient(0, -RW / 2, 0, RW / 2);
+  ag.addColorStop(0, 'rgba(255,255,255,0.72)'); ag.addColorStop(0.08, 'rgba(233,238,240,0.55)');
+  ag.addColorStop(0.9, 'rgba(214,222,226,0.55)'); ag.addColorStop(1, 'rgba(150,160,166,0.72)');
+  cx.fillStyle = ag; cx.fillRect(-RL / 2, -RW / 2, RL, RW);
+  cx.strokeStyle = 'rgba(28,37,49,0.45)'; cx.lineWidth = 0.7; cx.strokeRect(-RL / 2, -RW / 2, RL, RW);
+  cx.strokeStyle = 'rgba(28,37,49,0.55)';
+  for (let i = 0; i <= 29; i++) { const x = -RL / 2 + 20 + i * 10, h = i % 10 === 0 ? 14 : i % 5 === 0 ? 10 : 6;
+    cx.lineWidth = i % 10 === 0 ? 0.9 : 0.6; cx.beginPath(); cx.moveTo(x, RW / 2 - 1); cx.lineTo(x, RW / 2 - 1 - h); cx.stroke(); }
+  // steel hinge plates (fixture grey: gold stays on the December 22nd fix)
+  [-RL / 4, RL / 4].forEach(x => { const bg = cx.createLinearGradient(x - 12, 0, x + 12, 0);
+    bg.addColorStop(0, '#6F6A60'); bg.addColorStop(0.5, '#C9C5BB'); bg.addColorStop(1, '#615C53');
+    cx.fillStyle = bg; cx.fillRect(x - 12, -RW / 2 + 4, 24, 12); cx.strokeStyle = 'rgba(28,37,49,0.5)'; cx.lineWidth = 0.6; cx.strokeRect(x - 12, -RW / 2 + 4, 24, 12); });
+  cx.restore();
+  { const sh = [RC[0] + nrm[0] * (RW / 2 + 6), RC[1] + nrm[1] * (RW / 2 + 6)];
+    const gr = [sh[0] - dir[0] * (RL / 2 + 40), sh[1] - dir[1] * (RL / 2 + 40)];
+    document.body.dataset.contacts = JSON.stringify([{ what: "the acrylic parallel rule on the chart",
+      shadow: [[Math.round(sh[0] - 13), Math.round(sh[1] - 5), 26, 10]], ground: [[Math.round(gr[0] - 13), Math.round(gr[1] - 5), 26, 10]] }]); }
+
+  cx.save(); cx.strokeStyle = CH.PAL.ink; cx.lineWidth = 2.2; cx.lineCap = 'butt';
+  cx.lineJoin = 'round'; cx.beginPath(); C0.forEach((p, i) => i ? cx.lineTo(p[0], p[1]) : cx.moveTo(p[0], p[1])); cx.stroke();
+  cx.beginPath(); cx.moveTo(P0[0] - 8, P0[1] - 8); cx.lineTo(P0[0] + 8, P0[1] + 8); cx.stroke();
+  cx.restore();
+  // fixes: circle with dot (firm dated documents); dead reckoning: half circle on the line (plans)
+  S.forEach((p, i) => {
+    cx.save(); cx.strokeStyle = CH.PAL.ink; cx.lineWidth = 2; cx.fillStyle = CH.PAL.deep;
+    if (i < 2) {
+      cx.beginPath(); cx.arc(p[0], p[1], 11, 0, Math.PI * 2); cx.fill(); cx.stroke();
+      cx.fillStyle = CH.PAL.ink; cx.beginPath(); cx.arc(p[0], p[1], 2.6, 0, Math.PI * 2); cx.fill();
+    } else {
+      { const q = at(Math.min(1, [0.08, 0.26, 0.46, 0.64, 0.84][i] + 0.004)), a2 = Math.atan2(q[1] - p[1], q[0] - p[0]);
+        cx.beginPath(); cx.arc(p[0], p[1], 11, a2 + Math.PI, a2 + 2 * Math.PI); cx.closePath(); cx.fill(); cx.stroke(); }
+    }
+    cx.restore();
+  });
+  cx.restore();
+  cx.save(); cx.strokeStyle = CH.PAL.ink; cx.lineWidth = 1.4;
+  [WIN.y, WIN.y + WIN.h].forEach(y => { cx.beginPath(); cx.moveTo(0, y); cx.lineTo(1080, y); cx.stroke(); });
+  cx.lineWidth = 0.6; [WIN.y - 6, WIN.y + WIN.h + 6].forEach(y => { cx.beginPath(); cx.moveTo(0, y); cx.lineTo(1080, y); cx.stroke(); });
+  cx.restore();
+
+  const lay = document.getElementById('labels');
+  CH.locator(cx, D.dem, { x: 956, y: 412, w: 100, h: 98 }, V, WIN);   // round 2: continuity device 1 restored
+  const kal = CH.label(lay, V, D.gaz, 'Kalgin Island', 'KALGIN ISLAND', -172, -12);
+  const ef = CH.label(lay, V, D.gaz, 'East Foreland', 'EAST FORELAND', 14, -10);
+  const wf = CH.label(lay, V, D.gaz, 'West Foreland', 'WEST FORELAND', -190, -12);
+  [ef, wf].forEach(p => CH.dot(cx, p.xy));
+
+  // leaders from each label to its symbol's own coordinates
+  // round 2: each label set beside its own symbol, clear of the rule and the course
+  const LP = [[-160, -100], [90, -110], [60, -40], [-360, -90], [56, 46]];
+  ['L1', 'L2', 'L3', 'L4', 'L5'].forEach((id, i) => { const el = document.getElementById(id);
+    el.style.left = Math.round(Math.max(24, Math.min(1056 - el.offsetWidth, S[i][0] + LP[i][0]))) + 'px';
+    el.style.top = Math.round(Math.max(410, Math.min(1150 - el.offsetHeight, S[i][1] + LP[i][1]))) + 'px'; });
+  const leaders = [];
+  const ids = ['L1', 'L2', 'L3', 'L4', 'L5'];
+  const above = [true, true, false, true, false];
+  ids.forEach((id, i) => {
+    const el = document.getElementById(id), b = el.getBoundingClientRect(), p = S[i];
+    const fx = Math.min(Math.max(p[0], b.left + 14), b.right - 14);
+    const from = [fx, above[i] ? b.bottom + 4 : b.top - 4];
+    const ux = p[0] - from[0], uy = p[1] - from[1], ul = Math.hypot(ux, uy);
+    const to = [p[0] - ux / ul * 13, p[1] - uy / ul * 13];
+    cx.save(); cx.strokeStyle = CH.PAL.ink; cx.lineWidth = 1.1; cx.beginPath(); cx.moveTo(from[0], from[1]); cx.lineTo(to[0], to[1]); cx.stroke(); cx.restore();
+    const lt = el.innerText.replace(/\s+/g, " ").trim();
+    leaders.push({ target: "the course symbol for " + lt, at: p, from, to, label: lt });
+  });
+  window.__akLeaders = leaders;
+
+  AKPOST.grade(cx, { w: 1080, h: 1350, exposure: 0, filmic: false, saturation: 1.0, contrast: 1.03,
+    lift: [0.004, 0.004, 0.008], gain: [1.0, 0.997, 0.99], vignette: 0.06,
+    grain: { amount: 0.03, size: 1, seed: CH.SEED + 6 }, dither: true });
+  // the gold ring, December 22nd only, cased in ink, after the grade
+  const g2 = S[1];
+  cx.save(); cx.lineWidth = 6.5; cx.strokeStyle = CH.PAL.ink; cx.beginPath(); cx.arc(g2[0], g2[1], 16, 0, Math.PI * 2); cx.stroke();
+  cx.lineWidth = 4.5; cx.strokeStyle = CH.PAL.gold; cx.beginPath(); cx.arc(g2[0], g2[1], 16, 0, Math.PI * 2); cx.stroke(); cx.restore();
+  const ds = CH.dollarScale(cx, CH.STD);
+  CH.rose(cx, 984, 1078, 42);   // round 2: the deck fixture with its gold Polaris
+
+  window.__akAssert = [
+    { what: "the cable, 35 statute miles at 11 px a mile", expect: CH.CABLE_MILES * V.ppm, actual: cab.lengthPx, tol: 4, unit: "px" },
+    { what: "two fixes and three dead-reckoning marks on the course", expect: 5, actual: S.length, tol: 0, unit: "symbols" },
+    { what: "the course stays in water (land samples along it)", expect: 0, actual: landHits, tol: 2, unit: "samples" }
+  ];
+  window.__akMotifs = [
+    { what: "the plotted course with fixes and dead reckoning", rect: [S[0][0] - 20, S[4][1] - 20, S[4][0] - S[0][0] + 40, S[0][1] - S[4][1] + 40] },
+    { what: "the acrylic parallel rule and its contact shadow", rect: [RC[0] - 185, RC[1] - 110, 370, 220] }
+  ];
+  return true;
+})();
+</script></body></html>

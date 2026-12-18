@@ -5,14 +5,14 @@
       "fails": [],
       "warns": [],
       "contacts": [
-        "'the left divider point on $0': shadow L* 85.8 vs ground L* 94.9, dL 9.1 at 432w",
-        "'the right divider point on the end of the secured money': shadow L* 85.3 vs ground L* 95.5, dL 10.2 at 432w"
+        "'the left divider point on $0': shadow L* 83.5 vs ground L* 94.8, dL 11.3 at 432w",
+        "'the right divider point on the end of the secured money': shadow L* 82.3 vs ground L* 95.5, dL 13.2 at 432w"
       ],
       "motifs": [
-        "'the whole schematic cable, one uniform magenta': canvas 82.5 dE, page 83.0 dE, 94% of its rect is clear of opaque DOM (div.topo stands on the rest)",
+        "'the whole schematic cable, one uniform magenta': canvas 82.2 dE, page 82.3 dE, 94% of its rect is clear of opaque DOM (div.topo stands on the rest)",
         "'the phantom $142.3 million on the dollar scale': canvas 32.8 dE, page 35.0 dE, 100% of its rect is clear of opaque DOM",
-        "'the left divider point on $0': canvas 79.1 dE, page 79.8 dE, 100% of its rect is clear of opaque DOM",
-        "'the right divider point on the end of the secured money': canvas 71.7 dE, page 71.7 dE, 100% of its rect is clear of opaque DOM"
+        "'the left divider point on $0': canvas 76.5 dE, page 78.6 dE, 100% of its rect is clear of opaque DOM",
+        "'the right divider point on the end of the secured money': canvas 72.1 dE, page 71.9 dE, 100% of its rect is clear of opaque DOM"
       ],
       "scales": [
         "'the dollar scale, $413 million over 840 px' runs 0 million dollars at 120 to 413 million dollars at 960; 4 declared mark(s), and the band's census finds no others"
@@ -36,7 +36,7 @@
         "busy art under text (bg edge density 0.07) beneath 'CONVERTER STATION NEAR SOLDOTNA' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility"
       ],
       "motifs": [
-        "'the whole schematic cable': canvas 82.6 dE, page 83.0 dE, 95% of its rect is clear of opaque DOM (div.cs stands on the rest)",
+        "'the whole schematic cable': canvas 82.5 dE, page 83.0 dE, 95% of its rect is clear of opaque DOM (div.cs stands on the rest)",
         "'the phantom $142.3 million on the hero scale': canvas 37.1 dE, page 37.1 dE, 100% of its rect is clear of opaque DOM"
       ],
       "scales": [
@@ -87,11 +87,11 @@
       "file": "slide-04.html",
       "fails": [],
       "warns": [
-        "top-loaded composition: the bottom third carries 74% of this slide's own average craft density (top 38% / mid 48% / bottom 28% of cells carrying craft) -- the dead lower zone. Extend the anchor, run the annotation furniture down, or move the mass; do not answer it with a bigger quiet zone"
+        "top-loaded composition: the bottom third carries 71% of this slide's own average craft density (top 36% / mid 51% / bottom 26% of cells carrying craft) -- the dead lower zone. Extend the anchor, run the annotation furniture down, or move the mass; do not answer it with a bigger quiet zone"
       ],
       "motifs": [
-        "'Mount Susitna in hachured relief': canvas 41.5 dE, page 80.6 dE, 92% of its rect is clear of opaque DOM (div.topo stands on the rest)",
-        "'the unhatched project area around the cable': canvas 86.1 dE, page 86.3 dE, 96% of its rect is clear of opaque DOM (div.topo stands on the rest)"
+        "'Mount Susitna in hachured relief': canvas 34.0 dE, page 69.0 dE, 92% of its rect is clear of opaque DOM (div.topo stands on the rest)",
+        "'the unhatched project area around the cable': canvas 83.0 dE, page 83.2 dE, 96% of its rect is clear of opaque DOM (div.topo stands on the rest)"
       ],
       "scales": [
         "'the dollar scale, $413 million over 840 px' runs 0 million dollars at 120 to 413 million dollars at 960; 4 declared mark(s), and the band's census finds no others"
@@ -107,6 +107,8 @@
       ],
       "asserts": [
         "'the cable, 35 statute miles at 14 px a mile' holds: 367.5 vs 367.387 px (within 4)",
+        "\"the year strip's hatch opens on April 15th\" holds: 163.2 vs 163.2 px (within 0.5)",
+        "\"the year strip's hatch closes on November 15th\" holds: 331.2 vs 331.2 px (within 0.5)",
         "\"the restricted hatch's leader lands in the hatch, on water\" holds: 1 vs 1 flag (within 0)"
       ]
     },
@@ -137,14 +139,15 @@
       "file": "slide-06.html",
       "fails": [],
       "warns": [
-        "contact shadow: 'the acrylic parallel rule on the chart': shadow L* 82.9 vs ground L* 99.2, dL 16.3 at 432w -- and the two rects are 178 design px apart, past the 96 px window a contact pool spans: at that reach the difference between them is as easily the scene's own lighting falloff, or a second surface, as it is this object's shadow, and dL can't tell you which. Pair the shadow against lit ground on the object's OWN plate, within 96 px of the foot. If there is no lit ground that close, the pool was drawn no wider than the object and the fix is to widen the pool, never to reach further for something bright. `python3 scripts/contact_probe.py --render-dir <dir> --slides-dir <dir> --verify` prints the profile this pair was read off.",
-        "outside safe zone: 'DECEMBER 17TH, ADDENDUM 04' at 24,1014 300x59 (margin 80px)",
         "busy art under text (bg edge density 0.04) beneath '2027, FACTORY CAPACITY, AEA'S AIM' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility",
         "busy art under text (bg edge density 0.04) beneath 'SCHEMATIC ROUTE, NOT AS SURVEYED' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility"
       ],
+      "contacts": [
+        "'the acrylic parallel rule on the chart': shadow L* 81.2 vs ground L* 94.2, dL 12.9 at 432w"
+      ],
       "motifs": [
-        "'the plotted course with fixes and dead reckoning': canvas 74.3 dE, page 76.8 dE, 82% of its rect is clear of opaque DOM (div.topo stands on the rest)",
-        "'the acrylic parallel rule and its contact shadow': canvas 78.7 dE, page 78.3 dE, 92% of its rect is clear of opaque DOM (div#L4.lb stands on the rest)"
+        "'the plotted course with fixes and dead reckoning': canvas 74.3 dE, page 76.9 dE, 81% of its rect is clear of opaque DOM (div.topo stands on the rest)",
+        "'the acrylic parallel rule and its contact shadow': canvas 79.1 dE, page 78.7 dE, 88% of its rect is clear of opaque DOM (div.t stands on the rest)"
       ],
       "scales": [
         "'the dollar scale, $413 million over 840 px' runs 0 million dollars at 120 to 413 million dollars at 960; 4 declared mark(s), and the band's census finds no others"
@@ -198,11 +201,11 @@
       "fails": [],
       "warns": [],
       "contacts": [
-        "'the cartouche card on the chart': shadow L* 68.9 vs ground L* 90.1, dL 21.2 at 432w"
+        "'the cartouche card on the chart': shadow L* 72.3 vs ground L* 89.4, dL 17.1 at 432w"
       ],
       "motifs": [
         "'the engraved fibre section with 48 fibres': canvas 84.4 dE, page 84.6 dE, 100% of its rect is clear of opaque DOM",
-        "'the brass divider point entering at the right edge': canvas 45.6 dE, page 50.8 dE, 100% of its rect is clear of opaque DOM"
+        "'the brass divider point entering at the right edge': canvas 47.9 dE, page 53.3 dE, 100% of its rect is clear of opaque DOM"
       ],
       "scales": [
         "'the hero dollar scale on the card, $413 million over 871 px, set on the text measure of th' runs 0 million dollars at 104 to 413 million dollars at 975; 4 declared mark(s), and the band's census finds no others"
@@ -211,6 +214,7 @@
         "hl 'Keep this. CIPLink's money and plan, per AEA' fits 1/1 lines at 62.5px"
       ],
       "asserts": [
+        "'the card ends under the last spec line' holds: 1 vs 1 flag (within 0)",
         "'48 fibres in the section, one dot each' holds: 48 vs 48 fibres, counted over 48 declared marks (within 0)",
         "'48 fibres in the section, one dot each': 48 mark centres probed at r=4px, cohort median 85.0 dE, all present (weakest 84.6 dE)",
         "\"the hero scale's secured segment ends at $270.7 million\" holds: 674.9 vs 674.895 px (within 0.5)",
@@ -245,7 +249,7 @@
     }
   ],
   "fails": 0,
-  "warns": 10,
+  "warns": 8,
   "verdict": "WARN",
   "reuse": {
     "limit": 3,

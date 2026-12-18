@@ -1,0 +1,175 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#F4EFE3}
+canvas#art{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:0}
+.t{position:absolute;z-index:3;color:#1C2531}
+h1{left:80px;top:88px;width:920px;font-family:"Instrument Serif",serif;font-weight:400;font-size:72px;line-height:1.02;letter-spacing:-0.02em}
+.body{left:80px;top:262px;width:920px;font-family:"Bricolage Grotesque",sans-serif;font-weight:400;font-stretch:100%;font-size:34px;line-height:1.34}
+#slip{position:absolute;z-index:3;left:180px;top:640px;width:0;height:0;transform:rotate(-1.2deg);transform-origin:360px 180px}
+#slip .ln{position:absolute;left:56px;font-family:"JetBrains Mono",monospace;font-size:24px;letter-spacing:.06em;color:#1C2531;white-space:nowrap;line-height:1}
+.water{position:absolute;z-index:3;font-family:"Instrument Serif",serif;font-style:italic;font-size:32px;letter-spacing:.06em;color:#1C2531;white-space:nowrap;text-shadow:0 0 3px #FBF9F3,0 0 6px #FBF9F3}
+.topo{position:absolute;z-index:3;font-family:"Bricolage Grotesque",sans-serif;font-weight:600;font-stretch:75%;font-size:24px;letter-spacing:.08em;color:#1C2531;white-space:nowrap;text-shadow:0 0 3px #F3E8C6,0 0 3px #F3E8C6,0 0 6px #F3E8C6}
+.legend{left:776px;top:1216px;font-family:"JetBrains Mono",monospace;font-size:24px;letter-spacing:.1em}
+.fx{position:absolute;z-index:3;top:1278px;font-family:"JetBrains Mono",monospace;font-size:18px;color:#8B8577;letter-spacing:.04em}
+</style></head>
+<body data-contacts='[{"what":"the pasted correction slip on the chart","shadow":[[527,1001,26,10]],"ground":[[527,1031,26,10]]}]' data-ink='[{"hex":"#FFC72C","means":"on paper and certain, here the two AEA lines the December 15th list does carry","state":"present"},{"hex":"#A81F7D","means":"the schematic cable","state":"present"}]'
+ data-scale='[{"what":"the dollar scale, $413 million over 840 px","axis":"x","unit":"million dollars","from":[120,0],"to":[960,413],"band":[1203,1211],"marks":[{"at":120,"means":"$0, the start of the budget"},{"at":540,"means":"$206.5 million, the end of the DOE GRIP award (C47)"},{"at":670.6,"means":"$270.7 million, the end of the $64.2 million secured, where the $142.3 million to be found begins (C48, C49)"},{"at":960,"means":"$413 million, the whole budget (C46)"}]}]'>
+<canvas id="art" width="2160" height="2700"></canvas>
+<h1 class="t" id="hl">December 15th. The governor's capital list<br>carries two AEA lines.</h1>
+<div class="t body" id="bd">Neither is CIPLink. AEA's own list of ways to close the shortfall starts with more state capital money.</div>
+<div id="slip">
+  <div class="ln" id="s1" style="top:52px">FY2028 CAPITAL LIST</div>
+  <div class="ln" id="s2" style="top:104px">ALASKA ENERGY AUTHORITY</div>
+  <div class="ln" id="s3" style="top:156px">BULK FUEL UPGRADES</div>
+  <div class="ln" id="s4" style="top:208px">ROUND 19 RENEWABLE ENERGY PROJECT GRANTS</div>
+  <div class="ln" id="s5" style="top:282px">NO CIPLINK LINE</div>
+</div>
+<div class="t legend">DOLLAR SCALE</div>
+<div id="labels"></div>
+<div class="fx" style="left:80px" data-decorative>alaskaaihq.com</div>
+<div class="fx" style="left:0;width:1080px;text-align:center" data-decorative>61&deg;08'N 151&deg;05'W</div>
+<div class="fx" style="right:80px" data-decorative>05 / 09</div>
+<script src="@@ASSETS@@/js/d3.v7.min.js"></script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/akgeo.js"></script>
+<script src="@@ASSETS@@/js/akscribe.js"></script>
+<script src="@@ASSETS@@/js/akpost.js"></script>
+<script src="@@ASSETS@@/js/aktype.js"></script>
+<script src="@@ASSETS@@/js/akchart.js"></script>
+<script>
+window.renderReady = (async () => {
+  const A = '@@ASSETS@@';
+  if (document.readyState !== 'complete') await new Promise(r => window.addEventListener('load', r, { once: true }));
+  await new Promise(r => setTimeout(r, 0));
+  await document.fonts.ready;
+  AK.fitText(document.getElementById('hl'), { min: 64, max: 72, maxLines: 3, authored: true });
+  AK.fitText(document.getElementById('bd'), { min: 30, max: 34, maxLines: 3 });
+
+  const cv = document.getElementById('art'), cx = cv.getContext('2d');
+  cx.setTransform(2, 0, 0, 2, 0, 0);
+  cx.fillStyle = CH.PAL.paper; cx.fillRect(0, 0, 1080, 1350);
+  const D = await CH.load(A);
+  // viewport B again, muted 15 percent toward paper: the chart the correction is pasted onto
+  const WIN = { x: 0, y: 450, w: 1080, h: 710 };
+  const V = CH.fit(D.ak, CH.view(D.ak, [-151.22, 60.94], 11, [110, 840]), D.dem, WIN);   // round 2: 11 px a mile so the DEM reaches the right edge
+  const G = CH.paint(cx, V, D.dem, Object.assign({ haze: () => 0.15 }, WIN));
+  cx.save(); cx.beginPath(); cx.rect(WIN.x, WIN.y, WIN.w, WIN.h); cx.clip();
+  CH.iso(cx, G, [-40, -20, -10], { color: CH.PAL.ink, width: 0.45, alpha: 0.22, dash: [4, 3] });
+  CH.iso(cx, G, d3.range(200, 2600, 200), { color: CH.PAL.contour, width: 0.5, index: 1000, alpha: 0.42 });
+  CH.iso(cx, G, [0.5], { color: CH.PAL.ink, width: 1.0, alpha: 0.85 });
+  const cab = CH.cable(V);
+  CH.drawCable(cx, cab, { wave: 16, amp: 2.6, width: 2.3 });
+
+  // the edge-tease: the black course line of slide 06 leaves the right edge at y 920
+  cx.save(); cx.strokeStyle = CH.PAL.ink; cx.lineWidth = 2.2; cx.lineCap = 'butt';
+  cx.beginPath(); cx.moveTo(930, 1010); cx.lineTo(1090, 914); cx.stroke();
+  cx.beginPath(); cx.moveTo(930 - 7, 1010 - 7); cx.lineTo(930 + 7, 1010 + 7); cx.stroke();
+  cx.restore();
+  cx.restore();
+  cx.save(); cx.strokeStyle = CH.PAL.ink; cx.lineWidth = 1.4;
+  [WIN.y, WIN.y + WIN.h].forEach(y => { cx.beginPath(); cx.moveTo(0, y); cx.lineTo(1080, y); cx.stroke(); });
+  cx.lineWidth = 0.6; [WIN.y - 6, WIN.y + WIN.h + 6].forEach(y => { cx.beginPath(); cx.moveTo(0, y); cx.lineTo(1080, y); cx.stroke(); });
+  cx.restore();
+  const lay = document.getElementById('labels');
+  CH.locator(cx, D.dem, { x: 900, y: 470, w: 100, h: 98 }, V, WIN);   // round 2: continuity device 1 restored
+
+  // the pasted slip: same frame as the DOM #slip (rotate -1.2 deg about its centre)
+  const SX = 180, SY = 640, SW = 720, SH = 360, ROT = -1.2 * Math.PI / 180;
+  const rs = AK.rng(CH.SEED + 5);
+  const deckle = (t) => 3 * (Math.sin(t * 0.08 * 6.283 + 1.3) * 0.5 + Math.sin(t * 0.21 + 4.1) * 0.3 + (rs() - 0.5) * 0.4);
+  const CURL = 32;   // round 2: the lift reads at the feed thumb
+  const outline = [];
+  for (let x = 0; x <= SW; x += 6) outline.push([x, deckle(x)]);
+  for (let y = 0; y <= SH - CURL; y += 6) outline.push([SW + deckle(y + 900), y]);
+  outline.push([SW - CURL, SH]);                                  // the lifted corner is folded off the outline
+  for (let x = SW - CURL; x >= 0; x -= 6) outline.push([x, SH + deckle(x + 1800)]);
+  for (let y = SH; y >= 0; y -= 6) outline.push([deckle(y + 2700), y]);
+  function inSlip(fn) { cx.save(); cx.translate(SX + SW / 2, SY + SH / 2); cx.rotate(ROT); cx.translate(-SW / 2, -SH / 2); fn(); cx.restore(); }
+  function path() { cx.beginPath(); outline.forEach((p, i) => i ? cx.lineTo(p[0], p[1]) : cx.moveTo(p[0], p[1])); cx.closePath(); }
+  // two-part cast shadow down-right: ambient 22 px, then tight 3 px
+  inSlip(() => {
+    cx.save(); cx.translate(6, 8); cx.filter = 'blur(11px)'; cx.fillStyle = 'rgba(40,30,15,0.26)'; path(); cx.fill(); cx.restore();
+    cx.save(); cx.translate(1.5, 2); cx.filter = 'blur(1.5px)'; cx.fillStyle = 'rgba(30,22,10,0.42)'; path(); cx.fill(); cx.restore();
+    // the lifted corner casts further than the pasted body
+    cx.save(); cx.filter = 'blur(5px)'; cx.fillStyle = 'rgba(30,22,10,0.30)';
+    cx.beginPath(); cx.moveTo(SW - CURL - 34, SH + 2); cx.lineTo(SW + 14, SH + 18); cx.lineTo(SW + 2, SH - CURL - 34); cx.closePath(); cx.fill(); cx.restore();
+    cx.fillStyle = CH.PAL.deep; path(); cx.fill();
+    // paper tooth: a seeded speckle, faint
+    cx.save(); path(); cx.clip();
+    for (let i = 0; i < 2600; i++) { const x = rs() * SW, y = rs() * SH, v = rs();
+      cx.fillStyle = v < 0.5 ? 'rgba(120,100,70,0.07)' : 'rgba(255,255,255,0.35)'; cx.fillRect(x, y, 0.8, 0.8); }
+    // a thin printed rule under the list head
+    cx.strokeStyle = 'rgba(28,37,49,0.55)'; cx.lineWidth = 0.8;
+    cx.beginPath(); cx.moveTo(56, 88); cx.lineTo(SW - 56, 88); cx.stroke();
+    cx.beginPath(); cx.moveTo(56, 260); cx.lineTo(SW - 56, 260); cx.stroke();
+    cx.restore();
+    cx.strokeStyle = 'rgba(28,37,49,0.28)'; cx.lineWidth = 0.6; path(); cx.stroke();
+    // the curl: the underside of the lifted corner, lit along its fold
+    const g = cx.createLinearGradient(SW - CURL, SH - CURL, SW - CURL / 2, SH - CURL / 2);
+    g.addColorStop(0, '#D6CDB6'); g.addColorStop(1, '#FFFFFF');
+    cx.fillStyle = g; cx.beginPath(); cx.moveTo(SW - CURL, SH); cx.lineTo(SW, SH - CURL); cx.lineTo(SW - CURL - 4, SH - CURL - 4); cx.closePath(); cx.fill();
+    cx.strokeStyle = 'rgba(28,37,49,0.3)'; cx.lineWidth = 0.6; cx.stroke();
+  });
+
+  // the revision cloud rings NO CIPLINK LINE only: scalloped, double-stroked by hand in sepia
+  const s5 = document.getElementById('s5'), s4 = document.getElementById('s4');
+  const cbx = { x: s5.offsetLeft - 22, y: s5.offsetTop - 20, w: s5.offsetWidth + 44, h: s5.offsetHeight + 40 };
+  function cloud(jit) {
+    const P = [], per = 2 * (cbx.w + cbx.h);
+    const n = Math.round(per / 30), r = per / n / 2 * 1.15;
+    const pt = (s) => { s = ((s % per) + per) % per;
+      if (s < cbx.w) return [cbx.x + s, cbx.y]; s -= cbx.w;
+      if (s < cbx.h) return [cbx.x + cbx.w, cbx.y + s]; s -= cbx.h;
+      if (s < cbx.w) return [cbx.x + cbx.w - s, cbx.y + cbx.h]; s -= cbx.w;
+      return [cbx.x, cbx.y + cbx.h - s]; };
+    const cxm = cbx.x + cbx.w / 2, cym = cbx.y + cbx.h / 2;
+    cx.beginPath();
+    for (let i = 0; i < n; i++) {
+      const a = pt(i * per / n), b = pt((i + 1) * per / n);
+      const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2;
+      const ox = mx - cxm, oy = my - cym, ol = Math.hypot(ox / cbx.w, oy / cbx.h) || 1;
+      const bulge = r * 0.9 + (rs() - 0.5) * 3;
+      const k = [mx + ox / ol / Math.hypot(ox, oy) * bulge * ol + (rs() - 0.5) * jit, my + oy / ol / Math.hypot(ox, oy) * bulge * ol + (rs() - 0.5) * jit];
+      if (i === 0) cx.moveTo(a[0] + (rs() - 0.5) * jit, a[1] + (rs() - 0.5) * jit);
+      cx.quadraticCurveTo(k[0], k[1], b[0] + (rs() - 0.5) * jit, b[1] + (rs() - 0.5) * jit);
+    }
+    cx.stroke();
+  }
+  inSlip(() => {
+    cx.strokeStyle = CH.PAL.sepia; cx.lineWidth = 1.6; cx.lineJoin = 'round'; cx.lineCap = 'round';
+    cloud(0.6); cx.globalAlpha = 0.7; cloud(1.2); cx.globalAlpha = 1;
+    // the delta tag, no number, hung on the cloud's right shoulder
+    const tx = cbx.x + cbx.w + 26, ty = cbx.y + cbx.h / 2;
+    cx.beginPath(); cx.moveTo(cbx.x + cbx.w + 8, ty); cx.lineTo(tx - 13, ty); cx.stroke();
+    cx.beginPath(); cx.moveTo(tx, ty - 14); cx.lineTo(tx + 14, ty + 10); cx.lineTo(tx - 14, ty + 10); cx.closePath(); cx.stroke();
+  });
+
+  AKPOST.grade(cx, { w: 1080, h: 1350, exposure: 0, filmic: false, saturation: 1.0, contrast: 1.03,
+    lift: [0.004, 0.004, 0.008], gain: [1.0, 0.997, 0.99], vignette: 0.06,
+    grain: { amount: 0.03, size: 1, seed: CH.SEED + 5 }, dither: true });
+  // gold highlighter, after the grade, under the two AEA lines only (multiply over the slip)
+  const hl = [document.getElementById('s3'), s4];
+  inSlip(() => {
+    cx.globalCompositeOperation = 'multiply';
+    hl.forEach((el, i) => {
+      const x = el.offsetLeft - 8, y = el.offsetTop - 7, w = el.offsetWidth + 16, h = el.offsetHeight + 14;
+      cx.fillStyle = 'rgba(255,199,44,0.85)';
+      cx.beginPath(); cx.moveTo(x + 2, y + 1); cx.lineTo(x + w, y); cx.lineTo(x + w - 3, y + h); cx.lineTo(x, y + h + 1); cx.closePath(); cx.fill();
+    });
+  });
+  const ds = CH.dollarScale(cx, CH.STD);
+  CH.rose(cx, 992, 1092, 42);   // round 2: the deck fixture with its gold Polaris
+
+  window.__akAssert = [
+    { what: "the cable, 35 statute miles at 9 px a mile", expect: CH.CABLE_MILES * V.ppm, actual: cab.lengthPx, tol: 4, unit: "px" },
+    { what: "the revision cloud clears slip line 4 by 24 px or more", expect: 24, actual: Math.min(24, cbx.y - (s4.offsetTop + s4.offsetHeight)), tol: 0, unit: "px" }
+  ];
+  window.__akMotifs = [
+    { what: "the pasted correction slip with its lifted corner", rect: [SX, SY, SW, SH] },
+    { what: "the sepia revision cloud around NO CIPLINK LINE", rect: [SX + cbx.x, SY + cbx.y, cbx.w + 60, cbx.h] }
+  ];
+  return true;
+})();
+</script></body></html>

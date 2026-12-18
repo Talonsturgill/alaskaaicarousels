@@ -6,8 +6,10 @@ import {CHART} from './V140Chart';
 import {ANCHORAGE, CABLE_CORE, CABLE_MID, CABLE_WAVY, COOK, KENAI} from './V140Data';
 import {EV} from './V140Times';
 
-// "The Corrected Chart", deck Reel No.140 (2026-12-17). One chart sheet of upper Cook Inlet drawn from the DEM in the
-// house projection; the cable is drawn whole on every shot; money lives only on the dollar scale in the margin.
+// "The Corrected Chart", deck Reel No.140 (2026-12-17), room 1 rebuild. One chart sheet; the cable is drawn whole as one
+// uniform magenta line wherever it appears (s1, s2, s11); money lives only on the dollar bar. The Alaska Energy Authority
+// is a drafting hand (no face, no person) that measures, draws, clamps and lifts its pencil.
+// Every text sits inside x 120 to 900 and y 240 to 1248 at 48 px or more. Below y 1270 the frame is bare paper.
 
 type Props = {film: FilmData; shot: NShot; frame: number; cam: Cam; scene: RScene};
 
@@ -17,124 +19,160 @@ const MAG = '#A81F7D';
 const GOLD = '#FFC72C';
 const PHANTOM = '#8A8D91';
 const SEPIA = '#7A5A3A';
-const FIX = '#8B8577';
-const BRASS = '#B8893A';
+const GREY = '#4F545A';
+const CREAM = '#FFFDF6';
 const SERIF = "'Liberation Serif', 'DejaVu Serif', Georgia, serif";
 const MONO = "'JetBrains Mono', 'DejaVu Sans Mono', monospace";
 
-// dollar scale, hero geometry: x 80 to 1000 = $413 million
-const SX0 = 80, SFED = 540, SSEC = 683, SX1 = 1000;
+// sheet layout (frame 0 and s11 share it, every y on the 1080x1920 frame)
+const RX = 892; // right edge for right-aligned text (900 less the s1 creep)
+const BX0 = 120, BFED = 510, BSEC = 631.25, BX1 = 900; // dollar bar, x in proportion to C47 206.5, C48 64.2, C49 142.3
+const BY0 = 612, BY1 = 680;
+const SEG_R: [number, number] = [BX1, (BY0 + BY1) / 2];
+const ROW_X = 160;
+const ROWS_Y = [904, 960, 1016, 1072];
 
 type V = {s: number; cx: number; cy: number; X: number; Y: number};
 const tp = (v: V, x: number, y: number): [number, number] => [v.X + (x - v.cx) * v.s, v.Y + (y - v.cy) * v.s];
 const gT = (v: V) => `translate(${v.X} ${v.Y}) scale(${v.s}) translate(${-v.cx} ${-v.cy})`;
+const zoom = (s: number, cx: number, cy: number) => `translate(${cx} ${cy}) scale(${s}) translate(${-cx} ${-cy})`;
 
 const Txt: React.FC<{x: number; y: number; t: string; size?: number; fill?: string; anchor?: 'start' | 'middle' | 'end'; font?: string; o?: number; italic?: boolean; weight?: number; ls?: number}> =
-  ({x, y, t, size = 38, fill = INK, anchor = 'start', font = MONO, o = 1, italic = false, weight = 500, ls = 0}) => (
+  ({x, y, t, size = 48, fill = INK, anchor = 'start', font = SERIF, o = 1, italic = false, weight = 400, ls = 0}) => (
     <text x={x} y={y} fontSize={size} fill={fill} textAnchor={anchor} fontFamily={font} opacity={o}
       fontStyle={italic ? 'italic' : 'normal'} fontWeight={weight} letterSpacing={ls}>{t}</text>
   );
 
-// a chip of paper behind a label so it reads over relief
-const Chip: React.FC<{x: number; y: number; t: string; size?: number; anchor?: 'start' | 'middle' | 'end'; o?: number; fill?: string; bg?: string; font?: string; italic?: boolean}> =
-  ({x, y, t, size = 36, anchor = 'start', o = 1, fill = INK, bg = 'rgba(244,239,227,0.88)', font = MONO, italic = false}) => {
-    const w = t.length * size * (font === MONO ? 0.6 : 0.46) + 28;
-    const bx = anchor === 'middle' ? x - w / 2 : anchor === 'end' ? x - w + 14 : x - 14;
+// a chip of paper behind a mono label so it reads over relief
+const Chip: React.FC<{x: number; y: number; t: string; size?: number; anchor?: 'start' | 'middle' | 'end'; o?: number}> =
+  ({x, y, t, size = 48, anchor = 'start', o = 1}) => {
+    const w = t.length * size * 0.6 + 24;
+    const bx = anchor === 'middle' ? x - w / 2 : anchor === 'end' ? x - w + 12 : x - 12;
     return (
       <g opacity={o}>
-        <rect x={bx} y={y - size * 0.95} width={w} height={size * 1.3} rx={6} fill={bg} />
-        <Txt x={x} y={y} t={t} size={size} anchor={anchor} fill={fill} font={font} italic={italic} />
+        <rect x={bx} y={y - size * 0.86} width={w} height={size * 1.12} rx={6} fill="rgba(244,239,227,0.9)" />
+        <Txt x={x} y={y} t={t} size={size} anchor={anchor} font={MONO} weight={500} />
       </g>
     );
   };
 
-const Chart: React.FC<{v: V; glow?: number; labels?: boolean; cookO?: number; ink?: number; anc?: boolean}> = ({v, glow = 0, labels = true, cookO = 1, ink = 1, anc = true}) => {
-  const [ax, ay] = tp(v, ANCHORAGE[0], ANCHORAGE[1]);
-  const [kx, ky] = tp(v, KENAI[0], KENAI[1]);
-  const [cx, cy] = tp(v, COOK[0], COOK[1]);
+// the chart sheet; the cable keeps a constant screen width `lw` whatever the scale
+const Chart: React.FC<{v: V; glow?: number; lw?: number}> = ({v, glow = 0, lw = 3}) => (
+  <g transform={gT(v)}>
+    <image href={CHART.src} x={CHART.x0} y={CHART.y0} width={CHART.w} height={CHART.h} preserveAspectRatio="none" />
+    {glow > 0 && <path d={CABLE_CORE} fill="none" stroke={MAG} strokeOpacity={0.3 * glow} strokeWidth={(lw * 5) / v.s} strokeLinecap="round" />}
+    <path d={CABLE_WAVY} fill="none" stroke={MAG} strokeWidth={lw / v.s} strokeLinejoin="round" />
+  </g>
+);
+
+// the drafting hand: ported from V2Film's Grip (a hand round a handle along +x), plus wrist and sleeve running off frame.
+// Local origin is the tool's working point; the handle runs along +x from `grip` px.
+const Grip: React.FC<{handle?: string}> = ({handle = '#2b2b2b'}) => {
+  const SK = '#d9ae8b', SK2 = '#c39071', OUT = '#7a5236';
   return (
-    <>
-      <g transform={gT(v)}>
-        <image href={CHART.src} x={CHART.x0} y={CHART.y0} width={CHART.w} height={CHART.h} preserveAspectRatio="none" />
-        {glow > 0 && <path d={CABLE_CORE} fill="none" stroke={MAG} strokeOpacity={0.28 * glow} strokeWidth={16} strokeLinecap="round" />}
-        <path d={CABLE_WAVY} fill="none" stroke={MAG} strokeWidth={2.6 + 0.8 * glow} strokeLinejoin="round" opacity={ink} />
-      </g>
-      {labels && (
-        <>
-          {anc && <circle cx={ax} cy={ay} r={7} fill={INK} />}
-          {anc && <Chip x={ax + 4} y={ay + 64} t="ANCHORAGE" anchor="end" />}
-          <circle cx={kx} cy={ky} r={7} fill={INK} />
-          <Chip x={kx + 18} y={ky + 13} t="KENAI" />
-        </>
-      )}
-      {cookO > 0 && <Txt x={cx} y={cy} t="Cook Inlet" size={60} font={SERIF} italic anchor="middle" fill="#2E5A75" o={cookO} weight={400} />}
-    </>
+    <g>
+      <rect x={52} y={-50} width={112} height={98} rx={36} fill={SK2} stroke={OUT} strokeWidth={3} />
+      {handle !== 'none' && <rect x={-10} y={-11} width={200} height={22} rx={6} fill={handle} />}
+      {[64, 88, 112, 136].map((fx, i) => (
+        <g key={i}>
+          <rect x={fx} y={-24 + (i === 3 ? 6 : 0)} width={23} height={68 - (i === 3 ? 10 : 0)} rx={11} fill={SK} stroke={OUT} strokeWidth={3} />
+          <path d={`M${fx + 4} ${4} Q${fx + 11.5} ${8} ${fx + 19} ${4}`} fill="none" stroke={OUT} strokeWidth={2} opacity={0.6} />
+        </g>
+      ))}
+      <rect x={40} y={-40} width={86} height={24} rx={12} fill={SK} stroke={OUT} strokeWidth={3} transform="rotate(8 40 -28)" />
+      <path d="M118 -36 Q126 -30 122 -22" fill="none" stroke={OUT} strokeWidth={2} />
+    </g>
   );
 };
 
-// the brass dividers: hinge at (hx, hy), points spread `span` px apart, centred on hx
-const Dividers: React.FC<{hx: number; hy: number; py: number; span: number; o?: number}> = ({hx, hy, py, span, o = 1}) => {
-  const lx = hx - span / 2, rx = hx + span / 2;
+const Arm: React.FC<{grip: number}> = ({grip}) => (
+  <g>
+    <path d={`M ${grip + 150} -44 L ${grip + 260} -54 L ${grip + 260} 54 L ${grip + 150} 46 Z`} fill="#c39071" stroke="#7a5236" strokeWidth={3} />
+    <rect x={grip + 250} y={-70} width={900} height={140} rx={20} fill="#2F3E52" />
+    <rect x={grip + 250} y={-70} width={34} height={140} rx={8} fill="#3B4D66" />
+    <line x1={grip + 300} y1={-50} x2={grip + 1100} y2={-50} stroke="#25313F" strokeWidth={3} />
+  </g>
+);
+
+type Tool = 'pencil' | 'dividers';
+const Hand: React.FC<{x: number; y: number; rot: number; tool: Tool; t: number; lift?: number}> = ({x, y, rot, tool, t, lift = 0}) => {
+  const breath = Math.sin((2 * Math.PI * t) / 3);
+  const grip = tool === 'pencil' ? 70 : 10;
+  const body = (shadow: boolean) => (
+    <g transform={`rotate(${breath * 0.6} ${grip + 100} 0) translate(${breath * 1.5} 0)`}>
+      {tool === 'pencil' && !shadow && (
+        <g>
+          <polygon points="0,0 24,-8 24,8" fill="#E8C9A0" />
+          <polygon points="0,0 9,-3 9,3" fill="#2A2A2A" />
+          <rect x={24} y={-8} width={250} height={16} fill={GOLD} stroke="#6E4E1C" strokeWidth={1} />
+          <line x1={24} y1={0} x2={274} y2={0} stroke="#D9A920" strokeWidth={2} />
+        </g>
+      )}
+      {shadow ? (
+        <g opacity={0.2}>
+          <rect x={grip + 52} y={-50} width={112} height={98} rx={36} fill="#000" />
+          <rect x={grip + 150} y={-60} width={1000} height={130} rx={20} fill="#000" />
+        </g>
+      ) : (
+        <g>
+          <Arm grip={grip} />
+          <g transform={`translate(${grip} 0)`}><Grip handle={tool === 'pencil' ? 'none' : '#2b2b2b'} /></g>
+        </g>
+      )}
+    </g>
+  );
+  return (
+    <g transform={`translate(${x} ${y}) rotate(${rot})`}>
+      <g transform={`translate(${14 + lift * 30} ${20 + lift * 40})`}>{body(true)}</g>
+      {body(false)}
+    </g>
+  );
+};
+
+// brass dividers: points at (lx, py) and (rx, py), legs of length L; returns the hinge for the hand
+const dividersHinge = (lx: number, rx: number, py: number, L = 170): [number, number] => {
+  const half = (rx - lx) / 2;
+  return [(lx + rx) / 2, py - Math.sqrt(Math.max(0, L * L - half * half))];
+};
+const Dividers: React.FC<{lx: number; rx: number; py: number}> = ({lx, rx, py}) => {
+  const [hx, hy] = dividersHinge(lx, rx, py);
   const leg = (px: number, k: string) => {
     const dx = px - hx, dy = py - hy, L = Math.hypot(dx, dy), nx = -dy / L, ny = dx / L;
-    const w0 = 9, w1 = 4;
+    const w0 = 8, w1 = 3.5;
     const sx = hx + dx * 0.86, sy = hy + dy * 0.86;
     return (
       <g key={k}>
         <polygon points={`${hx + nx * w0},${hy + ny * w0} ${sx + nx * w1},${sy + ny * w1} ${sx - nx * w1},${sy - ny * w1} ${hx - nx * w0},${hy - ny * w0}`} fill="url(#brass)" stroke="#6E4E1C" strokeWidth={1.2} />
-        <polygon points={`${sx + nx * 3},${sy + ny * 3} ${px},${py} ${sx - nx * 3},${sy - ny * 3}`} fill="#9AA3AD" stroke="#4A525B" strokeWidth={1} />
+        <polygon points={`${sx + nx * 2.5},${sy + ny * 2.5} ${px},${py} ${sx - nx * 2.5},${sy - ny * 2.5}`} fill="#9AA3AD" stroke="#4A525B" strokeWidth={1} />
       </g>
     );
   };
   return (
-    <g opacity={o}>
-      <ellipse cx={lx + 6} cy={py + 4} rx={10} ry={3} fill="rgba(28,37,49,0.25)" />
-      <ellipse cx={rx + 6} cy={py + 4} rx={10} ry={3} fill="rgba(28,37,49,0.25)" />
+    <g>
+      <ellipse cx={lx + 5} cy={py + 3} rx={9} ry={3} fill="rgba(28,37,49,0.25)" />
+      <ellipse cx={rx + 5} cy={py + 3} rx={9} ry={3} fill="rgba(28,37,49,0.25)" />
       {leg(lx, 'l')}
       {leg(rx, 'r')}
-      <circle cx={hx} cy={hy} r={17} fill="url(#brass)" stroke="#6E4E1C" strokeWidth={1.5} />
-      <circle cx={hx} cy={hy} r={6} fill="#E9C97A" stroke="#6E4E1C" strokeWidth={1} />
-      <rect x={hx - 4} y={hy - 46} width={8} height={30} rx={3} fill="url(#brass)" stroke="#6E4E1C" strokeWidth={1} />
+      <circle cx={hx} cy={hy} r={15} fill="url(#brass)" stroke="#6E4E1C" strokeWidth={1.5} />
+      <circle cx={hx} cy={hy} r={5} fill="#E9C97A" stroke="#6E4E1C" strokeWidth={1} />
     </g>
   );
 };
 
-// the dollar scale (hero geometry), phantom always drawn: it is a fixed reference, nothing changes state
-const Scale: React.FC<{y: number; h: number; glint?: number}> = ({y, h, glint = 0}) => (
-  <g>
-    <rect x={SX0} y={y} width={SFED - SX0} height={h} fill={INK} />
-    <rect x={SFED} y={y} width={SSEC - SFED} height={h} fill={GOLD} stroke={INK} strokeWidth={2} />
-    <rect x={SSEC} y={y} width={SX1 - SSEC} height={h} fill={PAPER} stroke={PHANTOM} strokeWidth={3} strokeDasharray="30 5 6 5 6 5" />
-    {glint > 0 && <rect x={SSEC + 3} y={y + 3} width={(SX1 - SSEC - 6)} height={h - 6} fill="none" stroke={MAG} strokeOpacity={0.0} />}
-    {[SX0, SFED, SSEC, SX1].map((x) => <line key={x} x1={x} y1={y + h} x2={x} y2={y + h + 14} stroke={INK} strokeWidth={2} />)}
-  </g>
-);
-
-const Compass: React.FC<{rot: number}> = ({rot}) => {
-  const cx = 540, cy = 1610, r = 190;
-  const ticks = Array.from({length: 72}, (_, i) => i);
-  return (
-    <g opacity={0.9}>
-      <circle cx={cx} cy={cy} r={r} fill="none" stroke={INK} strokeOpacity={0.35} strokeWidth={2} />
-      <circle cx={cx} cy={cy} r={r - 26} fill="none" stroke={INK} strokeOpacity={0.25} strokeWidth={1.5} />
-      <g transform={`rotate(${rot} ${cx} ${cy})`}>
-        {ticks.map((i) => {
-          const a = (i * 5 * Math.PI) / 180, l = i % 6 === 0 ? 22 : 10;
-          return <line key={i} x1={cx + Math.sin(a) * r} y1={cy - Math.cos(a) * r} x2={cx + Math.sin(a) * (r - l)} y2={cy - Math.cos(a) * (r - l)} stroke={INK} strokeOpacity={0.4} strokeWidth={1.5} />;
-        })}
-      </g>
-      <polygon points={`${cx},${cy - r + 30} ${cx + 18},${cy} ${cx},${cy + r - 30} ${cx - 18},${cy}`} fill={INK} fillOpacity={0.18} />
-      <polygon points={`${cx - r + 30},${cy} ${cx},${cy - 14} ${cx + r - 30},${cy} ${cx},${cy + 14}`} fill={INK} fillOpacity={0.12} />
-      <polygon points={`${cx},${cy - r - 46} ${cx + 9},${cy - r - 24} ${cx + 30},${cy - r - 24} ${cx + 13},${cy - r - 10} ${cx + 19},${cy - r + 12} ${cx},${cy - r - 2} ${cx - 19},${cy - r + 12} ${cx - 13},${cy - r - 10} ${cx - 30},${cy - r - 24} ${cx - 9},${cy - r - 24}`}
-        fill={GOLD} stroke={INK} strokeWidth={2} />
-    </g>
-  );
+// a leader from the empty segment's far end to a row end, drawn by p (0..1)
+const leaderPath = (x0: number, y0: number, x1: number, y1: number, bulge = 1000) =>
+  `M ${x0} ${y0} C ${bulge} ${y0} ${bulge} ${y1} ${x1} ${y1}`;
+const leaderPoint = (x0: number, y0: number, x1: number, y1: number, p: number, bulge = 1000): [number, number] => {
+  const u = 1 - p;
+  const x = u * u * u * x0 + 3 * u * u * p * bulge + 3 * u * p * p * bulge + p * p * p * x1;
+  const y = u * u * u * y0 + 3 * u * u * p * y0 + 3 * u * p * p * y1 + p * p * p * y1;
+  return [x, y];
 };
 
-// a scalloped revision cloud round a rect, drawn by `p`
+// a scalloped revision cloud round a rect
 const cloudPath = (x: number, y: number, w: number, h: number) => {
   const pts: string[] = [];
-  const r = 22;
+  const r = 24;
   const nx = Math.round(w / (r * 1.6)), ny = Math.round(h / (r * 1.6));
   const seg = (x0: number, y0: number, x1: number, y1: number, n: number) => {
     for (let i = 0; i < n; i++) {
@@ -149,346 +187,386 @@ const cloudPath = (x: number, y: number, w: number, h: number) => {
   return `M ${x} ${y} ${pts.join(' ')}`;
 };
 
+const Arrow: React.FC<{x: number; y: number; s?: number}> = ({x, y, s = 1}) => (
+  <polygon points={`${x + 18 * s},${y} ${x},${y - 10 * s} ${x},${y + 10 * s}`} fill={INK} />
+);
+
 const V140Film: React.FC<Props> = ({film, shot, frame}) => {
   const F = (key: string) => {
     const e = EV[key];
     return resolveAt({line: e.line, word: e.word, occurrence: e.occurrence, offset_s: e.offset_s} as any, film.timing);
   };
+  const W_ = (line: string, word: string, occurrence = 1, offset_s = 0) =>
+    resolveAt({line, word, occurrence, offset_s} as any, film.timing);
   const k = (f0: number, d = 0.35, ease = EASE.standard) => ease(clamp01((frame - f0) / sec(d)));
   const sp = (f0: number, d = 0.5) => settle(clamp01((frame - f0) / sec(d)));
   const u = clamp01((frame - shot.from) / Math.max(1, shot.dur));
   const t = frame / FPS;
   const id = shot.shot_id;
   let body: React.ReactNode = null;
+  let hand: React.ReactNode = null;
+  let layer: React.ReactNode = null;
 
-  // ---------- SCALE composition: frame 0 and the payoff (s1, s9 insert, s10) ----------
-  if (id === 's1' || id === 's9' || id === 's10') {
-    const BY = 590, BH = 80;
-    const strip: V = {s: 0.74, cx: CABLE_MID[0] + 30, cy: CABLE_MID[1] - 10, X: 540, Y: 265};
-    const fNeed = F('s1_need');
-    const fDiv = F('s1_div');
-    const fAea = F('s1_aea');
-    const fMore = F('s1_more');
+  // ---------- SHEET: frame 0 (s1) and the payoff (s11), same framing and layout ----------
+  if (id === 's1' || id === 's11') {
     const s1 = id === 's1';
-    const spanK = s1 ? sp(fDiv - sec(0.3), 0.55) : 1;
-    const span = lerp(110, SX1 - SSEC, spanK);
-    const needO = s1 ? k(fNeed, 0.18, EASE.decel) : 1;
-    const needS = s1 ? lerp(1.25, 1, k(fNeed, 0.22, EASE.decel)) : 1;
-    const aeaO = s1 ? k(fAea, 0.3) : 1;
-    const moreO = s1 ? k(fMore, 0.3) : 1;
-    // list
-    const rowsOn = id !== 's1';
-    const fOpt = id === 's9' ? F('s9_peak') : -1e9;
+    const strip: V = {s: 0.4, cx: 540, cy: 500, X: 540, Y: 425};
+    const [ax, ay] = tp(strip, ANCHORAGE[0], ANCHORAGE[1]);
+    const [mx, my] = tp(strip, CABLE_MID[0], CABLE_MID[1]);
+    const fAea = s1 ? F('s1_aea') : -1e9;
+    const fMore = s1 ? F('s1_more') : -1e9;
+    const fDiv = s1 ? F('s1_div') : -1e9;
+    const aeaK = k(fAea, 0.4);
+    const moreO = k(fMore, 0.3);
+    const view = s1 ? zoom(lerp(1.0, 1.01, EASE.inOut(u)), 540, 700) : '';
+    // dividers: set slightly open from frame 0, opening as the authority is named, then stepped across on "needs"
+    const pre = s1 ? lerp(40, 92, EASE.inOut(clamp01(frame / Math.max(1, fDiv - sec(0.3))))) : 0;
+    const park = s1 ? k(fDiv + sec(0.5), 0.45, EASE.inOut) : 0;
+    const pdx = park * 120, pdy = -park * 170;
+    const stepK = s1 ? sp(fDiv - sec(0.27), 0.27) : 0;
+    const dRx = lerp(BSEC + pre, BX1, clamp01(stepK));
+    const [hx, hy] = dividersHinge(BSEC, dRx, BY0);
+    // s11: leaders to rows 3 and 4, then the pencil lifts
+    const fO3 = s1 ? 1e9 : F('s11_o3');
+    const fLift = s1 ? 1e9 : F('s11_lift');
     const rows = [
-      {t: 'STATE CAPITAL APPROPRIATIONS', f: id === 's9' ? F('s9_o1') : -1e9},
-      {t: 'USDA AND DOE LOAN PROGRAMS', f: id === 's9' ? F('s9_o2') : -1e9},
-      {t: 'AEA BONDING AUTHORITY', f: id === 's10' ? F('s10_peak') : 1e9},
-      {t: 'GENERAL OBLIGATION BONDS', f: id === 's10' ? F('s10_o4') : 1e9},
+      {t: 'STATE MONEY', p: 1},
+      {t: 'USDA AND DOE LOANS', p: 1},
+      {t: 'ITS OWN BONDS', p: k(fO3 - sec(0.3), 0.3, EASE.inOut)},
+      {t: 'STATE BONDS', p: k(fLift - sec(0.3), 0.3, EASE.inOut)},
     ];
-    const LX = 330;
-    const listHdrO = rowsOn ? k(fOpt, 0.3) : 0;
-    const view: V = id === 's9'
-      ? {s: lerp(1.42, 1.48, EASE.inOut(u)), cx: 655, cy: 830, X: 540, Y: 640}
-      : {s: s1 ? lerp(1.0, 1.025, EASE.inOut(u)) : 1, cx: 540, cy: 640, X: 540, Y: 640};
-    const strO = 1;
+    const rowEnd = (i: number) => ROW_X + [11, 18, 13, 11][i] * 28.8 + 20;
+    const typed = (s: string, p: number) => s.slice(0, Math.round(s.length * clamp01(p * 1.6 - 0.3)));
     body = (
-      <g transform={gT(view)}>
-        {/* chart strip: the whole cable on upper Cook Inlet */}
-        <defs>
-          <clipPath id="strip"><rect x={60} y={110} width={960} height={320} rx={4} /></clipPath>
-        </defs>
-        <g clipPath="url(#strip)" opacity={strO}>
-          <Chart v={strip} labels={false} cookO={0} />
+      <g transform={view}>
+        <defs><clipPath id="v140strip"><rect x={260} y={312} width={560} height={220} /></clipPath></defs>
+        <g clipPath="url(#v140strip)"><Chart v={strip} lw={3.2} /></g>
+        <rect x={260} y={312} width={560} height={220} fill="none" stroke={INK} strokeWidth={2} />
+        <circle cx={ax} cy={ay} r={6} fill={INK} />
+        <Chip x={ax - 16} y={ay + 22} t="ANCHORAGE" anchor="end" />
+        {/* the authority's cost share, with a pencil leader to the cable it pays for */}
+        <g opacity={aeaK}>
+          <path d={`M ${BFED} ${BY0 - 2} L ${BFED} ${BY0 - 12} L ${BX1} ${BY0 - 12} L ${BX1} ${BY0 - 2}`} fill="none" stroke={INK} strokeWidth={2.5} />
+          <path d={`M ${BX1} ${BY0 - 12} L ${BX1} ${545} L ${mx + 6} ${my}`} fill="none" stroke={GREY} strokeWidth={2} strokeDasharray="1 1"
+            pathLength={1} strokeDashoffset={1 - aeaK} opacity={0.85} />
+          <circle cx={mx} cy={my} r={6} fill="none" stroke={GREY} strokeWidth={2} />
+          <Txt x={RX} y={BY0 - 22} t="ENERGY AUTHORITY COST SHARE" anchor="end" ls={-1.2} />
         </g>
-        <rect x={60} y={110} width={960} height={320} fill="none" stroke={INK} strokeWidth={2} />
-        <rect x={52} y={102} width={976} height={336} fill="none" stroke={INK} strokeOpacity={0.4} strokeWidth={1} />
-        {/* the scale */}
-        <Txt x={SX0} y={BY - 22} t="DOLLAR SCALE" size={28} fill={FIX} />
-        <Txt x={SSEC - 8} y={BY - 54} t="$64.2 MILLION" size={34} anchor="end" />
-        <Txt x={SSEC - 8} y={BY - 16} t="SECURED" size={34} anchor="end" fill="#6E5A12" />
-        <g opacity={aeaO}>
-          <line x1={SFED} y1={BY - 108} x2={SX1} y2={BY - 108} stroke={INK} strokeWidth={2} />
-          <line x1={SFED} y1={BY - 108} x2={SFED} y2={BY - 96} stroke={INK} strokeWidth={2} />
-          <line x1={SX1} y1={BY - 108} x2={SX1} y2={BY - 96} stroke={INK} strokeWidth={2} />
-          <Txt x={SX1} y={BY - 120} t="AEA COST SHARE" size={32} anchor="end" />
-        </g>
-        <Scale y={BY} h={BH} />
-        <Txt x={SX0 + 20} y={BY + 38} t="$206.5 MILLION" size={32} fill={PAPER} />
-        <Txt x={SX0 + 20} y={BY + 68} t="FEDERAL" size={24} fill="#C9CED6" />
-        {/* dimension line under the empty segment */}
-        <g opacity={needO}>
-          <line x1={SSEC} y1={BY + BH + 26} x2={SX1} y2={BY + BH + 26} stroke={INK} strokeWidth={2} />
-          <polygon points={`${SSEC},${BY + BH + 26} ${SSEC + 14},${BY + BH + 20} ${SSEC + 14},${BY + BH + 32}`} fill={INK} />
-          <polygon points={`${SX1},${BY + BH + 26} ${SX1 - 14},${BY + BH + 20} ${SX1 - 14},${BY + BH + 32}`} fill={INK} />
-          <g transform={`translate(${SX1} ${BY + BH + 108}) scale(${needS}) translate(${-SX1} ${-(BY + BH + 108)})`}>
-            <Txt x={SX1} y={BY + BH + 108} t="$142.3 MILLION" size={78} font={SERIF} anchor="end" weight={400} />
-          </g>
-        </g>
-        <Txt x={SX1} y={BY + BH + 150} t="STILL TO BE FOUND" size={34} anchor="end" fill="#55595E" o={moreO} />
-        {/* the authority's dividers measure the empty segment */}
-        {s1 && <Dividers hx={(SSEC + SX1) / 2 + (1 - spanK) * 40} hy={BY - 70} py={BY} span={span} />}
-        {/* the list's ruled rows wait on the sheet from frame 0 */}
-        {[0, 1, 2, 3].map((i) => <line key={i} x1={LX + 6} y1={BY + BH + 274 + i * 48} x2={LX + 640} y2={BY + BH + 274 + i * 48} stroke={INK} strokeOpacity={0.12} strokeWidth={1.5} />)}
-        {/* the open list of options */}
-        {rowsOn && (
+        {/* the dollar bar */}
+        <rect x={BX0} y={BY0} width={BFED - BX0} height={BY1 - BY0} fill={INK} />
+        <rect x={BFED} y={BY0} width={BSEC - BFED} height={BY1 - BY0} fill={GOLD} stroke={INK} strokeWidth={2} />
+        <rect x={BSEC} y={BY0} width={BX1 - BSEC} height={BY1 - BY0} fill={PAPER} stroke={PHANTOM} strokeWidth={3} strokeDasharray="30 5 6 5 6 5" />
+        <Txt x={BX0 + 22} y={BY1 - 16} t="FEDERAL" fill={PAPER} />
+        {/* dimension line and the figure */}
+        <line x1={BSEC + 4} y1={BY1 + 12} x2={BX1 - 4} y2={BY1 + 12} stroke={INK} strokeWidth={2} />
+        <polygon points={`${BSEC + 2},${BY1 + 12} ${BSEC + 16},${BY1 + 6} ${BSEC + 16},${BY1 + 18}`} fill={INK} />
+        <polygon points={`${BX1 - 2},${BY1 + 12} ${BX1 - 16},${BY1 + 6} ${BX1 - 16},${BY1 + 18}`} fill={INK} />
+        <Txt x={RX} y={772} t="$142.3 MILLION" size={96} anchor="end" />
+        <rect x={BX0} y={800} width={34} height={34} fill={GOLD} stroke={INK} strokeWidth={2} />
+        <Txt x={BX0 + 46} y={834} t="SECURED" ls={-1} />
+        <Txt x={RX} y={834} t="STILL TO BE FOUND" anchor="end" fill={GREY} o={s1 ? moreO : 1} ls={-1} />
+        {/* s11: the open list, every leader fanning from the one empty segment */}
+        {!s1 && (
           <g>
-            <g opacity={listHdrO}>
-              <path d={`M ${(SSEC + SX1) / 2} ${BY + BH + 166} L ${(SSEC + SX1) / 2} ${BY + BH + 178} L ${LX - 20} ${BY + BH + 178} L ${LX - 20} ${BY + BH + 430}`} fill="none" stroke={INK} strokeWidth={2} />
-              <Txt x={LX} y={BY + BH + 212} t="OPTIONS INCLUDE" size={34} fill={FIX} />
-            </g>
             {rows.map((r, i) => {
-              const ry = BY + BH + 262 + i * 48;
-              const n = Math.round(r.t.length * clamp01((frame - r.f) / sec(0.32)));
+              const ry = ROWS_Y[i];
+              const ex = rowEnd(i);
               return (
                 <g key={i}>
-                  <line x1={LX - 20} y1={ry - 12} x2={LX - 4} y2={ry - 12} stroke={INK} strokeWidth={2} opacity={n > 0 ? 1 : 0} />
-                  <Txt x={LX + 6} y={ry} t={r.t.slice(0, n)} size={36} />
+                  <path d={leaderPath(SEG_R[0], SEG_R[1], ex, ry - 16)} fill="none" stroke={GREY} strokeWidth={2.5} pathLength={1}
+                    strokeDasharray="1 1" strokeDashoffset={1 - r.p} />
+                  {r.p > 0.98 && <circle cx={ex} cy={ry - 16} r={4} fill={GREY} />}
+                  <Txt x={ROW_X} y={ry} t={typed(r.t, r.p)} font={MONO} />
                 </g>
               );
             })}
-            <line x1={LX + 6} y1={BY + BH + 440} x2={LX + 640} y2={BY + BH + 440} stroke={PHANTOM} strokeWidth={2.5} strokeDasharray="30 5 6 5 6 5"
-              opacity={id === 's10' ? k(F('s10_o4') + sec(0.3), 0.3) : 0} />
+            <line x1={ROW_X} y1={1100} x2={ROW_X + 560} y2={1100} stroke={PHANTOM} strokeWidth={2.5} strokeDasharray="30 5 6 5 6 5" />
           </g>
         )}
+        {s1 && <g transform={`translate(${pdx} ${pdy})`}><Dividers lx={BSEC} rx={dRx} py={BY0} /></g>}
       </g>
     );
+    if (s1) {
+      hand = <g transform={view}><Hand x={hx + pdx} y={hy + pdy} rot={-25} tool="dividers" t={t} lift={park * 0.6} /></g>;
+    } else {
+      // pencil: rests on row 2's leader end, draws to rows 3 and 4, then lifts clear
+      const p3 = rows[2].p, p4 = rows[3].p;
+      const e2: [number, number] = [rowEnd(1), ROWS_Y[1] - 16];
+      const back = (f0: number) => k(f0, 0.25, EASE.inOut);
+      let px = e2[0], py = e2[1];
+      const b3 = back(fO3 - sec(0.6));
+      if (p3 <= 0) { px = lerp(e2[0], SEG_R[0], b3); py = lerp(e2[1], SEG_R[1], b3); }
+      else if (p4 <= 0) {
+        const [qx, qy] = leaderPoint(SEG_R[0], SEG_R[1], rowEnd(2), ROWS_Y[2] - 16, p3);
+        const b4 = back(fLift - sec(0.6));
+        px = lerp(qx, SEG_R[0], b4); py = lerp(qy, SEG_R[1], b4);
+      } else {
+        [px, py] = leaderPoint(SEG_R[0], SEG_R[1], rowEnd(3), ROWS_Y[3] - 16, p4);
+      }
+      const lift = k(fLift, 0.45, EASE.decel);
+      hand = <Hand x={px + lift * 300} y={py + lift * 30} rot={12} tool="pencil" t={t} lift={lift} />;
+    }
   }
 
-  // ---------- CHART composition (s2 wide overhead, s7 pushed in with the answer cards) ----------
-  if (id === 's2' || id === 's7') {
-    const s2 = id === 's2';
-    const v: V = s2
-      ? {s: lerp(1.0, 1.05, EASE.inOut(u)), cx: 560, cy: 560, X: 540, Y: 560}
-      : {s: lerp(1.15, 1.32, EASE.inOut(u)), cx: CABLE_MID[0] + 120, cy: CABLE_MID[1], X: 540, Y: 560};
-    const glow = s2 ? k(F('s2_peak') - sec(0.05), 0.3) * (0.75 + 0.25 * Math.sin((frame - F('s2_peak')) / 5)) : 0.0;
-    const cookO = s2 ? k(F('s2_cook'), 0.3) : 1;
-    const card = (txt: string, f0: number, x0: number, y0: number, x1: number, y1: number, rot: number) => {
-      const p = EASE.decel(clamp01((frame - f0) / sec(0.55)));
-      const x = lerp(x0, x1, p), y = lerp(y0, y1, p);
-      const w = txt.length * 30 * 0.6 + 56;
-      return (
-        <g transform={`translate(${x} ${y}) rotate(${lerp(rot * 2.5, rot, p)})`}>
-          <rect x={-w / 2 + 6} y={-42 + 8} width={w} height={92} fill="rgba(28,37,49,0.22)" rx={4} />
-          <rect x={-w / 2} y={-42} width={w} height={92} fill="#FFFDF6" stroke={INK} strokeWidth={1.5} rx={3} />
-          <path d={`M ${w / 2 - 24} -42 L ${w / 2} -18`} stroke={INK} strokeWidth={1.5} />
-          <Txt x={0} y={-4} t="ANSWER" size={22} fill={FIX} anchor="middle" />
-          <Txt x={0} y={32} t={txt} size={30} anchor="middle" />
-        </g>
-      );
-    };
+  // ---------- CHART: the full chart of upper Cook Inlet from above (s2) ----------
+  if (id === 's2') {
+    const v: V = {s: lerp(0.64, 0.665, EASE.inOut(u)), cx: 540, cy: 660, X: 540, Y: 780};
+    const glow = k(F('s2_peak') - sec(0.05), 0.3) * (0.8 + 0.2 * Math.sin((frame - F('s2_peak')) / 5));
+    const cookO = k(F('s2_cook'), 0.3);
+    const [ax, ay] = tp(v, ANCHORAGE[0], ANCHORAGE[1]);
+    const [kx, ky] = tp(v, KENAI[0], KENAI[1]);
+    const [cx, cy] = tp(v, COOK[0], COOK[1]);
     body = (
       <>
-        <defs>
-          <clipPath id="win"><rect x={0} y={90} width={W} height={950} /></clipPath>
-        </defs>
-        <g clipPath="url(#win)">
-          <Chart v={v} glow={glow} cookO={cookO} anc={s2} />
-          {!s2 && card('CABLE SUPPLIER', F('s7_sup') - sec(0.25), 1300, 300, 830, 520, -6)}
-          {!s2 && card('INSTALLER', F('s7_peak') - sec(0.4), 1300, 980, 840, 760, 5)}
-        </g>
-        <line x1={0} y1={1040} x2={W} y2={1040} stroke={INK} strokeWidth={2} />
-        <Chip x={40} y={136} t="SCHEMATIC ROUTE, NOT AS SURVEYED" size={26} o={0.95} />
-        {/* the standard dollar scale in the margin */}
-        <g transform="translate(120 1060) scale(0.913 0.25) translate(-80 0)">
-          <Scale y={0} h={64} />
-        </g>
+        <defs><clipPath id="v140full"><rect x={60} y={330} width={960} height={900} /></clipPath></defs>
+        <g clipPath="url(#v140full)"><Chart v={v} glow={glow} lw={4 + glow} /></g>
+        <circle cx={ax} cy={ay} r={7} fill={INK} />
+        <Chip x={ax - 16} y={ay + 18} t="ANCHORAGE" anchor="end" />
+        <circle cx={kx} cy={ky} r={7} fill={INK} />
+        <Chip x={kx + 20} y={ky + 16} t="KENAI" />
+        <Txt x={cx} y={cy} t="Cook Inlet" size={60} italic anchor="middle" fill="#2E5A75" o={cookO} />
+        <Chip x={150} y={1050} t="SCHEMATIC ROUTE," />
+        <Chip x={150} y={1106} t="NOT AS SURVEYED" />
       </>
     );
   }
 
-  // ---------- SLIP composition: the governor's December 15th capital list (s3 insert, s4 medium) ----------
+  // ---------- SLIP: the governor's December 15th capital list (s3 insert, s4 medium) ----------
   if (id === 's3' || id === 's4') {
     const s3 = id === 's3';
     const fLand = F('s3_peak');
-    const drop = s3 ? 1 - EASE.decel(clamp01((frame - (fLand - sec(0.18))) / sec(0.2))) : 0;
-    const v: V = s3 ? {s: lerp(1.08, 1.13, EASE.inOut(u)), cx: 540, cy: 850, X: 540, Y: 830} : {s: lerp(1.02, 0.96, EASE.inOut(u)), cx: 540, cy: 850, X: 540, Y: 850};
-    const SLX = 110, SLY = 600, SLW = 860, SLH = 500;
+    const drop = s3 ? 1 - EASE.decel(clamp01((frame - (fLand - sec(0.2))) / sec(0.2))) : 0;
+    const v = s3 ? zoom(lerp(1.0, 1.03, EASE.inOut(u)), 540, 700) : zoom(lerp(0.82, 0.8, EASE.inOut(u)), 540, 700);
     const fRows = s3 ? F('s3_rows') : -1e9;
     const fTwo = s3 ? F('s3_two') : -1e9;
     const typed = (txt: string, f0: number) => txt.slice(0, Math.round(txt.length * clamp01((frame - f0) / sec(0.4))));
     const hl1 = clamp01((frame - fTwo) / sec(0.22));
     const hl2 = clamp01((frame - fTwo - sec(0.22)) / sec(0.28));
     const fNone = s3 ? 1e9 : F('s4_peak');
-    const cl = clamp01((frame - fNone + sec(0.1)) / sec(0.5));
-    const clO = clamp01((frame - fNone - sec(0.25)) / sec(0.25));
-    const row = (y: number) => SLY + y;
-    const cpath = cloudPath(SLX + 40, row(388), SLW - 80, 96);
+    const fLink = s3 ? 1e9 : F('s4_cloud');
+    const cl = clamp01((frame - fNone + sec(0.15)) / sec(0.4));
+    const clO = k(fLink - sec(0.05), 0.25);
+    const SLX = 120, SLY = 330, SLW = 840, SLH = 730;
     body = (
       <>
-        <Chart v={{s: 1, cx: 430, cy: 560, X: 540, Y: 370}} labels={false} cookO={0} />
-        <rect x={0} y={0} width={W} height={H} fill={PAPER} opacity={0.22} />
-        <path d={CABLE_WAVY} transform="translate(110 -190)" fill="none" stroke={MAG} strokeWidth={2.6} />
-        <g transform={gT(v)}>
-          <g transform={`translate(0 ${-drop * 900}) rotate(-1.6 ${SLX + SLW / 2} ${SLY + SLH / 2})`}>
-            <rect x={SLX + 10} y={SLY + 16} width={SLW} height={SLH} fill="rgba(28,37,49,0.20)" rx={3} />
-            <rect x={SLX + 3} y={SLY + 5} width={SLW} height={SLH} fill="rgba(28,37,49,0.12)" rx={3} />
-            <rect x={SLX} y={SLY} width={SLW} height={SLH} fill="#FFFDF6" stroke="#CFC6B0" strokeWidth={1.5} rx={3} />
-            <Txt x={SLX + 40} y={row(70)} t="FY2028 PROPOSED CAPITAL PROJECTS" size={32} fill="#55595E" />
-            <line x1={SLX + 40} y1={row(96)} x2={SLX + SLW - 40} y2={row(96)} stroke={INK} strokeWidth={2} />
-            <Txt x={SLX + 40} y={row(166)} t={typed('ALASKA ENERGY AUTHORITY', fRows)} size={38} weight={700} />
-            <rect x={SLX + 30} y={row(206)} width={(SLW - 60) * hl1} height={58} fill={GOLD} stroke={INK} strokeWidth={hl1 > 0 ? 1.5 : 0} />
-            <rect x={SLX + 30} y={row(286)} width={(SLW - 60) * hl2} height={58} fill={GOLD} stroke={INK} strokeWidth={hl2 > 0 ? 1.5 : 0} />
-            <Txt x={SLX + 50} y={row(248)} t={typed('BULK FUEL UPGRADES', fRows + sec(0.25))} size={36} />
-            <Txt x={SLX + 50} y={row(328)} t={typed('ROUND 19 RENEWABLE ENERGY GRANTS', fRows + sec(0.45))} size={36} />
-            <line x1={SLX + 50} y1={row(468)} x2={SLX + SLW - 50} y2={row(468)} stroke={PHANTOM} strokeWidth={2} strokeDasharray="10 8" />
-            {!s3 && <path d={cpath} fill="none" stroke={SEPIA} strokeWidth={4} pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - cl} />}
-            {!s3 && <Txt x={SLX + SLW / 2} y={row(450)} t="NO CIPLINK LINE" size={40} anchor="middle" fill={SEPIA} o={clO} weight={700} />}
+        <Chart v={{s: 0.95, cx: 470, cy: 600, X: 540, Y: 760}} lw={3} />
+        <rect x={0} y={0} width={W} height={H} fill={PAPER} opacity={0.3} />
+        <g transform={v}>
+          <g transform={`translate(0 ${-drop * 1000}) rotate(-1.2 ${SLX + SLW / 2} ${SLY + SLH / 2})`}>
+            <rect x={SLX + 12} y={SLY + 18} width={SLW} height={SLH} fill="rgba(28,37,49,0.22)" rx={3} />
+            <rect x={SLX} y={SLY} width={SLW} height={SLH} fill={CREAM} stroke="#CFC6B0" strokeWidth={1.5} rx={3} />
+            <Txt x={SLX + 40} y={410} t="FY2028 PROPOSED" size={60} font={MONO} fill={GREY} />
+            <Txt x={SLX + 40} y={476} t="CAPITAL PROJECTS" size={60} font={MONO} fill={GREY} />
+            <line x1={SLX + 40} y1={502} x2={SLX + SLW - 40} y2={502} stroke={INK} strokeWidth={2} />
+            <Txt x={SLX + 40} y={580} t={typed('ENERGY AUTHORITY', fRows)} size={60} font={MONO} weight={700} />
+            <rect x={SLX + 30} y={608} width={(SLW - 60) * hl1} height={80} fill={GOLD} stroke={INK} strokeWidth={hl1 > 0 ? 1.5 : 0} />
+            <rect x={SLX + 30} y={704} width={(SLW - 60) * hl2} height={140} fill={GOLD} stroke={INK} strokeWidth={hl2 > 0 ? 1.5 : 0} />
+            <Txt x={SLX + 40} y={668} t={typed('BULK FUEL UPGRADES', fRows + sec(0.25))} size={60} font={MONO} />
+            <Txt x={SLX + 40} y={764} t={typed('ROUND 19 RENEWABLE', fRows + sec(0.45))} size={60} font={MONO} />
+            <Txt x={SLX + 40} y={828} t={typed('ENERGY GRANTS', fRows + sec(0.6))} size={60} font={MONO} />
+            <line x1={SLX + 50} y1={980} x2={SLX + SLW - 50} y2={980} stroke={PHANTOM} strokeWidth={2.5} strokeDasharray="12 9" />
+            {!s3 && <path d={cloudPath(SLX + 26, 892, SLW - 52, 120)} fill="none" stroke={SEPIA} strokeWidth={5} pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - cl} />}
+            {!s3 && <Txt x={SLX + SLW / 2} y={966} t="NONE FOR THE LINK" size={60} font={MONO} anchor="middle" fill={SEPIA} o={clO} weight={700} />}
           </g>
         </g>
       </>
     );
   }
 
-  // ---------- PLOT composition: the authority plots procurement past the empty segment (s5) ----------
+  // ---------- COURSE: the authority draws its course on under the empty segment (s5 close) ----------
   if (id === 's5') {
-    const dx = lerp(30, -30, EASE.inOut(u));
+    const dx = lerp(14, -14, EASE.inOut(u));
     const fRule = F('s5_rule');
     const fPen = F('s5_pen');
-    const fProc = F('s5_proc');
-    const ruleIn = EASE.decel(clamp01((frame - fRule + sec(0.2)) / sec(0.3)));
-    const lineX = lerp(250, 860, EASE.inOut(clamp01((frame - (fPen - sec(0.55))) / sec(0.7)))) + Math.min(80, Math.max(0, frame - fPen) * 0.9);
-    const BY = 330, BH = 70;
-    const LY = 560;
+    const fSum = F('s5_sum');
+    const LY = 790;
+    const slow = lerp(170, 250, EASE.inOut(clamp01((frame - shot.from) / Math.max(1, fPen - sec(0.5) - shot.from))));
+    const fast = EASE.inOut(clamp01((frame - (fPen - sec(0.45))) / sec(0.5)));
+    const lineX = lerp(slow, 850, fast) + Math.max(0, frame - fPen - sec(0.05)) * 0.6;
+    const pulse = Math.max(0, Math.sin(Math.PI * clamp01((frame - fSum + sec(0.05)) / sec(0.5))));
     const arrows: number[] = [];
-    for (let x = 220; x < lineX - 40; x += 200) arrows.push(x);
-    const cv: V = {s: 0.62, cx: CABLE_MID[0] + 40, cy: CABLE_MID[1], X: 540 + dx * 0.4, Y: 905};
+    for (let x = 320; x < lineX - 30; x += 220) arrows.push(x);
     body = (
-      <>
-        <defs><clipPath id="plotwin"><rect x={60} y={740} width={960} height={350} /></clipPath></defs>
-        <g clipPath="url(#plotwin)"><Chart v={cv} labels={false} cookO={0} /></g>
-        <rect x={60} y={740} width={960} height={350} fill="none" stroke={INK} strokeWidth={2} />
-        <g transform={`translate(${dx} 0)`}>
-          <Txt x={SX0} y={BY - 22} t="DOLLAR SCALE" size={28} fill={FIX} />
-          <Scale y={BY} h={BH} />
-          <Txt x={SX1} y={BY + BH + 52} t="$142.3 MILLION" size={36} anchor="end" fill="#55595E" />
-          {/* course line */}
-          <circle cx={120} cy={LY} r={16} fill="none" stroke={INK} strokeWidth={3} />
-          <circle cx={120} cy={LY} r={4} fill={INK} />
-          <line x1={136} y1={LY} x2={lineX} y2={LY} stroke={INK} strokeWidth={4} />
-          {arrows.map((x) => <polygon key={x} points={`${x + 18},${LY} ${x},${LY - 10} ${x},${LY + 10}`} fill={INK} />)}
-          <Txt x={170} y={LY - 30} t="PROCUREMENT" size={40} o={k(fProc, 0.3)} />
-          {/* the parallel rule with the authority's mark, and its pencil */}
-          <g transform={`translate(0 ${(1 - ruleIn) * -240})`} opacity={ruleIn}>
-            <rect x={150} y={LY + 22} width={760} height={86} fill="rgba(200,220,228,0.55)" stroke="#5E7480" strokeWidth={2} rx={4} />
-            <rect x={150} y={LY + 52} width={760} height={22} fill="url(#brass)" opacity={0.9} />
-            <Txt x={180} y={LY + 98} t="AEA" size={34} weight={700} fill="#2E3D48" />
-          </g>
-          <g transform={`translate(${lineX} ${LY}) rotate(-35)`}>
-            <polygon points="0,0 16,-9 16,9" fill="#2A2A2A" />
-            <rect x={16} y={-9} width={30} height={18} fill="#E8C9A0" />
-            <rect x={46} y={-9} width={190} height={18} fill={BRASS} stroke="#6E4E1C" strokeWidth={1} />
-          </g>
+      <g transform={`translate(${dx} 0)`}>
+        <rect x={40} y={430} width={170} height={150} fill={GOLD} stroke={INK} strokeWidth={2} />
+        <rect x={210} y={430} width={560} height={150} fill={PAPER} stroke={pulse > 0 ? INK : PHANTOM} strokeWidth={4 + pulse * 5}
+          strokeDasharray="34 6 8 6 8 6" />
+        <Txt x={490} y={530} t="$142.3 MILLION" size={60} anchor="middle" fill={GREY} />
+        <line x1={210} y1={600} x2={210} y2={LY - 30} stroke={PHANTOM} strokeWidth={1.5} strokeDasharray="6 6" />
+        <line x1={770} y1={600} x2={770} y2={LY - 30} stroke={PHANTOM} strokeWidth={1.5} strokeDasharray="6 6" />
+        <circle cx={150} cy={LY} r={16} fill="none" stroke={INK} strokeWidth={3} />
+        <circle cx={150} cy={LY} r={4} fill={INK} />
+        <line x1={166} y1={LY} x2={lineX} y2={LY} stroke={INK} strokeWidth={5} />
+        {arrows.map((x) => <Arrow key={x} x={x} y={LY} />)}
+        {lineX > 830 && <Arrow x={lineX - 4} y={LY} s={1.4} />}
+        <rect x={110} y={LY + 26} width={880} height={96} fill="rgba(200,220,228,0.55)" stroke="#5E7480" strokeWidth={2} rx={4} />
+        <rect x={110} y={LY + 58} width={880} height={22} fill="url(#brass)" opacity={0.9} />
+        <g opacity={k(fRule - sec(0.05), 0.25)}>
+          <Txt x={140} y={LY + 172} t="AUTHORITY" size={56} font={MONO} weight={700} fill="#2E3D48" />
         </g>
-      </>
+      </g>
     );
+    hand = <g transform={`translate(${dx} 0)`}><Hand x={lineX} y={LY} rot={40} tool="pencil" t={t} /></g>;
   }
 
-  // ---------- SLOT composition: a cable plant slot in 2027, clamped as an aim (s6) ----------
+  // ---------- SLOT: a cable plant slot in 2027, clamped and still dashed (s6 insert) ----------
   if (id === 's6') {
-    const s = lerp(1.0, 1.05, EASE.inOut(u));
+    const v = zoom(lerp(1.0, 1.03, EASE.inOut(u)), 540, 680);
     const fAim = F('s6_aim');
     const fClamp = F('s6_clamp');
     const fCap = F('s6_cap');
     const fYr = F('s6_yr');
-    const c = sp(fClamp - sec(0.12), 0.45);
-    const BX0 = 80, BX1 = 1000, BY0 = 470, BY1 = 850, CY = (BY0 + BY1) / 2;
-    const SX = 360, SW = 360;
+    const c = sp(fClamp - sec(0.2), 0.3);
+    const B0 = 470, B1 = 880, SX = 380, SW = 320, CY = 770;
     const coil: string[] = [];
-    for (let i = 0; i <= 560; i++) {
-      const a = i * 0.11 + t * 0.6, r = 30 + i * 0.22;
-      coil.push(`${(540 + Math.cos(a) * r).toFixed(1)},${(CY + Math.sin(a) * r * 0.62).toFixed(1)}`);
+    for (let i = 0; i <= 420; i++) {
+      const a = i * 0.12 + t * 0.5, r = 18 + i * 0.17;
+      coil.push(`${(540 + Math.cos(a) * r).toFixed(1)},${(CY + Math.sin(a) * r * 0.55).toFixed(1)}`);
     }
-    const yrK = k(fYr, 0.2, EASE.decel);
-    const iv: V = {s: 0.34, cx: CABLE_MID[0] + 120, cy: CABLE_MID[1] - 30, X: 230, Y: 215};
+    const yrK = k(fYr, 0.22, EASE.decel);
+    const rcx = SX + SW + 14 + (1 - c) * 110;
+    body = (
+      <g transform={v}>
+        <Txt x={140} y={430} t="THE AUTHORITY'S AIM" o={k(fAim, 0.3)} />
+        <rect x={60} y={B0} width={960} height={B1 - B0} fill="#EFE6CF" stroke={INK} strokeOpacity={0.5} strokeWidth={2} />
+        {Array.from({length: 13}, (_, i) => 60 + i * 80).map((x) => <line key={x} x1={x} y1={B0} x2={x} y2={B0 + 22} stroke={INK} strokeOpacity={0.35} strokeWidth={2} />)}
+        <rect x={SX} y={B0 + 8} width={SW} height={B1 - B0 - 16} fill={PAPER} stroke={INK} strokeWidth={3} strokeDasharray="22 10" />
+        <polyline points={coil.join(' ')} fill="none" stroke={MAG} strokeWidth={5} strokeLinejoin="round" />
+        <circle cx={540} cy={CY} r={14} fill={PAPER} stroke={INK} strokeWidth={2} />
+        <g transform={zoom(lerp(1.3, 1, yrK), 540, 610)}>
+          <Txt x={540} y={640} t="2027" size={120} anchor="middle" o={yrK} />
+        </g>
+        {/* the clamps: the left one set, the right one pushed shut by the hand */}
+        {[SX - 14, rcx].map((x, i) => (
+          <g key={i} transform={`translate(${x} 0) scale(${i === 0 ? 1 : -1} 1)`}>
+            <path d={`M 0 ${B0 - 20} L -36 ${B0 - 20} L -36 ${B1 + 20} L 0 ${B1 + 20}`} fill="none" stroke="#6E4E1C" strokeWidth={20} />
+            <path d={`M 0 ${B0 - 20} L -36 ${B0 - 20} L -36 ${B1 + 20} L 0 ${B1 + 20}`} fill="none" stroke="url(#brass)" strokeWidth={14} />
+          </g>
+        ))}
+        <Txt x={140} y={1088} t="CABLE PLANT CAPACITY" o={k(fCap, 0.3)} />
+        <line x1={0} y1={990} x2={540} y2={990} stroke={INK} strokeWidth={5} />
+        <line x1={540} y1={990} x2={540} y2={B1 + 34} stroke={INK} strokeWidth={5} />
+        <Arrow x={160} y={990} />
+        <Arrow x={380} y={990} />
+      </g>
+    );
+    hand = <g transform={v}><Hand x={rcx + 36} y={B0 - 20} rot={-40} tool="dividers" t={t} /></g>;
+  }
+
+  // ---------- TRAY: the sheet tilted from the authority's side, the answers drop in (s7 pov) ----------
+  if (id === 's7') {
+    const fTurn = F('s7_peak');
+    const tilt = lerp(32, 25, EASE.inOut(u));
+    const dropP = EASE.accel(clamp01((frame - (fTurn - sec(0.22))) / sec(0.22)));
+    const bounce = frame > fTurn ? Math.exp(-(frame - fTurn) / 4) * Math.sin((frame - fTurn) / 1.6) * 8 : 0;
+    const card = (txt: string, x0: number, w: number, rot: number, i: number) => {
+      const dy = dropP * 160 + bounce * (i ? 0.7 : 1);
+      return (
+        <g key={txt} transform={`translate(${x0 + w / 2} ${400 + dy}) rotate(${rot})`}>
+          <rect x={-w / 2 + 8} y={-52 + 10} width={w} height={108} fill="rgba(28,37,49,0.22)" rx={3} />
+          <rect x={-w / 2} y={-52} width={w} height={108} fill={CREAM} stroke={INK} strokeWidth={2} rx={3} />
+          <Txt x={0} y={20} t={txt} size={60} anchor="middle" />
+        </g>
+      );
+    };
+    layer = (
+      <div style={{position: 'absolute', left: 0, top: 312, width: W, height: 808}}>
+        <div style={{width: W, height: 808, transform: `perspective(1400px) rotateX(${tilt}deg)`, transformOrigin: '50% 100%'}}>
+          <svg width={W} height={808} viewBox={`0 0 ${W} 808`}>
+            <rect x={0} y={0} width={W} height={808} fill={PAPER} />
+            <line x1={0} y1={130} x2={760} y2={130} stroke={INK} strokeWidth={5} />
+            {[90, 280, 620].map((x) => <Arrow key={x} x={x} y={130} />)}
+            <circle cx={460} cy={130} r={40} fill={GOLD} stroke={INK} strokeWidth={3} />
+            <circle cx={460} cy={130} r={6} fill={INK} />
+            <rect x={760} y={50} width={160} height={160} fill={PAPER} stroke={INK} strokeWidth={3} strokeDasharray="16 8" />
+            <Txt x={840} y={156} t="2027" size={72} anchor="middle" />
+            <polygon points="70,470 1010,470 980,640 100,640" fill="#CDBE97" stroke={INK} strokeWidth={2.5} />
+            <polygon points="100,482 980,482 960,626 120,626" fill="#BFAE84" />
+            {card('RESPONDENT', 130, 410, -2.5, 0)}
+            {card('RESPONSE', 570, 330, 2, 1)}
+            <polygon points="60,640 1020,640 1020,760 60,760" fill="#D9CBA6" stroke={INK} strokeWidth={2.5} />
+            <Txt x={540} y={724} t="AUTHORITY" size={72} anchor="middle" font={MONO} weight={700} />
+          </svg>
+        </div>
+      </div>
+    );
+  }
+
+  // ---------- FIX: the date is a firm gold fix, the money segment still empty above (s8 close) ----------
+  if (id === 's8') {
+    const fDate = F('s8_peak');
+    const fCourse = F('s8_course');
+    const LY = 720;
+    const st = k(fDate - sec(0.05), 0.14, EASE.decel);
+    const ink = EASE.inOut(clamp01((frame - (fCourse - sec(0.1))) / sec(0.6)));
+    const lineX = lerp(540, 1080, ink);
     body = (
       <>
-        <defs><clipPath id="inset"><rect x={60} y={110} width={340} height={210} /></clipPath></defs>
-        <g clipPath="url(#inset)"><Chart v={iv} labels={false} cookO={0} /></g>
-        <rect x={60} y={110} width={340} height={210} fill="none" stroke={INK} strokeWidth={2} />
-        <g transform={`translate(540 ${CY}) scale(${s}) translate(-540 ${-CY})`}>
-          <defs>
-            <pattern id="hatch" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-              <line x1={0} y1={0} x2={0} y2={14} stroke={INK} strokeOpacity={0.16} strokeWidth={4} />
-            </pattern>
-          </defs>
-          <rect x={BX0} y={BY0} width={BX1 - BX0} height={BY1 - BY0} fill="url(#hatch)" stroke={INK} strokeOpacity={0.5} strokeWidth={2} />
-          <rect x={SX} y={BY0 + 6} width={SW} height={BY1 - BY0 - 12} fill={PAPER} stroke={INK} strokeWidth={3} strokeDasharray="22 10" />
-          <polyline points={coil.join(' ')} fill="none" stroke={MAG} strokeWidth={5} strokeLinejoin="round" />
-          <circle cx={540} cy={CY} r={22} fill={PAPER} stroke={INK} strokeWidth={2} />
-          {[-1, 1].map((sd) => {
-            const x = sd < 0 ? SX - 8 - (1 - c) * 90 : SX + SW + 8 + (1 - c) * 90;
-            return (
-              <g key={sd} transform={`translate(${x} ${CY}) scale(${sd} 1)`}>
-                <path d="M 0 -200 L -40 -200 L -40 200 L 0 200" fill="none" stroke="#6E4E1C" strokeWidth={22} />
-                <path d="M 0 -200 L -40 -200 L -40 200 L 0 200" fill="none" stroke="url(#brass)" strokeWidth={16} />
-              </g>
-            );
-          })}
-          <g opacity={k(fAim, 0.3)}>
-            <path d={`M ${SX + SW / 2 - 24} ${BY0 - 60} A 24 24 0 0 1 ${SX + SW / 2 + 24} ${BY0 - 60}`} fill="none" stroke={INK} strokeWidth={3} />
-            <line x1={SX + SW / 2 - 32} y1={BY0 - 60} x2={SX + SW / 2 + 32} y2={BY0 - 60} stroke={INK} strokeWidth={3} />
-            <Txt x={SX + SW / 2 + 50} y={BY0 - 48} t="AEA'S AIM" size={40} />
-          </g>
-          <Txt x={BX0} y={BY1 + 64} t="SUBMARINE CABLE MANUFACTURING" size={36} o={k(fCap, 0.3)} />
-          <Txt x={BX0} y={BY1 + 110} t="CAPACITY" size={36} o={k(fCap, 0.3)} />
-          <g transform={`translate(${BX1} ${BY1 + 200}) scale(${lerp(1.3, 1, yrK)}) translate(${-BX1} ${-(BY1 + 200)})`}>
-            <Txt x={BX1} y={BY1 + 200} t="2027" size={120} font={SERIF} anchor="end" o={yrK} weight={400} />
-          </g>
+        <rect x={40} y={340} width={170} height={120} fill={GOLD} stroke={INK} strokeWidth={2} />
+        <rect x={210} y={340} width={760} height={120} fill={PAPER} stroke={PHANTOM} strokeWidth={4} strokeDasharray="34 6 8 6 8 6" />
+        <Txt x={590} y={420} t="$142.3 MILLION" size={52} anchor="middle" fill={GREY} />
+        <rect x={970} y={620} width={150} height={200} fill={PAPER} stroke={INK} strokeWidth={3} strokeDasharray="16 8" />
+        <path d="M 990 760 q 20 -30 40 0 t 40 0 t 40 0" fill="none" stroke={MAG} strokeWidth={5} />
+        <line x1={0} y1={LY} x2={lineX} y2={LY} stroke={INK} strokeWidth={6} />
+        {[120, 330].map((x) => <Arrow key={x} x={x} y={LY} s={1.3} />)}
+        {ink > 0.6 && <Arrow x={760} y={LY} s={1.3} />}
+        <circle cx={540} cy={LY} r={66} fill={GOLD} stroke={INK} strokeWidth={4} />
+        <circle cx={540} cy={LY} r={84} fill="none" stroke={INK} strokeWidth={2} />
+        <circle cx={540} cy={LY} r={9} fill={INK} />
+        <g opacity={st} transform={zoom(lerp(1.4, 1, st), 510, 880)}>
+          <Txt x={510} y={900} t="DECEMBER 22ND" size={90} anchor="middle" weight={700} ls={-2} />
         </g>
       </>
     );
   }
 
-  // ---------- FIX composition: the answers land and the date is a firm gold fix (s8) ----------
-  if (id === 's8') {
-    const fTray = F('s8_tray');
-    const fDate = F('s8_peak');
-    const fEoi = F('s8_eoi');
-    const fRfp = F('s8_rfp');
-    const LY = 640;
-    const drop = (f0: number, i: number) => {
-      const p = EASE.accel(clamp01((frame - f0 + sec(0.3)) / sec(0.3)));
-      return {y: lerp(560, 850 + i * 14, p), o: p > 0.995 ? 0.0 : 1};
-    };
-    const cardA = drop(fTray, 0), cardB = drop(fTray + sec(0.12), 1);
-    const st = k(fDate, 0.14, EASE.decel);
-    const inTray = frame >= fTray;
-    const cv: V = {s: lerp(0.7, 0.74, EASE.inOut(u)), cx: CABLE_MID[0] + 60, cy: CABLE_MID[1], X: 540, Y: 330};
+  // ---------- OPTIONS: the pencil meets the empty segment (s9 insert), then leaders to rows 1 and 2 (s10 medium) ----------
+  if (id === 's9') {
+    const v = zoom(lerp(1.0, 1.05, EASE.inOut(u)), 490, 660);
+    const fPen = F('s9_pen');
+    const reach = EASE.inOut(clamp01((frame - (fPen - sec(0.7))) / sec(0.7)));
+    const tx = lerp(900, 780, reach), ty = lerp(1010, 760, reach);
     body = (
-      <>
-        <defs><clipPath id="fixwin"><rect x={60} y={110} width={960} height={420} /></clipPath></defs>
-        <g clipPath="url(#fixwin)"><Chart v={cv} labels={false} cookO={0} /></g>
-        <rect x={60} y={110} width={960} height={420} fill="none" stroke={INK} strokeWidth={2} />
-        {/* course line with the gold fix */}
-        <line x1={0} y1={LY} x2={W} y2={LY} stroke={INK} strokeWidth={4} />
-        {[120, 330, 960].map((x) => <polygon key={x} points={`${x + 18},${LY} ${x},${LY - 10} ${x},${LY + 10}`} fill={INK} />)}
-        <circle cx={700} cy={LY} r={44} fill={GOLD} stroke={INK} strokeWidth={3} />
-        <circle cx={700} cy={LY} r={7} fill={INK} />
-        <g opacity={st} transform={`translate(700 ${LY + 110}) scale(${lerp(1.4, 1, st)}) translate(-700 ${-(LY + 110)})`}>
-          <Txt x={700} y={LY + 110} t="DECEMBER 22ND" size={56} anchor="middle" weight={700} />
-        </g>
-        {[{c: cardA, t: 'CABLE SUPPLIER', r: -4}, {c: cardB, t: 'INSTALLER', r: 3}].map((x, i) => (
-          <g key={i} transform={`translate(${250 + i * 20} ${x.c.y}) rotate(${x.r})`} opacity={x.c.o}>
-            <rect x={-150} y={-46} width={300} height={92} fill="#FFFDF6" stroke={INK} strokeWidth={1.5} rx={3} />
-            <Txt x={0} y={12} t={x.t} size={28} anchor="middle" />
-          </g>
-        ))}
-        <g>
-          <polygon points="70,880 450,880 414,1040 106,1040" fill="#D9CBA6" stroke={INK} strokeWidth={2.5} />
-          {inTray && <rect x={120} y={850} width={260} height={34} fill="#FFFDF6" stroke={INK} strokeWidth={1.5} transform="rotate(-2 250 867)" />}
-          {inTray && <rect x={140} y={842} width={240} height={30} fill="#FFFDF6" stroke={INK} strokeWidth={1.5} transform="rotate(3 260 857)" />}
-          <polygon points="60,880 460,880 460,896 60,896" fill="#B9A57A" stroke={INK} strokeWidth={2} />
-          <Txt x={260} y={995} t="AEA" size={50} anchor="middle" weight={700} />
-        </g>
-        <Txt x={520} y={880} t="EXPRESSION" size={40} o={k(fEoi, 0.3)} />
-        <Txt x={520} y={928} t="OF INTEREST" size={40} o={k(fEoi, 0.3)} />
-        <Txt x={520} y={1030} t="THEN A LIMITED RFP" size={40} o={k(fRfp, 0.3)} fill="#55595E" />
-      </>
+      <g transform={v}>
+        <rect x={40} y={560} width={160} height={200} fill={GOLD} stroke={INK} strokeWidth={2} />
+        <rect x={200} y={560} width={580} height={200} fill={PAPER} stroke={PHANTOM} strokeWidth={5} strokeDasharray="40 8 10 8 10 8" />
+        <Txt x={490} y={686} t="$142.3 MILLION" size={72} anchor="middle" fill={GREY} />
+      </g>
     );
+    hand = <g transform={v}><Hand x={tx} y={ty} rot={35} tool="pencil" t={t} /></g>;
+  }
+  if (id === 's10') {
+    const v = zoom(lerp(1.0, 1.025, EASE.inOut(u)), 540, 700);
+    const fP1 = F('s10_pen');
+    const fP2 = F('s10_o2');
+    const S0: [number, number] = [900, 450];
+    const r1: [number, number] = [ROW_X + 11 * 33.6 + 24, 744];
+    const r2: [number, number] = [ROW_X + 18 * 33.6 + 24, 884];
+    const p1 = EASE.inOut(clamp01((frame - (fP1 - sec(0.38))) / sec(0.38)));
+    const back = EASE.inOut(clamp01((frame - (fP2 - sec(0.75))) / sec(0.3)));
+    const p2 = EASE.inOut(clamp01((frame - (fP2 - sec(0.38))) / sec(0.38)));
+    let hx: number, hy: number;
+    if (p1 < 1) [hx, hy] = leaderPoint(S0[0], S0[1], r1[0], r1[1], p1, 1010);
+    else if (p2 <= 0) { hx = lerp(r1[0], S0[0], back); hy = lerp(r1[1], S0[1], back); }
+    else [hx, hy] = leaderPoint(S0[0], S0[1], r2[0], r2[1], p2, 1010);
+    const typed = (s: string, f0: number) => s.slice(0, Math.round(s.length * clamp01((frame - f0) / sec(0.3))));
+    body = (
+      <g transform={v}>
+        <rect x={40} y={380} width={150} height={140} fill={GOLD} stroke={INK} strokeWidth={2} />
+        <rect x={190} y={380} width={710} height={140} fill={PAPER} stroke={PHANTOM} strokeWidth={4} strokeDasharray="34 6 8 6 8 6" />
+        <Txt x={545} y={470} t="$142.3 MILLION" size={60} anchor="middle" fill={GREY} />
+        <path d={leaderPath(S0[0], S0[1], r1[0], r1[1], 1010)} fill="none" stroke={GREY} strokeWidth={3} pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - p1} />
+        <path d={leaderPath(S0[0], S0[1], r2[0], r2[1], 1010)} fill="none" stroke={GREY} strokeWidth={3} pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - p2} />
+        <Txt x={ROW_X} y={760} t={typed('STATE MONEY', fP1 - sec(0.1))} size={56} font={MONO} />
+        <Txt x={ROW_X} y={900} t={typed('USDA AND DOE LOANS', fP2 - sec(0.1))} size={56} font={MONO} />
+      </g>
+    );
+    hand = <g transform={v}><Hand x={hx} y={hy} rot={22} tool="pencil" t={t} /></g>;
   }
 
   return (
     <div style={{position: 'absolute', left: 0, top: 0, width: W, height: H, background: PAPER}}>
+      {layer}
       <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{position: 'absolute', left: 0, top: 0}}>
         <defs>
           <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1">
@@ -496,21 +574,19 @@ const V140Film: React.FC<Props> = ({film, shot, frame}) => {
             <stop offset="0.45" stopColor="#C8963F" />
             <stop offset="1" stopColor="#7E5A22" />
           </linearGradient>
-          <radialGradient id="lamp" cx="0.3" cy="0.15" r="0.9">
+          <radialGradient id="v140lamp" cx="0.3" cy="0.15" r="0.9">
             <stop offset="0" stopColor="#FFFFFF" stopOpacity="0.10" />
             <stop offset="1" stopColor="#000000" stopOpacity="0.06" />
           </radialGradient>
         </defs>
         {body}
-        <rect x={0} y={1290} width={W} height={H - 1290} fill={PAPER} />
-        {/* the chart sheet continues below the square window: the whole inlet, drifting under the table lamp */}
-        <defs><clipPath id="low"><rect x={0} y={1310} width={W} height={H - 1310} /></clipPath></defs>
-        <g clipPath="url(#low)">
-          <Chart v={{s: 1.0, cx: 500 + 100 * Math.sin(t * 0.45), cy: 600 + 40 * Math.cos(t * 0.33), X: 540, Y: 1615}} labels={false} cookO={1} />
-        </g>
-        <line x1={0} y1={1310} x2={W} y2={1310} stroke={INK} strokeWidth={2} />
-        <Txt x={80} y={1278} t="alaskaaihq.com" size={22} fill={FIX} weight={400} />
-        <rect x={0} y={0} width={W} height={H} fill="url(#lamp)" />
+        {/* header row and the table below the square window stay bare paper */}
+        <rect x={0} y={0} width={W} height={310} fill={PAPER} />
+        <rect x={0} y={1270} width={W} height={H - 1270} fill={PAPER} />
+        <Txt x={120} y={292} t="ILLUSTRATION" size={48} font={MONO} fill={GREY} weight={500} />
+        <defs><clipPath id="v140table"><rect x={0} y={0} width={W} height={1290} /></clipPath></defs>
+        <g clipPath="url(#v140table)">{hand}</g>
+        <rect x={0} y={0} width={W} height={H} fill="url(#v140lamp)" />
       </svg>
     </div>
   );

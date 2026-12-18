@@ -2,7 +2,9 @@
 <link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-html,body{width:1080px;height:1350px;overflow:hidden;background:#F4EFE3}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#DCCFB2}
+.mo{position:absolute;z-index:3;top:724px;width:24px;text-align:center;font-family:"JetBrains Mono",monospace;font-size:24px;line-height:1;color:#1C2531}
+.sl{left:80px;top:624px;font-family:"JetBrains Mono",monospace;font-size:24px;letter-spacing:.06em}
 canvas#art{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:0}
 .t{position:absolute;z-index:3;color:#1C2531}
 h1{left:80px;top:88px;width:920px;font-family:"Instrument Serif",serif;font-weight:400;font-size:64px;line-height:1.04;letter-spacing:-0.02em}
@@ -20,6 +22,8 @@ h1{left:80px;top:88px;width:920px;font-family:"Instrument Serif",serif;font-weig
 <div class="t body" id="bd">AEA says the cable's own project area has no known exclusion window. So no known season blocks the work. The money is the open question.</div>
 <div class="t call" id="hc">SUSITNA EXCLUSION ZONE, NORTH OF THE PROJECT AREA</div>
 <div class="t legend">DOLLAR SCALE</div>
+<div class="t sl" id="sl">CLOSED, SUSITNA ZONE</div>
+<div id="months"></div>
 <div id="labels"></div>
 <div class="fx" style="left:80px" data-decorative>alaskaaihq.com</div>
 <div class="fx" style="left:0;width:1080px;text-align:center" data-decorative>61&deg;08'N 151&deg;05'W</div>
@@ -44,12 +48,15 @@ window.renderReady = (async () => {
 
   const cv = document.getElementById('art'), cx = cv.getContext('2d');
   cx.setTransform(2, 0, 0, 2, 0, 0);
-  cx.fillStyle = CH.PAL.paper; cx.fillRect(0, 0, 1080, 1350);
+  // CRAFT CYCLE: the deck's dark frame. The sheet lies in lee shade, graded darker toward the foot
+  { const gg = cx.createLinearGradient(0, 0, 0, 1350);
+    gg.addColorStop(0, '#E2D7BD'); gg.addColorStop(0.55, '#D8CAAB'); gg.addColorStop(1, '#CDBD9B');
+    cx.fillStyle = gg; cx.fillRect(0, 0, 1080, 1350); }
   const D = await CH.load(A);
   // viewport D: north, the window a side column of chart
   const WIN = { x: 420, y: 290, w: 580, h: 870 };   // round 2: the window ends on the 80 px margin, x 1000
   const V = CH.view(D.ak, [-150.62, 61.14], 10.5, [725, 760]);
-  const G = CH.paint(cx, V, D.dem, Object.assign({ exag: 2.2 }, WIN));
+  const G = CH.paint(cx, V, D.dem, Object.assign({ exag: 2.2, dark: 0.6, bandSoft: 6 }, WIN));   // CRAFT CYCLE: lee shade, graded depth tints
   cx.save(); cx.beginPath(); cx.rect(WIN.x, WIN.y, WIN.w, WIN.h); cx.clip();
 
   // Mount Susitna in hachures from the DEM: strokes on the faces turned from the key, length by slope
@@ -90,15 +97,45 @@ window.renderReady = (async () => {
   cx.restore();
   CH.neatline(cx, WIN);
   CH.locator(cx, D.dem, { x: 80, y: 1020, w: 150, h: 140 }, V, WIN);
-  // the edge-tease: a paper slip's deckle corner pokes in from the right edge
-  cx.save(); cx.translate(1080, 990); cx.rotate(-0.12);
-  const rs = AK.rng(CH.SEED + 41);
-  const slip = [[-104, -40]]; for (let i = 0; i <= 10; i++) slip.push([-104 + rs() * 3, -40 + i * 9]); slip.push([40, 52], [40, -40]);
-  cx.fillStyle = 'rgba(28,24,18,0.22)'; cx.beginPath(); slip.forEach((p, i) => i ? cx.lineTo(p[0] + 4, p[1] + 5) : cx.moveTo(p[0] + 4, p[1] + 5)); cx.fill();
-  cx.fillStyle = CH.PAL.deep; cx.beginPath(); slip.forEach((p, i) => i ? cx.lineTo(p[0], p[1]) : cx.moveTo(p[0], p[1])); cx.fill();
-  cx.strokeStyle = 'rgba(28,37,49,0.35)'; cx.lineWidth = 0.6; cx.stroke();
-  cx.restore();
+  // the edge-tease (CRAFT CYCLE): slide 05's pasted slip, its deckle corner entering from the right edge,
+  // with the same paper tooth and two-part cast shadow, so the next frame's object is already on the sheet
+  { const TW = 150, TH = 118, ROT = -0.12;
+    const rs = AK.rng(CH.SEED + 41);
+    const deckle = (t) => 3 * (Math.sin(t * 0.08 * 6.283 + 1.3) * 0.5 + Math.sin(t * 0.21 + 4.1) * 0.3 + (rs() - 0.5) * 0.4);
+    const out = [];
+    for (let x = 0; x <= TW; x += 6) out.push([x, deckle(x)]);
+    out.push([TW, TH]);
+    for (let x = TW; x >= 0; x -= 6) out.push([x, TH + deckle(x + 1800)]);
+    for (let y = TH; y >= 0; y -= 6) out.push([deckle(y + 2700), y]);
+    const path = () => { cx.beginPath(); out.forEach((p, k) => k ? cx.lineTo(p[0], p[1]) : cx.moveTo(p[0], p[1])); cx.closePath(); };
+    cx.save(); cx.translate(968, 930); cx.rotate(ROT);
+    cx.save(); cx.translate(6, 8); cx.filter = 'blur(11px)'; cx.fillStyle = 'rgba(40,30,15,0.30)'; path(); cx.fill(); cx.restore();
+    cx.save(); cx.translate(1.5, 2); cx.filter = 'blur(1.5px)'; cx.fillStyle = 'rgba(30,22,10,0.45)'; path(); cx.fill(); cx.restore();
+    cx.fillStyle = CH.PAL.deep; path(); cx.fill();
+    cx.save(); path(); cx.clip();
+    for (let k = 0; k < 900; k++) { cx.fillStyle = rs() < 0.5 ? 'rgba(120,100,70,0.08)' : 'rgba(255,255,255,0.4)'; cx.fillRect(rs() * TW, rs() * TH, 0.8, 0.8); }
+    cx.strokeStyle = 'rgba(28,37,49,0.55)'; cx.lineWidth = 0.8; cx.beginPath(); cx.moveTo(34, 40); cx.lineTo(TW, 40); cx.stroke();
+    cx.restore();
+    cx.strokeStyle = 'rgba(28,37,49,0.28)'; cx.lineWidth = 0.6; path(); cx.stroke();
+    cx.restore(); }
 
+  // the closed season as a year strip (CRAFT CYCLE): twelve month cells, the same magenta hatch from
+  // April 15th to November 15th (C53), filling the text column under the body
+  const YS = { x: 80, y: 660, w: 288, h: 56 }, mx = (m) => YS.x + m / 12 * YS.w;
+  const hA = mx(3 + 14 / 30), hB = mx(10 + 14 / 30);
+  cx.save();
+  cx.fillStyle = 'rgba(28,24,18,0.18)'; cx.fillRect(YS.x + 2, YS.y + 3, YS.w, YS.h);
+  cx.fillStyle = CH.PAL.deep; cx.fillRect(YS.x, YS.y, YS.w, YS.h);
+  cx.save(); cx.beginPath(); cx.rect(hA, YS.y, hB - hA, YS.h); cx.clip();
+  cx.strokeStyle = CH.PAL.magenta; cx.lineWidth = 1.6; cx.globalAlpha = 0.8; cx.beginPath();
+  for (let k = hA - YS.h; k < hB; k += 10) { cx.moveTo(k, YS.y); cx.lineTo(k + YS.h, YS.y + YS.h); } cx.stroke(); cx.restore();
+  cx.strokeStyle = CH.PAL.ink; cx.lineWidth = 0.6;
+  for (let m = 1; m < 12; m++) { cx.beginPath(); cx.moveTo(mx(m), YS.y); cx.lineTo(mx(m), YS.y + 10); cx.moveTo(mx(m), YS.y + YS.h - 10); cx.lineTo(mx(m), YS.y + YS.h); cx.stroke(); }
+  cx.lineWidth = 1.2; [hA, hB].forEach(x => { cx.beginPath(); cx.moveTo(x, YS.y - 6); cx.lineTo(x, YS.y + YS.h + 6); cx.stroke(); });
+  cx.lineWidth = 1.1; cx.strokeRect(YS.x, YS.y, YS.w, YS.h);
+  cx.restore();
+  { const mo = document.getElementById('months');
+    'JFMAMJJASOND'.split('').forEach((ch, m) => { const e = document.createElement('div'); e.className = 'mo'; e.textContent = ch; e.style.left = (mx(m)) + 'px'; mo.append(e); }); }
 
   // labels from the gazetteer
   const lay = document.getElementById('labels');
@@ -131,10 +168,12 @@ window.renderReady = (async () => {
     lift: [0.004, 0.004, 0.008], gain: [1.0, 0.997, 0.99], vignette: 0.07,
     grain: { amount: 0.03, size: 1, seed: CH.SEED + 4 }, dither: true });
   const ds = CH.dollarScale(cx, CH.STD);
-  CH.rose(cx, 230, 820, 60);   // round 2: the deck fixture, composing the text column
+  CH.rose(cx, 230, 884, 56);   // CRAFT CYCLE: under the year strip, composing the text column
 
   window.__akAssert = [
     { what: "the cable, 35 statute miles at 14 px a mile", expect: CH.CABLE_MILES * V.ppm, actual: cab.lengthPx, tol: 4, unit: "px" },
+    { what: "the year strip's hatch opens on April 15th", expect: YS.x + (3 + 14 / 30) * 24, actual: hA, tol: 0.5, unit: "px" },
+    { what: "the year strip's hatch closes on November 15th", expect: YS.x + (10 + 14 / 30) * 24, actual: hB, tol: 0.5, unit: "px" },
     { what: "the restricted hatch's leader lands in the hatch, on water", expect: 1, actual: (md[(((HIT[1] - WIN.y) * 2) * WIN.w * 2 + (HIT[0] - WIN.x) * 2) * 4 + 3] > 230 && G.z[(HIT[1] - G.y) * G.w + (HIT[0] - G.x)] < 0) ? 1 : 0, tol: 0, unit: "flag" }
   ];
   window.__akMotifs = [

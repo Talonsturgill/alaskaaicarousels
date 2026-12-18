@@ -346,3 +346,18 @@
 - Brief: briefs/5-reel-rebuild-velocity-producer-1.md (revoice line 4 only, 1 take of 5 left post / 42 run; rebuild per room1-debate.json; submit plan + animatic; STOP for the judge). Revoice not yet run: the producer runs it.
 - Next runner: brief ONE video-judge (plan score on the new animatic, stills index reel/build/stills/index.json); status may also ask a fact-checker look first. After the score the room releases at cap; a new producer renders and cuts per reel/handoff.md.
 - Phase 9 files (caption.txt, copy.json, slides) untouched. No commit made (Phase 9 runner active in the checkout).
+
+## phase 9 + phase 10 step 1 (runner, 2026-12-18): C111 fact fix, re-assembled, SPAWN scorer
+- C111 (reel/sign5.json): no claim names PQ respondents as cable suppliers. Reworded to "Prequalification answers are due December 22nd" in caption.txt / post_copy, slide 02 body (copy.json + slides/slide-02.html), instagram_caption, editor_notes; document_title now "CIPLink takes prequalification answers with $142.3 million of its match unfunded"; storyboard thesis line. Logged in copy.json slide_copy_corrections (4 rows).
+- caption_check PASS (900 chars, needs --deck-summary from caption_report), slide 02 re-rendered, qa.py 0 fails (WARN), copy_sync PASS, bespoke PASS, assemble vector 5.66 MB 9 slides.
+- run_cost phase 9 and phase 10 marked; gate_status --sync done (FAIL only site_fresh and ship_gate). run_state revision_rounds 1, scoring in_progress. Checkpoint saved.
+- Brief: out/2026-12-17/briefs/10-1-scorer-1.md. Scorer has no Write: main session saves its JSON to out/2026-12-17/score_report.json.
+- Next runner (phase 10 step 2): read score_report.json; below 8.3 or art < 8.5 -> one craft cycle on artwork_weakest_frames (rounds 1 of 5 used), else on to phase 11. reel/ untouched.
+
+## phase 10 step 2 (runner): craft cycle applied, SPAWN re-scorer
+- Score 1: 8.93 ship, art 7.5 < 8.5, so one craft cycle (round 2 of 5; run_state revision_rounds 2). Pre-cycle slides, the 5 renders, score_report and caption_report backed up in out/2026-12-17/craft_before/.
+- One change per frame: 04 dark frame (L* 78.1, darkest of 9; graded tints; deckle slip tease; year strip Apr 15th to Nov 15th, label "CLOSED, SUSITNA ZONE" added to copy.json S4 labels), 08 card ends y 1040, 06 acrylic rule slid 40 px + labels inside x 80 (contact declared [589,548]/[618,584]), 01 legs ~470 px + window from y 560 + note at right, 02 hero scale/calls up 50 px. akchart.js CH.paint gained opt-in `dark`/`bandSoft` (03/05/07/09 re-rendered, unchanged L*). akchart.js NOT committed.
+- Gates: qa 0 fails (8 warns), contact_probe all read, copy_sync PASS (64), bespoke PASS (drawn 59%, warn), caption_check PASS 900, word_ban 0, assemble vector 5.77 MB 9, plan_drift PASS, storyboard 6 "(craft)" rows, gate_status synced: FAIL only site_fresh and ship_gate CRAFT FLOOR (needs the re-score).
+- No pixel re-review: review-room AT CAP 11.4 percent.
+- Brief: briefs/10-2-scorer-1.md; main session saves the JSON to out/2026-12-17/score_report_2.json.
+- Next runner (phase 10 step 2, finish): if art_after >= 7.5 make score_report_2 the score_report.json (keep old as craft_before/score_report.json) and add "craft_cycle": {"frames": [4,8,6,1,2], "art_before": 7.5, "art_after": y}; else restore craft_before/slides + renders, re-render, re-assemble, keep score 1 and record craft_cycle with art_after y. Then gate_status --sync, ship_gate, mark scoring done, checkpoint, phase 11.

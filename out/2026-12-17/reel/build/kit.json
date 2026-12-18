@@ -104,6 +104,16 @@
       "text": ".",
       "fill": "#000"
      }
+    },
+    {
+     "id": "k_s11",
+     "type": "chip",
+     "x": -400,
+     "y": -400,
+     "args": {
+      "text": ".",
+      "fill": "#000"
+     }
     }
    ],
    "events": [
@@ -112,7 +122,8 @@
      "act": "show",
      "at": {
       "line": "l1",
-      "word": "needs"
+      "word": "needs",
+      "occurrence": 1
      }
     },
     {
@@ -120,7 +131,8 @@
      "act": "show",
      "at": {
       "line": "l1",
-      "word": "link"
+      "word": "link",
+      "occurrence": 1
      }
     },
     {
@@ -128,7 +140,8 @@
      "act": "show",
      "at": {
       "line": "l2",
-      "word": "governor's"
+      "word": "governor's",
+      "occurrence": 1
      }
     },
     {
@@ -136,7 +149,8 @@
      "act": "show",
      "at": {
       "line": "l2",
-      "word": "none"
+      "word": "none",
+      "occurrence": 1
      }
     },
     {
@@ -144,7 +158,8 @@
      "act": "show",
      "at": {
       "line": "l3",
-      "word": "wait"
+      "word": "wait",
+      "occurrence": 1
      }
     },
     {
@@ -152,7 +167,8 @@
      "act": "show",
      "at": {
       "line": "l3",
-      "word": "lock"
+      "word": "lock",
+      "occurrence": 1
      }
     },
     {
@@ -160,7 +176,8 @@
      "act": "show",
      "at": {
       "line": "l4",
-      "word": "installers"
+      "word": "turn",
+      "occurrence": 1
      }
     },
     {
@@ -168,7 +185,8 @@
      "act": "show",
      "at": {
       "line": "l4",
-      "word": "December"
+      "word": "December",
+      "occurrence": 1
      }
     },
     {
@@ -176,7 +194,8 @@
      "act": "show",
      "at": {
       "line": "l5",
-      "word": "options"
+      "word": "options",
+      "occurrence": 1
      }
     },
     {
@@ -184,7 +203,17 @@
      "act": "show",
      "at": {
       "line": "l5",
-      "word": "own"
+      "word": "state",
+      "occurrence": 1
+     }
+    },
+    {
+     "prop": "k_s11",
+     "act": "show",
+     "at": {
+      "line": "l5",
+      "word": "state",
+      "occurrence": 2
      }
     }
    ]
@@ -230,10 +259,14 @@
   "s10": {
    "scene": "film",
    "component": "V140Film"
+  },
+  "s11": {
+   "scene": "film",
+   "component": "V140Film"
   }
  },
  "captions": true,
- "tag": "ILLUSTRATION",
+ "tag": "",
  "grade": {
   "warmth": 0.02,
   "vignette": 0.18,

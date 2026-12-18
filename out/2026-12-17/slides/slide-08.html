@@ -12,7 +12,7 @@ h1{left:80px;top:80px;width:920px;font-family:"Instrument Serif",serif;font-weig
 .sp{left:128px;width:660px;font-family:"Bricolage Grotesque",sans-serif;font-size:24px;line-height:1.4}
 .fx{position:absolute;z-index:3;top:1278px;font-family:"JetBrains Mono",monospace;font-size:18px;color:#8B8577;letter-spacing:.04em}
 </style></head>
-<body data-contacts='[{"what":"the cartouche card on the chart","shadow":[[527,1146,26,10]],"ground":[[527,1184,26,10]]}]' data-ink='[{"hex":"#FFC72C","means":"on paper and certain, the secured money: row 4 marker and the secured segment, and the Polaris","state":"present"}]'
+<body data-contacts='[{"what":"the cartouche card on the chart","shadow":[[527,1042,26,10]],"ground":[[527,1096,26,10]]}]' data-ink='[{"hex":"#FFC72C","means":"on paper and certain, the secured money: row 4 marker and the secured segment, and the Polaris","state":"present"}]'
  data-scale='[{"what":"the hero dollar scale on the card, $413 million over 871 px, set on the text measure of the card","axis":"x","unit":"million dollars","from":[104,0],"to":[975,413],"band":[687,699],"marks":[{"at":104,"means":"$0, the start of the budget"},{"at":539.5,"means":"$206.5 million, the end of the DOE GRIP award (C47)"},{"at":674.9,"means":"$270.7 million, the end of the $64.2 million secured, where the $142.3 million to be found begins (C48, C49)"},{"at":975,"means":"$413 million, the whole budget (C46)"}]}]'>
 <canvas id="art" width="2160" height="2700"></canvas>
 <h1 class="t" id="hl">Keep this. CIPLink's money and plan, per AEA.</h1>
@@ -64,7 +64,7 @@ window.renderReady = (async () => {
   cx.restore();
 
   // the cartouche card, with a two-part contact shadow on the chart
-  const C = { x: 56, y: 206, w: 968, h: 940 };
+  const C = { x: 56, y: 206, w: 968, h: 834 };   // CRAFT CYCLE: the card ends under the last spec line, the chart runs below it
   // round 2: the graded seam (a 14 px multiply falloff on the chart round the card), then ambient and tight shadows cast to the south-east
   cx.save(); cx.filter = 'blur(10px)'; cx.fillStyle = 'rgba(28,37,49,0.16)'; cx.fillRect(C.x - 6, C.y - 6, C.w + 12, C.h + 12); cx.restore();
   cx.save(); cx.filter = 'blur(16px)'; cx.fillStyle = 'rgba(28,37,49,0.22)'; cx.fillRect(C.x + 6, C.y + 10, C.w, C.h); cx.restore();
@@ -129,9 +129,10 @@ window.renderReady = (async () => {
   cx.fillStyle = CH.PAL.gold; cx.fillRect(86, r4.offsetTop + 8, 16, 16);
   cx.strokeStyle = CH.PAL.ink; cx.lineWidth = 1.2; cx.strokeRect(86, r4.offsetTop + 8, 16, 16);
   const ds = CH.dollarScale(cx, { x0: 104, x1: 975, y: 640, h: 44 }, { phantomFill: CH.PAL.deep });   // round 2: on the card's text measure
-  CH.rose(cx, 900, 1062, 34);
+  CH.rose(cx, 120, 1150, 34);   // CRAFT CYCLE: the rose sits on the exposed chart
 
   window.__akAssert = [
+    { what: "the card ends under the last spec line", expect: 1, actual: (C.y + C.h > document.getElementById('p4').offsetTop + document.getElementById('p4').offsetHeight + 16 && C.y + C.h < 1060) ? 1 : 0, tol: 0, unit: "flag" },
     { what: "48 fibres in the section, one dot each", expect: 48, points: fib, unit: "fibres" },
     { what: "the hero scale's secured segment ends at $270.7 million", expect: 674.9, actual: ds.xSec, tol: 0.5, unit: "px" },
     { what: "the hero scale's federal segment, $206.5 million", expect: 435.5, actual: ds.xFed - ds.x0, tol: 0.5, unit: "px" }

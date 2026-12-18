@@ -1,0 +1,214 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#F4EFE3}
+canvas#art{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:0}
+.t{position:absolute;z-index:3;color:#1C2531}
+h1{left:80px;top:92px;width:920px;font-family:"Instrument Serif",serif;font-weight:400;font-size:150px;line-height:0.96;letter-spacing:-0.02em}
+.sub{left:80px;top:430px;width:900px;font-family:"Bricolage Grotesque",sans-serif;font-weight:450;font-stretch:100%;font-size:40px;line-height:1.25}
+.note{font-family:"JetBrains Mono",monospace;font-size:24px;letter-spacing:.04em;text-shadow:0 0 3px #FBF9F3,0 0 3px #FBF9F3,0 0 6px #FBF9F3}
+.legend{left:776px;top:1216px;font-family:"JetBrains Mono",monospace;font-size:24px;letter-spacing:.1em;color:#1C2531}
+.topo{position:absolute;z-index:3;font-family:"Bricolage Grotesque",sans-serif;font-weight:600;font-stretch:75%;font-size:24px;letter-spacing:.08em;color:#1C2531;white-space:nowrap;text-shadow:0 0 3px #F3E8C6,0 0 3px #F3E8C6,0 0 6px #F3E8C6}
+.water{position:absolute;z-index:3;font-family:"Instrument Serif",serif;font-style:italic;font-size:34px;letter-spacing:.06em;color:#1C2531;white-space:nowrap;text-shadow:0 0 3px #FBF9F3,0 0 6px #FBF9F3}
+.fx{position:absolute;z-index:3;top:1278px;font-family:"JetBrains Mono",monospace;font-size:18px;color:#8B8577;letter-spacing:.04em}
+</style></head>
+<body data-contacts='[{"what":"the left divider point on $0","shadow":[[112,1214,26,10]],"ground":[[112,1219,26,10]]},{"what":"the right divider point on the end of the secured money","shadow":[[663,1214,26,10]],"ground":[[691,1214,26,10]]}]' data-ink='[{"hex":"#FFC72C","means":"on paper and certain, the secured money and the Polaris","state":"present"},{"hex":"#A81F7D","means":"the schematic cable and chart symbols","state":"present"}]'
+ data-scale='[{"what":"the dollar scale, $413 million over 840 px","axis":"x","unit":"million dollars","from":[120,0],"to":[960,413],"band":[1203,1211],"marks":[{"at":120,"means":"$0, the start of the budget"},{"at":540,"means":"$206.5 million, the end of the DOE GRIP award (C47)"},{"at":670.6,"means":"$270.7 million, the end of the $64.2 million secured, where the $142.3 million to be found begins (C48, C49)"},{"at":960,"means":"$413 million, the whole budget (C46)"}]}]'>
+<canvas id="art" width="2160" height="2700"></canvas>
+<h1 class="t" id="hl">$142.3 million<br>unfunded.</h1>
+<div class="t sub" id="sub">The December 15th capital list<br>carries no CIPLink line.</div>
+<div class="t note" style="right:80px;top:1046px">SCHEMATIC ROUTE, NOT AS SURVEYED</div>
+<div class="t legend">DOLLAR SCALE</div>
+<div id="labels"></div>
+<div class="fx" style="left:80px" data-decorative>alaskaaihq.com</div>
+<div class="fx" style="left:0;width:1080px;text-align:center" data-decorative>61&deg;08'N 151&deg;05'W</div>
+<div class="fx" style="right:80px" data-decorative>01 / 09</div>
+<script src="@@ASSETS@@/js/d3.v7.min.js"></script>
+<script src="@@ASSETS@@/js/akgeo.js"></script>
+<script src="@@ASSETS@@/js/akscribe.js"></script>
+<script src="@@ASSETS@@/js/akpost.js"></script>
+<script src="@@ASSETS@@/js/aktype.js"></script>
+<script src="@@ASSETS@@/js/akchart.js"></script>
+<script type="module">
+window.renderReady = (async () => {
+  const A = '@@ASSETS@@';
+  if (document.readyState !== 'complete') await new Promise(r => window.addEventListener('load', r, { once: true }));
+  await new Promise(r => setTimeout(r, 0));
+  await document.fonts.ready;
+  AK.fitText(document.getElementById('hl'), { min: 120, max: 156, maxLines: 2, authored: true });
+  AK.fitText(document.getElementById('sub'), { min: 34, max: 40, maxLines: 2, authored: true });
+
+  const cv = document.getElementById('art'), cx = cv.getContext('2d');
+  cx.setTransform(2, 0, 0, 2, 0, 0);
+  const D = await CH.load(A);
+  // viewport A: the upper crossing at 13 px a statute mile
+  const WIN = { x: 0, y: 600, w: 1080, h: 560 };
+  const V = CH.view(D.ak, [-151.2, 60.9], 13, [540, 880]);
+  cx.fillStyle = CH.PAL.paper; cx.fillRect(0, 0, 1080, 1350);
+  const G = CH.paint(cx, V, D.dem, WIN);
+  cx.save(); cx.beginPath(); cx.rect(WIN.x, WIN.y, WIN.w, WIN.h); cx.clip();
+  CH.iso(cx, G, [-20, -10], { color: CH.PAL.ink, width: 0.5, alpha: 0.28, dash: [5, 3] });
+  CH.iso(cx, G, d3.range(100, 1400, 100), { color: CH.PAL.contour, width: 0.6, index: 500 });
+  CH.iso(cx, G, [0.5], { color: CH.PAL.ink, width: 1.15 });
+  const cab = CH.cable(V);
+  CH.drawCable(cx, cab);
+  // the edge-tease: a feathered flood arrow, cut by the right edge
+  CH.arrow(cx, 1066, 790, -0.95, 72, { flood: true, width: 1.7 });
+  cx.restore();
+  // the neatline: top and bottom rules only, the chart bleeds left and right
+  cx.save(); cx.strokeStyle = CH.PAL.ink; cx.lineWidth = 1.4;
+  [WIN.y, WIN.y + WIN.h].forEach(y => { cx.beginPath(); cx.moveTo(0, y); cx.lineTo(1080, y); cx.stroke(); });
+  cx.lineWidth = 0.6; [WIN.y - 6, WIN.y + WIN.h + 6].forEach(y => { cx.beginPath(); cx.moveTo(0, y); cx.lineTo(1080, y); cx.stroke(); });
+  cx.restore();
+  CH.locator(cx, D.dem, { x: 24, y: 620, w: 100, h: 98 }, V, WIN);
+
+  // labels, from the gazetteer through this projection
+  const lay = document.getElementById('labels');
+  const pts = [
+    CH.label(lay, V, D.gaz, 'Beluga', 'BELUGA', -112, -34),
+    CH.label(lay, V, D.gaz, 'Tyonek', 'TYONEK', -108, 4)
+  ];   // round 2: NIKISKI dropped, no landfall town is printed (route honesty)
+  pts.forEach(p => CH.dot(cx, p.xy));
+  const ci = V.proj([-150.99, 60.985]);
+  CH.label(lay, V, D.gaz, 'Cook Inlet', 'Cook Inlet', 0, 0, 'water', { at: ci });
+
+  // the film grade on the printed sheet (light register: no filmic curve)
+  AKPOST.grade(cx, { w: 1080, h: 1350, exposure: 0, filmic: false, saturation: 1.0, contrast: 1.02,
+    lift: [0.004, 0.004, 0.006], gain: [1.0, 0.998, 0.992], vignette: 0.06,
+    grain: { amount: 0.03, size: 1, seed: CH.SEED + 1 }, dither: true });
+
+  // gold after the grade: the dollar scale and the Polaris
+  const ds = CH.dollarScale(cx, CH.STD);
+  CH.rose(cx, 862, 690, 50);
+
+  // ---- the brass dividers, rendered: points on $0 and on the end of the secured money
+  const TIP_A = [ds.x0, ds.tickBot], TIP_B = [ds.xSec, ds.tickBot];
+  let tipsDrawn = null;
+  const THREE = await import(A + '/js/three.module.min.js');
+  const AKT = (await import(A + '/js/akthree.js')).init(THREE);
+  if (AKT.webglOK()) {
+    const gl = document.createElement('canvas'); gl.width = 2160; gl.height = 2700;
+    const renderer = new THREE.WebGLRenderer({ canvas: gl, antialias: true, alpha: true, preserveDrawingBuffer: true });
+    renderer.setPixelRatio(2); renderer.setSize(1080, 1350, false);
+    renderer.setClearColor(0x000000, 0);
+    renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(28, 1080 / 1350, 0.1, 200);
+    const R = { renderer, scene, camera, w: 1080, h: 1350 };
+    // a chart-room environment: warm paper walls, a north window softbox
+    const env = new THREE.Scene();
+    env.add(new THREE.Mesh(new THREE.BoxGeometry(24, 14, 24), new THREE.MeshBasicMaterial({ color: 0x8f8778, side: THREE.BackSide })));
+    const win = new THREE.Mesh(new THREE.PlaneGeometry(9, 6), new THREE.MeshBasicMaterial({ color: 0xffffff }));
+    win.material.color.multiplyScalar(5.5); win.position.set(-6, 6, -6); win.lookAt(0, 0, 0); env.add(win);
+    const desk = new THREE.Mesh(new THREE.PlaneGeometry(24, 24), new THREE.MeshBasicMaterial({ color: 0xf4efe3 }));
+    desk.material.color.multiplyScalar(1.3); desk.rotation.x = -Math.PI / 2; desk.position.y = -6.9; env.add(desk);
+    const pm = new THREE.PMREMGenerator(renderer);
+    scene.environment = pm.fromScene(env, 0.03).texture; scene.environmentIntensity = 0.95; pm.dispose();
+    // the instrument: knurled handle, hinge head, two tapered brass legs, steel points
+    const brass = new THREE.MeshPhysicalMaterial({ color: 0xB08D57, metalness: 1, roughness: 0.32, clearcoat: 0.2 });
+    const steel = new THREE.MeshPhysicalMaterial({ color: 0xC9CDD2, metalness: 1, roughness: 0.22 });
+    const L = 6.0, a = 4.5, h = Math.sqrt(L * L - a * a);
+    const div = new THREE.Group();
+    const head = AKT.lathe([[0, -0.2], [0.5, -0.2], [0.56, -0.14], [0.56, 0.12], [0.5, 0.2], [0, 0.2]], brass, { segments: 72 });
+    head.rotation.x = Math.PI / 2; head.position.set(0, h, 0); div.add(head);
+    const boss = AKT.lathe([[0, 0], [0.3, 0], [0.3, 0.05], [0.26, 0.12], [0.16, 0.19], [0, 0.22]], brass, { segments: 48 });
+    boss.rotation.x = Math.PI / 2; boss.position.set(0, h, 0.2); div.add(boss);
+    const knurl = AKT.lathe([[0, 0], [0.2, 0], [0.2, 0.06], [0.17, 0.1], [0.17, 0.3], [0.2, 0.34], [0.12, 0.4], [0, 0.4]], brass, { segments: 48 });
+    knurl.position.set(0, h + 0.2, 0); div.add(knurl);
+    [-1, 1].forEach(sd => {
+      const leg = new THREE.Group();
+      const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.25, 0.11, L - 1.25, 12), brass);
+      shaft.position.y = -0.35 - (L - 1.25) / 2; leg.add(shaft);
+      const collar = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.13, 0.18, 24), brass);
+      collar.position.y = -(L - 0.83); leg.add(collar);
+      const point = new THREE.Mesh(new THREE.ConeGeometry(0.1, 0.9, 24), steel);
+      point.rotation.x = Math.PI; point.position.y = -(L - 0.45); leg.add(point);
+      leg.position.set(0, h, 0);
+      leg.rotation.z = sd * Math.atan2(a, h);
+      div.add(leg);
+    });
+    div.rotation.y = 0.18;
+    div.traverse(m => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
+    scene.add(div);
+    const catcher = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), new THREE.ShadowMaterial({ opacity: 0.24 }));
+    catcher.rotation.x = -Math.PI / 2; catcher.receiveShadow = true; scene.add(catcher);
+    // key from the upper left of the frame (az 315, el 50), soft sky fill
+    const key = new THREE.DirectionalLight(0xfff4e2, 3.0);
+    key.position.set(-3.2, 13.5, -3.2); key.castShadow = true;
+    key.shadow.mapSize.set(4096, 4096); key.shadow.radius = 7; key.shadow.blurSamples = 16; key.shadow.bias = -0.0003; key.shadow.normalBias = 0.02;
+    Object.assign(key.shadow.camera, { left: -9, right: 9, top: 9, bottom: -9, near: 0.5, far: 40 });
+    scene.add(key);
+    scene.add(new THREE.HemisphereLight(0xf6f1e6, 0x9c8e74, 0.9));
+    // world tips, then a camera solved so the tips span the funded scale at 1:1
+    div.updateMatrixWorld(true);
+    const tipW = sd => new THREE.Vector3(sd * a, 0, 0).applyMatrix4(div.matrixWorld);
+    const tA = tipW(-1), tB = tipW(1);
+    const look = new THREE.Vector3(0, 1.4, 0), dir = new THREE.Vector3(0.05, 0.80, 0.60).normalize();
+    let dist = 20;
+    const want = Math.hypot(TIP_B[0] - TIP_A[0], TIP_B[1] - TIP_A[1]);
+    for (let i = 0; i < 6; i++) {
+      camera.position.copy(look).addScaledVector(dir, dist); camera.lookAt(look);
+      const pa = AKT.projectPoint(R, tA.x, tA.y, tA.z), pb = AKT.projectPoint(R, tB.x, tB.y, tB.z);
+      dist *= Math.hypot(pb.x - pa.x, pb.y - pa.y) / want;
+    }
+    camera.position.copy(look).addScaledVector(dir, dist); camera.lookAt(look);
+    const snap = await AKT.snapshot(R);
+    const pa = AKT.projectPoint(R, tA.x, tA.y, tA.z), pb = AKT.projectPoint(R, tB.x, tB.y, tB.z);
+    // the residual similarity that puts the projected tips on the scale exactly
+    const vx = pb.x - pa.x, vy = pb.y - pa.y, wx = TIP_B[0] - TIP_A[0], wy = TIP_B[1] - TIP_A[1];
+    const sc = Math.hypot(wx, wy) / Math.hypot(vx, vy), rot = Math.atan2(wy, wx) - Math.atan2(vy, vx);
+    const c = sc * Math.cos(rot), s = sc * Math.sin(rot);
+    const tx = TIP_A[0] - (c * pa.x - s * pa.y), ty = TIP_A[1] - (s * pa.x + c * pa.y);
+    // a lit pool on the paper under each point, then the render over it
+    [TIP_A, TIP_B].forEach(p => {
+      cx.save();
+      cx.beginPath(); cx.rect(0, 0, 1080, 1350); cx.rect(ds.x0 - 1, ds.y - 1, ds.x1 - ds.x0 + 2, ds.h + 2); cx.clip('evenodd');
+      cx.translate(p[0] + 10, p[1] + 4); cx.scale(1, 0.5);
+      const g = cx.createRadialGradient(0, 0, 0, 0, 0, 70);
+      g.addColorStop(0, 'rgba(255,252,242,0.55)'); g.addColorStop(1, 'rgba(255,252,242,0)');
+      cx.fillStyle = g; cx.beginPath(); cx.arc(0, 0, 70, 0, Math.PI * 2); cx.fill(); cx.restore();
+    });
+    // the render on its own layer, its cast feathered out before the fixtures
+    const lay2 = document.createElement('canvas'); lay2.width = 2160; lay2.height = 2700;
+    const lx = lay2.getContext('2d');
+    lx.setTransform(2 * c, 2 * s, -2 * s, 2 * c, 2 * tx, 2 * ty);
+    lx.drawImage(gl, 0, 0, 1080, 1350);
+    lx.setTransform(2, 0, 0, 2, 0, 0);
+    lx.globalCompositeOperation = 'destination-out';
+    const fade = lx.createLinearGradient(0, 1222, 0, 1262);
+    fade.addColorStop(0, 'rgba(0,0,0,0)'); fade.addColorStop(1, 'rgba(0,0,0,1)');
+    lx.fillStyle = fade; lx.fillRect(0, 1222, 1080, 128);
+    cx.save(); cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(lay2, 0, 0); cx.restore();
+    // the tight contact at each point, cast toward the lower right
+    [TIP_A, TIP_B].forEach(p => {
+      cx.save(); cx.translate(p[0] + 5, p[1] + 2); cx.scale(1, 0.55);
+      const g = cx.createRadialGradient(0, 0, 0, 0, 0, 13);
+      g.addColorStop(0, 'rgba(28,24,18,0.72)'); g.addColorStop(0.5, 'rgba(28,24,18,0.30)'); g.addColorStop(1, 'rgba(28,24,18,0)');
+      cx.fillStyle = g; cx.beginPath(); cx.arc(0, 0, 13, 0, Math.PI * 2); cx.fill(); cx.restore();
+    });
+    tipsDrawn = [[c * pa.x - s * pa.y + tx, s * pa.x + c * pa.y + ty], [c * pb.x - s * pb.y + tx, s * pb.x + c * pb.y + ty]];
+    window.__dividers = { snap, scale: sc, rot };
+  } else {
+    // designed Canvas fallback: the dividers drawn flat in drafting voice
+    const hx = (TIP_A[0] + TIP_B[0]) / 2, hy = TIP_A[1] - 190;
+    cx.save(); cx.strokeStyle = '#8a6a3a'; cx.lineWidth = 9; cx.lineCap = 'round';
+    [TIP_A, TIP_B].forEach(p => { cx.beginPath(); cx.moveTo(hx, hy); cx.lineTo(p[0], p[1]); cx.stroke(); });
+    cx.fillStyle = '#b08d57'; cx.beginPath(); cx.arc(hx, hy, 16, 0, Math.PI * 2); cx.fill(); cx.restore();
+    tipsDrawn = [TIP_A, TIP_B];
+  }
+
+  window.__akAssert = [
+    { what: "the cable, 35 statute miles at 13 px a mile", expect: CH.CABLE_MILES * V.ppm, actual: cab.lengthPx, tol: 3, unit: "px" },
+    { what: "the dollar scale's secured end, $270.7 million of $413 million", expect: 670.58, actual: ds.xSec, tol: 0.5, unit: "px" },
+    { what: "the left divider point on $0", expect: TIP_A[0], actual: tipsDrawn[0][0], tol: 4, unit: "px", at: [TIP_A[0], TIP_A[1] - 6], r: 14 },
+    { what: "the right divider point on the end of the secured money", expect: TIP_B[0], actual: tipsDrawn[1][0], tol: 4, unit: "px", at: [TIP_B[0], TIP_B[1] - 6], r: 14 }
+  ];
+  window.__akMotifs = [
+    { what: "the whole schematic cable, one uniform magenta", rect: [Math.min(...cab.xy.map(p => p[0])) - 4, Math.min(...cab.xy.map(p => p[1])) - 4, Math.max(...cab.xy.map(p => p[0])) - Math.min(...cab.xy.map(p => p[0])) + 8, Math.max(...cab.xy.map(p => p[1])) - Math.min(...cab.xy.map(p => p[1])) + 8] },
+    { what: "the phantom $142.3 million on the dollar scale", rect: [ds.xSec, ds.y, ds.x1 - ds.xSec, ds.h] }
+  ];
+  return true;
+})();
+</script></body></html>

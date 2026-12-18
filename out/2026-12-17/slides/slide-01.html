@@ -18,7 +18,7 @@ h1{left:80px;top:92px;width:920px;font-family:"Instrument Serif",serif;font-weig
 <canvas id="art" width="2160" height="2700"></canvas>
 <h1 class="t" id="hl">$142.3 million<br>unfunded.</h1>
 <div class="t sub" id="sub">The December 15th capital list<br>carries no CIPLink line.</div>
-<div class="t note" style="right:80px;top:1046px">SCHEMATIC ROUTE, NOT AS SURVEYED</div>
+<div class="t note" style="right:80px;top:1074px;text-align:right">SCHEMATIC ROUTE,<br>NOT AS SURVEYED</div>
 <div class="t legend">DOLLAR SCALE</div>
 <div id="labels"></div>
 <div class="fx" style="left:80px" data-decorative>alaskaaihq.com</div>
@@ -43,7 +43,7 @@ window.renderReady = (async () => {
   cx.setTransform(2, 0, 0, 2, 0, 0);
   const D = await CH.load(A);
   // viewport A: the upper crossing at 13 px a statute mile
-  const WIN = { x: 0, y: 600, w: 1080, h: 560 };
+  const WIN = { x: 0, y: 560, w: 1080, h: 600 };   // CRAFT CYCLE: the chart claims the dead band under the sub
   const V = CH.view(D.ak, [-151.2, 60.9], 13, [540, 880]);
   cx.fillStyle = CH.PAL.paper; cx.fillRect(0, 0, 1080, 1350);
   const G = CH.paint(cx, V, D.dem, WIN);
@@ -61,7 +61,7 @@ window.renderReady = (async () => {
   [WIN.y, WIN.y + WIN.h].forEach(y => { cx.beginPath(); cx.moveTo(0, y); cx.lineTo(1080, y); cx.stroke(); });
   cx.lineWidth = 0.6; [WIN.y - 6, WIN.y + WIN.h + 6].forEach(y => { cx.beginPath(); cx.moveTo(0, y); cx.lineTo(1080, y); cx.stroke(); });
   cx.restore();
-  CH.locator(cx, D.dem, { x: 24, y: 620, w: 100, h: 98 }, V, WIN);
+  CH.locator(cx, D.dem, { x: 24, y: 580, w: 100, h: 98 }, V, WIN);
 
   // labels, from the gazetteer through this projection
   const lay = document.getElementById('labels');
@@ -109,7 +109,7 @@ window.renderReady = (async () => {
     // the instrument: knurled handle, hinge head, two tapered brass legs, steel points
     const brass = new THREE.MeshPhysicalMaterial({ color: 0xB08D57, metalness: 1, roughness: 0.32, clearcoat: 0.2 });
     const steel = new THREE.MeshPhysicalMaterial({ color: 0xC9CDD2, metalness: 1, roughness: 0.22 });
-    const L = 6.0, a = 4.5, h = Math.sqrt(L * L - a * a);
+    const L = 6.0, a = 2.85, h = Math.sqrt(L * L - a * a);   // CRAFT CYCLE: a narrower opening, so on the same tip span the legs run ~520 px and the hinge rises into the chart
     const div = new THREE.Group();
     const head = AKT.lathe([[0, -0.2], [0.5, -0.2], [0.56, -0.14], [0.56, 0.12], [0.5, 0.2], [0, 0.2]], brass, { segments: 72 });
     head.rotation.x = Math.PI / 2; head.position.set(0, h, 0); div.add(head);

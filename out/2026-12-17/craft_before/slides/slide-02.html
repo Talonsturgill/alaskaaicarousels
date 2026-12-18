@@ -1,0 +1,135 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#F4EFE3}
+canvas#art{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:0}
+.t{position:absolute;z-index:3;color:#1C2531}
+h1{left:80px;top:88px;width:920px;font-family:"Instrument Serif",serif;font-weight:400;font-size:76px;line-height:1.02;letter-spacing:-0.02em}
+.body{left:80px;top:236px;width:920px;font-family:"Bricolage Grotesque",sans-serif;font-weight:400;font-stretch:100%;font-size:34px;line-height:1.34}
+.call{font-family:"JetBrains Mono",monospace;font-size:24px;letter-spacing:.02em;white-space:nowrap}
+.cs{position:absolute;z-index:3;width:300px;font-family:"JetBrains Mono",monospace;font-size:24px;letter-spacing:.02em;color:#1C2531;line-height:1.2;text-shadow:0 0 3px #F3E8C6,0 0 3px #F3E8C6,0 0 6px #F3E8C6}
+.note{font-family:"JetBrains Mono",monospace;font-size:24px;letter-spacing:.04em;text-shadow:0 0 3px #FBF9F3,0 0 3px #FBF9F3,0 0 6px #FBF9F3}
+.topo{position:absolute;z-index:3;font-family:"Bricolage Grotesque",sans-serif;font-weight:600;font-stretch:75%;font-size:24px;letter-spacing:.08em;color:#1C2531;white-space:nowrap;text-shadow:0 0 3px #F3E8C6,0 0 3px #F3E8C6,0 0 6px #F3E8C6}
+.water{position:absolute;z-index:3;font-family:"Instrument Serif",serif;font-style:italic;font-size:32px;letter-spacing:.06em;color:#1C2531;white-space:nowrap;text-shadow:0 0 3px #FBF9F3,0 0 6px #FBF9F3}
+.fx{position:absolute;z-index:3;top:1278px;font-family:"JetBrains Mono",monospace;font-size:18px;color:#8B8577;letter-spacing:.04em}
+</style></head>
+<body data-ink='[{"hex":"#FFC72C","means":"on paper and certain, the secured money","state":"present"},{"hex":"#A81F7D","means":"the schematic cable and chart symbols","state":"present"}]'
+ data-scale='[{"what":"the hero dollar scale, $413 million over 920 px","axis":"x","unit":"million dollars","from":[80,0],"to":[1000,413],"band":[647,659],"marks":[{"at":80,"means":"$0, the start of the budget"},{"at":540,"means":"$206.5 million, the end of the DOE GRIP award (C47)"},{"at":683.04,"means":"$270.7 million, the end of the $64.2 million secured, where the $142.3 million to be found begins (C48, C49)"},{"at":1000,"means":"$413 million, the whole budget (C46)"}]}]'>
+<canvas id="art" width="2160" height="2700"></canvas>
+<h1 class="t" id="hl">CIPLink's budget is about $413 million.</h1>
+<div class="t body" id="bd">A $206.5 million DOE grant needs an equal match. AEA has secured $64.2 million of it through state appropriations and AEA bonds. The other $142.3 million is still to be found. Prequalification answers are due December 22nd.</div>
+<div class="t call" id="c1" style="left:80px;top:548px">$206.5 MILLION DOE GRIP AWARD</div>
+<div class="t call" id="c2" style="left:548px;top:548px">$64.2 MILLION SECURED</div>
+<div class="t call" id="c3" style="right:80px;top:686px">$142.3 MILLION TO BE FOUND</div>
+<div class="t note" style="left:80px;top:1180px">SCHEMATIC ROUTE, NOT AS SURVEYED</div>
+<div id="labels"></div>
+<div class="fx" style="left:80px" data-decorative>alaskaaihq.com</div>
+<div class="fx" style="left:0;width:1080px;text-align:center" data-decorative>61&deg;08'N 151&deg;05'W</div>
+<div class="fx" style="right:80px" data-decorative>02 / 09</div>
+<script src="@@ASSETS@@/js/d3.v7.min.js"></script>
+<script src="@@ASSETS@@/js/akgeo.js"></script>
+<script src="@@ASSETS@@/js/akscribe.js"></script>
+<script src="@@ASSETS@@/js/akpost.js"></script>
+<script src="@@ASSETS@@/js/aktype.js"></script>
+<script src="@@ASSETS@@/js/akchart.js"></script>
+<script>
+window.renderReady = (async () => {
+  const A = '@@ASSETS@@';
+  if (document.readyState !== 'complete') await new Promise(r => window.addEventListener('load', r, { once: true }));
+  await new Promise(r => setTimeout(r, 0));
+  await document.fonts.ready;
+  AK.fitText(document.getElementById('hl'), { min: 64, max: 80, maxLines: 1 });
+  AK.fitText(document.getElementById('bd'), { min: 30, max: 34, maxLines: 6 });
+
+  const cv = document.getElementById('art'), cx = cv.getContext('2d');
+  cx.setTransform(2, 0, 0, 2, 0, 0);
+  cx.fillStyle = CH.PAL.paper; cx.fillRect(0, 0, 1080, 1350);
+  const D = await CH.load(A);
+  // viewport B, pulled back so both converter-station towns sit in the window
+  const WIN = { x: 0, y: 760, w: 1080, h: 400 };
+  const V = CH.fit(D.ak, CH.view(D.ak, [-151.15, 60.815], 8, [540, 960]), D.dem, WIN);   // round 2: slid east until the DEM fills the window
+  // aerial lightening of the far relief: 12 percent toward paper by distance from the window centre
+  const haze = (x, y) => 0.12 * Math.min(1, Math.hypot((x - 540) / 540, (y - 960) / 200) / 1.2);
+  const G = CH.paint(cx, V, D.dem, Object.assign({ haze }, WIN));
+  cx.save(); cx.beginPath(); cx.rect(WIN.x, WIN.y, WIN.w, WIN.h); cx.clip();
+  CH.iso(cx, G, [-40, -20, -10], { color: CH.PAL.ink, width: 0.45, alpha: 0.26, dash: [4, 3] });
+  CH.iso(cx, G, d3.range(100, 2600, 100), { color: CH.PAL.contour, width: 0.55, index: 500, alpha: 0.75 });
+  CH.iso(cx, G, [0.5], { color: CH.PAL.ink, width: 1.05 });
+  const cab = CH.cable(V);
+  CH.drawCable(cx, cab, { wave: 16, amp: 2.6, width: 2.3 });
+  // the edge-tease: a larger flood arrow, cut by the right edge
+  CH.arrow(cx, 1062, 872, -0.6, 96, { flood: true, width: 2 });
+  cx.restore();
+  cx.save(); cx.strokeStyle = CH.PAL.ink; cx.lineWidth = 1.4;
+  [WIN.y, WIN.y + WIN.h].forEach(y => { cx.beginPath(); cx.moveTo(0, y); cx.lineTo(1080, y); cx.stroke(); });
+  cx.lineWidth = 0.6; [WIN.y - 6, WIN.y + WIN.h + 6].forEach(y => { cx.beginPath(); cx.moveTo(0, y); cx.lineTo(1080, y); cx.stroke(); });
+  cx.restore();
+  CH.locator(cx, D.dem, { x: 956, y: 1046, w: 100, h: 98 }, V, WIN);
+
+  // converter stations: magenta outline squares at the two towns they sit near, leaders to their calls
+  const lay = document.getElementById('labels');
+  const stB = AKGeo.place(V.proj, D.gaz, 'Beluga', 'CONVERTER STATION NEAR BELUGA');
+  const stS = AKGeo.place(V.proj, D.gaz, 'Soldotna', 'CONVERTER STATION NEAR SOLDOTNA');
+  // round 2: NIKISKI dropped (no landfall town is printed); Tyonek left off, it would sit under the Beluga call
+  const ken = CH.label(lay, V, D.gaz, 'Kenai', 'KENAI', -78, -14);
+  [ken].forEach(p => CH.dot(cx, p.xy, { r: 2.8 }));
+  const ci = V.proj([-150.88, 60.97]);
+  CH.label(lay, V, D.gaz, 'Cook Inlet', 'Cook Inlet', 0, 0, 'water', { at: ci });
+  const callB = document.createElement('div'); callB.className = 'cs'; callB.textContent = 'CONVERTER STATION NEAR BELUGA';
+  const callS = document.createElement('div'); callS.className = 'cs'; callS.textContent = 'CONVERTER STATION NEAR SOLDOTNA';
+  lay.append(callB, callS);
+  callB.style.textAlign = 'right'; callB.style.left = (stB[0] - 60 - 300) + 'px'; callB.style.top = (stB[1] + 4) + 'px';
+  callS.style.left = (stS[0] + 60) + 'px'; callS.style.top = (stS[1] - 92) + 'px';
+  const bB = callB.getBoundingClientRect(), bS = callS.getBoundingClientRect();
+  const legB = [[bB.right + 6, bB.top + 15], [stB[0] - 22, bB.top + 15], [stB[0] - 7, stB[1] + 3]];
+  const legS = [[bS.left - 6, bS.bottom - 15], [stS[0] + 30, bS.bottom - 15], [stS[0] + 7, stS[1] - 3]];
+  cx.save(); cx.strokeStyle = CH.PAL.ink; cx.lineWidth = 1.1;
+  [legB, legS].forEach(l => { cx.beginPath(); l.forEach((p, i) => i ? cx.lineTo(p[0], p[1]) : cx.moveTo(p[0], p[1])); cx.stroke(); });
+  cx.restore();
+  // round 2: the Kenai end of the cable ties to the Soldotna station by a dashed land line
+  { const e = cab.xy[cab.xy.length - 1];
+    cx.save(); cx.strokeStyle = CH.PAL.ink; cx.globalAlpha = 0.8; cx.lineWidth = 1; cx.setLineDash([4, 4]);
+    cx.beginPath(); cx.moveTo(e[0], e[1]); cx.lineTo(stS[0], stS[1] - 8); cx.stroke(); cx.restore(); }
+  [stB, stS].forEach(p => {
+    cx.save(); cx.fillStyle = CH.PAL.deep; cx.fillRect(p[0] - 7, p[1] - 7, 14, 14);
+    cx.strokeStyle = CH.PAL.magenta; cx.lineWidth = 2; cx.strokeRect(p[0] - 7, p[1] - 7, 14, 14);
+    cx.fillStyle = CH.PAL.magenta; cx.fillRect(p[0] - 2, p[1] - 2, 4, 4); cx.restore();
+  });
+  window.__akLeaders = [
+    { target: "the converter station symbol near Beluga", at: stB, to: legB[legB.length - 1], from: legB[0], label: "CONVERTER STATION NEAR BELUGA" },
+    { target: "the converter station symbol near Soldotna", at: stS, to: legS[legS.length - 1], from: legS[0], label: "CONVERTER STATION NEAR SOLDOTNA" }
+  ];
+
+  AKPOST.grade(cx, { w: 1080, h: 1350, exposure: 0, filmic: false, saturation: 1.0, contrast: 1.02,
+    lift: [0.004, 0.004, 0.006], gain: [1.0, 0.998, 0.992], vignette: 0.05,
+    grain: { amount: 0.03, size: 1, seed: CH.SEED + 2 }, dither: true });
+
+  // the hero dollar scale, cased shadow 1 px under it, then dimension calls on each segment
+  cx.save(); cx.fillStyle = 'rgba(28,37,49,0.16)'; cx.fillRect(CH.HERO.x0 + 1.5, CH.HERO.y + 2, CH.HERO.x1 - CH.HERO.x0, CH.HERO.h); cx.restore();
+  const ds = CH.dollarScale(cx, CH.HERO);
+  function dim(x0, x1, y, ext0, ext1) {
+    cx.save(); cx.strokeStyle = CH.PAL.ink; cx.fillStyle = CH.PAL.ink; cx.lineWidth = 0.8;
+    [x0, x1].forEach(x => { cx.beginPath(); cx.moveTo(x, ext0); cx.lineTo(x, ext1); cx.stroke(); });
+    cx.beginPath(); cx.moveTo(x0 + 2, y); cx.lineTo(x1 - 2, y); cx.stroke();
+    [[x0, 1], [x1, -1]].forEach(([x, d]) => { cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x + d * 12, y - 4); cx.lineTo(x + d * 12, y + 4); cx.closePath(); cx.fill(); });
+    cx.restore();
+  }
+  dim(ds.x0, ds.xFed, 586, 580, 598);
+  dim(ds.xFed, ds.xSec, 586, 580, 598);
+  dim(ds.xSec, ds.x1, 676, 664, 682);
+
+  window.__akAssert = [
+    { what: "the cable, 35 statute miles at 8 px a mile", expect: CH.CABLE_MILES * V.ppm, actual: cab.lengthPx, tol: 3, unit: "px" },
+    { what: "the federal segment, $206.5 million of $413 million on 920 px", expect: 460, actual: ds.xFed - ds.x0, tol: 0.5, unit: "px" },
+    { what: "the secured segment, $64.2 million", expect: 143.0, actual: ds.xSec - ds.xFed, tol: 0.5, unit: "px" },
+    { what: "the phantom segment, $142.3 million", expect: 317.0, actual: ds.x1 - ds.xSec, tol: 0.5, unit: "px" }
+  ];
+  const xs = cab.xy.map(p => p[0]), ys = cab.xy.map(p => p[1]);
+  window.__akMotifs = [
+    { what: "the whole schematic cable", rect: [Math.min(...xs) - 4, Math.min(...ys) - 4, Math.max(...xs) - Math.min(...xs) + 8, Math.max(...ys) - Math.min(...ys) + 8] },
+    { what: "the phantom $142.3 million on the hero scale", rect: [ds.xSec, ds.y, ds.x1 - ds.xSec, ds.h] }
+  ];
+  return true;
+})();
+</script></body></html>

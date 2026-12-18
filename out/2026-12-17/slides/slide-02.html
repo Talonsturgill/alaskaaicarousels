@@ -15,13 +15,13 @@ h1{left:80px;top:88px;width:920px;font-family:"Instrument Serif",serif;font-weig
 .fx{position:absolute;z-index:3;top:1278px;font-family:"JetBrains Mono",monospace;font-size:18px;color:#8B8577;letter-spacing:.04em}
 </style></head>
 <body data-ink='[{"hex":"#FFC72C","means":"on paper and certain, the secured money","state":"present"},{"hex":"#A81F7D","means":"the schematic cable and chart symbols","state":"present"}]'
- data-scale='[{"what":"the hero dollar scale, $413 million over 920 px","axis":"x","unit":"million dollars","from":[80,0],"to":[1000,413],"band":[647,659],"marks":[{"at":80,"means":"$0, the start of the budget"},{"at":540,"means":"$206.5 million, the end of the DOE GRIP award (C47)"},{"at":683.04,"means":"$270.7 million, the end of the $64.2 million secured, where the $142.3 million to be found begins (C48, C49)"},{"at":1000,"means":"$413 million, the whole budget (C46)"}]}]'>
+ data-scale='[{"what":"the hero dollar scale, $413 million over 920 px","axis":"x","unit":"million dollars","from":[80,0],"to":[1000,413],"band":[597,609],"marks":[{"at":80,"means":"$0, the start of the budget"},{"at":540,"means":"$206.5 million, the end of the DOE GRIP award (C47)"},{"at":683.04,"means":"$270.7 million, the end of the $64.2 million secured, where the $142.3 million to be found begins (C48, C49)"},{"at":1000,"means":"$413 million, the whole budget (C46)"}]}]'>
 <canvas id="art" width="2160" height="2700"></canvas>
 <h1 class="t" id="hl">CIPLink's budget is about $413 million.</h1>
 <div class="t body" id="bd">A $206.5 million DOE grant needs an equal match. AEA has secured $64.2 million of it through state appropriations and AEA bonds. The other $142.3 million is still to be found. Prequalification answers are due December 22nd.</div>
-<div class="t call" id="c1" style="left:80px;top:548px">$206.5 MILLION DOE GRIP AWARD</div>
-<div class="t call" id="c2" style="left:548px;top:548px">$64.2 MILLION SECURED</div>
-<div class="t call" id="c3" style="right:80px;top:686px">$142.3 MILLION TO BE FOUND</div>
+<div class="t call" id="c1" style="left:80px;top:498px">$206.5 MILLION DOE GRIP AWARD</div>
+<div class="t call" id="c2" style="left:548px;top:498px">$64.2 MILLION SECURED</div>
+<div class="t call" id="c3" style="right:80px;top:636px">$142.3 MILLION TO BE FOUND</div>
 <div class="t note" style="left:80px;top:1180px">SCHEMATIC ROUTE, NOT AS SURVEYED</div>
 <div id="labels"></div>
 <div class="fx" style="left:80px" data-decorative>alaskaaihq.com</div>
@@ -47,10 +47,10 @@ window.renderReady = (async () => {
   cx.fillStyle = CH.PAL.paper; cx.fillRect(0, 0, 1080, 1350);
   const D = await CH.load(A);
   // viewport B, pulled back so both converter-station towns sit in the window
-  const WIN = { x: 0, y: 760, w: 1080, h: 400 };
+  const WIN = { x: 0, y: 710, w: 1080, h: 450 };   // CRAFT CYCLE: the chart window extends up 50 px into the closed band
   const V = CH.fit(D.ak, CH.view(D.ak, [-151.15, 60.815], 8, [540, 960]), D.dem, WIN);   // round 2: slid east until the DEM fills the window
   // aerial lightening of the far relief: 12 percent toward paper by distance from the window centre
-  const haze = (x, y) => 0.12 * Math.min(1, Math.hypot((x - 540) / 540, (y - 960) / 200) / 1.2);
+  const haze = (x, y) => 0.12 * Math.min(1, Math.hypot((x - 540) / 540, (y - 935) / 225) / 1.2);
   const G = CH.paint(cx, V, D.dem, Object.assign({ haze }, WIN));
   cx.save(); cx.beginPath(); cx.rect(WIN.x, WIN.y, WIN.w, WIN.h); cx.clip();
   CH.iso(cx, G, [-40, -20, -10], { color: CH.PAL.ink, width: 0.45, alpha: 0.26, dash: [4, 3] });
@@ -105,9 +105,10 @@ window.renderReady = (async () => {
     lift: [0.004, 0.004, 0.006], gain: [1.0, 0.998, 0.992], vignette: 0.05,
     grain: { amount: 0.03, size: 1, seed: CH.SEED + 2 }, dither: true });
 
+  const HERO = Object.assign({}, CH.HERO, { y: CH.HERO.y - 50 });   // CRAFT CYCLE: the hero scale and its calls up 50 px
   // the hero dollar scale, cased shadow 1 px under it, then dimension calls on each segment
-  cx.save(); cx.fillStyle = 'rgba(28,37,49,0.16)'; cx.fillRect(CH.HERO.x0 + 1.5, CH.HERO.y + 2, CH.HERO.x1 - CH.HERO.x0, CH.HERO.h); cx.restore();
-  const ds = CH.dollarScale(cx, CH.HERO);
+  cx.save(); cx.fillStyle = 'rgba(28,37,49,0.16)'; cx.fillRect(HERO.x0 + 1.5, HERO.y + 2, HERO.x1 - HERO.x0, HERO.h); cx.restore();
+  const ds = CH.dollarScale(cx, HERO);
   function dim(x0, x1, y, ext0, ext1) {
     cx.save(); cx.strokeStyle = CH.PAL.ink; cx.fillStyle = CH.PAL.ink; cx.lineWidth = 0.8;
     [x0, x1].forEach(x => { cx.beginPath(); cx.moveTo(x, ext0); cx.lineTo(x, ext1); cx.stroke(); });
@@ -115,9 +116,9 @@ window.renderReady = (async () => {
     [[x0, 1], [x1, -1]].forEach(([x, d]) => { cx.beginPath(); cx.moveTo(x, y); cx.lineTo(x + d * 12, y - 4); cx.lineTo(x + d * 12, y + 4); cx.closePath(); cx.fill(); });
     cx.restore();
   }
-  dim(ds.x0, ds.xFed, 586, 580, 598);
-  dim(ds.xFed, ds.xSec, 586, 580, 598);
-  dim(ds.xSec, ds.x1, 676, 664, 682);
+  dim(ds.x0, ds.xFed, 536, 530, 548);
+  dim(ds.xFed, ds.xSec, 536, 530, 548);
+  dim(ds.xSec, ds.x1, 626, 614, 632);
 
   window.__akAssert = [
     { what: "the cable, 35 statute miles at 8 px a mile", expect: CH.CABLE_MILES * V.ppm, actual: cab.lengthPx, tol: 3, unit: "px" },
