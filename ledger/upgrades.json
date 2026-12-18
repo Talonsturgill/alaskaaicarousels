@@ -4209,7 +4209,8 @@
     "scripts/director_room.py"
    ],
    "verification": "director_room.py --self-test passed with the new A1 check; the same check against HEAD's playbook row finds no '-16 LUFS' (the reconstruction fails). tests/test_owner_rules.py 37 tests OK with DIRECTOR_ROOM_REVIEW_CHECK=0 (without it the same 3 round-cap tests fail before and after this change, because review_now reads this run's own transcripts at 11 percent). No engine file touched, so render.py and qa.py are unaffected.",
-   "rollback": "git revert the upgrade(2026-12-17) commit"
+   "rollback": "git revert 05835e920 (upgrade(2026-12-17))",
+   "commit": "05835e920"
   },
   {
    "run_date": "2026-12-17",
@@ -4222,7 +4223,8 @@
     "scripts/director_room.py"
    ],
    "verification": "director_room.py --self-test passed; HEAD's video-judge.md does not contain `hook_concrete_noun`, so the check fails on the old file. scripts/model_guard.py exit 0 (no model setting moved).",
-   "rollback": "git revert the upgrade(2026-12-17) commit"
+   "rollback": "git revert 05835e920 (upgrade(2026-12-17))",
+   "commit": "05835e920"
   }
  ],
  "scan_log": [
