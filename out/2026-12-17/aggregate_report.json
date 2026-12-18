@@ -1,0 +1,70 @@
+{
+  "run_dir": "out/2026-12-17",
+  "render_report": "out/2026-12-17/render/render_report.json",
+  "aggregates_file": "out/2026-12-17/aggregates.json",
+  "detected": 6,
+  "declared": 0,
+  "detections": [
+    {
+      "slide": 3,
+      "kind": "span",
+      "fragment": "3 to 6",
+      "at": 19,
+      "text": "The tide here runs 3 to 6 knots.",
+      "from_n": 3,
+      "to_n": 6
+    },
+    {
+      "slide": 3,
+      "kind": "span",
+      "fragment": "3 TO 6",
+      "at": 0,
+      "text": "3 TO 6 KN",
+      "from_n": 3,
+      "to_n": 6
+    },
+    {
+      "slide": 5,
+      "kind": "count",
+      "fragment": "two AEA lines",
+      "at": 51,
+      "text": "December 15th. The governor's capital list carries two AEA lines.",
+      "n": 2,
+      "subject": "aea lines"
+    },
+    {
+      "slide": 7,
+      "kind": "span",
+      "fragment": "3 to 6",
+      "at": 41,
+      "text": "35 miles of cable under a tide that runs 3 to 6 knots.",
+      "from_n": 3,
+      "to_n": 6
+    },
+    {
+      "slide": 7,
+      "kind": "count",
+      "fragment": "35 miles",
+      "at": 0,
+      "text": "35 miles of cable under a tide that runs 3 to 6 knots.",
+      "n": 35,
+      "subject": "miles"
+    },
+    {
+      "slide": 8,
+      "kind": "count",
+      "fragment": "Three procurement packages",
+      "at": 0,
+      "text": "Three procurement packages, converter design proposals due January 28th, 2027",
+      "n": 3,
+      "subject": "procurement packages"
+    }
+  ],
+  "not_rederived": [],
+  "subsets": [],
+  "fails": [
+    "DECLARATION: 6 aggregate assertion(s) are printed on the slides but out/2026-12-17/aggregates.json does not exist. Every number a slide derives from claims has to be declared and re-derivable."
+  ],
+  "warns": [],
+  "verdict": "FAIL"
+}

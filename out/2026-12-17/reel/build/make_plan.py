@@ -117,7 +117,7 @@ shot(1, "s4", 10.7, "medium", "medium", "pull back", "Pulling back so the empty 
 # ---- line 3 ----
 shot(2, "s5", 12.45, "medium close", "close", "track right", "Travelling with the pencil as it plots past the empty segment",
      "Shows the authority acting: it keeps plotting procurement while the money segment stays empty",
-     "The dollar scale's empty dashed segment in the upper margin; a brass parallel rule and a pencil tagged AEA set down and draw an inked course line forward, under and past the empty segment",
+     "The dollar scale's empty dashed segment in the upper margin; a brass parallel rule and a pencil tagged AEA set down and draw an inked course line forward, under and past the empty segment, above a window of the chart with the whole cable",
      "That the thing moving ahead is procurement, drawn as a course, while the empty segment stays unfilled",
      "the authority's pencil", "draws the course line past the empty segment", "wait",
      chars=[char(2, "wait", "draws the procurement course forward with its pencil", key="s5_pen")],
@@ -127,7 +127,7 @@ shot(2, "s5", 12.45, "medium close", "close", "track right", "Travelling with th
      trans="J cut under the authority", caption="it won't wait for the full sum")
 shot(2, "s6", 15.55, "close", "insert", "creep", "Creeping toward the slot as the clamp closes on it",
      "Makes the aim concrete: a reserved slot of cable plant time, clamped in pencil as a plan",
-     "A production calendar band in mono type; a coil of magenta submarine cable sits in a dashed reserved slot, and brass clamps close round it",
+     "A chart inset with the whole cable in the corner; below it a hatched band of cable plant time where a coil of magenta submarine cable sits in a dashed reserved slot, and brass clamps close round it",
      "What the slot is, submarine cable manufacturing capacity, and that it is marked as an aim with a dead reckoning circle, not a firm fix",
      "brass clamps", "close round the reserved slot", "lock",
      chars=[char(2, "lock", "clamps the reserved slot with brass clamps", key="s6_clamp")],
@@ -148,7 +148,7 @@ shot(3, "s7", 19.50, "medium wide", "medium", "push in", "Pushing toward the cab
      carry="The cards travel on into the tray beside the gold fix", trans="J cut under cable", caption="cable suppliers and installers")
 shot(3, "s8", 21.2, "close", "close", "hold", "Still frame so the tray, the fix and its notes are the only motion",
      "Lands the answers in the authority's tray and fixes the deadline as a firm gold fix on the course",
-     "The answer cards drop into a tray marked AEA beside a gold chart fix cased in ink on the course line; the date stamps beside the fix, then two short notes in mono type",
+     "Under a window of the chart with the whole cable, the answer cards drop into a tray marked AEA beside a gold chart fix cased in ink on the course line; the date stamps under the fix, then two short notes in mono type",
      "That this step is an expression of interest, and that a limited request for proposals follows for those who qualify",
      "gold fix", "stamps the date onto the course", "22nd",
      labels=[lab("tray", "turn in their answers", "AEA", ev("s8_tray", 3, "answers")),
