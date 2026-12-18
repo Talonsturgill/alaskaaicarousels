@@ -5,7 +5,7 @@
  "date_note": "Fired 2026-12-18 06:03 UTC; run_guard UTC date 2026-12-18 CLEAR, Anchorage date 2026-12-17 CLEAR, so the run date is 2026-12-17 (the Anchorage date).",
  "phases": {
   "wake": "done",
-  "craft_refresh": "pending",
+  "craft_refresh": "done",
   "research": "pending",
   "claims": "pending",
   "docket": "pending",
@@ -26,6 +26,9 @@
  "artifacts": {
   "wake": [
    "out/2026-12-17/plan.md"
+  ],
+  "craft_refresh": [
+   "no FIELD_NOTES entry: 4 searches, nothing new (LinkedIn vendor benchmarks March 2026 already noted Dec 15th; riso warm-ground craft already in notes)"
   ]
  }
 }
