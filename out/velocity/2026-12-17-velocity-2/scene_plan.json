@@ -173,9 +173,7 @@
      "accent_word_s": 10.928,
      "claim_ids": [
       "C01",
-      "C02",
-      "C14",
-      "C04"
+      "C02"
      ],
      "shots": [
       {
@@ -280,11 +278,11 @@
        "scene": "film",
        "framing": "insert",
        "purpose": "Shows the decisions she is checking were crowded into the old administration's final two weeks",
-       "what_the_viewer_sees": "A strip of fourteen calendar tiles headed THE LAST 14 DAYS, red flags dropping onto most of them",
-       "what_it_adds_beyond_the_words": "When the decisions were made, the last 14 days of the Dunleavy administration, per KTUU",
+       "what_the_viewer_sees": "A strip of calendar tiles headed DUNLEAVY'S FINAL DAYS, red flags dropping onto most of them",
+       "what_it_adds_beyond_the_words": "When the decisions were made, the final days of the Dunleavy administration, per KTUU",
        "action": {
         "who": "red flags",
-        "verb": "drop onto the last fourteen days",
+        "verb": "drop onto the administration's final days",
         "peak_s": 11.982,
         "peak_word": "decisions"
        },
@@ -293,7 +291,7 @@
         {
          "id": "strip",
          "carries_words": "how decisions were made",
-         "text_on_screen": "DUNLEAVY'S LAST 14 DAYS"
+         "text_on_screen": "DUNLEAVY'S FINAL DAYS"
         }
        ],
        "camera": {

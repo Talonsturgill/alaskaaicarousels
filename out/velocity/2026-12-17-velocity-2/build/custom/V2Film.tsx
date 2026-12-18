@@ -257,8 +257,8 @@ const V2Film: React.FC<Props> = ({film, shot, frame}) => {
     body = wrap(c, (
       <g>
         <Table tone={TABLE2} />
-        <Label x={540} y={420} text="DUNLEAVY'S LAST 14 DAYS" size={58} fill={PAPER} anchor="middle" />
-        <text x={540} y={480} textAnchor="middle" fontFamily={MONO} fontSize={34} fill={PAPER} opacity={0.7}>AS KTUU COUNTS IT</text>
+        <Label x={540} y={420} text="DUNLEAVY'S FINAL DAYS" size={58} fill={PAPER} anchor="middle" />
+        <text x={540} y={480} textAnchor="middle" fontFamily={MONO} fontSize={34} fill={PAPER} opacity={0.7}>AS KTUU REPORTS IT</text>
         {Array.from({length: 14}).map((_, i) => {
           const col = i % 7, row = Math.floor(i / 7);
           const x = 95 + col * 130, y = 560 + row * 220;
@@ -412,8 +412,8 @@ const V2Film: React.FC<Props> = ({film, shot, frame}) => {
           <g transform={`translate(${mx} ${my}) scale(${mw / 1000})`}>
             <path d={AK_GEO_PATH} fill="#2d4a5e" stroke="#8fb3c4" strokeWidth={2.4} />
           </g>
-          <circle cx={ax} cy={ay} r={9} fill={PAPER} />
-          <text x={ax + 18} y={ay + 52} fontFamily={SANS} fontWeight={700} fontSize={48} fill={PAPER}>ANCHORAGE</text>
+          <circle cx={ax} cy={ay} r={9} fill={PAPER} opacity={clamp01((z - 0.7) * 4)} />
+          <text opacity={clamp01((z - 0.7) * 4)} x={ax + 18} y={ay + 52} fontFamily={SANS} fontWeight={700} fontSize={48} fill={PAPER}>ANCHORAGE</text>
         </g>
         <g transform={`translate(${gx} ${gy}) scale(${gs})`} opacity={1}>
           {Array.from({length: 30}).map((_, i) => {
@@ -426,11 +426,11 @@ const V2Film: React.FC<Props> = ({film, shot, frame}) => {
           })}
           <rect x={-3 * cell} y={-2.5 * cell} width={6 * cell} height={5 * cell} fill="none" stroke={PAPER} strokeWidth={4} />
         </g>
-        <g opacity={k(fM, 0.25) * (1 - clamp01((z - 0.3) * 3))}>
+        <g opacity={k(fM, 0.25) * (1 - clamp01(z * 5))}>
           <Label x={540} y={1010} text="30 SQUARE MILES" size={72} fill={GOLD} anchor="middle" />
           <text x={540} y={1080} textAnchor="middle" fontFamily={MONO} fontSize={36} fill={PAPER} opacity={0.8}>EACH SQUARE ONE MILE ON A SIDE</text>
         </g>
-        <g opacity={mapO}>
+        <g opacity={clamp01((z - 0.6) * 3)}>
           <text x={540} y={1090} textAnchor="middle" fontFamily={MONO} fontSize={36} fill={PAPER} opacity={0.75}>SCALE ONLY, NOT THE PARCEL'S SHAPE</text>
         </g>
         {frame >= fH - 2 ? (

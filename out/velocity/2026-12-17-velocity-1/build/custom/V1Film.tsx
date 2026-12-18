@@ -1,8 +1,9 @@
 import React from 'react';
-import {FPS, H, W, resolveAt} from '../core';
+import {FPS, H, W} from '../core';
 import type {Cam, FilmData, NShot} from '../core';
 import type {RScene} from '../World';
 import {AK_GEO_PATH, akHeight, akProject} from '../../lib/akgeo';
+import {V1T} from './V1Times';
 
 // 2026-12-17-velocity-1: Alaska's governor on data center rules, as the Juneau Independent reported.
 // Every fact on screen is in claims.json (C04 C05 C07 C09 C10 C12). Juneau is plotted from the
@@ -250,9 +251,46 @@ const Credit: React.FC = () => (
   </g>
 );
 
+// The press seen from behind: a TV camera on a tripod and reporters holding up recorders.
+const Press: React.FC<{f: number}> = ({f}) => {
+  const ppl = [
+    {x: 150, c: '#2b2f3a', h: '#3b2b22'},
+    {x: 420, c: '#3a3346', h: '#1f1a17'},
+    {x: 700, c: '#283a3a', h: '#6b4a33'},
+    {x: 950, c: '#342a2a', h: '#2a211c'},
+  ];
+  return (
+    <g>
+      {ppl.map((p, i) => {
+        const bob = Math.sin(f / 11 + i * 1.7) * 6;
+        return (
+          <g key={i} transform={`translate(${p.x} ${1330 + bob})`}>
+            <path d="M-150 260 Q-150 40 -60 20 L60 20 Q150 40 150 260 Z" fill={p.c} />
+            <ellipse cx={0} cy={-40} rx={66} ry={74} fill={p.h} />
+            {i % 2 === 1 && (
+              <g transform={`translate(${i === 1 ? 90 : -90} -120) rotate(${i === 1 ? 14 : -14})`}>
+                <rect x={-14} y={0} width={28} height={140} rx={12} fill={p.c} />
+                <rect x={-22} y={-70} width={44} height={76} rx={10} fill="#11151c" />
+                <circle cx={0} cy={-50} r={7} fill={RED} opacity={0.6 + 0.4 * Math.sin(f / 4)} />
+              </g>
+            )}
+          </g>
+        );
+      })}
+      <g transform="translate(560 1230)">
+        <rect x={-110} y={-70} width={190} height={120} rx={14} fill="#1a1f29" />
+        <rect x={80} y={-50} width={70} height={80} rx={10} fill="#11151c" />
+        <circle cx={150} cy={-10} r={30} fill="#2d3646" />
+        <line x1={-20} y1={50} x2={-90} y2={400} stroke="#1a1f29" strokeWidth={14} />
+        <line x1={-20} y1={50} x2={50} y2={400} stroke="#1a1f29" strokeWidth={14} />
+      </g>
+    </g>
+  );
+};
+
 // --------------------------------------------------------------- the podium (s1, s2, s10, s13)
-const Podium: React.FC<{f: number; mic: number; gov: {l: Arm; r: Arm; head: number}; pageLift?: number; bubbles?: number; jan?: number; zoom?: number; cx?: number; cy?: number}> = ({
-  f, mic, gov, pageLift = 0, bubbles = 0, jan = 0, zoom = 1, cx = 540, cy = 760,
+const Podium: React.FC<{f: number; mic: number; gov: {l: Arm; r: Arm; head: number}; pageLift?: number; bubbles?: number; jan?: number; zoom?: number; cx?: number; cy?: number; press?: boolean}> = ({
+  f, mic, gov, pageLift = 0, bubbles = 0, jan = 0, zoom = 1, cx = 540, cy = 760, press = false,
 }) => {
   const b = outCubic(bubbles);
   return (
@@ -272,6 +310,7 @@ const Podium: React.FC<{f: number; mic: number; gov: {l: Arm; r: Arm; head: numb
           <Bubble x={lerp(W + 160, 680, b)} y={lerp(380, 540, b)} k={c01(bubbles * 2)} color={ORANGE} flip s={lerp(1, 0.55, b)} />
         </>
       )}
+      {press && <Press f={f} />}
       {jan > 0 && (
         <g transform={`translate(860 360) rotate(${lerp(-90, 0, outBack(jan))})`} opacity={c01(jan * 3)}>
           <rect x={-110} y={-20} width={220} height={230} rx={14} fill={PAPER} />
@@ -328,7 +367,7 @@ const AkMap: React.FC<{draw?: number; fill?: number; grid?: number; frameK?: num
           <path d={AK_GEO_PATH} transform={`translate(${MAPX} ${MAPY}) scale(${sc})`} />
         </clipPath>
       </defs>
-      <path d={AK_GEO_PATH} transform={`translate(${MAPX} ${MAPY}) scale(${sc})`} fill="#2f4668" opacity={fill} />
+      <path d={AK_GEO_PATH} transform={`translate(${MAPX} ${MAPY}) scale(${sc})`} fill="#3d5a82" opacity={fill} />
       <path d={AK_GEO_PATH} transform={`translate(${MAPX} ${MAPY}) scale(${sc})`} fill="none" stroke={SNOW} strokeWidth={2.2 / sc}
         pathLength={1} strokeDasharray={`${draw} 1`} />
       <g clipPath="url(#v1ak)">{gl}</g>
@@ -363,12 +402,11 @@ const AkMap: React.FC<{draw?: number; fill?: number; grid?: number; frameK?: num
 // --------------------------------------------------------------- the component
 const V1Film: React.FC<Props> = ({film, shot, frame}) => {
   const f = frame;
+  // word starts from the room's locked (whisper) timing, the same times the plan was validated on
   const at = (line: string, word: string, off = 0) => {
-    try {
-      return resolveAt({line, word, offset_s: off} as any, film.timing);
-    } catch (e) {
-      return shot.from;
-    }
+    const k = `${line}|${word.toLowerCase().replace(/[^a-z0-9']/g, '')}`;
+    const v = V1T[k];
+    return v && v.length ? (v[0] + off) * FPS : shot.from;
   };
   const after = (fr: number, s: number) => c01((f - fr) / (s * FPS));
   const ramp = (fr: number, s: number) => outCubic(after(fr, s));
@@ -379,7 +417,7 @@ const V1Film: React.FC<Props> = ({film, shot, frame}) => {
 
   if (id === 's1') {
     const mic = after(at('l1', '15th', 0.08) - 10, 0.33);
-    body = <Podium f={f} mic={lerp(0.55, 1, mic)} gov={{l: [10, 12], r: [-10, -12], head: lerp(-6, 0, local)}} zoom={lerp(1, 1.04, local)} />;
+    body = <Podium f={f} mic={lerp(0.55, 1, mic)} gov={{l: [10, 12], r: [-10, -12], head: lerp(-6, 0, local)}} zoom={lerp(1, 1.04, local)} press />;
     body = (
       <>
         {body}
@@ -390,16 +428,16 @@ const V1Film: React.FC<Props> = ({film, shot, frame}) => {
     const catchL = after(at('l1', 'fielded', 0.1) - 6, 0.25);
     const card1 = after(at('l1', 'data', 0.08) - 9, 0.3);
     const card2 = after(at('l1', 'AI') - 7, 0.25);
-    const gov = {l: [lerp(10, 150, outBack(catchL)), lerp(12, 30, catchL)] as Arm, r: [lerp(-10, -140, outBack(card2)), lerp(-12, -30, card2)] as Arm, head: lerp(0, -8, card1) + lerp(0, 14, card2)};
+    const gov = {l: [lerp(10, 120, outBack(catchL)), lerp(12, 30, catchL)] as Arm, r: [lerp(-10, 120, outBack(card2)), lerp(-12, 30, card2)] as Arm, head: lerp(0, -10, card1) + lerp(0, 18, card2)};
     const z = lerp(1.85, 1.95, local);
     body = (
       <>
         <Podium f={f} mic={1} gov={gov} zoom={z} cx={540} cy={1150} />
-        <g transform={`translate(${lerp(-420, 250, outCubic(card1))} ${lerp(260, 420, outCubic(card1))}) rotate(${lerp(-30, -8, card1)})`}>
+        <g transform={`translate(${lerp(-420, 230, outCubic(card1))} ${lerp(420, 740, outCubic(card1))}) rotate(${lerp(-30, -8, card1)})`}>
           <rect x={-200} y={-70} width={400} height={140} rx={14} fill={PAPER} />
           <text x={0} y={18} textAnchor="middle" fontFamily={SANS} fontWeight={900} fontSize={50} fill={INK}>DATA CENTERS?</text>
         </g>
-        <g transform={`translate(${lerp(W + 300, 830, outCubic(card2))} ${lerp(240, 380, outCubic(card2))}) rotate(${lerp(30, 8, card2)})`}>
+        <g transform={`translate(${lerp(W + 300, 860, outCubic(card2))} ${lerp(420, 740, outCubic(card2))}) rotate(${lerp(30, 8, card2)})`}>
           <rect x={-110} y={-70} width={220} height={140} rx={14} fill={GOLD} />
           <text x={0} y={22} textAnchor="middle" fontFamily={SANS} fontWeight={900} fontSize={64} fill={INK}>AI?</text>
         </g>
@@ -457,8 +495,10 @@ const V1Film: React.FC<Props> = ({film, shot, frame}) => {
         <Page x={lerp(560, 520, handIn)} y={lerp(1500, 720, handIn)} s={1.35} rot={lerp(14, -3, handIn)} title="DATA CENTER RULES" titleK={typ} />
         <g transform={`translate(${lerp(600, 560, handIn) + 200 * out} ${lerp(1720, 1000, handIn) + 900 * outCubic(out)})`}>
           <rect x={-70} y={0} width={140} height={700} fill={COAT} />
-          <rect x={-70} y={-10} width={140} height={40} fill="#f3f1ea" />
-          <ellipse cx={0} cy={-50} rx={78} ry={70} fill={SKIN} />
+          <rect x={-74} y={-14} width={148} height={34} rx={6} fill="#f3f1ea" />
+          <rect x={-60} y={-110} width={120} height={104} rx={34} fill={SKIN} />
+          {[0, 1, 2, 3].map((i) => <rect key={i} x={-56 + i * 30} y={-150} width={24} height={60} rx={12} fill={SKIN} />)}
+          <rect x={-92} y={-96} width={40} height={70} rx={18} fill={SKIN} transform="rotate(-30 -72 -60)" />
         </g>
       </g>
     );
@@ -496,17 +536,17 @@ const V1Film: React.FC<Props> = ({film, shot, frame}) => {
         <rect x={950} y={880} width={30} height={260} fill={WOOD2} />
         <rect x={930} y={420} width={8} height={400} fill="#b9b2a2" />
         <rect x={938} y={430} width={110} height={74} fill="#1f3f8a" />
-        <g transform="translate(993 467)">
-          <polygon points="0,-18 5,-6 18,-6 8,2 12,15 0,7 -12,15 -8,2 -18,-6 -5,-6" fill={GOLD} />
-        </g>
+        {[[952, 488], [964, 480], [976, 482], [986, 488], [998, 478], [1012, 482], [1010, 492], [1036, 446]].map(([x, y], i) => (
+          <circle key={i} cx={x} cy={y} r={i === 7 ? 7 : 4.5} fill={GOLD} />
+        ))}
         <rect x={720} y={760} width={200} height={60} rx={6} fill="#3a4152" />
         <rect x={536} y={300} width={8} height={1000} fill={GOLD} opacity={0.5} />
         <g transform={`translate(540 230) rotate(${ang})`}>
           <line x1={0} y1={0} x2={0} y2={300} stroke="#9aa6b8" strokeWidth={5} />
           <Page x={0} y={420} s={0.55} title="DATA CENTER RULES" />
         </g>
-        <Chip x={270} y={1160} text="HOUSE AND SENATE" k={after(at('l3', 'or') + 1, 0.35)} size={40} />
-        <Chip x={810} y={1160} text="EXECUTIVE BRANCH" k={after(at('l3', 'administration', 0.03), 0.35)} size={40} />
+        <Chip x={270} y={1000} text="HOUSE AND SENATE" k={after(at('l3', 'or') + 1, 0.35)} size={40} />
+        <Chip x={810} y={1000} text="EXECUTIVE BRANCH" k={after(at('l3', 'administration', 0.03), 0.35)} size={40} />
       </g>
     );
     snow = 0;
@@ -577,7 +617,7 @@ const V1Film: React.FC<Props> = ({film, shot, frame}) => {
     snow = 0;
   } else if (id === 's10') {
     const pt = after(at('l5', 'pointed', 0.08) - 8, 0.3);
-    const gov = {l: [10, 12] as Arm, r: [lerp(-10, -128, outBack(pt)), lerp(-12, 4, pt)] as Arm, head: lerp(0, 22, pt)};
+    const gov = {l: [10, 12] as Arm, r: [lerp(-10, 125, outBack(pt)), lerp(-12, -8, pt)] as Arm, head: lerp(0, 16, pt)};
     body = (
       <>
         <Podium f={f} mic={1} gov={gov} zoom={lerp(1.45, 1.55, local)} cx={420} cy={950} />
@@ -596,15 +636,17 @@ const V1Film: React.FC<Props> = ({film, shot, frame}) => {
     const sway = Math.sin(f / 9) * 3 * (1 - c01(tag - 1));
     body = (
       <g transform={`translate(540 600) scale(${lerp(1.02, 1.1, local)}) translate(-540 -600)`}>
-        <AkMap draw={1} fill={1} ns={ns} line={lineK} pin={ramp(shot.from, 0.35)} />
-        <g transform={`translate(560 ${lerp(-160, 330, outBack(tag))}) rotate(${-4 + sway})`}>
+        <g transform="translate(0 170)">
+          <AkMap draw={1} fill={1} ns={ns} line={lineK} pin={ramp(shot.from, 0.35)} />
+        </g>
+        <g transform={`translate(420 ${lerp(-160, 360, outBack(tag))}) rotate(${-4 + sway})`}>
           <line x1={-150} y1={-40} x2={-150} y2={-200} stroke="#9aa6b8" strokeWidth={4} />
           <rect x={-250} y={-40} width={500} height={150} rx={16} fill={GOLD} />
           <circle cx={-150} cy={-14} r={10} fill={SKY0} />
           <text x={0} y={48} textAnchor="middle" fontFamily={SANS} fontWeight={900} fontSize={64} fill={INK}>$500 MILLION</text>
           <text x={0} y={92} textAnchor="middle" fontFamily={SANS} fontWeight={800} fontSize={34} fill={INK} letterSpacing={3}>PROPOSED</text>
         </g>
-        <text x={540} y={1080} textAnchor="middle" fontFamily={SANS} fontWeight={700} fontSize={30} fill={PAPER} opacity={0.85 * ns}>
+        <text x={540} y={1090} textAnchor="middle" fontFamily={SANS} fontWeight={700} fontSize={30} fill={PAPER} opacity={0.85 * ns}>
           NORTH SLOPE SHADING IS ILLUSTRATIVE
         </text>
       </g>
@@ -633,8 +675,8 @@ const V1Film: React.FC<Props> = ({film, shot, frame}) => {
     const conv = after(at('l6', 'converge', 0.06) - 12, 0.4);
     const lift = after(at('l6', 'session', 0.06) - 8, 0.4);
     const jan = after(at('l6', 'January') - 6, 0.35);
-    const gov = {l: [lerp(10, 40, lift), lerp(12, 60, lift)] as Arm, r: [lerp(-10, -40, lift), lerp(-12, -60, lift)] as Arm, head: 0};
-    body = <Podium f={f} mic={1} gov={gov} pageLift={lift} bubbles={conv} jan={jan} />;
+    const gov = {l: [lerp(10, -20, lift), lerp(12, -70, lift)] as Arm, r: [lerp(-10, -20, lift), lerp(-12, -70, lift)] as Arm, head: 0};
+    body = <Podium f={f} mic={1} gov={gov} pageLift={lift} bubbles={conv} jan={jan} press />;
     body = (
       <>
         {body}

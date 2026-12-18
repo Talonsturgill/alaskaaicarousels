@@ -3,14 +3,22 @@
  "version": 1,
  "edition": "2026-12-17-velocity-2",
  "lane": "velocity",
- "round": "plan",
+ "round": "render",
  "attempt": 1,
  "debate_round": 0,
  "cut_round": 0,
  "suspicious": false,
- "plan_sha": null,
+ "plan_sha": "a29e0d79bcdffbcc50a054ee00f825a22c0151302a8550512e68163b3667d635",
  "voice_sha": "d6fc4b1a3381c2bd90c3399ce53216db14b31dcd8d6f94aa2954bb5ad4be2472",
- "plan_verdict": null,
+ "plan_verdict": {
+  "stage": "plan",
+  "pass": true,
+  "room_skipped": true,
+  "why": "owner, December 17th, 2026: velocity skips the animatic review",
+  "plan_sha": "a29e0d79bcdffbcc50a054ee00f825a22c0151302a8550512e68163b3667d635",
+  "voice_sha": "d6fc4b1a3381c2bd90c3399ce53216db14b31dcd8d6f94aa2954bb5ad4be2472",
+  "at": "2026-12-18T07:58:44Z"
+ },
  "final": {},
  "history": [
   {
@@ -38,11 +46,74 @@
    "voice_sha": "d6fc4b1a3381c2bd90c3399ce53216db14b31dcd8d6f94aa2954bb5ad4be2472",
    "seconds": 34.48,
    "notes": []
+  },
+  {
+   "at": "2026-12-18T07:52:36Z",
+   "round": "animatic",
+   "event": "plan validated",
+   "plan_sha": "e5d9a753a7064d889fdfb633c6fd38adcd51009dddfb48224d02f7b88996283a",
+   "scored_notes": 0
+  },
+  {
+   "at": "2026-12-18T07:54:54Z",
+   "round": "animatic",
+   "event": "animatic refused",
+   "failures": [
+    "preflight: the film scores 98 on what a machine can measure (bar 92); the room sees only films that clear it. Fix and measure again:",
+    "  FACT: s5 label \"DUNLEAVY'S LAST 14 DAYS\" shows 14, which no claim or spoken line carries",
+    "  length_l3: 20 to 35 seconds"
+   ]
+  },
+  {
+   "at": "2026-12-18T07:57:22Z",
+   "round": "animatic",
+   "event": "animatic refused",
+   "failures": [
+    "preflight: the film scores 98 on what a machine can measure (bar 92); the room sees only films that clear it. Fix and measure again:",
+    "  FACT: s5 label \"DUNLEAVY'S LAST 14 DAYS\" shows 14, which no claim or spoken line carries",
+    "  length_l3: 20 to 35 seconds"
+   ]
+  },
+  {
+   "at": "2026-12-18T07:57:58Z",
+   "round": "animatic",
+   "event": "animatic refused",
+   "failures": [
+    "preflight: the film scores 98 on what a machine can measure (bar 92); the room sees only films that clear it. Fix and measure again:",
+    "  FACT: s5 label \"DUNLEAVY'S LAST 14 DAYS\" shows 14, which no claim or spoken line carries",
+    "  length_l3: 20 to 35 seconds"
+   ]
+  },
+  {
+   "at": "2026-12-18T07:58:20Z",
+   "round": "animatic",
+   "event": "preflight below the bar, room takes it",
+   "estimate": 98,
+   "tries": 3
+  },
+  {
+   "at": "2026-12-18T07:58:20Z",
+   "round": "render",
+   "event": "animatic measured, renders without a room look (velocity)"
+  },
+  {
+   "at": "2026-12-18T07:58:24Z",
+   "round": "animatic",
+   "event": "plan validated",
+   "plan_sha": "a29e0d79bcdffbcc50a054ee00f825a22c0151302a8550512e68163b3667d635",
+   "scored_notes": 0
+  },
+  {
+   "at": "2026-12-18T07:58:44Z",
+   "round": "render",
+   "event": "animatic measured, renders without a room look (velocity)"
   }
  ],
  "review_round": 0,
  "cuts": [],
  "panel": "judge",
  "deadline_utc": "2026-12-18T10:16:01Z",
- "voice_lines": 6
+ "voice_lines": 6,
+ "preflight_refusals": 3,
+ "animatic_plan_sha": "a29e0d79bcdffbcc50a054ee00f825a22c0151302a8550512e68163b3667d635"
 }

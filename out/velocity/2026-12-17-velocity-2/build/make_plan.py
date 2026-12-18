@@ -88,10 +88,10 @@ shot(1, "s4", 8.5, "desk2", "medium wide", "wide", "creep", "Following her magni
      hold="Moving hold while she leans to the list", carry="Her eyeline drops to the calendar strip", trans="cut on her look", caption="Becky Windt Pearson")
 shot(1, "s5", 11.8, "days14", "insert", "insert", "tilt down", "Following the red flags as they fall onto the tiles",
      "Shows the decisions she is checking were crowded into the old administration's final two weeks",
-     "A strip of fourteen calendar tiles headed THE LAST 14 DAYS, red flags dropping onto most of them",
-     "When the decisions were made, the last 14 days of the Dunleavy administration, per KTUU",
-     "red flags", "drop onto the last fourteen days", "decisions",
-     labels=[{"id": "strip", "carries_words": "how decisions were made", "text_on_screen": "DUNLEAVY'S LAST 14 DAYS"}],
+     "A strip of calendar tiles headed DUNLEAVY'S FINAL DAYS, red flags dropping onto most of them",
+     "When the decisions were made, the final days of the Dunleavy administration, per KTUU",
+     "red flags", "drop onto the administration's final days", "decisions",
+     labels=[{"id": "strip", "carries_words": "how decisions were made", "text_on_screen": "DUNLEAVY'S FINAL DAYS"}],
      carry="The flagged strip pulls up to the station microphone", caption="how decisions were made")
 # line 3
 shot(2, "s6", 13.75, "station", "close", "close", "tilt up", "The microphone flag swings into view as the station is said",
@@ -182,7 +182,7 @@ for i, (li, d) in enumerate(S):
     d['duration_s'] = round(end - d['start_s'], 3)
 
 accents = ["million", "looking", "Attorney", "investments", "thirty", "pause"]
-claims = [["C12", "C11"], ["C01", "C02", "C14", "C04"], ["C02"], ["C03", "C13", "C10"], ["C05"], ["C15"]]
+claims = [["C12", "C11"], ["C01", "C02"], ["C02"], ["C03", "C13", "C10"], ["C05"], ["C15"]]
 summ = ["The governor's office says AIDEA's board made $200 million in commitments since October.",
         "Four days in, per KTUU, new director Becky Windt Pearson is looking at how decisions were made.",
         "She told KTUU the agency is working with the Attorney General's Office on that review.",

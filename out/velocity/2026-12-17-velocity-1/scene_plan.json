@@ -8,7 +8,7 @@
  "hook_question": "What did Alaska's governor say about data centers?",
  "hook_answered_at_s": 8.53,
  "voice": {
-  "sha256": "709d05aed40dc094b18dac91d7338bb157a29107b06a9e6be8bd04fbe2adf361",
+  "sha256": "9b3b83e2c8b2f802c35b47eb4c1d7151076e254e78359f9156d65112a4f38889",
   "lead_s": 0.15,
   "gap_s": 0.3
  },
@@ -62,7 +62,7 @@
      "line_id": "l1",
      "text": "December 15th, Alaska's governor fielded data centers and AI questions, the Juneau Independent reported.",
      "start_s": 0.15,
-     "end_s": 5.97,
+     "end_s": 6.29,
      "accent_word": "data",
      "accent_word_s": 2.53,
      "claim_ids": [
@@ -215,7 +215,7 @@
      "line_id": "l2",
      "text": "So he said he's very interested in legislation regulating data center development in Alaska.",
      "start_s": 6.61,
-     "end_s": 11.63,
+     "end_s": 12.06,
      "accent_word": "interested",
      "accent_word_s": 7.67,
      "claim_ids": [
@@ -314,7 +314,7 @@
      "line_id": "l3",
      "text": "But whether it comes from the Legislature or his administration, he said, is still to be determined.",
      "start_s": 12.38,
-     "end_s": 17.14,
+     "end_s": 17.46,
      "accent_word": "determined",
      "accent_word_s": 16.84,
      "claim_ids": [
@@ -417,7 +417,7 @@
      "line_id": "l4",
      "text": "So an executive order meanwhile would need a conversation with the Department of Natural Resources, he said.",
      "start_s": 17.78,
-     "end_s": 22.78,
+     "end_s": 22.97,
      "accent_word": "conversation",
      "accent_word_s": 20.04,
      "claim_ids": [
@@ -614,7 +614,7 @@
      "line_id": "l6",
      "text": "So he hopes public and industry voices converge in the legislative session that opens in January.",
      "start_s": 28.97,
-     "end_s": 34.13,
+     "end_s": 34.5,
      "accent_word": "converge",
      "accent_word_s": 31.19,
      "claim_ids": [
@@ -663,7 +663,7 @@
       {
        "shot_id": "s13",
        "start_s": 31.11,
-       "duration_s": 3.02,
+       "duration_s": 3.39,
        "scene": "juneau",
        "framing": "wide",
        "purpose": "Pays off where it all meets, the session in January",
@@ -823,6 +823,6 @@
   "last_line_id": "l6",
   "loops_to_frame_0": "The lectern before the columned Governor's House in snow, the governor and the page, the same frame as frame 0."
  },
- "length_s": 34.13,
+ "length_s": 34.5,
  "kit": "out/velocity/2026-12-17-velocity-1/build/kit.json"
 }

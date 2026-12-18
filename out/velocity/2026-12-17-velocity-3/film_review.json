@@ -1,0 +1,16 @@
+{"reviewer": "video-judge", "rounds": 1,
+ "checks": {"story_specific": "pass", "no_slideshow": "pass", "clean_lettering": "fail", "no_generic_people": "pass",
+  "true_geography": "pass", "numbers_match": "fail", "voice_natural": "pass", "captions_earned": "pass",
+  "linkedin_frame": "fail", "polish": "fail"},
+ "notes": {
+  "story_specific": "Every scene draws this story's own OMB change record (component 3414, RDU 653, Totals 45,958.1), the four OIT parts and the FY2028 calendar; pin.jpg is the same chart.",
+  "no_slideshow": "Each shot acts on its word (flare 0.8s, highlighter 3.4s, split 9.27s, NONE stamp 15.77s, pen 18.5s, marker 23.0s); no still under a pan.",
+  "clean_lettering": "Vertical cut: 5.5s (f0165.png) the S of FIGURES IN THOUSANDS breaks out of its box and the box butts into the tag above; 25.0s (f0750.png) the FY28 folder covers GET in FROM OMB BUDGET RECORDS; 21.0 to 22.5s (f0630.png, f0675.png) background stripes run through the translucent calendar numerals 15, 19 and 17; row text in s2, s5 and s6 is about 30 px (f0480.png), unreadable at phone size. Fails T4 and T5 in the cut score.",
+  "no_generic_people": "No person on screen in either cut or pin.jpg.",
+  "true_geography": "No map and no place labelled in either cut or pin.jpg; handoff declares none.",
+  "numbers_match": "Vertical and square cuts 1.2s: the voice says 'forty six million dollars' while the screen shows $45,958.1 THOUSAND (f0045.png); pin.jpg shows $45,958.1K. The value matches C06 but the hook figure is spoken and shown in two forms. 9.5s: SALARY $260.1 (f0285.png) reads as dollars with IN THOUSANDS far above. Fails sound_off_ease in the cut score.",
+  "voice_natural": "heard list matches the script: 'Alaska State IT Office', 'January 19th', 'February 17', '30th day of session' all said right; Sulafat reads at 162 wpm with natural pauses.",
+  "captions_earned": "Captions are the voice in 2 to 4 word chunks as T1 requires; labels add what the voice leaves out (FIGURES IN THOUSANDS, RELEASED DECEMBER 15TH, NONE, PROPOSED, SESSION OPENS).",
+  "linkedin_frame": "Square cut 0.0s (stills_square/f0000.png): the vertical frame is pillarboxed with black bars about 62 px wide at x 0 to 62 and 1018 to 1080, and frame 0 has no number (the figure lands at 1.2s, stills_square/f0060.png).",
+  "polish": "The tells above add up: lettering collisions at 5.5s and 25.0s, stripes through the calendar tiles at 21 to 22.5s, the square's black side bars at 0.0s, the planned DAY 30 OF SESSION label missing at 26.5s (f0795.png), and the music bed fading under the last 1.9s with no real ending (fails downbeats_real_ending and A9). pin.jpg is clean."
+ }}

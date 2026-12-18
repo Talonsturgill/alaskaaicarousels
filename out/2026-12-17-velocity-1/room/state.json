@@ -4,12 +4,12 @@
  "edition": "2026-12-17-velocity-1",
  "lane": "velocity",
  "round": "plan",
- "attempt": 1,
+ "attempt": 2,
  "debate_round": 0,
  "cut_round": 0,
  "suspicious": false,
  "plan_sha": null,
- "voice_sha": "709d05aed40dc094b18dac91d7338bb157a29107b06a9e6be8bd04fbe2adf361",
+ "voice_sha": "9b3b83e2c8b2f802c35b47eb4c1d7151076e254e78359f9156d65112a4f38889",
  "plan_verdict": null,
  "final": {},
  "history": [
@@ -38,11 +38,37 @@
    "voice_sha": "709d05aed40dc094b18dac91d7338bb157a29107b06a9e6be8bd04fbe2adf361",
    "seconds": 34.13,
    "notes": []
+  },
+  {
+   "at": "2026-12-18T07:53:13Z",
+   "round": "plan",
+   "event": "archived",
+   "why": "revoice: No new audio and no word changed: re-lock the same cached takes with each line's last whisper word ending at its take's end, because video_kit prep refused the whisper-timed lock (line l1 runs 6.16s from 0.15s, past its end_s 5.97; same on l2 l3 l4 l6: whisper ends the last word 0.2 to 0.45 s before the take ends, and validate holds plan end_s to the words)",
+   "to": "attempts/1"
+  },
+  {
+   "at": "2026-12-18T07:53:13Z",
+   "round": "voice",
+   "event": "revoiced",
+   "to": "voice",
+   "why": "No new audio and no word changed: re-lock the same cached takes with each line's last whisper word ending at its take's end, because video_kit prep refused the whisper-timed lock (line l1 runs 6.16s from 0.15s, past its end_s 5.97; same on l2 l3 l4 l6: whisper ends the last word 0.2 to 0.45 s before the take ends, and validate holds plan end_s to the words)",
+   "revoices": 1
+  },
+  {
+   "at": "2026-12-18T07:53:17Z",
+   "round": "plan",
+   "event": "voice locked",
+   "voice_sha": "9b3b83e2c8b2f802c35b47eb4c1d7151076e254e78359f9156d65112a4f38889",
+   "seconds": 34.5,
+   "notes": []
   }
  ],
  "review_round": 0,
  "cuts": [],
  "panel": "judge",
  "deadline_utc": "2026-12-18T10:33:51Z",
- "voice_lines": 6
+ "voice_lines": 6,
+ "revoices": 1,
+ "needs_replan": false,
+ "animatic_plan_sha": null
 }

@@ -91,3 +91,9 @@
 - Brief: out/2026-12-17/briefs/4.6-cut1-video-judge-3.md -> writes v3/cut_score.json + film_review.json (rounds 1). reel sha 81dbb00e..., square d1f59db5...
 - takes-cache mismatch (voice_takes re-voiced after --measure, ~5 uncounted run takes) logged in out/2026-12-17/automation_retro.md.
 - Next runner: `director_room.py cut 2026-12-17-velocity-3 out/velocity/2026-12-17-velocity-3/reel.mp4 --score out/velocity/2026-12-17-velocity-3/cut_score.json --stem out/velocity/2026-12-17-velocity-3/reel.mp4.voice.flac --square out/velocity/2026-12-17-velocity-3/reel_square.mp4` (from the worktree); pass -> publish (velocity_routine Phase 4, --reserve carousel); fail -> run_cost.py review-room, fix producer brief with the judge's failing items.
+
+## phase 4.6 velocity v3 after cut 1 fail: SPAWN 1 fix producer (v3 only; v1/v2 untouched)
+- `director_room.py cut` with cut_score.json: fail (A1, A9, T4, T5 + 8 rubric items), ESCALATED to round `beats`; review_round 2 of cap 3, revoices 1 of 2, room deadline 2026-12-18T10:16:04Z. review-room: open, 3.1 percent.
+- A1 judged against playbook -14; sound_check.py v3 says -16 narrated and cut 1 passed it at -16.0. Kept -16; conflict logged in out/2026-12-17/automation_retro.md.
+- Brief: out/2026-12-17/briefs/4.6-fix1-velocity-producer-3.md (rebreak beats + rewrite narration, lint, STOP for sign; full judge list carried in handoff.md for the next producer).
+- Next runner: brief a sign fact-checker for v3 (like 4.6-sign-fact-checker-3.md, lines_sha256 from scene_plan.sha_of on the new lines), then a fix2 build producer (revoice, replan, render, cut without score), then a fresh judge for cut 2 (round 3 = cap releases best). Judge brief must say A1 is judged against sound_check.py's -16 narrated target.
