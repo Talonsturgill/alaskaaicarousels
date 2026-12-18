@@ -41,8 +41,15 @@ UA = {"User-Agent": "Mozilla/5.0 (music survey)"}
 
 
 def get(url: str) -> bytes:
-    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60) as r:
-        return r.read()
+    """curl, which tolerates servers that urllib refuses (ccMixter sends an oversized header)."""
+    import subprocess
+    r = subprocess.run(["curl", "-sSL", "--max-time", "90", "-A", UA["User-Agent"], "-w", "\n%{http_code}", url],
+                       capture_output=True)
+    body, _, code = r.stdout.rpartition(b"\n")
+    if r.returncode or not code.startswith(b"2"):
+        raise RuntimeError(f"curl exit {r.returncode}, HTTP {code.decode(errors='replace')}, "
+                           f"{r.stderr.decode(errors='replace')[:200]}")
+    return body
 
 
 def licence_ok(url: str | None) -> str | None:
@@ -79,8 +86,8 @@ def ccmixter() -> list[dict]:
     for tags in ("trap", "boom_bap", "soul,trap", "boombap", "soul_trap"):
         q = urllib.parse.urlencode({"tags": tags, "type": "all", "f": "json", "limit": 500, "sort": "rank"})
         items = None
-        for base in ("https://ccmixter.org/api/query?", "http://ccmixter.org/api/query?",
-                     "https://ccmixter.org/api/query?dataview=default&"):
+        for base in ("http://ccmixter.org/api/query?", "https://ccmixter.org/api/query?",
+                     "http://ccmixter.org/api/query?dataview=default&"):
             try:
                 items = json.loads(get(base + q))
                 break
@@ -114,7 +121,10 @@ def internet_archive() -> list[dict]:
                      "page": "https://archive.org/details/" + d.get("identifier", ""),
                      "licence_url": d.get("licenseurl"), "seconds": None, "rank": d.get("downloads") or 0,
                      "words": " ".join(map(str, subj + [d.get("title") or ""])), "item": True})
-    print("archive: netlabel items read " + str(len(rows)), file=sys.stderr)
+    hip = [r for r in rows if licence_ok(r["licence_url"]) and re.search(r"hip.?hop|beats?\b|instrumental", r["words"], re.I)
+           and re.search(r"hip.?hop|rap|boom|trap", r["words"], re.I)]
+    print(f"::notice::archive netlabel hip-hop releases with a usable licence {len(hip)}: " + "; ".join(
+        f"{r['artist']} - {r['title']} ({licence_ok(r['licence_url'])}, {r['rank']} dl)" for r in hip[:25])[:1800])
     return rows
 
 
@@ -124,7 +134,9 @@ def macleod() -> list[dict]:
     for p in pieces:
         genres[str(p.get("genre"))] = genres.get(str(p.get("genre")), 0) + 1
     print("::notice::macleod genres " + json.dumps(sorted(genres.items(), key=lambda x: -x[1])[:40]))
-    hh = [p for p in pieces if re.search(r"hip|urban|rap|funk", str(p.get("genre")), re.I)]
+    print("::notice::macleod sample " + json.dumps(pieces[0])[:800])
+    print("::notice::macleod Laser Groove " + json.dumps(next((p for p in pieces if p.get("title") == "Laser Groove"), {}))[:800])
+    hh = [p for p in pieces if re.search(r"hip|urban|rap|funk", json.dumps(p), re.I)]
     print("::notice::macleod hip-hop/urban/funk pieces " + str(len(hh)) + ": " + "; ".join(
         f"{p.get('title')} ({p.get('genre')}, {p.get('bpm')} bpm, {p.get('feel')})" for p in hh[:40])[:1800])
     rows = []
@@ -146,7 +158,7 @@ def fma() -> list[dict]:
             try:
                 text = get(url).decode("utf-8", "replace")
             except Exception as e:  # a genre that does not exist on FMA is reported, not fatal
-                print(f"fma: {genre} page {page}: {e}", file=sys.stderr)
+                print(f"::notice::fma {genre} page {page}: {e}"[:400])
                 break
             infos = re.findall(r"data-track-info='([^']+)'", text) or re.findall(r'data-track-info="([^"]+)"', text)
             if not infos:
