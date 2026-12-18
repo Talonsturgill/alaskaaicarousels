@@ -97,3 +97,15 @@
 - A1 judged against playbook -14; sound_check.py v3 says -16 narrated and cut 1 passed it at -16.0. Kept -16; conflict logged in out/2026-12-17/automation_retro.md.
 - Brief: out/2026-12-17/briefs/4.6-fix1-velocity-producer-3.md (rebreak beats + rewrite narration, lint, STOP for sign; full judge list carried in handoff.md for the next producer).
 - Next runner: brief a sign fact-checker for v3 (like 4.6-sign-fact-checker-3.md, lines_sha256 from scene_plan.sha_of on the new lines), then a fix2 build producer (revoice, replan, render, cut without score), then a fresh judge for cut 2 (round 3 = cap releases best). Judge brief must say A1 is judged against sound_check.py's -16 narrated target.
+
+## phase 4.6 velocity v3 after sign2: SPAWN 1 fix2 producer (v3 only; v1/v2 untouched)
+- sign2.json signed_with_edits APPLIED: line 5 -> "...take up the whole plan in the session that opens on January nineteenth." Pre-fix kept as v3/narration_presign2.json. lint --film clean 82 words; fact_check lines_sha256 38eed084...0e5a (scene_plan.sha_of). Room round voice, review_round 2 of 3, revoices 1 of 2, deadline 10:16:04Z.
+- Brief: out/2026-12-17/briefs/4.6-fix2-velocity-producer-3.md (voice once from measure takes, submit voice --words, replan, music real_ending, render, cut WITHOUT score; cut 1 files kept as reel_cut1.*; full judge fix list, A1 at -16, T4/T5, $45,958,100 on screen). Checkpoint saved.
+- Next runner: sample the new cut's stills (video_kit.py index), brief a fresh video-judge for cut 2 (round 3 = cap, releases best cut; A1 judged against sound_check.py -16 narrated), then director_room.py cut --score, then publish per velocity_routine Phase 4 with --reserve carousel.
+
+## phase 4.6 velocity v2 before cut-1 judge: SPAWN 1 remix producer (v2 only; v1/v3 untouched)
+- v2 cut 1 built (reel.mp4 39df38df...ea8, 35.8 s); room round cut, cut_round 1, waiting on the judge. Cut 1 bed fades (skip 18.33, fade 2.48) = the A9 hard fail v3's judge gave. Cheap fix found: track is 138.6 s, real ending lands at skip 102.6 (fade 0.12); same beat phase, 7/12 cuts on beat, no retime, no Gemini take, room plan file untouched (sha a29e0d79 holds the verdict).
+- Brief: out/2026-12-17/briefs/4.6-remix1-velocity-producer-2.md (remix via build/film_remix.json, keep _cut1 fallback files, `cut` with --square, no score).
+- Judge brief drafted: out/2026-12-17/briefs/4.6-cut1-video-judge-2.DRAFT.md (A1 at sound_check's -16 narrated; fill SHAs, checks, match; sample stills reel every 0.5 s -> v2/judge1/stills/, square every 1 s -> judge1/stills_square/, `video_kit.py index --dir ... --film build/film.json`; rename without .DRAFT).
+- automation_retro.md: animatic refusal loop, 35.8 vs 35 s length conflict, voice_takes "voicejob" meter, beat_cut drop-over-ending.
+- Next runner: after the remix producer, finalize and SPAWN the judge; then `director_room.py cut ... --score cut_score.json --stem ... --square ...`; pass -> publish (Phase 4, --reserve carousel).
