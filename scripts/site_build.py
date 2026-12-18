@@ -2979,6 +2979,20 @@ ASK_JS = r"""
      already inside) so the hay searched here is the one built there. */
   (function () {
     var F = ['title', 'kind', 'decider', 'where', 'summary', 'howto'], i, k, h, s;
+    /* kind and agency ship only when they differ from their fixed values
+       (ask_answers.py KIND_LABEL, and the first of agencies), so put them
+       back first, because kind is part of the hay opening rebuilt below. */
+    var KL = {'state-land-lease': 'state land lease', 'federal-lease': 'federal lease',
+              'regulatory-docket': 'regulatory docket', 'utility-decision': 'utility decision',
+              'procurement': 'procurement', 'legislation': 'legislation', 'grant': 'grant',
+              'other': 'decision'};
+    var OL = DATA.ol;
+    for (i = 0; i < NALL; i++) {
+      if (OL && IDX[i].outlets) IDX[i].outlets = IDX[i].outlets.map(function (n) {
+        return typeof n === 'number' ? OL[n] : n; });
+      if (IDX[i].kind === undefined) IDX[i].kind = KL[IDX[i].kindKey] || 'decision';
+      if (IDX[i].agency === undefined) IDX[i].agency = (IDX[i].agencies && IDX[i].agencies[0]) || '';
+    }
     for (i = 0; i < NALL; i++) {
       if (!IDX[i].h) continue;
       h = '';

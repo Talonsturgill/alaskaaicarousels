@@ -1423,6 +1423,15 @@ def ship(out):
         # inline ceiling (2026-12-10, 194 bytes over).
         if r.get("statusLabel") and r.get("statusLabel") == STATUS_LABEL.get(r.get("status")):
             r = {k: v for k, v in r.items() if k != "statusLabel"}
+        # `kind` is a fixed function of `kindKey` (KIND_LABEL) and `agency` is
+        # always the first of `agencies`, so both ship only when they differ and
+        # the page puts them back before it rebuilds the hay seed (site_build.py,
+        # beside the statusLabel rebuild). Lossless, and it bought the room
+        # No.140's Fairbanks school item needed (2026-12-17, 1,641 bytes over).
+        r = {k: v for k, v in r.items()
+             if not (k == "kind" and v == KIND_LABEL.get(r.get("kindKey"), "decision"))
+             and not (k == "agency" and isinstance(r.get("agencies"), list)
+                      and v == (r["agencies"][0] if r["agencies"] else ""))}
         rows.append(r)
     # A catalogued question names its decision by id, and every decision
     # carries about seventeen of them, so each id went out seventeen times
@@ -1433,7 +1442,19 @@ def ship(out):
     pos = {r["id"]: n for n, r in enumerate(out["index"])}
     if len(pos) != len(out["index"]):
         raise ValueError("duplicate index ids prevent membership encoding")
-    packed = dict(out, index=rows)
+    # Outlet names repeat across decisions (254 mentions of 185 names on
+    # 2026-12-17), so each name ships once in `ol` and a row's outlets ship as
+    # positions in it. The page maps them back (site_build.py, beside the
+    # kind and agency rebuild).
+    ol = []
+    for r in rows:
+        for o in r.get("outlets") or []:
+            if o not in ol:
+                ol.append(o)
+    at = {o: n for n, o in enumerate(ol)}
+    rows = [dict(r, outlets=[at[o] for o in r["outlets"]]) if r.get("outlets") else r
+            for r in rows]
+    packed = dict(out, index=rows, ol=ol) if ol else dict(out, index=rows)
     if "q" in out:
         packed["q"] = [ship_route(e, pos) for e in out["q"]]
     # Versioned row references only in the two known membership collections.
@@ -1466,11 +1487,25 @@ def unship_route(entry, index):
     return entry
 
 
+def unship_row(r, ol=None):
+    """The labels the page puts back on a shipped row, for the self test."""
+    r = dict(r)
+    if ol is not None and r.get("outlets"):
+        r["outlets"] = [ol[n] for n in r["outlets"]]
+    if "kind" not in r:
+        r["kind"] = KIND_LABEL.get(r.get("kindKey"), "decision")
+    if "agency" not in r:
+        r["agency"] = (r.get("agencies") or [""])[0]
+    if "statusLabel" not in r:
+        r["statusLabel"] = STATUS_LABEL.get(r.get("status"), r.get("status"))
+    return r
+
+
 def unship_hay(r):
     """What the page does with a shipped row, for the self test."""
     if not r.get("h"):
         return r["hay"]
-    seed = hay_seed(r)
+    seed = hay_seed(unship_row(r))
     return seed + (" " + r["hay"] if r["hay"] else "")
 
 
@@ -1708,6 +1743,10 @@ def self_test():
     check("the shipped catalogue rebuilds line for line",
           [unship_route(e, shipped["index"]) for e in shipped["q"]] == out["q"],
           f"{sum(1 for a, b in zip(shipped['q'], out['q']) if a != b)} of {len(out['q'])} routes shortened")
+    check("the shipped rows rebuild their labels and outlets",
+          all({k: unship_row(sr, shipped.get("ol")).get(k) for k in ("kind", "agency", "statusLabel", "outlets")}
+              == {k: r.get(k) for k in ("kind", "agency", "statusLabel", "outlets")}
+              for sr, r in zip(shipped["index"], out["index"])))
     check("no decision id is a bare row number", not any(r["id"].startswith("#") for r in rows))
     blob = json.dumps(shipped, separators=(",", ":"))
     # the bytes and the headroom, not only KB (2026-10-17, weekly pass): Phase 3.5 reads this

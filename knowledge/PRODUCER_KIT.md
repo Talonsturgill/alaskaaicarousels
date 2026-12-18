@@ -515,11 +515,11 @@ Writes `<video>.sheet.jpg` and records into `<video>.checks.json`.
 
 ### sound_check
 
-- Integrated loudness -16 to -12 LUFS. True peak at most -1 dBTP.
+- Integrated loudness -16 LUFS for a narrated video, -14 with no narration, plus or minus 1 LU. True peak at most -1 dBTP.
 - First second at least -30 LUFS (skipped for voice-only), so music starts at frame 0.
 - No silence (momentary under -40 LUFS) longer than 1.2 s, except in the last 2.5 s.
 - The music bed in the last 20 percent at most 6 dB over the bed in the first 80 percent.
-- With `--voice` stem. The stem must match the mix, and the voice sits 9 to 20 dB over the music while it speaks (12 to 15 is the aim).
+- With `--voice` stem. The stem must match the mix, and the voice sits 15 to 24 dB over the music while it speaks (deck_reel.py aims for 18).
 - With `--narration`. Narration words over voiced seconds is 1.3 to 4.2 words a second.
 - No audio track fails outright.
 

@@ -1611,6 +1611,25 @@ def self_test() -> int:
     expect(round_cap({"lane": "velocity", "review_round": 1}) == ROUND_CAPS.get("velocity", ROUND_CAP),
            "a share that can't be read never stops the loop")
     del os.environ["RUN_COST_REVIEW_SHARE"]
+    # The judge's brief and the playbook's A1 row say what the code reads (December 17th, 2026: a judge
+    # wrote 18 ids of its own and was refused, and two judges hard-failed A1 on a correct -16 LUFS mix
+    # because the playbook still said -14).
+    judge_md = REPO / ".claude" / "agents" / "video-judge.md"
+    if judge_md.exists():
+        jt = judge_md.read_text()
+        expect(all(f"`{k}`" in jt for k in RUBRIC) and all(re.search(rf"\b{h}\b", jt) for h in HARD),
+               "the video-judge brief lists every rubric id and every hard fail id the room reads")
+    playbook = REPO / "knowledge" / "VIDEO_PLAYBOOK.md"
+    if playbook.exists():
+        row = next((ln for ln in playbook.read_text().splitlines() if ln.startswith("| A1 |")), "")
+        try:
+            sys.path.insert(0, str(REPO / "scripts"))
+            import sound_check as _sc
+            want = (f"{_sc.NARRATED_LUFS_TARGET:g} LUFS", f"{_sc.LUFS_TARGET:g} with no narration")
+        except Exception:
+            want = ("-16 LUFS", "-14 with no narration")
+        expect(all(w in row for w in want),
+               "the playbook's A1 loudness row names the sound check's narrated and music-only targets")
     for ok, line in results:
         print(f"  {'ok' if ok else 'FAIL'}   {line}")
     good = all(ok for ok, _ in results)
