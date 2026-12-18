@@ -1,0 +1,71 @@
+{
+  "agent": "fact-checker",
+  "edition": "2026-12-17-velocity-1",
+  "verdict": "signed_with_edits",
+  "lines": [
+    {
+      "n": 1,
+      "claims": ["C04", "C05"],
+      "ok": true,
+      "evidence": "C04: \"Gov. Jonathan Kreiss-Tomkins takes questions from media before opening the Governor's House to the public on Tuesday, Dec. 15, 2026.\" C05: \"Kreiss-Tomkins was also asked about his stance on data centers and AI in Alaska.\" AI appears only as the subject of the question, in the outlet's words, credited to the Juneau Independent. hook_who and hook_stake fall inside the first nine words.",
+      "fix": null
+    },
+    {
+      "n": 2,
+      "claims": ["C07"],
+      "ok": true,
+      "evidence": "C07: \"I'm very interested in there being legislation around regulation of data center development in Alaska\". Unquoted paraphrase keeps 'regulating data center development', not the killed 'where and how data centers get built'.",
+      "fix": null
+    },
+    {
+      "n": 3,
+      "claims": ["C07"],
+      "ok": true,
+      "evidence": "C07: \"and whether that comes from the Legislature, the administration, TBD\". 'Still to be determined' is TBD spelled out, which also keeps the acronym off the voice track.",
+      "fix": null
+    },
+    {
+      "n": 4,
+      "claims": ["C09"],
+      "ok": true,
+      "evidence": "C09 (capture line 44): \"In response to a question as to whether he'd consider an executive order in the meantime, he said there'd have to be a conversation with the Department of Natural Resources\". Unquoted paraphrase, matches C09's suggested phrasing; no commitment to or rejection of an order is stated.",
+      "fix": null
+    },
+    {
+      "n": 5,
+      "claims": ["C10"],
+      "ok": true,
+      "evidence": "C10: \"referenced a proposed $500 million data center on the North Slope.\" The figure is carried only as what he pointed to, never as the project's verified cost, per C10 and the killed list.",
+      "fix": null
+    },
+    {
+      "n": 6,
+      "claims": ["C12", "C01"],
+      "ok": false,
+      "evidence": "C12: \"I think also an opportunity for industry to participate in the opportunity to pass regulation, so I hope that can all converge in the legislative session.\" The date rests on C01, the OMB timeline (\"Jan 19, 2027 - First day of session\"), not on the Juneau Independent, which says only \"before the legislative session begins in January\" (capture line 40). Inside a narration credited wholly to the Juneau Independent, 'January 19th' would be read as the outlet's fact.",
+      "fix": "So he hopes public and industry voices converge in the legislative session that opens in January."
+    }
+  ],
+  "copy_json_ok": true,
+  "copy_json_evidence": "document_title rests on C04 (December 15th) and C07/C08 (\"data center legislation\" is C08's own claim wording). deck_summary_line rests on C05 and C07 and carries the Juneau Independent credit. No AIDEA, budget, OIT, $500M or AI-regulation claim appears.",
+  "notes": [
+    {
+      "id": "f1",
+      "rubric": "FACT",
+      "where": "line 6",
+      "evidence": "The Juneau Independent says the session 'begins in January' (capture line 40); January 19th comes only from the OMB timeline (C01), a different source.",
+      "note": "Every line in this narration is credited to the Juneau Independent, so the exact date must go. 'Opens in January' is backed by both the outlet and C01."
+    }
+  ],
+  "advisories": {
+    "title_credit": "copy.json document_title states the governor's words without the outlet credit. The summary line carries it, so this is not blocking, but adding ', the Juneau Independent reports' would hold the title to the all-credited limit too.",
+    "voice_gate_transcription_risks": [
+      "'Juneau' (line 1) is likely to come back as 'June O', 'Juno' or 'Junaeu'; normalize it before comparing.",
+      "'five hundred million dollar' (line 5) is likely to be transcribed as '$500 million', '500 million dollar' or '$500,000,000'; normalize numbers both ways before comparing.",
+      "'December 15th' (line 1) is likely to come back as 'December 15', 'December fifteenth' or 'Dec. 15'.",
+      "'AI' (line 1) is likely to come back as 'A.I.', 'ai' or 'A I'.",
+      "If line 6 is not changed, 'January 19th' will have the same ordinal risk ('January 19', 'January nineteenth').",
+      "'Department of Natural Resources' and 'North Slope' should be stable, though 'Natural Resources' sometimes drops the plural."
+    ]
+  }
+}

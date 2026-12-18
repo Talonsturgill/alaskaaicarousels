@@ -67,3 +67,9 @@
 - voice_mode.py pick v1: voice false (v1/voice_mode.json). Checkpoint saved.
 - Brief: out/2026-12-17/briefs/4.6-script-velocity-producer-1.md (attribution to the Juneau Independent; killed "where and how" wording; AI only as outlet's words C05/C13/C14; $500M only as his reference C10; no AIDEA/budget/OIT).
 - Next runner: after the producer, brief a sign fact-checker for v1 (like 4.6-sign-fact-checker-2.md, with lines_sha256 precomputed), then the v1 build producer. story_guard PARTIAL linkedin for v1 still stands (helper decides at publish).
+
+## phase 4.6 velocity v2 after voice-gate block: SPAWN 1 build producer (v2 only; v1 script and v3 build untouched)
+- v2 sign2.json (signed, no edits) adopted: narration_proposed.json -> narration.json (old kept as narration_signed_v1.json), lint --film clean 93 words, fact_check lines_sha256 ead54344...d599 (scene_plan.sha_of; matches director_room submit_voice check). Room still round `voice`.
+- reel_voice.match spelled-number/AIDEA/name gap logged in out/2026-12-17/automation_retro.md (fix owed weekly, plus PRODUCER_KIT warning).
+- Brief: out/2026-12-17/briefs/4.6-build2-velocity-producer-2.md (voice from handoff step 3, then steps 3 to 7; 15 Gemini takes left for v2; a line that still fails the gate is reworded, noted for a fresh sign, and the producer stops). Checkpoint saved.
+- Next runner: after the producer, the judge scores v2's cut (fresh video-judge), then publish per velocity_routine Phase 4.
