@@ -1,0 +1,115 @@
+{
+  "path": "out/roundup/2026-12-17-weekly/reel/build/final_square.mp4",
+  "seconds": 36.2,
+  "width": 1080,
+  "height": 1080,
+  "film": "out/roundup/2026-12-17-weekly/reel/build/final_silent.mp4",
+  "slides": 0,
+  "starts": [
+    0.15,
+    5.24,
+    11.69,
+    16.44,
+    23.28,
+    29.19
+  ],
+  "audio": true,
+  "music": "Original beat",
+  "track_id": "lyria-roundup-2026-12-17-weekly-5baa8ab97a",
+  "music_log": "kept",
+  "credit": "Original music made for this video with Google Lyria",
+  "voice": "Sulafat via gemini-3.1-flash-tts-preview",
+  "narration_source": "roundups/2026-12-17-weekly/narration.json",
+  "narration": [
+    "Three things moved in Alaska AI this week, starting with Houston land for data centers.",
+    "But the state cut the transfer to about sixty eight hundred acres, drawing 13 requests to look again.",
+    "Now on December 15th AIDEA withdrew its bid for the state land near Houston.",
+    "Yet on December 14th Petersburg put a pause on permits for any data center through next September.",
+    "But a judge gave a former Army soldier 15 years in an AI child exploitation case.",
+    "Then Fairbanks may hear the public January 14th on pausing permits for large data centers."
+  ],
+  "heard": [
+    "three things moved in Alaska AI this week, starting with Houston Land for data centers.",
+    "But the state cut the transfer to about 6,800 acres, drawing 13 requests to look again.",
+    "Now, on December 15, IDA withdrew its bid for the state land near Houston.",
+    "Yet on December 14th, Petersburg put a pause on permits for any data center through next September.",
+    "but a judge gave a former Army soldier 15 years in an AI Child Exploitation case.",
+    "Then Fairbanks may hear the public January 14 on pausing permits for large data centers."
+  ],
+  "voice_seconds": 32.55,
+  "voice_lufs": -15.9,
+  "music_under_voice_lufs": -33.9,
+  "music_in_pauses_lufs": -30.7,
+  "voice_over_music_db": 18.0,
+  "bed_offset_seconds": 57.8,
+  "real_ending": true,
+  "drop_at_s": null,
+  "duck_db": 3.2,
+  "pause_under_voice_db": 14.8,
+  "voiced": [
+    [
+      0.18,
+      4.84
+    ],
+    [
+      5.26,
+      11.24
+    ],
+    [
+      11.72,
+      16.1
+    ],
+    [
+      16.46,
+      22.68
+    ],
+    [
+      23.3,
+      28.42
+    ],
+    [
+      29.36,
+      34.76
+    ]
+  ],
+  "effects": 6,
+  "sound_check": "pass",
+  "motion_check": "pass",
+  "contact_sheet": "out/roundup/2026-12-17-weekly/reel/build/final.mp4.sheet.jpg",
+  "motion": {
+    "seconds_sampled": 36.0,
+    "samples": 72,
+    "mean_frame_change": 14.78,
+    "mean_change_after_pan_zoom": 14.84,
+    "cuts": 11,
+    "compositions": 9,
+    "composition_seconds": [
+      5.5,
+      4.0,
+      2.5,
+      3.5,
+      2.5,
+      1.5,
+      3.0,
+      5.5,
+      6.0
+    ],
+    "dominant_share": 0.167,
+    "live_motion_median": 0.0445,
+    "live_motion_mean": 0.0658,
+    "black_seconds": 0.0,
+    "opening_first_frame_black": false,
+    "opening_first_second_motion": 0.0557,
+    "opening_live_motion_median": 0.1234
+  },
+  "sound": {
+    "integrated_lufs": -16.0,
+    "true_peak_dbtp": -1.9,
+    "first_second_lufs": -15.1,
+    "longest_silence_seconds": 0.0,
+    "bed_jump_db": -3.2,
+    "voice_over_music_db": 17.0
+  },
+  "lufs": -16.0,
+  "sha256": "8b90045d992173c4b8c06b4b6c89e0d5910d1ba32ace36ded1d784004b1c7813"
+}
