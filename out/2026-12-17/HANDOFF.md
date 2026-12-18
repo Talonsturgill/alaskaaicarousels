@@ -85,3 +85,9 @@
 - narration.json line 1 + hook_options[0] = sign2 signed_line_1 ("...fielded data centers and AI questions..."); old kept as narration_signed_v1.json. lint --film clean 94 words; fact_check lines_sha256 50108a6d...63a2 (scene_plan.sha_of). Room still round voice.
 - Brief: out/2026-12-17/briefs/4.6-build2-velocity-producer-1.md (re-voice line 1 only, submit voice --words, through the cut). Gemini v1 6/18, run 31/60 at the stop.
 - Next runner: after the producer, a fresh video-judge scores v1's cut, then publish per velocity_routine Phase 4.
+
+## phase 4.6 velocity v3 cut look 1: SPAWN 1 video-judge (v3 only; v1/v2 producers untouched)
+- Sampled reel.mp4 every 0.5 s and reel_square.mp4 every 1 s into out/velocity/2026-12-17-velocity-3/judge1/stills{,_square}/ (worktree), indexed with words (video_kit.py index --film build/film.json).
+- Brief: out/2026-12-17/briefs/4.6-cut1-video-judge-3.md -> writes v3/cut_score.json + film_review.json (rounds 1). reel sha 81dbb00e..., square d1f59db5...
+- takes-cache mismatch (voice_takes re-voiced after --measure, ~5 uncounted run takes) logged in out/2026-12-17/automation_retro.md.
+- Next runner: `director_room.py cut 2026-12-17-velocity-3 out/velocity/2026-12-17-velocity-3/reel.mp4 --score out/velocity/2026-12-17-velocity-3/cut_score.json --stem out/velocity/2026-12-17-velocity-3/reel.mp4.voice.flac --square out/velocity/2026-12-17-velocity-3/reel_square.mp4` (from the worktree); pass -> publish (velocity_routine Phase 4, --reserve carousel); fail -> run_cost.py review-room, fix producer brief with the judge's failing items.

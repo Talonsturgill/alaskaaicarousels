@@ -1,0 +1,654 @@
+import React from 'react';
+import {FPS, H, W, resolveAt} from '../core';
+import type {Cam, FilmData, NShot} from '../core';
+import type {RScene} from '../World';
+import {AK_GEO_PATH, akHeight, akProject} from '../../lib/akgeo';
+
+// 2026-12-17-velocity-1: Alaska's governor on data center rules, as the Juneau Independent reported.
+// Every fact on screen is in claims.json (C04 C05 C07 C09 C10 C12). Juneau is plotted from the
+// gazetteer (USGS GNIS 1404263, 58.3019444 N, 134.4197222 W) through akProject.
+
+type Props = {film: FilmData; shot: NShot; frame: number; cam: Cam; scene: RScene};
+
+const SKY0 = '#0a1322';
+const SKY1 = '#1b2c48';
+const SNOW = '#eef3f8';
+const GOLD = '#f2c14e';
+const WARM = '#ffd27f';
+const RED = '#d0412f';
+const TEAL = '#45c4b0';
+const ORANGE = '#f08a3c';
+const PAPER = '#f5efe1';
+const INK = '#1b2433';
+const COAT = '#26354f';
+const SKIN = '#b98463';
+const HAIR = '#2a211c';
+const WOOD = '#6e4a31';
+const WOOD2 = '#55371f';
+const SANS = 'Inter, "DejaVu Sans", Arial, sans-serif';
+const HAND = '"DejaVu Sans", Arial, sans-serif';
+
+const c01 = (x: number) => Math.max(0, Math.min(1, x));
+const outCubic = (x: number) => 1 - Math.pow(1 - c01(x), 3);
+const inOut = (x: number) => {
+  const k = c01(x);
+  return k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+};
+const outBack = (x: number) => {
+  const k = c01(x);
+  const s = 1.70158;
+  return 1 + (s + 1) * Math.pow(k - 1, 3) + s * Math.pow(k - 1, 2);
+};
+const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
+const rnd = (i: number) => {
+  const x = Math.sin(i * 127.1 + 311.7) * 43758.5453;
+  return x - Math.floor(x);
+};
+
+// --------------------------------------------------------------- shared pieces
+const Sky: React.FC = () => (
+  <>
+    <defs>
+      <linearGradient id="v1sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stopColor={SKY0} />
+        <stop offset="0.6" stopColor={SKY1} />
+        <stop offset="1" stopColor="#2c3f5e" />
+      </linearGradient>
+      <radialGradient id="v1glow" cx="0.5" cy="0.5" r="0.5">
+        <stop offset="0" stopColor={WARM} stopOpacity="0.55" />
+        <stop offset="1" stopColor={WARM} stopOpacity="0" />
+      </radialGradient>
+    </defs>
+    <rect x={0} y={0} width={W} height={H} fill="url(#v1sky)" />
+  </>
+);
+
+// Falling snow: big soft flakes so the frame is alive in every scene.
+const Snow: React.FC<{f: number; n?: number; o?: number; seed?: number}> = ({f, n = 120, o = 1, seed = 1}) => {
+  const t = f / FPS;
+  const out: React.ReactNode[] = [];
+  for (let i = 0; i < n; i++) {
+    const a = rnd(i * 3 + seed);
+    const b = rnd(i * 7 + seed * 11);
+    const c = rnd(i * 13 + seed * 5);
+    const r = 3 + c * 7;
+    const sp = 70 + r * 22;
+    const y = ((b * (H + 60) + sp * t) % (H + 60)) - 30;
+    const x = a * W + Math.sin(t * (0.6 + c) + i) * (12 + r * 3);
+    out.push(<circle key={i} cx={x} cy={y} r={r} fill={SNOW} opacity={(0.35 + c * 0.55) * o} />);
+  }
+  return <g>{out}</g>;
+};
+
+const Chip: React.FC<{x: number; y: number; text: string; k: number; fill?: string; color?: string; size?: number; anchor?: 'start' | 'middle' | 'end'}> = ({
+  x, y, text, k, fill = PAPER, color = INK, size = 40, anchor = 'middle',
+}) => {
+  if (k <= 0) return null;
+  const w = text.length * size * 0.64 + 44;
+  const h = size + 30;
+  const x0 = anchor === 'middle' ? x - w / 2 : anchor === 'end' ? x - w : x;
+  const s = outBack(k);
+  return (
+    <g transform={`translate(${x0 + w / 2} ${y + h / 2}) scale(${s}) translate(${-w / 2} ${-h / 2})`} opacity={c01(k * 3)}>
+      <rect x={3} y={6} width={w} height={h} rx={12} fill="#000" opacity={0.3} />
+      <rect x={0} y={0} width={w} height={h} rx={12} fill={fill} />
+      <text x={w / 2} y={h / 2 + size * 0.36} textAnchor="middle" fontFamily={SANS} fontWeight={800} fontSize={size} fill={color} letterSpacing={1}>
+        {text}
+      </text>
+    </g>
+  );
+};
+
+// A flat, faceless figure: coat, shirt, tie, head with hair. Arms by angle (degrees, 0 = down).
+type Arm = [number, number];
+const Person: React.FC<{x: number; y: number; s?: number; coat?: string; tie?: string; hair?: string; l?: Arm; r?: Arm; head?: number; hat?: string; hood?: boolean; vest?: boolean; prop?: React.ReactNode}> = ({
+  x, y, s = 1, coat = COAT, tie = RED, hair = HAIR, l = [8, 10], r = [-8, -10], head = 0, hat, hood, vest, prop,
+}) => {
+  const arm = (side: number, a: Arm) => {
+    const sx = side * 92;
+    const sy = -400;
+    const a1 = ((side * a[0]) * Math.PI) / 180;
+    const ex = sx + Math.sin(a1) * 130;
+    const ey = sy + Math.cos(a1) * 130;
+    const a2 = ((side * (a[0] + a[1])) * Math.PI) / 180;
+    const hx = ex + Math.sin(a2) * 120;
+    const hy = ey + Math.cos(a2) * 120;
+    return (
+      <g>
+        <path d={`M${sx} ${sy} L${ex} ${ey} L${hx} ${hy}`} stroke={coat} strokeWidth={50} strokeLinecap="round" strokeLinejoin="round" fill="none" />
+        <circle cx={hx} cy={hy} r={24} fill={SKIN} />
+      </g>
+    );
+  };
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s})`}>
+      <rect x={-70} y={-140} width={58} height={140} rx={20} fill="#151d2b" />
+      <rect x={12} y={-140} width={58} height={140} rx={20} fill="#151d2b" />
+      <path d="M-110 -150 Q-118 -420 -70 -440 L70 -440 Q118 -420 110 -150 Z" fill={coat} />
+      {!hood && !vest && <path d="M-34 -440 L0 -330 L34 -440 Z" fill="#f3f1ea" />}
+      {!hood && !vest && <path d="M-9 -425 L9 -425 L14 -330 L0 -300 L-14 -330 Z" fill={tie} />}
+      {vest && <path d="M-80 -420 L80 -420 L86 -170 L-86 -170 Z" fill={ORANGE} />}
+      {vest && <rect x={-86} y={-280} width={172} height={18} fill="#e9eef2" />}
+      {arm(-1, l)}
+      {arm(1, r)}
+      <g transform={`rotate(${head} 0 -470)`}>
+        <rect x={-22} y={-470} width={44} height={40} fill={SKIN} />
+        {hood && <circle cx={0} cy={-505} r={78} fill="#e9dcc6" />}
+        {hood && <circle cx={0} cy={-505} r={66} fill={coat} />}
+        <ellipse cx={0} cy={-505} rx={50} ry={56} fill={SKIN} />
+        {!hat && !hood && <path d="M-52 -505 Q-54 -575 0 -572 Q54 -575 52 -505 Q40 -540 0 -540 Q-40 -540 -52 -505 Z" fill={hair} />}
+        {hat && <path d="M-64 -520 Q-60 -590 0 -592 Q60 -590 64 -520 Z" fill={hat} />}
+        {hat && <rect x={-78} y={-526} width={156} height={14} rx={7} fill={hat} />}
+      </g>
+      {prop}
+    </g>
+  );
+};
+
+const Lectern: React.FC<{x: number; y: number; s?: number}> = ({x, y, s = 1}) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`}>
+    <path d="M-170 -300 L170 -300 L140 0 L-140 0 Z" fill={WOOD} />
+    <rect x={-190} y={-320} width={380} height={34} rx={8} fill={WOOD2} />
+    <path d="M-120 -250 L120 -250 L104 -40 L-104 -40 Z" fill="none" stroke={GOLD} strokeWidth={4} opacity={0.6} />
+  </g>
+);
+
+// The Governor's House in Juneau: white, columned portico, warm windows, holiday wreaths.
+const House: React.FC<{f: number}> = ({f}) => {
+  const cols = [];
+  for (let i = 0; i < 6; i++) cols.push(<rect key={i} x={150 + i * 150} y={420} width={40} height={470} fill="#f4f1ea" />);
+  const wins = [];
+  for (let row = 0; row < 2; row++)
+    for (let i = 0; i < 5; i++) {
+      const wx = 205 + i * 150;
+      const wy = 470 + row * 210;
+      const flick = 0.85 + 0.15 * Math.sin(f / 9 + i * 2 + row);
+      wins.push(
+        <g key={`${row}-${i}`}>
+          <rect x={wx} y={wy} width={80} height={130} fill={WARM} opacity={flick} />
+          <rect x={wx} y={wy} width={80} height={130} fill="none" stroke="#d9d4c8" strokeWidth={6} />
+          <line x1={wx + 40} y1={wy} x2={wx + 40} y2={wy + 130} stroke="#d9d4c8" strokeWidth={4} />
+          {row === 1 && <circle cx={wx + 40} cy={wy + 60} r={26} fill="none" stroke="#2f6b45" strokeWidth={12} />}
+          {row === 1 && <circle cx={wx + 40} cy={wy + 88} r={7} fill={RED} />}
+        </g>,
+      );
+    }
+  return (
+    <g>
+      <rect x={80} y={380} width={920} height={520} fill="#e6e2d8" />
+      <path d="M60 390 L540 250 L1020 390 Z" fill="#cfc9bb" />
+      <rect x={60} y={380} width={960} height={26} fill="#f4f1ea" />
+      {wins}
+      {cols}
+      <rect x={80} y={880} width={920} height={30} fill="#d8d3c6" />
+    </g>
+  );
+};
+
+const Mic: React.FC<{side: number; k: number}> = ({side, k}) => {
+  // boom from the frame edge to the lectern top
+  const x0 = side < 0 ? -40 : W + 40;
+  const y0 = side < 0 ? 760 : 700;
+  const tx = side < 0 ? 470 : 610;
+  const ty = 690;
+  const ang = (1 - outBack(k)) * 26 * side;
+  const ex = lerp(x0, tx, 1);
+  return (
+    <g transform={`rotate(${ang} ${x0} ${y0})`}>
+      <line x1={x0} y1={y0} x2={ex} y2={ty} stroke="#9aa6b8" strokeWidth={10} strokeLinecap="round" />
+      <rect x={ex - 30} y={ty - 30} width={60} height={46} rx={20} fill="#3a4152" />
+      <rect x={ex - 30} y={ty - 6} width={60} height={20} fill={side < 0 ? TEAL : GOLD} />
+    </g>
+  );
+};
+
+const Page: React.FC<{x: number; y: number; s?: number; rot?: number; title?: string; titleK?: number; tbd?: number; glow?: number}> = ({
+  x, y, s = 1, rot = 0, title = '', titleK = 1, tbd = 0, glow = 0,
+}) => {
+  const n = Math.round(title.length * c01(titleK));
+  return (
+    <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`}>
+      {glow > 0 && <rect x={-200} y={-260} width={400} height={520} rx={30} fill={GOLD} opacity={0.35 * glow} />}
+      <rect x={-166} y={-216} width={340} height={440} fill="#000" opacity={0.28} />
+      <rect x={-170} y={-220} width={340} height={440} fill={PAPER} />
+      <text x={0} y={-150} textAnchor="middle" fontFamily={SANS} fontWeight={800} fontSize={30} fill={INK} letterSpacing={1}>
+        {title.slice(0, n)}
+      </text>
+      {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => (
+        <rect key={i} x={-130} y={-100 + i * 38} width={i % 3 === 2 ? 170 : 260} height={10} rx={5} fill="#d9d1bf" />
+      ))}
+      {tbd > 0 && (
+        <g transform={`translate(0 40) rotate(-9) scale(${lerp(1.6, 1, outCubic(tbd))})`} opacity={c01(tbd * 4)}>
+          <rect x={-130} y={-62} width={260} height={124} rx={10} fill="none" stroke={RED} strokeWidth={10} />
+          <text x={0} y={36} textAnchor="middle" fontFamily={SANS} fontWeight={900} fontSize={104} fill={RED} letterSpacing={6}>
+            TBD
+          </text>
+        </g>
+      )}
+    </g>
+  );
+};
+
+const Bubble: React.FC<{x: number; y: number; k: number; color: string; flip?: boolean; s?: number}> = ({x, y, k, color, flip, s = 1}) => {
+  if (k <= 0) return null;
+  const sc = outBack(k) * s;
+  return (
+    <g transform={`translate(${x} ${y}) scale(${flip ? -sc : sc} ${sc})`} opacity={c01(k * 3)}>
+      <path d="M-90 -60 Q-90 -100 -50 -100 L90 -100 Q130 -100 130 -60 L130 0 Q130 40 90 40 L-30 40 L-80 80 L-60 40 Q-90 40 -90 0 Z" fill={color} />
+      <path d="M-56 -46 Q-36 -66 -16 -46 T24 -46 T64 -46 T100 -46" stroke="#fff" strokeWidth={9} fill="none" strokeLinecap="round" />
+      <path d="M-56 -8 Q-36 -28 -16 -8 T24 -8 T64 -8" stroke="#fff" strokeWidth={9} fill="none" strokeLinecap="round" />
+    </g>
+  );
+};
+
+const Credit: React.FC = () => (
+  <g>
+    <rect x={W - 560} y={150} width={500} height={56} rx={10} fill="#0b1322" opacity={0.78} />
+    <text x={W - 310} y={188} textAnchor="middle" fontFamily={SANS} fontWeight={700} fontSize={30} fill={PAPER} letterSpacing={1}>
+      SOURCE: JUNEAU INDEPENDENT
+    </text>
+  </g>
+);
+
+// --------------------------------------------------------------- the podium (s1, s2, s10, s13)
+const Podium: React.FC<{f: number; mic: number; gov: {l: Arm; r: Arm; head: number}; pageLift?: number; bubbles?: number; jan?: number; zoom?: number; cx?: number; cy?: number}> = ({
+  f, mic, gov, pageLift = 0, bubbles = 0, jan = 0, zoom = 1, cx = 540, cy = 760,
+}) => {
+  const b = outCubic(bubbles);
+  return (
+    <g transform={`translate(${cx} ${cy}) scale(${zoom}) translate(${-540} ${-760})`}>
+      <House f={f} />
+      <ellipse cx={540} cy={640} rx={360} ry={260} fill="url(#v1glow)" />
+      <rect x={0} y={900} width={W} height={H - 900} fill="#dfe6ee" />
+      <rect x={0} y={900} width={W} height={18} fill="#c3cdd9" />
+      <Person x={540} y={1060} s={0.82} l={gov.l} r={gov.r} head={gov.head} />
+      <Page x={540} y={lerp(800, 610, outCubic(pageLift))} s={lerp(0.34, 0.5, outCubic(pageLift))} rot={lerp(-4, 0, pageLift)} title="DATA CENTER RULES" titleK={pageLift > 0 ? 1 : 0} glow={b} />
+      <Lectern x={540} y={1100} s={0.9} />
+      <Mic side={-1} k={mic} />
+      <Mic side={1} k={mic} />
+      {bubbles > 0 && (
+        <>
+          <Bubble x={lerp(-160, 400, b)} y={lerp(420, 560, b)} k={c01(bubbles * 2)} color={TEAL} s={lerp(1, 0.55, b)} />
+          <Bubble x={lerp(W + 160, 680, b)} y={lerp(380, 540, b)} k={c01(bubbles * 2)} color={ORANGE} flip s={lerp(1, 0.55, b)} />
+        </>
+      )}
+      {jan > 0 && (
+        <g transform={`translate(860 360) rotate(${lerp(-90, 0, outBack(jan))})`} opacity={c01(jan * 3)}>
+          <rect x={-110} y={-20} width={220} height={230} rx={14} fill={PAPER} />
+          <rect x={-110} y={-20} width={220} height={66} rx={14} fill={RED} />
+          <text x={0} y={26} textAnchor="middle" fontFamily={SANS} fontWeight={900} fontSize={38} fill="#fff" letterSpacing={2}>
+            JANUARY
+          </text>
+          {[0, 1, 2, 3].map((r) =>
+            [0, 1, 2, 3, 4].map((c) => <rect key={`${r}${c}`} x={-90 + c * 38} y={70 + r * 34} width={26} height={22} rx={4} fill="#d9d1bf" />),
+          )}
+        </g>
+      )}
+    </g>
+  );
+};
+
+// --------------------------------------------------------------- Alaska map (s5, s11)
+const MAPW = 920;
+const MAPX = 80;
+const MAPY = 360;
+const NS_POLY = (() => {
+  // the band north of 68.5 N, closed above the coast; clipped by the state outline
+  const pts: string[] = [];
+  for (let lon = -170; lon <= -140; lon += 1) {
+    const [x, y] = akProject(lon, 68.5, {x: MAPX, y: MAPY, w: MAPW});
+    pts.push(`${x.toFixed(1)},${y.toFixed(1)}`);
+  }
+  for (let lon = -140; lon >= -170; lon -= 1) {
+    const [x, y] = akProject(lon, 73, {x: MAPX, y: MAPY, w: MAPW});
+    pts.push(`${x.toFixed(1)},${y.toFixed(1)}`);
+  }
+  return pts.join(' ');
+})();
+const JNU = akProject(-134.4197222, 58.3019444, {x: MAPX, y: MAPY, w: MAPW});
+
+const AkMap: React.FC<{draw?: number; fill?: number; grid?: number; frameK?: number; ns?: number; line?: number; pin?: number}> = ({
+  draw = 1, fill = 1, grid = 0, frameK = 0, ns = 0, line = 0, pin = 0,
+}) => {
+  const sc = MAPW / 1000;
+  const mh = akHeight(MAPW);
+  const gl: React.ReactNode[] = [];
+  const nLines = 14;
+  for (let i = 0; i < nLines; i++) {
+    const k = c01(grid * nLines - (nLines - 1 - i) * 0.6);
+    const y = MAPY + mh - (i + 0.5) * (mh / nLines);
+    gl.push(<rect key={i} x={MAPX} y={y - 3} width={MAPW * outCubic(k)} height={6} fill={GOLD} opacity={0.75} />);
+  }
+  const [nx, ny] = akProject(-151, 70.0, {x: MAPX, y: MAPY, w: MAPW});
+  const lk = outCubic(line);
+  return (
+    <g>
+      <defs>
+        <clipPath id="v1ak">
+          <path d={AK_GEO_PATH} transform={`translate(${MAPX} ${MAPY}) scale(${sc})`} />
+        </clipPath>
+      </defs>
+      <path d={AK_GEO_PATH} transform={`translate(${MAPX} ${MAPY}) scale(${sc})`} fill="#2f4668" opacity={fill} />
+      <path d={AK_GEO_PATH} transform={`translate(${MAPX} ${MAPY}) scale(${sc})`} fill="none" stroke={SNOW} strokeWidth={2.2 / sc}
+        pathLength={1} strokeDasharray={`${draw} 1`} />
+      <g clipPath="url(#v1ak)">{gl}</g>
+      {ns > 0 && <polygon points={NS_POLY} fill={GOLD} opacity={0.55 * outCubic(ns)} clipPath="url(#v1ak)" />}
+      {frameK > 0 && (
+        <rect x={MAPX - 20} y={MAPY - 20} width={MAPW + 40} height={mh + 40} rx={18} fill="none" stroke={GOLD} strokeWidth={8}
+          strokeDasharray="28 18" opacity={outCubic(frameK)} />
+      )}
+      {line > 0 && (
+        <>
+          <clipPath id="v1ln">
+            <circle cx={JNU[0]} cy={JNU[1]} r={lk * 1300} />
+          </clipPath>
+          <path d={`M${JNU[0]} ${JNU[1]} Q${(JNU[0] + nx) / 2 + 60} ${(JNU[1] + ny) / 2 + 40} ${nx} ${ny}`} fill="none" stroke={SNOW}
+            strokeWidth={8} strokeDasharray="22 16" strokeLinecap="round" clipPath="url(#v1ln)" />
+        </>
+      )}
+      {pin > 0 && (
+        <g transform={`translate(${JNU[0]} ${JNU[1]}) scale(${outBack(pin)})`}>
+          <circle r={16} fill={RED} stroke="#fff" strokeWidth={5} />
+        </g>
+      )}
+      {pin > 0 && (
+        <text x={JNU[0] - 26} y={JNU[1] + 8} textAnchor="end" fontFamily={SANS} fontWeight={800} fontSize={44} fill={SNOW} opacity={c01(pin * 2)}>
+          JUNEAU
+        </text>
+      )}
+    </g>
+  );
+};
+
+// --------------------------------------------------------------- the component
+const V1Film: React.FC<Props> = ({film, shot, frame}) => {
+  const f = frame;
+  const at = (line: string, word: string, off = 0) => {
+    try {
+      return resolveAt({line, word, offset_s: off} as any, film.timing);
+    } catch (e) {
+      return shot.from;
+    }
+  };
+  const after = (fr: number, s: number) => c01((f - fr) / (s * FPS));
+  const ramp = (fr: number, s: number) => outCubic(after(fr, s));
+  const local = (f - shot.from) / Math.max(1, shot.dur);
+  const id = shot.shot_id;
+  let body: React.ReactNode = null;
+  let snow = 1;
+
+  if (id === 's1') {
+    const mic = after(at('l1', '15th', 0.08) - 10, 0.33);
+    body = <Podium f={f} mic={lerp(0.55, 1, mic)} gov={{l: [10, 12], r: [-10, -12], head: lerp(-6, 0, local)}} zoom={lerp(1, 1.04, local)} />;
+    body = (
+      <>
+        {body}
+        <Chip x={540} y={980} text="GOVERNOR'S HOUSE, JUNEAU" k={after(at('l1', '15th', 0.08) + 19, 0.35)} size={40} />
+      </>
+    );
+  } else if (id === 's2') {
+    const catchL = after(at('l1', 'fielded', 0.1) - 6, 0.25);
+    const card1 = after(at('l1', 'data', 0.08) - 9, 0.3);
+    const card2 = after(at('l1', 'AI') - 7, 0.25);
+    const gov = {l: [lerp(10, 150, outBack(catchL)), lerp(12, 30, catchL)] as Arm, r: [lerp(-10, -140, outBack(card2)), lerp(-12, -30, card2)] as Arm, head: lerp(0, -8, card1) + lerp(0, 14, card2)};
+    const z = lerp(1.85, 1.95, local);
+    body = (
+      <>
+        <Podium f={f} mic={1} gov={gov} zoom={z} cx={540} cy={1150} />
+        <g transform={`translate(${lerp(-420, 250, outCubic(card1))} ${lerp(260, 420, outCubic(card1))}) rotate(${lerp(-30, -8, card1)})`}>
+          <rect x={-200} y={-70} width={400} height={140} rx={14} fill={PAPER} />
+          <text x={0} y={18} textAnchor="middle" fontFamily={SANS} fontWeight={900} fontSize={50} fill={INK}>DATA CENTERS?</text>
+        </g>
+        <g transform={`translate(${lerp(W + 300, 830, outCubic(card2))} ${lerp(240, 380, outCubic(card2))}) rotate(${lerp(30, 8, card2)})`}>
+          <rect x={-110} y={-70} width={220} height={140} rx={14} fill={GOLD} />
+          <text x={0} y={22} textAnchor="middle" fontFamily={SANS} fontWeight={900} fontSize={64} fill={INK}>AI?</text>
+        </g>
+      </>
+    );
+  } else if (id === 's3') {
+    const write = ramp(shot.from, 0.9);
+    const under = ramp(at('l1', 'reported', 0.05) - 5, 0.35);
+    const badge = after(at('l1', 'Juneau') - 6, 0.3);
+    const penX = 230 + 620 * (under > 0 ? under : write);
+    const penY = under > 0 ? 742 : 640 + (write > 0.5 ? 80 : 0);
+    body = (
+      <g transform={`rotate(-4 540 700) translate(0 ${lerp(10, -10, local)})`}>
+        <rect x={0} y={0} width={W} height={H} fill="#3b2a1e" />
+        <rect x={150} y={330} width={780} height={900} rx={10} fill="#f7e88a" />
+        <rect x={150} y={330} width={780} height={90} fill="#c2412f" />
+        {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map((i) => (
+          <line key={i} x1={150} y1={470 + i * 62} x2={930} y2={470 + i * 62} stroke="#8fb3d9" strokeWidth={3} />
+        ))}
+        <clipPath id="v1w1"><rect x={200} y={480} width={700 * c01(write * 2)} height={80} /></clipPath>
+        <clipPath id="v1w2"><rect x={200} y={600} width={700 * c01(write * 2 - 1)} height={80} /></clipPath>
+        <text x={210} y={518} fontFamily={HAND} fontStyle="italic" fontSize={46} fill="#1d3a75" clipPath="url(#v1w1)">Dec. 15, Governor's House</text>
+        <text x={210} y={642} fontFamily={HAND} fontStyle="italic" fontWeight={700} fontSize={54} fill="#1d3a75" clipPath="url(#v1w2)">Q: data centers + AI?</text>
+        <rect x={210} y={662} width={560 * under} height={9} rx={4} fill="#1d3a75" />
+        <g transform={`translate(${penX} ${penY}) rotate(35)`}>
+          <rect x={-12} y={-230} width={24} height={230} rx={8} fill="#22324d" />
+          <path d="M-12 0 L12 0 L0 34 Z" fill="#c9b27a" />
+        </g>
+        <g transform={`translate(640 ${lerp(1400, 900, outBack(badge))}) rotate(6)`}>
+          <rect x={-250} y={-90} width={500} height={200} rx={18} fill={PAPER} stroke="#9aa6b8" strokeWidth={4} />
+          <rect x={-250} y={-90} width={500} height={56} rx={18} fill={INK} />
+          <text x={0} y={-50} textAnchor="middle" fontFamily={SANS} fontWeight={800} fontSize={30} fill={PAPER} letterSpacing={4}>PRESS</text>
+          <text x={0} y={40} textAnchor="middle" fontFamily={SANS} fontWeight={900} fontSize={40} fill={INK}>JUNEAU</text>
+          <text x={0} y={88} textAnchor="middle" fontFamily={SANS} fontWeight={900} fontSize={40} fill={INK}>INDEPENDENT</text>
+        </g>
+      </g>
+    );
+    snow = 0;
+  } else if (id === 's4') {
+    const set = after(at('l2', 'interested', 0.03) - 12, 0.4);
+    const typ = after(at('l2', 'legislation') + 1, 0.25);
+    const handIn = outCubic(set);
+    const out = after(at('l2', 'interested', 0.03) + 6, 0.5);
+    body = (
+      <g>
+        <rect x={0} y={0} width={W} height={H} fill={WOOD2} />
+        {[0, 1, 2, 3, 4, 5, 6].map((i) => (
+          <path key={i} d={`M0 ${200 + i * 260} Q540 ${170 + i * 260 + 30 * Math.sin(i)} 1080 ${210 + i * 260}`} stroke={WOOD} strokeWidth={30} fill="none" opacity={0.5} />
+        ))}
+        <g transform="translate(860 360)">
+          <circle r={95} fill="#d9d3c6" />
+          <circle r={74} fill="#3a2418" />
+        </g>
+        <rect x={150} y={980} width={300} height={22} rx={10} fill="#22324d" transform="rotate(-18 300 990)" />
+        <Page x={lerp(560, 520, handIn)} y={lerp(1500, 720, handIn)} s={1.35} rot={lerp(14, -3, handIn)} title="DATA CENTER RULES" titleK={typ} />
+        <g transform={`translate(${lerp(600, 560, handIn) + 200 * out} ${lerp(1720, 1000, handIn) + 900 * outCubic(out)})`}>
+          <rect x={-70} y={0} width={140} height={700} fill={COAT} />
+          <rect x={-70} y={-10} width={140} height={40} fill="#f3f1ea" />
+          <ellipse cx={0} cy={-50} rx={78} ry={70} fill={SKIN} />
+        </g>
+      </g>
+    );
+    snow = 0;
+  } else if (id === 's5') {
+    const shrink = ramp(shot.from, 0.6);
+    const grid = after(at('l2', 'regulating') - 3, at('l2', 'development', 0.02) / FPS - at('l2', 'regulating') / FPS + 0.1);
+    const fr = after(at('l2', 'Alaska') - 8, 0.4);
+    body = (
+      <g transform={`translate(540 640) scale(${lerp(1, 1.05, local)}) translate(-540 -640)`}>
+        <AkMap draw={ramp(shot.from, 0.7)} fill={ramp(shot.from + 6, 0.6)} grid={grid} frameK={fr} />
+        <Page x={lerp(540, 200, shrink)} y={lerp(700, 1000, shrink)} s={lerp(1.35, 0.42, shrink)} rot={lerp(-3, -6, shrink)} title="DATA CENTER RULES" />
+        <Chip x={720} y={980} text="STATEWIDE" k={after(at('l2', 'Alaska', 0.03) - 6, 0.35)} fill={GOLD} size={48} />
+      </g>
+    );
+    snow = 0.5;
+  } else if (id === 's6') {
+    const swingL = after(at('l3', 'Legislature', 0.07) - 9, 0.35);
+    const swingR = after(at('l3', 'administration') + 6, 0.4);
+    const back = after(at('l3', 'still') - 6, 0.5);
+    const ang = lerp(lerp(0, -28, inOut(swingL)), 28, inOut(swingR)) * (1 - inOut(back)) + Math.sin(f / 7) * 3;
+    const desks = [];
+    for (let r = 0; r < 3; r++) for (let c = 0; c < 4; c++) desks.push(<rect key={`${r}${c}`} x={40 + c * 105 + r * 12} y={860 + r * 90} width={84} height={40} rx={6} fill={WOOD} />);
+    body = (
+      <g transform={`translate(${lerp(-20, 20, local)} 0)`}>
+        <rect x={0} y={0} width={W} height={H} fill="#1c2638" />
+        <rect x={0} y={300} width={520} height={1000} fill="#5a2f28" />
+        {[0, 1, 2, 3].map((i) => <rect key={i} x={60 + i * 120} y={340} width={36} height={420} fill="#ece6da" />)}
+        <rect x={40} y={300} width={460} height={40} fill="#ece6da" />
+        <rect x={150} y={770} width={240} height={70} fill={WOOD2} />
+        {desks}
+        <rect x={560} y={300} width={520} height={1000} fill="#22344f" />
+        <rect x={640} y={820} width={360} height={60} rx={8} fill={WOOD} />
+        <rect x={660} y={880} width={30} height={260} fill={WOOD2} />
+        <rect x={950} y={880} width={30} height={260} fill={WOOD2} />
+        <rect x={930} y={420} width={8} height={400} fill="#b9b2a2" />
+        <rect x={938} y={430} width={110} height={74} fill="#1f3f8a" />
+        <g transform="translate(993 467)">
+          <polygon points="0,-18 5,-6 18,-6 8,2 12,15 0,7 -12,15 -8,2 -18,-6 -5,-6" fill={GOLD} />
+        </g>
+        <rect x={720} y={760} width={200} height={60} rx={6} fill="#3a4152" />
+        <rect x={536} y={300} width={8} height={1000} fill={GOLD} opacity={0.5} />
+        <g transform={`translate(540 230) rotate(${ang})`}>
+          <line x1={0} y1={0} x2={0} y2={300} stroke="#9aa6b8" strokeWidth={5} />
+          <Page x={0} y={420} s={0.55} title="DATA CENTER RULES" />
+        </g>
+        <Chip x={270} y={1160} text="HOUSE AND SENATE" k={after(at('l3', 'or') + 1, 0.35)} size={40} />
+        <Chip x={810} y={1160} text="EXECUTIVE BRANCH" k={after(at('l3', 'administration', 0.03), 0.35)} size={40} />
+      </g>
+    );
+    snow = 0;
+  } else if (id === 's7') {
+    const hit = at('l3', 'determined', 0.04);
+    const down = c01((f - (hit - 9)) / 9);
+    const up = c01((f - hit - 6) / 12);
+    const stampY = f < hit ? lerp(-200, 560, Math.pow(down, 2)) + Math.sin(f / 4) * (1 - down) * 14 : lerp(560, -300, outCubic(up));
+    const shake = f >= hit && f < hit + 5 ? (hit + 5 - f) * 3 : 0;
+    body = (
+      <g transform={`translate(${shake} 0)`}>
+        <rect x={0} y={0} width={W} height={H} fill={WOOD2} />
+        <Page x={540} y={720} s={2.2} rot={-2} title="DATA CENTER RULES" tbd={after(hit, 0.15)} />
+        <g transform={`translate(540 ${stampY})`}>
+          <rect x={-150} y={0} width={300} height={70} rx={10} fill="#7d2a1f" />
+          <rect x={-40} y={-260} width={80} height={260} rx={20} fill={WOOD} />
+          <ellipse cx={0} cy={-270} rx={90} ry={50} fill={WOOD2} />
+        </g>
+      </g>
+    );
+    snow = 0;
+  } else if (id === 's8') {
+    const open = after(at('l4', 'executive', 0.05) - 8, 0.45);
+    body = (
+      <g transform={`translate(540 700) scale(${lerp(1, 1.06, local)}) translate(-540 -700)`}>
+        <rect x={0} y={0} width={W} height={H} fill={WOOD2} />
+        <Page x={300} y={700} s={1.0} rot={-6} title="DATA CENTER RULES" tbd={1} />
+        <g transform="translate(560 420)">
+          <rect x={0} y={0} width={440} height={560} rx={16} fill="#1f3f8a" opacity={0.35} stroke={GOLD} strokeWidth={8} strokeDasharray="30 20" />
+          <g transform={`translate(0 0) skewY(${lerp(0, -12, open)}) scale(${lerp(1, 0.2, outCubic(open))} 1)`}>
+            <rect x={0} y={0} width={440} height={560} rx={16} fill="#2a4f9e" stroke={GOLD} strokeWidth={8} strokeDasharray="30 20" />
+            <text x={220} y={250} textAnchor="middle" fontFamily={SANS} fontWeight={900} fontSize={50} fill={PAPER} opacity={1 - open}>EXECUTIVE</text>
+            <text x={220} y={315} textAnchor="middle" fontFamily={SANS} fontWeight={900} fontSize={50} fill={PAPER} opacity={1 - open}>ORDER</text>
+          </g>
+          <text x={240} y={340} textAnchor="middle" fontFamily={SANS} fontWeight={900} fontSize={220} fill={GOLD} opacity={c01(open * 2 - 0.6)}>?</text>
+        </g>
+      </g>
+    );
+    snow = 0;
+  } else if (id === 's9') {
+    const talk = after(at('l4', 'conversation', 0.08) - 8, 0.35);
+    const plate = after(at('l4', 'Department') - 6, 0.35);
+    const nod = Math.sin(c01((f - at('l4', 'Resources', 0.1) + 6) / 18) * Math.PI) * 12;
+    const bob = Math.sin(f / 6) * 6;
+    body = (
+      <g transform={`translate(540 760) scale(${lerp(1, 1.05, local)}) translate(-540 -760)`}>
+        <rect x={0} y={0} width={W} height={H} fill="#22344f" />
+        <rect x={290} y={260} width={500} height={320} fill="#7fa3c7" />
+        <path d="M290 580 L400 420 L470 500 L560 360 L680 520 L790 430 L790 580 Z" fill="#e9eef4" />
+        <path d="M290 580 L400 420 L470 500 L560 360 L680 520 L790 430 L790 580 Z" fill="#4f6b8c" opacity={0.35} />
+        <rect x={290} y={260} width={500} height={320} fill="none" stroke="#d9d4c8" strokeWidth={14} />
+        <Person x={250} y={1110} s={0.78} l={[10, 12]} r={[lerp(-10, -70, talk), lerp(-12, -40, talk)]} head={6} />
+        <Person x={830} y={1110} s={0.78} coat="#3f5a46" tie="#c9b27a" hair="#6b5a4a" l={[10, 30]} r={[-10, -12]} head={-6 + nod} />
+        <rect x={80} y={880} width={920} height={40} rx={10} fill={WOOD} />
+        <rect x={120} y={920} width={40} height={280} fill={WOOD2} />
+        <rect x={920} y={920} width={40} height={280} fill={WOOD2} />
+        <g transform={`translate(800 880) scale(1 ${outBack(plate)})`}>
+          <path d="M-90 0 L-70 -80 L70 -80 L90 0 Z" fill={GOLD} />
+          <text x={0} y={-22} textAnchor="middle" fontFamily={SANS} fontWeight={900} fontSize={52} fill={INK}>DNR</text>
+        </g>
+        <g transform="translate(420 870) rotate(-4)">
+          <rect x={0} y={-20} width={200} height={24} fill="#2a4f9e" stroke={GOLD} strokeWidth={4} strokeDasharray="10 8" />
+        </g>
+        <Bubble x={420} y={430 + bob} k={talk} color={TEAL} s={0.9} />
+        <Bubble x={660} y={500 - bob} k={after(at('l4', 'Natural') - 4, 0.3)} color="#8fb08f" flip s={0.9} />
+      </g>
+    );
+    snow = 0;
+  } else if (id === 's10') {
+    const pt = after(at('l5', 'pointed', 0.08) - 8, 0.3);
+    const gov = {l: [10, 12] as Arm, r: [lerp(-10, -128, outBack(pt)), lerp(-12, 4, pt)] as Arm, head: lerp(0, 22, pt)};
+    body = (
+      <>
+        <Podium f={f} mic={1} gov={gov} zoom={lerp(1.45, 1.55, local)} cx={420} cy={950} />
+        <g transform="translate(900 420)" opacity={c01(pt * 2)}>
+          <circle r={70} fill="#0b1322" opacity={0.7} />
+          <polygon points="0,-58 16,0 0,-10 -16,0" fill={GOLD} />
+          <polygon points="0,58 16,0 0,10 -16,0" fill={PAPER} opacity={0.5} />
+          <text x={0} y={-82} textAnchor="middle" fontFamily={SANS} fontWeight={900} fontSize={48} fill={GOLD}>N</text>
+        </g>
+      </>
+    );
+  } else if (id === 's11') {
+    const tag = after(at('l5', 'million', 0.03) - 9, 0.4);
+    const lineK = after(at('l5', 'data', 0) - 4, at('l5', 'North') / FPS - at('l5', 'data') / FPS + 0.1);
+    const ns = after(at('l5', 'North') - 3, 0.4);
+    const sway = Math.sin(f / 9) * 3 * (1 - c01(tag - 1));
+    body = (
+      <g transform={`translate(540 600) scale(${lerp(1.02, 1.1, local)}) translate(-540 -600)`}>
+        <AkMap draw={1} fill={1} ns={ns} line={lineK} pin={ramp(shot.from, 0.35)} />
+        <g transform={`translate(560 ${lerp(-160, 330, outBack(tag))}) rotate(${-4 + sway})`}>
+          <line x1={-150} y1={-40} x2={-150} y2={-200} stroke="#9aa6b8" strokeWidth={4} />
+          <rect x={-250} y={-40} width={500} height={150} rx={16} fill={GOLD} />
+          <circle cx={-150} cy={-14} r={10} fill={SKY0} />
+          <text x={0} y={48} textAnchor="middle" fontFamily={SANS} fontWeight={900} fontSize={64} fill={INK}>$500 MILLION</text>
+          <text x={0} y={92} textAnchor="middle" fontFamily={SANS} fontWeight={800} fontSize={34} fill={INK} letterSpacing={3}>PROPOSED</text>
+        </g>
+        <text x={540} y={1080} textAnchor="middle" fontFamily={SANS} fontWeight={700} fontSize={30} fill={PAPER} opacity={0.85 * ns}>
+          NORTH SLOPE SHADING IS ILLUSTRATIVE
+        </text>
+      </g>
+    );
+    snow = 0.5;
+  } else if (id === 's12') {
+    const pub = after(at('l6', 'public', 0.05) - 8, 0.35);
+    const ind = after(at('l6', 'industry', 0.05) - 8, 0.35);
+    const lift = (k: number, i: number) => lerp(0, -40, outBack(c01(k * 1.4 - i * 0.15)));
+    const parka = [RED, TEAL, GOLD];
+    body = (
+      <g transform={`translate(${lerp(30, -30, local)} 0)`}>
+        <rect x={0} y={900} width={W} height={H - 900} fill="#dfe6ee" />
+        <path d="M0 900 L180 640 L330 780 L520 560 L700 760 L860 620 L1080 820 L1080 900 Z" fill="#40597a" />
+        {[0, 1, 2].map((i) => (
+          <Person key={`p${i}`} x={90 + i * 140} y={1120 - (i % 2) * 30} s={0.5} coat={parka[i]} hood l={[10, 12]} r={[lerp(-10, -150, outBack(c01(pub * 1.4 - i * 0.15))), -20]} head={lift(pub, i) / 8} />
+        ))}
+        {[0, 1, 2].map((i) => (
+          <Person key={`i${i}`} x={730 + i * 140} y={1120 - ((i + 1) % 2) * 30} s={0.5} coat="#3a4152" vest hat="#f4f1ea" l={[lerp(10, 150, outBack(c01(ind * 1.4 - i * 0.15))), 20]} r={[-10, -12]} head={-lift(ind, i) / 8} />
+        ))}
+        <Bubble x={250} y={480 + Math.sin(f / 6) * 8} k={pub} color={TEAL} />
+        <Bubble x={830} y={460 - Math.sin(f / 6) * 8} k={ind} color={ORANGE} flip />
+      </g>
+    );
+  } else if (id === 's13') {
+    const conv = after(at('l6', 'converge', 0.06) - 12, 0.4);
+    const lift = after(at('l6', 'session', 0.06) - 8, 0.4);
+    const jan = after(at('l6', 'January') - 6, 0.35);
+    const gov = {l: [lerp(10, 40, lift), lerp(12, 60, lift)] as Arm, r: [lerp(-10, -40, lift), lerp(-12, -60, lift)] as Arm, head: 0};
+    body = <Podium f={f} mic={1} gov={gov} pageLift={lift} bubbles={conv} jan={jan} />;
+    body = (
+      <>
+        {body}
+      </>
+    );
+  }
+
+  return (
+    <svg width={W} height={H} style={{position: 'absolute', left: 0, top: 0}}>
+      <Sky />
+      {body}
+      {snow > 0 && <Snow f={f} o={snow} />}
+      <Credit />
+    </svg>
+  );
+};
+export default V1Film;

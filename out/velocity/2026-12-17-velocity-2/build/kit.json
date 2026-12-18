@@ -36,6 +36,16 @@
      }
     },
     {
+     "id": "k_s4",
+     "type": "chip",
+     "x": -400,
+     "y": -400,
+     "args": {
+      "text": ".",
+      "fill": "#000"
+     }
+    },
+    {
      "id": "k_s5",
      "type": "chip",
      "x": -400,
@@ -106,6 +116,16 @@
      }
     },
     {
+     "id": "k_s13",
+     "type": "chip",
+     "x": -400,
+     "y": -400,
+     "args": {
+      "text": ".",
+      "fill": "#000"
+     }
+    },
+    {
      "id": "k_s14",
      "type": "chip",
      "x": -400,
@@ -139,6 +159,14 @@
      "at": {
       "line": "l2",
       "word": "four"
+     }
+    },
+    {
+     "prop": "k_s4",
+     "act": "show",
+     "at": {
+      "line": "l2",
+      "word": "looking"
      }
     },
     {
@@ -198,122 +226,19 @@
      }
     },
     {
+     "prop": "k_s13",
+     "act": "show",
+     "at": {
+      "line": "l6",
+      "word": "reviews"
+     }
+    },
+    {
      "prop": "k_s14",
      "act": "show",
      "at": {
       "line": "l6",
       "word": "pause"
-     }
-    }
-   ]
-  },
-  "office": {
-   "set": "office",
-   "set_args": {
-    "easel_x": 730,
-    "easel_y0": 585,
-    "easel_y1": 1385,
-    "easel_w": 500
-   },
-   "actors": [
-    {
-     "id": "wp",
-     "cast": "official",
-     "x": 300,
-     "y": 1560,
-     "scale": 1.5,
-     "speaks": false,
-     "emotion": "neutral",
-     "look_at": "prop:list"
-    }
-   ],
-   "props": [
-    {
-     "id": "list",
-     "type": "notice",
-     "x": 510,
-     "y": 640,
-     "args": {
-      "ref": "AIDEA  /  UNDER REVIEW",
-      "title": "Recent decisions",
-      "subtitle": "Reported by KTUU, December 16th",
-      "rows": [
-       "Alaska Data Corporation data center investments",
-       "Houston state land transfer",
-       "Proposed 3D seismic exploration program",
-       "Fiber project decisions, last month",
-       "How gains and losses were accounted"
-      ]
-     }
-    },
-    {
-     "id": "nameplate",
-     "type": "chip",
-     "x": 300,
-     "y": 1120,
-     "args": {
-      "text": "BECKY WINDT PEARSON",
-      "fill": "#1f3346"
-     }
-    }
-   ],
-   "events": [
-    {
-     "prop": "list",
-     "act": "cascade",
-     "at": {
-      "s": 0
-     },
-     "until": {
-      "s": 8.3
-     }
-    },
-    {
-     "prop": "nameplate",
-     "act": "show",
-     "at": {
-      "line": "l2",
-      "word": "Becky"
-     }
-    },
-    {
-     "actor": "wp",
-     "gesture": "lean",
-     "at": {
-      "line": "l2",
-      "word": "looking"
-     },
-     "target": "prop:list.row1"
-    },
-    {
-     "prop": "list",
-     "act": "highlight",
-     "at": {
-      "line": "l2",
-      "word": "decisions"
-     },
-     "args": {
-      "row": 1
-     }
-    },
-    {
-     "actor": "wp",
-     "gesture": "holdup",
-     "at": {
-      "line": "l6",
-      "word": "reviews"
-     },
-     "hold_s": 1.0
-    },
-    {
-     "prop": "list",
-     "act": "dim",
-     "at": {
-      "line": "l6",
-      "word": "agency"
-     },
-     "args": {
-      "except": -1
      }
     }
    ]
@@ -333,8 +258,8 @@
    "component": "V2Film"
   },
   "s4": {
-   "scene": "office",
-   "subject": "actor:wp.chest"
+   "scene": "film",
+   "component": "V2Film"
   },
   "s5": {
    "scene": "film",
@@ -365,8 +290,8 @@
    "component": "V2Film"
   },
   "s13": {
-   "scene": "office",
-   "subject": "actor:wp.chest"
+   "scene": "film",
+   "component": "V2Film"
   },
   "s14": {
    "scene": "film",

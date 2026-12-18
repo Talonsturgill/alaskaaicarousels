@@ -1,0 +1,825 @@
+{
+ "kind": "voice_timing",
+ "version": 1,
+ "voice_sha256": "709d05aed40dc094b18dac91d7338bb157a29107b06a9e6be8bd04fbe2adf361",
+ "locked_utc": "2026-12-18T07:42:58Z",
+ "voice": "Sulafat",
+ "narration_sha256": "50108a6d5ad03c77ac8ac60999e59831462b4f6cec950a4d1068d0da801163a2",
+ "pauses": [
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.7
+ ],
+ "takes_sha256": "766a2e62bbe511c9151243d0413c52f4884ede95cb7ca0ee39eb576292df8e54",
+ "lead_s": 0.15,
+ "gap_s": 0.3,
+ "method": "whisper",
+ "lines": [
+  {
+   "index": 0,
+   "text": "December 15th, Alaska's governor fielded data centers and AI questions, the Juneau Independent reported.",
+   "start_s": 0.15,
+   "end_s": 5.97,
+   "take": ".tmp/reel-voice/ca1b549d48565b0b73fd.wav",
+   "seconds": 6.16
+  },
+  {
+   "index": 1,
+   "text": "So he said he's very interested in legislation regulating data center development in Alaska.",
+   "start_s": 6.61,
+   "end_s": 11.63,
+   "take": ".tmp/reel-voice/8f32e2d03ec4cbac7665.wav",
+   "seconds": 5.47
+  },
+  {
+   "index": 2,
+   "text": "But whether it comes from the Legislature or his administration, he said, is still to be determined.",
+   "start_s": 12.38,
+   "end_s": 17.14,
+   "take": ".tmp/reel-voice/ef6a8a37d8ed67883a82.wav",
+   "seconds": 5.1
+  },
+  {
+   "index": 3,
+   "text": "So an executive order meanwhile would need a conversation with the Department of Natural Resources, he said.",
+   "start_s": 17.78,
+   "end_s": 22.78,
+   "take": ".tmp/reel-voice/fd3a5596fde4fda319ef.wav",
+   "seconds": 5.21
+  },
+  {
+   "index": 4,
+   "text": "Yet he pointed to a proposed five hundred million dollar data center on the North Slope.",
+   "start_s": 23.29,
+   "end_s": 28.27,
+   "take": ".tmp/reel-voice/cf6ec85a99173b28dc61.wav",
+   "seconds": 4.98
+  },
+  {
+   "index": 5,
+   "text": "So he hopes public and industry voices converge in the legislative session that opens in January.",
+   "start_s": 28.97,
+   "end_s": 34.13,
+   "take": ".tmp/reel-voice/1d6839527a859f89852c.wav",
+   "seconds": 5.55
+  }
+ ],
+ "words": [
+  {
+   "w": "December",
+   "norm": "december",
+   "start_s": 0.15,
+   "end_s": 0.47,
+   "line": 0,
+   "i": 0
+  },
+  {
+   "w": "15th",
+   "norm": "15th",
+   "start_s": 0.47,
+   "end_s": 1.41,
+   "line": 0,
+   "i": 1
+  },
+  {
+   "w": "Alaska's",
+   "norm": "alaskas",
+   "start_s": 1.43,
+   "end_s": 1.93,
+   "line": 0,
+   "i": 2
+  },
+  {
+   "w": "governor",
+   "norm": "governor",
+   "start_s": 1.93,
+   "end_s": 2.19,
+   "line": 0,
+   "i": 3
+  },
+  {
+   "w": "fielded",
+   "norm": "fielded",
+   "start_s": 2.19,
+   "end_s": 2.53,
+   "line": 0,
+   "i": 4
+  },
+  {
+   "w": "data",
+   "norm": "data",
+   "start_s": 2.53,
+   "end_s": 2.89,
+   "line": 0,
+   "i": 5
+  },
+  {
+   "w": "centers",
+   "norm": "centers",
+   "start_s": 2.89,
+   "end_s": 3.29,
+   "line": 0,
+   "i": 6
+  },
+  {
+   "w": "and",
+   "norm": "and",
+   "start_s": 3.29,
+   "end_s": 3.59,
+   "line": 0,
+   "i": 7
+  },
+  {
+   "w": "AI",
+   "norm": "ai",
+   "start_s": 3.59,
+   "end_s": 3.89,
+   "line": 0,
+   "i": 8
+  },
+  {
+   "w": "questions",
+   "norm": "questions",
+   "start_s": 3.89,
+   "end_s": 4.43,
+   "line": 0,
+   "i": 9
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 4.85,
+   "end_s": 4.89,
+   "line": 0,
+   "i": 10
+  },
+  {
+   "w": "Juneau",
+   "norm": "juneau",
+   "start_s": 4.89,
+   "end_s": 5.09,
+   "line": 0,
+   "i": 11
+  },
+  {
+   "w": "Independent",
+   "norm": "independent",
+   "start_s": 5.09,
+   "end_s": 5.45,
+   "line": 0,
+   "i": 12
+  },
+  {
+   "w": "reported",
+   "norm": "reported",
+   "start_s": 5.45,
+   "end_s": 5.97,
+   "line": 0,
+   "i": 13
+  },
+  {
+   "w": "So",
+   "norm": "so",
+   "start_s": 6.61,
+   "end_s": 6.77,
+   "line": 1,
+   "i": 14
+  },
+  {
+   "w": "he",
+   "norm": "he",
+   "start_s": 6.77,
+   "end_s": 6.91,
+   "line": 1,
+   "i": 15
+  },
+  {
+   "w": "said",
+   "norm": "said",
+   "start_s": 6.91,
+   "end_s": 7.15,
+   "line": 1,
+   "i": 16
+  },
+  {
+   "w": "he's",
+   "norm": "hes",
+   "start_s": 7.15,
+   "end_s": 7.43,
+   "line": 1,
+   "i": 17
+  },
+  {
+   "w": "very",
+   "norm": "very",
+   "start_s": 7.43,
+   "end_s": 7.67,
+   "line": 1,
+   "i": 18
+  },
+  {
+   "w": "interested",
+   "norm": "interested",
+   "start_s": 7.67,
+   "end_s": 8.21,
+   "line": 1,
+   "i": 19
+  },
+  {
+   "w": "in",
+   "norm": "in",
+   "start_s": 8.21,
+   "end_s": 8.53,
+   "line": 1,
+   "i": 20
+  },
+  {
+   "w": "legislation",
+   "norm": "legislation",
+   "start_s": 8.53,
+   "end_s": 8.99,
+   "line": 1,
+   "i": 21
+  },
+  {
+   "w": "regulating",
+   "norm": "regulating",
+   "start_s": 8.99,
+   "end_s": 9.71,
+   "line": 1,
+   "i": 22
+  },
+  {
+   "w": "data",
+   "norm": "data",
+   "start_s": 9.71,
+   "end_s": 10.23,
+   "line": 1,
+   "i": 23
+  },
+  {
+   "w": "center",
+   "norm": "center",
+   "start_s": 10.23,
+   "end_s": 10.59,
+   "line": 1,
+   "i": 24
+  },
+  {
+   "w": "development",
+   "norm": "development",
+   "start_s": 10.59,
+   "end_s": 10.99,
+   "line": 1,
+   "i": 25
+  },
+  {
+   "w": "in",
+   "norm": "in",
+   "start_s": 10.99,
+   "end_s": 11.37,
+   "line": 1,
+   "i": 26
+  },
+  {
+   "w": "Alaska",
+   "norm": "alaska",
+   "start_s": 11.37,
+   "end_s": 11.63,
+   "line": 1,
+   "i": 27
+  },
+  {
+   "w": "But",
+   "norm": "but",
+   "start_s": 12.38,
+   "end_s": 12.56,
+   "line": 2,
+   "i": 28
+  },
+  {
+   "w": "whether",
+   "norm": "whether",
+   "start_s": 12.56,
+   "end_s": 12.86,
+   "line": 2,
+   "i": 29
+  },
+  {
+   "w": "it",
+   "norm": "it",
+   "start_s": 12.86,
+   "end_s": 13.08,
+   "line": 2,
+   "i": 30
+  },
+  {
+   "w": "comes",
+   "norm": "comes",
+   "start_s": 13.08,
+   "end_s": 13.32,
+   "line": 2,
+   "i": 31
+  },
+  {
+   "w": "from",
+   "norm": "from",
+   "start_s": 13.32,
+   "end_s": 13.54,
+   "line": 2,
+   "i": 32
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 13.54,
+   "end_s": 13.68,
+   "line": 2,
+   "i": 33
+  },
+  {
+   "w": "Legislature",
+   "norm": "legislature",
+   "start_s": 13.68,
+   "end_s": 14.1,
+   "line": 2,
+   "i": 34
+  },
+  {
+   "w": "or",
+   "norm": "or",
+   "start_s": 14.1,
+   "end_s": 14.56,
+   "line": 2,
+   "i": 35
+  },
+  {
+   "w": "his",
+   "norm": "his",
+   "start_s": 14.56,
+   "end_s": 14.74,
+   "line": 2,
+   "i": 36
+  },
+  {
+   "w": "administration",
+   "norm": "administration",
+   "start_s": 14.74,
+   "end_s": 15.28,
+   "line": 2,
+   "i": 37
+  },
+  {
+   "w": "he",
+   "norm": "he",
+   "start_s": 15.64,
+   "end_s": 15.68,
+   "line": 2,
+   "i": 38
+  },
+  {
+   "w": "said",
+   "norm": "said",
+   "start_s": 15.68,
+   "end_s": 15.9,
+   "line": 2,
+   "i": 39
+  },
+  {
+   "w": "is",
+   "norm": "is",
+   "start_s": 16.14,
+   "end_s": 16.22,
+   "line": 2,
+   "i": 40
+  },
+  {
+   "w": "still",
+   "norm": "still",
+   "start_s": 16.22,
+   "end_s": 16.52,
+   "line": 2,
+   "i": 41
+  },
+  {
+   "w": "to",
+   "norm": "to",
+   "start_s": 16.52,
+   "end_s": 16.74,
+   "line": 2,
+   "i": 42
+  },
+  {
+   "w": "be",
+   "norm": "be",
+   "start_s": 16.74,
+   "end_s": 16.84,
+   "line": 2,
+   "i": 43
+  },
+  {
+   "w": "determined",
+   "norm": "determined",
+   "start_s": 16.84,
+   "end_s": 17.14,
+   "line": 2,
+   "i": 44
+  },
+  {
+   "w": "So",
+   "norm": "so",
+   "start_s": 17.78,
+   "end_s": 17.98,
+   "line": 3,
+   "i": 45
+  },
+  {
+   "w": "an",
+   "norm": "an",
+   "start_s": 17.98,
+   "end_s": 18.18,
+   "line": 3,
+   "i": 46
+  },
+  {
+   "w": "executive",
+   "norm": "executive",
+   "start_s": 18.18,
+   "end_s": 18.52,
+   "line": 3,
+   "i": 47
+  },
+  {
+   "w": "order",
+   "norm": "order",
+   "start_s": 18.52,
+   "end_s": 18.9,
+   "line": 3,
+   "i": 48
+  },
+  {
+   "w": "meanwhile",
+   "norm": "meanwhile",
+   "start_s": 18.9,
+   "end_s": 19.34,
+   "line": 3,
+   "i": 49
+  },
+  {
+   "w": "would",
+   "norm": "would",
+   "start_s": 19.66,
+   "end_s": 19.76,
+   "line": 3,
+   "i": 50
+  },
+  {
+   "w": "need",
+   "norm": "need",
+   "start_s": 19.76,
+   "end_s": 19.9,
+   "line": 3,
+   "i": 51
+  },
+  {
+   "w": "a",
+   "norm": "a",
+   "start_s": 19.9,
+   "end_s": 20.04,
+   "line": 3,
+   "i": 52
+  },
+  {
+   "w": "conversation",
+   "norm": "conversation",
+   "start_s": 20.04,
+   "end_s": 20.4,
+   "line": 3,
+   "i": 53
+  },
+  {
+   "w": "with",
+   "norm": "with",
+   "start_s": 20.4,
+   "end_s": 20.84,
+   "line": 3,
+   "i": 54
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 20.84,
+   "end_s": 20.96,
+   "line": 3,
+   "i": 55
+  },
+  {
+   "w": "Department",
+   "norm": "department",
+   "start_s": 20.96,
+   "end_s": 21.24,
+   "line": 3,
+   "i": 56
+  },
+  {
+   "w": "of",
+   "norm": "of",
+   "start_s": 21.24,
+   "end_s": 21.48,
+   "line": 3,
+   "i": 57
+  },
+  {
+   "w": "Natural",
+   "norm": "natural",
+   "start_s": 21.48,
+   "end_s": 21.64,
+   "line": 3,
+   "i": 58
+  },
+  {
+   "w": "Resources",
+   "norm": "resources",
+   "start_s": 21.64,
+   "end_s": 22.28,
+   "line": 3,
+   "i": 59
+  },
+  {
+   "w": "he",
+   "norm": "he",
+   "start_s": 22.54,
+   "end_s": 22.58,
+   "line": 3,
+   "i": 60
+  },
+  {
+   "w": "said",
+   "norm": "said",
+   "start_s": 22.58,
+   "end_s": 22.78,
+   "line": 3,
+   "i": 61
+  },
+  {
+   "w": "Yet",
+   "norm": "yet",
+   "start_s": 23.29,
+   "end_s": 23.498,
+   "line": 4,
+   "i": 62
+  },
+  {
+   "w": "he",
+   "norm": "he",
+   "start_s": 23.498,
+   "end_s": 23.705,
+   "line": 4,
+   "i": 63
+  },
+  {
+   "w": "pointed",
+   "norm": "pointed",
+   "start_s": 23.705,
+   "end_s": 24.12,
+   "line": 4,
+   "i": 64
+  },
+  {
+   "w": "to",
+   "norm": "to",
+   "start_s": 24.12,
+   "end_s": 24.328,
+   "line": 4,
+   "i": 65
+  },
+  {
+   "w": "a",
+   "norm": "a",
+   "start_s": 24.328,
+   "end_s": 24.535,
+   "line": 4,
+   "i": 66
+  },
+  {
+   "w": "proposed",
+   "norm": "proposed",
+   "start_s": 24.535,
+   "end_s": 25.157,
+   "line": 4,
+   "i": 67
+  },
+  {
+   "w": "five",
+   "norm": "five",
+   "start_s": 25.157,
+   "end_s": 25.365,
+   "line": 4,
+   "i": 68
+  },
+  {
+   "w": "hundred",
+   "norm": "hundred",
+   "start_s": 25.365,
+   "end_s": 25.78,
+   "line": 4,
+   "i": 69
+  },
+  {
+   "w": "million",
+   "norm": "million",
+   "start_s": 25.78,
+   "end_s": 26.195,
+   "line": 4,
+   "i": 70
+  },
+  {
+   "w": "dollar",
+   "norm": "dollar",
+   "start_s": 26.195,
+   "end_s": 26.61,
+   "line": 4,
+   "i": 71
+  },
+  {
+   "w": "data",
+   "norm": "data",
+   "start_s": 26.61,
+   "end_s": 27.025,
+   "line": 4,
+   "i": 72
+  },
+  {
+   "w": "center",
+   "norm": "center",
+   "start_s": 27.025,
+   "end_s": 27.44,
+   "line": 4,
+   "i": 73
+  },
+  {
+   "w": "on",
+   "norm": "on",
+   "start_s": 27.44,
+   "end_s": 27.647,
+   "line": 4,
+   "i": 74
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 27.647,
+   "end_s": 27.855,
+   "line": 4,
+   "i": 75
+  },
+  {
+   "w": "North",
+   "norm": "north",
+   "start_s": 27.855,
+   "end_s": 28.062,
+   "line": 4,
+   "i": 76
+  },
+  {
+   "w": "Slope",
+   "norm": "slope",
+   "start_s": 28.062,
+   "end_s": 28.27,
+   "line": 4,
+   "i": 77
+  },
+  {
+   "w": "So",
+   "norm": "so",
+   "start_s": 28.97,
+   "end_s": 29.29,
+   "line": 5,
+   "i": 78
+  },
+  {
+   "w": "he",
+   "norm": "he",
+   "start_s": 29.29,
+   "end_s": 29.47,
+   "line": 5,
+   "i": 79
+  },
+  {
+   "w": "hopes",
+   "norm": "hopes",
+   "start_s": 29.47,
+   "end_s": 29.71,
+   "line": 5,
+   "i": 80
+  },
+  {
+   "w": "public",
+   "norm": "public",
+   "start_s": 29.71,
+   "end_s": 30.19,
+   "line": 5,
+   "i": 81
+  },
+  {
+   "w": "and",
+   "norm": "and",
+   "start_s": 30.19,
+   "end_s": 30.41,
+   "line": 5,
+   "i": 82
+  },
+  {
+   "w": "industry",
+   "norm": "industry",
+   "start_s": 30.41,
+   "end_s": 30.71,
+   "line": 5,
+   "i": 83
+  },
+  {
+   "w": "voices",
+   "norm": "voices",
+   "start_s": 30.71,
+   "end_s": 31.19,
+   "line": 5,
+   "i": 84
+  },
+  {
+   "w": "converge",
+   "norm": "converge",
+   "start_s": 31.19,
+   "end_s": 31.55,
+   "line": 5,
+   "i": 85
+  },
+  {
+   "w": "in",
+   "norm": "in",
+   "start_s": 31.55,
+   "end_s": 32.09,
+   "line": 5,
+   "i": 86
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 32.09,
+   "end_s": 32.19,
+   "line": 5,
+   "i": 87
+  },
+  {
+   "w": "legislative",
+   "norm": "legislative",
+   "start_s": 32.19,
+   "end_s": 32.49,
+   "line": 5,
+   "i": 88
+  },
+  {
+   "w": "session",
+   "norm": "session",
+   "start_s": 32.49,
+   "end_s": 32.97,
+   "line": 5,
+   "i": 89
+  },
+  {
+   "w": "that",
+   "norm": "that",
+   "start_s": 32.97,
+   "end_s": 33.31,
+   "line": 5,
+   "i": 90
+  },
+  {
+   "w": "opens",
+   "norm": "opens",
+   "start_s": 33.31,
+   "end_s": 33.49,
+   "line": 5,
+   "i": 91
+  },
+  {
+   "w": "in",
+   "norm": "in",
+   "start_s": 33.49,
+   "end_s": 33.79,
+   "line": 5,
+   "i": 92
+  },
+  {
+   "w": "January",
+   "norm": "january",
+   "start_s": 33.79,
+   "end_s": 34.13,
+   "line": 5,
+   "i": 93
+  }
+ ],
+ "length_s": 34.13
+}

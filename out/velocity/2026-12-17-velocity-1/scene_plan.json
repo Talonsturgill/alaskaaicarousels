@@ -1,0 +1,828 @@
+{
+ "film_id": "2026-12-17-velocity-1",
+ "edition": "2026-12-17-velocity-1",
+ "fps": 30,
+ "planned_utc": "2026-12-18T08:30:00Z",
+ "proposition": "Alaska's governor wants a data center law, but who writes it is still to be determined, the Juneau Independent reported.",
+ "payoff_frame": "Back at the lectern, the public's and industry's speech bubbles meet on the one page as the calendar turns to January.",
+ "hook_question": "What did Alaska's governor say about data centers?",
+ "hook_answered_at_s": 8.53,
+ "voice": {
+  "sha256": "709d05aed40dc094b18dac91d7338bb157a29107b06a9e6be8bd04fbe2adf361",
+  "lead_s": 0.15,
+  "gap_s": 0.3
+ },
+ "stake": {
+  "words": "data",
+  "on_screen_s": 2.61,
+  "shot_id": "s2"
+ },
+ "protagonist": {
+  "cast_id": "governor",
+  "named_in_line": "l1",
+  "objective": "Get data center development regulated by law",
+  "obstacle": "Nobody has decided who writes the bill"
+ },
+ "cast": [
+  {
+   "cast_id": "governor",
+   "role": "Alaska's governor, at the press conference",
+   "named_in_line": "l1",
+   "named_words": "Alaska's governor"
+  },
+  {
+   "cast_id": "dnr",
+   "role": "the Department of Natural Resources",
+   "named_in_line": "l4",
+   "named_words": "Department of Natural Resources"
+  },
+  {
+   "cast_id": "industry",
+   "role": "industry voices",
+   "named_in_line": "l6",
+   "named_words": "industry voices"
+  }
+ ],
+ "key_idea_metaphors": {
+  "candidates": [
+   "a blank page that travels between the people who could write it",
+   "a fork in the road between the Capitol and the governor's office",
+   "a relay baton nobody has taken yet"
+  ],
+  "chosen": "a blank page that travels"
+ },
+ "notes": "Weighed three metaphors for the undecided bill; the blank page carries the film from the lectern to January.",
+ "beats": [
+  {
+   "beat_id": "b1",
+   "summary": "On December 15th reporters asked the governor about data centers and AI in Alaska, the Juneau Independent reported.",
+   "link_to_next": "THEREFORE",
+   "lines": [
+    {
+     "line_id": "l1",
+     "text": "December 15th, Alaska's governor fielded data centers and AI questions, the Juneau Independent reported.",
+     "start_s": 0.15,
+     "end_s": 5.97,
+     "accent_word": "data",
+     "accent_word_s": 2.53,
+     "claim_ids": [
+      "C04",
+      "C05"
+     ],
+     "shots": [
+      {
+       "shot_id": "s1",
+       "start_s": 0.0,
+       "duration_s": 1.53,
+       "scene": "juneau",
+       "framing": "wide",
+       "purpose": "Places the governor at his own house facing the press on the day",
+       "what_the_viewer_sees": "The white columned Governor's House at night in snow, the governor at a lectern, two reporters' microphones swinging in from both sides.",
+       "what_it_adds_beyond_the_words": "Snow, holiday wreaths and the columned house fix the place and the season.",
+       "action": {
+        "who": "reporters' microphones",
+        "verb": "swing in toward the lectern",
+        "peak_s": 0.55,
+        "peak_word": "15th"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "lbl-house",
+         "carries_words": "Alaska's governor",
+         "text_on_screen": "GOVERNOR'S HOUSE, JUNEAU",
+         "at_s": 1.18
+        }
+       ],
+       "camera": {
+        "angle": "wide",
+        "move": "slow push",
+        "motivated_by": "The press closing in on the podium",
+        "easing": "standard"
+       },
+       "carry_into_next_cut": "The blank page or the snow carries across the cut.",
+       "transition": "cold open on action",
+       "sound": [
+        {
+         "type": "sfx",
+         "what": "whoosh of the microphone booms swinging in",
+         "kind": "whoosh",
+         "at_s": 0.57,
+         "why": "The press arriving is the first event"
+        }
+       ],
+       "caption_chunk": "December 15th"
+      },
+      {
+       "shot_id": "s2",
+       "start_s": 1.53,
+       "duration_s": 3.06,
+       "scene": "juneau",
+       "framing": "medium close",
+       "purpose": "Shows the governor fielding the two questions put to him",
+       "what_the_viewer_sees": "The governor close at the lectern catching a card marked DATA CENTERS? and then a second card marked AI?",
+       "what_it_adds_beyond_the_words": "Question marks on the cards show these were questions put to him, not his own words.",
+       "action": {
+        "who": "question cards",
+        "verb": "fly at the governor",
+        "peak_s": 2.61,
+        "peak_word": "data"
+       },
+       "characters": [
+        {
+         "cast_id": "governor",
+         "objective": "Answer the press on data center rules",
+         "obstacle": "No bill and no author for it yet",
+         "entrance": "E1",
+         "entrance_why": "He is already at work when the shot opens",
+         "acts_on_words": "fielded",
+         "verb": "catches the first card",
+         "peak_s": 2.29
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "lbl-ai",
+         "carries_words": "AI",
+         "text_on_screen": "AI?"
+        }
+       ],
+       "camera": {
+        "angle": "medium",
+        "move": "push in",
+        "motivated_by": "Each question lands on him",
+        "easing": "standard"
+       },
+       "carry_into_next_cut": "The blank page or the snow carries across the cut.",
+       "transition": "cut on action",
+       "sound": [
+        {
+         "type": "sfx",
+         "what": "card pop as the data centers question lands",
+         "kind": "pop",
+         "at_s": 2.61,
+         "why": "The stake lands as an object"
+        }
+       ],
+       "caption_chunk": "Data centers and AI",
+       "hold": "hold on him catching both questions"
+      },
+      {
+       "shot_id": "s3",
+       "start_s": 4.59,
+       "duration_s": 2.04,
+       "scene": "juneau",
+       "framing": "insert",
+       "purpose": "Credits the reporting outlet as the source of every line",
+       "what_the_viewer_sees": "A reporter's notepad, the pen underlining the question it wrote down: data centers plus AI.",
+       "what_it_adds_beyond_the_words": "The notepad shows the outlet's reporters took the question down at the press conference.",
+       "action": {
+        "who": "the reporter's pen",
+        "verb": "underlines the question",
+        "peak_s": 5.5,
+        "peak_word": "reported"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "lbl-outlet",
+         "carries_words": "Juneau Independent",
+         "text_on_screen": "JUNEAU INDEPENDENT",
+         "at_s": 4.89
+        }
+       ],
+       "camera": {
+        "angle": "insert",
+        "move": "creep",
+        "motivated_by": "Reading the reporter's note",
+        "easing": "standard"
+       },
+       "carry_into_next_cut": "The blank page or the snow carries across the cut.",
+       "transition": "J cut",
+       "sound": [],
+       "caption_chunk": "Juneau Independent"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat_id": "b2",
+   "summary": "He said he is very interested in legislation regulating data center development in Alaska.",
+   "link_to_next": "BUT",
+   "lines": [
+    {
+     "line_id": "l2",
+     "text": "So he said he's very interested in legislation regulating data center development in Alaska.",
+     "start_s": 6.61,
+     "end_s": 11.63,
+     "accent_word": "interested",
+     "accent_word_s": 7.67,
+     "claim_ids": [
+      "C07"
+     ],
+     "shots": [
+      {
+       "shot_id": "s4",
+       "start_s": 6.63,
+       "duration_s": 2.04,
+       "scene": "juneau",
+       "framing": "overhead",
+       "purpose": "Turns his interest into a physical object, an unwritten bill",
+       "what_the_viewer_sees": "From above, the governor's hand sets a blank page on the desk; its heading types in as DATA CENTER RULES.",
+       "what_it_adds_beyond_the_words": "The page is blank under its heading: no text exists yet.",
+       "action": {
+        "who": "the governor's hand",
+        "verb": "sets a blank page on the desk",
+        "peak_s": 7.7,
+        "peak_word": "interested"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "lbl-rules",
+         "carries_words": "legislation",
+         "text_on_screen": "DATA CENTER RULES",
+         "at_s": 8.53
+        }
+       ],
+       "camera": {
+        "angle": "overhead",
+        "move": "creep",
+        "motivated_by": "Looking down at his desk",
+        "easing": "standard"
+       },
+       "carry_into_next_cut": "The blank page or the snow carries across the cut.",
+       "transition": "match cut on the page",
+       "sound": [
+        {
+         "type": "sfx",
+         "what": "paper slap as the page lands",
+         "kind": "paper",
+         "at_s": 7.7,
+         "why": "The bill becomes an object"
+        }
+       ],
+       "caption_chunk": "Very interested"
+      },
+      {
+       "shot_id": "s5",
+       "start_s": 8.67,
+       "duration_s": 4.08,
+       "scene": "juneau",
+       "framing": "wide",
+       "purpose": "Shows the scope of the rules he wants is the whole state",
+       "what_the_viewer_sees": "Alaska's outline with a ruled grid laying itself across it from the south coast to the north.",
+       "what_it_adds_beyond_the_words": "The grid covers the entire state map, not one town.",
+       "action": {
+        "who": "a ruled grid",
+        "verb": "lays itself across Alaska",
+        "peak_s": 10.61,
+        "peak_word": "development"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "lbl-state",
+         "carries_words": "Alaska",
+         "text_on_screen": "STATEWIDE",
+         "at_s": 11.37
+        }
+       ],
+       "camera": {
+        "angle": "wide",
+        "move": "slow push",
+        "motivated_by": "From the page out to the whole state",
+        "easing": "standard"
+       },
+       "carry_into_next_cut": "The blank page or the snow carries across the cut.",
+       "transition": "hard cut",
+       "sound": [],
+       "caption_chunk": "Regulating development",
+       "hold": "hold on the state while the grid lands"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat_id": "b3",
+   "summary": "Whether that legislation comes from the Legislature or his administration is still to be determined.",
+   "link_to_next": "THEREFORE",
+   "lines": [
+    {
+     "line_id": "l3",
+     "text": "But whether it comes from the Legislature or his administration, he said, is still to be determined.",
+     "start_s": 12.38,
+     "end_s": 17.14,
+     "accent_word": "determined",
+     "accent_word_s": 16.84,
+     "claim_ids": [
+      "C07"
+     ],
+     "shots": [
+      {
+       "shot_id": "s6",
+       "start_s": 12.75,
+       "duration_s": 2.77,
+       "scene": "juneau",
+       "framing": "wide",
+       "purpose": "Shows the two possible authors of the bill pulling at it",
+       "what_the_viewer_sees": "The Legislature's chamber on the left, the governor's desk on the right, the blank page swinging between them.",
+       "what_it_adds_beyond_the_words": "The Legislature is the House and Senate, the administration is the executive branch; the page belongs to neither yet.",
+       "action": {
+        "who": "the blank page",
+        "verb": "swings toward the Legislature",
+        "peak_s": 13.75,
+        "peak_word": "Legislature"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "lbl-cap",
+         "carries_words": "Legislature",
+         "text_on_screen": "HOUSE AND SENATE",
+         "at_s": 14.133
+        },
+        {
+         "id": "lbl-adm",
+         "carries_words": "administration",
+         "text_on_screen": "EXECUTIVE BRANCH",
+         "at_s": 14.74
+        }
+       ],
+       "camera": {
+        "angle": "reverse",
+        "move": "truck",
+        "motivated_by": "Following the page between two buildings",
+        "easing": "standard"
+       },
+       "carry_into_next_cut": "The blank page or the snow carries across the cut.",
+       "transition": "J cut",
+       "sound": [],
+       "caption_chunk": "Legislature or administration?"
+      },
+      {
+       "shot_id": "s7",
+       "start_s": 15.52,
+       "duration_s": 2.33,
+       "scene": "juneau",
+       "framing": "close",
+       "purpose": "Lands the answer: the author of the bill is undecided",
+       "what_the_viewer_sees": "A rubber stamp hovering over the page, then slamming TBD across it in red.",
+       "what_it_adds_beyond_the_words": "TBD is his own word for it, from the quote.",
+       "action": {
+        "who": "a rubber stamp",
+        "verb": "slams TBD onto the page",
+        "peak_s": 16.88,
+        "peak_word": "determined"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "lbl-tbd",
+         "carries_words": "determined",
+         "text_on_screen": "TBD"
+        }
+       ],
+       "camera": {
+        "angle": "close",
+        "move": "hold",
+        "motivated_by": "Waiting on the stamp",
+        "easing": "standard"
+       },
+       "carry_into_next_cut": "The blank page or the snow carries across the cut.",
+       "transition": "cut on action",
+       "sound": [
+        {
+         "type": "sfx",
+         "what": "stamp thump on the page",
+         "kind": "stamp",
+         "at_s": 16.88,
+         "why": "The undecided answer lands"
+        }
+       ],
+       "caption_chunk": "Still to be determined"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat_id": "b4",
+   "summary": "An executive order in the meantime would need a conversation with the Department of Natural Resources, he said.",
+   "link_to_next": "BUT",
+   "lines": [
+    {
+     "line_id": "l4",
+     "text": "So an executive order meanwhile would need a conversation with the Department of Natural Resources, he said.",
+     "start_s": 17.78,
+     "end_s": 22.78,
+     "accent_word": "conversation",
+     "accent_word_s": 20.04,
+     "claim_ids": [
+      "C09"
+     ],
+     "shots": [
+      {
+       "shot_id": "s8",
+       "start_s": 17.85,
+       "duration_s": 1.53,
+       "scene": "juneau",
+       "framing": "medium",
+       "purpose": "Shows the other route, an executive order, as only a possibility",
+       "what_the_viewer_sees": "A dashed outline of a sealed executive order folder opening beside the blank page.",
+       "what_it_adds_beyond_the_words": "The folder is dashed: an order is only a possibility, not a fact.",
+       "action": {
+        "who": "a dashed executive order folder",
+        "verb": "opens beside the page",
+        "peak_s": 18.23,
+        "peak_word": "executive"
+       },
+       "characters": [],
+       "props_and_labels": [],
+       "camera": {
+        "angle": "medium",
+        "move": "push in",
+        "motivated_by": "The other route opening",
+        "easing": "standard"
+       },
+       "carry_into_next_cut": "The blank page or the snow carries across the cut.",
+       "transition": "J cut",
+       "sound": [],
+       "caption_chunk": "An executive order?"
+      },
+      {
+       "shot_id": "s9",
+       "start_s": 19.38,
+       "duration_s": 4.08,
+       "scene": "juneau",
+       "framing": "wide",
+       "purpose": "Shows what an order would need first, a talk with DNR",
+       "what_the_viewer_sees": "The governor and a Natural Resources official at a table, speech bubbles crossing between them.",
+       "what_it_adds_beyond_the_words": "DNR, the department's initials, on its nameplate.",
+       "action": {
+        "who": "the governor and a DNR official",
+        "verb": "trade speech bubbles across a table",
+        "peak_s": 20.12,
+        "peak_word": "conversation"
+       },
+       "characters": [
+        {
+         "cast_id": "dnr",
+         "objective": "Weigh what an order would need",
+         "obstacle": "No order is on the table yet",
+         "entrance": "E1",
+         "entrance_why": "Already seated when we cut in",
+         "acts_on_words": "Resources",
+         "verb": "nods across the table",
+         "peak_s": 21.74
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "lbl-dnr",
+         "carries_words": "Department",
+         "text_on_screen": "DNR",
+         "at_s": 20.96
+        }
+       ],
+       "camera": {
+        "angle": "wide",
+        "move": "slow push",
+        "motivated_by": "Walking into the meeting",
+        "easing": "standard"
+       },
+       "carry_into_next_cut": "The blank page or the snow carries across the cut.",
+       "transition": "match cut on the page",
+       "sound": [],
+       "caption_chunk": "Talk with Natural Resources",
+       "hold": "hold on the conversation"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat_id": "b5",
+   "summary": "He pointed to a proposed five hundred million dollar data center on the North Slope.",
+   "link_to_next": "THEREFORE",
+   "lines": [
+    {
+     "line_id": "l5",
+     "text": "Yet he pointed to a proposed five hundred million dollar data center on the North Slope.",
+     "start_s": 23.29,
+     "end_s": 28.27,
+     "accent_word": "million",
+     "accent_word_s": 25.78,
+     "claim_ids": [
+      "C10"
+     ],
+     "shots": [
+      {
+       "shot_id": "s10",
+       "start_s": 23.46,
+       "duration_s": 1.53,
+       "scene": "juneau",
+       "framing": "medium",
+       "purpose": "Shows the governor pointing at one project as his example",
+       "what_the_viewer_sees": "The governor at the lectern turning and pointing hard to the right, north.",
+       "what_it_adds_beyond_the_words": "His arm points north, the direction of the project.",
+       "action": {
+        "who": "the governor",
+        "verb": "points north off frame",
+        "peak_s": 23.785,
+        "peak_word": "pointed"
+       },
+       "characters": [
+        {
+         "cast_id": "governor",
+         "objective": "Answer the press on data center rules",
+         "obstacle": "No bill and no author for it yet",
+         "entrance": "E1",
+         "entrance_why": "He is already at work when the shot opens",
+         "acts_on_words": "pointed",
+         "verb": "points north",
+         "peak_s": 23.785
+        }
+       ],
+       "props_and_labels": [],
+       "camera": {
+        "angle": "medium",
+        "move": "push in",
+        "motivated_by": "Following his arm",
+        "easing": "standard"
+       },
+       "carry_into_next_cut": "The blank page or the snow carries across the cut.",
+       "transition": "J cut",
+       "sound": [],
+       "caption_chunk": "He pointed to"
+      },
+      {
+       "shot_id": "s11",
+       "start_s": 24.99,
+       "duration_s": 4.08,
+       "scene": "juneau",
+       "framing": "wide",
+       "purpose": "Places the proposed project far north of Juneau",
+       "what_the_viewer_sees": "Alaska's map, a pin at Juneau, a dashed line running north to the shaded North Slope, a price tag marked proposed.",
+       "what_it_adds_beyond_the_words": "The line runs from Juneau, where he spoke, to the far north of the state.",
+       "action": {
+        "who": "a price tag marked proposed",
+        "verb": "drops onto the North Slope",
+        "peak_s": 25.81,
+        "peak_word": "million"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "lbl-price",
+         "carries_words": "million",
+         "text_on_screen": "$500 MILLION, PROPOSED"
+        }
+       ],
+       "camera": {
+        "angle": "overhead",
+        "move": "slow push",
+        "motivated_by": "Following his point north",
+        "easing": "standard"
+       },
+       "carry_into_next_cut": "The blank page or the snow carries across the cut.",
+       "transition": "cut on action",
+       "sound": [
+        {
+         "type": "sfx",
+         "what": "hit as the price tag lands",
+         "kind": "hit",
+         "at_s": 25.81,
+         "why": "The number lands on its word"
+        }
+       ],
+       "caption_chunk": "$500 million, proposed",
+       "hold": "hold on the North Slope"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat_id": "b6",
+   "summary": "He hopes public and industry participation converge in the legislative session that opens in January.",
+   "link_to_next": "END",
+   "lines": [
+    {
+     "line_id": "l6",
+     "text": "So he hopes public and industry voices converge in the legislative session that opens in January.",
+     "start_s": 28.97,
+     "end_s": 34.13,
+     "accent_word": "converge",
+     "accent_word_s": 31.19,
+     "claim_ids": [
+      "C12"
+     ],
+     "shots": [
+      {
+       "shot_id": "s12",
+       "start_s": 29.07,
+       "duration_s": 2.04,
+       "scene": "juneau",
+       "framing": "medium",
+       "purpose": "Shows the two groups he wants heard on the rules",
+       "what_the_viewer_sees": "Alaskans in parkas on the left, workers in hard hats on the right, each raising a speech bubble.",
+       "what_it_adds_beyond_the_words": "Parkas and hard hats tell the public from industry without a label.",
+       "action": {
+        "who": "Alaskans in parkas",
+        "verb": "raise their speech bubbles",
+        "peak_s": 29.76,
+        "peak_word": "public"
+       },
+       "characters": [
+        {
+         "cast_id": "industry",
+         "objective": "Be heard on the rules",
+         "obstacle": "The session has not opened",
+         "entrance": "E1",
+         "entrance_why": "Already gathered when we cut in",
+         "acts_on_words": "industry",
+         "verb": "raise their own bubbles",
+         "peak_s": 30.46
+        }
+       ],
+       "props_and_labels": [],
+       "camera": {
+        "angle": "medium",
+        "move": "truck",
+        "motivated_by": "Across the two groups",
+        "easing": "standard"
+       },
+       "carry_into_next_cut": "The blank page or the snow carries across the cut.",
+       "transition": "J cut",
+       "sound": [],
+       "caption_chunk": "Public and industry"
+      },
+      {
+       "shot_id": "s13",
+       "start_s": 31.11,
+       "duration_s": 3.02,
+       "scene": "juneau",
+       "framing": "wide",
+       "purpose": "Pays off where it all meets, the session in January",
+       "what_the_viewer_sees": "Back at the lectern before the columned house: the bubbles from both groups meet on the page, a calendar turns to January.",
+       "what_it_adds_beyond_the_words": "The calendar shows the month; both groups' voices meet on one page.",
+       "action": {
+        "who": "both groups' speech bubbles",
+        "verb": "converge on the page at the lectern",
+        "peak_s": 31.25,
+        "peak_word": "converge"
+       },
+       "characters": [
+        {
+         "cast_id": "governor",
+         "objective": "Answer the press on data center rules",
+         "obstacle": "No bill and no author for it yet",
+         "entrance": "E1",
+         "entrance_why": "He is already at work when the shot opens",
+         "acts_on_words": "session",
+         "verb": "lifts the page",
+         "peak_s": 32.55
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "lbl-jan",
+         "carries_words": "January",
+         "text_on_screen": "JANUARY",
+         "at_s": 33.79
+        }
+       ],
+       "camera": {
+        "angle": "wide",
+        "move": "hold",
+        "motivated_by": "Payoff, no move",
+        "easing": "standard"
+       },
+       "carry_into_next_cut": "The lectern before the columned house in snow, the same frame the film opens on, so it loops.",
+       "transition": "match cut to frame 0",
+       "sound": [
+        {
+         "type": "sfx",
+         "what": "soft chime as the calendar turns to January",
+         "kind": "chime",
+         "at_s": 31.25,
+         "why": "The payoff lands"
+        }
+       ],
+       "caption_chunk": "The session in January",
+       "hold": "payoff hold on the meeting page and January, no camera move"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "music": {
+  "track_id": "vexento_spark",
+  "in_at_frame": 0,
+  "ending": "The bed plays to the last frame (the track is too short for its real ending).",
+  "edits_on_downbeats": true,
+  "real_ending": false,
+  "bpm": 117.6,
+  "skip_s": 53.99,
+  "fade_s": 2.04,
+  "drop_at_s": 8.67,
+  "beats": [
+   0.0,
+   0.51,
+   1.02,
+   1.53,
+   2.04,
+   2.55,
+   3.06,
+   3.57,
+   4.08,
+   4.59,
+   5.1,
+   5.61,
+   6.12,
+   6.63,
+   7.14,
+   7.65,
+   8.16,
+   8.67,
+   9.18,
+   9.69,
+   10.2,
+   10.71,
+   11.22,
+   11.73,
+   12.24,
+   12.75,
+   13.26,
+   13.77,
+   14.28,
+   14.79,
+   15.3,
+   15.81,
+   16.32,
+   16.83,
+   17.34,
+   17.85,
+   18.36,
+   18.87,
+   19.38,
+   19.89,
+   20.4,
+   20.91,
+   21.42,
+   21.93,
+   22.44,
+   22.95,
+   23.46,
+   23.97,
+   24.48,
+   24.99,
+   25.5,
+   26.01,
+   26.52,
+   27.03,
+   27.54,
+   28.05,
+   28.56,
+   29.07,
+   29.58,
+   30.09,
+   30.6,
+   31.11,
+   31.62,
+   32.13,
+   32.64,
+   33.15,
+   33.66
+  ],
+  "downbeats": [
+   0.51,
+   2.55,
+   4.59,
+   6.63,
+   8.67,
+   10.71,
+   12.75,
+   14.79,
+   16.83,
+   18.87,
+   20.91,
+   22.95,
+   24.99,
+   27.03,
+   29.07,
+   31.11,
+   33.15
+  ]
+ },
+ "ending": {
+  "last_line_id": "l6",
+  "loops_to_frame_0": "The lectern before the columned Governor's House in snow, the governor and the page, the same frame as frame 0."
+ },
+ "length_s": 34.13,
+ "kit": "out/velocity/2026-12-17-velocity-1/build/kit.json"
+}

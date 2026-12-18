@@ -1,0 +1,36 @@
+{
+ "projection": {
+  "type": "conicEqualArea",
+  "parallels": [
+   55,
+   65
+  ],
+  "rotate": [
+   154,
+   0
+  ],
+  "center": [
+   0,
+   50
+  ],
+  "scale": 3493.96670345576,
+  "translate": [
+   1184.452065958853,
+   1303.0508920799164
+  ]
+ },
+ "labels": [
+  {
+   "place": "Houston",
+   "text": "HOUSTON",
+   "x": 1305.12,
+   "y": 590.16
+  },
+  {
+   "place": "Anchorage",
+   "text": "ANCHORAGE",
+   "x": 1304.3,
+   "y": 615.49
+  }
+ ]
+}

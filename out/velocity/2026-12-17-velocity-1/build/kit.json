@@ -1,0 +1,322 @@
+{
+ "scenes": {
+  "juneau": {
+   "set": "office",
+   "set_args": {},
+   "actors": [],
+   "props": [
+    {
+     "id": "k_s1",
+     "type": "chip",
+     "x": -400,
+     "y": -400,
+     "args": {
+      "text": ".",
+      "fill": "#000"
+     }
+    },
+    {
+     "id": "k_s2",
+     "type": "chip",
+     "x": -400,
+     "y": -400,
+     "args": {
+      "text": ".",
+      "fill": "#000"
+     }
+    },
+    {
+     "id": "k_s3",
+     "type": "chip",
+     "x": -400,
+     "y": -400,
+     "args": {
+      "text": ".",
+      "fill": "#000"
+     }
+    },
+    {
+     "id": "k_s4",
+     "type": "chip",
+     "x": -400,
+     "y": -400,
+     "args": {
+      "text": ".",
+      "fill": "#000"
+     }
+    },
+    {
+     "id": "k_s5",
+     "type": "chip",
+     "x": -400,
+     "y": -400,
+     "args": {
+      "text": ".",
+      "fill": "#000"
+     }
+    },
+    {
+     "id": "k_s6",
+     "type": "chip",
+     "x": -400,
+     "y": -400,
+     "args": {
+      "text": ".",
+      "fill": "#000"
+     }
+    },
+    {
+     "id": "k_s7",
+     "type": "chip",
+     "x": -400,
+     "y": -400,
+     "args": {
+      "text": ".",
+      "fill": "#000"
+     }
+    },
+    {
+     "id": "k_s8",
+     "type": "chip",
+     "x": -400,
+     "y": -400,
+     "args": {
+      "text": ".",
+      "fill": "#000"
+     }
+    },
+    {
+     "id": "k_s9",
+     "type": "chip",
+     "x": -400,
+     "y": -400,
+     "args": {
+      "text": ".",
+      "fill": "#000"
+     }
+    },
+    {
+     "id": "k_s10",
+     "type": "chip",
+     "x": -400,
+     "y": -400,
+     "args": {
+      "text": ".",
+      "fill": "#000"
+     }
+    },
+    {
+     "id": "k_s11",
+     "type": "chip",
+     "x": -400,
+     "y": -400,
+     "args": {
+      "text": ".",
+      "fill": "#000"
+     }
+    },
+    {
+     "id": "k_s12",
+     "type": "chip",
+     "x": -400,
+     "y": -400,
+     "args": {
+      "text": ".",
+      "fill": "#000"
+     }
+    },
+    {
+     "id": "k_s13",
+     "type": "chip",
+     "x": -400,
+     "y": -400,
+     "args": {
+      "text": ".",
+      "fill": "#000"
+     }
+    }
+   ],
+   "events": [
+    {
+     "prop": "k_s1",
+     "act": "show",
+     "at": {
+      "line": "l1",
+      "word": "15th",
+      "offset_s": 0.08
+     }
+    },
+    {
+     "prop": "k_s2",
+     "act": "show",
+     "at": {
+      "line": "l1",
+      "word": "data",
+      "offset_s": 0.08
+     }
+    },
+    {
+     "prop": "k_s3",
+     "act": "show",
+     "at": {
+      "line": "l1",
+      "word": "reported",
+      "offset_s": 0.05
+     }
+    },
+    {
+     "prop": "k_s4",
+     "act": "show",
+     "at": {
+      "line": "l2",
+      "word": "interested",
+      "offset_s": 0.03
+     }
+    },
+    {
+     "prop": "k_s5",
+     "act": "show",
+     "at": {
+      "line": "l2",
+      "word": "development",
+      "offset_s": 0.02
+     }
+    },
+    {
+     "prop": "k_s6",
+     "act": "show",
+     "at": {
+      "line": "l3",
+      "word": "Legislature",
+      "offset_s": 0.07
+     }
+    },
+    {
+     "prop": "k_s7",
+     "act": "show",
+     "at": {
+      "line": "l3",
+      "word": "determined",
+      "offset_s": 0.04
+     }
+    },
+    {
+     "prop": "k_s8",
+     "act": "show",
+     "at": {
+      "line": "l4",
+      "word": "executive",
+      "offset_s": 0.05
+     }
+    },
+    {
+     "prop": "k_s9",
+     "act": "show",
+     "at": {
+      "line": "l4",
+      "word": "conversation",
+      "offset_s": 0.08
+     }
+    },
+    {
+     "prop": "k_s10",
+     "act": "show",
+     "at": {
+      "line": "l5",
+      "word": "pointed",
+      "offset_s": 0.08
+     }
+    },
+    {
+     "prop": "k_s11",
+     "act": "show",
+     "at": {
+      "line": "l5",
+      "word": "million",
+      "offset_s": 0.03
+     }
+    },
+    {
+     "prop": "k_s12",
+     "act": "show",
+     "at": {
+      "line": "l6",
+      "word": "public",
+      "offset_s": 0.05
+     }
+    },
+    {
+     "prop": "k_s13",
+     "act": "show",
+     "at": {
+      "line": "l6",
+      "word": "converge",
+      "offset_s": 0.06
+     }
+    }
+   ]
+  }
+ },
+ "shots": {
+  "s1": {
+   "scene": "juneau",
+   "component": "V1Film"
+  },
+  "s2": {
+   "scene": "juneau",
+   "component": "V1Film"
+  },
+  "s3": {
+   "scene": "juneau",
+   "component": "V1Film"
+  },
+  "s4": {
+   "scene": "juneau",
+   "component": "V1Film"
+  },
+  "s5": {
+   "scene": "juneau",
+   "component": "V1Film"
+  },
+  "s6": {
+   "scene": "juneau",
+   "component": "V1Film"
+  },
+  "s7": {
+   "scene": "juneau",
+   "component": "V1Film"
+  },
+  "s8": {
+   "scene": "juneau",
+   "component": "V1Film"
+  },
+  "s9": {
+   "scene": "juneau",
+   "component": "V1Film"
+  },
+  "s10": {
+   "scene": "juneau",
+   "component": "V1Film"
+  },
+  "s11": {
+   "scene": "juneau",
+   "component": "V1Film"
+  },
+  "s12": {
+   "scene": "juneau",
+   "component": "V1Film"
+  },
+  "s13": {
+   "scene": "juneau",
+   "component": "V1Film"
+  }
+ },
+ "captions": true,
+ "tag": "ILLUSTRATION",
+ "grade": {
+  "warmth": 0.04,
+  "vignette": 0.3,
+  "grain": 0.03,
+  "bloom": 0.25
+ }
+}

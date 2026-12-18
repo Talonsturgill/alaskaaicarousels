@@ -58,7 +58,7 @@ shot(0, "s2", 2.9, "doc", "insert", "insert", "push in", "Following the highligh
      "A cream OMB page close up, component and RDU lines in type, a yellow highlighter sweeping the Totals 45,958.1 row",
      "The figure in the document's own units, the component and RDU numbers and the December 15th release stamp",
      "highlighter", "sweeps across the Totals row", "servers",
-     labels=[{"id": "units", "carries_words": "licenses", "text_on_screen": "OMB CHANGE RECORD", "at_s": wt(0, "licenses")},
+     labels=[{"id": "units", "carries_words": "licenses", "text_on_screen": "FIGURES IN THOUSANDS", "at_s": wt(0, "licenses")},
              {"id": "stamp", "carries_words": "new budget", "text_on_screen": "RELEASED DECEMBER 15TH", "at_s": wt(0, "budget")},
              {"id": "totals", "carries_words": "servers", "text_on_screen": "45,958.1"}],
      hold="Moving hold while the highlighter and labels land", carry="The highlighted row pulls back into the bar's tip", trans="J cut under every", caption="servers and licenses")

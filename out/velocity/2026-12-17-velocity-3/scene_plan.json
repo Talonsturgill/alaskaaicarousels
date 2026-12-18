@@ -138,7 +138,7 @@
         {
          "id": "units",
          "carries_words": "licenses",
-         "text_on_screen": "OMB CHANGE RECORD",
+         "text_on_screen": "FIGURES IN THOUSANDS",
          "at_s": 4.06
         },
         {
@@ -513,7 +513,7 @@
       {
        "shot_id": "s9",
        "start_s": 24.4333,
-       "duration_s": 2.5,
+       "duration_s": 2.3667,
        "scene": "calendar",
        "framing": "medium",
        "purpose": "Marks February 17th as the day the governor's amended budget is due, day 30 of session",
@@ -547,8 +547,8 @@
       },
       {
        "shot_id": "s10",
-       "start_s": 26.9333,
-       "duration_s": 4.0767,
+       "start_s": 26.8,
+       "duration_s": 4.7,
        "scene": "chart",
        "framing": "wide",
        "purpose": "Returns to the opening chart so the empty AI row is the last thing left open before the amended budget",
@@ -685,7 +685,9 @@
    29.14,
    29.61,
    30.08,
-   30.55
+   30.55,
+   31.02,
+   31.49
   ],
   "downbeats": [
    0.0,
@@ -711,5 +713,5 @@
   "last_line_id": "l5",
   "loops_to_frame_0": "The four bar chart with the empty AI row returns to frame 0's framing and state."
  },
- "length_s": 31.01
+ "length_s": 31.5
 }

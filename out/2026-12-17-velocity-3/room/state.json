@@ -3,14 +3,22 @@
  "version": 1,
  "edition": "2026-12-17-velocity-3",
  "lane": "velocity",
- "round": "plan",
+ "round": "cut",
  "attempt": 1,
  "debate_round": 0,
- "cut_round": 0,
+ "cut_round": 1,
  "suspicious": false,
- "plan_sha": null,
+ "plan_sha": "3fa177df5546263eddbdfa18ca8603feb1b30dc35eb5ad2fef6d4bcd92ef6eb3",
  "voice_sha": "6a7a6ffbb66518b2bd3f386d613668f73357c77e5cb4043474bfeb42563e0a82",
- "plan_verdict": null,
+ "plan_verdict": {
+  "stage": "plan",
+  "pass": true,
+  "room_skipped": true,
+  "why": "owner, December 17th, 2026: velocity skips the animatic review",
+  "plan_sha": "3fa177df5546263eddbdfa18ca8603feb1b30dc35eb5ad2fef6d4bcd92ef6eb3",
+  "voice_sha": "6a7a6ffbb66518b2bd3f386d613668f73357c77e5cb4043474bfeb42563e0a82",
+  "at": "2026-12-18T07:46:46Z"
+ },
  "final": {},
  "history": [
   {
@@ -38,11 +46,48 @@
    "voice_sha": "6a7a6ffbb66518b2bd3f386d613668f73357c77e5cb4043474bfeb42563e0a82",
    "seconds": 30.11,
    "notes": []
+  },
+  {
+   "at": "2026-12-18T07:46:30Z",
+   "round": "animatic",
+   "event": "plan validated",
+   "plan_sha": "3fa177df5546263eddbdfa18ca8603feb1b30dc35eb5ad2fef6d4bcd92ef6eb3",
+   "scored_notes": 0
+  },
+  {
+   "at": "2026-12-18T07:46:46Z",
+   "round": "render",
+   "event": "animatic measured, renders without a room look (velocity)"
+  },
+  {
+   "at": "2026-12-18T07:50:14Z",
+   "round": "cut",
+   "event": "cut failed",
+   "route": "rerender",
+   "fixes": 1
   }
  ],
- "review_round": 0,
- "cuts": [],
+ "review_round": 1,
+ "cuts": [
+  {
+   "sha256": "81dbb00eeb20be538e42a661deeee9b61ee2b60b273b1d4e7154c6b9759f1487",
+   "video": "out/velocity/2026-12-17-velocity-3/reel.mp4",
+   "voice_only_sha256": null,
+   "voice_only": null,
+   "square_sha256": "d1f59db55de30cb711dfbf088ddadb5799727733db962ea31dbeb3394d30fb4d",
+   "square": "out/velocity/2026-12-17-velocity-3/reel_square.mp4",
+   "plan_sha": "3fa177df5546263eddbdfa18ca8603feb1b30dc35eb5ad2fef6d4bcd92ef6eb3",
+   "voice_sha": "6a7a6ffbb66518b2bd3f386d613668f73357c77e5cb4043474bfeb42563e0a82",
+   "total": 0,
+   "hard_fails": [],
+   "cut_round": 1,
+   "review_round": 1,
+   "at": "2026-12-18T07:50:14Z",
+   "fixes": 1
+  }
+ ],
  "panel": "judge",
  "deadline_utc": "2026-12-18T10:16:04Z",
- "voice_lines": 5
+ "voice_lines": 5,
+ "animatic_plan_sha": "3fa177df5546263eddbdfa18ca8603feb1b30dc35eb5ad2fef6d4bcd92ef6eb3"
 }

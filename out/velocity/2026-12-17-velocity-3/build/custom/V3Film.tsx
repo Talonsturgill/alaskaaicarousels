@@ -128,7 +128,7 @@ const Chart: React.FC<{f: number; flare: number; figure: number; tag: number; pu
 // ------------------------------------------------------------------ the film
 const V3Film: React.FC<Props> = ({film, shot, frame}) => {
   const anyFilm = film as unknown as {plan?: {length_s?: number}};
-  const total = Math.round(((anyFilm.plan && anyFilm.plan.length_s) || 31.01) * FPS);
+  const total = Math.round(((anyFilm.plan && anyFilm.plan.length_s) || 31.5) * FPS);
   const at = (line: string, word: string, off = 0, occurrence?: number) =>
     resolveAt(occurrence ? {line, word, occurrence, offset_s: off} : {line, word, offset_s: off}, film.timing);
   const prog = (start: number, durS: number) => c01((frame - start) / (durS * FPS));
@@ -192,9 +192,9 @@ const V3Film: React.FC<Props> = ({film, shot, frame}) => {
           <line x1={120} y1={1080} x2={820} y2={1080} stroke="#d6c9ab" strokeWidth={10} strokeLinecap="round" />
         </g>
         {chip > 0 ? (
-          <g transform={`translate(560 ${1210 + (1 - chip) * 20})`} opacity={c01(chip)}>
-            <rect x={0} y={-56} width={530} height={76} rx={10} fill={NAVY} />
-            <Txt x={24} y={2} s={48} w={800} c={PAPER}>OMB CHANGE RECORD</Txt>
+          <g transform={`translate(110 ${306 + (1 - chip) * 20})`} opacity={c01(chip)}>
+            <rect x={0} y={-56} width={590} height={76} rx={10} fill={NAVY} stroke={GOLD} strokeWidth={3} />
+            <Txt x={24} y={2} s={48} w={800} c={GOLD}>FIGURES IN THOUSANDS</Txt>
           </g>
         ) : null}
         {stamp > 0 ? (
@@ -400,7 +400,7 @@ const V3Film: React.FC<Props> = ({film, shot, frame}) => {
       camX = 720;
       camY = 760;
       tgtX = 540;
-      tgtY = 700;
+      tgtY = 770;
     } else {
       camScale = 1;
     }
@@ -446,7 +446,7 @@ const V3Film: React.FC<Props> = ({film, shot, frame}) => {
     <div style={{position: 'absolute', left: 0, top: 0, width: W, height: H, background: NAVY, overflow: 'hidden'}}>
       <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{position: 'absolute', left: 0, top: 0}}>
         <Stream frame={frame} total={total} dim={id === 's2' || id === 's7' ? 0.6 : 1} />
-        <text x={120} y={236} fontSize={48} fill={MUTED} fontWeight={700} fontFamily={SANS} letterSpacing={2}>FROM OMB BUDGET RECORDS</text>
+        <text x={120} y={196} fontSize={48} fill={MUTED} fontWeight={700} fontFamily={SANS} letterSpacing={2}>FROM OMB BUDGET RECORDS</text>
         <text x={540} y={1420} fontSize={40} fill={MUTED} fontWeight={600} fontFamily={SANS} textAnchor="middle">Source: OMB FY2028 change record detail</text>
         <text x={540} y={1476} fontSize={40} fill={MUTED} fontWeight={600} fontFamily={SANS} textAnchor="middle">and OMB budget calendar</text>
         <g transform={camScale === 1 && tgtX < 0 ? undefined : `translate(${tgtX < 0 ? camX : tgtX} ${tgtY < 0 ? camY : tgtY}) scale(${camScale}) translate(${-camX} ${-camY})`}>{body}</g>

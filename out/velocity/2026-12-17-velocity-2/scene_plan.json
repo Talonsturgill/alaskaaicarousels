@@ -27,7 +27,7 @@
  "cast": [
   {
    "cast_id": "wp",
-   "role": "Becky Windt Pearson, AIDEA's new executive director, drawn as the house's agency figure, no likeness",
+   "role": "Becky Windt Pearson, AIDEA's new executive director, shown by her nameplate and her hand at work, never a face or likeness",
    "named_in_line": "l2",
    "named_words": "Becky Windt Pearson"
   }
@@ -225,14 +225,14 @@
        "shot_id": "s4",
        "start_s": 8.5,
        "duration_s": 3.28,
-       "scene": "office",
+       "scene": "film",
        "framing": "medium wide",
-       "purpose": "Introduces the protagonist acting, the new director at a board of recent AIDEA decisions",
-       "what_the_viewer_sees": "The new director beside an easel list of recent AIDEA decisions, her nameplate landing, then leaning in to read",
+       "purpose": "Introduces the protagonist acting: the new director's nameplate lands and her hand brings a magnifier to the list of recent decisions",
+       "what_the_viewer_sees": "Her desk from above the chair: a brass nameplate landing, a typed list of recent AIDEA decisions, her sleeved hand moving a magnifier onto the first row",
        "what_it_adds_beyond_the_words": "Her title and the items on the list: the data center investments, the Houston land transfer, a seismic program, fiber decisions",
        "action": {
-        "who": "the new director",
-        "verb": "leans in to read the decision list",
+        "who": "the new director's hand",
+        "verb": "brings the magnifier onto the decision list",
         "peak_s": 10.928,
         "peak_word": "looking"
        },
@@ -240,7 +240,7 @@
         {
          "cast_id": "wp",
          "acts_on_words": "looking",
-         "verb": "leans in to the list of decisions",
+         "verb": "brings her magnifier onto the list of decisions",
          "peak_s": 10.928,
          "objective": "Find out how AIDEA's recent decisions were made",
          "obstacle": "Four days in, with no conclusions yet and a folder of commitments already made",
@@ -264,7 +264,7 @@
        "camera": {
         "angle": "wide",
         "move": "creep",
-        "motivated_by": "Following her as she leans to the decision list",
+        "motivated_by": "Following her magnifier onto the decision list",
         "easing": "ease in out"
        },
        "carry_into_next_cut": "Her eyeline drops to the calendar strip",
@@ -609,7 +609,7 @@
         "motivated_by": "Pulling back from the parcel grid until Alaska is in frame",
         "easing": "ease in out"
        },
-       "carry_into_next_cut": "The map gives way to her raised hand",
+       "carry_into_next_cut": "The map gives way to her magnifier on the list",
        "transition": "cut",
        "sound": [
         {
@@ -647,14 +647,14 @@
        "shot_id": "s13",
        "start_s": 30.1,
        "duration_s": 1.52,
-       "scene": "office",
-       "framing": "medium close",
-       "purpose": "Shows the protagonist acting on the pause, a raised palm at the decision board",
-       "what_the_viewer_sees": "The new director at the decision list raising a flat palm, the list behind her",
-       "what_it_adds_beyond_the_words": "That the pause is her agency's own choice, made while the list is checked",
+       "scene": "film",
+       "framing": "insert",
+       "purpose": "Shows the protagonist still at work: her magnifier runs down the rest of the decision list while the review goes on",
+       "what_the_viewer_sees": "A tight angle on the typed decision list, her hand running the magnifier down rows two to five",
+       "what_it_adds_beyond_the_words": "The other items still being checked: the seismic program, the fiber decisions and how gains and losses were accounted",
        "action": {
-        "who": "the new director",
-        "verb": "raises a flat palm to halt the list",
+        "who": "the new director's hand",
+        "verb": "runs the magnifier down the decision list",
         "peak_s": 30.695,
         "peak_word": "reviews"
        },
@@ -662,7 +662,7 @@
         {
          "cast_id": "wp",
          "acts_on_words": "reviews",
-         "verb": "raises a flat palm to halt the list",
+         "verb": "runs her magnifier down the decision list",
          "peak_s": 30.695,
          "objective": "Find out how AIDEA's recent decisions were made",
          "obstacle": "Four days in, with no conclusions yet and a folder of commitments already made",
@@ -678,12 +678,12 @@
         }
        ],
        "camera": {
-        "angle": "close",
-        "move": "push in",
-        "motivated_by": "Pushing in on her raised hand",
+        "angle": "insert",
+        "move": "tilt down",
+        "motivated_by": "Following the magnifier down the rows",
         "easing": "ease in out"
        },
-       "carry_into_next_cut": "Her palm cuts to the folder seen from above",
+       "carry_into_next_cut": "The list cuts to the folder seen from above",
        "transition": "J cut under while",
        "sound": [],
        "caption_chunk": "while it reviews"
@@ -691,7 +691,7 @@
       {
        "shot_id": "s14",
        "start_s": 31.62,
-       "duration_s": 3.38,
+       "duration_s": 4.18,
        "scene": "film",
        "framing": "wide",
        "purpose": "Ends on the payoff: the same AIDEA folder from the opening, now held shut by a pause band",
@@ -739,7 +739,7 @@
         }
        ],
        "caption_chunk": "pause all discretionary action",
-       "hold": "Payoff hold on the banded folder, 3.6 seconds, no camera move"
+       "hold": "Payoff hold on the banded folder, over 3 seconds, no camera move"
       }
      ]
     }
@@ -836,5 +836,5 @@
   "last_line_id": "l6",
   "loops_to_frame_0": "AIDEA's folder on the review table from above returns to frame 0's framing and state."
  },
- "length_s": 35.0
+ "length_s": 35.8
 }

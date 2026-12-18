@@ -77,12 +77,12 @@ shot(1, "s3", 6.9, "desk", "close", "close", "push in", "Closing on the tally ca
      labels=[{"id": "ktuu", "carries_words": "KTUU reports", "text_on_screen": "KTUU, DECEMBER 16TH", "at_s": wt(1, "reports")}],
      sound=[snd("tick", "pen ticks", wt(1, "four"), "Each mark is a day on the job")],
      carry="The desk card leads into her review board", trans="J cut under four", caption="four days in")
-shot(1, "s4", 8.5, "office", "medium wide", "wide", "creep", "Following her as she leans to the decision list",
-     "Introduces the protagonist acting, the new director at a board of recent AIDEA decisions",
-     "The new director beside an easel list of recent AIDEA decisions, her nameplate landing, then leaning in to read",
+shot(1, "s4", 8.5, "desk2", "medium wide", "wide", "creep", "Following her magnifier onto the decision list",
+     "Introduces the protagonist acting: the new director's nameplate lands and her hand brings a magnifier to the list of recent decisions",
+     "Her desk from above the chair: a brass nameplate landing, a typed list of recent AIDEA decisions, her sleeved hand moving a magnifier onto the first row",
      "Her title and the items on the list: the data center investments, the Houston land transfer, a seismic program, fiber decisions",
-     "the new director", "leans in to read the decision list", "looking",
-     chars=[char(1, "looking", "leans in to the list of decisions")],
+     "the new director's hand", "brings the magnifier onto the decision list", "looking",
+     chars=[char(1, "looking", "brings her magnifier onto the list of decisions")],
      labels=[{"id": "nameplate", "carries_words": "Becky Windt Pearson", "text_on_screen": "BECKY WINDT PEARSON", "at_s": wt(1, "Becky")},
              {"id": "list", "carries_words": "how decisions were made", "text_on_screen": "RECENT DECISIONS"}],
      hold="Moving hold while she leans to the list", carry="Her eyeline drops to the calendar strip", trans="cut on her look", caption="Becky Windt Pearson")
@@ -146,17 +146,17 @@ shot(4, "s11", 26.4, "map", "close", "close", "pull back", "Pulling back from th
              {"id": "note", "carries_words": "square miles", "text_on_screen": "SCALE ONLY, NOT THE PARCEL'S SHAPE"},
              {"id": "pin", "carries_words": "Houston", "text_on_screen": "HOUSTON", "at_s": wt(4, "Houston")}],
      sound=[snd("pop", "pin lands on Houston", wt(4, "Houston"), "The place lands on the map")],
-     hold="Moving hold while the grid fills and the map arrives", carry="The map gives way to her raised hand",
+     hold="Moving hold while the grid fills and the map arrives", carry="The map gives way to her magnifier on the list",
      caption="30 square miles")
 # line 6
-shot(5, "s13", 30.1, "office", "medium close", "close", "push in", "Pushing in on her raised hand",
-     "Shows the protagonist acting on the pause, a raised palm at the decision board",
-     "The new director at the decision list raising a flat palm, the list behind her",
-     "That the pause is her agency's own choice, made while the list is checked",
-     "the new director", "raises a flat palm to halt the list", "reviews",
-     chars=[char(5, "reviews", "raises a flat palm to halt the list", entrance="E3")],
+shot(5, "s13", 30.1, "list", "insert", "insert", "tilt down", "Following the magnifier down the rows",
+     "Shows the protagonist still at work: her magnifier runs down the rest of the decision list while the review goes on",
+     "A tight angle on the typed decision list, her hand running the magnifier down rows two to five",
+     "The other items still being checked: the seismic program, the fiber decisions and how gains and losses were accounted",
+     "the new director's hand", "runs the magnifier down the decision list", "reviews",
+     chars=[char(5, "reviews", "runs her magnifier down the decision list", entrance="E3")],
      labels=[{"id": "list", "carries_words": "while it reviews", "text_on_screen": "RECENT DECISIONS"}],
-     carry="Her palm cuts to the folder seen from above", trans="J cut under while", caption="while it reviews")
+     carry="The list cuts to the folder seen from above", trans="J cut under while", caption="while it reviews")
 shot(5, "s14", 31.4, "table3", "wide", "overhead", "hold", "Static payoff, back to the opening table so the loop closes",
      "Ends on the payoff: the same AIDEA folder from the opening, now held shut by a pause band",
      "Looking down on the review table and AIDEA's closed folder; a red band wraps it reading PAUSED, ALL DISCRETIONARY ACTION",
@@ -166,10 +166,10 @@ shot(5, "s14", 31.4, "table3", "wide", "overhead", "hold", "Static payoff, back 
              {"id": "band", "carries_words": "pause all discretionary action", "text_on_screen": "PAUSED, ALL DISCRETIONARY ACTION"},
              {"id": "pledge", "carries_words": "has pledged", "text_on_screen": "AIDEA'S PLEDGE"}],
      sound=[snd("chime", "soft chime", wt(5, "pause"), "Payoff, the pause lands on the folder")],
-     hold="Payoff hold on the banded folder, 3.6 seconds, no camera move", carry="The banded folder is frame 0's folder; the loop returns to it",
+     hold="Payoff hold on the banded folder, over 3 seconds, no camera move", carry="The banded folder is frame 0's folder; the loop returns to it",
      caption="pause all discretionary action")
 
-LENGTH = 35.0
+LENGTH = 35.8
 KEEP = '--keep-cuts' in sys.argv
 pp = E / 'scene_plan.json'
 old = json.loads(pp.read_text()) if pp.exists() else {}
@@ -208,7 +208,7 @@ plan = {
     "stake": {"words": "Alaska state money", "on_screen_s": wt(0, "dollars"), "shot_id": "s1"},
     "protagonist": {"cast_id": WP, "named_in_line": "l2", "objective": "Find out how AIDEA's recent decisions were made",
                     "obstacle": "The commitments are already made and she has no conclusions yet"},
-    "cast": [{"cast_id": WP, "role": "Becky Windt Pearson, AIDEA's new executive director, drawn as the house's agency figure, no likeness",
+    "cast": [{"cast_id": WP, "role": "Becky Windt Pearson, AIDEA's new executive director, shown by her nameplate and her hand at work, never a face or likeness",
               "named_in_line": "l2", "named_words": "Becky Windt Pearson"}],
     "key_idea_metaphors": {"candidates": ["a review folder whose items are pulled out one by one",
                                           "a red stamp landing on each item under review",
@@ -225,42 +225,22 @@ pp.write_text(json.dumps(plan, indent=1) + "\n")
 # kit: one hidden scene whose chip events mark each custom shot's peak; the office scene is the kit's own world.
 props, events = [], []
 for li, d in S:
-    if d['scene'] == 'office':
-        continue
     pid = 'k_' + d['shot_id']
     props.append({"id": pid, "type": "chip", "x": -400, "y": -400, "args": {"text": ".", "fill": "#000"}})
     events.append({"prop": pid, "act": "show", "at": {"line": f"l{li+1}", "word": d['action']['peak_word']}})
-office = {"set": "office", "set_args": {"easel_x": 730, "easel_y0": 585, "easel_y1": 1385, "easel_w": 500},
-          "actors": [{"id": "wp", "cast": "official", "x": 300, "y": 1560, "scale": 1.5, "speaks": False, "emotion": "neutral", "look_at": "prop:list"}],
-          "props": [{"id": "list", "type": "notice", "x": 510, "y": 640,
-                     "args": {"ref": "AIDEA  /  UNDER REVIEW", "title": "Recent decisions",
-                              "subtitle": "Reported by KTUU, December 16th",
-                              "rows": ["Alaska Data Corporation data center investments",
-                                       "Houston state land transfer",
-                                       "Proposed 3D seismic exploration program",
-                                       "Fiber project decisions, last month",
-                                       "How gains and losses were accounted"]}},
-                    {"id": "nameplate", "type": "chip", "x": 300, "y": 1120, "args": {"text": "BECKY WINDT PEARSON", "fill": "#1f3346"}}],
-          "events": [{"prop": "list", "act": "cascade", "at": {"s": 0}, "until": {"s": 8.3}},
-                     {"prop": "nameplate", "act": "show", "at": {"line": "l2", "word": "Becky"}},
-                     {"actor": "wp", "gesture": "lean", "at": {"line": "l2", "word": "looking"}, "target": "prop:list.row1"},
-                     {"prop": "list", "act": "highlight", "at": {"line": "l2", "word": "decisions"}, "args": {"row": 1}},
-                     {"actor": "wp", "gesture": "holdup", "at": {"line": "l6", "word": "reviews"}, "hold_s": 1.0},
-                     {"prop": "list", "act": "dim", "at": {"line": "l6", "word": "agency"}, "args": {"except": -1}}]}
 kit = {"scenes": {"film": {"set": "office", "set_args": {}, "actors": [], "props": props, "events": events},
-                  "office": office},
-       "shots": {d['shot_id']: ({"scene": "office", "subject": "actor:wp.chest"} if d['scene'] == 'office'
-                                else {"scene": "film", "component": "V2Film"}) for li, d in S},
+                  },
+       "shots": {d['shot_id']: {"scene": "film", "component": "V2Film"} for li, d in S},
        "captions": True, "tag": "ILLUSTRATION",
        "grade": {"warmth": 0.04, "vignette": 0.35, "grain": 0.03, "bloom": 0.2}}
 # plan shots name the kit scene they render with
 for li, d in S:
-    d['scene'] = 'office' if d['scene'] == 'office' else 'film'
+    d['scene'] = 'film'
 plan_text = json.loads(pp.read_text())
 for b in plan_text['beats']:
     for l in b['lines']:
         for s in l['shots']:
-            s['scene'] = 'office' if s['scene'] == 'office' else 'film'
+            s['scene'] = 'film'
             s['framing_tag'] = None
             del s['framing_tag']
 pp.write_text(json.dumps(plan_text, indent=1) + "\n")
