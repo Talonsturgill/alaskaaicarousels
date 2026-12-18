@@ -13,3 +13,8 @@
 - ledger/agency_watch.json candidates: EMPTY tonight; Beat D brief says so.
 - Briefs: out/2026-12-17/briefs/2-sweep-scout-1..6.md = A maritime, B science, C power, D policy, E field, F community. Send 1 and 2 in one message, then 3 to 6.
 - Next runner (phase 2 after scouts): main session saves each scout JSON verbatim to out/2026-12-17/scouts/<beat key>.json, then run freshness_gate.py scouts; re-brief a THIN scout once; research stays pending in run_state.
+
+## phase 2 step "freshness_gate.py scouts": SPAWN re-briefs (phase rule: a THIN scout is re-briefed ONCE)
+- Gate (out/2026-12-17/scouts_pass1/gate_pass1.txt): maritime FULL 5/4; science, policy, field EMPTY_DECLARED; power THIN 2/3; community THIN 2/3. Exit 1 for THIN only; leads exist (maritime, policy, field, power, community each lead-eligible), so no showrunner fallback ladder needed.
+- First passes kept at out/2026-12-17/scouts_pass1/{power,community}.json. Re-briefs: out/2026-12-17/briefs/2-rebrief-scout-power-1.md (3 searches left), 2-rebrief-scout-community-1.md (0 searches, WebFetch only).
+- Next runner: main session saves each re-brief JSON verbatim over out/2026-12-17/scouts/<beat>.json; rerun freshness_gate.py scouts; a scout still THIN goes in automation_retro.md with the gate's line and the run goes on. Then mark research done, checkpoint, run_cost phase 3, merge scouts, write fact-checker brief (phase_3.md + SOURCE FETCH SCOPE).

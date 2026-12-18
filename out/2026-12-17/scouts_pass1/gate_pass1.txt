@@ -1,0 +1,10 @@
+SCOUT GATE: FAIL
+  THIN            F, Community signal [community fresh 2/3  lead-eligible 2
+      2 fresh stories with a primary_event (kind, date, url) inside the window; this beat owes 3, or a plain nothing_new after 12 queries
+  EMPTY_DECLARED  field                          fresh 1/3  lead-eligible 1
+  FULL            maritime                       fresh 5/4  lead-eligible 1
+  EMPTY_DECLARED  policy                         fresh 1/3  lead-eligible 1
+  THIN            power                          fresh 2/3  lead-eligible 1
+      2 fresh stories with a primary_event (kind, date, url) inside the window; this beat owes 3, or a plain nothing_new after 12 queries
+  EMPTY_DECLARED  science_climate                fresh 0/4  lead-eligible 0
+  PROBLEM: 2 scout(s) came back THIN: community.json, power.json

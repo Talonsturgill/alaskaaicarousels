@@ -6,7 +6,7 @@
  "phases": {
   "wake": "done",
   "craft_refresh": "done",
-  "research": "pending",
+  "research": "done",
   "claims": "pending",
   "docket": "pending",
   "gas_watch": "pending",
@@ -29,6 +29,17 @@
   ],
   "craft_refresh": [
    "no FIELD_NOTES entry: 4 searches, nothing new (LinkedIn vendor benchmarks March 2026 already noted Dec 15th; riso warm-ground craft already in notes)"
+  ],
+  "research": [
+   "out/2026-12-17/scouts/maritime.json",
+   "out/2026-12-17/scouts/science.json",
+   "out/2026-12-17/scouts/power.json",
+   "out/2026-12-17/scouts/policy.json",
+   "out/2026-12-17/scouts/field.json",
+   "out/2026-12-17/scouts/community.json",
+   "out/2026-12-17/scouts/gate_pass2.txt",
+   "out/2026-12-17/scouts_pass1/gate_pass1.txt",
+   "out/2026-12-17/merged_findings.json"
   ]
  }
 }
