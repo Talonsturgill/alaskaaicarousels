@@ -73,7 +73,7 @@
    ],
    "note": "site built at 2026-12-18 (main's cron build date), site_fresh OK; gate_status --require 0 FAIL; docket_alerts dry run: no alerts due; prune_runs --apply refused by the auto-mode classifier (dry run: 0.97M in 1 run), left for the main session; branch claude/carousel-2026-12-17"
   },
-  "upgrade": "pending",
+  "upgrade": "done",
   "gmail": "pending",
   "retro": "pending",
   "velocity_lane": "done",
@@ -148,6 +148,11 @@
    "out/2026-12-17/storyboard.md",
    "dossier_check PASS 9 dossiers, 0 fails, 0 warns",
    "deck Reel room open: out/2026-12-17/room (lane deck, round_cap 1); script brief out/2026-12-17/briefs/5-reel-script-velocity-producer-1.md"
+  ],
+  "upgrade": [
+   "out/2026-12-17/automation_retro.md",
+   "runs/2026-12-17/cost.json",
+   "ledger/upgrades.json"
   ]
  },
  "social_feedback": {
