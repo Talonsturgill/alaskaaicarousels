@@ -85,7 +85,7 @@ const AiRow: React.FC<{y: number; frame: number; total: number; reach?: number; 
         fill={CORAL} fillOpacity={0.08 + 0.16 * pulse} stroke={CORAL} strokeWidth={5 + 3 * pulse}
         strokeDasharray="16 10" strokeDashoffset={ants}
       />
-      {zero > 0 ? <Txt x={X1 - 30} y={y + h / 2 + 34} s={96} c={CORAL} f={MONOF} a="end" o={zero}>$0</Txt> : null}
+      {zero > 0 ? <Txt x={X1 - 30} y={y + h / 2 + 22} s={64} c={CORAL} a="end" o={zero}>NONE</Txt> : null}
     </g>
   );
 };
@@ -124,9 +124,10 @@ const V3Ledger: React.FC<Props> = ({film, shot, frame}) => {
         <Txt x={X0} y={330} s={64}>ALASKA STATE IT</Txt>
         <Txt x={X0} y={400} s={48} c={MUTED}>SERVERS AND LICENSES</Txt>
       </g>
-      <Txt x={X0} y={numY} s={100} c={GOLD} f={MONOF}>$45,958,100</Txt>
-      <rect x={X0} y={numY + 40} width={(X1 - X0) * bar} height={56} rx={8} fill={GOLD} />
-      {flash > 0 ? <rect x={X0} y={numY + 40} width={(X1 - X0) * bar} height={56} rx={8} fill="#fff7dc" opacity={0.7 * flash} /> : null}
+      <Txt x={X0} y={numY} s={100} c={GOLD} f={MONOF}>$45,958.1</Txt>
+      <Txt x={X0} y={numY + 70} s={48} c={GOLD}>THOUSAND DOLLARS</Txt>
+      <rect x={X0} y={numY + 110} width={(X1 - X0) * bar} height={56} rx={8} fill={GOLD} />
+      {flash > 0 ? <rect x={X0} y={numY + 110} width={(X1 - X0) * bar} height={56} rx={8} fill="#fff7dc" opacity={0.7 * flash} /> : null}
       <AiRow y={aiY} frame={frame} total={total} pulse={pulse} />
     </g>
   );
@@ -136,7 +137,7 @@ const V3Ledger: React.FC<Props> = ({film, shot, frame}) => {
     const m = at('l1', 'million');
     const bar = inOut(c01(frame / Math.max(1, m)));
     const flash = c01(1 - Math.abs(frame - m) / (0.3 * FPS));
-    body = ledger(0.04 + 0.96 * bar, flash, 600, 860, 0.3 + 0.3 * Math.sin(frame / 5), 1);
+    body = ledger(0.04 + 0.96 * bar, flash, 540, 880, 0.3 + 0.3 * Math.sin(frame / 5), 1);
     sc = lerp(1, 1.02, lk);
   } else if (id === 's2') {
     // The OMB change record page: the FY2028 total is highlighted on "servers".
@@ -149,11 +150,10 @@ const V3Ledger: React.FC<Props> = ({film, shot, frame}) => {
         <Txt x={X0 + 30} y={350} s={48} c={INK}>CHANGE RECORD</Txt>
         <Txt x={X0 + 30} y={410} s={48} c="#55606e">OIT SERVERS</Txt>
         <rect x={X0 + 30} y={440} width={X1 - X0 - 60} height={4} fill="#c9bfa8" />
-        <Txt x={X0 + 30} y={520} s={48} c="#55606e">FY2027 ENROLLED</Txt>
-        <Txt x={X0 + 30} y={625} s={90} c="#55606e" f={MONOF}>$45,667,000</Txt>
-        <rect x={X0 + 20} y={700} width={(X1 - X0 - 40) * hl} height={150} fill="#ffe06a" opacity={0.85} />
-        <Txt x={X0 + 30} y={750} s={48} c={INK}>FY2028 GOVERNOR</Txt>
-        <Txt x={X0 + 30} y={835} s={90} c={INK} f={MONOF}>$45,958,100</Txt>
+        <Txt x={X0 + 30} y={540} s={48} c={INK}>FY2028 GOVERNOR</Txt>
+        <rect x={X0 + 20} y={580} width={(X1 - X0 - 40) * hl} height={200} fill="#ffe06a" opacity={0.85} />
+        <Txt x={X0 + 30} y={680} s={90} c={INK} f={MONOF}>$45,958.1</Txt>
+        <Txt x={X0 + 30} y={750} s={48} c={INK}>THOUSAND DOLLARS</Txt>
         <g opacity={st} transform={`translate(0 ${(1 - st) * 20})`}>
           <Txt x={X0 + 30} y={950} s={48} c={RED}>RELEASED</Txt>
           <Txt x={X0 + 30} y={1010} s={48} c={RED}>DECEMBER 15TH</Txt>
@@ -173,10 +173,10 @@ const V3Ledger: React.FC<Props> = ({film, shot, frame}) => {
         <Txt x={X0} y={330} s={48} c={MUTED}>NEW MONEY ON THIS LINE</Txt>
         <g transform={`translate(0 ${(1 - blk) * -120})`} opacity={c01(blk * 2)}>
           <rect x={X0} y={380} width={X1 - X0} height={170} rx={12} fill={TEAL} />
-          <Txt x={CX} y={500} s={96} c={NAVY} f={MONOF} a="middle">+$291,100</Txt>
+          <Txt x={CX} y={492} s={72} c={NAVY} a="middle">NEW DOLLARS</Txt>
         </g>
         <AiRow y={800} frame={frame} total={total} reach={reach} pulse={0.4} zero={0} h={150} />
-        <Stamp x={CX} y={915} k={z} text="$0" s={110} rot={0} />
+        <Stamp x={CX} y={915} k={z} text="NONE" s={100} rot={-4} />
       </g>
     );
     sc = lerp(1.0, 1.02, lk);
@@ -191,7 +191,7 @@ const V3Ledger: React.FC<Props> = ({film, shot, frame}) => {
         <Txt x={X0} y={420} s={48} c={GOLD}>SERVERS LINE</Txt>
         <g transform={`translate(${shake} ${lerp(0, 230, lift)})`}>
           <rect x={X0 + 120} y={460} width={X1 - X0 - 240} height={150} rx={12} fill={TEAL} />
-          <Txt x={CX} y={568} s={90} c={NAVY} f={MONOF} a="middle">$291,100</Txt>
+          <Txt x={CX} y={558} s={64} c={NAVY} a="middle">NEW DOLLARS</Txt>
         </g>
         <g opacity={0.85}>
           <rect x={X0} y={940} width={350} height={140} rx={10} fill="none" stroke={TEAL} strokeWidth={4} />
@@ -208,18 +208,18 @@ const V3Ledger: React.FC<Props> = ({film, shot, frame}) => {
     const he = outBack(prog(at('l2', 'health', -0.1), 0.4));
     body = (
       <g>
+        <Txt x={X0} y={320} s={48} c={MUTED}>EVERY NEW DOLLAR</Txt>
         <g opacity={c01(sa * 2)} transform={`translate(${(1 - sa) * -60} 0)`}>
-          <Txt x={X0} y={320} s={48} c={TEAL}>SALARY</Txt>
-          <Txt x={X0} y={420} s={96} c={TEAL} f={MONOF}>$260,100</Txt>
+          <Txt x={X0} y={410} s={48} c={TEAL}>SALARY</Txt>
+          <Txt x={X0} y={510} s={96} c={TEAL} f={MONOF}>$260.1</Txt>
+          <Txt x={X0 + 380} y={510} s={48} c={TEAL}>THOUSAND</Txt>
         </g>
         <g opacity={c01(he * 2)} transform={`translate(${(1 - he) * 60} 0)`}>
-          <Txt x={X0} y={530} s={48} c={TEAL}>ALASKACARE</Txt>
-          <Txt x={X0} y={630} s={96} c={TEAL} f={MONOF}>$31,000</Txt>
+          <Txt x={X0} y={610} s={48} c={TEAL}>ALASKACARE</Txt>
+          <Txt x={X0} y={710} s={96} c={TEAL} f={MONOF}>$31.0</Txt>
+          <Txt x={X0 + 380} y={710} s={48} c={TEAL}>THOUSAND</Txt>
         </g>
-        <AiRow y={760} frame={frame} total={total} pulse={0.2} h={120} />
-        <rect x={X0} y={940} width={X1 - X0} height={4} fill={MUTED} opacity={0.6} />
-        <Txt x={X0} y={1010} s={48} c={PAPER} o={he}>ALL NEW MONEY</Txt>
-        <Txt x={X1} y={1075} s={64} c={PAPER} f={MONOF} a="end" o={he}>$291,100</Txt>
+        <AiRow y={850} frame={frame} total={total} pulse={0.2} h={120} />
       </g>
     );
     sc = lerp(1.02, 1.0, lk);
@@ -269,7 +269,7 @@ const V3Ledger: React.FC<Props> = ({film, shot, frame}) => {
             return (
               <g key={i}>
                 <Txt x={X0 + 20} y={y} s={48} c={MUTED}>{r}</Txt>
-                <Txt x={X1 - 20} y={y} s={48} c={MUTED} a="end">PAY</Txt>
+                <Txt x={X1 - 20} y={y} s={48} c={MUTED} a="end">{r === 'SALARY' ? 'PAY' : 'HEALTH'}</Txt>
               </g>
             );
           })}
@@ -286,10 +286,10 @@ const V3Ledger: React.FC<Props> = ({film, shot, frame}) => {
     const nu = at('l4', 'numbers', -0.2);
     const fl = inOut(prog(nu, 0.75));
     const nums = [
-      {t: '$45,958,100', c: GOLD},
-      {t: '$260,100', c: TEAL},
-      {t: '$31,000', c: TEAL},
-      {t: 'AI $0', c: CORAL},
+      {t: '$45,958.1K', c: GOLD},
+      {t: '$260.1K', c: TEAL},
+      {t: '$31.0K', c: TEAL},
+      {t: 'AI NONE', c: CORAL},
     ];
     body = (
       <g>
@@ -368,8 +368,9 @@ const V3Ledger: React.FC<Props> = ({film, shot, frame}) => {
             <rect x={X0 + 90} y={270} width={X1 - X0 - 180} height={330} rx={16} fill={PAPER} />
             <rect x={X0 + 90} y={270} width={X1 - X0 - 180} height={80} rx={16} fill={RED} />
             <Txt x={CX} y={328} s={48} c={PAPER} a="middle">SESSION OPENS</Txt>
-            <g opacity={c01(date * 2)} transform={`translate(${CX} 520) scale(${lerp(1.5, 1, date)})`}>
-              <Txt x={0} y={0} s={100} c={INK} a="middle">JAN 19TH</Txt>
+            <Txt x={CX} y={430} s={64} c={INK} a="middle">JANUARY</Txt>
+            <g opacity={c01(date * 2)} transform={`translate(${CX} 565) scale(${lerp(1.5, 1, date)})`}>
+              <Txt x={0} y={0} s={120} c={INK} a="middle">19TH</Txt>
             </g>
           </g>
         </g>
@@ -377,12 +378,13 @@ const V3Ledger: React.FC<Props> = ({film, shot, frame}) => {
           <Txt x={X0} y={330} s={64}>ALASKA STATE IT</Txt>
           <Txt x={X0} y={400} s={48} c={MUTED}>SERVERS AND LICENSES</Txt>
         </g>
-        <g transform={`translate(0 ${lerp(140, 0, back)})`}>
-          <Txt x={X0} y={600} s={100} c={GOLD} f={MONOF}>$45,958,100</Txt>
-          <rect x={X0} y={640} width={(X1 - X0) * bar} height={56} rx={8} fill={GOLD} />
+        <g transform={`translate(0 ${lerp(150, 0, back)})`}>
+          <Txt x={X0} y={540} s={100} c={GOLD} f={MONOF}>$45,958.1</Txt>
+          <Txt x={X0} y={610} s={48} c={GOLD}>THOUSAND DOLLARS</Txt>
+          <rect x={X0} y={650} width={(X1 - X0) * bar} height={56} rx={8} fill={GOLD} />
         </g>
-        <g transform={`translate(0 ${lerp(70, 0, back)})`}>
-          <AiRow y={860} frame={frame} total={total} pulse={0.5 + 0.5 * Math.sin(frame / 6)} />
+        <g transform={`translate(0 ${lerp(90, 0, back)})`}>
+          <AiRow y={880} frame={frame} total={total} pulse={0.5 + 0.5 * Math.sin(frame / 6)} />
         </g>
       </g>
     );

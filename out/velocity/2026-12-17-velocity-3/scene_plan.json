@@ -2,168 +2,216 @@
  "film_id": "2026-12-17-velocity-3",
  "edition": "2026-12-17-velocity-3",
  "fps": 30,
- "planned_utc": "2026-12-18T07:40:00Z",
- "proposition": "Alaska's state IT office gets about $46 million for servers and licenses, and its only new money is pay and health care, with no AI line.",
- "payoff_frame": "The four bar chart with its empty AI row pulsing beside AMENDED BUDGET DUE FEB 17.",
+ "planned_utc": "2026-12-18T08:30:00Z",
+ "proposition": "Alaska's state IT office gets $45,958,100 for servers and licenses, its only new money is pay and health care, and its AI row stays empty going into session.",
+ "payoff_frame": "The SESSION OPENS JANUARY 19TH tile over $45,958,100 and the dashed AI row pulsing at $0.",
  "hook_question": "What does the state IT office's new money buy?",
- "hook_answered_at_s": 9.27,
+ "hook_answered_at_s": 10.13,
  "voice": {
-  "sha256": "6a7a6ffbb66518b2bd3f386d613668f73357c77e5cb4043474bfeb42563e0a82",
+  "sha256": "ecebdcb98892463d5eee2362ecbc5e13edc64dcaf7c63bb2eda894c36e7cad56",
   "timing": "out/2026-12-17-velocity-3/room/voice_timing.json",
   "lead_s": 0.15,
   "gap_s": 0.3
  },
  "stake": {
-  "words": "Forty six million dollars",
-  "on_screen_s": 1.209,
+  "words": "forty six million dollars",
+  "on_screen_s": 0.0,
   "shot_id": "s1"
  },
  "protagonist": {
-  "cast_id": "oit",
+  "cast_id": "airow",
   "named_in_line": "l1",
-  "objective": "Fund the state's servers and licenses for another year",
-  "obstacle": "Its new money covers pay and health care and names no AI"
+  "objective": "Win one new FY2028 dollar for AI or automation in the state IT office",
+  "obstacle": "Every new dollar on the line goes to salary and AlaskaCare adjustments"
  },
  "cast": [
   {
-   "cast_id": "oit",
-   "role": "the state IT office's budget line, drawn as the long gold servers bar",
+   "cast_id": "airow",
+   "role": "the empty AI OR AUTOMATION row in the state IT office's FY2028 change records, the film's one metaphor and its protagonist",
    "named_in_line": "l1",
-   "named_words": "state IT office"
+   "named_words": "AI"
   }
  ],
  "key_idea_metaphors": {
   "candidates": [
-   "a thin sliver at the tip of a long bar",
-   "an empty dashed row on the ledger",
-   "a magnifier that finds no AI row"
+   "the empty AI OR AUTOMATION row in the change record table",
+   "a thin sliver at the tip of the servers bar",
+   "a calendar the budget walks along"
   ],
-  "chosen": "all three, one per beat"
+  "chosen": "the empty AI OR AUTOMATION row in the change record table",
+  "why": "It IS the finding (C12 is an absence in the four OIT components' FY2028 change records), so the picture shows the evidence itself; the sliver and calendar are dropped as metaphors and appear only as plain data."
  },
- "notes": "Weighed three pictures for the absence: the sliver, the empty row and the search. Map: none, no place is labelled.",
+ "notes": "One metaphor, the empty AI row, carried from frame 0 to the last frame. Exact dollars on screen, never IN THOUSANDS. All text inside x 140 to 880, y 260 to 1100. Map: none, no place is labelled.",
  "beats": [
   {
    "beat_id": "b1",
-   "summary": "About $46 million funds the state IT office's servers and licenses line.",
+   "summary": "Nearly $46 million, exactly $45,958,100, funds state IT servers and adds no new dollar for AI.",
    "link_to_next": "BUT",
    "lines": [
     {
      "line_id": "l1",
-     "text": "Forty six million dollars pays Alaska's state IT office for servers and licenses in the new budget.",
+     "text": "Nearly forty six million dollars for Alaska state IT servers adds not one new dollar for AI.",
      "start_s": 0.15,
-     "end_s": 5.65,
+     "end_s": 6.29,
      "accent_word": "million",
-     "accent_word_s": 0.801,
+     "accent_word_s": 1.25,
      "claim_ids": [
       "C06",
-      "C01",
+      "C07",
+      "C13",
+      "C12",
       "C19"
      ],
      "shots": [
       {
        "shot_id": "s1",
        "start_s": 0.0,
-       "duration_s": 2.8333,
-       "scene": "chart",
+       "duration_s": 2.27,
        "framing": "wide",
-       "purpose": "Opens on the state IT office's four budget parts with the servers bar lit as the money is said",
-       "what_the_viewer_sees": "A navy ledger chart of four gold bars, the longest flaring as the figure lands, an empty dashed AI row below",
-       "what_it_adds_beyond_the_words": "The four parts of the office and how much bigger the servers line is than the other three, plus an empty AI row",
+       "purpose": "Opens on the exact figure with its bar already filling so frame 0 carries the number and motion",
+       "what_the_viewer_sees": "$45,958,100 in gold over a gold bar filling left to right, and under it a dashed coral row marked AI OR AUTOMATION holding $0",
+       "what_it_adds_beyond_the_words": "The exact dollar figure to the hundred and an empty AI row with $0 waiting under the money",
        "action": {
-        "who": "servers and licenses bar",
-        "verb": "flares gold along its whole length",
-        "peak_s": 0.801,
+        "who": "gold bar",
+        "verb": "fills to its full length under $45,958,100",
+        "peak_s": 1.25,
         "peak_word": "million"
        },
-       "characters": [
-        {
-         "cast_id": "oit",
-         "acts_on_words": "million",
-         "verb": "lights its servers line",
-         "peak_s": 0.801,
-         "objective": "Fund the state's servers and licenses for another year",
-         "obstacle": "Its new money covers pay and health care, not new tools",
-         "entrance": "E1",
-         "entrance_why": "Already on the ledger mid-action, the scene begins in the middle"
-        }
-       ],
+       "characters": [],
        "props_and_labels": [
         {
-         "id": "chart",
-         "carries_words": "state IT office"
+         "id": "figure",
+         "carries_words": "forty six million dollars",
+         "text_on_screen": "$45,958,100",
+         "at_s": 0.0
         },
         {
-         "id": "figure",
-         "carries_words": "Forty six million dollars",
-         "text_on_screen": "$45,958.1 THOUSAND",
-         "at_s": 1.209
+         "id": "title",
+         "carries_words": "Alaska state IT servers",
+         "text_on_screen": "ALASKA STATE IT",
+         "at_s": 0.0
+        },
+        {
+         "id": "airow",
+         "carries_words": "AI",
+         "text_on_screen": "AI OR AUTOMATION $0",
+         "at_s": 0.0
         }
        ],
        "camera": {
         "angle": "wide",
-        "move": "slow creep in",
-        "motivated_by": "The eye goes to the longest bar, the one the line names",
+        "move": "slow push",
+        "motivated_by": "The eye follows the gold bar filling under the figure",
         "easing": "ease in out"
        },
-       "carry_into_next_cut": "The lit bar's end becomes the Totals row on the page",
-       "transition": "match cut on the bar",
-       "sound": [
-        {
-         "type": "sfx",
-         "kind": "tick",
-         "what": "counter tick as the bar flares",
-         "at_s": 0.801,
-         "why": "The money lands on the bar that holds it"
-        }
-       ],
-       "caption_chunk": "Forty six million"
+       "carry_into_next_cut": "The figure becomes the FY2028 total on the record page",
+       "transition": "cut on the figure",
+       "sound": [],
+       "caption_chunk": "Alaska state IT"
       },
       {
        "shot_id": "s2",
-       "start_s": 2.8333,
-       "duration_s": 3.2667,
-       "scene": "doc",
+       "start_s": 2.27,
+       "duration_s": 1.73,
        "framing": "insert",
-       "purpose": "Puts the real OMB change record on screen so the figure is seen in its source",
-       "what_the_viewer_sees": "A cream OMB page close up, component and RDU lines in type, a yellow highlighter sweeping the Totals 45,958.1 row",
-       "what_it_adds_beyond_the_words": "The figure in the document's own units, the component and RDU numbers and the December 15th release stamp",
+       "purpose": "Puts the OMB change record on screen so the figure is seen in its source, year over year",
+       "what_the_viewer_sees": "A cream change record page, FY2027 ENROLLED $45,667,000 above FY2028 GOVERNOR $45,958,100, a yellow highlighter sweeping the FY2028 row, RELEASED DECEMBER 15TH in red",
+       "what_it_adds_beyond_the_words": "Last year's $45,667,000 beside this year's figure and the December 15th release",
        "action": {
-        "who": "highlighter",
-        "verb": "sweeps across the Totals row",
-        "peak_s": 3.449,
+        "who": "yellow highlighter",
+        "verb": "sweeps the FY2028 total",
+        "peak_s": 3.51,
         "peak_word": "servers"
        },
        "characters": [],
        "props_and_labels": [
         {
-         "id": "units",
-         "carries_words": "licenses",
-         "text_on_screen": "FIGURES IN THOUSANDS",
-         "at_s": 4.06
-        },
-        {
-         "id": "stamp",
-         "carries_words": "new budget",
-         "text_on_screen": "RELEASED DECEMBER 15TH",
-         "at_s": 5.283
-        },
-        {
-         "id": "totals",
+         "id": "fy27",
          "carries_words": "servers",
-         "text_on_screen": "45,958.1"
+         "text_on_screen": "FY2027 ENROLLED $45,667,000"
+        },
+        {
+         "id": "fy28",
+         "carries_words": "servers",
+         "text_on_screen": "FY2028 GOVERNOR $45,958,100",
+         "at_s": 3.51
+        },
+        {
+         "id": "released",
+         "carries_words": "adds",
+         "text_on_screen": "RELEASED DECEMBER 15TH",
+         "at_s": 3.45
         }
        ],
        "camera": {
         "angle": "insert",
-        "move": "push in",
-        "motivated_by": "Following the highlighter to the Totals row",
+        "move": "tilt down",
+        "motivated_by": "Following the highlighter down the record to the FY2028 total",
         "easing": "ease in out"
        },
-       "carry_into_next_cut": "The highlighted row pulls back into the bar's tip",
-       "transition": "J cut under every",
+       "carry_into_next_cut": "The highlighted increase lifts off the page as a teal block",
+       "transition": "cut",
        "sound": [],
-       "caption_chunk": "servers and licenses",
-       "hold": "Moving hold while the highlighter and labels land"
+       "caption_chunk": "servers"
+      },
+      {
+       "shot_id": "s3",
+       "start_s": 4.0,
+       "duration_s": 2.5,
+       "framing": "close",
+       "purpose": "Shows the new money arriving and the AI row reaching for it and getting nothing",
+       "what_the_viewer_sees": "A teal block reading +$291,100 drops in, the dashed AI OR AUTOMATION row stretches up toward it and a red $0 stamp lands in the row",
+       "what_it_adds_beyond_the_words": "The whole increase is $291,100 and the AI row's share of it is $0",
+       "action": {
+        "who": "red $0 stamp",
+        "verb": "lands in the empty AI row",
+        "peak_s": 6.11,
+        "peak_word": "AI"
+       },
+       "characters": [
+        {
+         "cast_id": "airow",
+         "acts_on_words": "AI",
+         "verb": "stretches up for the new money",
+         "peak_s": 6.11,
+         "objective": "Win one new FY2028 dollar for AI or automation in the state IT office",
+         "obstacle": "Every new dollar on the line goes to salary and AlaskaCare adjustments",
+         "entrance": "E1",
+         "entrance_why": "The row is already on the record when the cut lands, the scene starts mid action"
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "increase",
+         "carries_words": "new dollar",
+         "text_on_screen": "+$291,100",
+         "at_s": 4.67
+        },
+        {
+         "id": "zero",
+         "carries_words": "AI",
+         "text_on_screen": "$0",
+         "at_s": 6.11
+        }
+       ],
+       "camera": {
+        "angle": "close",
+        "move": "creep in",
+        "motivated_by": "Closing on the empty row as it stretches up for the new money",
+        "easing": "ease in out"
+       },
+       "carry_into_next_cut": "The teal block carries into the next cut and lifts off the servers line",
+       "transition": "J cut under but",
+       "sound": [
+        {
+         "type": "sfx",
+         "kind": "stamp",
+         "what": "rubber stamp",
+         "at_s": 6.11,
+         "why": "The $0 lands in the AI row, the finding in one hit"
+        }
+       ],
+       "caption_chunk": "no new AI dollar"
       }
      ]
     }
@@ -171,118 +219,124 @@
   },
   {
    "beat_id": "b2",
-   "summary": "Every new dollar on that line is salary or AlaskaCare.",
+   "summary": "Every new dollar on that line, $291,100, is salary and AlaskaCare.",
    "link_to_next": "THEREFORE",
    "lines": [
     {
      "line_id": "l2",
      "text": "But every new dollar on that line goes to state worker salaries and their health care.",
-     "start_s": 5.95,
-     "end_s": 10.76,
+     "start_s": 6.93,
+     "end_s": 11.55,
      "accent_word": "salaries",
-     "accent_word_s": 9.27,
+     "accent_word_s": 10.13,
      "claim_ids": [
       "C13",
       "C14"
      ],
      "shots": [
       {
-       "shot_id": "s3",
-       "start_s": 6.1,
-       "duration_s": 1.4333,
-       "scene": "sliver",
-       "framing": "extreme close",
-       "purpose": "Shows how thin the new money is against the whole servers line",
-       "what_the_viewer_sees": "The gold bar runs off the left edge and at its tip a thin teal sliver glows",
-       "what_it_adds_beyond_the_words": "Scale: the new money is a sliver of the line, a fraction of one percent wide",
-       "action": {
-        "who": "teal sliver",
-        "verb": "glows at the tip of the bar",
-        "peak_s": 7.083,
-        "peak_word": "dollar"
-       },
-       "characters": [
-        {
-         "cast_id": "oit",
-         "acts_on_words": "dollar",
-         "verb": "shows its new money",
-         "peak_s": 7.083,
-         "objective": "Fund the state's servers and licenses for another year",
-         "obstacle": "Its new money covers pay and health care, not new tools",
-         "entrance": "E1",
-         "entrance_why": "Already on the ledger mid-action, the scene begins in the middle"
-        }
-       ],
-       "props_and_labels": [
-        {
-         "id": "sliver",
-         "carries_words": "new dollar"
-        }
-       ],
-       "camera": {
-        "angle": "close",
-        "move": "creep",
-        "motivated_by": "The camera rides to the tip of the bar where the new money sits",
-        "easing": "ease in out"
-       },
-       "carry_into_next_cut": "The sliver lifts off the bar",
-       "transition": "cut",
-       "sound": [],
-       "caption_chunk": "every new dollar"
-      },
-      {
        "shot_id": "s4",
-       "start_s": 7.5333,
-       "duration_s": 3.7334,
-       "scene": "split",
-       "framing": "insert",
-       "purpose": "Opens the sliver to show what the new money buys, pay and health care only",
-       "what_the_viewer_sees": "The sliver lifts and splits into a tall teal salary block and a short coral AlaskaCare block with their amounts",
-       "what_it_adds_beyond_the_words": "The exact amounts, 260.1 and 31.0 thousand, and that salary is most of it",
+       "start_s": 6.5,
+       "duration_s": 3.0,
+       "framing": "medium",
+       "purpose": "Turns the story: the new money leaves the line and heads for pay, past the AI tile",
+       "what_the_viewer_sees": "The $291,100 teal block shakes loose from the gold servers line and drops toward two tiles, PAY in teal and a dashed coral AI tile",
+       "what_it_adds_beyond_the_words": "Where the money could go, pay or AI, and which way it moves",
        "action": {
-        "who": "sliver",
-        "verb": "splits into a salary block and a health care block",
-        "peak_s": 9.27,
-        "peak_word": "salaries"
+        "who": "teal block",
+        "verb": "shakes loose from the servers line",
+        "peak_s": 7.93,
+        "peak_word": "dollar"
        },
        "characters": [],
        "props_and_labels": [
         {
+         "id": "block",
+         "carries_words": "every new dollar",
+         "text_on_screen": "$291,100"
+        },
+        {
+         "id": "tiles",
+         "carries_words": "goes to",
+         "text_on_screen": "PAY AI"
+        }
+       ],
+       "camera": {
+        "angle": "medium",
+        "move": "track down",
+        "motivated_by": "Following the block as it leaves the servers line",
+        "easing": "ease in out"
+       },
+       "carry_into_next_cut": "The block breaks into the salary and AlaskaCare rows",
+       "transition": "J cut under salaries",
+       "sound": [],
+       "caption_chunk": "every new dollar"
+      },
+      {
+       "shot_id": "s5",
+       "start_s": 9.5,
+       "duration_s": 2.17,
+       "framing": "insert",
+       "purpose": "Shows exactly where the new money goes, in dollars, so no muted viewer does arithmetic",
+       "what_the_viewer_sees": "SALARY $260,100 and ALASKACARE $31,000 fill in teal, the dashed AI row below still holds $0, and ALL NEW MONEY $291,100 sums them",
+       "what_it_adds_beyond_the_words": "The exact split, $260,100 and $31,000, the $291,100 total and the AI row still at $0",
+       "action": {
+        "who": "salary row",
+        "verb": "fills with $260,100",
+        "peak_s": 10.13,
+        "peak_word": "salaries"
+       },
+       "characters": [
+        {
+         "cast_id": "airow",
+         "acts_on_words": "salaries",
+         "verb": "holds out its slot as pay takes the money",
+         "peak_s": 10.13,
+         "objective": "Win one new FY2028 dollar for AI or automation in the state IT office",
+         "obstacle": "Every new dollar on the line goes to salary and AlaskaCare adjustments",
+         "entrance": "E1",
+         "entrance_why": "The row is already on the record when the cut lands, the scene starts mid action"
+        }
+       ],
+       "props_and_labels": [
+        {
          "id": "salary",
          "carries_words": "salaries",
-         "text_on_screen": "SALARY $260.1"
+         "text_on_screen": "SALARY $260,100",
+         "at_s": 10.13
         },
         {
          "id": "care",
          "carries_words": "health care",
-         "text_on_screen": "ALASKACARE $31.0",
-         "at_s": 10.363
+         "text_on_screen": "ALASKACARE $31,000",
+         "at_s": 11.11
         },
         {
-         "id": "units2",
+         "id": "total",
          "carries_words": "every new dollar",
-         "text_on_screen": "IN THOUSANDS"
+         "text_on_screen": "ALL NEW MONEY $291,100",
+         "at_s": 11.11
         }
        ],
        "camera": {
         "angle": "insert",
-        "move": "tilt up",
-        "motivated_by": "Following the sliver as it rises and splits",
+        "move": "push",
+        "motivated_by": "The rows fill in reading order as the words land",
         "easing": "ease in out"
        },
-       "carry_into_next_cut": "The two blocks drop into the first change record card",
-       "transition": "J cut under across",
+       "carry_into_next_cut": "The rows fold into the first of four record cards",
+       "transition": "J cut under so",
        "sound": [
         {
          "type": "sfx",
          "kind": "pop",
-         "what": "block lands",
-         "at_s": 9.27,
-         "why": "The salary block landing is the answer to where the money goes"
+         "what": "row lands",
+         "at_s": 10.13,
+         "why": "The salary row landing answers where the money goes"
         }
        ],
-       "caption_chunk": "salaries and health care",
-       "hold": "Moving hold as the two blocks settle"
+       "caption_chunk": "pay, health care",
+       "hold": "Moving hold while the two rows and the total land"
       }
      ]
     }
@@ -295,35 +349,34 @@
    "lines": [
     {
      "line_id": "l3",
-     "text": "So across the IT office's four budget parts, not one new change names AI or automation.",
-     "start_s": 11.06,
-     "end_s": 17.24,
+     "text": "So across all four parts of the state IT office, no new change names AI or automation.",
+     "start_s": 12.04,
+     "end_s": 17.88,
      "accent_word": "AI",
-     "accent_word_s": 15.767,
+     "accent_word_s": 16.7,
      "claim_ids": [
       "C12"
      ],
      "shots": [
       {
-       "shot_id": "s5",
-       "start_s": 11.2667,
-       "duration_s": 2.3666,
-       "scene": "cards",
+       "shot_id": "s6",
+       "start_s": 11.67,
+       "duration_s": 2.63,
        "framing": "overhead",
        "purpose": "Lays out all four parts of the office as change record cards so the viewer sees the search covers every part",
-       "what_the_viewer_sees": "Four cream change record cards dropping onto a navy desk from above, one for each part of the office",
-       "what_it_adds_beyond_the_words": "Each card's own adjustment rows, salary and AlaskaCare, for every part",
+       "what_the_viewer_sees": "Four cream change record cards dealt from the right onto a navy desk, SERVERS AND LICENSES, CHIEF INFO OFFICER, STRATEGIC SUPPORT, HELPDESK, each reading PAY, HEALTH CARE",
+       "what_it_adds_beyond_the_words": "The names of the four parts and that every card's changes are pay and health care",
        "action": {
-        "who": "change record card",
-        "verb": "drops onto the desk as the fourth part",
-        "peak_s": 13.118,
+        "who": "fourth record card",
+        "verb": "lands on the desk",
+        "peak_s": 13.2,
         "peak_word": "four"
        },
        "characters": [],
        "props_and_labels": [
         {
          "id": "cards",
-         "carries_words": "four budget parts",
+         "carries_words": "four parts",
          "text_on_screen": "FY2028 CHANGE RECORDS"
         }
        ],
@@ -333,57 +386,68 @@
         "motivated_by": "Looking down on the desk as the records are dealt",
         "easing": "ease in out"
        },
-       "carry_into_next_cut": "The camera lowers into the rows of the cards",
-       "transition": "cut",
+       "carry_into_next_cut": "The camera drops into the rows of the cards",
+       "transition": "whip down",
        "sound": [],
-       "caption_chunk": "four budget parts"
+       "caption_chunk": "all four parts"
       },
       {
-       "shot_id": "s6",
-       "start_s": 13.6333,
-       "duration_s": 4.2334,
-       "scene": "scan",
-       "framing": "medium",
-       "purpose": "Searches every change row for AI and lands on the empty slot so the absence is something the viewer watches happen",
-       "what_the_viewer_sees": "A magnifier running down eight rows of salary and AlaskaCare adjustments to a dashed empty row that a red NONE stamp hits",
-       "what_it_adds_beyond_the_words": "That every row is a pay or health adjustment, and the empty slot where an AI line would sit",
+       "shot_id": "s7",
+       "start_s": 14.3,
+       "duration_s": 3.95,
+       "framing": "close",
+       "purpose": "Searches every change row for AI and lands on the empty row so the absence is something the viewer watches happen",
+       "what_the_viewer_sees": "Rows of SALARY PAY and ALASKACARE HEALTH scrolling up through a gold frame until the dashed AI OR AUTOMATION row rises into it empty and a red NONE stamp hits",
+       "what_it_adds_beyond_the_words": "Every row in the four records is pay or health, and the AI row arrives with nothing in it",
        "action": {
-        "who": "red stamp",
+        "who": "red NONE stamp",
         "verb": "hits the empty AI row",
-        "peak_s": 15.767,
+        "peak_s": 16.7,
         "peak_word": "AI"
        },
-       "characters": [],
+       "characters": [
+        {
+         "cast_id": "airow",
+         "acts_on_words": "AI",
+         "verb": "rises into the scan frame and comes up empty",
+         "peak_s": 16.7,
+         "objective": "Win one new FY2028 dollar for AI or automation in the state IT office",
+         "obstacle": "Every new dollar on the line goes to salary and AlaskaCare adjustments",
+         "entrance": "E1",
+         "entrance_why": "The row is already on the record when the cut lands, the scene starts mid action"
+        }
+       ],
        "props_and_labels": [
         {
-         "id": "airow",
-         "carries_words": "AI or automation",
-         "text_on_screen": "AI OR AUTOMATION"
+         "id": "rows",
+         "carries_words": "change",
+         "text_on_screen": "SALARY PAY ALASKACARE HEALTH"
         },
         {
          "id": "none",
-         "carries_words": "not one new change",
-         "text_on_screen": "NONE"
+         "carries_words": "AI or automation",
+         "text_on_screen": "NONE",
+         "at_s": 16.7
         }
        ],
        "camera": {
-        "angle": "medium",
+        "angle": "close",
         "move": "track down",
-        "motivated_by": "Following the magnifier down the rows",
+        "motivated_by": "Riding the rows down through the gold scan frame",
         "easing": "ease in out"
        },
-       "carry_into_next_cut": "The stamped row slides up into the page header",
+       "carry_into_next_cut": "The figures lift out of the rows into a column",
        "transition": "cut",
        "sound": [
         {
          "type": "sfx",
          "kind": "stamp",
          "what": "rubber stamp",
-         "at_s": 15.767,
-         "why": "The stamp is the finding, no AI line"
+         "at_s": 16.7,
+         "why": "The stamp is the finding, no change names AI"
         }
        ],
-       "caption_chunk": "not one names AI",
+       "caption_chunk": "none names AI",
        "hold": "Holds on the stamped empty row through automation"
       }
      ]
@@ -392,102 +456,107 @@
   },
   {
    "beat_id": "b4",
-   "summary": "The plan is not final, lawmakers open session January 19th.",
+   "summary": "Every one of these numbers is in the governor's proposed budget, not a final one.",
    "link_to_next": "THEREFORE",
    "lines": [
     {
      "line_id": "l4",
-     "text": "Still, this plan isn't final, and Alaska lawmakers open the session that takes it up January nineteenth.",
-     "start_s": 17.54,
-     "end_s": 23.59,
-     "accent_word": "nineteenth",
-     "accent_word_s": 23.025,
+     "text": "Still, every one of these numbers sits in the governor's proposed budget, not a final one.",
+     "start_s": 18.6,
+     "end_s": 23.84,
+     "accent_word": "final",
+     "accent_word_s": 23.34,
      "claim_ids": [
-      "C05"
+      "C01",
+      "C03"
      ],
      "shots": [
       {
-       "shot_id": "s7",
-       "start_s": 17.8667,
-       "duration_s": 1.4,
-       "scene": "header",
-       "framing": "close",
-       "purpose": "Shows on the budget's own cover that this is the governor's proposal, not the final budget",
-       "what_the_viewer_sees": "The OMB cover header in type, a red pen circling the word PROPOSED",
-       "what_it_adds_beyond_the_words": "The document calls itself proposed, which is why it is not final",
+       "shot_id": "s8",
+       "start_s": 18.25,
+       "duration_s": 2.82,
+       "framing": "wide",
+       "purpose": "Gathers every figure the film has shown into one document so the viewer sees they share one status",
+       "what_the_viewer_sees": "$45,958,100, $260,100, $31,000 and AI $0 in a column falling one by one into a cream folder marked GOVERNOR'S PLAN FY2028",
+       "what_it_adds_beyond_the_words": "All the figures belong to one document, the governor's plan",
        "action": {
-        "who": "red pen",
-        "verb": "circles the word PROPOSED",
-        "peak_s": 18.488,
+        "who": "column of figures",
+        "verb": "falls into the governor's plan",
+        "peak_s": 20.18,
+        "peak_word": "numbers"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "nums",
+         "carries_words": "these numbers",
+         "text_on_screen": "$45,958,100 $260,100 $31,000 AI $0"
+        },
+        {
+         "id": "folder",
+         "carries_words": "sits in",
+         "text_on_screen": "GOVERNOR'S PLAN FY2028"
+        }
+       ],
+       "camera": {
+        "angle": "wide",
+        "move": "crane down",
+        "motivated_by": "Following the figures down into the plan",
+        "easing": "ease in out"
+       },
+       "carry_into_next_cut": "The folder's cover fills the frame",
+       "transition": "match cut on the folder",
+       "sound": [],
+       "caption_chunk": "every number"
+      },
+      {
+       "shot_id": "s9",
+       "start_s": 21.07,
+       "duration_s": 3.29,
+       "framing": "insert",
+       "purpose": "Shows on the plan's own cover that it is proposed, so the viewer reads why it is not final",
+       "what_the_viewer_sees": "The cover FY2028 GOVERNOR'S PROPOSED BUDGET, a red pen ring drawing around PROPOSED, then a red NOT FINAL stamp hitting below",
+       "what_it_adds_beyond_the_words": "The word PROPOSED circled on the cover and a stamp saying the budget is not final",
+       "action": {
+        "who": "red NOT FINAL stamp",
+        "verb": "hits the cover",
+        "peak_s": 23.34,
         "peak_word": "final"
        },
        "characters": [],
        "props_and_labels": [
         {
          "id": "cover",
-         "carries_words": "this plan",
-         "text_on_screen": "GOVERNOR'S PROPOSED BUDGET"
-        }
-       ],
-       "camera": {
-        "angle": "close",
-        "move": "rack focus",
-        "motivated_by": "The pen draws the eye to the word on the cover",
-        "easing": "ease in out"
-       },
-       "carry_into_next_cut": "The circled cover drops onto the calendar",
-       "transition": "cut on action",
-       "sound": [],
-       "caption_chunk": "not final"
-      },
-      {
-       "shot_id": "s8",
-       "start_s": 19.2667,
-       "duration_s": 5.1666,
-       "scene": "calendar",
-       "framing": "wide",
-       "purpose": "Puts the budget on the calendar so the viewer sees where it goes next and when",
-       "what_the_viewer_sees": "Three calendar tiles on a line, December 15th, January 19th and February 17th, a gold marker walking from the first to the second",
-       "what_it_adds_beyond_the_words": "The dates in order and the first day of session",
-       "action": {
-        "who": "gold marker",
-        "verb": "lands on January 19th",
-        "peak_s": 23.025,
-        "peak_word": "nineteenth"
-       },
-       "characters": [],
-       "props_and_labels": [
-        {
-         "id": "tiles",
-         "carries_words": "January nineteenth",
-         "text_on_screen": "DEC 15 JAN 19 FEB 17"
+         "carries_words": "proposed budget",
+         "text_on_screen": "FY2028 GOVERNOR'S PROPOSED BUDGET",
+         "at_s": 21.74
         },
         {
-         "id": "opens",
-         "carries_words": "session",
-         "text_on_screen": "SESSION OPENS",
-         "at_s": 21.008
+         "id": "notfinal",
+         "carries_words": "not a final one",
+         "text_on_screen": "NOT FINAL",
+         "at_s": 23.34
         }
        ],
        "camera": {
-        "angle": "wide",
-        "move": "truck right",
-        "motivated_by": "Travelling with the marker along the dates",
+        "angle": "insert",
+        "move": "push",
+        "motivated_by": "The pen's ring draws the eye to the word on the cover",
         "easing": "ease in out"
        },
-       "carry_into_next_cut": "The marker lifts toward February",
-       "transition": "J cut under on",
+       "carry_into_next_cut": "The stamped cover slides off toward the lawmakers' desk",
+       "transition": "cut",
        "sound": [
         {
          "type": "sfx",
-         "kind": "drop",
-         "what": "marker drop",
-         "at_s": 23.025,
-         "why": "The budget arrives at the session"
+         "kind": "stamp",
+         "what": "rubber stamp",
+         "at_s": 23.34,
+         "why": "The plan is stamped not final"
         }
        ],
-       "caption_chunk": "January nineteenth",
-       "hold": "Moving hold while the marker travels the calendar"
+       "caption_chunk": "not a final one",
+       "hold": "Moving hold while the ring draws and the stamp lands"
       }
      ]
     }
@@ -495,114 +564,117 @@
   },
   {
    "beat_id": "b5",
-   "summary": "The governor's amended budget is due February 17th, day 30 of session.",
+   "summary": "Lawmakers take up the whole plan when session opens January 19th.",
    "link_to_next": "END",
    "lines": [
     {
      "line_id": "l5",
-     "text": "Then on February seventeenth, the thirtieth day of session, the governor's amended budget is due.",
-     "start_s": 24.29,
-     "end_s": 30.11,
-     "accent_word": "seventeenth",
-     "accent_word_s": 25.408,
+     "text": "So Alaska lawmakers take up the whole plan in the session that opens on January nineteenth.",
+     "start_s": 24.7,
+     "end_s": 29.94,
+     "accent_word": "nineteenth",
+     "accent_word_s": 29.16,
      "claim_ids": [
-      "C02",
-      "C04"
+      "C05"
      ],
      "shots": [
       {
-       "shot_id": "s9",
-       "start_s": 24.4333,
-       "duration_s": 2.3667,
-       "scene": "calendar",
+       "shot_id": "s10",
+       "start_s": 24.36,
+       "duration_s": 2.82,
        "framing": "medium",
-       "purpose": "Marks February 17th as the day the governor's amended budget is due, day 30 of session",
-       "what_the_viewer_sees": "The marker hopping onto the February 17th tile, which lights, and its day count",
-       "what_it_adds_beyond_the_words": "Day 30 of session and that February 17th sits after January 19th on the line",
+       "purpose": "Hands the plan to the people who decide it, and opens it to show the AI row still empty inside",
+       "what_the_viewer_sees": "The cream plan crossing to a desk under ALASKA LAWMAKERS and opening to SALARY, ALASKACARE and the dashed AI, AUTOMATION row",
+       "what_it_adds_beyond_the_words": "The lawmakers get the plan with its empty AI row inside",
        "action": {
-        "who": "gold marker",
-        "verb": "hops onto February 17th",
-        "peak_s": 25.408,
-        "peak_word": "seventeenth"
+        "who": "governor's plan folder",
+        "verb": "crosses to the lawmakers' desk and opens",
+        "peak_s": 25.44,
+        "peak_word": "lawmakers"
        },
        "characters": [],
        "props_and_labels": [
         {
-         "id": "day",
-         "carries_words": "thirtieth day of session",
-         "text_on_screen": "DAY 30 OF SESSION",
-         "at_s": 26.378
+         "id": "lawmakers",
+         "carries_words": "Alaska lawmakers",
+         "text_on_screen": "ALASKA LAWMAKERS"
+        },
+        {
+         "id": "plan",
+         "carries_words": "whole plan",
+         "text_on_screen": "THE WHOLE PLAN",
+         "at_s": 25.44
         }
        ],
        "camera": {
         "angle": "medium",
-        "move": "push in",
-        "motivated_by": "Closing on the February tile as the marker lands",
+        "move": "truck left",
+        "motivated_by": "Travelling with the plan to the lawmakers' desk",
         "easing": "ease in out"
        },
-       "carry_into_next_cut": "The lit tile shrinks to a tag beside the chart",
-       "transition": "cut",
+       "carry_into_next_cut": "The open plan's empty row carries into the payoff",
+       "transition": "J cut under session",
        "sound": [],
-       "caption_chunk": "February seventeenth"
+       "caption_chunk": "lawmakers"
       },
       {
-       "shot_id": "s10",
-       "start_s": 26.8,
-       "duration_s": 4.7,
-       "scene": "chart",
+       "shot_id": "s11",
+       "start_s": 27.18,
+       "duration_s": 4.22,
        "framing": "wide",
-       "purpose": "Returns to the opening chart so the empty AI row is the last thing left open before the amended budget",
-       "what_the_viewer_sees": "The four bar chart again, a tag reading AMENDED BUDGET DUE FEB 17 beside the empty AI row as it pulses",
-       "what_it_adds_beyond_the_words": "The open AI row is the open question for the amended budget, set against the four parts",
+       "purpose": "Ends on the date the plan is taken up, with the AI row still open, then returns to the opening ledger for the loop",
+       "what_the_viewer_sees": "A calendar tile SESSION OPENS JANUARY 19TH dropping above $45,958,100 and the dashed AI row pulsing at $0, then the ledger settling back to its opening frame",
+       "what_it_adds_beyond_the_words": "When the plan is taken up, January 19th, and that the AI row is still $0 going in",
        "action": {
-        "who": "empty AI row",
-        "verb": "pulses open beside the date tag",
-        "peak_s": 28.641,
-        "peak_word": "amended"
+        "who": "January 19th tile",
+        "verb": "drops onto the ledger",
+        "peak_s": 29.16,
+        "peak_word": "nineteenth"
        },
        "characters": [
         {
-         "cast_id": "oit",
-         "acts_on_words": "amended",
-         "verb": "waits beside its open AI row",
-         "peak_s": 28.641,
-         "objective": "Fund the state's servers and licenses for another year",
-         "obstacle": "Its new money covers pay and health care, not new tools",
+         "cast_id": "airow",
+         "acts_on_words": "nineteenth",
+         "verb": "pulses at $0 under the session date",
+         "peak_s": 29.16,
+         "objective": "Win one new FY2028 dollar for AI or automation in the state IT office",
+         "obstacle": "Every new dollar on the line goes to salary and AlaskaCare adjustments",
          "entrance": "E1",
-         "entrance_why": "Already on the ledger mid-action, the scene begins in the middle"
+         "entrance_why": "The row is already on the record when the cut lands, the scene starts mid action"
         }
        ],
        "props_and_labels": [
         {
-         "id": "chart",
-         "carries_words": "budget"
+         "id": "tile",
+         "carries_words": "session that opens on January nineteenth",
+         "text_on_screen": "SESSION OPENS JANUARY 19TH",
+         "at_s": 27.74
         },
         {
-         "id": "due",
-         "carries_words": "governor's amended budget",
-         "text_on_screen": "AMENDED BUDGET DUE FEB 17",
-         "at_s": 27.994
+         "id": "figure",
+         "carries_words": "whole plan",
+         "text_on_screen": "$45,958,100"
         }
        ],
        "camera": {
         "angle": "wide",
         "move": "hold",
-        "motivated_by": "Static payoff, the chart returns to its opening frame",
+        "motivated_by": "Static payoff, the date lands and the ledger returns to frame 0",
         "easing": "ease in out"
        },
-       "carry_into_next_cut": "The tag fades and the chart is frame 0 again",
+       "carry_into_next_cut": "The ledger settles back to frame 0 with the AI row at $0",
        "transition": "cut",
        "sound": [
         {
          "type": "sfx",
-         "kind": "chime",
-         "what": "soft chime",
-         "at_s": 28.641,
-         "why": "Payoff, the open row is the question left"
+         "kind": "drop",
+         "what": "tile drop",
+         "at_s": 29.16,
+         "why": "The date lands, the payoff"
         }
        ],
-       "caption_chunk": "amended budget due",
-       "hold": "Payoff hold on the chart with the empty AI row, 3 seconds, no camera move"
+       "caption_chunk": "session opens",
+       "hold": "Payoff hold on the date and the empty AI row, no camera move"
       }
      ]
     }
@@ -612,106 +684,104 @@
  "music": {
   "track_id": "bff_night_owl",
   "in_at_frame": 0,
-  "ending": "The bed plays to the last frame (the track is too short for its real ending).",
+  "ending": "The track's real ending lands on the last frame.",
   "edits_on_downbeats": true,
   "bpm": 127.7,
-  "skip_s": 51.44,
-  "fade_s": 1.88,
-  "drop_at_s": 9.4,
-  "real_ending": false,
+  "skip_s": 161.5,
+  "fade_s": 0.12,
+  "drop_at_s": null,
+  "real_ending": true,
   "beats": [
-   0.0,
-   0.47,
-   0.94,
-   1.41,
-   1.88,
-   2.35,
-   2.82,
-   3.29,
-   3.76,
-   4.23,
-   4.7,
-   5.17,
-   5.64,
-   6.11,
-   6.58,
-   7.05,
-   7.52,
-   7.99,
-   8.46,
-   8.93,
-   9.4,
-   9.87,
-   10.34,
-   10.81,
-   11.28,
-   11.75,
-   12.22,
-   12.69,
-   13.16,
-   13.63,
-   14.1,
-   14.57,
-   15.04,
-   15.51,
-   15.98,
-   16.45,
-   16.92,
-   17.39,
-   17.86,
-   18.33,
-   18.8,
-   19.27,
-   19.74,
-   20.21,
-   20.68,
-   21.15,
-   21.62,
-   22.09,
-   22.56,
-   23.03,
-   23.5,
-   23.97,
-   24.44,
-   24.91,
-   25.38,
-   25.85,
-   26.32,
-   26.79,
-   27.26,
-   27.73,
-   28.2,
-   28.67,
-   29.14,
-   29.61,
-   30.08,
-   30.55,
-   31.02,
-   31.49
+   0.39,
+   0.86,
+   1.33,
+   1.8,
+   2.27,
+   2.74,
+   3.21,
+   3.68,
+   4.15,
+   4.62,
+   5.09,
+   5.56,
+   6.03,
+   6.5,
+   6.97,
+   7.44,
+   7.91,
+   8.38,
+   8.85,
+   9.32,
+   9.79,
+   10.26,
+   10.73,
+   11.2,
+   11.67,
+   12.14,
+   12.61,
+   13.08,
+   13.55,
+   14.02,
+   14.49,
+   14.96,
+   15.43,
+   15.9,
+   16.37,
+   16.84,
+   17.31,
+   17.78,
+   18.25,
+   18.72,
+   19.19,
+   19.66,
+   20.13,
+   20.6,
+   21.07,
+   21.54,
+   22.01,
+   22.48,
+   22.95,
+   23.42,
+   23.89,
+   24.36,
+   24.83,
+   25.3,
+   25.77,
+   26.24,
+   26.71,
+   27.18,
+   27.65,
+   28.12,
+   28.59,
+   29.06,
+   29.53,
+   30.0,
+   30.47,
+   30.94
   ],
   "downbeats": [
-   0.0,
-   1.88,
-   3.76,
-   5.64,
-   7.52,
-   9.4,
-   11.28,
-   13.16,
-   15.04,
-   16.92,
-   18.8,
-   20.68,
-   22.56,
-   24.44,
-   26.32,
-   28.2,
-   30.08
+   0.86,
+   2.74,
+   4.62,
+   6.5,
+   8.38,
+   10.26,
+   12.14,
+   14.02,
+   15.9,
+   17.78,
+   19.66,
+   21.54,
+   23.42,
+   25.3,
+   27.18,
+   29.06,
+   30.94
   ]
  },
  "ending": {
   "last_line_id": "l5",
-  "loops_to_frame_0": "The four bar chart with the empty AI row returns to frame 0's framing and state."
+  "loops_to_frame_0": "The ledger with $45,958,100, the gold bar and the empty AI row at $0 settles back to frame 0's framing."
  },
- "length_s": 31.5
+ "length_s": 31.4
 }

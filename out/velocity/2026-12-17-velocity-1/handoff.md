@@ -1,4 +1,17 @@
-# handoff: 2026-12-17-velocity-1 (governor-data-center-regulation), BUILD stage done, STOPPED for the judge
+# handoff: 2026-12-17-velocity-1, REMIX stage (music ending only) done, STOPPED for the video-judge
+
+## REMIX stage (2026-12-18): the released cut lands the track's real ending
+- Released (room cut_round 2, review_round 2 of 3): `reel.mp4` sha256 f52dfba19d063e4b4db8c3b0cadc820b6bf45e2570c9ef3d0eda5eff9f8ab4c3, `reel_square.mp4` sha256 656ac72b0fbf619b4e8a3c6d9bd0e4f367568d8a527a53eadeb1c6d71e61ed98, stem `reel.mp4.voice.flac`, sheet `reel.mp4.sheet.jpg`. Same picture (build/reel_silent.mp4), same locked voice (sha 9b3b83e2), plan sha 7949887045299a783c2830dd36233f133b347586a04d7e56322710c2f23f92de unchanged; neither scene_plan.json edited.
+- Music block (build/film_remix.json; build/film.json untouched): track vexento_spark ("Spark", Vexento, CC BY 4.0, same credit), skip_s 203.42, fade_s 0.12, real_ending true, drop_at_s null, ending "The track's real ending lands on the last frame.", edits_on_downbeats true. beats/downbeats left as in cut 1 (same grid phase within 0.02 s, per the brief). reel.mp4.reel.json: bed_offset_seconds 203.42, real_ending true, music_log "kept", music "Spark". No --music-skip pass-through needed. Log: build/remix_voice.log.
+- Checks: sound and motion pass on both cuts. Vertical: integrated -16.0 LUFS (narrated target -16), true peak -2.9 dBTP, bed first 80% -20.5 / last 20% -23.2 (jump -2.7 dB), voice over music 16.5 dB (mix log 18.0), longest silence 0.0 s, 13 cuts, 12 compositions. `director_room.py cut` (no --score): no hard fails, transcript match 0.968, square passes; the only fix is JUDGE.
+- The last 2 s: the voice ends at 34.46 s; the last hit (track ~235.0 s) lands at film ~31.6 s under line 6. Reel momentary: 34.3 s -14.7 (voice), 34.6 -21.2, 34.9 -43.4, 35.3 -41.4, 35.6 -43.9. Source at the same spots (track 237.8 to 239.0): -34.4, -33.7, -34.4, -34.9, -37.5, decaying to -44.4 at 239.6. So the tail is the ending's own decay under the mix gain with a 0.12 s edge fade, no long fade and no mid-note cut-off. Cost: the drop at 8.67 s is gone.
+- Fallback, cut 1 (2.04 s fade of a sustained section, real_ending false, sha db72a895...8c95 / 47873fc3...a59): reel_cut1.mp4, reel_square_cut1.mp4, reel_cut1.mp4.voice.flac, reel_square_cut1.mp4.voice.flac, reel_cut1.mp4.checks.json, reel_square_cut1.mp4.checks.json, reel_cut1.mp4.reel.json, reel_square_cut1.mp4.reel.json, reel_cut1.mp4.sfx.json, reel_cut1.mp4.sheet.jpg, reel_square_cut1.mp4.sheet.jpg.
+- For the sheet: reel_square.mp4.checks.json was not rewritten by `video_kit.py voice` (it still carries cut 1's square sha 47873fc3); `cut --square` checked the new square itself. Each `cut` run takes a review round: this remix used round 2 of 3.
+- Next step (`director_room.py status 2026-12-17-velocity-1`): "fix what the last cut's notes name, render again and run `cut` until it passes"; the video-judge scores reel.mp4 first.
+- Gemini takes: 0 spent this stage. Post: 7 of 18 spent (11 left). Run: 36 of 60 (24 left). Revoices used 1 of 2.
+
+(Everything below is the build stage's handoff, still true except where the remix above replaces the music ending and the cut shas.)
+
 
 (The first build producer's voice-gate handoff is kept in build/handoff_build1_voice_gate.md.)
 

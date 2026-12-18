@@ -39,13 +39,13 @@
   "voice_seconds": 32.47,
   "voice_lufs": -15.9,
   "music_under_voice_lufs": -33.9,
-  "music_in_pauses_lufs": -34.7,
+  "music_in_pauses_lufs": -36.9,
   "voice_over_music_db": 18.0,
-  "bed_offset_seconds": 53.99,
-  "real_ending": false,
+  "bed_offset_seconds": 203.42,
+  "real_ending": true,
   "drop_at_s": null,
-  "duck_db": -0.8,
-  "pause_under_voice_db": 18.8,
+  "duck_db": -3.0,
+  "pause_under_voice_db": 21.0,
   "voiced": [
     [
       0.16,
@@ -107,12 +107,12 @@
   },
   "sound": {
     "integrated_lufs": -16.0,
-    "true_peak_dbtp": -1.9,
+    "true_peak_dbtp": -2.9,
     "first_second_lufs": -15.7,
     "longest_silence_seconds": 0.0,
-    "bed_jump_db": -2.6,
-    "voice_over_music_db": 16.6
+    "bed_jump_db": -2.7,
+    "voice_over_music_db": 16.5
   },
   "lufs": -16.0,
-  "sha256": "db72a89504984c557de8ccdeb9facac3bb246697bb689703ddf5ec5b15998c95"
+  "sha256": "f52dfba19d063e4b4db8c3b0cadc820b6bf45e2570c9ef3d0eda5eff9f8ab4c3"
 }
