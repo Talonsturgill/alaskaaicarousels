@@ -34,9 +34,12 @@ What it does:
   A slide holds at least as long as its line takes to say plus a breath. THE MIX (owner,
   December 8th, 2026: "the music doesn't like really come in until the end, and like the voice
   is clashing with the music"): the bed plays from the first frame (a track's quiet intro is
-  skipped), a sidechain keyed on the voice ducks it about 6 dB while a word is spoken, and it is
-  set so it sits 13.5 dB under the voice while the voice speaks (12 to 15 allowed), back up in
-  the pauses and 2 dB up for the end card. The voice runs through a high-pass at 80 Hz, a small
+  skipped), a sidechain keyed on the voice ducks it about 4 to 5 dB while a word is spoken, a
+  4 dB pocket around 2.5 kHz is cut out of it so the words cut through, and it is set so it sits
+  18 dB under the voice while the voice speaks (16.5 to 22 allowed) and at least 10 dB under the
+  voice in the pauses (owner, December 18th, 2026: "The music is so loud... it's like over the
+  voice"), and 2 dB up for the end card. The voice stem is kept beside the render as
+  <video>.voice.flac so the sound check at upload measures the voice over the music too. The voice runs through a high-pass at 80 Hz, a small
   presence lift at 3 kHz and light compression. The sum is normalised in two passes to -14 LUFS
   with the true peak under -1.5 dBTP.
 - SOUND CHECK AND MOTION CHECK. Every render is listened to by scripts/sound_check.py (with the
@@ -95,13 +98,20 @@ LUFS = -14.0
 VOICE_LUFS = -16.0      # the voice stem before the final mix
 MUSIC_UNDER_LUFS = -31.0  # retired December 8th, 2026; the bed is set by VOICE_OVER_MUSIC_TARGET
 BED_LUFS = -24.0        # the bed before ducking, the level it comes back to in the pauses
-VOICE_OVER_MUSIC_TARGET = 13.5   # dB the voice sits over the music while it speaks (owner, December 8th)
-VOICE_OVER_MUSIC_RANGE = (12.0, 15.0)
+# Owner, December 18th, 2026: "The music is so loud... it's like over the voice". 13.5 dB (December
+# 8th) with a 6 to 9 dB swell back up in every pause read as music on top of the narration. The
+# bed now sits 18 dB under the voice while it speaks and never comes closer than PAUSE_UNDER_VOICE
+# between the lines, with a pocket carved out of it where the voice lives (BED_POCKET).
+VOICE_OVER_MUSIC_TARGET = 18.0   # dB the voice sits over the music while it speaks
+VOICE_OVER_MUSIC_RANGE = (16.5, 22.0)
+PAUSE_UNDER_VOICE = 10.0         # dB the music stays under the voice level in the pauses between lines
+STEM_SUFFIX = ".voice.flac"      # the voice stem kept beside every narrated render, for sound_check.py at upload
 TRUE_PEAK = -1.5
 VOICE_CHAIN = ("highpass=f=80,equalizer=f=3000:t=q:w=1.0:g=2.5,"
                "acompressor=threshold=0.125:ratio=2.5:attack=8:release=120:makeup=1")
 BED_EVEN = "acompressor=threshold=0.1:ratio=2:attack=60:release=500:makeup=1"
-DUCK = "sidechaincompress=threshold=0.05:ratio=3:attack=15:release=400:knee=4:makeup=1"   # about 6 dB of ducking
+BED_POCKET = "equalizer=f=2500:t=o:w=1.6:g=-4"   # 4 dB out of the bed where speech is understood
+DUCK = "sidechaincompress=threshold=0.06:ratio=2:attack=15:release=300:knee=4:makeup=1"   # about 4 to 5 dB of ducking
 START_TOLERANCE = 0.02  # line starts travel rounded to the hundredth; a 20 ms overlap with the 0.3s breath is no clash
 VO_LEAD = 0.45          # seconds after a slide lands before its line starts (the swipe is 0.4)
 VO_TAIL = 0.7           # seconds of air after the line before the next swipe begins
@@ -521,11 +531,16 @@ def build(slides: list[Path], out: Path, copy: dict | None = None, track: dict |
 
 
 def mix_problem(level: dict) -> None:
-    """The music under the voice sits VOICE_OVER_MUSIC_RANGE dB down while it speaks, or no Reel."""
+    """The music under the voice sits VOICE_OVER_MUSIC_RANGE dB down while it speaks and at least
+    PAUSE_UNDER_VOICE dB under the voice level in the pauses, or no Reel."""
     lo, hi = VOICE_OVER_MUSIC_RANGE
     if not lo <= level["voice_over_music_db"] <= hi:
         raise SystemExit(f"deck_reel: the music sits {level['voice_over_music_db']} dB under the voice while it "
-                         f"speaks, want {lo:.0f} to {hi:.0f}")
+                         f"speaks, want {lo:.1f} to {hi:.0f}")
+    gap = level.get("pause_under_voice_db")
+    if gap is not None and gap < PAUSE_UNDER_VOICE - 0.5:
+        raise SystemExit(f"deck_reel: the music comes back up to {gap} dB under the voice between the lines, "
+                         f"want at least {PAUSE_UNDER_VOICE:.0f}")
 
 
 def to_level(src: Path, dst: Path, lufs: float, limit: bool = False) -> None:
@@ -735,7 +750,7 @@ def narrated_mix(t: Path, bed: Path, voice: list[dict], starts: list[float], tot
     ducked = t / "music_ducked.wav"
     run(["ffmpeg", "-y", "-v", "error", "-ss", f"{skip:.3f}", "-stream_loop", "-1", "-i", str(bed), "-i", str(voice_wav), "-filter_complex",
          f"[0:a]atrim=0:{total:.3f},asetpts=PTS-STARTPTS,aformat=channel_layouts=stereo,aresample=48000,"
-         f"{BED_EVEN},apad=whole_dur={total:.3f},atrim=0:{total:.3f}[m0];"
+         f"{BED_EVEN},{BED_POCKET},apad=whole_dur={total:.3f},atrim=0:{total:.3f}[m0];"
          f"[m0]loudnorm=I={BED_LUFS}:TP=-6:LRA=7,aresample=48000[m];"
          f"[m][1:a]{DUCK}[d];"
          f"[d]volume=volume={END_LIFT_DB}dB:enable='gte(t\\,{reading + 0.3:.3f})',"
@@ -744,6 +759,9 @@ def narrated_mix(t: Path, bed: Path, voice: list[dict], starts: list[float], tot
     # Set the bed so the voice sits VOICE_OVER_MUSIC_TARGET dB over it while it speaks, measured.
     before = voice_music_levels(voice_wav, ducked, spans)
     gain = (before["voice_lufs"] - before["music_under_voice_lufs"]) - VOICE_OVER_MUSIC_TARGET
+    # ...and so the bed never swells closer than PAUSE_UNDER_VOICE to the voice between the lines.
+    if before["music_in_pauses_lufs"] is not None:
+        gain = min(gain, (before["voice_lufs"] - before["music_in_pauses_lufs"]) - PAUSE_UNDER_VOICE)
     music_wav = t / "music_under.wav"
     run(["ffmpeg", "-y", "-v", "error", "-i", str(ducked), "-af", f"volume={gain:.2f}dB",
          "-c:a", "pcm_f32le", str(music_wav)])
@@ -766,6 +784,8 @@ def narrated_mix(t: Path, bed: Path, voice: list[dict], starts: list[float], tot
     level.update({"voice_over_music_db": gap, "bed_offset_seconds": skip, "real_ending": tail.endswith("d=0.12"),
                   "duck_db": (round(level["music_in_pauses_lufs"] - level["music_under_voice_lufs"], 1)
                               if level["music_in_pauses_lufs"] is not None else None),
+                  "pause_under_voice_db": (round(level["voice_lufs"] - level["music_in_pauses_lufs"], 1)
+                                           if level["music_in_pauses_lufs"] is not None else None),
                   "voiced": spans, "effects": len(sfx or [])})
     return mix, level
 
@@ -845,6 +865,8 @@ def sound_and_motion(video: Path, kind: str, voice_stem: Path | None = None,
     non-zero and never gets a reel.json."""
     import motion_check
     import sound_check
+    if voice_stem and not voice_only:
+        keep_stem(voice_stem, video)
     s = sound_check.check(video, voice=voice_stem, voice_only=voice_only, record_it=True)
     m = motion_check.check(video, kind, sheet=None, record=True)
     problems = [f"sound: {x}" for x in s["failures"]] + [f"motion: {x}" for x in m["failures"]]
@@ -855,6 +877,15 @@ def sound_and_motion(video: Path, kind: str, voice_stem: Path | None = None,
             "motion": m["measurements"], "sound": {k: s["measurements"].get(k) for k in
                                                   ("integrated_lufs", "true_peak_dbtp", "first_second_lufs",
                                                    "longest_silence_seconds", "bed_jump_db", "voice_over_music_db")}}
+
+
+def keep_stem(stem: Path, video: Path) -> Path:
+    """<video>.voice.flac: the voice stem the mix was built on, kept beside the render so the sound
+    check at upload listens to the voice against the music (owner, December 18th, 2026). Before this
+    the upload check had no stem and never measured the voice over the music."""
+    dst = Path(str(video) + STEM_SUFFIX)
+    run(["ffmpeg", "-y", "-v", "error", "-i", str(stem), "-c:a", "flac", str(dst)])
+    return dst
 
 
 AAC_CEILING = -1.2   # dBTP an encoded film may reach before its audio is trimmed and encoded again
@@ -1233,6 +1264,8 @@ def film_main(a) -> int:
     write_facts(a.out, facts)
     if a.square_out:
         square_cut(a.out, a.square_out)
+        if Path(str(a.out) + STEM_SUFFIX).is_file():
+            shutil.copyfile(str(a.out) + STEM_SUFFIX, str(a.square_out) + STEM_SUFFIX)
         write_facts(a.square_out, dict(facts, path=str(a.square_out), width=1080, height=1080))
         facts["square_path"] = str(a.square_out)
     print(json.dumps(facts))
