@@ -1,101 +1,37 @@
 {
  "stage": "cut",
- "cut_round": 3,
+ "cut_round": 4,
  "video": "out/velocity/2026-12-17-velocity-2/reel.mp4",
- "sha256": "71b9109b6cca8684a3bbe6b30b61c44992defb5720360c6ee8d8cb4b2e44073e",
+ "sha256": "a15f9882d07a4bf22796581b9aad4d1326987b931af844b2dd27c4fb43bed296",
  "voice_only_sha256": null,
  "voice_only": null,
- "square_sha256": "8e54d0ff42a8eb4fe013b5acb79180b3e8396f711eaaabdf617d20db9c48cee9",
+ "square_sha256": "6070cf127b238cfd51e9ffd6d769c6c5d32fd245fd9b5e140f093411554a3d18",
  "square": "out/velocity/2026-12-17-velocity-2/reel_square.mp4",
  "plan_sha": "a29e0d79bcdffbcc50a054ee00f825a22c0151302a8550512e68163b3667d635",
  "voice_sha": "d6fc4b1a3381c2bd90c3399ce53216db14b31dcd8d6f94aa2954bb5ad4be2472",
- "total": 69,
+ "total": 0,
  "bar": 85,
- "hard_fails": [
-  "T1",
-  "T4",
-  "T5"
- ],
+ "hard_fails": [],
  "transcript_match": 0.903,
  "fixes": [
   {
-   "rule": "T1",
-   "problem": "judge hard fail T1: f0285.png at 9.5s still shows the caption 'in, KTUU reports,' although 'AIDEA's' started at 9.403s (voice_timing). The new chunk is at least 3 frames late, against the 2-frame limit.",
-   "route": "retime",
-   "fix": "re-time the named shots, captions or effects to the word times and render again"
-  },
-  {
-   "rule": "T4",
-   "problem": "judge hard fail T4: f0660.png: the ALASKA DATA CORPORATION tab text starts at x of about 8. f0930.png and f0960.png: the decision list rows run from x of about 50 to 993. f0870.png: ANCHORAGE ends at x of about 925. All are outside x 120 to 900.",
-   "route": "retime",
-   "fix": "re-time the named shots, captions or effects to the word times and render again"
-  },
-  {
-   "rule": "T5",
-   "problem": "judge hard fail T5: f0000.png: the ILLUSTRATION tag's caps are about 16 px tall (y 262 to 278), well under 48 px. f0300.png: the decision rows' caps are about 26 px (about 36 px type). f0870.png: SCALE ONLY caps about 30 px. f0090.png and f0150.png: NOV and DEC in light grey on the cream sheet are about 2 to 1 contrast, under 4.5 to 1.",
-   "route": "retime",
-   "fix": "re-time the named shots, captions or effects to the word times and render again"
-  },
-  {
-   "rule": "hook_answered",
-   "problem": "judge: no on Question answered at the named second (Plan hook_answered_at_s 9.346 names the nameplate, but f0285.png at 9.5s shows only the decision list and no BECKY WINDT PEARSON nameplate. It is first in frame at f0300.png, 10.0s, at least 0.15s after the named second.)",
-   "route": "plan",
-   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
-  },
-  {
-   "rule": "links_but_therefore",
-   "problem": "judge: no on Every link BUT or THEREFORE (b4 to b5 is labelled BUT, but l5 at 24.52s says 'Yet the review also takes in thirty square miles', which is an AND THEN: 'also' adds an item with no turn. b3 to b4, 'Which means...' at 18.17s, restates the review's scope rather than following from it.)",
-   "route": "beats",
-   "fix": "rebreak the story (round 1): five to eight beats linked by BUT or THEREFORE, then re-voice and replan"
-  },
-  {
-   "rule": "adds_beyond_words",
-   "problem": "judge: no on Every shot adds something beyond its words (s9, f0720.png at 24.0s: the stamp reads UNDER REVIEW over the caption 'under review.' while the voice says 'under review'. The planned addition (NO CONCLUSIONS YET, with the AG's Office) is not in the frame, so the shot only says the line back. In s3 (f0240.png 8.0s and f0255.png 8.5s) the planned 'KTUU, DECEMBER 16TH' slip never lands either.)",
-   "route": "remix",
-   "fix": "remix the sound (bed from frame 0, voice 18 LU over the music and at least 10 over it between the lines, -16 LUFS, real ending) and render again"
-  },
-  {
-   "rule": "pairs_mean",
-   "problem": "judge: no on Adjacent pairs carry meaning (s11 to s13 at 30.1s cuts from the Houston map back to the same Recent decisions list from 10 to 11s (f0870.png to f0915.png), a repeat and not a pair. s5 to s6 at 13.64s, flagged calendar tiles to the KTUU microphone (f0405.png to f0435.png), implies nothing that neither shot says alone.)",
-   "route": "plan",
-   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
-  },
-  {
-   "rule": "entrances_fit",
-   "problem": "judge: no on Entrances from E1 to E6 and fit their use (s4 plans E1 ('already at the review board when the cut lands'), but f0315.png at 10.5s has no hand. By f0330.png at 11.0s the hand and sleeve have come in from past the right frame edge (x 1080), a slide-in from off screen that is not on the E1 to E6 list.)",
-   "route": "plan",
-   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
-  },
-  {
-   "rule": "moving_holds_one_focal",
-   "problem": "judge: no on Moving holds, one focal motion at a time (Payoff s14: f0990.png 33.0s, f1020.png 34.0s, f1035.png 34.5s and f1065.png 35.5s are the same frame apart from the AIDEA'S PLEDGE label landing between 33.0 and 34.0s. That is about 2.3s fully still (camera.move 'hold'), past the 2s limit in C9/M6, with no breath or drift.)",
-   "route": "plan",
-   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
-  },
-  {
-   "rule": "half_cuts_carry",
-   "problem": "judge: no on At least half of cuts carry something (Only about 5 of 12 cuts carry anything (s3-s4 desk, s7-s8 folder, s8-s9 and s9-s10 sheet, s10-s11 outline). The planned match on the gold at 2.9s never happens: f0090.png at 3.0s is an empty sheet with no bar. s4-s5 'eyeline' has no face, and s5-s6, s6-s7, s11-s13 and s13-s14 are resets with no named topic turn.)",
-   "route": "plan",
-   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
-  },
-  {
-   "rule": "length_l3",
-   "problem": "judge: no on Length within L3 (length_s 35.8 and reel.json seconds 35.8, over the 35s L3 default (the voice alone is 34.48s).)",
-   "route": "plan",
-   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
+   "rule": "JUDGE",
+   "problem": "the video-judge has not scored this cut",
+   "route": "rerender",
+   "fix": "have video-judge score the cut from its contact sheet, sampled frames and transcript, then run cut again"
   }
  ],
  "pass": false,
- "review_round": 3,
- "at": "2026-12-18T08:13:21Z",
+ "review_round": 4,
+ "at": "2026-12-18T08:36:57Z",
  "released_at_cap": true,
  "released": {
   "video": "out/velocity/2026-12-17-velocity-2/reel.mp4",
-  "sha256": "71b9109b6cca8684a3bbe6b30b61c44992defb5720360c6ee8d8cb4b2e44073e",
+  "sha256": "a15f9882d07a4bf22796581b9aad4d1326987b931af844b2dd27c4fb43bed296",
   "voice_only": null,
   "voice_only_sha256": null,
   "square": "out/velocity/2026-12-17-velocity-2/reel_square.mp4",
-  "square_sha256": "8e54d0ff42a8eb4fe013b5acb79180b3e8396f711eaaabdf617d20db9c48cee9",
+  "square_sha256": "6070cf127b238cfd51e9ffd6d769c6c5d32fd245fd9b5e140f093411554a3d18",
   "total": 0,
   "hard_fails": []
  },

@@ -1,5 +1,68 @@
 # handoff: 2026-12-17-velocity-2 (AG review of AIDEA's data center subsidiary)
 
+## FIX stage, round 3 picture fix (2026-12-18): cut 3 STOPPED for the video-judge.
+Picture only. No re-voice, no Gemini take, no narration, beat or track change. scene_plan.json untouched (plan sha a29e0d79...d635). I scored nothing and wrote no cut_score.json or film_review.json.
+
+### WARNING for the orchestrator
+The room refused nothing. But the unscored `director_room.py cut` (cut_round 4, review_round 4) recorded "released at the round cap" for the NEW sha, with total 0. That replaced cut 2's release (69).
+- Judge first: the judge has to score cut 3 before anything posts.
+- If the judge scores it under 69, put cut 2 back. Restore the `_cut2` files below to their original names (sha 71b9109b...073e, square 8e54d0ff...cee9). The room's release record then has to point at cut 2 again.
+- For the kit sheet: the room releases an unscored cut at the cap and overwrites the scored release.
+
+### The new cut (for the judge)
+- Vertical: out/velocity/2026-12-17-velocity-2/reel.mp4, sha256 a15f9882d07a4bf22796581b9aad4d1326987b931af844b2dd27c4fb43bed296 (35.8 s).
+- Square: out/velocity/2026-12-17-velocity-2/reel_square.mp4, sha256 6070cf127b238cfd51e9ffd6d769c6c5d32fd245fd9b5e140f093411554a3d18.
+- Sidecars: reel.mp4.voice.flac, .checks.json, .reel.json, .sfx.json, .sheet.jpg.
+- Silent render: build/reel_fix_silent.mp4. Film: build/film_fix.json (film_remix.json with kit captions false and tag ""; music block unchanged).
+- Component: build/custom/V2Film.tsx. The cut 2 version is at /tmp/claude-0/-home-user-alaskaaicarousels/35032e83-b8cd-5b9f-8d68-3305e80a6367/scratchpad/V2Film_cut2.tsx. That is a scratch folder and may be cleared.
+- Logs: build/fix_voice.log, build/cut3.log. Stills: build/stills_fix, stills_fix2, stills_fix3.
+- Sound and motion pass on both cuts. reel.json shows -16.0 LUFS integrated, true peak -2.0 dBTP and voice over music 16.8 dB. The music is unchanged: mylar_man_sankalpa_trailhead, bed_offset 102.6, real_ending true, the same CC BY 3.0 credit.
+- `cut` without --score: no hard fails, transcript_match 0.903.
+
+### Fixed, item by item (frames checked on full stills)
+1. T1: V2Film now draws the captions itself. The kit's own cards stay on 0.15 s past the next card's first word: Captions in PlanFilm uses `t < x.t + x.d + 0.15` with find(). My captions use the same 20-character chunking, but each card changes on its first word's frame. I measured all 35 cards on the silent render and every one changes within 1 frame. "AIDEA's Becky Windt" shows from f283 (9.403 s).
+2. T4: all text is mono at 0.6 em, laid out inside x 120 to 900 with the camera zoom included.
+   - The ALASKA DATA CORPORATION tab is now on the sheet body, x 170 to 870 (f660).
+   - The decision rows are short labels from x 170 to 832 (f330, f930).
+   - ANCHORAGE runs from about x 537 to 807 (f870).
+   - The kit tag is hidden and redrawn at x about 497 to 890, y 246 to 316.
+   - Square: the tool still pillarboxes, because deck_reel's square_filter has no option for a true square. The frame edges inside x 70 to 1010 are now background only, so the bars show no ghosts.
+3. T5:
+   - ILLUSTRATION is 48 px.
+   - Every word is 48 px or larger (rows 48, nameplate 54/48, map notes 48 to 56).
+   - $200 MILLION is 92 px.
+   - All text is full-ink with no opacity dimming. NOV and DEC are full ink from the cut (f150).
+4. AI tells:
+   - Stamp text sits inside its border, with "WITH THE AG'S OFFICE" small print. NO CONCLUSIONS YET / SHE TOLD KTUU is in frame by 23.97 s (f720).
+   - The round lens is replaced by a bar magnifier. Its edges sit in the gaps between rows and it magnifies the row 1.08x, so no letters are cut at f330, f915, f930 or f945. A row is crossed only during 0.15 to 0.25 s hops.
+   - A hand with four fingers and a thumb grips the handle. The forearm comes up from the frame bottom and is in frame at the s4 cut (E1, f255 and on). It no longer covers the nameplate.
+   - The map grid is drawn at true scale (1 mile is about 15 px, at about 9.3 px a km). The big grid lives on a paper scale card over empty table and shrinks before the map fades in, so it never sits over geography at a false size (f840, f870). The label reads "TRUE SCALE, NOT THE PARCEL'S SHAPE". build/map.json is updated (old one: build/map_cut2.json) and `geo_check.py check build/map.json` = OK.
+   - The steel padlock clip is now a wire paper clip, clear of the lettering (f525).
+   - The payoff s14 has a linear 3.5% push and a light sheen crossing the PAUSED band through the hold, so it is never fully still (f990 to f1065). The band now covers the folder lines whole and cuts no letters.
+   - The KTUU, DECEMBER 16TH slip lands on "KTUU" (about 7.95 s).
+   - The 27.5 s card reads EACH SQUARE IS ONE MILE ON A SIDE.
+5. Cheap items:
+   - hook_answered: the nameplate is in frame from the s4 cut at 8.5 s.
+   - half_cuts_carry: the gold block is on the sheet at 2.9 s and stretches on "committed".
+   - pairs_mean: s13's header reads "Still being checked" and the magnifier lands on rows 3 to 5 (s4 lands on row 1).
+
+### Still open
+- links_but_therefore (voice).
+- length_l3 (35.8 s; the voice is 34.48 s).
+- pairs_mean s5 to s6.
+- The pin was not redone: the judge noted a curly apostrophe and leftover props in pin.jpg.
+
+### Fallback files
+- Cut 2 (released at 69): reel_cut2.mp4 plus .voice.flac, .checks.json, .reel.json, .sfx.json, .sheet.jpg and .room.json. reel_square_cut2.mp4 plus .voice.flac, .checks.json, .reel.json and .sheet.jpg (cut 2 had no square .sfx.json).
+- Cut 1: the `_cut1` files, untouched.
+
+### Next and budget
+- `director_room.py status` next: "a passing verdict (or the round cap release of the best cut...) is recorded; the video may go to the upload helper". In practice the judge scores cut 3 and does the second AI tells look (film_review rounds 2).
+- Gemini: reel_voice.spent = (9, 36). This stage spent none, so 9 are left for this post and 36 of 60 are spent for the run.
+
+---
+
+
 ## REMIX stage (2026-12-18): cut 2 lands the track's real ending. STOPPED for the video-judge.
 No new picture, voice, plan or Gemini take. I scored nothing and wrote no cut_score.json or film_review.json.
 - Released, vertical: out/velocity/2026-12-17-velocity-2/reel.mp4, sha256 71b9109b6cca8684a3bbe6b30b61c44992defb5720360c6ee8d8cb4b2e44073e (35.8 s). Sheet reel.mp4.sheet.jpg, checks reel.mp4.checks.json, stem reel.mp4.voice.flac.

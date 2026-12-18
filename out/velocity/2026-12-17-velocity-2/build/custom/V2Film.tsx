@@ -305,11 +305,11 @@ const V2Film: React.FC<Props> = ({film, shot, frame}) => {
     let yc: number;
     if (s4) {
       const fL = at('l2', 'looking');
-      yc = lerp(headC, rowC(0), k(fL - 6, 0.45, EASE.inOut));
+      yc = lerp(headC, rowC(0), k(fL - 2, 0.25, EASE.inOut));
     } else {
       const fR = at('l6', 'reviews');
       const fA = at('l6', 'agency');
-      yc = lerp(lerp(rowC(2), rowC(3), k(fR - 2, 0.2, EASE.inOut)), rowC(4), k(fA - 2, 0.2, EASE.inOut));
+      yc = lerp(lerp(rowC(2), rowC(3), k(fR - 2, 0.15, EASE.inOut)), rowC(4), k(fA - 2, 0.15, EASE.inOut));
     }
     yc += 2.5 * Math.sin(frame / 7);                        // the held hand breathes
     const head = s4 ? 'Recent decisions' : 'Still being checked';
