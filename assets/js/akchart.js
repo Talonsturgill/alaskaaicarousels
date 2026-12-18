@@ -81,6 +81,41 @@
     return Math.hypot(b[0] - a[0], b[1] - a[1]) / (d3.geoDistance(at, [at[0] + 0.05, at[1]]) * EARTH_MI);
   };
 
+  /* Keep a window inside the DEM (round 2, 2026-12-17). Slides 02, 05 and 06
+   * of round 1 ran their windows past the DEM's edge, where the sampler
+   * clamps and the hillshade smeared into streaks before fading to paper.
+   * CH.fit slides the view (never rescales it) until every point of `rect`
+   * lies `m` degrees inside the DEM, and returns the new view with .shift.
+   * CH.coverage reports the worst overshoot in px, 0 when the window fits. */
+  CH.coverage = function (V, dem, r, m) {
+    m = m === undefined ? 0.01 : m;
+    var mt = dem.meta, L = 0, Rr = 0, T = 0, B = 0, n = 24;
+    for (var i = 0; i <= n; i++) {
+      var pts = [[r.x, r.y + r.h * i / n], [r.x + r.w, r.y + r.h * i / n], [r.x + r.w * i / n, r.y], [r.x + r.w * i / n, r.y + r.h]];
+      pts.forEach(function (p) {
+        var g = V.proj.invert(p);
+        if (g[0] < mt.west + m) L = Math.max(L, V.proj([mt.west + m, g[1]])[0] - p[0]);
+        if (g[0] > mt.east - m) Rr = Math.max(Rr, p[0] - V.proj([mt.east - m, g[1]])[0]);
+        if (g[1] > mt.north - m) T = Math.max(T, V.proj([g[0], mt.north - m])[1] - p[1]);
+        if (g[1] < mt.south + m) B = Math.max(B, p[1] - V.proj([g[0], mt.south + m])[1]);
+      });
+    }
+    return { left: L, right: Rr, top: T, bottom: B, worst: Math.max(L, Rr, T, B) };
+  };
+  CH.fit = function (ak, V, dem, r, m) {
+    var xy = [V.xy[0], V.xy[1]], W = V;
+    for (var it = 0; it < 4; it++) {
+      var c = CH.coverage(W, dem, r, m);
+      if (c.worst < 0.5) break;
+      xy[0] += (c.right - c.left) + (c.left > 0 && c.right > 0 ? 0 : (c.left > 0 ? -1 : c.right > 0 ? 1 : 0));
+      xy[1] += (c.bottom - c.top) + (c.top > 0 ? -1 : c.bottom > 0 ? 1 : 0);
+      W = CH.view(ak, V.center, V.ppm, xy);
+    }
+    W.shift = [W.xy[0] - V.xy[0], W.xy[1] - V.xy[1]];
+    W.coverage = CH.coverage(W, dem, r, m);
+    return W;
+  };
+
   /* ---- the printed chart ------------------------------------------------- */
   /* Paints water bands, land relief, mute and haze for rect o.{x,y,w,h} at the
    * DEVICE pixel (2x), sampling heights with the C1 cubic. Returns the design
@@ -117,17 +152,28 @@
     var P = CH.PAL, cLand = rgb(P.land), cLit = rgb(P.lit), cLee = rgb(P.lee), cPaper = rgb(P.paper),
         cDeep = rgb(P.deep), cMid = rgb(P.mid), cShoal = rgb(P.shoal);
     var mute = o.mute || 0, haze = o.haze || null, water = o.water !== false;
+    var lowGain = o.lowGain === undefined ? 5 : o.lowGain;
     var img = new ImageData(DW, DH), d = img.data;
     for (y = 0; y < DH; y++) {
       for (x = 0; x < DW; x++) {
         var q = (y + 1) * EW + (x + 1), z = Z[q], c, a = 255;
         if (z > 0.5) {
-          var gx = (Z[q + 1] - Z[q - 1]) / (2 * mpp) * exag, gy = (Z[q + EW] - Z[q - EW]) / (2 * mpp) * exag;
-          var nl = 1 / Math.sqrt(gx * gx + gy * gy + 1);
-          var s = ((-gx) * Lx + (-gy) * Ly + Lz) * nl / flat;
+          var s = 1;
+          if (!(OUT[q] > 0)) {                       // past the DEM's edge the clamped sample would smear: no relief there
+            var gx = (Z[q + 1] - Z[q - 1]) / (2 * mpp) * exag, gy = (Z[q + EW] - Z[q - EW]) / (2 * mpp) * exag;
+            var nl = 1 / Math.sqrt(gx * gx + gy * gy + 1);
+            s = ((-gx) * Lx + (-gy) * Ly + Lz) * nl / flat;
+            /* LOWLAND GAIN (round 2, 2026-12-17): low country has slopes of a
+             * few tenths of a percent, so at one shared exaggeration the Kenai
+             * and Susitna lowlands printed as flat buff. The tone deviation is
+             * multiplied up where the land is low, fading out by 500 m, so the
+             * lowland carries the same lit face and lee as the hills. Form only. */
+            var gain = 1 + lowGain * (1 - sstep(60, 500, z));
+            s = 1 + (s - 1) * gain;
+          }
           c = s >= 1 ? mix(cLand, cLit, clamp((s - 1) * 2.6, 0, 1)) : mix(cLee, cLand, Math.pow(clamp(s, 0, 1), 1.15));
-          var coastT = sstep(0.5, 2.5, z);           // a soft foot where land meets the tide
-          if (coastT < 1) c = mix(cShoal, c, 0.55 + 0.45 * coastT);
+          /* no shoal-tint foot on land: the water tint stops at the coastline
+           * the ink draws (it bled past the ink on tidal flats in round 1) */
         } else if (water) {
           var dep = -z;
           c = dep < 10 ? mix(cShoal, cMid, sstep(9.4, 10.6, dep)) : mix(cMid, cDeep, sstep(19.4, 20.6, dep));
@@ -171,6 +217,14 @@
       cx.beginPath();
       mp.coordinates.forEach(function (poly) {
         poly.forEach(function (ring) {
+          /* round 2: a ring smaller than minExtent design px is a DEM speck
+           * (a one-cell lake or islet), not cartography: skip it */
+          var mx = o.minExtent === undefined ? 5 : o.minExtent;
+          if (mx > 0) {
+            var x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+            for (var r = 0; r < ring.length; r++) { var q = ring[r]; if (q[0] < x0) x0 = q[0]; if (q[0] > x1) x1 = q[0]; if (q[1] < y0) y0 = q[1]; if (q[1] > y1) y1 = q[1]; }
+            if (x1 - x0 < mx && y1 - y0 < mx) return;
+          }
           var pen = false;
           for (var i = 0; i < ring.length; i++) {
             var p = ring[i], prev = ring[i - 1];
@@ -252,8 +306,23 @@
     cx.strokeStyle = P.ink; cx.lineWidth = 2; cx.strokeRect(xF + 1, y + 1, xS - xF - 2, h - 2);
     // to be found: paper interior, phantom dash outline
     cx.fillStyle = o.phantomFill || P.paper; cx.fillRect(xS, y, g.x1 - xS, h);
-    cx.strokeStyle = P.phantom; cx.lineWidth = lw; cx.setLineDash([30, 5, 6, 5, 6, 5]);
-    cx.strokeRect(xS + lw / 2, y + lw / 2, g.x1 - xS - lw, h - lw);
+    /* round 2: on the small scale the empty third carries a pencil hatch so
+     * it reads at the feed thumb as a trough, not a hairline (wordless claim) */
+    var hatch = o.hatch === undefined ? g.h < 30 : o.hatch;
+    if (hatch) {
+      cx.save(); cx.beginPath(); cx.rect(xS + 2, y, g.x1 - xS - 2, h); cx.clip();
+      cx.strokeStyle = P.phantom; cx.globalAlpha = 0.5; cx.lineWidth = 0.9;
+      cx.beginPath();
+      for (var hx = xS - h; hx < g.x1 + h; hx += 5) { cx.moveTo(hx, y + h); cx.lineTo(hx + h, y); }
+      cx.stroke(); cx.restore();
+    }
+    /* the phantom outline starts at the gold casing's outer edge and has no
+     * left side of its own, so there is no double rule at the junction */
+    var plw = hatch ? 2 : lw;
+    cx.strokeStyle = P.phantom; cx.lineWidth = plw; cx.setLineDash([30, 5, 6, 5, 6, 5]);
+    cx.beginPath();
+    cx.moveTo(xS + 1, y + plw / 2); cx.lineTo(g.x1 - plw / 2, y + plw / 2); cx.lineTo(g.x1 - plw / 2, y + h - plw / 2); cx.lineTo(xS + 1, y + h - plw / 2);
+    cx.stroke();
     cx.setLineDash([]);
     // the four ticks, below the bar, the only marks in the declared band
     var t0 = y + h + 2, t1 = y + h + (g.h > 30 ? 16 : 12);
@@ -269,7 +338,8 @@
     var P = CH.PAL;
     cx.save();
     cx.translate(X, Y);
-    cx.strokeStyle = P.magenta; cx.globalAlpha = o.alpha === undefined ? 0.85 : o.alpha;
+    /* round 2: the rose is ink; magenta is reserved for the cable */
+    cx.strokeStyle = P.ink; cx.globalAlpha = o.alpha === undefined ? 0.7 : o.alpha;
     cx.lineWidth = 0.9;
     cx.beginPath(); cx.arc(0, 0, R, 0, Math.PI * 2); cx.stroke();
     cx.beginPath(); cx.arc(0, 0, R * 0.84, 0, Math.PI * 2); cx.stroke();
@@ -329,6 +399,11 @@
     var xy = AKGeo.place(V.proj, gaz, name, text, opts);
     var el = document.createElement("div");
     el.className = cls || "topo"; el.textContent = text;
+    /* round 2: a solid paper halo so a coastline or contour never runs
+     * through the glyphs (labels sat on the coast in round 1) */
+    var hc = (opts && opts.halo) || (cls === "water" ? "#E9F2F4" : CH.PAL.lit);
+    if (!(opts && opts.halo === false))
+      el.style.textShadow = [1, 1, 2, 2, 3, 5].map(function (b) { return "0 0 " + b + "px " + hc; }).join(",");
     el.style.left = (xy[0] + dx) + "px"; el.style.top = (xy[1] + dy) + "px";
     layer.appendChild(el);
     return { xy: xy, el: el };
