@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-18T19:06:14Z",
- "for_date": "2026-12-18",
+ "generated": "2026-12-19T18:37:14Z",
+ "for_date": "2026-12-19",
  "session": "34",
  "counted": {
   "basis_bills": 857,
   "basis_meetings": 2879,
   "fedreg_federal-energy-regulatory-commission": 3,
-  "fedreg_land-management-bureau": 3,
+  "fedreg_land-management-bureau": 4,
   "fedreg_air-force-department": 0,
   "fedreg_energy-department": 4,
   "fedreg_army-department": 0
@@ -323,20 +323,6 @@
   },
   {
    "source": "federal-register",
-   "why": "FERC notice on beat, the US DOE notice on beat",
-   "doc": "2026-22358",
-   "title": "Alaska Power Company; Notice of Application To Amend Road Management Plan Accepted for Filing, Soliciting Comments, Motions To Intervene, and Protests",
-   "type": "Notice",
-   "published": "2026-11-03",
-   "comments_close_on": null,
-   "url": "https://www.federalregister.gov/documents/2026/11/03/2026-22358/alaska-power-company-notice-of-application-to-amend-road-management-plan-accepted-for-filing",
-   "agencies": [
-    "Energy Department",
-    "Federal Energy Regulatory Commission"
-   ]
-  },
-  {
-   "source": "federal-register",
    "why": "the US DOE notice on beat",
    "doc": "2026-25446",
    "title": "Agency Information Collection Extension",
@@ -351,5 +337,5 @@
   }
  ],
  "failed": [],
- "note_hearings": "No upcoming hearing for a committee holding a tracked bill. The feed carried 2879 meetings and 2 of them are still ahead, so this is the Legislature being out of session rather than the sweep failing."
+ "note_hearings": "No upcoming hearing for a committee holding a tracked bill. The feed carried 2879 meetings and 0 of them are still ahead, so this is the Legislature being out of session rather than the sweep failing."
 }
