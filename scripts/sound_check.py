@@ -77,7 +77,8 @@ MAX_SILENCE = 1.2
 FADE_EXEMPT = 2.5          # the last seconds may fade to nothing
 BED_SPLIT = 0.8
 MAX_BED_JUMP = 6.0
-VOICE_OVER_MUSIC = (15.0, 24.0)   # deck_reel.py aims for 18 (December 18th, 2026)
+VOICE_OVER_MUSIC = (21.0, 26.0)   # deck_reel.py aims for 23 (December 19th, 2026: 18 still read as
+                                  # "the music is just as loud as the voice")
 PAUSE_UNDER_VOICE_MIN = 8.0       # the music between the lines stays this far under the voice level
 STEM_SUFFIX = ".voice.flac"
 WORDS_PER_SECOND = (1.3, 4.2)
@@ -542,7 +543,7 @@ def _parts(seconds=20.0, seed=3):
     return tt, music, voice, lines
 
 
-def _mix(t, music, voice, lines, under=18.0, music_gain_early=0.0, hole=None, lead=0.0, swell=5.0, level=-16.0):
+def _mix(t, music, voice, lines, under=23.0, music_gain_early=0.0, hole=None, lead=0.0, swell=5.0, level=-16.0):
     """Voice at -16, music `under` dB below it while it speaks and `swell` dB back up in pauses."""
     v = _to_lufs(voice, -16.0)
     speaking = np.zeros(len(t))
@@ -631,7 +632,7 @@ def self_test() -> int:
                         and r["measurements"]["short_term_max_lufs"] >= r["measurements"]["integrated_lufs"],
                         f"the loudest 3 seconds are recorded ({r['measurements'].get('short_term_max_lufs')} LUFS short-term "
                         f"over {r['measurements']['integrated_lufs']} integrated)"))
-        make("swell", under=18.0, swell=14.0)
+        make("swell", under=23.0, swell=19.0)
         r = check(cases["swell"], voice=d / "swell_voice.wav")
         results.append((any("between the lines" in f for f in r["failures"]),
                         f"music that swells back to {r['measurements'].get('pause_music_under_voice_db')} dB under the "
@@ -640,6 +641,10 @@ def self_test() -> int:
         r = check(cases["old"], voice=d / "old_voice.wav")
         results.append((r["verdict"] == "fail",
                         f"the mix the engine made until December 18th fails ({r['failures']})"))
+        make("dec18", under=18.0)
+        r = check(cases["dec18"], voice=d / "dec18_voice.wav")
+        results.append((any("the music is over the voice" in f for f in r["failures"]),
+                        "music 18 dB under the voice, the level posted December 18th, fails (owner: \"just as loud as the voice\")"))
         _wav(d / "stemmed.voice.wav", _to_lufs(voice, -16.0))
         subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(d / "stemmed.voice.wav"),
                         str(cases["good"]) + STEM_SUFFIX], check=True)

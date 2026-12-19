@@ -105,16 +105,20 @@ BED_LUFS = -24.0        # the bed before ducking, the level it comes back to in 
 # 8th) with a 6 to 9 dB swell back up in every pause read as music on top of the narration. The
 # bed now sits 18 dB under the voice while it speaks and never comes closer than PAUSE_UNDER_VOICE
 # between the lines, with a pocket carved out of it where the voice lives (BED_POCKET).
-VOICE_OVER_MUSIC_TARGET = 18.0   # dB the voice sits over the music while it speaks
-VOICE_OVER_MUSIC_RANGE = (16.5, 22.0)
-PAUSE_UNDER_VOICE = 10.0         # dB the music stays under the voice level in the pauses between lines
+# Owner, December 18th, 2026 (evening): "it feels like the music is just as loud as the voice". The
+# posted copies measured 17.5 to 18.3 dB (Demucs, Bluesky), so the bed now sits 23 dB under the voice
+# while it speaks (Petersburg's buried bed measured 26 to 30), ducks harder, and stays 13 dB under it
+# between the lines.
+VOICE_OVER_MUSIC_TARGET = 23.0   # dB the voice sits over the music while it speaks
+VOICE_OVER_MUSIC_RANGE = (21.5, 25.5)
+PAUSE_UNDER_VOICE = 13.0         # dB the music stays under the voice level in the pauses between lines
 STEM_SUFFIX = ".voice.flac"      # the voice stem kept beside every narrated render, for sound_check.py at upload
 TRUE_PEAK = -1.5
 VOICE_CHAIN = ("highpass=f=80,equalizer=f=3000:t=q:w=1.0:g=2.5,"
                "acompressor=threshold=0.125:ratio=2.5:attack=8:release=120:makeup=1")
 BED_EVEN = "acompressor=threshold=0.1:ratio=2:attack=60:release=500:makeup=1"
 BED_POCKET = "equalizer=f=2500:t=o:w=1.6:g=-4"   # 4 dB out of the bed where speech is understood
-DUCK = "sidechaincompress=threshold=0.06:ratio=2:attack=15:release=300:knee=4:makeup=1"   # about 4 to 5 dB of ducking
+DUCK = "sidechaincompress=threshold=0.05:ratio=3:attack=10:release=350:knee=4:makeup=1"   # about 7 to 9 dB of ducking
 START_TOLERANCE = 0.02  # line starts travel rounded to the hundredth; a 20 ms overlap with the 0.3s breath is no clash
 VO_LEAD = 0.45          # seconds after a slide lands before its line starts (the swipe is 0.4)
 VO_TAIL = 0.7           # seconds of air after the line before the next swipe begins
@@ -301,11 +305,11 @@ def lyria_track(plays: list[dict], lane: str, edition: str, cache: Path, cfg: di
                 maker=None) -> dict | None:
     """A brand new Lyria beat for this post when the rotation says it is Lyria's turn (about one
     Reel in config every), else None. Any failure returns None and a library track plays instead."""
+    # Owner, December 17th, 2026: real publicly usable tracks with the attribution in the end credits,
+    # never computer-generated backing music. No lane composes a Lyria beat any more (the roundup,
+    # deck and agency lanes still drew one in four until December 19th, 2026).
+    return None
     import fb_music
-    if lane == "velocity":
-        # Owner, December 18th, 2026: "they sound like computer generated bullshit instead of like
-        # publicly attributable tracks". Velocity plays only real, credited tracks.
-        return None
     cfg = fb_music.config() if cfg is None else cfg
     if not fb_music.turn(plays, lane, edition, cfg):
         return None
@@ -328,6 +332,32 @@ def credit_lines(t: dict) -> list[str]:
     return [f'Music "{t["title"]}" by {t["artist"]} ({t["source"]})',
             f"Licensed under {t['licence']}, {url}",
             "Trimmed and mixed for this video"]
+
+
+def real_track(track: dict) -> None:
+    """Refuse generated music and a track with no licence to credit (owner, December 17th, 2026)."""
+    if track.get("lyria") or str(track.get("id", "")).startswith("lyria-"):
+        raise SystemExit(f"deck_reel: {track.get('id')} is generated music; every post plays a real, credited track")
+    missing = [k for k in ("title", "artist", "source", "licence", "licence_url") if not track.get(k)]
+    if missing:
+        raise SystemExit(f"deck_reel: track {track.get('id')} has no {', '.join(missing)} to credit")
+
+
+CREDIT_SECONDS = 3.0    # the film's music credit sits on its last seconds, under the closing bars
+
+
+def credit_strip(track: dict, out: Path) -> None:
+    """A transparent 1080x1920 layer with the music credit on a dark band near the foot, laid over the
+    last CREDIT_SECONDS of a film so the attribution is in the video itself, not only the caption."""
+    lines = credit_lines(track)
+    small = font("JetBrainsMono-Regular.ttf", 28)
+    img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    top = H - 330
+    d.rectangle([0, top - 28, W, top + 40 * len(lines) + 20], fill=(6, 9, 14, 200))
+    for i, line in enumerate(lines):
+        d.text(((W - d.textlength(line, font=small)) / 2, top + 40 * i), line, font=small, fill=(214, 218, 224, 255))
+    img.save(out)
 
 
 def font(name: str, size: int, axes: dict | None = None) -> ImageFont.FreeTypeFont:
@@ -434,6 +464,7 @@ def build(slides: list[Path], out: Path, copy: dict | None = None, track: dict |
     holds = fit(holds, END_CARD, floor)
     if track is None:
         track = pick_track(load_tracks(), None, None, log=False)
+    real_track(track)
     bed = Path(track["path"]) if track.get("path") else MUSIC_DIR / track["file"]
     with tempfile.TemporaryDirectory(prefix="deck_reel_") as tmp:
         t = Path(tmp)
@@ -510,7 +541,7 @@ def build(slides: list[Path], out: Path, copy: dict | None = None, track: dict |
              "slides": len(slides), "holds": [round(h, 1) for h in holds],
              "audio": any(s["codec_type"] == "audio" for s in meta["streams"]),
              "music": track["title"], "track_id": track["id"], "music_log": track.get("logged", ""),
-             "credit": " / ".join(credit_lines(track)),
+             "credit": " / ".join(credit_lines(track)), "credit_drawn": True,
              "voice": (f"{voice[0].get('voice') or 'Sulafat'} via {next(v['model'] for v in voice if v.get('path'))}"
                        if voice else ("none: " + (voice_note or "no narration"))),
              "narration_source": narration_source if voice else "",
@@ -576,6 +607,7 @@ def build_film(film: Path, out: Path, starts: list[float], track: dict, voice: l
     if (v["width"], v["height"]) != (W, H):
         raise SystemExit(f"deck_reel: the film is {v['width']}x{v['height']}, not {W}x{H}")
     total = float(meta["format"]["duration"])
+    real_track(track)
     if len(starts) != len(voice):
         raise SystemExit(f"deck_reel: {len(starts)} starts for {len(voice)} narration lines")
     ends = starts[1:] + [total - 1.0]
@@ -597,6 +629,14 @@ def build_film(film: Path, out: Path, starts: list[float], track: dict, voice: l
             bed = looped
         if cut is None:
             cut = beat_cut(bed, total)
+        strip = t / "credit.png"
+        credit_strip(track, strip)
+        credited = t / "film_credited.mp4"
+        credit_from = max(total - CREDIT_SECONDS, 0.0)
+        run(["ffmpeg", "-y", "-v", "error", "-i", str(film), "-i", str(strip), "-filter_complex",
+             f"[0:v][1:v]overlay=0:0:enable='gte(t\\,{credit_from:.3f})'[v]", "-map", "[v]", "-an",
+             "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", str(credited)])
+        source_film, film = film, credited
         mix, level = narrated_mix(t, bed, voice, [st - VO_LEAD for st in starts], total, reading, real_ending=True,
                                   sfx=sfx, cut=cut)
         mux = lambda audio: run(["ffmpeg", "-y", "-v", "error", "-i", str(film), "-i", str(audio), "-map", "0:v",
@@ -627,11 +667,12 @@ def build_film(film: Path, out: Path, starts: list[float], track: dict, voice: l
         checked = sound_and_motion(out, "film", t / "voice.wav")
     meta = probe(out)
     dur = float(meta["format"]["duration"])
-    facts = {"path": str(out), "seconds": round(dur, 2), "width": W, "height": H, "film": str(film),
+    facts = {"path": str(out), "seconds": round(dur, 2), "width": W, "height": H, "film": str(source_film),
              "slides": 0, "starts": starts,
              "audio": any(s["codec_type"] == "audio" for s in meta["streams"]),
              "music": track["title"], "track_id": track["id"], "music_log": track.get("logged", ""),
-             "credit": " / ".join(credit_lines(track)),
+             "credit": " / ".join(credit_lines(track)), "credit_drawn": True,
+             "credit_from_s": round(max(dur - CREDIT_SECONDS, 0.0), 2),
              "voice": f"{voice[0].get('voice') or 'Sulafat'} via {next(x['model'] for x in voice if x.get('path'))}",
              "narration_source": narration_source,
              "narration": [x.get("line", "") for x in voice], "heard": [x.get("heard") for x in voice],
@@ -1178,27 +1219,22 @@ def selftest() -> int:
                               if not tr.get("file") else tr for tr in tracks],
                              "2026-12-05", None, log=False, cache=t / "cache")
         results.append((bool(offline.get("fallback")), f"with no network a local fallback plays ({offline['title']})"))
-        # Lyria in the rotation: a fake composer stands in for Google (the selftest spends nothing).
-        on = {"lyria": True, "every": 4}
-        def composer(key, seconds, out, cfg=None):
-            out.parent.mkdir(parents=True, exist_ok=True)
-            run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", f"sine=f={300 + len(key)}:d=12", "-ac", "2", str(out)])
-            return {"source": "lyria", "lane": "pop_dance", "model": "test", "seconds": 12.0, "cost_usd": 0}
-        beat = lyria_track([], "deck", "2026-12-07", t / "cache", cfg=on, maker=composer)
-        again = lyria_track([], "deck", "2026-12-08", t / "cache", cfg=on, maker=composer)
-        skip = lyria_track([{"lane": "agency", "edition": "2026-12-07", "track": beat["id"]}], "deck", "2026-12-07b",
-                           t / "cache", cfg=on, maker=composer)
-        broke = lyria_track([], "deck", "2026-12-07", t / "cache", cfg=on,
-                            maker=lambda *a, **k: {"source": "none", "why": "no GEMINI_API_KEY in the environment"})
-        results.append((beat and again and beat["id"] != again["id"] and beat["id"].startswith("lyria-")
-                        and skip is None and broke is None
-                        and lyria_track([], "deck", "2026-12-07", t / "cache", cfg={"lyria": False}, maker=composer) is None
-                        and not re.search(r"[;:\u2014]", " ".join(credit_lines(beat))),
-                        "a Lyria turn gets its own fresh beat and id, waits its turn, and falls back to the library on failure"))
-        lf = build(slides, t / "reel_lyria.mp4", copy=copy, track=beat)
-        results.append((lf["audio"] and abs(lf["seconds"] - want) < 0.3 and lf["lufs"] is not None
-                        and abs(lf["lufs"] - LUFS) < 2.5,
-                        f"a 12s Lyria beat loops under a {lf['seconds']}s Reel without cutting out ({lf['lufs']} LUFS)"))
+        # No lane composes a Lyria beat, and a render refuses a generated or uncredited track (owner,
+        # December 17th, 2026: real tracks, the attribution in the end credits).
+        on = {"lyria": True, "every": 1}
+        made = []
+        composer = lambda *a, **k: made.append(1) or {"source": "lyria"}
+        none_made = all(lyria_track([], lane, "2026-12-07", t / "cache", cfg=on, maker=composer) is None
+                        for lane in ("deck", "agency", "roundup", "velocity", "oneoff")) and not made
+        refused = []
+        for bad in ({"id": "lyria-roundup-x", "lyria": True, "title": "Original beat", "artist": "Google Lyria",
+                     "source": "Lyria"}, dict(tracks[0], licence="")):
+            try:
+                build(slides, t / "reel_refused.mp4", copy=copy, track=bad)
+            except SystemExit as e:
+                refused.append("generated music" in str(e) or "to credit" in str(e))
+        results.append((none_made and refused == [True, True],
+                        "no lane composes a Lyria beat, and a generated or uncredited track is refused at render"))
         # --film: an illustrated film keeps its own picture and gets the voice at each scene's start.
         motion_check.check = real_motion
         still = t / "still_film.mp4"
