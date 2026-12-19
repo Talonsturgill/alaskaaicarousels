@@ -9,7 +9,7 @@
    "basis": "The Petersburg film went out with the music buried 26 to 30 dB under the voice. The playbook's A3 holds the voice 9 to 20 dB over the bed.",
    "failure": "the Petersburg film (December 8th, 2026), music 26 to 30 dB under the voice",
    "check": [
-    "scripts/sound_check.py check (VOICE_OVER_MUSIC 9 to 20 dB)",
+    "scripts/sound_check.py check (VOICE_OVER_MUSIC 21 to 26 dB since December 19th, 2026)",
     "scripts/director_room.py cut (routes it to a remix)"
    ],
    "test": "test_petersburg_sound_clash"
