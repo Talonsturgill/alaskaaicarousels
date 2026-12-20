@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-19T23:24:32Z",
+ "generated": "2026-12-20T06:37:18Z",
  "for_date": "2026-12-19",
  "sources": {
   "opn_rss": {
@@ -13,18 +13,15 @@
    "blocked": false,
    "attachments_blocked": false
   },
-  "opn_pending": 0
- },
- "failed": [
-  {
-   "source": "checkbook-meta",
-   "error": "HTTP 503"
-  },
-  {
-   "source": "checkbook",
-   "error": "HTTP 503"
+  "opn_pending": 0,
+  "checkbook_rows_updated": "2026-12-01",
+  "checkbook": {
+   "ok": true,
+   "rows_scanned": 22,
+   "matched": 18
   }
- ],
+ },
+ "failed": [],
  "notices": [
   {
    "id": 226120,
