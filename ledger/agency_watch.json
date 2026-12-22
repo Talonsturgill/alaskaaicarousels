@@ -1,15 +1,15 @@
 {
- "generated": "2026-12-21T22:12:59Z",
+ "generated": "2026-12-22T01:38:51Z",
  "for_date": "2026-12-21",
  "sources": {
   "opn_rss": {
    "ok": true,
    "items": 100,
-   "newest_id": 226292
+   "newest_id": 226301
   },
   "opn_view": {
-   "fetched": 0,
-   "attachments": 0,
+   "fetched": 2,
+   "attachments": 2,
    "blocked": false,
    "attachments_blocked": false
   },
@@ -23,6 +23,27 @@
  },
  "failed": [],
  "notices": [
+  {
+   "id": 226297,
+   "url": "http://notice.alaska.gov/226297",
+   "title": "ITB 2027-1000-0189 \u2013 McGrath Exclusive-Use Helicopter Services",
+   "department": "Natural Resources",
+   "category": "Procurement",
+   "subcategory": "",
+   "project": "",
+   "published": "2026-12-21",
+   "archive": "2027-02-01",
+   "attachments": [
+    165933
+   ],
+   "tier": "strong",
+   "terms": [
+    "Copilot"
+   ],
+   "found_in": "attachment 165933",
+   "excerpt": "...mounted public address (PA) system with both capabilities below. \u2022 Transmitting verbal commands from observer/co-pilot position. \u2022 Producing siren/wail/yelp tones. Automotive or industrial speakers mounted to skid tubes ...",
+   "first_seen": "2026-12-21"
+  },
   {
    "id": 226120,
    "url": "http://notice.alaska.gov/226120",
@@ -44,6 +65,14 @@
   }
  ],
  "checked_ids": [
+  226301,
+  226300,
+  226299,
+  226298,
+  226297,
+  226296,
+  226295,
+  226294,
   226292,
   226291,
   226289,
@@ -673,12 +702,25 @@
    "first_seen": "2026-11-30"
   }
  ],
- "candidates": [],
+ "candidates": [
+  {
+   "type": "notice",
+   "id": 226297,
+   "tier": "strong",
+   "title": "ITB 2027-1000-0189 \u2013 McGrath Exclusive-Use Helicopter Services",
+   "department": "Natural Resources",
+   "url": "http://notice.alaska.gov/226297",
+   "terms": [
+    "Copilot"
+   ],
+   "first_seen": "2026-12-21"
+  }
+ ],
  "counted": {
-  "notices": 1,
+  "notices": 2,
   "payments": 18,
-  "candidates": 0,
-  "strong_candidates": 0,
+  "candidates": 1,
+  "strong_candidates": 1,
   "unread_notices": 0
  }
 }
