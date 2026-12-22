@@ -1,8 +1,8 @@
 {
   "_spec": 2,
-  "checked_at": "2026-12-21T16:59:29Z",
+  "checked_at": "2026-12-22T01:34:44Z",
   "provider": "Publisher feeds and news indexes",
-  "response_sha256": "503003037f75a1f50223e9f99d349666d106f3e53e8ad4c0274ed39233889bee",
+  "response_sha256": "119dc38c3e49b0ebb876c3a146d5d773911a769b2c63ebc249d38630687f2937",
   "articles": [
     {
       "title": "OPINION: Alaska could find a partner in Canada for energy exports",
@@ -38,143 +38,30 @@
       "first_seen_at": "2026-12-17T23:29:34Z",
       "summary": "The Alaska Industrial Development and Export Authority holds multiple oil and gas leases in the refuge and has been planning a seismic surveying campaign.",
       "feed": "https://www.ktoo.org/feed/"
+    },
+    {
+      "title": "Southeast Alaska hydropower company declines sale to data center developer",
+      "url": "https://www.ktoo.org/2026/12/21/southeast-alaska-hydropower-company-declines-sale-to-data-center-developer/",
+      "first_seen_at": "2026-12-21T19:41:50Z",
+      "summary": "A hydroelectric power company in Southeast Alaska unanimously decided not to sell power directly to a developer in Petersburg for a small-scale data center project on private waterfront property downtown.",
+      "feed": "https://www.ktoo.org/feed/"
     }
   ],
   "selected": {
-    "title": "OPINION: Alaska could find a partner in Canada for energy exports",
-    "url": "https://www.homernews.com/2026/12/13/opinion-alaska-could-find-a-partner-in-canada-for-energy-exports/",
-    "first_seen_at": "2026-12-13T13:30:00Z",
-    "summary": "As we feel the political dust settling, after our recent statewide elections, I believe it is high time to evaluate just what’s been going on in the energy world that surrounds Alaska.",
-    "feed": "https://www.homernews.com/feed/",
-    "publisher": "Homer News",
+    "title": "Alaska state government payment system taken down amid multi-state cyberattack",
+    "url": "https://www.ktoo.org/2026/12/14/alaska-state-government-payment-system-taken-down-amid-multi-state-cyberattack/",
+    "first_seen_at": "2026-12-14T19:50:29Z",
+    "summary": "The main website for Alaska’s Integrated Resource Information System, called IRIS, returned a “page not found” error for much of the day after the Alaska Department of Administration took down its servers as a precautionary move.",
+    "feed": "https://www.ktoo.org/feed/?paged=2",
+    "publisher": "KTOO",
     "coverage": 1,
-    "score": 0.003532,
-    "priority": 4
+    "score": 0.006619,
+    "priority": 5
   },
-  "expires_at": "2026-12-27T13:30:00Z",
+  "expires_at": "2026-12-28T19:50:29Z",
   "rotation_version": 1,
   "carousel_version": 1,
   "editions": [
-    {
-      "starts_at": "2026-12-21T13:23:00Z",
-      "selected": {
-        "title": "OPINION: Alaska could find a partner in Canada for energy exports",
-        "url": "https://www.homernews.com/2026/12/13/opinion-alaska-could-find-a-partner-in-canada-for-energy-exports/",
-        "first_seen_at": "2026-12-13T13:30:00Z",
-        "summary": "As we feel the political dust settling, after our recent statewide elections, I believe it is high time to evaluate just what’s been going on in the energy world that surrounds Alaska.",
-        "feed": "https://www.homernews.com/feed/",
-        "publisher": "Homer News",
-        "coverage": 1,
-        "score": 0.003532,
-        "priority": 4
-      },
-      "stories": [
-        {
-          "title": "OPINION: Alaska could find a partner in Canada for energy exports",
-          "url": "https://www.homernews.com/2026/12/13/opinion-alaska-could-find-a-partner-in-canada-for-energy-exports/",
-          "first_seen_at": "2026-12-13T13:30:00Z",
-          "summary": "As we feel the political dust settling, after our recent statewide elections, I believe it is high time to evaluate just what’s been going on in the energy world that surrounds Alaska.",
-          "feed": "https://www.homernews.com/feed/",
-          "publisher": "Homer News",
-          "coverage": 1,
-          "score": 0.003532,
-          "priority": 4
-        },
-        {
-          "title": "Study predicts 15.9% of jobs in Juneau could be taken over by AI",
-          "url": "https://www.juneauempire.com/2026/12/11/study-predicts-15-9-of-jobs-in-juneau-could-be-taken-over-by-ai/",
-          "first_seen_at": "2026-12-11T20:47:00Z",
-          "summary": "Juneau’s rate is slightly higher than the statewide average due to the region’s more urbanized jobs",
-          "feed": "https://www.juneauempire.com/feed/",
-          "publisher": "Juneau Empire",
-          "coverage": 1,
-          "score": 0.00109,
-          "priority": 3
-        },
-        {
-          "title": "No oil survey in Arctic National Wildlife Refuge this winter, Alaska corporation’s board says",
-          "url": "https://www.ktoo.org/2026/12/17/no-oil-survey-in-arctic-national-wildlife-refuge-this-winter-alaska-corporations-board-says/",
-          "first_seen_at": "2026-12-17T23:29:34Z",
-          "summary": "The Alaska Industrial Development and Export Authority holds multiple oil and gas leases in the refuge and has been planning a seismic surveying campaign.",
-          "feed": "https://www.ktoo.org/feed/",
-          "publisher": "KTOO",
-          "coverage": 1,
-          "score": 0.07541,
-          "priority": 4
-        },
-        {
-          "title": "Alaska state government payment system taken down amid multi-state cyberattack",
-          "url": "https://www.ktoo.org/2026/12/14/alaska-state-government-payment-system-taken-down-amid-multi-state-cyberattack/",
-          "first_seen_at": "2026-12-14T19:50:29Z",
-          "summary": "The main website for Alaska’s Integrated Resource Information System, called IRIS, returned a “page not found” error for much of the day after the Alaska Department of Administration took down its servers as a precautionary move.",
-          "feed": "https://www.ktoo.org/feed/?paged=2",
-          "publisher": "KTOO",
-          "coverage": 1,
-          "score": 0.008483,
-          "priority": 5
-        }
-      ]
-    },
-    {
-      "starts_at": "2026-12-21T19:23:00Z",
-      "selected": {
-        "title": "No oil survey in Arctic National Wildlife Refuge this winter, Alaska corporation’s board says",
-        "url": "https://www.ktoo.org/2026/12/17/no-oil-survey-in-arctic-national-wildlife-refuge-this-winter-alaska-corporations-board-says/",
-        "first_seen_at": "2026-12-17T23:29:34Z",
-        "summary": "The Alaska Industrial Development and Export Authority holds multiple oil and gas leases in the refuge and has been planning a seismic surveying campaign.",
-        "feed": "https://www.ktoo.org/feed/",
-        "publisher": "KTOO",
-        "coverage": 1,
-        "score": 0.070376,
-        "priority": 4
-      },
-      "stories": [
-        {
-          "title": "No oil survey in Arctic National Wildlife Refuge this winter, Alaska corporation’s board says",
-          "url": "https://www.ktoo.org/2026/12/17/no-oil-survey-in-arctic-national-wildlife-refuge-this-winter-alaska-corporations-board-says/",
-          "first_seen_at": "2026-12-17T23:29:34Z",
-          "summary": "The Alaska Industrial Development and Export Authority holds multiple oil and gas leases in the refuge and has been planning a seismic surveying campaign.",
-          "feed": "https://www.ktoo.org/feed/",
-          "publisher": "KTOO",
-          "coverage": 1,
-          "score": 0.070376,
-          "priority": 4
-        },
-        {
-          "title": "Study predicts 15.9% of jobs in Juneau could be taken over by AI",
-          "url": "https://www.juneauempire.com/2026/12/11/study-predicts-15-9-of-jobs-in-juneau-could-be-taken-over-by-ai/",
-          "first_seen_at": "2026-12-11T20:47:00Z",
-          "summary": "Juneau’s rate is slightly higher than the statewide average due to the region’s more urbanized jobs",
-          "feed": "https://www.juneauempire.com/feed/",
-          "publisher": "Juneau Empire",
-          "coverage": 1,
-          "score": 0.001017,
-          "priority": 3
-        },
-        {
-          "title": "OPINION: Alaska could find a partner in Canada for energy exports",
-          "url": "https://www.homernews.com/2026/12/13/opinion-alaska-could-find-a-partner-in-canada-for-energy-exports/",
-          "first_seen_at": "2026-12-13T13:30:00Z",
-          "summary": "As we feel the political dust settling, after our recent statewide elections, I believe it is high time to evaluate just what’s been going on in the energy world that surrounds Alaska.",
-          "feed": "https://www.homernews.com/feed/",
-          "publisher": "Homer News",
-          "coverage": 1,
-          "score": 0.003296,
-          "priority": 4
-        },
-        {
-          "title": "Alaska state government payment system taken down amid multi-state cyberattack",
-          "url": "https://www.ktoo.org/2026/12/14/alaska-state-government-payment-system-taken-down-amid-multi-state-cyberattack/",
-          "first_seen_at": "2026-12-14T19:50:29Z",
-          "summary": "The main website for Alaska’s Integrated Resource Information System, called IRIS, returned a “page not found” error for much of the day after the Alaska Department of Administration took down its servers as a precautionary move.",
-          "feed": "https://www.ktoo.org/feed/?paged=2",
-          "publisher": "KTOO",
-          "coverage": 1,
-          "score": 0.007917,
-          "priority": 5
-        }
-      ]
-    },
     {
       "starts_at": "2026-12-22T01:23:00Z",
       "selected": {
@@ -185,7 +72,7 @@
         "feed": "https://www.ktoo.org/feed/?paged=2",
         "publisher": "KTOO",
         "coverage": 1,
-        "score": 0.006657,
+        "score": 0.006619,
         "priority": 5
       },
       "stories": [
@@ -197,8 +84,19 @@
           "feed": "https://www.ktoo.org/feed/?paged=2",
           "publisher": "KTOO",
           "coverage": 1,
-          "score": 0.006657,
+          "score": 0.006619,
           "priority": 5
+        },
+        {
+          "title": "Southeast Alaska hydropower company declines sale to data center developer",
+          "url": "https://www.ktoo.org/2026/12/21/southeast-alaska-hydropower-company-declines-sale-to-data-center-developer/",
+          "first_seen_at": "2026-12-21T19:41:50Z",
+          "summary": "A hydroelectric power company in Southeast Alaska unanimously decided not to sell power directly to a developer in Petersburg for a small-scale data center project on private waterfront property downtown.",
+          "feed": "https://www.ktoo.org/feed/",
+          "publisher": "KTOO",
+          "coverage": 1,
+          "score": 0.843775,
+          "priority": 1
         },
         {
           "title": "Study predicts 15.9% of jobs in Juneau could be taken over by AI",
@@ -208,7 +106,7 @@
           "feed": "https://www.juneauempire.com/feed/",
           "publisher": "Juneau Empire",
           "coverage": 1,
-          "score": 0.000855,
+          "score": 0.00085,
           "priority": 3
         },
         {
@@ -219,7 +117,7 @@
           "feed": "https://www.ktoo.org/feed/",
           "publisher": "KTOO",
           "coverage": 1,
-          "score": 0.059179,
+          "score": 0.058846,
           "priority": 4
         },
         {
@@ -230,7 +128,7 @@
           "feed": "https://www.homernews.com/feed/",
           "publisher": "Homer News",
           "coverage": 1,
-          "score": 0.002771,
+          "score": 0.002756,
           "priority": 4
         }
       ]
@@ -238,17 +136,28 @@
     {
       "starts_at": "2026-12-22T07:23:00Z",
       "selected": {
-        "title": "Study predicts 15.9% of jobs in Juneau could be taken over by AI",
-        "url": "https://www.juneauempire.com/2026/12/11/study-predicts-15-9-of-jobs-in-juneau-could-be-taken-over-by-ai/",
-        "first_seen_at": "2026-12-11T20:47:00Z",
-        "summary": "Juneau’s rate is slightly higher than the statewide average due to the region’s more urbanized jobs",
-        "feed": "https://www.juneauempire.com/feed/",
-        "publisher": "Juneau Empire",
+        "title": "Southeast Alaska hydropower company declines sale to data center developer",
+        "url": "https://www.ktoo.org/2026/12/21/southeast-alaska-hydropower-company-declines-sale-to-data-center-developer/",
+        "first_seen_at": "2026-12-21T19:41:50Z",
+        "summary": "A hydroelectric power company in Southeast Alaska unanimously decided not to sell power directly to a developer in Petersburg for a small-scale data center project on private waterfront property downtown.",
+        "feed": "https://www.ktoo.org/feed/",
+        "publisher": "KTOO",
         "coverage": 1,
-        "score": 0.000719,
-        "priority": 3
+        "score": 0.713546,
+        "priority": 1
       },
       "stories": [
+        {
+          "title": "Southeast Alaska hydropower company declines sale to data center developer",
+          "url": "https://www.ktoo.org/2026/12/21/southeast-alaska-hydropower-company-declines-sale-to-data-center-developer/",
+          "first_seen_at": "2026-12-21T19:41:50Z",
+          "summary": "A hydroelectric power company in Southeast Alaska unanimously decided not to sell power directly to a developer in Petersburg for a small-scale data center project on private waterfront property downtown.",
+          "feed": "https://www.ktoo.org/feed/",
+          "publisher": "KTOO",
+          "coverage": 1,
+          "score": 0.713546,
+          "priority": 1
+        },
         {
           "title": "Study predicts 15.9% of jobs in Juneau could be taken over by AI",
           "url": "https://www.juneauempire.com/2026/12/11/study-predicts-15-9-of-jobs-in-juneau-could-be-taken-over-by-ai/",
@@ -294,19 +203,151 @@
           "priority": 5
         }
       ]
+    },
+    {
+      "starts_at": "2026-12-22T13:23:00Z",
+      "selected": {
+        "title": "Study predicts 15.9% of jobs in Juneau could be taken over by AI",
+        "url": "https://www.juneauempire.com/2026/12/11/study-predicts-15-9-of-jobs-in-juneau-could-be-taken-over-by-ai/",
+        "first_seen_at": "2026-12-11T20:47:00Z",
+        "summary": "Juneau’s rate is slightly higher than the statewide average due to the region’s more urbanized jobs",
+        "feed": "https://www.juneauempire.com/feed/",
+        "publisher": "Juneau Empire",
+        "coverage": 1,
+        "score": 0.000605,
+        "priority": 3
+      },
+      "stories": [
+        {
+          "title": "Study predicts 15.9% of jobs in Juneau could be taken over by AI",
+          "url": "https://www.juneauempire.com/2026/12/11/study-predicts-15-9-of-jobs-in-juneau-could-be-taken-over-by-ai/",
+          "first_seen_at": "2026-12-11T20:47:00Z",
+          "summary": "Juneau’s rate is slightly higher than the statewide average due to the region’s more urbanized jobs",
+          "feed": "https://www.juneauempire.com/feed/",
+          "publisher": "Juneau Empire",
+          "coverage": 1,
+          "score": 0.000605,
+          "priority": 3
+        },
+        {
+          "title": "Southeast Alaska hydropower company declines sale to data center developer",
+          "url": "https://www.ktoo.org/2026/12/21/southeast-alaska-hydropower-company-declines-sale-to-data-center-developer/",
+          "first_seen_at": "2026-12-21T19:41:50Z",
+          "summary": "A hydroelectric power company in Southeast Alaska unanimously decided not to sell power directly to a developer in Petersburg for a small-scale data center project on private waterfront property downtown.",
+          "feed": "https://www.ktoo.org/feed/",
+          "publisher": "KTOO",
+          "coverage": 1,
+          "score": 0.600018,
+          "priority": 1
+        },
+        {
+          "title": "No oil survey in Arctic National Wildlife Refuge this winter, Alaska corporation’s board says",
+          "url": "https://www.ktoo.org/2026/12/17/no-oil-survey-in-arctic-national-wildlife-refuge-this-winter-alaska-corporations-board-says/",
+          "first_seen_at": "2026-12-17T23:29:34Z",
+          "summary": "The Alaska Industrial Development and Export Authority holds multiple oil and gas leases in the refuge and has been planning a seismic surveying campaign.",
+          "feed": "https://www.ktoo.org/feed/",
+          "publisher": "KTOO",
+          "coverage": 1,
+          "score": 0.041846,
+          "priority": 4
+        },
+        {
+          "title": "OPINION: Alaska could find a partner in Canada for energy exports",
+          "url": "https://www.homernews.com/2026/12/13/opinion-alaska-could-find-a-partner-in-canada-for-energy-exports/",
+          "first_seen_at": "2026-12-13T13:30:00Z",
+          "summary": "As we feel the political dust settling, after our recent statewide elections, I believe it is high time to evaluate just what’s been going on in the energy world that surrounds Alaska.",
+          "feed": "https://www.homernews.com/feed/",
+          "publisher": "Homer News",
+          "coverage": 1,
+          "score": 0.00196,
+          "priority": 4
+        },
+        {
+          "title": "Alaska state government payment system taken down amid multi-state cyberattack",
+          "url": "https://www.ktoo.org/2026/12/14/alaska-state-government-payment-system-taken-down-amid-multi-state-cyberattack/",
+          "first_seen_at": "2026-12-14T19:50:29Z",
+          "summary": "The main website for Alaska’s Integrated Resource Information System, called IRIS, returned a “page not found” error for much of the day after the Alaska Department of Administration took down its servers as a precautionary move.",
+          "feed": "https://www.ktoo.org/feed/?paged=2",
+          "publisher": "KTOO",
+          "coverage": 1,
+          "score": 0.004707,
+          "priority": 5
+        }
+      ]
+    },
+    {
+      "starts_at": "2026-12-22T19:23:00Z",
+      "selected": {
+        "title": "OPINION: Alaska could find a partner in Canada for energy exports",
+        "url": "https://www.homernews.com/2026/12/13/opinion-alaska-could-find-a-partner-in-canada-for-energy-exports/",
+        "first_seen_at": "2026-12-13T13:30:00Z",
+        "summary": "As we feel the political dust settling, after our recent statewide elections, I believe it is high time to evaluate just what’s been going on in the energy world that surrounds Alaska.",
+        "feed": "https://www.homernews.com/feed/",
+        "publisher": "Homer News",
+        "coverage": 1,
+        "score": 0.001648,
+        "priority": 4
+      },
+      "stories": [
+        {
+          "title": "OPINION: Alaska could find a partner in Canada for energy exports",
+          "url": "https://www.homernews.com/2026/12/13/opinion-alaska-could-find-a-partner-in-canada-for-energy-exports/",
+          "first_seen_at": "2026-12-13T13:30:00Z",
+          "summary": "As we feel the political dust settling, after our recent statewide elections, I believe it is high time to evaluate just what’s been going on in the energy world that surrounds Alaska.",
+          "feed": "https://www.homernews.com/feed/",
+          "publisher": "Homer News",
+          "coverage": 1,
+          "score": 0.001648,
+          "priority": 4
+        },
+        {
+          "title": "Southeast Alaska hydropower company declines sale to data center developer",
+          "url": "https://www.ktoo.org/2026/12/21/southeast-alaska-hydropower-company-declines-sale-to-data-center-developer/",
+          "first_seen_at": "2026-12-21T19:41:50Z",
+          "summary": "A hydroelectric power company in Southeast Alaska unanimously decided not to sell power directly to a developer in Petersburg for a small-scale data center project on private waterfront property downtown.",
+          "feed": "https://www.ktoo.org/feed/",
+          "publisher": "KTOO",
+          "coverage": 1,
+          "score": 0.504553,
+          "priority": 1
+        },
+        {
+          "title": "Study predicts 15.9% of jobs in Juneau could be taken over by AI",
+          "url": "https://www.juneauempire.com/2026/12/11/study-predicts-15-9-of-jobs-in-juneau-could-be-taken-over-by-ai/",
+          "first_seen_at": "2026-12-11T20:47:00Z",
+          "summary": "Juneau’s rate is slightly higher than the statewide average due to the region’s more urbanized jobs",
+          "feed": "https://www.juneauempire.com/feed/",
+          "publisher": "Juneau Empire",
+          "coverage": 1,
+          "score": 0.000508,
+          "priority": 3
+        },
+        {
+          "title": "No oil survey in Arctic National Wildlife Refuge this winter, Alaska corporation’s board says",
+          "url": "https://www.ktoo.org/2026/12/17/no-oil-survey-in-arctic-national-wildlife-refuge-this-winter-alaska-corporations-board-says/",
+          "first_seen_at": "2026-12-17T23:29:34Z",
+          "summary": "The Alaska Industrial Development and Export Authority holds multiple oil and gas leases in the refuge and has been planning a seismic surveying campaign.",
+          "feed": "https://www.ktoo.org/feed/",
+          "publisher": "KTOO",
+          "coverage": 1,
+          "score": 0.035188,
+          "priority": 4
+        },
+        {
+          "title": "Alaska state government payment system taken down amid multi-state cyberattack",
+          "url": "https://www.ktoo.org/2026/12/14/alaska-state-government-payment-system-taken-down-amid-multi-state-cyberattack/",
+          "first_seen_at": "2026-12-14T19:50:29Z",
+          "summary": "The main website for Alaska’s Integrated Resource Information System, called IRIS, returned a “page not found” error for much of the day after the Alaska Department of Administration took down its servers as a precautionary move.",
+          "feed": "https://www.ktoo.org/feed/?paged=2",
+          "publisher": "KTOO",
+          "coverage": 1,
+          "score": 0.003958,
+          "priority": 5
+        }
+      ]
     }
   ],
   "history": [
-    {
-      "url": "https://www.uaf.edu/news/new-research-examines-arctic-energy-security-gaps.php",
-      "title": "New research examines Arctic energy security gaps",
-      "shown_at": "2026-12-13T13:23:00Z"
-    },
-    {
-      "url": "https://www.juneauempire.com/2026/12/11/study-predicts-15-9-of-jobs-in-juneau-could-be-taken-over-by-ai/",
-      "title": "Study predicts 15.9% of jobs in Juneau could be taken over by AI",
-      "shown_at": "2026-12-13T19:23:00Z"
-    },
     {
       "url": "https://www.homernews.com/2026/12/13/opinion-alaska-could-find-a-partner-in-canada-for-energy-exports/",
       "title": "OPINION: Alaska could find a partner in Canada for energy exports",
@@ -456,20 +497,36 @@
       "url": "https://www.homernews.com/2026/12/13/opinion-alaska-could-find-a-partner-in-canada-for-energy-exports/",
       "title": "OPINION: Alaska could find a partner in Canada for energy exports",
       "shown_at": "2026-12-21T13:23:00Z"
+    },
+    {
+      "url": "https://www.ktoo.org/2026/12/17/no-oil-survey-in-arctic-national-wildlife-refuge-this-winter-alaska-corporations-board-says/",
+      "title": "No oil survey in Arctic National Wildlife Refuge this winter, Alaska corporation’s board says",
+      "shown_at": "2026-12-21T19:23:00Z"
+    },
+    {
+      "url": "https://www.ktoo.org/2026/12/14/alaska-state-government-payment-system-taken-down-amid-multi-state-cyberattack/",
+      "title": "Alaska state government payment system taken down amid multi-state cyberattack",
+      "shown_at": "2026-12-22T01:23:00Z"
     }
   ],
   "feeds": [
     {
       "url": "https://www.ktoo.org/feed/",
-      "status": "not_modified"
+      "status": "ok",
+      "items": 20,
+      "sha256": "2b19f0b833a38f3bdc64b8094932c05352c20f841936560988254e4bec7c46c6"
     },
     {
       "url": "https://www.ktoo.org/feed/?paged=2",
-      "status": "not_modified"
+      "status": "ok",
+      "items": 20,
+      "sha256": "170b15c7672fc8645e706d753287d6e941731e9ec9742c4c443f3931df9f994d"
     },
     {
       "url": "https://www.ktoo.org/feed/?paged=3",
-      "status": "not_modified"
+      "status": "ok",
+      "items": 20,
+      "sha256": "ef73222380285d03632b4eb113bac430564f5e6b10ef138a52ca33d77fe65ea4"
     },
     {
       "url": "https://www.akbizmag.com/feed/",
@@ -502,25 +559,25 @@
     },
     {
       "url": "https://www.sciencedaily.com/rss/top/technology.xml",
-      "status": "ok",
-      "items": 60,
-      "sha256": "6aaf949de6995dfadb8e32edddcea6ad17bc833c0a757e41e151259a8760e987"
+      "status": "not_modified"
     },
     {
       "url": "https://www.uaf.edu/news/",
       "status": "ok",
       "items": 22,
-      "sha256": "848fbfe517a324b283a62b2df7e76a69010d2b4385e31f5d8646adb9ae36bde9"
+      "sha256": "1e331053a224cce6e931e3f5ef7f0381e372f4163f6050348ae4e8d653dfac21"
     },
     {
       "url": "https://www.ktoo.org/author/kucb/feed/",
-      "status": "not_modified"
+      "status": "ok",
+      "items": 20,
+      "sha256": "ae2db82766374ac200d6020f7e1bca0481f29dda2283e9f7b40df510b5d7d06f"
     },
     {
       "url": "https://www.juneauempire.com/feed/",
       "status": "ok",
       "items": 20,
-      "sha256": "5fad18c240108fad3e567cf534a35789a3b24d1dfaa629e909dd826631e5b2ac"
+      "sha256": "05ce33b1720c94339fccf38df8a2dcb450689e932db2003d9e6c35e1f1656915"
     },
     {
       "url": "https://www.homernews.com/feed/",
@@ -528,13 +585,15 @@
     },
     {
       "url": "https://thecordovatimes.com/feed/",
-      "status": "not_modified"
+      "status": "ok",
+      "items": 10,
+      "sha256": "f8e3f600743ea22e6f73fb2123ee465df39f8ff497d3d51bbfbb19e93487a454"
     },
     {
       "url": "https://www.nomenugget.net/rss.xml",
       "status": "ok",
       "items": 10,
-      "sha256": "b4865dec78511a1ef162204ae46f432363e94739a206afa255a4d4f534dd46f2"
+      "sha256": "0e34753253d24d57fe7457798d3d760c69c5a27bb2fb2783ebb99ab61ca44f9c"
     },
     {
       "url": "https://alaskaseagrant.org/feed/",
@@ -543,53 +602,53 @@
   ],
   "feed_state": {
     "https://www.ktoo.org/feed/": {
-      "etag": "\"c3d8add1336e34d14ee6867566187c0b\"",
-      "last_modified": "Sat, 19 Dec 2026 01:59:43 GMT",
+      "ok_at": "2026-12-22T01:34:41Z",
       "failures": 0,
-      "ok_at": "2026-12-21T16:59:27Z",
-      "sha256": "330663c5efc0f8b19436a2fa611ebb35e23e9a45cdcc4331092ec004606a34cd",
-      "parser_version": 2
+      "parser_version": 2,
+      "sha256": "2b19f0b833a38f3bdc64b8094932c05352c20f841936560988254e4bec7c46c6",
+      "etag": "\"b42d0aa7b53bf68aad5add1c3434027c\"",
+      "last_modified": "Tue, 22 Dec 2026 00:41:06 GMT"
     },
     "https://www.ktoo.org/feed/?paged=2": {
-      "etag": "\"c3d8add1336e34d14ee6867566187c0b\"",
-      "last_modified": "Sat, 19 Dec 2026 01:59:43 GMT",
+      "ok_at": "2026-12-22T01:34:41Z",
       "failures": 0,
-      "ok_at": "2026-12-21T16:59:27Z",
-      "sha256": "e498730060186e96740f0a53ac40bb1c53804d07d058850056a4a45444aa03a2",
-      "parser_version": 2
+      "parser_version": 2,
+      "sha256": "170b15c7672fc8645e706d753287d6e941731e9ec9742c4c443f3931df9f994d",
+      "etag": "\"b42d0aa7b53bf68aad5add1c3434027c\"",
+      "last_modified": "Tue, 22 Dec 2026 00:41:06 GMT"
     },
     "https://www.ktoo.org/feed/?paged=3": {
-      "etag": "\"c3d8add1336e34d14ee6867566187c0b\"",
-      "last_modified": "Sat, 19 Dec 2026 01:59:43 GMT",
+      "ok_at": "2026-12-22T01:34:41Z",
       "failures": 0,
-      "ok_at": "2026-12-21T16:59:27Z",
-      "sha256": "40ea0b4f7000735956f1f647782f7417029769cd2493aa7656fbe00d282210db",
-      "parser_version": 2
+      "parser_version": 2,
+      "sha256": "ef73222380285d03632b4eb113bac430564f5e6b10ef138a52ca33d77fe65ea4",
+      "etag": "\"b42d0aa7b53bf68aad5add1c3434027c\"",
+      "last_modified": "Tue, 22 Dec 2026 00:41:06 GMT"
     },
     "https://www.akbizmag.com/feed/": {
-      "ok_at": "2026-12-21T16:59:27Z",
+      "ok_at": "2026-12-22T01:34:41Z",
       "failures": 0,
       "parser_version": 2,
       "sha256": "efc0ae0982c490f8c63685a8657d40eb5c30fe57e69e6c303b40a4da1adec446",
-      "etag": "W/\"2713b9e32c69f9f6cb8949798f41381a\"",
-      "last_modified": "Mon, 21 Dec 2026 15:30:37 GMT"
+      "etag": "W/\"98b19625cce5870dd55cd8e4641a0ca2\"",
+      "last_modified": "Mon, 21 Dec 2026 17:28:02 GMT"
     },
     "https://www.akbizmag.com/feed/?paged=2": {
-      "ok_at": "2026-12-21T16:59:27Z",
+      "ok_at": "2026-12-22T01:34:41Z",
       "failures": 0,
       "parser_version": 2,
       "sha256": "211e2994e810c86f7feea161d188553281f6a512a9cf854a2ba8dd38654435d7",
-      "etag": "W/\"2713b9e32c69f9f6cb8949798f41381a\"",
-      "last_modified": "Mon, 21 Dec 2026 15:30:37 GMT"
+      "etag": "W/\"98b19625cce5870dd55cd8e4641a0ca2\"",
+      "last_modified": "Mon, 21 Dec 2026 17:28:02 GMT"
     },
     "https://alaska-native-news.com/feed/": {
-      "ok_at": "2026-12-21T16:59:27Z",
+      "ok_at": "2026-12-22T01:34:41Z",
       "failures": 0,
       "parser_version": 2,
       "sha256": "c3a590dc376e4eecf075c8808b684fd3d39cbf5ecbdbb833eb9d3f087ee85072"
     },
     "https://alaska-native-news.com/category/science/feed/": {
-      "ok_at": "2026-12-21T16:59:27Z",
+      "ok_at": "2026-12-22T01:34:41Z",
       "failures": 0,
       "parser_version": 2,
       "sha256": "f5108b86ee88f6c02b0d65a9b7838cc6eb30dacfc99a8a81227c3bcda64aec9f"
@@ -603,61 +662,61 @@
       "parser_version": 2
     },
     "https://www.sciencedaily.com/rss/top/technology.xml": {
-      "ok_at": "2026-12-21T16:59:27Z",
+      "last_modified": "Mon, 21 Dec 2026 13:12:58 GMT",
       "failures": 0,
-      "parser_version": 2,
+      "ok_at": "2026-12-22T01:34:41Z",
       "sha256": "6aaf949de6995dfadb8e32edddcea6ad17bc833c0a757e41e151259a8760e987",
-      "last_modified": "Mon, 21 Dec 2026 13:12:58 GMT"
-    },
-    "https://www.uaf.edu/news/": {
-      "ok_at": "2026-12-21T16:59:27Z",
-      "failures": 0,
-      "parser_version": 3,
-      "sha256": "848fbfe517a324b283a62b2df7e76a69010d2b4385e31f5d8646adb9ae36bde9"
-    },
-    "https://www.ktoo.org/author/kucb/feed/": {
-      "etag": "\"c3d8add1336e34d14ee6867566187c0b\"",
-      "last_modified": "Sat, 19 Dec 2026 01:59:43 GMT",
-      "failures": 0,
-      "ok_at": "2026-12-21T16:59:27Z",
-      "sha256": "ae2db82766374ac200d6020f7e1bca0481f29dda2283e9f7b40df510b5d7d06f",
       "parser_version": 2
     },
-    "https://www.juneauempire.com/feed/": {
-      "ok_at": "2026-12-21T16:59:27Z",
+    "https://www.uaf.edu/news/": {
+      "ok_at": "2026-12-22T01:34:41Z",
+      "failures": 0,
+      "parser_version": 3,
+      "sha256": "1e331053a224cce6e931e3f5ef7f0381e372f4163f6050348ae4e8d653dfac21"
+    },
+    "https://www.ktoo.org/author/kucb/feed/": {
+      "ok_at": "2026-12-22T01:34:41Z",
       "failures": 0,
       "parser_version": 2,
-      "sha256": "5fad18c240108fad3e567cf534a35789a3b24d1dfaa629e909dd826631e5b2ac",
-      "etag": "\"ee2d66428b841e4885fa31f031843bae\"",
-      "last_modified": "Mon, 21 Dec 2026 16:33:30 GMT"
+      "sha256": "ae2db82766374ac200d6020f7e1bca0481f29dda2283e9f7b40df510b5d7d06f",
+      "etag": "\"b42d0aa7b53bf68aad5add1c3434027c\"",
+      "last_modified": "Tue, 22 Dec 2026 00:41:06 GMT"
+    },
+    "https://www.juneauempire.com/feed/": {
+      "ok_at": "2026-12-22T01:34:41Z",
+      "failures": 0,
+      "parser_version": 2,
+      "sha256": "05ce33b1720c94339fccf38df8a2dcb450689e932db2003d9e6c35e1f1656915",
+      "etag": "\"4059228233893f4aa0f8051fc238c5b7\"",
+      "last_modified": "Mon, 21 Dec 2026 17:58:16 GMT"
     },
     "https://www.homernews.com/feed/": {
       "etag": "\"f5ce6a068b3f75b905d4f00bbdf9e80a\"",
       "last_modified": "Sun, 20 Dec 2026 19:30:02 GMT",
       "failures": 0,
-      "ok_at": "2026-12-21T16:59:27Z",
+      "ok_at": "2026-12-22T01:34:41Z",
       "sha256": "7dc73433eef5becb29d1fc4b9727883e57af51de0b75ce5f50a9761fe9035ca8",
       "parser_version": 2
     },
     "https://thecordovatimes.com/feed/": {
-      "etag": "\"908e905b7f863e9a7cbba79bf9379bca\"",
-      "last_modified": "Thu, 17 Dec 2026 01:51:55 GMT",
-      "failures": 0,
-      "ok_at": "2026-12-21T16:59:27Z",
-      "sha256": "f8e3f600743ea22e6f73fb2123ee465df39f8ff497d3d51bbfbb19e93487a454",
-      "parser_version": 2
-    },
-    "https://www.nomenugget.net/rss.xml": {
-      "ok_at": "2026-12-21T16:59:27Z",
+      "ok_at": "2026-12-22T01:34:41Z",
       "failures": 0,
       "parser_version": 2,
-      "sha256": "b4865dec78511a1ef162204ae46f432363e94739a206afa255a4d4f534dd46f2"
+      "sha256": "f8e3f600743ea22e6f73fb2123ee465df39f8ff497d3d51bbfbb19e93487a454",
+      "etag": "\"3922be5bde1ea6c6cbcaf1f64328005c\"",
+      "last_modified": "Mon, 21 Dec 2026 18:22:32 GMT"
+    },
+    "https://www.nomenugget.net/rss.xml": {
+      "ok_at": "2026-12-22T01:34:41Z",
+      "failures": 0,
+      "parser_version": 2,
+      "sha256": "0e34753253d24d57fe7457798d3d760c69c5a27bb2fb2783ebb99ab61ca44f9c"
     },
     "https://alaskaseagrant.org/feed/": {
       "etag": "\"7f32a1380477e33caba0dc570c66f308\"",
       "last_modified": "Fri, 18 Dec 2026 20:48:22 GMT",
       "failures": 0,
-      "ok_at": "2026-12-21T16:59:27Z",
+      "ok_at": "2026-12-22T01:34:41Z",
       "sha256": "c258df2347c670e597504bf1ee0712dad414f03f2992d5f4aa044b1624b2fb31",
       "parser_version": 2
     }
