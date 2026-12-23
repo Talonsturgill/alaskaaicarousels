@@ -54,8 +54,8 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url || steps.deployment_retry.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/configure-pages@v5
+      - uses: actions/checkout@v7
+      - uses: actions/configure-pages@v6
         with:
           enablement: true
       # THE SEARCH GATE (SEO audit, 2026-12-06, "We have to be on the first
@@ -67,7 +67,7 @@ jobs:
       # so the live site keeps its last good build. Standard library only.
       - name: Search checks
         run: python3 scripts/seo_check.py docs
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: docs
       # 2026-08-06. This step failed four times in one afternoon, with TWO different
@@ -110,14 +110,14 @@ jobs:
           curl -fsSL --max-time 30 https://alaskaaihq.com/sitemap.xml \
             -o "$RUNNER_TEMP/live-sitemap.xml" || rm -f "$RUNNER_TEMP/live-sitemap.xml"
 
-      - uses: actions/deploy-pages@v4
+      - uses: actions/deploy-pages@v5
         id: deployment
         continue-on-error: true
 
       - name: Wait out a token-service blip before retrying
         if: steps.deployment.outcome == 'failure'
         run: sleep 90
-      - uses: actions/deploy-pages@v4
+      - uses: actions/deploy-pages@v5
         id: deployment_retry
         if: steps.deployment.outcome == 'failure'
         continue-on-error: true
@@ -125,7 +125,7 @@ jobs:
       - name: Wait longer, then make the last attempt the one that decides the job
         if: steps.deployment.outcome == 'failure' && steps.deployment_retry.outcome == 'failure'
         run: sleep 240
-      - uses: actions/deploy-pages@v4
+      - uses: actions/deploy-pages@v5
         id: deployment_final
         if: steps.deployment.outcome == 'failure' && steps.deployment_retry.outcome == 'failure'
 
