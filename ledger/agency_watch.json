@@ -1,15 +1,15 @@
 {
- "generated": "2026-12-23T15:05:49Z",
+ "generated": "2026-12-23T20:05:30Z",
  "for_date": "2026-12-23",
  "sources": {
   "opn_rss": {
    "ok": true,
    "items": 100,
-   "newest_id": 226316
+   "newest_id": 226320
   },
   "opn_view": {
-   "fetched": 0,
-   "attachments": 0,
+   "fetched": 3,
+   "attachments": 1,
    "blocked": false,
    "attachments_blocked": false
   },
@@ -23,6 +23,28 @@
  },
  "failed": [],
  "notices": [
+  {
+   "id": 226319,
+   "url": "http://notice.alaska.gov/226319",
+   "title": "Request for Information - Torts and Employment Claims Outside Counsel",
+   "department": "Law",
+   "category": "Procurement",
+   "subcategory": "Professional Services",
+   "project": "",
+   "published": "2026-12-23",
+   "archive": "2027-01-13",
+   "attachments": [
+    165953
+   ],
+   "tier": "strong",
+   "terms": [
+    "AI",
+    "generative AI"
+   ],
+   "found_in": "attachment 165953",
+   "excerpt": "...y and format. 4. Describe your use of technology, including e-discovery tools, matter management systems, and generative AI, and how you protect client confidentiality and privilege. 5. Describe your approach to alternat...",
+   "first_seen": "2026-12-23"
+  },
   {
    "id": 226297,
    "url": "http://notice.alaska.gov/226297",
@@ -65,6 +87,10 @@
   }
  ],
  "checked_ids": [
+  226320,
+  226319,
+  226318,
+  226317,
   226316,
   226315,
   226314,
@@ -721,6 +747,19 @@
  "candidates": [
   {
    "type": "notice",
+   "id": 226319,
+   "tier": "strong",
+   "title": "Request for Information - Torts and Employment Claims Outside Counsel",
+   "department": "Law",
+   "url": "http://notice.alaska.gov/226319",
+   "terms": [
+    "AI",
+    "generative AI"
+   ],
+   "first_seen": "2026-12-23"
+  },
+  {
+   "type": "notice",
    "id": 226297,
    "tier": "strong",
    "title": "ITB 2027-1000-0189 \u2013 McGrath Exclusive-Use Helicopter Services",
@@ -733,10 +772,10 @@
   }
  ],
  "counted": {
-  "notices": 2,
+  "notices": 3,
   "payments": 18,
-  "candidates": 1,
-  "strong_candidates": 1,
+  "candidates": 2,
+  "strong_candidates": 2,
   "unread_notices": 0
  }
 }
