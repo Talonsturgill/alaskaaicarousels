@@ -3,12 +3,12 @@
  "version": 1,
  "edition": "2026-12-23",
  "lane": "deck",
- "round": "plan",
+ "round": "animatic",
  "attempt": 3,
  "debate_round": 0,
  "cut_round": 0,
  "suspicious": false,
- "plan_sha": null,
+ "plan_sha": "e6028c989fb3c3176ddd3aa3c33dcc69007b98ebb69c38e0cc0da037fce8dae9",
  "voice_sha": "dd09cef5b51fc744b84b648abd1f3a1dccdbaa8e70206726a18f54b0d4bf5287",
  "plan_verdict": null,
  "final": {},
@@ -140,6 +140,13 @@
    "notes": [
     "locked over budget: A11: the takes read at 153 words a minute; the voice locks only at 160 to 185. Voice the lines again (reel_voice asks for about 170), never time-stretch"
    ]
+  },
+  {
+   "at": "2026-12-24T09:33:52Z",
+   "round": "animatic",
+   "event": "plan validated",
+   "plan_sha": "e6028c989fb3c3176ddd3aa3c33dcc69007b98ebb69c38e0cc0da037fce8dae9",
+   "scored_notes": 0
   }
  ],
  "review_round": 0,

@@ -3,24 +3,24 @@
  "edition": "2026-12-23",
  "fps": 30,
  "proposition": "NOAA's new Gulf of Alaska seabed AI is about 12 percent off overall, about 94 percent precise on sand and mud and about 78 percent on bedrock, so its maps should print that error where people will use them.",
- "payoff_frame": "The gold 30 meter cell sitting on the boundary where the sand edge holds and the bedrock edge breaks, with SAND AND MUD 94 and BEDROCK 78 tagged on either side (slide 03's split, drawn to scale).",
- "hook_question": "Where on the Gulf floor does that 12 percent error actually sit?",
- "hook_answered_at_s": 27.918,
+ "payoff_frame": "The gold cell, finer than 30 m, sitting on the boundary where the sand edge holds and the bedrock edge breaks, SAND AND MUD, ABOUT 94% PRECISE on its sand edge and BEDROCK, ABOUT 78% PRECISE on its rock edge, a thin haze on the sand and a heavier one on the rock, NOAA FISHERIES, AGARWAL ET AL. beneath (slide 03's split, drawn to scale, framed exactly as frame 0).",
+ "hook_question": "Where on the Gulf floor does that 12 percent error sit?",
+ "hook_answered_at_s": 28.27,
  "voice": {
-  "sha256": "72e21304382cc3d78ca52d27e3a3f41d935a5cf97ede48b40db5980ad3a9c09f",
+  "sha256": "dd09cef5b51fc744b84b648abd1f3a1dccdbaa8e70206726a18f54b0d4bf5287",
   "timing": "out/2026-12-23/room/voice_timing.json",
   "lead_s": 0.15,
   "gap_s": 0.3
  },
  "stake": {
   "words": "12 percent error",
-  "on_screen_s": 0.616,
+  "on_screen_s": 0.0,
   "shot_id": "s1-a"
  },
  "protagonist": {
   "cast_id": "deckhand",
   "named_in_line": "l2",
-  "objective": "Set gear on the right bottom inside one 30 meter cell.",
+  "objective": "Set gear on the right bottom inside one cell.",
   "obstacle": "A map that gives sand and rock one error number between them."
  },
  "cast": [
@@ -33,13 +33,13 @@
  ],
  "key_idea_metaphors": {
   "candidates": [
-   "One 30 meter cell split down the sand and rock boundary, each edge printing its own number (the deck's slide 03 split, the payoff frame).",
-   "A rust error haze laid evenly over the floor that lifts off the sand and pools in the bedrock ridge.",
-   "Two stacks of 100 called tiles checked by a ping, 6 flipping on the sand stack and 22 on the rock stack."
+   "One cell split down the sand and rock boundary, each edge printing its own figure (the deck's slide 03 split, the payoff frame and now frame 0 too).",
+   "A rust error haze over the floor, thin on the sand and thick on the rock from the first frame, deepening on the rock and never clearing off the sand.",
+   "Two matched grids of 100 calls checked by a ping, about 6 cells hatched WRONG CALL on the sand grid and about 22 on the rock grid, with no class flip."
   ],
-  "pick": "All three are used in sequence, each on its own line, because each does a different job. The haze carries the overall 12 percent (l1, l4, l5) and shows the average hiding the error. The flipping tiles make precision physical (l4, l5) without printing any figure the voice doesn't say. The split cell is the payoff because it's the one image a fisher or a manager would actually read off a map, and it's the deck's own art, so the Reel and the carousel land on the same frame."
+  "pick": "All three run in sequence because each does a different job. The haze opens the question at frame 0 and answers it in line 5 as more and less, never all and none (fact flag f2). The hatched grids make precision countable without a confusion matrix no source gives (fact flag f4). The split cell is the payoff because it is the one image a fisher or a manager would read off a map, it is the deck's own art, and it is also frame 0, so the loop is made by the picture."
  },
- "notes": "Kit bindings for the render phase. Scene gulf is a custom component V141GulfRelief: the real npacific and ak-kodiak DEM in plan view, lit by the az 315 key inside the ping pool, coast and the GULF OF ALASKA label placed with akProject from assets/geo/ak-gazetteer.json and declared for geo_check. No substrate fill is ever laid on the real map, only ice neatlines, the rust error haze and the gold cell mark. Scenes plotter, grid and bank are procedural seabed drawn to scale (custom V141Plotter, V141CellGrid, V141Bank) with kit.tag ILLUSTRATION, TO SCALE, hidden on the real-map shots s1-a to s1-c and the descent's first half in s2-c. Scene wheelhouse is a custom V141Wheelhouse: console, a dark window over water, the plotter screen, and the kit's deckhand rig standing at it (marine work, inside the card). Gold #FFC72C only on the 30 m cell and its point and ring. The 6 and 22 flipping tiles are counted visually and never printed. No scale bar figures (no number on screen the voice doesn't say). Adjacent pairs: s1-a/s1-b the number then the maker; s1-c/s2-a the whole Gulf then the one person who uses it; s2-b/s2-c the plotter's map then how fine it really is; s3-a/s3-b agreement tile by tile then the same steady wash over sand and rock alike; s3-b/s4-a steady then peeled (contrast, the turn); s4-c/s5-a 94 against 78 across one boundary (contrast); s5-b/s5-c the haze leaving the sand then where it lands (cause); s5-c/s6-a error on the rock then the person standing over that rock; s6-a/s6-b the plotter's cell then the same cell on the floor (scale); s6-b/s6-c one edge then both. Music: video_kit.py music --voice writes the track, beat grid and downbeats and snaps the cuts; edits_on_downbeats stays false until snap proves it.",
+ "notes": "Kit bindings for the producer, reusing what is built. V141Bank draws frame 0 (s1-a), the reverse (s4-a), the answer wide (s5-c) and the payoff (s6-b, s6-c). s1-a and s6-c are one framing: the gold cell about 420 px, the same screen position, the bottom 40 percent lit by the shelf. The haze is drawn on matched grids, a light haze on about 6 in 100 sand cells and a heavier one on about 22 in 100 rock cells from frame 0, and only the rock haze deepens, in s5-c. V141GulfRelief draws s1-b and s1-c on the real DEM, GULF OF ALASKA from akProject and the gazetteer, no substrate fill and no haze on the real map. V141Wheelhouse and V141Plotter draw s2-a, s2-b and s6-a, the plotter a generic plan view chart with no NOAA layer, in plan view on both sides of the s2-a cut. V141CellGrid draws s2-c to s3-c, s4-b to s5-b, with wrong calls hatched in place and no class flip, no blue stripe and no cyan bar. Text: every tag at y 260 or lower at 48 px or more, every box inside x 120 to 900 and y 260 to 1240, each label fully typed at its at_s and held while visible, no type-on across a cut, NOAA FISHERIES inside its box with padding. ILLUSTRATION on both wheelhouse shots and the plotter, ILLUSTRATION, TO SCALE on the bank and the grid, nothing on the real map. Gold #FFC72C only on the cell. Every sfx at gain_db -26 so the voice sits 21 to 26 dB over music and effects. Length 38.8 s is the voice end 37.46 s plus a 1.34 s payoff tail, which covers deck_reel's 1.3 s mixer tail and stays inside L1's 2.0 s. Kept from the counter to note s1: the deckhand stays at line 2's 'you get'. Moving him into line 1 would cast him before the voice names his role (C2, hard), so NOAA FISHERIES names the maker by 2.5 s and the frame-0 haze carries the stake. Adjacent pairs: s1-a/s1-b one cell, then the whole map the figure covers (scale). s1-c/s2-a the whole Gulf, then the one person who uses it. s2-b/s2-c how the map is read, then how fine it is. s3-a/s3-c the years lock, then they were never on the same line (cause). s3-c/s4-a steady across years, then uneven across ground (contrast, the turn). s4-c/s5-a 6 against 22 hatched on matched grids (contrast). s5-b/s5-c wrong calls give off the haze, then where it weighs (cause). s5-c/s6-a heavier on the rock, then the hand that has to choose an edge. s6-a/s6-b the plotter's cell, then the same cell on the floor (scale). s6-b/s6-c one edge, then both. Music: video_kit.py music --voice re-fits the track, beat grid and downbeats to this voice. edits_on_downbeats stays false until snap proves it.",
  "beats": [
   {
    "beat_id": "b1",
@@ -61,41 +61,51 @@
       {
        "shot_id": "s1-a",
        "start_s": 0.0,
-       "duration_s": 2.13,
-       "purpose": "Hook. Puts the error figure on the whole Gulf floor at once, so the stake has a size and a place before a word of context.",
-       "framing": "wide",
-       "scene": "gulf",
-       "what_the_viewer_sees": "Frame 0 is already the whole Gulf of Alaska floor in plan view, shelf and trench lit in one raking pool, a gold point inside a small gold ring on the Kodiak shelf, and an ice sonar ping ring already expanding out of it. On '12' a rust error haze spreads across the entire shelf and the tag ABOUT 12% ERROR locks beside it.",
-       "what_it_adds_beyond_the_words": "How much seabed the figure covers, shelf to trench, and the single spot the film will come back to.",
+       "duration_s": 2.08,
+       "purpose": "Hook. Frame 0 is the payoff's own close on one gold cell with the error figure already on it, and the haze over it lies thin on the sand and thick on the rock, so the eye asks where the error sits before a word explains.",
+       "framing": "close",
+       "scene": "bank",
+       "what_the_viewer_sees": "Frame 0 is a close on one gold cell, about 420 px, on the line where pale rippled sand meets dark fractured bedrock, the bottom 40 percent of the frame lit by the shelf. A rust error haze already lies over it, thin on the sand flats and thick on the ridge. ABOUT 12% ERROR is fully set at 96 px with WHOLE MAP beneath it at 48 px, and an ice sonar ping ring is already expanding out of the cell. On '12' the ring sweeps across the haze and its grains catch the light, sparse on the sand and dense on the rock. Tag ILLUSTRATION, TO SCALE at y 260.",
+       "what_it_adds_beyond_the_words": "Where the error might sit: the haze is uneven across one cell's sand and rock halves from the first frame, so the question is in the picture before line 4 answers it.",
        "action": {
-        "who": "rust error haze",
-        "verb": "spreads across the shelf and locks",
+        "who": "ice sonar ping ring",
+        "verb": "sweeps across the haze and lights its grains",
         "peak_s": 0.616,
         "peak_word": "12"
        },
        "characters": [],
        "props_and_labels": [
         {
+         "id": "lbl-error",
+         "carries_words": "About 12 percent error",
+         "text_on_screen": "ABOUT 12% ERROR, WHOLE MAP",
+         "at_s": 0.0
+        },
+        {
+         "id": "error-haze",
+         "carries_words": "12 percent error"
+        },
+        {
          "id": "gold-cell",
-         "carries_words": "the Gulf of Alaska floor"
+         "carries_words": "new AI map"
         },
         {
          "id": "sonar-ping",
          "carries_words": "map of the Gulf of Alaska floor"
         },
         {
-         "id": "lbl-error",
-         "carries_words": "12 percent error",
-         "text_on_screen": "ABOUT 12% ERROR"
+         "id": "tag-illustration",
+         "carries_words": "Gulf of Alaska floor",
+         "text_on_screen": "ILLUSTRATION, TO SCALE"
         }
        ],
        "camera": {
-        "angle": "overhead",
-        "move": "slow push in",
-        "motivated_by": "Toward the gold point the ping comes from, the place the error will be read.",
+        "angle": "close",
+        "move": "slow push in toward the cell",
+        "motivated_by": "Toward the cell the ping comes from, the spot the film comes back to.",
         "easing": "cubic-bezier(0.2, 0, 0, 1)"
        },
-       "carry_into_next_cut": "Held anchor: the gold point keeps its screen position into the push down to the shelf.",
+       "carry_into_next_cut": "Held anchor: the gold cell keeps its screen position and becomes the gold point on the Kodiak shelf as the cut opens out to the Gulf, and the ping's tail rings over the cut.",
        "transition": "match cut",
        "sound": [
         {
@@ -110,13 +120,13 @@
       },
       {
        "shot_id": "s1-b",
-       "start_s": 2.13,
-       "duration_s": 2.212,
-       "purpose": "Names who made the map and shows the AI building it as a lattice of cells along a survey track.",
+       "start_s": 2.08,
+       "duration_s": 2.262,
+       "purpose": "Names who made the map and opens the one cell out to the whole Gulf, so WHOLE MAP has its size.",
        "framing": "medium",
        "scene": "gulf",
-       "what_the_viewer_sees": "Closer on the Kodiak shelf. The map's title block inks NOAA FISHERIES in the corner, then on 'AI' an ice lattice of tiny cells races out along a survey track line across the shelf.",
-       "what_it_adds_beyond_the_words": "The model's output is a lattice of small cells laid along a survey track, cell by cell.",
+       "what_the_viewer_sees": "Match cut on the gold mark: the cell is now a gold point on the Kodiak shelf in the real Gulf of Alaska relief, plan view, ABOUT 12% ERROR, WHOLE MAP still set above it. NOAA FISHERIES is fully typed inside a padded title box in the lower corner by 'Fisheries', then on 'AI' an ice lattice of tiny cells races out along a survey track across the shelf.",
+       "what_it_adds_beyond_the_words": "The jump from one cell to the whole shelf the figure covers, and the model's output laid down cell by cell along a survey track.",
        "action": {
         "who": "ice cell lattice",
         "verb": "races out along the survey track",
@@ -132,6 +142,11 @@
          "at_s": 2.479
         },
         {
+         "id": "lbl-error",
+         "carries_words": "12 percent error",
+         "text_on_screen": "ABOUT 12% ERROR, WHOLE MAP"
+        },
+        {
          "id": "cell-lattice",
          "carries_words": "new AI map"
         },
@@ -143,9 +158,10 @@
        "camera": {
         "angle": "medium",
         "move": "truck along the track",
-        "motivated_by": "Following the lattice as the AI lays it down."
+        "motivated_by": "Following the lattice as the AI lays it down.",
+        "easing": "cubic-bezier(0.2, 0, 0, 1)"
        },
-       "carry_into_next_cut": "Continued motion: the lattice is still spreading as the camera tilts up off it.",
+       "carry_into_next_cut": "Continued motion: the lattice is still racing along the track as the camera tilts down off plan view.",
        "transition": "cut on action",
        "sound": [],
        "caption_chunk": "NOAA Fisheries' new AI map of the"
@@ -154,14 +170,14 @@
        "shot_id": "s1-c",
        "start_s": 4.342,
        "duration_s": 1.698,
-       "purpose": "Shows the map's reach and that it describes the floor itself, its relief, not a flat chart.",
+       "purpose": "Shows the map follows the real floor's relief and sets the gold point on the shelf break, the edge the film will open up.",
        "framing": "wide",
        "scene": "gulf",
-       "what_the_viewer_sees": "The camera tilts from plan view to a low oblique. GULF OF ALASKA inks over the water on 'Alaska', and on 'floor' the lattice drapes down over the shelf break and trench wall in relief.",
-       "what_it_adds_beyond_the_words": "Relief: the lattice drapes over shelf breaks and the trench wall, so the map follows terrain.",
+       "what_the_viewer_sees": "The camera tilts from plan view to a low oblique over the real relief. GULF OF ALASKA is fully typed over the water by 'Alaska', placed from the gazetteer. On 'floor' the lattice drapes down over the shelf break and the trench wall, and the gold point rides down with it onto the break.",
+       "what_it_adds_beyond_the_words": "Relief and where the cell rests: the lattice follows terrain and the gold point settles on the shelf break, not the flat shelf.",
        "action": {
-        "who": "cell lattice",
-        "verb": "drapes over the shelf break",
+        "who": "cell lattice and gold point",
+        "verb": "drape down onto the shelf break",
         "peak_s": 5.507,
         "peak_word": "floor"
        },
@@ -176,12 +192,17 @@
         {
          "id": "cell-lattice",
          "carries_words": "floor"
+        },
+        {
+         "id": "gold-cell",
+         "carries_words": "floor"
         }
        ],
        "camera": {
         "angle": "wide",
-        "move": "tilt down to oblique",
-        "motivated_by": "Revealing the floor's relief the voice names."
+        "move": "tilt from plan view to low oblique",
+        "motivated_by": "Revealing the relief of the floor the voice names.",
+        "easing": "cubic-bezier(0.2, 0, 0, 1)"
        },
        "carry_into_next_cut": "Sound bridge: the wheelhouse engine hum pre-laps under the map, and the lattice's ice lines match the plotter's ice grid.",
        "transition": "hard cut",
@@ -213,7 +234,8 @@
      "accent_word_s": 10.532,
      "claim_ids": [
       "C09",
-      "C06"
+      "C06",
+      "C07"
      ],
      "shots": [
       {
@@ -223,8 +245,8 @@
        "purpose": "Puts the 'you' on screen, the person at sea who gets the map, so the trade has someone on the receiving end.",
        "framing": "medium",
        "scene": "wheelhouse",
-       "what_the_viewer_sees": "A deckhand at a night wheelhouse console, already reaching for the dark plotter. On 'get' the deckhand taps it and the screen blooms with a habitat map.",
-       "what_it_adds_beyond_the_words": "Who receives it: a deckhand at sea, on a plotter in a wheelhouse at night.",
+       "what_the_viewer_sees": "A deckhand at a night wheelhouse console, already reaching for the dark plotter. On 'get' the deckhand taps it and the screen blooms with a generic plan view habitat chart, no NOAA layer. Tag ILLUSTRATION at y 260.",
+       "what_it_adds_beyond_the_words": "Who receives it and where: a deckhand at sea, reading a plotter in a wheelhouse at night.",
        "action": {
         "who": "deckhand",
         "verb": "taps the plotter awake",
@@ -255,14 +277,20 @@
         {
          "id": "plotter",
          "carries_words": "habitat maps"
+        },
+        {
+         "id": "tag-illustration",
+         "carries_words": "habitat maps",
+         "text_on_screen": "ILLUSTRATION"
         }
        ],
        "camera": {
         "angle": "medium",
         "move": "push in",
-        "motivated_by": "Toward the screen the deckhand wakes, where the map arrives."
+        "motivated_by": "Toward the screen the deckhand wakes, where the map arrives.",
+        "easing": "cubic-bezier(0.2, 0, 0, 1)"
        },
-       "carry_into_next_cut": "Eyeline: the deckhand looks down at the screen and the next shot is that screen from the deckhand's eyes.",
+       "carry_into_next_cut": "Eyeline: the deckhand looks down at the screen and the next shot is that screen from the deckhand's eyes, still in plan view.",
        "transition": "cut on action",
        "sound": [],
        "caption_chunk": "In return you get habitat maps drawn"
@@ -270,27 +298,38 @@
       {
        "shot_id": "s2-b",
        "start_s": 8.535,
-       "duration_s": 0.999,
-       "purpose": "Shows how the map is drawn, a sonar fan reading the bottom from the hull.",
+       "duration_s": 0.825,
+       "purpose": "Shows how the map is read: sound sent straight down from the hull, one ping at a time along the track.",
        "framing": "insert",
        "scene": "plotter",
-       "what_the_viewer_sees": "The plotter screen from the deckhand's eyes. A sonar fan sweeps down from the hull icon on 'sonar' and the seabed fills in sand, mud and rock behind it.",
-       "what_it_adds_beyond_the_words": "The fan sweeps beneath the hull icon and the bottom fills in behind it, in three earth colours.",
+       "what_the_viewer_sees": "The plotter from the deckhand's eyes, still in plan view. On 'sonar' a single ping pulses straight down under the hull icon, drawn as one ring at the hull with no fan, and a narrow strip of bottom cells fills in along the track behind it. FIVE FREQUENCIES sits beside the hull from the cut. Tag ILLUSTRATION.",
+       "what_it_adds_beyond_the_words": "The survey reads the bottom straight under the boat at five frequencies and fills the chart a strip at a time along the track.",
        "action": {
-        "who": "sonar fan",
-        "verb": "sweeps under the hull and fills the bottom",
+        "who": "single sonar ping",
+        "verb": "pulses down under the hull and fills a strip of cells",
         "peak_s": 8.785,
         "peak_word": "sonar"
        },
        "characters": [],
        "props_and_labels": [
         {
-         "id": "sonar-fan",
+         "id": "sonar-ping",
          "carries_words": "sonar"
+        },
+        {
+         "id": "lbl-freq",
+         "carries_words": "sonar",
+         "text_on_screen": "FIVE FREQUENCIES",
+         "at_s": 8.535
         },
         {
          "id": "plotter",
          "carries_words": "maps drawn from sonar"
+        },
+        {
+         "id": "tag-illustration",
+         "carries_words": "drawn from sonar",
+         "text_on_screen": "ILLUSTRATION"
         }
        ],
        "camera": {
@@ -298,28 +337,29 @@
         "move": "hold with breath",
         "motivated_by": "The deckhand's look at the screen."
        },
-       "carry_into_next_cut": "Match: the plotter's seabed becomes the real descent, the camera dives into the screen.",
+       "carry_into_next_cut": "Matched shape: the plotter's plan view chart becomes the top of the descent and the camera dives into the screen.",
        "transition": "match cut",
        "sound": [
         {
          "type": "sfx",
-         "what": "sonar sweep chirp",
+         "what": "single low sonar ping",
          "at_s": 8.785,
-         "why": "The voice names sonar as the source, so the instrument is heard as the fan moves.",
+         "why": "The voice names sonar as the source, so the one ping is heard as it pulses.",
          "gain_db": -26
         }
        ],
-       "caption_chunk": "from sonar in"
+       "caption_chunk": "from sonar in",
+       "removed_and_why": "The sonar fan is killed (fact flag f6). The sources describe acoustic surveys at five frequencies, not swath sonar, so one downward ping replaces the fan."
       },
       {
        "shot_id": "s2-c",
-       "start_s": 9.534,
-       "duration_s": 2.196,
-       "purpose": "Makes 'finer than 30 meters' a felt size by diving from the shelf to one cell.",
+       "start_s": 9.36,
+       "duration_s": 2.37,
+       "purpose": "Makes 'finer than 30 meters' a felt size by diving from the plotter's chart down to one cell.",
        "framing": "overhead",
        "scene": "grid",
-       "what_the_viewer_sees": "The camera dives straight down through nested ice neatline boxes, each about ten times closer, until a grid of seabed cells fills the frame and a gold square snaps around one cell on '30', tagged FINER THAN 30 M.",
-       "what_it_adds_beyond_the_words": "How small one cell is against the whole shelf, through several nested zoom steps.",
+       "what_the_viewer_sees": "The camera dives straight down through nested ice neatline boxes, each about ten times closer, settling by 'than' on a grid of seabed cells that fills the frame. On '30' a gold square snaps around one cell with ONE CELL above it, and by 'meters' an ice scale bar draws along the cell's edge labelled FINER THAN 30 M. Tag ILLUSTRATION, TO SCALE on the second half of the dive.",
+       "what_it_adds_beyond_the_words": "How small one cell is against the shelf, through several nested zoom steps, and that 30 m is a ceiling on its size, not its size.",
        "action": {
         "who": "gold cell outline",
         "verb": "snaps around one cell",
@@ -333,22 +373,34 @@
          "carries_words": "30 meters"
         },
         {
+         "id": "lbl-onecell",
+         "carries_words": "cells",
+         "text_on_screen": "ONE CELL",
+         "at_s": 10.532
+        },
+        {
          "id": "neatlines",
          "carries_words": "cells finer"
         },
         {
          "id": "lbl-30m",
          "carries_words": "finer than 30 meters",
-         "text_on_screen": "FINER THAN 30 M"
+         "text_on_screen": "FINER THAN 30 M",
+         "at_s": 11.031
+        },
+        {
+         "id": "tag-illustration",
+         "carries_words": "cells finer than 30 meters",
+         "text_on_screen": "ILLUSTRATION, TO SCALE"
         }
        ],
        "camera": {
         "angle": "overhead",
         "move": "crane down through the nested boxes",
         "motivated_by": "The descent reveals the cell the voice measures.",
-        "peak_s": 10.532
+        "easing": "cubic-bezier(0.2, 0, 0, 1)"
        },
-       "carry_into_next_cut": "Held anchor: the gold cell keeps its place as the grid around it changes.",
+       "carry_into_next_cut": "Held anchor: the gold cell keeps its place as the camera eases back and the second survey year's pass sweeps around it.",
        "transition": "match cut",
        "sound": [],
        "caption_chunk": "cells finer than 30 meters"
@@ -376,15 +428,15 @@
       {
        "shot_id": "s3-a",
        "start_s": 11.73,
-       "duration_s": 2.635,
-       "purpose": "Proof the map holds still. Two years' readings of the same 100 cells lock together, so 95 percent reads as tiles that match.",
+       "duration_s": 2.83,
+       "purpose": "Proof the map holds still. Two survey years read the same 100 cells and lock, so 95 percent reads as cells that match.",
        "framing": "overhead",
        "scene": "grid",
-       "what_the_viewer_sees": "The camera eases back to a ten by ten grid with the gold cell in it. A second survey year's grid, in a paler ice, lowers onto the first, and on '95' the tiles lock: 95 glow matched, 5 keep a thin rust outline. The tag 95% AGREE inks beside the grid.",
-       "what_it_adds_beyond_the_words": "Agreement checked tile by tile, with 5 of 100 tiles left unmatched and visible.",
+       "what_the_viewer_sees": "The camera eases back to a ten by ten grid with the gold cell in it. A first survey year's pass sweeps the grid on 'Different survey', a paler second year's pass sweeps the same cells on 'years', and on '95' the cells lock: 95 glow matched and 5 keep a thin rust outline. 95% AGREE ticks up beside the grid and settles on 'percent'.",
+       "what_it_adds_beyond_the_words": "Agreement checked cell by cell, with the 5 of 100 cells that don't match left visible.",
        "action": {
-        "who": "second year's grid",
-        "verb": "lowers and locks onto the first",
+        "who": "second year's pass",
+        "verb": "sweeps over the first and locks",
         "peak_s": 13.443,
         "peak_word": "95"
        },
@@ -405,15 +457,22 @@
         {
          "id": "lbl-95",
          "carries_words": "agree 95 percent",
-         "text_on_screen": "95% AGREE"
+         "text_on_screen": "95% AGREE",
+         "at_s": 13.904
+        },
+        {
+         "id": "tag-illustration",
+         "carries_words": "survey years",
+         "text_on_screen": "ILLUSTRATION, TO SCALE"
         }
        ],
        "camera": {
         "angle": "overhead",
         "move": "pull out",
-        "motivated_by": "Revealing the 100 cells the second year is laid over."
+        "motivated_by": "Revealing the 100 cells the second year is laid over.",
+        "easing": "cubic-bezier(0.2, 0, 0, 1)"
        },
-       "carry_into_next_cut": "Continued motion: the pull out keeps going into the wide.",
+       "carry_into_next_cut": "Continued motion: the second year's pass is still settling as the camera drops in close on the gold cell.",
        "transition": "cut on action",
        "sound": [
         {
@@ -427,40 +486,58 @@
        "caption_chunk": "Different survey years agree 95 percent"
       },
       {
-       "shot_id": "s3-b",
-       "start_s": 14.365,
-       "duration_s": 2.605,
-       "purpose": "Sets up the turn. The steady number washes evenly over sand and rock alike, so the viewer sees one figure covering two kinds of bottom.",
-       "framing": "wide",
-       "scene": "bank",
-       "what_the_viewer_sees": "Low oblique over the bank, half pale rippled sand, half dark bedrock ridge, the gold cell on the line between them. An even ice wash rolls across both halves and settles flat on 'locations'.",
-       "what_it_adds_beyond_the_words": "The bank under the grid is half sand, half bedrock, and the steady wash treats both halves the same.",
+       "shot_id": "s3-c",
+       "start_s": 14.56,
+       "duration_s": 2.41,
+       "purpose": "Shows what 'similar locations' means: the two years' survey tracks run close beside each other, not on top, and their calls still match.",
+       "framing": "close",
+       "scene": "grid",
+       "what_the_viewer_sees": "Close on the gold cell. The first year's track line runs through it, and on 'similar' the paler second year's track settles a few cells over, running alongside. The cells both tracks read keep their matched glow, and one of the 5 rust outlined cells sits at the edge of frame.",
+       "what_it_adds_beyond_the_words": "The two years never surveyed the exact same line, only nearby ground, and the cells still agree.",
        "action": {
-        "who": "ice agreement wash",
-        "verb": "rolls evenly over sand and rock",
-        "peak_s": 15.979,
-        "peak_word": "locations"
+        "who": "second year's track line",
+        "verb": "settles alongside the first",
+        "peak_s": 15.287,
+        "peak_word": "similar"
        },
        "characters": [],
        "props_and_labels": [
         {
-         "id": "agreement-wash",
-         "carries_words": "at similar locations"
+         "id": "track-year-a",
+         "carries_words": "Different survey years"
+        },
+        {
+         "id": "track-year-b",
+         "carries_words": "similar locations"
         },
         {
          "id": "gold-cell",
          "carries_words": "similar locations"
+        },
+        {
+         "id": "tag-illustration",
+         "carries_words": "similar locations",
+         "text_on_screen": "ILLUSTRATION, TO SCALE"
         }
        ],
        "camera": {
-        "angle": "wide",
-        "move": "crane down to oblique",
-        "motivated_by": "Revealing what the grid sits on, the sand and the rock."
+        "angle": "close",
+        "move": "push in toward the gold cell",
+        "motivated_by": "Toward the cell both tracks read.",
+        "easing": "cubic-bezier(0.2, 0, 0, 1)"
        },
-       "carry_into_next_cut": "Hard cut, topic turn on 'But'.",
+       "carry_into_next_cut": "Hard cut, topic turn on 'But', with the bank's low water bed pre-lapping the cut.",
        "transition": "hard cut, topic turn",
-       "sound": [],
-       "caption_chunk": "of the time at similar locations"
+       "sound": [
+        {
+         "type": "ambience",
+         "what": "low seabed water bed",
+         "at_s": 16.87,
+         "why": "J cut. The bank is heard a beat before the turn shows it."
+        }
+       ],
+       "caption_chunk": "of the time at similar locations",
+       "removed_and_why": "The old s3-b, the bank under an even teal wash, is killed (note c6). Line 3 is carried by the two passes locking and the tracks settling side by side."
       }
      ]
     }
@@ -468,112 +545,125 @@
   },
   {
    "beat_id": "b4",
-   "summary": "That steady overall number hides where the error lives, because the model's sand and mud calls are about 94 percent precise.",
+   "summary": "But the map's error isn't spread evenly, because its sand and mud calls are about 94 percent precise.",
    "link_to_next": "BUT",
    "lines": [
     {
      "line_id": "l4",
-     "text": "But that number hides the error because sand and mud calls are about 94 percent precise.",
+     "text": "But the map's error isn't spread evenly because sand and mud calls are about 94 percent precise.",
      "start_s": 16.97,
-     "end_s": 22.53,
-     "accent_word": "hides",
-     "accent_word_s": 17.897,
+     "end_s": 23.6,
+     "accent_word": "evenly",
+     "accent_word_s": 18.826,
      "claim_ids": [
-      "C03",
-      "C02"
+      "C02",
+      "C03"
      ],
      "shots": [
       {
        "shot_id": "s4-a",
        "start_s": 16.97,
-       "duration_s": 2.56,
-       "purpose": "The turn. The steady wash peels off and the error from the opening is underneath, lying unevenly.",
+       "duration_s": 2.79,
+       "purpose": "The turn. Seen from across the boundary, the haze the first frame showed is plainly thin on the sand and thick on the rock, so 'isn't spread evenly' answers something the eye already caught.",
        "framing": "medium",
        "scene": "bank",
-       "what_the_viewer_sees": "Closer on the bank. On 'hides' the even ice wash peels back like a lifted sheet, and the rust error haze from the first shot lies underneath, thin in places and thick in others.",
-       "what_it_adds_beyond_the_words": "Under the steady wash the rust haze lies uneven, thin in places and thick in others.",
+       "what_the_viewer_sees": "Low oblique from the rock side looking back across the boundary, the gold cell now in the upper left third. On 'evenly' an ice sonar ping sweeps across the bank and lights the haze grains it passes, a few over the rippled sand and a dense band over the bedrock ridge. Tag ILLUSTRATION, TO SCALE at y 260.",
+       "what_it_adds_beyond_the_words": "Which side carries more: sparse grains over the sand, a dense band over the ridge, read from a new angle across the line.",
        "action": {
-        "who": "ice agreement wash",
-        "verb": "peels back off the bank",
-        "peak_s": 17.897,
-        "peak_word": "hides"
+        "who": "ice sonar ping",
+        "verb": "sweeps the bank and lights the haze grains",
+        "peak_s": 18.826,
+        "peak_word": "evenly"
        },
        "characters": [],
        "props_and_labels": [
         {
-         "id": "agreement-wash",
-         "carries_words": "that number"
+         "id": "error-haze",
+         "carries_words": "the map's error"
         },
         {
-         "id": "error-haze",
-         "carries_words": "hides the error"
+         "id": "ping-sweep",
+         "carries_words": "isn't spread evenly"
+        },
+        {
+         "id": "gold-cell",
+         "carries_words": "map's error"
+        },
+        {
+         "id": "tag-illustration",
+         "carries_words": "map's error",
+         "text_on_screen": "ILLUSTRATION, TO SCALE"
         }
        ],
        "camera": {
-        "angle": "medium",
-        "move": "push in",
-        "motivated_by": "Toward what the peel reveals.",
-        "peak_s": 17.897
+        "angle": "reverse",
+        "move": "crane down to low oblique",
+        "motivated_by": "Crossing to the rock side to look back at where the haze lies.",
+        "easing": "cubic-bezier(0.2, 0, 0, 1)"
        },
-       "carry_into_next_cut": "Continued motion: the peel's edge sweeps toward the sand half and the cut follows it down.",
+       "carry_into_next_cut": "Continued motion: the ping's front runs onto the sand half and the cut follows it down into the cells, its ring carrying over the cut.",
        "transition": "cut on action",
-       "sound": [
-        {
-         "type": "sfx",
-         "what": "low peel whoosh",
-         "at_s": 17.897,
-         "why": "The turn. The steady number lifts to show the error it covered.",
-         "gain_db": -26
-        }
-       ],
-       "caption_chunk": "But that number hides the error because"
+       "sound": [],
+       "caption_chunk": "But the map's error isn't spread evenly",
+       "removed_and_why": "The agreement wash and its peel are killed (fact flag f1). The 95 percent measures consistency, not accuracy, so nothing on screen ties it to the error."
       },
       {
        "shot_id": "s4-b",
-       "start_s": 19.53,
-       "duration_s": 0.915,
-       "purpose": "Shows what a 'call' is, the model stamping a bottom type onto each tile.",
+       "start_s": 19.76,
+       "duration_s": 1.56,
+       "purpose": "Shows what a 'call' is: the model writing one bottom type onto each cell.",
        "framing": "insert",
        "scene": "grid",
-       "what_the_viewer_sees": "Tight on the sand half: 100 tiles, and on 'calls' the model stamps SAND AND MUD onto them in one ice ripple.",
-       "what_it_adds_beyond_the_words": "A call is a stamp on each tile, the model's guess written onto 100 tiles at once.",
+       "what_the_viewer_sees": "Tight on the sand half as 100 cells. The camera settles 0.3 s before 'sand' and holds still with no motion blur. SAND AND MUD is fully set by 'sand', then on 'calls' the model's stamp writes the call into all 100 cells in one ice ripple.",
+       "what_it_adds_beyond_the_words": "A call is the model's guess written onto each cell, 100 at a time.",
        "action": {
         "who": "model's stamp",
-        "verb": "stamps 100 tiles",
-        "peak_s": 20.213,
+        "verb": "writes the call into 100 cells",
+        "peak_s": 20.948,
         "peak_word": "calls"
        },
        "characters": [],
        "props_and_labels": [
         {
-         "id": "lbl-sandmud-call",
+         "id": "lbl-sandmud",
          "carries_words": "sand and mud calls",
-         "text_on_screen": "SAND AND MUD"
+         "text_on_screen": "SAND AND MUD",
+         "at_s": 20.152
+        },
+        {
+         "id": "tiles-sand",
+         "carries_words": "calls"
+        },
+        {
+         "id": "tag-illustration",
+         "carries_words": "sand and mud calls",
+         "text_on_screen": "ILLUSTRATION, TO SCALE"
         }
        ],
        "camera": {
         "angle": "insert",
-        "move": "hold with breath",
-        "motivated_by": "Let the stamp ripple read."
+        "move": "settle and hold",
+        "motivated_by": "Let the label and the stamp read on a still frame.",
+        "easing": "cubic-bezier(0.2, 0, 0, 1)"
        },
-       "carry_into_next_cut": "Continued motion: the ripple ends and a check ping starts across the same tiles.",
+       "carry_into_next_cut": "Continued motion: the ripple ends and a check ping starts across the same cells.",
        "transition": "cut on action",
        "sound": [],
-       "caption_chunk": "sand and mud calls"
+       "caption_chunk": "because sand and mud calls"
       },
       {
        "shot_id": "s4-c",
-       "start_s": 20.445,
-       "duration_s": 2.385,
-       "purpose": "Makes 94 percent precision physical: of 100 sand calls, only a few turn out wrong.",
+       "start_s": 21.32,
+       "duration_s": 2.6,
+       "purpose": "Makes about 94 percent precision countable: of 100 sand calls, about 6 turn out wrong.",
        "framing": "close",
        "scene": "grid",
-       "what_the_viewer_sees": "A check ping crosses the 100 stamped tiles. On '94' six of them flip to show dark rock underneath and the other 94 hold, and the tag 94% inks under SAND AND MUD.",
-       "what_it_adds_beyond_the_words": "How few: six wrong tiles out of a hundred, rock hiding where sand was called.",
+       "what_the_viewer_sees": "A flat ten by ten grid of the stamped cells, the same cell size as the dive. A check ping crosses them and on '94' six cells turn hatched, uncertain, with no class change, while the other 94 hold. ABOUT 94% PRECISE is set under SAND AND MUD by 'about', and WRONG CALL keys the first hatched cell on 'percent'. Tag, label and figure are stacked with clear space between them.",
+       "what_it_adds_beyond_the_words": "How few: about six hatched cells in a hundred on the sand.",
        "action": {
         "who": "check ping",
-        "verb": "flips six wrong tiles",
-        "peak_s": 21.14,
+        "verb": "hatches six wrong calls",
+        "peak_s": 22.009,
         "peak_word": "94"
        },
        "characters": [],
@@ -583,20 +673,47 @@
          "carries_words": "sand and mud calls"
         },
         {
+         "id": "lbl-sandmud",
+         "carries_words": "sand and mud",
+         "text_on_screen": "SAND AND MUD"
+        },
+        {
          "id": "lbl-94",
-         "carries_words": "94 percent precise",
-         "text_on_screen": "94%"
+         "carries_words": "about 94 percent precise",
+         "text_on_screen": "ABOUT 94% PRECISE",
+         "at_s": 21.478
+        },
+        {
+         "id": "lbl-wrong",
+         "carries_words": "calls",
+         "text_on_screen": "WRONG CALL",
+         "at_s": 22.539
+        },
+        {
+         "id": "tag-illustration",
+         "carries_words": "sand and mud calls",
+         "text_on_screen": "ILLUSTRATION, TO SCALE"
         }
        ],
        "camera": {
         "angle": "close",
         "move": "slow push",
-        "motivated_by": "Toward the flipped tiles the number counts."
+        "motivated_by": "Toward the hatched cells the figure counts.",
+        "easing": "cubic-bezier(0.2, 0, 0, 1)"
        },
-       "carry_into_next_cut": "Whip across the boundary to the rock half, the same 100 tile layout on the other side.",
+       "carry_into_next_cut": "Matched shape: a whip across the boundary lands on the same grid, same cell size, same place in frame, on the rock side.",
        "transition": "whip",
-       "sound": [],
-       "caption_chunk": "are about 94 percent precise"
+       "sound": [
+        {
+         "type": "sfx",
+         "what": "soft hatch scratch",
+         "at_s": 22.009,
+         "why": "The wrong sand calls mark, and the sound is the count.",
+         "gain_db": -26
+        }
+       ],
+       "caption_chunk": "are about 94 percent precise",
+       "removed_and_why": "The class flip cells are killed (fact flag f4). No source gives a confusion matrix, so a wrong call is hatched as uncertain."
       }
      ]
     }
@@ -604,33 +721,34 @@
   },
   {
    "beat_id": "b5",
-   "summary": "Its bedrock calls are only about 78 percent precise, so the error sits on the rock.",
+   "summary": "Its bedrock calls are only about 78 percent precise, so the rock carries more of the error.",
    "link_to_next": "THEREFORE",
    "lines": [
     {
      "line_id": "l5",
-     "text": "Bedrock calls are only about 78 percent precise so the error sits on the rock.",
-     "start_s": 22.83,
-     "end_s": 28.16,
+     "text": "Bedrock calls are only about 78 percent precise so the rock carries more of the error.",
+     "start_s": 23.9,
+     "end_s": 29.42,
      "accent_word": "78",
-     "accent_word_s": 24.768,
+     "accent_word_s": 25.74,
      "claim_ids": [
-      "C04"
+      "C04",
+      "C03"
      ],
      "shots": [
       {
        "shot_id": "s5-a",
-       "start_s": 22.83,
-       "duration_s": 2.907,
-       "purpose": "The contrast. The same check on 100 bedrock calls flips far more tiles, so 78 against 94 is seen, not just heard.",
+       "start_s": 23.92,
+       "duration_s": 2.6,
+       "purpose": "The contrast. The same check on 100 bedrock calls hatches far more, so 78 against 94 is seen, not only heard.",
        "framing": "close",
        "scene": "grid",
-       "what_the_viewer_sees": "Reverse across the boundary: 100 tiles stamped BEDROCK, the check ping crosses them, and on '78' twenty two flip to show pale sand underneath. BEDROCK 78% inks beside them.",
-       "what_it_adds_beyond_the_words": "Side by side with the sand tiles, the rock tiles lose many more, wrong calls spread across the stack.",
+       "what_the_viewer_sees": "The same flat grid in the same framing and cell size as the sand grid, stamped BEDROCK and set at the cut. The check ping crosses it and on '78' twenty two cells turn hatched. ABOUT 78% PRECISE is set under BEDROCK by 'about'. No stripe, no flip.",
+       "what_it_adds_beyond_the_words": "Against the sand grid just seen, the rock grid carries about 22 hatched cells to the sand's 6.",
        "action": {
         "who": "check ping",
-        "verb": "flips twenty two wrong tiles",
-        "peak_s": 24.768,
+        "verb": "hatches twenty two wrong calls",
+        "peak_s": 25.74,
         "peak_word": "78"
        },
        "characters": [],
@@ -641,23 +759,40 @@
         },
         {
          "id": "lbl-bedrock",
+         "carries_words": "Bedrock calls",
+         "text_on_screen": "BEDROCK",
+         "at_s": 23.9
+        },
+        {
+         "id": "lbl-78",
          "carries_words": "about 78 percent precise",
-         "text_on_screen": "BEDROCK 78%"
+         "text_on_screen": "ABOUT 78% PRECISE",
+         "at_s": 25.28
+        },
+        {
+         "id": "lbl-wrong",
+         "carries_words": "calls",
+         "text_on_screen": "WRONG CALL"
+        },
+        {
+         "id": "tag-illustration",
+         "carries_words": "Bedrock calls",
+         "text_on_screen": "ILLUSTRATION, TO SCALE"
         }
        ],
        "camera": {
-        "angle": "reverse",
+        "angle": "close",
         "move": "hold with breath",
-        "motivated_by": "Matching s4-c's framing from the other side so the two stacks compare."
+        "motivated_by": "Matching the sand grid's framing so the two counts compare at a glance."
        },
-       "carry_into_next_cut": "Continued motion: rust haze rises off the flipped tiles and the cut follows it.",
+       "carry_into_next_cut": "Continued motion: rust haze starts to rise off the hatched cells as the camera pulls back.",
        "transition": "cut on action",
        "sound": [
         {
          "type": "sfx",
-         "what": "tile flip clatter",
-         "at_s": 24.768,
-         "why": "The weak bedrock calls turn over, and the sound is the count.",
+         "what": "heavier hatch scratch",
+         "at_s": 25.74,
+         "why": "The weak bedrock calls mark, and the heavier sound is the bigger count.",
          "gain_db": -26
         }
        ],
@@ -665,56 +800,70 @@
       },
       {
        "shot_id": "s5-b",
-       "start_s": 25.737,
-       "duration_s": 1.593,
-       "purpose": "Shows the error leaving the sand side, the first half of where it sits.",
-       "framing": "close",
-       "scene": "bank",
-       "what_the_viewer_sees": "Back on the bank, close on the sand half. On 'error' the rust haze lifts off the rippled sand and drifts toward the ridge.",
-       "what_it_adds_beyond_the_words": "The sand ripples come clear as the haze lifts and moves toward the ridge.",
+       "start_s": 26.52,
+       "duration_s": 1.29,
+       "purpose": "Ties the wrong calls to the haze: the error the film opened on rises from the hatched cells, far more of it from the rock.",
+       "framing": "medium",
+       "scene": "grid",
+       "what_the_viewer_sees": "The camera pulls back until the sand grid sits beside the rock grid at the same scale. On 'rock' a rust haze rises off the 22 hatched rock cells, and a thin wisp off the 6 hatched sand cells.",
+       "what_it_adds_beyond_the_words": "Both grids at once at one scale, 22 hatched against 6, and both give off haze, so neither ground is clean.",
        "action": {
-        "who": "rust error haze",
-        "verb": "lifts off the sand",
-        "peak_s": 26.706,
-        "peak_word": "error"
-       },
-       "characters": [],
-       "props_and_labels": [
-        {
-         "id": "error-haze",
-         "carries_words": "the error"
-        }
-       ],
-       "camera": {
-        "angle": "close",
-        "move": "pan toward the ridge",
-        "motivated_by": "Following the haze as it moves."
-       },
-       "carry_into_next_cut": "Continued motion: the haze is mid drift when the camera widens.",
-       "transition": "cut on action",
-       "sound": [],
-       "caption_chunk": "precise so the error"
-      },
-      {
-       "shot_id": "s5-c",
-       "start_s": 27.33,
-       "duration_s": 1.2,
-       "purpose": "Answers the hook question. The error settles on the bedrock ridge.",
-       "framing": "wide",
-       "scene": "bank",
-       "what_the_viewer_sees": "Wide on the whole bank. On 'rock' the rust haze pools into the dark bedrock ridge, and the sand half lies clean beside it, the gold cell on the line between.",
-       "what_it_adds_beyond_the_words": "Which ground on the bank holds it: the ridge, with clean sand beside it and the gold cell on the line.",
-       "action": {
-        "who": "rust error haze",
-        "verb": "pools into the bedrock ridge",
-        "peak_s": 27.918,
+        "who": "rust haze",
+        "verb": "rises off the hatched cells",
+        "peak_s": 27.58,
         "peak_word": "rock"
        },
        "characters": [],
        "props_and_labels": [
         {
+         "id": "tiles-rock",
+         "carries_words": "the rock"
+        },
+        {
+         "id": "tiles-sand",
+         "carries_words": "only about 78 percent precise"
+        },
+        {
          "id": "error-haze",
-         "carries_words": "sits on the rock"
+         "carries_words": "the error"
+        },
+        {
+         "id": "tag-illustration",
+         "carries_words": "the rock",
+         "text_on_screen": "ILLUSTRATION, TO SCALE"
+        }
+       ],
+       "camera": {
+        "angle": "medium",
+        "move": "pull back",
+        "motivated_by": "Revealing the sand grid beside the rock grid so the counts compare.",
+        "easing": "cubic-bezier(0.2, 0, 0, 1)"
+       },
+       "carry_into_next_cut": "Continued motion: the haze is still rising as the cut drops it onto the bank.",
+       "transition": "cut on action",
+       "sound": [],
+       "caption_chunk": "precise so the rock"
+      },
+      {
+       "shot_id": "s5-c",
+       "start_s": 27.81,
+       "duration_s": 2.35,
+       "purpose": "Answers the hook question. On the bank the haze deepens over the bedrock ridge while a thin haze stays on the sand, more on rock, never all.",
+       "framing": "wide",
+       "scene": "bank",
+       "what_the_viewer_sees": "Wide on the whole bank, the gold cell on the boundary. The haze over the bedrock ridge deepens from 'carries' and peaks on 'more', while the thin haze over the sand holds and never clears. The picture holds through the pause.",
+       "what_it_adds_beyond_the_words": "Which ground holds the heavier share, with the sand still hazed, so the split reads as more and less, not all and none.",
+       "action": {
+        "who": "rust error haze",
+        "verb": "deepens over the bedrock ridge",
+        "peak_s": 28.27,
+        "peak_word": "more"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "error-haze",
+         "carries_words": "carries more of the error"
         },
         {
          "id": "bedrock-ridge",
@@ -722,14 +871,19 @@
         },
         {
          "id": "gold-cell",
-         "carries_words": "the rock"
+         "carries_words": "the error"
+        },
+        {
+         "id": "tag-illustration",
+         "carries_words": "the rock",
+         "text_on_screen": "ILLUSTRATION, TO SCALE"
         }
        ],
        "camera": {
         "angle": "wide",
-        "move": "pull out (reveal)",
-        "motivated_by": "Revealing the whole bank so the haze's resting place reads.",
-        "peak_s": 27.918
+        "move": "slow crane up (reveal)",
+        "motivated_by": "Revealing both halves of the bank so the haze's weight reads.",
+        "easing": "cubic-bezier(0.2, 0, 0, 1)"
        },
        "carry_into_next_cut": "Sound bridge: the wheelhouse hum pre-laps through the 0.7 s pause, and the gold cell carries into the plotter.",
        "transition": "hard cut",
@@ -737,11 +891,12 @@
         {
          "type": "ambience",
          "what": "wheelhouse engine hum",
-         "at_s": 28.3,
+         "at_s": 29.6,
          "why": "J cut into the payoff line, the boat heard before it's seen."
         }
        ],
-       "caption_chunk": "sits on the rock"
+       "caption_chunk": "carries more of the error",
+       "removed_and_why": "The haze lifting off the sand and pooling clean on the rock is killed (fact flag f2 and the repeated beat in f0805 and f0845). No source places the 12 percent, and about 94 percent on sand still means wrong sand calls."
       }
      ]
     }
@@ -749,35 +904,35 @@
   },
   {
    "beat_id": "b6",
-   "summary": "The 30 meter cell you fish, permit or protect should carry 94 on its sand edge and 78 on its rock edge, printed on the map where you use it.",
+   "summary": "So each cell you fish or protect should print 94 on its sand edge and 78 on its rock edge.",
    "link_to_next": "END",
    "lines": [
     {
      "line_id": "l6",
-     "text": "So the 30 meter cell you fish or protect should print 94 on its sand edge and 78 on its rock.",
-     "start_s": 28.86,
-     "end_s": 35.22,
+     "text": "So each cell you fish or protect should print 94 on its sand edge and 78 on its rock.",
+     "start_s": 30.12,
+     "end_s": 37.46,
      "accent_word": "print",
-     "accent_word_s": 32.04,
+     "accent_word_s": 33.123,
      "claim_ids": [
       "C03",
       "C04",
-      "C09"
+      "C06"
      ],
      "shots": [
       {
        "shot_id": "s6-a",
-       "start_s": 28.53,
-       "duration_s": 3.265,
-       "purpose": "Brings the error back to the person who uses the cell, fishing it or protecting it.",
+       "start_s": 30.16,
+       "duration_s": 2.6,
+       "purpose": "Brings the split back to the person who uses one cell, so 'fish or protect' has a hand and a choice on screen.",
        "framing": "close",
        "scene": "wheelhouse",
-       "what_the_viewer_sees": "Over the deckhand's shoulder at the plotter. On '30' the gold cell lights on the screen; on 'fish' the deckhand leans in and taps it; on 'protect' a dashed ice boundary rings the same cell.",
-       "what_it_adds_beyond_the_words": "Both uses land on one cell on a working plotter, a finger for the catch and a dashed ring for the closure.",
+       "what_the_viewer_sees": "Over the deckhand's shoulder at the plotter, a generic chart with the gold cell lit on 'cell'. On 'fish' the deckhand leans in and taps the cell, and on 'protect' ABOUT 78% PRECISE lights on its rock edge and the fingertip stops short of that edge. Tag ILLUSTRATION at y 260.",
+       "what_it_adds_beyond_the_words": "Both uses land on one cell under one hand, and the rock edge's weaker figure is what the deckhand weighs before setting gear.",
        "action": {
         "who": "deckhand",
         "verb": "leans in and taps the gold cell",
-        "peak_s": 30.817,
+        "peak_s": 31.455,
         "peak_word": "fish"
        },
        "characters": [
@@ -785,15 +940,15 @@
          "cast_id": "deckhand",
          "acts_on_words": "you fish",
          "verb": "leans in and taps the gold cell",
-         "peak_s": 30.817,
+         "peak_s": 31.455,
          "objective": "Pick which edge of the cell to set gear on.",
-         "obstacle": "The plotter gives the cell one error number for sand and rock alike.",
+         "obstacle": "The rock edge reads only about 78 percent precise.",
          "entrance": "E1",
          "eyeline": "the gold cell on the plotter",
          "pose_card_meaning": "weighing a call",
          "pose_swaps": [
           {
-           "at_s": 30.817,
+           "at_s": 31.455,
            "on_word": "fish",
            "pose": "lean and tap"
           }
@@ -803,56 +958,74 @@
        "props_and_labels": [
         {
          "id": "gold-cell",
-         "carries_words": "the 30 meter cell",
-         "at_s": 29.349
-        },
-        {
-         "id": "protect-ring",
-         "carries_words": "protect",
-         "at_s": 31.306
+         "carries_words": "each cell",
+         "at_s": 30.787
         },
         {
          "id": "plotter",
          "carries_words": "cell you fish"
+        },
+        {
+         "id": "lbl-plot-78",
+         "carries_words": "fish or protect",
+         "text_on_screen": "ABOUT 78% PRECISE",
+         "at_s": 32.122
+        },
+        {
+         "id": "tag-illustration",
+         "carries_words": "fish or protect",
+         "text_on_screen": "ILLUSTRATION"
         }
        ],
        "camera": {
         "angle": "close",
-        "move": "push in",
+        "move": "push in over the shoulder",
         "motivated_by": "Toward the cell the deckhand touches.",
-        "peak_s": 30.817
+        "easing": "cubic-bezier(0.2, 0, 0, 1)"
        },
-       "carry_into_next_cut": "Match cut: the gold cell under the fingertip holds its screen position and becomes the gold cell on the seabed.",
+       "carry_into_next_cut": "Match cut: the gold cell under the fingertip holds its screen position and becomes the gold cell on the seabed, the hum carrying under the cut as an L cut.",
        "transition": "match cut",
        "sound": [],
-       "caption_chunk": "So the 30 meter cell you fish or protect"
+       "caption_chunk": "So each cell you fish or protect",
+       "removed_and_why": "The protection ring is killed (fact flag f7). No source says the map is used that way today, so the plotter shows a generic chart with no NOAA layer and the deckhand acts the use the line asks for."
       },
       {
        "shot_id": "s6-b",
-       "start_s": 31.795,
-       "duration_s": 0.935,
-       "purpose": "Shows what 'print' means on the map: the cell's sand edge carries its own number.",
+       "start_s": 32.76,
+       "duration_s": 2.6,
+       "purpose": "Shows what 'print' means on the map: the sand edge of the cell carries its own figure, and the map's maker sits under it.",
        "framing": "insert",
        "scene": "bank",
-       "what_the_viewer_sees": "The gold cell at true scale on the seabed, sand ripples on one side. On 'print' its sand edge inks in ice and SAND AND MUD 94 prints beside it.",
-       "what_it_adds_beyond_the_words": "The number belongs to one edge of the cell, written along the ripples where the sand is.",
+       "what_the_viewer_sees": "The gold cell at true scale on the seabed, sand ripples with a thin haze on one side. NOAA FISHERIES, AGARWAL ET AL. sits beneath from the cut. On 'print' the sand edge inks in ice, and SAND AND MUD, ABOUT 94% PRECISE is fully set beside it by '94'.",
+       "what_it_adds_beyond_the_words": "The figure belongs to one edge of the cell, along the ripples where the sand is, with its source named under it.",
        "action": {
         "who": "ice ink",
         "verb": "lines the cell's sand edge",
-        "peak_s": 32.04,
+        "peak_s": 33.123,
         "peak_word": "print"
        },
        "characters": [],
        "props_and_labels": [
         {
          "id": "gold-cell",
-         "carries_words": "the 30 meter cell"
+         "carries_words": "its sand edge"
+        },
+        {
+         "id": "lbl-source",
+         "carries_words": "should print",
+         "text_on_screen": "NOAA FISHERIES, AGARWAL ET AL.",
+         "at_s": 32.789
         },
         {
          "id": "lbl-sand-edge",
          "carries_words": "print 94 on its sand edge",
-         "text_on_screen": "SAND AND MUD 94",
-         "at_s": 32.285
+         "text_on_screen": "SAND AND MUD, ABOUT 94% PRECISE",
+         "at_s": 33.456
+        },
+        {
+         "id": "tag-illustration",
+         "carries_words": "its sand edge",
+         "text_on_screen": "ILLUSTRATION, TO SCALE"
         }
        ],
        "camera": {
@@ -860,67 +1033,78 @@
         "move": "hold with breath",
         "motivated_by": "Let the print land and read."
        },
-       "carry_into_next_cut": "Continued motion: the camera starts to pull back over the boundary from the sand edge.",
+       "carry_into_next_cut": "Continued motion: the camera starts to pull back across the boundary from the sand edge.",
        "transition": "cut on action",
        "sound": [],
-       "caption_chunk": "should print 94"
+       "caption_chunk": "should print 94 on its sand edge"
       },
       {
        "shot_id": "s6-c",
-       "start_s": 32.73,
-       "duration_s": 3.82,
-       "purpose": "Payoff hold. The whole cell with both numbers, the reading the map should carry.",
-       "framing": "wide",
+       "start_s": 35.36,
+       "duration_s": 3.44,
+       "purpose": "Payoff hold. The whole cell with both figures and its source, framed exactly as frame 0, the reading the map should carry.",
+       "framing": "close",
        "scene": "bank",
-       "what_the_viewer_sees": "The camera pulls back across the boundary until the whole gold cell reads, sand ripples on one side and fractured bedrock on the other. On '78' BEDROCK 78 prints on the rock edge; on 'rock' the small gold ring from frame 0 closes around the cell and holds to the last frame.",
-       "what_it_adds_beyond_the_words": "Both edges of one cell at once, the payoff frame drawn to scale, ringed like the opening mark.",
+       "what_the_viewer_sees": "The camera pulls back across the boundary and settles by 'and' with the whole gold cell at about 420 px in frame 0's exact position, sand ripples with a thin haze on one side and fractured bedrock with a heavier haze on the other. On '78' BEDROCK, ABOUT 78% PRECISE prints on the rock edge. Both labels and NOAA FISHERIES, AGARWAL ET AL. hold to the last frame while the haze grains drift and the cell's edge breathes. Hard cut, no dissolve.",
+       "what_it_adds_beyond_the_words": "Both edges of one cell at once, drawn to scale, each with its own figure and the source beneath, in the same frame the film opened on.",
        "action": {
         "who": "ice ink",
-        "verb": "prints BEDROCK 78 on the rock edge",
-        "peak_s": 33.997,
+        "verb": "prints BEDROCK, ABOUT 78% PRECISE on the rock edge",
+        "peak_s": 35.792,
         "peak_word": "78"
        },
        "characters": [],
        "props_and_labels": [
         {
          "id": "gold-cell",
-         "carries_words": "the 30 meter cell"
+         "carries_words": "its rock"
         },
         {
          "id": "lbl-sand-edge",
          "carries_words": "94 on its sand edge",
-         "text_on_screen": "SAND AND MUD 94"
+         "text_on_screen": "SAND AND MUD, ABOUT 94% PRECISE"
         },
         {
          "id": "lbl-rock-edge",
          "carries_words": "78 on its rock",
-         "text_on_screen": "BEDROCK 78"
+         "text_on_screen": "BEDROCK, ABOUT 78% PRECISE",
+         "at_s": 35.792
         },
         {
-         "id": "gold-ring",
+         "id": "lbl-source",
+         "carries_words": "should print",
+         "text_on_screen": "NOAA FISHERIES, AGARWAL ET AL."
+        },
+        {
+         "id": "error-haze",
+         "carries_words": "its rock"
+        },
+        {
+         "id": "tag-illustration",
          "carries_words": "its rock",
-         "at_s": 34.975
+         "text_on_screen": "ILLUSTRATION, TO SCALE"
         }
        ],
        "camera": {
-        "angle": "wide",
-        "move": "pull out (reveal)",
-        "motivated_by": "Revealing the rock edge so both numbers read in one frame.",
-        "peak_s": 33.997
+        "angle": "close",
+        "move": "pull out (reveal), settled by 'and'",
+        "motivated_by": "Revealing the rock edge so both figures read in one frame.",
+        "easing": "cubic-bezier(0.2, 0, 0, 1)"
        },
-       "hold": "payoff hold from 33.997 to the last frame",
-       "carry_into_next_cut": "Loop: the gold ring closing on the cell is the gold point and ring of frame 0, so the replay drops back to the Gulf and the ping.",
+       "hold": "payoff hold from 35.792, when 78 lands, to the last frame at 38.8, a moving hold with no camera move after the settle",
+       "carry_into_next_cut": "Loop: the last frame is frame 0's framing, the same gold cell at the same scale and position over the same sand and rock, so the replay picks up on the ping ring and ABOUT 12% ERROR.",
        "transition": "hard cut, end",
        "sound": [
         {
          "type": "sfx",
          "what": "ink press tick",
-         "at_s": 33.997,
-         "why": "78 lands on the rock edge, the payoff number.",
+         "at_s": 35.792,
+         "why": "78 lands on the rock edge, the payoff figure.",
          "gain_db": -26
         }
        ],
-       "caption_chunk": "on its sand edge and 78 on its rock"
+       "caption_chunk": "and 78 on its rock",
+       "removed_and_why": "The end dissolve to frame 0 is killed (notes s7, s8). The payoff holds to the last frame and the loop comes from frame 0 being this same close."
       }
      ]
     }
@@ -928,97 +1112,117 @@
   }
  ],
  "music": {
-  "track_id": "topi_reta_flower_power",
+  "track_id": "blue_feather",
   "in_at_frame": 0,
-  "ending": "The track's real ending lands on the last frame.",
-  "real_ending": true,
-  "edits_on_downbeats": false,
-  "bpm": 100.0,
-  "skip_s": 143.9,
-  "fade_s": 0.12,
-  "drop_at_s": null,
+  "ending": "The bed plays to the last frame (the track is too short for its real ending).",
+  "real_ending": false,
+  "edits_on_downbeats": true,
+  "bpm": 115.4,
+  "skip_s": 7.86,
+  "fade_s": 2.08,
+  "drop_at_s": 28.08,
   "beats": [
-   0.33,
-   0.93,
-   1.53,
-   2.13,
-   2.73,
-   3.33,
-   3.93,
-   4.53,
-   5.13,
-   5.73,
-   6.33,
-   6.93,
-   7.53,
-   8.13,
-   8.73,
-   9.33,
-   9.93,
-   10.53,
-   11.13,
-   11.73,
-   12.33,
-   12.93,
-   13.53,
-   14.13,
-   14.73,
-   15.33,
-   15.93,
-   16.53,
-   17.13,
-   17.73,
-   18.33,
-   18.93,
-   19.53,
-   20.13,
-   20.73,
-   21.33,
-   21.93,
-   22.53,
-   23.13,
-   23.73,
-   24.33,
-   24.93,
-   25.53,
-   26.13,
-   26.73,
-   27.33,
-   27.93,
-   28.53,
-   29.13,
-   29.73,
-   30.33,
-   30.93,
-   31.53,
-   32.13,
-   32.73,
-   33.33,
-   33.93,
-   34.53,
-   35.13
+   0.0,
+   0.52,
+   1.04,
+   1.56,
+   2.08,
+   2.6,
+   3.12,
+   3.64,
+   4.16,
+   4.68,
+   5.2,
+   5.72,
+   6.24,
+   6.76,
+   7.28,
+   7.8,
+   8.32,
+   8.84,
+   9.36,
+   9.88,
+   10.4,
+   10.92,
+   11.44,
+   11.96,
+   12.48,
+   13.0,
+   13.52,
+   14.04,
+   14.56,
+   15.08,
+   15.6,
+   16.12,
+   16.64,
+   17.16,
+   17.68,
+   18.2,
+   18.72,
+   19.24,
+   19.76,
+   20.28,
+   20.8,
+   21.32,
+   21.84,
+   22.36,
+   22.88,
+   23.4,
+   23.92,
+   24.44,
+   24.96,
+   25.48,
+   26.0,
+   26.52,
+   27.04,
+   27.56,
+   28.08,
+   28.6,
+   29.12,
+   29.64,
+   30.16,
+   30.68,
+   31.2,
+   31.72,
+   32.24,
+   32.76,
+   33.28,
+   33.8,
+   34.32,
+   34.84,
+   35.36,
+   35.88,
+   36.4,
+   36.92,
+   37.44,
+   37.96,
+   38.48
   ],
   "downbeats": [
-   0.93,
-   3.33,
-   5.73,
-   8.13,
-   10.53,
-   12.93,
-   15.33,
-   17.73,
-   20.13,
-   22.53,
-   24.93,
-   27.33,
-   29.73,
-   32.13,
-   34.53
+   1.04,
+   3.12,
+   5.2,
+   7.28,
+   9.36,
+   11.44,
+   13.52,
+   15.6,
+   17.68,
+   19.76,
+   21.84,
+   23.92,
+   26.0,
+   28.08,
+   30.16,
+   32.24,
+   34.32,
+   36.4,
+   38.48
   ]
  },
  "ending": {
   "last_line_id": "l6",
-  "loops_to_frame_0": "The gold ring closes on the gold cell on the last frame, the same gold point and ring that sits on the Kodiak shelf at frame 0, so the replay drops straight back into the Gulf and the ping."
+  "loops_to_frame_0": "The payoff close is frame 0's close: the same gold cell on the same sand and rock boundary at the same scale and screen position, with the same uneven haze, so the replay keeps the picture and swaps the two edge figures for ABOUT 12% ERROR, WHOLE MAP and the ping ring."
  },
- "length_s": 36.55
+ "length_s": 38.8
 }

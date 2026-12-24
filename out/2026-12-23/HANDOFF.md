@@ -127,3 +127,13 @@
 - `submit voice` accepted: LOCKED 37.46 s, voice_sha dd09cef5...; locked over budget with A11 note (153 wpm, under 160). Round now plan.
 - Brief: briefs/8-2-director-replan-1.md (main saves the reply to out/2026-12-23/reel/scene_plan_r2.json).
 - Next Reel runner: scene_plan.py validate --voice room/voice_timing.json, `video_kit.py music --voice` re-fit, `submit 2026-12-23 plan out/2026-12-23/reel/scene_plan_r2.json`, producer animatic brief, then fact-checker + video-judge (score releases at cap). Nothing committed (slides runner concurrent).
+- Phase 10 step 2 DONE: repair kept (art 7.0 -> 7.5); score_report.json = score_report_craft.json + craft_cycle {frames [3,4,9,1], art_before 7.0, art_after 7.5}, revision_rounds 3 (old report in work/craft_before/). gate_status synced 0 FAIL, ship_gate PASS 8.565 vs 8.0. run_state scoring done.
+- Phase 11 DONE on branch claude/carousel-2026-12-23 (cut from the run branch, merged origin/main; ask-corpus/ask-pack conflicts resolved by rebuilding). runs/2026-12-23 copied, WebP (7.5x), PDF shrink declined (39.16 MB).
+- site_build --date 2026-12-23 (rebuilt again after the ledger append); parsers, scanner_sync, docket_dates, seo, site_fresh PASS; gate_status --require and --verify-pasted PASS.
+- docket_alerts: 1 email covering 2 alerts; telegram BLOCKED (alert date 2026-12-23 not ahead), report only. prune freed 6.36 MB (2026-11-17 to 11-22).
+- Ledgers appended: topics/artwork No.141, 2 instincts, FIELD_NOTES No.141, TECHNIQUE_LIBRARY echogram raster. Commit 7d3681a31, PR #716 ready, OPEN (merge is Phase 12 step 5).
+- Deck Reel: still in the room (replan out); deck shipped ahead of it, room/ and reel/ untouched. Next: Phase 12 step 1.
+- Phase 8 deck Reel, replan r2: `video_kit.py music --lane deck --voice` re-fit (blue_feather 115.4 bpm, no real ending, 10/16 cuts on beat; earlier topi_reta pick had been logged under lane velocity, deck now logged correctly). Snap moved cut times only; ONE CELL 10.532 still inside its shot. Pre-music copy in agent scratchpad.
+- validate PASS 0 notes; `submit plan out/2026-12-23/reel/scene_plan_r2.json` accepted (plan_sha e6028c98, now room/scene_plan.json), round animatic.
+- Brief: briefs/8-2-producer-animatic-2.md (velocity-producer as Reel producer; reuses reel/custom/, writes film_r2.json, video/animatic_r2.mp4, stills_r2/index.json, room/handoff.md).
+- Next Reel runner: read room/handoff.md, then fact-checker + video-judge on the animatic (judge's first score releases the plan at cap), then render + cut. Nothing committed (Phase 12 runner merging #716).
