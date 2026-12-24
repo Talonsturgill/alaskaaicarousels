@@ -8,7 +8,13 @@
     "craft_refresh": "done: knowledge/FIELD_NOTES.md (2026-12-24 entry, 4 searches)",
     "research": "done: out/2026-12-24/scouts/{maritime,science,power,policy,field,community}.json, out/2026-12-24/merged_findings.json; SCOUT GATE PASS (all six EMPTY_DECLARED, thin Christmas week, lead-eligible: field 1 NMFS FR 2026-26056 Dec 22, community 1 ProPublica Dec 21)",
     "claims": "done: out/2026-12-24/claims.json (66 claims, claims_check PASS 66/66 usable, 47 primary; 6 stories surviving, lead-eligible: NMFS FR 2026-26056, ProPublica GCI part two)",
-    "docket": "pending",
+    "docket": {
+      "status": "done",
+      "artifacts": [
+        "ledger/docket.json"
+      ],
+      "note": "25 items re-verified (18 rotten + 7 past 30d), staleness worklist now empty; Cordova Electric correction on ratepayer pledge; ask payload headroom 572 bytes"
+    },
     "gas_watch": "done: out/2026-12-24/cron_health.json, out/2026-12-24/gaswatch_health.json, docs/ (site_build, site_signoff, gaswatch_pagecheck)",
     "selection": "done: out/2026-12-24/selection.md, candidates.json, freshness.json (PASS, lead 2 days), story_guard.json (PARTIAL, x blocked by token false positive, 9 platforms clear), view_choices.json; lead nmfs-hilcorp-ringed-seal-drone-itr (FR Doc. 2026-26056), no secondary",
     "directors_room": "pending",
