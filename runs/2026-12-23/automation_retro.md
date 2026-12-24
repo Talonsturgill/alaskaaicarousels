@@ -67,3 +67,38 @@ back to an earlier round (2).
 
 Weekly pass due: the upgrade-engineer brief is
 `out/2026-12-23/briefs/12-1-upgrade-engineer-1.md`. Its report and ledger entries follow in step 4.
+
+### Weekly pass results (upgrade-engineer, step 4)
+
+Four changes, all verified, none commits (the phase runner commits them as upgrade(2026-12-23)):
+
+1. PDF size, fixed. Skia's print path JPEG-encodes only opaque bitmaps (SkPDFBitmap.cpp), so
+   partial-alpha canvases printed as lossless Flate+SMask. `assemble.py jpeg_alpha_colour` re-encodes
+   only the colour stream (q88 to q95, page error a*dC at least 40 dB) and leaves the SMask untouched.
+   This run's slides reassembled to scratch: 6.81 MB vector PDF (shipped 41.06 MB), text identical on all
+   nine pages. Verify: `python3 tests/assemble_alpha_jpeg_verify.py`.
+2. Kit sheet voice band, fixed. PRODUCER_KIT, routine_instructions (START.md regenerated), rules/video.md
+   and sound_check's docstring now say 21 to 26 dB (aim 23), and `sound_check.py --self-test` fails while
+   any of them disagrees with VOICE_OVER_MUSIC.
+3. Missed nights, fixed. `run_guard.py` prints the last shipped run and names every night since with no
+   deck and no checkpoint (today: December 18th to 22nd). Verify: `python3 tests/run_guard_missed_nights_verify.py`.
+4. Test isolation, fixed. test_owner_rules.py had three round-cap failures inside a run at the review cap
+   (the room reads the live review share); it now tests against RUN_COST_REVIEW_SHARE=0.0 by default.
+
+Not done, with why: review cap ordering (deck flow critic starved by velocity judges) needs a reserve that
+director_room.py must pass a lane to, and that file is running in the deck Reel room right now: escalated
+as a design item for next week. The sfx default gain (video_kit.py) and the mixer tail check
+(scene_plan.py) are both in files the room is running: deferred to next pass. Checkpoint prune 403 and
+ask payload headroom: not verifiable without deleting remote branches or a site rebuild design, deferred.
+VIDEO_PLAYBOOK A3 (12 to 15 LU) is a judge rubric row the room reads mid-build: left open.
+
+Standing offender, Artwork craft (3 of 10, STALE since 2026-11-11): deferred, in plain words. The week's
+flow critic counts are zero because review hit the cap and the flow critic never ran on 12-23, so there
+is no counted recurring cause to aim a helper at; the 12-23 critics named three different per-slide
+texture repeats (a Voronoi tiling, a diamond lattice, rain streaks) that share no helper. The machine
+cause this week is review starvation, which is the escalated reserve item above. Legibility (2 of 10,
+never worked): the shipping warn is the 20 px page counter under the 24 px floor; turning that warn into
+a fail is a gate policy call for the owner, not a pass change.
+
+Frontier scan: (e) headless Chromium rendering, 4 searches and 4 fetches; applied the Skia finding in
+change 1, parked tagged PDF output (FIELD_NOTES 2026-12-23).
