@@ -9,7 +9,7 @@
     "research": "in progress: briefs out/2026-12-24/briefs/2-1-scout-1..6.md; results to out/2026-12-24/scouts/",
     "claims": "pending",
     "docket": "pending",
-    "gas_watch": "pending",
+    "gas_watch": "done: out/2026-12-24/cron_health.json, out/2026-12-24/gaswatch_health.json, docs/ (site_build, site_signoff, gaswatch_pagecheck)",
     "selection": "pending",
     "directors_room": "pending",
     "copy": "pending",
@@ -22,5 +22,13 @@
     "upgrade": "pending",
     "gmail": "pending",
     "retro": "pending"
+  },
+  "phase_3_6": {
+    "site_signoff": "SITE SIGN-OFF: PASS, 360 pages, 18 checks",
+    "gaswatch_pagecheck": "GAS WATCH: PASS, read 2026-12-24, 142 days on record, chart present",
+    "gaswatch_live": "GAS WATCH LIVE: PASS, checked 2026-12-24T16:02:56Z, no repairs needed (source 2026-12-24T05:00 Alaska, 58.5 percent, cron success run 51609259573)",
+    "cron_health": "CRON HEALTH: PASS, 9 scheduled workflows checked (plus Pages, live bytes and outputs), no repairs needed",
+    "site_fixes": "SITE FIXES: none needed; looked at home, docket and gas watch at 1280 and 390 px after a full scroll: no overflow, no script errors, no hidden copy, meter matches tiles (58.5 percent, 7.61 of 13.0 Bcf)",
+    "note": "Rebuild before this phase produced no diff in docs/. Gas watch 'The gap' card heading predates the September 27th word ban (nothing published before it is rewritten) and site pages sit outside word_ban's enforced surfaces; left as is."
   }
 }
