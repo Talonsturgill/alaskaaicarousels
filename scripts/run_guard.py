@@ -31,6 +31,14 @@ anchorage_verdict. The default and the exit code are unchanged: which date
 governs a late wake against a re-fire is the owner's call
 (knowledge/MACHINE_QUEUE.md, escalated 2026-10-25).
 
+NIGHTS SINCE THE LAST DECK (2026-12-23, weekly pass). December 18th to 22nd
+shipped nothing and left no checkpoint, and nothing in the machine said so
+until No.141 read main by hand. Every call now prints the last shipped run
+before the date it guards and names each night between them that has neither a
+runs/<date> deck nor a claude/checkpoint-<date> branch the clone knows of
+(--json: last_shipped, missed_nights). It is a report for the owner's summary,
+never a verdict: the exit code is unchanged.
+
 Usage:
   python3 scripts/run_guard.py                       (today, UTC; Anchorage's printed too)
   python3 scripts/run_guard.py --run-date 2026-09-17
@@ -81,6 +89,43 @@ def evidence(run_date):
     return ev
 
 
+def _checkpoint_dates(repo):
+    """Dates of the claude/checkpoint-<date> branches this clone knows of (local or origin)."""
+    import subprocess
+    try:
+        out = subprocess.run(
+            ["git", "-C", str(repo), "for-each-ref", "--format=%(refname:short)",
+             "refs/heads/claude/checkpoint-*", "refs/remotes/origin/claude/checkpoint-*"],
+            capture_output=True, text=True, timeout=20).stdout
+    except Exception:
+        return set()
+    return {line.rsplit("checkpoint-", 1)[1][:10] for line in out.split() if "checkpoint-" in line}
+
+
+def missed_nights(run_date, repo=None):
+    """(last shipped date before run_date or None, [nights between with no deck and no checkpoint])."""
+    repo = repo or REPO
+    try:
+        day = dt.date.fromisoformat(run_date)
+    except ValueError:
+        return None, []
+    runs = repo / "runs"
+    shipped = sorted(p.name for p in runs.iterdir()
+                     if p.is_dir() and len(p.name) == 10 and p.name < run_date
+                     and len(list(p.glob("slide-*.webp"))) >= 5) if runs.is_dir() else []
+    if not shipped:
+        return None, []
+    last = shipped[-1]
+    cps = _checkpoint_dates(repo)
+    missed, d = [], dt.date.fromisoformat(last) + dt.timedelta(days=1)
+    while d < day:
+        iso = d.isoformat()
+        if not (runs / iso).is_dir() and iso not in cps:
+            missed.append(iso)
+        d += dt.timedelta(days=1)
+    return last, missed
+
+
 def verdict_of(ev):
     """(verdict, exit code) from one date's evidence."""
     complete = ev["run_state_status"] == "complete"
@@ -129,6 +174,7 @@ def main(argv=None, now=None):
     verdict, code = verdict_of(ev)
 
     ev["verdict"] = verdict
+    ev["last_shipped"], ev["missed_nights"] = missed_nights(args.run_date)
     if args.json:
         print(json.dumps(ev, indent=2))
     else:
@@ -139,6 +185,11 @@ def main(argv=None, now=None):
         print(f"  merged to main     {str(ev['merged_to_main'])[:8] or None}")
         print(f"  topics entries     {ev['topics_entries']}"
               f" (next No. {ev['next_carousel_no']})")
+        if ev["last_shipped"]:
+            print(f"  last shipped run   {ev['last_shipped']}")
+        if ev["missed_nights"]:
+            print(f"  MISSED NIGHTS      {len(ev['missed_nights'])} night(s) with no deck and no "
+                  f"checkpoint: {', '.join(ev['missed_nights'])}. Name them in the owner's summary.")
         if verdict == "ALREADY_SHIPPED":
             print("  DO NOT start a new deck for this date. This firing is a "
                   "re-fire, not a new day. Finish any outstanding work "

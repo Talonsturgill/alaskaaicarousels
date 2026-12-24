@@ -242,7 +242,7 @@ work "that other people can't just easily go over to Claude and say, hey, do thi
    -14 with no narration) or a true peak over -1 dBTP (so no post plays louder than the rest of the
    feed), any silence over 1.2 seconds before the final fade,
    a music bed more than 6 dB louder in the pauses of the last 20 percent than in the first 80
-   (music that only comes in at the end), a voice that does not sit 15 to 24 dB over the music while
+   (music that only comes in at the end), a voice that does not sit 21 to 26 dB over the music while
    it speaks, and music that comes back closer than 8 dB to the voice between the lines. The voice
    stem is `<video>.voice.flac`, which `deck_reel.py` keeps beside every narrated render, and a
    narrated render without it fails. The Pinterest cut, which carries no music by design, skips

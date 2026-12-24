@@ -1,54 +1,40 @@
 {
-  "last_pass": "2026-12-15",
+  "last_pass": "2026-12-23",
   "themes": [
     {
-      "theme": "rubric weights sum to 1.10 (queue 2026-10-11, repeat 5; filed again by No.138)",
-      "runs": 7,
-      "frames": 0,
+      "theme": "PDF over the 2 to 25 MB band from partial-alpha canvases (queue 2026-12-23, No.141 41.06 MB)",
+      "runs": 1,
+      "frames": 5,
       "action": "fixed",
-      "what": "the arithmetic, not the bar: ship_gate recomputes the total from the criteria and the rubric's weights and refuses any other figure (2026-09-21 was judged on a normalised 7.98 for a rubric sum of 8.78); rubric header and scorer brief state the plain sum. Renormalising weights and ladder together stays escalated to the owner"
+      "what": "assemble.py JPEG-encodes the colour stream of large soft-masked images and keeps the SMask lossless; 6.81 MB on this run's slides, text identical"
     },
     {
-      "theme": "film room reviewers and the judge can't list a folder and read sizes off 240 px sheet cells (No.138, FIELD_NOTES 2026-12-15)",
+      "theme": "kit sheet voice band 15 to 24 against the gate's 21 to 26 (queue 2026-12-23; 2026-12-17 A3 of the same kind)",
+      "runs": 2,
+      "frames": 0,
+      "action": "fixed",
+      "what": "four sheets corrected, sound_check --self-test fails on any future drift"
+    },
+    {
+      "theme": "five missed nights unnoticed (queue 2026-12-23)",
       "runs": 1,
       "frames": 0,
       "action": "fixed",
-      "what": "video_kit.py still writes stills/index.json and index rebuilds it; four reviewer briefs, the judge's, the kit README and the routine name it"
+      "what": "run_guard names the last shipped run and every night since with no deck and no checkpoint"
     },
     {
-      "theme": "room notes refused on word tags (queue 2026-12-10, No.137)",
-      "runs": 1,
-      "frames": 0,
-      "action": "fixed",
-      "what": "'detector item N' is read as DN, a glossed id as the id; a word tag is refused with the accepted forms named"
-    },
-    {
-      "theme": "flow critic cause d, a texture artifact: 2 of 2 runs, 3 frames (2026-12-10 slide 3; 2026-12-15 slides 5 and 7)",
-      "runs": 2,
-      "frames": 3,
-      "action": "fixed",
-      "what": "the fur form only, which has a shared cause (one fall-line stroke per lattice cell: No.68, No.101, No.138 slide 05): AK.rankHachure draws contour-ranked strokes that can't knot, with a reconstruction test and technique 92's recipe. The week's other d frames (a dark ghost ream, a streaky sheen) share no helper"
-    },
-    {
-      "theme": "flow critic causes b (2 of 2 runs, 3 frames) and c (2 of 2, 2 frames), cross-frame a (2, 9) and e (2, 13)",
-      "runs": 2,
-      "frames": 13,
-      "action": "deferred",
-      "what": "two shipped runs in the window. b was a flat strip and corner slab on 12-10 and a stencil-framed parcel and tiled voxel grid on 12-15, each modelled by hand in its own slide with no shared helper behind it; c and e were measured against 310 frames and 20 decks on 2026-12-04 with no separating signal, and two more runs add none. The 12-10 cross-frame a entry reads 'none', so a is one run"
-    },
-    {
-      "theme": "trend_check stale offender: Artwork craft weakest 3 of 7, mean 7.21",
-      "runs": 3,
-      "frames": 0,
-      "action": "deferred",
-      "what": "worked through rankHachure only; both craft cycles this week again moved art half a point (6.8 to 7.2, 7.0 to 7.5) on per-frame modelling"
-    },
-    {
-      "theme": "the room owes a full four-reviewer notes round after every judge fail, even when the judge's fixes are small (showrunner's question, No.138)",
+      "theme": "review cap ordering: velocity judges spent the cap before the deck flow critic (queue 2026-12-23)",
       "runs": 1,
       "frames": 0,
       "action": "escalated",
-      "what": "left as it is. The notes round is the only independent look a changed plan gets before the judge scores it again, so skipping it for a 'small' change removes review from exactly the plans that just failed; the cost is bounded by the five-round cap and the three-hour velocity cap. Shortening it is the owner's call"
+      "what": "needs a lane-aware reserve passed by director_room.py, which the deck Reel room was running; next pass"
+    },
+    {
+      "theme": "trend_check stale offender Artwork craft (3 of 10) and Legibility (2 of 10)",
+      "runs": 3,
+      "frames": 0,
+      "action": "deferred",
+      "what": "no counted flow-critic cause this week (flow critic skipped at cap); 12-23 texture repeats share no helper; the 20 px counter warn to fail is the owner's gate call"
     }
   ]
 }

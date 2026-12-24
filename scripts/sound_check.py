@@ -20,11 +20,11 @@ reads integrated loudness and true peak from ffmpeg's ebur128 meter, and FAILS w
 - any silence over 1.2 seconds (momentary loudness under -40 LUFS) before the final fade
 - the music bed in the pauses of the last 20 percent (before the final fade) sits more than 6 dB
   over the bed in the pauses of the first 80 percent, the "music only comes in at the end" mix
-- with the voice stem, the voice does not sit 15 to 24 dB over the music while it speaks, or the
+- with the voice stem, the voice does not sit 21 to 26 dB over the music while it speaks, or the
   music comes back closer than 8 dB to the voice level in the pauses between lines (owner,
   December 18th, 2026: "The music is so loud... it's like over the voice"; the old floor of 9 dB
-  passed mixes he heard as music over the narration; over 24 the bed is buried, the Petersburg
-  film of December 8th measured 26 to 30)
+  passed mixes he heard as music over the narration; the Petersburg film of December 8th measured
+  26 to 30 and buried the bed; the band moved from 15 to 24 up to 21 to 26 on December 19th, 2026)
 - a narrated render (it has a <video>.reel.json with a voice map) has no voice stem: the stem comes
   from --voice or from <video>.voice.flac, which deck_reel.py writes beside every narrated render.
   Until December 18th, 2026 the upload check ran without a stem and never measured the voice
@@ -562,6 +562,34 @@ def _mix(t, music, voice, lines, under=23.0, music_gain_early=0.0, hole=None, le
     return np.clip(x, -0.85, 0.85), v
 
 
+# The sheets a producer or a runner reads restate this gate's band in prose. They said 15 to 24
+# for four days after the gate moved to 21 to 26, and No.141's deck Reel was mixed to the sheet and
+# failed at 20.5 dB (2026-12-23 weekly pass). The self-test now fails while any of them disagrees.
+BAND_SHEETS = ("knowledge/PRODUCER_KIT.md", "prompts/routine_instructions.md", "prompts/run/START.md",
+               "prompts/rules/video.md")
+_BAND_RE = re.compile(r"(\d+) to (\d+) dB over the music")
+
+
+def voice_band_drift(texts: dict | None = None) -> list:
+    """Name every sheet whose stated voice-over-music band is not VOICE_OVER_MUSIC."""
+    root = Path(__file__).resolve().parent.parent
+    if texts is None:
+        texts = {}
+        for rel in BAND_SHEETS:
+            p = root / rel
+            if p.exists():
+                texts[rel] = p.read_text(encoding="utf-8")
+        texts["scripts/sound_check.py (docstring)"] = __doc__ or ""
+    want = tuple(int(v) for v in VOICE_OVER_MUSIC)
+    out = []
+    for rel, text in texts.items():
+        for m in _BAND_RE.finditer(text):
+            got = (int(m.group(1)), int(m.group(2)))
+            if got != want:
+                out.append("%s says %d to %d, the gate is %d to %d" % ((rel,) + got + want))
+    return out
+
+
 def self_test() -> int:
     results = []
     with tempfile.TemporaryDirectory(prefix="sound_check_") as tmp:
@@ -691,6 +719,12 @@ def self_test() -> int:
         stood = video_problems(cases["good"])
         results.append((stood == ["sound: the voice sits 26.5 dB over the music (recorded with the stem)"],
                         "a failure recorded with the voice stem stands, a second listen without it can't clear the video"))
+    drift = voice_band_drift()
+    results.append((not drift, "every sheet that states the voice-over-music band states VOICE_OVER_MUSIC"
+                    + ("" if not drift else ": " + "; ".join(drift))))
+    planted = voice_band_drift({"planted.md": "the voice sits 15 to 24 dB over the music while it speaks"})
+    results.append((planted == ["planted.md says 15 to 24, the gate is %d to %d" % tuple(int(v) for v in VOICE_OVER_MUSIC)],
+                    "a sheet that restates an old band is named by the drift check"))
     for ok, line in results:
         print(f"  {'ok' if ok else 'FAIL'}   {line}")
     good = all(ok for ok, _ in results)

@@ -4225,6 +4225,63 @@
    "verification": "director_room.py --self-test passed; HEAD's video-judge.md does not contain `hook_concrete_noun`, so the check fails on the old file. scripts/model_guard.py exit 0 (no model setting moved).",
    "rollback": "git revert 05835e920 (upgrade(2026-12-17))",
    "commit": "05835e920"
+  },
+  {
+   "run_date": "2026-12-23",
+   "kind": "fix",
+   "area": "engine/assemble",
+   "change": "assemble.py jpeg_alpha_colour: a soft-masked image over 400 KB that is plain 8-bit 3-channel Flate (DeviceRGB or ICCBased N 3) gets its COLOUR stream re-encoded as JPEG (q88, climbing to q92 and q95), its SMask object untouched, and only when the page error a*dC is at least 40 dB and the stream gets smaller. Content streams and text are never touched.",
+   "trigger": "queue 2026-12-23 'pdf size': No.141 carousel.pdf 41.06 MB (five canvases with partial alpha at 7.1 to 8.6 MB each as lossless Flate+SMask), over the 2 to 25 MB band; shrink_pdfs.py refuses alpha by design. Root cause read in Skia source: SkPDFBitmap serialize_image JPEG-encodes only when isOpaque (https://skia.googlesource.com/skia/+/chrome/m138/src/pdf/SkPDFBitmap.cpp).",
+   "files": [
+    ".claude/skills/carousel-engine/assemble.py",
+    "tests/assemble_alpha_jpeg_verify.py"
+   ],
+   "verification": "render.py + qa.py on out/2026-12-23/slides (9 OK, 0 errors, qa WARN exit 0, same warns as shipped) and examples/demo-deck (4 OK, qa WARN exit 0); assemble.py end to end: this run's deck vector PDF 6.81 MB (was 41.06), 5 alpha images converted, text of all 9 pages identical; demo deck vector PDF 5.73 MB, 3 converted. tests/assemble_alpha_jpeg_verify.py ALL HOLD (SMasks byte-identical, worst page error 40.11 dB) and fails on HEAD's assemble.py (no jpeg_alpha_colour).",
+   "rollback": "revert the upgrade(2026-12-23) commit, or set ALPHA_MIN_BYTES very high in assemble.py to disable the pass",
+   "commit": "pending"
+  },
+  {
+   "run_date": "2026-12-23",
+   "kind": "fix",
+   "area": "video/sound_check docs",
+   "change": "The voice-over-music band reads 21 to 26 dB (deck_reel aims 23) in PRODUCER_KIT.md, routine_instructions.md (START.md regenerated), prompts/rules/video.md and sound_check.py's docstring, matching VOICE_OVER_MUSIC; the kit line says sfx count as music under the voice. sound_check.py --self-test now fails while any of those sheets states another band (voice_band_drift), with a planted-sheet case.",
+   "trigger": "queue 2026-12-23 'PRODUCER_KIT and runbook' (and 2026-12-17 VIDEO_PLAYBOOK A3 of the same kind): No.141 deck Reel animatic mixed to the sheet's 15 to 24 and failed 'voice sits 20.5 dB over the music, want 21 to 26'.",
+   "files": [
+    "scripts/sound_check.py",
+    "knowledge/PRODUCER_KIT.md",
+    "prompts/routine_instructions.md",
+    "prompts/rules/video.md"
+   ],
+   "verification": "python3 scripts/sound_check.py --self-test passed (drift and planted rows ok); voice_band_drift on HEAD's three sheets names all three as '15 to 24, the gate is 21 to 26'. No threshold moved. runbook_split.py rewrote START.md.",
+   "rollback": "revert the upgrade(2026-12-23) commit",
+   "commit": "pending"
+  },
+  {
+   "run_date": "2026-12-23",
+   "kind": "fix",
+   "area": "run_guard",
+   "change": "run_guard.py prints the last shipped run before the date it guards and a MISSED NIGHTS line naming each night between with no runs/<date> and no claude/checkpoint-<date> ref the clone knows of (--json: last_shipped, missed_nights). Report only; exit codes unchanged.",
+   "trigger": "queue 2026-12-23 'missed nights': December 18th to 22nd shipped nothing and nothing in the machine said so until No.141 read main by hand.",
+   "files": [
+    "scripts/run_guard.py",
+    "tests/run_guard_missed_nights_verify.py"
+   ],
+   "verification": "tests/run_guard_missed_nights_verify.py ALL HOLD (5 nights named, a checkpoint and a partial run excluded, no line the day after, null with no shipped run); tests/run_guard_anchorage_verify.py ALL HOLD; live run_guard --run-date 2026-12-23 names 2026-12-18 to 2026-12-22, exit 3 as before.",
+   "rollback": "revert the upgrade(2026-12-23) commit",
+   "commit": "pending"
+  },
+  {
+   "run_date": "2026-12-23",
+   "kind": "fix",
+   "area": "tests",
+   "change": "tests/test_owner_rules.py sets RUN_COST_REVIEW_SHARE=0.0 unless the caller set it, so the room's round-cap tests are not judged by the live session's review bill.",
+   "trigger": "Phase 12 verification, No.141: inside a run at the ten percent review cap, test_deck_reel_three_rounds, test_edit_loop_routes_back_before_the_cap and test_review_five_round_cap_ships_best failed (round_cap 1 != 3) because director_room reads run_cost.review_now from the live transcript.",
+   "files": [
+    "tests/test_owner_rules.py"
+   ],
+   "verification": "python3 tests/test_owner_rules.py: 37 tests OK (3 failures before, all round-cap, all cured by the env alone). No gate or rule changed.",
+   "rollback": "revert the upgrade(2026-12-23) commit",
+   "commit": "pending"
   }
  ],
  "scan_log": [
@@ -4822,6 +4879,13 @@
    "searches": "4 searches, 2 fetches (LinkedIn newsroom, March 12th feed post; one Substack essay on carousels; a third fetch aborted)",
    "found": "nothing new that is measured. LinkedIn's own post (https://news.linkedin.com/2026/ImprovingTheFeed) says the feed demotes 'comment to agree' prompts, recycled and click-driven posts and comment automation, which FIELD_NOTES already carries and which our LinkedIn copy does not do (the ALERT ask is Instagram only). Socialinsider's 2026 benchmark keeps native documents the top format at about 7.0 percent engagement and reports video views down 36 percent year over year on LinkedIn, from a gated report whose pages disagree on sample size (https://www.socialinsider.io/blog/linkedin-engagement-report/). The essay claiming carousels are losing reach gives no figures.",
    "outcome": "nothing usable; nothing parked"
+  },
+  {
+   "run_date": "2026-12-23",
+   "focus": "(e) headless Chromium and Playwright rendering, narrowed to how the print path embeds canvas images in the PDF. Legal and distinct from the last three logged foci: 2026-12-15 (a), 2026-12-07 (f), 2026-12-04 none (last (e) 2026-11-17). Chosen on relevance: No.141's PDF shipped at 41 MB from partial-alpha canvases.",
+   "searches": "4 searches, 4 fetches (Skia SkPDFBitmap.cpp m138; Playwright Python page.pdf reference, two pages; pdfa.org jpegli article refused 403)",
+   "found": "Skia's PDF backend JPEG-encodes a bitmap only when it is opaque (serialize_image: encodeJPEG && quality <= 100 && isOpaque), else lossless Flate with a Flate SMask (https://skia.googlesource.com/skia/+/chrome/m138/src/pdf/SkPDFBitmap.cpp): the root cause of the 41 MB PDF, so the fix re-encodes the colour stream after print and keeps the mask. Playwright page.pdf has had tagged (accessible PDF) and outline options since v1.42 (https://playwright.dev/python/docs/api/class-page); the installed 1.63 supports both. jpegli in PDF could not be read (403).",
+   "outcome": "applied (alpha colour JPEG in assemble.py, root cause confirmed in Skia source); parked: page.pdf tagged=True (FIELD_NOTES 2026-12-23 candidate, the per-page merge would drop the structure tree)"
   }
  ]
 }
