@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "/home/user/alaskaaicarousels/scripts/story_guard.py", line 938, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/user/alaskaaicarousels/scripts/story_guard.py", line 775, in main
+    _, fields, _, _ = rest.build(manifest)
+                      ~~~~~~~~~~^^^^^^^^^^
+  File "/home/user/alaskaaicarousels/scripts/upload_post_rest.py", line 1353, in build
+    new_platform_contract(platform, placement, kind, media, manifest['title'], options, manifest['edition_id'], user, repo,
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                          boards, alert)
+                          ^^^^^^^^^^^^^^
+  File "/home/user/alaskaaicarousels/scripts/upload_post_rest.py", line 989, in new_platform_contract
+    require(brand[0] is not None, 'Alaska Pinterest needs the live board list (%s)' % brand[1])
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/alaskaaicarousels/scripts/upload_post_rest.py", line 331, in require
+    raise ValueError(message)
+ValueError: Alaska Pinterest needs the live board list (not read)

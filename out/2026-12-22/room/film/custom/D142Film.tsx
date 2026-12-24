@@ -50,7 +50,7 @@ const times = () => ({
   meters1: wt('l1', 'meters'), hilcorp: wt('l1', "Hilcorp's"), avoid: wt('l1', 'avoid'), seals: wt('l1', 'seals'),
   operator: wt('l2', 'operator'), flies: wt('l2', 'flies'), observer: wt('l2', 'observer'), watches: wt('l2', 'watches'),
   feed: wt('l2', 'feed'), commission: wt('l3', 'Commission'), called: wt('l3', 'called'), every: wt('l3', 'every'),
-  three: wt('l3', 'three'), nmfs: wt('l3', 'NMFS'), weekly: wt('l3', 'weekly'), turned: wt('l3', 'turned'),
+  three: wt('l3', 'three'), nmfs: wt('l3', 'NMFS'), kept: wt('l3', 'kept'), weekly: wt('l3', 'weekly'), turned: wt('l3', 'turned'),
   sniffing: wt('l3', 'sniffing'), dogs: wt('l3', 'dogs'), spots: wt('l4', 'spots'), n50: wt('l4', '50'),
   meters4: wt('l4', 'meters'), away: wt('l4', 'away'), rerouted: wt('l5', 'rerouted'), around: wt('l5', 'around'),
   lair: wt('l5', 'lair'), one5: wt('l5', 'one'), fifty: wt('l5', 'fifty'), meters5: wt('l5', 'meters'),
@@ -427,7 +427,7 @@ type WorldOpts = {
   t: number; k: number; fx: number; fy: number; cx: number; cy: number; th: number;
   r50: number; r150: number; rerouted: boolean; routeTo: number; oldDash: number; stake: boolean;
   grader: null | {x: number; y: number; rot: number; blade: number; turn: number; moving: number};
-  hollow: number; pickup?: null | {x: number; y: number}; scratch?: number; sealS?: number;
+  hollow: number; pickup?: null | {x: number; y: number}; scratch?: number; sealS?: number; noDrift?: boolean;
 };
 
 const RingWorld: React.FC<WorldOpts> = (o) => {
@@ -462,11 +462,11 @@ const RingWorld: React.FC<WorldOpts> = (o) => {
           const l = s.l * k;
           return <path key={i} d={`M${a} ${b} q ${l / 2} ${-0.4 * k - s.b * 0.4 * k} ${l} ${-l * 0.12}`} stroke="#D6E1E9" strokeWidth={Math.min(8, 1 + 0.6 * k)} fill="none" strokeLinecap="round" />;
         })}
-        {/* drift around the lair, long blue shadow to the northeast */}
-        <ellipse cx={lx + rx * 0.35} cy={ly - ry * 0.45} rx={rx * 1.12} ry={ry * 1.05} fill={C.sb} opacity={0.4} filter="url(#d142blur3)" />
-        <ellipse cx={lx} cy={ly} rx={rx} ry={ry} fill={C.lit} stroke="#C9D6E0" strokeWidth={Math.max(2, k * 0.6)} />
-        <path d={`M${lx - rx * 0.6} ${ly + ry * 0.1} q ${rx * 0.6} ${-ry * 0.5} ${rx * 1.2} ${-ry * 0.1}`} stroke="#D3DEE6" strokeWidth={Math.max(2, k * 0.5)} fill="none" />
-        {o.hollow > 0 && <ellipse cx={lx + rx * 0.05} cy={ly + ry * 0.05} rx={rx * 0.42} ry={ry * 0.42} fill="none" stroke={C.steel} strokeWidth={Math.max(2.5, k * 0.6)} strokeDasharray={`${Math.max(6, k * 2.5)} ${Math.max(5, k * 2)}`} opacity={o.hollow} />}
+        {/* drift around the lair, long blue shadow to the northeast (final: only in shots whose plan names it) */}
+        {!o.noDrift && <ellipse cx={lx + rx * 0.35} cy={ly - ry * 0.45} rx={rx * 1.12} ry={ry * 1.05} fill={C.sb} opacity={0.4} filter="url(#d142blur3)" />}
+        {!o.noDrift && <ellipse cx={lx} cy={ly} rx={rx} ry={ry} fill={C.lit} stroke="#C9D6E0" strokeWidth={Math.max(2, k * 0.6)} />}
+        {!o.noDrift && <path d={`M${lx - rx * 0.6} ${ly + ry * 0.1} q ${rx * 0.6} ${-ry * 0.5} ${rx * 1.2} ${-ry * 0.1}`} stroke="#D3DEE6" strokeWidth={Math.max(2, k * 0.5)} fill="none" />}
+        {!o.noDrift && o.hollow > 0 && <ellipse cx={lx + rx * 0.05} cy={ly + ry * 0.05} rx={rx * 0.42} ry={ry * 0.42} fill="none" stroke={C.steel} strokeWidth={Math.max(2.5, k * 0.6)} strokeDasharray={`${Math.max(6, k * 2.5)} ${Math.max(5, k * 2)}`} opacity={o.hollow} />}
         <g opacity={Math.max(planA, ramp(th, 0.3, 0.6))}>
         {/* road north of the stop point, always built */}
         <rect x={rx0 - roadW / 2} y={P(0, top)[1]} width={roadW} height={P(0, STOPY)[1] - P(0, top)[1] + 1} fill={C.road} />
@@ -517,7 +517,7 @@ const RingWorld: React.FC<WorldOpts> = (o) => {
             const [a, b] = Pp(SEAL.x, SEAL.y);
             return <SealSide x={a} y={b} s={0.95} t={t} />;
           })()}
-          {(() => {
+          {!o.noDrift && (() => {
             const [a, b] = Pp(LAIR.x, LAIR.y);
             const base = b + ry * sn;
             const w = rx * 2, h = 0.22 * w * cs;
@@ -565,7 +565,7 @@ const S1a: React.FC<SP> = ({t, T}) => {
   return (
     <g>
       <rect x={0} y={0} width={W} height={H} fill={C.snow} />
-      <RingWorld t={t} k={3.0} fx={25} fy={fy} cx={540} cy={640} th={th} r50={0} r150={0} rerouted={false} routeTo={STOPY} oldDash={0} stake={false} grader={null} hollow={0} pickup={{x: 0, y: lerp(-212, -220, ramp(t, 0, 1.5))}} scratch={scratch} sealS={1.05} />
+      <RingWorld t={t} k={3.0} fx={25} fy={fy} cx={540} cy={640} th={th} r50={0} r150={0} rerouted={false} routeTo={STOPY} oldDash={0} stake={false} grader={null} hollow={0} pickup={{x: 0, y: lerp(-212, -220, ramp(t, 0, 1.5))}} scratch={scratch} sealS={1.05} noDrift />
       <CloudShadows t={t} op={0.08} />
       <Spindrift t={t} n={40} color={C.lit} op={0.85} speed={260} len={70} />
       <DroneTop x={dx} y={dy} s={1.5 + 0.15 * tilt} rot={-18 * bank} t={t} bank={bank} />
@@ -575,10 +575,15 @@ const S1a: React.FC<SP> = ({t, T}) => {
 
 const S1b: React.FC<SP> = ({t, T, s0}) => {
   const lt = t - s0;
-  const rise = EASE.decel(ramp(t, s0, T.meters1));
   const camY = -30 * EASE.standard(ramp(t, s0, T.meters1));
   const y60 = 900, y120 = 430;
-  const dy = lerp(935, 640, rise) + Math.sin(t * 2.6) * 8 * ramp(t, T.meters1, T.meters1 + 0.3);
+  // final: the 60 M plate lights on 'sixty'; the drone crosses the band floor 0.38 s later (whoosh there), before 120 M
+  const tCross = Math.max(T.sixty, s0) + 0.38;
+  const u1 = ramp(t, s0, tCross);
+  const below = 0.5 * u1 + 0.5 * u1 * u1;
+  const above = EASE.decel(ramp(t, tCross, T.meters1));
+  const rise = t < tCross ? 0.2 * below : 0.2 + 0.8 * above;
+  const dy = (t < tCross ? lerp(975, 900, below) : lerp(900, 640, above)) + Math.sin(t * 2.6) * 8 * ramp(t, T.meters1, T.meters1 + 0.3);
   const l60 = ramp(t, T.sixty, T.sixty + 0.15);
   const l120 = ramp(t, T.one1, T.one1 + 0.15);
   return (
@@ -689,7 +694,6 @@ const S2a: React.FC<SP> = ({t, T, s0, s1}) => {
       <circle cx={80} cy={700} r={300} fill="url(#d142sun)" />
       <rect x={0} y={740} width={W} height={H - 740} fill="url(#d142ice)" />
       <path d="M0 760 L1080 744 L1080 770 L0 780 Z" fill="#CAD7E1" />
-      <PickupSide x={600} y={610} s={0.7} />
       <Spindrift t={t} n={36} y0={740} h={600} color={C.lit} op={0.9} speed={380} len={100} />
       <DroneTop x={dxs} y={dys} s={0.95} rot={drift * 24} t={t} bank={drift * 0.6} />
       <path d={`M${dxs - 70} ${dys + 30} q -40 30 -90 40`} stroke={C.steel} strokeWidth={4} fill="none" opacity={drift * 0.5} strokeDasharray="8 8" />
@@ -780,7 +784,9 @@ const S2d: React.FC<SP> = ({t, s0, s1}) => {
   );
 };
 
-const WEEK = {x0: 50, y: 700, seg: 140};
+// final: the strip sits inside x 148 to 932 so each day mark reads inside x 120 to 900
+const WEEK = {x0: 148, y: 700, seg: 112};
+const DAYS = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
 const segX = (d: number) => WEEK.x0 + d * WEEK.seg;
 
 const WeekTop: React.FC<SP & {shot: string}> = ({t, T, s0, shot}) => {
@@ -806,7 +812,7 @@ const WeekTop: React.FC<SP & {shot: string}> = ({t, T, s0, shot}) => {
           {/* drift on day four's edge, seal by its hole on day four */}
           <ellipse cx={segX(4) + 14} cy={WEEK.y - 150} rx={62} ry={34} fill={C.sb} opacity={0.35} filter="url(#d142blur3)" />
           <ellipse cx={segX(4) - 4} cy={WEEK.y - 140} rx={58} ry={32} fill={C.lit} stroke="#C9D6E0" strokeWidth={3} />
-          <SealTop x={segX(3) + 84} y={WEEK.y + 110} s={0.75} t={t} />
+          <SealTop x={segX(3) + WEEK.seg * 0.6} y={WEEK.y + 110} s={0.75} t={t} />
           {/* the solid weekly pass on day one: a plain band of light */}
           <rect x={segX(0) + 8} y={WEEK.y - 100} width={WEEK.seg - 16} height={200} rx={14} fill="url(#d142band)" />
           <rect x={segX(0) + 8} y={WEEK.y - 100} width={WEEK.seg - 16} height={200} rx={14} fill={C.sb} opacity={0.35} />
@@ -823,6 +829,14 @@ const WeekTop: React.FC<SP & {shot: string}> = ({t, T, s0, shot}) => {
       </g>
       <CloudShadows t={t} op={0.09} />
       <Spindrift t={t} n={40} color={C.lit} op={0.9} speed={260} len={80} />
+      {/* final (sound off): a day mark under each of the seven days, ink, 46 px, inside x 120 to 900 */}
+      {DAYS.map((d, i) => {
+        const cx = segX(i) + WEEK.seg / 2;
+        const X = Math.max(134, Math.min(886, 540 + (cx - 540) * z));
+        const Y = WEEK.y + (884 + dip - WEEK.y) * z;
+        return <text key={i} x={X} y={Y} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={46} fill={C.ink}>{d}</text>;
+      })}
+      {shot === 's3c' && <Label x={660} y={516} text="WEEKLY" t={t} t0={Math.max(T.kept, T.weekly + 0.2)} size={52} anchor="start" />}
       {shot === 's3a' && <Label x={540} y={470} text="COMMISSION ASKED" t={t} t0={T.commission} size={50} />}
       {shot === 's3c' && stampK > 0 && (
         <g transform={`translate(380 500) rotate(-4) scale(${lerp(1.35, 1, stampK)})`} opacity={stampK}>
@@ -866,12 +880,6 @@ const WeekLow: React.FC<SP> = ({t, T, s0, s1}) => {
       <path d={quad(-7.3, -6.7, 1, 400)} fill={C.sb} />
       <path d={quad(2.7, 3.3, 1, 400)} fill={C.lit} />
       {[10, 40, 70, 100].map((Z, i) => <path key={i} d={quad(-9, 5, Z - 0.15, Z + 0.15)} fill={C.deep} opacity={0.45} />)}
-      {/* drift on day four's far edge */}
-      {(() => {
-        const [a, b] = pr(12, 40);
-        const w = (40 * f) / Math.max(1, 40 - camZ);
-        return <path d={driftPath(a, b, w, w * 0.2)} fill={C.lit} stroke="#C2D1DC" strokeWidth={3} />;
-      })()}
       <ellipse cx={pr(6, 25)[0]} cy={pr(6, 25)[1]} rx={sealS * 34} ry={sealS * 7} fill="#1F3A52" stroke={C.lit} strokeWidth={3} />
       <SealSide x={sx} y={sy} s={sealS} t={t} />
       {/* the pale outlined pass sweeping along day four, a plain band of light */}
@@ -1009,7 +1017,7 @@ const RingShot: React.FC<SP & {shot: string}> = ({t, T, s0, s1, shot}) => {
   return (
     <g>
       <rect x={0} y={0} width={W} height={H} fill={C.snow} />
-      <RingWorld t={t} k={k} fx={fx} fy={fy} cx={540} cy={cy} th={th} r50={r50} r150={r150} rerouted={rerouted} routeTo={routeTo} oldDash={oldDash} stake={stake} grader={grader} hollow={hollow} />
+      <RingWorld t={t} k={k} fx={fx} fy={fy} cx={540} cy={cy} th={th} r50={r50} r150={r150} rerouted={rerouted} routeTo={routeTo} oldDash={oldDash} stake={stake} grader={grader} hollow={hollow} noDrift={shot === 's4b'} />
       <CloudShadows t={t} op={0.08} />
       <Spindrift t={t} n={36} color={C.lit} op={0.9} speed={240} len={70} />
       {shot === 's4b' && <Label x={sx + 50 * k * 0.72} y={sy - 50 * k * 0.72 + 40} text="50 M" t={t} t0={T.meters4} size={96} />}

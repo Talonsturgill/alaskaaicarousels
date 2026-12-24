@@ -113,3 +113,9 @@
 - Checkpoint phase12 saved. Local branch is now behind main's squash commit: Phase 13 builds image URLs on main (runs/2026-12-22/slide-NN.webp).
 - NEXT: PHASE 13 (Gmail draft) step 1. Deck Reel still unrendered (feed platforms wait on it).
 - Reel room: plan released at the review cap (65 of 85, hard fails A9 and P4, released_at_cap true). Final render briefed in briefs/5-room-final-producer-render.md with A9 and P4 fixed in the film; cut is scored by briefs/5-room-final-video-judge-cut.md, then one runner runs director_room.py cut with --score. PR #722 merged as d6b7357e; Phase 13 draft in progress.
+- PHASE 13 (draft) DONE: gmail_draft.py --preview-mode remote, payload out/2026-12-22/gmail_payload.json (27 KB); body run from a scratch run dir whose copy.json editor_notes_for_email adds the run notes (extra run, score, review cap, models, Reel, X, housekeeping, ask, VIEW SCORECARD). out/ and runs/ copy.json untouched.
+- Checks on body: sign-off table names verdicts (PASS rows), word_ban 0, no em/en dash in body, no curly quotes, no "cannot", no bare dates, all 14 raw URLs 200. Subject keeps the script's own template dashes (verbatim rule).
+- Draft id r-8601664332872883550 (to docket@alaskaaihq.com per phase), saved runs/2026-12-22/gmail_draft_id.txt, run_state phases.gmail done, checkpoint gmail saved.
+- Branch restarted from main d6b7357e8; commit 74c42afc9 pushed; PR #723 READY, NOT merged (main session directs).
+- NOTE: the Gmail tool reports the connector account is a personal Gmail mailbox, not docket@ as phase_13 says; the tool also says non-cid img tags are stripped, so the contact-sheet preview may not show (links remain).
+- NEXT: 13.4/13.5/13.6 skipped this run; a later runner starts at 13.7.

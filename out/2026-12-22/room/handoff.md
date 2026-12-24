@@ -114,3 +114,52 @@ its animatic, then the video-judge scores (`submit score`).
   `briefs/5-room-final-video-judge-cut.md` (writes `review/final/cut_score.json`), then ONE `cut` call:
   `director_room.py cut 2026-12-22 out/2026-12-22/room/film/final/film.mp4 --score out/2026-12-22/room/review/final/cut_score.json --stem out/2026-12-22/room/film/final/film.mp4.voice.flac --square out/2026-12-22/room/film/final/film_square.mp4`.
   That call is review round 2 >= cap 1: it passes or releases the best cut; never run it without the score.
+
+## Final render (producer, 2026-12-24, brief `briefs/5-room-final-producer-render.md`)
+Nothing published, committed or pushed. `cut` NOT run. scene_plan.json untouched (plan_sha 68c4c20a), no submit, no revoice.
+Gemini: 16 of 18, zero takes spent (prep and mix from cache).
+- Files: `film/final/film.mp4` sha256 51cbc8094b359ad1f4bbf9ac30a21a95d5d1e04497ac242ac4c3781e38f30f35;
+  `film/final/film_square.mp4` sha256 ac293a7516ef32e6ca2ae868ad7db9ecea8fb7ab68c72627519a85612e5fa856.
+  Stem `film/final/film.mp4.voice.flac`; facts `film.mp4.reel.json`; checks `film.mp4.checks.json`,
+  `film_square.mp4.checks.json`; sheets `film/final/film.sheet.jpg`, `film/final/film_square.sheet.jpg`;
+  film `film/final/film.json`; silent `film/final/silent.mp4`; sfx `film/final/sfx.json`;
+  judge stills `film/final/stills/` (0 to 930 step 15 plus 941) with `stills/index.json` (words per frame);
+  check stills `film/final/stills_check/`. Backups `film/D142Film_r1b.tsx.bak`, `film/kit_r1b.json.bak` (kit.json unchanged).
+- A9: `--music-skip 133.01 --music-fade 0.12`, chosen because the brief's default is the measured real ending
+  (track end 164.7 s lands on the last frame); 131.06 was not used (tail 162.45 to 164.7 not verified as a closing
+  note, so in doubt 133.01). reel.json: `real_ending: true`, `bed_offset_seconds: 133.01`. Level after the voice
+  ends: 29.5 s -37 dB, 30.0 -41, 30.5 -53, 31.0 -62, 31.25 -68 RMS, the track's own decay, not a fade of a
+  sustained section. Downbeats now at 2.55, 5.55 ... 29.55 s (soft item, traded for A9). The plan's music block
+  still reads 5.06 (not edited, by rule). Track bathed_in_the_light, music_log "kept". Credit drawn from 29.35 s,
+  confirmed in frame 941 of film.mp4; reel.json names track and full CC BY 4.0 credit.
+- Checks: deck_reel sound pass (-16.0 LUFS, TP -3.1 dBTP, voice over music 22.3 dB) and motion pass; standalone
+  sound_check.py and motion_check.py (--kind film) pass on both files, verdicts in each `.checks.json` with its sha.
+- P4 audit (drawn vs props_and_labels and what_the_viewer_sees):
+  s1a road, pickup far up road, seal at hole, drone: snow drift and its blue shadow REMOVED (named pickup kept).
+  s1b sky, clouds, band, ruler, 60 M, 120 M, drone: clean.
+  s1c road, pickup, seal at hole, level drone: clean.
+  s1d sky, sun, road, soft pickup, hole, seal: clean.
+  s2a sky, ice, operator, controller, drone: parked pickup REMOVED, background is the same sky and ice
+  (note: what_the_viewer_sees says "beside the parked pickup"; removed per the judge's P4 and the brief).
+  s2b drone, sky, clouds: clean.
+  s2c cab, observer, tablet, glove: clean.
+  s2d tablet feed (road, speck), glove: clean.
+  s3a strip, ticks, seal, drift on day four's edge (named), sweeps, COMMISSION ASKED: clean; day marks added.
+  s3b low oblique road, sweep, seal, hole: unnamed drift on day four's far edge REMOVED.
+  s3c "the whole week again": same strip as s3a (seal, drift kept as s3a's named picture), stamp, sweeps; day marks and WEEKLY added.
+  s3d drift, hollow, seal, dog outline, road edge, NMFS SAID NO: clean.
+  s4a observer shoulder, tablet, seal, glove: clean.
+  s4b seal, hole, road, grader, ring, 50 M: unnamed drift at frame bottom REMOVED.
+  s5a drift, stake, grader on new curve, seal with 50 m ring, road, SUSPECTED LAIR: clean.
+  s5b ring 150, drift, stake, seal ring, grader, bent road, labels; faded dashed old straight trace kept (it is the
+  abandoned road the rerouting refers to; named in s5a, not in s5b, flag for the judge).
+  Loop: frame 0 and frame 941 now differ by the drift (s5b keeps it, s1a no longer draws it), plus framing as before.
+- sound_off_ease: strip now runs x 148 to 932 (7 days of 112 px, seal kept at 0.6 of day four); M T W T F S S in
+  ink, 46 px bold mono, under each day at y about 884, inside x 134 to 886 through the zooms. WEEKLY (Label, 52 px)
+  right of the NMFS stamp at x 652 to 885, y about 467 to 537, in s3c from 16.83 s (after "kept" 16.03 and after
+  the sweeps go out on "weekly" 16.63, so it does not stack on that word).
+- one_signal_per_word: 60 M plate on "sixty" (1.45 s, unchanged); drone now crosses the band floor at 1.83 s
+  (sixty + 0.38, before 120 M on "one" 2.083), climbing from y 975 below the floor; whoosh moved 1.533 -> 1.83 s
+  in sfx.json. Nothing else in s1b or the sfx list changed.
+- Next: video-judge `briefs/5-room-final-video-judge-cut.md` scores `film/final/film.mp4`, then the runner's ONE
+  `cut` call with that score, `--stem film/final/film.mp4.voice.flac` and `--square film/final/film_square.mp4`.
