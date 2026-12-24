@@ -73,7 +73,17 @@
    "lead": "noaa-seabed-deep-learning",
    "deck_room": "out/2026-12-23/room/ (init, lane deck, round brief)"
   },
-  "directors_room": "pending",
+  "directors_room": {
+   "status": "done",
+   "artifacts": [
+    "out/2026-12-23/treatments/",
+    "out/2026-12-23/selection.md",
+    "out/2026-12-23/storyboard.md"
+   ],
+   "winner": "Treatment 1 THE SCALE DESCENT, with treatment 3's error-bar-first hook and echogram (05) and treatment 2's turn line",
+   "dossier_check": "PASS 9/9",
+   "social_feedback": "[] no action"
+  },
   "copy": "pending",
   "art_build": "pending",
   "pixel_review": "pending",
