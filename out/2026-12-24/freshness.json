@@ -1,0 +1,61 @@
+{
+ "run_date": "2026-12-24",
+ "lead_days": 5,
+ "other_days": 14,
+ "verdict": "PASS",
+ "problems": [],
+ "stories": [
+  {
+   "id": "nmfs-hilcorp-ringed-seal-drone-itr",
+   "role": "lead",
+   "ok": true,
+   "reasons": [],
+   "primary_event_age": 2
+  },
+  {
+   "id": "propublica-adn-gci-erate-part-two",
+   "role": "candidate",
+   "ok": true,
+   "reasons": [],
+   "primary_event_age": 3
+  },
+  {
+   "id": "petersburg-data-center-moratorium-adopted",
+   "role": "candidate",
+   "ok": true,
+   "reasons": [],
+   "primary_event_age": 10
+  },
+  {
+   "id": "uaf-chena-lidar-drone-fort",
+   "role": "candidate",
+   "ok": true,
+   "reasons": [],
+   "primary_event_age": 7
+  },
+  {
+   "id": "aoos-ocean-technology-day",
+   "role": "candidate",
+   "ok": true,
+   "reasons": [],
+   "primary_event_age": 8
+  },
+  {
+   "id": "aoos-backyard-buoys-2026",
+   "role": "candidate",
+   "ok": true,
+   "reasons": [],
+   "primary_event_age": 14
+  }
+ ],
+ "rejected": [],
+ "eligible": [
+  "nmfs-hilcorp-ringed-seal-drone-itr",
+  "propublica-adn-gci-erate-part-two",
+  "petersburg-data-center-moratorium-adopted",
+  "uaf-chena-lidar-drone-fort",
+  "aoos-ocean-technology-day",
+  "aoos-backyard-buoys-2026"
+ ],
+ "lead": "nmfs-hilcorp-ringed-seal-drone-itr"
+}

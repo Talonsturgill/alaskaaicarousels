@@ -10,7 +10,7 @@
     "claims": "done: out/2026-12-24/claims.json (66 claims, claims_check PASS 66/66 usable, 47 primary; 6 stories surviving, lead-eligible: NMFS FR 2026-26056, ProPublica GCI part two)",
     "docket": "pending",
     "gas_watch": "done: out/2026-12-24/cron_health.json, out/2026-12-24/gaswatch_health.json, docs/ (site_build, site_signoff, gaswatch_pagecheck)",
-    "selection": "pending",
+    "selection": "done: out/2026-12-24/selection.md, candidates.json, freshness.json (PASS, lead 2 days), story_guard.json (PARTIAL, x blocked by token false positive, 9 platforms clear), view_choices.json; lead nmfs-hilcorp-ringed-seal-drone-itr (FR Doc. 2026-26056), no secondary",
     "directors_room": "pending",
     "copy": "pending",
     "art_build": "pending",
@@ -41,6 +41,6 @@
     "mode": "exploit",
     "commit": "3a6c23cd4",
     "collect": "38 live reads then rate limit (429); Facebook daily follows read failed 429, scored from stored follows",
-    "view_choices": "pending Phase 4 (needs the selected story)"
+    "view_choices": "done: runs/2026-12-24/view_choices.json"
   }
 }
