@@ -1,0 +1,752 @@
+{
+ "kind": "voice_timing",
+ "version": 1,
+ "voice_sha256": "c2dbd341e2143a5c41985d4a16b993ced171d7952ef0569313a3b0bf72711185",
+ "locked_utc": "2026-12-24T07:10:26Z",
+ "voice": "Sulafat",
+ "narration_sha256": "d4b8332449edcfcdb99e2424672866e043127e12f43ca00e8971cdd60106fde9",
+ "pauses": [
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.7
+ ],
+ "takes_sha256": "39faf0817ce4a8ccc63d2802f147a251c68e9717c12eb8e163cf0ee328e078f7",
+ "lead_s": 0.15,
+ "gap_s": 0.3,
+ "method": "syllable_estimate",
+ "lines": [
+  {
+   "index": 0,
+   "text": "Twenty pages to pitch defending Alaska in court, that is the cap on each outside law firm's reply.",
+   "start_s": 0.15,
+   "end_s": 6.25,
+   "take": "5455205ec8832df6eb7d.wav",
+   "seconds": 6.1
+  },
+  {
+   "index": 1,
+   "text": "But one question asks each firm to describe its technology, from matter management systems to generative AI.",
+   "start_s": 6.55,
+   "end_s": 13.04,
+   "take": "b603fe16043c917843a6.wav",
+   "seconds": 6.49
+  },
+  {
+   "index": 2,
+   "text": "Which means each firm is also asked how it protects client confidentiality and privilege with those tools.",
+   "start_s": 13.34,
+   "end_s": 18.77,
+   "take": "0334cd42c847323047b3.wav",
+   "seconds": 5.43
+  },
+  {
+   "index": 3,
+   "text": "Still, the Department of Law says the request does not commit it to award any contract.",
+   "start_s": 19.07,
+   "end_s": 24.12,
+   "take": "0e6d0c799f823f60eec1.wav",
+   "seconds": 5.05
+  },
+  {
+   "index": 4,
+   "text": "So the next move is the firms', with written responses due January twelfth at two PM Alaska time.",
+   "start_s": 24.82,
+   "end_s": 30.39,
+   "take": "053ce974912f633f49c5.wav",
+   "seconds": 5.57
+  }
+ ],
+ "words": [
+  {
+   "w": "Twenty",
+   "norm": "twenty",
+   "start_s": 0.15,
+   "end_s": 0.61,
+   "line": 0,
+   "i": 0
+  },
+  {
+   "w": "pages",
+   "norm": "pages",
+   "start_s": 0.61,
+   "end_s": 1.071,
+   "line": 0,
+   "i": 1
+  },
+  {
+   "w": "to",
+   "norm": "to",
+   "start_s": 1.071,
+   "end_s": 1.301,
+   "line": 0,
+   "i": 2
+  },
+  {
+   "w": "pitch",
+   "norm": "pitch",
+   "start_s": 1.301,
+   "end_s": 1.531,
+   "line": 0,
+   "i": 3
+  },
+  {
+   "w": "defending",
+   "norm": "defending",
+   "start_s": 1.531,
+   "end_s": 2.222,
+   "line": 0,
+   "i": 4
+  },
+  {
+   "w": "Alaska",
+   "norm": "alaska",
+   "start_s": 2.222,
+   "end_s": 2.912,
+   "line": 0,
+   "i": 5
+  },
+  {
+   "w": "in",
+   "norm": "in",
+   "start_s": 2.912,
+   "end_s": 3.142,
+   "line": 0,
+   "i": 6
+  },
+  {
+   "w": "court",
+   "norm": "court",
+   "start_s": 3.142,
+   "end_s": 3.373,
+   "line": 0,
+   "i": 7
+  },
+  {
+   "w": "that",
+   "norm": "that",
+   "start_s": 3.488,
+   "end_s": 3.718,
+   "line": 0,
+   "i": 8
+  },
+  {
+   "w": "is",
+   "norm": "is",
+   "start_s": 3.718,
+   "end_s": 3.948,
+   "line": 0,
+   "i": 9
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 3.948,
+   "end_s": 4.178,
+   "line": 0,
+   "i": 10
+  },
+  {
+   "w": "cap",
+   "norm": "cap",
+   "start_s": 4.178,
+   "end_s": 4.408,
+   "line": 0,
+   "i": 11
+  },
+  {
+   "w": "on",
+   "norm": "on",
+   "start_s": 4.408,
+   "end_s": 4.639,
+   "line": 0,
+   "i": 12
+  },
+  {
+   "w": "each",
+   "norm": "each",
+   "start_s": 4.639,
+   "end_s": 4.869,
+   "line": 0,
+   "i": 13
+  },
+  {
+   "w": "outside",
+   "norm": "outside",
+   "start_s": 4.869,
+   "end_s": 5.329,
+   "line": 0,
+   "i": 14
+  },
+  {
+   "w": "law",
+   "norm": "law",
+   "start_s": 5.329,
+   "end_s": 5.559,
+   "line": 0,
+   "i": 15
+  },
+  {
+   "w": "firm's",
+   "norm": "firms",
+   "start_s": 5.559,
+   "end_s": 5.79,
+   "line": 0,
+   "i": 16
+  },
+  {
+   "w": "reply",
+   "norm": "reply",
+   "start_s": 5.79,
+   "end_s": 6.25,
+   "line": 0,
+   "i": 17
+  },
+  {
+   "w": "But",
+   "norm": "but",
+   "start_s": 6.55,
+   "end_s": 6.763,
+   "line": 1,
+   "i": 18
+  },
+  {
+   "w": "one",
+   "norm": "one",
+   "start_s": 6.763,
+   "end_s": 6.976,
+   "line": 1,
+   "i": 19
+  },
+  {
+   "w": "question",
+   "norm": "question",
+   "start_s": 6.976,
+   "end_s": 7.401,
+   "line": 1,
+   "i": 20
+  },
+  {
+   "w": "asks",
+   "norm": "asks",
+   "start_s": 7.401,
+   "end_s": 7.614,
+   "line": 1,
+   "i": 21
+  },
+  {
+   "w": "each",
+   "norm": "each",
+   "start_s": 7.614,
+   "end_s": 7.827,
+   "line": 1,
+   "i": 22
+  },
+  {
+   "w": "firm",
+   "norm": "firm",
+   "start_s": 7.827,
+   "end_s": 8.04,
+   "line": 1,
+   "i": 23
+  },
+  {
+   "w": "to",
+   "norm": "to",
+   "start_s": 8.04,
+   "end_s": 8.252,
+   "line": 1,
+   "i": 24
+  },
+  {
+   "w": "describe",
+   "norm": "describe",
+   "start_s": 8.252,
+   "end_s": 8.678,
+   "line": 1,
+   "i": 25
+  },
+  {
+   "w": "its",
+   "norm": "its",
+   "start_s": 8.678,
+   "end_s": 8.891,
+   "line": 1,
+   "i": 26
+  },
+  {
+   "w": "technology",
+   "norm": "technology",
+   "start_s": 8.891,
+   "end_s": 9.742,
+   "line": 1,
+   "i": 27
+  },
+  {
+   "w": "from",
+   "norm": "from",
+   "start_s": 9.848,
+   "end_s": 10.061,
+   "line": 1,
+   "i": 28
+  },
+  {
+   "w": "matter",
+   "norm": "matter",
+   "start_s": 10.061,
+   "end_s": 10.487,
+   "line": 1,
+   "i": 29
+  },
+  {
+   "w": "management",
+   "norm": "management",
+   "start_s": 10.487,
+   "end_s": 11.338,
+   "line": 1,
+   "i": 30
+  },
+  {
+   "w": "systems",
+   "norm": "systems",
+   "start_s": 11.338,
+   "end_s": 11.763,
+   "line": 1,
+   "i": 31
+  },
+  {
+   "w": "to",
+   "norm": "to",
+   "start_s": 11.763,
+   "end_s": 11.976,
+   "line": 1,
+   "i": 32
+  },
+  {
+   "w": "generative",
+   "norm": "generative",
+   "start_s": 11.976,
+   "end_s": 12.827,
+   "line": 1,
+   "i": 33
+  },
+  {
+   "w": "AI",
+   "norm": "ai",
+   "start_s": 12.827,
+   "end_s": 13.04,
+   "line": 1,
+   "i": 34
+  },
+  {
+   "w": "Which",
+   "norm": "which",
+   "start_s": 13.34,
+   "end_s": 13.541,
+   "line": 2,
+   "i": 35
+  },
+  {
+   "w": "means",
+   "norm": "means",
+   "start_s": 13.541,
+   "end_s": 13.742,
+   "line": 2,
+   "i": 36
+  },
+  {
+   "w": "each",
+   "norm": "each",
+   "start_s": 13.742,
+   "end_s": 13.943,
+   "line": 2,
+   "i": 37
+  },
+  {
+   "w": "firm",
+   "norm": "firm",
+   "start_s": 13.943,
+   "end_s": 14.144,
+   "line": 2,
+   "i": 38
+  },
+  {
+   "w": "is",
+   "norm": "is",
+   "start_s": 14.144,
+   "end_s": 14.346,
+   "line": 2,
+   "i": 39
+  },
+  {
+   "w": "also",
+   "norm": "also",
+   "start_s": 14.346,
+   "end_s": 14.748,
+   "line": 2,
+   "i": 40
+  },
+  {
+   "w": "asked",
+   "norm": "asked",
+   "start_s": 14.748,
+   "end_s": 15.15,
+   "line": 2,
+   "i": 41
+  },
+  {
+   "w": "how",
+   "norm": "how",
+   "start_s": 15.15,
+   "end_s": 15.351,
+   "line": 2,
+   "i": 42
+  },
+  {
+   "w": "it",
+   "norm": "it",
+   "start_s": 15.351,
+   "end_s": 15.552,
+   "line": 2,
+   "i": 43
+  },
+  {
+   "w": "protects",
+   "norm": "protects",
+   "start_s": 15.552,
+   "end_s": 15.954,
+   "line": 2,
+   "i": 44
+  },
+  {
+   "w": "client",
+   "norm": "client",
+   "start_s": 15.954,
+   "end_s": 16.156,
+   "line": 2,
+   "i": 45
+  },
+  {
+   "w": "confidentiality",
+   "norm": "confidentiality",
+   "start_s": 16.156,
+   "end_s": 17.362,
+   "line": 2,
+   "i": 46
+  },
+  {
+   "w": "and",
+   "norm": "and",
+   "start_s": 17.362,
+   "end_s": 17.563,
+   "line": 2,
+   "i": 47
+  },
+  {
+   "w": "privilege",
+   "norm": "privilege",
+   "start_s": 17.563,
+   "end_s": 18.167,
+   "line": 2,
+   "i": 48
+  },
+  {
+   "w": "with",
+   "norm": "with",
+   "start_s": 18.167,
+   "end_s": 18.368,
+   "line": 2,
+   "i": 49
+  },
+  {
+   "w": "those",
+   "norm": "those",
+   "start_s": 18.368,
+   "end_s": 18.569,
+   "line": 2,
+   "i": 50
+  },
+  {
+   "w": "tools",
+   "norm": "tools",
+   "start_s": 18.569,
+   "end_s": 18.77,
+   "line": 2,
+   "i": 51
+  },
+  {
+   "w": "Still",
+   "norm": "still",
+   "start_s": 19.07,
+   "end_s": 19.285,
+   "line": 3,
+   "i": 52
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 19.392,
+   "end_s": 19.607,
+   "line": 3,
+   "i": 53
+  },
+  {
+   "w": "Department",
+   "norm": "department",
+   "start_s": 19.607,
+   "end_s": 20.252,
+   "line": 3,
+   "i": 54
+  },
+  {
+   "w": "of",
+   "norm": "of",
+   "start_s": 20.252,
+   "end_s": 20.467,
+   "line": 3,
+   "i": 55
+  },
+  {
+   "w": "Law",
+   "norm": "law",
+   "start_s": 20.467,
+   "end_s": 20.682,
+   "line": 3,
+   "i": 56
+  },
+  {
+   "w": "says",
+   "norm": "says",
+   "start_s": 20.682,
+   "end_s": 20.897,
+   "line": 3,
+   "i": 57
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 20.897,
+   "end_s": 21.111,
+   "line": 3,
+   "i": 58
+  },
+  {
+   "w": "request",
+   "norm": "request",
+   "start_s": 21.111,
+   "end_s": 21.541,
+   "line": 3,
+   "i": 59
+  },
+  {
+   "w": "does",
+   "norm": "does",
+   "start_s": 21.541,
+   "end_s": 21.756,
+   "line": 3,
+   "i": 60
+  },
+  {
+   "w": "not",
+   "norm": "not",
+   "start_s": 21.756,
+   "end_s": 21.971,
+   "line": 3,
+   "i": 61
+  },
+  {
+   "w": "commit",
+   "norm": "commit",
+   "start_s": 21.971,
+   "end_s": 22.401,
+   "line": 3,
+   "i": 62
+  },
+  {
+   "w": "it",
+   "norm": "it",
+   "start_s": 22.401,
+   "end_s": 22.616,
+   "line": 3,
+   "i": 63
+  },
+  {
+   "w": "to",
+   "norm": "to",
+   "start_s": 22.616,
+   "end_s": 22.831,
+   "line": 3,
+   "i": 64
+  },
+  {
+   "w": "award",
+   "norm": "award",
+   "start_s": 22.831,
+   "end_s": 23.26,
+   "line": 3,
+   "i": 65
+  },
+  {
+   "w": "any",
+   "norm": "any",
+   "start_s": 23.26,
+   "end_s": 23.69,
+   "line": 3,
+   "i": 66
+  },
+  {
+   "w": "contract",
+   "norm": "contract",
+   "start_s": 23.69,
+   "end_s": 24.12,
+   "line": 3,
+   "i": 67
+  },
+  {
+   "w": "So",
+   "norm": "so",
+   "start_s": 24.82,
+   "end_s": 25.038,
+   "line": 4,
+   "i": 68
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 25.038,
+   "end_s": 25.257,
+   "line": 4,
+   "i": 69
+  },
+  {
+   "w": "next",
+   "norm": "next",
+   "start_s": 25.257,
+   "end_s": 25.475,
+   "line": 4,
+   "i": 70
+  },
+  {
+   "w": "move",
+   "norm": "move",
+   "start_s": 25.475,
+   "end_s": 25.694,
+   "line": 4,
+   "i": 71
+  },
+  {
+   "w": "is",
+   "norm": "is",
+   "start_s": 25.694,
+   "end_s": 25.912,
+   "line": 4,
+   "i": 72
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 25.912,
+   "end_s": 26.131,
+   "line": 4,
+   "i": 73
+  },
+  {
+   "w": "firms",
+   "norm": "firms",
+   "start_s": 26.131,
+   "end_s": 26.349,
+   "line": 4,
+   "i": 74
+  },
+  {
+   "w": "with",
+   "norm": "with",
+   "start_s": 26.458,
+   "end_s": 26.677,
+   "line": 4,
+   "i": 75
+  },
+  {
+   "w": "written",
+   "norm": "written",
+   "start_s": 26.677,
+   "end_s": 27.114,
+   "line": 4,
+   "i": 76
+  },
+  {
+   "w": "responses",
+   "norm": "responses",
+   "start_s": 27.114,
+   "end_s": 27.769,
+   "line": 4,
+   "i": 77
+  },
+  {
+   "w": "due",
+   "norm": "due",
+   "start_s": 27.769,
+   "end_s": 27.987,
+   "line": 4,
+   "i": 78
+  },
+  {
+   "w": "January",
+   "norm": "january",
+   "start_s": 27.987,
+   "end_s": 28.643,
+   "line": 4,
+   "i": 79
+  },
+  {
+   "w": "twelfth",
+   "norm": "twelfth",
+   "start_s": 28.643,
+   "end_s": 28.861,
+   "line": 4,
+   "i": 80
+  },
+  {
+   "w": "at",
+   "norm": "at",
+   "start_s": 28.861,
+   "end_s": 29.079,
+   "line": 4,
+   "i": 81
+  },
+  {
+   "w": "two",
+   "norm": "two",
+   "start_s": 29.079,
+   "end_s": 29.298,
+   "line": 4,
+   "i": 82
+  },
+  {
+   "w": "PM",
+   "norm": "pm",
+   "start_s": 29.298,
+   "end_s": 29.516,
+   "line": 4,
+   "i": 83
+  },
+  {
+   "w": "Alaska",
+   "norm": "alaska",
+   "start_s": 29.516,
+   "end_s": 30.172,
+   "line": 4,
+   "i": 84
+  },
+  {
+   "w": "time",
+   "norm": "time",
+   "start_s": 30.172,
+   "end_s": 30.39,
+   "line": 4,
+   "i": 85
+  }
+ ],
+ "length_s": 30.39
+}

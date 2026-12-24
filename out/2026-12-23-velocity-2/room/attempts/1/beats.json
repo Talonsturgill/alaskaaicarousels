@@ -1,0 +1,46 @@
+{
+ "payoff_frame": "The RFI's deadline line, January 12th, 2027, 2:00 p.m. AKST, landing on a calendar beside a twenty page stack, held.",
+ "beats": [
+  {
+   "summary": "Outside law firms that want to defend Alaska against tort and employment claims get twenty pages to reply to the Department of Law's December 23rd request.",
+   "traces_to": [
+    "V01",
+    "V02",
+    "V08",
+    "V11",
+    "V18"
+   ],
+   "link_to_next": "BUT"
+  },
+  {
+   "summary": "One question in the request asks each firm to describe its technology, from e-discovery tools and matter management systems to generative AI.",
+   "traces_to": [
+    "V03",
+    "V17"
+   ],
+   "link_to_next": "THEREFORE"
+  },
+  {
+   "summary": "The same question asks how the firm protects client confidentiality and privilege with that technology.",
+   "traces_to": [
+    "V04"
+   ],
+   "link_to_next": "BUT"
+  },
+  {
+   "summary": "The Department of Law says the request is not a binding offer and does not commit it to award any contract.",
+   "traces_to": [
+    "V12"
+   ],
+   "link_to_next": "THEREFORE"
+  },
+  {
+   "summary": "The next move is the firms', with written responses due January 12th at 2 PM Alaska time and questions due January 7th.",
+   "traces_to": [
+    "V05",
+    "V06",
+    "V07"
+   ]
+  }
+ ]
+}

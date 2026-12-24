@@ -1,0 +1,136 @@
+{
+ "producer": "velocity-producer-script-1",
+ "proposition": "Alaska artists have until the last minute of December 31st to enter Governor Kreiss-Tomkins's holiday card competition, whose winning art goes on his 2027 card, and the rules say AI art is prohibited and will not be considered a valid entry.",
+ "viewer": "An Alaska artist, parent or teacher on LinkedIn or Facebook who makes art by hand and wants to know whether, how and by when an entry for the governor's card can go in.",
+ "payoff_frame": "A hand drawn 5 to 7 card finished on the desk beside an envelope addressed to the Office of the Governor, P.O. Box 110001, Juneau, as the drawn clock reaches 11:59 p.m. December 31st, held as the closing frame.",
+ "mandatories": [
+  "AI art wording is the release's: prohibited, not a valid entry (V03); never a definition, detection method or wider AI policy",
+  "Never the state's or administration's first AI rule, never one of the governor's AI promises",
+  "Size 'should' fit 5 by 7 (V11), never 'must'",
+  "Address on screen is the P.O. Box only (V14); the email address is killed",
+  "V16 attributed to the governor, never asserted",
+  "No age, grade, prize or print count; never 'students can enter'",
+  "Alert: deadline 2026-12-31, entries close 11:59 p.m. December 31st"
+ ],
+ "target_runtime_s": 32,
+ "claims": [
+  {
+   "id": "V01",
+   "text": "Governor Jonathan Kreiss-Tomkins announced the administration's first annual Holiday Card Competition.",
+   "source_url": "https://gov.alaska.gov/governor-kreiss-tomkins-announces-2027-holiday-card-competition/",
+   "quote": "Today, Governor Jonathan Kreiss-Tomkins announced the administration's first annual Holiday Card Competition."
+  },
+  {
+   "id": "V02",
+   "text": "The governor's office released the holiday card competition announcement on December 21st.",
+   "source_url": "https://gov.alaska.gov/governor-kreiss-tomkins-announces-2027-holiday-card-competition/",
+   "quote": "Dec 21, 2026"
+  },
+  {
+   "id": "V03",
+   "text": "AI art is prohibited in the competition and will not be considered a valid entry.",
+   "source_url": "https://gov.alaska.gov/governor-kreiss-tomkins-announces-2027-holiday-card-competition/",
+   "quote": "AI art is prohibited and will not be considered as a valid entry."
+  },
+  {
+   "id": "V04",
+   "text": "Submissions open December 22nd at 9 a.m.",
+   "source_url": "https://gov.alaska.gov/governor-kreiss-tomkins-announces-2027-holiday-card-competition/",
+   "quote": "Submissions open December 22 at 9:00 AM and close at 11:59 PM on December 31."
+  },
+  {
+   "id": "V05",
+   "text": "Submissions close on December 31st.",
+   "source_url": "https://gov.alaska.gov/governor-kreiss-tomkins-announces-2027-holiday-card-competition/",
+   "quote": "Submissions open December 22 at 9:00 AM and close at 11:59 PM on December 31."
+  },
+  {
+   "id": "V06",
+   "text": "The submission window closes at 11:59 p.m.",
+   "source_url": "https://gov.alaska.gov/governor-kreiss-tomkins-announces-2027-holiday-card-competition/",
+   "quote": "Submissions open December 22 at 9:00 AM and close at 11:59 PM on December 31."
+  },
+  {
+   "id": "V07",
+   "text": "Mailed submissions must be postmarked before the closing time and date.",
+   "source_url": "https://gov.alaska.gov/governor-kreiss-tomkins-announces-2027-holiday-card-competition/",
+   "quote": "Mailed submissions must be post marked before the closing time and date."
+  },
+  {
+   "id": "V08",
+   "text": "The winning art will be sent to thousands of recipients.",
+   "source_url": "https://gov.alaska.gov/governor-kreiss-tomkins-announces-2027-holiday-card-competition/",
+   "quote": "whose art will be featured on his 2027 holiday card ... and sent to thousands of recipients"
+  },
+  {
+   "id": "V09",
+   "text": "The winning art will be featured on the governor's 2027 holiday card.",
+   "source_url": "https://gov.alaska.gov/governor-kreiss-tomkins-announces-2027-holiday-card-competition/",
+   "quote": "whose art will be featured on his 2027 holiday card"
+  },
+  {
+   "id": "V10",
+   "text": "The governor will select the winner from statewide entrants.",
+   "source_url": "https://gov.alaska.gov/governor-kreiss-tomkins-announces-2027-holiday-card-competition/",
+   "quote": "statewide entrants"
+  },
+  {
+   "id": "V11",
+   "text": "Art should be formatted to fit a 5 by 7 inch card or reflect a 5 to 7 ratio.",
+   "source_url": "https://gov.alaska.gov/governor-kreiss-tomkins-announces-2027-holiday-card-competition/",
+   "quote": "Art should be formatted to fit a 5\u00d77\u201d card or the dimensions should reflect a 5:7 ratio."
+  },
+  {
+   "id": "V12",
+   "text": "The guidelines say art should speak to Alaskan culture and values.",
+   "source_url": "https://gov.alaska.gov/governor-kreiss-tomkins-announces-2027-holiday-card-competition/",
+   "quote": "Art should speak to Alaskan culture and values."
+  },
+  {
+   "id": "V13",
+   "text": "Emailed entries are accepted as PDF, JPG or PNG files.",
+   "source_url": "https://gov.alaska.gov/governor-kreiss-tomkins-announces-2027-holiday-card-competition/",
+   "quote": "Acceptable digital formats are PDF, JPG, and PNG files."
+  },
+  {
+   "id": "V14",
+   "text": "Mailed entries go to the Office of the Governor at P.O. Box 110001 in Juneau.",
+   "source_url": "https://gov.alaska.gov/governor-kreiss-tomkins-announces-2027-holiday-card-competition/",
+   "quote": "P.O. Box 110001"
+  },
+  {
+   "id": "V15",
+   "text": "Governor Kreiss-Tomkins said he hopes the competition will be the first of many initiatives to strengthen creative expression in Alaska's communities and schools.",
+   "source_url": "https://gov.alaska.gov/governor-kreiss-tomkins-announces-2027-holiday-card-competition/",
+   "quote": "We hope this competition will be the first of many initiatives to strengthen creative expression in Alaska's communities and schools."
+  },
+  {
+   "id": "V16",
+   "text": "The governor said the competition will help celebrate the depth and diversity of the arts in Alaska.",
+   "source_url": "https://gov.alaska.gov/governor-kreiss-tomkins-announces-2027-holiday-card-competition/",
+   "quote": "Our Holiday Card Competition will help us to celebrate the depth and diversity of the arts"
+  }
+ ],
+ "fact_check": {
+  "by": "fact-checker",
+  "signed": [
+   "V01",
+   "V02",
+   "V03",
+   "V04",
+   "V05",
+   "V06",
+   "V07",
+   "V08",
+   "V09",
+   "V10",
+   "V11",
+   "V12",
+   "V13",
+   "V14",
+   "V15",
+   "V16"
+  ],
+  "open_flags": []
+ }
+}

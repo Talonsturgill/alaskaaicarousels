@@ -4,12 +4,12 @@
  "edition": "2026-12-23-velocity-2",
  "lane": "velocity",
  "round": "plan",
- "attempt": 1,
+ "attempt": 2,
  "debate_round": 0,
  "cut_round": 0,
  "suspicious": false,
  "plan_sha": null,
- "voice_sha": "c2dbd341e2143a5c41985d4a16b993ced171d7952ef0569313a3b0bf72711185",
+ "voice_sha": "145cb9b9b633da3429137f95784ebc5433fb612d662954475c4c5d42b26fba8d",
  "plan_verdict": null,
  "final": {},
  "history": [
@@ -38,11 +38,37 @@
    "voice_sha": "c2dbd341e2143a5c41985d4a16b993ced171d7952ef0569313a3b0bf72711185",
    "seconds": 30.39,
    "notes": []
+  },
+  {
+   "at": "2026-12-24T07:15:37Z",
+   "round": "plan",
+   "event": "archived",
+   "why": "revoice: Re-lock to the takes the film mixes: voice_takes.py voiced a second, untagged set (different prompt digest, 5.43 to 6.49 s) while video_kit prep and voice use the deck_reel cache (5.71, 6.8, 6.46, 4.67, 5.15 s), so prep refused lines l2 and l3 past their locked end. Same lines, same signature, cached takes, no new paid take.",
+   "to": "attempts/1"
+  },
+  {
+   "at": "2026-12-24T07:15:37Z",
+   "round": "voice",
+   "event": "revoiced",
+   "to": "voice",
+   "why": "Re-lock to the takes the film mixes: voice_takes.py voiced a second, untagged set (different prompt digest, 5.43 to 6.49 s) while video_kit prep and voice use the deck_reel cache (5.71, 6.8, 6.46, 4.67, 5.15 s), so prep refused lines l2 and l3 past their locked end. Same lines, same signature, cached takes, no new paid take.",
+   "revoices": 1
+  },
+  {
+   "at": "2026-12-24T07:15:40Z",
+   "round": "plan",
+   "event": "voice locked",
+   "voice_sha": "145cb9b9b633da3429137f95784ebc5433fb612d662954475c4c5d42b26fba8d",
+   "seconds": 30.54,
+   "notes": []
   }
  ],
  "review_round": 0,
  "cuts": [],
  "panel": "judge",
  "deadline_utc": "2026-12-24T10:05:03Z",
- "voice_lines": 5
+ "voice_lines": 5,
+ "revoices": 1,
+ "needs_replan": false,
+ "animatic_plan_sha": null
 }

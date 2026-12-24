@@ -1,0 +1,57 @@
+{
+  "post_copy": "NOAA's seabed AI gets about 94 percent of its sand and mud calls right and only about 78 percent of its bedrock calls.\n\nSame model, same Gulf of Alaska floor. On December 22nd NOAA Fisheries gave it one headline figure of about 12 percent error, and that number hides the weak side.\n\nThe rest holds up. Results from different survey years agreed 95 percent of the time at similar locations. Two sonar frequencies did as well as five. The maps resolve the floor finer than 30 meters. That sharpness is why the rock figure belongs on the map.\n\nThe carousel drops from the whole Gulf to one 30 meter cell. Along the way sit the sand and rock split, the 95 percent repeat test, the frequency result and a legend card of every number.\n\nIf you fish, permit or protect habitat on the Gulf floor, what does one wrong bedrock call cost you?\n\n#GulfOfAlaska #SeafloorMapping #FisheriesScience",
+  "hook_chars": 118,
+  "total_chars": 881,
+  "hashtags": [
+    "#GulfOfAlaska",
+    "#SeafloorMapping",
+    "#FisheriesScience"
+  ],
+  "first_comment": "Sources, primary first\nNOAA Fisheries, Alaska Fisheries Science Center, using deep learning to determine substrate types in the Gulf of Alaska, December 22nd, 2026, https://www.fisheries.noaa.gov/feature-story/using-deep-learning-determine-substrate-types-gulf-alaska\nLimnology and Oceanography Methods (Crossref record), Agarwal, Rooper and Williams, Seabed classification in the Gulf of Alaska from acoustic surveys using deep learning, published online February 19th, 2026, https://api.crossref.org/works/10.1002/lom3.70037\nThe running file of Alaska AI decisions, sourced and dated, is at https://alaskaaihq.com\nWorked a Gulf of Alaska survey or used these habitat maps? Add the context the numbers leave out in a reply below.",
+  "document_title": "AI Reads the Gulf of Alaska Seafloor at 12 Percent Error",
+  "search_title": "Gulf of Alaska Seafloor Deep Learning Map Accuracy",
+  "search_description": "NOAA Fisheries says a deep learning model mapped Gulf of Alaska seabed types from sonar at about 12 percent error, in cells finer than 30 meters.",
+  "media_credits": "",
+  "slide_copy_corrections": [
+    {
+      "slide": 2,
+      "field": "body",
+      "was": "NOAA's Alaska Fisheries Science Center says it classifies seabed type from Gulf of Alaska acoustic surveys. Its maps show the seafloor's shape and type with about 12 percent error.",
+      "now": "NOAA's Alaska Fisheries Science Center says the model classifies seabed type from Gulf of Alaska acoustic surveys. Its maps show the seafloor's shape and type with about 12 percent error.",
+      "why": "Clarity and accuracy. \"it\" right after \"Center\" reads as the center doing the classifying. The model does it. Still 30 words, claims C01, C06, C02 unchanged."
+    },
+    {
+      "slide": 3,
+      "field": "body",
+      "was": "When the model called sand or mud, it was right about 94 percent of the time. When it called bedrock, it was right about 78 percent of the time. Soft bottom reads clean. A rock call is a lead to check.",
+      "now": "When the model called sand or mud, it was right about 94 percent of the time. Its bedrock calls were right about 78 percent of the time. Soft bottom reads clean. A rock call is a lead to check.",
+      "why": "Word budget. The headline plus the 41-word body came to exactly 50, and 55 with the region tags. This gets the body to 39 words and cuts one comma while keeping C03 and C04 intact."
+    },
+    {
+      "slide": 4,
+      "field": "body",
+      "was": "The study compared results from different survey years at similar locations. They agreed 95 percent of the time. A map that holds still between surveys is a map a manager can plan around.",
+      "now": "The study checked its results across different survey years at similar locations. A map that holds still between surveys is a map a manager can plan around.",
+      "why": "Duplication. The old body repeated the caption's sentence \"Results from different survey years agreed 95 percent of the time at similar locations\" almost word for word, and the headline already gives the 95 percent. Now 27 words, 36 with the headline. Claim C10 unchanged."
+    }
+  ],
+  "aftercare": [
+    "Post this draft Tuesday December 29th or Wednesday December 30th, 8 to 11am AKT. Tuesday through Thursday mornings are the strongest slots, and Christmas Eve and the holiday weekend are weak. Drafts arrive daily and posting cadence is your call.",
+    "Paste the sources block as the first comment within 60 seconds of posting, every URL as plain raw text.",
+    "Reply properly to every comment in the first 90 minutes, especially fishers, permit staff and habitat scientists answering the bedrock question.",
+    "After 48 hours, write down saves, comments, shares and likes (in that order of weight) and compare them with the trailing median."
+  ],
+  "claims_used": [
+    "C01",
+    "C02",
+    "C03",
+    "C04",
+    "C05",
+    "C06",
+    "C07",
+    "C08",
+    "C09",
+    "C10"
+  ],
+  "notes": "post_copy is /home/user/alaskaaicarousels/out/2026-12-23/caption.txt byte for byte with the trailing newline dropped. I found no factual error in it. Every figure maps to C01, C02, C03, C04, C08, C09 and C10, and the precision figures are read correctly as the share of calls that were right. hook_chars and total_chars are the caption_check figures recorded in winner.md (118 and 881). The study line in the source block uses the Crossref API URL listed in claims.json. The reader-friendly equivalent is https://doi.org/10.1002/lom3.70037 (same DOI) if the showrunner prefers it. The source block has no killed claims, no gravel, no five-class list and no NOAA-attributed kHz range. It has no prose colons and no banned words. On the slides, 01 and 05 through 09 pass the voice, date, colon, dash, cannot and banned-word checks as written."
+}

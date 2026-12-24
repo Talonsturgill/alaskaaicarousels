@@ -102,7 +102,7 @@ Tonal arc: dark and quiet 01 to 02 with one lit pool, warming as sediment enters
 2. **COPY**
 - kicker `NOAA FISHERIES, DECEMBER 22ND` (C01)
 - headline `A deep learning model reads the seafloor by sound.` (C01, C06), 50 chars, broken `A deep learning model` / `reads the seafloor` / `by sound.`
-- body `NOAA's Alaska Fisheries Science Center says it classifies seabed type from Gulf of Alaska acoustic surveys. Its maps show the seafloor's shape and type with about 12 percent error.` (C01, C06, C02), 30 words
+- body `NOAA's Alaska Fisheries Science Center says the model classifies seabed type from Gulf of Alaska acoustic surveys. Its maps show the seafloor's shape and type with about 12 percent error.` (C01, C06, C02), 30 words
 - loop line `NOT EVERY BOTTOM READS THE SAME.` (C03, C04)
 - map labels `KODIAK ISLAND`, `KODIAK` (gazetteer)
 - scale bar label `10 KM` [design]
@@ -132,7 +132,7 @@ Tonal arc: dark and quiet 01 to 02 with one lit pool, warming as sediment enters
 1. **Beat.** The split, the deck's argument: where the map is sure and where it isn't. Inherits "not every bottom reads the same", plants "would a second survey agree?".
 2. **COPY**
 - headline `Sure on sand and mud. Less sure on rock.` (C03, C04), 40 chars, broken `Sure on sand and mud.` / `Less sure on rock.`
-- body `When the model called sand or mud, it was right about 94 percent of the time. When it called bedrock, it was right about 78 percent of the time. Soft bottom reads clean. A rock call is a lead to check.` (C03, C04), 41 words
+- body `When the model called sand or mud, it was right about 94 percent of the time. Its bedrock calls were right about 78 percent of the time. Soft bottom reads clean. A rock call is a lead to check.` (C03, C04), 41 words
 - region tag 1 `SAND AND MUD 94` (C03)
 - region tag 2 `BEDROCK 78` (C04)
 - honesty tag `ILLUSTRATION, TO SCALE`
@@ -165,7 +165,7 @@ Tonal arc: dark and quiet 01 to 02 with one lit pool, warming as sediment enters
 1. **Beat.** Proof it holds still: different survey years agree. Inherits "would a second survey agree?", plants "how does it hear the bottom at all?".
 2. **COPY**
 - headline `Different years, same answer, 95 percent of the time.` (C10), 53 chars, broken `Different years,` / `same answer, 95 percent` / `of the time.`
-- body `The study compared results from different survey years at similar locations. They agreed 95 percent of the time. A map that holds still between surveys is a map a manager can plan around.` (C10), 34 words
+- body `The study checked its results across different survey years at similar locations. A map that holds still between surveys is a map a manager can plan around.` (C10), 27 words (copywriter polish)
 - grid tag `DRAWN AT THE PUBLISHED RATE`
 - honesty tag `ILLUSTRATION, TO SCALE`
 - scale bar label `100 M` [design]

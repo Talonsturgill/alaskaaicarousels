@@ -1,127 +1,130 @@
 {
- "run_date": "2026-12-23",
- "carousel_no": 141,
- "effort": "medium",
- "date_note": "Fired 2026-12-24 06:02 UTC; Anchorage date 2026-12-23 read CLEAR on run_guard (no runs/2026-12-23), so it is the run date.",
- "phases": {
-  "wake": {
-   "status": "done",
-   "artifacts": [
-    "out/2026-12-23/plan.md",
-    "out/2026-12-23/HANDOFF.md"
-   ]
+  "run_date": "2026-12-23",
+  "carousel_no": 141,
+  "effort": "medium",
+  "date_note": "Fired 2026-12-24 06:02 UTC; Anchorage date 2026-12-23 read CLEAR on run_guard (no runs/2026-12-23), so it is the run date.",
+  "phases": {
+    "wake": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-12-23/plan.md",
+        "out/2026-12-23/HANDOFF.md"
+      ]
+    },
+    "craft_refresh": {
+      "status": "done",
+      "artifacts": [
+        "knowledge/FIELD_NOTES.md"
+      ]
+    },
+    "research": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-12-23/scouts/",
+        "out/2026-12-23/findings_merged.json",
+        "out/2026-12-23/pdf/"
+      ],
+      "scout_gate": "PASS (5 FULL, policy EMPTY_DECLARED 2/3)"
+    },
+    "claims": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-12-23/claims.json",
+        "out/2026-12-23/briefs/3-1-fact-checker-1.md"
+      ],
+      "claims_gate": "PASS 122/122 usable, 97 primary; 33 killed; 28 flagged needs_softening (wording must soften, not assert)",
+      "stories_surviving": 16
+    },
+    "docket": {
+      "status": "done",
+      "artifacts": [
+        "ledger/docket.json",
+        "ledger/agency_ai.json",
+        "scripts/ask_answers.py",
+        "scripts/site_build.py"
+      ],
+      "note": "watch.json bills unchanged (HB259, SB250), 0 hearings, 29 candidates dropped (same session-34 bills plus 3 FR notices off topic), failed none. agency_watch failed none. Added ferc-cook-inlet-lng-import-terminal; updated FNSB 2026-42, Petersburg (adopted), RCA Chugach (comments closed, pending-decision); 8 rotten items re-verified unchanged. Ask payload was 1,460 bytes over the ceiling; lossless packing of empty fields bought 2,109 bytes, headroom now 649 bytes (under 5,000). 24 items deferred past budget, carry to tomorrow. Agency record law-outside-counsel-torts-rfi added; 226297 ruled not AI (co-pilot seat)."
+    },
+    "gas_watch": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-12-23/cron_health.json",
+        "out/2026-12-23/gaswatch_health.json",
+        "docs/"
+      ],
+      "lines": [
+        "SITE SIGN-OFF: PASS, 358 pages, 18 checks",
+        "GAS WATCH: PASS, read 2026-12-23, 141 days on record, chart present",
+        "GAS WATCH LIVE: PASS, checked 2026-12-24T06:47:50Z, late post repaired by dispatching gaswatch.yml on main (run 51528961399) and waiting for Pages, re-audit PASS",
+        "CRON HEALTH: PASS, every scheduled workflow checked, no repairs needed",
+        "SITE FIXES: ask payload lossless packing (empty fields and checked ship absent) to bring the ask box back under its 190,000 byte inline ceiling after the Cook Inlet LNG docket item; all browser suites pass on 8 devices"
+      ]
+    },
+    "selection": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-12-23/candidates.json",
+        "out/2026-12-23/freshness.json",
+        "out/2026-12-23/story_guard.json",
+        "out/2026-12-23/selection.md",
+        "out/2026-12-23/view_choices.json",
+        "out/2026-12-23/work/beat_rank.json"
+      ],
+      "lead": "noaa-seabed-deep-learning",
+      "deck_room": "out/2026-12-23/room/ (init, lane deck, round brief)"
+    },
+    "directors_room": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-12-23/treatments/",
+        "out/2026-12-23/selection.md",
+        "out/2026-12-23/storyboard.md"
+      ],
+      "winner": "Treatment 1 THE SCALE DESCENT, with treatment 3's error-bar-first hook and echogram (05) and treatment 2's turn line",
+      "dossier_check": "PASS 9/9",
+      "social_feedback": "[] no action"
+    },
+    "copy": {
+      "status": "done",
+      "voice": false,
+      "artifacts": [
+        "out/2026-12-23/caption.txt",
+        "out/2026-12-23/copy.json",
+        "out/2026-12-23/caption_report.json",
+        "out/2026-12-23/captions/"
+      ],
+      "caption_gate": "PASS 881 chars hook 118 (--copy, last)",
+      "reel_brief": "out/2026-12-23/reel/brief.json (fact_check unsigned)"
+    },
+    "art_build": "pending",
+    "pixel_review": "pending",
+    "flow_review": "pending",
+    "assemble": "pending",
+    "scoring": "pending",
+    "ship": "pending",
+    "upgrade": "pending",
+    "gmail": "pending",
+    "retro": "pending",
+    "velocity": {
+      "status": "in_progress",
+      "worktree": "/home/user/velocity-worktree",
+      "editions": [
+        "2026-12-23-velocity-1",
+        "2026-12-23-velocity-2",
+        "2026-12-23-velocity-3"
+      ],
+      "stage": "fact-checkers briefed"
+    }
   },
-  "craft_refresh": {
-   "status": "done",
-   "artifacts": [
-    "knowledge/FIELD_NOTES.md"
-   ]
-  },
-  "research": {
-   "status": "done",
-   "artifacts": [
-    "out/2026-12-23/scouts/",
-    "out/2026-12-23/findings_merged.json",
-    "out/2026-12-23/pdf/"
-   ],
-   "scout_gate": "PASS (5 FULL, policy EMPTY_DECLARED 2/3)"
-  },
-  "claims": {
-   "status": "done",
-   "artifacts": [
-    "out/2026-12-23/claims.json",
-    "out/2026-12-23/briefs/3-1-fact-checker-1.md"
-   ],
-   "claims_gate": "PASS 122/122 usable, 97 primary; 33 killed; 28 flagged needs_softening (wording must soften, not assert)",
-   "stories_surviving": 16
-  },
-  "docket": {
-   "status": "done",
-   "artifacts": [
-    "ledger/docket.json",
-    "ledger/agency_ai.json",
-    "scripts/ask_answers.py",
-    "scripts/site_build.py"
-   ],
-   "note": "watch.json bills unchanged (HB259, SB250), 0 hearings, 29 candidates dropped (same session-34 bills plus 3 FR notices off topic), failed none. agency_watch failed none. Added ferc-cook-inlet-lng-import-terminal; updated FNSB 2026-42, Petersburg (adopted), RCA Chugach (comments closed, pending-decision); 8 rotten items re-verified unchanged. Ask payload was 1,460 bytes over the ceiling; lossless packing of empty fields bought 2,109 bytes, headroom now 649 bytes (under 5,000). 24 items deferred past budget, carry to tomorrow. Agency record law-outside-counsel-torts-rfi added; 226297 ruled not AI (co-pilot seat)."
-  },
-  "gas_watch": {
-   "status": "done",
-   "artifacts": [
-    "out/2026-12-23/cron_health.json",
-    "out/2026-12-23/gaswatch_health.json",
-    "docs/"
-   ],
-   "lines": [
-    "SITE SIGN-OFF: PASS, 358 pages, 18 checks",
-    "GAS WATCH: PASS, read 2026-12-23, 141 days on record, chart present",
-    "GAS WATCH LIVE: PASS, checked 2026-12-24T06:47:50Z, late post repaired by dispatching gaswatch.yml on main (run 51528961399) and waiting for Pages, re-audit PASS",
-    "CRON HEALTH: PASS, every scheduled workflow checked, no repairs needed",
-    "SITE FIXES: ask payload lossless packing (empty fields and checked ship absent) to bring the ask box back under its 190,000 byte inline ceiling after the Cook Inlet LNG docket item; all browser suites pass on 8 devices"
-   ]
-  },
-  "selection": {
-   "status": "done",
-   "artifacts": [
-    "out/2026-12-23/candidates.json",
-    "out/2026-12-23/freshness.json",
-    "out/2026-12-23/story_guard.json",
-    "out/2026-12-23/selection.md",
-    "out/2026-12-23/view_choices.json",
-    "out/2026-12-23/work/beat_rank.json"
-   ],
-   "lead": "noaa-seabed-deep-learning",
-   "deck_room": "out/2026-12-23/room/ (init, lane deck, round brief)"
-  },
-  "directors_room": {
-   "status": "done",
-   "artifacts": [
-    "out/2026-12-23/treatments/",
-    "out/2026-12-23/selection.md",
-    "out/2026-12-23/storyboard.md"
-   ],
-   "winner": "Treatment 1 THE SCALE DESCENT, with treatment 3's error-bar-first hook and echogram (05) and treatment 2's turn line",
-   "dossier_check": "PASS 9/9",
-   "social_feedback": "[] no action"
-  },
-  "copy": {
-   "status": "in_progress",
-   "voice": false,
-   "artifacts": [
-    "out/2026-12-23/briefs/6-2-caption-director-1.md",
-    "out/2026-12-23/briefs/6-2-caption-director-2.md",
-    "out/2026-12-23/briefs/inputs/caption_burns.txt"
-   ]
-  },
-  "art_build": "pending",
-  "pixel_review": "pending",
-  "flow_review": "pending",
-  "assemble": "pending",
-  "scoring": "pending",
-  "ship": "pending",
-  "upgrade": "pending",
-  "gmail": "pending",
-  "retro": "pending",
-  "velocity": {
-   "status": "in_progress",
-   "worktree": "/home/user/velocity-worktree",
-   "editions": [
-    "2026-12-23-velocity-1",
-    "2026-12-23-velocity-2",
-    "2026-12-23-velocity-3"
-   ],
-   "stage": "fact-checkers briefed"
+  "view_scorecard": {
+    "status": "done",
+    "artifacts": [
+      "out/2026-12-23/view_scorecard.txt",
+      "ledger/views/scorecard.json",
+      "docs/views.json"
+    ],
+    "mode": "exploit",
+    "follows_30d": 105.0,
+    "best_follow_beat": "energy_data_centers"
   }
- },
- "view_scorecard": {
-  "status": "done",
-  "artifacts": [
-   "out/2026-12-23/view_scorecard.txt",
-   "ledger/views/scorecard.json",
-   "docs/views.json"
-  ],
-  "mode": "exploit",
-  "follows_30d": 105.0,
-  "best_follow_beat": "energy_data_centers"
- }
 }

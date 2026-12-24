@@ -1,0 +1,404 @@
+{
+ "scenes": {
+  "desk": {
+   "set": "office",
+   "set_args": {},
+   "actors": [],
+   "props": [
+    {
+     "id": "beat",
+     "type": "chip",
+     "x": -3000,
+     "y": -3000,
+     "args": {
+      "text": " ",
+      "fill": "#000"
+     }
+    }
+   ],
+   "events": [
+    {
+     "prop": "beat",
+     "act": "show",
+     "at": {
+      "line": "l1",
+      "word": "pages"
+     }
+    },
+    {
+     "prop": "beat",
+     "act": "show",
+     "at": {
+      "line": "l5",
+      "word": "January"
+     }
+    }
+   ]
+  },
+  "rfi": {
+   "set": "office",
+   "set_args": {},
+   "actors": [
+    {
+     "id": "o",
+     "cast": "official",
+     "x": 330,
+     "facing": 1,
+     "emotion": "neutral"
+    }
+   ],
+   "props": [
+    {
+     "id": "rfi",
+     "type": "notice",
+     "x": 740,
+     "y": 700,
+     "args": {
+      "ref": "STATE OF ALASKA, DEPT OF LAW",
+      "title": "REQUEST FOR INFORMATION",
+      "subtitle": "Torts and employment claims outside counsel",
+      "rows": [
+       "Issued December 23rd",
+       "Responses may not exceed 20 pages",
+       "Excluding attachments",
+       "Civil Division"
+      ]
+     }
+    }
+   ],
+   "events": [
+    {
+     "prop": "rfi",
+     "act": "cascade",
+     "at": {
+      "line": "l1",
+      "word": "pitch"
+     }
+    },
+    {
+     "actor": "o",
+     "gesture": "present",
+     "at": {
+      "line": "l1",
+      "word": "court"
+     },
+     "target": "prop:rfi.center"
+    },
+    {
+     "prop": "rfi",
+     "act": "highlight",
+     "at": {
+      "line": "l1",
+      "word": "cap"
+     },
+     "args": {
+      "row": 2
+     }
+    },
+    {
+     "prop": "rfi",
+     "act": "mark",
+     "at": {
+      "line": "l1",
+      "word": "reply"
+     },
+     "args": {
+      "row": 3
+     }
+    }
+   ]
+  },
+  "firm": {
+   "set": "office",
+   "set_args": {},
+   "actors": [
+    {
+     "id": "r",
+     "cast": "reader",
+     "x": 320,
+     "facing": 1,
+     "emotion": "worried"
+    }
+   ],
+   "props": [
+    {
+     "id": "q",
+     "type": "notice",
+     "x": 740,
+     "y": 700,
+     "args": {
+      "ref": "RFI, OUTSIDE COUNSEL",
+      "title": "YOUR TECHNOLOGY",
+      "subtitle": "One question on the form",
+      "rows": [
+       "Describe your use of technology",
+       "E-discovery tools",
+       "Matter management systems",
+       "Client confidentiality and privilege"
+      ]
+     }
+    },
+    {
+     "id": "ai",
+     "type": "chip",
+     "x": 760,
+     "y": 1040,
+     "args": {
+      "text": "GENERATIVE AI",
+      "fill": "#c0392b"
+     }
+    }
+   ],
+   "events": [
+    {
+     "actor": "r",
+     "gesture": "point",
+     "at": {
+      "line": "l2",
+      "word": "describe"
+     },
+     "target": "prop:q.row1"
+    },
+    {
+     "prop": "q",
+     "act": "highlight",
+     "at": {
+      "line": "l2",
+      "word": "technology"
+     },
+     "args": {
+      "row": 1
+     }
+    },
+    {
+     "prop": "q",
+     "act": "mark",
+     "at": {
+      "line": "l2",
+      "word": "matter"
+     },
+     "args": {
+      "row": 3
+     }
+    },
+    {
+     "prop": "ai",
+     "act": "show",
+     "at": {
+      "line": "l2",
+      "word": "generative"
+     }
+    },
+    {
+     "actor": "r",
+     "gesture": "walk",
+     "at": {
+      "line": "l5",
+      "word": "move"
+     },
+     "to_x": 620
+    }
+   ]
+  },
+  "file": {
+   "set": "office",
+   "set_args": {},
+   "actors": [
+    {
+     "id": "r",
+     "cast": "reader",
+     "x": 360,
+     "facing": 1,
+     "emotion": "neutral"
+    }
+   ],
+   "props": [
+    {
+     "id": "cf",
+     "type": "notice",
+     "x": 740,
+     "y": 720,
+     "args": {
+      "ref": "OUTSIDE COUNSEL",
+      "title": "CLIENT FILE",
+      "subtitle": "Illustration",
+      "rows": [
+       "Client communications",
+       "Legal advice",
+       "Case strategy"
+      ]
+     }
+    }
+   ],
+   "events": [
+    {
+     "actor": "r",
+     "gesture": "reach",
+     "at": {
+      "line": "l3",
+      "word": "protects"
+     },
+     "target": "prop:cf.center"
+    },
+    {
+     "prop": "cf",
+     "act": "stamp",
+     "at": {
+      "line": "l3",
+      "word": "privilege"
+     },
+     "args": {
+      "text": "PRIVILEGED",
+      "sub": "CLIENT FILE",
+      "rot": -8,
+      "x": 270,
+      "y": 118
+     }
+    }
+   ]
+  },
+  "terms": {
+   "set": "office",
+   "set_args": {},
+   "actors": [
+    {
+     "id": "o",
+     "cast": "official",
+     "x": 780,
+     "facing": -1,
+     "emotion": "neutral"
+    }
+   ],
+   "props": [
+    {
+     "id": "terms",
+     "type": "notice",
+     "x": 330,
+     "y": 700,
+     "args": {
+      "ref": "STATE OF ALASKA, DEPT OF LAW",
+      "title": "TERMS OF THIS REQUEST",
+      "subtitle": "Request for information only",
+      "rows": [
+       "Information gathering",
+       "Form revised February 2024",
+       "Civil Division"
+      ]
+     }
+    }
+   ],
+   "events": [
+    {
+     "actor": "o",
+     "gesture": "turn",
+     "at": {
+      "line": "l4",
+      "word": "Department"
+     }
+    },
+    {
+     "actor": "o",
+     "gesture": "headshake",
+     "at": {
+      "line": "l4",
+      "word": "not"
+     }
+    },
+    {
+     "prop": "terms",
+     "act": "stamp",
+     "at": {
+      "line": "l4",
+      "word": "contract"
+     },
+     "args": {
+      "text": "NOT BINDING",
+      "sub": "NO AWARD PROMISED",
+      "rot": -6,
+      "x": 270,
+      "y": 118
+     }
+    }
+   ]
+  }
+ },
+ "shots": {
+  "s1a": {
+   "scene": "desk",
+   "component": "V2Stack"
+  },
+  "s1b": {
+   "scene": "rfi",
+   "subject": "actor:o.chest"
+  },
+  "s1c": {
+   "scene": "rfi",
+   "subject": "prop:rfi.center",
+   "camera": [
+    {
+     "dy": 170
+    }
+   ]
+  },
+  "s2a": {
+   "scene": "firm",
+   "subject": "actor:r.chest"
+  },
+  "s2b": {
+   "scene": "firm",
+   "subject": "prop:q.center",
+   "camera": [
+    {
+     "dy": 170
+    }
+   ]
+  },
+  "s2c": {
+   "scene": "firm",
+   "subject": "prop:ai.center"
+  },
+  "s3a": {
+   "scene": "file",
+   "subject": "actor:r.chest",
+   "angle": "high"
+  },
+  "s3b": {
+   "scene": "file",
+   "subject": "prop:cf.center",
+   "camera": [
+    {
+     "dy": 170
+    }
+   ]
+  },
+  "s4a": {
+   "scene": "terms",
+   "subject": "actor:o.chest"
+  },
+  "s4b": {
+   "scene": "terms",
+   "subject": "prop:terms.center",
+   "camera": [
+    {
+     "dy": 170
+    }
+   ]
+  },
+  "s5a": {
+   "scene": "firm",
+   "subject": "actor:r.chest"
+  },
+  "s5b": {
+   "scene": "desk",
+   "component": "V2Stack"
+  }
+ },
+ "captions": true,
+ "tag": "ILLUSTRATION",
+ "grade": {
+  "warmth": 0.06,
+  "vignette": 0.45,
+  "grain": 0.05,
+  "bloom": 0.35
+ }
+}
