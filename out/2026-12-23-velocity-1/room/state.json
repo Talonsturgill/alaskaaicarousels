@@ -3,22 +3,14 @@
  "version": 1,
  "edition": "2026-12-23-velocity-1",
  "lane": "velocity",
- "round": "cut",
- "attempt": 1,
+ "round": "plan",
+ "attempt": 2,
  "debate_round": 0,
- "cut_round": 1,
+ "cut_round": 0,
  "suspicious": false,
- "plan_sha": "fd9ebb51396f47815fc427d5e84c004b9c24ab86443436f6b507fb26c0fc7e08",
- "voice_sha": "943f7299110cf2c40641cf1e35d31c1bc32275c61dd60f8a4c642d81b746d11c",
- "plan_verdict": {
-  "stage": "plan",
-  "pass": true,
-  "room_skipped": true,
-  "why": "owner, December 17th, 2026: velocity skips the animatic review",
-  "plan_sha": "fd9ebb51396f47815fc427d5e84c004b9c24ab86443436f6b507fb26c0fc7e08",
-  "voice_sha": "943f7299110cf2c40641cf1e35d31c1bc32275c61dd60f8a4c642d81b746d11c",
-  "at": "2026-12-24T07:50:30Z"
- },
+ "plan_sha": null,
+ "voice_sha": "08d5578bd0ec3e9ea6537dad9f27ca27db32b53b2777c8a0d599b0063bdd3a57",
+ "plan_verdict": null,
  "final": {},
  "history": [
   {
@@ -65,6 +57,35 @@
    "event": "cut failed",
    "route": "rerender",
    "fixes": 1
+  },
+  {
+   "at": "2026-12-24T08:05:52Z",
+   "round": "cut",
+   "event": "archived",
+   "why": "revoice: Judge round 1 routed three_metaphors and S-ids to beats; script rewritten (five new lines, signed by fact-checker-velocity-1-r2), new beats_r2 with THEREFORE, BUT, BUT, BUT links",
+   "to": "attempts/1"
+  },
+  {
+   "at": "2026-12-24T08:05:52Z",
+   "round": "beats",
+   "event": "revoiced",
+   "to": "beats",
+   "why": "Judge round 1 routed three_metaphors and S-ids to beats; script rewritten (five new lines, signed by fact-checker-velocity-1-r2), new beats_r2 with THEREFORE, BUT, BUT, BUT links",
+   "revoices": 1
+  },
+  {
+   "at": "2026-12-24T08:05:53Z",
+   "round": "voice",
+   "event": "beats broken",
+   "beats": 5
+  },
+  {
+   "at": "2026-12-24T08:07:05Z",
+   "round": "plan",
+   "event": "voice locked",
+   "voice_sha": "08d5578bd0ec3e9ea6537dad9f27ca27db32b53b2777c8a0d599b0063bdd3a57",
+   "seconds": 31.51,
+   "notes": []
   }
  ],
  "review_round": 1,
@@ -89,5 +110,7 @@
  "panel": "judge",
  "deadline_utc": "2026-12-24T10:15:33Z",
  "voice_lines": 5,
- "animatic_plan_sha": "fd9ebb51396f47815fc427d5e84c004b9c24ab86443436f6b507fb26c0fc7e08"
+ "animatic_plan_sha": null,
+ "revoices": 1,
+ "needs_replan": false
 }

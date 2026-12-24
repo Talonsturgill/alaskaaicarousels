@@ -103,7 +103,7 @@
        "start_s": 2.3,
        "duration_s": 1.38,
        "purpose": "Show who pays, a traveler walking into the Anchorage checkpoint with a bag",
-       "what_the_viewer_sees": "A traveler with a carry on walks across the terminal toward a CLEAR pod on travelers",
+       "what_the_viewer_sees": "Under the terminal's glass wall, with the Chugach and a parked jet behind it, a traveler walks across the terrazzo toward a CLEAR pod on travelers",
        "what_it_adds_beyond_the_words": "the checkpoint itself, a kiosk pod ahead of the security line",
        "action": {
         "who": "the traveler",
@@ -154,8 +154,8 @@
        "start_s": 3.68,
        "duration_s": 3.22,
        "purpose": "Pin the price to its source, CLEAR's own listed rate, read on listed",
-       "what_the_viewer_sees": "Close on CLEAR's price sheet, the row CLEAR plus, $219 a year lights up on listed, billed annually below it",
-       "what_it_adds_beyond_the_words": "the price is CLEAR's own listing, billed annually, not an airport fee",
+       "what_the_viewer_sees": "On the same dark counter as the card, CLEAR's own page: $219 annually lights up on listed, with over 150 lanes and 65 airports under it",
+       "what_it_adds_beyond_the_words": "the price is CLEAR's national listing, and the network it buys, over 150 lanes at 65 airports",
        "action": {
         "who": "the price sheet",
         "verb": "lights up its listed price row",
@@ -215,8 +215,8 @@
        "start_s": 6.9,
        "duration_s": 1.84,
        "purpose": "Show the airport announcing the opening, the official presenting its notice on open",
-       "what_the_viewer_sees": "An airport official presents a notice headed Launch of CLEAR at Ted Stevens Anchorage International Airport on open",
-       "what_it_adds_beyond_the_words": "who announced it, the Alaska International Airport System",
+       "what_the_viewer_sees": "In the terminal, an airport official holds up the release headed Launch of CLEAR, Ted Stevens Anchorage, and presents it on open: South Terminal, CLEAR+ lanes",
+       "what_it_adds_beyond_the_words": "who announced it, the airport system, and where the lanes are, the South Terminal",
        "action": {
         "who": "the airport official",
         "verb": "presents the launch notice",
@@ -229,8 +229,8 @@
          "acts_on_words": "open",
          "verb": "presents the launch notice",
          "peak_s": 8.277,
-         "objective": "open a faster lane at the South Terminal",
-         "obstacle": "every passenger still goes through TSA screening",
+         "objective": "bring CLEAR's ID lanes to the South Terminal checkpoint",
+         "obstacle": "no CLEAR lane anywhere in Alaska before this one",
          "entrance": "E3",
          "entrance_why": "already at the notice when the cut arrives"
         }
@@ -266,7 +266,7 @@
        "start_s": 8.74,
        "duration_s": 3.88,
        "purpose": "Make first in Alaska a place, the coast traces and Anchorage is pinned",
-       "what_the_viewer_sees": "A map of Alaska traces its coast on first, then a single pin drops on Anchorage on Alaska, the only one in the state",
+       "what_the_viewer_sees": "On a terminal display panel, a map of Alaska traces its coast on first, then a single pin drops on Anchorage on Alaska, the only one in the state",
        "what_it_adds_beyond_the_words": "the scale, one pin in a state this size, and where Anchorage sits",
        "action": {
         "who": "the Alaska map",
@@ -348,8 +348,8 @@
          "peak_s": 13.086,
          "objective": "get through Anchorage's checkpoint faster",
          "obstacle": "a two hundred nineteen dollar yearly fee and TSA screening still ahead",
-         "entrance": "E2",
-         "entrance_why": "walks up to the pod from the concourse"
+         "entrance": "E1",
+         "entrance_why": "already at the pod, mid reach, the walk from s1b finished off screen"
         }
        ],
        "props_and_labels": [
@@ -383,8 +383,8 @@
        "start_s": 15.64,
        "duration_s": 2.5,
        "purpose": "Show the order of the route, CLEAR lane first and TSA screening still after it",
-       "what_the_viewer_sees": "Close on a checkpoint sheet, step one CLEAR plus lane is ticked, then step two TSA screening lights up on TSA",
-       "what_it_adds_beyond_the_words": "every passenger still goes through TSA screening, CLEAR only replaces the ID check",
+       "what_the_viewer_sees": "On the dark counter, a card titled Two steps: Identity, CLEAR+ lane is ticked on lanes, then Bags, screening belt lights up on TSA",
+       "what_it_adds_beyond_the_words": "what CLEAR covers is the identity step, the bag screening still follows it",
        "action": {
         "who": "the checkpoint sheet",
         "verb": "lights up TSA screening",
@@ -414,7 +414,7 @@
          "why": "a quiet concourse bed under the voice"
         }
        ],
-       "caption_chunk": "THEN TSA, FOR EVERYONE",
+       "caption_chunk": "ID FIRST, BAGS NEXT",
        "framing": "medium close",
        "scene": "route"
       }
@@ -459,8 +459,8 @@
          "peak_s": 19.011,
          "objective": "get through Anchorage's checkpoint faster",
          "obstacle": "a two hundred nineteen dollar yearly fee and TSA screening still ahead",
-         "entrance": "E4",
-         "entrance_why": "the same traveler seen from the other side"
+         "entrance": "E1",
+         "entrance_why": "already facing the pod, now seen from the pod's side"
         }
        ],
        "props_and_labels": [
@@ -557,12 +557,12 @@
        "shot_id": "s5a",
        "start_s": 23.66,
        "duration_s": 3.48,
-       "purpose": "Bring back the traveler, pointing to who CLEAR says pays less",
-       "what_the_viewer_sees": "The traveler points at a rate sheet, the row military service members lights on military, then government employees is ticked",
-       "what_it_adds_beyond_the_words": "CLEAR's own terms name service members and government employees",
+       "purpose": "Bring back the traveler, turning to the card that names who CLEAR says pays less",
+       "what_the_viewer_sees": "In the terminal the traveler turns to CLEAR's rate card beside her as the row Military, lower lights on military under List, $219, then nods as Government, lower lights on government",
+       "what_it_adds_beyond_the_words": "the lower rate set against the list price of $219, before the new number lands",
        "action": {
-        "who": "the traveler",
-        "verb": "points at the military row",
+        "who": "the rate card",
+        "verb": "lights its military row",
         "peak_s": 24.262,
         "peak_word": "military"
        },
@@ -570,12 +570,12 @@
         {
          "cast_id": "reader",
          "acts_on_words": "military",
-         "verb": "points at the military row",
+         "verb": "turns to look at the lit military row",
          "peak_s": 24.262,
          "objective": "get through Anchorage's checkpoint faster",
          "obstacle": "the full price is two hundred nineteen dollars",
-         "entrance": "E2",
-         "entrance_why": "walks in from the pod to the rate sheet"
+         "entrance": "E1",
+         "entrance_why": "already at the rate card in the terminal, mid point"
         }
        ],
        "props_and_labels": [
@@ -587,11 +587,11 @@
        "camera": {
         "angle": "medium",
         "move": "truck",
-        "motivated_by": "the traveler's point",
+        "motivated_by": "the traveler's look toward the card",
         "easing": "standard"
        },
        "carry_into_next_cut": "the sheet's last row carries onto the card",
-       "transition": "cut on the point",
+       "transition": "cut on the look",
        "sound": [
         {
          "type": "ambience",
@@ -670,13 +670,13 @@
  "music": {
   "track_id": "lfm_roller_fever",
   "in_at_frame": 0,
-  "ending": "The bed plays to the last frame (the track is too short for its real ending).",
+  "ending": "The track's real ending lands on the last frame: its final chord strikes on the downbeat at 30.36 s and rings out under the payoff hold to the last frame.",
   "edits_on_downbeats": true,
   "bpm": 130.4,
-  "skip_s": 0.11,
-  "fade_s": 1.84,
-  "drop_at_s": 6.44,
-  "real_ending": false,
+  "skip_s": 104.99,
+  "fade_s": 0.12,
+  "drop_at_s": null,
+  "real_ending": true,
   "beats": [
    0.0,
    0.46,
@@ -779,10 +779,10 @@
  "key_idea_metaphors": {
   "candidates": [
    "a price tag on a member card",
-   "a single pin on a map of Alaska",
-   "a face outline swept by a scan line"
+   "a turnstile that only opens for a paid card",
+   "a ticket stub torn at the gate"
   ],
-  "chosen": "the member card, opened and closed on"
+  "chosen": "a price tag on a member card, because the film is about what a yearly membership costs and who pays less, and one tag that can be struck and replaced on the same card shows both prices in a single object; the turnstile reads as a barrier CLEAR does not put up (every member still goes on to TSA screening), and a ticket stub reads as a one time fare, not a yearly fee"
  },
- "notes": "Illustration throughout, no real likeness of any traveler, official or CLEAR staff. Prices and face first wording are CLEAR's, never the airport's. South Terminal only, no eGate shown. Cut round 1 (A12): faster-whisper writes the two spoken prices as $219 and $125, so the cut is measured on its own whisper transcript with only those two figures written out as the words said."
+ "notes": "Cut round 3: the house office set is replaced by a drawn South Terminal (glass curtain wall, the Chugach, terrazzo floor, stanchions), the map sits on a terminal display panel, the ILLUSTRATION tag is drawn at 56 px by each shot, every letter sits inside x 120 to 900, and the music lands its real ending in the last two seconds. Illustration throughout, no real likeness of any traveler, official or CLEAR staff. Prices and face first wording are CLEAR's, never the airport's. South Terminal only, no eGate shown. Cut round 1 (A12): faster-whisper writes the two spoken prices as $219 and $125, so the cut is measured on its own whisper transcript with only those two figures written out as the words said."
 }

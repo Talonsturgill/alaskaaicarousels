@@ -8,7 +8,8 @@ canvas#art{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:0}
 h1{left:128px;top:166px;width:824px;font-family:"Fraunces",serif;font-weight:420;font-variation-settings:"opsz" 144,"SOFT" 60;font-size:52px;line-height:1.1;letter-spacing:-0.02em;white-space:nowrap}
 .lab{position:absolute;z-index:3;left:208px;width:340px;font-family:"Archivo",sans-serif;font-weight:440;font-stretch:92%;font-size:28px;line-height:1.2;color:#8FA3B3;transform:translateY(-50%);white-space:nowrap}
 .val{position:absolute;z-index:3;left:548px;width:404px;font-family:"Archivo",sans-serif;font-weight:600;font-stretch:92%;font-size:30px;line-height:1.2;color:#F4F8FF;font-variant-numeric:tabular-nums;transform:translateY(-50%);white-space:nowrap}
-.val.cite{left:300px;width:652px;font-size:24px;line-height:1.25;white-space:normal}
+.val.cite{left:548px;width:404px;font-size:24px;line-height:1.22;white-space:normal}
+.val.focus{font-weight:700}
 .fx{position:absolute;z-index:3;font-family:"JetBrains Mono",monospace;font-weight:500;white-space:nowrap}
 </style></head>
 <body data-contacts='[{"what":"the legend card, cast onto the lit shelf relief under its lower-left","shadow":[[247,1181,26,10]],"ground":[[247,1229,26,10]]}]' data-ink='[{"hex":"#FFC72C","means":"the 30 m map cell, as the swatch on the map cell row","state":"present"}]'>
@@ -53,8 +54,8 @@ window.renderReady = (async () => {
   const lay = document.getElementById('rows');
   ROWS.forEach(([l, v], i) => {
     const a = document.createElement('div'); a.className = 'lab'; a.textContent = l; a.style.top = cy(i) + 'px'; lay.appendChild(a);
-    const b = document.createElement('div'); b.className = 'val' + (i === 7 ? ' cite' : ''); b.textContent = v;
-    b.style.top = (cy(i) - (i === 6 ? 9 : 0)) + 'px'; lay.appendChild(b);
+    const b = document.createElement('div'); b.className = 'val' + (i === 7 ? ' cite' : '') + (i === 2 ? ' focus' : ''); b.textContent = v;
+    b.style.top = cy(i) + 'px'; lay.appendChild(b);
   });
 
   const cv = document.getElementById('art'), cx = cv.getContext('2d');
@@ -69,7 +70,7 @@ window.renderReady = (async () => {
   const rc = document.createElement('canvas'); rc.width = GW; rc.height = GH;
   const rx = rc.getContext('2d'), rimg = rx.createImageData(GW, GH), rd = rimg.data;
   const az = 315 * Math.PI / 180, el = 24 * Math.PI / 180, L = [Math.cos(el) * Math.sin(az), -Math.cos(el) * Math.cos(az), Math.sin(el)];
-  const PC = [230, 1235], PR = 420;
+  const PC = [540, 1250], PR = 640;   // the pool sits under the card's foot, so the relief runs the full width under its cast
   const ABYSS = [2, 10, 18], SHELF = [11, 44, 64], LIT = [159, 199, 214];
   for (let j = 0; j < GH; j++) for (let i = 0; i < GW; i++) {
     const X = i * GS, Y = j * GS, ll = proj.invert([X, Y]), o = (j * GW + i) * 4;
@@ -87,7 +88,7 @@ window.renderReady = (async () => {
       const k = Math.pow(shade, 1.25) * m * 0.95;
       c = base.map((v, q) => v + (LIT[q] - v) * k);
     }
-    c = c.map((v, q) => ABYSS[q] + (v - ABYSS[q]) * 0.25 * 3.4);          // the relief at 25 percent of its F1 strength (x3.4 for the lattice's own low key)
+    c = c.map((v, q) => ABYSS[q] + (v - ABYSS[q]) * (Y > 1100 ? 0.45 : 0.25) * 3.4);          // the relief at 25 percent of its F1 strength (x3.4 for the lattice's own low key), 45 percent under the card's foot so its cast has lit tone to darken
     rd[o] = c[0]; rd[o + 1] = c[1]; rd[o + 2] = c[2]; rd[o + 3] = 255;
   }
   rx.putImageData(rimg, 0, 0);
@@ -96,7 +97,7 @@ window.renderReady = (async () => {
   // ---- the card: soft cast below it, a vertical face grade, a lit top edge
   const CX0 = 80, CY0 = 120, CW = 920, CH = 1060, RAD = 6;
   const card = g => { g.beginPath(); g.roundRect(CX0, CY0, CW, CH, RAD); };
-  cx.save(); cx.shadowColor = 'rgba(0,0,0,0.45)'; cx.shadowBlur = 48; cx.shadowOffsetY = 12 * 2;   // shadow units are bitmap px
+  cx.save(); cx.shadowColor = 'rgba(0,0,0,0.75)'; cx.shadowBlur = 80; cx.shadowOffsetY = 18 * 2; cx.shadowOffsetX = 6 * 2;   // shadow units are bitmap px; cast falls SE, away from the key
   cx.fillStyle = '#06192A'; card(cx); cx.fill(); cx.restore();
   const fg = cx.createLinearGradient(0, CY0, 0, CY0 + CH); fg.addColorStop(0, '#0B2C40'); fg.addColorStop(1, '#06192A');
   cx.fillStyle = fg; card(cx); cx.fill();
@@ -105,11 +106,14 @@ window.renderReady = (async () => {
   sheen.addColorStop(0, 'rgba(159,199,214,0.06)'); sheen.addColorStop(1, 'rgba(159,199,214,0)');
   cx.fillStyle = sheen; cx.fillRect(CX0, CY0, CW, CH);
   cx.fillStyle = 'rgba(90,200,240,0.40)'; cx.fillRect(CX0, CY0, CW, 2);
+  // the lee edges, opposite the lit top edge
+  cx.fillStyle = 'rgba(2,10,18,0.6)'; cx.fillRect(CX0, CY0 + CH - 1.5, CW, 1.5); cx.fillRect(CX0 + CW - 1.5, CY0, 1.5, CH);
   cx.restore();
 
   // row hairlines, one stroke
   cx.save(); cx.strokeStyle = 'rgba(244,248,255,0.18)'; cx.lineWidth = 0.75; cx.beginPath();
-  for (let i = 0; i <= ROWS.length; i++) { const y = RY0 + PITCH * i; cx.moveTo(128, y); cx.lineTo(952, y); } cx.stroke(); cx.restore();
+  for (let i = 0; i <= ROWS.length; i++) { if (i === 2 || i === 3) continue; const y = RY0 + PITCH * i; cx.moveTo(128, y); cx.lineTo(952, y); } cx.stroke();
+  cx.strokeStyle = 'rgba(244,248,255,0.30)'; cx.beginPath(); for (const i of [2, 3]) { const y = RY0 + PITCH * i; cx.moveTo(128, y); cx.lineTo(952, y); } cx.stroke(); cx.restore();   // row 3, the bedrock row, is the landing
 
   // ---- specimen tiles, multi-material plan relief lit by the deck key (az 315, el 24)
   const lin = h => [1, 3, 5].map(k => Math.pow(parseInt(h.substr(k, 2), 16) / 255, 2.2));
@@ -138,8 +142,8 @@ window.renderReady = (async () => {
   cx.save(); TK.forEach((on, k) => { const x = 134 + k * 10;
     if (on) { cx.fillStyle = '#5AC8F0'; cx.fillRect(x, cy(5) - 14, 4, 28); }
     else { cx.strokeStyle = '#46545F'; cx.lineWidth = 1; cx.setLineDash([3, 2]); cx.strokeRect(x + 0.5, cy(5) - 13.5, 3, 27); } }); cx.restore();
-  // row 7: twenty 6 px pips under the value, one per virtual computer
-  const pips = []; for (let k = 0; k < 20; k++) pips.push([548 + 3 + k * 11, cy(6) + 24]);
+  // row 7: twenty 6 px squares in the swatch column, a 5 x 4 ISOTYPE block, one per virtual computer
+  const pips = []; for (let r = 0; r < 4; r++) for (let k = 0; k < 5; k++) pips.push([156 - 22 + k * 11, cy(6) - 16.5 + r * 11]);
   cx.save(); cx.fillStyle = '#8FA3B3'; pips.forEach(p => cx.fillRect(p[0] - 3, p[1] - 3, 6, 6)); cx.restore();
   // rows 8 and 9: a small mono bullet
   cx.save(); cx.fillStyle = '#8FA3B3'; [7, 8].forEach(i => cx.fillRect(153, cy(i) - 3, 6, 6)); cx.restore();
@@ -158,7 +162,7 @@ window.renderReady = (async () => {
     { what: 'the gold cell swatch on the map cell row', rect: [131, cy(4) - 25, 50, 50] },
     { what: 'sand and mud specimen tile', rect: [128, cy(1) - 28, 56, 56] },
     { what: 'bedrock specimen tile', rect: [128, cy(2) - 28, 56, 56] },
-    { what: 'twenty compute pips', rect: [548, cy(6) + 20, 222, 8] }
+    { what: 'twenty compute pips', rect: [129, cy(6) - 22, 54, 44] }
   ];
   window.__akAssert = [
     { what: 'twenty cloud virtual computers', expect: 20, points: pips, unit: 'pips' },

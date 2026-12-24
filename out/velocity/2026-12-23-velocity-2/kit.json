@@ -260,7 +260,9 @@
   },
   "reply": {
    "set": "office",
-   "set_args": {},
+   "set_args": {
+    "easel_x": 2600
+   },
    "actors": [
     {
      "id": "r",

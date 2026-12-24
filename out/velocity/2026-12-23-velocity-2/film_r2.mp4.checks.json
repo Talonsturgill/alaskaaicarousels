@@ -1,19 +1,17 @@
 {
- "sha256": "ced57d3382c5e486d9d414d2dd1dc4a2882894430626e4bad330e22d18333af5",
+ "sha256": "5ae89a6d3fa09afc1c8b580d49260a1ffa8a7f47d14c6777396045cad221fc4d",
  "sound_check": {
   "check": "sound_check",
   "version": 3,
   "file": "out/velocity/2026-12-23-velocity-2/film_r2.mp4",
   "voice_only": false,
-  "verdict": "fail",
-  "failures": [
-   "the voice sits 16.7 dB over the music while it speaks, want 21 to 26 (the music is over the voice)"
-  ],
+  "verdict": "pass",
+  "failures": [],
   "measurements": {
    "seconds": 31.94,
    "integrated_lufs": -16.0,
    "lra": 2.2,
-   "true_peak_dbtp": -3.1,
+   "true_peak_dbtp": -2.6,
    "narrated": true,
    "lufs_target": -16.0,
    "short_term_max_lufs": -14.8,
@@ -32,10 +30,10 @@
    "bed_read_from": "quietest tenth",
    "voice_stem_matched_seconds": 28.08,
    "voice_lufs_while_speaking": -15.9,
-   "music_lufs_while_speaking": -32.6,
-   "voice_over_music_db": 16.7,
-   "music_in_pauses_lufs": -58.4,
-   "pause_music_under_voice_db": 42.5
+   "music_lufs_while_speaking": -38.0,
+   "voice_over_music_db": 22.1,
+   "music_in_pauses_lufs": -51.0,
+   "pause_music_under_voice_db": 35.1
   },
   "thresholds": {
    "lufs": [
@@ -64,8 +62,8 @@
   "measurements": {
    "seconds_sampled": 32.0,
    "samples": 64,
-   "mean_frame_change": 13.2,
-   "mean_change_after_pan_zoom": 12.8,
+   "mean_frame_change": 13.26,
+   "mean_change_after_pan_zoom": 12.87,
    "cuts": 11,
    "compositions": 12,
    "composition_seconds": [
@@ -83,8 +81,8 @@
     5.0
    ],
    "dominant_share": 0.156,
-   "live_motion_median": 0.0665,
-   "live_motion_mean": 0.0811,
+   "live_motion_median": 0.0664,
+   "live_motion_mean": 0.0817,
    "black_seconds": 0.0,
    "opening_first_frame_black": false,
    "opening_first_second_motion": 0.0408,

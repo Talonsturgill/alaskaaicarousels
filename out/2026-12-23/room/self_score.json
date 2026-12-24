@@ -1,0 +1,39 @@
+{
+ "hard_fails": "all clear on the plan; A1 A3 M1 T1 T4 T5 D4 are n/a until render",
+ "items": {
+  "hook_test": true,
+  "hook_concrete_noun": true,
+  "hook_answered": true,
+  "first_change_1_5s": true,
+  "nothing_off_hook": true,
+  "links_but_therefore": true,
+  "stake_line": true,
+  "one_fact_per_sentence": false,
+  "three_metaphors": true,
+  "adds_beyond_words": true,
+  "no_static_line_over_3s": true,
+  "one_signal_per_word": true,
+  "pairs_mean": true,
+  "sound_off_ease": true,
+  "verb_objective_obstacle": true,
+  "entrances_fit": true,
+  "recurring_job": true,
+  "moving_holds_one_focal": true,
+  "lengths_vary_payoff_hold": true,
+  "half_cuts_carry": true,
+  "ambient_quarter": true,
+  "j_l_cuts": true,
+  "effects_count_reason": true,
+  "downbeats_real_ending": false,
+  "pace_pause": true,
+  "loops_to_frame_0": true,
+  "length_l3": false
+ },
+ "total": 92,
+ "no_fields": {
+  "one_fact_per_sentence": "beats[5].lines[0].text, line 6 has three number runs (30, 94, 78) in the locked voice",
+  "downbeats_real_ending": "video_kit.py music --voice ran (topi_reta_flower_power, 100 bpm, real ending): 6 of 16 cuts on beat, edits_on_downbeats stays false",
+  "length_l3": "length_s 35.7, and the locked voice alone runs 35.22 s"
+ },
+ "source": "director plan reply, round plan attempt 1; downbeats note updated after music snap"
+}

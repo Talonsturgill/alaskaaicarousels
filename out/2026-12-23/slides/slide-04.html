@@ -45,11 +45,16 @@ window.renderReady = (async () => {
   const A_ = [], B_ = [];
   for (let r = 0; r < GN; r++) for (let c = 0; c < GN; c++) { const m = matField(GX + (c + 0.5) * C, GY + (r + 0.5) * C); A_.push(m); B_.push(m); }
   const split = [], pr = mulberry32(SEED);
-  while (split.length < 5) {
-    const c = Math.floor(pr() * GN), r = Math.floor(pr() * GN);
-    if (c === GOLD[0] && r === GOLD[1]) continue;
+  // a split cell sits INSIDE a uniform region (all 8 neighbours share its year A material), never on a region edge where it reads as a bevel
+  const interior = (c, r, need) => { let n = 0; for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) { if (!dc && !dr) continue;
+      const cc = c + dc, rr = r + dr; if (cc < 0 || rr < 0 || cc >= GN || rr >= GN) continue; if (A_[rr * GN + cc] === A_[r * GN + c]) n++; else return false; }
+    return n >= need; };
+  for (let tries = 0; split.length < 5 && tries < 4000; tries++) {
+    const c = Math.floor(pr() * GN), r = Math.floor(pr() * GN), need = tries < 3000 ? 8 : 5;
+    if (Math.abs(c - GOLD[0]) <= 1 && Math.abs(r - GOLD[1]) <= 1) continue;
+    if (!interior(c, r, need)) continue;
     if (split.some(([c2, r2]) => Math.hypot(c - c2, r - r2) < 3)) continue;
-    split.push([c, r]); const k = r * GN + c; B_[k] = (A_[k] + 1 + Math.floor(pr() * 2)) % 3;
+    const k = r * GN + c; split.push([c, r]); B_[k] = A_[k] === 2 ? 0 : 2;             // year B is the contrasting material: rock in soft ground, sand in rock
   }
   const matAt = (X, Y) => {
     const u = (X - GX) / C, v = (Y - GY) / C;
@@ -59,25 +64,25 @@ window.renderReady = (async () => {
   };
 
   // heights in CSS px: sand ripples (14 px, warp 0.6), mud burrow dimples (22 px disc), jointed bedrock (35 and 125 degrees, 30 px)
-  const dimple = (X, Y) => { const S = 22, ci = Math.floor(X / S), cj = Math.floor(Y / S); let d = 0;
+  const dimple = (X, Y) => { const S = 15, ci = Math.floor(X / S), cj = Math.floor(Y / S); let d = 0;
     for (let j = cj - 1; j <= cj + 1; j++) for (let i = ci - 1; i <= ci + 1; i++) {
       const hsh = Math.imul(i * 73856093 ^ j * 19349663, 2654435761) >>> 0, jx = (hsh & 1023) / 1023, jy = ((hsh >>> 10) & 1023) / 1023;
-      const px = (i + 0.2 + 0.6 * jx) * S, py = (j + 0.2 + 0.6 * jy) * S, q = ((X - px) ** 2 + (Y - py) ** 2) / 22;
+      const px = (i + 0.2 + 0.6 * jx) * S, py = (j + 0.2 + 0.6 * jy) * S, q = ((X - px) ** 2 + (Y - py) ** 2) / 11;
       if (q < 9) d += -1.2 * Math.exp(-q) + 0.7 * Math.exp(-((Math.sqrt(q) - 1.7) ** 2) * 2.2); }   // the burrow and its thrown-up rim
     return d; };
   const c35 = Math.cos(35 * Math.PI / 180), s35 = Math.sin(35 * Math.PI / 180), c125 = Math.cos(125 * Math.PI / 180), s125 = Math.sin(125 * Math.PI / 180);
-  const groove = a => { const f = a / 30 - Math.floor(a / 30); return -0.55 * Math.max(0, 1 - Math.abs(f - 0.5) * 2 / 0.22) ** 2; };
+  const groove = a => { const f = a / 30 - Math.floor(a / 30); return -1.7 * Math.max(0, 1 - Math.abs(f - 0.5) * 2 / 0.12) ** 1.5; };   // joints cut 1.7 px deep, 3.6 px wide, so the key gives them a dark NW wall and a lit SE lip
   const height = (X, Y) => {
     const m = matAt(X, Y); let h = 3.2 * at(fBase, X, Y);
     if (m === 0) { const w = 0.6 * 14 * at(fWarp, X, Y) * 2.2; h += 0.9 * Math.sin(2 * Math.PI * (X * 0.42 + Y * 0.91 + w) / 14); }
-    else if (m === 1) h += -0.6 + dimple(X, Y) + 0.45 * at(fRough, X * 2.6, Y * 2.6);
-    else { const wj = 7 * at(fWarp, X * 1.3, Y * 1.3), a = X * c35 + Y * s35 + wj, b = X * c125 + Y * s125 - wj; h += 2.2 + Math.min(groove(a), groove(b)) + 1.1 * at(fRough, X, Y) + 0.6 * at(fRough, X * 2.3, Y * 2.3); }
+    else if (m === 1) h += -0.6 + dimple(X, Y) + 0.85 * at(fRough, X * 2.6, Y * 2.6);   // a rougher mud floor, so every cell centre carries texture, not only the burrows
+    else { const wj = 7 * at(fWarp, X * 1.3, Y * 1.3), a = X * c35 + Y * s35 + wj, b = X * c125 + Y * s125 - wj; h += 2.2 + Math.min(groove(a), groove(b)) + 0.55 * at(fRough, X, Y) + 0.30 * at(fRough, X * 2.3, Y * 2.3); }
     return h; };
   const lin = h => [1, 3, 5].map(i => Math.pow(parseInt(h.slice(i, i + 2), 16) / 255, 2.2));
   const ALB = [lin('#CDB98E'), lin('#7F7A66'), lin('#4A4C57')];
   const LITE = lin('#7A7F8F');
   const albedo = (X, Y, m) => { const g = 1 + 0.06 * at(fRough, X * 1.7, Y * 1.7);
-    if (m === 2) { const k = Math.max(0, Math.min(1, 0.45 + 0.9 * at(fRough, X, Y))); return ALB[2].map((v, i) => (v + (LITE[i] - v) * k) * g); }
+    if (m === 2) { const k = Math.max(0, Math.min(1, 0.25 + 0.45 * at(fRough, X, Y))); return ALB[2].map((v, i) => (v + (LITE[i] - v) * k) * g); }
     return ALB[m].map(v => v * g); };
   const bench = { height, material: matAt, albedo, spec: { 0: [0.10, 18], 1: [0.02, 8], 2: [0.25, 34] },
     light: { azDeg: 315, elDeg: 24 }, ambient: 0.32, diffuse: 0.95, ao: 0.8, shadow: 0.8, softness: 6, castLength: 40, dither: true };
@@ -95,8 +100,10 @@ window.renderReady = (async () => {
   const hm = document.createElement('canvas'); hm.width = DW; hm.height = DH; const hx = hm.getContext('2d');
   hx.drawImage(hi, 0, 0); hx.globalCompositeOperation = 'destination-in';
   const rg = hx.createRadialGradient(CX0 * 2, CY0 * 2, 0, CX0 * 2, CY0 * 2, 2 * 308);
-  rg.addColorStop(0, 'rgba(0,0,0,1)'); rg.addColorStop(0.86, 'rgba(0,0,0,1)'); rg.addColorStop(1, 'rgba(0,0,0,0)');
+  for (let i = 0; i <= 10; i++) { const t = i / 10, a = t < 0.35 ? 1 : Math.pow(2, -3.3 * ((t - 0.35) / 0.65 * 1.25) ** 2) * (1 - Math.max(0, t - 0.9) * 10); rg.addColorStop(t, 'rgba(0,0,0,' + a.toFixed(4) + ')'); }   // a long falloff, never a silhouette against the blurred field
   hx.fillStyle = rg; hx.fillRect(0, 0, DW, DH);
+  { const hb = document.createElement('canvas'); hb.width = DW; hb.height = DH; const bx = hb.getContext('2d'); bx.filter = 'blur(5px)'; bx.drawImage(hm, 0, 0); bx.filter = 'none';
+    cx.globalAlpha = 0.7; cx.drawImage(hb, 0, 0); cx.globalAlpha = 1; }   // a half-defocus ring between the sharp pool and the 12 px field
   cx.drawImage(hm, 0, 0);
   // the ping pool: m(r) = 2^(-3.3 (r/R)^2), everything outside falls into abyss
   cx.setTransform(2, 0, 0, 2, 0, 0);
@@ -104,7 +111,10 @@ window.renderReady = (async () => {
   for (let i = 0; i <= 14; i++) { const t = i / 14, r = t * 1.7, m = Math.pow(2, -3.3 * r * r); pg.addColorStop(t, 'rgba(2,10,18,' + (0.9 * (1 - m)).toFixed(4) + ')'); }
   cx.fillStyle = pg; cx.fillRect(0, 0, W, H);
   // the tray itself sits fully in the key: its corner cells keep the light the centre has
-  cx.save(); cx.beginPath(); cx.rect(GX, GY, GN * C, GN * C); cx.clip(); cx.setTransform(1, 0, 0, 1, 0, 0); cx.globalAlpha = 0.82; cx.drawImage(hi, 0, 0); cx.restore();
+  // the tray rests on the bed: a soft cast to the SE, away from the az 315 key
+  cx.save(); cx.shadowColor = 'rgba(2,10,18,0.55)'; cx.shadowBlur = 20; cx.shadowOffsetX = 12; cx.shadowOffsetY = 12; cx.fillStyle = 'rgba(2,10,18,0.45)';
+  cx.fillRect(GX, GY, GN * C, GN * C); cx.restore();
+  cx.save(); cx.beginPath(); cx.rect(GX, GY, GN * C, GN * C); cx.clip(); cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(hi, 0, 0); cx.restore();
 
   // grid hairlines 0.75 px snow 35 percent, register crosses at the four corners, the five split diagonals
   cx.save(); cx.strokeStyle = 'rgba(244,248,255,0.35)'; cx.lineWidth = 0.75; cx.beginPath();
@@ -114,9 +124,14 @@ window.renderReady = (async () => {
   for (const [x, y] of [[GX, GY], [GX + GN * C, GY], [GX, GY + GN * C], [GX + GN * C, GY + GN * C]]) {
     const ox = x === GX ? -14 : 14, oy = y === GY ? -14 : 14; cx.moveTo(x + ox - 6, y + oy); cx.lineTo(x + ox + 6, y + oy); cx.moveTo(x + ox, y + oy - 6); cx.lineTo(x + ox, y + oy + 6); }
   cx.stroke();
-  cx.strokeStyle = '#F4F8FF'; cx.lineWidth = 1.5; cx.lineCap = 'round'; cx.beginPath();
-  for (const [c, r] of split) { cx.moveTo(GX + (c + 1) * C, GY + r * C); cx.lineTo(GX + c * C, GY + (r + 1) * C); }
-  cx.stroke(); cx.restore();
+  // the tray's NW outer edge catches the key
+  cx.strokeStyle = 'rgba(244,248,255,0.6)'; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(GX, GY + GN * C); cx.lineTo(GX, GY); cx.lineTo(GX + GN * C, GY); cx.stroke();
+  cx.lineCap = 'round';
+  for (const [w, col] of [[4, 'rgba(2,10,18,0.9)'], [2, '#F4F8FF']]) {   // a 2 px snow diagonal on a 1 px abyss keyline each side
+    cx.strokeStyle = col; cx.lineWidth = w; cx.beginPath();
+    for (const [c, r] of split) { cx.moveTo(GX + (c + 1) * C, GY + r * C); cx.lineTo(GX + c * C, GY + (r + 1) * C); }
+    cx.stroke(); }
+  cx.restore();
 
   // the 05 transect: ice 1.5 px, 88 ink to 12 break on a 40 px period, through the gold cell's centre, 926 px = 600 m
   const TY = GY + (GOLD[1] + 0.5) * C, TL = 600 / M_PER_PX;

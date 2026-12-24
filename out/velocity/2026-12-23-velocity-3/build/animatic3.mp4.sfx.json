@@ -1,0 +1,32 @@
+[
+ {
+  "at_s": 0.829,
+  "what": "tag snaps onto the card",
+  "kind": "drop",
+  "gain_db": -28.0
+ },
+ {
+  "at_s": 11.461,
+  "what": "pin drops",
+  "kind": "pop",
+  "gain_db": -28.0
+ },
+ {
+  "at_s": 21.153,
+  "what": "scan beep",
+  "kind": "beep",
+  "gain_db": -28.0
+ },
+ {
+  "at_s": 27.24,
+  "what": "pen strike across the old tag",
+  "kind": "paper",
+  "gain_db": -28.0
+ },
+ {
+  "at_s": 29.485,
+  "what": "soft chime as the new tag lands",
+  "kind": "chime",
+  "gain_db": -28.0
+ }
+]

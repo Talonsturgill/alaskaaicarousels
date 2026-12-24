@@ -1,0 +1,96 @@
+[
+  {
+    "slide": 5,
+    "verdict": "revise",
+    "encoding_reads": "yes, at the 432 px thumb the two full-ramp strips (38 at y 823-887, 120 at y 999-1063) read as the live record and the three slate phantoms as switched off, before a single label is read; value and hue both carry it.",
+    "transcription": [
+      "05 / 09",
+      "Five frequencies in.",
+      "Two did the same job.",
+      "The study's full model listened at 18, 38, 70, 120 and 200 kHz. A reduced model kept only 38 and 120 kHz. Both landed near 12 percent error, per the study in Limnology and Oceanography Methods.",
+      "18 kHz",
+      "38 kHz",
+      "70 kHz",
+      "120 kHz",
+      "200 kHz",
+      "ILLUSTRATIVE RECORD",
+      "100 M ALONG TRACK",
+      "alaskaaihq.com",
+      "57.551°N 151.950°W"
+    ],
+    "transcription_diffs": [],
+    "frame_causes": {
+      "b": {"ok": true, "object": "the five echogram channel strips, x 196-1000, y 708-1142", "where": "x 196-1000, y 708-1142", "why": "Seeded speckle in the water column, a rust-capped bottom return graded through cyan and teal, a second echo under it, slate phantoms with the dashed outline on 18/70/200. The modelling the plan names survived the build. The ramp grade is compressed (see polish) but it is there."},
+      "c": {"ok": false, "where": "y 1150-1350, plus the console above the strips at y 640-700", "why": "4a promised 'a soft upward spill of their light on the console'. Tiles r2c1/r2c2 show the console above the 38 kHz strip (y 870-905) and above the 18 strip (y 640-705) as flat #020A12 with no spill. Below the 200 strip, y 1150-1350 (200 px) is flat console carrying only the tag, scale bar and fixtures. No modelled tone, no event."},
+      "d": {"ok": false, "where": "tiles r2c1, r3c1 against r2c2, r3c2: seam at x 520-560, y 708-1142", "why": "Left of the gold column the bottom return and its echo are drawn with per-column jitter: vertical stair-step columns along the rust line and a ragged lower edge (r2c1 at design x 196-520, y 820-887; r3c1 at y 940-1063). Right of the column the same return is a smooth C1 curve (r2c2, r3c2). Two different profile treatments meet exactly at the column, and the phantom strips repeat the jitter-to-smooth split. It reads as a seam, not as data."}
+    },
+    "checklist_results": [
+      {"item": "exactly five strips, labelled 18, 38, 70, 120, 200 kHz in that order top to bottom", "pass": true},
+      {"item": "strip spacing visibly uneven (log axis), 70 and 120 closest", "pass": false},
+      {"item": "only 38 and 120 lit, the other three slate with phantom outlines", "pass": true},
+      {"item": "gold column crosses all five strips, 40 px wide", "pass": true},
+      {"item": "body ends above y 600", "pass": true},
+      {"item": "ILLUSTRATIVE RECORD present and small", "pass": true}
+    ],
+    "issues": [
+      {"severity": "major", "where": "all five strips, seam at x 520-560 (tiles r2c1/r2c2, r3c1/r3c2)", "problem": "The bottom profile has hard per-column jitter (stair-stepped rust line, ragged lower edge) on the left 324 px and is smooth on the right 440 px. The change happens at the gold column, so it reads as two records spliced together.", "fix": "In the echogram raster, drive the bottom depth along track from ONE AKPOST.field(seed 20261223) C1 profile sampled at globalX for the full x 196-1000. Remove any per-column hash term from the bottom depth, or apply the same low-amplitude (at most 1 px at 2x) jitter on both sides. Then re-check that the return is continuous through x 520-560."},
+      {"severity": "major", "where": "console above each lit strip, y 640-705 and y 887-917; bottom band y 1150-1350", "problem": "4a's upward light spill is not rendered, so the console stays flat #020A12 and the lower 200 px is an eventless band.", "fix": "Under each lit strip draw a vertical OKLCH gradient from #1C5D8A at 10 percent alpha at the strip top to 0 at 120 px above it, plus a 40 px downward spill at 6 percent below the strip bottom. Add the 1 px bezel shadow (rgba(0,0,0,.6), y+1) under every strip as the depth plan specifies. For y 1150-1350, either lift the strip block 60 px (centres on the log axis from y 680 to 1050) or run the 200 kHz phantom's faint second echo and a 4 percent spill down to y 1200."},
+      {"severity": "polish", "where": "lit strips, bottom return", "problem": "The rust #9E3B24 is a 1 to 2 px line sitting over a broad cyan/teal band. The #C9D86A and #E0863A steps of the ramp barely show on the right half, so the return reads as a cyan bar with a red pinstripe instead of graded backscatter peaking in rust.", "fix": "Widen the return to the dossier's 14 px at 2x, with a Gaussian peak profile mapped through the full ramp so that #C9D86A, #E0863A and #9E3B24 each occupy about 2 px at the peak. Cut the cyan sub-band width by half."},
+      {"severity": "polish", "where": "checklist item 2, strips 70/120/200", "problem": "The rendered log axis is honest: 120 to 200 (0.222 decades) is the closest pair, not 70 to 120 (0.234). The checklist wording is wrong, not the art.", "fix": "No art change. Correct the dossier item to '120 and 200 closest' in the storyboard."},
+      {"severity": "polish", "where": "console y 500-700", "problem": "About 210 px of dead console between the body end (y 493) and the 18 kHz strip. With no spill it feels like a hole rather than a quiet field.", "fix": "Fixed by the spill above. Optionally move the strip block up 40 px."}
+    ],
+    "strengths": [
+      "The lit-against-phantom encoding reads instantly at 432 px; do not brighten the phantoms.",
+      "The dashed phantom outline and muted #8FA3B3 labels against the snow labels on lit strips make a clean, legible semantic.",
+      "The gold column is the only gold, sits exactly 40 px at x 520-560 and spans all five strips.",
+      "The type hierarchy is clean: Fraunces headline, Archivo body ending by y 493, JBM labels with tabular numerals and kHz kept in case.",
+      "Speckle density is restrained; the ramp does not tip into kitsch."
+    ],
+    "score_0_10": 7.0
+  },
+  {
+    "slide": 6,
+    "verdict": "revise",
+    "encoding_reads": "n/a, field 11a not declared for this slide; for the record the gold square half on lit sand and half on dark bedrock reads at 432 px without labels.",
+    "transcription": [
+      "06 / 09",
+      "Finer than 30 meters.",
+      "The cell size of the new Gulf of Alaska habitat maps.",
+      "UNDER 30 M",
+      "ILLUSTRATION, TO SCALE",
+      "5 M AT THE CELL",
+      "alaskaaihq.com",
+      "57.551°N 151.950°W"
+    ],
+    "transcription_diffs": [],
+    "frame_causes": {
+      "b": {"ok": true, "object": "the seabed, rippled sand meeting the raised bedrock outcrop, full width y 360-1170", "where": "x 0-1080, y 360-1170", "why": "PBR under the az 315 key. Ripple troughs are shadowed on the lee side, the outcrop casts to the lower right onto the sand, the far field falls into navy fog and the near field softens with the focus pull. This is the best-modelled object in the deck so far."},
+      "c": {"ok": false, "where": "y 1160-1350, x 0-1080 (tiles r3c1, r3c2)", "why": "The breather is declared, but 4a promised a modelled, blurred sand ridge. What rendered is a near-uniform dark olive-black 2D blob, about 190 px tall, with only a faint warm rim at its top edge. The layer stops short of the frame: a lighter strip shows along the bottom edge (y about 1340-1350) and a vertical edge at x about 1068-1080 (r3c2), where the seabed shows through. It reads as a void with a cut-out edge, not near seabed."},
+      "d": {"ok": false, "where": "outcrop contact x 520-590, y 500-1170 (tiles r2c1 right edge, r3c1 right edge, r2c2 left edge); joint lines x 120-420, y 600-720 (r2c1)", "why": "The outcrop's eastern edge is a regular comb of near-identical teeth at a fixed pitch, running straight down the frame centre. That is a threshold or displacement stair-step on the field, not jointing. The joint cracks carry a beaded ladder pattern of evenly spaced bumps (r2c1 around design x 180-260, y 640-700), which is mesh-segment aliasing of the displacement. The foreground layer edges noted under c are a reserve edge too."}
+    },
+    "checklist_results": [
+      {"item": "data-breather on the body", "pass": true},
+      {"item": "the gold square sits half on sand, half on bedrock, sharp in focus", "pass": true},
+      {"item": "foreground ridge visibly blurred and bleeding off the lower edge", "pass": false},
+      {"item": "ripples cast shadow in their troughs from the upper left", "pass": true},
+      {"item": "display over fog only, no ripple under a glyph", "pass": true},
+      {"item": "gold only on the cell outline", "pass": true}
+    ],
+    "issues": [
+      {"severity": "major", "where": "outcrop east edge, x 520-590, y 500-1170", "problem": "Sawtooth comb of regular teeth along the sand and rock contact, in a straight vertical line at frame centre. It reads as a procedural artifact, not fractured bedrock.", "fix": "In the outcrop height function, replace the hard threshold of the C1 field on the left half with smoothstep(t-0.04, t+0.04, field + 0.35*fbm(p*0.08)). This domain-warps the contact so it meanders across x 420-640, keeping the cell's half-and-half split by solving the cell centre on the warped boundary. Let jointing (35 and 125 degrees) cut the edge into blocks of varying size rather than a fixed-pitch tooth."},
+      {"severity": "major", "where": "joint lines in bedrock, x 100-560, y 560-1100", "problem": "The joints show evenly spaced bead or ladder bumps, which is displacement aliasing at the 768-segment mesh.", "fix": "Move the joint grooves from displacement to the normal map only (or raise PlaneGeometry to 1536 segments over the bedrock half), and give the groove profile a 0.15 m Gaussian width so it is wider than about 2 mesh cells."},
+      {"severity": "major", "where": "foreground ridge layer, y 1160-1350", "problem": "The 2D multiplane ridge is a flat dark blob. It doesn't cover the bottom edge or right edge (a lighter strip and a vertical seam show through), and it isn't lit as sand by the az 315 key.", "fix": "Render the ridge layer from the same three.js scene (a second sand ridge mesh at z +20 m, with the same material and key), then blur it 9 px. Or, if it stays 2D, fill it with the sand albedo #CDB98E lit at about L* 30 on its key face, with ripple modulation before the blur. Extend the layer to x -40 to 1120 and y to 1400 so nothing shows past its edge. Keep the text block where the ridge's lee falls (L* under 20) so the tag and fixtures still clear 4.5:1."},
+      {"severity": "polish", "where": "dimension call, y 895-915", "problem": "The wobbling gold near edge runs into the tops of '30 M' in 'UNDER 30 M', and the label sits on busy ripples without a knockout.", "fix": "Drop the dimension call to y 935 (extension lines down to match), and give the label a 6 px knockout pad of #06192A at 55 percent behind the text only."},
+      {"severity": "polish", "where": "bedrock albedo", "problem": "The bedrock grades to navy blue rather than #4A4C57 slate, and the lit arrises #7A7F8F barely read, so the rock looks like dark water-tinted foam at a glance.", "fix": "Cut the hemisphere fill's blue contribution on bedrock (hemisphere intensity 0.2 to 0.12), and raise the curvature-to-#7A7F8F arris term by 1.5x."},
+      {"severity": "polish", "where": "far right hollow", "problem": "The mud in the far right hollow (#7F7A66) promised by the technique stack isn't visible.", "fix": "Add the mud patch at about world (60, 0, -40) with roughness 0.95 and no ripples, or strike it from the dossier."}
+    ],
+    "strengths": [
+      "The best depth on the deck: fog to navy at the far edge, sharp focal cell and soft near field. Keep the camera and focus region.",
+      "The ripple troughs are shadowed consistently from the upper left, and the outcrop casts onto the sand.",
+      "Display and line 2 sit over the fog band only, with no ripple under any glyph.",
+      "The gold outline is draped on the terrain, read after the grade, and is the only gold on the frame.",
+      "The half-sand, half-rock cell carries the deck's 94 against 78 argument wordlessly."
+    ],
+    "score_0_10": 7.6
+  }
+]

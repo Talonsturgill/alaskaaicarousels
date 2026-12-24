@@ -8,7 +8,7 @@ import {SERIF, MONO} from '../props/props';
 // Frame 0 already reads: a solid red 20 on the stack and the stake, the State of Alaska seeking
 // lawyers to defend it in court. The stack squares up and the 20 punches on "pages". In the payoff
 // the deadline card lands on the same stack, so the last frame loops to frame 0.
-// Every letter is 52 px or more and inside x 120 to 900.
+// Every letter is 52 px or more and inside x 120 to 900 and y 240 to 1248 (T4); captions own y 1130 to 1234.
 
 type Props = {film: FilmData; shot: NShot; frame: number; cam: Cam; scene: RScene};
 
@@ -48,7 +48,9 @@ const V2Stack: React.FC<Props> = ({film, shot, frame}) => {
     card = EASE.decel(clamp01((frame - (tJan - sec(0.18))) / sec(0.32)));
     timeOn = EASE.decel(clamp01((frame - tTwo) / sec(0.22)));
   }
-  const cardY = lerp(-700, 0, card);
+  // the card slides in from the right at its own height, never across the heading above it
+  const cardY = 0;
+  const cardX = lerp(620, 0, card);
   const cardRot = lerp(-9, -2, card);
   const labels = 1 - card;
 
@@ -67,39 +69,39 @@ const V2Stack: React.FC<Props> = ({film, shot, frame}) => {
         <rect x={0} y={1286} width={W} height={6} fill="#4a5262" opacity={0.6} />
         <rect x={0} y={0} width={W} height={1300} fill="url(#v2lamp)" />
         {/* the tag and the stake, readable from frame 0 */}
-        <rect x={120} y={96} width={420} height={74} rx={12} fill="#0d1117" opacity={0.9} />
-        <text x={330} y={152} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={52}
+        <rect x={120} y={244} width={420} height={70} rx={12} fill="#0d1117" opacity={0.9} />
+        <text x={330} y={298} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={52}
           fill={AMBER} letterSpacing={2}>ILLUSTRATION</text>
-        <text x={130} y={262} fontFamily={MONO} fontWeight={700} fontSize={52} fill={AMBER} letterSpacing={3}>STATE OF ALASKA</text>
-        <text x={130} y={340} fontFamily={SERIF} fontWeight={800} fontSize={62} fill={PAPER}>seeks lawyers to</text>
-        <text x={130} y={412} fontFamily={SERIF} fontWeight={800} fontSize={62} fill={PAPER}>defend it in court</text>
-        <g transform={`translate(320 780) scale(${creep}) translate(-320 -780)`}>
+        <text x={130} y={386} fontFamily={MONO} fontWeight={700} fontSize={52} fill={AMBER} letterSpacing={3}>STATE OF ALASKA</text>
+        <text x={130} y={460} fontFamily={SERIF} fontWeight={800} fontSize={62} fill={PAPER}>seeks lawyers to</text>
+        <text x={130} y={530} fontFamily={SERIF} fontWeight={800} fontSize={62} fill={PAPER}>defend it in court</text>
+        <g transform={`translate(320 860) scale(${creep}) translate(-320 -860)`}>
           {/* twenty sheets, edges stepping down */}
           {Array.from({length: sheets}).map((_, i) => {
             const k = sheets - 1 - i;
             const fan = k < 6 ? riffle * (6 - k) * 2.6 : 0;
             const lift = k === 0 ? breath : 0;
             return (
-              <Sheet key={i} x={140 + k * 1.8 - fan * 1.6} y={540 + k * 3.6 + fan * 1.2 - lift}
+              <Sheet key={i} x={140 + k * 1.8 - fan * 1.6} y={620 + k * 3.6 + fan * 1.2 - lift}
                 rot={-3 - fan * 0.9 + (k === 0 ? breath * 0.2 : 0)} top={k === 0} />
             );
           })}
           {/* the 20, solid from frame 0, punched on "pages" */}
-          <g transform={`translate(305 760) rotate(-8) scale(${stampScale})`}>
+          <g transform={`translate(305 840) rotate(-8) scale(${stampScale})`}>
             <text x={0} y={70} textAnchor="middle" fontFamily={SERIF} fontWeight={800} fontSize={230}
               fill={RED} stroke="#7d1f16" strokeWidth={3}>20</text>
           </g>
         </g>
         {/* the right column: what the 20 means, gone when the deadline card lands */}
         <g opacity={labels}>
-          <text x={530} y={660} fontFamily={MONO} fontWeight={700} fontSize={56} fill={PAPER}>PAGE CAP</text>
-          <text x={530} y={732} fontFamily={MONO} fontWeight={700} fontSize={56} fill={PAPER}>PER FIRM</text>
-          <line x1={530} x2={880} y1={772} y2={772} stroke="#5d6676" strokeWidth={3} />
-          <text x={530} y={846} fontFamily={MONO} fontSize={52} fill="#c3cad6">EXCLUDING</text>
-          <text x={530} y={912} fontFamily={MONO} fontSize={52} fill="#c3cad6">ATTACHMENTS</text>
+          <text x={530} y={740} fontFamily={MONO} fontWeight={700} fontSize={56} fill={PAPER}>PAGE CAP</text>
+          <text x={530} y={812} fontFamily={MONO} fontWeight={700} fontSize={56} fill={PAPER}>PER FIRM</text>
+          <line x1={530} x2={880} y1={852} y2={852} stroke="#5d6676" strokeWidth={3} />
+          <text x={530} y={926} fontFamily={MONO} fontSize={52} fill="#c3cad6">EXCLUDING</text>
+          <text x={530} y={992} fontFamily={MONO} fontSize={52} fill="#c3cad6">ATTACHMENTS</text>
         </g>
         {payoff && (
-          <g transform={`translate(510 ${530 + cardY}) rotate(${cardRot} 190 270)`} opacity={card > 0 ? 1 : 0}>
+          <g transform={`translate(${510 + cardX} ${575 + cardY}) rotate(${cardRot} 190 270)`} opacity={card > 0 ? 1 : 0}>
             <rect x={8} y={12} width={380} height={540} rx={14} fill="#000" opacity={0.35} />
             <rect x={0} y={0} width={380} height={540} rx={14} fill={PAPER} />
             <rect x={0} y={0} width={380} height={104} rx={14} fill={RED} />

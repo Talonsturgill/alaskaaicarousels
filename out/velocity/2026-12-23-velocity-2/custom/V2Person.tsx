@@ -34,8 +34,8 @@ const CAMS: Record<string, {z: [number, number]; cx: [number, number]; cy: [numb
 
 const Tag: React.FC = () => (
   <g>
-    <rect x={120} y={96} width={420} height={74} rx={12} fill="#1b222c" opacity={0.88} />
-    <text x={330} y={152} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={52}
+    <rect x={120} y={244} width={420} height={70} rx={12} fill="#1b222c" opacity={0.88} />
+    <text x={330} y={298} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={52}
       fill={AMBER} letterSpacing={2}>ILLUSTRATION</text>
   </g>
 );
@@ -63,31 +63,29 @@ const V2Person: React.FC<Props> = ({film, shot, frame, scene}) => {
     const k = EASE.decel(clamp01((frame - at(film, 'l1', 'court')) / sec(0.3)));
     bg = (
       <g>
-        <rect x={142} y={212} width={760} height={540} rx={10} fill="#000" opacity={0.22} />
-        <rect x={130} y={200} width={760} height={540} rx={10} fill={PAPER} stroke={EDGE} strokeWidth={2} />
-        <rect x={130} y={200} width={760} height={140} rx={10} fill={NAVY} />
-        <rect x={130} y={310} width={760} height={30} fill={NAVY} />
-        <text x={170} y={262} fontFamily={MONO} fontWeight={700} fontSize={52} fill={PAPER} letterSpacing={2}>STATE OF ALASKA</text>
-        <text x={170} y={322} fontFamily={MONO} fontSize={52} fill="#c9d4e3">DEPT OF LAW</text>
-        <text x={170} y={428} fontFamily={SERIF} fontWeight={800} fontSize={62} fill={INK}>Outside counsel</text>
-        <rect x={150} y={462} width={720 * k} height={170} rx={10} fill={AMBER} opacity={0.8} />
-        <text x={170} y={530} fontFamily={SERIF} fontSize={56} fill={INK}>Tort and employment</text>
-        <text x={170} y={604} fontFamily={SERIF} fontSize={56} fill={INK}>claims in court</text>
+        <rect x={142} y={362} width={760} height={460} rx={10} fill="#000" opacity={0.22} />
+        <rect x={130} y={350} width={760} height={460} rx={10} fill={PAPER} stroke={EDGE} strokeWidth={2} />
+        <rect x={130} y={350} width={760} height={135} rx={10} fill={NAVY} />
+        <rect x={130} y={455} width={760} height={30} fill={NAVY} />
+        <text x={170} y={410} fontFamily={MONO} fontWeight={700} fontSize={52} fill={PAPER} letterSpacing={2}>STATE OF ALASKA</text>
+        <text x={170} y={468} fontFamily={MONO} fontSize={52} fill="#c9d4e3">DEPT OF LAW</text>
+        <text x={170} y={560} fontFamily={SERIF} fontWeight={800} fontSize={62} fill={INK}>Outside counsel</text>
+        <rect x={150} y={592} width={720 * k} height={170} rx={10} fill={AMBER} opacity={0.8} />
+        <text x={170} y={660} fontFamily={SERIF} fontSize={56} fill={INK}>Tort and employment</text>
+        <text x={170} y={734} fontFamily={SERIF} fontSize={56} fill={INK}>claims in court</text>
       </g>
     );
   } else if (id === 's2a') {
     const k = EASE.decel(clamp01((frame - at(film, 'l2', 'describe')) / sec(0.3)));
     bg = (
       <g>
-        <rect x={142} y={212} width={740} height={520} rx={6} fill="#000" opacity={0.22} />
-        <rect x={130} y={200} width={740} height={520} rx={6} fill="#fbfaf6" stroke={EDGE} strokeWidth={2} />
-        <text x={170} y={280} fontFamily={MONO} fontWeight={700} fontSize={52} fill={RED}>ONE QUESTION</text>
-        <rect x={150} y={316} width={700 * k} height={170} rx={10} fill={AMBER} opacity={0.8} />
-        <text x={170} y={384} fontFamily={SERIF} fontWeight={800} fontSize={58} fill={INK}>Describe your use</text>
-        <text x={170} y={456} fontFamily={SERIF} fontWeight={800} fontSize={58} fill={INK}>of technology</text>
-        <rect x={170} y={530} width={520} height={20} rx={10} fill="#d8d1c2" />
-        <rect x={170} y={580} width={600} height={20} rx={10} fill="#d8d1c2" />
-        <rect x={170} y={630} width={420} height={20} rx={10} fill="#d8d1c2" />
+        <rect x={142} y={362} width={740} height={340} rx={6} fill="#000" opacity={0.22} />
+        <rect x={130} y={350} width={740} height={340} rx={6} fill="#fbfaf6" stroke={EDGE} strokeWidth={2} />
+        <text x={170} y={420} fontFamily={MONO} fontWeight={700} fontSize={52} fill={RED}>ONE QUESTION</text>
+        <rect x={150} y={450} width={700 * k} height={170} rx={10} fill={AMBER} opacity={0.8} />
+        <text x={170} y={518} fontFamily={SERIF} fontWeight={800} fontSize={58} fill={INK}>Describe your use</text>
+        <text x={170} y={590} fontFamily={SERIF} fontWeight={800} fontSize={58} fill={INK}>of technology</text>
+        <rect x={170} y={648} width={520} height={16} rx={8} fill="#d8d1c2" />
       </g>
     );
   } else if (id === 's3a') {
@@ -142,14 +140,16 @@ const V2Person: React.FC<Props> = ({film, shot, frame, scene}) => {
     fg = (
       <g>
         {/* the reply desk, the twenty page stack waiting on it */}
-        <polygon points="600,930 1080,930 1080,1010 580,1010" fill="#6b4a32" />
-        <rect x={580} y={1010} width={500} height={910} fill="#4e3423" />
-        <rect x={580} y={1004} width={500} height={10} fill="#3a2618" />
+        {/* a desk at waist height: top at her hip, front panel down to the floor in front of her feet */}
+        <polygon points="610,1000 1080,1000 1080,1048 590,1048" fill="#6b4a32" />
+        <rect x={590} y={1048} width={490} height={290} fill="#4e3423" />
+        <rect x={590} y={1044} width={490} height={8} fill="#3a2618" />
+        <rect x={590} y={1330} width={490} height={14} rx={4} fill="#2e1e13" />
         {Array.from({length: 8}).map((_, i) => (
-          <rect key={i} x={660 + i * 1.5} y={900 - i * 6} width={230} height={34} rx={4} fill={i === 7 ? PAPER : '#e6dfcf'}
+          <rect key={i} x={680 + i * 1.5} y={986 - i * 6} width={220} height={26} rx={4} fill={i === 7 ? PAPER : '#e6dfcf'}
             stroke={EDGE} strokeWidth={2} />
         ))}
-        <text x={700} y={1090} fontFamily={MONO} fontWeight={700} fontSize={52} fill={PAPER}>REPLY</text>
+        <text x={700} y={1112} fontFamily={MONO} fontWeight={700} fontSize={52} fill={PAPER}>REPLY</text>
       </g>
     );
   }

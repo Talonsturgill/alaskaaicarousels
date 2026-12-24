@@ -28,8 +28,8 @@ def ch(cid, words, verb, line, word, ent, obj, obs, why=None):
 
 TRAV_OBJ = "get through Anchorage's checkpoint faster"
 TRAV_OBS = "a two hundred nineteen dollar yearly fee and TSA screening still ahead"
-OFF_OBJ = "open a faster lane at the South Terminal"
-OFF_OBS = "every passenger still goes through TSA screening"
+OFF_OBJ = "bring CLEAR's ID lanes to the South Terminal checkpoint"
+OFF_OBS = "no CLEAR lane anywhere in Alaska before this one"
 
 S = []
 def shot(line, sid, start, end, **k):
@@ -50,7 +50,7 @@ shot(0, "s1a", 0.00, 2.40, scene="card", framing="insert", angle="insert",
      cap="CLEAR PLUS, PER MEMBER")
 shot(0, "s1b", 2.40, 3.55, scene="lane", framing="wide", angle="wide",
      purpose="Show who pays, a traveler walking into the Anchorage checkpoint with a bag",
-     sees="A traveler with a carry on walks across the terminal toward a CLEAR pod on travelers",
+     sees="Under the terminal's glass wall, with the Chugach and a parked jet behind it, a traveler walks across the terrazzo toward a CLEAR pod on travelers",
      adds="the checkpoint itself, a kiosk pod ahead of the security line",
      action=("the traveler", "walks toward the CLEAR pod", 0, "travelers"),
      chars=[("reader", "travelers", "walks toward the CLEAR pod", 0, "travelers", "E3", TRAV_OBJ, TRAV_OBS, "already mid stride in the terminal when we cut in")],
@@ -60,8 +60,8 @@ shot(0, "s1b", 2.40, 3.55, scene="lane", framing="wide", angle="wide",
      sound=[AMB(2.40)], cap="AT TED STEVENS ANCHORAGE")
 shot(0, "s1c", 3.55, t2, scene="price", framing="medium close", angle="close",
      purpose="Pin the price to its source, CLEAR's own listed rate, read on listed",
-     sees="Close on CLEAR's price sheet, the row CLEAR plus, $219 a year lights up on listed, billed annually below it",
-     adds="the price is CLEAR's own listing, billed annually, not an airport fee",
+     sees="On the same dark counter as the card, CLEAR's own page: $219 annually lights up on listed, with over 150 lanes and 65 airports under it",
+     adds="the price is CLEAR's national listing, and the network it buys, over 150 lanes at 65 airports",
      action=("the price sheet", "lights up its listed price row", 0, "listed"),
      chars=[], props=[{"id": "sheet", "carries_words": "listed price"}],
      camera={"angle": "close", "move": "push in", "motivated_by": "the lit row draws the camera", "easing": "standard"},
@@ -70,8 +70,8 @@ shot(0, "s1c", 3.55, t2, scene="price", framing="medium close", angle="close",
 # ---- line 2
 shot(1, "s2a", t2, 8.70, scene="notice", framing="medium close", angle="medium",
      purpose="Show the airport announcing the opening, the official presenting its notice on open",
-     sees="An airport official presents a notice headed Launch of CLEAR at Ted Stevens Anchorage International Airport on open",
-     adds="who announced it, the Alaska International Airport System",
+     sees="In the terminal, an airport official holds up the release headed Launch of CLEAR, Ted Stevens Anchorage, and presents it on open: South Terminal, CLEAR+ lanes",
+     adds="who announced it, the airport system, and where the lanes are, the South Terminal",
      action=("the airport official", "presents the launch notice", 1, "open"),
      chars=[("official", "open", "presents the launch notice", 1, "open", "E3", OFF_OBJ, OFF_OBS, "already at the notice when the cut arrives")],
      props=[{"id": "launch", "carries_words": "the airport says"}],
@@ -80,7 +80,7 @@ shot(1, "s2a", t2, 8.70, scene="notice", framing="medium close", angle="medium",
      sound=[AMB(t2)], cap="ALASKA AIRPORT SYSTEM")
 shot(1, "s2b", 8.70, t3, scene="map", framing="medium", angle="overhead",
      purpose="Make first in Alaska a place, the coast traces and Anchorage is pinned",
-     sees="A map of Alaska traces its coast on first, then a single pin drops on Anchorage on Alaska, the only one in the state",
+     sees="On a terminal display panel, a map of Alaska traces its coast on first, then a single pin drops on Anchorage on Alaska, the only one in the state",
      adds="the scale, one pin in a state this size, and where Anchorage sits",
      action=("the Alaska map", "traces its coastline", 1, "first"),
      chars=[], props=[{"id": "ak", "carries_words": "all of Alaska", "text_on_screen": "ANCHORAGE", "at_s": wt(1, "alaska")}],
@@ -94,28 +94,28 @@ shot(2, "s3a", t3, 15.40, scene="lane", framing="medium", angle="medium",
      sees="The traveler reaches to the CLEAR pod on prove and its screen lights up and runs",
      adds="the check is a kiosk the member uses alone, no agent at a desk",
      action=("the traveler", "reaches to the CLEAR pod", 2, "prove"),
-     chars=[("reader", "prove", "reaches to the CLEAR pod", 2, "prove", "E2", TRAV_OBJ, TRAV_OBS, "walks up to the pod from the concourse")],
+     chars=[("reader", "prove", "reaches to the CLEAR pod", 2, "prove", "E1", TRAV_OBJ, TRAV_OBS, "already at the pod, mid reach, the walk from s1b finished off screen")],
      props=[{"id": "pod", "carries_words": "their own South Terminal lanes"}],
      camera={"angle": "medium", "move": "dolly in", "motivated_by": "the reach toward the pod", "easing": "standard"},
      carry="the pod's light carries to the checkpoint plan", transition="cut in on the reach",
      sound=[AMB(t3)], cap="SOUTH TERMINAL CHECKPOINT")
 shot(2, "s3b", 15.40, t4, scene="route", framing="medium close", angle="close",
      purpose="Show the order of the route, CLEAR lane first and TSA screening still after it",
-     sees="Close on a checkpoint sheet, step one CLEAR plus lane is ticked, then step two TSA screening lights up on TSA",
-     adds="every passenger still goes through TSA screening, CLEAR only replaces the ID check",
+     sees="On the dark counter, a card titled Two steps: Identity, CLEAR+ lane is ticked on lanes, then Bags, screening belt lights up on TSA",
+     adds="what CLEAR covers is the identity step, the bag screening still follows it",
      action=("the checkpoint sheet", "lights up TSA screening", 2, "tsa"),
      chars=[], props=[{"id": "route", "carries_words": "TSA screening"}],
      camera={"angle": "close", "move": "track down the rows", "motivated_by": "the tick moves down the route", "easing": "standard"},
      carry="the lit step carries back to the pod", transition="cut",
      sound=[AMB(15.40)],
-     cap="THEN TSA, FOR EVERYONE")
+     cap="ID FIRST, BAGS NEXT")
 # ---- line 4
 shot(3, "s4a", t4, 19.30, scene="lane", framing="medium", angle="reverse",
      purpose="Turn the camera around, the pod runs its check on the member",
      sees="From behind the pod the screen faces the traveler and runs its check on check",
      adds="what the member faces, a camera screen, not a person",
      action=("the CLEAR pod", "runs its identity check", 3, "check"),
-     chars=[("reader", "check", "looks into the pod", 3, "check", "E4", TRAV_OBJ, TRAV_OBS, "the same traveler seen from the other side")],
+     chars=[("reader", "check", "looks into the pod", 3, "check", "E1", TRAV_OBJ, TRAV_OBS, "already facing the pod, now seen from the pod's side")],
      props=[{"id": "pod", "carries_words": "that check"}],
      camera={"angle": "reverse", "move": "arc", "motivated_by": "we swing to the pod's side as it runs", "easing": "standard"},
      carry="the screen's glow carries into the face scan", transition="cut in to the screen",
@@ -132,14 +132,14 @@ shot(3, "s4b", 19.30, t5, scene="face", framing="extreme close", angle="close",
      cap="CLEAR'S PHRASE", hold="hold on the scan while the pause before the last line breathes")
 # ---- line 5
 shot(4, "s5a", t5, 27.10, scene="rate", framing="medium close", angle="medium",
-     purpose="Bring back the traveler, pointing to who CLEAR says pays less",
-     sees="The traveler points at a rate sheet, the row military service members lights on military, then government employees is ticked",
-     adds="CLEAR's own terms name service members and government employees",
-     action=("the traveler", "points at the military row", 4, "military"),
-     chars=[("reader", "military", "points at the military row", 4, "military", "E2", TRAV_OBJ, "the full price is two hundred nineteen dollars", "walks in from the pod to the rate sheet")],
+     purpose="Bring back the traveler, turning to the card that names who CLEAR says pays less",
+     sees="In the terminal the traveler turns to CLEAR's rate card beside her as the row Military, lower lights on military under List, $219, then nods as Government, lower lights on government",
+     adds="the lower rate set against the list price of $219, before the new number lands",
+     action=("the rate card", "lights its military row", 4, "military"),
+     chars=[("reader", "military", "turns to look at the lit military row", 4, "military", "E1", TRAV_OBJ, "the full price is two hundred nineteen dollars", "already at the rate card in the terminal, mid point")],
      props=[{"id": "rate", "carries_words": "military members and government workers"}],
-     camera={"angle": "medium", "move": "truck", "motivated_by": "the traveler's point", "easing": "standard"},
-     carry="the sheet's last row carries onto the card", transition="cut on the point",
+     camera={"angle": "medium", "move": "truck", "motivated_by": "the traveler's look toward the card", "easing": "standard"},
+     carry="the sheet's last row carries onto the card", transition="cut on the look",
      sound=[AMB(t5)], cap="CLEAR'S DISCOUNTED RATE")
 shot(4, "s5b", 27.10, END, scene="card", framing="insert", angle="insert",
      purpose="Pay off on the same card, the old tag is struck on less and the lower price lands and holds",
@@ -197,7 +197,7 @@ plan = {"film_id": E, "edition": E, "fps": 30,
         "music": old.get("music") or {"track_id": "tbd", "in_at_frame": 0, "ending": "The track's real ending lands on the last frame.", "edits_on_downbeats": False},
         "ending": {"last_line_id": "l5", "loops_to_frame_0": "the last frame settles on the same member card and price tag on the dark counter as frame 0"},
         "length_s": END,
-        "key_idea_metaphors": {"candidates": ["a price tag on a member card", "a single pin on a map of Alaska", "a face outline swept by a scan line"], "chosen": "the member card, opened and closed on"},
-        "notes": "Illustration throughout, no real likeness of any traveler, official or CLEAR staff. Prices and face first wording are CLEAR's, never the airport's. South Terminal only, no eGate shown. Cut round 1 (A12): faster-whisper writes the two spoken prices as $219 and $125, so the cut is measured on its own whisper transcript with only those two figures written out as the words said."}
+        "key_idea_metaphors": {"candidates": ["a price tag on a member card", "a turnstile that only opens for a paid card", "a ticket stub torn at the gate"], "chosen": "a price tag on a member card, because the film is about what a yearly membership costs and who pays less, and one tag that can be struck and replaced on the same card shows both prices in a single object; the turnstile reads as a barrier CLEAR does not put up (every member still goes on to TSA screening), and a ticket stub reads as a one time fare, not a yearly fee"},
+        "notes": "Cut round 3: the house office set is replaced by a drawn South Terminal (glass curtain wall, the Chugach, terrazzo floor, stanchions), the map sits on a terminal display panel, the ILLUSTRATION tag is drawn at 56 px by each shot, every letter sits inside x 120 to 900, and the music lands its real ending in the last two seconds. Illustration throughout, no real likeness of any traveler, official or CLEAR staff. Prices and face first wording are CLEAR's, never the airport's. South Terminal only, no eGate shown. Cut round 1 (A12): faster-whisper writes the two spoken prices as $219 and $125, so the cut is measured on its own whisper transcript with only those two figures written out as the words said."}
 pp.write_text(json.dumps(plan, indent=1) + "\n")
 print("plan written", sum(len(l["shots"]) for b in beats for l in b["lines"]), "shots, length", END)

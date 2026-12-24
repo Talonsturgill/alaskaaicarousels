@@ -1,10 +1,10 @@
 {
  "kind": "voice_timing",
  "version": 1,
- "voice_sha256": "943f7299110cf2c40641cf1e35d31c1bc32275c61dd60f8a4c642d81b746d11c",
- "locked_utc": "2026-12-24T07:20:09Z",
+ "voice_sha256": "08d5578bd0ec3e9ea6537dad9f27ca27db32b53b2777c8a0d599b0063bdd3a57",
+ "locked_utc": "2026-12-24T08:07:05Z",
  "voice": "Sulafat",
- "narration_sha256": "a15bb08374974c3c943bb4f58fa0d689d14685eb2b3b6a1e609c4f167fbc2ec9",
+ "narration_sha256": "5450a81007f4c029684ceadaf4f67dd742ce8f3eeaf56ce9fddae6beea16df89",
  "pauses": [
   0.0,
   0.0,
@@ -12,50 +12,50 @@
   0.0,
   0.7
  ],
- "takes_sha256": "bc30c4286514c5b180ed02e9aaa4a11d3d975971786c4d99295b5ecc412e57bc",
+ "takes_sha256": "82186ba2542268d7fa9978d011608d9742493fee55226719ab1467fc1eb78b3f",
  "lead_s": 0.15,
  "gap_s": 0.3,
  "method": "syllable_estimate",
  "lines": [
   {
    "index": 0,
-   "text": "December 31st is the last day Alaska artists can enter art for the governor's 2027 holiday card.",
+   "text": "December 31st, Alaska artists without AI art get their last day to enter the governor's 2027 holiday card.",
    "start_s": 0.15,
-   "end_s": 6.67,
+   "end_s": 7.69,
    "take": null,
-   "seconds": 6.52
+   "seconds": 7.54
   },
   {
    "index": 1,
-   "text": "But the rules say AI art is prohibited and will not be considered a valid entry.",
-   "start_s": 6.97,
-   "end_s": 11.7,
+   "text": "That means AI art, even sent in on time, will not be considered a valid entry.",
+   "start_s": 7.99,
+   "end_s": 13.06,
    "take": null,
-   "seconds": 4.73
+   "seconds": 5.07
   },
   {
    "index": 2,
-   "text": "So the guidelines say the art itself should speak to Alaskan culture and values.",
-   "start_s": 12.0,
-   "end_s": 16.69,
+   "text": "Yet the guidelines ask for more, saying the art should speak to the culture and values of Alaska.",
+   "start_s": 13.36,
+   "end_s": 19.33,
    "take": null,
-   "seconds": 4.69
+   "seconds": 5.97
   },
   {
    "index": 3,
-   "text": "Still, mailed entries must be postmarked before the close, eleven fifty nine p.m. on December 31st.",
-   "start_s": 16.99,
-   "end_s": 23.48,
+   "text": "Still, even that art must be postmarked before the close on December 31st if it goes by mail.",
+   "start_s": 19.63,
+   "end_s": 24.97,
    "take": null,
-   "seconds": 6.49
+   "seconds": 5.34
   },
   {
    "index": 4,
-   "text": "So the governor will select the winner from statewide entrants, for a card sent to thousands of recipients.",
-   "start_s": 24.18,
-   "end_s": 29.88,
+   "text": "But just one entry, the governor's pick from statewide entrants, will go out to thousands of recipients.",
+   "start_s": 25.67,
+   "end_s": 31.51,
    "take": null,
-   "seconds": 5.7
+   "seconds": 5.84
   }
  ],
  "words": [
@@ -63,650 +63,698 @@
    "w": "December",
    "norm": "december",
    "start_s": 0.15,
-   "end_s": 0.802,
+   "end_s": 0.846,
    "line": 0,
    "i": 0
   },
   {
    "w": "31st",
    "norm": "31st",
-   "start_s": 0.802,
-   "end_s": 1.019,
+   "start_s": 0.846,
+   "end_s": 1.078,
    "line": 0,
    "i": 1
   },
   {
-   "w": "is",
-   "norm": "is",
-   "start_s": 1.019,
-   "end_s": 1.237,
+   "w": "Alaska",
+   "norm": "alaska",
+   "start_s": 1.194,
+   "end_s": 1.89,
    "line": 0,
    "i": 2
   },
   {
-   "w": "the",
-   "norm": "the",
-   "start_s": 1.237,
-   "end_s": 1.454,
+   "w": "artists",
+   "norm": "artists",
+   "start_s": 1.89,
+   "end_s": 2.354,
    "line": 0,
    "i": 3
   },
   {
-   "w": "last",
-   "norm": "last",
-   "start_s": 1.454,
-   "end_s": 1.671,
+   "w": "without",
+   "norm": "without",
+   "start_s": 2.354,
+   "end_s": 2.818,
    "line": 0,
    "i": 4
   },
   {
-   "w": "day",
-   "norm": "day",
-   "start_s": 1.671,
-   "end_s": 1.889,
+   "w": "AI",
+   "norm": "ai",
+   "start_s": 2.818,
+   "end_s": 3.05,
    "line": 0,
    "i": 5
   },
   {
-   "w": "Alaska",
-   "norm": "alaska",
-   "start_s": 1.889,
-   "end_s": 2.541,
+   "w": "art",
+   "norm": "art",
+   "start_s": 3.05,
+   "end_s": 3.282,
    "line": 0,
    "i": 6
   },
   {
-   "w": "artists",
-   "norm": "artists",
-   "start_s": 2.541,
-   "end_s": 2.975,
+   "w": "get",
+   "norm": "get",
+   "start_s": 3.282,
+   "end_s": 3.514,
    "line": 0,
    "i": 7
   },
   {
-   "w": "can",
-   "norm": "can",
-   "start_s": 2.975,
-   "end_s": 3.193,
+   "w": "their",
+   "norm": "their",
+   "start_s": 3.514,
+   "end_s": 3.746,
    "line": 0,
    "i": 8
   },
   {
-   "w": "enter",
-   "norm": "enter",
-   "start_s": 3.193,
-   "end_s": 3.627,
+   "w": "last",
+   "norm": "last",
+   "start_s": 3.746,
+   "end_s": 3.978,
    "line": 0,
    "i": 9
   },
   {
-   "w": "art",
-   "norm": "art",
-   "start_s": 3.627,
-   "end_s": 3.845,
+   "w": "day",
+   "norm": "day",
+   "start_s": 3.978,
+   "end_s": 4.21,
    "line": 0,
    "i": 10
   },
   {
-   "w": "for",
-   "norm": "for",
-   "start_s": 3.845,
-   "end_s": 4.062,
+   "w": "to",
+   "norm": "to",
+   "start_s": 4.21,
+   "end_s": 4.442,
    "line": 0,
    "i": 11
   },
   {
-   "w": "the",
-   "norm": "the",
-   "start_s": 4.062,
-   "end_s": 4.279,
+   "w": "enter",
+   "norm": "enter",
+   "start_s": 4.442,
+   "end_s": 4.906,
    "line": 0,
    "i": 12
   },
   {
-   "w": "governor's",
-   "norm": "governors",
-   "start_s": 4.279,
-   "end_s": 4.931,
+   "w": "the",
+   "norm": "the",
+   "start_s": 4.906,
+   "end_s": 5.138,
    "line": 0,
    "i": 13
   },
   {
-   "w": "2027",
-   "norm": "2027",
-   "start_s": 4.931,
-   "end_s": 5.801,
+   "w": "governor's",
+   "norm": "governors",
+   "start_s": 5.138,
+   "end_s": 5.834,
    "line": 0,
    "i": 14
   },
   {
-   "w": "holiday",
-   "norm": "holiday",
-   "start_s": 5.801,
-   "end_s": 6.453,
+   "w": "2027",
+   "norm": "2027",
+   "start_s": 5.834,
+   "end_s": 6.762,
    "line": 0,
    "i": 15
   },
   {
-   "w": "card",
-   "norm": "card",
-   "start_s": 6.453,
-   "end_s": 6.67,
+   "w": "holiday",
+   "norm": "holiday",
+   "start_s": 6.762,
+   "end_s": 7.458,
    "line": 0,
    "i": 16
   },
   {
-   "w": "But",
-   "norm": "but",
-   "start_s": 6.97,
-   "end_s": 7.159,
-   "line": 1,
+   "w": "card",
+   "norm": "card",
+   "start_s": 7.458,
+   "end_s": 7.69,
+   "line": 0,
    "i": 17
   },
   {
-   "w": "the",
-   "norm": "the",
-   "start_s": 7.159,
-   "end_s": 7.348,
+   "w": "That",
+   "norm": "that",
+   "start_s": 7.99,
+   "end_s": 8.21,
    "line": 1,
    "i": 18
   },
   {
-   "w": "rules",
-   "norm": "rules",
-   "start_s": 7.348,
-   "end_s": 7.727,
+   "w": "means",
+   "norm": "means",
+   "start_s": 8.21,
+   "end_s": 8.431,
    "line": 1,
    "i": 19
   },
   {
-   "w": "say",
-   "norm": "say",
-   "start_s": 7.727,
-   "end_s": 7.916,
+   "w": "AI",
+   "norm": "ai",
+   "start_s": 8.431,
+   "end_s": 8.651,
    "line": 1,
    "i": 20
   },
   {
-   "w": "AI",
-   "norm": "ai",
-   "start_s": 7.916,
-   "end_s": 8.105,
+   "w": "art",
+   "norm": "art",
+   "start_s": 8.651,
+   "end_s": 8.872,
    "line": 1,
    "i": 21
   },
   {
-   "w": "art",
-   "norm": "art",
-   "start_s": 8.105,
-   "end_s": 8.294,
+   "w": "even",
+   "norm": "even",
+   "start_s": 8.982,
+   "end_s": 9.423,
    "line": 1,
    "i": 22
   },
   {
-   "w": "is",
-   "norm": "is",
-   "start_s": 8.294,
-   "end_s": 8.484,
+   "w": "sent",
+   "norm": "sent",
+   "start_s": 9.423,
+   "end_s": 9.643,
    "line": 1,
    "i": 23
   },
   {
-   "w": "prohibited",
-   "norm": "prohibited",
-   "start_s": 8.484,
-   "end_s": 9.24,
+   "w": "in",
+   "norm": "in",
+   "start_s": 9.643,
+   "end_s": 9.864,
    "line": 1,
    "i": 24
   },
   {
-   "w": "and",
-   "norm": "and",
-   "start_s": 9.24,
-   "end_s": 9.43,
+   "w": "on",
+   "norm": "on",
+   "start_s": 9.864,
+   "end_s": 10.084,
    "line": 1,
    "i": 25
   },
   {
-   "w": "will",
-   "norm": "will",
-   "start_s": 9.43,
-   "end_s": 9.619,
+   "w": "time",
+   "norm": "time",
+   "start_s": 10.084,
+   "end_s": 10.305,
    "line": 1,
    "i": 26
   },
   {
-   "w": "not",
-   "norm": "not",
-   "start_s": 9.619,
-   "end_s": 9.808,
+   "w": "will",
+   "norm": "will",
+   "start_s": 10.415,
+   "end_s": 10.635,
    "line": 1,
    "i": 27
   },
   {
-   "w": "be",
-   "norm": "be",
-   "start_s": 9.808,
-   "end_s": 9.997,
+   "w": "not",
+   "norm": "not",
+   "start_s": 10.635,
+   "end_s": 10.856,
    "line": 1,
    "i": 28
   },
   {
-   "w": "considered",
-   "norm": "considered",
-   "start_s": 9.997,
-   "end_s": 10.754,
+   "w": "be",
+   "norm": "be",
+   "start_s": 10.856,
+   "end_s": 11.076,
    "line": 1,
    "i": 29
   },
   {
-   "w": "a",
-   "norm": "a",
-   "start_s": 10.754,
-   "end_s": 10.943,
+   "w": "considered",
+   "norm": "considered",
+   "start_s": 11.076,
+   "end_s": 11.958,
    "line": 1,
    "i": 30
   },
   {
-   "w": "valid",
-   "norm": "valid",
-   "start_s": 10.943,
-   "end_s": 11.322,
+   "w": "a",
+   "norm": "a",
+   "start_s": 11.958,
+   "end_s": 12.178,
    "line": 1,
    "i": 31
   },
   {
-   "w": "entry",
-   "norm": "entry",
-   "start_s": 11.322,
-   "end_s": 11.7,
+   "w": "valid",
+   "norm": "valid",
+   "start_s": 12.178,
+   "end_s": 12.619,
    "line": 1,
    "i": 32
   },
   {
-   "w": "So",
-   "norm": "so",
-   "start_s": 12.0,
-   "end_s": 12.213,
-   "line": 2,
+   "w": "entry",
+   "norm": "entry",
+   "start_s": 12.619,
+   "end_s": 13.06,
+   "line": 1,
    "i": 33
   },
   {
-   "w": "the",
-   "norm": "the",
-   "start_s": 12.213,
-   "end_s": 12.426,
+   "w": "Yet",
+   "norm": "yet",
+   "start_s": 13.36,
+   "end_s": 13.594,
    "line": 2,
    "i": 34
   },
   {
-   "w": "guidelines",
-   "norm": "guidelines",
-   "start_s": 12.426,
-   "end_s": 13.279,
+   "w": "the",
+   "norm": "the",
+   "start_s": 13.594,
+   "end_s": 13.828,
    "line": 2,
    "i": 35
   },
   {
-   "w": "say",
-   "norm": "say",
-   "start_s": 13.279,
-   "end_s": 13.492,
+   "w": "guidelines",
+   "norm": "guidelines",
+   "start_s": 13.828,
+   "end_s": 14.765,
    "line": 2,
    "i": 36
   },
   {
-   "w": "the",
-   "norm": "the",
-   "start_s": 13.492,
-   "end_s": 13.705,
+   "w": "ask",
+   "norm": "ask",
+   "start_s": 14.765,
+   "end_s": 14.999,
    "line": 2,
    "i": 37
   },
   {
-   "w": "art",
-   "norm": "art",
-   "start_s": 13.705,
-   "end_s": 13.919,
+   "w": "for",
+   "norm": "for",
+   "start_s": 14.999,
+   "end_s": 15.233,
    "line": 2,
    "i": 38
   },
   {
-   "w": "itself",
-   "norm": "itself",
-   "start_s": 13.919,
-   "end_s": 14.345,
+   "w": "more",
+   "norm": "more",
+   "start_s": 15.233,
+   "end_s": 15.467,
    "line": 2,
    "i": 39
   },
   {
-   "w": "should",
-   "norm": "should",
-   "start_s": 14.345,
-   "end_s": 14.558,
+   "w": "saying",
+   "norm": "saying",
+   "start_s": 15.584,
+   "end_s": 15.818,
    "line": 2,
    "i": 40
   },
   {
-   "w": "speak",
-   "norm": "speak",
-   "start_s": 14.558,
-   "end_s": 14.771,
+   "w": "the",
+   "norm": "the",
+   "start_s": 15.818,
+   "end_s": 16.052,
    "line": 2,
    "i": 41
   },
   {
-   "w": "to",
-   "norm": "to",
-   "start_s": 14.771,
-   "end_s": 14.985,
+   "w": "art",
+   "norm": "art",
+   "start_s": 16.052,
+   "end_s": 16.286,
    "line": 2,
    "i": 42
   },
   {
-   "w": "Alaskan",
-   "norm": "alaskan",
-   "start_s": 14.985,
-   "end_s": 15.624,
+   "w": "should",
+   "norm": "should",
+   "start_s": 16.286,
+   "end_s": 16.521,
    "line": 2,
    "i": 43
   },
   {
-   "w": "culture",
-   "norm": "culture",
-   "start_s": 15.624,
-   "end_s": 16.05,
+   "w": "speak",
+   "norm": "speak",
+   "start_s": 16.521,
+   "end_s": 16.755,
    "line": 2,
    "i": 44
   },
   {
-   "w": "and",
-   "norm": "and",
-   "start_s": 16.05,
-   "end_s": 16.264,
+   "w": "to",
+   "norm": "to",
+   "start_s": 16.755,
+   "end_s": 16.989,
    "line": 2,
    "i": 45
   },
   {
-   "w": "values",
-   "norm": "values",
-   "start_s": 16.264,
-   "end_s": 16.69,
+   "w": "the",
+   "norm": "the",
+   "start_s": 16.989,
+   "end_s": 17.223,
    "line": 2,
    "i": 46
   },
   {
-   "w": "Still",
-   "norm": "still",
-   "start_s": 16.99,
-   "end_s": 17.223,
-   "line": 3,
+   "w": "culture",
+   "norm": "culture",
+   "start_s": 17.223,
+   "end_s": 17.691,
+   "line": 2,
    "i": 47
   },
   {
-   "w": "mailed",
-   "norm": "mailed",
-   "start_s": 17.34,
-   "end_s": 17.807,
-   "line": 3,
+   "w": "and",
+   "norm": "and",
+   "start_s": 17.691,
+   "end_s": 17.925,
+   "line": 2,
    "i": 48
   },
   {
-   "w": "entries",
-   "norm": "entries",
-   "start_s": 17.807,
-   "end_s": 18.274,
-   "line": 3,
+   "w": "values",
+   "norm": "values",
+   "start_s": 17.925,
+   "end_s": 18.394,
+   "line": 2,
    "i": 49
-  },
-  {
-   "w": "must",
-   "norm": "must",
-   "start_s": 18.274,
-   "end_s": 18.507,
-   "line": 3,
-   "i": 50
-  },
-  {
-   "w": "be",
-   "norm": "be",
-   "start_s": 18.507,
-   "end_s": 18.741,
-   "line": 3,
-   "i": 51
-  },
-  {
-   "w": "postmarked",
-   "norm": "postmarked",
-   "start_s": 18.741,
-   "end_s": 19.441,
-   "line": 3,
-   "i": 52
-  },
-  {
-   "w": "before",
-   "norm": "before",
-   "start_s": 19.441,
-   "end_s": 19.908,
-   "line": 3,
-   "i": 53
-  },
-  {
-   "w": "the",
-   "norm": "the",
-   "start_s": 19.908,
-   "end_s": 20.142,
-   "line": 3,
-   "i": 54
-  },
-  {
-   "w": "close",
-   "norm": "close",
-   "start_s": 20.142,
-   "end_s": 20.375,
-   "line": 3,
-   "i": 55
-  },
-  {
-   "w": "eleven",
-   "norm": "eleven",
-   "start_s": 20.492,
-   "end_s": 21.192,
-   "line": 3,
-   "i": 56
-  },
-  {
-   "w": "fifty",
-   "norm": "fifty",
-   "start_s": 21.192,
-   "end_s": 21.659,
-   "line": 3,
-   "i": 57
-  },
-  {
-   "w": "nine",
-   "norm": "nine",
-   "start_s": 21.659,
-   "end_s": 21.893,
-   "line": 3,
-   "i": 58
-  },
-  {
-   "w": "p.m",
-   "norm": "p.m",
-   "start_s": 21.893,
-   "end_s": 22.126,
-   "line": 3,
-   "i": 59
-  },
-  {
-   "w": "on",
-   "norm": "on",
-   "start_s": 22.313,
-   "end_s": 22.546,
-   "line": 3,
-   "i": 60
-  },
-  {
-   "w": "December",
-   "norm": "december",
-   "start_s": 22.546,
-   "end_s": 23.247,
-   "line": 3,
-   "i": 61
-  },
-  {
-   "w": "31st",
-   "norm": "31st",
-   "start_s": 23.247,
-   "end_s": 23.48,
-   "line": 3,
-   "i": 62
-  },
-  {
-   "w": "So",
-   "norm": "so",
-   "start_s": 24.18,
-   "end_s": 24.38,
-   "line": 4,
-   "i": 63
-  },
-  {
-   "w": "the",
-   "norm": "the",
-   "start_s": 24.38,
-   "end_s": 24.58,
-   "line": 4,
-   "i": 64
-  },
-  {
-   "w": "governor",
-   "norm": "governor",
-   "start_s": 24.58,
-   "end_s": 25.18,
-   "line": 4,
-   "i": 65
-  },
-  {
-   "w": "will",
-   "norm": "will",
-   "start_s": 25.18,
-   "end_s": 25.38,
-   "line": 4,
-   "i": 66
-  },
-  {
-   "w": "select",
-   "norm": "select",
-   "start_s": 25.38,
-   "end_s": 25.78,
-   "line": 4,
-   "i": 67
-  },
-  {
-   "w": "the",
-   "norm": "the",
-   "start_s": 25.78,
-   "end_s": 25.98,
-   "line": 4,
-   "i": 68
-  },
-  {
-   "w": "winner",
-   "norm": "winner",
-   "start_s": 25.98,
-   "end_s": 26.38,
-   "line": 4,
-   "i": 69
-  },
-  {
-   "w": "from",
-   "norm": "from",
-   "start_s": 26.38,
-   "end_s": 26.58,
-   "line": 4,
-   "i": 70
-  },
-  {
-   "w": "statewide",
-   "norm": "statewide",
-   "start_s": 26.58,
-   "end_s": 27.18,
-   "line": 4,
-   "i": 71
-  },
-  {
-   "w": "entrants",
-   "norm": "entrants",
-   "start_s": 27.18,
-   "end_s": 27.58,
-   "line": 4,
-   "i": 72
-  },
-  {
-   "w": "for",
-   "norm": "for",
-   "start_s": 27.68,
-   "end_s": 27.88,
-   "line": 4,
-   "i": 73
-  },
-  {
-   "w": "a",
-   "norm": "a",
-   "start_s": 27.88,
-   "end_s": 28.08,
-   "line": 4,
-   "i": 74
-  },
-  {
-   "w": "card",
-   "norm": "card",
-   "start_s": 28.08,
-   "end_s": 28.28,
-   "line": 4,
-   "i": 75
-  },
-  {
-   "w": "sent",
-   "norm": "sent",
-   "start_s": 28.28,
-   "end_s": 28.48,
-   "line": 4,
-   "i": 76
-  },
-  {
-   "w": "to",
-   "norm": "to",
-   "start_s": 28.48,
-   "end_s": 28.68,
-   "line": 4,
-   "i": 77
-  },
-  {
-   "w": "thousands",
-   "norm": "thousands",
-   "start_s": 28.68,
-   "end_s": 29.08,
-   "line": 4,
-   "i": 78
   },
   {
    "w": "of",
    "norm": "of",
-   "start_s": 29.08,
-   "end_s": 29.28,
+   "start_s": 18.394,
+   "end_s": 18.628,
+   "line": 2,
+   "i": 50
+  },
+  {
+   "w": "Alaska",
+   "norm": "alaska",
+   "start_s": 18.628,
+   "end_s": 19.33,
+   "line": 2,
+   "i": 51
+  },
+  {
+   "w": "Still",
+   "norm": "still",
+   "start_s": 19.63,
+   "end_s": 19.848,
+   "line": 3,
+   "i": 52
+  },
+  {
+   "w": "even",
+   "norm": "even",
+   "start_s": 19.957,
+   "end_s": 20.393,
+   "line": 3,
+   "i": 53
+  },
+  {
+   "w": "that",
+   "norm": "that",
+   "start_s": 20.393,
+   "end_s": 20.611,
+   "line": 3,
+   "i": 54
+  },
+  {
+   "w": "art",
+   "norm": "art",
+   "start_s": 20.611,
+   "end_s": 20.829,
+   "line": 3,
+   "i": 55
+  },
+  {
+   "w": "must",
+   "norm": "must",
+   "start_s": 20.829,
+   "end_s": 21.047,
+   "line": 3,
+   "i": 56
+  },
+  {
+   "w": "be",
+   "norm": "be",
+   "start_s": 21.047,
+   "end_s": 21.265,
+   "line": 3,
+   "i": 57
+  },
+  {
+   "w": "postmarked",
+   "norm": "postmarked",
+   "start_s": 21.265,
+   "end_s": 21.919,
+   "line": 3,
+   "i": 58
+  },
+  {
+   "w": "before",
+   "norm": "before",
+   "start_s": 21.919,
+   "end_s": 22.354,
+   "line": 3,
+   "i": 59
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 22.354,
+   "end_s": 22.572,
+   "line": 3,
+   "i": 60
+  },
+  {
+   "w": "close",
+   "norm": "close",
+   "start_s": 22.572,
+   "end_s": 22.79,
+   "line": 3,
+   "i": 61
+  },
+  {
+   "w": "on",
+   "norm": "on",
+   "start_s": 22.79,
+   "end_s": 23.008,
+   "line": 3,
+   "i": 62
+  },
+  {
+   "w": "December",
+   "norm": "december",
+   "start_s": 23.008,
+   "end_s": 23.662,
+   "line": 3,
+   "i": 63
+  },
+  {
+   "w": "31st",
+   "norm": "31st",
+   "start_s": 23.662,
+   "end_s": 23.88,
+   "line": 3,
+   "i": 64
+  },
+  {
+   "w": "if",
+   "norm": "if",
+   "start_s": 23.88,
+   "end_s": 24.098,
+   "line": 3,
+   "i": 65
+  },
+  {
+   "w": "it",
+   "norm": "it",
+   "start_s": 24.098,
+   "end_s": 24.316,
+   "line": 3,
+   "i": 66
+  },
+  {
+   "w": "goes",
+   "norm": "goes",
+   "start_s": 24.316,
+   "end_s": 24.534,
+   "line": 3,
+   "i": 67
+  },
+  {
+   "w": "by",
+   "norm": "by",
+   "start_s": 24.534,
+   "end_s": 24.752,
+   "line": 3,
+   "i": 68
+  },
+  {
+   "w": "mail",
+   "norm": "mail",
+   "start_s": 24.752,
+   "end_s": 24.97,
+   "line": 3,
+   "i": 69
+  },
+  {
+   "w": "But",
+   "norm": "but",
+   "start_s": 25.67,
+   "end_s": 25.886,
+   "line": 4,
+   "i": 70
+  },
+  {
+   "w": "just",
+   "norm": "just",
+   "start_s": 25.886,
+   "end_s": 26.103,
+   "line": 4,
+   "i": 71
+  },
+  {
+   "w": "one",
+   "norm": "one",
+   "start_s": 26.103,
+   "end_s": 26.319,
+   "line": 4,
+   "i": 72
+  },
+  {
+   "w": "entry",
+   "norm": "entry",
+   "start_s": 26.319,
+   "end_s": 26.751,
+   "line": 4,
+   "i": 73
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 26.86,
+   "end_s": 27.076,
+   "line": 4,
+   "i": 74
+  },
+  {
+   "w": "governor's",
+   "norm": "governors",
+   "start_s": 27.076,
+   "end_s": 27.725,
+   "line": 4,
+   "i": 75
+  },
+  {
+   "w": "pick",
+   "norm": "pick",
+   "start_s": 27.725,
+   "end_s": 27.941,
+   "line": 4,
+   "i": 76
+  },
+  {
+   "w": "from",
+   "norm": "from",
+   "start_s": 27.941,
+   "end_s": 28.157,
+   "line": 4,
+   "i": 77
+  },
+  {
+   "w": "statewide",
+   "norm": "statewide",
+   "start_s": 28.157,
+   "end_s": 28.806,
+   "line": 4,
+   "i": 78
+  },
+  {
+   "w": "entrants",
+   "norm": "entrants",
+   "start_s": 28.806,
+   "end_s": 29.239,
    "line": 4,
    "i": 79
   },
   {
-   "w": "recipients",
-   "norm": "recipients",
-   "start_s": 29.28,
-   "end_s": 29.88,
+   "w": "will",
+   "norm": "will",
+   "start_s": 29.347,
+   "end_s": 29.563,
    "line": 4,
    "i": 80
+  },
+  {
+   "w": "go",
+   "norm": "go",
+   "start_s": 29.563,
+   "end_s": 29.78,
+   "line": 4,
+   "i": 81
+  },
+  {
+   "w": "out",
+   "norm": "out",
+   "start_s": 29.78,
+   "end_s": 29.996,
+   "line": 4,
+   "i": 82
+  },
+  {
+   "w": "to",
+   "norm": "to",
+   "start_s": 29.996,
+   "end_s": 30.212,
+   "line": 4,
+   "i": 83
+  },
+  {
+   "w": "thousands",
+   "norm": "thousands",
+   "start_s": 30.212,
+   "end_s": 30.645,
+   "line": 4,
+   "i": 84
+  },
+  {
+   "w": "of",
+   "norm": "of",
+   "start_s": 30.645,
+   "end_s": 30.861,
+   "line": 4,
+   "i": 85
+  },
+  {
+   "w": "recipients",
+   "norm": "recipients",
+   "start_s": 30.861,
+   "end_s": 31.51,
+   "line": 4,
+   "i": 86
   }
  ],
- "length_s": 29.88
+ "length_s": 31.51
 }

@@ -1,0 +1,45 @@
+{
+ "payoff_frame": "One hand-painted 5 by 7 card chosen from a stack of statewide entries, held as copies fan out toward thousands of recipients, the rejected GENERATED IMAGE print left behind.",
+ "beats": [
+  {
+   "summary": "December 31st is the last day for Alaska artists to enter the governor's 2027 holiday card, and AI art is out.",
+   "traces_to": [
+    "V05",
+    "V03",
+    "V10",
+    "V09"
+   ],
+   "link_to_next": "THEREFORE"
+  },
+  {
+   "summary": "That means AI art, even sent in on time, will not be considered a valid entry.",
+   "traces_to": [
+    "V03",
+    "V06"
+   ],
+   "link_to_next": "BUT"
+  },
+  {
+   "summary": "Yet not being AI is not enough, the guidelines say the art should speak to the culture and values of Alaska.",
+   "traces_to": [
+    "V12"
+   ],
+   "link_to_next": "BUT"
+  },
+  {
+   "summary": "Still, even that art must be postmarked before the close on December 31st if it goes by mail.",
+   "traces_to": [
+    "V07",
+    "V05"
+   ],
+   "link_to_next": "BUT"
+  },
+  {
+   "summary": "But only one entry, the governor's pick from statewide entrants, goes out to thousands of recipients.",
+   "traces_to": [
+    "V10",
+    "V08"
+   ]
+  }
+ ]
+}

@@ -3,6 +3,7 @@ import {EASE, H, W, clamp01, lerp, resolveAt, sec} from '../core';
 import type {Cam, FilmData, NShot} from '../core';
 import type {RScene} from '../World';
 import {MONO} from '../props/props';
+import {IllTag} from './V3Pod';
 
 // 2026-12-23-velocity-3, s4b. The pod's screen: a drawn face outline (no real person), a scan line
 // sweeps it and lands on "face", the brackets lock and turn green. Labelled as CLEAR's own phrase.
@@ -46,11 +47,12 @@ const V3Face: React.FC<Props> = ({film, shot, frame}) => {
         {lock > 0 && <rect x={170} y={idle} width={740} height={3} fill={GREEN} opacity={0.25} />}
         {B(300 + inset, 400 + inset, 1, 1)}{B(780 - inset, 400 + inset, -1, 1)}
         {B(300 + inset, 960 - inset, 1, -1)}{B(780 - inset, 960 - inset, -1, -1)}
-        <text x={540} y={1112} textAnchor="middle" fontFamily={MONO} fontSize={50} fill="#e8eef5">"FACE FIRST", CLEAR'S WORDS</text>
+        <text x={540} y={1108} textAnchor="middle" fontFamily={MONO} fontSize={56} fill="#e8eef5">"FACE FIRST"</text>
         <text x={540} y={1010} textAnchor="middle" fontFamily={MONO} fontSize={48} fill={col} opacity={0.6 + 0.4 * (lock > 0 ? pulse : 0.5)}>
           {lock > 0.5 ? 'VERIFIED' : 'SCANNING'}
         </text>
       </svg>
+      <IllTag />
     </div>
   );
 };

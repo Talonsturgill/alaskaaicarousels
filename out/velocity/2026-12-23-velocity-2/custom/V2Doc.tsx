@@ -26,8 +26,8 @@ const ease = (frame: number, t: number, dur = 0.3) => EASE.decel(clamp01((frame 
 
 export const Tag: React.FC<{dark?: boolean}> = ({dark}) => (
   <g>
-    <rect x={120} y={96} width={420} height={74} rx={12} fill={dark ? '#0d1117' : '#1b222c'} opacity={0.88} />
-    <text x={330} y={152} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={52}
+    <rect x={120} y={244} width={420} height={70} rx={12} fill={dark ? '#0d1117' : '#1b222c'} opacity={0.88} />
+    <text x={330} y={298} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={52}
       fill={AMBER} letterSpacing={2}>ILLUSTRATION</text>
   </g>
 );
@@ -57,8 +57,8 @@ const V2Doc: React.FC<Props> = ({film, shot, frame}) => {
   const t1 = shot.from + shot.dur;
   const prog = clamp01((frame - t0) / Math.max(1, t1 - t0));
   // a slow push toward the active row, kept small so every letter stays inside x 120 to 900
-  const push = lerp(1.0, 1.035, EASE.inOut(prog));
-  const focusY = 640;
+  const push = lerp(1.0, 1.03, EASE.inOut(prog));
+  const focusY = 720;
   const wrap = (children: React.ReactNode, bg: string, dark = false) => (
     <div style={{position: 'absolute', left: 0, top: 0, width: W, height: H, overflow: 'hidden'}}>
       <Wall tone={bg} />
@@ -75,25 +75,25 @@ const V2Doc: React.FC<Props> = ({film, shot, frame}) => {
     const kReply = ease(frame, at(film, 'l1', 'reply'), 0.25);
     return wrap(
       <>
-        <rect x={142} y={222} width={760} height={880} rx={10} fill="#000" opacity={0.25} />
-        <rect x={130} y={210} width={760} height={880} rx={10} fill={PAPER} stroke={EDGE} strokeWidth={2} />
-        <rect x={130} y={210} width={760} height={150} rx={10} fill={NAVY} />
-        <rect x={130} y={330} width={760} height={30} fill={NAVY} />
-        <text x={170} y={272} fontFamily={MONO} fontWeight={700} fontSize={52} fill={PAPER} letterSpacing={2}>STATE OF ALASKA</text>
-        <text x={170} y={334} fontFamily={MONO} fontSize={52} fill="#c9d4e3">DEPT OF LAW</text>
-        <text x={170} y={446} fontFamily={SERIF} fontWeight={800} fontSize={60} fill={INK}>Request for</text>
-        <text x={170} y={512} fontFamily={SERIF} fontWeight={800} fontSize={60} fill={INK}>Information</text>
-        <text x={170} y={590} fontFamily={MONO} fontSize={52} fill={SOFT}>ISSUED DECEMBER 23RD</text>
+        <rect x={142} y={352} width={760} height={720} rx={10} fill="#000" opacity={0.25} />
+        <rect x={130} y={340} width={760} height={720} rx={10} fill={PAPER} stroke={EDGE} strokeWidth={2} />
+        <rect x={130} y={340} width={760} height={135} rx={10} fill={NAVY} />
+        <rect x={130} y={445} width={760} height={30} fill={NAVY} />
+        <text x={170} y={398} fontFamily={MONO} fontWeight={700} fontSize={52} fill={PAPER} letterSpacing={2}>STATE OF ALASKA</text>
+        <text x={170} y={456} fontFamily={MONO} fontSize={52} fill="#c9d4e3">DEPT OF LAW</text>
+        <text x={170} y={544} fontFamily={SERIF} fontWeight={800} fontSize={60} fill={INK}>Request for</text>
+        <text x={170} y={608} fontFamily={SERIF} fontWeight={800} fontSize={60} fill={INK}>Information</text>
+        <text x={170} y={676} fontFamily={MONO} fontSize={52} fill={SOFT}>ISSUED DECEMBER 23RD</text>
         {/* the limit row */}
-        <rect x={150} y={630} width={720 * kCap} height={190} rx={10} fill={AMBER} opacity={0.85} />
-        <text x={170} y={700} fontFamily={SERIF} fontWeight={600} fontSize={56} fill={INK}>Responses may not</text>
-        <text x={170} y={780} fontFamily={SERIF} fontWeight={600} fontSize={56} fill={INK}>exceed <tspan fontWeight={900} fill={RED}>20 pages</tspan></text>
+        <rect x={150} y={704} width={720 * kCap} height={170} rx={10} fill={AMBER} opacity={0.85} />
+        <text x={170} y={770} fontFamily={SERIF} fontWeight={600} fontSize={56} fill={INK}>Responses may not</text>
+        <text x={170} y={846} fontFamily={SERIF} fontWeight={600} fontSize={56} fill={INK}>exceed <tspan fontWeight={900} fill={RED}>20 pages</tspan></text>
         {/* excluding attachments, ticked on "reply" */}
-        <rect x={170} y={868} width={58} height={58} rx={8} fill="none" stroke={INK} strokeWidth={5} />
-        <path d="M181 897 L197 914 L222 878" fill="none" stroke={RED} strokeWidth={9} strokeLinecap="round"
+        <rect x={170} y={898} width={58} height={58} rx={8} fill="none" stroke={INK} strokeWidth={5} />
+        <path d="M181 927 L197 944 L222 908" fill="none" stroke={RED} strokeWidth={9} strokeLinecap="round"
           strokeLinejoin="round" strokeDasharray={80} strokeDashoffset={80 * (1 - kReply)} />
-        <text x={250} y={914} fontFamily={SERIF} fontSize={54} fill={INK}>Excluding</text>
-        <text x={250} y={980} fontFamily={SERIF} fontSize={54} fill={INK}>attachments</text>
+        <text x={250} y={944} fontFamily={SERIF} fontSize={54} fill={INK}>Excluding</text>
+        <text x={250} y={1008} fontFamily={SERIF} fontSize={54} fill={INK}>attachments</text>
       </>, '#2a3240');
   }
 
@@ -111,14 +111,14 @@ const V2Doc: React.FC<Props> = ({film, shot, frame}) => {
     ];
     const body = (
       <>
-        <rect x={142} y={222} width={760} height={700} rx={6} fill="#000" opacity={0.22} />
-        <rect x={130} y={210} width={760} height={700} rx={6} fill="#fbfaf6" stroke={EDGE} strokeWidth={2} />
-        <text x={170} y={290} fontFamily={MONO} fontWeight={700} fontSize={52} fill={RED}>QUESTION</text>
-        <text x={170} y={372} fontFamily={SERIF} fontWeight={800} fontSize={58} fill={INK}>Describe your use</text>
-        <text x={170} y={440} fontFamily={SERIF} fontWeight={800} fontSize={58} fill={INK}>of technology</text>
-        <line x1={170} x2={850} y1={480} y2={480} stroke={EDGE} strokeWidth={3} />
+        <rect x={142} y={352} width={760} height={580} rx={6} fill="#000" opacity={0.22} />
+        <rect x={130} y={340} width={760} height={580} rx={6} fill="#fbfaf6" stroke={EDGE} strokeWidth={2} />
+        <text x={170} y={406} fontFamily={MONO} fontWeight={700} fontSize={52} fill={RED}>QUESTION</text>
+        <text x={170} y={478} fontFamily={SERIF} fontWeight={800} fontSize={58} fill={INK}>Describe your use</text>
+        <text x={170} y={544} fontFamily={SERIF} fontWeight={800} fontSize={58} fill={INK}>of technology</text>
+        <line x1={170} x2={850} y1={574} y2={574} stroke={EDGE} strokeWidth={3} />
         {rows.map(([a, b, k], i) => {
-          const y = 540 + i * 170;
+          const y = 604 + i * 152;
           return (
             <g key={a}>
               <rect x={170} y={y} width={60} height={60} rx={8} fill="none" stroke={INK} strokeWidth={5} />
@@ -131,8 +131,8 @@ const V2Doc: React.FC<Props> = ({film, shot, frame}) => {
         })}
         {/* the generative AI line, a red band that snaps onto the foot of the question */}
         <g opacity={kGen > 0 ? 1 : 0} transform={`translate(0 ${lerp(60, 0, kGen)})`}>
-          <rect x={150} y={900} width={720} height={150} rx={14} fill={RED} />
-          <text x={510} y={996} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={64}
+          <rect x={150} y={910} width={720} height={130} rx={14} fill={RED} />
+          <text x={510} y={998} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={64}
             fill="#fff" letterSpacing={3}>GENERATIVE AI</text>
         </g>
       </>
@@ -141,19 +141,19 @@ const V2Doc: React.FC<Props> = ({film, shot, frame}) => {
       // the insert: nearer on the foot of the same question, where the AI line lands
       return wrap(
         <g transform="rotate(-2 510 700)">
-          <rect x={142} y={292} width={760} height={800} rx={6} fill="#000" opacity={0.25} />
-          <rect x={130} y={280} width={760} height={800} rx={6} fill="#fbfaf6" stroke={EDGE} strokeWidth={2} />
-          <rect x={170} y={350} width={72} height={72} rx={10} fill="none" stroke={INK} strokeWidth={6} />
-          <path d="M183 386 L203 408 L232 364" fill="none" stroke={RED} strokeWidth={10} strokeLinecap="round" strokeLinejoin="round" />
-          <text x={268} y={408} fontFamily={SERIF} fontWeight={600} fontSize={64} fill={INK}>Matter management</text>
-          <text x={268} y={484} fontFamily={SERIF} fontSize={64} fill={SOFT}>systems</text>
+          <rect x={142} y={372} width={760} height={710} rx={6} fill="#000" opacity={0.25} />
+          <rect x={130} y={360} width={760} height={710} rx={6} fill="#fbfaf6" stroke={EDGE} strokeWidth={2} />
+          <rect x={170} y={410} width={72} height={72} rx={10} fill="none" stroke={INK} strokeWidth={6} />
+          <path d="M183 446 L203 468 L232 424" fill="none" stroke={RED} strokeWidth={10} strokeLinecap="round" strokeLinejoin="round" />
+          <text x={268} y={468} fontFamily={SERIF} fontWeight={600} fontSize={64} fill={INK}>Matter management</text>
+          <text x={268} y={544} fontFamily={SERIF} fontSize={64} fill={SOFT}>systems</text>
           <g opacity={kGen > 0 ? 1 : 0} transform={`translate(0 ${lerp(70, 0, kGen)}) scale(1)`}>
-            <rect x={150} y={590} width={720} height={190} rx={16} fill={RED} />
-            <text x={510} y={712} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={76}
+            <rect x={150} y={620} width={720} height={180} rx={16} fill={RED} />
+            <text x={510} y={737} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={76}
               fill="#fff" letterSpacing={2}>GENERATIVE AI</text>
           </g>
-          <text x={170} y={900} fontFamily={MONO} fontSize={52} fill={SOFT} opacity={kGen}>SAME QUESTION</text>
-          <text x={170} y={966} fontFamily={MONO} fontSize={52} fill={SOFT} opacity={kGen}>ON THE STATE'S FORM</text>
+          <text x={170} y={908} fontFamily={MONO} fontSize={52} fill={SOFT} opacity={kGen}>SAME QUESTION</text>
+          <text x={170} y={974} fontFamily={MONO} fontSize={52} fill={SOFT} opacity={kGen}>ON THE STATE'S FORM</text>
         </g>, '#3a2f2f');
     }
     return wrap(body, '#3b3f47');
@@ -165,24 +165,27 @@ const V2Doc: React.FC<Props> = ({film, shot, frame}) => {
     const kS = EASE.decel(clamp01((frame - tP) / sec(0.16)));
     const block = clamp01((frame - (tP - sec(0.3))) / sec(0.3));
     const lift = clamp01((frame - tP) / sec(0.35));
-    const blockY = frame < tP ? lerp(-420, 0, EASE.accel(block)) : lerp(0, -520, EASE.decel(lift));
+    // the block slides in level with the stamp line and slides out the same way, so it never
+    // passes over the file's text rows above it
+    const blockY = 0;
+    const blockX = frame < tP ? lerp(640, 0, EASE.decel(block)) : lerp(0, 640, EASE.accel(lift));
     return wrap(
       <>
         {/* folder back and tab */}
-        <rect x={150} y={270} width={250} height={110} rx={14} fill="#d2b57a" />
-        <text x={180} y={342} fontFamily={MONO} fontWeight={700} fontSize={52} fill={INK}>FILE</text>
-        <rect x={130} y={360} width={760} height={740} rx={12} fill="#000" opacity={0.25} transform="translate(12 12)" />
-        <rect x={130} y={360} width={760} height={740} rx={12} fill={MANILA} stroke="#b89a5e" strokeWidth={3} />
-        <text x={180} y={470} fontFamily={MONO} fontWeight={700} fontSize={56} fill={INK}>CLIENT FILE</text>
-        <line x1={180} x2={840} y1={500} y2={500} stroke="#b89a5e" strokeWidth={3} />
-        <text x={180} y={590} fontFamily={SERIF} fontSize={56} fill={SOFT}>Communications</text>
-        <text x={180} y={670} fontFamily={SERIF} fontSize={56} fill={SOFT}>Legal advice</text>
-        <text x={180} y={750} fontFamily={SERIF} fontSize={56} fill={SOFT}>Case strategy</text>
-        <Stamp x={510} y={920} w={680} text="PRIVILEGED" k={kS} rot={-6} size={88} />
+        <rect x={150} y={340} width={250} height={100} rx={14} fill="#d2b57a" />
+        <text x={180} y={404} fontFamily={MONO} fontWeight={700} fontSize={52} fill={INK}>FILE</text>
+        <rect x={130} y={420} width={760} height={660} rx={12} fill="#000" opacity={0.25} transform="translate(12 12)" />
+        <rect x={130} y={420} width={760} height={660} rx={12} fill={MANILA} stroke="#b89a5e" strokeWidth={3} />
+        <text x={180} y={516} fontFamily={MONO} fontWeight={700} fontSize={56} fill={INK}>CLIENT FILE</text>
+        <line x1={180} x2={840} y1={546} y2={546} stroke="#b89a5e" strokeWidth={3} />
+        <text x={180} y={622} fontFamily={SERIF} fontSize={56} fill={SOFT}>Communications</text>
+        <text x={180} y={692} fontFamily={SERIF} fontSize={56} fill={SOFT}>Legal advice</text>
+        <text x={180} y={762} fontFamily={SERIF} fontSize={56} fill={SOFT}>Case strategy</text>
+        <Stamp x={510} y={958} w={680} text="PRIVILEGED" k={kS} rot={-6} size={88} />
         {/* the stamp block comes down onto the file and lifts away, never over the tag */}
         {frame < tP + sec(0.4) && (
-          <g transform={`translate(510 ${800 + blockY})`} opacity={frame < tP - sec(0.3) ? 0 : 1}>
-            <rect x={-70} y={-300} width={140} height={190} rx={30} fill="#5a3b26" />
+          <g transform={`translate(${510 + blockX} ${988 + blockY})`} opacity={frame < tP - sec(0.3) ? 0 : 1}>
+            <rect x={-80} y={-185} width={160} height={75} rx={30} fill="#5a3b26" />
             <rect x={-200} y={-120} width={400} height={70} rx={12} fill="#3a2a1e" />
             <rect x={-190} y={-52} width={380} height={30} rx={6} fill="#7a1f1a" />
           </g>
@@ -195,19 +198,19 @@ const V2Doc: React.FC<Props> = ({film, shot, frame}) => {
   const kRow = ease(frame, at(film, 'l4', 'commit'), 0.3);
   return wrap(
     <>
-      <rect x={142} y={222} width={760} height={880} rx={10} fill="#000" opacity={0.25} />
-      <rect x={130} y={210} width={760} height={880} rx={10} fill={PAPER} stroke={EDGE} strokeWidth={2} />
-      <rect x={130} y={210} width={760} height={112} rx={10} fill={NAVY} />
-      <rect x={130} y={292} width={760} height={30} fill={NAVY} />
-      <text x={170} y={290} fontFamily={MONO} fontWeight={700} fontSize={52} fill={PAPER}>TERMS</text>
-      <text x={170} y={410} fontFamily={SERIF} fontWeight={800} fontSize={58} fill={INK}>This request is</text>
-      <text x={170} y={478} fontFamily={SERIF} fontWeight={800} fontSize={58} fill={INK}>for information</text>
-      <rect x={150} y={530} width={720 * kRow} height={240} rx={10} fill={AMBER} opacity={0.8} />
-      <text x={170} y={598} fontFamily={SERIF} fontSize={54} fill={INK}>It does not commit the</text>
-      <text x={170} y={666} fontFamily={SERIF} fontSize={54} fill={INK}>department to award</text>
-      <text x={170} y={734} fontFamily={SERIF} fontSize={54} fill={INK}>a contract</text>
-      <text x={170} y={830} fontFamily={MONO} fontSize={52} fill={SOFT}>FORM REV. FEB 2024</text>
-      <Stamp x={510} y={940} w={700} text="NOT BINDING" k={kS} rot={-5} size={84} />
+      <rect x={142} y={352} width={760} height={740} rx={10} fill="#000" opacity={0.25} />
+      <rect x={130} y={340} width={760} height={740} rx={10} fill={PAPER} stroke={EDGE} strokeWidth={2} />
+      <rect x={130} y={340} width={760} height={104} rx={10} fill={NAVY} />
+      <rect x={130} y={414} width={760} height={30} fill={NAVY} />
+      <text x={170} y={410} fontFamily={MONO} fontWeight={700} fontSize={52} fill={PAPER}>TERMS</text>
+      <text x={170} y={510} fontFamily={SERIF} fontWeight={800} fontSize={58} fill={INK}>This request is</text>
+      <text x={170} y={574} fontFamily={SERIF} fontWeight={800} fontSize={58} fill={INK}>for information</text>
+      <rect x={150} y={604} width={720 * kRow} height={220} rx={10} fill={AMBER} opacity={0.8} />
+      <text x={170} y={666} fontFamily={SERIF} fontSize={54} fill={INK}>It does not commit the</text>
+      <text x={170} y={730} fontFamily={SERIF} fontSize={54} fill={INK}>department to award</text>
+      <text x={170} y={794} fontFamily={SERIF} fontSize={54} fill={INK}>a contract</text>
+      <text x={170} y={880} fontFamily={MONO} fontSize={52} fill={SOFT}>FORM REV. FEB 2024</text>
+      <Stamp x={510} y={985} w={700} text="NOT BINDING" k={kS} rot={-5} size={84} />
     </>, '#2f3a33');
 };
 export default V2Doc;

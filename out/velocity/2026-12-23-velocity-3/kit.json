@@ -59,7 +59,7 @@
     {
      "id": "podpt",
      "type": "chip",
-     "x": 750,
+     "x": 680,
      "y": -430,
      "args": {
       "text": " ",
@@ -164,10 +164,19 @@
       "title": "LAUNCH OF CLEAR",
       "subtitle": "Ted Stevens Anchorage International Airport",
       "rows": [
-       "The company's first in Alaska",
-       "South Terminal checkpoint",
-       "Dedicated CLEAR+ lanes"
+       "South Terminal",
+       "CLEAR+ lanes"
       ]
+     }
+    },
+    {
+     "id": "launchpt",
+     "type": "chip",
+     "x": 373,
+     "y": -380,
+     "args": {
+      "text": " ",
+      "fill": "#000"
      }
     }
    ],
@@ -187,7 +196,7 @@
       "line": "l2",
       "word": "open"
      },
-     "target": "prop:launch.center"
+     "target": "prop:launchpt.center"
     }
    ]
   },
@@ -241,12 +250,11 @@
      "y": 700,
      "args": {
       "ref": "SOUTH TERMINAL CHECKPOINT",
-      "title": "A MEMBER'S ROUTE",
-      "subtitle": "Illustration",
+      "title": "TWO STEPS",
+      "subtitle": "In this order",
       "rows": [
-       "1. CLEAR+ lane, identity",
-       "2. TSA screening",
-       "Every passenger screened"
+       "Identity: CLEAR+ lane",
+       "Bags: screening belt"
       ]
      }
     }
@@ -326,43 +334,61 @@
       "title": "WHO PAYS LESS",
       "subtitle": "CLEAR's own terms",
       "rows": [
-       "Military service members",
-       "Government employees",
-       "$125 a year"
+       "List: $219",
+       "Military: lower",
+       "Government: lower"
       ]
+     }
+    },
+    {
+     "id": "ratept",
+     "type": "chip",
+     "x": 420,
+     "y": -420,
+     "args": {
+      "text": " ",
+      "fill": "#000"
      }
     }
    ],
    "events": [
     {
      "actor": "r",
-     "gesture": "point",
+     "gesture": "look",
      "at": {
       "line": "l5",
       "word": "military"
      },
-     "target": "prop:rate.row1"
+     "target": "prop:ratept.center"
+    },
+    {
+     "actor": "r",
+     "gesture": "nod",
+     "at": {
+      "line": "l5",
+      "word": "government"
+     }
     },
     {
      "prop": "rate",
      "act": "highlight",
      "at": {
       "line": "l5",
-      "word": "members"
+      "word": "military"
      },
      "args": {
-      "row": 1
+      "row": 2
      }
     },
     {
      "prop": "rate",
-     "act": "mark",
+     "act": "highlight",
      "at": {
       "line": "l5",
       "word": "government"
      },
      "args": {
-      "row": 2
+      "row": 3
      }
     }
    ]
@@ -401,11 +427,17 @@
     {
      "dx": 90
     }
-   ]
+   ],
+   "component": "V3Map"
   },
   "s3a": {
    "scene": "lane",
    "subject": "actor:r.chest",
+   "camera": [
+    {
+     "dx": 40
+    }
+   ],
    "component": "V3Pod"
   },
   "s3b": {
@@ -438,7 +470,7 @@
   }
  },
  "captions": true,
- "tag": "ILLUSTRATION",
+ "tag": "",
  "grade": {
   "warmth": 0.04,
   "vignette": 0.45,

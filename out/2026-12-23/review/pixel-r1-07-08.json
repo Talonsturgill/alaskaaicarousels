@@ -1,0 +1,161 @@
+[
+  {
+    "slide": 7,
+    "verdict": "revise",
+    "encoding_reads": "n/a, field 11a declares no wordless claim for the legend card",
+    "transcription": [
+      "07 / 09",
+      "Legend, Gulf of Alaska seabed model",
+      "Overall map error", "about 12 percent",
+      "Sand and mud calls right", "about 94 percent",
+      "Bedrock calls right", "about 78 percent",
+      "Survey years agree", "95 percent",
+      "Map cell", "under 30 m",
+      "Frequencies", "five or two, same error",
+      "Compute", "twenty cloud virtual computers",
+      "Study", "Agarwal, Rooper and Williams, Limnology and Oceanography", "Methods, February 19th",
+      "NOAA feature", "December 22nd",
+      "alaskaaihq.com",
+      "57.551°N 151.950°W"
+    ],
+    "transcription_diffs": [],
+    "frame_causes": {
+      "b": {
+        "ok": false,
+        "object": "the legend card, x 80-1000, y 120-1180",
+        "where": "x 80-1000, y 120-1180; cast edge y 1180-1220",
+        "why": "The plan models the card as a lifted plate with a lit top edge, akbench specimen tiles and a cast. The lit top edge and the tiles both survive. The cast doesn't read: in tiles r3c1 and r3c2 the ground below the card's bottom edge and right edge (x 1000-1080) is the same near-black as everywhere else, and contact_probe's dL 19.2 is invisible at 432 px. The face is a flat vertical gradient with no lee edge, so the largest object reads as a UI dashboard panel, not a plate lifted off the seabed."
+      },
+      "c": {
+        "ok": false,
+        "where": "x 540-1080, y 1180-1350",
+        "why": "4a promises the F1 shelf relief, lit and graded, running under the card with its cast on it. The relief only renders bottom-left, x 0-560, y 1180-1250 (tile r3c1). Tile r3c2 shows the bottom-right band, about 540 x 170 design px, as flat abyss with only the coordinates fixture in it. That's an eventless region over 150 px and outside any quiet zone."
+      },
+      "d": {
+        "ok": true,
+        "where": "all six tiles, x 0-1080, y 0-1350",
+        "why": "I read all six native tiles. The card gradient shows no banding and the grain is present and subtle. The sand ripples, the mud split and the fractured bedrock tiles are crisp, with marks running with the form. The hairlines are clean and the defocused relief bottom-left is smooth, with no stair-steps or seams. The dark strip at x 0-80 (r2c1) is a vignette gradient, not a seam."
+      }
+    },
+    "checklist_results": [
+      {"item": "nine rows, every value matches its claim", "pass": true},
+      {"item": "specimen tiles read as sand, mud and bedrock at 432 px", "pass": true},
+      {"item": "exactly twenty pips on row 7", "pass": true},
+      {"item": "no gravel anywhere", "pass": true},
+      {"item": "the card casts onto the relief below it", "pass": false},
+      {"item": "gold only on the row 5 swatch", "pass": true}
+    ],
+    "issues": [
+      {
+        "severity": "major",
+        "where": "card cast and lee, y 1180-1230 and x 1000-1030",
+        "problem": "The card's cast doesn't read on the near-black ground at either size, so the lifted plate reads as a flat panel (cause b, checklist item 5).",
+        "fix": "In the card's box-shadow, go from 0 12px 24px rgba(0,0,0,.45) to 0 18px 40px rgba(0,0,0,.75). Raise the F1 relief opacity behind the card's bottom edge from 25 to 45 percent so the shadow has lit tone to darken. Add a 1.5 px bottom edge and right edge in #020A12 at 60 percent as the lee, opposite the lit top edge."
+      },
+      {
+        "severity": "major",
+        "where": "bottom band x 540-1080, y 1180-1350",
+        "problem": "The relief promised by 4a stops at about x 560. The bottom-right band is flat abyss (cause c).",
+        "fix": "Move the pool centre from under the card's lower-left to (540, 1250) and widen R so m(r) is at least 0.25 across x 0-1080 at y 1190-1260. Keep the 2-to-12 px defocus. Run the lit shelf-break line across the full width under the card so the cast falls on it."
+      },
+      {
+        "severity": "polish",
+        "where": "row 3, y 462-558",
+        "problem": "The dossier makes row 3's bedrock tile and value (156, 494) the focal point, but all nine rows carry equal weight, so the eye gets no landing.",
+        "fix": "Set row 3's value at wght 700 against 600 elsewhere. Take the bedrock tile to 64 px with its lit edge at 2 px, and take row 3's two hairlines to 30 percent snow."
+      },
+      {
+        "severity": "polish",
+        "where": "row 7, swatch column x 128-184 empty; pips at x 548-760, y 1006",
+        "problem": "The twenty pips sit under the value as an evenly spaced row and read as a dotted hyperlink underline, not ISOTYPE computers. The swatch column is the only empty one.",
+        "fix": "Move the pips into the swatch column as a 5 x 4 grid of 6 px squares at 11 px pitch (about 50 px), centred at (156, 974), and drop the underline row."
+      },
+      {
+        "severity": "polish",
+        "where": "row 8 value, x 300-952",
+        "problem": "The citation starts at x 300 while every other value starts at x 548, which breaks the value column.",
+        "fix": "Start it at x 548 and set it at 24 px in 3 lines (with the row pitch raised to 120 px if needed, taking the spare from the empty card foot at y 1134-1180), or shorten the label column for this row only."
+      }
+    ],
+    "strengths": [
+      "All copy is exact and fully legible at 432 px, with no dashes and no quotes.",
+      "The specimen tiles (sand ripples and mud split, fractured bedrock) are real akbench relief and read as material at the thumb.",
+      "Gold is held to the row 5 swatch only.",
+      "The lit 2 px ice top edge and the hairline rhythm at 96 px pitch.",
+      "The Frequencies mark (two solid ice of five) and the dash-duty error mark are honest data-in-art."
+    ],
+    "score_0_10": 6.8
+  },
+  {
+    "slide": 8,
+    "verdict": "revise",
+    "encoding_reads": "n/a, field 11a declares no wordless claim",
+    "transcription": [
+      "08 / 09",
+      "PRINCE WILLIAM SOUND",
+      "GULF OF ALASKA",
+      "KODIAK ISLAND",
+      "Print the error",
+      "on the map.",
+      "Habitat maps finer than 30 meters will change what anyone fishing, permitting or protecting the Gulf floor can see. The useful version carries its error on its face, with rock calls flagged at 78, so readers know which ground to trust.",
+      "100 KM",
+      "alaskaaihq.com",
+      "57.551°N 151.950°W"
+    ],
+    "transcription_diffs": [],
+    "frame_causes": {
+      "b": {
+        "ok": true,
+        "object": "the Gulf shelf and shelf-break relief round P",
+        "where": "x 180-760, y 280-700",
+        "why": "Tiles r1c1 and r2c1 show plan-oblique relief lit from the upper left, with lit faces and lee on the shelf-break wall and the Kodiak shelf, graded exp2 into abyss under the ice box's emissive glow. The plan's modelling survived."
+      },
+      "c": {
+        "ok": false,
+        "where": "x 0-1080, y 1130-1350 and x 560-1080, y 450-760",
+        "why": "4a promises the abyssal plain in relief in the bottom band, with the shelf-break wall's lit face reaching down from the pool. The lit wall stops at about y 700 (r2c1). Tiles r3c1 and r3c2 show the band as flat navy holding only fixtures. Tile r2c2 shows x 560-1080, y 450-760, outside the declared quiet field, as an eventless near-flat field about 520 x 310 px. The pool falloff has crushed everything outside R to black, not to defocused modelled tone."
+      },
+      "d": {
+        "ok": true,
+        "where": "all six tiles, x 0-1080, y 0-1350",
+        "why": "I read all six native tiles. The relief shows no banding on the falloff, the defocus is smooth, the coastline strokes are clean with no stair-steps, the neon box layers register without seams, and the grain is subtle."
+      }
+    },
+    "checklist_results": [
+      {"item": "P, the boxes and the ring align exactly with 01's P", "pass": true},
+      {"item": "F2 box 108 px and F3 box 16 px drawn at true scale", "pass": true},
+      {"item": "one glowing path only", "pass": true},
+      {"item": "body ends above y 1200, over calm abyss", "pass": true},
+      {"item": "labels match the gazetteer, geo_check passes", "pass": true},
+      {"item": "gold only on the ring", "pass": true}
+    ],
+    "issues": [
+      {
+        "severity": "major",
+        "where": "KODIAK ISLAND label, x 220-376, y 478-498",
+        "problem": "The label is set across the black island fill, and the coastline stroke cuts through 'KODIAK' (tile r2c1: the K, D and I are broken by the coast). The 'I' of 'ISLAND' sits on the F2 box's left neatline at x 312. It is the least legible text on the frame, and it fouls the focal box.",
+        "fix": "Move the label off the land and away from the box: text-anchor end at x 190, baseline 520, over open water west of the island's SW lobe, or as two lines 'KODIAK' and 'ISLAND' end-anchored at x 190, baselines 500 and 522. Give it a 3 px #020A12 paint-order stroke halo, then rerun geo_check.py."
+      },
+      {
+        "severity": "major",
+        "where": "bottom band y 1130-1350 and right field x 560-1080, y 450-760",
+        "problem": "The bottom band and the right-hand field outside the quiet field render as flat navy, so 4a's promised abyssal relief and wall face are missing (cause c). The lower 60 percent of the thumb is text on black.",
+        "fix": "Floor the pool mask outside the text rects at m = 0.10 instead of the 2^(-3.3 (r/R)^2) tail (m = max(m, 0.10) where not inside the x 80-1000, y 760-1220 quiet rect), keeping the 2-to-12 px defocus. Raise the R of 300 to 380 so the lit shelf-break wall carries down-right through (900, 760) toward the right edge. In the y 1220-1350 band, let the relief show at 0.10 to 0.15 luminance behind the fixtures."
+      },
+      {
+        "severity": "polish",
+        "where": "F2 box neatline, x 312-424, y 400-538",
+        "problem": "The dash gaps read wider than the 88 to 12 duty (about 75 to 25 at native), which weakens the C02 encoding.",
+        "fix": "Set the stroke-dasharray to period 14 px, duty 12.3 / 1.7, in the neon box path's dash pattern, with the dash phase aligned to the corners."
+      }
+    ],
+    "strengths": [
+      "The headline 'Print the error / on the map.' is broken as specified and commands the thumb.",
+      "The nested box, gold ring and inner F3 square close cleanly on P at (368, 468), matching the dossier's (363, 470).",
+      "There's one glowing path, the F2 box, and the gold is held to the ring.",
+      "The lit shelf-break relief inside the pool is genuinely modelled.",
+      "The body ends at y 1124, inside the calm quiet field."
+    ],
+    "score_0_10": 6.5
+  }
+]

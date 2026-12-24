@@ -723,10 +723,10 @@
  "music": {
   "track_id": "aries_beats_chill_trap",
   "in_at_frame": 0,
-  "ending": "The track's real ending lands on the last frame.",
+  "ending": "The track's real ending lands on the last frame: its outro decays under the payoff hold to the last frame.",
   "edits_on_downbeats": true,
   "bpm": 153.8,
-  "skip_s": 207.06,
+  "skip_s": 206.28,
   "fade_s": 0.12,
   "drop_at_s": null,
   "real_ending": true,
@@ -811,26 +811,26 @@
    30.27
   ],
   "downbeats": [
-   0.63,
-   2.19,
-   3.75,
-   5.31,
-   6.87,
-   8.43,
-   9.99,
-   11.55,
-   13.11,
-   14.67,
-   16.23,
-   17.79,
-   19.35,
-   20.91,
-   22.47,
-   24.03,
-   25.59,
-   27.15,
-   28.71,
-   30.27
+   1.41,
+   2.97,
+   4.53,
+   6.09,
+   7.65,
+   9.21,
+   10.77,
+   12.33,
+   13.89,
+   15.45,
+   17.01,
+   18.57,
+   20.13,
+   21.69,
+   23.25,
+   24.81,
+   26.37,
+   27.93,
+   29.49,
+   31.05
   ]
  },
  "ending": {
@@ -846,5 +846,5 @@
   ],
   "chosen": "the twenty page stack, opened and closed on"
  },
- "notes": "Weighed three pictures for the key idea, the stack, the form and the stamp. Illustration, no real likeness of any official or firm. Round 2: every shot is a custom component (V2Stack, V2Doc, V2Person); each puppet acts on a prop in its own frame; all lettering is 52 px or more inside x 120 to 900; the track is set back to its real ending (skip 207.06, the same beat phase as 144.64)."
+ "notes": "Weighed three pictures for the key idea, the stack, the form and the stamp. Illustration, no real likeness of any official or firm. Round 2: every shot is a custom component (V2Stack, V2Doc, V2Person); each puppet acts on a prop in its own frame; all lettering is 52 px or more inside x 120 to 900; the track is set back to its real ending (skip 206.28, two beats before 207.06 so the outro's decay, not its near silent tail, fills the hold and the mix passes sound_check at 22 dB; the beat grid is the same, downbeats moved two beats)."
 }

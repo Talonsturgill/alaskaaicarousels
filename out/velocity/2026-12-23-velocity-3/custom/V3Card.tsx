@@ -3,6 +3,7 @@ import {EASE, H, W, clamp01, lerp, resolveAt, sec} from '../core';
 import type {Cam, FilmData, NShot} from '../core';
 import type {RScene} from '../World';
 import {SERIF, MONO} from '../props/props';
+import {CounterLight, IllTag} from './V3Pod';
 
 // 2026-12-23-velocity-3. The CLEAR+ member card on a dark counter. s1a: the $219 tag snaps on
 // "nineteen" and PER YEAR prints on "year". s5b (payoff): the $219 tag is struck on "less" and the
@@ -50,6 +51,7 @@ const V3Card: React.FC<Props> = ({film, shot, frame}) => {
   return (
     <div style={{position: 'absolute', left: 0, top: 0, width: W, height: H, overflow: 'hidden',
       background: 'radial-gradient(ellipse at 45% 38%, #364152 0%, #20272f 48%, #11151a 100%)'}}>
+      <CounterLight frame={frame} />
       <svg width={W} height={H} style={{position: 'absolute', left: 0, top: 0}}>
         <defs>
           <linearGradient id="v3card" x1="0" y1="0" x2="1" y2="1">
@@ -73,19 +75,20 @@ const V3Card: React.FC<Props> = ({film, shot, frame}) => {
           </g>
           {snap > 0 && (
             <g opacity={snap}>
-              <Tag x={720} y={430} rot={8} s={tagS} price="$219" per={per} color={INK} />
+              <Tag x={712} y={530} rot={8} s={tagS} price="$219" per={per} color={INK} />
               {strike > 0 && (
-                <line x1={600} y1={400} x2={600 + 230 * strike} y2={460 + 20 * strike} stroke={RED} strokeWidth={14} strokeLinecap="round" />
+                <line x1={592} y1={500} x2={592 + 230 * strike} y2={560 + 20 * strike} stroke={RED} strokeWidth={14} strokeLinecap="round" />
               )}
             </g>
           )}
           {drop > 0 && (
             <g opacity={clamp01(drop * 2)}>
-              <Tag x={400} y={lerp(560, 930, drop)} rot={lerp(-14, -5, drop)} s={1.08} price="$125" per={1} color={GREEN} />
+              <Tag x={400} y={lerp(620, 900, drop)} rot={lerp(-14, -5, drop)} s={1.08} price="$125" per={1} color={GREEN} />
             </g>
           )}
         </g>
       </svg>
+      <IllTag />
     </div>
   );
 };

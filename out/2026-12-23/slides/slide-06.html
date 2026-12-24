@@ -41,9 +41,10 @@ window.renderReady = (async () => {
   // the rock edge wanders but crosses the cell's centre line, so the cell sits half on each
   const edgeX = z => (1 - Math.exp(-Math.pow(z / 20, 2))) * (14 * n2(z * 0.03, 1.3) + 5 * n2(z * 0.09, 2.7)) + 1.6 * n2(z * 0.21, 4.1) + 0.6 * n2(z * 0.7, 8.8);
   const J1 = 35 * Math.PI / 180, J2 = 125 * Math.PI / 180;
-  const joint = (x, z, a, sp, off) => { const u = (x * Math.cos(a) + z * Math.sin(a) + 1.4 * n2(x * 0.08 + off * 9, z * 0.08) + 0.4 * n2(x * 0.3, z * 0.3 + off)) / sp + off; const f = Math.abs(u - Math.round(u)) * sp; return 1 - sstep(0.06, 0.22, f); };
+  const joint = (x, z, a, sp, off) => { const u = (x * Math.cos(a) + z * Math.sin(a) + 1.4 * n2(x * 0.08 + off * 9, z * 0.08) + 0.4 * n2(x * 0.3, z * 0.3 + off)) / sp + off; const f = Math.abs(u - Math.round(u)) * sp; return 1 - sstep(0.12, 0.48, f); };   // groove wider than two mesh cells, so it never beads
   function seabed(x, z) {
-    const e = edgeX(z) - x + 0.9 * n2(x * 0.07, z * 0.07);           // > 0 inside the rock
+    // > 0 inside the rock; a second, finer warp breaks the contact into blocks of uneven size
+    const e = edgeX(z) - x + 0.9 * n2(x * 0.07, z * 0.07) + 0.7 * n2(x * 0.31 + 4, z * 0.31) + 0.3 * n2(x * 0.9, z * 0.9 + 6);
     const rock = sstep(-0.2, 1.6, e);
     // sand ripples: domain-warped, slightly asymmetric sine, wavelength 1.4 m, amplitude 0.12 m
     const w = 1.6 * n2(x * 0.06, z * 0.06) + 0.5 * n2(x * 0.19 + 7, z * 0.19);
@@ -53,13 +54,16 @@ window.renderReady = (async () => {
     // mud hollow, far right
     const hol = Math.exp(-(Math.pow((x - 34) / 16, 2) + Math.pow((z + 74) / 18, 2)));
     const mud = sstep(0.25, 0.6, hol);
-    let h = swell + rip * (1 - rock) * (1 - mud * 0.92) - 0.45 * hol;
+    // ripples die out in a scour moat before the rock rises, so no ripple crest runs up the rock's flank (the comb of teeth)
+    const moat = sstep(-3.2, -0.4, e);
+    let h = swell + rip * (1 - moat) * (1 - mud * 0.92) - 0.45 * hol - 0.10 * moat * (1 - rock);
     // bedrock: raised 0.8 m, jointed at 35 and 125 degrees, rough tops
     const jm1 = sstep(-0.1, 0.35, n2(x * 0.05 + 11, z * 0.05)), jm2 = sstep(-0.25, 0.3, n2(x * 0.04 - 5, z * 0.06 + 3));
     const jj = Math.max(joint(x, z, J1, 4.3, 0.13) * jm1, joint(x, z, J2, 6.7, 0.41) * jm2);
+    const jje = jj * sstep(0.9, 2.8, e);   // joints stop short of the contact, so their fixed pitch never notches the edge into a comb
     const rough = 0.22 * n2(x * 0.16, z * 0.16) + 0.10 * n2(x * 0.5, z * 0.5) + 0.05 * n2(x * 1.3 + 2, z * 1.3);
-    h += rock * (0.8 + rough - 0.16 * jj);
-    return { h, rock, mud, jj };
+    h += rock * (0.8 + rough - 0.16 * jje);
+    return { h, rock, mud, jj: jje };
   }
 
   // ---- camera from the dossier: fov 40, from (0, 55, 70) looking at the origin
@@ -86,7 +90,7 @@ window.renderReady = (async () => {
         const k = j * (SX + 1) + i, x = pos.getX(k), z = pos.getZ(k), s = seabed(x, z);
         const l = hs[j * (SX + 1) + Math.max(0, i - 1)], r = hs[j * (SX + 1) + Math.min(SX, i + 1)];
         const u = hs[Math.max(0, j - 1) * (SX + 1) + i], d = hs[Math.min(SZ, j + 1) * (SX + 1) + i];
-        const curv = Math.max(0, Math.min(1, (hs[k] * 4 - l - r - u - d) * 9));
+        const curv = Math.max(0, Math.min(1, (hs[k] * 4 - l - r - u - d) * 13.5));
         const g = 0.92 + 0.16 * n2(x * 0.9, z * 0.9);
         const c = [0, 1, 2].map(q => {
           let v = SAND[q] + (MUD[q] - SAND[q]) * s.mud;
@@ -109,7 +113,7 @@ window.renderReady = (async () => {
       const sc = key.shadow.camera; sc.left = -95; sc.right = 95; sc.top = 95; sc.bottom = -95; sc.near = 10; sc.far = 260;
       key.shadow.bias = -0.0004; key.shadow.normalBias = 0.02;
       R.scene.add(key);
-      R.scene.add(new THREE.HemisphereLight(0x2B6F96, 0x0B2C40, 0.55));
+      R.scene.add(new THREE.HemisphereLight(0x2B6F96, 0x0B2C40, 0.33));   // less blue fill, so the bedrock holds slate
       AKT.frame(R, { from: CAM, look: [0, 0, 0], fov: FOV });
       const shot = await AKT.snapshot(R);
       shotOK = shot.ok;
@@ -178,16 +182,23 @@ window.renderReady = (async () => {
   cx.fillStyle = hz; cx.fillRect(0, 0, W, 540);
 
   // ---- multiplane foreground: a sand ridge 20 m from the lens, its camera face in the key's lee, blurred 9 px, off the bottom edge
-  const fg = document.createElement('canvas'); fg.width = DW; fg.height = DH; const fx = fg.getContext('2d');
-  fx.setTransform(2, 0, 0, 2, 0, 0);
+  // drawn on a canvas 80 px larger each side so the blur never pulls a transparent edge into the frame
+  const MG = 80, fg = document.createElement('canvas'); fg.width = DW + 4 * MG; fg.height = DH + 4 * MG; const fx = fg.getContext('2d');
+  fx.setTransform(2, 0, 0, 2, 2 * MG, 2 * MG);
   const ridge = x => 1188 + 34 * n2(x * 0.004, 2.2) + 14 * n2(x * 0.012, 5.5) - 40 * Math.exp(-Math.pow((x - 820) / 260, 2));
-  fx.beginPath(); fx.moveTo(-20, H + 20); for (let x = -20; x <= W + 20; x += 8) fx.lineTo(x, ridge(x)); fx.lineTo(W + 20, H + 20); fx.closePath();
+  fx.beginPath(); fx.moveTo(-MG, H + MG); for (let x = -MG; x <= W + MG; x += 8) fx.lineTo(x, ridge(x)); fx.lineTo(W + MG, H + MG); fx.closePath();
+  // sand albedo lit on its key-facing crest (about L* 30), rolling into the lee where the fixtures sit (under L* 20)
   const rg = fx.createLinearGradient(0, 1130, 0, H);
-  rg.addColorStop(0, '#5E5743'); rg.addColorStop(0.18, '#2C2B24'); rg.addColorStop(1, '#0D1418');
+  rg.addColorStop(0, '#8C7E5C'); rg.addColorStop(0.16, '#544B37'); rg.addColorStop(0.42, '#25241E'); rg.addColorStop(1, '#0B1216');
   fx.fillStyle = rg; fx.fill();
-  fx.beginPath(); for (let x = -20; x <= W + 20; x += 8) { const y = ridge(x); x < -10 ? fx.moveTo(x, y) : fx.lineTo(x, y); }
+  // ripple modulation on the ridge face before the blur, so it reads as the same rippled sand, out of focus
+  fx.save(); fx.clip(); for (let y = 1120; y < H + MG; y += 7) { const a = 0.10 * Math.max(0, 1 - (y - 1150) / 160);
+    if (a <= 0) break; fx.strokeStyle = 'rgba(214,196,150,' + a.toFixed(3) + ')'; fx.lineWidth = 2.5; fx.beginPath();
+    for (let x = -MG; x <= W + MG; x += 10) { const yy = y + 5 * n2(x * 0.01, y * 0.05); x === -MG ? fx.moveTo(x, yy) : fx.lineTo(x, yy); } fx.stroke(); }
+  fx.restore();
+  fx.beginPath(); for (let x = -MG; x <= W + MG; x += 8) { const y = ridge(x); x === -MG ? fx.moveTo(x, y) : fx.lineTo(x, y); }
   fx.strokeStyle = 'rgba(214,196,150,0.55)'; fx.lineWidth = 5; fx.stroke();      // the crest catches the key
-  cx.save(); cx.filter = 'blur(18px)'; cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(fg, 0, 0); cx.restore();
+  cx.save(); cx.filter = 'blur(18px)'; cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(fg, -2 * MG, -2 * MG); cx.restore();
   cx.setTransform(2, 0, 0, 2, 0, 0);
 
   // ---- scale bar: 5 m measured through the camera at the cell
@@ -214,13 +225,16 @@ window.renderReady = (async () => {
   AKPOST.holdInk(cx, { hex: '#FFC72C', rect: [bx[0] - 4, bx[1] - 4, bx[2] + 8, bx[3] + 8] });
 
   // dimension call along the near edge, extension lines 0.8 px snow, 3:1 filled arrowheads
-  const nl = onFloor(-HALF, HALF), nr = onFloor(HALF, HALF), DY = 908;
+  const nl = onFloor(-HALF, HALF), nr = onFloor(HALF, HALF), DY = 938;   // clear of the wobbling near edge
   cx.save(); cx.strokeStyle = '#F4F8FF'; cx.fillStyle = '#F4F8FF'; cx.lineWidth = 0.8;
   cx.beginPath(); cx.moveTo(nl[0], nl[1] + 6); cx.lineTo(nl[0], DY + 12); cx.moveTo(nr[0], nr[1] + 6); cx.lineTo(nr[0], DY + 12); cx.stroke();
   const gapL = 540 - 92, gapR = 540 + 92;
   cx.lineWidth = 1.2; cx.beginPath(); cx.moveTo(nl[0] + 2, DY); cx.lineTo(gapL, DY); cx.moveTo(gapR, DY); cx.lineTo(nr[0] - 2, DY); cx.stroke();
   const arrow = (x, dir) => { cx.beginPath(); cx.moveTo(x, DY); cx.lineTo(x + dir * 18, DY - 6); cx.lineTo(x + dir * 18, DY + 6); cx.closePath(); cx.fill(); };
   arrow(nl[0] + 1, 1); arrow(nr[0] - 1, -1); cx.restore();
+  // a soft knockout pad behind the label only, so it does not sit on busy ripples
+  { const tw = document.getElementById('dim').offsetWidth + 12; cx.save(); cx.fillStyle = 'rgba(6,25,42,0.55)'; cx.filter = 'blur(4px)';
+    cx.fillRect((nl[0] + nr[0]) / 2 - tw / 2, DY - 17, tw, 34); cx.restore(); }
   const dim = document.getElementById('dim'); dim.style.left = ((nl[0] + nr[0]) / 2) + 'px'; dim.style.top = DY + 'px';
 
   const sbl = document.getElementById('sbl'); sbl.style.left = (1000 - sbl.offsetWidth) + 'px';

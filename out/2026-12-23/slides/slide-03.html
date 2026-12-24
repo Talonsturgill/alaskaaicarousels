@@ -55,7 +55,8 @@ window.renderReady = (async () => {
   const hP = 0.035 * EX;
   let PW = groundAt(540, 860, hP);
   // the ridge: bedrock crest NE to SW whose SW cap passes exactly through P
-  const E0 = groundAt(1000, 640, hP);
+  // the ridge runs from the cell down and right so it exits the frame near (1080, 1150): its SW flank turns toward the key and it carries into the lower third
+  const E0 = groundAt(1040, 1080, hP);
   let dir = [E0[0] - PW[0], E0[1] - PW[1]]; const dl = Math.hypot(dir[0], dir[1]); dir = [dir[0] / dl, dir[1] / dl];
   const WR = 0.42, edgeN = (x, z) => 0.10 * at(fEdge, x, z);
   let S = [PW[0] + dir[0] * (WR + edgeN(PW[0], PW[1])), PW[1] + dir[1] * (WR + edgeN(PW[0], PW[1]))];
@@ -67,6 +68,20 @@ window.renderReady = (async () => {
   const mudH = (x, z) => RM + 0.12 * at(fEdge, x + 3.1, z - 2.7) - Math.hypot((x - MH[0]) * 1.35, z - MH[1]);
   const mudFar = (x, z) => (-0.4 - z) + 0.6 * at(fEdge, x - 2.2, z + 1.9);  // the far trough
   const matAt = (x, z) => rockB(x, z) > 0 ? 2 : (mudH(x, z) > 0 || mudFar(x, z) > 0 ? 1 : 0);   // 0 sand, 1 mud, 2 bedrock
+  // material weights blended across about 30 m, so no edge is a one-vertex step (the sawtooth and serrated silhouette)
+  const sstep = (a, b, v) => { const t = Math.min(1, Math.max(0, (v - a) / (b - a))); return t * t * (3 - 2 * t); };
+  const wRock = (x, z) => sstep(-0.02, 0.02, rockB(x, z));
+  const wMud = (x, z) => sstep(-0.02, 0.02, Math.max(mudH(x, z), mudFar(x, z)));
+  // fractured bedrock: jittered-cell blocks 0.30 km across, each with its own tilt, cut by joints along the cell borders
+  const hsh = (i, j, k) => { let h = Math.imul(i * 374761393 + j * 668265263 + k * 1442695041, 1274126177); h ^= h >>> 13; h = Math.imul(h, 1103515245); return ((h ^ h >>> 16) >>> 0) / 4294967296; };
+  const blocks = (x, z) => { const cs = 0.30, gx = Math.floor(x / cs), gz = Math.floor(z / cs); let d1 = 9, d2 = 9, id = [0, 0];
+    for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) { const ci = gx + a, cj = gz + b;
+      const px = (ci + 0.15 + 0.7 * hsh(ci, cj, 1)) * cs, pz = (cj + 0.15 + 0.7 * hsh(ci, cj, 2)) * cs, d = Math.hypot(x - px, z - pz);
+      if (d < d1) { d2 = d1; d1 = d; id = [ci, cj, px, pz]; } else if (d < d2) d2 = d; }
+    const tx = hsh(id[0], id[1], 3) - 0.5, tz = hsh(id[0], id[1], 4) - 0.5;
+    const top = 0.006 * hsh(id[0], id[1], 5) + 0.020 * (tx * (x - id[2]) + tz * (z - id[3]));
+    const joint = 1 - sstep(0.0, 0.045, d2 - d1);
+    return top - 0.006 * joint; };
 
   const height = (x, z, smooth) => {
     const d = capD(x, z);
@@ -76,15 +91,12 @@ window.renderReady = (async () => {
     h -= 0.022 * Math.max(0, Math.min(1, (-0.4 - z) / 3));
     const mh = mudH(x, z); h -= 0.012 * Math.max(0, Math.min(1, (mh + 0.2) / 0.5));
     if (smooth) return h;
-    const m = matAt(x, z);
-    if (m === 0) {                                                         // ripples, wavelength 0.25 km, domain warped
+    const wr = wRock(x, z), wm = wMud(x, z) * (1 - wr), ws = 1 - wr - wm;
+    if (ws > 0.001) {                                                      // ripples, wavelength 0.25 km, domain warped
       const u = x * 0.8 + z * 0.6 + 0.6 * 0.25 * at(fWarp, x, z) * 3;
-      h += 0.0016 * Math.sin(2 * Math.PI * u / 0.25);
-    } else if (m === 2) {                                                  // jointed rock, families at 35 and 125 degrees
-      const a1 = x * Math.cos(0.61) + z * Math.sin(0.61), a2 = x * Math.cos(2.18) + z * Math.sin(2.18);
-      const j = Math.min(Math.abs(Math.sin(Math.PI * a1 / 0.14)), Math.abs(Math.sin(Math.PI * a2 / 0.19)));
-      h += 0.004 * Math.pow(j, 0.35) + 0.003 * at(fJoint, x, z);
+      h += ws * 0.0016 * Math.sin(2 * Math.PI * u / 0.25);
     }
+    if (wr > 0.001) h += wr * (blocks(x, z) + 0.0015 * at(fJoint, x, z));
     return h;
   };
 
@@ -93,16 +105,18 @@ window.renderReady = (async () => {
     S = [PW[0] + dir[0] * (WR + edgeN(PW[0], PW[1])), PW[1] + dir[1] * (WR + edgeN(PW[0], PW[1]))]; }
 
   // build the heightfield, 16 x 16 km, 512 x 512 segments, vertex colour per material
-  const N = 512, geo = new THREE.PlaneGeometry(16, 16, N, N); geo.rotateX(-Math.PI / 2);
+  const N = 640, geo = new THREE.PlaneGeometry(16, 16, N, N); geo.rotateX(-Math.PI / 2);
   const pos = geo.attributes.position, col = new Float32Array(pos.count * 3);
-  const C = [new THREE.Color('#CDB98E'), new THREE.Color('#7F7A66'), new THREE.Color('#4A4C57')], LITE = new THREE.Color('#7A7F8F');
+  // the bedrock albedo is lifted a step so it survives the fog and the cool grade as slate, never navy
+  const C = [new THREE.Color('#CDB98E'), new THREE.Color('#7F7A66'), new THREE.Color('#6C6C71')], LITE = new THREE.Color('#9AA0AE');
   const HH = new Float32Array(pos.count), MAT = new Uint8Array(pos.count);
   for (let i = 0; i < pos.count; i++) { const x = pos.getX(i), z = pos.getZ(i); HH[i] = height(x, z); MAT[i] = matAt(x, z); pos.setY(i, HH[i] * EX); }
   for (let i = 0; i < pos.count; i++) {
-    const m = MAT[i], c = C[m].clone();
-    if (m === 2) { const ix = i % (N + 1), iz = (i / (N + 1)) | 0;
+    const x = pos.getX(i), z = pos.getZ(i), wr = wRock(x, z), wm = wMud(x, z) * (1 - wr);
+    const c = C[0].clone().lerp(C[1], wm / Math.max(1e-6, 1 - wr)).lerp(C[2], wr);
+    if (wr > 0.02) { const ix = i % (N + 1), iz = (i / (N + 1)) | 0;
       const nb = (HH[Math.max(0, i - 1)] + HH[Math.min(pos.count - 1, i + 1)] + HH[Math.max(0, i - N - 1)] + HH[Math.min(pos.count - 1, i + N + 1)]) / 4;
-      c.lerp(LITE, Math.max(0.25, Math.min(1, (HH[i] - nb) * 1400))); void ix; void iz; }
+      c.lerp(LITE, wr * Math.max(0.15, Math.min(1, (HH[i] - nb) * 2200))); void ix; void iz; }
     col[i * 3] = c.r; col[i * 3 + 1] = c.g; col[i * 3 + 2] = c.b;
   }
   geo.setAttribute('color', new THREE.BufferAttribute(col, 3)); geo.computeVertexNormals();
@@ -151,16 +165,21 @@ window.renderReady = (async () => {
   const onEdge = (x, z) => proj(x, height(x, z, true) * EX + 0.006, z);   // a boundary sits on the smooth bed, never on a ripple crest
   const sq = []; const hw = 0.35;
   [[-1, -1], [1, -1], [1, 1], [-1, 1], [-1, -1]].reduce((a, b) => { for (let k = 0; k < 40; k++) { const t = k / 40;
-    sq.push(onBed(PW[0] + hw * (a[0] + (b[0] - a[0]) * t), PW[1] + hw * (a[1] + (b[1] - a[1]) * t))); } return b; });
+    sq.push(onEdge(PW[0] + hw * (a[0] + (b[0] - a[0]) * t), PW[1] + hw * (a[1] + (b[1] - a[1]) * t))); } return b; });
   sq.push(sq[0]);
   let sqL = 0; for (let i = 1; i < sq.length; i++) sqL += Math.hypot(sq[i][0] - sq[i - 1][0], sq[i][1] - sq[i - 1][1]);
   const sqPer = sqL / Math.max(1, Math.round(sqL / 40));
-  cx.save(); cx.strokeStyle = '#5AC8F0'; cx.globalAlpha = 0.9; cx.lineWidth = 1.5; cx.setLineDash([sqPer * 0.88, sqPer * 0.12]);
+  void sqPer;   // the footprint is solid at 60 percent, so it never reads as a third dashed boundary beside the 94 and 78 edges
+  cx.save(); cx.strokeStyle = '#5AC8F0'; cx.globalAlpha = 0.6; cx.lineWidth = 1;
   cx.beginPath(); sq.forEach((p, i) => i ? cx.lineTo(p[0], p[1]) : cx.moveTo(p[0], p[1])); cx.stroke(); cx.restore();
   const sqx = sq.map(p => p[0]), sqy = sq.map(p => p[1]);
   const F4 = [Math.min(...sqx), Math.min(...sqy), Math.max(...sqx) - Math.min(...sqx), Math.max(...sqy) - Math.min(...sqy)];
 
   // the water column thickens toward the lens along the bottom edge, so the fixtures sit on dark
+  // the far edge of the bed dissolves into the water column instead of ending on a horizon line
+  { const px = cx.getImageData(1080, 880, 1, 1).data, wc = px[0] + ',' + px[1] + ',' + px[2];   // the water's own rendered tone just above the bed, so the fade has no seam
+    const hz = cx.createLinearGradient(0, 470, 0, 650); hz.addColorStop(0, 'rgba(' + wc + ',1)'); hz.addColorStop(0.4, 'rgba(' + wc + ',0.8)'); hz.addColorStop(1, 'rgba(' + wc + ',0)');
+    cx.fillStyle = hz; cx.fillRect(0, 440, W, 210); }
   const bg2 = cx.createLinearGradient(0, 1150, 0, 1350); bg2.addColorStop(0, 'rgba(6,25,42,0)'); bg2.addColorStop(0.45, 'rgba(6,25,42,0.55)'); bg2.addColorStop(1, 'rgba(6,25,42,0.8)');
   cx.fillStyle = bg2; cx.fillRect(0, 1150, W, 200);
 
@@ -175,7 +194,7 @@ window.renderReady = (async () => {
     grain: { amount: 0.03, size: 1, seed: SEED }, dither: true });
 
   // the gold cell: a true 30 m square in world space at P, outlined 2 px
-  const g = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([a, b]) => onBed(PW[0] + 0.015 * a, PW[1] + 0.015 * b));
+  const g = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([a, b]) => onEdge(PW[0] + 0.015 * a, PW[1] + 0.015 * b));   // on the smooth bed, so a block step never folds the cell
   const Pxy = onBed(PW[0], PW[1]);
   cx.save(); cx.strokeStyle = '#FFC72C'; cx.lineWidth = 2; cx.lineJoin = 'miter'; cx.beginPath();
   g.forEach((p, i) => i ? cx.lineTo(p[0], p[1]) : cx.moveTo(p[0], p[1])); cx.closePath(); cx.stroke(); cx.restore();
@@ -196,7 +215,7 @@ window.renderReady = (async () => {
   const drawn = { mud: [], rock: [] };
   const draw = (rs, duty, key) => { for (const ring of rs) for (const run of runs(ring)) {
     let Lr = 0; for (let i = 1; i < run.length; i++) Lr += Math.hypot(run[i][0] - run[i - 1][0], run[i][1] - run[i - 1][1]);
-    if (Lr < 30) continue; const per = Lr / Math.max(1, Math.round(Lr / 40));
+    if (Lr < 30) continue; const per = Lr / Math.max(1, Math.round(Lr / 56));   // 56 px period (risk flag 13): the 94 edge reads near solid at the thumb, the 78 edge broken
     const p = document.createElementNS(NS, 'path'); p.setAttribute('d', 'M' + run.map(q => q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join('L'));
     p.setAttribute('fill', 'none'); p.setAttribute('stroke', '#F4F8FF'); p.setAttribute('stroke-opacity', '0.9'); p.setAttribute('stroke-width', '1.6');
     p.setAttribute('stroke-dasharray', (per * duty).toFixed(2) + ' ' + (per * (1 - duty)).toFixed(2)); svg.appendChild(p); drawn[key].push(...run); } };
@@ -209,7 +228,7 @@ window.renderReady = (async () => {
   tag1.style.left = '80px'; tag1.style.top = '968px';
   const t1r = tag1.getBoundingClientRect();
   const from1 = [t1r.left + t1r.width * 0.6, t1r.bottom + 6], to1 = nearest(drawn.mud, [from1[0] + 40, from1[1] + 40]);
-  const tw2 = tag2.offsetWidth; tag2.style.left = (790 - tw2 / 2) + 'px'; tag2.style.top = '604px';
+  const tw2 = tag2.offsetWidth; tag2.style.left = (850 - tw2 / 2) + 'px'; tag2.style.top = '780px';
   const t2r = tag2.getBoundingClientRect();
   const from2 = [t2r.left + t2r.width / 2, t2r.bottom + 6], to2 = nearest(drawn.rock, [from2[0], from2[1] + 60], p => p[1] > from2[1] + 20);
   for (const [f, t] of [[from1, to1], [from2, to2]]) {

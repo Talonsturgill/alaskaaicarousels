@@ -1,0 +1,365 @@
+{
+ "scenes": {
+  "gulf": {
+   "set": "office",
+   "set_args": {},
+   "actors": [],
+   "props": [
+    {
+     "id": "beat",
+     "type": "chip",
+     "x": -3000,
+     "y": -3000,
+     "args": {
+      "text": " ",
+      "fill": "#000"
+     }
+    }
+   ],
+   "events": [
+    {
+     "prop": "beat",
+     "act": "show",
+     "at": {
+      "line": "l1",
+      "word": "12"
+     }
+    },
+    {
+     "prop": "beat",
+     "act": "show",
+     "at": {
+      "line": "l1",
+      "word": "AI"
+     }
+    },
+    {
+     "prop": "beat",
+     "act": "show",
+     "at": {
+      "line": "l1",
+      "word": "Alaska"
+     }
+    },
+    {
+     "prop": "beat",
+     "act": "show",
+     "at": {
+      "line": "l1",
+      "word": "floor"
+     }
+    }
+   ]
+  },
+  "wheelhouse": {
+   "set": "v141wheelhouse",
+   "set_args": {},
+   "actors": [
+    {
+     "id": "d",
+     "cast": "deckhand",
+     "x": 330,
+     "facing": 1,
+     "emotion": "neutral"
+    }
+   ],
+   "props": [
+    {
+     "id": "beat",
+     "type": "chip",
+     "x": -3000,
+     "y": -3000,
+     "args": {
+      "text": " ",
+      "fill": "#000"
+     }
+    },
+    {
+     "id": "screen",
+     "type": "chip",
+     "x": 760,
+     "y": -420,
+     "args": {
+      "text": " ",
+      "fill": "#000"
+     }
+    }
+   ],
+   "events": [
+    {
+     "actor": "d",
+     "gesture": "tap",
+     "at": {
+      "line": "l2",
+      "word": "get"
+     },
+     "target": "prop:screen.center"
+    },
+    {
+     "prop": "beat",
+     "act": "show",
+     "at": {
+      "line": "l6",
+      "word": "30"
+     }
+    },
+    {
+     "actor": "d",
+     "gesture": "tap",
+     "at": {
+      "line": "l6",
+      "word": "fish"
+     },
+     "target": "prop:screen.center"
+    },
+    {
+     "prop": "beat",
+     "act": "show",
+     "at": {
+      "line": "l6",
+      "word": "protect"
+     }
+    }
+   ]
+  },
+  "plotter": {
+   "set": "office",
+   "set_args": {},
+   "actors": [],
+   "props": [
+    {
+     "id": "beat",
+     "type": "chip",
+     "x": -3000,
+     "y": -3000,
+     "args": {
+      "text": " ",
+      "fill": "#000"
+     }
+    }
+   ],
+   "events": [
+    {
+     "prop": "beat",
+     "act": "show",
+     "at": {
+      "line": "l2",
+      "word": "sonar"
+     }
+    }
+   ]
+  },
+  "grid": {
+   "set": "office",
+   "set_args": {},
+   "actors": [],
+   "props": [
+    {
+     "id": "beat",
+     "type": "chip",
+     "x": -3000,
+     "y": -3000,
+     "args": {
+      "text": " ",
+      "fill": "#000"
+     }
+    }
+   ],
+   "events": [
+    {
+     "prop": "beat",
+     "act": "show",
+     "at": {
+      "line": "l2",
+      "word": "30"
+     }
+    },
+    {
+     "prop": "beat",
+     "act": "show",
+     "at": {
+      "line": "l3",
+      "word": "95"
+     }
+    },
+    {
+     "prop": "beat",
+     "act": "show",
+     "at": {
+      "line": "l4",
+      "word": "calls"
+     }
+    },
+    {
+     "prop": "beat",
+     "act": "show",
+     "at": {
+      "line": "l4",
+      "word": "94"
+     }
+    },
+    {
+     "prop": "beat",
+     "act": "show",
+     "at": {
+      "line": "l5",
+      "word": "78"
+     }
+    }
+   ]
+  },
+  "bank": {
+   "set": "office",
+   "set_args": {},
+   "actors": [],
+   "props": [
+    {
+     "id": "beat",
+     "type": "chip",
+     "x": -3000,
+     "y": -3000,
+     "args": {
+      "text": " ",
+      "fill": "#000"
+     }
+    }
+   ],
+   "events": [
+    {
+     "prop": "beat",
+     "act": "show",
+     "at": {
+      "line": "l3",
+      "word": "locations"
+     }
+    },
+    {
+     "prop": "beat",
+     "act": "show",
+     "at": {
+      "line": "l4",
+      "word": "hides"
+     }
+    },
+    {
+     "prop": "beat",
+     "act": "show",
+     "at": {
+      "line": "l5",
+      "word": "error"
+     }
+    },
+    {
+     "prop": "beat",
+     "act": "show",
+     "at": {
+      "line": "l5",
+      "word": "rock"
+     }
+    },
+    {
+     "prop": "beat",
+     "act": "show",
+     "at": {
+      "line": "l6",
+      "word": "print"
+     }
+    },
+    {
+     "prop": "beat",
+     "act": "show",
+     "at": {
+      "line": "l6",
+      "word": "78"
+     }
+    },
+    {
+     "prop": "beat",
+     "act": "show",
+     "at": {
+      "line": "l6",
+      "word": "rock"
+     }
+    }
+   ]
+  }
+ },
+ "shots": {
+  "s1-a": {
+   "scene": "gulf",
+   "component": "V141GulfRelief"
+  },
+  "s1-b": {
+   "scene": "gulf",
+   "component": "V141GulfRelief"
+  },
+  "s1-c": {
+   "scene": "gulf",
+   "component": "V141GulfRelief"
+  },
+  "s2-a": {
+   "scene": "wheelhouse",
+   "component": "V141Wheelhouse"
+  },
+  "s2-b": {
+   "scene": "plotter",
+   "component": "V141Plotter"
+  },
+  "s2-c": {
+   "scene": "grid",
+   "component": "V141CellGrid"
+  },
+  "s3-a": {
+   "scene": "grid",
+   "component": "V141CellGrid"
+  },
+  "s3-b": {
+   "scene": "bank",
+   "component": "V141Bank"
+  },
+  "s4-a": {
+   "scene": "bank",
+   "component": "V141Bank"
+  },
+  "s4-b": {
+   "scene": "grid",
+   "component": "V141CellGrid"
+  },
+  "s4-c": {
+   "scene": "grid",
+   "component": "V141CellGrid"
+  },
+  "s5-a": {
+   "scene": "grid",
+   "component": "V141CellGrid"
+  },
+  "s5-b": {
+   "scene": "bank",
+   "component": "V141Bank"
+  },
+  "s5-c": {
+   "scene": "bank",
+   "component": "V141Bank"
+  },
+  "s6-a": {
+   "scene": "wheelhouse",
+   "component": "V141Wheelhouse"
+  },
+  "s6-b": {
+   "scene": "bank",
+   "component": "V141Bank"
+  },
+  "s6-c": {
+   "scene": "bank",
+   "component": "V141Bank"
+  }
+ },
+ "captions": true,
+ "tag": "",
+ "grade": {
+  "warmth": 0.02,
+  "vignette": 0.4,
+  "grain": 0.04,
+  "bloom": 0.3
+ }
+}

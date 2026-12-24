@@ -1,0 +1,833 @@
+{
+ "kind": "voice_timing",
+ "version": 1,
+ "voice_sha256": "72e21304382cc3d78ca52d27e3a3f41d935a5cf97ede48b40db5980ad3a9c09f",
+ "locked_utc": "2026-12-24T08:08:29Z",
+ "voice": "Sulafat",
+ "narration_sha256": "e8effed92adce8dcba7d5d708f7fe4fabaffda1239b4b3f074fc46f7d5e9e580",
+ "pauses": [
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.7
+ ],
+ "takes_sha256": "b673fed784a755507395045d9ce52aacd7dab20d9478a2944f1575724d3e4d80",
+ "lead_s": 0.15,
+ "gap_s": 0.3,
+ "method": "syllable_estimate",
+ "lines": [
+  {
+   "index": 0,
+   "text": "About 12 percent error marks NOAA Fisheries' new AI map of the Gulf of Alaska floor.",
+   "start_s": 0.15,
+   "end_s": 5.74,
+   "take": "/home/user/alaskaaicarousels/.tmp/reel-voice/92f2177b47636f5e8ce8.wav",
+   "seconds": 5.59
+  },
+  {
+   "index": 1,
+   "text": "In return you get habitat maps drawn from sonar in cells finer than 30 meters.",
+   "start_s": 6.04,
+   "end_s": 11.53,
+   "take": "/home/user/alaskaaicarousels/.tmp/reel-voice/183556f4948a91d49143.wav",
+   "seconds": 5.49
+  },
+  {
+   "index": 2,
+   "text": "Different survey years agree 95 percent of the time at similar locations.",
+   "start_s": 11.83,
+   "end_s": 16.67,
+   "take": "/home/user/alaskaaicarousels/.tmp/reel-voice/5b7cf9a34c71b9e6a956.wav",
+   "seconds": 4.84
+  },
+  {
+   "index": 3,
+   "text": "But that number hides the error because sand and mud calls are about 94 percent precise.",
+   "start_s": 16.97,
+   "end_s": 22.53,
+   "take": "/home/user/alaskaaicarousels/.tmp/reel-voice/c645aba4bf2341109a9c.wav",
+   "seconds": 5.56
+  },
+  {
+   "index": 4,
+   "text": "Bedrock calls are only about 78 percent precise so the error sits on the rock.",
+   "start_s": 22.83,
+   "end_s": 28.16,
+   "take": "/home/user/alaskaaicarousels/.tmp/reel-voice/8b2f16a1d6abe15c6b93.wav",
+   "seconds": 5.33
+  },
+  {
+   "index": 5,
+   "text": "So the 30 meter cell you fish or protect should print 94 on its sand edge and 78 on its rock.",
+   "start_s": 28.86,
+   "end_s": 35.22,
+   "take": "/home/user/alaskaaicarousels/.tmp/reel-voice/0bf76e935ef7da38d9d0.wav",
+   "seconds": 6.36
+  }
+ ],
+ "words": [
+  {
+   "w": "About",
+   "norm": "about",
+   "start_s": 0.15,
+   "end_s": 0.616,
+   "line": 0,
+   "i": 0
+  },
+  {
+   "w": "12",
+   "norm": "12",
+   "start_s": 0.616,
+   "end_s": 1.082,
+   "line": 0,
+   "i": 1
+  },
+  {
+   "w": "percent",
+   "norm": "percent",
+   "start_s": 1.082,
+   "end_s": 1.547,
+   "line": 0,
+   "i": 2
+  },
+  {
+   "w": "error",
+   "norm": "error",
+   "start_s": 1.547,
+   "end_s": 2.013,
+   "line": 0,
+   "i": 3
+  },
+  {
+   "w": "marks",
+   "norm": "marks",
+   "start_s": 2.013,
+   "end_s": 2.246,
+   "line": 0,
+   "i": 4
+  },
+  {
+   "w": "NOAA",
+   "norm": "noaa",
+   "start_s": 2.246,
+   "end_s": 2.479,
+   "line": 0,
+   "i": 5
+  },
+  {
+   "w": "Fisheries",
+   "norm": "fisheries",
+   "start_s": 2.479,
+   "end_s": 3.178,
+   "line": 0,
+   "i": 6
+  },
+  {
+   "w": "new",
+   "norm": "new",
+   "start_s": 3.178,
+   "end_s": 3.411,
+   "line": 0,
+   "i": 7
+  },
+  {
+   "w": "AI",
+   "norm": "ai",
+   "start_s": 3.411,
+   "end_s": 3.644,
+   "line": 0,
+   "i": 8
+  },
+  {
+   "w": "map",
+   "norm": "map",
+   "start_s": 3.644,
+   "end_s": 3.877,
+   "line": 0,
+   "i": 9
+  },
+  {
+   "w": "of",
+   "norm": "of",
+   "start_s": 3.877,
+   "end_s": 4.11,
+   "line": 0,
+   "i": 10
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 4.11,
+   "end_s": 4.342,
+   "line": 0,
+   "i": 11
+  },
+  {
+   "w": "Gulf",
+   "norm": "gulf",
+   "start_s": 4.342,
+   "end_s": 4.575,
+   "line": 0,
+   "i": 12
+  },
+  {
+   "w": "of",
+   "norm": "of",
+   "start_s": 4.575,
+   "end_s": 4.808,
+   "line": 0,
+   "i": 13
+  },
+  {
+   "w": "Alaska",
+   "norm": "alaska",
+   "start_s": 4.808,
+   "end_s": 5.507,
+   "line": 0,
+   "i": 14
+  },
+  {
+   "w": "floor",
+   "norm": "floor",
+   "start_s": 5.507,
+   "end_s": 5.74,
+   "line": 0,
+   "i": 15
+  },
+  {
+   "w": "In",
+   "norm": "in",
+   "start_s": 6.04,
+   "end_s": 6.29,
+   "line": 1,
+   "i": 16
+  },
+  {
+   "w": "return",
+   "norm": "return",
+   "start_s": 6.29,
+   "end_s": 6.789,
+   "line": 1,
+   "i": 17
+  },
+  {
+   "w": "you",
+   "norm": "you",
+   "start_s": 6.789,
+   "end_s": 7.038,
+   "line": 1,
+   "i": 18
+  },
+  {
+   "w": "get",
+   "norm": "get",
+   "start_s": 7.038,
+   "end_s": 7.288,
+   "line": 1,
+   "i": 19
+  },
+  {
+   "w": "habitat",
+   "norm": "habitat",
+   "start_s": 7.288,
+   "end_s": 8.036,
+   "line": 1,
+   "i": 20
+  },
+  {
+   "w": "maps",
+   "norm": "maps",
+   "start_s": 8.036,
+   "end_s": 8.286,
+   "line": 1,
+   "i": 21
+  },
+  {
+   "w": "drawn",
+   "norm": "drawn",
+   "start_s": 8.286,
+   "end_s": 8.535,
+   "line": 1,
+   "i": 22
+  },
+  {
+   "w": "from",
+   "norm": "from",
+   "start_s": 8.535,
+   "end_s": 8.785,
+   "line": 1,
+   "i": 23
+  },
+  {
+   "w": "sonar",
+   "norm": "sonar",
+   "start_s": 8.785,
+   "end_s": 9.284,
+   "line": 1,
+   "i": 24
+  },
+  {
+   "w": "in",
+   "norm": "in",
+   "start_s": 9.284,
+   "end_s": 9.534,
+   "line": 1,
+   "i": 25
+  },
+  {
+   "w": "cells",
+   "norm": "cells",
+   "start_s": 9.534,
+   "end_s": 9.783,
+   "line": 1,
+   "i": 26
+  },
+  {
+   "w": "finer",
+   "norm": "finer",
+   "start_s": 9.783,
+   "end_s": 10.282,
+   "line": 1,
+   "i": 27
+  },
+  {
+   "w": "than",
+   "norm": "than",
+   "start_s": 10.282,
+   "end_s": 10.532,
+   "line": 1,
+   "i": 28
+  },
+  {
+   "w": "30",
+   "norm": "30",
+   "start_s": 10.532,
+   "end_s": 11.031,
+   "line": 1,
+   "i": 29
+  },
+  {
+   "w": "meters",
+   "norm": "meters",
+   "start_s": 11.031,
+   "end_s": 11.53,
+   "line": 1,
+   "i": 30
+  },
+  {
+   "w": "Different",
+   "norm": "different",
+   "start_s": 11.83,
+   "end_s": 12.521,
+   "line": 2,
+   "i": 31
+  },
+  {
+   "w": "survey",
+   "norm": "survey",
+   "start_s": 12.521,
+   "end_s": 12.982,
+   "line": 2,
+   "i": 32
+  },
+  {
+   "w": "years",
+   "norm": "years",
+   "start_s": 12.982,
+   "end_s": 13.213,
+   "line": 2,
+   "i": 33
+  },
+  {
+   "w": "agree",
+   "norm": "agree",
+   "start_s": 13.213,
+   "end_s": 13.443,
+   "line": 2,
+   "i": 34
+  },
+  {
+   "w": "95",
+   "norm": "95",
+   "start_s": 13.443,
+   "end_s": 13.904,
+   "line": 2,
+   "i": 35
+  },
+  {
+   "w": "percent",
+   "norm": "percent",
+   "start_s": 13.904,
+   "end_s": 14.365,
+   "line": 2,
+   "i": 36
+  },
+  {
+   "w": "of",
+   "norm": "of",
+   "start_s": 14.365,
+   "end_s": 14.596,
+   "line": 2,
+   "i": 37
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 14.596,
+   "end_s": 14.826,
+   "line": 2,
+   "i": 38
+  },
+  {
+   "w": "time",
+   "norm": "time",
+   "start_s": 14.826,
+   "end_s": 15.057,
+   "line": 2,
+   "i": 39
+  },
+  {
+   "w": "at",
+   "norm": "at",
+   "start_s": 15.057,
+   "end_s": 15.287,
+   "line": 2,
+   "i": 40
+  },
+  {
+   "w": "similar",
+   "norm": "similar",
+   "start_s": 15.287,
+   "end_s": 15.979,
+   "line": 2,
+   "i": 41
+  },
+  {
+   "w": "locations",
+   "norm": "locations",
+   "start_s": 15.979,
+   "end_s": 16.67,
+   "line": 2,
+   "i": 42
+  },
+  {
+   "w": "But",
+   "norm": "but",
+   "start_s": 16.97,
+   "end_s": 17.202,
+   "line": 3,
+   "i": 43
+  },
+  {
+   "w": "that",
+   "norm": "that",
+   "start_s": 17.202,
+   "end_s": 17.433,
+   "line": 3,
+   "i": 44
+  },
+  {
+   "w": "number",
+   "norm": "number",
+   "start_s": 17.433,
+   "end_s": 17.897,
+   "line": 3,
+   "i": 45
+  },
+  {
+   "w": "hides",
+   "norm": "hides",
+   "start_s": 17.897,
+   "end_s": 18.36,
+   "line": 3,
+   "i": 46
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 18.36,
+   "end_s": 18.592,
+   "line": 3,
+   "i": 47
+  },
+  {
+   "w": "error",
+   "norm": "error",
+   "start_s": 18.592,
+   "end_s": 19.055,
+   "line": 3,
+   "i": 48
+  },
+  {
+   "w": "because",
+   "norm": "because",
+   "start_s": 19.055,
+   "end_s": 19.518,
+   "line": 3,
+   "i": 49
+  },
+  {
+   "w": "sand",
+   "norm": "sand",
+   "start_s": 19.518,
+   "end_s": 19.75,
+   "line": 3,
+   "i": 50
+  },
+  {
+   "w": "and",
+   "norm": "and",
+   "start_s": 19.75,
+   "end_s": 19.982,
+   "line": 3,
+   "i": 51
+  },
+  {
+   "w": "mud",
+   "norm": "mud",
+   "start_s": 19.982,
+   "end_s": 20.213,
+   "line": 3,
+   "i": 52
+  },
+  {
+   "w": "calls",
+   "norm": "calls",
+   "start_s": 20.213,
+   "end_s": 20.445,
+   "line": 3,
+   "i": 53
+  },
+  {
+   "w": "are",
+   "norm": "are",
+   "start_s": 20.445,
+   "end_s": 20.677,
+   "line": 3,
+   "i": 54
+  },
+  {
+   "w": "about",
+   "norm": "about",
+   "start_s": 20.677,
+   "end_s": 21.14,
+   "line": 3,
+   "i": 55
+  },
+  {
+   "w": "94",
+   "norm": "94",
+   "start_s": 21.14,
+   "end_s": 21.603,
+   "line": 3,
+   "i": 56
+  },
+  {
+   "w": "percent",
+   "norm": "percent",
+   "start_s": 21.603,
+   "end_s": 22.067,
+   "line": 3,
+   "i": 57
+  },
+  {
+   "w": "precise",
+   "norm": "precise",
+   "start_s": 22.067,
+   "end_s": 22.53,
+   "line": 3,
+   "i": 58
+  },
+  {
+   "w": "Bedrock",
+   "norm": "bedrock",
+   "start_s": 22.83,
+   "end_s": 23.315,
+   "line": 4,
+   "i": 59
+  },
+  {
+   "w": "calls",
+   "norm": "calls",
+   "start_s": 23.315,
+   "end_s": 23.557,
+   "line": 4,
+   "i": 60
+  },
+  {
+   "w": "are",
+   "norm": "are",
+   "start_s": 23.557,
+   "end_s": 23.799,
+   "line": 4,
+   "i": 61
+  },
+  {
+   "w": "only",
+   "norm": "only",
+   "start_s": 23.799,
+   "end_s": 24.284,
+   "line": 4,
+   "i": 62
+  },
+  {
+   "w": "about",
+   "norm": "about",
+   "start_s": 24.284,
+   "end_s": 24.768,
+   "line": 4,
+   "i": 63
+  },
+  {
+   "w": "78",
+   "norm": "78",
+   "start_s": 24.768,
+   "end_s": 25.253,
+   "line": 4,
+   "i": 64
+  },
+  {
+   "w": "percent",
+   "norm": "percent",
+   "start_s": 25.253,
+   "end_s": 25.737,
+   "line": 4,
+   "i": 65
+  },
+  {
+   "w": "precise",
+   "norm": "precise",
+   "start_s": 25.737,
+   "end_s": 26.222,
+   "line": 4,
+   "i": 66
+  },
+  {
+   "w": "so",
+   "norm": "so",
+   "start_s": 26.222,
+   "end_s": 26.464,
+   "line": 4,
+   "i": 67
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 26.464,
+   "end_s": 26.706,
+   "line": 4,
+   "i": 68
+  },
+  {
+   "w": "error",
+   "norm": "error",
+   "start_s": 26.706,
+   "end_s": 27.191,
+   "line": 4,
+   "i": 69
+  },
+  {
+   "w": "sits",
+   "norm": "sits",
+   "start_s": 27.191,
+   "end_s": 27.433,
+   "line": 4,
+   "i": 70
+  },
+  {
+   "w": "on",
+   "norm": "on",
+   "start_s": 27.433,
+   "end_s": 27.675,
+   "line": 4,
+   "i": 71
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 27.675,
+   "end_s": 27.918,
+   "line": 4,
+   "i": 72
+  },
+  {
+   "w": "rock",
+   "norm": "rock",
+   "start_s": 27.918,
+   "end_s": 28.16,
+   "line": 4,
+   "i": 73
+  },
+  {
+   "w": "So",
+   "norm": "so",
+   "start_s": 28.86,
+   "end_s": 29.105,
+   "line": 5,
+   "i": 74
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 29.105,
+   "end_s": 29.349,
+   "line": 5,
+   "i": 75
+  },
+  {
+   "w": "30",
+   "norm": "30",
+   "start_s": 29.349,
+   "end_s": 29.838,
+   "line": 5,
+   "i": 76
+  },
+  {
+   "w": "meter",
+   "norm": "meter",
+   "start_s": 29.838,
+   "end_s": 30.328,
+   "line": 5,
+   "i": 77
+  },
+  {
+   "w": "cell",
+   "norm": "cell",
+   "start_s": 30.328,
+   "end_s": 30.572,
+   "line": 5,
+   "i": 78
+  },
+  {
+   "w": "you",
+   "norm": "you",
+   "start_s": 30.572,
+   "end_s": 30.817,
+   "line": 5,
+   "i": 79
+  },
+  {
+   "w": "fish",
+   "norm": "fish",
+   "start_s": 30.817,
+   "end_s": 31.062,
+   "line": 5,
+   "i": 80
+  },
+  {
+   "w": "or",
+   "norm": "or",
+   "start_s": 31.062,
+   "end_s": 31.306,
+   "line": 5,
+   "i": 81
+  },
+  {
+   "w": "protect",
+   "norm": "protect",
+   "start_s": 31.306,
+   "end_s": 31.795,
+   "line": 5,
+   "i": 82
+  },
+  {
+   "w": "should",
+   "norm": "should",
+   "start_s": 31.795,
+   "end_s": 32.04,
+   "line": 5,
+   "i": 83
+  },
+  {
+   "w": "print",
+   "norm": "print",
+   "start_s": 32.04,
+   "end_s": 32.285,
+   "line": 5,
+   "i": 84
+  },
+  {
+   "w": "94",
+   "norm": "94",
+   "start_s": 32.285,
+   "end_s": 32.774,
+   "line": 5,
+   "i": 85
+  },
+  {
+   "w": "on",
+   "norm": "on",
+   "start_s": 32.774,
+   "end_s": 33.018,
+   "line": 5,
+   "i": 86
+  },
+  {
+   "w": "its",
+   "norm": "its",
+   "start_s": 33.018,
+   "end_s": 33.263,
+   "line": 5,
+   "i": 87
+  },
+  {
+   "w": "sand",
+   "norm": "sand",
+   "start_s": 33.263,
+   "end_s": 33.508,
+   "line": 5,
+   "i": 88
+  },
+  {
+   "w": "edge",
+   "norm": "edge",
+   "start_s": 33.508,
+   "end_s": 33.752,
+   "line": 5,
+   "i": 89
+  },
+  {
+   "w": "and",
+   "norm": "and",
+   "start_s": 33.752,
+   "end_s": 33.997,
+   "line": 5,
+   "i": 90
+  },
+  {
+   "w": "78",
+   "norm": "78",
+   "start_s": 33.997,
+   "end_s": 34.486,
+   "line": 5,
+   "i": 91
+  },
+  {
+   "w": "on",
+   "norm": "on",
+   "start_s": 34.486,
+   "end_s": 34.731,
+   "line": 5,
+   "i": 92
+  },
+  {
+   "w": "its",
+   "norm": "its",
+   "start_s": 34.731,
+   "end_s": 34.975,
+   "line": 5,
+   "i": 93
+  },
+  {
+   "w": "rock",
+   "norm": "rock",
+   "start_s": 34.975,
+   "end_s": 35.22,
+   "line": 5,
+   "i": 94
+  }
+ ],
+ "length_s": 35.22
+}

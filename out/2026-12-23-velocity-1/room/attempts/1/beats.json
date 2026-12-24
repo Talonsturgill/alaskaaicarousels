@@ -1,0 +1,46 @@
+{
+ "payoff_frame": "A hand drawn 5 to 7 card finished on the desk beside an envelope addressed to the Office of the Governor, P.O. Box 110001, Juneau, as the drawn clock reaches 11:59 p.m. December 31st, held as the closing frame.",
+ "beats": [
+  {
+   "summary": "December 31st is the last day Alaska artists can enter art for the governor's 2027 holiday card.",
+   "traces_to": [
+    "V05",
+    "V09",
+    "V10",
+    "V01"
+   ],
+   "link_to_next": "BUT"
+  },
+  {
+   "summary": "One line in the guidelines says AI art is prohibited and will not be considered a valid entry.",
+   "traces_to": [
+    "V03"
+   ],
+   "link_to_next": "THEREFORE"
+  },
+  {
+   "summary": "So the guidelines say the art itself should speak to Alaskan culture and values, sized for a 5 by 7 card.",
+   "traces_to": [
+    "V12",
+    "V11"
+   ],
+   "link_to_next": "BUT"
+  },
+  {
+   "summary": "Mailed entries to the Juneau post office box must be postmarked before the close at 11:59 that night.",
+   "traces_to": [
+    "V07",
+    "V06",
+    "V14"
+   ],
+   "link_to_next": "THEREFORE"
+  },
+  {
+   "summary": "So the governor will select the winner from statewide entrants, for a card sent to thousands of recipients.",
+   "traces_to": [
+    "V10",
+    "V08"
+   ]
+  }
+ ]
+}

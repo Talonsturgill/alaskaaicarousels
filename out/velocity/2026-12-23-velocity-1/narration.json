@@ -1,18 +1,18 @@
 {
  "lines": [
-  "December 31st is the last day Alaska artists can enter art for the governor's 2027 holiday card.",
-  "But the rules say AI art is prohibited and will not be considered a valid entry.",
-  "So the guidelines say the art itself should speak to Alaskan culture and values.",
-  "Still, mailed entries must be postmarked before the close, eleven fifty nine p.m. on December 31st.",
-  "So the governor will select the winner from statewide entrants, for a card sent to thousands of recipients."
+  "December 31st, Alaska artists without AI art get their last day to enter the governor's 2027 holiday card.",
+  "That means AI art, even sent in on time, will not be considered a valid entry.",
+  "Yet the guidelines ask for more, saying the art should speak to the culture and values of Alaska.",
+  "Still, even that art must be postmarked before the close on December 31st if it goes by mail.",
+  "But just one entry, the governor's pick from statewide entrants, will go out to thousands of recipients."
  ],
  "hook_options": [
-  "December 31st is the last day Alaska artists can enter art for the governor's 2027 holiday card.",
-  "December 31st at eleven fifty nine p.m., entries close for the governor's 2027 holiday card.",
-  "Thousands of recipients will get the governor's 2027 holiday card, and AI art can't be on it."
+  "December 31st, Alaska artists without AI art get their last day to enter the governor's 2027 holiday card.",
+  "December 31st closes the governor's 2027 holiday card contest, and AI art will not be considered a valid entry.",
+  "Thousands of recipients will get the governor's 2027 holiday card, and AI art is prohibited from it."
  ],
  "hook_who": "Alaska artists",
- "hook_stake": "last day",
+ "hook_stake": "AI art",
  "pause_before_s": [
   0,
   0,
@@ -23,19 +23,19 @@
  "claim_ids": [
   [
    "V05",
+   "V03",
    "V10",
-   "V09",
-   "V01"
+   "V09"
   ],
   [
-   "V03"
+   "V03",
+   "V06"
   ],
   [
    "V12"
   ],
   [
    "V07",
-   "V06",
    "V05"
   ],
   [
@@ -45,9 +45,5 @@
  ],
  "voice": "Sulafat",
  "pronunciations": {},
- "fact_check": {
-  "by": "fact-checker-4.6-3-v1",
-  "lines_sha256": "a15bb08374974c3c943bb4f58fa0d689d14685eb2b3b6a1e609c4f167fbc2ec9",
-  "open_flags": []
- }
+ "fact_check": {"by": "fact-checker-velocity-1-r2", "lines_sha256": "5450a81007f4c029684ceadaf4f67dd742ce8f3eeaf56ce9fddae6beea16df89", "open_flags": []}
 }

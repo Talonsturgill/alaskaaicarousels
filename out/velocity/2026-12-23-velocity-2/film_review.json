@@ -1,14 +1,14 @@
-{"reviewer": "video-judge", "rounds": 1,
- "checks": {"story_specific": "fail", "no_slideshow": "fail", "clean_lettering": "fail", "no_generic_people": "fail", "true_geography": "pass", "numbers_match": "pass", "voice_natural": "pass", "captions_earned": "pass", "linkedin_frame": "fail", "polish": "fail"},
+{"reviewer": "video-judge", "rounds": 2,
+ "checks": {"story_specific": "pass", "no_slideshow": "pass", "clean_lettering": "fail", "no_generic_people": "pass", "true_geography": "pass", "numbers_match": "pass", "voice_natural": "pass", "captions_earned": "pass", "linkedin_frame": "pass", "polish": "fail"},
  "notes": {
-  "story_specific": "The notice, stack and calendar shots draw this RFI. The five person shots (2.0s, 6.5s, 13.5s, 19.5s, 25.6s) are a stock office with a clock and binders that could front any story. None shows the form, client file or terms page the plan names (f0075.png, f0270.png, f0480.png, f0680.png, f0790.png)",
-  "no_slideshow": "f0300.png (10.0s): the technology card lists the words the voice is reading. Between the cards, the puppets stand still with no prop to act on (f0420.png 14.0s, f0680.png 22.67s), so the film alternates text cards and idle people",
-  "clean_lettering": "f0740.png (24.67s): the stamp reads 'NJT BINDING' (the O is drawn as a J). f0560.png (18.67s): the first P of PRIVILEGED is malformed. f0362.png (12.07s): the ILLUSTRATION chip prints over 'E-discovery'. The square sheet at about 17s: the rubber stamp handle covers the ILLUSTRATION chip. f0560.png: the CLIENT FILE subtitle reads 'Illustration'",
-  "no_generic_people": "Both puppets stand on the furniture: on the cabinet at f0075.png (2.5s) and f0230.png (7.67s), on the binders at f0620.png (20.67s), f0680.png (22.67s) and f0790.png (26.33s). The lawyer scowls with no reason in the words at f0230.png, f0270.png and f0790.png. The plan's official is 'her', but a man is drawn",
-  "true_geography": "no map and no place is drawn",
-  "numbers_match": "20, December 23rd, February 2024, January 12 2027 and 2 P.M. AKST all match claims V08, V02, V17, V05 and V06 and the voice",
-  "voice_natural": "transcript match 0.942 on the cut run. The only names are Alaska and the Department of Law",
-  "captions_earned": "the captions are verbatim spoken-word cards, as T1 requires. The notice labels add facts the voice skips (Excluding attachments, E-discovery tools, 2027, AKST)",
-  "linkedin_frame": "film_square.mp4.sheet.jpg first cell (0.0s): the hero 20 is a faint pink outline on fanned cream pages. At feed size the number does not read until it stamps solid at 0.58s",
-  "polish": "Feet on the furniture, gestures at empty air, chip collisions and the 'NJT' stamp would read as AI slop on LinkedIn. pin-01.jpg itself is clean"
+  "story_specific": "every person shot now holds this RFI's own prop: the notice (f0075.png), the technology question (f0270.png), the CLIENT FILE (f0480.png), TERMS, INFO ONLY (f0620.png) and the REPLY desk (f0790.png)",
+  "no_slideshow": "every document shot is staged on its word: a tick, a highlight, the GENERATIVE AI band, two stamps, the calendar drop. Minor: at f0740.png (24.67s) the lit sentence 'It does not commit the department to award a contract' nearly repeats the voice and the caption",
+  "clean_lettering": "pin-01.jpg: 'firm’s' in 'pages, the cap on each firm’s reply' uses a curly apostrophe. House rule is straight quotes. Film lettering is clean: NOT BINDING (f0740.png) and PRIVILEGED (f0560.png) are now correct, and no chip sits on text. Also fix the stamp block passing over 'Communications' and 'Case strategy' at about 17.8s (sheet cell 6), before PRIVILEGED lands",
+  "no_generic_people": "feet are on the floor or behind desks and faces are neutral (f0075.png, f0230.png, f0480.png, f0680.png). Each puppet acts on its prop",
+  "true_geography": "no map and no labeled place is drawn",
+  "numbers_match": "20 (V08), December 23rd (V02), FEB 2024 (V17), January 12 2027 (V05) and 2 P.M. AKST (V06) match the claims and the voice",
+  "voice_natural": "transcript match 0.942. The only names are Alaska and the Department of Law",
+  "captions_earned": "the captions are verbatim, as T1 requires. The labels add facts the voice skips: Excluding attachments, Issued December 23rd, E-discovery tools, Tort and employment claims, FORM REV. FEB 2024, 2027, AKST",
+  "linkedin_frame": "film_r2_square.mp4.sheet.jpg first cell: the solid red 20 and STATE OF ALASKA heading read as a still at feed size",
+  "polish": "f0790.png (26.33s): a stray brown easel leg sticks out below the lawyer's feet (about x 455 to 490, y 1300 to 1410), and the REPLY desk front runs from y 930 to the bottom of frame, taller than she is. The ILLUSTRATION tag at y 96 to 170 sits under the platform header (T4)"
  }}

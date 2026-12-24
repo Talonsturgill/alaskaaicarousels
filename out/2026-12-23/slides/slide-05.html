@@ -45,11 +45,12 @@ window.renderReady = (async () => {
   const NP = 14, posts = []; for (let i = 0; i < NP; i++) posts.push(rnd() * 2 - 1);
   const prof = AKPOST.field(posts, NP, 1, { mode: 'bspline' });
   const CELL_X = 540;                                    // the 30 m cell, centred on the record
-  const rockness = gx => 1 / (1 + Math.exp((gx - CELL_X) / 6));   // bedrock to the left of the cell's centre line
+  const rockness = gx => 1 / (1 + Math.exp((gx - CELL_X) / 30));   // a gradual change of bottom across the cell, never a splice   // bedrock to the left of the cell's centre line
   const bottomFrac = gx => {
     const t = (gx - X0) / SW * (NP - 3) + 1;
     const base = 0.68 + 0.08 * Math.max(-1, Math.min(1, prof.at(t, 0) * 1.6));
-    const rough = rockness(gx) * 0.018 * (AK.simplex2(gx * 0.11, 3.7) + 0.5 * AK.simplex2(gx * 0.31, 9.1));
+    // one roughness term along the whole track (rock a little rougher than sand), low amplitude, so the record reads as one pass
+    const rough = (0.005 + 0.004 * rockness(gx)) * (AK.simplex2(gx * 0.05, 3.7) + 0.5 * AK.simplex2(gx * 0.13, 9.1));
     return base + rough;
   };
 
@@ -69,10 +70,15 @@ window.renderReady = (async () => {
   for (const s of strips) {
     if (!s.lit) continue;
     const top = s.y0 - 120, g = cx.createLinearGradient(0, s.y0, 0, top);
-    g.addColorStop(0, 'rgba(90,200,240,0.10)'); g.addColorStop(0.35, 'rgba(60,150,200,0.045)'); g.addColorStop(1, 'rgba(28,93,138,0)');
+    g.addColorStop(0, 'rgba(90,200,240,0.17)'); g.addColorStop(0.35, 'rgba(60,150,200,0.075)'); g.addColorStop(1, 'rgba(28,93,138,0)');
     cx.fillStyle = g; cx.fillRect(X0 + 10, top, SW - 20, 124);
+    const g2 = cx.createLinearGradient(0, s.y0 + SH, 0, s.y0 + SH + 40); g2.addColorStop(0, 'rgba(60,150,200,0.07)'); g2.addColorStop(1, 'rgba(28,93,138,0)');
+    cx.fillStyle = g2; cx.fillRect(X0 + 10, s.y0 + SH, SW - 20, 42);
   }
   cx.restore();
+  // the console under the record keeps a low cool glow down to the fixtures, so the lower band is console, not void
+  { const cg = cx.createRadialGradient(600, 1060, 40, 600, 1060, 560); cg.addColorStop(0, 'rgba(28,93,138,0.10)'); cg.addColorStop(1, 'rgba(28,93,138,0)');
+    cx.fillStyle = cg; cx.fillRect(0, 700, W, 650); }
 
   // each strip, per device pixel
   const DW = SW * 2, DSH = SH * 2;
@@ -96,9 +102,9 @@ window.renderReady = (async () => {
           if (dz > -10) v = Math.max(v, 0.30 * Math.exp((dz + 1) / 3.2));   // the rising edge of the return
         } else {
           // the bottom return: a 14 px band peaking at rust, then the sub-bottom tail
-          const peak = Math.exp(-Math.pow(dz / (5 + rk * 2), 2));
-          const tl = Math.exp(-dz / (tail * (1 + rk * 0.6)));
-          v = Math.max(0.98 * peak, (0.70 + 0.12 * rk) * tl) + 0.04 * (hash(i, j, 91) - 0.5);
+          const peak = Math.exp(-Math.pow(dz / (10 + rk * 2), 2));            // a 14 device px return whose crest walks the whole ramp to rust
+          const tl = Math.exp(-dz / (tail * 0.5 * (1 + rk * 0.6)));             // the cyan tail at half its old length
+          v = Math.max(0.98 * peak, (0.52 + 0.10 * rk) * tl) + 0.04 * (hash(i, j, 91) - 0.5);
           const e2 = Math.exp(-Math.pow((j - echo2) / 4.5, 2)) * 0.20 * 3.2;   // second echo at 20 percent of the return
           v = Math.max(v, Math.min(0.55, e2 + 0.10 * tl));
           v = Math.max(0.04, v);

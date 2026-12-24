@@ -134,8 +134,8 @@
          "peak_s": 2.951,
          "objective": "find outside counsel to defend Alaska in court",
          "obstacle": "the request binds no one to a contract",
-         "entrance": "E3",
-         "entrance_why": "already standing under the notice when the cut lands"
+         "entrance": "E1",
+         "entrance_why": "E1: already standing under the State's notice when the cut lands; the present gesture comes on court"
         }
        ],
        "props_and_labels": [
@@ -162,7 +162,7 @@
         }
        ],
        "caption_chunk": "STATE OF ALASKA, DEPT OF LAW",
-       "framing": "medium close",
+       "framing": "medium wide",
        "scene": "rfi"
       },
       {
@@ -247,8 +247,8 @@
          "peak_s": 7.944,
          "objective": "win the State's defense work inside twenty pages",
          "obstacle": "a question on its technology, generative AI and privilege",
-         "entrance": "E3",
-         "entrance_why": "already at her board reading the request when the cut arrives"
+         "entrance": "E1",
+         "entrance_why": "E1: already at her board under the question when the cut lands; the point comes on describe"
         }
        ],
        "props_and_labels": [
@@ -275,7 +275,7 @@
         }
        ],
        "caption_chunk": "ONE QUESTION",
-       "framing": "medium close",
+       "framing": "medium",
        "scene": "firm"
       },
       {
@@ -402,8 +402,8 @@
          "peak_s": 15.892,
          "objective": "win the State's defense work inside twenty pages",
          "obstacle": "a question on its technology, generative AI and privilege",
-         "entrance": "E3",
-         "entrance_why": "already at her desk when the cut lands, the file open in front of her"
+         "entrance": "E1",
+         "entrance_why": "E1: already at her desk with the client file open when the cut lands; the reach comes on protects"
         }
        ],
        "props_and_labels": [
@@ -430,7 +430,7 @@
         }
        ],
        "caption_chunk": "HOW IT GUARDS CLIENTS",
-       "framing": "medium close",
+       "framing": "medium wide",
        "scene": "file",
        "hold": "hold on the reach to the client file while the question is read"
       },
@@ -518,8 +518,8 @@
          "peak_s": 22.504,
          "objective": "find outside counsel to defend Alaska in court",
          "obstacle": "the request binds no one to a contract",
-         "entrance": "E3",
-         "entrance_why": "already at the desk with the terms page when the cut lands"
+         "entrance": "E1",
+         "entrance_why": "E1: already at the desk with the terms page when the cut lands; the look comes on Department"
         }
        ],
        "props_and_labels": [
@@ -546,7 +546,7 @@
         }
        ],
        "caption_chunk": "THE STATE'S TERMS",
-       "framing": "medium close",
+       "framing": "medium wide",
        "scene": "terms"
       },
       {
@@ -634,8 +634,8 @@
          "peak_s": 25.996,
          "objective": "win the State's defense work inside twenty pages",
          "obstacle": "a fixed deadline and a twenty page cap",
-         "entrance": "E3",
-         "entrance_why": "already in the office when the cut lands and starts walking on move"
+         "entrance": "E1",
+         "entrance_why": "E1: already in the office when the cut lands; the walk to the reply desk starts on move"
         }
        ],
        "props_and_labels": [
@@ -662,7 +662,7 @@
         }
        ],
        "caption_chunk": "THE FIRMS' MOVE",
-       "framing": "medium close",
+       "framing": "medium wide",
        "scene": "firm"
       },
       {
@@ -723,10 +723,10 @@
  "music": {
   "track_id": "aries_beats_chill_trap",
   "in_at_frame": 0,
-  "ending": "The track's real ending lands on the last frame.",
-  "edits_on_downbeats": true,
+  "ending": "The track's real ending lands on the last frame: its outro decays under the payoff hold to the last frame.",
+  "edits_on_downbeats": false,
   "bpm": 153.8,
-  "skip_s": 207.06,
+  "skip_s": 206.28,
   "fade_s": 0.12,
   "drop_at_s": null,
   "real_ending": true,
@@ -811,27 +811,28 @@
    30.27
   ],
   "downbeats": [
-   0.63,
-   2.19,
-   3.75,
-   5.31,
-   6.87,
-   8.43,
-   9.99,
-   11.55,
-   13.11,
-   14.67,
-   16.23,
-   17.79,
-   19.35,
-   20.91,
-   22.47,
-   24.03,
-   25.59,
-   27.15,
-   28.71,
-   30.27
-  ]
+   1.41,
+   2.97,
+   4.53,
+   6.09,
+   7.65,
+   9.21,
+   10.77,
+   12.33,
+   13.89,
+   15.45,
+   17.01,
+   18.57,
+   20.13,
+   21.69,
+   23.25,
+   24.81,
+   26.37,
+   27.93,
+   29.49,
+   31.05
+  ],
+  "edits_note": "Not on downbeats: 9 of 11 cuts sit on beats and 2 (9.21 s, 23.25 s) on downbeats. The cuts stay on their words; the track starts two beats early (skip 206.28) so its real ending decays under the hold."
  },
  "ending": {
   "last_line_id": "l5",
@@ -846,5 +847,5 @@
   ],
   "chosen": "the twenty page stack, opened and closed on"
  },
- "notes": "Weighed three pictures for the key idea, the stack, the form and the stamp. Illustration, no real likeness of any official or firm. Round 2: every shot is a custom component (V2Stack, V2Doc, V2Person); each puppet acts on a prop in its own frame; all lettering is 52 px or more inside x 120 to 900; the track is set back to its real ending (skip 207.06, the same beat phase as 144.64)."
+ "notes": "Weighed three pictures for the key idea, the stack, the form and the stamp. Illustration, no real likeness of any official or firm. Round 2: every shot is a custom component (V2Stack, V2Doc, V2Person); each puppet acts on a prop in its own frame; all lettering is 52 px or more inside x 120 to 900; the track is set back to its real ending (skip 206.28, two beats before 207.06 so the outro's decay, not its near silent tail, fills the hold and the mix passes sound_check at 22 dB; the beat grid is the same, downbeats moved two beats). Round 3: all text and the ILLUSTRATION tag now sit inside y 240 to 1248 (tag y 244 to 314, documents from y 340, captions keep y 1130 to 1234); entrances are E1 with framings that match the lens; the reply desk is waist high and the easel is off that set; the stamp block slides in level with the stamp line; edits_on_downbeats is false because only 2 of 11 cuts land on downbeats."
 }
