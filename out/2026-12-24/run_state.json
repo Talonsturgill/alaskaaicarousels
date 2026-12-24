@@ -27,7 +27,18 @@
     "ship": "pending",
     "upgrade": "pending",
     "gmail": "pending",
-    "retro": "pending"
+    "retro": "pending",
+    "bills": {
+      "status": "done",
+      "note": "15 bills, all summaries current, moved empty, last_success 2026-12-24T13:56Z"
+    },
+    "governor": {
+      "status": "done",
+      "artifacts": [
+        "ledger/governor_ai.json"
+      ],
+      "note": "checked, nothing moved"
+    }
   },
   "phase_3_6": {
     "site_signoff": "SITE SIGN-OFF: PASS, 360 pages, 18 checks",

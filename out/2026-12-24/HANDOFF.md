@@ -24,3 +24,9 @@
 - story_guard PARTIAL: x blocked by token false positive vs No.141's scheduled X post (num:120, noaa, survey); clear on facebook, instagram, tiktok, youtube, linkedin, threads, bluesky, telegram, pinterest. No override recorded (story never ran). GCI (CLEAR) judged not to hold up: dedupe LIKELY DUPLICATE No.72/No.101, all secondary claims, no AI element.
 - Petersburg -> velocity pool. Killed claims to keep off slides listed in selection.md. Copy candidates/freshness/story_guard/selection into runs/ at ship.
 - NEXT: PHASE 4.6 (velocity lane) step 1, then Phase 5 directors room for the deck.
+- PHASE 3.5 DONE (commit e387e275): 25 docket items re-verified (all 18 rotten plus 7 past 30d), staleness worklist now empty. Correction on ratepayer-protection-pledge (Dec 10/17 notes wrongly said no Alaska utility; Cordova Electric is on the 327-name list). AEA RFI 27025 closed Dec 22, no shortlist posted. watch.json: 0 failed, 0 hearings, 29 candidates all standing BASIS bills or known FR docs, none added. agency_watch: 0 candidates, 0 failed.
+- No new docket item from claims: NMFS Hilcorp ringed seal rule (FR 2026-26056) judged not AI infrastructure (operator-flown drone surveys); Petersburg moratorium item already current with SEAPA.
+- WARN: ask payload headroom only 572 bytes under 190,000 (ask_answers self-test). Any new docket item or long note will break it; repack before adding. Browser suites mobile_docket_map + docket_ask PASS at run date.
+- PHASE 3.55 DONE: 15 bills, every summary at the newest version, moved empty, cron healthy. No bill leads for Phase 4.
+- PHASE 3.56 DONE (commit b0ce6159): governor promises checked, nothing moved, validate OK.
+- Site rebuilt and site_signoff re-run: PASS 360 pages 18 checks, gas page PASS (commit 86934482, pushed).
