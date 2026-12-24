@@ -4,15 +4,15 @@ Stage done: final film rendered, voiced, mixed, checked, plus the square cut. `d
 `room/` is untouched (scene_plan sha e6028c98..., voice unchanged). `director_room.py approved 2026-12-23` still exits 0.
 
 ## Done, with sha256
-- `out/2026-12-23/reel/video/film_final.mp4` a8f7395531a600b96603d03640c2604da22007ba07ed61cd49055240c6f4179b (38.80 s, 1080x1920)
+- `out/2026-12-23/reel/video/film_final.mp4` 110abd08490b257f2a2de31f19398d1ebe6037d3de1a4f6efc0373bd1d58eb3e (38.80 s, 1080x1920; re-mixed 2026-12-24 with the moved credit, same picture, same cue, same stem)
 - stem `out/2026-12-23/reel/video/film_final.mp4.voice.flac` 48d0997371d432173d735e9412011e81f1711a0eb239dc3bc4fee3ff23cb1724
-- checks `film_final.mp4.checks.json` 623a53a8eef1fafb6f99ac3ec30cb32b502dc6ffb6f50067608a2f458ce3d4e8 (sha matches, sound pass, motion pass, film v3)
+- checks `film_final.mp4.checks.json` 9285b18315a7f31180d5fff679fe96243249dbd70ca5224435c4a7940e0f017f (sha matches, sound pass, motion pass, film v3)
 - sheet `film_final.mp4.sheet.jpg` 3428744f1a6eea5838483d828aae8e8a782b5b0734563e2d229dbf34e0970e3e
 - reel.json `film_final.mp4.reel.json`: sha256 matches the file, voice "Sulafat via gemini-3.1-flash-tts-preview"
 - sfx `film_final.mp4.sfx.json` edd1c268f5ca86b46da74face0c0702ba0f36a43bbfb8e7e6bf8811ec08ef1c3 (9 events)
-- square `out/2026-12-23/reel/video/film_final_square.mp4` a07c63cacdfea71178ecedde786699d69041a630ee6cf8b858884ba3432c4ee6 (38.80 s, 1080x1080);
-  checks `film_final_square.mp4.checks.json` a1d498decc4c5d1ae090cc2de85af85a823b9a019e93dc96d49ef3d3249e6608 (sound pass -15.9 LUFS, -2.8 dBTP, voice 22.1 dB over music; motion pass, film, 14 compositions, dominant 0.141);
-  sheet `film_final_square.mp4.sheet.jpg` f5473b957621a2d9141f72157f3c634ba049c1efb312f1fb8a76cb21e5fa19f5; stem `film_final_square.mp4.voice.flac` (same bytes as the film's stem)
+- square `out/2026-12-23/reel/video/film_final_square.mp4` b7339f0cf93ee76737459f1f08c7f3bea6f8e860b73b5f5017120ef066143a61 (38.80 s, 1080x1080);
+  checks `film_final_square.mp4.checks.json` 471e3a460c06b9cd00d22cd9699f7a1a66ac037e29728f6d13a2a00df7604151 (sound pass -15.9 LUFS, -2.8 dBTP, voice 22.1 dB over music; motion pass, film, 14 compositions, dominant 0.141);
+  sheet `film_final_square.mp4.sheet.jpg` 473a4f6e2cc017a150b3c253e422e9032a5e7859247924497d0c0742686380bd; stem `film_final_square.mp4.voice.flac` (same bytes as the film's stem)
 - silent picture `reel/video/film_final_silent.mp4` 88d38afcb6e82425c395f0c82871309c7c6ec65ac4ce745fa27a890570896bcc
 - `out/2026-12-23/reel/film_final.json` b6d84b780c9075c5ade44ebb860f44cad34b8445e07b1f78c7a3830769b29c18 (prepped from room/scene_plan.json + `reel/kit_final.json`, generator `reel/build/kit_gen_final.py`; film.json, film_r2.json, film_tail.json, kit_r2.json untouched)
 - `out/2026-12-23/reel/stills_final/index.json` d4a332dde1641d87007900231df451b4509e637e4525797fd358cc31ed8f53b4 (32 frames: 0, every shot, snap f0305, ONE CELL f0316, 21.0 s f0630, T5 frames f0420/f0700/f0770/f0975/f1100, payoff f1075/f1100/f1140, last f1163)
@@ -38,12 +38,12 @@ Stage done: final film rendered, voiced, mixed, checked, plus the square cut. `d
 8. Shot lengths: no cut moved. s6-a gets a second composition inside it: on "protect" the camera pushes from over the shoulder onto the plotter (z 2.45 to 2.85) as the rock edge and label land. Nothing else fit without fighting a label: s4-c, s5-a and s6-b hold.
 
 ## Open notes (for the judge and the orchestrator)
-- THE MUSIC CREDIT CARD COVERS THE PAYOFF. deck_reel's `credit_strip` draws a fixed dark panel (x 150 to 930, about y 560 to 1120) over the last 3.0 s (from 35.8 s). It covers the cell and the BEDROCK, ABOUT 78% PRECISE block from 35.8 s to the end, so in the video the rock label is barely seen clean (it lands at 35.83 s). The animatic had the same card. The film's own stills (stills_final) show the payoff without it. This is the tool's placement, a shared script I may not edit. A fix belongs in deck_reel (put the card in the caption band below 1130 after the voice ends, or shorten it), then re-mix only.
+- CREDIT MOVED OFF THE PAYOFF (2026-12-24). `scripts/deck_reel.py` credit_strip now draws a compact two-row band, condensed Archivo 50 px (text x 192 to 828, y 1140 to 1236; panel x 120 to 900, y 1136 to 1248), reading `Music "Blue Feather" by Kevin MacLeod / incompetech.com, CC BY 4.0, trimmed` (full credit with the licence link stays in reel.json `credit` and every caption). build_film starts it once the last caption clears (voice end + 0.3 s, at least 1.2 s before the end): `credit_from_s` 37.31 (caption leaves at f1118, 37.27 s). The cell, its gold edges and both labels stay clean to the end. Re-mix only: same silent picture, `--track blue_feather --music-skip 224.151 --music-fade 0.12 --no-log`, same sfx (9 events), stem byte-identical. Sound pass (-15.9 LUFS, -2.8 dBTP, voice 22.1 dB over music) and motion pass on both cuts. Evidence: `reel/stills_final/cut/index.json` 66dac788d28b46920f50d67ed0dc43d20fb66bd273ca528c24acbdb2f7f5ca62 (f1074, f1100, f1117, f1120, f1125, f1163 of the mixed film); square stills re-extracted from the new square (index unchanged). Sheet `film_final.mp4.sheet.jpg` is byte-identical (its samples miss the credit). Old cut kept in the scratchpad only.
 - The transcript still hears line 4 as "sand and mud pours"; caption and label say "calls" as briefed.
 - Kit sheet corrections: section 7 says rumble beds aren't documented; `gain_db` on sfx is compressed by the mixer (a 16 dB change moved the bed about 7 dB). Section 1 still omits that `video_kit voice` drops plan.music.track_id. `motion_check --sheet` takes a path.
 
 ## Next step
-The video-judge scores `film_final.mp4` (sha a8f73955...). Then the next runner runs, once:
+The video-judge scores `film_final.mp4` (sha 110abd08...). Then the next runner runs, once:
 `python3 scripts/director_room.py cut 2026-12-23 out/2026-12-23/reel/video/film_final.mp4 --score <judge cut score> --stem out/2026-12-23/reel/video/film_final.mp4.voice.flac --square out/2026-12-23/reel/video/film_final_square.mp4`
 
 ## Gemini

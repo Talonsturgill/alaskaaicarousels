@@ -19,7 +19,8 @@
   "music_log": "off",
   "credit": "Music \"Blue Feather\" by Kevin MacLeod (incompetech.com) / Licensed under CC BY 4.0, creativecommons.org/licenses/by/4.0 / Trimmed and mixed for this video",
   "credit_drawn": true,
-  "credit_from_s": 35.8,
+  "credit_from_s": 37.31,
+  "credit_drawn_text": "Music \"Blue Feather\" by Kevin MacLeod / incompetech.com, CC BY 4.0, trimmed",
   "voice": "Sulafat via gemini-3.1-flash-tts-preview",
   "narration_source": "out/2026-12-23/narration.json",
   "narration": [
@@ -81,8 +82,8 @@
   "motion": {
     "seconds_sampled": 39.0,
     "samples": 78,
-    "mean_frame_change": 10.3,
-    "mean_change_after_pan_zoom": 10.51,
+    "mean_frame_change": 10.14,
+    "mean_change_after_pan_zoom": 10.33,
     "cuts": 16,
     "compositions": 13,
     "composition_seconds": [
@@ -101,8 +102,8 @@
       3.5
     ],
     "dominant_share": 0.205,
-    "live_motion_median": 0.1007,
-    "live_motion_mean": 0.102,
+    "live_motion_median": 0.0961,
+    "live_motion_mean": 0.0982,
     "black_seconds": 0.0,
     "opening_first_frame_black": false,
     "opening_first_second_motion": 0.1262,
@@ -117,5 +118,5 @@
     "voice_over_music_db": 22.1
   },
   "lufs": -15.9,
-  "sha256": "a07c63cacdfea71178ecedde786699d69041a630ee6cf8b858884ba3432c4ee6"
+  "sha256": "b7339f0cf93ee76737459f1f08c7f3bea6f8e860b73b5f5017120ef066143a61"
 }

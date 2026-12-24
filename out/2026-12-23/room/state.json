@@ -3,10 +3,10 @@
  "version": 1,
  "edition": "2026-12-23",
  "lane": "deck",
- "round": "render",
+ "round": "passed",
  "attempt": 3,
  "debate_round": 0,
- "cut_round": 0,
+ "cut_round": 1,
  "suspicious": false,
  "plan_sha": "e6028c989fb3c3176ddd3aa3c33dcc69007b98ebb69c38e0cc0da037fce8dae9",
  "voice_sha": "dd09cef5b51fc744b84b648abd1f3a1dccdbaa8e70206726a18f54b0d4bf5287",
@@ -27,7 +27,26 @@
   "released_at_cap": true,
   "released_why": "review reached ten percent of the run's spend (owner, December 10th, 2026)"
  },
- "final": {},
+ "final": {
+  "110abd08490b257f2a2de31f19398d1ebe6037d3de1a4f6efc0373bd1d58eb3e": {
+   "sha256": "110abd08490b257f2a2de31f19398d1ebe6037d3de1a4f6efc0373bd1d58eb3e",
+   "plan_sha": "e6028c989fb3c3176ddd3aa3c33dcc69007b98ebb69c38e0cc0da037fce8dae9",
+   "voice_sha": "dd09cef5b51fc744b84b648abd1f3a1dccdbaa8e70206726a18f54b0d4bf5287",
+   "total": 87,
+   "at": "2026-12-24T10:49:08Z",
+   "cut_round": 1
+  },
+  "b7339f0cf93ee76737459f1f08c7f3bea6f8e860b73b5f5017120ef066143a61": {
+   "sha256": "b7339f0cf93ee76737459f1f08c7f3bea6f8e860b73b5f5017120ef066143a61",
+   "plan_sha": "e6028c989fb3c3176ddd3aa3c33dcc69007b98ebb69c38e0cc0da037fce8dae9",
+   "voice_sha": "dd09cef5b51fc744b84b648abd1f3a1dccdbaa8e70206726a18f54b0d4bf5287",
+   "total": 87,
+   "at": "2026-12-24T10:49:08Z",
+   "cut_round": 1,
+   "variant": "square",
+   "film_sha256": "110abd08490b257f2a2de31f19398d1ebe6037d3de1a4f6efc0373bd1d58eb3e"
+  }
+ },
  "history": [
   {
    "at": "2026-12-24T06:52:55Z",
@@ -192,10 +211,34 @@
     "T5"
    ],
    "review_round": 1
+  },
+  {
+   "at": "2026-12-24T10:49:08Z",
+   "round": "passed",
+   "event": "cut passed",
+   "sha256": "110abd08490b257f2a2de31f19398d1ebe6037d3de1a4f6efc0373bd1d58eb3e",
+   "total": 87
   }
  ],
- "review_round": 1,
- "cuts": [],
+ "review_round": 2,
+ "cuts": [
+  {
+   "sha256": "110abd08490b257f2a2de31f19398d1ebe6037d3de1a4f6efc0373bd1d58eb3e",
+   "video": "out/2026-12-23/reel/video/film_final.mp4",
+   "voice_only_sha256": null,
+   "voice_only": null,
+   "square_sha256": "b7339f0cf93ee76737459f1f08c7f3bea6f8e860b73b5f5017120ef066143a61",
+   "square": "out/2026-12-23/reel/video/film_final_square.mp4",
+   "plan_sha": "e6028c989fb3c3176ddd3aa3c33dcc69007b98ebb69c38e0cc0da037fce8dae9",
+   "voice_sha": "dd09cef5b51fc744b84b648abd1f3a1dccdbaa8e70206726a18f54b0d4bf5287",
+   "total": 87,
+   "hard_fails": [],
+   "cut_round": 1,
+   "review_round": 2,
+   "at": "2026-12-24T10:49:08Z",
+   "fixes": 0
+  }
+ ],
  "panel": "full",
  "voice_lines": 6,
  "revoices": 2,
