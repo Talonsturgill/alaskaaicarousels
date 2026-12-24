@@ -1,0 +1,220 @@
+{
+  "run_date": "2026-12-23",
+  "edition": "2026-12-23-velocity-3",
+  "story": "CLEAR face verification lanes open at Anchorage airport",
+  "source_fetch_summary": {
+    "webfetch_calls": 3,
+    "distinct_urls_fetched": 2,
+    "repeat_reasons": [
+      {
+        "url": "https://dot.alaska.gov/anc/passengers-press-releases.shtml",
+        "reason": "The first response summarized the CLEAR release without giving verbatim strings. One targeted repeat confirmed the exact sentences. Both responses covered characters 0 to 100000 of a 133912 character page. The 12/21/2026 CLEAR release and the 05/01/2025 release both fell inside that range."
+      }
+    ]
+  },
+  "claims": [
+    {
+      "id": "V01",
+      "claim": "The Alaska International Airport System announced the launch of CLEAR at Ted Stevens Anchorage International Airport, the company's first location in Alaska.",
+      "value": "first location in Alaska",
+      "verbatim": "The Alaska International Airport System (AIAS) is pleased to announce the launch of CLEAR at Ted Stevens Anchorage International Airport (ANC), marking the company's first location in Alaska.",
+      "source_url": "https://dot.alaska.gov/anc/passengers-press-releases.shtml",
+      "source_outlet": "Ted Stevens Anchorage International Airport (Alaska DOT&PF)",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-21",
+      "fetched": true,
+      "confidence": 0.96,
+      "needs_softening": false,
+      "notes": "This is the opening sentence of the release, after the dateline 'Anchorage, Alaska'. Headline 'Ted Stevens Anchorage International Airport Announces Launch of CLEAR'. Re-verified from seed C97."
+    },
+    {
+      "id": "V02",
+      "claim": "The airport's CLEAR launch release is dated December 21st.",
+      "value": "December 21st",
+      "verbatim": "12/21/2026 Ted Stevens Anchorage International Airport Announces Launch of CLEAR",
+      "source_url": "https://dot.alaska.gov/anc/passengers-press-releases.shtml",
+      "source_outlet": "Ted Stevens Anchorage International Airport (Alaska DOT&PF)",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-21",
+      "fetched": true,
+      "confidence": 0.93,
+      "needs_softening": false,
+      "notes": "The verbatim joins the date stamp and the headline as they appear in the press release list on the page. This is the announcement date. The release gives no opening date and no date ahead, so there is no next date for the film."
+    },
+    {
+      "id": "V03",
+      "claim": "Dedicated CLEAR+ lanes are at the South Terminal security checkpoint at ANC.",
+      "value": "South Terminal",
+      "verbatim": "Dedicated CLEAR+ lanes at the South Terminal security checkpoint provide Members with an additional option",
+      "source_url": "https://dot.alaska.gov/anc/passengers-press-releases.shtml",
+      "source_outlet": "Ted Stevens Anchorage International Airport (Alaska DOT&PF)",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-21",
+      "fetched": true,
+      "confidence": 0.95,
+      "needs_softening": false,
+      "notes": "Re-verified from seed C98. Only the South Terminal is named. Don't say or imply that the North Terminal has lanes."
+    },
+    {
+      "id": "V04",
+      "claim": "CLEAR+ Members verify their identity at the lanes before going on to TSA screening, and all passengers remain subject to TSA screening.",
+      "value": "before TSA screening",
+      "verbatim": "before proceeding to TSA screening",
+      "source_url": "https://dot.alaska.gov/anc/passengers-press-releases.shtml",
+      "source_outlet": "Ted Stevens Anchorage International Airport (Alaska DOT&PF)",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-21",
+      "fetched": true,
+      "confidence": 0.9,
+      "needs_softening": false,
+      "notes": "The verbatim ends the same sentence as V03. The release also says all passengers remain subject to TSA screening requirements. That point came from a paraphrase in the response, not a verbatim string, so treat it as context only. CLEAR replaces the ID check, not the TSA bag and body screening."
+    },
+    {
+      "id": "V05",
+      "claim": "The airport's concession agreement with CLEAR also authorizes TSA PreCheck enrollment through CLEAR.",
+      "value": "TSA PreCheck",
+      "verbatim": "The concession agreement also authorizes TSA PreCheck enrollment through CLEAR.",
+      "source_url": "https://dot.alaska.gov/anc/passengers-press-releases.shtml",
+      "source_outlet": "Ted Stevens Anchorage International Airport (Alaska DOT&PF)",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-21",
+      "fetched": true,
+      "confidence": 0.96,
+      "needs_softening": false,
+      "notes": "Re-verified from seed C99. A sourced absence, for context only and never a claim: the release says nothing about data handling, privacy, biometric data retention, fees, prices, revenue or the financial terms of the concession. The words 'face', 'facial' and 'biometric' don't appear in the release."
+    },
+    {
+      "id": "V06",
+      "claim": "CLEAR says it verifies members with face-first technology.",
+      "value": "face-first technology",
+      "verbatim": "Verify with our face-first technology and head to bag screening.",
+      "source_url": "https://www.clearme.com/how-it-works",
+      "source_outlet": "CLEAR",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-23",
+      "fetched": true,
+      "confidence": 0.88,
+      "needs_softening": true,
+      "notes": "This is CLEAR's description of its general product, so attribute it ('CLEAR says'). The airport release never mentions face verification. Describing the ANC lanes as face verification combines V03 with this company page, so attribute the face wording to CLEAR. The page is undated, so the fetch date stands in. Re-verified from seed C100."
+    },
+    {
+      "id": "V07",
+      "claim": "CLEAR says members walk up to a CLEAR Pod or eGate in the CLEAR+ Lane after scanning their boarding pass.",
+      "value": "CLEAR Pod or eGate",
+      "verbatim": "Simply scan your boarding pass when you enter the CLEAR+ Lane and walk straight up to a CLEAR Pod or eGate.",
+      "source_url": "https://www.clearme.com/how-it-works",
+      "source_outlet": "CLEAR",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-23",
+      "fetched": true,
+      "confidence": 0.86,
+      "needs_softening": true,
+      "notes": "This describes CLEAR's network in general. Nothing sourced says which hardware, Pod or eGate, is installed at ANC. Don't show eGates as being at ANC."
+    },
+    {
+      "id": "V08",
+      "claim": "CLEAR lists CLEAR+ at $219 a year.",
+      "value": "$219 a year",
+      "verbatim": "Get CLEAR+ for $219 annually and enjoy fast airport screening to get to your gate faster",
+      "source_url": "https://www.clearme.com/how-it-works",
+      "source_outlet": "CLEAR",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-23",
+      "fetched": true,
+      "confidence": 0.9,
+      "needs_softening": true,
+      "notes": "The page also shows '$219 /year'. This is CLEAR's national list price on an undated page as of the fetch date, so attribute it to CLEAR. The airport release states no price. The page also shows 'Starting at $99' with no explanation in the response, so don't say $219 is the only price. Suggested hedge: 'CLEAR lists membership at $219 a year'."
+    },
+    {
+      "id": "V09",
+      "claim": "CLEAR says military service members and government employees can join CLEAR+ for $125 a year.",
+      "value": "$125 a year",
+      "verbatim": "Military service members and government employees can join CLEAR+ at the discounted rate of $125/year.",
+      "source_url": "https://www.clearme.com/how-it-works",
+      "source_outlet": "CLEAR",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-23",
+      "fetched": true,
+      "confidence": 0.9,
+      "needs_softening": true,
+      "notes": "Split from seed C101. Company pricing, so attribute it."
+    },
+    {
+      "id": "V10",
+      "claim": "CLEAR says members can add up to 3 adults for $125 each.",
+      "value": "$125 each",
+      "verbatim": "add up to 3 adults for $125 each",
+      "source_url": "https://www.clearme.com/how-it-works",
+      "source_outlet": "CLEAR",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-23",
+      "fetched": true,
+      "confidence": 0.88,
+      "needs_softening": true,
+      "notes": "Split from the notes on seed C101. The page also says kids 17 and under join free. Company pricing, so attribute it."
+    },
+    {
+      "id": "V11",
+      "claim": "CLEAR advertises more than 150 CLEAR+ Lanes nationwide.",
+      "value": "over 150 CLEAR+ Lanes",
+      "verbatim": "Unlock access to over 150 CLEAR+ Lanes across 65 airports nationwide.",
+      "source_url": "https://www.clearme.com/how-it-works",
+      "source_outlet": "CLEAR",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-23",
+      "fetched": true,
+      "confidence": 0.82,
+      "needs_softening": true,
+      "notes": "Split from seed C102. This is a company marketing claim on an undated page, so attribute it. It may or may not count ANC yet."
+    },
+    {
+      "id": "V12",
+      "claim": "CLEAR advertises CLEAR+ Lanes across 65 airports.",
+      "value": "65 airports",
+      "verbatim": "Unlock access to over 150 CLEAR+ Lanes across 65 airports nationwide.",
+      "source_url": "https://www.clearme.com/how-it-works",
+      "source_outlet": "CLEAR",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-23",
+      "fetched": true,
+      "confidence": 0.82,
+      "needs_softening": true,
+      "notes": "Split from seed C102. This is a company marketing claim, so attribute it. The page is undated, so don't say whether it counts ANC."
+    },
+    {
+      "id": "V13",
+      "claim": "ANC handled more than 5.5 million passengers in 2024.",
+      "value": "5.5 million passengers",
+      "verbatim": "In 2024, ANC reinforced its global significance by handling over 5.5 million passengers",
+      "source_url": "https://dot.alaska.gov/anc/passengers-press-releases.shtml",
+      "source_outlet": "Ted Stevens Anchorage International Airport (Alaska DOT&PF)",
+      "source_is_primary": true,
+      "date_of_source": "2025-05-01",
+      "fetched": true,
+      "confidence": 0.88,
+      "needs_softening": false,
+      "notes": "BACKGROUND. It comes from a separate release on the same page dated 05/01/2025, not the CLEAR release. Label it as a 2024 figure, and don't present it as the number of people who will use CLEAR."
+    }
+  ],
+  "stories_surviving": [
+    "CLEAR face verification lanes open at Anchorage airport"
+  ],
+  "killed": [
+    {
+      "claim": "The airport release describes the ANC CLEAR lanes as face or biometric verification.",
+      "why": "The words 'face', 'facial' and 'biometric' don't appear in the 12/21/2026 release. The face wording rests only on CLEAR's own general product page (V06), so attribute it to CLEAR."
+    },
+    {
+      "claim": "The airport release states the $219 price or the concession's financial terms.",
+      "why": "The release mentions no fees, prices, revenue or financial terms. The prices come only from CLEAR's page (V08, V09, V10). Use the absence as a note, never as a claim."
+    },
+    {
+      "claim": "A next date ahead for the CLEAR launch, such as an opening date.",
+      "why": "The release contains no future or opening date. It points readers to CLEAR's website for operating hours. No sourced date ahead exists."
+    },
+    {
+      "claim": "CLEAR says its eGates get members through security in under 5 seconds.",
+      "why": "This is on CLEAR's page but is an unverifiable marketing claim. Nothing sources eGates at ANC, so it's excluded from use."
+    }
+  ]
+}
