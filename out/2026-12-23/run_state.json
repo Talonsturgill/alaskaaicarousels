@@ -160,7 +160,26 @@
       "revision_rounds": 3,
       "craft_cycle": "art 7.0 -> 7.5, one cycle spent, floor closed"
     },
-    "ship": "pending",
+    "ship": {
+      "status": "done",
+      "branch": "claude/carousel-2026-12-23",
+      "artifacts": [
+        "runs/2026-12-23/",
+        "docs/archive/2026-12-23/",
+        "ledger/topics.json",
+        "ledger/artwork.json",
+        "ledger/instincts.json",
+        "ledger/alerts.json",
+        "knowledge/FIELD_NOTES.md",
+        "knowledge/TECHNIQUE_LIBRARY.md"
+      ],
+      "site": "site_build --date 2026-12-23, parsers/scanner_sync/docket_dates/seo/site_fresh PASS",
+      "alerts": "1 email covering 2 alerts; telegram BLOCKED (alert date 2026-12-23 not ahead)",
+      "pdf_shrink": "declined (lossless alpha art), 39.16 MB",
+      "gate_require": "PASS",
+      "pr": "#716 open, ready (merge at Phase 12 step 5)",
+      "deck_reel": "still in room; deck shipped ahead, Reel not in this commit"
+    },
     "upgrade": "pending",
     "gmail": "pending",
     "retro": "pending",
