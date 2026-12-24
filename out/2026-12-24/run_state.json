@@ -6,8 +6,8 @@
   "phases": {
     "wake": "done: out/2026-12-24/plan.md, out/2026-12-24/run_state.json",
     "craft_refresh": "done: knowledge/FIELD_NOTES.md (2026-12-24 entry, 4 searches)",
-    "research": "in progress: briefs out/2026-12-24/briefs/2-1-scout-1..6.md; results to out/2026-12-24/scouts/",
-    "claims": "pending",
+    "research": "done: out/2026-12-24/scouts/{maritime,science,power,policy,field,community}.json, out/2026-12-24/merged_findings.json; SCOUT GATE PASS (all six EMPTY_DECLARED, thin Christmas week, lead-eligible: field 1 NMFS FR 2026-26056 Dec 22, community 1 ProPublica Dec 21)",
+    "claims": "in progress: fact-checker brief out/2026-12-24/briefs/3-1-fact-checker-1.md; result to out/2026-12-24/claims.json",
     "docket": "pending",
     "gas_watch": "done: out/2026-12-24/cron_health.json, out/2026-12-24/gaswatch_health.json, docs/ (site_build, site_signoff, gaswatch_pagecheck)",
     "selection": "pending",
