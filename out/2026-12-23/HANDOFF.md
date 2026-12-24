@@ -77,3 +77,8 @@
 - No deck-reel-producer agent type exists; briefed velocity-producer as the deck Reel producer: briefs/8-2-producer-animatic-1.md (build V141 custom components, prep, stills, render, voice --no-log, submit animatic; writes room/handoff.md).
 - review-room: open at 8.5 percent of run (near the 10 percent cap: the first-look panel of 4 may tip it).
 - Next Reel runner: read room/handoff.md, then status (expected: room, panel naive-viewer, critic-swipe, critic-craft, fact-checker, stills index out/2026-12-23/reel/stills/index.json) and write the panel briefs. Nothing committed by this runner.
+- Phase 8 step 3, pixel round 1 applied (slides track only; room/ and narration.json untouched). All 9 slides fixed per review/pixel-r1-*.json, re-rendered, qa.py WARN 0 fails, final/ re-assembled.
+- Gates: copy_sync, aggregate, plan_drift, bespoke, dossier_check PASS; gate_status synced; ship_gate FAIL only for missing score_report.json (expected). tonal_arc WARN: S03 L* 18.8 ties declared peak S06 L* 19.3, for the flow critic.
+- storyboard.md: BUILD RECONCILIATION now lines 348 to 372 with a "Pixel round 1" bullet; line 219 checklist corrected (120 to 200 closest, 0.222 decades).
+- Residuals: S01 faint relief flecks on the trench wall (softened, not gone); S03 gold cell only a few px; S08 top-loaded qa warn.
+- Rounds used 1 of 5. Round 2 briefs: briefs/8-3-pixel-critic-{1..5}.md, results review/pixel-r2-*.json. run_state pixel_review round 2. Checkpoint saved (pixel_review_r1).

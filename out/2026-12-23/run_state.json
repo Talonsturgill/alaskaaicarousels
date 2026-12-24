@@ -112,17 +112,20 @@
     },
     "pixel_review": {
       "status": "in_progress",
-      "round": 1,
+      "round": 2,
       "assemble": "out/2026-12-23/final",
       "briefs": [
-        "out/2026-12-23/briefs/8-2-pixel-critic-1.md",
-        "out/2026-12-23/briefs/8-2-pixel-critic-2.md",
-        "out/2026-12-23/briefs/8-2-pixel-critic-3.md",
-        "out/2026-12-23/briefs/8-2-pixel-critic-4.md",
-        "out/2026-12-23/briefs/8-2-pixel-critic-5.md"
+        "out/2026-12-23/briefs/8-3-pixel-critic-1.md",
+        "out/2026-12-23/briefs/8-3-pixel-critic-2.md",
+        "out/2026-12-23/briefs/8-3-pixel-critic-3.md",
+        "out/2026-12-23/briefs/8-3-pixel-critic-4.md",
+        "out/2026-12-23/briefs/8-3-pixel-critic-5.md"
       ],
-      "results": "out/2026-12-23/review/pixel-r1-*.json",
-      "preflight": "aggregate PASS (6 from_claim), plan_drift PASS, copy_sync PASS, reconciled + gate block synced"
+      "results": "out/2026-12-23/review/pixel-r2-*.json",
+      "preflight": "aggregate PASS (6 from_claim), plan_drift PASS, copy_sync PASS, reconciled + gate block synced",
+      "rounds_used": 1,
+      "r1_results": "out/2026-12-23/review/pixel-r1-*.json",
+      "r1_fixes": "all 9 slides revised, re-rendered, qa WARN 0 fails, re-assembled, checkpoint pixel_review_r1"
     },
     "flow_review": "pending",
     "assemble": "pending",

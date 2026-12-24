@@ -11,7 +11,7 @@ scenes = {
                       ev("l6", "30"),
                       {"actor": "d", "gesture": "tap", "at": {"line": "l6", "word": "fish"}, "target": "prop:screen.center"},
                       ev("l6", "protect")]},
-  "plotter": {"set": "office", "set_args": {}, "actors": [], "props": [chip("beat")], "events": [ev("l2", "sonar")]},
+  "plotter": {"set": "office", "set_args": {}, "actors": [], "props": [chip("beat")], "events": [{"prop": "beat", "act": "show", "at": {"line": "l2", "word": "sonar", "offset_s": 0.25}}]},
   "grid": {"set": "office", "set_args": {}, "actors": [], "props": [chip("beat")],
            "events": [ev("l2", "30"), ev("l3", "95"), ev("l4", "calls"), ev("l4", "94"), ev("l5", "78")]},
   "bank": {"set": "office", "set_args": {}, "actors": [], "props": [chip("beat")],

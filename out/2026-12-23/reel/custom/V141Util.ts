@@ -12,8 +12,8 @@ export const SHELFW = '#0B2C40';
 export const LABEL = '#8FA3B3';
 
 // frame of a spoken word (never a fraction or a frame count typed by hand)
-export const wf = (film: FilmData, line: string, word: string, occurrence?: number) =>
-  resolveAt(occurrence ? {line, word, occurrence} : {line, word}, film.timing);
+export const wf = (film: FilmData, line: string, word: string, offset_s = 0) =>
+  resolveAt({line, word, offset_s}, film.timing);
 
 // 0..1 progress of an event that starts at frame `at` and takes `dur` frames
 export const ramp = (f: number, at: number, dur: number, ease: (t: number) => number = EASE.decel) =>

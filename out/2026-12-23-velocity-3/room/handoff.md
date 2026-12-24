@@ -1,3 +1,27 @@
+# handoff: 2026-12-23-velocity-3 (CLEAR at ANC), FIX round 3 of 3 DONE, cut released at the cap
+
+## Done and locked
+- Released: out/velocity/2026-12-23-velocity-3/build/final.mp4 (sha c843fc74...14d8, 32.37 s), square build/final_square.mp4 (sha 93f151d0...bdac),
+  sheets build/final.mp4.sheet.jpg and build/final_square.mp4.sheet.jpg, stems *.voice.flac. Sound and motion pass on both. Transcript match 0.989
+  with build/transcript3_whisper_numbers_as_words.json (raw whisper in transcript3_whisper_raw.json, only $219/$125 written out). Room: released_at_cap, next "passed".
+- Plan sha 462024ee..., animatic build/animatic3.mp4 (preflight 97, only stake_line note). Narration and voice untouched, no re-voice, 0 takes spent (post 16/18).
+- Hard fails fixed: V3Pod "TSA NEXT" chip removed (P4); every letter inside x 120 to 900 (side notices re-laid at 480 px wide, face label now just "FACE FIRST") (T4);
+  kit tag hidden (kit.tag "") and a 56 px ILLUSTRATION tag drawn by every shot, s2b now V3Map (T5); "Every passenger screened" and caption
+  "THEN TSA, FOR EVERYONE" gone, s3b now "ID FIRST, BAGS NEXT" (FACT); music skip_s 104.99 so Roller Fever's final chord lands on the 30.36 s downbeat and rings to the last frame, fade 0.12, real_ending true (A9).
+- Craft: drawn South Terminal set (glass curtain wall, Chugach, parked jet, terrazzo, crossing travelers) registered from V3Pod.tsx as SETS.v3airport, map on a display panel (v3panel),
+  sheets moved onto the card's dark counter with drifting window light, cards no longer print the spoken line, s5a point replaced by a look and nod (the kit point extends full arm length and misses), entrances E1 with why, metaphors rewritten.
+
+## Gate refusal text for the kit sheet
+- motion: "once pan and zoom are taken out, a median 3.8% of the frame moves, want at least 4%" on the first airport animatic; fixed with crossing travelers and window light.
+- Kit point gesture: the hand travels a full arm length along the direction to its target, it does not stop at the target.
+
+## Notes for captions
+Prices and "face first" are CLEAR's, never the airport's. South Terminal only, no eGate. Never "skip security" or "every passenger screened" (V04 context only). V13 is a 2024 figure. Whisper still hears "self-terminal" for South Terminal (not re-voiced).
+
+## Gemini takes left
+Post 16 of 18 (2 left). Revoices 0 of 2.
+
+---
 # handoff: 2026-12-23-velocity-3 (CLEAR at Anchorage airport), BUILD attempt 3 DONE to the first cut, waiting for the video-judge
 
 ## Done and locked
