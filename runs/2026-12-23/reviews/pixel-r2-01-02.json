@@ -1,0 +1,173 @@
+[
+  {
+    "slide": 1,
+    "verdict": "revise",
+    "encoding_reads": "n/a, the dossier declares no field 11a wordless claim. For the record, at 432 px the frame now reads as a lit continental slope sweeping down from a tiny gold ring by Kodiak. The scale argument (a small cell in a big gulf) lands far better than in round 1.",
+    "transcription": [
+      "01 / 09",
+      "KENAI PENINSULA",
+      "UNDER 30 M",
+      "GULF OF ALASKA",
+      "KODIAK",
+      "ISLAND",
+      "About 12",
+      "percent",
+      "error.",
+      "AI reads the Gulf of Alaska seafloor by sound.",
+      "100 KM",
+      "alaskaaihq.com",
+      "57.551°N 151.950°W"
+    ],
+    "transcription_diffs": [],
+    "frame_causes": {
+      "b": {
+        "ok": true,
+        "object": "the lit shelf break and continental slope wall running SW to NE below P",
+        "where": "x 180-720, y 470-800",
+        "why": "Round 1 fix landed. The wall now reads as continuous relief: hummocks lit on their NW flanks with dark SE lee pits (r2c1 and r2c2), consistent with the az 315 key, and it falls off into abyss beyond the pool. It is clearly the best-modelled thing on the frame."
+      },
+      "c": {
+        "ok": true,
+        "where": "y 900-1350",
+        "why": "The bottom band now carries defocused abyssal relief at the floor. Faint ridged seamount tone fills x 560-1080, y 900-1200 (r3c2), and the wall's lit face reaches down to about y 800 at left, as 4a promised. Under the display (x 80-1000, y 790-1220) the field stays calm. The upper right (x 720-1080, y 450-800, r2c2) is dim but holds blurred relief tone. It is not flat, so I don't count it as eventless."
+      },
+      "d": {
+        "ok": false,
+        "where": "r2c1, x 380-540, y 705-765; r2c2, x 840-1000, y 600-800; r2c1, x 380-430, y 495-570",
+        "why": "I read all six tiles at native size. (1) At the foot of the lit wall (r2c1, crop y 520-640), a row of hanging vertical sawteeth runs straight down the screen. That is the plan-oblique column painting under the new 0.0085 lift and the 9x exaggeration, so the marks run in the lift direction (screen-vertical) instead of downslope (SE): marks across the form. (2) In r2c2's right half, faint vertical striation shows in the defocused plain, the same column-painting signature. (3) Crisp bright slivers persist inside and just east of the F2 box (r2c1 crop x 760-860, y 80-240, and the chain of flecks along x 430-580, y 420-500). Each is sharp-edged inside a soft field. They are fewer than in round 1 but still read as shards."
+      }
+    },
+    "checklist_results": [
+      {"item": "P sits in shelf water east of Kodiak Island, gold ring visible at 432 px", "pass": true},
+      {"item": "the UNDER 30 M leader ends on P, not near it", "pass": false},
+      {"item": "the shelf-break and trench wall read as a lit wall inside the pool", "pass": true},
+      {"item": "display and sub sit on calm abyss, no crisp relief edge within 24 px of a glyph", "pass": true},
+      {"item": "labels match the gazetteer and geo_check passes", "pass": true},
+      {"item": "gold appears only on the point and ring", "pass": true},
+      {"item": "F2 footprint box drawn with a visible 12 percent break rhythm", "pass": true}
+    ],
+    "issues": [
+      {
+        "severity": "major",
+        "where": "foot of the slope wall, x 380-540, y 705-765 (r2c1), and the plain at x 840-1000, y 600-800 (r2c2)",
+        "problem": "Plan-oblique sawteeth hang vertically off the base of the wall, and faint vertical column striations show in the plain. The marks run across the form. Frame cause d fails.",
+        "fix": "In the slide-01 plan-oblique pass, cap the exaggeration ramp at 6 (not 9) below the break. Clamp the per-row lift delta to 2 device px. Paint each column's occluded run with a 1 device px vertical feather (alpha ramp), not a hard fill. After painting, run a 1.2 device px Gaussian on the relief layer only where m(r) < 0.3, so column edges in the plain dissolve."
+      },
+      {
+        "severity": "major",
+        "where": "inside and east of the F2 box, x 380-580, y 420-570",
+        "problem": "Crisp bright slivers (2 to 12 px) remain in the pool, sharp against the softened relief. They read as specular shards, not banks.",
+        "fix": "Clamp shaded luminance inside the pool to at most 0.85 of #9FC7D6 before the grade, and pass the crisp layer (0.8 device px) through a 3x3 median on slope magnitude, so single steep DEM cells can't spike. Or limit the crisp layer to slopes below the 98th percentile."
+      },
+      {
+        "severity": "polish",
+        "where": "UNDER 30 M leader end, about x 378, y 458",
+        "problem": "The leader still stops on the ring's perimeter, not on P, so checklist item 2 fails as written. This is carried from round 1.",
+        "fix": "Extend the last vertex of the window.__akLeaders polyline to P (snap to the gold point centre) and let it pass under the ring stroke. Or amend the dossier checklist to 'ends on the ring perimeter, aimed at P'."
+      },
+      {
+        "severity": "polish",
+        "where": "KODIAK ISLAND label, second line, x 215-295, y 445-460",
+        "problem": "The 'D' of 'ISLAND' still kisses the east coast casing.",
+        "fix": "Nudge the two-line label 8 px west, or widen the land-colour knockout stroke from its current width to 8 px."
+      }
+    ],
+    "strengths": [
+      "The slope wall is now real modelled relief, lit NW and shadowed SE, and it gives the cover a diagonal sweep from the ring down toward the display.",
+      "The display 'About 12 / percent / error.' sits on calm abyss at about 18:1 and reads instantly at 432 px.",
+      "The gold point and ring are the only gold, crisp and visible in the thumb.",
+      "The coast casing on Kodiak and Kenai is crisp and handsome, and the F2 box dash rhythm reads 88 to 12.",
+      "The fixtures are correct: '01 / 09', 100 KM bar, coordinates readout."
+    ],
+    "score_0_10": 7.6
+  },
+  {
+    "slide": 2,
+    "verdict": "revise",
+    "encoding_reads": "n/a, the dossier declares no field 11a wordless claim. At 432 px the frame reads 'a contoured shelf off an island with a gold target'. The relief is livelier than round 1, but the land and the water are still the same value (value).",
+    "transcription": [
+      "02 / 09",
+      "NOAA FISHERIES, DECEMBER 22ND",
+      "A deep learning model",
+      "reads the seafloor",
+      "by sound.",
+      "NOAA's Alaska Fisheries Science Center says the model",
+      "classifies seabed type from Gulf of Alaska acoustic",
+      "surveys. Its maps show the seafloor's shape and type with",
+      "about 12 percent error.",
+      "KODIAK",
+      "NOT EVERY BOTTOM READS THE SAME.",
+      "KODIAK ISLAND",
+      "10 KM",
+      "alaskaaihq.com",
+      "57.551°N 151.950°W"
+    ],
+    "transcription_diffs": [],
+    "frame_causes": {
+      "b": {
+        "ok": true,
+        "object": "the Tanaka contour field on the Kodiak shelf round P",
+        "where": "x 380-820, y 680-1000",
+        "why": "Round 1 fix landed. The lit strokes now range from faint to bright, and dark lee strokes sit offset SE and are visible inside the F3 box (r2c2, r3c2), so the shelf reads as form. The depth tint is still more radial glow than depth ramp, but the contour modelling carries it."
+      },
+      "c": {
+        "ok": false,
+        "where": "x 0-560, y 700-1350 (r2c1, r3c1)",
+        "why": "4a promised the Kodiak Island land silhouette with its cased lit coast down the left side. The coast stroke renders, but the land fill (#0A141C) is indistinguishable from the surrounding water at native size and at the thumb. The left band is a 500 x 600 px field of one dark value with an outline through it. You can't tell which side of the coast is island, so the 'occlusion of land over water' depth cue is absent."
+      },
+      "d": {
+        "ok": false,
+        "where": "r3c1, x 390-440, y 1245-1300; r3c2, x 580-610, y 1000-1180 and x 580-620, y 1170-1195",
+        "why": "I read all six tiles at native size. In the half-focus lower band, several faint contours step in right-angle stairs (r3c1 crop x 780-870, y 690-790, plus the ragged vertical runs in r3c2 crop x 80-140, y 180-580). That is marching-squares stair-stepping from the 2.5 px grid in flat terrain, and it is visible as aliasing. The round 1 seam in r1c2 is gone."
+      }
+    },
+    "checklist_results": [
+      {"item": "body ends above y 640, loop line clear of the pool's lit contours", "pass": true},
+      {"item": "contours read lit on NW faces and dark on SE faces", "pass": true},
+      {"item": "Kodiak point and label match the gazetteer, geo_check passes", "pass": true},
+      {"item": "gold ring at P inside the F3 footprint box", "pass": true},
+      {"item": "no crisp contour within 24 px of any glyph", "pass": false},
+      {"item": "gold only on the point and ring", "pass": true}
+    ],
+    "issues": [
+      {
+        "severity": "major",
+        "where": "loop line, x 295-330, y 640-690 (r2c1 crop x 600-660, y 380-560)",
+        "problem": "The coastline stroke runs straight through the gap between 'BOTTOM' and 'READS' in 'NOT EVERY BOTTOM READS THE SAME.', at 0 px clearance. The round 1 proximity mask was applied to the contours but not to the coast.",
+        "fix": "Multiply the coast casing and coast line alpha by the same text-proximity mask used for the contours: 0 within 28 px of the loop line bbox (x 80-520, y 650-690) and the body bbox, ramping to 1 by 60 px."
+      },
+      {
+        "severity": "major",
+        "where": "KODIAK point label, x 343-428, y 618-636",
+        "problem": "'• KODIAK' sits about 8 px under the body's last line 'about 12 percent error.', and the coast scribble crowds it. It reads as part of the paragraph.",
+        "fix": "Keep the dot at its gazetteer position, but set the label to the RIGHT of the dot at baseline y +6 below the dot (not above). Add a 4 px abyss-colour knockout. If it still sits within 16 px of the body baseline, drop the town point (the dossier's label list allows KODIAK ISLAND alone) or shift the camera 20 px north so the dot lands at y 650 or below."
+      },
+      {
+        "severity": "major",
+        "where": "left band, x 0-560, y 700-1350",
+        "problem": "The land silhouette is the same value as the water, so Kodiak Island does not read as land. Frame cause c fails.",
+        "fix": "Fill the land polygon at #101C26 (about 4 L* above the water) with a 0.04 inner glow along the coast. Floor the water's depth tint at #06192A only seaward of the coast, so the coastline becomes a value edge, not just a line."
+      },
+      {
+        "severity": "major",
+        "where": "lower band contours, x 390-620, y 1000-1300 (r3c1, r3c2)",
+        "problem": "Faint contours stair-step at right angles in flat terrain. Frame cause d fails.",
+        "fix": "Run d3.contours on a 1.25 px grid (or apply a 5x5 Gaussian, not 3x3, to the height grid) below y 1000. Smooth each output ring with a Chaikin pass (2 iterations) before stroking."
+      },
+      {
+        "severity": "polish",
+        "where": "pool tint round P, x 450-900, y 750-1050",
+        "problem": "The depth tint still reads as a radial glow, not a depth-graded ramp.",
+        "fix": "Drive the tint by depth (#0B2C40 at -50 m to #06192A at -200 m) before multiplying by m(r)."
+      }
+    ],
+    "strengths": [
+      "The type hierarchy is excellent: mono kicker, three sense-broken Fraunces lines, and an Archivo body that now ends on 'about 12 percent error.' with no widow.",
+      "The Tanaka contours inside and NE of the F3 box now model the bank with real lit and lee contrast.",
+      "The gold ring is centred in a well-proportioned dashed F3 box, and it is the only gold.",
+      "The upper text band is genuinely quiet, and the r1c2 seam is gone.",
+      "The ice loop line colour hands off well to slide 03."
+    ],
+    "score_0_10": 6.9
+  }
+]

@@ -1,0 +1,54 @@
+{
+  "P_lon": -151.95,
+  "P_lat": 57.551,
+  "P_depth_m": -83,
+  "P_dist_from_target_km": 0.11,
+  "P_nearest_land_km": 13.27,
+  "dem": "ak-kodiak-dem",
+  "rule": "cell nearest 57.55N 151.95W, depth -80 to -180 m, no land within 5 km",
+  "run_date": "2026-12-23",
+  "aggregates": [
+    {
+      "kind": "from_claim",
+      "slide": 5,
+      "text": "Five frequencies in. Two did the same job.",
+      "fragment": "Five frequencies",
+      "member": "C07"
+    },
+    {
+      "kind": "from_claim",
+      "slide": 6,
+      "text": "Finer than 30 meters.",
+      "fragment": "30 meters",
+      "member": "C09"
+    },
+    {
+      "kind": "from_claim",
+      "slide": 7,
+      "text": "twenty cloud virtual computers",
+      "fragment": "twenty cloud virtual computers",
+      "member": "C05"
+    },
+    {
+      "kind": "from_claim",
+      "slide": 8,
+      "text": "Habitat maps finer than 30 meters",
+      "fragment": "30 meters",
+      "member": "C09"
+    },
+    {
+      "kind": "from_claim",
+      "slide": 8,
+      "text": "rock calls flagged at 78",
+      "fragment": "78, so readers",
+      "member": "C04"
+    },
+    {
+      "kind": "from_claim",
+      "slide": 9,
+      "text": "a seabed map finer than 30 meters",
+      "fragment": "30 meters",
+      "member": "C09"
+    }
+  ]
+}

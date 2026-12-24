@@ -1,0 +1,92 @@
+[
+  {
+    "slide": 3,
+    "verdict": "revise",
+    "encoding_reads": "no. At the 432 px thumb both boundaries read as dashed lines. The 94 ellipse shows its gaps as clear ticks and the 78 ridge edge is only somewhat more broken, and the ice F4 footprint adds a third dashed line beside them. A stranger sees three dashed outlines and no 'this edge holds, that one breaks' until the tags are read. Cause: scale (the break length is too small at thumb).",
+    "transcription": [
+      "03 / 09",
+      "Sure on sand and mud.",
+      "Less sure on rock.",
+      "When the model called sand or mud, it was right about 94 percent of the time. Its bedrock calls were right about 78 percent of the time. Soft bottom reads clean. A rock call is a lead to check.",
+      "BEDROCK 78",
+      "SAND AND MUD 94",
+      "ILLUSTRATION, TO SCALE",
+      "500 M AT THE CELL",
+      "alaskaaihq.com",
+      "57.551°N 151.950°W"
+    ],
+    "transcription_diffs": [],
+    "frame_causes": {
+      "b": {"ok": false, "object": "the bank: a rippled sand field with a bedrock ridge running diagonally from the gold cell to the right edge", "where": "ridge x 510-1080, y 540-940; sand field x 0-1080, y 490-1350", "why": "The CRAFT PLAN says the bedrock ridge gets PBR bedrock (#4A4C57 with lit edge #7A7F8F by curvature) under an az 315 raking key. As rendered it is a near-black navy tube with a rounded snout. The key-facing NW flank has no lit face, there are no lit arrises, and the surface carries a quad-grid scale texture (tile r2c2) that reads as fabric, not fractured rock. Its silhouette is smooth and cylindrical, not a fractured ridge. Only the sand is modelled, so the frame's subject has no modelling."},
+      "c": {"ok": false, "where": "y 900-1350, x 0-1080", "why": "Field 4a promised that the fractured bedrock ridge, with lit arrises, crosses the lower third to the right, sharp and close, as the frame's heaviest modelled mass. The ridge ends at about y 940 and never reaches the band. The band holds rippled sand plus the mud hollow, which is a real event, but the ripples are soft and defocused (tile r3c2, x 540-1080, y 900-1200) rather than sharp. From y 1200 to 1350 the band is a dark blurred fade. The near flank is neither sharp nor the heaviest mass."},
+      "d": {"ok": false, "where": "tile r3c1 x 200-410, y 1040-1210 (mud ellipse rim); tile r2c2 x 540-700, y 860-900 and x 850-1080, y 780-900 (ridge base)", "why": "At native size the rim of the mud hollow has a sawtooth of dark spikes all round the ellipse, which is stair-step aliasing where the material id meets the heightfield. The base of the ridge silhouette is serrated where it meets the sand. The ridge surface shows a regular grid of quad facets (the 512-segment mesh shows through as a scale pattern). Separately, the plane's far edge is a hard horizon line at about y 487 (tile r2c1, top), where the dossier wanted fog to the far edge."}
+    },
+    "checklist_results": [
+      {"item": "the bedrock boundary visibly breaks more than the sand and mud boundary at 432 px", "pass": false},
+      {"item": "both tags sit beside their own boundary, leaders end on it", "pass": true},
+      {"item": "the gold cell sits exactly on the sand and bedrock boundary", "pass": true},
+      {"item": "body text sits over fogged seabed only, no ripple detail under a glyph", "pass": true},
+      {"item": "the near flank in the lower third is sharp and lit, troughs shadowed", "pass": false},
+      {"item": "ILLUSTRATION, TO SCALE present and small", "pass": true},
+      {"item": "gold only on the cell", "pass": true}
+    ],
+    "issues": [
+      {"severity": "major", "where": "bedrock ridge, x 510-1080, y 540-940", "problem": "The ridge renders as an unlit navy tube with no lit face, no lit arrises and a quad-grid texture. It doesn't read as #4A4C57 bedrock under an az 315 key (cause b).", "fix": "In the akthree scene, give the bedrock material color #4A4C57 with an emissive-free curvature tint to #7A7F8F on convex arrises (ridge crest mask by curvature > threshold), roughness 0.85, metalness 0. Check that the AKPOST.grade blue lift isn't crushing it by excluding the material from the cool grade or raising its albedo by 0.15. Replace the smooth C1 tube with a fractured profile by adding a voronoi-cell height step (amplitude 0.008 km, cell 0.15 km) inside the bedrock mask so facets catch the key. Drop the ridge-scale normal map that produces the quad scale pattern."},
+      {"severity": "major", "where": "lower third, y 900-1350", "problem": "Field 4a's ridge doesn't enter the lower third, and the near-flank ripples are defocused rather than sharp (cause c, checklist item 5).", "fix": "Extend the ridge's diagonal so it runs from the gold cell (540, 864) down-right to exit the frame at about (1080, 1150): rotate the ridge axis about 15 degrees clockwise in the height field, or move the camera look-at to (0, 0, 2.6). Remove or reduce the depth or bottom blur on the near flank so ripples from y 900 to 1200 are as sharp as at P. Keep the dark fade only under the fixtures (y 1220-1350)."},
+      {"severity": "major", "where": "mud ellipse rim (x 200-410, y 1040-1210) and ridge base (x 540-1080, y 780-940)", "problem": "Sawtooth aliasing on the material edge around the mud hollow, a serrated ridge silhouette, and visible mesh faceting (cause d).", "fix": "Blend the material id with smoothstep across 2 to 3 texels instead of a hard threshold. Enable MSAA (antialias: true, or render at 2x setPixelRatio and downsample). Raise the PlaneGeometry segments to 1024 inside the pool region, or switch the ridge to a normal-from-heightfield shader so the triangles don't show."},
+      {"severity": "major", "where": "boundary dashes (ellipse x 200-410, y 1040-1210; ridge edges x 520-1080, y 620-900)", "problem": "The wordless claim fails at the thumb: the 94 ellipse reads plainly dashed, not near-solid, so the two edges don't contrast. Risk flag 13 named this exact fallback.", "fix": "Lengthen the dash period from 40 to 56 px as flag 13 prescribes (94 edge 52.6 ink / 3.4 break, 78 edge 43.7 / 12.3). Draw the ice F4 footprint as a solid 1 px line at 60 percent opacity so it doesn't compete as a third dashed edge."},
+      {"severity": "polish", "where": "seabed far edge, y 485-500", "problem": "The heightfield ends in a crisp horizon silhouette against the water instead of fogging out, so the frame reads as a slab of terrain on a stage.", "fix": "Raise the fog exp2 density so z < -4 km reaches #06192A, or fade the plane's alpha over its last 2 km. The body text stays over water either way."}
+    ],
+    "strengths": [
+      "Type is impeccable: Fraunces headline and Archivo body on clean dark water, with high contrast and no art under any glyph.",
+      "The sand ripple field catches the key well, with lit crests and shadowed troughs and convincing perspective recession.",
+      "The gold cell sits exactly on the ridge-tip boundary at about (540, 864) and is the only gold on the frame.",
+      "Tags and dot leaders land on their own boundaries, and the fixtures are correct."
+    ],
+    "score_0_10": 6.0
+  },
+  {
+    "slide": 4,
+    "verdict": "revise",
+    "encoding_reads": "no. At 432 px the five split cells (r2c8, r5c2, r5c6, r5c10, r10c1) all fall exactly where sand meets bedrock, so their white diagonals read as chamfered corners of the region outline (a smoothed staircase) and not as cells where two years disagree. The diagonal joint lines inside every bedrock cell also echo the split diagonals. The 'almost all agree' claim only arrives through the headline. Cause: position (split cells on region boundaries), compounded by hue and line competition from the joints.",
+    "transcription": [
+      "04 / 09",
+      "Different years,",
+      "same answer, 95 percent",
+      "of the time.",
+      "The study checked its results across different survey years at similar locations. A map that holds still between surveys is a map a manager can plan around.",
+      "DRAWN AT THE PUBLISHED RATE",
+      "ILLUSTRATION, TO SCALE",
+      "100 M",
+      "alaskaaihq.com",
+      "57.551°N 151.950°W"
+    ],
+    "transcription_diffs": [],
+    "frame_causes": {
+      "b": {"ok": false, "object": "the 10 x 10 seabed cell grid", "where": "x 309-772, y 639-1102", "why": "Sand is well modelled (lit ripples, sheen) and mud has lit dimples. Bedrock covers about half the grid, and its jointed relief per the plan (two joint families, sheen 0.25) renders instead as lavender-blue mottled noise blotches with thin diagonal hairlines. Those read as hatching, not lit joints cut into rock, and there is no lit or lee side on the joints. The tray is 'lit evenly' (reconciliation) and has no contact or cast onto the seabed it sits on, so the largest object floats as a flat swatch board."},
+      "c": {"ok": true, "where": "y 900-1350", "why": "Grid rows 6 to 10 with sand, bedrock and a split cell run to y 1102. The pool's sand ripples and bedrock blob continue under and beside the grid and fade by the mask toward the fixtures, as 4a describes. The dark band from y 1150 to 1350 holds the tag, honesty line and scale bar."},
+      "d": {"ok": false, "where": "tile r3c2 x 765-820, y 940-1110; tile r2c1 x 190-500, y 550-810; tile r3c1 x 300-560, y 1100-1140", "why": "Where the 2x pool region meets the 1x field blurred at 12 px there is a hard seam. The bedrock blob right of the grid has a crisp cut silhouette and sharp ripples that stop dead against defocused tone (r3c2). The left blob in r2c1 shows the same crisp edge with a halo of sharp ripples, and below the grid's bottom-left a crisp ripple patch abuts the blur. That is a reserve-edge or seam artifact. The bedrock mottle is also low-frequency noise that looks like a texture swatch, not relief."}
+    },
+    "checklist_results": [
+      {"item": "exactly 100 cells, 5 visibly split, counts match __akAssert", "pass": true},
+      {"item": "the gold cell sits on the transect line", "pass": true},
+      {"item": "materials distinguishable at 432 px (sand light, mud dark smooth, bedrock dark jointed)", "pass": true},
+      {"item": "relief lit from upper left on every material", "pass": false},
+      {"item": "body text over defocused relief only", "pass": true},
+      {"item": "gold only on one cell", "pass": true}
+    ],
+    "issues": [
+      {"severity": "major", "where": "five split cells, r2c8 (x 633-680, y 685-732), r5c2, r5c6, r5c10 (y 824-870), r10c1 (x 309-355, y 1056-1102)", "problem": "Every split cell sits on a sand/bedrock region boundary, so the split reads as a bevelled corner of the outline. The wordless claim fails.", "fix": "Draw the 5 positions from mulberry32 only among interior cells whose 8 neighbours all share one material (add that constraint to the picker, keeping minimum spacing 3). Make year B the contrasting material, so a lone split cell sits inside a uniform region. Raise the split diagonal to 2 px snow and give it a 1 px abyss keyline."},
+      {"severity": "major", "where": "bedrock cells, about 50 of 100 cells", "problem": "Bedrock renders as blue-lavender mottled noise with fine diagonal hairlines. The joints aren't lit relief and they echo the split diagonals (cause b).", "fix": "In akbench, render bedrock joints as height grooves (depth 2 px, width 3 px) at 35 and 125 degrees with spacing 30 px, lit by az 315 so the NW wall is dark and the SE lip lit. Remove the separate hairline overlay. Drop the low-frequency mottle amplitude by 70 percent and pull the albedo back to #4A4C57 (currently about #5B6382 after the grade)."},
+      {"severity": "major", "where": "pool and defocus seam, x 190-500, y 550-810 and x 765-820, y 940-1110", "problem": "The sharp 2x pool region ends in a hard silhouette against the 12 px blurred 1x field (cause d).", "fix": "Composite the pool layer over the defocused layer with a radial alpha ramp (m(r) from 1.0 at 0.6R to 0 at 1.1R), not the material mask's hard edge. Or blur the 2x layer with sigma rising 0 to 12 px over r = R to 1.6R, as the deck header specifies."},
+      {"severity": "polish", "where": "grid tray, x 309-772, y 639-1102", "problem": "There is no contact between the grid and the seabed under it, so it floats as a flat swatch board.", "fix": "Add a soft cast to the SE (offset 6 px, 6 px, blur 10 px, abyss at 45 percent) under the tray's outer edge, and lighten the tray's NW outer hairline to 60 percent snow as a lit edge."}
+    ],
+    "strengths": [
+      "The headline's 95 sits in clean Fraunces on dark water, and the three-line break holds.",
+      "Sand ripples and mud dimples are lit relief that a reader distinguishes at the thumb.",
+      "The gold cell sits on the transect at y 893, with gold used once, and the register crosses and scale bar are correct.",
+      "The relief continues past the grid, so it doesn't read as a chart template."
+    ],
+    "score_0_10": 6.4
+  }
+]

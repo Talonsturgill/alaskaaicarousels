@@ -1,0 +1,94 @@
+[
+  {
+    "slide": 5,
+    "verdict": "revise",
+    "encoding_reads": "yes, at the 432 px thumb the two full-ramp strips (38 kHz y 823-887, 120 kHz y 999-1063) read as the live record and the three slate phantoms read as switched off before any label is read. Value and hue both carry it.",
+    "transcription": [
+      "05 / 09",
+      "Five frequencies in.",
+      "Two did the same job.",
+      "The study's full model listened at 18, 38, 70, 120 and 200 kHz. A reduced model kept only 38 and 120 kHz. Both landed near 12 percent error, per the study in Limnology and Oceanography Methods.",
+      "18 kHz",
+      "38 kHz",
+      "70 kHz",
+      "120 kHz",
+      "200 kHz",
+      "ILLUSTRATIVE RECORD",
+      "100 M ALONG TRACK",
+      "alaskaaihq.com",
+      "57.551°N 151.950°W"
+    ],
+    "transcription_diffs": [],
+    "frame_causes": {
+      "b": {"ok": false, "object": "the five echogram channel strips", "where": "x 196-1000, y 708-1142", "why": "Speckle, the rust-capped return and the slate phantoms all survived. The plan's 'faint second echo' did not. In every strip (tiles r2c1, r2c2, r3c1, r3c2) the band under the return is a full-strength teal-cyan line, as bright as the return's own cyan step, about 8 px below the crest. So each lit strip reads as two parallel bottoms rather than one return with a ghost. The dossier specifies 20 percent. The return also still peaks in a rust line that is only about 2 px, sitting on a broad cyan and teal body."},
+      "c": {"ok": false, "where": "x 0-1080, y 1150-1350 (tiles r3c1, r3c2)", "why": "4a's band, the strips, now renders as promised. The round 1 spill is visible between the 18 and 38 strips and between the 70 and 120 strips (r2c1, r2c2). Below the 200 kHz strip, though, the 200 px band holds only the tag, scale bar and fixtures on flat #020A12. The 'low console glow over the lower band' from the reconciliation is not perceptible at 100 percent. This band is outside the reserved quiet field (y 120-640), so it still counts as an eventless region of 150 px or more."},
+      "d": {"ok": true, "where": "all six tiles, x 0-1080, y 0-1350", "why": "The round 1 seam at x 520-560 is gone. The bottom profile is one continuous C1 curve on both sides of the gold column in every strip (r2c1/r2c2, r3c1/r3c2). I see no stair-steps on the return, no banding in the spill gradients and no upscale blur. Phantom dashes are clean and grain is subtle. The type is crisp in r1c1/r1c2."}
+    },
+    "checklist_results": [
+      {"item": "exactly five strips, labelled 18, 38, 70, 120, 200 kHz in that order top to bottom", "pass": true},
+      {"item": "strip spacing visibly uneven (log axis), 120 and 200 closest", "pass": true},
+      {"item": "only 38 and 120 lit, the other three slate with phantom outlines", "pass": true},
+      {"item": "gold column crosses all five strips, 40 px wide", "pass": true},
+      {"item": "body ends above y 600", "pass": true},
+      {"item": "ILLUSTRATIVE RECORD present and small", "pass": true}
+    ],
+    "issues": [
+      {"severity": "major", "where": "every strip, the band under the bottom return, x 196-1000 (e.g. 38 kHz y 870-885, 120 kHz y 1046-1061)", "problem": "The second echo renders at full ramp strength as a bright teal line, so the record shows two bottoms. The dossier asks for a faint echo at 20 percent.", "fix": "In the echogram raster, multiply the second-echo Sv contribution by 0.2 before the ramp lookup, and cap it at ramp stop 2 (#1C5D8A) so it can never reach #5AC8F0 or #3CE6B4. Keep it 6 px tall at 2x, starting 4 px below the return's tail. On the phantom strips, scale it by the same 0.2."},
+      {"severity": "major", "where": "lower band x 0-1080, y 1150-1350", "problem": "This is a 200 px band of flat console under the record. The spill added in round 1 stops at the 200 kHz strip, and the lower-band glow can't be seen.", "fix": "Move the strip block down 50 px (log-axis centres from y 790 to 1160, so the 200 strip sits at y 1128-1192). The quiet field above grows and the band below shrinks to about 150 px with the tag inside it. Then add a downward spill under the 120 and 200 strips: an OKLCH gradient of #1C5D8A from 9 percent alpha to 0 over 90 px. Keep the scale bar and fixtures where they are."},
+      {"severity": "polish", "where": "bottom return crest, lit strips", "problem": "The rust peak is about 2 px over a broad cyan body, so the return reads as cyan with a red pinstripe instead of grading up through #C9D86A and #E0863A to rust.", "fix": "Map the return's Gaussian peak so #C9D86A, #E0863A and #9E3B24 each take about 3 device px at the crest, and narrow the cyan step to half its current width."},
+      {"severity": "polish", "where": "feed thumb, gold column right edge (design x 558-560)", "problem": "At 432 px the right gold line of the column resamples to a pale near-white line while the left one stays gold, so the motif reads as half gold at feed size.", "fix": "Draw both column edges at 3 design px (6 device px), on x positions that land on whole thumb pixels at 0.4 scale (x 520 and x 557.5 to 560.0, i.e. strokes centred at 521.25 and 558.75)."},
+      {"severity": "polish", "where": "body, lines 1 and 4", "problem": "Line 1 ends on a lone 'A' and line 4 is the single word 'Methods.'.", "fix": "Bind 'A reduced' with a non-breaking space and keep text-wrap: pretty, or set max-width to 880 so the last line carries 'Oceanography Methods.'."}
+    ],
+    "strengths": [
+      "The round 1 seam is fixed: one continuous bottom profile runs through the gold column. Do not reintroduce per-column jitter.",
+      "The lit-against-phantom encoding reads instantly at 432 px. Keep the phantoms dark.",
+      "Snow labels on the lit strips and #8FA3B3 labels on the muted ones make a clean semantic, with tabular JBM and kHz kept in case.",
+      "The spill glow between the strips now lights the console softly with no banding.",
+      "Gold appears only on the 40 px column, which spans all five strips."
+    ],
+    "score_0_10": 7.8
+  },
+  {
+    "slide": 6,
+    "verdict": "revise",
+    "encoding_reads": "n/a, field 11a is not declared for this slide. For the record, the gold square sitting half on lit sand and half on dark bedrock reads at the 432 px thumb with no labels.",
+    "transcription": [
+      "06 / 09",
+      "Finer than 30 meters.",
+      "The cell size of the new Gulf of Alaska habitat maps.",
+      "UNDER 30 M",
+      "ILLUSTRATION, TO SCALE",
+      "5 M AT THE CELL",
+      "alaskaaihq.com",
+      "57.551°N 151.950°W"
+    ],
+    "transcription_diffs": [],
+    "frame_causes": {
+      "b": {"ok": true, "object": "the seabed, rippled sand meeting the raised bedrock outcrop", "where": "x 0-1080, y 360-1250", "why": "It renders as PBR under the az 315 key. Ripple troughs are shadowed on their lee, the outcrop casts its shadow down-right onto the sand, the far field falls into navy fog and the near field softens with the focus pull. It is clearly the best-modelled thing on the frame and in the deck."},
+      "c": {"ok": true, "where": "y 1140-1350 (tiles r3c1, r3c2)", "why": "The breather is declared in 4a. The foreground layer is now a lit-sand ridge, blurred, with a warm crest and ripple modulation, bleeding off the lower edge at full width with no reserve edge. It is modelled tone that fades into the fixture band. The bottom roughly 70 px goes nearly black, but it sits under the fixtures and is acceptable for a declared rest."},
+      "d": {"ok": false, "where": "tile r2c1, joints at design x 200-270, y 640-710 and x 300-360, y 495-555; tile r2c2, ripple trough shadows at x 600-900, y 500-700", "why": "Two artifacts remain. (1) Joint grooves in the bedrock still carry an evenly spaced beaded 'ladder' of bumps along their length (r2c1), which is displacement sampled at mesh-segment pitch. Round 1 flagged it, and the reconciliation's groove widening did not cure it. (2) At 100 percent, the dark trough shadows on the sand have a fine serrated, comb-like lower edge (r2c2, most visible inside the gold cell's right half). That is shadow-map aliasing on a 4096 map spread over 200 m (about 5 cm per texel against 1.4 m ripples at a grazing key)."}
+    },
+    "checklist_results": [
+      {"item": "data-breather on the body", "pass": true},
+      {"item": "the gold square sits half on sand, half on bedrock, sharp in focus", "pass": true},
+      {"item": "foreground ridge visibly blurred and bleeding off the lower edge", "pass": true},
+      {"item": "ripples cast shadow in their troughs from the upper left", "pass": true},
+      {"item": "display over fog only, no ripple under a glyph", "pass": true},
+      {"item": "gold only on the cell outline", "pass": true}
+    ],
+    "issues": [
+      {"severity": "major", "where": "bedrock joints, design x 100-560, y 480-1100 (tile r2c1)", "problem": "Joint grooves still show evenly spaced bead or ladder bumps, which is displacement aliasing at the mesh segment pitch.", "fix": "Take the joint term out of the vertex displacement entirely and apply it only in the normal map (onBeforeCompile: perturb the normal by the gradient of the groove profile per fragment). Alternatively, give the bedrock half its own PlaneGeometry at 1536 segments. Either way, keep the groove profile Gaussian with sigma no smaller than 0.25 m, so it spans at least 2 segments."},
+      {"severity": "major", "where": "sand ripple trough shadows, design x 540-1080, y 450-1150 (tile r2c2)", "problem": "Trough shadow edges are finely serrated, a shadow-map stair-step that runs along every ripple.", "fix": "Fit the DirectionalLight shadow camera to the visible patch only (left/right/top/bottom around about 70 x 70 m round the cell, not 200 m). Set shadow.radius 4, shadow.bias -0.0004 and normalBias 0.02, or switch to VSMShadowMap with radius 6. Keep 4096."},
+      {"severity": "polish", "where": "dimension call knockout pads, design x 330-460, y 925-950", "problem": "The pads behind 'UNDER' and '30 M' read as two grey-blue soft rectangles over the sand, which looks like a default UI chip.", "fix": "Replace the box pads with a text-shadow knockout: 0 0 6px rgba(6,25,42,.85) and 0 0 14px rgba(6,25,42,.5) on the label only, and remove the pad rects."},
+      {"severity": "polish", "where": "bedrock albedo, left half", "problem": "The bedrock still grades to navy rather than slate #4A4C57, and the outcrop's cliff face is crushed to near black with no lit arris. The rock reads as dark blue foam.", "fix": "Set the hemisphere fill's ground and sky colours to neutral #2A2E36 on the bedrock material (or lower its intensity on bedrock to 0.15). Raise the curvature-to-#7A7F8F arris term 1.5x so the contact lobes get a lit NW rim."}
+    ],
+    "strengths": [
+      "This is the deck's best depth frame: fog to navy at the far edge, a sharp focal cell and a soft near field. Keep the camera and focus region.",
+      "The contact now meanders in lobes with a scour moat. Do not return to a straight threshold.",
+      "The foreground ridge is lit sand, blurred and full-bleed, so the band reads as near seabed.",
+      "Display and line 2 sit over fog only, and the gold outline drapes the terrain, stepping up onto the rock.",
+      "At 432 px the half-sand, half-rock cell carries the 94 against 78 argument with no words."
+    ],
+    "score_0_10": 8.1
+  }
+]

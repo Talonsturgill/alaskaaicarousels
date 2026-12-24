@@ -1,0 +1,142 @@
+[
+  {
+    "slide": 7,
+    "verdict": "ship",
+    "encoding_reads": "n/a, field 11a declares no wordless claim for the legend card",
+    "transcription": [
+      "07 / 09",
+      "Legend, Gulf of Alaska seabed model",
+      "Overall map error", "about 12 percent",
+      "Sand and mud calls right", "about 94 percent",
+      "Bedrock calls right", "about 78 percent",
+      "Survey years agree", "95 percent",
+      "Map cell", "under 30 m",
+      "Frequencies", "five or two, same error",
+      "Compute", "twenty cloud virtual computers",
+      "Study", "Agarwal, Rooper and Williams,", "Limnology and Oceanography", "Methods, February 19th",
+      "NOAA feature", "December 22nd",
+      "alaskaaihq.com",
+      "57.551°N 151.950°W"
+    ],
+    "transcription_diffs": [],
+    "frame_causes": {
+      "b": {
+        "ok": true,
+        "object": "the legend card, x 80-1000, y 120-1180",
+        "where": "x 80-1000, y 120-1180; cast x 1000-1040, y 1050-1200 and y 1180-1200 (tiles r2c2, r3c1, r3c2)",
+        "why": "All round 1 fixes are in. The 2 px lit ice top edge holds (r1c1, r1c2). There is now a visible SE cast: a dark lee band runs down the right edge, x 1000-1040 (r2c2, r3c2), and the relief directly under the card foot (y 1180-1200, r3c2) is darker than the lit flecks below it, so the plate sits above the ground. The akbench sand, mud and bedrock tiles are the best-modelled marks on the card. The face is still a plain vertical grade, which is what the plan specifies."
+      },
+      "c": {
+        "ok": true,
+        "where": "x 0-1080, y 1180-1350",
+        "why": "The F1 shelf relief now runs the full width (r3c1 and r3c2). It is defocused, lit flecks fall off across a lit shelf-break line at about y 1245, and the card's cast lies on it. That is the event 4a promised. Below the line, y 1250-1350 is a smooth graded field about 100 px tall holding the fixtures, which is under the 150 px threshold."
+      },
+      "d": {
+        "ok": true,
+        "where": "all six tiles, x 0-1080, y 0-1350",
+        "why": "I read all six native tiles. The card grade shows no banding and the grain is subtle and even. The specimen tiles are crisp, with ripple and fracture marks running with the form. The hairlines are clean, the 5 x 4 compute block is pixel-aligned, and the defocused relief has no stair-steps or seams. The shelf-break line (r3c1, r3c2, y about 1245) is a soft lit edge, not a fill seam."
+      }
+    },
+    "checklist_results": [
+      {"item": "nine rows, every value matches its claim", "pass": true},
+      {"item": "specimen tiles read as sand, mud and bedrock at 432 px", "pass": true},
+      {"item": "exactly twenty pips on row 7", "pass": true},
+      {"item": "no gravel anywhere", "pass": true},
+      {"item": "the card casts onto the relief below it", "pass": true},
+      {"item": "gold only on the row 5 swatch", "pass": true}
+    ],
+    "issues": [
+      {
+        "severity": "polish",
+        "where": "row 3, x 128-952, y 462-558",
+        "problem": "The focal row barely leads. The wght 700 value and the 30 percent hairlines are subtle at 432 px, and the bedrock tile is still 56 px, the same size as the others.",
+        "fix": "Take the bedrock tile to 64 px with a 2 px lit NW edge (#7A7F8F) as round 1 asked, and set the row 3 value in snow at 32 px against 30 px elsewhere."
+      },
+      {
+        "severity": "polish",
+        "where": "relief band, x 0-1080, y 1185-1250",
+        "problem": "The defocused relief reads as a horizontal streak of glitter more than shelf topography. At the thumb it looks like a light leak under the card.",
+        "fix": "Drop the defocus sigma at the shelf line from 12 to 6 px at x 0-400 so a few lit ridge forms resolve, and keep the 12 px blur toward the right edge."
+      }
+    ],
+    "strengths": [
+      "Copy is exact and every row is legible at 432 px. No dashes, no quotes.",
+      "The akbench specimen tiles read as sand, mud and bedrock at the thumb.",
+      "The 5 x 4 compute block in the swatch column is real ISOTYPE now, and the citation sits in the value column.",
+      "Gold is held to the row 5 swatch.",
+      "The SE cast and the lit top edge together make the card read as a lifted plate."
+    ],
+    "score_0_10": 8.4
+  },
+  {
+    "slide": 8,
+    "verdict": "revise",
+    "encoding_reads": "n/a, field 11a declares no wordless claim",
+    "transcription": [
+      "08 / 09",
+      "PRINCE WILLIAM SOUND",
+      "GULF OF ALASKA",
+      "KODIAK", "ISLAND",
+      "Print the error",
+      "on the map.",
+      "Habitat maps finer than 30 meters will change what anyone fishing, permitting or protecting the Gulf floor can see. The useful version carries its error on its face, with rock calls flagged at 78, so readers know which ground to trust.",
+      "100 KM",
+      "alaskaaihq.com",
+      "57.551°N 151.950°W"
+    ],
+    "transcription_diffs": [],
+    "frame_causes": {
+      "b": {
+        "ok": true,
+        "object": "the shelf-break wall and Kodiak shelf relief round P",
+        "where": "x 180-760, y 280-720 (tiles r1c1, r2c1)",
+        "why": "The plan-oblique relief is lit from the upper left, with lit faces and lee on the shelf-break wall, and it now carries down-slope toward (560, 650). The ice box glows over it. The modelling the plan names survived."
+      },
+      "c": {
+        "ok": false,
+        "where": "x 560-1080, y 0-760 (tiles r1c2, r2c2)",
+        "why": "The right half outside the quiet field is still an eventless near-black field of soft low-frequency blotches. r1c2 (x 540-1080, y 0-450) holds only two labels and the counter. r2c2 shows modelled relief only in its top-left corner (x 540-620, y 450-560); the rest, about 460 x 300 px, is uniform mottled navy at about 5 percent luminance. The round 1 floor of 0.10 to 0.16 isn't visible there. The bottom band y 1220-1350 is also flat, but at 130 px it is under the threshold."
+      },
+      "d": {
+        "ok": true,
+        "where": "all six tiles, x 0-1080, y 0-1350",
+        "why": "I read all six native tiles. The coastline strokes are crisp with no stair-steps (r1c1), the relief falloff in r2c1 shows no banding, the ring and inner F3 square register cleanly, and the grain is subtle. The blotches in r2c2 are defocus, not a seam."
+      }
+    },
+    "checklist_results": [
+      {"item": "P, the boxes and the ring align exactly with 01's P", "pass": true},
+      {"item": "F2 box 108 px and F3 box 16 px drawn at true scale", "pass": true},
+      {"item": "one glowing path only", "pass": true},
+      {"item": "body ends above y 1200, over calm abyss", "pass": true},
+      {"item": "labels match the gazetteer, geo_check passes", "pass": true},
+      {"item": "gold only on the ring", "pass": true}
+    ],
+    "issues": [
+      {
+        "severity": "major",
+        "where": "right field x 560-1080, y 0-760 (r1c2, r2c2)",
+        "problem": "Outside the quiet field the Gulf abyss renders as uniform dark mottle with no relief event (cause c). The abyssal plain and the Aleutian Trench side of the shelf break east of the lit wall never surface, so the thumb's upper right is empty black apart from 'GULF OF ALASKA'.",
+        "fix": "In the 08 relief composite, apply the floor as m = max(m, 0.14) everywhere outside the quiet rect x 80-1000, y 760-1220 (not only below the pool), keep the 2 to 12 px defocus, and extend the shelf-break wall's lit face NE along its real DEM trend toward (1080, 300), so the lit edge crosses the right field. Check r2c2 afterwards: relief luminance should be at least 0.10 across x 620-1080, y 450-760."
+      },
+      {
+        "severity": "major",
+        "where": "F2 box neatline, x 310-425, y 400-540 (r1c1, r2c1)",
+        "problem": "This was flagged in round 1 and isn't fixed. The core dash still reads at about 70 to 30 duty with a period of about 40 design px (top edge: dash about 60 px, gap about 25 px), not 88 to 12 at period 14. The C02 data mapping is the box's only encoding.",
+        "fix": "On the 1.5 px core path set stroke-dasharray '12.32 1.68' (period 14 design px, so 24.64 3.36 device px at 2x), with stroke-dashoffset chosen so a dash centres on each corner. Leave the 12 px and 6 px glow layers solid."
+      },
+      {
+        "severity": "polish",
+        "where": "bottom band x 0-1080, y 1220-1350 (r3c1, r3c2)",
+        "problem": "4a promises the abyssal plain in relief behind the fixtures. The band is flat navy.",
+        "fix": "Let the relief show at 0.10 to 0.14 luminance in y 1230-1350 with sigma 12 px defocus, masked out within 12 px of the fixture glyphs."
+      }
+    ],
+    "strengths": [
+      "The headline 'Print the error / on the map.' commands the thumb, and the body ends at about y 1127, well inside calm abyss.",
+      "The KODIAK ISLAND two-line label now sits clear of the F2 box and reads cleanly.",
+      "The box, ring and F3 square close on P exactly as on 01. There is one glowing path, and gold is held to the ring.",
+      "The lit shelf-break wall reaching down-slope from the pool is genuinely modelled relief."
+    ],
+    "score_0_10": 7.2
+  }
+]

@@ -6,6 +6,16 @@
  "how_to_use": "A lead under covered is not new. Do not run it again as news. It returns only under updates, when its record or bill has moved since the last story, and then only framed as an update. Leads under leads are uncovered tracker finds. They are one input among many for story selection, never the whole slate.",
  "stories": [
   {
+   "id": "velocity:2026-12-23-velocity-2",
+   "format": "velocity",
+   "date": "2026-12-23",
+   "title": "Alaska's Department of Law asks outside law firms how they use generative AI, 20 pages due January 12th",
+   "url": "https://alaskaaihq.com/",
+   "covers": [
+    "record:law-outside-counsel-torts-rfi"
+   ]
+  },
+  {
    "id": "carousel:2026-12-16",
    "format": "carousel",
    "date": "2026-12-16",
@@ -230,6 +240,16 @@
     "how": "explicit"
    }
   ],
+  "record:law-outside-counsel-torts-rfi": [
+   {
+    "story": "velocity:2026-12-23-velocity-2",
+    "format": "velocity",
+    "date": "2026-12-23",
+    "title": "Alaska's Department of Law asks outside law firms how they use generative AI, 20 pages due January 12th",
+    "url": "https://alaskaaihq.com/",
+    "how": "notice"
+   }
+  ],
   "bill:34-hb-47": [
    {
     "story": "carousel:2026-12-16",
@@ -351,17 +371,6 @@
  },
  "updates": [],
  "leads": [
-  {
-   "key": "record:law-outside-counsel-torts-rfi",
-   "type": "agency record",
-   "title": "Department of Law asks outside law firms how they use generative AI",
-   "agency": "Law",
-   "amount": null,
-   "date": "2026-12-23",
-   "url": "https://alaskaaihq.com/agency-ai/law-outside-counsel-torts-rfi/",
-   "source": "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=226319",
-   "fresh": true
-  },
   {
    "key": "record:myalaska-agentic-ai-rfi",
    "type": "agency record",
@@ -485,9 +494,9 @@
   }
  ],
  "counts": {
-  "stories": 278,
+  "stories": 283,
   "leads": 25,
-  "covered": 13,
-  "open": 12
+  "covered": 14,
+  "open": 11
  }
 }

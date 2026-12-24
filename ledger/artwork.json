@@ -5243,6 +5243,48 @@
         "weighted_total": 9.16,
         "artwork": 8.5
       }
+    },
+    {
+      "run_date": "2026-12-23",
+      "carousel_no": 141,
+      "slide_count": 9,
+      "hero_structure": "NEW: THE SCALE DESCENT, nested plan-view frames hanging in dark water as luminous survey neatlines, no paper, no chart table, no sheet, descending from the Gulf to one 30 m cell",
+      "atmosphere": "NEW: THE PING POOL (one raking key, az 315 el 24, lights a pool of relief round P and everything else falls off exp2 into abyss)",
+      "depth_technique": "plan-oblique DEM relief and Tanaka illuminated contours, akbench multi-material plan relief, three.js PBR seabed with depth-pass focus pull and exp2 fog, pool light mask with defocus outside it",
+      "line_voice": "instrument (ice survey neatlines with 88:12 dash, echogram strips, grid hairlines and register crosses)",
+      "continuity_device": "the gold 30 m cell at true scale, growing from a point to a frame-filling square, with next-frame footprints and a water-to-floor palette arc",
+      "continuity_devices": [
+        "gold 30 m cell at true scale",
+        "scale descent with next-frame footprints",
+        "water-to-floor palette arc"
+      ],
+      "hook_archetype": "NEW: THE ERROR BAR FIRST (the deck leads with its subject's weakness as the headline number)",
+      "palette_family": "NEW: SEDIMENT UNDER SOUND (abyss #020A12 to shelf water #0B2C40, sand #CDB98E, mud #7F7A66, bedrock #4A4C57, aurora ice #5AC8F0, echogram ramp to rust #9E3B24, gold #FFC72C on the 30 m cell only)",
+      "type_pairing": "Fraunces (SOFT 60) display + Archivo (wdth 92) body + JetBrains Mono 500",
+      "narrative_structure": "error bar hook, the model, the sand and rock split, repeatability, the frequency surprise, breather at the largest cell, legend card, position, single ask",
+      "variance_dials": {
+        "design_variance": 3,
+        "visual_density": 2,
+        "type_temperature": 3
+      },
+      "techniques": [
+        "akgeo over ak-npacific-dem and ak-kodiak-dem",
+        "akrelief plan-oblique relief",
+        "Tanaka illuminated contours",
+        "akbench multi-material plan relief",
+        "akthree PBR seabed with depth-pass focus pull",
+        "echogram raster on canvas",
+        "phantom dash outlines",
+        "neon triple-layer neatline",
+        "marine snow particle drift"
+      ],
+      "new_techniques_logged": [
+        "echogram raster with phantom channels (TECHNIQUE_LIBRARY, NEW 2026-12-23)"
+      ],
+      "scores": {
+        "weighted_total": 8.565,
+        "artwork": 7.5
+      }
     }
   ]
 }

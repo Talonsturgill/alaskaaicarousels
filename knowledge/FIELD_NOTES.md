@@ -9880,3 +9880,9 @@ refuses a plain WebFetch from this container (HTTP 403), same as
 ## 2026-12-23 (No.141, craft refresh)
 - BLUR UNDER THE SCRIM, NOT A DARKER SCRIM. For type over a busy ground (this run's named weakness), an ergonomics study of text on complex backgrounds found a Gaussian blur and a semi-transparent scrim layer were each among the best legibility treatments, and the two together beat either alone (Ergonomics, 2020, https://informahealthcare.com/doi/epub/10.1080/00140139.2020.1758348, via search summary). A soft local blur of the art inside the reserve lets the scrim stay lighter, so the art keeps its colour and the type still holds its worst-case ratio. It complements the remedy ladder at line 1803, it does not replace it.
 - LINKEDIN, NOTHING NEW. No December feed change was found. LinkedIn's own 2026 note describes LLM and generative-recommender ranking by topic and interest (https://news.linkedin.com/2026/ImprovingTheFeed), and the Socialinsider 2026 benchmarks still put native documents first at 7.00 percent engagement on 2025 data. No figure worth a change.
+
+## 2026-12-23 (No.141, "The Scale Descent")
+- Leading with the subject's weakness (about 12 percent error) gave the cover a clean number, but the scorer twice named the 94 against 78 split as the sharper hook. The caption led with the split; the cover did not.
+- Even procedural texture is the deck's art risk on a dark seabed: the ridge read as a tyre tread, then as uniform tiles, and the bedrock as a quilted lattice. One craft cycle on 03, 04, 09 and 01 lifted artwork only 7.0 to 7.5.
+- Review hit the ten percent cap after pixel round 2, so no critic looked at the craft repairs and no flow critic ran; the scorer was the only eye on the touched frames.
+- Partial alpha on five canvases made Chromium embed lossless art layers, so the PDF shipped at 41 MB and shrink_pdfs.py declined it by design. An opaque canvas layer would keep the PDF inside the 2 to 25 MB band.
