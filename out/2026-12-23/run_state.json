@@ -1,285 +1,286 @@
 {
- "run_date": "2026-12-23",
- "carousel_no": 141,
- "effort": "medium",
- "date_note": "Fired 2026-12-24 06:02 UTC; Anchorage date 2026-12-23 read CLEAR on run_guard (no runs/2026-12-23), so it is the run date.",
- "phases": {
-  "wake": {
-   "status": "done",
-   "artifacts": [
-    "out/2026-12-23/plan.md",
-    "out/2026-12-23/HANDOFF.md"
-   ]
+  "run_date": "2026-12-23",
+  "carousel_no": 141,
+  "effort": "medium",
+  "date_note": "Fired 2026-12-24 06:02 UTC; Anchorage date 2026-12-23 read CLEAR on run_guard (no runs/2026-12-23), so it is the run date.",
+  "phases": {
+    "wake": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-12-23/plan.md",
+        "out/2026-12-23/HANDOFF.md"
+      ]
+    },
+    "craft_refresh": {
+      "status": "done",
+      "artifacts": [
+        "knowledge/FIELD_NOTES.md"
+      ]
+    },
+    "research": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-12-23/scouts/",
+        "out/2026-12-23/findings_merged.json",
+        "out/2026-12-23/pdf/"
+      ],
+      "scout_gate": "PASS (5 FULL, policy EMPTY_DECLARED 2/3)"
+    },
+    "claims": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-12-23/claims.json",
+        "out/2026-12-23/briefs/3-1-fact-checker-1.md"
+      ],
+      "claims_gate": "PASS 122/122 usable, 97 primary; 33 killed; 28 flagged needs_softening (wording must soften, not assert)",
+      "stories_surviving": 16
+    },
+    "docket": {
+      "status": "done",
+      "artifacts": [
+        "ledger/docket.json",
+        "ledger/agency_ai.json",
+        "scripts/ask_answers.py",
+        "scripts/site_build.py"
+      ],
+      "note": "watch.json bills unchanged (HB259, SB250), 0 hearings, 29 candidates dropped (same session-34 bills plus 3 FR notices off topic), failed none. agency_watch failed none. Added ferc-cook-inlet-lng-import-terminal; updated FNSB 2026-42, Petersburg (adopted), RCA Chugach (comments closed, pending-decision); 8 rotten items re-verified unchanged. Ask payload was 1,460 bytes over the ceiling; lossless packing of empty fields bought 2,109 bytes, headroom now 649 bytes (under 5,000). 24 items deferred past budget, carry to tomorrow. Agency record law-outside-counsel-torts-rfi added; 226297 ruled not AI (co-pilot seat)."
+    },
+    "gas_watch": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-12-23/cron_health.json",
+        "out/2026-12-23/gaswatch_health.json",
+        "docs/"
+      ],
+      "lines": [
+        "SITE SIGN-OFF: PASS, 358 pages, 18 checks",
+        "GAS WATCH: PASS, read 2026-12-23, 141 days on record, chart present",
+        "GAS WATCH LIVE: PASS, checked 2026-12-24T06:47:50Z, late post repaired by dispatching gaswatch.yml on main (run 51528961399) and waiting for Pages, re-audit PASS",
+        "CRON HEALTH: PASS, every scheduled workflow checked, no repairs needed",
+        "SITE FIXES: ask payload lossless packing (empty fields and checked ship absent) to bring the ask box back under its 190,000 byte inline ceiling after the Cook Inlet LNG docket item; all browser suites pass on 8 devices"
+      ]
+    },
+    "selection": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-12-23/candidates.json",
+        "out/2026-12-23/freshness.json",
+        "out/2026-12-23/story_guard.json",
+        "out/2026-12-23/selection.md",
+        "out/2026-12-23/view_choices.json",
+        "out/2026-12-23/work/beat_rank.json"
+      ],
+      "lead": "noaa-seabed-deep-learning",
+      "deck_room": "out/2026-12-23/room/ (init, lane deck, round brief)"
+    },
+    "directors_room": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-12-23/treatments/",
+        "out/2026-12-23/selection.md",
+        "out/2026-12-23/storyboard.md"
+      ],
+      "winner": "Treatment 1 THE SCALE DESCENT, with treatment 3's error-bar-first hook and echogram (05) and treatment 2's turn line",
+      "dossier_check": "PASS 9/9",
+      "social_feedback": "[] no action"
+    },
+    "copy": {
+      "status": "done",
+      "voice": false,
+      "artifacts": [
+        "out/2026-12-23/caption.txt",
+        "out/2026-12-23/copy.json",
+        "out/2026-12-23/caption_report.json",
+        "out/2026-12-23/captions/"
+      ],
+      "caption_gate": "PASS 881 chars hook 118 (--copy, last)",
+      "reel_brief": "out/2026-12-23/reel/brief.json (fact_check unsigned)"
+    },
+    "art_build": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-12-23/slides/slide-01..09.html",
+        "out/2026-12-23/render/slide-01..09.png",
+        "out/2026-12-23/render/machine_qa.json",
+        "out/2026-12-23/render/render_report.json"
+      ],
+      "qa": "full deck render + qa.py exit 0 (WARN, 0 fails)",
+      "bespoke_check": "PASS median 0.116, drawn share 68%",
+      "plan_drift": "PASS",
+      "dossier_check": "PASS 9/9 0 warns",
+      "P": "aggregates.json P_lon -151.95 P_lat 57.551 depth -83"
+    },
+    "pixel_review": {
+      "status": "done",
+      "round": 2,
+      "assemble": "out/2026-12-23/final",
+      "briefs": [
+        "out/2026-12-23/briefs/8-3-pixel-critic-1.md",
+        "out/2026-12-23/briefs/8-3-pixel-critic-2.md",
+        "out/2026-12-23/briefs/8-3-pixel-critic-3.md",
+        "out/2026-12-23/briefs/8-3-pixel-critic-4.md",
+        "out/2026-12-23/briefs/8-3-pixel-critic-5.md"
+      ],
+      "results": "out/2026-12-23/review/pixel-r2-*.json",
+      "preflight": "aggregate PASS (6 from_claim), plan_drift PASS, copy_sync PASS, reconciled + gate block synced",
+      "rounds_used": 2,
+      "r1_results": "out/2026-12-23/review/pixel-r1-*.json",
+      "r1_fixes": "all 9 slides revised, re-rendered, qa WARN 0 fails, re-assembled, checkpoint pixel_review_r1",
+      "r2_results": "out/2026-12-23/review/pixel-r2-*.json",
+      "r2_fixes": "all 9 slides revised per pixel-r2 (07 polish only), re-rendered, qa WARN 0 fails, final/ re-assembled; copy_sync, aggregate, plan_drift, bespoke, dossier PASS; gate block synced",
+      "stopped_why": "run_cost.py review-room AT CAP (10.8 percent of run on review): no round 3 critics, ship best version",
+      "known_shortfalls": "01 plan-oblique sawteeth at wall foot; 03 ridge still an even jointed band (tyre-tread read) and near flank soft; 04 sand halo across cell lines, bedrock mottle kept for qa marks; 09 plain closer to hammered water than sediment; tonal_arc WARN peak ties 03/04 vs 06"
+    },
+    "flow_review": {
+      "status": "skipped",
+      "why": "review-room AT CAP before the flow critic; no flow round started (rule 10 of THE COST OF A RUN)"
+    },
+    "assemble": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-12-23/final/carousel.pdf",
+        "out/2026-12-23/final/contact_sheet.png",
+        "out/2026-12-23/final/thumbs/",
+        "out/2026-12-23/final/assemble_report.json"
+      ],
+      "pdf_mode": "vector",
+      "pdf_mb": 40.84,
+      "slides": 9,
+      "note": "pdf_mb over the 2 to 25 band, under the 90 MB cap: slides 01/02/04/06/08 canvases carry partial alpha, so Chromium embeds their art as lossless Flate+SMask (7 to 8.6 MB each) that shrink_pdfs.py refuses by design. Vector text intact on all 9 pages, 810x1013 pt (1080x1350). For Phase 12 retro and the email."
+    },
+    "scoring": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-12-23/score_report.json",
+        "out/2026-12-23/score_report_craft.json",
+        "out/2026-12-23/work/craft_before/score_report.json"
+      ],
+      "weighted_total": 8.565,
+      "threshold": 8.0,
+      "revision_rounds": 3,
+      "craft_cycle": "art 7.0 -> 7.5, one cycle spent, floor closed"
+    },
+    "ship": {
+      "status": "done",
+      "branch": "claude/carousel-2026-12-23",
+      "artifacts": [
+        "runs/2026-12-23/",
+        "docs/archive/2026-12-23/",
+        "ledger/topics.json",
+        "ledger/artwork.json",
+        "ledger/instincts.json",
+        "ledger/alerts.json",
+        "knowledge/FIELD_NOTES.md",
+        "knowledge/TECHNIQUE_LIBRARY.md"
+      ],
+      "site": "site_build --date 2026-12-23, parsers/scanner_sync/docket_dates/seo/site_fresh PASS",
+      "alerts": "1 email covering 2 alerts; telegram BLOCKED (alert date 2026-12-23 not ahead)",
+      "pdf_shrink": "declined (lossless alpha art), 39.16 MB",
+      "gate_require": "PASS",
+      "pr": "#716 open, ready (merge at Phase 12 step 5)",
+      "deck_reel": "still in room; deck shipped ahead, Reel not in this commit"
+    },
+    "upgrade": {
+      "status": "done",
+      "retro": "out/2026-12-23/automation_retro.md",
+      "machine_due": "DUE (last pass 2026-12-15, 133 queued)",
+      "digest": "out/2026-12-23/week_digest.md",
+      "brief": "out/2026-12-23/briefs/12-1-upgrade-engineer-1.md",
+      "queued": "8 new, 3 repeats raised",
+      "commit": "73e2e435a",
+      "sha_followup": "785e5fea5",
+      "upgrades": 4,
+      "cost": "runs/2026-12-23/cost.json",
+      "merge": {
+        "pr": 716,
+        "merge_sha": "4afbd66d5",
+        "ci": "green",
+        "ledger_guard": "PASS",
+        "spot_urls": "slide-01.webp 200, carousel.pdf 200 on main"
+      }
+    },
+    "gmail": {
+      "status": "done",
+      "artifacts": [
+        "runs/2026-12-23/gmail_draft_id.txt",
+        "out/2026-12-23/gmail_payload.json"
+      ],
+      "draft_id": "r6933645695663560994",
+      "note": "create_draft returned account talon.sturgill@gmail.com, not docket@alaskaaihq.com; remote contact-sheet img may be stripped by the tool"
+    },
+    "retro": "pending",
+    "velocity": {
+      "status": "in_progress",
+      "worktree": "/home/user/velocity-worktree",
+      "editions": [
+        "2026-12-23-velocity-1",
+        "2026-12-23-velocity-2",
+        "2026-12-23-velocity-3"
+      ],
+      "stage": "fact-checkers briefed"
+    },
+    "deck_reel": {
+      "status": "in_progress",
+      "room": "out/2026-12-23/room",
+      "stage": "brief signed and submitted; beats owed (director)",
+      "brief": "out/2026-12-23/briefs/8-2-director-beats-1.md"
+    }
   },
-  "craft_refresh": {
-   "status": "done",
-   "artifacts": [
-    "knowledge/FIELD_NOTES.md"
-   ]
+  "view_scorecard": {
+    "status": "done",
+    "artifacts": [
+      "out/2026-12-23/view_scorecard.txt",
+      "ledger/views/scorecard.json",
+      "docs/views.json"
+    ],
+    "mode": "exploit",
+    "follows_30d": 105.0,
+    "best_follow_beat": "energy_data_centers"
   },
-  "research": {
-   "status": "done",
-   "artifacts": [
-    "out/2026-12-23/scouts/",
-    "out/2026-12-23/findings_merged.json",
-    "out/2026-12-23/pdf/"
-   ],
-   "scout_gate": "PASS (5 FULL, policy EMPTY_DECLARED 2/3)"
+  "revision_rounds": 3,
+  "craft_cycle": {
+    "frames": [
+      3,
+      4,
+      9,
+      1
+    ],
+    "art_before": 7.0,
+    "art_after": 7.5,
+    "status": "done, repair kept (art 7.5 > 7.0)",
+    "before_backup": "out/2026-12-23/work/craft_before/",
+    "rescore_result": "out/2026-12-23/score_report_craft.json",
+    "rereview": "skipped: run_cost review-room AT CAP (12.5 percent), so no pixel critics on the touched frames; the scorer is the only look"
   },
-  "claims": {
-   "status": "done",
-   "artifacts": [
-    "out/2026-12-23/claims.json",
-    "out/2026-12-23/briefs/3-1-fact-checker-1.md"
-   ],
-   "claims_gate": "PASS 122/122 usable, 97 primary; 33 killed; 28 flagged needs_softening (wording must soften, not assert)",
-   "stories_surviving": 16
+  "phase_3_6": {
+    "site_signoff": "SITE SIGN-OFF: PASS, 358 pages, 18 checks",
+    "gaswatch_pagecheck": "GAS WATCH: PASS, read 2026-12-23, 141 days on record, chart present",
+    "gaswatch_live": "GAS WATCH: LIVE PASS, checked 2026-12-24T06:47:50Z, late post repaired by dispatching gaswatch.yml on main (run 51528961399) and waiting for Pages, re-audit PASS",
+    "cron_health": "CRON HEALTH: PASS, every scheduled workflow checked, no repairs needed",
+    "site_fixes": "SITE FIXES: ask payload lossless packing (empty fields and checked ship absent) to bring the ask box back under its 190,000 byte inline ceiling after the Cook Inlet LNG docket item; all browser suites pass on 8 devices"
   },
-  "docket": {
-   "status": "done",
-   "artifacts": [
-    "ledger/docket.json",
-    "ledger/agency_ai.json",
-    "scripts/ask_answers.py",
-    "scripts/site_build.py"
-   ],
-   "note": "watch.json bills unchanged (HB259, SB250), 0 hearings, 29 candidates dropped (same session-34 bills plus 3 FR notices off topic), failed none. agency_watch failed none. Added ferc-cook-inlet-lng-import-terminal; updated FNSB 2026-42, Petersburg (adopted), RCA Chugach (comments closed, pending-decision); 8 rotten items re-verified unchanged. Ask payload was 1,460 bytes over the ceiling; lossless packing of empty fields bought 2,109 bytes, headroom now 649 bytes (under 5,000). 24 items deferred past budget, carry to tomorrow. Agency record law-outside-counsel-torts-rfi added; 226297 ruled not AI (co-pilot seat)."
-  },
-  "gas_watch": {
-   "status": "done",
-   "artifacts": [
-    "out/2026-12-23/cron_health.json",
-    "out/2026-12-23/gaswatch_health.json",
-    "docs/"
-   ],
-   "lines": [
-    "SITE SIGN-OFF: PASS, 358 pages, 18 checks",
-    "GAS WATCH: PASS, read 2026-12-23, 141 days on record, chart present",
-    "GAS WATCH LIVE: PASS, checked 2026-12-24T06:47:50Z, late post repaired by dispatching gaswatch.yml on main (run 51528961399) and waiting for Pages, re-audit PASS",
-    "CRON HEALTH: PASS, every scheduled workflow checked, no repairs needed",
-    "SITE FIXES: ask payload lossless packing (empty fields and checked ship absent) to bring the ask box back under its 190,000 byte inline ceiling after the Cook Inlet LNG docket item; all browser suites pass on 8 devices"
-   ]
-  },
-  "selection": {
-   "status": "done",
-   "artifacts": [
-    "out/2026-12-23/candidates.json",
-    "out/2026-12-23/freshness.json",
-    "out/2026-12-23/story_guard.json",
-    "out/2026-12-23/selection.md",
-    "out/2026-12-23/view_choices.json",
-    "out/2026-12-23/work/beat_rank.json"
-   ],
-   "lead": "noaa-seabed-deep-learning",
-   "deck_room": "out/2026-12-23/room/ (init, lane deck, round brief)"
-  },
-  "directors_room": {
-   "status": "done",
-   "artifacts": [
-    "out/2026-12-23/treatments/",
-    "out/2026-12-23/selection.md",
-    "out/2026-12-23/storyboard.md"
-   ],
-   "winner": "Treatment 1 THE SCALE DESCENT, with treatment 3's error-bar-first hook and echogram (05) and treatment 2's turn line",
-   "dossier_check": "PASS 9/9",
-   "social_feedback": "[] no action"
-  },
-  "copy": {
-   "status": "done",
-   "voice": false,
-   "artifacts": [
-    "out/2026-12-23/caption.txt",
-    "out/2026-12-23/copy.json",
-    "out/2026-12-23/caption_report.json",
-    "out/2026-12-23/captions/"
-   ],
-   "caption_gate": "PASS 881 chars hook 118 (--copy, last)",
-   "reel_brief": "out/2026-12-23/reel/brief.json (fact_check unsigned)"
-  },
-  "art_build": {
-   "status": "done",
-   "artifacts": [
-    "out/2026-12-23/slides/slide-01..09.html",
-    "out/2026-12-23/render/slide-01..09.png",
-    "out/2026-12-23/render/machine_qa.json",
-    "out/2026-12-23/render/render_report.json"
-   ],
-   "qa": "full deck render + qa.py exit 0 (WARN, 0 fails)",
-   "bespoke_check": "PASS median 0.116, drawn share 68%",
-   "plan_drift": "PASS",
-   "dossier_check": "PASS 9/9 0 warns",
-   "P": "aggregates.json P_lon -151.95 P_lat 57.551 depth -83"
-  },
-  "pixel_review": {
-   "status": "done",
-   "round": 2,
-   "assemble": "out/2026-12-23/final",
-   "briefs": [
-    "out/2026-12-23/briefs/8-3-pixel-critic-1.md",
-    "out/2026-12-23/briefs/8-3-pixel-critic-2.md",
-    "out/2026-12-23/briefs/8-3-pixel-critic-3.md",
-    "out/2026-12-23/briefs/8-3-pixel-critic-4.md",
-    "out/2026-12-23/briefs/8-3-pixel-critic-5.md"
-   ],
-   "results": "out/2026-12-23/review/pixel-r2-*.json",
-   "preflight": "aggregate PASS (6 from_claim), plan_drift PASS, copy_sync PASS, reconciled + gate block synced",
-   "rounds_used": 2,
-   "r1_results": "out/2026-12-23/review/pixel-r1-*.json",
-   "r1_fixes": "all 9 slides revised, re-rendered, qa WARN 0 fails, re-assembled, checkpoint pixel_review_r1",
-   "r2_results": "out/2026-12-23/review/pixel-r2-*.json",
-   "r2_fixes": "all 9 slides revised per pixel-r2 (07 polish only), re-rendered, qa WARN 0 fails, final/ re-assembled; copy_sync, aggregate, plan_drift, bespoke, dossier PASS; gate block synced",
-   "stopped_why": "run_cost.py review-room AT CAP (10.8 percent of run on review): no round 3 critics, ship best version",
-   "known_shortfalls": "01 plan-oblique sawteeth at wall foot; 03 ridge still an even jointed band (tyre-tread read) and near flank soft; 04 sand halo across cell lines, bedrock mottle kept for qa marks; 09 plain closer to hammered water than sediment; tonal_arc WARN peak ties 03/04 vs 06"
-  },
-  "flow_review": {
-   "status": "skipped",
-   "why": "review-room AT CAP before the flow critic; no flow round started (rule 10 of THE COST OF A RUN)"
-  },
-  "assemble": {
-   "status": "done",
-   "artifacts": [
-    "out/2026-12-23/final/carousel.pdf",
-    "out/2026-12-23/final/contact_sheet.png",
-    "out/2026-12-23/final/thumbs/",
-    "out/2026-12-23/final/assemble_report.json"
-   ],
-   "pdf_mode": "vector",
-   "pdf_mb": 40.84,
-   "slides": 9,
-   "note": "pdf_mb over the 2 to 25 band, under the 90 MB cap: slides 01/02/04/06/08 canvases carry partial alpha, so Chromium embeds their art as lossless Flate+SMask (7 to 8.6 MB each) that shrink_pdfs.py refuses by design. Vector text intact on all 9 pages, 810x1013 pt (1080x1350). For Phase 12 retro and the email."
-  },
-  "scoring": {
-   "status": "done",
-   "artifacts": [
-    "out/2026-12-23/score_report.json",
-    "out/2026-12-23/score_report_craft.json",
-    "out/2026-12-23/work/craft_before/score_report.json"
-   ],
-   "weighted_total": 8.565,
-   "threshold": 8.0,
-   "revision_rounds": 3,
-   "craft_cycle": "art 7.0 -> 7.5, one cycle spent, floor closed"
-  },
-  "ship": {
-   "status": "done",
-   "branch": "claude/carousel-2026-12-23",
-   "artifacts": [
-    "runs/2026-12-23/",
-    "docs/archive/2026-12-23/",
-    "ledger/topics.json",
-    "ledger/artwork.json",
-    "ledger/instincts.json",
-    "ledger/alerts.json",
-    "knowledge/FIELD_NOTES.md",
-    "knowledge/TECHNIQUE_LIBRARY.md"
-   ],
-   "site": "site_build --date 2026-12-23, parsers/scanner_sync/docket_dates/seo/site_fresh PASS",
-   "alerts": "1 email covering 2 alerts; telegram BLOCKED (alert date 2026-12-23 not ahead)",
-   "pdf_shrink": "declined (lossless alpha art), 39.16 MB",
-   "gate_require": "PASS",
-   "pr": "#716 open, ready (merge at Phase 12 step 5)",
-   "deck_reel": "still in room; deck shipped ahead, Reel not in this commit"
-  },
-  "upgrade": {
-   "status": "done",
-   "retro": "out/2026-12-23/automation_retro.md",
-   "machine_due": "DUE (last pass 2026-12-15, 133 queued)",
-   "digest": "out/2026-12-23/week_digest.md",
-   "brief": "out/2026-12-23/briefs/12-1-upgrade-engineer-1.md",
-   "queued": "8 new, 3 repeats raised",
-   "commit": "73e2e435a",
-   "sha_followup": "785e5fea5",
-   "upgrades": 4,
-   "cost": "runs/2026-12-23/cost.json",
-   "merge": {
-    "pr": 716,
-    "merge_sha": "4afbd66d5",
-    "ci": "green",
-    "ledger_guard": "PASS",
-    "spot_urls": "slide-01.webp 200, carousel.pdf 200 on main"
-   }
-  },
-  "gmail": {
-   "status": "done",
-   "artifacts": [
-    "runs/2026-12-23/gmail_draft_id.txt",
-    "out/2026-12-23/gmail_payload.json"
-   ],
-   "draft_id": "r6933645695663560994",
-   "note": "create_draft returned account talon.sturgill@gmail.com, not docket@alaskaaihq.com; remote contact-sheet img may be stripped by the tool"
-  },
-  "retro": "pending",
-  "velocity": {
-   "status": "in_progress",
-   "worktree": "/home/user/velocity-worktree",
-   "editions": [
-    "2026-12-23-velocity-1",
-    "2026-12-23-velocity-2",
-    "2026-12-23-velocity-3"
-   ],
-   "stage": "fact-checkers briefed"
+  "lanes_13": {
+    "roundup": "published: 2026-12-24-weekly, 4 moves (Law gen AI RFI, CLEAR at ANC, NOAA seabed AI, governor card bans AI art); film released at cap (cut 12:58Z, 79, no hard fails, d7a3bd25, square deccb6cc), Calmant MacLeod credit drawn; all 10 platforms SCHEDULED (LinkedIn PDF 12-24 17:30Z, Telegram 20:00Z, Threads 22:00Z, TikTok Reel 22:30Z (still refused by format_mix), Instagram 23:30Z, Facebook 12-25 01:00Z, YouTube 01:30Z (human pace), Bluesky 03:00Z, X 03:45Z, Pinterest 05:00Z), Discord not connected; story_guard exempt (recap) though NOAA overlaps the alaska-ai-weekly film; record roundups/2026-12-24-weekly/social_delivery.json; weekly_roundup log published",
+    "agency": "none (PR #718)",
+    "velocity_owed": "exit 0 for Alaska 2026-12-23 (default now reads 12-24 after midnight AKST)",
+    "comments": "0 candidates, nothing sent",
+    "caption_audit": "0 fixed, 0 writer, ledger unchanged",
+    "coverage": "2026-12-17-weekly tiktok retried OK 7722815139384249614; film rows x (12-17) and youtube (12-23) missing, film lane",
+    "deck_social": "BLOCKED: story rule REPEAT on all 10 platforms vs the alaska-ai-weekly NOAA film (Dec 24); Reel released and kept, nothing sent (runs/2026-12-23/social_delivery.json)",
+    "wrap_velocity_check": "wrap_run.velocity_gate('2026-12-23') returns None (3 of 3): it counts editions by id on the run date and the next night and reads main's ledger, so it needs no --now; only `velocity.py owed` needs --now 2026-12-23T20:00:00Z after Alaska midnight"
   },
   "deck_reel": {
-   "status": "in_progress",
-   "room": "out/2026-12-23/room",
-   "stage": "brief signed and submitted; beats owed (director)",
-   "brief": "out/2026-12-23/briefs/8-2-director-beats-1.md"
+    "status": "released_passing",
+    "video": "out/2026-12-23/reel/video/film_final.mp4",
+    "sha256": "110abd08490b257f2a2de31f19398d1ebe6037d3de1a4f6efc0373bd1d58eb3e",
+    "square": "out/2026-12-23/reel/video/film_final_square.mp4",
+    "square_sha256": "b7339f0cf93ee76737459f1f08c7f3bea6f8e860b73b5f5017120ef066143a61",
+    "room": "cut passed 2026-12-24T10:49:08Z, total 87, no hard fails, review_round 2",
+    "music": "blue_feather (MacLeod credit drawn, music_log off)",
+    "voice": "Sulafat via gemini-3.1-flash-tts-preview",
+    "social": "BLOCKED on all 10 platforms: story_guard REPEAT vs alaska-ai-weekly NOAA film scheduled Dec 24 (same Alaska day); nothing claimed or sent",
+    "social_delivery": "runs/2026-12-23/social_delivery.json",
+    "story_guard": "out/2026-12-23/social/story_guard_deck_reel.json",
+    "deck_reel_py_pr": "#719 merged 8f39b0aa7 (CI green), with runs/2026-12-23/social_delivery.json"
   }
- },
- "view_scorecard": {
-  "status": "done",
-  "artifacts": [
-   "out/2026-12-23/view_scorecard.txt",
-   "ledger/views/scorecard.json",
-   "docs/views.json"
-  ],
-  "mode": "exploit",
-  "follows_30d": 105.0,
-  "best_follow_beat": "energy_data_centers"
- },
- "revision_rounds": 3,
- "craft_cycle": {
-  "frames": [
-   3,
-   4,
-   9,
-   1
-  ],
-  "art_before": 7.0,
-  "art_after": 7.5,
-  "status": "done, repair kept (art 7.5 > 7.0)",
-  "before_backup": "out/2026-12-23/work/craft_before/",
-  "rescore_result": "out/2026-12-23/score_report_craft.json",
-  "rereview": "skipped: run_cost review-room AT CAP (12.5 percent), so no pixel critics on the touched frames; the scorer is the only look"
- },
- "phase_3_6": {
-  "site_signoff": "SITE SIGN-OFF: PASS, 358 pages, 18 checks",
-  "gaswatch_pagecheck": "GAS WATCH: PASS, read 2026-12-23, 141 days on record, chart present",
-  "gaswatch_live": "GAS WATCH: LIVE PASS, checked 2026-12-24T06:47:50Z, late post repaired by dispatching gaswatch.yml on main (run 51528961399) and waiting for Pages, re-audit PASS",
-  "cron_health": "CRON HEALTH: PASS, every scheduled workflow checked, no repairs needed",
-  "site_fixes": "SITE FIXES: ask payload lossless packing (empty fields and checked ship absent) to bring the ask box back under its 190,000 byte inline ceiling after the Cook Inlet LNG docket item; all browser suites pass on 8 devices"
- },
- "lanes_13": {
-  "roundup": "in_progress: 2026-12-24-weekly shipped to repo (PR #717 merged 69bfda6c), room open, social owed",
-  "agency": "none (PR #718)",
-  "velocity_owed": "exit 0 for Alaska 2026-12-23 (default now reads 12-24 after midnight AKST)",
-  "comments": "0 candidates, nothing sent",
-  "caption_audit": "0 fixed, 0 writer, ledger unchanged",
-  "coverage": "2026-12-17-weekly tiktok retried OK 7722815139384249614; film rows x (12-17) and youtube (12-23) missing, film lane",
-  "deck_social": "BLOCKED: story rule REPEAT on all 10 platforms vs the alaska-ai-weekly NOAA film (Dec 24); Reel released and kept, nothing sent (runs/2026-12-23/social_delivery.json)"
- },
- "deck_reel": {
-  "status": "released_passing",
-  "video": "out/2026-12-23/reel/video/film_final.mp4",
-  "sha256": "110abd08490b257f2a2de31f19398d1ebe6037d3de1a4f6efc0373bd1d58eb3e",
-  "square": "out/2026-12-23/reel/video/film_final_square.mp4",
-  "square_sha256": "b7339f0cf93ee76737459f1f08c7f3bea6f8e860b73b5f5017120ef066143a61",
-  "room": "cut passed 2026-12-24T10:49:08Z, total 87, no hard fails, review_round 2",
-  "music": "blue_feather (MacLeod credit drawn, music_log off)",
-  "voice": "Sulafat via gemini-3.1-flash-tts-preview",
-  "social": "BLOCKED on all 10 platforms: story_guard REPEAT vs alaska-ai-weekly NOAA film scheduled Dec 24 (same Alaska day); nothing claimed or sent",
-  "social_delivery": "runs/2026-12-23/social_delivery.json",
-  "story_guard": "out/2026-12-23/social/story_guard_deck_reel.json",
-  "deck_reel_py_pr": "#719 merged 8f39b0aa7 (CI green), with runs/2026-12-23/social_delivery.json"
- }
 }
