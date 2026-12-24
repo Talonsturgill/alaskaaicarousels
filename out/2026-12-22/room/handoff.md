@@ -102,3 +102,15 @@ its animatic, then the video-judge scores (`submit score`).
   bathed_in_the_light, music_log kept. `submit animatic` ACCEPTED (event "animatic measured").
 - Next (`status`): video-judge scores (`submit score`), brief `briefs/5-room-r1-video-judge.md`. round_cap 1.
 - Gemini: 16 of 18 spent, zero spent at this stage (all cached).
+
+## Plan score submitted (phase runner, 2026-12-24)
+- `submit score review/r1/score_plan.json`: total 65/85, hard A9 P4, review_round 1, `released_at_cap: true`
+  ("review reached ten percent of the run's spend"). Round `render`; `approved 2026-12-22` exits 0.
+- No plan touch from here: `submit plan` in round render resets to `animatic` and voids the release, so P4 is
+  fixed by removing the drift (s1a) and pickup (s2a) from the picture. A9: music re-cut through deck_reel.py
+  `--music-skip 133.01 --music-fade 0.12` (ending_offset; track end 164.7 s of 166.06), same track, log on.
+- Voice items (hook_test, links, one_fact, pace) and shot lengths are locked: no revoice (2 takes left, 1 of 2 used).
+- Next: producer `briefs/5-room-final-producer-render.md` (outputs `film/final/`), then video-judge
+  `briefs/5-room-final-video-judge-cut.md` (writes `review/final/cut_score.json`), then ONE `cut` call:
+  `director_room.py cut 2026-12-22 out/2026-12-22/room/film/final/film.mp4 --score out/2026-12-22/room/review/final/cut_score.json --stem out/2026-12-22/room/film/final/film.mp4.voice.flac --square out/2026-12-22/room/film/final/film_square.mp4`.
+  That call is review round 2 >= cap 1: it passes or releases the best cut; never run it without the score.

@@ -3,14 +3,31 @@
  "version": 1,
  "edition": "2026-12-22",
  "lane": "deck",
- "round": "room",
+ "round": "render",
  "attempt": 2,
  "debate_round": 0,
  "cut_round": 0,
  "suspicious": false,
  "plan_sha": "68c4c20a5df7d9389402c242d733474b276179622822b2bed3dfd7e17bd4bf91",
  "voice_sha": "92a2a5c1244a148e4cbbbc256cb55eeed4064030306dda79f3b98d7b05ace1b1",
- "plan_verdict": null,
+ "plan_verdict": {
+  "stage": "plan",
+  "total": 65,
+  "bar": 85,
+  "hard_fails": [
+   "A9",
+   "P4"
+  ],
+  "pass": false,
+  "plan_sha": "68c4c20a5df7d9389402c242d733474b276179622822b2bed3dfd7e17bd4bf91",
+  "voice_sha": "92a2a5c1244a148e4cbbbc256cb55eeed4064030306dda79f3b98d7b05ace1b1",
+  "judge": "video-judge",
+  "debate_round": 0,
+  "review_round": 1,
+  "at": "2026-12-24T18:41:23Z",
+  "released_at_cap": true,
+  "released_why": "review reached ten percent of the run's spend (owner, December 10th, 2026)"
+ },
  "final": {},
  "history": [
   {
@@ -148,9 +165,20 @@
    "at": "2026-12-24T18:34:34Z",
    "round": "room",
    "event": "animatic measured"
+  },
+  {
+   "at": "2026-12-24T18:41:23Z",
+   "round": "render",
+   "event": "plan released: review reached ten percent of the run's spend (owner, December 10th, 2026)",
+   "total": 65,
+   "hard": [
+    "A9",
+    "P4"
+   ],
+   "review_round": 1
   }
  ],
- "review_round": 0,
+ "review_round": 1,
  "cuts": [],
  "panel": "full",
  "voice_lines": 5,
@@ -160,5 +188,6 @@
  "panel_done": true,
  "director": "director",
  "debate_plan_sha": "33236e03dec5bc37d8a7652c84e26d5d24a0df08b99e04d5417fd5b952cf2a57",
- "revoices": 1
+ "revoices": 1,
+ "best_plan_total": 65
 }

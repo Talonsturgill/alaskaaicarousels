@@ -107,3 +107,9 @@
 - Commit 07aed0eb5 pushed to tsturg/amazing-newton-llqz0j. PR #722 READY, NOT merged (Phase 12, main session directs).
 - No social post in Phase 11 (delivery runs after merge and Gmail). deck-format: video on facebook, instagram, tiktok, youtube, linkedin, x, threads, bluesky, telegram; photos pin on pinterest. Reel unrendered, so every feed platform except Pinterest is waiting on the Reel or on a photo/PDF fallback, which the helper allows only with fallback no_voice/render_failed (neither is true) and format_mix caps.
 - NEXT: PHASE 12 (retro + upgrade, cost report, merge PR #722).
+- PHASE 12 DONE (run_cost 12 marked): machine_due exit 1 (last pass 2026-12-23, 144 queued), no upgrades. Retro runs/2026-12-22/automation_retro.md (+ out/ copy); MACHINE_QUEUE 6 new items, 4 repeats raised; ledger/captions.json backfilled 2026-12-17, 2026-12-22, 2026-12-23 from runs/<date>/copy.json. run_state upgrade done (out/ and runs/).
+- Cost: runs/2026-12-22/cost.json, $75.76 transcripts, review $13.27 = 18 percent (OVER the 10 percent cap); main loop's 227 calls unpriced ($0.00, model has no price row: owner summary names it).
+- Commits 534513e78 (retro), 2a3097b4e (cost) pushed; all 9 checks green; ledger_guard PASS; PR #722 SQUASH-MERGED as d6b7357e8 on main. Raw main URLs slide-01.webp and carousel.pdf return 200.
+- Checkpoint phase12 saved. Local branch is now behind main's squash commit: Phase 13 builds image URLs on main (runs/2026-12-22/slide-NN.webp).
+- NEXT: PHASE 13 (Gmail draft) step 1. Deck Reel still unrendered (feed platforms wait on it).
+- Reel room: plan released at the review cap (65 of 85, hard fails A9 and P4, released_at_cap true). Final render briefed in briefs/5-room-final-producer-render.md with A9 and P4 fixed in the film; cut is scored by briefs/5-room-final-video-judge-cut.md, then one runner runs director_room.py cut with --score. PR #722 merged as d6b7357e; Phase 13 draft in progress.
