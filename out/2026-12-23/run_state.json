@@ -35,7 +35,16 @@
    "claims_gate": "PASS 122/122 usable, 97 primary; 33 killed; 28 flagged needs_softening (wording must soften, not assert)",
    "stories_surviving": 16
   },
-  "docket": "pending",
+  "docket": {
+   "status": "done",
+   "artifacts": [
+    "ledger/docket.json",
+    "ledger/agency_ai.json",
+    "scripts/ask_answers.py",
+    "scripts/site_build.py"
+   ],
+   "note": "watch.json bills unchanged (HB259, SB250), 0 hearings, 29 candidates dropped (same session-34 bills plus 3 FR notices off topic), failed none. agency_watch failed none. Added ferc-cook-inlet-lng-import-terminal; updated FNSB 2026-42, Petersburg (adopted), RCA Chugach (comments closed, pending-decision); 8 rotten items re-verified unchanged. Ask payload was 1,460 bytes over the ceiling; lossless packing of empty fields bought 2,109 bytes, headroom now 649 bytes (under 5,000). 24 items deferred past budget, carry to tomorrow. Agency record law-outside-counsel-torts-rfi added; 226297 ruled not AI (co-pilot seat)."
+  },
   "gas_watch": "pending",
   "selection": "pending",
   "directors_room": "pending",
