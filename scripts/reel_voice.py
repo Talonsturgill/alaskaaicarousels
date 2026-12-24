@@ -422,10 +422,32 @@ def heard(wav: Path) -> str | None:
         return None
 
 
+_ONES = ("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen "
+         "fifteen sixteen seventeen eighteen nineteen").split()
+_TENS = "_ _ twenty thirty forty fifty sixty seventy eighty ninety".split()
+
+
+def _say(n: int) -> str:
+    """A number the way a narrator says it, without "and" (120 -> one hundred twenty). The script
+    spells numbers out so the voice reads them right, and whisper writes them back as digits, so
+    the transcript check compares both in words (run 2026-12-22: three correct takes of "sixty to
+    one hundred twenty meters" were refused at 67 percent and paid for again)."""
+    if n < 20:
+        return _ONES[n]
+    if n < 100:
+        return _TENS[n // 10] + ("" if n % 10 == 0 else " " + _ONES[n % 10])
+    if n < 1000:
+        return _ONES[n // 100] + " hundred" + ("" if n % 100 == 0 else " " + _say(n % 100))
+    if n < 1_000_000:
+        return _say(n // 1000) + " thousand" + ("" if n % 1000 == 0 else " " + _say(n % 1000))
+    return str(n)
+
+
 def _tokens(text: str) -> list[str]:
     t = text.lower().replace("%", " percent").replace("$", " ")
     t = re.sub(r"(?<=\d),(?=\d)", "", t)
     t = re.sub(r"(\d+)(st|nd|rd|th)\b", r"\1", t)
+    t = re.sub(r"\d+", lambda m: _say(int(m.group())) if len(m.group()) < 7 else m.group(), t)
     return re.findall(r"[a-z0-9']+", t)
 
 
@@ -669,12 +691,19 @@ def selftest() -> int:
                           "Chugach booked 18 percent of the room on June 30, 2031") == 1.0
                     and match("Six holes near Bethel.", "Sick soles near") < ASR_MIN,
                     "the transcript check reads numbers and dates fairly and catches a dropped read"))
+    results.append((match("Drones can fly sixty to one hundred twenty meters over the ice.",
+                          "Drones can fly 60 to 120 meters over the ice.") == 1.0,
+                    "a number the script spells out matches the digits whisper writes back"))
     # Paid takes are kept before their checks, tries are capped, and 403 stops at once. The network
     # is stubbed, so paid() never runs and keep() pushes nothing.
     import tempfile
     real_synth, real_key = globals()["synth_once"], os.environ.get("GEMINI_API_KEY")
     calls = []
     os.environ["GEMINI_API_KEY"] = "stub"
+    # The stubbed takes charge a throwaway budget, never the run's (run 2026-12-22: each selftest
+    # added four phantom takes to out/paid/voice_budget.json against the 60 a run cap).
+    real_budget_path, stub_budget = globals()["budget_path"], tempfile.TemporaryDirectory()
+    globals()["budget_path"] = lambda: Path(stub_budget.name) / "voice_budget.json"
     try:
         def short_take(prompt, model, voice):
             calls.append(model)
@@ -699,6 +728,8 @@ def selftest() -> int:
                 results.append((calls == [MODELS[0]], f"403 stops the voice with no retry ({len(calls)} call)"))
     finally:
         globals()["synth_once"] = real_synth
+        globals()["budget_path"] = real_budget_path
+        stub_budget.cleanup()
         if real_key is None:
             os.environ.pop("GEMINI_API_KEY", None)
         else:
