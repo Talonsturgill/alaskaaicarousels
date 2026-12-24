@@ -1,0 +1,61 @@
+{
+ "edition_id": "2026-12-24-weekly",
+ "cover": {
+  "headline": "What moved in Alaska AI this week"
+ },
+ "summary": "Alaska's Department of Law asked its outside lawyers about generative AI, CLEAR opened lanes in Anchorage, NOAA mapped the Gulf floor with AI and the governor barred AI art from his card contest.",
+ "items": [
+  {
+   "tag": "STATE LAW",
+   "short": "Law asks firms about gen AI",
+   "lead_key": "agency:law-outside-counsel-torts-rfi",
+   "headline": "The Department of Law asked outside law firms how they use generative AI.",
+   "body": "The firms that would defend the State in injury and job claims must say how AI touches privileged files. Responses are due January 12th.",
+   "source_name": "Alaska Online Public Notices",
+   "source_url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=226319",
+   "evidence": "Interested parties must submit a written response by January 12th, 2027, at 2:00 p.m. AKST."
+  },
+  {
+   "tag": "AIRPORT ID",
+   "short": "CLEAR lanes open at ANC",
+   "lead_key": "news:anc-clear",
+   "headline": "Anchorage's airport opened CLEAR lanes, the company's first in Alaska.",
+   "body": "Members now confirm who they are at a private company's lane in the South Terminal before TSA screening, and every passenger still goes through TSA.",
+   "source_name": "Alaska International Airport System",
+   "source_url": "https://dot.alaska.gov/anc/passengers-press-releases.shtml",
+   "evidence": "Dedicated CLEAR+ lanes at the South Terminal security checkpoint provide Members with an additional option for identity verification before proceeding to TSA screening. All passengers remain subject to applicable TSA screening requirements."
+  },
+  {
+   "tag": "OCEAN SCIENCE",
+   "short": "AI maps the Gulf seafloor",
+   "lead_key": "deck:2026-12-23",
+   "headline": "NOAA Fisheries showed an AI model that reads Gulf of Alaska seabed type from sonar.",
+   "body": "It runs about 12 percent error overall, but it gets about 94 percent of sand and mud right and only 78 percent of bedrock.",
+   "source_name": "NOAA Fisheries",
+   "source_url": "https://www.fisheries.noaa.gov/feature-story/using-deep-learning-determine-substrate-types-gulf-alaska",
+   "evidence": "The maps created by the model show the shape and type of the seafloor with about 12 percent error. They also match closely with other survey data from the same locations. The model worked well with both five- and two-frequency channel datasets. They captured the local dominant substrate with a precision of about 94 percent for sand and mud, and 78 percent for bedrock."
+  },
+  {
+   "tag": "GOVERNOR",
+   "short": "Holiday card contest bans AI art",
+   "lead_key": "news:gov-holiday-card",
+   "headline": "Governor Kreiss-Tomkins opened a holiday card art contest that bars AI art.",
+   "body": "The office said AI art won't count as a valid entry. Submissions close December 31st.",
+   "source_name": "Office of the Governor",
+   "source_url": "https://gov.alaska.gov/governor-kreiss-tomkins-announces-2027-holiday-card-competition/",
+   "evidence": "Submissions open December 22 at 9:00 AM and close at 11:59 PM on December 31. Mailed submissions must be post marked before the closing time and date."
+  }
+ ],
+ "watch": [
+  {
+   "date": "2027-01-12",
+   "what": "Law firm responses on generative AI are due",
+   "source_url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=226319"
+  },
+  {
+   "date": "2027-01-14",
+   "what": "Fairbanks holds a public hearing on its data center pause",
+   "source_url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13528,plainText=true)"
+  }
+ ]
+}
