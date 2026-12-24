@@ -20,7 +20,7 @@ def wt(line, word, occ=1):
 L = 0  # line index helpers
 AMB = lambda at, why="room tone holds the office under the voice": {"type": "ambience", "what": "room tone", "at_s": at, "why": why}
 def sfx(kind, what, at, why):
-    return {"type": "sfx", "kind": kind, "what": what, "at_s": at, "why": why}
+    return {"type": "sfx", "kind": kind, "what": what, "at_s": at, "why": why, "gain_db": -28}
 
 def ch(cid, words, verb, line, word, ent, obj, obs, why=None, occ=1):
     c = {"cast_id": cid, "acts_on_words": words, "verb": verb, "peak_s": wt(line, word, occ),
@@ -151,7 +151,7 @@ shot(4, "s5a", 25.59, 26.90, scene="firm", framing="medium close", angle="wide",
      camera={"angle": "wide", "move": "track", "motivated_by": "the walk", "easing": "standard"},
      carry="the walk carries onto the reply stack", transition="cut on the walk",
      sound=[AMB(25.59)], cap="THE FIRMS' MOVE")
-shot(4, "s5b", 26.90, 30.54, scene="desk", framing="insert", angle="insert",
+shot(4, "s5b", 26.90, 31.94, scene="desk", framing="insert", angle="insert",
      purpose="Pay off with the deadline landing beside the twenty page stack and hold it",
      sees="Back on the reply stack, a calendar card drops in beside it on January reading January 12th, 2027, then 2 P.M. Alaska time lights on two",
      adds="the year 2027 and AKST, and the deadline sits beside the same twenty pages",
@@ -161,7 +161,7 @@ shot(4, "s5b", 26.90, 30.54, scene="desk", framing="insert", angle="insert",
      camera={"angle": "insert", "move": "hold", "motivated_by": "the payoff holds still for the date", "easing": "standard"},
      carry="the stack returns to the opening frame", transition="cut",
      sound=[sfx("chime", "soft chime as the card lands", wt(4, "january"), "the payoff date lands with a chime")],
-     cap="WRITTEN RESPONSES DUE", hold="payoff hold on the deadline beside the stack, 3.6 s with no camera move")
+     cap="WRITTEN RESPONSES DUE", hold="payoff hold on the deadline beside the stack, held past the last word with no camera move")
 
 ACCENT = [("pages", 1), ("generative", 1), ("privilege", 1), ("not", 1), ("january", 1)]
 LINE_CLAIMS = [["V08", "V11"], ["V03"], ["V04"], ["V12"], ["V05", "V06"]]
@@ -210,7 +210,7 @@ plan = {"film_id": E, "edition": E, "fps": 30,
         "beats": beats,
         "music": old.get("music") or {"track_id": "tbd", "in_at_frame": 0, "ending": "The track's real ending lands on the last frame.", "edits_on_downbeats": False},
         "ending": {"last_line_id": "l5", "loops_to_frame_0": "the last frame settles on the same twenty page reply stack and desk as frame 0"},
-        "length_s": T["length_s"],
+        "length_s": round(T["length_s"] + 1.4, 2),
         "key_idea_metaphors": {"candidates": ["a twenty page stack of paper as the cap", "a question form with tools ticked down it", "a PRIVILEGED stamp on a client file"], "chosen": "the twenty page stack, opened and closed on"},
         "notes": "Weighed three pictures for the key idea, the stack, the form and the stamp. Illustration, no real likeness of any official or firm."}
 pp.write_text(json.dumps(plan, indent=1) + "\n")

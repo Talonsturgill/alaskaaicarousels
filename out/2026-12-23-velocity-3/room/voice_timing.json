@@ -1,0 +1,768 @@
+{
+ "kind": "voice_timing",
+ "version": 1,
+ "voice_sha256": "02c82bda4df1ea3a9658a76222ca4d44945ffca5e35447cabd9ad088ae98b98c",
+ "locked_utc": "2026-12-24T07:25:48Z",
+ "voice": "Sulafat",
+ "narration_sha256": "68949821f5575889055a09366f095cfbd8705b8b43f9fb20e0912474fb1662f3",
+ "pauses": [
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.7
+ ],
+ "takes_sha256": "7ffb8eb202ec4b0e012ca40951dce6e7f7d7fbd6e69bf751978b28d0ed6eee72",
+ "lead_s": 0.15,
+ "gap_s": 0.3,
+ "method": "syllable_estimate",
+ "lines": [
+  {
+   "index": 0,
+   "text": "Two hundred nineteen dollars a year. Anchorage travelers can pay CLEAR's listed price for its airport lane.",
+   "start_s": 0.15,
+   "end_s": 6.44,
+   "take": "/home/user/velocity-worktree/.tmp/reel-voice/611321fe33da72a54e63.wav",
+   "seconds": 6.29
+  },
+  {
+   "index": 1,
+   "text": "Now the airport says CLEAR is open here, the first one the company has in all of Alaska.",
+   "start_s": 6.74,
+   "end_s": 12.12,
+   "take": "/home/user/velocity-worktree/.tmp/reel-voice/fd2ed5ed949339ea6b53.wav",
+   "seconds": 5.38
+  },
+  {
+   "index": 2,
+   "text": "So members prove who they are in their own South Terminal lanes, then go on to TSA screening.",
+   "start_s": 12.42,
+   "end_s": 17.64,
+   "take": "/home/user/velocity-worktree/.tmp/reel-voice/9d5d3d3adc4138f75ad3.wav",
+   "seconds": 5.22
+  },
+  {
+   "index": 3,
+   "text": "But CLEAR says that check is done with what it calls its face first technology.",
+   "start_s": 17.94,
+   "end_s": 22.76,
+   "take": "/home/user/velocity-worktree/.tmp/reel-voice/35cab0db60f59427ec34.wav",
+   "seconds": 4.82
+  },
+  {
+   "index": 4,
+   "text": "Still, CLEAR says military members and government workers pay less. Their price is one hundred twenty five dollars a year.",
+   "start_s": 23.46,
+   "end_s": 30.63,
+   "take": "/home/user/velocity-worktree/.tmp/reel-voice/8a6a4c123835ed56c238.wav",
+   "seconds": 7.17
+  }
+ ],
+ "words": [
+  {
+   "w": "Two",
+   "norm": "two",
+   "start_s": 0.15,
+   "end_s": 0.376,
+   "line": 0,
+   "i": 0
+  },
+  {
+   "w": "hundred",
+   "norm": "hundred",
+   "start_s": 0.376,
+   "end_s": 0.829,
+   "line": 0,
+   "i": 1
+  },
+  {
+   "w": "nineteen",
+   "norm": "nineteen",
+   "start_s": 0.829,
+   "end_s": 1.508,
+   "line": 0,
+   "i": 2
+  },
+  {
+   "w": "dollars",
+   "norm": "dollars",
+   "start_s": 1.508,
+   "end_s": 1.96,
+   "line": 0,
+   "i": 3
+  },
+  {
+   "w": "a",
+   "norm": "a",
+   "start_s": 1.96,
+   "end_s": 2.186,
+   "line": 0,
+   "i": 4
+  },
+  {
+   "w": "year",
+   "norm": "year",
+   "start_s": 2.186,
+   "end_s": 2.413,
+   "line": 0,
+   "i": 5
+  },
+  {
+   "w": "Anchorage",
+   "norm": "anchorage",
+   "start_s": 2.594,
+   "end_s": 3.272,
+   "line": 0,
+   "i": 6
+  },
+  {
+   "w": "travelers",
+   "norm": "travelers",
+   "start_s": 3.272,
+   "end_s": 3.951,
+   "line": 0,
+   "i": 7
+  },
+  {
+   "w": "can",
+   "norm": "can",
+   "start_s": 3.951,
+   "end_s": 4.177,
+   "line": 0,
+   "i": 8
+  },
+  {
+   "w": "pay",
+   "norm": "pay",
+   "start_s": 4.177,
+   "end_s": 4.404,
+   "line": 0,
+   "i": 9
+  },
+  {
+   "w": "CLEAR's",
+   "norm": "clears",
+   "start_s": 4.404,
+   "end_s": 4.63,
+   "line": 0,
+   "i": 10
+  },
+  {
+   "w": "listed",
+   "norm": "listed",
+   "start_s": 4.63,
+   "end_s": 5.082,
+   "line": 0,
+   "i": 11
+  },
+  {
+   "w": "price",
+   "norm": "price",
+   "start_s": 5.082,
+   "end_s": 5.309,
+   "line": 0,
+   "i": 12
+  },
+  {
+   "w": "for",
+   "norm": "for",
+   "start_s": 5.309,
+   "end_s": 5.535,
+   "line": 0,
+   "i": 13
+  },
+  {
+   "w": "its",
+   "norm": "its",
+   "start_s": 5.535,
+   "end_s": 5.761,
+   "line": 0,
+   "i": 14
+  },
+  {
+   "w": "airport",
+   "norm": "airport",
+   "start_s": 5.761,
+   "end_s": 6.214,
+   "line": 0,
+   "i": 15
+  },
+  {
+   "w": "lane",
+   "norm": "lane",
+   "start_s": 6.214,
+   "end_s": 6.44,
+   "line": 0,
+   "i": 16
+  },
+  {
+   "w": "Now",
+   "norm": "now",
+   "start_s": 6.74,
+   "end_s": 6.96,
+   "line": 1,
+   "i": 17
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 6.96,
+   "end_s": 7.179,
+   "line": 1,
+   "i": 18
+  },
+  {
+   "w": "airport",
+   "norm": "airport",
+   "start_s": 7.179,
+   "end_s": 7.618,
+   "line": 1,
+   "i": 19
+  },
+  {
+   "w": "says",
+   "norm": "says",
+   "start_s": 7.618,
+   "end_s": 7.838,
+   "line": 1,
+   "i": 20
+  },
+  {
+   "w": "CLEAR",
+   "norm": "clear",
+   "start_s": 7.838,
+   "end_s": 8.058,
+   "line": 1,
+   "i": 21
+  },
+  {
+   "w": "is",
+   "norm": "is",
+   "start_s": 8.058,
+   "end_s": 8.277,
+   "line": 1,
+   "i": 22
+  },
+  {
+   "w": "open",
+   "norm": "open",
+   "start_s": 8.277,
+   "end_s": 8.716,
+   "line": 1,
+   "i": 23
+  },
+  {
+   "w": "here",
+   "norm": "here",
+   "start_s": 8.716,
+   "end_s": 8.936,
+   "line": 1,
+   "i": 24
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 9.046,
+   "end_s": 9.265,
+   "line": 1,
+   "i": 25
+  },
+  {
+   "w": "first",
+   "norm": "first",
+   "start_s": 9.265,
+   "end_s": 9.485,
+   "line": 1,
+   "i": 26
+  },
+  {
+   "w": "one",
+   "norm": "one",
+   "start_s": 9.485,
+   "end_s": 9.704,
+   "line": 1,
+   "i": 27
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 9.704,
+   "end_s": 9.924,
+   "line": 1,
+   "i": 28
+  },
+  {
+   "w": "company",
+   "norm": "company",
+   "start_s": 9.924,
+   "end_s": 10.583,
+   "line": 1,
+   "i": 29
+  },
+  {
+   "w": "has",
+   "norm": "has",
+   "start_s": 10.583,
+   "end_s": 10.802,
+   "line": 1,
+   "i": 30
+  },
+  {
+   "w": "in",
+   "norm": "in",
+   "start_s": 10.802,
+   "end_s": 11.022,
+   "line": 1,
+   "i": 31
+  },
+  {
+   "w": "all",
+   "norm": "all",
+   "start_s": 11.022,
+   "end_s": 11.242,
+   "line": 1,
+   "i": 32
+  },
+  {
+   "w": "of",
+   "norm": "of",
+   "start_s": 11.242,
+   "end_s": 11.461,
+   "line": 1,
+   "i": 33
+  },
+  {
+   "w": "Alaska",
+   "norm": "alaska",
+   "start_s": 11.461,
+   "end_s": 12.12,
+   "line": 1,
+   "i": 34
+  },
+  {
+   "w": "So",
+   "norm": "so",
+   "start_s": 12.42,
+   "end_s": 12.642,
+   "line": 2,
+   "i": 35
+  },
+  {
+   "w": "members",
+   "norm": "members",
+   "start_s": 12.642,
+   "end_s": 13.086,
+   "line": 2,
+   "i": 36
+  },
+  {
+   "w": "prove",
+   "norm": "prove",
+   "start_s": 13.086,
+   "end_s": 13.309,
+   "line": 2,
+   "i": 37
+  },
+  {
+   "w": "who",
+   "norm": "who",
+   "start_s": 13.309,
+   "end_s": 13.531,
+   "line": 2,
+   "i": 38
+  },
+  {
+   "w": "they",
+   "norm": "they",
+   "start_s": 13.531,
+   "end_s": 13.753,
+   "line": 2,
+   "i": 39
+  },
+  {
+   "w": "are",
+   "norm": "are",
+   "start_s": 13.753,
+   "end_s": 13.975,
+   "line": 2,
+   "i": 40
+  },
+  {
+   "w": "in",
+   "norm": "in",
+   "start_s": 13.975,
+   "end_s": 14.197,
+   "line": 2,
+   "i": 41
+  },
+  {
+   "w": "their",
+   "norm": "their",
+   "start_s": 14.197,
+   "end_s": 14.419,
+   "line": 2,
+   "i": 42
+  },
+  {
+   "w": "own",
+   "norm": "own",
+   "start_s": 14.419,
+   "end_s": 14.641,
+   "line": 2,
+   "i": 43
+  },
+  {
+   "w": "South",
+   "norm": "south",
+   "start_s": 14.641,
+   "end_s": 14.863,
+   "line": 2,
+   "i": 44
+  },
+  {
+   "w": "Terminal",
+   "norm": "terminal",
+   "start_s": 14.863,
+   "end_s": 15.53,
+   "line": 2,
+   "i": 45
+  },
+  {
+   "w": "lanes",
+   "norm": "lanes",
+   "start_s": 15.53,
+   "end_s": 15.974,
+   "line": 2,
+   "i": 46
+  },
+  {
+   "w": "then",
+   "norm": "then",
+   "start_s": 16.085,
+   "end_s": 16.307,
+   "line": 2,
+   "i": 47
+  },
+  {
+   "w": "go",
+   "norm": "go",
+   "start_s": 16.307,
+   "end_s": 16.529,
+   "line": 2,
+   "i": 48
+  },
+  {
+   "w": "on",
+   "norm": "on",
+   "start_s": 16.529,
+   "end_s": 16.751,
+   "line": 2,
+   "i": 49
+  },
+  {
+   "w": "to",
+   "norm": "to",
+   "start_s": 16.751,
+   "end_s": 16.974,
+   "line": 2,
+   "i": 50
+  },
+  {
+   "w": "TSA",
+   "norm": "tsa",
+   "start_s": 16.974,
+   "end_s": 17.196,
+   "line": 2,
+   "i": 51
+  },
+  {
+   "w": "screening",
+   "norm": "screening",
+   "start_s": 17.196,
+   "end_s": 17.64,
+   "line": 2,
+   "i": 52
+  },
+  {
+   "w": "But",
+   "norm": "but",
+   "start_s": 17.94,
+   "end_s": 18.208,
+   "line": 3,
+   "i": 53
+  },
+  {
+   "w": "CLEAR",
+   "norm": "clear",
+   "start_s": 18.208,
+   "end_s": 18.476,
+   "line": 3,
+   "i": 54
+  },
+  {
+   "w": "says",
+   "norm": "says",
+   "start_s": 18.476,
+   "end_s": 18.743,
+   "line": 3,
+   "i": 55
+  },
+  {
+   "w": "that",
+   "norm": "that",
+   "start_s": 18.743,
+   "end_s": 19.011,
+   "line": 3,
+   "i": 56
+  },
+  {
+   "w": "check",
+   "norm": "check",
+   "start_s": 19.011,
+   "end_s": 19.279,
+   "line": 3,
+   "i": 57
+  },
+  {
+   "w": "is",
+   "norm": "is",
+   "start_s": 19.279,
+   "end_s": 19.547,
+   "line": 3,
+   "i": 58
+  },
+  {
+   "w": "done",
+   "norm": "done",
+   "start_s": 19.547,
+   "end_s": 19.814,
+   "line": 3,
+   "i": 59
+  },
+  {
+   "w": "with",
+   "norm": "with",
+   "start_s": 19.814,
+   "end_s": 20.082,
+   "line": 3,
+   "i": 60
+  },
+  {
+   "w": "what",
+   "norm": "what",
+   "start_s": 20.082,
+   "end_s": 20.35,
+   "line": 3,
+   "i": 61
+  },
+  {
+   "w": "it",
+   "norm": "it",
+   "start_s": 20.35,
+   "end_s": 20.618,
+   "line": 3,
+   "i": 62
+  },
+  {
+   "w": "calls",
+   "norm": "calls",
+   "start_s": 20.618,
+   "end_s": 20.886,
+   "line": 3,
+   "i": 63
+  },
+  {
+   "w": "its",
+   "norm": "its",
+   "start_s": 20.886,
+   "end_s": 21.153,
+   "line": 3,
+   "i": 64
+  },
+  {
+   "w": "face",
+   "norm": "face",
+   "start_s": 21.153,
+   "end_s": 21.421,
+   "line": 3,
+   "i": 65
+  },
+  {
+   "w": "first",
+   "norm": "first",
+   "start_s": 21.421,
+   "end_s": 21.689,
+   "line": 3,
+   "i": 66
+  },
+  {
+   "w": "technology",
+   "norm": "technology",
+   "start_s": 21.689,
+   "end_s": 22.76,
+   "line": 3,
+   "i": 67
+  },
+  {
+   "w": "Still",
+   "norm": "still",
+   "start_s": 23.46,
+   "end_s": 23.689,
+   "line": 4,
+   "i": 68
+  },
+  {
+   "w": "CLEAR",
+   "norm": "clear",
+   "start_s": 23.804,
+   "end_s": 24.033,
+   "line": 4,
+   "i": 69
+  },
+  {
+   "w": "says",
+   "norm": "says",
+   "start_s": 24.033,
+   "end_s": 24.262,
+   "line": 4,
+   "i": 70
+  },
+  {
+   "w": "military",
+   "norm": "military",
+   "start_s": 24.262,
+   "end_s": 25.178,
+   "line": 4,
+   "i": 71
+  },
+  {
+   "w": "members",
+   "norm": "members",
+   "start_s": 25.178,
+   "end_s": 25.636,
+   "line": 4,
+   "i": 72
+  },
+  {
+   "w": "and",
+   "norm": "and",
+   "start_s": 25.636,
+   "end_s": 25.865,
+   "line": 4,
+   "i": 73
+  },
+  {
+   "w": "government",
+   "norm": "government",
+   "start_s": 25.865,
+   "end_s": 26.552,
+   "line": 4,
+   "i": 74
+  },
+  {
+   "w": "workers",
+   "norm": "workers",
+   "start_s": 26.552,
+   "end_s": 27.011,
+   "line": 4,
+   "i": 75
+  },
+  {
+   "w": "pay",
+   "norm": "pay",
+   "start_s": 27.011,
+   "end_s": 27.24,
+   "line": 4,
+   "i": 76
+  },
+  {
+   "w": "less",
+   "norm": "less",
+   "start_s": 27.24,
+   "end_s": 27.469,
+   "line": 4,
+   "i": 77
+  },
+  {
+   "w": "Their",
+   "norm": "their",
+   "start_s": 27.652,
+   "end_s": 27.881,
+   "line": 4,
+   "i": 78
+  },
+  {
+   "w": "price",
+   "norm": "price",
+   "start_s": 27.881,
+   "end_s": 28.11,
+   "line": 4,
+   "i": 79
+  },
+  {
+   "w": "is",
+   "norm": "is",
+   "start_s": 28.11,
+   "end_s": 28.339,
+   "line": 4,
+   "i": 80
+  },
+  {
+   "w": "one",
+   "norm": "one",
+   "start_s": 28.339,
+   "end_s": 28.568,
+   "line": 4,
+   "i": 81
+  },
+  {
+   "w": "hundred",
+   "norm": "hundred",
+   "start_s": 28.568,
+   "end_s": 29.026,
+   "line": 4,
+   "i": 82
+  },
+  {
+   "w": "twenty",
+   "norm": "twenty",
+   "start_s": 29.026,
+   "end_s": 29.485,
+   "line": 4,
+   "i": 83
+  },
+  {
+   "w": "five",
+   "norm": "five",
+   "start_s": 29.485,
+   "end_s": 29.714,
+   "line": 4,
+   "i": 84
+  },
+  {
+   "w": "dollars",
+   "norm": "dollars",
+   "start_s": 29.714,
+   "end_s": 30.172,
+   "line": 4,
+   "i": 85
+  },
+  {
+   "w": "a",
+   "norm": "a",
+   "start_s": 30.172,
+   "end_s": 30.401,
+   "line": 4,
+   "i": 86
+  },
+  {
+   "w": "year",
+   "norm": "year",
+   "start_s": 30.401,
+   "end_s": 30.63,
+   "line": 4,
+   "i": 87
+  }
+ ],
+ "length_s": 30.63
+}

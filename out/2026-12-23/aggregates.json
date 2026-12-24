@@ -1,0 +1,9 @@
+{
+  "P_lon": -151.95,
+  "P_lat": 57.551,
+  "P_depth_m": -83,
+  "P_dist_from_target_km": 0.11,
+  "P_nearest_land_km": 13.27,
+  "dem": "ak-kodiak-dem",
+  "rule": "cell nearest 57.55N 151.95W, depth -80 to -180 m, no land within 5 km"
+}

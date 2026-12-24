@@ -1,0 +1,439 @@
+{
+ "scenes": {
+  "card": {
+   "set": "office",
+   "set_args": {},
+   "actors": [],
+   "props": [
+    {
+     "id": "beat",
+     "type": "chip",
+     "x": -3000,
+     "y": -3000,
+     "args": {
+      "text": " ",
+      "fill": "#000"
+     }
+    }
+   ],
+   "events": [
+    {
+     "prop": "beat",
+     "act": "show",
+     "at": {
+      "line": "l1",
+      "word": "nineteen"
+     }
+    },
+    {
+     "prop": "beat",
+     "act": "show",
+     "at": {
+      "line": "l5",
+      "word": "less"
+     }
+    },
+    {
+     "prop": "beat",
+     "act": "show",
+     "at": {
+      "line": "l5",
+      "word": "five"
+     }
+    }
+   ]
+  },
+  "lane": {
+   "set": "office",
+   "set_args": {},
+   "actors": [
+    {
+     "id": "r",
+     "cast": "reader",
+     "x": 250,
+     "facing": 1,
+     "emotion": "neutral"
+    }
+   ],
+   "props": [
+    {
+     "id": "podpt",
+     "type": "chip",
+     "x": 760,
+     "y": 880,
+     "args": {
+      "text": " ",
+      "fill": "#000"
+     }
+    }
+   ],
+   "events": [
+    {
+     "actor": "r",
+     "gesture": "walk",
+     "at": {
+      "line": "l1",
+      "word": "travelers"
+     },
+     "to_x": 540
+    },
+    {
+     "actor": "r",
+     "gesture": "reach",
+     "at": {
+      "line": "l3",
+      "word": "prove"
+     },
+     "target": "prop:podpt.center"
+    },
+    {
+     "actor": "r",
+     "gesture": "look",
+     "at": {
+      "line": "l4",
+      "word": "check"
+     },
+     "target": "prop:podpt.center"
+    }
+   ]
+  },
+  "price": {
+   "set": "office",
+   "set_args": {},
+   "actors": [],
+   "props": [
+    {
+     "id": "sheet",
+     "type": "notice",
+     "x": 540,
+     "y": 700,
+     "args": {
+      "ref": "CLEAR+ MEMBERSHIP",
+      "title": "LISTED PRICE",
+      "subtitle": "From CLEAR's own website",
+      "rows": [
+       "CLEAR+ membership",
+       "$219 annually",
+       "Over 150 lanes, 65 airports"
+      ]
+     }
+    }
+   ],
+   "events": [
+    {
+     "prop": "sheet",
+     "act": "cascade",
+     "at": {
+      "line": "l1",
+      "word": "pay"
+     }
+    },
+    {
+     "prop": "sheet",
+     "act": "highlight",
+     "at": {
+      "line": "l1",
+      "word": "listed"
+     },
+     "args": {
+      "row": 2
+     }
+    }
+   ]
+  },
+  "notice": {
+   "set": "office",
+   "set_args": {},
+   "actors": [
+    {
+     "id": "o",
+     "cast": "official",
+     "x": 300,
+     "facing": 1,
+     "emotion": "neutral"
+    }
+   ],
+   "props": [
+    {
+     "id": "launch",
+     "type": "notice",
+     "x": 740,
+     "y": 700,
+     "args": {
+      "ref": "ALASKA INTERNATIONAL AIRPORT SYSTEM",
+      "title": "LAUNCH OF CLEAR",
+      "subtitle": "Ted Stevens Anchorage International Airport",
+      "rows": [
+       "The company's first in Alaska",
+       "South Terminal checkpoint",
+       "Dedicated CLEAR+ lanes"
+      ]
+     }
+    }
+   ],
+   "events": [
+    {
+     "prop": "launch",
+     "act": "cascade",
+     "at": {
+      "line": "l2",
+      "word": "airport"
+     }
+    },
+    {
+     "actor": "o",
+     "gesture": "present",
+     "at": {
+      "line": "l2",
+      "word": "open"
+     },
+     "target": "prop:launch.center"
+    }
+   ]
+  },
+  "map": {
+   "set": "office",
+   "set_args": {},
+   "actors": [],
+   "props": [
+    {
+     "id": "ak",
+     "type": "map",
+     "x": 90,
+     "y": 520,
+     "args": {
+      "w": 900
+     }
+    }
+   ],
+   "events": [
+    {
+     "prop": "ak",
+     "act": "draw",
+     "at": {
+      "line": "l2",
+      "word": "first"
+     }
+    },
+    {
+     "prop": "ak",
+     "act": "pin",
+     "at": {
+      "line": "l2",
+      "word": "Alaska"
+     },
+     "args": {
+      "place": "Anchorage",
+      "label": "ANCHORAGE"
+     }
+    }
+   ]
+  },
+  "route": {
+   "set": "office",
+   "set_args": {},
+   "actors": [],
+   "props": [
+    {
+     "id": "route",
+     "type": "notice",
+     "x": 540,
+     "y": 700,
+     "args": {
+      "ref": "SOUTH TERMINAL CHECKPOINT",
+      "title": "A MEMBER'S ROUTE",
+      "subtitle": "Illustration",
+      "rows": [
+       "1. CLEAR+ lane, identity",
+       "2. TSA screening",
+       "Every passenger screened"
+      ]
+     }
+    }
+   ],
+   "events": [
+    {
+     "prop": "route",
+     "act": "mark",
+     "at": {
+      "line": "l3",
+      "word": "lanes"
+     },
+     "args": {
+      "row": 1
+     }
+    },
+    {
+     "prop": "route",
+     "act": "highlight",
+     "at": {
+      "line": "l3",
+      "word": "TSA"
+     },
+     "args": {
+      "row": 2
+     }
+    }
+   ]
+  },
+  "face": {
+   "set": "office",
+   "set_args": {},
+   "actors": [],
+   "props": [
+    {
+     "id": "fbeat",
+     "type": "chip",
+     "x": -3000,
+     "y": -3000,
+     "args": {
+      "text": " ",
+      "fill": "#000"
+     }
+    }
+   ],
+   "events": [
+    {
+     "prop": "fbeat",
+     "act": "show",
+     "at": {
+      "line": "l4",
+      "word": "face"
+     }
+    }
+   ]
+  },
+  "rate": {
+   "set": "office",
+   "set_args": {},
+   "actors": [
+    {
+     "id": "r",
+     "cast": "reader",
+     "x": 300,
+     "facing": 1,
+     "emotion": "neutral"
+    }
+   ],
+   "props": [
+    {
+     "id": "rate",
+     "type": "notice",
+     "x": 740,
+     "y": 700,
+     "args": {
+      "ref": "CLEAR+ DISCOUNTED RATE",
+      "title": "WHO PAYS LESS",
+      "subtitle": "CLEAR's own terms",
+      "rows": [
+       "Military service members",
+       "Government employees",
+       "$125 a year"
+      ]
+     }
+    }
+   ],
+   "events": [
+    {
+     "actor": "r",
+     "gesture": "point",
+     "at": {
+      "line": "l5",
+      "word": "military"
+     },
+     "target": "prop:rate.row1"
+    },
+    {
+     "prop": "rate",
+     "act": "highlight",
+     "at": {
+      "line": "l5",
+      "word": "members"
+     },
+     "args": {
+      "row": 1
+     }
+    },
+    {
+     "prop": "rate",
+     "act": "mark",
+     "at": {
+      "line": "l5",
+      "word": "government"
+     },
+     "args": {
+      "row": 2
+     }
+    }
+   ]
+  }
+ },
+ "shots": {
+  "s1a": {
+   "scene": "card",
+   "component": "V3Card"
+  },
+  "s1b": {
+   "scene": "lane",
+   "subject": "actor:r.chest",
+   "component": "V3Pod"
+  },
+  "s1c": {
+   "scene": "price",
+   "subject": "prop:sheet.center",
+   "camera": [
+    {
+     "dy": 170
+    }
+   ]
+  },
+  "s2a": {
+   "scene": "notice",
+   "subject": "actor:o.chest"
+  },
+  "s2b": {
+   "scene": "map",
+   "subject": "prop:ak.center",
+   "angle": "front"
+  },
+  "s3a": {
+   "scene": "lane",
+   "subject": "actor:r.chest",
+   "component": "V3Pod"
+  },
+  "s3b": {
+   "scene": "route",
+   "subject": "prop:route.center",
+   "camera": [
+    {
+     "dy": 170
+    }
+   ]
+  },
+  "s4a": {
+   "scene": "lane",
+   "subject": "actor:r.chest",
+   "component": "V3Pod"
+  },
+  "s4b": {
+   "scene": "face",
+   "component": "V3Face"
+  },
+  "s5a": {
+   "scene": "rate",
+   "subject": "actor:r.chest"
+  },
+  "s5b": {
+   "scene": "card",
+   "component": "V3Card"
+  }
+ },
+ "captions": true,
+ "tag": "ILLUSTRATION",
+ "grade": {
+  "warmth": 0.04,
+  "vignette": 0.45,
+  "grain": 0.05,
+  "bloom": 0.35
+ }
+}

@@ -1,0 +1,43 @@
+{
+  "slides": [
+    {
+      "file": "slide-01.html",
+      "fails": [],
+      "warns": [
+        "top-loaded composition: the bottom third carries 61% of this slide's own average craft density (top 19% / mid 21% / bottom 10% of cells carrying craft) -- the dead lower zone. Extend the anchor, run the annotation furniture down, or move the mass; do not answer it with a bigger quiet zone",
+        "tiny-text: 'UNDER 30 M' (font-size 22px < 24px mobile floor (mark data-decorative if intentional))",
+        "tiny-text: 'GULF OF ALASKA' (font-size 18px < 24px mobile floor (mark data-decorative if intentional))",
+        "tiny-text: 'KODIAK ISLAND' (font-size 18px < 24px mobile floor (mark data-decorative if intentional))",
+        "tiny-text: 'KENAI PENINSULA' (font-size 18px < 24px mobile floor (mark data-decorative if intentional))",
+        "tiny-text: '100 KM' (font-size 18px < 24px mobile floor (mark data-decorative if intentional))",
+        "tiny-text: '01 / 09' (font-size 20px < 24px mobile floor (mark data-decorative if intentional))",
+        "ragged display line: line 1 of 3 in 'About 12 percent error.' ends 'About' -- an article, conjunction or preposition left hanging at the line end. It reads at 121.5px, so the break is the first thing a feed sees. Author the break with <br> before 'percent' (AK.fitText honours an authored <br> and soft-wraps everything else), or shorten the line"
+      ],
+      "motifs": [
+        "'the gold ring at P, the 30 m cell': canvas 116.2 dE, page 116.4 dE, 100% of its rect is clear of opaque DOM",
+        "'the F2 footprint neatline, the next frame': canvas 103.3 dE, page 110.7 dE, 98% of its rect is clear of opaque DOM (div.lab stands on the rest)"
+      ],
+      "leaders": [
+        "leader 'point P, the 30 m cell' lands 11.3px from its target",
+        "leader 'point P, the 30 m cell' meets its label 6.3px away",
+        "leader 'point P, the 30 m cell' is drawn 206 px at 45 degrees, inside the pointer band"
+      ],
+      "fits": [
+        "hl 'About 12percenterror.' fits 3/3 lines at 121.5px"
+      ],
+      "asserts": [
+        "'scale bar, 100 km at P' holds: 98.1818 vs 97.8057 px (within 4)",
+        "'P near its planned spot (363, 470)' holds: 363 vs 367.719 px (within 12)"
+      ]
+    }
+  ],
+  "fails": 0,
+  "warns": 8,
+  "verdict": "WARN",
+  "reuse": {
+    "limit": 3,
+    "recorded": 1,
+    "helpers": [],
+    "functions": []
+  }
+}
