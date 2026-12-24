@@ -3,13 +3,13 @@
  "version": 1,
  "edition": "2026-12-23",
  "lane": "deck",
- "round": "room",
- "attempt": 2,
+ "round": "plan",
+ "attempt": 3,
  "debate_round": 0,
  "cut_round": 0,
  "suspicious": false,
- "plan_sha": "b02a25741b048773d9fb9bdf05f2294e1cd68a4ca9ab83a15053527323d2944a",
- "voice_sha": "72e21304382cc3d78ca52d27e3a3f41d935a5cf97ede48b40db5980ad3a9c09f",
+ "plan_sha": null,
+ "voice_sha": "dd09cef5b51fc744b84b648abd1f3a1dccdbaa8e70206726a18f54b0d4bf5287",
  "plan_verdict": null,
  "final": {},
  "history": [
@@ -115,15 +115,40 @@
    "event": "debated",
    "accepted": true,
    "notes": 42
+  },
+  {
+   "at": "2026-12-24T09:22:22Z",
+   "round": "room",
+   "event": "archived",
+   "why": "revoice: fact flags f1 f2 f3 (spoken lines 4, 5 and 6)",
+   "to": "attempts/2"
+  },
+  {
+   "at": "2026-12-24T09:22:22Z",
+   "round": "voice",
+   "event": "revoiced",
+   "to": "voice",
+   "why": "fact flags f1 f2 f3 (spoken lines 4, 5 and 6)",
+   "revoices": 2
+  },
+  {
+   "at": "2026-12-24T09:23:23Z",
+   "round": "plan",
+   "event": "voice locked",
+   "voice_sha": "dd09cef5b51fc744b84b648abd1f3a1dccdbaa8e70206726a18f54b0d4bf5287",
+   "seconds": 37.46,
+   "notes": [
+    "locked over budget: A11: the takes read at 153 words a minute; the voice locks only at 160 to 185. Voice the lines again (reel_voice asks for about 170), never time-stretch"
+   ]
   }
  ],
  "review_round": 0,
  "cuts": [],
  "panel": "full",
  "voice_lines": 6,
- "revoices": 1,
- "needs_replan": true,
- "animatic_plan_sha": "b02a25741b048773d9fb9bdf05f2294e1cd68a4ca9ab83a15053527323d2944a",
+ "revoices": 2,
+ "needs_replan": false,
+ "animatic_plan_sha": null,
  "notes_plan_sha": "b02a25741b048773d9fb9bdf05f2294e1cd68a4ca9ab83a15053527323d2944a",
  "panel_done": true,
  "director": "director",

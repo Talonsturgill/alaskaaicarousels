@@ -1,0 +1,98 @@
+{
+ "agent": "critic-craft",
+ "strict": false,
+ "premortem": "It played as a slideshow with a voice on it because, from 9.5s to 36.5s, it is one top-down picture of the same sand and bedrock boundary with the gold cell parked near screen centre, and almost the only things that change are overlays: a teal tint, rust blobs, outlined tiles and labels. Twelve of fifteen shots share the overhead angle. The two oblique moves the plan relies on (s1-c's tilt into relief, s3-b's low oblique) aren't in the frames, so the film never changes its point of view. The 'But' turn at 17s is the same frame recoloured, and the haze already sits on the rock at 18.2s, so the hook's answer arrives nine seconds early. The answer shot at 27.9s then repeats that frame almost exactly, and the payoff hold dissolves back into the opening map instead of holding. The deckhand, the film's only actor, strikes the same straight-arm point in both of his shots, and the obstacle the plan gives him is never on his screen. A muted viewer sees a map of the Gulf, a man pointing, then a long sequence of one illustrated seabed that keeps changing colour.",
+ "notes": [
+  {
+   "id": "c1",
+   "rubric": "D12",
+   "where": "s1-a to s1-c, 0.0s to 6.04s",
+   "evidence": "f0020.png (0.667s), f0080.png (2.667s) and f0165.png (5.5s) are all plan-view overhead looks at the real Kodiak shelf. In f0165 the lattice is still a flat strip in plan view, with no oblique tilt and no drape over the shelf break or trench wall, though s1-c's plan says 'tilts from plan view to a low oblique' and 'drapes down over the shelf break and trench wall in relief'",
+   "note": "three shots in a row share one angle, and s1-c's claimed addition (relief) isn't on screen, so in that shot the only new thing is the GULF OF ALASKA label inking in (detector item 10)"
+  },
+  {
+   "id": "c2",
+   "rubric": "D12",
+   "where": "s2-c to s4-c, 9.53s to 22.83s",
+   "evidence": "f0330.png (11.0s), f0410.png (13.667s), f0480.png (16.0s), f0545.png (18.167s) and f0650.png (21.667s) are all straight-overhead frames. In f0330, f0410, f0480 and f0545 the gold cell sits at about x 480 to 620, y 590 to 750 on the same boundary. s3-b's plan says 'low oblique over the bank', but f0480 is plan view",
+   "note": "five consecutive shots, about thirteen seconds, are one top-down picture of one boundary with the overlay changed. The cuts are cuts between versions of the same slide"
+  },
+  {
+   "id": "c3",
+   "rubric": "P8",
+   "where": "s3-b to s4-a cut, 16.97s, the 'But' turn",
+   "evidence": "f0480.png (16.0s) and f0545.png (18.167s) share framing, angle and gold-cell position (about 540, 690). What differs is a teal grade replaced by rust blobs and a slightly closer scale. s3-b's planned 'crane down to oblique' and s4-a's 'peel back like a lifted sheet' are not distinguishable from a colour change in these two frames",
+   "note": "the film's turn has no structural change behind it (no new angle, subject or scale), so the pair reads as one slide re-tinted and not as a reversal"
+  },
+  {
+   "id": "c4",
+   "rubric": "P5",
+   "where": "s4-a, 17.9s to 19.5s, against s5-c, 27.33s to 28.53s",
+   "evidence": "In f0545.png (18.167s, under 'hides the error') the rust haze already lies in blobs across the bedrock half (x about 560 to 1080, y 450 to 1100), with only a faint wash on the sand. f0845.png (28.167s, under 'on the rock') shows the same composition with the blobs in nearly the same places. The plan sets hook_answered_at_s at 27.918 and has s4-a showing haze 'thin in places and thick in others', not 'on the rock'",
+   "note": "the picture answers 'where does the error sit' about 9.7s before the voice does, and before 94 or 78 is said, so the s5-c answer shot adds nothing the viewer hasn't already seen"
+  },
+  {
+   "id": "c5",
+   "rubric": "P8",
+   "where": "s5-b to s5-c, 25.74s to 28.53s",
+   "evidence": "f0805.png (26.833s, 0.13s after 'error') already shows the rust on the rock side (x 700 to 1080) with the sand nearly clean, and f0845.png shows the same. s5-b's plan is 'on error the rust haze lifts off the rippled sand and drifts toward the ridge'",
+   "note": "the cause pair (leaves the sand, lands on the rock) collapses into two frames of the same end state, so no movement from sand to rock reads"
+  },
+  {
+   "id": "c6",
+   "rubric": "P5",
+   "where": "s3-b, 14.37s to 16.97s",
+   "evidence": "f0480.png (16.0s) is the bank under an even teal grade, with no visible wash front, no tile or mark tied to '95' or to agreement, and nothing acting inside the frame. s3-b's action is 'ice agreement wash rolls evenly over sand and rock'",
+   "note": "with the sound off this shot is a recoloured still of the bank. The 'same number over two kinds of bottom' meaning lives only in the plan text, and the shot sits close to ambient-only (detector item 3)"
+  },
+  {
+   "id": "c7",
+   "rubric": "C1",
+   "where": "s6-a, 28.53s to 31.8s, against s2-a, 6.04s to 8.54s",
+   "evidence": "In f0930.png (31.0s, 0.18s after 'fish') the deckhand has the same straight-arm point he has in f0215.png (7.167s). His torso is upright, with no lean. The plotter in f0930 shows the bank, the gold cell and nothing else: no error number on screen. s6-a's planned verb is 'leans in and taps' and its obstacle is 'the plotter gives the cell one error number for sand and rock alike'",
+   "note": "the obstacle he acts against isn't anywhere in the picture and the pose card repeats from his first shot, so 'weighing a call' reads as the same point a second time. The index has no frame between 28.53s and 30.8s, so whether his pose changes on 'fish' or was already set can't be confirmed from the stills"
+  },
+  {
+   "id": "c8",
+   "rubric": "P8",
+   "where": "s4-c to s5-a whip, 22.83s",
+   "evidence": "f0650.png (21.667s) is a flat, square, overhead 10 by 10 sand grid. f0745.png (24.833s) is the bedrock grid tilted into an oblique trapezoid, with a different cell size on screen and a cyan bar down the right. s5-a's camera field says 'matching s4-c's framing from the other side so the two stacks compare'",
+   "note": "the one pair built for contrast (6 flips against 22) is shown at two different angles and scales, so the 94 and 78 stacks don't compare at a glance"
+  },
+  {
+   "id": "c9",
+   "rubric": "P7",
+   "where": "s4-b, 19.53s to 20.45s",
+   "evidence": "f0610.png (20.333s, 0.12s after 'calls') is motion-blurred across the whole frame. The SAND AND MUD label at y about 150 to 220 can't be read, and the tiles show mixed tan and blue",
+   "note": "the 0.9s insert meant to show what a 'call' is spends its peak moment in a blur, so the stamp doesn't read"
+  },
+  {
+   "id": "c10",
+   "rubric": "P5",
+   "where": "s2-a to s2-c, 6.04s to 11.73s",
+   "evidence": "In f0215.png (7.167s) the plotter shows a plan-view map of the bank. In f0270.png (9.0s), the 'POV of the same screen', it shows a side-on cross-section with a hull icon. f0330.png (11.0s) is a plan-view grid. The real map isn't seen after 6.04s, and the index has no frame inside s2-c's planned descent 'through nested ice neatline boxes' (9.53s to 10.9s)",
+   "note": "the screen changes what it displays across an eyeline cut, and no frame in the index ties the illustrated bank back to a place on the real Gulf shelf, so 'how small one cell is against the whole shelf' isn't evidenced"
+  },
+  {
+   "id": "c11",
+   "rubric": "L1",
+   "where": "s6-c, 35.7s to 36.55s",
+   "evidence": "f1095.png (36.5s) is the frame-0 Gulf map, with a ghosted 'BEDROCK 78' still visible at about x 680 to 990, y 790 to 830. s6-c's plan says 'payoff hold from 33.997 to the last frame' and 'hard cut, end'",
+   "note": "the payoff hold dissolves into the opening map before the last frame, so the film ends on a crossfade and not on the payoff picture"
+  },
+  {
+   "id": "c12",
+   "rubric": "T4",
+   "where": "s1-c 4.8s on, s3-a, s4-c, s5-a, s6-c, and every illustrated shot",
+   "evidence": "f0165.png: GULF OF ALASKA box right edge at about x 950. f1040.png and f1070.png: BEDROCK 78 box right edge at about x 1005. f0410.png: '95% AGREE' text top at about y 160. f0650.png: 'SAND AND MUD' top at about y 145. f0745.png: 'BEDROCK 78%' top at about y 195. The 'ILLUSTRATION' / 'ILLUSTRATION, TO SCALE' tag sits at about y 115 to 140 in f0215, f0270, f0330, f0410, f0480, f0545, f0650, f0745, f0805, f0845, f0930, f0965, f1040 and f1070. The box is x 120 to 900, y 240 to 1248",
+   "note": "text sits outside the safe box on the right edge and above the top line, where platform UI covers it"
+  },
+  {
+   "id": "c13",
+   "rubric": "T5",
+   "where": "every illustrated shot, from 6.04s",
+   "evidence": "f0330.png: the 'ILLUSTRATION, TO SCALE' tag's capitals run from about y 116 to 138, about 22 px cap height, which is roughly 30 to 32 px type. The same tag is in f0215.png, f0930.png and f1070.png",
+   "note": "this text is under the 48 px floor"
+  }
+ ]
+}

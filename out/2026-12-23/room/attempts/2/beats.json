@@ -1,0 +1,58 @@
+{
+ "payoff_frame": "The gold 30 meter cell sitting on the boundary where the sand edge holds and the bedrock edge breaks, with SAND AND MUD 94 and BEDROCK 78 tagged on either side (slide 03's split, drawn to scale).",
+ "beats": [
+  {
+   "beat_id": "b1",
+   "summary": "NOAA Fisheries said on December 22nd that its new AI maps of the Gulf of Alaska floor carry about 12 percent error.",
+   "traces_to": [
+    "C01",
+    "C02"
+   ],
+   "link_to_next": "BUT"
+  },
+  {
+   "beat_id": "b2",
+   "summary": "In return for that error you get habitat maps drawn from sonar in cells finer than 30 meters.",
+   "traces_to": [
+    "C09",
+    "C06"
+   ],
+   "link_to_next": "THEREFORE"
+  },
+  {
+   "beat_id": "b3",
+   "summary": "Detail that fine is only worth planning around if it holds still, and different survey years agree 95 percent of the time at similar locations.",
+   "traces_to": [
+    "C10"
+   ],
+   "link_to_next": "BUT"
+  },
+  {
+   "beat_id": "b4",
+   "summary": "That steady overall number hides where the error lives, because the model's sand and mud calls are about 94 percent precise.",
+   "traces_to": [
+    "C03",
+    "C02"
+   ],
+   "link_to_next": "BUT"
+  },
+  {
+   "beat_id": "b5",
+   "summary": "Its bedrock calls are only about 78 percent precise, so the error sits on the rock.",
+   "traces_to": [
+    "C04"
+   ],
+   "link_to_next": "THEREFORE"
+  },
+  {
+   "beat_id": "b6",
+   "summary": "The 30 meter cell you fish, permit or protect should carry 94 on its sand edge and 78 on its rock edge, printed on the map where you use it.",
+   "traces_to": [
+    "C03",
+    "C04",
+    "C09"
+   ],
+   "link_to_next": "END"
+  }
+ ]
+}
