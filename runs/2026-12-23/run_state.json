@@ -208,22 +208,31 @@
       "draft_id": "r6933645695663560994",
       "note": "create_draft returned account talon.sturgill@gmail.com, not docket@alaskaaihq.com; remote contact-sheet img may be stripped by the tool"
     },
-    "retro": "pending",
+    "retro": {
+      "status": "done",
+      "artifacts": [
+        "runs/2026-12-23/automation_retro.md",
+        "out/cost_final.json",
+        "out/2026-12-23/push_summary.txt"
+      ],
+      "cost_line": "$239.45 in transcripts; review $32.23, 14 percent, OVER the 10 percent cap"
+    },
     "velocity": {
-      "status": "in_progress",
+      "status": "done",
       "worktree": "/home/user/velocity-worktree",
       "editions": [
         "2026-12-23-velocity-1",
         "2026-12-23-velocity-2",
         "2026-12-23-velocity-3"
       ],
-      "stage": "fact-checkers briefed"
+      "stage": "3 of 3 recorded and published (velocity.py owed exit 0 for 2026-12-23; wrap velocity_gate None)"
     },
     "deck_reel": {
-      "status": "in_progress",
+      "status": "done",
       "room": "out/2026-12-23/room",
       "stage": "brief signed and submitted; beats owed (director)",
-      "brief": "out/2026-12-23/briefs/8-2-director-beats-1.md"
+      "brief": "out/2026-12-23/briefs/8-2-director-beats-1.md",
+      "note": "Reel released passing (cut 87, film_final 110abd08); social delivery HELD on all 10 platforms by the seven day story rule vs the alaska-ai-weekly NOAA film (runs/2026-12-23/social_delivery.json)"
     }
   },
   "view_scorecard": {
@@ -282,5 +291,8 @@
     "social_delivery": "runs/2026-12-23/social_delivery.json",
     "story_guard": "out/2026-12-23/social/story_guard_deck_reel.json",
     "deck_reel_py_pr": "#719 merged 8f39b0aa7 (CI green), with runs/2026-12-23/social_delivery.json"
-  }
+  },
+  "gmail_draft_id": "r6933645695663560994",
+  "status": "complete",
+  "completed_at": "2026-12-24T13:15:32Z"
 }
