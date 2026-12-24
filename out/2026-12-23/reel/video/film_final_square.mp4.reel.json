@@ -1,0 +1,121 @@
+{
+  "path": "out/2026-12-23/reel/video/film_final_square.mp4",
+  "seconds": 38.8,
+  "width": 1080,
+  "height": 1080,
+  "film": "out/2026-12-23/reel/video/film_final_silent.mp4",
+  "slides": 0,
+  "starts": [
+    0.15,
+    6.04,
+    11.83,
+    16.97,
+    23.9,
+    30.12
+  ],
+  "audio": true,
+  "music": "Blue Feather",
+  "track_id": "blue_feather",
+  "music_log": "off",
+  "credit": "Music \"Blue Feather\" by Kevin MacLeod (incompetech.com) / Licensed under CC BY 4.0, creativecommons.org/licenses/by/4.0 / Trimmed and mixed for this video",
+  "credit_drawn": true,
+  "credit_from_s": 35.8,
+  "voice": "Sulafat via gemini-3.1-flash-tts-preview",
+  "narration_source": "out/2026-12-23/narration.json",
+  "narration": [
+    "About 12 percent error marks NOAA Fisheries' new AI map of the Gulf of Alaska floor.",
+    "In return you get habitat maps drawn from sonar in cells finer than 30 meters.",
+    "Different survey years agree 95 percent of the time at similar locations.",
+    "But the map's error isn't spread evenly because sand and mud calls are about 94 percent precise.",
+    "Bedrock calls are only about 78 percent precise so the rock carries more of the error.",
+    "So each cell you fish or protect should print 94 on its sand edge and 78 on its rock."
+  ],
+  "heard": [
+    "About 12% error marks, NOAA Fisheries' new AI map of the Gulf of Alaska floor.",
+    "In return, you get habitat maps drawn from sonar in cells finer than 30 meters.",
+    "Different survey years agree 95% of the time at similar locations.",
+    "But the map's error isn't spread evenly, because sand and mud pours are about 94% precise.",
+    "Bedrock calls are only about 78% precise, so the rock carries more of the error.",
+    "So each cell you fish or protect should print 94 on its sand edge and 78 on its rock."
+  ],
+  "voice_seconds": 35.41,
+  "voice_lufs": -15.9,
+  "music_under_voice_lufs": -38.9,
+  "music_in_pauses_lufs": -36.6,
+  "voice_over_music_db": 23.0,
+  "bed_offset_seconds": 224.151,
+  "real_ending": true,
+  "drop_at_s": null,
+  "duck_db": 2.3,
+  "pause_under_voice_db": 20.7,
+  "voiced": [
+    [
+      0.16,
+      5.68
+    ],
+    [
+      6.06,
+      11.48
+    ],
+    [
+      11.84,
+      16.58
+    ],
+    [
+      17.16,
+      23.54
+    ],
+    [
+      23.94,
+      29.36
+    ],
+    [
+      30.26,
+      37.12
+    ]
+  ],
+  "effects": 9,
+  "sound_check": "pass",
+  "motion_check": "pass",
+  "contact_sheet": "out/2026-12-23/reel/video/film_final.mp4.sheet.jpg",
+  "motion": {
+    "seconds_sampled": 39.0,
+    "samples": 78,
+    "mean_frame_change": 10.3,
+    "mean_change_after_pan_zoom": 10.51,
+    "cuts": 16,
+    "compositions": 13,
+    "composition_seconds": [
+      2.0,
+      2.5,
+      1.5,
+      2.5,
+      1.5,
+      2.5,
+      2.5,
+      3.0,
+      8.0,
+      2.0,
+      2.0,
+      3.0,
+      3.5
+    ],
+    "dominant_share": 0.205,
+    "live_motion_median": 0.1007,
+    "live_motion_mean": 0.102,
+    "black_seconds": 0.0,
+    "opening_first_frame_black": false,
+    "opening_first_second_motion": 0.1262,
+    "opening_live_motion_median": 0.1743
+  },
+  "sound": {
+    "integrated_lufs": -15.9,
+    "true_peak_dbtp": -2.8,
+    "first_second_lufs": -17.7,
+    "longest_silence_seconds": 0.0,
+    "bed_jump_db": 1.5,
+    "voice_over_music_db": 22.1
+  },
+  "lufs": -15.9,
+  "sha256": "a07c63cacdfea71178ecedde786699d69041a630ee6cf8b858884ba3432c4ee6"
+}

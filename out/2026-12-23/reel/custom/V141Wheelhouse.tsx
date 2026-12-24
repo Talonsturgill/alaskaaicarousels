@@ -27,7 +27,7 @@ const camFor = (id: string, t: number, push = 0) => {
   }
   // s6-a: over the shoulder, then on "protect" a push onto the plotter (a second composition in the shot)
   const k = EASE.standard(t);
-  return {cx: lerp(lerp(600, 630, k), 650, push), cy: lerp(lerp(-400, -420, k), -460, push), z: lerp(lerp(2.25, 2.45, k), 3.3, push)};
+  return {cx: lerp(lerp(600, 630, k), 585, push), cy: lerp(lerp(-400, -420, k), -445, push), z: lerp(lerp(2.25, 2.45, k), 2.85, push)};
 };
 
 const V141Wheelhouse: React.FC<Props> = ({film, shot, frame, scene}) => {

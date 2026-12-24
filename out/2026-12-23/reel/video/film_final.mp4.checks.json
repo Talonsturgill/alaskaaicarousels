@@ -1,0 +1,103 @@
+{
+ "sha256": "a8f7395531a600b96603d03640c2604da22007ba07ed61cd49055240c6f4179b",
+ "sound_check": {
+  "check": "sound_check",
+  "version": 3,
+  "file": "out/2026-12-23/reel/video/film_final.mp4",
+  "voice_only": false,
+  "verdict": "pass",
+  "failures": [],
+  "measurements": {
+   "seconds": 38.81,
+   "integrated_lufs": -15.9,
+   "lra": 2.6,
+   "true_peak_dbtp": -2.8,
+   "narrated": true,
+   "lufs_target": -16.0,
+   "short_term_max_lufs": -14.5,
+   "first_second_lufs": -17.7,
+   "first_1_5_seconds_lufs": -16.5,
+   "longest_silence_seconds": 0.0,
+   "voice_map": "voice stem",
+   "voiced_seconds": 34.34,
+   "voiced_span": [
+    0.16,
+    37.12
+   ],
+   "bed_first_80_lufs": -20.5,
+   "bed_last_20_lufs": -19.0,
+   "bed_jump_db": 1.5,
+   "bed_read_from": "quietest tenth",
+   "voice_stem_matched_seconds": 34.34,
+   "voice_lufs_while_speaking": -15.8,
+   "music_lufs_while_speaking": -37.9,
+   "voice_over_music_db": 22.1,
+   "music_in_pauses_lufs": -36.4,
+   "pause_music_under_voice_db": 20.6
+  },
+  "thresholds": {
+   "lufs": [
+    -17.0,
+    -15.0
+   ],
+   "max_true_peak": -1.0,
+   "first_second_min_lufs": -30.0,
+   "silence_lufs": -40.0,
+   "max_silence_seconds": 1.2,
+   "max_bed_jump_db": 6.0,
+   "voice_over_music_db": [
+    21.0,
+    26.0
+   ],
+   "pause_music_under_voice_db": 8.0
+  }
+ },
+ "motion_check": {
+  "check": "motion_check",
+  "version": 3,
+  "file": "out/2026-12-23/reel/video/film_final.mp4",
+  "kind": "film",
+  "verdict": "pass",
+  "failures": [],
+  "measurements": {
+   "seconds_sampled": 39.0,
+   "samples": 78,
+   "mean_frame_change": 10.3,
+   "mean_change_after_pan_zoom": 10.51,
+   "cuts": 16,
+   "compositions": 13,
+   "composition_seconds": [
+    2.0,
+    2.5,
+    1.5,
+    2.5,
+    1.5,
+    2.5,
+    2.5,
+    3.0,
+    8.0,
+    2.0,
+    2.0,
+    3.0,
+    3.5
+   ],
+   "dominant_share": 0.205,
+   "live_motion_median": 0.1007,
+   "live_motion_mean": 0.102,
+   "black_seconds": 0.0,
+   "opening_first_frame_black": false,
+   "opening_first_second_motion": 0.1262,
+   "opening_live_motion_median": 0.1743
+  },
+  "thresholds": {
+   "min_compositions": 3,
+   "min_shot_seconds": 1.5,
+   "max_dominant_share": 0.5,
+   "min_live_motion_median_film": 0.04,
+   "opening_seconds": 3.0,
+   "opening_first_second_min": 0.02,
+   "opening_live_motion_median_min": 0.03
+  },
+  "contact_sheet": "out/2026-12-23/reel/video/film_final.mp4.sheet.jpg"
+ }
+}
