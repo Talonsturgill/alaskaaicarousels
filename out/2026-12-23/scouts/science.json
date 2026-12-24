@@ -1,0 +1,327 @@
+{
+  "beat": "Beat B, Science & climate [science]",
+  "stories": [
+    {
+      "story_title": "NSF funds UAF's upper-atmosphere observing network, award dated December 21st: $459,185 for three years",
+      "summary_2_sentences": "On December 21st NSF made award 2628482 to the University of Alaska Fairbanks (PI Mark Conde; co-PIs Miguel F. Larsen, Donald L. Hampton, Kylee Branning). It pays $459,185 from January 15th, 2027 to December 31st, 2029 to study how charged particles and neutral gas exchange energy and momentum at high latitudes. The project combines UAF's three-site TITAN-3D network (Fabry-Perot spectrometers, all-sky cameras, magnetometers, GNSS receivers) with the EISCAT-3D radar, will release the multi-instrument dataset openly, will demonstrate a prototype distributed observing array, and will train students in large-data analysis and physics-based modeling.",
+      "why_it_matters_to_alaskans": "This is space-weather prediction science run from Fairbanks, the same physics that disturbs GNSS, HF radio and power grids at high latitude. The award is a dated federal research dollar landing in Alaska over the holiday break. The AI/compute link is weak: the abstract names large-data analysis, an open dataset and modeling, but no machine learning.",
+      "the_numbers": [
+        {
+          "value": "$459,185",
+          "what": "FY2027 obligated and estimated total for award 2628482",
+          "source_url": "https://api.nsf.gov/services/v1/awards/2628482.json"
+        },
+        {
+          "value": "3 sites",
+          "what": "TITAN-3D ground network combined with EISCAT-3D radar",
+          "source_url": "https://api.nsf.gov/services/v1/awards/2628482.json"
+        },
+        {
+          "value": "January 15th, 2027 to December 31st, 2029",
+          "what": "award period",
+          "source_url": "https://api.nsf.gov/services/v1/awards/2628482.json"
+        },
+        {
+          "value": "4",
+          "what": "investigators (1 PI plus 3 co-PIs)",
+          "source_url": "https://api.nsf.gov/services/v1/awards/2628482.json"
+        }
+      ],
+      "visual_potential": "A network: three Alaska ground sites linked to a Scandinavian radar across the pole, with a timeline bar for 2027 to 2029.",
+      "primary_event": {
+        "kind": "award",
+        "date": "2026-12-21",
+        "url": "https://api.nsf.gov/services/v1/awards/2628482.json",
+        "what": "NSF Aeronomy/EPSCoR award 2628482 to UAF, $459,185, last amendment and award date December 21st, 2026"
+      },
+      "new_development": null,
+      "sources": [
+        {
+          "url": "https://api.nsf.gov/services/v1/awards/2628482.json",
+          "outlet": "NSF Award API",
+          "pub_date": "2026-12-21",
+          "author": "National Science Foundation",
+          "primary_source": true
+        }
+      ],
+      "confidence": "medium",
+      "is_in_window": true,
+      "background_context": false
+    },
+    {
+      "story_title": "41 numbered wave buoys on Alaska's app, 14 of them run by whaling villages: AOOS's 2026 Backyard Buoys recap",
+      "summary_2_sentences": "On December 10th AOOS published its 2026 Backyard Buoys season recap. The Alaska Eskimo Whaling Commission deployed 14 real-time wave buoys from Gambell, Savoonga, Point Hope, Wainwright and Utqiagvik, the Nalaquq team in Quinhagak deployed 3 in Kuskokwim Bay, and 24 more numbered 'Friends' buoys (USGS, Navy, ConocoPhillips, Polar LNG and others) now feed the same app. The largest wave was 14.5 feet, two miles from Wainwright, and the app added Yup'ik (Yugtun) alongside English and Samoan.",
+      "why_it_matters_to_alaskans": "Tribal operators are running an automated, real-time ocean sensor network on the Arctic and Bering coasts, and the data goes into a public portal that hunters and coastal communities use. Next season Nome and Afognak join. The AI tie is weak: this is an autonomous sensor network and data-sovereignty story, and it involves no machine learning.",
+      "the_numbers": [
+        {
+          "value": "14",
+          "what": "buoys deployed by AEWC in its fourth season (Gambell 1, Savoonga 1, Point Hope 3, Wainwright 3, Utqiagvik 6)",
+          "source_url": "https://aoos.org/2026-backyard-buoys-recap/"
+        },
+        {
+          "value": "14.5 feet",
+          "what": "largest wave recorded, two miles from Wainwright",
+          "source_url": "https://aoos.org/2026-backyard-buoys-recap/"
+        },
+        {
+          "value": "6.75 feet",
+          "what": "highest seasonal average wave, Cape Lisburne",
+          "source_url": "https://aoos.org/2026-backyard-buoys-recap/"
+        },
+        {
+          "value": "3",
+          "what": "Nalaquq buoys in Kuskokwim Bay, June through September; max wave 8.5 feet",
+          "source_url": "https://aoos.org/2026-backyard-buoys-recap/"
+        },
+        {
+          "value": "24",
+          "what": "numbered 'Friends of Backyard Buoys' units added to the app, plus uncounted CDIP, NDBC and MicroSwift buoys",
+          "source_url": "https://aoos.org/2026-backyard-buoys-recap/"
+        }
+      ],
+      "visual_potential": "Geography: dots along the Chukchi, Bering and Kuskokwim coasts, sized by peak wave height and colored by operator (tribal or other).",
+      "primary_event": {
+        "kind": "publication",
+        "date": "2026-12-10",
+        "url": "https://aoos.org/2026-backyard-buoys-recap/",
+        "what": "AOOS publishes the 2026 Backyard Buoys season results, buoy counts and peak waves"
+      },
+      "new_development": null,
+      "sources": [
+        {
+          "url": "https://aoos.org/2026-backyard-buoys-recap/",
+          "outlet": "Alaska Ocean Observing System",
+          "pub_date": "2026-12-10",
+          "author": "AOOS",
+          "primary_source": true
+        }
+      ],
+      "confidence": "high",
+      "is_in_window": true,
+      "background_context": false
+    },
+    {
+      "story_title": "About 90 Anchorage students each piloted a mini ROV and deployed an autonomous glider at AOOS Ocean Technology Day",
+      "summary_2_sentences": "AOOS reported on December 16th on its second annual Ocean Technology Day, held at the Bartlett High School pool, where about 90 students from Bartlett, Eagle River and West high schools practiced deploying and recovering an autonomous underwater glider. Every student also piloted a mini remotely operated vehicle. Presenters came from UAF College of Fisheries and Ocean Sciences, the Prince William Sound Science Center, JOA Surveys and the UAF Seward Marine Center, and they also demonstrated Imaging FlowCytobots, hydrophones, drifters, wave buoys and a mock mooring.",
+      "why_it_matters_to_alaskans": "It's an ocean-robotics workforce pipeline in Anchorage high schools, using the same gliders and HAB sensors AOOS runs at sea. REPEAT RISK: the 12-23 post covered rural homeschool students building a sensor dashboard, which is close in theme. The event date isn't stated, so the publication date stands in for it.",
+      "the_numbers": [
+        {
+          "value": "about 90",
+          "what": "students from three Anchorage-area high schools",
+          "source_url": "https://aoos.org/students-get-hands-on-with-ocean-tech/"
+        },
+        {
+          "value": "3",
+          "what": "high schools: Bartlett, Eagle River, West",
+          "source_url": "https://aoos.org/students-get-hands-on-with-ocean-tech/"
+        },
+        {
+          "value": "2nd",
+          "what": "annual edition of the event",
+          "source_url": "https://aoos.org/students-get-hands-on-with-ocean-tech/"
+        }
+      ],
+      "visual_potential": "A pool cross-section with glider, ROVs and a mooring, each station labeled with the real ocean instrument it stands for.",
+      "primary_event": {
+        "kind": "publication",
+        "date": "2026-12-16",
+        "url": "https://aoos.org/students-get-hands-on-with-ocean-tech/",
+        "what": "AOOS reports its second Ocean Technology Day; the event date isn't stated on the page"
+      },
+      "new_development": null,
+      "sources": [
+        {
+          "url": "https://aoos.org/students-get-hands-on-with-ocean-tech/",
+          "outlet": "Alaska Ocean Observing System",
+          "pub_date": "2026-12-16",
+          "author": "AOOS",
+          "primary_source": true
+        }
+      ],
+      "confidence": "medium",
+      "is_in_window": true,
+      "background_context": false
+    },
+    {
+      "story_title": "A LiDAR drone and an 1898 memoir located a Chena River fort about 50 miles east of Fairbanks",
+      "summary_2_sentences": "A UAF Geophysical Institute Alaska Science Forum column dated December 17th (by Sara Wilbur) describes how UAF geographer Ben Jones used satellite imagery, a LiDAR-equipped drone and point-cloud profiles, guided by prospector Fred Currier's memoir, to reconstruct the 1898 Chena River prospecting corridor. Fieldwork with Museum of the North archaeology curator Josh Reuther in 2025 verified a Fort Independence site at Wolverine (Demar) Creek, about 50 miles east of Fairbanks.",
+      "why_it_matters_to_alaskans": "Drone remote sensing is being used on Interior Alaska's own history: six relay cabins and two steamboats from four years before the 1902 Fairbanks gold strike. This is weak on freshness: the column is the dated publication, but the fieldwork is from 2025, so it's not lead material. The column names no AI.",
+      "the_numbers": [
+        {
+          "value": "6",
+          "what": "relay cabins between Fort Chena and Fort Independence",
+          "source_url": "https://www.uaf.edu/news/reconstructing-the-chena-river-prospecting-corridor.php"
+        },
+        {
+          "value": "about 50 miles",
+          "what": "Fort Independence site east of Fairbanks",
+          "source_url": "https://www.uaf.edu/news/reconstructing-the-chena-river-prospecting-corridor.php"
+        },
+        {
+          "value": "about 20",
+          "what": "prospectors on the 1898 expedition",
+          "source_url": "https://www.uaf.edu/news/reconstructing-the-chena-river-prospecting-corridor.php"
+        },
+        {
+          "value": "about 30 miles",
+          "what": "how much farther the Tanana Chief got than the Potlatch",
+          "source_url": "https://www.uaf.edu/news/reconstructing-the-chena-river-prospecting-corridor.php"
+        }
+      ],
+      "visual_potential": "A river-route map up the Chena with six cabin points over a LiDAR hillshade, and a timeline from 1898 to 1902.",
+      "primary_event": {
+        "kind": "publication",
+        "date": "2026-12-17",
+        "url": "https://www.uaf.edu/news/reconstructing-the-chena-river-prospecting-corridor.php",
+        "what": "UAF Geophysical Institute Alaska Science Forum column on the drone-LiDAR reconstruction (UAF index card shows December 18th)"
+      },
+      "new_development": null,
+      "sources": [
+        {
+          "url": "https://www.uaf.edu/news/reconstructing-the-chena-river-prospecting-corridor.php",
+          "outlet": "UAF News / Alaska Science Forum",
+          "pub_date": "2026-12-17",
+          "author": "Sara Wilbur",
+          "primary_source": true
+        }
+      ],
+      "confidence": "low",
+      "is_in_window": true,
+      "background_context": false
+    },
+    {
+      "story_title": "BACKGROUND: 21st Arctic Report Card released December 8th, now funded by AGU after NOAA withdrew",
+      "summary_2_sentences": "The 2026 Arctic Report Card was released December 8th at AGU in San Francisco, one day before this window opens. Its Alaska findings: Bering Strait waters corrosive, the coldest Alaska winter in 50 years, and the longest snow season on record in parts of northern Alaska.",
+      "why_it_matters_to_alaskans": "This is context only. It falls outside the 14 day window, and the search returned nothing linking it to AI.",
+      "the_numbers": [],
+      "visual_potential": "n/a",
+      "primary_event": null,
+      "new_development": null,
+      "sources": [
+        {
+          "url": "https://www.uaf.edu/news/uaf-researchers-contribute-to-21st-annual-arctic-report.php",
+          "outlet": "UAF News",
+          "pub_date": "2026-12-08",
+          "author": "UAF",
+          "primary_source": true
+        }
+      ],
+      "confidence": "medium",
+      "is_in_window": false,
+      "background_context": true
+    }
+  ],
+  "new_sources_to_consider": [
+    {
+      "url": "https://aoos.org/news/",
+      "why": "First-party AOOS news index with dated cards; it carried two in-window items (December 10th and 16th) that no feed in the brief surfaced. It should join the science feed list."
+    },
+    {
+      "url": "http://export.arxiv.org/api/query?search_query=abs:Alaska%20AND%20(abs:learning%20OR%20abs:neural%20OR%20abs:AI)&sortBy=submittedDate&sortOrder=descending",
+      "why": "Keyless dated route to Alaska ML preprints (it found nothing in December, but it costs no searches). Worth adding to keyless_primary_routes."
+    },
+    {
+      "url": "https://www.ktoo.org/2026/12/21/southeast-alaska-hydropower-company-declines-sale-to-data-center-developer/",
+      "why": "CROSS-BEAT (energy/compute, not science). SEAPA's board unanimously declined on December 2nd to sell surplus hydropower to Mazzella Alaska's 2 MW Petersburg data center, and the Petersburg Assembly approved its data center permit moratorium on December 14th. This would be an UPDATE of No.123 (Petersburg). December 14th is inside 14 days but not inside 5."
+    },
+    {
+      "url": "https://www.eurekalert.org/news-releases/1154520",
+      "why": "Yukon River salmon loss and mercury exposure (Nature Communications, lead author Isabel Smith of USC, with UAF, UAA and YRITWC co-authors), covered by the Beacon on December 18th. It's real in-window Alaska science, but it involves no AI or ML, so it isn't returned as a story. I didn't open the release to date the paper."
+    },
+    {
+      "url": "https://www.uaa.alaska.edu/news/archive/2026/12/cold-blooded-suspect.cshtml",
+      "why": "UAA, December 14th: a thesis spatial model names the Pacific sleeper shark as a likely predator of juvenile Steller sea lions (18 predation cases overlapped). No AI is stated, and the thesis was defended in November."
+    }
+  ],
+  "searches_used": 26,
+  "queries": [
+    "University of Alaska Fairbanks machine learning study December 2026",
+    "Alaska Volcano Observatory AI December 2026",
+    "NSF award University of Alaska artificial intelligence December 2026",
+    "Alaska sea ice deep learning forecast published December 2026",
+    "\"Alaska\" permafrost machine learning study published December 2026",
+    "NOAA Alaska AI weather model announcement December 2026",
+    "Alaska Native language AI model December 2026",
+    "Geophysical Institute drone research Alaska December 2026",
+    "site:gi.alaska.edu news December 2026",
+    "Alaska Satellite Facility NISAR December 2026",
+    "Alaska Ocean Observing System marine heatwave tracker launch",
+    "NOAA Fisheries Alaska Fisheries Science Center machine learning December 2026",
+    "Alaska earthquake tsunami AI detection study December 2026",
+    "ACUASI drone flight December 2026",
+    "Sealaska Heritage Institute Tlingit AI language December 2026",
+    "Alaska glacier study artificial intelligence satellite published December 2026",
+    "UAF ACEP AI rural microgrid project 2026",
+    "University of Alaska supercomputer research computing announcement December 2026",
+    "USGS Alaska Science Center news release December 2026",
+    "\"Arctic Report Card\" 2026 release Alaska AI",
+    "eurekalert Alaska machine learning December 2026",
+    "Alaska Native data sovereignty AI tribes December 2026",
+    "Alaska wildfire machine learning model study December 2026",
+    "site:alaska.edu \"artificial intelligence\" December 2026",
+    "Poker Flat Research Range rocket launch December 2026",
+    "Yukon salmon mercury Nature Communications Isabel Smith 2026"
+  ],
+  "feeds_read": [
+    "https://www.nomenugget.net/rss.xml",
+    "https://alaskaseagrant.org/feed/",
+    "https://www.ktoo.org/feed/",
+    "https://alaskabeacon.com/feed/",
+    "https://alaska-native-news.com/category/science/feed/",
+    "https://www.uaf.edu/news/",
+    "https://www.gi.alaska.edu/news",
+    "https://aoos.org/news/",
+    "https://www.uaa.alaska.edu/news",
+    "https://uaf-iarc.org/news/",
+    "https://uaf.edu/acep/news/index.php",
+    "https://www.uaf.edu/email/uanews/2026-12-01-ua-newswire.php",
+    "https://api.nsf.gov/services/v1/awards.json?awardeeStateCode=AK (Dec 1 to Dec 24 and Nov 15 to Dec 24)",
+    "https://api.nsf.gov/services/v1/awards.json?keyword=\"machine learning\" Alaska (Dec 1 to Dec 24)",
+    "https://www.federalregister.gov/api/v1/documents.json?conditions[term]=Alaska&conditions[publication_date][gte]=2026-12-09",
+    "http://export.arxiv.org/api/query (Alaska AND learning/neural/AI)",
+    "https://hn.algolia.com/api/v1/search_by_date?query=Alaska&tags=story"
+  ],
+  "nothing_new": {
+    "searched": 26,
+    "queries": [
+      "University of Alaska Fairbanks machine learning study December 2026",
+      "Alaska Volcano Observatory AI December 2026",
+      "NSF award University of Alaska artificial intelligence December 2026",
+      "Alaska sea ice deep learning forecast published December 2026",
+      "\"Alaska\" permafrost machine learning study published December 2026",
+      "NOAA Alaska AI weather model announcement December 2026",
+      "Alaska Native language AI model December 2026",
+      "Geophysical Institute drone research Alaska December 2026",
+      "site:gi.alaska.edu news December 2026",
+      "Alaska Satellite Facility NISAR December 2026",
+      "Alaska Ocean Observing System marine heatwave tracker launch",
+      "NOAA Fisheries Alaska Fisheries Science Center machine learning December 2026",
+      "Alaska earthquake tsunami AI detection study December 2026",
+      "ACUASI drone flight December 2026",
+      "Sealaska Heritage Institute Tlingit AI language December 2026",
+      "Alaska glacier study artificial intelligence satellite published December 2026",
+      "UAF ACEP AI rural microgrid project 2026",
+      "University of Alaska supercomputer research computing announcement December 2026",
+      "USGS Alaska Science Center news release December 2026",
+      "\"Arctic Report Card\" 2026 release Alaska AI",
+      "eurekalert Alaska machine learning December 2026",
+      "Alaska Native data sovereignty AI tribes December 2026",
+      "Alaska wildfire machine learning model study December 2026",
+      "site:alaska.edu \"artificial intelligence\" December 2026",
+      "Poker Flat Research Range rocket launch December 2026",
+      "Yukon salmon mercury Nature Communications Isabel Smith 2026"
+    ],
+    "statement": "searched 26 queries, found nothing new on Alaska AI or machine learning in science and climate inside the window. Four in-window primary events are returned, but they're robotics, sensor-network or compute-adjacent at best (an NSF upper-atmosphere award, the Backyard Buoys recap, an ocean-robotics student day, a drone-LiDAR history column), and none involves AI. No science-beat story here is strong enough to lead the deck."
+  },
+  "dead_ends": [
+    "https://www.avo.alaska.edu/ timed out twice (no data in 30s); I couldn't check volcano activity or AVO notices. The USGS AVO page is the alternative.",
+    "https://www.usgs.gov/centers/alaska-science-center/news timed out (no data in 30s). Search snippets mention a USGS 'Super El Nino' seabird and salmon piece and a Benchmark Glaciers data update, but I didn't read or date either.",
+    "https://alaskabeacon.com/2026/12/22/new-online-tool-tracks-surface-temperatures-in-alaska-ocean-waters/ returned 403. The primary is AOOS's December 7th 'New Webpage Brings Together Alaska Marine Heatwave Resources', which falls outside the window (before December 9th), so I dropped it.",
+    "https://www.uaf.edu/email/uanews/2026-12-15-ua-newswire.php returned 404. There is no mid-December UA newswire at that path.",
+    "The NSF Award API returned only one Alaska award dated after November 15th (2628482, returned above). The keyword 'machine learning' plus Alaska found no award with an Alaska institution in December.",
+    "The Federal Register API (Alaska, published since December 9th) returned 59 documents and none on AI, drones or autonomous systems. The nearest science items are NMFS marine mammal authorizations (Beaufort ice roads 2026-26056; Ketchikan 2026-26189) and the observer-program information collection 2026-25891, which is the already-covered EM thread.",
+    "The arXiv API had no Alaska ML preprint dated December 2026 (the newest is September 28th).",
+    "The Arctic Report Card (December 8th) and the AOOS marine heatwave tracker (December 7th) both fall just outside the 14 day window.",
+    "No PDFs are pending. The search cap didn't bind: 26 of 30 used."
+  ]
+}

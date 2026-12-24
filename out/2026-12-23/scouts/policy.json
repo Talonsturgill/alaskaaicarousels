@@ -1,0 +1,235 @@
+{
+  "beat": "Beat D, Policy & money [policy]",
+  "stories": [
+    {
+      "story_title": "Alaska's Department of Law asks would-be outside counsel to describe their use of generative AI",
+      "summary_2_sentences": "On December 23rd the Alaska Department of Law posted an RFI (Online Public Notice 226319) seeking law firms to defend the State against tort and employment claims in state and federal court. Its two-page attachment, Section D item 4, asks each respondent to 'Describe your use of technology, including e-discovery tools, matter management systems, and generative AI,' and 'how you protect client confidentiality and privilege.'",
+      "why_it_matters_to_alaskans": "This is the State's own legal department writing generative AI into how it vets the firms that defend it, which reaches state employee claims and public liability. It also lands with no statewide executive-branch AI policy in place: OIT's newsroom has no AI item since June 18th, 2025. Responses are due January 12th, a week before the 35th Legislature convenes.",
+      "the_numbers": [
+        {
+          "value": "January 12th, 2027, 2:00 p.m. AKST",
+          "what": "response deadline, by email in PDF",
+          "source_url": "http://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=226319"
+        },
+        {
+          "value": "January 7th, 2027",
+          "what": "deadline for written questions",
+          "source_url": "http://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=226319"
+        },
+        {
+          "value": "20 pages",
+          "what": "maximum response length, excluding attachments",
+          "source_url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=165953"
+        },
+        {
+          "value": "3 matters, last 5 years",
+          "what": "representative matters with outcomes each firm must list, plus 3 client references",
+          "source_url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=165953"
+        },
+        {
+          "value": "Administrative Order 352",
+          "what": "order the RFI cites ('Pursuant to Administrative Order 352')",
+          "source_url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=165953"
+        }
+      ],
+      "visual_potential": "A two-page form drawn as a document anatomy: sections down the page with the one generative-AI line in Section D item 4 lit up. A short timeline (Dec 23 posted, Jan 7 questions, Jan 12 responses, Jan 19 Legislature convenes) along the bottom.",
+      "primary_event": {
+        "kind": "notice",
+        "date": "2026-12-23",
+        "url": "http://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=226319",
+        "what": "Department of Law publishes RFI for torts and employment claims outside counsel. The attachment asks respondents to describe their use of generative AI and how they protect confidentiality and privilege."
+      },
+      "new_development": null,
+      "sources": [
+        {
+          "url": "http://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=226319",
+          "outlet": "State of Alaska Online Public Notices (Department of Law)",
+          "pub_date": "2026-12-23",
+          "author": "Jedediah Smith, Procurement Officer",
+          "primary_source": true
+        },
+        {
+          "url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=165953",
+          "outlet": "Department of Law RFI attachment 'Tort & Employment Claims OC RFI.pdf' (read through the r.jina.ai text proxy)",
+          "pub_date": "2026-12-23",
+          "author": "Alaska Department of Law",
+          "primary_source": true
+        }
+      ],
+      "confidence": "medium",
+      "is_in_window": true,
+      "background_context": false,
+      "notes_for_showrunner": "Tracker lead notice:226319. The notice page itself never uses the term AI. It says the RFI supports a 'confidential, time-sensitive data review initiative', but the attachment as the proxy returned it never mentions that initiative. The AI wording quoted above comes only from the PDF, which I read through r.jina.ai rather than directly, so re-extract it with scripts/fetch_pdf_text.py before the claims phase. This is a small story: one line in a procurement form. The other tracker lead, notice:226297 (McGrath helicopter ITB), is a false positive: its notice page contains no 'Copilot' and no AI term."
+    },
+    {
+      "story_title": "UPDATE of No.123: Petersburg adopts a 9-month data center permit freeze, 5-2, after SEAPA said no to the one developer",
+      "summary_2_sentences": "On December 14th the Petersburg Borough Assembly adopted Ordinance 2026-24A on final reading, 5-2. It pauses borough permits for all data center development, on-grid projects included, until September 30th, 2027. The only project named, Mazzella Alaska LLC's 2 MW data center on a former cannery site, had already been turned down by SEAPA's board, which voted unanimously on December 2nd not to sell it wholesale hydropower outside its three member utilities.",
+      "why_it_matters_to_alaskans": "Petersburg is the first Alaska borough to finish a data center moratorium. Fairbanks' Ordinance 2026-42 was only introduced December 17th, with its public hearing set for January 14th. The new governor also called for a statewide moratorium in his December 7th inaugural address. Petersburg's staff now have nine months to study electrical, environmental, economic and safety effects and write a permanent ordinance, and its utility director notes Alaska has few permanent ordinances to borrow from.",
+      "the_numbers": [
+        {
+          "value": "5-2",
+          "what": "final reading vote December 14th (yes: Valentine, Stanton Gregor, Newman, Martin, Meucci; no: Mayor Lynn, Marsh)",
+          "source_url": "https://www.kfsk.org/2026/12/18/petersburg-borough-assembly-adopts-temporary-data-center-moratorium/"
+        },
+        {
+          "value": "September 30th, 2027",
+          "what": "automatic expiration unless extended by Assembly resolution or repealed earlier",
+          "source_url": "https://petersburgak.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2027,plainText=true)"
+        },
+        {
+          "value": "5-1, then 4-3",
+          "what": "earlier readings: November 2nd (first) and November 30th (second)",
+          "source_url": "https://petersburgak.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2027,plainText=true)"
+        },
+        {
+          "value": "2 MW",
+          "what": "grid feed at Mazzella Alaska's former cannery site, the only data center project named",
+          "source_url": "https://www.ktoo.org/2026/12/21/southeast-alaska-hydropower-company-declines-sale-to-data-center-developer/"
+        },
+        {
+          "value": "$3,315,000",
+          "what": "Electric Utility revenue bonds for the Scow Bay Standby Generation Project, Ordinance 2026-25, third reading on the same agenda",
+          "source_url": "https://petersburgak.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2027,plainText=true)"
+        },
+        {
+          "value": "5% a year",
+          "what": "energy growth SEAPA CEO Robert Siedman cited in declining outside sales",
+          "source_url": "https://www.ktoo.org/2026/12/21/southeast-alaska-hydropower-company-declines-sale-to-data-center-developer/"
+        }
+      ],
+      "visual_potential": "Vote ladder across three readings (5-1, 4-3, 5-2) with a 9-month bar from December 14th to September 30th, 2027. A Southeast map of SEAPA's three member communities (Ketchikan, Wrangell, Petersburg) with the 2 MW request shown outside the network. A statewide strip comparing moratorium status: Petersburg adopted, Fairbanks hearing on January 14th, statewide proposed.",
+      "primary_event": {
+        "kind": "vote",
+        "date": "2026-12-14",
+        "url": "https://petersburgak.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2027,plainText=true)",
+        "what": "Petersburg Borough Assembly final reading of Ordinance 2026-24A, the temporary data center permit moratorium (agenda item 14.A); adopted 5-2 per KFSK"
+      },
+      "new_development": null,
+      "sources": [
+        {
+          "url": "https://petersburgak.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2027,plainText=true)",
+          "outlet": "Petersburg Borough Assembly agenda, December 14th, 2026 (CivicClerk)",
+          "pub_date": "2026-12-14",
+          "author": "Petersburg Borough Clerk",
+          "primary_source": true
+        },
+        {
+          "url": "https://www.kfsk.org/2026/12/18/petersburg-borough-assembly-adopts-temporary-data-center-moratorium/",
+          "outlet": "KFSK Community Radio",
+          "pub_date": "2026-12-18",
+          "author": "Olivia Rose",
+          "primary_source": false
+        },
+        {
+          "url": "https://www.ktoo.org/2026/12/21/southeast-alaska-hydropower-company-declines-sale-to-data-center-developer/",
+          "outlet": "KTOO / CoastAlaska",
+          "pub_date": "2026-12-21",
+          "author": "Angela Denning",
+          "primary_source": false
+        },
+        {
+          "url": "https://www.ktoo.org/2026/12/23/newscast-wednesday-dec-23-2026/",
+          "outlet": "KTOO newscast",
+          "pub_date": "2026-12-23",
+          "author": "KTOO",
+          "primary_source": false
+        }
+      ],
+      "confidence": "high",
+      "is_in_window": true,
+      "background_context": false,
+      "notes_for_showrunner": "Covered before as No.102 and No.123 (November 24th). The final adoption on December 14th is the material new development. It is inside the 14-day window but outside the 5-day lead window, so it can't lead. The vote count comes from KFSK; the agenda gives the reading history, but the minutes are not posted yet. SEAPA's December 2nd vote falls outside the window and is context only. The agenda also lists item 15.H (schedule a data center town hall; KFSK says late February) and item 17.A (update on large-scale electrical user and data center ordinances)."
+    }
+  ],
+  "new_sources_to_consider": [
+    {
+      "url": "https://petersburgak.api.civicclerk.com/v1/Events",
+      "why": "Petersburg Borough's CivicClerk API answers keyless, like the FNSB route. GetMeetingFileStream(fileId=N,plainText=true) returns agenda text. petersburgak.gov/meetings redirects to its portal."
+    },
+    {
+      "url": "https://r.jina.ai/https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=<id>",
+      "why": "Worked on December 24th to read an Online Public Notices PDF attachment as text (Law RFI 165953). The attachment id is shown on the notice's View.aspx page."
+    },
+    {
+      "url": "https://www.kfsk.org/?s=data+center",
+      "why": "KFSK's search page lists dated Petersburg data center coverage that never reaches the KTOO feed in time."
+    }
+  ],
+  "searches_used": 19,
+  "queries": [
+    "Fairbanks North Star Borough Assembly data center moratorium vote December 2026",
+    "Kreiss-Tomkins data center moratorium administrative order December 2026",
+    "Petersburg Borough Assembly data center moratorium adopted December 14 2026",
+    "Alaska legislator prefile bill artificial intelligence data center 2027 session",
+    "Murkowski Sullivan Begich artificial intelligence announcement December 2026",
+    "STAK Energy North Slope lease DNR reconsideration December 2026",
+    "Anchorage Assembly artificial intelligence ordinance December 2026",
+    "AIDEA Alaska Data Corporation board December 2026",
+    "Regulatory Commission of Alaska data center large load tariff December 2026",
+    "Alaska data center news December 21 2026",
+    "Alaska Native corporation subsidiary awarded artificial intelligence contract December 2026",
+    "University of Alaska artificial intelligence grant announced December 2026",
+    "Koniag Government Services Washington Headquarters Services Chief Digital and Artificial Intelligence Office contract $55 million",
+    "Alaska ends criminal investigation U.S. Senate election December 2026",
+    "Air Force AI data center JBER Eielson Clear developer selected lease December 2026",
+    "Alaska Office of Information Technology artificial intelligence policy state employees December 2026",
+    "Mat-Su Borough Assembly data center ordinance December 2026",
+    "Alaska artificial intelligence state legislature hearing OR bill OR task force December 2026 Juneau Independent",
+    "11th Airborne Division Alaska drone OR counter-UAS contract award December 2026"
+  ],
+  "feeds_read": [
+    "https://www.ktoo.org/feed/",
+    "https://alaskabeacon.com/feed/",
+    "https://www.juneauempire.com/feed/",
+    "https://www.akbizmag.com/feed/"
+  ],
+  "nothing_new": {
+    "searched": 19,
+    "queries": [
+      "Fairbanks North Star Borough Assembly data center moratorium vote December 2026",
+      "Kreiss-Tomkins data center moratorium administrative order December 2026",
+      "Petersburg Borough Assembly data center moratorium adopted December 14 2026",
+      "Alaska legislator prefile bill artificial intelligence data center 2027 session",
+      "Murkowski Sullivan Begich artificial intelligence announcement December 2026",
+      "STAK Energy North Slope lease DNR reconsideration December 2026",
+      "Anchorage Assembly artificial intelligence ordinance December 2026",
+      "AIDEA Alaska Data Corporation board December 2026",
+      "Regulatory Commission of Alaska data center large load tariff December 2026",
+      "Alaska data center news December 21 2026",
+      "Alaska Native corporation subsidiary awarded artificial intelligence contract December 2026",
+      "University of Alaska artificial intelligence grant announced December 2026",
+      "Koniag Government Services Washington Headquarters Services Chief Digital and Artificial Intelligence Office contract $55 million",
+      "Alaska ends criminal investigation U.S. Senate election December 2026",
+      "Air Force AI data center JBER Eielson Clear developer selected lease December 2026",
+      "Alaska Office of Information Technology artificial intelligence policy state employees December 2026",
+      "Mat-Su Borough Assembly data center ordinance December 2026",
+      "Alaska artificial intelligence state legislature hearing OR bill OR task force December 2026 Juneau Independent",
+      "11th Airborne Division Alaska drone OR counter-UAS contract award December 2026"
+    ],
+    "statement": "searched 19 queries, found 2 fresh stories against a minimum of 3. The whole ladder ran: all 4 feeds, the 10-query primary set, entity queries built from feed items, and the keyless routes (Federal Register API, NSF awards API, FNSB and Petersburg CivicClerk, governor's newsroom, OIT newsroom, Online Public Notices). It found nothing else on this beat dated December 9th or later that is both AI-related and not already covered. The in-window policy items are already covered (FY2028 budget and IT line, AIDEA Houston withdrawal on December 15th and 17th, STAK reconsideration on December 10th, Fairbanks Ordinance 2026-42 introduced December 17th with hearing January 14th) or are not AI items (RCA chair reappointment questions December 17th, CGI payroll-system cyberattack December 16th, Senate race probe closed December 16th)."
+  },
+  "dead_ends": [
+    "notice:226297 (ITB 2027-1000-0189, McGrath helicopter services, DNR, published December 21st): the notice page contains neither 'Copilot' nor any AI term, so the tracker hit is a false positive, most likely a helicopter co-pilot in the attachment. Its PDF was not read.",
+    "webapi.legistar.com/v1/{anchorage,matsu,kpb}/matters with a MatterIntroDate filter: all three answered HTTP 403 on December 24th. The keyless Legistar route in config/sources.yaml may now be closed, or may only refuse $filter on dates.",
+    "FNSB CivicClerk December 17th Assembly action memo (fileId 13556): the plainText stream came back empty. The agenda (fileId 13528) read fine and shows Ordinance 2026-42 introduced on consent, referred to Committee of the Whole on January 7th and advanced to a public hearing on January 14th.",
+    "Petersburg December 14th meeting minutes are not posted yet. The vote count rests on KFSK. Packet fileId 2031 (via GetMeetingFileStream, plainText=true) should carry the ordinance text and was not fetched.",
+    "UA Newswire December issues (uaf.edu/email/uanews/2026-12-15 and 2026-12-22) returned 404. The index lists 'UA News December 18' without a working link.",
+    "gvea.com returned a bot verification screen (December 24th), and chugachelectric.com/news returned 404.",
+    "Federal Register API, December 9th or later: no Alaska plus artificial intelligence document other than an HHS Head Start rule, no Alaska plus 'data center' document, and no DOE data center notice touching Alaska (so nothing yet on the Section 2117 Data Center Community Assistance Program).",
+    "NSF awards API, AK, December 1st to 24th: one award (2628482, UAF upper-atmosphere studies, $459,185), not AI.",
+    "Koniag IT Systems $55M WHS/CDAO contract: announced September 28th, 2026, with work in Falls Church, VA. Stale and not Alaskan; dropped.",
+    "Searches stopped at 19 of the 20-search cap. The search index returned almost nothing dated after December 15th for Alaska queries, so the late work ran by WebFetch on primary routes."
+  ],
+  "pdf_pending": [
+    {
+      "url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=165953",
+      "story": "Department of Law generative AI RFI (notice 226319)",
+      "need": "A direct extraction to confirm verbatim: Section D item 4's generative AI sentence, the claim types in Section 2, the 'Administrative Order 352' citation, and whether the 'data review initiative' named on the notice page appears anywhere in the PDF. Read once through r.jina.ai."
+    },
+    {
+      "url": "https://petersburgak.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2031,plainText=true)",
+      "story": "Petersburg Ordinance 2026-24A adoption",
+      "need": "The ordinance text as adopted: its data center definition (including any AI computing language), the study areas, and any exemptions."
+    }
+  ]
+}

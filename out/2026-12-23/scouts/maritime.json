@@ -1,0 +1,270 @@
+{
+  "beat": "Beat A, Maritime & Arctic [maritime]",
+  "stories": [
+    {
+      "story_title": "A neural network mapped the Gulf of Alaska seafloor from old sonar, at about 12 percent error",
+      "summary_2_sentences": "On December 22nd NOAA Fisheries' Alaska Fisheries Science Center published a feature on a two-stage machine learning workflow. A model trained on expert-annotated stereo-camera images labels the seabed, and a convolutional neural network then turns existing single-beam acoustic survey backscatter into Gulf of Alaska substrate maps (sand/mud, gravel, cobble, boulder, bedrock) with about 12 percent error. The method runs in near real time on twenty cloud virtual computers, and a cut-down two-frequency version (38 and 120 kHz) performs about as well as the full five-frequency one (18 to 200 kHz), so routine fisheries survey sonar can double as a habitat mapper.",
+      "why_it_matters_to_alaskans": "Gulf of Alaska trawl surveys and the stock assessments built on them depend on knowing where the bottom can be trawled and where fish live. Sonar the Oscar Dyson-class surveys already collect can now produce habitat and trawlability maps without new ship time, which bears on survey planning out of Kodiak and on habitat-based management.",
+      "the_numbers": [
+        {
+          "value": "about 12%",
+          "what": "error in predicted substrate composition",
+          "source_url": "https://www.fisheries.noaa.gov/feature-story/using-deep-learning-determine-substrate-types-gulf-alaska"
+        },
+        {
+          "value": "94% / 78%",
+          "what": "precision for sand and mud versus bedrock",
+          "source_url": "https://www.fisheries.noaa.gov/feature-story/using-deep-learning-determine-substrate-types-gulf-alaska"
+        },
+        {
+          "value": "20",
+          "what": "cloud virtual computers used for processing",
+          "source_url": "https://www.fisheries.noaa.gov/feature-story/using-deep-learning-determine-substrate-types-gulf-alaska"
+        },
+        {
+          "value": "5 vs 2 frequencies",
+          "what": "18, 38, 70, 120, 200 kHz model versus a 38 and 120 kHz model, with similar performance",
+          "source_url": "https://api.crossref.org/works/10.1002/lom3.70037"
+        },
+        {
+          "value": "under 30 m",
+          "what": "map resolution",
+          "source_url": "https://api.crossref.org/works/10.1002/lom3.70037"
+        },
+        {
+          "value": "95%",
+          "what": "agreement across survey years at similar locations",
+          "source_url": "https://api.crossref.org/works/10.1002/lom3.70037"
+        }
+      ],
+      "visual_potential": "Geography and composition. A Gulf of Alaska seabed around Kodiak Island tiled in five substrate classes; the ship's acoustic track as a line that 'paints' the map behind it; a five-tone versus two-tone frequency comparison bar; the 12 percent error as a hatched band.",
+      "primary_event": {
+        "kind": "release",
+        "date": "2026-12-22",
+        "url": "https://www.fisheries.noaa.gov/feature-story/using-deep-learning-determine-substrate-types-gulf-alaska",
+        "what": "NOAA Fisheries Alaska Fisheries Science Center publishes its feature on deep-learning seabed classification in the Gulf of Alaska (last updated December 23rd)"
+      },
+      "new_development": null,
+      "sources": [
+        {
+          "url": "https://www.fisheries.noaa.gov/feature-story/using-deep-learning-determine-substrate-types-gulf-alaska",
+          "outlet": "NOAA Fisheries, Alaska Fisheries Science Center",
+          "pub_date": "2026-12-22",
+          "author": "Alaska Fisheries Science Center (no individual byline)",
+          "primary_source": true
+        },
+        {
+          "url": "https://api.crossref.org/works/10.1002/lom3.70037",
+          "outlet": "Limnology and Oceanography: Methods 24(5) e70037, via Crossref",
+          "pub_date": "2026-02-19",
+          "author": "Karuna Agarwal, Christopher N. Rooper, Kresimir Williams",
+          "primary_source": true
+        }
+      ],
+      "confidence": "high",
+      "is_in_window": true,
+      "background_context": false
+    },
+    {
+      "story_title": "NMFS final rule: drones may patrol Hilcorp's Beaufort Sea ice roads for ringed seals through 2031",
+      "summary_2_sentences": "In a final five-year rule published December 22nd (FR Doc. 2026-26056, effective December 22nd, 2026 through December 22nd, 2031), NMFS authorized Hilcorp Alaska to take Arctic ringed seals incidental to building and maintaining sea-ice roads and trails off the North Slope: 65 Level B harassment takes and 4 serious injury or mortality takes. Route monitoring can be done by tracked vehicle or by unmanned aircraft, with UAS flown between 60 and 120 m and never directly over hauled-out seals, and night vision devices are required because the project area is completely dark from mid-November through mid-January.",
+      "why_it_matters_to_alaskans": "Federal regulators have written drone monitoring into a five-year North Slope permit, operating in polar night, for routes linking West Dock, Northstar, Spy Island, Oliktok Production Pad and Oooguruk. Ringed seals are a subsistence species, and the rule sets the observation standard for an industrial operation on the ice they use.",
+      "the_numbers": [
+        {
+          "value": "65 + 4",
+          "what": "Level B harassment takes plus serious injury or mortality takes of Arctic ringed seals over five years (13 and 0.8 a year)",
+          "source_url": "https://www.federalregister.gov/documents/full_text/text/2026/12/22/2026-26056.txt"
+        },
+        {
+          "value": "60 to 120 m",
+          "what": "required UAS flight altitude, with a maximum under 457 m",
+          "source_url": "https://www.federalregister.gov/documents/full_text/text/2026/12/22/2026-26056.txt"
+        },
+        {
+          "value": "150 m",
+          "what": "minimum distance from a suspected seal structure for routes and observation",
+          "source_url": "https://www.federalregister.gov/documents/full_text/text/2026/12/22/2026-26056.txt"
+        },
+        {
+          "value": "December 1 to May 31",
+          "what": "annual operating season",
+          "source_url": "https://www.federalregister.gov/documents/full_text/text/2026/12/22/2026-26056.txt"
+        }
+      ],
+      "visual_potential": "Network and timeline. Ice-road lines across the Beaufort shelf between the named pads, a drone sweep cone at 60 to 120 m, 150 m exclusion rings around lairs, and a dark band for mid-November to mid-January polar night across a December-to-May season bar.",
+      "primary_event": {
+        "kind": "decision",
+        "date": "2026-12-22",
+        "url": "https://www.federalregister.gov/documents/full_text/text/2026/12/22/2026-26056.txt",
+        "what": "NMFS publishes its final incidental take rule and LOA for Hilcorp's Beaufort Sea ice roads and trails, with UAS monitoring permitted and night vision required"
+      },
+      "new_development": null,
+      "sources": [
+        {
+          "url": "https://www.federalregister.gov/documents/full_text/text/2026/12/22/2026-26056.txt",
+          "outlet": "Federal Register (NOAA/NMFS)",
+          "pub_date": "2026-12-22",
+          "author": "National Marine Fisheries Service",
+          "primary_source": true
+        }
+      ],
+      "confidence": "medium",
+      "is_in_window": true,
+      "background_context": false
+    },
+    {
+      "story_title": "90 Anchorage students flew ROVs and launched an ocean glider at AOOS Ocean Technology Day",
+      "summary_2_sentences": "The Alaska Ocean Observing System posted on December 16th that its second annual Ocean Technology Day at the Bartlett High School pool gave about 90 students from Bartlett, Eagle River and West high schools hands-on time with ocean robotics. Every student piloted a mini ROV, and students practiced deploying and recovering an autonomous underwater glider, alongside Imaging FlowCytobots, hydrophones, drifters and mooring gear, with UAF CFOS, JOA Surveys, Prince William Sound Science Center and Alaska Sea Grant.",
+      "why_it_matters_to_alaskans": "Alaska's ocean observing network runs on autonomous gliders, buoys and automated plankton imagers, and this is the pipeline for the people who will operate them. The robotics hook is real but the news value is modest.",
+      "the_numbers": [
+        {
+          "value": "about 90",
+          "what": "students",
+          "source_url": "https://aoos.org/students-get-hands-on-with-ocean-tech/"
+        },
+        {
+          "value": "3",
+          "what": "Anchorage-area high schools",
+          "source_url": "https://aoos.org/students-get-hands-on-with-ocean-tech/"
+        },
+        {
+          "value": "2nd",
+          "what": "annual event",
+          "source_url": "https://aoos.org/students-get-hands-on-with-ocean-tech/"
+        }
+      ],
+      "visual_potential": "Quantity and instrument catalog. A pool cross-section with an ROV, a glider and a mooring with acoustic release, plus 90 dots across three school colors.",
+      "primary_event": {
+        "kind": "publication",
+        "date": "2026-12-16",
+        "url": "https://aoos.org/students-get-hands-on-with-ocean-tech/",
+        "what": "AOOS posts its account of the second annual Ocean Technology Day (event date not stated on the page)"
+      },
+      "new_development": null,
+      "sources": [
+        {
+          "url": "https://aoos.org/students-get-hands-on-with-ocean-tech/",
+          "outlet": "Alaska Ocean Observing System",
+          "pub_date": "2026-12-16",
+          "author": "AOOS",
+          "primary_source": true
+        }
+      ],
+      "confidence": "low",
+      "is_in_window": true,
+      "background_context": false
+    },
+    {
+      "story_title": "41 named wave buoys on one app, from Utqiagvik to Kuskokwim Bay: AOOS's Backyard Buoys 2026 recap",
+      "summary_2_sentences": "AOOS's December 10th recap counts 17 program-funded wave buoys in 2026 (14 deployed by the Alaska Eskimo Whaling Commission in Gambell, Savoonga, Point Hope, Wainwright and Utqiagvik, and 3 by Nalaquq in Kuskokwim Bay) plus 24 'Friends' buoys from ConocoPhillips, Polar LNG, USGS, YDFDA, the Alaska Coastal Cooperative and the Navy, all streaming real-time wave data to a phone app now offered in Yugtun. The largest wave recorded was 14.5 feet two miles from Wainwright, and buoys are planned next season at the Port of Nome and the Native Village of Afognak.",
+      "why_it_matters_to_alaskans": "Whaling crews and coastal hunters decide whether to launch using real-time wave readings from a community-run sensor network. The AI or ML hook is weak: the page describes networked autonomous sensors and does not mention machine learning.",
+      "the_numbers": [
+        {
+          "value": "41",
+          "what": "named buoys in total (17 funded, 24 Friends), plus unquantified CDIP, NDBC and MicroSwift buoys",
+          "source_url": "https://aoos.org/2026-backyard-buoys-recap/"
+        },
+        {
+          "value": "14",
+          "what": "buoys deployed by the Alaska Eskimo Whaling Commission in its fourth season",
+          "source_url": "https://aoos.org/2026-backyard-buoys-recap/"
+        },
+        {
+          "value": "14.5 ft",
+          "what": "largest wave, two miles from Wainwright",
+          "source_url": "https://aoos.org/2026-backyard-buoys-recap/"
+        },
+        {
+          "value": "6.75 ft",
+          "what": "highest seasonal average wave height, Cape Lisburne",
+          "source_url": "https://aoos.org/2026-backyard-buoys-recap/"
+        }
+      ],
+      "visual_potential": "Geography and network. A coastline map from Kuskokwim Bay to Utqiagvik with buoys sized by count per community, colored funded versus Friends, and wave-height spikes at Wainwright and Cape Lisburne.",
+      "primary_event": {
+        "kind": "publication",
+        "date": "2026-12-10",
+        "url": "https://aoos.org/2026-backyard-buoys-recap/",
+        "what": "AOOS publishes the 2026 Backyard Buoys season recap with deployment counts and wave maxima"
+      },
+      "new_development": null,
+      "sources": [
+        {
+          "url": "https://aoos.org/2026-backyard-buoys-recap/",
+          "outlet": "Alaska Ocean Observing System",
+          "pub_date": "2026-12-10",
+          "author": "AOOS",
+          "primary_source": true
+        }
+      ],
+      "confidence": "low",
+      "is_in_window": true,
+      "background_context": false
+    }
+  ],
+  "new_sources_to_consider": [
+    {
+      "url": "https://www.fisheries.noaa.gov/region/alaska#news",
+      "why": "The NOAA Fisheries Alaska region page lists new AFSC features (image paths show the upload month) and fetches cleanly. It surfaced the December 22nd deep-learning seabed story when 4 searches did not."
+    },
+    {
+      "url": "https://aoos.org/news/",
+      "why": "Dated AOOS news list that fetches cleanly; a first-party ocean observing source for this beat."
+    },
+    {
+      "url": "https://www.federalregister.gov/api/v1/documents.json?conditions[agencies][]=national-oceanic-and-atmospheric-administration&conditions[term]=Alaska&conditions[publication_date][gte]=2026-12-09",
+      "why": "A NOAA plus Alaska window sweep returned 12 documents in one fetch at no search cost. Pair it with the full_text/text route."
+    }
+  ],
+  "searches_used": 25,
+  "queries": [
+    "Coast Guard Alaska drone OR unmanned OR autonomous December 2026",
+    "Saildrone Alaska December 2026",
+    "NOAA Fisheries Alaska electronic monitoring artificial intelligence December 2026",
+    "AOOS Alaska Marine Heatwave Tracker launch",
+    "North Pacific Fishery Management Council December 2026 meeting action electronic monitoring trawl",
+    "icebreaker Arctic Security Cutter Alaska contract December 2026",
+    "\"Arctic District\" Coast Guard announces December 2026",
+    "deep sea mining Alaska Norton Sound BOEM lease sale December 2026",
+    "Alaska Marine Highway ferry AI OR technology December 2026",
+    "NOAA Alaska Fisheries Science Center machine learning OR \"computer vision\" December 2026",
+    "Bering Sea uncrewed OR autonomous vessel survey 2026 results announced December",
+    "Port of Nome WRDA 2026 passed Senate December national security Arctic deep draft",
+    "Shield AI OR Anduril OR Saronic Alaska Arctic maritime drone test December 2026",
+    "Kodiak OR Unalaska OR \"Dutch Harbor\" artificial intelligence OR drone fishing December 2026",
+    "NOAA Fisheries Alaska announces December 2026 uncrewed OR AI OR \"electronic monitoring\" award grant",
+    "Coast Guard cutter Bering Sea patrol December 2026 Alaska returns homeport",
+    "NOAA uncrewed systems Alaska announced December 2026",
+    "Bering Strait vessel transits 2026 season record Arctic shipping report December",
+    "subsea fiber cable Alaska Aleutians OR Arctic announcement December 2026",
+    "\"Alaska\" seabed mining moratorium Nome Kawerak December 2026 resolution",
+    "Marine Exchange of Alaska 2026 December vessel tracking AI OR satellite announcement",
+    "sea ice forecast machine learning Alaska Bering Chukchi December 2026 study",
+    "University of Alaska Fairbanks ocean OR fisheries AI OR robot OR drone news December 2026",
+    "Navy ICEX 2027 Beaufort Sea ice camp autonomous underwater Alaska announced",
+    "Alaska fishermen AI electronic monitoring halibut sablefish pilot results December 2026"
+  ],
+  "feeds_read": [
+    "https://www.ktoo.org/author/kucb/feed/",
+    "https://thecordovatimes.com/feed/",
+    "https://www.nomenugget.net/rss.xml",
+    "https://alaskaseagrant.org/feed/",
+    "https://www.ktoo.org/feed/",
+    "https://alaskabeacon.com/feed/",
+    "https://www.juneauempire.com/feed/",
+    "https://www.homernews.com/feed/"
+  ],
+  "nothing_new": null,
+  "dead_ends": [
+    "THE MINIMUM IS MET ON PAPER, BUT ONLY TWO CANDIDATES ARE STRONG: the NOAA deep-learning seabed map and the NMFS drone-monitoring rule, both dated December 22nd. Stories 3 and 4 (AOOS) are fresh primary records with a thin robotics or sensor hook and no AI. It is a Christmas-week news cycle and no Alaska maritime AI action turned up in 25 searches.",
+    "Fresh maritime leads WITH NO AI OR ROBOTICS HOOK, left out of stories on purpose. (1) Port of Nome in WRDA 2026: the Nome Nugget (December 22nd, Anna Lionas) reports the spending limit raised from $505 million to $1.4 billion and language calling the port 'serving a Federal interest in national security'; Seatrade (search snippet only, not read) says the Senate passed it unanimously on December 19th, pending signature. (2) The Nome Common Council voted 5-1 to support a temporary seabed mining moratorium (Nome Nugget, December 16th, Diana Haecker; meeting date and resolution number not stated). (3) NPFMC recommended just under 1.4 million t for 2027 Bering Sea pollock (KUCB via KTOO, December 9th), and NMFS adjusted 2027 TACs in the Federal Register on December 22nd.",
+    "Saildrone Voyager's Arctic mission from Dutch Harbor (about 3,600 nmi, two Bering Strait passages) was announced December 2nd, outside the 14-day window. Not returned.",
+    "AOOS Marine Heatwave Tracker: alaskabeacon.com article page 403 (December 22nd article). The AOOS primary post is dated December 7th, outside the window, and there is no AI.",
+    "The Coast Guard newsroom (news.uscg.mil press release 4499851) and the Arctic District news page on pacificarea.uscg.mil both returned 403. No December 2026 Arctic District action was found by search.",
+    "thecordovatimes.com/feed/ returned an empty body.",
+    "The federalregister.gov HTML document pages redirect to unblock.federalregister.gov. The full_text/text/YYYY/MM/DD/<docnum>.txt route worked for 2026-25891 and 2026-26056. The last 22,664 characters of 2026-26056 were not read, so ice-road mileage is unconfirmed.",
+    "Federal Register observer program information collection (2026-25891, December 21st, OMB 0648-0593, 2,086 vessels, 14,709 burden hours, comments due February 19th, 2027) does not mention electronic monitoring, so it is not an AI story.",
+    "NSF Awards API, AK, December 1st to 23rd: one award (2628482, UAF upper atmosphere, $459,185) with no maritime or AI content.",
+    "No PDFs pending: no primary PDF was needed for the returned candidates."
+  ]
+}

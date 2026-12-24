@@ -18,12 +18,20 @@
    ]
   },
   "research": {
+   "status": "done",
+   "artifacts": [
+    "out/2026-12-23/scouts/",
+    "out/2026-12-23/findings_merged.json",
+    "out/2026-12-23/pdf/"
+   ],
+   "scout_gate": "PASS (5 FULL, policy EMPTY_DECLARED 2/3)"
+  },
+  "claims": {
    "status": "in_progress",
    "artifacts": [
-    "out/2026-12-23/briefs/"
+    "out/2026-12-23/briefs/3-1-fact-checker-1.md"
    ]
   },
-  "claims": "pending",
   "docket": "pending",
   "gas_watch": "pending",
   "selection": "pending",

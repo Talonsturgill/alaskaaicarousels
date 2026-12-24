@@ -11,3 +11,8 @@
 - Scouts have no Write/Bash: main session must save each scout's final JSON verbatim to out/2026-12-23/scouts/<key>.json. Briefs ask for `pdf_pending` (unread primary PDFs); next runner extracts them with scripts/fetch_pdf_text.py.
 - Next runner: Phase 2 at "persist + freshness_gate.py scouts"; a THIN scout is re-briefed once; then Phase 3.
 - Policy leads: agency_watch candidates notice 226319 (Law RFI, generative AI, 12-23) and 226297 (DNR McGrath helicopter ITB, "Copilot" likely a false hit), both uncovered.
+- Phase 2 DONE: freshness_gate scouts PASS (maritime/science/power/field/community FULL, policy EMPTY_DECLARED 2/3, no re-brief owed). Merged findings: out/2026-12-23/findings_merged.json (16 groups; Petersburg, FNSB moratorium, NMFS UAS seal rule, AOOS buoys, AOOS ROV each found by 2 to 3 scouts).
+- pdf_pending extracted to out/2026-12-23/pdf/: law_rfi_226319.txt (Law RFI cites "generative AI" and AO 352), petersburg_ord_2026-24A(_excerpt).txt (Dec 14 packet, moratorium expires 2027-09-30), petersburg_ord_list.txt (stale, shows only 11.16 reading), fnsb_ord_2026-42_excerpt.txt (5 MW or 40,000 sq ft, through June 30, 2028). FNSB packet fileId 13545 plainText=true is text, not PDF.
+- Open: Petersburg vote count conflict (scouts 5-2 vs packet minutes 4-3 of an earlier reading); fact-checker told to settle or kill.
+- Phase 3 started (run_cost phase 3 marked). Fact-checker brief: out/2026-12-23/briefs/3-1-fact-checker-1.md; it writes out/2026-12-23/claims.json itself.
+- Next runner: Phase 3 at "claims_check.py --date 2026-12-23" (fix field names with --schema re-prompt if exit 1), then mark claims done, checkpoint, go to Phase 3.5.
