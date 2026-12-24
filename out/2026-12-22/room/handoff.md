@@ -65,3 +65,14 @@ its animatic, then the video-judge scores (`submit score`).
 
 ## Gemini takes left
 2 for this post (16 of 18 spent). None spent at this stage.
+
+## Round 1 fact fix (phase runner, 2026-12-24)
+- Director's answers copied to `room/review/r1/debate_r1.json` (full) and `room/review/r1/debate.json` (the
+  submitted debate object); plan to `room/review/r1/scene_plan_r1fix.json` (copies in `room/film/`).
+- `submit debate` ACCEPTED (f1, f2 accept, picture only). `scene_plan.py validate` PASS 0 hard 0 notes;
+  `submit plan` ACCEPTED, plan_sha 68c4c20a... Round stays `room`; the judge now needs the new plan's animatic.
+- Re-measure of voice_timing.json skipped: no documented no-take command (`scene_plan.py lock --words` needs
+  faster-whisper word times nobody has made), and the plan was not re-snapped (director: ship as returned).
+- No fact-checker re-look owed by the room before the judge. Status shows round_cap 1: the next judge score
+  ends the plan loop. Next: producer brief `briefs/5-room-r1b-producer-animatic.md` (outputs `film/r1b/`), then
+  `briefs/5-room-r1-video-judge.md` (now pointed at r1b).

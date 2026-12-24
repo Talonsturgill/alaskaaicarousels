@@ -107,7 +107,19 @@
         "out/2026-12-22/score_report_cycle2.json"
       ]
     },
-    "ship": "pending",
+    "ship": {
+      "status": "done",
+      "artifacts": [
+        "runs/2026-12-22/",
+        "docs/ (site_build --date 2026-12-24, main's build date)",
+        "ledger/topics.json",
+        "ledger/artwork.json",
+        "ledger/instincts.json",
+        "knowledge/FIELD_NOTES.md",
+        "knowledge/TECHNIQUE_LIBRARY.md"
+      ],
+      "note": "ship_images OK (19 files 41.66M to 2.73M), shrink_pdfs 3.21M to 2.40M, parsers/scanner_sync/docket_dates/seo/site_fresh all exit 0, docket_alerts dry-run: no alerts due (not run live: no email in this extra run), prune_runs nothing old enough, completion gate: copy_sync PASS, gate_status --require 0 FAIL, verify-pasted PASS. PR opened ready, NOT merged (Phase 12). No social post in Phase 11: delivery runs after merge and Gmail."
+    },
     "upgrade": "pending",
     "gmail": "pending",
     "retro": "pending",

@@ -8,7 +8,7 @@
  "debate_round": 0,
  "cut_round": 0,
  "suspicious": false,
- "plan_sha": "33236e03dec5bc37d8a7652c84e26d5d24a0df08b99e04d5417fd5b952cf2a57",
+ "plan_sha": "68c4c20a5df7d9389402c242d733474b276179622822b2bed3dfd7e17bd4bf91",
  "voice_sha": "92a2a5c1244a148e4cbbbc256cb55eeed4064030306dda79f3b98d7b05ace1b1",
  "plan_verdict": null,
  "final": {},
@@ -136,6 +136,13 @@
    "event": "debated",
    "accepted": true,
    "notes": 2
+  },
+  {
+   "at": "2026-12-24T18:24:18Z",
+   "round": "room",
+   "event": "plan validated",
+   "plan_sha": "68c4c20a5df7d9389402c242d733474b276179622822b2bed3dfd7e17bd4bf91",
+   "scored_notes": 0
   }
  ],
  "review_round": 0,

@@ -387,11 +387,15 @@ const SEAL = {x: 42, y: -130};
 const LAIR = {x: 40, y: 130};
 const R50EDGE = SEAL.y - Math.sqrt(50 * 50 - SEAL.x * SEAL.x); // where the old road enters the 50 m ring
 const STOPY = R50EDGE - 2 - 4.25; // grader center when it brakes: its blade one blade width outside the ring
-const bump = (y: number) => ss((y - STOPY) / 60) * ss((480 - y) / 130);
+// r1b (C10, C11): the new route branches 32 m north of the stop point, so the grader and the road keep well clear of the seal's 50 m ring
+const BRANCHY = STOPY - 32;
+// r1b (C11): the 150 m ring is measured to the road's inner edge plus a bare ice strip, not the centerline
+const LAIR_CLEAR = 175;
+const bump = (y: number) => ss((y - BRANCHY) / 60) * ss((480 - y) / 130);
 const routeX = (y: number, A: number) => -A * bump(y);
 const minDist = (A: number) => {
   let m = 1e9;
-  for (let y = STOPY; y <= 700; y += 0.5) {
+  for (let y = BRANCHY; y <= 700; y += 0.5) {
     const d = Math.hypot(routeX(y, A) - LAIR.x, y - LAIR.y);
     if (d < m) m = d;
   }
@@ -401,7 +405,7 @@ const ROUTE_A = (() => {
   let lo = 0, hi = 400;
   for (let i = 0; i < 60; i++) {
     const mid = (lo + hi) / 2;
-    if (minDist(mid) < 150) lo = mid;
+    if (minDist(mid) < LAIR_CLEAR) lo = mid;
     else hi = mid;
   }
   return (lo + hi) / 2;
@@ -473,10 +477,10 @@ const RingWorld: React.FC<WorldOpts> = (o) => {
         <line x1={rx0 - roadW / 2} y1={P(0, top)[1]} x2={rx0 - roadW / 2} y2={P(0, STOPY)[1]} stroke={C.sb} strokeWidth={3} />
         <line x1={rx0 - roadW / 2} y1={P(0, 480)[1]} x2={rx0 - roadW / 2} y2={P(0, bot)[1]} stroke={C.sb} strokeWidth={3} />
         {/* new route as it is laid */}
-        {o.rerouted && o.routeTo > STOPY + 1 && (
+        {o.rerouted && o.routeTo > BRANCHY + 1 && (
           <g>
-            <path d={routeD(STOPY, o.routeTo, P)} stroke={C.road} strokeWidth={roadW} fill="none" strokeLinecap="round" />
-            <path d={routeD(STOPY, o.routeTo, P, -roadW / 2 / k)} stroke={C.sb} strokeWidth={3} fill="none" opacity={0.8} />
+            <path d={routeD(BRANCHY, o.routeTo, P)} stroke={C.road} strokeWidth={roadW} fill="none" strokeLinecap="round" />
+            <path d={routeD(BRANCHY, o.routeTo, P, -roadW / 2 / k)} stroke={C.sb} strokeWidth={3} fill="none" opacity={0.8} />
           </g>
         )}
         </g>
@@ -977,12 +981,12 @@ const RingShot: React.FC<SP & {shot: string}> = ({t, T, s0, s1, shot}) => {
     stake = true;
     // grader on the new route from 'rerouted'
     const lay = ramp(t, T.rerouted, s1);
-    const gy = lerp(STOPY, STOPY + 62, EASE.inOut(ramp(t, T.rerouted, s1)));
+    const gy = lerp(BRANCHY, BRANCHY + 62, EASE.inOut(ramp(t, T.rerouted, s1)));
     const dyy = 1.5;
     const ddx = routeX(gy + dyy, ROUTE_A) - routeX(gy - dyy, ROUTE_A);
     const heading = (Math.atan2(-ddx, 2 * dyy) * 180) / Math.PI;
     rerouted = t >= T.rerouted;
-    routeTo = shot === 's5b' ? 700 : lerp(STOPY, 700, EASE.inOut(ramp(t, T.rerouted, T.lair - 0.3)));
+    routeTo = shot === 's5b' ? 700 : lerp(BRANCHY, 700, EASE.inOut(ramp(t, T.rerouted, T.lair - 0.3)));
     oldDash = shot === 's5b' ? 1 : EASE.standard(ramp(t, T.rerouted, T.around + 0.6));
     hollow = shot === 's5b' ? 1 : ramp(t, T.around + 0.6, T.around + 1.0);
     const sw = EASE.standard(ramp(t, T.rerouted - 0.05, T.rerouted + 0.3));
