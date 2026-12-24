@@ -58,11 +58,12 @@
     return function (x, y) {
       var u = (x * sw - y * cw), v = (x * cw + y * sw);      // u along the wind
       var wob = 9 * AK.simplex2(u / 310 + off, v / 260 - off);
-      var n = AK.fbm2(u / len + 3.1 + off, (v + wob) / wid - 1.7, { octaves: 4 });
-      var r = 1 - Math.sqrt(n * n + 0.004); r = r < 0 ? 0 : r; r = r * r * (0.55 + 0.45 * r);  // crest lines, rounded so they read as drifts not scratches
-      var n2 = AK.fbm2(u / (len * 0.45) - 8.2, (v - wob) / (wid * 0.42) + 4.4 + off, { octaves: 3 });
-      var patch = ss(-0.25, 0.35, AK.simplex2(x / 420 + 11 + off, y / 380 - 5));   // bare polished patches between drifts
-      return amp * patch * (r * 1.0 + 0.32 * n2) + swell * AK.simplex2(x / 540 - 2 + off, y / 470 + 6);
+      var n = AK.fbm2(u / len + 3.1 + off, (v + wob) / wid - 1.7, { octaves: 3 });
+      var r = 1 - Math.sqrt(n * n + 0.004); r = r < 0 ? 0 : r; r = r * r * (0.55 + 0.45 * r);
+      var tq = n * 11; tq = tq / Math.sqrt(1 + tq * tq); r *= 0.7 + 0.3 * tq;              // steep lee, long windward back: one lit face, one cast shadow  // crest lines, rounded so they read as drifts not scratches
+      var n2 = AK.fbm2(u / (len * 0.45) - 8.2, (v - wob) / (wid * 0.42) + 4.4 + off, { octaves: 2 });
+      var patch = 0.28 + 0.72 * ss(-0.55, 0.6, AK.simplex2(x / 420 + 11 + off, y / 380 - 5));   // bare polished patches between drifts
+      return amp * patch * (r * 1.0 + 0.2 * n2) + swell * AK.simplex2(x / 540 - 2 + off, y / 470 + 6);
     };
   };
 
@@ -164,7 +165,7 @@
     /* two separable box passes: the march decides lit or not per lattice node,
      * and an unblurred decision prints the lattice as a staircase on every edge */
     var tmp = new Float32Array(gw * gh);
-    for (var pass = 0; pass < 2; pass++) {
+    for (var pass = 0; pass < 3; pass++) {
       for (j = 0; j < gh; j++) for (i = 0; i < gw; i++) {
         var q = j * gw + i;
         tmp[q] = (out[q - (i > 0 ? 1 : 0)] + 2 * out[q] + out[q + (i < gw - 1 ? 1 : 0)]) * 0.25;

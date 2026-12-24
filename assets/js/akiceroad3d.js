@@ -174,11 +174,25 @@ export function build(THREE, AKT, R, o) {
   /* ---- furniture ---- */
   const wood = new THREE.MeshStandardMaterial({ color: 0xC9B08A, roughness: 0.8 });
   const gold = new THREE.MeshStandardMaterial({ color: 0xFFC72C, roughness: 0.55, emissive: 0xFFC72C, emissiveIntensity: o.goldGlow == null ? 0.35 : o.goldGlow });
+  function snowDrift() { return new THREE.MeshStandardMaterial({ color: col(o.snow || '#F3F6F8'), roughness: 0.93 }); }
   function stake(x, z, opts) {
     opts = opts || {};
     const h = opts.h || 1.4, wdt = opts.w || 0.05, g = new THREE.Group();
     const lath = new THREE.Mesh(new THREE.BoxGeometry(wdt, h, wdt * 0.36), wood); lath.position.y = h / 2;
     const top = new THREE.Mesh(new THREE.BoxGeometry(wdt * 1.04, h * 0.14, wdt * 0.4), gold); top.position.y = h * 0.936; top.userData.part = 'gold';
+    if (opts.detail) {
+      /* a near stake: sawn grain on the lath, rime on the windward edge, a drift at the foot */
+      const gc = document.createElement('canvas'); gc.width = 64; gc.height = 512; const gx = gc.getContext('2d'), gr = AK.rng(seed + 77);
+      gx.fillStyle = '#C9B08A'; gx.fillRect(0, 0, 64, 512);
+      for (let i = 0; i < 70; i++) { const px = gr() * 64; gx.strokeStyle = 'rgba(' + (gr() < 0.6 ? '92,70,44' : '236,220,190') + ',' + (0.1 + gr() * 0.22) + ')'; gx.lineWidth = 0.6 + gr() * 1.6; gx.beginPath(); gx.moveTo(px, 0); gx.bezierCurveTo(px + (gr() - 0.5) * 9, 170, px + (gr() - 0.5) * 9, 340, px + (gr() - 0.5) * 6, 512); gx.stroke(); }
+      for (let i = 0; i < 3; i++) { const kx = 14 + gr() * 36, ky = 60 + gr() * 380; gx.fillStyle = 'rgba(84,60,38,0.5)'; gx.beginPath(); gx.ellipse(kx, ky, 3.5, 7, 0, 0, 6.3); gx.fill(); }
+      const gt = new THREE.CanvasTexture(gc); gt.anisotropy = 8;
+      lath.material = new THREE.MeshStandardMaterial({ map: gt, roughness: 0.85 });
+      const rm = new THREE.MeshStandardMaterial({ color: 0xF2F6FA, roughness: 0.95 });
+      const rime = new THREE.Mesh(new THREE.BoxGeometry(wdt * 0.07, h * 0.46, wdt * 0.16), rm); rime.position.set(-wdt * 0.5, h * 0.27, wdt * 0.1); g.add(rime);
+      if (opts.drift !== false) {
+      const drift = new THREE.Mesh(new THREE.SphereGeometry(1, 28, 14), snowDrift()); drift.scale.set(wdt * 3.4, h * 0.05, wdt * 1.9); drift.position.set(wdt * 1.3, -0.02, 0); g.add(drift); }
+    }
     g.add(lath, top); g.position.set(x, groundY(x, z) - 0.03, z); g.rotation.y = opts.yaw || 0.5; g.rotation.z = opts.lean || 0.02;
     g.traverse(m => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
     R.scene.add(g); g.userData.top = top; return g;
@@ -299,7 +313,7 @@ export function build(THREE, AKT, R, o) {
       const hb = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.34, 20), trim); hb.rotation.z = Math.PI / 2; hb.position.set(wx, 0.46, wz); g.add(hb);
     }
     if (opts.doors) for (const sgn of [-1, 1]) {                    // front doors, hinged at the front, swung out
-      const d = new THREE.Group(); d.position.set(sgn * 0.95, 0, -1.0); d.rotation.y = sgn * 1.12;
+      const d = new THREE.Group(); d.position.set(sgn * 0.95, 0, -1.0); d.rotation.y = sgn * (opts.swing == null ? 1.12 : opts.swing);
       const lowr = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.72, 1.12), paint); lowr.position.set(0, 1.22, 0.56);
       const frame = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.52, 1.06), glass); frame.position.set(0, 1.84, 0.56);
       const rail = new THREE.Mesh(new THREE.BoxGeometry(0.075, 0.07, 1.12), paint); rail.position.set(0, 2.12, 0.56);
