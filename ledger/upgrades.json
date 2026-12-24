@@ -4238,7 +4238,7 @@
    ],
    "verification": "render.py + qa.py on out/2026-12-23/slides (9 OK, 0 errors, qa WARN exit 0, same warns as shipped) and examples/demo-deck (4 OK, qa WARN exit 0); assemble.py end to end: this run's deck vector PDF 6.81 MB (was 41.06), 5 alpha images converted, text of all 9 pages identical; demo deck vector PDF 5.73 MB, 3 converted. tests/assemble_alpha_jpeg_verify.py ALL HOLD (SMasks byte-identical, worst page error 40.11 dB) and fails on HEAD's assemble.py (no jpeg_alpha_colour).",
    "rollback": "revert the upgrade(2026-12-23) commit, or set ALPHA_MIN_BYTES very high in assemble.py to disable the pass",
-   "commit": "pending"
+   "commit": "73e2e435a"
   },
   {
    "run_date": "2026-12-23",
@@ -4254,7 +4254,7 @@
    ],
    "verification": "python3 scripts/sound_check.py --self-test passed (drift and planted rows ok); voice_band_drift on HEAD's three sheets names all three as '15 to 24, the gate is 21 to 26'. No threshold moved. runbook_split.py rewrote START.md.",
    "rollback": "revert the upgrade(2026-12-23) commit",
-   "commit": "pending"
+   "commit": "73e2e435a"
   },
   {
    "run_date": "2026-12-23",
@@ -4268,7 +4268,7 @@
    ],
    "verification": "tests/run_guard_missed_nights_verify.py ALL HOLD (5 nights named, a checkpoint and a partial run excluded, no line the day after, null with no shipped run); tests/run_guard_anchorage_verify.py ALL HOLD; live run_guard --run-date 2026-12-23 names 2026-12-18 to 2026-12-22, exit 3 as before.",
    "rollback": "revert the upgrade(2026-12-23) commit",
-   "commit": "pending"
+   "commit": "73e2e435a"
   },
   {
    "run_date": "2026-12-23",
@@ -4281,7 +4281,7 @@
    ],
    "verification": "python3 tests/test_owner_rules.py: 37 tests OK (3 failures before, all round-cap, all cured by the env alone). No gate or rule changed.",
    "rollback": "revert the upgrade(2026-12-23) commit",
-   "commit": "pending"
+   "commit": "73e2e435a"
   }
  ],
  "scan_log": [
