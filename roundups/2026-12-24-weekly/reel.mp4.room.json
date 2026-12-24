@@ -1,0 +1,65 @@
+{
+ "stage": "cut",
+ "cut_round": 1,
+ "video": "out/2026-12-24-weekly/build/video/final.mp4",
+ "sha256": "d7a3bd251f9bcfe065286330b34acb1c92f1c900fba6eb36acf2fba2db767a44",
+ "voice_only_sha256": null,
+ "voice_only": null,
+ "square_sha256": "deccb6cc6fd2b1c03af5c7a58e415c299c93063b2129d09b9f4cc5d5182067ab",
+ "square": "out/2026-12-24-weekly/build/video/final_square.mp4",
+ "plan_sha": "a91c04b4d6b1f0a11b05a8330f50a765a67a2111c70b1417fcd1dba623449f4a",
+ "voice_sha": "d867258304aef1894eb040b40d000c3d743ad326d0cadea946c204395a0ac086",
+ "total": 79,
+ "bar": 85,
+ "hard_fails": [],
+ "transcript_match": 0.914,
+ "fixes": [
+  {
+   "rule": "hook_test",
+   "problem": "judge: no on Passes all four hook-test questions (carried from score_cut.json (locked voice unchanged, d8672583). Q1, Q3 and Q4 pass, Q2 fails: l1 0.15-5.82s is a count, a who and a date, and nobody gains or loses anything (narration.json hook_stake 'four Alaska AI moves this week' is a count, not a stake))",
+   "route": "plan",
+   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
+  },
+  {
+   "rule": "links_but_therefore",
+   "problem": "judge: no on Every link BUT or THEREFORE (carried: beats b1 and b3 still link_to_next 'AND THEN' (locked voice, unchanged))",
+   "route": "beats",
+   "fix": "rebreak the story (round 1): five to eight beats linked by BUT or THEREFORE, then re-voice and replan"
+  },
+  {
+   "rule": "stake_line",
+   "problem": "judge: no on Stake line present (carried: no line l1-l6 says who gains or loses. Each reports an action (asked, opened, maps, won't count, holds))",
+   "route": "beats",
+   "fix": "rebreak the story (round 1): five to eight beats linked by BUT or THEREFORE, then re-voice and replan"
+  },
+  {
+   "rule": "one_fact_per_sentence",
+   "problem": "judge: no on One new fact per sentence (carried: l6 34.53-42.84s carries two facts in 25 words (answers due January 12th, hearing January 14th), and l1 'a Fairbanks hearing comes next' 4.09-5.82s is a preview line (S4))",
+   "route": "beats",
+   "fix": "rebreak the story (round 1): five to eight beats linked by BUT or THEREFORE, then re-voice and replan"
+  },
+  {
+   "rule": "length_l3",
+   "problem": "judge: no on Length within L3 (44.27s (handoff, d7a3bd25) against the L3 default of 20-35s, with no 70% 3s hold shown)",
+   "route": "plan",
+   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
+  }
+ ],
+ "pass": false,
+ "review_round": 2,
+ "at": "2026-12-24T12:58:23Z",
+ "released_why": "review reached ten percent of the run's spend (owner, December 10th, 2026)",
+ "released_at_cap": true,
+ "released": {
+  "video": "out/2026-12-24-weekly/build/video/final.mp4",
+  "sha256": "d7a3bd251f9bcfe065286330b34acb1c92f1c900fba6eb36acf2fba2db767a44",
+  "voice_only": null,
+  "voice_only_sha256": null,
+  "square": "out/2026-12-24-weekly/build/video/final_square.mp4",
+  "square_sha256": "deccb6cc6fd2b1c03af5c7a58e415c299c93063b2129d09b9f4cc5d5182067ab",
+  "total": 79,
+  "hard_fails": []
+ },
+ "next": "passed",
+ "state": "/home/user/alaskaaicarousels/out/2026-12-24-weekly/room/state.json"
+}
