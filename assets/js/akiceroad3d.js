@@ -295,28 +295,34 @@ export function build(THREE, AKT, R, o) {
     const dark = new THREE.MeshStandardMaterial({ color: 0x1b2026, roughness: 0.75 }), trim = new THREE.MeshStandardMaterial({ color: 0xAEB9C2, roughness: 0.35, metalness: 0.6 });
     const glass = new THREE.MeshStandardMaterial({ color: 0x9FB6C8, roughness: 0.08, metalness: 0.5 }), bedm = new THREE.MeshStandardMaterial({ color: 0x2A323B, roughness: 0.8 });
     const box = (w, h, d, m, px, py, pz) => { const bx = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); bx.position.set(px, py, pz); g.add(bx); return bx; };
-    box(1.98, 0.5, 5.75, paint, 0, 0.92, 0);                        // sill line
-    box(1.9, 0.38, 1.55, paint, 0, 1.34, -2.05);                    // hood
-    box(1.86, 0.5, 1.9, paint, 0, 1.32, -0.35);                     // cab, lower
-    box(1.7, 0.6, 1.5, paint, 0, 1.86, -0.25);                      // cab, greenhouse
-    box(1.74, 0.46, 0.06, glass, 0, 1.86, -1.01).rotation.x = -0.28;       // windshield
-    box(1.56, 0.42, 0.05, glass, 0, 1.88, 0.52);                    // rear window
-    for (const sgn of [-1, 1]) box(0.05, 0.4, 1.2, glass, sgn * 0.86, 1.88, -0.25);
-    for (const sgn of [-1, 1]) box(0.1, 0.52, 2.2, paint, sgn * 0.925, 1.42, 1.75);   // bed walls
-    box(1.98, 0.52, 0.1, paint, 0, 1.42, 2.83);                     // tailgate
-    box(1.78, 0.06, 2.1, bedm, 0, 1.2, 1.75);                       // bed floor
-    box(1.66, 0.14, 0.03, trim, 0, 1.5, 2.89);                      // tailgate handle band
-    box(2.04, 0.2, 0.16, trim, 0, 0.72, 2.9); box(2.04, 0.22, 0.16, trim, 0, 0.74, -2.9);    // bumpers
-    for (const sgn of [-1, 1]) { box(0.2, 0.3, 0.05, trim, sgn * 0.86, 1.4, 2.9); box(0.3, 0.16, 0.05, trim, sgn * 0.76, 1.27, -2.9); }
+    /* the body is one side profile, extruded across the width with a bevel, so the
+     * silhouette reads as a pickup from any angle: hood, raked screen, cab, open bed, arches */
+    const sh = new THREE.Shape(), ar = 0.6, aa = Math.asin(0.16 / ar), ax0 = Math.cos(aa) * ar;
+    sh.moveTo(-2.84, 0.62); sh.lineTo(-1.85 - ax0, 0.62); sh.absarc(-1.85, 0.46, ar, Math.PI - aa, aa, true);
+    sh.lineTo(1.8 - ax0, 0.62); sh.absarc(1.8, 0.46, ar, Math.PI - aa, aa, true); sh.lineTo(2.84, 0.62);
+    sh.lineTo(2.88, 1.64); sh.lineTo(0.66, 1.66); sh.lineTo(0.56, 2.16); sh.quadraticCurveTo(0.52, 2.22, 0.4, 2.22);
+    sh.lineTo(-0.66, 2.22); sh.quadraticCurveTo(-0.8, 2.22, -0.9, 2.1); sh.lineTo(-1.4, 1.62); sh.lineTo(-2.62, 1.52);
+    sh.quadraticCurveTo(-2.86, 1.48, -2.88, 1.22); sh.lineTo(-2.84, 0.62);
+    const bodyG = new THREE.ExtrudeGeometry(sh, { depth: 1.8, bevelEnabled: true, bevelSize: 0.06, bevelThickness: 0.06, bevelSegments: 3, curveSegments: 14 });
+    const body = new THREE.Mesh(bodyG, paint); body.rotation.y = -Math.PI / 2; body.position.set(0.9, 0, 0); g.add(body); body.userData.faceted = true;
+    box(1.6, 0.66, 0.03, glass, 0, 1.87, -1.185).rotation.x = Math.PI / 4.3;      // windshield, on the rake
+    box(1.52, 0.36, 0.03, glass, 0, 1.94, 0.6);                     // rear window
+    for (const sgn of [-1, 1]) { box(0.03, 0.34, 0.62, glass, sgn * 0.962, 1.92, 0.12); if (!opts.doors) box(0.03, 0.34, 0.66, glass, sgn * 0.962, 1.92, -0.58); }
+    box(1.46, 0.34, 4.9, dark, 0, 0.5, 0);                          // underbody, so the axles don't read as stilts
+    box(1.62, 0.05, 2.04, bedm, 0, 1.655, 1.76);                    // the open bed, seen as its dark floor
+    box(1.5, 0.1, 0.03, trim, 0, 1.3, 2.925);                       // tailgate handle band
+    box(2.0, 0.2, 0.14, trim, 0, 0.72, 2.92); box(2.0, 0.22, 0.14, trim, 0, 0.76, -2.93);    // bumpers
+    for (const sgn of [-1, 1]) { box(0.16, 0.34, 0.04, trim, sgn * 0.84, 1.36, 2.93); box(0.3, 0.14, 0.04, trim, sgn * 0.72, 1.3, -2.935); }
+    if (opts.doors) for (const sgn of [-1, 1]) box(0.03, 1.22, 0.98, dark, sgn * 0.963, 1.42, -0.5);   // the open door ways
     for (const wx of [-0.95, 0.95]) for (const wz of [-1.85, 1.8]) {
       const w = new THREE.Mesh(new THREE.CylinderGeometry(0.46, 0.46, 0.32, 28), dark); w.rotation.z = Math.PI / 2; w.position.set(wx, 0.46, wz); g.add(w);
       const hb = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.34, 20), trim); hb.rotation.z = Math.PI / 2; hb.position.set(wx, 0.46, wz); g.add(hb);
     }
     if (opts.doors) for (const sgn of [-1, 1]) {                    // front doors, hinged at the front, swung out
       const d = new THREE.Group(); d.position.set(sgn * 0.95, 0, -1.0); d.rotation.y = sgn * (opts.swing == null ? 1.12 : opts.swing);
-      const lowr = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.72, 1.12), paint); lowr.position.set(0, 1.22, 0.56);
-      const frame = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.52, 1.06), glass); frame.position.set(0, 1.84, 0.56);
-      const rail = new THREE.Mesh(new THREE.BoxGeometry(0.075, 0.07, 1.12), paint); rail.position.set(0, 2.12, 0.56);
+      const lowr = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.9, 1.02), paint); lowr.position.set(0, 1.2, 0.51);
+      const frame = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.42, 0.9), glass); frame.position.set(0, 1.88, 0.51);
+      const rail = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.07, 1.02), paint); rail.position.set(0, 2.12, 0.51); const post = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.5, 0.07), paint); post.position.set(0, 1.88, 0.985); d.add(post);
       d.add(lowr, frame, rail); g.add(d);
     }
     g.position.set(x, -0.14, z); g.rotation.y = yaw || 0;
