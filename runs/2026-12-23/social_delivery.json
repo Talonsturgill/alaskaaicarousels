@@ -1,0 +1,125 @@
+{
+ "edition_id": "2026-12-23",
+ "checked_at": "2026-12-24T11:00:00Z",
+ "reel": {
+  "video": "out/2026-12-23/reel/video/film_final.mp4",
+  "sha256": "110abd08490b257f2a2de31f19398d1ebe6037d3de1a4f6efc0373bd1d58eb3e",
+  "square": "out/2026-12-23/reel/video/film_final_square.mp4",
+  "square_sha256": "b7339f0cf93ee76737459f1f08c7f3bea6f8e860b73b5f5017120ef066143a61",
+  "room": "cut passed 2026-12-24T10:49:08Z, total 87, no hard fails, review_round 2",
+  "music": "Blue Feather",
+  "track_id": "blue_feather",
+  "music_log": "off (mixed with --track at the room's music fix; play not logged)",
+  "credit": "Music \"Blue Feather\" by Kevin MacLeod (incompetech.com) / Licensed under CC BY 4.0, creativecommons.org/licenses/by/4.0 / Trimmed and mixed for this video",
+  "voice": "Sulafat via gemini-3.1-flash-tts-preview",
+  "narration_source": "out/2026-12-23/narration.json",
+  "voice_over_music_db": 23.0
+ },
+ "deck_format": "video (Reel) on facebook, instagram, tiktok, youtube, linkedin (square), x, threads, bluesky, telegram; photos (designed pin) on pinterest",
+ "story_guard": {
+  "verdict": "repeat",
+  "blocked_platforms": [
+   "facebook",
+   "instagram",
+   "tiktok",
+   "youtube",
+   "linkedin",
+   "x",
+   "threads",
+   "bluesky",
+   "telegram",
+   "pinterest"
+  ],
+  "evidence": "out/2026-12-23/social/story_guard_deck_reel.json",
+  "against": "alaska-ai-weekly film 'A Photo Teaches the Echo' (same NOAA Fisheries seabed deep learning story, same 94%/78% figures), scheduled on all 10 platforms Alaska day December 24th",
+  "film_scheduled_utc": {
+   "facebook": [
+    "2026-12-24T18:00:00+00:00"
+   ],
+   "instagram": [
+    "2026-12-24T21:00:00+00:00"
+   ],
+   "tiktok": [
+    "2026-12-25T00:00:00+00:00"
+   ],
+   "youtube": [
+    "2026-12-24T16:00:00+00:00"
+   ],
+   "linkedin": [
+    "2026-12-24T23:00:00+00:00"
+   ],
+   "x": [
+    "2026-12-24T15:30:00+00:00",
+    "2026-12-24T18:00:00+00:00",
+    "2026-12-25T01:15:00+00:00"
+   ],
+   "threads": [
+    "2026-12-24T19:00:00+00:00"
+   ],
+   "bluesky": [
+    "2026-12-25T06:00:00+00:00"
+   ],
+   "telegram": [
+    "2026-12-24T22:00:00+00:00"
+   ],
+   "pinterest": [
+    "2026-12-25T04:00:00+00:00"
+   ]
+  },
+  "note": "Phase 4 rule: a REPEAT never leads and never rides along. The publish-time guard in upload_post_rest would pass these posts only through its same-Alaska-day exemption (judge() skips items on the post's own Alaska day, meant for one edition's platform copies and the X series), which would put the same story twice on every platform on December 24th. Held, nothing claimed or sent."
+ },
+ "platforms": {
+  "facebook": {
+   "status": "BLOCKED",
+   "reason": "story rule REPEAT: the alaska-ai-weekly NOAA film is scheduled on facebook the same Alaska day",
+   "claim": null
+  },
+  "instagram": {
+   "status": "BLOCKED",
+   "reason": "story rule REPEAT: the alaska-ai-weekly NOAA film is scheduled on instagram the same Alaska day",
+   "claim": null
+  },
+  "tiktok": {
+   "status": "BLOCKED",
+   "reason": "story rule REPEAT: the alaska-ai-weekly NOAA film is scheduled on tiktok the same Alaska day",
+   "claim": null
+  },
+  "youtube": {
+   "status": "BLOCKED",
+   "reason": "story rule REPEAT: the alaska-ai-weekly NOAA film is scheduled on youtube the same Alaska day",
+   "claim": null
+  },
+  "linkedin": {
+   "status": "BLOCKED",
+   "reason": "story rule REPEAT: the alaska-ai-weekly NOAA film is scheduled on linkedin the same Alaska day",
+   "claim": null
+  },
+  "x": {
+   "status": "BLOCKED",
+   "reason": "story rule REPEAT: the alaska-ai-weekly NOAA film is scheduled on x the same Alaska day",
+   "claim": null
+  },
+  "threads": {
+   "status": "BLOCKED",
+   "reason": "story rule REPEAT: the alaska-ai-weekly NOAA film is scheduled on threads the same Alaska day",
+   "claim": null
+  },
+  "bluesky": {
+   "status": "BLOCKED",
+   "reason": "story rule REPEAT: the alaska-ai-weekly NOAA film is scheduled on bluesky the same Alaska day",
+   "claim": null
+  },
+  "telegram": {
+   "status": "BLOCKED",
+   "reason": "story rule REPEAT: the alaska-ai-weekly NOAA film is scheduled on telegram the same Alaska day",
+   "claim": null
+  },
+  "pinterest": {
+   "status": "BLOCKED",
+   "reason": "story rule REPEAT: the alaska-ai-weekly NOAA film is scheduled on pinterest the same Alaska day",
+   "claim": null
+  }
+ },
+ "stories": "NOT_APPLICABLE (the deck posts no Story frames)",
+ "discord": "NOT_CONNECTED (skipped by the owner December 2nd)"
+}

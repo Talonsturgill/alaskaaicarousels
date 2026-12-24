@@ -346,16 +346,28 @@ def real_track(track: dict) -> None:
 CREDIT_SECONDS = 3.0    # the film's music credit sits on its last seconds, under the closing bars
 
 
+def credit_rows(t: dict) -> list[str]:
+    """The film's on-screen credit, compact: title, artist, source, licence and the change made
+    (the full credit with the licence link rides in every caption and in reel.json)."""
+    if t.get("lyria"):
+        return credit_lines(t)
+    return [f'Music "{t["title"]}" by {t["artist"]}', f"{t['source']}, {t['licence']}, trimmed"]
+
+
 def credit_strip(track: dict, out: Path) -> None:
-    """A transparent 1080x1920 layer with the music credit on a dark band near the foot, laid over the
-    last CREDIT_SECONDS of a film so the attribution is in the video itself, not only the caption."""
+    """A transparent 1080x1920 layer with the music credit on a compact dark band at the foot of the
+    safe box, laid over the film's closing seconds once the narration is done."""
     # Judge T4 and T5 (2026-12-23-velocity-1, cut round 2): the credit drew 28 px mono at y 1590 to
-    # 1700, under the Reels overlay and below reading size. It now draws condensed Archivo at 70 px
-    # (48 px cap height), wrapped to 700 px wide (x 190 to 890) and set just above the caption rect (y 1130).
-    small = font("Archivo-Var.ttf", 70, {"Weight": 650, "Width": 62})
+    # 1700, under the Reels overlay and below reading size. PR #715 moved it to 70 px on a band about
+    # y 480 to 1123, which then hid No.141's payoff (the gold cell and its BEDROCK label) from 35.8 s.
+    # Now: condensed Archivo at 50 px (about 34 px cap height), two rows, centred in x 120 to 900 and
+    # bottom-aligned at y 1248, the foot of the safe box, where the caption rect sits; build_film shows
+    # it only after the last caption has cleared, so it covers neither the payoff nor a caption.
+    small = font("Archivo-Var.ttf", 50, {"Weight": 650, "Width": 62})
     img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
-    def wrap(line: str, limit: float) -> list[str]:
+    left, right, foot, limit = 120, 900, 1248, 750
+    def wrap(line: str) -> list[str]:
         out, cur = [], ""
         for word in re.split(r"(?<=/)|\s+", line):
             if not word:
@@ -368,17 +380,14 @@ def credit_strip(track: dict, out: Path) -> None:
                 cur = cur + joint + word
         return out + [cur]
 
-    rows: list[str] = []
-    for line in credit_lines(track):
-        part = wrap(line, 700)
-        if len(part) > 1 and d.textlength(part[-1], font=small) < 280:   # no orphan word on a row
-            part = wrap(line, d.textlength(line, font=small) / len(part) + 175)
-        rows += part
-    step = 76
-    top = 1110 - step * len(rows)
-    d.rounded_rectangle([150, top - 22, W - 150, 1110 + 12], radius=18, fill=(6, 9, 14, 215))
+    rows = [r for line in credit_rows(track) for r in wrap(line)]
+    step = 52
+    top = foot - 10 - 46 - step * (len(rows) - 1)   # 46 px: the ascender-to-descender run of a 50 px row
+    d.rounded_rectangle([left, top - 4, right, foot], radius=14, fill=(6, 9, 14, 220))
+    mid = (left + right) / 2
     for i, row in enumerate(rows):
-        d.text(((W - d.textlength(row, font=small)) / 2, top + step * i), row, font=small, fill=(232, 235, 240, 255))
+        d.text((mid - d.textlength(row, font=small) / 2, top - 8 + step * i), row, font=small,
+               fill=(232, 235, 240, 255))
     img.save(out)
 
 
@@ -654,7 +663,9 @@ def build_film(film: Path, out: Path, starts: list[float], track: dict, voice: l
         strip = t / "credit.png"
         credit_strip(track, strip)
         credited = t / "film_credited.mp4"
-        credit_from = max(total - CREDIT_SECONDS, 0.0)
+        # the credit waits for the last caption to clear (it shares the caption rect; No.141's left at the
+        # voice's end + 0.15 s), but holds 1.2 s at least
+        credit_from = max(total - CREDIT_SECONDS, min(spoken_end - VO_LEAD + 0.3, total - 1.2), 0.0)
         run(["ffmpeg", "-y", "-v", "error", "-i", str(film), "-i", str(strip), "-filter_complex",
              f"[0:v][1:v]overlay=0:0:enable='gte(t\\,{credit_from:.3f})'[v]", "-map", "[v]", "-an",
              "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", str(credited)])
@@ -694,7 +705,7 @@ def build_film(film: Path, out: Path, starts: list[float], track: dict, voice: l
              "audio": any(s["codec_type"] == "audio" for s in meta["streams"]),
              "music": track["title"], "track_id": track["id"], "music_log": track.get("logged", ""),
              "credit": " / ".join(credit_lines(track)), "credit_drawn": True,
-             "credit_from_s": round(max(dur - CREDIT_SECONDS, 0.0), 2),
+             "credit_from_s": round(credit_from, 2), "credit_drawn_text": " / ".join(credit_rows(track)),
              "voice": f"{voice[0].get('voice') or 'Sulafat'} via {next(x['model'] for x in voice if x.get('path'))}",
              "narration_source": narration_source,
              "narration": [x.get("line", "") for x in voice], "heard": [x.get("heard") for x in voice],
