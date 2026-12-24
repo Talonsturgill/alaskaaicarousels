@@ -46,7 +46,7 @@ const V141GulfRelief: React.FC<Props> = ({film, shot, frame}) => {
   const id = shot.shot_id;
   const t = clamp01((frame - shot.from) / Math.max(1, shot.dur));
   const v = view(id, t);
-  const o = {ox: v.fx, oy: v.fy, sx: v.sx, sy: v.sy, s: v.s, tilt: v.tilt, persp: 2400};
+  const o = {ox: v.fx, oy: v.fy, sx: v.sx, sy: v.sy, s: v.s, tilt: v.tilt, persp: 3000};
   const fNoaa = wf(film, 'l1', 'NOAA');
   const fFish = wf(film, 'l1', "Fisheries'");
   const fAI = wf(film, 'l1', 'AI');
@@ -93,7 +93,7 @@ const V141GulfRelief: React.FC<Props> = ({film, shot, frame}) => {
 
   return (
     <div style={{position: 'absolute', left: 0, top: 0, width: W, height: H, overflow: 'hidden', background: ABYSS}}>
-      <div style={{...planeCss(o), width: 4000, height: 3000}}>
+      <div style={{...planeCss(o), width: 4000, height: 2400}}>
         <img src={GULF_IMG} style={{position: 'absolute', left: G[0], top: G[1], width: G[2] - G[0], height: G[3] - G[1]}} />
         <img src={KODIAK_IMG} style={{position: 'absolute', left: KB[0], top: KB[1], width: KB[2] - KB[0], height: KB[3] - KB[1],
           WebkitMaskImage: 'radial-gradient(ellipse at 50% 50%, black 62%, transparent 72%)', opacity: clamp01((v.s - 1.4) / 1.0)}} />

@@ -109,7 +109,7 @@
     {
      "id": "d",
      "cast": "deckhand",
-     "x": 440,
+     "x": 400,
      "facing": 1,
      "emotion": "neutral"
     }
@@ -139,8 +139,8 @@
     {
      "id": "edge",
      "type": "chip",
-     "x": 676,
-     "y": -444,
+     "x": 654,
+     "y": -448,
      "args": {
       "text": " ",
       "fill": "#000"
@@ -174,7 +174,6 @@
       "line": "l6",
       "word": "cell"
      },
-     "target": "prop:edge.center",
      "hold_s": 2.0
     },
     {

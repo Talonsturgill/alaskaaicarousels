@@ -199,7 +199,15 @@
     "spot_urls": "slide-01.webp 200, carousel.pdf 200 on main"
    }
   },
-  "gmail": "pending",
+  "gmail": {
+   "status": "done",
+   "artifacts": [
+    "runs/2026-12-23/gmail_draft_id.txt",
+    "out/2026-12-23/gmail_payload.json"
+   ],
+   "draft_id": "r6933645695663560994",
+   "note": "create_draft returned account talon.sturgill@gmail.com, not docket@alaskaaihq.com; remote contact-sheet img may be stripped by the tool"
+  },
   "retro": "pending",
   "velocity": {
    "status": "in_progress",
@@ -243,5 +251,12 @@
   "before_backup": "out/2026-12-23/work/craft_before/",
   "rescore_result": "out/2026-12-23/score_report_craft.json",
   "rereview": "skipped: run_cost review-room AT CAP (12.5 percent), so no pixel critics on the touched frames; the scorer is the only look"
+ },
+ "phase_3_6": {
+  "site_signoff": "SITE SIGN-OFF: PASS, 358 pages, 18 checks",
+  "gaswatch_pagecheck": "GAS WATCH: PASS, read 2026-12-23, 141 days on record, chart present",
+  "gaswatch_live": "GAS WATCH: LIVE PASS, checked 2026-12-24T06:47:50Z, late post repaired by dispatching gaswatch.yml on main (run 51528961399) and waiting for Pages, re-audit PASS",
+  "cron_health": "CRON HEALTH: PASS, every scheduled workflow checked, no repairs needed",
+  "site_fixes": "SITE FIXES: ask payload lossless packing (empty fields and checked ship absent) to bring the ask box back under its 190,000 byte inline ceiling after the Cook Inlet LNG docket item; all browser suites pass on 8 devices"
  }
 }
