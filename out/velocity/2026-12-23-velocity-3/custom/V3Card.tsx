@@ -19,9 +19,9 @@ const Tag: React.FC<{x: number; y: number; rot: number; s: number; price: string
   ({x, y, rot, s, price, per, color}) => (
   <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`}>
     <path d="M -150 -100 L 120 -100 L 180 0 L 120 100 L -150 100 Z" fill={PAPER} stroke="#bfb6a2" strokeWidth={3} />
-    <circle cx={118} cy={0} r={14} fill="#2a323d" />
-    <text x={-20} y={22} textAnchor="middle" fontFamily={SERIF} fontWeight={700} fontSize={104} fill={color}>{price}</text>
-    <text x={-20} y={78} textAnchor="middle" fontFamily={MONO} fontSize={48} fill={INK} opacity={per}>PER YEAR</text>
+    <circle cx={140} cy={0} r={13} fill="#2a323d" stroke="#d9d2c0" strokeWidth={5} />
+    <text x={-30} y={22} textAnchor="middle" fontFamily={SERIF} fontWeight={700} fontSize={104} fill={color}>{price}</text>
+    <text x={-30} y={78} textAnchor="middle" fontFamily={MONO} fontSize={48} fill={INK} opacity={per}>PER YEAR</text>
   </g>
 );
 
@@ -30,9 +30,9 @@ const V3Card: React.FC<Props> = ({film, shot, frame}) => {
   const t19 = at(film, 'l1', 'nineteen');
   const tYear = at(film, 'l1', 'year');
   const spin = payoff ? 1 : EASE.decel(clamp01(frame / sec(0.7)));
-  const cardRot = lerp(-24, -4, spin);
-  const cardX = lerp(380, 540, spin);
-  const cardY = lerp(560, 640, spin);
+  const cardRot = lerp(-12, -4, spin);
+  const cardX = lerp(470, 540, spin);
+  const cardY = lerp(610, 640, spin);
   const snap = payoff ? 1 : EASE.decel(clamp01((frame - t19) / sec(0.2)));
   const tagS = payoff ? 1 : lerp(1.5, 1, snap);
   const per = payoff ? 1 : EASE.standard(clamp01((frame - tYear) / sec(0.25)));

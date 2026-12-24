@@ -38,10 +38,10 @@
 |---|---|
 | C01 NOAA AFSC feature, December 22nd | 02, 07 |
 | C02 maps show shape and type with about 12 percent error | 01, 02, 07 |
-| C03 about 94 percent precision for sand and mud | 03, 07 |
-| C04 about 78 percent precision for bedrock | 03, 07, 08 |
+| C03 about 94 percent precision for sand and mud | 02, 03, 07 |
+| C04 about 78 percent precision for bedrock | 02, 03, 07, 08 |
 | C05 twenty cloud virtual computers | 07 |
-| C06 Agarwal, Rooper and Williams, Limnology and Oceanography Methods, February 19th | 05, 07 |
+| C06 Agarwal, Rooper and Williams, Limnology and Oceanography Methods, February 19th | 01, 02, 05, 07 |
 | C07 five frequencies 18, 38, 70, 120, 200 kHz; reduced model 38 and 120 kHz | 05, 07 |
 | C08 both models about 12 percent error in composition | 05, 07 |
 | C09 habitat maps finer than 30 m | 01, 06, 07, 08, 09 |
@@ -148,7 +148,7 @@ Tonal arc: dark and quiet 01 to 02 with one lit pool, warming as sediment enters
 9. **Palette.** Snow on fogged far seabed (#06192A to #0B2C40) about 14:1. Tags JBM snow on dark plate-free water, about 12:1. Gold only on the cell.
 10. **Type spec.** Headline Fraunces opsz 144 wght 420 SOFT 60, 80 px, leading 1.02, max width 920, 2 lines. Body Archivo wdth 92 wght 440 34 px, leading 1.36, max width 880, 5 lines max. Tags JBM 500 26 px caps, the number in the same face (tabular). Honesty tag JBM 16 px #8FA3B3 at (80, 1236).
 11. **Iconography/anchor spec.** The illustrated bank, procedural, no real coordinates claimed beyond the readout of P. Leaders round-cap dot rhythm (#69) 1.5 px snow ending on the projected boundary point, declared in window.__akLeaders.
-11a. **Wordless claim.** The rock edge breaks and the soft edge holds: sand and mud boundary `[60,900,420,260]` against bedrock boundary `[560,640,440,300]`.
+11a. **Wordless claim.** The rock edge breaks and the soft edge holds: sand and mud boundary `[60,900,420,260]` against bedrock boundary `[560,640,440,300]`. Not declared as data-encodes: the claim is line continuity (0.9 px against 3.2 px breaks), which qa.py's colour probe can't measure, so the pixel critics check it at 432 px against item 1 of the checklist.
 12. **Reference intent.** A Schmidt Ocean Institute ROV plate printed as a Swiss data poster.
 13. **Risk flags.** Busy seabed under the body (body only over the fogged far third, fog density chosen so the far third sits within 6 L* of the fog colour). akthree black frame (snapshot check and fallback). Dash duty unreadable at thumb (check at 432 px; lengthen period to 56 px if the 94 edge reads solid and the 78 edge too).
 14. **Acceptance checklist.**
@@ -180,7 +180,7 @@ Tonal arc: dark and quiet 01 to 02 with one lit pool, warming as sediment enters
 9. **Palette.** Snow on defocused abyss relief about 15:1. Split diagonals snow, never gold. Gold only on one cell.
 10. **Type spec.** Headline Fraunces opsz 144 wght 420 SOFT 60, 76 px, leading 1.02, max width 920, 3 lines, fit-to-box 68 to 80 px in 920 x 220. Body Archivo wdth 92 wght 440 34 px, leading 1.36, max width 900, 4 lines max. Grid tag JBM 500 18 px caps #8FA3B3 under the grid at y 1130.
 11. **Iconography/anchor spec.** The grid, 10 x 10 cells of 46.3 px, axis-aligned. No coordinates beyond the readout of P.
-11a. **Wordless claim.** Almost every cell is one material across both years: the agreeing field `[309,639,463,463]` against the five split cells, positions read from __akAssert.
+11a. **Wordless claim.** Almost every cell is one material across both years: the agreeing field `[309,639,463,463]` against the five split cells, positions read from __akAssert. Not declared as data-encodes: the count is proved by __akAssert points (100 cells, 5 split), and a colour probe of the field against the split cells measures the same two materials twice.
 12. **Reference intent.** A geological survey specimen tray photographed straight down, Müller-Brockmann grid discipline.
 13. **Risk flags.** The five split cells invisible at thumb (the snow diagonal plus contrasting materials; check at 432 px, raise the diagonal to 1.5 px if lost). Grid reads as a chart template (relief continues under and beyond it, lit by the deck key). Relief texture under the body (defocus plus mask).
 14. **Acceptance checklist.**

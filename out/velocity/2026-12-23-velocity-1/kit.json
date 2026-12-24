@@ -96,16 +96,17 @@
     {
      "id": "a",
      "cast": "reader",
-     "x": 330,
+     "x": 290,
      "facing": 1,
-     "emotion": "neutral"
+     "emotion": "neutral",
+     "y": 1330
     }
    ],
    "props": [
     {
      "id": "entry",
      "type": "notice",
-     "x": 740,
+     "x": 520,
      "y": 700,
      "args": {
       "ref": "OFFICE OF THE GOVERNOR",
@@ -153,21 +154,24 @@
   },
   "rules": {
    "set": "office",
-   "set_args": {},
+   "set_args": {
+    "easel_x": 340
+   },
    "actors": [
     {
      "id": "o",
      "cast": "official",
-     "x": 330,
-     "facing": 1,
-     "emotion": "neutral"
+     "x": 610,
+     "facing": -1,
+     "emotion": "neutral",
+     "y": 1330
     }
    ],
    "props": [
     {
      "id": "rules",
      "type": "notice",
-     "x": 740,
+     "x": 120,
      "y": 700,
      "args": {
       "ref": "OFFICE OF THE GOVERNOR",
@@ -226,21 +230,24 @@
   },
   "guide": {
    "set": "office",
-   "set_args": {},
+   "set_args": {
+    "easel_x": 340
+   },
    "actors": [
     {
      "id": "a",
      "cast": "reader",
-     "x": 790,
+     "x": 610,
      "facing": -1,
-     "emotion": "neutral"
+     "emotion": "neutral",
+     "y": 1330
     }
    ],
    "props": [
     {
      "id": "guide",
      "type": "notice",
-     "x": 330,
+     "x": 120,
      "y": 700,
      "args": {
       "ref": "HOLIDAY CARD COMPETITION",
@@ -285,19 +292,20 @@
     {
      "id": "o",
      "cast": "official",
-     "x": 860,
-     "facing": -1,
-     "emotion": "neutral"
+     "x": 180,
+     "facing": 1,
+     "emotion": "neutral",
+     "y": 1330
     }
    ],
    "props": [
     {
      "id": "map",
      "type": "map",
-     "x": 130,
-     "y": 560,
+     "x": 510,
+     "y": 780,
      "args": {
-      "w": 600
+      "w": 460
      }
     }
    ],
@@ -309,7 +317,7 @@
       "line": "l5",
       "word": "governor"
      },
-     "to_x": 790
+     "to_x": 400
     },
     {
      "actor": "o",
@@ -339,7 +347,7 @@
   },
   "s1b": {
    "scene": "studio",
-   "subject": "actor:a.chest"
+   "subject": "prop:entry.row2"
   },
   "s1c": {
    "scene": "card",
@@ -352,7 +360,7 @@
   },
   "s2b": {
    "scene": "rules",
-   "subject": "prop:rules.center"
+   "subject": "prop:rules.row4.mid"
   },
   "s2c": {
    "scene": "card",
@@ -361,8 +369,7 @@
   },
   "s3a": {
    "scene": "guide",
-   "subject": "actor:a.chest",
-   "angle": "high"
+   "subject": "prop:guide.row1.end"
   },
   "s3b": {
    "scene": "card",

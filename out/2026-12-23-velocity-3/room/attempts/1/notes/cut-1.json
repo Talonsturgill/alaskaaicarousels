@@ -1,0 +1,33 @@
+{
+ "stage": "cut",
+ "cut_round": 1,
+ "video": "out/velocity/2026-12-23-velocity-3/build/final.mp4",
+ "sha256": "dc480bcb0e0116b5d253b5fa5c8d3a96686d73668c120aa595c2ba8264315340",
+ "voice_only_sha256": null,
+ "voice_only": null,
+ "square_sha256": null,
+ "square": null,
+ "plan_sha": "b8d1293bcd71db5a7df2ce24c9a497081ba35ca234127d758c04d61b68debd40",
+ "voice_sha": "02c82bda4df1ea3a9658a76222ca4d44945ffca5e35447cabd9ad088ae98b98c",
+ "total": 0,
+ "bar": 85,
+ "hard_fails": [],
+ "transcript_match": 0.886,
+ "fixes": [
+  {
+   "rule": "A12",
+   "problem": "transcript holds 89% of the script's words (faster-whisper on the cut); a line was dropped, garbled or cut",
+   "route": "voice",
+   "fix": "rewrite and re-voice the line (round 2), relock the word times, then replan its shots"
+  },
+  {
+   "rule": "JUDGE",
+   "problem": "the video-judge has not scored this cut",
+   "route": "rerender",
+   "fix": "have video-judge score the cut from its contact sheet, sampled frames and transcript, then run cut again"
+  }
+ ],
+ "pass": false,
+ "review_round": 1,
+ "at": "2026-12-24T07:52:27Z"
+}

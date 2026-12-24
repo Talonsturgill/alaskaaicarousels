@@ -116,10 +116,12 @@ const Brush: React.FC<{x: number; y: number; s: number; rot: number; paint: stri
     <path d="M0,0 C-6,-14 -9,-30 -8,-46 L8,-46 C9,-30 6,-14 0,0 Z" fill={paint} />
     <rect x={-10} y={-80} width={20} height={36} rx={3} fill="#b9bec6" />
     <rect x={-8} y={-330} width={16} height={252} rx={7} fill="#8c2f24" />
-    <g transform="translate(0 -190)">
-      <ellipse cx={0} cy={0} rx={54} ry={40} fill="#c98d6a" />
-      <ellipse cx={-34} cy={22} rx={18} ry={12} fill="#b97c5a" transform="rotate(-30)" />
-      <rect x={-56} y={-150} width={112} height={130} rx={40} fill="#2e4a5c" />
+    <g transform="translate(0 -200)">
+      <rect x={-46} y={-150} width={92} height={120} rx={30} fill="#2e4a5c" />
+      <rect x={-50} y={-44} width={100} height={22} rx={8} fill="#26404f" />
+      <path d="M-40,-30 C-48,-6 -44,30 -20,40 L26,40 C44,34 48,6 40,-30 Z" fill="#c98d6a" stroke="#8a5a40" strokeWidth={3} />
+      {[-18, 0, 18].map((y) => <path key={y} d={`M10,${y} q22,4 30,14`} fill="none" stroke="#8a5a40" strokeWidth={3} strokeLinecap="round" />)}
+      <path d="M-30,10 C-44,30 -26,52 -6,52 C2,52 6,44 2,38 C-10,36 -18,26 -18,14 Z" fill="#d79c78" stroke="#8a5a40" strokeWidth={3} />
     </g>
   </g>
 );
@@ -193,6 +195,7 @@ const V1Card: React.FC<Props> = ({film, shot, frame}) => {
         background: 'radial-gradient(ellipse at 45% 35%, #4a3626 0%, #2c1f15 55%, #150e09 100%)'}}>
         <svg width={W} height={H} style={{position: 'absolute', left: 0, top: 0}}>
           <g transform={`translate(${540 + track} 620) scale(${push}) translate(-540 -620)`}>
+            <LowerDesk t={t} />
             <rect x={CX + 14} y={CY + 18} width={500 * S} height={700 * S} rx={10} fill="#000" opacity={0.4} />
             <g transform={`translate(${CX} ${CY}) scale(${S})`}>
               <CardFace t={t} k={k} shimmer={shimmer} />
@@ -215,12 +218,12 @@ const V1Card: React.FC<Props> = ({film, shot, frame}) => {
   // the postmarked envelope drops on "December" (s4c) and leads the stream (s5b)
   const drop = EASE.decel(clamp01((t - (tDec - 0.2)) / 0.3));
   const envX = 600, envY = lerp(-300, 820, drop);
-  const stream = clamp01((t - (tTh - 0.25)) / 0.9);
+  const stream = clamp01((t - (tTh - 0.2)) / 1.5);
   // brush: paints the drift in s1a, rests on the palette after
   const driftTip = scr(tipOf(DRIFT, k.drift));
   const rest: P = [700 + Math.sin(t * 0.9) * 4, 1010];
   const tip = id === 's1a' ? driftTip : rest;
-  const N = 22;
+  const N = 46;
   return (
     <div style={{position: 'absolute', left: 0, top: 0, width: W, height: H, overflow: 'hidden',
       background: 'linear-gradient(170deg, #4b3424 0%, #36251a 50%, #22170f 100%)'}}>
@@ -236,6 +239,7 @@ const V1Card: React.FC<Props> = ({film, shot, frame}) => {
         ))}
         <g transform={`translate(540 700) scale(${creep}) translate(-540 -700)`}>
           <rect x={0} y={0} width={W} height={1400} fill="url(#v1lamp)" />
+          <LowerDesk t={t} />
           {/* card */}
           <g transform={`rotate(-4 ${CX + 180} ${CY + 250})`}>
             <rect x={CX + 10} y={CY + 14} width={500 * S} height={700 * S} rx={8} fill="#000" opacity={0.45} />
@@ -276,10 +280,10 @@ const V1Card: React.FC<Props> = ({film, shot, frame}) => {
           )}
           {/* the stream of envelopes to thousands */}
           {id === 's5b' && stream > 0 && stream < 1 && Array.from({length: N}).map((_, i) => {
-            const d = clamp01(stream * 1.6 - (i / N) * 0.6);
+            const d = clamp01(stream * 1.8 - (i / N) * 0.8);
             if (d <= 0 || d >= 1) return null;
             const ang = -Math.PI / 2 + ((i * 2.399) % 2.4) - 1.2;
-            const r = EASE.accel(d) * 1500;
+            const r = 80 + EASE.accel(d) * 1400;
             const x = 350 + Math.cos(ang) * r;
             const y = 620 + Math.sin(ang) * r * 0.9;
             const s = lerp(0.35, 0.65, (i * 0.37) % 1);
@@ -295,6 +299,31 @@ const V1Card: React.FC<Props> = ({film, shot, frame}) => {
     </div>
   );
 };
+
+/** The rest of the desk, below the square crop: a sketchbook of studies, pencils and a rag. */
+export const LowerDesk: React.FC<{t: number}> = ({t}) => (
+  <g>
+    <g transform="translate(120 1360) rotate(-6)">
+      <rect x={8} y={12} width={520} height={360} rx={10} fill="#000" opacity={0.35} />
+      <rect x={0} y={0} width={520} height={360} rx={10} fill="#efe8d8" />
+      <rect x={250} y={0} width={20} height={360} fill="#d8cfbb" />
+      <path d="M30,250 L90,150 L130,200 L190,120 L240,230" fill="none" stroke="#7a7468" strokeWidth={5} strokeLinejoin="round" />
+      <path d="M40,90 Q130,40 230,80" fill="none" stroke="#7fb79a" strokeWidth={8} strokeLinecap="round" opacity={0.8} />
+      {[0, 1, 2, 3].map((i) => (
+        <polygon key={i} points={`${320 + i * 48},300 ${340 + i * 48},230 ${360 + i * 48},300`} fill="none" stroke="#5b6f61" strokeWidth={5} />
+      ))}
+      <path d="M300,120 Q390,80 490,110" fill="none" stroke="#7a7468" strokeWidth={4} strokeDasharray="10 8" />
+    </g>
+    {[0, 1, 2].map((i) => (
+      <g key={i} transform={`translate(${700 + i * 60} ${1420 + i * 30}) rotate(${58 + i * 9 + Math.sin(t * 0.7 + i) * 0.6})`}>
+        <rect x={0} y={-9} width={300} height={18} rx={4} fill={['#d9a441', '#3d6e8f', '#a34b3c'][i]} />
+        <polygon points="300,-9 340,0 300,9" fill="#e8c9a0" />
+        <polygon points="326,-3 340,0 326,3" fill="#333" />
+      </g>
+    ))}
+    <path d="M640,1700 q80,-40 170,-10 q70,30 140,-6 l20,120 q-120,40 -330,10 Z" fill="#7d8f9e" opacity={0.85} />
+  </g>
+);
 
 const Envelope: React.FC = () => (
   <g>

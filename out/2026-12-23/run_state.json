@@ -97,14 +97,23 @@
       "reel_brief": "out/2026-12-23/reel/brief.json (fact_check unsigned)"
     },
     "art_build": {
-      "status": "in_progress",
-      "built": [
-        "slides/slide-01.html"
+      "status": "done",
+      "artifacts": [
+        "out/2026-12-23/slides/slide-01..09.html",
+        "out/2026-12-23/render/slide-01..09.png",
+        "out/2026-12-23/render/machine_qa.json",
+        "out/2026-12-23/render/render_report.json"
       ],
-      "qa": "slide 01 0 fails 8 warns (tiny labels per dossier, top-loaded)",
+      "qa": "full deck render + qa.py exit 0 (WARN, 0 fails)",
+      "bespoke_check": "PASS median 0.116, drawn share 68%",
+      "plan_drift": "PASS",
+      "dossier_check": "PASS 9/9 0 warns",
       "P": "aggregates.json P_lon -151.95 P_lat 57.551 depth -83"
     },
-    "pixel_review": "pending",
+    "pixel_review": {
+      "status": "in_progress",
+      "round": 1
+    },
     "flow_review": "pending",
     "assemble": "pending",
     "scoring": "pending",

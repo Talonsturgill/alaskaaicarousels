@@ -3,6 +3,7 @@ import {EASE, FPS, H, W, clamp01, lerp, resolveAt} from '../core';
 import type {Cam, FilmData, NShot} from '../core';
 import type {RScene} from '../World';
 import {SERIF, MONO} from '../props/props';
+import {LowerDesk} from './V1Card';
 
 // 2026-12-23-velocity-1. s4a: the painted card slides into an envelope addressed to the P.O. Box and a
 // postmark thumps on "postmarked". s4b: a wall clock at night, snow outside, the minute hand locks at
@@ -43,6 +44,7 @@ const V1Mail: React.FC<Props> = ({film, shot, frame}) => {
       <div style={{position: 'absolute', left: 0, top: 0, width: W, height: H, overflow: 'hidden',
         background: 'linear-gradient(170deg, #4b3424 0%, #36251a 50%, #22170f 100%)'}}>
         <svg width={W} height={H} style={{position: 'absolute', left: 0, top: 0}}>
+          <LowerDesk t={t} />
           <g transform={`translate(0 ${jolt})`}>
             {/* the card going in */}
             <g transform={`translate(330 ${lerp(160, 560, slide)})`}>
@@ -114,6 +116,14 @@ const V1Mail: React.FC<Props> = ({film, shot, frame}) => {
           {hand(minute * 6 + bounce, 270, 12, INK)}
           {hand(second, 290, 4, RED)}
           <circle cx={CX} cy={CY} r={16} fill={RED} />
+        </g>
+        <rect x={0} y={1320} width={W} height={40} fill="#3a2a1e" />
+        <rect x={0} y={1360} width={W} height={560} fill="#24170f" />
+        <path d={`M0,1320 Q180,${1290 + Math.sin(t) * 2} 360,1312 T720,1306 T1080,1314 L1080,1322 L0,1322 Z`} fill="#e9f1ff" opacity={0.9} />
+        <g transform="translate(800 1380)">
+          <rect x={0} y={60} width={120} height={150} rx={14} fill="#b8322a" />
+          <ellipse cx={60} cy={60} rx={60} ry={14} fill="#8f241e" />
+          <path d={`M40,40 q${10 + Math.sin(t * 2) * 8},-40 0,-80 q${-12 + Math.sin(t * 1.6) * 6},-40 6,-90`} fill="none" stroke="#e9e3d8" strokeWidth={6} opacity={0.35} />
         </g>
         <rect x={290} y={985} width={500} height={110} rx={16} fill="#05070d" stroke="#2b3550" strokeWidth={4} />
         <text x={540} y={1066} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={72}

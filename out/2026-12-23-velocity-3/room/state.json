@@ -3,12 +3,12 @@
  "version": 1,
  "edition": "2026-12-23-velocity-3",
  "lane": "velocity",
- "round": "plan",
- "attempt": 1,
+ "round": "animatic",
+ "attempt": 2,
  "debate_round": 0,
  "cut_round": 0,
  "suspicious": false,
- "plan_sha": null,
+ "plan_sha": "0fd6db03b7ad8c9cd34fdf5aa415e19e0308eee857d23290418f335b39bbc549",
  "voice_sha": "02c82bda4df1ea3a9658a76222ca4d44945ffca5e35447cabd9ad088ae98b98c",
  "plan_verdict": null,
  "final": {},
@@ -40,11 +40,73 @@
    "notes": [
     "locked over budget: H3: hook_who \"Anchorage travelers\" is not in the words said by 3 seconds (missing ['travelers']); move it into the hook"
    ]
+  },
+  {
+   "at": "2026-12-24T07:46:15Z",
+   "round": "animatic",
+   "event": "plan validated",
+   "plan_sha": "b8d1293bcd71db5a7df2ce24c9a497081ba35ca234127d758c04d61b68debd40",
+   "scored_notes": 0
+  },
+  {
+   "at": "2026-12-24T07:46:38Z",
+   "round": "render",
+   "event": "animatic measured, renders without a room look (velocity)"
+  },
+  {
+   "at": "2026-12-24T07:52:27Z",
+   "round": "cut",
+   "event": "voice kept",
+   "wanted": "voice",
+   "why": "no re-voice left in the Gemini budget or the revoice cap"
+  },
+  {
+   "at": "2026-12-24T07:52:27Z",
+   "round": "cut",
+   "event": "archived",
+   "why": "the cut needs round voice",
+   "to": "attempts/1"
+  },
+  {
+   "at": "2026-12-24T07:52:27Z",
+   "round": "plan",
+   "event": "escalated",
+   "to": "plan",
+   "rules": [
+    "A12",
+    "JUDGE"
+   ],
+   "why": "the cut needs round voice"
+  },
+  {
+   "at": "2026-12-24T07:53:34Z",
+   "round": "animatic",
+   "event": "plan validated",
+   "plan_sha": "0fd6db03b7ad8c9cd34fdf5aa415e19e0308eee857d23290418f335b39bbc549",
+   "scored_notes": 0
   }
  ],
- "review_round": 0,
- "cuts": [],
+ "review_round": 1,
+ "cuts": [
+  {
+   "sha256": "dc480bcb0e0116b5d253b5fa5c8d3a96686d73668c120aa595c2ba8264315340",
+   "video": "out/velocity/2026-12-23-velocity-3/build/final.mp4",
+   "voice_only_sha256": null,
+   "voice_only": null,
+   "square_sha256": null,
+   "square": null,
+   "plan_sha": "b8d1293bcd71db5a7df2ce24c9a497081ba35ca234127d758c04d61b68debd40",
+   "voice_sha": "02c82bda4df1ea3a9658a76222ca4d44945ffca5e35447cabd9ad088ae98b98c",
+   "total": 0,
+   "hard_fails": [],
+   "cut_round": 1,
+   "review_round": 1,
+   "at": "2026-12-24T07:52:27Z",
+   "fixes": 2
+  }
+ ],
  "panel": "judge",
  "deadline_utc": "2026-12-24T10:05:00Z",
- "voice_lines": 5
+ "voice_lines": 5,
+ "animatic_plan_sha": "b8d1293bcd71db5a7df2ce24c9a497081ba35ca234127d758c04d61b68debd40"
 }

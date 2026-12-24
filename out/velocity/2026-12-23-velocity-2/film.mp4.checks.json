@@ -1,19 +1,17 @@
 {
- "sha256": "55426f000e7c7ed503d40c3ff62b45e92d4385c8663b3c293ab751156c0bd781",
+ "sha256": "870edfcb3f3120a1c36ae47f7c5b59e372ad1f984e37ed2109b76344eda87ce4",
  "sound_check": {
   "check": "sound_check",
   "version": 3,
   "file": "out/velocity/2026-12-23-velocity-2/film.mp4",
   "voice_only": false,
-  "verdict": "fail",
-  "failures": [
-   "the voice sits 16.7 dB over the music while it speaks, want 21 to 26 (the music is over the voice)"
-  ],
+  "verdict": "pass",
+  "failures": [],
   "measurements": {
    "seconds": 31.94,
    "integrated_lufs": -16.0,
    "lra": 2.2,
-   "true_peak_dbtp": -3.1,
+   "true_peak_dbtp": -2.8,
    "narrated": true,
    "lufs_target": -16.0,
    "short_term_max_lufs": -14.8,
@@ -28,14 +26,14 @@
    ],
    "bed_first_80_lufs": -20.3,
    "bed_last_20_lufs": -18.3,
-   "bed_jump_db": 2.0,
+   "bed_jump_db": 2.1,
    "bed_read_from": "quietest tenth",
    "voice_stem_matched_seconds": 28.08,
    "voice_lufs_while_speaking": -15.9,
-   "music_lufs_while_speaking": -32.6,
-   "voice_over_music_db": 16.7,
-   "music_in_pauses_lufs": -58.4,
-   "pause_music_under_voice_db": 42.5
+   "music_lufs_while_speaking": -38.0,
+   "voice_over_music_db": 22.1,
+   "music_in_pauses_lufs": -29.7,
+   "pause_music_under_voice_db": 13.8
   },
   "thresholds": {
    "lufs": [

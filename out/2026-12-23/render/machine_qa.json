@@ -29,15 +29,238 @@
         "'scale bar, 100 km at P' holds: 98.1818 vs 97.8057 px (within 4)",
         "'P near its planned spot (363, 470)' holds: 363 vs 367.719 px (within 12)"
       ]
+    },
+    {
+      "file": "slide-02.html",
+      "fails": [],
+      "warns": [
+        "top-loaded composition: the bottom third carries 61% of this slide's own average craft density (top 17% / mid 35% / bottom 13% of cells carrying craft) -- the dead lower zone. Extend the anchor, run the annotation furniture down, or move the mass; do not answer it with a bigger quiet zone",
+        "tiny-text: 'NOAA FISHERIES, DECEMBER 22ND' (font-size 20px < 24px mobile floor (mark data-decorative if intentional))",
+        "tiny-text: 'NOT EVERY BOTTOM READS THE SAME.' (font-size 20px < 24px mobile floor (mark data-decorative if intentional))",
+        "tiny-text: 'KODIAK' (font-size 18px < 24px mobile floor (mark data-decorative if intentional))",
+        "tiny-text: 'KODIAK ISLAND' (font-size 18px < 24px mobile floor (mark data-decorative if intentional))",
+        "tiny-text: '10 KM' (font-size 18px < 24px mobile floor (mark data-decorative if intentional))",
+        "tiny-text: '02 / 09' (font-size 20px < 24px mobile floor (mark data-decorative if intentional))",
+        "outside safe zone: 'KODIAK ISLAND' at 46,1033 159x23 (margin 80px)"
+      ],
+      "motifs": [
+        "'the gold ring at P, the 30 m cell': canvas 119.0 dE, page 119.0 dE, 100% of its rect is clear of opaque DOM",
+        "'the F3 footprint neatline, the next frame': canvas 88.2 dE, page 95.9 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "fits": [
+        "hl 'A deep learning modelreads the seafloorby so' fits 3/3 lines at 79.5px"
+      ],
+      "asserts": [
+        "'scale bar, 10 km at P' holds: 98.1818 vs 97.8083 px (within 4)",
+        "'F3 footprint, 16 km' holds: 157 vs 157.091 px (within 3)",
+        "'P at its planned spot (600, 860)' holds: 600 vs 600 px (within 2)"
+      ]
+    },
+    {
+      "file": "slide-03.html",
+      "fails": [],
+      "warns": [
+        "tiny-text: '500 M AT THE CELL' (font-size 18px < 24px mobile floor (mark data-decorative if intentional))",
+        "tiny-text: '03 / 09' (font-size 20px < 24px mobile floor (mark data-decorative if intentional))"
+      ],
+      "motifs": [
+        "'the gold 30 m cell on the sand and bedrock boundary': canvas 95.8 dE, page 101.7 dE, 100% of its rect is clear of opaque DOM",
+        "'the F4 footprint neatline on the seabed, the next frame': canvas 75.5 dE, page 72.2 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "leaders": [
+        "leader 'the sand and mud boundary' lands 0.0px from its target",
+        "leader 'the bedrock boundary' lands 0.0px from its target",
+        "leader 'the sand and mud boundary' meets its label 6.0px away",
+        "leader 'the bedrock boundary' meets its label 6.0px away",
+        "leader 'the sand and mud boundary' is drawn 60 px at 49 degrees, inside the pointer band",
+        "leader 'the bedrock boundary' is drawn 38 px at 67 degrees, inside the pointer band"
+      ],
+      "asserts": [
+        "'P projects to its planned spot y 860' holds: 860 vs 860.042 px (within 6)",
+        "'the gold cell, 30 m at about 9 km, about 7 px' holds: 7.5 vs 8.1564 px (within 2.5)",
+        "'scale bar, 500 m at the cell' holds: 143.565 vs 140.643 px (within 4)"
+      ]
+    },
+    {
+      "file": "slide-04.html",
+      "fails": [],
+      "warns": [
+        "per-pixel layer drawn up 2.00x: a 1080x1350 putImageData layer covers 100% of the 2160x2700 canvas #art at 2160x2700 device px (smoothed, detail 4.3), so every computed pixel prints as a blurred block. Compute it at the device pixel: size the ImageData to the destination's backing and draw it 1:1 under setTransform(1,0,0,1,0,0), and sample a DEM with a cubic (AKS.cubicSampler, AKBLOCK.sampler 'cubic') where it is shaded, or a grid the slide built with AKPOST.field(data, cols, rows)",
+        "tiny-text: 'DRAWN AT THE PUBLISHED RATE' (font-size 18px < 24px mobile floor (mark data-decorative if intentional))",
+        "tiny-text: '100 M' (font-size 18px < 24px mobile floor (mark data-decorative if intentional))",
+        "tiny-text: '04 / 09' (font-size 20px < 24px mobile floor (mark data-decorative if intentional))"
+      ],
+      "motifs": [
+        "'the gold 30 m cell, column 5 row 6': canvas 102.3 dE, page 101.4 dE, 100% of its rect is clear of opaque DOM",
+        "'the 05 transect line through the gold cell': canvas 54.4 dE, page 77.0 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "fits": [
+        "hl 'Different years,same answer, 95 percentof th' fits 3/3 lines at 71.5px"
+      ],
+      "asserts": [
+        "'100 cells of 30 m, one mark each' holds: 100 vs 100 cells, counted over 100 declared marks (within 0)",
+        "'100 cells of 30 m, one mark each': 100 mark centres probed at r=14px, cohort median 15.4 dE, all present (weakest 10.1 dE)",
+        "'5 cells whose two survey years differ' holds: 5 vs 5 cells, counted over 5 declared marks (within 0)",
+        "'5 cells whose two survey years differ': 5 mark centres probed at r=14px, cohort median 44.0 dE, all present (weakest 41.3 dE)",
+        "'a 30 m cell at 0.648 m per px' holds: 46.3 vs 46.2963 px (within 0.1)",
+        "'transect 600 m' holds: 926 vs 925.926 px (within 1)"
+      ]
+    },
+    {
+      "file": "slide-05.html",
+      "fails": [],
+      "warns": [
+        "tiny-text: '18 kHz' (font-size 22px < 24px mobile floor (mark data-decorative if intentional))",
+        "tiny-text: '38 kHz' (font-size 22px < 24px mobile floor (mark data-decorative if intentional))",
+        "tiny-text: '70 kHz' (font-size 22px < 24px mobile floor (mark data-decorative if intentional))",
+        "tiny-text: '120 kHz' (font-size 22px < 24px mobile floor (mark data-decorative if intentional))",
+        "tiny-text: '200 kHz' (font-size 22px < 24px mobile floor (mark data-decorative if intentional))",
+        "tiny-text: '100 M ALONG TRACK' (font-size 18px < 24px mobile floor (mark data-decorative if intentional))",
+        "tiny-text: '05 / 09' (font-size 20px < 24px mobile floor (mark data-decorative if intentional))"
+      ],
+      "encodings": [
+        "'only the 38 and 120 kHz channels carry the reduced model, lit against the muted 70 kHz': dE 35.5, AUC 0.94, visible 100%/100%, seen 8050/8372px at 432w"
+      ],
+      "motifs": [
+        "'the gold 30 m column crossing all five strips': canvas 115.7 dE, page 114.8 dE, 100% of its rect is clear of opaque DOM",
+        "'the lit 38 kHz strip': canvas 108.1 dE, page 117.7 dE, 100% of its rect is clear of opaque DOM",
+        "'the lit 120 kHz strip': canvas 107.1 dE, page 117.6 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "scales": [
+        "'the channel axis, strip centres by log10 of frequency' runs 1.26 log10 kHz at 740 to 2.30 log10 kHz at 1110; 5 declared mark(s), and the band's census finds no others"
+      ],
+      "asserts": [
+        "'five channel strips' holds: 5 vs 5 strips, counted over 5 declared marks (within 0)",
+        "'five channel strips': 5 mark centres probed at r=14px, cohort median 21.9 dE, all present (weakest 21.7 dE)",
+        "'gold column 30 m wide at 0.746 m per px' holds: 40 vs 40.2 px (within 1)",
+        "'scale bar 100 m along track' holds: 134 vs 134 px (within 1)"
+      ]
+    },
+    {
+      "file": "slide-06.html",
+      "fails": [],
+      "warns": [
+        "tiny-text: 'UNDER 30 M' (font-size 22px < 24px mobile floor (mark data-decorative if intentional))",
+        "tiny-text: '5 M AT THE CELL' (font-size 18px < 24px mobile floor (mark data-decorative if intentional))",
+        "tiny-text: '06 / 09' (font-size 20px < 24px mobile floor (mark data-decorative if intentional))"
+      ],
+      "motifs": [
+        "'the gold 30 m cell laid on the seabed, half sand and half bedrock': canvas 88.1 dE, page 101.7 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "fits": [
+        "hl 'Finer than 30 meters.' fits 1/1 lines at 117px"
+      ],
+      "asserts": [
+        "'scale bar, 5 m at the cell' holds: 104 vs 104.162 px (within 3)",
+        "'cell far edge width, about 625 px planned (far edge sits farther than the centre)' holds: 625 vs 554.374 px (within 90)"
+      ]
+    },
+    {
+      "file": "slide-07.html",
+      "fails": [],
+      "warns": [
+        "tiny-text: '07 / 09' (font-size 20px < 24px mobile floor (mark data-decorative if intentional))"
+      ],
+      "contacts": [
+        "'the legend card, cast onto the lit shelf relief under its lower-left': shadow L* 3.7 vs ground L* 22.9, dL 19.2 at 432w"
+      ],
+      "motifs": [
+        "'the gold cell swatch on the map cell row': canvas 107.9 dE, page 120.1 dE, 100% of its rect is clear of opaque DOM",
+        "'sand and mud specimen tile': canvas 32.8 dE, page 33.2 dE, 100% of its rect is clear of opaque DOM",
+        "'bedrock specimen tile': canvas 32.9 dE, page 38.1 dE, 100% of its rect is clear of opaque DOM",
+        "'twenty compute pips': canvas 37.4 dE, page 67.4 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "fits": [
+        "hl 'Legend, Gulf of Alaska seabed model' fits 1/1 lines at 51.5px"
+      ],
+      "asserts": [
+        "'twenty cloud virtual computers' holds: 20 vs 20 pips, counted over 20 declared marks (within 0)",
+        "'twenty cloud virtual computers': 20 mark centres probed at r=6px, cohort median 68.3 dE, all present (weakest 67.9 dE)",
+        "'two of five frequency ticks solid' holds: 2 vs 2 ticks (within 0)"
+      ]
+    },
+    {
+      "file": "slide-08.html",
+      "fails": [],
+      "warns": [
+        "tiny-text: 'GULF OF ALASKA' (font-size 18px < 24px mobile floor (mark data-decorative if intentional))",
+        "tiny-text: 'KODIAK ISLAND' (font-size 18px < 24px mobile floor (mark data-decorative if intentional))",
+        "tiny-text: 'PRINCE WILLIAM SOUND' (font-size 18px < 24px mobile floor (mark data-decorative if intentional))",
+        "tiny-text: '100 KM' (font-size 18px < 24px mobile floor (mark data-decorative if intentional))",
+        "tiny-text: '08 / 09' (font-size 20px < 24px mobile floor (mark data-decorative if intentional))",
+        "art touching glyphs (4% of the ring around 'KODIAK ISLAND', spanning 88%) -- pixel critic verify the label is not crossed"
+      ],
+      "motifs": [
+        "'the gold ring at P, the 30 m cell': canvas 104.5 dE, page 104.6 dE, 100% of its rect is clear of opaque DOM",
+        "'the F2 footprint, glowing neatline': canvas 86.9 dE, page 103.0 dE, 89% of its rect is clear of opaque DOM (div.gz stands on the rest)",
+        "'the F3 footprint, 16 km box': canvas 104.6 dE, page 104.4 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "asserts": [
+        "'scale bar, 100 km at P' holds: 98.1818 vs 97.8057 px (within 4)",
+        "\"P on 01's pixel (363, 470)\" holds: 363 vs 367.719 px (within 12)",
+        "'F2 box at true scale, 110 km' holds: 108 vs 108 px (within 2)",
+        "'F3 box at true scale, 16 km' holds: 15.7091 vs 16 px (within 1)"
+      ]
+    },
+    {
+      "file": "slide-09.html",
+      "fails": [],
+      "warns": [
+        "tiny-text: '09 / 09' (font-size 20px < 24px mobile floor (mark data-decorative if intentional))"
+      ],
+      "motifs": [
+        "'the Polaris, the 30 m cell closed into a star': canvas 95.9 dE, page 95.9 dE, 100% of its rect is clear of opaque DOM",
+        "'the star's pool of light on the abyssal plain': canvas 10.2 dE, page 93.8 dE, 75% of its rect is clear of opaque DOM (div#mark stands on the rest)"
+      ],
+      "fits": [
+        "ask 'Where would a seabedmap finer than 30 meters' fits 3/4 lines at 79.5px"
+      ],
+      "asserts": [
+        "'Polaris width tip to tip' holds: 56 vs 56 px (within 1)",
+        "'flakes placed by the Poisson darts' holds: 240 vs 240 count (within 40)"
+      ]
     }
   ],
   "fails": 0,
-  "warns": 8,
+  "warns": 40,
   "verdict": "WARN",
   "reuse": {
     "limit": 3,
-    "recorded": 1,
-    "helpers": [],
+    "recorded": 9,
+    "helpers": [
+      {
+        "call": "AKPOST.field",
+        "slides": [
+          3,
+          4,
+          5,
+          9
+        ]
+      },
+      {
+        "call": "AKPOST.holdInk",
+        "slides": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      },
+      {
+        "call": "AKS.loadDEM",
+        "slides": [
+          1,
+          2,
+          7,
+          8
+        ]
+      }
+    ],
     "functions": []
   }
 }

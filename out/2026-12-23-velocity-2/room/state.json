@@ -3,21 +3,21 @@
  "version": 1,
  "edition": "2026-12-23-velocity-2",
  "lane": "velocity",
- "round": "render",
+ "round": "cut",
  "attempt": 2,
  "debate_round": 0,
- "cut_round": 0,
+ "cut_round": 1,
  "suspicious": false,
- "plan_sha": "1407570523c3fc6dd254fc608650058708dfe3e3c9fa3ce73bb6033d39d8b36c",
+ "plan_sha": "5b71a0e2b5ce08cb1dee2df53e553a067b9d63babedf1e62ca379d5bf892c9a6",
  "voice_sha": "145cb9b9b633da3429137f95784ebc5433fb612d662954475c4c5d42b26fba8d",
  "plan_verdict": {
   "stage": "plan",
   "pass": true,
   "room_skipped": true,
   "why": "owner, December 17th, 2026: velocity skips the animatic review",
-  "plan_sha": "1407570523c3fc6dd254fc608650058708dfe3e3c9fa3ce73bb6033d39d8b36c",
+  "plan_sha": "5b71a0e2b5ce08cb1dee2df53e553a067b9d63babedf1e62ca379d5bf892c9a6",
   "voice_sha": "145cb9b9b633da3429137f95784ebc5433fb612d662954475c4c5d42b26fba8d",
-  "at": "2026-12-24T07:29:06Z"
+  "at": "2026-12-24T07:33:32Z"
  },
  "final": {},
  "history": [
@@ -81,14 +81,50 @@
    "at": "2026-12-24T07:29:06Z",
    "round": "render",
    "event": "animatic measured, renders without a room look (velocity)"
+  },
+  {
+   "at": "2026-12-24T07:33:12Z",
+   "round": "animatic",
+   "event": "plan validated",
+   "plan_sha": "5b71a0e2b5ce08cb1dee2df53e553a067b9d63babedf1e62ca379d5bf892c9a6",
+   "scored_notes": 1
+  },
+  {
+   "at": "2026-12-24T07:33:32Z",
+   "round": "render",
+   "event": "animatic measured, renders without a room look (velocity)"
+  },
+  {
+   "at": "2026-12-24T07:36:09Z",
+   "round": "cut",
+   "event": "cut failed",
+   "route": "rerender",
+   "fixes": 1
   }
  ],
- "review_round": 0,
- "cuts": [],
+ "review_round": 1,
+ "cuts": [
+  {
+   "sha256": "870edfcb3f3120a1c36ae47f7c5b59e372ad1f984e37ed2109b76344eda87ce4",
+   "video": "out/velocity/2026-12-23-velocity-2/film.mp4",
+   "voice_only_sha256": null,
+   "voice_only": null,
+   "square_sha256": "9894d1c8616f9d1d8b053e82f024c84e9eeb576724dd2496ae535acf945a19a1",
+   "square": "out/velocity/2026-12-23-velocity-2/film_square.mp4",
+   "plan_sha": "5b71a0e2b5ce08cb1dee2df53e553a067b9d63babedf1e62ca379d5bf892c9a6",
+   "voice_sha": "145cb9b9b633da3429137f95784ebc5433fb612d662954475c4c5d42b26fba8d",
+   "total": 0,
+   "hard_fails": [],
+   "cut_round": 1,
+   "review_round": 1,
+   "at": "2026-12-24T07:36:08Z",
+   "fixes": 1
+  }
+ ],
  "panel": "judge",
  "deadline_utc": "2026-12-24T10:05:03Z",
  "voice_lines": 5,
  "revoices": 1,
  "needs_replan": false,
- "animatic_plan_sha": "1407570523c3fc6dd254fc608650058708dfe3e3c9fa3ce73bb6033d39d8b36c"
+ "animatic_plan_sha": "5b71a0e2b5ce08cb1dee2df53e553a067b9d63babedf1e62ca379d5bf892c9a6"
 }

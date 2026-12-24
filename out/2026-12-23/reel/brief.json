@@ -2,7 +2,7 @@
   "edition": "2026-12-23",
   "lane": "deck",
   "producer": "deck-reel-producer",
-  "proposition": "NOAA's new Gulf of Alaska seabed AI is about 12 percent off overall, sure on sand and mud at about 94 percent and much less sure on bedrock at about 78 percent, so its maps should print that error where people will use them.",
+  "proposition": "NOAA's new Gulf of Alaska seabed AI is about 12 percent off overall, about 94 percent precise on sand and mud and about 78 percent on bedrock, so its maps should print that error where people will use them.",
   "viewer": "An Alaskan who fishes, permits, manages or studies the Gulf of Alaska floor, scrolling a feed in the evening, who knows sonar charts exist but has never heard of this model.",
   "payoff_frame": "The gold 30 meter cell sitting on the boundary where the sand edge holds and the bedrock edge breaks, with SAND AND MUD 94 and BEDROCK 78 tagged on either side (slide 03's split, drawn to scale).",
   "mandatories": [
@@ -10,7 +10,7 @@
     "About 12 percent error said once, attributed to NOAA Fisheries",
     "The 94 against 78 split is the payoff, both numbers on screen",
     "Finer than 30 meters",
-    "Different survey years agree 95 percent of the time",
+    "Different survey years agree 95 percent of the time at similar locations",
     "No gravel, no five-class list, no NOAA-attributed kHz range (the kHz figures come from the study)",
     "Real geography only on the Gulf, Kodiak and Kenai map shots; procedural seabed labelled as illustration",
     "Gold #FFC72C only on the 30 m cell",
@@ -82,8 +82,19 @@
     }
   ],
   "fact_check": {
-    "by": "",
-    "signed": [],
+    "by": "fact-checker-reel-141",
+    "signed": [
+      "C01",
+      "C02",
+      "C03",
+      "C04",
+      "C05",
+      "C06",
+      "C07",
+      "C08",
+      "C09",
+      "C10"
+    ],
     "open_flags": []
   }
 }

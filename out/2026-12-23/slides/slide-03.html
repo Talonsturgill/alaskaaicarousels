@@ -1,0 +1,238 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#06192A}
+canvas#art{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:0}
+svg#bounds{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:2}
+.t{position:absolute;z-index:3;color:#F4F8FF}
+h1{left:80px;top:120px;width:920px;font-family:"Fraunces",serif;font-weight:420;font-variation-settings:"opsz" 144,"SOFT" 60,"WONK" 0;font-size:80px;line-height:1.02;letter-spacing:-0.02em;white-space:nowrap}
+.body{left:80px;top:310px;width:880px;font-family:"Archivo",sans-serif;font-weight:440;font-stretch:92%;font-size:34px;line-height:1.36;color:#F4F8FF}
+.tag{position:absolute;z-index:3;font-family:"JetBrains Mono",monospace;font-weight:500;font-size:26px;letter-spacing:.08em;color:#F4F8FF;white-space:nowrap;font-variant-numeric:tabular-nums;text-shadow:0 0 4px #06192A,0 0 10px #06192A}
+.fx{position:absolute;z-index:3;font-family:"JetBrains Mono",monospace;font-weight:500;white-space:nowrap}
+</style></head>
+<body data-ink='[{"hex":"#FFC72C","means":"the 30 m map cell at point P, a true 30 m square on the bank at this scale","state":"present"}]'>
+<canvas id="art" width="2160" height="2700"></canvas>
+<svg id="bounds" viewBox="0 0 1080 1350"></svg>
+<h1 class="t" id="hl">Sure on sand and mud.<br>Less sure on rock.</h1>
+<div class="t body" id="body">When the model called sand or mud, it was right about 94 percent of the time. Its bedrock calls were right about 78 percent of the time. Soft bottom reads clean. A rock call is a lead to check.</div>
+<div class="tag" id="tag1">SAND AND MUD 94</div>
+<div class="tag" id="tag2">BEDROCK 78</div>
+<div class="fx" id="sbl" style="font-size:18px;color:#8FA3B3;letter-spacing:.06em;text-shadow:0 0 3px #06192A,0 0 6px #06192A,0 0 12px #06192A">500 M AT THE CELL</div>
+<div class="fx" style="left:80px;top:1222px;font-size:16px;color:#8FA3B3;letter-spacing:.06em" data-decorative>ILLUSTRATION, TO SCALE</div>
+<div class="fx" style="left:80px;top:1279px;font-size:18px;color:#46545F" data-decorative>alaskaaihq.com</div>
+<div class="fx" id="coord" style="left:0;width:1080px;text-align:center;top:1281px;font-size:16px;color:#46545F" data-decorative></div>
+<div class="fx" style="right:80px;top:77px;font-size:20px;color:#8FA3B3;letter-spacing:.04em">03 / 09</div>
+<script src="@@ASSETS@@/js/d3.v7.min.js"></script>
+<script src="@@ASSETS@@/js/akpost.js"></script>
+<script src="@@ASSETS@@/js/aktype.js"></script>
+<script type="module">
+window.renderReady = (async () => {
+  const A = '@@ASSETS@@';
+  if (document.readyState !== 'complete') await new Promise(r => window.addEventListener('load', r, { once: true }));
+  await new Promise(r => setTimeout(r, 0));
+  await document.fonts.ready;
+  const THREE = await import(A + '/js/three.module.min.js');
+  const AKT = (await import(A + '/js/akthree.js')).init(THREE);
+
+  const W = 1080, H = 1350, SEED = 20261223, EX = 6;          // world units km, vertical exaggeration 6
+  const P_LL = [-151.95, 57.551];
+  const rng = (s => () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; })(SEED);
+  const lattice = (n) => { const d = new Float32Array(n * n); for (let i = 0; i < d.length; i++) d[i] = rng() * 2 - 1; return AKPOST.field(d, n, n, { mode: 'bspline' }); };
+  const fBase = lattice(25), fEdge = lattice(41), fWarp = lattice(33), fJoint = lattice(65);
+  const at = (f, x, z) => f.at((x + 8) / 16 * (f.cols - 1), (z + 8) / 16 * (f.rows - 1));
+
+  // the camera from the dossier: fov 36, from (0, 4.0, 10.5), looking at (0, 0, 2.0)
+  const cam = new THREE.PerspectiveCamera(36, W / H, 0.1, 200);
+  cam.position.set(0, 4.0, 10.5); cam.lookAt(0, 0, 2.0); cam.updateMatrixWorld(true);
+  const proj = (x, y, z) => { const v = new THREE.Vector3(x, y, z).project(cam); return [(v.x * 0.5 + 0.5) * W, (-v.y * 0.5 + 0.5) * H]; };
+  const groundAt = (sx, sy, y0) => {
+    const v = new THREE.Vector3(sx / W * 2 - 1, -(sy / H * 2 - 1), 0.5).unproject(cam).sub(cam.position).normalize();
+    const t = ((y0 || 0) - cam.position.y) / v.y; return [cam.position.x + v.x * t, cam.position.z + v.z * t];
+  };
+
+  // P, solved so it lands at (540, 860) on the bank's boundary height
+  const hP = 0.035 * EX;
+  let PW = groundAt(540, 860, hP);
+  // the ridge: bedrock crest NE to SW whose SW cap passes exactly through P
+  const E0 = groundAt(1000, 640, hP);
+  let dir = [E0[0] - PW[0], E0[1] - PW[1]]; const dl = Math.hypot(dir[0], dir[1]); dir = [dir[0] / dl, dir[1] / dl];
+  const WR = 0.42, edgeN = (x, z) => 0.10 * at(fEdge, x, z);
+  let S = [PW[0] + dir[0] * (WR + edgeN(PW[0], PW[1])), PW[1] + dir[1] * (WR + edgeN(PW[0], PW[1]))];
+  const capD = (x, z) => { const t = Math.max(0, (x - S[0]) * dir[0] + (z - S[1]) * dir[1]);
+    return Math.hypot(x - S[0] - dir[0] * t, z - S[1] - dir[1] * t); };
+  const rockB = (x, z) => WR + edgeN(x, z) - capD(x, z);                 // > 0 is bedrock
+  // a soft hollow of mud on the near flank, lower left
+  const MH = groundAt(310, 1125, 0), RM = 0.40;
+  const mudH = (x, z) => RM + 0.12 * at(fEdge, x + 3.1, z - 2.7) - Math.hypot((x - MH[0]) * 1.35, z - MH[1]);
+  const mudFar = (x, z) => (-0.4 - z) + 0.6 * at(fEdge, x - 2.2, z + 1.9);  // the far trough
+  const matAt = (x, z) => rockB(x, z) > 0 ? 2 : (mudH(x, z) > 0 || mudFar(x, z) > 0 ? 1 : 0);   // 0 sand, 1 mud, 2 bedrock
+
+  const height = (x, z, smooth) => {
+    const d = capD(x, z);
+    const along = (x - S[0]) * dir[0] + (z - S[1]) * dir[1];
+    const prof = Math.max(0, 1 - Math.pow(d / (WR * 1.55), 1.6));
+    let h = 0.010 * at(fBase, x, z) + 0.06 * (0.78 + 0.22 * at(fWarp, along * 0.7 + 1.3, 2.1)) * Math.pow(prof, 1.25);
+    h -= 0.022 * Math.max(0, Math.min(1, (-0.4 - z) / 3));
+    const mh = mudH(x, z); h -= 0.012 * Math.max(0, Math.min(1, (mh + 0.2) / 0.5));
+    if (smooth) return h;
+    const m = matAt(x, z);
+    if (m === 0) {                                                         // ripples, wavelength 0.25 km, domain warped
+      const u = x * 0.8 + z * 0.6 + 0.6 * 0.25 * at(fWarp, x, z) * 3;
+      h += 0.0016 * Math.sin(2 * Math.PI * u / 0.25);
+    } else if (m === 2) {                                                  // jointed rock, families at 35 and 125 degrees
+      const a1 = x * Math.cos(0.61) + z * Math.sin(0.61), a2 = x * Math.cos(2.18) + z * Math.sin(2.18);
+      const j = Math.min(Math.abs(Math.sin(Math.PI * a1 / 0.14)), Math.abs(Math.sin(Math.PI * a2 / 0.19)));
+      h += 0.004 * Math.pow(j, 0.35) + 0.003 * at(fJoint, x, z);
+    }
+    return h;
+  };
+
+  // P re-solved on the bank's own height there (three passes settle it), the cap follows it
+  for (let it = 0; it < 4; it++) { PW = groundAt(540, 860, height(PW[0], PW[1]) * EX);
+    S = [PW[0] + dir[0] * (WR + edgeN(PW[0], PW[1])), PW[1] + dir[1] * (WR + edgeN(PW[0], PW[1]))]; }
+
+  // build the heightfield, 16 x 16 km, 512 x 512 segments, vertex colour per material
+  const N = 512, geo = new THREE.PlaneGeometry(16, 16, N, N); geo.rotateX(-Math.PI / 2);
+  const pos = geo.attributes.position, col = new Float32Array(pos.count * 3);
+  const C = [new THREE.Color('#CDB98E'), new THREE.Color('#7F7A66'), new THREE.Color('#4A4C57')], LITE = new THREE.Color('#7A7F8F');
+  const HH = new Float32Array(pos.count), MAT = new Uint8Array(pos.count);
+  for (let i = 0; i < pos.count; i++) { const x = pos.getX(i), z = pos.getZ(i); HH[i] = height(x, z); MAT[i] = matAt(x, z); pos.setY(i, HH[i] * EX); }
+  for (let i = 0; i < pos.count; i++) {
+    const m = MAT[i], c = C[m].clone();
+    if (m === 2) { const ix = i % (N + 1), iz = (i / (N + 1)) | 0;
+      const nb = (HH[Math.max(0, i - 1)] + HH[Math.min(pos.count - 1, i + 1)] + HH[Math.max(0, i - N - 1)] + HH[Math.min(pos.count - 1, i + N + 1)]) / 4;
+      c.lerp(LITE, Math.max(0.25, Math.min(1, (HH[i] - nb) * 1400))); void ix; void iz; }
+    col[i * 3] = c.r; col[i * 3 + 1] = c.g; col[i * 3 + 2] = c.b;
+  }
+  geo.setAttribute('color', new THREE.BufferAttribute(col, 3)); geo.computeVertexNormals();
+
+  const cv = document.getElementById('art'), cx = cv.getContext('2d');
+  let shotOK = false;
+  if (AKT.webglOK()) {
+    try {
+      const R = AKT.setup(cv, { w: W, h: H, bg: 0x06192A, exposure: 1.1, supersample: 2 });
+      R.scene.fog = new THREE.FogExp2(0x06192A, 0.11);
+      R.camera.copy(cam);
+      const seabed = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.93, metalness: 0 }));
+      AKT.add(R, seabed);
+      const L = new THREE.DirectionalLight(0xffffff, 2.4);
+      const az = 315 * Math.PI / 180, el = 24 * Math.PI / 180;
+      L.position.set(30 * Math.sin(az) * Math.cos(el), 30 * Math.sin(el), 2 - 30 * Math.cos(az) * Math.cos(el));
+      L.target.position.set(0, 0, 2); R.scene.add(L.target);
+      L.castShadow = true; L.shadow.mapSize.set(2048, 2048);
+      Object.assign(L.shadow.camera, { left: -12, right: 12, top: 12, bottom: -12, near: 1, far: 80 });
+      L.shadow.bias = -0.0004; L.shadow.normalBias = 0.02; R.scene.add(L);
+      R.scene.add(new THREE.HemisphereLight(0x0B2C40, 0x020A12, 0.25));
+      const rake = new THREE.DirectionalLight(0x9FC7D6, 0.35); rake.position.set(-20, 6, 18); R.scene.add(rake);   // a cool bounce off the near water column, so the rock's lee faces keep their joints
+      const shot = await AKT.snapshot(R);
+      shotOK = shot.ok;
+    } catch (e) { console.warn('akthree path failed, Canvas fallback: ' + e.message); shotOK = false; }
+  }
+  cx.setTransform(2, 0, 0, 2, 0, 0);
+  if (!shotOK) {
+    // designed fallback: the same heightfield marched far to near as shaded strips through the same camera, exp2 fog
+    cx.fillStyle = '#06192A'; cx.fillRect(0, 0, W, H);
+    const Ld = new THREE.Vector3(-0.646, 0.407, -0.646).normalize(), fogC = new THREE.Color('#06192A');
+    const nrm = geo.attributes.normal, st = 4;
+    for (let iz = 0; iz < N; iz += st) for (let ix = 0; ix < N; ix += st) {
+      const q = [iz * (N + 1) + ix, iz * (N + 1) + ix + st, (iz + st) * (N + 1) + ix + st, (iz + st) * (N + 1) + ix].map(k => Math.min(k, pos.count - 1));
+      const pts = q.map(k => proj(pos.getX(k), pos.getY(k), pos.getZ(k)));
+      const k0 = q[0], n = new THREE.Vector3(nrm.getX(k0), nrm.getY(k0), nrm.getZ(k0));
+      const lam = Math.max(0, n.dot(Ld)) * 0.9 + 0.12, c = new THREE.Color(col[k0 * 3], col[k0 * 3 + 1], col[k0 * 3 + 2]).multiplyScalar(lam);
+      const dist = cam.position.distanceTo(new THREE.Vector3(pos.getX(k0), pos.getY(k0), pos.getZ(k0)));
+      c.lerp(fogC.clone().convertSRGBToLinear(), 1 - Math.exp(-Math.pow(0.11 * dist, 2)));
+      cx.fillStyle = '#' + c.getHexString(); cx.beginPath(); pts.forEach((p, i) => i ? cx.lineTo(p[0], p[1]) : cx.moveTo(p[0], p[1])); cx.closePath(); cx.fill();
+    }
+  }
+
+  // the F4 footprint: a 0.7 km square on the seabed round P, ice, 88 ink to 12 break on a 40 px period
+  const onBed = (x, z) => proj(x, height(x, z) * EX + 0.004, z);
+  const onEdge = (x, z) => proj(x, height(x, z, true) * EX + 0.006, z);   // a boundary sits on the smooth bed, never on a ripple crest
+  const sq = []; const hw = 0.35;
+  [[-1, -1], [1, -1], [1, 1], [-1, 1], [-1, -1]].reduce((a, b) => { for (let k = 0; k < 40; k++) { const t = k / 40;
+    sq.push(onBed(PW[0] + hw * (a[0] + (b[0] - a[0]) * t), PW[1] + hw * (a[1] + (b[1] - a[1]) * t))); } return b; });
+  sq.push(sq[0]);
+  let sqL = 0; for (let i = 1; i < sq.length; i++) sqL += Math.hypot(sq[i][0] - sq[i - 1][0], sq[i][1] - sq[i - 1][1]);
+  const sqPer = sqL / Math.max(1, Math.round(sqL / 40));
+  cx.save(); cx.strokeStyle = '#5AC8F0'; cx.globalAlpha = 0.9; cx.lineWidth = 1.5; cx.setLineDash([sqPer * 0.88, sqPer * 0.12]);
+  cx.beginPath(); sq.forEach((p, i) => i ? cx.lineTo(p[0], p[1]) : cx.moveTo(p[0], p[1])); cx.stroke(); cx.restore();
+  const sqx = sq.map(p => p[0]), sqy = sq.map(p => p[1]);
+  const F4 = [Math.min(...sqx), Math.min(...sqy), Math.max(...sqx) - Math.min(...sqx), Math.max(...sqy) - Math.min(...sqy)];
+
+  // the water column thickens toward the lens along the bottom edge, so the fixtures sit on dark
+  const bg2 = cx.createLinearGradient(0, 1150, 0, 1350); bg2.addColorStop(0, 'rgba(6,25,42,0)'); bg2.addColorStop(0.45, 'rgba(6,25,42,0.55)'); bg2.addColorStop(1, 'rgba(6,25,42,0.8)');
+  cx.fillStyle = bg2; cx.fillRect(0, 1150, W, 200);
+
+  // scale bar: 500 m at the cell, measured through the camera at P
+  const pa = onEdge(PW[0] - 0.25, PW[1]), pb = onEdge(PW[0] + 0.25, PW[1]);
+  const SB = Math.hypot(pb[0] - pa[0], pb[1] - pa[1]);
+  cx.save(); cx.globalAlpha = 0.7; cx.fillStyle = '#5AC8F0'; cx.fillRect(1000 - SB, 1246, SB, 6); cx.restore();
+  const sbl = document.getElementById('sbl'); sbl.style.top = '1218px'; sbl.style.left = (1000 - sbl.offsetWidth) + 'px';
+
+  AKPOST.grade(cx, { w: W, h: H, exposure: 0, filmic: true, saturation: 1.0, contrast: 1.05,
+    lift: [0.004, 0.010, 0.016], gain: [0.97, 0.975, 0.99], vignette: 0.0,
+    grain: { amount: 0.03, size: 1, seed: SEED }, dither: true });
+
+  // the gold cell: a true 30 m square in world space at P, outlined 2 px
+  const g = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([a, b]) => onBed(PW[0] + 0.015 * a, PW[1] + 0.015 * b));
+  const Pxy = onBed(PW[0], PW[1]);
+  cx.save(); cx.strokeStyle = '#FFC72C'; cx.lineWidth = 2; cx.lineJoin = 'miter'; cx.beginPath();
+  g.forEach((p, i) => i ? cx.lineTo(p[0], p[1]) : cx.moveTo(p[0], p[1])); cx.closePath(); cx.stroke(); cx.restore();
+  AKPOST.holdInk(cx, { hex: '#FFC72C', rect: [Pxy[0] - 10, Pxy[1] - 10, 20, 20] });
+  const gw = Math.max(...g.map(p => p[0])) - Math.min(...g.map(p => p[0]));
+
+  // region boundaries: the material edges traced in world space, projected, dash duty = the published precision
+  const GN = 420, gs = 16 / GN, tr = (f) => { const v = new Float64Array(GN * GN);
+    for (let j = 0; j < GN; j++) for (let i = 0; i < GN; i++) v[j * GN + i] = f(-8 + (i + 0.5) * gs, -8 + (j + 0.5) * gs); return v; };
+  const rings = (vals) => { const out = []; for (const poly of d3.contours().size([GN, GN]).thresholds([0])(vals)[0].coordinates) for (const ring of poly) {
+    const pts = ring.map(p => { const x = -8 + p[0] * gs, z = -8 + p[1] * gs; const q = onEdge(x, z); q.vis = seen(x, z); return q; }); out.push(pts); } return out; };
+  const seen = (x, z) => { const qy = height(x, z) * EX + 0.004, c0 = cam.position;
+    for (let t = 0.30; t < 0.985; t += 0.02) { const px = c0.x + (x - c0.x) * t, py = c0.y + (qy - c0.y) * t, pz = c0.z + (z - c0.z) * t;
+      if (height(px, pz) * EX > py + 0.002) return false; } return true; };
+  const svg = document.getElementById('bounds'), NS = 'http://www.w3.org/2000/svg';
+  const runs = (pts) => { const r = []; let cur = []; for (const p of pts) { if (p.vis && p[1] > 600 && p[1] < 1340 && p[0] > -20 && p[0] < 1100) cur.push(p); else { if (cur.length > 2) r.push(cur); cur = []; } }
+    if (cur.length > 2) r.push(cur); return r; };
+  const drawn = { mud: [], rock: [] };
+  const draw = (rs, duty, key) => { for (const ring of rs) for (const run of runs(ring)) {
+    let Lr = 0; for (let i = 1; i < run.length; i++) Lr += Math.hypot(run[i][0] - run[i - 1][0], run[i][1] - run[i - 1][1]);
+    if (Lr < 30) continue; const per = Lr / Math.max(1, Math.round(Lr / 40));
+    const p = document.createElementNS(NS, 'path'); p.setAttribute('d', 'M' + run.map(q => q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join('L'));
+    p.setAttribute('fill', 'none'); p.setAttribute('stroke', '#F4F8FF'); p.setAttribute('stroke-opacity', '0.9'); p.setAttribute('stroke-width', '1.6');
+    p.setAttribute('stroke-dasharray', (per * duty).toFixed(2) + ' ' + (per * (1 - duty)).toFixed(2)); svg.appendChild(p); drawn[key].push(...run); } };
+  draw(rings(tr(mudH)), 0.94, 'mud');
+  draw(rings(tr((x, z) => rockB(x, z))), 0.78, 'rock');
+
+  // tags, each with a round-cap dot leader that ends on its own boundary
+  const tag1 = document.getElementById('tag1'), tag2 = document.getElementById('tag2');
+  const nearest = (arr, q, f) => arr.filter(f || (() => true)).reduce((b, p) => { const d = Math.hypot(p[0] - q[0], p[1] - q[1]); return !b || d < b.d ? { p, d } : b; }, null).p;
+  tag1.style.left = '80px'; tag1.style.top = '968px';
+  const t1r = tag1.getBoundingClientRect();
+  const from1 = [t1r.left + t1r.width * 0.6, t1r.bottom + 6], to1 = nearest(drawn.mud, [from1[0] + 40, from1[1] + 40]);
+  const tw2 = tag2.offsetWidth; tag2.style.left = (790 - tw2 / 2) + 'px'; tag2.style.top = '604px';
+  const t2r = tag2.getBoundingClientRect();
+  const from2 = [t2r.left + t2r.width / 2, t2r.bottom + 6], to2 = nearest(drawn.rock, [from2[0], from2[1] + 60], p => p[1] > from2[1] + 20);
+  for (const [f, t] of [[from1, to1], [from2, to2]]) {
+    const l = document.createElementNS(NS, 'path'); l.setAttribute('d', `M${f[0].toFixed(1)} ${f[1].toFixed(1)}L${t[0].toFixed(1)} ${t[1].toFixed(1)}`);
+    l.setAttribute('stroke', '#F4F8FF'); l.setAttribute('stroke-width', '1.5'); l.setAttribute('stroke-linecap', 'round'); l.setAttribute('stroke-dasharray', '0.1 6'); l.setAttribute('fill', 'none');
+    svg.appendChild(l);
+    const c = document.createElementNS(NS, 'circle'); c.setAttribute('cx', t[0]); c.setAttribute('cy', t[1]); c.setAttribute('r', '2.5'); c.setAttribute('fill', '#F4F8FF'); svg.appendChild(c);
+  }
+
+  const fmt = (v, p, n) => Math.abs(v).toFixed(3) + '\u00B0' + (v >= 0 ? p : n);
+  document.getElementById('coord').textContent = fmt(P_LL[1], 'N', 'S') + ' ' + fmt(P_LL[0], 'E', 'W');
+
+  window.__akLeaders = [
+    { target: 'the sand and mud boundary', at: to1, to: to1, from: from1, label: 'SAND AND MUD 94' },
+    { target: 'the bedrock boundary', at: to2, to: to2, from: from2, label: 'BEDROCK 78' }];
+  window.__akMotifs = [
+    { what: 'the gold 30 m cell on the sand and bedrock boundary', rect: [Pxy[0] - 8, Pxy[1] - 8, 16, 16] },
+    { what: 'the F4 footprint neatline on the seabed, the next frame', rect: [F4[0] - 2, F4[1] - 2, F4[2] + 4, F4[3] + 4] }];
+  window.__akAssert = [
+    { what: 'P projects to its planned spot y 860', expect: 860, actual: Pxy[1], tol: 6, unit: 'px' },
+    { what: 'the gold cell, 30 m at about 9 km, about 7 px', expect: 7.5, actual: gw, tol: 2.5, unit: 'px' },
+    { what: 'scale bar, 500 m at the cell', expect: (500 / 30) * Math.hypot(onEdge(PW[0] + 0.015, PW[1])[0] - onEdge(PW[0] - 0.015, PW[1])[0], onEdge(PW[0] + 0.015, PW[1])[1] - onEdge(PW[0] - 0.015, PW[1])[1]), actual: SB, tol: 4, unit: 'px' }];
+  window.__dbg = { shotOK, P: Pxy, gw, SB, F4, to1, to2 };
+  return true;
+})();
+</script></body></html>

@@ -58,7 +58,7 @@
       {
        "shot_id": "s1a",
        "start_s": 0.0,
-       "duration_s": 2.4,
+       "duration_s": 2.3,
        "purpose": "Put the yearly price on a membership card in the first second",
        "what_the_viewer_sees": "A blue CLEAR plus member card spins onto a dark counter and a price tag reading $219 snaps onto it on nineteen, then per year prints under it",
        "what_it_adds_beyond_the_words": "the membership is a card a traveler carries, and the plus tier is the one priced",
@@ -73,8 +73,7 @@
         {
          "id": "tag",
          "carries_words": "Two hundred nineteen dollars a year",
-         "text_on_screen": "$219",
-         "at_s": 0.829
+         "text_on_screen": "$219"
         }
        ],
        "camera": {
@@ -91,7 +90,8 @@
          "kind": "drop",
          "what": "tag snaps onto the card",
          "at_s": 0.829,
-         "why": "the price is the hook, the snap makes it land"
+         "why": "the price is the hook, the snap makes it land",
+         "gain_db": -28
         }
        ],
        "caption_chunk": "CLEAR PLUS, PER MEMBER",
@@ -100,8 +100,8 @@
       },
       {
        "shot_id": "s1b",
-       "start_s": 2.4,
-       "duration_s": 2.05,
+       "start_s": 2.3,
+       "duration_s": 1.38,
        "purpose": "Show who pays, a traveler walking into the Anchorage checkpoint with a bag",
        "what_the_viewer_sees": "A traveler with a carry on walks across the terminal toward a CLEAR pod on travelers",
        "what_it_adds_beyond_the_words": "the checkpoint itself, a kiosk pod ahead of the security line",
@@ -151,8 +151,8 @@
       },
       {
        "shot_id": "s1c",
-       "start_s": 4.45,
-       "duration_s": 2.49,
+       "start_s": 3.68,
+       "duration_s": 3.22,
        "purpose": "Pin the price to its source, CLEAR's own listed rate, read on listed",
        "what_the_viewer_sees": "Close on CLEAR's price sheet, the row CLEAR plus, $219 a year lights up on listed, billed annually below it",
        "what_it_adds_beyond_the_words": "the price is CLEAR's own listing, billed annually, not an airport fee",
@@ -181,13 +181,14 @@
         {
          "type": "ambience",
          "what": "terminal room tone",
-         "at_s": 4.45,
+         "at_s": 3.55,
          "why": "a quiet concourse bed under the voice"
         }
        ],
        "caption_chunk": "CLEAR'S OWN LISTING",
        "framing": "medium close",
-       "scene": "price"
+       "scene": "price",
+       "hold": "hold on the listed price row so the source reads"
       }
      ]
     }
@@ -211,8 +212,8 @@
      "shots": [
       {
        "shot_id": "s2a",
-       "start_s": 6.94,
-       "duration_s": 2.21,
+       "start_s": 6.9,
+       "duration_s": 1.84,
        "purpose": "Show the airport announcing the opening, the official presenting its notice on open",
        "what_the_viewer_sees": "An airport official presents a notice headed Launch of CLEAR at Ted Stevens Anchorage International Airport on open",
        "what_it_adds_beyond_the_words": "who announced it, the Alaska International Airport System",
@@ -262,8 +263,8 @@
       },
       {
        "shot_id": "s2b",
-       "start_s": 9.15,
-       "duration_s": 3.47,
+       "start_s": 8.74,
+       "duration_s": 3.88,
        "purpose": "Make first in Alaska a place, the coast traces and Anchorage is pinned",
        "what_the_viewer_sees": "A map of Alaska traces its coast on first, then a single pin drops on Anchorage on Alaska, the only one in the state",
        "what_it_adds_beyond_the_words": "the scale, one pin in a state this size, and where Anchorage sits",
@@ -296,11 +297,12 @@
          "kind": "pop",
          "what": "pin drops",
          "at_s": 11.461,
-         "why": "one pin, the first in the state"
+         "why": "one pin, the first in the state",
+         "gain_db": -28
         }
        ],
        "caption_chunk": "FIRST CLEAR IN THE STATE",
-       "framing": "wide",
+       "framing": "medium",
        "scene": "map",
        "hold": "hold on the lone pin so the scale reads"
       }
@@ -328,7 +330,7 @@
       {
        "shot_id": "s3a",
        "start_s": 12.62,
-       "duration_s": 2.78,
+       "duration_s": 3.02,
        "purpose": "Show the member acting, the traveler reaching to the pod to prove identity",
        "what_the_viewer_sees": "The traveler reaches to the CLEAR pod on prove and its screen lights up and runs",
        "what_it_adds_beyond_the_words": "the check is a kiosk the member uses alone, no agent at a desk",
@@ -378,8 +380,8 @@
       },
       {
        "shot_id": "s3b",
-       "start_s": 15.4,
-       "duration_s": 2.74,
+       "start_s": 15.64,
+       "duration_s": 2.5,
        "purpose": "Show the order of the route, CLEAR lane first and TSA screening still after it",
        "what_the_viewer_sees": "Close on a checkpoint sheet, step one CLEAR plus lane is ticked, then step two TSA screening lights up on TSA",
        "what_it_adds_beyond_the_words": "every passenger still goes through TSA screening, CLEAR only replaces the ID check",
@@ -439,7 +441,7 @@
       {
        "shot_id": "s4a",
        "start_s": 18.14,
-       "duration_s": 2.31,
+       "duration_s": 1.18,
        "purpose": "Turn the camera around, the pod runs its check on the member",
        "what_the_viewer_sees": "From behind the pod the screen faces the traveler and runs its check on check",
        "what_it_adds_beyond_the_words": "what the member faces, a camera screen, not a person",
@@ -489,8 +491,8 @@
       },
       {
        "shot_id": "s4b",
-       "start_s": 20.45,
-       "duration_s": 3.21,
+       "start_s": 19.32,
+       "duration_s": 4.34,
        "purpose": "Show the technology doing its job, a face outline scanned and matched",
        "what_the_viewer_sees": "A drawn face outline fills the pod screen, a scan line sweeps it on face and the frame turns green, labelled in CLEAR's words",
        "what_it_adds_beyond_the_words": "face first is CLEAR's own phrase, and the face is a drawing, not a real person",
@@ -522,7 +524,8 @@
          "kind": "beep",
          "what": "scan beep",
          "at_s": 21.153,
-         "why": "the match is the machine acting, the beep confirms it"
+         "why": "the match is the machine acting, the beep confirms it",
+         "gain_db": -28
         }
        ],
        "caption_chunk": "CLEAR'S PHRASE",
@@ -553,7 +556,7 @@
       {
        "shot_id": "s5a",
        "start_s": 23.66,
-       "duration_s": 3.44,
+       "duration_s": 3.48,
        "purpose": "Bring back the traveler, pointing to who CLEAR says pays less",
        "what_the_viewer_sees": "The traveler points at a rate sheet, the row military service members lights on military, then government employees is ticked",
        "what_it_adds_beyond_the_words": "CLEAR's own terms name service members and government employees",
@@ -603,8 +606,8 @@
       },
       {
        "shot_id": "s5b",
-       "start_s": 27.1,
-       "duration_s": 5.28,
+       "start_s": 27.14,
+       "duration_s": 5.24,
        "purpose": "Pay off on the same card, the old tag is struck on less and the lower price lands and holds",
        "what_the_viewer_sees": "Back on the member card, the $219 tag is struck through on less, then a $125 tag lands on five and holds",
        "what_it_adds_beyond_the_words": "the gap between the two prices on one card, ninety four dollars a year",
@@ -625,8 +628,7 @@
         {
          "id": "tag2",
          "carries_words": "one hundred twenty five dollars a year",
-         "text_on_screen": "$125",
-         "at_s": 29.485
+         "text_on_screen": "$125"
         }
        ],
        "camera": {
@@ -643,14 +645,16 @@
          "kind": "paper",
          "what": "pen strike across the old tag",
          "at_s": 27.24,
-         "why": "the full price is crossed out"
+         "why": "the full price is crossed out",
+         "gain_db": -28
         },
         {
          "type": "sfx",
          "kind": "chime",
          "what": "soft chime as the new tag lands",
          "at_s": 29.485,
-         "why": "the payoff price lands with a chime"
+         "why": "the payoff price lands with a chime",
+         "gain_db": -28
         }
        ],
        "caption_chunk": "MILITARY AND GOVERNMENT",
@@ -664,10 +668,108 @@
   }
  ],
  "music": {
-  "track_id": "tbd",
+  "track_id": "lfm_roller_fever",
   "in_at_frame": 0,
-  "ending": "The track's real ending lands on the last frame.",
-  "edits_on_downbeats": false
+  "ending": "The bed plays to the last frame (the track is too short for its real ending).",
+  "edits_on_downbeats": true,
+  "bpm": 130.4,
+  "skip_s": 0.11,
+  "fade_s": 1.84,
+  "drop_at_s": 6.44,
+  "real_ending": false,
+  "beats": [
+   0.0,
+   0.46,
+   0.92,
+   1.38,
+   1.84,
+   2.3,
+   2.76,
+   3.22,
+   3.68,
+   4.14,
+   4.6,
+   5.06,
+   5.52,
+   5.98,
+   6.44,
+   6.9,
+   7.36,
+   7.82,
+   8.28,
+   8.74,
+   9.2,
+   9.66,
+   10.12,
+   10.58,
+   11.04,
+   11.5,
+   11.96,
+   12.42,
+   12.88,
+   13.34,
+   13.8,
+   14.26,
+   14.72,
+   15.18,
+   15.64,
+   16.1,
+   16.56,
+   17.02,
+   17.48,
+   17.94,
+   18.4,
+   18.86,
+   19.32,
+   19.78,
+   20.24,
+   20.7,
+   21.16,
+   21.62,
+   22.08,
+   22.54,
+   23.0,
+   23.46,
+   23.92,
+   24.38,
+   24.84,
+   25.3,
+   25.76,
+   26.22,
+   26.68,
+   27.14,
+   27.6,
+   28.06,
+   28.52,
+   28.98,
+   29.44,
+   29.9,
+   30.36,
+   30.82,
+   31.28,
+   31.74,
+   32.2
+  ],
+  "downbeats": [
+   0.92,
+   2.76,
+   4.6,
+   6.44,
+   8.28,
+   10.12,
+   11.96,
+   13.8,
+   15.64,
+   17.48,
+   19.32,
+   21.16,
+   23.0,
+   24.84,
+   26.68,
+   28.52,
+   30.36,
+   32.2
+  ]
  },
  "ending": {
   "last_line_id": "l5",
@@ -682,5 +784,5 @@
   ],
   "chosen": "the member card, opened and closed on"
  },
- "notes": "Illustration throughout, no real likeness of any traveler, official or CLEAR staff. Prices and face first wording are CLEAR's, never the airport's. South Terminal only, no eGate shown."
+ "notes": "Illustration throughout, no real likeness of any traveler, official or CLEAR staff. Prices and face first wording are CLEAR's, never the airport's. South Terminal only, no eGate shown. Cut round 1 (A12): faster-whisper writes the two spoken prices as $219 and $125, so the cut is measured on its own whisper transcript with only those two figures written out as the words said."
 }

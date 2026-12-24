@@ -59,8 +59,8 @@
     {
      "id": "podpt",
      "type": "chip",
-     "x": 760,
-     "y": 880,
+     "x": 750,
+     "y": -430,
      "args": {
       "text": " ",
       "fill": "#000"
@@ -157,7 +157,7 @@
     {
      "id": "launch",
      "type": "notice",
-     "x": 740,
+     "x": 2600,
      "y": 700,
      "args": {
       "ref": "ALASKA INTERNATIONAL AIRPORT SYSTEM",
@@ -319,7 +319,7 @@
     {
      "id": "rate",
      "type": "notice",
-     "x": 740,
+     "x": 2600,
      "y": 700,
      "args": {
       "ref": "CLEAR+ DISCOUNTED RATE",
@@ -381,20 +381,27 @@
   "s1c": {
    "scene": "price",
    "subject": "prop:sheet.center",
-   "camera": [
-    {
-     "dy": 170
-    }
-   ]
+   "component": "V3Sheet"
   },
   "s2a": {
    "scene": "notice",
-   "subject": "actor:o.chest"
+   "subject": "actor:o.chest",
+   "camera": [
+    {
+     "dx": 130
+    }
+   ],
+   "component": "V3Sheet"
   },
   "s2b": {
    "scene": "map",
    "subject": "prop:ak.center",
-   "angle": "front"
+   "angle": "front",
+   "camera": [
+    {
+     "dx": 90
+    }
+   ]
   },
   "s3a": {
    "scene": "lane",
@@ -404,11 +411,7 @@
   "s3b": {
    "scene": "route",
    "subject": "prop:route.center",
-   "camera": [
-    {
-     "dy": 170
-    }
-   ]
+   "component": "V3Sheet"
   },
   "s4a": {
    "scene": "lane",
@@ -421,7 +424,13 @@
   },
   "s5a": {
    "scene": "rate",
-   "subject": "actor:r.chest"
+   "subject": "actor:r.chest",
+   "camera": [
+    {
+     "dx": 130
+    }
+   ],
+   "component": "V3Sheet"
   },
   "s5b": {
    "scene": "card",

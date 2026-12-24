@@ -1,0 +1,115 @@
+{
+  "path": "out/velocity/2026-12-23-velocity-3/build/final_square.mp4",
+  "seconds": 32.37,
+  "width": 1080,
+  "height": 1080,
+  "film": "out/velocity/2026-12-23-velocity-3/build/final_silent.mp4",
+  "slides": 0,
+  "starts": [
+    0.15,
+    6.74,
+    12.42,
+    17.94,
+    23.46
+  ],
+  "audio": true,
+  "music": "Roller Fever",
+  "track_id": "lfm_roller_fever",
+  "music_log": "kept",
+  "credit": "Music \"Roller Fever\" by Loyalty Freak Music (Free Music Archive) / Licensed under CC0 1.0, creativecommons.org/publicdomain/zero/1.0 / Trimmed and mixed for this video",
+  "credit_drawn": true,
+  "credit_from_s": 29.37,
+  "voice": "Sulafat via gemini-3.1-flash-tts-preview",
+  "narration_source": "out/velocity/2026-12-23-velocity-3/narration.json",
+  "narration": [
+    "Two hundred nineteen dollars a year. Anchorage travelers can pay CLEAR's listed price for its airport lane.",
+    "Now the airport says CLEAR is open here, the first one the company has in all of Alaska.",
+    "So members prove who they are in their own South Terminal lanes, then go on to TSA screening.",
+    "But CLEAR says that check is done with what it calls its face first technology.",
+    "Still, CLEAR says military members and government workers pay less. Their price is one hundred twenty five dollars a year."
+  ],
+  "heard": [
+    "$219 a year. Anchorage Travelers can pay clears listed price for its airport lane.",
+    "Now the airport says clear is open here, the first one the company has in all of Alaska.",
+    "So members prove who they are in their own self-terminal lanes, then go on to TSA screening.",
+    "But Clear says that check is done with what it calls its face-first technology.",
+    "Still, Clear says military members and government workers pay less. Their price is $125 a year."
+  ],
+  "voice_seconds": 28.88,
+  "voice_lufs": -15.9,
+  "music_under_voice_lufs": -38.9,
+  "music_in_pauses_lufs": -37.6,
+  "voice_over_music_db": 23.0,
+  "bed_offset_seconds": 0.11,
+  "real_ending": false,
+  "drop_at_s": null,
+  "duck_db": 1.3,
+  "pause_under_voice_db": 21.7,
+  "voiced": [
+    [
+      0.18,
+      2.2
+    ],
+    [
+      2.62,
+      6.34
+    ],
+    [
+      6.98,
+      12.06
+    ],
+    [
+      12.44,
+      17.58
+    ],
+    [
+      17.96,
+      22.7
+    ],
+    [
+      23.48,
+      30.54
+    ]
+  ],
+  "effects": 5,
+  "sound_check": "pass",
+  "motion_check": "pass",
+  "contact_sheet": "out/velocity/2026-12-23-velocity-3/build/final.mp4.sheet.jpg",
+  "motion": {
+    "seconds_sampled": 32.5,
+    "samples": 65,
+    "mean_frame_change": 18.2,
+    "mean_change_after_pan_zoom": 17.26,
+    "cuts": 12,
+    "compositions": 10,
+    "composition_seconds": [
+      2.5,
+      3.5,
+      1.5,
+      4.0,
+      2.5,
+      2.5,
+      1.5,
+      4.0,
+      3.0,
+      5.5
+    ],
+    "dominant_share": 0.169,
+    "live_motion_median": 0.0489,
+    "live_motion_mean": 0.0672,
+    "black_seconds": 0.0,
+    "opening_first_frame_black": false,
+    "opening_first_second_motion": 0.0842,
+    "opening_live_motion_median": 0.0677
+  },
+  "sound": {
+    "integrated_lufs": -15.9,
+    "true_peak_dbtp": -3.0,
+    "first_second_lufs": -14.3,
+    "longest_silence_seconds": 0.0,
+    "bed_jump_db": 3.1,
+    "voice_over_music_db": 22.5
+  },
+  "lufs": -15.9,
+  "sha256": "e3df54bc4eb3fe02ec7a69ae8ed0d1a9c48d82999d244ec5514df4d98f4a0da7"
+}

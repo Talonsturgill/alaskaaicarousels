@@ -19,7 +19,7 @@ def wt(line, word, occ=1):
 
 AMB = lambda at: {"type": "ambience", "what": "terminal room tone", "at_s": at, "why": "a quiet concourse bed under the voice"}
 def sfx(kind, what, at, why):
-    return {"type": "sfx", "kind": kind, "what": what, "at_s": at, "why": why}
+    return {"type": "sfx", "kind": kind, "what": what, "at_s": at, "why": why, "gain_db": -28}
 def ch(cid, words, verb, line, word, ent, obj, obs, why=None):
     c = {"cast_id": cid, "acts_on_words": words, "verb": verb, "peak_s": wt(line, word),
          "objective": obj, "obstacle": obs, "entrance": ent}
@@ -43,12 +43,12 @@ shot(0, "s1a", 0.00, 2.40, scene="card", framing="insert", angle="insert",
      sees="A blue CLEAR plus member card spins onto a dark counter and a price tag reading $219 snaps onto it on nineteen, then per year prints under it",
      adds="the membership is a card a traveler carries, and the plus tier is the one priced",
      action=("the price tag", "snaps onto the member card", 0, "nineteen"),
-     chars=[], props=[{"id": "tag", "carries_words": "Two hundred nineteen dollars a year", "text_on_screen": "$219", "at_s": wt(0, "nineteen")}],
+     chars=[], props=[{"id": "tag", "carries_words": "Two hundred nineteen dollars a year", "text_on_screen": "$219"}],
      camera={"angle": "insert", "move": "slow creep in", "motivated_by": "the card spins toward the lens", "easing": "decel"},
      carry="the card's blue carries into the terminal", transition="cut",
      sound=[sfx("drop", "tag snaps onto the card", wt(0, "nineteen"), "the price is the hook, the snap makes it land")],
      cap="CLEAR PLUS, PER MEMBER")
-shot(0, "s1b", 2.40, 4.45, scene="lane", framing="wide", angle="wide",
+shot(0, "s1b", 2.40, 3.55, scene="lane", framing="wide", angle="wide",
      purpose="Show who pays, a traveler walking into the Anchorage checkpoint with a bag",
      sees="A traveler with a carry on walks across the terminal toward a CLEAR pod on travelers",
      adds="the checkpoint itself, a kiosk pod ahead of the security line",
@@ -58,7 +58,7 @@ shot(0, "s1b", 2.40, 4.45, scene="lane", framing="wide", angle="wide",
      camera={"angle": "wide", "move": "track", "motivated_by": "the traveler's walk", "easing": "standard"},
      carry="the walk leads the eye to the price sheet", transition="cut on the walk",
      sound=[AMB(2.40)], cap="AT TED STEVENS ANCHORAGE")
-shot(0, "s1c", 4.45, t2, scene="price", framing="medium close", angle="close",
+shot(0, "s1c", 3.55, t2, scene="price", framing="medium close", angle="close",
      purpose="Pin the price to its source, CLEAR's own listed rate, read on listed",
      sees="Close on CLEAR's price sheet, the row CLEAR plus, $219 a year lights up on listed, billed annually below it",
      adds="the price is CLEAR's own listing, billed annually, not an airport fee",
@@ -66,9 +66,9 @@ shot(0, "s1c", 4.45, t2, scene="price", framing="medium close", angle="close",
      chars=[], props=[{"id": "sheet", "carries_words": "listed price"}],
      camera={"angle": "close", "move": "push in", "motivated_by": "the lit row draws the camera", "easing": "standard"},
      carry="a lit row carries into the airport's notice", transition="match cut on the lit row",
-     sound=[AMB(4.45)], cap="CLEAR'S OWN LISTING")
+     sound=[AMB(3.55)], cap="CLEAR'S OWN LISTING", hold="hold on the listed price row so the source reads")
 # ---- line 2
-shot(1, "s2a", t2, 9.15, scene="notice", framing="medium close", angle="medium",
+shot(1, "s2a", t2, 8.70, scene="notice", framing="medium close", angle="medium",
      purpose="Show the airport announcing the opening, the official presenting its notice on open",
      sees="An airport official presents a notice headed Launch of CLEAR at Ted Stevens Anchorage International Airport on open",
      adds="who announced it, the Alaska International Airport System",
@@ -78,7 +78,7 @@ shot(1, "s2a", t2, 9.15, scene="notice", framing="medium close", angle="medium",
      camera={"angle": "medium", "move": "hold", "motivated_by": "the official's gesture leads to the notice", "easing": "standard"},
      carry="the notice gives way to the map of the state", transition="cut",
      sound=[AMB(t2)], cap="ALASKA AIRPORT SYSTEM")
-shot(1, "s2b", 9.15, t3, scene="map", framing="wide", angle="overhead",
+shot(1, "s2b", 8.70, t3, scene="map", framing="medium", angle="overhead",
      purpose="Make first in Alaska a place, the coast traces and Anchorage is pinned",
      sees="A map of Alaska traces its coast on first, then a single pin drops on Anchorage on Alaska, the only one in the state",
      adds="the scale, one pin in a state this size, and where Anchorage sits",
@@ -110,7 +110,7 @@ shot(2, "s3b", 15.40, t4, scene="route", framing="medium close", angle="close",
      sound=[AMB(15.40)],
      cap="THEN TSA, FOR EVERYONE")
 # ---- line 4
-shot(3, "s4a", t4, 20.45, scene="lane", framing="medium", angle="reverse",
+shot(3, "s4a", t4, 19.30, scene="lane", framing="medium", angle="reverse",
      purpose="Turn the camera around, the pod runs its check on the member",
      sees="From behind the pod the screen faces the traveler and runs its check on check",
      adds="what the member faces, a camera screen, not a person",
@@ -120,7 +120,7 @@ shot(3, "s4a", t4, 20.45, scene="lane", framing="medium", angle="reverse",
      camera={"angle": "reverse", "move": "arc", "motivated_by": "we swing to the pod's side as it runs", "easing": "standard"},
      carry="the screen's glow carries into the face scan", transition="cut in to the screen",
      sound=[AMB(t4)], cap="THE POD RUNS THE CHECK")
-shot(3, "s4b", 20.45, t5, scene="face", framing="extreme close", angle="close",
+shot(3, "s4b", 19.30, t5, scene="face", framing="extreme close", angle="close",
      purpose="Show the technology doing its job, a face outline scanned and matched",
      sees="A drawn face outline fills the pod screen, a scan line sweeps it on face and the frame turns green, labelled in CLEAR's words",
      adds="face first is CLEAR's own phrase, and the face is a drawing, not a real person",
@@ -147,7 +147,7 @@ shot(4, "s5b", 27.10, END, scene="card", framing="insert", angle="insert",
      adds="the gap between the two prices on one card, ninety four dollars a year",
      action=("the new price tag", "lands on the member card", 4, "five"),
      chars=[], props=[{"id": "tag", "carries_words": "pay less", "text_on_screen": "$219", "at_s": wt(4, "less")},
-                      {"id": "tag2", "carries_words": "one hundred twenty five dollars a year", "text_on_screen": "$125", "at_s": wt(4, "five")}],
+                      {"id": "tag2", "carries_words": "one hundred twenty five dollars a year", "text_on_screen": "$125"}],
      camera={"angle": "insert", "move": "hold", "motivated_by": "the payoff holds still for the price", "easing": "standard"},
      carry="the card returns to the opening frame", transition="cut",
      sound=[sfx("paper", "pen strike across the old tag", wt(4, "less"), "the full price is crossed out"),
@@ -198,6 +198,6 @@ plan = {"film_id": E, "edition": E, "fps": 30,
         "ending": {"last_line_id": "l5", "loops_to_frame_0": "the last frame settles on the same member card and price tag on the dark counter as frame 0"},
         "length_s": END,
         "key_idea_metaphors": {"candidates": ["a price tag on a member card", "a single pin on a map of Alaska", "a face outline swept by a scan line"], "chosen": "the member card, opened and closed on"},
-        "notes": "Illustration throughout, no real likeness of any traveler, official or CLEAR staff. Prices and face first wording are CLEAR's, never the airport's. South Terminal only, no eGate shown."}
+        "notes": "Illustration throughout, no real likeness of any traveler, official or CLEAR staff. Prices and face first wording are CLEAR's, never the airport's. South Terminal only, no eGate shown. Cut round 1 (A12): faster-whisper writes the two spoken prices as $219 and $125, so the cut is measured on its own whisper transcript with only those two figures written out as the words said."}
 pp.write_text(json.dumps(plan, indent=1) + "\n")
 print("plan written", sum(len(l["shots"]) for b in beats for l in b["lines"]), "shots, length", END)

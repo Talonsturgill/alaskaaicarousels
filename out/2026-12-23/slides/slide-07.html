@@ -1,0 +1,170 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#020A12}
+canvas#art{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:0}
+.t{position:absolute;z-index:3;color:#F4F8FF}
+h1{left:128px;top:166px;width:824px;font-family:"Fraunces",serif;font-weight:420;font-variation-settings:"opsz" 144,"SOFT" 60;font-size:52px;line-height:1.1;letter-spacing:-0.02em;white-space:nowrap}
+.lab{position:absolute;z-index:3;left:208px;width:340px;font-family:"Archivo",sans-serif;font-weight:440;font-stretch:92%;font-size:28px;line-height:1.2;color:#8FA3B3;transform:translateY(-50%);white-space:nowrap}
+.val{position:absolute;z-index:3;left:548px;width:404px;font-family:"Archivo",sans-serif;font-weight:600;font-stretch:92%;font-size:30px;line-height:1.2;color:#F4F8FF;font-variant-numeric:tabular-nums;transform:translateY(-50%);white-space:nowrap}
+.val.cite{left:300px;width:652px;font-size:24px;line-height:1.25;white-space:normal}
+.fx{position:absolute;z-index:3;font-family:"JetBrains Mono",monospace;font-weight:500;white-space:nowrap}
+</style></head>
+<body data-contacts='[{"what":"the legend card, cast onto the lit shelf relief under its lower-left","shadow":[[247,1181,26,10]],"ground":[[247,1229,26,10]]}]' data-ink='[{"hex":"#FFC72C","means":"the 30 m map cell, as the swatch on the map cell row","state":"present"}]'>
+<canvas id="art" width="2160" height="2700"></canvas>
+<h1 class="t" id="hl">Legend, Gulf of Alaska seabed model</h1>
+<div id="rows"></div>
+<div class="fx" style="left:80px;top:1279px;font-size:18px;color:#46545F" data-decorative>alaskaaihq.com</div>
+<div class="fx" id="coord" style="left:0;width:1080px;text-align:center;top:1281px;font-size:16px;color:#46545F" data-decorative></div>
+<div class="fx" style="right:80px;top:77px;font-size:20px;color:#8FA3B3;letter-spacing:.04em">07 / 09</div>
+<script src="@@ASSETS@@/js/d3.v7.min.js"></script>
+<script src="@@ASSETS@@/js/akscribe.js"></script>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/akbench.js"></script>
+<script src="@@ASSETS@@/js/akpost.js"></script>
+<script src="@@ASSETS@@/js/aktype.js"></script>
+<script type="module">
+window.renderReady = (async () => {
+  const A = '@@ASSETS@@';
+  if (document.readyState !== 'complete') await new Promise(r => window.addEventListener('load', r, { once: true }));
+  await new Promise(r => setTimeout(r, 0));
+  await document.fonts.ready;
+  AK.fitText(document.getElementById('hl'), { min: 44, max: 52, maxLines: 1 });
+
+  const W = 1080, H = 1350, SEED = 20261223;
+  const P_LL = [-151.95, 57.551];
+  AK.reseed(SEED);
+  const n2 = AK.simplex2;
+
+  // ---- rows (copy.json slide 7, verbatim)
+  const ROWS = [
+    ['Overall map error', 'about 12 percent'],
+    ['Sand and mud calls right', 'about 94 percent'],
+    ['Bedrock calls right', 'about 78 percent'],
+    ['Survey years agree', '95 percent'],
+    ['Map cell', 'under 30 m'],
+    ['Frequencies', 'five or two, same error'],
+    ['Compute', 'twenty cloud virtual computers'],
+    ['Study', 'Agarwal, Rooper and Williams, Limnology and Oceanography Methods, February 19th'],
+    ['NOAA feature', 'December 22nd']
+  ];
+  const RY0 = 270, PITCH = 96, cy = i => RY0 + PITCH * i + PITCH / 2;
+  const lay = document.getElementById('rows');
+  ROWS.forEach(([l, v], i) => {
+    const a = document.createElement('div'); a.className = 'lab'; a.textContent = l; a.style.top = cy(i) + 'px'; lay.appendChild(a);
+    const b = document.createElement('div'); b.className = 'val' + (i === 7 ? ' cite' : ''); b.textContent = v;
+    b.style.top = (cy(i) - (i === 6 ? 9 : 0)) + 'px'; lay.appendChild(b);
+  });
+
+  const cv = document.getElementById('art'), cx = cv.getContext('2d');
+  cx.setTransform(2, 0, 0, 2, 0, 0);
+  cx.fillStyle = '#020A12'; cx.fillRect(0, 0, W, H);
+
+  // ---- F1's shelf relief behind the card, 25 percent, through a pool under the card's lower left (half-res lattice, then defocused)
+  const [npac, state] = await Promise.all([AKS.loadDEM(A + '/geo/ak-npacific-dem'), AKS.loadDEM(A + '/geo/ak-state-dem')]);
+  const proj = d3.geoConicEqualArea().parallels([55, 65]).rotate([149, 0]).center([0, 55.7]).scale(6371 / (1100 / 1080)).translate([540, 675]);
+  const zAt = (lon, lat) => { let z = npac.sampleCubic(lon, lat); if (Number.isNaN(z)) z = state.sampleCubic(lon, lat); return Number.isNaN(z) ? -4600 : z; };
+  const GS = 3, GW = Math.ceil(W / GS), GH = Math.ceil(H / GS);
+  const rc = document.createElement('canvas'); rc.width = GW; rc.height = GH;
+  const rx = rc.getContext('2d'), rimg = rx.createImageData(GW, GH), rd = rimg.data;
+  const az = 315 * Math.PI / 180, el = 24 * Math.PI / 180, L = [Math.cos(el) * Math.sin(az), -Math.cos(el) * Math.cos(az), Math.sin(el)];
+  const PC = [230, 1235], PR = 420;
+  const ABYSS = [2, 10, 18], SHELF = [11, 44, 64], LIT = [159, 199, 214];
+  for (let j = 0; j < GH; j++) for (let i = 0; i < GW; i++) {
+    const X = i * GS, Y = j * GS, ll = proj.invert([X, Y]), o = (j * GW + i) * 4;
+    const z = zAt(ll[0], ll[1]);
+    let c;
+    if (z > 0) c = [5, 11, 16];
+    else {
+      const e = 0.02, kx = 111320 * Math.cos(ll[1] * Math.PI / 180), ky = 111320;
+      const dzx = (zAt(ll[0] + e, ll[1]) - zAt(ll[0] - e, ll[1])) / (2 * e * kx), dzy = (zAt(ll[0], ll[1] - e) - zAt(ll[0], ll[1] + e)) / (2 * e * ky);
+      const nx = -dzx * 9, ny = -dzy * 9, nl = Math.hypot(nx, ny, 1), lam = Math.max(0, (nx * L[0] + ny * L[1] + L[2]) / nl);
+      const shade = Math.min(1, Math.max(0, (lam - 0.30) / 0.62));
+      const r = Math.hypot(X - PC[0], Y - PC[1]) / PR, m = Math.pow(2, -3.3 * r * r);
+      const depthT = Math.min(1, -z / 4200);
+      const base = SHELF.map((v, q) => ABYSS[q] + (v * (1 - 0.5 * depthT) - ABYSS[q]) * (0.25 + 0.75 * m));
+      const k = Math.pow(shade, 1.25) * m * 0.95;
+      c = base.map((v, q) => v + (LIT[q] - v) * k);
+    }
+    c = c.map((v, q) => ABYSS[q] + (v - ABYSS[q]) * 0.25 * 3.4);          // the relief at 25 percent of its F1 strength (x3.4 for the lattice's own low key)
+    rd[o] = c[0]; rd[o + 1] = c[1]; rd[o + 2] = c[2]; rd[o + 3] = 255;
+  }
+  rx.putImageData(rimg, 0, 0);
+  cx.save(); cx.imageSmoothingQuality = 'high'; cx.filter = 'blur(6px)'; cx.drawImage(rc, 0, 0, W, H); cx.restore();
+
+  // ---- the card: soft cast below it, a vertical face grade, a lit top edge
+  const CX0 = 80, CY0 = 120, CW = 920, CH = 1060, RAD = 6;
+  const card = g => { g.beginPath(); g.roundRect(CX0, CY0, CW, CH, RAD); };
+  cx.save(); cx.shadowColor = 'rgba(0,0,0,0.45)'; cx.shadowBlur = 48; cx.shadowOffsetY = 12 * 2;   // shadow units are bitmap px
+  cx.fillStyle = '#06192A'; card(cx); cx.fill(); cx.restore();
+  const fg = cx.createLinearGradient(0, CY0, 0, CY0 + CH); fg.addColorStop(0, '#0B2C40'); fg.addColorStop(1, '#06192A');
+  cx.fillStyle = fg; card(cx); cx.fill();
+  cx.save(); card(cx); cx.clip();
+  const sheen = cx.createRadialGradient(CX0 + 120, CY0 - 40, 0, CX0 + 120, CY0 - 40, 700);
+  sheen.addColorStop(0, 'rgba(159,199,214,0.06)'); sheen.addColorStop(1, 'rgba(159,199,214,0)');
+  cx.fillStyle = sheen; cx.fillRect(CX0, CY0, CW, CH);
+  cx.fillStyle = 'rgba(90,200,240,0.40)'; cx.fillRect(CX0, CY0, CW, 2);
+  cx.restore();
+
+  // row hairlines, one stroke
+  cx.save(); cx.strokeStyle = 'rgba(244,248,255,0.18)'; cx.lineWidth = 0.75; cx.beginPath();
+  for (let i = 0; i <= ROWS.length; i++) { const y = RY0 + PITCH * i; cx.moveTo(128, y); cx.lineTo(952, y); } cx.stroke(); cx.restore();
+
+  // ---- specimen tiles, multi-material plan relief lit by the deck key (az 315, el 24)
+  const lin = h => [1, 3, 5].map(k => Math.pow(parseInt(h.substr(k, 2), 16) / 255, 2.2));
+  const SAND = lin('#CDB98E'), MUD = lin('#7F7A66'), ROCK = lin('#4A4C57'), EDGE = lin('#7A7F8F');
+  const tile = (i, height, material, albedo, spec) => AKBENCH.relief(cx, { x: 128, y: cy(i) - 28, w: 56, h: 56, scale: 2,
+    height, material, albedo, spec, light: { azDeg: 315, elDeg: 24 }, ambient: 0.30, diffuse: 1.05, ao: 0.8, shadow: 0.8, softness: 3, castLength: 30 });
+  // row 2: sand ripples on the left, mud on the right, split down the middle
+  tile(1, (X, Y) => X < 156 ? 1.1 * Math.sin((Y * 0.9 + X * 0.3 + 2.2 * n2(X * 0.08, Y * 0.08)) * 2 * Math.PI / 7) : 0.25 * n2(X * 0.3, Y * 0.3) - 0.6 * Math.exp(-((X - 170) ** 2 + (Y - cy(1) - 6) ** 2) / 18),
+       (X) => X < 156 ? 0 : 1,
+       (X, Y, m) => (m ? MUD : SAND).map(v => v * (0.94 + 0.08 * n2(X * 1.3, Y * 1.3))), { 0: [0.08, 18], 1: [0.18, 30] });
+  // row 3: jointed bedrock
+  tile(2, (X, Y) => {
+    const u1 = (X * Math.cos(0.61) + Y * Math.sin(0.61) + 2 * n2(X * 0.1, Y * 0.1)) / 17, u2 = (X * Math.cos(2.18) + Y * Math.sin(2.18) + 2 * n2(X * 0.1 + 4, Y * 0.1)) / 23;
+    const j = Math.min(Math.abs(u1 - Math.round(u1)) * 17, Math.abs(u2 - Math.round(u2)) * 23);
+    return 3.2 + 0.9 * n2(X * 0.12, Y * 0.12) + 0.4 * n2(X * 0.5, Y * 0.5) - 2.4 * Math.max(0, 1 - j / 1.6);
+  }, () => 0, (X, Y) => ROCK.map((v, q) => v + (EDGE[q] - v) * Math.max(0, n2(X * 0.4, Y * 0.4)) * 0.5), { 0: [0.12, 22] });
+
+  // row 1: a 56 px ice line at the 88 to 12 dash duty (period 14)
+  cx.save(); cx.strokeStyle = '#5AC8F0'; cx.lineWidth = 3; cx.setLineDash([12.32, 1.68]);
+  cx.beginPath(); cx.moveTo(128, cy(0)); cx.lineTo(184, cy(0)); cx.stroke(); cx.restore();
+  // row 4: two 26 px squares in register, nearly overlapping
+  cx.save(); cx.lineWidth = 1.5; cx.strokeStyle = '#5AC8F0'; cx.strokeRect(138, cy(3) - 16, 26, 26);
+  cx.strokeStyle = 'rgba(244,248,255,0.8)'; cx.strokeRect(146, cy(3) - 10, 26, 26); cx.restore();
+  // row 6: five ticks, the two kept channels solid ice, three phantom
+  const TK = [0, 1, 0, 1, 0];
+  cx.save(); TK.forEach((on, k) => { const x = 134 + k * 10;
+    if (on) { cx.fillStyle = '#5AC8F0'; cx.fillRect(x, cy(5) - 14, 4, 28); }
+    else { cx.strokeStyle = '#46545F'; cx.lineWidth = 1; cx.setLineDash([3, 2]); cx.strokeRect(x + 0.5, cy(5) - 13.5, 3, 27); } }); cx.restore();
+  // row 7: twenty 6 px pips under the value, one per virtual computer
+  const pips = []; for (let k = 0; k < 20; k++) pips.push([548 + 3 + k * 11, cy(6) + 24]);
+  cx.save(); cx.fillStyle = '#8FA3B3'; pips.forEach(p => cx.fillRect(p[0] - 3, p[1] - 3, 6, 6)); cx.restore();
+  // rows 8 and 9: a small mono bullet
+  cx.save(); cx.fillStyle = '#8FA3B3'; [7, 8].forEach(i => cx.fillRect(153, cy(i) - 3, 6, 6)); cx.restore();
+
+  AKPOST.grade(cx, { w: W, h: H, exposure: 0, filmic: true, saturation: 1.0, contrast: 1.03,
+    lift: [0.004, 0.010, 0.016], gain: [0.96, 0.975, 0.99], vignette: 0.0,
+    grain: { amount: 0.03, size: 1, seed: SEED }, dither: true });
+  // row 5: the gold cell swatch, 46 px, outlined
+  cx.save(); cx.strokeStyle = '#FFC72C'; cx.lineWidth = 2.5; cx.strokeRect(133, cy(4) - 23, 46, 46); cx.restore();
+  AKPOST.holdInk(cx, { hex: '#FFC72C', rect: [129, cy(4) - 27, 54, 54] });
+
+  const fmt = (v, p, n) => Math.abs(v).toFixed(3) + '\u00B0' + (v >= 0 ? p : n);
+  document.getElementById('coord').textContent = fmt(P_LL[1], 'N', 'S') + ' ' + fmt(P_LL[0], 'E', 'W');
+
+  window.__akMotifs = [
+    { what: 'the gold cell swatch on the map cell row', rect: [131, cy(4) - 25, 50, 50] },
+    { what: 'sand and mud specimen tile', rect: [128, cy(1) - 28, 56, 56] },
+    { what: 'bedrock specimen tile', rect: [128, cy(2) - 28, 56, 56] },
+    { what: 'twenty compute pips', rect: [548, cy(6) + 20, 222, 8] }
+  ];
+  window.__akAssert = [
+    { what: 'twenty cloud virtual computers', expect: 20, points: pips, unit: 'pips' },
+    { what: 'two of five frequency ticks solid', expect: 2, actual: TK.filter(Boolean).length, tol: 0, unit: 'ticks' }
+  ];
+  window.__valWidths = [...document.querySelectorAll('.val')].map(e => [e.textContent.slice(0, 12), Math.round(e.scrollWidth), Math.round(e.getBoundingClientRect().height)]);
+  return true;
+})();
+</script></body></html>

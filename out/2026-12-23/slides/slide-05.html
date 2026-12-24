@@ -1,0 +1,162 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#020A12}
+canvas#art{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:0}
+.t{position:absolute;z-index:3;color:#F4F8FF}
+h1{left:80px;top:120px;width:920px;font-family:"Fraunces",serif;font-weight:420;font-variation-settings:"opsz" 144,"SOFT" 60;font-size:80px;line-height:1.02;letter-spacing:-0.02em}
+.body{left:80px;top:318px;width:900px;font-family:"Archivo",sans-serif;font-weight:440;font-stretch:92%;font-size:34px;line-height:1.36;color:#F4F8FF}
+.ch{position:absolute;z-index:3;right:900px;font-family:"JetBrains Mono",monospace;font-weight:500;font-size:22px;letter-spacing:.02em;font-variant-numeric:tabular-nums;white-space:nowrap;transform:translateY(-50%)}
+.fx{position:absolute;z-index:3;font-family:"JetBrains Mono",monospace;font-weight:500;white-space:nowrap}
+</style></head>
+<body data-ink='[{"hex":"#FFC72C","means":"the 30 m map cell at point P, a 30 m column along track on this record","state":"present"}]'
+ data-encodes='[{"claim":"only the 38 and 120 kHz channels carry the reduced model, lit against the muted 70 kHz","reads":"differ","a":[[196,823,804,64]],"b":[[196,917,804,64]]}]'
+ data-scale='[{"what":"the channel axis, strip centres by log10 of frequency","axis":"y","unit":"log10 kHz","from":[740,1.2553],"to":[1110,2.3010],"band":[184,192],"marks":[{"at":740,"means":"18 kHz channel"},{"at":855,"means":"38 kHz channel"},{"at":949,"means":"70 kHz channel"},{"at":1031,"means":"120 kHz channel"},{"at":1110,"means":"200 kHz channel"}]}]'>
+<canvas id="art" width="2160" height="2700"></canvas>
+<h1 class="t" id="hl">Five frequencies in.<br>Two did the same job.</h1>
+<div class="t body" id="bd">The study's full model listened at 18, 38, 70, 120 and 200 kHz. A reduced model kept only 38 and 120 kHz. Both landed near 12 percent error, per the study in Limnology and Oceanography Methods.</div>
+<div id="chs"></div>
+<div class="fx" style="left:196px;top:1160px;font-size:16px;color:#8FA3B3;letter-spacing:.08em" data-decorative>ILLUSTRATIVE RECORD</div>
+<div class="fx" id="sbl" style="font-size:18px;color:#8FA3B3;letter-spacing:.06em;top:1218px">100 M ALONG TRACK</div>
+<div class="fx" style="left:80px;top:1279px;font-size:18px;color:#46545F" data-decorative>alaskaaihq.com</div>
+<div class="fx" id="coord" style="left:0;width:1080px;text-align:center;top:1281px;font-size:16px;color:#46545F" data-decorative></div>
+<div class="fx" style="right:80px;top:77px;font-size:20px;color:#8FA3B3;letter-spacing:.04em">05 / 09</div>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/akpost.js"></script>
+<script src="@@ASSETS@@/js/aktype.js"></script>
+<script type="module">
+window.renderReady = (async () => {
+  if (document.readyState !== 'complete') await new Promise(r => window.addEventListener('load', r, { once: true }));
+  await new Promise(r => setTimeout(r, 0));
+  await document.fonts.ready;
+
+  const W = 1080, H = 1350, SEED = 20261223;
+  const P_LL = [-151.95, 57.551];
+  const rnd = AK.rng(SEED);
+
+  // the record: 600 m along track on 804 px (0.746 m per px), strips on a log10(kHz) axis
+  const X0 = 196, X1 = 1000, SW = X1 - X0, M_PER_PX = 600 / SW, SH = 64;
+  const KHZ = [18, 38, 70, 120, 200], LIT = { 38: true, 120: true };
+  const yOf = k => 740 + (Math.log10(k) - Math.log10(18)) / (Math.log10(200) - Math.log10(18)) * 370;
+  const strips = KHZ.map(k => ({ k, cy: yOf(k), y0: Math.round(yOf(k) - SH / 2), lit: !!LIT[k] }));
+
+  // one seabed under every channel: a seeded C1 profile, rock on the left of the cell, sand on the right
+  const NP = 14, posts = []; for (let i = 0; i < NP; i++) posts.push(rnd() * 2 - 1);
+  const prof = AKPOST.field(posts, NP, 1, { mode: 'bspline' });
+  const CELL_X = 540;                                    // the 30 m cell, centred on the record
+  const rockness = gx => 1 / (1 + Math.exp((gx - CELL_X) / 6));   // bedrock to the left of the cell's centre line
+  const bottomFrac = gx => {
+    const t = (gx - X0) / SW * (NP - 3) + 1;
+    const base = 0.68 + 0.08 * Math.max(-1, Math.min(1, prof.at(t, 0) * 1.6));
+    const rough = rockness(gx) * 0.018 * (AK.simplex2(gx * 0.11, 3.7) + 0.5 * AK.simplex2(gx * 0.31, 9.1));
+    return base + rough;
+  };
+
+  // the backscatter ramp (no yellow, so gold stays the cell's alone)
+  const RAMP = ['#0E2A4F', '#1C5D8A', '#5AC8F0', '#3CE6B4', '#C9D86A', '#E0863A', '#9E3B24'].map(h => [1, 3, 5].map(i => parseInt(h.substr(i, 2), 16)));
+  const ramp = v => { v = Math.max(0, Math.min(1, v)) * (RAMP.length - 1); const i = Math.min(RAMP.length - 2, v | 0), f = v - i;
+    return [0, 1, 2].map(c => RAMP[i][c] + (RAMP[i + 1][c] - RAMP[i][c]) * f); };
+  const CONSOLE = [2, 10, 18], SLATE = [0x2A, 0x36, 0x44];
+  const hash = (a, b, c) => { let h = Math.imul(a, 374761393) ^ Math.imul(b, 668265263) ^ Math.imul(c, 2147483647); h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
+
+  const cv = document.getElementById('art'), cx = cv.getContext('2d');
+  cx.setTransform(2, 0, 0, 2, 0, 0);
+  cx.fillStyle = '#020A12'; cx.fillRect(0, 0, W, H);
+
+  // emissive spill of the lit strips on the console, fading upward 120 px at 10 percent
+  cx.save(); cx.filter = 'blur(28px)';                     // bitmap px: a 14 design px feather on the spill's ends
+  for (const s of strips) {
+    if (!s.lit) continue;
+    const top = s.y0 - 120, g = cx.createLinearGradient(0, s.y0, 0, top);
+    g.addColorStop(0, 'rgba(90,200,240,0.10)'); g.addColorStop(0.35, 'rgba(60,150,200,0.045)'); g.addColorStop(1, 'rgba(28,93,138,0)');
+    cx.fillStyle = g; cx.fillRect(X0 + 10, top, SW - 20, 124);
+  }
+  cx.restore();
+
+  // each strip, per device pixel
+  const DW = SW * 2, DSH = SH * 2;
+  for (const s of strips) {
+    const img = cx.createImageData(DW, DSH), d = img.data;
+    const lf = Math.log10(s.k);                                      // low frequency rings longer in the bottom, high scatters more in the water
+    const tail = 10 + (2.3 - lf) * 9, waterGain = 0.18 + (lf - 1.25) * 0.10;
+    for (let i = 0; i < DW; i++) {
+      const gx = X0 + i / 2, bf = bottomFrac(gx), by = bf * DSH, rk = rockness(gx);
+      const echo2 = by + DSH * 0.22;                               // the faint second echo, under the return (twice the depth would fall off the strip)
+      for (let j = 0; j < DSH; j++) {
+        let v;
+        const dz = j - by;
+        if (dz < -1) {
+          // water column: a low Sv floor with seeded speckle (0.4 percent of pixels bright)
+          const n = 0.5 + 0.5 * AK.simplex2(gx * 0.045 + s.k, j * 0.09);
+          v = 0.03 + 0.055 * n * waterGain * 4;
+          const h = hash(i, j, s.k);
+          if (h < 0.004) v = 0.25 + 0.45 * hash(j, i, s.k + 7) * (0.6 + waterGain);
+          else if (h < 0.010) v = Math.max(v, 0.16 + 0.12 * hash(i + 3, j, s.k));
+          if (dz > -10) v = Math.max(v, 0.30 * Math.exp((dz + 1) / 3.2));   // the rising edge of the return
+        } else {
+          // the bottom return: a 14 px band peaking at rust, then the sub-bottom tail
+          const peak = Math.exp(-Math.pow(dz / (5 + rk * 2), 2));
+          const tl = Math.exp(-dz / (tail * (1 + rk * 0.6)));
+          v = Math.max(0.98 * peak, (0.70 + 0.12 * rk) * tl) + 0.04 * (hash(i, j, 91) - 0.5);
+          const e2 = Math.exp(-Math.pow((j - echo2) / 4.5, 2)) * 0.20 * 3.2;   // second echo at 20 percent of the return
+          v = Math.max(v, Math.min(0.55, e2 + 0.10 * tl));
+          v = Math.max(0.04, v);
+        }
+        const o = (j * DW + i) * 4;
+        let c;
+        if (s.lit) c = ramp(v);
+        else { const t = 0.18 + Math.min(1, v * 1.15) * 0.40; c = [0, 1, 2].map(q => CONSOLE[q] + (SLATE[q] * 1.9 - CONSOLE[q]) * t); }
+        d[o] = c[0]; d[o + 1] = c[1]; d[o + 2] = c[2]; d[o + 3] = 255;
+      }
+    }
+    cx.save(); cx.setTransform(1, 0, 0, 1, 0, 0); cx.putImageData(img, X0 * 2, s.y0 * 2); cx.restore();
+    // the bezel: a 1 px shadow under each strip
+    cx.fillStyle = 'rgba(0,0,0,0.85)'; cx.fillRect(X0, s.y0 + SH, SW, 1);
+    if (s.lit) { cx.fillStyle = 'rgba(244,248,255,0.10)'; cx.fillRect(X0, s.y0 - 0.5, SW, 0.5); }
+  }
+  // the three channels the reduced model dropped: phantom outlines (dash 30 5 6 5 6 5), one stroke
+  cx.save(); cx.strokeStyle = '#46545F'; cx.lineWidth = 1.2; cx.setLineDash([30, 5, 6, 5, 6, 5]);
+  cx.beginPath(); for (const s of strips) if (!s.lit) cx.rect(X0 + 0.6, s.y0 + 0.6, SW - 1.2, SH - 1.2); cx.stroke(); cx.restore();
+
+  // the channel axis: one tick per strip centre in the band x 184 to 192
+  cx.save(); cx.strokeStyle = '#8FA3B3'; cx.lineWidth = 1.5; cx.beginPath();
+  for (const s of strips) { cx.moveTo(184, s.cy); cx.lineTo(192, s.cy); } cx.stroke(); cx.restore();
+
+  // scale bar: 100 m along track, right-aligned to x 1000
+  const SB = 100 / M_PER_PX;
+  cx.save(); cx.globalAlpha = 0.7; cx.fillStyle = '#5AC8F0'; cx.fillRect(1000 - SB, 1246, SB, 6); cx.restore();
+
+  // grade, then the gold column (30 m along track, open top and bottom), then hold its hue
+  AKPOST.grade(cx, { w: W, h: H, exposure: 0, filmic: true, saturation: 1.0, contrast: 1.04,
+    lift: [0.004, 0.010, 0.016], gain: [0.95, 0.975, 0.99], vignette: 0.0,
+    grain: { amount: 0.03, size: 1, seed: SEED }, dither: true });
+  const CW = 30 / M_PER_PX, GX0 = CELL_X - CW / 2, GX1 = CELL_X + CW / 2;
+  cx.save(); cx.strokeStyle = '#FFC72C'; cx.lineWidth = 2; cx.beginPath();
+  cx.moveTo(GX0 + 1, 700); cx.lineTo(GX0 + 1, 1150); cx.moveTo(GX1 - 1, 700); cx.lineTo(GX1 - 1, 1150); cx.stroke(); cx.restore();
+  AKPOST.holdInk(cx, { hex: '#FFC72C', rect: [GX0 - 3, 698, CW + 6, 454] });
+
+  // channel labels, right-aligned to x 180 on each strip centre
+  const lay = document.getElementById('chs');
+  for (const s of strips) {
+    const d = document.createElement('div'); d.className = 'ch'; d.textContent = s.k + ' kHz';
+    d.style.top = s.cy + 'px'; d.style.color = s.lit ? '#F4F8FF' : '#8FA3B3'; lay.appendChild(d);
+  }
+  const sbl = document.getElementById('sbl'); sbl.style.left = (1000 - sbl.offsetWidth) + 'px';
+  const fmt = (v, p, n) => Math.abs(v).toFixed(3) + '\u00B0' + (v >= 0 ? p : n);
+  document.getElementById('coord').textContent = fmt(P_LL[1], 'N', 'S') + ' ' + fmt(P_LL[0], 'E', 'W');
+
+  window.__akMotifs = [
+    { what: 'the gold 30 m column crossing all five strips', rect: [GX0 - 2, 700, CW + 4, 450] },
+    { what: 'the lit 38 kHz strip', rect: [X0, strips[1].y0, SW, SH] },
+    { what: 'the lit 120 kHz strip', rect: [X0, strips[3].y0, SW, SH] }
+  ];
+  window.__akAssert = [
+    { what: 'five channel strips', expect: 5, points: strips.map(s => [X0 + SW / 2, s.cy]), unit: 'strips' },
+    { what: 'gold column 30 m wide at 0.746 m per px', expect: 40, actual: CW, tol: 1, unit: 'px' },
+    { what: 'scale bar 100 m along track', expect: 134, actual: SB, tol: 1, unit: 'px' }
+  ];
+  window.__bodyBottom = document.getElementById('bd').getBoundingClientRect().bottom;
+  return true;
+})();
+</script></body></html>

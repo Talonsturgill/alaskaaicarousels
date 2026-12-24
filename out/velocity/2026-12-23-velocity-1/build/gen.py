@@ -24,7 +24,7 @@ AMB = lambda at, why="a quiet room tone keeps the studio alive under the voice":
 
 
 def sfx(kind, what, at, why):
-    return {"type": "sfx", "kind": kind, "what": what, "at_s": at, "why": why}
+    return {"type": "sfx", "kind": kind, "what": what, "at_s": at, "why": why, "gain_db": -27}
 
 
 def ch(cid, words, verb, line, word, ent, obj, obs, why=None, occ=1):
@@ -79,7 +79,7 @@ shot(0, "s1c", 3.85, 7.16, scene="card", framing="extreme close", angle="close",
      carry="the lettered card carries into the rules notice", transition="cut",
      sound=[AMB(3.85)], cap="THE GOVERNOR'S CARD", hold="hold on the lettering so the year reads")
 # ---- line 2: but no AI art
-shot(1, "s2a", 7.16, 8.30, scene="rules", framing="medium wide", angle="wide",
+shot(1, "s2a", 7.16, 8.30, scene="rules", framing="medium close", angle="wide",
      purpose="Turn to the governor's office, which points to the competition rules",
      sees="An official of the governor's office points at a rules notice headed Holiday Card Rules as the voice says rules",
      adds="the rules are the office's first annual competition notice",
@@ -109,7 +109,7 @@ shot(1, "s2c", 9.90, 12.21, scene="card", framing="insert", angle="insert",
      sound=[sfx("stamp", "rubber stamp slam", wt(1, "valid"), "the rejection lands as a physical stamp")],
      cap="NOT A VALID ENTRY")
 # ---- line 3: so the art speaks for Alaska
-shot(2, "s3a", 12.21, 14.35, scene="guide", framing="medium", angle="medium",
+shot(2, "s3a", 12.21, 14.35, scene="guide", framing="medium wide", angle="medium",
      purpose="Bring the artist back to the guidelines that say what the art should carry",
      sees="The artist turns to a guidelines notice and points at its rows as the voice says guidelines",
      adds="the guidelines sit on their own sheet beside the card, with the file types listed",
@@ -178,7 +178,7 @@ shot(4, "s5b", 27.18, 29.88, scene="card", framing="overhead", angle="overhead",
      camera={"angle": "overhead", "move": "hold", "motivated_by": "the payoff holds still for the stream", "easing": "standard"},
      carry="the desk, card and 31 page return to the opening frame", transition="cut",
      sound=[sfx("chime", "soft chime as the envelopes fly", wt(4, "thousands"), "the payoff lands with a chime")],
-     cap="SENT TO THOUSANDS", hold="payoff hold on the desk, 2.7 s with no camera move")
+     cap="SENT TO THOUSANDS", hold="payoff hold on the desk, 4 s with no camera move, the envelopes gone and the desk back to frame 0")
 
 ACCENT = [("31st", 1), ("prohibited", 1), ("culture", 1), ("postmarked", 1), ("thousands", 1)]
 LINE_CLAIMS = [["V05", "V10", "V09", "V01"], ["V03"], ["V12"], ["V07", "V06", "V05"], ["V10", "V08"]]
@@ -188,6 +188,8 @@ BEATS = [("b1", "December 31st is the last day for Alaska artists to enter the g
          ("b4", "Mailed entries must be postmarked before the close at the last minute of December 31st.", "THEREFORE"),
          ("b5", "The governor picks a winner from statewide entrants for a card sent to thousands.", "END")]
 
+TAIL = 1.42  # deck_reel wants the last line done 1.3 s before the film ends; L1 allows 2.0
+LENGTH = round(T["length_s"] + TAIL, 2)
 old = {}
 pp = OUT / "scene_plan.json"
 if pp.exists():
@@ -216,6 +218,8 @@ for bi, (bid, summ, link) in enumerate(BEATS):
               "sound": k["sound"], "caption_chunk": k["cap"], "framing": k["framing"], "scene": k["scene"]}
         if "hold" in k:
             sh["hold"] = k["hold"]
+        if sid == "s5b":
+            sh["duration_s"] = round(LENGTH - sh["start_s"], 3)
         shots.append(sh)
     aw, occ = ACCENT[bi]
     beats.append({"beat_id": bid, "summary": summ, "link_to_next": link,
@@ -235,7 +239,7 @@ plan = {"film_id": E, "edition": E, "fps": 30,
         "beats": beats,
         "music": old.get("music") or {"track_id": "tbd", "in_at_frame": 0, "ending": "The track's real ending lands on the last frame.", "edits_on_downbeats": False},
         "ending": {"last_line_id": "l5", "loops_to_frame_0": "the last frame settles on the same desk, painted card and 31 calendar page as frame 0"},
-        "length_s": T["length_s"],
+        "length_s": LENGTH,
         "key_idea_metaphors": {"candidates": ["the last calendar page tearing away", "a red stamp on a glossy generated print", "a postmark racing a clock at 11:59"],
                                "chosen": "the hand painted card on the desk, opened and closed on"},
         "notes": "Weighed three pictures for the key idea, the last page, the stamped print and the postmark against the clock. Illustration, no real likeness of the governor or any artist; the generated print is drawn as an obvious illustration."}
