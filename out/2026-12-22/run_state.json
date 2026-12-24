@@ -122,7 +122,7 @@
     },
     "upgrade": "done",
     "gmail": "done",
-    "retro": "pending",
+    "retro": "done: knowledge/FIELD_NOTES.md (2026-12-22 deck Reel and delivery entry), runs/2026-12-22/social_delivery.json, Phase 14 summary in the runner report",
     "bills": {
       "status": "done",
       "note": "15 bills, all summaries current, moved empty, last_success 2026-12-24T13:56Z"
@@ -133,7 +133,8 @@
         "ledger/governor_ai.json"
       ],
       "note": "checked, nothing moved"
-    }
+    },
+    "social_delivery": "done: runs/2026-12-22/social_delivery.json (9 queued or live, X held for tonight's allowance, Discord not connected)"
   },
   "phase_3_6": {
     "site_signoff": "SITE SIGN-OFF: PASS, 360 pages, 18 checks",
@@ -191,5 +192,7 @@
   "upgrade_note": "Phase 12: weekly pass not due (machine_due exit 1, last pass 2026-12-23); no upgrades; retro runs/2026-12-22/automation_retro.md; cost runs/2026-12-22/cost.json; queue knowledge/MACHINE_QUEUE.md (6 new, 4 repeats raised); captions ledger backfilled 12-17, 12-22, 12-23.",
   "artifacts": {
     "gmail_draft_id": "r-8601664332872883550"
-  }
+  },
+  "status": "complete",
+  "gmail_draft_id": "r-8601664332872883550"
 }
