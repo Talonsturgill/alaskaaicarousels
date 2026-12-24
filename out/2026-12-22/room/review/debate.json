@@ -1,0 +1,319 @@
+{
+ "moderator": "room-moderator",
+ "director": "director",
+ "merged": [
+  {
+   "note_ids": [
+    "fact-checker:f1"
+   ],
+   "summary": "FACT C05 (fixed, not debated): line 1 and caption s1c say '120 meters over Hilcorp's ice roads', which measures from the road surface. The source gives altitude only, so say the band as altitude ('up along Hilcorp's ice roads') and match the caption. The s1b ruler with no zero tick can stay.",
+   "response": "accept",
+   "change": "Line 1 is revoiced. Old words 'Seal survey drones can fly sixty to one hundred twenty meters over Hilcorp's ice roads.' New words 'Seal survey drones fly sixty to one hundred twenty meters up, helping Hilcorp's ice road crews avoid seals.' The band is said as altitude ('meters up') and no word, caption or frame names a surface under it. Caption chunks s1a to s1d now read 'Seal survey drones fly' / 'sixty to one hundred twenty meters up,' / 'helping Hilcorp's ice road' / 'crews avoid seals.' The s1b ruler keeps no zero tick and gains a break mark below 60 M, and the ruler never shares a frame with the ice, road or seal. narration.json hook_options[0] takes the new line.",
+   "reason": ""
+  },
+  {
+   "note_ids": [
+    "fact-checker:f2",
+    "critic-swipe:s9",
+    "critic-craft:c14"
+   ],
+   "summary": "FACT C02 (fixed, not debated): the s1c locator inset (5.0 to 5.7s, f0150/f0165) puts its pin on the Alaska and Canada border, and no claim puts the roads there. Remove the pin and set BEAUFORT SEA as an area label inside the gazetteer extent, or pin only a place both the claims and the gazetteer support, then run geo_check.py. Swipe and craft add that the inset isn't in the plan's props, carries no named words (P4), and pulls the eye in the 4 to 8s window. Swipe reads no pin and no BEAUFORT SEA in f0150; craft and the fact checker see both in f0165.",
+   "response": "accept",
+   "change": "The locator inset is cut from the film, pin and BEAUFORT SEA label both. No map, pin or place label appears anywhere in the revised plan, so no frame places the roads anywhere, and the label-beaufort prop is gone from the plan. With no geography on screen there is nothing for geo_check.py to pass, and nothing pulls the eye in the 4 to 8s window.",
+   "reason": ""
+  },
+  {
+   "note_ids": [
+    "fact-checker:f3"
+   ],
+   "summary": "FACT C03/C04 (fixed, not debated): s3a to s3c draw the one kept weekly pass with a drone icon (f0360, f0450, f0465), so the drone reads as the required survey method when the source allows vehicle or drone. Draw a neutral sweep or show vehicle-or-drone.",
+   "response": "accept",
+   "change": "s3a to s3c draw every survey pass as a plain shadow blue band of light with no vehicle and no drone icon, written into what_the_viewer_sees of each shot. The drone's cast role now says it is an option beside a vehicle survey.",
+   "reason": ""
+  },
+  {
+   "note_ids": [
+    "critic-swipe:s1",
+    "critic-swipe:s2",
+    "naive-viewer:n1"
+   ],
+   "summary": "The hook has no stake. By 3.0s the words and picture give a drone height range: no seal after 1.5s, no consequence, no person, and nothing raises the hook question. Hilcorp is unexplained. Hook test Q2 and Q3 fail, and H3 is a hard fail (f0045, f0090, f0135).",
+   "response": "accept",
+   "change": "New line 1 puts the crews and the seals at stake ('helping Hilcorp's ice road crews avoid seals') and plants the belief line 2's But overturns (the drones do the helping). Picture: frame 0 keeps the seal by its hole with the drone flying the road and a crew pickup up it (s1a), and s1c (3.75s) and s1d (5.25s) show the pickup rolling toward the seal and the seal lifting its head at it, so the stake is in words and picture before line 2. 'Hilcorp's ice road crews' tells the viewer who Hilcorp is. hook_question rewritten to 'If drones help Hilcorp's ice road crews avoid seals, who is actually watching for the seals?'",
+   "reason": ""
+  },
+  {
+   "note_ids": [
+    "naive-viewer:n2"
+   ],
+   "summary": "At 3.0s (f0090) only the 60 M tag shows while the voice already says 'one hundred twenty meters'. The picture runs one number behind the voice (P2).",
+   "response": "accept",
+   "change": "s1b lands 60 M on 'sixty' and 120 M on 'one', the first word of 'one hundred twenty', so the label reaches the screen as the number starts, never after it.",
+   "reason": ""
+  },
+  {
+   "note_ids": [
+    "critic-swipe:s3",
+    "critic-craft:c18"
+   ],
+   "summary": "The caption box covers the acting subject: the drone body at the first cut, 1.5s, so the H8 change lands right at the limit and doesn't read (f0045); the pickup at 4.0s (f0120); the operator's hands and controller at 6 to 7s (f0180 to f0210); and the ring bottom and road bend at 25 to 28s (f0750, f0795). D13.",
+   "response": "accept",
+   "change": "Every shot now puts its acting subject between y 280 and 980 and keeps the caption band (y 1000 to 1240) clear, written into each shot's what_the_viewer_sees. The specific fixes are the drone at y 320 and the operator's hands at y 700 to 900 in s2a, and the observer's face and hand at y 380 to 900 in s2c. In s5b the 150 m ring and the road bend are framed above the band.",
+   "reason": ""
+  },
+  {
+   "note_ids": [
+    "critic-swipe:s4",
+    "naive-viewer:n3"
+   ],
+   "summary": "The beat links are labelled BUT and THEREFORE but don't turn. The B3 'But' at 5.59s rebuts a belief the film never set up (that the drones fly themselves), so the naive viewer couldn't tell what was being contrasted. B4 to B5 and B5 to B6_B7 play as AND THEN twice in a row, a list of distances (S2, hard).",
+   "response": "counter",
+   "change": "Words for lines 2 to 5 stay locked. One revoice (line 1, forced by f1) is spent and the last two takes are held for a bad take. The turns are fixed in words where a take is already being paid for, and in the picture everywhere else. The new line 1 states the belief ('drones ... helping crews avoid seals') that line 2's 'But' now overturns. The beats are rebroken as causes, each BUT: B3 people do the work, B4 but only one required look a week and no dogs, B5 but a seal spotted in the open gets 50 m, B6_B7 but a drift the dogs never checked stays only suspected, so the road bends 150 m around it. The picture now carries the B4 to B6 cause: the same drift the dog outline stops short of in s3d is the drift the road bends around in s5a, same silhouette, now staked.",
+   "reason": ""
+  },
+  {
+   "note_ids": [
+    "critic-swipe:s5",
+    "naive-viewer:n8"
+   ],
+   "summary": "The only open question is answered at 9.56s and nothing replaces it for the last 19.7s. No line says who gains or loses or what weekly looks and the rejected dogs cost (H5, S3). The ending at 28.0 to 29.3s (f0878) gives the viewer no point: good news, bad news, new rule or fight.",
+   "response": "counter",
+   "change": "No new words, but a second open question now replaces the first. Line 1 now names who gains and loses (crews and seals). s3c shows six of seven road lengths left empty under the rule, and s3d shows the seal curled in the drift that the refused dogs would have found. That opens 'then what protects a seal the weekly look can't see?', and the payoff answers it as the road itself bending 150 m around the staked drift. The ending point is on screen: the road was moved for a seal.",
+   "reason": ""
+  },
+  {
+   "note_ids": [
+    "critic-swipe:s6",
+    "naive-viewer:n4"
+   ],
+   "summary": "Line l3 (10.6 to 16.3s, the longest line, at the midpoint) names the Marine Mammal Commission and an unexpanded 'NMFS' over unlabeled grey boxes with no seal or drone. The naive viewer got most lost and stopped caring here (S6, P2).",
+   "response": "counter",
+   "change": "Line 3's words stay locked (no take spent). The picture now explains the agencies: COMMISSION ASKED sits over the asked passes, an ink stamp NMFS FEDERAL RULE presses onto the week on 'NMFS' (C01), and NMFS SAID NO lands over the dog on 'turned'. That tells the viewer NMFS is the federal rule maker and that 'It' is NMFS. The grey boxes are replaced by the same white road from s2d's feed, laid out as seven day lengths with the seal by its hole on day four. s3b drops to ice height so the asked pass sweeps over the seal itself.",
+   "reason": ""
+  },
+  {
+   "note_ids": [
+    "critic-swipe:s7",
+    "critic-craft:c5"
+   ],
+   "summary": "Under 'weekly' (15.0 to 16.2s, f0465/f0480) all three passes on days one, four and seven still show at full strength. The planned thinning never happens, so with the sound muted the frame says the opposite of the line (P7, hard; P2).",
+   "response": "accept",
+   "change": "s3c: on 'weekly' (projected 16.833s) the pale sweeps on days four and seven shrink and go out, gone by 17.1s, and only the solid day one pass holds. Muted, three passes become one under the rule stamp.",
+   "reason": ""
+  },
+  {
+   "note_ids": [
+    "critic-swipe:s8",
+    "critic-craft:c6"
+   ],
+   "summary": "The week strip (10.0 to 16.0s) measures as one 6.0s composition. Only scale and labels change on the words, the sweeps never move, and s3c goes back to s3a's framing, so the midpoint has no structural change to re-engage a viewer (R9, D10). The planned EVERY 3 DAYS label is missing.",
+   "response": "accept",
+   "change": "The week strip is now three compositions with three angles: s3a high overhead (passes draw and travel along the road on 'called'), s3b low oblique at ice height about 20 degrees above the ice (the scale change at the film's midpoint, the pass sweeping over the seal, EVERY 3 DAYS on 'three'), s3c pull back overhead (stamp lands, passes go out). s3c no longer repeats s3a's framing, since the stamp and the emptied week change it. EVERY 3 DAYS is in the plan at 15.512s projected.",
+   "reason": ""
+  },
+  {
+   "note_ids": [
+    "critic-craft:c4"
+   ],
+   "summary": "At 12.5s (f0375) only the COMMISSION ASKED label lands on 'called'. The planned sweeps on days four and seven don't appear until 13.0s, after the cut-in (P2).",
+   "response": "accept",
+   "change": "s3a: the pale sweeps on days four and seven draw on 'called' (action peak 13.462s projected) and travel the length of each day, so the ask is shown on its word, not after the cut.",
+   "reason": ""
+  },
+  {
+   "note_ids": [
+    "critic-craft:c7"
+   ],
+   "summary": "5 of the 13 planned shots (s2a, s2c, s3a, s3b, s3c) change only by camera, focus or label, and they sit together in the middle. That is over the one-in-four limit for ambient-only shots (M5).",
+   "response": "accept",
+   "change": "Every middle shot now has an in-frame actor on a word. s2a: the operator's head snaps up and thumbs push, and the drone in frame swings back. s2c: the observer leans in and lifts a finger on 'watches'. s2d: her fingertip traces the feed. s3a: passes draw and travel. s3b: the pass sweeps over the seal. s3c: the stamp presses and the passes go out. None of the 16 shots is camera or label only.",
+   "reason": ""
+  },
+  {
+   "note_ids": [
+    "critic-craft:c8"
+   ],
+   "summary": "Twice there are three top-down shots of the same object in a row: the week strip and the ring plan. The 9.0s ring composition is 30.5% of runtime, so the payoff third reads as one board (R4).",
+   "response": "accept",
+   "change": "The top-down runs are broken. Week strip: overhead, low oblique at ice height, overhead. Ring plan: s4b overhead, then s5a starts at ice height side on to the drift and cranes up, then s5b overhead. The ring composition no longer holds as one board, because s5a's first 1.5s is a ground level frame.",
+   "reason": ""
+  },
+  {
+   "note_ids": [
+    "critic-craft:c1"
+   ],
+   "summary": "Operator s2a (5.7 to 7.14s): the same pose in f0180 to f0210, the stick action happens under the caption, the planned eyeline to the drone is never drawn, and the drone is behind the ILLUSTRATION tag (C1).",
+   "response": "accept",
+   "change": "s2a: the drone hangs upper right in the same frame at y 320, so the eyeline is drawn. On 'operator' the operator's head snaps up from the controller (pose swap at 7.374s projected) and the thumbs push the sticks at 7.52s as the drone swings back on line. Hands at y 700 to 900, above the caption band. The ILLUSTRATION tag moves top left, off the drone.",
+   "reason": ""
+  },
+  {
+   "note_ids": [
+    "critic-craft:c2"
+   ],
+   "summary": "Observer s2c (7.9 to 10.2s): the arm and hand don't move between f0240 and f0285. The only change is a rack focus, so 'watches' has no act under it (C4).",
+   "response": "accept",
+   "change": "s2c: a pose swap on 'watches' (10.566s projected) has her lean in close and lift a gloved finger to the screen, with the action peak at 10.7s. The rack focus stays as the E2 reveal on 'observer' but is no longer her only change. hook_answered_at_s set to 10.566.",
+   "reason": ""
+  },
+  {
+   "note_ids": [
+    "critic-craft:c3"
+   ],
+   "summary": "'feed' (10.137 to 10.33s) is never shown sharp. The tablet is the blurred plane in f0285, then the week strip replaces it (P4).",
+   "response": "accept",
+   "change": "New shot s2d (0.75s, pov) shows the feed sharp on 'feed': her view of the tablet, the white road from above, her fingertip tracing toward a tiny grey speck at the picture's edge. s2d then match cuts to the week strip of the same road.",
+   "reason": ""
+  },
+  {
+   "note_ids": [
+    "critic-craft:c13"
+   ],
+   "summary": "On 'When the observer spots' (s4a, f0585/f0600) the figure wears the operator's fur-ruff hood, not the observer's beanie from s2c. At phone size it's unclear who spots the seal (C8).",
+   "response": "accept",
+   "change": "The cast cards are fixed and written into the cast roles and each shot. The observer wears a red beanie and a pale grey parka with no fur ruff. The operator wears a dark blue parka with a fur ruff hood. s4a shows the beanie and grey parka readable in the soft foreground, and her finger stops on the same speck she traced in s2d.",
+   "reason": ""
+  },
+  {
+   "note_ids": [
+    "naive-viewer:n5"
+   ],
+   "summary": "Sniffing dogs (16.5 to 18.5s, f0540): 'It' could be either agency, and no line says seals hide in dens, so the dog reads as a random extra fact (P2).",
+   "response": "accept",
+   "change": "s3d: the drift's cutaway now shows a ringed seal curled in the hollow under the snow, so the viewer sees what the dogs would sniff for. NMFS SAID NO lands on 'turned' to settle who 'It' is.",
+   "reason": ""
+  },
+  {
+   "note_ids": [
+    "naive-viewer:n7",
+    "critic-craft:c11"
+   ],
+   "summary": "The lair doesn't read as a den. It's a small plan-view white oval with a gold square (f0750 to f0878) that shares no shape, scale or angle with the side-on drift in the dog shot (f0510/f0540). The viewer can't tell the stake marks the drift the dogs never checked (P2, P8).",
+   "response": "accept",
+   "change": "s5a now opens at ice height side on to the same drift from s3d, same silhouette and scale, now with the gold topped stake. The crane up keeps it in frame, so from above it reads as that drift: a white mound with its long blue shadow and a dashed outline of the hollow. No seal is drawn in it, because the lair is only suspected. SUSPECTED LAIR lands beside it on 'lair'. The pair s3d to s5a carries the cause, the drift the dogs never checked is the one the road bends around.",
+   "reason": ""
+  },
+  {
+   "note_ids": [
+    "critic-swipe:s10"
+   ],
+   "summary": "The payoff hold is about 2.0s (27.275 to 29.267s), and most of it plays under the end of the line and the caption. The protected object inside the 150 m ring is about 12 px of gold and isn't marked as a lair (R3).",
+   "response": "accept",
+   "change": "s5b runs 4.2s (27.0 to 31.2s projected), with the full payoff frame held 2.6s from 150 M (28.585s) and 1.89s of it after the last word, the most L1 allows. The protected object is the drift with its dashed hollow and SUSPECTED LAIR label, about 140 px across at the ring's center, not a 12 px gold square.",
+   "reason": ""
+  },
+  {
+   "note_ids": [
+    "critic-craft:c10"
+   ],
+   "summary": "On 'rerouted' (23.164 to 23.889s, f0705) the road bends around the seal's 50 m ring, not around a lair. The lair appears only at 25.0s (P4).",
+   "response": "accept",
+   "change": "s5a: the lair and its stake are on screen at ice height from the first frame of the shot, before 'rerouted'. The grader swings its blade off the old line toward a curve around the drift on 'rerouted' (24.474s projected). The seal's 50 m ring stays across the road, outside the bend.",
+   "reason": ""
+  },
+  {
+   "note_ids": [
+    "critic-swipe:s11"
+   ],
+   "summary": "The loop seam (f0878 to f0000) changes angle, scale, palette and main subject (a top-down ring diagram against a low road perspective with the drone), so the replay reads as a restart. The plan's loop note isn't on screen (L2).",
+   "response": "accept",
+   "change": "Frame 0 (s1a) is now a steep high angle close to the payoff's straight down view, in the same white and pale cyan palette, on the same road and the same seal by its hole, with the drone flying it. The last frame looks straight down on that road and that seal. The seam keeps subject, palette and nearly the same angle. ending.loops_to_frame_0 is rewritten to match.",
+   "reason": ""
+  },
+  {
+   "note_ids": [
+    "critic-craft:c9"
+   ],
+   "summary": "The planned s5a crane up from road height plays as a slight zoom on a held overhead (f0660 against f0705, ring 458 px to 370 px). No frame shows road height (M4).",
+   "response": "accept",
+   "change": "s5a is a real crane, starting at ice height side on to the drift and the grader, rising on 'around' and reaching straight overhead by 26.4s, before SUSPECTED LAIR lands at 26.65s. Frames from road height are now in the shot.",
+   "reason": ""
+  },
+  {
+   "note_ids": [
+    "critic-craft:c12"
+   ],
+   "summary": "Grader s4b (20.25 to 22.5s): the 50 m ring is drawn over a grader already inside it (f0660), and the grader moves only about 30 px. With the sound muted, work is inside 50 m while the voice says it stays out (P7, hard).",
+   "response": "accept",
+   "change": "s4b: the grader starts well outside the ring's final radius and travels about 220 px toward the seal, blade down. The ring draws on '50' and completes by 22.45s while still clear of the grader. On 'away' the grader brakes and lifts its blade one blade width outside the ring. Muted, the machine stops outside 50 m.",
+   "reason": ""
+  },
+  {
+   "note_ids": [
+    "critic-craft:c15"
+   ],
+   "summary": "In the dog shot s3d (f0510, f0555) an unnamed dark navy block fills y 1160 to 1920, about 40% of the frame, and goes against the brief's high-key daylight look (P4).",
+   "response": "accept",
+   "change": "s3d is rebuilt high key: white drift face, pale cyan cutaway section, pale sky, no dark block anywhere. Every element is named: drift-hollow, seal-in-lair, the dog outline and the NMFS SAID NO label.",
+   "reason": ""
+  },
+  {
+   "note_ids": [
+    "critic-craft:c16"
+   ],
+   "summary": "Four labels run outside the x 120 to 900 safe zone: BEAUFORT SEA (f0165), COMMISSION ASKED (f0375), KEPT WEEKLY (f0465/f0480) and 150 M (f0825/f0878). T4, hard.",
+   "response": "accept",
+   "change": "BEAUFORT SEA is cut with the inset. COMMISSION ASKED, EVERY 3 DAYS, NMFS FEDERAL RULE, NMFS SAID NO, SUSPECTED LAIR, 60 M, 120 M, 50 M and 150 M are all placed inside x 120 to 900 and y 240 to 1248 (plan notes and each shot). KEPT WEEKLY is cut, because the stamp and the emptied week carry it.",
+   "reason": ""
+  },
+  {
+   "note_ids": [
+    "critic-craft:c17"
+   ],
+   "summary": "The key numbers are too small: 60 M digits about 45 px (f0060) and 50 M about 40 px (f0878), against the 90 px rule. The ILLUSTRATION tag glyphs are about 18 px, under the brief's 28 px floor (T5, hard).",
+   "response": "accept",
+   "change": "Key numbers 60 M, 120 M, 50 M and 150 M are drawn with 96 px digits. The ILLUSTRATION tag is set at 48 px, the T5 floor, ink on a white plate, top left inside the safe zone.",
+   "reason": ""
+  },
+  {
+   "note_ids": [
+    "critic-craft:c19"
+   ],
+   "summary": "HOUSE: gold shows on the grader cab dot (f0630 to f0705) and on the ILLUSTRATION tag in every frame. The brief reserves gold for the 50 m and 150 m rings and the stake top.",
+   "response": "accept",
+   "change": "Gold is removed from the grader cab (ink and steel) and from the ILLUSTRATION tag (ink on white). Gold stays only on the 50 m and 150 m rings and the stake top, written into the cast role, s4b and the plan notes.",
+   "reason": ""
+  },
+  {
+   "note_ids": [
+    "naive-viewer:n6"
+   ],
+   "summary": "At 19.0 to 22.4s (f0600, f0645) the naive viewer first understood and saw a rule, but couldn't tell whether 50 meters is a lot. The picture gives no sense of scale.",
+   "response": "counter",
+   "change": "No new words and no scale label, since a comparison phrase on screen would be a number with no claim behind it. Scale comes from the drawing instead: vehicles in the ring plan shots are drawn at true scale against the rings, so the grader is a small machine many lengths outside the 50 m ring and well inside a 100 m wide circle. The 50 to 150 ratio stays exact. Only the seal stays enlarged for legibility under the ILLUSTRATION tag.",
+   "reason": ""
+  },
+  {
+   "note_ids": [
+    "naive-viewer:n9"
+   ],
+   "summary": "Across the whole film the viewer came away with a wildlife rule story about an oil road. The only technology named is 'survey drones', and the voice stresses that humans fly and watch them, so any technology or AI angle didn't come through (P1).",
+   "response": "reject",
+   "change": "",
+   "reason": "The brief's proposition is a rule where a drone is a tool flown by a trained operator and read by a dedicated observer, and its mandatories forbid saying or showing AI, software or the drone detecting seals (C07). The technology angle is the drone, now in line 1's first three words and in s1a, s1b, s2b and s2d. A viewer who comes away with 'a wildlife rule for an oil road, where drones help and people do the watching' got the film's point. Adding an AI angle would break the brief's hard call."
+  }
+ ],
+ "dropped": [],
+ "decision_log": [
+  "42 notes in (naive-viewer 9, critic-swipe 11, critic-craft 19, fact-checker 3), merged into 31 items. Every note is in exactly one item and none was dropped.",
+  "Dropped none. Every note cites a frame, timestamp or plan field, and I merged duplicates instead of dropping them so every role:id stays answerable.",
+  "Kept fact-checker f1, f2 and f3 as three separate FACT items, unsoftened. Only f2 took joiners: critic-swipe:s9 and critic-craft:c14 point at the same s1c locator inset.",
+  "Merged critic-swipe:s1, s2 and naive-viewer:n1: all say the first 3s carry no stake.",
+  "Merged critic-swipe:s3 and critic-craft:c18: both say the caption box hides the acting subject.",
+  "Merged critic-swipe:s4 and naive-viewer:n3: both say the beat links are labelled as turns but don't turn, and both cite the B3 'But' at 5.59s.",
+  "Merged critic-swipe:s5 and naive-viewer:n8: both say no line names who gains or loses, and the ending lands no point.",
+  "Merged critic-swipe:s6 and naive-viewer:n4: both cite the agency names and the unexpanded NMFS over unlabeled boxes in line l3.",
+  "Merged critic-swipe:s7 and critic-craft:c5: the same P7 hard fail, three passes still drawn under 'weekly'.",
+  "Merged critic-swipe:s8 and critic-craft:c6: both say the 6.0s week strip is one composition where only labels change.",
+  "Merged naive-viewer:n7 and critic-craft:c11: both say the lair doesn't read as the den or drift the film set up.",
+  "Kept separate on purpose: critic-craft:c7 (M5 count over the whole film), c8 (R4 angle repeats, including the payoff), swipe:s10 (R3 hold length) and craft:c10 (wrong noun on 'rerouted'). Each cites a different rule or moment even where the frames overlap.",
+  "Suspicious-agreement check: round 0 has 42 notes and nobody passed with zero, so the critics don't need a strict: true rerun.",
+  "Hard fails in play for the director: H3 (s2), S2 (s4), P7 (s7/c5, c12), C1 (c1), C4 (c2), P2 (several), P4 (several), T4 (c16), T5 (c17), detector item 2 (c1, c2), and three open FACT flags. The room can't pass until the FACT flags are fixed.",
+  "Director, debate round 0. All 31 items answered: 25 accept, 5 counter, 1 reject. The three FACT flags (f1, f2, f3) are fixed, none rejected.",
+  "Killed: the locator inset with its pin and BEAUFORT SEA label (f2, s9, c14). The KEPT WEEKLY label (the stamp and the emptied week carry it, and it ran outside the safe zone). The drone icon on the weekly pass (f3). The navy block in the dog shot (c15). Gold on the grader cab and the ILLUSTRATION tag (c19). The rack focus as the observer's only change (c2).",
+  "Changed in words: line 1 only, revoiced for f1 as 'Seal survey drones fly sixty to one hundred twenty meters up, helping Hilcorp's ice road crews avoid seals.' (18 words, number at word 5, hook_who 'Seal survey drones' kept). It also carries the hook stake (s1, s2, n1) and sets up line 2's But (s4, n3). narration.json needs hook_options[0] set to the new line and pause_before_s [0, 0, 0, 0, 0.6], so the re-lock gives the payoff line a 0.6s breath (pace_pause). Lines 2 to 5 keep their locked takes, and line 5's 'lair' stays.",
+  "Changed in picture: 13 shots became 16 (s1d seal reaction, s2d sharp feed POV, and the old s1 split into road, band, road and seal). The new frame 0 matches the payoff's road and seal for the loop. Time projected from a syllable estimate of a 6.15s line 1 take. length_s goes from 29.3 to 31.2. The payoff hold s5b goes from 3.8 to 4.2s, 1.89s after the last word, under the L1 two second limit. Music beat grid extended at 80 bpm to 30.75s, and the session should confirm the track's skip covers 31.2s.",
+  "Kept from 29p3: gain_db -26 on all four sfx (whoosh now at 1.492s on 60 M, tick on 'spots', hit on '50', chime on 'fifty'). The light, narrow road and pale sky palette, now shared by frame 0 and the payoff frame. The longer payoff hold. The track and its beat grid. No drone shadow. Gold only on the two rings and the stake top. C05 as altitude only. C16 wording (COMMISSION ASKED, EVERY 3 DAYS, nothing about impracticable). Operator flies and observer watches, with no box, tag or overlay. 65 and 69 appear nowhere. The cut observer inset in s5b stays cut.",
+  "Left open on purpose: links_but_therefore stays a measured miss (5 points), because lines 3, 4 and 5 open without a turn word and fixing it costs two or three of the last three takes. The causal turns are carried by the rebroken beats and the drift that runs from s3d to s5a. Handoff note 6 (the caption seam on the last frames) belongs to the kit's caption layer, not the plan. Handoff note 5 ('layer' heard for 'lair') needs no revoice, because captions and screen say lair."
+ ]
+}

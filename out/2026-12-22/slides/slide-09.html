@@ -5,18 +5,18 @@
 html,body{width:1080px;height:1350px;overflow:hidden;background:#8FA9C4}
 canvas#art{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:1}
 .t{position:absolute;z-index:3}
-h2{left:80px;top:600px;width:700px;font-family:"Fraunces",serif;font-weight:560;font-size:76px;line-height:1.02;letter-spacing:-0.015em;color:#0F1924;font-variation-settings:"opsz" 144,"SOFT" 0,"WONK" 0}
-.ask{left:80px;top:800px;width:640px;font-family:"Space Grotesk",sans-serif;font-weight:500;font-size:40px;line-height:1.3;color:#0F1924}
-.wm{left:80px;top:1150px;font-family:"Fraunces",serif;font-weight:560;font-size:46px;letter-spacing:-0.01em;color:#0F1924;font-variation-settings:"opsz" 144;white-space:nowrap;line-height:1}
+h2{left:80px;top:600px;width:700px;font-family:"Fraunces",serif;font-weight:560;font-size:76px;line-height:1.02;letter-spacing:-0.015em;color:#F4F8FB;font-variation-settings:"opsz" 144,"SOFT" 0,"WONK" 0}
+.ask{left:80px;top:800px;width:780px;font-family:"Space Grotesk",sans-serif;font-weight:500;font-size:40px;line-height:1.3;color:#F4F8FB}
+.wm{left:80px;top:1150px;font-family:"Fraunces",serif;font-weight:560;font-size:46px;letter-spacing:-0.01em;color:#F4F8FB;font-variation-settings:"opsz" 144;white-space:nowrap;line-height:1}
 .counter{right:80px;top:74px;font-family:"JetBrains Mono",monospace;font-weight:500;font-size:22px;color:#4A5E70}
-.site{left:80px;top:1274px;font-family:"JetBrains Mono",monospace;font-weight:500;font-size:22px;color:#22313F}
+.site{left:80px;top:1274px;font-family:"JetBrains Mono",monospace;font-weight:500;font-size:22px;color:#BCCDD4}
 </style></head>
 <body  data-ink='[{"hex":"#FFC72C","means":"what the rule gives the seal","state":"present"}]'>
 <canvas id="art" width="2160" height="2700"></canvas>
 <h2 class="t" id="hl">In force through<br>December 22nd, 2031.</h2>
-<p class="t ask" id="ak">Weekly, or every third day. Which would you write into the rule?</p>
+<p class="t ask" id="ak">Weekly, or every third day.<br>Which would you write into the rule?</p>
 <div class="t wm" id="wm">Alaska.Ai</div>
-<div class="t counter" data-decorative style="color:#22313F">09 / 09</div>
+<div class="t counter" data-decorative style="color:#BCCDD4">09 / 09</div>
 <div class="t site" data-decorative>alaskaaihq.com</div>
 <script src="@@ASSETS@@/js/noise.js"></script>
 <script src="@@ASSETS@@/js/aktype.js"></script>
@@ -26,7 +26,7 @@ h2{left:80px;top:600px;width:700px;font-family:"Fraunces",serif;font-weight:560;
 window.renderReady = (async () => {
   await document.fonts.ready;
   AK.fitText(document.getElementById("hl"), { min: 60, max: 76, maxLines: 2 });
-  AK.fitText(document.getElementById("ak"), { min: 34, max: 40, maxLines: 4 });
+  AK.fitText(document.getElementById("ak"), { min: 32, max: 36, maxLines: 2 });
   AK.reseed(20261222 + 9);
   const THREE = await import('@@ASSETS@@/js/three.module.min.js');
   const AKT = (await import('@@ASSETS@@/js/akthree.js')).init(THREE);
@@ -37,29 +37,42 @@ window.renderReady = (async () => {
   const R = AKT.setup(cv, { w: 1080, h: 1350, exposure: 1.0, supersample: 3 });
   const quiet = (x, z) => { const a = AKICE.ss(-9.5, -12.5, x) * AKICE.ss(-6, -11, z) * AKICE.ss(-240, -170, z); return 1 - 0.94 * a; };
   const road = ROAD.build(THREE, AKT, R, {
-    crust: 0.07, seed: 909, snow: '#DCE6F0', ice: '#8FA8BF', goldGlow: 0.6,
-    sun: { bearing: -52, el: 2.2, color: 0xffc79a, intensity: 3.4 },
-    sky: { zenith: '#56718B', mid: '#8FA9C4', horizon: '#F0C9A0' }, hemi: 1.45, hemiSky: '#6E8FB6', hemiGround: '#8399B3', fog: [120, 2200], fogColor: '#C9B8B0', quiet,
-    glow: '#F6CFA4', glowAmt: 0.8, shadowAt: [-2, 0, -16], shadowSize: 34 });
+    crust: 0, seed: 909, snow: '#DCE6F0', ice: '#A9C0DA', iceMatte: true, iceGain: 2.3, sast: 0.3, goldGlow: 0.6,
+    sun: { bearing: -52, el: 4.5, color: 0xffc79a, intensity: 3.2 },
+    sky: { zenith: '#2E4563', mid: '#6C88A8', horizon: '#F0C9A0' }, hemi: 0.62, hemiSky: '#6E8FB6', hemiGround: '#6F86A3', fog: [120, 2200], fogColor: '#C9B8B0', quiet,
+    glow: '#F6CFA4', glowAmt: 0.4, shadowAt: [-2, 0, -16], shadowSize: 34 });
   R.scene.traverse(m => { if (m.isMesh) m.castShadow = false; });
   /* camera: the crane lands, a standing height on the left berm */
-  AKT.frame(R, { from: [-8, 3.3, 6], look: [-15, -1.63, -60], fov: 36 });
-  const STAKE = road.stake(-6.9, -2.2, { h: 2.0, w: 0.13, yaw: 0.9, lean: 0.025 });
+  AKT.frame(R, { from: [-10.5, 3.3, 6], look: [-15.5, -1.63, -60], fov: 36 });
+  const STAKE = road.stake(-9.6, -5, { h: 2.1, w: 0.19, yaw: 0.9, lean: 0.025, detail: true });
   road.stake(7.3, -30, { yaw: 0.3 }); road.stake(7.4, -100, { yaw: 0.7 });
   /* the drone, down on the road */
-  const drone = DRONE.build(THREE, AKT, { scale: 5, spin: false });
-  drone.position.set(-5.0, 0.2, -36); drone.rotation.set(0, 0.8, 0);
+  const drone = DRONE.build(THREE, AKT, { scale: 7, spin: false, capColor: 0x3A4652, copper: new THREE.MeshStandardMaterial({ color: 0x4A5E70, roughness: 0.5, metalness: 0.15 }) });
+  drone.position.set(-5.2, -0.06, -40); drone.rotation.set(0, 0.8, 0);
   drone.traverse(m => { if (m.isMesh) m.userData.faceted = true; });
   AKT.add(R, drone, { receive: false, cast: true });
+  /* long shadows, away from the low sun: 12.7 times the height at 4.5 degrees */
+  const SUNLEN = 1 / Math.tan(4.5 * Math.PI / 180);
+  road.shadow(-9.6, -5, 2.1 * SUNLEN, 0.32, 1.3, 0.85, { color: '#162A44' }); road.contact(-9.6, -5, 0.5, 0.3, 0.7);
+  road.shadow(-5.2, -40, 0.7 * SUNLEN, 2.1, 3.0, 0.8, { color: '#162A44', foot: 1 }); road.contact(-5.2, -40, 1.5, 1.1, 0.75);
+  road.shadow(7.3, -30, 1.4 * SUNLEN, 0.16, 0.9, 0.6, { color: '#162A44' }); road.shadow(7.4, -100, 1.4 * SUNLEN, 0.16, 0.9, 0.6, { color: '#162A44' });
   const snap = await AKT.snapshot(R);
   if (!snap.ok) { fallback(cx); return true; }
   cx.setTransform(2, 0, 0, 2, 0, 0);
-  AKICE.grade(cx, { seed: 20261231, exposure: 0.5, contrast: 1.04 });
+  road.glare(cx, { w: 300, a: 0.62, blur: 18, color: '246,207,164' });
+  AKICE.grade(cx, { seed: 20261231, exposure: -0.05, contrast: 1.06, vignette: 0.18 });
+  /* a breath of shade under the type, and a fine dither against sky banding */
+  { const tg = cx.createRadialGradient(400, 1226, 60, 400, 1226, 560); tg.addColorStop(0, 'rgba(22,42,68,0.26)'); tg.addColorStop(1, 'rgba(22,42,68,0)');
+    cx.save(); cx.scale(1, 0.62); cx.fillStyle = tg; cx.fillRect(0, 0, 1080, 2400); cx.restore();
+    const nc = document.createElement('canvas'); nc.width = nc.height = 256; const nx = nc.getContext('2d'), id = nx.createImageData(256, 256), dr = AK.rng(909);
+    for (let i = 0; i < id.data.length; i += 4) { const v = 96 + dr() * 64; id.data[i] = id.data[i + 1] = id.data[i + 2] = v; id.data[i + 3] = 255; }
+    nx.putImageData(id, 0, 0); cx.save(); cx.setTransform(1, 0, 0, 1, 0, 0); cx.globalCompositeOperation = 'overlay'; cx.globalAlpha = 0.07; cx.fillStyle = cx.createPattern(nc, 'repeat'); cx.fillRect(0, 0, 2160, 2700); cx.restore(); }
   const tb = AKT.screenBox(R, STAKE.userData.top, { pad: 0 });
   const hg = cx.createRadialGradient(tb.x + tb.w / 2, tb.y + tb.h / 2, 0, tb.x + tb.w / 2, tb.y + tb.h / 2, 46);
-  hg.addColorStop(0, 'rgba(255,199,44,0.20)'); hg.addColorStop(1, 'rgba(255,199,44,0)');
+  hg.addColorStop(0, 'rgba(255,199,44,0.32)'); hg.addColorStop(1, 'rgba(255,199,44,0)');
   cx.fillStyle = hg; cx.fillRect(tb.x - 50, tb.y - 50, tb.w + 100, tb.h + 100);
-  cx.fillStyle = '#FFC72C'; cx.fillRect(tb.x + 3, tb.y + 4, tb.w - 6, tb.h - 8);
+  const gh = road.hull(STAKE.userData.top);
+  cx.fillStyle = '#FFC72C'; cx.beginPath(); gh.forEach((q, i) => i ? cx.lineTo(q[0], q[1]) : cx.moveTo(q[0], q[1])); cx.closePath(); cx.fill();
   const sb = AKT.screenBox(R, STAKE, { pad: 2 }), db = AKT.screenBox(R, drone, { pad: 4 });
   window.__ice = { stake: sb, drone: db, top: tb };
   window.__akMotifs = [

@@ -1,0 +1,664 @@
+{
+ "kind": "voice_timing",
+ "version": 1,
+ "voice_sha256": "661ee62ac582774f099369eb47a5c1e297c5508a37117d34bc4d80cfef3f94dc",
+ "locked_utc": "2026-12-24T16:41:10Z",
+ "voice": "Sulafat",
+ "narration_sha256": "a195274d12886bcc56ae6daa1fcc30a4f582325c530ec0928de6918a0c194134",
+ "pauses": [
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0
+ ],
+ "takes_sha256": "601eb573248ffac7e00074b9d609d0e05a75ba0425d0b49728ff37f58c0d3b1c",
+ "lead_s": 0.15,
+ "gap_s": 0.3,
+ "method": "syllable_estimate",
+ "lines": [
+  {
+   "index": 0,
+   "text": "Seal survey drones can fly sixty to one hundred twenty meters over Hilcorp's ice roads.",
+   "start_s": 0.15,
+   "end_s": 5.29,
+   "take": "056ac7c26bbf040e13a0.wav",
+   "seconds": 5.14
+  },
+  {
+   "index": 1,
+   "text": "But a trained operator flies each one, and a dedicated observer watches the feed.",
+   "start_s": 5.59,
+   "end_s": 10.33,
+   "take": "b497290c3490e868d9e2.wav",
+   "seconds": 4.74
+  },
+  {
+   "index": 2,
+   "text": "The Marine Mammal Commission called for those surveys every three days. NMFS kept them weekly. It also turned down sniffing dogs.",
+   "start_s": 10.63,
+   "end_s": 18.51,
+   "take": "40991fb79aaf4d2d19ce.wav",
+   "seconds": 7.88
+  },
+  {
+   "index": 3,
+   "text": "When the observer spots a seal, work stays 50 meters away.",
+   "start_s": 18.81,
+   "end_s": 22.38,
+   "take": "d1b7c637565a2e0f3c16.wav",
+   "seconds": 3.57
+  },
+  {
+   "index": 4,
+   "text": "A road rerouted around a suspected lair must stay one hundred fifty meters clear.",
+   "start_s": 22.68,
+   "end_s": 28.0,
+   "take": "e8ac4e0fa9005419c6fc.wav",
+   "seconds": 5.32
+  }
+ ],
+ "words": [
+  {
+   "w": "Seal",
+   "norm": "seal",
+   "start_s": 0.15,
+   "end_s": 0.373,
+   "line": 0,
+   "i": 0
+  },
+  {
+   "w": "survey",
+   "norm": "survey",
+   "start_s": 0.373,
+   "end_s": 0.82,
+   "line": 0,
+   "i": 1
+  },
+  {
+   "w": "drones",
+   "norm": "drones",
+   "start_s": 0.82,
+   "end_s": 1.267,
+   "line": 0,
+   "i": 2
+  },
+  {
+   "w": "can",
+   "norm": "can",
+   "start_s": 1.267,
+   "end_s": 1.491,
+   "line": 0,
+   "i": 3
+  },
+  {
+   "w": "fly",
+   "norm": "fly",
+   "start_s": 1.491,
+   "end_s": 1.714,
+   "line": 0,
+   "i": 4
+  },
+  {
+   "w": "sixty",
+   "norm": "sixty",
+   "start_s": 1.714,
+   "end_s": 2.161,
+   "line": 0,
+   "i": 5
+  },
+  {
+   "w": "to",
+   "norm": "to",
+   "start_s": 2.161,
+   "end_s": 2.385,
+   "line": 0,
+   "i": 6
+  },
+  {
+   "w": "one",
+   "norm": "one",
+   "start_s": 2.385,
+   "end_s": 2.608,
+   "line": 0,
+   "i": 7
+  },
+  {
+   "w": "hundred",
+   "norm": "hundred",
+   "start_s": 2.608,
+   "end_s": 3.055,
+   "line": 0,
+   "i": 8
+  },
+  {
+   "w": "twenty",
+   "norm": "twenty",
+   "start_s": 3.055,
+   "end_s": 3.502,
+   "line": 0,
+   "i": 9
+  },
+  {
+   "w": "meters",
+   "norm": "meters",
+   "start_s": 3.502,
+   "end_s": 3.949,
+   "line": 0,
+   "i": 10
+  },
+  {
+   "w": "over",
+   "norm": "over",
+   "start_s": 3.949,
+   "end_s": 4.396,
+   "line": 0,
+   "i": 11
+  },
+  {
+   "w": "Hilcorp's",
+   "norm": "hilcorps",
+   "start_s": 4.396,
+   "end_s": 4.843,
+   "line": 0,
+   "i": 12
+  },
+  {
+   "w": "ice",
+   "norm": "ice",
+   "start_s": 4.843,
+   "end_s": 5.067,
+   "line": 0,
+   "i": 13
+  },
+  {
+   "w": "roads",
+   "norm": "roads",
+   "start_s": 5.067,
+   "end_s": 5.29,
+   "line": 0,
+   "i": 14
+  },
+  {
+   "w": "But",
+   "norm": "but",
+   "start_s": 5.59,
+   "end_s": 5.783,
+   "line": 1,
+   "i": 15
+  },
+  {
+   "w": "a",
+   "norm": "a",
+   "start_s": 5.783,
+   "end_s": 5.977,
+   "line": 1,
+   "i": 16
+  },
+  {
+   "w": "trained",
+   "norm": "trained",
+   "start_s": 5.977,
+   "end_s": 6.364,
+   "line": 1,
+   "i": 17
+  },
+  {
+   "w": "operator",
+   "norm": "operator",
+   "start_s": 6.364,
+   "end_s": 7.138,
+   "line": 1,
+   "i": 18
+  },
+  {
+   "w": "flies",
+   "norm": "flies",
+   "start_s": 7.138,
+   "end_s": 7.331,
+   "line": 1,
+   "i": 19
+  },
+  {
+   "w": "each",
+   "norm": "each",
+   "start_s": 7.331,
+   "end_s": 7.525,
+   "line": 1,
+   "i": 20
+  },
+  {
+   "w": "one",
+   "norm": "one",
+   "start_s": 7.525,
+   "end_s": 7.718,
+   "line": 1,
+   "i": 21
+  },
+  {
+   "w": "and",
+   "norm": "and",
+   "start_s": 7.815,
+   "end_s": 8.008,
+   "line": 1,
+   "i": 22
+  },
+  {
+   "w": "a",
+   "norm": "a",
+   "start_s": 8.008,
+   "end_s": 8.202,
+   "line": 1,
+   "i": 23
+  },
+  {
+   "w": "dedicated",
+   "norm": "dedicated",
+   "start_s": 8.202,
+   "end_s": 8.976,
+   "line": 1,
+   "i": 24
+  },
+  {
+   "w": "observer",
+   "norm": "observer",
+   "start_s": 8.976,
+   "end_s": 9.556,
+   "line": 1,
+   "i": 25
+  },
+  {
+   "w": "watches",
+   "norm": "watches",
+   "start_s": 9.556,
+   "end_s": 9.943,
+   "line": 1,
+   "i": 26
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 9.943,
+   "end_s": 10.137,
+   "line": 1,
+   "i": 27
+  },
+  {
+   "w": "feed",
+   "norm": "feed",
+   "start_s": 10.137,
+   "end_s": 10.33,
+   "line": 1,
+   "i": 28
+  },
+  {
+   "w": "The",
+   "norm": "the",
+   "start_s": 10.63,
+   "end_s": 10.858,
+   "line": 2,
+   "i": 29
+  },
+  {
+   "w": "Marine",
+   "norm": "marine",
+   "start_s": 10.858,
+   "end_s": 11.313,
+   "line": 2,
+   "i": 30
+  },
+  {
+   "w": "Mammal",
+   "norm": "mammal",
+   "start_s": 11.313,
+   "end_s": 11.769,
+   "line": 2,
+   "i": 31
+  },
+  {
+   "w": "Commission",
+   "norm": "commission",
+   "start_s": 11.769,
+   "end_s": 12.452,
+   "line": 2,
+   "i": 32
+  },
+  {
+   "w": "called",
+   "norm": "called",
+   "start_s": 12.452,
+   "end_s": 12.907,
+   "line": 2,
+   "i": 33
+  },
+  {
+   "w": "for",
+   "norm": "for",
+   "start_s": 12.907,
+   "end_s": 13.135,
+   "line": 2,
+   "i": 34
+  },
+  {
+   "w": "those",
+   "norm": "those",
+   "start_s": 13.135,
+   "end_s": 13.363,
+   "line": 2,
+   "i": 35
+  },
+  {
+   "w": "surveys",
+   "norm": "surveys",
+   "start_s": 13.363,
+   "end_s": 13.818,
+   "line": 2,
+   "i": 36
+  },
+  {
+   "w": "every",
+   "norm": "every",
+   "start_s": 13.818,
+   "end_s": 14.502,
+   "line": 2,
+   "i": 37
+  },
+  {
+   "w": "three",
+   "norm": "three",
+   "start_s": 14.502,
+   "end_s": 14.729,
+   "line": 2,
+   "i": 38
+  },
+  {
+   "w": "days",
+   "norm": "days",
+   "start_s": 14.729,
+   "end_s": 14.957,
+   "line": 2,
+   "i": 39
+  },
+  {
+   "w": "NMFS",
+   "norm": "nmfs",
+   "start_s": 15.139,
+   "end_s": 15.367,
+   "line": 2,
+   "i": 40
+  },
+  {
+   "w": "kept",
+   "norm": "kept",
+   "start_s": 15.367,
+   "end_s": 15.595,
+   "line": 2,
+   "i": 41
+  },
+  {
+   "w": "them",
+   "norm": "them",
+   "start_s": 15.595,
+   "end_s": 15.823,
+   "line": 2,
+   "i": 42
+  },
+  {
+   "w": "weekly",
+   "norm": "weekly",
+   "start_s": 15.823,
+   "end_s": 16.278,
+   "line": 2,
+   "i": 43
+  },
+  {
+   "w": "It",
+   "norm": "it",
+   "start_s": 16.46,
+   "end_s": 16.688,
+   "line": 2,
+   "i": 44
+  },
+  {
+   "w": "also",
+   "norm": "also",
+   "start_s": 16.688,
+   "end_s": 17.144,
+   "line": 2,
+   "i": 45
+  },
+  {
+   "w": "turned",
+   "norm": "turned",
+   "start_s": 17.144,
+   "end_s": 17.599,
+   "line": 2,
+   "i": 46
+  },
+  {
+   "w": "down",
+   "norm": "down",
+   "start_s": 17.599,
+   "end_s": 17.827,
+   "line": 2,
+   "i": 47
+  },
+  {
+   "w": "sniffing",
+   "norm": "sniffing",
+   "start_s": 17.827,
+   "end_s": 18.282,
+   "line": 2,
+   "i": 48
+  },
+  {
+   "w": "dogs",
+   "norm": "dogs",
+   "start_s": 18.282,
+   "end_s": 18.51,
+   "line": 2,
+   "i": 49
+  },
+  {
+   "w": "When",
+   "norm": "when",
+   "start_s": 18.81,
+   "end_s": 19.026,
+   "line": 3,
+   "i": 50
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 19.026,
+   "end_s": 19.243,
+   "line": 3,
+   "i": 51
+  },
+  {
+   "w": "observer",
+   "norm": "observer",
+   "start_s": 19.243,
+   "end_s": 19.892,
+   "line": 3,
+   "i": 52
+  },
+  {
+   "w": "spots",
+   "norm": "spots",
+   "start_s": 19.892,
+   "end_s": 20.108,
+   "line": 3,
+   "i": 53
+  },
+  {
+   "w": "a",
+   "norm": "a",
+   "start_s": 20.108,
+   "end_s": 20.325,
+   "line": 3,
+   "i": 54
+  },
+  {
+   "w": "seal",
+   "norm": "seal",
+   "start_s": 20.325,
+   "end_s": 20.541,
+   "line": 3,
+   "i": 55
+  },
+  {
+   "w": "work",
+   "norm": "work",
+   "start_s": 20.649,
+   "end_s": 20.865,
+   "line": 3,
+   "i": 56
+  },
+  {
+   "w": "stays",
+   "norm": "stays",
+   "start_s": 20.865,
+   "end_s": 21.082,
+   "line": 3,
+   "i": 57
+  },
+  {
+   "w": "50",
+   "norm": "50",
+   "start_s": 21.082,
+   "end_s": 21.515,
+   "line": 3,
+   "i": 58
+  },
+  {
+   "w": "meters",
+   "norm": "meters",
+   "start_s": 21.515,
+   "end_s": 21.947,
+   "line": 3,
+   "i": 59
+  },
+  {
+   "w": "away",
+   "norm": "away",
+   "start_s": 21.947,
+   "end_s": 22.38,
+   "line": 3,
+   "i": 60
+  },
+  {
+   "w": "A",
+   "norm": "a",
+   "start_s": 22.68,
+   "end_s": 22.922,
+   "line": 4,
+   "i": 61
+  },
+  {
+   "w": "road",
+   "norm": "road",
+   "start_s": 22.922,
+   "end_s": 23.164,
+   "line": 4,
+   "i": 62
+  },
+  {
+   "w": "rerouted",
+   "norm": "rerouted",
+   "start_s": 23.164,
+   "end_s": 23.889,
+   "line": 4,
+   "i": 63
+  },
+  {
+   "w": "around",
+   "norm": "around",
+   "start_s": 23.889,
+   "end_s": 24.373,
+   "line": 4,
+   "i": 64
+  },
+  {
+   "w": "a",
+   "norm": "a",
+   "start_s": 24.373,
+   "end_s": 24.615,
+   "line": 4,
+   "i": 65
+  },
+  {
+   "w": "suspected",
+   "norm": "suspected",
+   "start_s": 24.615,
+   "end_s": 25.34,
+   "line": 4,
+   "i": 66
+  },
+  {
+   "w": "lair",
+   "norm": "lair",
+   "start_s": 25.34,
+   "end_s": 25.582,
+   "line": 4,
+   "i": 67
+  },
+  {
+   "w": "must",
+   "norm": "must",
+   "start_s": 25.582,
+   "end_s": 25.824,
+   "line": 4,
+   "i": 68
+  },
+  {
+   "w": "stay",
+   "norm": "stay",
+   "start_s": 25.824,
+   "end_s": 26.065,
+   "line": 4,
+   "i": 69
+  },
+  {
+   "w": "one",
+   "norm": "one",
+   "start_s": 26.065,
+   "end_s": 26.307,
+   "line": 4,
+   "i": 70
+  },
+  {
+   "w": "hundred",
+   "norm": "hundred",
+   "start_s": 26.307,
+   "end_s": 26.791,
+   "line": 4,
+   "i": 71
+  },
+  {
+   "w": "fifty",
+   "norm": "fifty",
+   "start_s": 26.791,
+   "end_s": 27.275,
+   "line": 4,
+   "i": 72
+  },
+  {
+   "w": "meters",
+   "norm": "meters",
+   "start_s": 27.275,
+   "end_s": 27.758,
+   "line": 4,
+   "i": 73
+  },
+  {
+   "w": "clear",
+   "norm": "clear",
+   "start_s": 27.758,
+   "end_s": 28.0,
+   "line": 4,
+   "i": 74
+  }
+ ],
+ "length_s": 28.0
+}

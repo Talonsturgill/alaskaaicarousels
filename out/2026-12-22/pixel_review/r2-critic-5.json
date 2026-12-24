@@ -1,0 +1,119 @@
+{
+  "slide": 9,
+  "verdict": "revise",
+  "encoding_reads": "no. The claim 'one marker stake stands by an empty road at dusk with the drone on the ground' reads only in part at 432 px. Dusk, the empty road and the stake now read. The landed drone does not: it renders about 68 x 17 design px at (958-1026, 658-675), roughly 27 x 7 px in the thumb, which is a dark scratch on the road. And the stake is a 23 px plain tan bar, not a marker anyone recognizes. The cause is scale for both, and for the stake material too (it has no lath, no rime and no drift).",
+  "transcription": [
+    "09 / 09",
+    "In force through",
+    "December 22nd, 2031.",
+    "Weekly, or every third day.",
+    "Which would you write into the rule?",
+    "Alaska.Ai",
+    "alaskaaihq.com"
+  ],
+  "transcription_diffs": [],
+  "frame_causes": {
+    "b": {
+      "ok": false,
+      "object": "the dusk snow field and the pale berm running from the vanishing point (about 760, 523) to the bottom right corner. The stake, the planned hero, is a thin bar at x 915-938, y 756-1141",
+      "where": "snow x 0-1080, y 523-1350; berm x 760-1080, y 523-1150; stake x 915-938, y 756-1141",
+      "why": "The plan names 'the road at dusk, ice holding the last cold sky light with a warm horizon band, the stake near and sharp'. As rendered, the snow field is the largest surface, and it reads as rolling ocean swell near the horizon and as a long-exposure silk smear in the foreground (r2c1, r3c1), not wind-packed snow beside sea ice. The berm is a soft, glowing pink-grey blur with no lit face or lee, and it is out of focus at the same depth where the stake is sharp (r2c2, r3c2), so the focal plane contradicts itself. The warm run of light from road.glare lands on the berm, not on the ice. The road ice is a flat dark band with no warm streak in it. The stake now stands on the ground and casts a long shadow, but it is still an untextured 23 px tan box with no weathered lath, no rime and no drift."
+    },
+    "c": {
+      "ok": false,
+      "where": "x 0-900, y 1150-1350 (r3c1, left of r3c2)",
+      "why": "4a promises the near road with a cold sky reflection and a warm streak, the stake base planted in a small drift with rime, and the landed drone in the band. What renders in the bottom band: the stake base and its long shadow at x 915-1080, y 1140-1180, which is a real event. The drone sits far up at y 660, the road never reaches the band, and there is no drift or rime. From y 1150 to 1350, across x 0-900, there is only blurred streaky snow under the wordmark and site fixture, about 200 px of eventless smear. That band is below the quiet field the dossier reserves (y 590-1020)."
+    },
+    "d": {
+      "ok": false,
+      "where": "r1c1 and r1c2 sky x 0-1080, y 0-450; r2c2 berm x 780-900, y 550-700; r3c2 stake base x 916-926, y 1140-1147; r2c1 horizon line x 0-540, y 522-524",
+      "why": "All six tiles were read. (1) The sky gradient carries faint regular horizontal striations at 100 percent (r1c1, r1c2). This is low-level banding or dither lay, not a smooth roll-off. (2) The berm shows evenly spaced transverse ribs that run across its form, like stair-stepped segments (r2c2). (3) A small pale sliver shows at the stake foot, a reserve edge between the contact decal and the shaft (r3c2). (4) A thin bright seam runs along the horizon where the fog meets the sky (r2c1). Each one is mild, but each is present. The road's longitudinal stripes and the wood-grain whorls from round 1 are gone."
+    }
+  },
+  "checklist_results": [
+    {"item": "one ask only, no source note", "pass": true},
+    {"item": "this is the darkest frame on the contact sheet and still daylight blue, not night", "pass": true},
+    {"item": "type contrast 7:1 or more (reconciled: light #F4F8FB type on dark snow)", "pass": false},
+    {"item": "the stake is sharp and its gold top is the brightest point", "pass": true},
+    {"item": "wordmark and site fixture present", "pass": true},
+    {"item": "gold only on the stake top and halo", "pass": true},
+    {"item": "reconciled: horizon near y 520, road running off to the right", "pass": true},
+    {"item": "reconciled: stake is the hero at the right, on the snow off the left berm, with THE LONG SHADOW toward the road", "pass": true},
+    {"item": "reconciled: drone down on the road at mid distance with a pool of shadow", "pass": true},
+    {"item": "reconciled: a warm run of sky light lies on the ice", "pass": false},
+    {"item": "reconciled: fixtures #BCCDD4, type #F4F8FB", "pass": true},
+    {"item": "type floor 28 px (fixtures exempt at 22 px per deck spec), text mass at y 450 or lower", "pass": true},
+    {"item": "no em/en dashes, no emojis, no quote marks, no banned words, ordinal date month first", "pass": true},
+    {"item": "counter 09 / 09 correct", "pass": true}
+  ],
+  "issues": [
+    {
+      "severity": "major",
+      "where": "stake, x 915-938, y 756-1141",
+      "problem": "The hero stake is still a plain untextured tan box, 23 px wide. It has no weathered lath grain, no rime on the windward face and no drift at the base. It reads as a bar, not a marker, and at 432 px it is 9 px wide. The dossier asks for a stake about 90 px wide at [820,620,90,580] with rime on one face.",
+      "fix": "In slide-09.html line 47, bring the stake nearer and widen it: road.stake(-9.0, -3.2, { h: 2.1, w: 0.2, yaw: 0.9, lean: 0.025 }), and re-check AKT.screenBox(STAKE) against a width of about 50-90 px. Give the shaft a MeshStandardMaterial with a wood-grain albedo (vertical noise streaks, #8A7B5C to #6E6250, roughness 0.85), and add a pale rime strip (a thin box offset 0.005 outboard on the face toward the sun, #E8EEF4, roughness 0.6). Add a low drift mound at the base (a flattened sphere, radius about 0.35, receiving the contact decal). Move the road.shadow and road.contact calls on line 56 to the new x,z."
+    },
+    {
+      "severity": "major",
+      "where": "snow field x 0-1080, y 523-1350 (r2c1, r3c1)",
+      "problem": "With crust 0, the snow reads as ocean swell near the horizon and as a silk long-exposure smear in the foreground. On a sea ice deck that reads as open water, which is the wrong material. The near snow is smeared while the stake at the same depth is sharp, so the defocus contradicts itself.",
+      "fix": "In the ROAD.build options on line 40, raise sast from 0.1 to about 0.35 so the relief reads as wind-packed sastrugi, and add crust 0.02 for fine sparkle. Cut any foreground blur so the band at the stake's depth (y 1100-1200) is as sharp as the stake, and keep softness only at y over 1250 if a thin-lens effect is wanted."
+    },
+    {
+      "severity": "major",
+      "where": "berm x 760-1080, y 523-1150 and road ice x 780-1080, y 523-1000 (r2c2, r3c2)",
+      "problem": "The berm is a soft glowing pink blur with no lit face or lee, and it shows regular transverse ribs. The warm glare intended for the ice lands on the berm instead, so the road ice is a flat dark band and the reconciled 'warm run of sky light lies on the ice' is missing.",
+      "fix": "Line 43: glowAmt 0.8 to 0.3. Line 62: aim road.glare at the road centreline (pass the road's x bounds, or offset it right by the berm width) and narrow w from 240 to 140, so the warm #F6CFA4 streak lies on the ice from the horizon down to about y 900. Raise the berm mesh's segment count, or smooth its normals, to remove the transverse ribbing."
+    },
+    {
+      "severity": "major",
+      "where": "lower band x 0-900, y 1150-1350",
+      "problem": "The band is about 200 px of eventless smeared snow under the wordmark and site fixture. 4a's drift, rime and road do not reach it.",
+      "fix": "Once the stake is nearer (first issue), its drift and the long shadow will sit lower in the band. Also add one low sastrugi ridge or wind scour crossing the band from bottom left toward the stake base (a heightfield ridge at z about -2 to -3), lit on its sun side, with the wordmark kept on the smooth field above it."
+    },
+    {
+      "severity": "major",
+      "where": "sky r1c1/r1c2 y 0-450; stake foot x 916-926, y 1140-1147; horizon seam y 522-524",
+      "problem": "Texture artifacts at 100 percent: faint regular horizontal striations in the sky gradient, a pale reserve sliver at the stake foot, and a thin bright seam on the horizon.",
+      "fix": "Raise the dither amplitude in AKICE.grade (or add a 1-LSB blue-noise dither after the grade on line 63) so the sky has no striations. Sink the stake base 0.05 below the snow surface so the contact decal meets the shaft with no gap. Pull the fog near and far in (fog [120, 1600]) so the horizon line blends into the sky instead of sitting as a bright seam."
+    },
+    {
+      "severity": "major",
+      "where": "drone, x 958-1026, y 658-675",
+      "problem": "The drone is now landed, with a shadow, but at about 68 x 17 px it is a scratch in the thumb, so half of the wordless claim does not read.",
+      "fix": "Line 51: bring the drone nearer, to about drone.position.set(-3.5, -0.06, -22), or raise its scale from 5 to 8, so it renders about 130 px wide. Keep it clear of the headline's right edge (x 760), and move the line 57 shadow and contact to match."
+    },
+    {
+      "severity": "polish",
+      "where": "headline and ask over snow, x 80-760, y 600-860",
+      "problem": "Light #F4F8FB type on snow of about #4F5F85, rising to about #66729A on ripple crests, estimates near 5.5 to 6:1. That clears 4.5:1, but not the dossier's 7:1 item.",
+      "fix": "Change the quiet() strength on line 38 from 0.94 to 1.0, and darken the snow albedo inside the quiet field by about 8 L* (or reduce ripple crest amplitude there), so the field measures 7:1 against #F4F8FB."
+    },
+    {
+      "severity": "polish",
+      "where": "drone meshes (qa.py z-fight, meshes 58/78 and 161/162)",
+      "problem": "Coplanar drone faces are flagged. The drone is too small to show the speckle now, but it will once the drone is enlarged.",
+      "fix": "After DRONE.build, give the decal materials polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1."
+    }
+  ],
+  "r1_followup": [
+    {"r1_issue": 1, "status": "partly", "evidence": "r3c2 and the full render: the stake moved inboard to x 915-938 (it was at 1021-1050), now stands on the snow with a contact decal and a long blue shadow, and no longer reads as a scrollbar. It is still an untextured 23 px tan box, with no rime, no lath grain and no drift. Reopened as a major."},
+    {"r1_issue": 2, "status": "fixed", "evidence": "The draped ribbon shadows from road.shadow() render: the stake's long shadow runs to the right edge at y 1140-1180 (r3c2), and the drone has a shadow pool (r2c2). The castShadow-off line remains, but the reconciliation records shadow ribbons as the method."},
+    {"r1_issue": 3, "status": "fixed", "evidence": "r2c2: the drone sits on the road with a dark contact and a shadow streak. It reads as landed at full size. Its size is a new issue."},
+    {"r1_issue": 4, "status": "partly", "evidence": "r2c1, r3c1: the concentric wood-grain whorls are gone (crust 0). The snow now reads as ocean swell and a silk smear instead. Reopened as a major."},
+    {"r1_issue": 5, "status": "partly", "evidence": "r2c2: the longitudinal stripes are gone and the ice is smooth. The warm horizon streak still does not lie on the ice: the glare lands on the berm. Reopened inside the berm and road issue."},
+    {"r1_issue": 6, "status": "fixed", "evidence": "Full render and thumb: a deep blue-hour sky to a warm horizon band, dark snow, the darkest frame, still blue and not night."},
+    {"r1_issue": 7, "status": "partly", "evidence": "The type flipped to light #F4F8FB per the reconciliation. It estimates near 5.5 to 6:1 on the snow under it (r2c1), short of 7:1. Kept as polish."},
+    {"r1_issue": 8, "status": "fixed", "evidence": "The ask now breaks 'Weekly, or every third day.' / 'Which would you write into the rule?' (r2c1, authored <br> on line 17)."},
+    {"r1_issue": 9, "status": "fixed", "evidence": "The counter and site render in pale #BCCDD4, as the reconciliation specifies for this dark frame (r1c2, r3c1)."},
+    {"r1_issue": 10, "status": "fixed", "evidence": "The top right of r2c2 at the horizon shows no ground edge or lighter trapezoid. qa.py still flags mesh 44 at x 0.96, y 0.5, but it is not visible in the picture."}
+  ],
+  "strengths": [
+    "The blue-hour grade now works: a cool zenith to a warm #F0C9A0 horizon band and dark blue snow. Clearly the deck's darkest frame, and not night.",
+    "The gold stake top with its soft halo is the most saturated point on the frame and pulls the eye after the ask. Keep the flat post-grade fill.",
+    "THE LONG SHADOW lands on the last frame: the stake's blue shadow runs long toward the road.",
+    "The type hierarchy and placement are clean: Fraunces headline, Space Grotesk ask with its authored break, the wordmark, and fixtures on a calm left apron. Keep the authored headline break 'In force through' / 'December 22nd, 2031.' and ignore qa.py's ragged-line note.",
+    "The large empty sky with only the counter in it gives the close its breath. Do not add anything there."
+  ],
+  "score_0_10": 6.3
+}

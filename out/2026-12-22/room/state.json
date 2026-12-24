@@ -4,12 +4,12 @@
  "edition": "2026-12-22",
  "lane": "deck",
  "round": "animatic",
- "attempt": 1,
+ "attempt": 2,
  "debate_round": 0,
  "cut_round": 0,
  "suspicious": false,
- "plan_sha": "24f5c53944bf2e1a2583f0732e7b3a713e7b873cd3e5762fd5eaee5fcebe96a8",
- "voice_sha": "661ee62ac582774f099369eb47a5c1e297c5508a37117d34bc4d80cfef3f94dc",
+ "plan_sha": "33236e03dec5bc37d8a7652c84e26d5d24a0df08b99e04d5417fd5b952cf2a57",
+ "voice_sha": "92a2a5c1244a148e4cbbbc256cb55eeed4064030306dda79f3b98d7b05ace1b1",
  "plan_verdict": null,
  "final": {},
  "history": [
@@ -45,10 +45,89 @@
    "event": "plan validated",
    "plan_sha": "24f5c53944bf2e1a2583f0732e7b3a713e7b873cd3e5762fd5eaee5fcebe96a8",
    "scored_notes": 0
+  },
+  {
+   "at": "2026-12-24T17:19:05Z",
+   "round": "room",
+   "event": "animatic measured"
+  },
+  {
+   "at": "2026-12-24T17:26:31Z",
+   "round": "room",
+   "event": "notes",
+   "role": "naive-viewer",
+   "count": 9
+  },
+  {
+   "at": "2026-12-24T17:26:31Z",
+   "round": "room",
+   "event": "notes",
+   "role": "critic-swipe",
+   "count": 11
+  },
+  {
+   "at": "2026-12-24T17:26:32Z",
+   "round": "room",
+   "event": "notes",
+   "role": "fact-checker",
+   "count": 3
+  },
+  {
+   "at": "2026-12-24T17:26:40Z",
+   "round": "room",
+   "event": "notes",
+   "role": "critic-craft",
+   "count": 19
+  },
+  {
+   "at": "2026-12-24T17:46:26Z",
+   "round": "room",
+   "event": "debated",
+   "accepted": true,
+   "notes": 42
+  },
+  {
+   "at": "2026-12-24T17:46:59Z",
+   "round": "room",
+   "event": "archived",
+   "why": "revoice: fact-checker f1 (FACT): line 1 surface reference corrected to 'Seal survey drones fly sixty to one hundred twenty meters up, helping Hilcorp's ice road crews avoid seals.' Accepted in debate; lines 2 to 5 keep their locked takes",
+   "to": "attempts/1"
+  },
+  {
+   "at": "2026-12-24T17:46:59Z",
+   "round": "voice",
+   "event": "revoiced",
+   "to": "voice",
+   "why": "fact-checker f1 (FACT): line 1 surface reference corrected to 'Seal survey drones fly sixty to one hundred twenty meters up, helping Hilcorp's ice road crews avoid seals.' Accepted in debate; lines 2 to 5 keep their locked takes",
+   "revoices": 1
+  },
+  {
+   "at": "2026-12-24T17:47:22Z",
+   "round": "plan",
+   "event": "voice locked",
+   "voice_sha": "92a2a5c1244a148e4cbbbc256cb55eeed4064030306dda79f3b98d7b05ace1b1",
+   "seconds": 29.5,
+   "notes": [
+    "locked over budget: A11: the takes read at 159 words a minute; the voice locks only at 160 to 185. Voice the lines again (reel_voice asks for about 170), never time-stretch"
+   ]
+  },
+  {
+   "at": "2026-12-24T17:49:52Z",
+   "round": "animatic",
+   "event": "plan validated",
+   "plan_sha": "33236e03dec5bc37d8a7652c84e26d5d24a0df08b99e04d5417fd5b952cf2a57",
+   "scored_notes": 0
   }
  ],
  "review_round": 0,
  "cuts": [],
  "panel": "full",
- "voice_lines": 5
+ "voice_lines": 5,
+ "notes_plan_sha": "24f5c53944bf2e1a2583f0732e7b3a713e7b873cd3e5762fd5eaee5fcebe96a8",
+ "animatic_plan_sha": null,
+ "needs_replan": false,
+ "panel_done": true,
+ "director": "director",
+ "debate_plan_sha": "24f5c53944bf2e1a2583f0732e7b3a713e7b873cd3e5762fd5eaee5fcebe96a8",
+ "revoices": 1
 }

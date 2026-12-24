@@ -33,20 +33,24 @@ window.renderReady = (async () => {
   if (!AKT.webglOK()) { fallback(cx); return true; }
   const R = AKT.setup(cv, { w: 1080, h: 1350, exposure: 0.98, supersample: 3 });
   const road = ROAD.build(THREE, AKT, R, {
-    crust: 0.07, seed: 606,
-    sun: { bearing: -34, el: 9, color: 0xfffdf8, intensity: 17 },
-    sky: { zenith: '#B4CBE6', mid: '#D9E5F1', horizon: '#FBF6EA' }, hemi: 0.7, hemiSky: '#86ABD8', hemiGround: '#CFDDEA', fog: [160, 2600],
+    crust: 0, seed: 606, ice: '#D2E2EE', iceMatte: true, iceGain: 1.3,
+    snow: '#EEF3F6', sun: { bearing: -13, el: 9, color: 0xfffdf8, intensity: 9.5 },
+    sky: { zenith: '#B4CBE6', mid: '#D9E5F1', horizon: '#FBF6EA' }, hemi: 0.55, hemiSky: '#BFD3EA', hemiGround: '#CFDDEA', fog: [160, 2600],
     glow: '#FFF8EA', glowAmt: 0.75, shadowAt: [4, 0, -16], shadowSize: 34 });
   R.scene.traverse(m => { if (m.isMesh) m.castShadow = false; });
   /* camera: standing on the road near its right edge, a long look to the vanishing point */
-  AKT.frame(R, { from: [5.0, 2.2, 8], look: [5.0, 0.03, -52], fov: 36 });
+  AKT.frame(R, { from: [5.0, 2.2, 8], look: [5.0, 2.6, -52], fov: 36 });
   const STK = [-18, -40, -66, -98, -140, -200].map((z, i) => road.stake(7.25, z, { h: 1.9, w: 0.14, yaw: 0.3 + i * 0.4, lean: i % 2 ? 0.02 : -0.02 }));
-  const PK = road.pickup(1.6, -62, 0.04, { doors: true });
+  const PK = road.truck(1.4, -34, 0.3, { doors: true, swing: 0.72 });
+  const SUNLEN = 1 / Math.tan(9 * Math.PI / 180);                  // a shadow is 6.3 times the height that throws it
+  road.shadow(1.4, -31.4, 2.15 * SUNLEN, 2.1, 2.5, 0.9, { foot: 1, color: '#2F4862' }); road.contact(1.4, -34, 1.5, 3.2, 0.55);
+  [-18, -40, -66, -98, -140, -200].forEach(z => road.shadow(7.25, z, 1.9 * SUNLEN, 0.3, 0.9, 0.6));
+  road.shadow(7.6, -7, 2.5 * SUNLEN, 0.3, 0.8, 0.6);
   /* the speed sign: a plain white plate on a lath post */
   const wood = new THREE.MeshStandardMaterial({ color: 0xC9B08A, roughness: 0.8 }), white = new THREE.MeshStandardMaterial({ color: 0xFAFBFC, roughness: 0.55 }), edge = new THREE.MeshStandardMaterial({ color: 0x15212D, roughness: 0.6 });
   const SGN = new THREE.Group(), gy = road.groundY(7.5, -7);
   const post = new THREE.Mesh(new THREE.BoxGeometry(0.09, 2.5, 0.05), wood); post.position.y = 1.25;
-  const back = new THREE.Mesh(new THREE.BoxGeometry(1.42, 1.02, 0.03), edge); back.position.set(0, 2.2, 0.03);
+  const back = new THREE.Mesh(new THREE.BoxGeometry(1.375, 0.975, 0.03), edge); back.position.set(0, 2.2, 0.03);
   const plate = new THREE.Mesh(new THREE.BoxGeometry(1.34, 0.94, 0.03), white); plate.position.set(0, 2.2, 0.055);
   SGN.add(post, back, plate); SGN.position.set(7.6, gy - 0.03, -7); SGN.rotation.y = -0.06;
   SGN.traverse(m => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
@@ -54,7 +58,8 @@ window.renderReady = (async () => {
   const snap = await AKT.snapshot(R);
   if (!snap.ok) { fallback(cx); return true; }
   cx.setTransform(2, 0, 0, 2, 0, 0);
-  AKICE.grade(cx, { seed: 20261228, exposure: 0.08, contrast: 1.06 });
+  road.glare(cx, { w: 300, a: 0.55, blur: 18 });
+  AKICE.grade(cx, { seed: 20261228, exposure: -0.04, contrast: 1.1 });
   /* gold after the grade: each stake's top */
   const tops = [];
   STK.forEach(s => { const b = AKT.screenBox(R, s.userData.top, { pad: 0 }); if (b.w >= 2 && b.h >= 2) { cx.fillStyle = '#FFC72C'; cx.fillRect(b.x + 0.6, b.y + 0.6, b.w - 1.2, b.h - 1.2); tops.push(b); } });

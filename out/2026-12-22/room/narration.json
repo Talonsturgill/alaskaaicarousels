@@ -1,13 +1,13 @@
 {
  "lines": [
-  "Seal survey drones can fly sixty to one hundred twenty meters over Hilcorp's ice roads.",
+  "Seal survey drones fly sixty to one hundred twenty meters up, helping Hilcorp's ice road crews avoid seals.",
   "But a trained operator flies each one, and a dedicated observer watches the feed.",
   "The Marine Mammal Commission called for those surveys every three days. NMFS kept them weekly. It also turned down sniffing dogs.",
   "When the observer spots a seal, work stays 50 meters away.",
   "A road rerouted around a suspected lair must stay one hundred fifty meters clear."
  ],
  "hook_options": [
-  "Seal survey drones can fly sixty to one hundred twenty meters over Hilcorp's ice roads.",
+  "Seal survey drones fly sixty to one hundred twenty meters up, helping Hilcorp's ice road crews avoid seals.",
   "Fifty meters is as close as Hilcorp's ice road crews can work to a ringed seal.",
   "Sixty five ringed seal takes in five years, each one a legal count of harassment."
  ],
@@ -38,5 +38,12 @@
   "NMFS": "N M F S"
  },
  "hook_who": "Seal survey drones",
- "hook_stake": "sixty to one hundred twenty"
+ "hook_stake": "sixty to one hundred",
+ "pause_before_s": [
+  0,
+  0,
+  0,
+  0,
+  0.6
+ ]
 }

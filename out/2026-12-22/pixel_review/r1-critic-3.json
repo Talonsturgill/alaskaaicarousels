@@ -1,0 +1,230 @@
+[
+  {
+    "slide": 5,
+    "verdict": "revise",
+    "encoding_reads": "yes. At 432 px a stranger sees a road swerving round a big gold ring while a straight dashed ghost cuts through it, and a smaller ring around the seal, all before reading a label. The ghost overprinting the live road at the bottom (x 787-835, y 900-1200) muddies where the two routes split.",
+    "transcription": [
+      "100 M",
+      "DISTANCES TO SCALE.",
+      "SEAL AND MARKER ENLARGED",
+      "SEAL",
+      "50 M",
+      "150 M",
+      "SUSPECTED LAIR",
+      "MARKER, WITHIN 15 M",
+      "OLD ROUTE",
+      "05 / 09",
+      "50 meters from a seal.",
+      "150 from a lair.",
+      "Find a seal and work can't happen within 50 meters of it. A new route must avoid a suspected lair by 150. The lair gets a physical marker within 15 meters of the road's edge.",
+      "alaskaaihq.com"
+    ],
+    "transcription_diffs": [],
+    "frame_causes": {
+      "b": {
+        "ok": false,
+        "object": "the bent ice road, a carved channel with berms, from the top edge near x 540 down through the bend at about (360, 600) to the bottom edge near x 810",
+        "where": "x 340-840, y 0-1350",
+        "why": "It is carved and has a lit edge and a blue edge, but the light is not consistent. The soft blue lee wash sits WEST of the road on the upper north-south run (r2c1, x 345-380, y 550-750) and EAST of it on the lower north-south run (r3c2, x 805-830, y 1050-1350). Every other shadow on the frame (stake, seal, lair) falls to the upper right, as the deck's az 232 sun requires. The ruts are evenly spaced machine pinstripes the full length of the road, so the surface reads as a vector ribbon, not scraped ice with tyre wear."
+      },
+      "c": {
+        "ok": false,
+        "where": "x 880-1080, y 1120-1350 (bottom-right corner) and x 60-340, y 470-880 (left field above the quiet zone)",
+        "why": "4a promised rougher sastrugi at the bottom corners. The bottom-right corner renders as a smooth soft grey blob with no relief (r3c2 lower right). A second eventless soft blob, about 280 x 410 px, sits between the seal ring and the headline, outside the declared quiet field (x 60-720, y 860-1230); it is the text taper mask spreading upward. Drift tails off the berm and the ruts do render in the band, so the road strip itself carries an event."
+      },
+      "d": {
+        "ok": false,
+        "where": "r1c2 x 640-1080, y 0-200; r2c2 x 860-890, y 700-810; r2c1 x 0-200, y 600-825",
+        "why": "All six tiles read. The snow relief is horizontal motion-smear streaks, and every streak has a beaded, dotted fringe (stair-step sampling of the marched shadow) that reads as scratch lay, not sastrugi forms. The mask that clears the text and ring interiors stops the texture with hard reserve edges: a diagonal cut at r1c2 x 640-850, y 0-75, and a near-vertical cut at r2c2 x 860-890, y 700-810 where streaks end against a smooth patch. Crops are current (no stale or missing notice)."
+      }
+    },
+    "checklist_results": [
+      {"item": "ring radii 100 px and 300 px, measured (small ring about r 101, large about r 300)", "pass": true},
+      {"item": "the road never enters either ring", "pass": true},
+      {"item": "the stake sits 30 px from the road edge, tick drawn", "pass": true},
+      {"item": "the ghost route visibly crosses the big ring", "pass": true},
+      {"item": "no relief under any glyph (counter 05 / 09 sits on streak texture; the 150 M leader runs through its glyphs)", "pass": false},
+      {"item": "gold only on the two rings and the stake top", "pass": true},
+      {"item": "brand: no dashes, no emoji, straight quotes (U+0027 in Space Grotesk drawn slanted, per census), counter 05 / 09 correct", "pass": true},
+      {"item": "type floor 28 px on reader strings (honesty tag JBM 22 px is declared data-decorative)", "pass": true},
+      {"item": "scale bar 100 M about 200 px (measured about 198)", "pass": true}
+    ],
+    "issues": [
+      {
+        "severity": "major",
+        "where": "road berm shading, x 345-380 y 550-750 and x 805-830 y 1050-1350",
+        "problem": "The road's blue lee wash flips sides between the upper and lower north-south runs, which breaks the one-sun rule. The stake, seal and lair shadows all fall to the upper right.",
+        "fix": "In slide-05.html, carve the road spline into the heightfield BEFORE AKICE.shade and drop any separately drawn berm-shadow stroke or offset that follows the path normal. If a stroke stays, offset it by a fixed world vector toward az 52 (upper right), not along the spline normal, so the lee always falls NE."
+      },
+      {
+        "severity": "major",
+        "where": "road surface, full length",
+        "problem": "The ruts are evenly spaced parallel pinstripes the whole way down, so the road reads as a ribbon cable, not scraped ice.",
+        "fix": "Replace the constant-offset rut strokes with two rut pairs at the vehicle track width, with jitter in opacity and width along the length (noise on arc length), and add a low-amplitude scrape noise to the channel floor in the heightfield, so it shades as uneven ice."
+      },
+      {
+        "severity": "major",
+        "where": "snow texture across the frame (r1c2 x 640-1080 y 0-200, r2c1 x 0-200 y 600-825, r2c2)",
+        "problem": "The streaks carry beaded, dotted fringes (aliased shadow-march sampling) and read as horizontal scratch lay, not wind-carved sastrugi.",
+        "fix": "In the AKICE.shade call, raise the shadow-march step count (or halve the step length) and supersample the shading pass at 2x before downsampling. Cut the streak anisotropy (stretch ratio) by about half so the ridges read as lens-shaped sastrugi with lit windward faces."
+      },
+      {
+        "severity": "major",
+        "where": "texture mask edges, r1c2 x 640-850 y 0-75 and r2c2 x 860-890 y 700-810",
+        "problem": "Hard reserve edges where the relief stops against the smooth masked field.",
+        "fix": "Feather the taper mask with a wide falloff (at least 80 design px, smoothstep) and modulate its edge with low-frequency noise. Scope it to the declared quiet field x 60-720, y 860-1230 plus the label boxes, not the whole ring interior or the upper right."
+      },
+      {
+        "severity": "major",
+        "where": "bottom-right corner x 880-1080 y 1120-1350 and left field x 60-340 y 470-880",
+        "problem": "Two eventless soft blobs, each over 150 px. 4a promised sastrugi at the bottom corners, and the left blob lies outside the declared quiet zone.",
+        "fix": "Limit the taper mask to the quiet field rectangle (see above) so relief returns at x 60-340, y 470-850. Raise the sastrugi amplitude in the corners with a corner-weighted mask (distance from (1080,1350) and (0,1350) under 260 px) so both bottom corners carry relief."
+      },
+      {
+        "severity": "major",
+        "where": "label 'MARKER, WITHIN 15 M' at about x 493-803, y 585-612",
+        "problem": "The label sits inside the 150 m ring, about 140 px from the stake it names, with no leader. The ring's gold stroke passes through the opening 'M', and a reader could take the 15 m as belonging to the lair ring.",
+        "fix": "Move the label outside the big ring, to the left of the road near the stake: anchor it at about x 80-390, y 500-530 on the smooth snow left of the road, right-aligned toward the stake at (407, 473), with a short ink leader added to window.__akLeaders. Keep it clear of every ring stroke by 12 px or more."
+      },
+      {
+        "severity": "major",
+        "where": "label '150 M' at about x 592-675, y 265-290",
+        "problem": "The dotted radius leader runs straight through the '1' and '5' glyphs.",
+        "fix": "Break the leader path with a 10 px gap around the label's bounding box, or move the label perpendicular off the leader by 24 px (to about x 620-700, y 240), so no stroke passes under a glyph."
+      },
+      {
+        "severity": "major",
+        "where": "old-route ghost, x 787-835, y 900-1200",
+        "problem": "The dashed ghost runs on top of the live road for about 300 px and stops mid-channel, so the split between old and new route is muddy.",
+        "fix": "Start the ghost at the point where the road begins its bend (about (800, 1000)) and run it straight north from there. Clip the dash path where it overlaps the road channel polygon, so the ghost never overprints the road."
+      },
+      {
+        "severity": "polish",
+        "where": "counter '05 / 09' at x 905-1000, y 75-100, and ghost dashes at x 880-900",
+        "problem": "The old-route dash line passes about 8 px from the '0' of the counter, and the counter sits on streak texture.",
+        "fix": "Clip the ghost dashes to y > 130, or shift the ghost 40 px left, and add the counter box to the taper mask."
+      },
+      {
+        "severity": "polish",
+        "where": "honesty tag 'SEAL AND MARKER ENLARGED', end at about x 415, y 175",
+        "problem": "The final 'D' sits about 10 px from the road's left berm highlight.",
+        "fix": "Move the honesty block 20 px left (x 60), or tighten its letter-spacing from the current wide tracking to 0.06em so it ends by x 390."
+      },
+      {
+        "severity": "polish",
+        "where": "lair at (730, 430)",
+        "problem": "The lair drift is a 25 px dashed ellipse with a smear. At 432 px it is a speck, and nothing reads as a raised lens of snow.",
+        "fix": "Raise the drift lens in the heightfield to 40-50 px across, with a clear lit SW face and a lee shadow toward the upper right, and keep the dashed chamber outline inside it."
+      }
+    ],
+    "strengths": [
+      "The ring radii are honest (100 and 300 px) and the road visibly bends to stay outside the big ring; keep that geometry and the __akAssert.",
+      "Fraunces headline and Space Grotesk body sit on clean snow, about 15:1, in the declared quiet field; the type is excellent and the thumb reads the headline.",
+      "Gold discipline: only the two rings and the stake top, each with an ink keyline.",
+      "The seal illustration, its breathing hole and its upper-right cast shadow; the stake's long cast shadow to the upper right.",
+      "The scale bar and the two-line honesty tag are correct and present."
+    ],
+    "score_0_10": 6.2
+  },
+  {
+    "slide": 6,
+    "verdict": "revise",
+    "encoding_reads": "no. At 432 px the road and the receding stakes read, but the 'truck halted on it' doesn't: the pickup is a dark box with two flat slab wings on two legs and reads as a bench or armchair, so the claim fails on shape and proportion (scale).",
+    "transcription": [
+      "06 / 09",
+      "Every 800 meters, stop.",
+      "Look both ways.",
+      "45 MPH",
+      "LIMIT",
+      "alaskaaihq.com"
+    ],
+    "transcription_diffs": [
+      {"expected": "45 MPH LIMIT", "rendered": "45 MPH / LIMIT (two lines on the plate)", "severity": "minor"}
+    ],
+    "frame_causes": {
+      "b": {
+        "ok": false,
+        "object": "the near road surface, a pale cyan plane from the horizon to the bottom edge",
+        "where": "x 0-830, y 600-1350",
+        "why": "The CRAFT PLAN promises PBR ice with tyre texture and a hard specular run. It renders as a flat, saturated cyan plane (well off road ice #BCCDD4) with a smeared stroke texture: no specular run, no tyre or stud detail, no stake shadow across it. The stakes are the best-modelled things here, and they are thin."
+      },
+      "c": {
+        "ok": false,
+        "where": "x 690-1080, y 900-1350 and x 0-690, y 900-1350",
+        "why": "4a promised the frame's strongest light and form: a hard specular run, studs and grader chatter, the berm's long blue shadow and the nearest stake's shadow crossing the full width. None of it is there. The right half of the band (r3c2) is clipped pure white, flat and eventless over about 390 x 450 px. The left half (r3c1) is low-contrast cyan streaks with no event."
+      },
+      "d": {
+        "ok": false,
+        "where": "r3c1 x 15-400, y 1200; r3c1 x 0-15, y 1200-1350; r3c2 x 690-1080, y 900-1350",
+        "why": "All six tiles read. r3c1 shows a hard horizontal seam at design y 1200 where the road streak texture tile ends and restarts. A lighter strip runs down the left edge below it, the ground ending as machine QA reported at (43, 1310). r3c2 is clipped white with no grade roll-off. The road streaks are a stretched stroke texture that runs straight down the frame toward the camera rather than following the road's perspective. The sky (r1c1, r1c2) is clean, with no banding."
+      }
+    },
+    "checklist_results": [
+      {"item": "this is the brightest frame on the contact sheet (not verifiable from two frames; its brightness comes from clipped white, not glare)", "pass": false},
+      {"item": "at least three stakes read at 432 px", "pass": true},
+      {"item": "the pickup is stopped, doors open (it doesn't read as a pickup)", "pass": false},
+      {"item": "sign text legible at 432 px", "pass": true},
+      {"item": "gold only on stake tops", "pass": true},
+      {"item": "rendered 3D: soft shadows with one light direction, film grade present, no clipped whites", "pass": false},
+      {"item": "brand: no dashes, no emoji, no quotes, counter 06 / 09 correct", "pass": true},
+      {"item": "headline in the sky y 150-340 per reconciliation (measured about y 159-334)", "pass": true}
+    ],
+    "issues": [
+      {
+        "severity": "major",
+        "where": "pickup at about x 385-495, y 615-670",
+        "problem": "The pickup is three flat boxes with two slab doors on two legs, with no cab glass, no bed, no wheels and no shading. At 432 px it reads as a bench or an armchair, and the wordless claim's 'truck halted' is lost.",
+        "fix": "In akiceroad3d.js, rebuild the pickup as a recognizable silhouette: cab box with a darker glass band, a lower open bed behind it, four wheel cylinders (dark rubber, visible under the body), doors hinged at the front edge and swung out about 60 degrees in perspective, not as flat side slabs. Use machine steel #3A4652 with roughness about 0.5 so the sun side catches light. Turn it so it is seen three-quarter, about 20 degrees yaw, to show the side and the open door."
+      },
+      {
+        "severity": "major",
+        "where": "near road, x 0-830, y 900-1350",
+        "problem": "There is no specular run, no stud or grader texture, no berm shadow and no stake shadow across the road. The bottom band holds the weakest form on the frame, not the strongest.",
+        "fix": "Give the road material metalness 0, roughness about 0.15, with a normal map carrying stud pits and grader chatter (normalScale about 0.6). Place the sun so its reflection runs down the road toward camera (sun az behind the vanishing point, el 9). Put the nearest stake at about 6 m from camera on the right edge so its 6.3x shadow crosses the full road width at about y 1150. Enable castShadow on the right berm and receiveShadow on the road, with a shadow map of at least 4096 and PCFSoft."
+      },
+      {
+        "severity": "major",
+        "where": "right snow apron, x 690-1080, y 900-1350",
+        "problem": "Clipped pure white, flat and eventless: ungraded highlights.",
+        "fix": "Cap the exposure lift (+0.35 stops) so lit snow lands at #FAFCFD, not #FFFFFF. Set toneMapping to ACESFilmic (or the AKPOST.grade shoulder) so highlights roll off, and extend the sastrugi normal map and the berm shadow onto the near apron."
+      },
+      {
+        "severity": "major",
+        "where": "road texture seam, x 15-400, y 1200",
+        "problem": "A hard horizontal line where the streak texture tile ends; streaks stop and restart.",
+        "fix": "Set the road texture wrapS/wrapT to RepeatWrapping with a seamless (tileable) texture, or generate the streak canvas at the full road length so no tile boundary lands in frame. Orient the streak UVs along the road axis so they converge to the vanishing point."
+      },
+      {
+        "severity": "major",
+        "where": "ground mesh edge, x 0-15, y 1200-1350",
+        "problem": "The ground mesh ends inside the frame, as machine QA flagged: a lighter strip at the bottom-left edge.",
+        "fix": "Scale mesh 44 (and the road plane) at least 2x past the camera frustum on both sides and toward the camera, or start the THREE.Fog near plane inside the footprint so the edge is never visible."
+      },
+      {
+        "severity": "major",
+        "where": "road and apron hue, whole lower half",
+        "problem": "The road renders saturated cyan (about #CDEFFF), off the palette's road ice #BCCDD4 and shadow blue #8FA9C4, and the shadows read cyan-white, not blue.",
+        "fix": "Set the road material color to #BCCDD4, the hemisphere sky fill to #BFD3EA and the ground fill to a neutral warm grey, and grade the shadows toward #8FA9C4."
+      },
+      {
+        "severity": "polish",
+        "where": "speed sign at about x 803-1000, y 455-595",
+        "problem": "The plate is a flat DOM box with a heavy 4 px ink frame, tinted light blue rather than white, with no thickness or shading. It reads as a UI card pasted on the scene.",
+        "fix": "Make the plate a thin box mesh, white #FAFCFD, with a 2 px dark border and a slight yaw toward camera, and keep the DOM text projected onto it with AKT.projectPoint. Keep the text at 28 px or larger."
+      },
+      {
+        "severity": "polish",
+        "where": "pickup cast shadow, x 540-600, y 650-680",
+        "problem": "The shadow kinks up the berm in an angular, broken hook.",
+        "fix": "Raise the shadow map resolution and shadow.bias, and smooth the berm geometry under it (more segments), so the shadow drapes rather than zigzags."
+      }
+    ],
+    "strengths": [
+      "The headline set in the sky (y 159-334) in Fraunces at about 88 px is clean, very high contrast and reads instantly at 432 px; keep it.",
+      "The sky gradient is smooth with no banding.",
+      "The receding stakes with gold tops and long blue cast shadows down the berm read as a rhythm of stops; keep the spacing and the gold-only-on-tops rule.",
+      "The sign text is legible at the thumb, and no label claims the 800 m spacing."
+    ],
+    "score_0_10": 4.0
+  }
+]

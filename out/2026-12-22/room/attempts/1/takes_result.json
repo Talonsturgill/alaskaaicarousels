@@ -1,0 +1,55 @@
+{
+ "ok": true,
+ "voice": "Sulafat",
+ "models": [
+  "gemini-3.1-flash-tts-preview"
+ ],
+ "seconds": 26.65,
+ "takes": [
+  {
+   "line": "Seal survey drones can fly sixty to one hundred twenty meters over Hilcorp's ice roads.",
+   "file": "056ac7c26bbf040e13a0.wav",
+   "path": "/home/user/alaskaaicarousels/.tmp/reel-voice/056ac7c26bbf040e13a0.wav",
+   "seconds": 5.14,
+   "model": "gemini-3.1-flash-tts-preview",
+   "heard": "Seal survey drones can fly 60 to 120 meters over Hillcorp's ice roads.",
+   "heard_match": 0.93
+  },
+  {
+   "line": "But a trained operator flies each one, and a dedicated observer watches the feed.",
+   "file": "b497290c3490e868d9e2.wav",
+   "path": "/home/user/alaskaaicarousels/.tmp/reel-voice/b497290c3490e868d9e2.wav",
+   "seconds": 4.74,
+   "model": "gemini-3.1-flash-tts-preview",
+   "heard": "But a trained operator flies each one, and a dedicated observer watches the feed.",
+   "heard_match": 1.0
+  },
+  {
+   "line": "The Marine Mammal Commission called for those surveys every three days. NMFS kept them weekly. It also turned down sniffing dogs.",
+   "file": "40991fb79aaf4d2d19ce.wav",
+   "path": "/home/user/alaskaaicarousels/.tmp/reel-voice/40991fb79aaf4d2d19ce.wav",
+   "seconds": 7.88,
+   "model": "gemini-3.1-flash-tts-preview",
+   "heard": "The Marine Mammal Commission called for those surveys every three days. NMFS kept them weekly. It also turned down sniffing dogs.",
+   "heard_match": 1.0
+  },
+  {
+   "line": "When the observer spots a seal, work stays 50 meters away.",
+   "file": "d1b7c637565a2e0f3c16.wav",
+   "path": "/home/user/alaskaaicarousels/.tmp/reel-voice/d1b7c637565a2e0f3c16.wav",
+   "seconds": 3.57,
+   "model": "gemini-3.1-flash-tts-preview",
+   "heard": "When the observer spots a seal, work stays 50 meters away.",
+   "heard_match": 1.0
+  },
+  {
+   "line": "A road rerouted around a suspected lair must stay one hundred fifty meters clear.",
+   "file": "e8ac4e0fa9005419c6fc.wav",
+   "path": "/home/user/alaskaaicarousels/.tmp/reel-voice/e8ac4e0fa9005419c6fc.wav",
+   "seconds": 5.32,
+   "model": "gemini-3.1-flash-tts-preview",
+   "heard": "A road rerouted around a suspected layer must stay 150 meters clear.",
+   "heard_match": 0.93
+  }
+ ]
+}

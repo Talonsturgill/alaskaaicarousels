@@ -6,7 +6,7 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#EEF3F6}
 canvas#art{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:1}
 .t{position:absolute;z-index:3}
 h2{left:80px;top:150px;width:900px;font-family:"Fraunces",serif;font-weight:560;font-size:76px;line-height:1.03;letter-spacing:-0.015em;color:#15212D;font-variation-settings:"opsz" 144,"SOFT" 0,"WONK" 0}
-.body{left:80px;top:330px;width:880px;font-family:"Space Grotesk",sans-serif;font-weight:500;font-size:31px;line-height:1.36;color:#15212D}
+.body{left:80px;top:330px;width:920px;font-family:"Space Grotesk",sans-serif;font-weight:500;font-size:31px;line-height:1.36;color:#15212D}
 .tag{font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:28px;letter-spacing:.05em;color:#15212D;white-space:nowrap;line-height:1}
 .counter{right:80px;top:74px;font-family:"JetBrains Mono",monospace;font-weight:500;font-size:22px;color:#4A5E70}
 .site{left:80px;top:1274px;font-family:"JetBrains Mono",monospace;font-weight:500;font-size:22px;color:#4A5E70}
@@ -33,7 +33,7 @@ window.renderReady = (async function () {
   await new Promise(function (r) { if (document.readyState === "complete") r(); else addEventListener("load", r); });
   await document.fonts.ready;
   AK.fitText(document.getElementById("hl"), { min: 60, max: 76, maxLines: 2 });
-  AK.fitText(document.getElementById("bd"), { min: 28, max: 31, maxLines: 5 });
+  AK.fitText(document.getElementById("bd"), { min: 27, max: 29, maxLines: 3 });
   await new Promise(function (r) { setTimeout(r, 0); });
   var W = 1080, H = 1350;
   AK.reseed(20261222 + 8);
@@ -42,30 +42,42 @@ window.renderReady = (async function () {
   var HOL = [], FILL = [];
   for (var r = 0; r < YEARS; r++) for (var c = 0; c < PER; c++) HOL.push([X0 + c * SX, Y0 + r * SY]);
   for (var k = 0; k < 4; k++) FILL.push([100 + k * SX, 1040]);
-  var quiet = AKICE.quiet([[60, 130, 940, 380], [70, 510, 560, 50], [60, 580, 960, 310], [70, 946, 560, 130], [60, 1262, 260, 50]], 110, 0.05);
-  var sast = AKICE.sastrugi({ wind: 64, amp: 1.6, len: 220, wid: 30, off: 0.2, swell: 6 });
+  var ST = [800, 1180];
+  var quiet = AKICE.quiet([[70, 150, 920, 330], [74, 516, 540, 36], [74, 590, 130, 296], [74, 952, 540, 36], [70, 1266, 230, 36]], 80, 0.05);
+  var sast = AKICE.sastrugi({ wind: 64, amp: 1.6, len: 220, wid: 30, off: 0.2, swell: 2.4 });
   var G = AKICE.grid(W, H, function (x, y) {
-    var h = sast(x, y) * quiet(x, y) * (0.8 + 0.9 * AKICE.ss(1000, 1350, y));
+    var fld = 1 - 0.8 * AKICE.ss(50, 0, Math.max(Math.abs(y - 738) - 150, 230 - x, x - 1000, 0));   // the ledger field keeps relief, calmer
+    var h = sast(x, y) * quiet(x, y) * fld * (0.8 + 0.9 * AKICE.ss(1000, 1350, y));
+    /* a wind drift across the lower band, and the scour tail in the lee of the stake */
+    var ux = (x - 380) * 0.9 - (y - 1200) * 0.44, vx = (x - 380) * 0.44 + (y - 1200) * 0.9;
+    var us = (x - ST[0]) * 0.9 - (y - ST[1]) * 0.44, vs = (x - ST[0]) * 0.44 + (y - ST[1]) * 0.9;
+    if (us > -20) h += 2.6 * AKICE.ss(-20, 30, us) * Math.exp(-us / 120) * Math.exp(-vs * vs / (2 * 12 * 12));
     if (y > Y0 - 30 && y < Y0 + (YEARS - 1) * SY + 30 && x > X0 - 30 && x < X0 + (PER - 1) * SX + 30) {
       var cxn = X0 + Math.round((x - X0) / SX) * SX, cyn = Y0 + Math.round((y - Y0) / SY) * SY;
       var rr = Math.hypot(x - cxn, y - cyn);
-      h += 1.5 * Math.exp(-Math.pow(rr - RR, 2) / 7) - 0.9 * Math.exp(-rr * rr / 90);      // a pressed ring in the snow
+      h += -1.7 * Math.pow(Math.max(0, 1 - (rr * rr) / ((RR + 1) * (RR + 1))), 1.2);      // a hollow pressed into the snow
     }
-    for (var k = 0; k < FILL.length; k++) { var q = Math.hypot(x - FILL[k][0], y - FILL[k][1]); if (q < 34) h += 2.4 * AKICE.ss(RR + 3, RR - 3, q); }
+    for (var k = 0; k < FILL.length; k++) { var q = Math.hypot(x - FILL[k][0], y - FILL[k][1]); if (q < 40) h += 0.7 * Math.exp(-Math.pow(q - RR - 3, 2) / 10) - 3.6 * (1 - AKICE.ss(RR - 5, RR + 1, q)); }
     return h;
   });
   AKICE.shade(cx, G, { maxCast: 40, seed: 20261230 });
   cx.setTransform(2, 0, 0, 2, 0, 0);
-  HOL.forEach(function (p) { cx.strokeStyle = "rgba(21,33,45,0.78)"; cx.lineWidth = 1.6; cx.beginPath(); cx.arc(p[0], p[1], RR, 0, 6.2832); cx.stroke(); });
-  FILL.forEach(function (p) {
-    AKICE.longShadow(cx, p[0] + 4, p[1] - 3, 30, 30, { alpha: 0.6, blur: 1.6, spread: 1.0 });
-    cx.fillStyle = "#15212D"; cx.beginPath(); cx.arc(p[0], p[1], RR, 0, 6.2832); cx.fill();
+  HOL.forEach(function (p) {                                      // an empty hollow: only its own shade, plus a breath of floor tone
+    var hg = cx.createRadialGradient(p[0] - 4, p[1] + 3, 1, p[0], p[1], RR + 1);
+    hg.addColorStop(0, "rgba(93,120,145,0.16)"); hg.addColorStop(0.7, "rgba(93,120,145,0.08)"); hg.addColorStop(1, "rgba(93,120,145,0)");
+    cx.fillStyle = hg; cx.beginPath(); cx.arc(p[0], p[1], RR + 1, 0, 6.2832); cx.fill();
+  });
+  FILL.forEach(function (p) {                                     // a filled mark: dark meltwater standing in the hollow
+    var wg = cx.createRadialGradient(p[0] - 4, p[1] + 4, 2, p[0], p[1], RR - 1);
+    wg.addColorStop(0, "#0C141C"); wg.addColorStop(0.82, "#15212D"); wg.addColorStop(1, "rgba(21,33,45,0.0)");
+    cx.fillStyle = wg; cx.beginPath(); cx.arc(p[0], p[1], RR - 1, 0, 6.2832); cx.fill();
+    cx.strokeStyle = "rgba(250,252,253,0.6)"; cx.lineWidth = 1.3; cx.lineCap = "round";
+    cx.beginPath(); cx.arc(p[0], p[1], RR - 6, 3.5, 4.7); cx.stroke();
   });
   /* the marker stake, the one gold on the frame */
-  var ST = [930, 1150];
-  AKICE.stakeTop(cx, ST[0], ST[1], 1.9, { len: 130 });
+  AKICE.stakeTop(cx, ST[0], ST[1], 3.0, { len: 170 });
   AKICE.grade(cx, { seed: 20261230 });
-  AKICE.stakeGold(cx, ST[0], ST[1], 1.9);
+  AKICE.stakeGold(cx, ST[0], ST[1], 3.0);
 
   window.__akAssert = [
     { what: "takes by harassment over five years, one hollow each", expect: 65, actual: HOL.length, tol: 0, unit: "hollows", points: HOL },
@@ -75,7 +87,7 @@ window.renderReady = (async function () {
   window.__akMotifs = [
     { what: "65 hollow rings in five rows of 13", rect: [X0 - 22, Y0 - 22, (PER - 1) * SX + 44, (YEARS - 1) * SY + 44] },
     { what: "four filled marks, set apart", rect: [100 - 22, 1040 - 22, 3 * SX + 44, 44] },
-    { what: "the marker stake", rect: [ST[0] - 10, ST[1] - 10, 20, 20] }
+    { what: "the marker stake", rect: [ST[0] - 14, ST[1] - 14, 28, 28] }
   ];
   return true;
 })();

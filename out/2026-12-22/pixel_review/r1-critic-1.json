@@ -1,0 +1,214 @@
+[
+  {
+    "slide": 1,
+    "verdict": "revise",
+    "encoding_reads": "yes, with a caveat. Under the reconciliation the drone-shadow half is void, so the claim is 'a drone hangs over a road on sea ice'. At 432 px the drone reads top right over a road that vanishes to the horizon. The weak point is the road itself: at thumb it reads as a white snow bank and a pale blue slope more than as scraped ice. That is a value problem: road, lee face and snow all sit within a few L* of each other.",
+    "transcription": [
+      "01 / 09",
+      "60 to 120 meters up,",
+      "drones join",
+      "the seal watch.",
+      "A new federal rule for Hilcorp's",
+      "Beaufort Sea ice roads.",
+      "alaskaaihq.com"
+    ],
+    "transcription_diffs": [],
+    "frame_causes": {
+      "b": {
+        "ok": false,
+        "object": "the ice road and its near berm system (white berm crest, blue lee face, pale road surface) running from the bottom right to the vanishing point near x 760, y 402",
+        "where": "x 640-1080, y 402-1350",
+        "why": "The plan asks for scraped PBR ice lit by a raking low sun, with long cast shadows and aerial haze. What rendered: the berm crest clips to pure white (x 600-900, y 760-1350, r2c2 and r3c2); the lee face is one flat untextured blue plane (x 960-1060, y 450-1350); and the road surface carries only faint streaks, with no specular streak and no tyre texture. Nothing casts a shadow. slide-01.html line 42, `R.scene.traverse(m => { if (m.isMesh) m.castShadow = false; })`, turns off cast shadows for every mesh, so the deck's own device, THE LONG SHADOW (6.3x height), is missing from its masterful depth frame. The drone is better modelled than the road, so the largest object is not the best-modelled thing."
+      },
+      "c": {
+        "ok": false,
+        "where": "x 0-560, y 940-1350 (r3c1); x 600-900, y 900-1350 (r3c2)",
+        "why": "Field 4a promised the near road with a long specular streak and tyre texture, the berm's blue lee face, and the stake crossing the band. The stake (reconciled: sharp, on the berm) and the blue lee face are there. The left half of the band is uniform ripple texture with no event. The middle is a clipped white berm with no modelled tone. No specular streak, no tyre texture, and the stake throws no cast shadow. Only the stake is an event, at x 940-1000."
+      },
+      "d": {
+        "ok": false,
+        "where": "x 0-540, y 900-1350 (r3c1); x 540-1080, y 450-900 (r2c2); x 960-1080, y 900-1180 (r3c2); x 0-1080, y 0-400 (r1c1)",
+        "why": "1) r3c1 and the lower part of r2c1: the snow heightfield renders as concentric wood-grain rings, a contour moire from aliasing in the sastrugi normal. It reads as a stamped pattern, not snow. 2) r2c2: the berm crest edge breaks into a sawtooth fringe at x 760-840, y 500-900, which is stair-stepped where it should be a soft snow edge. 3) r3c2, top right: right of the diagonal edge at x 960-1080, y 900-1180 is a smooth, lighter, textureless wedge. It sits where qa.py reports the ground running out under the fog (frame x 0.96, y 0.7), and it reads as background showing through. 4) r1c1: faint horizontal streak striation across the sky gradient. These crops are current, not stale."
+      }
+    },
+    "checklist_results": [
+      {"item": "the headline number reads at 432 px", "pass": true},
+      {"item": "the drone reads at 432 px (shadow half void per reconciliation)", "pass": true},
+      {"item": "no drawn edge under any glyph", "pass": false},
+      {"item": "stake sharp on the berm at right, not bleeding off the bottom (reconciled)", "pass": true},
+      {"item": "gold only on the stake top", "pass": true},
+      {"item": "site fixture present", "pass": true},
+      {"item": "counter 01 / 09 right-aligned to x 1000, baseline about 96", "pass": true},
+      {"item": "seal on the left apron above the headline (reconciled)", "pass": true},
+      {"item": "long cast shadows from every object at 6.3x height (continuity device 2)", "pass": false},
+      {"item": "no em/en dashes, no emoji, straight quotes (U+0027 in Hilcorp's, Space Grotesk drawn slanted)", "pass": true}
+    ],
+    "issues": [
+      {
+        "severity": "major",
+        "where": "whole scene; stake x 940-1000, y 910-1290; seal x 160-200, y 450-465",
+        "problem": "No object casts a shadow. The stake stands on the blue lee face with no contact or cast shadow, and the seal has none either. THE LONG SHADOW is the deck's second continuity device, and the craft plan's 'long cast shadows' did not survive the build. The cause is slide-01.html line 42, which sets castShadow = false on every mesh after ROAD.build.",
+        "fix": "Delete line 42, or narrow it so it skips the stakes and the seal (traverse STAKE_NEAR, the two far stakes and SEAL with castShadow = true after they are built). Check that shadowAt [-2,0,-18] with shadowSize 36 covers the near stake at z -3; widen shadowSize to about 60 or move shadowAt to [-4,0,-10]. The stake's shadow should run about 11 m across the berm and road toward the upper right."
+      },
+      {
+        "severity": "major",
+        "where": "snow field x 0-560, y 600-1350 (r2c1, r3c1)",
+        "problem": "The sastrugi render as concentric contour rings (moire). The rings and the darker ripple bands also run under the headline 'meters up,' and the deck line (x 80-780, y 500-930). That breaks the 'no drawn edge under any glyph' item and the quiet field the dossier promised within 5 L* of #EEF3F6.",
+        "fix": "In ROAD.build, lower `crust` from 0.07 to about 0.03, or low-pass the heightfield normal (fewer octaves, or a mip bias / supersample 4 on the ground material). Widen the `quiet` mask so it covers x -40 to -6 m and z -6 to -60 at full 0.94 strength, so the apron behind the headline and deck line is smooth."
+      },
+      {
+        "severity": "major",
+        "where": "berm crest x 600-900, y 600-1350; road surface x 700-1080, y 402-1350",
+        "problem": "The berm crest clips to pure white with no form, and the road shows no specular streak and no tyre texture. The largest object reads as a white wedge and a blue wedge, not as scraped PBR ice.",
+        "fix": "Bring sun intensity down from 15.5 to about 11, or exposure from 1.0 to 0.88, so the berm crest holds tone. Give the road material a visible scratch/tyre normal along z (two parallel rut bands about 2 m apart) and lower its roughness to about 0.2, so the low sun at bearing -64 throws a specular streak down the near lane. Check that the streak lands in the lower third."
+      },
+      {
+        "severity": "major",
+        "where": "x 960-1080, y 900-1180 (r3c2), qa.py ground-runs-out at frame x 0.96, y 0.7",
+        "problem": "A smooth, lighter, textureless wedge right of the road's diagonal edge, consistent with the ground mesh ending inside the frustum.",
+        "fix": "In akiceroad3d build options, extend the ground plane past the camera frustum on +x (or pass a larger ground size), or close the fog to [100, 1600] so no mesh edge reads."
+      },
+      {
+        "severity": "major",
+        "where": "berm crest edge x 760-840, y 500-900 (r2c2)",
+        "problem": "The crest silhouette is a sawtooth fringe: stair-step aliasing on the berm edge.",
+        "fix": "Raise the AKT.setup supersample from 3 to 4 for this frame, or soften the berm's displacement at the crest (smoothstep the crust term to 0 within 0.4 m of the berm top)."
+      },
+      {
+        "severity": "polish",
+        "where": "sky x 0-1080, y 0-400",
+        "problem": "The sky is 30 percent of the frame and empty apart from the drone, with faint horizontal streak striation in r1c1. Text mass is correctly low, but the top left is a dead field.",
+        "fix": "Move the horizon up to about y 340 (AKT.frame look y from -4.14 to -3.2), or put the haze band on it with a slight warm-to-cool gradient. Check that AKICE.grade's dither covers the sky region."
+      },
+      {
+        "severity": "polish",
+        "where": "stake top x 940-1000, y 910-960",
+        "problem": "The gold top is an axis-aligned fillRect over the screenBox of a yawed stake. A tan sliver shows at the top-left corner and the gold reads as a flat sticker on the top facet.",
+        "fix": "Draw the gold as a polygon from the projected corners of STAKE_NEAR.userData.top, or set the top mesh's material to #FFC72C emissive 0.15 before the snapshot and drop the fillRect."
+      },
+      {
+        "severity": "polish",
+        "where": "drone x 820-1000, y 115-160",
+        "problem": "The motor bands and antenna tip render orange, which is outside the palette and competes with the single gold law.",
+        "fix": "Override the akdrone accent materials to machine steel #3A4652, or label steel #4A5E70, after DRONE.build."
+      },
+      {
+        "severity": "polish",
+        "where": "seal x 160-200, y 450-465",
+        "problem": "The seal is about 40 px and has no breathing hole (dossier 11). At thumb it reads as a dark speck, not a seal.",
+        "fix": "Raise road.seal's scale arg from 1.7 to about 2.4 and add a dark #1F3A52 ellipse hole mesh at about 1.2 m ahead of it."
+      }
+    ],
+    "strengths": [
+      "The headline sets beautifully in Fraunces at about 96 px, ink on pale snow, with x 80 to 780 clear of the berm. Keep it.",
+      "The drone model is crisp, correctly lit and readable at thumb top right, and it doesn't collide with the counter.",
+      "The stake is modelled with a lit face and a lee face, and its gold top is the only gold, so the gold law holds.",
+      "The road's linear perspective to a vanishing point near x 760 gives real depth, and the warm horizon band is the right register.",
+      "Fixtures and counter are positioned correctly."
+    ],
+    "score_0_10": 5.5
+  },
+  {
+    "slide": 2,
+    "verdict": "revise",
+    "encoding_reads": "yes. At 432 px a stranger sees a flat frozen sea above a ragged coastline, with shaded land relief below it, before reading any label.",
+    "transcription": [
+      "02 / 09",
+      "NMFS FINAL RULE, IN FORCE DECEMBER 22ND",
+      "Five years of ice roads,",
+      "and a seal survey",
+      "every week.",
+      "The rule covers Hilcorp's ice roads and trails at five",
+      "sites on the Beaufort coast. A dedicated observer",
+      "surveys for ringed seals by vehicle, or now with a",
+      "drone's help.",
+      "West Dock",
+      "Northstar",
+      "Spy Island Drillsite",
+      "Oliktok Production Pad",
+      "Oooguruk Drillsite",
+      "BEAUFORT SEA",
+      "PRUDHOE BAY",
+      "DEADHORSE",
+      "50 KM",
+      "alaskaaihq.com"
+    ],
+    "transcription_diffs": [],
+    "frame_causes": {
+      "b": {
+        "ok": false,
+        "object": "the coastal plain and foothills land relief below the coast",
+        "where": "x 0-1080, y 800-1350",
+        "why": "The relief is modelled, but not as the plan names it. The right half is binary: flat #8FA9C4 shadow stencils with hard, stair-stepped edges and no graded hillshade tone between lit and shadow (r3c2, x 760-1080, y 1080-1350), so it reads as camouflage or cut paper more than terrain. The left half (x 0-520, y 950-1230) is near-white with only faint mush. The promised grade from lit snow at the coast to deeper shadow blue at the bottom edge isn't there."
+      },
+      "c": {
+        "ok": false,
+        "where": "x 0-520, y 950-1230 (r3c1)",
+        "why": "Field 4a promised thaw lakes and river braids as shaded low relief, graded to shadow blue at the bottom. No thaw lakes or braids read anywhere. The bottom-left band is an almost eventless pale field about 520 x 280 px, apart from the scale bar. Only the lower right carries relief events."
+      },
+      "d": {
+        "ok": false,
+        "where": "coastline x 0-1080, y 790-970 (r2c1, r3c2); left frame edge x 0-2, y 900-1350 (r3c1); relief x 760-1080, y 1100-1350 (r3c2)",
+        "why": "1) The coastline is a marching-squares contour drawn at DEM cell resolution, so it stair-steps in right-angle jags (clear in r2c1 at y 790-870 and r3c2 at y 900-960). 2) A thin dark contour line runs down the left frame edge (x 0-2, y 900-1350, r3c1), where the zero contour hugs the canvas border. 3) The marched cast-shadow fills have hard aliased stair-step edges on their diagonals (r3c2, x 1000-1080, y 1150-1350). Crops are current."
+      }
+    },
+    "checklist_results": [
+      {"item": "all three map labels at 28 px or more and from the gazetteer", "pass": true},
+      {"item": "the five site names legible at 432 px", "pass": true},
+      {"item": "no relief under any glyph of the headline or body", "pass": true},
+      {"item": "land relief reads as terrain, not noise", "pass": false},
+      {"item": "north is up and the coast is where the DEM puts it (Prudhoe Bay at about 430, 912)", "pass": true},
+      {"item": "gold only on the five stake tops", "pass": true},
+      {"item": "50 KM bar bottom left over the plain (reconciled)", "pass": true},
+      {"item": "BEAUFORT SEA at right over the sea, about y 778 (reconciled)", "pass": true},
+      {"item": "no drawn edge under any map label", "pass": false},
+      {"item": "no em/en dashes, no emoji, straight quotes (two U+0027, Space Grotesk drawn slanted)", "pass": true}
+    ],
+    "issues": [
+      {
+        "severity": "major",
+        "where": "PRUDHOE BAY label x 214-414, y 885-910 and the coastline at x 405-420, y 870-910",
+        "problem": "The coastline runs into the 'Y' of 'PRUDHOE BAY', so a drawn edge meets a label glyph. The dot at (430, 911) also crowds the Y.",
+        "fix": "Shift the PRUDHOE BAY label left by about 30 px (AKGeo.place offset dx -30), or drop it 14 px onto clean land, and draw a 1.5 px leader to the dot as the dossier specified (window.__akLeaders). Give the label a 6 px snow halo (#F4F7FA) so no contour passes under it."
+      },
+      {
+        "severity": "major",
+        "where": "coastline, all of it, y 790-980",
+        "problem": "The coast is stair-stepped at DEM cell resolution, a pixel staircase in 1.5 px ink.",
+        "fix": "Smooth the zero contour before stroking: sample the DEM with sampleCubic at 2x density for the contour pass, or run a Chaikin smoothing (2 iterations) on the contour polyline, then stroke with lineJoin 'round'."
+      },
+      {
+        "severity": "major",
+        "where": "left frame edge x 0-2, y 900-1350",
+        "problem": "The zero contour runs down the canvas border as a thin dark line.",
+        "fix": "Clip contour segments that lie within 2 px of the canvas border, or pad the DEM sample window 20 px past the frame before contouring."
+      },
+      {
+        "severity": "major",
+        "where": "land relief x 0-1080, y 950-1350",
+        "problem": "The hillshade is binary: hard flat #8FA9C4 cast-shadow stencils on white with aliased edges, and almost no midtone. The left plain is near-white and eventless. No thaw lakes, no braids, no grade to shadow blue at the bottom edge. The relief reads as camouflage, not terrain.",
+        "fix": "Blend the AKICE marched cast shadow at about 0.45 opacity over a continuous Lambert hillshade (az 232, el 24) instead of using it as a flat fill, and blur the shadow mask by 1.5 px. Add a vertical ramp multiplying the land from 1.0 at the coast to #8FA9C4 at 35 percent by y 1350. Raise the multidirectional fill to 35 percent and the vertical exaggeration on the plain by about 3x, so thaw-lake basins and the Sagavanirktok braids register as shaded low relief on the left."
+      },
+      {
+        "severity": "polish",
+        "where": "PRUDHOE BAY and DEADHORSE labels",
+        "problem": "These two labels are set in ink #15212D, bolder than BEAUFORT SEA in #4A5E70. The dossier specifies all map labels in #4A5E70, 28 px caps tracked 6 percent.",
+        "fix": "Set both labels to color #4A5E70, or keep them in ink and set BEAUFORT SEA to match. Use one rule."
+      },
+      {
+        "severity": "polish",
+        "where": "site-list stake glyphs x 88-98, y 668-780",
+        "problem": "The gold tops are about 8 px and the ink keyline makes them read as tiny battery icons at thumb.",
+        "fix": "Raise the stake glyph to 10 x 36 px with a 10 x 10 gold top, or drop the ink keyline on the shaft and keep it on the top only."
+      }
+    ],
+    "strengths": [
+      "The type block is excellent: JBM kicker, three-line Fraunces headline and Space Grotesk body, all on a flat sea quiet field at about 14:1, with no relief under any glyph.",
+      "The wordless land-meets-frozen-sea read is immediate at thumb.",
+      "Five site names in two columns are legible at 432 px, and the gold law is kept to the stake tops.",
+      "Prudhoe Bay sits where the reconciliation puts it, at (430, 911), north is up, and the 50 KM bar is bottom left over the plain.",
+      "The lower-right foothills already give the frame a heavy modelled base. Keep the relief there, just grade it."
+    ],
+    "score_0_10": 6.2
+  }
+]

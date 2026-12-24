@@ -1,0 +1,84 @@
+{
+ "agent": "critic-swipe",
+ "strict": false,
+ "premortem": "Nobody watched past second three because the first three seconds are a spec sheet. A pale drone hangs over a pale road, the seal is a small lump on the horizon, and at 1.5 s the film cuts to a sky with a ruler. The drone's body sits behind the caption box, the seal is gone, and a '60 M' tick floats over nothing. The voice says 'Seal survey drones can fly sixty to one hundred twenty meters'. That is a permission with no tension, no loss, no person and no question. The question the plan wants ('who is actually watching for the seals?') is never raised before the 'But' at 5.59 s, so a thumb has no reason to wait for the answer. The viewers who stayed got their answer at 9.56 s. After that they sat through a six second grey diagram of rounded boxes and two agency names ('NMFS' unexpanded), then a run of distance rules joined by labels rather than causes. The payoff rings arrive at 27.3 s, hold about two seconds, and loop into a frame 0 that looks nothing like them.",
+ "notes": [
+  {
+   "id": "s1",
+   "rubric": "hook_test",
+   "where": "0.0s to 3.0s, shots s1a and s1b",
+   "evidence": "Words under the frames by 3.0 s (index): 'Seal survey drones can fly sixty to one hundred twenty meters'. Plan hook_question: 'If drones now fly the seal survey over Hilcorp's ice roads, who is actually watching for the seals?' No word or picture raises that question before 'But' at 5.59 s (voice_timing). f0045.png and f0090.png show only a drone in a shaded sky band with a ruler: no seal, no road, no person. f0000.png: the drone is about 290 px wide in the top third, the seal is about 150 px at the horizon on the right, and there is no number and no face, all on a pale low-contrast palette.",
+   "note": "Q2 (why would an Alaskan care) and Q3 (what am I waiting to learn) both fail. The line is a permission stated flatly, with nothing at risk and nothing unresolved, so the hook closes instead of opening. Q4 passes only narrowly: frame 0 has motion and one object but nothing that stops a thumb with the sound off."
+  },
+  {
+   "id": "s2",
+   "rubric": "H3",
+   "where": "1.5s to 3.0s, shot s1b",
+   "evidence": "f0090.png (3.0 s): '60 M' label at about x 666 to 840, y 990 to 1060. The ruler runs about y 440 to y 1140 with ticks near y 560 and y 1020. There is no ice, ground or surface in frame, as the plan intends ('The ruler has no zero tick and no surface label'). The seal leaves the picture at the 1.5 s cut (f0045.png) and does not return until about 4.0 s (f0120.png).",
+   "note": "With the sound off at 3.0 s, a cold viewer sees a drone and '60 M' measured from nothing. The who-loses half of the stake (the seal) is out of frame for the back half of the hook window, and no consequence is in words or picture by 3.0 s. The number reads as a spec, not a stake. This is a hard fail."
+  },
+  {
+   "id": "s3",
+   "rubric": "H8",
+   "where": "1.5s, cut s1a to s1b",
+   "evidence": "f0045.png (1.5 s): the caption box 'can fly sixty' (about x 230 to 790, y 1130 to 1232) sits over the drone's body. Only the landing skids, the gimbal and one rotor shadow show below it. The motion check puts the first composition at exactly 1.5 s.",
+   "note": "The first visual change comes right at the 1.5 s limit, and when it lands its subject is hidden behind the caption. The change reads as the sky swapping, not the drone climbing into a band."
+  },
+  {
+   "id": "s4",
+   "rubric": "S2",
+   "where": "15.0s to 28.0s, links B4 to B5 and B5 to B6_B7",
+   "evidence": "B4 to B5 is labelled THEREFORE: 'NMFS kept them weekly. It also turned down sniffing dogs.' then 'When the observer spots a seal, work stays 50 meters away.' B5 to B6_B7 is labelled BUT: 'work stays 50 meters away' then 'A road rerouted around a suspected lair must stay one hundred fifty meters clear.' Line 5 has no turn word and contradicts nothing in line 4. Earlier, the B3 'But' at 5.59 s rebuts a belief the film never set up: no line says the drone works alone.",
+   "note": "The labels say BUT and THEREFORE, but the content runs AND THEN twice in a row. A 50 m buffer does not follow from survey frequency or from rejecting dogs, and the 150 m line adds a second rule without turning the first. The back half plays as a list of distances, not a chain of causes."
+  },
+  {
+   "id": "s5",
+   "rubric": "H5",
+   "where": "9.56s to 29.3s",
+   "evidence": "Plan: 'hook_answered_at_s': 9.56. Runtime is 29.3 s (animatic.json). The plan's own B4 summary says 'so each weekly look has to count', but no voiced line says it. Line 3 reads 'The Marine Mammal Commission called for those surveys every three days. NMFS kept them weekly. It also turned down sniffing dogs.'",
+   "note": "The only open question closes a third of the way in, and no new question replaces it for the remaining 19.7 s. The cost of weekly looks and of the rejected dogs is never put into words, so nothing tells the viewer what is at risk. This is also an S3 gap: no line names who gains or loses."
+  },
+  {
+   "id": "s6",
+   "rubric": "S6",
+   "where": "10.63s to 16.28s, line l3",
+   "evidence": "Voice words: 'Marine' 10.858 s, 'Commission' 11.769 s, 'NMFS' 15.139 s, spoken as an acronym and never expanded anywhere in the film. Line l3 runs 7.88 s, the longest line in the film, at its midpoint.",
+   "note": "Two agency names, one an unexplained acronym, land in the stretch where retention decays second. To a phone viewer the middle of the film is procedure and initials."
+  },
+  {
+   "id": "s7",
+   "rubric": "P7",
+   "where": "15.0s to 16.2s, shot s3c",
+   "evidence": "f0465.png (15.5 s) and f0480.png (16.0 s): the label 'KEPT WEEKLY' and the caption 'weekly.' are on screen. The outlined passes on days four and seven (about x 470 to 610 and x 890 to 1030) are still drawn at the same strength as in f0420.png. Plan for s3c: 'The pale sweeps on days four and seven thin away to nothing', peak 15.82 s.",
+   "note": "With the sound off, the picture shows three survey passes in the week while the label says weekly. The change the shot exists to show never happens on screen, so a muted viewer reads the opposite of the line. This is a hard fail."
+  },
+  {
+   "id": "s8",
+   "rubric": "R9",
+   "where": "10.0s to 16.0s, shots s3a, s3b, s3c",
+   "evidence": "animatic.json motion_info composition_seconds: [1.5, 2.5, 1.5, 2.5, 2.0, 6.0, 3.0, 1.5, 9.0]. The sixth entry, 6.0 s, is the week strip. f0360.png, f0420.png and f0465.png show the same grey road strip with rounded boxes and no person or animal. The plan's s3c 'The whole week again' goes back to s3a's framing.",
+   "note": "The planned cut in and cut out measure as one composition. The third shot repeats the first, so the beat at the film's midpoint (about 14.6 s) has no structural change to re-engage a viewer, only boxes changing tint."
+  },
+  {
+   "id": "s9",
+   "rubric": "P4",
+   "where": "about 4.5s to 5.7s, shot s1c",
+   "evidence": "f0150.png (5.0 s): an inset outline of all of Alaska (about x 600 to 1040, y 310 to 565) with no pin, no label and no highlight. The plan's props for s1c list 'pickup' and 'label-beaufort' (text_on_screen 'BEAUFORT SEA'). No inset map is planned, and the BEAUFORT SEA text is absent from the frame.",
+   "note": "An element that carries no named words sits in the 4 to 8 s re-engagement window and pulls the eye to a corner. The one planned label that would place the road on the sea is missing."
+  },
+  {
+   "id": "s10",
+   "rubric": "R3",
+   "where": "27.275s to 29.267s, shot s5b",
+   "evidence": "The 150 M label is planned at 27.275 s and is on screen in f0825.png (27.5 s). The last frame is f0878.png at 29.267 s, so the full payoff frame holds about 2.0 s. The voice ends at 28.0 s and the caption is still up at 28.0 s (f0840 words 'meters clear.'). In f0878.png the 150 m ring surrounds a white oval with a gold square of roughly 12 px, nothing marks it as a lair, and the dotted old road line runs through both rings.",
+   "note": "The payoff hold is short next to the playbook's reference hold, and most of it plays under the end of the line and the caption. The thing the big ring protects doesn't read as anything, so the hold has little to show."
+  },
+  {
+   "id": "s11",
+   "rubric": "L2",
+   "where": "29.267s to 0.0s, loop f0878 to f0000",
+   "evidence": "f0878.png: a flat top-down diagram with two gold rings, a bent road, no drone, no sky and no horizon. The seal is about 80 px, at centre right inside the small ring. f0000.png: a low perspective down a straight road toward a sunlit horizon, with the drone large in the top third and the seal about 150 px at the right horizon. The plan's loop note: 'the same white road and the same seal by its breathing hole seen straight down'.",
+   "note": "The loop exists in the plan's words but not on the glass. Angle, scale, palette and the main subject all change at the seam, so the replay reads as a restart, not a continuation."
+  }
+ ]
+}

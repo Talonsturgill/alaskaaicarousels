@@ -1,0 +1,30 @@
+{
+ "agent": "fact-checker",
+ "premortem": "a viewer wrote in to say the number was wrong, because the film said the drones fly sixty to one hundred twenty meters over the ice roads, and the rule gives an altitude band with no reference surface, while the locator pin put Hilcorp's roads at the Canada border.",
+ "notes": [
+  {
+   "id": "f1",
+   "rubric": "FACT",
+   "claim_id": "C05",
+   "where": "line 1, 3.5s to 5.29s ('meters over Hilcorp's ice roads'); caption chunk s1c 'over Hilcorp's ice roads.' (f0105 to f0165)",
+   "evidence": "source says 'UAS must be flown at altitudes between 60 and 120 m' and names no surface (claims.json C05 note: 'the page says altitudes only, never above the ice'). '120 meters over Hilcorp's ice roads' measures the height from the road surface, which is the same reference the brief bars as 'above the ice'.",
+   "note": "Drop the surface reference. Say the band as altitude, for example 'Seal survey drones can fly sixty to one hundred twenty meters up along Hilcorp's ice roads', and match the caption chunk. The s1b ruler (no zero tick, no surface label, f0075) is correct and can stay."
+  },
+  {
+   "id": "f2",
+   "rubric": "FACT",
+   "claim_id": "C02",
+   "where": "s1c, 5.0s to 5.7s, locator inset pin with BEAUFORT SEA label (f0165)",
+   "evidence": "the pin sits on the Alaska and Canada boundary at the north coast. ak-gazetteer.json gives Beaufort Sea as an area, primary point lat 70.137, lon -142.681, extent -156.48 to -142.68; the pin is drawn at the east edge of that extent. The voice and caption at that moment say 'Hilcorp's ice roads', and C02 places the roads at West Dock, Northstar, Spy Island Drillsite, Oliktok Production Pad and Oooguruk Drillsite. No claim places them at the border.",
+   "note": "A point marker reads as the location of the roads. Remove the pin and set BEAUFORT SEA as an area label inside the gazetteer extent off the north coast, or pin only a place the claims and the gazetteer both support. Run scripts/geo_check.py on the result."
+  },
+  {
+   "id": "f3",
+   "rubric": "FACT",
+   "claim_id": "C03",
+   "where": "s3a to s3c, 10.2s to 16.2s, the solid weekly survey pass drawn with a drone icon (f0360, f0450, f0465)",
+   "evidence": "source says the observer will 'conduct either a ground-based survey (by vehicle) or with the assistance of Unmanned Aerial Systems (UAS)' (C03), and 'Surveys must be conducted once per week' (C04). Drawing the one kept weekly pass as a drone shows the weekly survey as a drone survey, so drones read as the method, not an option.",
+   "note": "Draw the weekly pass as a neutral survey sweep with no drone icon, or show it as vehicle or drone. Nothing on screen may imply the drone is required."
+  }
+ ]
+}

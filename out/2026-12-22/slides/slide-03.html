@@ -16,8 +16,8 @@ h2{left:80px;top:652px;width:840px;font-family:"Fraunces",serif;font-weight:560;
 <canvas id="art" width="2160" height="2700"></canvas>
 <h2 class="t" id="hl">One flies it.<br>One watches the feed.</h2>
 <p class="t body" id="bd">A trained operator must fly the drone while a dedicated observer watches the aerial imagery for seals. Once a week, in daylight, or in low light with night vision.</p>
-<div class="t tag" id="top" style="left:186px;top:306px">OPERATOR</div>
-<div class="t tag" id="tob" style="left:446px;top:284px">OBSERVER</div>
+<div class="t tag" id="top" style="left:126px;top:315px">OPERATOR</div>
+<div class="t tag" id="tob" style="left:340px;top:300px">OBSERVER</div>
 <div class="t counter" data-decorative>03 / 09</div>
 <div class="t site" data-decorative>alaskaaihq.com</div>
 <div class="t honest" data-decorative>DRONE VIEW, ILLUSTRATION</div>
@@ -39,19 +39,27 @@ window.renderReady = (async function () {
   var route = AKICE.path([[-80, 333], [1160, 147]], { per: 30 });
   var D = route.lattice(W, H, 220);
   var ang = Math.atan2(147 - 333, 1240);
+  var CA = Math.cos(ang), SA = Math.sin(ang);
   var cy = function (x) { return 333 + (x + 80) * (147 - 333) / 1240; };
-  var quiet = AKICE.quiet([[50, 620, 900, 430], [60, 1216, 420, 100]], 150, 0.05);
-  var sast = AKICE.sastrugi({ wind: 64, amp: 3.4, len: 460, wid: 64, off: 0.3, swell: 9 });
-  var SEAL = [912, 520], HOLE = [870, 548];
+  var quiet = AKICE.quiet([[70, 660, 800, 360], [70, 1232, 380, 70]], 120, 0.05);
+  var sast = AKICE.sastrugi({ wind: 64, amp: 2.5, len: 300, wid: 42, off: 0.3, swell: 3.2 });
+  var SEAL = [918, 512], HOLE = [866, 552];
   var G = AKICE.grid(W, H, function (x, y) {
     var d = D.data[y * (W + 1) + x];
     var bold = 0.75 + 0.9 * AKICE.ss(1040, 1350, y);
     var h = sast(x, y) * quiet(x, y) * bold * AKICE.ss(HALF + 10, HALF + 90, d);
-    h += AKICE.roadProfile(d, HALF, { cut: 2.2, berm: 8, bermW: 34 });
-    if (d < HALF - 6) h += (0.5 * Math.cos((d - 34) * 0.11) + 0.22 * AK.simplex2(x / 26, y / 5)) * AKICE.ss(HALF - 6, HALF - 30, d);
+    var ua = x * CA + y * SA;                           // metres along the road, for marks that run with it
+    var bn = 0.8 + 0.32 * AK.simplex2(ua / 330, 3.3 + (y > cy(x) ? 4 : 0));
+    h += AKICE.roadProfile(d, HALF, { cut: 2.0, berm: 7 * bn, bermW: 50 });
+    /* scraped ice: two tyre lanes pressed along the axis, and grader lay that runs with the road */
+    if (d < HALF - 6) {
+      var side = (y > cy(x) ? 1 : -1) * d, lane = Math.exp(-Math.pow((Math.abs(side) - 46) / 13, 2));
+      h += (-0.55 * lane * (0.7 + 0.3 * AK.simplex2(ua / 220, side / 40)) + 0.16 * AK.simplex2(ua / 260, side / 7)) * AKICE.ss(HALF - 6, HALF - 30, d);
+    }
     /* a pressure crack with a shadowed wall, running off the bottom right */
-    var cd = (y - 1180) - 0.22 * (x - 560) - 26 * AK.simplex2(x / 190, 2.2);
-    if (x > 500) h += 7 * AKICE.ss(-4, 4, cd) * AKICE.ss(500, 640, x) - 2.5 * Math.exp(-cd * cd / 60) * AKICE.ss(500, 640, x);
+    var cd = (y - 1180) - 0.22 * (x - 560) - 20 * AK.simplex2(x / 150, 2.2) - 7 * AK.simplex2(x / 34, 5.5);
+    if (x > 520) { var cf = AKICE.ss(520, 760, x), cw = 1.8 + 2.2 * AKICE.ss(600, 1080, x);
+      h += cf * (-5 * Math.exp(-cd * cd / (cw * cw)) + 0.7 * Math.exp(-Math.pow((cd + cw * 2.2) / (cw * 1.4), 2)) + 0.5 * Math.exp(-Math.pow((cd - cw * 2.2) / (cw * 1.4), 2))); }
     h += AKICE.holeHeight(x, y, HOLE[0], HOLE[1], 15);
     return h;
   });
@@ -61,7 +69,7 @@ window.renderReady = (async function () {
 
   var REACH = AKICE.reach(1.8 * PXM);                   // a standing person's shadow, 6.3 times their height
   /* the pickup, 5.8 m by 2 m, parked on the road */
-  var PK = [800, 196];
+  var PK = [660, 217];
   cx.save(); cx.translate(PK[0], PK[1]); cx.rotate(ang);
   cx.restore();
   AKICE.longShadow(cx, PK[0] + 10, PK[1] - 8, 104, AKICE.reach(1.85 * PXM) * 0.92, { alpha: 0.8, blur: 2.2, spread: 1.0 });
@@ -77,7 +85,7 @@ window.renderReady = (async function () {
   cx.restore();
 
   /* two people, seen from straight above; the long shadows are how the drone reads them */
-  var FIG = [{ at: [250, 268], role: "operator" }, { at: [506, 246], role: "observer" }];
+  var FIG = [{ at: [190, 277], role: "operator" }, { at: [400, 262], role: "observer" }];
   FIG.forEach(function (f, n) {
     var x = f.at[0], y = f.at[1];
     AKICE.longShadow(cx, x + 3, y - 3, 17, REACH, { alpha: 0.86, blur: 1.4, spread: 1.7 });
@@ -94,7 +102,7 @@ window.renderReady = (async function () {
 
   /* the seal by its breathing hole, off the road */
   AKICE.holeWater(cx, HOLE[0], HOLE[1], 13);
-  AKICE.sealTop(cx, SEAL[0], SEAL[1], 1.5 * PXM + 6, -0.55, { seed: 1427 });
+  AKICE.sealTop(cx, SEAL[0], SEAL[1], 58, -0.55, { seed: 1427 });
 
   /* the marker stake at the road's far edge */
   var SX = 150, SY = cy(150) - HALF - 22;
@@ -109,10 +117,10 @@ window.renderReady = (async function () {
     { what: "the road's width, 12 m, in px", expect: 240, actual: HALF * 2, tol: 0.5, unit: "px" }
   ];
   window.__akMotifs = [
-    { what: "the operator and a long shadow", rect: [232, 150, 190, 136] },
-    { what: "the observer and a long shadow", rect: [488, 128, 190, 136] },
-    { what: "the crew pickup on the road", rect: [738, 160, 124, 72] },
-    { what: "the seal beside its breathing hole", rect: [852, 492, 90, 74] },
+    { what: "the operator and a long shadow", rect: [172, 159, 190, 136] },
+    { what: "the observer and a long shadow", rect: [382, 144, 190, 136] },
+    { what: "the crew pickup on the road", rect: [598, 181, 124, 72] },
+    { what: "the seal beside its breathing hole", rect: [846, 478, 104, 92] },
     { what: "the marker stake at the road's edge", rect: [SX - 9, SY - 9, 18, 18] }
   ];
   return true;

@@ -1,0 +1,206 @@
+[
+  {
+    "slide": 3,
+    "verdict": "revise",
+    "encoding_reads": "no. The two people and their long shadows read at 432 px with no labels needed. The seal does not: it is about 45 x 20 design px, around 18 px in the thumb, beside a hole that is bigger and darker than it is, so a stranger sees a dark hole and a speck. Cause is scale. Also the road's ripple texture reads as open water at thumb, so 'people on a road' becomes 'people in a river'. Cause is texture and hue.",
+    "transcription": [
+      "03 / 09",
+      "OPERATOR",
+      "OBSERVER",
+      "One flies it.",
+      "One watches the feed.",
+      "A trained operator must fly the drone while a dedicated observer watches the aerial imagery for seals. Once a week, in daylight, or in low light with night vision.",
+      "DRONE VIEW, ILLUSTRATION",
+      "alaskaaihq.com"
+    ],
+    "transcription_diffs": [],
+    "frame_causes": {
+      "b": {
+        "ok": false,
+        "object": "the scraped ice road band crossing the top (x 0-1080, y 60-460), with its berms",
+        "where": "x 0-1080, y 0-470 (r1c1, r1c2)",
+        "why": "The CRAFT PLAN asks for a scraped road lit by the raking sun with relief shadows. The road surface is a uniform field of small horizontal wavelets that reads as rippled open water, not scraped or tyre-tracked ice, and the wavelets run horizontally across the frame while the road runs on a diagonal, so the marks cut across the form. Each berm is a flat white stripe over a flat, hard-edged #8FA9C4 band of constant width with no relief or variation along its 1080 px. The open snow, the other candidate for largest object, is tapered almost flat across y 560-1080 under the quiet field."
+      },
+      "c": {
+        "ok": true,
+        "where": "y 1050-1350 (r3c1, r3c2)",
+        "why": "4a is mostly delivered. Sastrugi bands cross x 0-540 at y 1080-1200 and the pressure crack runs from x 540 out the right edge at y 1150-1320, so the band has an event. It is still weak: the crack is one flat #8FA9C4 fill with no lit lip or shadowed wall, and its right half (x 800-1080) is a smooth soft-edged blob next to a jagged left half. Logged as polish below. A second eventless region sits outside the quiet field at x 920-1080, y 600-1050: soft grey bloom, nothing happening (polish)."
+      },
+      "d": {
+        "ok": false,
+        "where": "r2c1 x 200-540 y 450-560; r3c1 x 0-540 y 1080-1200; r3c2 x 540-900 y 1060-1250; r1c1 x 0-80 y 0-150",
+        "why": "At 100 percent every sastrugi shadow edge has sawtooth stair-stepping at the heightfield grid pitch (comb-like serrations along each ridge, plainest in r3c2 along the crack's left half and in r2c1 just under the road). The road texture is stripes where a surface was meant: horizontal ripple lay crossing a diagonal road. Crops are current and were all read."
+      }
+    },
+    "checklist_results": [
+      {"item": "exactly two human shadows, each tagged", "pass": true},
+      {"item": "both shadows read at 432 px", "pass": true},
+      {"item": "the seal is recognisable beside a hole", "pass": false},
+      {"item": "no sastrugi under any glyph", "pass": true},
+      {"item": "no detection boxes or screen furniture anywhere", "pass": true},
+      {"item": "gold only on the stake top", "pass": true},
+      {"item": "reconciled layout: road a shallow diagonal ~240 px wide, operator ~(250,268), observer ~(506,246), pickup ~(800,196), seal and hole ~(912,520), stake ~(150,180), tags under each person", "pass": true},
+      {"item": "no em/en dashes, straight quotes, counter 03 / 09, site fixture present", "pass": true},
+      {"item": "type floor 28 px, text mass at or below y 450", "pass": true}
+    ],
+    "issues": [
+      {
+        "severity": "major",
+        "where": "road surface, x 0-1080, y 90-460",
+        "problem": "The road texture is horizontal wavelets that read as rippled water, both at 100 percent and at 432 px. Ice-road ice is scraped and flooded smooth, with tyre tracks along its axis. Because the marks run horizontally across a diagonal road, they cross the form instead of following it. This is the largest object and it reads as the wrong material.",
+        "fix": "In the road pass of slide-03.html, drop the isotropic ripple noise. Fill the road with a near-flat #BCCDD4 to #C9D7DD sheen graded across its width (lighter toward the sun-facing berm). Add 4 to 6 faint tyre-track pairs (1.5 px, #A9BCC6, alpha 0.35) drawn parallel to the road's own axis vector, plus a few long scrape streaks along that axis. Any noise should be anisotropic and rotated to the road angle, about -15 degrees."
+      },
+      {
+        "severity": "major",
+        "where": "sastrugi and crack edges: r3c1, r3c2, r2c1 top",
+        "problem": "Stair-step sawtooth aliasing along every sastrugi shadow edge and along the left half of the pressure crack, visible in the native crops.",
+        "fix": "Sample AKICE.shade and AKICE.longShadow at device resolution (2x) with bilinear interpolation, not nearest-cell. Alternatively apply a 0.75 to 1 px blur to the shadow mask before compositing, so the edges stay soft but sharp and the grid comb disappears."
+      },
+      {
+        "severity": "major",
+        "where": "seal and hole, x 880-940, y 500-560",
+        "problem": "The seal is a ~45 px body with a forked tail that reads as a fish at 100 percent and as a speck at 432 px. The breathing hole is the more prominent mark. The checklist item 'seal recognisable beside a hole' fails, and so does the wordless claim's second region.",
+        "fix": "Scale the seal to about 110 x 46 design px (enlarged, already covered by the illustration tag). Draw a ringed-seal plan silhouette: rounded head, short fore flippers, paired hind flippers rather than a fish tail. Add a soft #5D7891 cast shadow about 6.3x its body height to the upper right. Keep the hole at about 34 px so the seal is the larger mark."
+      },
+      {
+        "severity": "major",
+        "where": "road berms, y 150-250 and y 400-460 along the full width",
+        "problem": "Each berm is a flat white line plus a flat, constant-width blue band with a ruler-straight edge. It looks like a vector stripe, with no lit face, no lee and no variation.",
+        "fix": "Build the berms from the AKICE heightfield: a raised ridge 30 to 40 px wide with seeded height noise along its length. Shade it lit face #FAFCFD on the sun side and lee #8FA9C4 to #5D7891 on the far side, and let the marched cast shadow width vary with height (plus or minus 25 percent) instead of a fixed band."
+      },
+      {
+        "severity": "polish",
+        "where": "pressure crack, x 540-1080, y 1150-1320",
+        "problem": "4a promised a crack with a shadowed wall. It renders as one flat blue fill, jagged on the left and a smooth soft blob on the right, so it reads as a puddle.",
+        "fix": "Draw the crack as a dark 4 to 8 px slot (#5D7891 to #3A4652) with a lit lip on the sun side (#FAFCFD, 2 px) and a blue lee shadow on the far side. Keep a single edge character along its whole run."
+      },
+      {
+        "severity": "polish",
+        "where": "counter 03 / 09 at x 900-1000, y 70-100",
+        "problem": "The counter sits on the road ice inside the pickup's shadow (#4A5E70 on about #A7BACB, roughly 3:1). It is decorative, but it is muddy.",
+        "fix": "Shift the road so its upper berm clears y 110 at x 880-1010, or add a 20 px smooth-snow taper mask under the counter rect."
+      },
+      {
+        "severity": "polish",
+        "where": "right edge, x 920-1080, y 600-1050",
+        "problem": "A soft grey bloom with no relief or event, outside the declared quiet field.",
+        "fix": "Restrict the taper mask to x 60-920 as the dossier says, so the sastrugi field continues at the right edge."
+      }
+    ],
+    "strengths": [
+      "The two long human shadows crossing the road at one sun angle carry the beat at thumb. Keep their length and direction.",
+      "Headline and body sit on clean smoothed snow with about 15:1 ink contrast and the text mass is in the lower half. Do not let new relief reach under the glyphs.",
+      "The stake's single gold top with a long thin shadow is the right restraint for the gold budget.",
+      "The top-down pickup with its cast shadow is clean and believable.",
+      "Copy, tags and fixtures match copy.json exactly."
+    ],
+    "score_0_10": 6.0
+  },
+  {
+    "slide": 4,
+    "verdict": "revise",
+    "encoding_reads": "no. The band strip and the drone inside it read at 432 px. The gold column reads as a pale doorway or a beam of light rising from the seal, not as 'empty space above a seal', until the tag NOT DIRECTLY OVER is read. Causes are hue and value (the gold fill brightens toward the seal, so it looks like emitted light) and position (the column stops at y 833, so it doesn't read as a keep-out all the way up).",
+    "transcription": [
+      "04 / 09",
+      "The band is",
+      "60 to 120 meters.",
+      "That is the altitude the rule sets for a survey flight. The ceiling is under 457 meters, per FAA protocol. A drone also can't be flown directly over a seal hauled out on the ice.",
+      "UNDER 457 M",
+      "NOT DIRECTLY OVER",
+      "120 M",
+      "60 M",
+      "DRAWN TO SCALE.",
+      "DRONE AND SEAL NOT TO SCALE",
+      "100 M",
+      "alaskaaihq.com"
+    ],
+    "transcription_diffs": [],
+    "frame_causes": {
+      "b": {
+        "ok": false,
+        "object": "the air field behind the section, a vertical gradient from pale blue at the top to warm cream at the ice line (x 0-1080, y 0-1140)",
+        "where": "x 0-1080, y 0-1140 (r1c1, r1c2, r2c1, r2c2)",
+        "why": "The CRAFT PLAN models the largest object as air graded from horizon haze to zenith blue, with the ice sheet lit on top and translucent green below. What rendered is a plain two-stop gradient with no far pressure ridge (the depth plan's 12 percent silhouette is missing), no haze layering and no aerial perspective. The ice sheet that was meant to finish it is absent: the ice line is a 3 px pale wavy edge straight onto water. A gradient blob is a no."
+      },
+      "c": {
+        "ok": false,
+        "where": "y 1140-1350 (r3c1, r3c2), and y 560-770 x 0-1000 (r2c1, r2c2)",
+        "why": "4a promised the ice sheet in section: lit snow cap, translucent blue-green ice with bubble strings, a brine-dark underside, water below, and a seal casting a long shadow. None of the ice section rendered. The lower band is water only, a navy gradient with soft god-ray streaks, carrying the honesty tag and the scale bar. The seal's cast shadow is a faint grey sliver about 60 px long, and the pickup is a ~10 px speck at (845, 1140) that no one will find. Separately, y 560-770 across x 0-1000 is an eventless flat gradient about 210 px tall between the body and NOT DIRECTLY OVER, outside any declared quiet field."
+      },
+      "d": {
+        "ok": true,
+        "where": "r2c1 and r2c2, x 0-1080, y 560-760",
+        "why": "All six current crops were read. There is no stair-stepping, upscale blur or seam, and the dither pass keeps the sky gradient band-free. The grain in the air shows faint horizontal smeared rows (r2c1 y about 590-720) that border on striping. It reads as grain, not a defect, so it is logged as polish."
+      }
+    },
+    "checklist_results": [
+      {"item": "60, 120 and 457 ticks sit at 120, 240 and 914 px above the ice line (ice ~1141, 120 M ~900, 60 M ~1020, ceiling ~226)", "pass": true},
+      {"item": "the drone is inside the band and outside the gold column (drone ~(561,953), column x 142-242)", "pass": true},
+      {"item": "the honesty tag is present", "pass": true},
+      {"item": "the seal reads as a seal at 432 px", "pass": false},
+      {"item": "ice and water in the lower third are modelled, not flat fills", "pass": false},
+      {"item": "gold only on the column", "pass": true},
+      {"item": "100 M bar is 200 px, right-aligned to x 1000, bar y ~1243", "pass": true},
+      {"item": "text mass centred at y 450 or lower (deck legibility attack, brief: middle or lower two thirds)", "pass": false},
+      {"item": "no em/en dashes, U+0027 apostrophe in Space Grotesk (drawn slanted, not curly), counter 04 / 09", "pass": true}
+    ],
+    "issues": [
+      {
+        "severity": "major",
+        "where": "ice line and lower band, x 0-1080, y 1130-1350",
+        "problem": "The ice sheet in section is missing. The air meets the water at a 3 px pale line, so the seal appears to lie on open water. 4a and the CRAFT PLAN both make the lit snow cap and translucent ice the most modelled part of the frame.",
+        "fix": "In the section pass of slide-04.html, insert the ice sheet between y 1140 and about 1176 (36 px, exaggerated and covered by the honesty tag). Layers: snow cap 6 px #FAFCFD with a lit top edge, then ice graded #CFE3E0 to #7FA9A8 (translucent blue-green), then seeded vertical bubble strings (AK.rng, 1 to 2 px dots, alpha 0.5), then a 4 px brine-dark underside #2E4A5A. Start the water grade (#1F3A52 to near black) at y 1176, and move the honesty tag and fixtures down so they stay on water."
+      },
+      {
+        "severity": "major",
+        "where": "headline and body, y 155-540",
+        "problem": "The text mass is centred near y 350, in the top third. The deck's legibility attack and the brief require it centred at y 450 or lower, in the middle or lower two thirds. It also leaves the empty slab at y 560-770.",
+        "fix": "Move the headline block down about 190 px (headline top to about y 345, body to about y 530-735). NOT DIRECTLY OVER at y 785 would then collide with the body, so move that tag beside the column top (x 260, baseline about 850) or set the column top at about 800 with the tag at x 260 to the right of it."
+      },
+      {
+        "severity": "major",
+        "where": "gold column, x 142-242, y 833-1111",
+        "problem": "The gold fill runs from clear at the top to brightest at the seal, which reads as a light beam rising from the animal (the dossier's own risk flag 13). It also stops at about 153 m, which reads as 'no flying over the seal below 153 m' rather than 'not directly over'.",
+        "fix": "Make the fill a flat uniform gold at 18 to 22 percent with no vertical ramp. Extend the column to the ceiling at y 226, as dossier field 4 and the 11a box [y 226 to 1128] specify, or end it with a gold dashed cap rather than an open top. Keep the 1.5 px edges, add the ink keyline at the foot where it meets the snow cap, and put a small ink tick on each bar so it reads as a boundary, not a light source."
+      },
+      {
+        "severity": "major",
+        "where": "seal at x 150-233, y 1120-1141; pickup at (845, 1140)",
+        "problem": "The seal is a grey slug with spots and a hook tail, with no fore flipper, a plain blob at thumb. Its cast shadow is a barely visible 60 px grey sliver. The pickup is about 10 px wide and unreadable, though the reconciliation says it throws a long shadow.",
+        "fix": "Redraw the seal side-on at about 110 x 36 px: head lifted, fore flipper, hind flippers together, pale rings #A8A49C, rim light on the sun side, contact shadow plus a cast shadow on the snow cap about 6.3x its height, in #5D7891 at 70 percent. Either scale the pickup to about 40 px with its cast shadow, or remove it and its reconciliation line. A 10 px speck is noise."
+      },
+      {
+        "severity": "major",
+        "where": "air field, x 0-1080, y 0-1140",
+        "problem": "The air is a flat two-stop gradient. The planned far pressure-ridge silhouette at 12 percent and any haze layering are missing, so the largest region of the frame carries no modelling.",
+        "fix": "Add a seeded far pressure-ridge silhouette along the ice line (height 10 to 24 px, #8FA9C4 at 12 to 18 percent, x 0-1080 behind the snow cap). Add a thin warm haze band (#F4F1E8 to transparent, 60 px) just above it, and grade the top to #D5E2EF per the depth plan."
+      },
+      {
+        "severity": "polish",
+        "where": "headline line 1, 'The band is'",
+        "problem": "qa.py flags the hanging 'is'. This is the dossier's authored break ('The band is' / '60 to 120 meters.'), and it reads well with the number on its own line. Note only, don't change it.",
+        "fix": "No change."
+      },
+      {
+        "severity": "polish",
+        "where": "body block width",
+        "problem": "The body runs to x about 686, past the dossier's 520 max width, and gets close to the ruler zone at x 750.",
+        "fix": "Cap the body max-width at 560 px (it will run 6 lines at 32 px, inside the 7-line limit)."
+      },
+      {
+        "severity": "polish",
+        "where": "air grain, r2c1 y 590-720",
+        "problem": "The grain shows faint horizontal smear rows.",
+        "fix": "Use isotropic grain (no horizontal stretch) at the same amplitude."
+      }
+    ],
+    "strengths": [
+      "Heights are honest at 2 px per m: ticks at 120, 240 and 914 px, a 200 px 100 M bar, and the dashed ceiling at y 226. Keep the geometry exactly.",
+      "The drone sits clearly inside the band with a dotted sight line to the seal and a dotted level line to the ruler, an elegant cutaway grammar.",
+      "The band strip, edged in ink across the full width, reads at 432 px.",
+      "Type is clean and on a quiet field, about 13:1 or better. Honesty tag and scale bar are legible on the water.",
+      "Gold appears only on the column."
+    ],
+    "score_0_10": 5.0
+  }
+]

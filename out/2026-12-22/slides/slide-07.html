@@ -41,16 +41,20 @@ window.renderReady = (async function () {
   for (d = 1; d <= DAYS; d += 3) ASKED.push(d);
   /* the dog's line of prints, which stops */
   var rnd = AK.rng(20261229), PRINTS = [];
-  for (var i = 0; i < 26; i++) {
-    var u = i / 25, px = 96 + u * 410, py = 1146 - 44 * Math.sin(u * 2.6) + 10 * Math.sin(u * 9);
-    PRINTS.push([px + (i % 2 ? 5 : -5) * 0.6, py + (i % 2 ? 7 : -7), u]);
+  var NP = 13;
+  for (var i = 0; i < NP; i++) {
+    var u = i / (NP - 1), px = 250 + u * 205 + 34 * Math.sin(u * 3.0), py = 1322 - u * 306;
+    var hx = 205 + 102 * Math.cos(u * 3.0), hy = -306, hl = Math.hypot(hx, hy); hx /= hl; hy /= hl;   // heading, toward the strip
+    var sd = (i % 2 ? 1 : -1) * 9;
+    PRINTS.push([px - hy * sd, py + hx * sd, u, Math.atan2(hy, hx)]);
   }
-  var quiet = AKICE.quiet([[60, 130, 940, 470], [90, 628, 420, 50], [90, 896, 470, 50], [538, 1106, 500, 50], [60, 1262, 260, 50], [80, 700, 920, 200]], 110, 0.05);
-  var sast = AKICE.sastrugi({ wind: 64, amp: 1.5, len: 210, wid: 30, off: 0.7, swell: 5 });
+  var quiet = AKICE.quiet([[70, 150, 900, 420], [94, 634, 400, 36], [94, 902, 450, 36], [542, 1112, 480, 36], [70, 1266, 230, 36]], 80, 0.05);
+  var sast = AKICE.sastrugi({ wind: 64, amp: 1.5, len: 210, wid: 30, off: 0.7, swell: 2.4 });
   var G = AKICE.grid(W, H, function (x, y) {
-    var h = sast(x, y) * quiet(x, y) * (0.8 + 0.8 * AKICE.ss(980, 1350, y));
-    for (var k = 0; k < ASKED.length; k++) { var dx = x - dayX(ASKED[k]), dy = y - YB; if (dx * dx + dy * dy < 900) h += AKICE.holeHeight(x, y, dayX(ASKED[k]), YB, 9); }
-    for (k = 0; k < PRINTS.length; k++) { var qx = x - PRINTS[k][0], qy = y - PRINTS[k][1], q = qx * qx + qy * qy; if (q < 200) h -= 1.5 * Math.exp(-q / 22); }
+    var strip = 1 - 0.55 * AKICE.ss(60, 0, Math.abs(y - 800) - 90);          // the strip keeps relief, calmer, so the marks lead
+    var h = sast(x, y) * quiet(x, y) * strip * (0.8 + 0.8 * AKICE.ss(980, 1350, y));
+    for (var k = 0; k < ASKED.length; k++) { var dx = x - dayX(ASKED[k]), dy = y - YB; if (dx * dx + dy * dy < 1600) { var dd = Math.sqrt(dx * dx + dy * dy); h += 0.9 * Math.exp(-Math.pow((dd - 13.5) / 3.6, 2)) - 4.2 * (1 - AKICE.ss(6.5, 11.5, dd)); } }
+    for (k = 0; k < PRINTS.length; k++) { var qx = x - PRINTS[k][0], qy = y - PRINTS[k][1], q = qx * qx + qy * qy; if (q < 700) h -= 1.7 * Math.exp(-q / 70); }
     return h;
   });
   AKICE.shade(cx, G, { maxCast: 40, seed: 20261229 });
@@ -64,9 +68,9 @@ window.renderReady = (async function () {
   /* asked: eight empty holes where a survey would have stood */
   ASKED.forEach(function (d) {
     var x = dayX(d);
-    cx.fillStyle = "#5D7891"; cx.beginPath(); cx.ellipse(x, YB, 8.5, 7, 0, 0, 6.2832); cx.fill();
-    cx.fillStyle = "#3D566E"; cx.beginPath(); cx.ellipse(x - 1.6, YB + 1.4, 6, 4.6, 0, 0, 6.2832); cx.fill();
-    cx.strokeStyle = "rgba(21,33,45,0.8)"; cx.lineWidth = 1.2; cx.beginPath(); cx.ellipse(x, YB, 8.5, 7, 0, 0, 6.2832); cx.stroke();
+    var hg = cx.createRadialGradient(x - 2.5, YB + 2, 1, x, YB, 11);            // the socket's floor, darkest under the sunward wall
+    hg.addColorStop(0, "rgba(61,86,110,0.78)"); hg.addColorStop(0.7, "rgba(93,120,145,0.5)"); hg.addColorStop(1, "rgba(93,120,145,0)");
+    cx.fillStyle = hg; cx.beginPath(); cx.arc(x, YB, 11, 0, 6.2832); cx.fill();
   });
   /* kept: four stakes, one a week */
   WEEKLY.forEach(function (d) { AKICE.stakeTop(cx, dayX(d), YA, 2.4, { len: 124 }); });
@@ -74,8 +78,10 @@ window.renderReady = (async function () {
   PRINTS.forEach(function (p) {
     var a = 0.62 * (1 - 0.5 * AKICE.ss(0.8, 1, p[2]));
     cx.fillStyle = "rgba(93,120,145," + a + ")";
-    cx.beginPath(); cx.ellipse(p[0], p[1], 4.2, 3.4, 0, 0, 6.2832); cx.fill();
-    [[-4, -5], [0, -7], [4, -5]].forEach(function (t) { cx.beginPath(); cx.arc(p[0] + t[0] + 3, p[1] + t[1] + 1, 1.5, 0, 6.2832); cx.fill(); });
+    cx.save(); cx.translate(p[0], p[1]); cx.rotate(p[3]);                        // x runs along the heading
+    cx.beginPath(); cx.ellipse(-2, 0, 6.4, 7.2, 0, 0, 6.2832); cx.fill();
+    [[6.5, -7.6, 2.5], [10.6, -2.8, 2.7], [10.6, 2.8, 2.7], [6.5, 7.6, 2.5]].forEach(function (t) { cx.beginPath(); cx.ellipse(t[0], t[1], t[2] * 1.25, t[2], 0, 0, 6.2832); cx.fill(); });
+    cx.restore();
   });
 
   AKICE.grade(cx, { seed: 20261229 });
@@ -89,7 +95,7 @@ window.renderReady = (async function () {
   window.__akMotifs = [
     { what: "four gold-topped stakes, one a week", rect: [X0 - 12, YA - 14, (DAYS - 1) * STEP + 24, 44] },
     { what: "eight empty holes, every third day", rect: [X0 - 12, YB - 12, (DAYS - 1) * STEP + 24, 42] },
-    { what: "a dog's line of prints that stops", rect: [86, 1090, 440, 80] }
+    { what: "a dog's line of prints that stops", rect: [236, 1000, 290, 336] }
   ];
   return true;
 })();

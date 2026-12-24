@@ -1,0 +1,115 @@
+{
+  "path": "out/2026-12-22/room/film/animatic.mp4",
+  "seconds": 29.3,
+  "width": 1080,
+  "height": 1920,
+  "film": "out/2026-12-22/room/film/silent.mp4",
+  "slides": 0,
+  "starts": [
+    0.15,
+    5.59,
+    10.63,
+    18.81,
+    22.68
+  ],
+  "audio": true,
+  "music": "Bathed in the Light",
+  "track_id": "bathed_in_the_light",
+  "music_log": "kept",
+  "credit": "Music \"Bathed in the Light\" by Kevin MacLeod (incompetech.com) / Licensed under CC BY 4.0, creativecommons.org/licenses/by/4.0 / Trimmed and mixed for this video",
+  "credit_drawn": true,
+  "credit_from_s": 27.85,
+  "credit_drawn_text": "Music \"Bathed in the Light\" by Kevin MacLeod / incompetech.com, CC BY 4.0, trimmed",
+  "voice": "Sulafat via gemini-3.1-flash-tts-preview",
+  "narration_source": "out/2026-12-22/room/narration.json",
+  "narration": [
+    "Seal survey drones can fly sixty to one hundred twenty meters over Hilcorp's ice roads.",
+    "But a trained operator flies each one, and a dedicated observer watches the feed.",
+    "The Marine Mammal Commission called for those surveys every three days. NMFS kept them weekly. It also turned down sniffing dogs.",
+    "When the observer spots a seal, work stays 50 meters away.",
+    "A road rerouted around a suspected lair must stay one hundred fifty meters clear."
+  ],
+  "heard": [
+    "Seal survey drones can fly 60 to 120 meters over Hillcorp's ice roads.",
+    "But a trained operator flies each one, and a dedicated observer watches the feed.",
+    "The Marine Mammal Commission called for those surveys every three days. NMFS kept them weekly. It also turned down sniffing dogs.",
+    "When the observer spots a seal, work stays 50 meters away.",
+    "A road rerouted around a suspected layer must stay 150 meters clear."
+  ],
+  "voice_seconds": 26.65,
+  "voice_lufs": -15.8,
+  "music_under_voice_lufs": -38.8,
+  "music_in_pauses_lufs": -43.4,
+  "voice_over_music_db": 23.0,
+  "bed_offset_seconds": 5.81,
+  "real_ending": false,
+  "drop_at_s": null,
+  "duck_db": -4.6,
+  "pause_under_voice_db": 27.6,
+  "voiced": [
+    [
+      0.18,
+      5.24
+    ],
+    [
+      5.6,
+      10.26
+    ],
+    [
+      10.66,
+      16.2
+    ],
+    [
+      16.62,
+      18.46
+    ],
+    [
+      18.82,
+      22.32
+    ],
+    [
+      22.7,
+      27.94
+    ]
+  ],
+  "effects": 4,
+  "sound_check": "pass",
+  "motion_check": "pass",
+  "contact_sheet": "out/2026-12-22/room/film/animatic.mp4.sheet.jpg",
+  "motion": {
+    "seconds_sampled": 29.5,
+    "samples": 59,
+    "mean_frame_change": 13.4,
+    "mean_change_after_pan_zoom": 13.13,
+    "cuts": 8,
+    "compositions": 9,
+    "composition_seconds": [
+      1.5,
+      2.5,
+      1.5,
+      2.5,
+      2.0,
+      6.0,
+      3.0,
+      1.5,
+      9.0
+    ],
+    "dominant_share": 0.305,
+    "live_motion_median": 0.0551,
+    "live_motion_mean": 0.0642,
+    "black_seconds": 0.0,
+    "opening_first_frame_black": false,
+    "opening_first_second_motion": 0.0754,
+    "opening_live_motion_median": 0.0678
+  },
+  "sound": {
+    "integrated_lufs": -16.0,
+    "true_peak_dbtp": -3.1,
+    "first_second_lufs": -15.0,
+    "longest_silence_seconds": 0.0,
+    "bed_jump_db": 4.8,
+    "voice_over_music_db": 22.3
+  },
+  "lufs": -16.0,
+  "sha256": "e72915e44dc4b4bfb4a5ec1f957345a582fc403464dc8dc410b3c80c5224a581"
+}

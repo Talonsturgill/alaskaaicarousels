@@ -1,0 +1,1063 @@
+{
+ "film_id": "deck-2026-12-22-no142",
+ "edition": "2026-12-22",
+ "lane": "deck",
+ "fps": 30,
+ "planned_utc": "2026-12-24T18:30:00Z",
+ "proposition": "A federal rule signed December 18th lets Hilcorp's Beaufort Sea ice road crews search for ringed seals with drones flown 60 to 120 meters up, while a dedicated observer watches the imagery and the distances that protect each seal are fixed in meters.",
+ "payoff_frame": "Overhead drone view of a white sea ice road bending away from a snow drift that hides a seal lair, the new route holding a 150 m gold ring around it, a 50 m gold ring around a hauled out seal. The observer's screen inset is cut (see s5b removed_and_why).",
+ "hook_question": "If drones help Hilcorp's ice road crews avoid seals, who is actually watching for the seals?",
+ "hook_answered_at_s": 10.756,
+ "stake": {
+  "words": "Seal survey drones",
+  "on_screen_s": 0.0,
+  "shot_id": "s1a"
+ },
+ "voice": {
+  "sha256": "92a2a5c1244a148e4cbbbc256cb55eeed4064030306dda79f3b98d7b05ace1b1",
+  "timing": "out/2026-12-22/room/voice_timing.json",
+  "lead_s": 0.15,
+  "gap_s": 0.3
+ },
+ "protagonist": {
+  "cast_id": "observer",
+  "named_in_line": "l2",
+  "objective": "Catch every seal near the road before the crew reaches it.",
+  "obstacle": "One look a week, a grey seal a few pixels on white ice, and lairs hidden under snow."
+ },
+ "cast": [
+  {
+   "cast_id": "drone",
+   "role": "the survey drone, a tool flown by a person, never the finder, and an option beside a vehicle survey",
+   "named_in_line": "l1",
+   "named_words": "Seal survey drones"
+  },
+  {
+   "cast_id": "seal",
+   "role": "the ringed seal the rule protects",
+   "named_in_line": "l1",
+   "named_words": "seals"
+  },
+  {
+   "cast_id": "operator",
+   "role": "the trained operator who flies the drone. Card: dark blue parka, fur ruff hood, heavy gloves",
+   "named_in_line": "l2",
+   "named_words": "trained operator"
+  },
+  {
+   "cast_id": "observer",
+   "role": "the dedicated observer who reads the imagery and finds the seal. Card: red beanie, pale grey parka, no fur ruff",
+   "named_in_line": "l2",
+   "named_words": "dedicated observer"
+  },
+  {
+   "cast_id": "dog",
+   "role": "the sniffing dog method NMFS turned down, drawn as a dotted outline",
+   "named_in_line": "l3",
+   "named_words": "sniffing dogs"
+  },
+  {
+   "cast_id": "grader",
+   "role": "the road work crew's grader, drawn at true scale in ink and steel, never gold",
+   "named_in_line": "l4",
+   "named_words": "work"
+  }
+ ],
+ "key_idea_metaphors": {
+  "candidates": [
+   "Gold rings drawn on the ice in plan view, a 50 m ring around the seal and a 150 m ring around the lair, with the road bending to meet the larger one.",
+   "A fence or barrier line staked across the ice between the road and the seal.",
+   "The road itself as a tape measure unrolling from the seal to the work."
+  ],
+  "pick": "Gold rings in plan view.",
+  "why": "Rings are what the rule actually sets, a distance in every direction from one point, and the bend of the road around the 150 m ring shows the protection as the road's own shape. A fence invents a structure the rule never builds. A tape measure shows one direction only and can't be read at phone size."
+ },
+ "beats": [
+  {
+   "beat_id": "B1_B2",
+   "summary": "Hilcorp's ice road crews work on Beaufort Sea ice where ringed seals rest, so survey drones flown 60 to 120 meters up help the crews avoid them (C02, C03, C05, C10). Locked beats B1 and B2 share line 1.",
+   "link_to_next": "BUT",
+   "lines": [
+    {
+     "line_id": "l1",
+     "text": "Seal survey drones fly sixty to one hundred twenty meters up, helping Hilcorp's ice road crews avoid seals.",
+     "start_s": 0.15,
+     "end_s": 6.49,
+     "accent_word": "sixty",
+     "accent_word_s": 1.533,
+     "claim_ids": [
+      "C05",
+      "C02",
+      "C03",
+      "C10"
+     ],
+     "shots": [
+      {
+       "shot_id": "s1a",
+       "start_s": 0.0,
+       "duration_s": 1.5,
+       "scene": "road-air",
+       "framing": "wide",
+       "purpose": "Frame 0 puts the who and the stake together in motion, a survey drone already flying a white ice road with a ringed seal resting by its breathing hole off the road edge, so the viewer knows whose ice this is before the number is said.",
+       "what_the_viewer_sees": "Frame 0 is already moving, a steep high angle close to the payoff's straight down view and in the same white and pale cyan palette. A small steel quadcopter, rotors blurred, flies along a scraped white sea ice road in low sun with long blue shadows. Off the road's right edge a ringed seal lies by a dark breathing hole and scratches its flank with a fore flipper. A white crew pickup sits far up the road. The drone banks onto the road line, well to the side of the seal and never over it (C08). On 'fly' the camera starts to tilt up with the drone as it climbs. No drone shadow. Every acting subject sits between y 280 and 980, clear of the caption band (y 1000 to 1240).",
+       "what_it_adds_beyond_the_words": "Where the survey happens and who it protects, a live ringed seal and its breathing hole a short way off a working road on bright fast ice.",
+       "action": {
+        "who": "survey drone",
+        "verb": "banks onto the road line and starts its climb",
+        "peak_s": 0.842,
+        "peak_word": "drones"
+       },
+       "characters": [
+        {
+         "cast_id": "seal",
+         "acts_on_words": "Seal",
+         "verb": "scratches its flank with a fore flipper beside its hole",
+         "peak_s": 0.253,
+         "objective": "Rest in the sun beside its breathing hole.",
+         "obstacle": "An ice road corridor runs past its hole.",
+         "entrance": "E1",
+         "eyeline": "down to its hole",
+         "pose_card_meaning": "at rest, alert"
+        },
+        {
+         "cast_id": "drone",
+         "acts_on_words": "survey drones",
+         "verb": "banks onto the road line and starts to climb",
+         "peak_s": 0.842,
+         "objective": "Fly the survey line along the road.",
+         "obstacle": "Crosswind and glare off the ice.",
+         "entrance": "E1"
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "ice-road",
+         "carries_words": "Seal survey drones"
+        }
+       ],
+       "camera": {
+        "angle": "wide",
+        "move": "steep high angle following the drone, tilting up as it climbs on 'fly'",
+        "motivated_by": "Following the drone's action from the road up toward the band the voice names next.",
+        "easing": "cubic-bezier(0.2, 0, 0, 1)",
+        "peak_s": 1.336
+       },
+       "carry_into_next_cut": "Continued motion. The drone's climb carries across the cut into the side view.",
+       "transition": "cut on action",
+       "sound": [
+        {
+         "type": "ambience",
+         "what": "rotor hum bed under the music",
+         "at_s": 0.0,
+         "why": "The drone is airborne from frame 0, so the film opens already moving."
+        }
+       ],
+       "caption_chunk": "Seal survey drones fly"
+      },
+      {
+       "shot_id": "s1b",
+       "start_s": 1.5,
+       "duration_s": 2.25,
+       "scene": "altitude-side",
+       "framing": "medium",
+       "purpose": "Turns the spoken altitude into a band the viewer watches the drone climb into, so sixty and one hundred twenty read as a floor and a ceiling the moment each is said.",
+       "what_the_viewer_sees": "Side on against a pale cyan sky, the drone climbs into a horizontal shadow blue band. A thin steel ruler on the right starts at 60 M with a short break mark below it, so no tick and no reading runs down to the ice. 60 M lights on 'sixty' as the drone crosses the band's floor, 120 M lights on 'one hundred twenty', and the drone levels inside the band on 'meters'. Digits 96 px, ink on white plates, inside x 120 to 900. No ice, road or seal in this frame. Every acting subject sits between y 280 and 980, clear of the caption band (y 1000 to 1240).",
+       "what_it_adds_beyond_the_words": "The range is a band with a floor and a ceiling the aircraft has to hold, drawn as altitude only with no surface under it.",
+       "action": {
+        "who": "survey drone",
+        "verb": "climbs through the band's floor",
+        "peak_s": 1.665,
+        "peak_word": "sixty"
+       },
+       "characters": [
+        {
+         "cast_id": "drone",
+         "acts_on_words": "fly sixty to one hundred twenty meters up",
+         "verb": "climbs through the floor and levels under the ceiling",
+         "peak_s": 1.665,
+         "objective": "Hold the survey altitude inside the band.",
+         "obstacle": "A crosswind that pushes it toward the ceiling.",
+         "entrance": "E1"
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "altitude-band",
+         "carries_words": "sixty to one hundred twenty meters up"
+        },
+        {
+         "id": "label-60m",
+         "carries_words": "sixty",
+         "text_on_screen": "60 M",
+         "at_s": 1.533,
+         "claim_id": "C05"
+        },
+        {
+         "id": "label-120m",
+         "carries_words": "one hundred twenty meters",
+         "text_on_screen": "120 M",
+         "at_s": 2.225,
+         "claim_id": "C05"
+        }
+       ],
+       "camera": {
+        "angle": "medium",
+        "move": "rise matched to the drone's climb, settling as it levels on 'meters'",
+        "motivated_by": "Following the drone up into the band the voice is measuring.",
+        "easing": "cubic-bezier(0.2, 0, 0, 1)",
+        "peak_s": 3.378
+       },
+       "carry_into_next_cut": "Continued motion. The drone levels and the camera tilts down past it to the road on 'up'.",
+       "transition": "cut on action",
+       "sound": [
+        {
+         "type": "sfx",
+         "what": "whoosh",
+         "at_s": 1.533,
+         "why": "The drone crosses the band's floor as the hook's number is said.",
+         "gain_db": -26
+        }
+       ],
+       "caption_chunk": "sixty to one hundred twenty meters up,"
+      },
+      {
+       "shot_id": "s1c",
+       "start_s": 3.75,
+       "duration_s": 1.5,
+       "scene": "road-air",
+       "framing": "overhead",
+       "purpose": "Puts the stake on screen, a Hilcorp crew pickup rolling down the white ice road toward the seal by its hole, so the viewer sees whose crews and what they have to avoid.",
+       "what_the_viewer_sees": "The camera tilts down past the level drone to look nearly straight down on the ice road. The white crew pickup rolls along it on 'Hilcorp's' toward the stretch where the seal rests by its hole off the right edge. No ruler, no altitude label and no map in this frame. Every acting subject sits between y 280 and 980, clear of the caption band (y 1000 to 1240).",
+       "what_it_adds_beyond_the_words": "A working truck and a resting seal on the same stretch of frozen sea, the risk the crews have to steer around.",
+       "action": {
+        "who": "Hilcorp crew pickup",
+        "verb": "rolls along the road toward the seal's stretch",
+        "peak_s": 4.646,
+        "peak_word": "Hilcorp's"
+       },
+       "props_and_labels": [
+        {
+         "id": "pickup",
+         "carries_words": "Hilcorp's ice road crews"
+        },
+        {
+         "id": "seal-at-hole",
+         "carries_words": "avoid seals"
+        }
+       ],
+       "camera": {
+        "angle": "overhead",
+        "move": "tilt down from the drone to the road below",
+        "motivated_by": "The voice moves from the drone to the crews it is helping.",
+        "easing": "cubic-bezier(0.2, 0, 0, 1)"
+       },
+       "carry_into_next_cut": "Continued motion. The pickup keeps rolling and the cut drops to ice height beside the seal as it passes.",
+       "transition": "cut on action",
+       "caption_chunk": "helping Hilcorp's ice road",
+       "sound": [],
+       "characters": []
+      },
+      {
+       "shot_id": "s1d",
+       "start_s": 5.25,
+       "duration_s": 1.5,
+       "scene": "seal-ice",
+       "framing": "close",
+       "purpose": "Gives the stake a face, the seal lifting its head toward the passing truck, so 'avoid seals' is an animal a road crew has to steer around.",
+       "what_the_viewer_sees": "Low at ice height, close on the ringed seal beside its breathing hole. The pickup rolls past up the road in soft focus behind it. On 'avoid' the seal lifts its head, and on 'seals' it has turned toward the engine, whiskers forward, alert. Every acting subject sits between y 280 and 980, clear of the caption band (y 1000 to 1240).",
+       "what_it_adds_beyond_the_words": "How close the truck passes and that the animal notices it, the cost the rule exists to prevent.",
+       "action": {
+        "who": "ringed seal",
+        "verb": "lifts its head toward the passing pickup",
+        "peak_s": 5.798,
+        "peak_word": "avoid"
+       },
+       "characters": [
+        {
+         "cast_id": "seal",
+         "acts_on_words": "avoid seals",
+         "verb": "lifts its head and turns toward the truck",
+         "peak_s": 5.798,
+         "objective": "Rest in the sun beside its breathing hole.",
+         "obstacle": "A crew pickup rumbling past on the road.",
+         "entrance": "E1",
+         "eyeline": "toward the pickup, upper left",
+         "pose_card_meaning": "alert",
+         "pose_swaps": [
+          {
+           "at_s": 6.259,
+           "on_word": "seals",
+           "pose": "head turned to the pickup, whiskers forward"
+          }
+         ]
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "pickup-soft",
+         "carries_words": "ice road crews"
+        }
+       ],
+       "camera": {
+        "angle": "close",
+        "move": "short push in on the seal's face as it turns",
+        "motivated_by": "The camera reveals the reaction of the animal the line names.",
+        "easing": "cubic-bezier(0.2, 0, 0, 1)"
+       },
+       "carry_into_next_cut": "Sound bridge. The pickup's engine carries over the cut to where it has stopped and the operator stands beside it (L cut), and 'But' starts under the seal (J cut).",
+       "transition": "hard cut, topic turn",
+       "caption_chunk": "crews avoid seals.",
+       "sound": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat_id": "B3",
+   "summary": "But the drone helps nobody on its own, because a trained operator flies it and a dedicated observer watches the imagery (C07).",
+   "link_to_next": "BUT",
+   "lines": [
+    {
+     "line_id": "l2",
+     "text": "But a trained operator flies each one, and a dedicated observer watches the feed.",
+     "start_s": 6.79,
+     "end_s": 11.53,
+     "accent_word": "operator",
+     "accent_word_s": 7.564,
+     "claim_ids": [
+      "C07"
+     ],
+     "shots": [
+      {
+       "shot_id": "s2a",
+       "start_s": 6.75,
+       "duration_s": 1.5,
+       "scene": "road-ground",
+       "framing": "medium",
+       "purpose": "Turns 'drones help' around on the word But by putting a person's eyes and thumbs on the aircraft, so the viewer sees who does the flying.",
+       "what_the_viewer_sees": "On the ice beside the parked pickup, the operator in a dark blue parka with a fur ruff hood holds a controller chest high in heavy gloves. The drone hangs upper right in the same frame, sliding off line in a crosswind. On 'operator' the operator's head snaps up from the controller to the drone and both thumbs push the sticks, and the drone swings back onto the road line. Hands at y 700 to 900, drone at y 320. The ILLUSTRATION tag sits top left, clear of the drone. Every acting subject sits between y 280 and 980, clear of the caption band (y 1000 to 1240).",
+       "what_it_adds_beyond_the_words": "A person on foot in the cold, gloved thumbs on the sticks and eyes on the sky, pulling a drifting aircraft back on line.",
+       "action": {
+        "who": "operator",
+        "verb": "looks up at the drone and thumbs it back on line",
+        "peak_s": 7.71,
+        "peak_word": "operator"
+       },
+       "characters": [
+        {
+         "cast_id": "operator",
+         "acts_on_words": "trained operator",
+         "verb": "looks up at the drone and thumbs the sticks",
+         "peak_s": 7.71,
+         "objective": "Keep the drone on the survey line inside the band.",
+         "obstacle": "A crosswind and glare off the ice push it off line.",
+         "entrance": "E1",
+         "eyeline": "up to the drone, upper right, drawn in frame",
+         "pose_card_meaning": "working, focused",
+         "pose_swaps": [
+          {
+           "at_s": 7.564,
+           "on_word": "operator",
+           "pose": "head up to the drone, thumbs pushing the sticks"
+          }
+         ]
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "controller",
+         "carries_words": "trained operator flies"
+        }
+       ],
+       "camera": {
+        "angle": "medium",
+        "move": "short push in toward the gloved hands as the thumbs move",
+        "motivated_by": "Revealing who flies it on the word that names the role.",
+        "easing": "cubic-bezier(0.2, 0, 0, 1)"
+       },
+       "carry_into_next_cut": "Eyeline. The operator looks up and the cut goes to what the operator sees.",
+       "transition": "eyeline cut",
+       "caption_chunk": "But a trained operator",
+       "sound": []
+      },
+      {
+       "shot_id": "s2b",
+       "start_s": 8.25,
+       "duration_s": 0.75,
+       "scene": "road-air",
+       "framing": "insert",
+       "purpose": "Answers the operator's look with the aircraft obeying, so the stick input and the flight read as cause and effect.",
+       "what_the_viewer_sees": "Close on the drone against pale sky as it banks on the input and swings its camera gimbal down toward the road edge. Every acting subject sits between y 280 and 980, clear of the caption band (y 1000 to 1240).",
+       "what_it_adds_beyond_the_words": "The flight follows a person's input, the gimbal swung by hand control.",
+       "action": {
+        "who": "survey drone",
+        "verb": "banks and swings its camera down",
+        "peak_s": 8.49,
+        "peak_word": "flies"
+       },
+       "characters": [
+        {
+         "cast_id": "drone",
+         "acts_on_words": "flies each one",
+         "verb": "banks and swings its gimbal down",
+         "peak_s": 8.49,
+         "objective": "Point its camera along the road edge.",
+         "obstacle": "Low sun glare off the ice.",
+         "entrance": "E3",
+         "entrance_why": "Cut on action into a close framing as it banks on the stressed verb."
+        }
+       ],
+       "camera": {
+        "angle": "insert",
+        "move": "locked close, the drone moves in the frame",
+        "motivated_by": "Following the drone's bank from the operator's eyeline.",
+        "easing": "cubic-bezier(0.2, 0, 0, 1)"
+       },
+       "carry_into_next_cut": "Matched shape. The gimbal's lens matches the tablet in the cab.",
+       "transition": "match cut",
+       "caption_chunk": "flies each one,",
+       "sound": [],
+       "props_and_labels": []
+      },
+      {
+       "shot_id": "s2c",
+       "start_s": 9.0,
+       "duration_s": 2.25,
+       "scene": "cab",
+       "framing": "close",
+       "purpose": "Shows that a second person, not software, reads the imagery, by finding the observer behind the tablet and having her lean in to search it on 'watches'.",
+       "what_the_viewer_sees": "Inside the pickup cab. The focus racks from the tablet to the observer on 'observer': red beanie, pale grey parka with no fur ruff, so she never reads as the operator. On 'watches' she leans in close and lifts a gloved finger to the screen. Her face and hand sit at y 380 to 900. No boxes, tags or overlays on the screen. Every acting subject sits between y 280 and 980, clear of the caption band (y 1000 to 1240).",
+       "what_it_adds_beyond_the_words": "A second person in the warm cab whose only job is the picture, leaning in because a grey seal on white ice is hard to see.",
+       "action": {
+        "who": "observer",
+        "verb": "leans in and lifts a gloved finger to the screen",
+        "peak_s": 10.89,
+        "peak_word": "watches"
+       },
+       "characters": [
+        {
+         "cast_id": "observer",
+         "acts_on_words": "dedicated observer watches",
+         "verb": "leans in and lifts a finger to the screen",
+         "peak_s": 10.89,
+         "objective": "Catch any seal on or near the road corridor.",
+         "obstacle": "A grey seal on white ice is a few pixels on a small screen.",
+         "entrance": "E2",
+         "entrance_why": "Camera reveal. The focus racks from the tablet to her on 'observer', the first time the role is named.",
+         "eyeline": "down to the tablet",
+         "pose_card_meaning": "searching, intent",
+         "pose_swaps": [
+          {
+           "at_s": 10.756,
+           "on_word": "watches",
+           "pose": "leaned in, finger raised to the screen"
+          }
+         ]
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "tablet",
+         "carries_words": "watches the feed"
+        }
+       ],
+       "camera": {
+        "angle": "close",
+        "move": "rack focus from the tablet to the observer",
+        "motivated_by": "Revealing the role on the word that names it.",
+        "easing": "cubic-bezier(0.2, 0, 0, 1)",
+        "peak_s": 10.176
+       },
+       "carry_into_next_cut": "Eyeline. Her look goes down to the screen and the cut goes to what she sees.",
+       "transition": "eyeline cut",
+       "caption_chunk": "and a dedicated observer watches",
+       "sound": []
+      },
+      {
+       "shot_id": "s2d",
+       "start_s": 11.25,
+       "duration_s": 0.75,
+       "scene": "cab",
+       "framing": "pov",
+       "purpose": "Shows the feed itself sharp on its word, so the viewer sees what the observer reads, a white road from above with a speck at its edge.",
+       "what_the_viewer_sees": "Her view of the tablet, sharp. The live picture shows the white road from above. Her gloved fingertip traces along the road edge toward a tiny grey speck at the picture's edge. No box, tag or overlay. Every acting subject sits between y 280 and 980, clear of the caption band (y 1000 to 1240).",
+       "what_it_adds_beyond_the_words": "How small a seal is in the picture she reads, a speck at the edge of a white frame.",
+       "action": {
+        "who": "observer's fingertip",
+        "verb": "traces along the road edge toward the speck",
+        "peak_s": 11.337,
+        "peak_word": "feed"
+       },
+       "props_and_labels": [
+        {
+         "id": "tablet-feed",
+         "carries_words": "the feed"
+        }
+       ],
+       "camera": {
+        "angle": "pov",
+        "move": "locked on the screen, her finger moves",
+        "motivated_by": "Her point of view on the picture she is reading.",
+        "easing": "cubic-bezier(0.2, 0, 0, 1)"
+       },
+       "carry_into_next_cut": "Matched shape. The tablet's white road becomes the same road seen from high overhead, laid out as one week.",
+       "transition": "match cut",
+       "caption_chunk": "the feed.",
+       "sound": [],
+       "characters": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat_id": "B4",
+   "summary": "But that observer gets one required look a week, because NMFS kept weekly surveys over the Commission's every three days and refused dogs that find seals under snow (C16, C04, C17, C01).",
+   "link_to_next": "BUT",
+   "lines": [
+    {
+     "line_id": "l3",
+     "text": "The Marine Mammal Commission called for those surveys every three days. NMFS kept them weekly. It also turned down sniffing dogs.",
+     "start_s": 11.83,
+     "end_s": 19.71,
+     "accent_word": "weekly",
+     "accent_word_s": 17.023,
+     "claim_ids": [
+      "C16",
+      "C04",
+      "C17",
+      "C01"
+     ],
+     "shots": [
+      {
+       "shot_id": "s3a",
+       "start_s": 12.0,
+       "duration_s": 2.25,
+       "scene": "week-strip",
+       "framing": "overhead",
+       "purpose": "Lays one week out as seven lengths of the same road and draws the ask as passes sweeping along it on 'called', so a survey frequency becomes passes the viewer watches happen.",
+       "what_the_viewer_sees": "High overhead, the same white ice road runs left to right, split by faint shadow ticks into seven equal day lengths, the seal by its hole on day four and a snow drift on day four's edge. One solid shadow blue survey sweep, a plain band of light with no vehicle and no drone drawn, rests on day one. COMMISSION ASKED lands above the strip on 'Commission'. On 'called' pale outlined sweeps draw along days four and seven, travelling the length of each day. Every acting subject sits between y 280 and 980, clear of the caption band (y 1000 to 1240).",
+       "what_it_adds_beyond_the_words": "A week drawn as seven road lengths, and the ask drawn as three survey passes in it instead of one.",
+       "action": {
+        "who": "pale survey sweeps",
+        "verb": "draw along days four and seven",
+        "peak_s": 13.652,
+        "peak_word": "called"
+       },
+       "props_and_labels": [
+        {
+         "id": "week-strip",
+         "carries_words": "those surveys"
+        },
+        {
+         "id": "label-commission",
+         "carries_words": "Marine Mammal Commission called for",
+         "text_on_screen": "COMMISSION ASKED",
+         "at_s": 12.969,
+         "claim_id": "C16"
+        }
+       ],
+       "camera": {
+        "angle": "overhead",
+        "move": "slow rise from the tablet's road to the full week",
+        "motivated_by": "Revealing the whole week the voice is about to count.",
+        "easing": "cubic-bezier(0.2, 0, 0, 1)"
+       },
+       "carry_into_next_cut": "Continued motion. The day four sweep keeps travelling and the camera drops to ice height to meet it.",
+       "transition": "cut in",
+       "caption_chunk": "The Marine Mammal Commission called",
+       "sound": [],
+       "characters": []
+      },
+      {
+       "shot_id": "s3b",
+       "start_s": 14.25,
+       "duration_s": 1.99,
+       "scene": "week-strip",
+       "framing": "close",
+       "purpose": "Lands the midpoint with a scale change, dropping to ice height so the asked pass sweeps over the seal itself, and every three days reads as a look the seal would get.",
+       "what_the_viewer_sees": "Low oblique at ice height, about 20 degrees above the ice, looking along day four. The pale outlined sweep travels along the road and passes over the seal resting by its hole. EVERY 3 DAYS lands beside it on 'three'. Not a top down frame. Every acting subject sits between y 280 and 980, clear of the caption band (y 1000 to 1240).",
+       "what_it_adds_beyond_the_words": "What one of the extra passes would be on the ice, a look that crosses the seal's own stretch.",
+       "action": {
+        "who": "pale survey sweep",
+        "verb": "travels along day four over the seal's stretch",
+        "peak_s": 15.018,
+        "peak_word": "every"
+       },
+       "props_and_labels": [
+        {
+         "id": "seal-day4",
+         "carries_words": "those surveys"
+        },
+        {
+         "id": "label-every3",
+         "carries_words": "every three days",
+         "text_on_screen": "EVERY 3 DAYS",
+         "at_s": 15.702,
+         "claim_id": "C16"
+        }
+       ],
+       "camera": {
+        "angle": "close",
+        "move": "push along day four following the sweep",
+        "motivated_by": "Following the pass the voice is counting.",
+        "easing": "cubic-bezier(0.2, 0, 0, 1)"
+       },
+       "carry_into_next_cut": "Held anchor. The same strip, pulled back to the whole week as the rule comes down on it.",
+       "transition": "cut out",
+       "caption_chunk": "for those surveys every three days.",
+       "sound": [],
+       "characters": []
+      },
+      {
+       "shot_id": "s3c",
+       "start_s": 16.24,
+       "duration_s": 1.35,
+       "scene": "week-strip",
+       "framing": "wide",
+       "purpose": "Shows the ask losing on the word weekly, a rule stamp pressing onto the week and the two pale passes going out, so muted, three looks become one.",
+       "what_the_viewer_sees": "The whole week again from overhead. On 'NMFS' an ink stamp reading NMFS FEDERAL RULE presses onto the strip above day one and the strip dips under it. On 'weekly' the pale sweeps on days four and seven shrink and go out, gone by 17.1s. The single solid sweep on day one holds. Six road lengths lie empty. Every acting subject sits between y 280 and 980, clear of the caption band (y 1000 to 1240).",
+       "what_it_adds_beyond_the_words": "Who decided, a federal rule, and six of seven road lengths left with no survey pass.",
+       "action": {
+        "who": "pale survey sweeps",
+        "verb": "shrink and go out leaving one solid pass",
+        "peak_s": 17.023,
+        "peak_word": "weekly"
+       },
+       "props_and_labels": [
+        {
+         "id": "stamp-rule",
+         "carries_words": "NMFS kept them weekly",
+         "text_on_screen": "NMFS FEDERAL RULE",
+         "at_s": 16.339,
+         "claim_id": "C01"
+        }
+       ],
+       "camera": {
+        "angle": "wide",
+        "move": "pull back to the full week, settled before 'weekly'",
+        "motivated_by": "Revealing the whole week the rule just decided.",
+        "easing": "cubic-bezier(0.2, 0, 0, 1)"
+       },
+       "carry_into_next_cut": "Held anchor. The drift on day four's road edge is in the strip, and the cut lands on it at ice height.",
+       "transition": "cut in on the anchor",
+       "caption_chunk": "NMFS kept them weekly.",
+       "sound": [],
+       "characters": []
+      },
+      {
+       "shot_id": "s3d",
+       "start_s": 17.59,
+       "duration_s": 2.66,
+       "scene": "drift",
+       "framing": "close",
+       "purpose": "Shows what the turned down method would have found, a seal curled in a hollow under the snow that a camera looking down can't see, and plants the drift the road will later bend around.",
+       "what_the_viewer_sees": "High key, low and close at ice height on a wind packed white snow drift beside the road, pale sky above, no dark block anywhere. The drift face is cut away in a pale cyan section that shows a hollow with a ringed seal curled inside. A dotted outline of a dog works nose down along the drift. NMFS SAID NO lands above the drift on 'turned'. On 'dogs' the outline thins and stops short of the hollow, and the drift stays unchecked. Every acting subject sits between y 280 and 980, clear of the caption band (y 1000 to 1240).",
+       "what_it_adds_beyond_the_words": "The dogs were a way to find seals hidden in snow dens, a hollow a drone's camera looking down can't see.",
+       "action": {
+        "who": "dog outline",
+        "verb": "sniffs nose down along the drift",
+        "peak_s": 19.027,
+        "peak_word": "sniffing"
+       },
+       "characters": [
+        {
+         "cast_id": "dog",
+         "acts_on_words": "sniffing dogs",
+         "verb": "sniffs nose down along the drift",
+         "peak_s": 19.027,
+         "objective": "Find a seal hidden under the snow.",
+         "obstacle": "The rule turned the method down.",
+         "entrance": "E1",
+         "eyeline": "down to the drift",
+         "pose_card_meaning": "searching",
+         "pose_swaps": [
+          {
+           "at_s": 19.482,
+           "on_word": "dogs",
+           "pose": "thins to a faint dotted outline, stopped short of the hollow"
+          }
+         ]
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "drift-hollow",
+         "carries_words": "sniffing dogs"
+        },
+        {
+         "id": "seal-in-lair",
+         "carries_words": "sniffing dogs"
+        },
+        {
+         "id": "label-said-no",
+         "carries_words": "It also turned down",
+         "text_on_screen": "NMFS SAID NO",
+         "at_s": 18.344,
+         "claim_id": "C17"
+        }
+       ],
+       "camera": {
+        "angle": "close",
+        "move": "slow push along the drift following the dog's nose",
+        "motivated_by": "Following the dog's search.",
+        "easing": "cubic-bezier(0.2, 0, 0, 1)"
+       },
+       "carry_into_next_cut": "Hard cut, topic turn to the cab. A J cut, 'When the observer' starts under the drift.",
+       "transition": "hard cut, topic turn",
+       "caption_chunk": "It also turned down sniffing dogs.",
+       "sound": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat_id": "B5",
+   "summary": "But a seal the observer does spot in the open gets a fixed distance, work stays 50 meters away (C10).",
+   "link_to_next": "BUT",
+   "lines": [
+    {
+     "line_id": "l4",
+     "text": "When the observer spots a seal, work stays 50 meters away.",
+     "start_s": 20.01,
+     "end_s": 23.58,
+     "accent_word": "50",
+     "accent_word_s": 22.282,
+     "claim_ids": [
+      "C10"
+     ],
+     "shots": [
+      {
+       "shot_id": "s4a",
+       "start_s": 20.25,
+       "duration_s": 1.5,
+       "scene": "cab",
+       "framing": "reverse",
+       "purpose": "Makes the trigger a human act, the observer's own finger stopping on the speck she traced, so the distance that follows starts with a person seeing.",
+       "what_the_viewer_sees": "Over the observer's shoulder, her red beanie and pale grey parka soft but readable in the foreground. The tablet shows the white road from the drone. Her gloved finger stops on the small grey seal at the picture's edge, the speck from s2d, and stays there. No box or tag on the screen. Every acting subject sits between y 280 and 980, clear of the caption band (y 1000 to 1240).",
+       "what_it_adds_beyond_the_words": "The find is a person's finger on a few grey pixels, the same speck she was tracing.",
+       "action": {
+        "who": "observer",
+        "verb": "stops her finger on the seal in the picture",
+        "peak_s": 21.22,
+        "peak_word": "spots"
+       },
+       "characters": [
+        {
+         "cast_id": "observer",
+         "acts_on_words": "the observer spots",
+         "verb": "stops her finger on the seal",
+         "peak_s": 21.22,
+         "objective": "Pin the seal before the crew reaches it.",
+         "obstacle": "The seal is a few grey pixels at the picture's edge.",
+         "entrance": "E1",
+         "eyeline": "down to the seal on the tablet",
+         "pose_card_meaning": "found it",
+         "pose_swaps": [
+          {
+           "at_s": 21.092,
+           "on_word": "spots",
+           "pose": "finger pressed and held on the seal"
+          }
+         ]
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "tablet-seal",
+         "carries_words": "spots a seal"
+        }
+       ],
+       "camera": {
+        "angle": "reverse",
+        "move": "slight push over the shoulder onto the finger",
+        "motivated_by": "Following her finger to the seal.",
+        "easing": "cubic-bezier(0.2, 0, 0, 1)"
+       },
+       "carry_into_next_cut": "Matched shape. The seal under her finger becomes the same seal seen straight down on the ice.",
+       "transition": "match cut",
+       "sound": [
+        {
+         "type": "sfx",
+         "what": "tick",
+         "at_s": 21.092,
+         "why": "A person's touch marks the seal, the human act that starts the distance.",
+         "gain_db": -26
+        }
+       ],
+       "caption_chunk": "When the observer spots"
+      },
+      {
+       "shot_id": "s4b",
+       "start_s": 21.75,
+       "duration_s": 1.89,
+       "scene": "ring-plan",
+       "framing": "overhead",
+       "purpose": "Makes 50 meters a drawn boundary around one seal that a working machine visibly stops outside, so the rule reads as distance on the ice and its size reads against the machine.",
+       "what_the_viewer_sees": "Straight down on the seal beside its hole near the road. A road grader, drawn at true scale and in ink and steel with no gold on it, works along the road toward the seal from well outside, blade down, travelling about 220 px. On '50' a gold ring keylined in ink draws outward from the seal to full radius by 22.45s, still clear of the grader. 50 M lands on the ring on 'meters', digits 96 px inside x 120 to 900. On 'away' the grader brakes and lifts its blade one blade width outside the ring. Every acting subject sits between y 280 and 980, clear of the caption band (y 1000 to 1240).",
+       "what_it_adds_beyond_the_words": "How big 50 meters is against a true scale grader, many machine lengths across, and the exact edge where it has to stop.",
+       "action": {
+        "who": "gold 50 m ring",
+        "verb": "draws outward from the seal to full radius",
+        "peak_s": 22.282,
+        "peak_word": "50"
+       },
+       "characters": [
+        {
+         "cast_id": "grader",
+         "acts_on_words": "work stays 50 meters away",
+         "verb": "brakes and lifts its blade outside the ring's edge",
+         "peak_s": 23.147,
+         "objective": "Keep grading the road toward the next stretch.",
+         "obstacle": "The 50 m ring around the seal.",
+         "entrance": "E1",
+         "pose_card_meaning": "halted"
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "seal-plan",
+         "carries_words": "a seal"
+        },
+        {
+         "id": "ring-50",
+         "carries_words": "work stays 50 meters away"
+        },
+        {
+         "id": "label-50m",
+         "carries_words": "50 meters",
+         "text_on_screen": "50 M",
+         "at_s": 22.715,
+         "claim_id": "C10"
+        }
+       ],
+       "camera": {
+        "angle": "overhead",
+        "move": "held overhead with a slight settle as the ring completes",
+        "motivated_by": "The ring is the subject, so the frame holds and its radius can be read.",
+        "easing": "cubic-bezier(0.2, 0, 0, 1)"
+       },
+       "carry_into_next_cut": "Continued motion. The grader backs off and swings its blade to a new line, and the cut picks it up at ice height by the drift.",
+       "transition": "cut on action",
+       "sound": [
+        {
+         "type": "sfx",
+         "what": "hit",
+         "at_s": 22.282,
+         "why": "The first fixed distance that protects a seal lands.",
+         "gain_db": -26
+        }
+       ],
+       "caption_chunk": "a seal, work stays 50 meters away."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat_id": "B6_B7",
+   "summary": "But a drift the dogs never checked stays only a suspected lair, so a road rerouted around it keeps 150 meters clear, and the bend is the protection (C11, C17). Locked beats B6 and B7 share line 5.",
+   "link_to_next": "END",
+   "lines": [
+    {
+     "line_id": "l5",
+     "text": "A road rerouted around a suspected lair must stay one hundred fifty meters clear.",
+     "start_s": 24.18,
+     "end_s": 29.5,
+     "accent_word": "fifty",
+     "accent_word_s": 28.291,
+     "claim_ids": [
+      "C11"
+     ],
+     "shots": [
+      {
+       "shot_id": "s5a",
+       "start_s": 23.64,
+       "duration_s": 3.36,
+       "scene": "ring-plan",
+       "framing": "wide",
+       "purpose": "Shows the road changing shape around the hidden lair, starting at ice height on the same drift the dog never checked, so rerouted is a bend the viewer watches being cut around that drift.",
+       "what_the_viewer_sees": "Starts at ice height, side on to the same wind packed drift from s3d, same silhouette, now with a lath marker stake planted in it, its top gold. Beyond it the grader swings its blade off the old straight line on 'rerouted' and starts a new curve. On 'around' the camera cranes up from ice height to straight overhead as the curve bends wide of the drift. From above the drift is a white mound with its long blue shadow and a dashed outline of the hollow, no seal drawn in it. SUSPECTED LAIR lands beside the drift on 'lair'. The seal's 50 m ring stays across the road, outside the bend. Every acting subject sits between y 280 and 980, clear of the caption band (y 1000 to 1240).",
+       "what_it_adds_beyond_the_words": "The new route curving wide of the drift the dogs never checked, and the stake that marks the spot.",
+       "action": {
+        "who": "the ice road",
+        "verb": "bends away from the drift as the grader cuts the curve",
+        "peak_s": 24.664,
+        "peak_word": "rerouted"
+       },
+       "characters": [
+        {
+         "cast_id": "grader",
+         "acts_on_words": "road rerouted around",
+         "verb": "swings its blade off the old line onto the new curve",
+         "peak_s": 24.664,
+         "objective": "Finish the road to the drill site.",
+         "obstacle": "A suspected lair sits on the old line.",
+         "entrance": "E1",
+         "pose_card_meaning": "working"
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "drift-lair",
+         "carries_words": "suspected lair"
+        },
+        {
+         "id": "marker-stake",
+         "carries_words": "suspected lair"
+        },
+        {
+         "id": "label-lair",
+         "carries_words": "suspected lair",
+         "text_on_screen": "SUSPECTED LAIR",
+         "at_s": 26.84,
+         "claim_id": "C11"
+        }
+       ],
+       "camera": {
+        "angle": "wide",
+        "move": "crane up from ice height to straight overhead",
+        "motivated_by": "Revealing the whole bend and the drift it avoids.",
+        "easing": "cubic-bezier(0.2, 0, 0, 1)",
+        "peak_s": 26.59
+       },
+       "carry_into_next_cut": "Continued motion. The crane settles straight down into the payoff frame.",
+       "transition": "continued crane",
+       "caption_chunk": "A road rerouted around a suspected lair",
+       "sound": []
+      },
+      {
+       "shot_id": "s5b",
+       "start_s": 27.0,
+       "duration_s": 4.39,
+       "scene": "ring-plan",
+       "framing": "overhead",
+       "hold": "payoff hold, the full payoff frame held from the 150 M label at 28.585s through the last frame, 2.6s, 1.89s of it after the last word",
+       "purpose": "Lands the payoff, 150 meters drawn as a gold ring that the new road just touches, beside the 50 m ring still holding around the seal, so the two distances read as the shape of the road.",
+       "what_the_viewer_sees": "Straight down. A gold ring keylined in ink draws outward from the marker stake on 'one hundred fifty' to a radius the new route's centerline just touches, complete on 'fifty'. 150 M lands on it on 'meters', digits 96 px, inside x 120 to 900. The drift with its dashed hollow and SUSPECTED LAIR sits at the ring's center, about 140 px across. The seal by its hole keeps its smaller gold ring across the road. The bent road runs between them on white ice in low sun. Moving hold, the seal breathes and loose snow drifts across the ice, nothing else moves. Every acting subject sits between y 280 and 980, clear of the caption band (y 1000 to 1240).",
+       "what_it_adds_beyond_the_words": "How much wider the lair buffer is than the seal's, and that the 150 is measured to the new route's centerline, which the bend just meets.",
+       "action": {
+        "who": "gold 150 m ring",
+        "verb": "draws outward from the marker stake to the new centerline",
+        "peak_s": 28.291,
+        "peak_word": "fifty"
+       },
+       "props_and_labels": [
+        {
+         "id": "ring-150",
+         "carries_words": "one hundred fifty meters clear"
+        },
+        {
+         "id": "label-150m",
+         "carries_words": "one hundred fifty meters",
+         "text_on_screen": "150 M",
+         "at_s": 28.775,
+         "claim_id": "C11"
+        },
+        {
+         "id": "ring-50-held",
+         "carries_words": "must stay"
+        }
+       ],
+       "camera": {
+        "angle": "overhead",
+        "move": "settle straight down and hold",
+        "motivated_by": "The payoff hold, so both rings can be read.",
+        "easing": "cubic-bezier(0.05, 0.7, 0.1, 1)"
+       },
+       "carry_into_next_cut": "Loops to frame 0. The same road and the same seal by its hole from nearly the same height and palette, so the replay picks up the drone flying this stretch.",
+       "transition": "loop to frame 0",
+       "sound": [
+        {
+         "type": "sfx",
+         "what": "chime",
+         "at_s": 28.291,
+         "why": "The payoff distance completes the protection.",
+         "gain_db": -26
+        }
+       ],
+       "removed_and_why": "The observer's screen inset from the locked payoff frame is cut. A screen in a diagram of gold rings reads as software drawing the rings, which the brief forbids, and no word of line 5 names the observer. The person watching is carried by s4a.",
+       "caption_chunk": "must stay one hundred fifty meters clear.",
+       "characters": []
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "music": {
+  "track_id": "bathed_in_the_light",
+  "in_at_frame": 0,
+  "edits_on_downbeats": true,
+  "ending": "The bed plays to the last frame (the track is too short for its real ending).",
+  "bpm": 80.0,
+  "skip_s": 5.06,
+  "fade_s": 3.0,
+  "drop_at_s": 10.5,
+  "real_ending": false,
+  "beats": [
+   0.0,
+   0.75,
+   1.5,
+   2.25,
+   3.0,
+   3.75,
+   4.5,
+   5.25,
+   6.0,
+   6.75,
+   7.5,
+   8.25,
+   9.0,
+   9.75,
+   10.5,
+   11.25,
+   12.0,
+   12.75,
+   13.5,
+   14.25,
+   15.0,
+   15.75,
+   16.5,
+   17.25,
+   18.0,
+   18.75,
+   19.5,
+   20.25,
+   21.0,
+   21.75,
+   22.5,
+   23.25,
+   24.0,
+   24.75,
+   25.5,
+   26.25,
+   27.0,
+   27.75,
+   28.5,
+   29.25,
+   30.0,
+   30.75
+  ],
+  "downbeats": [
+   1.5,
+   4.5,
+   7.5,
+   10.5,
+   13.5,
+   16.5,
+   19.5,
+   22.5,
+   25.5,
+   28.5
+  ]
+ },
+ "ending": {
+  "last_line_id": "l5",
+  "loops_to_frame_0": "The last frame looks straight down on the white road and the seal by its breathing hole in white and pale cyan, and frame 0 looks down at a steep high angle on the same road and the same seal by its hole in the same palette, with the drone flying it, so the replay picks up the drone flying this stretch."
+ },
+ "length_s": 31.39,
+ "notes": "Round 1 revision of scene_plan_29p3.json after the room's first look. Keeps the producer's three fixes: gain_db -26 on all four sfx, the lighter narrower s1a road and sky palette (the s1a road and the s1b sky), and the longer payoff hold (s5b now 4.2s, length 31.2s). Line 1 is revoiced (fact flag f1), so every time here is PROJECTED from a syllable estimate of the new take at 6.15s, with narration pause_before_s giving line 5 a 0.6s breath and the session re-snaps after the new lock. Weighed three pictures for the key idea (key_idea_metaphors). Gold only on the 50 m and 150 m rings and the marker stake top, never on the grader or the ILLUSTRATION tag. The ILLUSTRATION tag is ink on a white plate, 48 px, top left inside the safe zone. Every acting subject sits between y 280 and 980, clear of the caption band. Every label sits inside x 120 to 900 and y 240 to 1248, key numbers 96 px. No map, no pin and no place label anywhere in the film. No survey sweep carries a drone or vehicle icon. No drone shadow. No frame labels the altitude above the ice or above the seals, and the ruler never shares a frame with the ice. No screen shows a box, tag or overlay, a person finds the seal. Every number on screen carries its claim id. RE-SNAPPED to the real locked voice 92a2a5c1 (line 1 take 6.34s vs projected 6.15s): line 1 times scaled to the real take, every later time +0.19s."
+}

@@ -1,0 +1,141 @@
+{
+ "agent": "critic-craft",
+ "strict": false,
+ "premortem": "It played as a slideshow because the shots that carry the argument don't act. The plan has 13 shots, but motion_check in animatic.json counts 9 compositions. One composition runs 6.0 s (10.0 to 16.0 s, the week strip) and another runs 9.0 s (20.5 to 29.5 s, the ring plan). So the turn about the Commission and the whole lair payoff each read as one held board, with a label landing now and then. In the middle third the only things that change on the spoken words are captions and labels: the pale sweeps never sketch in on 'called' and never thin away on 'weekly'. The people are posed cutouts. The operator's hands are behind the caption. The observer's arm doesn't move while the camera racks focus. The few real actions either don't happen on screen (the grader never stops at the ring, it sits inside it) or point at the wrong noun (the road bends around the seal when the voice says 'rerouted around a suspected lair'). Muted, a viewer sees a drone, a man in a parka, a woman with a tablet, some rounded boxes on a strip, a dotted dog and two circles. That is a set of illustrations under a voice, not a chain of causes.",
+ "notes": [
+  {
+   "id": "c1",
+   "rubric": "C1",
+   "where": "shot s2a, 5.7s to 7.14s",
+   "evidence": "f0180.png (6.0s), f0195.png (6.5s) and f0210.png (7.0s) show the same front-facing pose with goggles toward the camera. The gloved hands and controller sit at y about 1080 to 1130, under the caption box at y 1130 to 1232, in all three frames. The plan's verb is 'thumbs the stick and pulls the drone back on line' with eyeline 'up to the drone, upper right'. The drone sits behind the ILLUSTRATION tag (x 713 to 900, y 252 to 288) in f0210.png.",
+   "note": "The operator's one physical verb happens out of sight, and the eyeline the cut depends on is never drawn, so the character poses rather than acts on 'trained operator flies'."
+  },
+  {
+   "id": "c2",
+   "rubric": "C4",
+   "where": "shot s2c, 7.9s to 10.2s",
+   "evidence": "In f0240.png (8.0s) and f0285.png (9.5s) the observer's arm and gloved hand rest on the tablet in the same place (hand near x 830 to 900, y 840 to 960). The only difference is which plane is in focus. The plan peaks 'leans in and traces the picture with a gloved finger' on 'watches' at 9.56s.",
+   "note": "The character holds one pose from before her name until after her verb. The focus pull is a camera event, not her action, so 'watches' has no act under it."
+  },
+  {
+   "id": "c3",
+   "rubric": "P4",
+   "where": "cut s2c to s3a, 10.0s to 10.5s",
+   "evidence": "'feed' runs 10.137 to 10.33s (voice_timing.json). The plan starts s3a at 10.2s. f0315.png (10.5s) shows the caption 'the feed.' over the overhead week strip. In f0285.png (9.5s, 'watches the feed') the tablet, which is the feed, is the blurred plane.",
+   "note": "The noun 'feed' is never shown sharp while it is said. It is first out of focus, then replaced by a week strip it has nothing to do with."
+  },
+  {
+   "id": "c4",
+   "rubric": "P2",
+   "where": "shot s3a, 10.2s to 12.75s",
+   "evidence": "The plan peaks 'pale outlined sweeps sketch onto days one, four and seven' on 'called' at 12.45s. f0375.png (12.5s) shows only the day-one solid box with the drone and the new label COMMISSION ASKED, with no outlined sweeps on days four or seven. The outlined boxes first appear in f0390.png (13.0s), after the cut-in.",
+   "note": "The shot's action is missing on its accent word. Only a label changes under 'called', so the ask is told in text and not shown."
+  },
+  {
+   "id": "c5",
+   "rubric": "P2",
+   "where": "shot s3c, 15.0s to 16.2s",
+   "evidence": "The plan peaks 'pale sweeps thin away leaving one solid pass' on 'weekly' at 15.823s. f0465.png (15.5s) and f0480.png (16.0s, caption 'weekly.') both still show all three boxes, on days one, four and seven, at full outline, with KEPT WEEKLY under day one. The next composition (the dog) begins about 16.2s.",
+   "note": "Under the word 'weekly' the picture still shows three passes a week, the Commission's ask. Muted, the frame says the opposite of the line."
+  },
+  {
+   "id": "c6",
+   "rubric": "detector 10",
+   "where": "shots s3a to s3c, 10.2s to 16.2s",
+   "evidence": "Across f0345.png, f0375.png, f0390.png, f0420.png, f0435.png, f0450.png and f0480.png the pictures change by scale (cut-in, cut-out) and by labels (COMMISSION ASKED at 12.5s, KEPT WEEKLY at 15.5s). The 'sweeps' are static rounded rectangles that never move along the road. motion_check counts this span as one 6.0 s composition. The planned EVERY 3 DAYS label isn't on screen in f0390.png, f0420.png or f0435.png, and is gone by f0450.png.",
+   "note": "For six seconds, text is the only thing that changes on the words. The survey frequency is a diagram of boxes, not passes anyone can see happen."
+  },
+  {
+   "id": "c7",
+   "rubric": "M5",
+   "where": "whole film",
+   "evidence": "Shots whose only change is camera, focus or a label: s2a (pose unchanged, f0180/f0195/f0210), s2c (rack focus only, f0240/f0285), s3a (label only, f0345/f0375), s3b (boxes static, f0390/f0420/f0435) and s3c (label only, f0465/f0480). That is 5 of 13 planned shots.",
+   "note": "More than one shot in four is ambient-only, and they sit together in the middle of the film."
+  },
+  {
+   "id": "c8",
+   "rubric": "R4",
+   "where": "shots s3a, s3b, s3c, 10.2s to 16.2s, and s4b, s5a, s5b, 20.25s to 29.27s",
+   "evidence": "Both runs are three top-down plan views of the same object in a row: the week strip (f0345, f0390, f0465) and the ring plan (f0660, f0705, f0878). motion_check composition_seconds has 6.0 and 9.0 for these spans, and 9.0 s is 30.5% of the runtime (dominant_share 0.305).",
+   "note": "Three shots in a row share an angle twice, and the second run is the payoff, so the last third reads as one board."
+  },
+  {
+   "id": "c9",
+   "rubric": "M4",
+   "where": "shot s5a, 22.5s to 25.5s",
+   "evidence": "The plan says 'crane up from road height to high overhead'. f0660.png (22.0s, end of s4b) and f0705.png (23.5s) are both straight down at almost the same scale: the 50 m ring is about 458 px across in f0660 and about 370 px in f0705. No frame shows road height.",
+   "note": "The planned reveal move is a slight zoom on a held overhead. The camera doesn't travel toward what the voice names."
+  },
+  {
+   "id": "c10",
+   "rubric": "P4",
+   "where": "shot s5a, 23.0s to 24.0s",
+   "evidence": "'rerouted' runs 23.164 to 23.889s. In f0705.png (23.5s, caption 'A road rerouted') the new curve bends around the seal's gold 50 m ring, and no drift, stake or lair is in frame. The lair appears in f0750.png (25.0s) as a white oval about 115 px wide with a small gold square, with the road reshaped.",
+   "note": "On 'rerouted' the picture shows the road bending around the seal, not around a suspected lair, so the noun on screen is the wrong one."
+  },
+  {
+   "id": "c11",
+   "rubric": "P8",
+   "where": "pair s3d to s5a, 16.2s to 18.9s against 22.5s to 25.5s",
+   "evidence": "The plan's carry is 'the same wind packed drift from the dog shot'. In f0510.png and f0540.png the drift is a large side-on mound with a cut-away hollow, spanning x about 450 to 1080. In f0750.png, f0795.png and f0878.png the lair is a small plan-view white oval (about 110 x 60 px) that shares no shape, scale or angle with it.",
+   "note": "The viewer has no way to know that the stake marks the drift the dog never checked, so the pair loses the cause it was built to carry."
+  },
+  {
+   "id": "c12",
+   "rubric": "P7",
+   "where": "shot s4b, 20.25s to 22.5s",
+   "evidence": "In f0630.png (21.0s) the grader is at y about 770 to 990 on the road beside the seal. In f0660.png (22.0s, 'away.') the gold ring spans y about 380 to 838, and the grader's front wheels and blade (y about 740 to 840) sit inside its lower edge. The grader moved only about 30 px between the two frames. The plan has it 'brakes and lifts its blade at the ring's edge' at 21.947s.",
+   "note": "The ring is drawn over a machine already inside it, so muted, the frame says work is within 50 m of the seal while the voice says it stays out."
+  },
+  {
+   "id": "c13",
+   "rubric": "C8",
+   "where": "shot s4a against s2c, 18.9s to 20.25s",
+   "evidence": "In s2c (f0285.png) the observer wears a pale beanie with her face visible. In s4a (f0585.png, f0600.png) the foreground figure is a blurred head inside a cream fur-ruff hood, the hood design the operator wears in f0180.png.",
+   "note": "On 'When the observer spots', the person on screen carries the operator's silhouette, so who finds the seal is ambiguous at phone size."
+  },
+  {
+   "id": "c14",
+   "rubric": "P4",
+   "where": "shot s1c, 5.0s to 5.7s",
+   "evidence": "f0150.png (5.0s) and f0165.png (5.5s) show a framed Alaska outline inset (x 600 to 1040, y 310 to 565) with a pin, above the label. The plan's props_and_labels list only 'pickup' and 'label-beaufort', described as 'a small map label BEAUFORT SEA lands on the open ice beside the road'.",
+   "note": "The locator inset is an on-screen element that carries no named words in the plan."
+  },
+  {
+   "id": "c15",
+   "rubric": "P4",
+   "where": "shot s3d, 16.2s to 18.9s",
+   "evidence": "In f0510.png and f0555.png a flat dark navy block fills the frame from y about 1160 to 1920, about 40% of the picture. No plan field names it, and the brief's house look is 'light high-key daylight, snow and shadow blue'.",
+   "note": "The largest shape in the dog shot is unnamed and carries none of the line's words."
+  },
+  {
+   "id": "c16",
+   "rubric": "T4",
+   "where": "s1c 5.5s, s3a 12.5s, s3c 15.5s to 16.0s, s5b 27.5s to 29.27s",
+   "evidence": "Read from full frames. In f0165.png the BEAUFORT SEA glyphs run to x about 1008. In f0375.png the COMMISSION ASKED glyphs run x about 505 to 1013. In f0465.png and f0480.png the KEPT WEEKLY glyphs start at x about 76. In f0825.png and f0878.png the 150 M glyphs end at x about 905. The safe zone is x 120 to 900.",
+   "note": "Four labels sit partly outside the horizontal safe zone."
+  },
+  {
+   "id": "c17",
+   "rubric": "T5",
+   "where": "s1b 2.0s, s4b 22.0s, s5b 28.5s to 29.27s, and every frame's tag",
+   "evidence": "Glyph heights read from full frames. The digits of '60 M' in f0060.png are about 45 px tall (y 995 to 1040). The digits of '50 M' in f0878.png are about 40 px tall (y 1025 to 1065). The ILLUSTRATION tag in f0000.png is a 36 px box (y 252 to 288) with glyphs about 18 px tall. The rule asks key numbers 90 px or more and text 48 px or more, and the brief's floor is 28 px.",
+   "note": "The key distance numbers are drawn well under key-number size, and the tag text is under the brief's 28 px floor."
+  },
+  {
+   "id": "c18",
+   "rubric": "detector 13",
+   "where": "s1c 4.0s, s2a 6.0s to 7.0s, s5a and s5b 25.0s to 28.0s",
+   "evidence": "In f0120.png the pickup (y 1255 to 1480) sits partly under the caption box (y 1130 to 1232). In f0180.png, f0195.png and f0210.png the controller and hands are under the caption. In f0750.png and f0795.png the bottom of the seal's 50 m ring and the road bend meet the caption box top at y about 1130.",
+   "note": "The caption covers the object that is acting at the moment it acts."
+  },
+  {
+   "id": "c19",
+   "rubric": "HOUSE",
+   "where": "s4b to s5a 21.0s to 23.5s, and every frame",
+   "evidence": "f0630.png, f0660.png and f0705.png show an orange-gold dot on the grader cab (near x 502, y 902 in f0630). Every frame from f0000.png onward carries the ILLUSTRATION tag in amber-gold type. The brief says 'gold ONLY on the 50 m and 150 m rings and the marker stake top'.",
+   "note": "Gold appears on two elements outside the three the brief reserves it for, which weakens gold as the signal for protected distance.",
+   "rubric_as_written": "house craft (gold)"
+  }
+ ]
+}

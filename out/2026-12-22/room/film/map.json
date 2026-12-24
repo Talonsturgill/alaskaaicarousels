@@ -1,0 +1,32 @@
+{
+ "note": "s1c locator inset, AK outline at screen x 620, y 330, w 400 via akProject; pin at the gazetteer point; label text BEAUFORT SEA set under the inset with the pin marking the place",
+ "shot": "s1c",
+ "projection": {
+  "type": "conicEqualArea",
+  "parallels": [
+   55,
+   65
+  ],
+  "rotate": [
+   154,
+   0
+  ],
+  "center": [
+   0,
+   50
+  ],
+  "scale": 698.793340691152,
+  "translate": [
+   236.8904131917706,
+   260.6101784159833
+  ]
+ },
+ "labels": [
+  {
+   "place": "Beaufort Sea",
+   "text": "BEAUFORT SEA",
+   "x": 284.4,
+   "y": 11.34
+  }
+ ]
+}

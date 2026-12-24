@@ -10,18 +10,18 @@ h2{left:80px;top:902px;width:600px;font-family:"Fraunces",serif;font-weight:560;
 .tag{font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:28px;letter-spacing:.05em;color:#15212D;white-space:nowrap;line-height:1}
 .counter{right:80px;top:74px;font-family:"JetBrains Mono",monospace;font-weight:500;font-size:22px;color:#4A5E70}
 .site{left:80px;top:1274px;font-family:"JetBrains Mono",monospace;font-weight:500;font-size:22px;color:#4A5E70}
-.honest{left:80px;top:136px;line-height:1.2;font-family:"JetBrains Mono",monospace;font-weight:500;font-size:22px;letter-spacing:.04em;color:#4A5E70;white-space:nowrap}
+.honest{left:80px;top:136px;line-height:1.2;font-family:"JetBrains Mono",monospace;font-weight:500;font-size:22px;letter-spacing:0;color:#4A5E70;white-space:nowrap}
 </style></head>
 <body data-ink='[{"hex":"#FFC72C","means":"what the rule gives the seal","state":"present"}]'>
 <canvas id="art" width="2160" height="2700"></canvas>
 <h2 class="t" id="hl">50 meters from a seal.<br>150 from a lair.</h2>
 <p class="t body" id="bd">Find a seal and work can't happen within 50 meters of it. A new route must avoid a suspected lair by 150. The lair gets a physical marker within 15 meters of the road's edge.</p>
 <div class="t tag" id="t50" style="left:92px;top:452px">50 M</div>
-<div class="t tag" id="t150" style="left:592px;top:262px">150 M</div>
-<div class="t tag" id="tmk" style="left:492px;top:584px">MARKER, WITHIN 15 M</div>
-<div class="t tag" id="told" style="left:838px;top:1112px;color:#4A5E70">OLD ROUTE</div>
+<div class="t tag" id="t150" style="left:496px;top:250px">150 M</div>
+<div class="t tag" id="tmk" style="left:80px;top:640px">MARKER, WITHIN 15 M</div>
+<div class="t tag" id="told" style="left:822px;top:880px;color:#4A5E70">OLD ROUTE</div>
 <div class="t tag" id="tseal" style="left:128px;top:196px">SEAL</div>
-<div class="t tag" id="tlair" style="left:560px;top:478px">SUSPECTED LAIR</div>
+<div class="t tag" id="tlair" style="left:538px;top:478px">SUSPECTED LAIR</div>
 <div class="t tag" id="tbar" style="left:80px;top:74px">100 M</div>
 <div class="t counter" data-decorative>05 / 09</div>
 <div class="t site" data-decorative>alaskaaihq.com</div>
@@ -43,14 +43,14 @@ window.renderReady = (async function () {
   var LAIR = [730, 430], SEAL = [176, 336], R150 = 150 * PXM, R50 = 50 * PXM, HALF = 6 * PXM;   // a 12 m road
   var route = AKICE.path([[800, 1420], [800, 1200], [768, 1000], [608, 812], [436, 664], [366, 480], [396, 250], [505, 60], [580, -60]], { per: 28 });
   var D = route.lattice(W, H, 60);
-  var quiet = AKICE.quiet([[60, 880, 640, 350], [80, 440, 110, 44], [580, 250, 130, 44], [480, 572, 360, 44], [548, 466, 290, 44], [116, 184, 100, 44], [826, 1100, 190, 44], [70, 62, 330, 170]], 120, 0.06);
-  var sast = AKICE.sastrugi({ wind: 64, amp: 1.15, len: 170, wid: 24, off: 0.5, swell: 5 });
+  var quiet = AKICE.quiet([[70, 896, 610, 320], [84, 446, 100, 36], [490, 246, 100, 36], [76, 636, 320, 36], [552, 472, 280, 36], [120, 190, 90, 36], [818, 876, 180, 36], [70, 66, 320, 150]], 70, 0.06);
+  var sast = AKICE.sastrugi({ wind: 64, amp: 1.2, len: 170, wid: 24, off: 0.5, swell: 2.4 });
   var lee = AKICE.lee();
   var G = AKICE.grid(W, H, function (x, y) {
     var d = D.data[y * (W + 1) + x];
     var h = sast(x, y) * quiet(x, y) * AKICE.ss(HALF + 2, HALF + 26, d);
-    h += AKICE.roadProfile(d, HALF, { cut: 0.5, berm: 1.15, bermW: 7 });
-    if (d < HALF - 1) h += 0.10 * Math.cos((d - 3.2) * 2.2) * AKICE.ss(HALF - 1, HALF - 4, d) + 0.05 * AK.simplex2(x / 7, y / 7);   // ruts and grader chatter
+    h += AKICE.roadProfile(d, HALF, { cut: 0.5, berm: 1.5, bermW: 9 });
+    if (d < HALF - 1) h -= 0.2 * Math.exp(-Math.pow((d - 4.2) / 1.7, 2)) * (0.45 + 0.55 * AKICE.ss(-0.5, 0.4, AK.simplex2(x / 90, y / 90)));   // one tyre lane each side, worn unevenly
     /* the lair: a snow drift over the chamber, with a tail downwind */
     var lx = x - LAIR[0], ly = y - LAIR[1];
     var along = lx * 0.9 - ly * 0.44, across = lx * 0.44 + ly * 0.9;
@@ -64,7 +64,7 @@ window.renderReady = (async function () {
   cx.setTransform(2, 0, 0, 2, 0, 0);
 
   /* the old route, straight on through the lair's ring: a ghost of scraped snow */
-  var OLD = [[800, 1200], [900, -40]];
+  var OLD = [[786, 1034], [850, -40]];
   cx.save(); cx.setLineDash([16, 12]); cx.lineCap = "butt";
   cx.strokeStyle = "rgba(74,94,112,0.55)"; cx.lineWidth = 2.5;
   cx.beginPath(); cx.moveTo(OLD[0][0] - HALF, OLD[0][1]); cx.lineTo(OLD[1][0] - HALF, OLD[1][1]);
@@ -78,7 +78,7 @@ window.renderReady = (async function () {
   AKICE.sealTop(cx, SEAL[0], SEAL[1], 44, -0.5, { seed: 1425 });
 
   /* the marker, 15 m off the road's edge on the lair side */
-  var near = route.pts.reduce(function (b, p) { var d = Math.hypot(p[0] - 366, p[1] - 480); return d < b[0] ? [d, p] : b; }, [1e9, null])[1];
+  var near = route.pts.reduce(function (b, p) { var d = Math.hypot(p[0] - 432, p[1] - 654); return d < b[0] ? [d, p] : b; }, [1e9, null])[1];
   var toL = [LAIR[0] - near[0], LAIR[1] - near[1]], tl = Math.hypot(toL[0], toL[1]); toL = [toL[0] / tl, toL[1] / tl];
   var EDGE = [near[0] + toL[0] * HALF, near[1] + toL[1] * HALF], STAKE = [EDGE[0] + toL[0] * 15 * PXM, EDGE[1] + toL[1] * 15 * PXM];
   AKICE.stakeTop(cx, STAKE[0], STAKE[1], 1.5);

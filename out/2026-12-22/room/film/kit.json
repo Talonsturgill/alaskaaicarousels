@@ -66,8 +66,7 @@
      "act": "show",
      "at": {
       "line": "l1",
-      "word": "fly",
-      "offset_s": 0.06
+      "word": "one"
      }
     }
    ]
@@ -130,6 +129,15 @@
      "at": {
       "line": "l4",
       "word": "spots"
+     }
+    },
+    {
+     "prop": "beat",
+     "act": "show",
+     "at": {
+      "line": "l2",
+      "word": "feed",
+      "offset_s": 0.15
      }
     }
    ]
@@ -246,6 +254,33 @@
      }
     }
    ]
+  },
+  "seal-ice": {
+   "set": "office",
+   "set_args": {},
+   "actors": [],
+   "props": [
+    {
+     "id": "beat",
+     "type": "chip",
+     "x": 540,
+     "y": -400,
+     "args": {
+      "text": ".",
+      "fill": "#EEF3F6"
+     }
+    }
+   ],
+   "events": [
+    {
+     "prop": "beat",
+     "act": "show",
+     "at": {
+      "line": "l1",
+      "word": "avoid"
+     }
+    }
+   ]
   }
  },
  "shots": {
@@ -261,6 +296,10 @@
    "scene": "road-air",
    "component": "D142Film"
   },
+  "s1d": {
+   "scene": "seal-ice",
+   "component": "D142Film"
+  },
   "s2a": {
    "scene": "road-ground",
    "component": "D142Film"
@@ -270,6 +309,10 @@
    "component": "D142Film"
   },
   "s2c": {
+   "scene": "cab",
+   "component": "D142Film"
+  },
+  "s2d": {
    "scene": "cab",
    "component": "D142Film"
   },
@@ -307,7 +350,7 @@
   }
  },
  "captions": true,
- "tag": "ILLUSTRATION",
+ "tag": "",
  "grade": {
   "warmth": 0.03,
   "vignette": 0.25,

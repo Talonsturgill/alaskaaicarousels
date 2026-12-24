@@ -1,0 +1,192 @@
+[
+  {
+    "slide": 7,
+    "verdict": "revise",
+    "encoding_reads": "yes: at 432 px four sparse gold-topped stakes stand over eight evenly spaced dark sockets on two identical tick axes, so 'fewer surveys than asked' reads before the tags are read.",
+    "transcription": [
+      "07 / 09",
+      "Asked for every third day.",
+      "Kept weekly.",
+      "Seven comment letters came in. The Marine Mammal Commission asked for a seal survey at least once every three days. The final rule keeps it at once a week. Separately, NMFS determined that sniffing dogs used to find seals under snow were impracticable.",
+      "WEEKLY, IN THE RULE",
+      "EVERY THIRD DAY, ASKED",
+      "SNIFFING DOGS, NOT REQUIRED",
+      "alaskaaihq.com"
+    ],
+    "transcription_diffs": [],
+    "frame_causes": {
+      "b": {
+        "ok": false,
+        "object": "the snow strip / snow ground behind the two day lines, x 0-1080, y 600-1350",
+        "where": "x 0-1080, y 600-1350 (tiles r2c1, r2c2, r3c1, r3c2)",
+        "why": "The largest object is still near-flat pale fill with isolated patches of smeared streaks (r2c2 x 700-900 y 590-640; r3c1 x 230-540 y 960-1250). No ridge carries a lit face and a blue lee face under the az 232 sun; the plan's 'relief lit by the raking sun' did not survive. The best-modelled things on the frame are the small sockets and paw prints, not the snow they sit in."
+      },
+      "c": {
+        "ok": false,
+        "where": "x 540-1080, y 1150-1350 (tile r3c2) and x 0-230, y 950-1300 (tile r3c1)",
+        "why": "The dog trail is a real event in the left-centre of the band, but the right half below SNIFFING DOGS, NOT REQUIRED is about 200 px of streak texture plus a soft blue gradient blob (centre about x 885, y 1215), and the left strip x 0-230 is a flat field with an out-of-focus blob. Neither is a declared quiet zone. 4a's stake shadows 'down across' the band moved up to y 742 under reconciliation, so the band needs its own modelled relief."
+      },
+      "d": {
+        "ok": false,
+        "where": "r3c1 x 250-540, y 1120-1260; r3c2 x 540-800, y 1220-1350; r1c1 x 350-540, y 20-120; r1c2 x 780-1000, y 0-60",
+        "why": "At 100 percent the sastrugi streaks still show zipper stair-step serration along their edges and read as one-directional brush scratches, not packed drifts. The hard straight reserve seams from round 1 are gone (the quiet-field edges now feather, r2c1 y 585-600 is a soft arc)."
+      }
+    },
+    "checklist_results": [
+      {"item": "exactly four stakes and eight empty holes on a shared day axis", "pass": true},
+      {"item": "the dog trail stops short of the strip", "pass": true},
+      {"item": "no statement that NMFS called every third day impracticable", "pass": true},
+      {"item": "stakes cast shadows consistent with the deck sun", "pass": true},
+      {"item": "body legible at 432 px", "pass": true},
+      {"item": "gold only on the four stake tops", "pass": true}
+    ],
+    "issues": [
+      {
+        "severity": "major",
+        "where": "snow ground x 0-1080, y 600-1350 (cause b)",
+        "problem": "The largest object is not modelled: flat pale fill with scattered streak smears, no lit/lee relief, so stakes and sockets sit on a blank ground (the doctrine's 'chart on blank ground' risk flag from field 13).",
+        "fix": "In slide-07.html raise the AKICE heightfield relief amplitude outside the text quiet field (x 60-920, y 120-560) to the slide 03 level and drop the multiply/quiet rect that still flattens y 600-1050; build sastrugi as low elongated ridges (heightfield bumps oriented at the wind axis) so the deck sun gives each a lit SW face and a #8FA9C4 lee, instead of painted streak strokes."
+      },
+      {
+        "severity": "major",
+        "where": "lower band x 540-1080, y 1150-1350 and x 0-230, y 950-1300 (cause c)",
+        "problem": "About 200 px of streak texture and two soft blue gradient blobs (near x 885, y 1215 and x 0-80, y 1250-1350) with no event; round 1 issue 5 is not fixed.",
+        "fix": "Remove the soft blob stamps; carry the modelled drift relief through this band and give it one event, for example a wind-scoured drift ridge from x 600 y 1350 rising to x 1080 y 1180 with a lit crest and a blue lee, or extend the dog trail's fade with two partly drifted-over prints at x 600-700, y 1200-1300."
+      },
+      {
+        "severity": "major",
+        "where": "streak texture, r3c1 x 250-540 y 1120-1260; r3c2 x 540-800 y 1220-1350; r1c1/r1c2 top band (cause d)",
+        "problem": "Zipper stair-step aliasing on streak edges at native scale; marks read as brush scratches running across the frame rather than packed drifts. Round 1 issue 4 not fixed.",
+        "fix": "Stop drawing sastrugi as thin stroked lines at 2x; shade them from the heightfield (or render the streak layer at 4x and downsample with imageSmoothingQuality 'high'), and blur the streak height map by 1 to 1.5 px before lighting so edges anti-alias."
+      },
+      {
+        "severity": "polish",
+        "where": "eight sockets, y 858, x 110-980",
+        "problem": "Each socket's lit far rim is a crisp white C-crescent with a thin dark arc outside it, so at 432 px they read slightly as a glyph-like 'dot and bracket' rather than a soft bowl.",
+        "fix": "Soften the rim: blur the stamp's rim height by 1 px and lower the outer dark arc opacity to about 30 percent so the far rim reads as lit wall, not an outline."
+      },
+      {
+        "severity": "polish",
+        "where": "paw trail end at x 245-285, y 1295-1320 vs site fixture 'alaskaaihq.com' x 80-264, baseline 1296",
+        "problem": "The two lowest prints sit 10 to 20 px from the end of the fixture, crowding it.",
+        "fix": "Start the trail at about x 330, y 1330 (shift the print path right 60 px) or clip prints below y 1270 left of x 300."
+      },
+      {
+        "severity": "polish",
+        "where": "stake 1 shadow tip at about x 200, y 668 under the tag 'WEEKLY, IN THE RULE'",
+        "problem": "The shadow tip runs up into the tag's baseline, a drawn tone under glyphs.",
+        "fix": "Move the tag up 14 px (baseline about y 646) or shift it right so it starts after x 230."
+      }
+    ],
+    "r1_followup": [
+      {"r1_issue": 1, "status": "partly", "evidence": "r2c1/r2c2: the strip now carries faint streak patches instead of total zero, but no lit/lee relief; stakes and holes still sit on near-flat fill."},
+      {"r1_issue": 2, "status": "fixed", "evidence": "r2c1/r2c2 y 800-840: sockets are now shaded stamps with a darker floor and lit far rim, no 1.2 px ink outline. Rim crescent still a bit crisp (polish)."},
+      {"r1_issue": 3, "status": "fixed", "evidence": "No hard straight seams at y 650, y 1025 or x 65 in r2c1, r2c2, r3c1; quiet-field boundaries now feather."},
+      {"r1_issue": 4, "status": "not fixed", "evidence": "r3c1 x 250-540 y 1120-1260 and r3c2 x 540-800 y 1220-1350 still show zipper serration on streak edges and one-direction scratch lay."},
+      {"r1_issue": 5, "status": "not fixed", "evidence": "r3c2 x 540-1080 y 1150-1350: streak texture plus a soft blob near (885, 1215); no event."},
+      {"r1_issue": 6, "status": "fixed", "evidence": "r3c1: prints are about 22-26 px with four toes and a shaded pad, alternating gait."},
+      {"r1_issue": 7, "status": "void by reconciliation", "evidence": "Line 46 sets text on top (headline y 150, body y 340); rendered as reconciled."}
+    ],
+    "strengths": [
+      "Copy matches copy.json exactly; type floor held; ink on snow is high contrast.",
+      "Four gold stakes over eight sockets on two identical 22-day axes: the wordless claim reads at thumb.",
+      "Stake shadows are long, blue, and fall to the upper right, consistent with the deck sun.",
+      "The dog trail stops short of the strip and now reads as dog prints."
+    ],
+    "score_0_10": 6.5
+  },
+  {
+    "slide": 8,
+    "verdict": "revise",
+    "encoding_reads": "yes: at 432 px five even rows of thirteen pale marks and, set apart below, four ink-dark ones read as a big routine count and a small grave one before any label is read.",
+    "transcription": [
+      "08 / 09",
+      "The rule allows",
+      "13 takes a year.",
+      "A take is a legal count. NMFS authorized 65 takes by harassment over five years, and four by serious injury or death. It put that at under 0.01 percent of the ringed seal stock.",
+      "65 BY HARASSMENT, 13 A YEAR",
+      "YEAR 1",
+      "YEAR 2",
+      "YEAR 3",
+      "YEAR 4",
+      "YEAR 5",
+      "4 BY SERIOUS INJURY OR DEATH",
+      "alaskaaihq.com"
+    ],
+    "transcription_diffs": [],
+    "frame_causes": {
+      "b": {
+        "ok": false,
+        "object": "the tally field of 65 hollows, x 230-1000, y 584-888",
+        "where": "x 230-1000, y 584-888 (tiles r2c1, r2c2)",
+        "why": "The keyline and the offset exterior blue crescent are gone, but each hollow is a uniformly blue-grey disc several L* darker than the snow with a bright crescent and a hairline dark arc outside its NE edge. At 432 px they read as grey pearls or buttons, not shallow thumb-pressed bowls; a real hollow under a 9 degree sun would be mostly snow-valued with a blue crescent only on its SW (near) wall and a lit NE wall."
+      },
+      "c": {
+        "ok": false,
+        "where": "x 0-700, y 1060-1350 (tiles r3c1, r3c2)",
+        "why": "The stake and its shadow at (800, 1180) are an event, but the 'wind drift' that should carry the rest of the band renders as a lone blurred blue stroke from about (280, 1210) to (640, 1065), parallel to the stake shadow with no caster, so it reads as an orphan shadow, not a drift with lit crest and lee. Below it, x 0-540 y 1220-1350 is streak texture and a soft blob."
+      },
+      "d": {
+        "ok": false,
+        "where": "r3c2 x 750-1080, y 990-1250; r3c1 x 0-150, y 1150-1350; r1c1 x 0-150, y 0-270; r2c2 x 630-1080, y 495-560",
+        "why": "Streak edges still show zipper stair-step serration at native scale and read as scratch lay across the frame. In r2c2 the streak patch above the field begins with a straight diagonal cut at about x 630, y 515-550, a soft reserve edge."
+      }
+    },
+    "checklist_results": [
+      {"item": "exactly 65 hollows in five rows of 13, and exactly four filled marks", "pass": true},
+      {"item": "the two groups are separate and separately tagged", "pass": true},
+      {"item": "69 appears nowhere", "pass": true},
+      {"item": "hollows read as pressed forms at 432 px", "pass": false},
+      {"item": "body defines a take before the numbers", "pass": true},
+      {"item": "gold only on the stake top", "pass": true}
+    ],
+    "issues": [
+      {
+        "severity": "major",
+        "where": "tally field x 230-1000, y 584-888 (cause b)",
+        "problem": "Hollows read as tinted pearls/buttons at 432 px: the whole bowl floor is filled blue-grey and the lit rim crescent sits outside the disc edge with a dark hairline beyond it.",
+        "fix": "In the akiceroad.js stamp for these 65 hollows, drop the floor tint so the bowl bottom shades from the heightfield only (floor within about 6 L* of #EEF3F6), increase stamp depth so the SW inner wall takes a #8FA9C4 to #5D7891 crescent, keep the NE inner wall lit #FAFCFD, and remove the outer dark arc stroke."
+      },
+      {
+        "severity": "major",
+        "where": "lower band x 0-700, y 1060-1350 (cause c)",
+        "problem": "The wind drift renders as a casterless blue shadow stroke parallel to the stake's shadow, reading as a missing second stake; the rest is streak texture and a blob.",
+        "fix": "Build the drift as a heightfield ridge (long low gaussian along the wind axis) so it shades with a lit SW face and a blue NE lee under az 232 el 9, instead of a painted blue stroke; remove the soft blob near x 80-200, y 1230-1300."
+      },
+      {
+        "severity": "major",
+        "where": "streak texture, r1c1, r3c1, r3c2 (cause d)",
+        "problem": "Zipper aliasing on streak edges and scratch-like lay; a straight diagonal cutoff on the streak patch at about x 630, y 515-550. Round 1 issue 4 not fixed.",
+        "fix": "Shade sastrugi from a blurred heightfield (blur 1 to 1.5 px before lighting) or supersample the streak layer at 4x and downsample; feather the quiet-field mask by 40 px where it meets the patch above the field."
+      },
+      {
+        "severity": "polish",
+        "where": "four filled marks x 80-300, y 1015-1065",
+        "problem": "Black disc, blue ring, white rim crescent and a specular arc together read slightly as eyeballs or buttons rather than meltwater in a pressed hollow.",
+        "fix": "Narrow the blue ring to the SW wall only (crescent, not full ring), and lower the white outer crescent to the inner NE wall."
+      },
+      {
+        "severity": "polish",
+        "where": "headline and body, y 160-440",
+        "problem": "Text mass centred near y 300, against the deck rule of centre y 450 or lower; no reconciliation line moves it for this slide.",
+        "fix": "Shift headline and body down about 60 px (headline top y 220) and close the gap to the field tag accordingly, or accept as declared in the dossier layout map."
+      }
+    ],
+    "r1_followup": [
+      {"r1_issue": 1, "status": "partly", "evidence": "r2c1/r2c2: no ink keyline and no exterior NE blue crescent drop shadow, but the filled blue disc floor still reads as a pearl/button rather than a pressed bowl at 432 px."},
+      {"r1_issue": 2, "status": "partly", "evidence": "r3c1 y 1015-1065: marks now sit in hollows with a rim and a glint, no offset blurred disc; still read a little as buttons."},
+      {"r1_issue": 3, "status": "partly", "evidence": "No hard panels at y 545, x 1010 or the rounded corner at y 920; one straight diagonal cut on the streak patch at about x 630, y 515-550 in r2c2."},
+      {"r1_issue": 4, "status": "not fixed", "evidence": "r3c2 x 750-1080 y 990-1250 and r1c1 left edge still show zipper serration and scratch lay."},
+      {"r1_issue": 5, "status": "partly", "evidence": "Stake with scour tail at (800, 1180) is a real event; the drift reads as an orphan shadow stroke and x 0-540 y 1220-1350 is still eventless texture."},
+      {"r1_issue": 6, "status": "fixed", "evidence": "Body now ends 'under 0.01 percent of the ringed seal stock.' with no one-word line; field tag 1 sits about 80 px below the body."},
+      {"r1_issue": 7, "status": "not fixed", "evidence": "Text mass still centred near y 300 (headline top about y 162, body end about y 440); polish only."}
+    ],
+    "strengths": [
+      "Headline correction landed: 'The rule allows 13 takes a year.' and the body defines a take before the numbers.",
+      "Exactly 65 in five rows of 13 and four filled marks, separated by about 150 px and separately tagged; 69 appears nowhere.",
+      "Four ink marks are the darkest thing on the frame and pull the eye last, as the eye path wants.",
+      "Gold only on the stake top; the stake shadow falls upper right, consistent with the deck sun."
+    ],
+    "score_0_10": 6.0
+  }
+]
