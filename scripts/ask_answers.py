@@ -1390,6 +1390,11 @@ def hay_seed(row):
     return h
 
 
+# The shipped row omits a field holding exactly this value (ship, unship_row,
+# and the matching rebuild in site_build.py beside the statusLabel table).
+EMPTY_DEFAULTS = {"on": "", "onLabel": "", "role": "", "where": "", "alias": [], "at": None}
+
+
 def ship(out):
     """The payload as the page receives it (2026-10-08, No.81).
 
@@ -1432,6 +1437,14 @@ def ship(out):
              if not (k == "kind" and v == KIND_LABEL.get(r.get("kindKey"), "decision"))
              and not (k == "agency" and isinstance(r.get("agencies"), list)
                       and v == (r["agencies"][0] if r["agencies"] else ""))}
+        # A field left at its empty value (no headline date, no place, no
+        # alias, no map point) ships absent and the page puts the empty value
+        # back, and `checked` ships only when it differs from `moved` (the
+        # page copies `moved` back). Lossless, and it bought the room No.141's
+        # Cook Inlet LNG docket item needed (2026-12-23, 1,460 bytes over).
+        r = {k: v for k, v in r.items()
+             if not (k in EMPTY_DEFAULTS and v == EMPTY_DEFAULTS[k])
+             and not (k == "checked" and v and v == r.get("moved"))}
         rows.append(r)
     # A catalogued question names its decision by id, and every decision
     # carries about seventeen of them, so each id went out seventeen times
@@ -1498,6 +1511,11 @@ def unship_row(r, ol=None):
         r["agency"] = (r.get("agencies") or [""])[0]
     if "statusLabel" not in r:
         r["statusLabel"] = STATUS_LABEL.get(r.get("status"), r.get("status"))
+    for k, v in EMPTY_DEFAULTS.items():
+        if k not in r:
+            r[k] = list(v) if isinstance(v, list) else v
+    if "checked" not in r:
+        r["checked"] = r.get("moved") or ""
     return r
 
 
@@ -1744,8 +1762,8 @@ def self_test():
           [unship_route(e, shipped["index"]) for e in shipped["q"]] == out["q"],
           f"{sum(1 for a, b in zip(shipped['q'], out['q']) if a != b)} of {len(out['q'])} routes shortened")
     check("the shipped rows rebuild their labels and outlets",
-          all({k: unship_row(sr, shipped.get("ol")).get(k) for k in ("kind", "agency", "statusLabel", "outlets")}
-              == {k: r.get(k) for k in ("kind", "agency", "statusLabel", "outlets")}
+          all({k: unship_row(sr, shipped.get("ol")).get(k) for k in ("kind", "agency", "statusLabel", "outlets", "checked", *EMPTY_DEFAULTS)}
+              == {k: r.get(k) for k in ("kind", "agency", "statusLabel", "outlets", "checked", *EMPTY_DEFAULTS)}
               for sr, r in zip(shipped["index"], out["index"])))
     check("no decision id is a bare row number", not any(r["id"].startswith("#") for r in rows))
     blob = json.dumps(shipped, separators=(",", ":"))
