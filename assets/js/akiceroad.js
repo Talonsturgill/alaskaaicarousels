@@ -59,7 +59,7 @@
       var u = (x * sw - y * cw), v = (x * cw + y * sw);      // u along the wind
       var wob = 9 * AK.simplex2(u / 310 + off, v / 260 - off);
       var n = AK.fbm2(u / len + 3.1 + off, (v + wob) / wid - 1.7, { octaves: 4 });
-      var r = 1 - Math.abs(n); r = r * r * r;                // sharp crest lines
+      var r = 1 - Math.sqrt(n * n + 0.004); r = r < 0 ? 0 : r; r = r * r * (0.55 + 0.45 * r);  // crest lines, rounded so they read as drifts not scratches
       var n2 = AK.fbm2(u / (len * 0.45) - 8.2, (v - wob) / (wid * 0.42) + 4.4 + off, { octaves: 3 });
       var patch = ss(-0.25, 0.35, AK.simplex2(x / 420 + 11 + off, y / 380 - 5));   // bare polished patches between drifts
       return amp * patch * (r * 1.0 + 0.32 * n2) + swell * AK.simplex2(x / 540 - 2 + off, y / 470 + 6);
@@ -76,6 +76,7 @@
         var r = rects[k];
         var dx = Math.max(r[0] - x, 0, x - (r[0] + r[2])), dy = Math.max(r[1] - y, 0, y - (r[1] + r[3]));
         var d = Math.sqrt(dx * dx + dy * dy);
+        d *= 1 + 0.6 * AK.simplex2(x / 190 + 3.3 + k, y / 170 - 7.1);
         var t = floor + (1 - floor) * ss(0, feather, d);
         if (t < m) m = t;
       }
@@ -147,7 +148,7 @@
     for (var j = 0; j < gh; j++) {
       for (var i = 0; i < gw; i++) {
         var h0 = h[j * gw + i], occ = 0;
-        for (var s = 1.25; s <= maxD; s += (s < 8 ? 1.25 : 2.5)) {
+        for (var s = 1; s <= maxD; s += (s < 10 ? 1 : 2)) {
           var x = i + dx * s, y = j + dy * s;
           if (x < 0 || y < 0 || x > gw - 1 || y > gh - 1) break;
           var xi = x | 0, yi = y | 0, fx = x - xi, fy = y - yi;
@@ -158,6 +159,19 @@
           if (d > occ) { occ = d; if (occ > soft) break; }
         }
         out[j * gw + i] = 1 - ss(0, soft, occ);
+      }
+    }
+    /* two separable box passes: the march decides lit or not per lattice node,
+     * and an unblurred decision prints the lattice as a staircase on every edge */
+    var tmp = new Float32Array(gw * gh);
+    for (var pass = 0; pass < 2; pass++) {
+      for (j = 0; j < gh; j++) for (i = 0; i < gw; i++) {
+        var q = j * gw + i;
+        tmp[q] = (out[q - (i > 0 ? 1 : 0)] + 2 * out[q] + out[q + (i < gw - 1 ? 1 : 0)]) * 0.25;
+      }
+      for (j = 0; j < gh; j++) for (i = 0; i < gw; i++) {
+        q = j * gw + i;
+        out[q] = (tmp[q - (j > 0 ? gw : 0)] + 2 * tmp[q] + tmp[q + (j < gh - 1 ? gw : 0)]) * 0.25;
       }
     }
     return out;
@@ -284,15 +298,15 @@
       ctx.moveTo(len * 0.5, 0);
       ctx.bezierCurveTo(len * 0.46, -w * 0.42, len * 0.2, -w * 0.56, 0, -w * 0.52);
       ctx.bezierCurveTo(-len * 0.26, -w * 0.48, -len * 0.4, -w * 0.2, -len * 0.5, -w * 0.1);
-      ctx.lineTo(-len * 0.6, -w * 0.26); ctx.lineTo(-len * 0.57, 0); ctx.lineTo(-len * 0.6, w * 0.26); ctx.lineTo(-len * 0.5, w * 0.1);
+      ctx.quadraticCurveTo(-len * 0.57, -w * 0.15, -len * 0.61, -w * 0.07); ctx.lineTo(-len * 0.61, w * 0.07); ctx.quadraticCurveTo(-len * 0.57, w * 0.15, -len * 0.5, w * 0.1);
       ctx.bezierCurveTo(-len * 0.4, w * 0.2, -len * 0.26, w * 0.48, 0, w * 0.52);
       ctx.bezierCurveTo(len * 0.2, w * 0.56, len * 0.46, w * 0.42, len * 0.5, 0);
       ctx.closePath();
     }
     /* fore flippers */
     ctx.fillStyle = "#4F4B47";
-    ctx.beginPath(); ctx.ellipse(len * 0.16, -w * 0.58, len * 0.1, w * 0.16, -0.6, 0, 6.2832); ctx.fill();
-    ctx.beginPath(); ctx.ellipse(len * 0.16, w * 0.58, len * 0.1, w * 0.16, 0.6, 0, 6.2832); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(len * 0.14, -w * 0.6, len * 0.13, w * 0.2, -0.7, 0, 6.2832); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(len * 0.14, w * 0.6, len * 0.13, w * 0.2, 0.7, 0, 6.2832); ctx.fill();
     body();
     /* lit from the sun side: gradient across the body in screen space */
     var L = I.lightVec(I.SUN.az, 30), ca = Math.cos(-ang), sa = Math.sin(-ang);
