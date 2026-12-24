@@ -9899,3 +9899,7 @@ refuses a plain WebFetch from this container (HTTP 403), same as
 - A light snow ground with an empty lower third reads as unfinished. The scorer named dead snow under the type on 01, 03 and 08 in both cycles, and one craft cycle on 06, 01, 03 and 08 left artwork at 6.
 - Two library rebuilds of the pickup still read as low-poly primitives. A vehicle on a breather frame needs glass, a readable bed and a contact shadow under each tyre, and a road sign belongs in the lit scene, not in the DOM.
 - The review cap was reached after pixel round 1; round 2 ran only by the main session's override on the owner's holiday message. The scorer was the only eye on the final repair pass, and the deck shipped at 8.01 against 8.0 after three rounds.
+
+## 2026-12-22 (No.142, deck Reel and delivery, December 24th)
+- The deck Reel's final render keyed the picture to the film's word times but left the effects at the plan's times, so the tick and the chime landed 4 frames late (A7), and an abandoned-road trace kept for meaning was never named in the plan (P4). When a render moves an action off the plan's times, move its sfx cue in the same edit and name every drawn prop in props_and_labels. The cut was released at the cap at 71 of 85 with five hard fails.
+- An extra daytime run that fills an empty deck slot still meets the rolling X cap: an X post at noon Alaska time counts against the next night's morning X series. X was held so the scheduled run keeps its allowance, and the other nine platforms filled the day's empty carousel windows.

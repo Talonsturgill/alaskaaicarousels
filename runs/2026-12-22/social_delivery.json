@@ -1,0 +1,68 @@
+{
+ "edition_id": "2026-12-22",
+ "edition": "No.142",
+ "checked_at": "2026-12-24T19:15:00Z",
+ "run_note": "Extra run fired by hand on the morning of December 24th, filed in the open 2026-12-22 slot. Posted only where the guards allowed and tonight's scheduled run keeps its windows, pace and X allowance. Deck only: no velocity, roundup or agency lane in this run.",
+ "reel": "released at the review cap as best cut: director_room cut 2026-12-24T19:00:38Z, total 71 of 85, hard fails A7 H3 M1 P4 T5, review_round 2, released_why review reached ten percent of the run's spend",
+ "video": {
+  "path": "out/2026-12-22/room/film/final/film.mp4",
+  "sha256": "51cbc8094b359ad1f4bbf9ac30a21a95d5d1e04497ac242ac4c3781e38f30f35",
+  "square_path": "out/2026-12-22/room/film/final/film_square.mp4",
+  "square_sha256": "ac293a7516ef32e6ca2ae868ad7db9ecea8fb7ab68c72627519a85612e5fa856",
+  "seconds": 31.4
+ },
+ "music": "Bathed in the Light",
+ "track_id": "bathed_in_the_light",
+ "music_log": "kept",
+ "credit": "Music \"Bathed in the Light\" by Kevin MacLeod (incompetech.com) / Licensed under CC BY 4.0, creativecommons.org/licenses/by/4.0 / Trimmed and mixed for this video",
+ "credit_on_picture": "confirmed by eye on film.mp4 at 31.0 s and film_square.mp4 at 30.0 s",
+ "voice": "Sulafat via gemini-3.1-flash-tts-preview",
+ "narration_source": "out/2026-12-22/room/narration.json",
+ "voice_over_music_db": 22.3,
+ "sound_check": "pass",
+ "motion_check": "pass",
+ "deck_format": "video on facebook, instagram, tiktok, youtube, linkedin (square), x (square), threads, bluesky, telegram (square); designed pin on pinterest",
+ "story_guard": "clear on every platform at upload (x previewed clear on the rewritten X copy but was held, see platforms.x)",
+ "route": {
+  "profile": "alaska_ai",
+  "facebook_page_id": "2003130316607965",
+  "linkedin_org": "urn:li:organization:117084989",
+  "facebook_pin": "2003130316607965 (matches)",
+  "linkedin_pin": "urn:li:organization:117084989 (matches)",
+  "state_branch": "initialized and verified"
+ },
+ "connected": {
+  "threads": "CONNECTED",
+  "bluesky": "CONNECTED",
+  "pinterest": "CONNECTED (brand board 257760847362320801)",
+  "telegram": "CONNECTED",
+  "discord": "NOT_CONNECTED"
+ },
+ "platforms": {
+  "linkedin": {"state": "SCHEDULED", "request_id": "a515dd576c1f402089d3fea918e582cd", "job_id": "9b9c2f211042401c99c8633bd49ec6ee", "scheduled_utc": "2026-12-24T20:30:00Z", "scheduled_alaska": "Thu 2026-12-24 11:30 AKST", "media": "square reel", "first_comment": "SCHEDULED, verified by the next run"},
+  "facebook": {"state": "SCHEDULED", "request_id": "8d8fdcd19e61416987874ab2a7f891d5", "job_id": "5d3546ca5fe34039aa63efedd4e376ba", "scheduled_utc": "2026-12-25T04:00:00Z", "scheduled_alaska": "Thu 2026-12-24 19:00 AKST", "media": "reel"},
+  "instagram": {"state": "SCHEDULED", "request_id": "5afef775c2f840eea8c5e8cfb1464dac", "job_id": "f51156b43eb7497791b327211319942d", "scheduled_utc": "2026-12-25T02:00:00Z", "scheduled_alaska": "Thu 2026-12-24 17:00 AKST", "media": "reel"},
+  "tiktok": {"state": "SCHEDULED", "request_id": "284eb5be0f8e486aa136c576d19639ed", "job_id": "eb5e093c2e774720b48b6059ea4fced3", "scheduled_utc": "2026-12-25T04:00:00Z", "scheduled_alaska": "Thu 2026-12-24 19:00 AKST", "media": "reel"},
+  "youtube": {"state": "SCHEDULED", "request_id": "d51cc2a1718e4f0fba4ec856c89d5f2e", "job_id": "87e16ac532de4c7aae0a6bfe0e5088b8", "scheduled_utc": "2026-12-25T03:30:00Z", "scheduled_alaska": "Thu 2026-12-24 18:30 AKST", "media": "reel", "human_pace": "moved from 22:00Z by the 120 minute YouTube spacing"},
+  "x": {"state": "HELD", "reason": "not posted to keep tonight's X allowance whole: an anchor at 21:00Z December 24th would sit inside the rolling 24 hour cap of 10 that tonight's run's December 25th X posts are counted against (7 alaska_ai X posts already published or scheduled between 14:15Z December 24th and 04:30Z December 25th). The X series is held with it (segment 1 already passed)."},
+  "threads": {"state": "SCHEDULED", "request_id": "070d2c5dd555461bb3e7630dd63212f0", "job_id": "116481d658a9422c8655fab2d55a6827", "scheduled_utc": "2026-12-24T19:21:35Z", "scheduled_alaska": "Thu 2026-12-24 10:21 AKST", "media": "reel", "human_pace": "moved 20 minutes from a threads post at 19:01Z"},
+  "bluesky": {"state": "SCHEDULED", "request_id": "1259086a549e40e98cf881767396ce85", "job_id": "b7bacd99fd5d43a388cb988bf9f57ce7", "scheduled_utc": "2026-12-25T05:00:00Z", "scheduled_alaska": "Thu 2026-12-24 20:00 AKST", "media": "reel"},
+  "pinterest": {"state": "SCHEDULED", "request_id": "6de408028f6944fea8d3012a86a539b6", "job_id": "a4910e06626d4b489d06ba03778e295a", "scheduled_utc": "2026-12-25T03:00:00Z", "scheduled_alaska": "Thu 2026-12-24 18:00 AKST", "media": "designed pin (silent), runs/2026-12-22/pinterest/pin-01.jpg"},
+  "telegram": {"state": "PUBLISHED", "request_id": "7643cfbc42a74e83910bc076c9febc98", "job_id": "32d5a2f7fa3d475abe41ac8984c0674c", "post_url": "https://t.me/alaskaaihq/139", "platform_post_id": "139", "media": "square reel"},
+  "discord": {"state": "NOT_CONNECTED", "reason": "no Discord account on profile alaska_ai"}
+ },
+ "x_series": {
+  "1": "SKIPPED: 7:45 a.m. slot already passed today",
+  "2": "HELD with the anchor (tonight's X allowance)",
+  "3": "HELD with the anchor (tonight's X allowance)"
+ },
+ "stories": "NOT_APPLICABLE (the deck posts no Story frames)",
+ "linkedin_mentions": "ran, no registry organization named, plain caption",
+ "linkedin_first_comment": "The full story and every source we checked https://alaskaaihq.com/archive/2026-12-22/?c=li",
+ "caption_gate": ["linkedin title: joined the opening lines so the first 250 characters read as one paragraph"],
+ "alert_ask": "not carried (Instagram posts Thursday December 24th Alaska time)",
+ "alert": "none (no deadline or open window in this edition)",
+ "gmail_draft": "not updated with this receipt: the owner's instruction for this extra run is that the existing draft is not altered",
+ "manifests_dir": "out/2026-12-22/social/manifests",
+ "note": "Every post lands in December 24th's carousel windows, which the 2026-12-23 deck left empty (story rule REPEAT on every platform). Tonight's run fires about 06:00Z December 25th and schedules into December 25th's windows, more than 10 hours after the last of these (bluesky 05:00Z), so its windows and human pace are untouched."
+}
