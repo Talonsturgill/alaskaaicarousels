@@ -1,80 +1,61 @@
-# Handoff, No.141 deck Reel, animatic stage (2026-12-23)
+# Handoff, No.141 deck Reel, animatic r2 (2026-12-23)
 
-## Blocked: the animatic is NOT submitted. The orchestrator has to decide.
+## Done and locked
+- Animatic submitted and measured: `out/2026-12-23/reel/video/animatic_r2.mp4` (38.8 s, sound_check pass,
+  motion_check pass: 13 compositions, dominant share 0.205, voice 22.4 dB over music and effects,
+  -15.9 LUFS, peak -2.8 dBTP). Stem `animatic_r2.mp4.voice.flac`, checks `animatic_r2.mp4.checks.json`,
+  sheet `animatic_r2.mp4.sheet.jpg`, silent picture `animatic_r2_silent.mp4`. Room is now at round `room`.
+- film: `out/2026-12-23/reel/film_r2.json`, prepped from `room/scene_plan.json` r2 and `reel/kit_r2.json`
+  (generator `reel/build/kit_gen_r2.py`). `film.json`, `film_tail.json` and `kit.json` are untouched.
+- `reel/film_r2_mix.json` is film_r2.json with only the music cue changed (see Music). It was the mix input.
+- Engine: /home/user/velocity-worktree/out/velocity/engine/video-engine. `install --custom` was run after
+  the last edit, and the other editions' V1 to V3 files were kept.
+- Custom folder `out/2026-12-23/reel/custom/`: every V141 component was rebuilt for r2. V141Bank draws
+  s1-a, s4-a (the reverse, rot 90), s5-c, s6-b and s6-c, with haze on a matched 30 m cell grid (6 in 100 sand,
+  22 in 100 rock) and only the rock haze deepening in s5-c. s1-a and the settled s6-c share one framing
+  (cell centre 520, 935). V141GulfRelief draws s1-b and s1-c with no haze. V141Plotter draws s2-b as a plan
+  view with one ping and no fan. V141CellGrid draws s2-c to s5-b, hatching wrong calls in place with no flip,
+  stripe or tilt. V141Wheelhouse draws s2-a and s6-a. Common Tag: top at y 262, 48 px. Every label is 48 px
+  or more and its plate is clamped inside x 120 to 900. All text sits between y 262 and 1110.
+- Stills: `out/2026-12-23/reel/stills_r2/index.json`, 36 frames: frame 0, every shot, ONE CELL (f0316,
+  10.53 s), the payoff (f1061, f1075, f1100, f1140) and the last frame (f1163).
+- Map: `reel/map.json` is unchanged (GULF OF ALASKA at map-local 2380, 1440). Only the s1-c camera changed,
+  so the label is never clamped off its point.
 
-Two gates clash, and the room won't take the one fix that works in round `animatic`:
+## Music (A9)
+`video_kit.py voice --no-log` ignores plan.music.track_id and picked covert_affair. I mixed by calling
+`deck_reel.py` with the same arguments `video_kit voice` builds, plus `--track blue_feather --music-skip
+224.151 --music-fade 0.12 --no-log`. The cue moves 416 beats (whole bars) on from the fitted 7.86 s, so
+the beat grid and downbeats are unchanged. blue_feather is 278 s long, not too short: the final phrase
+ends near 35.3 s, and the ring-out decays to -43 LUFS on the last frame. That is the track's real ending,
+and the mix reports real_ending true. The drop at 28.08 is gone.
+OPEN: `room/scene_plan.json` still says `real_ending: false`, skip 7.86, "too short for its real ending",
+because the room refuses a plan in this round. At render: either submit the plan with music
+`{skip_s: 224.151, fade_s: 0.12, real_ending: true, ending: "The track's real ending lands on the last
+frame."}`, or mix with the same deck_reel command (with `--track blue_feather`, because video_kit voice
+alone picks another track).
 
-1. `video_kit.py voice` (deck_reel build_film) refuses any mix at the plan's length (35.7 s):
-   `deck_reel: re-time the film so every line fits its scene (run --measure for each line's length)
-     line 6 needs 6.7s, its scene gives 5.8s`
-   The rule (deck_reel.py line 614): each line needs `start + seconds + 0.3 <= next start` (for the last
-   line, `video length - 1.0`), with 0.02 s slack. Line 6 starts at 28.86 and its locked take is 6.36 s,
-   so the video has to be at least 36.50 s. The plan's `length_s` is 35.7, which leaves 0.48 s after the
-   last word. That passes validate (L1 allows up to 2.0 s) but the mixer won't accept it.
-2. `submit animatic` refuses a video more than 0.5 s off `plan.length_s`. The most it accepts is 36.2 s,
-   which is still too short for item 1.
-3. The fix is a plan with a longer tail. I tried it and the room refused it:
-   `REFUSED  the room is at round 'animatic'; this step belongs to plan or room or render or cut`
+## Preflight (not a gate for deck)
+Estimate 76 of 92. No hard fails: M5, FACT and T1 are clean. Six items fail, all from plan or voice data:
+links_but_therefore, one_fact_per_sentence, one_signal_per_word, moving_holds_one_focal,
+lengths_vary_payoff_hold, pace_pause and length_l3 (38.8 s). loops_to_frame_0 passes.
 
-The proposed plan is ready and validated: `out/2026-12-23/reel/scene_plan_tail.json`
-(`scene_plan.py validate` PASS, 0 hard fails, 1 note A8). It changes two things and leaves every word
-alone:
-- s6-c is 0.85 s longer (payoff hold, ring closes on "rock" and holds), so `length_s` goes to 36.55.
-- Every sfx gets `gain_db: -26`. At the default -18 dB, the sfx counted as music while the voice spoke
-  and the sound check failed: `the voice sits 20.5 dB over the music while it speaks, want 21 to 26`.
-  At -26 it passes at 22.4 dB.
-
-The animatic for that plan is rendered, mixed and checked:
-- `out/2026-12-23/reel/video/animatic_tail.mp4` (36.57 s, sound_check pass, motion_check pass: 11
-  compositions, dominant share 0.12)
-- stem `out/2026-12-23/reel/video/animatic_tail.mp4.voice.flac`, checks
-  `animatic_tail.mp4.checks.json`, sheet `animatic_tail.mp4.sheet.jpg`
-
-Once the room can take the plan (orchestrator's call: reopen round plan, or `revoice --to voice`,
-which re-locks), the steps are:
-`director_room.py submit 2026-12-23 plan out/2026-12-23/reel/scene_plan_tail.json`, then
-`director_room.py submit 2026-12-23 animatic out/2026-12-23/reel/video/animatic_tail.mp4 --stem out/2026-12-23/reel/video/animatic_tail.mp4.voice.flac`.
-Nothing needs re-rendering, because the picture was built from that plan (`film_tail.json`).
-
-## Done and locked (files)
-- Engine: /home/user/velocity-worktree/out/velocity/engine/video-engine. `video_kit.py install
-  --custom` was run, and the other editions' V1 to V3 files were kept.
-- Custom folder: `out/2026-12-23/reel/custom/`. It holds V141GulfRelief, V141Wheelhouse, V141Plotter,
-  V141CellGrid and V141Bank, plus the helpers V141Common.tsx, V141Util.ts, V141Img.ts (real DEM relief,
-  generated) and V141Bank_img.ts (procedural seabed, generated). The generators are in
-  `out/2026-12-23/reel/build/` (gen_relief.py, gen_bank.py, gen_lattice.py, kit_gen.py, proj.py).
-- kit: `out/2026-12-23/reel/kit.json`. It sets `tag ""`. Each component draws its own tag: none on the
-  real map, "ILLUSTRATION" on the wheelhouse and plotter, "ILLUSTRATION, TO SCALE" on the grid and bank
-  and on the second half of s2-c.
-- film.json: `out/2026-12-23/reel/film_tail.json` is the one in use. `film.json` is the 35.7 s version
-  and can't be mixed.
-- Map: `out/2026-12-23/reel/map.json`, also copied as `stills/map.json`. `geo_check check` says OK.
-  GULF OF ALASKA sits at map-local (2380, 1440), akProject w = 3580, inside the gazetteer area. Kodiak is
-  drawn but not labelled.
-- Stills (from film_tail): `out/2026-12-23/reel/stills/index.json`, 20 frames covering frame 0, every
-  scene, the payoff (f1040, f1070) and the last frame (f1095).
-- `out/2026-12-23/reel/video/animatic_silent.mp4` is the 35.7 s picture. It can't be voiced (item 1).
-
-## Preflight
-`film_preflight` on animatic_tail with scene_plan_tail: estimate 80 of 92, no hard fails (M5, FACT and
-T1 clean). It failed on links_but_therefore, one_fact_per_sentence and length_l3, which come from the
-locked voice as expected. It also failed on one_signal_per_word, moving_holds_one_focal and
-downbeats_real_ending (6 of 16 cuts on the beat), which are plan data. The render fixed
-loops_to_frame_0: the last 0.5 s settles into frame 0 (the Gulf, the gold point and ring).
-
-## Next step `director_room.py status` prints
-"`video_kit.py music` (track, beats, snapped cuts), `film_preflight.py` until 92, then render a cheap
-animatic with the real voice, timing, music and effects; `submit EDITION animatic animatic.mp4 --stem
-voice.wav`" (round animatic, attempt 1).
+## Next step (`director_room.py status`)
+First look. naive-viewer, critic-swipe, critic-craft and fact-checker write notes (`submit notes ROLE`),
+the moderator merges them, the director answers (`submit debate`), then the video-judge scores
+(`submit score`, round_cap 1).
 
 ## Open notes
-- Kit sheet corrections. Section 7 says the voice sits "15 to 24 dB" over the music. The gate wants
-  21 to 26, and sfx count as music. The 1.3 s tail rule in deck_reel is not in the sheet either.
-- Word times come from film.json, which is measured from the takes, not from voice_timing. "sonar" is at
-  8.47 s, before s2-b opens at 8.535, so the kit event uses `offset_s: 0.25`.
-- Captions draw "Fisheries'" from the kit.
-- Track: topi_reta_flower_power ("Back to the Flower Power", CC0). The music log is off (--no-log).
+- The mixer's transcript heard line 4 as "sand and mud pours are about 94% precise". The locked take may
+  say "pours" for "calls". The fact-checker and judge should listen at about 20.7 s. Revoices are used up
+  (2 of 2).
+- Film word times (measured) run up to 0.4 s earlier than voice_timing in lines 2 and 6. The components
+  key to the film times, and labels never type across a cut. BEDROCK, ABOUT 78% PRECISE is set 14 frames
+  into s6-c, at 35.83 s (plan at_s 35.792), after the pull-out settles.
+- In s6-a the fingertip reaches the cell rather than stopping short of the rock edge (the kit's tap targets
+  the screen centre). s3-c shows three of the five rust-outlined cells, not one.
+- Kit sheet corrections: section 1 doesn't say that `video_kit.py voice` drops plan.music.track_id. Section 7
+  says 15 to 24 dB, but the gate wants 21 to 26.
 
 ## Gemini
-No paid takes this stage. spent('2026-12-23') = (6, 6), so 12 takes are left for this post and 54 for
-the run.
+No paid takes this stage. spent('2026-12-23') = (9, 9): 9 left for this post, 51 for the run.

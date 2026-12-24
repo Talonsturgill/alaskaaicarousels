@@ -1,55 +1,5 @@
 {
  "agent": "fact-checker",
- "premortem": "a viewer wrote in to say the number was wrong, because the film tells them 95 percent agreement 'hides the error' and that the 12 percent error 'sits on the rock', when NOAA's 12 percent is a composition error, the 95 is year to year consistency, and 94 and 78 are per class precision. Those are three different measures and no source says where the 12 percent sits.",
- "notes": [
-  {
-   "id": "f1",
-   "rubric": "FACT",
-   "where": "l4, 16.97s to 17.90s ('But that number hides the error'), s4-a agreement-wash carries 'that number'",
-   "evidence": "C10: 'Comparing results across different survey years shows an agreement of 95% at similar locations.' C02: 'The maps ... show the shape and type of the seafloor with about 12 percent error.' The 95 percent measures consistency between survey years, not accuracy, so it can't hide an error figure. The beat summary says 'that steady overall number', which is the 12 percent, but spoken right after l3 'that number' means 95.",
-   "note": "The line says the 95 percent agreement figure hides the error. Point it at the 12 percent instead, e.g. 'But the 12 percent hides where the error is', and peel the rust haze in s4-a, not the agreement wash."
-  },
-  {
-   "id": "f2",
-   "rubric": "FACT",
-   "where": "l5, 26.22s to 28.16s ('so the error sits on the rock'), s5-b and s5-c (frame 845 at 28.17s)",
-   "evidence": "C03 and C04 give per class precision, 'about 94 percent for sand and mud' and '78 percent for bedrock'. C02 and C08 give 'about 12% in compositions', which is a different measure. No source says where the 12 percent error falls. At 94 percent, about 6 in 100 sand and mud calls are still wrong. Frame 845 shows the sand half completely clean and all the haze pooled on the rock.",
-   "note": "The haze is labelled ABOUT 12% ERROR in s1-a, then lifts off the sand entirely and lands on the bedrock. That presents the 12 percent as located on rock, which no source supports, and shows sand as error free, which C03 contradicts. Leave a thin haze on the sand and pool the heavier haze on the rock, and make the line comparative, e.g. 'so more of the error sits on the rock'."
-  },
-  {
-   "id": "f3",
-   "rubric": "FACT",
-   "where": "l6, 29.35s ('the 30 meter cell'), s6-a, s6-b and s6-c",
-   "evidence": "C09: 'at a spatial resolution of less than 30 m.' l2 and the FINER THAN 30 M tag say this correctly.",
-   "note": "Calling it 'the 30 meter cell' states a cell size the source does not give, since the source gives only an upper bound. Say 'the cell you fish or protect' or 'each cell', or keep the word 'finer'."
-  },
-  {
-   "id": "f4",
-   "rubric": "FACT",
-   "where": "s4-c 20.45s to 22.83s (frame 650) and s5-a 22.83s to 25.74s (frame 745)",
-   "evidence": "C03 and C04 give precision only, meaning the share of sand and mud calls that were right and the share of bedrock calls that were right. They don't say what the wrong calls really were. NOAA's page names 'sand, mud, gravel, and rock' (claims.json killed list), so a wrong bedrock call need not be sand.",
-   "note": "In the shot, every wrong sand call turns over to bedrock and every wrong bedrock call turns over to sand. That is a claim about the confusion matrix that no source makes. Flip the wrong tiles to a neutral 'not sand and mud' or 'not bedrock' state, for example blank or rust outlined, not the opposite class. The counts of 6 and 22 match 94 and 78, and frame 650 shows exactly 6."
-  },
-  {
-   "id": "f5",
-   "rubric": "FACT",
-   "where": "s6-b 32.29s and s6-c 34.0s to end (frame 1040), payoff labels SAND AND MUD 94 and BEDROCK 78",
-   "evidence": "C03 'a precision of about 94 percent for sand and mud', C04 '78 percent for bedrock'. On the payoff frame the numbers appear with no unit, no 'about' and no 'precision'. Earlier tags read 94% and BEDROCK 78%, also without 'about'.",
-   "note": "If the bare 94 and 78 are left on a seabed cell, they read as percent sand cover or a depth. Make them SAND AND MUD 94% PRECISE and BEDROCK 78% PRECISE, or put a ~ or ABOUT in front, so the frozen frame and its replay say what the source says."
-  },
-  {
-   "id": "f6",
-   "rubric": "FACT",
-   "where": "s2-b 8.54s to 9.53s, sonar fan sweeping from the hull icon",
-   "evidence": "C06 and C09: 'acoustic surveys'. C07: 'five transducer frequencies, 18, 38, 70, 120, and 200 kHz'. Neither source describes a swath or fan sonar.",
-   "note": "A sweeping fan shows multibeam swath mapping, which the sources don't describe. Draw a downward beam with a footprint under the hull moving along the track, which matches the survey track lattice in s1-b."
-  },
-  {
-   "id": "f7",
-   "rubric": "FACT",
-   "where": "s2-a 6.04s to 8.54s and s6-a 28.53s to 31.80s, the wheelhouse plotter showing the habitat map and the dashed 'protect' ring",
-   "evidence": "No claim C01 to C10 says these maps are available on vessel plotters or used for closures or permits. The ILLUSTRATION, TO SCALE tag is on the grid, plotter and bank scenes, but the scene plan doesn't put it on the wheelhouse scene.",
-   "note": "The scenes show working fishermen reading the NOAA map on a plotter, and a protection boundary drawn from it, as if this already happens. Tag the wheelhouse shots ILLUSTRATION, as the other procedural scenes are, so they read as a hypothetical use and not a deployed product."
-  }
- ]
+ "premortem": "a viewer wrote in to say the number was wrong, because they heard 'sand and mud pours are about 94 percent precise' at 20.9s and took 94 as something other than call precision. The take's own transcript (voice_result_r2 line 4, heard_match 0.94) has the same slip, so it's the voice and not the mix. But the burned-in caption at that second reads 'calls are about 94' (f0630, f0660), SAND AND MUD is on screen from 20.15s, ABOUT 94% PRECISE from 21.48s, and line 5 says 'Bedrock calls' clearly. The number and what it measures match C03 on screen, so this is not a FACT flag. Revoices are used up, and the on-screen fix is already in place: keep the caption chunk 'because sand and mud calls' and SAND AND MUD exactly as timed in the final render.",
+ "notes": []
 }

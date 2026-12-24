@@ -1,0 +1,11 @@
+{
+ "director": "director",
+ "moderator": null,
+ "merged": [],
+ "dropped": [],
+ "decision_log": [
+  "Second look (attempt 3): the fact-checker alone, zero notes, zero FACT flags (room/review/fact-checker_r2.json). Nothing to merge or answer, so no moderator and no director agent was spent on this look (THE COST OF A RUN item 3). Plan kept unchanged (plan_sha e6028c98).",
+  "Kept as premortem risk: line 4 at about 20.9 s can be heard as 'pours' for 'calls' (the voice take, not the mix; revoices used up 2 of 2). The on-screen fix is already in place and must survive the render: burned-in caption chunk 'because sand and mud calls' and the SAND AND MUD label at their current times (label from 20.15 s, ABOUT 94% PRECISE from 21.48 s).",
+  "OPEN for render: the animatic mix used blue_feather with --music-skip 224.151 --music-fade 0.12 (real ending on the last frame), while room/scene_plan.json still records skip 7.86, real_ending false."
+ ]
+}

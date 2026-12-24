@@ -23,27 +23,30 @@ const STEP = LATTICE.step as number;
 const CELLS = LATTICE.cells as [number, number, number, number, number][];
 export const GULF_LABEL_LOCAL: [number, number] = [2380, 1440];
 
+// screen px the lattice sinks at depth z (m): the shelf stays flat, the break falls away hard
+const dropOf = (z: number) => 260 * Math.pow(Math.min(3000, Math.max(0, -z)) / 3000, 0.75);
+
 const along = (i: number): [number, number] => [PX + D[0] * i * STEP, PY + D[1] * i * STEP];
 
 type View = {fx: number; fy: number; s: number; tilt: number; sx: number; sy: number};
 
 const view = (id: string, t: number): View => {
   if (id === 's1-b') {
-    // the match cut: P sits where the bank's gold cell sat (520, 935), then the camera trucks along
+    // the match cut: P sits where the bank's gold cell sat (520, 995), then the camera trucks along
     const k = EASE.inOut(t);
     const [ax, ay] = along(lerp(0, 14, k));
-    return {fx: ax, fy: ay, s: lerp(3.0, 3.35, k), tilt: 0, sx: lerp(520, 540, k), sy: lerp(935, 700, k)};
+    return {fx: ax, fy: ay, s: lerp(3.0, 3.35, k), tilt: 0, sx: lerp(520, 540, k), sy: lerp(995, 700, k)};
   }
   const k = EASE.inOut(t);
   const [ax, ay] = along(lerp(14, 34, k));
-  return {fx: ax, fy: ay, s: lerp(3.35, 1.9, k), tilt: lerp(0, 54, k), sx: lerp(260, 470, k), sy: lerp(700, 780, k)};
+  return {fx: ax, fy: ay, s: lerp(3.35, 2.5, k), tilt: lerp(0, 63, EASE.inOut(clamp01(t * 1.25))), sx: lerp(260, 470, k), sy: lerp(700, 820, k)};
 };
 
 const V141GulfRelief: React.FC<Props> = ({film, shot, frame}) => {
   const id = shot.shot_id;
   const t = clamp01((frame - shot.from) / Math.max(1, shot.dur));
   const v = view(id, t);
-  const o = {ox: v.fx, oy: v.fy, sx: v.sx, sy: v.sy, s: v.s, tilt: v.tilt, persp: 4000};
+  const o = {ox: v.fx, oy: v.fy, sx: v.sx, sy: v.sy, s: v.s, tilt: v.tilt, persp: 2400};
   const fNoaa = wf(film, 'l1', 'NOAA');
   const fFish = wf(film, 'l1', "Fisheries'");
   const fAI = wf(film, 'l1', 'AI');
@@ -63,7 +66,7 @@ const V141GulfRelief: React.FC<Props> = ({film, shot, frame}) => {
     const b = plane(x + STEP * h - 0.15, y - STEP * h + 0.15, o);
     const c = plane(x + STEP * h - 0.15, y + STEP * h - 0.15, o);
     const d = plane(x - STEP * h + 0.15, y + STEP * h - 0.15, o);
-    const drop = Math.min(5200, Math.max(0, -z)) / 5200 * 70 * sag; // drape: the lattice follows the floor down
+    const drop = dropOf(z) * sag * (i > 30 ? clamp01((frame - (fFloor - 8) - (i - 30) * 0.45) / 10) : 1); // drape: the lattice follows the floor down the break
     const deep = clamp01(-z / 4000);
     const op = on * (0.85 - 0.45 * deep);
     lat.push(
@@ -80,7 +83,7 @@ const V141GulfRelief: React.FC<Props> = ({film, shot, frame}) => {
   const ride = id === 's1-c' ? EASE.inOut(clamp01((frame - (fFloor - 4)) / 14)) : 0;
   const [gx, gy] = along(30 * ride);
   const p0 = plane(gx, gy, o);
-  const p = {x: p0.x, y: p0.y + (900 / 5200) * 70 * sag * p0.k * ride, k: p0.k};
+  const p = {x: p0.x, y: p0.y + dropOf(-900) * sag * p0.k * ride, k: p0.k};
   // ping ring, still pulsing out of the point
   const period = 42;
   const ph = ((frame + 14) % period) / period;

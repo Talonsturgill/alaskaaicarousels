@@ -190,7 +190,14 @@
    "commit": "73e2e435a",
    "sha_followup": "785e5fea5",
    "upgrades": 4,
-   "cost": "runs/2026-12-23/cost.json"
+   "cost": "runs/2026-12-23/cost.json",
+   "merge": {
+    "pr": 716,
+    "merge_sha": "4afbd66d5",
+    "ci": "green",
+    "ledger_guard": "PASS",
+    "spot_urls": "slide-01.webp 200, carousel.pdf 200 on main"
+   }
   },
   "gmail": "pending",
   "retro": "pending",

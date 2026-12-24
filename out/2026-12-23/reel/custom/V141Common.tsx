@@ -64,5 +64,40 @@ export const GoldPoint: React.FC<{x: number; y: number; r?: number; glow?: numbe
   </g>
 );
 
+
+// A key-figure block (T5): lines stacked on ONE plate, each line at its own size (key figures 92 px or
+// more), the plate kept inside x 120 to 900. `top` is the plate's top. Inks on left to right by `by`.
+export type BLine = {text: string; size: number; color?: string};
+export const blockH = (lines: BLine[]) => lines.reduce((a, l) => a + l.size * 1.02, 0) + lines[0].size * 0.24;
+export const Block: React.FC<{
+  lines: BLine[]; x: number; top: number; f: number; by: number; dur?: number; anchor?: 'start' | 'end' | 'middle'; opacity?: number;
+}> = ({lines, x, top, f, by, dur = 8, anchor = 'start', opacity = 1}) => {
+  const k = dur <= 0 ? (f >= by ? 1 : 0) : EASE.decel(clamp01((f - (by - dur)) / dur));
+  if (k <= 0) return null;
+  const pad = lines[0].size * 0.32;
+  const w = Math.max(...lines.map((l) => textW(l.text, l.size))) + pad * 2;
+  let left = anchor === 'start' ? x - pad : anchor === 'end' ? x - w + pad : x - w / 2;
+  left = Math.max(X_MIN, Math.min(X_MAX - w, left));
+  const h = blockH(lines);
+  let cur = top + lines[0].size * 0.12;
+  const id = `blk-${lines.map((l) => l.text).join('').replace(/[^A-Za-z0-9]/g, '')}-${Math.round(x)}-${Math.round(top)}`;
+  return (
+    <g opacity={opacity}>
+      <defs><clipPath id={id}><rect x={left - 2} y={top - 4} width={(w + 4) * k} height={h + 8} /></clipPath></defs>
+      <g clipPath={`url(#${id})`}>
+        <rect x={left} y={top} width={w} height={h} rx={12} fill={ABYSS} opacity={0.78} />
+        {lines.map((l, i) => {
+          const base = cur + l.size * 0.84;
+          cur += l.size * 1.02;
+          return (
+            <text key={i} x={anchor === 'end' ? left + w - pad : left + pad} y={base} textAnchor={anchor === 'end' ? 'end' : 'start'}
+              fontFamily={MONO} fontWeight={700} fontSize={l.size} fill={l.color || SNOW} letterSpacing={l.size * 0.04}>{l.text}</text>
+          );
+        })}
+      </g>
+    </g>
+  );
+};
+
 const V141Common: React.FC = () => null;
 export default V141Common;

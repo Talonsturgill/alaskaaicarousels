@@ -5,7 +5,7 @@ import type {RScene} from '../World';
 import {GULF_IMG, KODIAK_IMG, V141_META} from './V141Img';
 import {PLAN_MIX, PLAN_ROCK, PLAN_SAND} from './V141Bank_img';
 import {ABYSS, GOLD, ICE, LABEL, RUST, SNOW, ramp, wf} from './V141Util';
-import {Ink, Tag} from './V141Common';
+import {Block, Ink, Tag} from './V141Common';
 
 // No.141 r2, scene "grid" (s2-c, s3-a, s3-c, s4-b, s4-c, s5-a, s5-b). s2-c dives from the real
 // Kodiak shelf (DEM, no substrate on it) through nested ice neatlines, 100 km, 10 km, 1 km, to a
@@ -22,11 +22,11 @@ const KB = V141_META.kodiak as [number, number, number, number];
 const M_PER_LOCAL = 1018.7; // metres per map-local px at w = 3580 (6371 km / K)
 
 const UNMATCHED = new Set([12, 37, 61, 84, 98]); // 37 sits at the edge of s3-c's frame
-const SAND_WRONG = new Set([7, 23, 41, 66, 72, 89]); // tile 7 is the WRONG CALL tile
-const ROCK_WRONG = new Set([7, 2, 5, 13, 18, 21, 26, 34, 39, 43, 47, 50, 58, 62, 64, 70, 76, 79, 83, 87, 91, 96]);
+const SAND_WRONG = new Set([9, 23, 41, 66, 72, 89]); // tile 9 is the WRONG CALL tile
+const ROCK_WRONG = new Set([9, 2, 5, 13, 18, 21, 26, 34, 39, 43, 47, 50, 58, 62, 64, 70, 76, 79, 83, 87, 91, 96]);
 
 // the flat grid both precision shots share
-const GS = 540, GX = 540 - GS / 2, GY = 590;
+const GS = 390, GX = 540 - GS / 2, GY = 720; // ends at y 1110, clear of the caption box
 
 const GridLines: React.FC<{x: number; y: number; s: number; color?: string; op?: number; w?: number}> = ({x, y, s, color = ICE, op = 0.5, w = 1.5}) => (
   <g opacity={op}>
@@ -74,7 +74,8 @@ const Descent: React.FC<{film: FilmData; shot: NShot; frame: number}> = ({film, 
   const gs = 300 * ppm; // the 300 m patch
   const gx = cx - 0.55 * gs, gy = cy - 0.55 * gs; // gold cell (tile 5, 5) centred on P
   const boxes = [100000, 10000, 1000];
-  const snap = ramp(frame, f30 - 1, 6, EASE.decel);
+  const snap = ramp(frame, f30 - 5, 6, EASE.decel); // lands on '30'
+  const fOne = wf(film, 'l2', '30', 0.39); // ONE CELL set at 10.532 s, at least 6 frames after the snap
   const cell = 30 * ppm;
   const bar = ramp(frame, fMet - 8, 8);
   return (
@@ -105,7 +106,7 @@ const Descent: React.FC<{film: FilmData; shot: NShot; frame: number}> = ({film, 
           <rect x={cx - (cell / 2) * lerp(2.4, 1, snap)} y={cy - (cell / 2) * lerp(2.4, 1, snap)} width={cell * lerp(2.4, 1, snap)} height={cell * lerp(2.4, 1, snap)}
             fill={GOLD} fillOpacity={0.12} stroke={GOLD} strokeWidth={6} opacity={snap} />
         )}
-        <Ink text="ONE CELL" x={510} y={cy - cell / 2 - 40} f={frame} by={f30 + 2} dur={4} size={56} anchor="middle" />
+        <Ink text="ONE CELL" x={510} y={cy - cell / 2 - 40} f={frame} by={fOne} dur={4} size={56} anchor="middle" />
         {bar > 0 && (
           <g>
             <line x1={cx - cell / 2} y1={cy + cell / 2 + 18} x2={cx - cell / 2 + cell * bar} y2={cy + cell / 2 + 18} stroke={ICE} strokeWidth={6} />
@@ -113,7 +114,7 @@ const Descent: React.FC<{film: FilmData; shot: NShot; frame: number}> = ({film, 
             {bar >= 1 && <line x1={cx + cell / 2} y1={cy + cell / 2 + 6} x2={cx + cell / 2} y2={cy + cell / 2 + 30} stroke={ICE} strokeWidth={4} />}
           </g>
         )}
-        <Ink text="FINER THAN 30 M" x={510} y={cy + cell / 2 + 110} f={frame} by={fMet} dur={8} size={54} anchor="middle" />
+        <Block lines={[{text: 'FINER THAN', size: 92}, {text: '30 M', size: 92}]} x={540} top={cy + cell / 2 + 46} f={frame} by={fMet} dur={8} anchor="middle" />
         {texOp > 0 && <Tag text="ILLUSTRATION, TO SCALE" opacity={texOp} />}
       </svg>
     </>
@@ -144,7 +145,7 @@ const V141CellGrid: React.FC<Props> = ({film, shot, frame}) => {
     if (id === 's3-a') {
       const k = EASE.standard(clamp01((frame - shot.from) / 24));
       s = lerp(900, 620, k);
-      x = 540 - 0.55 * s; y = lerp(700, 770, k) - 0.55 * s;
+      x = 540 - 0.55 * s; y = lerp(770, 830, k) - 0.55 * s;
     } else {
       const k = EASE.inOut(t);
       s = lerp(1900, 2050, k); // close on the gold cell, pushing in
@@ -191,7 +192,7 @@ const V141CellGrid: React.FC<Props> = ({film, shot, frame}) => {
         <rect x={x + 5 * ts} y={y + 5 * ts} width={ts} height={ts} fill="none" stroke={GOLD} strokeWidth={id === 's3-c' ? 9 : 5} />
       </g>
     );
-    if (id === 's3-a') labels = <Ink text="95% AGREE" x={510} y={y - 40} f={frame} by={fPct} dur={Math.max(4, fPct - f95)} size={64} anchor="middle" />;
+    if (id === 's3-a') labels = <Ink text="95% AGREE" x={540} y={Math.max(440, y - 40)} f={frame} by={fPct} dur={Math.max(4, fPct - f95)} size={94} anchor="middle" />;
   } else if (id === 's4-b' || id === 's4-c' || id === 's5-a') {
     const rock = id === 's5-a';
     const tight = id === 's4-b';
@@ -201,8 +202,8 @@ const V141CellGrid: React.FC<Props> = ({film, shot, frame}) => {
     const fAbout = Math.max(rock ? wf(film, 'l5', 'about') : wf(film, 'l4', 'about'), shot.from + 6);
     const fPct = rock ? wf(film, 'l5', 'percent') : wf(film, 'l4', 'percent');
     // s4-b sits still from the cut; s4-c pushes slowly; s5-a holds with a breath
-    const s = tight ? 740 : GS * (id === 's4-c' ? lerp(1, 1.025, EASE.inOut(t)) : lerp(1, 1.01, EASE.inOut(t)));
-    const x = 540 - s / 2, y = tight ? 450 : GY - (s - GS) / 2;
+    const s = tight ? 600 : GS * (id === 's4-c' ? lerp(1, 1.025, EASE.inOut(t)) : lerp(1, 1.01, EASE.inOut(t)));
+    const x = 540 - s / 2, y = tight ? 480 : GY - (s - GS) / 2;
     const ts = s / 10;
     const wrong = rock ? ROCK_WRONG : SAND_WRONG;
     const tiles: React.ReactNode[] = [];
@@ -220,7 +221,7 @@ const V141CellGrid: React.FC<Props> = ({film, shot, frame}) => {
       }
     }
     const scan = tight ? -1 : clamp01((frame - (fHit - 12)) / 16);
-    const w7 = {x: x + 7 * ts + ts / 2, y: y + ts / 2};
+    const w7 = {x: x + 9 * ts + ts / 2, y: y + ts / 2};
     const wrongOn = rock ? ramp(frame, fHit, 6) : ramp(frame, fPct - 6, 6);
     body = (
       <g>
@@ -239,10 +240,10 @@ const V141CellGrid: React.FC<Props> = ({film, shot, frame}) => {
       <Ink text="SAND AND MUD" x={510} y={412} f={frame} by={fSand} dur={6} size={60} anchor="middle" />
     ) : (
       <g>
-        <Ink text={rock ? 'BEDROCK' : 'SAND AND MUD'} x={137} y={392} f={frame} by={shot.from} dur={0} size={56} />
-        <Ink text={rock ? 'ABOUT 78% PRECISE' : 'ABOUT 94% PRECISE'} x={137} y={466} f={frame} by={fAbout} dur={6} size={52} />
-        {wrongOn > 0 && <line x1={760} y1={560} x2={w7.x} y2={w7.y} stroke={SNOW} strokeWidth={3} opacity={0.9 * wrongOn} />}
-        <Ink text="WRONG CALL" x={883} y={540} f={frame} by={rock ? fHit + 6 : fPct} dur={6} size={48} anchor="end" color={SNOW} />
+        <Ink text={rock ? 'BEDROCK' : 'SAND AND MUD'} x={137} y={392} f={frame} by={shot.from} dur={0} size={50} />
+        <Block lines={[{text: rock ? 'ABOUT 78%' : 'ABOUT 94%', size: 94}, {text: 'PRECISE', size: 94}]} x={150} top={426} f={frame} by={fAbout} dur={6} />
+        {wrongOn > 0 && <line x1={846} y1={420} x2={w7.x} y2={w7.y} stroke={SNOW} strokeWidth={3} opacity={0.9 * wrongOn} />}
+        <Ink text="WRONG CALL" x={883} y={392} f={frame} by={rock ? fHit + 6 : fPct} dur={6} size={48} anchor="end" color={SNOW} />
       </g>
     );
   } else {
@@ -250,9 +251,9 @@ const V141CellGrid: React.FC<Props> = ({film, shot, frame}) => {
     // rust haze rises off the 22 hatched rock cells and a thin wisp off the 6 hatched sand cells
     const fRock = wf(film, 'l5', 'rock');
     const k = EASE.inOut(clamp01((frame - shot.from) / Math.max(6, fRock - 8 - shot.from)));
-    const s = lerp(GS, 440, k);
-    const rx = lerp(540 - GS / 2, 1040 - 440, k), ry = lerp(GY, 650, k);
-    const sx = lerp(-440 - 20, 40, k), sy = ry;
+    const s = lerp(GS, 360, k);
+    const rx = lerp(540 - GS / 2, 1040 - 360, k), ry = lerp(GY, 700, k);
+    const sx = lerp(-360 - 20, 40, k), sy = ry;
     const rise = ramp(frame, fRock - 6, 18, EASE.decel);
     const grid = (gx: number, gy: number, img: string, wrong: Set<number>, heavy: boolean) => {
       const ts = s / 10;

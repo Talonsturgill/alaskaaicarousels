@@ -1,0 +1,177 @@
+{
+ "judge": "video-judge",
+ "stage": "plan",
+ "video_sha256": "d1ba69d67d1aeaf746cbd07d5bcb43503da04f938359186db60524f217e5e397",
+ "items": {
+  "hook_test": {
+   "pass": false,
+   "evidence": "Q1, Q3 and Q4 pass: f0000.png has ABOUT 12% ERROR at about 96 px over a cell with uneven haze, and the ping sweeps at 0.616s. Q2 fails. The words spoken by 3.0s are 'About 12 percent error marks NOAA Fisheries'', and no one gains or loses anything in them. 'You' first comes at 6.04s (l2, s2-a) and what a wrong call costs comes at 30.16s (l6). The first look's swipe note s1 is still not answered."
+  },
+  "hook_concrete_noun": {
+   "pass": true,
+   "evidence": "l1 at 0.15s: '12 percent error', 'NOAA Fisheries' new AI map of the Gulf of Alaska floor'."
+  },
+  "hook_answered": {
+   "pass": true,
+   "evidence": "hook_answered_at_s 28.27 matches s5-c's peak on 'more'. f0850.png (28.333s) shows the rock haze deepened and a thin haze kept on the sand, under 'rock carries more of the error'."
+  },
+  "first_change_1_5s": {
+   "pass": true,
+   "evidence": "s1-a: the sonar ring sweeps the haze at 0.616s, and the match cut to the Gulf comes at 2.08s (f0070.png)."
+  },
+  "nothing_off_hook": {
+   "pass": true,
+   "evidence": "0 to 3s: cell, haze, ping, ABOUT 12% ERROR / WHOLE MAP, NOAA FISHERIES (f0100.png) and the honesty tag. Each one names its words in s1-a and s1-b props_and_labels."
+  },
+  "links_but_therefore": {
+   "pass": false,
+   "evidence": "b2 to b3 is labelled THEREFORE, but the spoken l3 at 11.83s ('Different survey years agree 95 percent...') doesn't follow from l2. It is an 'and also'. The cause in the b3 summary ('only worth planning around if it holds still') is never said aloud."
+  },
+  "stake_line": {
+   "pass": true,
+   "evidence": "l6 at 30.12s: 'each cell you fish or protect should print 94...'. l2 at 6.04s: 'In return you get'."
+  },
+  "one_fact_per_sentence": {
+   "pass": false,
+   "evidence": "l4 (16.97 to 23.6s) carries two facts: the error isn't spread evenly, and sand and mud calls are about 94 percent precise. l1 (0.15 to 5.74s) also packs the 12 percent figure, the maker and that the map is new."
+  },
+  "three_metaphors": {
+   "pass": true,
+   "evidence": "plan key_idea_metaphors gives three candidates (split cell, haze, hatched grids) and a written reason for using each."
+  },
+  "adds_beyond_words": {
+   "pass": true,
+   "evidence": "Every shot's what_it_adds_beyond_the_words adds scale, place or count, for example s4-c's 6 hatched cells (f0700.png) and s5-a's 22 (f0770.png). Weakest is s1-c: f0165.png shows the strip still near plan view, with no visible drape over the shelf break. It still adds where the survey sits off Kodiak."
+  },
+  "no_static_line_over_3s": {
+   "pass": true,
+   "evidence": "Every line has 2 or 3 shots. The longest shot is s6-c at 3.44s, which is the named payoff hold (hold field)."
+  },
+  "one_signal_per_word": {
+   "pass": false,
+   "evidence": "s2-c at 10.532s ('30'): the gold square snaps and ONE CELL enters (at_s 10.532) on the same word, as the crane down lands. That is two signals on one key word, then FINER THAN 30 M enters at 11.031s."
+  },
+  "pairs_mean": {
+   "pass": true,
+   "evidence": "plan notes give a meaning for each pair. s4-c/s5-a are matched grids at one framing and cell size (f0700.png against f0770.png), so 6 against 22 reads at a glance. s5-b/s5-c show cause, then where (f0830.png, f0850.png)."
+  },
+  "sound_off_ease": {
+   "pass": false,
+   "evidence": "Muted, it passes but only just. 95% AGREE at 13.9s (f0420.png) is a third percentage, and nothing on screen says it measures consistency rather than accuracy. The end, 33.0 to 38.8s (f1100.png), reads as a labelled cell and not as 'should print', so muted viewers miss the film's ask."
+  },
+  "verb_objective_obstacle": {
+   "pass": true,
+   "evidence": "deckhand s2-a: 'taps the plotter awake', to see the bottom, against a dark shelf the eye can't reach. s6-a: 'leans in and taps the gold cell', to pick an edge, against the rock edge at about 78 percent. Each set agrees with itself in the plan."
+  },
+  "entrances_fit": {
+   "pass": true,
+   "evidence": "The deckhand is E1 in s2-a and s6-a, already reaching in f0215.png (7.167s). No slide-ins."
+  },
+  "recurring_job": {
+   "pass": true,
+   "evidence": "cast deckhand is 'you, the viewer who fishes', used only on 'you get' (7.038s) and 'you fish' (31.455s)."
+  },
+  "moving_holds_one_focal": {
+   "pass": false,
+   "evidence": "s2-c at 10.532s: the ONE CELL text entrance peaks on the same frame as the gold-cell snap, as the crane down settles, so three motions land within 6 frames (C11). The moving hold is present: the deckhand blinks at 30.667s (f0920.png)."
+  },
+  "lengths_vary_payoff_hold": {
+   "pass": false,
+   "evidence": "The payoff hold is named (s6-c hold). R2 fails in two 10s windows. In 11.73 to 21.73s the longest shot is s3-a at 2.83s and the shortest s4-b at 1.56s, a ratio of 1.81. In 29.5 to 38.8s it is s6-c 3.44s against s5-c 2.35s, a ratio of 1.46. Five shots run exactly 2.6s (s4-c, s5-a, s6-a, s6-b, s4-a nearly)."
+  },
+  "half_cuts_carry": {
+   "pass": true,
+   "evidence": "15 of the 16 cuts name a carry (match, motion, eyeline, sound bridge, anchor). s3-c to s4-a is a named 'hard cut, topic turn'."
+  },
+  "ambient_quarter": {
+   "pass": true,
+   "evidence": "No shot is drift-only. Even the holds (s2-b, s5-a, s6-b) carry a ping, a hatch or an ink action at their peak_s."
+  },
+  "j_l_cuts": {
+   "pass": false,
+   "evidence": "The plan puts J cut beds at 5.84s (hum), 16.87s (water bed) and 29.6s (hum). The animatic's mixer report says 'effects: 6', which matches the six sfx exactly, and lists no ambience, so the split edits at those scene changes are not shown to be in the mix."
+  },
+  "effects_count_reason": {
+   "pass": true,
+   "evidence": "6 sfx in 38.8s (0.616, 8.785, 13.443, 22.009, 25.74, 35.792), each with a why, none closer than 2s, no big hits."
+  },
+  "downbeats_real_ending": {
+   "pass": true,
+   "evidence": "The animatic mix is blue_feather at skip 224.151 (whole bars from the fitted cue), fade 0.12s, real_ending true, drop_at_s null (animatic_r2.mp4.reel.json). The scene_plan music block is stale, as the brief says."
+  },
+  "pace_pause": {
+   "pass": false,
+   "evidence": "95 spoken words over 0.15 to 37.46s is about 153 wpm, under 160. Counted over the 34.34 voiced seconds alone it is 166. A 0.7s pause before l6 is there (29.36 to 30.26s), but the pace fails on the line span."
+  },
+  "loops_to_frame_0": {
+   "pass": true,
+   "evidence": "f1163.png and f0000.png show the same gold cell at the same position (about x 337 to 703, y 770 to 1105) over the same sand and rock boundary. Hard cut, no dissolve."
+  },
+  "length_l3": {
+   "pass": false,
+   "evidence": "length_s 38.8, over the 20 to 35s L3 default."
+  }
+ },
+ "hard_checked": {
+  "H1": "clear",
+  "H2": "clear",
+  "H3": "clear",
+  "S2": "clear",
+  "P1": "clear",
+  "P2": "clear",
+  "P4": "clear",
+  "P7": "clear",
+  "C1": "clear",
+  "C2": "clear",
+  "C4": "clear",
+  "M1": "n/a",
+  "A1": "clear",
+  "A2": "clear",
+  "A3": "clear",
+  "A5": "clear",
+  "A7": "clear",
+  "A9": "clear",
+  "T1": "clear",
+  "T2": "clear",
+  "T4": "clear",
+  "T5": "fail",
+  "L1": "clear",
+  "D1": "clear",
+  "D2": "clear",
+  "D4": "clear",
+  "D9": "clear",
+  "FACT": "clear"
+ },
+ "hard_fails": [
+  {
+   "id": "T5",
+   "where": "s3-a 13.9s, s4-c 21.48s, s5-a 25.28s, s6-b and s6-c 33.46s to 38.8s",
+   "evidence": "Key numbers are under 90 px. From the full frames: ABOUT 94% PRECISE in f0700.png has a cap height of about 40 px (y 427 to 467), about 55 px type. ABOUT 78% PRECISE in f0770.png is the same. BEDROCK, ABOUT 78% PRECISE in f1100.png and f1163.png has a cap height of about 38 px (y 695 to 733). 95% AGREE in f0420.png is about 48 px cap (y 342 to 390), about 66 px type. Only ABOUT 12% in f0000.png reaches about 96 px."
+  }
+ ],
+ "fix_list": [
+  "T5: set every key figure (95% AGREE, ABOUT 94% PRECISE, ABOUT 78% PRECISE, and both payoff edge labels) at 90 px or more. Keep each plate inside x 120 to 900 by splitting onto two lines.",
+  "Music: render with blue_feather --music-skip 224.151 --music-fade 0.12 and --track blue_feather, and fix the plan music block (real_ending true).",
+  "J cuts: make sure the hum (5.84s), water bed (16.87s) and hum (29.6s) are really in the mix. The mixer counts only the 6 sfx.",
+  "Wheelhouse: remove the dark pill blob in the plotter centre (f0920.png at 30.667s, also under the fingertip in f0215.png). In s6-a, give the deckhand a visible lean and stop the fingertip short of the rock edge so ABOUT 78% PRECISE reads on it.",
+  "s2-c 10.532s: split the gold snap and ONE CELL by at least 6 frames.",
+  "Vary shot lengths. Break the run of 2.6s shots (s4-c, s5-a, s6-a, s6-b) so each 10s window has a 2x spread.",
+  "Keep the caption 'because sand and mud calls' and SAND AND MUD from 20.15s, because the take can be heard as 'pours'. The caption box covers the sand grid's bottom row at 21.0s (f0630.png), so lift the grid or shorten it.",
+  "s1-c: the tilt to oblique and the lattice drape over the shelf break are not visible in f0165.png."
+ ],
+ "result": {
+  "stage": "plan",
+  "total": 62,
+  "bar": 85,
+  "hard_fails": [
+   "T5"
+  ],
+  "pass": false,
+  "plan_sha": "e6028c989fb3c3176ddd3aa3c33dcc69007b98ebb69c38e0cc0da037fce8dae9",
+  "voice_sha": "dd09cef5b51fc744b84b648abd1f3a1dccdbaa8e70206726a18f54b0d4bf5287",
+  "judge": "video-judge",
+  "debate_round": 0,
+  "review_round": 1,
+  "at": "2026-12-24T10:05:00Z"
+ }
+}

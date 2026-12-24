@@ -6,7 +6,7 @@ import type {RScene} from '../World';
 import {SETS} from '../sets/sets';
 import {PLAN_MIX} from './V141Bank_img';
 import {GOLD, ICE, ramp, wf} from './V141Util';
-import {Ink, Tag} from './V141Common';
+import {Block, Tag} from './V141Common';
 
 // No.141 r2, scene "wheelhouse" (s2-a, s6-a). In s6-a the gold cell lights on "cell", the deckhand
 // leans in on "fish", and on "protect" the cell's rock edge lights in ice with ABOUT 78% PRECISE on it.
@@ -20,19 +20,21 @@ type Props = {film: FilmData; shot: NShot; frame: number; cam: Cam; scene: RScen
 
 const SX = 700, SY = -450, SW = 250, SH = 180; // plotter screen centre and size, world units
 
-const camFor = (id: string, t: number) => {
+const camFor = (id: string, t: number, push = 0) => {
   if (id === 's2-a') {
     const k = EASE.standard(t);
     return {cx: lerp(560, 600, k), cy: lerp(-262, -300, k), z: lerp(1.38, 1.55, k)};
   }
+  // s6-a: over the shoulder, then on "protect" a push onto the plotter (a second composition in the shot)
   const k = EASE.standard(t);
-  return {cx: lerp(600, 630, k), cy: lerp(-400, -420, k), z: lerp(2.25, 2.45, k)};
+  return {cx: lerp(lerp(600, 630, k), 650, push), cy: lerp(lerp(-400, -420, k), -460, push), z: lerp(lerp(2.25, 2.45, k), 3.3, push)};
 };
 
 const V141Wheelhouse: React.FC<Props> = ({film, shot, frame, scene}) => {
   const id = shot.shot_id;
   const t = clamp01((frame - shot.from) / Math.max(1, shot.dur));
-  const c = camFor(id, t);
+  const push = id === 's6-a' ? ramp(frame, wf(film, 'l6', 'protect') - 8, 12, EASE.inOut) : 0;
+  const c = camFor(id, t, push);
   const cam: Cam = {cx: c.cx, cy: c.cy, zoom: c.z, dolly: 0, panX: 0, panY: 0, roll: 0, focus: 1, aperture: 0};
   const g = `translate(${540 - c.cx * c.z} ${960 - c.cy * c.z}) scale(${c.z})`;
   // window at a little depth: moves less than the console
@@ -115,8 +117,8 @@ const V141Wheelhouse: React.FC<Props> = ({film, shot, frame, scene}) => {
         </g>
         {id === 's6-a' && ringOn > 0 && (
           <g>
-            <line x1={760} y1={612} x2={540 + (SX + cell / 2 - c.cx) * c.z} y2={960 + (SY - c.cy) * c.z} stroke={ICE} strokeWidth={3} opacity={0.85 * ringOn} />
-            <Ink text="ABOUT 78% PRECISE" x={883} y={590} f={frame} by={fpro} dur={6} size={48} anchor="end" />
+            <line x1={800} y1={566} x2={540 + (SX + cell / 2 - c.cx) * c.z} y2={960 + (SY - c.cy) * c.z} stroke={ICE} strokeWidth={3} opacity={0.85 * ringOn} />
+            <Block lines={[{text: 'ABOUT 78%', size: 94}, {text: 'PRECISE', size: 94}]} x={870} top={350} f={frame} by={fpro} dur={6} anchor="end" />
           </g>
         )}
         <Tag text="ILLUSTRATION" />

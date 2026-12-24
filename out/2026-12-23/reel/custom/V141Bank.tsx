@@ -4,7 +4,7 @@ import type {Cam, FilmData, NShot} from '../core';
 import type {RScene} from '../World';
 import {BANK_MACRO, BANK_WIDE, CONTACT} from './V141Bank_img';
 import {ABYSS, GOLD, ICE, LABEL, RUST, SNOW, plane, planeCss, ramp, wf} from './V141Util';
-import {Ink, Tag} from './V141Common';
+import {Block, Ink, Tag} from './V141Common';
 
 // No.141 r2, scene "bank" (s1-a, s4-a, s5-c, s6-b, s6-c). Procedural bank drawn to scale: BANK_WIDE
 // is 600 m on 1600 px, BANK_MACRO 90 m on 1400 px, both centred on the gold 30 m cell, sand (left)
@@ -55,16 +55,16 @@ for (let j = -9; j <= 9; j++) {
 
 type V = {ox: number; oy: number; sx: number; sy: number; s: number; tilt: number; persp: number; rot?: number};
 const P = 4000;
-const HOME: V = {ox: C, oy: C, sx: 520, sy: 935, s: 0.77, tilt: 22, persp: P};
+const HOME: V = {ox: C, oy: C, sx: 520, sy: 995, s: 0.6, tilt: 22, persp: P}; // cell about 280 px, its top near y 865
 
 const view = (id: string, t: number, settle: number): V => {
-  if (id === 's1-a') { const k = EASE.standard(t); return {...HOME, s: lerp(0.77, 0.8, k)}; }
+  if (id === 's1-a') { const k = EASE.standard(t); return {...HOME, s: lerp(0.6, 0.625, k)}; }
   if (id === 's4-a') { const k = EASE.inOut(t); return {ox: C, oy: C, sx: 390, sy: lerp(640, 600, k), s: lerp(0.3, 0.33, k), tilt: lerp(42, 60, k), persp: P, rot: 90}; }
   if (id === 's5-c') { const k = EASE.decel(t); return {ox: C, oy: C, sx: 540, sy: lerp(660, 640, k), s: lerp(0.27, 0.24, k), tilt: lerp(48, 34, k), persp: P}; }
-  if (id === 's6-b') { const k = EASE.standard(t); return {ox: C, oy: C, sx: 540, sy: 880, s: lerp(1.0, 1.02, k), tilt: 18, persp: P}; }
+  if (id === 's6-b') { const k = EASE.standard(t); return {ox: C, oy: C, sx: 540, sy: 965, s: lerp(0.72, 0.74, k), tilt: 18, persp: P}; }
   // s6-c: pulls back from the insert and settles on frame 0's framing
   const k = EASE.decel(settle);
-  return {ox: C, oy: C, sx: lerp(540, HOME.sx, k), sy: lerp(880, HOME.sy, k), s: lerp(1.02, HOME.s, k), tilt: lerp(18, HOME.tilt, k), persp: P};
+  return {ox: C, oy: C, sx: lerp(540, HOME.sx, k), sy: lerp(965, HOME.sy, k), s: lerp(0.74, HOME.s, k), tilt: lerp(18, HOME.tilt, k), persp: P};
 };
 
 const V141Bank: React.FC<Props> = ({film, shot, frame}) => {
@@ -153,23 +153,22 @@ const V141Bank: React.FC<Props> = ({film, shot, frame}) => {
             <Ink text="WHOLE MAP" x={510} y={662} f={frame} by={0} dur={0} size={48} anchor="middle" color={LABEL} />
           </g>
         )}
-        {(id === 's6-b' || id === 's6-c') && (
+        {id === 's6-b' && (
           <g>
-            <Ink text="NOAA FISHERIES," x={137} y={400} f={frame} by={shot.from} dur={0} size={48} color={LABEL} />
-            <Ink text="AGARWAL ET AL." x={137} y={458} f={frame} by={shot.from} dur={0} size={48} color={LABEL} />
-            <Ink text="SAND AND MUD," x={137} y={532} f={frame} by={id === 's6-b' ? f94 : shot.from} dur={id === 's6-b' ? 8 : 0} size={48} />
-            <Ink text="ABOUT 94% PRECISE" x={137} y={590} f={frame} by={id === 's6-b' ? f94 : shot.from} dur={id === 's6-b' ? 8 : 0} size={48} />
+            <Block lines={[{text: 'NOAA FISHERIES,', size: 48, color: LABEL}, {text: 'AGARWAL ET AL.', size: 48, color: LABEL}]} x={150} top={340} f={frame} by={shot.from} dur={0} />
+            <Block lines={[{text: 'SAND AND MUD,', size: 50}, {text: 'ABOUT 94%', size: 94}, {text: 'PRECISE', size: 94}]} x={150} top={466} f={frame} by={f94} dur={8} />
             {sandInk > 0.6 && (
-              <line x1={170} y1={612} x2={(tl.x + bl.x) / 2 - 8} y2={(tl.y + bl.y) / 2} stroke={ICE} strokeWidth={3} opacity={0.8 * clamp01((sandInk - 0.6) / 0.4)} />
+              <line x1={190} y1={724} x2={(tl.x + bl.x) / 2 - 8} y2={(tl.y + bl.y) / 2} stroke={ICE} strokeWidth={3} opacity={0.8 * clamp01((sandInk - 0.6) / 0.4)} />
             )}
           </g>
         )}
         {id === 's6-c' && (
           <g>
-            <Ink text="BEDROCK," x={883} y={672} f={frame} by={f78} dur={6} size={48} anchor="end" />
-            <Ink text="ABOUT 78% PRECISE" x={883} y={730} f={frame} by={f78} dur={6} size={48} anchor="end" />
+            <Block lines={[{text: 'SAND AND MUD,', size: 50}, {text: 'ABOUT 94%', size: 94}, {text: 'PRECISE', size: 94}]} x={150} top={340} f={frame} by={shot.from} dur={0} />
+            <line x1={190} y1={598} x2={(tl.x + bl.x) / 2 - 8} y2={(tl.y + bl.y) / 2} stroke={ICE} strokeWidth={3} opacity={0.8} />
+            <Block lines={[{text: 'BEDROCK,', size: 50}, {text: 'ABOUT 78%', size: 94}, {text: 'PRECISE', size: 94}]} x={870} top={604} f={frame} by={f78} dur={6} anchor="end" />
             {rockInk > 0.6 && (
-              <line x1={850} y1={752} x2={(tr.x + br.x) / 2 + 8} y2={(tr.y + br.y) / 2} stroke={ICE} strokeWidth={3} opacity={0.8 * clamp01((rockInk - 0.6) / 0.4)} />
+              <line x1={860} y1={862} x2={(tr.x + br.x) / 2 + 8} y2={(tr.y + br.y) / 2} stroke={ICE} strokeWidth={3} opacity={0.8 * clamp01((rockInk - 0.6) / 0.4)} />
             )}
           </g>
         )}
