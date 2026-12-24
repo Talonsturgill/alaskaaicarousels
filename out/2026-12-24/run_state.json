@@ -5,7 +5,7 @@
   "date_note": "Extra daytime run fired by hand by the owner on the morning of December 24th (holiday double usage), after the regular night run for 2026-12-23 shipped No.141. The owner said any already-ran-today or schedule guard is to be passed, not obeyed. None fired: run_guard.py printed CLEAR for 2026-12-24 and runs/2026-12-24/ does not exist, so the run date is 2026-12-24.",
   "phases": {
     "wake": "done: out/2026-12-24/plan.md, out/2026-12-24/run_state.json",
-    "craft_refresh": "pending",
+    "craft_refresh": "done: knowledge/FIELD_NOTES.md (2026-12-24 entry, 4 searches)",
     "research": "pending",
     "claims": "pending",
     "docket": "pending",
