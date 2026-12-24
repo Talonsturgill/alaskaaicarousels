@@ -39,6 +39,108 @@ REPO_ROOT = Path(__file__).resolve().parents[3]
 MONO_FONT = REPO_ROOT / "assets" / "fonts" / "JetBrainsMono-Medium.ttf"
 
 
+# A canvas drawn with partial alpha prints as a lossless Flate RGB image plus a
+# Flate soft mask, 7 to 8.6 MB a page, and the old JPEG pass skipped anything
+# with an SMask, so No.141 shipped a 39 MB carousel.pdf (2026-12-23, queue
+# "pdf size"). The fix keeps the transparency exact: only the COLOUR stream is
+# re-encoded (first-generation JPEG from a lossless source, q88 like the opaque
+# pass, climbing to q92 and q95 when grain keeps it under the floor), the SMask
+# object is not touched, and an image is left alone unless it is plain 8-bit
+# 3-channel Flate with no predictor surprises,
+# lands at or above ALPHA_PSNR_FLOOR in the error the page shows, and gets smaller.
+ALPHA_JPEG_LADDER = (88, 92, 95)   # q88 first, the opaque pass's quality
+ALPHA_MIN_BYTES = 400_000
+ALPHA_PSNR_FLOOR = 40.0   # the slide WebP pass's floor; this is also first-generation
+
+
+def _psnr_rgb(a, b) -> float:
+    import math
+    from PIL import ImageChops
+    hist = ImageChops.difference(a, b).histogram()
+    mse = n = 0
+    for ch in range(3):
+        for value, count in enumerate(hist[ch * 256:(ch + 1) * 256]):
+            mse += count * value * value
+            n += count
+    if not n or mse == 0:
+        return 100.0
+    return 10 * math.log10(255 * 255 / (mse / n))
+
+
+def jpeg_alpha_colour(writer) -> int:
+    """Re-encode the colour stream of each large soft-masked image as JPEG. Returns the count."""
+    from pypdf.generic import NameObject
+    done, seen = 0, set()
+    for pg in writer.pages:
+        try:
+            xobjs = pg["/Resources"]["/XObject"].get_object()
+        except Exception:
+            continue
+        for key in list(xobjs.keys()):
+            try:
+                ref = xobjs.raw_get(key)
+                x = ref.get_object()
+                ident = getattr(ref, "idnum", id(x))
+                if ident in seen:
+                    continue
+                seen.add(ident)
+                if x.get("/Subtype") != "/Image" or "/SMask" not in x:
+                    continue
+                if x.get("/Filter") != "/FlateDecode" or x.get("/BitsPerComponent") != 8:
+                    continue
+                if len(x._data) < ALPHA_MIN_BYTES or "/Decode" in x or "/Mask" in x:
+                    continue
+                cs = x.get("/ColorSpace")
+                cs = cs.get_object() if cs is not None else None
+                if cs == "/DeviceRGB":
+                    pass
+                elif isinstance(cs, list) and len(cs) == 2 and cs[0] == "/ICCBased" \
+                        and int(cs[1].get_object().get("/N", 0)) == 3:
+                    pass
+                else:
+                    continue
+                w, h = int(x["/Width"]), int(x["/Height"])
+                raw = x.get_data()
+                if len(raw) != w * h * 3:
+                    continue
+                src = Image.frombytes("RGB", (w, h), raw)
+                # judge the error the PAGE shows: the page is a*C + (1-a)*B, so a colour
+                # change dC moves it by a*dC, which is a composite of each over black
+                # with the real mask (the backdrop B cancels and needn't be known)
+                sm = x["/SMask"].get_object()
+                alpha = None
+                if int(sm.get("/Width", 0)) == w and int(sm.get("/Height", 0)) == h \
+                        and sm.get("/BitsPerComponent") == 8:
+                    adata = sm.get_data()
+                    if len(adata) == w * h:
+                        alpha = Image.frombytes("L", (w, h), adata)
+                black = Image.new("RGB", (w, h)) if alpha is not None else None
+                a_src = Image.composite(src, black, alpha) if alpha is not None else src
+                jpg = None
+                # grain-heavy art can miss the floor at q88; climb before giving up
+                for q in ALPHA_JPEG_LADDER:
+                    buf = io.BytesIO()
+                    src.save(buf, "JPEG", quality=q, optimize=True)
+                    cand = buf.getvalue()
+                    if len(cand) >= len(x._data):
+                        break
+                    dec = Image.open(io.BytesIO(cand)).convert("RGB")
+                    a_dec = Image.composite(dec, black, alpha) if alpha is not None else dec
+                    if _psnr_rgb(a_src, a_dec) >= ALPHA_PSNR_FLOOR:
+                        jpg = cand
+                        break
+                if jpg is None:
+                    continue
+                x._data = jpg
+                x[NameObject("/Filter")] = NameObject("/DCTDecode")
+                if "/DecodeParms" in x:
+                    del x["/DecodeParms"]
+                done += 1
+            except Exception:
+                continue
+    return done
+
+
 def vector_pdf(slides_dir: Path, out_pdf: Path, width: int, height: int, title: str,
                timeout_ms: int = 30000) -> bool:
     """Print each slide HTML to a single-page vector PDF via Chromium, merge with pypdf."""
@@ -87,8 +189,14 @@ def vector_pdf(slides_dir: Path, out_pdf: Path, width: int, height: int, title: 
         for s in slides:
             reader = PdfReader(str(tmp / (s.stem + ".pdf")))
             writer.add_page(reader.pages[0])
+        # large alpha images: JPEG the colour stream, keep the SMask lossless
+        # (2026-12-23, see jpeg_alpha_colour)
+        n_alpha = jpeg_alpha_colour(writer)
+        if n_alpha:
+            print(f"vector pdf: {n_alpha} alpha image(s) colour-recompressed, soft masks kept",
+                  file=sys.stderr)
         # recompress large opaque bitmaps to JPEG; alpha (SMask) images are
-        # left alone so overlays keep their transparency
+        # left alone here so overlays keep their transparency
         for pg in writer.pages:
             try:
                 for img in pg.images:

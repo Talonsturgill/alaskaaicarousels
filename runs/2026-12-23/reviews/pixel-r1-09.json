@@ -1,0 +1,87 @@
+{
+  "slide": 9,
+  "verdict": "revise",
+  "encoding_reads": "n/a, field 11a declares no wordless claim and field 8 maps no data; the close carries the ask and the brand",
+  "transcription": [
+    "09 / 09",
+    "Where would a seabed map finer than 30 meters change a decision you make?",
+    "Answer in the comments.",
+    "ALASKA.AI",
+    "alaskaaihq.com",
+    "57.551°N 151.950°W"
+  ],
+  "transcription_diffs": [
+    {"expected": "Alaska.Ai", "rendered": "ALASKA.AI", "severity": "minor"}
+  ],
+  "frame_causes": {
+    "b": {
+      "ok": false,
+      "object": "the abyssal plain relief field across the lower band",
+      "where": "x 0-1080, y 880-1350",
+      "why": "In tiles r3c1 and r3c2 the plain renders as flat two-tone blue camouflage blobs, horizontally smeared value noise with no lit face and no lee. Nothing in it responds to the az 315 key or to the star. The plan calls for 'a low relief ground lit only by the gold Polaris's own pool', and the pool does not survive. Around the star (x 450-640, y 900-1070, tiles r3c1 top right and r3c2 top left) the ground goes DARKER than the relief round it. Only a small olive haze hugs the star. That fits the dossier's 'warm pool multiply #FFC72C': a multiply can only darken, and gold has little blue, so it cuts the blue relief toward black. The star casts a shadow onto the ground when it should be lighting it."
+    },
+    "c": {
+      "ok": false,
+      "where": "x 0-420, y 1060-1350 and x 700-1080, y 1080-1350",
+      "why": "Field 4a promised modelled tone carrying the star's light. Outside a roughly 100 px disc round the star, the band is the same blob texture at one value from edge to edge, with snow dots scattered evenly over it. Both bottom corners are eventless regions well over 150 px, and they sit outside the reserved quiet field (x 80-1000, y 360-790). The star is the band's one event, and as rendered it carries no light."
+    },
+    "d": {
+      "ok": false,
+      "where": "x 0-1080, y 0-450 (tiles r1c1, r1c2) and the whole abyss field",
+      "why": "Read all six tiles at native pixels. In the flat abyss areas of r1c1 and r1c2 (the clearest is x 0-540, y 0-380) the grain resolves into a faint regular lattice, a screen-door grid, where stochastic grain should be. It is a fixed-pitch texture laid across the whole frame, and in the feed it can beat into moire. The relief blobs in r3c1 and r3c2 have no banding and no hard seams. The dark ring round the star is a reserve-like edge between the multiplied pool and the open relief (x 460-620, y 900-1060)."
+    }
+  },
+  "checklist_results": [
+    {"item": "one ask only, no source note", "pass": true},
+    {"item": "no particle within 24 px of any glyph", "pass": true},
+    {"item": "the star lights the ground under it", "pass": false},
+    {"item": "wordmark and site fixture present", "pass": true},
+    {"item": "gold only on the Polaris and its halo", "pass": true}
+  ],
+  "issues": [
+    {
+      "severity": "major",
+      "where": "star pool on the plain, x 320-760, y 790-1230",
+      "problem": "The pool darkens the ground under the star when it should light it. A multiply by #FFC72C at gain 0.176 cuts the blue relief toward black, and the frame shows a dark patch round the star with only a tight olive haze. The checklist item 'the star lights the ground under it' fails.",
+      "fix": "In slide-09, composite the pool with globalCompositeOperation 'screen' (or 'lighter'), not 'multiply'. Use a radial gradient centred at (540, 1010) with radius 220: rgba(255,199,44,0.22) at 0 and 0 at 1, falloff 2^(-3.3 (r/R)^2). Weight it by the relief's key-facing slope term (n dot L toward the star) so ridge faces nearest the star pick up warm highlights and their lee stays dark. Do this before AKPOST.grade, keep the Polaris after the grade, and add a __akAssert that mean L in a 120 px disc under the star is at least 8 above mean L at r = 300."
+    },
+    {
+      "severity": "major",
+      "where": "abyssal plain relief, x 0-1080, y 880-1350",
+      "problem": "The relief reads as flat camouflage noise: blobs at two values, horizontally stretched, with no lit face, no lee and no sense of a ground plane receding.",
+      "fix": "Shade the akrelief heightfield with the deck key (az 315, elevation 24): hillshade = clamp(n dot L), with amplitude raised from 3 px to 6 px so slopes resolve. Foreshorten the field vertically (sample y with a 0.45 squash and a perspective ramp so blob scale shrinks toward y 880), and fade the relief into abyss above y 900 with an exp2 ramp, so the plain reads as a ground meeting the water. Clamp the base value to the #020A12 to #0B2C40 ramp at about 30 percent, so the star pool does the lighting."
+    },
+    {
+      "severity": "major",
+      "where": "bottom corners, x 0-420 and x 700-1080, y 1060-1350",
+      "problem": "Both corners are eventless: one value of blob texture with an even scatter of snow. There is no depth grading of particles toward the viewer, and the near-layer bokeh (6 px discs, 4 px blur) is almost absent in the band.",
+      "fix": "Bias the near bokeh layer into the band. Place 14 to 20 Optical Bokeh discs of 10 to 18 px (blur 5 to 8 px, alpha 0.10 to 0.18) in y 1080-1350, outside the text rects of the fixtures. Warm the few within 260 px of the star toward #FFC72C at 15 percent tint through a screen pass so they pick up its light (this stays the Polaris's light, not a second gold object; if gold budget is judged strict, tint toward #CDB98E instead). Add a vignette of the relief value toward the corners so the eye returns to the star."
+    },
+    {
+      "severity": "major",
+      "where": "grain layer, full frame, clearest in x 0-540, y 0-380",
+      "problem": "At native pixels the grain shows as a regular lattice, a screen-door grid, where stochastic grain should be.",
+      "fix": "Replace the tiled grain pattern with a non-repeating noise canvas generated at the full 2160 x 2700 device size (mulberry32 per pixel, or blue-noise of at least 512 px with random per-tile offset and rotation). Set opacity 0.035 to 0.05 with blend 'overlay', and turn off image smoothing when scaling so no grid beats with the device pixel."
+    },
+    {
+      "severity": "polish",
+      "where": "ask block versus star and wordmark",
+      "problem": "The ask and line 2 are flush left at x 80, while the star and wordmark are centred at x 540. The eye path has to make a hard sideways jump, and the top 380 px is sparse snow only.",
+      "fix": "Either keep flush left and move the Polaris and wordmark to x 80 alignment (left column), or nudge the ask block down 40 px (top at y 420) so the gap from line 2 to the star shrinks and the ask, the star and the brand read as one descending column."
+    },
+    {
+      "severity": "polish",
+      "where": "wordmark, x 412-655, y 1120-1160",
+      "problem": "The copy of record says 'Alaska.Ai' and the render shows 'ALASKA.AI' (CSS uppercase, noted in the build reconciliation).",
+      "fix": "Confirm brand.yaml specifies the uppercase lockup. If it doesn't, remove text-transform: uppercase from the wordmark rule."
+    }
+  ],
+  "strengths": [
+    "The ask is set beautifully: Fraunces SOFT in 3 lines at about 72 px, snow on abyss at about 19:1, readable at 432 px in the thumb.",
+    "The four-point Polaris at (540, 1010) is crisp gold and the only gold on the frame, the clear focal point, and it closes the deck's ring motif.",
+    "The particle avoid list holds: no snow within 24 px of any glyph.",
+    "The marine snow in three depth layers reads as depth in the upper water: small sharp points against soft far discs.",
+    "Fixtures are correct: counter '09 / 09', 'alaskaaihq.com', coordinates readout, no source note, no dashes or quotes."
+  ],
+  "score_0_10": 6.8
+}

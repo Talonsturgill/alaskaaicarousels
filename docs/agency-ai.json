@@ -2,7 +2,7 @@
   "name": "Alaska Agency AI Tracker",
   "description": "How Alaska state agencies buy and use AI. Solicitations, contracts, pilots, policies and payments, each checked against the state's own record.",
   "version": "1.0",
-  "updated": "2026-12-24",
+  "updated": "2026-12-23",
   "canonical": "https://alaskaaihq.com/agency-ai.json",
   "page": "https://alaskaaihq.com/agency-ai/",
   "publisher": "Alaska AI",
@@ -14,7 +14,7 @@
   ],
   "last_sweep": "2026-12-24T07:52:12Z",
   "checkbook_rows_updated": "2026-12-01",
-  "count": 9,
+  "count": 10,
   "records": [
     {
       "id": "myalaska-agentic-ai-rfi",
@@ -551,47 +551,71 @@
           "url": "https://alaskaaihq.com/archive/2026-12-07/"
         }
       ]
+    },
+    {
+      "id": "law-outside-counsel-torts-rfi",
+      "title": "Department of Law asks outside law firms how they use generative AI",
+      "kind": "rfi",
+      "agency": "Law",
+      "status": "open",
+      "summary": "The Department of Law posted a request for information on December 23rd for outside counsel on torts and employment claims. One of its questions asks each firm to describe its use of technology, including e-discovery tools, matter management systems and generative AI, and how it protects client confidentiality and privilege. The notice page says the department seeks vendors able to support a confidential, time sensitive data review initiative. Written questions are due January 7th, 2027 and responses January 12th, 2027 at 2 p.m. Alaska time.",
+      "detail": [
+        "Responses may not exceed 20 pages, not counting attachments.",
+        "Firms must list three representative cases from the last five years with outcomes, plus three client references.",
+        "The request is for information only and does not obligate the state to run a solicitation or buy anything."
+      ],
+      "key_dates": [
+        {
+          "date": "2026-12-23",
+          "label": "Request posted"
+        },
+        {
+          "date": "2027-01-07",
+          "label": "Written questions due"
+        },
+        {
+          "date": "2027-01-12",
+          "label": "Responses due, 2 p.m. Alaska time"
+        }
+      ],
+      "notice_ids": [
+        226319
+      ],
+      "sources": [
+        {
+          "outlet": "Alaska Online Public Notices, notice 226319",
+          "url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=226319",
+          "date": "2026-12-23"
+        },
+        {
+          "outlet": "Department of Law, request for information attachment",
+          "url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=165953",
+          "date": "2026-12-23"
+        }
+      ],
+      "first_seen": "2026-12-23",
+      "last_updated": "2026-12-23",
+      "history": [
+        {
+          "date": "2026-12-23",
+          "note": "Added from the state notice and its attachment, read in full."
+        }
+      ],
+      "url": "https://alaskaaihq.com/agency-ai/law-outside-counsel-torts-rfi/",
+      "coverage": [
+        {
+          "format": "velocity",
+          "date": "2026-12-23",
+          "title": "Alaska's Department of Law asks outside law firms how they use generative AI, 20 pages due January 12th",
+          "url": "https://alaskaaihq.com/"
+        }
+      ]
     }
   ],
   "coverage_note": "coverage lists the Alaska AI stories that already told a record or a find. A lead with coverage is not new. The full join of stories to leads is https://alaskaaihq.com/coverage.json.",
   "unreviewed": {
     "note": "Found by the daily sweep in an official record and not yet reviewed. Facts are copied from the source and linked to it.",
-    "notices": [
-      {
-        "id": 226319,
-        "url": "http://notice.alaska.gov/226319",
-        "title": "Request for Information - Torts and Employment Claims Outside Counsel",
-        "department": "Law",
-        "category": "Procurement",
-        "published": "2026-12-23",
-        "terms": [
-          "AI",
-          "generative AI"
-        ],
-        "first_seen": "2026-12-23",
-        "coverage": [
-          {
-            "format": "velocity",
-            "date": "2026-12-23",
-            "title": "Alaska's Department of Law asks outside law firms how they use generative AI, 20 pages due January 12th",
-            "url": "https://alaskaaihq.com/"
-          }
-        ]
-      },
-      {
-        "id": 226297,
-        "url": "http://notice.alaska.gov/226297",
-        "title": "ITB 2027-1000-0189 \u2013 McGrath Exclusive-Use Helicopter Services",
-        "department": "Natural Resources",
-        "category": "Procurement",
-        "published": "2026-12-21",
-        "terms": [
-          "Copilot"
-        ],
-        "first_seen": "2026-12-21",
-        "coverage": []
-      }
-    ],
+    "notices": [],
     "payments": []
   }
 }

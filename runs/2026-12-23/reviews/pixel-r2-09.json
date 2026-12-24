@@ -1,0 +1,82 @@
+{
+  "slide": 9,
+  "verdict": "revise",
+  "encoding_reads": "n/a, field 11a declares no wordless claim and field 8 maps no data; the close carries the ask and the brand",
+  "transcription": [
+    "09 / 09",
+    "Where would a seabed map finer than 30 meters change a decision you make?",
+    "Answer in the comments.",
+    "ALASKA.AI",
+    "alaskaaihq.com",
+    "57.551°N 151.950°W"
+  ],
+  "transcription_diffs": [
+    {"expected": "Alaska.Ai", "rendered": "ALASKA.AI", "severity": "minor"}
+  ],
+  "frame_causes": {
+    "b": {
+      "ok": false,
+      "object": "the abyssal plain relief across the lower band, with the star's gold pool on it",
+      "where": "x 0-1080, y 860-1350 (tiles r3c1, r3c2)",
+      "why": "Round 1's multiply bug is fixed: the pool is additive and the ground under the star now lifts warm (r3c1 top right, r3c2 top left, x 400-700, y 900-1100). But the plain still renders as horizontally smeared two-value blobs, liquid shapes with soft edges and no crest, slope or cast. Lit by a gold point above it, it reads as moonlight on a rippled sea surface, not as sediment relief on the seabed. The pool lights blob tops evenly, with no lit face toward the star and no lee away from it, and nothing on the ground casts a shadow away from the light. The plan item 'low relief ground lit only by the Polaris's own pool' survives as a tint, not as modelled ground."
+    },
+    "c": {
+      "ok": true,
+      "where": "y 1060-1350",
+      "why": "The round 1 fix landed. The band carries the warm pool, relief tone graded toward the corners, and near bokeh discs of several sizes (r3c1 x 280-340 y 1080-1100, x 560-640 y 1190-1230; r3c2 x 680-760 y 1220-1260). Both corners now have depth events, not one flat value with an even scatter."
+    },
+    "d": {
+      "ok": false,
+      "where": "horizontal seam at y 858-862 across x 0-1080 (tiles r2c1, r2c2 bottom); vertical streaks at y 1315-1350, x 0-540 (r3c1) and x 880-1080 (r3c2)",
+      "why": "I read all six tiles at native pixels. (1) Where the plain begins, at tile y 820 in r2c1 and r2c2 (design y 860), there is a hard horizontal tonal step: the water above is slightly lighter and a darker band starts below, edge to edge. That is the foreshorten cutoff, not an exp2 fade. (2) At the bottom edge of r3c1 and r3c2, the last 30 to 35 design px resolve into vertical stripes, where samples stretch as the perspective ramp pulls the heightfield past its source rows. (3) A faint fixed-pitch lattice is still just visible in the flat abyss of r1c1 (x 0-540, y 0-380). It is much weaker than in round 1, and I can't confirm it is not a JPEG-like artifact of the device grain."
+    }
+  },
+  "checklist_results": [
+    {"item": "one ask only, no source note", "pass": true},
+    {"item": "no particle within 24 px of any glyph", "pass": true},
+    {"item": "the star lights the ground under it", "pass": true},
+    {"item": "wordmark and site fixture present", "pass": true},
+    {"item": "gold only on the Polaris and its halo", "pass": true}
+  ],
+  "issues": [
+    {
+      "severity": "major",
+      "where": "plain onset seam, x 0-1080, y 855-865",
+      "problem": "A hard horizontal tonal step where the foreshortened plain starts, visible edge to edge in r2c1 and r2c2 and faintly in the thumb as a horizon line.",
+      "fix": "In slide-09, replace the step at y 860 with a smooth alpha ramp on the relief layer: alpha = smoothstep(820, 960, y) multiplied by the existing exp2 depth fade. Also make the ground base value at the top of the ramp equal the abyss #020A12 exactly, so no value offset is left at the boundary. Add an __akAssert that the mean L difference between rows 850 and 870 is under 1.0."
+    },
+    {
+      "severity": "major",
+      "where": "bottom edge, y 1315-1350, x 0-540 and x 880-1080",
+      "problem": "Vertical stripe streaks where the perspective sampling stretches the heightfield past its source rows.",
+      "fix": "Generate the akrelief heightfield with at least 120 px of margin below 1350 (sample height out to y 1470 in source space), or clamp the perspective ramp so the sampled source y never exceeds field height minus 2. Then sample bilinearly with mirrored edges, not clamped."
+    },
+    {
+      "severity": "major",
+      "where": "abyssal plain, x 0-1080, y 860-1350",
+      "problem": "The plain reads as a rippled water surface with a reflected star, not as seabed: horizontally smeared liquid blobs, no crests, no lee and no cast. The pool lifts blob tops evenly instead of modelling slopes.",
+      "fix": "Cut the horizontal anisotropy of the heightfield from its current stretch to about 1.6:1, and add a second octave of fine sediment relief (pitch 6 to 10 px, amplitude 1.5 px) plus 8 to 12 low mounds or burrow pits (radius 10 to 30 px). Shade with the star as a point light at (540, 1010, height 80 px): diffuse = clamp(n dot normalize(Lstar - p)), plus a short cast shadow ray-marched away from the star (8 steps, 1 px each), so faces toward the star warm up and backs fall to abyss. Keep the deck key az 315 at 15 percent as fill. Sharpen the blob edges: no blur above 1 px on the near rows."
+    },
+    {
+      "severity": "polish",
+      "where": "flat abyss, x 0-540, y 0-380 (r1c1)",
+      "problem": "A faint regular lattice is still just perceptible in the grain at native pixels.",
+      "fix": "Confirm the device-pixel stochastic grain is drawn at 2160 x 2700 with imageSmoothingEnabled false and no CSS scaling. If a pattern fill is still in the DOM grain layer, remove it."
+    },
+    {
+      "severity": "polish",
+      "where": "wordmark, x 412-655, y 1120-1160",
+      "problem": "'ALASKA.AI' is rendered while the copy of record says 'Alaska.Ai'. The build cites config/brand.yaml as setting the uppercase lockup.",
+      "fix": "Accept it as brand. Align copy.json's wordmark string to 'ALASKA.AI' so the copy sync check stops diffing it."
+    }
+  ],
+  "strengths": [
+    "The ask is set beautifully: Fraunces SOFT in 3 lines, snow on abyss at about 19:1, the strongest read in the thumb.",
+    "The Polaris at (540, 1010) is crisp, the only gold on the frame, and now actually lights the ground (additive pool). Keep the additive composite.",
+    "The near bokeh in the bottom band and the corner falloff gave the lower third real depth events. Keep them.",
+    "The particle avoid list holds: no snow within 24 px of any glyph.",
+    "Fixtures are correct: '09 / 09', 'alaskaaihq.com', the coordinates readout, no source note, no dashes, no quotes.",
+    "The eye path works: the ask, then the reply line, then the star, then the wordmark, in one descending read."
+  ],
+  "score_0_10": 7.4
+}

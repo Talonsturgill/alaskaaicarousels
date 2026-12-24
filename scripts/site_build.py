@@ -2992,6 +2992,15 @@ ASK_JS = r"""
         return typeof n === 'number' ? OL[n] : n; });
       if (IDX[i].kind === undefined) IDX[i].kind = KL[IDX[i].kindKey] || 'decision';
       if (IDX[i].agency === undefined) IDX[i].agency = (IDX[i].agencies && IDX[i].agencies[0]) || '';
+      /* Empty fields and a `checked` equal to `moved` ship absent
+         (ask_answers.py EMPTY_DEFAULTS), so put them back. */
+      if (IDX[i].on === undefined) IDX[i].on = '';
+      if (IDX[i].onLabel === undefined) IDX[i].onLabel = '';
+      if (IDX[i].role === undefined) IDX[i].role = '';
+      if (IDX[i].where === undefined) IDX[i].where = '';
+      if (IDX[i].alias === undefined) IDX[i].alias = [];
+      if (IDX[i].at === undefined) IDX[i].at = null;
+      if (IDX[i].checked === undefined) IDX[i].checked = IDX[i].moved || '';
     }
     for (i = 0; i < NALL; i++) {
       if (!IDX[i].h) continue;

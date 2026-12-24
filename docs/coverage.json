@@ -1,7 +1,7 @@
 {
  "name": "Alaska AI coverage",
  "description": "What Alaska AI has published, which tracker leads each story covers, and which leads no story has covered yet.",
- "updated": "2026-12-24",
+ "updated": "2026-12-23",
  "canonical": "https://alaskaaihq.com/coverage.json",
  "how_to_use": "A lead under covered is not new. Do not run it again as news. It returns only under updates, when its record or bill has moved since the last story, and then only framed as an update. Leads under leads are uncovered tracker finds. They are one input among many for story selection, never the whole slate.",
  "stories": [
@@ -12,7 +12,7 @@
    "title": "Alaska's Department of Law asks outside law firms how they use generative AI, 20 pages due January 12th",
    "url": "https://alaskaaihq.com/",
    "covers": [
-    "notice:226319"
+    "record:law-outside-counsel-torts-rfi"
    ]
   },
   {
@@ -240,7 +240,7 @@
     "how": "explicit"
    }
   ],
-  "notice:226319": [
+  "record:law-outside-counsel-torts-rfi": [
    {
     "story": "velocity:2026-12-23-velocity-2",
     "format": "velocity",
@@ -372,17 +372,6 @@
  "updates": [],
  "leads": [
   {
-   "key": "notice:226297",
-   "type": "state notice",
-   "title": "ITB 2027-1000-0189 – McGrath Exclusive-Use Helicopter Services",
-   "agency": "Natural Resources",
-   "amount": null,
-   "date": "2026-12-21",
-   "url": "https://alaskaaihq.com/agency-ai/",
-   "source": "http://notice.alaska.gov/226297",
-   "fresh": true
-  },
-  {
    "key": "record:myalaska-agentic-ai-rfi",
    "type": "agency record",
    "title": "myAlaska agentic AI request for information",
@@ -505,9 +494,9 @@
   }
  ],
  "counts": {
-  "stories": 282,
-  "leads": 26,
+  "stories": 283,
+  "leads": 25,
   "covered": 14,
-  "open": 12
+  "open": 11
  }
 }

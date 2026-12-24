@@ -84,7 +84,7 @@ to the video before it goes out and make sure it's good." About a still with a v
 he said "Why did you take a still image and add a voice on it and music and call it a video?"
 Every Alaska video passes `scripts/sound_check.py` (loudness -16 LUFS for a narrated video and -14
 with no narration, plus or minus 1 LU, true peak at most -1 dBTP, music there from the first second, no silence over 1.2 seconds, no bed that only comes up at
-the end, the voice 15 to 24 dB over the music while it speaks) and `scripts/motion_check.py` (at
+the end, the voice 21 to 26 dB over the music while it speaks) and `scripts/motion_check.py` (at
 least 3 compositions, none over half the picture time, and at least 4 percent of the frame moving
 once pan and zoom are removed, so a still under a push fails, and since December 9th every Reel is
 held to these film rules, the deck included) plus the video-judge's scored look at the contact sheet

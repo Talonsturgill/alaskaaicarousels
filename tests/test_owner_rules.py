@@ -29,6 +29,10 @@ from pathlib import Path
 from unittest import mock
 
 REPO = Path(__file__).resolve().parent.parent
+# The room's round cap reads the LIVE session's review share (run_cost.review_now), so inside a run
+# that is at the ten percent cap three round-cap tests failed for a reason that is not theirs
+# (2026-12-23 weekly pass). The rules are tested against an empty review bill unless a caller sets one.
+os.environ.setdefault("RUN_COST_REVIEW_SHARE", "0.0")
 sys.path.insert(0, str(REPO / "scripts"))
 sys.path.insert(0, str(REPO / "tests"))
 

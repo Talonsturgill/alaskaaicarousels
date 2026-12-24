@@ -519,7 +519,7 @@ Writes `<video>.sheet.jpg` and records into `<video>.checks.json`.
 - First second at least -30 LUFS (skipped for voice-only), so music starts at frame 0.
 - No silence (momentary under -40 LUFS) longer than 1.2 s, except in the last 2.5 s.
 - The music bed in the last 20 percent at most 6 dB over the bed in the first 80 percent.
-- With `--voice` stem. The stem must match the mix, and the voice sits 15 to 24 dB over the music while it speaks (deck_reel.py aims for 18).
+- With `--voice` stem. The stem must match the mix, and the voice sits 21 to 26 dB over the music while it speaks (deck_reel.py aims for 23). Sound effects count as music while the voice speaks: at the default gain they can pull the mix under 21 (No.141 measured 20.5 dB at -18 and 22.4 dB at gain_db -26 on every sfx).
 - With `--narration`. Narration words over voiced seconds is 1.3 to 4.2 words a second.
 - No audio track fails outright.
 

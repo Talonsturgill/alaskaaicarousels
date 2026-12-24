@@ -45,7 +45,18 @@ class BeatWeightTests(unittest.TestCase):
                   'summary': 'The uncrewed vessel spent 90 days at sea.', 'verified': True, 'editorial': 7.1},
                  {'id': 'glacier', 'headline': 'USGS study maps glacier lakes with AI', 'editorial': 7.0,
                   'summary': 'Researchers counted 1,200 lakes.', 'verified': True}]
-        out = bw.rank(cands, date(2026, 12, 7))
+        # The lifts the owner approved on December 6th, 2026, pinned in a fixture: the live
+        # scorecard moves every night (2026-12-24's follows table put science at 0.55), and this
+        # test checks how rank() weighs a close call, not what tonight's views happen to say.
+        # test_weights_come_from_the_live_scorecard_not_constants covers the live file.
+        card = {'overall': {'beat': {'maritime_arctic': {'n': 11, 'weighted_lift': 1.83},
+                                     'science_climate': {'n': 40, 'weighted_lift': 1.59},
+                                     'government_policy': {'n': 65, 'weighted_lift': 0.30}}}}
+        with tempfile.TemporaryDirectory() as tmp:
+            fixture = Path(tmp) / 'scorecard.json'
+            fixture.write_text(json.dumps(card))
+            with patch.object(bw, 'SCORECARD', fixture):
+                out = bw.rank(cands, date(2026, 12, 7))
         self.assertEqual(out[-1]['id'], 'policy', out)
 
     def test_missing_scorecard_means_editorial_alone(self):

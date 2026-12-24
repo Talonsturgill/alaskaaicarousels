@@ -5860,6 +5860,50 @@
         "weighted_total": 9.16,
         "artwork": 8.5
       }
+    },
+    {
+      "run_date": "2026-12-23",
+      "carousel_no": 141,
+      "topic": "NOAA Fisheries' Alaska Fisheries Science Center (December 22nd feature) describes a deep learning model that reads Gulf of Alaska seabed type from fisheries survey sonar at about 12 percent error overall, about 94 percent precision on sand and mud against about 78 percent on bedrock, survey years agreeing 95 percent of the time at similar locations, two frequencies doing the job of five, and maps finer than 30 meters (Agarwal, Rooper and Williams, Limnology and Oceanography Methods).",
+      "angle": "THE SCALE DESCENT: nested survey neatlines hanging in dark water drop from the whole Gulf to one gold 30 meter cell at true scale, with the error bar as the cover number and the 94 against 78 split as the argument; the deck's position is to print the error on the map.",
+      "entities": [
+        "NOAA Fisheries",
+        "Alaska Fisheries Science Center",
+        "AFSC",
+        "Gulf of Alaska",
+        "Kodiak",
+        "Kenai",
+        "Limnology and Oceanography Methods",
+        "Agarwal",
+        "Rooper",
+        "Williams"
+      ],
+      "keywords": [
+        "seabed substrate deep learning",
+        "12 percent error",
+        "94 percent sand and mud precision",
+        "78 percent bedrock precision",
+        "95 percent survey year agreement",
+        "38 and 120 kHz",
+        "finer than 30 meters",
+        "fisheries acoustic survey",
+        "habitat maps"
+      ],
+      "headline": "About 12 percent error.",
+      "sources_lead": [
+        "https://www.fisheries.noaa.gov/feature-story/using-deep-learning-determine-substrate-types-gulf-alaska",
+        "https://api.crossref.org/works/10.1002/lom3.70037"
+      ],
+      "beats": [
+        "research-and-science"
+      ],
+      "claims": 122,
+      "covers": [],
+      "note": "Not voiced. Distinct from the observer and electronic monitoring deployment plan decks (No.127, No.115, No.86) that share NOAA entities. Slide 08 is the deck's own position, not NOAA's. Craft cycle on 03, 04, 09 and 01 lifted artwork 7.0 to 7.5.",
+      "scores": {
+        "weighted_total": 8.565,
+        "artwork": 7.5
+      }
     }
   ]
 }

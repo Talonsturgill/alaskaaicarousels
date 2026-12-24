@@ -3292,6 +3292,22 @@
       "evidence": "No.140 score 1: artwork 7.5 with the tonal arc flat; the craft cycle made 04 the dark frame (L* 78.1) and artwork rose to 8.5",
       "confidence": 0.65,
       "last_confirmed": "2026-12-17"
+    },
+    {
+      "id": "seabed-texture-needs-irregular-scale",
+      "learned": "2026-12-23",
+      "instinct": "A PROCEDURAL ROCK OR SEDIMENT TEXTURE READS AS A MAN-MADE PRINT (tyre tread, snakeskin, quilting) WHEN ITS CELL SIZE AND JOINT SPACING ARE EVEN. Vary scale across the frame, break the lattice, and check a zoom crop before the scorer does.",
+      "evidence": "No.141: 03's ridge read as a tyre tread, then as uniform tiles; 04's bedrock as a quilted lattice. Artwork 7.0 then 7.5 after one craft cycle.",
+      "confidence": 0.6,
+      "last_confirmed": "2026-12-23"
+    },
+    {
+      "id": "particles-need-a-ground-to-read-as-seafloor",
+      "learned": "2026-12-23",
+      "instinct": "MARINE SNOW FALLING AS VERTICAL STREAKS READS AS RAIN ON A NIGHT SEA. A seabed close needs a lit low-angle ground (mounds, burrows, ripple remnants) and particles drifting in all directions.",
+      "evidence": "No.141 slide 09: the craft repair's streaked particles made the close read as rain; the scorer's one-sentence fix asks for a grazing-angle lit seabed.",
+      "confidence": 0.55,
+      "last_confirmed": "2026-12-23"
     }
   ]
 }
