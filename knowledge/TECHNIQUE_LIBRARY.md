@@ -1286,3 +1286,7 @@ A translucent vellum sheet over black honed glass under one cold overhead softbo
 
 ### NEW (2026-12-23, No.141): echogram raster with phantom channels
 - **Echogram raster on canvas at 2x** (No.141 slide 05): five channel strips on a log10(kHz) axis share one seeded bottom profile; speckle from a seeded hash of (x, y, channel) at 0.4 percent density drawn through a dark-blue to rust Sv-like ramp, a 14 px bottom return peaking rust and a second echo at twice the depth at 20 percent. The channels a finding makes redundant are remapped to slate at 40 percent with phantom-dash outlines, so the reader sees which two frequencies did the job without a label.
+
+### NEW (2026-12-22, No.142): ice road heightfield and draped long shadow, `assets/js/akiceroad.js` and `assets/js/akiceroad3d.js`
+- **Heightfield plan frames under one low sun** (`AKICE.grid` then `AKICE.shade`): a straight-down frame is a height raster lit by a sun 9 degrees up, so every form (berm, sastrugi, post hole, pressed tally mark) is carried by raking shade and a cast shadow 6.3 times its height, never an outline. Shadows are tinted shadow blue, never grey.
+- **Ice road scene** (`akiceroad3d.js` `build`): two heightfield snow wings with a windrow berm each side of a scraped strip, lee-faced sastrugi, matte ice with painted glare, survey laths with gold tops via `road.stake(x, z)`, a bevelled extruded pickup profile, and shadows draped over the berm relief. Lesson from the scorer: the vehicle still needs glass, a bed and tyre contact pads to stop reading as primitives.
