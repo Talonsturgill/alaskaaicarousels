@@ -84,7 +84,10 @@ def manifests(ed: str, fmt: str = "film", fallback: str | None = None, video: Pa
     base = {"repository": "Talonsturgill/alaskaaicarousels", "edition_id": ed, "user": "alaska_ai",
             "placement": "feed", "segment_index": 0, "slot": slot_of(ed)}
     tall = video or released_video(d)
-    sq = square or (d / "reel_square.mp4")
+    # The square cut follows the released tall cut (film_r3.mp4 -> film_r3_square.mp4); reel_square.mp4 is
+    # the older name. December 23rd, 2026: a cut released at the cap had only film_r3_square.mp4.
+    paired = tall.with_name(f"{tall.stem}_square.mp4") if tall else None
+    sq = square or (paired if paired and paired.is_file() else d / "reel_square.mp4")
     if fmt == "film" and (not tall or not tall.is_file() or not sq.is_file()):
         raise SystemExit(f"velocity_publish: the film needs {tall} and {sq}")
     if fmt == "art" and fallback not in ("gate_refused", "no_voice", "render_failed"):
@@ -110,7 +113,7 @@ def manifests(ed: str, fmt: str = "film", fallback: str | None = None, video: Pa
             m["alert"] = alert
         opts: dict = {}
         if p == "pinterest":
-            m.update(media_type="photos", media=media(d / "pin.jpg"), title=cap("pinterest_title"))
+            m.update(media_type="photos", media=media(d / "pin.jpg" if (d / "pin.jpg").is_file() else d / "pin-01.jpg"), title=cap("pinterest_title"))
             opts.update(pinterest_description=cap("pinterest"), pinterest_board_id=PIN_BOARD)
             if route.get("link"):
                 opts["pinterest_link"] = route["link"]
