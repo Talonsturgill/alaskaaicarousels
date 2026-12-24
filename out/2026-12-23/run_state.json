@@ -72,5 +72,16 @@
   "upgrade": "pending",
   "gmail": "pending",
   "retro": "pending"
+ },
+ "view_scorecard": {
+  "status": "done",
+  "artifacts": [
+   "out/2026-12-23/view_scorecard.txt",
+   "ledger/views/scorecard.json",
+   "docs/views.json"
+  ],
+  "mode": "exploit",
+  "follows_30d": 105.0,
+  "best_follow_beat": "energy_data_centers"
  }
 }
