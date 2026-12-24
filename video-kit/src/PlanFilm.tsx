@@ -130,7 +130,8 @@ export function camAt(B: Built, film: FilmData, i: number, f: number, depth = 0)
 
 const Captions: React.FC<{cards: Built['cards']; f: number}> = ({cards, f}) => {
   const t = f / FPS;
-  const c = cards.find((x) => t >= x.t + 0.03 && t < x.t + x.d + 0.15);   // never ahead of its word (T1)
+  // never ahead of its word (T1); the newest card wins, so a card's 0.15 s tail never holds it over the next word
+  const c = cards.filter((x) => t >= x.t + 0.03 && t < x.t + x.d + 0.15).pop();
   if (!c) return null;
   const fs = 64;                                    // T5: 60 to 72 px on 1080, one line of at most 20 characters (T2)
   const w = Math.min(900, c.text.length * fs * 0.6 + 64);
@@ -138,7 +139,7 @@ const Captions: React.FC<{cards: Built['cards']; f: number}> = ({cards, f}) => {
   return (
     <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{position: 'absolute', inset: 0}}>
       <g opacity={k} transform={`translate(0,${(1 - k) * 8})`}>
-        <rect x={510 - w / 2} y={1130} width={w} height={104} rx={18} fill="#0A1418" opacity={0.9} stroke="#F4EEE0" strokeWidth={3} />
+        <rect x={510 - w / 2} y={1130} width={w} height={104} rx={18} fill="#0A1418" opacity={1} stroke="#F4EEE0" strokeWidth={3} />
         <text x={510} y={1204} textAnchor="middle" fontFamily="'JetBrains Mono', monospace" fontWeight={700} fontSize={fs} fill="#F4EEE0">{c.text}</text>
       </g>
     </svg>

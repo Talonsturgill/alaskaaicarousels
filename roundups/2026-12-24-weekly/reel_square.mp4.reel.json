@@ -1,0 +1,123 @@
+{
+  "path": "out/2026-12-24-weekly/build/video/final_square.mp4",
+  "seconds": 44.27,
+  "width": 1080,
+  "height": 1080,
+  "film": "out/2026-12-24-weekly/build/video/final_silent.mp4",
+  "slides": 0,
+  "starts": [
+    0.15,
+    6.12,
+    13.38,
+    20.31,
+    27.35,
+    34.53
+  ],
+  "audio": true,
+  "music": "Calmant",
+  "track_id": "calmant",
+  "music_log": "off",
+  "credit": "Music \"Calmant\" by Kevin MacLeod (incompetech.com) / Licensed under CC BY 4.0, creativecommons.org/licenses/by/4.0 / Trimmed and mixed for this video",
+  "credit_drawn": true,
+  "credit_from_s": 42.69,
+  "credit_drawn_text": "Music \"Calmant\" by Kevin MacLeod / incompetech.com, CC BY 4.0, trimmed",
+  "voice": "Sulafat via gemini-3.1-flash-tts-preview",
+  "narration_source": "out/2026-12-24-weekly/voice2/narration.json",
+  "narration": [
+    "Four Alaska AI moves this week, state lawyers first, and a Fairbanks hearing comes next.",
+    "First the Department of Law asked firms that want to defend the state how they use generative AI and guard privilege.",
+    "But at the Anchorage airport, CLEAR opened its first Alaska lanes to check member identity before TSA screening.",
+    "Out at sea, a NOAA model maps the Gulf seabed with about ninety four percent precision on sand and mud.",
+    "But Governor Kreiss-Tomkins's holiday card contest won't count AI art, and entries close December thirty first.",
+    "So after law firm answers are due January twelfth, the Fairbanks North Star Borough holds a public hearing on its data center pause January fourteenth."
+  ],
+  "heard": [
+    "For Alaska AI moves this week, state lawyers first and a fair banks hearing comes next.",
+    "First, the Department of Law asked firms that want to defend the state how they use Generative AI and Guard Privilege.",
+    "But at the Anchorage Airport, Clear opened its first Alaska lanes to check member identity before TSA screening.",
+    "Out at C, a NOAA model maps the Gulf C bed with about 94% precision on sand and mud.",
+    "But Governor Christ Tompkins' holiday card contest won't count AI art, and entries close December 31st.",
+    "So after law firm answers or do January 12, the Fairbanks North Star borough holds a public hearing on its data center pause, January 14."
+  ],
+  "voice_seconds": 40.79,
+  "voice_lufs": -15.9,
+  "music_under_voice_lufs": -38.9,
+  "music_in_pauses_lufs": -49.2,
+  "voice_over_music_db": 23.0,
+  "bed_offset_seconds": 158.8,
+  "real_ending": true,
+  "drop_at_s": null,
+  "duck_db": -10.3,
+  "pause_under_voice_db": 33.3,
+  "voiced": [
+    [
+      0.18,
+      5.78
+    ],
+    [
+      6.14,
+      12.98
+    ],
+    [
+      13.64,
+      19.94
+    ],
+    [
+      20.32,
+      27.0
+    ],
+    [
+      27.36,
+      33.78
+    ],
+    [
+      34.56,
+      42.78
+    ]
+  ],
+  "effects": 7,
+  "sound_check": "pass",
+  "motion_check": "pass",
+  "contact_sheet": "out/2026-12-24-weekly/build/video/final.mp4.sheet.jpg",
+  "motion": {
+    "seconds_sampled": 44.5,
+    "samples": 89,
+    "mean_frame_change": 15.46,
+    "mean_change_after_pan_zoom": 16.31,
+    "cuts": 17,
+    "compositions": 14,
+    "composition_seconds": [
+      3.0,
+      2.0,
+      1.5,
+      2.5,
+      2.0,
+      4.0,
+      3.5,
+      1.5,
+      2.5,
+      2.0,
+      3.5,
+      7.0,
+      2.0,
+      4.0
+    ],
+    "dominant_share": 0.157,
+    "live_motion_median": 0.0705,
+    "live_motion_mean": 0.0913,
+    "black_seconds": 0.0,
+    "opening_first_frame_black": false,
+    "opening_first_second_motion": 0.114,
+    "opening_live_motion_median": 0.069
+  },
+  "sound": {
+    "integrated_lufs": -16.0,
+    "true_peak_dbtp": -1.6,
+    "first_second_lufs": -15.5,
+    "longest_silence_seconds": 0.0,
+    "bed_jump_db": 3.6,
+    "voice_over_music_db": 22.2
+  },
+  "lufs": -16.0,
+  "sha256": "deccb6cc6fd2b1c03af5c7a58e415c299c93063b2129d09b9f4cc5d5182067ab"
+}

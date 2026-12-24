@@ -177,11 +177,37 @@
       "alerts": "1 email covering 2 alerts; telegram BLOCKED (alert date 2026-12-23 not ahead)",
       "pdf_shrink": "declined (lossless alpha art), 39.16 MB",
       "gate_require": "PASS",
-      "pr": "pending merge in Phase 12",
+      "pr": "#716 open, ready (merge at Phase 12 step 5)",
       "deck_reel": "still in room; deck shipped ahead, Reel not in this commit"
     },
-    "upgrade": "pending",
-    "gmail": "pending",
+    "upgrade": {
+      "status": "done",
+      "retro": "out/2026-12-23/automation_retro.md",
+      "machine_due": "DUE (last pass 2026-12-15, 133 queued)",
+      "digest": "out/2026-12-23/week_digest.md",
+      "brief": "out/2026-12-23/briefs/12-1-upgrade-engineer-1.md",
+      "queued": "8 new, 3 repeats raised",
+      "commit": "73e2e435a",
+      "sha_followup": "785e5fea5",
+      "upgrades": 4,
+      "cost": "runs/2026-12-23/cost.json",
+      "merge": {
+        "pr": 716,
+        "merge_sha": "4afbd66d5",
+        "ci": "green",
+        "ledger_guard": "PASS",
+        "spot_urls": "slide-01.webp 200, carousel.pdf 200 on main"
+      }
+    },
+    "gmail": {
+      "status": "done",
+      "artifacts": [
+        "runs/2026-12-23/gmail_draft_id.txt",
+        "out/2026-12-23/gmail_payload.json"
+      ],
+      "draft_id": "r6933645695663560994",
+      "note": "create_draft returned account talon.sturgill@gmail.com, not docket@alaskaaihq.com; remote contact-sheet img may be stripped by the tool"
+    },
     "retro": "pending",
     "velocity": {
       "status": "in_progress",
@@ -225,5 +251,36 @@
     "before_backup": "out/2026-12-23/work/craft_before/",
     "rescore_result": "out/2026-12-23/score_report_craft.json",
     "rereview": "skipped: run_cost review-room AT CAP (12.5 percent), so no pixel critics on the touched frames; the scorer is the only look"
+  },
+  "phase_3_6": {
+    "site_signoff": "SITE SIGN-OFF: PASS, 358 pages, 18 checks",
+    "gaswatch_pagecheck": "GAS WATCH: PASS, read 2026-12-23, 141 days on record, chart present",
+    "gaswatch_live": "GAS WATCH: LIVE PASS, checked 2026-12-24T06:47:50Z, late post repaired by dispatching gaswatch.yml on main (run 51528961399) and waiting for Pages, re-audit PASS",
+    "cron_health": "CRON HEALTH: PASS, every scheduled workflow checked, no repairs needed",
+    "site_fixes": "SITE FIXES: ask payload lossless packing (empty fields and checked ship absent) to bring the ask box back under its 190,000 byte inline ceiling after the Cook Inlet LNG docket item; all browser suites pass on 8 devices"
+  },
+  "lanes_13": {
+    "roundup": "published: 2026-12-24-weekly, 4 moves (Law gen AI RFI, CLEAR at ANC, NOAA seabed AI, governor card bans AI art); film released at cap (cut 12:58Z, 79, no hard fails, d7a3bd25, square deccb6cc), Calmant MacLeod credit drawn; all 10 platforms SCHEDULED (LinkedIn PDF 12-24 17:30Z, Telegram 20:00Z, Threads 22:00Z, TikTok Reel 22:30Z (still refused by format_mix), Instagram 23:30Z, Facebook 12-25 01:00Z, YouTube 01:30Z (human pace), Bluesky 03:00Z, X 03:45Z, Pinterest 05:00Z), Discord not connected; story_guard exempt (recap) though NOAA overlaps the alaska-ai-weekly film; record roundups/2026-12-24-weekly/social_delivery.json; weekly_roundup log published",
+    "agency": "none (PR #718)",
+    "velocity_owed": "exit 0 for Alaska 2026-12-23 (default now reads 12-24 after midnight AKST)",
+    "comments": "0 candidates, nothing sent",
+    "caption_audit": "0 fixed, 0 writer, ledger unchanged",
+    "coverage": "2026-12-17-weekly tiktok retried OK 7722815139384249614; film rows x (12-17) and youtube (12-23) missing, film lane",
+    "deck_social": "BLOCKED: story rule REPEAT on all 10 platforms vs the alaska-ai-weekly NOAA film (Dec 24); Reel released and kept, nothing sent (runs/2026-12-23/social_delivery.json)",
+    "wrap_velocity_check": "wrap_run.velocity_gate('2026-12-23') returns None (3 of 3): it counts editions by id on the run date and the next night and reads main's ledger, so it needs no --now; only `velocity.py owed` needs --now 2026-12-23T20:00:00Z after Alaska midnight"
+  },
+  "deck_reel": {
+    "status": "released_passing",
+    "video": "out/2026-12-23/reel/video/film_final.mp4",
+    "sha256": "110abd08490b257f2a2de31f19398d1ebe6037d3de1a4f6efc0373bd1d58eb3e",
+    "square": "out/2026-12-23/reel/video/film_final_square.mp4",
+    "square_sha256": "b7339f0cf93ee76737459f1f08c7f3bea6f8e860b73b5f5017120ef066143a61",
+    "room": "cut passed 2026-12-24T10:49:08Z, total 87, no hard fails, review_round 2",
+    "music": "blue_feather (MacLeod credit drawn, music_log off)",
+    "voice": "Sulafat via gemini-3.1-flash-tts-preview",
+    "social": "BLOCKED on all 10 platforms: story_guard REPEAT vs alaska-ai-weekly NOAA film scheduled Dec 24 (same Alaska day); nothing claimed or sent",
+    "social_delivery": "runs/2026-12-23/social_delivery.json",
+    "story_guard": "out/2026-12-23/social/story_guard_deck_reel.json",
+    "deck_reel_py_pr": "#719 merged 8f39b0aa7 (CI green), with runs/2026-12-23/social_delivery.json"
   }
 }

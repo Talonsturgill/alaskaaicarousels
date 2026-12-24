@@ -1,0 +1,105 @@
+{
+ "sha256": "deccb6cc6fd2b1c03af5c7a58e415c299c93063b2129d09b9f4cc5d5182067ab",
+ "sound_check": {
+  "check": "sound_check",
+  "version": 3,
+  "file": "out/2026-12-24-weekly/build/video/final_square.mp4",
+  "voice_only": false,
+  "verdict": "pass",
+  "failures": [],
+  "measurements": {
+   "seconds": 44.29,
+   "integrated_lufs": -16.0,
+   "lra": 1.5,
+   "true_peak_dbtp": -1.6,
+   "narrated": true,
+   "lufs_target": -16.0,
+   "short_term_max_lufs": -14.8,
+   "first_second_lufs": -15.5,
+   "first_1_5_seconds_lufs": -15.6,
+   "longest_silence_seconds": 0.0,
+   "voice_map": "voice stem",
+   "voiced_seconds": 40.06,
+   "voiced_span": [
+    0.18,
+    42.78
+   ],
+   "bed_first_80_lufs": -20.8,
+   "bed_last_20_lufs": -17.3,
+   "bed_jump_db": 3.6,
+   "bed_read_from": "quietest tenth",
+   "voice_stem_matched_seconds": 40.06,
+   "voice_lufs_while_speaking": -15.9,
+   "music_lufs_while_speaking": -38.1,
+   "voice_over_music_db": 22.2,
+   "music_in_pauses_lufs": -49.3,
+   "pause_music_under_voice_db": 33.4
+  },
+  "thresholds": {
+   "lufs": [
+    -17.0,
+    -15.0
+   ],
+   "max_true_peak": -1.0,
+   "first_second_min_lufs": -30.0,
+   "silence_lufs": -40.0,
+   "max_silence_seconds": 1.2,
+   "max_bed_jump_db": 6.0,
+   "voice_over_music_db": [
+    21.0,
+    26.0
+   ],
+   "pause_music_under_voice_db": 8.0
+  }
+ },
+ "motion_check": {
+  "check": "motion_check",
+  "version": 3,
+  "file": "out/2026-12-24-weekly/build/video/final_square.mp4",
+  "kind": "film",
+  "verdict": "pass",
+  "failures": [],
+  "measurements": {
+   "seconds_sampled": 44.5,
+   "samples": 89,
+   "mean_frame_change": 17.28,
+   "mean_change_after_pan_zoom": 18.39,
+   "cuts": 19,
+   "compositions": 15,
+   "composition_seconds": [
+    3.0,
+    2.0,
+    1.5,
+    2.0,
+    2.0,
+    4.0,
+    3.5,
+    1.5,
+    2.5,
+    2.0,
+    3.5,
+    3.5,
+    3.5,
+    2.0,
+    4.0
+   ],
+   "dominant_share": 0.09,
+   "live_motion_median": 0.0971,
+   "live_motion_mean": 0.1133,
+   "black_seconds": 0.0,
+   "opening_first_frame_black": false,
+   "opening_first_second_motion": 0.1325,
+   "opening_live_motion_median": 0.0743
+  },
+  "thresholds": {
+   "min_compositions": 3,
+   "min_shot_seconds": 1.5,
+   "max_dominant_share": 0.5,
+   "min_live_motion_median_film": 0.04,
+   "opening_seconds": 3.0,
+   "opening_first_second_min": 0.02,
+   "opening_live_motion_median_min": 0.03
+  },
+  "contact_sheet": "out/2026-12-24-weekly/build/video/final_square.mp4.sheet.jpg"
+ }
+}
