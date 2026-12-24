@@ -48,10 +48,12 @@ const tipOf = (pts: P[], k: number): P => {
 const poly = (pts: P[]) => pts.map((p) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ');
 
 /** The ILLUSTRATION tag, drawn by each custom shot at a readable size (kit.tag is hidden). */
-export const Tag: React.FC = () => (
-  <g transform="translate(600 112)">
-    <rect x={0} y={0} width={340} height={64} rx={10} fill="#0d1117" opacity={0.78} />
-    <text x={170} y={45} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={38} fill="#f3ecdc" letterSpacing={2}>ILLUSTRATION</text>
+// Round 3 (judge T4, T5): inside x 120 to 900 and y 240 to 1248, 66 px lettering (48 px caps). Every
+// shot keeps its picture below y 330 so nothing slides under or over the chip.
+export const Tag: React.FC<{x?: number}> = ({x = 400}) => (
+  <g transform={`translate(${x} 242)`}>
+    <rect x={0} y={0} width={500} height={84} rx={12} fill="#0d1117" opacity={0.82} />
+    <text x={250} y={65} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={66} fill="#f3ecdc">ILLUSTRATION</text>
   </g>
 );
 
@@ -123,7 +125,7 @@ export const CardFace: React.FC<{k: K; shimmer: number}> = ({k, shimmer}) => (
 /** The artist's hand and sleeve; `point` true shows an index finger at the origin, else a fist. */
 export const Hand: React.FC<{x: number; y: number; s: number; rot: number; point?: boolean}> = ({x, y, s, rot, point = true}) => (
   <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`}>
-    <rect x={-56} y={60} width={112} height={340} rx={36} fill="#2e4a5c" />
+    <rect x={-56} y={60} width={112} height={1700} rx={36} fill="#2e4a5c" />
     <rect x={-60} y={52} width={120} height={26} rx={10} fill="#26404f" />
     {point && <rect x={-11} y={-8} width={22} height={70} rx={11} fill="#d79c78" stroke="#8a5a40" strokeWidth={3} />}
     <path d="M-44,40 C-52,70 -44,104 -16,112 L24,112 C48,104 52,72 44,40 C30,30 -30,30 -44,40 Z" fill="#c98d6a" stroke="#8a5a40" strokeWidth={3} />
@@ -137,9 +139,9 @@ export const Brush: React.FC<{x: number; y: number; s: number; rot: number; pain
   <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`}>
     <path d="M0,0 C-6,-14 -9,-30 -8,-46 L8,-46 C9,-30 6,-14 0,0 Z" fill={paint} />
     <rect x={-10} y={-80} width={20} height={36} rx={3} fill="#b9bec6" />
-    <rect x={-8} y={-330} width={16} height={252} rx={7} fill="#8c2f24" />
+    <rect x={-8} y={-250} width={16} height={172} rx={7} fill="#8c2f24" />
     <g transform="translate(0 -200)">
-      <rect x={-46} y={-150} width={92} height={120} rx={30} fill="#2e4a5c" />
+      <rect x={-46} y={-1750} width={92} height={1720} rx={30} fill="#2e4a5c" />
       <rect x={-50} y={-44} width={100} height={22} rx={8} fill="#26404f" />
       <path d="M-40,-30 C-48,-6 -44,30 -20,40 L26,40 C44,34 48,6 40,-30 Z" fill="#c98d6a" stroke="#8a5a40" strokeWidth={3} />
       {[-18, 0, 18].map((y) => <path key={y} d={`M10,${y} q22,4 30,14`} fill="none" stroke="#8a5a40" strokeWidth={3} strokeLinecap="round" />)}
@@ -209,11 +211,11 @@ export const paintState = (film: FilmData, t: number): K => {
 };
 
 // desk geometry (screen px)
-const RING_C: P = [772, 468];
+const RING_C: P = [732, 578];
 const RING_R: P = [112, 98];
 const HOVER: P = [RING_C[0] + RING_R[0], RING_C[1]];
-const PRINT_A: P = [560, 742];
-const PRINT_B: P = [790, 800];
+const PRINT_A: P = [560, 842];
+const PRINT_B: P = [730, 905];
 
 const V1Card: React.FC<Props> = ({film, shot, frame}) => {
   const t = frame / FPS;
@@ -235,7 +237,7 @@ const V1Card: React.FC<Props> = ({film, shot, frame}) => {
 
   if (id === 's1c' || id === 's3b') {
     // ---- the card face fills the frame
-    const S = 1.3, CX = 215, CY = 170;
+    const S = 1.15, CX = 252, CY = 340;
     const scr = (p: P): P => [CX + p[0] * S, CY + p[1] * S];
     let tip: P;
     let paint = GREEN;
@@ -261,7 +263,7 @@ const V1Card: React.FC<Props> = ({film, shot, frame}) => {
       if (t > tAk - 0.1) paint = GOLD;
     }
     const [bx, by] = scr(tip);
-    const push = id === 's1c' ? lerp(1, 1.05, EASE.inOut(clamp01((t - s0) / (s1 - s0)))) : 1;
+    const push = id === 's1c' ? lerp(1, 1.03, EASE.inOut(clamp01((t - s0) / (s1 - s0)))) : 1;
     const track = id === 's3b' ? lerp(18, -18, EASE.inOut(clamp01((t - s0) / (s1 - s0)))) : 0;
     return (
       <div style={{position: 'absolute', left: 0, top: 0, width: W, height: H, overflow: 'hidden',
@@ -273,7 +275,7 @@ const V1Card: React.FC<Props> = ({film, shot, frame}) => {
             <g transform={`translate(${CX} ${CY}) scale(${S})`}>
               <CardFace k={k} shimmer={shimmer} />
             </g>
-            <Brush x={bx} y={by} s={1.25} rot={28 + breath} paint={paint} />
+            <Brush x={bx} y={by} s={1.15} rot={100 + breath} paint={paint} />
           </g>
           <Tag />
         </svg>
@@ -282,7 +284,7 @@ const V1Card: React.FC<Props> = ({film, shot, frame}) => {
   }
 
   // ---- overhead desk (s1a, s5b)
-  const S = 0.72, CX = 150, CY = 330;
+  const S = 0.72, CX = 150, CY = 440;
   const creep = id === 's1a' ? lerp(1, 1.04, EASE.decel(clamp01(t / 3.3))) : 1;
   // the red ring drawn around the 31 on "31st"
   const ring = EASE.inOut(clamp01((t - (t31 - 0.04)) / 0.42));
@@ -300,7 +302,7 @@ const V1Card: React.FC<Props> = ({film, shot, frame}) => {
   const pushTip: P = [pc[0] - 150, pc[1] + 10];
   const HROT = 95 + Math.sin(t * 1.3) * 3;
   if (id === 's1a') {
-    rot = t < t31 + 0.4 ? HROT : t < tW - 0.2 ? lerp(HROT, -70, EASE.inOut(clamp01((t - t31 - 0.4) / Math.max(0.1, tW - 0.6 - t31)))) : t < tW + 0.25 ? -70 : lerp(-70, 30, EASE.inOut(clamp01((t - tW - 0.25) / 0.5)));
+    rot = t < t31 + 0.4 ? HROT : t < tW - 0.2 ? lerp(HROT, 290, EASE.inOut(clamp01((t - t31 - 0.4) / Math.max(0.1, tW - 0.6 - t31)))) : t < tW + 0.25 ? 290 : lerp(290, 100, EASE.inOut(clamp01((t - tW - 0.25) / 0.5)));
     if (t < t31 - 0.04) tip = hover;
     else if (ring < 1) tip = ringTip;
     else if (t < tW - 0.2) tip = along([[t31 + 0.4, ringTip[0], ringTip[1]], [tW - 0.2, PRINT_A[0] - 150, PRINT_A[1] + 10]], t);
@@ -312,8 +314,8 @@ const V1Card: React.FC<Props> = ({film, shot, frame}) => {
   } else {
     // s5b: the brush rests by the palette while the envelopes fly, then returns to hover at the 31,
     // so the last frame is frame 0's desk
-    const rest: P = [520, 990];
-    tip = along([[s0, 430, 900], [tTh - 0.2, rest[0], rest[1]], [tTh + 1.3, rest[0], rest[1]], [end - 0.6, hover[0], hover[1]]], t);
+    const rest: P = [530, 1075];
+    tip = along([[s0, 430, 990], [tTh - 0.2, rest[0], rest[1]], [tTh + 1.3, rest[0], rest[1]], [end - 0.6, hover[0], hover[1]]], t);
     if (t > end - 0.6) tip = hover;
     rot = lerp(62, HROT, EASE.inOut(clamp01((t - (tTh + 1.3)) / Math.max(0.1, end - 0.6 - tTh - 1.3))));
   }
@@ -335,14 +337,14 @@ const V1Card: React.FC<Props> = ({film, shot, frame}) => {
           <rect x={0} y={0} width={W} height={1400} fill="url(#v1lamp)" />
           <LowerDesk t={t} />
           {/* palette and water jar */}
-          <g transform="translate(120 930)">
+          <g transform="translate(110 1015)">
             <ellipse cx={180} cy={90} rx={190} ry={100} fill="#d9c9a8" />
             {[['#c0392b', 80, 60], ['#2f6b3e', 160, 40], ['#57d68d', 240, 60], ['#ffffff', 120, 130], ['#2b3f6b', 220, 135], [GOLD, 300, 110]].map(([c, x, y], i) => (
               <circle key={i} cx={x as number} cy={y as number} r={24} fill={c as string} />
             ))}
           </g>
-          <circle cx={640} cy={1060} r={70} fill="#9fb6c9" opacity={0.55} />
-          <circle cx={640} cy={1060} r={70} fill="none" stroke="#dfe9f2" strokeWidth={6} opacity={0.7} />
+          <circle cx={700} cy={1160} r={62} fill="#9fb6c9" opacity={0.55} />
+          <circle cx={700} cy={1160} r={62} fill="none" stroke="#dfe9f2" strokeWidth={6} opacity={0.7} />
           {/* card */}
           <g transform={`rotate(-4 ${CX + 180} ${CY + 250})`}>
             <rect x={CX + 10} y={CY + 14} width={500 * S} height={700 * S} rx={8} fill="#000" opacity={0.45} />
@@ -351,7 +353,7 @@ const V1Card: React.FC<Props> = ({film, shot, frame}) => {
             </g>
           </g>
           {/* calendar, on its last page */}
-          <g transform="translate(620 250) rotate(5 150 170)">
+          <g transform="translate(580 360) rotate(5 150 170)">
             <rect x={8} y={12} width={300} height={340} rx={12} fill="#000" opacity={0.4} />
             <rect x={0} y={0} width={300} height={340} rx={12} fill={PAPER} />
             <rect x={0} y={0} width={300} height={84} rx={12} fill={RED} />
@@ -375,7 +377,7 @@ const V1Card: React.FC<Props> = ({film, shot, frame}) => {
             const ang = -Math.PI / 2 + ((i * 2.399) % 2.4) - 1.2;
             const r = 60 + EASE.accel(d) * 1400;
             const x = 330 + Math.cos(ang) * r;
-            const y = 580 + Math.sin(ang) * r * 0.9;
+            const y = 690 + Math.sin(ang) * r * 0.9;
             const s = lerp(0.35, 0.6, (i * 0.37) % 1);
             return (
               <g key={i} transform={`translate(${x} ${y}) rotate(${(i * 47) % 60 - 30 + d * 90}) scale(${s})`}>

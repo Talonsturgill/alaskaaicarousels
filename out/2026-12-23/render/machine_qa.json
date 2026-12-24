@@ -4,7 +4,7 @@
       "file": "slide-01.html",
       "fails": [],
       "warns": [
-        "top-loaded composition: the bottom third carries 77% of this slide's own average craft density (top 23% / mid 43% / bottom 22% of cells carrying craft) -- the dead lower zone. Extend the anchor, run the annotation furniture down, or move the mass; do not answer it with a bigger quiet zone",
+        "top-loaded composition: the bottom third carries 64% of this slide's own average craft density (top 22% / mid 41% / bottom 17% of cells carrying craft) -- the dead lower zone. Extend the anchor, run the annotation furniture down, or move the mass; do not answer it with a bigger quiet zone",
         "tiny-text: 'UNDER 30 M' (font-size 22px < 24px mobile floor (mark data-decorative if intentional))",
         "tiny-text: 'GULF OF ALASKA' (font-size 18px < 24px mobile floor (mark data-decorative if intentional))",
         "tiny-text: 'KODIAK ISLAND' (font-size 18px < 24px mobile floor (mark data-decorative if intentional))",
@@ -12,16 +12,16 @@
         "tiny-text: '100 KM' (font-size 18px < 24px mobile floor (mark data-decorative if intentional))",
         "tiny-text: '01 / 09' (font-size 20px < 24px mobile floor (mark data-decorative if intentional))",
         "ragged display line: line 1 of 3 in 'About 12 percent error.' ends 'About' -- an article, conjunction or preposition left hanging at the line end. It reads at 121.5px, so the break is the first thing a feed sees. Author the break with <br> before 'percent' (AK.fitText honours an authored <br> and soft-wraps everything else), or shorten the line",
-        "art touching glyphs (3% of the ring around 'KODIAK ISLAND', spanning 37%) -- pixel critic verify the label is not crossed"
+        "art touching glyphs (2% of the ring around 'KODIAK ISLAND', spanning 31%) -- pixel critic verify the label is not crossed"
       ],
       "motifs": [
-        "'the gold ring at P, the 30 m cell': canvas 112.2 dE, page 112.3 dE, 100% of its rect is clear of opaque DOM",
-        "'the F2 footprint neatline, the next frame': canvas 99.2 dE, page 106.8 dE, 100% of its rect is clear of opaque DOM"
+        "'the gold ring at P, the 30 m cell': canvas 112.2 dE, page 112.2 dE, 100% of its rect is clear of opaque DOM",
+        "'the F2 footprint neatline, the next frame': canvas 99.0 dE, page 107.0 dE, 100% of its rect is clear of opaque DOM"
       ],
       "leaders": [
-        "leader 'point P, the 30 m cell' lands 11.3px from its target",
+        "leader 'point P, the 30 m cell' lands 0.0px from its target",
         "leader 'point P, the 30 m cell' meets its label 6.3px away",
-        "leader 'point P, the 30 m cell' is drawn 206 px at 45 degrees, inside the pointer band"
+        "leader 'point P, the 30 m cell' is drawn 218 px at 45 degrees, inside the pointer band"
       ],
       "fits": [
         "hl 'About 12percenterror.' fits 3/3 lines at 121.5px"
@@ -37,7 +37,6 @@
       "warns": [
         "tiny-text: 'NOAA FISHERIES, DECEMBER 22ND' (font-size 20px < 24px mobile floor (mark data-decorative if intentional))",
         "tiny-text: 'NOT EVERY BOTTOM READS THE SAME.' (font-size 20px < 24px mobile floor (mark data-decorative if intentional))",
-        "tiny-text: 'KODIAK' (font-size 18px < 24px mobile floor (mark data-decorative if intentional))",
         "tiny-text: 'KODIAK ISLAND' (font-size 18px < 24px mobile floor (mark data-decorative if intentional))",
         "tiny-text: '10 KM' (font-size 18px < 24px mobile floor (mark data-decorative if intentional))",
         "tiny-text: '02 / 09' (font-size 20px < 24px mobile floor (mark data-decorative if intentional))"
@@ -60,12 +59,11 @@
       "fails": [],
       "warns": [
         "tiny-text: '500 M AT THE CELL' (font-size 18px < 24px mobile floor (mark data-decorative if intentional))",
-        "tiny-text: '03 / 09' (font-size 20px < 24px mobile floor (mark data-decorative if intentional))",
-        "ink law: promised ink #FFC72C (the 30 m map cell at point P, a true 30 m square on the bank at this scale) measures 69 native px^2, under the 120 floor: 17 px^2 at feed width and 2.8 px^2 in a 432px thumb. A mark that does not survive a five times downsample is not a mark, whatever it measures at 2160"
+        "tiny-text: '03 / 09' (font-size 20px < 24px mobile floor (mark data-decorative if intentional))"
       ],
       "motifs": [
-        "'the gold 30 m cell on the sand and bedrock boundary': canvas 101.5 dE, page 101.0 dE, 100% of its rect is clear of opaque DOM",
-        "'the F4 footprint neatline on the seabed, the next frame': canvas 55.4 dE, page 65.1 dE, 100% of its rect is clear of opaque DOM"
+        "'the gold 30 m cell on the sand and bedrock boundary': canvas 92.8 dE, page 91.8 dE, 100% of its rect is clear of opaque DOM",
+        "'the F4 footprint neatline on the seabed, the next frame': canvas 56.3 dE, page 68.7 dE, 100% of its rect is clear of opaque DOM"
       ],
       "leaders": [
         "leader 'the sand and mud boundary' lands 0.0px from its target",
@@ -73,12 +71,12 @@
         "leader 'the sand and mud boundary' meets its label 6.0px away",
         "leader 'the bedrock boundary' meets its label 6.0px away",
         "leader 'the sand and mud boundary' is drawn 60 px at 49 degrees, inside the pointer band",
-        "leader 'the bedrock boundary' is drawn 95 px at 75 degrees, inside the pointer band"
+        "leader 'the bedrock boundary' is drawn 95 px at 81 degrees, inside the pointer band"
       ],
       "asserts": [
-        "'P projects to its planned spot y 860' holds: 860 vs 861.291 px (within 6)",
-        "'the gold cell, 30 m at about 9 km, about 7 px' holds: 7.5 vs 8.12774 px (within 2.5)",
-        "'scale bar, 500 m at the cell' holds: 143.69 vs 140.453 px (within 4)"
+        "'P projects to its planned spot y 860' holds: 860 vs 859.046 px (within 6)",
+        "'the gold cell, 30 m at about 9 km, about 7 px' holds: 7.5 vs 8.26655 px (within 2.5)",
+        "'scale bar, 500 m at the cell' holds: 143.55 vs 142.178 px (within 4)"
       ]
     },
     {
@@ -86,13 +84,14 @@
       "fails": [],
       "warns": [
         "per-pixel layer drawn up 2.00x: a 1080x1350 putImageData layer covers 100% of the 2160x2700 canvas #art at 2160x2700 device px (smoothed, detail 5.7), so every computed pixel prints as a blurred block. Compute it at the device pixel: size the ImageData to the destination's backing and draw it 1:1 under setTransform(1,0,0,1,0,0), and sample a DEM with a cubic (AKS.cubicSampler, AKBLOCK.sampler 'cubic') where it is shaded, or a grid the slide built with AKPOST.field(data, cols, rows)",
+        "per-pixel layer drawn up 2.00x: a 1080x1350 putImageData layer covers 100% of the 2160x2700 canvas at 2160x2700 device px (smoothed, detail 5.7), so every computed pixel prints as a blurred block. Compute it at the device pixel: size the ImageData to the destination's backing and draw it 1:1 under setTransform(1,0,0,1,0,0), and sample a DEM with a cubic (AKS.cubicSampler, AKBLOCK.sampler 'cubic') where it is shaded, or a grid the slide built with AKPOST.field(data, cols, rows)",
         "tiny-text: 'DRAWN AT THE PUBLISHED RATE' (font-size 18px < 24px mobile floor (mark data-decorative if intentional))",
         "tiny-text: '100 M' (font-size 18px < 24px mobile floor (mark data-decorative if intentional))",
         "tiny-text: '04 / 09' (font-size 20px < 24px mobile floor (mark data-decorative if intentional))"
       ],
       "motifs": [
         "'the gold 30 m cell, column 5 row 6': canvas 103.9 dE, page 103.3 dE, 100% of its rect is clear of opaque DOM",
-        "'the 05 transect line through the gold cell': canvas 58.1 dE, page 79.0 dE, 100% of its rect is clear of opaque DOM"
+        "'the 05 transect line through the gold cell': canvas 58.5 dE, page 80.0 dE, 100% of its rect is clear of opaque DOM"
       ],
       "fits": [
         "hl 'Different years,same answer, 95 percentof th' fits 3/3 lines at 71.5px"
@@ -119,12 +118,12 @@
         "tiny-text: '05 / 09' (font-size 20px < 24px mobile floor (mark data-decorative if intentional))"
       ],
       "encodings": [
-        "'only the 38 and 120 kHz channels carry the reduced model, lit against the muted 70 kHz': dE 35.5, AUC 0.93, visible 100%/100%, seen 8050/8372px at 432w"
+        "'only the 38 and 120 kHz channels carry the reduced model, lit against the muted 70 kHz': dE 35.8, AUC 0.93, visible 100%/100%, seen 8050/8372px at 432w"
       ],
       "motifs": [
-        "'the gold 30 m column crossing all five strips': canvas 115.6 dE, page 115.2 dE, 100% of its rect is clear of opaque DOM",
-        "'the lit 38 kHz strip': canvas 109.4 dE, page 118.1 dE, 100% of its rect is clear of opaque DOM",
-        "'the lit 120 kHz strip': canvas 109.4 dE, page 118.1 dE, 100% of its rect is clear of opaque DOM"
+        "'the gold 30 m column crossing all five strips': canvas 115.5 dE, page 115.0 dE, 100% of its rect is clear of opaque DOM",
+        "'the lit 38 kHz strip': canvas 130.9 dE, page 123.7 dE, 100% of its rect is clear of opaque DOM",
+        "'the lit 120 kHz strip': canvas 130.8 dE, page 123.3 dE, 100% of its rect is clear of opaque DOM"
       ],
       "scales": [
         "'the channel axis, strip centres by log10 of frequency' runs 1.26 log10 kHz at 740 to 2.30 log10 kHz at 1110; 5 declared mark(s), and the band's census finds no others"
@@ -145,7 +144,7 @@
         "tiny-text: '06 / 09' (font-size 20px < 24px mobile floor (mark data-decorative if intentional))"
       ],
       "motifs": [
-        "'the gold 30 m cell laid on the seabed, half sand and half bedrock': canvas 92.6 dE, page 101.5 dE, 100% of its rect is clear of opaque DOM"
+        "'the gold 30 m cell laid on the seabed, half sand and half bedrock': canvas 95.4 dE, page 103.8 dE, 100% of its rect is clear of opaque DOM"
       ],
       "fits": [
         "hl 'Finer than 30 meters.' fits 1/1 lines at 117px"
@@ -184,7 +183,7 @@
       "file": "slide-08.html",
       "fails": [],
       "warns": [
-        "top-loaded composition: the bottom third carries 74% of this slide's own average craft density (top 27% / mid 37% / bottom 21% of cells carrying craft) -- the dead lower zone. Extend the anchor, run the annotation furniture down, or move the mass; do not answer it with a bigger quiet zone",
+        "top-loaded composition: the bottom third carries 70% of this slide's own average craft density (top 30% / mid 39% / bottom 21% of cells carrying craft) -- the dead lower zone. Extend the anchor, run the annotation furniture down, or move the mass; do not answer it with a bigger quiet zone",
         "tiny-text: 'GULF OF ALASKA' (font-size 18px < 24px mobile floor (mark data-decorative if intentional))",
         "tiny-text: 'KODIAK ISLAND' (font-size 18px < 24px mobile floor (mark data-decorative if intentional))",
         "tiny-text: 'PRINCE WILLIAM SOUND' (font-size 18px < 24px mobile floor (mark data-decorative if intentional))",
@@ -210,8 +209,8 @@
         "tiny-text: '09 / 09' (font-size 20px < 24px mobile floor (mark data-decorative if intentional))"
       ],
       "motifs": [
-        "'the Polaris, the 30 m cell closed into a star': canvas 89.1 dE, page 89.3 dE, 100% of its rect is clear of opaque DOM",
-        "'the star's pool of light on the abyssal plain': canvas 28.1 dE, page 93.9 dE, 75% of its rect is clear of opaque DOM (div#mark stands on the rest)"
+        "'the Polaris, the 30 m cell closed into a star': canvas 91.9 dE, page 92.4 dE, 100% of its rect is clear of opaque DOM",
+        "'the star's pool of light on the abyssal plain': canvas 46.7 dE, page 94.4 dE, 75% of its rect is clear of opaque DOM (div#mark stands on the rest)"
       ],
       "fits": [
         "ask 'Where would a seabedmap finer than 30 meters' fits 3/4 lines at 79.5px"
@@ -223,7 +222,7 @@
     }
   ],
   "fails": 0,
-  "warns": 41,
+  "warns": 40,
   "verdict": "WARN",
   "reuse": {
     "limit": 3,

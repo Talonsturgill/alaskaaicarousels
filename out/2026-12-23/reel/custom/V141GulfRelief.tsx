@@ -46,7 +46,7 @@ const V141GulfRelief: React.FC<Props> = ({film, shot, frame}) => {
   const id = shot.shot_id;
   const t = clamp01((frame - shot.from) / Math.max(1, shot.dur));
   const v = view(id, t);
-  const o = {ox: v.fx, oy: v.fy, sx: v.sx, sy: v.sy, s: v.s, tilt: v.tilt, persp: 1500};
+  const o = {ox: v.fx, oy: v.fy, sx: v.sx, sy: v.sy, s: v.s, tilt: v.tilt, persp: 4000};
   const f12 = wf(film, 'l1', '12');
   const fNoaa = wf(film, 'l1', 'NOAA', 0.2);
   const fAI = wf(film, 'l1', 'AI');
@@ -56,7 +56,7 @@ const V141GulfRelief: React.FC<Props> = ({film, shot, frame}) => {
   // rust haze: spreads from P on "12"
   const hz = ramp(frame, f12 - 2, 20);
   const hzR = 40 + 1100 * hz;
-  const hazeOp = id === 's1-a' ? 0.9 : 0.62;
+  const hazeOp = id === 's1-a' ? 0.85 : 0.55;
   const pmx = PX - G[0];
   const pmy = PY - G[1];
   const mask = `radial-gradient(circle at ${pmx}px ${pmy}px, black ${hzR * 0.75}px, transparent ${hzR}px)`;
@@ -79,7 +79,7 @@ const V141GulfRelief: React.FC<Props> = ({film, shot, frame}) => {
     const op = on * (0.85 - 0.45 * deep);
     lat.push(
       <polygon key={`${i}_${j}`} points={`${a.x},${a.y + drop * a.k} ${b.x},${b.y + drop * b.k} ${c.x},${c.y + drop * c.k} ${d.x},${d.y + drop * d.k}`}
-        fill={ICE} fillOpacity={0.08 + 0.1 * (1 - deep)} stroke={ICE} strokeOpacity={op} strokeWidth={1.4} />,
+        fill={ICE} fillOpacity={0.08 + 0.1 * (1 - deep)} stroke={ICE} strokeOpacity={op} strokeWidth={1.6} />,
     );
   }
   // the survey track line under the lattice
@@ -102,11 +102,11 @@ const V141GulfRelief: React.FC<Props> = ({film, shot, frame}) => {
         <img src={KODIAK_IMG} style={{position: 'absolute', left: KB[0], top: KB[1], width: KB[2] - KB[0], height: KB[3] - KB[1],
           WebkitMaskImage: 'radial-gradient(ellipse at 50% 50%, black 62%, transparent 72%)', opacity: clamp01((v.s - 1.4) / 1.0)}} />
         <img src={HAZE_IMG} style={{position: 'absolute', left: G[0], top: G[1], width: G[2] - G[0], height: G[3] - G[1],
-          WebkitMaskImage: mask, opacity: hz > 0 ? hazeOp : 0, mixBlendMode: 'screen'}} />
+          WebkitMaskImage: mask, opacity: hz > 0 ? hazeOp : 0}} />
       </div>
       {/* depth fog toward the far edge when the camera tilts */}
       <div style={{position: 'absolute', left: 0, top: 0, width: W, height: H,
-        background: `linear-gradient(180deg, rgba(2,10,18,${0.95 * sag}) 0%, rgba(6,25,42,${0.55 * sag}) 30%, rgba(6,25,42,0) 55%)`}} />
+        background: `linear-gradient(180deg, rgba(2,10,18,${Math.min(1, 1.4 * sag)}) 0%, rgba(2,10,18,${Math.min(1, 1.2 * sag)}) 22%, rgba(6,25,42,${0.5 * sag}) 40%, rgba(6,25,42,0) 58%)`}} />
       <svg width={W} height={H} style={{position: 'absolute', left: 0, top: 0}}>
         <line x1={tA.x} y1={tA.y} x2={tA.x + (tB.x - tA.x) * trackOn} y2={tA.y + (tB.y - tA.y) * trackOn}
           stroke={ICE} strokeWidth={2} strokeDasharray="10 8" opacity={0.75 * trackOn} />

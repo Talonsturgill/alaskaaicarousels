@@ -1,0 +1,12 @@
+{"reviewer": "video-judge", "rounds": 1,
+ "checks": {"story_specific": "pass", "no_slideshow": "pass", "clean_lettering": "fail", "no_generic_people": "pass", "true_geography": "pass", "numbers_match": "pass", "voice_natural": "fail", "captions_earned": "pass", "linkedin_frame": "pass", "polish": "fail"},
+ "notes": {
+  "story_specific": "This story's own objects: the governor's rules notice with 'AI art is prohibited' (f0262), the entry notice (f0085), P.O. BOX 110001 (f0565), 11:59 P.M. (f0668) and the 2027 card (f0175).",
+  "clean_lettering": "f0225 (7.5s): the notice heading is cropped to 'LES' and '2nd'. f0410 (13.67s): the guidelines notice is cut by the left frame edge. f0565 (18.83s): the postmark 'DEC 31' has its '1' clipped by the stamp, and 'POSTMARKED' crosses the ring, so it reads 'DEC 3'. f0085 (2.83s): the artist's hand covers '04' and the 'M' of 'Mail or digital entry'. The notice rows in f0085 and f0410 are about 22 px and not readable at phone size. pin.jpg sets the title with curly apostrophes ('can’t', 'governor’s'), and the house rule is straight quotes.",
+  "true_geography": "One unlabelled Alaska outline from the kit map prop (f0800), with no pins or labels.",
+  "numbers_match": "31, 2027, 11:59 P.M., December 22nd (V04) and 110001 (V14) all match claims.json and the voice.",
+  "voice_natural": "takes_result.json heard line 3 as 'speak to a lask in culture' for 'Alaskan' (about 15.4s), so the name of the place is not reading clean. Re-voice line 3, which the S2 fix rewrites anyway.",
+  "captions_earned": "The labels add to the voice: 31, 2027, GENERATED IMAGE, NOT A VALID ENTRY, P.O. BOX 110001, 11:59 P.M. The bottom captions are the T1 transcript.",
+  "linkedin_frame": "No square stills were indexed, so this is read from f0000's square window (y 70 to 1290): the painted card, the DECEMBER calendar and the palette read as a still desk at feed size.",
+  "polish": "Framing slips a stranger would notice: at 7.5s (f0225) a man points at an unreadable cropped notice; at 24.67s (f0740) an empty corkboard fills the frame with the official half off the left edge; and the last 1.3s (f0900 to f0938) are a frozen frame with the painting hand stopped."
+ }}

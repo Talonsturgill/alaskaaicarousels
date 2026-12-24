@@ -58,7 +58,7 @@
     {
      "id": "d",
      "cast": "deckhand",
-     "x": 330,
+     "x": 440,
      "facing": 1,
      "emotion": "neutral"
     }
@@ -77,8 +77,8 @@
     {
      "id": "screen",
      "type": "chip",
-     "x": 760,
-     "y": -420,
+     "x": 700,
+     "y": -450,
      "args": {
       "text": " ",
       "fill": "#000"
@@ -93,7 +93,8 @@
       "line": "l2",
       "word": "get"
      },
-     "target": "prop:screen.center"
+     "target": "prop:screen.center",
+     "hold_s": 1.2
     },
     {
      "prop": "beat",
@@ -110,7 +111,8 @@
       "line": "l6",
       "word": "fish"
      },
-     "target": "prop:screen.center"
+     "target": "prop:screen.center",
+     "hold_s": 1.6
     },
     {
      "prop": "beat",

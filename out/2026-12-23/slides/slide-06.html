@@ -108,12 +108,12 @@ window.renderReady = (async () => {
       const az = 315 * Math.PI / 180, el = 24 * Math.PI / 180;
       const key = new THREE.DirectionalLight(0xEAF2F6, 2.6);
       key.position.set(Math.sin(az) * Math.cos(el) * 120, Math.sin(el) * 120, -Math.cos(az) * Math.cos(el) * 120);
-      key.target.position.set(0, 0, -20); R.scene.add(key.target);
+      key.target.position.set(0, 0, -5); R.scene.add(key.target);
       key.castShadow = true; key.shadow.mapSize.set(4096, 4096);
-      const sc = key.shadow.camera; sc.left = -95; sc.right = 95; sc.top = 95; sc.bottom = -95; sc.near = 10; sc.far = 260;
+      const sc = key.shadow.camera; sc.left = -55; sc.right = 55; sc.top = 55; sc.bottom = -55;   // fitted to the visible patch (pixel round 2): 190 m on 4096 serrated every trough edge sc.near = 10; sc.far = 260;
       key.shadow.bias = -0.0004; key.shadow.normalBias = 0.02;
       R.scene.add(key);
-      R.scene.add(new THREE.HemisphereLight(0x2B6F96, 0x0B2C40, 0.33));   // less blue fill, so the bedrock holds slate
+      R.scene.add(new THREE.HemisphereLight(0x3A4652, 0x1A222C, 0.33));   // a near-neutral fill, so the bedrock holds slate, not navy
       AKT.frame(R, { from: CAM, look: [0, 0, 0], fov: FOV });
       const shot = await AKT.snapshot(R);
       shotOK = shot.ok;
@@ -232,10 +232,8 @@ window.renderReady = (async () => {
   cx.lineWidth = 1.2; cx.beginPath(); cx.moveTo(nl[0] + 2, DY); cx.lineTo(gapL, DY); cx.moveTo(gapR, DY); cx.lineTo(nr[0] - 2, DY); cx.stroke();
   const arrow = (x, dir) => { cx.beginPath(); cx.moveTo(x, DY); cx.lineTo(x + dir * 18, DY - 6); cx.lineTo(x + dir * 18, DY + 6); cx.closePath(); cx.fill(); };
   arrow(nl[0] + 1, 1); arrow(nr[0] - 1, -1); cx.restore();
-  // a soft knockout pad behind the label only, so it does not sit on busy ripples
-  { const tw = document.getElementById('dim').offsetWidth + 12; cx.save(); cx.fillStyle = 'rgba(6,25,42,0.55)'; cx.filter = 'blur(4px)';
-    cx.fillRect((nl[0] + nr[0]) / 2 - tw / 2, DY - 17, tw, 34); cx.restore(); }
-  const dim = document.getElementById('dim'); dim.style.left = ((nl[0] + nr[0]) / 2) + 'px'; dim.style.top = DY + 'px';
+  // the label carries its own knockout as a text shadow, no pad rectangle under it
+  const dim = document.getElementById('dim'); dim.style.textShadow = '0 0 6px rgba(6,25,42,.85),0 0 14px rgba(6,25,42,.5),0 0 3px rgba(6,25,42,.9)'; dim.style.left = ((nl[0] + nr[0]) / 2) + 'px'; dim.style.top = DY + 'px';
 
   const sbl = document.getElementById('sbl'); sbl.style.left = (1000 - sbl.offsetWidth) + 'px';
   const fmt = (v, p, n) => Math.abs(v).toFixed(3) + '\u00B0' + (v >= 0 ? p : n);

@@ -1,3 +1,36 @@
+# handoff: 2026-12-23-velocity-1, FIX round 2 part B (build) done, STOP for the video-judge
+
+## Done and locked
+- revoice --to beats (revoices used 1 of 2), submit beats (build/beats_r2.json), signed lines voiced once: 5 paid takes, all cached after.
+  Gemini now 10 of 18 for this post (8 left), run 42 of 60. voice_sha 08d5578b..., 31.51 s, length 32.93 s.
+- Plan rebuilt for the new timing: out/velocity/2026-12-23-velocity-1/scene_plan.json (generator build/gen.py, KEEP_CUTS=1 keeps snapped cuts; kit build/kit_gen.py).
+  12 shots, every one a custom component: custom/V1Card.tsx (desk, card face, Hand, Tag, AiPrint), V1Notice.tsx (entry notice, guidelines), V1Reject.tsx (tray, stamp), V1Mail.tsx (postmark, clock, mailbox), V1Pick.tsx (World plus heap, E2 reveal). Round 1 generators kept as build/gen_r1.py, kit_gen_r1.py.
+- validate clean, preflight 100 (also with the animatic), music romos_helios ("Helios" by Romos, CC BY 4.0, real ending), 8 of 11 cuts on the beat.
+- Animatic video/r2/animatic.mp4 measured, approved exits 0. Final video/r2/film.mp4 (sha a662582b...), square video/r2/film_square.mp4 (c57e4e86...), sheets film.mp4.sheet.jpg and film_square.mp4.sheet.jpg. Sound and motion pass on both, voice 23.0 dB over the music, 5 effects.
+- `cut` (no --score, with --square): no hard fails, transcript 0.989. The room set released_at_cap ("review reached ten percent of the run's spend") with this cut as the released file; the JUDGE fix is still open.
+- Pinterest: pin_art.png (wordless, s3b frame 592, aurora and Big Dipper), pin.jpg, title "Alaska governor's 2027 holiday card bars AI art entries" (straight quote), number 31.
+
+## How the round 1 picture list was answered
+1 and 2: no kit notices left; all lettering drawn by the shots inside x 146 to 940, rows 66 to 86 px fonts, ILLUSTRATION tag 38 px bold in a 64 px chip (kit.tag ""). 3: postmark ring r 262 with POSTMARKED and DEC 31 whole inside; no hand over any row. 4: official point dropped; s2b shows the rule "AI art is prohibited". 5: hand shots labelled E1 with entrance_why; s5a is a real E2 camera reveal from the heap to the official on "governor's" (z 2.6 to 1.35). 6: painter's obstacle = the clock to the close plus the culture and values ask; official's = a heap of statewide entries and only one pick. 7: every cut carries (hand move, named card, shape match card to print, cut in on the print, turn word, hand to brush, finished card to envelope, round postmark to clock, clock to rushing hand, drop to heap, lifted card to desk). 8: no cut in the pre-payoff pause (s5a starts 25.84 under "But"); s4c's flap swings through the pause. 9: payoff hold moves (envelopes, then the brush drifts back to hover at the ringed 31); last frame matches frame 0's desk except the card's paint and the print sits where it was swept. 10: frame 0 shows DECEMBER 31 and the AI IMAGE print; ring at 0.85 s, sweep on "without" 2.35 s. 11: key_idea_metaphors has key_idea, three candidates, chosen and reason. 12: straight quote in the pin title.
+
+## For the judge
+- Cut: out/velocity/2026-12-23-velocity-1/video/r2/film.mp4. Stills: out/velocity/2026-12-23-velocity-1/stills_r2/index.json (28 frames), plus stills_r2b, stills_r2d for the fixed frames.
+- Map declaration: one kit map prop in s5a (scene "pick", x 352, y 421, w 420), unlabelled Alaska outline, no pins or place chips, so geo_check has no labels.
+
+## Next step (status prints)
+"passed" after release at cap; the video-judge scores video/r2/film.mp4.
+
+## Open notes (gate text the sheet lacks)
+- Kit word keys use the spoken form: "governors" is refused ("an event is keyed to \"governors\" in line l5, which the voice never says"); "governor's" works.
+- A kit shot with a `subject` actor keeps the World camera on that actor whatever `camera` keys say; a custom reveal must transform the World layer itself.
+- `motion_check.py --sheet` takes a path.
+- The room releases at cap when review reaches ten percent of the run's spend, even at review round 2 (the sheet names only rounds and hours).
+- Never say or show: a first AI rule, AI detection or definitions, a prize, an age or grade, "students can enter", "must fit", a selection date, or that this artist's card wins. ON TIME, the tray, the mailbox, the postmark and the clock are illustration.
+
+## Gemini takes left
+8 for this post, 18 for the run (42 of 60 spent). Revoices left 1.
+
+---
 # handoff: 2026-12-23-velocity-1, FIX round 2, part A (script) done, STOP for the fact-checker. Part B (build) starts from here.
 
 ## PICTURE FIX LIST FOR PART B (judge, cut round 1: cut_score.json + film_review.json)

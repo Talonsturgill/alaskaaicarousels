@@ -68,8 +68,9 @@ def build(region, s, layers):
         zz = np.where(ins, zz, np.nan); hh = np.where(ins, hh, np.nan)
         z = np.where(np.isnan(z), zz, np.where(ins, z * (1 - wgt) + zz * wgt, z))
         hs = np.where(np.isnan(hs), hh, np.where(ins, hs * (1 - wgt) + hh * wgt, hs))
-    land = z > 0
+    z = np.where(np.isnan(z) & (lat < 52), -5000.0, z)
     z = np.nan_to_num(z, nan=800.0); hs = np.nan_to_num(hs, nan=0.5)
+    land = z > 0
     d = np.clip(-z, 0, None)
     shelf, slope_c, abyss, lit = hexc('#14506E'), hexc('#082236'), hexc('#020A12'), hexc('#9FC7D6')
     t1 = np.clip(d / 250, 0, 1)[..., None]; t2 = np.clip((d - 250) / 3500, 0, 1)[..., None]
@@ -86,6 +87,8 @@ def build(region, s, layers):
     snow = (np.clip((z - 1400) / 1500, 0, 0.5))[..., None]
     landc = landc * (1 - snow) + hexc('#8FA3B3') * snow
     rgb = np.where(land[..., None], landc, sea) * pool[..., None]
+    southfade = np.clip((lat - 50.6) / 1.4, 0, 1)[..., None]
+    rgb = rgb * southfade + hexc('#020A12') * (1 - southfade)
     # coastline in aurora ice
     lm = Image.fromarray((land * 255).astype(np.uint8))
     edge = np.array(lm.filter(ImageFilter.FIND_EDGES)).astype(np.float32) / 255
@@ -113,7 +116,7 @@ def b64(img, fmt, q=84):
 if __name__ == '__main__':
     mN, aN = load('ak-npacific-dem'); mK, aK = load('ak-kodiak-dem')
     hN = hillshade(mN, aN, 7, 1.6); hK = hillshade(mK, aK, 7, 1.6)
-    G = (1680, 780, 2860, 1980); sG = 1.25
+    G = (1680, 640, 2860, 2350); sG = 1.25
     gimg, gz, gland, _, _ = build(G, sG, [(mN, aN, hN, 0)])
     gimg.save(OUT + '/build/gulf.jpg', quality=88)
     Kr = (2080, 1350, 2400, 1650); sK = 4.0
@@ -126,8 +129,8 @@ if __name__ == '__main__':
     noise = fbm(hzf.shape, 141)
     alpha = np.clip(hzf * (0.35 + 0.9 * noise), 0, 1)
     rust = np.zeros(hzf.shape + (4,), np.uint8)
-    rust[..., 0], rust[..., 1], rust[..., 2] = 200, 84, 44
-    rust[..., 3] = (alpha * 235).astype(np.uint8)
+    rust[..., 0], rust[..., 1], rust[..., 2] = 184, 74, 40
+    rust[..., 3] = (alpha * 200).astype(np.uint8)
     himg = Image.fromarray(rust, 'RGBA').resize((int(hzf.shape[1] * 0.5), int(hzf.shape[0] * 0.5)), Image.LANCZOS)
     himg.save(OUT + '/build/haze.png')
     # shelf break line samples for lattice draping: P's local px

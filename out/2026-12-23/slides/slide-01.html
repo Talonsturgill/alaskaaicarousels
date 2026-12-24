@@ -106,8 +106,10 @@ window.renderReady = (async () => {
         // central differences over ~2.9 km both ways (a low-pass on the DEM's slope, so single steep cells no longer flash as shards), never one device row: the row-to-row slope was what painted the white needles
         const dzy = (zAt(lon, lat - e) - zAt(lon, lat + e)) / (2 * e * ky);
         // the zoom-7 shelf carries survey-track steps, not landforms: exaggeration ramps from 3.5 on the shelf to 9 down the break, so the wall is the lit object and the shelf is calm
-        const ex = 3.5 + 5.5 * Math.min(1, Math.max(0, (-zc - 250) / 900));
-        const nx = -dzx * ex, ny = -dzy * ex, nz = 1, nl = Math.hypot(nx, ny, nz);
+        const ex = 3.5 + 2.5 * Math.min(1, Math.max(0, (-zc - 250) / 900));   // capped at 6 (pixel round 2): 9 hung sawteeth off the wall's foot
+        // a single steep DEM cell can't spike: the normal's tilt is clamped at 45 degrees
+        let nx = -dzx * ex, ny = -dzy * ex; const tl = Math.hypot(nx, ny); if (tl > 1) { nx /= tl; ny /= tl; }
+        const nz = 1, nl = Math.hypot(nx, ny, nz);
         const lam = Math.max(0, (nx * L[0] + ny * L[1] + nz * L[2]) / nl);
         // Lambert pushed 1.6x before the ramp, with an ambient term so lee faces hold mid water, never black; capped below the lit ice so nothing clips
         const s0 = Math.max(0, (lam - 0.34) / 0.62) * 1.25, shade = 0.22 + 0.52 * (1 - Math.exp(-2.2 * s0));   // soft shoulder: the brightest NW faces roll off instead of flashing
@@ -126,7 +128,7 @@ window.renderReady = (async () => {
       const wl = land ? null : [r * 0.55 + MID[0] * 0.45 * 0.6, g * 0.55 + MID[1] * 0.45 * 0.6, b * 0.55 + MID[2] * 0.45 * 0.6];
       for (let y = y0; y < y1; y++) {
         const o = (y * DW + x) * 4;
-        if (wl && y - y0 >= 2) { const t = Math.min(1, (y - y0 - 1) / 4);
+        if (wl && y - y0 >= 2) { const t = Math.min(1, (y - y0 - 1) / 9);
           sharp.data[o] = r + (wl[0] - r) * t; sharp.data[o + 1] = g + (wl[1] - g) * t; sharp.data[o + 2] = b + (wl[2] - b) * t; }
         else { sharp.data[o] = r; sharp.data[o + 1] = g; sharp.data[o + 2] = b; }
         sharp.data[o + 3] = 255;
@@ -167,7 +169,7 @@ window.renderReady = (async () => {
     const lg = lx.createRadialGradient(1800, 1980, 0, 1800, 1980, 720); lg.addColorStop(0, 'rgba(0,0,0,0.85)'); lg.addColorStop(0.6, 'rgba(0,0,0,0.5)'); lg.addColorStop(1, 'rgba(0,0,0,0)');
     lx.fillStyle = lg; lx.fillRect(0, 0, DW, DH); lx.globalCompositeOperation = 'destination-out';
     lx.filter = 'blur(24px)'; lx.fillStyle = '#000'; lx.fillRect(140, 1560, 1140, 760); lx.fillRect(140, 2300, 1640, 160); lx.filter = 'none';
-    const lb = mk(), lbx = lb.getContext('2d'); lbx.filter = 'blur(1.5px)'; lbx.drawImage(lo, 0, 0); cx.drawImage(lb, 0, 0); }
+    const lb = mk(), lbx = lb.getContext('2d'); lbx.filter = 'blur(2.6px)'; lbx.drawImage(lo, 0, 0); cx.drawImage(lb, 0, 0); }
   // edge darkening toward the frame (atmospheric falloff)
   cx.setTransform(2, 0, 0, 2, 0, 0);
   const vg = cx.createRadialGradient(P[0], P[1], 200, 540, 760, 980);
@@ -183,7 +185,7 @@ window.renderReady = (async () => {
   const tag = document.getElementById('tag');
   const TAG = [P[0] + 150, P[1] - 150];
   tag.style.left = (TAG[0] + 10) + 'px'; tag.style.top = (TAG[1] - 30) + 'px';
-  const leader = [[TAG[0] + 4, TAG[1] - 4], [TAG[0] - 40, TAG[1]], [P[0] + 8, P[1] - 8]];
+  const leader = [[TAG[0] + 4, TAG[1] - 4], [TAG[0] - 40, TAG[1]], [P[0], P[1]]];   // the last vertex is P itself; the ring and point are drawn over it
   cx.save(); cx.strokeStyle = '#5AC8F0'; cx.lineWidth = 1.5; cx.lineCap = 'round'; cx.setLineDash([0.1, 6]);
   cx.beginPath(); cx.moveTo(leader[0][0], leader[0][1]); for (let i = 1; i < leader.length; i++) cx.lineTo(leader[i][0], leader[i][1]); cx.stroke(); cx.restore();
 
@@ -212,7 +214,7 @@ window.renderReady = (async () => {
   // set in two lines on the island's west lobe, clear of the coast casing and the F2 box, with a land-colour knockout
   { const xy = put('Kodiak Island', 'KODIAK ISLAND', proj([-153.9, 57.72]));
     const d = lay.lastChild; d.style.whiteSpace = 'normal'; d.style.width = '96px'; d.style.textAlign = 'center'; d.style.lineHeight = '1.15';
-    d.style.textShadow = '0 0 2px #050B10,0 0 4px #050B10,0 0 6px #050B10,0 0 10px #050B10'; void xy; }
+    d.style.textShadow = '0 0 2px #050B10,0 0 4px #050B10,0 0 6px #050B10,0 0 10px #050B10'; d.style.left = (xy[0] - 8) + 'px'; }
   put('Kenai Peninsula', 'KENAI PENINSULA', proj([-150.6, 60.25]));
 
   const fmt = (v, p, n) => Math.abs(v).toFixed(3) + '\u00B0' + (v >= 0 ? p : n);

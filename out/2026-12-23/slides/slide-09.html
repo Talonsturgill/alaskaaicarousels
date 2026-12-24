@@ -13,7 +13,7 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#020A12}
 <canvas id="plain" width="2160" height="2700"></canvas>
 <div id="ask">Where would a seabed<br>map finer than 30 meters<br>change a decision you make?</div>
 <div id="reply">Answer in the comments.</div>
-<div id="mark">Alaska.Ai</div>
+<div id="mark">ALASKA.AI</div>
 <div class="fix" id="site" style="left:80px;top:1279px;font-size:18px;color:#46545F" data-decorative>alaskaaihq.com</div>
 <div class="fix" id="pt" style="left:0;width:1080px;text-align:center;top:1281px;font-size:16px;color:#46545F" data-decorative>57.551&#176;N 151.950&#176;W</div>
 <div class="fix" id="ctr" style="right:80px;top:77px;font-size:20px;color:#8FA3B3;letter-spacing:.04em">09 / 09</div>
@@ -32,10 +32,10 @@ window.renderReady = (async () => {
 
   // the abyssal plain: a coarse fbm lattice through AKPOST.field's C2 B-spline, so the shade carries no cell grid
   AK.reseed(SEED);
-  const COLS = 136, ROWS = 170, CELL = W / (COLS - 1);
+  const COLS = 136, ROWS = 196, CELL = W / (COLS - 1);
   const posts = new Float32Array(COLS * ROWS);
   for (let j = 0; j < ROWS; j++) for (let i = 0; i < COLS; i++)
-    posts[j * COLS + i] = AK.fbm2(i * 0.11, j * 0.11 * 1.9, 5) + 0.35 * AK.fbm2(i * 0.031 + 7.3, j * 0.052 - 2.1, 3);
+    posts[j * COLS + i] = AK.fbm2(i * 0.11, j * 0.11 * 1.6, 5) + 0.35 * AK.fbm2(i * 0.031 + 7.3, j * 0.052 - 2.1, 3);
   const fld = AKPOST.field(posts, COLS, ROWS, { mode: 'bspline' });
   const AMP = 6;                                      // relief amplitude in design px, enough for slopes to resolve under the key
   const az = 315 * Math.PI / 180, el = 24 * Math.PI / 180;
@@ -54,17 +54,22 @@ window.renderReady = (async () => {
       if (bandE > 0) {
         const xs = 540 + (xd - 540) * (0.55 + 0.45 * Math.min(1, v / 490));
         const gr = fld.grad(xs / CELL, ys / CELL);
-        const nx = -gr[0] * AMP, ny = -gr[1] * AMP * 1.6, nl = Math.hypot(nx, ny, 1);
+        // a second octave of fine sediment relief (pitch about 8 px), so the ground has crests and lee, not liquid blobs
+        const fs = 1 / 7.5, fh = 0.9, e = 0.6;
+        const fdx = (AK.simplex2((xs + e) * fs, ys * fs * 1.3) - AK.simplex2((xs - e) * fs, ys * fs * 1.3)) / (2 * e) * fh * 7.5 * 0.55;
+        const fdy = (AK.simplex2(xs * fs, (ys + e) * fs * 1.3) - AK.simplex2(xs * fs, (ys - e) * fs * 1.3)) / (2 * e) * fh * 7.5 * 0.55;
+        const near = Math.min(1, v / 300);
+        const nx = -gr[0] * AMP - fdx * near, ny = -gr[1] * AMP * 1.6 - fdy * near, nl = Math.hypot(nx, ny, 1);
         const lam = Math.max(0, (nx * Lk[0] + ny * Lk[1] + Lk[2]) / nl);
         const s = Math.min(1, Math.max(0, (lam - 0.30) / 0.70)) * 0.42 * bandE;   // the base stays low on the ramp, so the star's pool does the lighting
-        { const vc = Math.hypot((xd - 540) / 540, (yd - 1350) / 500); const vf = 1 - 0.35 * Math.min(1, vc); r *= vf; g *= vf; b *= vf; }
+        { const vc = Math.hypot((xd - 540) / 540, (yd - 1350) / 500); const vf = 1 - 0.35 * Math.min(1, vc) * bandE; r *= vf; g *= vf; b *= vf; }
         r += (shelfC[0] - r) * s; g += (shelfC[1] - g) * s; b += (shelfC[2] - b) * s;
         // the star's own light: a point lamp just above the plain, falling off by 220 px
         const dx = xd - STAR[0], dy = (yd - STAR[1]) * 1.7, dist = Math.hypot(dx, dy);
         if (dist < POOL * 1.4) {
           const lp = [-dx, -dy, 90], ll = Math.hypot(lp[0], lp[1], lp[2]);
           const lamP = Math.max(0, (nx * lp[0] + ny * lp[1] + lp[2]) / (nl * ll));
-          const fall = Math.exp(-2.4 * (dist / POOL) ** 2) * (0.20 + 1.10 * lamP) * Math.max(0.35, Math.sqrt(band));   // star-facing faces pick up the light, their lee stays dark
+          const fall = Math.exp(-2.4 * (dist / POOL) ** 2) * (0.05 + 1.45 * lamP * lamP * 1.3) * Math.max(0.35, Math.sqrt(band));   // star-facing faces pick up the light, their lee stays dark
           const gain = 0.30;   // 8 percent of the gold, doubled against the plain's own near-black so the pool reads at feed scale
           r += warm[0] * gain * fall; g += warm[1] * gain * fall; b += warm[2] * gain * fall;
         }

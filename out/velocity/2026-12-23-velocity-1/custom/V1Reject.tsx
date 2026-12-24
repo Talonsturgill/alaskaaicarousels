@@ -23,7 +23,9 @@ const V1Reject: React.FC<Props> = ({film, shot, frame}) => {
     const fall = EASE.accel(clamp01((t - (tsent - 0.45)) / 0.45));
     const land = t > tsent ? EASE.decel(clamp01((t - tsent) / 0.25)) : 0;
     const bounce = land > 0 && land < 1 ? Math.sin(land * Math.PI) * 14 : 0;
-    const py = lerp(190, 600, fall) - bounce;
+    const py = lerp(505, 600, fall) - bounce;
+    const drop = lerp(1.2, 1.05, fall);
+    const fade = clamp01((t - (tsent - 0.55)) / 0.15);
     const rot = lerp(-12, 3, fall);
     const creep = lerp(1, 1.04, EASE.inOut(clamp01((t - s0) / (s1 - s0))));
     return (
@@ -31,11 +33,11 @@ const V1Reject: React.FC<Props> = ({film, shot, frame}) => {
         background: 'linear-gradient(180deg, #d9cdb5 0%, #c9b994 70%, #a8956f 100%)'}}>
         <svg width={W} height={H} style={{position: 'absolute', left: 0, top: 0}}>
           <g transform={`translate(540 700) scale(${creep}) translate(-540 -700)`}>
-            <rect x={120} y={210} width={360} height={300} rx={8} fill="#142245" />
+            <rect x={120} y={360} width={300} height={260} rx={8} fill="#142245" />
             {Array.from({length: 24}).map((_, i) => (
-              <circle key={i} cx={130 + ((i * 97) % 340)} cy={220 + ((i * 53 + t * 40 * (1 + (i % 3))) % 280)} r={3} fill="#e9f1ff" opacity={0.7} />
+              <circle key={i} cx={130 + ((i * 97) % 280)} cy={370 + ((i * 53 + t * 40 * (1 + (i % 3))) % 240)} r={3} fill="#e9f1ff" opacity={0.7} />
             ))}
-            <rect x={120} y={210} width={360} height={300} rx={8} fill="none" stroke="#5a4330" strokeWidth={14} />
+            <rect x={120} y={360} width={300} height={260} rx={8} fill="none" stroke="#5a4330" strokeWidth={14} />
             <rect x={0} y={960} width={W} height={60} fill="#5a4330" />
             <rect x={0} y={1020} width={W} height={900} fill="#3a2a1e" />
             <rect x={150} y={660} width={780} height={320} rx={14} fill="#7a5636" />
@@ -46,7 +48,7 @@ const V1Reject: React.FC<Props> = ({film, shot, frame}) => {
                 <path d={`M14,164 L70,${90 + i * 6} L110,130 L150,${80 + i * 8} L186,140 L186,164 Z`} fill="#e8eef6" />
               </g>
             ))}
-            <g transform={`translate(560 ${py}) rotate(${rot}) scale(1.05) translate(-150 -150)`}>
+            <g transform={`translate(560 ${py}) rotate(${rot}) scale(${drop}) translate(-150 -150)`} opacity={fade}>
               <AiPrint t={t} id="v1tp" />
             </g>
             <rect x={130} y={800} width={820} height={200} rx={16} fill="#8d6642" />
@@ -85,7 +87,7 @@ const V1Reject: React.FC<Props> = ({film, shot, frame}) => {
           <clipPath id="v1sclip"><rect x={0} y={0} width={300} height={300} /></clipPath>
         </defs>
         <g transform={`translate(540 600) scale(${push}) translate(-540 -600)`}>
-          <g transform={`translate(${240 + shake} 250) scale(2)`}>
+          <g transform={`translate(${240 + shake} 345) scale(2)`}>
             <AiPrint t={t} id="v1ip" />
             <g clipPath="url(#v1sclip)">
               <rect x={-350 + sheen * 650} y={-50} width={130} height={450} fill="url(#v1sheen)" transform="rotate(20 150 150)" />
@@ -93,13 +95,13 @@ const V1Reject: React.FC<Props> = ({film, shot, frame}) => {
             </g>
           </g>
           {sticker > 0 && (
-            <g transform={`translate(700 820) rotate(-6) scale(${lerp(1.4, 1, sticker)})`} opacity={sticker}>
+            <g transform={`translate(700 905) rotate(-6) scale(${lerp(1.4, 1, sticker)})`} opacity={sticker}>
               <rect x={-170} y={-56} width={340} height={112} rx={56} fill="#2f6b3e" />
               <text x={0} y={26} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={68} fill="#f3ecdc">ON TIME</text>
             </g>
           )}
           {hit > 0 && (
-            <g transform={`translate(540 560) rotate(-12) scale(${lerp(1.4, 0.92, hit)})`} opacity={hit}>
+            <g transform={`translate(540 650) rotate(-12) scale(${lerp(1.4, 0.92, hit)})`} opacity={hit}>
               <rect x={-350} y={-130} width={700} height={260} rx={14} fill="#fbeeee" opacity={0.18} />
               <rect x={-350} y={-130} width={700} height={260} rx={14} fill="none" stroke={RED} strokeWidth={14} />
               <text x={0} y={-16} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={86} fill={RED} letterSpacing={2}>NOT A VALID</text>
@@ -109,8 +111,8 @@ const V1Reject: React.FC<Props> = ({film, shot, frame}) => {
         </g>
         {rule > 0 && (
           <g opacity={rule} transform={`translate(0 ${lerp(30, 0, rule)})`}>
-            <rect x={140} y={930} width={800} height={110} rx={12} fill="#11151c" stroke={RED} strokeWidth={5} />
-            <text x={540} y={1008} textAnchor="middle" fontFamily={SERIF} fontWeight={800} fontSize={70} fill="#f3ecdc">AI art is prohibited</text>
+            <rect x={140} y={1000} width={800} height={110} rx={12} fill="#11151c" stroke={RED} strokeWidth={5} />
+            <text x={540} y={1078} textAnchor="middle" fontFamily={SERIF} fontWeight={800} fontSize={70} fill="#f3ecdc">AI art is prohibited</text>
           </g>
         )}
         <Tag />

@@ -6,7 +6,7 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#020A12}
 canvas#art{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:0}
 .t{position:absolute;z-index:3;color:#F4F8FF}
 h1{left:80px;top:120px;width:920px;font-family:"Fraunces",serif;font-weight:420;font-variation-settings:"opsz" 144,"SOFT" 60;font-size:80px;line-height:1.02;letter-spacing:-0.02em}
-.body{left:80px;top:318px;width:900px;font-family:"Archivo",sans-serif;font-weight:440;font-stretch:92%;font-size:34px;line-height:1.36;color:#F4F8FF}
+.body{left:80px;top:318px;width:880px;text-wrap:pretty;font-family:"Archivo",sans-serif;font-weight:440;font-stretch:92%;font-size:34px;line-height:1.36;color:#F4F8FF}
 .ch{position:absolute;z-index:3;right:900px;font-family:"JetBrains Mono",monospace;font-weight:500;font-size:22px;letter-spacing:.02em;font-variant-numeric:tabular-nums;white-space:nowrap;transform:translateY(-50%)}
 .fx{position:absolute;z-index:3;font-family:"JetBrains Mono",monospace;font-weight:500;white-space:nowrap}
 </style></head>
@@ -15,7 +15,7 @@ h1{left:80px;top:120px;width:920px;font-family:"Fraunces",serif;font-weight:420;
  data-scale='[{"what":"the channel axis, strip centres by log10 of frequency","axis":"y","unit":"log10 kHz","from":[740,1.2553],"to":[1110,2.3010],"band":[184,192],"marks":[{"at":740,"means":"18 kHz channel"},{"at":855,"means":"38 kHz channel"},{"at":949,"means":"70 kHz channel"},{"at":1031,"means":"120 kHz channel"},{"at":1110,"means":"200 kHz channel"}]}]'>
 <canvas id="art" width="2160" height="2700"></canvas>
 <h1 class="t" id="hl">Five frequencies in.<br>Two did the same job.</h1>
-<div class="t body" id="bd">The study's full model listened at 18, 38, 70, 120 and 200 kHz. A reduced model kept only 38 and 120 kHz. Both landed near 12 percent error, per the study in Limnology and Oceanography Methods.</div>
+<div class="t body" id="bd">The study's full model listened at 18, 38, 70, 120 and 200&nbsp;kHz. A&nbsp;reduced model kept only 38 and 120&nbsp;kHz. Both landed near 12 percent error, per the study in Limnology and Oceanography Methods.</div>
 <div id="chs"></div>
 <div class="fx" style="left:196px;top:1160px;font-size:16px;color:#8FA3B3;letter-spacing:.08em" data-decorative>ILLUSTRATIVE RECORD</div>
 <div class="fx" id="sbl" style="font-size:18px;color:#8FA3B3;letter-spacing:.06em;top:1218px">100 M ALONG TRACK</div>
@@ -77,8 +77,14 @@ window.renderReady = (async () => {
   }
   cx.restore();
   // the console under the record keeps a low cool glow down to the fixtures, so the lower band is console, not void
-  { const cg = cx.createRadialGradient(600, 1060, 40, 600, 1060, 560); cg.addColorStop(0, 'rgba(28,93,138,0.10)'); cg.addColorStop(1, 'rgba(28,93,138,0)');
+  { const cg = cx.createRadialGradient(600, 1180, 40, 600, 1180, 600); cg.addColorStop(0, 'rgba(28,93,138,0.16)'); cg.addColorStop(1, 'rgba(28,93,138,0)');
     cx.fillStyle = cg; cx.fillRect(0, 700, W, 650); }
+  // a downward spill under the two lowest strips, so the band below the record is lit console
+  cx.save(); cx.filter = 'blur(20px)';
+  for (const s of strips) { if (s.k < 120) continue;
+    const g3 = cx.createLinearGradient(0, s.y0 + SH, 0, s.y0 + SH + 90); g3.addColorStop(0, 'rgba(28,93,138,0.' + (s.k === 200 ? '16' : '09') + ')'); g3.addColorStop(1, 'rgba(28,93,138,0)');
+    cx.fillStyle = g3; cx.fillRect(X0 + 10, s.y0 + SH, SW - 20, 92); }
+  cx.restore();
 
   // each strip, per device pixel
   const DW = SW * 2, DSH = SH * 2;
@@ -105,8 +111,8 @@ window.renderReady = (async () => {
           const peak = Math.exp(-Math.pow(dz / (10 + rk * 2), 2));            // a 14 device px return whose crest walks the whole ramp to rust
           const tl = Math.exp(-dz / (tail * 0.5 * (1 + rk * 0.6)));             // the cyan tail at half its old length
           v = Math.max(0.98 * peak, (0.52 + 0.10 * rk) * tl) + 0.04 * (hash(i, j, 91) - 0.5);
-          const e2 = Math.exp(-Math.pow((j - echo2) / 4.5, 2)) * 0.20 * 3.2;   // second echo at 20 percent of the return
-          v = Math.max(v, Math.min(0.55, e2 + 0.10 * tl));
+          const e2 = Math.exp(-Math.pow((j - echo2) / 3.0, 2)) * 0.20 * 0.8;   // second echo at 20 percent of the return, capped at ramp stop #1C5D8A so it never reads as a second bottom
+          v = Math.max(v, Math.min(1 / 6, e2));
           v = Math.max(0.04, v);
         }
         const o = (j * DW + i) * 4;
@@ -138,8 +144,10 @@ window.renderReady = (async () => {
     lift: [0.004, 0.010, 0.016], gain: [0.95, 0.975, 0.99], vignette: 0.0,
     grain: { amount: 0.03, size: 1, seed: SEED }, dither: true });
   const CW = 30 / M_PER_PX, GX0 = CELL_X - CW / 2, GX1 = CELL_X + CW / 2;
-  cx.save(); cx.strokeStyle = '#FFC72C'; cx.lineWidth = 2; cx.beginPath();
-  cx.moveTo(GX0 + 1, 700); cx.lineTo(GX0 + 1, 1150); cx.moveTo(GX1 - 1, 700); cx.lineTo(GX1 - 1, 1150); cx.stroke(); cx.restore();
+  // both edges 3 px, centred where they land on whole feed-thumb pixels (0.4 scale), so neither resamples pale at 432 px
+  const EL = Math.round(GX0 * 0.4) / 0.4 + 1.25, ER = Math.round(GX1 * 0.4) / 0.4 - 1.25;
+  cx.save(); cx.strokeStyle = '#FFC72C'; cx.lineWidth = 3; cx.beginPath();
+  cx.moveTo(EL, 700); cx.lineTo(EL, 1150); cx.moveTo(ER, 700); cx.lineTo(ER, 1150); cx.stroke(); cx.restore();
   AKPOST.holdInk(cx, { hex: '#FFC72C', rect: [GX0 - 3, 698, CW + 6, 454] });
 
   // channel labels, right-aligned to x 180 on each strip centre

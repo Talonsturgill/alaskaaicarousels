@@ -7,7 +7,7 @@ d = np.array([0.62, 0.78]); d /= np.linalg.norm(d); nrm = np.array([-d[1], d[0]]
 step = 2.6
 cells = []
 for i in range(-25, 71):
-    for j in range(-3, 3):
+    for j in range(-5, 5):
         cx = PX + d[0] * i * step + nrm[0] * (j + 0.5) * step
         cy = PY + d[1] * i * step + nrm[1] * (j + 0.5) * step
         lon, lat = inv_vec(np.array([cx]), np.array([cy]))

@@ -1,10 +1,10 @@
 {
- "video": "out/velocity/2026-12-23-velocity-2/build/animatic_r2b.mp4",
- "sha256": "03d51b69816355f5eaa9bc0c769a2ac9deb8e40b0afe7e7706ad56149f4c1e5d",
+ "video": "out/velocity/2026-12-23-velocity-2/build/animatic_r3.mp4",
+ "sha256": "8e207fde8d9315502cf7dc2a616a2cf77e094bd22cf53f15968ec2dc3f52b757",
  "sound": {
   "check": "sound_check",
   "version": 3,
-  "file": "out/velocity/2026-12-23-velocity-2/build/animatic_r2b.mp4",
+  "file": "out/velocity/2026-12-23-velocity-2/build/animatic_r3.mp4",
   "voice_only": false,
   "verdict": "pass",
   "failures": [],
@@ -56,15 +56,15 @@
  "motion_info": {
   "check": "motion_check",
   "version": 3,
-  "file": "out/velocity/2026-12-23-velocity-2/build/animatic_r2b.mp4",
+  "file": "out/velocity/2026-12-23-velocity-2/build/animatic_r3.mp4",
   "kind": "film",
   "verdict": "pass",
   "failures": [],
   "measurements": {
    "seconds_sampled": 32.0,
    "samples": 64,
-   "mean_frame_change": 13.21,
-   "mean_change_after_pan_zoom": 12.81,
+   "mean_frame_change": 13.48,
+   "mean_change_after_pan_zoom": 13.13,
    "cuts": 11,
    "compositions": 12,
    "composition_seconds": [
@@ -82,12 +82,12 @@
     5.0
    ],
    "dominant_share": 0.156,
-   "live_motion_median": 0.0667,
-   "live_motion_mean": 0.0814,
+   "live_motion_median": 0.0605,
+   "live_motion_mean": 0.0763,
    "black_seconds": 0.0,
    "opening_first_frame_black": false,
-   "opening_first_second_motion": 0.0408,
-   "opening_live_motion_median": 0.1296
+   "opening_first_second_motion": 0.0398,
+   "opening_live_motion_median": 0.1276
   },
   "thresholds": {
    "min_compositions": 3,
@@ -98,14 +98,16 @@
    "opening_first_second_min": 0.02,
    "opening_live_motion_median_min": 0.03
   },
-  "contact_sheet": "out/velocity/2026-12-23-velocity-2/build/animatic_r2b.mp4.sheet.jpg"
+  "contact_sheet": "out/velocity/2026-12-23-velocity-2/build/animatic_r3.mp4.sheet.jpg"
  },
  "duration_s": 31.933333,
  "preflight": {
-  "estimate": 100,
+  "estimate": 97,
   "bar": 92,
   "pass": true,
   "hard": [],
-  "fixes": []
+  "fixes": [
+   "downbeats_real_ending: run `video_kit.py music` (picks and logs the track, writes its beat grid into the plan) and then `scene_plan.py snap` so at least half the cuts land on a beat"
+  ]
  }
 }
