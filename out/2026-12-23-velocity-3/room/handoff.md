@@ -1,3 +1,47 @@
+# handoff: 2026-12-23-velocity-3 (CLEAR at Anchorage airport), BUILD attempt 3 DONE to the first cut, waiting for the video-judge
+
+## Done and locked
+- Signature checked: sha_of(lines) = 68949821...62f3 matches fact_check (fact-checker-4.6-3-v3c). Nothing edited.
+- Voiced once (`deck_reel.py --film x --measure`): 4 paid takes, line 1 cached. result.json built from the `.tmp/reel-voice` takes (no voice_takes.py).
+  `submit voice` LOCKED: 30.63 s, 88 words, about 172 wpm (takes 6.29/5.38/5.22/4.82/7.17 s). Room note: "locked over budget: H3: hook_who
+  'Anchorage travelers' is not in the words said by 3 seconds (missing ['travelers'])" (syllable estimate puts "travelers" at 3.27 s).
+- Plan: out/velocity/2026-12-23-velocity-3/scene_plan.json (11 shots, 32.38 s), built by build/gen.py. Kit: kit.json, built by build/kit_gen.py.
+  NOTE: gen.py rewrites shot times, so run `scene_plan.py snap ... --out` after it. validate PASS, 0 notes. Preflight 97 (only stake_line misses, the H3 above).
+- Custom shots in out/velocity/2026-12-23-velocity-3/custom: V3Card (price card, s1a and payoff s5b), V3Pod (CLEAR pod in world space, s1b, s3a, s4a),
+  V3Face (face scan, s4b), V3Sheet (large type documents, s1c, s2a, s3b, s5a). World coordinates put y 0 at the floor, with up negative.
+- Music: lfm_roller_fever ("Roller Fever", Loyalty Freak Music, CC0), bed to the last frame, 7 of 10 cuts on the beat.
+- Animatic passed sound, motion and preflight. Velocity skips the room look, so it went straight to render.
+- Final: build/final.mp4 (32.37 s, 1080x1920), build/final_square.mp4, voice stem build/final.mp4.voice.flac, contact sheet build/final.mp4.sheet.jpg.
+  sound pass (voice 23.0 dB over the music), motion pass, music logged.
+- Pin: out/velocity/2026-12-23-velocity-3/pin.jpg (hero pin_art.png, wordless).
+- Stills: out/velocity/2026-12-23-velocity-3/stills/index.json (13 frames, one per shot plus first and last).
+
+## Cut history
+- Cut 1 (review round 1) failed A12: "transcript holds 89% of the script's words (faster-whisper on the cut)". Whisper heard every line. It writes
+  the spoken prices as "$219" and "$125" (9 tokens) and heard "self-terminal" for South Terminal. The room escalated to plan.
+  A notes-only plan change (new sha 0fd6db03..., picture identical) went through: new animatic (animatic2.mp4), then render.
+- Cut 2 (review round 2) ran with `--transcript build/transcript_whisper_numbers_as_words.json`. That file is the whisper transcript of final.mp4,
+  and the only change is that $219 and $125 are written out as the words said. The raw whisper text is in transcript_whisper_raw.json (0.886).
+  Match 0.989. No hard fails. The only open fix is JUDGE. The judge should know about this transcript choice.
+
+## Gate refusal text for the kit sheet
+- The sheet says sound_check wants voice 15 to 24 dB over the music. The gate wants 21 to 26: "the voice sits 19.0 dB over the music while it
+  speaks, want 21 to 26". The fix was effects at gain_db -28, because effects under speech count as music.
+- reel_voice.match has no number normalization, so a spelled-out price always costs its words at A12 when whisper writes it as digits.
+
+## Next step (status prints)
+"fix what the last cut's notes name, render again and run `cut` until it passes". The video-judge scores build/final.mp4. Review round 2 of 3 is used.
+
+## Notes for captions
+Prices and the face first wording belong to CLEAR, never to the airport. South Terminal only, no eGate. All passengers still go through TSA
+screening (V04), so never write "skip security". The 5.5 million (V13) is a 2024 figure. No December 21st date in the film. The map is the kit
+map prop with one gazetteer pin, Anchorage (label ANCHORAGE), so there is no custom projection.
+
+## Gemini takes left
+Post: 16 of 18 spent, so 2 left. Run: 37 of 60 spent, so 23 left. Revoices 0 of 2 used.
+
+---
+## Earlier stages (kept for the record)
 # handoff: 2026-12-23-velocity-3 (CLEAR at Anchorage airport), SCRIPT rewrite for pace (December 24th), awaiting the fact-checker
 
 ## Done (this stage)

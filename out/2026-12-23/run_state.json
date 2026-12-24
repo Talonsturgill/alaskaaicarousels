@@ -112,7 +112,17 @@
     },
     "pixel_review": {
       "status": "in_progress",
-      "round": 1
+      "round": 1,
+      "assemble": "out/2026-12-23/final",
+      "briefs": [
+        "out/2026-12-23/briefs/8-2-pixel-critic-1.md",
+        "out/2026-12-23/briefs/8-2-pixel-critic-2.md",
+        "out/2026-12-23/briefs/8-2-pixel-critic-3.md",
+        "out/2026-12-23/briefs/8-2-pixel-critic-4.md",
+        "out/2026-12-23/briefs/8-2-pixel-critic-5.md"
+      ],
+      "results": "out/2026-12-23/review/pixel-r1-*.json",
+      "preflight": "aggregate PASS (6 from_claim), plan_drift PASS, copy_sync PASS, reconciled + gate block synced"
     },
     "flow_review": "pending",
     "assemble": "pending",
@@ -130,6 +140,12 @@
         "2026-12-23-velocity-3"
       ],
       "stage": "fact-checkers briefed"
+    },
+    "deck_reel": {
+      "status": "in_progress",
+      "room": "out/2026-12-23/room",
+      "stage": "brief signed and submitted; beats owed (director)",
+      "brief": "out/2026-12-23/briefs/8-2-director-beats-1.md"
     }
   },
   "view_scorecard": {

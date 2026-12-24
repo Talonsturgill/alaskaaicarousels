@@ -14,7 +14,7 @@
  },
  "stake": {
   "words": "defending Alaska",
-  "on_screen_s": 2.0,
+  "on_screen_s": 0.0,
   "shot_id": "s1a"
  },
  "protagonist": {
@@ -60,8 +60,8 @@
        "start_s": 0.0,
        "duration_s": 2.0,
        "purpose": "Put the twenty page limit in the viewer's hands as a physical stack before any words land",
-       "what_the_viewer_sees": "A short stack of white reply pages riffles on a dark desk and a large 20 stamps onto the top sheet on pages",
-       "what_it_adds_beyond_the_words": "the limit made physical, a thin stack of paper, labelled excluding attachments",
+       "what_the_viewer_sees": "From frame 0 a solid red 20 sits on a short stack of reply pages under the words State of Alaska seeks lawyers to defend it in court; the fanned top sheets square up and the 20 punches on pages",
+       "what_it_adds_beyond_the_words": "who asks and why it lands on Alaskans, the State seeking lawyers, plus page cap per firm, excluding attachments",
        "action": {
         "who": "the reply stack",
         "verb": "fans out and takes a 20 stamp",
@@ -74,6 +74,21 @@
          "id": "stack",
          "carries_words": "Twenty pages",
          "text_on_screen": "20"
+        },
+        {
+         "id": "who",
+         "carries_words": "Alaska",
+         "text_on_screen": "STATE OF ALASKA"
+        },
+        {
+         "id": "stake",
+         "carries_words": "defending Alaska in court",
+         "text_on_screen": "DEFEND IT IN COURT"
+        },
+        {
+         "id": "cap",
+         "carries_words": "cap",
+         "text_on_screen": "PAGE CAP PER FIRM"
         }
        ],
        "camera": {
@@ -82,7 +97,7 @@
         "motivated_by": "the pages riffle toward the lens",
         "easing": "decel"
        },
-       "carry_into_next_cut": "the same white page carries into the State's notice",
+       "carry_into_next_cut": "the words State of Alaska sit top left and carry into the same heading on the State's notice",
        "transition": "cut",
        "sound": [
         {
@@ -103,8 +118,8 @@
        "start_s": 2.0,
        "duration_s": 1.4,
        "purpose": "Show who asks, the State of Alaska's lawyers, posting the request for outside counsel",
-       "what_the_viewer_sees": "A State official at an easel presents a notice headed Request for Information, Torts and Employment Claims Outside Counsel",
-       "what_it_adds_beyond_the_words": "the notice's real title, torts and employment claims, and that the State posts it",
+       "what_the_viewer_sees": "The State official stands on the office floor under the State's notice, State of Alaska, Dept of Law, Outside counsel, and raises a hand to present it as its row Tort and employment claims in court lights on court",
+       "what_it_adds_beyond_the_words": "the notice itself, outside counsel for tort and employment claims, the kind of cases the lawyers would defend",
        "action": {
         "who": "the State official",
         "verb": "presents the notice",
@@ -120,22 +135,23 @@
          "objective": "find outside counsel to defend Alaska in court",
          "obstacle": "the request binds no one to a contract",
          "entrance": "E3",
-         "entrance_why": "already at work on the notice when we cut in"
+         "entrance_why": "already standing under the notice when the cut lands"
         }
        ],
        "props_and_labels": [
         {
          "id": "rfi",
-         "carries_words": "defending Alaska in court"
+         "carries_words": "defending Alaska in court",
+         "text_on_screen": "Tort and employment claims in court"
         }
        ],
        "camera": {
         "angle": "wide",
-        "move": "hold",
-        "motivated_by": "the official's gesture leads the eye to the notice",
+        "move": "slow push in",
+        "motivated_by": "the official's raised hand leads the eye up to the notice",
         "easing": "standard"
        },
-       "carry_into_next_cut": "the notice's row carries into the close up",
+       "carry_into_next_cut": "the same notice and its navy State of Alaska band carry into the close up",
        "transition": "cut",
        "sound": [
         {
@@ -154,7 +170,7 @@
        "start_s": 3.4,
        "duration_s": 3.08,
        "purpose": "Land the cap as a rule written in the notice itself, read on the word cap",
-       "what_the_viewer_sees": "Close on the notice, the row Responses may not exceed 20 pages lights up on cap, then excluding attachments is marked",
+       "what_the_viewer_sees": "Close on the same notice, Request for Information, Issued December 23rd; the row Responses may not exceed 20 pages lights amber on cap, then Excluding attachments is ticked on reply",
        "what_it_adds_beyond_the_words": "the exact wording of the limit and that attachments sit outside it",
        "action": {
         "who": "the notice",
@@ -175,7 +191,7 @@
         "motivated_by": "the highlighted row draws the camera",
         "easing": "standard"
        },
-       "carry_into_next_cut": "a highlighted row carries into the firm's copy",
+       "carry_into_next_cut": "an amber highlighted row near the top of a page carries into the firm's question, lit the same way",
        "transition": "match cut on the highlighted row",
        "sound": [
         {
@@ -215,8 +231,8 @@
        "start_s": 6.48,
        "duration_s": 2.73,
        "purpose": "Turn to the firm, which finds one question that asks about its technology",
-       "what_the_viewer_sees": "A lawyer for an outside firm points at a question on the firm's copy of the request, the line Describe your use of technology",
-       "what_it_adds_beyond_the_words": "the firm's side of the desk, and the question is one line of a longer form",
+       "what_the_viewer_sees": "The firm's lawyer stands at her board under the request's one question and points up at it; Describe your use of technology lights amber on describe",
+       "what_it_adds_beyond_the_words": "the firm's side, the lawyer at work on the State's page, and the question is one line of a longer form",
        "action": {
         "who": "the firm's lawyer",
         "verb": "points at the technology question",
@@ -232,22 +248,23 @@
          "objective": "win the State's defense work inside twenty pages",
          "obstacle": "a question on its technology, generative AI and privilege",
          "entrance": "E3",
-         "entrance_why": "already reading the request when the cut arrives"
+         "entrance_why": "already at her board reading the request when the cut arrives"
         }
        ],
        "props_and_labels": [
         {
          "id": "q",
-         "carries_words": "describe its technology"
+         "carries_words": "describe its technology",
+         "text_on_screen": "Describe your use of technology"
         }
        ],
        "camera": {
         "angle": "medium",
-        "move": "hold",
-        "motivated_by": "the lawyer's point carries the eye",
+        "move": "slow push in",
+        "motivated_by": "the lawyer's point carries the eye up to the question",
         "easing": "standard"
        },
-       "carry_into_next_cut": "the question rows carry into the close up",
+       "carry_into_next_cut": "the same question page carries into its close up",
        "transition": "cut",
        "sound": [
         {
@@ -266,7 +283,7 @@
        "start_s": 9.21,
        "duration_s": 2.34,
        "purpose": "Name the tools the question lists, landing matter management on its word",
-       "what_the_viewer_sees": "Close on the question rows, e-discovery tools already listed, matter management systems is ticked on matter",
+       "what_the_viewer_sees": "Close on the question, Describe your use of technology; E-discovery tools is ticked, then Matter management systems is ticked on matter",
        "what_it_adds_beyond_the_words": "e-discovery tools, a third tool the voice skips",
        "action": {
         "who": "the question form",
@@ -287,7 +304,7 @@
         "motivated_by": "the tick moves down the list",
         "easing": "standard"
        },
-       "carry_into_next_cut": "the list's last row carries into the chip",
+       "carry_into_next_cut": "the ticked matter management row carries into the insert",
        "transition": "cut",
        "sound": [
         {
@@ -306,8 +323,8 @@
        "start_s": 11.55,
        "duration_s": 1.95,
        "purpose": "Answer the hook, the question reaches generative AI, shown on its word",
-       "what_the_viewer_sees": "A red chip reading Generative AI snaps onto the bottom of the question as the voice says generative",
-       "what_it_adds_beyond_the_words": "the AI line is one item on a State legal form, not a policy",
+       "what_the_viewer_sees": "Insert on the foot of the question, Matter management systems ticked; a red band reading GENERATIVE AI snaps on below it on generative, then Same question on the State's form",
+       "what_it_adds_beyond_the_words": "the AI line is one item on the State's own form, the same question, not a policy",
        "action": {
         "who": "the generative AI chip",
         "verb": "snaps onto the question",
@@ -328,7 +345,7 @@
         "motivated_by": "the chip lands in frame centre",
         "easing": "standard"
        },
-       "carry_into_next_cut": "the chip's red carries into the client file",
+       "carry_into_next_cut": "the question's red band hands over to the client file the same question asks about",
        "transition": "cut",
        "sound": [
         {
@@ -369,11 +386,11 @@
        "start_s": 13.5,
        "duration_s": 4.29,
        "purpose": "Show the second half of the question as the firm's duty, guarding a client's file",
-       "what_the_viewer_sees": "The lawyer reaches for a client file on the desk and closes it over as the voice says protects",
-       "what_it_adds_beyond_the_words": "what is being protected, a client's file of communications and strategy",
+       "what_the_viewer_sees": "The lawyer stands behind her desk; a client file lies open on it and she reaches and swings its cover shut on protects, showing CLIENT FILE",
+       "what_it_adds_beyond_the_words": "what is being protected, a client's own file, closed by the lawyer's hand",
        "action": {
         "who": "the firm's lawyer",
-        "verb": "reaches to close the client file",
+        "verb": "reaches and closes the client file",
         "peak_s": 15.892,
         "peak_word": "protects"
        },
@@ -381,28 +398,29 @@
         {
          "cast_id": "reader",
          "acts_on_words": "protects",
-         "verb": "reaches to close the client file",
+         "verb": "reaches and closes the client file",
          "peak_s": 15.892,
          "objective": "win the State's defense work inside twenty pages",
          "obstacle": "a question on its technology, generative AI and privilege",
-         "entrance": "E2",
-         "entrance_why": "walks in to the file desk from the question"
+         "entrance": "E3",
+         "entrance_why": "already at her desk when the cut lands, the file open in front of her"
         }
        ],
        "props_and_labels": [
         {
          "id": "cf",
-         "carries_words": "client confidentiality"
+         "carries_words": "client confidentiality",
+         "text_on_screen": "CLIENT FILE"
         }
        ],
        "camera": {
         "angle": "medium",
-        "move": "arc",
-        "motivated_by": "the reach swings us around the desk",
+        "move": "slow push in",
+        "motivated_by": "the reach to the file draws the camera nearer",
         "easing": "standard"
        },
-       "carry_into_next_cut": "the client file carries into the insert",
-       "transition": "cut in on the reach",
+       "carry_into_next_cut": "the closed client file carries into the insert of the same file",
+       "transition": "cut in on the closed file",
        "sound": [
         {
          "type": "ambience",
@@ -421,7 +439,7 @@
        "start_s": 17.79,
        "duration_s": 1.71,
        "purpose": "Mark privilege as the thing the tools must not leak, stamped on its word",
-       "what_the_viewer_sees": "Insert on the client file, a red PRIVILEGED stamp slams on as the voice says privilege",
+       "what_the_viewer_sees": "Insert on the same manila client file, communications, legal advice, case strategy; a stamp block comes down and a clean red PRIVILEGED mark lands on privilege",
        "what_it_adds_beyond_the_words": "privilege as a stamp on a real file, the legal status the tools must keep",
        "action": {
         "who": "the client file",
@@ -443,7 +461,7 @@
         "motivated_by": "the stamp hits frame centre",
         "easing": "standard"
        },
-       "carry_into_next_cut": "the stamp's red carries into the State's terms",
+       "carry_into_next_cut": "the red stamped page hands over to the terms page on the official's desk",
        "transition": "cut",
        "sound": [
         {
@@ -484,11 +502,11 @@
        "start_s": 19.5,
        "duration_s": 3.75,
        "purpose": "Bring back the State, which says plainly that asking commits it to nothing",
-       "what_the_viewer_sees": "The State official turns to the terms page of the notice and shakes her head on not",
-       "what_it_adds_beyond_the_words": "the State's own terms page, the fine print behind the question",
+       "what_the_viewer_sees": "The State official stands behind a desk with the request's terms page in front of him, TERMS, Info only; he looks down at it on Department and shakes his head on not",
+       "what_it_adds_beyond_the_words": "the State's own terms page, information only, read by the official who wrote the request",
        "action": {
         "who": "the State official",
-        "verb": "shakes her head at the terms",
+        "verb": "shakes his head at the terms",
         "peak_s": 22.504,
         "peak_word": "not"
        },
@@ -496,27 +514,28 @@
         {
          "cast_id": "official",
          "acts_on_words": "not",
-         "verb": "shakes her head at the terms",
+         "verb": "shakes his head at the terms",
          "peak_s": 22.504,
          "objective": "find outside counsel to defend Alaska in court",
          "obstacle": "the request binds no one to a contract",
-         "entrance": "E2",
-         "entrance_why": "walks back to the terms page"
+         "entrance": "E3",
+         "entrance_why": "already at the desk with the terms page when the cut lands"
         }
        ],
        "props_and_labels": [
         {
          "id": "terms",
-         "carries_words": "the request"
+         "carries_words": "the request",
+         "text_on_screen": "TERMS, INFO ONLY"
         }
        ],
        "camera": {
         "angle": "wide",
-        "move": "truck",
-        "motivated_by": "the official's turn to the page",
+        "move": "slow push in",
+        "motivated_by": "the official looks down at the page and the camera follows his eye",
         "easing": "standard"
        },
-       "carry_into_next_cut": "the terms page carries into the stamp",
+       "carry_into_next_cut": "the terms page on the desk carries into its close up",
        "transition": "cut",
        "sound": [
         {
@@ -535,7 +554,7 @@
        "start_s": 23.25,
        "duration_s": 2.34,
        "purpose": "Make the no commitment rule readable in the notice's own words",
-       "what_the_viewer_sees": "Close on the terms page, a stamp reading NOT BINDING, NO AWARD PROMISED lands as the voice says contract",
+       "what_the_viewer_sees": "Close on the terms page, This request is for information, It does not commit the department to award a contract lights on commit, Form rev. Feb 2024, then a clean red NOT BINDING stamp lands on contract",
        "what_it_adds_beyond_the_words": "the notice's own terms, not binding and no award promised",
        "action": {
         "who": "the terms page",
@@ -557,7 +576,7 @@
         "motivated_by": "the stamp pulls us to the page",
         "easing": "standard"
        },
-       "carry_into_next_cut": "the stamp's frame carries to the firm's desk",
+       "carry_into_next_cut": "the stamped page gives way to the firm's lawyer heading for her own reply desk",
        "transition": "cut",
        "sound": [
         {
@@ -599,8 +618,8 @@
        "start_s": 25.59,
        "duration_s": 1.56,
        "purpose": "Hand the move to the firms, the lawyer walks off to start writing",
-       "what_the_viewer_sees": "The firm's lawyer walks across the office toward the reply desk on move",
-       "what_it_adds_beyond_the_words": "the firm acting, it walks to its own desk to start the reply",
+       "what_the_viewer_sees": "The firm's lawyer walks across the office floor on move to the reply desk, where a short stack of reply pages waits under the word REPLY",
+       "what_it_adds_beyond_the_words": "the firm acting, it walks to its own desk and the reply stack to start writing",
        "action": {
         "who": "the firm's lawyer",
         "verb": "walks to the reply desk",
@@ -615,23 +634,24 @@
          "peak_s": 25.996,
          "objective": "win the State's defense work inside twenty pages",
          "obstacle": "a fixed deadline and a twenty page cap",
-         "entrance": "E2",
-         "entrance_why": "walks in from the question desk"
+         "entrance": "E3",
+         "entrance_why": "already in the office when the cut lands and starts walking on move"
         }
        ],
        "props_and_labels": [
         {
          "id": "q",
-         "carries_words": "the next move"
+         "carries_words": "the next move",
+         "text_on_screen": "REPLY"
         }
        ],
        "camera": {
         "angle": "wide",
-        "move": "track",
-        "motivated_by": "the walk",
+        "move": "track with the walk",
+        "motivated_by": "the lawyer's walk to the desk",
         "easing": "standard"
        },
-       "carry_into_next_cut": "the walk carries onto the reply stack",
+       "carry_into_next_cut": "the reply stack on the desk carries into the stack insert",
        "transition": "cut on the walk",
        "sound": [
         {
@@ -650,7 +670,7 @@
        "start_s": 27.15,
        "duration_s": 4.79,
        "purpose": "Pay off with the deadline landing beside the twenty page stack and hold it",
-       "what_the_viewer_sees": "Back on the reply stack, a calendar card drops in beside it on January reading January 12th, 2027, then 2 P.M. Alaska time lights on two",
+       "what_the_viewer_sees": "Back on the same twenty page stack under State of Alaska seeks lawyers to defend it in court; a calendar card drops onto it on January reading January 12, 2027, and 2 P.M. AKST lights amber on two",
        "what_it_adds_beyond_the_words": "the year 2027 and AKST, and the deadline sits beside the same twenty pages",
        "action": {
         "who": "the calendar card",
@@ -678,7 +698,7 @@
         "motivated_by": "the payoff holds still for the date",
         "easing": "standard"
        },
-       "carry_into_next_cut": "the stack returns to the opening frame",
+       "carry_into_next_cut": "the stack, the 20 and the State of Alaska heading return to the opening frame",
        "transition": "cut",
        "sound": [
         {
@@ -703,13 +723,13 @@
  "music": {
   "track_id": "aries_beats_chill_trap",
   "in_at_frame": 0,
-  "ending": "The bed runs at full level to the last frame under the payoff hold, cut 40 bars before the track's outro so the voice stays clear.",
+  "ending": "The track's real ending lands on the last frame.",
   "edits_on_downbeats": true,
   "bpm": 153.8,
-  "skip_s": 144.64,
+  "skip_s": 207.06,
   "fade_s": 0.12,
   "drop_at_s": null,
-  "real_ending": false,
+  "real_ending": true,
   "beats": [
    0.24,
    0.63,
@@ -815,7 +835,7 @@
  },
  "ending": {
   "last_line_id": "l5",
-  "loops_to_frame_0": "the last frame settles on the same twenty page reply stack and desk as frame 0"
+  "loops_to_frame_0": "the last frame settles on the same twenty page reply stack, the red 20 and the State of Alaska heading as frame 0"
  },
  "length_s": 31.94,
  "key_idea_metaphors": {
@@ -826,5 +846,5 @@
   ],
   "chosen": "the twenty page stack, opened and closed on"
  },
- "notes": "Weighed three pictures for the key idea, the stack, the form and the stamp. Illustration, no real likeness of any official or firm."
+ "notes": "Weighed three pictures for the key idea, the stack, the form and the stamp. Illustration, no real likeness of any official or firm. Round 2: every shot is a custom component (V2Stack, V2Doc, V2Person); each puppet acts on a prop in its own frame; all lettering is 52 px or more inside x 120 to 900; the track is set back to its real ending (skip 207.06, the same beat phase as 144.64)."
 }

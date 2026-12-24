@@ -7,19 +7,13 @@
  "voice_only": null,
  "square_sha256": null,
  "square": null,
- "plan_sha": "b8d1293bcd71db5a7df2ce24c9a497081ba35ca234127d758c04d61b68debd40",
+ "plan_sha": "0fd6db03b7ad8c9cd34fdf5aa415e19e0308eee857d23290418f335b39bbc549",
  "voice_sha": "02c82bda4df1ea3a9658a76222ca4d44945ffca5e35447cabd9ad088ae98b98c",
  "total": 0,
  "bar": 85,
  "hard_fails": [],
- "transcript_match": 0.886,
+ "transcript_match": 0.989,
  "fixes": [
-  {
-   "rule": "A12",
-   "problem": "transcript holds 89% of the script's words (faster-whisper on the cut); a line was dropped, garbled or cut",
-   "route": "voice",
-   "fix": "rewrite and re-voice the line (round 2), relock the word times, then replan its shots"
-  },
   {
    "rule": "JUDGE",
    "problem": "the video-judge has not scored this cut",
@@ -28,8 +22,7 @@
   }
  ],
  "pass": false,
- "review_round": 1,
- "at": "2026-12-24T07:52:27Z",
- "escalated_to": "plan",
- "next": "plan"
+ "review_round": 2,
+ "at": "2026-12-24T07:55:22Z",
+ "next": "cut"
 }

@@ -1,37 +1,37 @@
-# handoff: 2026-12-23-velocity-1 (governor's holiday card competition bans AI art), SCRIPT stage done, STOP for signature
+# handoff: 2026-12-23-velocity-1 (governor's holiday card competition bans AI art), BUILD stage done, STOP for the video-judge
 
 ## Done and locked
-- Room: `director_room.py init 2026-12-23-velocity-1 --lane velocity` (room at out/2026-12-23-velocity-1/room/).
-- Brief signed (16 claims V01 to V16, fact_check by fact-checker, no open flags): out/2026-12-23-velocity-1/room/brief.json.
-  First try refused "the proposition is one sentence" (the "p.m." periods read as sentence ends), so the proposition says "the last minute of December 31st".
-- Beats broken (5, BUT / THEREFORE / BUT / THEREFORE): out/2026-12-23-velocity-1/room/beats.json.
-  First try refused "S1 b4: a beat is one sentence of cause" (again "p.m."), fixed by writing "11:59 that night".
-- Room round is now `voice`.
-- Script, lint clean (`reel_voice.py --lint ... --film`: clean, 81 words), NOT YET SIGNED:
-  out/velocity/2026-12-23-velocity-1/narration.json
-  1. December 31st is the last day Alaska artists can enter art for the governor's 2027 holiday card. (V05 V10 V09 V01)
-  2. But the rules say AI art is prohibited and will not be considered a valid entry. (V03)
-  3. So the guidelines say the art itself should speak to Alaskan culture and values. (V12)
-  4. Still, mailed entries must be postmarked before the close, eleven fifty nine p.m. on December 31st. (V07 V06 V05)
-  5. So the governor will select the winner from statewide entrants, for a card sent to thousands of recipients. (V10 V08), pause_before_s 0.7
-  hook_who "Alaska artists", hook_stake "last day" (both inside the first 8 words). Three hook_options.
-  lines_sha256 (scene_plan.sha_of(lines)): a15bb08374974c3c943bb4f58fa0d689d14685eb2b3b6a1e609c4f167fbc2ec9
-- copy.json: out/velocity/2026-12-23-velocity-1/copy.json (document_title, deck_summary_line).
+- Signature checked: lines_sha256 a15bb083...2fc2ec9 equals scene_plan.sha_of(lines). Nothing edited, no word changed.
+- Voiced once (5 paid takes, all five lines passed the take checks). Whisper heard "11.59pm" on line 4 and "a lask in" on line 3; the takes still passed.
+  takes: out/velocity/2026-12-23-velocity-1/takes_result.json. `submit voice` locked it at 29.88 s, pace about 163 wpm, voice_sha 943f7299...
+- Plan: out/velocity/2026-12-23-velocity-1/scene_plan.json (room copy out/2026-12-23-velocity-1/room/scene_plan.json), 13 shots, length 31.30 s.
+  The generator is build/gen.py (rerun with KEEP_CUTS=1 to keep the snapped cuts). Kit: kit.json from build/kit_gen.py.
+  Custom shots: custom/V1Card.tsx (desk and card face), V1Reject.tsx (stamped generated print), V1Mail.tsx (envelope and postmark, clock).
+  Installed into out/velocity/engine/video-engine/src/kit/custom. V2Stack was kept.
+- validate clean, preflight 100 (also with --animatic), music romos_helios ("Helios" by Romos, CC BY 4.0), logged and real ending.
+- Animatic: video/animatic.mp4 passed the sound and motion checks. The room moved to render and `approved` exits 0.
+- Final: out/velocity/2026-12-23-velocity-1/video/film.mp4 (sha e3983b1c...), square video/film_square.mp4, voice stem film.mp4.voice.flac,
+  contact sheet film.mp4.sheet.jpg. Sound and motion both pass, voice 23.0 dB over the music.
+- `director_room.py cut` (no --score, with --square): no hard fails, transcript match 0.927. The only fix left is JUDGE (cut_round 1).
+- Pinterest: pin_art.png (wordless, frame 500, cropped above the lettering), pin.jpg. Title "AI art can't enter the governor's 2027 holiday card", number 31.
+
+## For the judge
+- Cut: out/velocity/2026-12-23-velocity-1/video/film.mp4. Stills index: out/velocity/2026-12-23-velocity-1/stills/index.json (24 frames from 0 to 938).
+- Map declaration: one map prop (s5a, "pick" scene), the Alaska outline drawn by the kit map prop at x 510, y 780, w 460. It has no pins, labels or place chips, so geo_check has no labels to check.
 
 ## Next step (status prints)
-Fact-checker adds `fact_check {by, lines_sha256, open_flags: []}` to narration.json. Then the build producer voices it ONCE
-(`deck_reel.py --film x --measure --copy out/velocity/2026-12-23-velocity-1/copy.json --out x`), `submit voice`, then the picture.
+"fix what the last cut's notes name, render again and run `cut` until it passes": the video-judge scores film.mp4 first.
 
-## Open notes
-- ASR match: dates are written as digits ("December 31st", "2027") because whisper writes digits and the matcher has no
-  number normalization (velocity-3 lost its voice on "one hundred twenty five"). The time is spelled ("eleven fifty nine p.m.")
-  because lint bans ":"; expect whisper "11:59 p.m." to cost about 3 tokens on line 4 (line still about 0.8, whole film above 0.9).
-- Pace: 81 words, 5 lines. Estimate about 31 to 33 s. If A11 reads under 160 wpm, the fix is denser wording (needs a new signature).
-- Never said or shown: first AI rule or policy, the governor's AI promises, any AI definition or detection, age or grade, prize,
-  print count, "students can enter", "must fit" (V11 is "should"), and the killed email address. Address on screen is the P.O. Box only.
-- V16 is unused. The 5 by 7 size (V11) is not spoken, so show the card's 5 to 7 shape without a printed "5x7" (numbers_match).
-- Alert: deadline 2026-12-31, close 11:59 p.m. December 31st. Voice mode OFF.
-- Look (brief): hand drawn card being made, brush and paper, the closing clock; a rejected generated image, if shown, drawn as an obvious illustration.
+## Open notes (gate text that differs from the kit sheet)
+- deck_reel `build_film` wants each line's take + 0.3 s to end by (film length - 1.0). The last line needs a 1.3 s tail, and the sheet does not say so.
+  Refusal: "line 5 needs 6.0s, its scene gives 4.7s". Fix: plan.length_s = voice end + 1.42 (31.30), s5b holds to the end (L1 allows 2.0).
+- sound_check now wants the voice 21 to 26 dB over the music (the sheet says 15 to 24), and the 5 sfx count as music. At -18 dB it read 20.6.
+  Fix: sfx gain_db -27 (the plan's sound entries).
+- Actors in the office set need "y": 1330 (the floor). Without it they float on the window ledge or shelf.
+- `video_kit.py voice --film` takes film.json and `--silent` takes the muted mp4 (the sheet's table reads as if --film were the video).
+- Never say or show: a first AI rule, the governor's AI promises, any AI definition or detection, an age or grade, a prize, a print count, "students can enter",
+  "must fit". Generated-image art is labelled GENERATED IMAGE and the tag says ILLUSTRATION. The postmark "DEC 31" and the envelope are illustration.
+  Captions must not claim the winner is chosen, or a date for that choice: the record gives no selection date.
 
 ## Gemini takes left
-18 for this post (0 spent), 39 for the run (21 spent).
+13 for this post (5 spent). Run total per reel_voice.spent: 37 of 60 (other editions spent in parallel). Revoices left: 2.

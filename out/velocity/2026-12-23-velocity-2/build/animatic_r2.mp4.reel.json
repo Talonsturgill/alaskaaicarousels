@@ -1,0 +1,113 @@
+{
+  "path": "out/velocity/2026-12-23-velocity-2/build/animatic_r2.mp4",
+  "seconds": 31.93,
+  "width": 1080,
+  "height": 1920,
+  "film": "out/velocity/2026-12-23-velocity-2/build/silent_r2.mp4",
+  "slides": 0,
+  "starts": [
+    0.15,
+    6.16,
+    13.26,
+    20.02,
+    25.39
+  ],
+  "audio": true,
+  "music": "Laser Pointer",
+  "track_id": "wontolla_laser_pointer",
+  "music_log": "off",
+  "credit": "Music \"Laser Pointer\" by Wontolla (auboutdufil.com) / Licensed under CC BY 4.0, creativecommons.org/licenses/by/4.0 / Trimmed and mixed for this video",
+  "credit_drawn": true,
+  "credit_from_s": 28.93,
+  "voice": "Sulafat via gemini-3.1-flash-tts-preview",
+  "narration_source": "out/velocity/2026-12-23-velocity-2/narration.json",
+  "narration": [
+    "Twenty pages to pitch defending Alaska in court, that is the cap on each outside law firm's reply.",
+    "But one question asks each firm to describe its technology, from matter management systems to generative AI.",
+    "Which means each firm is also asked how it protects client confidentiality and privilege with those tools.",
+    "Still, the Department of Law says the request does not commit it to award any contract.",
+    "So the next move is the firms', with written responses due January twelfth at two PM Alaska time."
+  ],
+  "heard": [
+    "20 pages to pitch defending Alaska in court, that is the cap on each outside law firms reply.",
+    "But one question asks each firm to describe its technology, from matter management systems to generative AI.",
+    "which means each firm is also asked how it protects client confidentiality and privilege with those tools.",
+    "Still, the Department of Law says the request does not commit it to award any contract.",
+    "So the next move is the firms, with written responses due January 12th at 2 p.m. Alaska time."
+  ],
+  "voice_seconds": 28.79,
+  "voice_lufs": -15.8,
+  "music_under_voice_lufs": -38.8,
+  "music_in_pauses_lufs": -29.5,
+  "voice_over_music_db": 23.0,
+  "bed_offset_seconds": 207.06,
+  "real_ending": true,
+  "drop_at_s": null,
+  "duck_db": 9.3,
+  "pause_under_voice_db": 13.7,
+  "voiced": [
+    [
+      0.16,
+      5.8
+    ],
+    [
+      6.18,
+      12.76
+    ],
+    [
+      13.28,
+      19.46
+    ],
+    [
+      20.04,
+      24.64
+    ],
+    [
+      25.4,
+      30.48
+    ]
+  ],
+  "effects": 5,
+  "sound_check": "pass",
+  "motion_check": "pass",
+  "contact_sheet": "out/velocity/2026-12-23-velocity-2/build/animatic_r2.mp4.sheet.jpg",
+  "motion": {
+    "seconds_sampled": 32.0,
+    "samples": 64,
+    "mean_frame_change": 13.2,
+    "mean_change_after_pan_zoom": 12.8,
+    "cuts": 11,
+    "compositions": 12,
+    "composition_seconds": [
+      2.0,
+      1.5,
+      3.0,
+      2.5,
+      2.5,
+      2.0,
+      4.5,
+      1.5,
+      4.0,
+      2.0,
+      1.5,
+      5.0
+    ],
+    "dominant_share": 0.156,
+    "live_motion_median": 0.0665,
+    "live_motion_mean": 0.0811,
+    "black_seconds": 0.0,
+    "opening_first_frame_black": false,
+    "opening_first_second_motion": 0.0408,
+    "opening_live_motion_median": 0.1296
+  },
+  "sound": {
+    "integrated_lufs": -16.0,
+    "true_peak_dbtp": -2.7,
+    "first_second_lufs": -14.2,
+    "longest_silence_seconds": 0.0,
+    "bed_jump_db": 2.1,
+    "voice_over_music_db": 21.7
+  },
+  "lufs": -16.0,
+  "sha256": "fdacff4f5581528b96f544b4bb3c0e37c2881b5830edfd47c18f6e5205a2046f"
+}

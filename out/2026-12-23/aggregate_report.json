@@ -1,0 +1,70 @@
+{
+  "run_dir": "out/2026-12-23",
+  "render_report": "out/2026-12-23/render/render_report.json",
+  "aggregates_file": "out/2026-12-23/aggregates.json",
+  "detected": 6,
+  "declared": 6,
+  "detections": [
+    {
+      "slide": 5,
+      "kind": "count",
+      "fragment": "Five frequencies",
+      "at": 0,
+      "text": "Five frequencies in. Two did the same job.",
+      "n": 5,
+      "subject": "frequencies"
+    },
+    {
+      "slide": 6,
+      "kind": "count",
+      "fragment": "30 meters",
+      "at": 11,
+      "text": "Finer than 30 meters.",
+      "n": 30,
+      "subject": "meters"
+    },
+    {
+      "slide": 7,
+      "kind": "count",
+      "fragment": "twenty cloud virtual computers",
+      "at": 0,
+      "text": "twenty cloud virtual computers",
+      "n": 20,
+      "subject": "cloud virtual computers"
+    },
+    {
+      "slide": 8,
+      "kind": "count",
+      "fragment": "30 meters",
+      "at": 24,
+      "text": "Habitat maps finer than 30 meters will change what anyone fishing, permitting or protecting the Gulf floor can see. The useful version carries its error on its face, with rock calls flagged at 78, so readers know which ground to trust.",
+      "n": 30,
+      "subject": "meters"
+    },
+    {
+      "slide": 8,
+      "kind": "count",
+      "fragment": "78, so readers",
+      "at": 193,
+      "text": "Habitat maps finer than 30 meters will change what anyone fishing, permitting or protecting the Gulf floor can see. The useful version carries its error on its face, with rock calls flagged at 78, so readers know which ground to trust.",
+      "n": 78,
+      "subject": "so readers"
+    },
+    {
+      "slide": 9,
+      "kind": "count",
+      "fragment": "30 meters",
+      "at": 36,
+      "text": "Where would a seabed map finer than 30 meters change a decision you make?",
+      "n": 30,
+      "subject": "meters"
+    }
+  ],
+  "not_rederived": [],
+  "subsets": [],
+  "fails": [],
+  "warns": [
+    "S8 'rock calls flagged at 78' [from_claim]: the noun 'reader' does not appear in claim C04; check that the number is being attached to what the claim actually counts."
+  ],
+  "verdict": "PASS"
+}

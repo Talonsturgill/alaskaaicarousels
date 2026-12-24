@@ -1,10 +1,10 @@
 {
- "video": "out/velocity/2026-12-23-velocity-2/build/animatic2.mp4",
- "sha256": "83f04905665a0db46abd7663fce703f5f232f9ccc4f3de925078a843f9e04a8a",
+ "video": "out/velocity/2026-12-23-velocity-2/build/animatic_r2.mp4",
+ "sha256": "fdacff4f5581528b96f544b4bb3c0e37c2881b5830edfd47c18f6e5205a2046f",
  "sound": {
   "check": "sound_check",
   "version": 3,
-  "file": "out/velocity/2026-12-23-velocity-2/build/animatic2.mp4",
+  "file": "out/velocity/2026-12-23-velocity-2/build/animatic_r2.mp4",
   "voice_only": false,
   "verdict": "pass",
   "failures": [],
@@ -12,7 +12,7 @@
    "seconds": 31.94,
    "integrated_lufs": -16.0,
    "lra": 2.2,
-   "true_peak_dbtp": -2.8,
+   "true_peak_dbtp": -2.7,
    "narrated": true,
    "lufs_target": -16.0,
    "short_term_max_lufs": -14.8,
@@ -25,16 +25,16 @@
     0.16,
     30.48
    ],
-   "bed_first_80_lufs": -20.3,
-   "bed_last_20_lufs": -18.2,
-   "bed_jump_db": 2.0,
+   "bed_first_80_lufs": -20.4,
+   "bed_last_20_lufs": -18.3,
+   "bed_jump_db": 2.1,
    "bed_read_from": "quietest tenth",
    "voice_stem_matched_seconds": 28.08,
    "voice_lufs_while_speaking": -15.9,
-   "music_lufs_while_speaking": -38.0,
-   "voice_over_music_db": 22.1,
-   "music_in_pauses_lufs": -29.3,
-   "pause_music_under_voice_db": 13.4
+   "music_lufs_while_speaking": -37.6,
+   "voice_over_music_db": 21.7,
+   "music_in_pauses_lufs": -29.6,
+   "pause_music_under_voice_db": 13.7
   },
   "thresholds": {
    "lufs": [
@@ -56,15 +56,15 @@
  "motion_info": {
   "check": "motion_check",
   "version": 3,
-  "file": "out/velocity/2026-12-23-velocity-2/build/animatic2.mp4",
+  "file": "out/velocity/2026-12-23-velocity-2/build/animatic_r2.mp4",
   "kind": "film",
   "verdict": "pass",
   "failures": [],
   "measurements": {
    "seconds_sampled": 32.0,
    "samples": 64,
-   "mean_frame_change": 15.7,
-   "mean_change_after_pan_zoom": 15.17,
+   "mean_frame_change": 13.2,
+   "mean_change_after_pan_zoom": 12.8,
    "cuts": 11,
    "compositions": 12,
    "composition_seconds": [
@@ -82,12 +82,12 @@
     5.0
    ],
    "dominant_share": 0.156,
-   "live_motion_median": 0.0622,
-   "live_motion_mean": 0.0867,
+   "live_motion_median": 0.0665,
+   "live_motion_mean": 0.0811,
    "black_seconds": 0.0,
    "opening_first_frame_black": false,
-   "opening_first_second_motion": 0.0731,
-   "opening_live_motion_median": 0.0774
+   "opening_first_second_motion": 0.0408,
+   "opening_live_motion_median": 0.1296
   },
   "thresholds": {
    "min_compositions": 3,
@@ -98,16 +98,14 @@
    "opening_first_second_min": 0.02,
    "opening_live_motion_median_min": 0.03
   },
-  "contact_sheet": "out/velocity/2026-12-23-velocity-2/build/animatic2.mp4.sheet.jpg"
+  "contact_sheet": "out/velocity/2026-12-23-velocity-2/build/animatic_r2.mp4.sheet.jpg"
  },
  "duration_s": 31.933333,
  "preflight": {
-  "estimate": 97,
+  "estimate": 100,
   "bar": 92,
   "pass": true,
   "hard": [],
-  "fixes": [
-   "downbeats_real_ending: run `video_kit.py music` (picks and logs the track, writes its beat grid into the plan) and then `scene_plan.py snap` so at least half the cuts land on a beat"
-  ]
+  "fixes": []
  }
 }
