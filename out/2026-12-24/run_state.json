@@ -30,5 +30,17 @@
     "cron_health": "CRON HEALTH: PASS, 9 scheduled workflows checked (plus Pages, live bytes and outputs), no repairs needed",
     "site_fixes": "SITE FIXES: none needed; looked at home, docket and gas watch at 1280 and 390 px after a full scroll: no overflow, no script errors, no hidden copy, meter matches tiles (58.5 percent, 7.61 of 13.0 Bcf)",
     "note": "Rebuild before this phase produced no diff in docs/. Gas watch 'The gap' card heading predates the September 27th word ban (nothing published before it is rewritten) and site pages sit outside word_ban's enforced surfaces; left as is."
+  },
+  "phase_3_7": {
+    "status": "done",
+    "artifacts": [
+      "out/2026-12-24/view_scorecard.txt",
+      "ledger/views/scorecard.json",
+      "docs/views.json"
+    ],
+    "mode": "exploit",
+    "commit": "3a6c23cd4",
+    "collect": "38 live reads then rate limit (429); Facebook daily follows read failed 429, scored from stored follows",
+    "view_choices": "pending Phase 4 (needs the selected story)"
   }
 }
