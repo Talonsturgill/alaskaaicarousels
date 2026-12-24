@@ -3308,6 +3308,30 @@
       "evidence": "No.141 slide 09: the craft repair's streaked particles made the close read as rain; the scorer's one-sentence fix asks for a grazing-angle lit seabed.",
       "confidence": 0.55,
       "last_confirmed": "2026-12-23"
+    },
+    {
+      "id": "low-sun-shadows-overrule-a-planned-device",
+      "learned": "2026-12-22",
+      "instinct": "CHECK A PLANNED SHADOW DEVICE AGAINST THE DECK'S OWN SUN BEFORE THE DOSSIERS. A 9 degree sun throws a shadow 6.3 times its caster, so a drone 60 m up casts about 380 m away and can never sit under it on an honest frame.",
+      "evidence": "No.142: the drone-shadow continuity device was planned into five dossiers and had to be dropped after planning; the storyboard carried void mentions into the build and the critics.",
+      "confidence": 0.6,
+      "last_confirmed": "2026-12-22"
+    },
+    {
+      "id": "a-light-ground-needs-a-filled-lower-third",
+      "learned": "2026-12-22",
+      "instinct": "ON A LIGHT SNOW GROUND, AN EMPTY LOWER THIRD READS AS UNFINISHED, NOT AS AIR. Give the band under the type a cast shadow, relief or the deck's object, or lift the horizon.",
+      "evidence": "No.142: the scorer named dead snow in the bottom band of 01, 03 and 08 in both cycles, and qa flagged 01 top-loaded; artwork stayed at 6.",
+      "confidence": 0.55,
+      "last_confirmed": "2026-12-22"
+    },
+    {
+      "id": "primitive-vehicles-cap-art-at-six",
+      "learned": "2026-12-22",
+      "instinct": "A VEHICLE BUILT FROM PRIMITIVES (boxes, a flat DOM sign) CAPS A HERO FRAME. A pickup needs glazed glass, a readable bed and a contact shadow under every tyre before it can carry a breather frame.",
+      "evidence": "No.142 slide 06: two library rebuilds of the pickup still read as low-poly to the scorer; the one-sentence fix asked for windscreen glass, tyre contact pads and a lit 45 MPH plate.",
+      "confidence": 0.55,
+      "last_confirmed": "2026-12-22"
     }
   ]
 }

@@ -37,7 +37,7 @@ export function build(THREE, AKT, opts) {
   const carbonEdge = new THREE.MeshStandardMaterial({ color: 0x2a2f36, roughness: 0.5, metalness: 0.4 });
   const alu = opts.alu || new THREE.MeshStandardMaterial({ color: opts.aluColor || 0xb8c2cc, roughness: 0.28, metalness: 0.92 });
   const bell = opts.bell || new THREE.MeshStandardMaterial({ color: opts.bellColor || 0x9aa6b2, roughness: 0.32, metalness: 0.9 });
-  const copper = new THREE.MeshStandardMaterial({ color: 0xb06a3a, roughness: 0.35, metalness: 0.9 });
+  const copper = opts.copper || new THREE.MeshStandardMaterial({ color: 0xb06a3a, roughness: 0.35, metalness: 0.9 });
   const wrap = opts.wrap || new THREE.MeshPhysicalMaterial({ color: opts.packColor || 0x34465a, roughness: 0.5, metalness: 0.05, clearcoat: 0.55, clearcoatRoughness: 0.3 });
   const strap = new THREE.MeshStandardMaterial({ color: opts.strapColor || 0x0d0f12, roughness: 0.85 });
   const lens = new THREE.MeshStandardMaterial({ color: 0x05070a, roughness: 0.06, metalness: 0.2 });

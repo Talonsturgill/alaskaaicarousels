@@ -5285,6 +5285,48 @@
         "weighted_total": 8.565,
         "artwork": 7.5
       }
+    },
+    {
+      "run_date": "2026-12-22",
+      "carousel_no": 142,
+      "slide_count": 9,
+      "hero_structure": "NEW: THE CRANE SHOT ON ONE ROAD, one illustrated Beaufort ice road seen by a single camera that cranes from eye level to map, drone view, section and plan and back to the road at dusk",
+      "atmosphere": "NEW: SPRING GLARE (low sun az 232 el 9 on fast ice, every shadow 6.3 times its caster, shadows blue never grey, blue hour on 09)",
+      "depth_technique": "akiceroad3d three.js road with heightfield snow wings, windrow berms, PBR pickup and stakes, exp fog and thin-lens foreground blur; akiceroad heightfield plan frames lit by a raking sun with cast shadows; DEM map with conic equal area projection on 02",
+      "line_voice": "survey (ink tags at 28 px, a 100 m scale bar at one shared 1 px = 0.5 m on the two scale frames, ruler ticks)",
+      "continuity_device": "the gold-topped marker stake (motif evolution), the long shadow from one sun, and one crane move across the deck",
+      "continuity_devices": [
+        "gold-topped marker stake",
+        "the long shadow",
+        "one crane shot",
+        "one scale on 04 and 05"
+      ],
+      "hook_archetype": "NEW: THE ALTITUDE FIRST (the cover number is the band the drone must fly in)",
+      "palette_family": "NEW: SNOWBLIND AND SHADOW BLUE (snow #EEF3F6, road ice #BCCDD4, shadow blue #8FA9C4, deep shadow #5D7891, ink #15212D, under-ice #1F3A52, gold #FFC72C only on what the rule gives the seal)",
+      "type_pairing": "Fraunces (opsz 144, wght 560, SOFT 0) display + Space Grotesk 500 body + JetBrains Mono 500",
+      "narrative_structure": "altitude hook, what the rule is, two people run every flight, the band to scale in section, the distances to scale in plan, breather at the 800 m stop, what was asked for and not written in, the take ledger, end date and one ask",
+      "variance_dials": {
+        "design_variance": 4,
+        "visual_density": 2,
+        "type_temperature": 4
+      },
+      "techniques": [
+        "akiceroad3d ice road scene",
+        "akiceroad heightfield raking shade",
+        "draped cast shadows on snow",
+        "lee-faced sastrugi",
+        "bevelled extruded pickup profile",
+        "akgeo over ak-northslope-dem",
+        "thin-lens foreground defocus",
+        "pressed snow hollows as a tally"
+      ],
+      "new_techniques_logged": [
+        "ice road heightfield and draped long shadow (TECHNIQUE_LIBRARY, NEW 2026-12-22)"
+      ],
+      "scores": {
+        "weighted_total": 8.01,
+        "artwork": 6
+      }
     }
   ]
 }

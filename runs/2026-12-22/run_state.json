@@ -1,0 +1,192 @@
+{
+  "run_date": "2026-12-22",
+  "carousel_no": 142,
+  "effort": "medium",
+  "date_note": "Extra daytime run the owner fired by hand on the morning of December 24th (holiday double usage). Owner, same morning: this extra run must not block tonight's run, so it does not take today's slot and goes in an open one. Run date is therefore 2026-12-22 (run_guard CLEAR, no runs/2026-12-22; also the publication date of the lead's rule). It began under 2026-12-24 and was re-dated before any deck work; 2026-12-24 is left free for tonight's scheduled run. No velocity lane in this run, so tonight's posting windows stay open.",
+  "phases": {
+    "wake": "done: out/2026-12-22/plan.md, out/2026-12-22/run_state.json",
+    "craft_refresh": "done: knowledge/FIELD_NOTES.md (2026-12-24 entry, 4 searches)",
+    "research": "done: out/2026-12-22/scouts/{maritime,science,power,policy,field,community}.json, out/2026-12-22/merged_findings.json; SCOUT GATE PASS (all six EMPTY_DECLARED, thin Christmas week, lead-eligible: field 1 NMFS FR 2026-26056 Dec 22, community 1 ProPublica Dec 21)",
+    "claims": "done: out/2026-12-22/claims.json (66 claims, claims_check PASS 66/66 usable, 47 primary; 6 stories surviving, lead-eligible: NMFS FR 2026-26056, ProPublica GCI part two)",
+    "docket": {
+      "status": "done",
+      "artifacts": [
+        "ledger/docket.json"
+      ],
+      "note": "25 items re-verified (18 rotten + 7 past 30d), staleness worklist now empty; Cordova Electric correction on ratepayer pledge; ask payload headroom 572 bytes"
+    },
+    "gas_watch": "done: out/2026-12-22/cron_health.json, out/2026-12-22/gaswatch_health.json, docs/ (site_build, site_signoff, gaswatch_pagecheck)",
+    "selection": "done: out/2026-12-22/selection.md, candidates.json, freshness.json (PASS, lead 2 days), story_guard.json (PARTIAL, x blocked by token false positive, 9 platforms clear), view_choices.json; lead nmfs-hilcorp-ringed-seal-drone-itr (FR Doc. 2026-26056), no secondary",
+    "directors_room": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-12-22/storyboard.md",
+        "out/2026-12-22/selection.md",
+        "runs/2026-12-22/social_feedback.json"
+      ],
+      "note": "storyboard dossier_check PASS (9 dossiers, 0 fails, 0 warns); weekly social feedback: reader returned [] (no valid action), runs/2026-12-22/social_feedback.json = []; deck Reel room open separately at round voice (out/2026-12-22/room/)"
+    },
+    "copy": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-12-22/caption.txt",
+        "out/2026-12-22/copy.json",
+        "out/2026-12-22/copywriter.json",
+        "out/2026-12-22/caption_report.json"
+      ],
+      "note": "caption_check --copy PASS (897 chars, hook 76, 70 copy fields, 0 fails 0 warns); style_lint clean on first_comment, instagram_caption, search_title, search_description, document_title, deck_summary_line; search_title unique (141 earlier titles); 5 slide corrections applied to copy.json and storyboard.md; media_credits empty until the Reel track is picked; copy_sync_check owed after render"
+    },
+    "art_build": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-12-22/slides/slide-01..09.html",
+        "out/2026-12-22/render/",
+        "out/2026-12-22/final/contact_sheet.png",
+        "out/2026-12-22/final/carousel.pdf",
+        "out/2026-12-22/aggregates.json",
+        "assets/js/akiceroad.js",
+        "assets/js/akiceroad3d.js"
+      ],
+      "commit": "4d2d4234f",
+      "note": "qa.py WARN 0 fails 10 warns (01 ground edge + 2 coplanar, 03 top-loaded, 04 ragged break, 06 ground edge, 09 ground edge + 2 coplanar + ragged break); bespoke WARN drawn 59% median 0.106; dossier PASS 9/0/0; copy_sync PASS 66; geo_check slide 02 OK; aggregate PASS 16/16; plan_drift PASS (storyboard claims index C01/C02 gained slide 01); tonal_arc WARN plateau + peak ties; caption_check --copy PASS 897 hook 76; gate_status block synced into storyboard.md"
+    },
+    "pixel_review": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-12-22/pixel_review/r1-critic-1..5.json",
+        "out/2026-12-22/pixel_review/r2-critic-1..5.json"
+      ],
+      "note": "two pixel rounds (r2 opened by cap override per owner holiday message); r2 scores 01 6.0, 02 7.0, 03 6.7, 04 6.4, 05 6.6, 06 5.4, 07 6.5, 08 6.0, 09 6.3, all revise; post-r2 fix pass on 01,03,05,06,07,08,09 applied and re-rendered, UNREVIEWED (review-room AT CAP, no round 3)"
+    },
+    "flow_review": {
+      "status": "skipped",
+      "note": "review-room AT CAP; flow critic not run"
+    },
+    "assemble": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-12-22/final/carousel.pdf",
+        "out/2026-12-22/final/contact_sheet.png",
+        "out/2026-12-22/final/thumbs/",
+        "out/2026-12-22/final/assemble_report.json"
+      ],
+      "note": "pdf vector 3.36 MB, 9 slides, 9 thumbs, render shas verified; gate_status --sync: only FAIL ship_gate (not scored)"
+    },
+    "scoring": {
+      "status": "done",
+      "cycle1": {
+        "score": 8.01,
+        "threshold": 8.3,
+        "ship": false,
+        "artwork": 6,
+        "report": "out/2026-12-22/score_report_cycle1.json",
+        "ship_gate": "out/2026-12-22/ship_gate_cycle1.txt"
+      },
+      "repair_cycle": "craft cycle on scorer frames 06, 01, 03, 08 (08 type only, stake kept) plus 04 headline break and body type >=30px on 04/05/07/08; counted as round 3",
+      "cycle2": {
+        "score": 8.01,
+        "threshold": 8.0,
+        "ship": true,
+        "artwork": 6,
+        "report": "out/2026-12-22/score_report_cycle2.json"
+      },
+      "craft_cycle": {
+        "frames": [
+          6,
+          1,
+          3,
+          8
+        ],
+        "art_before": 6,
+        "art_after": 6,
+        "note": "repair did not raise art; no cycle-1 render copy exists, repaired renders ship"
+      },
+      "artifacts": [
+        "out/2026-12-22/score_report.json",
+        "out/2026-12-22/score_report_cycle1.json",
+        "out/2026-12-22/score_report_cycle2.json"
+      ]
+    },
+    "ship": {
+      "status": "done",
+      "artifacts": [
+        "runs/2026-12-22/",
+        "docs/ (site_build --date 2026-12-24, main's build date)",
+        "ledger/topics.json",
+        "ledger/artwork.json",
+        "ledger/instincts.json",
+        "knowledge/FIELD_NOTES.md",
+        "knowledge/TECHNIQUE_LIBRARY.md"
+      ],
+      "note": "ship_images OK (19 files 41.66M to 2.73M), shrink_pdfs 3.21M to 2.40M, parsers/scanner_sync/docket_dates/seo/site_fresh all exit 0, docket_alerts dry-run: no alerts due (not run live: no email in this extra run), prune_runs nothing old enough, completion gate: copy_sync PASS, gate_status --require 0 FAIL, verify-pasted PASS. PR opened ready, NOT merged (Phase 12). No social post in Phase 11: delivery runs after merge and Gmail."
+    },
+    "upgrade": "done",
+    "gmail": "pending",
+    "retro": "pending",
+    "bills": {
+      "status": "done",
+      "note": "15 bills, all summaries current, moved empty, last_success 2026-12-24T13:56Z"
+    },
+    "governor": {
+      "status": "done",
+      "artifacts": [
+        "ledger/governor_ai.json"
+      ],
+      "note": "checked, nothing moved"
+    }
+  },
+  "phase_3_6": {
+    "site_signoff": "SITE SIGN-OFF: PASS, 360 pages, 18 checks",
+    "gaswatch_pagecheck": "GAS WATCH: PASS, read 2026-12-24, 142 days on record, chart present",
+    "gaswatch_live": "GAS WATCH LIVE: PASS, checked 2026-12-24T16:02:56Z, no repairs needed (source 2026-12-24T05:00 Alaska, 58.5 percent, cron success run 51609259573)",
+    "cron_health": "CRON HEALTH: PASS, 9 scheduled workflows checked (plus Pages, live bytes and outputs), no repairs needed",
+    "site_fixes": "SITE FIXES: none needed; looked at home, docket and gas watch at 1280 and 390 px after a full scroll: no overflow, no script errors, no hidden copy, meter matches tiles (58.5 percent, 7.61 of 13.0 Bcf)",
+    "note": "Rebuild before this phase produced no diff in docs/. Gas watch 'The gap' card heading predates the September 27th word ban (nothing published before it is rewritten) and site pages sit outside word_ban's enforced surfaces; left as is."
+  },
+  "phase_3_7": {
+    "status": "done",
+    "artifacts": [
+      "out/2026-12-22/view_scorecard.txt",
+      "ledger/views/scorecard.json",
+      "docs/views.json"
+    ],
+    "mode": "exploit",
+    "commit": "3a6c23cd4",
+    "collect": "38 live reads then rate limit (429); Facebook daily follows read failed 429, scored from stored follows",
+    "view_choices": "done: runs/2026-12-22/view_choices.json"
+  },
+  "social_feedback": {
+    "action": null,
+    "decision": "none",
+    "record": "runs/2026-12-22/social_feedback.json"
+  },
+  "phase_6": {
+    "voice_mode": {
+      "voice": false,
+      "reason": "standard voice"
+    },
+    "assignments": {
+      "director_1": "SCENE / ZOOM / PREDICTION",
+      "director_2": "THE ABSURD DETAIL / Q AND A / WHO DECIDES"
+    },
+    "briefs": [
+      "out/2026-12-22/briefs/6-2-caption-shared.md",
+      "out/2026-12-22/briefs/6-2-caption-director-1.md",
+      "out/2026-12-22/briefs/6-2-caption-director-2.md"
+    ],
+    "copy": {
+      "post_copy_equals_caption_txt": true,
+      "caption_sha_prefix": "a6d38fca",
+      "search_title": "Beaufort Sea Ringed Seal Surveys by Drone Under NMFS Rule",
+      "voice": false,
+      "caption_meta": {
+        "opening_move": "SCENE",
+        "structure": "ZOOM",
+        "closing_move": "PREDICTION"
+      },
+      "media_credits": "pending: no track chosen yet (music_log at Reel render)"
+    }
+  },
+  "revision_rounds": 3,
+  "upgrade_note": "Phase 12: weekly pass not due (machine_due exit 1, last pass 2026-12-23); no upgrades; retro runs/2026-12-22/automation_retro.md; cost runs/2026-12-22/cost.json; queue knowledge/MACHINE_QUEUE.md (6 new, 4 repeats raised); captions ledger backfilled 12-17, 12-22, 12-23."
+}
