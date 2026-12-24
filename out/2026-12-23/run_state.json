@@ -84,7 +84,15 @@
    "dossier_check": "PASS 9/9",
    "social_feedback": "[] no action"
   },
-  "copy": "pending",
+  "copy": {
+   "status": "in_progress",
+   "voice": false,
+   "artifacts": [
+    "out/2026-12-23/briefs/6-2-caption-director-1.md",
+    "out/2026-12-23/briefs/6-2-caption-director-2.md",
+    "out/2026-12-23/briefs/inputs/caption_burns.txt"
+   ]
+  },
   "art_build": "pending",
   "pixel_review": "pending",
   "flow_review": "pending",
