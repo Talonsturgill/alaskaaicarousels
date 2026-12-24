@@ -25,7 +25,7 @@ kit = {
   "mail": scene([("l4", "postmarked"), ("l4", "close"), ("l4", "december"), ("l4", "mail")]),
   "pick": {"set": "office", "set_args": {"easel_x": 2600},
            "actors": [{"id": "o", "cast": "official", "x": 720, "facing": -1, "emotion": "neutral", "y": 1330}],
-           "props": [{"id": "map", "type": "map", "x": 352, "y": 421, "args": {"w": 420}}],
+           "props": [{"id": "map", "type": "map", "x": 690, "y": 450, "args": {"w": 260}}],
            "events": [{"actor": "o", "gesture": "look", "at": A("l5", "governor's"), "target": "prop:map.center"},
                       {"actor": "o", "gesture": "holdup", "at": A("l5", "pick")},
                       {"prop": "map", "act": "draw", "at": A("l5", "statewide")}]},

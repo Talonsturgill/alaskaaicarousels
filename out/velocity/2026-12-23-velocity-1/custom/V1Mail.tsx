@@ -46,7 +46,7 @@ const V1Mail: React.FC<Props> = ({film, shot, frame}) => {
         <svg width={W} height={H} style={{position: 'absolute', left: 0, top: 0}}>
           <LowerDesk t={t} />
           <g transform={`translate(540 700) scale(${creep}) translate(-540 -700) translate(0 ${jolt})`}>
-            <g transform={`translate(330 ${lerp(80, 500, slide)})`}>
+            <g transform={`translate(330 ${lerp(335, 500, slide)})`}>
               <rect x={0} y={0} width={420} height={300} rx={6} fill="#f4efe4" />
               <rect x={14} y={14} width={392} height={200} fill="#2b3f6b" />
               <path d="M14,214 L110,110 L170,160 L240,80 L320,150 L406,120 L406,214 Z" fill="#e8eef6" />
@@ -86,7 +86,7 @@ const V1Mail: React.FC<Props> = ({film, shot, frame}) => {
     const second = (Math.floor(t * 2) / 2) * 36;
     const led = EASE.decel(clamp01((t - tc) / 0.15));
     const flip = EASE.decel(clamp01((t - td) / 0.22));
-    const CX = 540, CY = 560, R = 300;
+    const CX = 540, CY = 640, R = 270;
     const hand = (deg: number, len: number, w: number, c: string) => {
       const a = (deg - 90) * Math.PI / 180;
       return <line x1={CX - Math.cos(a) * len * 0.15} y1={CY - Math.sin(a) * len * 0.15} x2={CX + Math.cos(a) * len} y2={CY + Math.sin(a) * len}
@@ -108,17 +108,17 @@ const V1Mail: React.FC<Props> = ({film, shot, frame}) => {
               return <line key={i} x1={CX + Math.cos(a) * r0} y1={CY + Math.sin(a) * r0} x2={CX + Math.cos(a) * (R - 10)} y2={CY + Math.sin(a) * (R - 10)}
                 stroke={INK} strokeWidth={big ? 10 : 4} />;
             })}
-            {hand((11 + minute / 60) * 30, 155, 20, INK)}
-            {hand(minute * 6 + bounce, 245, 12, INK)}
-            {hand(second, 265, 4, RED)}
+            {hand((11 + minute / 60) * 30, 140, 20, INK)}
+            {hand(minute * 6 + bounce, 222, 12, INK)}
+            {hand(second, 240, 4, RED)}
             <circle cx={CX} cy={CY} r={16} fill={RED} />
           </g>
-          <rect x={130} y={930} width={820} height={130} rx={18} fill="#05070d" stroke="#2b3550" strokeWidth={4} />
-          <g transform={`translate(310 995) scale(1 ${lerp(0.1, 1, flip)})`}>
+          <rect x={130} y={980} width={800} height={130} rx={18} fill="#05070d" stroke="#2b3550" strokeWidth={4} />
+          <g transform={`translate(310 1045) scale(1 ${lerp(0.1, 1, flip)})`}>
             <text x={0} y={27} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={76} fill="#f3ecdc" opacity={0.15 + 0.85 * flip}>DEC 31</text>
           </g>
-          <rect x={492} y={950} width={4} height={90} fill="#2b3550" />
-          <text x={715} y={1020} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={66}
+          <rect x={482} y={1000} width={4} height={90} fill="#2b3550" />
+          <text x={700} y={1068} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={64}
             fill={AMBER} opacity={0.12 + 0.88 * led}>11:59 P.M.</text>
           <Tag />
         </svg>

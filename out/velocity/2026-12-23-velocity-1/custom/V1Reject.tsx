@@ -23,10 +23,10 @@ const V1Reject: React.FC<Props> = ({film, shot, frame}) => {
     const fall = EASE.accel(clamp01((t - (tsent - 0.45)) / 0.45));
     const land = t > tsent ? EASE.decel(clamp01((t - tsent) / 0.25)) : 0;
     const bounce = land > 0 && land < 1 ? Math.sin(land * Math.PI) * 14 : 0;
-    const py = lerp(505, 600, fall) - bounce;
-    const drop = lerp(1.2, 1.05, fall);
+    const py = lerp(530, 600, fall) - bounce;
+    const drop = lerp(1.12, 1.05, fall);
     const fade = clamp01((t - (tsent - 0.55)) / 0.15);
-    const rot = lerp(-12, 3, fall);
+    const rot = lerp(-5, 3, fall);
     const creep = lerp(1, 1.04, EASE.inOut(clamp01((t - s0) / (s1 - s0))));
     return (
       <div style={{position: 'absolute', left: 0, top: 0, width: W, height: H, overflow: 'hidden',
@@ -95,13 +95,13 @@ const V1Reject: React.FC<Props> = ({film, shot, frame}) => {
             </g>
           </g>
           {sticker > 0 && (
-            <g transform={`translate(700 905) rotate(-6) scale(${lerp(1.4, 1, sticker)})`} opacity={sticker}>
+            <g transform={`translate(700 905) rotate(-6) scale(${lerp(1.2, 1, sticker)})`} opacity={sticker}>
               <rect x={-170} y={-56} width={340} height={112} rx={56} fill="#2f6b3e" />
               <text x={0} y={26} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={68} fill="#f3ecdc">ON TIME</text>
             </g>
           )}
           {hit > 0 && (
-            <g transform={`translate(540 650) rotate(-12) scale(${lerp(1.4, 0.92, hit)})`} opacity={hit}>
+            <g transform={`translate(540 650) rotate(-12) scale(${lerp(1.15, 0.92, hit)})`} opacity={hit}>
               <rect x={-350} y={-130} width={700} height={260} rx={14} fill="#fbeeee" opacity={0.18} />
               <rect x={-350} y={-130} width={700} height={260} rx={14} fill="none" stroke={RED} strokeWidth={14} />
               <text x={0} y={-16} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={86} fill={RED} letterSpacing={2}>NOT A VALID</text>

@@ -1,0 +1,38 @@
+[
+ {
+  "at_s": 0.616,
+  "what": "low sonar ping",
+  "kind": "drop",
+  "gain_db": -26.0
+ },
+ {
+  "at_s": 8.785,
+  "what": "sonar sweep chirp",
+  "kind": "whoosh",
+  "gain_db": -26.0
+ },
+ {
+  "at_s": 13.443,
+  "what": "soft lock click",
+  "kind": "tick",
+  "gain_db": -26.0
+ },
+ {
+  "at_s": 17.897,
+  "what": "low peel whoosh",
+  "kind": "whoosh",
+  "gain_db": -26.0
+ },
+ {
+  "at_s": 24.768,
+  "what": "tile flip clatter",
+  "kind": "paper",
+  "gain_db": -26.0
+ },
+ {
+  "at_s": 33.997,
+  "what": "ink press tick",
+  "kind": "tick",
+  "gain_db": -26.0
+ }
+]

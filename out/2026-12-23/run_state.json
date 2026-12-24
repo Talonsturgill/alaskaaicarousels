@@ -135,8 +135,26 @@
    "status": "skipped",
    "why": "review-room AT CAP before the flow critic; no flow round started (rule 10 of THE COST OF A RUN)"
   },
-  "assemble": "pending",
-  "scoring": "pending",
+  "assemble": {
+   "status": "done",
+   "artifacts": [
+    "out/2026-12-23/final/carousel.pdf",
+    "out/2026-12-23/final/contact_sheet.png",
+    "out/2026-12-23/final/thumbs/",
+    "out/2026-12-23/final/assemble_report.json"
+   ],
+   "pdf_mode": "vector",
+   "pdf_mb": 40.84,
+   "slides": 9,
+   "note": "pdf_mb over the 2 to 25 band, under the 90 MB cap: slides 01/02/04/06/08 canvases carry partial alpha, so Chromium embeds their art as lossless Flate+SMask (7 to 8.6 MB each) that shrink_pdfs.py refuses by design. Vector text intact on all 9 pages, 810x1013 pt (1080x1350). For Phase 12 retro and the email."
+  },
+  "scoring": {
+   "status": "in_progress",
+   "stage": "scorer briefed",
+   "brief": "out/2026-12-23/briefs/10-1-scorer-1.md",
+   "threshold": 8.3,
+   "revision_rounds": 2
+  },
   "ship": "pending",
   "upgrade": "pending",
   "gmail": "pending",
@@ -168,5 +186,6 @@
   "mode": "exploit",
   "follows_30d": 105.0,
   "best_follow_beat": "energy_data_centers"
- }
+ },
+ "revision_rounds": 2
 }
