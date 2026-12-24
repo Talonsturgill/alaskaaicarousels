@@ -8,10 +8,10 @@
         "coplanar faces z-fight: mesh 50 (BoxGeometry #f2f6fa) and mesh 48 (BoxGeometry #ffffff) both have a flat face on the same +z plane over 0.5 of the smaller face, so the depth test dithers the two colours into streaks or speckle that critics read as texture (No.126 08's stripe 'dithers into streaks'). Move one face off the plane by about 0.5 percent of the object (outboard for a decal), or give the decal's material polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1; if the flush faces are meant, set userData.coplanar = true on one mesh",
         "coplanar faces z-fight: mesh 72 (ExtrudeGeometry #ffffff) and mesh 88 (ExtrudeGeometry #ffffff) both have a flat face on the same -z plane over 0.05 of the smaller face, so the depth test dithers the two colours into streaks or speckle that critics read as texture (No.126 08's stripe 'dithers into streaks'). Move one face off the plane by about 0.5 percent of the object (outboard for a decal), or give the decal's material polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1; if the flush faces are meant, set userData.coplanar = true on one mesh",
         "coplanar faces z-fight: mesh 159 (TubeGeometry #101214) and mesh 160 (TubeGeometry #101214) both have a flat face on the same -y plane over 0.95 of the smaller face, so the depth test dithers the two colours into streaks or speckle that critics read as texture (No.126 08's stripe 'dithers into streaks'). Move one face off the plane by about 0.5 percent of the object (outboard for a decal), or give the decal's material polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1; if the flush faces are meant, set userData.coplanar = true on one mesh",
-        "top-loaded composition: the bottom third carries 65% of this slide's own average craft density (top 16% / mid 53% / bottom 19% of cells carrying craft) -- the dead lower zone. Extend the anchor, run the annotation furniture down, or move the mass; do not answer it with a bigger quiet zone"
+        "top-loaded composition: the bottom third carries 65% of this slide's own average craft density (top 17% / mid 53% / bottom 19% of cells carrying craft) -- the dead lower zone. Extend the anchor, run the annotation furniture down, or move the mass; do not answer it with a bigger quiet zone"
       ],
       "motifs": [
-        "'the survey drone over the road': canvas 82.2 dE, page 85.6 dE, 100% of its rect is clear of opaque DOM",
+        "'the survey drone over the road': canvas 83.9 dE, page 85.6 dE, 100% of its rect is clear of opaque DOM",
         "'the marker stake on the road's edge': canvas 88.2 dE, page 88.2 dE, 100% of its rect is clear of opaque DOM"
       ],
       "fits": [
@@ -39,7 +39,7 @@
       "motifs": [
         "'the operator and a long shadow': canvas 66.4 dE, page 67.4 dE, 100% of its rect is clear of opaque DOM",
         "'the observer and a long shadow': canvas 67.4 dE, page 68.3 dE, 100% of its rect is clear of opaque DOM",
-        "'the crew pickup on the road': canvas 70.1 dE, page 71.0 dE, 100% of its rect is clear of opaque DOM",
+        "'the crew pickup on the road': canvas 66.8 dE, page 68.0 dE, 100% of its rect is clear of opaque DOM",
         "'the seal beside its breathing hole': canvas 83.0 dE, page 83.5 dE, 100% of its rect is clear of opaque DOM",
         "'the marker stake at the road's edge': canvas 67.9 dE, page 78.8 dE, 100% of its rect is clear of opaque DOM"
       ],
@@ -56,9 +56,7 @@
     {
       "file": "slide-04.html",
       "fails": [],
-      "warns": [
-        "ragged display line: line 1 of 2 in 'The band is 60 to 120 meters.' ends 'is' -- an article, conjunction or preposition left hanging at the line end. It reads at 73.5px, so the break is the first thing a feed sees. Author the break with <br> before '60' (AK.fitText honours an authored <br> and soft-wraps everything else), or shorten the line"
-      ],
+      "warns": [],
       "motifs": [
         "'the survey drone inside the band': canvas 74.1 dE, page 74.5 dE, 100% of its rect is clear of opaque DOM",
         "'the seal hauled out by its hole': canvas 69.3 dE, page 71.0 dE, 100% of its rect is clear of opaque DOM",
@@ -66,8 +64,8 @@
         "'the drone flies inside the band (its height in m)': canvas 73.3 dE, page 73.6 dE, 100% of its rect is clear of opaque DOM"
       ],
       "fits": [
-        "hl 'The band is60 to 120 meters.' fits 2/2 lines at 73.5px",
-        "bd 'That is the altitude the rule sets for a sur' fits 5/6 lines at 30.5px"
+        "hl 'The bandis 60 to 120 meters.' fits 2/2 lines at 73.5px",
+        "bd 'That is the altitude the rule sets for a sur' fits 5/6 lines at 31.5px"
       ],
       "asserts": [
         "\"the band's floor, 60 m, px over the ice line at 2 px per m\" holds: 120 vs 120 px (within 0.5)",
@@ -90,7 +88,7 @@
       ],
       "fits": [
         "hl '50 meters from a seal.150 from a lair.' fits 2/2 lines at 65.5px",
-        "bd 'Find a seal and work can't happen within 50 ' fits 5/6 lines at 28.5px"
+        "bd 'Find a seal and work can't happen within 50 ' fits 5/6 lines at 30px"
       ],
       "asserts": [
         "'the 150 m ring, radius in px at 2 px per m' holds: 300 vs 300 px (within 0.5)",
@@ -105,11 +103,10 @@
       "fails": [],
       "warns": [
         "the ground ends inside the picture: mesh 44 (footprint [1394, 5240]) runs out under 69 of 180 sample rays, the most visible at frame x 0.04, y 0.97 with 1 of its surface still through the fog, so the background shows where ground should be (No.116 08's 'lighter trapezoid' and 'curved mesh boundary', the flow critic's cause d at ship). Size the ground past the frustum, or close the fog (THREE.Fog far, or FogExp2 density) before its edge; if the edge is meant to show, set userData.edgeShown = true on the mesh",
-        "coplanar faces z-fight: mesh 74 (BoxGeometry #4a5e70) and mesh 76 (BoxGeometry #4a5e70) both have a flat face on the same -y plane over 0.04 of the smaller face, so the depth test dithers the two colours into streaks or speckle that critics read as texture (No.126 08's stripe 'dithers into streaks'). Move one face off the plane by about 0.5 percent of the object (outboard for a decal), or give the decal's material polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1; if the flush faces are meant, set userData.coplanar = true on one mesh",
-        "coplanar faces z-fight: mesh 78 (BoxGeometry #aeb9c2) and mesh 81 (BoxGeometry #aeb9c2) both have a flat face on the same -z plane over 0.14 of the smaller face, so the depth test dithers the two colours into streaks or speckle that critics read as texture (No.126 08's stripe 'dithers into streaks'). Move one face off the plane by about 0.5 percent of the object (outboard for a decal), or give the decal's material polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1; if the flush faces are meant, set userData.coplanar = true on one mesh"
+        "coplanar faces z-fight: mesh 94 (BoxGeometry #4a5e70) and mesh 91 (BoxGeometry #4a5e70) both have a flat face on the same -x plane over 0.04 of the smaller face, so the depth test dithers the two colours into streaks or speckle that critics read as texture (No.126 08's stripe 'dithers into streaks'). Move one face off the plane by about 0.5 percent of the object (outboard for a decal), or give the decal's material polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1; if the flush faces are meant, set userData.coplanar = true on one mesh"
       ],
       "motifs": [
-        "'the stopped pickup, doors open': canvas 47.2 dE, page 51.3 dE, 100% of its rect is clear of opaque DOM",
+        "'the stopped pickup, doors open': canvas 74.0 dE, page 73.1 dE, 100% of its rect is clear of opaque DOM",
         "'the nearest marker stake': canvas 60.0 dE, page 60.9 dE, 100% of its rect is clear of opaque DOM",
         "'the speed sign': canvas 0.6 dE, page 81.2 dE, 69% of its rect is clear of opaque DOM (div#sg.t stands on the rest)"
       ],
@@ -132,7 +129,7 @@
       ],
       "fits": [
         "hl 'Asked for every third day.Kept weekly.' fits 2/2 lines at 75.5px",
-        "bd 'Seven comment letters came in. The Marine Ma' fits 5/6 lines at 30.5px"
+        "bd 'Seven comment letters came in. The Marine Ma' fits 5/6 lines at 31.5px"
       ],
       "asserts": [
         "'weekly surveys in 22 days (days 1, 8, 15, 22)' holds: 4 vs 4 stakes, counted over 4 declared marks (within 0)",
@@ -152,7 +149,7 @@
       ],
       "fits": [
         "hl 'The rule allows13 takes a year.' fits 2/2 lines at 75.5px",
-        "bd 'A take is a legal count. NMFS authorized 65 ' fits 3/3 lines at 28.5px"
+        "bd 'A take is a legal count. NMFS authorized 65 ' fits 3/4 lines at 30px"
       ],
       "asserts": [
         "'takes by harassment over five years, one hollow each' holds: 65 vs 65 hollows, counted over 65 declared marks (within 0)",
@@ -182,7 +179,7 @@
     }
   ],
   "fails": 0,
-  "warns": 14,
+  "warns": 12,
   "verdict": "WARN",
   "reuse": {
     "limit": 3,

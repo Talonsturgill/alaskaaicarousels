@@ -72,7 +72,7 @@ window.renderReady = (async function () {
   var PK = [660, 217];
   cx.save(); cx.translate(PK[0], PK[1]); cx.rotate(ang);
   cx.restore();
-  AKICE.longShadow(cx, PK[0] + 10, PK[1] - 8, 104, AKICE.reach(1.85 * PXM) * 0.92, { alpha: 0.8, blur: 2.2, spread: 1.0 });
+  AKICE.longShadow(cx, PK[0], PK[1], 104, AKICE.reach(1.85 * PXM) * 0.92, { alpha: 0.8, blur: 2.2, spread: 1.0 });
   cx.save(); cx.translate(PK[0], PK[1]); cx.rotate(ang);
   function rr(x, y, w, h, r) { cx.beginPath(); cx.moveTo(x + r, y); cx.lineTo(x + w - r, y); cx.quadraticCurveTo(x + w, y, x + w, y + r); cx.lineTo(x + w, y + h - r); cx.quadraticCurveTo(x + w, y + h, x + w - r, y + h); cx.lineTo(x + r, y + h); cx.quadraticCurveTo(x, y + h, x, y + h - r); cx.lineTo(x, y + r); cx.quadraticCurveTo(x, y, x + r, y); cx.closePath(); }
   cx.fillStyle = "#F6F8F9"; rr(-58, -20, 116, 40, 7); cx.fill(); cx.strokeStyle = "#15212D"; cx.lineWidth = 1.5; cx.stroke();

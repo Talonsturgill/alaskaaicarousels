@@ -1,40 +1,40 @@
 {
- "video": "out/2026-12-22/room/film/animatic.mp4",
- "sha256": "e72915e44dc4b4bfb4a5ec1f957345a582fc403464dc8dc410b3c80c5224a581",
+ "video": "out/2026-12-22/room/film/r1/animatic.mp4",
+ "sha256": "45c9041e0aa774ee4c73f70fa9748ecd60ed2421d5318b59413a25e6e0e940be",
  "sound": {
   "check": "sound_check",
   "version": 3,
-  "file": "out/2026-12-22/room/film/animatic.mp4",
+  "file": "out/2026-12-22/room/film/r1/animatic.mp4",
   "voice_only": false,
   "verdict": "pass",
   "failures": [],
   "measurements": {
-   "seconds": 29.31,
+   "seconds": 31.4,
    "integrated_lufs": -16.0,
-   "lra": 2.2,
-   "true_peak_dbtp": -3.1,
+   "lra": 1.9,
+   "true_peak_dbtp": -3.3,
    "narrated": true,
    "lufs_target": -16.0,
-   "short_term_max_lufs": -15.0,
-   "first_second_lufs": -15.0,
-   "first_1_5_seconds_lufs": -15.6,
+   "short_term_max_lufs": -14.9,
+   "first_second_lufs": -14.6,
+   "first_1_5_seconds_lufs": -15.0,
    "longest_silence_seconds": 0.0,
    "voice_map": "voice stem",
-   "voiced_seconds": 25.84,
+   "voiced_seconds": 27.0,
    "voiced_span": [
     0.18,
-    27.94
+    29.44
    ],
-   "bed_first_80_lufs": -21.3,
-   "bed_last_20_lufs": -16.5,
-   "bed_jump_db": 4.8,
+   "bed_first_80_lufs": -21.9,
+   "bed_last_20_lufs": -17.0,
+   "bed_jump_db": 4.9,
    "bed_read_from": "quietest tenth",
-   "voice_stem_matched_seconds": 25.84,
+   "voice_stem_matched_seconds": 27.0,
    "voice_lufs_while_speaking": -15.8,
    "music_lufs_while_speaking": -38.1,
    "voice_over_music_db": 22.3,
-   "music_in_pauses_lufs": -43.4,
-   "pause_music_under_voice_db": 27.6
+   "music_in_pauses_lufs": -41.2,
+   "pause_music_under_voice_db": 25.4
   },
   "thresholds": {
    "lufs": [
@@ -56,35 +56,38 @@
  "motion_info": {
   "check": "motion_check",
   "version": 3,
-  "file": "out/2026-12-22/room/film/animatic.mp4",
+  "file": "out/2026-12-22/room/film/r1/animatic.mp4",
   "kind": "film",
   "verdict": "pass",
   "failures": [],
   "measurements": {
-   "seconds_sampled": 29.5,
-   "samples": 59,
-   "mean_frame_change": 13.4,
-   "mean_change_after_pan_zoom": 13.13,
-   "cuts": 8,
-   "compositions": 9,
+   "seconds_sampled": 31.5,
+   "samples": 63,
+   "mean_frame_change": 14.67,
+   "mean_change_after_pan_zoom": 14.53,
+   "cuts": 13,
+   "compositions": 12,
    "composition_seconds": [
     1.5,
     2.5,
     1.5,
+    1.5,
+    1.5,
     2.5,
-    2.0,
-    6.0,
+    2.5,
+    1.5,
+    1.5,
     3.0,
     1.5,
-    9.0
+    9.5
    ],
-   "dominant_share": 0.305,
-   "live_motion_median": 0.0551,
-   "live_motion_mean": 0.0642,
+   "dominant_share": 0.302,
+   "live_motion_median": 0.0458,
+   "live_motion_mean": 0.0607,
    "black_seconds": 0.0,
    "opening_first_frame_black": false,
-   "opening_first_second_motion": 0.0754,
-   "opening_live_motion_median": 0.0678
+   "opening_first_second_motion": 0.0703,
+   "opening_live_motion_median": 0.0648
   },
   "thresholds": {
    "min_compositions": 3,
@@ -95,7 +98,7 @@
    "opening_first_second_min": 0.02,
    "opening_live_motion_median_min": 0.03
   },
-  "contact_sheet": "out/2026-12-22/room/film/animatic.mp4.sheet.jpg"
+  "contact_sheet": "out/2026-12-22/room/film/r1/animatic.mp4.sheet.jpg"
  },
- "duration_s": 29.3
+ "duration_s": 31.4
 }

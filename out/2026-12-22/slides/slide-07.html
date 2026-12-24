@@ -29,7 +29,7 @@ window.renderReady = (async function () {
   await new Promise(function (r) { if (document.readyState === "complete") r(); else addEventListener("load", r); });
   await document.fonts.ready;
   AK.fitText(document.getElementById("hl"), { min: 60, max: 76, maxLines: 2 });
-  AK.fitText(document.getElementById("bd"), { min: 28, max: 31, maxLines: 6 });
+  AK.fitText(document.getElementById("bd"), { min: 30, max: 32, maxLines: 6 });
   await new Promise(function (r) { setTimeout(r, 0); });
   var W = 1080, H = 1350;
   AK.reseed(20261222 + 7);

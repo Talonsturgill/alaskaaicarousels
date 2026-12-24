@@ -1,0 +1,27 @@
+{
+ "director": "director",
+ "merged": [
+  {
+   "note_ids": [
+    "fact-checker:f1"
+   ],
+   "response": "accept",
+   "change": "Picture only, no word or time changed. Root cause was the plan itself: s5b told the ring to grow 'to a radius the new route's centerline just touches', which puts half the road inside the buffer. s5b.what_the_viewer_sees now has the 150 m ring stop short of the new route, the road's inner edge wholly outside the gold line with a bare ice strip at least a third of the road's width along the whole bend in every frame 840 to the last, and no road surface, shoulder or shadow on or inside the ring (C11). Rewritten with it: payoff_frame, s5b.purpose, s5b.what_it_adds_beyond_the_words ('measured to the centerline' was wrong and is gone), s5b.action.verb. For the producer: either shrink nothing and move the road bend outward in D142Film.tsx, or keep the road and cap the ring radius, so long as the inner road edge clears x 324 in frame 941 with ice showing."
+  },
+  {
+   "note_ids": [
+    "fact-checker:f2"
+   ],
+   "response": "accept",
+   "change": "Picture only. s5a.what_the_viewer_sees now places the grader on the new curve on the far side of the drift from the seal, whole body and blade outside the seal's 50 m ring with at least one blade width of ice to its gold line in every frame of the shot, the same space s4b ends on, and it never touches or crosses the rim (C10). s5a.characters[0].obstacle adds the 50 m ring. s5b.what_the_viewer_sees repeats the rule for the held frame so the grader stays outside the 50 m ring through the payoff."
+  }
+ ],
+ "dropped": [],
+ "decision_log": [
+  "KILLED: nothing. No shot or beat cut, both notes are geometry inside shots that earn their place.",
+  "CHANGED: payoff_frame, s5a.what_the_viewer_sees, s5a.characters[0].obstacle, s5b.purpose, s5b.what_the_viewer_sees, s5b.what_it_adds_beyond_the_words, s5b.action.verb, notes (round 1 fact fix sentence appended). Every start_s, duration_s, peak_s, at_s, line, word, caption_chunk and sound cue is unchanged.",
+  "KEPT: all spoken words, the locked voice 92a2a5c1, every time in the plan, s5b's 4.39 s payoff hold and the loop to frame 0. No revoice, no paid take (16 of 18 still spent).",
+  "VALIDATED: scripts/scene_plan.py validate on the revised plan against voice_timing.json prints PASS, 0 hard fails, 0 scored notes. One draft wording (ring-150 carries_words extended) failed P4 and was reverted to 'one hundred fifty meters clear'.",
+  "RE-SNAP, decided: not in this answer. Lines 4 and 5, where both fixes live, agree with the film's word times within 0.25 s, so f1 and f2 don't depend on it. Line 3 is off by up to 0.8 s ('days' 15.93 plan vs 15.13 film, NMFS 16.34 vs 15.73) and line 1's 'twenty' to 'up' by about 0.45 s. The plan should match the real audio, and since these fixes already owe a new animatic the producer's reason for waiting is gone. But hand editing plan times to film.json would break validate against voice_timing.json, which is a syllable_estimate. So the session re-measures voice_timing.json from the locked takes (same voice sha, no paid take), then the director re-snaps s3a to s3d and s1a to s1b (start_s, duration_s, action.peak_s, label at_s, accent_word_s) to it and revalidates before the plan is resubmitted. If that re-measure is not available this round, ship the plan as returned: the film is already keyed to the real times and the NMFS stamp landing on s3c's first frame with 'kept' is a sync the viewer can't fault."
+ ]
+}

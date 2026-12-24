@@ -301,9 +301,11 @@ const Operator: React.FC<{x: number; y: number; s: number; t: number; thumb: num
   const breath = Math.sin(t * 2.2) * 2;
   return (
     <g transform={`translate(${x} ${y}) scale(${s})`}>
-      <rect x={-150} y={400} width={300} height={1200} fill="#1A2A40" />
-      <path d={`M-175 1600 L-170 420 Q-180 160 -90 90 Q0 50 90 90 Q180 160 170 420 L175 1600 Z`} fill={C.parka} stroke={C.ink} strokeWidth={4} />
-      <path d="M0 80 L0 1600" stroke="#1A2C47" strokeWidth={5} />
+      <rect x={-120} y={700} width={100} height={900} fill="#1A2430" />
+      <rect x={20} y={700} width={100} height={900} fill="#1A2430" />
+      <path d={`M-215 760 Q-200 420 -170 300 Q-150 140 -90 90 Q0 50 90 90 Q150 140 170 300 Q200 420 215 760 Q0 790 -215 760 Z`} fill={C.parka} stroke={C.ink} strokeWidth={4} />
+      <path d="M0 80 L0 770" stroke="#1A2C47" strokeWidth={5} />
+      <path d="M-210 730 Q0 760 210 730" stroke={C.fur} strokeWidth={10} fill="none" opacity={0.6} />
       <rect x={-130} y={250} width={260} height={14} fill="#B8C4CE" opacity={0.75} />
       <g transform={`translate(0 ${20 + breath}) rotate(${lerp(14, -16, look)})`}>
         <ellipse cx={0} cy={-10} rx={92} ry={104} fill={C.parka} stroke={C.ink} strokeWidth={4} />
@@ -421,7 +423,7 @@ type WorldOpts = {
   t: number; k: number; fx: number; fy: number; cx: number; cy: number; th: number;
   r50: number; r150: number; rerouted: boolean; routeTo: number; oldDash: number; stake: boolean;
   grader: null | {x: number; y: number; rot: number; blade: number; turn: number; moving: number};
-  hollow: number; pickup?: null | {x: number; y: number}; scratch?: number;
+  hollow: number; pickup?: null | {x: number; y: number}; scratch?: number; sealS?: number;
 };
 
 const RingWorld: React.FC<WorldOpts> = (o) => {
@@ -431,13 +433,13 @@ const RingWorld: React.FC<WorldOpts> = (o) => {
   const P = (x: number, y: number): [number, number] => [ox + x * k, oy + y * k];
   const Pp = (x: number, y: number): [number, number] => [ox + x * k, cy + (oy + y * k - cy) * sn];
   const planA = ramp(th, 0.55, 1.0);
-  const roadW = Math.max(22, 12 * k);
-  const horizon = cy - 650 * k * sn;
+  const roadW = Math.max(26, 18 * k);
+  const horizon = cy - (380 * k * sn) / Math.max(0.01, cs);
   const [sx, sy] = P(SEAL.x, SEAL.y);
   const [lx, ly] = P(LAIR.x, LAIR.y);
   const rx = 47 * k, ry = 0.6 * rx;
-  const sealS = Math.max(0.5, k * 0.22);
-  const top = -900, bot = 900;
+  const sealS = o.sealS || Math.max(0.5, Math.min(1.3, k * 0.22));
+  const top = -4000, bot = 4000;
   const [rx0] = P(0, 0);
   const g = o.grader;
   return (
@@ -461,6 +463,7 @@ const RingWorld: React.FC<WorldOpts> = (o) => {
         <ellipse cx={lx} cy={ly} rx={rx} ry={ry} fill={C.lit} stroke="#C9D6E0" strokeWidth={Math.max(2, k * 0.6)} />
         <path d={`M${lx - rx * 0.6} ${ly + ry * 0.1} q ${rx * 0.6} ${-ry * 0.5} ${rx * 1.2} ${-ry * 0.1}`} stroke="#D3DEE6" strokeWidth={Math.max(2, k * 0.5)} fill="none" />
         {o.hollow > 0 && <ellipse cx={lx + rx * 0.05} cy={ly + ry * 0.05} rx={rx * 0.42} ry={ry * 0.42} fill="none" stroke={C.steel} strokeWidth={Math.max(2.5, k * 0.6)} strokeDasharray={`${Math.max(6, k * 2.5)} ${Math.max(5, k * 2)}`} opacity={o.hollow} />}
+        <g opacity={Math.max(planA, ramp(th, 0.3, 0.6))}>
         {/* road north of the stop point, always built */}
         <rect x={rx0 - roadW / 2} y={P(0, top)[1]} width={roadW} height={P(0, STOPY)[1] - P(0, top)[1] + 1} fill={C.road} />
         {/* old straight line south of the stop point */}
@@ -476,6 +479,7 @@ const RingWorld: React.FC<WorldOpts> = (o) => {
             <path d={routeD(STOPY, o.routeTo, P, -roadW / 2 / k)} stroke={C.sb} strokeWidth={3} fill="none" opacity={0.8} />
           </g>
         )}
+        </g>
         <Ring cx={sx} cy={sy} r={o.r50 * k} w={Math.max(6, k * 1.6)} />
         <Ring cx={lx} cy={ly} r={o.r150 * k} w={Math.max(6, k * 1.6)} />
         <g opacity={planA}>
@@ -493,20 +497,21 @@ const RingWorld: React.FC<WorldOpts> = (o) => {
           })()}
           {o.pickup && (() => {
             const [px, py] = P(o.pickup.x, o.pickup.y);
-            return <PickupTop x={px} y={py} s={0.45} rot={180} />;
+            return <PickupTop x={px} y={py} s={0.6} rot={180} />;
           })()}
         </g>
       </g>
       {/* billboards for the low angles, far to near */}
       {planA < 1 && (
         <g opacity={1 - planA}>
+          {th < 0.6 && <path d={`M${rx0 - 6} ${horizon} L${rx0 + 6} ${horizon} L${rx0 + roadW * 1.5} ${H} L${rx0 - roadW * 1.5} ${H} Z`} fill={C.road} opacity={1 - ramp(th, 0.3, 0.6)} />}
           {g && (() => {
             const [gx, gy] = Pp(g.x, g.y);
             return <GraderSide x={gx} y={gy} s={k} turn={g.turn} blade={g.blade} />;
           })()}
           {(() => {
             const [a, b] = Pp(SEAL.x, SEAL.y);
-            return <SealSide x={a} y={b} s={sealS * 0.9} t={t} />;
+            return <SealSide x={a} y={b} s={0.95} t={t} />;
           })()}
           {(() => {
             const [a, b] = Pp(LAIR.x, LAIR.y);
@@ -525,7 +530,7 @@ const RingWorld: React.FC<WorldOpts> = (o) => {
         const [a, b] = Pp(LAIR.x, LAIR.y);
         const w = rx * 2, h = 0.22 * w * cs * (1 - planA);
         const base = b + ry * sn * (1 - planA) - h * 0.93;
-        const L = 130 * cs;
+        const L = 80 * cs;
         const sq = Math.max(10, Math.min(16, k * 2));
         return (
           <g>
@@ -547,16 +552,16 @@ const PAY = {k: 1.42, fx: 40, fy: 40, cx: 540, cy: 636};
 const S1a: React.FC<SP> = ({t, T}) => {
   const tilt = EASE.standard(ramp(t, T.fly, T.fly + 0.5));
   const th = lerp(1.16, 0.98, tilt);
-  const fy = lerp(-40, -70, ramp(t, 0, 1.5));
+  const fy = lerp(-110, -130, ramp(t, 0, 1.5));
   const scratch = 0.5 + 0.5 * Math.sin(t * 14);
-  const roadX = PAY.cx + (0 - 35) * 1.9;
+  const roadX = PAY.cx + (0 - 25) * 3.0;
   const bank = EASE.standard(ramp(t, T.drones - 0.35, T.drones)) * (1 - 0.7 * EASE.standard(ramp(t, T.drones + 0.1, T.drones + 0.5)));
   const dx = lerp(roadX + 110, roadX, EASE.inOut(ramp(t, 0, T.drones)));
   const dy = lerp(900, 790, ramp(t, 0, 1.5)) - 40 * tilt;
   return (
     <g>
       <rect x={0} y={0} width={W} height={H} fill={C.snow} />
-      <RingWorld t={t} k={1.9} fx={35} fy={fy} cx={540} cy={640} th={th} r50={0} r150={0} rerouted={false} routeTo={STOPY} oldDash={0} stake={false} grader={null} hollow={0} pickup={{x: 0, y: -420}} scratch={scratch} />
+      <RingWorld t={t} k={3.0} fx={25} fy={fy} cx={540} cy={640} th={th} r50={0} r150={0} rerouted={false} routeTo={STOPY} oldDash={0} stake={false} grader={null} hollow={0} pickup={{x: 0, y: lerp(-212, -220, ramp(t, 0, 1.5))}} scratch={scratch} sealS={1.05} />
       <CloudShadows t={t} op={0.08} />
       <Spindrift t={t} n={40} color={C.lit} op={0.85} speed={260} len={70} />
       <DroneTop x={dx} y={dy} s={1.5 + 0.15 * tilt} rot={-18 * bank} t={t} bank={bank} />
@@ -616,7 +621,7 @@ const S1c: React.FC<SP> = ({t, T, s0}) => {
         <SealTop x={820} y={400} s={1.5} t={t} scratch={0.5 + 0.5 * Math.sin(t * 9)} />
         <PickupTop x={485} y={py - 20 * roll} s={1.2} rot={0} />
       </g>
-      <DroneTop x={500} y={lerp(560, 120, tilt)} s={2.6} rot={4} t={t} />
+      <DroneTop x={760} y={lerp(560, 120, tilt)} s={2.6} rot={4} t={t} />
       <CloudShadows t={t} />
       <Spindrift t={t} n={40} color={C.lit} op={0.85} speed={300} len={80} />
     </g>
@@ -630,7 +635,7 @@ const S1d: React.FC<SP> = ({t, T, s0, s1}) => {
   const lift = EASE.standard(ramp(t, T.avoid, T.avoid + 0.25));
   const turn = EASE.standard(ramp(t, T.seals, T.seals + 0.2));
   const HZ = 600;
-  const pkx = lerp(80, 760, ramp(t, s0, s1));
+  const pkx = lerp(260, 900, ramp(t, s0, s1));
   const br = Math.sin(t * 2.4) * 3;
   return (
     <g transform={`translate(540 820) scale(${z}) translate(-540 -820)`}>
@@ -753,7 +758,7 @@ const S2c: React.FC<SP> = ({t, T}) => {
 
 // her view of the tablet, sharp, fingertip tracing the road edge toward a grey speck
 const S2d: React.FC<SP> = ({t, s0, s1}) => {
-  const bx = 130, by = 330, bw = 820, bh = 600;
+  const bx = 130, by = 372, bw = 820, bh = 580;
   const u = EASE.inOut(ramp(t, s0 - 0.1, s1));
   const edge = bx + bw * 0.6;
   const fx = u < 0.5 ? edge : lerp(edge, bx + bw * 0.84, (u - 0.5) * 2);
@@ -765,8 +770,8 @@ const S2d: React.FC<SP> = ({t, s0, s1}) => {
       <svg x={bx} y={by} width={bw} height={bh}>
         <FeedPicture w={bw} h={bh} t={t} seal={true} sealX={0.9} sealY={0.33} sealS={0.26} />
       </svg>
-      <path d={`M${fx + 40} ${fy + 160} Q${fx + 140} ${fy + 360} ${fx + 300} ${fy + 900}`} stroke={C.grey} strokeWidth={110} fill="none" strokeLinecap="round" />
-      <Glove x={fx} y={fy} rot={-22} s={0.95} />
+      <path d={`M${fx + 40} ${fy + 160} Q${fx + 140} ${fy + 360} ${fx + 300} ${fy + 900}`} stroke={C.grey} strokeWidth={170} fill="none" strokeLinecap="round" />
+      <Glove x={fx} y={fy} rot={-22} s={1.1} />
     </g>
   );
 };
@@ -827,8 +832,8 @@ const WeekTop: React.FC<SP & {shot: string}> = ({t, T, s0, shot}) => {
 };
 
 // low oblique at ice height, about 20 degrees above the ice, looking along day four
-const WeekLow: React.FC<SP> = ({t, T, s0}) => {
-  const HZ = 430, f = 900, h = 4;
+const WeekLow: React.FC<SP> = ({t, T, s0, s1}) => {
+  const HZ = 380, f = 900, h = 7;
   const camZ = (t - s0) * 2.2;
   const pr = (X: number, Z: number): [number, number] => {
     const z = Math.max(0.6, Z - camZ);
@@ -838,7 +843,7 @@ const WeekLow: React.FC<SP> = ({t, T, s0}) => {
     const a = pr(x0, z0), b = pr(x1, z0), c = pr(x1, z1), d = pr(x0, z1);
     return `M${a[0]} ${a[1]} L${b[0]} ${b[1]} L${c[0]} ${c[1]} L${d[0]} ${d[1]} Z`;
   };
-  const zc = 7 + (t - s0) * ((26 - 7) / Math.max(0.2, T.every - s0));
+  const zc = lerp(5, 62, ramp(t, s0, s1));
   const [sx, sy] = pr(8.5, 26);
   const sealS = (3.2 * f) / Math.max(1, 26 - camZ) / 110;
   return (
@@ -866,7 +871,7 @@ const WeekLow: React.FC<SP> = ({t, T, s0}) => {
       <ellipse cx={pr(6, 25)[0]} cy={pr(6, 25)[1]} rx={sealS * 34} ry={sealS * 7} fill="#1F3A52" stroke={C.lit} strokeWidth={3} />
       <SealSide x={sx} y={sy} s={sealS} t={t} />
       {/* the pale outlined pass sweeping along day four, a plain band of light */}
-      <path d={quad(-13, 15, zc - 3, zc + 3)} fill={C.sb} fillOpacity={0.3} stroke={C.steel} strokeWidth={4} strokeDasharray="14 9" />
+      <path d={quad(-13, 15, zc - 3, zc + 3)} fill={C.sb} fillOpacity={0.45} stroke={C.steel} strokeWidth={5} strokeDasharray="16 8" />
       <Spindrift t={t} n={34} y0={HZ} h={700} color={C.lit} op={0.9} speed={380} len={90} />
       <Label x={540} y={420} text="EVERY 3 DAYS" t={t} t0={T.three} size={56} />
     </g>
@@ -875,9 +880,9 @@ const WeekLow: React.FC<SP> = ({t, T, s0}) => {
 
 const Drift: React.FC<SP> = ({t, T, s0, s1}) => {
   const push = EASE.standard(ramp(t, s0, s1));
-  const z = lerp(1.0, 1.08, push);
+  const z = lerp(1.32, 1.4, push);
   const walk = EASE.decel(ramp(t, s0, T.dogs));
-  const dogX = lerp(130, 440, walk);
+  const dogX = lerp(200, 380, walk);
   const sniff = EASE.standard(ramp(t, T.sniffing - 0.2, T.sniffing)) * (1 - 0.6 * ramp(t, T.dogs - 0.2, T.dogs)) + 0.3 * Math.max(0, Math.sin((t - s0) * 6)) * (1 - ramp(t, T.sniffing - 0.3, T.sniffing - 0.2));
   const fade = 1 - 0.72 * EASE.standard(ramp(t, T.dogs, T.dogs + 0.3));
   const legs = Math.sin((t - s0) * 11) * (1 - ramp(t, T.dogs - 0.2, T.dogs));
@@ -929,7 +934,7 @@ const S4a: React.FC<SP> = ({t, T, s0, s1}) => {
   const push = EASE.standard(ramp(t, s0, s1));
   const z = lerp(1, 1.07, push);
   const reach = EASE.decel(ramp(t, s0 + 0.05, T.spots));
-  const tabX = 140, tabY = 330, tw = 800, th = 600;
+  const tabX = 140, tabY = 372, tw = 800, th = 560;
   const sx = tabX + tw * 0.88, sy = tabY + th * 0.4;
   const press = ramp(t, T.spots, T.spots + 0.06) * (1 - 0.5 * ramp(t, T.spots + 0.1, T.spots + 0.4));
   const fx = lerp(tabX + 420, sx + 2, reach), fy = lerp(tabY + th + 200, sy + 10, reach) + press * 4;
@@ -943,7 +948,7 @@ const S4a: React.FC<SP> = ({t, T, s0, s1}) => {
           <FeedPicture w={tw} h={th} t={t} seal={true} sealX={0.88} sealY={0.4} sealS={0.5} />
         </svg>
       </g>
-      <path d={`M${fx + 30} ${fy + 150} Q${fx + 60} ${fy + 400} ${fx - 40} ${fy + 900}`} stroke={C.grey} strokeWidth={110} fill="none" strokeLinecap="round" />
+      <path d={`M${fx + 30} ${fy + 150} Q${fx + 60} ${fy + 400} ${fx - 40} ${fy + 900}`} stroke={C.grey} strokeWidth={170} fill="none" strokeLinecap="round" />
       <Glove x={fx} y={fy} rot={-12} s={0.9} />
       {/* her red beanie and pale grey parka, soft in the foreground */}
       <g style={{filter: 'blur(6px)'}}>
@@ -985,11 +990,11 @@ const RingShot: React.FC<SP & {shot: string}> = ({t, T, s0, s1, shot}) => {
     if (shot === 's5a') {
       const crane = EASE.inOut(ramp(t, T.around, T.around + 1.0));
       const zoom = EASE.inOut(ramp(t, T.around - 0.15, T.around + 1.1));
-      th = lerp(0.12, Math.PI / 2, crane);
-      k = Math.exp(lerp(Math.log(7.6), Math.log(PAY.k), zoom)) * (1 - 0.04 * ramp(t, s0, T.around));
-      fx = PAY.fx;
+      th = lerp(0.15, Math.PI / 2, crane);
+      k = Math.exp(lerp(Math.log(10.9), Math.log(PAY.k), zoom)) * (1 - 0.04 * ramp(t, s0, T.around));
+      fx = lerp(20, PAY.fx, zoom);
       fy = lerp(LAIR.y, PAY.fy, zoom);
-      cy = lerp(800, PAY.cy, zoom);
+      cy = lerp(900, PAY.cy, zoom);
     } else {
       k = PAY.k; fx = PAY.fx; fy = PAY.fy; cy = PAY.cy;
       r150 = 150 * EASE.standard(ramp(t, T.one5, T.fifty));

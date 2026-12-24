@@ -41,9 +41,9 @@ window.renderReady = (async () => {
   /* camera: standing on the road near its right edge, a long look to the vanishing point */
   AKT.frame(R, { from: [5.0, 2.2, 8], look: [5.0, 2.6, -52], fov: 36 });
   const STK = [-18, -40, -66, -98, -140, -200].map((z, i) => road.stake(7.25, z, { h: 1.9, w: 0.14, yaw: 0.3 + i * 0.4, lean: i % 2 ? 0.02 : -0.02 }));
-  const PK = road.truck(1.4, -34, 0.3, { doors: true, swing: 0.72 });
+  const PK = road.truck(1.4, -24, 0.3, { doors: true, swing: 0.72 });
   const SUNLEN = 1 / Math.tan(9 * Math.PI / 180);                  // a shadow is 6.3 times the height that throws it
-  road.shadow(1.4, -31.4, 2.15 * SUNLEN, 2.1, 2.5, 0.9, { foot: 1, color: '#2F4862' }); road.contact(1.4, -34, 1.5, 3.2, 0.55);
+  road.shadow(1.4, -21.6, 2.15 * SUNLEN, 2.1, 2.5, 0.9, { foot: 1, color: '#2F4862' }); road.contact(1.4, -24, 1.6, 3.3, 0.8);
   [-18, -40, -66, -98, -140, -200].forEach(z => road.shadow(7.25, z, 1.9 * SUNLEN, 0.3, 0.9, 0.6));
   road.shadow(7.6, -7, 2.5 * SUNLEN, 0.3, 0.8, 0.6);
   /* the speed sign: a plain white plate on a lath post */

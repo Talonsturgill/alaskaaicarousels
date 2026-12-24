@@ -46,10 +46,10 @@ window.renderReady = (async () => {
   road.stake(7.3, -26, { yaw: 0.3 }); road.stake(7.4, -90, { yaw: 0.7 });
   const SEAL = road.seal(-27, -78, 0.5, 2.3);
   const SUNLEN = 1 / Math.tan(9 * Math.PI / 180);                  // a shadow is 6.3 times the height that throws it
-  road.shadow(-7.0, -8, 2.1 * SUNLEN, 0.28, 0.8, 0.85, { color: '#2F4862' });
+  road.shadow(-7.0, -8, 2.1 * SUNLEN, 0.5, 1.1, 0.9, { color: '#2F4862' });
   road.shadow(7.3, -26, 1.4 * SUNLEN, 0.14, 0.5, 0.7); road.shadow(7.4, -90, 1.4 * SUNLEN, 0.14, 0.5, 0.7);
   road.shadow(-27, -78, 0.85 * SUNLEN, 2.6, 3.0, 0.7, { foot: 1 }); road.contact(-27, -78, 2.4, 1.5, 0.6);
-  const drone = DRONE.build(THREE, AKT, { scale: 12, spin: true, capColor: 0x3A4652, copper: new THREE.MeshStandardMaterial({ color: 0x4A5E70, roughness: 0.5, metalness: 0.15 }) });
+  const drone = DRONE.build(THREE, AKT, { scale: 16, spin: true, capColor: 0x3A4652, copper: new THREE.MeshStandardMaterial({ color: 0x4A5E70, roughness: 0.5, metalness: 0.15 }) });
   drone.position.set(-5.5, 8.4, -45); drone.traverse(m => { if (m.isMesh) m.castShadow = false; }); drone.rotation.set(0.1, 2.5, -0.06);
   drone.traverse(m => { if (m.isMesh) m.userData.faceted = true; });
   drone.traverse(m => { if (!m.isMesh || !m.material || !m.material.color) return; const c = m.material.color;      // no warm accent may compete with the gold

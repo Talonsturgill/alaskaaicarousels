@@ -72,7 +72,41 @@
       ],
       "note": "pdf vector 3.36 MB, 9 slides, 9 thumbs, render shas verified; gate_status --sync: only FAIL ship_gate (not scored)"
     },
-    "scoring": "pending",
+    "scoring": {
+      "status": "done",
+      "cycle1": {
+        "score": 8.01,
+        "threshold": 8.3,
+        "ship": false,
+        "artwork": 6,
+        "report": "out/2026-12-22/score_report_cycle1.json",
+        "ship_gate": "out/2026-12-22/ship_gate_cycle1.txt"
+      },
+      "repair_cycle": "craft cycle on scorer frames 06, 01, 03, 08 (08 type only, stake kept) plus 04 headline break and body type >=30px on 04/05/07/08; counted as round 3",
+      "cycle2": {
+        "score": 8.01,
+        "threshold": 8.0,
+        "ship": true,
+        "artwork": 6,
+        "report": "out/2026-12-22/score_report_cycle2.json"
+      },
+      "craft_cycle": {
+        "frames": [
+          6,
+          1,
+          3,
+          8
+        ],
+        "art_before": 6,
+        "art_after": 6,
+        "note": "repair did not raise art; no cycle-1 render copy exists, repaired renders ship"
+      },
+      "artifacts": [
+        "out/2026-12-22/score_report.json",
+        "out/2026-12-22/score_report_cycle1.json",
+        "out/2026-12-22/score_report_cycle2.json"
+      ]
+    },
     "ship": "pending",
     "upgrade": "pending",
     "gmail": "pending",
@@ -141,5 +175,5 @@
       "media_credits": "pending: no track chosen yet (music_log at Reel render)"
     }
   },
-  "revision_rounds": 2
+  "revision_rounds": 3
 }

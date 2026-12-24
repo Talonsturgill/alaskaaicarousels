@@ -14,7 +14,7 @@ h2{left:80px;top:268px;width:660px;font-family:"Fraunces",serif;font-weight:560;
 </style></head>
 <body data-ink='[{"hex":"#FFC72C","means":"what the rule gives the seal","state":"present"}]'>
 <canvas id="art" width="2160" height="2700"></canvas>
-<h2 class="t" id="hl">The band is<br>60 to 120 meters.</h2>
+<h2 class="t" id="hl">The band<br>is 60 to 120 meters.</h2>
 <p class="t body" id="bd">That is the altitude the rule sets for a survey flight. The ceiling is under 457 meters, per FAA protocol. A drone also can't be flown directly over a seal hauled out on the ice.</p>
 <div class="t tag" id="t120" style="left:786px;top:862px">120 M</div>
 <div class="t tag" id="t60" style="left:802px;top:1032px">60 M</div>
@@ -33,7 +33,7 @@ window.renderReady = (async function () {
   await new Promise(function (r) { if (document.readyState === "complete") r(); else addEventListener("load", r); });
   await document.fonts.ready;
   AK.fitText(document.getElementById("hl"), { min: 60, max: 74, maxLines: 2 });
-  AK.fitText(document.getElementById("bd"), { min: 28, max: 31, maxLines: 6 });
+  AK.fitText(document.getElementById("bd"), { min: 30, max: 32, maxLines: 6 });
   await new Promise(function (r) { setTimeout(r, 0); });
   var W = 1080, H = 1350, PXM = 2, ICE = 1140;          // 2 px per metre, the deck's one scale
   var yAt = function (m) { return ICE - m * PXM; };

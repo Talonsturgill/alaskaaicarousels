@@ -1,0 +1,26 @@
+{"agent": "fact-checker",
+ "premortem": "a viewer wrote in to say the picture breaks the rule the voice is explaining, because the payoff frame shows the rerouted road running half inside the 150 m ring around the lair while the voice says it must stay one hundred fifty meters clear, and a few seconds earlier the grader sits on the 50 m ring around the seal it is supposed to stay outside.",
+ "round0_flags_checked": {
+  "f1": "FIXED in the frames. Line 1 says 'sixty to one hundred twenty meters up' (narration.json line 1). Frames 45 and 90 draw the 60 M and 120 M band on sky with a break mark under the ruler, no ice, road or seal in the altitude frame (C05).",
+  "f2": "FIXED. No locator inset, pin or place label in any opened frame (0, 30, 45, 90, 135, 150, 255, 300, 345, 405, 450, 495, 570, 630, 660, 705, 720, 735, 750, 765, 795, 870, 941) or on the contact sheet.",
+  "f3": "FIXED. Survey passes in frames 405, 450 and 495 are plain solid or dashed bands, with no drone or vehicle icon."
+ },
+ "checked_clean": [
+  "C05: altitude labels 60 M and 120 M with no reference surface, frames 45 and 90.",
+  "C07: operator flies (frame 225 on the sheet), observer reads the tablet. Frames 345 and 630 show no box, tag or overlay on the seal, only a finger.",
+  "C08: frames 0, 30, 135 and 150 keep the drone beside the seal, never directly over it.",
+  "C16: COMMISSION ASKED (frame 405) and EVERY 3 DAYS (frame 450) are tied to the Commission's ask. NMFS FEDERAL RULE (frame 495, C01) and 'NMFS kept them weekly' match the claim. No 'impracticable' anywhere for the survey frequency.",
+  "C17: NMFS SAID NO over the sniffing dog (frame 570) matches 'NMFS has determined that the use of sniffing dogs to locate seals under snow is impracticable'.",
+  "C10: 50 M ring in s4b, frame 705, with the grader stopped just outside it.",
+  "C11: on-screen word is SUSPECTED LAIR and 150 M (frame 870). 65 and 69 appear nowhere. The drone is never called required."
+ ],
+ "notes": [
+  {"id": "f1", "rubric": "FACT", "claim_id": "C11",
+   "where": "s5b payoff, line 5, 28.0s to 31.4s (frames 840, 870, 941), left side of the 150 m ring",
+   "evidence": "C11 verbatim: 'The new route must avoid any suspected seal structures by a 150-m distance;' and line 5 says the road 'must stay one hundred fifty meters clear'. In frame 941 the ring's left edge sits at about x 324, and the rerouted road band runs from about x 313 to x 340. That puts the inner half of the road surface inside the 150 m ring.",
+   "note": "The picture shows the new road crossing into the 150 m buffer, so it isn't 150 meters clear. Move the whole road band outside the ring, inner road edge on or beyond the gold line, and keep a visible strip of ice between them."},
+  {"id": "f2", "rubric": "FACT", "claim_id": "C10",
+   "where": "s5a, line 5, 24.0s to 25.0s (frames 720, 735, 750), grader at the far end of the road",
+   "evidence": "C10 verbatim: 'Construction or maintenance work must not occur within 50 m of the seal.' In frames 720 to 750 the grader sits on the gold 50 m ring's rim, its body over the line where the road crosses the ring. In s4b (frame 705), by contrast, it stops one blade width outside.",
+   "note": "Work is drawn at or inside the seal's 50 m line, which contradicts the rule line 4 just stated. Keep the grader wholly outside the ring with a clear gap in every s5a frame, as s4b does."}
+ ]}

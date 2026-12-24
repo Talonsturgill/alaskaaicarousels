@@ -1,0 +1,176 @@
+{
+  "hard_fails": [
+    {
+      "rule": "em dash or en dash anywhere (slides, post copy, comment block)",
+      "status": "pass",
+      "evidence": "I reread copy.json post_copy, first_comment, instagram_caption, search_title, search_description and all 9 slides' kicker, headline, body and labels, plus caption.txt. I found no U+2014 or U+2013. Ranges are written 'to' ('60 to 120') and joins use commas and full stops. Every rendered string I transcribed from the nine full-size PNGs matches copy.json, so no dash glyph appears on any slide. caption_report.json fails []."
+    },
+    {
+      "rule": "emoji anywhere",
+      "status": "pass",
+      "evidence": "There are no emoji codepoints in copy.json or caption.txt. The paw prints on slide 07 and the gold stake tops are drawn canvas marks, not glyphs."
+    },
+    {
+      "rule": "factual claim without a claim-id resolving to a verified source",
+      "status": "pass",
+      "evidence": "Every slide carries claim_ids, and claims_used is C01-C18 plus C20, all resolving to the primary govinfo FR Doc. 2026-26056. No fact string changed in this repair cycle: the slide strings are identical to the cycle-1 copy, and only type size, line breaks and art moved. plan_drift PASS (19 claims indexed, 0 drift), aggregate 16/16, dossier_check 9/0/0. Slide 07 'Separately' still keeps C17 apart from C16."
+    },
+    {
+      "rule": "typo or misspelling in any rendered slide (critics transcribe and diff)",
+      "status": "pass",
+      "evidence": "I transcribed the re-rendered PNGs myself. 01 '60 to 120 meters up, / drones join / the seal watch.' + 'A new federal rule for Hilcorp's / Beaufort Sea ice roads.' 02 'NMFS FINAL RULE, IN FORCE DECEMBER 22ND' / 'Five years of ice roads, / and a seal survey / every week.' plus the body and the labels 'West Dock', 'Northstar', 'Spy Island Drillsite', 'Oliktok Production Pad', 'Oooguruk Drillsite', 'BEAUFORT SEA', 'DEADHORSE', 'PRUDHOE BAY', '50 KM'. 03 'One flies it. / One watches the feed.' + 'OPERATOR', 'OBSERVER', 'DRONE VIEW, ILLUSTRATION'. 04 'The band / is 60 to 120 meters.' + 'UNDER 457 M', 'NOT DIRECTLY OVER', '120 M', '60 M', '100 M', 'DRAWN TO SCALE. / DRONE AND SEAL NOT TO SCALE'. 05 '50 meters from a seal. / 150 from a lair.' + 'DISTANCES TO SCALE. / SEAL AND MARKER ENLARGED', 'SEAL', '50 M', '150 M', 'SUSPECTED LAIR', 'MARKER, WITHIN 15 M', 'OLD ROUTE'. 06 'Every 800 meters, stop. / Look both ways.' + '45 MPH / LIMIT'. 07 'Asked for every third day. / Kept weekly.' + body + 'WEEKLY, IN THE RULE', 'EVERY THIRD DAY, ASKED', 'SNIFFING DOGS, NOT REQUIRED'. 08 'The rule allows / 13 takes a year.' + body + '65 BY HARASSMENT, 13 A YEAR', 'YEAR 1'-'YEAR 5', '4 BY SERIOUS INJURY OR DEATH'. 09 'In force through / December 22nd, 2031.' + 'Weekly, or every third day. / Which would you write into the rule?' + 'Alaska.Ai'. All match copy.json, and copy_sync PASS on 66 strings. The sign reads '45 MPH LIMIT', which matches the label."
+    },
+    {
+      "rule": "clipped, overlapping, or cut-off text in any render",
+      "status": "pass",
+      "evidence": "No glyph is clipped or overlapped. Closest calls: (1) slide 04, where the new body break leaves the last line 'seal hauled out on the ice.' about 15 px (in the 1080 basis) above the first dash of the gold column (crop slide-04-r2c1), clear but tight; (2) slide 07, where the paw-print trail runs beside and below 'alaskaaihq.com' without touching a glyph; (3) slide 05, where the stake shadow crosses the 150 m ring well clear of 'MARKER, WITHIN 15 M'; (4) slide 09, where the stake's gold top sits right of the headline, clear. qa.py fits pass on every headline and body."
+    },
+    {
+      "rule": "primary text contrast below 4.5:1 at worst point (critic-verified)",
+      "status": "pass",
+      "evidence": "Ink #15212D on snow fields around L* 93-97 on 01-08 is roughly 14:1 by eye. Slide 09 sets white type on blue-hour snow around L* 35-45, and the worst point (under 'Which would you write into the rule?') is well above 4.5:1. The slide 04 footer tags are pale steel on the navy water band, about 7:1. No critic re-verified any of this after the repair, because the review cap was reached. This is my own pixel read."
+    },
+    {
+      "rule": "slide count outside 6-12",
+      "status": "pass",
+      "evidence": "9 slides (assemble_report.json slides: 9)."
+    },
+    {
+      "rule": "machine_qa verdict FAIL, or pdf_mode != vector",
+      "status": "pass",
+      "evidence": "render/machine_qa.json: verdict WARN, fails 0, warns 12. assemble_report.json: pdf_mode 'vector', pdf_mb 3.36, title 'Drones Join the Seal Watch on Alaska's Beaufort Ice Roads', title_source copy.json."
+    },
+    {
+      "rule": "topic repeats a ledger entry within 30 days without a material new development framed as an update",
+      "status": "pass",
+      "evidence": "freshness PASS: the primary event (NMFS final rule, December 22nd) is 0 days old at the event and has no earlier ledger entry for this rule, Hilcorp or ringed-seal surveys within 30 days. No.126 (polar bear dens, November 27th) is a different story."
+    },
+    {
+      "rule": "hero visual structure identical to any of the last 4 decks (artwork ledger)",
+      "status": "pass",
+      "evidence": "The hero 'THE CRANE SHOT ON ONE ROAD' differs from the last 4 ledger heroes (lifted parcel, suspended leaf, corrected chart, scale descent). ledger_guard PASS. bespoke PASS: median pairwise similarity 0.089, max pair 0.366."
+    },
+    {
+      "rule": "banned phrase from brand.yaml in copy or slides",
+      "status": "pass",
+      "evidence": "caption_check PASS (74 brand phrases over 70 copy fields). word_ban: 0 hits, so no 'gap', 'matters' or 'pattern' anywhere. 'can't' is used (04, 05), and 'cannot' never appears. Every date is ordinal: 'December 22nd'. The year appears only in the 2031 end date and the first-comment citation. Nothing opens with 'And'."
+    },
+    {
+      "rule": "hashtag count != 3, or link in post body",
+      "status": "pass",
+      "evidence": "Exactly 3 hashtags: #BeaufortSea #RingedSeals #NorthSlope. post_copy and caption.txt have no URL. The govinfo and alaskaaihq.com links are only in first_comment."
+    },
+    {
+      "rule": "any placeholder, lorem, TODO, or unfinished element in any artifact",
+      "status": "pass",
+      "evidence": "There is no placeholder text in copy.json, caption.txt or any render. media_credits is an empty string, which is correct for all code-drawn art. The deck Reel is unrendered, but the brief places it outside this score."
+    },
+    {
+      "rule": "Quote-mark codepoint check (straight quotes house rule)",
+      "status": "pass",
+      "evidence": "The apostrophes in 'Hilcorp's', 'drone's', 'can't' and 'road's' look curly in the Space Grotesk body. The storyboard copy_sync row (line 382) reads 'no curl', and Space Grotesk draws a straight U+0027 slanted, so this is not a finding."
+    }
+  ],
+  "criteria": [
+    {
+      "name": "Thumb-stop cover",
+      "score": 7,
+      "weight": 0.14,
+      "notes": "The number-first hook is unchanged and strong ('60 to 120 meters up, drones join the seal watch.', 9 words), and the huge headline reads cleanly at the 432 px thumb (final/thumbs/slide-01-thumb.png). The cycle-1 charges are partly fixed. The drone is larger and now reads as a drone at thumb size, but it is still a flat racing-style quad with an antenna stick, not a survey aircraft with a gimbal. The stake shadow is wider but still bends off the bottom-right edge in an S-curve that reads as a cable. The bottom third is still defocused empty snow (qa top-loaded: bottom 19% of craft cells). Four competing objects (drone, seal, stake, headline) still have no clear hierarchy."
+    },
+    {
+      "name": "Story arc & swipe momentum",
+      "score": 7,
+      "weight": 0.14,
+      "notes": "The beat structure holds: hook, then 02 pays it instantly (what, where, how long, how often), then the two-person turn on 03, the section and plan scale pair on 04/05, the 06 breather, the cadence refusal on 07, the take ledger on 08 and the blue-hour close on 09. 07 plants 'every third day' and 09 pays it as the ask. The contact sheet reads as one light-ground sequence that resolves into 09's dusk. The weaknesses are still open. 08 can be reordered without loss. The drone thread goes quiet from 05 to 08. The deck ends on 'weekly or every third day', but the caption ends on 'share flown vs driven'. tonal_arc WARN: 7 of 9 frames sit on one lightness plateau, and the planned peak on 06 is not where the light peaks. No flow critic ran, so this is my read of the contact sheet."
+    },
+    {
+      "name": "Artwork craft & genuine detail",
+      "score": 6,
+      "weight": 0.16,
+      "notes": "The hero is on the rendered ladder (akthree on 01/06/09), but the repair moved these frames only part of the way. 06 is partly fixed. The truck now has wheel arches, a bumper, a grille bar and open doors with window panes, so it reads as a pickup, not a box stack. But in the render it is a front three-quarter view, not the side profile the repair notes describe. It has no windscreen glass (the cab front is one dark slab) and no readable bed. At crop slide-06-r2c1 the rear-left tyre hangs with no contact shadow, and the front tyres only just meet the shadow band. The 45 MPH plate is still a flat DOM box with a hard outline (qa motif canvas 0.6 dE), the left berm teeth still repeat, and the top 45% of the frame is empty sky. 01 is mostly open. The road still shows rectilinear tile streaking, the ground-edge warn and three z-fights remain, and the lower third and the cable-like shadow are unchanged. 03 is partly fixed. The pickup shadow now overlaps its footprint, but it is a large hard parallelogram that dwarfs the figures' shadows. The figures are still toy-scale and the doors don't read. 08 is open. The stake still floats bottom right with no relation to the tally, and the bottom 25% is dead snow, so the showrunner's call to keep it does not hold up in the pixels. 09 is still the best perspective frame, though the stake sits on an oval decal pad. 02, 04, 05 and 07 are clean, well-judged diagrams on good sastrugi relief. The net change is real but small and does not reach a 7: two to three frames still lean on defaults or carry dead zones."
+    },
+    {
+      "name": "Story-art fusion",
+      "score": 8,
+      "weight": 0.14,
+      "notes": "The art parameters encode the rule's numbers, and qa asserts each to the pixel. 04 is a 2 px/m section: band 120-240 px, ceiling 914 px, 100 m bar, gold no-overflight column. 05 is a to-scale plan: 50/150 m rings, 15 m marker, old route through the lair ring, live road bending round it. 07 sets 4 weekly stakes against 8 every-third-day holes on a 22-day axis. 08 draws 65 hollows in 5x13 plus 4 filled. Each abstract frame has one literal anchor. It stays below 9 because 02 lists the five sites in a legend instead of plotting them, and 01/06 are generic ice-road scenery a cousin story could reuse."
+    },
+    {
+      "name": "Alaska authenticity & local relevance",
+      "score": 8,
+      "weight": 0.12,
+      "notes": "Named places and organisations throughout: West Dock, Northstar, Spy Island, Oliktok, Oooguruk, Prudhoe Bay, Deadhorse, Beaufort Sea, Hilcorp, NMFS, Marine Mammal Commission. 02 uses a real DEM coastline, and its geo asserts hold (Deadhorse south-west of Prudhoe Bay, north up). Ringed-seal ecology is right: breathing holes, lairs, hauled out on fast ice. The first comment invites North Slope crews. One imported beat remains: no North Slope community or subsistence voice (the Ice Seal Committee and NSB, C22, are unused), and the road scenes are a generic road, not a place."
+    },
+    {
+      "name": "Insight density & factual weight",
+      "score": 8,
+      "weight": 0.1,
+      "notes": "Each content slide adds a new verified specific: sites and term (02), the two-person rule and night vision (03), band, FAA ceiling and no-overflight (04), 50/150/15 m (05), 800 m and 45 mph (06), seven letters, the every-third-day ask and the dog finding (07), 13/65/4/<0.01% (08), end date (09). Bodies run about 25-44 words. Thin spots: 06 has no body, and 09 restates C01/C16."
+    },
+    {
+      "name": "Variety vs ledger",
+      "score": 8,
+      "weight": 0.08,
+      "notes": "The hero structure, the low-sun glare atmosphere, the altitude-first hook archetype, the snowblind and shadow-blue palette and the crane-shot continuity are all new and justified in the dossier. It is the first light-ground deck after three dark or buff ones. Reused subsystems: the akthree road scene, the Fraunces plus grotesk pairing, and an Arctic-ice subject four weeks after No.126."
+    },
+    {
+      "name": "Legibility & platform fitness",
+      "score": 6,
+      "weight": 0.07,
+      "notes": "Partly fixed. Body type rose from 28.5-30.5 px to 30-31.5 px (qa fits: 05 and 08 at 30 px, 04 and 07 at 31.5 px), but it is still under the 32 px floor on four slides. That is more than one squeaker, though everything reads at 432 px. Slide 04's ragged break is fixed ('The band / is 60 to 120 meters.'). Slide 09 still ends line 1 on 'through' (qa warn). Counters (NN / 09) are present on every slide, safe zones hold, and the vector PDF is 3.36 MB with a title."
+    },
+    {
+      "name": "Copy: voice & hook",
+      "score": 7,
+      "weight": 0.05,
+      "notes": "The hook lands at 76 chars and the caption runs 897 chars (inside 900), with 0.7 commas per 100 words, a deck-summary line and a real closing question. The zoom-out structure is crafted. But the voice is reportage: it takes no position on whether weekly is enough. The caption's flown-vs-driven prediction is softer than the slide-09 weekly-vs-third-day ask, which is the more debatable line."
+    },
+    {
+      "name": "Deliverable completeness",
+      "score": 8,
+      "weight": 0.1,
+      "notes": "Present and valid (artifacts PASS, assemble PASS): post copy, exactly 3 hashtags, a first-comment source block with the primary govinfo URL, document title, IG caption, search fields, aftercare checklist, 9 re-assembled thumbs, contact sheet and vector PDF. Not verifiable at scoring time: the Gmail draft and its image and PDF URLs, which resolve only after the merge to main. Per the brief, the score and ship_gate FAIL rows are the cycle-1 refusal on record and are not charged here."
+    }
+  ],
+  "calculation": "(7x0.14)+(7x0.14)+(6x0.16)+(8x0.14)+(8x0.12)+(8x0.10)+(8x0.08)+(6x0.07)+(7x0.05)+(8x0.10) = 0.98+0.98+0.96+1.12+0.96+0.80+0.64+0.42+0.35+0.80 = 8.01",
+  "weighted_total": 8.01,
+  "threshold": 8.0,
+  "ship": true,
+  "weakest_criterion": "Artwork craft & genuine detail",
+  "one_sentence_fix": "Finish slide 06: give the pickup a glazed windscreen and readable bed, seat all four tyres in contact-shadow pads, and build the 45 MPH plate as a lit mesh inside the three.js scene so it takes the deck sun instead of floating as a DOM box.",
+  "artwork_weakest_frames": [
+    {
+      "slide": 6,
+      "problem": "The pickup is still low-poly primitives, front three-quarter on (not the side profile the repair notes describe). It has no windscreen glass and no readable bed, and the rear-left tyre has no contact shadow (crop slide-06-r2c1). The 45 MPH sign is a flat outlined DOM plate with no scene light (canvas 0.6 dE), the left berm teeth repeat, the top 45% is empty sky, and qa flags a ground edge and a z-fight.",
+      "fix": "Build the sign plate as a lit mesh with the text as a canvas texture, add windscreen glass and a visible bed rail, put a contact-shadow pad under every tyre, and fill the upper sky band with haze strata or lift the horizon."
+    },
+    {
+      "slide": 1,
+      "problem": "The cover's lower third is still defocused empty snow (qa top-loaded, bottom 19%). The road normal still shows rectilinear tile streaks. The widened stake shadow still bends off frame like a cable. The drone is bigger but still reads as a racing quad, and the ground edge plus three z-fights remain.",
+      "fix": "Cast the stake shadow straight along the deck sun across the berm into the lower third, replace the tiled road normal with a seeded continuous scratch field, close the fog before the ground edge, and give the drone a gimbal and camera so it reads as a survey quad."
+    },
+    {
+      "slide": 8,
+      "problem": "The tally is clean, but the gold stake still floats bottom right with no relation to the ledger, and the bottom quarter is dead snow. Keeping the stake did not fill the lower band, it isolated an unexplained mark.",
+      "fix": "Move the stake to the head of the ledger beside 'YEAR 1' (or drop it), and run a raking wind drift or the four filled marks at larger size across the lower band."
+    },
+    {
+      "slide": 3,
+      "problem": "The pickup shadow now meets its footprint, but it is a huge hard-edged parallelogram that dwarfs the figures' shadows. The operator and observer are still toy-scale dots, the doors don't read, and the mid band between the road and the headline is empty.",
+      "fix": "Soften the pickup shadow's far edge and scale it to the truck's real height at the 9 degree sun. Enlarge the two figures with a readable controller and tablet. Carry sastrugi relief into the mid band."
+    }
+  ],
+  "editor_notes_for_email": "Ships at 8.01 against the 8.0 threshold (revision rounds 3, ladder row 3). It clears by 0.01, so this is a minimum pass. No hard fails. This was the second and last scoring cycle. The one CRAFT FLOOR repair cycle has been used, and this score is the one the deck ships on. What the repair did: rebuilt the slide 06 pickup (arches, bumper, open doors) and moved it nearer, enlarged the cover drone and widened the stake shadow, started the slide 03 pickup shadow at its footprint, fixed the slide 04 headline break, and raised body type to 30-31.5 px on 04, 05, 07 and 08. What it did not do: the 45 MPH plate on 06 is still a flat DOM box, and the 06 berm repeat and empty sky remain. The 01 road tiling, ground edge, z-fights and empty lower third remain. The 03 figures were not enlarged. The 08 stake was kept in place, and I judge from the pixels that it still floats. Body type is still under the 32 px floor on four slides. No pixel critic reviewed the post-round-2 fix pass or this repair (review cap reached), so this score is my own pixel read. The flow critic did not run, so sequence was judged from the contact sheet. The deck Reel is still in the director's room, unrendered, and is neither charged nor credited here. The slide-09 ask (weekly or every third day) and the caption's closing question (share flown vs driven) differ, so pick one for comment prompts. Posting window per aftercare: Tuesday December 29th or Wednesday December 30th, 8 to 11am AKT. Files: /home/user/alaskaaicarousels/out/2026-12-22/final/carousel.pdf, /home/user/alaskaaicarousels/out/2026-12-22/final/contact_sheet.png, /home/user/alaskaaicarousels/out/2026-12-22/copy.json, /home/user/alaskaaicarousels/out/2026-12-22/render/machine_qa.json.",
+  "craft_cycle": {
+    "frames": [
+      6,
+      1,
+      3,
+      8
+    ],
+    "art_before": 6,
+    "art_after": 6
+  },
+  "revision_rounds": 3
+}

@@ -3,7 +3,7 @@
  "version": 1,
  "edition": "2026-12-22",
  "lane": "deck",
- "round": "animatic",
+ "round": "room",
  "attempt": 2,
  "debate_round": 0,
  "cut_round": 0,
@@ -117,17 +117,36 @@
    "event": "plan validated",
    "plan_sha": "33236e03dec5bc37d8a7652c84e26d5d24a0df08b99e04d5417fd5b952cf2a57",
    "scored_notes": 0
+  },
+  {
+   "at": "2026-12-24T18:16:31Z",
+   "round": "room",
+   "event": "animatic measured"
+  },
+  {
+   "at": "2026-12-24T18:21:44Z",
+   "round": "room",
+   "event": "notes",
+   "role": "fact-checker",
+   "count": 2
+  },
+  {
+   "at": "2026-12-24T18:24:14Z",
+   "round": "room",
+   "event": "debated",
+   "accepted": true,
+   "notes": 2
   }
  ],
  "review_round": 0,
  "cuts": [],
  "panel": "full",
  "voice_lines": 5,
- "notes_plan_sha": "24f5c53944bf2e1a2583f0732e7b3a713e7b873cd3e5762fd5eaee5fcebe96a8",
- "animatic_plan_sha": null,
- "needs_replan": false,
+ "notes_plan_sha": "33236e03dec5bc37d8a7652c84e26d5d24a0df08b99e04d5417fd5b952cf2a57",
+ "animatic_plan_sha": "33236e03dec5bc37d8a7652c84e26d5d24a0df08b99e04d5417fd5b952cf2a57",
+ "needs_replan": true,
  "panel_done": true,
  "director": "director",
- "debate_plan_sha": "24f5c53944bf2e1a2583f0732e7b3a713e7b873cd3e5762fd5eaee5fcebe96a8",
+ "debate_plan_sha": "33236e03dec5bc37d8a7652c84e26d5d24a0df08b99e04d5417fd5b952cf2a57",
  "revoices": 1
 }
