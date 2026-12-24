@@ -60,7 +60,19 @@
     "SITE FIXES: ask payload lossless packing (empty fields and checked ship absent) to bring the ask box back under its 190,000 byte inline ceiling after the Cook Inlet LNG docket item; all browser suites pass on 8 devices"
    ]
   },
-  "selection": "pending",
+  "selection": {
+   "status": "done",
+   "artifacts": [
+    "out/2026-12-23/candidates.json",
+    "out/2026-12-23/freshness.json",
+    "out/2026-12-23/story_guard.json",
+    "out/2026-12-23/selection.md",
+    "out/2026-12-23/view_choices.json",
+    "out/2026-12-23/work/beat_rank.json"
+   ],
+   "lead": "noaa-seabed-deep-learning",
+   "deck_room": "out/2026-12-23/room/ (init, lane deck, round brief)"
+  },
   "directors_room": "pending",
   "copy": "pending",
   "art_build": "pending",

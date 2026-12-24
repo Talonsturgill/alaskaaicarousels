@@ -1,0 +1,348 @@
+[
+ {
+  "id": "noaa-seabed-deep-learning",
+  "headline": "A neural network mapped the Gulf of Alaska seafloor from old fisheries sonar",
+  "summary": "NOAA's Alaska Fisheries Science Center says its deep learning model reads seabed type from survey sonar with about 12 percent error. Sand and mud at about 94 percent precision, bedrock about 78, maps finer than 30 meters.",
+  "editorial": 8.0,
+  "verified": true,
+  "number": "12 percent",
+  "beat": "science_climate",
+  "claims": [
+   "C01",
+   "C02",
+   "C03",
+   "C04",
+   "C05",
+   "C06",
+   "C07",
+   "C08",
+   "C09",
+   "C10"
+  ],
+  "entities": [
+   "NOAA Fisheries",
+   "Alaska Fisheries Science Center",
+   "Karuna Agarwal",
+   "Christopher Rooper",
+   "Kresimir Williams",
+   "Gulf of Alaska",
+   "Limnology and Oceanography Methods"
+  ],
+  "keywords": [
+   "deep learning",
+   "seabed",
+   "substrate",
+   "sonar",
+   "acoustic",
+   "habitat map",
+   "seafloor"
+  ],
+  "primary_event": {
+   "kind": "publication",
+   "date": "2026-12-22",
+   "url": "https://www.fisheries.noaa.gov/feature-story/using-deep-learning-determine-substrate-types-gulf-alaska",
+   "what": "NOAA Fisheries AFSC publishes its deep learning seabed classification results for the Gulf of Alaska"
+  },
+  "role": "lead"
+ },
+ {
+  "id": "law-genai-outside-counsel-rfi",
+  "headline": "Alaska Department of Law asks outside counsel how they use generative AI",
+  "summary": "A December 23rd RFI for torts and employment outside counsel asks firms to describe their generative AI use and how they protect privilege. Responses due January 12th.",
+  "editorial": 7.0,
+  "verified": true,
+  "number": "January 12th",
+  "date_ahead": "2027-01-12",
+  "beat": "government_policy",
+  "claims": [
+   "C81",
+   "C82",
+   "C83",
+   "C84",
+   "C85",
+   "C86",
+   "C87"
+  ],
+  "entities": [
+   "Alaska Department of Law",
+   "Online Public Notice 226319"
+  ],
+  "keywords": [
+   "generative AI",
+   "outside counsel",
+   "RFI",
+   "torts",
+   "privilege",
+   "confidentiality"
+  ],
+  "primary_event": {
+   "kind": "filing",
+   "date": "2026-12-23",
+   "url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=226319",
+   "what": "Department of Law posts RFI 226319 asking outside counsel about generative AI use"
+  }
+ },
+ {
+  "id": "nmfs-hilcorp-drone-seal-rule",
+  "headline": "NMFS writes drone ringed seal surveys into Hilcorp's five year ice road rule",
+  "summary": "A final rule effective December 22nd authorizes 65 harassment takes of Arctic ringed seals over five years. Drones survey the routes at 60 to 120 meters and may not fly over hauled out seals.",
+  "editorial": 6.5,
+  "verified": true,
+  "number": "65 takes",
+  "beat": "science_climate",
+  "claims": [
+   "C11",
+   "C12",
+   "C13",
+   "C14",
+   "C15",
+   "C16",
+   "C17",
+   "C18",
+   "C19",
+   "C20",
+   "C21"
+  ],
+  "entities": [
+   "NMFS",
+   "Hilcorp Alaska",
+   "Arctic ringed seal",
+   "Northstar",
+   "West Dock",
+   "Oooguruk"
+  ],
+  "keywords": [
+   "incidental take",
+   "drone",
+   "ice road",
+   "ringed seal",
+   "Beaufort"
+  ],
+  "primary_event": {
+   "kind": "decision",
+   "date": "2026-12-22",
+   "url": "https://www.federalregister.gov/documents/full_text/text/2026/12/22/2026-26056.txt",
+   "what": "NMFS final rule for Hilcorp ice road activities published and effective"
+  }
+ },
+ {
+  "id": "cook-inlet-lng-ferc-scoping",
+  "headline": "Cook Inlet LNG import terminal opens for FERC scoping",
+  "summary": "FERC's notice in docket PF26-11-000 describes a converted Osprey platform 2 miles off the West Foreland with a floating regas unit and 421 acres affected. Comments due January 15th.",
+  "editorial": 6.0,
+  "verified": true,
+  "number": "421 acres",
+  "date_ahead": "2027-01-15",
+  "beat": "energy_data_centers",
+  "claims": [
+   "C47",
+   "C48",
+   "C49",
+   "C50",
+   "C51",
+   "C52",
+   "C53",
+   "C54",
+   "C55"
+  ],
+  "entities": [
+   "FERC",
+   "Cook Inlet LNG",
+   "Osprey platform",
+   "West Foreland"
+  ],
+  "keywords": [
+   "LNG import",
+   "FSRU",
+   "scoping",
+   "PF26-11-000"
+  ],
+  "primary_event": {
+   "kind": "publication",
+   "date": "2026-12-21",
+   "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-21/html/2026-25940.htm",
+   "what": "FERC notice of scoping published in the Federal Register"
+  }
+ },
+ {
+  "id": "fnsb-moratorium-jan14-hearing",
+  "headline": "Fairbanks data center moratorium heads to a January 14th hearing",
+  "summary": "On December 17th the Assembly advanced Ordinance 2026-42 (5 MW or 40,000 square feet) to a January 14th public hearing.",
+  "editorial": 6.0,
+  "verified": true,
+  "number": "5 megawatts",
+  "date_ahead": "2027-01-14",
+  "beat": "energy_data_centers",
+  "claims": [
+   "C58",
+   "C59",
+   "C60",
+   "C61",
+   "C62",
+   "C63",
+   "C64",
+   "C65"
+  ],
+  "entities": [
+   "Fairbanks North Star Borough",
+   "Ordinance 2026-42",
+   "Mayor Hopkins"
+  ],
+  "keywords": [
+   "data center",
+   "moratorium",
+   "public hearing"
+  ],
+  "primary_event": {
+   "kind": "vote",
+   "date": "2026-12-17",
+   "url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13556,plainText=false)",
+   "what": "FNSB Assembly advances Ordinance 2026-42 to a January 14th public hearing"
+  }
+ },
+ {
+  "id": "clear-anc-face-verification",
+  "headline": "CLEAR face verification lanes open at Anchorage airport",
+  "summary": "ANC announced CLEAR's first Alaska location on December 21st, CLEAR+ lanes at the South Terminal checkpoint, $219 a year.",
+  "editorial": 5.5,
+  "verified": true,
+  "number": "$219",
+  "beat": "transportation",
+  "claims": [
+   "C97",
+   "C98",
+   "C99",
+   "C100",
+   "C101",
+   "C102",
+   "C103"
+  ],
+  "entities": [
+   "CLEAR",
+   "Ted Stevens Anchorage International Airport",
+   "TSA"
+  ],
+  "keywords": [
+   "face verification",
+   "biometric",
+   "airport",
+   "CLEAR+"
+  ],
+  "primary_event": {
+   "kind": "launch",
+   "date": "2026-12-21",
+   "url": "https://dot.alaska.gov/anc/passengers-press-releases.shtml",
+   "what": "ANC announces the launch of CLEAR lanes"
+  }
+ },
+ {
+  "id": "dot-drone-inspection-grants",
+  "headline": "$9 million federal drone inspection grants open to Alaska tribes and the state",
+  "summary": "DOT's FY26 Drone Infrastructure Inspection Grants expect 15 awards of $250,000 to $4.5 million. Applications close February 19th.",
+  "editorial": 5.5,
+  "verified": true,
+  "number": "$9 million",
+  "date_ahead": "2027-02-19",
+  "beat": "transportation",
+  "claims": [
+   "C88",
+   "C89",
+   "C90",
+   "C91",
+   "C92",
+   "C93",
+   "C95",
+   "C96"
+  ],
+  "entities": [
+   "US DOT",
+   "DOT&PF",
+   "ARROW"
+  ],
+  "keywords": [
+   "drone inspection grant",
+   "DIIG",
+   "infrastructure"
+  ],
+  "primary_event": {
+   "kind": "release",
+   "date": "2026-12-21",
+   "url": "https://simpler.grants.gov/opportunity/528f0601-d652-4708-bc74-3567f288f365",
+   "what": "DOT posts the FY26 DIIG notice of funding"
+  }
+ },
+ {
+  "id": "petersburg-moratorium-adopted",
+  "headline": "Petersburg adopts its data center moratorium",
+  "summary": "The Assembly adopted Ordinance 2026-24A on December 14th, in force to September 30th, 2027. SEAPA declined outside sales.",
+  "editorial": 5.5,
+  "verified": true,
+  "number": "September 30th, 2027",
+  "beat": "energy_data_centers",
+  "claims": [
+   "C66",
+   "C67",
+   "C68",
+   "C69",
+   "C70",
+   "C71",
+   "C72",
+   "C73",
+   "C74",
+   "C75",
+   "C76",
+   "C77",
+   "C78",
+   "C79",
+   "C80"
+  ],
+  "entities": [
+   "Petersburg Borough",
+   "Mazzella Alaska",
+   "SEAPA"
+  ],
+  "keywords": [
+   "data center",
+   "moratorium"
+  ],
+  "primary_event": {
+   "kind": "vote",
+   "date": "2026-12-14",
+   "url": "https://petersburgak.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2031,plainText=false)",
+   "what": "Petersburg Assembly final reading of Ordinance 2026-24A"
+  }
+ },
+ {
+  "id": "nsf-uaf-titan3d",
+  "headline": "NSF funds UAF upper atmosphere observing network",
+  "summary": "Award 2628482, $459,185, pairs UAF's TITAN-3D with EISCAT-3D.",
+  "editorial": 4.5,
+  "verified": true,
+  "number": "$459,185",
+  "beat": "science_climate",
+  "claims": [
+   "C33",
+   "C34",
+   "C35",
+   "C36",
+   "C37",
+   "C38"
+  ],
+  "entities": [
+   "NSF",
+   "UAF",
+   "Mark Conde"
+  ],
+  "keywords": [
+   "TITAN-3D",
+   "EISCAT-3D",
+   "upper atmosphere"
+  ],
+  "primary_event": {
+   "kind": "award",
+   "date": "2026-12-21",
+   "url": "https://api.nsf.gov/services/v1/awards/2628482.json",
+   "what": "NSF makes award 2628482 to UAF"
+  }
+ }
+]

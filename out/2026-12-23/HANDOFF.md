@@ -16,3 +16,11 @@
 - Open: Petersburg vote count conflict (scouts 5-2 vs packet minutes 4-3 of an earlier reading); fact-checker told to settle or kill.
 - Phase 3 started (run_cost phase 3 marked). Fact-checker brief: out/2026-12-23/briefs/3-1-fact-checker-1.md; it writes out/2026-12-23/claims.json itself.
 - Next runner: Phase 3 at "claims_check.py --date 2026-12-23" (fix field names with --schema re-prompt if exit 1), then mark claims done, checkpoint, go to Phase 3.5.
+- Phase 3 DONE: claims_check PASS (122/122 usable, 97 primary). 28 claims carry needs_softening (single outlet): attribute them ("KFSK reported", "KTOO reported"), never assert. 16 stories survive (two are BACKGROUND ONLY).
+- Phase 3.5 DONE (commit ea10021): docket +ferc-cook-inlet-lng-import-terminal (comments due 2027-01-15); FNSB 2026-42 (Jan 14 hearing), Petersburg (adopted Dec 14, packet 4-3 is the Nov 30 vote, KFSK says 5-2) and RCA Chugach (comments closed, pending-decision) updated; 8 rotten items re-verified. 24 deferred items carry to tomorrow. Ask payload headroom only 649 bytes after a lossless packing fix in ask_answers.ship + site_build JS (under 5,000: say so in the run record/draft).
+- Agency: new record law-outside-counsel-torts-rfi (notice 226319, generative AI question; Phase 4 candidate, also an agency lane lead); 226297 ruled not AI (aircraft co-pilot seat). watch.json and agency_watch failed lists empty.
+- Phase 3.55: bill summaries all current, moved empty. 3.56: governor check logged, nothing moved (holiday card release bars AI art, not a promise move).
+- Phase 3.6 DONE: SITE SIGN-OFF PASS 358 pages 18 checks; GAS WATCH PASS 141 days chart present; GAS WATCH LIVE PASS 2026-12-24T06:47:50Z after a late-post dispatch (run 51528961399); CRON HEALTH PASS. Lines saved in run_state gas_watch.lines. All browser suites pass.
+- Phase 3.7 DONE: EXPLOIT day, 105 follows/30d, best follow beat energy_data_centers, film format and number hooks win. Block in out/2026-12-23/view_scorecard.txt. view_choices.json is Phase 4's to write.
+- Branch pushed. Main moved (gaswatch collector commits) since the branch was cut; Phase 11 merges it.
+- Next: Phase 4 (selection) from step 1.

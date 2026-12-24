@@ -1,0 +1,85 @@
+{
+ "run_date": "2026-12-23",
+ "lead_days": 5,
+ "other_days": 14,
+ "verdict": "PASS",
+ "problems": [],
+ "stories": [
+  {
+   "id": "noaa-seabed-deep-learning",
+   "role": "lead",
+   "ok": true,
+   "reasons": [],
+   "primary_event_age": 1
+  },
+  {
+   "id": "law-genai-outside-counsel-rfi",
+   "role": "candidate",
+   "ok": true,
+   "reasons": [],
+   "primary_event_age": 0
+  },
+  {
+   "id": "nmfs-hilcorp-drone-seal-rule",
+   "role": "candidate",
+   "ok": true,
+   "reasons": [],
+   "primary_event_age": 1
+  },
+  {
+   "id": "cook-inlet-lng-ferc-scoping",
+   "role": "candidate",
+   "ok": true,
+   "reasons": [],
+   "primary_event_age": 2
+  },
+  {
+   "id": "fnsb-moratorium-jan14-hearing",
+   "role": "candidate",
+   "ok": true,
+   "reasons": [],
+   "primary_event_age": 6
+  },
+  {
+   "id": "clear-anc-face-verification",
+   "role": "candidate",
+   "ok": true,
+   "reasons": [],
+   "primary_event_age": 2
+  },
+  {
+   "id": "dot-drone-inspection-grants",
+   "role": "candidate",
+   "ok": true,
+   "reasons": [],
+   "primary_event_age": 2
+  },
+  {
+   "id": "petersburg-moratorium-adopted",
+   "role": "candidate",
+   "ok": true,
+   "reasons": [],
+   "primary_event_age": 9
+  },
+  {
+   "id": "nsf-uaf-titan3d",
+   "role": "candidate",
+   "ok": true,
+   "reasons": [],
+   "primary_event_age": 2
+  }
+ ],
+ "rejected": [],
+ "eligible": [
+  "noaa-seabed-deep-learning",
+  "law-genai-outside-counsel-rfi",
+  "nmfs-hilcorp-drone-seal-rule",
+  "cook-inlet-lng-ferc-scoping",
+  "fnsb-moratorium-jan14-hearing",
+  "clear-anc-face-verification",
+  "dot-drone-inspection-grants",
+  "petersburg-moratorium-adopted",
+  "nsf-uaf-titan3d"
+ ],
+ "lead": "noaa-seabed-deep-learning"
+}
