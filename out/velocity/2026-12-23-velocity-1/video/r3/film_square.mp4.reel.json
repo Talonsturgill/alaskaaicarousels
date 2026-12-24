@@ -1,0 +1,113 @@
+{
+  "path": "out/velocity/2026-12-23-velocity-1/video/r3/film_square.mp4",
+  "seconds": 32.93,
+  "width": 1080,
+  "height": 1080,
+  "film": "out/velocity/2026-12-23-velocity-1/video/r3/silent.mp4",
+  "slides": 0,
+  "starts": [
+    0.15,
+    7.99,
+    13.36,
+    19.63,
+    25.67
+  ],
+  "audio": true,
+  "music": "Helios",
+  "track_id": "romos_helios",
+  "music_log": "kept",
+  "credit": "Music \"Helios\" by Romos (auboutdufil.com) / Licensed under CC BY 4.0, creativecommons.org/licenses/by/4.0 / Trimmed and mixed for this video",
+  "credit_drawn": true,
+  "credit_from_s": 29.93,
+  "voice": "Sulafat via gemini-3.1-flash-tts-preview",
+  "narration_source": "out/velocity/2026-12-23-velocity-1/narration.json",
+  "narration": [
+    "December 31st, Alaska artists without AI art get their last day to enter the governor's 2027 holiday card.",
+    "That means AI art, even sent in on time, will not be considered a valid entry.",
+    "Yet the guidelines ask for more, saying the art should speak to the culture and values of Alaska.",
+    "Still, even that art must be postmarked before the close on December 31st if it goes by mail.",
+    "But just one entry, the governor's pick from statewide entrants, will go out to thousands of recipients."
+  ],
+  "heard": [
+    "December 31st, Alaska artists without AI art get their last day to enter the governor's 2027 holiday card.",
+    "That means AI art, even sent in on time, will not be considered a valid entry.",
+    "Yet, the guidelines ask for more, saying the art should speak to the culture and values of Alaska.",
+    "Still, even that art must be postmarked before the close on December 31st, if it goes by mail.",
+    "But just one entry, the governor's pick from statewide entrants will go out to thousands of recipients."
+  ],
+  "voice_seconds": 29.76,
+  "voice_lufs": -15.8,
+  "music_under_voice_lufs": -38.8,
+  "music_in_pauses_lufs": -48.3,
+  "voice_over_music_db": 23.0,
+  "bed_offset_seconds": 187.17,
+  "real_ending": true,
+  "drop_at_s": null,
+  "duck_db": -9.5,
+  "pause_under_voice_db": 32.5,
+  "voiced": [
+    [
+      0.16,
+      7.62
+    ],
+    [
+      8.0,
+      13.0
+    ],
+    [
+      13.38,
+      19.28
+    ],
+    [
+      19.66,
+      24.9
+    ],
+    [
+      25.68,
+      31.46
+    ]
+  ],
+  "effects": 5,
+  "sound_check": "pass",
+  "motion_check": "pass",
+  "contact_sheet": "out/velocity/2026-12-23-velocity-1/video/r3/film.mp4.sheet.jpg",
+  "motion": {
+    "seconds_sampled": 33.0,
+    "samples": 66,
+    "mean_frame_change": 17.59,
+    "mean_change_after_pan_zoom": 18.23,
+    "cuts": 13,
+    "compositions": 12,
+    "composition_seconds": [
+      3.5,
+      1.5,
+      3.5,
+      1.5,
+      3.5,
+      2.0,
+      4.5,
+      2.5,
+      1.5,
+      2.0,
+      2.0,
+      3.5
+    ],
+    "dominant_share": 0.136,
+    "live_motion_median": 0.0855,
+    "live_motion_mean": 0.0906,
+    "black_seconds": 0.0,
+    "opening_first_frame_black": false,
+    "opening_first_second_motion": 0.1112,
+    "opening_live_motion_median": 0.057
+  },
+  "sound": {
+    "integrated_lufs": -16.0,
+    "true_peak_dbtp": -2.7,
+    "first_second_lufs": -14.9,
+    "longest_silence_seconds": 0.0,
+    "bed_jump_db": 0.3,
+    "voice_over_music_db": 21.6
+  },
+  "lufs": -16.0,
+  "sha256": "e7287b9a34252e58056081baf1fe3361c2c46fea6cf7c1fffb4026986c3ec22f"
+}

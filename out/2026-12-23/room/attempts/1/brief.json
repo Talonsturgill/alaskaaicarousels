@@ -1,0 +1,100 @@
+{
+ "edition": "2026-12-23",
+ "lane": "deck",
+ "producer": "deck-reel-producer",
+ "proposition": "NOAA's new Gulf of Alaska seabed AI is about 12 percent off overall, about 94 percent precise on sand and mud and about 78 percent on bedrock, so its maps should print that error where people will use them.",
+ "viewer": "An Alaskan who fishes, permits, manages or studies the Gulf of Alaska floor, scrolling a feed in the evening, who knows sonar charts exist but has never heard of this model.",
+ "payoff_frame": "The gold 30 meter cell sitting on the boundary where the sand edge holds and the bedrock edge breaks, with SAND AND MUD 94 and BEDROCK 78 tagged on either side (slide 03's split, drawn to scale).",
+ "mandatories": [
+  "First spoken line opens with a number said the way a person says it",
+  "About 12 percent error said once, attributed to NOAA Fisheries",
+  "The 94 against 78 split is the payoff, both numbers on screen",
+  "Finer than 30 meters",
+  "Different survey years agree 95 percent of the time at similar locations",
+  "No gravel, no five-class list, no NOAA-attributed kHz range (the kHz figures come from the study)",
+  "Real geography only on the Gulf, Kodiak and Kenai map shots; procedural seabed labelled as illustration",
+  "Gold #FFC72C only on the 30 m cell",
+  "House voice (voice_mode false), MacLeod credit on the end card, music only through deck_reel.py"
+ ],
+ "target_runtime_s": 40,
+ "copy": "out/2026-12-23/copy.json",
+ "storyboard": "out/2026-12-23/storyboard.md",
+ "claims": [
+  {
+   "id": "C01",
+   "text": "NOAA Fisheries' Alaska Fisheries Science Center published a feature on deep learning seabed classification in the Gulf of Alaska on December 22nd.",
+   "source_url": "https://www.fisheries.noaa.gov/feature-story/using-deep-learning-determine-substrate-types-gulf-alaska",
+   "quote": "December 22, 2026"
+  },
+  {
+   "id": "C02",
+   "text": "NOAA says the model's seafloor maps show seabed shape and type with about 12 percent error.",
+   "source_url": "https://www.fisheries.noaa.gov/feature-story/using-deep-learning-determine-substrate-types-gulf-alaska",
+   "quote": "The maps created by the model show the shape and type of the seafloor with about 12 percent error."
+  },
+  {
+   "id": "C03",
+   "text": "The model identified the locally dominant seabed type with about 94 percent precision for sand and mud.",
+   "source_url": "https://www.fisheries.noaa.gov/feature-story/using-deep-learning-determine-substrate-types-gulf-alaska",
+   "quote": "They captured the local dominant substrate with a precision of about 94 percent for sand and mud"
+  },
+  {
+   "id": "C04",
+   "text": "The model's precision for bedrock was about 78 percent.",
+   "source_url": "https://www.fisheries.noaa.gov/feature-story/using-deep-learning-determine-substrate-types-gulf-alaska",
+   "quote": "78 percent for bedrock"
+  },
+  {
+   "id": "C05",
+   "text": "The team used twenty cloud virtual computers to process the acoustic data.",
+   "source_url": "https://www.fisheries.noaa.gov/feature-story/using-deep-learning-determine-substrate-types-gulf-alaska",
+   "quote": "twenty virtual computers"
+  },
+  {
+   "id": "C06",
+   "text": "The underlying study by Karuna Agarwal, Christopher Rooper and Kresimir Williams was published online in Limnology and Oceanography Methods on February 19th.",
+   "source_url": "https://api.crossref.org/works/10.1002/lom3.70037",
+   "quote": "Seabed classification in the Gulf of Alaska from acoustic surveys using deep learning"
+  },
+  {
+   "id": "C07",
+   "text": "The study's full model used five sonar frequencies from 18 to 200 kHz and a reduced model used only 38 and 120 kHz.",
+   "source_url": "https://api.crossref.org/works/10.1002/lom3.70037",
+   "quote": "a full model using five transducer frequencies, 18, 38, 70, 120, and 200 kHz"
+  },
+  {
+   "id": "C08",
+   "text": "Both the five frequency and two frequency models performed similarly, with errors of about 12 percent in seabed composition.",
+   "source_url": "https://api.crossref.org/works/10.1002/lom3.70037",
+   "quote": "Both models have similar performance, with errors of about 12% in compositions."
+  },
+  {
+   "id": "C09",
+   "text": "The method produced Gulf of Alaska habitat maps at a spatial resolution finer than 30 meters.",
+   "source_url": "https://api.crossref.org/works/10.1002/lom3.70037",
+   "quote": "to create habitat maps for the Gulf of Alaska at a spatial resolution of less than 30 m."
+  },
+  {
+   "id": "C10",
+   "text": "Results from different survey years agreed 95 percent of the time at similar locations.",
+   "source_url": "https://api.crossref.org/works/10.1002/lom3.70037",
+   "quote": "Comparing results across different survey years shows an agreement of 95% at similar locations."
+  }
+ ],
+ "fact_check": {
+  "by": "fact-checker-reel-141",
+  "signed": [
+   "C01",
+   "C02",
+   "C03",
+   "C04",
+   "C05",
+   "C06",
+   "C07",
+   "C08",
+   "C09",
+   "C10"
+  ],
+  "open_flags": []
+ }
+}

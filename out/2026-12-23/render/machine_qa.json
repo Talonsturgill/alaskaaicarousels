@@ -4,7 +4,6 @@
       "file": "slide-01.html",
       "fails": [],
       "warns": [
-        "top-loaded composition: the bottom third carries 64% of this slide's own average craft density (top 22% / mid 41% / bottom 17% of cells carrying craft) -- the dead lower zone. Extend the anchor, run the annotation furniture down, or move the mass; do not answer it with a bigger quiet zone",
         "tiny-text: 'UNDER 30 M' (font-size 22px < 24px mobile floor (mark data-decorative if intentional))",
         "tiny-text: 'GULF OF ALASKA' (font-size 18px < 24px mobile floor (mark data-decorative if intentional))",
         "tiny-text: 'KODIAK ISLAND' (font-size 18px < 24px mobile floor (mark data-decorative if intentional))",
@@ -59,11 +58,12 @@
       "fails": [],
       "warns": [
         "tiny-text: '500 M AT THE CELL' (font-size 18px < 24px mobile floor (mark data-decorative if intentional))",
-        "tiny-text: '03 / 09' (font-size 20px < 24px mobile floor (mark data-decorative if intentional))"
+        "tiny-text: '03 / 09' (font-size 20px < 24px mobile floor (mark data-decorative if intentional))",
+        "ink law: promised ink #FFC72C (the 30 m map cell at point P, a true 30 m square on the bank at this scale) measures 97 native px^2, under the 120 floor: 24 px^2 at feed width and 3.9 px^2 in a 432px thumb. A mark that does not survive a five times downsample is not a mark, whatever it measures at 2160"
       ],
       "motifs": [
-        "'the gold 30 m cell on the sand and bedrock boundary': canvas 92.8 dE, page 91.8 dE, 100% of its rect is clear of opaque DOM",
-        "'the F4 footprint neatline on the seabed, the next frame': canvas 56.3 dE, page 68.7 dE, 100% of its rect is clear of opaque DOM"
+        "'the gold 30 m cell on the sand and bedrock boundary': canvas 92.0 dE, page 92.6 dE, 100% of its rect is clear of opaque DOM",
+        "'the F4 footprint neatline on the seabed, the next frame': canvas 50.2 dE, page 57.5 dE, 100% of its rect is clear of opaque DOM"
       ],
       "leaders": [
         "leader 'the sand and mud boundary' lands 0.0px from its target",
@@ -71,36 +71,36 @@
         "leader 'the sand and mud boundary' meets its label 6.0px away",
         "leader 'the bedrock boundary' meets its label 6.0px away",
         "leader 'the sand and mud boundary' is drawn 60 px at 49 degrees, inside the pointer band",
-        "leader 'the bedrock boundary' is drawn 95 px at 81 degrees, inside the pointer band"
+        "leader 'the bedrock boundary' is drawn 72 px at 80 degrees, inside the pointer band"
       ],
       "asserts": [
-        "'P projects to its planned spot y 860' holds: 860 vs 859.046 px (within 6)",
-        "'the gold cell, 30 m at about 9 km, about 7 px' holds: 7.5 vs 8.26655 px (within 2.5)",
-        "'scale bar, 500 m at the cell' holds: 143.55 vs 142.178 px (within 4)"
+        "'P projects to its planned spot y 860' holds: 860 vs 859.082 px (within 6)",
+        "'the gold cell, 30 m at about 9 km, about 7 px' holds: 7.5 vs 7.97979 px (within 2.5)",
+        "'scale bar, 500 m at the cell' holds: 132.687 vs 132.687 px (within 4)"
       ]
     },
     {
       "file": "slide-04.html",
       "fails": [],
       "warns": [
-        "per-pixel layer drawn up 2.00x: a 1080x1350 putImageData layer covers 100% of the 2160x2700 canvas #art at 2160x2700 device px (smoothed, detail 5.7), so every computed pixel prints as a blurred block. Compute it at the device pixel: size the ImageData to the destination's backing and draw it 1:1 under setTransform(1,0,0,1,0,0), and sample a DEM with a cubic (AKS.cubicSampler, AKBLOCK.sampler 'cubic') where it is shaded, or a grid the slide built with AKPOST.field(data, cols, rows)",
-        "per-pixel layer drawn up 2.00x: a 1080x1350 putImageData layer covers 100% of the 2160x2700 canvas at 2160x2700 device px (smoothed, detail 5.7), so every computed pixel prints as a blurred block. Compute it at the device pixel: size the ImageData to the destination's backing and draw it 1:1 under setTransform(1,0,0,1,0,0), and sample a DEM with a cubic (AKS.cubicSampler, AKBLOCK.sampler 'cubic') where it is shaded, or a grid the slide built with AKPOST.field(data, cols, rows)",
+        "per-pixel layer drawn up 2.00x: a 1080x1350 putImageData layer covers 100% of the 2160x2700 canvas #art at 2160x2700 device px (smoothed, detail 7.4), so every computed pixel prints as a blurred block. Compute it at the device pixel: size the ImageData to the destination's backing and draw it 1:1 under setTransform(1,0,0,1,0,0), and sample a DEM with a cubic (AKS.cubicSampler, AKBLOCK.sampler 'cubic') where it is shaded, or a grid the slide built with AKPOST.field(data, cols, rows)",
+        "per-pixel layer drawn up 2.00x: a 1080x1350 putImageData layer covers 100% of the 2160x2700 canvas at 2160x2700 device px (smoothed, detail 7.4), so every computed pixel prints as a blurred block. Compute it at the device pixel: size the ImageData to the destination's backing and draw it 1:1 under setTransform(1,0,0,1,0,0), and sample a DEM with a cubic (AKS.cubicSampler, AKBLOCK.sampler 'cubic') where it is shaded, or a grid the slide built with AKPOST.field(data, cols, rows)",
         "tiny-text: 'DRAWN AT THE PUBLISHED RATE' (font-size 18px < 24px mobile floor (mark data-decorative if intentional))",
         "tiny-text: '100 M' (font-size 18px < 24px mobile floor (mark data-decorative if intentional))",
         "tiny-text: '04 / 09' (font-size 20px < 24px mobile floor (mark data-decorative if intentional))"
       ],
       "motifs": [
-        "'the gold 30 m cell, column 5 row 6': canvas 103.9 dE, page 103.3 dE, 100% of its rect is clear of opaque DOM",
-        "'the 05 transect line through the gold cell': canvas 58.5 dE, page 80.0 dE, 100% of its rect is clear of opaque DOM"
+        "'the gold 30 m cell, column 5 row 6': canvas 103.7 dE, page 103.3 dE, 100% of its rect is clear of opaque DOM",
+        "'the 05 transect line through the gold cell': canvas 59.3 dE, page 80.1 dE, 100% of its rect is clear of opaque DOM"
       ],
       "fits": [
         "hl 'Different years,same answer, 95 percentof th' fits 3/3 lines at 71.5px"
       ],
       "asserts": [
         "'100 cells of 30 m, one mark each' holds: 100 vs 100 cells, counted over 100 declared marks (within 0)",
-        "'100 cells of 30 m, one mark each': 100 mark centres probed at r=14px, cohort median 39.6 dE, all present (weakest 12.0 dE)",
+        "'100 cells of 30 m, one mark each': 100 mark centres probed at r=14px, cohort median 41.5 dE, all present (weakest 14.1 dE)",
         "'5 cells whose two survey years differ' holds: 5 vs 5 cells, counted over 5 declared marks (within 0)",
-        "'5 cells whose two survey years differ': 5 mark centres probed at r=14px, cohort median 49.6 dE, all present (weakest 47.1 dE)",
+        "'5 cells whose two survey years differ': 5 mark centres probed at r=14px, cohort median 48.2 dE, all present (weakest 45.8 dE)",
         "'a 30 m cell at 0.648 m per px' holds: 46.3 vs 46.2963 px (within 0.1)",
         "'transect 600 m' holds: 926 vs 925.926 px (within 1)"
       ]
@@ -209,8 +209,8 @@
         "tiny-text: '09 / 09' (font-size 20px < 24px mobile floor (mark data-decorative if intentional))"
       ],
       "motifs": [
-        "'the Polaris, the 30 m cell closed into a star': canvas 91.9 dE, page 92.4 dE, 100% of its rect is clear of opaque DOM",
-        "'the star's pool of light on the abyssal plain': canvas 46.7 dE, page 94.4 dE, 75% of its rect is clear of opaque DOM (div#mark stands on the rest)"
+        "'the Polaris, the 30 m cell closed into a star': canvas 81.2 dE, page 81.5 dE, 100% of its rect is clear of opaque DOM",
+        "'the star's pool of light on the abyssal plain': canvas 57.2 dE, page 94.1 dE, 75% of its rect is clear of opaque DOM (div#mark stands on the rest)"
       ],
       "fits": [
         "ask 'Where would a seabedmap finer than 30 meters' fits 3/4 lines at 79.5px"

@@ -1,0 +1,31 @@
+{
+ "projection": {
+  "type": "conicEqualArea",
+  "parallels": [
+   55,
+   65
+  ],
+  "rotate": [
+   154,
+   0
+  ],
+  "center": [
+   0,
+   50
+  ],
+  "scale": 6254.20039918581,
+  "translate": [
+   2120.169198066347,
+   2332.46109682305
+  ]
+ },
+ "labels": [
+  {
+   "place": "Gulf of Alaska",
+   "text": "GULF OF ALASKA",
+   "x": 2380,
+   "y": 1440
+  }
+ ],
+ "_note": "No.141 deck Reel, V141GulfRelief (s1-a to s1-c) and V141CellGrid descent (s2-c): map-local px of akProject at w = 3580."
+}

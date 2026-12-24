@@ -37,11 +37,21 @@ window.renderReady = (async () => {
   for (let j = 0; j < ROWS; j++) for (let i = 0; i < COLS; i++)
     posts[j * COLS + i] = AK.fbm2(i * 0.11, j * 0.11 * 1.6, 5) + 0.35 * AK.fbm2(i * 0.031 + 7.3, j * 0.052 - 2.1, 3);
   const fld = AKPOST.field(posts, COLS, ROWS, { mode: 'bspline' });
-  const AMP = 6;                                      // relief amplitude in design px, enough for slopes to resolve under the key
+  const AMP = 3.2;                                      // relief amplitude in design px, enough for slopes to resolve under the key
   const az = 315 * Math.PI / 180, el = 24 * Math.PI / 180;
   const Lk = [Math.cos(el) * Math.sin(az), -Math.cos(el) * Math.cos(az), Math.sin(el)];
   const deepC = [2, 10, 18], shelfC = [11, 44, 64], warm = [255, 199, 44];
   const img = ctx.createImageData(W * D, H * D), px = img.data;
+  const sed = (X, Y) => {
+    const patch = Math.max(0, AK.simplex2(X / 170 + 3.1, Y / 120 - 1.7));
+    let h = 2.4 * (0.25 + patch) * Math.sin(2 * Math.PI * (X * 0.28 + Y * 0.96 + 7 * AK.simplex2(X / 95, Y / 95)) / 21);   // ripple remnants, about 21 px crest to crest
+    const S = 38, ci = Math.floor(X / S), cj = Math.floor(Y / S);
+    for (let j = cj - 1; j <= cj + 1; j++) for (let i = ci - 1; i <= ci + 1; i++) {
+      const hs = Math.imul(i * 73856093 ^ j * 19349663, 2654435761) >>> 0; if ((hs & 7) > 2) continue;   // about 3 in 8 cells hold a burrow
+      const qx = (i + ((hs >>> 3) & 1023) / 1023) * S, qy = (j + ((hs >>> 13) & 1023) / 1023) * S, rr = 3.5 + 3.5 * (((hs >>> 23) & 255) / 255);
+      const q = ((X - qx) ** 2 + (Y - qy) ** 2) / (rr * rr); if (q < 6) h += -4.5 * Math.exp(-q * 1.6) + 1.1 * Math.exp(-((Math.sqrt(q) - 1.4) ** 2) * 3); }
+    return h; };
+  const grainAt = (x, y) => { const hs = Math.imul((x | 0) * 374761393 ^ (y | 0) * 668265263, 1274126177) >>> 0; return (hs & 1023) / 1023; };
   for (let y = 0; y < H * D; y++) {
     const yd = y / D;
     // the plain rises out of the dark toward the bottom edge: nothing above y 800, the ground owns the lower band
@@ -54,12 +64,10 @@ window.renderReady = (async () => {
       if (bandE > 0) {
         const xs = 540 + (xd - 540) * (0.55 + 0.45 * Math.min(1, v / 490));
         const gr = fld.grad(xs / CELL, ys / CELL);
-        // a second octave of fine sediment relief (pitch about 8 px), so the ground has crests and lee, not liquid blobs
-        const fs = 1 / 7.5, fh = 0.9, e = 0.6;
-        const fdx = (AK.simplex2((xs + e) * fs, ys * fs * 1.3) - AK.simplex2((xs - e) * fs, ys * fs * 1.3)) / (2 * e) * fh * 7.5 * 0.55;
-        const fdy = (AK.simplex2(xs * fs, (ys + e) * fs * 1.3) - AK.simplex2(xs * fs, (ys - e) * fs * 1.3)) / (2 * e) * fh * 7.5 * 0.55;
+        // craft cycle: sediment, not hammered water. Soft mounds (the lattice), faint ripple remnants in patches and sparse burrow pits, as on 06 at very low amplitude
+        const e = 0.75, fdx = (sed(xs + e, ys) - sed(xs - e, ys)) / (2 * e), fdy = (sed(xs, ys + e) - sed(xs, ys - e)) / (2 * e);
         const near = Math.min(1, v / 300);
-        const nx = -gr[0] * AMP - fdx * near, ny = -gr[1] * AMP * 1.6 - fdy * near, nl = Math.hypot(nx, ny, 1);
+        const nx = -gr[0] * AMP - fdx * (0.35 + 0.65 * near), ny = -gr[1] * AMP * 1.6 - fdy * 1.6 * (0.35 + 0.65 * near), nl = Math.hypot(nx, ny, 1);
         const lam = Math.max(0, (nx * Lk[0] + ny * Lk[1] + Lk[2]) / nl);
         const s = Math.min(1, Math.max(0, (lam - 0.30) / 0.70)) * 0.42 * bandE;   // the base stays low on the ramp, so the star's pool does the lighting
         { const vc = Math.hypot((xd - 540) / 540, (yd - 1350) / 500); const vf = 1 - 0.35 * Math.min(1, vc) * bandE; r *= vf; g *= vf; b *= vf; }
@@ -69,7 +77,7 @@ window.renderReady = (async () => {
         if (dist < POOL * 1.4) {
           const lp = [-dx, -dy, 90], ll = Math.hypot(lp[0], lp[1], lp[2]);
           const lamP = Math.max(0, (nx * lp[0] + ny * lp[1] + lp[2]) / (nl * ll));
-          const fall = Math.exp(-2.4 * (dist / POOL) ** 2) * (0.05 + 1.45 * lamP * lamP * 1.3) * Math.max(0.35, Math.sqrt(band));   // star-facing faces pick up the light, their lee stays dark
+          const fall = Math.exp(-2.4 * (dist / POOL) ** 2) * (0.05 + 1.45 * lamP * lamP * 1.3) * Math.max(0.35, Math.sqrt(band)) * (0.72 + 0.56 * grainAt(x, y));   // the pool lights sediment grain   // star-facing faces pick up the light, their lee stays dark
           const gain = 0.30;   // 8 percent of the gold, doubled against the plain's own near-black so the pool reads at feed scale
           r += warm[0] * gain * fall; g += warm[1] * gain * fall; b += warm[2] * gain * fall;
         }
@@ -95,11 +103,11 @@ window.renderReady = (async () => {
     const layer = u < 0.55 ? 0 : u < 0.87 ? 1 : 2, rad = [1, 2.5, 6][layer];
     if (!clearOf(x, y, rad + (layer === 2 ? 4 : 1))) continue;
     if (flakes.some(f => (f.x - x) ** 2 + (f.y - y) ** 2 < 34 * 34)) continue;
-    flakes.push({ x, y, layer, rad, a: 0.25 + 0.5 * rng() });
+    flakes.push({ x, y, layer, rad, a: 0.25 + 0.5 * rng(), st: 2.2 + 1.8 * rng() });   // st: the drift streak, snow falling through water, never a star
   }
   // the near layer gathers in the bottom band: 16 large bokeh discs in front of the plain, those near the star catching its light through tintAt
   for (let tries = 0, n = 0; tries < 4000 && n < 16; tries++) {
-    const x = 20 + rng() * (W - 40), y = 1080 + rng() * 250, rad = 10 + rng() * 8;
+    const x = 20 + rng() * (W - 40), y = 1080 + rng() * 250, rad = 16 + rng() * 14;
     if (!clearOf(x, y, rad + 6)) continue;
     if (flakes.some(f => f.layer === 2 && (f.x - x) ** 2 + (f.y - y) ** 2 < 70 * 70)) continue;
     flakes.push({ x, y, layer: 2, rad, a: 0.55 + 0.4 * rng() }); n++;
@@ -112,7 +120,9 @@ window.renderReady = (async () => {
     for (const f of flakes) {
       if (f.layer !== layer) continue;
       const [r, g, b] = tintAt(f.x, f.y);
-      if (layer < 2) { k.fillStyle = `rgba(${r},${g},${b},${(f.a * (layer ? 0.7 : 0.9)).toFixed(3)})`; k.beginPath(); k.arc(f.x, f.y, f.rad, 0, Math.PI * 2); k.fill(); }
+      if (layer < 2) { const L = f.rad * (f.st || 2.5) * (layer ? 1.6 : 2.4), sg = k.createLinearGradient(f.x, f.y - L, f.x, f.y + L * 0.4);
+        sg.addColorStop(0, `rgba(${r},${g},${b},0)`); sg.addColorStop(0.75, `rgba(${r},${g},${b},${(f.a * (layer ? 0.7 : 0.9)).toFixed(3)})`); sg.addColorStop(1, `rgba(${r},${g},${b},${(f.a * 0.5).toFixed(3)})`);
+        k.fillStyle = sg; k.beginPath(); k.ellipse(f.x, f.y - L * 0.3, f.rad * 0.8, L * 0.7, 0.06, 0, Math.PI * 2); k.fill(); }
       else {
         // optical bokeh disc: a faint body with a brighter rim, the near layer out of focus
         const gb = k.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.rad);

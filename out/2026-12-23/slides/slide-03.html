@@ -60,11 +60,22 @@ window.renderReady = (async () => {
   let dir = [E0[0] - PW[0], E0[1] - PW[1]]; const dl = Math.hypot(dir[0], dir[1]); dir = [dir[0] / dl, dir[1] / dl];
   const WR = 0.42, edgeN = (x, z) => 0.10 * at(fEdge, x, z);
   let S = [PW[0] + dir[0] * (WR + edgeN(PW[0], PW[1])), PW[1] + dir[1] * (WR + edgeN(PW[0], PW[1]))];
-  const capD = (x, z) => { const t = Math.max(0, (x - S[0]) * dir[0] + (z - S[1]) * dir[1]);
-    return Math.hypot(x - S[0] - dir[0] * t, z - S[1] - dir[1] * t); };
-  // the ridge's half-width wanders 0.65x to 1.35x along its axis (about 1.5 km), so it reads as rock out of the bank, not an even tube
-  const wAlong = (x, z) => 1 + 0.35 * at(fWarp, ((x - S[0]) * dir[0] + (z - S[1]) * dir[1]) * 0.65 + 4.2, 7.7);
-  const rockB = (x, z) => WR * wAlong(x, z) + edgeN(x, z) - capD(x, z);                 // > 0 is bedrock
+  // craft cycle: no rounded snout. The ridge narrows over LT km past S and sinks into the sand in a broken taper
+  const LT = 0.62;
+  const alongOf = (x, z) => (x - S[0]) * dir[0] + (z - S[1]) * dir[1];
+  const perpOf = (x, z) => Math.abs((x - S[0]) * dir[1] - (z - S[1]) * dir[0]);
+  const taper = (a) => a >= 0 ? 1 : Math.pow(Math.max(0, 1 + a / LT), 0.8);
+  const capD = (x, z) => perpOf(x, z) + (1 - taper(alongOf(x, z))) * WR;
+  // the half-width wanders 0.6x to 1.4x along the axis on a 0.5 to 0.8 km beat, so it reads as rock out of the bank, not an even tube
+  const wAlong = (x, z) => Math.max(0.6, Math.min(1.4, 1 + 0.55 * at(fWarp, alongOf(x, z) * 1.5 + 4.2, 7.7)));
+  const halfW = (x, z) => WR * wAlong(x, z) * taper(alongOf(x, z));
+  const rockB = (x, z) => { const tp = taper(alongOf(x, z));
+    return halfW(x, z) + (edgeN(x, z) + 0.045 * at(fJoint, x * 1.3, z * 1.3)) * Math.pow(tp, 0.35) - perpOf(x, z) - 0.03 * (1 - tp); };   // > 0 is bedrock
+  // S slides along the axis until P sits exactly on the bedrock edge (bisection; rockB falls as S moves away)
+  const solveS = (Pp) => { let lo = 0, hi = LT * 0.98;
+    for (let k = 0; k < 40; k++) { const m = (lo + hi) / 2; S = [Pp[0] + dir[0] * m, Pp[1] + dir[1] * m]; if (rockB(Pp[0], Pp[1]) > 0) lo = m; else hi = m; }
+    S = [Pp[0] + dir[0] * hi, Pp[1] + dir[1] * hi]; };
+  solveS(PW);
   // a soft hollow of mud on the near flank, lower left
   const MH = groundAt(310, 1125, 0), RM = 0.40;
   const mudH = (x, z) => RM + 0.12 * at(fEdge, x + 3.1, z - 2.7) - Math.hypot((x - MH[0]) * 1.35, z - MH[1]);
@@ -76,19 +87,23 @@ window.renderReady = (async () => {
   const wMud = (x, z) => sstep(-0.02, 0.02, Math.max(mudH(x, z), mudFar(x, z)));
   // fractured bedrock: jittered-cell blocks 0.30 km across, each with its own tilt, cut by joints along the cell borders
   const hsh = (i, j, k) => { let h = Math.imul(i * 374761393 + j * 668265263 + k * 1442695041, 1274126177); h ^= h >>> 13; h = Math.imul(h, 1103515245); return ((h ^ h >>> 16) >>> 0) / 4294967296; };
-  const blocks = (x, z) => { const cs = 0.30, gx = Math.floor(x / cs), gz = Math.floor(z / cs); let d1 = 9, d2 = 9, id = [0, 0];
+  let blockTone = 0.5;   // each block's own weathering, so the joints never read as a moulded tread
+  const blocks = (x0, z0) => { const ca = 0.53, sa = 0.85;   // the joint set turned off the ridge axis and domain-warped, so no transverse tread
+    const wx = x0 + 0.09 * at(fEdge, x0 * 2.1 + 1.7, z0 * 2.1), wz = z0 + 0.09 * at(fEdge, x0 * 2.1 - 3.3, z0 * 2.1 + 2.2);
+    const x = wx * ca - wz * sa, z = wx * sa + wz * ca;
+    const cs = 0.24, gx = Math.floor(x / cs), gz = Math.floor(z / cs); let d1 = 9, d2 = 9, id = [0, 0];
     for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) { const ci = gx + a, cj = gz + b;
-      const px = (ci + 0.15 + 0.7 * hsh(ci, cj, 1)) * cs, pz = (cj + 0.15 + 0.7 * hsh(ci, cj, 2)) * cs, d = Math.hypot(x - px, z - pz);
+      const px = (ci + 0.02 + 0.96 * hsh(ci, cj, 1)) * cs, pz = (cj + 0.02 + 0.96 * hsh(ci, cj, 2)) * cs, d = Math.hypot(x - px, z - pz);
       if (d < d1) { d2 = d1; d1 = d; id = [ci, cj, px, pz]; } else if (d < d2) d2 = d; }
     const tx = hsh(id[0], id[1], 3) - 0.5, tz = hsh(id[0], id[1], 4) - 0.5;
-    const top = 0.006 * hsh(id[0], id[1], 5) + 0.020 * (tx * (x - id[2]) + tz * (z - id[3]));
-    const joint = 1 - sstep(0.0, 0.045, d2 - d1);
-    return top - 0.006 * joint; };
+    const top = 0.004 * hsh(id[0], id[1], 5) + 0.011 * (tx * (x - id[2]) + tz * (z - id[3]));
+    const joint = 1 - sstep(0.0, 0.016, d2 - d1); blockTone = hsh(id[0], id[1], 6);
+    return top * sstep(0.0, 0.022, d2 - d1) - 0.005 * joint; };   // tops fall into the joints, so no block wall is a vertical cliff that stripes
 
   const height = (x, z, smooth) => {
-    const d = capD(x, z);
-    const along = (x - S[0]) * dir[0] + (z - S[1]) * dir[1];
-    const prof = Math.max(0, 1 - Math.pow(d / (WR * wAlong(x, z) * 1.55), 1.6));
+    const d = perpOf(x, z);
+    const along = alongOf(x, z), tp = taper(along);
+    const prof = Math.max(0, 1 - Math.pow(d / (WR * wAlong(x, z) * 1.55), 1.6)) * Math.pow(tp, 0.6);   // the ridge sinks into the sand along its taper
     let h = 0.010 * at(fBase, x, z) + 0.06 * (0.78 + 0.22 * at(fWarp, along * 0.7 + 1.3, 2.1)) * Math.pow(prof, 1.25);
     h -= 0.022 * Math.max(0, Math.min(1, (-0.4 - z) / 3));
     const mh = mudH(x, z); h -= 0.012 * Math.max(0, Math.min(1, (mh + 0.2) / 0.5));
@@ -98,27 +113,32 @@ window.renderReady = (async () => {
       const u = x * 0.8 + z * 0.6 + 0.6 * 0.25 * at(fWarp, x, z) * 3;
       h += ws * 0.0016 * Math.sin(2 * Math.PI * u / 0.25);
     }
-    if (wr > 0.001) h += wr * (blocks(x, z) + 0.0015 * at(fJoint, x, z));
+    const wh = sstep(-0.05, 0.05, rockB(x, z));   // the rock relief rises over 100 m at the contact, so the foot is a slope with talus, not a slab edge
+    if (wh > 0.001) h += wh * (blocks(x, z) + 0.0015 * at(fJoint, x, z) + 0.0012 * at(fJoint, x * 4.1 + 0.7, z * 4.1 - 1.3) + 0.0006 * at(fEdge, x * 9.3, z * 9.3));   // weathered faces, never moulded plastic
     return h;
   };
 
   // P re-solved on the bank's own height there (three passes settle it), the cap follows it
-  for (let it = 0; it < 4; it++) { PW = groundAt(540, 860, height(PW[0], PW[1]) * EX);
-    S = [PW[0] + dir[0] * (WR + edgeN(PW[0], PW[1])), PW[1] + dir[1] * (WR + edgeN(PW[0], PW[1]))]; }
+  for (let it = 0; it < 4; it++) { PW = groundAt(540, 860, height(PW[0], PW[1]) * EX); solveS(PW); }
 
   // build the heightfield, 16 x 16 km, 512 x 512 segments, vertex colour per material
-  const N = 640, geo = new THREE.PlaneGeometry(16, 16, N, N); geo.rotateX(-Math.PI / 2);
+  // craft cycle: the grid is laid in screen space (each vertex about 1.3 px apart), so the near flank is the sharpest plane and the rock foot has no stair steps
+  const NX = 1100, NZ = 1240, N = NX, geo = new THREE.PlaneGeometry(1, 1, NX, NZ); geo.rotateX(-Math.PI / 2);
   const pos = geo.attributes.position, col = new Float32Array(pos.count * 3);
+  for (let i = 0; i < pos.count; i++) { const ix = i % (NX + 1), iz = (i / (NX + 1)) | 0;
+    const g0 = groundAt(-260 + 1600 * ix / NX, 260 + 1240 * iz / NZ, 0); pos.setX(i, g0[0]); pos.setZ(i, g0[1]); }
   // the bedrock albedo is lifted a step so it survives the fog and the cool grade as slate, never navy
-  const C = [new THREE.Color('#CDB98E'), new THREE.Color('#7F7A66'), new THREE.Color('#9A968E')], LITE = new THREE.Color('#8C8C90');   // a neutral lit arris, so the rock reads grey beside the olive sand
+  const C = [new THREE.Color('#CDB98E'), new THREE.Color('#7F7A66'), new THREE.Color('#D2C5B2')], LITE = new THREE.Color('#D9D1C4'), DARKR = new THREE.Color('#6E6A64');   // a neutral lit arris, so the rock reads grey beside the olive sand
   const HH = new Float32Array(pos.count), MAT = new Uint8Array(pos.count);
   for (let i = 0; i < pos.count; i++) { const x = pos.getX(i), z = pos.getZ(i); HH[i] = height(x, z); MAT[i] = matAt(x, z); pos.setY(i, HH[i] * EX); }
   for (let i = 0; i < pos.count; i++) {
     const x = pos.getX(i), z = pos.getZ(i), wr = wRock(x, z), wm = wMud(x, z) * (1 - wr);
     const c = C[0].clone().lerp(C[1], wm / Math.max(1e-6, 1 - wr)).lerp(C[2], wr);
-    if (wr > 0.02) { const ix = i % (N + 1), iz = (i / (N + 1)) | 0;
-      const nb = (HH[Math.max(0, i - 1)] + HH[Math.min(pos.count - 1, i + 1)] + HH[Math.max(0, i - N - 1)] + HH[Math.min(pos.count - 1, i + N + 1)]) / 4;
-      c.lerp(LITE, wr * Math.max(0.15, Math.min(1, (HH[i] - nb) * 2200))); void ix; void iz; }
+    if (wr > 0.02) { blocks(x, z); const bt = blockTone;
+      if (bt < 0.5) c.lerp(DARKR, wr * (0.5 - bt) * 0.9); else c.lerp(LITE, wr * (bt - 0.5) * 0.5);
+      const ix = i % (N + 1), iz = (i / (N + 1)) | 0;
+      const nb = (HH[Math.max(0, i - 1)] + HH[Math.min(pos.count - 1, i + 1)] + HH[Math.max(0, i - NX - 1)] + HH[Math.min(pos.count - 1, i + NX + 1)]) / 4;
+      c.lerp(LITE, wr * Math.max(0.15, Math.min(1, (HH[i] - nb) * 9000))); void ix; void iz; }
     col[i * 3] = c.r; col[i * 3 + 1] = c.g; col[i * 3 + 2] = c.b;
   }
   geo.setAttribute('color', new THREE.BufferAttribute(col, 3)); geo.computeVertexNormals();
@@ -137,8 +157,8 @@ window.renderReady = (async () => {
       L.position.set(30 * Math.sin(az) * Math.cos(el), 30 * Math.sin(el), 2 - 30 * Math.cos(az) * Math.cos(el));
       L.target.position.set(0, 0, 2); R.scene.add(L.target);
       L.castShadow = true; L.shadow.mapSize.set(4096, 4096);
-      Object.assign(L.shadow.camera, { left: -12, right: 12, top: 12, bottom: -12, near: 1, far: 80 });
-      L.shadow.bias = -0.0004; L.shadow.normalBias = 0.02; R.scene.add(L);
+      Object.assign(L.shadow.camera, { left: -7, right: 7, top: 7, bottom: -7, near: 1, far: 80 });   // tight, so the ridge casts a crisp SE shadow on the sand
+      L.shadow.bias = -0.0004; L.shadow.normalBias = 0.035; R.scene.add(L);   // the larger normal bias stops acne combing on the steep block faces
       R.scene.add(new THREE.HemisphereLight(0x0B2C40, 0x020A12, 0.25));
       const rake = new THREE.DirectionalLight(0x9FC7D6, 0.18); rake.position.set(-20, 6, 18); R.scene.add(rake);   // a cool bounce off the near water column, so the rock's lee faces keep their joints
       const shot = await AKT.snapshot(R);
@@ -151,8 +171,8 @@ window.renderReady = (async () => {
     cx.fillStyle = '#06192A'; cx.fillRect(0, 0, W, H);
     const Ld = new THREE.Vector3(-0.646, 0.407, -0.646).normalize(), fogC = new THREE.Color('#06192A');
     const nrm = geo.attributes.normal, st = 4;
-    for (let iz = 0; iz < N; iz += st) for (let ix = 0; ix < N; ix += st) {
-      const q = [iz * (N + 1) + ix, iz * (N + 1) + ix + st, (iz + st) * (N + 1) + ix + st, (iz + st) * (N + 1) + ix].map(k => Math.min(k, pos.count - 1));
+    for (let iz = 0; iz < NZ; iz += st) for (let ix = 0; ix < NX; ix += st) {
+      const q = [iz * (NX + 1) + ix, iz * (NX + 1) + ix + st, (iz + st) * (NX + 1) + ix + st, (iz + st) * (NX + 1) + ix].map(k => Math.min(k, pos.count - 1));
       const pts = q.map(k => proj(pos.getX(k), pos.getY(k), pos.getZ(k)));
       const k0 = q[0], n = new THREE.Vector3(nrm.getX(k0), nrm.getY(k0), nrm.getZ(k0));
       const lam = Math.max(0, n.dot(Ld)) * 0.9 + 0.12, c = new THREE.Color(col[k0 * 3], col[k0 * 3 + 1], col[k0 * 3 + 2]).multiplyScalar(lam);
@@ -186,7 +206,8 @@ window.renderReady = (async () => {
   cx.fillStyle = bg2; cx.fillRect(0, 1150, W, 200);
 
   // scale bar: 500 m at the cell, measured through the camera at P
-  const pa = onEdge(PW[0] - 0.25, PW[1]), pb = onEdge(PW[0] + 0.25, PW[1]);
+  const hFlat = height(PW[0], PW[1], true) * EX + 0.006, onFlat = (x, z) => proj(x, hFlat, z);   // measured on the level plane through P, so the ridge beside P can't bend the bar
+  const pa = onFlat(PW[0] - 0.25, PW[1]), pb = onFlat(PW[0] + 0.25, PW[1]);
   const SB = Math.hypot(pb[0] - pa[0], pb[1] - pa[1]);
   cx.save(); cx.globalAlpha = 0.7; cx.fillStyle = '#5AC8F0'; cx.fillRect(1000 - SB, 1246, SB, 6); cx.restore();
   const sbl = document.getElementById('sbl'); sbl.style.top = '1218px'; sbl.style.left = (1000 - sbl.offsetWidth) + 'px';
@@ -252,7 +273,7 @@ window.renderReady = (async () => {
   window.__akAssert = [
     { what: 'P projects to its planned spot y 860', expect: 860, actual: Pxy[1], tol: 6, unit: 'px' },
     { what: 'the gold cell, 30 m at about 9 km, about 7 px', expect: 7.5, actual: gw, tol: 2.5, unit: 'px' },
-    { what: 'scale bar, 500 m at the cell', expect: (500 / 30) * Math.hypot(onEdge(PW[0] + 0.015, PW[1])[0] - onEdge(PW[0] - 0.015, PW[1])[0], onEdge(PW[0] + 0.015, PW[1])[1] - onEdge(PW[0] - 0.015, PW[1])[1]), actual: SB, tol: 4, unit: 'px' }];
+    { what: 'scale bar, 500 m at the cell', expect: (500 / 30) * Math.hypot(onFlat(PW[0] + 0.015, PW[1])[0] - onFlat(PW[0] - 0.015, PW[1])[0], onFlat(PW[0] + 0.015, PW[1])[1] - onFlat(PW[0] - 0.015, PW[1])[1]), actual: SB, tol: 4, unit: 'px' }];
   window.__dbg = { shotOK, P: Pxy, gw, SB, F4, to1, to2 };
   return true;
 })();

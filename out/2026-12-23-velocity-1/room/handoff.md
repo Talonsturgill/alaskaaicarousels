@@ -1,3 +1,23 @@
+# handoff: 2026-12-23-velocity-1, FIX round 3 (last, picture only) done; released at cap
+
+## Done and locked
+- FACT: pin.jpg recomposed with no kicker ("HAND MADE ONLY" gone), same title, number 31, label "December 31st, the last day to enter".
+- Picture only, no voice change, Gemini still 10 of 18 (run 42 of 60), revoices left 1.
+- custom/*.tsx (round 2 kept in build/custom_r2_backup): ILLUSTRATION chip now x 400 to 900, y 242 to 326, 66 px (s5a: x 130 to 630); every shot keeps its picture below y 330 (desk down 110 px, calendar and AI print in from the right edge, notices and the s2b print below the chip, s2a print drops from y 530, clock CY 640 R 270, LED panel y 980 to 1110 with 11:59 P.M. at 64 px ending x 892, s1b/s3a italic footer dropped).
+- Hands: Hand and Brush sleeves run to the frame edge (1700 units); card shots hold the brush from the right (rot 100), desk rotations never swing through straight up.
+- s5a: 64 entries heaped over the whole table in front of the official (no empty bottom third), heap opens below the chip, final zoom 1.5, map prop moved to x 690, y 450, w 260 (kit_gen.py), still unlabelled.
+- scripts/deck_reel.py credit_strip (MACHINE CHANGE, commit it): the music credit was 28 px mono at y 1590 to 1700 on every film (fails T4/T5). It now draws condensed Archivo 70 px (48 px caps), wrapped to 700 px (text x 250 to 830), rows ending at y 1110 above the caption rect, no orphan word.
+- preflight 100; video/r3/film.mp4 (sha d7e4353f...), film_square.mp4 (e7287b9a...), sheets beside them, sound and motion pass on both, voice 23.0 dB over music, transcript 0.989. `cut` (no --score, --square): no hard fails, released_at_cap with r3 as the released file. Full-size stills: stills_cut_r3/index.json.
+
+## Next step (status prints)
+"passed"; review spend at its cap, so no judge pass on r3.
+
+## Open notes
+- The credit band covers the payoff desk's middle for the last 3 s (calendar and the 31 stay clear at the top).
+- Captions are the kit's own (64 px, box past x 900 on long cards); not touched.
+- Never say or show a hand-made rule; the source says only "AI art is prohibited" (V03) and accepts digital files (V13).
+
+---
 # handoff: 2026-12-23-velocity-1, FIX round 2 part B (build) done, STOP for the video-judge
 
 ## Done and locked

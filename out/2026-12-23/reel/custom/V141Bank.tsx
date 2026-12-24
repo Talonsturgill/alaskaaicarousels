@@ -5,6 +5,7 @@ import type {RScene} from '../World';
 import {BANK_MACRO, BANK_WIDE, CONTACT} from './V141Bank_img';
 import {ABYSS, GOLD, ICE, SNOW, plane, planeCss, ramp, wf} from './V141Util';
 import {Ink, Tag} from './V141Common';
+import V141GulfRelief from './V141GulfRelief';
 
 // No.141, scene "bank" (s3-b, s4-a, s5-b, s5-c, s6-b, s6-c). Procedural bank drawn to scale: BANK_WIDE
 // is 600 m on 1600 px, BANK_MACRO 90 m on 1400 px, both centred on the gold 30 m cell, sand meeting a
@@ -49,7 +50,7 @@ const view = (id: string, t: number): V => {
   return {ox: C, oy: C, sx: 540, sy: lerp(640, 620, k), s: lerp(1.16, 0.62, k), tilt: lerp(22, 40, k), persp: P};
 };
 
-const V141Bank: React.FC<Props> = ({film, shot, frame}) => {
+const V141Bank: React.FC<Props> = ({film, shot, frame, cam, scene}) => {
   const id = shot.shot_id;
   const t = clamp01((frame - shot.from) / Math.max(1, shot.dur));
   const o = view(id, t);
@@ -80,6 +81,9 @@ const V141Bank: React.FC<Props> = ({film, shot, frame}) => {
   const cx = (tl.x + tr.x + br.x + bl.x) / 4, cy = (tl.y + tr.y + br.y + bl.y) / 4;
   const cellR = Math.hypot(tr.x - bl.x, tr.y - bl.y) / 2 + 26;
   const sag = Math.sin((o.tilt * Math.PI) / 180);
+  // the loop: the last half second settles back into frame 0 (the Gulf, the gold point and ring)
+  const end = shot.from + shot.dur;
+  const loop = id === 's6-c' ? EASE.inOut(clamp01((frame - (end - 16)) / 15)) : 0;
 
   return (
     <div style={{position: 'absolute', left: 0, top: 0, width: W, height: H, overflow: 'hidden', background: ABYSS}}>
@@ -127,6 +131,11 @@ const V141Bank: React.FC<Props> = ({film, shot, frame}) => {
         )}
         <Tag text="ILLUSTRATION, TO SCALE" />
       </svg>
+      {loop > 0 && (
+        <div style={{position: 'absolute', left: 0, top: 0, width: W, height: H, opacity: loop}}>
+          <V141GulfRelief film={film} shot={{...shot, shot_id: 's1-a', from: 0, dur: 64} as NShot} frame={0} cam={cam} scene={scene} />
+        </div>
+      )}
     </div>
   );
 };

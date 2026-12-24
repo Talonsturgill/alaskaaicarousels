@@ -1,0 +1,160 @@
+{
+  "hard_fails": [
+    {
+      "rule": "em dash or en dash anywhere (slides, post copy, comment block)",
+      "status": "pass",
+      "evidence": "Read post_copy, first_comment, instagram_caption and all 75 slide strings in out/2026-12-23/copy.json myself: none. Hyphen-style joins are rewritten as words ('5 to 2' style). All nine renders checked by eye: none. The only en dash in the run is inside claims.json C72's verbatim (a Petersburg claim this deck does not use), and that is not reader copy."
+    },
+    {
+      "rule": "emoji anywhere",
+      "status": "pass",
+      "evidence": "None in copy.json, caption.txt or any render. The slide 09 four-point star is the brand Polaris drawn as art, not a glyph."
+    },
+    {
+      "rule": "factual claim without a claim-id resolving to a verified source",
+      "status": "pass",
+      "evidence": "Every slide carries claim_ids from C01 to C10. All ten are fetched:true and primary (NOAA AFSC feature dated 2026-12-22, and the Crossref record for 10.1002/lom3.70037), with verbatims matching the deck: 12 percent, 94, 78, twenty virtual computers, 18/38/70/120/200 kHz, 38 and 120 kHz, under 30 m, 95% agreement. Caption figures map to C02, C03, C04, C08, C09 and C10. Slide 08's 'will change what anyone...can see' is the deck's own position, not a fact claim."
+    },
+    {
+      "rule": "typo or misspelling in any rendered slide (critics transcribe and diff)",
+      "status": "pass",
+      "evidence": "I transcribed slides 01 to 09 at full size myself: 'About 12 / percent / error.', 'NOAA FISHERIES, DECEMBER 22ND', 'seafloor's', 'Limnology and Oceanography Methods', 'Agarwal, Rooper and Williams', 'PRINCE WILLIAM SOUND', 'KENAI PENINSULA', 'ALASKA.AI'. No misspellings, and every string matches copy.json. pixel-r2 transcription_diffs are empty, and copy_sync PASS shows 75 of 75 strings present in the render."
+    },
+    {
+      "rule": "clipped, overlapping, or cut-off text in any render",
+      "status": "pass",
+      "evidence": "No glyph is clipped on any frame. The KODIAK ISLAND labels on 01 and 08 sit across the coastline with a land-colour knockout and read cleanly. The UNDER 30 M call on 06 has a text-shadow knockout and is clear. The slide 07 citation wraps to 3 lines inside the card. The ridge running off the right edge on 03 is art, not text."
+    },
+    {
+      "rule": "primary text contrast below 4.5:1 at worst point (critic-verified)",
+      "status": "pass",
+      "evidence": "All headlines and body text are snow #F4F8FF on abyss or fogged water, about 14 to 19:1 per the dossier, and visually confirmed. Slide 07 labels are #8FA3B3 on #0B2C40, about 5.4:1. The slide 09 'Answer in the comments.' line is grey on near-black and reads clearly. No body text sits over relief (pixel-r2 checklists pass on 03 and 04)."
+    },
+    {
+      "rule": "slide count outside 6-12",
+      "status": "pass",
+      "evidence": "9 slides (assemble_report slides: 9)."
+    },
+    {
+      "rule": "machine_qa verdict FAIL, or pdf_mode != vector",
+      "status": "pass",
+      "evidence": "machine_qa.json verdict WARN with 0 fails and 40 warns. assemble_report.json pdf_mode 'vector'. The 40.84 MB size is a legibility-criterion issue, not this hard fail."
+    },
+    {
+      "rule": "topic repeats a ledger entry within 30 days without a material new development framed as an update",
+      "status": "pass",
+      "evidence": "ledger/topics.json entries from No.130 to No.140 (December 2nd to 17th) have no seabed, substrate, acoustic-survey or NOAA mapping topic. The nearest is No.136 (PSMFC EM video review, December 8th), which is a different story. story_guard verdict is clear on all platforms, and freshness shows the primary event is 1 day old."
+    },
+    {
+      "rule": "hero visual structure identical to any of the last 4 decks (artwork ledger)",
+      "status": "pass",
+      "evidence": "The last 4 heroes in ledger/artwork.json are No.137 solstice rake letterpress/redaction slab, No.138 THE LIFTED PARCEL, No.139 THE SUSPENDED LEAF and No.140 THE CORRECTED CHART. This deck's SCALE DESCENT (nested luminous neatlines in dark water, no paper) is distinct. Note that No.140 also used plan-oblique DEM relief, but as a printed buff chart, so the structure differs."
+    },
+    {
+      "rule": "banned phrase from brand.yaml in copy or slides",
+      "status": "pass",
+      "evidence": "caption_report: 74 brand phrases loaded, 80 copy fields checked, 0 fails. word_ban PASS. My own scan found no 'gap', 'matters', 'pattern' or 'cannot'. Dates are ordinal with the year dropped on slides and in the caption. The year appears only in the first-comment source block, which is allowed. Quote marks: copy.json uses straight U+0027 throughout ('NOAA's', 'seafloor's', 'study's'), and copy_sync reports 'no curl'. The apostrophes rendered in Archivo body look straight. No finding."
+    },
+    {
+      "rule": "hashtag count != 3, or link in post body",
+      "status": "pass",
+      "evidence": "Exactly 3 hashtags: #GulfOfAlaska #SeafloorMapping #FisheriesScience. No URL in post_copy. All URLs are in first_comment."
+    },
+    {
+      "rule": "any placeholder, lorem, TODO, or unfinished element in any artifact",
+      "status": "pass",
+      "evidence": "None in copy.json, the storyboard or the renders. media_credits is an empty string, which is correct because there are no third-party media."
+    }
+  ],
+  "criteria": [
+    {
+      "name": "Thumb-stop cover",
+      "score": 7.5,
+      "weight": 0.14,
+      "notes": "'About 12 percent error.' is huge Fraunces and fully legible at the 432 px thumb. There is a single gold focal ring at P, and the Kodiak and Kenai geography is real, so it is visibly Alaskan without cliche. It is held back from 8+ by two things. First, the headline number is the least tense figure in the story: the caption's 94-against-78 split is the real contradiction, and '12 percent error' alone doesn't say good or bad. Second, the right half of the lower 40 percent is near-empty dark relief (qa flags it top-loaded: the bottom third has 64 percent of the slide's average craft density)."
+    },
+    {
+      "name": "Story arc & swipe momentum",
+      "score": 7.5,
+      "weight": 0.14,
+      "notes": "The scale descent is a real spine: Gulf, then shelf, then bank, then grid, then echogram, then a single cell, then the legend, then the climb back out. Slide 02 pays off the cover immediately, and each frame prints the next frame's footprint. The weaknesses: 04 (repeatability) and 05 (frequencies) can be swapped without loss. 08 is almost the same composition as 01, which reads as a repeat on the contact sheet rather than a payoff. Tonal arc WARN: 03 and 04 tie the declared 06 peak, which I confirm from the contact sheet, so no single frame reads as the lit climax. The flow critic was skipped, so nothing caught these."
+    },
+    {
+      "name": "Artwork craft & genuine detail",
+      "score": 7.0,
+      "weight": 0.16,
+      "notes": "06 is genuinely strong: three.js PBR sand ripples against fractured bedrock, a raking key, a blurred foreground ridge and a true-depth gold cell. This is the masterful depth frame, and the hero climbs the rendered ladder. 02's Tanaka contours and 05's echogram are clean and deliberate. Against that: 03 fails the zoom test badly. The bedrock ridge is a navy, even-width tube with a rounded snout and regular transverse joints that reads as a tyre tread on sand (tile r3c2). There is no cast shadow or talus at the contact, there is stair-step aliasing along its base, and the near flank is blurrier than the mid-ground, which inverts the depth cue. On 04, the off-tray seabed is lava-lamp blobs, sand halos smear across cell lines and the bedrock is lavender noise mottle. On 09, the 'abyssal plain' reads as hammered water under a starfield, which is inconsistent physics for a seabed close. On 01 and 08 there are plan-oblique sawteeth at the wall foot. Two of nine frames carry clear flaws, and two more carry dead or default-looking zones."
+    },
+    {
+      "name": "Story-art fusion",
+      "score": 8.5,
+      "weight": 0.14,
+      "notes": "Story numbers are encoded literally in the art. The boundary dash duty on 03 is 94 percent against 78 percent ink. 04 draws 100 cells with exactly 5 split, at the published rate. 05 places the strips on a log10 kHz axis, with exactly 38 and 120 lit. The gold square is the true 30 m cell at every scale, and the footprint neatline carries 88 to 12 dash duty for the 12 percent error. A stranger would guess 'sonar seabed map' from the art alone. It falls short of 10 only because the 03 ridge reads as a tyre and the 09 close carries no figure."
+    },
+    {
+      "name": "Alaska authenticity & local relevance",
+      "score": 8.0,
+      "weight": 0.12,
+      "notes": "Real DEM geography with gazetteer labels (Kodiak Island, Kenai Peninsula, Gulf of Alaska, Prince William Sound) and geo_check passes. Named NOAA AFSC and the named authors. The angle (fishers, permit staff, habitat managers) addresses Alaskan users. The deck has no Alaskan voice or use case beyond that generic trio: no named fishery, no named management area or EFH decision."
+    },
+    {
+      "name": "Insight density & factual weight",
+      "score": 8.0,
+      "weight": 0.1,
+      "notes": "Each content slide adds a new verified specific: 12 percent and NOAA on December 22nd (02), 94 against 78 (03), 95 percent (04), five against two frequencies with the kHz values (05), under 30 m (06), and twenty VMs plus the citation (07). Body counts sit at 27 to 41 words. 06 is a declared thin rest beat, and 08 is opinion that restates 78 and 30 m with no new fact."
+    },
+    {
+      "name": "Variety vs ledger",
+      "score": 7.5,
+      "weight": 0.08,
+      "notes": "Hero, atmosphere (ping pool), hook archetype and continuity devices are all new and justified in the dossier. But the deck sits in the dark navy house register again, close to No.139's night vellum. Fraunces display returns two decks after No.139 (the pairing changed to Archivo and JBM 500, so it is technically compliant). Plan-oblique DEM relief repeats No.140's technique."
+    },
+    {
+      "name": "Legibility & platform fitness",
+      "score": 7.0,
+      "weight": 0.07,
+      "notes": "Headlines and body are well above the floors and read at 432 px, and NN / 09 counters appear on every frame. But many working labels sit at 18 to 22 px (kHz channel labels at 22 px, UNDER 30 M, map labels and scale bars at 18 px). The PDF is 40.84 MB, well outside the 2 to 25 MB band, because the partial-alpha canvases embed as lossless Flate. The title is present and the PDF is vector."
+    },
+    {
+      "name": "Copy: voice & hook",
+      "score": 8.5,
+      "weight": 0.05,
+      "notes": "The hook is 118 characters, leads with the 94-against-78 contradiction, and has a number by word six. Total length is 881 characters. The voice takes an analytical position ('that number hides the weak side', 'That sharpness is why the rock figure belongs on the map'). The deck-summary line is present, and the closing question ('what does one wrong bedrock call cost you?') is real and debatable. The summary line is a little mechanical ('Along the way sit...')."
+    },
+    {
+      "name": "Deliverable completeness",
+      "score": 8.0,
+      "weight": 0.1,
+      "notes": "Present: post copy, exactly 3 hashtags, a first-comment source block with primary URLs and dated citations, document title, aftercare checklist, editor notes, 9 thumbs and the contact sheet. The convenience element that is rough is the PDF: 40.84 MB is heavy for a document post. The Gmail draft and URL resolution are not built yet at this phase, so this score is on the artifacts only."
+    }
+  ],
+  "calculation": "(7.5x0.14)+(7.5x0.14)+(7.0x0.16)+(8.5x0.14)+(8.0x0.12)+(8.0x0.10)+(7.5x0.08)+(7.0x0.07)+(8.5x0.05)+(8.0x0.10) = 1.05+1.05+1.12+1.19+0.96+0.80+0.60+0.49+0.425+0.80 = 8.485",
+  "weighted_total": 8.485,
+  "threshold": 8.3,
+  "ship": true,
+  "weakest_criterion": "Artwork craft & genuine detail",
+  "one_sentence_fix": "Rebuild slide 03's bedrock ridge as grey (#6C6C71, out of the cool grade) with a wandering, tapering silhouette that sinks into the sand, casts a shadow SE onto it and has an antialiased smoothstep material edge, and remove the near-flank blur so the closest plane is the sharpest.",
+  "artwork_weakest_frames": [
+    {
+      "slide": 3,
+      "problem": "The bedrock ridge renders as a navy, even-width tube with a rounded snout and regularly spaced transverse joints, so it reads as a tyre tread lying on sand. It has no cast shadow, scour or talus where it meets the sand, the triangular aliasing spikes along its base remain, and the near-flank ripples are softer than the mid-ground, which inverts the depth cue.",
+      "fix": "Set the bedrock material to #6C6C71 and exclude it from AKPOST.grade's cool lift. Vary the half-width along the axis 0.6x to 1.4x with AKPOST.field, and end the ridge in a broken taper under the sand instead of a rounded snout. Jitter joint spacing 0.6x to 1.4x. Enable castShadow on the ridge and receiveShadow on the sand with a tight shadow camera. Build the material weight with smoothstep in world km and render with antialias at pixel ratio 2. Remove the bottom-band Gaussian and keep only a luminance fade."
+    },
+    {
+      "slide": 4,
+      "problem": "Outside the tray, the seabed is defocused navy and olive lava-lamp blobs, and the band below the grid tag is about 220 px of blob tone with no modelled event. Inside the grid, sand texture haloes across cell lines, the bedrock is lavender noise mottle with thin bright crazing instead of cut joints, and the mud burrows look stamped like bubble wrap.",
+      "fix": "Clip each cell's material layer to its exact cell rect, or its triangle for split cells, after shading. Raise the off-tray material field frequency about 2.5x and drop its defocus to 4 px below y 1100. Pull bedrock to #4A4C57, cut the mottle 60 percent and draw joints as 5 px grooves with a 2 px lit lip, placing the qa marks on a separate unblurred layer so the mottle isn't needed to keep them."
+    },
+    {
+      "slide": 9,
+      "problem": "The close's 'abyssal plain' reads as hammered water or a sea surface at night under a starfield, so the deck's final frame leaves the seabed physics the deck built and looks like a generic night-sea plate.",
+      "fix": "Replace the hammered heightfield with low sediment relief (soft mounds, burrow pits and faint ripple remnants, as on 06 at very low amplitude), foreshortened to a low horizon. Make the particles read as marine snow drifting through water, with slight vertical motion streaks, larger near-field bokeh and none in a sky band. The Polaris pool should then light visible sediment grain."
+    },
+    {
+      "slide": 1,
+      "problem": "Plan-oblique sawteeth along the foot of the shelf-break wall, and a dead lower-right quadrant: qa top-loaded warn, the bottom third has 64 percent of the slide's average craft density. 08 reuses the same composition, so the flaw shows twice.",
+      "fix": "Supersample the plan-oblique lift 2x with a column-wise min-filter on the wall foot to kill the sawteeth. Carry the lit trench-wall relief further into the lower-right quadrant at half focus so the bottom band holds modelled tone beside the headline."
+    }
+  ],
+  "editor_notes_for_email": "Scored 8.485 against an 8.3 threshold (revision rounds 2), so it clears, but Artwork craft is 7.0, under the 8.5 line that triggers the one craft cycle owed by ship_gate. Repair 03, 04, 09 and 01 and re-score before treating this as final. Before posting, know: (1) Slide 03's bedrock ridge still reads as a tyre tread on sand. It is the most visible flaw in the deck. (2) The flow critic was skipped because the review budget was at cap, and pixel review stopped at round 2. 08 repeats the 01 map composition, and the tonal peak ties across 03, 04 and 06. (3) The PDF is 40.84 MB, well over the usual 2 to 25 MB band but under LinkedIn's document limit. Vector text is intact on all 9 pages. (4) The cover leads with the overall 12 percent while the caption leads with the sharper 94-against-78 split. That is intentional, but the split is the stronger hook if the cover is ever revisited. (5) All figures trace to the NOAA AFSC feature of December 22nd and the Agarwal, Rooper and Williams paper (published online February 19th). Slide 08 is the deck's own position, not NOAA's. Key files: /home/user/alaskaaicarousels/out/2026-12-23/render/slide-03.png, /home/user/alaskaaicarousels/out/2026-12-23/review/pixel-r2-03-04.json, /home/user/alaskaaicarousels/out/2026-12-23/final/assemble_report.json."
+}

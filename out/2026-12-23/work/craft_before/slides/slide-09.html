@@ -1,0 +1,169 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#020A12}
+#plain{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:0}
+#ask{position:absolute;z-index:3;left:80px;top:420px;width:880px;height:320px;overflow:hidden;color:#F4F8FF;font-family:"Fraunces",serif;font-weight:420;font-variation-settings:"opsz" 144,"SOFT" 60,"WONK" 0;font-size:72px;line-height:1.06;letter-spacing:-0.02em}
+#reply{position:absolute;z-index:3;left:80px;top:770px;font-family:"Archivo",sans-serif;font-weight:460;font-stretch:92%;font-size:34px;line-height:1.2;color:#8FA3B3;white-space:nowrap}
+#mark{position:absolute;z-index:3;left:80px;width:920px;top:1128px;text-align:center;font-family:"Fraunces",serif;font-weight:420;font-variation-settings:"opsz" 144,"SOFT" 60,"WONK" 0;font-size:40px;letter-spacing:.14em;text-transform:uppercase;color:#F4F8FF;line-height:1}
+.fix{position:absolute;z-index:3;font-family:"JetBrains Mono",monospace;font-weight:500;white-space:nowrap}
+</style></head>
+<body data-ink='[{"hex":"#FFC72C","means":"the 30 m cell, closed into the four-point Polaris, and its light","state":"present"}]'>
+<canvas id="plain" width="2160" height="2700"></canvas>
+<div id="ask">Where would a seabed<br>map finer than 30 meters<br>change a decision you make?</div>
+<div id="reply">Answer in the comments.</div>
+<div id="mark">ALASKA.AI</div>
+<div class="fix" id="site" style="left:80px;top:1279px;font-size:18px;color:#46545F" data-decorative>alaskaaihq.com</div>
+<div class="fix" id="pt" style="left:0;width:1080px;text-align:center;top:1281px;font-size:16px;color:#46545F" data-decorative>57.551&#176;N 151.950&#176;W</div>
+<div class="fix" id="ctr" style="right:80px;top:77px;font-size:20px;color:#8FA3B3;letter-spacing:.04em">09 / 09</div>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/akpost.js"></script>
+<script src="@@ASSETS@@/js/aktype.js"></script>
+<script type="module">
+window.renderReady = (async () => {
+  if (document.readyState !== 'complete') await new Promise(go => window.addEventListener('load', go, { once: true }));
+  await document.fonts.ready;
+  AK.fitText(document.getElementById('ask'), { min: 64, max: 80, maxLines: 4, respectHeight: true, authored: true });
+
+  const SEED = 20261223, W = 1080, H = 1350, D = 2;
+  const STAR = [540, 1010], POOL = 260;
+  const cv = document.getElementById('plain'), ctx = cv.getContext('2d');
+
+  // the abyssal plain: a coarse fbm lattice through AKPOST.field's C2 B-spline, so the shade carries no cell grid
+  AK.reseed(SEED);
+  const COLS = 136, ROWS = 196, CELL = W / (COLS - 1);
+  const posts = new Float32Array(COLS * ROWS);
+  for (let j = 0; j < ROWS; j++) for (let i = 0; i < COLS; i++)
+    posts[j * COLS + i] = AK.fbm2(i * 0.11, j * 0.11 * 1.6, 5) + 0.35 * AK.fbm2(i * 0.031 + 7.3, j * 0.052 - 2.1, 3);
+  const fld = AKPOST.field(posts, COLS, ROWS, { mode: 'bspline' });
+  const AMP = 6;                                      // relief amplitude in design px, enough for slopes to resolve under the key
+  const az = 315 * Math.PI / 180, el = 24 * Math.PI / 180;
+  const Lk = [Math.cos(el) * Math.sin(az), -Math.cos(el) * Math.cos(az), Math.sin(el)];
+  const deepC = [2, 10, 18], shelfC = [11, 44, 64], warm = [255, 199, 44];
+  const img = ctx.createImageData(W * D, H * D), px = img.data;
+  for (let y = 0; y < H * D; y++) {
+    const yd = y / D;
+    // the plain rises out of the dark toward the bottom edge: nothing above y 800, the ground owns the lower band
+    const band = Math.min(1, Math.max(0, (yd - 860) / 300)), bandE = band * band * (3 - 2 * band);
+    // a ground plane receding: rows squashed and narrowed toward the far edge at y 860, so the blobs shrink into the distance
+    const v = Math.max(0, yd - 860), persp = 0.45 + 0.55 * Math.min(1, v / 490), ys = 900 + v * persp;
+    for (let x = 0; x < W * D; x++) {
+      const o = (y * W * D + x) * 4, xd = x / D;
+      let r = deepC[0], g = deepC[1], b = deepC[2];
+      if (bandE > 0) {
+        const xs = 540 + (xd - 540) * (0.55 + 0.45 * Math.min(1, v / 490));
+        const gr = fld.grad(xs / CELL, ys / CELL);
+        // a second octave of fine sediment relief (pitch about 8 px), so the ground has crests and lee, not liquid blobs
+        const fs = 1 / 7.5, fh = 0.9, e = 0.6;
+        const fdx = (AK.simplex2((xs + e) * fs, ys * fs * 1.3) - AK.simplex2((xs - e) * fs, ys * fs * 1.3)) / (2 * e) * fh * 7.5 * 0.55;
+        const fdy = (AK.simplex2(xs * fs, (ys + e) * fs * 1.3) - AK.simplex2(xs * fs, (ys - e) * fs * 1.3)) / (2 * e) * fh * 7.5 * 0.55;
+        const near = Math.min(1, v / 300);
+        const nx = -gr[0] * AMP - fdx * near, ny = -gr[1] * AMP * 1.6 - fdy * near, nl = Math.hypot(nx, ny, 1);
+        const lam = Math.max(0, (nx * Lk[0] + ny * Lk[1] + Lk[2]) / nl);
+        const s = Math.min(1, Math.max(0, (lam - 0.30) / 0.70)) * 0.42 * bandE;   // the base stays low on the ramp, so the star's pool does the lighting
+        { const vc = Math.hypot((xd - 540) / 540, (yd - 1350) / 500); const vf = 1 - 0.35 * Math.min(1, vc) * bandE; r *= vf; g *= vf; b *= vf; }
+        r += (shelfC[0] - r) * s; g += (shelfC[1] - g) * s; b += (shelfC[2] - b) * s;
+        // the star's own light: a point lamp just above the plain, falling off by 220 px
+        const dx = xd - STAR[0], dy = (yd - STAR[1]) * 1.7, dist = Math.hypot(dx, dy);
+        if (dist < POOL * 1.4) {
+          const lp = [-dx, -dy, 90], ll = Math.hypot(lp[0], lp[1], lp[2]);
+          const lamP = Math.max(0, (nx * lp[0] + ny * lp[1] + lp[2]) / (nl * ll));
+          const fall = Math.exp(-2.4 * (dist / POOL) ** 2) * (0.05 + 1.45 * lamP * lamP * 1.3) * Math.max(0.35, Math.sqrt(band));   // star-facing faces pick up the light, their lee stays dark
+          const gain = 0.30;   // 8 percent of the gold, doubled against the plain's own near-black so the pool reads at feed scale
+          r += warm[0] * gain * fall; g += warm[1] * gain * fall; b += warm[2] * gain * fall;
+        }
+      }
+      px[o] = r; px[o + 1] = g; px[o + 2] = b; px[o + 3] = 255;
+    }
+  }
+  ctx.putImageData(img, 0, 0);
+  ctx.setTransform(D, 0, 0, D, 0, 0);
+
+  // marine snow: Poisson disc darts at 34 px, every glyph box grown by 24 px and the star kept clear
+  const rng = AK.rng(SEED);
+  const keep = ['ask', 'reply', 'mark', 'site', 'pt', 'ctr'].map(id => {
+    const el = document.getElementById(id), r = el.getBoundingClientRect();
+    if (id === 'mark' || id === 'pt') { const sp = document.createRange(); sp.selectNodeContents(el); const t = sp.getBoundingClientRect(); return [t.left - 24, t.top - 24, t.right + 24, t.bottom + 24]; }
+    return [r.left - 24, r.top - 24, r.right + 24, r.bottom + 24];
+  });
+  const clearOf = (x, y, rad) => keep.every(k => x + rad < k[0] || x - rad > k[2] || y + rad < k[1] || y - rad > k[3])
+    && Math.hypot(x - STAR[0], y - STAR[1]) > 70 + rad;
+  const flakes = [];
+  for (let tries = 0; tries < 30000 && flakes.length < 240; tries++) {
+    const x = 30 + rng() * (W - 60), y = 30 + rng() * (H - 60), u = rng();
+    const layer = u < 0.55 ? 0 : u < 0.87 ? 1 : 2, rad = [1, 2.5, 6][layer];
+    if (!clearOf(x, y, rad + (layer === 2 ? 4 : 1))) continue;
+    if (flakes.some(f => (f.x - x) ** 2 + (f.y - y) ** 2 < 34 * 34)) continue;
+    flakes.push({ x, y, layer, rad, a: 0.25 + 0.5 * rng() });
+  }
+  // the near layer gathers in the bottom band: 16 large bokeh discs in front of the plain, those near the star catching its light through tintAt
+  for (let tries = 0, n = 0; tries < 4000 && n < 16; tries++) {
+    const x = 20 + rng() * (W - 40), y = 1080 + rng() * 250, rad = 10 + rng() * 8;
+    if (!clearOf(x, y, rad + 6)) continue;
+    if (flakes.some(f => f.layer === 2 && (f.x - x) ** 2 + (f.y - y) ** 2 < 70 * 70)) continue;
+    flakes.push({ x, y, layer: 2, rad, a: 0.55 + 0.4 * rng() }); n++;
+  }
+  const layerCanvas = () => { const c = document.createElement('canvas'); c.width = W * D; c.height = H * D; const k = c.getContext('2d'); k.setTransform(D, 0, 0, D, 0, 0); return [c, k]; };
+  const tintAt = (x, y) => { const d = Math.hypot(x - STAR[0], y - STAR[1]); const w = Math.exp(-3 * (d / 320) ** 2);
+    return [159 + (255 - 159) * w * 0.6, 199 + (214 - 199) * w * 0.6, 214 + (150 - 214) * w * 0.6].map(Math.round); };
+  [[0, 0], [1, 1.5], [2, 6]].forEach(([layer, blur]) => {
+    const [c, k] = layerCanvas();
+    for (const f of flakes) {
+      if (f.layer !== layer) continue;
+      const [r, g, b] = tintAt(f.x, f.y);
+      if (layer < 2) { k.fillStyle = `rgba(${r},${g},${b},${(f.a * (layer ? 0.7 : 0.9)).toFixed(3)})`; k.beginPath(); k.arc(f.x, f.y, f.rad, 0, Math.PI * 2); k.fill(); }
+      else {
+        // optical bokeh disc: a faint body with a brighter rim, the near layer out of focus
+        const gb = k.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.rad);
+        gb.addColorStop(0, `rgba(${r},${g},${b},${(f.a * 0.16).toFixed(3)})`);
+        gb.addColorStop(0.78, `rgba(${r},${g},${b},${(f.a * 0.24).toFixed(3)})`);
+        gb.addColorStop(0.92, `rgba(${r},${g},${b},${(f.a * 0.42).toFixed(3)})`);
+        gb.addColorStop(1, `rgba(${r},${g},${b},0)`);
+        k.fillStyle = gb; k.beginPath(); k.arc(f.x, f.y, f.rad, 0, Math.PI * 2); k.fill();
+      }
+    }
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); if (blur) ctx.filter = `blur(${blur * D}px)`; ctx.drawImage(c, 0, 0); ctx.restore();
+  });
+
+  AKPOST.grade(ctx, { w: W, h: H, exposure: 0, filmic: true, saturation: 1.0, contrast: 1.03,
+    lift: [0.004, 0.010, 0.016], gain: [0.96, 0.975, 0.99], vignette: 0.0,
+    grain: { amount: 0, size: 1, seed: SEED }, dither: true });
+  // stochastic grain at the device pixel (no tile, so no lattice beats with the pixel grid), overlay at 4 percent
+  { const gc = document.createElement('canvas'); gc.width = W * D; gc.height = H * D; const gx = gc.getContext('2d'), gi = gx.createImageData(W * D, H * D), gd = gi.data;
+    const gr = AK.rng(SEED ^ 0x5bd1e995);
+    for (let o = 0; o < gd.length; o += 4) { const v = (gr() + gr() + gr()) / 3 * 255; gd[o] = gd[o + 1] = gd[o + 2] = v; gd[o + 3] = 255; }
+    gx.putImageData(gi, 0, 0);
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.imageSmoothingEnabled = false; ctx.globalCompositeOperation = 'overlay'; ctx.globalAlpha = 0.045; ctx.drawImage(gc, 0, 0); ctx.restore(); }
+
+  // the ring closes into the Polaris: halo, then the four-point star, 56 px tip to tip
+  const halo = ctx.createRadialGradient(STAR[0], STAR[1], 0, STAR[0], STAR[1], 40);
+  halo.addColorStop(0, 'rgba(255,199,44,0.20)'); halo.addColorStop(1, 'rgba(255,199,44,0)');
+  ctx.fillStyle = halo; ctx.beginPath(); ctx.arc(STAR[0], STAR[1], 40, 0, Math.PI * 2); ctx.fill();
+  const tip = 28, waist = 5.5;
+  ctx.fillStyle = '#FFC72C'; ctx.beginPath();
+  for (let q = 0; q < 4; q++) {
+    const a = q * Math.PI / 2 - Math.PI / 2, b = a + Math.PI / 4;
+    const tx = STAR[0] + Math.cos(a) * tip, ty = STAR[1] + Math.sin(a) * tip;
+    const wx = STAR[0] + Math.cos(b) * waist, wy = STAR[1] + Math.sin(b) * waist;
+    if (q === 0) ctx.moveTo(tx, ty); else ctx.lineTo(tx, ty);
+    ctx.quadraticCurveTo(STAR[0] + Math.cos(a + Math.PI / 8) * waist * 1.2, STAR[1] + Math.sin(a + Math.PI / 8) * waist * 1.2, wx, wy);
+    const na = a + Math.PI / 2;
+    ctx.quadraticCurveTo(STAR[0] + Math.cos(na - Math.PI / 8) * waist * 1.2, STAR[1] + Math.sin(na - Math.PI / 8) * waist * 1.2,
+      STAR[0] + Math.cos(na) * tip, STAR[1] + Math.sin(na) * tip);
+  }
+  ctx.closePath(); ctx.fill();
+  AKPOST.holdInk(ctx, { hex: '#FFC72C', rect: [STAR[0] - 42, STAR[1] - 42, 84, 84] });
+
+  window.__akMotifs = [
+    { what: 'the Polaris, the 30 m cell closed into a star', rect: [STAR[0] - 30, STAR[1] - 30, 60, 60] },
+    { what: 'the star\'s pool of light on the abyssal plain', rect: [STAR[0] - 200, STAR[1] + 30, 400, 120] }
+  ];
+  window.__akAssert = [
+    { what: 'Polaris width tip to tip', expect: 56, actual: tip * 2, tol: 1, unit: 'px' },
+    { what: 'flakes placed by the Poisson darts', expect: 240, actual: flakes.length, tol: 40, unit: 'count' }
+  ];
+  window.__flakes = flakes.length;
+  return true;
+})();
+</script></body></html>

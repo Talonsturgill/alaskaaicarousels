@@ -1,0 +1,70 @@
+{
+ "agent": "critic-swipe",
+ "strict": false,
+ "premortem": "It flopped because the first three seconds hand a cold thumb a number with no owner. 'About 12 percent error marks NOAA Fisheries' new AI' tells you something is a bit wrong somewhere, but not who it hurts, and frame 0 is a dim map with a 50 px gold dot and a black lower half. The 'you' and the fishing stake don't show up until 6 to 7 seconds. Anyone who stayed then sat through eleven seconds of reassurance ('in return you get', '95 percent agree') before the turn at 17.9 s. The turn uses up the answer at once: the haze is already pooled on the rock at 18 s, so the 'where does it sit' answer at 28 s is a rerun of a frame they've seen. The payoff, both numbers on one cell, gets about two seconds before the picture dissolves back to the opening map, and the runtime runs past the 35 s default.",
+ "notes": [
+  {
+   "id": "s1",
+   "rubric": "hook_test",
+   "where": "0.0s to 3.0s, shots s1-a and s1-b",
+   "evidence": "Words spoken by 3.0 s (voice_timing.json): 'About 12 percent error marks NOAA Fisheries'. The plan's stake is 'stake.words: 12 percent error'. The first viewer-facing person, 'you get', starts at 6.789 s. f0020.png (0.667 s) shows ABOUT 12% ERROR over a rust shelf and nothing that says who uses this map or what a wrong call costs.",
+   "note": "Hook-test question 2 fails. At 3 s a cold viewer can say what this is about (an AI seafloor map is 12 percent wrong) but not why an Alaskan should care. Nobody gains or loses anything inside the hook window, and the fisher who carries the stake arrives at 6 to 7 s, when the swipe has already happened."
+  },
+  {
+   "id": "s2",
+   "rubric": "hook_test",
+   "where": "0.0s to 3.0s, hook_question vs script",
+   "evidence": "hook_question: 'Where on the Gulf floor does that 12 percent error actually sit?' Nothing in l1 or in frames f0000 to f0080 hints that the error is uneven or sits anywhere in particular. The haze in f0020.png covers the whole shelf evenly. The idea that the error is unevenly spread first comes at 'hides', 17.897 s.",
+   "note": "Hook-test question 3 fails. The question the plan names is never opened in the hook. A flat 12 percent wash over the whole shelf doesn't make anyone wait for an answer to 'where'. The first thing that opens it is the turn at 18 s."
+  },
+  {
+   "id": "s3",
+   "rubric": "H1",
+   "where": "frame 0, shot s1-a",
+   "evidence": "f0000.png: a dark blue plan-view map. The only focal object is a gold point and ring about 50 px across at roughly x 480, y 766, with faint ping rings. From about y 1150 to 1920 the frame is near-black. There is no number, face or large object.",
+   "note": "Hook-test question 4 is weak. With the sound off, frame 0 is a dim map with a small dot and the bottom 40 percent of the frame empty, and nothing in it reads in a quarter second. The number that would stop a thumb arrives at 0.616 s, after the frame that has to do the stopping."
+  },
+  {
+   "id": "s4",
+   "rubric": "R9",
+   "where": "6.04s to 16.97s, lines l2 and l3 (shots s2-a to s3-b)",
+   "evidence": "l2: 'In return you get habitat maps drawn from sonar in cells finer than 30 meters.' l3: 'Different survey years agree 95 percent of the time at similar locations.' Beat links are b2 THEREFORE and b3 BUT, but both lines are reassurance. The next tension word is 'But' at 16.97 s.",
+   "note": "Eleven seconds of good news straight after a hook about error. Two back-to-back lines tell the viewer the map is fine, so the hook's worry goes away and nothing pulls toward the middle. The 4 to 8 s re-engagement slot has a scale change (cut to the wheelhouse) but no reversal, consequence or new tension to go with it."
+  },
+  {
+   "id": "s5",
+   "rubric": "S4",
+   "where": "18.17s (s4-a) vs 28.17s (s5-c)",
+   "evidence": "f0545.png (18.167 s, 'number hides the error') and f0845.png (28.167 s, after 'on the rock') are nearly the same frame: the same bank, the same gold cell at about x 480 to 600, y 650 to 740, and rust haze already pooled on the bedrock half with clean sand beside it. The plan says s4-a shows the haze 'thin in places and thick in others'. On screen it already sits on the rock.",
+   "note": "The answer is shown ten seconds before it's said, and then shown again. When the plan's hook answer lands at 27.918 s ('sits on the rock'), the viewer is looking at a picture they saw at 18 s. The beat repeats an earlier one and gives no reveal, and the s5-b/s5-c haze-lifting drift adds nothing the turn didn't already give away."
+  },
+  {
+   "id": "s6",
+   "rubric": "P3",
+   "where": "19.53s to 20.45s, shot s4-b",
+   "evidence": "f0610.png (20.333 s, words 'sand and mud calls are about'): the whole frame is heavily motion-blurred. The SAND AND MUD label at about y 150 to 220 is a smear and can't be read. The plan gives s4-b the camera move 'hold with breath' and the purpose 'Let the stamp ripple read'.",
+   "note": "The one shot meant to show what a 'call' is comes out as a blur. Its label can't be read while the voice says it, so for about a second the viewer gets mush, at the point where the film should be gaining speed after the turn."
+  },
+  {
+   "id": "s7",
+   "rubric": "R3",
+   "where": "33.997s to 36.55s, shot s6-c",
+   "evidence": "The plan says 'hold: payoff hold from 33.997 to the last frame' and the ring 'holds to the last frame'. In f1070.png (35.667 s) both labels and the gold ring are on screen. In f1095.png (36.5 s) the picture is back on the frame-0 Gulf map with a ghost of 'BEDROCK 78' still faintly visible at about x 680 to 980, y 810.",
+   "note": "The payoff is not held to the last frame. Both numbers together are readable from 34.0 s, the ring closes at 34.975 s, and by 36.5 s the image has dissolved back to the opening. The full payoff frame gets about one to two seconds, much shorter than the planned hold. The plan also says 'hard cut, end', but what's on screen is a dissolve, which reads like a fade-out rather than ending on the payoff."
+  },
+  {
+   "id": "s8",
+   "rubric": "L2",
+   "where": "36.5s last frames vs frame 0",
+   "evidence": "f1095.png matches f0000.png almost exactly because the animatic crossfades into the opening, not because the payoff image rhymes with it. The plan's loop is 'the gold ring closing on the cell is the gold point and ring of frame 0', but in f1070.png the ring sits at about 420 px across on a close-up seabed at about x 330 to 750, y 410 to 830, while frame 0's ring is about 50 px on a whole-Gulf map at x 480, y 766.",
+   "note": "The loop comes from an added transition, not from the payoff image. The ring at the end and the dot at frame 0 differ in scale, position and scene, so the match the plan describes isn't on screen. The seam is a visible dissolve, so a replay feels like the film restarting, not continuing."
+  },
+  {
+   "id": "s9",
+   "rubric": "L3",
+   "where": "whole film, 36.57s",
+   "evidence": "The brief gives the animatic as 36.57 s. scene_plan length_s is 36.55 and the voice ends at 35.22 s. The L3 default is 20 to 35 s while the 3 s hold is under 70 percent.",
+   "note": "The runtime is outside the L3 default window. The extra length goes to the 11 s reassurance stretch and the repeated haze beat, not to a fact the viewer needs."
+  }
+ ]
+}

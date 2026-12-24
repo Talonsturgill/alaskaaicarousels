@@ -153,7 +153,7 @@
    "stage": "scorer briefed",
    "brief": "out/2026-12-23/briefs/10-1-scorer-1.md",
    "threshold": 8.3,
-   "revision_rounds": 2
+   "revision_rounds": 3
   },
   "ship": "pending",
   "upgrade": "pending",
@@ -187,5 +187,18 @@
   "follows_30d": 105.0,
   "best_follow_beat": "energy_data_centers"
  },
- "revision_rounds": 2
+ "revision_rounds": 3,
+ "craft_cycle": {
+  "status": "repaired, awaiting re-score",
+  "frames": [
+   3,
+   4,
+   9,
+   1
+  ],
+  "art_before": 7.0,
+  "before_backup": "out/2026-12-23/work/craft_before/",
+  "rescore_result": "out/2026-12-23/score_report_craft.json",
+  "rereview": "skipped: run_cost review-room AT CAP (12.5 percent), so no pixel critics on the touched frames; the scorer is the only look"
+ }
 }

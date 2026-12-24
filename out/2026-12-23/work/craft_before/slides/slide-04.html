@@ -1,0 +1,174 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#020A12}
+canvas#art{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:0}
+.t{position:absolute;z-index:3;color:#F4F8FF}
+h1{left:80px;top:120px;width:920px;height:220px;font-family:"Fraunces",serif;font-weight:420;font-variation-settings:"opsz" 144,"SOFT" 60,"WONK" 0;font-size:76px;line-height:1.02;letter-spacing:-0.02em}
+.body{left:80px;top:362px;width:900px;font-family:"Archivo",sans-serif;font-weight:440;font-stretch:92%;font-size:34px;line-height:1.36;color:#F4F8FF}
+.fx{position:absolute;z-index:3;font-family:"JetBrains Mono",monospace;font-weight:500;white-space:nowrap}
+</style></head>
+<body data-ink='[{"hex":"#FFC72C","means":"the 30 m map cell at point P, one cell of the grid at this scale","state":"present"}]'>
+<canvas id="art" width="2160" height="2700"></canvas>
+<h1 class="t" id="hl">Different years,<br>same answer, 95 percent<br>of the time.</h1>
+<div class="t body" id="body">The study checked its results across different survey years at similar locations. A map that holds still between surveys is a map a manager can plan around.</div>
+<div class="fx" id="gtag" style="left:309px;top:1116px;font-size:18px;color:#8FA3B3;letter-spacing:.08em;text-shadow:0 0 3px #020A12,0 0 6px #020A12,0 0 12px #020A12">DRAWN AT THE PUBLISHED RATE</div>
+<div class="fx" id="sbl" style="font-size:18px;color:#8FA3B3;letter-spacing:.06em">100 M</div>
+<div class="fx" style="left:80px;top:1222px;font-size:16px;color:#8FA3B3;letter-spacing:.06em" data-decorative>ILLUSTRATION, TO SCALE</div>
+<div class="fx" style="left:80px;top:1279px;font-size:18px;color:#46545F" data-decorative>alaskaaihq.com</div>
+<div class="fx" id="coord" style="left:0;width:1080px;text-align:center;top:1281px;font-size:16px;color:#46545F" data-decorative></div>
+<div class="fx" style="right:80px;top:77px;font-size:20px;color:#8FA3B3;letter-spacing:.04em">04 / 09</div>
+<script src="@@ASSETS@@/js/akpost.js"></script>
+<script src="@@ASSETS@@/js/akbench.js"></script>
+<script src="@@ASSETS@@/js/aktype.js"></script>
+<script type="module">
+window.renderReady = (async () => {
+  if (document.readyState !== 'complete') await new Promise(r => window.addEventListener('load', r, { once: true }));
+  await new Promise(r => setTimeout(r, 0));
+  await document.fonts.ready;
+  AK.fitText(document.getElementById('hl'), { min: 68, max: 72, maxLines: 3, authored: true });
+
+  const W = 1080, H = 1350, DW = 2160, DH = 2700, SEED = 20261223;
+  const P_LL = [-151.95, 57.551];
+  const M_PER_PX = 0.648, C = 30 / M_PER_PX;                        // a 30 m cell is 46.3 px
+  const GX = 309, GY = 639, GN = 10, GOLD = [4, 5];                  // gold cell: column 5, row 6
+  const mulberry32 = s => () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const rng = mulberry32(SEED);
+  const lat = (c, r) => { const d = new Float32Array(c * r); for (let i = 0; i < d.length; i++) d[i] = rng() * 2 - 1; return AKPOST.field(d, c, r, { mode: 'bspline' }); };
+  const fMat = lat(9, 11), fBase = lat(14, 17), fWarp = lat(28, 34), fRough = lat(90, 112), fMatOut = lat(22, 27);   // fMatOut: the seabed off the tray in 80 to 150 px patches
+  const at = (f, X, Y) => f.at(X / W * (f.cols - 1), Y / H * (f.rows - 1));
+
+  // the seabed's own materials, continuous: 0 sand, 1 mud, 2 bedrock
+  const matField = (X, Y) => { const v = at(fMat, X, Y); return v < -0.26 ? 2 : (v > 0.06 ? 1 : 0); };
+  // the grid: year A from the field at each cell centre; five cells differ in year B (mulberry32, spacing 3 cells)
+  const A_ = [], B_ = [];
+  for (let r = 0; r < GN; r++) for (let c = 0; c < GN; c++) { const m = matField(GX + (c + 0.5) * C, GY + (r + 0.5) * C); A_.push(m); B_.push(m); }
+  const split = [], pr = mulberry32(SEED);
+  // a split cell sits INSIDE a uniform region (all 8 neighbours share its year A material), never on a region edge where it reads as a bevel
+  const interior = (c, r, need) => { let n = 0; for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) { if (!dc && !dr) continue;
+      const cc = c + dc, rr = r + dr; if (cc < 0 || rr < 0 || cc >= GN || rr >= GN) continue; if (A_[rr * GN + cc] === A_[r * GN + c]) n++; else return false; }
+    return n >= need; };
+  for (let tries = 0; split.length < 5 && tries < 4000; tries++) {
+    const c = Math.floor(pr() * GN), r = Math.floor(pr() * GN), need = tries < 3000 ? 8 : 5;
+    if (Math.abs(c - GOLD[0]) <= 1 && Math.abs(r - GOLD[1]) <= 1) continue;
+    if (!interior(c, r, need)) continue;
+    if (split.some(([c2, r2]) => Math.hypot(c - c2, r - r2) < 3)) continue;
+    const k = r * GN + c; split.push([c, r]); B_[k] = A_[k] === 2 ? 0 : 2;             // year B is the contrasting material: rock in soft ground, sand in rock
+  }
+  const matAt = (X, Y) => {
+    const u = (X - GX) / C, v = (Y - GY) / C;
+    if (u < 0 || v < 0 || u >= GN || v >= GN) { const w = at(fMatOut, X, Y); return w < -0.26 ? 2 : (w > 0.06 ? 1 : 0); }
+    const c = Math.floor(u), r = Math.floor(v), k = r * GN + c;
+    return ((u - c) + (v - r) < 1) ? A_[k] : B_[k];                // split on the NE to SW diagonal: NW half year A, SE half year B
+  };
+
+  // heights in CSS px: sand ripples (14 px, warp 0.6), mud burrow dimples (22 px disc), jointed bedrock (35 and 125 degrees, 30 px)
+  const dimple = (X, Y) => { const S = 15, ci = Math.floor(X / S), cj = Math.floor(Y / S); let d = 0;
+    for (let j = cj - 1; j <= cj + 1; j++) for (let i = ci - 1; i <= ci + 1; i++) {
+      const hsh = Math.imul(i * 73856093 ^ j * 19349663, 2654435761) >>> 0, jx = (hsh & 1023) / 1023, jy = ((hsh >>> 10) & 1023) / 1023;
+      const jr = 0.6 + 0.8 * (((hsh >>> 20) & 1023) / 1023), jd = 0.8 + 0.8 * (((hsh >>> 5) & 255) / 255);   // radius 0.6x to 1.4x, depth jitter, one rim
+      const px = (i + 0.2 + 0.6 * jx) * S, py = (j + 0.2 + 0.6 * jy) * S, q = ((X - px) ** 2 + (Y - py) ** 2) / (11 * jr * jr);
+      if (q < 9) d += -1.2 * jd * Math.exp(-q) + 0.3 * Math.exp(-((Math.sqrt(q) - 1.7) ** 2) * 2.2); }   // the burrow and its thrown-up rim
+    return d; };
+  const c35 = Math.cos(35 * Math.PI / 180), s35 = Math.sin(35 * Math.PI / 180), c125 = Math.cos(125 * Math.PI / 180), s125 = Math.sin(125 * Math.PI / 180);
+  const groove = a => { const f = a / 30 - Math.floor(a / 30); return -1.7 * Math.max(0, 1 - Math.abs(f - 0.5) * 2 / 0.12) ** 1.5; };   // joints cut 1.7 px deep, 3.6 px wide, so the key gives them a dark NW wall and a lit SE lip
+  const height = (X, Y) => {
+    const m = matAt(X, Y); let h = 3.2 * at(fBase, X, Y);
+    if (m === 0) { const w = 0.6 * 14 * at(fWarp, X, Y) * 2.2; h += 0.9 * Math.sin(2 * Math.PI * (X * 0.42 + Y * 0.91 + w) / 14); }
+    else if (m === 1) h += -0.6 + dimple(X, Y) + 0.85 * at(fRough, X * 2.6, Y * 2.6);   // a rougher mud floor, so every cell centre carries texture, not only the burrows
+    else { const wj = 7 * at(fWarp, X * 1.3, Y * 1.3), a = X * c35 + Y * s35 + wj, b = X * c125 + Y * s125 - wj; h += 2.2 + Math.min(groove(a), groove(b)) + 0.55 * at(fRough, X, Y) + 0.30 * at(fRough, X * 2.3, Y * 2.3); }
+    return h; };
+  const lin = h => [1, 3, 5].map(i => Math.pow(parseInt(h.slice(i, i + 2), 16) / 255, 2.2));
+  const ALB = [lin('#CDB98E'), lin('#7F7A66'), lin('#4A4C57')];
+  const LITE = lin('#7A7F8F');
+  const albedo = (X, Y, m) => { const g = 1 + 0.06 * at(fRough, X * 1.7, Y * 1.7);
+    if (m === 2) { const k = Math.max(0, Math.min(1, 0.25 + 0.45 * at(fRough, X, Y))); return ALB[2].map((v, i) => (v + (LITE[i] - v) * k) * g); }
+    return ALB[m].map(v => v * g); };
+  const bench = { height, material: matAt, albedo, spec: { 0: [0.10, 18], 1: [0.02, 8], 2: [0.25, 34] },
+    light: { azDeg: 315, elDeg: 24 }, ambient: 0.32, diffuse: 0.95, ao: 0.8, shadow: 0.8, softness: 6, castLength: 40, dither: true };
+
+  // the whole frame at 1x (it is defocused anyway), the pool at 2x, sharp
+  const lo = document.createElement('canvas'); lo.width = W; lo.height = H;
+  AKBENCH.relief(lo.getContext('2d'), Object.assign({ x: 0, y: 0, w: W, h: H, scale: 1 }, bench));
+  const PX = 230, PY = 560, PWD = 620;
+  const hi = document.createElement('canvas'); hi.width = DW; hi.height = DH;
+  AKBENCH.relief(hi.getContext('2d'), Object.assign({ x: PX, y: PY, w: PWD, h: PWD, scale: 2 }, bench));
+
+  const cv = document.getElementById('art'), cx = cv.getContext('2d');
+  const CX0 = GX + GN * C / 2, CY0 = GY + GN * C / 2, R = 440;
+  cx.filter = 'blur(12px)'; cx.drawImage(lo, 0, 0, DW, DH); cx.filter = 'none';
+  // below the type field the off-tray seabed drops to a 4 px defocus, ramped in from y 1000 to 1120, so its ripples, burrows and joints stay legible
+  { const nb = document.createElement('canvas'); nb.width = DW; nb.height = DH; const nx = nb.getContext('2d');
+    nx.filter = 'blur(4px)'; nx.drawImage(lo, 0, 0, DW, DH); nx.filter = 'none'; nx.globalCompositeOperation = 'destination-in';
+    const lg = nx.createLinearGradient(0, 2000, 0, 2240); lg.addColorStop(0, 'rgba(0,0,0,0)'); lg.addColorStop(1, 'rgba(0,0,0,1)');
+    nx.fillStyle = lg; nx.fillRect(0, 0, DW, DH); cx.drawImage(nb, 0, 0); }
+  const hm = document.createElement('canvas'); hm.width = DW; hm.height = DH; const hx = hm.getContext('2d');
+  hx.drawImage(hi, 0, 0); hx.globalCompositeOperation = 'destination-in';
+  const rg = hx.createRadialGradient(CX0 * 2, CY0 * 2, 0, CX0 * 2, CY0 * 2, 2 * 308);
+  for (let i = 0; i <= 10; i++) { const t = i / 10, a = t < 0.35 ? 1 : Math.pow(2, -3.3 * ((t - 0.35) / 0.65 * 1.25) ** 2) * (1 - Math.max(0, t - 0.9) * 10); rg.addColorStop(t, 'rgba(0,0,0,' + a.toFixed(4) + ')'); }   // a long falloff, never a silhouette against the blurred field
+  hx.fillStyle = rg; hx.fillRect(0, 0, DW, DH);
+  { const hb = document.createElement('canvas'); hb.width = DW; hb.height = DH; const bx = hb.getContext('2d'); bx.filter = 'blur(5px)'; bx.drawImage(hm, 0, 0); bx.filter = 'none';
+    cx.globalAlpha = 0.7; cx.drawImage(hb, 0, 0); cx.globalAlpha = 1; }   // a half-defocus ring between the sharp pool and the 12 px field
+  cx.drawImage(hm, 0, 0);
+  // the ping pool: m(r) = 2^(-3.3 (r/R)^2), everything outside falls into abyss
+  cx.setTransform(2, 0, 0, 2, 0, 0);
+  const pg = cx.createRadialGradient(CX0, CY0, 0, CX0, CY0, R * 1.7);
+  for (let i = 0; i <= 14; i++) { const t = i / 14, r = t * 1.7, m = Math.pow(2, -3.3 * r * r); pg.addColorStop(t, 'rgba(2,10,18,' + (0.9 * (1 - m)).toFixed(4) + ')'); }
+  cx.fillStyle = pg; cx.fillRect(0, 0, W, H);
+  // the tray itself sits fully in the key: its corner cells keep the light the centre has
+  // the tray rests on the bed: a soft cast to the SE, away from the az 315 key
+  cx.save(); cx.shadowColor = 'rgba(2,10,18,0.55)'; cx.shadowBlur = 20; cx.shadowOffsetX = 12; cx.shadowOffsetY = 12; cx.fillStyle = 'rgba(2,10,18,0.45)';
+  cx.fillRect(GX, GY, GN * C, GN * C); cx.restore();
+  cx.save(); cx.beginPath(); cx.rect(GX, GY, GN * C, GN * C); cx.clip(); cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(hi, 0, 0); cx.restore();
+
+  // grid hairlines 0.75 px snow 35 percent, register crosses at the four corners, the five split diagonals
+  cx.save(); cx.strokeStyle = 'rgba(244,248,255,0.35)'; cx.lineWidth = 0.75; cx.beginPath();
+  for (let i = 0; i <= GN; i++) { cx.moveTo(GX + i * C, GY); cx.lineTo(GX + i * C, GY + GN * C); cx.moveTo(GX, GY + i * C); cx.lineTo(GX + GN * C, GY + i * C); }
+  cx.stroke();
+  cx.strokeStyle = 'rgba(244,248,255,0.8)'; cx.lineWidth = 1; cx.beginPath();
+  for (const [x, y] of [[GX, GY], [GX + GN * C, GY], [GX, GY + GN * C], [GX + GN * C, GY + GN * C]]) {
+    const ox = x === GX ? -14 : 14, oy = y === GY ? -14 : 14; cx.moveTo(x + ox - 6, y + oy); cx.lineTo(x + ox + 6, y + oy); cx.moveTo(x + ox, y + oy - 6); cx.lineTo(x + ox, y + oy + 6); }
+  cx.stroke();
+  // the tray's NW outer edge catches the key
+  cx.strokeStyle = 'rgba(244,248,255,0.6)'; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(GX, GY + GN * C); cx.lineTo(GX, GY); cx.lineTo(GX + GN * C, GY); cx.stroke();
+  cx.lineCap = 'round';
+  for (const [w, col] of [[4, 'rgba(2,10,18,0.9)'], [2, '#F4F8FF']]) {   // a 2 px snow diagonal on a 1 px abyss keyline each side
+    cx.strokeStyle = col; cx.lineWidth = w; cx.beginPath();
+    for (const [c, r] of split) { cx.moveTo(GX + (c + 1) * C, GY + r * C); cx.lineTo(GX + c * C, GY + (r + 1) * C); }
+    cx.stroke(); }
+  cx.restore();
+
+  // the 05 transect: ice 1.5 px, 88 ink to 12 break on a 40 px period, through the gold cell's centre, 926 px = 600 m
+  const TY = GY + (GOLD[1] + 0.5) * C, TL = 600 / M_PER_PX;
+  cx.save(); cx.strokeStyle = '#5AC8F0'; cx.globalAlpha = 0.9; cx.lineWidth = 1.5; cx.setLineDash([35.2, 4.8]);
+  cx.beginPath(); cx.moveTo(80, TY); cx.lineTo(80 + TL, TY); cx.stroke(); cx.restore();
+
+  // scale bar: 100 m from the cell itself (a cell is 30 m)
+  const SB = C * 100 / 30;
+  cx.save(); cx.globalAlpha = 0.7; cx.fillStyle = '#5AC8F0'; cx.fillRect(1000 - SB, 1246, SB, 6); cx.restore();
+  const sbl = document.getElementById('sbl'); sbl.style.top = '1218px'; sbl.style.left = (1000 - sbl.offsetWidth) + 'px';
+
+  AKPOST.grade(cx, { w: W, h: H, exposure: 0, filmic: true, saturation: 1.0, contrast: 1.04,
+    lift: [0.004, 0.010, 0.016], gain: [0.97, 0.975, 0.99], vignette: 0.0,
+    grain: { amount: 0.03, size: 1, seed: SEED }, dither: true });
+  const gx0 = GX + GOLD[0] * C, gy0 = GY + GOLD[1] * C;
+  cx.save(); cx.strokeStyle = '#FFC72C'; cx.lineWidth = 2.5; cx.strokeRect(gx0 + 1.25, gy0 + 1.25, C - 2.5, C - 2.5); cx.restore();
+  AKPOST.holdInk(cx, { hex: '#FFC72C', rect: [gx0 - 2, gy0 - 2, C + 4, C + 4] });
+
+  const fmt = (v, p, n) => Math.abs(v).toFixed(3) + '\u00B0' + (v >= 0 ? p : n);
+  document.getElementById('coord').textContent = fmt(P_LL[1], 'N', 'S') + ' ' + fmt(P_LL[0], 'E', 'W');
+
+  const cells = []; for (let r = 0; r < GN; r++) for (let c = 0; c < GN; c++) cells.push([GX + (c + 0.5) * C, GY + (r + 0.5) * C]);
+  window.__akAssert = [
+    { what: '100 cells of 30 m, one mark each', expect: 100, points: cells, unit: 'cells' },
+    { what: '5 cells whose two survey years differ', expect: 5, points: split.map(([c, r]) => [GX + (c + 0.5) * C, GY + (r + 0.5) * C]), unit: 'cells' },
+    { what: 'a 30 m cell at 0.648 m per px', expect: 46.3, actual: C, tol: 0.1, unit: 'px' },
+    { what: 'transect 600 m', expect: 926, actual: TL, tol: 1, unit: 'px' }];
+  window.__akMotifs = [
+    { what: 'the gold 30 m cell, column 5 row 6', rect: [gx0 - 2, gy0 - 2, C + 4, C + 4] },
+    { what: 'the 05 transect line through the gold cell', rect: [80, TY - 3, TL, 6] }];
+  window.__dbg = { split, mats: [A_.filter(m => m === 0).length, A_.filter(m => m === 1).length, A_.filter(m => m === 2).length] };
+  return true;
+})();
+</script></body></html>

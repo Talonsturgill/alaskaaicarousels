@@ -102,7 +102,8 @@
          "type": "sfx",
          "what": "low sonar ping",
          "at_s": 0.616,
-         "why": "The map is made of sound and the error figure is the stake, so the ping lands with the number."
+         "why": "The map is made of sound and the error figure is the stake, so the ping lands with the number.",
+         "gain_db": -26
         }
        ],
        "caption_chunk": "About 12 percent error marks"
@@ -304,7 +305,8 @@
          "type": "sfx",
          "what": "sonar sweep chirp",
          "at_s": 8.785,
-         "why": "The voice names sonar as the source, so the instrument is heard as the fan moves."
+         "why": "The voice names sonar as the source, so the instrument is heard as the fan moves.",
+         "gain_db": -26
         }
        ],
        "caption_chunk": "from sonar in"
@@ -418,7 +420,8 @@
          "type": "sfx",
          "what": "soft lock click",
          "at_s": 13.443,
-         "why": "The two years agree, and the click is the moment they fit."
+         "why": "The two years agree, and the click is the moment they fit.",
+         "gain_db": -26
         }
        ],
        "caption_chunk": "Different survey years agree 95 percent"
@@ -519,7 +522,8 @@
          "type": "sfx",
          "what": "low peel whoosh",
          "at_s": 17.897,
-         "why": "The turn. The steady number lifts to show the error it covered."
+         "why": "The turn. The steady number lifts to show the error it covered.",
+         "gain_db": -26
         }
        ],
        "caption_chunk": "But that number hides the error because"
@@ -653,7 +657,8 @@
          "type": "sfx",
          "what": "tile flip clatter",
          "at_s": 24.768,
-         "why": "The weak bedrock calls turn over, and the sound is the count."
+         "why": "The weak bedrock calls turn over, and the sound is the count.",
+         "gain_db": -26
         }
        ],
        "caption_chunk": "Bedrock calls are only about 78 percent"
@@ -863,7 +868,7 @@
       {
        "shot_id": "s6-c",
        "start_s": 32.73,
-       "duration_s": 2.97,
+       "duration_s": 3.82,
        "purpose": "Payoff hold. The whole cell with both numbers, the reading the map should carry.",
        "framing": "wide",
        "scene": "bank",
@@ -911,7 +916,8 @@
          "type": "sfx",
          "what": "ink press tick",
          "at_s": 33.997,
-         "why": "78 lands on the rock edge, the payoff number."
+         "why": "78 lands on the rock edge, the payoff number.",
+         "gain_db": -26
         }
        ],
        "caption_chunk": "on its sand edge and 78 on its rock"
@@ -1014,5 +1020,5 @@
   "last_line_id": "l6",
   "loops_to_frame_0": "The gold ring closes on the gold cell on the last frame, the same gold point and ring that sits on the Kodiak shelf at frame 0, so the replay drops straight back into the Gulf and the ping."
  },
- "length_s": 35.7
+ "length_s": 36.55
 }
