@@ -1,0 +1,106 @@
+{
+ "producer": "velocity-producer-script-2",
+ "proposition": "Alaska's Department of Law caps outside firms' replies at twenty pages and asks each one how it uses generative AI and protects client privilege, with responses due January 12th.",
+ "viewer": "An Alaskan on LinkedIn whose taxes pay the outside firms that defend the State against tort and employment claims in state and federal court.",
+ "payoff_frame": "The RFI's deadline line, January 12th, 2027, 2:00 p.m. AKST, landing on a calendar beside a twenty page stack, held.",
+ "mandatories": [
+  "Say 'matter management systems' (V03), never case management",
+  "Deadline as worded in V05/V06",
+  "Claim only the questions asked; never say the State will or won't hire firms that use AI",
+  "No contract or hiring decision implied (V12)",
+  "Never frame the AI question as a new policy (V17)"
+ ],
+ "target_runtime_s": 32,
+ "claims": [
+  {
+   "id": "V01",
+   "text": "The Alaska Department of Law posted a public notice titled Request for Information, Torts and Employment Claims Outside Counsel.",
+   "source_url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/View.aspx?id=226319",
+   "quote": "Request for Information - Torts and Employment Claims Outside Counsel"
+  },
+  {
+   "id": "V02",
+   "text": "The Department of Law issued the RFI on December 23rd.",
+   "source_url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=165953",
+   "quote": "Date Issued: December 23, 2026"
+  },
+  {
+   "id": "V03",
+   "text": "The RFI asks firms to describe their use of technology including e-discovery tools, matter management systems and generative AI.",
+   "source_url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=165953",
+   "quote": "4. Describe your use of technology, including e-discovery tools, matter management systems, and generative AI, and how you protect client confidentiality and privilege."
+  },
+  {
+   "id": "V04",
+   "text": "The same RFI question asks firms how they protect client confidentiality and privilege.",
+   "source_url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=165953",
+   "quote": "and generative AI, and how you protect client confidentiality and privilege."
+  },
+  {
+   "id": "V05",
+   "text": "Written responses to the RFI are due January 12th, 2027.",
+   "source_url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=165953",
+   "quote": "must submit a written response in PDF format to 03procurement@alaska.gov by January 12, 2027, at 2:00 p.m. AKST"
+  },
+  {
+   "id": "V06",
+   "text": "The response deadline is 2 p.m. Alaska time.",
+   "source_url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=165953",
+   "quote": "by January 12, 2027, at 2:00 p.m. AKST"
+  },
+  {
+   "id": "V07",
+   "text": "Written questions about the RFI are due January 7th, 2027.",
+   "source_url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=165953",
+   "quote": "Questions about this RFI must be submitted in writing to the contact above by January 7, 2027."
+  },
+  {
+   "id": "V08",
+   "text": "RFI responses may not exceed 20 pages excluding attachments.",
+   "source_url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=165953",
+   "quote": "Responses must not to exceed 20 pages excluding attachments."
+  },
+  {
+   "id": "V11",
+   "text": "The Department of Law seeks law firms to serve as outside counsel defending tort and employment related claims in state and federal court.",
+   "source_url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=165953",
+   "quote": "seeking information from law firms interested in serving as outside counsel for the defense of tort and employment-related claims in state and federal court."
+  },
+  {
+   "id": "V12",
+   "text": "The RFI is not a solicitation for a binding offer and does not commit the department to award a contract.",
+   "source_url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=165953",
+   "quote": "It is not a solicitation for a binding offer, and it does not commit the department to award a contract or to pay any costs of responding."
+  },
+  {
+   "id": "V17",
+   "text": "The RFI form is marked Revised February 2024.",
+   "source_url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=165953",
+   "quote": "Request for Information Revised February 2024"
+  },
+  {
+   "id": "V18",
+   "text": "The RFI comes from the Department of Law Civil Division.",
+   "source_url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=165953",
+   "quote": "State of Alaska Department of Law Civil Division"
+  }
+ ],
+ "fact_check": {
+  "by": "fact-checker-4.6-2-2",
+  "signed": [
+   "V01",
+   "V02",
+   "V03",
+   "V04",
+   "V05",
+   "V06",
+   "V07",
+   "V08",
+   "V11",
+   "V12",
+   "V17",
+   "V18"
+  ],
+  "open_flags": []
+ }
+}

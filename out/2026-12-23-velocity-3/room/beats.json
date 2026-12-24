@@ -1,0 +1,50 @@
+{
+ "payoff_frame": "The South Terminal checkpoint with the CLEAR+ lane beside the TSA line, and the airport's concession adding TSA PreCheck enrollment through CLEAR, held as the closing frame.",
+ "beats": [
+  {
+   "summary": "CLEAR's site lists CLEAR+ at two hundred nineteen dollars a year, and Anchorage travelers can now pay it for an airport lane.",
+   "traces_to": [
+    "V08",
+    "V01"
+   ],
+   "link_to_next": "BUT"
+  },
+  {
+   "summary": "On December 21st the airport announced CLEAR's launch at Ted Stevens Anchorage International, the company's first Alaska location.",
+   "traces_to": [
+    "V01",
+    "V02"
+   ],
+   "link_to_next": "THEREFORE"
+  },
+  {
+   "summary": "Members verify their identity at dedicated CLEAR+ lanes at the South Terminal checkpoint before going on to TSA screening.",
+   "traces_to": [
+    "V03",
+    "V04"
+   ],
+   "link_to_next": "BUT"
+  },
+  {
+   "summary": "CLEAR's own site says that identity check runs on its face first technology.",
+   "traces_to": [
+    "V06"
+   ],
+   "link_to_next": "BUT"
+  },
+  {
+   "summary": "CLEAR says service members and government employees pay one hundred twenty five dollars a year instead.",
+   "traces_to": [
+    "V09"
+   ],
+   "link_to_next": "BUT"
+  },
+  {
+   "summary": "The airport's concession also authorizes TSA PreCheck enrollment through CLEAR, the closing frame at the South Terminal checkpoint.",
+   "traces_to": [
+    "V05",
+    "V03"
+   ]
+  }
+ ]
+}

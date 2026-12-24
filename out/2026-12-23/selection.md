@@ -32,3 +32,22 @@ law-genai-outside-counsel-rfi: Department of Law RFI 226319 (December 23rd) asks
 - fnsb-moratorium-jan14-hearing: REPEAT (ran 2026-12-17 on every platform) and 6 days old.
 - petersburg-moratorium-adopted: 9 days old; covered as No.123.
 - ProPublica GCI school internet: secondary sources only, not AI.
+
+## Phase 5 synthesis (showrunner, directors room)
+
+Weekly presentation feedback: the reader returned `[]`, so no experiment this week (decision recorded: no action, nothing to apply).
+
+Lenses: 1 cartographer (THE SCALE DESCENT), 2 cinematographer (THE ROUND-TRIP PING), 3 field-documentarian (THE RUNNING ECHOGRAM).
+
+Judged on the rubric's eyes:
+- Sharpest thesis: 1 and 3 tie ("read the map with its error on its face": trust sand and mud at 94, check rock at 78). 2's "two tones did the job" is the best surprise but a weaker position.
+- Most swipeable: 1. Each swipe is a step closer and the gold 30 m cell grows from an invisible point to a frame-filling square, so the motion itself is the reward. 2's dive is vertical against a horizontal swipe and its own self-critique names nine dark underwater stills. 3's single chassis repeats one strip nine times.
+- Alaska authenticity: 1 is the only treatment whose art carries the place (real Gulf bathymetry from ak-npacific-dem and ak-kodiak-dem, gazetteer labels). 2 has no map at all.
+- Feasibility: 1 is buildable with committed DEMs and benches (akrelief plan-oblique, akthree, akbench); its honest risk is that the frames below public resolution are illustration, which the tags handle.
+
+WINNER: Treatment 1, THE SCALE DESCENT, strengthened with organs from the other two.
+- From 3: the cover hook archetype THE ERROR BAR FIRST ("About 12 percent error." as the display), the usable rule (trust sand and mud, treat a rock call as a lead to check), and the echogram itself as slide 05, five channel strips on a log10(kHz) axis with only 38 and 120 lit. That gives the descent one change of register in the middle, which answers 1's own momentum worry and 3's single-chassis worry at once.
+- From 2: the turn line on five versus two ("Two did the same job") and the per-cell two-year comparison read as a clean grid.
+- Reordered against 1's self-critique: the argument (the 94 and 78 split) moves up to 03, repeatability to 04, the instrument surprise to 05, the declared breather to 06 where the gold cell is largest, then the legend (07), the position (08) and one ask (09). No two quiet frames before the argument.
+- Cut: gravel everywhere (no claim carries the word; the killed list kept only "sand, mud, gravel and rock" as the page's phrase without a claim, so the deck says sand, mud and bedrock). 1's schematic survey line on real geography (no claim gives survey tracks). 2's twenty return threads (C05 lives on the legend as twenty pips).
+- Kept honest: every frame below public DEM resolution (03 to 06) carries a small mono tag, ILLUSTRATION, TO SCALE or ILLUSTRATIVE RECORD, and no substrate fill is ever laid over real geography.

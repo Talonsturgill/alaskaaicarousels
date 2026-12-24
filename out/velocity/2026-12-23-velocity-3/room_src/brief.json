@@ -1,0 +1,113 @@
+{
+ "producer": "velocity-producer-script-3",
+ "proposition": "CLEAR has opened its first Alaska lanes at Anchorage's South Terminal checkpoint, and CLEAR's own site lists the membership at two hundred nineteen dollars a year and says it checks identity with face first technology.",
+ "viewer": "An Anchorage traveler on LinkedIn or Facebook who flies out of the South Terminal and is deciding whether a paid identity lane is worth the money.",
+ "payoff_frame": "The South Terminal checkpoint with the CLEAR+ lane beside the TSA line, and the airport's concession adding TSA PreCheck enrollment through CLEAR, held as the closing frame.",
+ "mandatories": [
+  "Face wording and every price attributed to CLEAR, never to the airport (V06, V08, V09)",
+  "South Terminal only (V03)",
+  "No eGate shown at ANC (V07 note)",
+  "5.5 million is a 2024 figure, never CLEAR users (V13)",
+  "No date ahead and no alert"
+ ],
+ "target_runtime_s": 32,
+ "claims": [
+  {
+   "id": "V01",
+   "text": "The Alaska International Airport System announced the launch of CLEAR at Ted Stevens Anchorage International Airport, the company's first location in Alaska.",
+   "source_url": "https://dot.alaska.gov/anc/passengers-press-releases.shtml",
+   "quote": "The Alaska International Airport System (AIAS) is pleased to announce the launch of CLEAR at Ted Stevens Anchorage International Airport (ANC), marking the company's first location in Alaska."
+  },
+  {
+   "id": "V02",
+   "text": "The airport's CLEAR launch release is dated December 21st.",
+   "source_url": "https://dot.alaska.gov/anc/passengers-press-releases.shtml",
+   "quote": "12/21/2026 Ted Stevens Anchorage International Airport Announces Launch of CLEAR"
+  },
+  {
+   "id": "V03",
+   "text": "Dedicated CLEAR+ lanes are at the South Terminal security checkpoint at ANC.",
+   "source_url": "https://dot.alaska.gov/anc/passengers-press-releases.shtml",
+   "quote": "Dedicated CLEAR+ lanes at the South Terminal security checkpoint provide Members with an additional option"
+  },
+  {
+   "id": "V04",
+   "text": "CLEAR+ Members verify their identity at the lanes before going on to TSA screening, and all passengers remain subject to TSA screening.",
+   "source_url": "https://dot.alaska.gov/anc/passengers-press-releases.shtml",
+   "quote": "before proceeding to TSA screening"
+  },
+  {
+   "id": "V05",
+   "text": "The airport's concession agreement with CLEAR also authorizes TSA PreCheck enrollment through CLEAR.",
+   "source_url": "https://dot.alaska.gov/anc/passengers-press-releases.shtml",
+   "quote": "The concession agreement also authorizes TSA PreCheck enrollment through CLEAR."
+  },
+  {
+   "id": "V06",
+   "text": "CLEAR says it verifies members with face-first technology.",
+   "source_url": "https://www.clearme.com/how-it-works",
+   "quote": "Verify with our face-first technology and head to bag screening."
+  },
+  {
+   "id": "V07",
+   "text": "CLEAR says members walk up to a CLEAR Pod or eGate in the CLEAR+ Lane after scanning their boarding pass.",
+   "source_url": "https://www.clearme.com/how-it-works",
+   "quote": "Simply scan your boarding pass when you enter the CLEAR+ Lane and walk straight up to a CLEAR Pod or eGate."
+  },
+  {
+   "id": "V08",
+   "text": "CLEAR lists CLEAR+ at $219 a year.",
+   "source_url": "https://www.clearme.com/how-it-works",
+   "quote": "Get CLEAR+ for $219 annually and enjoy fast airport screening to get to your gate faster"
+  },
+  {
+   "id": "V09",
+   "text": "CLEAR says military service members and government employees can join CLEAR+ for $125 a year.",
+   "source_url": "https://www.clearme.com/how-it-works",
+   "quote": "Military service members and government employees can join CLEAR+ at the discounted rate of $125/year."
+  },
+  {
+   "id": "V10",
+   "text": "CLEAR says members can add up to 3 adults for $125 each.",
+   "source_url": "https://www.clearme.com/how-it-works",
+   "quote": "add up to 3 adults for $125 each"
+  },
+  {
+   "id": "V11",
+   "text": "CLEAR advertises more than 150 CLEAR+ Lanes nationwide.",
+   "source_url": "https://www.clearme.com/how-it-works",
+   "quote": "Unlock access to over 150 CLEAR+ Lanes across 65 airports nationwide."
+  },
+  {
+   "id": "V12",
+   "text": "CLEAR advertises CLEAR+ Lanes across 65 airports.",
+   "source_url": "https://www.clearme.com/how-it-works",
+   "quote": "Unlock access to over 150 CLEAR+ Lanes across 65 airports nationwide."
+  },
+  {
+   "id": "V13",
+   "text": "ANC handled more than 5.5 million passengers in 2024.",
+   "source_url": "https://dot.alaska.gov/anc/passengers-press-releases.shtml",
+   "quote": "In 2024, ANC reinforced its global significance by handling over 5.5 million passengers"
+  }
+ ],
+ "fact_check": {
+  "by": "fact-checker",
+  "signed": [
+   "V01",
+   "V02",
+   "V03",
+   "V04",
+   "V05",
+   "V06",
+   "V07",
+   "V08",
+   "V09",
+   "V10",
+   "V11",
+   "V12",
+   "V13"
+  ],
+  "open_flags": []
+ }
+}
