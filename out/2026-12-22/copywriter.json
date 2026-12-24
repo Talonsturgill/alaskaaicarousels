@@ -1,0 +1,65 @@
+{
+  "post_copy": "60 to 120 meters up, a drone hangs over a Beaufort Sea ice road in daylight.\n\nA trained operator flies it. A dedicated observer watches the imagery for seals.\n\nOff to one side lies one ringed seal. No road work within 50 meters of it. A rerouted road keeps 150 meters from a suspected lair. A seal structure is marked within 15 meters of the road's edge.\n\nPull back to the road. Its weekly survey can be flown as well as driven, under a federal rule in force December 22nd. The Marine Mammal Commission asked for surveys at least once every three days. The rule keeps it weekly.\n\nPull back again to five Hilcorp sites through December 22nd, 2031.\n\nInside, the altitude band and ground distances drawn to scale, NMFS's two legal take counts and the cadence the Commission asked for.\n\nFive years in, what share of these surveys will be flown instead of driven?\n\n#BeaufortSea #RingedSeals #NorthSlope",
+  "hook_chars": 76,
+  "total_chars": 897,
+  "hashtags": ["#BeaufortSea", "#RingedSeals", "#NorthSlope"],
+  "first_comment": "Sources, primary first\nFederal Register (GPO govinfo), NMFS final rule FR Doc. 2026-26056, ringed seal incidental take regulations for Hilcorp Alaska's Beaufort Sea ice roads and trails, published December 22nd, 2026, https://www.govinfo.gov/content/pkg/FR-2026-12-22/html/2026-26056.htm\nEvery Alaska AI and technology decision we follow, each with its source and any live deadline, sits at https://alaskaaihq.com\nIf you work North Slope ice roads or run seal surveys, add what the rule text leaves out in a reply below.",
+  "document_title": "Drones Join the Seal Watch on Alaska's Beaufort Ice Roads",
+  "slide_copy_corrections": [
+    {
+      "slide": 4,
+      "field": "body",
+      "was": "That is the altitude the rule sets for a survey flight. The ceiling is under 457 meters, per FAA protocol. And a drone can't be flown directly over a seal hauled out on the ice.",
+      "now": "That is the altitude the rule sets for a survey flight. The ceiling is under 457 meters, per FAA protocol. A drone also can't be flown directly over a seal hauled out on the ice.",
+      "why": "House rule. The third sentence opened with 'And', a hard fail in caption_check.py on slide strings. 35 words, claims C05, C06, C08 unchanged."
+    },
+    {
+      "slide": 7,
+      "field": "body",
+      "was": "The Marine Mammal Commission asked for a seal survey at least once every three days. The final rule keeps it at once a week. NMFS also determined that sniffing dogs, used to find seals under snow, were impracticable. Seven comment letters came in.",
+      "now": "Seven comment letters came in. The Marine Mammal Commission asked for a seal survey at least once every three days. The final rule keeps it at once a week. Separately, NMFS determined that sniffing dogs used to find seals under snow were impracticable.",
+      "why": "C16 caution. 'NMFS also determined ... impracticable' sat right after the cadence lines, and 'also' tells the reader NMFS made an earlier impracticable finding, which reads as NMFS calling every third day impracticable. The critic's verdict killed caption B for the same adjacency. Now the letters line comes first and 'Separately' walls off C17. 44 words, claims C16, C17, C18 unchanged."
+    },
+    {
+      "slide": 8,
+      "field": "headline",
+      "was": "The rule counts 13 seals a year.",
+      "now": "The rule allows 13 takes a year.",
+      "why": "Accuracy and the take caution. C13 authorizes 13 takes a year, a legal count, not 13 seals. 'Counts 13 seals' reads as 13 animals harmed, and the body's own definition ('A take is a legal count') then contradicts the headline. Breaks as 'The rule allows' / '13 takes a year.' Claim C13 unchanged."
+    },
+    {
+      "slide": 5,
+      "field": "honesty tag",
+      "was": "DRAWN TO SCALE",
+      "now": "DISTANCES TO SCALE. / SEAL AND MARKER ENLARGED",
+      "why": "The showrunner's brief note overrides storyboard.md. Set as two lines. The seal and the stake are drawn larger than 2 px per m, so 'DRAWN TO SCALE' on its own overclaims."
+    },
+    {
+      "slide": 5,
+      "field": "tags",
+      "was": "(absent)",
+      "now": "SEAL / SUSPECTED LAIR",
+      "why": "Added per the showrunner's brief note. 'SUSPECTED LAIR' also restores C11's qualifier, which the headline '150 from a lair' leaves out. Claims C10, C11."
+    }
+  ],
+  "aftercare": [
+    "Post this draft Tuesday December 29th or Wednesday December 30th, 8 to 11am AKT. Tuesday through Thursday mornings are the strongest slots. Christmas Eve, the holiday weekend and New Year's Eve are weak. Drafts arrive daily and posting cadence is your call.",
+    "Paste the sources block as the first comment within 60 seconds of posting, with the govinfo URL as plain raw text.",
+    "Reply properly to every comment in the first 90 minutes, especially ice road crews, seal survey observers and permit staff answering the flown or driven question.",
+    "After 48 hours, write down saves, comments, shares and likes (in that order of weight) and compare them with the trailing median."
+  ],
+  "claims_used": ["C01", "C02", "C03", "C04", "C05", "C06", "C07", "C08", "C09", "C10", "C11", "C12", "C13", "C14", "C15", "C16", "C17", "C18", "C20"],
+  "deck_summary_line": "Inside, the altitude band and ground distances drawn to scale, NMFS's two legal take counts and the cadence the Commission asked for.",
+  "instagram_caption": "60 to 120 meters is the altitude band for drones now allowed in the weekly ringed seal survey on Hilcorp's Beaufort Sea ice roads. A trained operator flies. A dedicated observer watches the imagery. The federal rule took effect December 22nd and runs through December 22nd, 2031.\n#BeaufortSea #RingedSeals #NorthSlope",
+  "search_title": "Beaufort Sea Ringed Seal Surveys by Drone Under NMFS Rule",
+  "search_description": "An NMFS rule in force December 22nd lets drones help with the weekly ringed seal survey on Hilcorp's Beaufort Sea ice roads for five years.",
+  "voice": false,
+  "caption_meta": {
+    "opening_move": "SCENE",
+    "structure": "ZOOM",
+    "closing_move": "PREDICTION",
+    "hook_type": "altitude band in the first five words, scene at drone height"
+  },
+  "media_credits": "",
+  "notes_for_showrunner": "1) post_copy is out/2026-12-22/caption.txt copied byte for byte, hashtag line included, with no trailing newline added. If the file ends in a newline, keep the file as the source of truth. hook 76 and total 897 are the brief's figures, and I counted the hook myself at 76. I found no factual error in the caption, and no edit was made. 2) media_credits is empty. storyboard.md names no music track, and I couldn't list out/2026-12-22/room/ with a file-read tool, so fill it from music_log at render, with the MacLeod credit on every platform except Pinterest, as its own comment block, never in the post copy. 3) The drone-shadow device is dropped and no string I wrote mentions it. storyboard.md still carries it in the slide 01 and 03 wordless claims, the continuity table and the slide 05 and 06 depth plans. Make sure no alt text or wordless-claim text built from those lines ships. 4) The search_title is checked against config/search_titles.json (which stops at December 5th) and against runs/2026-12-23. I couldn't glob runs/*/copy.json for December 6th to 22nd, so run a duplicate check before publishing. 5) Word budget: slides 02 and 08 run past 50 words once labels are counted (site list and map labels on 02, row and field tags on 08). The cover (01), breather (06) and close (09) sit under 25 by design. I didn't cut them because the brief only allows corrections where a house rule breaks. 6) The search_description is supplied because claims.json's story line has no terminal period and says 'lets drones fly the survey', which leans away from C07's operator and observer. 7) The first comment has a single source because every claim the deck and caption use (C01 to C18, C20) traces to the govinfo final rule. 8) Slide 05 body says 'The lair gets a physical marker'. C12 says 'seal structure' (lairs and breathing holes). That is acceptable under the C11 note, but tighten it to 'The structure gets a physical marker' if a critic flags it."
+}

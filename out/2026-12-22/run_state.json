@@ -1,76 +1,112 @@
 {
- "run_date": "2026-12-22",
- "carousel_no": 142,
- "effort": "medium",
- "date_note": "Extra daytime run the owner fired by hand on the morning of December 24th (holiday double usage). Owner, same morning: this extra run must not block tonight's run, so it does not take today's slot and goes in an open one. Run date is therefore 2026-12-22 (run_guard CLEAR, no runs/2026-12-22; also the publication date of the lead's rule). It began under 2026-12-24 and was re-dated before any deck work; 2026-12-24 is left free for tonight's scheduled run. No velocity lane in this run, so tonight's posting windows stay open.",
- "phases": {
-  "wake": "done: out/2026-12-22/plan.md, out/2026-12-22/run_state.json",
-  "craft_refresh": "done: knowledge/FIELD_NOTES.md (2026-12-24 entry, 4 searches)",
-  "research": "done: out/2026-12-22/scouts/{maritime,science,power,policy,field,community}.json, out/2026-12-22/merged_findings.json; SCOUT GATE PASS (all six EMPTY_DECLARED, thin Christmas week, lead-eligible: field 1 NMFS FR 2026-26056 Dec 22, community 1 ProPublica Dec 21)",
-  "claims": "done: out/2026-12-22/claims.json (66 claims, claims_check PASS 66/66 usable, 47 primary; 6 stories surviving, lead-eligible: NMFS FR 2026-26056, ProPublica GCI part two)",
-  "docket": {
-   "status": "done",
-   "artifacts": [
-    "ledger/docket.json"
-   ],
-   "note": "25 items re-verified (18 rotten + 7 past 30d), staleness worklist now empty; Cordova Electric correction on ratepayer pledge; ask payload headroom 572 bytes"
-  },
-  "gas_watch": "done: out/2026-12-22/cron_health.json, out/2026-12-22/gaswatch_health.json, docs/ (site_build, site_signoff, gaswatch_pagecheck)",
-  "selection": "done: out/2026-12-22/selection.md, candidates.json, freshness.json (PASS, lead 2 days), story_guard.json (PARTIAL, x blocked by token false positive, 9 platforms clear), view_choices.json; lead nmfs-hilcorp-ringed-seal-drone-itr (FR Doc. 2026-26056), no secondary",
-  "directors_room": {
-   "status": "done",
-   "artifacts": [
-    "out/2026-12-22/storyboard.md",
-    "out/2026-12-22/selection.md",
-    "runs/2026-12-22/social_feedback.json"
-   ],
-   "note": "storyboard dossier_check PASS (9 dossiers, 0 fails, 0 warns); weekly social feedback: reader returned [] (no valid action), runs/2026-12-22/social_feedback.json = []; deck Reel room open separately at round voice (out/2026-12-22/room/)"
-  },
-  "copy": "pending",
-  "art_build": "pending",
-  "pixel_review": "pending",
-  "flow_review": "pending",
-  "assemble": "pending",
-  "scoring": "pending",
-  "ship": "pending",
-  "upgrade": "pending",
-  "gmail": "pending",
-  "retro": "pending",
-  "bills": {
-   "status": "done",
-   "note": "15 bills, all summaries current, moved empty, last_success 2026-12-24T13:56Z"
-  },
-  "governor": {
-   "status": "done",
-   "artifacts": [
-    "ledger/governor_ai.json"
-   ],
-   "note": "checked, nothing moved"
-  }
- },
- "phase_3_6": {
-  "site_signoff": "SITE SIGN-OFF: PASS, 360 pages, 18 checks",
-  "gaswatch_pagecheck": "GAS WATCH: PASS, read 2026-12-24, 142 days on record, chart present",
-  "gaswatch_live": "GAS WATCH LIVE: PASS, checked 2026-12-24T16:02:56Z, no repairs needed (source 2026-12-24T05:00 Alaska, 58.5 percent, cron success run 51609259573)",
-  "cron_health": "CRON HEALTH: PASS, 9 scheduled workflows checked (plus Pages, live bytes and outputs), no repairs needed",
-  "site_fixes": "SITE FIXES: none needed; looked at home, docket and gas watch at 1280 and 390 px after a full scroll: no overflow, no script errors, no hidden copy, meter matches tiles (58.5 percent, 7.61 of 13.0 Bcf)",
-  "note": "Rebuild before this phase produced no diff in docs/. Gas watch 'The gap' card heading predates the September 27th word ban (nothing published before it is rewritten) and site pages sit outside word_ban's enforced surfaces; left as is."
- },
- "phase_3_7": {
-  "status": "done",
-  "artifacts": [
-   "out/2026-12-22/view_scorecard.txt",
-   "ledger/views/scorecard.json",
-   "docs/views.json"
-  ],
-  "mode": "exploit",
-  "commit": "3a6c23cd4",
-  "collect": "38 live reads then rate limit (429); Facebook daily follows read failed 429, scored from stored follows",
-  "view_choices": "done: runs/2026-12-22/view_choices.json"
- },
- "social_feedback": {
-  "action": null,
-  "decision": "none",
-  "record": "runs/2026-12-22/social_feedback.json"
- }
+    "run_date": "2026-12-22",
+    "carousel_no": 142,
+    "effort": "medium",
+    "date_note": "Extra daytime run the owner fired by hand on the morning of December 24th (holiday double usage). Owner, same morning: this extra run must not block tonight's run, so it does not take today's slot and goes in an open one. Run date is therefore 2026-12-22 (run_guard CLEAR, no runs/2026-12-22; also the publication date of the lead's rule). It began under 2026-12-24 and was re-dated before any deck work; 2026-12-24 is left free for tonight's scheduled run. No velocity lane in this run, so tonight's posting windows stay open.",
+    "phases": {
+        "wake": "done: out/2026-12-22/plan.md, out/2026-12-22/run_state.json",
+        "craft_refresh": "done: knowledge/FIELD_NOTES.md (2026-12-24 entry, 4 searches)",
+        "research": "done: out/2026-12-22/scouts/{maritime,science,power,policy,field,community}.json, out/2026-12-22/merged_findings.json; SCOUT GATE PASS (all six EMPTY_DECLARED, thin Christmas week, lead-eligible: field 1 NMFS FR 2026-26056 Dec 22, community 1 ProPublica Dec 21)",
+        "claims": "done: out/2026-12-22/claims.json (66 claims, claims_check PASS 66/66 usable, 47 primary; 6 stories surviving, lead-eligible: NMFS FR 2026-26056, ProPublica GCI part two)",
+        "docket": {
+            "status": "done",
+            "artifacts": [
+                "ledger/docket.json"
+            ],
+            "note": "25 items re-verified (18 rotten + 7 past 30d), staleness worklist now empty; Cordova Electric correction on ratepayer pledge; ask payload headroom 572 bytes"
+        },
+        "gas_watch": "done: out/2026-12-22/cron_health.json, out/2026-12-22/gaswatch_health.json, docs/ (site_build, site_signoff, gaswatch_pagecheck)",
+        "selection": "done: out/2026-12-22/selection.md, candidates.json, freshness.json (PASS, lead 2 days), story_guard.json (PARTIAL, x blocked by token false positive, 9 platforms clear), view_choices.json; lead nmfs-hilcorp-ringed-seal-drone-itr (FR Doc. 2026-26056), no secondary",
+        "directors_room": {
+            "status": "done",
+            "artifacts": [
+                "out/2026-12-22/storyboard.md",
+                "out/2026-12-22/selection.md",
+                "runs/2026-12-22/social_feedback.json"
+            ],
+            "note": "storyboard dossier_check PASS (9 dossiers, 0 fails, 0 warns); weekly social feedback: reader returned [] (no valid action), runs/2026-12-22/social_feedback.json = []; deck Reel room open separately at round voice (out/2026-12-22/room/)"
+        },
+        "copy": {
+            "status": "done",
+            "artifacts": [
+                "out/2026-12-22/caption.txt",
+                "out/2026-12-22/copy.json",
+                "out/2026-12-22/copywriter.json",
+                "out/2026-12-22/caption_report.json"
+            ],
+            "note": "caption_check --copy PASS (897 chars, hook 76, 70 copy fields, 0 fails 0 warns); style_lint clean on first_comment, instagram_caption, search_title, search_description, document_title, deck_summary_line; search_title unique (141 earlier titles); 5 slide corrections applied to copy.json and storyboard.md; media_credits empty until the Reel track is picked; copy_sync_check owed after render"
+        },
+        "art_build": "pending",
+        "pixel_review": "pending",
+        "flow_review": "pending",
+        "assemble": "pending",
+        "scoring": "pending",
+        "ship": "pending",
+        "upgrade": "pending",
+        "gmail": "pending",
+        "retro": "pending",
+        "bills": {
+            "status": "done",
+            "note": "15 bills, all summaries current, moved empty, last_success 2026-12-24T13:56Z"
+        },
+        "governor": {
+            "status": "done",
+            "artifacts": [
+                "ledger/governor_ai.json"
+            ],
+            "note": "checked, nothing moved"
+        }
+    },
+    "phase_3_6": {
+        "site_signoff": "SITE SIGN-OFF: PASS, 360 pages, 18 checks",
+        "gaswatch_pagecheck": "GAS WATCH: PASS, read 2026-12-24, 142 days on record, chart present",
+        "gaswatch_live": "GAS WATCH LIVE: PASS, checked 2026-12-24T16:02:56Z, no repairs needed (source 2026-12-24T05:00 Alaska, 58.5 percent, cron success run 51609259573)",
+        "cron_health": "CRON HEALTH: PASS, 9 scheduled workflows checked (plus Pages, live bytes and outputs), no repairs needed",
+        "site_fixes": "SITE FIXES: none needed; looked at home, docket and gas watch at 1280 and 390 px after a full scroll: no overflow, no script errors, no hidden copy, meter matches tiles (58.5 percent, 7.61 of 13.0 Bcf)",
+        "note": "Rebuild before this phase produced no diff in docs/. Gas watch 'The gap' card heading predates the September 27th word ban (nothing published before it is rewritten) and site pages sit outside word_ban's enforced surfaces; left as is."
+    },
+    "phase_3_7": {
+        "status": "done",
+        "artifacts": [
+            "out/2026-12-22/view_scorecard.txt",
+            "ledger/views/scorecard.json",
+            "docs/views.json"
+        ],
+        "mode": "exploit",
+        "commit": "3a6c23cd4",
+        "collect": "38 live reads then rate limit (429); Facebook daily follows read failed 429, scored from stored follows",
+        "view_choices": "done: runs/2026-12-22/view_choices.json"
+    },
+    "social_feedback": {
+        "action": null,
+        "decision": "none",
+        "record": "runs/2026-12-22/social_feedback.json"
+    },
+    "phase_6": {
+        "voice_mode": {
+            "voice": false,
+            "reason": "standard voice"
+        },
+        "assignments": {
+            "director_1": "SCENE / ZOOM / PREDICTION",
+            "director_2": "THE ABSURD DETAIL / Q AND A / WHO DECIDES"
+        },
+        "briefs": [
+            "out/2026-12-22/briefs/6-2-caption-shared.md",
+            "out/2026-12-22/briefs/6-2-caption-director-1.md",
+            "out/2026-12-22/briefs/6-2-caption-director-2.md"
+        ],
+        "copy": {
+            "post_copy_equals_caption_txt": true,
+            "caption_sha_prefix": "a6d38fca",
+            "search_title": "Beaufort Sea Ringed Seal Surveys by Drone Under NMFS Rule",
+            "voice": false,
+            "caption_meta": {
+                "opening_move": "SCENE",
+                "structure": "ZOOM",
+                "closing_move": "PREDICTION"
+            },
+            "media_credits": "pending: no track chosen yet (music_log at Reel render)"
+        }
+    }
 }

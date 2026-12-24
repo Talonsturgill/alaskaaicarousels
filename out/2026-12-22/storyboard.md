@@ -170,7 +170,7 @@ Tonal arc: high and bright from 01, cooler and flatter on the map of 02, raking 
 1. **Beat.** The band, to scale. Inherits "how high?", plants "and on the ground?".
 2. **COPY**
 - headline `The band is 60 to 120 meters.` (C05), broken `The band is` / `60 to 120 meters.`
-- body `That is the altitude the rule sets for a survey flight. The ceiling is under 457 meters, per FAA protocol. And a drone can't be flown directly over a seal hauled out on the ice.` (C05, C06, C08), 34 words
+- body `That is the altitude the rule sets for a survey flight. The ceiling is under 457 meters, per FAA protocol. A drone also can't be flown directly over a seal hauled out on the ice.` (C05, C06, C08), 34 words
 - ruler tag 1 `120 M` (C05)
 - ruler tag 2 `60 M` (C05)
 - ruler tag 3 `UNDER 457 M` (C06)
@@ -209,7 +209,9 @@ Tonal arc: high and bright from 01, cooler and flatter on the map of 02, raking 
 - ring tag 2 `150 M` (C11)
 - marker tag `MARKER, WITHIN 15 M` (C12)
 - route tag `OLD ROUTE`
-- honesty tag `DRAWN TO SCALE`
+- seal tag `SEAL` (C10)
+- lair tag `SUSPECTED LAIR` (C11)
+- honesty tag, two lines `DISTANCES TO SCALE.` / `SEAL AND MARKER ENLARGED`
 - scale bar label `100 M` (design) [design]
 - counter `05 / 09`, site fixture `alaskaaihq.com`
 3. **Reader takeaway.** Three ground distances protect a seal: 50, 150 and 15 meters.
@@ -265,7 +267,7 @@ Tonal arc: high and bright from 01, cooler and flatter on the map of 02, raking 
 1. **Beat.** What was asked for and not written in. Inherits "is weekly enough?", plants "and what does the rule allow to go wrong?".
 2. **COPY**
 - headline `Asked for every third day. Kept weekly.` (C16), broken `Asked for every third day.` / `Kept weekly.`
-- body `The Marine Mammal Commission asked for a seal survey at least once every three days. The final rule keeps it at once a week. NMFS also determined that sniffing dogs, used to find seals under snow, were impracticable. Seven comment letters came in.` (C16, C17, C18), 43 words
+- body `Seven comment letters came in. The Marine Mammal Commission asked for a seal survey at least once every three days. The final rule keeps it at once a week. Separately, NMFS determined that sniffing dogs used to find seals under snow were impracticable.` (C16, C17, C18), 43 words
 - row tag 1 `WEEKLY, IN THE RULE` (C16, C04)
 - row tag 2 `EVERY THIRD DAY, ASKED` (C16)
 - trail tag `SNIFFING DOGS, NOT REQUIRED` (C17)
@@ -295,7 +297,7 @@ Tonal arc: high and bright from 01, cooler and flatter on the map of 02, raking 
 
 1. **Beat.** The ledger: what the rule allows. Inherits "what can go wrong?", plants "for how long?".
 2. **COPY**
-- headline `The rule counts 13 seals a year.` (C13), broken `The rule counts` / `13 seals a year.`
+- headline `The rule allows 13 takes a year.` (C13), broken `The rule allows` / `13 takes a year.`
 - body `A take is a legal count. NMFS authorized 65 takes by harassment over five years, and four by serious injury or death. It put that at under 0.01 percent of the ringed seal stock.` (C13, C14, C15), 34 words
 - field tag 1 `65 BY HARASSMENT, 13 A YEAR` (C13)
 - field tag 2 `4 BY SERIOUS INJURY OR DEATH` (C14)

@@ -1,0 +1,80 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#EEF3F6}
+canvas#art{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:1}
+.t{position:absolute;z-index:3}
+h1{left:80px;top:500px;width:700px;font-family:"Fraunces",serif;font-weight:560;font-size:104px;line-height:0.98;letter-spacing:-0.02em;color:#15212D;font-variation-settings:"opsz" 144,"SOFT" 0,"WONK" 0}
+.deck{left:80px;top:852px;width:560px;font-family:"Space Grotesk",sans-serif;font-weight:500;font-size:34px;line-height:1.3;color:#2B3B4A}
+.counter{right:80px;top:74px;font-family:"JetBrains Mono",monospace;font-weight:500;font-size:22px;color:#4A5E70}
+.site{left:80px;top:1274px;font-family:"JetBrains Mono",monospace;font-weight:500;font-size:22px;color:#4A5E70}
+</style></head>
+<body data-ink='[{"hex":"#FFC72C","means":"what the rule gives the seal","state":"present"}]'>
+<canvas id="art" width="2160" height="2700"></canvas>
+<h1 class="t" id="hl">60 to 120 meters up,<br>drones join<br>the seal watch.</h1>
+<p class="t deck" id="dk">A new federal rule for Hilcorp's Beaufort Sea ice roads.</p>
+<div class="t counter" data-decorative>01 / 09</div>
+<div class="t site" data-decorative>alaskaaihq.com</div>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/aktype.js"></script>
+<script src="@@ASSETS@@/js/akpost.js"></script>
+<script src="@@ASSETS@@/js/akiceroad.js"></script>
+<script type="module">
+window.renderReady = (async () => {
+  await document.fonts.ready;
+  AK.fitText(document.getElementById("hl"), { min: 80, max: 96, maxLines: 3 });
+  AK.reseed(20261222 + 1);
+  const THREE = await import('@@ASSETS@@/js/three.module.min.js');
+  const AKT = (await import('@@ASSETS@@/js/akthree.js')).init(THREE);
+  const ROAD = await import('@@ASSETS@@/js/akiceroad3d.js');
+  const DRONE = await import('@@ASSETS@@/js/akdrone.js');
+  const cv = document.getElementById('art'), cx = cv.getContext('2d');
+  if (!AKT.webglOK()) { fallback(cx); return true; }
+  const R = AKT.setup(cv, { w: 1080, h: 1350, exposure: 1.0, supersample: 3, softShadows: 5 });
+  /* the left apron under the headline is kept smooth: x from -40 to -7 m, z from -8 to -40 */
+  const quiet = (x, z) => { const a = AKICE.ss(-9.5, -12.5, x) * AKICE.ss(-8, -13, z) * AKICE.ss(-260, -190, z); return 1 - 0.94 * a; };
+  const road = ROAD.build(THREE, AKT, R, {
+    crust: 0.07,
+    sun: { bearing: -64, el: 9, color: 0xfffcf6, intensity: 15.5 },
+    sky: { zenith: '#A9C3E2', mid: '#CFDEEE', horizon: '#F6F2E8' }, hemi: 0.62, hemiSky: '#7FA6D6', hemiGround: '#C8D8E8', fog: [140, 2400], quiet,
+    glow: '#FFF6E4', glowAmt: 0.55, shadowAt: [-2, 0, -18], shadowSize: 36 });
+  /* camera: eye level on the left shoulder, looking down the road */
+  AKT.frame(R, { from: [-8, 4.6, 6], look: [-15, -4.14, -60], fov: 36 });
+  const STAKE_NEAR = road.stake(-7.1, -3.0, { h: 1.75, w: 0.11, yaw: 0.9, lean: -0.03 });
+  road.stake(7.3, -26, { yaw: 0.3 }); road.stake(7.4, -90, { yaw: 0.7 });
+  const SEAL = road.seal(-52, -150, 0.5, 1.7);
+  const drone = DRONE.build(THREE, AKT, { scale: 12, spin: true });
+  drone.position.set(-4.5, 10.4, -45); drone.traverse(m => { if (m.isMesh) m.castShadow = false; }); drone.rotation.set(0.1, 2.5, -0.06);
+  AKT.add(R, drone, { receive: false });
+  const snap = await AKT.snapshot(R);
+  if (!snap.ok) { fallback(cx); return true; }
+  cx.setTransform(2, 0, 0, 2, 0, 0);
+  /* thin-lens: the near stake goes out of focus */
+  const sb = AKT.screenBox(R, STAKE_NEAR, { pad: 26 });
+  (function defocus() { return;
+    const x0 = Math.max(0, Math.floor(sb.x)), y0 = Math.max(0, Math.floor(sb.y)), w = Math.min(1080 - x0, Math.ceil(sb.w)), h = Math.min(1350 - y0, Math.ceil(sb.h));
+    const off = document.createElement('canvas'); off.width = w * 2; off.height = h * 2;
+    const oc = off.getContext('2d'); oc.filter = 'blur(13px)'; oc.drawImage(cv, x0 * 2, y0 * 2, w * 2, h * 2, 0, 0, w * 2, h * 2);
+    const m = document.createElement('canvas'); m.width = w * 2; m.height = h * 2; const mc = m.getContext('2d');
+    mc.filter = 'blur(26px)'; mc.fillStyle = '#000'; mc.fillRect(52, 52, w * 2 - 104, h * 2 - 104);
+    oc.filter = 'none'; oc.globalCompositeOperation = 'destination-in'; oc.drawImage(m, 0, 0);
+    cx.drawImage(off, x0, y0, w, h);
+  })();
+  AKICE.grade(cx, { seed: 20261223, contrast: 1.04 });
+  AKPOST.holdInk(cx, { hex: '#FFC72C', rect: [sb.x, sb.y, sb.w, 220] });
+  const db = AKT.screenBox(R, drone, { pad: 4 }), se = AKT.screenBox(R, SEAL, { pad: 4 });
+  window.__ice = { stake: sb, drone: db, seal: se };
+  window.__akMotifs = [
+    { what: "the survey drone over the road", rect: [Math.round(db.x), Math.round(db.y), Math.round(db.w), Math.round(db.h)] },
+    { what: "the marker stake, near and out of focus", rect: [Math.round(Math.max(0, sb.x)), Math.round(sb.y), Math.round(Math.min(sb.w, 1080 - sb.x)), 200] }
+  ];
+  return true;
+  function fallback(c) {
+    c.setTransform(2, 0, 0, 2, 0, 0);
+    const g = c.createLinearGradient(0, 0, 0, 420); g.addColorStop(0, '#A9C3E2'); g.addColorStop(1, '#F6F2E8');
+    c.fillStyle = g; c.fillRect(0, 0, 1080, 420); c.fillStyle = '#EEF3F6'; c.fillRect(0, 420, 1080, 930);
+    c.fillStyle = '#BCCDD4'; c.beginPath(); c.moveTo(640, 420); c.lineTo(660, 420); c.lineTo(1080, 1350); c.lineTo(420, 1350); c.closePath(); c.fill();
+  }
+})();
+</script></body></html>

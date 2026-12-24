@@ -1,0 +1,35 @@
+{
+  "slides": [
+    {
+      "file": "slide-05.html",
+      "fails": [],
+      "warns": [],
+      "motifs": [
+        "'the marker stake, 15 m off the road edge': canvas 80.4 dE, page 81.3 dE, 100% of its rect is clear of opaque DOM",
+        "'the 150 m gold ring, left arc beside the road': canvas 80.2 dE, page 80.2 dE, 100% of its rect is clear of opaque DOM",
+        "'the 50 m gold ring, right arc': canvas 80.3 dE, page 80.7 dE, 100% of its rect is clear of opaque DOM",
+        "'the marker, 15 m from the road edge, in px': canvas 71.0 dE, page 80.2 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "fits": [
+        "hl '50 meters from a seal.150 from a lair.' fits 2/2 lines at 65.5px",
+        "bd 'Find a seal and work can't happen within 50 ' fits 5/6 lines at 28.5px"
+      ],
+      "asserts": [
+        "'the 150 m ring, radius in px at 2 px per m' holds: 300 vs 300 px (within 0.5)",
+        "'the 50 m ring, radius in px at 2 px per m' holds: 100 vs 100 px (within 0.5)",
+        "'the marker, 15 m from the road edge, in px' holds: 30 vs 30 px (within 0.5)",
+        "'the road edge never enters the 150 m ring (clearance past 300 px)' holds: 320 vs 340 px (within 20)",
+        "'the 100 m scale bar in px' holds: 200 vs 200 px (within 0.5)"
+      ]
+    }
+  ],
+  "fails": 0,
+  "warns": 0,
+  "verdict": "PASS",
+  "reuse": {
+    "limit": 3,
+    "recorded": 1,
+    "helpers": [],
+    "functions": []
+  }
+}
