@@ -181,12 +181,16 @@
    "deck_reel": "still in room; deck shipped ahead, Reel not in this commit"
   },
   "upgrade": {
-   "status": "in_progress",
+   "status": "done",
    "retro": "out/2026-12-23/automation_retro.md",
    "machine_due": "DUE (last pass 2026-12-15, 133 queued)",
    "digest": "out/2026-12-23/week_digest.md",
    "brief": "out/2026-12-23/briefs/12-1-upgrade-engineer-1.md",
-   "queued": "8 new, 3 repeats raised"
+   "queued": "8 new, 3 repeats raised",
+   "commit": "73e2e435a",
+   "sha_followup": "785e5fea5",
+   "upgrades": 4,
+   "cost": "runs/2026-12-23/cost.json"
   },
   "gmail": "pending",
   "retro": "pending",

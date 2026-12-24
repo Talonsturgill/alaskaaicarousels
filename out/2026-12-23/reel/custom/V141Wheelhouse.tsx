@@ -6,9 +6,11 @@ import type {RScene} from '../World';
 import {SETS} from '../sets/sets';
 import {PLAN_MIX} from './V141Bank_img';
 import {GOLD, ICE, ramp, wf} from './V141Util';
-import {Tag} from './V141Common';
+import {Ink, Tag} from './V141Common';
 
-// No.141, scene "wheelhouse" (s2-a, s6-a). A night wheelhouse: window over dark water, the console,
+// No.141 r2, scene "wheelhouse" (s2-a, s6-a). In s6-a the gold cell lights on "cell", the deckhand
+// leans in on "fish", and on "protect" the cell's rock edge lights in ice with ABOUT 78% PRECISE on it.
+// A night wheelhouse: window over dark water, the console,
 // the chart plotter on its pedestal, and the kit's deckhand rig standing at it (marine work). The set
 // is drawn here in the puppet's own world units (feet on y = 0), so the kit's invisible "screen" chip
 // (x 700, y -450) is the plotter's centre and the deckhand's taps land on it.
@@ -39,10 +41,10 @@ const V141Wheelhouse: React.FC<Props> = ({film, shot, frame, scene}) => {
 
   const on = id === 's2-a' ? ramp(frame, wf(film, 'l2', 'get'), 10) : 1;
   const bloom = id === 's2-a' ? Math.max(0, 1 - Math.abs(frame - wf(film, 'l2', 'get') - 4) / 14) : 0;
-  const f30 = id === 's6-a' ? wf(film, 'l6', '30') : 1e9;
+  const f30 = id === 's6-a' ? wf(film, 'l6', 'cell') : 1e9;
   const fpro = id === 's6-a' ? wf(film, 'l6', 'protect') : 1e9;
   const cellOn = ramp(frame, f30, 6);
-  const ringOn = ramp(frame, fpro, 10);
+  const ringOn = ramp(frame, fpro - 6, 6);
   const glint = (i: number) => 0.25 + 0.25 * Math.sin(frame / 9 + i * 1.7);
   // cell on the plotter: the screen shows PLAN_MIX (300 m); the 30 m cell at its centre
   const cell = SH * 0.1;
@@ -107,11 +109,16 @@ const V141Wheelhouse: React.FC<Props> = ({film, shot, frame, scene}) => {
               stroke={GOLD} strokeWidth={2.2} opacity={cellOn} />
           )}
           {ringOn > 0 && (
-            <circle cx={SX} cy={SY} r={lerp(60, cell * 1.25, EASE.decel(ringOn))} fill="none" stroke={ICE} strokeWidth={2}
-              strokeDasharray="5 4" opacity={ringOn} />
+            <line x1={SX + cell / 2} y1={SY - cell / 2} x2={SX + cell / 2} y2={SY - cell / 2 + cell * ringOn} stroke={ICE} strokeWidth={2.6} strokeLinecap="round" />
           )}
           <circle cx={SX} cy={SY} r={420} fill="url(#v141glow)" opacity={0.18 * on + 0.25 * bloom} style={{mixBlendMode: 'screen'}} />
         </g>
+        {id === 's6-a' && ringOn > 0 && (
+          <g>
+            <line x1={760} y1={612} x2={540 + (SX + cell / 2 - c.cx) * c.z} y2={960 + (SY - c.cy) * c.z} stroke={ICE} strokeWidth={3} opacity={0.85 * ringOn} />
+            <Ink text="ABOUT 78% PRECISE" x={883} y={590} f={frame} by={fpro} dur={6} size={48} anchor="end" />
+          </g>
+        )}
         <Tag text="ILLUSTRATION" />
       </svg>
     </div>

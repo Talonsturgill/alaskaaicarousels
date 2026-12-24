@@ -137,3 +137,8 @@
 - validate PASS 0 notes; `submit plan out/2026-12-23/reel/scene_plan_r2.json` accepted (plan_sha e6028c98, now room/scene_plan.json), round animatic.
 - Brief: briefs/8-2-producer-animatic-2.md (velocity-producer as Reel producer; reuses reel/custom/, writes film_r2.json, video/animatic_r2.mp4, stills_r2/index.json, room/handoff.md).
 - Next Reel runner: read room/handoff.md, then fact-checker + video-judge on the animatic (judge's first score releases the plan at cap), then render + cut. Nothing committed (Phase 12 runner merging #716).
+- Phase 12 step 1 DONE: run_cost phase 12 marked; trend_check offender Artwork craft (3/10, STALE). automation_retro.md written (out/ and runs/2026-12-23/). MACHINE_QUEUE: 8 new items (missed nights, prune 403, ask payload, PDF partial alpha, review cap ordering, kit voice range, sfx gain, deck-reel-producer), repeats raised on voice_takes (1), velocity length tail (1), director_room route back (2).
+- run_cost report run early: runs/2026-12-23/cost.json ($169.21, review 12 percent OVER cap; video-judge $9.50, pixel-critic $5.62). Re-run it at step 4b.
+- Commit 1765c5f42 retro(2026-12-23) pushed to claude/carousel-2026-12-23 (PR #716). Checkpoint phase12_retro saved. run_state upgrade in_progress.
+- machine_due DUE (last pass 2026-12-15). week_digest.md written. SPAWN upgrade-engineer: briefs/12-1-upgrade-engineer-1.md (it does not commit; room/ and reel/ off limits).
+- Next runner: Phase 12 step 4: upgrade(2026-12-23) commit of its changes (exclude out/ room/reel), SHA follow-up into ledger/upgrades.json, recopy automation_retro.md to runs/, 4b cost report + commit, CI wait, ledger_guard, merge #716, step 6 spot URLs. Mark run_state upgrade done.

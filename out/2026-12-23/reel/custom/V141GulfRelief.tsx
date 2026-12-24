@@ -3,11 +3,11 @@ import {EASE, H, W, clamp01, lerp} from '../core';
 import type {Cam, FilmData, NShot} from '../core';
 import type {RScene} from '../World';
 import {MONO} from '../props/props';
-import {GULF_IMG, HAZE_IMG, KODIAK_IMG, LATTICE, V141_META} from './V141Img';
+import {GULF_IMG, KODIAK_IMG, LATTICE, V141_META} from './V141Img';
 import {ABYSS, ICE, LABEL, RUST, SNOW, plane, planeCss, ramp, wf} from './V141Util';
 import {GoldPoint, Ink} from './V141Common';
 
-// No.141, scene "gulf" (s1-a, s1-b, s1-c). The real Gulf of Alaska floor: ak-npacific-dem with the
+// No.141 r2, scene "gulf" (s1-b, s1-c). The real Gulf of Alaska floor: ak-npacific-dem with the
 // ak-kodiak-dem over the Kodiak shelf, projected through akProject's conicEqualArea at w = 3580
 // (map-local px). P is the deck's point P (151.95 W, 57.551 N). GULF OF ALASKA is drawn at the
 // map-local point declared in out/2026-12-23/reel/map.json (geo_check). No substrate fill on this map:
@@ -28,18 +28,15 @@ const along = (i: number): [number, number] => [PX + D[0] * i * STEP, PY + D[1] 
 type View = {fx: number; fy: number; s: number; tilt: number; sx: number; sy: number};
 
 const view = (id: string, t: number): View => {
-  if (id === 's1-a') {
-    const k = EASE.standard(t);
-    return {fx: lerp(2300, 2252, k), fy: lerp(1440, 1492, k), s: lerp(0.98, 1.22, k), tilt: 0, sx: 540, sy: 700};
-  }
   if (id === 's1-b') {
+    // the match cut: P sits where the bank's gold cell sat (520, 935), then the camera trucks along
     const k = EASE.inOut(t);
-    const [ax, ay] = along(lerp(-6, 16, k));
-    return {fx: ax, fy: ay, s: lerp(3.0, 3.35, k), tilt: 0, sx: 540, sy: 640};
+    const [ax, ay] = along(lerp(0, 14, k));
+    return {fx: ax, fy: ay, s: lerp(3.0, 3.35, k), tilt: 0, sx: lerp(520, 540, k), sy: lerp(935, 700, k)};
   }
   const k = EASE.inOut(t);
-  const [ax, ay] = along(lerp(16, 34, k));
-  return {fx: ax, fy: ay, s: lerp(3.35, 1.9, k), tilt: lerp(0, 54, k), sx: 540, sy: lerp(640, 760, k)};
+  const [ax, ay] = along(lerp(14, 34, k));
+  return {fx: ax, fy: ay, s: lerp(3.35, 1.9, k), tilt: lerp(0, 54, k), sx: lerp(260, 470, k), sy: lerp(700, 780, k)};
 };
 
 const V141GulfRelief: React.FC<Props> = ({film, shot, frame}) => {
@@ -47,19 +44,11 @@ const V141GulfRelief: React.FC<Props> = ({film, shot, frame}) => {
   const t = clamp01((frame - shot.from) / Math.max(1, shot.dur));
   const v = view(id, t);
   const o = {ox: v.fx, oy: v.fy, sx: v.sx, sy: v.sy, s: v.s, tilt: v.tilt, persp: 4000};
-  const f12 = wf(film, 'l1', '12');
-  const fNoaa = wf(film, 'l1', 'NOAA', 0.2);
+  const fNoaa = wf(film, 'l1', 'NOAA');
+  const fFish = wf(film, 'l1', "Fisheries'");
   const fAI = wf(film, 'l1', 'AI');
   const fAk = wf(film, 'l1', 'Alaska');
   const fFloor = wf(film, 'l1', 'floor');
-
-  // rust haze: spreads from P on "12"
-  const hz = ramp(frame, f12 - 2, 20);
-  const hzR = 40 + 1100 * hz;
-  const hazeOp = id === 's1-a' ? 0.85 : 0.55;
-  const pmx = PX - G[0];
-  const pmy = PY - G[1];
-  const mask = `radial-gradient(circle at ${pmx}px ${pmy}px, black ${hzR * 0.75}px, transparent ${hzR}px)`;
 
   // lattice: races out along the track on "AI", drapes down the shelf break on "floor"
   const lat: React.ReactNode[] = [];
@@ -87,13 +76,17 @@ const V141GulfRelief: React.FC<Props> = ({film, shot, frame}) => {
   const tB = plane(...along(id === 's1-c' ? 70 : 30), o);
   const trackOn = ramp(frame, fAI - 6, 10);
 
-  const p = plane(PX, PY, o);
-  // ping ring, already expanding at frame 0
+  // the gold point: on P, and on "floor" it rides down the track onto the shelf break
+  const ride = id === 's1-c' ? EASE.inOut(clamp01((frame - (fFloor - 4)) / 14)) : 0;
+  const [gx, gy] = along(30 * ride);
+  const p0 = plane(gx, gy, o);
+  const p = {x: p0.x, y: p0.y + (900 / 5200) * 70 * sag * p0.k * ride, k: p0.k};
+  // ping ring, still pulsing out of the point
   const period = 42;
   const ph = ((frame + 14) % period) / period;
   const ph2 = ((frame + 14 + period / 2) % period) / period;
   const lbl = plane(GULF_LABEL_LOCAL[0], GULF_LABEL_LOCAL[1], o);
-  const titleOp = id === 's1-c' ? 1 - ramp(frame, shot.from + 6, 18) : 1;
+  const titleOp = id === 's1-c' ? 1 - ramp(frame, shot.from + 4, 14) : 1;
 
   return (
     <div style={{position: 'absolute', left: 0, top: 0, width: W, height: H, overflow: 'hidden', background: ABYSS}}>
@@ -101,9 +94,7 @@ const V141GulfRelief: React.FC<Props> = ({film, shot, frame}) => {
         <img src={GULF_IMG} style={{position: 'absolute', left: G[0], top: G[1], width: G[2] - G[0], height: G[3] - G[1]}} />
         <img src={KODIAK_IMG} style={{position: 'absolute', left: KB[0], top: KB[1], width: KB[2] - KB[0], height: KB[3] - KB[1],
           WebkitMaskImage: 'radial-gradient(ellipse at 50% 50%, black 62%, transparent 72%)', opacity: clamp01((v.s - 1.4) / 1.0)}} />
-        <img src={HAZE_IMG} style={{position: 'absolute', left: G[0], top: G[1], width: G[2] - G[0], height: G[3] - G[1],
-          WebkitMaskImage: mask, opacity: hz > 0 ? hazeOp : 0}} />
-      </div>
+</div>
       {/* depth fog toward the far edge when the camera tilts */}
       <div style={{position: 'absolute', left: 0, top: 0, width: W, height: H,
         background: `linear-gradient(180deg, rgba(2,10,18,${Math.min(1, 1.4 * sag)}) 0%, rgba(2,10,18,${Math.min(1, 1.2 * sag)}) 22%, rgba(6,25,42,${0.5 * sag}) 40%, rgba(6,25,42,0) 58%)`}} />
@@ -114,23 +105,22 @@ const V141GulfRelief: React.FC<Props> = ({film, shot, frame}) => {
         <circle cx={p.x} cy={p.y} r={30 + 190 * ph} fill="none" stroke={ICE} strokeWidth={3} opacity={0.75 * (1 - ph)} />
         <circle cx={p.x} cy={p.y} r={30 + 190 * ph2} fill="none" stroke={ICE} strokeWidth={2} opacity={0.45 * (1 - ph2)} />
         <GoldPoint x={p.x} y={p.y} />
-        {id === 's1-a' && (
+        {id === 's1-b' && (
           <g>
-            <line x1={p.x} y1={p.y + 26} x2={p.x} y2={p.y + 26 + 120 * ramp(frame, f12, 8)} stroke={SNOW} strokeWidth={2} opacity={0.8} />
-            <Ink text="ABOUT 12% ERROR" x={540} y={p.y + 222} f={frame} at={f12} size={64} anchor="middle" accent={RUST} />
+            <Ink text="ABOUT 12%" x={510} y={462} f={frame} by={0} dur={0} size={96} anchor="middle" accent={RUST} />
+            <Ink text="ERROR" x={510} y={576} f={frame} by={0} dur={0} size={96} anchor="middle" />
+            <Ink text="WHOLE MAP" x={510} y={662} f={frame} by={0} dur={0} size={48} anchor="middle" color={LABEL} />
           </g>
         )}
+        {/* NOAA FISHERIES in a padded title box, lower left, fully typed by "Fisheries" */}
+        <g opacity={titleOp * ramp(frame, fNoaa - 2, 4)}>
+          <rect x={120} y={1004} width={560} height={100} rx={10} fill={ABYSS} opacity={0.78} stroke={ICE} strokeOpacity={0.7} strokeWidth={2} />
+        </g>
         <g opacity={titleOp}>
-          {frame >= fNoaa - 1 && (
-            <g opacity={ramp(frame, fNoaa - 1, 6)}>
-              <rect x={64} y={176} width={560} height={2} fill={ICE} opacity={0.8} />
-              <rect x={64} y={300} width={560 * ramp(frame, fNoaa - 1, 10)} height={2} fill={ICE} opacity={0.8} />
-            </g>
-          )}
-          <Ink text="NOAA FISHERIES" x={84} y={272} f={frame} at={fNoaa - 1} size={56} plate={false} />
+          <Ink text="NOAA FISHERIES" x={150} y={1074} f={frame} by={fFish} dur={Math.max(2, fFish - fNoaa)} size={56} plate={false} />
         </g>
         {id === 's1-c' && (
-          <Ink text="GULF OF ALASKA" x={lbl.x} y={lbl.y} f={frame} at={fAk} size={50} anchor="middle" color={SNOW} />
+          <Ink text="GULF OF ALASKA" x={lbl.x} y={lbl.y} f={frame} by={fAk} size={50} anchor="middle" color={SNOW} />
         )}
       </svg>
     </div>

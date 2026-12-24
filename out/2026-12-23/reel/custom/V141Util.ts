@@ -39,9 +39,11 @@ export const pick = (n: number, k: number, seed: number): Set<number> => {
 // CSS-style 3D plane: a point (x, y) in plane px, the plane drawn with its origin (ox, oy) at screen
 // (sx, sy), scaled by s, tilted back by `tilt` degrees about the horizontal axis through the origin,
 // seen through a perspective distance `persp`. Returns screen px and the local scale there.
-export const plane = (x: number, y: number, o: {ox: number; oy: number; sx: number; sy: number; s: number; tilt: number; persp: number}) => {
-  const dx = (x - o.ox) * o.s;
-  const dy = (y - o.oy) * o.s;
+export const plane = (x: number, y: number, o: {ox: number; oy: number; sx: number; sy: number; s: number; tilt: number; persp: number; rot?: number}) => {
+  const r = ((o.rot || 0) * Math.PI) / 180;
+  const ux = x - o.ox, uy = y - o.oy;
+  const dx = (ux * Math.cos(r) - uy * Math.sin(r)) * o.s;
+  const dy = (ux * Math.sin(r) + uy * Math.cos(r)) * o.s;
   const t = (o.tilt * Math.PI) / 180;
   const yy = dy * Math.cos(t);
   const zz = dy * Math.sin(t); // CSS rotateX: z' = y sin t, so points above the origin (dy < 0) recede
@@ -50,10 +52,10 @@ export const plane = (x: number, y: number, o: {ox: number; oy: number; sx: numb
 };
 
 // The same plane as a CSS transform for a div whose own top-left is plane (0, 0).
-export const planeCss = (o: {ox: number; oy: number; sx: number; sy: number; s: number; tilt: number; persp: number}) => ({
+export const planeCss = (o: {ox: number; oy: number; sx: number; sy: number; s: number; tilt: number; persp: number; rot?: number}) => ({
   position: 'absolute' as const,
   left: 0,
   top: 0,
   transformOrigin: '0 0',
-  transform: `translate(${o.sx}px, ${o.sy}px) perspective(${o.persp}px) rotateX(${o.tilt}deg) scale(${o.s}) translate(${-o.ox}px, ${-o.oy}px)`,
+  transform: `translate(${o.sx}px, ${o.sy}px) perspective(${o.persp}px) rotateX(${o.tilt}deg) scale(${o.s}) rotate(${o.rot || 0}deg) translate(${-o.ox}px, ${-o.oy}px)`,
 });

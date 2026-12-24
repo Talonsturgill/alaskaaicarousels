@@ -4,14 +4,15 @@ import type {Cam, FilmData, NShot} from '../core';
 import type {RScene} from '../World';
 import {GULF_IMG, KODIAK_IMG, V141_META} from './V141Img';
 import {PLAN_MIX, PLAN_ROCK, PLAN_SAND} from './V141Bank_img';
-import {ABYSS, GOLD, ICE, RUST, SNOW, pick, ramp, wf} from './V141Util';
+import {ABYSS, GOLD, ICE, LABEL, RUST, SNOW, ramp, wf} from './V141Util';
 import {Ink, Tag} from './V141Common';
 
-// No.141, scene "grid" (s2-c, s3-a, s4-b, s4-c, s5-a). s2-c dives from the real Kodiak shelf (DEM,
-// no substrate on it) through nested ice neatlines, 100 km, 10 km, 1 km, to a 300 m patch of
-// procedural seabed drawn to scale: ten by ten 30 m cells, the gold cell at tile (5, 5). Tiles are
-// counted, never printed: 5 unmatched of 100 (95 agree), 6 of 100 sand calls flip to rock (94), 22 of
-// 100 bedrock calls flip to sand (78).
+// No.141 r2, scene "grid" (s2-c, s3-a, s3-c, s4-b, s4-c, s5-a, s5-b). s2-c dives from the real
+// Kodiak shelf (DEM, no substrate on it) through nested ice neatlines, 100 km, 10 km, 1 km, to a
+// 300 m patch of procedural seabed drawn to scale: ten by ten 30 m cells, the gold cell at tile (5, 5).
+// Counts are drawn, never printed: 5 of 100 unmatched (95 agree), 6 of 100 sand calls hatched as wrong
+// (about 94 percent precise), 22 of 100 bedrock calls hatched (about 78). A wrong call is hatched in
+// place: no class flip, no stripe, no bar. The sand and rock grids share one framing and cell size.
 
 type Props = {film: FilmData; shot: NShot; frame: number; cam: Cam; scene: RScene};
 
@@ -20,25 +21,12 @@ const G = V141_META.gulf as [number, number, number, number];
 const KB = V141_META.kodiak as [number, number, number, number];
 const M_PER_LOCAL = 1018.7; // metres per map-local px at w = 3580 (6371 km / K)
 
-const UNMATCHED = pick(100, 5, 951);
-const SAND_FLIP = pick(100, 6, 946);
-const ROCK_FLIP = pick(100, 22, 978);
+const UNMATCHED = new Set([12, 37, 61, 84, 98]); // 37 sits at the edge of s3-c's frame
+const SAND_WRONG = new Set([7, 23, 41, 66, 72, 89]); // tile 7 is the WRONG CALL tile
+const ROCK_WRONG = new Set([7, 2, 5, 13, 18, 21, 26, 34, 39, 43, 47, 50, 58, 62, 64, 70, 76, 79, 83, 87, 91, 96]);
 
-// one tile of a 1000 px, ten by ten texture, drawn at (x, y) size s, flipping by p (0..1) to `other`
-const Tile: React.FC<{img: string; other: string; i: number; x: number; y: number; s: number; p: number}> = ({img, other, i, x, y, s, p}) => {
-  const col = i % 10, row = Math.floor(i / 10);
-  const sx = Math.abs(Math.cos(Math.PI * p));
-  const src = p < 0.5 ? img : other;
-  const cx = x + s / 2;
-  return (
-    <g transform={`translate(${cx} 0) scale(${Math.max(0.02, sx)} 1) translate(${-cx} 0)`}>
-      <svg x={x} y={y} width={s} height={s} viewBox={`${col * 100} ${row * 100} 100 100`} preserveAspectRatio="none">
-        <image href={src} x={0} y={0} width={1000} height={1000} />
-      </svg>
-      <rect x={x} y={y} width={s} height={s} fill="none" stroke={p >= 0.5 ? SNOW : ICE} strokeWidth={p >= 0.5 ? 3 : 1} opacity={p >= 0.5 ? 0.9 : 0.4} />
-    </g>
-  );
-};
+// the flat grid both precision shots share
+const GS = 540, GX = 540 - GS / 2, GY = 590;
 
 const GridLines: React.FC<{x: number; y: number; s: number; color?: string; op?: number; w?: number}> = ({x, y, s, color = ICE, op = 0.5, w = 1.5}) => (
   <g opacity={op}>
@@ -51,15 +39,36 @@ const GridLines: React.FC<{x: number; y: number; s: number; color?: string; op?:
   </g>
 );
 
+// a wrong call, hatched in place over its cell
+const Hatch: React.FC<{x: number; y: number; s: number; k: number; id: string}> = ({x, y, s, k, id}) => {
+  if (k <= 0) return null;
+  const n = 5;
+  return (
+    <g opacity={k}>
+      <defs><clipPath id={id}><rect x={x} y={y} width={s} height={s} /></clipPath></defs>
+      <rect x={x} y={y} width={s} height={s} fill={ABYSS} opacity={0.25} />
+      <g clipPath={`url(#${id})`}>
+        {Array.from({length: n * 2}, (_, i) => {
+          const o = ((i + 1) * s) / n - s;
+          return <line key={i} x1={x + o} y1={y + s} x2={x + o + s} y2={y} stroke={RUST} strokeWidth={Math.max(2, s * 0.06)} />;
+        })}
+      </g>
+      <rect x={x + 1.5} y={y + 1.5} width={s - 3} height={s - 3} fill="none" stroke={RUST} strokeWidth={Math.max(2, s * 0.05)} />
+    </g>
+  );
+};
+
 const Descent: React.FC<{film: FilmData; shot: NShot; frame: number}> = ({film, shot, frame}) => {
+  const fThan = wf(film, 'l2', 'than');
   const f30 = wf(film, 'l2', '30');
-  const end = f30 - 2;
+  const fMet = wf(film, 'l2', 'meters');
+  const end = fThan;
   const tt = EASE.inOut(clamp01((frame - shot.from) / Math.max(6, end - shot.from)));
   const z0 = Math.log(7.2), z1 = Math.log(3.0 * M_PER_LOCAL);
-  const drift = 1 + 0.04 * clamp01((frame - end) / 50);
+  const drift = 1 + 0.03 * clamp01((frame - end) / 50);
   const Zm = Math.exp(lerp(z0, z1, tt)) * drift; // screen px per map-local px
   const ppm = Zm / M_PER_LOCAL; // screen px per metre
-  const cx = 540, cy = 640;
+  const cx = 540, cy = 700;
   const mapOp = 1 - clamp01((Zm - 60) / 120);
   const texOp = clamp01((Zm - 170) / 260);
   const gs = 300 * ppm; // the 300 m patch
@@ -67,6 +76,7 @@ const Descent: React.FC<{film: FilmData; shot: NShot; frame: number}> = ({film, 
   const boxes = [100000, 10000, 1000];
   const snap = ramp(frame, f30 - 1, 6, EASE.decel);
   const cell = 30 * ppm;
+  const bar = ramp(frame, fMet - 8, 8);
   return (
     <>
       {mapOp > 0 && (
@@ -95,7 +105,15 @@ const Descent: React.FC<{film: FilmData; shot: NShot; frame: number}> = ({film, 
           <rect x={cx - (cell / 2) * lerp(2.4, 1, snap)} y={cy - (cell / 2) * lerp(2.4, 1, snap)} width={cell * lerp(2.4, 1, snap)} height={cell * lerp(2.4, 1, snap)}
             fill={GOLD} fillOpacity={0.12} stroke={GOLD} strokeWidth={6} opacity={snap} />
         )}
-        <Ink text="FINER THAN 30 M" x={540} y={cy + cell / 2 + 92} f={frame} at={f30} size={54} anchor="middle" />
+        <Ink text="ONE CELL" x={510} y={cy - cell / 2 - 40} f={frame} by={f30 + 2} dur={4} size={56} anchor="middle" />
+        {bar > 0 && (
+          <g>
+            <line x1={cx - cell / 2} y1={cy + cell / 2 + 18} x2={cx - cell / 2 + cell * bar} y2={cy + cell / 2 + 18} stroke={ICE} strokeWidth={6} />
+            <line x1={cx - cell / 2} y1={cy + cell / 2 + 6} x2={cx - cell / 2} y2={cy + cell / 2 + 30} stroke={ICE} strokeWidth={4} />
+            {bar >= 1 && <line x1={cx + cell / 2} y1={cy + cell / 2 + 6} x2={cx + cell / 2} y2={cy + cell / 2 + 30} stroke={ICE} strokeWidth={4} />}
+          </g>
+        )}
+        <Ink text="FINER THAN 30 M" x={510} y={cy + cell / 2 + 110} f={frame} by={fMet} dur={8} size={54} anchor="middle" />
         {texOp > 0 && <Tag text="ILLUSTRATION, TO SCALE" opacity={texOp} />}
       </svg>
     </>
@@ -114,62 +132,102 @@ const V141CellGrid: React.FC<Props> = ({film, shot, frame}) => {
   }
   let body: React.ReactNode = null;
   let labels: React.ReactNode = null;
-  let wrap: React.CSSProperties = {};
-  if (id === 's3-a') {
+
+  if (id === 's3-a' || id === 's3-c') {
+    const fDiff = wf(film, 'l3', 'Different');
+    const fSurv = wf(film, 'l3', 'survey');
+    const fYears = wf(film, 'l3', 'years');
     const f95 = wf(film, 'l3', '95');
-    const k = EASE.standard(t);
-    const s = lerp(900, 740, k);
-    const x = 540 - 0.55 * s, y = lerp(640, 680, k) - 0.55 * s;
-    const low = EASE.inOut(clamp01((frame - shot.from - 4) / Math.max(1, f95 - shot.from - 4)));
-    const ls = lerp(1.3, 1, low);
-    const locked = ramp(frame, f95, 5);
-    const glow = Math.max(0, 1 - Math.abs(frame - f95 - 3) / 12);
+    const fPct = wf(film, 'l3', 'percent');
+    const fSim = wf(film, 'l3', 'similar');
+    let s: number, x: number, y: number;
+    if (id === 's3-a') {
+      const k = EASE.standard(clamp01((frame - shot.from) / 24));
+      s = lerp(900, 620, k);
+      x = 540 - 0.55 * s; y = lerp(700, 770, k) - 0.55 * s;
+    } else {
+      const k = EASE.inOut(t);
+      s = lerp(1900, 2050, k); // close on the gold cell, pushing in
+      x = 540 - 0.55 * s; y = 780 - 0.55 * s;
+    }
     const ts = s / 10;
-    body = (
-      <g>
-        <image href={PLAN_MIX} x={x} y={y} width={s} height={s} preserveAspectRatio="none" />
-        <GridLines x={x} y={y} s={s} op={0.45} />
-        {/* the second survey year, paler ice, lowering onto the first */}
-        <g transform={`translate(${x + s / 2} ${y + s / 2}) scale(${ls}) translate(${-x - s / 2} ${-y - s / 2})`} opacity={lerp(0.25, 1, low)}>
-          <rect x={x} y={y} width={s} height={s} fill="#DCEFF8" opacity={0.16 * (1 - locked)} />
-          <GridLines x={x} y={y} s={s} color="#DCEFF8" op={0.8 * (1 - 0.5 * locked)} w={2.5} />
-        </g>
-        {locked > 0 && Array.from({length: 100}, (_, i) => {
-          const c = i % 10, r = Math.floor(i / 10);
-          if (UNMATCHED.has(i)) return <rect key={i} x={x + c * ts + 3} y={y + r * ts + 3} width={ts - 6} height={ts - 6} fill="none" stroke={RUST} strokeWidth={4} opacity={locked} />;
-          return <rect key={i} x={x + c * ts + 2} y={y + r * ts + 2} width={ts - 4} height={ts - 4} fill={ICE} opacity={0.1 * locked + 0.3 * glow} />;
-        })}
-        <rect x={x + 5 * ts} y={y + 5 * ts} width={ts} height={ts} fill="none" stroke={GOLD} strokeWidth={5} />
-      </g>
-    );
-    labels = <Ink text="95% AGREE" x={540} y={y - 56} f={frame} at={f95} size={64} anchor="middle" />;
-  } else if (id === 's4-b' || id === 's4-c') {
-    const fc = wf(film, 'l4', 'calls');
-    const f94 = wf(film, 'l4', '94');
-    const tight = id === 's4-b';
-    const k = EASE.standard(t);
-    const s = tight ? lerp(1250, 1300, k) : lerp(740, 780, k);
-    const x = 540 - s / 2, y = tight ? 760 - s / 2 : 690 - s / 2;
-    const ts = s / 10;
-    // stamp ripple on "calls": a single ice wave across the tiles from the top-left corner
+    const passA = id === 's3-c' ? 1 : clamp01((frame - (fDiff - 2)) / Math.max(6, fSurv + 8 - fDiff));
+    const passB = id === 's3-c' ? 1 : clamp01((frame - (fYears - 4)) / 12);
+    const locked = id === 's3-c' ? 1 : ramp(frame, f95 - 2, 5);
+    const glow = id === 's3-a' ? Math.max(0, 1 - Math.abs(frame - f95) / 12) : 0;
     const tiles: React.ReactNode[] = [];
     for (let i = 0; i < 100; i++) {
       const c = i % 10, r = Math.floor(i / 10);
-      const flipAt = f94 - 3 + c * 0.8;
-      const p = !tight && SAND_FLIP.has(i) ? clamp01((frame - flipAt) / 8) : 0;
-      if (p > 0) tiles.push(<Tile key={i} img={PLAN_SAND} other={PLAN_ROCK} i={i} x={x + c * ts} y={y + r * ts} s={ts} p={p} />);
-      const wave = (c + r) * 0.9;
-      const st = Math.max(0, 1 - Math.abs(frame - (fc - 2) - wave) / 4);
-      if (st > 0) tiles.push(<rect key={`w${i}`} x={x + c * ts + 2} y={y + r * ts + 2} width={ts - 4} height={ts - 4} fill={ICE} opacity={0.45 * st} />);
+      const cxp = x + c * ts, cyp = y + r * ts;
+      if (cxp > W || cyp > H || cxp + ts < 0 || cyp + ts < 0) continue;
+      const a = clamp01(passA * 10 - c); // year A sweeps left to right
+      const b = clamp01(passB * 10 - c);
+      if (a > 0 && locked < 1) tiles.push(<rect key={`a${i}`} x={cxp + 2} y={cyp + 2} width={ts - 4} height={ts - 4} fill={ICE} opacity={0.18 * a * (1 - locked)} />);
+      if (b > 0 && locked < 1) tiles.push(<rect key={`b${i}`} x={cxp + 5} y={cyp + 5} width={ts - 10} height={ts - 10} fill="none" stroke="#DCEFF8" strokeWidth={3} opacity={0.7 * b * (1 - locked)} />);
+      if (locked > 0) {
+        if (UNMATCHED.has(i)) tiles.push(<rect key={`u${i}`} x={cxp + 4} y={cyp + 4} width={ts - 8} height={ts - 8} fill="none" stroke={RUST} strokeWidth={Math.max(4, ts * 0.04)} opacity={locked} />);
+        else tiles.push(<rect key={`m${i}`} x={cxp + 2} y={cyp + 2} width={ts - 4} height={ts - 4} fill={ICE} opacity={(0.12 + 0.3 * glow) * locked} />);
+      }
     }
-    // check ping, an ice scan line crossing the stamped tiles
-    const scan = clamp01((frame - (f94 - 14)) / 24);
+    // the two survey sweeps in s3-a, the two years' tracks in s3-c
+    const sweepA = id === 's3-a' && passA > 0 && passA < 1 ? x + s * passA : -1;
+    const sweepB = id === 's3-a' && passB > 0 && passB < 1 ? x + s * passB : -1;
+    const settle = id === 's3-c' ? EASE.decel(clamp01((frame - (fSim - 10)) / 12)) : 0;
+    const trackA = x + 5.5 * ts;
+    const trackB = x + lerp(9.5, 7.5, settle) * ts;
     body = (
       <g>
-        <image href={PLAN_SAND} x={x} y={y} width={s} height={s} preserveAspectRatio="none" />
+        <image href={PLAN_MIX} x={x} y={y} width={s} height={s} preserveAspectRatio="none" />
+        <GridLines x={x} y={y} s={s} op={0.45} w={id === 's3-c' ? 3 : 1.5} />
+        {tiles}
+        {sweepA > 0 && <rect x={sweepA - 14} y={y} width={14} height={s} fill={ICE} opacity={0.6} />}
+        {sweepB > 0 && <rect x={sweepB - 10} y={y} width={10} height={s} fill="#DCEFF8" opacity={0.5} />}
+        {id === 's3-c' && (
+          <g>
+            <line x1={trackA} y1={0} x2={trackA} y2={H} stroke={ICE} strokeWidth={8} opacity={0.9} />
+            <line x1={trackB} y1={0} x2={trackB} y2={H} stroke="#DCEFF8" strokeWidth={8} strokeDasharray="28 18" opacity={0.75 * settle + 0.2} />
+          </g>
+        )}
+        <rect x={x + 5 * ts} y={y + 5 * ts} width={ts} height={ts} fill="none" stroke={GOLD} strokeWidth={id === 's3-c' ? 9 : 5} />
+      </g>
+    );
+    if (id === 's3-a') labels = <Ink text="95% AGREE" x={510} y={y - 40} f={frame} by={fPct} dur={Math.max(4, fPct - f95)} size={64} anchor="middle" />;
+  } else if (id === 's4-b' || id === 's4-c' || id === 's5-a') {
+    const rock = id === 's5-a';
+    const tight = id === 's4-b';
+    const fc = wf(film, 'l4', 'calls');
+    const fSand = wf(film, 'l4', 'sand');
+    const fHit = rock ? wf(film, 'l5', '78') : wf(film, 'l4', '94');
+    const fAbout = Math.max(rock ? wf(film, 'l5', 'about') : wf(film, 'l4', 'about'), shot.from + 6);
+    const fPct = rock ? wf(film, 'l5', 'percent') : wf(film, 'l4', 'percent');
+    // s4-b sits still from the cut; s4-c pushes slowly; s5-a holds with a breath
+    const s = tight ? 740 : GS * (id === 's4-c' ? lerp(1, 1.025, EASE.inOut(t)) : lerp(1, 1.01, EASE.inOut(t)));
+    const x = 540 - s / 2, y = tight ? 450 : GY - (s - GS) / 2;
+    const ts = s / 10;
+    const wrong = rock ? ROCK_WRONG : SAND_WRONG;
+    const tiles: React.ReactNode[] = [];
+    for (let i = 0; i < 100; i++) {
+      const c = i % 10, r = Math.floor(i / 10);
+      const cxp = x + c * ts, cyp = y + r * ts;
+      if (tight) {
+        const wave = (c + r) * 0.8; // one ice ripple of the model's stamp on "calls"
+        const st = Math.max(0, 1 - Math.abs(frame - (fc - 6) - wave) / 4);
+        if (st > 0) tiles.push(<rect key={`w${i}`} x={cxp + 2} y={cyp + 2} width={ts - 4} height={ts - 4} fill={ICE} opacity={0.5 * st} />);
+        if (frame > fc - 6 + wave) tiles.push(<rect key={`d${i}`} x={cxp + ts * 0.38} y={cyp + ts * 0.38} width={ts * 0.24} height={ts * 0.24} fill={ICE} opacity={0.8} />);
+      } else {
+        tiles.push(<rect key={`d${i}`} x={cxp + ts * 0.38} y={cyp + ts * 0.38} width={ts * 0.24} height={ts * 0.24} fill={ICE} opacity={0.8} />);
+        if (wrong.has(i)) tiles.push(<Hatch key={`h${i}`} id={`h${id}${i}`} x={cxp} y={cyp} s={ts} k={clamp01((frame - (fHit - 4 + c * 0.6)) / 6)} />);
+      }
+    }
+    const scan = tight ? -1 : clamp01((frame - (fHit - 12)) / 16);
+    const w7 = {x: x + 7 * ts + ts / 2, y: y + ts / 2};
+    const wrongOn = rock ? ramp(frame, fHit, 6) : ramp(frame, fPct - 6, 6);
+    body = (
+      <g>
+        <image href={rock ? PLAN_ROCK : PLAN_SAND} x={x} y={y} width={s} height={s} preserveAspectRatio="none" />
         <GridLines x={x} y={y} s={s} op={0.5} />
         {tiles}
-        {!tight && scan > 0 && scan < 1 && (
+        {scan > 0 && scan < 1 && (
           <g>
             <rect x={x + s * scan - 30} y={y} width={30} height={s} fill={ICE} opacity={0.22} />
             <line x1={x + s * scan} y1={y} x2={x + s * scan} y2={y + s} stroke={ICE} strokeWidth={4} />
@@ -177,54 +235,62 @@ const V141CellGrid: React.FC<Props> = ({film, shot, frame}) => {
         )}
       </g>
     );
-    labels = (
+    labels = tight ? (
+      <Ink text="SAND AND MUD" x={510} y={412} f={frame} by={fSand} dur={6} size={60} anchor="middle" />
+    ) : (
       <g>
-        <Ink text="SAND AND MUD" x={540} y={tight ? 200 : 196} f={frame} at={tight ? fc : shot.from - 30} size={60} anchor="middle" />
-        {!tight && <Ink text="94%" x={540} y={278} f={frame} at={f94} size={74} anchor="middle" color={SNOW} />}
+        <Ink text={rock ? 'BEDROCK' : 'SAND AND MUD'} x={137} y={392} f={frame} by={shot.from} dur={0} size={56} />
+        <Ink text={rock ? 'ABOUT 78% PRECISE' : 'ABOUT 94% PRECISE'} x={137} y={466} f={frame} by={fAbout} dur={6} size={52} />
+        {wrongOn > 0 && <line x1={760} y1={560} x2={w7.x} y2={w7.y} stroke={SNOW} strokeWidth={3} opacity={0.9 * wrongOn} />}
+        <Ink text="WRONG CALL" x={883} y={540} f={frame} by={rock ? fHit + 6 : fPct} dur={6} size={48} anchor="end" color={SNOW} />
       </g>
     );
   } else {
-    // s5-a, reverse across the boundary: the bedrock calls, tilted, seen from the rock side
-    const f78 = wf(film, 'l5', '78');
-    const s = 820;
-    const x = 540 - s / 2, y = 0;
-    const ts = s / 10;
-    const tiles: React.ReactNode[] = [];
-    for (let i = 0; i < 100; i++) {
-      const c = i % 10;
-      const flipAt = f78 - 4 + c * 0.9;
-      const p = ROCK_FLIP.has(i) ? clamp01((frame - flipAt) / 8) : 0;
-      if (p > 0) tiles.push(<Tile key={i} img={PLAN_ROCK} other={PLAN_SAND} i={i} x={x + c * ts} y={y + Math.floor(i / 10) * ts} s={ts} p={p} />);
-    }
-    const scan = clamp01((frame - (f78 - 16)) / 26);
-    const rot = lerp(-6, 4, EASE.inOut(t));
-    wrap = {transformOrigin: '540px 410px', transform: `translate(0px, 300px) perspective(1300px) rotateX(38deg) rotateZ(${rot}deg)`};
+    // s5-b: pull back until the sand grid sits beside the rock grid at the same scale; on "rock" a
+    // rust haze rises off the 22 hatched rock cells and a thin wisp off the 6 hatched sand cells
+    const fRock = wf(film, 'l5', 'rock');
+    const k = EASE.inOut(clamp01((frame - shot.from) / Math.max(6, fRock - 8 - shot.from)));
+    const s = lerp(GS, 440, k);
+    const rx = lerp(540 - GS / 2, 1040 - 440, k), ry = lerp(GY, 650, k);
+    const sx = lerp(-440 - 20, 40, k), sy = ry;
+    const rise = ramp(frame, fRock - 6, 18, EASE.decel);
+    const grid = (gx: number, gy: number, img: string, wrong: Set<number>, heavy: boolean) => {
+      const ts = s / 10;
+      return (
+        <g>
+          <image href={img} x={gx} y={gy} width={s} height={s} preserveAspectRatio="none" />
+          <GridLines x={gx} y={gy} s={s} op={0.5} />
+          {Array.from({length: 100}, (_, i) => {
+            const c = i % 10, r = Math.floor(i / 10);
+            return wrong.has(i) ? <Hatch key={i} id={`b${heavy ? 'r' : 's'}${i}`} x={gx + c * ts} y={gy + r * ts} s={ts} k={1} /> : null;
+          })}
+          {rise > 0 && Array.from({length: 100}, (_, i) => {
+            if (!wrong.has(i)) return null;
+            const c = i % 10, r = Math.floor(i / 10);
+            const cx = gx + c * ts + ts / 2, cy = gy + r * ts + ts / 2 - rise * (heavy ? 70 : 40);
+            const rr = ts * (heavy ? 1.2 : 0.7) * (0.6 + 0.6 * rise);
+            return <circle key={`z${i}`} cx={cx} cy={cy} r={rr} fill="url(#v141haze)" opacity={rise * (heavy ? 0.9 : 0.35)} />;
+          })}
+        </g>
+      );
+    };
     body = (
       <g>
-        <image href={PLAN_ROCK} x={x} y={y} width={s} height={s} preserveAspectRatio="none" />
-        <GridLines x={x} y={y} s={s} op={0.5} />
-        {tiles}
-        {scan > 0 && scan < 1 && (
-          <g>
-            <rect x={x + s * scan - 36} y={y} width={36} height={s} fill={ICE} opacity={0.22} />
-            <line x1={x + s * scan} y1={y} x2={x + s * scan} y2={y + s} stroke={ICE} strokeWidth={4} />
-          </g>
-        )}
-      </g>
-    );
-    labels = (
-      <g>
-        <Ink text="BEDROCK" x={150} y={250} f={frame} at={shot.from - 30} size={66} />
-        <Ink text="78%" x={470} y={250} f={frame} at={f78} size={66} />
+        <defs>
+          <radialGradient id="v141haze" cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0" stopColor={RUST} stopOpacity="0.85" />
+            <stop offset="1" stopColor={RUST} stopOpacity="0" />
+          </radialGradient>
+        </defs>
+        {grid(sx, sy, PLAN_SAND, SAND_WRONG, false)}
+        {grid(rx, ry, PLAN_ROCK, ROCK_WRONG, true)}
       </g>
     );
   }
   return (
     <div style={{position: 'absolute', left: 0, top: 0, width: W, height: H, overflow: 'hidden',
       background: 'radial-gradient(ellipse at 50% 40%, #0B2C40 0%, #06192A 45%, #020A12 100%)'}}>
-      <div style={{position: 'absolute', left: 0, top: 0, width: W, height: H, ...wrap}}>
-        <svg width={W} height={H} style={{position: 'absolute', left: 0, top: 0, overflow: 'visible'}}>{body}</svg>
-      </div>
+      <svg width={W} height={H} style={{position: 'absolute', left: 0, top: 0, overflow: 'visible'}}>{body}</svg>
       <svg width={W} height={H} style={{position: 'absolute', left: 0, top: 0}}>
         {labels}
         <Tag text="ILLUSTRATION, TO SCALE" />
