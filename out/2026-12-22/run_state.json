@@ -120,7 +120,7 @@
       ],
       "note": "ship_images OK (19 files 41.66M to 2.73M), shrink_pdfs 3.21M to 2.40M, parsers/scanner_sync/docket_dates/seo/site_fresh all exit 0, docket_alerts dry-run: no alerts due (not run live: no email in this extra run), prune_runs nothing old enough, completion gate: copy_sync PASS, gate_status --require 0 FAIL, verify-pasted PASS. PR opened ready, NOT merged (Phase 12). No social post in Phase 11: delivery runs after merge and Gmail."
     },
-    "upgrade": "pending",
+    "upgrade": "done",
     "gmail": "pending",
     "retro": "pending",
     "bills": {
@@ -187,5 +187,6 @@
       "media_credits": "pending: no track chosen yet (music_log at Reel render)"
     }
   },
-  "revision_rounds": 3
+  "revision_rounds": 3,
+  "upgrade_note": "Phase 12: weekly pass not due (machine_due exit 1, last pass 2026-12-23); no upgrades; retro runs/2026-12-22/automation_retro.md; cost runs/2026-12-22/cost.json; queue knowledge/MACHINE_QUEUE.md (6 new, 4 repeats raised); captions ledger backfilled 12-17, 12-22, 12-23."
 }

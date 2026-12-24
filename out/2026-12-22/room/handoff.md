@@ -76,3 +76,29 @@ its animatic, then the video-judge scores (`submit score`).
 - No fact-checker re-look owed by the room before the judge. Status shows round_cap 1: the next judge score
   ends the plan loop. Next: producer brief `briefs/5-room-r1b-producer-animatic.md` (outputs `film/r1b/`), then
   `briefs/5-room-r1-video-judge.md` (now pointed at r1b).
+
+## r1b producer animatic (2026-12-24)
+- Done: f1 and f2 only, in `film/custom/D142Film.tsx` (backups `film/D142Film_r1.tsx.bak`, `film/kit_r1.json.bak`;
+  kit.json unchanged). New route now branches 32 m north of the stop point (`BRANCHY = STOPY - 32`) and the
+  route solver clears the lair by 175 m to the CENTERLINE (`LAIR_CLEAR`), i.e. 150 m ring + ink keyline + road
+  half width + an ice strip of about 0.7 road widths. s5a/s5b grader rides the new curve from BRANCHY. Nothing
+  else moved: stills 0 to 705 are pixel identical to r1; s4b untouched; ring radius, labels, timings unchanged.
+- f1 pixels (payoff, row y 764 through the ring centre): ring-150 left edge x 333 / road inner edge x 301 /
+  ice 31 px at 840 (ring still finishing its grow); 324 / 301 / 22 px at 870, 900 and 941. Radial closest
+  approach 20.6 px minimum over 840 to 941; road 27 px wide (a third is 9 px). Growing ring 810 to 839 never
+  reaches the road (max radius is the final one).
+- f2 pixels (grader dark pixels to nearest gold): 709 51.2, 720 50.6, 735 49.8, 750 49.5 px (side view, blade
+  about 26 px); 765 125, 780 233, 795 165, 809 169, 810 25.5 (lower bound, tag border in the box), 825 46.9,
+  840 85.7, 870 149, 941 176 px (plan view at k 1.42, blade 4.1 m = 5.9 px). Minimum 709 to 941: 25.5 px.
+  World check: grader centre never under 75 m from the seal (ring at 50 m).
+- Not changed, for the judge's eye: the old straight line stays as a faded dashed trace through both rings
+  (as in r1, the abandoned route); the route's branch point now sits just under the ILLUSTRATION tag's bottom
+  edge in s5b; in the low-angle part of s5a the grader drives onto bare ice because the plan road is hidden
+  below th 0.3 (as in r1).
+- Files: `film/r1b/film.json`, `film/r1b/silent.mp4`, `film/r1b/animatic.mp4` (+ `.voice.flac`, `.checks.json`),
+  sheet `film/r1b/animatic.sheet.jpg`, checks stills `film/r1b/stills_check/`, judge stills
+  `film/r1b/stills/` (frames 0 to 930 step 15 plus 941) with `film/r1b/stills/index.json`.
+- Checks: video_kit voice sound pass / motion pass; sound_check.py pass; motion_check.py pass; track
+  bathed_in_the_light, music_log kept. `submit animatic` ACCEPTED (event "animatic measured").
+- Next (`status`): video-judge scores (`submit score`), brief `briefs/5-room-r1-video-judge.md`. round_cap 1.
+- Gemini: 16 of 18 spent, zero spent at this stage (all cached).
