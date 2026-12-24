@@ -1,0 +1,46 @@
+name: boom-bap-listen
+# Meters sample tracks from the Internet Archive's netlabel hip-hop releases (CC BY or CC0) and counts
+# the usable boom bap: instrumental, at a boom bap tempo, a minute or longer. Read-only; it changes
+# nothing in the library and buys nothing.
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - scripts/boom_bap_listen.py
+      - scripts/track_entries.py
+      - .github/workflows/boom-bap-listen.yml
+permissions:
+  contents: read
+jobs:
+  listen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install ffmpeg, numpy and Demucs (CPU)
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          python -m pip install -q numpy
+          python -m pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -q demucs soundfile
+      - name: Listen
+        run: python3 scripts/boom_bap_listen.py --part ${{ matrix.part }}/10 --notices
+  entries:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Resolve the picked tracks
+        run: python3 scripts/track_entries.py --notices --half 1
+      - if: always()
+        run: python3 scripts/track_entries.py --notices --half 2
