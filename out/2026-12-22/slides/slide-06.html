@@ -1,0 +1,84 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#EEF3F6}
+canvas#art{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:1}
+.t{position:absolute;z-index:3}
+h2{left:80px;top:150px;width:920px;font-family:"Fraunces",serif;font-weight:560;font-size:88px;line-height:1.0;letter-spacing:-0.015em;color:#15212D;font-variation-settings:"opsz" 144,"SOFT" 0,"WONK" 0}
+.sign{font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:28px;letter-spacing:.03em;line-height:1.08;color:#15212D;text-align:center;white-space:nowrap}
+.counter{right:80px;top:74px;font-family:"JetBrains Mono",monospace;font-weight:500;font-size:22px;color:#4A5E70}
+.site{left:80px;top:1274px;font-family:"JetBrains Mono",monospace;font-weight:500;font-size:22px;color:#4A5E70}
+</style></head>
+<body data-breather data-ink='[{"hex":"#FFC72C","means":"what the rule gives the seal","state":"present"}]'>
+<canvas id="art" width="2160" height="2700"></canvas>
+<h2 class="t" id="hl">Every 800 meters, stop.<br>Look both ways.</h2>
+<div class="t sign" id="sg">45 MPH<br>LIMIT</div>
+<div class="t counter" data-decorative>06 / 09</div>
+<div class="t site" data-decorative>alaskaaihq.com</div>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/aktype.js"></script>
+<script src="@@ASSETS@@/js/akpost.js"></script>
+<script src="@@ASSETS@@/js/akiceroad.js"></script>
+<script type="module">
+window.renderReady = (async () => {
+  await document.fonts.ready;
+  AK.fitText(document.getElementById("hl"), { min: 70, max: 88, maxLines: 2 });
+  AK.reseed(20261222 + 6);
+  const THREE = await import('@@ASSETS@@/js/three.module.min.js');
+  const AKT = (await import('@@ASSETS@@/js/akthree.js')).init(THREE);
+  const ROAD = await import('@@ASSETS@@/js/akiceroad3d.js');
+  const DRONE = await import('@@ASSETS@@/js/akdrone.js');
+  const cv = document.getElementById('art'), cx = cv.getContext('2d');
+  if (!AKT.webglOK()) { fallback(cx); return true; }
+  const R = AKT.setup(cv, { w: 1080, h: 1350, exposure: 0.98, supersample: 3 });
+  const road = ROAD.build(THREE, AKT, R, {
+    crust: 0.07, seed: 606,
+    sun: { bearing: -34, el: 9, color: 0xfffdf8, intensity: 17 },
+    sky: { zenith: '#B4CBE6', mid: '#D9E5F1', horizon: '#FBF6EA' }, hemi: 0.7, hemiSky: '#86ABD8', hemiGround: '#CFDDEA', fog: [160, 2600],
+    glow: '#FFF8EA', glowAmt: 0.75, shadowAt: [4, 0, -16], shadowSize: 34 });
+  R.scene.traverse(m => { if (m.isMesh) m.castShadow = false; });
+  /* camera: standing on the road near its right edge, a long look to the vanishing point */
+  AKT.frame(R, { from: [5.0, 2.2, 8], look: [5.0, 0.03, -52], fov: 36 });
+  const STK = [-18, -40, -66, -98, -140, -200].map((z, i) => road.stake(7.25, z, { h: 1.9, w: 0.14, yaw: 0.3 + i * 0.4, lean: i % 2 ? 0.02 : -0.02 }));
+  const PK = road.pickup(1.6, -62, 0.04, { doors: true });
+  /* the speed sign: a plain white plate on a lath post */
+  const wood = new THREE.MeshStandardMaterial({ color: 0xC9B08A, roughness: 0.8 }), white = new THREE.MeshStandardMaterial({ color: 0xFAFBFC, roughness: 0.55 }), edge = new THREE.MeshStandardMaterial({ color: 0x15212D, roughness: 0.6 });
+  const SGN = new THREE.Group(), gy = road.groundY(7.5, -7);
+  const post = new THREE.Mesh(new THREE.BoxGeometry(0.09, 2.5, 0.05), wood); post.position.y = 1.25;
+  const back = new THREE.Mesh(new THREE.BoxGeometry(1.42, 1.02, 0.03), edge); back.position.set(0, 2.2, 0.03);
+  const plate = new THREE.Mesh(new THREE.BoxGeometry(1.34, 0.94, 0.03), white); plate.position.set(0, 2.2, 0.055);
+  SGN.add(post, back, plate); SGN.position.set(7.6, gy - 0.03, -7); SGN.rotation.y = -0.06;
+  SGN.traverse(m => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
+  AKT.add(R, SGN);
+  const snap = await AKT.snapshot(R);
+  if (!snap.ok) { fallback(cx); return true; }
+  cx.setTransform(2, 0, 0, 2, 0, 0);
+  AKICE.grade(cx, { seed: 20261228, exposure: 0.08, contrast: 1.06 });
+  /* gold after the grade: each stake's top */
+  const tops = [];
+  STK.forEach(s => { const b = AKT.screenBox(R, s.userData.top, { pad: 0 }); if (b.w >= 2 && b.h >= 2) { cx.fillStyle = '#FFC72C'; cx.fillRect(b.x + 0.6, b.y + 0.6, b.w - 1.2, b.h - 1.2); tops.push(b); } });
+  /* the sign's words, set on the plate */
+  const pb = AKT.screenBox(R, plate, { pad: 0 }), sg = document.getElementById('sg');
+  const sr = sg.getBoundingClientRect();
+  sg.style.left = Math.round(pb.x + pb.w / 2 - sr.width / 2) + 'px'; sg.style.top = Math.round(pb.y + pb.h / 2 - sr.height / 2) + 'px';
+  const kb = AKT.screenBox(R, PK, { pad: 2 }), s0 = AKT.screenBox(R, STK[0], { pad: 2 });
+  window.__ice = { plate: pb, pickup: kb, tops };
+  window.__akAssert = [
+    { what: "the sign's plate holds its two lines (plate width less text width, px)", expect: 40, actual: Math.max(0, Math.min(80, pb.w - sr.width)), tol: 40, unit: "px" },
+    { what: "stakes down the right edge that read on the frame", expect: 4, actual: tops.length, tol: 1, unit: "stakes" }
+  ];
+  window.__akMotifs = [
+    { what: "the stopped pickup, doors open", rect: [Math.round(kb.x), Math.round(kb.y), Math.round(kb.w), Math.round(kb.h)] },
+    { what: "the nearest marker stake", rect: [Math.round(s0.x), Math.round(s0.y), Math.round(s0.w), Math.round(s0.h)] },
+    { what: "the speed sign", rect: [Math.round(pb.x), Math.round(pb.y), Math.round(pb.w), Math.round(pb.h)] }
+  ];
+  return true;
+  function fallback(c) {
+    c.setTransform(2, 0, 0, 2, 0, 0);
+    const g = c.createLinearGradient(0, 0, 0, 600); g.addColorStop(0, '#B9CFE8'); g.addColorStop(1, '#FBF6EA');
+    c.fillStyle = g; c.fillRect(0, 0, 1080, 600); c.fillStyle = '#F4F7F9'; c.fillRect(0, 600, 1080, 1350 - 600);
+    c.fillStyle = '#C6D6DD'; c.beginPath(); c.moveTo(530, 600); c.lineTo(550, 600); c.lineTo(1080, 1350); c.lineTo(100, 1350); c.closePath(); c.fill();
+  }
+})();
+</script></body></html>

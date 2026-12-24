@@ -1,0 +1,96 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#EEF3F6}
+canvas#art{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:1}
+.t{position:absolute;z-index:3}
+h2{left:80px;top:150px;width:900px;font-family:"Fraunces",serif;font-weight:560;font-size:76px;line-height:1.03;letter-spacing:-0.015em;color:#15212D;font-variation-settings:"opsz" 144,"SOFT" 0,"WONK" 0}
+.body{left:80px;top:340px;width:880px;font-family:"Space Grotesk",sans-serif;font-weight:500;font-size:31px;line-height:1.36;color:#15212D}
+.tag{font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:28px;letter-spacing:.05em;color:#15212D;white-space:nowrap;line-height:1}
+.counter{right:80px;top:74px;font-family:"JetBrains Mono",monospace;font-weight:500;font-size:22px;color:#4A5E70}
+.site{left:80px;top:1274px;font-family:"JetBrains Mono",monospace;font-weight:500;font-size:22px;color:#4A5E70}
+</style></head>
+<body data-ink='[{"hex":"#FFC72C","means":"what the rule gives the seal","state":"present"}]'>
+<canvas id="art" width="2160" height="2700"></canvas>
+<h2 class="t" id="hl">Asked for every third day.<br>Kept weekly.</h2>
+<p class="t body" id="bd">Seven comment letters came in. The Marine Mammal Commission asked for a seal survey at least once every three days. The final rule keeps it at once a week. Separately, NMFS determined that sniffing dogs used to find seals under snow were impracticable.</p>
+<div class="t tag" style="left:100px;top:640px">WEEKLY, IN THE RULE</div>
+<div class="t tag" style="left:100px;top:908px">EVERY THIRD DAY, ASKED</div>
+<div class="t tag" style="left:548px;top:1118px">SNIFFING DOGS, NOT REQUIRED</div>
+<div class="t counter" data-decorative>07 / 09</div>
+<div class="t site" data-decorative>alaskaaihq.com</div>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/aktype.js"></script>
+<script src="@@ASSETS@@/js/akpost.js"></script>
+<script src="@@ASSETS@@/js/akiceroad.js"></script>
+<script>
+window.renderReady = (async function () {
+  await new Promise(function (r) { if (document.readyState === "complete") r(); else addEventListener("load", r); });
+  await document.fonts.ready;
+  AK.fitText(document.getElementById("hl"), { min: 60, max: 76, maxLines: 2 });
+  AK.fitText(document.getElementById("bd"), { min: 28, max: 31, maxLines: 6 });
+  await new Promise(function (r) { setTimeout(r, 0); });
+  var W = 1080, H = 1350;
+  AK.reseed(20261222 + 7);
+  var cv = document.getElementById("art"), cx = cv.getContext("2d");
+  var X0 = 110, STEP = 41, YA = 742, YB = 858, DAYS = 22;
+  var dayX = function (d) { return X0 + (d - 1) * STEP; };
+  var WEEKLY = [], ASKED = [];
+  for (var d = 1; d <= DAYS; d += 7) WEEKLY.push(d);
+  for (d = 1; d <= DAYS; d += 3) ASKED.push(d);
+  /* the dog's line of prints, which stops */
+  var rnd = AK.rng(20261229), PRINTS = [];
+  for (var i = 0; i < 26; i++) {
+    var u = i / 25, px = 96 + u * 410, py = 1146 - 44 * Math.sin(u * 2.6) + 10 * Math.sin(u * 9);
+    PRINTS.push([px + (i % 2 ? 5 : -5) * 0.6, py + (i % 2 ? 7 : -7), u]);
+  }
+  var quiet = AKICE.quiet([[60, 130, 940, 470], [90, 628, 420, 50], [90, 896, 470, 50], [538, 1106, 500, 50], [60, 1262, 260, 50], [80, 700, 920, 200]], 110, 0.05);
+  var sast = AKICE.sastrugi({ wind: 64, amp: 1.5, len: 210, wid: 30, off: 0.7, swell: 5 });
+  var G = AKICE.grid(W, H, function (x, y) {
+    var h = sast(x, y) * quiet(x, y) * (0.8 + 0.8 * AKICE.ss(980, 1350, y));
+    for (var k = 0; k < ASKED.length; k++) { var dx = x - dayX(ASKED[k]), dy = y - YB; if (dx * dx + dy * dy < 900) h += AKICE.holeHeight(x, y, dayX(ASKED[k]), YB, 9); }
+    for (k = 0; k < PRINTS.length; k++) { var qx = x - PRINTS[k][0], qy = y - PRINTS[k][1], q = qx * qx + qy * qy; if (q < 200) h -= 1.5 * Math.exp(-q / 22); }
+    return h;
+  });
+  AKICE.shade(cx, G, { maxCast: 40, seed: 20261229 });
+  cx.setTransform(2, 0, 0, 2, 0, 0);
+
+  /* two day lines, 22 days each, scribed in the snow */
+  [YA, YB].forEach(function (y) {
+    cx.fillStyle = "rgba(21,33,45,0.55)"; cx.fillRect(X0, y + 21, (DAYS - 1) * STEP, 1.4);
+    for (var d = 1; d <= DAYS; d++) cx.fillRect(dayX(d) - 0.7, y + 15, 1.4, 13);
+  });
+  /* asked: eight empty holes where a survey would have stood */
+  ASKED.forEach(function (d) {
+    var x = dayX(d);
+    cx.fillStyle = "#5D7891"; cx.beginPath(); cx.ellipse(x, YB, 8.5, 7, 0, 0, 6.2832); cx.fill();
+    cx.fillStyle = "#3D566E"; cx.beginPath(); cx.ellipse(x - 1.6, YB + 1.4, 6, 4.6, 0, 0, 6.2832); cx.fill();
+    cx.strokeStyle = "rgba(21,33,45,0.8)"; cx.lineWidth = 1.2; cx.beginPath(); cx.ellipse(x, YB, 8.5, 7, 0, 0, 6.2832); cx.stroke();
+  });
+  /* kept: four stakes, one a week */
+  WEEKLY.forEach(function (d) { AKICE.stakeTop(cx, dayX(d), YA, 2.4, { len: 124 }); });
+  /* paw prints */
+  PRINTS.forEach(function (p) {
+    var a = 0.62 * (1 - 0.5 * AKICE.ss(0.8, 1, p[2]));
+    cx.fillStyle = "rgba(93,120,145," + a + ")";
+    cx.beginPath(); cx.ellipse(p[0], p[1], 4.2, 3.4, 0, 0, 6.2832); cx.fill();
+    [[-4, -5], [0, -7], [4, -5]].forEach(function (t) { cx.beginPath(); cx.arc(p[0] + t[0] + 3, p[1] + t[1] + 1, 1.5, 0, 6.2832); cx.fill(); });
+  });
+
+  AKICE.grade(cx, { seed: 20261229 });
+  WEEKLY.forEach(function (d) { AKICE.stakeGold(cx, dayX(d), YA, 2.4); });
+
+  window.__akAssert = [
+    { what: "weekly surveys in 22 days (days 1, 8, 15, 22)", expect: 4, actual: WEEKLY.length, tol: 0, unit: "stakes", points: WEEKLY.map(function (d) { return [dayX(d), YA]; }) },
+    { what: "surveys every third day in 22 days (days 1, 4, ... 22)", expect: 8, actual: ASKED.length, tol: 0, unit: "holes", points: ASKED.map(function (d) { return [dayX(d), YB]; }) },
+    { what: "day spacing is even: day 22 minus day 1, px", expect: 861, actual: dayX(22) - dayX(1), tol: 0.5, unit: "px" }
+  ];
+  window.__akMotifs = [
+    { what: "four gold-topped stakes, one a week", rect: [X0 - 12, YA - 14, (DAYS - 1) * STEP + 24, 44] },
+    { what: "eight empty holes, every third day", rect: [X0 - 12, YB - 12, (DAYS - 1) * STEP + 24, 42] },
+    { what: "a dog's line of prints that stops", rect: [86, 1090, 440, 80] }
+  ];
+  return true;
+})();
+</script></body></html>

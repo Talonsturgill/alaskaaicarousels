@@ -31,7 +31,7 @@ window.renderReady = (async () => {
   const DRONE = await import('@@ASSETS@@/js/akdrone.js');
   const cv = document.getElementById('art'), cx = cv.getContext('2d');
   if (!AKT.webglOK()) { fallback(cx); return true; }
-  const R = AKT.setup(cv, { w: 1080, h: 1350, exposure: 1.0, supersample: 3, softShadows: 5 });
+  const R = AKT.setup(cv, { w: 1080, h: 1350, exposure: 1.0, supersample: 3 });
   /* the left apron under the headline is kept smooth: x from -40 to -7 m, z from -8 to -40 */
   const quiet = (x, z) => { const a = AKICE.ss(-9.5, -12.5, x) * AKICE.ss(-8, -13, z) * AKICE.ss(-260, -190, z); return 1 - 0.94 * a; };
   const road = ROAD.build(THREE, AKT, R, {
@@ -39,6 +39,7 @@ window.renderReady = (async () => {
     sun: { bearing: -64, el: 9, color: 0xfffcf6, intensity: 15.5 },
     sky: { zenith: '#A9C3E2', mid: '#CFDEEE', horizon: '#F6F2E8' }, hemi: 0.62, hemiSky: '#7FA6D6', hemiGround: '#C8D8E8', fog: [140, 2400], quiet,
     glow: '#FFF6E4', glowAmt: 0.55, shadowAt: [-2, 0, -18], shadowSize: 36 });
+  R.scene.traverse(m => { if (m.isMesh) m.castShadow = false; });
   /* camera: eye level on the left shoulder, looking down the road */
   AKT.frame(R, { from: [-8, 4.6, 6], look: [-15, -4.14, -60], fov: 36 });
   const STAKE_NEAR = road.stake(-7.1, -3.0, { h: 1.75, w: 0.11, yaw: 0.9, lean: -0.03 });
@@ -46,7 +47,8 @@ window.renderReady = (async () => {
   const SEAL = road.seal(-52, -150, 0.5, 1.7);
   const drone = DRONE.build(THREE, AKT, { scale: 12, spin: true });
   drone.position.set(-4.5, 10.4, -45); drone.traverse(m => { if (m.isMesh) m.castShadow = false; }); drone.rotation.set(0.1, 2.5, -0.06);
-  AKT.add(R, drone, { receive: false });
+  drone.traverse(m => { if (m.isMesh) m.userData.faceted = true; });
+  AKT.add(R, drone, { receive: false, cast: false });
   const snap = await AKT.snapshot(R);
   if (!snap.ok) { fallback(cx); return true; }
   cx.setTransform(2, 0, 0, 2, 0, 0);
@@ -62,12 +64,14 @@ window.renderReady = (async () => {
     cx.drawImage(off, x0, y0, w, h);
   })();
   AKICE.grade(cx, { seed: 20261223, contrast: 1.04 });
-  AKPOST.holdInk(cx, { hex: '#FFC72C', rect: [sb.x, sb.y, sb.w, 220] });
+  const tb = AKT.screenBox(R, STAKE_NEAR.userData.top, { pad: 0 });
+  cx.fillStyle = '#FFC72C'; cx.fillRect(tb.x + 3, tb.y + 4, tb.w - 6, tb.h - 8);
+  window.__ice_top = tb;
   const db = AKT.screenBox(R, drone, { pad: 4 }), se = AKT.screenBox(R, SEAL, { pad: 4 });
   window.__ice = { stake: sb, drone: db, seal: se };
   window.__akMotifs = [
     { what: "the survey drone over the road", rect: [Math.round(db.x), Math.round(db.y), Math.round(db.w), Math.round(db.h)] },
-    { what: "the marker stake, near and out of focus", rect: [Math.round(Math.max(0, sb.x)), Math.round(sb.y), Math.round(Math.min(sb.w, 1080 - sb.x)), 200] }
+    { what: "the marker stake on the road's edge", rect: [Math.round(Math.max(0, sb.x)), Math.round(sb.y), Math.round(Math.min(sb.w, 1080 - sb.x)), 200] }
   ];
   return true;
   function fallback(c) {

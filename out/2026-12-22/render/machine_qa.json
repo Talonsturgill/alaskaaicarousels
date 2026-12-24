@@ -1,13 +1,91 @@
 {
   "slides": [
     {
+      "file": "slide-01.html",
+      "fails": [],
+      "warns": [
+        "the ground ends inside the picture: mesh 44 (footprint [1394, 5214]) runs out under 12 of 180 sample rays, the most visible at frame x 0.96, y 0.7 with 1 of its surface still through the fog, so the background shows where ground should be (No.116 08's 'lighter trapezoid' and 'curved mesh boundary', the flow critic's cause d at ship). Size the ground past the frustum, or close the fog (THREE.Fog far, or FogExp2 density) before its edge; if the edge is meant to show, set userData.edgeShown = true on the mesh",
+        "coplanar faces z-fight: mesh 63 (ExtrudeGeometry #ffffff) and mesh 79 (ExtrudeGeometry #ffffff) both have a flat face on the same -z plane over 0.05 of the smaller face, so the depth test dithers the two colours into streaks or speckle that critics read as texture (No.126 08's stripe 'dithers into streaks'). Move one face off the plane by about 0.5 percent of the object (outboard for a decal), or give the decal's material polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1; if the flush faces are meant, set userData.coplanar = true on one mesh",
+        "coplanar faces z-fight: mesh 150 (TubeGeometry #101214) and mesh 151 (TubeGeometry #101214) both have a flat face on the same -y plane over 0.95 of the smaller face, so the depth test dithers the two colours into streaks or speckle that critics read as texture (No.126 08's stripe 'dithers into streaks'). Move one face off the plane by about 0.5 percent of the object (outboard for a decal), or give the decal's material polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1; if the flush faces are meant, set userData.coplanar = true on one mesh"
+      ],
+      "motifs": [
+        "'the survey drone over the road': canvas 79.9 dE, page 84.2 dE, 100% of its rect is clear of opaque DOM",
+        "'the marker stake on the road's edge': canvas 97.8 dE, page 98.1 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "fits": [
+        "hl '60 to 120 meters up,drones jointhe seal watc' fits 3/3 lines at 91px"
+      ]
+    },
+    {
+      "file": "slide-02.html",
+      "fails": [],
+      "warns": [],
+      "fits": [
+        "hl 'Five years of ice roads,and a seal surveyeve' fits 3/3 lines at 77.5px",
+        "bd 'The rule covers Hilcorp's ice roads and trai' fits 4/5 lines at 32.5px"
+      ],
+      "asserts": [
+        "'the 50 km scale bar, px at 3.8 px per km' holds: 190 vs 190.309 px (within 3)",
+        "'north is up at the Prudhoe meridian (x drift over one degree of latitude)' holds: 0 vs 35.9676 px (within 60)",
+        "'Deadhorse sits south and west of Prudhoe Bay (dx, px)' holds: 25 vs 24.0404 px (within 12)"
+      ]
+    },
+    {
+      "file": "slide-03.html",
+      "fails": [],
+      "warns": [
+        "top-loaded composition: the bottom third carries 69% of this slide's own average craft density (top 76% / mid 21% / bottom 28% of cells carrying craft) -- the dead lower zone. Extend the anchor, run the annotation furniture down, or move the mass; do not answer it with a bigger quiet zone"
+      ],
+      "motifs": [
+        "'the operator and a long shadow': canvas 66.4 dE, page 67.3 dE, 100% of its rect is clear of opaque DOM",
+        "'the observer and a long shadow': canvas 66.0 dE, page 67.6 dE, 100% of its rect is clear of opaque DOM",
+        "'the crew pickup on the road': canvas 66.3 dE, page 66.9 dE, 100% of its rect is clear of opaque DOM",
+        "'the seal beside its breathing hole': canvas 84.2 dE, page 84.3 dE, 100% of its rect is clear of opaque DOM",
+        "'the marker stake at the road's edge': canvas 70.0 dE, page 78.5 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "fits": [
+        "hl 'One flies it.One watches the feed.' fits 2/2 lines at 83.5px",
+        "bd 'A trained operator must fly the drone while ' fits 4/5 lines at 32.5px"
+      ],
+      "asserts": [
+        "'exactly two people run the flight, one per role' holds: 2 vs 2 figures, counted over 2 declared marks (within 0)",
+        "\"a standing person's shadow at a 9 degree sun, px at 20 px per m\" holds: 227 vs 227.295 px (within 4)",
+        "\"the road's width, 12 m, in px\" holds: 240 vs 240 px (within 0.5)"
+      ]
+    },
+    {
+      "file": "slide-04.html",
+      "fails": [],
+      "warns": [
+        "ragged display line: line 1 of 2 in 'The band is 60 to 120 meters.' ends 'is' -- an article, conjunction or preposition left hanging at the line end. It reads at 73.5px, so the break is the first thing a feed sees. Author the break with <br> before '60' (AK.fitText honours an authored <br> and soft-wraps everything else), or shorten the line"
+      ],
+      "motifs": [
+        "'the survey drone inside the band': canvas 74.1 dE, page 74.5 dE, 100% of its rect is clear of opaque DOM",
+        "'the seal hauled out by its hole': canvas 54.3 dE, page 59.6 dE, 100% of its rect is clear of opaque DOM",
+        "'the gold column of air over the seal': canvas 76.8 dE, page 77.2 dE, 100% of its rect is clear of opaque DOM",
+        "'the drone flies inside the band (its height in m)': canvas 73.3 dE, page 73.6 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "fits": [
+        "hl 'The band is60 to 120 meters.' fits 2/2 lines at 73.5px",
+        "bd 'That is the altitude the rule sets for a sur' fits 5/6 lines at 30.5px"
+      ],
+      "asserts": [
+        "\"the band's floor, 60 m, px over the ice line at 2 px per m\" holds: 120 vs 120 px (within 0.5)",
+        "\"the band's top, 120 m, px over the ice line\" holds: 240 vs 240 px (within 0.5)",
+        "'the ceiling, 457 m, px over the ice line' holds: 914 vs 914 px (within 0.5)",
+        "'the drone flies inside the band (its height in m)' holds: 90 vs 92 m (within 30)",
+        "\"the drone is off to the side of the seal's column (px clear of its edge)\" holds: 400 vs 278 px (within 200)",
+        "'the 100 m scale bar in px' holds: 200 vs 200 px (within 0.5)"
+      ]
+    },
+    {
       "file": "slide-05.html",
       "fails": [],
       "warns": [],
       "motifs": [
-        "'the marker stake, 15 m off the road edge': canvas 80.4 dE, page 81.3 dE, 100% of its rect is clear of opaque DOM",
+        "'the marker stake, 15 m off the road edge': canvas 80.5 dE, page 81.3 dE, 100% of its rect is clear of opaque DOM",
         "'the 150 m gold ring, left arc beside the road': canvas 80.2 dE, page 80.2 dE, 100% of its rect is clear of opaque DOM",
-        "'the 50 m gold ring, right arc': canvas 80.3 dE, page 80.7 dE, 100% of its rect is clear of opaque DOM",
+        "'the 50 m gold ring, right arc': canvas 80.3 dE, page 81.7 dE, 100% of its rect is clear of opaque DOM",
         "'the marker, 15 m from the road edge, in px': canvas 71.0 dE, page 80.2 dE, 100% of its rect is clear of opaque DOM"
       ],
       "fits": [
@@ -21,15 +99,175 @@
         "'the road edge never enters the 150 m ring (clearance past 300 px)' holds: 320 vs 340 px (within 20)",
         "'the 100 m scale bar in px' holds: 200 vs 200 px (within 0.5)"
       ]
+    },
+    {
+      "file": "slide-06.html",
+      "fails": [],
+      "warns": [
+        "the ground ends inside the picture: mesh 44 (footprint [1394, 5214]) runs out under 80 of 180 sample rays, the most visible at frame x 0.04, y 0.97 with 1 of its surface still through the fog, so the background shows where ground should be (No.116 08's 'lighter trapezoid' and 'curved mesh boundary', the flow critic's cause d at ship). Size the ground past the frustum, or close the fog (THREE.Fog far, or FogExp2 density) before its edge; if the edge is meant to show, set userData.edgeShown = true on the mesh"
+      ],
+      "motifs": [
+        "'the stopped pickup, doors open': canvas 79.2 dE, page 80.0 dE, 100% of its rect is clear of opaque DOM",
+        "'the nearest marker stake': canvas 60.4 dE, page 60.7 dE, 100% of its rect is clear of opaque DOM",
+        "'the speed sign': canvas 0.6 dE, page 82.4 dE, 69% of its rect is clear of opaque DOM (div#sg.t stands on the rest)"
+      ],
+      "fits": [
+        "hl 'Every 800 meters, stop.Look both ways.' fits 2/2 lines at 87.5px"
+      ],
+      "asserts": [
+        "\"the sign's plate holds its two lines (plate width less text width, px)\" holds: 40 vs 80 px (within 40)",
+        "'stakes down the right edge that read on the frame' holds: 4 vs 3 stakes (within 1)"
+      ]
+    },
+    {
+      "file": "slide-07.html",
+      "fails": [],
+      "warns": [],
+      "motifs": [
+        "'four gold-topped stakes, one a week': canvas 83.5 dE, page 85.4 dE, 100% of its rect is clear of opaque DOM",
+        "'eight empty holes, every third day': canvas 71.5 dE, page 74.4 dE, 100% of its rect is clear of opaque DOM",
+        "'a dog's line of prints that stops': canvas 42.9 dE, page 43.0 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "fits": [
+        "hl 'Asked for every third day.Kept weekly.' fits 2/2 lines at 75.5px",
+        "bd 'Seven comment letters came in. The Marine Ma' fits 5/6 lines at 30.5px"
+      ],
+      "asserts": [
+        "'weekly surveys in 22 days (days 1, 8, 15, 22)' holds: 4 vs 4 stakes, counted over 4 declared marks (within 0)",
+        "'surveys every third day in 22 days (days 1, 4, ... 22)' holds: 8 vs 8 holes, counted over 8 declared marks (within 0)",
+        "'surveys every third day in 22 days (days 1, 4, ... 22)': 8 mark centres probed at r=14px, cohort median 65.6 dE, all present (weakest 65.2 dE)",
+        "'day spacing is even: day 22 minus day 1, px' holds: 861 vs 861 px (within 0.5)"
+      ]
+    },
+    {
+      "file": "slide-08.html",
+      "fails": [],
+      "warns": [],
+      "motifs": [
+        "'65 hollow rings in five rows of 13': canvas 67.3 dE, page 70.2 dE, 100% of its rect is clear of opaque DOM",
+        "'four filled marks, set apart': canvas 66.0 dE, page 59.5 dE, 100% of its rect is clear of opaque DOM",
+        "'the marker stake': canvas 79.3 dE, page 79.6 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "fits": [
+        "hl 'The rule allows13 takes a year.' fits 2/2 lines at 75.5px",
+        "bd 'A take is a legal count. NMFS authorized 65 ' fits 4/5 lines at 30.5px"
+      ],
+      "asserts": [
+        "'takes by harassment over five years, one hollow each' holds: 65 vs 65 hollows, counted over 65 declared marks (within 0)",
+        "'takes by harassment over five years, one hollow each': 65 mark centres probed at r=14px, cohort median 69.7 dE, all present (weakest 69.6 dE)",
+        "\"hollows in a year's row\" holds: 13 vs 13 hollows (within 0)",
+        "'takes by serious injury or death, one filled mark each' holds: 4 vs 4 marks, counted over 4 declared marks (within 0)"
+      ]
+    },
+    {
+      "file": "slide-09.html",
+      "fails": [],
+      "warns": [
+        "the ground ends inside the picture: mesh 44 (footprint [1394, 5214]) runs out under 9 of 180 sample rays, the most visible at frame x 0.96, y 0.7 with 1 of its surface still through the fog, so the background shows where ground should be (No.116 08's 'lighter trapezoid' and 'curved mesh boundary', the flow critic's cause d at ship). Size the ground past the frustum, or close the fog (THREE.Fog far, or FogExp2 density) before its edge; if the edge is meant to show, set userData.edgeShown = true on the mesh",
+        "coplanar faces z-fight: mesh 58 (ExtrudeGeometry #ffffff) and mesh 78 (ExtrudeGeometry #ffffff) both have a flat face on the same -z plane over 0.05 of the smaller face, so the depth test dithers the two colours into streaks or speckle that critics read as texture (No.126 08's stripe 'dithers into streaks'). Move one face off the plane by about 0.5 percent of the object (outboard for a decal), or give the decal's material polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1; if the flush faces are meant, set userData.coplanar = true on one mesh",
+        "coplanar faces z-fight: mesh 161 (TubeGeometry #101214) and mesh 162 (TubeGeometry #101214) both have a flat face on the same -y plane over 0.95 of the smaller face, so the depth test dithers the two colours into streaks or speckle that critics read as texture (No.126 08's stripe 'dithers into streaks'). Move one face off the plane by about 0.5 percent of the object (outboard for a decal), or give the decal's material polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1; if the flush faces are meant, set userData.coplanar = true on one mesh",
+        "ragged display line: line 1 of 2 in 'In force through December 22nd, 2031.' ends 'through' -- an article, conjunction or preposition left hanging at the line end. It reads at 75.5px, so the break is the first thing a feed sees. Author the break with <br> before 'December' (AK.fitText honours an authored <br> and soft-wraps everything else), or shorten the line"
+      ],
+      "motifs": [
+        "'the marker stake, near and sharp, its top gold': canvas 72.6 dE, page 72.9 dE, 100% of its rect is clear of opaque DOM",
+        "'the drone, landed on the road': canvas 74.8 dE, page 77.7 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "fits": [
+        "hl 'In force throughDecember 22nd, 2031.' fits 2/2 lines at 75.5px",
+        "ak 'Weekly, or every third day. Which would you ' fits 2/4 lines at 39.5px"
+      ]
     }
   ],
   "fails": 0,
-  "warns": 0,
-  "verdict": "PASS",
+  "warns": 10,
+  "verdict": "WARN",
   "reuse": {
     "limit": 3,
-    "recorded": 1,
-    "helpers": [],
+    "recorded": 9,
+    "helpers": [
+      {
+        "call": "AKICE.grade",
+        "slides": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      },
+      {
+        "call": "AKICE.grid",
+        "slides": [
+          2,
+          3,
+          5,
+          7,
+          8
+        ]
+      },
+      {
+        "call": "AKICE.quiet",
+        "slides": [
+          3,
+          5,
+          7,
+          8
+        ]
+      },
+      {
+        "call": "AKICE.sastrugi",
+        "slides": [
+          3,
+          5,
+          7,
+          8
+        ]
+      },
+      {
+        "call": "AKICE.shade",
+        "slides": [
+          2,
+          3,
+          5,
+          7,
+          8
+        ]
+      },
+      {
+        "call": "AKICE.ss",
+        "slides": [
+          1,
+          2,
+          3,
+          5,
+          7,
+          8,
+          9
+        ]
+      },
+      {
+        "call": "AKICE.stakeGold",
+        "slides": [
+          3,
+          5,
+          7,
+          8
+        ]
+      },
+      {
+        "call": "AKICE.stakeTop",
+        "slides": [
+          3,
+          5,
+          7,
+          8
+        ]
+      }
+    ],
     "functions": []
   }
 }

@@ -1,0 +1,129 @@
+{
+ "run_date": "2026-12-22",
+ "aggregates": [
+  {
+   "kind": "from_claim",
+   "slide": 1,
+   "text": "60 to 120 meters up, drones join the seal watch.",
+   "fragment": "120 meters",
+   "member": "C05"
+  },
+  {
+   "kind": "duration",
+   "slide": 2,
+   "text": "Five years of ice roads, and a seal survey every week.",
+   "fragment": "Five years",
+   "from": {
+    "claim": "C01",
+    "date": "2026-12-22"
+   },
+   "to": {
+    "claim": "C01",
+    "date": "2031-12-22"
+   }
+  },
+  {
+   "kind": "from_claim",
+   "slide": 2,
+   "text": "The rule covers Hilcorp's ice roads and trails at five sites on the Beaufort coast. A dedicated observer surveys for ringed seals by vehicle, or now with a drone's help.",
+   "fragment": "five sites",
+   "member": "C02"
+  },
+  {
+   "kind": "from_claim",
+   "slide": 4,
+   "text": "The band is 60 to 120 meters.",
+   "fragment": "120 meters",
+   "member": "C05"
+  },
+  {
+   "kind": "from_claim",
+   "slide": 4,
+   "text": "That is the altitude the rule sets for a survey flight. The ceiling is under 457 meters, per FAA protocol. A drone also can't be flown directly over a seal hauled out on the ice.",
+   "fragment": "457 meters",
+   "member": "C06"
+  },
+  {
+   "kind": "from_claim",
+   "slide": 5,
+   "text": "50 meters from a seal. 150 from a lair.",
+   "fragment": "50 meters",
+   "member": "C10"
+  },
+  {
+   "kind": "from_claim",
+   "slide": 5,
+   "text": "Find a seal and work can't happen within 50 meters of it. A new route must avoid a suspected lair by 150. The lair gets a physical marker within 15 meters of the road's edge.",
+   "fragment": "50 meters",
+   "member": "C10"
+  },
+  {
+   "kind": "from_claim",
+   "slide": 5,
+   "text": "Find a seal and work can't happen within 50 meters of it. A new route must avoid a suspected lair by 150. The lair gets a physical marker within 15 meters of the road's edge.",
+   "fragment": "15 meters",
+   "member": "C12"
+  },
+  {
+   "kind": "from_claim",
+   "slide": 6,
+   "text": "Every 800 meters, stop. Look both ways.",
+   "fragment": "800 meters",
+   "member": "C09"
+  },
+  {
+   "kind": "from_claim",
+   "slide": 7,
+   "text": "Seven comment letters came in. The Marine Mammal Commission asked for a seal survey at least once every three days. The final rule keeps it at once a week. Separately, NMFS determined that sniffing dogs used to find seals under snow were impracticable.",
+   "fragment": "Seven comment letters",
+   "member": "C18"
+  },
+  {
+   "kind": "from_claim",
+   "slide": 7,
+   "text": "Seven comment letters came in. The Marine Mammal Commission asked for a seal survey at least once every three days. The final rule keeps it at once a week. Separately, NMFS determined that sniffing dogs used to find seals under snow were impracticable.",
+   "fragment": "three days",
+   "member": "C16"
+  },
+  {
+   "kind": "from_claim",
+   "slide": 8,
+   "text": "The rule allows 13 takes a year.",
+   "fragment": "13 takes",
+   "member": "C13"
+  },
+  {
+   "kind": "from_claim",
+   "slide": 8,
+   "text": "A take is a legal count. NMFS authorized 65 takes by harassment over five years, and four by serious injury or death. It put that at under 0.01 percent of the ringed seal stock.",
+   "fragment": "65 takes",
+   "member": "C13"
+  },
+  {
+   "kind": "from_claim",
+   "slide": 8,
+   "text": "A take is a legal count. NMFS authorized 65 takes by harassment over five years, and four by serious injury or death. It put that at under 0.01 percent of the ringed seal stock.",
+   "fragment": "five years",
+   "member": "C13"
+  },
+  {
+   "kind": "from_claim",
+   "slide": 8,
+   "text": "A take is a legal count. NMFS authorized 65 takes by harassment over five years, and four by serious injury or death. It put that at under 0.01 percent of the ringed seal stock.",
+   "fragment": "four by serious",
+   "member": "C14"
+  },
+  {
+   "kind": "from_claim",
+   "slide": 8,
+   "text": "4 BY SERIOUS INJURY OR DEATH",
+   "fragment": "4 BY SERIOUS",
+   "member": "C14"
+  }
+ ],
+ "design_notes": {
+  "sun": "plan frames lit from azimuth 232, elevation 9; slide 02 hillshade elevation 24; slide 09 sun elevation 2.2",
+  "scales": "slide 02 3.8 px per km; slides 04 and 05 one scale 2 px per m; slide 03 20 px per m",
+  "scale_bars": "printed scale bars '50 KM' (02) and '100 M' (04, 05) are artwork properties; the detector does not flag them, so they carry no entry"
+ }
+}

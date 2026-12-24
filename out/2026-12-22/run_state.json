@@ -36,7 +36,20 @@
             ],
             "note": "caption_check --copy PASS (897 chars, hook 76, 70 copy fields, 0 fails 0 warns); style_lint clean on first_comment, instagram_caption, search_title, search_description, document_title, deck_summary_line; search_title unique (141 earlier titles); 5 slide corrections applied to copy.json and storyboard.md; media_credits empty until the Reel track is picked; copy_sync_check owed after render"
         },
-        "art_build": "pending",
+        "art_build": {
+            "status": "done",
+            "artifacts": [
+                "out/2026-12-22/slides/slide-01..09.html",
+                "out/2026-12-22/render/",
+                "out/2026-12-22/final/contact_sheet.png",
+                "out/2026-12-22/final/carousel.pdf",
+                "out/2026-12-22/aggregates.json",
+                "assets/js/akiceroad.js",
+                "assets/js/akiceroad3d.js"
+            ],
+            "commit": "4d2d4234f",
+            "note": "qa.py WARN 0 fails 10 warns (01 ground edge + 2 coplanar, 03 top-loaded, 04 ragged break, 06 ground edge, 09 ground edge + 2 coplanar + ragged break); bespoke WARN drawn 59% median 0.106; dossier PASS 9/0/0; copy_sync PASS 66; geo_check slide 02 OK; aggregate PASS 16/16; plan_drift PASS (storyboard claims index C01/C02 gained slide 01); tonal_arc WARN plateau + peak ties; caption_check --copy PASS 897 hook 76; gate_status block synced into storyboard.md"
+        },
         "pixel_review": "pending",
         "flow_review": "pending",
         "assemble": "pending",

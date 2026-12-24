@@ -1,0 +1,158 @@
+{
+  "run_dir": "out/2026-12-22",
+  "render_report": "out/2026-12-22/render/render_report.json",
+  "aggregates_file": "out/2026-12-22/aggregates.json",
+  "detected": 16,
+  "declared": 16,
+  "detections": [
+    {
+      "slide": 1,
+      "kind": "count",
+      "fragment": "120 meters",
+      "at": 6,
+      "text": "60 to 120 meters up, drones join the seal watch.",
+      "n": 120,
+      "subject": "meters"
+    },
+    {
+      "slide": 2,
+      "kind": "duration",
+      "fragment": "Five years",
+      "at": 0,
+      "text": "Five years of ice roads, and a seal survey every week.",
+      "n": 5,
+      "unit": "years"
+    },
+    {
+      "slide": 2,
+      "kind": "count",
+      "fragment": "five sites",
+      "at": 50,
+      "text": "The rule covers Hilcorp's ice roads and trails at five sites on the Beaufort coast. A dedicated observer surveys for ringed seals by vehicle, or now with a drone's help.",
+      "n": 5,
+      "subject": "sites"
+    },
+    {
+      "slide": 4,
+      "kind": "count",
+      "fragment": "120 meters",
+      "at": 18,
+      "text": "The band is 60 to 120 meters.",
+      "n": 120,
+      "subject": "meters"
+    },
+    {
+      "slide": 4,
+      "kind": "count",
+      "fragment": "457 meters",
+      "at": 77,
+      "text": "That is the altitude the rule sets for a survey flight. The ceiling is under 457 meters, per FAA protocol. A drone also can't be flown directly over a seal hauled out on the ice.",
+      "n": 457,
+      "subject": "meters"
+    },
+    {
+      "slide": 5,
+      "kind": "count",
+      "fragment": "50 meters",
+      "at": 0,
+      "text": "50 meters from a seal. 150 from a lair.",
+      "n": 50,
+      "subject": "meters"
+    },
+    {
+      "slide": 5,
+      "kind": "count",
+      "fragment": "50 meters",
+      "at": 41,
+      "text": "Find a seal and work can't happen within 50 meters of it. A new route must avoid a suspected lair by 150. The lair gets a physical marker within 15 meters of the road's edge.",
+      "n": 50,
+      "subject": "meters"
+    },
+    {
+      "slide": 5,
+      "kind": "count",
+      "fragment": "15 meters",
+      "at": 145,
+      "text": "Find a seal and work can't happen within 50 meters of it. A new route must avoid a suspected lair by 150. The lair gets a physical marker within 15 meters of the road's edge.",
+      "n": 15,
+      "subject": "meters"
+    },
+    {
+      "slide": 6,
+      "kind": "count",
+      "fragment": "800 meters",
+      "at": 6,
+      "text": "Every 800 meters, stop. Look both ways.",
+      "n": 800,
+      "subject": "meters"
+    },
+    {
+      "slide": 7,
+      "kind": "duration",
+      "fragment": "three days",
+      "at": 104,
+      "text": "Seven comment letters came in. The Marine Mammal Commission asked for a seal survey at least once every three days. The final rule keeps it at once a week. Separately, NMFS determined that sniffing dogs used to find seals under snow were impracticable.",
+      "n": 3,
+      "unit": "days"
+    },
+    {
+      "slide": 7,
+      "kind": "count",
+      "fragment": "Seven comment letters",
+      "at": 0,
+      "text": "Seven comment letters came in. The Marine Mammal Commission asked for a seal survey at least once every three days. The final rule keeps it at once a week. Separately, NMFS determined that sniffing dogs used to find seals under snow were impracticable.",
+      "n": 7,
+      "subject": "comment letters"
+    },
+    {
+      "slide": 8,
+      "kind": "count",
+      "fragment": "13 takes",
+      "at": 16,
+      "text": "The rule allows 13 takes a year.",
+      "n": 13,
+      "subject": "takes"
+    },
+    {
+      "slide": 8,
+      "kind": "duration",
+      "fragment": "five years",
+      "at": 69,
+      "text": "A take is a legal count. NMFS authorized 65 takes by harassment over five years, and four by serious injury or death. It put that at under 0.01 percent of the ringed seal stock.",
+      "n": 5,
+      "unit": "years"
+    },
+    {
+      "slide": 8,
+      "kind": "count",
+      "fragment": "65 takes",
+      "at": 41,
+      "text": "A take is a legal count. NMFS authorized 65 takes by harassment over five years, and four by serious injury or death. It put that at under 0.01 percent of the ringed seal stock.",
+      "n": 65,
+      "subject": "takes"
+    },
+    {
+      "slide": 8,
+      "kind": "count",
+      "fragment": "four by serious",
+      "at": 85,
+      "text": "A take is a legal count. NMFS authorized 65 takes by harassment over five years, and four by serious injury or death. It put that at under 0.01 percent of the ringed seal stock.",
+      "n": 4,
+      "subject": "by serious"
+    },
+    {
+      "slide": 8,
+      "kind": "count",
+      "fragment": "4 BY SERIOUS",
+      "at": 0,
+      "text": "4 BY SERIOUS INJURY OR DEATH",
+      "n": 4,
+      "subject": "by serious"
+    }
+  ],
+  "not_rederived": [],
+  "subsets": [],
+  "fails": [],
+  "warns": [],
+  "verdict": "PASS"
+}

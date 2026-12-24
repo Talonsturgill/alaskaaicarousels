@@ -1,0 +1,157 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#EEF3F6}
+canvas#art{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:1}
+.t{position:absolute;z-index:3}
+h2{left:80px;top:150px;width:660px;font-family:"Fraunces",serif;font-weight:560;font-size:74px;line-height:1.03;letter-spacing:-0.015em;color:#15212D;font-variation-settings:"opsz" 144,"SOFT" 0,"WONK" 0}
+.body{left:80px;top:338px;width:610px;font-family:"Space Grotesk",sans-serif;font-weight:500;font-size:31px;line-height:1.36;color:#15212D}
+.tag{font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:28px;letter-spacing:.05em;color:#15212D;white-space:nowrap;line-height:1}
+.counter{right:80px;top:74px;font-family:"JetBrains Mono",monospace;font-weight:500;font-size:22px;color:#4A5E70}
+.site{left:80px;top:1274px;font-family:"JetBrains Mono",monospace;font-weight:500;font-size:22px;color:#BCCDD4}
+.honest{left:80px;top:1196px;line-height:1.25;font-family:"JetBrains Mono",monospace;font-weight:500;font-size:22px;letter-spacing:.04em;color:#BCCDD4;white-space:nowrap}
+</style></head>
+<body data-ink='[{"hex":"#FFC72C","means":"what the rule gives the seal","state":"present"}]'>
+<canvas id="art" width="2160" height="2700"></canvas>
+<h2 class="t" id="hl">The band is<br>60 to 120 meters.</h2>
+<p class="t body" id="bd">That is the altitude the rule sets for a survey flight. The ceiling is under 457 meters, per FAA protocol. A drone also can't be flown directly over a seal hauled out on the ice.</p>
+<div class="t tag" id="t120" style="left:786px;top:862px">120 M</div>
+<div class="t tag" id="t60" style="left:802px;top:1032px">60 M</div>
+<div class="t tag" id="t457" style="left:748px;top:244px">UNDER 457 M</div>
+<div class="t tag" id="tnot" style="left:80px;top:770px">NOT DIRECTLY OVER</div>
+<div class="t tag" id="tbar" style="left:800px;top:1200px;color:#EEF3F6">100 M</div>
+<div class="t counter" data-decorative>04 / 09</div>
+<div class="t site" data-decorative>alaskaaihq.com</div>
+<div class="t honest" data-decorative>DRAWN TO SCALE.<br>DRONE AND SEAL NOT TO SCALE</div>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/aktype.js"></script>
+<script src="@@ASSETS@@/js/akpost.js"></script>
+<script src="@@ASSETS@@/js/akiceroad.js"></script>
+<script>
+window.renderReady = (async function () {
+  await new Promise(function (r) { if (document.readyState === "complete") r(); else addEventListener("load", r); });
+  await document.fonts.ready;
+  AK.fitText(document.getElementById("hl"), { min: 60, max: 74, maxLines: 2 });
+  AK.fitText(document.getElementById("bd"), { min: 28, max: 31, maxLines: 6 });
+  await new Promise(function (r) { setTimeout(r, 0); });
+  var W = 1080, H = 1350, PXM = 2, ICE = 1140;          // 2 px per metre, the deck's one scale
+  var yAt = function (m) { return ICE - m * PXM; };
+  var rnd = AK.rng(20261222 + 4);
+  var cv = document.getElementById("art"), cx = cv.getContext("2d");
+  cx.setTransform(2, 0, 0, 2, 0, 0);
+
+  /* air: a cold sky that warms toward the low sun at the horizon */
+  var g = cx.createLinearGradient(0, 0, 0, ICE);
+  g.addColorStop(0, "#DDE8F2"); g.addColorStop(0.62, "#E9F0F5"); g.addColorStop(1, "#F8F4EA");
+  cx.fillStyle = g; cx.fillRect(0, 0, W, ICE);
+  /* a low sun glow on the right, behind the ruler */
+  var sg = cx.createRadialGradient(1010, ICE - 30, 0, 1010, ICE - 30, 520);
+  sg.addColorStop(0, "rgba(255,246,228,0.95)"); sg.addColorStop(1, "rgba(255,246,228,0)");
+  cx.fillStyle = sg; cx.fillRect(0, 0, W, ICE);
+
+  /* the band the rule sets */
+  var yT = yAt(120), yB = yAt(60);
+  var bg = cx.createLinearGradient(0, yT, 0, yB);
+  bg.addColorStop(0, "rgba(143,169,196,0.50)"); bg.addColorStop(1, "rgba(143,169,196,0.30)");
+  cx.fillStyle = bg; cx.fillRect(0, yT, W, yB - yT);
+  cx.fillStyle = "#15212D"; cx.fillRect(0, yT - 1, W, 2); cx.fillRect(0, yB - 1, W, 2);
+
+  /* below: water under the ice, the frame's mass */
+  var wg = cx.createLinearGradient(0, ICE, 0, H);
+  wg.addColorStop(0, "#2B4A66"); wg.addColorStop(0.25, "#1F3A52"); wg.addColorStop(1, "#122536");
+  cx.fillStyle = wg; cx.fillRect(0, ICE, W, H - ICE);
+  /* light shafts thinning under the ice */
+  for (var i = 0; i < 60; i++) {
+    var x0 = rnd() * W, wd = 6 + rnd() * 34, a = 0.02 + rnd() * 0.05;
+    var lg = cx.createLinearGradient(0, ICE, 0, ICE + 90 + rnd() * 80);
+    lg.addColorStop(0, "rgba(188,205,212," + a + ")"); lg.addColorStop(1, "rgba(188,205,212,0)");
+    cx.fillStyle = lg; cx.beginPath(); cx.moveTo(x0, ICE); cx.lineTo(x0 + wd, ICE); cx.lineTo(x0 + wd - 26, ICE + 170); cx.lineTo(x0 - 26, ICE + 170); cx.closePath(); cx.fill();
+  }
+  /* the ice sheet, about two metres, with its snow on top and a ragged underside */
+  cx.fillStyle = "#BCCDD4"; cx.beginPath(); cx.moveTo(0, ICE);
+  for (var x = 0; x <= W; x += 6) cx.lineTo(x, ICE + 4.4 + 1.2 * AK.simplex2(x / 40, 3.1) + 0.6 * AK.simplex2(x / 9, 7.7));
+  cx.lineTo(W, ICE); cx.closePath(); cx.fill();
+  var SEALX = 196, HOLEX = 236;
+  cx.fillStyle = "#FAFCFD"; cx.beginPath(); cx.moveTo(0, ICE + 0.6);
+  for (x = 0; x <= W; x += 4) { var dr = 1.6 + 1.1 * AK.simplex2(x / 60, 1.3) + 0.5 * AK.simplex2(x / 13, 4.2); if (Math.abs(x - HOLEX) < 5) dr = -1; cx.lineTo(x, ICE - Math.max(0, dr)); }
+  cx.lineTo(W, ICE + 0.6); cx.closePath(); cx.fill();
+  /* the breathing hole */
+  cx.fillStyle = "#1F3A52"; cx.fillRect(HOLEX - 4, ICE - 0.5, 8, 6);
+  /* long shadows on the snow: everything throws one, 6.3 times its height */
+  function shadow(xb, len, wdt) { var sgd = cx.createLinearGradient(xb, 0, xb - len, 0); sgd.addColorStop(0, "rgba(93,120,145,0.75)"); sgd.addColorStop(1, "rgba(93,120,145,0)"); cx.fillStyle = sgd; cx.fillRect(xb - len, ICE - (wdt || 2), len, wdt || 2); }
+
+  /* the seal, hauled out by its hole (enlarged) */
+  shadow(SEALX - 20, 96, 2.4);
+  cx.save(); cx.translate(SEALX, ICE - 1);
+  var sgr = cx.createLinearGradient(0, -22, 0, 0); sgr.addColorStop(0, "#8C8780"); sgr.addColorStop(1, "#57534E");
+  cx.fillStyle = sgr; cx.beginPath();
+  cx.moveTo(-34, -2); cx.bezierCurveTo(-30, -12, -12, -21, 6, -20); cx.bezierCurveTo(16, -20, 22, -25, 30, -24);
+  cx.bezierCurveTo(37, -23, 39, -15, 34, -11); cx.bezierCurveTo(28, -5, 20, 0, 8, 0); cx.lineTo(-30, 0);
+  cx.bezierCurveTo(-38, 0, -44, -6, -46, -10); cx.bezierCurveTo(-42, -7, -38, -4, -34, -2); cx.closePath(); cx.fill();
+  cx.strokeStyle = "rgba(21,33,45,0.55)"; cx.lineWidth = 1; cx.stroke();
+  cx.fillStyle = "#15212D"; cx.beginPath(); cx.arc(31, -18, 1.5, 0, 6.2832); cx.fill();
+  cx.strokeStyle = "rgba(238,243,246,0.55)"; cx.lineWidth = 1.1;
+  [[-14, -11, 4], [-2, -13, 3.4], [8, -10, 3], [-8, -5, 2.6], [-22, -6, 2.6]].forEach(function (r) { cx.beginPath(); cx.arc(r[0], r[1], r[2], 0, 6.2832); cx.stroke(); });
+  cx.restore();
+
+  /* a crew pickup on the road, to scale: 5.8 m long */
+  var PX = 842; shadow(PX - 6, 24, 2);
+  cx.fillStyle = "#3A4652"; cx.fillRect(PX - 6, ICE - 3.4, 11.6, 2.4); cx.fillRect(PX - 2.4, ICE - 5.2, 5, 2);
+  cx.fillStyle = "#15212D"; cx.beginPath(); cx.arc(PX - 3.4, ICE - 0.9, 0.9, 0, 6.2832); cx.arc(PX + 3.4, ICE - 0.9, 0.9, 0, 6.2832); cx.fill();
+
+  /* the altitude rule on the right */
+  var RX = 1000;
+  cx.fillStyle = "#4A5E70"; cx.fillRect(RX - 1, yAt(457), 2, ICE - yAt(457));
+  for (var m = 20; m <= 440; m += 20) cx.fillRect(RX - (m % 100 === 0 ? 14 : 7), yAt(m) - 0.75, (m % 100 === 0 ? 14 : 7), 1.5);
+  cx.fillStyle = "#15212D"; cx.fillRect(RX - 22, yAt(60) - 1.5, 44, 3); cx.fillRect(RX - 22, yAt(120) - 1.5, 44, 3);
+  /* the ceiling */
+  cx.save(); cx.setLineDash([14, 9]); cx.strokeStyle = "#15212D"; cx.lineWidth = 2; cx.beginPath(); cx.moveTo(748, yAt(457)); cx.lineTo(W, yAt(457)); cx.stroke(); cx.restore();
+
+  /* the drone, in the band and off to the side of the seal (enlarged) */
+  var DX = 560, DY = yAt(92);
+  cx.save(); cx.translate(DX, DY);
+  cx.strokeStyle = "rgba(21,33,45,0.5)"; cx.lineWidth = 1.5; cx.setLineDash([3, 7]); cx.beginPath(); cx.moveTo(62, 0); cx.lineTo(420, 0); cx.stroke(); cx.setLineDash([]);
+  cx.fillStyle = "rgba(58,70,82,0.22)"; [[-34, -13], [34, -13]].forEach(function (r) { cx.beginPath(); cx.ellipse(r[0], r[1], 27, 3.2, 0, 0, 6.2832); cx.fill(); });
+  cx.fillStyle = "#3A4652"; cx.fillRect(-37, -11, 6, 9); cx.fillRect(31, -11, 6, 9);
+  cx.fillRect(-38, -4, 76, 5);
+  cx.fillStyle = "#4A5E70"; cx.beginPath(); cx.moveTo(-17, -12); cx.lineTo(15, -12); cx.lineTo(20, 4); cx.lineTo(-20, 4); cx.closePath(); cx.fill();
+  cx.fillStyle = "#15212D"; cx.fillRect(-7, 4, 14, 5); cx.beginPath(); cx.arc(-1, 15, 7, 0, 6.2832); cx.fill();
+  cx.fillStyle = "#8FA9C4"; cx.beginPath(); cx.arc(-4, 17, 2.6, 0, 6.2832); cx.fill();
+  cx.strokeStyle = "#3A4652"; cx.lineWidth = 2; cx.beginPath(); cx.moveTo(-22, 4); cx.lineTo(-27, 19); cx.moveTo(22, 4); cx.lineTo(27, 19); cx.stroke();
+  cx.restore();
+  /* its line of sight, slanting to the seal from the side */
+  cx.save(); cx.strokeStyle = "rgba(21,33,45,0.42)"; cx.lineWidth = 1.3; cx.setLineDash([2, 6]); cx.lineCap = "round";
+  cx.beginPath(); cx.moveTo(DX - 5, DY + 22); cx.lineTo(SEALX + 26, ICE - 26); cx.stroke(); cx.restore();
+
+  AKICE.grade(cx, { seed: 20261226, sharpen: 0.1 });
+
+  /* gold, after the grade: the column of air over the seal that a drone keeps out of */
+  var CL = SEALX - 52, CR = SEALX + 46, CT = 826;
+  var cg = cx.createLinearGradient(0, CT, 0, ICE);
+  cg.addColorStop(0, "rgba(255,199,44,0.0)"); cg.addColorStop(0.18, "rgba(255,199,44,0.20)"); cg.addColorStop(1, "rgba(255,199,44,0.20)");
+  cx.fillStyle = cg; cx.fillRect(CL, CT, CR - CL, ICE - 26 - CT);
+  [CL, CR].forEach(function (xe) {
+    cx.fillStyle = "#15212D"; cx.fillRect(xe - 3, CT + 6, 6, ICE - 26 - CT - 6);
+    cx.fillStyle = "#FFC72C"; cx.fillRect(xe - 1.7, CT + 7.3, 3.4, ICE - 26 - CT - 8.6);
+  });
+
+  /* the scale bar: 100 m, on the water */
+  cx.fillStyle = "#EEF3F6"; cx.fillRect(800, 1244, 100 * PXM, 5); cx.fillRect(800, 1236, 2, 13); cx.fillRect(800 + 100 * PXM - 2, 1236, 2, 13);
+
+  window.__akAssert = [
+    { what: "the band's floor, 60 m, px over the ice line at 2 px per m", expect: 120, actual: ICE - yB, tol: 0.5, unit: "px" },
+    { what: "the band's top, 120 m, px over the ice line", expect: 240, actual: ICE - yT, tol: 0.5, unit: "px" },
+    { what: "the ceiling, 457 m, px over the ice line", expect: 914, actual: ICE - yAt(457), tol: 0.5, unit: "px" },
+    { what: "the drone flies inside the band (its height in m)", expect: 90, actual: (ICE - DY) / PXM, tol: 30, unit: "m", at: [DX, DY], r: 40 },
+    { what: "the drone is off to the side of the seal's column (px clear of its edge)", expect: 400, actual: (DX - 40) - CR, tol: 200, unit: "px" },
+    { what: "the 100 m scale bar in px", expect: 200, actual: 100 * PXM, tol: 0.5, unit: "px" }
+  ];
+  window.__akMotifs = [
+    { what: "the survey drone inside the band", rect: [DX - 62, DY - 18, 124, 44] },
+    { what: "the seal hauled out by its hole", rect: [SEALX - 48, ICE - 28, 90, 30] },
+    { what: "the gold column of air over the seal", rect: [CL - 4, CT + 40, CR - CL + 8, 200] }
+  ];
+  return true;
+})();
+</script></body></html>

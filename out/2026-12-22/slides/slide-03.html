@@ -1,0 +1,120 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#EEF3F6}
+canvas#art{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:1}
+.t{position:absolute;z-index:3}
+h2{left:80px;top:652px;width:840px;font-family:"Fraunces",serif;font-weight:560;font-size:84px;line-height:1.0;letter-spacing:-0.015em;color:#15212D;font-variation-settings:"opsz" 144,"SOFT" 0,"WONK" 0}
+.body{left:80px;top:850px;width:800px;font-family:"Space Grotesk",sans-serif;font-weight:500;font-size:33px;line-height:1.36;color:#15212D}
+.tag{font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:28px;letter-spacing:.05em;color:#15212D;white-space:nowrap;line-height:1}
+.counter{right:80px;top:74px;font-family:"JetBrains Mono",monospace;font-weight:500;font-size:22px;color:#4A5E70}
+.site{left:80px;top:1274px;font-family:"JetBrains Mono",monospace;font-weight:500;font-size:22px;color:#4A5E70}
+.honest{left:80px;top:1236px;font-family:"JetBrains Mono",monospace;font-weight:500;font-size:22px;letter-spacing:.04em;color:#4A5E70;white-space:nowrap}
+</style></head>
+<body data-ink='[{"hex":"#FFC72C","means":"what the rule gives the seal","state":"present"}]'>
+<canvas id="art" width="2160" height="2700"></canvas>
+<h2 class="t" id="hl">One flies it.<br>One watches the feed.</h2>
+<p class="t body" id="bd">A trained operator must fly the drone while a dedicated observer watches the aerial imagery for seals. Once a week, in daylight, or in low light with night vision.</p>
+<div class="t tag" id="top" style="left:186px;top:306px">OPERATOR</div>
+<div class="t tag" id="tob" style="left:446px;top:284px">OBSERVER</div>
+<div class="t counter" data-decorative>03 / 09</div>
+<div class="t site" data-decorative>alaskaaihq.com</div>
+<div class="t honest" data-decorative>DRONE VIEW, ILLUSTRATION</div>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/aktype.js"></script>
+<script src="@@ASSETS@@/js/akpost.js"></script>
+<script src="@@ASSETS@@/js/akiceroad.js"></script>
+<script>
+window.renderReady = (async function () {
+  await new Promise(function (r) { if (document.readyState === "complete") r(); else addEventListener("load", r); });
+  await document.fonts.ready;
+  AK.fitText(document.getElementById("hl"), { min: 66, max: 84, maxLines: 2 });
+  AK.fitText(document.getElementById("bd"), { min: 29, max: 33, maxLines: 5 });
+  await new Promise(function (r) { setTimeout(r, 0); });
+  var W = 1080, H = 1350, PXM = 20;                    // the drone's own view: 20 px per metre
+  AK.reseed(20261222 + 3);
+  var cv = document.getElementById("art"), cx = cv.getContext("2d");
+  var HALF = 6 * PXM;                                   // a 12 m road
+  var route = AKICE.path([[-80, 333], [1160, 147]], { per: 30 });
+  var D = route.lattice(W, H, 220);
+  var ang = Math.atan2(147 - 333, 1240);
+  var cy = function (x) { return 333 + (x + 80) * (147 - 333) / 1240; };
+  var quiet = AKICE.quiet([[50, 620, 900, 430], [60, 1216, 420, 100]], 150, 0.05);
+  var sast = AKICE.sastrugi({ wind: 64, amp: 3.4, len: 460, wid: 64, off: 0.3, swell: 9 });
+  var SEAL = [912, 520], HOLE = [870, 548];
+  var G = AKICE.grid(W, H, function (x, y) {
+    var d = D.data[y * (W + 1) + x];
+    var bold = 0.75 + 0.9 * AKICE.ss(1040, 1350, y);
+    var h = sast(x, y) * quiet(x, y) * bold * AKICE.ss(HALF + 10, HALF + 90, d);
+    h += AKICE.roadProfile(d, HALF, { cut: 2.2, berm: 8, bermW: 34 });
+    if (d < HALF - 6) h += (0.5 * Math.cos((d - 34) * 0.11) + 0.22 * AK.simplex2(x / 26, y / 5)) * AKICE.ss(HALF - 6, HALF - 30, d);
+    /* a pressure crack with a shadowed wall, running off the bottom right */
+    var cd = (y - 1180) - 0.22 * (x - 560) - 26 * AK.simplex2(x / 190, 2.2);
+    if (x > 500) h += 7 * AKICE.ss(-4, 4, cd) * AKICE.ss(500, 640, x) - 2.5 * Math.exp(-cd * cd / 60) * AKICE.ss(500, 640, x);
+    h += AKICE.holeHeight(x, y, HOLE[0], HOLE[1], 15);
+    return h;
+  });
+  var A = AKICE.grid(W, H, function (x, y) { return 1 - AKICE.ss(HALF - 16, HALF - 2, D.data[y * (W + 1) + x]); });
+  AKICE.shade(cx, G, { albedo: A, maxCast: 110, seed: 20261225 });
+  cx.setTransform(2, 0, 0, 2, 0, 0);
+
+  var REACH = AKICE.reach(1.8 * PXM);                   // a standing person's shadow, 6.3 times their height
+  /* the pickup, 5.8 m by 2 m, parked on the road */
+  var PK = [800, 196];
+  cx.save(); cx.translate(PK[0], PK[1]); cx.rotate(ang);
+  cx.restore();
+  AKICE.longShadow(cx, PK[0] + 10, PK[1] - 8, 104, AKICE.reach(1.85 * PXM) * 0.92, { alpha: 0.8, blur: 2.2, spread: 1.0 });
+  cx.save(); cx.translate(PK[0], PK[1]); cx.rotate(ang);
+  function rr(x, y, w, h, r) { cx.beginPath(); cx.moveTo(x + r, y); cx.lineTo(x + w - r, y); cx.quadraticCurveTo(x + w, y, x + w, y + r); cx.lineTo(x + w, y + h - r); cx.quadraticCurveTo(x + w, y + h, x + w - r, y + h); cx.lineTo(x + r, y + h); cx.quadraticCurveTo(x, y + h, x, y + h - r); cx.lineTo(x, y + r); cx.quadraticCurveTo(x, y, x + r, y); cx.closePath(); }
+  cx.fillStyle = "#F6F8F9"; rr(-58, -20, 116, 40, 7); cx.fill(); cx.strokeStyle = "#15212D"; cx.lineWidth = 1.5; cx.stroke();
+  cx.fillStyle = "#3A4652"; rr(-54, -16, 44, 32, 3); cx.fill();                       // the bed
+  cx.strokeStyle = "rgba(238,243,246,0.35)"; cx.lineWidth = 1; for (var b = -48; b < -12; b += 7) { cx.beginPath(); cx.moveTo(b, -14); cx.lineTo(b, 14); cx.stroke(); }
+  cx.fillStyle = "#E3EAEE"; rr(-6, -18, 36, 36, 5); cx.fill(); cx.strokeStyle = "rgba(21,33,45,0.6)"; cx.lineWidth = 1; cx.stroke();   // the cab roof
+  cx.fillStyle = "#1F3A52"; cx.beginPath(); cx.moveTo(30, -16); cx.lineTo(39, -14); cx.lineTo(39, 14); cx.lineTo(30, 16); cx.closePath(); cx.fill();   // windshield
+  cx.fillStyle = "#1F3A52"; cx.fillRect(-9, -15, 3, 30);
+  cx.fillStyle = "#15212D"; cx.fillRect(34, -23, 7, 4); cx.fillRect(34, 19, 7, 4);     // mirrors
+  cx.restore();
+
+  /* two people, seen from straight above; the long shadows are how the drone reads them */
+  var FIG = [{ at: [250, 268], role: "operator" }, { at: [506, 246], role: "observer" }];
+  FIG.forEach(function (f, n) {
+    var x = f.at[0], y = f.at[1];
+    AKICE.longShadow(cx, x + 3, y - 3, 17, REACH, { alpha: 0.86, blur: 1.4, spread: 1.7 });
+    cx.save(); cx.translate(x, y); cx.rotate(n ? 0.5 : -0.35);
+    cx.fillStyle = "rgba(93,120,145,0.6)"; cx.beginPath(); cx.ellipse(3, -2, 17, 11, 0, 0, 6.2832); cx.fill();
+    cx.fillStyle = "#22364F"; cx.beginPath(); cx.ellipse(0, 0, 15, 8.5, 0, 0, 6.2832); cx.fill(); cx.strokeStyle = "#15212D"; cx.lineWidth = 1.2; cx.stroke();
+    cx.fillStyle = "#2E4868"; cx.beginPath(); cx.ellipse(-11, 6, 4, 7, 0.5, 0, 6.2832); cx.ellipse(11, 6, 4, 7, -0.5, 0, 6.2832); cx.fill();   // forearms held out
+    if (n) { cx.fillStyle = "#BCCDD4"; cx.fillRect(-9, 10, 18, 12); cx.strokeStyle = "#15212D"; cx.lineWidth = 1; cx.strokeRect(-9, 10, 18, 12); }      // the observer's tablet
+    else { cx.fillStyle = "#3A4652"; cx.fillRect(-8, 11, 16, 7); }                                                                                      // the operator's controller
+    cx.fillStyle = "#15212D"; cx.beginPath(); cx.arc(0, 1.5, 6.2, 0, 6.2832); cx.fill();
+    cx.fillStyle = "#4A5E70"; cx.beginPath(); cx.arc(-1.4, 0.2, 2.6, 0, 6.2832); cx.fill();
+    cx.restore();
+  });
+
+  /* the seal by its breathing hole, off the road */
+  AKICE.holeWater(cx, HOLE[0], HOLE[1], 13);
+  AKICE.sealTop(cx, SEAL[0], SEAL[1], 1.5 * PXM + 6, -0.55, { seed: 1427 });
+
+  /* the marker stake at the road's far edge */
+  var SX = 150, SY = cy(150) - HALF - 22;
+  AKICE.stakeTop(cx, SX, SY, 1.7, { len: AKICE.reach(1.4 * PXM) });
+
+  AKICE.grade(cx, { seed: 20261225 });
+  AKICE.stakeGold(cx, SX, SY, 1.7);
+
+  window.__akAssert = [
+    { what: "exactly two people run the flight, one per role", expect: 2, actual: FIG.length, tol: 0, unit: "figures", points: FIG.map(function (f) { return f.at; }) },
+    { what: "a standing person's shadow at a 9 degree sun, px at 20 px per m", expect: 227, actual: REACH, tol: 4, unit: "px" },
+    { what: "the road's width, 12 m, in px", expect: 240, actual: HALF * 2, tol: 0.5, unit: "px" }
+  ];
+  window.__akMotifs = [
+    { what: "the operator and a long shadow", rect: [232, 150, 190, 136] },
+    { what: "the observer and a long shadow", rect: [488, 128, 190, 136] },
+    { what: "the crew pickup on the road", rect: [738, 160, 124, 72] },
+    { what: "the seal beside its breathing hole", rect: [852, 492, 90, 74] },
+    { what: "the marker stake at the road's edge", rect: [SX - 9, SY - 9, 18, 18] }
+  ];
+  return true;
+})();
+</script></body></html>

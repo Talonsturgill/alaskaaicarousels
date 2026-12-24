@@ -8,7 +8,7 @@
 - **Slide count rationale.** 9. One rule, 20 verified figures in six families (term, flight, ground distances, cadence, refusals, takes). A cover, a payoff, a people beat, two scale frames, a rest, a refusal beat, a ledger and a close. No keepable card: the section on 04 and the plan on 05 are the save objects, and a tenth frame would restate them as a table.
 - **Continuity system.** Three devices, none used by No.139, No.140 or No.141.
   1. MOTIF EVOLUTION, the marker stake. One lath stake with a gold top (C12, the physical mark within 15 m of the road edge). State table below.
-  2. THE DRONE'S SHADOW. The drone is small and steel; its shadow on the snow is the readable object, and its offset from the drone encodes height under one sun (azimuth 232, elevation 9 degrees [design]).
+  2. THE LONG SHADOW. One sun (azimuth 232, elevation 9 degrees [design]) throws every shadow 6.3 times the height of the thing that casts it, on every frame: stakes, people, pickup, seal. The drone-shadow device first planned here is DROPPED: at a 9 degree sun a drone 60 m up throws its shadow about 380 m away, so it can't sit under the drone on any honest frame.
   3. CAMERA MOVE, one crane shot. Eye level on the road (01), up to the map (02), straight down from the drone (03), side on (04), straight down at scale (05), back to the road (06), down on the snow (07, 08), eye level at dusk (09).
   4. ONE SCALE. The two scale frames, 04 and 05, share 1 px = 0.5 m [design] and print the same 100 m bar at 200 px. No other frame carries a distance in its drawing.
 
@@ -33,12 +33,27 @@
 - **Light.** One sun for every frame: azimuth 232 (low in the southwest), elevation 9 degrees, warm white #FFF4E0; sky fill #BFD3EA. Shadows fall to the upper right in plan frames and are blue, never grey. 09 drops the sun to the horizon for blue hour.
 - **Honesty.** Real geography only on 02 (DEM, coast, three gazetteer labels, geo_check.py). The five sites are named in type and never plotted, because the gazetteer does not carry them. 01, 03, 06, 09 are an illustrated ice road, not a place. 04 and 05 are tagged `DRAWN TO SCALE` with `DRONE AND SEAL NOT TO SCALE` on 04. No frame shows software finding a seal: a person watches the imagery (C07). 69 is never printed and never drawn as one group.
 
+## BUILD RECONCILIATION (written after the art build; where a dossier below and this section disagree, this section is what was built and what a critic judges)
+
+- **Dropped device.** No frame draws a drone shadow. Every mention of one in the dossiers below (01, 03, 05, 06 depth plans, the continuity table, the 03 wordless claim) is void. The second continuity device is THE LONG SHADOW, above.
+- **Libraries.** The plan and section frames (02, 03, 05, 07, 08) are drawn by `akiceroad.js` (AKICE: a seeded heightfield shaded under the deck sun with marched cast shadows). The perspective frames (01, 06, 09) are the akthree scene in `akiceroad3d.js` with `akdrone.js`. 04 is a 2D canvas section. Gold is a flat fill drawn after the grade on every frame.
+- **01.** Camera is a crane height (4.6 m) on the left berm, vanishing point near x 760, horizon y 402. The stake stands sharp on the berm at the right (no defocus, it does not bleed off the bottom). The seal lies on the left apron above the headline. The drone is top right, enlarged, and throws no shadow. Headline x 80 to 780, y 500 to 800.
+- **02.** DEM is ak-northslope-dem at 3.8 px per km; Prudhoe Bay sits at (430, 912). The 50 KM bar is bottom left over the plain (190 px). BEAUFORT SEA sits at the right over the sea, y 778. Hillshade elevation 24 degrees for relief legibility.
+- **03.** The road crosses the top as a shallow diagonal band, 240 px wide (12 m at 20 px per m). Operator at (250, 268), observer at (506, 246), pickup at (800, 196), seal and hole at (912, 520), stake at the road's far edge near (150, 180). Tags sit on the road under each person. No drone shadow. Wordless claim: two people stand on a road, each throwing a long shadow, and a seal lies off the road.
+- **04.** Ice line y 1140; band y 900 to 1020; ceiling y 226 drawn as a dashed line on the right with the altitude rule at x 1000. Seal at x 196 with a gold column of air over it (x 144 to 242, y 826 to 1114); drone in the band at (560, 956), 318 px clear of the column. Honesty tag and 100 M bar sit on the water. The seal and the pickup throw long cast shadows on the snow; no shadow is promised under the drone.
+- **05.** Adds tags SEAL and SUSPECTED LAIR. Honesty tag is two lines, DISTANCES TO SCALE. / SEAL AND MARKER ENLARGED, top left under the 100 M bar. No data-encodes (both rings are the same gold on the same snow). Lair at (730, 430), seal at (176, 336).
+- **06.** The camera stands on the road near its right edge, fov 36, horizon y 600, and the headline is set in the sky (y 150 to 340). Stakes run down the right edge at 18, 40, 66, 98, 140 and 200 m from the first: NOT at 800 m, because real 800 m spacing puts the second stake under 3 px tall. No label on the frame claims the spacing, the headline carries the number. The sign is a white plate on a lath post at the right, its two lines set in DOM type on the plate. Pickup stopped at 62 m, doors open.
+- **07.** Text on top (headline y 150, body y 340). Two 22 day lines at y 742 (four gold-topped stakes on days 1, 8, 15, 22) and y 858 (eight empty holes on days 1, 4, 7, 10, 13, 16, 19, 22). A line of paw prints runs in from the left at y 1100 to 1170 and stops at x 510.
+- **08.** Headline is `The rule allows 13 takes a year.` 65 pressed rings in five rows of 13 (x 250 to 976, y 606 to 870), four filled ink marks at y 1040, stake at (930, 1150).
+- **09.** Camera 3.3 m on the left berm, horizon y 520. Sun elevation 2.2 degrees. The stake is the hero at the right, its top gold with a soft halo. The drone is down on the road at mid distance. Snow sits near L* 70 so ink type clears 4.5 to 1; it is still the darkest frame. The stake stands on the berm with a long cast shadow; no drift, no rime.
+- **Copy.** The five copywriter corrections are in (04 body, 07 body, 08 headline, 05 honesty tag and two added tags).
+
 ## Claims index
 
 | claim | slides |
 |---|---|
-| C01 in force December 22nd through December 22nd, 2031 | 02, 09 |
-| C02 five sites | 02 |
+| C01 in force December 22nd through December 22nd, 2031 | 01, 02, 09 |
+| C02 five sites | 01, 02 |
 | C03 survey by vehicle or with drones | 01, 02 |
 | C04 once per week, daylight or night vision | 02, 03, 07 |
 | C05 60 to 120 m altitude | 01, 04 |
@@ -63,12 +78,12 @@
 |---|---|---|
 | 01 | three.js PBR sea ice road at eye level with thin-lens focus | the ice road running to the horizon, scraped PBR ice between snow berms lit by a raking low sun with long cast shadows and aerial haze |
 | 02 | hillshaded DEM relief map of the Prudhoe coast | the coastal plain and foothills, relief shaded by the deck sun and graded to snow where the sea ice begins |
-| 03 | carved snow plan from aksnow seen straight down | the snow surface with sastrugi and the scraped road, lit by the raking sun so every ridge casts a blue shadow |
+| 03 | carved snow plan from akiceroad.js seen straight down | the snow surface with sastrugi and the scraped road, lit by the raking sun so every ridge casts a blue shadow |
 | 04 | orthographic section with graded air and water | the air column over the ice, graded from horizon haze to zenith blue, with the ice sheet lit on top and translucent green below |
 | 05 | carved snow plan at true scale with inked survey rings | the bent ice road, a scraped channel with shadowed berms curving round the lair drift, lit by the raking sun |
 | 06 | three.js PBR sea ice road, long lens, deep focus | the road and its line of stakes receding, PBR ice with tyre texture, each stake casting a long shadow across the berm |
 | 07 | snow strip with pressed marks and planted stakes | the wind-packed snow strip, relief lit by the raking sun, stakes casting shadows and dog prints pressed in with shaded hollows |
-| 08 | pressed-hollow tally relief from akrelief | the tally field, 65 thumb-sized hollows pressed in snow with lit far rims and shadowed near walls, and four filled with ink |
+| 08 | pressed-hollow tally relief from akiceroad.js | the tally field, 65 thumb-sized hollows pressed in snow with lit far rims and shadowed near walls, and four filled with ink |
 | 09 | three.js PBR sea ice road at blue hour | the road at dusk, ice holding the last cold sky light with a warm horizon band, the stake near and sharp |
 
 Masterful depth frame: 01, the three.js road in perspective, with a defocused foreground stake bleeding off the bottom edge, the drone's shadow on the road in the focal region, a seal on the ice in the middle distance and aerial haze lifting the horizon, so four planes read in true depth.
@@ -86,7 +101,7 @@ Tonal arc: high and bright from 01, cooler and flatter on the map of 02, raking 
 4a. **Lower-third treatment.** The bottom band carries the near road and its left snow berm in three.js PBR, the scraped ice catching the low sun with a long specular streak and tyre texture, the berm's shadowed lee face in blue, and the blurred foreground stake with its gold top crossing the band on the right, so the lower third holds the closest, heaviest modelled forms in the frame.
 5. **Depth plan.** Sky (graded #BFD3EA at top to #F4F1E8 at the horizon), haze band, far ice, the seal, the road receding, the drone and its shadow, near berm, foreground stake (defocused, sigma 9 px), type, grain. Camera: world metres, perspective fov 34, position (0, 1.7, 0), looking down the road toward (4, 1.2, -60). Road width 12 m [design], berms 0.6 m. Depth cues: linear perspective of the road, haze, scale of stake against seal, thin-lens blur on the foreground.
 6. **Continuity device state.** Stake: near, blurred, bleeding off the bottom. Drone shadow: on the road, about 50 px, sharp. Crane: eye level.
-7. **Technique stack.** akthree.js GPU PBR Scene: AKT.setup supersample 3, softShadows 9; ground from a seeded heightfield (AKPOST.field, seed 20261222) with sastrugi; road a scraped strip, MeshStandardMaterial #BCCDD4 roughness 0.35 with a seeded scratch normal; snow #EEF3F6 roughness 0.9; DirectionalLight az 232 el 9, fill hemisphere #BFD3EA; fog linear in the horizon hue. Drone from akdrone.js build(). Seal a low-poly lofted body. Snapshot checked for .ok with a canvas fallback (AKSNOW.surface plus a drawn road in 2D perspective). AKPOST.grade after setTransform(2,0,0,2,0,0), then gold top via AKPOST.holdInk. Text in DOM.
+7. **Technique stack.** akthree.js GPU PBR Scene: AKT.setup supersample 3, hard key shadows; ground from a seeded heightfield (AKPOST.field, seed 20261222) with sastrugi; road a scraped strip, MeshStandardMaterial #BCCDD4 roughness 0.35 with a seeded scratch normal; snow #EEF3F6 roughness 0.9; DirectionalLight az 232 el 9, fill hemisphere #BFD3EA; fog linear in the horizon hue. Drone from akdrone.js build(). Seal a low-poly lofted body. Snapshot checked for .ok with a canvas fallback (AKICE.grid and AKICE.shade plus a drawn road in 2D perspective). AKPOST.grade after setTransform(2,0,0,2,0,0), then gold top via a flat gold fill drawn. Text in DOM.
 8. **Data-in-art mapping.** none, because a perspective frame can't carry a distance honestly; the number lives in the headline and is drawn to scale on 04.
 9. **Palette.** Ink on snow apron about 15:1. Gold only on the stake top.
 10. **Type spec.** Headline Fraunces opsz 144 wght 560, 104 px, leading 0.98, max width 880, 3 lines, fit-to-box 92 to 108 px. Deck line Space Grotesk 500 34 px #4A5E70.
@@ -116,7 +131,7 @@ Tonal arc: high and bright from 01, cooler and flatter on the map of 02, raking 
 3. **Reader takeaway.** A five-year federal rule with a weekly seal survey at five named sites.
 4. **Layout map.** Sea ice fills y 0 to about 820 as the quiet field (flat lit snow). Coast near y 820 to 900, land relief y 900 to 1350. Kicker y 190, headline y 230 to 480, body y 510 to 660, columns 1 to 10 (x 80 to 900). Site list x 80 to 520, y 700 to 800 in two columns, each with a small stake marker. Map labels: BEAUFORT SEA at the sea's upper right (x 620 to 1000, y 130), PRUDHOE BAY and DEADHORSE beside their points with 1.5 px leaders. Focal point the Prudhoe Bay coast about (640, 860). Eye path: kicker, headline, body, list, coast.
 4a. **Lower-third treatment.** The bottom band carries the coastal plain and the first foothills of the DEM as hillshaded relief under the deck sun, thaw lakes and river braids reading as shaded low relief, graded from lit snow at the coast to deeper shadow blue at the bottom edge, so the lower third is the frame's modelled mass under a quiet sea.
-5. **Depth plan.** Sea ice ground (flat, a 2 percent seeded mottle), coast line (ink 1.5 px), land hillshade from AKS.loadDEM ak-prudhoe-dem with sampleCubic, hypsometric tint snow to #8FA9C4, labels, type, grain. Conic equal area projection via AKGeo.alaskaProjection and zoomTo centred on (-148.9, 70.75), about 5.8 px per km [design], north up.
+5. **Depth plan.** Sea ice ground (flat, a 2 percent seeded mottle), coast line (ink 1.5 px), land hillshade from AKS.loadDEM ak-northslope-dem with sampleCubic, hypsometric tint snow to #8FA9C4, labels, type, grain. Conic equal area projection via AKGeo.alaskaProjection and zoomTo centred on (-148.9, 70.75), about 5.8 px per km [design], north up.
 6. **Continuity device state.** Stake: five small stakes as list markers, gold tops. Crane: up at map height. No drone.
 7. **Technique stack.** AKS.loadDEM hillshade (az 232 el 30 for relief legibility, declared in aggregates), multidirectional fill at 20 percent; coast from the DEM's zero contour; AKGeo.place for all three labels so qa.py and geo_check.py see them; leaders declared in window.__akLeaders. Sea is drawn as fast ice, land as snow-covered tundra, one ramp. AKPOST.grade then stake tops.
 8. **Data-in-art mapping.** none beyond geography: the map says where, the copy says what. The five sites are not plotted.
@@ -146,10 +161,10 @@ Tonal arc: high and bright from 01, cooler and flatter on the map of 02, raking 
 - counter `03 / 09`, site fixture `alaskaaihq.com`
 3. **Reader takeaway.** Two trained people run every drone survey; a person finds the seal.
 4. **Layout map.** Straight-down view. The road crosses the top right as a diagonal band from (560, 0) to (1080, 420). A pickup on the road near (800, 210); two people standing beside it at (690, 290) and (730, 330), each throwing a shadow about 250 px long to the upper right across the road. The drone's own shadow at (540, 420). A seal beside its breathing hole at (930, 560) on open snow. Stake at the road edge (610, 150). Headline y 640 to 830, body y 860 to 1050, x 80 to 880. Quiet field x 60 to 920, y 610 to 1080, smooth snow. Eye path: the two long shadows, headline, body, the seal.
-4a. **Lower-third treatment.** The bottom band carries wind-carved snow from AKSNOW.surface, sastrugi ridges running with the wind and raked by the low sun so each casts a soft blue shadow, growing bolder toward the bottom edge where a pressure crack with a shadowed wall runs off the frame, so the band is lit relief rather than a blank.
+4a. **Lower-third treatment.** The bottom band carries wind-carved snow from AKICE.grid and AKICE.shade, sastrugi ridges running with the wind and raked by the low sun so each casts a soft blue shadow, growing bolder toward the bottom edge where a pressure crack with a shadowed wall runs off the frame, so the band is lit relief rather than a blank.
 5. **Depth plan.** Snow relief ground, road channel (scraped, 2 px lower, berm shadows), pickup with its long shadow, the two figures seen from above (head and shoulders, 12 px) with long shadows, drone shadow, seal and hole, tags, type, grain. Depth cues: cast shadow length, overlap of shadows on the road, relief shading.
 6. **Continuity device state.** Stake: at the road edge with a long shadow. Drone shadow: centre, the focal point, about 70 px, soft edged. Crane: straight down.
-7. **Technique stack.** AKSNOW.surface heightfield (seed 20261222) lit az 232 el 9; smooth mask under the text rects (relief amplitude tapered to 10 percent inside the quiet field); shadows drawn as blurred polygons in #5D7891 at 70 percent with AKSNOW.contactShadow at each foot; pickup a lofted top view with cab glass; seal a shaded ellipse body with pale ring marks. Tags in SVG with leaders declared in window.__akLeaders. AKPOST.grade then gold stake top.
+7. **Technique stack.** AKICE.grid and AKICE.shade heightfield (seed 20261222) lit az 232 el 9; smooth mask under the text rects (relief amplitude tapered to 10 percent inside the quiet field); shadows drawn as blurred polygons in #5D7891 at 70 percent with AKICE.longShadow from each foot; pickup a lofted top view with cab glass; seal a shaded ellipse body with pale ring marks. Tags in SVG with leaders declared in window.__akLeaders. AKPOST.grade then gold stake top.
 8. **Data-in-art mapping.** Two human shadows, one per role in C07: exactly two figures, asserted in __akAssert.
 9. **Palette.** Ink on smoothed snow about 15:1. Tags #15212D 28 px. Gold only on the stake top.
 10. **Type spec.** Headline Fraunces 560, 84 px, leading 1.0, max width 820, 2 lines. Body Space Grotesk 500 34 px leading 1.36, max width 800, 5 lines max. Tags Space Grotesk 600 28 px caps tracked 5%. Honesty tag JBM 500 22 px #4A5E70 at (80, 1236), data-decorative.
@@ -180,7 +195,7 @@ Tonal arc: high and bright from 01, cooler and flatter on the map of 02, raking 
 - counter `04 / 09`, site fixture `alaskaaihq.com`
 3. **Reader takeaway.** Survey drones fly a 60 to 120 meter band and never straight over a hauled out seal.
 4. **Layout map.** Ice surface at y 1140 across the full width; water below to 1350. Altitude ruler at x 690, from y 1140 up: 60 m at y 1020, 120 m at y 900, 457 m at y 226. The band is a tinted strip x 560 to 1080, y 900 to 1020. Drone inside the band at (800, 960). Seal hauled out on the ice at (960, 1128). The gold empty column over the seal x 915 to 1005, y 226 to 1128. Headline y 420 to 610, body y 640 to 850, x 80 to 600. Quiet field x 60 to 620, y 390 to 880, graded air within 5 L* across the block. Eye path: headline, band, drone, gold column, seal.
-4a. **Lower-third treatment.** The bottom band carries the ice sheet in section, a lit snow cap over translucent blue-green ice with trapped bubble strings and a brine-dark underside, sea water graded from #1F3A52 to near black beneath it, and the seal resting on the surface casting a contact shadow, so the lower third is the heaviest, most modelled part of the frame.
+4a. **Lower-third treatment.** The bottom band carries the ice sheet in section, a lit snow cap over translucent blue-green ice with trapped bubble strings and a brine-dark underside, sea water graded from #1F3A52 to near black beneath it, and the seal resting on the surface casting a long cast shadow, so the lower third is the heaviest, most modelled part of the frame.
 5. **Depth plan.** Air (vertical grade #F4F1E8 at the horizon line up to #D5E2EF at the top), far pressure ridge silhouette at 12 percent, band strip (#BFD3EA at 45 percent with a 1.5 px steel edge), ruler and ticks, drone, gold column (after grade), ice sheet section (2 m thick drawn at 14 px [design], not to scale and inside the honesty tag), water, seal, stake at the ruler's foot, type, grain.
 6. **Continuity device state.** Stake: on the ice at the foot of the ruler, x 690. One scale: 2 px per m, bar 200 px. Crane: side on.
 7. **Technique stack.** 2D canvas at 2x: graded air via AKPOST.field dithered gradient; ice section with seeded bubble strings (AK.rng) and subsurface tint; water grade with a soft caustic falloff; drone side view from vector parts; seal lofted in 2D with rim light from az 232. Ruler ticks every 20 m, labelled only at 60, 120 and 457. Gold column drawn after AKPOST.grade with holdInk: a 90 px wide column of gold at 22 percent with 1.5 px gold edges keylined in ink at the foot. __akAssert: band top y minus ice y equals 240 px, band bottom 120 px, ceiling 914 px.
@@ -219,7 +234,7 @@ Tonal arc: high and bright from 01, cooler and flatter on the map of 02, raking 
 4a. **Lower-third treatment.** The bottom band carries the road's eastern run as a scraped channel in carved snow, its berms lit on the sun side and blue in the lee, with tyre ruts and drift tails streaming downwind from the berm, and smooth wind-packed snow under the text grading to rougher sastrugi at the bottom corners, so the band is lit relief.
 5. **Depth plan.** Snow relief ground, lair drift (a raised lens of snow 30 px across with a soft lee shadow), road channel and berms, ghost route, seal and breathing hole, rings (after grade), stake and tick, drone shadow on the road at (700, 930), tags, type, grain.
 6. **Continuity device state.** Stake: its named role, planted 30 px from the road edge, gold top. Drone shadow: small, on the road. One scale: 2 px per m, bar 200 px. Crane: straight down.
-7. **Technique stack.** AKSNOW.surface (seed 20261222) lit az 232 el 9 with a taper mask under text; road as a spline channel carved into the heightfield before shading so the berms shade with the same light; rings as SVG circles 3 px gold with a 1.5 px ink keyline outside, drawn after AKPOST.grade; ring tags on the ring at the 45 degree point with an ink plate-free label; leaders in window.__akLeaders. __akAssert: ring radii 100 and 300 px, stake 30 px from the road edge, minimum distance from road centreline to lair centre at least 300 px plus half the road width, and from road edge to the seal at least 100 px.
+7. **Technique stack.** AKICE.grid and AKICE.shade (seed 20261222) lit az 232 el 9 with a taper mask under text; road as a spline channel carved into the heightfield before shading so the berms shade with the same light; rings as SVG circles 3 px gold with a 1.5 px ink keyline outside, drawn after AKPOST.grade; ring tags on the ring at the 45 degree point with an ink plate-free label; leaders in window.__akLeaders. __akAssert: ring radii 100 and 300 px, stake 30 px from the road edge, minimum distance from road centreline to lair centre at least 300 px plus half the road width, and from road edge to the seal at least 100 px.
 8. **Data-in-art mapping.** Ring radii are true: 50 m = 100 px, 150 m = 300 px; the stake sits 15 m = 30 px from the road edge (C10, C11, C12). data-encodes declared for the two rings.
 9. **Palette.** Ink on smoothed snow about 15:1. Gold on the two rings and the stake top only.
 10. **Type spec.** Headline Fraunces 560, 72 px, leading 1.02, max width 620, 3 lines max. Body Space Grotesk 500 30 px leading 1.36, max width 620, 6 lines max. Tags Space Grotesk 600 28 px caps. Honesty tag JBM 22 px, data-decorative.
@@ -277,7 +292,7 @@ Tonal arc: high and bright from 01, cooler and flatter on the map of 02, raking 
 4a. **Lower-third treatment.** The bottom band carries wind-packed snow in relief under the raking sun, the four planted stakes throwing long blue shadows down across it, the row of empty post holes each with a lit far rim and a shadowed near wall, and a trail of dog prints pressed into the crust that fades out before reaching the strip, so the band is modelled snow with cast shadows.
 5. **Depth plan.** Snow relief ground (low amplitude), day tick marks scratched in the crust, post holes (pressed, shaded), stakes with shadows, dog prints (four-toed pressed pads, 26 px, alternating gait), tags, type, grain.
 6. **Continuity device state.** Stake: four of them, one per weekly survey. Crane: straight down. No drone.
-7. **Technique stack.** akrelief.js pressed marks into an AKSNOW surface: holes and prints are height stamps applied before lighting so they shade with the deck sun; stakes drawn top-down as 8 px squares with 110 px shadows and gold tops after AKPOST.grade. Tags left of each line, leaders in window.__akLeaders. __akAssert: 4 stakes, 8 holes, 22 ticks.
+7. **Technique stack.** akiceroad.js pressed marks into an AKICE surface: holes and prints are height stamps applied before lighting so they shade with the deck sun; stakes drawn top-down as 8 px squares with 110 px shadows and gold tops after AKPOST.grade. Tags left of each line, leaders in window.__akLeaders. __akAssert: 4 stakes, 8 holes, 22 ticks.
 8. **Data-in-art mapping.** Over the same run of days, weekly lands on 4 of them and every third day on 8 (C16, C04): position on a common day axis. The counts are drawn and asserted, never printed.
 9. **Palette.** Ink on smooth snow about 15:1. Gold only on the four stake tops (the survey the rule gives).
 10. **Type spec.** Headline Fraunces 560, 80 px, leading 1.0, max width 840, 2 lines. Body Space Grotesk 500 32 px leading 1.38, max width 820, 6 lines max. Tags Space Grotesk 600 28 px caps.
@@ -306,9 +321,9 @@ Tonal arc: high and bright from 01, cooler and flatter on the map of 02, raking 
 3. **Reader takeaway.** Up to 65 harassment takes and four serious ones over five years, a tiny share of the stock.
 4. **Layout map.** Headline y 180 to 350, body y 380 to 580, x 80 to 900. Tally field x 150 to 1000, y 680 to 1010: five rows of 13 pressed hollows, pitch 64 px across and 66 px down, hollows 40 px. Row tags at x 80. The four ink-filled marks stand apart at x 150 to 400, y 1110 to 1150, with field tag 2 to their right. Field tag 1 above the field at y 650. Stake at the field's top left corner (112, 640). Quiet field x 60 to 920, y 150 to 610. Eye path: headline, body, the 65 field, the four dark marks.
 4a. **Lower-third treatment.** The bottom band carries the lower rows of pressed hollows in snow relief, each a thumb-deep bowl with a lit far rim and a blue shadowed near wall under the raking sun, and below them the four marks pressed deeper and filled with ink-dark meltwater that holds a small specular glint, on wind-packed snow grading rougher toward the edge, so the band is modelled relief.
-5. **Depth plan.** Snow ground, pressed hollows (akrelief height stamps), four deep filled marks (#15212D with a 10 percent sky reflection), stake and shadow, tags, type, grain.
+5. **Depth plan.** Snow ground, pressed hollows (akiceroad.js height stamps), four deep filled marks (#15212D with a 10 percent sky reflection), stake and shadow, tags, type, grain.
 6. **Continuity device state.** Stake: one at the head of the ledger. Crane: straight down, raking light. No drone.
-7. **Technique stack.** akrelief.js heightfield with 65 hemispherical stamps and 4 deeper stamps, lit az 232 el 9; filled marks composited after shading with a soft meniscus highlight. No gold on this frame except the stake top: a take is not something the rule gives the seal. __akAssert: 5 rows by 13 hollows, 4 filled marks, and the two groups separated by at least 90 px so they never read as one sum.
+7. **Technique stack.** akiceroad.js heightfield with 65 hemispherical stamps and 4 deeper stamps, lit az 232 el 9; filled marks composited after shading with a soft meniscus highlight. No gold on this frame except the stake top: a take is not something the rule gives the seal. __akAssert: 5 rows by 13 hollows, 4 filled marks, and the two groups separated by at least 90 px so they never read as one sum.
 8. **Data-in-art mapping.** One hollow per authorized harassment take, 13 to a row for each of five years (C13); four filled marks for the serious injury or mortality takes (C14). Counted marks, asserted.
 9. **Palette.** Ink on snow about 15:1. Filled marks ink. Gold only on the stake top.
 10. **Type spec.** Headline Fraunces 560, 80 px, leading 1.0, max width 840, 2 lines. Body Space Grotesk 500 32 px leading 1.38, max width 820, 6 lines max. Tags Space Grotesk 600 28 px caps.
@@ -335,10 +350,10 @@ Tonal arc: high and bright from 01, cooler and flatter on the map of 02, raking 
 - No source note.
 3. **Reader takeaway.** The rule runs five years; say which survey cadence you would have written.
 4. **Layout map.** Dusk road in perspective, horizon y 520, vanishing point (600, 520). The stake near and sharp at (860, 640 to 1180), about 540 px tall with its gold top at y 640. The drone landed on the road shoulder at (430, 900), small. Headline y 620 to 790, ask y 830 to 990, x 80 to 760 on the left apron. Wordmark at x 80, y 1180. Quiet field x 60 to 780, y 590 to 1020, smooth dusk snow. Eye path: headline, ask, the stake's gold top, wordmark.
-4a. **Lower-third treatment.** The bottom band carries the near road at blue hour in three.js PBR, the ice holding a cold sky reflection with a warm streak from the horizon band, the stake's base planted in a small drift with a soft contact shadow and rime on its windward face, and the landed drone on the shoulder with its own faint shadow, so the band holds modelled forms in low light.
+4a. **Lower-third treatment.** The bottom band carries the near road at blue hour in three.js PBR, the ice holding a cold sky reflection with a warm streak from the horizon band, the stake's base planted in a small drift with a soft long cast shadow and rime on its windward face, and the landed drone on the shoulder with its own faint shadow, so the band holds modelled forms in low light.
 5. **Depth plan.** Sky (deep #5D7891 at top through #8FA9C4 to a warm #F0C9A0 band at the horizon), far ice, road, landed drone, stake, apron, type, grain. Sun at elevation 0, key dropped to 0.5, sky fill raised; snow sits near L* 62 so ink type keeps about 7:1 and this is the darkest frame without being night.
 6. **Continuity device state.** Stake: the hero, sharp and near, its gold top the brightest point. Drone: down, no shadow in the air. Crane: lands. Tonal arc: darkest frame.
-7. **Technique stack.** The deck's akthree road scene with the dusk rig; AKPOST.grade exposure -0.6 stops with a cool shadow tint; gold top via AKPOST.holdInk after the grade with a 30 px warm halo at 18 percent. Snapshot check and 2D fallback.
+7. **Technique stack.** The deck's akthree road scene with the dusk rig; AKPOST.grade exposure -0.6 stops with a cool shadow tint; gold top via a flat gold fill drawn after the grade with a 30 px warm halo at 18 percent. Snapshot check and 2D fallback.
 8. **Data-in-art mapping.** none, because the close carries the term and the ask.
 9. **Palette.** Ink #15212D on dusk snow about 7:1 (checked by qa.py; if under 7 the apron lifts, the type does not go white). Gold only on the stake top and its halo.
 10. **Type spec.** Headline Fraunces 560, 76 px, leading 1.02, max width 680, 3 lines max. Ask Space Grotesk 500 40 px leading 1.3, max width 660, 4 lines max. Wordmark per brand.yaml, ink.
@@ -353,3 +368,34 @@ Tonal arc: high and bright from 01, cooler and flatter on the map of 02, raking 
 - [ ] the stake is sharp and its gold top is the brightest point
 - [ ] wordmark and site fixture present
 - [ ] gold only on the stake top and halo
+
+## GATE STATUS, generated by scripts/gate_status.py --sync
+
+```
+GATE STATUS -- generated by scripts/gate_status.py from the artifacts in out/2026-12-22. Do not hand-write these lines.
+[PASS] render         9/9 slides OK, 0 page errors, 0 overflow warnings
+[WARN] qa.py          WARN, 0 fails, 10 warns
+[PASS] dossier_check  PASS, 9 dossiers, 0 fails, 0 warns
+[PASS] reconciled     BUILD RECONCILIATION present, 12 line(s), 3669 chars
+[PASS] caption_check  PASS, 897 chars, hook 76, 3 hashtags
+[PASS] word_ban       word_ban: 0 banned word(s) in out/2026-12-22 and the docket
+[PASS] copy_sync      copy_sync_check: PASS -- 66 authored slide strings all present in the render; alaskaaihq.com on every slide; no banned slide string; no curl
+[PASS] aggregate      aggregate_check: PASS -- 16 aggregate assertion(s) detected, 16 declared -> out/2026-12-22/aggregate_report.json
+[PASS] plan_drift     plan_drift_check: PASS -- 19 claims indexed, 0 declared counts checked, 6 body quote(s) checked, 0 11a region set(s) checked, 0 drift(s)
+[WARN] tonal_arc      plateau: 7 of 9 frames (01, 02, 03, 05, 06, 07, 08) sit inside L* 89.8 to 93.7, one tone with 04, 09 standing out. Move at least 1 of them c
+[PASS] bespoke        bespoke_check: WARN -- 9 slides, median pairwise art similarity 0.106 (fail at 0.60), max pair 0.485, drawn share 59% (75 drawn vs 53 blocky
+[PASS] scanner_sync   the live scan page still matches the routine contract
+[PASS] ledger_guard   LEDGER GUARD: PASS, 8 cron-written file(s) untouched
+[PASS] freshness      lead nmfs-hilcorp-ringed-seal-drone-itr, primary event 0 day(s) old; 0 rejected
+[PASS] docket_dates   docket dates clean at 2026-12-24: 434 assertions over 6 fixtures and 48 ledger items
+[PASS] gas_watch      142 day(s) on record, 128 verified, no gaps, latest 2026-12-24, EIA through 202609 over 132 months, model misses by 6.82%
+[PASS] gas_watch_live PASS, checked 2026-12-24T16:02:56Z
+[PASS] cron_health    9 scheduled workflows audited at 2026-12-24T16:01:19.296854Z
+[PASS] site_fresh     OK: docs/ is exactly a fresh build at --date 2026-12-24 (527 generated files)
+[PASS] assemble       9 slides, pdf vector 4.13 MB, 9 thumbs, sources verified
+[n/a ] score          score_report.json missing
+[FAIL] ship_gate      score_report.json missing. The run cannot ship or stop until it has been scored. ITERATE, do not stop. weakest: ?
+[PASS] artifacts      every named artifact present, JSON parses, 9 slides valid
+>> 1 FAIL row(s). Fix the artifact, not the sentence.
+```
+
