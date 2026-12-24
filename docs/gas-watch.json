@@ -17,7 +17,7 @@
     "last_verified_date": "2026-12-23",
     "capacity_status": "complete",
     "capacity_field_errors": {},
-    "last_collection_utc": "2026-12-23T19:44:55Z",
+    "last_collection_utc": "2026-12-24T06:44:18Z",
     "maintenance_window": null,
     "source_url": "https://cingsa.com/operations/PublicDashBoard.html"
   },
@@ -23399,108 +23399,93 @@
     },
     {
       "date": "2026-12-23",
-      "collected_utc": "2026-12-23T19:44:55Z",
+      "collected_utc": "2026-12-24T06:44:18Z",
       "collector_version": "1.3",
       "verified": true,
       "cingsa": {
         "fetch_status": "ok",
         "data_status": "complete",
         "field_errors": {},
-        "source_timestamp": "2026-12-23T09:00:00",
-        "source_timestamp_utc": "2026-12-23T18:00:00Z",
-        "inventory_mcf": 7593906,
-        "inventory_delta_mcf": 19185,
+        "source_timestamp": "2026-12-23T16:00:00",
+        "source_timestamp_utc": "2026-12-24T01:00:00Z",
+        "inventory_mcf": 7606087,
+        "inventory_delta_mcf": 12181,
         "storage_design_mcf": 13000000,
-        "inventory_pct_of_design": 58.4,
+        "inventory_pct_of_design": 58.5,
         "withdrawal_design_mcfd": 215000,
         "withdrawal_facility_mcfd": 166000,
-        "withdrawal_operating_mcfd": 278500,
-        "withdrawal_available_mcfd": 263017,
+        "withdrawal_operating_mcfd": 128500,
+        "withdrawal_available_mcfd": 117950,
         "withdrawal_restriction_mcfd": 37500,
         "injection_design_mcfd": 225000,
         "injection_facility_mcfd": 206320,
-        "injection_operating_mcfd": 271980,
-        "injection_available_mcfd": 237311,
-        "injection_in_progress_mcfd": 34669,
+        "injection_operating_mcfd": 140660,
+        "injection_available_mcfd": 83261,
+        "injection_in_progress_mcfd": 57399,
         "injection_restriction_mcfd": 65660,
-        "capacity_identity_mismatches": [
-          {
-            "stream": "injection",
-            "facility_capacity_mcfd": 206320,
-            "physical_restriction_mcfd": 65660,
-            "published_operating_capacity_mcfd": 271980,
-            "facility_less_restriction_mcfd": 140660
-          },
-          {
-            "stream": "withdrawal",
-            "facility_capacity_mcfd": 166000,
-            "physical_restriction_mcfd": 37500,
-            "published_operating_capacity_mcfd": 278500,
-            "facility_less_restriction_mcfd": 128500
-          }
-        ],
+        "capacity_identity_mismatches": [],
         "operational_note": "Compressor B is down for needed maintenance and checks. This maintenance only effects initial/legacy injection customers only. Suspect SSSV/Landing Sleeve seal failure. Wireline anticipated within the next couple of days to pull and re-set SSSV with new seals.",
-        "source_age_hours": 1.7
+        "source_age_hours": 5.7
       },
       "forecast": [
         {
           "date": "2026-12-24",
           "hours": 24,
-          "mean_temp_f": 24.3,
+          "mean_temp_f": 24.0,
           "min_temp_f": 21,
-          "hdd65": 40.7,
-          "modeled_demand_mmcfd": 221
+          "hdd65": 41.0,
+          "modeled_demand_mmcfd": 222
         },
         {
           "date": "2026-12-25",
           "hours": 24,
-          "mean_temp_f": 19.8,
-          "min_temp_f": 18,
-          "hdd65": 45.2,
+          "mean_temp_f": 20.0,
+          "min_temp_f": 19,
+          "hdd65": 45.0,
           "modeled_demand_mmcfd": 236
         },
         {
           "date": "2026-12-26",
           "hours": 24,
-          "mean_temp_f": 19.8,
+          "mean_temp_f": 19.3,
           "min_temp_f": 18,
-          "hdd65": 45.2,
-          "modeled_demand_mmcfd": 236
+          "hdd65": 45.7,
+          "modeled_demand_mmcfd": 238
         },
         {
           "date": "2026-12-27",
           "hours": 24,
-          "mean_temp_f": 17.7,
-          "min_temp_f": 16,
-          "hdd65": 47.3,
-          "modeled_demand_mmcfd": 244
+          "mean_temp_f": 15.0,
+          "min_temp_f": 14,
+          "hdd65": 50.0,
+          "modeled_demand_mmcfd": 253
         },
         {
           "date": "2026-12-28",
           "hours": 24,
-          "mean_temp_f": 17.8,
-          "min_temp_f": 16,
-          "hdd65": 47.2,
-          "modeled_demand_mmcfd": 243
+          "mean_temp_f": 13.5,
+          "min_temp_f": 12,
+          "hdd65": 51.5,
+          "modeled_demand_mmcfd": 258
         },
         {
           "date": "2026-12-29",
-          "hours": 22,
-          "mean_temp_f": 19.0,
-          "min_temp_f": 17,
-          "hdd65": 46.0,
-          "modeled_demand_mmcfd": 239
+          "hours": 24,
+          "mean_temp_f": 15.5,
+          "min_temp_f": 14,
+          "hdd65": 49.5,
+          "modeled_demand_mmcfd": 251
         }
       ],
-      "forecast_source_updated": "2026-12-23T14:27:51+00:00",
+      "forecast_source_updated": "2026-12-24T04:47:46+00:00",
       "derived": {
-        "peak_forecast_date": "2026-12-27",
-        "peak_forecast_hdd": 47.3,
-        "peak_modeled_demand_mmcfd": 244,
-        "forecast_window_demand_bcf": 1.42,
-        "storage_withdrawal_mmcfd": -19.2,
+        "peak_forecast_date": "2026-12-28",
+        "peak_forecast_hdd": 51.5,
+        "peak_modeled_demand_mmcfd": 258,
+        "forecast_window_demand_bcf": 1.46,
+        "storage_withdrawal_mmcfd": -12.2,
         "non_cingsa_supply_mmcfd": null,
-        "days_cover_at_peak": 31.1,
+        "days_cover_at_peak": 29.5,
         "days_cover_note": "Inventory divided by modeled peak demand. It is arithmetic on storage alone and takes no account of the withdrawal capacity ceiling, field supply, or deliverability. It is not a measure of adequacy."
       },
       "reconciliation": {
@@ -23546,17 +23531,17 @@
           "url": "https://cingsa.com/operations/PublicDashBoard.html",
           "method": "GET",
           "fetch_status": "ok",
-          "fetched_utc": "2026-12-23T19:44:55Z",
+          "fetched_utc": "2026-12-24T06:44:19Z",
           "http_status": 200,
           "attempts": 1,
-          "sha256": "6574dcf4b5da60561f4c925dbebc3a47dc9c80033597583d56db1a47b2ced125"
+          "sha256": "409555e6db22dadbb39b80d5f7e05c3e3ab92df7f914dae298ff0c300571e32e"
         },
         {
           "name": "nws_hourly_forecast",
           "url": "https://api.weather.gov/gridpoints/AER/143,236/forecast/hourly",
           "method": "GET",
           "fetch_status": "ok",
-          "fetched_utc": "2026-12-23T19:44:55Z",
+          "fetched_utc": "2026-12-24T06:44:19Z",
           "http_status": 200,
           "attempts": 1
         },
@@ -23565,16 +23550,16 @@
           "url": "https://data.rcc-acis.org/StnData",
           "method": "POST",
           "fetch_status": "ok",
-          "fetched_utc": "2026-12-23T19:44:55Z",
+          "fetched_utc": "2026-12-24T06:44:19Z",
           "http_status": 200,
           "attempts": 1
         }
       ],
       "flags": [
-        "cingsa_capacity_identity_mismatch",
         "injection_restriction_active",
         "withdrawal_restriction_active"
-      ]
+      ],
+      "supersedes_posting": "2026-12-23T09:00:00"
     }
   ]
 }
