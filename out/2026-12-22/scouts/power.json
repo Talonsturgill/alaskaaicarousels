@@ -1,0 +1,111 @@
+{
+  "beat": "Beat C, Power & compute [power]",
+  "stories": [
+    {
+      "story_title": "UPDATE of No.123: Petersburg adopts its data center permit freeze 5-2, after SEAPA refused to sell outside power to the one 2 MW project in town",
+      "summary_2_sentences": "At its December 14th regular meeting the Petersburg Borough Assembly took the final reading of Ordinance #2026-24A, 'An Ordinance Establishing a Temporary Moratorium on Issuance of Borough Permits for Data Center Development'. KFSK reports it was adopted 5-2 (Mayor Bob Lynn and Donna Marsh voted no), and that a motion to go back to the narrower off-grid-only version failed 4-3. The ordinance's definition of a data center explicitly includes 'artificial intelligence computing, or digital asset computing', it covers new, expanded and remodeled facilities on or off the grid, the manager owes findings by June 21st, 2027, and it expires at 11:59 p.m. on September 30th, 2027. The vote came twelve days after the Southeast Alaska Power Agency board voted unanimously on December 2nd not to sell power directly to Mazzella Alaska LLC for its 2 MW data center on the former Ocean Beauty cannery site, because SEAPA's hydropower is committed to Ketchikan, Wrangell and Petersburg and load is growing 5% a year.",
+      "why_it_matters_to_alaskans": "This is the first Alaska municipality to put a data center moratorium into force with AI computing named in its text. Fairbanks' Ordinance 2026-42 was only introduced on December 17th and goes to public hearing on January 14th, so Petersburg's text and timetable are now the working template, and staff say there is no permanent Alaska ordinance to copy. The SEAPA decision also puts a number on the Southeast hydro grid: even a 2 MW AI load can't get wholesale power from outside the three member utilities 'for the foreseeable future'.",
+      "the_numbers": [
+        {"value": "5-2", "what": "final vote adopting Ord. 2026-24A on December 14th (KFSK; the borough's minutes are not yet posted)", "source_url": "https://www.kfsk.org/2026/12/18/petersburg-borough-assembly-adopts-temporary-data-center-moratorium/"},
+        {"value": "4-3", "what": "failed motion at the final meeting to return to the original off-grid-only version (KFSK)", "source_url": "https://www.kfsk.org/2026/12/18/petersburg-borough-assembly-adopts-temporary-data-center-moratorium/"},
+        {"value": "5-1, 7-0, 4-3", "what": "the earlier readings: first reading November 2nd, second reading as amended November 16th, then 4-3 on November 30th (roll call: Meucci, Martin, Valentine and Newman yes; Lynn, Stanton-Gregor and Marsh no)", "source_url": "https://petersburgak.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2032,plainText=true)"},
+        {"value": "September 30th, 2027, 11:59 p.m.", "what": "expiry of the moratorium (Section 6), unless extended by Assembly resolution", "source_url": "https://petersburgak.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2031,plainText=true)"},
+        {"value": "June 21st, 2027", "what": "deadline for the manager to return with findings (Section 4)", "source_url": "https://petersburgak.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2031,plainText=true)"},
+        {"value": "2 MW", "what": "Mazzella Alaska's proposed data center at the former Ocean Beauty cannery, on an existing 2 MW feed from Petersburg's grid (Tara Favilla's November 30th testimony; KFSK)", "source_url": "https://www.kfsk.org/2026/12/15/southeast-alaska-hydropower-company-declines-sale-to-data-center-developer/"},
+        {"value": "5% a year", "what": "growth in energy demand cited by SEAPA CEO Robert Siedman when the board unanimously declined the sale on December 2nd", "source_url": "https://www.kfsk.org/2026/12/15/southeast-alaska-hydropower-company-declines-sale-to-data-center-developer/"},
+        {"value": "$3,315,000", "what": "cap on the Scow Bay diesel standby generation revenue bond, Ord. 2026-25, also on the December 14th agenda for third reading", "source_url": "https://petersburgak.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2027,plainText=true)"}
+      ],
+      "visual_potential": "A timeline of five readings and their vote tallies (Nov 2nd 5-1, Nov 16th 7-0, Nov 30th 4-3, Dec 14th 5-2, plus the failed 4-3 reversion) running to a hard end on Sept 30th, 2027, with the June 21st, 2027 findings marker on it. A map of the SEAPA network (Swan Lake and Tyee hydro serving Ketchikan, Wrangell and Petersburg) with an 'outside sale: no' node. Scale comparison: a 2 MW cannery-site load against SEAPA's committed load.",
+      "primary_event": {
+        "kind": "vote",
+        "date": "2026-12-14",
+        "url": "https://petersburgak.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2027,plainText=true)",
+        "what": "Petersburg Borough Assembly regular meeting, Item 14.A: final reading of Ordinance #2026-24A, the data center permit moratorium. KFSK reports it was adopted 5-2."
+      },
+      "new_development": null,
+      "sources": [
+        {"url": "https://petersburgak.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2027,plainText=true)", "outlet": "Petersburg Borough (CivicClerk), December 14th Assembly agenda", "pub_date": "2026-12-14", "author": "Petersburg Borough Clerk", "primary_source": true},
+        {"url": "https://petersburgak.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2031,plainText=true)", "outlet": "Petersburg Borough (CivicClerk), December 14th meeting packet carrying the text of Ord. 2026-24A", "pub_date": "2026-12-14", "author": "Petersburg Borough", "primary_source": true},
+        {"url": "https://petersburgak.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2032,plainText=true)", "outlet": "Petersburg Borough (CivicClerk), November 30th special meeting minutes", "pub_date": "2026-11-30", "author": "Petersburg Borough Clerk", "primary_source": true},
+        {"url": "https://www.kfsk.org/2026/12/18/petersburg-borough-assembly-adopts-temporary-data-center-moratorium/", "outlet": "KFSK", "pub_date": "2026-12-18", "author": "Olivia Rose", "primary_source": false},
+        {"url": "https://www.kfsk.org/2026/12/15/southeast-alaska-hydropower-company-declines-sale-to-data-center-developer/", "outlet": "KFSK / CoastAlaska (republished by KTOO December 21st at https://www.ktoo.org/2026/12/21/southeast-alaska-hydropower-company-declines-sale-to-data-center-developer/)", "pub_date": "2026-12-15", "author": "Angela Denning", "primary_source": false},
+        {"url": "https://www.kfsk.org/2026/12/14/final-vote-on-petersburg-data-center-moratorium-expected-today/", "outlet": "KFSK", "pub_date": "2026-12-14", "author": "KFSK staff", "primary_source": false},
+        {"url": "https://www.ktoo.org/2026/12/23/newscast-wednesday-dec-23-2026/", "outlet": "KTOO newscast", "pub_date": "2026-12-23", "author": "KTOO", "primary_source": false}
+      ],
+      "confidence": "high",
+      "is_in_window": true,
+      "background_context": false
+    }
+  ],
+  "new_sources_to_consider": [
+    {"url": "https://petersburgak.api.civicclerk.com/v1/Events?$filter=startDateTime%20ge%202026-11-25&$orderby=startDateTime", "why": "Petersburg runs CivicClerk with the same keyless API as FNSB. GetMeetingFileStream(fileId=N,plainText=true) returned full agenda, packet and minutes text. This is the primary route for the Petersburg data center thread, and petersburgak.gov itself answers 403."},
+    {"url": "https://www.kfsk.org/", "why": "KFSK's homepage lists dated Petersburg and SEAPA stories that the KFSK RSS feed omits (the feed showed 3 December items, the homepage more than 10). It is worth adding to the power beat feed list, because Petersburg and SEAPA are a live data center thread."},
+    {"url": "https://www.aideaaeaprocurement.org/", "why": "The AEA/AIDEA procurement portal lists CIPLink RFI 27025 (Addenda 1-4, due December 22nd) and RFP 27037 (converter station FEED, due January 28th, 2027) with dates. It is the primary route for CIPLink procurement updates."}
+  ],
+  "searches_used": 20,
+  "queries": [
+    "Petersburg Borough Assembly data center moratorium passed December 2026",
+    "Alaska data center December 2026 announcement",
+    "Regulatory Commission of Alaska order December 2026 Chugach OR Enstar OR GVEA",
+    "Kreiss-Tomkins data center moratorium administrative order December 2026",
+    "Air Force Alaska AI data center JBER Eielson selection December 2026",
+    "Golden Valley Electric data center large load tariff December 2026",
+    "Alaska Energy Authority board December 2026 Railbelt transmission vote",
+    "\"DAF takes steps for potential Alaskan AI data centers\"",
+    "STAK Energy North Slope lease reconsideration decision December 2026",
+    "Matanuska-Susitna Borough Assembly data center ordinance December 2026",
+    "Oklo Eielson microreactor December 2026 NRC",
+    "H.R. 11244 NDAA fails House December 20 2026 vote data centers military installations",
+    "Juneau OR Ketchikan OR Kenai OR Anchorage assembly data center vote December 2026 Alaska",
+    "Railbelt Reliability Council large load interconnection data center December 2026",
+    "Glenfarne Alaska LNG data center gas December 2026",
+    "Alaska legislators data center bill draft 2027 session ratepayer protection December",
+    "Alaska Data Corporation AIDEA data center Windt Pearson December 2026"
+  ],
+  "feeds_read": [
+    "https://www.ktoo.org/feed/",
+    "https://alaskabeacon.com/feed/",
+    "https://www.homernews.com/feed/",
+    "https://www.akbizmag.com/feed/",
+    "https://www.kfsk.org/feed/"
+  ],
+  "nothing_new": {
+    "searched": 20,
+    "queries": [
+      "Petersburg Borough Assembly data center moratorium passed December 2026",
+      "Alaska data center December 2026 announcement",
+      "Regulatory Commission of Alaska order December 2026 Chugach OR Enstar OR GVEA",
+      "Kreiss-Tomkins data center moratorium administrative order December 2026",
+      "Air Force Alaska AI data center JBER Eielson selection December 2026",
+      "Golden Valley Electric data center large load tariff December 2026",
+      "Alaska Energy Authority board December 2026 Railbelt transmission vote",
+      "\"DAF takes steps for potential Alaskan AI data centers\"",
+      "STAK Energy North Slope lease reconsideration decision December 2026",
+      "Matanuska-Susitna Borough Assembly data center ordinance December 2026",
+      "Oklo Eielson microreactor December 2026 NRC",
+      "H.R. 11244 NDAA fails House December 20 2026 vote data centers military installations",
+      "Juneau OR Ketchikan OR Kenai OR Anchorage assembly data center vote December 2026 Alaska",
+      "Railbelt Reliability Council large load interconnection data center December 2026",
+      "Glenfarne Alaska LNG data center gas December 2026",
+      "Alaska legislators data center bill draft 2027 session ratepayer protection December",
+      "Alaska Data Corporation AIDEA data center Windt Pearson December 2026",
+      "WebFetch, no search: Federal Register API (term 'Alaska data center', and 'Alaska electric OR energy OR broadband', both from 2026-12-10)",
+      "WebFetch, no search: NSF awards API (AK, 2026-12-01 to 2026-12-24)",
+      "WebFetch, no search: FNSB CivicClerk events and the December 17th agenda; Petersburg CivicClerk events, agenda, packet and minutes; SAM.gov search API (twice); AEA press releases and the AEA/AIDEA procurement portal; GVEA and MEA homepages; governor's newsroom; KUAC, Alaska's News Source, Mat-Su Sentinel, Juneau Independent, Must Read Alaska and Alaska Native News front pages; Hacker News Algolia"
+    ],
+    "statement": "Searched 20 queries (17 distinct WebSearch strings are logged; the other 3 calls were not separately recorded) plus about 40 keyless WebFetch routes. The ladder found one fresh power and compute story (Petersburg, December 14th) and nothing else new. The return minimum of 3 is not met. Every other December lead on this beat was already covered (FNSB Ord. 2026-42 introduced December 17th; AIDEA and the Alaska Data Corporation review; the STAK reconsideration in No.138; CIPLink Addendum 4 in No.140), was not about AI or compute (the RCA chair reappointment, Fort Wainwright BaseNet Wi-Fi, MTA's 5 Gig fiber launch, the GCI school-subsidy investigation, the NDAA failure), or fell outside the window (SEAPA December 2nd, folded into the Petersburg story). No other new dated primary action was found."
+  },
+  "dead_ends": [
+    "THE SEARCH CAP BIT at 20 WebSearch calls. The search index returned almost nothing dated December 2026 on any power or compute query, so most of the sweep ran on WebFetch against front pages and keyless APIs.",
+    "The Petersburg December 14th minutes are not yet published (CivicClerk event 882 carries only the agenda, fileId 2027, and the packet, fileId 2031). The 5-2 tally and the failed 4-3 reversion motion rest on KFSK until the January 4th, 2027 meeting approves the minutes. The showrunner should fetch event 882 again, or event 886 (January 4th), for the official roll call.",
+    "petersburgak.gov/node/19173 (PMPL data center FAQ): 403. Went to the Petersburg CivicClerk API instead. petersburgak.municodemeetings.com: 503.",
+    "alaskabeacon.com article page (the December 22nd SeaBank economic report story): 403. Read the KTOO republication instead. The data center items in it (DNR's December 10th STAK reconsideration, the governor's moratorium call) are already covered.",
+    "rca.alaska.gov What's New: 403 (DataDome). No RCA December order could be checked directly.",
+    "af.mil, spangdahlem.af.mil and eielson.af.mil (the DAF Alaska AI data center article 4456660 and the AI tag page): all 403. SAM.gov shows the AI data center solicitation AFCEC-26-R-0006 last modified 2026-07-15, so nothing new since July.",
+    "FNSB CivicClerk action memos (fileIds 13556 and 13553) returned empty bodies in plain-text mode, probably scanned PDFs. The December 17th agenda (fileId 13528) read fine: Ord. 2026-42 was introduced and sent to the Committee of the Whole on January 7th and to public hearing on January 14th, 2027.",
+    "chugachelectric.com/news and gci.com/about/newsroom: 404. No utility newsroom route found for Chugach or GCI.",
+    "The AEA Dec 1 RFP press release is a PDF, but the procurement portal (aideaaeaprocurement.org) gives the same dates in HTML, so there was no need to fetch it. Already covered by No.140.",
+    "Not used but flagged for other beats: NDAA H.R. 11244 failed in the House 205-216 in mid-December (sources disagree on the exact date: Stars and Stripes on December 17th, KTUU says December 20th), putting authorizations on hold, including about $6.96 billion of Air Force construction and land at JBER, $91 million at Eielson and $147 million at Fort Wainwright (KTUU, December 23rd). Nothing I read tied it to data centers or AI.",
+    "Not used because there is no AI or compute link: the RCA chair John Espindola's late-November reappointment by Dunleavy, which the Kreiss-Tomkins administration is reviewing for 'legal validity' (Anchorage Press/ADN, December 18th); Fort Wainwright BaseNet barracks Wi-Fi live December 18th (KUAC, December 23rd); MTA's Fast Frontier 5 Gig residential fiber (Must Read Alaska, December 18th)."
+  ]
+}

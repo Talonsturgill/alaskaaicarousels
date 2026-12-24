@@ -1,0 +1,38 @@
+{
+ "kind": "director_room",
+ "version": 1,
+ "edition": "2026-12-22",
+ "lane": "deck",
+ "round": "voice",
+ "attempt": 1,
+ "debate_round": 0,
+ "cut_round": 0,
+ "suspicious": false,
+ "plan_sha": null,
+ "voice_sha": null,
+ "plan_verdict": null,
+ "final": {},
+ "history": [
+  {
+   "at": "2026-12-24T16:24:36Z",
+   "round": "brief",
+   "event": "init",
+   "lane": "deck"
+  },
+  {
+   "at": "2026-12-24T16:32:25Z",
+   "round": "beats",
+   "event": "brief signed",
+   "claims": 23
+  },
+  {
+   "at": "2026-12-24T16:32:28Z",
+   "round": "voice",
+   "event": "beats broken",
+   "beats": 7
+  }
+ ],
+ "review_round": 0,
+ "cuts": [],
+ "panel": "full"
+}

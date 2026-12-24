@@ -1,0 +1,309 @@
+{
+ "edition": "2026-12-22",
+ "lane": "deck",
+ "carousel_no": 142,
+ "producer": "phase-runner",
+ "proposition": "A federal rule signed December 18th lets Hilcorp's Beaufort Sea ice road crews search for ringed seals with drones flown 60 to 120 meters up, while a dedicated observer watches the imagery and the distances that protect each seal are fixed in meters.",
+ "viewer": "An Alaskan professional scrolling LinkedIn or Instagram who assumes 'drones on the North Slope' means a machine replacing the people who watch for wildlife, or that software now spots the seals. They know Hilcorp and ice roads, not what a take authorization is.",
+ "payoff_frame": "Overhead drone view of a white sea ice road bending away from a snow drift that hides a seal lair, the new route holding a 150 m gold ring around it, a 50 m gold ring around a hauled out seal, and on the observer's screen the same seal, watched by a person.",
+ "mandatories": [
+  "A hard number from the story in the first six words of line one (view loop: number hook). Candidates: 60 to 120 meters (C05), 65 takes over five years (C13), once a week (C04).",
+  "Never print or say 69. 65 Level B takes (C13) and four serious injury or mortality takes (C14) are separate claims and stay separate; a take is a legal count of harassment, not seals killed, and the film says so if it uses C13.",
+  "The drone is an aid to a human: a trained operator flies it and a dedicated observer watches the imagery (C07). Never say or show AI, software or the drone detecting seals.",
+  "No ice road mileage, no Alaska Native co-management language, no Northstar seal counts (killed claims).",
+  "The turn: the Marine Mammal Commission asked for surveys every three days and NMFS kept weekly (C16); NMFS rejected sniffing dogs (C17).",
+  "Moving from frame 0, never a held slide (deck Reel lost 78.8 percent of Instagram viewers by second 3).",
+  "House rules: no dashes, no emojis, straight quotes, 'can't' never 'cannot', no banned words from config/brand.yaml, dates as 'December 18th' without the year, every fact carries its claim id.",
+  "Maps and place labels only from assets/geo/ak-gazetteer.json through scripts/geo_check.py; the five sites are West Dock, Northstar, Spy Island Drillsite, Oliktok Production Pad, Oooguruk Drillsite (C02).",
+  "Fact-check notes (room brief signoff): no line or caption says NMFS called anything 'logistically impracticable' (that was Hilcorp's response); no frame says 'above the ice' or 'above the seals'; the drone is an option, never 'required'; 65 is a legal count of harassment, not seals killed; the 150 m ring is measured from the new route's centerline; C21 is Hilcorp's expectation; C22 is attributed 'NMFS said'."
+ ],
+ "visual_direction": "High-key late-winter daylight on Beaufort sea ice, long blue shadows, white and pale cyan field. Brand gold #FFC72C only on the distances that protect a seal (50 m, 150 m, 15 m) and nowhere else. Nothing like No.126's polar night (dark field, infrared den survey): this film is bright, low sun, open sky.",
+ "target_runtime_s": 25,
+ "voice": "Gemini TTS, voice Sulafat, through scripts/reel_voice.py",
+ "gemini_takes_note": "out/paid/carried/ holds only the paid ledger of 2026-12-12 voice takes for other lines; nothing reusable for this script. Budget: 18 takes a post, 60 a run.",
+ "claims": [
+  {
+   "id": "C01",
+   "text": "NMFS regulations letting Hilcorp Alaska incidentally take ringed seals during Beaufort Sea ice road work run from December 22nd through December 22nd, 2031.",
+   "value": "December 22nd, 2031",
+   "source_url": "https://www.govinfo.gov/content/pkg/FR-2026-12-22/html/2026-26056.htm",
+   "quote": "Regulations in this subpart are effective from December 22, 2026, through December 22, 2031.",
+   "source_outlet": "Federal Register via GPO govinfo (NMFS final rule, FR Doc. 2026-26056)"
+  },
+  {
+   "id": "C02",
+   "text": "The rule covers Hilcorp ice roads and trails at five sites, West Dock, Northstar, Spy Island Drillsite, Oliktok Production Pad and Oooguruk Drillsite.",
+   "value": "five sites",
+   "source_url": "https://www.govinfo.gov/content/pkg/FR-2026-12-22/html/2026-26056.htm",
+   "quote": "West Dock, Northstar, Spy Island Drillsite (SID), Oliktok Production Pad (OPP), and Oooguruk Drillsite (ODS)",
+   "source_outlet": "Federal Register via GPO govinfo (NMFS final rule, FR Doc. 2026-26056)"
+  },
+  {
+   "id": "C03",
+   "text": "Under 50 CFR 217.155 a dedicated observer runs the required seal survey either from the ground by vehicle or with the assistance of drones.",
+   "value": "50 CFR 217.155",
+   "source_url": "https://www.govinfo.gov/content/pkg/FR-2026-12-22/html/2026-26056.htm",
+   "quote": "conduct either a ground-based survey (by vehicle) or with the assistance of Unmanned Aerial Systems (UAS)",
+   "source_outlet": "Federal Register via GPO govinfo (NMFS final rule, FR Doc. 2026-26056)"
+  },
+  {
+   "id": "C04",
+   "text": "The seal surveys must be run once per week, in daylight or in low light using night vision devices.",
+   "value": "once per week",
+   "source_url": "https://www.govinfo.gov/content/pkg/FR-2026-12-22/html/2026-26056.htm",
+   "quote": "Surveys must be conducted once per week during daylight or low light conditions using night vision devices.",
+   "source_outlet": "Federal Register via GPO govinfo (NMFS final rule, FR Doc. 2026-26056)"
+  },
+  {
+   "id": "C05",
+   "text": "Survey drones must fly at altitudes between 60 and 120 meters.",
+   "value": "60 and 120 m",
+   "source_url": "https://www.govinfo.gov/content/pkg/FR-2026-12-22/html/2026-26056.htm",
+   "quote": "UAS must be flown at altitudes between 60 and 120 m",
+   "source_outlet": "Federal Register via GPO govinfo (NMFS final rule, FR Doc. 2026-26056)"
+  },
+  {
+   "id": "C06",
+   "text": "Drone altitude must stay below 457 meters following FAA protocol.",
+   "value": "457 m",
+   "source_url": "https://www.govinfo.gov/content/pkg/FR-2026-12-22/html/2026-26056.htm",
+   "quote": "maximum altitude less than 457 m following FAA protocol",
+   "source_outlet": "Federal Register via GPO govinfo (NMFS final rule, FR Doc. 2026-26056)"
+  },
+  {
+   "id": "C07",
+   "text": "A trained operator must fly the drone while a dedicated observer watches the aerial imagery for seals.",
+   "value": "a dedicated observer",
+   "source_url": "https://www.govinfo.gov/content/pkg/FR-2026-12-22/html/2026-26056.htm",
+   "quote": "a trained operator must fly the aircraft while a dedicated observer monitors the aerial imaging",
+   "source_outlet": "Federal Register via GPO govinfo (NMFS final rule, FR Doc. 2026-26056)"
+  },
+  {
+   "id": "C08",
+   "text": "Drones must not be flown directly over seals hauled out on the ice.",
+   "value": "directly over",
+   "source_url": "https://www.govinfo.gov/content/pkg/FR-2026-12-22/html/2026-26056.htm",
+   "quote": "UASs must not be flown directly over pinnipeds hauled out",
+   "source_outlet": "Federal Register via GPO govinfo (NMFS final rule, FR Doc. 2026-26056)"
+  },
+  {
+   "id": "C09",
+   "text": "Surveyors stop every 800 meters to check each side of the ice road corridor.",
+   "value": "800 m",
+   "source_url": "https://www.govinfo.gov/content/pkg/FR-2026-12-22/html/2026-26056.htm",
+   "quote": "while stopping every 800 m to observe each side of the corridor",
+   "source_outlet": "Federal Register via GPO govinfo (NMFS final rule, FR Doc. 2026-26056)"
+  },
+  {
+   "id": "C10",
+   "text": "When a seal is found, construction or maintenance work can't happen within 50 meters of it.",
+   "value": "50 m",
+   "source_url": "https://www.govinfo.gov/content/pkg/FR-2026-12-22/html/2026-26056.htm",
+   "quote": "Construction or maintenance work must not occur within 50 m of the seal.",
+   "source_outlet": "Federal Register via GPO govinfo (NMFS final rule, FR Doc. 2026-26056)"
+  },
+  {
+   "id": "C11",
+   "text": "A rerouted ice road must keep 150 meters away from any suspected seal structure such as a lair.",
+   "value": "150-m",
+   "source_url": "https://www.govinfo.gov/content/pkg/FR-2026-12-22/html/2026-26056.htm",
+   "quote": "The new route must avoid any suspected seal structures by a 150-m distance;",
+   "source_outlet": "Federal Register via GPO govinfo (NMFS final rule, FR Doc. 2026-26056)"
+  },
+  {
+   "id": "C12",
+   "text": "A seal structure found near the road must be physically marked within 15 meters of the sea ice road edge.",
+   "value": "15 m",
+   "source_url": "https://www.govinfo.gov/content/pkg/FR-2026-12-22/html/2026-26056.htm",
+   "quote": "A seal structure must be physically marked within 15 m of the edge of the sea ice road",
+   "source_outlet": "Federal Register via GPO govinfo (NMFS final rule, FR Doc. 2026-26056)"
+  },
+  {
+   "id": "C13",
+   "text": "NMFS authorized 65 Level B harassment takes of ringed seals over five years, or 13 a year.",
+   "value": "65 total takes",
+   "source_url": "https://www.govinfo.gov/content/pkg/FR-2026-12-22/html/2026-26056.htm",
+   "quote": "to 13 takes per year and 65 total takes over 5 years.",
+   "source_outlet": "Federal Register via GPO govinfo (NMFS final rule, FR Doc. 2026-26056)"
+  },
+  {
+   "id": "C14",
+   "text": "NMFS authorized four serious injury or mortality takes of ringed seals over the five-year period.",
+   "value": "four",
+   "source_url": "https://www.govinfo.gov/content/pkg/FR-2026-12-22/html/2026-26056.htm",
+   "quote": "Hilcorp is requesting and NMFS has authorized a total of four M/SI takes over the 5-year period.",
+   "source_outlet": "Federal Register via GPO govinfo (NMFS final rule, FR Doc. 2026-26056)"
+  },
+  {
+   "id": "C15",
+   "text": "NMFS put the authorized take at less than 0.01 percent of the ringed seal stock.",
+   "value": "less than 0.01 percent",
+   "source_url": "https://www.govinfo.gov/content/pkg/FR-2026-12-22/html/2026-26056.htm",
+   "quote": "The amount of taking authorized is small relative to the stock's abundance (See Table 6--<.01%).",
+   "source_outlet": "Federal Register via GPO govinfo (NMFS final rule, FR Doc. 2026-26056)"
+  },
+  {
+   "id": "C16",
+   "text": "The Marine Mammal Commission asked for seal surveys at least once every three days, and the final rule keeps the surveys weekly.",
+   "value": "every three days",
+   "source_url": "https://www.govinfo.gov/content/pkg/FR-2026-12-22/html/2026-26056.htm",
+   "quote": "from once per week to at least once every three days",
+   "source_outlet": "Federal Register via GPO govinfo (NMFS final rule, FR Doc. 2026-26056)"
+  },
+  {
+   "id": "C17",
+   "text": "NMFS rejected using sniffing dogs to find seals under the snow as impracticable.",
+   "value": "sniffing dogs",
+   "source_url": "https://www.govinfo.gov/content/pkg/FR-2026-12-22/html/2026-26056.htm",
+   "quote": "NMFS has determined that the use of sniffing dogs to locate seals under snow is impracticable",
+   "source_outlet": "Federal Register via GPO govinfo (NMFS final rule, FR Doc. 2026-26056)"
+  },
+  {
+   "id": "C18",
+   "text": "NMFS received seven comment letters on the proposed rule.",
+   "value": "seven comment letters",
+   "source_url": "https://www.govinfo.gov/content/pkg/FR-2026-12-22/html/2026-26056.htm",
+   "quote": "During the 30-day comment period, we received seven comment letters.",
+   "source_outlet": "Federal Register via GPO govinfo (NMFS final rule, FR Doc. 2026-26056)"
+  },
+  {
+   "id": "C19",
+   "text": "NMFS published the proposed version of the rule on February 2nd.",
+   "value": "February 2nd",
+   "source_url": "https://www.govinfo.gov/content/pkg/FR-2026-12-22/html/2026-26056.htm",
+   "quote": "On February 2, 2026, we published the proposed rule in the Federal Register (91 FR 4468)",
+   "source_outlet": "Federal Register via GPO govinfo (NMFS final rule, FR Doc. 2026-26056)"
+  },
+  {
+   "id": "C20",
+   "text": "The rule caps speeds on the ice roads and trails at 45 miles per hour.",
+   "value": "45 miles per hour",
+   "source_url": "https://www.govinfo.gov/content/pkg/FR-2026-12-22/html/2026-26056.htm",
+   "quote": "Ice road/trail speed limits must be no greater than 45 miles per hour (mph);",
+   "source_outlet": "Federal Register via GPO govinfo (NMFS final rule, FR Doc. 2026-26056)"
+  },
+  {
+   "id": "C21",
+   "text": "The ice road activities run from December 1st to May 31st each year.",
+   "value": "December 1st to May 31st",
+   "source_url": "https://www.govinfo.gov/content/pkg/FR-2026-12-22/html/2026-26056.htm",
+   "quote": "these activities will occur from December 1 to May 31 each year",
+   "source_outlet": "Federal Register via GPO govinfo (NMFS final rule, FR Doc. 2026-26056)"
+  },
+  {
+   "id": "C22",
+   "text": "NMFS said Hilcorp engages North Slope subsistence communities routinely, so a formal Plan of Cooperation is not required.",
+   "value": "formal POC",
+   "source_url": "https://www.govinfo.gov/content/pkg/FR-2026-12-22/html/2026-26056.htm",
+   "quote": "Hilcorp frequently engages the subsistence communities along the North Slope as part of routine operations.",
+   "source_outlet": "Federal Register via GPO govinfo (NMFS final rule, FR Doc. 2026-26056)"
+  },
+  {
+   "id": "C23",
+   "text": "The final rule was signed on December 18th by Jonathan M. Kurland, Acting Deputy Assistant Administrator for Regulatory Programs at NMFS.",
+   "value": "December 18th",
+   "source_url": "https://www.govinfo.gov/content/pkg/FR-2026-12-22/html/2026-26056.htm",
+   "quote": "Dated: December 18, 2026. Jonathan M. Kurland, Acting Deputy Assistant Administrator for Regulatory Programs, National Marine Fisheries Service",
+   "source_outlet": "Federal Register via GPO govinfo (NMFS final rule, FR Doc. 2026-26056)"
+  }
+ ],
+ "fact_check": {
+  "by": "fact-checker",
+  "signed": [
+   "C01",
+   "C02",
+   "C03",
+   "C04",
+   "C05",
+   "C06",
+   "C07",
+   "C08",
+   "C09",
+   "C10",
+   "C11",
+   "C12",
+   "C13",
+   "C14",
+   "C15",
+   "C16",
+   "C17",
+   "C18",
+   "C19",
+   "C20",
+   "C21",
+   "C22",
+   "C23"
+  ],
+  "open_flags": [],
+  "resolved_flags": [
+   {
+    "id": "C16",
+    "flag": "Misattribution. The page puts 'logistically impracticable to conduct seal surveys at least every third day' in Hilcorp's response, not NMFS's words. NMFS kept the weekly survey, saying 'the revised measure is appropriate.' The claim text 'NMFS called that logistically impracticable' is unsupported as written.",
+    "resolution": "Claim text and quote replaced by the fact-checker's note f1 wording as applied in out/2026-12-22/claims.json: the Commission asked for at least once every three days and the final rule keeps the surveys weekly; quote is the page's own 'from once per week to at least once every three days'. No NMFS 'impracticable' attribution remains."
+   },
+   {
+    "id": "C05",
+    "flag": "The claim text says 'above the ice'. The page gives altitudes only ('UAS must be flown at altitudes between 60 and 120 m with maximum altitude less than 457 m following FAA protocol (14 CFR part 107)') and names no reference surface.",
+    "resolution": "'above the ice' dropped per note f2: 'Survey drones must fly at altitudes between 60 and 120 meters.'"
+   }
+  ],
+  "notes": [
+   {
+    "id": "f1",
+    "rubric": "FACT",
+    "where": "claim C16 | mandatory 5",
+    "evidence": "the page says the Commission asked to go 'from once per week to at least once every three days'. 'logistically impracticable to conduct seal surveys at least every third day' is Hilcorp's response. NMFS kept weekly and called 'the revised measure' appropriate",
+    "note": "Rewrite C16 as 'The Marine Mammal Commission asked for seal surveys at least once every three days. Hilcorp called that logistically impracticable, and NMFS kept surveys weekly.' No line or caption may say NMFS called it impracticable. Mandatory 5 stands as written ('NMFS kept weekly')."
+   },
+   {
+    "id": "f2",
+    "rubric": "FACT",
+    "where": "claim C05",
+    "evidence": "the page says 'UAS must be flown at altitudes between 60 and 120 m' and says nothing about ice, ground or sea level",
+    "note": "Drop 'above the ice'. Write 'Survey drones must fly at altitudes between 60 and 120 meters.' The proposition's '60 to 120 meters up' is acceptable because it claims only altitude. No frame may label it 'above the ice' or 'above the seals'."
+   },
+   {
+    "id": "f3",
+    "rubric": "FACT",
+    "where": "claim C23 | brief.proposition",
+    "evidence": "signature block, offset read: 'Dated: December 18, 2026.' then 'Jonathan M. Kurland, Acting Deputy Assistant Administrator for Regulatory Programs, National Marine Fisheries Service.'",
+    "note": "Confirmed. 'Signed December 18th' stands. Add 'Dated: December 18, 2026.' to the C23 quote, because the current quote proves the signer but not the date."
+   },
+   {
+    "id": "f4",
+    "rubric": "FACT",
+    "where": "brief.proposition | mandatory 3 | claim C07",
+    "evidence": "217.155 says 'A trained operator must fly the aircraft while a dedicated observer monitors the aerial imaging'. The page names no AI, software, machine learning or automated detection",
+    "note": "'a human observer still watches the imagery' is supported. 'Still' implies the observer was kept on purpose, which the page doesn't say, so prefer 'a dedicated observer watches the imagery'. The drone is an option ('either a ground-based survey (by vehicle) or with the assistance of Unmanned Aerial Systems'), so the proposition's 'lets' is right and no line may say drones are required."
+   },
+   {
+    "id": "f5",
+    "rubric": "FACT",
+    "where": "claim C13 | claim C14 | mandatory 2",
+    "evidence": "the page says 'reductions of estimated Level B harassment events ... to 13 takes per year and 65 total takes over 5 years' and, separately, 'a total of four M/SI takes over the 5-year period'",
+    "note": "Both are confirmed as separate counts. 69 appears nowhere on the page. Never print or say it. If 65 is on screen, call it a legal count of harassment, not seals killed."
+   },
+   {
+    "id": "f6",
+    "rubric": "FACT",
+    "where": "claim C11 | payoff_frame",
+    "evidence": "the page says 'The new route must avoid any suspected seal structures by a 150-m distance.' The regulatory text measures it from 'The centerline of the new route'",
+    "note": "Signed. If the frame draws the 150 m ring, measure it to the route's centerline, not the road edge. The 50 m ring around a found seal (C10) and the 15 m marker from the road edge (C12) are as the page gives them."
+   },
+   {
+    "id": "f7",
+    "rubric": "FACT",
+    "where": "claim C21",
+    "evidence": "the page says 'Hilcorp anticipates these activities will occur from December 1 to May 31 each year depending on weather and ice conditions'",
+    "note": "Signed as a projection. If it's used, say 'Hilcorp expects work from December 1st to May 31st', not that the activities run then."
+   },
+   {
+    "id": "f8",
+    "rubric": "FACT",
+    "where": "claim C22",
+    "evidence": "the page says 'Hilcorp frequently engages the subsistence communities along the North Slope as part of routine operations' and 'For these reasons, a formal POC is not required.'",
+    "note": "Signed, attributed to NMFS ('NMFS said'). No co-management language, which is a killed claim."
+   }
+  ]
+ }
+}

@@ -1,0 +1,32 @@
+{"agent": "fact-checker", "by": "fact-checker",
+ "signed": ["C01", "C02", "C03", "C04", "C06", "C07", "C08", "C09", "C10", "C11", "C12", "C13", "C14", "C15", "C17", "C18", "C19", "C20", "C21", "C22", "C23"],
+ "open_flags": [
+  {"id": "C16", "reason": "Misattribution. The page puts 'logistically impracticable to conduct seal surveys at least every third day' in Hilcorp's response, not NMFS's words. NMFS kept the weekly survey, saying 'the revised measure is appropriate.' The claim text 'NMFS called that logistically impracticable' is unsupported as written."},
+  {"id": "C05", "reason": "The claim text says 'above the ice'. The page gives altitudes only ('UAS must be flown at altitudes between 60 and 120 m with maximum altitude less than 457 m following FAA protocol (14 CFR part 107)') and names no reference surface."}
+ ],
+ "notes": [
+  {"id": "f1", "rubric": "FACT", "where": "claim C16 | mandatory 5",
+   "evidence": "the page says the Commission asked to go 'from once per week to at least once every three days'. 'logistically impracticable to conduct seal surveys at least every third day' is Hilcorp's response. NMFS kept weekly and called 'the revised measure' appropriate",
+   "note": "Rewrite C16 as 'The Marine Mammal Commission asked for seal surveys at least once every three days. Hilcorp called that logistically impracticable, and NMFS kept surveys weekly.' No line or caption may say NMFS called it impracticable. Mandatory 5 stands as written ('NMFS kept weekly')."},
+  {"id": "f2", "rubric": "FACT", "where": "claim C05",
+   "evidence": "the page says 'UAS must be flown at altitudes between 60 and 120 m' and says nothing about ice, ground or sea level",
+   "note": "Drop 'above the ice'. Write 'Survey drones must fly at altitudes between 60 and 120 meters.' The proposition's '60 to 120 meters up' is acceptable because it claims only altitude. No frame may label it 'above the ice' or 'above the seals'."},
+  {"id": "f3", "rubric": "FACT", "where": "claim C23 | brief.proposition",
+   "evidence": "signature block, offset read: 'Dated: December 18, 2026.' then 'Jonathan M. Kurland, Acting Deputy Assistant Administrator for Regulatory Programs, National Marine Fisheries Service.'",
+   "note": "Confirmed. 'Signed December 18th' stands. Add 'Dated: December 18, 2026.' to the C23 quote, because the current quote proves the signer but not the date."},
+  {"id": "f4", "rubric": "FACT", "where": "brief.proposition | mandatory 3 | claim C07",
+   "evidence": "217.155 says 'A trained operator must fly the aircraft while a dedicated observer monitors the aerial imaging'. The page names no AI, software, machine learning or automated detection",
+   "note": "'a human observer still watches the imagery' is supported. 'Still' implies the observer was kept on purpose, which the page doesn't say, so prefer 'a dedicated observer watches the imagery'. The drone is an option ('either a ground-based survey (by vehicle) or with the assistance of Unmanned Aerial Systems'), so the proposition's 'lets' is right and no line may say drones are required."},
+  {"id": "f5", "rubric": "FACT", "where": "claim C13 | claim C14 | mandatory 2",
+   "evidence": "the page says 'reductions of estimated Level B harassment events ... to 13 takes per year and 65 total takes over 5 years' and, separately, 'a total of four M/SI takes over the 5-year period'",
+   "note": "Both are confirmed as separate counts. 69 appears nowhere on the page. Never print or say it. If 65 is on screen, call it a legal count of harassment, not seals killed."},
+  {"id": "f6", "rubric": "FACT", "where": "claim C11 | payoff_frame",
+   "evidence": "the page says 'The new route must avoid any suspected seal structures by a 150-m distance.' The regulatory text measures it from 'The centerline of the new route'",
+   "note": "Signed. If the frame draws the 150 m ring, measure it to the route's centerline, not the road edge. The 50 m ring around a found seal (C10) and the 15 m marker from the road edge (C12) are as the page gives them."},
+  {"id": "f7", "rubric": "FACT", "where": "claim C21",
+   "evidence": "the page says 'Hilcorp anticipates these activities will occur from December 1 to May 31 each year depending on weather and ice conditions'",
+   "note": "Signed as a projection. If it's used, say 'Hilcorp expects work from December 1st to May 31st', not that the activities run then."},
+  {"id": "f8", "rubric": "FACT", "where": "claim C22",
+   "evidence": "the page says 'Hilcorp frequently engages the subsistence communities along the North Slope as part of routine operations' and 'For these reasons, a formal POC is not required.'",
+   "note": "Signed, attributed to NMFS ('NMFS said'). No co-management language, which is a killed claim."}
+ ]}
