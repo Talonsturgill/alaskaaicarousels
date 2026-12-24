@@ -1,10 +1,20 @@
 {
  "name": "Alaska AI coverage",
  "description": "What Alaska AI has published, which tracker leads each story covers, and which leads no story has covered yet.",
- "updated": "2026-12-23",
+ "updated": "2026-12-24",
  "canonical": "https://alaskaaihq.com/coverage.json",
  "how_to_use": "A lead under covered is not new. Do not run it again as news. It returns only under updates, when its record or bill has moved since the last story, and then only framed as an update. Leads under leads are uncovered tracker finds. They are one input among many for story selection, never the whole slate.",
  "stories": [
+  {
+   "id": "velocity:2026-12-23-velocity-2",
+   "format": "velocity",
+   "date": "2026-12-23",
+   "title": "Alaska's Department of Law asks outside law firms how they use generative AI, 20 pages due January 12th",
+   "url": "https://alaskaaihq.com/",
+   "covers": [
+    "notice:226319"
+   ]
+  },
   {
    "id": "carousel:2026-12-16",
    "format": "carousel",
@@ -230,6 +240,16 @@
     "how": "explicit"
    }
   ],
+  "notice:226319": [
+   {
+    "story": "velocity:2026-12-23-velocity-2",
+    "format": "velocity",
+    "date": "2026-12-23",
+    "title": "Alaska's Department of Law asks outside law firms how they use generative AI, 20 pages due January 12th",
+    "url": "https://alaskaaihq.com/",
+    "how": "notice"
+   }
+  ],
   "bill:34-hb-47": [
    {
     "story": "carousel:2026-12-16",
@@ -351,17 +371,6 @@
  },
  "updates": [],
  "leads": [
-  {
-   "key": "notice:226319",
-   "type": "state notice",
-   "title": "Request for Information - Torts and Employment Claims Outside Counsel",
-   "agency": "Law",
-   "amount": null,
-   "date": "2026-12-23",
-   "url": "https://alaskaaihq.com/agency-ai/",
-   "source": "http://notice.alaska.gov/226319",
-   "fresh": true
-  },
   {
    "key": "notice:226297",
    "type": "state notice",
@@ -496,9 +505,9 @@
   }
  ],
  "counts": {
-  "stories": 278,
+  "stories": 282,
   "leads": 26,
-  "covered": 13,
-  "open": 13
+  "covered": 14,
+  "open": 12
  }
 }

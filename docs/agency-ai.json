@@ -2,7 +2,7 @@
   "name": "Alaska Agency AI Tracker",
   "description": "How Alaska state agencies buy and use AI. Solicitations, contracts, pilots, policies and payments, each checked against the state's own record.",
   "version": "1.0",
-  "updated": "2026-12-23",
+  "updated": "2026-12-24",
   "canonical": "https://alaskaaihq.com/agency-ai.json",
   "page": "https://alaskaaihq.com/agency-ai/",
   "publisher": "Alaska AI",
@@ -569,7 +569,14 @@
           "generative AI"
         ],
         "first_seen": "2026-12-23",
-        "coverage": []
+        "coverage": [
+          {
+            "format": "velocity",
+            "date": "2026-12-23",
+            "title": "Alaska's Department of Law asks outside law firms how they use generative AI, 20 pages due January 12th",
+            "url": "https://alaskaaihq.com/"
+          }
+        ]
       },
       {
         "id": 226297,
