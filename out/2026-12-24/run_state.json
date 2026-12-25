@@ -54,6 +54,15 @@
         "ledger/governor_ai.json"
       ],
       "note": "nothing moved, check logged"
+    },
+    "views": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-12-24/view_scorecard.txt",
+        "ledger/views/scorecard.json",
+        "docs/views.json"
+      ],
+      "note": "EXPLOIT day; collect 67 live reads then Upload-Post 429, FB follows from stored data"
     }
   }
 }
