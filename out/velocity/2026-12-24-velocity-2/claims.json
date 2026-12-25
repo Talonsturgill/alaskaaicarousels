@@ -1,0 +1,229 @@
+{
+  "run_date": "2026-12-24",
+  "edition": "2026-12-24-velocity-2",
+  "ai_element": "VERIFIED",
+  "story": "Army Corps solicitation W911KB27RWP09 seeks a contractor to tie Eielson Air Force Base's planned microreactor into the base grid, at a base the Air Force also offered for AI data center development",
+  "source_fetch_summary": {
+    "webfetch_calls": 6,
+    "distinct_urls_fetched": 5,
+    "repeat_reasons": [
+      {
+        "url": "https://sam.gov/api/prod/opps/v2/opportunities/f207becf06104a8faa6edff67ffaa34d",
+        "reason": "The first response paraphrased the description field because of the fetch tool's quote length limit, so one targeted repeat retrieved the exact scope substrings needed as verbatim proof for C33, C34, C35 and C38."
+      }
+    ]
+  },
+  "claims": [
+    {
+      "id": "C31",
+      "claim": "Solicitation W911KB27RWP09, titled EIE490 Microreactor Synchronization CM@R OTA, was posted on SAM.gov on December 23rd.",
+      "value": "W911KB27RWP09",
+      "verbatim": "EIE490 Microreactor Synchronization CM@R OTA ... W911KB27RWP09 ... 2026-12-23T18:47:42.413Z",
+      "source_url": "https://sam.gov/api/prod/opps/v2/opportunities/f207becf06104a8faa6edff67ffaa34d",
+      "source_outlet": "SAM.gov (U.S. Army Corps of Engineers)",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-23",
+      "fetched": true,
+      "confidence": 0.9,
+      "needs_softening": true,
+      "notes": "Title, solicitation number and postedDate fields of the record, re-fetched this run. 18:47 UTC is 9:47 a.m. Alaska time on December 23rd. The record does not name the agency or office in text. It gives organization ID 100513801 and contacts with usace.army.mil emails, so 'the Army Corps of Engineers' is an inference from the contact domain. Suggested phrasing 'a solicitation whose contacts are Army Corps of Engineers staff' or simply 'the Army Corps of Engineers posted' with that caveat known. Do not say 'Alaska District'. The record contains no mention of AI or data centers."
+    },
+    {
+      "id": "C32",
+      "claim": "Responses to the Eielson microreactor synchronization solicitation are due January 6th, 2027 at 2 p.m. Alaska time.",
+      "value": "January 6th, 2027",
+      "verbatim": "2027-01-06T14:00:00-09:00",
+      "source_url": "https://sam.gov/api/prod/opps/v2/opportunities/f207becf06104a8faa6edff67ffaa34d",
+      "source_outlet": "SAM.gov (U.S. Army Corps of Engineers)",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-23",
+      "fetched": true,
+      "confidence": 0.95,
+      "needs_softening": false,
+      "notes": "Response deadline field, re-fetched this run. Offset -09:00 is Alaska Standard Time, consistent with the time zone field in C37. This confirms the January 6th deadline the pick note asks about."
+    },
+    {
+      "id": "C33",
+      "claim": "The work would build infrastructure extensions to deliver nuclear-generated electricity and industrial steam from a small modular reactor initiative.",
+      "value": "nuclear-generated electricity and industrial steam",
+      "verbatim": "Construct infrastructure extensions to deliver nuclear-generated electricity and industrial steam from an SMR initiative",
+      "source_url": "https://sam.gov/api/prod/opps/v2/opportunities/f207becf06104a8faa6edff67ffaa34d",
+      "source_outlet": "SAM.gov (U.S. Army Corps of Engineers)",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-23",
+      "fetched": true,
+      "confidence": 0.95,
+      "needs_softening": false,
+      "notes": "Exact substring confirmed in the description on the repeat fetch. The record says 'SMR initiative' and names no reactor vendor. Oklo is not named on this record, so any Oklo reference needs its own source."
+    },
+    {
+      "id": "C34",
+      "claim": "The scope includes a battery energy storage system with an inverter building and a microgrid control system with SCADA controls.",
+      "value": "battery energy storage system",
+      "verbatim": "a battery energy storage system (BESS) with an associated inverter building",
+      "source_url": "https://sam.gov/api/prod/opps/v2/opportunities/f207becf06104a8faa6edff67ffaa34d",
+      "source_outlet": "SAM.gov (U.S. Army Corps of Engineers)",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-23",
+      "fetched": true,
+      "confidence": 0.94,
+      "needs_softening": false,
+      "notes": "Second exact substring on the same record, confirmed on the repeat fetch: 'a microgrid control system, Supervisory Control and Data Acquisition(SCADA) controls'. The only 'Data' on the record is inside the SCADA name, not a data center."
+    },
+    {
+      "id": "C35",
+      "claim": "The scope includes modifying current controls to synchronize with the base's existing coal-fired steam-driven combined heat and power plant.",
+      "value": "coal-fired CHPP",
+      "verbatim": "modification of current controls to synchronize with the existing coal-fired steam-driven CHPP",
+      "source_url": "https://sam.gov/api/prod/opps/v2/opportunities/f207becf06104a8faa6edff67ffaa34d",
+      "source_outlet": "SAM.gov (U.S. Army Corps of Engineers)",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-23",
+      "fetched": true,
+      "confidence": 0.94,
+      "needs_softening": false,
+      "notes": "Exact substring confirmed on the repeat fetch. The record abbreviates the plant as CHPP and does not spell it out; 'combined heat and power plant' is the standard expansion."
+    },
+    {
+      "id": "C36",
+      "claim": "The solicitation lists its place of performance as Eielson AFB, Alaska, ZIP code 99702.",
+      "value": "Eielson AFB, Alaska",
+      "verbatim": "Eielson AFB, Alaska ... 99702",
+      "source_url": "https://sam.gov/api/prod/opps/v2/opportunities/f207becf06104a8faa6edff67ffaa34d",
+      "source_outlet": "SAM.gov (U.S. Army Corps of Engineers)",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-23",
+      "fetched": true,
+      "confidence": 0.95,
+      "needs_softening": false,
+      "notes": "Place of performance streetAddress field reads 'Eielson AFB, Alaska' and zip reads '99702'. There are no separate city or state fields. Agency office name is not stated on the record, so no office claim is made."
+    },
+    {
+      "id": "C37",
+      "claim": "The solicitation sets its response deadline in the America/Anchorage time zone.",
+      "value": "America/Anchorage",
+      "verbatim": "America/Anchorage",
+      "source_url": "https://sam.gov/api/prod/opps/v2/opportunities/f207becf06104a8faa6edff67ffaa34d",
+      "source_outlet": "SAM.gov (U.S. Army Corps of Engineers)",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-23",
+      "fetched": true,
+      "confidence": 0.94,
+      "needs_softening": false,
+      "notes": "Response time zone field. Primary NAICS on the same record is 237130."
+    },
+    {
+      "id": "C38",
+      "claim": "The scope includes a new utilidor and underground and overhead electrical distribution lines.",
+      "value": "new utilidor",
+      "verbatim": "new utilidor, underground and overhead electrical distribution lines",
+      "source_url": "https://sam.gov/api/prod/opps/v2/opportunities/f207becf06104a8faa6edff67ffaa34d",
+      "source_outlet": "SAM.gov (U.S. Army Corps of Engineers)",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-23",
+      "fetched": true,
+      "confidence": 0.93,
+      "needs_softening": false,
+      "notes": "Exact substring confirmed on the repeat fetch. Same record also carries 'a utility metering building' verbatim. Steam heating mains and soil remediation appear only in the tool's paraphrase, so they are not claimed."
+    },
+    {
+      "id": "C39",
+      "claim": "A Department of the Air Force solicitation sought proposals for commercial AI data center development at Joint Base Elmendorf Richardson, Eielson Air Force Base and Clear Space Force Station.",
+      "value": "AFCEC-26-R-0006",
+      "verbatim": "RFLP Artificial Intelligence (AI) Data Center Development at Joint Base Elmendorf Richardson, Eielson Air Force Base, and Clear Space Force Station",
+      "source_url": "https://sam.gov/api/prod/opps/v2/opportunities/e1f00a73b56e493eaa84ba281e9db695",
+      "source_outlet": "SAM.gov, Department of the Air Force",
+      "source_is_primary": true,
+      "date_of_source": "2026-04-10",
+      "fetched": true,
+      "confidence": 0.93,
+      "needs_softening": false,
+      "notes": "THE AI ELEMENT. Background source, cited for today's context claim and fetched fresh this run. Title field plus solicitation number AFCEC-26-R-0006; the description also reads 'accepting proposals for the development of commercial Artificial Intelligence'. The record leases land under 10 U.S.C. 2667 as a 'long-term ground lease' for 'private commercial data center use'. It does NOT use the phrase 'Enhanced Use Lease' (see killed). The record is archived and names no awardee. No fetched page says the Eielson microreactor will power a data center. Copy must keep the two as separate facts about the same base."
+    },
+    {
+      "id": "C40",
+      "claim": "The Air Force AI data center solicitation was posted on SAM.gov on April 10th.",
+      "value": "April 10th",
+      "verbatim": "2026-04-10T18:01:22.623Z",
+      "source_url": "https://sam.gov/api/prod/opps/v2/opportunities/e1f00a73b56e493eaa84ba281e9db695",
+      "source_outlet": "SAM.gov, Department of the Air Force",
+      "source_is_primary": true,
+      "date_of_source": "2026-04-10",
+      "fetched": true,
+      "confidence": 0.93,
+      "needs_softening": false,
+      "notes": "postedDate field. Matches the docket's April 10th program announcement date. This version of the record shows a response deadline of 2026-05-29 and archive date 2026-06-13; the docket records a later version with a June 29th deadline. Avoid citing a proposal deadline from this claim set."
+    },
+    {
+      "id": "C41",
+      "claim": "The Air Force has offered to lease about 4,700 acres of government land to private companies for data centers, with no projects awarded as of September 15th.",
+      "value": "4,700 acres",
+      "verbatim": "It's offered to lease about 4,700 acres of government land to private companies, though no projects have been awarded yet.",
+      "source_url": "https://alaskapublic.org/news/alaska-desk/2026-09-15/forget-jets-and-helicopters-data-centers-could-be-alaska-military-towns-next-noisy-neighbors",
+      "source_outlet": "KUAC via Alaska Public Media",
+      "source_is_primary": false,
+      "date_of_source": "2026-09-15",
+      "fetched": true,
+      "confidence": 0.82,
+      "needs_softening": true,
+      "notes": "Background, secondary. The primary Air Force announcement (af.mil) returned HTTP 403 this run, and the SAM.gov record puts acreage in appendices not included in the fetched content. Attribute it: 'about 4,700 acres, according to KUAC'. The article gives no parcel count. The 'no projects awarded' part dates to September 15th; the docket's December 24th check found no award since."
+    },
+    {
+      "id": "C42",
+      "claim": "Five parcels in the Eielson Air Force Base area are referenced in the Air Force's AI data center lease request.",
+      "value": "five parcels",
+      "verbatim": "In the area of Eielson Air Force Base, five parcels of land are referenced in the RFLP for potential development.",
+      "source_url": "https://www.alaskasnewssource.com/2026/06/09/us-military-plans-lease-alaska-land-ai-data-centers-community-responds/",
+      "source_outlet": "Alaska's News Source",
+      "source_is_primary": false,
+      "date_of_source": "2026-06-08",
+      "fetched": true,
+      "confidence": 0.82,
+      "needs_softening": true,
+      "notes": "Background, secondary. Consistent with the docket summary's 'five Eielson-area parcels'. Attribute to Alaska's News Source. No acreage given in that article."
+    },
+    {
+      "id": "C43",
+      "claim": "Developers selected under the Air Force lease request would be responsible for financing, building, operating and maintaining the data centers.",
+      "value": "financing",
+      "verbatim": "are responsible for financing, constructing, operating and maintaining the Data Centers.",
+      "source_url": "https://www.alaskasnewssource.com/2026/06/09/us-military-plans-lease-alaska-land-ai-data-centers-community-responds/",
+      "source_outlet": "Alaska's News Source",
+      "source_is_primary": false,
+      "date_of_source": "2026-06-08",
+      "fetched": true,
+      "confidence": 0.78,
+      "needs_softening": true,
+      "notes": "Supports 'privately financed' in substance only; the phrase 'privately financed' itself appears on no fetched page. The verbatim is a fragment and the fetch did not return its grammatical subject, so phrase it as 'according to Alaska's News Source, developers would finance, build and run the data centers'."
+    }
+  ],
+  "stories_surviving": [
+    "Army Corps solicits the contractor to tie Eielson's planned microreactor into the base grid (C31 to C38 primary; AI context C39 to C43)"
+  ],
+  "killed": [
+    {
+      "claim": "The Department of the Air Force offered the land under its Enhanced Use Lease program.",
+      "why": "The af.mil announcement returned HTTP 403. The SAM.gov record for AFCEC-26-R-0006 cites 10 U.S.C. 2667 and a long-term ground lease but never uses the phrase 'Enhanced Use Lease', and neither fetched news page uses it. Say 'long-term ground lease' or 'lease' instead."
+    },
+    {
+      "claim": "The offer covers 12 parcels across JBER, Eielson and Clear.",
+      "why": "No page fetched this run states a parcel count of 12. The primary af.mil page returned HTTP 403 and the SAM.gov record says only 'one or more underutilized parcels of land'."
+    },
+    {
+      "claim": "The Air Force announced the AI data center program on April 10th (as an af.mil announcement).",
+      "why": "The af.mil announcement could not be fetched (HTTP 403). Only the SAM.gov posted date of April 10th survives, as C40."
+    },
+    {
+      "claim": "The Eielson microreactor will power a data center.",
+      "why": "No fetched page says this. The microreactor solicitation contains no AI or data center language, and neither data center article mentions a reactor, nuclear power or Oklo."
+    },
+    {
+      "claim": "Oklo will supply up to 5 megawatts to Eielson under a 30 year power purchase agreement after an NRC license.",
+      "why": "Not verified this run. No Oklo source was fetched and the microreactor solicitation names no vendor. Do not use without a fresh fetch."
+    },
+    {
+      "claim": "The solicitation was posted by the Army Corps of Engineers Alaska District.",
+      "why": "The SAM.gov record names no district or office in text, only an organization ID and usace.army.mil contacts."
+    }
+  ]
+}

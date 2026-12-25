@@ -47,3 +47,30 @@ posts. It neither leads nor rides along. It stays tracked on the docket
 - Number first candidates are "30 anchors over about 250 acres", "2 miles offshore", "7.7 miles of new pipe", "January 15th".
 - Visual. A coded map of West Foreland and the Osprey Platform, the anchor spread as geometry, the pipeline mileposts 3.7 to 11.4. Maps come from assets/geo/ak-gazetteer.json and geo_check.py.
 - Dates are "December 21st", "January 15th" (year 2027 kept where it is doing work).
+
+## PHASE 5 synthesis (director's room, three treatments)
+
+Treatments: out/2026-12-24/treatments/treatment-{1-cartographer,2-data-journalist,3-historian-of-the-future}.md.
+
+WINNER is treatment 3, historian-of-the-future, "Not Built Yet": a white study model of the plan set
+beside the real steel of the Osprey Platform on a slate plinth cut open to the inlet. Sharpest thesis
+at thumb size (two values, steel is there and white is paper), the most swipeable reveal order
+(platform, ship, anchors, old pipe, new pipe, ground) and the most honest about what the notice does
+not give (it promises types, not sizes). Its weakness, a slow platform-only frame, is fixed by merging
+its 02 to 04 into one split frame (03) at true area scale.
+
+ORGANS TAKEN. From treatment 1 (cartographer): the real map on 02, ak-cookinlet-dem with gazetteer
+labels only and a 2-mile geodesic arc on West Foreland's water side, which claims a distance without
+inventing a bearing; and its "mostly new" position line, rebuilt as the long section on 07. Its
+three-sheet panorama is cut, because two of its frames were straight gold over representative snow
+with no claimed alignment. From treatment 2 (data-journalist): every scale declared, parallel
+projection for every quantity, and the guard line that prints the 421 and 534 acres as FERC gives
+them with no sum. Its nameplate world is set aside (eight dark plan views of one material read samey).
+
+DROPPED FIGURES. The 8-inch and 6-inch line sizes, the milepost 0.0 and 2.0 labels and the metering
+station at milepost 11.2 live only in the notes of C28 and C29, so they print nowhere and the
+metering station is not drawn. The reused lines are three equal schematic tubes tagged
+`LINE SIZES NOT SHOWN`. If the caption room wants any of them, a fact-checker has to verify them as
+claims first.
+
+Storyboard: out/2026-12-24/storyboard.md, 9 slides, dossier_check PASS (0 fails, 0 warns).

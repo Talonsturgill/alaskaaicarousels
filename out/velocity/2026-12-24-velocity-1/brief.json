@@ -1,0 +1,63 @@
+{
+ "producer": "velocity-producer",
+ "proposition": "BLM's proposed off-highway vehicle rule, filed December 23rd, would count unmanned machines as off-highway vehicles on the 70 million acres BLM says it manages in Alaska, and Alaskans can comment until February 26th.",
+ "viewer": "An Alaskan who rides a snowmachine or four wheeler, flies a drone, or works for one of about 200 Alaska Native Corporations, on BLM land.",
+ "payoff_frame": "The comment window on the Alaska map: February 26th stamped over BLM land, the rider, the ground robot and the drone stopped on the same tundra line.",
+ "mandatories": [
+  "Quote 'unmanned and self-driving vehicles' as what the proposal mentions, never as its stated reason (C17).",
+  "70 million acres is BLM's own count of what it manages, never a number the rule gives, and never 'more of Alaska than any other state' (C23).",
+  "No claim the rule changes ANILCA access (C19 notes).",
+  "Federal Register publication is December 28th; say filed December 23rd."
+ ],
+ "target_runtime_s": 32,
+ "claims": [
+  {
+   "id": "C15",
+   "text": "BLM filed a proposed rule titled Off-Highway Vehicles, RIN 1004-AF55, for public inspection on December 23rd.",
+   "source_url": "https://www.federalregister.gov/documents/full_text/text/2026/12/28/2026-26242.txt",
+   "quote": "[FR Doc. 2026-26242 Filed 12-23-26; 8:45 am]"
+  },
+  {
+   "id": "C16",
+   "text": "BLM's proposed rule defines an off-highway vehicle as any manned and unmanned motorized vehicle that can travel on or immediately over land, including aircraft and helicopters.",
+   "source_url": "https://www.federalregister.gov/documents/full_text/text/2026/12/28/2026-26242.txt",
+   "quote": "Off-highway vehicle means any manned and unmanned motorized vehicle capable of, or designed for, travel on or immediately over land, water, or other natural terrain, including over-snow vehicles and aircraft,"
+  },
+  {
+   "id": "C17",
+   "text": "The proposed rule cites unmanned and self-driving vehicles among the vehicles it addresses.",
+   "source_url": "https://www.federalregister.gov/documents/full_text/text/2026/12/28/2026-26242.txt",
+   "quote": "including unmanned and self-driving vehicles"
+  },
+  {
+   "id": "C19",
+   "text": "BLM says it will email about 200 Alaska Native Corporations to offer consultation on the rule.",
+   "source_url": "https://www.federalregister.gov/documents/full_text/text/2026/12/28/2026-26242.txt",
+   "quote": "we will send communication via electronic mail to all 574 federally recognized Indian Tribes ... to approximately 200 Alaska Native Corporations"
+  },
+  {
+   "id": "C20",
+   "text": "Comments on BLM's proposed OHV rule are due February 26th, 2027.",
+   "source_url": "https://www.federalregister.gov/documents/full_text/text/2026/12/28/2026-26242.txt",
+   "quote": "Send your comments on this proposed rule to the BLM on or before February 26, 2027."
+  },
+  {
+   "id": "C23",
+   "text": "BLM says it manages 70 million acres in Alaska.",
+   "source_url": "https://www.blm.gov/alaska",
+   "quote": "70 million acres of mountains, wetlands, and tundra for the use and enjoyment of present and future generations."
+  }
+ ],
+ "fact_check": {
+  "by": "fact-checker",
+  "signed": [
+   "C15",
+   "C16",
+   "C17",
+   "C19",
+   "C20",
+   "C23"
+  ],
+  "open_flags": []
+ }
+}

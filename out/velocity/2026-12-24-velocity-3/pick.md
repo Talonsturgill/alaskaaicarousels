@@ -13,3 +13,17 @@ Date ahead: None.
 Format: Film. A coded map of the Matanuska River at the Narrows (gazetteer places only), the drone's repeat passes building point clouds, the displacement between two surveys. No alert (no date ahead).
 
 Checks run 2026-12-25 UTC: velocity.py check likely_repeat false; story_guard.py CLEAR on all platforms; dedupe_check.py no blocking repeat (see velocity lane HANDOFF note).
+
+## REFRAME (2026-12-25, velocity Phase 2b, after the fact-checker)
+
+The hook "Corax flies repeat drone surveys of the Narrows" was KILLED (claims.json `killed`). The story
+stands on verified C01 to C15 instead, reframed: geologist Bretwood Higman contacted Glacier View's
+Corax LLC in 2023 about terrain deformation near the community (C03); the Matanuska Narrows
+Instability holds an estimated 130 million cubic yards of unstable rock (C04, soft: "estimated");
+a collapse could cut the community's highway access and utilities and block the river (C05, C06,
+soft: "could"); researchers recruited by Higman covered the slopes with GPS sensors and flew drone
+surveys (C14). AI element: Corax's Bill Billmeier is interested in remotely operated drone docking
+stations near unstable mountains, autonomous data acquisition (C11, C12), and the proposed FAA Part
+108 rule for routine beyond visual line of sight flight (C13). Never say Corax surveys the Narrows,
+never name the highway (no source does), never use "one in 30" (that is Portage Lake), never quote
+Billmeier. Freshness re-run PASS, story_guard CLEAR. Alert none. Voice mode true (Phase 1 pick).

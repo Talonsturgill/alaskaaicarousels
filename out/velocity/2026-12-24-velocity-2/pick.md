@@ -13,3 +13,14 @@ Date ahead: 2027-01-06.
 Format: Film. The base grid as a living diagram: reactor, battery, coal plant, the synchronizing moment, the January 6th date. Interior winter setting. No alert unless the fact-checker confirms the January 6th deadline (then deadline, 2027-01-06).
 
 Checks run 2026-12-25 UTC: velocity.py check likely_repeat false; story_guard.py CLEAR on all platforms; dedupe_check.py no blocking repeat (see velocity lane HANDOFF note).
+
+## AFTER THE FACT-CHECKER (2026-12-25, velocity Phase 2b)
+
+claims_check PASS, 13 verified (C31 to C43). AI element VERIFIED: the Department of the Air Force
+solicitation AFCEC-26-R-0006 sought proposals for commercial AI data center development at JBER,
+Eielson and Clear (C39, posted April 10th, C40), about 4,700 acres, no projects awarded as of
+September 15th (C41, soft), five parcels in the Eielson area (C42, soft). January 6th deadline
+confirmed (C32), so the alert is deadline, 2027-01-06. KILLED, never in any line or caption:
+"Enhanced Use Lease", "12 parcels", the reactor powering a data center, Oklo and its 5 MW / 30 year
+PPA, "Army Corps Alaska District". The microreactor and the AI data center offer are two separate
+facts about the same base; copy places them side by side and never ties one to the other.
