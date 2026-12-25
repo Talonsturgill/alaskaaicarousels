@@ -1,0 +1,85 @@
+[
+  {
+    "slide": 9,
+    "verdict": "revise",
+    "encoding_reads": "n/a, dossier field 11a declares no wordless claim for slide 09 (the close carries the ask and no quantity).",
+    "transcription": [
+      "ALASKA.AI",
+      "09 / 09",
+      "File a scoping comment",
+      "by January 15th.",
+      "FERC's notice asks for comments on",
+      "environmental issues for the planned Cook Inlet",
+      "LNG project. Docket PF26-11-000. Due 5 p.m.",
+      "Eastern.",
+      "alaskaaihq.com"
+    ],
+    "transcription_diffs": [],
+    "frame_causes": {
+      "b": {
+        "ok": false,
+        "object": "the slate placard with its 4 px gold edge (design x 142-938, y 802-1188)",
+        "where": "x 142-938, y 802-1188",
+        "why": "The plan asks for a lit top edge, a lee underside and real slab thickness. As built the placard is a flat dark rectangle with a gold stroke and a barely visible vertical gradient. It has no thickness face, no lit #2B4256 top arris and no lee underside, and it casts no shadow onto the plinth face behind it. The easel ledge (x 181-900, y 1190-1202) is narrower than the placard, so the slab seems to hover in front of its own support. It reads as the UI card that risk flag 13 warned about. The easel-foot contact shadows did make it into the build."
+      },
+      "c": {
+        "ok": false,
+        "where": "y 1000-1190 behind the easel legs; y 160-500 full width above the model",
+        "why": "Field 4a promises the plinth cut face with resin and buried flukes visible behind the easel legs, plus a defocused table edge in the foreground. Behind the legs (y 1000-1100) the cut face is a near-black band with no fluke visible. The only fluke-like highlight is a blurred white sliver clipped at the right edge (x 1040-1080, y 960-985). There is no foreground table edge: the floor below y 1270 just fades to black. Separately, the room air and the bare slate top from y 160 to about 500 form a band of about 340 px with nothing happening in it. The dossier reserves only y 160-290 as quiet zone, so roughly 210 px of that eventless field (y 290-500) falls outside it."
+      },
+      "d": {
+        "ok": false,
+        "where": "r3c1/r3c2 and r2c1/r2c2 tiles: x 0-142 and x 938-1080, y 870-1110; r2c1 x 0-6, y 876",
+        "why": "I read all six tiles. There is no banding, moire or stair-stepping, and the type is crisp. There is a focus seam, though. The plinth's resin cut face (y 870-1000) is Gaussian-blurred along with the model, but its own lip line (y 1070) and the engraved rail (y 1104) are razor sharp. One object in one plane is drawn at two focal depths, and the 2D strokes sit pasted over a soft render. The blur is also a uniform screen-space blur, not thin-lens. The near plinth edge and the far ring rim are equally soft, so the 30 anchor legs have merged into four solid translucent wedges that read as searchlight beams. A stray sharp 1 px white tick peeks in at the left edge (x 0-6, y 876) and its twin at the right edge (x 1074-1080, y 862): the slate lip highlight escaping the blur."
+      }
+    },
+    "checklist_results": [
+      {"item": "one ask only, no source note, no second call to action", "pass": true},
+      {"item": "placard stands on an easel with contact shadows", "pass": true},
+      {"item": "model behind is 01's model, pulled back and soft", "pass": false},
+      {"item": "gold only on the placard edge and the Polaris", "pass": true},
+      {"item": "docket number and 5 p.m. Eastern both legible at 432 px", "pass": true},
+      {"item": "site fixture present", "pass": true}
+    ],
+    "issues": [
+      {
+        "severity": "major",
+        "where": "placard slab, x 142-938, y 802-1188",
+        "problem": "Cause b: the placard is a flat card with a gold outline. It has no slab thickness, no lit top edge, no lee underside and no cast shadow onto the plinth behind it. It overhangs its ledge (ledge x 181-900) on both sides, so it seems to hover.",
+        "fix": "In slide-09.html, draw the placard slab with depth. Add a 10 px top bevel face in #2B4256 graded to #1C2D3C (lit by the az-300 key, brighter at the left). Add a 12 px lee underside strip in #050B14 at 0.8 below the face, and a soft cast shadow (offset +18 px x, +10 px y, blur 24 px, #050B14 at 0.55) onto the plinth face behind it. Widen the ledge to x 150-930 so it carries the slab. Keep the gold 4 px edge drawn after the grade."
+      },
+      {
+        "severity": "major",
+        "where": "plinth cut face behind the easel legs, y 1000-1190; foreground y 1270-1350",
+        "problem": "Cause c: field 4a's buried flukes behind the easel legs and its defocused foreground table edge are both missing. The band under the rail is near-black, and below the feet the frame fades to flat black.",
+        "fix": "Lift the cut face exposure so the sediment band at y 1110-1190 shows the hatch (#3A4A52 on #1A2530) with three or four white fluke sections, lit upper edges, visible between and beside the easel legs (x 200-880). Add a defocused table edge across y 1290-1350: a #1C2D3C lip with a 1 px #D8E4EF top highlight at 0.35, blurred sigma 8 px."
+      },
+      {
+        "severity": "major",
+        "where": "room air and slate top, x 0-1080, y 290-500",
+        "problem": "Cause c: about 210 px of flat gradient with no event lies outside the declared quiet zone (y 160-290), above the model. The model starts near y 500 instead of the dossier's y 300.",
+        "fix": "Either raise the model in frame so the platform topsides and the far ring rim reach y 320 (adjust the look-at y or the post-render placement of the defocused scene up by about 120 px), or bring the back wall and the far plinth edge down into y 290-480 with the lamp pool's falloff visible on the slate, so the band carries modelled tone."
+      },
+      {
+        "severity": "major",
+        "where": "model and plinth, x 0-1080, y 500-1110 (tiles r2c1, r2c2, r3c1, r3c2)",
+        "problem": "Cause d: a uniform screen-space blur (not depth of field) leaves the resin cut face soft while its own lip line (y 1070) and rail (y 1104) are sharp, which makes a focus seam. The blur also melts the 30 anchor legs into four solid wedges that read as light beams, so 01's model is no longer recognisable as moored anchors.",
+        "fix": "Use akthree's thin-lens DOF (#99) with the focal plane at the placard depth, not a flat Gaussian, and reduce the model defocus to sigma 3-4 px design so the legs stay separate strands. Draw the plinth lip and rail through the same blur pass as the cut face (sigma 1.5 px), or keep them sharp and sharpen the cut face to match. Clip the slate lip highlight so it doesn't escape at x 0-6 and x 1074-1080, y 862-876."
+      },
+      {
+        "severity": "polish",
+        "where": "rail, y 1104",
+        "problem": "The placard hides the complete rail except the PLATFORM node (x 70-140) and the 11.4 dashed end (x 940-1000), so the 'complete, every planned part in phantom outline' state never shows.",
+        "fix": "Accept the occlusion, or lift the placard by about 40 px (y 760-1146) and drop the ledge so a sliver of rail reads under it between the easel legs."
+      }
+    ],
+    "strengths": [
+      "Copy is exact. Archivo is clean, the apostrophe in FERC's is straight, and there are no dashes or curly quotes.",
+      "Gold is disciplined: only the 4 px placard edge and the Polaris star, with the ticker correctly retired.",
+      "The easel-foot contact shadows on the lit slate pool (y 1240-1270) are convincing. Keep them.",
+      "Head, body and docket hold clear hierarchy at 432 px. Docket PF26-11-000 and 5 p.m. Eastern stay legible in the feed thumb.",
+      "Fixtures are correct: 09 / 09 right-aligned, alaskaaihq.com at the base, wordmark top-left."
+    ],
+    "score_0_10": 6.4
+  }
+]

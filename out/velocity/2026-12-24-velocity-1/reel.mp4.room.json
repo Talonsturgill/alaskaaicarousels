@@ -1,6 +1,6 @@
 {
  "stage": "cut",
- "cut_round": 1,
+ "cut_round": 2,
  "video": "out/velocity/2026-12-24-velocity-1/reel.mp4",
  "sha256": "ea0479645306ce39c5b93c4b3f1824831e64b358d133c79851aa548ea82ae547",
  "voice_only_sha256": null,
@@ -9,21 +9,91 @@
  "square": "out/velocity/2026-12-24-velocity-1/reel_square.mp4",
  "plan_sha": "2a64fe7142755745f28e0d9bc4daa630b2d4b0ddc4a4a4d0f5f744e4ca93d8ba",
  "voice_sha": "af0f64d68f1d33d72e1d72c27fa35ee954a9b122bf7d343f085e6c08932cc00b",
- "total": 0,
+ "total": 59,
  "bar": 85,
- "hard_fails": [],
+ "hard_fails": [
+  "A5",
+  "T5"
+ ],
  "transcript_match": 0.978,
  "fixes": [
   {
-   "rule": "JUDGE",
-   "problem": "the video-judge has not scored this cut",
-   "route": "rerender",
-   "fix": "have video-judge score the cut from its contact sheet, sampled frames and transcript, then run cut again"
+   "rule": "A5",
+   "problem": "judge hard fail A5: The plan's own sound lists put four sources under the voice. s5a: room-tone ambience from 24.89s plus the envelope whoosh at 26.028s while the voice says 'email', with the music. s6b: wind ambience from 33.77s plus the deadline stamp at 35.798s on 'February', with the music. The J-cut ambiences added this round are a fourth source whenever an effect fires. A5 allows voice, music and one effect",
+   "route": "remix",
+   "fix": "remix the sound (bed from frame 0, voice 18 LU over the music and at least 10 over it between the lines, -16 LUFS, real ending) and render again"
+  },
+  {
+   "rule": "T5",
+   "problem": "judge hard fail T5: LEFT OUTSIDE (planned at 19.83s, cut at 20.51s) reads dark grey on navy at about 1.5 to 1 in f0600.png, far under 4.5 to 1, for most of its 0.68s on screen. The three plain tiles carry blurred placeholder text bars (f0600.png y about 1030 to 1045) under 48 px at the same low contrast",
+   "route": "retime",
+   "fix": "re-time the named shots, captions or effects to the word times and render again"
+  },
+  {
+   "rule": "hook_test",
+   "problem": "judge: no on Passes all four hook-test questions (Frame 0 now stops a thumb (stills/f0000.png: 70 MILLION / ACRES BLM MANAGES, Alaska outline, rider riding), so Q1 and Q4 pass. Q2 still fails: the words 0.0 to 3.0s are the locked 'Alaska riders on seventy million acres of BLM land face' (f0110.png caption at 3.67s is only 'face a new proposed'). Who and how much, but no consequence for the rider, and what the rule does (counts unmanned machines) isn't said until 10.6s. The words didn't change since round 1)",
+   "route": "plan",
+   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
+  },
+  {
+   "rule": "first_change_1_5s",
+   "problem": "judge: no on First visual change by 1.5s (The planned change is the orange flood on 'seventy' at 1.314s, but stills/f0040.png at 1.333s still shows the outline all cream, unchanged from f0000.png. The flood only shows by f0075.png (2.5s) and the first cut is at 3.18s. No frame shows a change by 1.5s beyond the rider drifting right)",
+   "route": "plan",
+   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
+  },
+  {
+   "rule": "links_but_therefore",
+   "problem": "judge: no on Every link BUT or THEREFORE (b4 to b5 is labelled BUT, but at 25.13s 'Now BLM says it will email about two hundred Alaska Native Corporations' doesn't turn on b4's seven exclusions. In the words it is still 'and then'. The ring-to-seal shape carry at 25.19s is a picture link, not a story turn. b2 to b3 'That means' restates l2's 'unmanned' and doesn't follow from it)",
+   "route": "beats",
+   "fix": "rebreak the story (round 1): five to eight beats linked by BUT or THEREFORE, then re-voice and replan"
+  },
+  {
+   "rule": "adds_beyond_words",
+   "problem": "judge: no on Every shot adds something beyond its words (s5a 25.19 to 26.61s (stills/f0760.png, f0790.png): the voice says 'email' and the picture is an envelope flying off. That is say it and show it (section 9 F2), and the BLM seal repeats 'BLM' from the same line. s6b's stamp COMMENTS DUE FEB 26 (f1090.png) repeats the line word for word, and the s1a flood fills the whole state, which adds a wrong picture, not a true one)",
+   "route": "remix",
+   "fix": "remix the sound (bed from frame 0, voice 18 LU over the music and at least 10 over it between the lines, -16 LUFS, real ending) and render again"
+  },
+  {
+   "rule": "one_signal_per_word",
+   "problem": "judge: no on One signal per key word (At 11.3 to 11.9s the drone lifts, AIRCRAFT INCLUDED lands (11.41) and the ONE DEFINITION label and bracket close (11.9), all on 'motorized vehicle.' (stills/f0360.png: two labels and a bracket at once). At 19.434s on 'seven' the seven tiles drop, SEVEN lands, the tick plays, the strike-outs start and LEFT OUTSIDE follows at 19.83 (f0600.png))",
+   "route": "plan",
+   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
+  },
+  {
+   "rule": "sound_off_ease",
+   "problem": "judge: no on Sound-off test passes with ease, not barely (Muted, the opening misleads: under 70 MILLION ACRES BLM MANAGES the whole Alaska outline floods orange (stills/f0075.png 2.5s, f1050.png 35.0s), which tells a muted viewer BLM manages all of Alaska. 70 million acres is about a fifth of the state. The struck-out ambulance tile at 20.0s (f0600.png) reads 'banned', not 'not counted'. The film passes P7 on its captions, but not with ease (the true_geography tell fails here))",
+   "route": "plan",
+   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
+  },
+  {
+   "rule": "moving_holds_one_focal",
+   "problem": "judge: no on Moving holds, one focal motion at a time (s6b at 35.798s: the COMMENTS DUE FEB 26 stamp lands and the rider's arm raise peaks on the same frame (plan action peak_s and the character peak_s are both 35.798), two focal motions at once. Then at 37.1s the music credit card enters over the payoff hold and covers the rider's snowmachine (stills/f1140.png 38.0s, f1160.png 38.67s) while snow and breath move)",
+   "route": "plan",
+   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
+  },
+  {
+   "rule": "lengths_vary_payoff_hold",
+   "problem": "judge: no on Shot lengths vary, with one named payoff hold (Window 26.6 to 36.6s holds s5b 4.26s, s6a 3.20s and s6b 4.63s, so the longest is 1.45x the shortest, under R2's 2x. The named payoff hold (plan 36.3s to the end) is 2.4s and half of it is under the credit card (f1140.png, f1160.png), so it doesn't hold the payoff picture)",
+   "route": "plan",
+   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
+  },
+  {
+   "rule": "pace_pause",
+   "problem": "judge: no on Voice pace 160 to 185 wpm with a pause before the payoff (The voice reads at about 145 wpm (90 words over 37.28s of voice, locked over budget), under the 160 floor. The 0.7s pause before l6 (30.16 to 30.86s) is there, but the pace fails)",
+   "route": "voice",
+   "fix": "rewrite and re-voice the line (round 2), relock the word times, then replan its shots"
+  },
+  {
+   "rule": "length_l3",
+   "problem": "judge: no on Length within L3 (Runtime 38.7s (reel.mp4.checks.json seconds 38.72), over L3's 35s ceiling)",
+   "route": "plan",
+   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
   }
  ],
  "pass": false,
- "review_round": 3,
- "at": "2026-12-25T08:27:21Z",
+ "review_round": 4,
+ "at": "2026-12-25T08:36:10Z",
+ "released_why": "review reached ten percent of the run's spend (owner, December 10th, 2026)",
  "released_at_cap": true,
  "released": {
   "video": "out/velocity/2026-12-24-velocity-1/reel.mp4",
