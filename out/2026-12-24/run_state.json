@@ -10,12 +10,12 @@
     "research": "done: out/2026-12-24/scouts/{maritime,science,power,policy,field,community}.json, out/2026-12-24/scouts_merged.json; freshness_gate scouts PASS (1 FULL, 5 EMPTY_DECLARED, lead-eligible 4)",
     "claims": "done: out/2026-12-24/claims.json (fact_check_result.json verbatim; 60 verified, 13 killed, 15 flagged needs_softening; claims_check PASS 60/60 usable, 51 primary; 11 stories, lead-eligible 4)",
     "docket": {
-      "status": "partial",
+      "status": "done",
       "artifacts": [
         "ledger/docket.json",
         "ledger/agency_ai.json"
       ],
-      "note": "Steps 0,2,5,6 done 2026-12-25 runner: watch.json bills HB259/SB250 unchanged vs docket (closed), 0 hearings (out of session), 29 candidates the same standing session-34 BASIS bills plus 3 FR notices already dropped this morning, failed none. Staleness worklist empty (48 tracked, 31 live). agency_watch 0 candidates, 0 failed. Ask payload headroom 575 bytes. STEP 1 OWED once claims.json lands."
+      "note": "Steps 0,2,5,6 done 2026-12-25 runner: watch.json bills HB259/SB250 unchanged vs docket (closed), 0 hearings (out of session), 29 candidates the same standing session-34 BASIS bills plus 3 FR notices already dropped this morning, failed none. Staleness worklist empty (48 tracked, 31 live). agency_watch 0 candidates, 0 failed. Ask payload headroom 575 bytes. STEP 1 OWED once claims.json lands. STEP 1 done 2026-12-25: added dmv-knowledge-test-ai-monitoring (C01-C14, ITB 2027-0200-0183 Amendment One, bids due 2027-01-04); eielson-oklo-microreactor gained the Army Corps synchronization solicitation W911KB27RWP09 (C31-C35, responses due 2027-01-06). FERC Cook Inlet LNG already tracked; BLM OHV rule not an AI decision, not added. Ask payload repacked (template lines in qt), headroom 15,639 bytes. Map width pass added in docket_build for the 320 px phone. ask self-test clean, all five browser suites PASS at 2026-12-24 and mobile_docket_map PASS at 2026-07-25."
     },
     "gas_watch": {
       "status": "done",
