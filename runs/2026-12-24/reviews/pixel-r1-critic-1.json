@@ -1,0 +1,72 @@
+[
+  {
+    "slide": 1,
+    "verdict": "revise",
+    "encoding_reads": "n/a, the dossier has no field 11a. For what it's worth, the steel-versus-white split does read at 432 px without labels: a dark platform beside a white hull.",
+    "transcription": ["01 / 09", "Up to 30 anchors.", "About 250 acres.", "Not built yet.", "PLATFORM", "STUDY MODEL, TYPES SHOWN", "COMMENTS CLOSE JANUARY 15TH", "alaskaaihq.com"],
+    "transcription_diffs": [],
+    "frame_causes": {
+      "b": {"ok": true, "object": "the white FSRU hull with its accommodation block, beside the steel platform", "where": "x 355 to 805, y 580 to 680", "why": "Tiles r2c1 and r2c2 show a lit top face and a darker side face on the hull, three incised plating grooves, four tank-dome rings, and a cast shadow on the slate that matches the platform's shadow direction (light from the upper left). It is the best-modelled thing on the frame. It is low-poly and boxy, but it delivers the plan's lit face, lee face, material and cast shadow. The platform has rust at the foot of its legs, which is visible."},
+      "c": {"ok": false, "where": "fluke band x 0 to 1080, y 1005 to 1070; below the rail x 0 to 1080, y 1150 to 1350", "why": "Field 4a promises six white flukes buried in hatched sediment and a blurred table edge in the foreground. Tile r3c1 shows ONE white wedge at about x 120 to 180, y 1010 to 1035. It sits ON the hatch, like a small boat, and is not buried flush. The other five flukes are missing. There is no table edge: below the rail, y 1150 to 1350 is a flat near-black band about 200 px tall that holds only the furniture text (tiles r3c1 and r3c2, where the right half is empty). The resin and its silt do render."},
+      "d": {"ok": true, "where": "all six tiles", "why": "I read all six tiles at 2x. The anchor legs are antialiased with no stair-stepping. The sediment hatch keeps one even pitch with no seam (r3c1, r3c2). There is no banding in the room gradient, and the grain is present and subtle. The soft value edge behind line 3 at y about 325 (r1c1, r1c2) is the slate's back edge under depth of field, not a fill seam."}
+    },
+    "checklist_results": [
+      {"item": "exactly 30 anchor legs and tokens, countable at full size", "pass": true},
+      {"item": "the platform reads as steel and the ship as white at 432 px, two values", "pass": true},
+      {"item": "display clear of the crane boom by 32 px or more", "pass": true},
+      {"item": "six buried flukes visible in the cut face, flush, not floating", "pass": false},
+      {"item": "the ring leaves the right edge", "pass": true},
+      {"item": "gold only on the ticker", "pass": true},
+      {"item": "lower third holds resin, sediment and rail, no empty band", "pass": false}
+    ],
+    "issues": [
+      {"severity": "major", "where": "cut face sediment band, x 0 to 1080, y 1000 to 1070 (tile r3c1)", "problem": "Only one fluke renders, and it sits on top of the hatched sediment like a small boat hull, with a dark shank line trailing left. Checklist item 'six buried flukes visible in the cut face, flush' fails, and field 4a's lit flukes in section do not survive the build.", "fix": "In the slide-01 cut-face pass, instance six fluke sections at x about 140, 300, 470, 640, 810 and 960, all at the same depth. Put each fluke's top edge 4 to 6 px BELOW the resin/sediment boundary (y about 1012) so the hatch continues above and around it. Draw a 1 px #D8E4EF lit upper edge on each and no hull-shaped wedge. Assert a count of 6 in __akAssert."},
+      {"severity": "major", "where": "below the rail, x 0 to 1080, y 1150 to 1350", "problem": "A flat near-black band about 200 px tall holds only the tag, the ticker and the site fixture. The 'blurred table edge in the foreground' from field 4a never renders, so the lowest sixth has no event in it (cause c).", "fix": "Render the plinth fascia down to y 1350 as part of the model. Give the rail groove a lit lower lip (1 px #D8E4EF at 0.35) and the fascia a vertical falloff from #101E2B to #050B14. Add a defocused table edge near y 1215 to 1235 that carries a soft reflection of the lamp pool (an ellipse in #2B4256 at 0.25, blurred 18 px) centred near x 700, so the area to the right of the ticker reads as a surface and not void. Keep luminance under the tag and ticker text within 5 L* of #050B14."},
+      {"severity": "polish", "where": "platform topsides, x 355 to 470, y 590 to 720", "problem": "The steel renders very dark, close to #2B3A48 on its lit face, and nowhere near #8C969E. It reads as dark painted metal, not weathered steel. That gap will hurt slide 03, where the legend says THERE NOW against white.", "fix": "Raise the platform's MeshStandardMaterial roughness from 0.55 to 0.7, or add an env map with intensity 0.6, so the lit top reads near L* 55 to 60 after the grade."},
+      {"severity": "polish", "where": "line 3 'Not built yet.' at y 320 to 400", "problem": "The outline line straddles the slate's back-edge value step, so its top half sits on #050B14 and its bottom half on a lighter slate.", "fix": "Lower the camera look-at y by about 0.01, or set the back-wall falloff so that the edge lands at y 410 or lower, below the display block."}
+    ],
+    "strengths": [
+      "Display hierarchy: two solid lines over one hollow outline line 'Not built yet.' reads at 432 px and carries the thesis",
+      "30 instanced legs and tokens in clusters of 8, 7, 7 and 8, countable, with clean antialiasing",
+      "One coherent key light: hull and platform shadows fall the same way on the lit slate pool",
+      "The resin slab with its suspended silt and the phantom platform legs on the cut face",
+      "Gold appears only on the ticker; the ring leaves the right edge as the tease to slide 03"
+    ],
+    "score_0_10": 7.0
+  },
+  {
+    "slide": 2,
+    "verdict": "revise",
+    "encoding_reads": "n/a, the dossier has no field 11a. At 432 px a stranger sees a white boundary line in the water off a cape, but only learns that it means 2 miles from the label.",
+    "transcription": ["02 / 09", "FERC, NOTICE DATED DECEMBER 16TH", "An import terminal that floats,", "about 2 miles off West Foreland.", "FERC opened scoping on Cook Inlet LNG's plan. A floating storage and regasification unit would moor at the Osprey Platform, which the company would convert.", "WEST FORELAND", "EAST FORELAND", "NIKISKI", "KENAI", "ABOUT 2 MI", "FIRST, WHAT ALREADY STANDS.", "PLATFORM", "COMMENTS CLOSE JANUARY 15TH", "alaskaaihq.com"],
+    "transcription_diffs": [],
+    "frame_causes": {
+      "b": {"ok": false, "object": "the inlet water field, a smooth teal lamp-pool gradient, with the West Foreland and East Foreland landforms as near-flat dark slate", "where": "x 0 to 1080, y 480 to 1070", "why": "The CRAFT PLAN calls for each 20 m layer to be an extruded slab lit on its key face with a cast lee shadow. At 2x (tiles r2c1, r2c2) the land layers share almost one fill value. The lee shadows are a hairline dark offset and the lit edges are 1 px at very low contrast. At normal view the forelands read as flat dark shapes with thin contour lines, not stacked board. The water has no stepped layers at all, only a smooth radial gradient, so the largest area of the frame is a gradient blob."},
+      "c": {"ok": false, "where": "4a band x 0 to 1080, y 900 to 1070; below the rail y 1150 to 1350", "why": "Field 4a promises the frame's densest modelled relief: the Kenai coast as lit slabs, and the water stepping down in resin teal. Tile r3c2 shows dim land with faint contour lines, and tile r3c1 shows a smooth teal gradient with no steps, so this band is sparser than the middle of the frame. Below the rail, y 1150 to 1350 is a flat dark band of about 200 px with only the ticker and the fixture."},
+      "d": {"ok": false, "where": "the 2-mile line, x 175 to 440, y 480 to 780 (tile r2c1)", "why": "The single 2-mile iso-line changes stroke style three times. It runs as a fine short dash from x 175 to 258, then as a SOLID line from x 258 to 368 (y 640 to 800 in tile pixels), then as the spec's long dash. There is also an orphan dash fragment at about (385, 522). These are seams where dash pitches meet on one path."}
+    },
+    "checklist_results": [
+      {"item": "every label matches the gazetteer and geo_check passes", "pass": true},
+      {"item": "the white arc sits only on water, centred on West Foreland's point", "pass": true},
+      {"item": "layers read as stacked slabs with cast lee shadows at full size", "pass": false},
+      {"item": "no label or layer edge within 24 px of a headline glyph", "pass": true},
+      {"item": "no platform dot or platform label anywhere on the map", "pass": true},
+      {"item": "gold only on the ticker", "pass": true}
+    ],
+    "issues": [
+      {"severity": "major", "where": "land layers on both forelands, x 0 to 1080, y 480 to 1070", "problem": "The slabs do not read as stacked board. Land fill values barely step with height, the cast lee shadow is a hairline, and the lit edges are about 1 px at low alpha. The result reads as a flat dark map with contour lines (cause b, and checklist item 3).", "fix": "Step the land fill by height from #1C2D3C to #2B4256, one step per 20 m band. Raise the lee shadow offset from 3 px to 6 px per layer toward az 120, in #050B14 at 0.7 and blurred 2 px. Raise the key-edge stroke to 1.5 px #D8E4EF at 0.75 on key-facing segments only."},
+      {"severity": "major", "where": "water, x 0 to 1000, y 500 to 1070", "problem": "The water renders as one smooth radial teal gradient. The planned -20 m to -120 m resin layers that step down in value never appear, so the inlet has no bathymetry and the bottom band is empty of relief (causes b and c).", "fix": "Fill each d3.contours band at -20 m steps in water with #54706F, darkening 9 percent per step. Give each step the same lee shadow treatment as land at half strength (3 px, 0.4 alpha). Keep the lamp pool m(r) as a multiplier on top, not as a replacement."},
+      {"severity": "major", "where": "below the rail, x 0 to 1080, y 1150 to 1350", "problem": "A flat dark band of about 200 px holds only the ticker and the fixture, with no event in it (cause c). Slide 01 shares this.", "fix": "Carry the plinth fascia treatment down to y 1350 using the shared akstudy.js fascia: a lit lip on the rail groove, a vertical falloff, and a defocused table edge with a lamp reflection near x 700, y 1220. Keep it dark under the ticker text."},
+      {"severity": "major", "where": "2-mile line, x 175 to 440, y 480 to 780", "problem": "One path is drawn as fine dash, then solid, then long dash, with an orphan dash fragment at (385, 522) (cause d). The spec is one stroke: 3 px #E3E8EB, dash 14 on 8.", "fix": "Stroke the whole iso-line as one path element with stroke-dasharray '14 8' and stroke-width 3. Drop sub-paths shorter than 30 px before drawing, which removes the orphan at (385, 522). Merge the clipped segments into one d attribute so the dash phase runs continuously."},
+      {"severity": "major", "where": "map label plates for WEST FORELAND, EAST FORELAND, NIKISKI, KENAI and ABOUT 2 MI", "problem": "The labels sit on hard-edged solid dark rectangles, which read as default UI boxes on a hand-built model. The spec called for a 4 px knockout feather.", "fix": "Replace the rect plates with a text halo: paint-order stroke, stroke #050B14 at 0.85, stroke-width 8 px, stroke-linejoin round, or an equivalent 4 px feathered knockout. Remove the background rects."},
+      {"severity": "polish", "where": "rail glyph at x 105 to 120, y 1083 to 1090", "problem": "The 2-mile arc glyph beside the PLATFORM node is a tiny dotted half-ring that touches the plinth edge line, and it reads as debris.", "fix": "Move it to sit on the rail at x 150 and y 1096, and draw it at 1.5 px #E3E8EB with a radius of 10 px."}
+    ],
+    "strengths": [
+      "The type block (kicker, headline, body) is clean, legible at 432 px, and sits over properly darkened water",
+      "Labels match the gazetteer, there is no platform dot, and Tyonek is dropped as reconciled",
+      "The leader from ABOUT 2 MI elbows cleanly onto the line",
+      "Gold appears only on the ticker; the rail and fixtures are consistent with 01"
+    ],
+    "score_0_10": 6.0
+  }
+]

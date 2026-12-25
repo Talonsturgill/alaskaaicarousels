@@ -1,0 +1,104 @@
+[
+  {
+    "slide": 7,
+    "verdict": "revise",
+    "encoding_reads": "yes: at the 432 px thumb one short run of three grey lines meets one long bright white bar at x 379. The roughly 1 to 2 ratio reads as value plus length before any label is read.",
+    "transcription": [
+      "07 / 09",
+      "The steel is short.",
+      "The paper is long.",
+      "About 3.7 miles of the route is pipe already in the water or the ground. The 7.7 miles past milepost 3.7 would be new, and so would the ship and every anchor.",
+      "EXISTING, ABOUT 3.7 MI",
+      "NEW, 7.7 MI",
+      "PLATFORM",
+      "SHORE",
+      "3.7",
+      "11.4",
+      "ROUTE STRAIGHTENED, LENGTHS TO SCALE",
+      "COMMENTS CLOSE JANUARY 15TH",
+      "alaskaaihq.com"
+    ],
+    "transcription_diffs": [],
+    "frame_causes": {
+      "b": {"ok": false, "object": "the route long section (water column, soil block, hatched sediment and strata, steel tubes and white pipe)", "where": "x 0-1080, y 675-1070", "why": "The section is a flat diagram. Two items in the CRAFT PLAN row did not survive the build. No trench is drawn: there are no trench walls lit #2B4256 on the key face. The pipe sits in a near-black slot about 12 px tall (y 800-812) where the plan named a lee underside of #A9B6C2. The soil block is one flat brown fill from the surface down to the pipe (y 680-770). It has no value grading and no left-to-right lamp-pool falloff."},
+      "c": {"ok": false, "where": "y 812-1070, x 0-1080 (r2c1, r2c2, r3c1, r3c2)", "why": "The lower band is about 260 px of near-uniform crosshatch: blue on the left, brown on the right, with faint horizontal strata seams. Nothing happens in it. The pipe's lit top edge and the steel tubes, which 4a placed in this band, render above it at y 765-800. The band is dense, but it is uniform texture with no event."},
+      "d": {"ok": false, "where": "x 160-320, y 860-1010 (r3c1 top; also r2c2 bottom-left), and x 240-335, y 690-770 (r2c1)", "why": "Sawtooth triangular wedges of the brown soil fill cut into the blue sediment hatch near x 180-300, stacked in three tiers at the strata boundaries. Polygon clipping misfired and left a visible seam. In r2c1 a blue 45-degree hatch rectangle also lies over the brown soil at x 240-335 above the pipe: the sediment hatch was not clipped at SHORE x 241."}
+    },
+    "checklist_results": [
+      {"item": "steel run 299 px and white run 621 px, joint at x 379 (reconciled: steel x 92-379)", "pass": true},
+      {"item": "hatch density visibly rises with depth", "pass": true},
+      {"item": "SHORE tick sits at the end of the water column", "pass": true},
+      {"item": "no moire at 432 px", "pass": true},
+      {"item": "lower third is the densest tone on the frame", "pass": true},
+      {"item": "gold only on the ticker", "pass": true}
+    ],
+    "issues": [
+      {"severity": "major", "where": "sediment/soil boundary, x 160-335, y 690-1010", "problem": "Sawtooth soil wedges intrude into the blue sediment hatch, and a blue hatch block sits on the brown soil above the pipe (cause d).", "fix": "Clip each strata polygon and each hatch layer with ctx.clip() to its own region: water/sediment for x < 241.4 (SHORE) and soil for x >= 241.4, with a single shared vertical boundary path. Draw the soil fbm strata as closed polygons that never extend left of the bank toe."},
+      {"severity": "major", "where": "pipe and trench, x 379-1000, y 760-815", "problem": "No trench walls are drawn. The pipe's underside is a near-black band about 12 px tall instead of a lee of #A9B6C2, so the pipe reads as a white bar in a black slot (cause b).", "fix": "Cut the trench 1.6x the pipe diameter (35 px) wide into the strata polygon. Fill its walls #2B4256 on the key (left/upper) face and a darker lee on the far face. Paint the pipe underside as a 5 px band of #A9B6C2 and drop the black slot fill. Add a 1 px #F4F8FF lit top edge to both trench lips."},
+      {"severity": "major", "where": "lower band y 812-1070", "problem": "The lowest 260 px of the section is uniform crosshatch with no event (cause c).", "fix": "Move the pipe and tubes down to sit about y 880-900 (pipe depth below grade is schematic), so the trench, the pipe's lit top edge and the steel tubes live in the lower third as 4a promised. Alternatively, add a modelled event at y 900-1050: strata boundary lines lit along their key edge, or the platform's phantom legs continuing to footings in the sediment. Grade the soil value from #3B342B to #2A2722 by depth rather than leaving stepped flat bands."},
+      {"severity": "major", "where": "rail labels, x 88-340, y 1125-1150", "problem": "`PLATFORM` and `SHORE` sit about 10 px apart and read as one word `PLATFORMSHORE` at the 432 px thumb.", "fix": "Centre each rail label on its tick and set `SHORE` above the rail (as slide 08 does), or right-align `PLATFORM` to end 16 px before the SHORE tick at x 241. Keep at least 24 px between labels."},
+      {"severity": "polish", "where": "soil block, x 240-1080, y 680-770", "problem": "The soil above the pipe is one flat brown with uniform 45-degree hatch and no lamp falloff, while the dossier asks for falloff from left to right.", "fix": "Multiply the soil fill by the m(r) lamp pool centred near (379, 780) so the far right darkens about 25 percent."}
+    ],
+    "strengths": [
+      "The wordless claim reads instantly: three grey steel lines short against one long bright white pipe, joint at x 379.",
+      "Copy is exact and the headline and body set well in the quiet zone.",
+      "Bracket labels and the dotted drop lines to the rail at 3.7 and 11.4 tie the section to the rail cleanly.",
+      "The resin water column with silt particles and the platform topsides read well."
+    ],
+    "score_0_10": 6.0
+  },
+  {
+    "slide": 8,
+    "verdict": "revise",
+    "encoding_reads": "n/a: no field 11a declared. The two tiles read as two near-equal squares, honest to the 1.126 ratio.",
+    "transcription": [
+      "08 / 09",
+      "FERC DOCKET PF26-11-000,",
+      "NOTICE DATED DECEMBER 16TH",
+      "The plan, piece by piece",
+      "PART", "FIGURE", "STATUS",
+      "Osprey Platform", "about 2 mi off West Foreland", "EXISTING, CONVERTED",
+      "Floating unit and anchors", "up to 30 anchors, about 250 acres", "NEW",
+      "Subsea lines", "3, about 2 mi", "REUSED",
+      "Onshore lines", "3, about 1.7 mi", "REUSED",
+      "New pipeline", "12-inch, 7.7 mi, milepost 3.7 to 11.4", "NEW",
+      "SHORE", "PLATFORM", "3.7", "11.4",
+      "About 421 acres of land and seabed used in construction",
+      "About 534 acres kept for operation",
+      "TWO FIGURES AS FERC GIVES THEM",
+      "COMMENTS CLOSE JANUARY 15TH",
+      "alaskaaihq.com"
+    ],
+    "transcription_diffs": [
+      {"expected": "PLATFORM / 3.7 / 11.4 (rail labels, fully drawn)", "rendered": "PLATFORM, 3.7 and 11.4 with their glyph bottoms struck through or cut by the sheet's inner border line at y ~832, and a stray line tail runs past `11.4` to x ~865", "severity": "hard-fail"}
+    ],
+    "frame_causes": {
+      "b": {"ok": false, "object": "the parts sheet", "where": "x 80-1000, y 116-850", "why": "The corner lift is built from axis-aligned shaded rectangles. Visible tone steps sit at y ~738 across the full sheet width (row 5 band) and at x ~844 / y ~694 and x ~980 (r2c1, r2c2), so the lift reads as patches, not a curved ramp. The inner border breaks off at y ~715 on the right. The cast shadow under the corner is a single soft blur, not the planned two-part umbra and penumbra."},
+      "c": {"ok": true, "where": "y 900-1260", "why": "The two extruded tiles stand on the lit slate with top, side and bottom bevel faces and cast shadows, followed by their labels. The band has objects in it. The tiles are minimal, though; see polish."},
+      "d": {"ok": false, "where": "x 100-1000, y 694-740 (r2c1, r2c2)", "why": "Rectangular reserve edges where the corner-lift shading layers meet the flat sheet: a hard horizontal tone seam at y ~738 under row 5 and a vertical seam at x ~844, both visible at 100 percent."}
+    },
+    "checklist_results": [
+      {"item": "five rows, every figure matches its claim, no metering station row", "pass": true},
+      {"item": "tiles in ratio 1.126, labelled exactly as FERC states them, no sum", "pass": true},
+      {"item": "the lifted corner casts a two-part shadow onto the slate", "pass": false},
+      {"item": "every string 28 px or larger except the fixture", "pass": true},
+      {"item": "tile labels clear of the ticker", "pass": true},
+      {"item": "gold only on the ticker", "pass": true}
+    ],
+    "issues": [
+      {"severity": "hard-fail", "where": "sheet rail labels, x 150-870, y 805-840", "problem": "`PLATFORM`, `3.7` and `11.4` are clipped by the sheet's inner border line at y ~832, and a border tail extends under `11.4` to x ~865. Visible at the thumb as underlined, cut glyphs.", "fix": "Move the sheet rail up 40 px (rail baseline ~770, labels baseline ~810), or move the inner border's bottom edge down to y >= 846 inside a taller sheet. Stop the bottom border where the corner curl begins (x ~840) so no tail runs past it."},
+      {"severity": "major", "where": "corner-lift shading, x 100-1000, y 694-740 and x 844-1000", "problem": "The lift shading is drawn as axis-aligned rectangles and leaves hard tone seams across row 5 (causes b and d).", "fix": "Replace the rectangle fills with one radial or quadratic gradient anchored at the lifted corner (about 1000, 850), radius 120-160 px, applied through a clip to the sheet outline, or as a canvas ramp with smoothstep falloff. No fill should end on a straight edge inside the sheet."},
+      {"severity": "major", "where": "shadow under the lifted corner, x 850-1040, y 780-880", "problem": "Only one soft blur is cast. The planned two-part shadow (umbra 6 px, penumbra 22 px) is missing, and it is a checklist fail.", "fix": "Draw two shadow passes from the curl outline: a tight umbra of #050B14 at 0.6 offset 4 px with 6 px blur, and a penumbra at 0.3 offset 14 px with 22 px blur, both toward az 120."},
+      {"severity": "major", "where": "inner border, right edge x ~985, y 130-715", "problem": "The border's right side stops at y ~715, short of the curl. The frame looks broken, not folded.", "fix": "Carry the right border down to where the curl begins, and draw the border segment on the curl face with the lift transform so it bends with the paper."},
+      {"severity": "polish", "where": "tiles, x 230-400 and x 675-855, y 895-1075", "problem": "The tiles read as flat white squares with a thin bevel and a box-shadow, close to UI chips. The top face carries no lit gradient and no paper or plaster tooth.", "fix": "Give each top face a 6 to 8 percent gradient lit from upper left (az 300), add the sheet's paper-tooth noise at 0.04, and add a tight contact seam (2 px #050B14 at 0.7) along the bottom and right base edges beneath the soft cast."},
+      {"severity": "polish", "where": "sheet header, y 145-205", "problem": "The header wraps to two lines (`FERC DOCKET PF26-11-000,` / `NOTICE DATED DECEMBER 16TH`). The dossier planned one line, and the trailing comma line break reads clumsily.", "fix": "Either set it at 26-28 px with tracking +4% to fit one line in 840 px, or break without the comma's emphasis by placing `NOTICE DATED DECEMBER 16TH` right-aligned on the same baseline."}
+    ],
+    "strengths": [
+      "Every table figure matches its claim exactly. The table is fully legible at the 432 px thumb and delivers the keepable takeaway.",
+      "The ink on cool paper contrast is excellent, and the mono status column is clean.",
+      "The lit slate pool behind the tiles gives the lower third real light.",
+      "Tile ratio and labels are honest, with no sum, and the guard line sits well."
+    ],
+    "score_0_10": 5.5
+  }
+]

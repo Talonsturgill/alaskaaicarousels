@@ -5327,6 +5327,47 @@
         "weighted_total": 8.01,
         "artwork": 6
       }
+    },
+    {
+      "run_date": "2026-12-24",
+      "carousel_no": 143,
+      "slide_count": 9,
+      "hero_structure": "NEW: THE STUDY MODEL ON A SECTION PLINTH, an architect's white study model of the plan set beside the real steel of the Osprey Platform, on a slate plinth cut open to show the inlet in section",
+      "atmosphere": "NEW: THE MODEL ROOM, ONE RAKING NORTH LAMP (interior night, one cool key az 300 el 28, #D8E4EF, key to fill about 5 to 1, no sky and no sun)",
+      "depth_technique": "three.js PBR study model scenes via assets/js/akstudy.js on 01, 03, 04, 05, 06 and 09 (resin transmission slab, thin-lens DOF, shadow catcher); DEM map with conic equal area projection on 02; cross-hatched long section with hatch density by depth on 07; paper sheet with cabinet-extruded acreage tiles on 08",
+      "line_voice": "drafting (engraved route rail on the plinth edge, steel strokes existing, white strokes planned, phantom dash drawn and not built)",
+      "continuity_device": "motif:the route rail engraved on the plinth edge, plus the steel to white material arc and the 01 to 09 camera bookend",
+      "continuity_devices": [
+        "route rail on the plinth edge",
+        "steel to white material arc",
+        "ring and pipe edge teases",
+        "01 to 09 camera bookend"
+      ],
+      "hook_archetype": "NEW: THE COUNT OF A THING NOT BUILT (up to 30 anchors, about 250 acres, not built yet)",
+      "palette_family": "NEW: STUDY WHITE ON INLET SLATE (room #050B14, slate #1C2D3C, resin #54706F, model white #E3E8EB, steel #8C969E, gold #FFC72C only for the open comment window)",
+      "type_pairing": "Archivo variable display at wdth 112 + JetBrains Mono 500, no serif",
+      "narrative_structure": "count of a thing not built, where it floats, the platform is there and the ship is not, the anchor breather, six old pipelines reused, 7.7 miles of new pipe, the long section, the keepable plan sheet, file a scoping comment by January 15th",
+      "variance_dials": {
+        "design_variance": 2,
+        "visual_density": 4,
+        "type_temperature": 2
+      },
+      "techniques": [
+        "akstudy study model room",
+        "resin transmission slab with suspended silt",
+        "drag-embedment anchor in a cut sediment section",
+        "akgeo over a DEM with conic equal area projection",
+        "cross-hatched long section with hatch density by depth",
+        "paper sheet with corner lift and cabinet-extruded tiles",
+        "thin-lens DOF"
+      ],
+      "new_techniques_logged": [
+        "study model room chassis (TECHNIQUE_LIBRARY, NEW 2026-12-24)"
+      ],
+      "scores": {
+        "weighted_total": 8.08,
+        "artwork": 7
+      }
     }
   ]
 }

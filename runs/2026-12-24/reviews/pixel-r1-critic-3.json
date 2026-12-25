@@ -1,0 +1,177 @@
+[
+  {
+    "slide": 5,
+    "verdict": "revise",
+    "encoding_reads": "n/a, the dossier states no field 11a wordless claim for slide 05",
+    "transcription": [
+      "05 / 09",
+      "Six old pipelines, reused.",
+      "Three existing subsea lines run about 2 miles to shore. Three existing onshore lines carry on for about 1.7 miles more. All six are already in the water or the ground.",
+      "3 SUBSEA, ABOUT 2 MI",
+      "3 ONSHORE, ABOUT 1.7 MI",
+      "PLATFORM",
+      "SHORE",
+      "3.7",
+      "STUDY MODEL, LINE SIZES NOT SHOWN",
+      "COMMENTS CLOSE JANUARY 15TH",
+      "alaskaaihq.com"
+    ],
+    "transcription_diffs": [],
+    "frame_causes": {
+      "b": {
+        "ok": false,
+        "object": "the three steel tubes crossing the resin sea, the shingle berm and the tundra",
+        "where": "x 0-972, y 700-830",
+        "why": "The onshore run is well modelled, with a specular streak along the top and a dark lee underside (tile r2c2). The plan's third item, sleeper contact shadows, didn't survive the build: slide-05.html never calls AKT.contactAO for the sleepers, the stub skid or the offcuts. The sleepers at x 630-940, y 800-850 sit on the tundra with no shadow under them, and the tubes cast nothing onto the ground. The subsea run under the resin (tile r2c1, x 0-540, y 700-800) is a pale low-contrast grey with almost no lee, so half of the largest object reads flat."
+      },
+      "c": {
+        "ok": false,
+        "where": "x 0-533, y 865-1070",
+        "why": "Field 4a promised resin and sediment on the left becoming soil strata under the berm. The left half of the band is one uniform hatched dark slab (x 0-533, y 865-995), with a flat near-black wedge under it (y 995-1070, tile r3c1). That is a region of about 533 by 200 px with nothing happening in it. The resin slab shows no cut face of its own. The offcuts sit at y 830-900, above the band. Only the right half (x 533-1080, y 905-1040, tile r3c2) carries modelled tone, the strata bands with speckle."
+      },
+      "d": {
+        "ok": false,
+        "where": "tile r3c1, x 0-533, y 900-1000",
+        "why": "paintFace draws the sediment hatch in three bands with pitches 30, 23 and 16 at straight thirds of the face. At 100 percent the meeting lines show as two horizontal seams across the hatch, at about y 952 and y 985. Those are exactly the seams where hatch pitches meet, and they run straight across a face that is meant to be continuous sediment. Tiles r1c1, r1c2, r2c1 and r2c2 are clean: no banding in the water gradient, and the pebbles and tubes are crisp."
+      }
+    },
+    "checklist_results": [
+      {"item": "three tubes, equal, crossing water, berm and land", "pass": true},
+      {"item": "the white stub is cut by the right edge", "pass": true},
+      {"item": "subsea and onshore runs in the 2 to 1.7 ratio", "pass": false},
+      {"item": "sleepers cast contact shadows", "pass": false},
+      {"item": "foreground offcuts overlap and are defocused", "pass": true},
+      {"item": "gold only on the ticker", "pass": true}
+    ],
+    "issues": [
+      {
+        "severity": "major",
+        "where": "rail labels, x 88-330, y 1124-1152",
+        "problem": "'PLATFORM' ends at about x 240 and 'SHORE' starts at x 249, a gap of about 9 px, so the rail reads 'PLATFORMSHORE' at full size and in the 432 px thumb.",
+        "fix": "In .rl set letter-spacing:0.02em, which overrides the .mon 0.08em for the rail only. Keep PLATFORM at left:80px and SHORE at left:249px. That opens a gap of about 30 px, and 3.7 stays at left:387px."
+      },
+      {
+        "severity": "major",
+        "where": "sleepers and offcuts, x 630-1080, y 800-900",
+        "problem": "No contact shadows under the sleepers, the stub skid or the offcuts. The sleepers float as brown chips under the tubes, and checklist item 4 fails.",
+        "fix": "After each sleeper's AKT.add(R, sl) in the sleeper loop, add sl.updateMatrixWorld(true); AKT.contactAO(R, sl, { opacity: 0.6, spread: 1.25 }), the same call slide-06 uses. Do the same for sk and for each offcut mesh inside offs. Pass { cast: true, receive: true } on the tube AKT.add so the tubes throw a cast onto the tundra."
+      },
+      {
+        "severity": "major",
+        "where": "plinth cut face left half, x 0-533, y 865-1070",
+        "problem": "Uniform hatch with two pitch seams and a flat black wedge below. There is no resin section and no event, so the lower third is half empty.",
+        "fix": "In paintFace, fill the top 22 percent of the left face with resin #54706F at 0.7 alpha, carrying a 300-particle silt stipple. Draw the sediment hatch as ONE pass whose pitch varies continuously with y (pitch = 30 - 14 * y / Hf, stepped per stroke, not per band), so no seam can form. Add 2 or 3 fbm-wavy sediment band lines in #3A4A52. Lower the plinth h (H 0.12 to 0.10) or raise the camera look-at so the black wedge under the face leaves the frame above the fascia."
+      },
+      {
+        "severity": "polish",
+        "where": "subsea run under the resin, x 0-540, y 700-800",
+        "problem": "Seen through the resin, the subsea tubes are low-contrast pale grey with almost no lee, so they look weaker than the onshore run.",
+        "fix": "Raise the resin opacity to 0.5 with color #2A4A48 and give the tubes a darker lee by lowering B.lamp fill from 0.5 to 0.35. Or, simplest, set the resin renderOrder so the tubes are drawn after it, with a slight tint."
+      },
+      {
+        "severity": "polish",
+        "where": "subsea run, left edge x 0",
+        "problem": "The subsea run bleeds the left edge, so the 2 to 1.7 ratio (C29 data-in-art) can't be seen on the frame. Only the model space is exact.",
+        "fix": "Start the tube points at x = -SUB (drop the extra -0.25). Add a phantom or steel end-cap marker at -SUB so both runs are visible end to end, or pull the camera back about 8 percent (fov 22 to 24)."
+      }
+    ],
+    "strengths": [
+      "The shingle berm of 1,400 instanced pebbles is genuinely tactile at 100 percent (tile r2c2)",
+      "The onshore tubes carry a real specular streak and lee, and the tube bump over the berm is convincing",
+      "The rail's tick positions are exact: 80, 241 and 379 design px",
+      "The defocused overlapping offcuts, the white stub cut by the right edge and the copy all match the dossier exactly",
+      "Gold appears only on the ticker"
+    ],
+    "score_0_10": 5.8
+  },
+  {
+    "slide": 6,
+    "verdict": "revise",
+    "encoding_reads": "n/a, the dossier states no field 11a wordless claim for slide 06",
+    "transcription": [
+      "06 / 09",
+      "Then 7.7 miles",
+      "of new 12-inch pipe.",
+      "From milepost 3.7 to milepost 11.4, the onshore natural gas line would be built new. Every mile of it is still on paper.",
+      "12-INCH",
+      "3.7",
+      "11.4",
+      "STUDY MODEL, TYPES SHOWN",
+      "COMMENTS CLOSE JANUARY 15TH",
+      "alaskaaihq.com"
+    ],
+    "transcription_diffs": [],
+    "frame_causes": {
+      "b": {
+        "ok": false,
+        "object": "the white 12-inch pipe joint",
+        "where": "x 0-855, y 550-945",
+        "why": "The bevel, land and bore survived and read well (tile r2c2). The body is the problem: the lit top runs through a long vertical ramp into a saturated navy lee (about #0B1A3C, L* around 12) in tile r2c1, y 700-900. The dossier asks for matte white with a lee at L* 62. The result reads as a white-to-blue gradient fill, a 'cylinder icon', rather than a white material in shade. There is no reflected light from the strip and no cast shadow of the pipe on the strip anywhere in the frame."
+      },
+      "c": {
+        "ok": false,
+        "where": "x 0-1080, y 830-1070",
+        "why": "Field 4a promised the pipe's own cast shadow falling across the strip and a cut face showing soil strata. Neither rendered. The strip under and right of the pipe (y 830-1000) is flat slate with polka-dot stipple and no cast shadow. The cut face (y 960-1070, tiles r3c1 and r3c2) reads as one brown band; the four strata values are too close to separate. The skid is the only event in the band."
+      },
+      "d": {
+        "ok": false,
+        "where": "tiles r3c1 and r3c2, x 0-1080, y 950-1070; tile r2c2, x 765-1080, y 760-900",
+        "why": "Three faults. (1) The cut-face hatch is clipped to straight rectangles at H*i/4 while the strata are fbm-wavy, so the hatch-pitch seams run straight across the strata bands: marks across the form, not with it. (2) The strip's snow stipple is magnified from the texture into hard, flat, evenly sized discs about 4-8 px across (tile r2c2 bottom), which reads as sprinkles, not snow. (3) A lighter plane with a straight edge, the strip's far section, cuts in at about y 1000 on the right, with a hard boundary (tile r2c2, x 765-1080, y 760-900)."
+      }
+    },
+    "checklist_results": [
+      {"item": "the pipe enters from the left edge at 05's exit height", "pass": false},
+      {"item": "bevel, bore and skids read at full size", "pass": true},
+      {"item": "the pipe casts onto the strip and the skids carry contact shadows", "pass": false},
+      {"item": "rail white segment runs from 3.7 to 11.4", "pass": true},
+      {"item": "no metering station anywhere", "pass": true},
+      {"item": "gold only on the ticker", "pass": true}
+    ],
+    "issues": [
+      {
+        "severity": "major",
+        "where": "pipe body lee, x 0-850, y 750-945",
+        "problem": "The white pipe's lee goes saturated navy at L* around 12 against a dossier target of L* 62. The material reads as a blue gradient, not matte white in shade.",
+        "fix": "After B.lamp(...), add a ground bounce: R.scene.add(new THREE.HemisphereLight('#D8E4EF', '#4A5862', 0.55)). Or add a DirectionalLight('#9AA8B2', 0.5) from below-front at (0.2, -0.3, 1). Lower FogExp2 density from 0.32 to 0.18 so the lee isn't fogged toward room navy. Then check that the lee samples land at L* 55 to 65."
+      },
+      {
+        "severity": "major",
+        "where": "strip right of and under the pipe, x 0-1080, y 830-1000",
+        "problem": "The pipe casts no shadow onto the strip and the skid has no visible contact shadow. The 4a promise and checklist item 3 both fail.",
+        "fix": "Pass { cast: true, receive: true } on AKT.add(R, body) and on the plinth top. Move the lamp target to [-0.4, 0, 0.1] so the key at az 300 throws the pipe's shadow forward onto the visible strip. Raise contactAO opacity on the skids from 0.6 to 0.85."
+      },
+      {
+        "severity": "major",
+        "where": "background strip, x 600-1080, y 440-880",
+        "problem": "The right-of-way path curls back on itself, so its two snow-berm edge strokes draw a hard oval ring around the pipe end. It competes with the focal point and reads as an unexplained dish. The dossier wanted the strip receding to about (900, 440).",
+        "fix": "Replace path with [[-1.2,0],[0.05,0],[0.35,-0.6],[0.7,-1.6],[1.0,-2.8]] so the strip runs straight away to the upper right. Drop the berm edge stroke alpha from 0.16 to 0.08 and soften it with g.filter='blur(2px)'."
+      },
+      {
+        "severity": "major",
+        "where": "cut face and strip stipple, x 0-1080, y 830-1070",
+        "problem": "The hatch-pitch seams run straight across the wavy strata, and the snow stipple shows as large flat discs. Both are texture artifacts at 100 percent.",
+        "fix": "In paintFace, clip each hatch pass to its own fbm strata polygon (reuse the band path) instead of g.rect(0, H*i/4, W, H/4). Spread the band colours to '#4A4034', '#3B342B', '#2E2924', '#221F1B' so the strata read. In paintTop, change the dot radius from 1 + rnd()*2.6 to 0.6 + rnd()*1.2, draw 6,000 dots, and add rgba(216,228,239,0.06) smears (fillRect 6x1.5) for snow grain."
+      },
+      {
+        "severity": "polish",
+        "where": "pipe entry height, left edge",
+        "problem": "The pipe centre enters at about y 705. 05's stub exits at about y 786 and the dossier says y 760, so the tease handoff is about 80 px off.",
+        "fix": "Lower the camera look-at y from 0.085 to about 0.065, or shift AKT.frame from [0.05,0.30,0.95] to [0.05,0.28,0.95], so the pipe centre lands at y 760 plus or minus 15."
+      },
+      {
+        "severity": "polish",
+        "where": "body copy, x 80-920, y 470-640",
+        "problem": "The body ends on the one-word line 'paper.' (a widow).",
+        "fix": "Add text-wrap:pretty to .body, or set width to 800px so 'on paper.' wraps together."
+      }
+    ],
+    "strengths": [
+      "A huge white joint filling the frame is the deck's strongest thumb read; '12-INCH' and the pipe land instantly at 432 px",
+      "The bevel, land and black bore are crisp and believable at 100 percent (tile r2c2)",
+      "The technique 73 dimension line is clean and correctly spans the pipe end",
+      "The rail's white segment runs exactly from x 379 to 1000 at 1.5x stroke, the steel triple line stays to the left, and the tick labels are placed correctly",
+      "The type is clean and the quiet zone holds; gold appears only on the ticker"
+    ],
+    "score_0_10": 6.4
+  }
+]
