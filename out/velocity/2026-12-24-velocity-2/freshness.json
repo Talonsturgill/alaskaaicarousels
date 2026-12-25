@@ -1,0 +1,21 @@
+{
+ "run_date": "2026-12-24",
+ "lead_days": 5,
+ "other_days": 14,
+ "verdict": "PASS",
+ "problems": [],
+ "stories": [
+  {
+   "id": "eielson-microreactor-sync",
+   "role": "lead",
+   "ok": true,
+   "reasons": [],
+   "primary_event_age": 1
+  }
+ ],
+ "rejected": [],
+ "eligible": [
+  "eielson-microreactor-sync"
+ ],
+ "lead": "eielson-microreactor-sync"
+}

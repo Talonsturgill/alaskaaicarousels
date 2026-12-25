@@ -1,0 +1,147 @@
+{
+ "run_date": "2026-12-24",
+ "edition": "2026-12-24-velocity-1",
+ "story": "BLM proposed OHV rule (RIN 1004-AF55) counts unmanned and self-driving vehicles; 70 million acres in Alaska",
+ "source_fetch_summary": {
+  "note": "Claims C15 to C23 verified tonight by the run's fact-checker (out/2026-12-24/fact_check_result.json) against the same primary sources; persisted verbatim for this edition.",
+  "webfetch_calls": 0
+ },
+ "claims": [
+  {
+   "id": "C15",
+   "claim": "BLM filed a proposed rule titled Off-Highway Vehicles, RIN 1004-AF55, for public inspection on December 23rd.",
+   "value": "December 23rd",
+   "verbatim": "[FR Doc. 2026-26242 Filed 12-23-26; 8:45 am]",
+   "source_url": "https://www.federalregister.gov/documents/full_text/text/2026/12/28/2026-26242.txt",
+   "source_outlet": "Federal Register (Bureau of Land Management)",
+   "source_is_primary": true,
+   "date_of_source": "2026-12-23",
+   "fetched": true,
+   "confidence": 0.97,
+   "needs_softening": false,
+   "notes": "Story: BLM OHV rule. 'RIN 1004-AF55' and 'ACTION: Proposed rule.' are on the same page. The Federal Register API (2026-26242.json) gives publication_date 2026-12-28 and citation '91 FR 86109', so formal publication is still to come relative to the run date. Lead-eligible on the filing date."
+  },
+  {
+   "id": "C16",
+   "claim": "BLM's proposed rule defines an off-highway vehicle as any manned and unmanned motorized vehicle that can travel on or immediately over land, including aircraft and helicopters.",
+   "value": "manned and unmanned",
+   "verbatim": "Off-highway vehicle means any manned and unmanned motorized vehicle capable of, or designed for, travel on or immediately over land, water, or other natural terrain, including over-snow vehicles and aircraft,",
+   "source_url": "https://www.federalregister.gov/documents/full_text/text/2026/12/28/2026-26242.txt",
+   "source_outlet": "Federal Register (Bureau of Land Management)",
+   "source_is_primary": true,
+   "date_of_source": "2026-12-23",
+   "fetched": true,
+   "confidence": 0.95,
+   "needs_softening": false,
+   "notes": "Story: BLM OHV rule. Proposed section 8340.5(a), which continues 'helicopters, and other motorized vehicles capable of flight.' The preamble says BLM 'has historically considered planes, helicopters, and drones to be off-highway vehicles'. The scout's phrase 'when they are on or flying immediately over the ground' was not confirmed, so don't quote it."
+  },
+  {
+   "id": "C17",
+   "claim": "The proposed rule cites unmanned and self-driving vehicles among the vehicles it addresses.",
+   "value": "unmanned and self-driving vehicles",
+   "verbatim": "including unmanned and self-driving vehicles",
+   "source_url": "https://www.federalregister.gov/documents/full_text/text/2026/12/28/2026-26242.txt",
+   "source_outlet": "Federal Register (Bureau of Land Management)",
+   "source_is_primary": true,
+   "date_of_source": "2026-12-23",
+   "fetched": true,
+   "confidence": 0.85,
+   "needs_softening": true,
+   "notes": "Story: BLM OHV rule. Only this fragment was confirmed, not the full sentence. Don't call it the agency's stated 'reason' for the change unless the full sentence is pulled. Safer wording: 'the proposal mentions unmanned and self-driving vehicles'."
+  },
+  {
+   "id": "C18",
+   "claim": "The proposed OHV definition lists seven exclusions, including emergency vehicles in emergency use, vehicles in official use, qualifying e-bikes and powered wheelchairs.",
+   "value": "7 exclusions",
+   "verbatim": "Powered wheelchairs and other power-driven mobility devices while being used in their intended manner",
+   "source_url": "https://www.federalregister.gov/documents/full_text/text/2026/12/28/2026-26242.txt",
+   "source_outlet": "Federal Register (Bureau of Land Management)",
+   "source_is_primary": true,
+   "date_of_source": "2026-12-23",
+   "fetched": true,
+   "confidence": 0.88,
+   "needs_softening": false,
+   "notes": "Story: BLM OHV rule. The response listed exclusions (1) to (7): non-amphibious registered motorboats, military/fire/emergency/law enforcement vehicles in emergency use, vehicles authorized by the authorized officer, vehicles in official use, e-bikes as defined, combat vehicles in national defense emergencies, and powered wheelchairs. The verbatim string is item (7)."
+  },
+  {
+   "id": "C19",
+   "claim": "BLM says it will email about 200 Alaska Native Corporations to offer consultation on the rule.",
+   "value": "about 200 Alaska Native Corporations",
+   "verbatim": "we will send communication via electronic mail to all 574 federally recognized Indian Tribes ... to approximately 200 Alaska Native Corporations",
+   "source_url": "https://www.federalregister.gov/documents/full_text/text/2026/12/28/2026-26242.txt",
+   "source_outlet": "Federal Register (Bureau of Land Management)",
+   "source_is_primary": true,
+   "date_of_source": "2026-12-23",
+   "fetched": true,
+   "confidence": 0.93,
+   "needs_softening": false,
+   "notes": "Story: BLM OHV rule. This is in the E.O. 13175 consultation section. The response returned two fragments and the ellipsis joins them. The document mentions neither ANILCA nor 43 CFR part 36, so do not claim the rule changes ANILCA access rules."
+  },
+  {
+   "id": "C20",
+   "claim": "Comments on BLM's proposed OHV rule are due February 26th, 2027.",
+   "value": "February 26th, 2027",
+   "verbatim": "Send your comments on this proposed rule to the BLM on or before February 26, 2027.",
+   "source_url": "https://www.federalregister.gov/documents/full_text/text/2026/12/28/2026-26242.txt",
+   "source_outlet": "Federal Register (Bureau of Land Management)",
+   "source_is_primary": true,
+   "date_of_source": "2026-12-23",
+   "fetched": true,
+   "confidence": 0.98,
+   "needs_softening": false,
+   "notes": "Story: BLM OHV rule. Corroborated by the Federal Register API record https://www.federalregister.gov/api/v1/documents/2026-26242.json, which gives comments_close_on '2027-02-26'."
+  },
+  {
+   "id": "C21",
+   "claim": "The proposed rule implements Executive Order 14408 of May 29th, which rescinded executive orders 11644 and 11989.",
+   "value": "E.O. 14408",
+   "verbatim": "E.O. 14408, Removing Unnecessary and Counterproductive Restrictions on Access to Federal Lands, 91 FR 33577 (June 3, 2026), on May 29, 2026.",
+   "source_url": "https://www.federalregister.gov/documents/full_text/text/2026/12/28/2026-26242.txt",
+   "source_outlet": "Federal Register (Bureau of Land Management)",
+   "source_is_primary": true,
+   "date_of_source": "2026-12-23",
+   "fetched": true,
+   "confidence": 0.9,
+   "needs_softening": false,
+   "notes": "Story: BLM OHV rule. The page also says 'E.O. 14408 rescinded E.O. 11644 and 11989'."
+  },
+  {
+   "id": "C22",
+   "claim": "Under the proposal, temporary closures lasting 90 days or more need approval from the BLM State Director except in emergencies.",
+   "value": "90 days or more",
+   "verbatim": "Except in cases of emergencies, temporary closures and restrictions ... that last 90 days or more ... be approved by the applicable BLM State Director.",
+   "source_url": "https://www.federalregister.gov/documents/full_text/text/2026/12/28/2026-26242.txt",
+   "source_outlet": "Federal Register (Bureau of Land Management)",
+   "source_is_primary": true,
+   "date_of_source": "2026-12-23",
+   "fetched": true,
+   "confidence": 0.85,
+   "needs_softening": false,
+   "notes": "Story: BLM OHV rule. Proposed section 8341.2, quoted in fragments joined by ellipses. Related provisions: permanent closures need 'an opportunity of not less than 30 days to comment', and closures are reviewed 'at least every five years' in the 15 years after issuance (section 8342.2(e))."
+  },
+  {
+   "id": "C23",
+   "claim": "BLM says it manages 70 million acres in Alaska.",
+   "value": "70 million acres",
+   "verbatim": "70 million acres of mountains, wetlands, and tundra for the use and enjoyment of present and future generations.",
+   "source_url": "https://www.blm.gov/alaska",
+   "source_outlet": "Bureau of Land Management Alaska",
+   "source_is_primary": true,
+   "date_of_source": "2026-12-24",
+   "fetched": true,
+   "confidence": 0.9,
+   "needs_softening": false,
+   "notes": "Story: BLM OHV rule. This is background on an undated agency page, so date_of_source is the fetch date. The proposed rule itself doesn't give an Alaska acreage. Don't say the rule reaches 'more of Alaska than any other state' unless that is sourced."
+  }
+ ],
+ "killed": [
+  {
+   "claim": "BLM's rule covers drones 'when they are on or flying immediately over the ground'.",
+   "why": "That exact phrasing was not found in the fetched response. The confirmed definition language is in C16."
+  },
+  {
+   "claim": "BLM's rule replaces the old duty to close an area immediately with discretionary temporary orders.",
+   "why": "The fetched response did not confirm this characterization. It confirmed only the 90 day State Director approval provision (C22)."
+  }
+ ]
+}

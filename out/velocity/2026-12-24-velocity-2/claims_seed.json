@@ -1,0 +1,75 @@
+{
+ "note": "Seed: C31 to C35 verified tonight by the run's fact-checker (out/2026-12-24/fact_check_result.json). Not yet claims.json.",
+ "claims": [
+  {
+   "id": "C31",
+   "claim": "The U.S. Army Corps of Engineers posted solicitation W911KB27RWP09, EIE490 Microreactor Synchronization CM@R OTA, on SAM.gov on December 23rd.",
+   "value": "W911KB27RWP09",
+   "verbatim": "2026-12-23T18:47:42.413Z",
+   "source_url": "https://sam.gov/api/prod/opps/v2/opportunities/f207becf06104a8faa6edff67ffaa34d",
+   "source_outlet": "SAM.gov (U.S. Army Corps of Engineers)",
+   "source_is_primary": true,
+   "date_of_source": "2026-12-23",
+   "fetched": true,
+   "confidence": 0.93,
+   "needs_softening": false,
+   "notes": "Story: Eielson microreactor solicitation. Title 'EIE490 Microreactor Synchronization CM@R OTA' and solicitation number 'W911KB27RWP09' are in the same record. The record lists USACE contacts with usace.army.mil emails but no 'Alaska District' label in the fetched content. Say 'Army Corps of Engineers'. Place of performance is 'Eielson AFB, Alaska'. SCOPE: the record contains no mention of AI or data centers."
+  },
+  {
+   "id": "C32",
+   "claim": "Responses to the Eielson microreactor synchronization solicitation are due January 6th, 2027 at 2 p.m. Alaska time.",
+   "value": "January 6th, 2027",
+   "verbatim": "2027-01-06T14:00:00-09:00",
+   "source_url": "https://sam.gov/api/prod/opps/v2/opportunities/f207becf06104a8faa6edff67ffaa34d",
+   "source_outlet": "SAM.gov (U.S. Army Corps of Engineers)",
+   "source_is_primary": true,
+   "date_of_source": "2026-12-23",
+   "fetched": true,
+   "confidence": 0.95,
+   "needs_softening": false,
+   "notes": "Story: Eielson microreactor solicitation. Time zone field: 'America/Anchorage'. NAICS 237130 is listed as primary."
+  },
+  {
+   "id": "C33",
+   "claim": "The work would extend infrastructure to deliver nuclear-generated electricity and industrial steam from a small modular reactor into Eielson AFB.",
+   "value": "nuclear-generated electricity",
+   "verbatim": "Construct infrastructure extensions to deliver nuclear-generated electricity and industrial steam from an SMR initiative",
+   "source_url": "https://sam.gov/api/prod/opps/v2/opportunities/f207becf06104a8faa6edff67ffaa34d",
+   "source_outlet": "SAM.gov (U.S. Army Corps of Engineers)",
+   "source_is_primary": true,
+   "date_of_source": "2026-12-23",
+   "fetched": true,
+   "confidence": 0.93,
+   "needs_softening": false,
+   "notes": "Story: Eielson microreactor solicitation. Scope fragments on the same record: 'new utilidor, underground and overhead electrical distribution lines', 'a utility metering building'."
+  },
+  {
+   "id": "C34",
+   "claim": "The scope includes a battery energy storage system and a microgrid control system with SCADA controls.",
+   "value": "battery energy storage system",
+   "verbatim": "a battery energy storage system (BESS) with an associated inverter building",
+   "source_url": "https://sam.gov/api/prod/opps/v2/opportunities/f207becf06104a8faa6edff67ffaa34d",
+   "source_outlet": "SAM.gov (U.S. Army Corps of Engineers)",
+   "source_is_primary": true,
+   "date_of_source": "2026-12-23",
+   "fetched": true,
+   "confidence": 0.92,
+   "needs_softening": false,
+   "notes": "Story: Eielson microreactor solicitation. Also: 'a microgrid control system, Supervisory Control and Data Acquisition(SCADA) controls'."
+  },
+  {
+   "id": "C35",
+   "claim": "The scope includes modifying controls to synchronize with the base's existing coal-fired combined heat and power plant.",
+   "value": "coal-fired CHPP",
+   "verbatim": "modification of current controls to synchronize with the existing coal-fired steam-driven CHPP",
+   "source_url": "https://sam.gov/api/prod/opps/v2/opportunities/f207becf06104a8faa6edff67ffaa34d",
+   "source_outlet": "SAM.gov (U.S. Army Corps of Engineers)",
+   "source_is_primary": true,
+   "date_of_source": "2026-12-23",
+   "fetched": true,
+   "confidence": 0.92,
+   "needs_softening": false,
+   "notes": "Story: Eielson microreactor solicitation."
+  }
+ ]
+}
