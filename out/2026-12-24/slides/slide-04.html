@@ -12,9 +12,9 @@ canvas#art{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:1}
 h2{left:80px;top:118px;width:920px;font-family:"Archivo",sans-serif;font-stretch:112%;font-weight:640;font-size:64px;line-height:1.04;letter-spacing:-0.02em;color:#F4F8FF}
 .tag{left:80px;top:286px;font-size:28px;line-height:28px;color:#A9B6C2}
 </style></head>
-<body data-breather data-contacts='[{"what":"the anchor shank cast shadow on the seabed beside the lip","shadow":[[413,870,26,10]],"ground":[[386,870,26,10]]}]' data-ink='[{"hex":"#FFC72C","means":"the open comment window","state":"present"}]'>
+<body data-breather data-contacts='[{"what":"the anchor shank cast lying flat on the seabed behind the fluke","shadow":[[420,810,40,14]],"ground":[[338,810,40,14]]}]' data-ink='[{"hex":"#FFC72C","means":"the open comment window","state":"present"}]'>
 <canvas id="art" width="2160" height="2700"></canvas>
-<h2 class="abs" id="hl">Up to 30 of these,<br>set into the seafloor.</h2>
+<h2 class="abs" id="hl">Up to 30 of these would<br>moor the floating unit.</h2>
 <div class="abs mon tag" id="tg">Drag-embedment anchor, type shown</div>
 <div class="abs mon ticker">Comments close January 15th</div>
 <div class="abs mon counter">04 / 09</div>
@@ -42,12 +42,15 @@ window.renderReady = (async () => {
      Thinner fog, a neutral bounce in place of most of the blue fill, the camera
      tilted down so the bed lands near y 820 and the section fills y 900 to 1070. */
   R.scene.fog = new THREE.FogExp2(new THREE.Color('#0B1724'), 0.6);
-  AKT.frame(R, { from: [0.0, 0.24, 0.70], look: [-0.03, 0.035, 0], fov: 30 });
+  /* round 3 (scorer: bed seen from above, cut face seen frontal, two eye heights): the camera
+     drops to a low eye just over the mudline, so the bed recedes at a grazing angle and the
+     cut face reads at the same height; the bed and the face meet on one line. */
+  AKT.frame(R, { from: [0.0, 0.13, 0.74], look: [-0.02, 0.028, 0], fov: 28 });
   const B = AKSTUDY.three(THREE, AKT);
   /* round 2 (scorer): the key swings to the front left of the camera (az 222, el 34) so the
      shank's shadow lands on the bed behind and right of the anchor, where the camera can
      see it, instead of toward the viewer and off the cut edge */
-  B.lamp(R, { az: 222, el: 34, intensity: 3.2, shadowSize: 0.5, fill: 0.22, env: 1.3, dist: 2.5, map: 4096, normalBias: 0.004, bias: -0.0006 });
+  B.lamp(R, { az: 222, el: 52, intensity: 3.2, shadowSize: 0.5, fill: 0.22, env: 1.3, dist: 2.5, map: 4096, normalBias: 0.004, bias: -0.0006 });
   R.scene.add(new THREE.HemisphereLight(new THREE.Color('#AEB8BF'), new THREE.Color('#3A4650'), 0.5));
   { const ff = new THREE.DirectionalLight(new THREE.Color('#B8C2C8'), 0.7); ff.position.set(0.25, 0.3, 1.0); R.scene.add(ff); }   /* a neutral front fill so the lee faces grade grey, not blue */
   R.renderer.localClippingEnabled = true;
@@ -59,7 +62,7 @@ window.renderReady = (async () => {
      scale 0.85), so the visible half-anchor and its section meet at the same mudline (the cut sits on the anchor's centre line, between the twin plates, so the near plate is cut away whole). The
      fluke dives 17 degrees tip first: about three quarters of it is under the bed, its
      trailing edge breaks the surface through a lip of displaced sediment. */
-  const AROT = [0.30, 0.0], AS = 0.85, AX = [0.03, -0.008, ZC - 0.001];
+  const AROT = [0.17, -0.22], AS = 0.64, AX = [0.005, -0.003, ZC - 0.001];   /* round 3: yawed 13 degrees so the fluke's broad back and ribs face the camera, a shallower dive so only the tip third is buried */
   const cr = Math.cos(AROT[0]), sr = Math.sin(AROT[0]);
   const L2W = (x, y) => [AX[0] + AS * (x * cr - y * sr), AX[1] + AS * (x * sr + y * cr)];
   const EM0 = L2W(-0.02, 0.012)[0], EM1 = L2W(0.0125, 0.006)[0];   /* where the plates enter and the fluke leaves the bed */
@@ -120,26 +123,35 @@ window.renderReady = (async () => {
   white.side = THREE.DoubleSide; whiteS.side = THREE.DoubleSide;   /* the cut half shows its inside face, not a hole */
   white.shadowSide = THREE.FrontSide; whiteS.shadowSide = THREE.FrontSide;
   const A = new THREE.Group();
-  const fluke = AKT.extrude([[-0.075, 0], [0.02, -0.085], [0.07, -0.078], [0.055, 0], [0.07, 0.078], [0.02, 0.085]], 0.006, white, { bevelThickness: 0.0015, bevelSize: 0.0015, bevelSegments: 2 });
+  /* round 3 (scorer: not a believable object): a real drag-embedment form. A broad fluke with
+     shoulders and a chisel tip bevelled down in two steps, two stiffening ribs and a centre
+     ridge on its back, a twin-plate shank that tapers from a long root on the fluke to a narrow
+     eye at the shackle, set about 34 degrees to the fluke. */
+  const fluke = AKT.extrude([[-0.085, -0.014], [0.0, -0.100], [0.07, -0.095], [0.055, 0], [0.07, 0.095], [0.0, 0.100], [-0.085, 0.014]], 0.006, white, { bevelThickness: 0.0012, bevelSize: 0.0012, bevelSegments: 2 });
   fluke.rotation.x = -Math.PI / 2; A.add(fluke);
+  /* the bevelled tip: two thinner steps ahead of the plate, so the edge reads ground to a chisel */
+  const tip1 = AKT.extrude([[-0.094, -0.012], [-0.084, -0.015], [-0.084, 0.015], [-0.094, 0.012]], 0.0036, white, { bevelThickness: 0.0006, bevelSize: 0.0006 });
+  tip1.rotation.x = -Math.PI / 2; tip1.position.y = 0.0012; A.add(tip1);
+  const tip2 = AKT.extrude([[-0.101, -0.009], [-0.093, -0.012], [-0.093, 0.012], [-0.101, 0.009]], 0.0016, whiteS, { bevelThickness: 0.0004, bevelSize: 0.0004 });
+  tip2.rotation.x = -Math.PI / 2; tip2.position.y = 0.0022; A.add(tip2);
   /* the fluke's centre ridge */
-  const ridge = AKT.extrude([[-0.07, -0.006], [0.05, -0.008], [0.05, 0.008], [-0.07, 0.006]], 0.004, whiteS, { bevelThickness: 0.001, bevelSize: 0.001 });
+  const ridge = AKT.extrude([[-0.075, -0.006], [0.05, -0.008], [0.05, 0.008], [-0.075, 0.006]], 0.004, whiteS, { bevelThickness: 0.001, bevelSize: 0.001 });
   ridge.rotation.x = -Math.PI / 2; ridge.position.y = 0.006; A.add(ridge);
-  /* twin shank plates rising from the fluke toward the shackle */
+  /* stiffening ribs on the fluke's back, tapering toward the tip */
+  [-0.058, 0.058].forEach(z => {
+    const rib = AKT.extrude([[-0.055, 0], [0.062, 0], [0.062, 0.008], [0.0, 0.006], [-0.055, 0.002]], 0.003, whiteS, { bevelThickness: 0.0006, bevelSize: 0.0006 });
+    rib.position.set(0, 0.006, z - 0.0015); A.add(rib);
+  });
+  /* twin shank plates, tapered: a long root on the fluke, narrowing to the eye */
   [-0.014, 0.014].forEach(z => {
-    const pl = AKT.extrude([[0.05, 0], [-0.005, 0], [-0.122, 0.092], [-0.108, 0.104]], 0.004, white, { bevelThickness: 0.0008, bevelSize: 0.0008 });
+    const pl = AKT.extrude([[0.058, 0], [-0.022, 0], [-0.118, 0.104], [-0.102, 0.120], [0.018, 0.042]], 0.004, white, { bevelThickness: 0.0008, bevelSize: 0.0008 });
     pl.position.set(0, 0.006, z - 0.002); A.add(pl);
   });
-  /* stabiliser fins at the shank root */
-  [-1, 1].forEach(s => {
-    const fin = AKT.extrude([[0.04, 0], [-0.02, 0], [0.03, 0.011]], 0.003, whiteS, { bevelThickness: 0.0006, bevelSize: 0.0006 });
-    fin.rotation.y = s * 0.5; fin.position.set(0.0, 0.006, s * 0.05); A.add(fin);
-  });
-  /* the forward shackle */
+  /* the forward shackle at the shank eye */
   const shk = new THREE.Mesh(new THREE.TorusGeometry(0.010, 0.0028, 16, 40), white);
-  shk.position.set(-0.120, 0.104, 0); shk.rotation.y = Math.PI / 2; A.add(shk);
+  shk.position.set(-0.116, 0.118, 0); shk.rotation.y = Math.PI / 2; A.add(shk);
   const pin = new THREE.Mesh(new THREE.CylinderGeometry(0.0022, 0.0022, 0.04, 16), whiteS);
-  pin.rotation.x = Math.PI / 2; pin.position.set(-0.114, 0.098, 0); A.add(pin);
+  pin.rotation.x = Math.PI / 2; pin.position.set(-0.111, 0.112, 0); A.add(pin);
   /* the fluke dips into the bed toward its tip; part of it is under the sediment, flush */
   A.rotation.z = AROT[0]; A.rotation.y = AROT[1]; A.position.set(AX[0], AX[1], AX[2]); A.scale.setScalar(AS);
   AKT.add(R, A);
@@ -165,7 +177,7 @@ window.renderReady = (async () => {
       for (let e = 0; e < 3; e++) { const p = tri[e], q = tri[(e + 1) % 3];
         if ((p.z - ZC) * (q.z - ZC) < 0) { const f = (ZC - p.z) / (q.z - p.z); pts.push([p.x + (q.x - p.x) * f, p.y + (q.y - p.y) * f]); } }
     }
-    if (pts.length >= 3) { if (m === fluke || m === ridge) flukePts.push(...pts); else sections.push(pts); }
+    if (pts.length >= 3) { if (m === fluke || m === ridge || m === tip1 || m === tip2) flukePts.push(...pts); else sections.push(pts); }
   });
   if (flukePts.length >= 3) sections.push(flukePts);   /* fluke and its ridge are one solid in section */
   const hull = P2 => { const a = P2.slice().sort((p, q) => p[0] - q[0] || p[1] - q[1]), cr = (o, p, q) => (p[0] - o[0]) * (q[1] - o[1]) - (p[1] - o[1]) * (q[0] - o[0]);
@@ -208,7 +220,7 @@ window.renderReady = (async () => {
   const ft = new THREE.CanvasTexture(fc); ft.colorSpace = THREE.SRGBColorSpace; ft.anisotropy = 8;
   const face = new THREE.Mesh(new THREE.PlaneGeometry(FW, FH + YT), new THREE.MeshStandardMaterial({ map: ft, roughness: 1, emissive: new THREE.Color('#ffffff'), emissiveMap: ft, emissiveIntensity: 0.55, transparent: true, alphaTest: 0.5 }));
   face.position.set(FX0 + FW / 2, (YT - FH) / 2, ZC); R.scene.add(face);
-  const shackleW = new THREE.Vector3(-0.120, 0.104, 0).applyMatrix4(A.matrixWorld);
+  const shackleW = new THREE.Vector3(-0.116, 0.118, 0).applyMatrix4(A.matrixWorld);
   /* the mooring wire, steel, rising out of frame to the upper left */
   const wire = AKT.tube([[shackleW.x, shackleW.y, shackleW.z], [shackleW.x - 0.12, shackleW.y + 0.10, shackleW.z - 0.04], [shackleW.x - 0.30, shackleW.y + 0.30, shackleW.z - 0.10]], 0.0021, B.steel({ roughness: 0.4 }), { segments: 60, radial: 12 });
   AKT.add(R, wire);
@@ -243,15 +255,11 @@ window.renderReady = (async () => {
     pg.addColorStop(0, '#ffffff'); pg.addColorStop(0.45, '#A9B1BA'); pg.addColorStop(1, '#4A525C');
     cx.fillStyle = pg; cx.fillRect(0, 0, 1080, 1070); cx.restore(); }
 
-  /* ---- the plinth edge, the dimmed rail with the fan glyph only, 29 ghost ticks for the other anchors ---- */
+  /* ---- the plinth edge and the dimmed rail. Round 3: the 29 ghost ticks and the fan glyph
+     came off (the scorer read them as stray marks); the headline carries the count. ---- */
   AKSTUDY.fascia(cx, { seed: 4 });
   AKSTUDY.table(cx, { scale: 2 });
   AKSTUDY.rail(cx, { dim: 0.3 });
-  AKSTUDY.fanGlyph(cx, 132, 1088, { alpha: 0.55 });
-  const ticks = [];
-  for (let i = 0; i < 29; i++) ticks.push([120 + i * 14, 1052]);   /* clear of the fluke section (round 1 rebuild) */
-  cx.strokeStyle = 'rgba(169,182,194,0.6)'; cx.lineWidth = 2; cx.lineCap = 'butt';
-  ticks.forEach(([x, y]) => { cx.beginPath(); cx.moveTo(x, y - 8); cx.lineTo(x, y + 8); cx.stroke(); });
 
   AKPOST.grade(cx, { w: 1080, h: 1350, exposure: -0.02, saturation: 1.0, contrast: 1.1, lift: [0.004, 0.008, 0.016], gain: [0.99, 1.0, 1.02], vignette: 0.24, bloom: { threshold: 0.8, strength: 0.2, radius: 8 }, grain: { amount: 0.04, size: 1, seed: AKSTUDY.SEED + 4 }, dither: true });
 
@@ -259,7 +267,6 @@ window.renderReady = (async () => {
   const ab = AKT.screenBox(R, A, { pad: 2 });
   const flc = new THREE.Vector3(0.0, 0.006, 0.0).applyMatrix4(A.matrixWorld), fcp = AKT.projectPoint(R, flc.x, flc.y, flc.z);
   const shp = AKT.projectPoint(R, shackleW.x, shackleW.y, shackleW.z), anchorPt = [Math.round(shp.x), Math.round(shp.y)];
-  window.__akAssert = [{ what: 'up to 30 anchors: this one and 29 ghost ticks', expect: 30, points: ticks.concat([anchorPt]), unit: 'marks' }];
   window.__akMotifs = [{ what: 'the white drag-embedment anchor, fluke buried in the bed', rect: [Math.round(ab.x), Math.round(ab.y), Math.round(ab.w), Math.round(ab.h)] }];
   window.__s04 = { anchor: ab, tip: AKT.projectPoint(R, tip.x, tip.y, tip.z), sections: secPolys.length, bedFront: AKT.projectPoint(R, -0.03, 0, ZC), faceL: AKT.projectPoint(R, FX0, 0, ZC), faceR: AKT.projectPoint(R, FX0 + FW, 0, ZC) };
   return true;

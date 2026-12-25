@@ -390,3 +390,36 @@ Not touched: slides, render, final, pixel_review, copy.json (read only). No publ
   track to cattails (scratch plan only, nothing shipped carries it).
 - Gemini takes: spent('2026-12-24') = (8, 14) before and after. Run 57 of 60. Zero spent. Not touched: slides, render,
   final, pixel_review, copy.json, the music log. No publish, no commit, no score.
+
+### CUT 2 (velocity-producer, 2026-12-25 10:25Z): judge's cut score registered, last picture and caption pass, released
+- Registered first: `director_room.py cut ... --score film/cut_score.json` (judge: facts clear, hard A9 T2 T5), exit 0, released at
+  cap. Then this pass, picture and caption timing only: zero Gemini takes (spent (8, 14) before and after, run 57 of 60), no
+  voice, script or plan change (plan b9e9d760, voice 1e6f9a1c), no new on-screen word, no plan resubmit.
+- (1) House rule: the deadline reads month first, JANUARY above 15TH (left column), 5 P.M. / EASTERN beside 15TH. 5 P.M. EASTERN
+  lands with the chime on "close" (f946, unchanged), JANUARY on "January" (f990, voice_timing 32.901 s + 0.1), 15TH on "fifteenth"
+  (f1012, voice_timing 33.638 s + 0.1). One signal a word. (`custom/V143Mooring.tsx`)
+- (2) T2: `film/caption_override.py` now starts these card-start words later, never ahead of their word: l1 spread, two, acres.,
+  l2 Now, l3 about two miles, off the, West Foreland., l5 pipeline. Every card (kit captionCards, 20 chars) now holds 0.55 s or
+  more at 18.9 characters a second or less: "off the" 15.56 to 16.12 s (0.56 s), "stands," 0.56 s, "West Foreland." 16.12 s, unsplit,
+  x 241 to 779. The s1-c ring stays pinned to "acres" as spoken (frame 136 + 3).
+- (3) T5: LAYOUT SCHEMATIC sits 40 px higher in s6-a (baseline 1084), clear of the credit band in both cuts (stills f1030).
+- (4) Payoff hold: one moving thing. The glint and the breathing anchors are gone; the unit's yaw (4 degrees, back to 0 on the
+  last frame) starts only after 15TH lands. (5) Map: the terrain's foot now fades into the ground (mask on its last 14 percent)
+  instead of a hard edge; it is a fade, not more terrain (no invented geography).
+- Mix: same deck_reel command as FINAL MIX DONE, no --track: `music_log: kept`, track cattails, no new log line (log still ends
+  `deck 2026-12-24 cattails` 08:50:44Z). Square through deck_reel `--square-out` with its own sidecar. sound_check pass and
+  motion_check pass on both (tall: -15.9 LUFS, TP -1.8, voice over music 22.4 dB, live median 0.0825, first second 0.1314, 10
+  compositions). Transcript faster-whisper base.en of the final mix, match 0.957. A7: all six effects 0 frames off (sfx unchanged,
+  final.sfx.json 5da39409...). Stills: 35 frames (0 ... 1015, 1030, 1063) read out of reel.mp4 into `film/stills/` and out of
+  reel_square.mp4 into `film/stills_square/`, indexes rewritten.
+- `director_room.py cut` (no --score), exit 0: round passed, released at cap, review_round 4, cut_round 3. `approved` exits 0.
+- sha256: reel.mp4 280befacd3127633f90a3aecba1bf2d29923490d892f25d0bd502f992563d6a6; reel_square.mp4
+  c2cf77e07a6b00878cc31313322e7d518f23edc2110ba56b72d5949d4b661c39; reel_silent.mp4 5680b851657fa2ca...; reel.mp4.reel.json
+  9ae01f2f...; reel_square.mp4.reel.json 45311d25...; film.json 20dee411...; voice stem fdc3b316... (unchanged). Previous cut kept:
+  `film/reel_cut1.mp4` 3e53ec40... and `film/reel_square_cut1.mp4` 5f408e2f.... Pin unchanged (pin.jpg a4094807...).
+- KNOWN LOSSES. (a) A9: cattails has no real ending, the bed fades 3.0 s (track kept as the log picked it). (b) T5 in the square:
+  deck_reel draws the credit at 50 px on the 9:16 frame, and the square scales the window by 0.885, so it is about 44 px there; the
+  kit has no credit size or end-time option, so it can't reach 48 px in the square nor end before the loop seam without a tool
+  change (deck_reel credit_strip / CREDIT_SECONDS). (c) Cuts on beat 3 of 11 and length 35.47 s (L3 cap 35.0) unchanged, since a
+  plan change would send the room back to animatic. (d) Not addressed (not in this pass): hook_test, stake_line, links_but_therefore,
+  sound_off_ease, the top dark band, the s3-a lamp column.

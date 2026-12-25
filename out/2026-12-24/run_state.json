@@ -78,7 +78,7 @@
   },
   "scoring": {
    "status": "in_progress",
-   "note": "round 1 scored 7.92 (art 6), craft cycle applied to slides 04,02,08,03,06,09 (re-rendered, qa WARN 0 fails, bespoke/dossier/copy_sync/plan_drift/aggregate PASS, vector PDF rebuilt); round 2 scorer owed, then record craft_cycle {frames:[4,2,8,3,6,9], art_before:6, art_after:<round 2>} in score_report.json",
+   "note": "round 1 scored 7.92 (art 6), craft cycle applied to slides 04,02,08,03,06,09 (re-rendered, qa WARN 0 fails, bespoke/dossier/copy_sync/plan_drift/aggregate PASS, vector PDF rebuilt); round 2 scorer owed, then record craft_cycle {frames:[4,2,8,3,6,9], art_before:6, art_after:<round 2>} in score_report.json; round 2 scored 8.08 (art 7, ship false, craft_cycle recorded); round 3 work order fix_list_round3.md applied (04 rebuilt anchor + headline on C27, 09 physical placard, 06 key/strip, 02 platform glyph 1.5x + contours faded), re-rendered, qa WARN 0 fails, gates pass, vector PDF; round 3 scorer owed (brief 10-3-scorer-3.md), keep round 2 as score_report_round2.json",
    "artifacts": [
     "out/2026-12-24/score_report_round1.json",
     "out/2026-12-24/final/"
@@ -115,5 +115,5 @@
   "reader": "[] (optional feedback unavailable)",
   "archive": "write runs/2026-12-24/social_feedback.json as []"
  },
- "revision_rounds": 2
+ "revision_rounds": 3
 }

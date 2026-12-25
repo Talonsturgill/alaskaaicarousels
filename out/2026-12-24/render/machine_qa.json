@@ -30,10 +30,10 @@
       "fails": [],
       "warns": [],
       "contacts": [
-        "'the steel platform glyph cast on the water, away from the lamp': shadow L* 23.4 vs ground L* 43.8, dL 20.4 at 432w"
+        "'the steel platform glyph cast on the water, away from the lamp': shadow L* 4.9 vs ground L* 43.6, dL 38.8 at 432w"
       ],
       "motifs": [
-        "'the steel platform glyph about 2 miles off West Foreland, marked approximate': canvas 45.5 dE, page 45.8 dE, 100% of its rect is clear of opaque DOM"
+        "'the steel platform glyph about 2 miles off West Foreland, marked approximate': canvas 45.7 dE, page 46.0 dE, 100% of its rect is clear of opaque DOM"
       ],
       "scales": [
         "'the route rail on the plinth edge' runs 0 miles at 80 to 11.40 miles at 1000; 1 declared mark(s), and the band's census finds no others"
@@ -91,17 +91,13 @@
       "fails": [],
       "warns": [],
       "contacts": [
-        "'the anchor shank cast shadow on the seabed beside the lip': shadow L* 8.9 vs ground L* 18.4, dL 9.5 at 432w"
+        "'the anchor shank cast lying flat on the seabed behind the fluke': shadow L* 12.7 vs ground L* 25.6, dL 12.9 at 432w"
       ],
       "motifs": [
-        "'the white drag-embedment anchor, fluke buried in the bed': canvas 73.1 dE, page 73.3 dE, 100% of its rect is clear of opaque DOM"
+        "'the white drag-embedment anchor, fluke buried in the bed': canvas 67.5 dE, page 67.5 dE, 100% of its rect is clear of opaque DOM"
       ],
       "fits": [
-        "hl 'Up to 30 of these,set into the seafloor.' fits 2/2 lines at 67.5px"
-      ],
-      "asserts": [
-        "'up to 30 anchors: this one and 29 ghost ticks' holds: 30 vs 30 marks, counted over 30 declared marks (within 0)",
-        "'up to 30 anchors: this one and 29 ghost ticks': 30 mark centres probed at r=7px, cohort median 53.5 dE, all present (weakest 27.4 dE)"
+        "hl 'Up to 30 of these wouldmoor the floating uni' fits 2/2 lines at 67.5px"
       ]
     },
     {
@@ -140,10 +136,10 @@
       "fails": [],
       "warns": [],
       "contacts": [
-        "'the timber skid under the joint': shadow L* 12.3 vs ground L* 30.3, dL 18.1 at 432w"
+        "'the timber skid under the joint': shadow L* 2.4 vs ground L* 12.0, dL 9.7 at 432w"
       ],
       "motifs": [
-        "'one joint of new 12-inch line pipe, bevel and bore': canvas 46.0 dE, page 46.1 dE, 100% of its rect is clear of opaque DOM"
+        "'one joint of new 12-inch line pipe, bevel and bore': canvas 58.4 dE, page 58.4 dE, 100% of its rect is clear of opaque DOM"
       ],
       "scales": [
         "'the route rail on the plinth edge' runs 0 miles at 80 to 11.40 miles at 1000; 2 declared mark(s), and the band's census finds no others"
@@ -206,7 +202,7 @@
       "file": "slide-09.html",
       "fails": [],
       "warns": [
-        "motif: 'the placard on its easel, the one ask': canvas 37.4 dE, page 115.8 dE, 40% of its rect is clear of opaque DOM (p#pb.abs stands on the rest) -- most of its rect is under opaque DOM"
+        "motif: 'the placard on its easel, the one ask': canvas 33.9 dE, page 116.0 dE, 40% of its rect is clear of opaque DOM (p#pb.abs stands on the rest) -- most of its rect is under opaque DOM"
       ],
       "contacts": [
         "'the easel left foot on the table, ground on its outer side': shadow L* 8.5 vs ground L* 23.2, dL 14.8 at 432w",

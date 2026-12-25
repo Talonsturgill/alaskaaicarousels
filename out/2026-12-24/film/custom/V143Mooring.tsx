@@ -109,27 +109,36 @@ const V143Mooring: React.FC<Props> = ({film, shot, frame}) => {
   // the date lands exactly on closeF (the chime's frame, judge look-2 A7)
   const dateP = id === 's6-a' ? backOut(cl((frame - closeF + 6) / 6)) : 0;
   const dateOp = id === 's6-a' ? cl((frame - closeF + 4) / 4) : 0;
-  const fifF = id === 's6-a' ? wordF(film, 'l6', 'fifteenth') + 3 : 0;
-  const pulse = id === 's6-a' ? Math.max(0, 1 - Math.abs(frame - fifF) / 8) : 0;
+  // cut 2 (house rule, month first): JANUARY lands on "January", 15TH on "fifteenth", each on its own word.
+  // Frames from the locked voice_timing.json (January 32.901 s, fifteenth 33.638 s) + 0.1 s, so neither
+  // lands ahead of its word; film.json's own word estimate puts both earlier.
+  const janF = id === 's6-a' ? Math.round((32.901 + 0.1) * 30) : 0;
+  const fifF = id === 's6-a' ? Math.round((33.638 + 0.1) * 30) : 0;
+  const janP = id === 's6-a' ? backOut(cl((frame - janF + 6) / 6)) : 0;
+  const janOp = id === 's6-a' ? cl((frame - janF + 4) / 4) : 0;
+  const fifP = id === 's6-a' ? backOut(cl((frame - fifF + 6) / 6)) : 0;
+  const fifOp = id === 's6-a' ? cl((frame - fifF + 4) / 4) : 0;
   // moving hold: hull swell 1 percent on a 3 s period, chain sway
   const swell = 1 + 0.01 * Math.sin((frame / 90) * Math.PI * 2);
   const sway = Math.sin((frame / 50) * Math.PI * 2);
   // judge look-2 moving_holds_one_focal: through the payoff hold the moored unit swings on its slack
   // chains, yawing up to 5 degrees with the tide and back to 0 on the last frame (so the loop still meets
   // frame 0), the phantom anchors breathe, and a glint runs along the gold rule, the one focal.
-  const holdU = id === 's6-a' ? cl((frame - closeF) / Math.max(1, from + shot.dur - 1 - closeF)) : 0;
-  const yaw = 5 * Math.sin(Math.PI * holdU);
+  // cut 2 (judge moving_holds_one_focal): the yaw is the hold's ONE moving thing, and it starts only once
+  // 15TH has landed, so no word carries two signals; glint and breathing are gone.
+  const yawF = fifF + 4;
+  const holdU = id === 's6-a' ? cl((frame - yawF) / Math.max(1, from + shot.dur - 1 - yawF)) : 0;
+  const yaw = 4 * Math.sin(Math.PI * holdU);
   const yawR = (yaw * Math.PI) / 180;
   const rot = (x: number, y: number): [number, number] => [
     CX + (x - CX) * Math.cos(yawR) - (y - CY) * Math.sin(yawR),
     CY + (x - CX) * Math.sin(yawR) + (y - CY) * Math.cos(yawR),
   ];
-  const breathe = id === 's6-a' && holdU > 0 ? 0.18 * Math.sin(Math.PI * holdU) * (0.5 + 0.5 * Math.sin((frame / 36) * Math.PI * 2)) : 0;
-  const glintX = 150 + 730 * (((frame - closeF) / 45) % 1);
-  const glintOp = id === 's6-a' && holdU > 0 && holdU < 0.97 ? 0.9 : 0;
+  const breathe = 0;
 
   // s1-c ring and labels
-  const acresF = id === 's1-c' ? wordF(film, 'l1', 'acres') + 3 : 0;
+  // pinned to "acres" as spoken (4.517 s, frame 136): caption_override moves that word's card start later (T2)
+  const acresF = id === 's1-c' ? Math.round(4.517 * 30) + 3 : 0;
   const ringP = id === 's1-c' ? easeInOut(toward(frame, acresF, 1.1)) : 0;
   const ringR = R + 42;
   const circ = 2 * Math.PI * ringR;
@@ -236,7 +245,8 @@ const V143Mooring: React.FC<Props> = ({film, shot, frame}) => {
         )}
       </g>
       {/* LAYOUT SCHEMATIC under the model (s1-c on "about", stays in s6-a) */}
-      <Lbl x={540} y={1124} text="LAYOUT SCHEMATIC" anchor="middle" op={schemOp} />
+      {/* cut 2 (judge T5): in s6-a it sits 40 px higher, clear of the music credit band (from y about 1136) */}
+      <Lbl x={540} y={id === 's6-a' ? 1084 : 1124} text="LAYOUT SCHEMATIC" anchor="middle" op={schemOp} />
       {/* s1-a tally */}
       {id === 's1-a' && (
         <g>
@@ -261,15 +271,17 @@ const V143Mooring: React.FC<Props> = ({film, shot, frame}) => {
       {id === 's6-a' && (
         <g>
           <rect x={150} y={268} width={730 * goldRule} height={8} fill={C.gold} />
-          {glintX < 880 - 90 && <rect x={glintX} y={264} width={90} height={16} rx={8} fill="#FFF1C4" opacity={glintOp} />}
           <Lbl x={150} y={340} text="COMMENTS CLOSE" fill={C.gold} op={cl(goldRule * 1.5)} />
+          {/* month first: JANUARY above 15TH, then 5 P.M. EASTERN beside 15TH */}
+          <g opacity={janOp} transform={`translate(0,${(1 - cl(janP)) * 14})`}>
+            <Lbl x={150} y={410} text="JANUARY" fill={C.gold} />
+          </g>
+          <g opacity={fifOp} transform={`translate(0,${(1 - cl(fifP)) * 14})`}>
+            <Lbl x={150} y={540} text="15TH" size={T.keyXL} fill={C.gold} />
+          </g>
           <g opacity={dateOp} transform={`translate(0,${(1 - cl(dateP)) * 14})`}>
-            <g transform={`translate(150,478) scale(${1 + 0.06 * pulse}) translate(-150,-478)`}>
-              <Lbl x={150} y={478} text="15TH" size={T.keyXL} fill={C.gold} />
-            </g>
-            <Lbl x={560} y={400} text="JANUARY" fill={C.gold} />
-            <Lbl x={560} y={464} text="5 P.M." fill={C.gold} />
-            <Lbl x={560} y={528} text="EASTERN" fill={C.gold} />
+            <Lbl x={560} y={476} text="5 P.M." fill={C.gold} />
+            <Lbl x={560} y={540} text="EASTERN" fill={C.gold} />
           </g>
         </g>
       )}

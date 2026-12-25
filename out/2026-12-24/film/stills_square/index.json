@@ -1,76 +1,313 @@
 {
- "source": "film/reel_square.mp4",
- "video_sha256": "5f408e2f7bce0b04e862a94bcda2a99dd9e0019a07b6a6eb80a36997d57a4a98",
+ "note": "Full-size frames. Open `file` to judge type size, edges and detail; a contact sheet cell is a thumbnail and is never evidence of a pixel size.",
+ "dir": "/home/user/alaskaaicarousels/out/2026-12-24/film/stills_square",
+ "fps": 30,
+ "count": 35,
  "frames": [
-  0,
-  23,
-  28,
-  45,
-  68,
-  74,
-  148,
-  180,
-  188,
-  194,
-  226,
-  330,
-  378,
-  408,
-  432,
-  444,
-  460,
-  465,
-  470,
-  500,
-  553,
-  606,
-  652,
-  690,
-  704,
-  750,
-  788,
-  798,
-  898,
-  946,
-  960,
-  990,
-  1030,
-  1063
- ],
- "files": [
-  "f0000.png",
-  "f0023.png",
-  "f0028.png",
-  "f0045.png",
-  "f0068.png",
-  "f0074.png",
-  "f0148.png",
-  "f0180.png",
-  "f0188.png",
-  "f0194.png",
-  "f0226.png",
-  "f0330.png",
-  "f0378.png",
-  "f0408.png",
-  "f0432.png",
-  "f0444.png",
-  "f0460.png",
-  "f0465.png",
-  "f0470.png",
-  "f0500.png",
-  "f0553.png",
-  "f0606.png",
-  "f0652.png",
-  "f0690.png",
-  "f0704.png",
-  "f0750.png",
-  "f0788.png",
-  "f0798.png",
-  "f0898.png",
-  "f0946.png",
-  "f0960.png",
-  "f0990.png",
-  "f1030.png",
-  "f1063.png"
+  {
+   "frame": 0,
+   "t_s": 0.0,
+   "file": "/home/user/alaskaaicarousels/out/2026-12-24/film/stills_square/f0000.png",
+   "width": 1080,
+   "height": 1080
+  },
+  {
+   "frame": 23,
+   "t_s": 0.767,
+   "file": "/home/user/alaskaaicarousels/out/2026-12-24/film/stills_square/f0023.png",
+   "width": 1080,
+   "height": 1080,
+   "line_id": "l1",
+   "words": "Up to thirty anchors"
+  },
+  {
+   "frame": 28,
+   "t_s": 0.933,
+   "file": "/home/user/alaskaaicarousels/out/2026-12-24/film/stills_square/f0028.png",
+   "width": 1080,
+   "height": 1080,
+   "line_id": "l1",
+   "words": "Up to thirty anchors in"
+  },
+  {
+   "frame": 45,
+   "t_s": 1.5,
+   "file": "/home/user/alaskaaicarousels/out/2026-12-24/film/stills_square/f0045.png",
+   "width": 1080,
+   "height": 1080,
+   "line_id": "l1",
+   "words": "thirty anchors in Cook Inlet"
+  },
+  {
+   "frame": 68,
+   "t_s": 2.267,
+   "file": "/home/user/alaskaaicarousels/out/2026-12-24/film/stills_square/f0068.png",
+   "width": 1080,
+   "height": 1080,
+   "line_id": "l1",
+   "words": "Cook Inlet seafloor would"
+  },
+  {
+   "frame": 74,
+   "t_s": 2.467,
+   "file": "/home/user/alaskaaicarousels/out/2026-12-24/film/stills_square/f0074.png",
+   "width": 1080,
+   "height": 1080,
+   "line_id": "l1",
+   "words": "Inlet seafloor would spread across"
+  },
+  {
+   "frame": 148,
+   "t_s": 4.933,
+   "file": "/home/user/alaskaaicarousels/out/2026-12-24/film/stills_square/f0148.png",
+   "width": 1080,
+   "height": 1080
+  },
+  {
+   "frame": 180,
+   "t_s": 6.0,
+   "file": "/home/user/alaskaaicarousels/out/2026-12-24/film/stills_square/f0180.png",
+   "width": 1080,
+   "height": 1080,
+   "line_id": "l2",
+   "words": "Now FERC is scoping Cook"
+  },
+  {
+   "frame": 188,
+   "t_s": 6.267,
+   "file": "/home/user/alaskaaicarousels/out/2026-12-24/film/stills_square/f0188.png",
+   "width": 1080,
+   "height": 1080,
+   "line_id": "l2",
+   "words": "FERC is scoping Cook Inlet"
+  },
+  {
+   "frame": 194,
+   "t_s": 6.467,
+   "file": "/home/user/alaskaaicarousels/out/2026-12-24/film/stills_square/f0194.png",
+   "width": 1080,
+   "height": 1080,
+   "line_id": "l2",
+   "words": "is scoping Cook Inlet"
+  },
+  {
+   "frame": 226,
+   "t_s": 7.533,
+   "file": "/home/user/alaskaaicarousels/out/2026-12-24/film/stills_square/f0226.png",
+   "width": 1080,
+   "height": 1080,
+   "line_id": "l2",
+   "words": "Inlet LNG's import plan, in"
+  },
+  {
+   "frame": 330,
+   "t_s": 11.0,
+   "file": "/home/user/alaskaaicarousels/out/2026-12-24/film/stills_square/f0330.png",
+   "width": 1080,
+   "height": 1080,
+   "line_id": "l2",
+   "words": "December sixteenth."
+  },
+  {
+   "frame": 378,
+   "t_s": 12.6,
+   "file": "/home/user/alaskaaicarousels/out/2026-12-24/film/stills_square/f0378.png",
+   "width": 1080,
+   "height": 1080,
+   "line_id": "l3",
+   "words": "Osprey Platform it would convert"
+  },
+  {
+   "frame": 408,
+   "t_s": 13.6,
+   "file": "/home/user/alaskaaicarousels/out/2026-12-24/film/stills_square/f0408.png",
+   "width": 1080,
+   "height": 1080,
+   "line_id": "l3",
+   "words": "would convert already stands,"
+  },
+  {
+   "frame": 432,
+   "t_s": 14.4,
+   "file": "/home/user/alaskaaicarousels/out/2026-12-24/film/stills_square/f0432.png",
+   "width": 1080,
+   "height": 1080,
+   "line_id": "l3",
+   "words": "already stands, about two miles "
+  },
+  {
+   "frame": 444,
+   "t_s": 14.8,
+   "file": "/home/user/alaskaaicarousels/out/2026-12-24/film/stills_square/f0444.png",
+   "width": 1080,
+   "height": 1080,
+   "line_id": "l3",
+   "words": "stands, about two miles  "
+  },
+  {
+   "frame": 460,
+   "t_s": 15.333,
+   "file": "/home/user/alaskaaicarousels/out/2026-12-24/film/stills_square/f0460.png",
+   "width": 1080,
+   "height": 1080,
+   "line_id": "l3",
+   "words": "about two miles   off the  "
+  },
+  {
+   "frame": 465,
+   "t_s": 15.5,
+   "file": "/home/user/alaskaaicarousels/out/2026-12-24/film/stills_square/f0465.png",
+   "width": 1080,
+   "height": 1080,
+   "line_id": "l3",
+   "words": "  off the  "
+  },
+  {
+   "frame": 470,
+   "t_s": 15.667,
+   "file": "/home/user/alaskaaicarousels/out/2026-12-24/film/stills_square/f0470.png",
+   "width": 1080,
+   "height": 1080,
+   "line_id": "l3",
+   "words": " off the   West Foreland."
+  },
+  {
+   "frame": 500,
+   "t_s": 16.667,
+   "file": "/home/user/alaskaaicarousels/out/2026-12-24/film/stills_square/f0500.png",
+   "width": 1080,
+   "height": 1080
+  },
+  {
+   "frame": 553,
+   "t_s": 18.433,
+   "file": "/home/user/alaskaaicarousels/out/2026-12-24/film/stills_square/f0553.png",
+   "width": 1080,
+   "height": 1080,
+   "line_id": "l4",
+   "words": "existing pipelines would"
+  },
+  {
+   "frame": 606,
+   "t_s": 20.2,
+   "file": "/home/user/alaskaaicarousels/out/2026-12-24/film/stills_square/f0606.png",
+   "width": 1080,
+   "height": 1080,
+   "line_id": "l4",
+   "words": "three under the inlet"
+  },
+  {
+   "frame": 652,
+   "t_s": 21.733,
+   "file": "/home/user/alaskaaicarousels/out/2026-12-24/film/stills_square/f0652.png",
+   "width": 1080,
+   "height": 1080,
+   "line_id": "l4",
+   "words": "and three ashore."
+  },
+  {
+   "frame": 690,
+   "t_s": 23.0,
+   "file": "/home/user/alaskaaicarousels/out/2026-12-24/film/stills_square/f0690.png",
+   "width": 1080,
+   "height": 1080,
+   "line_id": "l5",
+   "words": "Still, 7.7  "
+  },
+  {
+   "frame": 704,
+   "t_s": 23.467,
+   "file": "/home/user/alaskaaicarousels/out/2026-12-24/film/stills_square/f0704.png",
+   "width": 1080,
+   "height": 1080,
+   "line_id": "l5",
+   "words": "7.7   miles"
+  },
+  {
+   "frame": 750,
+   "t_s": 25.0,
+   "file": "/home/user/alaskaaicarousels/out/2026-12-24/film/stills_square/f0750.png",
+   "width": 1080,
+   "height": 1080,
+   "line_id": "l5",
+   "words": "of new twelve inch pipeline"
+  },
+  {
+   "frame": 788,
+   "t_s": 26.267,
+   "file": "/home/user/alaskaaicarousels/out/2026-12-24/film/stills_square/f0788.png",
+   "width": 1080,
+   "height": 1080,
+   "line_id": "l5",
+   "words": "pipeline would be built onshore."
+  },
+  {
+   "frame": 798,
+   "t_s": 26.6,
+   "file": "/home/user/alaskaaicarousels/out/2026-12-24/film/stills_square/f0798.png",
+   "width": 1080,
+   "height": 1080,
+   "line_id": "l5",
+   "words": "be built onshore."
+  },
+  {
+   "frame": 898,
+   "t_s": 29.933,
+   "file": "/home/user/alaskaaicarousels/out/2026-12-24/film/stills_square/f0898.png",
+   "width": 1080,
+   "height": 1080,
+   "line_id": "l6",
+   "words": "only planned, and comments"
+  },
+  {
+   "frame": 946,
+   "t_s": 31.533,
+   "file": "/home/user/alaskaaicarousels/out/2026-12-24/film/stills_square/f0946.png",
+   "width": 1080,
+   "height": 1080,
+   "line_id": "l6",
+   "words": "to FERC close five p.m."
+  },
+  {
+   "frame": 960,
+   "t_s": 32.0,
+   "file": "/home/user/alaskaaicarousels/out/2026-12-24/film/stills_square/f0960.png",
+   "width": 1080,
+   "height": 1080,
+   "line_id": "l6",
+   "words": "FERC close five p.m. Eastern,"
+  },
+  {
+   "frame": 990,
+   "t_s": 33.0,
+   "file": "/home/user/alaskaaicarousels/out/2026-12-24/film/stills_square/f0990.png",
+   "width": 1080,
+   "height": 1080,
+   "line_id": "l6",
+   "words": "Eastern, January fifteenth."
+  },
+  {
+   "frame": 1015,
+   "t_s": 33.833,
+   "file": "/home/user/alaskaaicarousels/out/2026-12-24/film/stills_square/f1015.png",
+   "width": 1080,
+   "height": 1080,
+   "line_id": "l6",
+   "words": "January fifteenth."
+  },
+  {
+   "frame": 1030,
+   "t_s": 34.333,
+   "file": "/home/user/alaskaaicarousels/out/2026-12-24/film/stills_square/f1030.png",
+   "width": 1080,
+   "height": 1080
+  },
+  {
+   "frame": 1063,
+   "t_s": 35.433,
+   "file": "/home/user/alaskaaicarousels/out/2026-12-24/film/stills_square/f1063.png",
+   "width": 1080,
+   "height": 1080
+  }
  ]
 }

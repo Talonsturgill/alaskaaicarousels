@@ -59,9 +59,18 @@ const V143Map: React.FC<Props> = ({film, shot, frame}) => {
           <stop offset="0%" stopColor="#0E1B26" />
           <stop offset="100%" stopColor={C.room} />
         </linearGradient>
+        {/* cut 2 (judge polish 1): the terrain's foot fades into the ground instead of a hard edge */}
+        <linearGradient id="v143mapfade" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#fff" />
+          <stop offset="86%" stopColor="#fff" />
+          <stop offset="100%" stopColor="#000" />
+        </linearGradient>
+        <mask id="v143mapmask" maskContentUnits="objectBoundingBox">
+          <rect x={0} y={0} width={1} height={1} fill="url(#v143mapfade)" />
+        </mask>
       </defs>
       <rect width={W} height={H} fill="url(#v143mapfoot)" />
-      <image href={MAP_IMG} x={imgX} y={imgY} width={1080 * z} height={1300 * z} preserveAspectRatio="none" />
+      <image href={MAP_IMG} x={imgX} y={imgY} width={1080 * z} height={1300 * z} preserveAspectRatio="none" mask="url(#v143mapmask)" />
       {/* the 2 mile ring round the cape */}
       <circle cx={wx} cy={wy} r={r} fill={C.white} fillOpacity={0.1 * ring} stroke={C.snow} strokeWidth={5}
         strokeDasharray={`${circ * ring} ${circ}`} transform={`rotate(-90 ${wx} ${wy})`} />

@@ -28,8 +28,49 @@ below are relative to it. Return ONLY the report-card JSON; the main session per
 
 ## What changed since round 2
 
-(The fixing runner writes this: per slide, what changed, whether copy or claims changed, and the
-gate state at hand-off from `gate_status --sync`.)
+Written by the fixing runner. No pixel critic re-reviewed any of these frames: review is at its cap
+(run_cost review-room about 10.5 percent), so the only checks after the fixes are the machine gates
+below and the runner's own look at each re-render. Judge the pixels yourself.
+
+- Slide 04 (copy CHANGED, claims not). Anchor rebuilt as a drag-embedment form: broad shouldered
+  fluke with a chisel tip bevelled in two thinner steps, a centre ridge and two stiffening ribs on
+  its back, twin shank plates that taper from a long root to a narrow eye about 34 degrees to the
+  fluke, forward shackle; the fins came off. Camera dropped to a low eye (0, 0.13, 0.74), fov 28, so
+  the bed and the cut face read from one height; key raised to el 52 so the shank's cast lies flat
+  on the bed behind the anchor (data-contacts re-declared on the new cast). Anchor yawed 13 degrees
+  and scaled down so the fluke's back shows and the whole object sits in frame. The 29 ghost ticks,
+  their `__akAssert` and the half-dome fan glyph were removed. Headline was "Up to 30 of these, set
+  into the seafloor." and is now "Up to 30 of these would moor the floating unit." (C27 only: "The
+  floating storage and regasification unit would be moored with up to 30 drag-embedment anchors";
+  copy.json slides[4] lines and claim_ids updated, storyboard updated). Known left: a light
+  vertical rectangle where the cut plane slices the far shank plate (the clipped plate's inside face)
+  still shows mid-shank; the bed above the anchor is a large quiet field.
+- Slide 09 (no copy change). Board thickness 10 to 16 px on the top and lee side, a diagonal key
+  gradient across the face, the easel mast now rises clear above the board with a crossbar behind it
+  and a top clamp gripping the board's top edge with its own soft cast on the face; the 4 px gold UI
+  edge became an inlaid 2.5 px rule 16 px inside the edge, set in a groove (dark cut, lit lip), the
+  Polaris moved onto the rule's corner. Feet contacts unchanged. Not done: the face is still dark
+  resin, not paper.
+- Slide 06 (no copy change). Key moved to the side (az 285, el 38), sky fill halved, lamp fill and
+  env lowered, bounce kept weaker, so the barrel's lower half falls into a core shade; the terminator
+  is clearer than round 2 but still soft. A lower key (el 22) was tried and rejected because the
+  ground under the pipe went black and the skid's cast stopped reading (qa FAIL). The flat blue
+  cleared-strip stroke behind the open end is gone: the strip is now scraped ground, the tundra
+  texture brightened and noise-broken, so the textured ground continues behind the pipe.
+- Slide 02 (no copy change). Platform glyph about 1.5x (34 px deck, legs, module, helideck, crane)
+  with a stronger lit rim on the lamp sides, uncertainty ring r 26 to r 40; still unlabelled and
+  marked approximate (C26 only). The water-step lit rims and lee shades fade out within about 75 to
+  150 design px of the platform, so the lines left in that channel are the faint 2-mile locus and
+  the dimension, which is now drawn over the ring. geo checks inside qa clean. Contacts re-declared.
+  At this scale 2 miles is about 48 px, so the visible dimension between coast and deck is short.
+- Not fixed this round: slide 08's tonal spike (L* 43.3, tonal_arc WARN), 07 re-saying 05 plus 06,
+  02's map labels sitting on contour strokes, the dim alaskaaihq.com fixture.
+
+Gate state at hand-off (`gate_status --sync`): render PASS 9/9, qa.py WARN 0 fails 2 warns (08 and
+09 motif rects mostly under DOM), dossier_check PASS, reconciled PASS, caption_check PASS,
+word_ban PASS, copy_sync PASS 83 strings, aggregate PASS 20/20, plan_drift PASS, tonal_arc WARN
+(08), bespoke PASS 0.061, site_fresh PASS, assemble PASS (vector PDF 7.5 MB, 9 thumbs); score and
+ship_gate FAIL only because round 3 is unscored. `revision_rounds` is 3 in run_state.json.
 
 ## Inputs (read them, do not ask for them pasted)
 

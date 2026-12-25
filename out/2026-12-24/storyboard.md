@@ -17,7 +17,7 @@
 | 01 | all phantom dash, PLATFORM node ringed | white model and steel platform | ring off right edge |
 | 02 | PLATFORM node ringed, a 2-mile white arc glyph beside it | slate relief, one white arc | none |
 | 03 | PLATFORM node solid steel, 30-tick fan glyph | steel platform, white ship and ring | ring completed |
-| 04 | dimmed, fan glyph only | one white anchor | none |
+| 04 | dimmed, no glyph (round 3) | one white anchor | none |
 | 05 | platform to SHORE tick three steel lines, on to `3.7` three steel lines | steel tubes | white stub off right |
 | 06 | `3.7` to `11.4` white at 1.5x stroke | white pipe joint | stub enters left |
 | 07 | becomes the hero section itself | steel short, white long | none |
@@ -161,7 +161,7 @@ Tonal arc: dark and quiet 01 to 02 (one lit pool on slate), the brightest highes
 
 1. **Beat.** Rest. One object, almost no words. Inherits "what holds it down", plants "how does the gas come ashore".
 2. **COPY**
-- line `Up to 30 of these,` / `set into the seafloor.` (C27), 40 chars
+- line `Up to 30 of these would` / `moor the floating unit.` (C27), 47 chars (round 3: the beat now says what the 30 hold, the floating storage and regasification unit C27 names; was `Up to 30 of these,` / `set into the seafloor.`)
 - tag `DRAG-EMBEDMENT ANCHOR, TYPE SHOWN` (C27)
 - ticker `COMMENTS CLOSE JANUARY 15TH` (C25)
 - counter `04 / 09`, site fixture `alaskaaihq.com`
@@ -169,19 +169,19 @@ Tonal arc: dark and quiet 01 to 02 (one lit pool on slate), the brightest highes
 4. **Layout map.** Copy x 80 to 560, y 120 to 260. Mooring wire rises out of frame top-left from the shackle. Anchor x 300 to 900: shank y 560 to 820, fluke seated at the seabed line y 800. Sediment section y 800 to 1150. Focal point the fluke entering sediment at (620, 810), near the lower-right third (720, 900). Eye path: line, down the wire, along the shank to the fluke. Quiet zone the upper-right quadrant, under a quarter of the frame. Grid violation: the wire leaves the top edge.
 4a. **Lower-third treatment.** BREATHER — the deck needs one wordless object between the split (03) and the route walk (05 to 07). The bottom band still carries the fluke buried flush in a hatched sediment section with the ploughed drag scar raked behind it and lit by the key, suspended silt particles in the resin above, so the rest beat is quiet in words, not empty in tone. `data-breather` set on the body.
 5. **Depth plan.** Room ground, resin water volume with exp2 fog #0B1724 (density 1.8 per m at model scale [design]), Poisson silt particles in three depth planes, sediment section with hatch, the anchor, the drag scar, the wire, copy, grain. Camera: perspective fov 34, position (0.18, 0.16, 0.42), look-at (0, 0.03, 0). Pitch = atan(0.13 / 0.457) = 15.9 degrees down. f = 675 / tan 17 = 2208 px. Horizon y = 675 - 2208 x tan 15.9 = 675 - 629 = 46. Fluke tip at world (0.02, 0, 0.04) projects near (620, 810), asserted within 8 px. Cues: perspective scale, fog recession, thin-lens focus on the fluke with silt bokeh in front and behind, cast shadow of the shank onto the seabed, occlusion of the fluke by sediment.
-6. **Continuity device state.** Rail dimmed to 30 percent, fan glyph only. Material arc: one white object.
+6. **Continuity device state.** Rail dimmed to 30 percent, no glyph (round 3: the fan glyph came off, the scorer read it as a stray half-dome). Material arc: one white object.
 7. **Technique stack.** three.js PBR via akthree.js (#87, #153). Anchor modelled from the Vryhof Stevpris Mk6 general arrangement: twin-plate shank, wide swept fluke, stabilizer fins at the shank root, forward shackle; matte white #E3E8EB roughness 0.88, albedo lift as 01, edge bevel 1.5 px for lit arrises. Sediment: heightfield plane with a raked furrow (the drag scar) 0.12 m long behind the fluke [design], material #1A2530 roughness 1.0, cut face with hatch ink #3A4A52 at 45 degrees, 7 px pitch [design]. Fluke flush geometry first: the fluke mesh is boolean-clipped at the seabed plane so no gap exists, then pool, cast, seam. Silt: 900 Poisson particles (seed 20261224) in three planes [design], thin-lens DOF (#99) focal at the fluke. Wire: a 3 px tube #8C969E to the top-left edge. AKT.snapshot; AK3D fallback. AKPOST.grade, gold ticker, holdInk.
-8. **Data-in-art mapping.** One anchor stands for up to 30 (C27); 29 small ghost ticks along the base of the sediment section's cut edge make the count, `__akAssert` 29 plus 1.
+8. **Data-in-art mapping.** One anchor stands for up to 30 (C27); the headline carries the count. Round 3: the 29 ghost ticks and their `__akAssert` came off (the scorer read them as stray rail ticks), so no marks are drawn for the other anchors.
 9. **Palette.** Snow on fogged resin (#0B1724) about 15:1. Tag #A9B6C2 about 7:1. Gold only on the ticker.
 10. **Type spec.** Line Archivo wdth 112 wght 640, 64 px, leading 1.04, 2 lines, max width 480. Tag JBM 500 28 px caps #A9B6C2 at (80, 300).
-11. **Iconography/anchor spec.** One drag-embedment anchor to type; maker never named in copy. 29 ghost ticks 2 px #A9B6C2 at 0.5, 14 px pitch [design].
+11. **Iconography/anchor spec.** One drag-embedment anchor to type; maker never named in copy. Round 3 form: broad shouldered fluke with a chisel tip bevelled in two steps, a centre ridge and two stiffening ribs on its back, twin shank plates tapering from a long root to a narrow eye, about 34 degrees to the fluke, forward shackle; no fins.
 12. **Reference intent.** A marine-engineering museum cutaway, photographed like a product still.
 13. **Risk flags.** Fluke floating above the sediment (boolean clip, contact_probe on the seam). White grey under the grade (L* check). Silt as noise under the copy (no particles in the copy box).
 14. **Acceptance checklist.**
 - [ ] fluke is flush in the sediment, no gap line
 - [ ] drag scar reads as a furrow in shadow behind the fluke
 - [ ] shank and fins read as a real anchor type at 432 px, not a generic hook
-- [ ] 29 ghost ticks present along the section base
+- [ ] no stray ticks or glyphs on the rail (round 3)
 - [ ] no silt particle inside the copy box
 - [ ] gold only on the ticker
 
@@ -349,14 +349,14 @@ Tonal arc: dark and quiet 01 to 02 (one lit pool on slate), the brightest highes
 |---|---|---|
 | all | narrow type boxes (cover 560 px at 108 px) | headline and body boxes 840 to 920 px wide, sizes inside or just under each fit range, so the copy fits the stated line counts |
 | slide 01 | Osprey with jacket | topsides only, legs to the waterline, phantom legs on the cut face (no photograph fetched, no jacket invented) |
-| slide 02 | conic conformal, 2-mile circle round West Foreland | conic equal-area (parallels 60 and 61.5, rotate 151.5), 15 px per km, West Foreland at (330, 690); the 2-mile line is a coastal buffer iso-line from a distance field because the DEM is land within 2 miles of the GNIS point; Tyonek not labelled |
+| slide 02 | conic conformal, 2-mile circle round West Foreland | conic equal-area (parallels 60 and 61.5, rotate 151.5), 15 px per km, West Foreland at (330, 690); the 2-mile line is a coastal buffer iso-line from a distance field because the DEM is land within 2 miles of the GNIS point; Tyonek not labelled; round 3: platform glyph 34 px deck, uncertainty ring r 40 (about 1.5x), water-step rims and lee shades fade out within 75 to 150 px of the platform, dimension drawn over the ring |
 | slide 03 | legend labels stacked at the right edge; 11a rects steel [650,600,110,200], white [270,450,580,500] | labels beside their cubes on elbow leaders; data-encodes steel [705,575,70,70], white ship [480,668,190,40] |
-| slide 04 | camera (0.18, 0.16, 0.42) | camera (0, 0.24, 0.70) looking at (-0.03, 0.07, 0); shank shortened to fluke scale; 29 ghost ticks on the cut face |
+| slide 04 | camera (0.18, 0.16, 0.42) | round 3: camera (0, 0.13, 0.74) looking at (-0.02, 0.028, 0), fov 28, a low eye so the bed and the cut face read at one height; key az 222 el 52 so the shank's cast lies flat on the bed; anchor yawed 13 degrees, dive 10 degrees, scale 0.64; tapered twin-plate shank, ribbed broad fluke with bevelled tip, no fins; ghost ticks and fan glyph removed; headline `Up to 30 of these would moor the floating unit.` (C27) |
 | slide 05 | AK3D painter's solids, VERTICAL 2X | three.js PBR (steel tubes, 1,400-pebble shingle berm, translucent resin sea); no vertical exaggeration so no VERTICAL 2X; runs 0.40 and 0.34 model units, exactly 2 to 1.7 in model space |
-| slide 06 | AK3D painter's solids, two skids in frame | three.js PBR joint with bevel, land and bore; pipe end and 12-INCH dimension near (800, 720); one skid in frame, the second off the left edge |
+| slide 06 | AK3D painter's solids, two skids in frame | three.js PBR joint with bevel, land and bore; pipe end and 12-INCH dimension near (800, 720); one skid in frame, the second off the left edge; round 3: key az 285 el 22, sky fill 0.11, lamp fill 0.06, env 0.3, bounce 0.38; the cleared strip is scraped ground texture, not a flat stroke |
 | slide 07 | steel from x 80 | steel lines x 92 to 379 (platform legs at x 80 to 107), white x 379 to 1000, SHORE x 241.4, brackets at y 612; data-encodes steel [112,772,262,36], white [382,780,614,20] (plan said [80,760,299,60] and [379,760,621,60]) |
 | slide 08 | sheet y 130 to 1000, tiles 220 and 248 px, rail across the full sheet | sheet y 116 to 850, rows 80 px, sheet rail x 146 to 860 (clears the lifted corner), tiles 150 and 169 px (ratio 1.126), labels 460 and 400 px wide, guard line at y 1188; slate light baked into the slate texture |
-| slide 09 | camera (0, 0.70, 1.46) | as planned; easel, ledge and table light drawn in 2D after the defocused model |
+| slide 09 | camera (0, 0.70, 1.46) | as planned; easel, ledge and table light drawn in 2D after the defocused model; round 3: board 16 px thick on top and lee side, diagonal key gradient on the face, mast to y 682 with a crossbar at y 754 and a top clamp with its soft cast, the gold edge replaced by an inlaid 2.5 px rule 16 px inside the edge with a groove, Polaris on the rule corner |
 
 New chassis `assets/js/akstudy.js` (palette, rail, fascia, plinth, platform, FSRU, tokens) must be committed at ship.
 
@@ -367,14 +367,14 @@ GATE STATUS -- generated by scripts/gate_status.py from the artifacts in out/202
 [PASS] render         9/9 slides OK, 0 page errors, 0 overflow warnings
 [WARN] qa.py          WARN, 0 fails, 2 warns
 [PASS] dossier_check  PASS, 9 dossiers, 0 fails, 0 warns
-[PASS] reconciled     BUILD RECONCILIATION present, 10 table row(s), 2293 chars
+[PASS] reconciled     BUILD RECONCILIATION present, 10 table row(s), 3187 chars
 [PASS] caption_check  PASS, 844 chars, hook 99, 3 hashtags
 [PASS] word_ban       word_ban: 0 banned word(s) in out/2026-12-24 and the docket
 [PASS] copy_sync      copy_sync_check: PASS -- 83 authored slide strings all present in the render; alaskaaihq.com on every slide; no banned slide string; no curl
 [PASS] aggregate      aggregate_check: PASS -- 20 aggregate assertion(s) detected, 20 declared -> out/2026-12-24/aggregate_report.json
 [PASS] plan_drift     plan_drift_check: PASS -- 7 claims indexed, 0 declared counts checked, 5 body quote(s) checked, 2 11a region set(s) checked, 0 drift(s)
-[WARN] tonal_arc      one tone under a spike: set aside 08 (L* 43.3), and the other 8 frames span L* 11.6 to 18.6 (7.1, under 12.0), so the arc is one exception o
-[PASS] bespoke        bespoke_check: PASS -- 9 slides, median pairwise art similarity 0.064 (fail at 0.60), max pair 0.605, drawn share 70% (251 drawn vs 106 bloc
+[WARN] tonal_arc      one tone under a spike: set aside 08 (L* 43.3), and the other 8 frames span L* 12.5 to 16.3 (3.9, under 12.0), so the arc is one exception o
+[PASS] bespoke        bespoke_check: PASS -- 9 slides, median pairwise art similarity 0.061 (fail at 0.60), max pair 0.570, drawn share 69% (258 drawn vs 114 bloc
 [PASS] scanner_sync   the live scan page still matches the routine contract
 [PASS] ledger_guard   LEDGER GUARD: PASS, 8 cron-written file(s) untouched
 [PASS] freshness      lead ferc-cook-inlet-lng, primary event 3 day(s) old; 0 rejected
@@ -383,7 +383,7 @@ GATE STATUS -- generated by scripts/gate_status.py from the artifacts in out/202
 [PASS] gas_watch_live PASS, checked 2026-12-25T06:35:31Z
 [PASS] cron_health    9 scheduled workflows audited at 2026-12-25T06:41:48.949124Z
 [PASS] site_fresh     OK: docs/ is exactly a fresh build at --date 2026-12-24 (531 generated files)
-[PASS] assemble       9 slides, pdf vector 7.44 MB, 9 thumbs, sources verified
+[PASS] assemble       9 slides, pdf vector 7.5 MB, 9 thumbs, sources verified
 [FAIL] score          8.08 / 10 vs threshold 8.3, scorer says passes=False
 [FAIL] ship_gate      scored 8.08 against a threshold of 8.30. This run does NOT stop here. ITERATE, do not stop. weakest: Story arc & swipe momentum
 [PASS] artifacts      every named artifact present, JSON parses, 9 slides valid

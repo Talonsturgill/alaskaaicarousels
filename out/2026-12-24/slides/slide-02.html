@@ -17,7 +17,7 @@ h2{left:80px;top:166px;width:920px;font-family:"Archivo",sans-serif;font-stretch
 .lab.pt{color:#C4CFDA}
 .loop{left:80px;top:1036px;font-size:28px;line-height:28px;color:#F4F8FF;padding:4px 8px 4px 0}
 </style></head>
-<body data-contacts='[{"what":"the steel platform glyph cast on the water, away from the lamp","shadow":[[452,684,5,14]],"ground":[[462,684,5,14]]}]'
+<body data-contacts='[{"what":"the steel platform glyph cast on the water, away from the lamp","shadow":[[460,684,5,14]],"ground":[[470,684,5,14]]}]'
  data-ink='[{"hex":"#FFC72C","means":"the open comment window","state":"present"}]'
  data-scale='[{"what":"the route rail on the plinth edge","axis":"x","unit":"miles","from":[80,0],"to":[1000,11.4],"band":[1090,1118],"marks":[{"at":80,"means":"the Osprey Platform, where the route starts"}]}]'>
 <canvas id="art" width="2160" height="2700"></canvas>
@@ -77,6 +77,12 @@ window.renderReady = (async () => {
   const waterRamp = n => { const c = d3.rgb('#54706F'), f = Math.pow(0.935, n); return d3.rgb(c.r * f, c.g * f, c.b * f); };
   const img = cx.createImageData(DW, DH), d = img.data;
   const LX = -0.866, LY = -0.5;                 /* toward the lamp, azimuth 300 */
+  /* round 3 (scorer: water contour strokes crowd the platform): around the platform's
+     neighbourhood (West Foreland sits at design 330, 690; the platform lands near 370, 720)
+     the water steps' lit rims and lee shadows fade out, so the only lines in that channel
+     are the dimension's */
+  const PCX = (330 + 40) * 2, PCY = (690 + 30) * 2;
+  const quiet = (i, j) => { const r = Math.hypot(i - PCX, j - PCY); return r < 150 ? 0 : r > 300 ? 1 : (r - 150) / 150; };
   for (let j = 0; j < DH; j++) for (let i = 0; i < DW; i++) {
     const k = j * DW + i, L = lvl[k];
     let c = L > 0 ? d3.rgb(landRamp(Math.min(1, (L - 1) / 8))) : waterRamp(Math.min(14, -L));
@@ -91,11 +97,12 @@ window.renderReady = (async () => {
       const dl = lvl[jj * DW + ii] - L;
       if (dl > 0 && s <= dl * per) { sh = Math.max(sh, 1 - s / (dl * per + 2)); }
     }
-    const f = 1 - str * sh;
+    const qw = L > 0 ? 1 : quiet(i, j);
+    const f = 1 - str * sh * qw;
     r *= f; g *= f; b *= f;
     /* the lit edge: this slab's rim where the neighbour toward the lamp is lower */
     const i2 = Math.round(i + LX * 3), j2 = Math.round(j + LY * 3);
-    if (i2 >= 0 && j2 >= 0 && i2 < DW && j2 < DH && lvl[j2 * DW + i2] < L) { const q = L > 0 ? 0.62 : 0.3; r = r * (1 - q) + 216 * q; g = g * (1 - q) + 228 * q; b = b * (1 - q) + 239 * q; }
+    if (i2 >= 0 && j2 >= 0 && i2 < DW && j2 < DH && lvl[j2 * DW + i2] < L) { const q = L > 0 ? 0.62 : 0.3 * qw; r = r * (1 - q) + 216 * q; g = g * (1 - q) + 228 * q; b = b * (1 - q) + 239 * q; }
     /* the coast cased: where land meets the first water step, a thin lit rim on the land side */
     if (L > 0 && ((i > 1 && lvl[k - 2] <= 0) || (i < DW - 2 && lvl[k + 2] <= 0) || (j > 1 && lvl[k - 2 * DW] <= 0) || (j < DH - 2 && lvl[k + 2 * DW] <= 0))) { r = r * 0.45 + 206 * 0.55; g = g * 0.45 + 200 * 0.55; b = b * 0.45 + 186 * 0.55; }
     d[k * 4] = r; d[k * 4 + 1] = g; d[k * 4 + 2] = b; d[k * 4 + 3] = 255;
@@ -169,31 +176,35 @@ window.renderReady = (async () => {
   cx.save(); cx.strokeStyle = 'rgba(227,232,235,0.42)'; cx.lineWidth = 1.5; cx.setLineDash([3, 5]);
   keep.forEach(r => { let on = false; cx.beginPath(); r.forEach(p => { const near = Math.hypot(p[0] - PLAT[0], p[1] - PLAT[1]) < 70; if (near) { on ? cx.lineTo(p[0], p[1]) : cx.moveTo(p[0], p[1]); on = true; } else on = false; }); cx.stroke(); });
   cx.setLineDash([]); cx.restore();
-  /* the dimension: coast point to platform, end ticks square to the line */
+  /* round 3 (scorer: the subject was too small): the glyph and its ring scale about 1.5x, with a
+     stronger rim light on the lamp sides. Still unlabelled, still marked approximate. */
+  const drawPlatform = (x, y) => {
+    const s = 17;
+    cx.save(); cx.filter = 'blur(3px)'; cx.fillStyle = 'rgba(3,8,12,0.8)';
+    cx.fillRect(x - s + 8, y - s + 7, 2 * s, 2 * s); cx.restore();
+    cx.fillStyle = '#4C565E'; [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b]) => { cx.beginPath(); cx.arc(x + a * (s + 3), y + b * (s + 3), 5, 0, 6.283); cx.fill(); });
+    const dg = cx.createLinearGradient(x - s, y - s, x + s, y + s); dg.addColorStop(0, '#C2CCD3'); dg.addColorStop(1, '#6A747C');
+    cx.fillStyle = dg; cx.fillRect(x - s, y - s, 2 * s, 2 * s);
+    cx.strokeStyle = 'rgba(236,244,250,1)'; cx.lineWidth = 2.4; cx.beginPath(); cx.moveTo(x - s, y + s); cx.lineTo(x - s, y - s); cx.lineTo(x + s, y - s); cx.stroke();
+    cx.save(); cx.filter = 'blur(2px)'; cx.strokeStyle = 'rgba(216,228,239,0.45)'; cx.lineWidth = 4; cx.beginPath(); cx.moveTo(x - s - 1, y + s); cx.lineTo(x - s - 1, y - s - 1); cx.lineTo(x + s, y - s - 1); cx.stroke(); cx.restore();
+    cx.strokeStyle = 'rgba(20,28,34,0.85)'; cx.lineWidth = 2; cx.beginPath(); cx.moveTo(x + s, y - s); cx.lineTo(x + s, y + s); cx.lineTo(x - s, y + s); cx.stroke();
+    cx.fillStyle = '#5E6870'; cx.fillRect(x - s + 5, y - s + 5, 14, 14);          /* the module block */
+    cx.strokeStyle = '#2E373E'; cx.lineWidth = 1.8; cx.beginPath(); cx.arc(x + 7, y + 7, 8, 0, 6.283); cx.stroke();   /* the helideck ring */
+    cx.strokeStyle = '#C9D2D8'; cx.lineWidth = 2.4; cx.beginPath(); cx.moveTo(x + s - 3, y - s + 3); cx.lineTo(x + s + 12, y - s - 10); cx.stroke();   /* the crane boom */
+    /* approximate: the dashed uncertainty ring */
+    cx.save(); cx.strokeStyle = 'rgba(244,248,255,0.8)'; cx.lineWidth = 2; cx.setLineDash([6, 6]);
+    cx.beginPath(); cx.arc(x, y, 40, 0, 6.283); cx.stroke(); cx.restore();
+  };
+  drawPlatform(PLAT[0], PLAT[1]);
+  /* the dimension: coast point to platform, end ticks square to the line (round 3: drawn over
+     the platform's ring so it reads whole at the larger glyph) */
   { const ux = (PLAT[0] - coast[0]) / cbest, uy = (PLAT[1] - coast[1]) / cbest, nx = -uy, ny = ux;
     cx.save(); cx.strokeStyle = '#E3E8EB'; cx.lineWidth = 2; cx.lineCap = 'round';
-    cx.beginPath(); cx.moveTo(coast[0] + ux * 3, coast[1] + uy * 3); cx.lineTo(PLAT[0] - ux * 17, PLAT[1] - uy * 17); cx.stroke();
+    cx.beginPath(); cx.moveTo(coast[0] + ux * 3, coast[1] + uy * 3); cx.lineTo(PLAT[0] - ux * 22, PLAT[1] - uy * 22); cx.stroke();
     [[coast[0], coast[1]]].forEach(([x, y]) => { cx.beginPath(); cx.moveTo(x + nx * 7, y + ny * 7); cx.lineTo(x - nx * 7, y - ny * 7); cx.stroke(); });
     cx.restore(); }
   /* the platform glyph in plan, the same steel as the platform on 01 and 03: cast shadow on
      the water away from the lamp (az 300), four jacket legs, the deck, a lit top arris */
-  const drawPlatform = (x, y) => {
-    const s = 11;
-    cx.save(); cx.filter = 'blur(2px)'; cx.fillStyle = 'rgba(3,8,12,0.78)';
-    cx.fillRect(x - s + 5, y - s + 4, 2 * s, 2 * s); cx.restore();
-    cx.fillStyle = '#4C565E'; [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b]) => { cx.beginPath(); cx.arc(x + a * (s + 2), y + b * (s + 2), 3, 0, 6.283); cx.fill(); });
-    const dg = cx.createLinearGradient(x - s, y - s, x + s, y + s); dg.addColorStop(0, '#B4BEC6'); dg.addColorStop(1, '#6F7981');
-    cx.fillStyle = dg; cx.fillRect(x - s, y - s, 2 * s, 2 * s);
-    cx.strokeStyle = 'rgba(216,228,239,0.9)'; cx.lineWidth = 1.5; cx.beginPath(); cx.moveTo(x - s, y + s); cx.lineTo(x - s, y - s); cx.lineTo(x + s, y - s); cx.stroke();
-    cx.strokeStyle = 'rgba(20,28,34,0.8)'; cx.beginPath(); cx.moveTo(x + s, y - s); cx.lineTo(x + s, y + s); cx.lineTo(x - s, y + s); cx.stroke();
-    cx.fillStyle = '#5E6870'; cx.fillRect(x - s + 3, y - s + 3, 8, 8);           /* the module block */
-    cx.strokeStyle = '#2E373E'; cx.lineWidth = 1.2; cx.beginPath(); cx.arc(x + 4, y + 4, 4.5, 0, 6.283); cx.stroke();   /* the helideck ring */
-    cx.strokeStyle = '#C9D2D8'; cx.lineWidth = 1.6; cx.beginPath(); cx.moveTo(x + s - 2, y - s + 2); cx.lineTo(x + s + 7, y - s - 6); cx.stroke();   /* the crane boom */
-    /* approximate: the dashed uncertainty ring */
-    cx.save(); cx.strokeStyle = 'rgba(244,248,255,0.75)'; cx.lineWidth = 1.5; cx.setLineDash([4, 4]);
-    cx.beginPath(); cx.arc(x, y, 26, 0, 6.283); cx.stroke(); cx.restore();
-  };
-  drawPlatform(PLAT[0], PLAT[1]);
   /* gazetteer points: dots, labels beside them */
   const pts = [['West Foreland', 'WEST FORELAND', 'L-wf', -1], ['East Foreland', 'EAST FORELAND', 'L-ef', 1],
                ['Nikiski', 'NIKISKI', 'L-nk', 1], ['Kenai', 'KENAI', 'L-kn', 1]];
@@ -236,7 +247,7 @@ window.renderReady = (async () => {
 
   AKPOST.grade(cx, { w: 1080, h: 1350, exposure: -0.02, saturation: 1.0, contrast: 1.06, lift: [0.004, 0.008, 0.014], gain: [0.99, 1.0, 1.02], vignette: 0.18, grain: { amount: 0.035, size: 1, seed: AKSTUDY.SEED + 2 }, dither: true });
 
-  window.__akMotifs = [{ what: 'the steel platform glyph about 2 miles off West Foreland, marked approximate', rect: [Math.round(PLAT[0] - 28), Math.round(PLAT[1] - 28), 56, 56] }];
+  window.__akMotifs = [{ what: 'the steel platform glyph about 2 miles off West Foreland, marked approximate', rect: [Math.round(PLAT[0] - 42), Math.round(PLAT[1] - 42), 84, 84] }];
   return true;
 })();
 </script></body></html>

@@ -60,9 +60,12 @@ window.renderReady = (async () => {
      higher (el 40) and the fills drop, so the cylinder turns: a lit crown, a real
      terminator about a third of the way down, a core shadow, then a weaker reflected
      light along the underside from the snow (the bounce is kept, at half). */
-  B.lamp(R, { el: 40, intensity: 3.4, shadowSize: 0.9, fill: 0.16, env: 0.6, dist: 3, target: [-0.4, 0, 0.1] });
-  R.scene.add(new THREE.HemisphereLight(new THREE.Color('#D8E4EF'), new THREE.Color('#4A5862'), 0.22));
-  { const up = new THREE.DirectionalLight(new THREE.Color('#A8B4BC'), 0.5); up.position.set(0.1, -0.6, 0.6); R.scene.add(up); }   /* light back off the snow, from below front */
+  /* round 3 (scorer: still no clear terminator): the key swings to the side (az 285) at
+     el 38 (lower kept the ground lit too little for the skids' casts), the sky fill halves, the lamp fill and env drop, so the barrel carries a hard terminator, a dark
+     core along its underside and the snow bounce reads as a separate reflected band. */
+  B.lamp(R, { az: 285, el: 38, intensity: 3.6, shadowSize: 0.9, fill: 0.08, env: 0.3, dist: 3, target: [-0.4, 0, 0.1] });
+  R.scene.add(new THREE.HemisphereLight(new THREE.Color('#D8E4EF'), new THREE.Color('#4A5862'), 0.11));
+  { const up = new THREE.DirectionalLight(new THREE.Color('#A8B4BC'), 0.38); up.position.set(0.1, -0.6, 0.6); R.scene.add(up); }   /* light back off the snow, from below front */
 
   /* the right-of-way: straight under the joint, then bending away into the distance */
   const ZF = 0.12, DEP = 3.0, WD = 3.2, HP = 0.10;
@@ -83,8 +86,15 @@ window.renderReady = (async () => {
       /* the cleared strip, graded snow and soil, 0.36 wide */
       g.save(); g.lineCap = 'round'; g.lineJoin = 'round';
       const trace = () => { g.beginPath(); cps.forEach((p, i) => i ? g.lineTo(X(p.x), Z(p.z)) : g.moveTo(X(p.x), Z(p.z))); };
-      trace(); g.strokeStyle = '#2E3A44'; g.lineWidth = 0.36 / WD * W; g.stroke();
-      trace(); g.strokeStyle = 'rgba(58,74,82,0.9)'; g.lineWidth = 0.26 / WD * W; g.stroke();
+      /* round 3 (scorer: a flat blue swoosh behind the open pipe end): the strip is no longer a
+         flat stroke. It is the same tussocked ground, only scraped: a scraped, paler soil and snow
+         wash broken by noise (about the old strip's value), so the textured ground continues behind the pipe */
+      g.save(); trace(); g.lineWidth = 0.34 / WD * W; g.strokeStyle = 'rgba(0,0,0,1)'; g.stroke(); g.globalCompositeOperation = 'source-atop'; g.restore();
+      { const im2 = g.getImageData(0, 0, W, H), d2 = im2.data, ref = img.data;
+        for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const k = (y * W + x) * 4; if (d2[k] > 8 || d2[k + 1] > 8) continue;
+          const n = AK.fbm2(x * 0.02, y * 0.02, { octaves: 3 }), t = AK.fbm2(x * 0.09, y * 0.09, { octaves: 2 });
+          d2[k] = ref[k] * 1.55 + 8 * n + 6 * t; d2[k + 1] = ref[k + 1] * 1.6 + 9 * n + 6 * t; d2[k + 2] = ref[k + 2] * 1.6 + 8 * n + 4 * t; }
+        g.putImageData(im2, 0, 0); }
       g.restore();
       /* value noise and a snow stipple of 2,400 dots on the strip */
       /* snow grain: fine dots and short smears (round 1: big flat discs read as sprinkles) */
