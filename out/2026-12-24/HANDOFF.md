@@ -8,3 +8,6 @@
 - Bootstrap complete; paid Gemini takes from 2026-12-12 in out/paid/carried/ (reuse first). run_cost phase 0 marked. Tree clean, nothing tracked to commit.
 - Scouts: morning found every beat thin; GCI part two, Petersburg, NMFS seal rule are spent. Go deep on primary sources dated Dec 22 to 24.
 - NEXT: PHASE 1 (craft refresh) step 1.
+- PHASE 1 DONE: 3 searches; knowledge/FIELD_NOTES.md gained "2026-12-24 (No.143, craft refresh)" (contact shadow = flush geometry first; fill a dead lower third with overlapping small near elements, not one big prop; LinkedIn nothing new). run_state craft_refresh done. run_cost phase 1 and phase 2 marked.
+- PHASE 2 step 1: six scout briefs written, out/2026-12-24/briefs/2-1-scout-{1..6}.md (1 maritime, 2 science = wave one, caps 30/min 4; 3 power, 4 policy, 5 field caps 20; 6 community cap 15; min 3). Fresh inputs in briefs/_shared/ (dedupe block incl. No.142, story_guard recent, feeds, coverage leads). agency_watch candidates EMPTY tonight.
+- NEXT: save each scout's JSON verbatim to out/2026-12-24/scouts/<beat>.json, then freshness_gate.py scouts (PHASE 2, after spawn); THIN scouts re-briefed once.

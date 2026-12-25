@@ -1,5 +1,5 @@
 # Scout brief: Beat F, Community signal [community]
-Run 2026-12-24, carousel No.142. Phase 2 (research sweep), second wave.
+Run 2026-12-24, carousel No.143. Phase 2 (research sweep), second wave.
 
 You are the `scout` agent (`.claude/agents/scout.md` holds your full rules and the return shape). You are a leaf worker: never spawn another agent, never write to the repo.
 
@@ -20,7 +20,7 @@ and then runs `python3 scripts/freshness_gate.py scouts --date 2026-12-24 --dir 
 
 ## Your beat
 
-Beat F, Community signal [community]: what Alaskans are actually discussing about tech and AI. Angles and salience only, never sole sourcing, and a community story still needs a dated primary event to be a candidate. REDDIT IS NOT REACHABLE FROM THIS ENVIRONMENT (WebFetch refuses www.reddit.com and old.reddit.com, and a site:reddit.com WebSearch returns results from everywhere except Reddit). ADN and Alaska Public Media refuse a fetch too (see config/sources.yaml). The reachable routes, in order: (1) minuted public testimony at assemblies, the RCA and legislative hearings, the highest-quality community signal this beat can get; (2) letters and op-eds in the Juneau Empire, Homer News and the Alaska Beacon feeds, the Alaska Landmine and Must Read Alaska; (3) Hacker News through the Algolia API, one query at most: https://hn.algolia.com/api/v1/search_by_date?query=Alaska&tags=(story,comment)&hitsPerPage=20
+Beat F, Community signal [community]: what Alaskans are actually discussing about tech and AI. Angles and salience only, never sole sourcing, and a community story still needs a dated primary event to be a candidate. REDDIT IS NOT REACHABLE FROM THIS ENVIRONMENT (WebFetch refuses www.reddit.com and old.reddit.com, and a `site:reddit.com` WebSearch returns results from everywhere except Reddit, measured twice on 2026-08-29). ADN and Alaska Public Media refuse a fetch too (2026-12-06, see sources.yaml). The reachable routes, in order: (1) minuted public testimony at assemblies, the RCA and legislative hearings, the highest-quality community signal this beat can get; (2) letters and op-eds in the Juneau Empire, Homer News and the Alaska Beacon feeds, the Alaska Landmine and Must Read Alaska; (3) Hacker News through the Algolia API, one query at most since it measured empty for Alaska on 2026-08-31: `https://hn.algolia.com/api/v1/search_by_date?query=Alaska&tags=(story,comment)&hitsPerPage=20`.
 
 ## Audience
 
@@ -28,27 +28,28 @@ Alaskans who follow policy, infrastructure, and tech: legislators, staffers, uti
 
 ## Seasonal Alaska context
 
-Christmas Eve, three days past the winter solstice: about 5h29m of light in Anchorage and polar
-night in Utqiagvik until about January 22nd. A very thin news cycle: state offices close for the
-December 25th holiday, so look for notices, RFPs, intents to award and checkbook entries posted
-before the break, year-end federal actions (NDAA follow-through, agency AI use-case inventories,
-DOE and NOAA notices), and court filings dated December 22nd to 24th. The 35th Legislature's first
-session convenes January 19th, 2027, with bill prefiling in early January; the governor's FY2028
-budget and capital list came out December 15th. Cook Inlet gas at winter peak demand (gas watch
-shows restrictions active). Bering Sea pollock A season opens January 20th; NPFMC next meets in
-February. Iditarod is in March. Military: winter training at JBER, Eielson and JPARC. PFD already
-paid in October. University of Alaska is between semesters.
+Christmas Eve night, three days past the winter solstice: about 5h29m of light in Anchorage, polar
+night in Utqiagvik until about January 22nd. The thinnest news night of the year: state offices
+closed December 25th, so look for notices, RFPs, intents to award, checkbook entries and court
+filings dated December 22nd to 24th, year-end federal actions (Federal Register, agency AI use-case
+inventories, DOE, NOAA, DoD), and anything that publishes on the 24th itself. The morning run found
+every beat thin and only two lead-eligible items, both now spent, so scouts should go deep on primary
+sources rather than wide on news. The 35th Legislature convenes January 19th, 2027, with prefiling in
+early January; the governor's FY2028 budget and capital list came out December 15th. Cook Inlet gas at
+winter peak demand. Bering Sea pollock A season opens January 20th; NPFMC meets in February.
+Military winter training at JBER, Eielson and JPARC. University of Alaska between semesters.
 
 ## Top 5 instincts (ledger/instincts.json, confidence >= 0.7; carried into every brief)
 
-1. A generated block pasted into a run record goes stale the moment another round runs: regenerate
+1. Apply grain as a small repeating tile (AK.grainTile), never a full-frame feTurbulence rect.
+2. Never treat a machine_qa PASS as composition approval; the pixel critics judge composition,
+   hierarchy and collision at full size and thumb size.
+3. Before rendering, sanity-check long serif/body copy line counts against any fixed-position labels,
+   bars or plates; DOM text overlaps pass machine QA but fail the eye.
+4. A generated block pasted into a run record goes stale the moment another round runs: regenerate
    gate_status lines at the LAST render, never hand-write them.
-2. AK.grainTile returns a data URL, not a canvas: grain is a DOM layer (CSS background, overlay,
-   opacity 0.05 to 0.12) over the art canvas, never a createPattern fill.
-3. d3 fitExtent preserves aspect: a one-axis projection fits normally, then remaps that axis.
-4. assets/js/akengrave.js needs akcolor.js loaded before it, always.
-5. A machine_qa PASS is not composition approval: pixel critics judge composition, hierarchy and
-   collision at full size and thumb size.
+5. A constraint you cannot point at is a constraint you invented: there is no context, token or
+   remaining-budget gate in this routine.
 
 ## THE SEARCH PROTOCOL (the same three steps for every scout; a scout that skips a step has not searched)
 
@@ -89,11 +90,13 @@ Closure Intelligence; No.132 Chugach Beluga River Unit to Hilcorp; No.133 DOH RF
 No.134 H.R. 2347 signed, sec. 2117; No.135 DOT&PF RFI 2527H198; No.136 PSMFC EM update to NPFMC;
 No.137 RCA docket U-26-030 Chugach LNG; No.138 AIDEA G26-17 Houston withdrawal; No.139 JBER Herrera
 sentencing; No.140 Cook Inlet Powerlink match / FY2028 capital list; No.141 NOAA AFSC deep learning
-seabed sonar (Gulf of Alaska, December 22nd feature).
+seabed sonar (Gulf of Alaska); No.142 NMFS final rule FR Doc. 2026-26056, Hilcorp ringed seal ITR
+with drone-assisted surveys (shipped this morning under 2026-12-22).
 
-Note: RCA comments on U-26-030 / U-26-031 closed December 23rd at 5 p.m., and CIPLink cable
-prequalification answers were due December 22nd. Either is a story only as an explicit UPDATE with
-a material new development.
+Already worked today by the morning run and NOT a lead tonight without a new development: ProPublica
+GCI part two (dedupe LIKELY DUPLICATE No.72/No.101), Petersburg Ord. 2026-24A (velocity pool),
+agency_watch candidates (empty this morning). RCA comments on U-26-030 / U-26-031 closed December
+23rd; CIPLink prequalification answers were due December 22nd: either only as an explicit UPDATE.
 
 ## ALREADY COVERED (`python3 scripts/dedupe_check.py --scout-brief --date 2026-12-24`, verbatim)
 
@@ -171,6 +174,10 @@ ALREADY COVERED in the last 30 days to 2026-12-24 (a new URL for the same story 
   topic: The Alaska Energy Authority still has $142.3 million of the Cook Inlet Powerlink's $206.5 million non-federal match to find after securing $64.2 million against a $206.5 million DOE award, and the governor's FY2028 capital ...
   entities: Alaska Energy Authority; AEA; Cook Inlet Powerlink; CIPLink; Cook Inlet; U.S. Department of Energy; Office of Management and Budget; Governor's FY2028 capital budget; Railbelt; Beluga; Soldotna; Addendum 04
   keywords: CIPLink unfunded match; $142.3 million; $206.5 million DOE award; $64.2 million secured; FY2028 capital list no CIPLink line; prequalification answers December 22nd; HVDC submarine cable; cable factory capacity 2027; Cook Inlet second transmission path
+- 2026-12-22 No.142: 60 to 120 meters up, drones join the seal watch.
+  topic: NMFS final rule FR Doc. 2026-26056 (published December 22nd, in force through December 22nd, 2031) lets drones fly the weekly ringed seal survey on Hilcorp Alaska's Beaufort Sea ice roads and trails: flown 60 to 120 meters up by ...
+  entities: NMFS; NOAA Fisheries; Hilcorp Alaska; Beaufort Sea; North Slope; ringed seal; Marine Mammal Commission; Federal Register
+  keywords: incidental take regulations; ringed seal survey by drone; 60 to 120 meters altitude; 50 meter seal buffer; 150 meter lair buffer; 15 meter marker; 800 meter stops; weekly survey; 13 takes a year; ice roads and trails; five year rule
 - 2026-12-23 No.141: About 12 percent error.
   topic: NOAA Fisheries' Alaska Fisheries Science Center (December 22nd feature) describes a deep learning model that reads Gulf of Alaska seabed type from fisheries survey sonar at about 12 percent error overall, about 94 percent ...
   entities: NOAA Fisheries; Alaska Fisheries Science Center; AFSC; Gulf of Alaska; Kodiak; Kenai; Limnology and Oceanography Methods; Agarwal; Rooper; Williams
@@ -263,30 +270,23 @@ EARLIER, 31 to 120 days back (ledger/topics.json binds a 90-day repeat rule: a l
 
 ## Every Alaska post on every platform, last 7 days (`python3 scripts/story_guard.py recent`, verbatim)
 
-A story in this block is not new. It is usable only as an UPDATE with a material new development dated inside 5 days.
-
 ```
-12-17  Alaska lawmakers plan bill on AI pricing from your data · Two Jobs 2 Anchorage lawmakers, Reps. Alyse Galvin a
-12-17,12-18,12-24  180 months. Prosecutors asked for 200 and the defense asked for 180. The court gave 180, the bottom of the 15 
-12-17  Two Jobs Two Jobs
-12-17  2 Anchorage lawmakers see promise and concern in the same AI. It can help keep ferries on time, they write. Th
-12-17  2 Anchorage lawmakers see promise and concern in the same AI. They say it can help keep ferries on time. Their
-12-17,12-18  $142.3 million unfunded. The December 15th capital list carries no CIPLink line. The Alaska Energy Authority s
-12-17,12-18  About $46 million for Alaska's state IT servers in the FY2028 budget adds no new line for AI The governor's FY
-12-17,12-18  December 15th, Alaska's governor said he's very interested in data center legislation, the Juneau Independent 
-12-17,12-18  AIDEA's new director is reviewing the Alaska Data Corporation's data center investments with the Attorney Gene
-12-17  Two Jobs 
-12-17  2 Anchorage lawmakers see promise and concern in the same AI. Helping ferries run on time, yes. Using your bro
-12-17  Two Jobs Two Jobs
-12-17  A data center drawing 5 MW or more at peak would get no land use permit in the Fairbanks North Star Borough un
-12-17  2 Anchorage lawmakers say the same AI that can help ferries run on time shouldn't use your browsing, location 
-12-17  $1 billion is the most the FTC has ever obtained for a COPPA Rule violation, and Google is paying it. The FTC 
+12-17,12-24  15 Years for a Former JBER Soldier in an AI Abuse Image Case 15 years in federal prison for a former JBER sold
+12-17  Google must pay $1 billion over Gemini and kids under 13 $1 billion is what Google must pay under an FTC order
+12-17  Fairbanks weighs a data center permit moratorium A data center drawing 5 MW or more at peak would get no land 
+12-18  December 15th, Alaska's governor said he's "very interested" in a law regulating data center development, the 
 12-18  35 pages, and Alaska's DMV bid for its at-home driver test sets no accuracy standard for the automated face ma
+12-18  $142.3 million is still missing from the Cook Inlet power link's match, and the governor's December 15th capit
+12-18  AIDEA's new director reviews Alaska data center investments $200 million in financial commitments since Octobe
+12-18  About $46 million keeps Alaska's state IT servers and licenses running in the FY2028 budget. Every new dollar 
 12-18  $10 is the fee for Alaska's at-home driver knowledge test today, per the State's bid. The vendor could charge 
+12-22,12-24  60 to 120 meters up, drones join the seal watch. NMFS final rule FR Doc. 2026-26056 (published December 22nd, 
+12-22,12-24  The Bar for These Ears 
 12-23,12-24  About 12 percent error. NOAA Fisheries' Alaska Fisheries Science Center (December 22nd feature) describes a de
 12-23,12-24  CLEAR opens its first Alaska lanes at Anchorage's airport, $219 a year at CLEAR's list price The Alaska Intern
 12-23,12-24  Alaska's Department of Law asks outside law firms how they use generative AI, 20 pages due January 12th A Dece
 12-23,12-24  Governor Kreiss-Tomkins's 2027 holiday card contest bars AI art, entries close December 31st The governor's fi
 12-23  A Photo Teaches the Echo 
-12-23  Homeschool students built a working sensor dashboard. Ten high school students from across rural Alaska spent
+12-23  Homeschool students built a working sensor dashboard. Ten high school students from across rural Alaska spent 
+12-24  $1.6 million, the biggest Year 2 rural health award in Alaska so far, comes with ears. The state health depart
 ```
