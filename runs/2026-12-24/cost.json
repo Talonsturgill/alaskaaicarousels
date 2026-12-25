@@ -1,19 +1,19 @@
 {
- "transcript_usd": 191.18,
+ "transcript_usd": 196.23,
  "cli_total_usd": null,
  "outside_transcripts_usd": null,
  "price_rows_to_check": [],
  "unpriced_models": [
   "claude-fable-5-2"
  ],
- "calls": 3476,
+ "calls": 3579,
  "review_usd": 23.27,
- "review_share": 0.122,
+ "review_share": 0.119,
  "review_cap": 0.1,
  "fact_check_usd": 7.22,
  "main_context": {
   "peak": 303409,
-  "mean": 194637,
+  "mean": 191041,
   "compactions": [
    {
     "at": "2026-12-25T08:20:10.948Z",
@@ -196,40 +196,40 @@
    "web_search": 0
   },
   "12": {
-   "calls": 4,
-   "usd": 0.16,
-   "input": 8,
-   "write_5m": 11599,
-   "write_1h": 0,
-   "read": 361397,
-   "output": 1482,
-   "thinking": 458,
+   "calls": 107,
+   "usd": 5.21,
+   "input": 211,
+   "write_5m": 317696,
+   "write_1h": 10659,
+   "read": 12042244,
+   "output": 68834,
+   "thinking": 20023,
    "web_search": 0
   }
  },
  "by_agent": {
   "main": {
-   "calls": 151,
+   "calls": 157,
    "usd": 0.0,
-   "input": 301,
+   "input": 312,
    "write_5m": 0,
-   "write_1h": 612284,
-   "read": 28777637,
-   "output": 89329,
-   "thinking": 9920,
+   "write_1h": 622943,
+   "read": 29370130,
+   "output": 91492,
+   "thinking": 10075,
    "web_search": 0
   },
   "phase-runner": {
-   "calls": 1455,
-   "usd": 80.67,
-   "input": 2885,
-   "write_5m": 5230981,
+   "calls": 1485,
+   "usd": 82.14,
+   "input": 2941,
+   "write_5m": 5350907,
    "write_1h": 0,
-   "read": 169569255,
-   "output": 1029548,
-   "thinking": 317044,
+   "read": 172251679,
+   "output": 1046345,
+   "thinking": 320200,
    "web_search": 0,
-   "spawns": 50
+   "spawns": 51
   },
   "scout": {
    "calls": 189,
@@ -422,29 +422,41 @@
    "thinking": 7224,
    "web_search": 0,
    "spawns": 3
+  },
+  "upgrade-engineer": {
+   "calls": 67,
+   "usd": 3.58,
+   "input": 136,
+   "write_5m": 186171,
+   "write_1h": 0,
+   "read": 8405930,
+   "output": 48392,
+   "thinking": 16254,
+   "web_search": 0,
+   "spawns": 1
   }
  },
  "by_model": {
   "claude-fable-5-2": {
-   "calls": 161,
+   "calls": 167,
    "usd": 0.0,
-   "input": 320,
+   "input": 331,
    "write_5m": 80483,
-   "write_1h": 612284,
-   "read": 29356158,
-   "output": 97777,
-   "thinking": 11961,
+   "write_1h": 622943,
+   "read": 29948651,
+   "output": 99940,
+   "thinking": 12116,
    "web_search": 0
   },
   "claude-opus-5-5": {
-   "calls": 3315,
-   "usd": 191.18,
-   "input": 6663,
-   "write_5m": 12703444,
+   "calls": 3412,
+   "usd": 196.23,
+   "input": 6855,
+   "write_5m": 13009541,
    "write_1h": 0,
-   "read": 336707275,
-   "output": 3014593,
-   "thinking": 1199559,
+   "read": 347795629,
+   "output": 3079782,
+   "thinking": 1218969,
    "web_search": 0
   }
  },
@@ -533,7 +545,7 @@
  "run_id": "2026-12-24",
  "session": "a59cbfb1-11a1-5b33-95ba-712e979c2b2d",
  "remote_session": "session_0169DKhepabWmw1QxoJrPPCZ",
- "generated_at": "2026-12-25T10:36:18+00:00",
+ "generated_at": "2026-12-25T10:58:08+00:00",
  "spawns_costliest": [
   {
    "agent": "phase-runner",
@@ -1208,5 +1220,5 @@
    "est_tokens": 262
   }
  ],
- "line": "The calls in this run's transcripts cost $191.18 up to this report, $0.00 in the main loop and $191.18 in subagents. Claude Code's own compaction and permission calls are not in them and are counted in the session total. Costliest phases were phase 7 at $106.12, phase 10 at $32.95, phase 6 at $14.12. The main context peaked at 303K tokens with 2 compactions. Review agents took $23.27, 12 percent of the transcripts, against the owner's cap of 10 percent, OVER THE CAP. Fact checks took $7.22. A price row needs checking for claude-fable-5-2."
+ "line": "The calls in this run's transcripts cost $196.23 up to this report, $0.00 in the main loop and $196.23 in subagents. Claude Code's own compaction and permission calls are not in them and are counted in the session total. Costliest phases were phase 7 at $106.12, phase 10 at $32.95, phase 6 at $14.12. The main context peaked at 303K tokens with 2 compactions. Review agents took $23.27, 12 percent of the transcripts, against the owner's cap of 10 percent, OVER THE CAP. Fact checks took $7.22. A price row needs checking for claude-fable-5-2."
 }
