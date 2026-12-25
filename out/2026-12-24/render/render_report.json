@@ -6518,25 +6518,9 @@
         "w": 1080,
         "h": 1350
       },
-      "akthree_audit": [
-        {
-          "kind": "ground_edge",
-          "name": "mesh 46",
-          "rays": 60,
-          "of": 180,
-          "surface_kept": 1,
-          "at": [
-            0.04,
-            0.97
-          ],
-          "footprint": [
-            2.2,
-            1.1
-          ]
-        }
-      ],
+      "akthree_audit": [],
       "upscaled_layers": [],
-      "render_ms": 22321,
+      "render_ms": 24767,
       "ok": true,
       "canvases": [
         {
@@ -6562,8 +6546,8 @@
       "map": null,
       "geo_loaded": false,
       "mem": {
-        "available_mb": 14776,
-        "peak_pss_mb": 2074
+        "available_mb": 14569,
+        "peak_pss_mb": 2824
       },
       "source": {
         "path": "/home/user/alaskaaicarousels/out/2026-12-24/slides/slide-01.html",
@@ -6583,7 +6567,7 @@
           },
           {
             "path": "assets/js/akstudy.js",
-            "sha1": "31175640c1ae2cb7d12208c9860f06506a06c054"
+            "sha1": "333fa1494f7dbbff472808756150ae7127c9e5dd"
           },
           {
             "path": "assets/js/akthree.js",
@@ -10292,7 +10276,7 @@
       },
       "akthree_audit": [],
       "upscaled_layers": [],
-      "render_ms": 22759,
+      "render_ms": 32645,
       "ok": true,
       "canvases": [
         {
@@ -10391,8 +10375,8 @@
       },
       "geo_loaded": true,
       "mem": {
-        "available_mb": 14224,
-        "peak_pss_mb": 1003
+        "available_mb": 12270,
+        "peak_pss_mb": 1062
       },
       "source": {
         "path": "/home/user/alaskaaicarousels/out/2026-12-24/slides/slide-02.html",
@@ -10420,7 +10404,7 @@
           },
           {
             "path": "assets/js/akstudy.js",
-            "sha1": "31175640c1ae2cb7d12208c9860f06506a06c054"
+            "sha1": "333fa1494f7dbbff472808756150ae7127c9e5dd"
           },
           {
             "path": "assets/js/aktype.js",
@@ -10821,10 +10805,10 @@
           "reads": "differ",
           "a": [
             [
-              705,
-              575,
+              745,
+              580,
               70,
-              70
+              60
             ]
           ],
           "b": [
@@ -17216,25 +17200,9 @@
         "w": 1080,
         "h": 1350
       },
-      "akthree_audit": [
-        {
-          "kind": "ground_edge",
-          "name": "mesh 46",
-          "rays": 36,
-          "of": 180,
-          "surface_kept": 1,
-          "at": [
-            0.04,
-            0.97
-          ],
-          "footprint": [
-            1.3,
-            0.9
-          ]
-        }
-      ],
+      "akthree_audit": [],
       "upscaled_layers": [],
-      "render_ms": 23170,
+      "render_ms": 29563,
       "ok": true,
       "canvases": [
         {
@@ -17309,12 +17277,12 @@
       "map": null,
       "geo_loaded": false,
       "mem": {
-        "available_mb": 14409,
-        "peak_pss_mb": 2288
+        "available_mb": 12904,
+        "peak_pss_mb": 2609
       },
       "source": {
         "path": "/home/user/alaskaaicarousels/out/2026-12-24/slides/slide-03.html",
-        "sha1": "dcb30aac3937e4638ccd6616c2d62e3b01e4ffe2",
+        "sha1": "261d36f198181ed2e9f9788d4db7aca8e10f9cfa",
         "assets": [
           {
             "path": "assets/fonts/fonts.css",
@@ -17326,7 +17294,7 @@
           },
           {
             "path": "assets/js/akstudy.js",
-            "sha1": "31175640c1ae2cb7d12208c9860f06506a06c054"
+            "sha1": "333fa1494f7dbbff472808756150ae7127c9e5dd"
           },
           {
             "path": "assets/js/akthree.js",
@@ -20862,25 +20830,9 @@
         "w": 1080,
         "h": 1350
       },
-      "akthree_audit": [
-        {
-          "kind": "ground_edge",
-          "name": "mesh 50",
-          "rays": 49,
-          "of": 180,
-          "surface_kept": 0.92,
-          "at": [
-            0.38,
-            0.97
-          ],
-          "footprint": [
-            2.4,
-            2
-          ]
-        }
-      ],
+      "akthree_audit": [],
       "upscaled_layers": [],
-      "render_ms": 26264,
+      "render_ms": 34583,
       "ok": true,
       "canvases": [
         {
@@ -20917,12 +20869,12 @@
       "map": null,
       "geo_loaded": false,
       "mem": {
-        "available_mb": 14020,
-        "peak_pss_mb": 2393
+        "available_mb": 11297,
+        "peak_pss_mb": 3135
       },
       "source": {
         "path": "/home/user/alaskaaicarousels/out/2026-12-24/slides/slide-04.html",
-        "sha1": "fa6b0a67378afa457fa920bb099ccfafadca0b1a",
+        "sha1": "9ccaf9c89804cbef6cc0fa291d0a3bc3f2aecb36",
         "assets": [
           {
             "path": "assets/fonts/fonts.css",
@@ -20934,7 +20886,7 @@
           },
           {
             "path": "assets/js/akstudy.js",
-            "sha1": "31175640c1ae2cb7d12208c9860f06506a06c054"
+            "sha1": "333fa1494f7dbbff472808756150ae7127c9e5dd"
           },
           {
             "path": "assets/js/akthree.js",
@@ -21382,16 +21334,16 @@
           "what": "a timber sleeper on the tundra",
           "shadow": [
             [
-              703,
-              830,
+              623,
+              816,
               26,
               10
             ]
           ],
           "ground": [
             [
-              703,
-              866,
+              531,
+              816,
               26,
               10
             ]
@@ -21401,16 +21353,16 @@
           "what": "a timber sleeper under the onshore lines",
           "shadow": [
             [
-              777,
-              834,
+              763,
+              820,
               26,
               10
             ]
           ],
           "ground": [
             [
-              777,
-              859,
+              718,
+              820,
               26,
               10
             ]
@@ -27519,25 +27471,9 @@
         "w": 1080,
         "h": 1350
       },
-      "akthree_audit": [
-        {
-          "kind": "ground_edge",
-          "name": "mesh 71",
-          "rays": 127,
-          "of": 180,
-          "surface_kept": 1,
-          "at": [
-            0.04,
-            0.97
-          ],
-          "footprint": [
-            0.8,
-            0.7
-          ]
-        }
-      ],
+      "akthree_audit": [],
       "upscaled_layers": [],
-      "render_ms": 25549,
+      "render_ms": 30637,
       "ok": true,
       "canvases": [
         {
@@ -27596,12 +27532,12 @@
       "map": null,
       "geo_loaded": false,
       "mem": {
-        "available_mb": 12840,
-        "peak_pss_mb": 2457
+        "available_mb": 11727,
+        "peak_pss_mb": 2709
       },
       "source": {
         "path": "/home/user/alaskaaicarousels/out/2026-12-24/slides/slide-05.html",
-        "sha1": "543317b8c42dd76c90ee381151342a4189282ce6",
+        "sha1": "cdc96a613da4d221ca4030cf5eb86dd0f1f29144",
         "assets": [
           {
             "path": "assets/fonts/fonts.css",
@@ -27613,7 +27549,7 @@
           },
           {
             "path": "assets/js/akstudy.js",
-            "sha1": "31175640c1ae2cb7d12208c9860f06506a06c054"
+            "sha1": "333fa1494f7dbbff472808756150ae7127c9e5dd"
           },
           {
             "path": "assets/js/akthree.js",
@@ -28002,16 +27938,16 @@
           "what": "the timber skid under the joint",
           "shadow": [
             [
-              466,
-              975,
+              431,
+              1022,
               26,
               10
             ]
           ],
           "ground": [
             [
-              403,
-              975,
+              341,
+              1022,
               26,
               10
             ]
@@ -31306,25 +31242,9 @@
         "w": 1080,
         "h": 1350
       },
-      "akthree_audit": [
-        {
-          "kind": "ground_edge",
-          "name": "mesh 50",
-          "rays": 37,
-          "of": 180,
-          "surface_kept": 0.98,
-          "at": [
-            0.13,
-            0.97
-          ],
-          "footprint": [
-            3.2,
-            3
-          ]
-        }
-      ],
+      "akthree_audit": [],
       "upscaled_layers": [],
-      "render_ms": 29898,
+      "render_ms": 30526,
       "ok": true,
       "canvases": [
         {
@@ -31367,12 +31287,12 @@
       "map": null,
       "geo_loaded": false,
       "mem": {
-        "available_mb": 12878,
-        "peak_pss_mb": 3112
+        "available_mb": 11757,
+        "peak_pss_mb": 2835
       },
       "source": {
         "path": "/home/user/alaskaaicarousels/out/2026-12-24/slides/slide-06.html",
-        "sha1": "808895064889b3f457ac7f0212002df0d58ac254",
+        "sha1": "3743bf83f09f0e40880e5b4dd62893b415dba77c",
         "assets": [
           {
             "path": "assets/fonts/fonts.css",
@@ -31384,7 +31304,7 @@
           },
           {
             "path": "assets/js/akstudy.js",
-            "sha1": "31175640c1ae2cb7d12208c9860f06506a06c054"
+            "sha1": "333fa1494f7dbbff472808756150ae7127c9e5dd"
           },
           {
             "path": "assets/js/akthree.js",
@@ -35272,7 +35192,7 @@
       },
       "akthree_audit": [],
       "upscaled_layers": [],
-      "render_ms": 20372,
+      "render_ms": 18393,
       "ok": true,
       "canvases": [
         {
@@ -35298,8 +35218,8 @@
       "map": null,
       "geo_loaded": false,
       "mem": {
-        "available_mb": 12579,
-        "peak_pss_mb": 1007
+        "available_mb": 14200,
+        "peak_pss_mb": 924
       },
       "source": {
         "path": "/home/user/alaskaaicarousels/out/2026-12-24/slides/slide-07.html",
@@ -35315,7 +35235,7 @@
           },
           {
             "path": "assets/js/akstudy.js",
-            "sha1": "31175640c1ae2cb7d12208c9860f06506a06c054"
+            "sha1": "333fa1494f7dbbff472808756150ae7127c9e5dd"
           },
           {
             "path": "assets/js/aktype.js",
@@ -44948,7 +44868,7 @@
       },
       "akthree_audit": [],
       "upscaled_layers": [],
-      "render_ms": 11189,
+      "render_ms": 9840,
       "ok": true,
       "canvases": [
         {
@@ -44974,8 +44894,8 @@
       "map": null,
       "geo_loaded": false,
       "mem": {
-        "available_mb": 12884,
-        "peak_pss_mb": 921
+        "available_mb": 14058,
+        "peak_pss_mb": 979
       },
       "source": {
         "path": "/home/user/alaskaaicarousels/out/2026-12-24/slides/slide-08.html",
@@ -44991,7 +44911,7 @@
           },
           {
             "path": "assets/js/akstudy.js",
-            "sha1": "31175640c1ae2cb7d12208c9860f06506a06c054"
+            "sha1": "333fa1494f7dbbff472808756150ae7127c9e5dd"
           },
           {
             "path": "assets/js/aktype.js",
@@ -51412,25 +51332,9 @@
         "w": 1080,
         "h": 1350
       },
-      "akthree_audit": [
-        {
-          "kind": "ground_edge",
-          "name": "mesh 46",
-          "rays": 60,
-          "of": 180,
-          "surface_kept": 1,
-          "at": [
-            0.04,
-            0.97
-          ],
-          "footprint": [
-            2.2,
-            1.5
-          ]
-        }
-      ],
+      "akthree_audit": [],
       "upscaled_layers": [],
-      "render_ms": 28411,
+      "render_ms": 25895,
       "ok": true,
       "canvases": [
         {
@@ -51456,8 +51360,8 @@
       "map": null,
       "geo_loaded": false,
       "mem": {
-        "available_mb": 13090,
-        "peak_pss_mb": 3094
+        "available_mb": 13922,
+        "peak_pss_mb": 2065
       },
       "source": {
         "path": "/home/user/alaskaaicarousels/out/2026-12-24/slides/slide-09.html",
@@ -51477,7 +51381,7 @@
           },
           {
             "path": "assets/js/akstudy.js",
-            "sha1": "31175640c1ae2cb7d12208c9860f06506a06c054"
+            "sha1": "333fa1494f7dbbff472808756150ae7127c9e5dd"
           },
           {
             "path": "assets/js/akthree.js",

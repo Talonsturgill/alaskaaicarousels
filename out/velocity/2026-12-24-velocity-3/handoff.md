@@ -133,3 +133,28 @@ reel_square.mp4 sound pass, motion pass (median 0.0813). `cut` (no --score): no 
 - Gemini takes: reel_voice.spent = (14, 43), unchanged; 4 left for the post.
 - Caption writer must not claim (adds to the list above): a dock exists or stands anywhere (it's a concept sketch); that the operator
   figure in the payoff is anyone real or that such flights happen now.
+
+## FIX round 3 (picture only, render in place), velocity-producer, 2026-12-25 ~09:15Z
+Zero Gemini takes (spent still (14, 43)), no voice, script or timing change, no revoice, no `submit`, nothing under room/ edited,
+working scene_plan.json and film.json untouched. Only custom/V3Slope.tsx changed. Nothing published, committed or scored.
+Cut 2 kept as reel_cut2.mp4 / reel_square_cut2.mp4, its stills in stills_cut2/ and stills_square_cut2/.
+1. T4 (s1a): the number panel (new NumCard) is drawn outside the camera push; 130 MILLION at 96 px (key number >= 90), pulse 1.03
+   (was 1.06 inside a 1.05 push), box x 205 to 875. Measured on rendered frames 0 to 86: orange text x 225 to 856, box at most
+   x 195 to 885 at the pulse peak (frame 74), inside 120 to 900 with 10 px to spare.
+2. s6a: the sight diagram was keyed to "rule" (31.48 s), after s6a ends (31.26 s), so it never read. It is now drawn with the page
+   (darker navy strokes, 8 px dashed circle, tinted, full pilot figure), the drone flies out of the circle across the shot.
+   NOT YET FINAL (a string already in the room's approved plan props, s6a) now enters 0.25 s after the PROPOSED stamp, 64 px white
+   on red #B3261E, x 260 to 820, y 997 to 1087, clear of the caption. No new words. See stills/f0920.png.
+   Plan note: the working/room plan still times the diagram on "rule" and NOT YET FINAL on "oh"; left as is (no submit at the cap).
+3. payoff_frame: the room's plan (from the locked brief) still says "drone docked on its station"; it can't change without
+   `submit` at the cap, so it stays stale. The picture has no dock; caption writers follow the must-not-claim list, not that text.
+4. Square: reel_square.mp4 built by the kit itself (`video_kit.py voice --square-out`, deck_reel square_cut, pillarbox look) in the
+   same pass as reel.mp4, so reel_square.mp4.reel.json was written by the pipeline (its sha256 = the file's). The plain ffmpeg crop
+   (y 200 to 1280 of the new reel.mp4) is kept only as reel_square_crop.mp4, not for publishing.
+Checks: sound_check and motion_check exit 0 on both (reel.mp4 -16.0 LUFS, voice 22.1 dB over music, motion median 0.0504).
+`cut` (no --score): exit 0, no hard fails, transcript 0.94, released at the cap; `status` names released sha dd835cb0... (review_round 4).
+- reel.mp4 sha256 dd835cb04695a3ec5e28f089fddc4f8e1c550835b99e73a339b6814a84309ee5, 35.80 s, 1074 frames, 1080x1920
+- reel_square.mp4 sha256 854c2d2b0108f099b7bba7713b35bd3380ff0247106720afb82b6baa322b9ce2, 35.80 s, 1080x1080
+- pin.jpg unchanged (its art is s6b, untouched): 338520666a3ddfd9dec1fc742a965a7eb463af12e5dd20637918b5a86c5afa0b
+- Stills re-extracted from the new cuts: stills/index.json and stills_square/index.json (frames 0, 80, 225, 310, 435, 500, 560,
+  670, 760, 870, 920, 1040, 1073). cut log: cut_out3.txt.

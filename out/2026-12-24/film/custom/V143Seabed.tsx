@@ -68,7 +68,7 @@ const V143Seabed: React.FC<Props> = ({film, shot, frame}) => {
             r={8 + 14 * puff} fill={C.label} opacity={0.4 * (1 - puff)} />
         ))}
       </g>
-      <Locator x={600} y={262} w={280} h={240} op={1} />
+      <Locator x={540} y={262} w={340} h={240} op={1} />
     </svg>
   );
 };

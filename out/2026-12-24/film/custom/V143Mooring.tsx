@@ -168,7 +168,7 @@ const V143Mooring: React.FC<Props> = ({film, shot, frame}) => {
       <g transform={`translate(${CX},${CY}) scale(${z}) translate(${-CX},${-CY})`}>
         {/* slate plinth, the lit pool, its ground carried to the foot of the frame */}
         <rect x={-200} y={180} width={1480} height={2400} fill="url(#v143pool)" />
-        <Caustics frame={frame} x={-200} y={200} w={1480} h={1250} n={16} op={0.26} amp={18} />
+        <Caustics frame={frame} x={-200} y={200} w={1480} h={1250} n={18} op={0.38} amp={22} speed={0.17} color="#7C9C99" />
         {id === 's1-c' && ringP > 0 && (
           <circle cx={CX} cy={CY} r={ringR} fill={C.white} fillOpacity={0.06 * ringP} stroke={C.snow} strokeWidth={4}
             strokeDasharray={`${circ * ringP} ${circ}`} transform={`rotate(-90 ${CX} ${CY})`} />
@@ -241,7 +241,7 @@ const V143Mooring: React.FC<Props> = ({film, shot, frame}) => {
           <Lbl x={150} y={490} text="ACRES" />
         </g>
       )}
-      {(id === 's1-a' || id === 's1-c') && <Locator x={600} y={262} w={280} h={240} op={locOp} s={mix(1.15, 1, cl(locP))} />}
+      {(id === 's1-a' || id === 's1-c') && <Locator x={540} y={262} w={340} h={240} op={locOp} s={mix(1.15, 1, cl(locP))} />}
       {/* s6-a the gold deadline, in the band frame 0 gives the tally and the locator */}
       {id === 's6-a' && (
         <g>

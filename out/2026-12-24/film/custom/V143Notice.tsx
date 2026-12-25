@@ -104,7 +104,7 @@ const V143Notice: React.FC<Props> = ({film, shot, frame}) => {
         </g>
       </g>
       {id === 's2-a' && locOp > 0 && (
-        <Locator x={mix(600, 370, dock)} y={mix(262, 414, dock)} w={280} h={240} op={locOp * (1 - 0.85 * dock)} s={mix(1, 0.35, dock)} />
+        <Locator x={mix(540, 340, dock)} y={mix(262, 414, dock)} w={340} h={240} op={locOp * (1 - 0.85 * dock)} s={mix(1, 0.35, dock)} />
       )}
     </svg>
   );

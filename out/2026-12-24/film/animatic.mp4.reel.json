@@ -1,26 +1,26 @@
 {
   "path": "out/2026-12-24/film/animatic.mp4",
-  "seconds": 35.9,
+  "seconds": 35.47,
   "width": 1080,
   "height": 1920,
   "film": "out/2026-12-24/film/animatic_silent.mp4",
   "slides": 0,
   "starts": [
     0.15,
-    5.31,
-    11.56,
-    17.08,
-    22.41,
-    27.96
+    5.22,
+    11.36,
+    16.84,
+    22.07,
+    27.54
   ],
   "audio": true,
-  "music": "Blue Feather",
-  "track_id": "blue_feather",
+  "music": "VHS Sample Pack Demo",
+  "track_id": "silent_partner_vhs",
   "music_log": "off",
-  "credit": "Music \"Blue Feather\" by Kevin MacLeod (incompetech.com) / Licensed under CC BY 4.0, creativecommons.org/licenses/by/4.0 / Trimmed and mixed for this video",
+  "credit": "Music \"VHS Sample Pack Demo\" by Tha Silent Partner (Internet Archive) / Licensed under CC BY 3.0, creativecommons.org/licenses/by/3.0 / Trimmed and mixed for this video",
   "credit_drawn": true,
-  "credit_from_s": 34.42,
-  "credit_drawn_text": "Music \"Blue Feather\" by Kevin MacLeod / incompetech.com, CC BY 4.0, trimmed",
+  "credit_from_s": 33.98,
+  "credit_drawn_text": "Music \"VHS Sample Pack Demo\" by Tha Silent Partner / Internet Archive, CC BY 3.0, trimmed",
   "voice": "Sulafat via gemini-3.1-flash-tts-preview",
   "narration_source": "out/2026-12-24/narration.json",
   "narration": [
@@ -39,40 +39,36 @@
     "Still, 7.7 miles of new 12-inch pipeline would be built onshore.",
     "So those anchors are still only planned, and comments to FERC close 5 p.m. Eastern January 15th."
   ],
-  "voice_seconds": 32.62,
+  "voice_seconds": 32.23,
   "voice_lufs": -15.9,
   "music_under_voice_lufs": -38.9,
-  "music_in_pauses_lufs": -42.8,
+  "music_in_pauses_lufs": -47.5,
   "voice_over_music_db": 23.0,
-  "bed_offset_seconds": 17.16,
-  "real_ending": false,
+  "bed_offset_seconds": 69.64,
+  "real_ending": true,
   "drop_at_s": null,
-  "duck_db": -3.9,
-  "pause_under_voice_db": 26.9,
+  "duck_db": -8.6,
+  "pause_under_voice_db": 31.6,
   "voiced": [
     [
-      0.26,
-      4.96
+      0.2,
+      4.88
     ],
     [
-      5.44,
-      11.2
+      5.26,
+      11.02
     ],
     [
-      11.62,
-      16.72
+      11.4,
+      16.5
     ],
     [
-      17.1,
-      22.04
+      16.86,
+      26.96
     ],
     [
-      22.44,
-      27.3
-    ],
-    [
-      28.0,
-      34.52
+      27.58,
+      34.1
     ]
   ],
   "effects": 6,
@@ -80,40 +76,40 @@
   "motion_check": "pass",
   "contact_sheet": "out/2026-12-24/film/animatic.mp4.sheet.jpg",
   "motion": {
-    "seconds_sampled": 36.0,
-    "samples": 72,
-    "mean_frame_change": 7.93,
-    "mean_change_after_pan_zoom": 8.0,
-    "cuts": 9,
+    "seconds_sampled": 35.5,
+    "samples": 71,
+    "mean_frame_change": 8.88,
+    "mean_change_after_pan_zoom": 9.41,
+    "cuts": 10,
     "compositions": 10,
     "composition_seconds": [
       2.0,
       1.5,
       2.0,
-      2.5,
-      4.0,
-      1.5,
-      4.0,
-      7.0,
+      6.0,
       3.5,
-      8.0
+      2.0,
+      3.5,
+      1.5,
+      5.5,
+      7.5
     ],
-    "dominant_share": 0.222,
-    "live_motion_median": 0.049,
-    "live_motion_mean": 0.0658,
+    "dominant_share": 0.211,
+    "live_motion_median": 0.0802,
+    "live_motion_mean": 0.0943,
     "black_seconds": 0.0,
     "opening_first_frame_black": false,
-    "opening_first_second_motion": 0.0733,
-    "opening_live_motion_median": 0.0741
+    "opening_first_second_motion": 0.1329,
+    "opening_live_motion_median": 0.1328
   },
   "sound": {
     "integrated_lufs": -15.9,
     "true_peak_dbtp": -1.9,
-    "first_second_lufs": -16.7,
-    "longest_silence_seconds": 0.4,
-    "bed_jump_db": -0.4,
+    "first_second_lufs": -16.3,
+    "longest_silence_seconds": 0.0,
+    "bed_jump_db": -0.5,
     "voice_over_music_db": 22.4
   },
   "lufs": -15.9,
-  "sha256": "c664bf09560b70cc2eb5143d651eb0ed60c15f5c0b6548b095ebdd0538d2c558"
+  "sha256": "ed0576c47ac29937d918cdd0dde5de0833b0e4f868509e3871c74921f1f042c4"
 }

@@ -3,7 +3,7 @@
  "version": 1,
  "edition": "2026-12-24",
  "lane": "deck",
- "round": "animatic",
+ "round": "room",
  "attempt": 2,
  "debate_round": 0,
  "cut_round": 0,
@@ -121,14 +121,19 @@
    "event": "plan validated",
    "plan_sha": "02863a0617a4a51fc4488cd05ba038ac377869ab7ac6235c43fc159d63dbc66f",
    "scored_notes": 3
+  },
+  {
+   "at": "2026-12-25T09:15:18Z",
+   "round": "room",
+   "event": "animatic measured"
   }
  ],
  "review_round": 0,
  "cuts": [],
  "panel": "full",
  "voice_lines": 6,
- "notes_plan_sha": "25255fac5f2fb662d8fe76393ad52e3c0bdafeca61e30db061d2921974e4e73c",
- "animatic_plan_sha": null,
+ "notes_plan_sha": "02863a0617a4a51fc4488cd05ba038ac377869ab7ac6235c43fc159d63dbc66f",
+ "animatic_plan_sha": "02863a0617a4a51fc4488cd05ba038ac377869ab7ac6235c43fc159d63dbc66f",
  "needs_replan": false,
  "panel_done": true,
  "director": "director",

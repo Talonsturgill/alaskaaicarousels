@@ -17,10 +17,10 @@
   "music": "Walking In Like You Own The Place",
   "track_id": "punch_deck_walking_in",
   "music_log": "kept",
-  "credit": "Music \"Walking In Like You Own The Place\" by Punch Deck (Punch Deck) / Licensed under CC BY 4.0, creativecommons.org/licenses/by/4.0 / Trimmed and mixed for this video",
+  "credit": "Music \"Walking In Like You Own The Place\" by Punch Deck (Internet Archive) / Licensed under CC BY 4.0, creativecommons.org/licenses/by/4.0 / Trimmed and mixed for this video",
   "credit_drawn": true,
   "credit_from_s": 37.13,
-  "credit_drawn_text": "Music \"Walking In Like You Own The Place\" by Punch Deck / Punch Deck, CC BY 4.0, trimmed",
+  "credit_drawn_text": "Music \"Walking In Like You Own The Place\" by Punch Deck / Internet Archive, CC BY 4.0, trimmed",
   "voice": "Sulafat via gemini-3.1-flash-tts-preview",
   "narration_source": "out/velocity/2026-12-24-velocity-1/narration.json",
   "narration": [
@@ -78,14 +78,14 @@
   "effects": 6,
   "sound_check": "pass",
   "motion_check": "pass",
-  "contact_sheet": "out/velocity/2026-12-24-velocity-1/reel.mp4.sheet.jpg",
+  "contact_sheet": "/tmp/claude-0/-home-user-alaskaaicarousels/a59cbfb1-11a1-5b33-95ba-712e979c2b2d/scratchpad/v1tall/reel.mp4.sheet.jpg",
   "motion": {
     "seconds_sampled": 38.5,
     "samples": 77,
-    "mean_frame_change": 14.55,
-    "mean_change_after_pan_zoom": 15.04,
-    "cuts": 10,
-    "compositions": 10,
+    "mean_frame_change": 14.5,
+    "mean_change_after_pan_zoom": 15.0,
+    "cuts": 11,
+    "compositions": 11,
     "composition_seconds": [
       3.0,
       3.0,
@@ -94,17 +94,18 @@
       1.5,
       6.0,
       4.5,
-      6.0,
+      1.5,
+      4.5,
       3.0,
       4.5
     ],
     "dominant_share": 0.156,
-    "live_motion_median": 0.0407,
-    "live_motion_mean": 0.0527,
+    "live_motion_median": 0.0413,
+    "live_motion_mean": 0.0535,
     "black_seconds": 0.0,
     "opening_first_frame_black": false,
-    "opening_first_second_motion": 0.0553,
-    "opening_live_motion_median": 0.0447
+    "opening_first_second_motion": 0.0822,
+    "opening_live_motion_median": 0.052
   },
   "sound": {
     "integrated_lufs": -16.0,
@@ -115,5 +116,5 @@
     "voice_over_music_db": 22.0
   },
   "lufs": -16.0,
-  "sha256": "ab6175fb80381400adda6cef8de43f4cfe01ecb5a46e9a674341b3dd56fd75c3"
+  "sha256": "641217f9db8b4eb37a39ce145e0406ca0271207eb8a0b9db8ca3be44dcd1d30f"
 }

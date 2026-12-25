@@ -17,3 +17,5 @@ Gates run 2026-12-25 UTC. velocity.py copy-check on all files: "copy rules OK". 
 - pinterest_title.txt: 58 chars, opens "Alaska". caption_gate pinterest title: 0 blocks, 0 fixes.
 
 Softening held: C17 is written as "the proposal mentions unmanned and self-driving vehicles", never as the rule's stated reason. C23's 70 million acres is always "BLM says it manages" in Alaska, never the rule's count.
+
+FIX round 4 caption pass (runner, 2026-12-25 ~09:15Z): instagram, threads and facebook now say "BLM says it will email about 200 Alaska Native Corporations to offer consultation" (C19, a plan); bluesky attributes the 70 million acres to BLM (C23); linkedin drops "nationwide" and linkedin and youtube drop "water or other natural terrain" (no claim; C16 says land). Originals in ../captions_before_fix4/. copy-check OK, style_lint clean, caption_gate 0 fixes 0 blocks on all 12 gated files.

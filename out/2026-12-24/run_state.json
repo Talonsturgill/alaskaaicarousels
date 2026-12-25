@@ -53,7 +53,14 @@
       ],
       "note": "qa.py exit 0 (WARN, 0 fails), bespoke_check PASS 0.090, dossier_check 0 fails"
     },
-    "pixel_review": "in_progress: step 1 assemble and 1b reconcile done; pixel-critic briefs written to out/2026-12-24/briefs/8-2-pixel-critic-*.md",
+    "pixel_review": {
+      "status": "done",
+      "note": "round 1 critics + round 1 fixes applied (akstudy.js deck-wide + all 9 slides); run_cost review-room AT CAP (10.8%), so no round 2 and no flow critic: ship best version, shortfalls to scorer+email",
+      "artifacts": [
+        "out/2026-12-24/pixel_review/round1-critic-1..5.json",
+        "out/2026-12-24/final/"
+      ]
+    },
     "flow_review": "pending",
     "assemble": "pending",
     "scoring": "pending",

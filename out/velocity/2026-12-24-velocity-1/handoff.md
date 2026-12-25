@@ -151,3 +151,30 @@ Picture and sound only. Voice, words, the 12 cut times, the room's scene_plan.js
 
 ## Gemini takes left
 reel_voice.spent = (13, 43), unchanged: 5 left for this post. No take spent in this round.
+
+# handoff: FIX round 4 done (velocity-producer, final fact-check flags, corrected render at the cap), 2026-12-25 09:09Z
+
+Picture only, for the three flags in final_fact_check.json. Voice, script, words, the 12 cut times, scene_plan.json, film.json and the room's files were not changed. No `submit`, no revoice, no Gemini take. Every change is in custom/V1Ohv.tsx (installed into out/velocity/engine/video-engine), then render, voice and crop in place. The round 3 cut is kept at reel_cut3.mp4 (sha 70a80bad...).
+
+## Each flag and what was done
+1. pin.jpg: title is now "Alaska in BLM's proposed OHV rule" ("national" dropped). It wraps as "Alaska in BLM's" / "proposed OHV rule", so "BLM's" ends its line and the apostrophe draws straight. Number "70 million", label "acres BLM manages in Alaska", kicker "Comments due Feb 26", same pin_art.png. Pinterest route not changed (link https://alaskaaihq.com/, board null).
+2. s5a (about 25.1 to 26.6 s): the card now reads BLM (seal) / OFFER / TO CONSULT at 48 px, with a dashed gold PLANNED chip (48 px) on its corner. It stays at full size and never lands: no drop onto an office, no lit windows, no neighbour cascade, no landing ripple. On "email" five dashed gold routes reach from the card toward the row of five offices and stop short of them (the dashes march, the card floats), so the offer reads as planned, not sent or answered. All office windows stay dark. s5b: the notice no longer flies into the grid, and the 200 dots light in reading order (a count to ABOUT 200, not scattered replies). The whoosh sfx at 26.028 is unchanged.
+3. Map (s1a, s1b, s6b): the orange share blob is gone. The 70 million acres are an even orange diagonal hatch across the whole outline that drifts slowly, under the always-on ILLUSTRATION tag: no fraction, no location, no new label. Frame 0 shows the hatch pale; on "seventy" it turns full strength and the outline rim flashes white (f0000 vs f0040 differ). The unsourced "where BLM land mostly lies" code comment is removed.
+
+## Checks
+- First render after the s5a change failed motion (live motion median 3.9 percent, want 4). Added the hatch drift, marching route dashes and a gentle card float. Re-render passed.
+- reel.mp4: 38.7 s, 1161 frames, 1080x1920. sound_check pass (-16.0 LUFS, voice over music 22.0 dB, 6 effects). motion_check pass (live motion median 0.0413, dominant share 0.156, 11 compositions).
+- reel_square.mp4: true 1080x1080 crop of reel.mp4 (window y 200 to 1280, audio copied, stem reel_square.mp4.voice.flac = the reel stem). 1161 frames. sound_check pass, motion_check pass (median 0.0756).
+- Voice remixed through `video_kit.py voice` (logged, track punch_deck_walking_in kept, cached takes only).
+- `director_room.py cut 2026-12-24-velocity-1 .../reel.mp4 --stem .../reel.mp4.voice.flac --square .../reel_square.mp4` (no --score): next `passed`, released at the cap. `status` last event sha256 cc7f01b5... = the new reel.mp4. cut_round 4, review_round 6.
+
+## Final
+- reel.mp4 sha256 cc7f01b590477237ba8c3d5c2e76950fc32bbbccd1abb4b9e19d767a366d2427
+- reel_square.mp4 sha256 387da54ce43e1a87d6108c0d56473b034dd1166d79fc29efc0cd97003cd983b6
+- pin.jpg sha256 9abc309dac900756b0ebab89a90c275ada198f74b9e7a4e39a7e22f209c60159
+- Stills from the NEW cuts: stills/index.json and stills_square/index.json (same 32 frames as round 3, frame 0 included).
+- Map declaration: outline at x 200, y 530, w 680, no labels, no boundaries; the hatch is an even illustration of the 70 million acres, never a location or a share.
+- Caption writer: never say "national" (no claim), never say BLM consulted, notified, emailed or reached ANCs (C19: it says it WILL email about 200 to offer consultation), never caption the map as where BLM land is or as a fraction of Alaska.
+
+## Gemini takes left
+reel_voice.spent = (13, 43), unchanged: 5 left for this post. No take spent in this round.
