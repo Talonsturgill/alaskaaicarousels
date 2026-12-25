@@ -3,13 +3,13 @@
  "version": 1,
  "edition": "2026-12-24-velocity-1",
  "lane": "velocity",
- "round": "voice",
+ "round": "plan",
  "attempt": 1,
  "debate_round": 0,
  "cut_round": 0,
  "suspicious": false,
  "plan_sha": null,
- "voice_sha": null,
+ "voice_sha": "af0f64d68f1d33d72e1d72c27fa35ee954a9b122bf7d343f085e6c08932cc00b",
  "plan_verdict": null,
  "final": {},
  "history": [
@@ -30,10 +30,22 @@
    "round": "voice",
    "event": "beats broken",
    "beats": 6
+  },
+  {
+   "at": "2026-12-25T07:33:24Z",
+   "round": "plan",
+   "event": "voice locked",
+   "voice_sha": "af0f64d68f1d33d72e1d72c27fa35ee954a9b122bf7d343f085e6c08932cc00b",
+   "seconds": 37.28,
+   "notes": [
+    "locked over budget: A11: the takes read at 145 words a minute; the voice locks only at 160 to 185. Voice the lines again (reel_voice asks for about 170), never time-stretch",
+    "locked over budget: L3: the voice runs 37.28s; a velocity film is 35s at most. Cut words, never speed up"
+   ]
   }
  ],
  "review_round": 0,
  "cuts": [],
  "panel": "judge",
- "deadline_utc": "2026-12-25T10:17:43Z"
+ "deadline_utc": "2026-12-25T10:17:43Z",
+ "voice_lines": 6
 }

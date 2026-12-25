@@ -1,0 +1,793 @@
+{
+ "kind": "voice_timing",
+ "version": 1,
+ "voice_sha256": "af0f64d68f1d33d72e1d72c27fa35ee954a9b122bf7d343f085e6c08932cc00b",
+ "locked_utc": "2026-12-25T07:33:24Z",
+ "voice": "Sulafat",
+ "narration_sha256": "374c69595816fe392c1b201ee088cb09a53d5bd649419a0016da07a86a283527",
+ "pauses": [
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.7
+ ],
+ "takes_sha256": "53933638359f21c31dcbdc2b0cf14908fbb0432d920ef4134e64ff791ec6a154",
+ "lead_s": 0.15,
+ "gap_s": 0.3,
+ "method": "syllable_estimate",
+ "lines": [
+  {
+   "index": 0,
+   "text": "Alaska riders on seventy million acres of BLM land face a new proposed federal vehicle rule.",
+   "start_s": 0.15,
+   "end_s": 5.97,
+   "take": "/home/user/velocity-worktree/.tmp/reel-voice/8541a06311039d54cf75.wav",
+   "seconds": 5.82
+  },
+  {
+   "index": 1,
+   "text": "But the definition BLM filed December twenty third covers any manned and unmanned motorized vehicle.",
+   "start_s": 6.27,
+   "end_s": 12.59,
+   "take": "/home/user/velocity-worktree/.tmp/reel-voice/c4c203e46f6bbc5932ec.wav",
+   "seconds": 6.32
+  },
+  {
+   "index": 2,
+   "text": "That means unmanned and self-driving vehicles are among the machines the proposal addresses.",
+   "start_s": 12.89,
+   "end_s": 17.76,
+   "take": "/home/user/velocity-worktree/.tmp/reel-voice/0797f269c374a3423118.wav",
+   "seconds": 4.87
+  },
+  {
+   "index": 3,
+   "text": "Yet the definition lists seven exclusions, including emergency vehicles in emergency use and powered wheelchairs.",
+   "start_s": 18.06,
+   "end_s": 24.83,
+   "take": "/home/user/velocity-worktree/.tmp/reel-voice/d6583c69c980f53e4430.wav",
+   "seconds": 6.77
+  },
+  {
+   "index": 4,
+   "text": "Now BLM says it will email about two hundred Alaska Native Corporations to offer consultation.",
+   "start_s": 25.13,
+   "end_s": 30.16,
+   "take": "/home/user/velocity-worktree/.tmp/reel-voice/e21d05aafd8b01406856.wav",
+   "seconds": 5.03
+  },
+  {
+   "index": 5,
+   "text": "Still, any Alaskan who rides, flies or works this land can comment until February twenty sixth.",
+   "start_s": 30.86,
+   "end_s": 37.28,
+   "take": "/home/user/velocity-worktree/.tmp/reel-voice/5447ddd545fab96c978e.wav",
+   "seconds": 6.42
+  }
+ ],
+ "words": [
+  {
+   "w": "Alaska",
+   "norm": "alaska",
+   "start_s": 0.15,
+   "end_s": 0.732,
+   "line": 0,
+   "i": 0
+  },
+  {
+   "w": "riders",
+   "norm": "riders",
+   "start_s": 0.732,
+   "end_s": 1.12,
+   "line": 0,
+   "i": 1
+  },
+  {
+   "w": "on",
+   "norm": "on",
+   "start_s": 1.12,
+   "end_s": 1.314,
+   "line": 0,
+   "i": 2
+  },
+  {
+   "w": "seventy",
+   "norm": "seventy",
+   "start_s": 1.314,
+   "end_s": 1.896,
+   "line": 0,
+   "i": 3
+  },
+  {
+   "w": "million",
+   "norm": "million",
+   "start_s": 1.896,
+   "end_s": 2.284,
+   "line": 0,
+   "i": 4
+  },
+  {
+   "w": "acres",
+   "norm": "acres",
+   "start_s": 2.284,
+   "end_s": 2.672,
+   "line": 0,
+   "i": 5
+  },
+  {
+   "w": "of",
+   "norm": "of",
+   "start_s": 2.672,
+   "end_s": 2.866,
+   "line": 0,
+   "i": 6
+  },
+  {
+   "w": "BLM",
+   "norm": "blm",
+   "start_s": 2.866,
+   "end_s": 3.06,
+   "line": 0,
+   "i": 7
+  },
+  {
+   "w": "land",
+   "norm": "land",
+   "start_s": 3.06,
+   "end_s": 3.254,
+   "line": 0,
+   "i": 8
+  },
+  {
+   "w": "face",
+   "norm": "face",
+   "start_s": 3.254,
+   "end_s": 3.448,
+   "line": 0,
+   "i": 9
+  },
+  {
+   "w": "a",
+   "norm": "a",
+   "start_s": 3.448,
+   "end_s": 3.642,
+   "line": 0,
+   "i": 10
+  },
+  {
+   "w": "new",
+   "norm": "new",
+   "start_s": 3.642,
+   "end_s": 3.836,
+   "line": 0,
+   "i": 11
+  },
+  {
+   "w": "proposed",
+   "norm": "proposed",
+   "start_s": 3.836,
+   "end_s": 4.418,
+   "line": 0,
+   "i": 12
+  },
+  {
+   "w": "federal",
+   "norm": "federal",
+   "start_s": 4.418,
+   "end_s": 5.0,
+   "line": 0,
+   "i": 13
+  },
+  {
+   "w": "vehicle",
+   "norm": "vehicle",
+   "start_s": 5.0,
+   "end_s": 5.582,
+   "line": 0,
+   "i": 14
+  },
+  {
+   "w": "rule",
+   "norm": "rule",
+   "start_s": 5.582,
+   "end_s": 5.97,
+   "line": 0,
+   "i": 15
+  },
+  {
+   "w": "But",
+   "norm": "but",
+   "start_s": 6.27,
+   "end_s": 6.468,
+   "line": 1,
+   "i": 16
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 6.468,
+   "end_s": 6.665,
+   "line": 1,
+   "i": 17
+  },
+  {
+   "w": "definition",
+   "norm": "definition",
+   "start_s": 6.665,
+   "end_s": 7.455,
+   "line": 1,
+   "i": 18
+  },
+  {
+   "w": "BLM",
+   "norm": "blm",
+   "start_s": 7.455,
+   "end_s": 7.652,
+   "line": 1,
+   "i": 19
+  },
+  {
+   "w": "filed",
+   "norm": "filed",
+   "start_s": 7.652,
+   "end_s": 8.047,
+   "line": 1,
+   "i": 20
+  },
+  {
+   "w": "December",
+   "norm": "december",
+   "start_s": 8.047,
+   "end_s": 8.64,
+   "line": 1,
+   "i": 21
+  },
+  {
+   "w": "twenty",
+   "norm": "twenty",
+   "start_s": 8.64,
+   "end_s": 9.035,
+   "line": 1,
+   "i": 22
+  },
+  {
+   "w": "third",
+   "norm": "third",
+   "start_s": 9.035,
+   "end_s": 9.232,
+   "line": 1,
+   "i": 23
+  },
+  {
+   "w": "covers",
+   "norm": "covers",
+   "start_s": 9.232,
+   "end_s": 9.627,
+   "line": 1,
+   "i": 24
+  },
+  {
+   "w": "any",
+   "norm": "any",
+   "start_s": 9.627,
+   "end_s": 10.022,
+   "line": 1,
+   "i": 25
+  },
+  {
+   "w": "manned",
+   "norm": "manned",
+   "start_s": 10.022,
+   "end_s": 10.417,
+   "line": 1,
+   "i": 26
+  },
+  {
+   "w": "and",
+   "norm": "and",
+   "start_s": 10.417,
+   "end_s": 10.615,
+   "line": 1,
+   "i": 27
+  },
+  {
+   "w": "unmanned",
+   "norm": "unmanned",
+   "start_s": 10.615,
+   "end_s": 11.207,
+   "line": 1,
+   "i": 28
+  },
+  {
+   "w": "motorized",
+   "norm": "motorized",
+   "start_s": 11.207,
+   "end_s": 11.997,
+   "line": 1,
+   "i": 29
+  },
+  {
+   "w": "vehicle",
+   "norm": "vehicle",
+   "start_s": 11.997,
+   "end_s": 12.59,
+   "line": 1,
+   "i": 30
+  },
+  {
+   "w": "That",
+   "norm": "that",
+   "start_s": 12.89,
+   "end_s": 13.077,
+   "line": 2,
+   "i": 31
+  },
+  {
+   "w": "means",
+   "norm": "means",
+   "start_s": 13.077,
+   "end_s": 13.265,
+   "line": 2,
+   "i": 32
+  },
+  {
+   "w": "unmanned",
+   "norm": "unmanned",
+   "start_s": 13.265,
+   "end_s": 13.827,
+   "line": 2,
+   "i": 33
+  },
+  {
+   "w": "and",
+   "norm": "and",
+   "start_s": 13.827,
+   "end_s": 14.014,
+   "line": 2,
+   "i": 34
+  },
+  {
+   "w": "self-driving",
+   "norm": "self-driving",
+   "start_s": 14.014,
+   "end_s": 14.576,
+   "line": 2,
+   "i": 35
+  },
+  {
+   "w": "vehicles",
+   "norm": "vehicles",
+   "start_s": 14.576,
+   "end_s": 15.138,
+   "line": 2,
+   "i": 36
+  },
+  {
+   "w": "are",
+   "norm": "are",
+   "start_s": 15.138,
+   "end_s": 15.325,
+   "line": 2,
+   "i": 37
+  },
+  {
+   "w": "among",
+   "norm": "among",
+   "start_s": 15.325,
+   "end_s": 15.7,
+   "line": 2,
+   "i": 38
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 15.7,
+   "end_s": 15.887,
+   "line": 2,
+   "i": 39
+  },
+  {
+   "w": "machines",
+   "norm": "machines",
+   "start_s": 15.887,
+   "end_s": 16.449,
+   "line": 2,
+   "i": 40
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 16.449,
+   "end_s": 16.636,
+   "line": 2,
+   "i": 41
+  },
+  {
+   "w": "proposal",
+   "norm": "proposal",
+   "start_s": 16.636,
+   "end_s": 17.198,
+   "line": 2,
+   "i": 42
+  },
+  {
+   "w": "addresses",
+   "norm": "addresses",
+   "start_s": 17.198,
+   "end_s": 17.76,
+   "line": 2,
+   "i": 43
+  },
+  {
+   "w": "Yet",
+   "norm": "yet",
+   "start_s": 18.06,
+   "end_s": 18.256,
+   "line": 3,
+   "i": 44
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 18.256,
+   "end_s": 18.452,
+   "line": 3,
+   "i": 45
+  },
+  {
+   "w": "definition",
+   "norm": "definition",
+   "start_s": 18.452,
+   "end_s": 19.237,
+   "line": 3,
+   "i": 46
+  },
+  {
+   "w": "lists",
+   "norm": "lists",
+   "start_s": 19.237,
+   "end_s": 19.434,
+   "line": 3,
+   "i": 47
+  },
+  {
+   "w": "seven",
+   "norm": "seven",
+   "start_s": 19.434,
+   "end_s": 19.826,
+   "line": 3,
+   "i": 48
+  },
+  {
+   "w": "exclusions",
+   "norm": "exclusions",
+   "start_s": 19.826,
+   "end_s": 20.415,
+   "line": 3,
+   "i": 49
+  },
+  {
+   "w": "including",
+   "norm": "including",
+   "start_s": 20.513,
+   "end_s": 21.102,
+   "line": 3,
+   "i": 50
+  },
+  {
+   "w": "emergency",
+   "norm": "emergency",
+   "start_s": 21.102,
+   "end_s": 21.887,
+   "line": 3,
+   "i": 51
+  },
+  {
+   "w": "vehicles",
+   "norm": "vehicles",
+   "start_s": 21.887,
+   "end_s": 22.475,
+   "line": 3,
+   "i": 52
+  },
+  {
+   "w": "in",
+   "norm": "in",
+   "start_s": 22.475,
+   "end_s": 22.671,
+   "line": 3,
+   "i": 53
+  },
+  {
+   "w": "emergency",
+   "norm": "emergency",
+   "start_s": 22.671,
+   "end_s": 23.456,
+   "line": 3,
+   "i": 54
+  },
+  {
+   "w": "use",
+   "norm": "use",
+   "start_s": 23.456,
+   "end_s": 23.653,
+   "line": 3,
+   "i": 55
+  },
+  {
+   "w": "and",
+   "norm": "and",
+   "start_s": 23.653,
+   "end_s": 23.849,
+   "line": 3,
+   "i": 56
+  },
+  {
+   "w": "powered",
+   "norm": "powered",
+   "start_s": 23.849,
+   "end_s": 24.438,
+   "line": 3,
+   "i": 57
+  },
+  {
+   "w": "wheelchairs",
+   "norm": "wheelchairs",
+   "start_s": 24.438,
+   "end_s": 24.83,
+   "line": 3,
+   "i": 58
+  },
+  {
+   "w": "Now",
+   "norm": "now",
+   "start_s": 25.13,
+   "end_s": 25.31,
+   "line": 4,
+   "i": 59
+  },
+  {
+   "w": "BLM",
+   "norm": "blm",
+   "start_s": 25.31,
+   "end_s": 25.489,
+   "line": 4,
+   "i": 60
+  },
+  {
+   "w": "says",
+   "norm": "says",
+   "start_s": 25.489,
+   "end_s": 25.669,
+   "line": 4,
+   "i": 61
+  },
+  {
+   "w": "it",
+   "norm": "it",
+   "start_s": 25.669,
+   "end_s": 25.849,
+   "line": 4,
+   "i": 62
+  },
+  {
+   "w": "will",
+   "norm": "will",
+   "start_s": 25.849,
+   "end_s": 26.028,
+   "line": 4,
+   "i": 63
+  },
+  {
+   "w": "email",
+   "norm": "email",
+   "start_s": 26.028,
+   "end_s": 26.387,
+   "line": 4,
+   "i": 64
+  },
+  {
+   "w": "about",
+   "norm": "about",
+   "start_s": 26.387,
+   "end_s": 26.747,
+   "line": 4,
+   "i": 65
+  },
+  {
+   "w": "two",
+   "norm": "two",
+   "start_s": 26.747,
+   "end_s": 26.926,
+   "line": 4,
+   "i": 66
+  },
+  {
+   "w": "hundred",
+   "norm": "hundred",
+   "start_s": 26.926,
+   "end_s": 27.286,
+   "line": 4,
+   "i": 67
+  },
+  {
+   "w": "Alaska",
+   "norm": "alaska",
+   "start_s": 27.286,
+   "end_s": 27.825,
+   "line": 4,
+   "i": 68
+  },
+  {
+   "w": "Native",
+   "norm": "native",
+   "start_s": 27.825,
+   "end_s": 28.184,
+   "line": 4,
+   "i": 69
+  },
+  {
+   "w": "Corporations",
+   "norm": "corporations",
+   "start_s": 28.184,
+   "end_s": 28.902,
+   "line": 4,
+   "i": 70
+  },
+  {
+   "w": "to",
+   "norm": "to",
+   "start_s": 28.902,
+   "end_s": 29.082,
+   "line": 4,
+   "i": 71
+  },
+  {
+   "w": "offer",
+   "norm": "offer",
+   "start_s": 29.082,
+   "end_s": 29.441,
+   "line": 4,
+   "i": 72
+  },
+  {
+   "w": "consultation",
+   "norm": "consultation",
+   "start_s": 29.441,
+   "end_s": 30.16,
+   "line": 4,
+   "i": 73
+  },
+  {
+   "w": "Still",
+   "norm": "still",
+   "start_s": 30.86,
+   "end_s": 31.107,
+   "line": 5,
+   "i": 74
+  },
+  {
+   "w": "any",
+   "norm": "any",
+   "start_s": 31.23,
+   "end_s": 31.724,
+   "line": 5,
+   "i": 75
+  },
+  {
+   "w": "Alaskan",
+   "norm": "alaskan",
+   "start_s": 31.724,
+   "end_s": 32.465,
+   "line": 5,
+   "i": 76
+  },
+  {
+   "w": "who",
+   "norm": "who",
+   "start_s": 32.465,
+   "end_s": 32.712,
+   "line": 5,
+   "i": 77
+  },
+  {
+   "w": "rides",
+   "norm": "rides",
+   "start_s": 32.712,
+   "end_s": 33.206,
+   "line": 5,
+   "i": 78
+  },
+  {
+   "w": "flies",
+   "norm": "flies",
+   "start_s": 33.329,
+   "end_s": 33.576,
+   "line": 5,
+   "i": 79
+  },
+  {
+   "w": "or",
+   "norm": "or",
+   "start_s": 33.576,
+   "end_s": 33.823,
+   "line": 5,
+   "i": 80
+  },
+  {
+   "w": "works",
+   "norm": "works",
+   "start_s": 33.823,
+   "end_s": 34.07,
+   "line": 5,
+   "i": 81
+  },
+  {
+   "w": "this",
+   "norm": "this",
+   "start_s": 34.07,
+   "end_s": 34.317,
+   "line": 5,
+   "i": 82
+  },
+  {
+   "w": "land",
+   "norm": "land",
+   "start_s": 34.317,
+   "end_s": 34.564,
+   "line": 5,
+   "i": 83
+  },
+  {
+   "w": "can",
+   "norm": "can",
+   "start_s": 34.564,
+   "end_s": 34.811,
+   "line": 5,
+   "i": 84
+  },
+  {
+   "w": "comment",
+   "norm": "comment",
+   "start_s": 34.811,
+   "end_s": 35.305,
+   "line": 5,
+   "i": 85
+  },
+  {
+   "w": "until",
+   "norm": "until",
+   "start_s": 35.305,
+   "end_s": 35.798,
+   "line": 5,
+   "i": 86
+  },
+  {
+   "w": "February",
+   "norm": "february",
+   "start_s": 35.798,
+   "end_s": 36.539,
+   "line": 5,
+   "i": 87
+  },
+  {
+   "w": "twenty",
+   "norm": "twenty",
+   "start_s": 36.539,
+   "end_s": 37.033,
+   "line": 5,
+   "i": 88
+  },
+  {
+   "w": "sixth",
+   "norm": "sixth",
+   "start_s": 37.033,
+   "end_s": 37.28,
+   "line": 5,
+   "i": 89
+  }
+ ],
+ "length_s": 37.28
+}

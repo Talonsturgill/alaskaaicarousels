@@ -1,0 +1,825 @@
+{
+ "kind": "voice_timing",
+ "version": 1,
+ "voice_sha256": "6f76637e70b685022c803ad686be924a029213a0a1767a82c030bad7970464f1",
+ "locked_utc": "2026-12-25T07:35:22Z",
+ "voice": "Sulafat",
+ "narration_sha256": "91a78ab1ef5cbcd292abd93655728f328f1e2a62f634cc4a5fa39f153df95f0f",
+ "pauses": [
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.7
+ ],
+ "takes_sha256": "6204fa4e342f085817eb46a8f3fed39320d8c52dfa195267ded1443f0e59a952",
+ "lead_s": 0.15,
+ "gap_s": 0.3,
+ "method": "syllable_estimate",
+ "lines": [
+  {
+   "index": 0,
+   "text": "On December twenty third, the nuclear hookup for Eielson Air Force Base went out to bid.",
+   "start_s": 0.15,
+   "end_s": 4.88,
+   "take": "/home/user/velocity-worktree/.tmp/reel-voice/383adeccbc00ec15838c.wav",
+   "seconds": 4.73
+  },
+  {
+   "index": 1,
+   "text": "But current controls must be modified to synchronize with the base's coal-fired heat and power plant.",
+   "start_s": 5.18,
+   "end_s": 10.48,
+   "take": "/home/user/velocity-worktree/.tmp/reel-voice/020db12b07d51a29cf99.wav",
+   "seconds": 5.3
+  },
+  {
+   "index": 2,
+   "text": "So the Army Corps call adds battery storage and a microgrid run by SCADA controls.",
+   "start_s": 10.78,
+   "end_s": 15.81,
+   "take": "/home/user/velocity-worktree/.tmp/reel-voice/ba1d6026562d935f5eeb.wav",
+   "seconds": 5.03
+  },
+  {
+   "index": 3,
+   "text": "That means reactor power and steam would run through a new utilidor and new lines.",
+   "start_s": 16.11,
+   "end_s": 20.87,
+   "take": "/home/user/velocity-worktree/.tmp/reel-voice/cfef006b15cd865e12e8.wav",
+   "seconds": 4.76
+  },
+  {
+   "index": 4,
+   "text": "Still, in a separate April offer, the Air Force named Eielson for commercial AI data centers.",
+   "start_s": 21.17,
+   "end_s": 26.76,
+   "take": "/home/user/velocity-worktree/.tmp/reel-voice/da61e358e49266b7b727.wav",
+   "seconds": 5.59
+  },
+  {
+   "index": 5,
+   "text": "Now bids for that hookup are due January sixth at two in the afternoon, Alaska time.",
+   "start_s": 27.46,
+   "end_s": 32.2,
+   "take": "/home/user/velocity-worktree/.tmp/reel-voice/230029840cf69cbd3477.wav",
+   "seconds": 4.74
+  }
+ ],
+ "words": [
+  {
+   "w": "On",
+   "norm": "on",
+   "start_s": 0.15,
+   "end_s": 0.36,
+   "line": 0,
+   "i": 0
+  },
+  {
+   "w": "December",
+   "norm": "december",
+   "start_s": 0.36,
+   "end_s": 0.991,
+   "line": 0,
+   "i": 1
+  },
+  {
+   "w": "twenty",
+   "norm": "twenty",
+   "start_s": 0.991,
+   "end_s": 1.411,
+   "line": 0,
+   "i": 2
+  },
+  {
+   "w": "third",
+   "norm": "third",
+   "start_s": 1.411,
+   "end_s": 1.622,
+   "line": 0,
+   "i": 3
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 1.727,
+   "end_s": 1.937,
+   "line": 0,
+   "i": 4
+  },
+  {
+   "w": "nuclear",
+   "norm": "nuclear",
+   "start_s": 1.937,
+   "end_s": 2.357,
+   "line": 0,
+   "i": 5
+  },
+  {
+   "w": "hookup",
+   "norm": "hookup",
+   "start_s": 2.357,
+   "end_s": 2.778,
+   "line": 0,
+   "i": 6
+  },
+  {
+   "w": "for",
+   "norm": "for",
+   "start_s": 2.778,
+   "end_s": 2.988,
+   "line": 0,
+   "i": 7
+  },
+  {
+   "w": "Eielson",
+   "norm": "eielson",
+   "start_s": 2.988,
+   "end_s": 3.408,
+   "line": 0,
+   "i": 8
+  },
+  {
+   "w": "Air",
+   "norm": "air",
+   "start_s": 3.408,
+   "end_s": 3.619,
+   "line": 0,
+   "i": 9
+  },
+  {
+   "w": "Force",
+   "norm": "force",
+   "start_s": 3.619,
+   "end_s": 3.829,
+   "line": 0,
+   "i": 10
+  },
+  {
+   "w": "Base",
+   "norm": "base",
+   "start_s": 3.829,
+   "end_s": 4.039,
+   "line": 0,
+   "i": 11
+  },
+  {
+   "w": "went",
+   "norm": "went",
+   "start_s": 4.039,
+   "end_s": 4.249,
+   "line": 0,
+   "i": 12
+  },
+  {
+   "w": "out",
+   "norm": "out",
+   "start_s": 4.249,
+   "end_s": 4.46,
+   "line": 0,
+   "i": 13
+  },
+  {
+   "w": "to",
+   "norm": "to",
+   "start_s": 4.46,
+   "end_s": 4.67,
+   "line": 0,
+   "i": 14
+  },
+  {
+   "w": "bid",
+   "norm": "bid",
+   "start_s": 4.67,
+   "end_s": 4.88,
+   "line": 0,
+   "i": 15
+  },
+  {
+   "w": "But",
+   "norm": "but",
+   "start_s": 5.18,
+   "end_s": 5.384,
+   "line": 1,
+   "i": 16
+  },
+  {
+   "w": "current",
+   "norm": "current",
+   "start_s": 5.384,
+   "end_s": 5.792,
+   "line": 1,
+   "i": 17
+  },
+  {
+   "w": "controls",
+   "norm": "controls",
+   "start_s": 5.792,
+   "end_s": 6.199,
+   "line": 1,
+   "i": 18
+  },
+  {
+   "w": "must",
+   "norm": "must",
+   "start_s": 6.199,
+   "end_s": 6.403,
+   "line": 1,
+   "i": 19
+  },
+  {
+   "w": "be",
+   "norm": "be",
+   "start_s": 6.403,
+   "end_s": 6.607,
+   "line": 1,
+   "i": 20
+  },
+  {
+   "w": "modified",
+   "norm": "modified",
+   "start_s": 6.607,
+   "end_s": 7.218,
+   "line": 1,
+   "i": 21
+  },
+  {
+   "w": "to",
+   "norm": "to",
+   "start_s": 7.218,
+   "end_s": 7.422,
+   "line": 1,
+   "i": 22
+  },
+  {
+   "w": "synchronize",
+   "norm": "synchronize",
+   "start_s": 7.422,
+   "end_s": 8.034,
+   "line": 1,
+   "i": 23
+  },
+  {
+   "w": "with",
+   "norm": "with",
+   "start_s": 8.034,
+   "end_s": 8.238,
+   "line": 1,
+   "i": 24
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 8.238,
+   "end_s": 8.442,
+   "line": 1,
+   "i": 25
+  },
+  {
+   "w": "base's",
+   "norm": "bases",
+   "start_s": 8.442,
+   "end_s": 8.849,
+   "line": 1,
+   "i": 26
+  },
+  {
+   "w": "coal-fired",
+   "norm": "coal-fired",
+   "start_s": 8.849,
+   "end_s": 9.461,
+   "line": 1,
+   "i": 27
+  },
+  {
+   "w": "heat",
+   "norm": "heat",
+   "start_s": 9.461,
+   "end_s": 9.665,
+   "line": 1,
+   "i": 28
+  },
+  {
+   "w": "and",
+   "norm": "and",
+   "start_s": 9.665,
+   "end_s": 9.868,
+   "line": 1,
+   "i": 29
+  },
+  {
+   "w": "power",
+   "norm": "power",
+   "start_s": 9.868,
+   "end_s": 10.276,
+   "line": 1,
+   "i": 30
+  },
+  {
+   "w": "plant",
+   "norm": "plant",
+   "start_s": 10.276,
+   "end_s": 10.48,
+   "line": 1,
+   "i": 31
+  },
+  {
+   "w": "So",
+   "norm": "so",
+   "start_s": 10.78,
+   "end_s": 10.999,
+   "line": 2,
+   "i": 32
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 10.999,
+   "end_s": 11.217,
+   "line": 2,
+   "i": 33
+  },
+  {
+   "w": "Army",
+   "norm": "army",
+   "start_s": 11.217,
+   "end_s": 11.655,
+   "line": 2,
+   "i": 34
+  },
+  {
+   "w": "Corps",
+   "norm": "corps",
+   "start_s": 11.655,
+   "end_s": 11.873,
+   "line": 2,
+   "i": 35
+  },
+  {
+   "w": "call",
+   "norm": "call",
+   "start_s": 11.873,
+   "end_s": 12.092,
+   "line": 2,
+   "i": 36
+  },
+  {
+   "w": "adds",
+   "norm": "adds",
+   "start_s": 12.092,
+   "end_s": 12.311,
+   "line": 2,
+   "i": 37
+  },
+  {
+   "w": "battery",
+   "norm": "battery",
+   "start_s": 12.311,
+   "end_s": 12.967,
+   "line": 2,
+   "i": 38
+  },
+  {
+   "w": "storage",
+   "norm": "storage",
+   "start_s": 12.967,
+   "end_s": 13.404,
+   "line": 2,
+   "i": 39
+  },
+  {
+   "w": "and",
+   "norm": "and",
+   "start_s": 13.404,
+   "end_s": 13.623,
+   "line": 2,
+   "i": 40
+  },
+  {
+   "w": "a",
+   "norm": "a",
+   "start_s": 13.623,
+   "end_s": 13.842,
+   "line": 2,
+   "i": 41
+  },
+  {
+   "w": "microgrid",
+   "norm": "microgrid",
+   "start_s": 13.842,
+   "end_s": 14.498,
+   "line": 2,
+   "i": 42
+  },
+  {
+   "w": "run",
+   "norm": "run",
+   "start_s": 14.498,
+   "end_s": 14.717,
+   "line": 2,
+   "i": 43
+  },
+  {
+   "w": "by",
+   "norm": "by",
+   "start_s": 14.717,
+   "end_s": 14.935,
+   "line": 2,
+   "i": 44
+  },
+  {
+   "w": "SCADA",
+   "norm": "scada",
+   "start_s": 14.935,
+   "end_s": 15.373,
+   "line": 2,
+   "i": 45
+  },
+  {
+   "w": "controls",
+   "norm": "controls",
+   "start_s": 15.373,
+   "end_s": 15.81,
+   "line": 2,
+   "i": 46
+  },
+  {
+   "w": "That",
+   "norm": "that",
+   "start_s": 16.11,
+   "end_s": 16.337,
+   "line": 3,
+   "i": 47
+  },
+  {
+   "w": "means",
+   "norm": "means",
+   "start_s": 16.337,
+   "end_s": 16.563,
+   "line": 3,
+   "i": 48
+  },
+  {
+   "w": "reactor",
+   "norm": "reactor",
+   "start_s": 16.563,
+   "end_s": 17.017,
+   "line": 3,
+   "i": 49
+  },
+  {
+   "w": "power",
+   "norm": "power",
+   "start_s": 17.017,
+   "end_s": 17.47,
+   "line": 3,
+   "i": 50
+  },
+  {
+   "w": "and",
+   "norm": "and",
+   "start_s": 17.47,
+   "end_s": 17.697,
+   "line": 3,
+   "i": 51
+  },
+  {
+   "w": "steam",
+   "norm": "steam",
+   "start_s": 17.697,
+   "end_s": 17.923,
+   "line": 3,
+   "i": 52
+  },
+  {
+   "w": "would",
+   "norm": "would",
+   "start_s": 17.923,
+   "end_s": 18.15,
+   "line": 3,
+   "i": 53
+  },
+  {
+   "w": "run",
+   "norm": "run",
+   "start_s": 18.15,
+   "end_s": 18.377,
+   "line": 3,
+   "i": 54
+  },
+  {
+   "w": "through",
+   "norm": "through",
+   "start_s": 18.377,
+   "end_s": 18.603,
+   "line": 3,
+   "i": 55
+  },
+  {
+   "w": "a",
+   "norm": "a",
+   "start_s": 18.603,
+   "end_s": 18.83,
+   "line": 3,
+   "i": 56
+  },
+  {
+   "w": "new",
+   "norm": "new",
+   "start_s": 18.83,
+   "end_s": 19.057,
+   "line": 3,
+   "i": 57
+  },
+  {
+   "w": "utilidor",
+   "norm": "utilidor",
+   "start_s": 19.057,
+   "end_s": 19.963,
+   "line": 3,
+   "i": 58
+  },
+  {
+   "w": "and",
+   "norm": "and",
+   "start_s": 19.963,
+   "end_s": 20.19,
+   "line": 3,
+   "i": 59
+  },
+  {
+   "w": "new",
+   "norm": "new",
+   "start_s": 20.19,
+   "end_s": 20.417,
+   "line": 3,
+   "i": 60
+  },
+  {
+   "w": "lines",
+   "norm": "lines",
+   "start_s": 20.417,
+   "end_s": 20.87,
+   "line": 3,
+   "i": 61
+  },
+  {
+   "w": "Still",
+   "norm": "still",
+   "start_s": 21.17,
+   "end_s": 21.377,
+   "line": 4,
+   "i": 62
+  },
+  {
+   "w": "in",
+   "norm": "in",
+   "start_s": 21.481,
+   "end_s": 21.688,
+   "line": 4,
+   "i": 63
+  },
+  {
+   "w": "a",
+   "norm": "a",
+   "start_s": 21.688,
+   "end_s": 21.895,
+   "line": 4,
+   "i": 64
+  },
+  {
+   "w": "separate",
+   "norm": "separate",
+   "start_s": 21.895,
+   "end_s": 22.516,
+   "line": 4,
+   "i": 65
+  },
+  {
+   "w": "April",
+   "norm": "april",
+   "start_s": 22.516,
+   "end_s": 22.93,
+   "line": 4,
+   "i": 66
+  },
+  {
+   "w": "offer",
+   "norm": "offer",
+   "start_s": 22.93,
+   "end_s": 23.344,
+   "line": 4,
+   "i": 67
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 23.447,
+   "end_s": 23.654,
+   "line": 4,
+   "i": 68
+  },
+  {
+   "w": "Air",
+   "norm": "air",
+   "start_s": 23.654,
+   "end_s": 23.861,
+   "line": 4,
+   "i": 69
+  },
+  {
+   "w": "Force",
+   "norm": "force",
+   "start_s": 23.861,
+   "end_s": 24.069,
+   "line": 4,
+   "i": 70
+  },
+  {
+   "w": "named",
+   "norm": "named",
+   "start_s": 24.069,
+   "end_s": 24.483,
+   "line": 4,
+   "i": 71
+  },
+  {
+   "w": "Eielson",
+   "norm": "eielson",
+   "start_s": 24.483,
+   "end_s": 24.897,
+   "line": 4,
+   "i": 72
+  },
+  {
+   "w": "for",
+   "norm": "for",
+   "start_s": 24.897,
+   "end_s": 25.104,
+   "line": 4,
+   "i": 73
+  },
+  {
+   "w": "commercial",
+   "norm": "commercial",
+   "start_s": 25.104,
+   "end_s": 25.725,
+   "line": 4,
+   "i": 74
+  },
+  {
+   "w": "AI",
+   "norm": "ai",
+   "start_s": 25.725,
+   "end_s": 25.932,
+   "line": 4,
+   "i": 75
+  },
+  {
+   "w": "data",
+   "norm": "data",
+   "start_s": 25.932,
+   "end_s": 26.346,
+   "line": 4,
+   "i": 76
+  },
+  {
+   "w": "centers",
+   "norm": "centers",
+   "start_s": 26.346,
+   "end_s": 26.76,
+   "line": 4,
+   "i": 77
+  },
+  {
+   "w": "Now",
+   "norm": "now",
+   "start_s": 27.46,
+   "end_s": 27.662,
+   "line": 5,
+   "i": 78
+  },
+  {
+   "w": "bids",
+   "norm": "bids",
+   "start_s": 27.662,
+   "end_s": 27.863,
+   "line": 5,
+   "i": 79
+  },
+  {
+   "w": "for",
+   "norm": "for",
+   "start_s": 27.863,
+   "end_s": 28.065,
+   "line": 5,
+   "i": 80
+  },
+  {
+   "w": "that",
+   "norm": "that",
+   "start_s": 28.065,
+   "end_s": 28.267,
+   "line": 5,
+   "i": 81
+  },
+  {
+   "w": "hookup",
+   "norm": "hookup",
+   "start_s": 28.267,
+   "end_s": 28.67,
+   "line": 5,
+   "i": 82
+  },
+  {
+   "w": "are",
+   "norm": "are",
+   "start_s": 28.67,
+   "end_s": 28.872,
+   "line": 5,
+   "i": 83
+  },
+  {
+   "w": "due",
+   "norm": "due",
+   "start_s": 28.872,
+   "end_s": 29.074,
+   "line": 5,
+   "i": 84
+  },
+  {
+   "w": "January",
+   "norm": "january",
+   "start_s": 29.074,
+   "end_s": 29.679,
+   "line": 5,
+   "i": 85
+  },
+  {
+   "w": "sixth",
+   "norm": "sixth",
+   "start_s": 29.679,
+   "end_s": 29.88,
+   "line": 5,
+   "i": 86
+  },
+  {
+   "w": "at",
+   "norm": "at",
+   "start_s": 29.88,
+   "end_s": 30.082,
+   "line": 5,
+   "i": 87
+  },
+  {
+   "w": "two",
+   "norm": "two",
+   "start_s": 30.082,
+   "end_s": 30.284,
+   "line": 5,
+   "i": 88
+  },
+  {
+   "w": "in",
+   "norm": "in",
+   "start_s": 30.284,
+   "end_s": 30.486,
+   "line": 5,
+   "i": 89
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 30.486,
+   "end_s": 30.687,
+   "line": 5,
+   "i": 90
+  },
+  {
+   "w": "afternoon",
+   "norm": "afternoon",
+   "start_s": 30.687,
+   "end_s": 31.292,
+   "line": 5,
+   "i": 91
+  },
+  {
+   "w": "Alaska",
+   "norm": "alaska",
+   "start_s": 31.393,
+   "end_s": 31.998,
+   "line": 5,
+   "i": 92
+  },
+  {
+   "w": "time",
+   "norm": "time",
+   "start_s": 31.998,
+   "end_s": 32.2,
+   "line": 5,
+   "i": 93
+  }
+ ],
+ "length_s": 32.2
+}

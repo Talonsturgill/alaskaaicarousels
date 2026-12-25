@@ -3,13 +3,13 @@
  "version": 1,
  "edition": "2026-12-24-velocity-2",
  "lane": "velocity",
- "round": "voice",
+ "round": "plan",
  "attempt": 1,
  "debate_round": 0,
  "cut_round": 0,
  "suspicious": false,
  "plan_sha": null,
- "voice_sha": null,
+ "voice_sha": "6f76637e70b685022c803ad686be924a029213a0a1767a82c030bad7970464f1",
  "plan_verdict": null,
  "final": {},
  "history": [
@@ -30,10 +30,19 @@
    "round": "voice",
    "event": "beats broken",
    "beats": 6
+  },
+  {
+   "at": "2026-12-25T07:35:22Z",
+   "round": "plan",
+   "event": "voice locked",
+   "voice_sha": "6f76637e70b685022c803ad686be924a029213a0a1767a82c030bad7970464f1",
+   "seconds": 32.2,
+   "notes": []
   }
  ],
  "review_round": 0,
  "cuts": [],
  "panel": "judge",
- "deadline_utc": "2026-12-25T10:24:15Z"
+ "deadline_utc": "2026-12-25T10:24:15Z",
+ "voice_lines": 6
 }

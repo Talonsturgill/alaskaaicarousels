@@ -32,3 +32,8 @@ then the build producer voices ONCE (`deck_reel.py --film ... --measure`) and `s
 
 ## Gemini takes
 spent('2026-12-24') = (0, 0): 18 left for this post, 60 for the run (none spent this stage).
+
+## Fact-check signature
+- Signed by fact-checker. All six lines match C24 to C29 verbatim (up to 30 anchors, about 250 acres of seafloor, notice dated December 16, existing Osprey Platform about 2 miles off the West Foreland, three subsea plus three onshore existing lines, about 7.7-mile 12-inch onshore line, 5 p.m. Eastern January 15), and every hedge holds.
+- Lines changed: none. No out-of-bounds content (no pipe sizes other than 12-inch, no mileposts, no C30 acreage, no AI, data centers, JBER, Chugach, Railbelt or gas prices). Open flags: none.
+- lines_sha256: 6c59a0b96ebfac4688917825bf039e9a8090e35c15e910f7b199b45a0a04d675

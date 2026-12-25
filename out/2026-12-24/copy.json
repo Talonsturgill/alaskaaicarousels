@@ -1,0 +1,35 @@
+{
+  "post_copy": "1 platform and 6 old pipelines already exist. The rest of Cook Inlet LNG's import plan is on paper.\n\nAlready in the water or the ground.\n1 Osprey Platform, about 2 miles off West Foreland.\n3 subsea gas lines of about 2 miles.\n3 onshore lines of about 1.7 miles.\n\nStill on paper.\n1 floating storage and regasification unit.\nUp to 30 drag-embedment anchors over about 250 acres of seafloor.\nAbout 7.7 miles of new 12-inch onshore pipe.\n\nFERC's scoping notice of December 16th takes comments until 5 p.m. Eastern on January 15th. Every line on the second list is still a plan.\n\nThe slides show the site on a real Cook Inlet map, the anchor spread to scale, old and new pipe in one section and FERC's two acreage figures.\n\nIf you file one comment, should it be about the anchors on the seafloor or the new pipe on land?\n\n#CookInlet #LNGImport #FERC",
+  "hook_chars": 99,
+  "total_chars": 844,
+  "hashtags": ["#CookInlet", "#LNGImport", "#FERC"],
+  "caption_meta": {
+    "opening_move": "LEDGER TALLY",
+    "structure": "PUNCH THEN PROOF",
+    "closing_move": "FORK"
+  },
+  "deck_summary_line": "The slides show the site on a real Cook Inlet map, the anchor spread to scale, old and new pipe in one section and FERC's two acreage figures.",
+  "first_comment": "Sources, primary first\nFederal Register (FERC), Cook Inlet LNG, LLC, Notice of Scoping Period Requesting Comments on Environmental Issues for the Planned Cook Inlet LNG Project, Docket PF26-11-000, dated December 16th, 2026, published December 21st, 2026 https://www.federalregister.gov/documents/full_text/text/2026/12/21/2026-25940.txt\nOpen federal comment windows that touch Alaska, each with its deadline, are tracked at https://alaskaaihq.com\nKnow the West Foreland shore or the Osprey Platform firsthand? Add what the notice leaves out in a reply.",
+  "document_title": "Cook Inlet LNG Import Plan, the Part Not Built Yet",
+  "search_title": "Cook Inlet LNG Import at Osprey Platform FERC Scoping",
+  "search_description": "FERC opened scoping on Cook Inlet LNG's plan to moor a floating import unit at the Osprey Platform. Comments are due January 15th.",
+  "instagram_caption": "Up to 30 anchors over about 250 acres of seafloor, and none of it is built yet. FERC's scoping notice for Cook Inlet LNG's import plan takes comments until 5 p.m. Eastern on January 15th. The Osprey Platform and six old pipelines already exist. The ship and 7.7 miles of new pipe are still on paper.\n\n#CookInlet #LNGImport #FERC",
+  "voice": false,
+  "slide_copy_corrections": [
+    {
+      "slide": 8,
+      "field": "tile label 1",
+      "was": "About 421 acres used in construction",
+      "now": "About 421 acres of land and seabed used in construction",
+      "why": "Brief lock says C30's 421 acres appear as FERC gives them, land AND seabed. The notice reads 'about 421 acres of land and seabed', and without that phrase a reader takes it as land only. Still C30, still not summed or explained. The label wraps to 2 lines at 28 px, so the fit stays inside the 340 px tile."
+    }
+  ],
+  "aftercare": [
+    "Post this draft in the next strong slot, Tuesday, December 29th, 8 to 11 a.m. AKT (Tuesday to Thursday mornings are strongest, and this is a holiday week). You own the cadence, and the comment window stays open until January 15th, so there is room to wait.",
+    "Paste the sources comment within 60 seconds of posting, with the raw URL as plain text.",
+    "Reply to every comment in the first 90 minutes. The fork question (anchors on the seafloor or new pipe on land) is the opener.",
+    "After 48 hours, note saves and comments in the run ledger."
+  ],
+  "claims_used": ["C24", "C25", "C26", "C27", "C28", "C29", "C30"],
+  "notes": "Caption carried byte for byte from out/2026-12-24/caption.txt with the final newline removed. Every figure checked against C24 to C30, and I found no factual error. The 'floating storage and regasification unit' line rests on C26 notes and C27, as winner.json maps it. All seven claims cite one primary document, so the source block has one source line. Pipeline & Gas Journal corroborates C25 and C28 in the claim notes, but no URL for it was recorded, so it is left out rather than cited without a link. The block has no music credit, because the deck Reel credit goes in its own block later. Instagram caption runs 54 words before the hashtags, with '30' as the third word. The only slide correction is the slide 08 tile label (land and seabed, per the brief's C30 lock). Every other slide string passed voice, date, colon, dash, banned-word and word-budget checks. Search title is not in config/search_titles.json. I didn't read knowledge/CAROUSEL_CRAFT.md (the post copy section). The top instincts in ledger/instincts.json are render and layout lessons that don't change this copy."
+}

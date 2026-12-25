@@ -34,7 +34,15 @@
     },
     "selection": "done: out/2026-12-24/candidates.json, out/2026-12-24/freshness.json, out/2026-12-24/story_guard.json, out/2026-12-24/beat_rank.json, out/2026-12-24/selection.md, out/2026-12-24/view_choices.json; lead ferc-cook-inlet-lng (C24-C30), runner-up blm-ohv-unmanned",
     "directors_room": "done: out/2026-12-24/treatments/ (3), out/2026-12-24/selection.md (synthesis), out/2026-12-24/storyboard.md (9 slides, dossier_check PASS 0 fails 0 warns); winner historian-of-the-future 'Not Built Yet' with the cartographer's real map (02) and long section (07)",
-    "copy": "in_progress: step 1 assignments written, briefs out/2026-12-24/briefs/6-2-caption-director-{1,2}.md",
+    "copy": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-12-24/caption.txt",
+        "out/2026-12-24/copy.json",
+        "out/2026-12-24/caption_report.json",
+        "out/2026-12-24/captions/winner.json"
+      ]
+    },
     "art_build": "pending",
     "pixel_review": "pending",
     "flow_review": "pending",

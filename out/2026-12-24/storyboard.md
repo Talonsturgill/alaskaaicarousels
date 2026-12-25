@@ -289,7 +289,7 @@ Tonal arc: dark and quiet 01 to 02 (one lit pool on slate), the brightest highes
 - row 3 `Subsea lines` / `3, about 2 mi` / `REUSED` (C29)
 - row 4 `Onshore lines` / `3, about 1.7 mi` / `REUSED` (C29)
 - row 5 `New pipeline` / `12-inch, 7.7 mi, milepost 3.7 to 11.4` / `NEW` (C28)
-- tile labels `About 421 acres used in construction` and `About 534 acres kept for operation` (C30)
+- tile labels `About 421 acres of land and seabed used in construction` (wraps to 2 lines at 28 px inside the 340 px tile; copywriter correction, Phase 6) and `About 534 acres kept for operation` (C30)
 - guard line `TWO FIGURES AS FERC GIVES THEM` (C30)
 - sheet header `FERC DOCKET PF26-11-000, NOTICE DATED DECEMBER 16TH` (C24)
 - rail labels: `PLATFORM`, `SHORE`, `3.7`, `11.4`
