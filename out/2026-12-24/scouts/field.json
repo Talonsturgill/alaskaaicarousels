@@ -2,152 +2,162 @@
   "beat": "Beat E, Field AI, robotics & national-with-AK-teeth [field]",
   "stories": [
     {
-      "story_title": "Drones join the seal watch on Hilcorp's North Slope ice roads under a five-year NMFS rule",
-      "summary_2_sentences": "NMFS published a final rule and Letter of Authorization on December 22nd (FR Doc. 2026-26056, RIN 0648-BN38, docket NOAA-NMFS-2026-0265, signed December 18th by Jonathan M. Kurland). It lets Hilcorp Alaska incidentally take threatened Arctic ringed seals while it builds and runs Beaufort Sea ice roads and trails at West Dock, Northstar, Spy Island Drillsite, Oliktok and Oooguruk, and Sec. 217.155 lets the required weekly seal survey be flown 'with the assistance of Unmanned Aerial Systems (UAS)' in place of a ground survey by vehicle. Drones have to fly at 60 to 120 m (never above 457 m), stay FAA-compliant, never pass directly over hauled-out seals, and be flown by a trained operator while a dedicated observer watches the imagery. Night vision is now required in low light, and NMFS rejected sniffing dogs as impracticable.",
-      "why_it_matters_to_alaskans": "This is a federal rule written into the CFR, not a pilot, and it puts uncrewed aircraft into routine wildlife compliance on a working Alaska oil field for five winters. It also shows exactly where the agency drew the line: drones and night vision in, scent dogs out, weekly surveys kept even though the Marine Mammal Commission asked for one every three days. North Slope operators, the North Slope Borough and anyone flying UAS over sea ice now have a reference standard.",
+      "story_title": "BLM's draft off-highway vehicle rule would count drones and self-driving machines as OHVs on federal land, and the agency is asking about 200 Alaska Native Corporations whether they want to consult",
+      "summary_2_sentences": "The Bureau of Land Management filed a proposed rule on December 23rd (FR Doc. 2026-26242, 91 FR 86109, publishing December 28th, RIN 1004-AF55) that rewrites 43 CFR part 8340. It would define an off-highway vehicle as 'any manned and unmanned motorized vehicle capable of, or designed for, travel on or immediately over land', including over-snow vehicles, aircraft, helicopters and drones 'when they are on or flying immediately over the ground'. The rule cites 'unmanned and self-driving vehicles' as a reason for the change, replaces the old duty to close an area immediately with discretionary temporary orders, and sets comments to close February 26th, 2027.",
+      "why_it_matters_to_alaskans": "BLM manages about 70 million acres in Alaska, by its own count, so a national definition that brings robots, ground drones and low-flying drones into OHV law reaches more of Alaska than of any other state. The agency also says it will email about 200 Alaska Native Corporations to offer consultation. Caveat for the claims phase: the text names Alaska only in the consultation passage and never mentions ANILCA. Whether these part 8340 changes touch ANILCA's own access rules for snowmachines and aircraft (43 CFR part 36) is unaddressed, so do not claim that they do.",
       "the_numbers": [
-        {"value": "69", "what": "total authorized ringed seal takes over 5 years (65 Level B harassment, 4 serious injury or mortality)", "source_url": "https://www.govinfo.gov/content/pkg/FR-2026-12-22/html/2026-26056.htm"},
-        {"value": "13 per year", "what": "Level B harassment takes authorized annually (Northstar 60 and SID/ODS 5 over five years)", "source_url": "https://www.govinfo.gov/content/pkg/FR-2026-12-22/html/2026-26056.htm"},
-        {"value": "60 to 120 m", "what": "required UAS survey altitude band, maximum under 457 m", "source_url": "https://www.govinfo.gov/content/pkg/FR-2026-12-22/html/2026-26056.htm"},
-        {"value": "December 22nd, 2026 to December 22nd, 2031", "what": "effective period of the regulations and LOA; ice season normally December 1st to May 31st", "source_url": "https://www.govinfo.gov/content/pkg/FR-2026-12-22/html/2026-26056.htm"},
-        {"value": "every 800 m", "what": "survey stop interval, checking within 50 m for seals and 150 m for seal structures (vehicle or drone-assisted)", "source_url": "https://www.govinfo.gov/content/pkg/FR-2026-12-22/html/2026-26056.htm"},
-        {"value": "61 seals, 3 structures", "what": "ringed seals and seal structures observed at Northstar in 2019 to 2025 monitoring (SID 4 seals, 0 structures)", "source_url": "https://www.govinfo.gov/content/pkg/FR-2026-12-22/html/2026-26056.htm"},
-        {"value": "under 0.01%", "what": "maximum authorized take as a share of the Arctic ringed seal stock", "source_url": "https://www.govinfo.gov/content/pkg/FR-2026-12-22/html/2026-26056.htm"},
-        {"value": "7", "what": "comment letters received on the February 2nd, 2026 proposed rule (91 FR 4468)", "source_url": "https://www.govinfo.gov/content/pkg/FR-2026-12-22/html/2026-26056.htm"},
-        {"value": "45 mph", "what": "ice road speed limit in the rule", "source_url": "https://www.govinfo.gov/content/pkg/FR-2026-12-22/html/2026-26056.htm"}
+        {
+          "value": "December 23rd",
+          "what": "Filed for public inspection ('Filed 12-23-26; 8:45 am', FR Doc. line); publishes December 28th",
+          "source_url": "https://www.federalregister.gov/documents/full_text/text/2026/12/28/2026-26242.txt"
+        },
+        {
+          "value": "about 200",
+          "what": "Alaska Native Corporations BLM will email to offer government-to-government consultation, alongside all 574 federally recognized Tribes",
+          "source_url": "https://www.federalregister.gov/documents/full_text/text/2026/12/28/2026-26242.txt"
+        },
+        {
+          "value": "February 26th, 2027",
+          "what": "Comment deadline",
+          "source_url": "https://www.federalregister.gov/api/v1/documents/2026-26242.json"
+        },
+        {
+          "value": "7",
+          "what": "Exclusions from the new OHV definition (emergency vehicles, official use, qualifying e-bikes, powered wheelchairs and others)",
+          "source_url": "https://www.federalregister.gov/documents/full_text/text/2026/12/28/2026-26242.txt"
+        },
+        {
+          "value": "90 days / 30 days / 5 years",
+          "what": "A temporary closure of 90 days or more needs public participation and State Director approval. A permanent closure needs a Federal Register notice and at least 30 days of comment. Closures are reviewed at least every 5 years for the first 15 years",
+          "source_url": "https://www.federalregister.gov/documents/full_text/text/2026/12/28/2026-26242.txt"
+        },
+        {
+          "value": "about 70 million acres",
+          "what": "Land BLM manages in Alaska ('70 million acres of mountains, wetlands, and tundra')",
+          "source_url": "https://www.blm.gov/alaska"
+        },
+        {
+          "value": "E.O. 14408, May 29th",
+          "what": "The executive order the rule implements ('Removing Unnecessary and Counterproductive Restrictions on Access to Federal Lands'), which rescinded E.O. 11644 and E.O. 11989",
+          "source_url": "https://www.federalregister.gov/documents/full_text/text/2026/12/28/2026-26242.txt"
+        }
       ],
-      "visual_potential": "Geography: the Beaufort coast from West Dock to Northstar, Spy Island/Oliktok and Oooguruk drawn as ice-road lines on sea ice, with 800 m survey ticks and 50 m / 150 m buffer rings. Elevation: a side-view altitude band (60 to 120 m floor and ceiling, 457 m hard cap) with a drone over ice and a no-overflight cone above a hauled-out seal. Timeline: five winter seasons, December to May, 2026 to 2031. Quantity: 69 takes as 69 small marks, split 65/4. Comparison: the methods NMFS accepted (drone, night vision) against the one it rejected (dogs).",
-      "primary_event": {"kind": "decision", "date": "2026-12-22", "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-22/html/2026-26056.htm", "what": "NMFS final rule and LOA for Hilcorp Alaska Beaufort Sea ice road and trail ringed seal take, effective December 22nd, 2026, authorizing UAS-assisted weekly surveys (50 CFR 217.155)"},
+      "visual_potential": "A map of Alaska with BLM's roughly 70 million acres shaded, overlaid with a definition stack in which each new vehicle class (snowmachine, plane, helicopter, drone, unmanned ground vehicle) drops into the 'OHV' box. Alternatively, an altitude band showing 'on or immediately over land' as the line where an aircraft becomes an OHV. A timeline: E.O. 14408 May 29th, filed December 23rd, published December 28th, comments close February 26th.",
+      "primary_event": {
+        "kind": "filing",
+        "date": "2026-12-23",
+        "url": "https://www.federalregister.gov/documents/full_text/text/2026/12/28/2026-26242.txt",
+        "what": "BLM proposed rule 'Off-Highway Vehicles' (FR Doc. 2026-26242, RIN 1004-AF55) filed for public inspection, extending the OHV definition to manned and unmanned motorized vehicles including drones; publishes December 28th as 91 FR 86109"
+      },
       "new_development": null,
       "sources": [
-        {"url": "https://www.govinfo.gov/content/pkg/FR-2026-12-22/html/2026-26056.htm", "outlet": "Federal Register via GPO govinfo (NMFS final rule, FR Doc. 2026-26056)", "pub_date": "2026-12-22", "author": "National Marine Fisheries Service; signed by Jonathan M. Kurland, Acting Deputy Assistant Administrator for Regulatory Programs", "primary_source": true},
-        {"url": "https://www.federalregister.gov/api/v1/documents.json?conditions[term]=Alaska&conditions[publication_date][gte]=2026-12-15", "outlet": "Federal Register API (listing confirming type Rule, date, agency, doc number)", "pub_date": "2026-12-22", "author": "Office of the Federal Register", "primary_source": true}
-      ],
-      "confidence": "high",
-      "is_in_window": true,
-      "background_context": false
-    },
-    {
-      "story_title": "UPDATE of No.123: Petersburg's data center permit moratorium reached final reading December 14th and passed, to run until September 30th, 2027",
-      "summary_2_sentences": "The Petersburg Borough Assembly's December 14th regular meeting agenda listed Ordinance #2026-24A, the temporary moratorium on borough permits for data center development, for FINAL READING (item 14.A). The agenda lays out the vote history: 5-1 on first reading November 2nd, 7-0 as amended on second reading November 16th, 4-3 after a second hearing November 30th. CoastAlaska (via KTOO, December 21st) reports the Assembly approved the moratorium on December 14th, and KTOO's December 23rd newscast calls it a nine-month moratorium. The same agenda also carried a data center town hall request (15.H) and an update on 'Large Scale Electrical User and Data Center Ordinances' (17.A), both from Member Meucci.",
-      "why_it_matters_to_alaskans": "No.123 (November 24th) stopped at the third reading, so final adoption is the step that turns Petersburg's freeze into law. It also lands beside a regional hydropower 'no': CoastAlaska reports SEAPA's board unanimously declined on December 2nd to sell surplus power to the developer, Mazzella Alaska LLC, and that the 2 MW project will instead draw on Petersburg's own utility feed. That leaves one Southeast town with a permit freeze, a wholesale supplier saying it has nothing to spare, and a separate large-load ordinance still in drafting.",
-      "the_numbers": [
-        {"value": "September 30th, 2027", "what": "automatic expiry of Ordinance #2026-24A unless extended or repealed", "source_url": "https://petersburgak.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2027,plainText=true)"},
-        {"value": "5-1, 7-0, 4-3", "what": "prior votes: first reading November 2nd, second reading as amended November 16th, after second hearing November 30th", "source_url": "https://petersburgak.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2027,plainText=true)"},
-        {"value": "2 MW", "what": "size of Mazzella Alaska's proposed Petersburg data center, which the developer wants to expand", "source_url": "https://www.ktoo.org/2026/12/21/southeast-alaska-hydropower-company-declines-sale-to-data-center-developer/"},
-        {"value": "5%", "what": "year-over-year energy growth SEAPA's CEO cited in declining outside sales", "source_url": "https://www.ktoo.org/2026/12/21/southeast-alaska-hydropower-company-declines-sale-to-data-center-developer/"}
-      ],
-      "visual_potential": "Timeline: four readings as a vote ladder (5-1, 7-0, 4-3, final) running to a September 30th, 2027 sunset bar. Network: SEAPA's three-town hydropower system (Ketchikan, Wrangell, Petersburg), with the outside sale it refused drawn as a severed branch.",
-      "primary_event": {"kind": "vote", "date": "2026-12-14", "url": "https://petersburgak.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2027,plainText=true)", "what": "Petersburg Borough Assembly final reading of Ordinance #2026-24A, data center permit moratorium (adoption reported by CoastAlaska; the final tally is not yet in published minutes)"},
-      "new_development": null,
-      "sources": [
-        {"url": "https://petersburgak.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2027,plainText=true)", "outlet": "Petersburg Borough Assembly agenda, December 14th, 2026 (CivicClerk)", "pub_date": "2026-12-14", "author": "Petersburg Borough Clerk", "primary_source": true},
-        {"url": "https://www.ktoo.org/2026/12/21/southeast-alaska-hydropower-company-declines-sale-to-data-center-developer/", "outlet": "KTOO / CoastAlaska", "pub_date": "2026-12-21", "author": "Angela Denning", "primary_source": false},
-        {"url": "https://www.ktoo.org/2026/12/23/newscast-wednesday-dec-23-2026/", "outlet": "KTOO newscast", "pub_date": "2026-12-23", "author": "KTOO", "primary_source": false}
+        {
+          "url": "https://www.federalregister.gov/documents/full_text/text/2026/12/28/2026-26242.txt",
+          "outlet": "Federal Register (raw text)",
+          "pub_date": "2026-12-28",
+          "author": "Bureau of Land Management, signed by Lanny Erdos, Exercising Authority of the Assistant Secretary, Land and Minerals Management",
+          "primary_source": true
+        },
+        {
+          "url": "https://www.federalregister.gov/api/v1/documents/2026-26242.json",
+          "outlet": "Federal Register API",
+          "pub_date": "2026-12-28",
+          "author": "Office of the Federal Register",
+          "primary_source": true
+        },
+        {
+          "url": "https://www.blm.gov/alaska",
+          "outlet": "BLM Alaska",
+          "pub_date": "undated",
+          "author": "Bureau of Land Management",
+          "primary_source": true
+        }
       ],
       "confidence": "medium",
       "is_in_window": true,
       "background_context": false
-    },
-    {
-      "story_title": "Background: SEAPA declined to sell power to the Petersburg data center developer (December 2nd board action)",
-      "summary_2_sentences": "CoastAlaska reports SEAPA's board voted unanimously on December 2nd not to sell power directly to Mazzella Alaska LLC, and affirmed that SEAPA won't sell outside its three utility customers until it can confirm it can deliver. The action predates the 14-day window, so it is context for the Petersburg update only.",
-      "why_it_matters_to_alaskans": "It is the first public no from a regional wholesale hydropower supplier to a data center in Southeast Alaska.",
-      "the_numbers": [{"value": "3", "what": "SEAPA utility customers (Ketchikan, Wrangell, Petersburg) it is contractually bound to supply first", "source_url": "https://www.ktoo.org/2026/12/21/southeast-alaska-hydropower-company-declines-sale-to-data-center-developer/"}],
-      "visual_potential": "Three-node hydropower network with the refused fourth line.",
-      "primary_event": null,
-      "new_development": null,
-      "sources": [{"url": "https://www.ktoo.org/2026/12/21/southeast-alaska-hydropower-company-declines-sale-to-data-center-developer/", "outlet": "KTOO / CoastAlaska", "pub_date": "2026-12-21", "author": "Angela Denning", "primary_source": false}],
-      "confidence": "medium",
-      "is_in_window": false,
-      "background_context": true
     }
   ],
   "new_sources_to_consider": [
-    {"url": "https://petersburgak.api.civicclerk.com/v1/Events", "why": "Petersburg Borough's CivicClerk API is keyless, and GetMeetingFileStream(fileId=N,plainText=true) returns agenda text. This is the same route as FNSB, now confirmed for Petersburg (petersburgak.gov/meetings 301s to the portal)."},
-    {"url": "https://www.govinfo.gov/content/pkg/FR-2026-12-22/html/2026-26056.htm", "why": "govinfo answered cleanly when the federalregister.gov raw-text endpoint returned HTTP 429. Keep it as the second route for full FR text."},
-    {"url": "https://sam.gov/api/prod/sgs/v1/search/?index=opp&q=Alaska%20unmanned&page=0&size=25&mode=search&sort=-modifiedDate", "why": "The SAM search API still answers keyless. It surfaced USACE Alaska District solicitation W911KB27RWP09, 'EIE490 Microreactor Synchronization CMAR OTA' at Eielson AFB (posted December 23rd, responses due January 6th, 2027), a lead for the energy beat (thread No.71)."},
-    {"url": "https://www.sullivan.senate.gov/newsroom/press-releases/sullivan-runs-through-the-tape-delivers-historic-victories-for-alaska-in-final-weeks/", "why": "December 22nd year-end release. It says the FY2027 NDAA was filibustered and not passed, so the June SASC items ($15M resilient autonomous Arctic sensing, $10M Golden Dome autonomy) are NOT law. Use it to stop any scout from treating them as enacted."}
+    {
+      "url": "https://sam.gov/api/prod/sgs/v1/search/?index=opp&q=Alaska%20unmanned&page=0&size=25&mode=search&sort=-modifiedDate",
+      "why": "The undocumented SAM.gov search API still answers WebFetch with no key, and sort=-modifiedDate brings up Alaska federal notices posted December 22nd to 24th. Worth a standing sweep on thin nights."
+    },
+    {
+      "url": "https://sam.gov/api/prod/opps/v2/opportunities/f207becf06104a8faa6edff67ffaa34d",
+      "why": "A LEAD FOR THE ENERGY/COMPUTE BEAT, not this one. USACE Alaska District posted W911KB27RWP09, 'EIE490 Microreactor Synchronization CM@R OTA', at Eielson AFB on December 23rd, with responses due January 6th, 2027. It covers infrastructure to deliver nuclear-generated electricity and steam from an SMR initiative: utilidors, steam mains, a battery storage system, a microgrid control system, SCADA, and synchronization with the coal-fired CHPP. It gives no MW figure and names no vendor. It continues the Eielson microreactor thread (No.71), so it can only run as an UPDATE."
+    },
+    {
+      "url": "https://www.federalregister.gov/api/v1/documents.json?conditions[term]=Alaska&conditions[publication_date][gte]=2026-12-18&per_page=60&order=newest",
+      "why": "A one-fetch census of every Alaska Federal Register item; this run it showed 34 items from December 18th to 28th. Also on it, for other beats: the FERC Cook Inlet LNG scoping notice (2026-25940, December 21st), BSEE's SEMS proposed rule with operational-technology cybersecurity (2026-26076, December 22nd), and NOAA's Ketchikan and Juneau fuel-terminal harassment authorizations (December 21st and 23rd)."
+    }
   ],
   "searches_used": 20,
   "queries": [
-    "Alaska drone December 2026",
-    "ACUASI University of Alaska Fairbanks drone December 2026",
-    "FAA Alaska artificial intelligence weather camera aviation December 2026",
-    "North Slope oil AI autonomous ConocoPhillips Hilcorp Alaska December 2026",
-    "11th Airborne Division drones Alaska Arctic Angel December 2026",
+    "Alaska drone FAA waiver BVLOS December 2026",
+    "Army 11th Airborne Alaska drones counter-UAS December 2026",
+    "Alaska mining artificial intelligence exploration announces December 2026",
+    "FAA Alaska aviation weather camera AI announcement December 2026",
+    "\"Alaska\" drone delivery village launch December 2026",
+    "ConocoPhillips OR Hilcorp OR Santos Alaska North Slope AI digital December 2026",
+    "Alaska Department of Fish and Game drone OR \"machine learning\" survey count December 2026",
     "Alaska Airlines AI announcement December 2026",
-    "Alaska mine exploration AI machine learning critical minerals announces December 2026",
-    "\"Alaska\" \"artificial intelligence\" news December 21 2026 OR December 22 2026 OR December 23 2026",
-    "Alaska Department of Fish and Game drone survey AI wildlife December 2026",
-    "Waymo Alaska winter testing Fairbanks Anchorage December 2026",
-    "drone delivery rural Alaska village launch December 2026",
-    "FY2027 NDAA signed December 2026 Alaska Sullivan drones Arctic provisions",
-    "Gov. Kreiss-Tomkins artificial intelligence executive order December 2026",
-    "Sullivan press release December 2026 Alaska defense bill final passage autonomous",
+    "UAF ACUASI drone news December 2026",
     "Alaska Native corporation subsidiary awarded artificial intelligence contract December 2026",
-    "Alaska robotics OR autonomous OR \"uncrewed\" OR \"machine learning\" announced week of December 14 2026",
-    "site:alaskasnewssource.com AI OR drone OR robot December 2026",
-    "Fairbanks Daily News-Miner December 2026 drone OR \"artificial intelligence\" OR autonomous Interior Alaska",
-    "Alaska Division of Forestry wildfire AI detection cameras contract December 2026",
-    "Pacific Spaceport Complex Kodiak launch December 2026"
+    "JBER OR Eielson OR \"Fort Wainwright\" drone OR unmanned December 2026 dvidshub",
+    "Department of War contracts announcement December 22 2026 Alaska",
+    "Alaska robot OR robotics OR autonomous deployed pilot news December 2026",
+    "Waymo Fairbanks Alaska testing update December 2026",
+    "Rainmaker drone cloud seeding Kenai Alaska December 2026",
+    "Alaska drones news \"December 2026\" OR \"Dec. 2026\" borough troopers wildlife",
+    "Alaska artificial intelligence news December 22 2026 OR December 23 2026",
+    "Department of the Air Force AI data center Alaska Eielson JBER Clear December 2026",
+    "Geomorphic AI Alaska news release December 2026",
+    "BLM Alaska drones OR unmanned OR \"AI\" decision notice December 2026"
   ],
   "feeds_read": [
     "https://www.ktoo.org/feed/",
     "https://www.homernews.com/feed/",
     "https://www.akbizmag.com/feed/",
-    "https://alaskabeacon.com/feed/",
-    "https://www.federalregister.gov/api/v1/documents.json (Alaska, Dec 9-14 and Dec 15-24; Alaska + unmanned aircraft / artificial intelligence / drone-ML-UAS-autonomous / polar bear)",
-    "https://api.nsf.gov/services/v1/awards.json?awardeeStateCode=AK (Dec 1-24)",
-    "https://www.uaf.edu/news/",
-    "https://www.army.mil/11thAirborne",
-    "https://www.army.mil/news",
-    "https://www.miningnewsnorth.com/",
-    "https://gov.alaska.gov/newsroom/",
-    "https://dot.alaska.gov/comm/pressbox/",
-    "https://www.sullivan.senate.gov/newsroom/press-releases",
-    "https://www.usgs.gov/centers/alaska-science-center/news",
-    "https://www.fisheries.noaa.gov/region/alaska#news",
-    "https://hn.algolia.com/api/v1/search_by_date?query=Alaska&tags=story&hitsPerPage=30",
-    "https://petersburgak.api.civicclerk.com/v1/Events",
-    "https://sam.gov/api/prod/sgs/v1/search/ (Alaska unmanned; Alaska artificial intelligence)"
+    "https://alaskabeacon.com/feed/"
   ],
   "nothing_new": {
     "searched": 20,
     "queries": [
-      "Alaska drone December 2026",
-      "ACUASI University of Alaska Fairbanks drone December 2026",
-      "FAA Alaska artificial intelligence weather camera aviation December 2026",
-      "North Slope oil AI autonomous ConocoPhillips Hilcorp Alaska December 2026",
-      "11th Airborne Division drones Alaska Arctic Angel December 2026",
+      "Alaska drone FAA waiver BVLOS December 2026",
+      "Army 11th Airborne Alaska drones counter-UAS December 2026",
+      "Alaska mining artificial intelligence exploration announces December 2026",
+      "FAA Alaska aviation weather camera AI announcement December 2026",
+      "\"Alaska\" drone delivery village launch December 2026",
+      "ConocoPhillips OR Hilcorp OR Santos Alaska North Slope AI digital December 2026",
+      "Alaska Department of Fish and Game drone OR \"machine learning\" survey count December 2026",
       "Alaska Airlines AI announcement December 2026",
-      "Alaska mine exploration AI machine learning critical minerals announces December 2026",
-      "\"Alaska\" \"artificial intelligence\" news December 21 2026 OR December 22 2026 OR December 23 2026",
-      "Alaska Department of Fish and Game drone survey AI wildlife December 2026",
-      "Waymo Alaska winter testing Fairbanks Anchorage December 2026",
-      "drone delivery rural Alaska village launch December 2026",
-      "FY2027 NDAA signed December 2026 Alaska Sullivan drones Arctic provisions",
-      "Gov. Kreiss-Tomkins artificial intelligence executive order December 2026",
-      "Sullivan press release December 2026 Alaska defense bill final passage autonomous",
+      "UAF ACUASI drone news December 2026",
       "Alaska Native corporation subsidiary awarded artificial intelligence contract December 2026",
-      "Alaska robotics OR autonomous OR \"uncrewed\" OR \"machine learning\" announced week of December 14 2026",
-      "site:alaskasnewssource.com AI OR drone OR robot December 2026",
-      "Fairbanks Daily News-Miner December 2026 drone OR \"artificial intelligence\" OR autonomous Interior Alaska",
-      "Alaska Division of Forestry wildfire AI detection cameras contract December 2026",
-      "Pacific Spaceport Complex Kodiak launch December 2026"
+      "JBER OR Eielson OR \"Fort Wainwright\" drone OR unmanned December 2026 dvidshub",
+      "Department of War contracts announcement December 22 2026 Alaska",
+      "Alaska robot OR robotics OR autonomous deployed pilot news December 2026",
+      "Waymo Fairbanks Alaska testing update December 2026",
+      "Rainmaker drone cloud seeding Kenai Alaska December 2026",
+      "Alaska drones news \"December 2026\" OR \"Dec. 2026\" borough troopers wildlife",
+      "Alaska artificial intelligence news December 22 2026 OR December 23 2026",
+      "Department of the Air Force AI data center Alaska Eielson JBER Clear December 2026",
+      "Geomorphic AI Alaska news release December 2026",
+      "BLM Alaska drones OR unmanned OR \"AI\" decision notice December 2026"
     ],
-    "statement": "I ran 20 queries and the full ladder and found 2 fresh stories against a minimum of 3. Only one is a true field story: the NMFS Hilcorp ice road drone survey rule of December 22nd, which is lead-eligible. The second is a data center UPDATE (Petersburg's December 14th final reading) that probably belongs to the energy beat. Nothing new turned up for aviation AI, drone deliveries, mining AI, Army drones in Alaska, Waymo in Fairbanks, wildfire AI or ANC AI contracts. I did not pad the list."
+    "statement": "I ran all 20 queries and the full fallback ladder and found 1 fresh story, below the minimum of 3. That story is BLM's proposed off-highway vehicle rule, filed December 23rd. I did not pad with stale items. Checked and rejected as out of window or already covered: Stormlands AI mining valuations (May and July); Geomorphic AI Kisa-Golden Dyke joint-venture call (December 1st); Koniag IT Systems CDAO contract (September 28th); Waymo in Fairbanks (nothing new since November 11th, which is No.114); the Air Force's Alaska AI data center lease offer (April and May); STAK Energy's December 10th lease reconsideration (No.138); the UAF data center guide (October 14th); UAF AURORA-AI (September); and the UAF LiDAR drone column of December 17th, which uses no AI or ML."
   },
   "dead_ends": [
-    "Search cap reached at 20 WebSearch calls. After that I worked only by WebFetch against the Federal Register API, govinfo, CivicClerk, SAM and agency newsrooms.",
-    "https://www.federalregister.gov/documents/full_text/text/2026/12/22/2026-26056.txt returned HTTP 429. I read the same document at govinfo instead (FR-2026-12-22/html/2026-26056.htm).",
-    "https://alaskabeacon.com/news/ returned 403. I used https://alaskabeacon.com/feed/ (2 of 13 chunks read, nothing on the field beat).",
-    "https://miningnewsnorth.com/search/AI returned 403. The homepage read cleanly: no December AI, drone or autonomy items in Alaska mining (Freegold, US Antimony, Contango, U.S. GoldMining, Grande Portage teasers only).",
-    "https://www.dvidshub.net/rss/unit/11th-airborne-division returned 404. I used army.mil/11thAirborne, where the four December articles (Dec 14, 16, 17, 21) have no drone or AI content.",
-    "Petersburg's final December 14th tally on Ordinance #2026-24A is not in any primary record yet. The minutes would go to the January 4th, 2027 meeting, which has no published files. The 12.14.2026 packet is CivicClerk fileId 2031 and was not read. The outcome rests on CoastAlaska/KTOO.",
-    "The FY2027 NDAA is NOT enacted: Sullivan's December 22nd release says it was filibustered. The June SASC Alaska autonomy items ($15M Arctic autonomous sensing, $10M Golden Dome autonomy) can't be reported as law.",
-    "The SAM.gov Asylon $8.157M quadruped UGV SBIR award (FA857127C0010, December 8th) has no Alaska tie (performance at Warner Robins, GA). Dropped.",
-    "The NMFS December 11th geophysical survey IHA (2026-25196) is Scripps in the Nauru Basin, not Alaska. The Juneau airport fuel terminal IHA reissue (2026-25953, December 21st) has no drone or tech content. Both dropped.",
-    "Leads seen but already covered or belonging to other beats: DNR's December 10th reconsideration of the STAK Energy lease hold (keywords in No.138), CLEAR at ANC (posted 12-23), the governor's inaugural data center moratorium call (December 7th, outside the window), the AOOS Marine Heatwave Tracker (Beacon, December 22nd, not AI) and ProPublica on GCI school internet (telecom)."
+    "THE SEARCH CAP BIT: 20 of 20 WebSearch calls used. All later work was WebFetch against keyless primary routes.",
+    "Feeds: KTOO (newest December 24th), Homer News (newest December 24th), Alaska Business (newest December 23rd) and the Alaska Beacon feed carried nothing in the field beat with AI or robotics. The leads were the holiday-card AI-art ban (already shipped 12-23), the Doyon Rig 26 crash report (a commissioned Exponent study, report date not given, no automation angle), and STAK/ExxonMobil (No.138).",
+    "Federal Register API, step (c): swept with terms Alaska + unmanned, Alaska + 'artificial intelligence', Alaska + drone|automated|algorithm|machine learning|satellite, FAA + Alaska, and all Alaska items from December 18th on. The only field-beat hit was 2026-26242 (BLM OHV), returned above. The FAA items in window are all airworthiness directives, none Alaska-specific.",
+    "NSF Award API, awardeeStateCode=AK, December 1st to 31st: one award (2628482, UAF upper-atmosphere optics, $459,185, December 21st), with no AI or robotics.",
+    "uaf.edu/news, December items: no AI, drone-AI or robotics release. acuasi.alaska.edu/news has not been updated since January 2024.",
+    "dot.alaska.gov pressbox, December: STIP Amendment 8 (December 23rd), CLEAR at ANC (already shipped), concessions and hotel items. Nothing on drones or AI.",
+    "dvidshub.net search returned an empty body to WebFetch. No DVIDS route for December Alaska drone items.",
+    "fisheries.noaa.gov/alaska/news answered 404 to WebFetch.",
+    "miningnewsnorth.com homepage, Alaska items from December 15th to 17th (Contango, US Antimony, Freegold, Grande Portage, U.S. GoldMining): none involve AI or automation.",
+    "hn.algolia.com search_by_date for 'Alaska': no field-beat AI or robotics story since December 10th (ProPublica GCI items are already deduped).",
+    "SAM.gov opportunity search: no Alaska AI, drone or robotics solicitation in window. The Eielson SMR synchronization OTA is passed on as an energy lead in new_sources_to_consider."
   ]
 }

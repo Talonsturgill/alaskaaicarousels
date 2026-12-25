@@ -2,135 +2,271 @@
   "beat": "Beat F, Community signal [community]",
   "stories": [
     {
-      "story_title": "UPDATE of No.123: Petersburg adopts its data center permit freeze on final reading, to September 30th, 2027, as the 2 MW Mazzella project waits",
-      "summary_2_sentences": "On December 14th the Petersburg Borough Assembly took up Ordinance 2026-24A on final reading. The ordinance is a temporary moratorium on borough permits and development approvals for data centers, defined to include AI and digital-asset computing, and it expires at 11:59 p.m. on September 30th, 2027. KFSK (December 15th) and the KTOO statewide newscast (December 23rd) report it passed. The one named project behind it is Mazzella Alaska's 2 MW 'Enzo' data center at 101 E Harbor Way. The same packet shows the developer telling the Assembly on November 29th that '9 months is an eternity for any business being delayed', and the region's hydropower wholesaler, SEAPA, had already voted unanimously on December 2nd not to sell it power.",
-      "why_it_matters_to_alaskans": "Petersburg is the first Alaska borough to put a data center permit freeze into force. Fairbanks' Ordinance 2026-42 goes to public hearing January 14th, and the governor has called for a statewide moratorium until the Legislature regulates. The testimony on the record shows the local argument: the grid has no surplus hydro (SEAPA says demand is up about 5% a year), and residents raised AI, surveillance and privacy, against a developer who promises restored waterfront property and jobs.",
+      "story_title": "Petersburg adopts a 5-2 data center freeze through September 30th, 2027, after SEAPA refused direct power to the one live project",
+      "summary_2_sentences": "On December 14th the Petersburg Borough Assembly gave final approval, 5 to 2, to Ordinance 2026-24A. It is a nine-month moratorium on permits for all data centers, ending September 30th, 2027, and an attempt to cut it back to the original off-grid-only version failed 4 to 3. Twelve days earlier, on December 2nd, the Southeast Alaska Power Agency board voted unanimously not to sell power directly to Mazzella Alaska LLC for its 2 MW downtown cannery data center, and not to sell outside its three member utilities until it knows it can deliver.",
+      "why_it_matters_to_alaskans": "This is the first Alaska borough to finish adopting a data center moratorium. Fairbanks' Ordinance 2026-42 is still waiting on an Assembly vote expected January 14th. The utility director says no permanent ordinance exists anywhere in Alaska to copy, so the rules Petersburg writes over the next nine months could become the template.",
       "the_numbers": [
-        {"value": "September 30th, 2027, 11:59 p.m.", "what": "automatic expiry of the moratorium unless extended by resolution or repealed earlier", "source_url": "https://petersburgak.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2027,plainText=true)"},
-        {"value": "5-1, 7-0, 4-3", "what": "Ordinance 2026-24 vote history per the December 14th agenda: first reading November 2nd (5-1), second reading as amended November 16th (7-0), second public hearing on the amended ordinance November 30th (4-3)", "source_url": "https://petersburgak.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2027,plainText=true)"},
-        {"value": "June 21st, 2027", "what": "deadline for the Borough Manager to return findings and recommendations (Sec. 4)", "source_url": "https://petersburgak.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2031,plainText=true)"},
-        {"value": "2 MW", "what": "Mazzella Alaska's 'Enzo' data center at 101 E Harbor Way (former Ocean Beauty cannery), per Andrew Mazzella's November 29th email to the Assembly and Tara Favilla's November 30th testimony", "source_url": "https://petersburgak.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2031,plainText=true)"},
-        {"value": "about 5% a year", "what": "SEAPA demand growth, which its CEO cited when the board unanimously declined on December 2nd to sell power outside its three utilities", "source_url": "https://www.kfsk.org/2026/12/15/southeast-alaska-hydropower-company-declines-sale-to-data-center-developer/"}
+        {
+          "value": "5-2",
+          "what": "final Assembly vote on December 14th (Marsh and Lynn voted no)",
+          "source_url": "https://www.kfsk.org/2026/12/18/petersburg-borough-assembly-adopts-temporary-data-center-moratorium/"
+        },
+        {
+          "value": "4-3",
+          "what": "failed vote to revert to the original off-grid-only version",
+          "source_url": "https://www.kfsk.org/2026/12/18/petersburg-borough-assembly-adopts-temporary-data-center-moratorium/"
+        },
+        {
+          "value": "September 30th, 2027",
+          "what": "end date of the moratorium (about nine months)",
+          "source_url": "https://www.kfsk.org/2026/12/18/petersburg-borough-assembly-adopts-temporary-data-center-moratorium/"
+        },
+        {
+          "value": "2 MW",
+          "what": "grid feed sought by Mazzella Alaska LLC at the former Ocean Beauty cannery",
+          "source_url": "https://www.kfsk.org/2026/12/15/southeast-alaska-hydropower-company-declines-sale-to-data-center-developer/"
+        },
+        {
+          "value": "5%",
+          "what": "year-over-year energy use growth SEAPA's CEO cited when declining outside sales",
+          "source_url": "https://www.kfsk.org/2026/12/15/southeast-alaska-hydropower-company-declines-sale-to-data-center-developer/"
+        },
+        {
+          "value": "0",
+          "what": "data center permits Petersburg has issued to date",
+          "source_url": "https://www.kfsk.org/2026/12/18/petersburg-borough-assembly-adopts-temporary-data-center-moratorium/"
+        }
       ],
-      "visual_potential": "A timeline from November 2nd to September 30th, 2027 with the four votes as ticks (5-1, 7-0, 4-3, then final) and the June 21st, 2027 findings deadline. A small Mitkof Island map that places 101 E Harbor Way on the waterfront and draws the SEAPA hydro line to Ketchikan, Wrangell and Petersburg with 'no surplus' marked on it. A 2 MW box set against Petersburg's load.",
-      "primary_event": {"kind": "decision", "date": "2026-12-14", "url": "https://petersburgak.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2027,plainText=true)", "what": "Petersburg Borough Assembly regular meeting, item 14A: Ordinance 2026-24A temporary data center permit moratorium, final reading (adoption reported by KFSK December 15th and the KTOO newscast December 23rd; Dec 14 minutes not yet published)"},
-      "new_development": {"kind": "decision", "date": "2026-12-14", "url": "https://www.kfsk.org/2026/12/15/southeast-alaska-hydropower-company-declines-sale-to-data-center-developer/", "what": "Final adoption of the moratorium No.123 covered at the draft stage (November 24th), plus the SEAPA board's December 2nd unanimous refusal to sell power to the developer"},
-      "sources": [
-        {"url": "https://petersburgak.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2027,plainText=true)", "outlet": "Petersburg Borough (CivicClerk), December 14th Assembly agenda", "pub_date": "2026-12-14", "author": "Petersburg Borough Clerk", "primary_source": true},
-        {"url": "https://petersburgak.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2031,plainText=true)", "outlet": "Petersburg Borough (CivicClerk), December 14th Assembly packet: ordinance text, November 30th minutes, Mazzella November 29th email, Enzo101 permit set", "pub_date": "2026-12-14", "author": "Petersburg Borough Clerk", "primary_source": true},
-        {"url": "https://www.kfsk.org/2026/12/15/southeast-alaska-hydropower-company-declines-sale-to-data-center-developer/", "outlet": "KFSK / CoastAlaska", "pub_date": "2026-12-15", "author": "Angela Denning", "primary_source": false},
-        {"url": "https://www.ktoo.org/2026/12/23/newscast-wednesday-dec-23-2026/", "outlet": "KTOO statewide newscast", "pub_date": "2026-12-23", "author": "KTOO", "primary_source": false}
-      ],
-      "confidence": "medium",
-      "is_in_window": true,
-      "background_context": false
-    },
-    {
-      "story_title": "$80,000 per student: ProPublica and ADN's two-part GCI school internet investigation, December 15th and 21st",
-      "summary_2_sentences": "Kyle Hopkins of the Anchorage Daily News, co-published with ProPublica, reported on December 15th that GCI collected more than $1 billion from federal E-Rate over a decade, about 85 cents of every E-Rate dollar sent to Alaska. Some rural schools pay $80,000 or more per student per year, and Lower Kuskokwim's bill averages $26,400 a student, about $101 million this year. A December 21st follow-up says the 2024 'GCI Bill', introduced by Rep. Bryce Edgmon and Sen. Lyman Hoffman, raised the subsidized speed cap from 25 to 100 Mbps, and combined state and federal school internet subsidies rose about 65%, from roughly $130 million to $215 million.",
-      "why_it_matters_to_alaskans": "Rural schools' capacity to run any AI-era or online instruction depends on this pipe and on who pays for it. Starlink switches in Atka and Lower Yukon cut bills from millions to thousands. The FCC's E-Rate review (WC Docket 26-133, last covered in No.72) and a new governor and Legislature in January make this live policy. BEAT-FIT CAVEAT: this is connectivity, not AI or compute, so the showrunner should weigh it as compute-adjacent. Its community salience is measurable: it was the most-discussed Alaska tech story on Hacker News this week (11 and 6 points), and the Juneau Independent reposted it.",
-      "the_numbers": [
-        {"value": "more than $1 billion", "what": "E-Rate collected by GCI over the past decade, about 85 cents of every E-Rate dollar sent to Alaska", "source_url": "https://www.propublica.org/article/alaska-schools-internet-gci"},
-        {"value": "$26,400 per student", "what": "Lower Kuskokwim School District average annual internet cost, about $101 million this year, vs about $80 per student in New York City", "source_url": "https://www.propublica.org/article/alaska-schools-internet-gci"},
-        {"value": "24% to 47%", "what": "share of GCI revenue from E-Rate and other federal subsidies, 2016 vs the first three quarters of 2026", "source_url": "https://www.propublica.org/article/alaska-schools-internet-gci"},
-        {"value": "about 65%", "what": "rise in combined state and federal school internet subsidies after the 2024 law (state $6M to $20M; E-Rate $124M to $195M)", "source_url": "https://www.propublica.org/article/alaska-telecom-gci-lawmakers-schools"},
-        {"value": "$3.1 million", "what": "Golovin's annual charge, about $80,000 per student for 39 students, up from $42,000", "source_url": "https://www.propublica.org/article/alaska-telecom-gci-lawmakers-schools"}
-      ],
-      "visual_potential": "A per-student cost ladder on a log scale: NYC $80, Atka on Starlink $290, Tuluksak $6,800, Lower Kuskokwim $26,400, Golovin about $80,000. A map of named districts (Lower Kuskokwim, Lower Yukon, Atka, Golovin). A stacked bar of subsidies before and after the 2024 law ($130M to $215M).",
-      "primary_event": {"kind": "publication", "date": "2026-12-21", "url": "https://www.propublica.org/article/alaska-telecom-gci-lawmakers-schools", "what": "ProPublica/ADN part two published: how GCI shaped the 2024 law that raised school internet subsidies about 65% (part one, the per-student pricing, published December 15th)"},
+      "visual_potential": "Timeline from November 2nd (introduced) through December 2nd (SEAPA no), December 14th (adopted) and late February (town hall) to September 30th, 2027 (expiry). Seven Assembly seats split 5-2. SEAPA's three-town hydro network (Ketchikan, Wrangell, Petersburg) with an arrow to the cannery that was refused.",
+      "primary_event": {
+        "kind": "vote",
+        "date": "2026-12-14",
+        "url": "https://www.kfsk.org/2026/12/18/petersburg-borough-assembly-adopts-temporary-data-center-moratorium/",
+        "what": "Petersburg Borough Assembly adopted Ord. 2026-24A, a data center permit moratorium through September 30th, 2027, by 5-2"
+      },
       "new_development": null,
       "sources": [
-        {"url": "https://www.propublica.org/article/alaska-schools-internet-gci", "outlet": "ProPublica / Anchorage Daily News", "pub_date": "2026-12-15", "author": "Kyle Hopkins", "primary_source": false},
-        {"url": "https://www.propublica.org/article/alaska-telecom-gci-lawmakers-schools", "outlet": "ProPublica / Anchorage Daily News", "pub_date": "2026-12-21", "author": "Kyle Hopkins", "primary_source": false},
-        {"url": "https://hn.algolia.com/api/v1/search_by_date?query=Alaska&tags=(story,comment)&hitsPerPage=20", "outlet": "Hacker News (signal only)", "pub_date": "2026-12-21", "author": "various", "primary_source": false}
+        {
+          "url": "https://www.kfsk.org/2026/12/18/petersburg-borough-assembly-adopts-temporary-data-center-moratorium/",
+          "outlet": "KFSK",
+          "pub_date": "2026-12-18",
+          "author": "Olivia Rose",
+          "primary_source": false
+        },
+        {
+          "url": "https://www.kfsk.org/2026/12/15/southeast-alaska-hydropower-company-declines-sale-to-data-center-developer/",
+          "outlet": "KFSK / CoastAlaska",
+          "pub_date": "2026-12-15",
+          "author": "Angela Denning",
+          "primary_source": false
+        },
+        {
+          "url": "https://www.ktoo.org/2026/12/23/newscast-wednesday-dec-23-2026/",
+          "outlet": "KTOO newscast",
+          "pub_date": "2026-12-23",
+          "author": "KTOO",
+          "primary_source": false
+        }
       ],
       "confidence": "medium",
       "is_in_window": true,
-      "background_context": false
+      "background_context": false,
+      "dedupe_flag": "The brief lists Petersburg Ord. 2026-24A as already in the morning's velocity pool and not a lead tonight without a new development. The December 14th adoption IS the material update to No.123, but the morning run may already hold it. The SEAPA December 2nd refusal falls outside the window (before December 10th) and is supporting context only. Not lead-eligible: December 14th is before December 19th. I could not reach the borough's own meeting record (petersburgak.municodemeetings.com returned 503)."
     },
     {
-      "story_title": "BACKGROUND: Fairbanks school district opens AI policy drafting with a parent conversation",
-      "summary_2_sentences": "KTUU reported on December 14th that the Fairbanks North Star Borough School District held a community conversation 'last week' with about two dozen parents to begin drafting a board policy on classroom AI. Superintendent Luke Meinert said 'We are not looking at an outright ban right now', and the Fairbanks Education Association is forming its own recommendations.",
-      "why_it_matters_to_alaskans": "It is the second-largest district starting an AI policy, and a live parent conversation. The event date is not given (roughly December 7th to 11th), so it can't be dated inside the window. It's a lead for when the board takes the policy up.",
-      "the_numbers": [{"value": "about two dozen", "what": "parents attending", "source_url": "https://www.alaskasnewssource.com/2026/12/15/fairbanks-school-district-begins-work-ai-policy-with-community-conversation/"}],
-      "visual_potential": "weak; a single-event story",
+      "story_title": "Guardrails for A.I. Now: an Alaska labor-led coalition kicks off a push for state AI law",
+      "summary_2_sentences": "On December 10th a new coalition, Guardrails for A.I. Now (GAIN), held its public kickoff and town hall at the Wilda Marston Theatre in Anchorage, from 6 to 8 p.m. Its stated goal is to pass legislative guardrails on artificial intelligence in five areas (healthcare, driverless vehicles, surveillance pricing, children's mental health and workers' rights), with the contact listed at an Alaska AFL-CIO address.",
+      "why_it_matters_to_alaskans": "The 35th Legislature convenes January 19th and prefiling opens in early January, so a labor-backed coalition organizing now is the clearest sign yet that AI bills will have an organized constituency. Alaska's earlier AI task force resolution (HCR 3) stalled.",
+      "the_numbers": [
+        {
+          "value": "5",
+          "what": "policy areas named: healthcare, driverless vehicles, surveillance pricing, children's mental health, workers' rights",
+          "source_url": "https://actionnetwork.org/events/ai-policy-town-hall"
+        },
+        {
+          "value": "6 to 8 p.m., December 10th",
+          "what": "kickoff town hall time and date",
+          "source_url": "https://actionnetwork.org/events/ai-policy-town-hall"
+        },
+        {
+          "value": "January 19th, 2027",
+          "what": "35th Legislature convenes (brief context)",
+          "source_url": "https://actionnetwork.org/events/ai-policy-town-hall"
+        }
+      ],
+      "visual_potential": "Five policy spokes around one hub (the coalition) with a countdown from December 10th to gavel-in on January 19th. A venue pin in Anchorage.",
+      "primary_event": {
+        "kind": "launch",
+        "date": "2026-12-10",
+        "url": "https://actionnetwork.org/events/ai-policy-town-hall",
+        "what": "GAIN coalition held its public kickoff and AI policy town hall in Anchorage"
+      },
+      "new_development": null,
+      "sources": [
+        {
+          "url": "https://actionnetwork.org/events/ai-policy-town-hall",
+          "outlet": "Action Network event page (organizer's own listing)",
+          "pub_date": "2026-12-10",
+          "author": "Guardrails for A.I. Now (GAIN)",
+          "primary_source": true
+        }
+      ],
+      "confidence": "low",
+      "is_in_window": true,
+      "background_context": false,
+      "caveat": "This rests on one source, the organizer's own event page. I found no news coverage of what was said, how many attended or who spoke. The AFL-CIO tie is inferred only from the contact email (oliver@akaflcio.org). akaflcio.org and its Hot Sheet page show nothing on GAIN. Not lead-eligible."
+    },
+    {
+      "story_title": "Op-ed: 'Alaska's AI debate and data center debate are the same debate'",
+      "summary_2_sentences": "On December 10th the Anchorage Daily News published an op-ed by Fairbanks writer Roger Kaye. He argues that the University of Alaska's postponed AI Engaged statement and the state's data center fights (DNR's November 10th 50-year STAK Energy lease) are one issue, and he calls for a statewide framework involving the university, the Legislature, utilities, local governments and the public. He casts UA as an independent source of research ahead of AI Engaged's expected return to the regents in February.",
+      "why_it_matters_to_alaskans": "It is a public statement of the frame now showing up across the beat: the governor's inaugural call for a data center moratorium until the Legislature regulates, local freezes in Petersburg and Fairbanks, and a labor coalition for AI law. Together they point to a single coordinated-policy ask landing on the 35th Legislature.",
+      "the_numbers": [
+        {
+          "value": "50 years",
+          "what": "term of the DNR lease approved November 10th for the STAK Energy North Slope campus, as cited",
+          "source_url": "https://www.adn.com/opinions/2026/12/10/opinion-alaskas-ai-debate-and-data-center-debate-are-the-same-debate/"
+        },
+        {
+          "value": "February",
+          "what": "expected return of UA's AI Engaged statement to the Board of Regents",
+          "source_url": "https://www.adn.com/opinions/2026/12/10/opinion-alaskas-ai-debate-and-data-center-debate-are-the-same-debate/"
+        }
+      ],
+      "visual_potential": "Two threads (campus AI policy, physical data centers) braided into one rope. A Venn diagram of the stakeholders the author lists.",
+      "primary_event": {
+        "kind": "publication",
+        "date": "2026-12-10",
+        "url": "https://www.adn.com/opinions/2026/12/10/opinion-alaskas-ai-debate-and-data-center-debate-are-the-same-debate/",
+        "what": "ADN published Roger Kaye's op-ed linking UA's AI policy and Alaska's data center debates"
+      },
+      "new_development": null,
+      "sources": [
+        {
+          "url": "https://www.adn.com/opinions/2026/12/10/opinion-alaskas-ai-debate-and-data-center-debate-are-the-same-debate/",
+          "outlet": "Anchorage Daily News (opinion)",
+          "pub_date": "2026-12-10",
+          "author": "Roger Kaye",
+          "primary_source": true
+        },
+        {
+          "url": "https://northern.org/news/alaska-needs-a-thoughtful-approach-to-ai-and-data-centers/",
+          "outlet": "Northern Alaska Environmental Center",
+          "pub_date": "2026-07-20",
+          "author": "Northern Center (on Kaye's earlier pieces)",
+          "primary_source": false
+        }
+      ],
+      "confidence": "medium",
+      "is_in_window": true,
+      "background_context": false,
+      "caveat": "Opinion only: usable for angle and salience, not as factual sourcing. ADN DID fetch this time, though sources.yaml lists it as refusing. Not lead-eligible."
+    },
+    {
+      "story_title": "Fairbanks school district opens AI policy work with a parent community conversation",
+      "summary_2_sentences": "The Fairbanks North Star Borough School District held a community conversation with about two dozen parents to begin drafting an AI and technology board policy. Superintendent Luke Meinert said an outright ban is not on the table, and the Fairbanks Education Association will form an ad hoc committee to review the NEA AI Task Force report.",
+      "why_it_matters_to_alaskans": "Alaska's second-largest district is rewriting its AI rules, with draft technology guidelines planned for next school year. Meinert said he had heard no state-level AI conversation from legislators.",
+      "the_numbers": [
+        {
+          "value": "about two dozen",
+          "what": "parents attending",
+          "source_url": "https://www.alaskasnewssource.com/2026/12/15/fairbanks-school-district-begins-work-ai-policy-with-community-conversation/"
+        }
+      ],
+      "visual_potential": "Grades K-2 vs high school on a scale of permitted use. Slim on numbers.",
       "primary_event": null,
       "new_development": null,
-      "sources": [{"url": "https://www.alaskasnewssource.com/2026/12/15/fairbanks-school-district-begins-work-ai-policy-with-community-conversation/", "outlet": "Alaska's News Source (KTUU)", "pub_date": "2026-12-14", "author": "Adrian Peterson", "primary_source": false}],
+      "sources": [
+        {
+          "url": "https://www.alaskasnewssource.com/2026/12/15/fairbanks-school-district-begins-work-ai-policy-with-community-conversation/",
+          "outlet": "Alaska's News Source (KTVF)",
+          "pub_date": "2026-12-14",
+          "author": "Adrian Peterson",
+          "primary_source": false
+        }
+      ],
       "confidence": "low",
       "is_in_window": false,
-      "background_context": true
+      "background_context": true,
+      "caveat": "BACKGROUND ONLY. The event date is given only as 'last week' relative to a December 14th article, so somewhere from December 7th to 11th, and it may fall before the window. The district site (k12northstar.org) returned 403, so I could not date it at the source."
     }
   ],
   "new_sources_to_consider": [
-    {"url": "https://petersburgak.api.civicclerk.com/v1/Events", "why": "Keyless CivicClerk API for the Petersburg Borough, like FNSB's. GetMeetingFileStream(fileId=N,plainText=true) returns full agenda and packet text, including minuted testimony and correspondence. petersburgak.gov/meetings 301s to the JS portal, and municodemeetings returned 503"},
-    {"url": "https://www.kfsk.org/feed/", "why": "Petersburg's station feed reads cleanly and carried the moratorium adoption and the SEAPA refusal before KTOO did"},
-    {"url": "https://juneauindependent.com/", "why": "Reads cleanly. Reposts Alaska Beacon, ADN/ProPublica and community papers, and carries a Voices section of letters and op-eds"},
-    {"url": "https://www.matsusentinel.com/", "why": "Reads cleanly with dated Mat-Su Assembly coverage; nothing on AI this window"}
+    {
+      "url": "https://actionnetwork.org/events/ai-policy-town-hall",
+      "why": "GAIN coalition events. Watch Action Network for its legislative rollout ahead of January 19th."
+    },
+    {
+      "url": "https://www.kfsk.org/",
+      "why": "KFSK homepage carries dated Petersburg Assembly and SEAPA coverage and fetches cleanly"
+    },
+    {
+      "url": "https://www.adn.com/opinions/",
+      "why": "ADN opinion pages fetched successfully on 2026-12-24 despite the sources.yaml refusal entry. Worth re-testing and updating that entry."
+    },
+    {
+      "url": "https://gov.alaska.gov/newsroom/",
+      "why": "Fetches cleanly with dated December releases. A good place to check daily for the Kreiss-Tomkins administration's data center and AI actions."
+    },
+    {
+      "url": "https://mustreadalaska.com/feed/",
+      "why": "Fetches cleanly with dated items, a community and opinion route for this beat"
+    }
   ],
-  "searches_used": 15,
+  "searches_used": 14,
   "queries": [
-    "Petersburg Borough Assembly data center moratorium third reading December 2026",
-    "KFSK Petersburg assembly passes nine-month data center moratorium",
-    "Anchorage Assembly artificial intelligence ordinance public testimony December 2026",
-    "Mat-Su Borough Assembly data center ordinance vote December 2026",
-    "Alaska school district board AI policy adopted December 2026",
-    "ProPublica GCI Alaska schools internet E-Rate December 2026",
-    "Must Read Alaska data center AI December 2026",
-    "Alaska Landmine Kreiss-Tomkins data center moratorium legislation December 2026",
-    "Alaska legislator prefile bill artificial intelligence data center 2027 session announced December",
-    "Ketchikan OR Sitka OR Wrangell OR Kodiak assembly data center December 2026",
-    "Juneau Assembly city artificial intelligence policy December 2026",
-    "Alaska opinion letter \"artificial intelligence\" Alaskans December 2026",
-    "Anchorage School District AI students board meeting December 2026",
-    "Petersburg \"large scale electrical user\" ordinance data center town hall",
-    "Fairbanks North Star Borough School District AI community conversation Meinert December 2026"
+    "Petersburg Borough Assembly data center moratorium adopted December 2026",
+    "Meta multistate settlement youth social media 2026 Alaska attorney general $16.7 million",
+    "Anchorage Assembly public testimony artificial intelligence December 2026",
+    "Fairbanks North Star Borough Assembly data center moratorium Ordinance 2026-42 introduced December 2026",
+    "\"Guardrails for A.I. Now\" Alaska AFL-CIO town hall",
+    "Regulatory Commission of Alaska public comments Chugach LNG U-26-030 data center December 2026",
+    "Mat-Su Borough Assembly data center testimony December 2026",
+    "Kreiss-Tomkins data center moratorium bill legislature December 2026",
+    "Alaska school board artificial intelligence policy vote December 2026",
+    "Fairbanks Daily News-Miner letter data center AI December 2026",
+    "Fairbanks North Star Borough School District AI community conversation Meinert December 2026",
+    "Alaska unions coalition AI guardrails Anchorage town hall Wilda Marston December 10",
+    "Alaska Landmine data center AI December 2026",
+    "k12northstar \"community conversation\" artificial intelligence technology December 2026"
   ],
   "feeds_read": [
     "https://www.ktoo.org/feed/",
     "https://www.juneauempire.com/feed/",
     "https://www.homernews.com/feed/",
-    "https://www.kfsk.org/feed/",
     "https://alaskabeacon.com/feed/",
-    "https://hn.algolia.com/api/v1/search_by_date?query=Alaska&tags=(story,comment)&hitsPerPage=20",
-    "https://fnsb.api.civicclerk.com/v1/Events",
-    "https://petersburgak.api.civicclerk.com/v1/Events",
-    "https://alaskalandmine.com/",
-    "https://juneauindependent.com/",
-    "https://www.matsusentinel.com/",
-    "https://www.federalregister.gov/api/v1/documents.json (Alaska + artificial intelligence; Alaska + data center; from 2026-12-10)"
+    "https://mustreadalaska.com/feed/",
+    "https://hn.algolia.com/api/v1/search_by_date?query=Alaska&tags=(story,comment)&hitsPerPage=20"
   ],
   "nothing_new": {
-    "searched": 15,
+    "searched": 14,
     "queries": [
-      "Petersburg Borough Assembly data center moratorium third reading December 2026",
-      "KFSK Petersburg assembly passes nine-month data center moratorium",
-      "Anchorage Assembly artificial intelligence ordinance public testimony December 2026",
-      "Mat-Su Borough Assembly data center ordinance vote December 2026",
-      "Alaska school district board AI policy adopted December 2026",
-      "ProPublica GCI Alaska schools internet E-Rate December 2026",
-      "Must Read Alaska data center AI December 2026",
-      "Alaska Landmine Kreiss-Tomkins data center moratorium legislation December 2026",
-      "Alaska legislator prefile bill artificial intelligence data center 2027 session announced December",
-      "Ketchikan OR Sitka OR Wrangell OR Kodiak assembly data center December 2026",
-      "Juneau Assembly city artificial intelligence policy December 2026",
-      "Alaska opinion letter \"artificial intelligence\" Alaskans December 2026",
-      "Anchorage School District AI students board meeting December 2026",
-      "Petersburg \"large scale electrical user\" ordinance data center town hall",
-      "Fairbanks North Star Borough School District AI community conversation Meinert December 2026"
+      "Petersburg Borough Assembly data center moratorium adopted December 2026",
+      "Meta multistate settlement youth social media 2026 Alaska attorney general $16.7 million",
+      "Anchorage Assembly public testimony artificial intelligence December 2026",
+      "Fairbanks North Star Borough Assembly data center moratorium Ordinance 2026-42 introduced December 2026",
+      "\"Guardrails for A.I. Now\" Alaska AFL-CIO town hall",
+      "Regulatory Commission of Alaska public comments Chugach LNG U-26-030 data center December 2026",
+      "Mat-Su Borough Assembly data center testimony December 2026",
+      "Kreiss-Tomkins data center moratorium bill legislature December 2026",
+      "Alaska school board artificial intelligence policy vote December 2026",
+      "Fairbanks Daily News-Miner letter data center AI December 2026",
+      "Fairbanks North Star Borough School District AI community conversation Meinert December 2026",
+      "Alaska unions coalition AI guardrails Anchorage town hall Wilda Marston December 10",
+      "Alaska Landmine data center AI December 2026",
+      "k12northstar \"community conversation\" artificial intelligence technology December 2026"
     ],
-    "statement": "Searched 15 queries and found 2 fresh candidates against a minimum of 3. Neither is lead-eligible: Petersburg is dated December 14th, and the ProPublica/ADN investigation is December 21st but connectivity, not AI. No AI or data center community event dated on or after December 19th turned up in the feeds, the testimony routes (Petersburg and FNSB CivicClerk), the Landmine, the Juneau Independent, the Mat-Su Sentinel, Hacker News or the Federal Register."
+    "statement": "Searched 14 queries and found three candidates inside the 14 day window, none of them lead-eligible (none on or after December 19th). Petersburg's December 14th adoption may already be in the morning's velocity pool. GAIN rests on one organizer page, and the Kaye piece is opinion. Net of the dedupe, this beat found two genuinely new, thin candidates and nothing new for a lead."
   },
   "dead_ends": [
-    "Search cap of 15 reached; remaining work done by WebFetch only.",
-    "Petersburg December 14th minutes (with the final vote count) are not published yet. CivicClerk event 886 (January 4th, 2027 Assembly) has no files. Fetch it after January 4th to get the tally for the adoption.",
-    "https://petersburgak.municodemeetings.com/ answered 503; https://www.petersburgak.gov/node/19173 (Petersburg Data Center Information page) answered 403; https://www.petersburgak.gov/meetings 301s to the JS CivicClerk portal, so I used the petersburgak.api.civicclerk.com route instead.",
-    "Petersburg packet item 16A 'Correspondence Received Since November 25, 2026': only the Mazzella November 29th email was found in the plain-text packet; no other data center letters surfaced in characters 0 to 500000.",
-    "https://alaskabeacon.com/2026/12/22/economic-report-highlights-value-of-natural-environmental-assets-of-southeast-alaska/ answered 403. I read the Juneau Empire republication instead. Its data center facts (governor's December 7th moratorium call, DNR's December 10th STAK reconsideration) are outside the lead window and already covered in No.138.",
-    "ADN op-ed 'Alaska's AI debate and data center debate are the same debate' (https://www.adn.com/opinions/2026/12/10/opinion-alaskas-ai-debate-and-data-center-debate-are-the-same-debate/) is reachable only as a search snippet; adn.com refuses fetch. Not cited.",
-    "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13556,plainText=true) (FNSB December 17th action memo) returned an empty body. The agenda (fileId 13528) shows Ordinance 2026-42 on consent, referred to the COW January 7th and to public hearing January 14th, already in the 7-day post list.",
-    "https://webapi.legistar.com/v1/kpb/matters answered 403 on 2026-12-24, so the Kenai Peninsula Borough Legistar route is closed today.",
-    "https://www.cityofhomer-ak.gov/sites/default/files/fileattachments/memo/81775/memo_cc-26-97_ai_policy_directive_and_attachments.pdf: PDF, no HTML rendering found (Homer AI policy directive, Resolution 26-031; metadata suggests April 2026, so out of window).",
-    "Haines Gemini-drafted 'Safety Belt' regulations (Juneau Independent) are dated March 18th, out of window. The Homer News December 17th letters and the KPBSD screen-time vote (December 7th) have no AI content. The KTOO December 18th AMHS remote check-in item is a one-line newscast bullet with no AI content."
+    "Alaska Beacon article pages return 403 (alaskabeacon.com/2026/12/24/alaska-lawmakers-request-performance-audit-as-snap-issues-persist/). I read it through the Beacon RSS content instead, and it has no AI angle.",
+    "k12northstar.org returned 403, so I could not date the Fairbanks school district's AI community conversation at the source",
+    "petersburgak.municodemeetings.com returned 503, so I could not get the December 14th Assembly minutes or Ord. 2026-24A text. A borough PDF exists on mccmeetings blob storage (no HTML rendering found), and the runner can fetch it with scripts/fetch_pdf_text.py if a minutes URL turns up.",
+    "akaflcio.org homepage and /hotsheet: no text about GAIN (the Hot Sheet is an embedded image)",
+    "RCA docket U-26-030/U-26-031 public comments (closed December 23rd): I found no reachable comment index by search. Not tried directly on the RCA site because of the search cap.",
+    "The Homer News and Must Read Alaska op-ed on Alaska's $16.7 million from Meta (December 18th and 22nd) concerns an August 2026 social media settlement with no AI angle and no in-window primary event. Not a candidate.",
+    "The Kenai Peninsula Borough School District screen-time limits (approved 8-0 on December 7th) never mention AI and fall before the window",
+    "Hacker News (one query): nothing Alaska-specific beyond the ProPublica GCI repost (already worked) and passing comments",
+    "Governor's December 16th policy working groups: 14 groups, none on AI or technology",
+    "Search cap: I used 14 of 15 and stopped there"
   ]
 }

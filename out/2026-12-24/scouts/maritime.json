@@ -2,61 +2,84 @@
   "beat": "Beat A, Maritime & Arctic [maritime]",
   "stories": [
     {
-      "story_title": "90 Anchorage students piloted ROVs and handled an ocean glider at AOOS's second Ocean Technology Day",
-      "summary_2_sentences": "On December 16th the Alaska Ocean Observing System held its second annual Ocean Technology Day at the Bartlett High School pool in Anchorage, for about 90 students from Bartlett, Eagle River and West high schools. Every student flew a mini ROV to pick up simulated ocean trash, and UAF's Hank Statscewich showed how the torpedo-shaped autonomous underwater glider is deployed and recovered. Other stations covered hydrophones, Imaging FlowCytobots for harmful algal blooms, water level instruments, drifters, wave buoys and a mock mooring with an acoustic release.",
-      "why_it_matters_to_alaskans": "Robotic ocean instruments (gliders, ROVs, IFCBs) already feed Alaska's harmful algal bloom warnings and Gulf of Alaska observing, and this is the pipeline that would staff them. It is small and soft news: there is no AI component, no money and no policy action.",
+      "story_title": "About 90 Anchorage students practiced deploying an ocean glider and piloting ROVs at AOOS's second Ocean Technology Day",
+      "summary_2_sentences": "On December 16th the Alaska Ocean Observing System published its account of its second annual Ocean Technology Day, held in the Bartlett High School pool in Anchorage. About 90 students from Bartlett, Eagle River and West high schools practiced deploying and recovering an autonomous underwater glider, piloted mini ROVs to collect simulated ocean trash, and worked with Imaging FlowCytobots, hydrophones, drifters, wave buoys and Niskin samplers on a mock mooring with an acoustic release.",
+      "why_it_matters_to_alaskans": "The robots that watch the Gulf of Alaska and the Bering Sea, gliders and ROVs among them, need Alaskan operators, and this is a small, concrete pipeline event run by AOOS, UAF's College of Fisheries and Ocean Sciences, the Seward Marine Center, the Prince William Sound Science Center and an Alaska survey firm. It's weak as news: an education event with no dollar figure, and AOOS doesn't give the day it was held.",
       "the_numbers": [
-        {"value": "about 90", "what": "students who attended", "source_url": "https://aoos.org/students-get-hands-on-with-ocean-tech/"},
-        {"value": "3", "what": "Anchorage-area high schools (Bartlett, Eagle River, West)", "source_url": "https://aoos.org/students-get-hands-on-with-ocean-tech/"},
-        {"value": "4", "what": "partner organizations (AOOS, UAF CFOS and Seward Marine Center, JOA Surveys, Prince William Sound Science Center)", "source_url": "https://aoos.org/students-get-hands-on-with-ocean-tech/"},
-        {"value": "2nd", "what": "year the event has run", "source_url": "https://aoos.org/students-get-hands-on-with-ocean-tech/"}
+        {
+          "value": "about 90",
+          "what": "students from three Anchorage-area high schools (Bartlett, Eagle River, West)",
+          "source_url": "https://aoos.org/students-get-hands-on-with-ocean-tech/"
+        },
+        {
+          "value": "second annual",
+          "what": "this was the second AOOS Ocean Technology Day",
+          "source_url": "https://aoos.org/students-get-hands-on-with-ocean-tech/"
+        },
+        {
+          "value": "5",
+          "what": "partner organizations presenting: AOOS, UAF CFOS, UAF Seward Marine Center, JOA Surveys LLC, Prince William Sound Science Center",
+          "source_url": "https://aoos.org/students-get-hands-on-with-ocean-tech/"
+        }
       ],
-      "visual_potential": "A pool cross-section drawn as an ocean: the glider's sawtooth dive path, an ROV picking up trash, a hydrophone's sound rings, and one station per partner arranged around the deck.",
-      "primary_event": {"kind": "event", "date": "2026-12-16", "url": "https://aoos.org/students-get-hands-on-with-ocean-tech/", "what": "AOOS held its second annual Ocean Technology Day at Bartlett High School, Anchorage, with robotic and sensor stations for about 90 students"},
+      "visual_potential": "A pool cross-section as an ocean in miniature: a glider's sawtooth dive path, an ROV tether and a mock mooring with its acoustic release, with stations laid out as a station map. Quantity: 90 dots split across three schools.",
+      "primary_event": {
+        "kind": "publication",
+        "date": "2026-12-16",
+        "url": "https://aoos.org/students-get-hands-on-with-ocean-tech/",
+        "what": "AOOS published its account of its second annual Ocean Technology Day (the page doesn't give the event's own date)"
+      },
       "new_development": null,
       "sources": [
-        {"url": "https://aoos.org/students-get-hands-on-with-ocean-tech/", "outlet": "Alaska Ocean Observing System", "pub_date": "2026-12-16", "author": "AOOS", "primary_source": true},
-        {"url": "https://aoos.org/news/", "outlet": "AOOS news index (lists the item December 16th)", "pub_date": "2026-12-16", "author": "AOOS", "primary_source": true}
-      ],
-      "confidence": "medium",
-      "is_in_window": true,
-      "background_context": false
-    },
-    {
-      "story_title": "14 whaling-commission wave buoys, 14.5 feet off Wainwright: AOOS closes the 2026 Backyard Buoys season",
-      "summary_2_sentences": "AOOS's December 10th recap of the 2026 Backyard Buoys season reports 14 Alaska Eskimo Whaling Commission buoys in Gambell (1), Savoonga (1), Point Hope (3), Wainwright (3) and Utqiagvik (6), plus 3 Nalaquq buoys in Kuskokwim Bay. The largest wave was 14.5 feet about two miles from Wainwright, and new teams will deploy at the Port of Nome and the Native Village of Afognak next season.",
-      "why_it_matters_to_alaskans": "Community-run autonomous wave buoys are now a real Arctic coastal observing network, and the app shows them alongside Navy, USGS, ConocoPhillips and Polar LNG buoys, in English, Yup'ik and Samoan. Flagged honestly: this is sensors and data, not AI, so it fits the beat only as ocean observing.",
-      "the_numbers": [
-        {"value": "14", "what": "AEWC buoys in its fourth season, across 5 communities", "source_url": "https://aoos.org/2026-backyard-buoys-recap/"},
-        {"value": "14.5 ft", "what": "largest wave height, about two miles from Wainwright", "source_url": "https://aoos.org/2026-backyard-buoys-recap/"},
-        {"value": "6.75 ft", "what": "highest seasonal average wave height, at Cape Lisburne", "source_url": "https://aoos.org/2026-backyard-buoys-recap/"},
-        {"value": "3", "what": "Nalaquq (Quinhagak) buoys in Kuskokwim Bay, June to September; largest wave 8.5 ft", "source_url": "https://aoos.org/2026-backyard-buoys-recap/"},
-        {"value": "7", "what": "Alaska Coastal Cooperative 'Friends of Backyard Buoys' units, Hooper Bay to St. Paul", "source_url": "https://aoos.org/2026-backyard-buoys-recap/"}
-      ],
-      "visual_potential": "Geography: a map of the Bering and Chukchi coast with buoy counts per village (Utqiagvik 6 down to Gambell 1), each dot sized by its season's peak wave, and the 2027 additions at Nome and Afognak as open rings.",
-      "primary_event": {"kind": "publication", "date": "2026-12-10", "url": "https://aoos.org/2026-backyard-buoys-recap/", "what": "AOOS published its 2026 Backyard Buoys season recap with per-community buoy counts and peak wave heights"},
-      "new_development": null,
-      "sources": [
-        {"url": "https://aoos.org/2026-backyard-buoys-recap/", "outlet": "Alaska Ocean Observing System", "pub_date": "2026-12-10", "author": "AOOS", "primary_source": true}
+        {
+          "url": "https://aoos.org/students-get-hands-on-with-ocean-tech/",
+          "outlet": "Alaska Ocean Observing System",
+          "pub_date": "2026-12-16",
+          "author": "AOOS",
+          "primary_source": true
+        }
       ],
       "confidence": "low",
       "is_in_window": true,
       "background_context": false
     },
     {
-      "story_title": "BACKGROUND: A Saildrone Voyager out of Dutch Harbor crossed the Arctic Circle, 3,600 nautical miles",
-      "summary_2_sentences": "Reported December 6th: a 10-meter Saildrone Voyager uncrewed surface vehicle, working with NOAA, sailed about 3,600 nautical miles from Dutch Harbor over three months, went through the Bering Strait twice and became the first Voyager to cross the Arctic Circle. It lowered a CTD on a powered winch and worked near the ice edge in 30-knot gusts.",
-      "why_it_matters_to_alaskans": "Uncrewed vessels are taking on Bering and Chukchi survey work out of an Alaska port. This is background only: the article is dated December 6th, Saildrone's own announcement was reportedly December 2nd, both before the December 10th window, and no new dated action was found.",
+      "story_title": "BACKGROUND: A Saildrone Voyager out of Dutch Harbor crossed the Arctic Circle on a 3,600 nautical mile NOAA mission",
+      "summary_2_sentences": "Saildrone said on December 2nd that a 10-meter Voyager uncrewed surface vehicle, launched from Dutch Harbor, Alaska, finished a NOAA mission of about three months and about 3,600 nautical miles. The trip included two transits of the Bering Strait, was the first time a Voyager crossed the Arctic Circle, and ran a winch-deployed CTD near the ice edge in gusts of 30 knots.",
+      "why_it_matters_to_alaskans": "Uncrewed vessels are spending longer stretches in Alaska's Bering and Chukchi waters. But the release is dated December 2nd, outside the 14 day window, and gives no launch or return dates, so this is context only.",
       "the_numbers": [
-        {"value": "3,600 nmi", "what": "distance covered", "source_url": "https://roboticsandautomationnews.com/2026/12/06/saildrone-completes-three-month-arctic-mission-with-autonomous-surface-vessel/108137/"},
-        {"value": "2", "what": "Bering Strait transits", "source_url": "https://roboticsandautomationnews.com/2026/12/06/saildrone-completes-three-month-arctic-mission-with-autonomous-surface-vessel/108137/"},
-        {"value": "10 m", "what": "Voyager hull length", "source_url": "https://roboticsandautomationnews.com/2026/12/06/saildrone-completes-three-month-arctic-mission-with-autonomous-surface-vessel/108137/"}
+        {
+          "value": "3,600 nautical miles",
+          "what": "approximate mission distance",
+          "source_url": "https://www.saildrone.com/news/saildrone-extends-operational-reach-arctic"
+        },
+        {
+          "value": "2",
+          "what": "Bering Strait transits",
+          "source_url": "https://www.saildrone.com/news/saildrone-extends-operational-reach-arctic"
+        },
+        {
+          "value": "10 meters",
+          "what": "length of the Saildrone Voyager",
+          "source_url": "https://www.saildrone.com/news/saildrone-extends-operational-reach-arctic"
+        },
+        {
+          "value": "30 knots",
+          "what": "wind gusts the vehicle worked through near the ice edge",
+          "source_url": "https://www.saildrone.com/news/saildrone-extends-operational-reach-arctic"
+        }
       ],
-      "visual_potential": "A track line from Dutch Harbor through the Bering Strait and back across the Arctic Circle.",
+      "visual_potential": "A track line from Dutch Harbor north through the Bering Strait twice, crossing the Arctic Circle.",
       "primary_event": null,
       "new_development": null,
       "sources": [
-        {"url": "https://roboticsandautomationnews.com/2026/12/06/saildrone-completes-three-month-arctic-mission-with-autonomous-surface-vessel/108137/", "outlet": "Robotics and Automation News", "pub_date": "2026-12-06", "author": "Sam Francis", "primary_source": false}
+        {
+          "url": "https://www.saildrone.com/news/saildrone-extends-operational-reach-arctic",
+          "outlet": "Saildrone",
+          "pub_date": "2026-12-02",
+          "author": "Saildrone",
+          "primary_source": true
+        }
       ],
       "confidence": "medium",
       "is_in_window": false,
@@ -64,42 +87,49 @@
     }
   ],
   "new_sources_to_consider": [
-    {"url": "https://pmel.noaa.gov/whats-new", "why": "NOAA PMEL's dated highlights index (Saildrone, autonomous platforms, Arctic moorings) fetches cleanly with dates. It is the fastest check for uncrewed-vessel news out of Dutch Harbor and Kodiak."},
-    {"url": "https://aoos.org/news/", "why": "AOOS's dated news index fetches cleanly. It is the first-party route for gliders, IFCBs, buoys and observing products, and the Beacon's December 22nd heatwave-tracker story traces back to it."},
-    {"url": "https://www.federalregister.gov/api/v1/documents.json?conditions[term]=uncrewed&conditions[publication_date][gte]=YYYY-MM-DD", "why": "A keyless sweep for uncrewed or drone rules. On December 18th it surfaced an FCC drone spectrum rule (800 MHz cellular band, 2026-25770). That rule is national with no Alaska tie, so it is not a story here."},
-    {"url": "https://www.ktoo.org/2026/12/21/southeast-alaska-hydropower-company-declines-sale-to-data-center-developer/", "why": "CROSS-BEAT LEAD for energy, not maritime: per the KTOO feed, SEAPA's board unanimously declined to sell surplus hydropower to a planned Petersburg data center (posted December 21st). It could be a material UPDATE of No.123 if the board vote is dated at SEAPA's own minutes. I did not read it beyond the feed summary."},
-    {"url": "https://www.nomenugget.net/news/congress-increases-budget-port-nome-expansion", "why": "Maritime but not AI: WRDA 2026 raises the Port of Nome project limit to $1.4 billion (Nugget item dated December 23rd, per the feed). Not usable for this brand unless a compute or AI angle appears."}
+    {
+      "url": "https://www.npfmc.org/december-2026-newsletter/",
+      "why": "NPFMC's own meeting newsletter reads cleanly with every action and number. December's has a preliminary preferred alternative to raise monitoring on Amendment 80 trawl catcher processors in the Gulf of Alaska (meeting ended December 8th, so outside this window). That is a lead for a February monitoring or EM story."
+    },
+    {
+      "url": "https://www.pmel.noaa.gov/news-and-media/highlights",
+      "why": "Dated list of NOAA PMEL autonomous-platform news (Saildrone, BEACONS, Arctic AIR drone testing). It reads cleanly. Nothing in this window touched Alaska."
+    },
+    {
+      "url": "https://sam.gov/api/prod/sgs/v1/search/?index=opp&q=Alaska%20uncrewed&page=0&size=25&mode=search&sort=-modifiedDate",
+      "why": "Adding sort=-modifiedDate to the known SAM.gov search API returns the newest notices first. It surfaced December 22nd to 24th Alaska notices, for example USACE Eielson microreactor synchronization OTA W911KB27RWP09 (December 23rd, due January 6th), a possible lead for the energy beat."
+    },
+    {
+      "url": "https://www.ktoo.org/2026/12/21/southeast-alaska-hydropower-company-declines-sale-to-data-center-developer/",
+      "why": "CROSS-BEAT LEAD, not maritime: KTOO, December 21st, a Southeast Alaska hydropower company declined a sale to a data center developer. Pass to the energy or data center scout. I didn't read the article."
+    }
   ],
-  "searches_used": 28,
+  "searches_used": 24,
   "queries": [
-    "Coast Guard Sitka Sound overturned unmanned boat December 2026",
-    "Coast Guard Arctic District uncrewed drone Alaska December 2026",
+    "Coast Guard Arctic District Alaska drone uncrewed December 2026",
     "Saildrone Alaska Bering Sea December 2026",
     "NOAA Fisheries Alaska electronic monitoring rule December 2026",
-    "North Pacific Fishery Management Council December 2026 artificial intelligence",
-    "icebreaker Arctic Security Cutter contract announced December 2026",
-    "Alaska Ocean Observing System AI machine learning December 2026",
-    "\"Alaska\" uncrewed surface vessel OR underwater drone Arctic Navy December 2026",
+    "\"Alaska\" uncrewed surface vessel OR autonomous vessel Arctic mission announced December 2026",
+    "North Pacific Fishery Management Council December 2026 meeting electronic monitoring AI motion",
+    "icebreaker Arctic Security Cutter contract Alaska December 2026",
+    "NOAA Office of Coast Survey Alaska uncrewed hydrographic survey contract December 2026",
     "University of Alaska Fairbanks sea ice machine learning study December 2026",
-    "NOAA uncrewed systems Alaska ocean mapping announced December 2026",
-    "Alaska fishing vessel electronic monitoring AI video review news December 2026",
-    "Alaska whale detection AI cruise ships thermal camera December 2026",
-    "Alaska Marine Highway check-in changes ferry December 2026",
-    "Coast Guard cutter Alaska V-BAT drone patrol Bering Sea 2026",
-    "Alaska Fisheries Science Center machine learning survey new tool December 2026",
-    "Arctic shipping Bering Strait vessel traffic AI satellite monitoring report December 2026",
-    "site:news.uscg.mil Alaska December 2026",
-    "site:fisheries.noaa.gov Alaska feature story December 2026 uncrewed OR \"machine learning\" OR \"artificial intelligence\"",
-    "site:pmel.noaa.gov OR site:aoos.org December 2026 Alaska uncrewed",
-    "Kodiak OR Unalaska OR \"Dutch Harbor\" drone OR autonomous OR \"artificial intelligence\" December 2026",
-    "Nome city council seabed mining moratorium resolution December 2026",
-    "Coast Guard icebreaker Storis Juneau December 2026",
-    "Far North Fiber OR Quintillion OR \"subsea cable\" Alaska Arctic December 2026",
-    "\"Port of Alaska\" OR \"Port of Nome\" contract award December 2026",
-    "SIKU OR \"sea ice\" app AI Alaska Native hunters Bering Strait December 2026",
-    "Alaska salmon OR pollock fishery AI camera sonar counting startup announced December 2026",
-    "Office of Naval Research OR DIU Arctic autonomous vessel Alaska award December 2026",
-    "\"Alaska\" maritime \"AI\" OR \"artificial intelligence\" Coast Guard OR NOAA OR harbor news December 21 2026"
+    "Alaska fishermen AI camera bycatch electronic monitoring news December 2026",
+    "NFWF Fisheries Innovation Fund electronic monitoring grants 2026 Alaska announced",
+    "Coast Guard Juneau Arctic District news release December 22 2026",
+    "Bering Strait Arctic shipping vessel traffic AI monitoring Alaska December 2026",
+    "Navy OR DIU unmanned underwater Arctic Alaska test contract December 2026",
+    "Marine Exchange of Alaska December 2026",
+    "Alaska Marine Highway System December 2026 contract board vote",
+    "Alaska Department of Fish and Game sonar salmon counting AI machine learning December 2026",
+    "Kodiak OR Seward Coast Guard Arctic Security Cutter homeport construction contract awarded December 2026",
+    "Alaska seafloor critical minerals mapping USGS BOEM Aleutians announcement December 2026",
+    "ACUASI drone maritime Coast Guard OR sea ice OR marine mammals Alaska December 2026",
+    "\"Alaska\" ocean \"artificial intelligence\" OR \"machine learning\" whale OR seabird OR fish study published December 2026",
+    "Coast Guard V-BAT OR MQ-9 OR \"Long Range Unmanned\" Alaska cutter patrol December 2026",
+    "Arctic maritime domain awareness Alaska satellite AI dark vessel detection contract December 2026",
+    "UAF College of Fisheries and Ocean Sciences Sikuliaq OR glider OR autonomous news December 2026",
+    "Alaska Ocean Observing System Ocean Technology Day Bartlett High School gliders 2026"
   ],
   "feeds_read": [
     "https://www.ktoo.org/author/kucb/feed/",
@@ -107,55 +137,49 @@
     "https://www.nomenugget.net/rss.xml",
     "https://alaskaseagrant.org/feed/",
     "https://www.ktoo.org/feed/",
-    "https://www.ktoo.org/feed/ (offset 100000)",
     "https://alaskabeacon.com/feed/",
-    "https://alaskabeacon.com/feed/ (offset 100000)",
     "https://www.juneauempire.com/feed/",
     "https://www.homernews.com/feed/"
   ],
   "nothing_new": {
-    "searched": 28,
+    "searched": 24,
     "queries": [
-      "Coast Guard Sitka Sound overturned unmanned boat December 2026",
-      "Coast Guard Arctic District uncrewed drone Alaska December 2026",
+      "Coast Guard Arctic District Alaska drone uncrewed December 2026",
       "Saildrone Alaska Bering Sea December 2026",
       "NOAA Fisheries Alaska electronic monitoring rule December 2026",
-      "North Pacific Fishery Management Council December 2026 artificial intelligence",
-      "icebreaker Arctic Security Cutter contract announced December 2026",
-      "Alaska Ocean Observing System AI machine learning December 2026",
-      "\"Alaska\" uncrewed surface vessel OR underwater drone Arctic Navy December 2026",
+      "\"Alaska\" uncrewed surface vessel OR autonomous vessel Arctic mission announced December 2026",
+      "North Pacific Fishery Management Council December 2026 meeting electronic monitoring AI motion",
+      "icebreaker Arctic Security Cutter contract Alaska December 2026",
+      "NOAA Office of Coast Survey Alaska uncrewed hydrographic survey contract December 2026",
       "University of Alaska Fairbanks sea ice machine learning study December 2026",
-      "NOAA uncrewed systems Alaska ocean mapping announced December 2026",
-      "Alaska fishing vessel electronic monitoring AI video review news December 2026",
-      "Alaska whale detection AI cruise ships thermal camera December 2026",
-      "Alaska Marine Highway check-in changes ferry December 2026",
-      "Coast Guard cutter Alaska V-BAT drone patrol Bering Sea 2026",
-      "Alaska Fisheries Science Center machine learning survey new tool December 2026",
-      "Arctic shipping Bering Strait vessel traffic AI satellite monitoring report December 2026",
-      "site:news.uscg.mil Alaska December 2026",
-      "site:fisheries.noaa.gov Alaska feature story December 2026 uncrewed OR \"machine learning\" OR \"artificial intelligence\"",
-      "site:pmel.noaa.gov OR site:aoos.org December 2026 Alaska uncrewed",
-      "Kodiak OR Unalaska OR \"Dutch Harbor\" drone OR autonomous OR \"artificial intelligence\" December 2026",
-      "Nome city council seabed mining moratorium resolution December 2026",
-      "Coast Guard icebreaker Storis Juneau December 2026",
-      "Far North Fiber OR Quintillion OR \"subsea cable\" Alaska Arctic December 2026",
-      "\"Port of Alaska\" OR \"Port of Nome\" contract award December 2026",
-      "SIKU OR \"sea ice\" app AI Alaska Native hunters Bering Strait December 2026",
-      "Alaska salmon OR pollock fishery AI camera sonar counting startup announced December 2026",
-      "Office of Naval Research OR DIU Arctic autonomous vessel Alaska award December 2026",
-      "\"Alaska\" maritime \"AI\" OR \"artificial intelligence\" Coast Guard OR NOAA OR harbor news December 21 2026"
+      "Alaska fishermen AI camera bycatch electronic monitoring news December 2026",
+      "NFWF Fisheries Innovation Fund electronic monitoring grants 2026 Alaska announced",
+      "Coast Guard Juneau Arctic District news release December 22 2026",
+      "Bering Strait Arctic shipping vessel traffic AI monitoring Alaska December 2026",
+      "Navy OR DIU unmanned underwater Arctic Alaska test contract December 2026",
+      "Marine Exchange of Alaska December 2026",
+      "Alaska Marine Highway System December 2026 contract board vote",
+      "Alaska Department of Fish and Game sonar salmon counting AI machine learning December 2026",
+      "Kodiak OR Seward Coast Guard Arctic Security Cutter homeport construction contract awarded December 2026",
+      "Alaska seafloor critical minerals mapping USGS BOEM Aleutians announcement December 2026",
+      "ACUASI drone maritime Coast Guard OR sea ice OR marine mammals Alaska December 2026",
+      "\"Alaska\" ocean \"artificial intelligence\" OR \"machine learning\" whale OR seabird OR fish study published December 2026",
+      "Coast Guard V-BAT OR MQ-9 OR \"Long Range Unmanned\" Alaska cutter patrol December 2026",
+      "Arctic maritime domain awareness Alaska satellite AI dark vessel detection contract December 2026",
+      "UAF College of Fisheries and Ocean Sciences Sikuliaq OR glider OR autonomous news December 2026",
+      "Alaska Ocean Observing System Ocean Technology Day Bartlett High School gliders 2026"
     ],
-    "statement": "Searched 28 queries, read 8 feeds and worked the full fallback ladder: site: queries on uscg.mil, fisheries.noaa.gov, pmel.noaa.gov and aoos.org; entity queries from the feed items; the Federal Register API (55 Alaska documents December 10th to 23rd, plus 'uncrewed' and 'artificial intelligence fisheries' sweeps); the NSF awards API (one AK award, upper-atmosphere physics); and the PMEL, AOOS, UAF and NOAA Fisheries Alaska news indexes. I found no new maritime or Arctic story with an AI or ML action inside the window. The only AI-maritime item is NOAA AFSC's December 22nd deep-learning seabed sonar feature, already told as No.141. Two fresh, dated, primary-sourced items came back, and both are weak for this brand: AOOS Ocean Technology Day (robotics, students) and the Backyard Buoys recap (sensors, no AI). That is 2 of the 4 required, and neither should lead."
+    "statement": "searched 24 queries, found nothing new. Besides the 24 WebSearch queries, I read all 8 feeds and swept the Federal Register API for every Alaska document December 10th to 28th (60 documents) plus an AI/uncrewed/drone/glider term filter (7 documents). I also ran the NSF award API for AK awards in December (1 award, upper-atmosphere physics), two SAM.gov API searches, and the AOOS, NOAA Fisheries Alaska news, PMEL, UAF, Saildrone and NPFMC pages. The only in-window maritime item with any robotics angle is the weak AOOS Ocean Technology Day post (December 16th). The two in-window maritime AI items, NMFS drone ringed seal surveys (No.142) and AFSC deep learning seabed sonar (No.141), are already covered. I found no lead-eligible item (on or after December 19th) with an AI, robotics or compute angle on this beat."
   },
   "dead_ends": [
-    "KTOO December 23rd newscast summary: 'The U.S. Coast Guard and Sitka Fire Department responded to an overturned, unmanned boat in Sitka Sound last week.' The page carries only that line plus an MP3 (media.ktoo.org/wp-content/uploads/2026/12/20261223-News-Update.mp3). A search found no Coast Guard release, and 'unmanned' almost certainly means no one aboard, not autonomous. Dropped.",
-    "https://www.news.uscg.mil/Arctic-District/ returned HTTP 403 to WebFetch, and site:news.uscg.mil returned nothing after September 2026, so Arctic District December releases could not be checked. The Federal Register API was the route around it.",
-    "Federal Register HTML document pages 302 to unblock.federalregister.gov. The JSON API at /api/v1/documents/<docnum>.json worked. 2026-25856 (Coast Guard Arctic District exemption permit for the M/V REMOTE SUPPLIER, docket USCG-2026-0886, published December 21st, permit issued June 10th) and 2026-25891 (NOAA observer-program information collection, comments due February 19th, 2027) have no AI component.",
-    "https://thecordovatimes.com/feed/ returned an empty body.",
-    "https://alaskabeacon.com/2026/12/22/new-online-tool-tracks-surface-temperatures-in-alaska-ocean-waters/ returned 403. I read it through the Beacon feed instead: the AOOS Alaska Marine Heatwave Tracker has no AI or ML, and AOOS posted it December 7th, before the window.",
-    "PMEL 'BEACONS autonomous shipboard observations' update (December 11th) runs on the container ship Marjorie C, San Diego to Honolulu. There is no Alaska tie and no AI. Dropped.",
-    "Alaska Marine Highway 'check-in changes' (KTOO December 18th newscast) are emailed QR boarding passes piloted in Haines, with a statewide goal of summer 2027. Not AI. Dropped.",
-    "Nome City Council voted 5-1 to support a temporary seabed mining moratorium (Nome Nugget feed item, December 17th), and WRDA 2026 raises the Port of Nome limit to $1.4 billion (Nugget, December 23rd). Both are maritime, both are fresh, neither has an AI or compute angle, and I read neither article beyond the feed summary.",
-    "Search cap: I stopped at 28 of 30 because the remaining angles had come back empty on several phrasings."
+    "SEARCH INDEX: nearly every December 2026 query returned only 2014 to 2025 material. The index seems to hold little for this month, so most of the sweep was done by WebFetch on primary hosts.",
+    "https://www.pacificarea.uscg.mil/Our-Organization/Arctic-District/News/ answered 403; https://www.news.uscg.mil/Press-Releases/Category/23537/ (Arctic District releases) answered 403. No Coast Guard Arctic District release could be read directly. content.govdelivery.com/accounts/USDHSCG bulletins showed up in search results and are an untried route.",
+    "https://alaskabeacon.com/2026/12/22/new-online-tool-tracks-surface-temperatures-in-alaska-ocean-waters/ answered 403. I went to the primary instead: AOOS's own post https://aoos.org/new-webpage-brings-together-alaska-marine-heatwave-resources/ is dated December 7th (outside the window), and the AOOS homepage summary mentions no AI, so I dropped it.",
+    "https://dot.alaska.gov/comm/pressbox/arch2026/ answered 403 (DOT&PF / AMHS press releases).",
+    "https://omao.noaa.gov/omao/news-media answered 503 (NOAA uncrewed systems news).",
+    "https://www.saildrone.com/press-releases answered 404; https://www.saildrone.com/news worked.",
+    "federalregister.gov HTML document pages 302 to unblock.federalregister.gov as recorded. The API JSON and full_text/text routes worked.",
+    "IN-WINDOW MARITIME ITEMS WITH NO AI, ROBOTICS OR COMPUTE ANGLE, left out of stories on purpose: (1) Coast Guard $60 million modification to Gilbane Federal's Base Kodiak cargo pier contract so it can berth two major cutters including Arctic Security Cutters, announced December 21st per gCaptain (https://gcaptain.com/coast-guard-adds-60-million-to-kodiak-pier-upgrade-for-arctic-security-cutters/, December 22nd, Malte Humpert); I couldn't reach the Coast Guard's own release. (2) WRDA 2026 raises the Port of Nome expansion's authorized cost from $505 million to $1.4 billion and names it a national security asset (Nome Nugget, December 23rd, Anna Lionas); passed Congress, signature pending. (3) Coast Guard Arctic District exemption permit for the M/V Remote Supplier, FR Doc. 2026-25856, docket USCG-2026-0886, published December 21st (permit itself issued June 10th), for portable-tank fuel delivery to remote Southeast Alaska sites. (4) NMFS proposed IHA for Petro Marine Ketchikan fuel terminals, FR Doc. 2026-26189, December 23rd, comments due January 22nd; no drone or acoustic-automation language in the first 100,000 characters.",
+    "BSEE/MMA SEMS proposed rule FR Doc. 2026-26076 (December 22nd, comments due February 22nd) came up on the AI/uncrewed term filter, but none of those words appear in the first 100,000 characters. It adds cybersecurity rules for operational technology on offshore platforms; I found no Alaska link."
   ]
 }
