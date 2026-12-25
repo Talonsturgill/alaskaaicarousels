@@ -1,7 +1,7 @@
 // The new onshore line, still white paper (APPLY-1). Line 5's words are read by position (wordI) because
 // its caption words are rewritten for the 'Still, 7.7 miles' card.
-// s5-a: side section from three capped steel stubs; the white pipe draws long to the right, its head
-// arriving on "point" + 0.25 with the camera trucking with it; 7.7 MI / NEW lands on the second "seven".
+// s5-a: side section, three short capped steel stubs on the left stay in frame; the white pipe draws long
+// to the right edge, its head arriving on "point" + 0.25 under a slow pull; 7.7 MI / NEW on the second "seven".
 // s5-b: the joint end, wall thickness shown, on two blocks over a dashed trench; a ruled caliper slides
 // shut on "twelve" + 0.1, the 12 tick lights and 12 IN prints on the beam on "inch"; the joint lowers from
 // "would" and stops 40 px short of the trench floor; the dashed PLANNED stamp lands on "built" + 0.12.
@@ -40,22 +40,25 @@ const Section: React.FC<{film: FilmData; frame: number; shot: NShot}> = ({film, 
   const headF = wordI(film, 'l5', 2) + 8; // "point" + 0.25
   const sevenF = wordI(film, 'l5', 3) + 3; // second "seven" + 0.1
   const draw = easeInOut(cl((frame - shot.from) / Math.max(1, headF - shot.from)));
+  // judge look-2 adds_beyond_words: no truck any more, so the three short steel stubs stay in frame the
+  // whole shot beside the white run, which draws from x 300 off the right edge; a slow pull gives the motion
+  const t = (frame - shot.from) / Math.max(1, shot.dur);
+  const z = mix(1.06, 1.0, easeInOut(t));
   const x0 = 300;
-  const xHead = mix(x0 + 40, 1700, draw);
-  const camX = Math.max(0, xHead - 840);
+  const xHead = mix(x0 + 40, 1240, draw);
   const labP = backOut(cl((frame - sevenF + 5) / 6));
   const PY = GY + 170;
   return (
     <g>
       <rect x={0} y={0} width={W} height={GY} fill={C.wall} />
       <Motes frame={frame} x={0} y={260} w={W} h={GY - 280} n={16} op={0.16} />
-      <g transform={`translate(${-camX},0)`}>
+      <g transform={`translate(540,${PY}) scale(${z}) translate(-540,${-PY})`}>
         <Soil x={0} frame={frame} />
-        {/* three capped steel stubs, carried from the landfall */}
+        {/* three capped steel stubs, carried from the landfall, ending at x 250 with steel caps */}
         {[0, 1, 2].map((k) => (
           <g key={k}>
-            <rect x={-100} y={PY - 70 + k * 36} width={x0 - 80} height={18} fill={C.steel} />
-            <rect x={x0 - 190} y={PY - 76 + k * 36} width={14} height={30} rx={3} fill={C.steelDark} stroke={C.steel} strokeWidth={2} />
+            <rect x={-100} y={PY - 70 + k * 36} width={350} height={18} rx={3} fill={C.steel} />
+            <rect x={244} y={PY - 76 + k * 36} width={16} height={30} rx={3} fill={C.steelDark} stroke={C.steel} strokeWidth={2} />
           </g>
         ))}
         {/* the new line, white, drawn long */}
@@ -82,7 +85,8 @@ const JointEnd: React.FC<{film: FilmData; frame: number; shot: NShot}> = ({film,
   const read = backOut(cl((frame - inchF + 5) / 6));
   const readOp = cl((frame - inchF + 5) / 3);
   const lower = easeInOut(cl((frame - wouldF) / 9));
-  const st = backOut(cl((frame - builtF + 5) / 5));
+  // judge look-2 A7: the stamp accelerates down and strikes ON builtF (the sfx frame)
+  const st = Math.pow(cl((frame - builtF + 5) / 5), 2);
   const stOp = cl((frame - builtF + 5) / 3);
   const z = mix(1.0, 1.05, easeInOut(t));
   const R = 170;

@@ -2,7 +2,7 @@
  "film_id": "alaska-ai-2026-12-24-deck-reel",
  "edition": "2026-12-24",
  "fps": 30,
- "planned_utc": "2026-12-25T09:24:02Z",
+ "planned_utc": "2026-12-25T09:41:23Z",
  "proposition": "FERC is scoping a Cook Inlet LNG import plan whose platform and six pipelines exist already, but whose up to thirty anchors and new pipe are still only planned.",
  "payoff_frame": "The study model eased back to frame 0's framing, anchors dashed and slack, the gold COMMENTS CLOSE with JANUARY 15TH, 5 P.M. EASTERN held about 4 seconds.",
  "hook_question": "How much seafloor would up to thirty anchors take?",
@@ -59,7 +59,7 @@
        "action": {
         "who": "white anchors",
         "verb": "drop onto the slate, the thirtieth landing with the tally",
-        "peak_s": 0.632,
+        "peak_s": 0.767,
         "peak_word": "thirty"
        },
        "characters": [
@@ -67,7 +67,7 @@
          "cast_id": "anchors",
          "acts_on_words": "thirty anchors",
          "verb": "land one by one round the hull",
-         "peak_s": 0.632,
+         "peak_s": 0.767,
          "objective": "Hold the floating unit in place on the seafloor.",
          "obstacle": "They exist only on paper until FERC finishes scoping.",
          "entrance": "E1",
@@ -104,7 +104,7 @@
          "type": "sfx",
          "what": "drop",
          "kind": "drop",
-         "at_s": 0.632,
+         "at_s": 0.767,
          "why": "The thirtieth anchor lands on the count.",
          "gain_db": -26
         }
@@ -123,7 +123,7 @@
        "action": {
         "who": "white anchor fluke",
         "verb": "bites into the hatched sediment",
-        "peak_s": 2.158,
+        "peak_s": 2.267,
         "peak_word": "seafloor"
        },
        "characters": [
@@ -131,7 +131,7 @@
          "cast_id": "anchors",
          "acts_on_words": "seafloor",
          "verb": "digs its fluke in",
-         "peak_s": 2.158,
+         "peak_s": 2.267,
          "objective": "Hold the floating unit in place on the seafloor.",
          "obstacle": "They exist only on paper until FERC finishes scoping.",
          "entrance": "E3",
@@ -157,7 +157,7 @@
          "type": "sfx",
          "what": "hit",
          "kind": "hit",
-         "at_s": 2.158,
+         "at_s": 2.267,
          "why": "The fluke strikes the seabed.",
          "gain_db": -26
         }
@@ -203,7 +203,7 @@
         "motivated_by": "Pull back so the whole spread fits.",
         "easing": "ease in out"
        },
-       "carry_into_next_cut": "The held locator card carries over the cut and docks on the notice.",
+       "carry_into_next_cut": "The held locator card carries over the cut and lifts off the notice at full size.",
        "transition": "cut",
        "sound": [],
        "caption_chunk": "ABOUT 250 ACRES",
@@ -240,7 +240,7 @@
        "action": {
         "who": "OPEN FOR COMMENTS stamp",
         "verb": "strikes the notice",
-        "peak_s": 6.166,
+        "peak_s": 6.267,
         "peak_word": "scoping"
        },
        "characters": [],
@@ -280,7 +280,7 @@
          "type": "sfx",
          "what": "stamp",
          "kind": "stamp",
-         "at_s": 6.166,
+         "at_s": 6.267,
          "why": "FERC opens scoping, the stamp lands.",
          "gain_db": -26
         }
@@ -400,12 +400,12 @@
        "start_s": 14.84,
        "duration_s": 2.04,
        "purpose": "Places the platform on the real map, about two miles off the West Foreland.",
-       "what_the_viewer_sees": "Cook Inlet terrain from the elevation model, WEST FORELAND marked from the first frame, a white ring of a true two mile radius drawing round the cape and closing, ABOUT 2 MI beside it.",
-       "what_it_adds_beyond_the_words": "The ring is drawn at the true two mile radius on real terrain, and shows the distance without guessing a bearing.",
+       "what_the_viewer_sees": "Cook Inlet terrain from the elevation model, WEST FORELAND marked from the first frame, a white ring of a true two mile radius drawing round the cape and closing, an unlabelled steel platform mark landing on the ring at the end of the ABOUT 2 MI ruler.",
+       "what_it_adds_beyond_the_words": "The ring is drawn at the true two mile radius on real terrain, and a steel mark in the built colour sits on it, two miles from the cape, a schematic of the distance with no bearing claimed.",
        "action": {
         "who": "white two mile ring",
-        "verb": "draws round the West Foreland and closes",
-        "peak_s": 15.215,
+        "verb": "draws round the West Foreland and closes on the steel platform mark",
+        "peak_s": 15.333,
         "peak_word": "miles"
        },
        "characters": [],
@@ -436,7 +436,7 @@
          "type": "sfx",
          "what": "tick",
          "kind": "tick",
-         "at_s": 15.215,
+         "at_s": 15.333,
          "why": "The two miles close round the cape.",
          "gain_db": -26
         }
@@ -470,7 +470,7 @@
        "start_s": 16.88,
        "duration_s": 4.08,
        "purpose": "Shows what is reused, three steel subsea lines lighting in sequence from the platform to shore.",
-       "what_the_viewer_sees": "A section that tilts down from the platform topsides along its legs to the seabed, three steel lines lighting one after another, tagged BUILT and 3 SUBSEA, ABOUT 2 MI.",
+       "what_the_viewer_sees": "A section that tilts down from the platform topsides along its legs to the seabed, three lines lighting one after another from dark to steel grey, never white, tagged BUILT and 3 SUBSEA, ABOUT 2 MI.",
        "what_it_adds_beyond_the_words": "The reused lines are steel already laid on the seabed, and the subsea run is about two miles.",
        "action": {
         "who": "three steel subsea lines",
@@ -511,7 +511,7 @@
        "start_s": 20.96,
        "duration_s": 1.36,
        "purpose": "Carries the reused lines ashore at the landfall, three more of them inland.",
-       "what_the_viewer_sees": "An overhead plan of the landfall, the three lit subsea strokes meeting a tie in block, three separate onshore strokes lighting inland.",
+       "what_the_viewer_sees": "An overhead plan of the landfall, the three steel subsea strokes meeting a tie in block, three separate onshore strokes lighting inland in steel grey.",
        "what_it_adds_beyond_the_words": "The onshore three are separate lines past the block, about 1.7 miles, so six are counted.",
        "action": {
         "who": "three onshore lines",
@@ -566,7 +566,7 @@
        "start_s": 22.32,
        "duration_s": 2.04,
        "purpose": "Shows the new line as white paper, drawn long past three short capped steel stubs.",
-       "what_the_viewer_sees": "A ground section with soil strata, three capped steel stubs and a white pipe drawing long to the right, 7.7 MI NEW over it.",
+       "what_the_viewer_sees": "A ground section with soil strata, three short capped steel stubs held in frame on the left the whole shot, and a white pipe drawing long past them off the right edge, 7.7 MI NEW over it.",
        "what_it_adds_beyond_the_words": "The white run is far longer than the stubs, and its length is given while its route is not.",
        "action": {
         "who": "white pipe",
@@ -585,8 +585,8 @@
        ],
        "camera": {
         "angle": "wide",
-        "move": "slow truck right",
-        "motivated_by": "Travel with the head of the white pipe as it lengthens.",
+        "move": "slow pull back",
+        "motivated_by": "Ease back so the short steel stubs and the long white run share the frame.",
         "easing": "ease in out"
        },
        "carry_into_next_cut": "The white pipe's end cuts to its joint.",
@@ -621,7 +621,7 @@
          "id": "lbl-planned",
          "carries_words": "built onshore",
          "text_on_screen": "PLANNED",
-         "at_s": 26.39
+         "at_s": 26.267
         }
        ],
        "camera": {
@@ -637,7 +637,7 @@
          "type": "sfx",
          "what": "stamp",
          "kind": "stamp",
-         "at_s": 26.39,
+         "at_s": 26.267,
          "why": "The PLANNED stamp lands.",
          "gain_db": -26
         }
@@ -672,7 +672,7 @@
        "start_s": 27.76,
        "duration_s": 7.7,
        "purpose": "Pays the turn, the anchors go slack and dashed because they are only planned, then the deadline is held.",
-       "what_the_viewer_sees": "The overhead study model again, chains pulling taut, then going slack and dashed as the anchors lift, a PLANNED tag, a gold rule with COMMENTS CLOSE and JANUARY 15TH, 5 P.M. EASTERN held to the end.",
+       "what_the_viewer_sees": "The overhead study model again, chains pulling taut, then going slack and dashed as the anchors lift, a PLANNED tag, a gold rule with COMMENTS CLOSE and JANUARY 15TH, 5 P.M. EASTERN held to the end while the unit swings up to 5 degrees on its slack chains and back, the phantom anchors breathe and a glint runs along the gold rule.",
        "what_it_adds_beyond_the_words": "Solid white becomes dashed outline, drawn and not built, and the deadline gets its date and hour in gold, the only gold in the film.",
        "action": {
         "who": "the anchors",
@@ -713,7 +713,7 @@
          "id": "lbl-date",
          "carries_words": "five p.m. Eastern, January fifteenth",
          "text_on_screen": "JANUARY 15TH, 5 P.M. EASTERN",
-         "at_s": 31.451
+         "at_s": 31.533
         },
         {
          "id": "lbl-15",
@@ -735,7 +735,7 @@
          "type": "sfx",
          "what": "chime",
          "kind": "chime",
-         "at_s": 31.451,
+         "at_s": 31.533,
          "why": "The payoff, the deadline lands in gold.",
          "gain_db": -26
         }
@@ -743,7 +743,7 @@
        "caption_chunk": "COMMENTS TO FERC",
        "framing": "medium",
        "scene": "room",
-       "hold": "payoff, about 4.0 s on the deadline"
+       "hold": "payoff, about 4.0 s on the deadline, moving: the unit swings on its slack chains"
       }
      ]
     }

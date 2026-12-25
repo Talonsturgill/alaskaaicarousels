@@ -21,12 +21,20 @@ i = next(k for k, w in enumerate(w3) if w.startswith("about"))
 if w3[i] != "about two miles":
     assert w3[i + 1:i + 3] == ["two", "miles"], w3
     l3["words"][i]["w"], l3["words"][i + 1]["w"], l3["words"][i + 2]["w"] = "about two miles", "", ""
-# line 3: "off the West Foreland." on one card too (fact-checker look-2 f2: the cards split "West" from
-# "Foreland."), merged into one display word the same way
+# line 3: "West Foreland." whole on one card (fact-checker look-2 f2), and no card wider than the safe
+# zone (judge look-2 T4: the one-card "off the West Foreland." ran x 88 to 932). The kit draws a card as one
+# text line, so the break is two cards: "off the" then "West Foreland." (14 characters, x 241 to 779).
+# The empty words sit before the place name (a trailing empty word after the full stop made an empty card
+# from 15.56 s to 17.02 s), and slot 15 takes West's start so the place name lands on "West".
+# Slot 14 keeps West's times, so its end is still Foreland's start (V143Map keys its pulse on it).
 j = next(k for k, w in enumerate(w3) if k > i and w.startswith("off"))
-if w3[j] != "off the West Foreland.":
-    assert [w.strip(".") for w in w3[j:j + 4]] == ["off", "the", "West", "Foreland"], w3
-    for k, t in enumerate(["off the West Foreland.", "", "", ""]):
+if w3[j:j + 4] != ["off the", "", "", "West Foreland."]:
+    if w3[j] == "off the West Foreland.":  # the APPLY-3 merge
+        assert w3[j + 1:j + 4] == ["", "", ""], w3
+    else:
+        assert [w.strip(".") for w in w3[j:j + 4]] == ["off", "the", "West", "Foreland"], w3
+    for k, t in enumerate(["off the", "", "", "West Foreland."]):
         l3["words"][j + k]["w"] = t
+    l3["words"][j + 3]["s"] = l3["words"][j + 2]["s"]
 p.write_text(json.dumps(f))
 print("line 5 caption words:", [w["w"] for w in lt["words"]][:6], "line 3:", [w["w"] for w in l3["words"]][i:])

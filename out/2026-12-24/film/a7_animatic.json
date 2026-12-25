@@ -1,0 +1,96 @@
+{
+ "video": "animatic_silent.mp4",
+ "sfx": "final.sfx.json",
+ "events": [
+  {
+   "kind": "drop",
+   "sfx_frame": 23,
+   "sfx_s": 0.767,
+   "picture_frame": 23,
+   "offset_frames": 0,
+   "rule": "rest",
+   "region": [
+    690,
+    580,
+    790,
+    690
+   ],
+   "ok": true
+  },
+  {
+   "kind": "hit",
+   "sfx_frame": 68,
+   "sfx_s": 2.267,
+   "picture_frame": 68,
+   "offset_frames": 0,
+   "rule": "contact",
+   "region": [
+    420,
+    680,
+    760,
+    900
+   ],
+   "ok": true
+  },
+  {
+   "kind": "stamp",
+   "sfx_frame": 188,
+   "sfx_s": 6.267,
+   "picture_frame": 188,
+   "offset_frames": 0,
+   "rule": "land",
+   "region": [
+    180,
+    650,
+    840,
+    930
+   ],
+   "ok": true
+  },
+  {
+   "kind": "tick",
+   "sfx_frame": 460,
+   "sfx_s": 15.333,
+   "picture_frame": 460,
+   "offset_frames": 0,
+   "rule": "land",
+   "region": [
+    330,
+    720,
+    410,
+    805
+   ],
+   "ok": true
+  },
+  {
+   "kind": "stamp",
+   "sfx_frame": 788,
+   "sfx_s": 26.267,
+   "picture_frame": 788,
+   "offset_frames": 0,
+   "rule": "land",
+   "region": [
+    300,
+    320,
+    780,
+    520
+   ],
+   "ok": true
+  },
+  {
+   "kind": "chime",
+   "sfx_frame": 946,
+   "sfx_s": 31.533,
+   "picture_frame": 946,
+   "offset_frames": 0,
+   "rule": "land",
+   "region": [
+    140,
+    360,
+    900,
+    505
+   ],
+   "ok": true
+  }
+ ]
+}

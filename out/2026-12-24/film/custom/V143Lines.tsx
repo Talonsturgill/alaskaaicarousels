@@ -14,11 +14,13 @@ import {C, T, after, backOut, cl, easeInOut, easeOut, mix, toward, wordF} from '
 type Props = {film: FilmData; shot: NShot; frame: number; cam: Cam; scene: RScene};
 
 const BED = 1660; // seabed in section coordinates
+// Built lines are steel, the film's own code (judge look-2 sound_off_ease): they light from unlit to the
+// C.steel token #8C969E, never to white, which means planned.
 const UNLIT = '#2A3239';
-const LIT = '#DCE7F1';
+const LIT = C.steel;
 const strokeCol = (k: number) => {
   const a = [0x2a, 0x32, 0x39];
-  const b = [0xdc, 0xe7, 0xf1];
+  const b = [0x8c, 0x96, 0x9e];
   return `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * k)).join(',')})`;
 };
 

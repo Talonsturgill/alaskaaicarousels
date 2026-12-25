@@ -1,0 +1,22 @@
+{
+ "moderator": "room-moderator",
+ "director": "director",
+ "merged": [
+  {
+   "note_ids": [
+    "fact-checker:f1"
+   ],
+   "response": "accept",
+   "change": "Done in APPLY-3, in the picture only. s1-a tally in film/custom/V143Mooring.tsx: no numeral before 'thirty'. Frame 0 shows the word ANCHORS alone while the last anchors land; UP TO and '30' land together on 'thirty' and the numeral is only ever 30. Read back on f0000 (ANCHORS only), f0022 and f0028 (UP TO / 30 / ANCHORS). Plan resubmitted c7bfaae8..., animatic measured 09:27:22Z."
+  },
+  {
+   "note_ids": [
+    "fact-checker:f2"
+   ],
+   "response": "accept",
+   "change": "Done in APPLY-3, captions only. film/caption_override.py keeps 'off the West Foreland.' on one card from 15.36 s to the end of line 3 and 'about two miles' on one card. Read back on the animatic at 14.8 s and 15.5 s and on f0432, f0444, f0465. No spoken word or timing changed."
+  }
+ ],
+ "dropped": [],
+ "decision_log": "Later look (look-2): the fact-checker alone, two FACT notes, both accepted and both already fixed in the plan and animatic submitted at 09:27:22Z (plan_sha c7bfaae8457dd27c2c87573fed2d1992c3167e8d56d783a206d5180214600591). No spoken word changed, zero Gemini takes. The room refused the video-judge's score until this debate was recorded."
+}

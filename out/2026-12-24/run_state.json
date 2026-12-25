@@ -1,112 +1,119 @@
 {
-  "run_date": "2026-12-24",
-  "carousel_no": 143,
-  "effort": "medium",
-  "date_note": "Scheduled night run fired 2026-12-25 06:02 UTC; Anchorage date 2026-12-24 is free (run_guard CLEAR, no runs/2026-12-24). The owner's morning extra run began under 2026-12-24 and was re-dated to 2026-12-22 (No.142) to leave this slot free. Its checkpoint files restored at wake were moved aside to out/stale-checkpoint-2026-12-24-morning/ and are not inputs; this is a fresh run.",
-  "model_guard": "model_guard: every agent runs on Opus 5.5 medium (exit 0, nothing put back)",
-  "phases": {
-    "wake": "done: out/2026-12-24/plan.md, out/2026-12-24/run_state.json",
-    "craft_refresh": "done: knowledge/FIELD_NOTES.md (2026-12-24 No.143 craft refresh, 3 bullets)",
-    "research": "done: out/2026-12-24/scouts/{maritime,science,power,policy,field,community}.json, out/2026-12-24/scouts_merged.json; freshness_gate scouts PASS (1 FULL, 5 EMPTY_DECLARED, lead-eligible 4)",
-    "claims": "done: out/2026-12-24/claims.json (fact_check_result.json verbatim; 60 verified, 13 killed, 15 flagged needs_softening; claims_check PASS 60/60 usable, 51 primary; 11 stories, lead-eligible 4)",
-    "docket": {
-      "status": "done",
-      "artifacts": [
-        "ledger/docket.json",
-        "ledger/agency_ai.json"
-      ],
-      "note": "Steps 0,2,5,6 done 2026-12-25 runner: watch.json bills HB259/SB250 unchanged vs docket (closed), 0 hearings (out of session), 29 candidates the same standing session-34 BASIS bills plus 3 FR notices already dropped this morning, failed none. Staleness worklist empty (48 tracked, 31 live). agency_watch 0 candidates, 0 failed. Ask payload headroom 575 bytes. STEP 1 OWED once claims.json lands. STEP 1 done 2026-12-25: added dmv-knowledge-test-ai-monitoring (C01-C14, ITB 2027-0200-0183 Amendment One, bids due 2027-01-04); eielson-oklo-microreactor gained the Army Corps synchronization solicitation W911KB27RWP09 (C31-C35, responses due 2027-01-06). FERC Cook Inlet LNG already tracked; BLM OHV rule not an AI decision, not added. Ask payload repacked (template lines in qt), headroom 15,639 bytes. Map width pass added in docket_build for the 320 px phone. ask self-test clean, all five browser suites PASS at 2026-12-24 and mobile_docket_map PASS at 2026-07-25."
-    },
-    "gas_watch": {
-      "status": "done",
-      "artifacts": [
-        "out/2026-12-24/cron_health.json",
-        "out/2026-12-24/gaswatch_health.json",
-        "docs/"
-      ],
-      "lines": [
-        "SITE SIGN-OFF: PASS, 362 pages, 18 checks",
-        "GAS WATCH: PASS, read 2026-12-24, 142 days on record, chart present",
-        "GAS WATCH LIVE: PASS, checked 2026-12-25T06:35:31Z, late post repaired by dispatching gaswatch.yml on main (run 51739994979) and waiting for Pages, re-audit PASS",
-        "CRON HEALTH: PASS, 9 scheduled workflows checked, news.yml 19:23 UTC run 51653693533 failed its live phone-width headline height check (transient, same pool passes locally), redispatched run 51739934773 succeeded, re-audit PASS",
-        "SITE FIXES: none needed, rebuild carried the governor check"
-      ]
-    },
-    "selection": "done: out/2026-12-24/candidates.json, out/2026-12-24/freshness.json, out/2026-12-24/story_guard.json, out/2026-12-24/beat_rank.json, out/2026-12-24/selection.md, out/2026-12-24/view_choices.json; lead ferc-cook-inlet-lng (C24-C30), runner-up blm-ohv-unmanned",
-    "directors_room": "done: out/2026-12-24/treatments/ (3), out/2026-12-24/selection.md (synthesis), out/2026-12-24/storyboard.md (9 slides, dossier_check PASS 0 fails 0 warns); winner historian-of-the-future 'Not Built Yet' with the cartographer's real map (02) and long section (07)",
-    "copy": {
-      "status": "done",
-      "artifacts": [
-        "out/2026-12-24/caption.txt",
-        "out/2026-12-24/copy.json",
-        "out/2026-12-24/caption_report.json",
-        "out/2026-12-24/captions/winner.json"
-      ]
-    },
-    "art_build": {
-      "status": "done",
-      "artifacts": [
-        "out/2026-12-24/slides/slide-01.html..slide-09.html",
-        "out/2026-12-24/render/",
-        "out/2026-12-24/render/machine_qa.json",
-        "assets/js/akstudy.js"
-      ],
-      "note": "qa.py exit 0 (WARN, 0 fails), bespoke_check PASS 0.090, dossier_check 0 fails"
-    },
-    "pixel_review": {
-      "status": "done",
-      "note": "round 1 critics + round 1 fixes applied (akstudy.js deck-wide + all 9 slides); run_cost review-room AT CAP (10.8%), so no round 2 and no flow critic: ship best version, shortfalls to scorer+email",
-      "artifacts": [
-        "out/2026-12-24/pixel_review/round1-critic-1..5.json",
-        "out/2026-12-24/final/"
-      ]
-    },
-    "flow_review": {
-      "status": "done",
-      "note": "not run: run_cost review-room AT CAP (10.8%) after pixel round 1, so no flow critic (START rule 10: ship the best version, start no more review); shortfall disclosed to the scorer and the email",
-      "artifacts": []
-    },
-    "assemble": {
-      "status": "done",
-      "artifacts": [
-        "out/2026-12-24/final/carousel.pdf",
-        "out/2026-12-24/final/contact_sheet.png",
-        "out/2026-12-24/final/thumbs/",
-        "out/2026-12-24/final/assemble_report.json"
-      ],
-      "note": "Phase 9 runner Dec 25: pdf_mode vector, 7.34 MB, 9 slides, 9 thumbs, sources verified; site rebuilt at --date 2026-12-24 (commit e916d4f44) so site_fresh PASS; gate_status --sync: only ship_gate FAIL (unscored)"
-    },
-    "scoring": "pending",
-    "ship": "pending",
-    "upgrade": "pending",
-    "gmail": "pending",
-    "retro": "pending",
-    "bills": {
-      "status": "done",
-      "note": "15 bills, every summary at the newest version, moved empty, failed none"
-    },
-    "promises": {
-      "status": "done",
-      "artifacts": [
-        "ledger/governor_ai.json"
-      ],
-      "note": "nothing moved, check logged"
-    },
-    "views": {
-      "status": "done",
-      "artifacts": [
-        "out/2026-12-24/view_scorecard.txt",
-        "ledger/views/scorecard.json",
-        "docs/views.json"
-      ],
-      "note": "EXPLOIT day; collect 67 live reads then Upload-Post 429, FB follows from stored data"
-    },
-    "deck_room": "out/2026-12-24/room/ (init 2026-12-25T07:16Z, lane deck, round brief)"
+ "run_date": "2026-12-24",
+ "carousel_no": 143,
+ "effort": "medium",
+ "date_note": "Scheduled night run fired 2026-12-25 06:02 UTC; Anchorage date 2026-12-24 is free (run_guard CLEAR, no runs/2026-12-24). The owner's morning extra run began under 2026-12-24 and was re-dated to 2026-12-22 (No.142) to leave this slot free. Its checkpoint files restored at wake were moved aside to out/stale-checkpoint-2026-12-24-morning/ and are not inputs; this is a fresh run.",
+ "model_guard": "model_guard: every agent runs on Opus 5.5 medium (exit 0, nothing put back)",
+ "phases": {
+  "wake": "done: out/2026-12-24/plan.md, out/2026-12-24/run_state.json",
+  "craft_refresh": "done: knowledge/FIELD_NOTES.md (2026-12-24 No.143 craft refresh, 3 bullets)",
+  "research": "done: out/2026-12-24/scouts/{maritime,science,power,policy,field,community}.json, out/2026-12-24/scouts_merged.json; freshness_gate scouts PASS (1 FULL, 5 EMPTY_DECLARED, lead-eligible 4)",
+  "claims": "done: out/2026-12-24/claims.json (fact_check_result.json verbatim; 60 verified, 13 killed, 15 flagged needs_softening; claims_check PASS 60/60 usable, 51 primary; 11 stories, lead-eligible 4)",
+  "docket": {
+   "status": "done",
+   "artifacts": [
+    "ledger/docket.json",
+    "ledger/agency_ai.json"
+   ],
+   "note": "Steps 0,2,5,6 done 2026-12-25 runner: watch.json bills HB259/SB250 unchanged vs docket (closed), 0 hearings (out of session), 29 candidates the same standing session-34 BASIS bills plus 3 FR notices already dropped this morning, failed none. Staleness worklist empty (48 tracked, 31 live). agency_watch 0 candidates, 0 failed. Ask payload headroom 575 bytes. STEP 1 OWED once claims.json lands. STEP 1 done 2026-12-25: added dmv-knowledge-test-ai-monitoring (C01-C14, ITB 2027-0200-0183 Amendment One, bids due 2027-01-04); eielson-oklo-microreactor gained the Army Corps synchronization solicitation W911KB27RWP09 (C31-C35, responses due 2027-01-06). FERC Cook Inlet LNG already tracked; BLM OHV rule not an AI decision, not added. Ask payload repacked (template lines in qt), headroom 15,639 bytes. Map width pass added in docket_build for the 320 px phone. ask self-test clean, all five browser suites PASS at 2026-12-24 and mobile_docket_map PASS at 2026-07-25."
   },
-  "social_feedback": {
-    "status": "none",
-    "reader": "[] (optional feedback unavailable)",
-    "archive": "write runs/2026-12-24/social_feedback.json as []"
+  "gas_watch": {
+   "status": "done",
+   "artifacts": [
+    "out/2026-12-24/cron_health.json",
+    "out/2026-12-24/gaswatch_health.json",
+    "docs/"
+   ],
+   "lines": [
+    "SITE SIGN-OFF: PASS, 362 pages, 18 checks",
+    "GAS WATCH: PASS, read 2026-12-24, 142 days on record, chart present",
+    "GAS WATCH LIVE: PASS, checked 2026-12-25T06:35:31Z, late post repaired by dispatching gaswatch.yml on main (run 51739994979) and waiting for Pages, re-audit PASS",
+    "CRON HEALTH: PASS, 9 scheduled workflows checked, news.yml 19:23 UTC run 51653693533 failed its live phone-width headline height check (transient, same pool passes locally), redispatched run 51739934773 succeeded, re-audit PASS",
+    "SITE FIXES: none needed, rebuild carried the governor check"
+   ]
   },
-  "revision_rounds": 1
+  "selection": "done: out/2026-12-24/candidates.json, out/2026-12-24/freshness.json, out/2026-12-24/story_guard.json, out/2026-12-24/beat_rank.json, out/2026-12-24/selection.md, out/2026-12-24/view_choices.json; lead ferc-cook-inlet-lng (C24-C30), runner-up blm-ohv-unmanned",
+  "directors_room": "done: out/2026-12-24/treatments/ (3), out/2026-12-24/selection.md (synthesis), out/2026-12-24/storyboard.md (9 slides, dossier_check PASS 0 fails 0 warns); winner historian-of-the-future 'Not Built Yet' with the cartographer's real map (02) and long section (07)",
+  "copy": {
+   "status": "done",
+   "artifacts": [
+    "out/2026-12-24/caption.txt",
+    "out/2026-12-24/copy.json",
+    "out/2026-12-24/caption_report.json",
+    "out/2026-12-24/captions/winner.json"
+   ]
+  },
+  "art_build": {
+   "status": "done",
+   "artifacts": [
+    "out/2026-12-24/slides/slide-01.html..slide-09.html",
+    "out/2026-12-24/render/",
+    "out/2026-12-24/render/machine_qa.json",
+    "assets/js/akstudy.js"
+   ],
+   "note": "qa.py exit 0 (WARN, 0 fails), bespoke_check PASS 0.090, dossier_check 0 fails"
+  },
+  "pixel_review": {
+   "status": "done",
+   "note": "round 1 critics + round 1 fixes applied (akstudy.js deck-wide + all 9 slides); run_cost review-room AT CAP (10.8%), so no round 2 and no flow critic: ship best version, shortfalls to scorer+email",
+   "artifacts": [
+    "out/2026-12-24/pixel_review/round1-critic-1..5.json",
+    "out/2026-12-24/final/"
+   ]
+  },
+  "flow_review": {
+   "status": "done",
+   "note": "not run: run_cost review-room AT CAP (10.8%) after pixel round 1, so no flow critic (START rule 10: ship the best version, start no more review); shortfall disclosed to the scorer and the email",
+   "artifacts": []
+  },
+  "assemble": {
+   "status": "done",
+   "artifacts": [
+    "out/2026-12-24/final/carousel.pdf",
+    "out/2026-12-24/final/contact_sheet.png",
+    "out/2026-12-24/final/thumbs/",
+    "out/2026-12-24/final/assemble_report.json"
+   ],
+   "note": "Phase 9 runner Dec 25: pdf_mode vector, 7.34 MB, 9 slides, 9 thumbs, sources verified; site rebuilt at --date 2026-12-24 (commit e916d4f44) so site_fresh PASS; gate_status --sync: only ship_gate FAIL (unscored)"
+  },
+  "scoring": {
+   "status": "in_progress",
+   "note": "round 1 scored 7.92 (art 6), craft cycle applied to slides 04,02,08,03,06,09 (re-rendered, qa WARN 0 fails, bespoke/dossier/copy_sync/plan_drift/aggregate PASS, vector PDF rebuilt); round 2 scorer owed, then record craft_cycle {frames:[4,2,8,3,6,9], art_before:6, art_after:<round 2>} in score_report.json",
+   "artifacts": [
+    "out/2026-12-24/score_report_round1.json",
+    "out/2026-12-24/final/"
+   ]
+  },
+  "ship": "pending",
+  "upgrade": "pending",
+  "gmail": "pending",
+  "retro": "pending",
+  "bills": {
+   "status": "done",
+   "note": "15 bills, every summary at the newest version, moved empty, failed none"
+  },
+  "promises": {
+   "status": "done",
+   "artifacts": [
+    "ledger/governor_ai.json"
+   ],
+   "note": "nothing moved, check logged"
+  },
+  "views": {
+   "status": "done",
+   "artifacts": [
+    "out/2026-12-24/view_scorecard.txt",
+    "ledger/views/scorecard.json",
+    "docs/views.json"
+   ],
+   "note": "EXPLOIT day; collect 67 live reads then Upload-Post 429, FB follows from stored data"
+  },
+  "deck_room": "out/2026-12-24/room/ (init 2026-12-25T07:16Z, lane deck, round brief)"
+ },
+ "social_feedback": {
+  "status": "none",
+  "reader": "[] (optional feedback unavailable)",
+  "archive": "write runs/2026-12-24/social_feedback.json as []"
+ },
+ "revision_rounds": 2
 }

@@ -1,0 +1,178 @@
+{
+ "judge": "video-judge",
+ "stage": "plan",
+ "items": {
+  "hook_test": {
+   "pass": false,
+   "evidence": "Q1, Q3 and Q4 pass: f0000 is the white model with anchors landing, f0028 (0.93 s) shows UP TO 30 ANCHORS and f0074 (2.47 s) shows the COOK INLET locator over the fluke biting. Q2 fails. By 3.0 s the words are 'Up to thirty anchors in Cook Inlet seafloor would spread across' and nothing in the words or picture says what the anchors are for (gas import, LNG and FERC first come at 5.47 s and 7.21 s) or who gains or loses. A cold Alaskan can't say why they should care in one sentence that names a stake. The debate item 9 reason concedes the stake was not taken."
+  },
+  "hook_concrete_noun": {
+   "pass": true,
+   "evidence": "l1 0.15 s: 'anchors', 'Cook Inlet seafloor', 'thirty'."
+  },
+  "hook_answered": {
+   "pass": true,
+   "evidence": "hook_question 'How much seafloor would up to thirty anchors take?' is answered at hook_answered_at_s 4.638 on 'acres'. f0148 (4.93 s) shows the closed ring with ABOUT 250 ACRES."
+  },
+  "first_change_1_5s": {
+   "pass": true,
+   "evidence": "s1-a anchors land from frame 4 and UP TO 30 lands on 'thirty' (0.632 s), f0000 to f0028 change. Motion check opening_first_second_motion 0.1314."
+  },
+  "nothing_off_hook": {
+   "pass": true,
+   "evidence": "f0000 to f0074 hold only the anchors, hull, platform, the ANCHORS/UP TO 30 tally, the Cook Inlet locator and the caption. Each carries an l1 word. LAYOUT SCHEMATIC first lands at 3.45 s, after the hook window."
+  },
+  "links_but_therefore": {
+   "pass": false,
+   "evidence": "Two links are labelled THEREFORE but play as 'and then'. b1 to b2 is spoken 'Now FERC is scoping' (5.22 s): the anchors' acreage doesn't cause the scoping. b5 to b6 is spoken 'So those anchors are still only planned' (27.54 s): new onshore pipe doesn't cause the anchors to be planned. b2 to b3 BUT, b3 to b4 'So' and b4 to b5 'Still' are real."
+  },
+  "stake_line": {
+   "pass": false,
+   "evidence": "No line names who gains or loses (l1 to l6, voice_timing). Debate item 9 and decision_log line 48 say no one was named. The deadline (l6, 30.37 s) tells you when to act, never why."
+  },
+  "one_fact_per_sentence": {
+   "pass": false,
+   "evidence": "Every line carries two or more new facts. l1 has 30 anchors plus 250 acres, l2 FERC scoping plus December 16th, l3 platform exists plus 2 miles off the West Foreland, l4 six reused plus the 3/3 split, l5 7.7 miles plus 12 inch (the preflight already loses this one), l6 anchors planned plus the 5 p.m. January 15th deadline."
+  },
+  "three_metaphors": {
+   "pass": true,
+   "evidence": "key_idea_metaphors lists three candidates, chosen 0 (steel against study white). Thin: the notes field records the pick but not why it beat the other two."
+  },
+  "adds_beyond_words": {
+   "pass": false,
+   "evidence": "s5-a, f0704 (23.47 s): a plain white bar in brown ground under '7.7 MI NEW' with the caption 'Still, 7.7 miles'. The three capped steel stubs promised in what_the_viewer_sees and what_it_adds ('far longer than the stubs') are not in frame, so the shot says 7.7 miles and shows 7.7 MI. Every other shot adds something (ring f0148, caliper f0750, BUILT/PLANNED f0408, true 2 mi ring f0465)."
+  },
+  "no_static_line_over_3s": {
+   "pass": true,
+   "evidence": "No line runs 3 s without a change. s2-b (7.36 to 11.44 s): rows light, tilt, underline (f0226, f0330), longest gap about 1.05 s. s4-a (16.88 to 20.96 s): lines light by 18.14 s, THREE SUBSEA lands 20.0 s (f0553, f0606). s6-a: slack 29.63 s, PLANNED 29.93 s, gold 30.50 s, date 31.45 s."
+  },
+  "one_signal_per_word": {
+   "pass": true,
+   "evidence": "Each key word gets one picture event, with at most one hit. 'thirty' gets the tally plus drop sfx (0.632 s), 'scoping' the stamp plus sfx (6.166 s), 'twelve' the caliper (24.69 s), 'planned' the slack chains (29.627 s) with the tag 0.3 s later, 'close' the gold date plus chime (31.451 s)."
+  },
+  "pairs_mean": {
+   "pass": true,
+   "evidence": "Neighbouring shots mean something together. s1-a/s1-b scale (spread to one fluke), s1-c/s2-a footprint then who reviews it, s2-b/s3-a paper against steel (f0330 to f0378), s4-b/s5-a reused against new, s5-b/s6-a PLANNED pipe to PLANNED anchors (f0798 to f0898)."
+  },
+  "sound_off_ease": {
+   "pass": false,
+   "evidence": "It passes muted only barely. (1) The film's own code is white = planned, steel = built, but the BUILT subsea and onshore lines are drawn bright white (f0606 20.2 s, f0652 21.73 s), the same white as the planned new pipe (f0704) and the planned anchors (f0898), so the code muddles exactly where it has to carry the story. (2) s3-b f0465 draws a 2 mi ring round the West Foreland with no platform mark, so muted there is nothing two miles from anything. (3) No frame shows who is affected."
+  },
+  "verb_objective_obstacle": {
+   "pass": true,
+   "evidence": "anchors in s1-a (land, hold the unit, only on paper until scoping), s1-b (digs its fluke in) and s6-a (go slack and dashed, scoping open). The verbs are physical and the obstacle is staged as slack chains on 'planned' 29.627 s (f0898)."
+  },
+  "entrances_fit": {
+   "pass": true,
+   "evidence": "s1-a E1, already landing at frame 0 (f0000). s1-b E3, a cut onto the fluke mid-drag on 'seafloor', and dragging is a drag-embedment anchor's own action (f0074). s6-a E1, where frame 0 left them. No slide-ins and no re-entry."
+  },
+  "recurring_job": {
+   "pass": true,
+   "evidence": "The one cast member, anchors, appears only on l1 and l6, the lines that name it (C2), and always doing its job of holding the unit or failing to (s1-a, s1-b, s6-a)."
+  },
+  "moving_holds_one_focal": {
+   "pass": false,
+   "evidence": "The payoff hold in s6-a (31.45 to 35.46 s) looks frozen on the stills. Hull, chains and anchors sit at the same pixels in f0960 (32.0 s), f0990 (33.0 s) and f1063 (35.43 s), hull x 337 to 765 in all three, and the planned 1 percent swell and chain sway can't be seen. In doubt, so no. Also f0194 (6.47 s): the docking locator card lands on top of the NOTICE OF SCOPING heading while the stamp is still settling, two things moving where you have to read."
+  },
+  "lengths_vary_payoff_hold": {
+   "pass": true,
+   "evidence": "Shot lengths 1.92, 1.36, 2.04, 2.04, 4.08, 3.4, 2.04, 4.08, 1.36, 2.04, 3.4, 7.7. Every 10 s window has a max of at least 2x its min. s6-a hold 'payoff, about 4.0 s on the deadline', on screen 31.40 to 35.46 s."
+  },
+  "half_cuts_carry": {
+   "pass": true,
+   "evidence": "Carries: s1-a/s1-b locator held, s1-b/s1-c anchor glyph, s1-c/s2-a locator docks (f0194), s2-a/s2-b same sheet, s4-a/s4-b lit lines, s5-a/s5-b pipe end match, s5-b/s6-a white PLANNED match. s2-b/s3-a is a named topic turn. That is 7 of 11 carrying, plus 1 named. Weak ones: s3-a/s3-b and s3-b/s4-a (the map shows no platform or legs, f0465)."
+  },
+  "ambient_quarter": {
+   "pass": true,
+   "evidence": "Every shot has a subject acting (debate item 17), 0 of 12 ambient-only. Motion check live_motion_median 0.0803."
+  },
+  "j_l_cuts": {
+   "pass": true,
+   "evidence": "At every line-start scene change the incoming voice leads the picture. 'Now' 5.22 s against the cut at 5.32, 'But' 11.36 against 11.44, 'So' 16.84 against 16.88, 'Still' 22.07 against 22.32, 'So' 27.54 against 27.76."
+  },
+  "effects_count_reason": {
+   "pass": true,
+   "evidence": "6 effects in 35.46 s (drop 0.632, hit 2.158, stamp 6.166, tick 15.215, stamp 26.39, chime 31.451), about 7.6 per 45 s, each with a why in scene_plan sound[]. The sync is a separate hard fail (A7)."
+  },
+  "downbeats_real_ending": {
+   "pass": true,
+   "evidence": "11 of 11 cuts sit on the 88.2 bpm beat grid (music.beats). skip_s 69.64 puts the track's own end on the last frame: the last 2 s are separate stutter hits with silence between (peaks at -2.0, -1.25, -0.75 s), which is how the track itself ends, not a fader on a sustained loop. Only the 14.84 s cut is on a downbeat."
+  },
+  "pace_pause": {
+   "pass": true,
+   "evidence": "162.4 wpm (92 words over 34.13 s). The 0.55 s locked pause before l6 (0.62 s mixed) against 0.30 s elsewhere."
+  },
+  "loops_to_frame_0": {
+   "pass": true,
+   "evidence": "f1063 (35.43 s) and f0000 are the same overhead model in the same framing (letterbox edge at y 180, hull x 337 to 765). The anchors go from dashed back to solid, so the loop reads as the plan replaying."
+  },
+  "length_l3": {
+   "pass": false,
+   "evidence": "length_s 35.46 against the L3 cap of 35.0 (voice 34.13 s plus the 1.33 s tail)."
+  }
+ },
+ "hard_checked": {
+  "H1": "clear",
+  "H2": "clear",
+  "H3": "clear",
+  "S2": "clear",
+  "P1": "clear",
+  "P2": "clear",
+  "P4": "clear",
+  "P7": "clear",
+  "C1": "clear",
+  "C2": "clear",
+  "C4": "clear",
+  "M1": "n/a",
+  "A1": "clear",
+  "A2": "clear",
+  "A3": "clear",
+  "A5": "clear",
+  "A7": "fail",
+  "A9": "clear",
+  "T1": "n/a",
+  "T2": "clear",
+  "T4": "fail",
+  "T5": "fail",
+  "L1": "clear",
+  "D1": "clear",
+  "D2": "clear",
+  "D4": "n/a",
+  "D9": "clear",
+  "FACT": "clear"
+ },
+ "hard_fails": [
+  {
+   "id": "A7",
+   "where": "s5-b, 26.27 to 26.39 s (and every sfx, by the producer's own account)",
+   "evidence": "animatic.sfx.json puts the PLANNED stamp sfx at 26.39 s (frame 791.7), but handoff APPLY-2 check 15 measures the stamp's visual peak at frame 788 (26.27 s). That is 3.7 frames, outside the 2-frame hard limit. The handoff's open problems say components key on film.json, which drifts up to 0.29 s from voice_timing, while the sfx key on voice_timing, 'so sfx can land up to about 0.25 s off their pictures'. Key the sfx and the pictures to one clock and re-measure all six."
+  },
+  {
+   "id": "T4",
+   "where": "s3-b, 15.36 to 16.54 s, f0465.png",
+   "evidence": "The merged caption card 'off the West Foreland.' (22 characters on one line) spans the box from about x 60 to 960, with its text from about x 90 ('off') to x 928 ('Foreland.'), outside the x 120 to 900 safe zone. The f2 merge made a card wider than the safe width. Break it as 'off the West' / 'Foreland.' on two lines of one card, or shorten the chunk, keeping West Foreland together. text_boxes.json measured labels, not this caption."
+  },
+  {
+   "id": "T5",
+   "where": "s2-a, about 6.4 to 6.9 s, f0194.png",
+   "evidence": "The docking Cook Inlet locator card shrinks onto the notice. Its 'COOK INLET' reads at about 25 px cap height (font about 34 px, under 48), light grey on a translucent grey card over white paper, well below 4.5:1. It also covers 'OF SCOPING' in the NOTICE OF SCOPING heading. Fade the card out before it shrinks below 48 px, or dock it without text."
+  }
+ ],
+ "result": {
+  "stage": "plan",
+  "total": 66,
+  "bar": 85,
+  "hard_fails": [
+   "A7",
+   "T4",
+   "T5"
+  ],
+  "pass": false,
+  "plan_sha": "b9e9d760bef650d1bc6c83bf0b11d8f0beaeed585338fe6c14c91e0e8f60eb88",
+  "voice_sha": "1e6f9a1c8df515b67b406532d0646932fa6a672feb8790871a9a0961f24e77c3",
+  "judge": "video-judge",
+  "debate_round": 0,
+  "review_round": 1,
+  "at": "2026-12-25T09:49:51Z"
+ }
+}

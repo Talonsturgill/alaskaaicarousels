@@ -106,13 +106,27 @@ const V143Mooring: React.FC<Props> = ({film, shot, frame}) => {
   const tagOp = id === 's6-a' ? easeOut(after(frame, plannedF + 4 + 9, 0.3)) : 0;
   const goldRule = id === 's6-a' ? easeOut(after(frame, goldF - 5, 0.18)) : 0;
   const closeF = id === 's6-a' ? wordF(film, 'l6', 'close') + 3 : 0;
-  const dateP = id === 's6-a' ? backOut(cl((frame - closeF + 4) / 6)) : 0;
+  // the date lands exactly on closeF (the chime's frame, judge look-2 A7)
+  const dateP = id === 's6-a' ? backOut(cl((frame - closeF + 6) / 6)) : 0;
   const dateOp = id === 's6-a' ? cl((frame - closeF + 4) / 4) : 0;
   const fifF = id === 's6-a' ? wordF(film, 'l6', 'fifteenth') + 3 : 0;
   const pulse = id === 's6-a' ? Math.max(0, 1 - Math.abs(frame - fifF) / 8) : 0;
   // moving hold: hull swell 1 percent on a 3 s period, chain sway
   const swell = 1 + 0.01 * Math.sin((frame / 90) * Math.PI * 2);
   const sway = Math.sin((frame / 50) * Math.PI * 2);
+  // judge look-2 moving_holds_one_focal: through the payoff hold the moored unit swings on its slack
+  // chains, yawing up to 5 degrees with the tide and back to 0 on the last frame (so the loop still meets
+  // frame 0), the phantom anchors breathe, and a glint runs along the gold rule, the one focal.
+  const holdU = id === 's6-a' ? cl((frame - closeF) / Math.max(1, from + shot.dur - 1 - closeF)) : 0;
+  const yaw = 5 * Math.sin(Math.PI * holdU);
+  const yawR = (yaw * Math.PI) / 180;
+  const rot = (x: number, y: number): [number, number] => [
+    CX + (x - CX) * Math.cos(yawR) - (y - CY) * Math.sin(yawR),
+    CY + (x - CX) * Math.sin(yawR) + (y - CY) * Math.cos(yawR),
+  ];
+  const breathe = id === 's6-a' && holdU > 0 ? 0.18 * Math.sin(Math.PI * holdU) * (0.5 + 0.5 * Math.sin((frame / 36) * Math.PI * 2)) : 0;
+  const glintX = 150 + 730 * (((frame - closeF) / 45) % 1);
+  const glintOp = id === 's6-a' && holdU > 0 && holdU < 0.97 ? 0.9 : 0;
 
   // s1-c ring and labels
   const acresF = id === 's1-c' ? wordF(film, 'l1', 'acres') + 3 : 0;
@@ -134,7 +148,7 @@ const V143Mooring: React.FC<Props> = ({film, shot, frame}) => {
 
   const chainD = (i: number) => {
     const p = ANCHORS[i];
-    const [fx, fy] = fair(p.g);
+    const [fx, fy] = rot(...fair(p.g));
     const d = drop(i);
     const ex = mix(fx, p.x, d);
     const ey = mix(fy, p.y - lift, d);
@@ -197,7 +211,7 @@ const V143Mooring: React.FC<Props> = ({film, shot, frame}) => {
           <line x1={-60} y1={40} x2={-110} y2={70} stroke={C.steel} strokeWidth={8} />
         </g>
         {/* white floating unit, study model: bow to the right, bridge at the stern */}
-        <g transform={`translate(${CX},${CY}) scale(${swell}) translate(${-CX},${-CY})`}>
+        <g transform={`translate(${CX},${CY}) rotate(${yaw}) scale(${swell}) translate(${-CX},${-CY})`}>
           <g transform={`translate(${CX},${CY}) scale(0.86)`}>
             <path d="M -230 -56 L 170 -56 Q 236 -30 262 0 Q 236 30 170 56 L -230 56 Q -246 0 -230 -56 Z" fill="#000" opacity={0.45}
               transform="translate(10,14)" />
@@ -212,7 +226,7 @@ const V143Mooring: React.FC<Props> = ({film, shot, frame}) => {
           </g>
         </g>
         {ANCHORS.map((p, i) => (
-          <AnchorG key={`a${i}`} x={p.x} y={p.y} a={p.a} drop={drop(i)} phantom={phantom} lift={lift} />
+          <AnchorG key={`a${i}`} x={p.x} y={p.y} a={p.a} drop={drop(i)} phantom={cl(phantom - breathe)} lift={lift} />
         ))}
         {id === 's6-a' && (
           <g opacity={tagOp}>
@@ -247,6 +261,7 @@ const V143Mooring: React.FC<Props> = ({film, shot, frame}) => {
       {id === 's6-a' && (
         <g>
           <rect x={150} y={268} width={730 * goldRule} height={8} fill={C.gold} />
+          {glintX < 880 - 90 && <rect x={glintX} y={264} width={90} height={16} rx={8} fill="#FFF1C4" opacity={glintOp} />}
           <Lbl x={150} y={340} text="COMMENTS CLOSE" fill={C.gold} op={cl(goldRule * 1.5)} />
           <g opacity={dateOp} transform={`translate(0,${(1 - cl(dateP)) * 14})`}>
             <g transform={`translate(150,478) scale(${1 + 0.06 * pulse}) translate(-150,-478)`}>

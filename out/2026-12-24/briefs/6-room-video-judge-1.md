@@ -8,21 +8,21 @@ render), write one file and end. Score honestly: what you see and hear, never ro
 1. Your rubric: `/home/user/alaskaaicarousels/knowledge/VIDEO_PLAYBOOK.md` section 8 (27 items, 28 hard fail
    ids, exactly as your agent file lists them), section 7 (the slideshow detector), section 9.
 2. STILLS INDEX, read it first: `/home/user/alaskaaicarousels/out/2026-12-24/film/stills/index.json`,
-   21 full-size frames of the new animatic at 30 fps (f0000 f0028 f0045 f0074 f0148 f0194 f0226 f0330
-   f0378 f0408 f0465 f0553 f0606 f0652 f0704 f0750 f0798 f0898 f0960 f0990 f1063). Every type size, edge
+   23 full-size frames of the new animatic at 30 fps (f0000 f0028 f0045 f0074 f0148 f0194 f0226 f0330
+   f0378 f0408 f0432 f0444 f0465 f0553 f0606 f0652 f0704 f0750 f0798 f0898 f0960 f0990 f1063). Every type size, edge
    or detail names the frame file it was read off.
 3. Contact sheet, order and rhythm only:
    `/home/user/alaskaaicarousels/out/2026-12-24/film/animatic.mp4.sheet.jpg`.
 4. Scene plan as scored: `/home/user/alaskaaicarousels/out/2026-12-24/room/scene_plan.json`,
-   plan_sha 02863a0617a4a51fc4488cd05ba038ac377869ab7ac6235c43fc159d63dbc66f (12 shots, 11 cuts).
+   plan_sha c7bfaae8457dd27c2c87573fed2d1992c3167e8d56d783a206d5180214600591 (12 shots, 11 cuts).
 5. Voice timing: `/home/user/alaskaaicarousels/out/2026-12-24/room/voice_timing.json` (voice_sha
    1e6f9a1c8df515b67b406532d0646932fa6a672feb8790871a9a0961f24e77c3, 34.13 s, 92 words, 162.4 wpm,
    0.55 s locked pause before line 6, first voiced sample 0.20 s).
 6. Measured animatic: `/home/user/alaskaaicarousels/out/2026-12-24/room/animatic.json` (animatic sha256
-   ed0576c47ac29937d918cdd0dde5de0833b0e4f868509e3871c74921f1f042c4, 35.47 s; sound and motion verdicts).
+   b133394431699be23841544041ae6ad9140679e80828ba259b94e5d87b5b990c, 35.47 s; sound and motion verdicts).
 7. The debate: `/home/user/alaskaaicarousels/out/2026-12-24/room/panel/look-1/debate.json` (merged notes,
    accepted and rejected with reasons, the 17 item work order) and the producer's measured account of each
-   work-order item, section "APPLY-2" of `/home/user/alaskaaicarousels/out/2026-12-24/room/handoff.md`
+   work-order item, sections "APPLY-2" and "APPLY-3" (the fact-checker's look-2 fixes) of `/home/user/alaskaaicarousels/out/2026-12-24/room/handoff.md`
    (read it as claims to check against the frames, not as evidence). You score what you see.
 8. Facts: `/home/user/alaskaaicarousels/out/2026-12-24/film/claims_film.json`, the map declarations
    `/home/user/alaskaaicarousels/out/2026-12-24/film/map.json` and `film/map_last.json`, and the

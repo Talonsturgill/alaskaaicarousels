@@ -15,7 +15,7 @@ h2{left:80px;top:110px;width:920px;font-family:"Archivo",sans-serif;font-stretch
 .body{text-wrap:pretty;left:80px;top:290px;width:840px;font-family:"Archivo",sans-serif;font-stretch:100%;font-weight:420;font-size:34px;line-height:1.36;color:#DCE4EC}
 .dim{font-size:28px;line-height:28px;color:#F4F8FF}
 </style></head>
-<body data-contacts='[{"what":"the timber skid under the joint","shadow":[[431,1022,26,10]],"ground":[[341,1022,26,10]]}]'
+<body data-contacts='[{"what":"the timber skid under the joint","shadow":[[496,1022,26,10]],"ground":[[400,1022,26,10]]}]'
  data-ink='[{"hex":"#FFC72C","means":"the open comment window","state":"present"}]'
  data-scale='[{"what":"the route rail on the plinth edge","axis":"x","unit":"miles","from":[80,0],"to":[1000,11.4],"band":[1090,1118],"marks":[{"at":378.6,"means":"milepost 3.7, where the new line starts"},{"at":1000,"means":"milepost 11.4, where the new line ends"}]}]'>
 <canvas id="art" width="2160" height="2700"></canvas>
@@ -56,9 +56,13 @@ window.renderReady = (async () => {
   R.scene.fog = new THREE.FogExp2(new THREE.Color(P.room), 0.18);
   AKT.frame(R, { from: [0.05, 0.30, 0.95], look: [-0.12, 0.105, 0], fov: 30 });
   const B = AKSTUDY.three(THREE, AKT);
-  B.lamp(R, { intensity: 3.0, shadowSize: 0.9, fill: 0.4, env: 1.0, dist: 3, target: [-0.4, 0, 0.1] });
-  R.scene.add(new THREE.HemisphereLight(new THREE.Color('#D8E4EF'), new THREE.Color('#4A5862'), 0.55));
-  { const up = new THREE.DirectionalLight(new THREE.Color('#A8B4BC'), 0.9); up.position.set(0.2, -0.3, 1.0); R.scene.add(up); }   /* light back off the snow, from below front */
+  /* round 2 (scorer: half the frame was one flat, evenly lit white face). The key rides
+     higher (el 40) and the fills drop, so the cylinder turns: a lit crown, a real
+     terminator about a third of the way down, a core shadow, then a weaker reflected
+     light along the underside from the snow (the bounce is kept, at half). */
+  B.lamp(R, { el: 40, intensity: 3.4, shadowSize: 0.9, fill: 0.16, env: 0.6, dist: 3, target: [-0.4, 0, 0.1] });
+  R.scene.add(new THREE.HemisphereLight(new THREE.Color('#D8E4EF'), new THREE.Color('#4A5862'), 0.22));
+  { const up = new THREE.DirectionalLight(new THREE.Color('#A8B4BC'), 0.5); up.position.set(0.1, -0.6, 0.6); R.scene.add(up); }   /* light back off the snow, from below front */
 
   /* the right-of-way: straight under the joint, then bending away into the distance */
   const ZF = 0.12, DEP = 3.0, WD = 3.2, HP = 0.10;
@@ -120,8 +124,38 @@ window.renderReady = (async () => {
 
   /* ---- the joint: one length of new 12-inch line pipe, matte white ---- */
   const RS = 0.055, SK = 0.016, YC = SK + RS, X1 = -0.03, X0 = -1.4;
-  const white = B.white({ roughness: 0.82 }); white.envMapIntensity = 0.35;
-  const body = new THREE.Mesh(new THREE.CylinderGeometry(RS, RS, X1 - X0 - 0.006, 96, 1, true), white);
+  /* round 2: the mill coating. A colour map (fusion-bonded epoxy orange peel, faint
+     longitudinal draw streaks, the ERW seam on the upper flank, and a stencilled joint
+     mark near the bevel: heat-number ticks and an inspection ring, no words) and the same
+     noise as a bump map, so the white has a surface under the light. u runs round the
+     pipe (u 0 faces the camera), v along it (v 0 at the bevel end). */
+  const MW = 1024, MH = 4096, mc = document.createElement('canvas'); mc.width = MW; mc.height = MH;
+  const mg = mc.getContext('2d'), bc = document.createElement('canvas'); bc.width = MW; bc.height = MH;
+  const bg2 = bc.getContext('2d');
+  { const mi = mg.createImageData(MW, MH), md = mi.data, bi = bg2.createImageData(MW, MH), bd2 = bi.data;
+    for (let y = 0; y < MH; y++) for (let x = 0; x < MW; x++) {
+      const peel = AK.simplex2(x * 0.09, y * 0.09) * 0.6 + AK.simplex2(x * 0.23, y * 0.23) * 0.4;
+      const streak = AK.simplex2(x * 0.08, y * 0.0018);
+      const t = 1 + 0.018 * peel + 0.022 * streak, k = (y * MW + x) * 4;
+      md[k] = 236 * t; md[k + 1] = 240 * t; md[k + 2] = 243 * t; md[k + 3] = 255;
+      const b = 128 + 60 * peel + 30 * streak; bd2[k] = bd2[k + 1] = bd2[k + 2] = b; bd2[k + 3] = 255;
+    }
+    mg.putImageData(mi, 0, 0); bg2.putImageData(bi, 0, 0); }
+  /* the ERW seam, a raised bead on the upper flank (u 0.17) */
+  const SU = Math.round(0.17 * MW);
+  mg.fillStyle = 'rgba(190,198,204,0.55)'; mg.fillRect(SU - 3, 0, 6, MH);
+  bg2.fillStyle = '#E8E8E8'; bg2.fillRect(SU - 2, 0, 4, MH); bg2.fillStyle = '#B0B0B0'; bg2.fillRect(SU - 5, 0, 2, MH); bg2.fillRect(SU + 3, 0, 2, MH);
+  /* the stencilled joint mark near the bevel: v 0.035 to 0.105 (canvas bottom), u 0.05 to 0.10, faint */
+  { const y0 = MH * (1 - 0.105), y1 = MH * (1 - 0.035), x0 = 0.05 * MW, x1 = 0.10 * MW;
+    mg.fillStyle = 'rgba(52,62,70,0.30)';
+    for (let row = 0; row < 2; row++) { let y = y0 + 10; const xr = x0 + row * (x1 - x0) / 2 + 4;
+      while (y < y1 - 90) { const L = 10 + Math.floor(rnd() * 3) * 8; mg.fillRect(xr, y, (x1 - x0) / 2 - 12, L); y += L + 8 + (rnd() < 0.2 ? 16 : 0); } }
+    mg.strokeStyle = 'rgba(52,62,70,0.30)'; mg.lineWidth = 4; mg.beginPath(); mg.ellipse((x0 + x1) / 2, y1 - 40, (x1 - x0) / 2 - 4, 30, 0, 0, 6.283); mg.stroke(); }
+  const mt = new THREE.CanvasTexture(mc); mt.colorSpace = THREE.SRGBColorSpace; mt.anisotropy = 8;
+  const bt = new THREE.CanvasTexture(bc); bt.anisotropy = 8;
+  const white = B.white({ roughness: 0.78 }); white.envMapIntensity = 0.25;
+  white.map = mt; white.bumpMap = bt; white.bumpScale = 0.0006;
+  const body = new THREE.Mesh(new THREE.CylinderGeometry(RS, RS, X1 - X0 - 0.006, 192, 1, true), white);
   body.rotation.z = Math.PI / 2; body.position.set((X0 + X1 - 0.006) / 2, YC, 0); AKT.add(R, body);
   /* the girth-weld bevel: a 37.5 degree chamfer to a narrow land */
   const bevel = new THREE.Mesh(new THREE.CylinderGeometry(RS * 0.955, RS, 0.006, 96, 1, true), B.white({ roughness: 0.5, lift: 1.08 }));
@@ -145,7 +179,8 @@ window.renderReady = (async () => {
   for (let r = 6; r < 120; r += 7) { eg.strokeStyle = 'rgba(40,32,24,0.55)'; eg.lineWidth = 1.5; eg.beginPath(); eg.arc(30, 140, r, 0, 6.283); eg.stroke(); }
   const et = new THREE.CanvasTexture(ec); et.colorSpace = THREE.SRGBColorSpace;
   const side = new THREE.MeshStandardMaterial({ map: gt, roughness: 0.92 }), endM = new THREE.MeshStandardMaterial({ map: et, roughness: 0.95 });
-  const skids = [-0.50, -0.14].map(x => {
+  /* round 2 (scorer: one skid, weak support physics): the second skid under the left end, in frame */
+  const skids = [-0.285, -0.12].map(x => {
     const s = new THREE.Mesh(new THREE.BoxGeometry(0.045, SK, 0.22), [side, side, side, side, endM, endM]);
     s.position.set(x, SK / 2, 0); AKT.add(R, s); s.updateMatrixWorld(true);
     AKT.contactAO(R, s, { opacity: 0.85, spread: 1.25 });

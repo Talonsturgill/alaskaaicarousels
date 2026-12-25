@@ -1,0 +1,115 @@
+{
+  "path": "film/reel_square.mp4",
+  "seconds": 35.47,
+  "width": 1080,
+  "height": 1080,
+  "film": "film/reel_silent.mp4",
+  "slides": 0,
+  "starts": [
+    0.15,
+    5.22,
+    11.36,
+    16.84,
+    22.07,
+    27.54
+  ],
+  "audio": true,
+  "music": "Cattails",
+  "track_id": "cattails",
+  "music_log": "kept",
+  "credit": "Music \"Cattails\" by Kevin MacLeod (incompetech.com) / Licensed under CC BY 4.0, creativecommons.org/licenses/by/4.0 / Trimmed and mixed for this video",
+  "credit_drawn": true,
+  "credit_from_s": 33.98,
+  "credit_drawn_text": "Music \"Cattails\" by Kevin MacLeod / incompetech.com, CC BY 4.0, trimmed",
+  "voice": "Sulafat via gemini-3.1-flash-tts-preview",
+  "narration_source": "narration.json",
+  "narration": [
+    "Up to thirty anchors in Cook Inlet seafloor would spread across about two hundred fifty acres.",
+    "Now FERC is scoping Cook Inlet LNG's import plan, in a notice dated December sixteenth.",
+    "But the Osprey Platform it would convert already stands, about two miles off the West Foreland.",
+    "So six existing pipelines would be reused, three under the inlet and three ashore.",
+    "Still, seven point seven miles of new twelve inch pipeline would be built onshore.",
+    "So those anchors are still only planned, and comments to FERC close five p.m. Eastern, January fifteenth."
+  ],
+  "heard": [
+    "Up to 30 anchors and cook-in-let-seafloor would spread across about 250 acres.",
+    "Now Ferck is scoping Cook Inlet LNG's import plan in a notice dated December 16th.",
+    "But the Osprey platform it would convert already stands about two miles off the West Forland.",
+    "So six existing pipelines would be reused, three under the inlet and three ashore.",
+    "Still, 7.7 miles of new 12-inch pipeline would be built onshore.",
+    "So those anchors are still only planned, and comments to FERC close 5 p.m. Eastern January 15th."
+  ],
+  "voice_seconds": 32.23,
+  "voice_lufs": -15.9,
+  "music_under_voice_lufs": -38.9,
+  "music_in_pauses_lufs": -46.0,
+  "voice_over_music_db": 23.0,
+  "bed_offset_seconds": 73.72,
+  "real_ending": false,
+  "drop_at_s": null,
+  "duck_db": -7.1,
+  "pause_under_voice_db": 30.1,
+  "voiced": [
+    [
+      0.2,
+      4.88
+    ],
+    [
+      5.26,
+      11.02
+    ],
+    [
+      11.4,
+      16.5
+    ],
+    [
+      16.86,
+      26.96
+    ],
+    [
+      27.58,
+      34.1
+    ]
+  ],
+  "effects": 6,
+  "sound_check": "pass",
+  "motion_check": "pass",
+  "contact_sheet": "film/reel.mp4.sheet.jpg",
+  "motion": {
+    "seconds_sampled": 35.5,
+    "samples": 71,
+    "mean_frame_change": 8.95,
+    "mean_change_after_pan_zoom": 9.45,
+    "cuts": 10,
+    "compositions": 10,
+    "composition_seconds": [
+      2.0,
+      1.5,
+      2.0,
+      6.0,
+      3.5,
+      2.0,
+      3.5,
+      1.5,
+      5.5,
+      7.5
+    ],
+    "dominant_share": 0.211,
+    "live_motion_median": 0.0861,
+    "live_motion_mean": 0.0965,
+    "black_seconds": 0.0,
+    "opening_first_frame_black": false,
+    "opening_first_second_motion": 0.1314,
+    "opening_live_motion_median": 0.1314
+  },
+  "sound": {
+    "integrated_lufs": -15.9,
+    "true_peak_dbtp": -1.8,
+    "first_second_lufs": -16.3,
+    "longest_silence_seconds": 0.0,
+    "bed_jump_db": -0.4,
+    "voice_over_music_db": 22.4
+  },
+  "lufs": -15.9,
+  "sha256": "5f408e2f7bce0b04e862a94bcda2a99dd9e0019a07b6a6eb80a36997d57a4a98"
+}

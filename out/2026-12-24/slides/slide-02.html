@@ -17,7 +17,8 @@ h2{left:80px;top:166px;width:920px;font-family:"Archivo",sans-serif;font-stretch
 .lab.pt{color:#C4CFDA}
 .loop{left:80px;top:1036px;font-size:28px;line-height:28px;color:#F4F8FF;padding:4px 8px 4px 0}
 </style></head>
-<body data-ink='[{"hex":"#FFC72C","means":"the open comment window","state":"present"}]'
+<body data-contacts='[{"what":"the steel platform glyph cast on the water, away from the lamp","shadow":[[452,684,5,14]],"ground":[[462,684,5,14]]}]'
+ data-ink='[{"hex":"#FFC72C","means":"the open comment window","state":"present"}]'
  data-scale='[{"what":"the route rail on the plinth edge","axis":"x","unit":"miles","from":[80,0],"to":[1000,11.4],"band":[1090,1118],"marks":[{"at":80,"means":"the Osprey Platform, where the route starts"}]}]'>
 <canvas id="art" width="2160" height="2700"></canvas>
 <div class="abs mon kick">FERC, notice dated December 16th</div>
@@ -69,8 +70,11 @@ window.renderReady = (async () => {
   /* round 1: the inlet read as one smooth gradient. Water now steps every 10 m
      (the DEM carries bathymetry to -271 m) from resin teal, 9 percent darker a step */
   for (let k = 0; k < hgt.length; k++) lvl[k] = hgt[k] > 0 ? 1 + Math.floor(hgt[k] / 20) : -Math.floor(-hgt[k] / 10);
-  const landRamp = d3.interpolateRgb('#1C2D3C', '#3E5A72');
-  const waterRamp = n => { const c = d3.rgb('#54706F'), f = Math.pow(0.91, n); return d3.rgb(c.r * f, c.g * f, c.b * f); };
+  /* round 2 (scorer: teal water and navy land both read as water at 432 px). Land is the
+     site model's warm stone board, water stays cast resin teal and darkens more gently
+     with depth, so the coastline reads without a label. */
+  const landRamp = d3.interpolateRgb('#45423B', '#77726A');
+  const waterRamp = n => { const c = d3.rgb('#54706F'), f = Math.pow(0.935, n); return d3.rgb(c.r * f, c.g * f, c.b * f); };
   const img = cx.createImageData(DW, DH), d = img.data;
   const LX = -0.866, LY = -0.5;                 /* toward the lamp, azimuth 300 */
   for (let j = 0; j < DH; j++) for (let i = 0; i < DW; i++) {
@@ -92,7 +96,8 @@ window.renderReady = (async () => {
     /* the lit edge: this slab's rim where the neighbour toward the lamp is lower */
     const i2 = Math.round(i + LX * 3), j2 = Math.round(j + LY * 3);
     if (i2 >= 0 && j2 >= 0 && i2 < DW && j2 < DH && lvl[j2 * DW + i2] < L) { const q = L > 0 ? 0.62 : 0.3; r = r * (1 - q) + 216 * q; g = g * (1 - q) + 228 * q; b = b * (1 - q) + 239 * q; }
-    /* the coast cased: where land meets the first water step */
+    /* the coast cased: where land meets the first water step, a thin lit rim on the land side */
+    if (L > 0 && ((i > 1 && lvl[k - 2] <= 0) || (i < DW - 2 && lvl[k + 2] <= 0) || (j > 1 && lvl[k - 2 * DW] <= 0) || (j < DH - 2 && lvl[k + 2 * DW] <= 0))) { r = r * 0.45 + 206 * 0.55; g = g * 0.45 + 200 * 0.55; b = b * 0.45 + 186 * 0.55; }
     d[k * 4] = r; d[k * 4 + 1] = g; d[k * 4 + 2] = b; d[k * 4 + 3] = 255;
   }
   cx.setTransform(1, 0, 0, 1, 0, 0); cx.putImageData(img, 0, 0);
@@ -104,7 +109,8 @@ window.renderReady = (async () => {
   const vg = cx.createRadialGradient(wfp[0] + 60, wfp[1], 60, wfp[0] + 60, wfp[1], 900);
   vg.addColorStop(0, '#ffffff'); vg.addColorStop(0.45, '#B8C2CC'); vg.addColorStop(1, '#3A4048');
   cx.fillStyle = vg; cx.fillRect(0, 0, 1080, 1350); cx.restore();
-  AKSTUDY.pool(cx, wfp[0] + 60, wfp[1], 420, 420, '#5A7A90', 0.22, { op: 'screen' });
+  /* round 2: the painted screen pool is gone (it sat on the platform's declared cast); the
+     multiply falloff above is the lamp, and the resin water carries its own light */
   /* the type band: water and land under the words darkened about half */
   cx.save(); const tg = cx.createLinearGradient(0, 80, 0, 640);
   tg.addColorStop(0, 'rgba(5,11,20,0.74)'); tg.addColorStop(0.82, 'rgba(5,11,20,0.62)'); tg.addColorStop(1, 'rgba(5,11,20,0)');
@@ -144,11 +150,50 @@ window.renderReady = (async () => {
     if (cur.length) runs.push(cur);
   }));
   const keep = runs.filter(r => { let L = 0; for (let n = 1; n < r.length; n++) L += Math.hypot(r[n][0] - r[n - 1][0], r[n][1] - r[n - 1][1]); return L >= 30; });
+  /* round 2 (scorer: the slide's subject, the Osprey Platform, was not on the map, and the
+     whole 2-mile iso-line read as a dashed coastline). The platform is now a steel glyph ON
+     the 2-mile line, offshore of the cape's tip. C26 gives a distance and no bearing, and
+     the gazetteer has no platform entry, so the glyph is unlabelled and marked approximate:
+     a dashed uncertainty ring, and only a short faint run of the 2-mile line either side of
+     it, the locus it could sit on. The 2 MI dimension runs from the nearest point of West
+     Foreland's coast to the platform and measures exactly the 2 miles the claim gives. */
   let arcPt = null, best = 1e9;
   keep.forEach(r => r.forEach(p => { const want = Math.hypot(p[0] - (cx0 / 2 + 40), p[1] - (cy0 / 2 + 30)); if (want < best) { best = want; arcPt = p; } }));
-  cx.save(); cx.strokeStyle = '#E3E8EB'; cx.lineWidth = 3; cx.lineCap = 'butt'; cx.lineJoin = 'round'; cx.setLineDash([14, 8]);
-  keep.forEach(r => { cx.beginPath(); r.forEach((p, n) => n ? cx.lineTo(p[0], p[1]) : cx.moveTo(p[0], p[1])); cx.stroke(); });
+  const PLAT = arcPt.slice();
+  /* the coast point nearest the platform, on the DEM */
+  let coast = null, cbest = 1e9;
+  for (let j = Math.round(PLAT[1] * 2 - R2 - 20); j <= Math.round(PLAT[1] * 2 + R2 + 20); j++)
+    for (let i = Math.round(PLAT[0] * 2 - R2 - 20); i <= Math.round(PLAT[0] * 2 + R2 + 20); i++) {
+      if (hgt[j * DW + i] <= 2) continue; const dd = Math.hypot(i / 2 - PLAT[0], j / 2 - PLAT[1]); if (dd < cbest) { cbest = dd; coast = [i / 2, j / 2]; } }
+  /* the locus: the 2-mile line only within 70 px of the platform, faint and fine */
+  cx.save(); cx.strokeStyle = 'rgba(227,232,235,0.42)'; cx.lineWidth = 1.5; cx.setLineDash([3, 5]);
+  keep.forEach(r => { let on = false; cx.beginPath(); r.forEach(p => { const near = Math.hypot(p[0] - PLAT[0], p[1] - PLAT[1]) < 70; if (near) { on ? cx.lineTo(p[0], p[1]) : cx.moveTo(p[0], p[1]); on = true; } else on = false; }); cx.stroke(); });
   cx.setLineDash([]); cx.restore();
+  /* the dimension: coast point to platform, end ticks square to the line */
+  { const ux = (PLAT[0] - coast[0]) / cbest, uy = (PLAT[1] - coast[1]) / cbest, nx = -uy, ny = ux;
+    cx.save(); cx.strokeStyle = '#E3E8EB'; cx.lineWidth = 2; cx.lineCap = 'round';
+    cx.beginPath(); cx.moveTo(coast[0] + ux * 3, coast[1] + uy * 3); cx.lineTo(PLAT[0] - ux * 17, PLAT[1] - uy * 17); cx.stroke();
+    [[coast[0], coast[1]]].forEach(([x, y]) => { cx.beginPath(); cx.moveTo(x + nx * 7, y + ny * 7); cx.lineTo(x - nx * 7, y - ny * 7); cx.stroke(); });
+    cx.restore(); }
+  /* the platform glyph in plan, the same steel as the platform on 01 and 03: cast shadow on
+     the water away from the lamp (az 300), four jacket legs, the deck, a lit top arris */
+  const drawPlatform = (x, y) => {
+    const s = 11;
+    cx.save(); cx.filter = 'blur(2px)'; cx.fillStyle = 'rgba(3,8,12,0.78)';
+    cx.fillRect(x - s + 5, y - s + 4, 2 * s, 2 * s); cx.restore();
+    cx.fillStyle = '#4C565E'; [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b]) => { cx.beginPath(); cx.arc(x + a * (s + 2), y + b * (s + 2), 3, 0, 6.283); cx.fill(); });
+    const dg = cx.createLinearGradient(x - s, y - s, x + s, y + s); dg.addColorStop(0, '#B4BEC6'); dg.addColorStop(1, '#6F7981');
+    cx.fillStyle = dg; cx.fillRect(x - s, y - s, 2 * s, 2 * s);
+    cx.strokeStyle = 'rgba(216,228,239,0.9)'; cx.lineWidth = 1.5; cx.beginPath(); cx.moveTo(x - s, y + s); cx.lineTo(x - s, y - s); cx.lineTo(x + s, y - s); cx.stroke();
+    cx.strokeStyle = 'rgba(20,28,34,0.8)'; cx.beginPath(); cx.moveTo(x + s, y - s); cx.lineTo(x + s, y + s); cx.lineTo(x - s, y + s); cx.stroke();
+    cx.fillStyle = '#5E6870'; cx.fillRect(x - s + 3, y - s + 3, 8, 8);           /* the module block */
+    cx.strokeStyle = '#2E373E'; cx.lineWidth = 1.2; cx.beginPath(); cx.arc(x + 4, y + 4, 4.5, 0, 6.283); cx.stroke();   /* the helideck ring */
+    cx.strokeStyle = '#C9D2D8'; cx.lineWidth = 1.6; cx.beginPath(); cx.moveTo(x + s - 2, y - s + 2); cx.lineTo(x + s + 7, y - s - 6); cx.stroke();   /* the crane boom */
+    /* approximate: the dashed uncertainty ring */
+    cx.save(); cx.strokeStyle = 'rgba(244,248,255,0.75)'; cx.lineWidth = 1.5; cx.setLineDash([4, 4]);
+    cx.beginPath(); cx.arc(x, y, 26, 0, 6.283); cx.stroke(); cx.restore();
+  };
+  drawPlatform(PLAT[0], PLAT[1]);
   /* gazetteer points: dots, labels beside them */
   const pts = [['West Foreland', 'WEST FORELAND', 'L-wf', -1], ['East Foreland', 'EAST FORELAND', 'L-ef', 1],
                ['Nikiski', 'NIKISKI', 'L-nk', 1], ['Kenai', 'KENAI', 'L-kn', 1]];
@@ -167,17 +212,19 @@ window.renderReady = (async () => {
   put('L-kn', placed['L-kn'][0] + 14, placed['L-kn'][1] - 18);
   put('L-ef', placed['L-ef'][0] + 14, placed['L-ef'][1] - 46);
 
-  /* the arc tag on a dot-rhythm leader that ends on the arc itself */
-  const tagR = put('L-arc', arcPt[0] + 34, arcPt[1] + 130);
+  /* the 2 MI tag below the platform on a dot-rhythm leader that ends on the dimension's midpoint */
+  const mid = [(coast[0] + PLAT[0]) / 2, (coast[1] + PLAT[1]) / 2];
+  const tagR = put('L-arc', PLAT[0] + 30, PLAT[1] + 120);
   const from = [tagR.left + 8, tagR.top];
-  const elbow = [from[0], arcPt[1] + 30];
+  const elbow = [from[0], mid[1] + 40];
   cx.fillStyle = P.snow;
-  const segs = [[from, elbow], [elbow, arcPt]];
+  const segs = [[from, elbow], [elbow, mid]];
   segs.forEach(([a, b]) => {
-    const L = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.floor(L / 6);
+    const L = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.max(1, Math.floor(L / 6));
     for (let s = 0; s <= n; s++) { cx.beginPath(); cx.arc(a[0] + (b[0] - a[0]) * s / n, a[1] + (b[1] - a[1]) * s / n, 1.1, 0, 6.283); cx.fill(); }
   });
-  window.__akLeaders = [{ target: 'the 2-mile arc off West Foreland', at: [arcPt[0], arcPt[1]], to: [arcPt[0], arcPt[1]], from: from, label: 'ABOUT 2 MI' }];
+  window.__akLeaders = [{ target: 'the 2-mile dimension from West Foreland to the platform', at: [Math.round(mid[0]), Math.round(mid[1])], to: [Math.round(mid[0]), Math.round(mid[1])], from: from, label: 'ABOUT 2 MI' }];
+  window.__s02 = { plat: PLAT, coast: coast, miles: cbest / (PXKM / 2) / 1.609 };
 
   /* the plinth edge and rail, with the 2-mile arc glyph beside the PLATFORM node */
   const lb = cx.createLinearGradient(0, 960, 0, 1070); lb.addColorStop(0, 'rgba(5,11,20,0)'); lb.addColorStop(1, 'rgba(5,11,20,0.5)');
@@ -189,7 +236,7 @@ window.renderReady = (async () => {
 
   AKPOST.grade(cx, { w: 1080, h: 1350, exposure: -0.02, saturation: 1.0, contrast: 1.06, lift: [0.004, 0.008, 0.014], gain: [0.99, 1.0, 1.02], vignette: 0.18, grain: { amount: 0.035, size: 1, seed: AKSTUDY.SEED + 2 }, dither: true });
 
-  window.__akMotifs = [{ what: 'the white 2-mile arc on the water side of West Foreland', rect: [Math.round(wfp[0] - 70), Math.round(wfp[1] - 70), 140, 140] }];
+  window.__akMotifs = [{ what: 'the steel platform glyph about 2 miles off West Foreland, marked approximate', rect: [Math.round(PLAT[0] - 28), Math.round(PLAT[1] - 28), 56, 56] }];
   return true;
 })();
 </script></body></html>

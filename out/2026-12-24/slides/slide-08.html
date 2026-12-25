@@ -10,8 +10,8 @@ canvas#art{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:1}
 .foot{left:80px;top:1284px;font-size:20px;line-height:20px;color:#46545F;text-transform:none;letter-spacing:0.04em}
 .ticker{left:80px;top:1240px;font-size:28px;line-height:28px;color:#FFC72C}
 .ink{color:#13202C}
-.hdr{left:116px;top:142px;width:840px;font-size:28px;line-height:32px;letter-spacing:0.04em}
-.ttl{left:114px;top:222px;width:840px;font-family:"Archivo",sans-serif;font-stretch:112%;font-weight:640;font-size:56px;line-height:1.0;letter-spacing:-0.015em}
+.hdr{left:112px;top:150px;width:868px;font-size:28px;line-height:32px;letter-spacing:-0.01em;white-space:nowrap}
+.ttl{left:114px;top:214px;width:840px;font-family:"Archivo",sans-serif;font-stretch:112%;font-weight:640;font-size:56px;line-height:1.0;letter-spacing:-0.015em}
 .row{left:116px;width:850px;display:grid;grid-template-columns:300px 330px 220px;column-gap:0}
 .ch{top:302px;font-size:28px;line-height:28px;letter-spacing:0.06em;color:#46545F}
 .r{height:80px;align-items:center}
@@ -22,11 +22,11 @@ canvas#art{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:1}
 .tl{width:340px;text-align:center;font-family:"Archivo",sans-serif;font-stretch:100%;font-weight:420;font-size:28px;line-height:1.24;color:#F4F8FF}
 .guard{left:80px;top:1188px;font-size:28px;line-height:28px;color:#A9B6C2}
 </style></head>
-<body data-contacts='[{"what":"the 421 acre tile on the slate","shadow":[[398,1046,16,10]],"ground":[[470,1046,26,10]]},{"what":"the 534 acre tile on the slate","shadow":[[858,1046,16,10]],"ground":[[930,1046,26,10]]}]'
+<body data-contacts='[{"what":"the 421 acre resin tile on the slate","shadow":[[394,1010,12,10]],"ground":[[424,1010,16,10]]},{"what":"the 534 acre resin tile on the slate","shadow":[[854,1010,12,10]],"ground":[[884,1010,16,10]]}]'
  data-ink='[{"hex":"#FFC72C","means":"the open comment window","state":"present"}]'
  data-scale='[{"what":"the route rail printed on the sheet foot","axis":"x","unit":"miles","from":[146,0],"to":[860,11.4],"band":[778,806],"marks":[{"at":146,"means":"the Osprey Platform"},{"at":271.3,"means":"the shore, about 2 miles"},{"at":377.7,"means":"milepost 3.7"},{"at":860,"means":"milepost 11.4"}]}]'>
 <canvas id="art" width="2160" height="2700"></canvas>
-<div class="abs mon ink hdr">FERC docket PF26-11-000,<br>notice dated December 16th</div>
+<div class="abs mon ink hdr" id="hd">FERC docket PF26-11-000, notice dated December 16th</div>
 <div class="abs ink ttl" id="tt">The plan, piece by piece</div>
 <div class="abs mon row ch"><div>Part</div><div>Figure</div><div>Status</div></div>
 <div class="abs row r ink" style="top:340px"><div class="pt">Osprey Platform</div><div class="fg">about 2 mi off West Foreland</div><div class="mon st">Existing, converted</div></div>
@@ -67,7 +67,8 @@ window.renderReady = (async () => {
     const k = (y * 2160 + x) * 4, v = 22 + 6 * n + 3 * cl;
     /* the lamp falls on the slate itself: m(r) = 2^(-3 r^2), one broad pool and its spill toward the tiles */
     const r1 = Math.hypot(x - 840, y - 1040) / 1280, r2 = Math.hypot((x - 1100) / 1500, (y - 2000) / 420);
-    const m1 = Math.pow(2, -3 * r1 * r1) * 0.6, m2 = Math.pow(2, -3 * r2 * r2) * 0.7;
+    /* round 2 (scorer: the frame was the deck's one tonal spike, L* 46.9): the pool and its spill dimmed */
+    const m1 = Math.pow(2, -3 * r1 * r1) * 0.38, m2 = Math.pow(2, -3 * r2 * r2) * 0.42;
     sd[k] = v * 0.62 + 43 * m1 + 58 * m2; sd[k + 1] = v * 0.98 + 66 * m1 + 90 * m2; sd[k + 2] = v * 1.32 + 86 * m1 + 116 * m2; sd[k + 3] = 255;
   }
   cx.save(); cx.setTransform(1, 0, 0, 1, 0, 0); cx.putImageData(sl, 0, 0); cx.restore();
@@ -98,14 +99,15 @@ window.renderReady = (async () => {
   const pg = pc.getContext('2d'), pi = pg.createImageData(1840, 1468), pd = pi.data;
   for (let y = 0; y < 1468; y++) for (let x = 0; x < 1840; x++) {
     const t = 1 + 0.04 * AK.simplex2(x * 0.35, y * 0.35) + 0.02 * AK.fbm2(x * 0.01, y * 0.01, { octaves: 3 });
-    const k = (y * 1840 + x) * 4; pd[k] = 0xE6 * t; pd[k + 1] = 0xEA * t; pd[k + 2] = 0xEC * t; pd[k + 3] = 255;
+    /* round 2: the paper a step down in value (from E6 EA EC), toward the deck's range; ink still well over 7:1 */
+    const k = (y * 1840 + x) * 4; pd[k] = 0xCC * t; pd[k + 1] = 0xD2 * t; pd[k + 2] = 0xD6 * t; pd[k + 3] = 255;
   }
   pg.putImageData(pi, 0, 0);
   cx.save(); outline(0, 0, LIFT); cx.clip();
   cx.drawImage(pc, SX0, SY0, SX1 - SX0, SY1 - SY0);
   /* the lamp falls off across the sheet */
   const lg = cx.createLinearGradient(SX0, SY0, SX1, SY1);
-  lg.addColorStop(0, 'rgba(255,255,255,0.0)'); lg.addColorStop(1, 'rgba(20,32,44,0.16)');
+  lg.addColorStop(0, 'rgba(255,255,255,0.0)'); lg.addColorStop(1, 'rgba(20,32,44,0.24)');
   cx.fillStyle = lg; cx.fillRect(SX0, SY0, SX1 - SX0, SY1 - SY0);
   /* the corner lift: ONE radial ramp anchored at the corner, filled over the whole
      clipped sheet, smoothstep falloff, so no fill ends on a straight edge inside the
@@ -115,7 +117,7 @@ window.renderReady = (async () => {
   cx.fillStyle = cg; cx.fillRect(SX0, SY0, SX1 - SX0, SY1 - SY0);
   cx.restore();
   /* the curl's underside showing at the lifted edge */
-  cx.fillStyle = '#C9D0D4';
+  cx.fillStyle = '#B4BCC1';
   cx.beginPath(); cx.moveTo(SX1, SY1 - LIFT); cx.quadraticCurveTo(SX1 - LIFT * 0.1, SY1 - LIFT * 0.35, SX1 - LIFT * 0.92, SY1 - LIFT * 0.15);
   cx.quadraticCurveTo(SX1 - LIFT * 0.4, SY1 - LIFT * 0.32, SX1, SY1 - LIFT); cx.fill();
   cx.strokeStyle = 'rgba(255,255,255,0.6)'; cx.lineWidth = 1; cx.stroke();
@@ -127,7 +129,7 @@ window.renderReady = (async () => {
   cx.strokeStyle = '#13202C'; cx.lineWidth = 2; cx.beginPath();
   cx.moveTo(SX1 - 18, SY0 + 18); cx.lineTo(SX0 + 18, SY0 + 18); cx.lineTo(SX0 + 18, SY1 - 18); cx.lineTo(SX1 - LIFT * 0.92 - 12, SY1 - 18);
   cx.quadraticCurveTo(SX1 - 18 - LIFT * 0.1, SY1 - 18 - LIFT * 0.3, SX1 - 18, SY1 - LIFT + 2); cx.closePath(); cx.stroke();
-  cx.lineWidth = 1.4; cx.beginPath(); cx.moveTo(SX0 + 18, 212); cx.lineTo(SX1 - 18, 212); cx.stroke();
+  cx.lineWidth = 1.4; cx.beginPath(); cx.moveTo(SX0 + 18, 200); cx.lineTo(SX1 - 18, 200); cx.stroke();   /* round 2: the kicker is one line, the rule rides up under it */
   cx.lineWidth = 2; cx.beginPath(); cx.moveTo(116, 336); cx.lineTo(964, 336); cx.stroke();
   cx.strokeStyle = 'rgba(19,32,44,0.35)'; cx.lineWidth = 1;
   for (let i = 1; i < 5; i++) { cx.beginPath(); cx.moveTo(116, 340 + i * 80); cx.lineTo(964, 340 + i * 80); cx.stroke(); }
@@ -145,32 +147,60 @@ window.renderReady = (async () => {
   const place = (id, x, y, right) => { const el = document.getElementById(id); el.style.left = Math.round(right ? x - el.offsetWidth : x) + 'px'; el.style.top = y + 'px'; };
   place('k0', rm(0) + 8, 810); place('k1', rm(2) + 8, 746); place('k2', rm(3.7) + 8, 810); place('k3', rm(11.4) - 8, 810, true);
 
-  /* ---- the two acreage tiles, sides in proportion to the square roots, cabinet extrusion ---- */
-  const S1 = 150, S2 = Math.round(S1 * Math.sqrt(534 / 421)), TH = 14, OB = TH * 0.5 / Math.SQRT2 * 2;
+  /* ---- the two acreage tiles, sides in proportion to the square roots ----
+     round 2 (scorer: blank white blocks with no material). They are cast resin plates, the
+     study model's own white: a thicker body, a 5 px bevel lit on the lamp side and shaded on
+     the lee, a hard top arris highlight, a soft specular sweep, a few casting bubbles, and
+     a two-part contact shadow on the slate. Smaller and higher, so the captions clear the
+     guard line by 24 px or more (round 1: about 11). */
+  const S1 = 136, S2 = Math.round(S1 * Math.sqrt(534 / 421)), TH = 20, OB = Math.round(TH * 0.5 / Math.SQRT2 * 2), BV = 5;
   const tiles = [{ s: S1, cx: 310, id: 't1', lw: 460 }, { s: S2, cx: 760, id: 't2', lw: 400 }];
-  const TY = 912;
-  tiles.forEach(t => {
-    const x = t.cx - t.s / 2, y = TY + (S2 - t.s);
-    /* contact pair: a broad soft pool and a tight dark seam, offset away from the lamp */
-    cx.save(); cx.filter = 'blur(14px)'; cx.fillStyle = 'rgba(2,6,12,0.8)'; cx.fillRect(x + 12, y + 16, t.s + OB, t.s + OB); cx.restore();
-    cx.save(); cx.filter = 'blur(3px)'; cx.fillStyle = 'rgba(2,6,12,0.75)'; cx.fillRect(x + OB * 0.5, y + OB * 0.5, t.s + OB, t.s + OB); cx.restore();
-    /* front (lower) face and side (right) face, then the top */
-    cx.fillStyle = '#BCC5CB'; cx.beginPath(); cx.moveTo(x, y + t.s); cx.lineTo(x + t.s, y + t.s); cx.lineTo(x + t.s + OB, y + t.s + OB); cx.lineTo(x + OB, y + t.s + OB); cx.closePath(); cx.fill();
-    cx.fillStyle = '#9AA5AD'; cx.beginPath(); cx.moveTo(x + t.s, y); cx.lineTo(x + t.s + OB, y + OB); cx.lineTo(x + t.s + OB, y + t.s + OB); cx.lineTo(x + t.s, y + t.s); cx.closePath(); cx.fill();
-    const tg = cx.createLinearGradient(x, y, x + t.s, y + t.s);
-    tg.addColorStop(0, '#EEF2F4'); tg.addColorStop(1, '#DCE2E6');
-    cx.fillStyle = tg; cx.fillRect(x, y, t.s, t.s);
-    /* plaster tooth on the top face, and a lit ramp from the upper left */
-    cx.save(); cx.globalAlpha = 0.6; cx.globalCompositeOperation = 'multiply'; cx.drawImage(pc, 0, 0, t.s * 2, t.s * 2, x, y, t.s, t.s); cx.restore();
-    const lt = cx.createLinearGradient(x, y, x + t.s, y + t.s); lt.addColorStop(0, 'rgba(255,255,255,0.10)'); lt.addColorStop(1, 'rgba(19,32,44,0.06)');
-    cx.fillStyle = lt; cx.fillRect(x, y, t.s, t.s);
-    cx.strokeStyle = 'rgba(255,255,255,0.8)'; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(x, y + t.s); cx.lineTo(x, y); cx.lineTo(x + t.s, y); cx.stroke();
+  const TY = 902;
+  tiles.forEach((t, ti) => {
+    const x = t.cx - t.s / 2, y = TY + (S2 - t.s), s = t.s;
+    /* contact pair: a broad soft pool and a tight dark core, offset away from the lamp */
+    cx.save(); cx.filter = 'blur(16px)'; cx.fillStyle = 'rgba(2,6,12,0.78)'; cx.fillRect(x + 14, y + 18, s + OB, s + OB); cx.restore();
+    cx.save(); cx.filter = 'blur(3px)'; cx.fillStyle = 'rgba(2,6,12,0.8)'; cx.fillRect(x + OB * 0.5, y + OB * 0.5 + 2, s + OB + 1, s + OB); cx.restore();
+    /* the body: front (lower) face lit from above, side (right) face in the lee */
+    const fgr = cx.createLinearGradient(0, y + s, 0, y + s + OB); fgr.addColorStop(0, '#C3CBD1'); fgr.addColorStop(1, '#98A3AB');
+    cx.fillStyle = fgr; cx.beginPath(); cx.moveTo(x, y + s); cx.lineTo(x + s, y + s); cx.lineTo(x + s + OB, y + s + OB); cx.lineTo(x + OB, y + s + OB); cx.closePath(); cx.fill();
+    const sgr = cx.createLinearGradient(x + s, 0, x + s + OB, 0); sgr.addColorStop(0, '#9CA7AF'); sgr.addColorStop(1, '#7B8790');
+    cx.fillStyle = sgr; cx.beginPath(); cx.moveTo(x + s, y); cx.lineTo(x + s + OB, y + OB); cx.lineTo(x + s + OB, y + s + OB); cx.lineTo(x + s, y + s); cx.closePath(); cx.fill();
+    /* resin seen through its own edge: a faint lighter band just inside the front face */
+    cx.strokeStyle = 'rgba(236,242,246,0.35)'; cx.lineWidth = 1.2; cx.beginPath(); cx.moveTo(x + 2, y + s + 3); cx.lineTo(x + s + 1, y + s + 3); cx.stroke();
+    /* the bevel ring: four trapezoids, lamp side light, lee side dark */
+    const bev = (pts, col) => { cx.fillStyle = col; cx.beginPath(); pts.forEach((p, k) => k ? cx.lineTo(p[0], p[1]) : cx.moveTo(p[0], p[1])); cx.closePath(); cx.fill(); };
+    bev([[x, y], [x + s, y], [x + s - BV, y + BV], [x + BV, y + BV]], '#F6F9FB');
+    bev([[x, y], [x + BV, y + BV], [x + BV, y + s - BV], [x, y + s]], '#ECF1F4');
+    bev([[x + s, y], [x + s, y + s], [x + s - BV, y + s - BV], [x + s - BV, y + BV]], '#B3BDC4');
+    bev([[x, y + s], [x + BV, y + s - BV], [x + s - BV, y + s - BV], [x + s, y + s]], '#C2CBD1');
+    /* the top face: resin white with a lamp ramp, the plaster tooth multiplied in */
+    const tg = cx.createLinearGradient(x, y, x + s, y + s);
+    tg.addColorStop(0, '#E6ECEF'); tg.addColorStop(1, '#CDD5DB');
+    cx.fillStyle = tg; cx.fillRect(x + BV, y + BV, s - 2 * BV, s - 2 * BV);
+    cx.save(); cx.globalAlpha = 0.5; cx.globalCompositeOperation = 'multiply'; cx.drawImage(pc, 0, 0, s * 2, s * 2, x + BV, y + BV, s - 2 * BV, s - 2 * BV); cx.restore();
+    /* a soft specular sweep across the top, from the lamp's corner */
+    cx.save(); cx.beginPath(); cx.rect(x + BV, y + BV, s - 2 * BV, s - 2 * BV); cx.clip();
+    const sp = cx.createLinearGradient(x, y + s * 0.15, x + s * 0.55, y + s * 0.7);
+    sp.addColorStop(0, 'rgba(255,255,255,0)'); sp.addColorStop(0.45, 'rgba(255,255,255,0.22)'); sp.addColorStop(0.62, 'rgba(255,255,255,0)');
+    cx.fillStyle = sp; cx.fillRect(x, y, s, s);
+    /* casting bubbles, a few, tiny: a light dot with a shaded lower rim */
+    const br = AK.rng(AKSTUDY.SEED + 80 + ti);
+    for (let i = 0; i < 7; i++) { const bx = x + BV + 8 + br() * (s - 2 * BV - 16), by = y + BV + 8 + br() * (s - 2 * BV - 16), rr = 0.8 + br() * 1.4;
+      cx.fillStyle = 'rgba(120,134,144,0.35)'; cx.beginPath(); cx.arc(bx + 0.5, by + 0.6, rr, 0, 6.283); cx.fill();
+      cx.fillStyle = 'rgba(255,255,255,0.55)'; cx.beginPath(); cx.arc(bx - 0.3, by - 0.3, rr * 0.6, 0, 6.283); cx.fill(); }
+    cx.restore();
+    /* the hard top arris on the lamp side, and the bevel's inner crease */
+    cx.strokeStyle = 'rgba(255,255,255,0.95)'; cx.lineWidth = 1.4; cx.beginPath(); cx.moveTo(x, y + s); cx.lineTo(x, y); cx.lineTo(x + s, y); cx.stroke();
+    cx.strokeStyle = 'rgba(19,32,44,0.18)'; cx.lineWidth = 1; cx.strokeRect(x + BV, y + BV, s - 2 * BV, s - 2 * BV);
     /* the tight contact seam where the base meets the slate */
-    cx.strokeStyle = 'rgba(5,11,20,0.7)'; cx.lineWidth = 2; cx.beginPath(); cx.moveTo(x + OB, y + t.s + OB + 1); cx.lineTo(x + t.s + OB + 1, y + t.s + OB + 1); cx.lineTo(x + t.s + OB + 1, y + OB); cx.stroke();
-    t.box = [x, y, t.s + OB, t.s + OB];
+    cx.strokeStyle = 'rgba(3,8,14,0.8)'; cx.lineWidth = 2; cx.beginPath(); cx.moveTo(x + OB, y + s + OB + 1); cx.lineTo(x + s + OB + 1, y + s + OB + 1); cx.lineTo(x + s + OB + 1, y + OB); cx.stroke();
+    t.box = [x, y, s + OB, s + OB];
     const el = document.getElementById(t.id);
     el.style.width = t.lw + 'px'; el.style.left = Math.round(t.cx - t.lw / 2) + 'px'; el.style.top = Math.round(TY + S2 + OB + 16) + 'px';
   });
+  { const g = document.querySelector('.guard').getBoundingClientRect(), c1 = document.getElementById('t1').getBoundingClientRect(), c2 = document.getElementById('t2').getBoundingClientRect();
+    window.__s08 = { captionToGuard: Math.round(g.top - Math.max(c1.bottom, c2.bottom)), hdrLines: Math.round(document.getElementById('hd').getBoundingClientRect().height / 32) }; }
 
   AKPOST.grade(cx, { w: 1080, h: 1350, exposure: 0, saturation: 1.0, contrast: 1.04, lift: [0.004, 0.008, 0.014], gain: [0.99, 1.0, 1.02], vignette: 0.2, grain: { amount: 0.03, size: 1, seed: AKSTUDY.SEED + 8 }, dither: true });
 

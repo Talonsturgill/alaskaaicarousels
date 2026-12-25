@@ -73,7 +73,7 @@ SHOTS = [
                 ("lbl-schematic", "would spread across", "LAYOUT SCHEMATIC", ("about", 0.25)),
                 ("lbl-acres", "about two hundred fifty acres", "ABOUT 250 ACRES", None)],
          sound=[], caption="ABOUT 250 ACRES", transition="cut",
-         carry="The held locator card carries over the cut and docks on the notice."),
+         carry="The held locator card carries over the cut and lifts off the notice at full size."),
     dict(id="s2-a", li=1, start=5.32, comp="V143Notice", angle="medium", framing="medium", move="slow push in",
          mot="Toward the stamp as it strikes.",
          purpose="Names who acts, FERC, with its notice printing and the comment stamp striking.",
@@ -114,9 +114,9 @@ SHOTS = [
     dict(id="s3-b", li=2, start=14.84, comp="V143Map", angle="overhead", framing="wide", move="slow push in",
          mot="Close on the West Foreland as the ring draws.",
          purpose="Places the platform on the real map, about two miles off the West Foreland.",
-         sees="Cook Inlet terrain from the elevation model, WEST FORELAND marked from the first frame, a white ring of a true two mile radius drawing round the cape and closing, ABOUT 2 MI beside it.",
-         adds="The ring is drawn at the true two mile radius on real terrain, and shows the distance without guessing a bearing.",
-         who="white two mile ring", verb="draws round the West Foreland and closes", pw="miles", pd=0.3,
+         sees="Cook Inlet terrain from the elevation model, WEST FORELAND marked from the first frame, a white ring of a true two mile radius drawing round the cape and closing, an unlabelled steel platform mark landing on the ring at the end of the ABOUT 2 MI ruler.",
+         adds="The ring is drawn at the true two mile radius on real terrain, and a steel mark in the built colour sits on it, two miles from the cape, a schematic of the distance with no bearing claimed.",
+         who="white two mile ring", verb="draws round the West Foreland and closes on the steel platform mark", pw="miles", pd=0.3,
          chars=[],
          props=[("lbl-2mi", "about two miles", "ABOUT 2 MI", ("miles", 0.12)),
                 ("lbl-wf", "West Foreland", "WEST FORELAND", ("foreland", 0.12))],
@@ -126,7 +126,7 @@ SHOTS = [
     dict(id="s4-a", li=3, start=16.88, comp="V143Lines", angle="medium", framing="medium", move="tilt down",
          mot="Down from the topsides, the legs, to the lines on the seabed.",
          purpose="Shows what is reused, three steel subsea lines lighting in sequence from the platform to shore.",
-         sees="A section that tilts down from the platform topsides along its legs to the seabed, three steel lines lighting one after another, tagged BUILT and 3 SUBSEA, ABOUT 2 MI.",
+         sees="A section that tilts down from the platform topsides along its legs to the seabed, three lines lighting one after another from dark to steel grey, never white, tagged BUILT and 3 SUBSEA, ABOUT 2 MI.",
          adds="The reused lines are steel already laid on the seabed, and the subsea run is about two miles.",
          who="three steel subsea lines", verb="light one after another", pw="pipelines", pd=0.25,
          chars=[],
@@ -137,17 +137,17 @@ SHOTS = [
     dict(id="s4-b", li=3, start=20.96, comp="V143Lines", angle="overhead", framing="wide", move="slow push in",
          mot="Onto the landfall where the lines come ashore.",
          purpose="Carries the reused lines ashore at the landfall, three more of them inland.",
-         sees="An overhead plan of the landfall, the three lit subsea strokes meeting a tie in block, three separate onshore strokes lighting inland.",
+         sees="An overhead plan of the landfall, the three steel subsea strokes meeting a tie in block, three separate onshore strokes lighting inland in steel grey.",
          adds="The onshore three are separate lines past the block, about 1.7 miles, so six are counted.",
          who="three onshore lines", verb="light inland from the tie in block", pw="ashore", pd=0.07,
          chars=[],
          props=[("lbl-on", "three ashore", "THREE ONSHORE, ABOUT 1.7 MI", ("ashore", 0.3))],
          sound=[], caption="3 ASHORE", transition="cut on action",
          carry="Three capped steel stubs carry into the ground section."),
-    dict(id="s5-a", li=4, start=22.32, comp="V143NewPipe", angle="wide", framing="wide", move="slow truck right",
-         mot="Travel with the head of the white pipe as it lengthens.",
+    dict(id="s5-a", li=4, start=22.32, comp="V143NewPipe", angle="wide", framing="wide", move="slow pull back",
+         mot="Ease back so the short steel stubs and the long white run share the frame.",
          purpose="Shows the new line as white paper, drawn long past three short capped steel stubs.",
-         sees="A ground section with soil strata, three capped steel stubs and a white pipe drawing long to the right, 7.7 MI NEW over it.",
+         sees="A ground section with soil strata, three short capped steel stubs held in frame on the left the whole shot, and a white pipe drawing long past them off the right edge, 7.7 MI NEW over it.",
          adds="The white run is far longer than the stubs, and its length is given while its route is not.",
          who="white pipe", verb="draws long through the ground", pw="point", pd=0.25,
          chars=[],
@@ -169,7 +169,7 @@ SHOTS = [
     dict(id="s6-a", li=5, start=27.76, comp="V143Mooring", angle="overhead", framing="medium", move="slow push in",
          mot="Ease back from 4 percent tight to frame 0's framing for the loop.",
          purpose="Pays the turn, the anchors go slack and dashed because they are only planned, then the deadline is held.",
-         sees="The overhead study model again, chains pulling taut, then going slack and dashed as the anchors lift, a PLANNED tag, a gold rule with COMMENTS CLOSE and JANUARY 15TH, 5 P.M. EASTERN held to the end.",
+         sees="The overhead study model again, chains pulling taut, then going slack and dashed as the anchors lift, a PLANNED tag, a gold rule with COMMENTS CLOSE and JANUARY 15TH, 5 P.M. EASTERN held to the end while the unit swings up to 5 degrees on its slack chains and back, the phantom anchors breathe and a glint runs along the gold rule.",
          adds="Solid white becomes dashed outline, drawn and not built, and the deadline gets its date and hour in gold, the only gold in the film.",
          who="the anchors", verb="go slack and dashed, lifting off the slate", pw="planned", pd=0.12,
          chars=[dict(cast_id="anchors", acts_on_words="only planned", verb="go slack and dashed", entrance="E1",
@@ -180,10 +180,13 @@ SHOTS = [
                 ("lbl-date", "five p.m. Eastern, January fifteenth", "JANUARY 15TH, 5 P.M. EASTERN", ("close", 0.1)),
                 ("lbl-15", "fifteenth", "15TH", ("fifteenth", 0.1))],
          sound=[("chime", "chime", ("close", 0.1), "The payoff, the deadline lands in gold.")],
-         caption="COMMENTS TO FERC", transition="hard cut, end", hold="payoff, about 4.0 s on the deadline",
+         caption="COMMENTS TO FERC", transition="hard cut, end", hold="payoff, about 4.0 s on the deadline, moving: the unit swings on its slack chains",
          obstacle="Scoping is open, and nothing is built until comments close and FERC reviews.",
          carry="The model eases to frame 0's framing, so the loop restarts on the same anchors."),
 ]
+
+# judge look-2 A7: effects and their visual events on film.json's clock (sfx_sync.py)
+SYNC = json.loads((HERE / "sfx_sync.json").read_text()) if (HERE / "sfx_sync.json").exists() else {}
 
 ACCENT = {0: "seafloor", 1: "scoping", 2: "Platform", 3: "pipelines", 4: "twelve", 5: "planned"}
 CLAIMS = {0: ["C27"], 1: ["C24"], 2: ["C26"], 3: ["C29"], 4: ["C28"], 5: ["C27", "C25"]}
@@ -212,6 +215,9 @@ def build(cuts=None):
                 continue
             peak = P(li, s["pw"], s["pd"])
             peak = min(max(peak, s["start"] + 0.04), s["start"] + s["dur"] - 0.05)
+            sy = SYNC.get(s["id"])
+            if sy and not sy.get("label"):
+                peak = sy["at_s"]
             s["peak"] = peak
             props = []
             for pid, carries, text, a in s["props"]:
@@ -220,10 +226,14 @@ def build(cuts=None):
                     q["text_on_screen"] = text
                 if a:
                     q["at_s"] = at_of(li, a)
+                if sy and sy.get("label") == pid:
+                    q["at_s"] = sy["at_s"]
                 props.append(q)
             snd = []
             for what, kind, a, why in s["sound"]:
                 at = peak if a is None else at_of(li, a)
+                if sy:
+                    at = sy["at_s"]
                 snd.append({"type": "sfx", "what": what, "kind": kind, "at_s": at, "why": why, "gain_db": -26})
             chars = []
             for c in s["chars"]:

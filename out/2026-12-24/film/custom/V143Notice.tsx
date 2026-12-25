@@ -1,7 +1,7 @@
 // FERC's scoping notice, retyped as a document (APPLY-1). Rows at 56 px inside x 140 to 880.
 // s2-a: FEDERAL ENERGY / REGULATORY COMMISSION lights on "FERC" + 0.1, OPEN FOR COMMENTS strikes on
-// "scoping" + 0.2 with a 6 percent punch, the Cook Inlet locator docks on the COOK INLET, ALASKA row on
-// "Cook" and is gone by 6.9 s. s2-b: insert lower on the sheet, COOK INLET, LNG, LLC lights 0.1 s after the
+// "scoping" + 0.2 with a 6 percent punch, the Cook Inlet locator lifts off at full size in 0.2 s from the
+// cut (never shrunk, never over the heading), COOK INLET, ALASKA lights on "Cook". s2-b: insert lower on the sheet, COOK INLET, LNG, LLC lights 0.1 s after the
 // cut, PLANNED IMPORT PROJECT on "import", the camera tilts down to the date row on "notice", the underline
 // runs on "sixteenth" + 0.13.
 import React from 'react';
@@ -36,7 +36,8 @@ const V143Notice: React.FC<Props> = ({film, shot, frame}) => {
   const importF = wordF(film, 'l2', 'import') + 4;
   const noticeF = wordF(film, 'l2', 'notice') + 3;
   const ulF = wordF(film, 'l2', 'sixteenth') + 4;
-  const stamp = id === 's2-a' ? backOut(cl((frame - stampF + 5) / 5)) : 1;
+  // judge look-2 A7: the stamp accelerates down and strikes ON stampF (the sfx frame), no early overshoot
+  const stamp = id === 's2-a' ? Math.pow(cl((frame - stampF + 5) / 5), 2) : 1;
   const stampOp = id === 's2-a' ? cl((frame - stampF + 5) / 3) : 1;
   const punch = id === 's2-a' ? 0.06 * Math.max(0, 1 - Math.abs(frame - stampF) / 7) : 0;
   const ul = id === 's2-b' ? easeInOut(toward(frame, ulF, 0.35)) : 0;
@@ -54,9 +55,10 @@ const V143Notice: React.FC<Props> = ({film, shot, frame}) => {
   if (id === 's2-b') oy = mix(960, 1340, easeInOut(toward(frame, noticeF + sec(0.4), 0.9)));
   // the row lights print in during s2-a's first beat
   const printP = (i: number) => (id === 's2-a' ? easeOut(after(frame, shot.from + i * 2, 0.2)) : 1);
-  // locator: flies from its s1 place to dock beside COOK INLET, ALASKA on "Cook", fades by 6.9 s
-  const dock = id === 's2-a' ? easeInOut(toward(frame, cookF, 0.35)) : 0;
-  const locOp = id === 's2-a' ? 1 - easeOut(after(frame, sec(6.6), 0.3)) : 0;
+  // locator (judge look-2 T5): it never shrinks, so COOK INLET stays 56 px; it lifts off its s1 place
+  // and fades out in 0.2 s from the cut, gone before NOTICE OF SCOPING prints (row 2 at the cut + 4 frames)
+  const lift = id === 's2-a' ? easeOut(after(frame, shot.from, 0.2)) : 1;
+  const locOp = id === 's2-a' ? 1 - lift : 0;
   return (
     <svg width={W} height={H} style={{position: 'absolute', left: 0, top: 0}}>
       <defs>
@@ -103,8 +105,8 @@ const V143Notice: React.FC<Props> = ({film, shot, frame}) => {
           </g>
         </g>
       </g>
-      {id === 's2-a' && locOp > 0 && (
-        <Locator x={mix(540, 340, dock)} y={mix(262, 414, dock)} w={340} h={240} op={locOp * (1 - 0.85 * dock)} s={mix(1, 0.35, dock)} />
+      {id === 's2-a' && locOp > 0.01 && (
+        <Locator x={540} y={262 - 260 * lift} w={340} h={240} op={locOp} s={1} />
       )}
     </svg>
   );

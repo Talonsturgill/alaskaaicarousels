@@ -1,0 +1,44 @@
+{
+ "s1-a": {
+  "frame": 23,
+  "at_s": 0.767,
+  "kind": "drop",
+  "picture": "the thirtieth anchor lands, UP TO 30 lands (V143Mooring thirtyF)",
+  "label": null
+ },
+ "s1-b": {
+  "frame": 68,
+  "at_s": 2.267,
+  "kind": "hit",
+  "picture": "the fluke bites the seabed, the puff starts (V143Seabed hitF)",
+  "label": null
+ },
+ "s2-a": {
+  "frame": 188,
+  "at_s": 6.267,
+  "kind": "stamp",
+  "picture": "OPEN FOR COMMENTS lands at scale 1, punch peak (V143Notice stampF)",
+  "label": null
+ },
+ "s3-b": {
+  "frame": 460,
+  "at_s": 15.333,
+  "kind": "tick",
+  "picture": "the 2 mile ring closes and the steel platform mark lands (V143Map ringF)",
+  "label": null
+ },
+ "s5-b": {
+  "frame": 788,
+  "at_s": 26.267,
+  "kind": "stamp",
+  "picture": "the dashed PLANNED stamp lands at scale 1 (V143NewPipe builtF)",
+  "label": "lbl-planned"
+ },
+ "s6-a": {
+  "frame": 946,
+  "at_s": 31.533,
+  "kind": "chime",
+  "picture": "JANUARY 15TH, 5 P.M. EASTERN lands in gold (V143Mooring closeF)",
+  "label": "lbl-date"
+ }
+}

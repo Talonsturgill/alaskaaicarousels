@@ -16,7 +16,7 @@ h2{left:80px;top:104px;width:920px;font-family:"Archivo",sans-serif;font-stretch
 .lg{font-size:28px;line-height:28px;color:#F4F8FF;padding:3px 6px;background:rgba(5,11,20,0.8)}
 </style></head>
 <body data-encodes='[{"claim":"one thing is steel and everything around it is white","reads":"differ","a":[[745,580,70,60]],"b":[[480,668,190,40]]}]'
- data-contacts='[{"what":"the steel legend cube","shadow":[[835,975,26,10]],"ground":[[835,1006,26,10]]},{"what":"the white legend cube","shadow":[[997,975,26,10]],"ground":[[997,1006,26,10]]}]'
+ data-contacts='[{"what":"the steel legend cube","shadow":[[340,910,18,10]],"ground":[[368,908,14,10]]},{"what":"the white legend cube","shadow":[[418,980,24,10]],"ground":[[360,980,20,10]]}]'
  data-ink='[{"hex":"#FFC72C","means":"the open comment window","state":"present"}]'
  data-scale='[{"what":"the route rail on the plinth edge","axis":"x","unit":"miles","from":[80,0],"to":[1000,11.4],"band":[1090,1118],"marks":[{"at":80,"means":"the Osprey Platform, where the route starts"}]}]'>
 <canvas id="art" width="2160" height="2700"></canvas>
@@ -122,9 +122,13 @@ window.renderReady = (async () => {
   });
 
   /* the legend cubes on the plinth lip: one steel, one white, each casting */
-  const cubeS = new THREE.Mesh(new THREE.BoxGeometry(0.018, 0.018, 0.018), B.steel({ roughness: 0.45 }));
-  const cubeW = new THREE.Mesh(new THREE.BoxGeometry(0.018, 0.018, 0.018), B.white());
-  cubeS.position.set(0.135, 0.009, 0.15); cubeW.position.set(0.205, 0.009, 0.15);
+  /* round 2 (scorer: the two legend labels stacked onto the lower-right anchor fan). The
+     legend moves to the open lower left, a two-row key, each label at the margin with its
+     cube just right of it, clear of the ring and its tokens; the parts tray takes the lower right. */
+  const CS = 0.015, LGXS = [-0.100, -0.066], LGZ = [0.128, 0.151];
+  const cubeS = new THREE.Mesh(new THREE.BoxGeometry(CS, CS, CS), B.steel({ roughness: 0.45 }));
+  const cubeW = new THREE.Mesh(new THREE.BoxGeometry(CS, CS, CS), B.white());
+  cubeS.position.set(LGXS[0], CS / 2, LGZ[0]); cubeW.position.set(LGXS[1], CS / 2, LGZ[1]);
   cubeS.rotation.y = cubeW.rotation.y = 0.32;
   AKT.add(R, cubeS); AKT.add(R, cubeW);
   AKT.contactAO(R, cubeS, { opacity: 0.8, spread: 1.4 }); AKT.contactAO(R, cubeW, { opacity: 0.8, spread: 1.4 });
@@ -142,7 +146,7 @@ window.renderReady = (async () => {
     tg.strokeStyle = 'rgba(120,140,155,0.7)'; tg.lineWidth = 3; tg.beginPath(); tg.ellipse(u + 2, v + 2, 30, 22, 0, 0.2, 2.6); tg.stroke();
   }
   const trayT = new THREE.CanvasTexture(trayC); trayT.colorSpace = THREE.SRGBColorSpace;
-  const TW = 0.118, TD = 0.029, TX = -0.112, TZ = 0.148;   /* inside the 80 px margin (round 1) */
+  const TW = 0.084, TD = 0.0215, TX = 0.156, TZ = 0.146;   /* round 2: lower right, inside the 80 px margin, clear of the ring */
   const tray = new THREE.Mesh(new THREE.BoxGeometry(TW, 0.004, TD), [B.steel({ color: '#3E4850' }), B.steel({ color: '#3E4850' }), new THREE.MeshStandardMaterial({ map: trayT, roughness: 1 }), B.steel({ color: '#3E4850' }), B.steel({ color: '#3E4850' }), B.steel({ color: '#3E4850' })]);
   tray.position.set(TX, 0.002, TZ); AKT.add(R, tray); AKT.contactAO(R, tray, { opacity: 0.8, spread: 1.12 });
 
@@ -157,23 +161,22 @@ window.renderReady = (async () => {
   AKPOST.grade(cx, { w: 1080, h: 1350, exposure: -0.03, saturation: 1.0, contrast: 1.08, lift: [0.004, 0.008, 0.014], gain: [0.99, 1.0, 1.02], vignette: 0.2, bloom: { threshold: 0.82, strength: 0.15, radius: 6 }, grain: { amount: 0.035, size: 1, seed: AKSTUDY.SEED + 3 }, dither: true });
 
   /* labels and leaders, placed from where the parts actually drew */
-  const pS = AKT.projectPoint(R, 0.135, 0.019, 0.15), pW = AKT.projectPoint(R, 0.205, 0.019, 0.15);
+  const pS = AKT.projectPoint(R, LGXS[0] - CS * 0.7, CS * 0.5, LGZ[0]), pW = AKT.projectPoint(R, LGXS[1] - CS * 0.7, CS * 0.5, LGZ[1]);
   const put = (id, x, y) => { const el = document.getElementById(id); el.style.left = x + 'px'; el.style.top = y + 'px'; return el.getBoundingClientRect(); };
-  const gS = put('g-steel', pS.x - 44 - document.getElementById('g-steel').offsetWidth, pS.y - 6 - 50);
-  const gW = put('g-white', 1000 - document.getElementById('g-white').offsetWidth, pW.y - 96);
+  const gS = put('g-steel', Math.round(pS.x - 18 - document.getElementById('g-steel').offsetWidth), Math.round(pS.y - 17));
+  const gW = put('g-white', Math.round(pW.x - 18 - document.getElementById('g-white').offsetWidth), Math.round(pW.y - 17));
   const east = AKT.projectPoint(R, CXr - RM, 0.0006, CZr);
   const gA = put('g-acres', 80, east.y - 60);
   cx.strokeStyle = P.snow; cx.lineWidth = 1.5; cx.lineCap = 'round';
   const leaders = [];
   const lead2 = (id, r, at, label) => {
-    let from, pts;
-    if (at[0] > r.left + 10 && at[0] < r.right - 10) { from = [at[0], r.bottom + 2]; pts = [from, [at[0], at[1] - 4]]; }
-    else { const sx = at[0] > r.right ? r.right + 3 : r.left - 3; from = [sx, r.top + r.height / 2]; pts = [from, [at[0], from[1]], [at[0], at[1] - 4]]; }
-    cx.beginPath(); pts.forEach((q, i) => i ? cx.lineTo(q[0], q[1]) : cx.moveTo(q[0], q[1])); cx.stroke();
-    cx.beginPath(); cx.arc(at[0], at[1] - 4, 2.2, 0, 6.283); cx.fillStyle = P.snow; cx.fill();
-    leaders.push({ target: label.toLowerCase() + ' legend cube', at: at, to: [at[0], at[1] - 4], from: from, label: label }); };
-  lead2('g-steel', gS, [pS.x, pS.y - 6], 'THERE NOW');
-  lead2('g-white', gW, [pW.x, pW.y - 6], 'ON PAPER ONLY');
+    /* a short stub from the label's right edge to the cube's lit face */
+    const from = [r.right + 3, r.top + r.height / 2], to = [at[0] - 2, from[1]];
+    cx.beginPath(); cx.moveTo(from[0], from[1]); cx.lineTo(to[0], to[1]); cx.stroke();
+    cx.beginPath(); cx.arc(to[0], to[1], 2.2, 0, 6.283); cx.fillStyle = P.snow; cx.fill();
+    leaders.push({ target: label.toLowerCase() + ' legend cube', at: at, to: to, from: from, label: label }); };
+  lead2('g-steel', gS, [pS.x, pS.y], 'THERE NOW');
+  lead2('g-white', gW, [pW.x, pW.y], 'ON PAPER ONLY');
   /* the area call: a technique 73 leader that lands on the ring's west rim */
   const aFrom = [gA.left + 40, gA.bottom + 2];
   cx.beginPath(); cx.moveTo(aFrom[0], aFrom[1]); cx.lineTo(aFrom[0], east.y); cx.lineTo(east.x - 3, east.y); cx.stroke();

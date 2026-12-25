@@ -2,7 +2,8 @@
 // card showed and pushes in. WEST FORELAND is on from the first frame (gazetteer point through akProject)
 // and pulses on "Foreland". The ring is a true 2 mile (3.219 km) radius in map units, recomputed every frame
 // from akProject, starting at the cut and closing on "miles" + 0.3; ABOUT / 2 MI lands on "miles". The
-// notice gives a distance, not a bearing, so the platform is not plotted.
+// notice gives a distance, not a bearing: an unlabelled steel platform mark lands on the ring as it closes,
+// at the end of the 2 MI ruler, a schematic of the distance and not a plotted position.
 import React from 'react';
 import {H, W} from '../core';
 import type {Cam, FilmData, NShot} from '../core';
@@ -38,8 +39,17 @@ const V143Map: React.FC<Props> = ({film, shot, frame}) => {
   const circ = 2 * Math.PI * r;
   const labP = backOut(cl((frame - (milesF + 4) + 5) / 6));
   const labOp = cl((frame - (milesF + 4) + 5) / 3);
-  const wfF = wordI(film, 'l3', 15) + 4; // "Foreland" by position (its caption text is rewritten)
+  // "Foreland" by position: slot 14 keeps West's times, its end is Foreland's start (caption_override
+  // moves the 'West Foreland.' card onto slot 15 and its start onto "West")
+  const wfF = wordI(film, 'l3', 14, true) + 4;
   const pulse = Math.max(0, 1 - Math.abs(frame - wfF) / 8);
+  // judge look-2 sound_off_ease: an unlabelled steel platform mark (C.steel, the film's built colour) pops
+  // onto the 2 mile ring as it closes, at the end of the ABOUT 2 MI ruler. The notice gives no bearing, so
+  // the mark sits at the ruler's end as a schematic of the distance, not a surveyed position.
+  const platP = Math.pow(cl((frame - ringF + 5) / 5), 2); // strikes ON ringF, the tick's frame
+  const platOp = cl((frame - ringF + 5) / 3);
+  const px = wx + r;
+  const py = wy;
   const imgX = OX + (0 - OX) * z;
   const imgY = OY + (0 - OY) * z;
   return (
@@ -69,6 +79,14 @@ const V143Map: React.FC<Props> = ({film, shot, frame}) => {
         <line x1={wx} y1={wy} x2={wx + r} y2={wy} stroke={C.snow} strokeWidth={4} />
         <Lbl x={wx + r + 40} y={wy - 70} text="ABOUT" />
         <Lbl x={wx + r + 40} y={wy + 48} text="2 MI" size={T.key} />
+      </g>
+      {/* the platform: a steel deck on four legs, unlabelled */}
+      <g opacity={platOp} transform={`translate(${px},${py}) scale(${mix(1.6, 1, cl(platP))})`}>
+        {[[-9, -9], [9, -9], [-9, 9], [9, 9]].map(([x, y], i) => (
+          <circle key={i} cx={x} cy={y} r={4} fill={C.steelDark} stroke={C.room} strokeWidth={2} />
+        ))}
+        <rect x={-11} y={-11} width={22} height={22} rx={2} fill={C.steel} stroke={C.room} strokeWidth={3} />
+        <rect x={-5} y={-5} width={8} height={8} fill={C.steelDark} />
       </g>
     </svg>
   );

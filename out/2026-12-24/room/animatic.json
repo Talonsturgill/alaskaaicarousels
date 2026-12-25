@@ -1,6 +1,6 @@
 {
  "video": "out/2026-12-24/film/animatic.mp4",
- "sha256": "ed0576c47ac29937d918cdd0dde5de0833b0e4f868509e3871c74921f1f042c4",
+ "sha256": "d2f293d9b5ce3cb0831166bffcd26d7ab370e0698968fa5e31eed283ecd7034c",
  "sound": {
   "check": "sound_check",
   "version": 3,
@@ -12,7 +12,7 @@
    "seconds": 35.48,
    "integrated_lufs": -15.9,
    "lra": 2.5,
-   "true_peak_dbtp": -1.9,
+   "true_peak_dbtp": -1.7,
    "narrated": true,
    "lufs_target": -16.0,
    "short_term_max_lufs": -14.8,
@@ -30,11 +30,11 @@
    "bed_jump_db": -0.5,
    "bed_read_from": "quietest tenth",
    "voice_stem_matched_seconds": 32.16,
-   "voice_lufs_while_speaking": -15.8,
-   "music_lufs_while_speaking": -38.2,
-   "voice_over_music_db": 22.4,
+   "voice_lufs_while_speaking": -15.9,
+   "music_lufs_while_speaking": -38.1,
+   "voice_over_music_db": 22.2,
    "music_in_pauses_lufs": -47.4,
-   "pause_music_under_voice_db": 31.6
+   "pause_music_under_voice_db": 31.5
   },
   "thresholds": {
    "lufs": [
@@ -63,8 +63,8 @@
   "measurements": {
    "seconds_sampled": 35.5,
    "samples": 71,
-   "mean_frame_change": 8.88,
-   "mean_change_after_pan_zoom": 9.41,
+   "mean_frame_change": 8.95,
+   "mean_change_after_pan_zoom": 9.46,
    "cuts": 10,
    "compositions": 10,
    "composition_seconds": [
@@ -80,12 +80,12 @@
     7.5
    ],
    "dominant_share": 0.211,
-   "live_motion_median": 0.0802,
-   "live_motion_mean": 0.0943,
+   "live_motion_median": 0.0861,
+   "live_motion_mean": 0.0966,
    "black_seconds": 0.0,
    "opening_first_frame_black": false,
-   "opening_first_second_motion": 0.1329,
-   "opening_live_motion_median": 0.1328
+   "opening_first_second_motion": 0.1314,
+   "opening_live_motion_median": 0.1314
   },
   "thresholds": {
    "min_compositions": 3,
