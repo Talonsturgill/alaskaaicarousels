@@ -78,9 +78,21 @@
     },
     "scoring": "done: out/2026-12-24/score_report.json (round 3 verbatim, 8.08 vs 8.0 at 3 rounds, art 7, craft_cycle frames [4,2,8,3,6,9] art 6 -> 7; rounds 1 and 2 kept as score_report_round1/2.json); ship_gate PASS",
     "ship": "done: runs/2026-12-24/ (9 webp slides, og.jpg, carousel.pdf, contact sheet, thumbs, records, reviews/), ledger/topics.json, ledger/artwork.json, ledger/instincts.json, knowledge/FIELD_NOTES.md, knowledge/TECHNIQUE_LIBRARY.md, docs/ rebuilt at 2026-12-25 (main already built at 2026-12-25), gate_status --require 0 FAIL, site_fresh OK",
-    "upgrade": "pending",
-    "gmail": "pending",
-    "retro": "pending",
+    "upgrade": {
+      "status": "done",
+      "commit": "389491ef5",
+      "ledger_followup": "fc6d28dc0",
+      "cost_commit": "443c54d80",
+      "merge": "4a48fdfb11e8ca167f089116b1ec24464ea21712",
+      "artifacts": [
+        "out/2026-12-24/upgrade_engineer_result.json",
+        "runs/2026-12-24/automation_retro.md",
+        "runs/2026-12-24/cost.json",
+        "ledger/upgrades.json"
+      ]
+    },
+    "gmail": "done: runs/2026-12-24/gmail_draft_id.txt (draft r-6990124129895421556), out/2026-12-24/gmail_payload.json",
+    "retro": "done: phase 13.4 not due, 13.5 none, 13.6 3 of 3, 13.7 zero comments, 13.8 0 fixed, 13.85 healed (3 YouTube retries live, weekly TikTok already retried), 13.9 nightly check, out/cost_final.json",
     "bills": {
       "status": "done",
       "note": "15 bills, every summary at the newest version, moved empty, failed none"
@@ -108,5 +120,14 @@
     "reader": "[] (optional feedback unavailable)",
     "archive": "write runs/2026-12-24/social_feedback.json as []"
   },
-  "revision_rounds": 3
+  "revision_rounds": 3,
+  "phase_3_6": {
+    "site_signoff": "PASS, 362 pages, 18 checks",
+    "gaswatch_live": "PASS, checked 2026-12-25T06:35:31Z, late post repaired by dispatching gaswatch.yml on main (run 51739994979) and waiting for Pages, re-audit PASS",
+    "gaswatch_pagecheck": "PASS, read 2026-12-24, 142 days on record, chart present",
+    "cron_health": "PASS, 9 scheduled workflows checked, news.yml 19:23 UTC run 51653693533 failed its live phone-width headline height check (transient, same pool passes locally), redispatched run 51739934773 succeeded, re-audit PASS",
+    "site_fixes": "none needed, rebuild carried the governor check",
+    "source": "copied from phases.gas_watch.lines at Phase 13 so gmail_draft.py reads the verdicts"
+  },
+  "status": "complete"
 }

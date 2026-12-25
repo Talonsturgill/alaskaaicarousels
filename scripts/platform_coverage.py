@@ -163,12 +163,16 @@ def status_of(claims, history, schedule):
     by_request = {h.get('request_id'): h for h in history if h.get('request_id')}
     by_job = {h.get('job_id'): h for h in history if h.get('job_id')}
     queued = {s.get('job_id') for s in schedule}
+    # A retry_post upload is a new history row naming the one it retried; a failed post whose
+    # retry published is live (2026-12-24: three YouTube retries read failed after going live).
+    retried = {h['retry_of_request_id'] for h in history
+               if h.get('retry_of_request_id') and h.get('success') is not None and not _failed(h.get('success'))}
     best = None
     for claim in claims:
         result = claim.get('result') or {}
         row = by_request.get(result.get('request_id')) or by_job.get(result.get('job_id'))
         if row is not None:
-            state = 'failed' if _failed(row.get('success')) else 'live'
+            state = 'failed' if _failed(row.get('success')) and row.get('request_id') not in retried else 'live'
         elif result.get('job_id') and result['job_id'] in queued:
             state = 'queued'
         elif result.get('state') == 'ACCEPTED':
@@ -377,6 +381,14 @@ def self_test():
        'an edition with a video only needs YouTube queued')
     rep = check({'deliveries': bad}, [{'profile_username': PROFILE, 'request_id': 'f1', 'success': 'False'}], [], since)
     ok({g['platform']: g['status'] for g in rep[0]['gaps']}['facebook'] == 'failed', 'a failed post reads failed')
+    rep = check({'deliveries': bad}, [{'profile_username': PROFILE, 'request_id': 'f1', 'success': False},
+                                      {'profile_username': PROFILE, 'request_id': 'f2', 'success': True,
+                                       'retry_of_request_id': 'f1'}], [], since)
+    ok('facebook' not in {g['platform'] for g in rep[0]['gaps']}, 'a failed post whose retry published reads live')
+    rep = check({'deliveries': bad}, [{'profile_username': PROFILE, 'request_id': 'f1', 'success': False},
+                                      {'profile_username': PROFILE, 'request_id': 'f2', 'success': False,
+                                       'retry_of_request_id': 'f1'}], [], since)
+    ok({g['platform']: g['status'] for g in rep[0]['gaps']}['facebook'] == 'failed', 'a failed retry still reads failed')
     rep = check({'deliveries': [claim('2026-12-07', 'facebook', state=None)]}, [], [], since)
     ok({g['platform']: g['status'] for g in rep[0]['gaps']}['facebook'] == 'unknown', 'no provider answer reads unknown')
     rep = check({'deliveries': [claim('2026-12-07', 'facebook', state=None),
