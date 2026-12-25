@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """akthree_coplanar_verify.py -- the reconstruction behind AKT.audit's `coplanar`
-finding and qa.py's WARN on it (2026-11-27, weekly machine pass).
+finding and qa.py's WARN on it (2026-11-27, weekly machine pass), a FAIL since the
+2026-12-24 weekly pass (it shipped as a WARN on three frames of No.142).
 
 THE DEFECT. Two opaque meshes with a flat face on the same plane, facing the same
 way: the depth test can't order them, so the face prints as a dither of both
@@ -11,13 +12,13 @@ bed and read as a fingerprint speckle for two rounds (FIELD_NOTES). The flow cri
 cause d, a texture artifact, reached four of six runs in the week to November 27th.
 
 THE FIXTURES, run through the REAL render.py and qa.py:
-  01 No.126 08: a bevelled AKT.extrude body and a stripe box flush with its ends -> WARN
+  01 No.126 08: a bevelled AKT.extrude body and a stripe box flush with its ends -> FAIL
   02 the same stripe widened past the bevel (No.126's repair)                    -> clean
   03 the flush stripe of 01 with polygonOffset on its material                   -> clean
-  04 a body box whose top is exactly a plate's top (the brass bed)               -> WARN
+  04 a body box whose top is exactly a plate's top (the brass bed)               -> FAIL
   05 contact without coincidence: a box on the ground, a stacked box, two boxes
      side by side sharing a top plane, a cylinder against a box                  -> clean
-  06 01 inside a group turned 0.3 rad (the hero's yaw)                           -> WARN
+  06 01 inside a group turned 0.3 rad (the hero's yaw)                           -> FAIL
   07 01 with userData.coplanar = true on the stripe                              -> clean
 
   python3 tests/akthree_coplanar_verify.py [--work-dir DIR]   # exit 0 = all hold
@@ -124,7 +125,9 @@ def main():
             print("[BROKE] %-42s -> slide never rendered" % name)
             continue
         hits = [w for w in s["warns"] + s["fails"] if NEEDLE in w]
-        good = bool(hits) if should_warn else not hits
+        # 2026-12-24 weekly pass: the finding is a FAIL, never a WARN only.
+        failed = [w for w in s["fails"] if NEEDLE in w]
+        good = bool(failed) if should_warn else not hits
         ok &= good
         print("[%s] %-42s -> %s" % ("HOLD" if good else "BROKE", name,
                                     hits[0][:200] if hits else "clean"))

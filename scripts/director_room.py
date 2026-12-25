@@ -111,18 +111,23 @@ def past_deadline(state: dict) -> bool:
     return bool(dl) and datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ") >= dl
 
 
-def review_at_cap() -> bool:
+def review_at_cap(state: dict | None = None) -> bool:
     """True when review has reached the owner's ten percent of what the run has spent so far (December
     10th, 2026: "You can spend no more than like ten percent of runs on review."), read from the run's own
-    transcripts by scripts/run_cost.py. Any trouble reading them answers False, so the loop goes on as
+    transcripts by scripts/run_cost.py. A film round stops DECK_REVIEW_RESERVE under the cap while the
+    deck's flow review (out/<date>/flow_review.json, the date read from the edition) is unwritten
+    (2026-12-24, weekly pass: video judges spent the cap before the deck's flow critic on December 22nd,
+    23rd and 24th). Any trouble reading them answers False, so the loop goes on as
     written and nothing ever stops on it. DIRECTOR_ROOM_REVIEW_CHECK=0 turns it off for tests."""
     if os.environ.get("DIRECTOR_ROOM_REVIEW_CHECK") == "0":
         return False
-    key = os.environ.get("RUN_COST_REVIEW_SHARE", "")
+    m = re.match(r"\d{4}-\d{2}-\d{2}", str((state or {}).get("edition") or ""))
+    run_dir = (REPO / "out" / m.group(0)) if m else None
+    key = (os.environ.get("RUN_COST_REVIEW_SHARE", ""), str(run_dir))
     if key not in _REVIEW_SEEN:   # one read of the transcripts per command
         try:
             import run_cost
-            r = run_cost.review_now()
+            r = run_cost.review_now(role="film", run_dir=run_dir)
             _REVIEW_SEEN[key] = bool(r and r["at_cap"])
         except Exception:  # noqa: BLE001
             _REVIEW_SEEN[key] = False
@@ -130,7 +135,8 @@ def review_at_cap() -> bool:
 
 
 _REVIEW_SEEN: dict = {}
-REVIEW_WHY = "review reached ten percent of the run's spend (owner, December 10th, 2026)"
+REVIEW_WHY = ("review reached ten percent of the run's spend, or a film round reached it less the deck flow "
+              "critic's reserve (owner, December 10th, 2026; reserve 2026-12-24)")
 
 
 def round_cap(state: dict) -> int:
@@ -140,7 +146,7 @@ def round_cap(state: dict) -> int:
     cap = ROUND_CAPS.get(state.get("lane"), ROUND_CAP)
     if past_deadline(state):
         return min(cap, max(state.get("review_round", 0), 1))
-    if review_at_cap():
+    if review_at_cap(state):
         floor = ROUND_FLOORS.get(state.get("lane"), 1)
         return min(cap, max(state.get("review_round", 0), floor))
     return cap
@@ -529,7 +535,11 @@ def timing_of(state: dict, root=None) -> dict | None:
 
 
 def submit_plan(state: dict, plan: dict, root=None) -> list[str]:
-    need(state, "plan", "room", "render", "cut")
+    # "animatic" too (2026-12-24, weekly pass): a producer whose animatic was refused for something only
+    # the plan can change (No.140 velocity-2, an on-screen label not in the signed brief) was refused
+    # `submit plan` and resubmitted the same animatic until the three-refusal release. The new plan is
+    # validated like any other and its animatic is measured afresh; no review round is spent or skipped.
+    need(state, "plan", "animatic", "room", "render", "cut")
     d = room_dir(state["edition"], root)
     rep = scene_plan.validate(plan, timing_of(state, root))
     (d / "notes").mkdir(exist_ok=True)
@@ -849,7 +859,7 @@ def submit_score(state: dict, score: dict, root=None) -> dict:
         # December 16th, 2026 (owner: the Alaska Reel "way cheaper"): a round that can't raise the score
         # ends the loop too. That night rounds 2 to 5 all scored 81 with the voice locked.
         result["released_at_cap"] = True
-        if not stop and review_at_cap():
+        if not stop and review_at_cap(state):
             stop = REVIEW_WHY
         if stop:
             result["released_why"] = stop
@@ -1136,9 +1146,9 @@ def _release_at_cap(state: dict, result: dict, edition: str, d: Path, root=None,
     if sq:
         state["final"][sq] = dict(rec, sha256=sq, variant="square", film_sha256=digest)
     state["round"] = "passed"
-    if review_at_cap():
+    if review_at_cap(state):
         result["released_why"] = REVIEW_WHY
-    log(state, "released at the round cap" + (": " + REVIEW_WHY if review_at_cap() else ""), sha256=digest, total=best.get("total"),
+    log(state, "released at the round cap" + (": " + REVIEW_WHY if review_at_cap(state) else ""), sha256=digest, total=best.get("total"),
         hard=best.get("hard_fails") or [], review_round=state["review_round"])
     result.update(released_at_cap=True, released={"video": best.get("video"), "sha256": digest,
                                                    "voice_only": best.get("voice_only"), "voice_only_sha256": vo,
@@ -1371,6 +1381,12 @@ def self_test() -> int:
         expect(refused(submit_plan, st, bad, root), "a plan with a sliding character is refused")
         expect(not submit_plan(st, plan, root), "the plan validates against the locked voice")
         expect(approved(ed, root), "the kit may not render before the room passes the plan")
+        sha0 = st["plan_sha"]
+        plan_a = _copy.deepcopy(plan)
+        plan_a["notes"] = "the label the signed brief lacks is dropped"
+        expect(st["round"] == "animatic" and not submit_plan(st, plan_a, root) and st["round"] == "animatic"
+               and st["plan_sha"] != sha0 and st["review_round"] == 0,
+               "a plan changed before its animatic is measured is accepted in round animatic, no round spent")
         vid = Path(tmp) / "animatic.mp4"
         vid.write_bytes(b"animatic")
         expect(not submit_animatic(st, vid, root=root, checks=fake), "the animatic is measured")
@@ -1610,6 +1626,20 @@ def self_test() -> int:
     os.environ["RUN_COST_REVIEW_SHARE"] = "not a number"
     expect(round_cap({"lane": "velocity", "review_round": 1}) == ROUND_CAPS.get("velocity", ROUND_CAP),
            "a share that can't be read never stops the loop")
+    # The deck flow critic's reserve (2026-12-24): at 8 percent a film of a night whose deck flow review is
+    # unwritten is at its cap; a date with the review written keeps the lane's cap.
+    os.environ["RUN_COST_REVIEW_SHARE"] = "0.08"
+    expect(round_cap({"lane": "velocity", "review_round": 1, "edition": "1999-01-01-velocity-1"}) == 2,
+           "a film at 8 percent stops while the deck's flow review is owed (the reserve)")
+    import run_cost as _rc
+    _owed = _rc.flow_review_owed
+    _rc.flow_review_owed = lambda run_dir=None: False
+    _REVIEW_SEEN.clear()
+    expect(round_cap({"lane": "velocity", "review_round": 1, "edition": "1999-01-02-velocity-1"})
+           == ROUND_CAPS.get("velocity", ROUND_CAP),
+           "once the deck's flow review is written a film at 8 percent keeps the lane's cap")
+    _rc.flow_review_owed = _owed
+    _REVIEW_SEEN.clear()
     del os.environ["RUN_COST_REVIEW_SHARE"]
     # The judge's brief and the playbook's A1 row say what the code reads (December 17th, 2026: a judge
     # wrote 18 ids of its own and was refused, and two judges hard-failed A1 on a correct -16 LUFS mix

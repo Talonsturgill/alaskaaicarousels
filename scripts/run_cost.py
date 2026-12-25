@@ -24,8 +24,10 @@ USAGE
   python3 scripts/run_cost.py phase 4.6        # at the start of each PHASE (0 starts a new run)
   python3 scripts/run_cost.py report --run-id 2026-12-17
       writes runs/<run-id>/cost.json and out/cost_line.txt and prints the line
-  python3 scripts/run_cost.py review-room      # before any review round outside director_room.py:
-      "AT CAP" means ship the best version now. Always exits 0.
+  python3 scripts/run_cost.py review-room [--for flow|pixel|caption|film] [--run-dir out/<date>]
+      before any review round outside director_room.py: "AT CAP" means ship the best version now.
+      Every round but the deck's flow critic stops DECK_REVIEW_RESERVE under the cap until
+      out/<date>/flow_review.json exists. Always exits 0.
   python3 scripts/run_cost.py --self-test
 
 PRICES
@@ -56,6 +58,15 @@ REVIEW_AGENTS = {"video-judge", "pixel-critic", "naive-viewer", "critic-swipe", 
 REVIEW_CAP = 0.10
 # Below this much spend a share says little: the first look of the first film is always read.
 REVIEW_FLOOR_USD = 10.0
+# THE DECK'S OWN REVIEW IS RESERVED INSIDE THE CAP (2026-12-24, weekly pass). On No.141, No.142 and
+# No.143 (December 22nd to 24th) every other review spent the ten percent first, video judges above all
+# ($14.23 of No.143's $23.27), so the deck's flow critic, the one reader that grades the art across
+# frames, was skipped AT CAP on all three and the week's digest counted no art cause at all. Until the
+# deck's flow review is written (out/<date>/flow_review.json), every other review round ("film",
+# "pixel", "caption", anything not named "flow") stops this much under the cap, so the flow critic
+# always finds room. The cap itself never moves: nothing here lets review pass ten percent.
+DECK_REVIEW_RESERVE = 0.03
+DECK_ROLES = ("flow",)
 
 # model id prefix: (input, cache write 5m, cache write 1h, cache read, output), $/MTok
 PRICES = {
@@ -353,15 +364,34 @@ def cost_line(report):
     return " ".join(parts)
 
 
-def review_now(transcript=None):
+def flow_review_owed(run_dir=None):
+    """True while the deck's flow review is not written. Without a run directory the reserve holds
+    (the tighter reading), so a caller that can't say which run it is never spends the deck's room."""
+    if not run_dir:
+        return True
+    return not (Path(run_dir) / "flow_review.json").exists()
+
+
+def review_limit(role=None, run_dir=None):
+    """The share at which a review round of this role is AT CAP: the owner's ten percent for the deck's
+    flow critic, and ten percent less the deck's reserve for every other round while that review is owed.
+    Never above REVIEW_CAP."""
+    if (role or "").lower() in DECK_ROLES or not flow_review_owed(run_dir):
+        return REVIEW_CAP
+    return round(REVIEW_CAP - DECK_REVIEW_RESERVE, 4)
+
+
+def review_now(transcript=None, role=None, run_dir=None):
     """The review share of what this run has spent so far, for the loops that decide whether another
     review round fits under the owner's ten percent. None when no transcript can be read.
-    RUN_COST_REVIEW_SHARE overrides it, for tests."""
+    RUN_COST_REVIEW_SHARE overrides it, for tests. `role` and `run_dir` apply the deck's reserve
+    (DECK_REVIEW_RESERVE): `limit` is the share this round stops at."""
+    limit = review_limit(role, run_dir)
     forced = os.environ.get("RUN_COST_REVIEW_SHARE")
     if forced:
         share = float(forced)
         return {"review_usd": None, "total_usd": None, "share": share, "cap": REVIEW_CAP,
-                "at_cap": share >= REVIEW_CAP}
+                "limit": limit, "at_cap": share >= limit}
     transcript = Path(transcript) if transcript else find_transcript()
     if not transcript or not transcript.exists():
         return None
@@ -374,17 +404,26 @@ def review_now(transcript=None):
             review += cost
     share = review / total if total else 0.0
     return {"review_usd": round(review, 2), "total_usd": round(total, 2), "share": round(share, 3),
-            "cap": REVIEW_CAP, "at_cap": total >= REVIEW_FLOOR_USD and share >= REVIEW_CAP}
+            "cap": REVIEW_CAP, "limit": limit,
+            "at_cap": total >= REVIEW_FLOOR_USD and share >= limit}
 
 
 def review_room_line(r):
     if r is None:
         return "review room: no transcript to read, so the loop goes on as written."
     pct = round(r["share"] * 100, 1)
+    held = r.get("limit", REVIEW_CAP) < REVIEW_CAP
     if r["at_cap"]:
+        if held and r["share"] < REVIEW_CAP:
+            return (f"review room: AT CAP. Review is {pct} percent of the run so far, and the last "
+                    f"{round(DECK_REVIEW_RESERVE * 100)} points under the owner's ten percent are held for the "
+                    "deck's flow critic until out/<date>/flow_review.json is written. Ship the best version you "
+                    "have now. Do not start another review round.")
         return (f"review room: AT CAP. Review is {pct} percent of the run so far, at the owner's ten percent. "
                 "Ship the best version you have now. Do not start another review round.")
-    return f"review room: open. Review is {pct} percent of the run so far, under the owner's ten percent."
+    return (f"review room: open. Review is {pct} percent of the run so far, under the owner's ten percent"
+            + (f" (this round stops at {round(r['limit'] * 100)}, the rest is the deck flow critic's)." if held
+               else "."))
 
 
 def report(run_id, root=REPO, transcript=None, out=None):
@@ -480,6 +519,23 @@ def self_test():
                        "no transcript leaves the loop as written"))
         os.environ["RUN_COST_REVIEW_SHARE"] = "0.04"
         checks.append((not review_now()["at_cap"], "a share under ten percent leaves room"))
+        # The deck's reserve (2026-12-24): No.143 reached the cap with video judges before any flow critic.
+        rd = root / "out" / "2026-01-01"
+        rd.mkdir(parents=True)
+        os.environ["RUN_COST_REVIEW_SHARE"] = "0.08"
+        checks.append((review_now(role="film", run_dir=rd)["at_cap"]
+                       and "held for the deck's flow critic" in review_room_line(review_now(role="film", run_dir=rd)),
+                       "a film round at 8 percent stops while the deck's flow review is owed"))
+        checks.append((review_now(role="pixel")["at_cap"], "no run dir: the reserve holds"))
+        checks.append((not review_now(role="flow", run_dir=rd)["at_cap"], "the flow critic still has its room"))
+        (rd / "flow_review.json").write_text("{}")
+        checks.append((not review_now(role="film", run_dir=rd)["at_cap"],
+                       "once the flow review is written the reserve is released"))
+        os.environ["RUN_COST_REVIEW_SHARE"] = "0.10"
+        checks.append((all(review_now(role=r, run_dir=d)["at_cap"] for r in ("flow", "film", None)
+                           for d in (rd, None)), "nothing ever passes the owner's ten percent"))
+        checks.append((max(review_limit(r, d) for r in ("flow", "film", "pixel", None)
+                           for d in (rd, root / "none", None)) == REVIEW_CAP, "no limit is above the cap"))
         del os.environ["RUN_COST_REVIEW_SHARE"]
         checks.append((report("x", root, transcript=root / "missing.jsonl") is None,
                        "a missing transcript writes nothing and does not stop the run"))
@@ -505,7 +561,11 @@ def main():
     r.add_argument("--run-id", required=True)
     r.add_argument("--transcript")
     r.add_argument("--out")
-    sub.add_parser("review-room", help="is there room for another review round under the 10 percent cap")
+    rr = sub.add_parser("review-room", help="is there room for another review round under the 10 percent cap")
+    rr.add_argument("--for", dest="role", default=None,
+                    help="flow for the deck's flow critic (the full cap); anything else stops under the "
+                         "deck's reserve while out/<date>/flow_review.json is missing")
+    rr.add_argument("--run-dir", default=None, help="out/<date>, where the deck's flow_review.json lands")
     a = ap.parse_args()
     if a.self_test:
         return self_test()
@@ -514,7 +574,7 @@ def main():
             mark_phase(a.name)
             print(f"phase {a.name} marked")
         elif a.cmd == "review-room":
-            print(review_room_line(review_now()))
+            print(review_room_line(review_now(role=a.role, run_dir=a.run_dir)))
         elif a.cmd == "report":
             report(a.run_id, transcript=a.transcript, out=a.out)
         else:

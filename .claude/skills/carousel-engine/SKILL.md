@@ -1053,10 +1053,19 @@ them or every archive page goes blank.
   08's stripe box flush with the bevelled body's ends, "dithers into streaks";
   a brass body top exactly on its type bed, "fingerprint speckle"). `AKT.audit`
   reports the pair (`coplanar`) when their relative rotation is axis-aligned and
-  qa.py WARNs it. Move one face off the plane by about 0.5 percent of the object
+  qa.py FAILs it (a WARN until 2026-12-24, when it shipped on three frames of
+  No.142 and the scorer charged the z-fights to art). Move one face off the plane by about 0.5 percent of the object
   (a decal outboard), or give the decal material `polygonOffset: true,
   polygonOffsetFactor: -1, polygonOffsetUnits: -1`; flush faces that are meant
   set `userData.coplanar = true` (tests/akthree_coplanar_verify.py).
+  CONTACT SHADOW (2026-12-24): an object that meets the ground (a tyre, a
+  stake, an anchor fluke, a plinth) gets `AKT.contactShadow(R, group, {height,
+  blur: 3.5, darkness: 1.2, opacity: 0.85})` after it is posed and before
+  `AKT.snapshot`. It renders the group from below into a soft cast that follows
+  the shape and fades over `height` scene units, so each tyre gets its own pad
+  and a floating part gets none (the scorer's "floats / no contact shadow" on
+  No.142 06 and 08 and No.143 04). It needs no shadow map and adds to whatever
+  cast the key light draws (tests/akthree_contact_shadow_verify.py).
   OBJECT HERO: for a single foreground object that must read as a SILHOUETTE
   against a darker background (the backlit-machine case), call
   `AKT.objectHero(R, group, {toward:[kx,ky,kz], keyColor, intensity, height})`
