@@ -773,7 +773,10 @@ def main(argv=None):
             import upload_post_rest as rest
             manifest = json.loads(Path(args.manifest).read_text())
             _, fields, _, _ = rest.build(manifest)
-            publish_check(manifest, fields, args.receipt_dir, rest.transport)
+            # Read the copy exactly as upload() does: without the helper's own ALERT_ASK line
+            # (No.143, December 25th, 2026: a Friday Instagram manifest read REPEAT here and
+            # clear at the real upload, because only upload() stripped the ask).
+            publish_check(manifest, rest.guard_fields(fields), args.receipt_dir, rest.transport)
             print('CLEAR')
             return 0
     except RuntimeError as error:

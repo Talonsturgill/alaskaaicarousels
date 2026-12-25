@@ -109,6 +109,15 @@
    ],
    "action": "needs-writer",
    "note": "the gate cannot rewrite this; fix it at the writer"
+  },
+  {
+   "at": "2026-12-25T11:11:57+00:00",
+   "job": "e547d02728aa4adba74ebe934bb18e23",
+   "scheduled": "2026-12-25T20:30:00",
+   "fixes": [
+    "linkedin title: joined the opening lines so the first 250 characters read as one paragraph"
+   ],
+   "action": "patched"
   }
  ],
  "pending_comments": {}
