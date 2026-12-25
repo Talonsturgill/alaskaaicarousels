@@ -1,0 +1,67 @@
+{
+ "producer": "velocity-producer (deck Reel, script stage)",
+ "lane": "deck",
+ "proposition": "FERC is scoping a Cook Inlet LNG import plan that would reuse the existing Osprey Platform and six old pipelines but still needs up to 30 anchors over about 250 acres of seafloor and 7.7 miles of new pipe, and comments close January 15th",
+ "viewer": "An Alaskan scrolling LinkedIn or Facebook who knows Cook Inlet and gas but has not seen this federal notice, deciding in three seconds whether it touches their inlet.",
+ "payoff_frame": "The study model of the anchor spread and pipe beside the steel platform, still white paper, with the gold deadline 'COMMENTS CLOSE JANUARY 15TH, 5 P.M. EASTERN' held 2.5 seconds, then settling back to the opening frame.",
+ "mandatories": [
+  "number first in the first six words",
+  "docket PF26-11-000 on screen only",
+  "no 8-inch or 6-inch sizes, no mileposts 0.0, 2.0 or 11.2, no metering station",
+  "C30 acreage not spoken",
+  "nothing about AI, data centers, JBER, Chugach, Railbelt supply or gas prices",
+  "no map label for the Osprey Platform",
+  "maps from assets/geo/ak-gazetteer.json through geo_check.py"
+ ],
+ "target_runtime_s": 32,
+ "claims": [
+  {
+   "id": "C24",
+   "text": "FERC issued a notice opening scoping for Cook Inlet LNG, LLC's planned import project under docket PF26-11-000, dated December 16th.",
+   "source_url": "https://www.federalregister.gov/documents/full_text/text/2026/12/21/2026-25940.txt",
+   "quote": "Dated: December 16, 2026."
+  },
+  {
+   "id": "C25",
+   "text": "Scoping comments on the Cook Inlet LNG project are due January 15th, 2027 at 5 p.m. Eastern Time.",
+   "source_url": "https://www.federalregister.gov/documents/full_text/text/2026/12/21/2026-25940.txt",
+   "quote": "on or before 5:00 p.m. Eastern Time on January 15, 2027"
+  },
+  {
+   "id": "C26",
+   "text": "The project would convert the existing Osprey Platform, about 2 miles offshore of the West Foreland in Cook Inlet.",
+   "source_url": "https://www.federalregister.gov/documents/full_text/text/2026/12/21/2026-25940.txt",
+   "quote": "approximately 2 miles offshore of the West Foreland in Cook Inlet, Alaska."
+  },
+  {
+   "id": "C27",
+   "text": "The floating storage and regasification unit would be moored with up to 30 drag-embedment anchors spread over about 250 acres of seafloor.",
+   "source_url": "https://www.federalregister.gov/documents/full_text/text/2026/12/21/2026-25940.txt",
+   "quote": "up to 30 drag-embedment anchors spread over a gross area of approximately 250 acres of seafloor"
+  },
+  {
+   "id": "C28",
+   "text": "The project would build an approximately 7.7-mile, 12-inch onshore natural gas pipeline from milepost 3.7 to milepost 11.4.",
+   "source_url": "https://www.federalregister.gov/documents/full_text/text/2026/12/21/2026-25940.txt",
+   "quote": "an approximately 7.7-mile-long, 12-inch-diameter new onshore natural gas pipeline, from mileposts 3.7 to 11.4;"
+  },
+  {
+   "id": "C29",
+   "text": "The project would reuse three existing subsea gas pipelines of about 2 miles and three existing onshore pipelines of about 1.7 miles.",
+   "source_url": "https://www.federalregister.gov/documents/full_text/text/2026/12/21/2026-25940.txt",
+   "quote": "three approximately 2-mile-long, existing subsea natural gas pipelines"
+  }
+ ],
+ "fact_check": {
+  "by": "fact-checker (phase 3, out/2026-12-24/claims.json)",
+  "signed": [
+   "C24",
+   "C25",
+   "C26",
+   "C27",
+   "C28",
+   "C29"
+  ],
+  "open_flags": []
+ }
+}

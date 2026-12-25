@@ -50,21 +50,27 @@ window.renderReady = (async () => {
   const HX = 0.11, HZ = -0.16;                 // the hull's centre on the resin
   const ZF = 0.15, RES = 0.066, SED = 0.034;    // front edge, resin depth, sediment depth
   const legsX = [-0.04, 0.0];                   // the platform's leg columns, for the phantom on the face
-  const fluX = [-0.62, -0.38, -0.16, 0.36, 0.58, 0.79];   // six buried flukes in the cut face
-  const pl = B.plinth(R, { w: 2.2, d: 1.1, h: 0.112, zFront: ZF, texW: 2048, faceW: 6144, faceGlow: 0.95,
+  /* round 1: the far slate ended near y 500 and left 210 px of flat air outside the
+     quiet zone; the plinth now runs deeper so its far edge and the lamp's falloff on
+     the slate sit in y 290 to 480. Flukes placed where the camera sees the face. */
+  const DP = 1.55;
+  const fA = AKT.projectPoint(R, -0.3, -0.07, ZF), fB = AKT.projectPoint(R, 0.4, -0.07, ZF);
+  const fluX = [110, 250, 420, 640, 820, 975].map(sx => -0.3 + (sx - fA.x) * 0.7 / (fB.x - fA.x));
+  const pl = B.plinth(R, { w: 2.2, d: DP, h: 0.112, zFront: ZF, texW: 2048, faceW: 6144, faceGlow: 1.25,
     paintTop(g, W, H) {
       /* cast resin over slate: a teal-slate ground, slow silt swirls, the lit pool round the hull */
       g.fillStyle = '#0E1A24'; g.fillRect(0, 0, W, H);
       const img = g.getImageData(0, 0, W, H), d = img.data;
-      const px = (HX / 2.2 + 0.5) * W, pz = ((HZ - (ZF - 1.1)) / 1.1) * H, Rp = 0.50 / 2.2 * W;
+      const px = (HX / 2.2 + 0.5) * W, pz = ((HZ - (ZF - DP)) / DP) * H, Rp = 0.50 / 2.2 * W;
       for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
         const u = x / W * 9, v = y / H * 4.5;
         const swirl = AK.fbm2(u + 0.6 * AK.simplex2(v * 0.7, u * 0.4), v * 1.7, { octaves: 4 });
-        const r = Math.hypot(x - px, (y - pz) * 1.0) / Rp, m = Math.pow(2, -3 * r * r);
+        const r = Math.hypot(x - px, (y - pz) * DP / 1.1) / Rp, m = Math.pow(2, -3 * r * r);
         const k = (y * W + x) * 4, s = 0.5 + 0.5 * swirl;
-        d[k]     = 14 + 22 * m + 7 * s * (0.4 + m);
-        d[k + 1] = 26 + 40 * m + 11 * s * (0.4 + m);
-        d[k + 2] = 36 + 50 * m + 12 * s * (0.4 + m);
+        const fz = Math.min(1, y / (0.3 * H)), far = 0.35 + 0.65 * fz * fz * (3 - 2 * fz);   /* the lamp's falloff toward the far edge */
+        d[k]     = (14 + 22 * m + 7 * s * (0.4 + m)) * far;
+        d[k + 1] = (26 + 40 * m + 11 * s * (0.4 + m)) * far;
+        d[k + 2] = (36 + 50 * m + 12 * s * (0.4 + m)) * far;
       }
       g.putImageData(img, 0, 0);
     },
@@ -97,17 +103,26 @@ window.renderReady = (async () => {
       g.setLineDash([14, 10]); g.strokeStyle = 'rgba(227,232,235,0.55)'; g.lineWidth = 3;
       legsX.forEach(x => { const a = mx(x - 0.0034 * 1.0), b = mx(x + 0.0034); g.strokeRect(a, 6, b - a, sy0 + 6); });
       g.setLineDash([]);
-      /* six flukes buried flush, white with a lit upper edge, a drag scar trailing */
+      /* six flukes buried in the bed (round 1: they sat out of frame), as on 01: plates
+         dipping into the sediment with the hatch laid back over their lower body */
       fluX.forEach((x, i) => {
-        const cxp = mx(x), top = sy0 + 10 + (i % 2) * 6, Lf = 64 + (i % 3) * 10;
-        g.fillStyle = 'rgba(8,14,20,0.55)';
-        g.beginPath(); g.moveTo(cxp - Lf * 1.5, sy0 + 2); g.quadraticCurveTo(cxp - Lf * 0.6, top + 4, cxp - 4, top + 6); g.lineTo(cxp - 4, top + 14); g.quadraticCurveTo(cxp - Lf * 0.7, top + 10, cxp - Lf * 1.5, sy0 + 6); g.closePath(); g.fill();
-        g.fillStyle = '#C9D1D6';
-        g.beginPath(); g.moveTo(cxp - Lf * 0.5, top); g.lineTo(cxp + Lf * 0.5, top + 2); g.lineTo(cxp + Lf * 0.18, top + 26); g.lineTo(cxp - Lf * 0.36, top + 18); g.closePath(); g.fill();
-        g.strokeStyle = '#F4F8FF'; g.lineWidth = 3;
-        g.beginPath(); g.moveTo(cxp - Lf * 0.5, top); g.lineTo(cxp + Lf * 0.5, top + 2); g.stroke();
-        g.strokeStyle = 'rgba(227,232,235,0.8)'; g.lineWidth = 3;
-        g.beginPath(); g.moveTo(cxp - Lf * 0.1, top + 4); g.lineTo(cxp - Lf * 0.35, sy0 - 2); g.stroke();
+        const cxp = mx(x), top = sy0 + 16 + (i % 2) * 4, Lf = 78 + (i % 3) * 8, th = 8;
+        const dip = Math.min(sy1 - top - th - 4, Lf * 0.42);
+        const poly = [[cxp - Lf * 0.5, top], [cxp + Lf * 0.5, top + dip], [cxp + Lf * 0.5 - 4, top + dip + th], [cxp - Lf * 0.5 - 3, top + th]];
+        const path = () => { g.beginPath(); g.moveTo(poly[0][0], poly[0][1]); for (let k = 1; k < 4; k++) g.lineTo(poly[k][0], poly[k][1]); g.closePath(); };
+        g.fillStyle = 'rgba(8,14,20,0.35)';
+        g.beginPath(); g.ellipse(cxp, top + dip * 0.5 + th * 0.5, Lf * 0.62, dip * 0.5 + th + 3, Math.atan2(dip, Lf), 0, 6.283); g.fill();
+        const fg = g.createLinearGradient(0, top, 0, top + dip + th);
+        fg.addColorStop(0, '#E2E8EC'); fg.addColorStop(0.5, '#B4BEC5'); fg.addColorStop(1, '#727E86');
+        g.fillStyle = fg; path(); g.fill();
+        g.save(); path(); g.clip();
+        g.globalAlpha = 0.5; g.strokeStyle = 'rgba(26,37,48,1)'; g.lineWidth = 2;
+        for (let hx = cxp - Lf * 2; hx < cxp + Lf; hx += 14) { g.beginPath(); g.moveTo(hx, top + dip + th); g.lineTo(hx + dip + th, top); g.stroke(); }
+        g.restore();
+        g.strokeStyle = '#F4F8FF'; g.lineWidth = 2;
+        g.beginPath(); g.moveTo(poly[0][0], poly[0][1]); g.lineTo(poly[1][0], poly[1][1]); g.stroke();
+        g.strokeStyle = 'rgba(206,214,220,0.7)'; g.lineWidth = 3;
+        g.beginPath(); g.moveTo(cxp - Lf * 0.05, top + dip * 0.45 + 2); g.lineTo(cxp - Lf * 0.55, sy0 + 5); g.stroke();
       });
     } });
 
@@ -118,7 +133,7 @@ window.renderReady = (async () => {
   wg2.fillStyle = wgr; wg2.fillRect(0, 0, 512, 512);
   const wallT = new THREE.CanvasTexture(wallC); wallT.colorSpace = THREE.SRGBColorSpace;
   const wall = new THREE.Mesh(new THREE.PlaneGeometry(4.5, 2.2), new THREE.MeshBasicMaterial({ map: wallT }));
-  wall.position.set(0, 0.6, -1.35); R.scene.add(wall);
+  wall.position.set(0, 0.6, -2.0); wall.scale.set(1.5, 1.3, 1); R.scene.add(wall);
 
   /* ---- the model: white floating unit, steel platform, thirty anchors ---- */
   const ship = B.fsru({ len: 0.22 });
@@ -154,11 +169,26 @@ window.renderReady = (async () => {
   if (!snap.ok) { fallback(); return true; }
   cx.setTransform(2, 0, 0, 2, 0, 0);
 
-  /* ---- the whole model goes soft behind the card: defocus sigma 6 px ---- */
+  /* ---- the model goes soft behind the card, by depth (round 1: one flat 12 px
+     screen blur melted the 30 legs into four wedges and left a focus seam at the lip).
+     Three passes on an edge-extended copy, so nothing sharp leaks in at the frame
+     edges: the cut face and near plinth at 3 device px, the model at 8, the far slate
+     and wall at 14, joined by vertical masks ---- */
   (function defocus() {
-    const off = document.createElement('canvas'); off.width = 2160; off.height = 2700;
-    const oc = off.getContext('2d'); oc.filter = 'blur(12px)'; oc.drawImage(cv, 0, 0);
-    cx.save(); cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(off, 0, 0); cx.restore();
+    const PAD = 48, src = document.createElement('canvas'); src.width = 2160 + PAD * 2; src.height = 2700 + PAD * 2;
+    const sc = src.getContext('2d'); sc.drawImage(cv, PAD, PAD);
+    sc.drawImage(cv, 0, 0, 1, 2700, 0, PAD, PAD, 2700); sc.drawImage(cv, 2159, 0, 1, 2700, 2160 + PAD, PAD, PAD, 2700);
+    sc.drawImage(src, 0, PAD, src.width, 1, 0, 0, src.width, PAD); sc.drawImage(src, 0, PAD + 2699, src.width, 1, 0, 2700 + PAD, src.width, PAD);
+    const pass = (blur, m) => {
+      const off = document.createElement('canvas'); off.width = 2160; off.height = 2700;
+      const oc = off.getContext('2d'); oc.filter = `blur(${blur}px)`; oc.drawImage(src, -PAD, -PAD); oc.filter = 'none';
+      if (m) { oc.globalCompositeOperation = 'destination-in'; const g = oc.createLinearGradient(0, 0, 0, 2700);
+        m.forEach(([t, a]) => g.addColorStop(t, `rgba(0,0,0,${a})`)); oc.fillStyle = g; oc.fillRect(0, 0, 2160, 2700); }
+      cx.save(); cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(off, 0, 0); cx.restore();
+    };
+    pass(3, null);
+    pass(8, [[0, 1], [0.6, 1], [0.66, 0], [1, 0]]);
+    pass(14, [[0, 1], [0.3, 1], [0.42, 0], [1, 0]]);
   })();
   AKSTUDY.fascia(cx, { seed: 9 });
   AKSTUDY.table(cx, { scale: 2 });
@@ -193,18 +223,23 @@ window.renderReady = (async () => {
     cx.save(); cx.filter = 'blur(1.5px)'; cx.fillStyle = 'rgba(0,0,0,0.85)'; cx.beginPath(); cx.ellipse(x + 2, y + 1, 11, 2.6, 0, 0, 6.283); cx.fill(); cx.restore();
   });
   wood(540, PY0 - 34, 540, FLOOR - 20, 14, 'rgba(216,228,239,0.35)');            /* the mast, behind */
-  /* the card's cast shadow on the room behind */
-  cx.save(); cx.filter = 'blur(20px)'; cx.fillStyle = 'rgba(0,0,0,0.5)'; cx.fillRect(PX0 + 22, PY0 + 26, PX1 - PX0, PY1 - PY0); cx.restore();
+  /* the card's cast shadow on the plinth behind, toward azimuth 120 */
+  cx.save(); cx.filter = 'blur(24px)'; cx.fillStyle = 'rgba(5,11,20,0.55)'; cx.fillRect(PX0 + 18, PY0 + 10, PX1 - PX0, PY1 - PY0 + 12); cx.restore();
   /* the card: slate slab with a lit top edge and a lee underside */
   const cg = cx.createLinearGradient(0, PY0, 0, PY1);
   cg.addColorStop(0, '#13233A'); cg.addColorStop(0.25, '#101E2B'); cg.addColorStop(1, '#0C1824');
   cx.fillStyle = cg; cx.fillRect(PX0, PY0, PX1 - PX0, PY1 - PY0);
   for (let i = 0; i < 1400; i++) { cx.fillStyle = `rgba(${rnd() < 0.5 ? '43,66,86' : '5,11,20'},${0.08 + rnd() * 0.12})`; cx.fillRect(PX0 + rnd() * (PX1 - PX0), PY0 + rnd() * (PY1 - PY0), 1.2, 1.2); }
-  cx.fillStyle = '#2B4256'; cx.fillRect(PX0, PY0, PX1 - PX0, 3);
-  cx.fillStyle = '#060C14'; cx.fillRect(PX0 + 2, PY1, PX1 - PX0, 8);
-  /* the ledge under the card and the front legs */
-  cx.fillStyle = '#2A2F35'; cx.fillRect(PX0 + 40, PY1 + 2, PX1 - PX0 - 80, 12);
-  cx.fillStyle = 'rgba(216,228,239,0.4)'; cx.fillRect(PX0 + 40, PY1 + 2, PX1 - PX0 - 80, 1.2);
+  /* the slab's thickness (round 1: it read as a flat UI card): a 10 px top face lit by
+     the key, brighter to the left, and a 12 px lee underside */
+  const tf = cx.createLinearGradient(PX0, 0, PX1, 0); tf.addColorStop(0, '#2B4256'); tf.addColorStop(1, '#1C2D3C');
+  cx.fillStyle = tf; cx.beginPath(); cx.moveTo(PX0, PY0); cx.lineTo(PX0 + 7, PY0 - 10); cx.lineTo(PX1 + 7, PY0 - 10); cx.lineTo(PX1, PY0); cx.closePath(); cx.fill();
+  cx.strokeStyle = 'rgba(216,228,239,0.45)'; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(PX0 + 7, PY0 - 10); cx.lineTo(PX1 + 7, PY0 - 10); cx.stroke();
+  cx.fillStyle = '#16243A'; cx.beginPath(); cx.moveTo(PX1, PY0); cx.lineTo(PX1 + 7, PY0 - 10); cx.lineTo(PX1 + 7, PY1 - 10); cx.lineTo(PX1, PY1); cx.closePath(); cx.fill();
+  cx.fillStyle = 'rgba(5,11,20,0.8)'; cx.fillRect(PX0 + 2, PY1, PX1 - PX0, 12);
+  /* the ledge carries the whole slab now, x 132 to 948 */
+  cx.fillStyle = '#2A2F35'; cx.fillRect(PX0 - 8, PY1 + 2, PX1 - PX0 + 16, 12);
+  cx.fillStyle = 'rgba(216,228,239,0.4)'; cx.fillRect(PX0 - 8, PY1 + 2, PX1 - PX0 + 16, 1.2);
   wood(380, PY1 + 10, 352, FLOOR, 13, 'rgba(216,228,239,0.4)');
   wood(700, PY1 + 10, 728, FLOOR, 13, 'rgba(216,228,239,0.25)');
 

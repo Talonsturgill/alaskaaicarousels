@@ -4,7 +4,7 @@ import React from 'react';
 import {W, H, clamp01} from '../core';
 import type {Cam, FilmData, NShot} from '../core';
 import type {RScene} from '../World';
-import {C, MONO, SANS, at, pop, prog, push, tag, bgOf, snow} from './V2Common';
+import {C, MONO, SANS, at, pop, prog, push, tag, bgOf, snow, plate, textBox} from './V2Common';
 
 type Props = {film: FilmData; shot: NShot; frame: number; cam: Cam; scene: RScene};
 
@@ -53,24 +53,25 @@ const V2Base: React.FC<Props> = ({film, shot, frame}) => {
           <g opacity={re}>
             <rect x={160} y={800} width={190} height={150} rx={10} fill="none" stroke={C.reactor} strokeWidth={6}
               strokeDasharray="18 12" />
-            <text x={255} y={892} textAnchor="middle" fill={C.reactor} fontFamily={SANS} fontWeight={800} fontSize={72}>SMR</text>
+            {plate('smr', 255, 892, 'SMR', 72, {anchor: 'middle', mono: false, fill: C.reactor})}
           </g>
           {/* the hookup that does not exist yet */}
           <path d="M 350 875 L 600 785" fill="none" stroke={C.reactor} strokeWidth={8} strokeDasharray={`20 16`}
             strokeDashoffset={-frame * 1.5} opacity={hk} />
         </g>
         {/* labels outside the push so they stay in the safe box */}
-        {snow(frame, 60)}
+        {snow(frame, 60, 0, 1300, [textBox(120, 1070, 'PLANNED REACTOR', 64), textBox(510, 445, 'EIELSON AFB', 84, 'middle', false),
+          textBox(240, 765, 'HOOKUP?', 64), [130, 780, 380, 960], [500, 440, 620, 620]])}
         {tag()}
-        <text x={120} y={1160 - 90} fill={C.reactor} fontFamily={MONO} fontSize={64} opacity={re}>PLANNED REACTOR</text>
+        {plate('planned', 120, 1070, 'PLANNED REACTOR', 64, {fill: C.reactor, opacity: re})}
         <g opacity={clamp01(pin * 1.3)}>
           <g transform={`translate(560 ${600 - (1 - pin) * 120})`}>
             <path d="M 0 0 C -34 -46 -40 -70 -40 -86 A 40 40 0 1 1 40 -86 C 40 -70 34 -46 0 0 Z" fill="#e0453a" />
             <circle cx={0} cy={-86} r={15} fill="#fff" />
           </g>
-          <text x={510} y={445} textAnchor="middle" fill={C.ink} fontFamily={SANS} fontWeight={800} fontSize={84}>EIELSON AFB</text>
+          {plate('eaf', 510, 445, 'EIELSON AFB', 84, {anchor: 'middle', mono: false})}
         </g>
-        <text x={240} y={765} fill={C.reactor} stroke="#0c1622" strokeWidth={8} paintOrder="stroke" fontFamily={MONO} fontSize={64} opacity={hk}>HOOKUP?</text>
+        {plate('hk', 240, 765, 'HOOKUP?', 64, {fill: C.reactor, opacity: hk})}
       </svg>
     </div>
   );

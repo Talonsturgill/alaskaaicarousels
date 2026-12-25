@@ -22,7 +22,7 @@ canvas#art{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:1}
 .tl{width:340px;text-align:center;font-family:"Archivo",sans-serif;font-stretch:100%;font-weight:420;font-size:28px;line-height:1.24;color:#F4F8FF}
 .guard{left:80px;top:1188px;font-size:28px;line-height:28px;color:#A9B6C2}
 </style></head>
-<body data-contacts='[{"what":"the 421 acre tile on the slate","shadow":[[398,1030,16,10]],"ground":[[470,1030,26,10]]},{"what":"the 534 acre tile on the slate","shadow":[[858,1030,16,10]],"ground":[[930,1030,26,10]]}]'
+<body data-contacts='[{"what":"the 421 acre tile on the slate","shadow":[[398,1046,16,10]],"ground":[[470,1046,26,10]]},{"what":"the 534 acre tile on the slate","shadow":[[858,1046,16,10]],"ground":[[930,1046,26,10]]}]'
  data-ink='[{"hex":"#FFC72C","means":"the open comment window","state":"present"}]'
  data-scale='[{"what":"the route rail printed on the sheet foot","axis":"x","unit":"miles","from":[146,0],"to":[860,11.4],"band":[778,806],"marks":[{"at":146,"means":"the Osprey Platform"},{"at":271.3,"means":"the shore, about 2 miles"},{"at":377.7,"means":"milepost 3.7"},{"at":860,"means":"milepost 11.4"}]}]'>
 <canvas id="art" width="2160" height="2700"></canvas>
@@ -72,8 +72,10 @@ window.renderReady = (async () => {
   }
   cx.save(); cx.setTransform(1, 0, 0, 1, 0, 0); cx.putImageData(sl, 0, 0); cx.restore();
 
-  /* ---- the sheet: x 80 to 1000, y 116 to 850, lower-right corner lifted ---- */
-  const SX0 = 80, SX1 = 1000, SY0 = 116, SY1 = 850, LIFT = 120;
+  /* ---- the sheet: x 80 to 1000, y 116 to 870, lower-right corner lifted ----
+     round 1 (hard fail): the inner border at y 832 struck through the rail labels.
+     The sheet is 20 px taller, so the border runs at y 852, clear of every label. */
+  const SX0 = 80, SX1 = 1000, SY0 = 116, SY1 = 870, LIFT = 120;
   const outline = (dx, dy, lift) => {
     cx.beginPath(); cx.moveTo(SX0 + dx, SY0 + dy); cx.lineTo(SX1 + dx, SY0 + dy);
     cx.lineTo(SX1 + dx, SY1 - LIFT + dy);
@@ -83,8 +85,12 @@ window.renderReady = (async () => {
   /* two-part cast shadow, light from the upper left: penumbra 22 px, umbra 6 px, longer under the lifted corner */
   cx.save(); cx.filter = 'blur(22px)'; cx.fillStyle = 'rgba(2,6,12,0.55)'; outline(16, 20, 0);
   cx.fill(); cx.restore();
-  cx.save(); cx.filter = 'blur(18px)'; cx.fillStyle = 'rgba(2,6,12,0.5)';
-  cx.beginPath(); cx.moveTo(SX1 - LIFT, SY1 - 10); cx.lineTo(SX1 + 34, SY1 - LIFT + 20); cx.lineTo(SX1 + 40, SY1 + 30); cx.lineTo(SX1 - LIFT + 10, SY1 + 36); cx.closePath(); cx.fill(); cx.restore();
+  /* the lifted corner's own shadow, two parts toward azimuth 120: a tight umbra and a
+     wide penumbra, both cast from the flap's footprint and pushed out by its lift */
+  const flap = (dx, dy) => { cx.beginPath(); cx.moveTo(SX1 + dx, SY1 - LIFT + dy); cx.lineTo(SX1 + dx, SY1 + dy); cx.lineTo(SX1 - LIFT * 0.92 + dx, SY1 + dy);
+    cx.quadraticCurveTo(SX1 - LIFT * 0.1 + dx, SY1 - LIFT * 0.35 + dy, SX1 + dx, SY1 - LIFT + dy); cx.closePath(); };
+  cx.save(); cx.filter = 'blur(22px)'; cx.fillStyle = 'rgba(5,11,20,0.30)'; flap(14, 14); cx.fill(); cx.restore();
+  cx.save(); cx.filter = 'blur(6px)'; cx.fillStyle = 'rgba(5,11,20,0.60)'; flap(4, 4); cx.fill(); cx.restore();
   cx.save(); cx.filter = 'blur(6px)'; cx.fillStyle = 'rgba(2,6,12,0.6)'; outline(4, 5, 0); cx.fill(); cx.restore();
 
   /* the paper with tooth, value noise at 0.04 amplitude */
@@ -101,10 +107,12 @@ window.renderReady = (async () => {
   const lg = cx.createLinearGradient(SX0, SY0, SX1, SY1);
   lg.addColorStop(0, 'rgba(255,255,255,0.0)'); lg.addColorStop(1, 'rgba(20,32,44,0.16)');
   cx.fillStyle = lg; cx.fillRect(SX0, SY0, SX1 - SX0, SY1 - SY0);
-  /* the corner lift: a quadratic shading ramp over the last 120 px */
-  const cg = cx.createLinearGradient(SX1 - LIFT * 1.2, SY1 - LIFT * 1.2, SX1, SY1);
-  cg.addColorStop(0, 'rgba(19,32,44,0)'); cg.addColorStop(0.55, 'rgba(19,32,44,0.10)'); cg.addColorStop(0.8, 'rgba(19,32,44,0.24)'); cg.addColorStop(1, 'rgba(255,255,255,0.3)');
-  cx.fillStyle = cg; cx.fillRect(SX1 - LIFT * 1.3, SY1 - LIFT * 1.3, LIFT * 1.3, LIFT * 1.3);
+  /* the corner lift: ONE radial ramp anchored at the corner, filled over the whole
+     clipped sheet, smoothstep falloff, so no fill ends on a straight edge inside the
+     sheet (round 1: axis-aligned rectangles left seams at x 844 and y 694) */
+  const cg = cx.createRadialGradient(SX1, SY1, 0, SX1, SY1, 170);
+  for (let i = 0; i <= 12; i++) { const t = i / 12, sm = 1 - t * t * (3 - 2 * t); cg.addColorStop(t, `rgba(19,32,44,${(0.26 * sm).toFixed(3)})`); }
+  cx.fillStyle = cg; cx.fillRect(SX0, SY0, SX1 - SX0, SY1 - SY0);
   cx.restore();
   /* the curl's underside showing at the lifted edge */
   cx.fillStyle = '#C9D0D4';
@@ -113,13 +121,18 @@ window.renderReady = (async () => {
   cx.strokeStyle = 'rgba(255,255,255,0.6)'; cx.lineWidth = 1; cx.stroke();
 
   /* printed rules: a title-block frame, the column heads rule, row rules */
-  cx.strokeStyle = '#13202C'; cx.lineWidth = 2; cx.beginPath(); cx.moveTo(SX1 - LIFT - 14, SY1 - 18); cx.lineTo(SX0 + 18, SY1 - 18); cx.lineTo(SX0 + 18, SY0 + 18); cx.lineTo(SX1 - 18, SY0 + 18); cx.lineTo(SX1 - 18, SY1 - LIFT - 14); cx.stroke();
+  /* the title-block frame, carried round the fold: the right side runs down to where
+     the curl begins and bends with it to meet the bottom rule (round 1: it stopped
+     short at y 715 and the bottom rule ran on past 11.4) */
+  cx.strokeStyle = '#13202C'; cx.lineWidth = 2; cx.beginPath();
+  cx.moveTo(SX1 - 18, SY0 + 18); cx.lineTo(SX0 + 18, SY0 + 18); cx.lineTo(SX0 + 18, SY1 - 18); cx.lineTo(SX1 - LIFT * 0.92 - 12, SY1 - 18);
+  cx.quadraticCurveTo(SX1 - 18 - LIFT * 0.1, SY1 - 18 - LIFT * 0.3, SX1 - 18, SY1 - LIFT + 2); cx.closePath(); cx.stroke();
   cx.lineWidth = 1.4; cx.beginPath(); cx.moveTo(SX0 + 18, 212); cx.lineTo(SX1 - 18, 212); cx.stroke();
   cx.lineWidth = 2; cx.beginPath(); cx.moveTo(116, 336); cx.lineTo(964, 336); cx.stroke();
   cx.strokeStyle = 'rgba(19,32,44,0.35)'; cx.lineWidth = 1;
   for (let i = 1; i < 5; i++) { cx.beginPath(); cx.moveTo(116, 340 + i * 80); cx.lineTo(964, 340 + i * 80); cx.stroke(); }
   /* row 5, the new pipeline, carries a faint highlight band: the focal row */
-  cx.fillStyle = 'rgba(19,32,44,0.06)'; cx.fillRect(100, 662, 880, 76);
+  { cx.save(); cx.filter = 'blur(8px)'; cx.fillStyle = 'rgba(19,32,44,0.06)'; cx.fillRect(112, 668, 840, 64); cx.restore(); }   /* feathered, no tone seam */
 
   /* ---- the rail, printed across the sheet foot, same marks as the deck's rail ---- */
   const RX0 = 146, RX1 = 860, ppm = (RX1 - RX0) / 11.4, ry = 792, rm = mi => RX0 + mi * ppm;
@@ -135,7 +148,7 @@ window.renderReady = (async () => {
   /* ---- the two acreage tiles, sides in proportion to the square roots, cabinet extrusion ---- */
   const S1 = 150, S2 = Math.round(S1 * Math.sqrt(534 / 421)), TH = 14, OB = TH * 0.5 / Math.SQRT2 * 2;
   const tiles = [{ s: S1, cx: 310, id: 't1', lw: 460 }, { s: S2, cx: 760, id: 't2', lw: 400 }];
-  const TY = 896;
+  const TY = 912;
   tiles.forEach(t => {
     const x = t.cx - t.s / 2, y = TY + (S2 - t.s);
     /* contact pair: a broad soft pool and a tight dark seam, offset away from the lamp */
@@ -147,7 +160,13 @@ window.renderReady = (async () => {
     const tg = cx.createLinearGradient(x, y, x + t.s, y + t.s);
     tg.addColorStop(0, '#EEF2F4'); tg.addColorStop(1, '#DCE2E6');
     cx.fillStyle = tg; cx.fillRect(x, y, t.s, t.s);
+    /* plaster tooth on the top face, and a lit ramp from the upper left */
+    cx.save(); cx.globalAlpha = 0.6; cx.globalCompositeOperation = 'multiply'; cx.drawImage(pc, 0, 0, t.s * 2, t.s * 2, x, y, t.s, t.s); cx.restore();
+    const lt = cx.createLinearGradient(x, y, x + t.s, y + t.s); lt.addColorStop(0, 'rgba(255,255,255,0.10)'); lt.addColorStop(1, 'rgba(19,32,44,0.06)');
+    cx.fillStyle = lt; cx.fillRect(x, y, t.s, t.s);
     cx.strokeStyle = 'rgba(255,255,255,0.8)'; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(x, y + t.s); cx.lineTo(x, y); cx.lineTo(x + t.s, y); cx.stroke();
+    /* the tight contact seam where the base meets the slate */
+    cx.strokeStyle = 'rgba(5,11,20,0.7)'; cx.lineWidth = 2; cx.beginPath(); cx.moveTo(x + OB, y + t.s + OB + 1); cx.lineTo(x + t.s + OB + 1, y + t.s + OB + 1); cx.lineTo(x + t.s + OB + 1, y + OB); cx.stroke();
     t.box = [x, y, t.s + OB, t.s + OB];
     const el = document.getElementById(t.id);
     el.style.width = t.lw + 'px'; el.style.left = Math.round(t.cx - t.lw / 2) + 'px'; el.style.top = Math.round(TY + S2 + OB + 16) + 'px';

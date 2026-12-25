@@ -85,3 +85,32 @@ labelled schematic), no hull size, nothing about AI, data centers, JBER, Chugach
 spent('2026-12-24') = (8, 14) in this checkout (8 tagged plus 6 untagged from the voice_takes run: 14 paid for this post).
 The velocity worktree holds 43 under its RUN_ID. Run total 57 of 60: 3 takes left for the run, so no full re-voice is
 affordable (6 lines). Any accepted note on spoken words gets fixed in the picture.
+
+## APPLY (velocity-producer, apply-1, 2026-12-25): STOPPED at step 1, the room refused the new voice lock
+- Sign-off read first: `panel/look-1/strings_signoff.txt` reads 12 yes, 0 no (strings A to L signed, none replaced).
+- length_route file work, done with zero Gemini takes (cache hits, file work only):
+  - Paid originals backed up (wav and json): `room/paid_takes/originals/`. The cache `.tmp/reel-voice/*.wav` is UNCHANGED.
+  - Trimmed copies at -40 dB with 0.05 s pads: `room/paid_takes/trimmed/` (4.86>4.77, 5.95>5.84, 5.22>5.18, 5.03>4.93,
+    4.95>4.92, 6.61>6.59; 0.39 s saved, so no comma pause was shortened).
+  - `room/paid_takes/takes_result_trimmed.json`, `room/paid_takes/narration_trimmed.json` (pause_before_s[5] 0.55, lines
+    unchanged, sha 6c59a0b9...), `room/paid_takes/voice_timing_trimmed.json` from `scene_plan.py lock --lead 0.10 --gap 0.15`:
+    voice 33.48 s (target 33.57), 92 words, 165.4 wpm, pause before l6 0.55 s, first voiced sample about 0.15 s,
+    voice_sha bd7b7a06... Line starts 0.10, 5.02, 11.01, 16.34, 21.42, 26.89. Film length would be 34.81 s (33.48 + 1.33).
+- The room's `voice_timing.json` was backed up (`room/paid_takes/voice_timing_locked_backup.json`), replaced with the new
+  timing, and `director_room.py submit 2026-12-24 plan out/2026-12-24/room/scene_plan.json` REFUSED, exit 1:
+  `LAW1 voice: no locked voice was given; the script and Gemini voice are locked first (scene_plan.py lock), then shots are planned against their words`
+  Cause: the room's `timing_of` accepts voice_timing.json only when its voice_sha256 equals state.voice_sha (9f41d094...);
+  any change to lead, gap, pauses or take seconds changes the sha, and `submit voice` is open only in round voice. The only
+  route in the room is `revoice --to voice` (archives the attempt, resets the room), which the brief forbids. Per the brief:
+  stopped, no revoice.
+- Restored so the room stays consistent: `room/voice_timing.json` is the locked 34.57 s timing again (timing_ok true,
+  status unchanged, round room, review_round 0), and `notes/plan_validate.json` is the pre-test one (the refusal copy is
+  `room/paid_takes/plan_validate_refused.json`).
+- NOT done (steps 2 to 7): music_route, cuts, picture work order, plan strings, validate, submit plan, animatic, checks,
+  stills. None of the 17 `work_order` checks were run: nothing new was built, so each stands unmet (voice length check
+  would pass at 33.48 s once a lock is allowed). No file under `film/`, `slides`, `render`, `final` or `pixel_review` changed.
+- Decision for the orchestrator: (a) allow `revoice --to voice` and re-submit voice with `paid_takes/narration_trimmed.json`
+  and `takes_result_trimmed.json` after swapping the trimmed copies into the cache (zero paid takes, but the room resets
+  and re-runs plan and animatic), or (b) keep the 34.57 s lock and apply the picture work order on the old timing (film
+  35.9 s, L3 lost), or (c) the room gains a way to re-lock a voice on the same paid takes.
+- Gemini: this checkout 2026-12-24 8 + untagged 6 = 14; worktree 43; run total 57 of 60 before and after.

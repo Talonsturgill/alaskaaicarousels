@@ -38,10 +38,10 @@
 | claim | slides |
 |---|---|
 | C24 FERC scoping notice, Cook Inlet LNG, LLC, docket PF26-11-000, dated December 16th, planned import project | 02, 08, 09 |
-| C25 comments due 5 p.m. Eastern, January 15th, 2027 | ticker on 01 to 08, 09 |
-| C26 converts the existing Osprey Platform, about 2 miles offshore of the West Foreland in Cook Inlet | 02, 03, 08 |
-| C27 FSRU moored with up to 30 drag-embedment anchors over about 250 acres of seafloor | 01, 03, 04, 07, 08 |
-| C28 new 12-inch onshore line, about 7.7 miles, milepost 3.7 to 11.4 | 06, 07, 08 |
+| C25 comments due 5 p.m. Eastern, January 15th, 2027 | 01, 02, 03, 04, 05, 06, 07, 08, 09 |
+| C26 converts the existing Osprey Platform, about 2 miles offshore of the West Foreland in Cook Inlet | 01, 02, 03, 05, 07, 08 |
+| C27 FSRU moored with up to 30 drag-embedment anchors over about 250 acres of seafloor | 01, 02, 03, 04, 07, 08 |
+| C28 new 12-inch onshore line, about 7.7 miles, milepost 3.7 to 11.4 | 05, 06, 07, 08 |
 | C29 reuses three subsea lines of about 2 miles and three onshore lines of about 1.7 miles | 05, 07, 08 |
 | C30 about 421 acres used in construction, about 534 kept for operation | 08 |
 
@@ -146,7 +146,7 @@ Tonal arc: dark and quiet 01 to 02 (one lit pool on slate), the brightest highes
 9. **Palette.** Snow on room air about 19:1. Legend labels JBM snow on the lit slate lip (#2B4256) about 9:1. Gold only on the ticker.
 10. **Type spec.** Headline Archivo wdth 112 wght 640, 72 px, leading 1.02, 2 lines, fit 64 to 76 px in 840 x 170. Body Archivo wdth 100 wght 420 34 px, leading 1.36, max width 840, 4 lines max. Legend labels JBM 500 28 px caps. Dimension call JBM 500 28 px caps with a technique 73 dimension line across the ring. Honesty tag JBM 20 px #A9B6C2 at (80, 1224).
 11. **Iconography/anchor spec.** The mooring model: platform, FSRU, 30 tokens on the ring, legend cubes. Leaders from labels to cubes declared in window.__akLeaders.
-11a. **Wordless claim.** One thing is steel and everything around it is white: steel platform `[650,600,110,200]` against white ship and ring `[270,450,580,500]`.
+11a. **Wordless claim.** One thing is steel and everything around it is white: steel platform `[705,575,70,70]` against white ship `[480,668,190,40]` (as declared in the build's data-encodes).
 12. **Reference intent.** An architecture model photographed from a stair landing, Bauhaus legend discipline.
 13. **Risk flags.** Ring and legs busy under the body (body ends y 440, ring top at y 450 in projection, keep 24 px clear). Legend cubes read as UI chips (they must cast and sit, contact_probe measured). Tray pockets invisible on dark felt (lit by the pool, pocket rims at L* 22 or more).
 14. **Acceptance checklist.**
@@ -267,7 +267,7 @@ Tonal arc: dark and quiet 01 to 02 (one lit pool on slate), the brightest highes
 9. **Palette.** Snow on room air about 19:1. Labels snow on dark section. Gold only on the ticker.
 10. **Type spec.** Headline Archivo wdth 112 wght 640, 76 px, leading 1.02, 2 lines. Body Archivo wdth 100 wght 420 34 px, leading 1.36, max width 900, 4 lines max. Section labels JBM 500 28 px caps. Rail labels JBM 500 28 px.
 11. **Iconography/anchor spec.** The section, linear-referenced by milepost; lateral features are not mapped (stated in a 20 px mono note `ROUTE STRAIGHTENED, LENGTHS TO SCALE`, data-decorative).
-11a. **Wordless claim.** The new run is about twice the reused run: steel `[80,760,299,60]` against white `[379,760,621,60]`.
+11a. **Wordless claim.** The new run is about twice the reused run: steel `[112,772,262,36]` against white `[382,780,614,20]` (as declared in the build's data-encodes).
 12. **Reference intent.** A geotechnical long section from a pipeline alignment sheet, redrawn by an engraver for a museum wall.
 13. **Risk flags.** The headline reads as a joke without the body (the body lands the numbers in its first sentence). Hatch moire at thumb (pitch never under 5 px, check at 432 px). Labels colliding with brackets (labels above brackets by 12 px).
 14. **Acceptance checklist.**
@@ -350,11 +350,11 @@ Tonal arc: dark and quiet 01 to 02 (one lit pool on slate), the brightest highes
 | all | narrow type boxes (cover 560 px at 108 px) | headline and body boxes 840 to 920 px wide, sizes inside or just under each fit range, so the copy fits the stated line counts |
 | slide 01 | Osprey with jacket | topsides only, legs to the waterline, phantom legs on the cut face (no photograph fetched, no jacket invented) |
 | slide 02 | conic conformal, 2-mile circle round West Foreland | conic equal-area (parallels 60 and 61.5, rotate 151.5), 15 px per km, West Foreland at (330, 690); the 2-mile line is a coastal buffer iso-line from a distance field because the DEM is land within 2 miles of the GNIS point; Tyonek not labelled |
-| slide 03 | legend labels stacked at the right edge | labels beside their cubes on elbow leaders |
+| slide 03 | legend labels stacked at the right edge; 11a rects steel [650,600,110,200], white [270,450,580,500] | labels beside their cubes on elbow leaders; data-encodes steel [705,575,70,70], white ship [480,668,190,40] |
 | slide 04 | camera (0.18, 0.16, 0.42) | camera (0, 0.24, 0.70) looking at (-0.03, 0.07, 0); shank shortened to fluke scale; 29 ghost ticks on the cut face |
 | slide 05 | AK3D painter's solids, VERTICAL 2X | three.js PBR (steel tubes, 1,400-pebble shingle berm, translucent resin sea); no vertical exaggeration so no VERTICAL 2X; runs 0.40 and 0.34 model units, exactly 2 to 1.7 in model space |
 | slide 06 | AK3D painter's solids, two skids in frame | three.js PBR joint with bevel, land and bore; pipe end and 12-INCH dimension near (800, 720); one skid in frame, the second off the left edge |
-| slide 07 | steel from x 80 | steel lines x 92 to 379 (platform legs at x 80 to 107), white x 379 to 1000, SHORE x 241.4, brackets at y 612 |
+| slide 07 | steel from x 80 | steel lines x 92 to 379 (platform legs at x 80 to 107), white x 379 to 1000, SHORE x 241.4, brackets at y 612; data-encodes steel [112,772,262,36], white [382,780,614,20] (plan said [80,760,299,60] and [379,760,621,60]) |
 | slide 08 | sheet y 130 to 1000, tiles 220 and 248 px, rail across the full sheet | sheet y 116 to 850, rows 80 px, sheet rail x 146 to 860 (clears the lifted corner), tiles 150 and 169 px (ratio 1.126), labels 460 and 400 px wide, guard line at y 1188; slate light baked into the slate texture |
 | slide 09 | camera (0, 0.70, 1.46) | as planned; easel, ledge and table light drawn in 2D after the defocused model |
 

@@ -45,10 +45,28 @@ export const push = (frame: number, from: number, dur: number, amount = 0.05) =>
 import React from 'react';
 export const SAFE = {x0: 120, x1: 900, y0: 240, y1: 1248, cx: 510};
 export const F = {label: 64, head: 80, key: 200};
-// the ILLUSTRATION tag, drawn by the shot at a readable size (kit tag is hidden)
-export const tag = (o = 1) =>
-  React.createElement('text', {x: SAFE.x0, y: 318, fill: '#9fb3c8', fontFamily: MONO, fontSize: 64,
-    letterSpacing: 2, opacity: 0.85 * o}, 'ILLUSTRATION');
+// Round 3: every label sits on a solid dark plate (T5: at least 4.5 to 1 at its rendered size, no snow on a letter)
+export const PLATE = '#0b1520';
+type Box = [number, number, number, number]; // x0, y0, x1, y1
+// width estimate per glyph (em): mono 0.6, sans heavy caps about 0.66
+export const textBox = (x: number, y: number, text: string, size: number, anchor = 'start', mono = true): Box => {
+  const w = text.length * size * (mono ? 0.6 : 0.66);
+  const x0 = anchor === 'middle' ? x - w / 2 : anchor === 'end' ? x - w : x;
+  return [x0 - 16, y - size * 0.86, x0 + w + 16, y + size * 0.3];
+};
+export const plate = (key: string, x: number, y: number, text: string, size: number,
+  o: {fill?: string; anchor?: string; mono?: boolean; weight?: number; opacity?: number; bg?: string; ls?: number} = {}) => {
+  const mono = o.mono !== false;
+  const [x0, y0, x1, y1] = textBox(x, y, text, size, o.anchor || 'start', mono);
+  return React.createElement('g', {key, opacity: o.opacity ?? 1},
+    React.createElement('rect', {x: x0, y: y0, width: x1 - x0, height: y1 - y0, rx: 10, fill: o.bg || PLATE}),
+    React.createElement('text', {x, y, textAnchor: o.anchor || 'start', fill: o.fill || '#e8eef5',
+      fontFamily: mono ? MONO : SANS, fontWeight: o.weight ?? (mono ? 500 : 800), fontSize: size,
+      letterSpacing: o.ls ?? 0}, text));
+};
+// the ILLUSTRATION tag, drawn by the shot at a readable size on a solid plate (kit tag is hidden)
+export const TAG_BOX: Box = [104, 250, 600, 340];
+export const tag = (o = 1) => plate('tag', SAFE.x0, 318, 'ILLUSTRATION', 64, {fill: '#dfe7ef', opacity: o});
 export const bgStyle = {position: 'absolute' as const, inset: 0,
   background: `radial-gradient(circle at 50% 42%, ${C.bg1}, ${C.bg0})`};
 
@@ -56,13 +74,16 @@ export const bgOf = (c1: string, c0: string) => ({position: 'absolute' as const,
   background: `radial-gradient(circle at 50% 42%, ${c1}, ${c0})`});
 
 // live motion that is not a camera move: falling snow (outdoor shots) and a slow light sweep (screens, paper)
-export const snow = (frame: number, n = 70, y0 = 0, y1 = 1300) =>
+export const snow = (frame: number, n = 70, y0 = 0, y1 = 1300, avoid: Box[] = []) =>
   React.createElement('g', {key: 'snow'}, ...Array.from({length: n}, (_, i) => {
     const sp = 2.2 + ((i * 37) % 10) / 4;
     const span = y1 - y0;
     const y = y0 + ((i * 131 + frame * sp) % span);
     const x = ((i * 97) % 1080) + Math.sin((frame + i * 13) / 18) * 14;
-    return React.createElement('circle', {key: i, cx: x, cy: y, r: 5 + (i % 4) * 2.5, fill: '#ffffff', opacity: 0.55});
+    const r = 5 + (i % 4) * 2.5;
+    // a flake never crosses a label: it hides while it passes behind the label's box
+    const hit = [TAG_BOX, ...avoid].some(([a, b, c, d]) => x > a - r - 8 && x < c + r + 8 && y > b - r - 8 && y < d + r + 8);
+    return React.createElement('circle', {key: i, cx: x, cy: y, r, fill: '#ffffff', opacity: hit ? 0 : 0.55});
   }));
 export const sweep = (frame: number, period = 75) => {
   const u = (frame % period) / period;

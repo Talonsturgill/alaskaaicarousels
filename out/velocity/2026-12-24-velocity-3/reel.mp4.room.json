@@ -1,133 +1,38 @@
 {
  "stage": "cut",
- "cut_round": 2,
+ "cut_round": 3,
  "video": "out/velocity/2026-12-24-velocity-3/reel.mp4",
- "sha256": "79d7c510ae316d1def0b79ef848c4e91b7fee18bc2cc339d393a06d2a20d9f47",
+ "sha256": "83c6031610982ef6ab20772efc9b69d4cd872dba385b4f121cafca0c6f013f73",
  "voice_only_sha256": null,
  "voice_only": null,
- "square_sha256": "5686a888e575382a3b48578fa3f62b15a4d60fc15c1d6b0daa3a1c8515876776",
+ "square_sha256": "373ba85870b1ec6602b8c1d1e9a4d849df1c0ed2817142708d9032a001a4fe55",
  "square": "out/velocity/2026-12-24-velocity-3/reel_square.mp4",
  "plan_sha": "ad6c9f850518c1ad6aa6170b77f6032699c12aba3fb2f9cfaed0105beb3a9111",
  "voice_sha": "e6333fd7f7becacd8df0fe8cc990b7d64f8c558ab1684e7b69ea620a5fbd2cba",
- "total": 55,
+ "total": 0,
  "bar": 85,
- "hard_fails": [
-  "FACT",
-  "P4",
-  "T4",
-  "T5"
- ],
+ "hard_fails": [],
  "transcript_match": 0.94,
  "fixes": [
   {
-   "rule": "P4",
-   "problem": "judge hard fail P4: a drone on its dock beside the houses (stills/f0000.png, f0080.png) and a drone on the hangar bench (stills/f0500.png) are on screen, but neither shot's props_and_labels or characters lists them or the words they carry",
-   "route": "plan",
-   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
-  },
-  {
-   "rule": "T4",
-   "problem": "judge hard fail T4: the ILLUSTRATION tag sits at about x 30 to 457, y 110 to 180, above y 240 and left of x 120, in every 9:16 frame (stills/f0000.png). COULD BLOCK THE RIVER runs to x about 1040 (stills/f0310.png), GEOMORPHOLOGISTS to about 975 (stills/f0560.png) and CONNECTIVITY to about 1022 (stills/f0870.png), all past x 900",
-   "route": "retime",
-   "fix": "re-time the named shots, captions or effects to the word times and render again"
-  },
-  {
-   "rule": "T5",
-   "problem": "judge hard fail T5: the page header FEDERAL AVIATION ADMINISTRATION has caps about 30 px tall (y 300 to 332, stills/f0920.png), roughly a 42 px font, under the 48 px floor",
-   "route": "retime",
-   "fix": "re-time the named shots, captions or effects to the word times and render again"
-  },
-  {
-   "rule": "FACT",
-   "problem": "judge hard fail FACT: a drone dock stands at Glacier View from frame 0 (stills/f0000.png) and launches its drone at the payoff (stills/f1040.png), and pin.jpg draws the same dock below the town with no ILLUSTRATION tag. That shows docks as deployed there, which the brief forbids (C11 is an interest, not a deployment). Also the CORAX LLC hangar drone (stills/f0500.png) cutting to the drone survey lanes (stills/f0670.png) credits Corax with the surveys, against C14",
-   "route": "brief",
-   "fix": "fix the claim with the fact checker against the source sheet, then rebuild from the brief"
-  },
-  {
-   "rule": "hook_answered",
-   "problem": "judge: no on Question answered at the named second (plan hook_question 'Who watches a mountain of unstable rock...' is never asked in the voice. The hook as heard (0.15 to 6.0s) opens 'will 130 million cubic yards come down on Glacier View', and nothing answers it. At hook_answered_at_s 33.182 the answer is a drone that only 'could' fly under a proposed rule, so nobody is shown watching the slope today)",
-   "route": "plan",
-   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
-  },
-  {
-   "rule": "nothing_off_hook",
-   "problem": "judge: no on Nothing off-hook in the first 3s (0.0 to 2.9s, stills/f0000.png and f0080.png: a drone docked on a station beside the houses (about x 410 to 530, y 820 to 910). Line 1 is about rock, and the s1a plan lists only the rock mass, the counter and the town, so the dock is a seductive detail in the first 3s. It also shows a dock as already sitting at Glacier View)",
-   "route": "plan",
-   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
-  },
-  {
-   "rule": "links_but_therefore",
-   "problem": "judge: no on Every link BUT or THEREFORE (6.31s 'But a collapse could destroy...' escalates line 1 and reverses nothing, an 'and' wearing a 'but'. 22.83s 'Still, Corax's Bill Billmeier is interested...' has nothing to push against: line 4 says researchers flew surveys, and line 5 doesn't contradict that)",
-   "route": "beats",
-   "fix": "rebreak the story (round 1): five to eight beats linked by BUT or THEREFORE, then re-voice and replan"
-  },
-  {
-   "rule": "three_metaphors",
-   "problem": "judge: no on Key idea chose among three metaphors (plan key_idea_metaphors.chosen is 'all three', so nothing was chosen and no reason is written against the other two candidates. The rule asks for a pick with a reason)",
-   "route": "beats",
-   "fix": "rebreak the story (round 1): five to eight beats linked by BUT or THEREFORE, then re-voice and replan"
-  },
-  {
-   "rule": "adds_beyond_words",
-   "problem": "judge: no on Every shot adds something beyond its words (22.3s s4b: the SURVEY DATA label sits over the caption 'drone surveys.' and restates it (stills/f0670.png). 30.67s s6a: the page reads 'Part 108 / Beyond visual line of sight operations' under the line that says exactly that (stills/f0920.png). 7.5s s2a: the 'rock mass' is an orange block with window squares, so it reads as a house tumbling rather than adding the direction of the slide (stills/f0225.png))",
-   "route": "remix",
-   "fix": "remix the sound (bed from frame 0, voice 18 LU over the music and at least 10 over it between the lines, -16 LUFS, real ending) and render again"
-  },
-  {
-   "rule": "pairs_mean",
-   "problem": "judge: no on Adjacent pairs carry meaning (s3c to s4a/s4b at 16.95 to 22.5s: the CORAX LLC hangar with a drone on its bench (stills/f0500.png) cuts to researchers, then to a drone flying survey lanes (stills/f0670.png). The pair says Corax's drone flew the surveys, which the brief forbids (C14 is Conway and Morino's work). s5b to s6a at 29.77s, dock to rule page, carries nothing either shot lacks)",
-   "route": "plan",
-   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
-  },
-  {
-   "rule": "sound_off_ease",
-   "problem": "judge: no on Sound-off test passes with ease, not barely (muted, the change rests on the spoken-word captions. At 23.0 to 26.3s Billmeier stands beside a blank tablet floating at three times his head size (stills/f0760.png), and at 0.0s a dock already sits at the town, so a muted viewer reads that docks exist now. It passes only barely, never with ease)",
-   "route": "plan",
-   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
-  },
-  {
-   "rule": "verb_objective_obstacle",
-   "problem": "judge: no on Every appearance has verb, objective and obstacle that make sense together (s5a at 25.33s: the planned verb 'looks up from his tablet at the mountain' and the action 'sketches a drone dock' aren't on screen. The tablet floats free of his hand and he faces it, not the mountain (stills/f0760.png). s4a at 18.67s: the researchers' verb 'walk up the slope' shows as two identical figures standing with stakes (stills/f0560.png))",
-   "route": "plan",
-   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
-  },
-  {
-   "rule": "moving_holds_one_focal",
-   "problem": "judge: no on Moving holds, one focal motion at a time (the held characters have no eyes or mouth (Higman at 14.5s, stills/f0435.png, held 2.0s; Billmeier at 25.33s, stills/f0760.png, held 3.2s), so the blink part of the C9 moving hold can't happen and the holds read as frozen cutouts)",
-   "route": "plan",
-   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
-  },
-  {
-   "rule": "j_l_cuts",
-   "problem": "judge: no on J or L cuts at scene changes (the scene sound starts on or after the picture cut: s1b ambience at 2.908 vs cut 2.9, s2a at 6.539 vs 6.467, s3c at 14.604 vs 14.6, s4b at 18.947 vs 18.933. No lead or carry-over at those scene changes)",
-   "route": "plan",
-   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
-  },
-  {
-   "rule": "pace_pause",
-   "problem": "judge: no on Voice pace 160 to 185 wpm with a pause before the payoff (voice_timing: 84 words in 34.31s of speech is 147 wpm, under 160. The 0.55s pause before line 6 at 29.01 to 29.56 is there, but the pace fails)",
-   "route": "voice",
-   "fix": "rewrite and re-voice the line (round 2), relock the word times, then replan its shots"
-  },
-  {
-   "rule": "length_l3",
-   "problem": "judge: no on Length within L3 (35.8s runtime, over the 35s L3 ceiling, with a 1.34s tail after 'sight' at 34.46)",
-   "route": "plan",
-   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
+   "rule": "JUDGE",
+   "problem": "the video-judge has not scored this cut",
+   "route": "rerender",
+   "fix": "have video-judge score the cut from its contact sheet, sampled frames and transcript, then run cut again"
   }
  ],
  "pass": false,
- "review_round": 2,
- "at": "2026-12-25T08:37:07Z",
+ "review_round": 3,
+ "at": "2026-12-25T08:58:14Z",
  "released_why": "review reached ten percent of the run's spend (owner, December 10th, 2026)",
  "released_at_cap": true,
  "released": {
   "video": "out/velocity/2026-12-24-velocity-3/reel.mp4",
-  "sha256": "79d7c510ae316d1def0b79ef848c4e91b7fee18bc2cc339d393a06d2a20d9f47",
+  "sha256": "83c6031610982ef6ab20772efc9b69d4cd872dba385b4f121cafca0c6f013f73",
   "voice_only": null,
   "voice_only_sha256": null,
   "square": "out/velocity/2026-12-24-velocity-3/reel_square.mp4",
-  "square_sha256": "5686a888e575382a3b48578fa3f62b15a4d60fc15c1d6b0daa3a1c8515876776",
+  "square_sha256": "373ba85870b1ec6602b8c1d1e9a4d849df1c0ed2817142708d9032a001a4fe55",
   "total": 0,
   "hard_fails": []
  },

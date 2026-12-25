@@ -1,0 +1,225 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="file:///home/user/alaskaaicarousels/assets/fonts/fonts.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#050B14}
+canvas#art{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:1}
+.abs{position:absolute;z-index:3}
+.mon{font-family:"JetBrains Mono",monospace;font-weight:500;text-transform:uppercase;letter-spacing:0.08em;font-variant-numeric:tabular-nums}
+.counter{right:80px;top:72px;font-size:28px;line-height:28px;color:#A9B6C2}
+.foot{left:80px;top:1284px;font-size:20px;line-height:20px;color:#46545F;text-transform:none;letter-spacing:0.04em}
+.ticker{left:80px;top:1240px;font-size:28px;line-height:28px;color:#FFC72C}
+.tag{left:80px;top:1206px;font-size:20px;line-height:20px;color:#A9B6C2}
+.rl{top:1124px;font-size:28px;line-height:28px;color:#A9B6C2;letter-spacing:0}
+h1{left:80px;top:116px;width:920px;height:300px;font-family:"Archivo",sans-serif;font-stretch:112%;font-weight:640;font-size:96px;line-height:1.0;letter-spacing:-0.02em;color:#F4F8FF}
+h1 .hollow{color:#F4F8FF;-webkit-text-fill-color:transparent;-webkit-text-stroke:2.5px #F4F8FF}
+</style></head>
+<body data-contacts='[{"what":"a white anchor token on the resin","shadow":[[436,889,26,10]],"ground":[[436,899,26,10]]},{"what":"the white floating unit on the resin","shadow":[[629,676,26,10]],"ground":[[629,684,26,10]]}]'
+ data-ink='[{"hex":"#FFC72C","means":"the open comment window","state":"present"}]'
+ data-scale='[{"what":"the route rail on the plinth edge","axis":"x","unit":"miles","from":[80,0],"to":[1000,11.4],"band":[1090,1118],"marks":[{"at":80,"means":"the Osprey Platform, where the route starts"}]}]'>
+<canvas id="art" width="2160" height="2700"></canvas>
+<h1 class="abs" id="hl">Up to 30 anchors.<br>About 250 acres.<br><span class="hollow">Not built yet.</span></h1>
+<div class="abs mon rl" style="left:88px">Platform</div>
+<div class="abs mon tag" data-decorative>Study model, types shown</div>
+<div class="abs mon ticker">Comments close January 15th</div>
+<div class="abs mon counter">01 / 09</div>
+<div class="abs mon foot" data-decorative>alaskaaihq.com</div>
+<script src="file:///home/user/alaskaaicarousels/assets/js/noise.js"></script>
+<script src="file:///home/user/alaskaaicarousels/assets/js/aktype.js"></script>
+<script src="file:///home/user/alaskaaicarousels/assets/js/akpost.js"></script>
+<script src="file:///home/user/alaskaaicarousels/assets/js/ak3d.js"></script>
+<script src="file:///home/user/alaskaaicarousels/assets/js/akstudy.js"></script>
+<script type="module">
+const P = AKSTUDY.PAL;
+window.renderReady = (async () => {
+  await document.fonts.ready;
+  AK.fitText(document.getElementById('hl'), { min: 78, max: 100, maxLines: 3 });
+  AK.reseed(AKSTUDY.SEED + 1);
+  const rnd = AK.rng(AKSTUDY.SEED + 1);
+  const cv = document.getElementById('art'), cx = cv.getContext('2d');
+  const THREE = await import('file:///home/user/alaskaaicarousels/assets/js/three.module.min.js');
+  const AKT = (await import('file:///home/user/alaskaaicarousels/assets/js/akthree.js')).init(THREE);
+  await new Promise(r => setTimeout(r, 0));
+  if (!AKT.webglOK()) { fallback(); return true; }
+
+  /* ---- the room and the plinth ------------------------------------------ */
+  const R = AKT.setup(cv, { w: 1080, h: 1350, exposure: 1.0, supersample: 3, bg: P.room });
+  AKT.frame(R, { from: [0, 0.62, 1.30], look: [0.05, 0.06, 0], fov: 30 });
+  const B = AKSTUDY.three(THREE, AKT);
+  const lamp = B.lamp(R, { intensity: 2.7, shadowSize: 0.75, fill: 0.55, env: 1.1 });
+
+  const HX = 0.11, HZ = -0.16;                 // the hull's centre on the resin
+  const ZF = 0.15, RES = 0.066, SED = 0.034;    // front edge, resin depth, sediment depth
+  const legsX = [-0.04, 0.0];                   // the platform's leg columns, for the phantom on the face
+  /* six buried flukes in the cut face, placed where the camera actually sees
+   * the face (pixel round 1: five of the six sat outside the frame). A line
+   * of constant y and z on the face projects linearly in x, so two projected
+   * points give the world x of any design-px column. */
+  const fA = AKT.projectPoint(R, -0.3, -0.07, ZF), fB = AKT.projectPoint(R, 0.4, -0.07, ZF);
+  const fluX = [140, 300, 470, 640, 810, 960].map(sx => -0.3 + (sx - fA.x) * 0.7 / (fB.x - fA.x));
+  const pl = B.plinth(R, { w: 2.2, d: 1.1, h: 0.112, zFront: ZF, texW: 2048, faceW: 6144, faceGlow: 0.95,
+    paintTop(g, W, H) {
+      /* cast resin over slate: a teal-slate ground, slow silt swirls, the lit pool round the hull */
+      g.fillStyle = '#0E1A24'; g.fillRect(0, 0, W, H);
+      const img = g.getImageData(0, 0, W, H), d = img.data;
+      const px = (HX / 2.2 + 0.5) * W, pz = ((HZ - (ZF - 1.1)) / 1.1) * H, Rp = 0.50 / 2.2 * W;
+      for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+        const u = x / W * 9, v = y / H * 4.5;
+        const swirl = AK.fbm2(u + 0.6 * AK.simplex2(v * 0.7, u * 0.4), v * 1.7, { octaves: 4 });
+        const r = Math.hypot(x - px, (y - pz) * 1.0) / Rp, m = Math.pow(2, -3 * r * r);
+        const k = (y * W + x) * 4, s = 0.5 + 0.5 * swirl;
+        /* the far slate falls off toward the back wall's value (round 1: a
+         * value step sat under the hollow line), smoothstep over the back 36 percent */
+        const fz = Math.min(1, y / (0.36 * H)), far = 0.22 + 0.78 * fz * fz * (3 - 2 * fz);
+        d[k]     = (14 + 22 * m + 7 * s * (0.4 + m)) * far;
+        d[k + 1] = (26 + 40 * m + 11 * s * (0.4 + m)) * far;
+        d[k + 2] = (36 + 50 * m + 12 * s * (0.4 + m)) * far;
+      }
+      g.putImageData(img, 0, 0);
+    },
+    paintFace(g, W, H) {
+      /* the inlet in section: resin water over hatched sediment, legs in phantom, six flukes buried flush */
+      const mx = x => (x / 2.2 + 0.5) * W, my = y => (-y / 0.112) * H;
+      const wg = g.createLinearGradient(0, 0, 0, my(-RES));
+      wg.addColorStop(0, '#4E6C6B'); wg.addColorStop(0.35, '#3A5658'); wg.addColorStop(1, '#16303A');
+      g.fillStyle = wg; g.fillRect(0, 0, W, my(-RES));
+      /* the meniscus: a lit line along the resin's top edge */
+      g.fillStyle = 'rgba(216,228,239,0.55)'; g.fillRect(0, 0, W, 3);
+      /* suspended silt in three planes */
+      for (let i = 0; i < 2600; i++) {
+        const x = rnd() * W, y = rnd() * my(-RES), s = 0.6 + rnd() * 2.2, a = 0.08 + rnd() * 0.22;
+        g.fillStyle = `rgba(190,214,210,${a})`; g.beginPath(); g.arc(x, y, s, 0, 6.283); g.fill();
+      }
+      const sy0 = my(-RES), sy1 = my(-RES - SED);
+      const sg = g.createLinearGradient(0, sy0, 0, sy1);
+      sg.addColorStop(0, '#22303A'); sg.addColorStop(1, '#141E27');
+      g.fillStyle = sg; g.fillRect(0, sy0, W, sy1 - sy0);
+      /* a wavering seabed line from fbm, then 45 degree hatch tightening with depth */
+      g.save(); g.beginPath(); g.moveTo(0, sy1);
+      for (let x = 0; x <= W; x += 8) g.lineTo(x, sy0 + 4 * AK.fbm2(x * 0.004, 3.1, { octaves: 3 }));
+      g.lineTo(W, sy1); g.closePath(); g.clip();
+      g.strokeStyle = 'rgba(58,74,82,0.85)'; g.lineWidth = 2;
+      for (let x = -H * 2; x < W; x += 14) { g.beginPath(); g.moveTo(x, sy1); g.lineTo(x + (sy1 - sy0), sy0); g.stroke(); }
+      g.restore();
+      g.fillStyle = '#0D1822'; g.fillRect(0, sy1, W, H - sy1);
+      /* the platform's legs under the water, phantom: dashed outlines, never an invented jacket */
+      g.setLineDash([14, 10]); g.strokeStyle = 'rgba(227,232,235,0.55)'; g.lineWidth = 3;
+      legsX.forEach(x => { const a = mx(x - 0.0034 * 1.0), b = mx(x + 0.0034); g.strokeRect(a, 6, b - a, sy0 + 6); });
+      g.setLineDash([]);
+      /* six flukes buried flush (pixel round 1): each sits wholly INSIDE the
+       * sediment, its top 8 texture px (about 5 design px) under the seabed
+       * line, so the hatch runs above and around it. A shaded wedge, lit
+       * arris on top, lee below, and the sediment hatch laid back over its
+       * lower body at 0.6 so it reads as set into the bed, not lying on it. */
+      fluX.forEach((x, i) => {
+        /* a fluke in section is a plate dipping into the bed at about 25
+         * degrees, its shank rising toward the seabed line but stopping under it */
+        const cxp = mx(x), top = sy0 + 16 + (i % 2) * 4, Lf = 78 + (i % 3) * 8, th = 8;
+        const dip = Math.min(sy1 - top - th - 4, Lf * 0.42);
+        const poly = [[cxp - Lf * 0.5, top], [cxp + Lf * 0.5, top + dip], [cxp + Lf * 0.5 - 4, top + dip + th], [cxp - Lf * 0.5 - 3, top + th]];
+        const path = () => { g.beginPath(); g.moveTo(poly[0][0], poly[0][1]); for (let k = 1; k < 4; k++) g.lineTo(poly[k][0], poly[k][1]); g.closePath(); };
+        /* the disturbed sediment over the buried plate, a slightly darker lens */
+        g.fillStyle = 'rgba(8,14,20,0.35)';
+        g.beginPath(); g.ellipse(cxp, top + dip * 0.5 + th * 0.5, Lf * 0.62, dip * 0.5 + th + 3, Math.atan2(dip, Lf), 0, 6.283); g.fill();
+        const fg = g.createLinearGradient(0, top, 0, top + dip + th);
+        fg.addColorStop(0, '#DCE3E8'); fg.addColorStop(0.5, '#AEB8BF'); fg.addColorStop(1, '#6C7880');
+        g.fillStyle = fg; path(); g.fill();
+        g.save(); path(); g.clip();
+        g.globalAlpha = 0.5; g.strokeStyle = 'rgba(26,37,48,1)'; g.lineWidth = 2;
+        for (let hx = cxp - Lf * 2; hx < cxp + Lf; hx += 14) { g.beginPath(); g.moveTo(hx, top + dip + th); g.lineTo(hx + dip + th, top); g.stroke(); }
+        g.restore();
+        g.strokeStyle = '#EEF3F6'; g.lineWidth = 2;
+        g.beginPath(); g.moveTo(poly[0][0], poly[0][1]); g.lineTo(poly[1][0], poly[1][1]); g.stroke();
+        /* the shank, from the plate's middle up and back, ending under the seabed line */
+        g.strokeStyle = 'rgba(206,214,220,0.7)'; g.lineWidth = 3;
+        g.beginPath(); g.moveTo(cxp - Lf * 0.05, top + dip * 0.45 + 2); g.lineTo(cxp - Lf * 0.55, sy0 + 5); g.stroke();
+      });
+    } });
+
+  /* a back wall far behind, under the lamp's spill */
+  const wallC = document.createElement('canvas'); wallC.width = 512; wallC.height = 512;
+  const wg2 = wallC.getContext('2d'), wgr = wg2.createRadialGradient(170, 330, 10, 170, 330, 420);
+  wgr.addColorStop(0, '#13243A'); wgr.addColorStop(0.5, '#0B1724'); wgr.addColorStop(1, '#060D17');
+  wg2.fillStyle = wgr; wg2.fillRect(0, 0, 512, 512);
+  const wallT = new THREE.CanvasTexture(wallC); wallT.colorSpace = THREE.SRGBColorSpace;
+  const wall = new THREE.Mesh(new THREE.PlaneGeometry(4.5, 2.2), new THREE.MeshBasicMaterial({ map: wallT }));
+  wall.position.set(0, 0.6, -1.35); R.scene.add(wall);
+
+  /* ---- the model: white floating unit, steel platform, thirty anchors ---- */
+  const ship = B.fsru({ len: 0.22 });
+  ship.position.set(HX, 0.0, HZ); ship.rotation.y = 0.06;
+  AKT.add(R, ship);
+  ship.updateMatrixWorld(true); AKT.contactAO(R, ship.children[0], { opacity: 0.6, spread: 1.12 });
+  const plat = B.platform({ scale: 1.0 });
+  plat.position.set(-0.02, 0, -0.07); plat.rotation.y = -0.2;
+  AKT.add(R, plat);
+
+  const toks = B.pattern(HX, HZ, 0.31, [330, 30, 150, 210], 18);
+  const legMat = new THREE.MeshStandardMaterial({ color: new THREE.Color('#E3E8EB').multiplyScalar(1.4), roughness: 0.8, emissive: new THREE.Color('#5A6670'), emissiveIntensity: 0.5 });
+  const tokMat = B.white({ roughness: 0.85 });
+  ship.updateMatrixWorld(true);
+  const fl = ship.userData.fairleads.map(f => new THREE.Vector3(f[0], f[1], f[2]).applyMatrix4(ship.matrixWorld));
+  /* which fairlead each quarter leaves from: bow pair west, stern pair east */
+  const lead = [fl[1], fl[3], fl[2], fl[0]];
+  const tokenMeshes = [];
+  toks.forEach(t => {
+    const f = lead[t.quarter];
+    const mid = [(f.x + t.x) / 2, 0.0035, (f.z + t.z) / 2];        // the leg sags to the resin
+    const leg = AKT.tube([[f.x, f.y, f.z], mid, [t.x, 0.0012, t.z]], 0.00072, legMat, { segments: 40, radial: 6 });
+    AKT.add(R, leg, { cast: true, receive: false });
+    const tk = B.token(0.0105, tokMat);
+    tk.position.set(t.x, 0.0, t.z); tk.rotation.y = -t.bearing + Math.PI;
+    AKT.add(R, tk); tokenMeshes.push(tk);
+    tk.updateMatrixWorld(true); AKT.contactAO(R, tk.children[0], { opacity: 0.7, spread: 1.5 });
+  });
+  /* the spread ring, phantom, larger than the frame on its east side (completed on 03) */
+  R.scene.add(B.ring(HX, HZ, 0.31, { width: 0.0016, opacity: 0.55, dash: 0.009, gap: 0.006 }));
+
+  const snap = await AKT.snapshot(R);
+  if (!snap.ok) { fallback(); return true; }
+  cx.setTransform(2, 0, 0, 2, 0, 0);
+
+  /* ---- thin lens: the back wall and the far plinth soften ---------------- */
+  (function lens() {
+    const off = document.createElement('canvas'); off.width = 2160; off.height = 2700;
+    const oc = off.getContext('2d');
+    oc.filter = 'blur(10px)'; oc.drawImage(cv, 0, 0);
+    oc.filter = 'none'; oc.globalCompositeOperation = 'destination-in';
+    const mg = oc.createLinearGradient(0, 0, 0, 2700);
+    mg.addColorStop(0, 'rgba(0,0,0,1)'); mg.addColorStop(0.27, 'rgba(0,0,0,1)'); mg.addColorStop(0.37, 'rgba(0,0,0,0)'); mg.addColorStop(1, 'rgba(0,0,0,0)');
+    oc.fillStyle = mg; oc.fillRect(0, 0, 2160, 2700);
+    cx.save(); cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(off, 0, 0); cx.restore();
+  })();
+
+  /* ---- the plinth's front edge and the route rail ------------------------ */
+  AKSTUDY.fascia(cx, { seed: 1 });
+  AKSTUDY.table(cx, { scale: 2 });
+  AKSTUDY.rail(cx, { segs: [[0, 11.4, 'phantom']], ticks: [[0, 'snow']], ring: 0 });
+
+  AKPOST.grade(cx, { w: 1080, h: 1350, exposure: -0.04, saturation: 1.0, contrast: 1.08, lift: [0.004, 0.008, 0.014], gain: [0.99, 1.0, 1.02], vignette: 0.22, bloom: { threshold: 0.8, strength: 0.18, radius: 7 }, grain: { amount: 0.04, size: 1, seed: AKSTUDY.SEED + 1 }, dither: true });
+
+  /* ---- declarations, measured from where the parts drew ----------------- */
+  const pts = toks.map(t => { const p = AKT.projectPoint(R, t.x, 0.003, t.z); return [Math.round(p.x * 10) / 10, Math.round(p.y * 10) / 10]; });
+  const fpts = fluX.map(x => { const p = AKT.projectPoint(R, x, -RES - 0.012, ZF); return [Math.round(p.x * 10) / 10, Math.round(p.y * 10) / 10]; });
+  window.__akAssert = [{ what: '30 drag-embedment anchors, one white token each', expect: 30, points: pts, unit: 'marks' },
+                       { what: 'six flukes buried in the cut face', expect: 6, points: fpts, unit: 'marks' }];
+  const sb = AKT.screenBox(R, ship, { pad: 2 }), pb = AKT.screenBox(R, plat, { pad: 2 });
+  window.__akMotifs = [
+    { what: 'the white floating unit, the model of what is not built', rect: [Math.round(sb.x), Math.round(sb.y), Math.round(sb.w), Math.round(sb.h)] },
+    { what: 'the steel Osprey Platform, the part that exists', rect: [Math.round(pb.x), Math.round(pb.y), Math.round(pb.w), Math.round(pb.h)] }
+  ];
+  window.__s01 = { ship: sb, plat: pb };
+  return true;
+
+  function fallback() {
+    /* designed Canvas fallback: the same camera through AK3D painter's solids */
+    cx.setTransform(2, 0, 0, 2, 0, 0);
+    cx.fillStyle = P.room; cx.fillRect(0, 0, 1080, 1350);
+    const cam = AK3D.camera({ pos: [0, 0.62, 1.30], yaw: 0, pitch: -0.407, fov: 30, w: 1080, h: 1350 });
+    AKSTUDY.pool(cx, 657, 660, 520, 230, P.pool, 0.9);
+    cx.fillStyle = '#E3E8EB'; cx.beginPath(); cx.ellipse(657, 630, 180, 26, 0, 0, 6.283); cx.fill();
+    cx.fillStyle = P.steel; cx.beginPath(); cx.moveTo(380, 640); cx.lineTo(460, 600); cx.lineTo(470, 560); cx.lineTo(390, 590); cx.closePath(); cx.fill();
+    AKSTUDY.fascia(cx); AKSTUDY.table(cx); AKSTUDY.rail(cx, { segs: [[0, 11.4, 'phantom']], ticks: [[0, 'snow']], ring: 0 });
+  }
+})();
+</script></body></html>

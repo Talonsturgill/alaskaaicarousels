@@ -1,99 +1,133 @@
-// Long section of the six existing steel lines. s4-a: the six light one after another, landing on
-// "pipelines", then the subsea three are named. s4-b: insert on the landfall, the onshore three carry
-// the light ashore on "ashore". Lines are schematic, sizes not claimed.
+// The six existing steel lines (APPLY-1). s4-a: a section that tilts down on "So" from the s3-a topsides
+// along the legs to the seabed; BUILT on "existing"; three subsea strokes brighten in sequence, peaking on
+// "pipelines" + 0.25; THREE SUBSEA / ABOUT / 2 MI on "under". s4-b: an overhead plan of the landfall, the
+// three lit subsea strokes meet a tie in block, and on "ashore" + 0.07 three separate onshore strokes
+// brighten inland past a 24 px break; THREE / ONSHORE / ABOUT / 1.7 MI inside x 520 to 860.
 import React from 'react';
 import {H, W} from '../core';
 import type {Cam, FilmData, NShot} from '../core';
 import type {RScene} from '../World';
-import {RoomLight} from './V143Room';
-import {C, MONO_F, after, cl, easeInOut, easeOut, mix, toward, wordF} from './V143Common';
+import {Caustics, Lbl, Motes} from './V143Room';
+import {Sea, Topsides, WL} from './V143Platform';
+import {C, T, after, backOut, cl, easeInOut, easeOut, mix, toward, wordF} from './V143Common';
 
 type Props = {film: FilmData; shot: NShot; frame: number; cam: Cam; scene: RScene};
 
-const SHORE_X = 600;
-const BED_Y = 820;
-const GROUND_Y = 690;
-const subPath = (k: number) => `M 210 ${BED_Y - 6 + k * 16} L 470 ${BED_Y - 6 + k * 16} Q 560 ${BED_Y - 6 + k * 16} ${SHORE_X} ${GROUND_Y + 20 + k * 16}`;
-const onPath = (k: number) => `M ${SHORE_X} ${GROUND_Y + 20 + k * 16} L 1000 ${GROUND_Y + 20 + k * 16}`;
+const BED = 1660; // seabed in section coordinates
+const UNLIT = '#2A3239';
+const LIT = '#DCE7F1';
+const strokeCol = (k: number) => {
+  const a = [0x2a, 0x32, 0x39];
+  const b = [0xdc, 0xe7, 0xf1];
+  return `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * k)).join(',')})`;
+};
 
-const V143Lines: React.FC<Props> = ({film, shot, frame}) => {
-  const id = shot.shot_id;
-  const t = (frame - shot.from) / Math.max(1, shot.dur);
-  const pipesF = wordF(film, 'l4', 'pipelines') + 9;
-  const subF = wordF(film, 'l4', 'under');
-  const ashoreF = wordF(film, 'l4', 'ashore') + 2;
-  // six lights, one per line, the sixth on "pipelines"
-  const lit = (i: number) => (id === 's4-a' ? easeOut(cl((frame - (pipesF - (5 - i) * 6 - 6)) / 6)) : 1);
-  const subLab = id === 's4-a' ? easeOut(after(frame, subF + 3, 0.3)) : 1;
-  const pulse = id === 's4-b' ? easeInOut(toward(frame, ashoreF, 0.6)) : 0;
-  const z = id === 's4-a' ? 1 : mix(2.0, 2.12, easeInOut(t));
-  const fx = id === 's4-a' ? mix(530, 560, easeInOut(t)) : SHORE_X + 40;
-  const fy = id === 's4-a' ? 720 : GROUND_Y + 40;
-  const pipe = (d: string, i: number, k: number) => (
-    <g key={`${i}`}>
-      <path d={d} stroke="#1E252B" strokeWidth={12} fill="none" />
-      <path d={d} stroke={lit(i) > 0 ? C.steel : C.steelDark} strokeWidth={9} fill="none" opacity={mix(0.35, 1, lit(i))} />
-      <path d={d} stroke={C.key} strokeWidth={2} fill="none" opacity={0.6 * lit(i)} transform="translate(0,-3)" />
+const Section: React.FC<{film: FilmData; shot: NShot; frame: number}> = ({film, shot, frame}) => {
+  const soF = wordF(film, 'l4', 'So');
+  const peakF = wordF(film, 'l4', 'pipelines') + 8;
+  const exF = wordF(film, 'l4', 'existing') + 4;
+  const underF = wordF(film, 'l4', 'under') + 4;
+  const tilt = easeInOut(cl((frame - shot.from) / Math.max(1, peakF - 6 - shot.from)));
+  const oy = mix(0, 820, tilt);
+  const lit = (k: number) => easeOut(cl((frame - (peakF - (2 - k) * 6 - 5)) / 5));
+  const builtP = backOut(cl((frame - exF + 5) / 6));
+  const subP = backOut(cl((frame - underF + 5) / 6));
+  return (
+    <g>
+      <g transform={`translate(0,${-oy})`}>
+        <Sea frame={frame} top={WL} />
+        <Motes frame={frame} x={0} y={WL + 60} w={W} h={BED - WL - 80} n={30} op={0.2} />
+        {/* legs to the seabed, steel */}
+        {[250, 330, 470, 550].map((x) => (
+          <line key={x} x1={x} y1={WL} x2={x + (x < 400 ? -60 : 60)} y2={BED} stroke={C.steel} strokeWidth={14} />
+        ))}
+        {[0, 1, 2, 3].map((i) => (
+          <line key={`x${i}`} x1={240 - i * 12} y1={WL + 120 + i * 200} x2={560 + i * 12} y2={WL + 300 + i * 200} stroke={C.steelDark} strokeWidth={6} />
+        ))}
+        <Topsides />
+        {/* seabed and sediment to the foot of the frame */}
+        <rect x={-100} y={BED} width={1280} height={1400} fill={C.sed} />
+        {Array.from({length: 40}, (_, i) => (
+          <line key={`h${i}`} x1={-100 + i * 34} y1={BED + 20} x2={-60 + i * 34} y2={BED + 1400} stroke={C.hatch} strokeWidth={3} opacity={0.6} />
+        ))}
+        <line x1={-100} y1={BED} x2={1280} y2={BED} stroke={C.label} strokeWidth={4} />
+        {/* three subsea lines from the legs toward shore, off the right edge */}
+        {[0, 1, 2].map((k) => {
+          const y = BED - 14 - k * 22;
+          const l = lit(k);
+          return (
+            <g key={k}>
+              <path d={`M ${530 + k * 20} ${BED - 40} Q ${600 + k * 20} ${y} ${700} ${y} L 1200 ${y}`} stroke="#11171C" strokeWidth={18} fill="none" />
+              <path d={`M ${530 + k * 20} ${BED - 40} Q ${600 + k * 20} ${y} ${700} ${y} L 1200 ${y}`} stroke={strokeCol(l)} strokeWidth={12} fill="none" />
+            </g>
+          );
+        })}
+      </g>
+      <g opacity={cl((frame - exF + 5) / 3)} transform={`translate(160,840) scale(${mix(0.7, 1, cl(builtP))}) translate(-160,-840)`}>
+        <rect x={600} y={790} width={230} height={78} rx={8} fill={C.room} stroke={C.steel} strokeWidth={4} />
+        <Lbl x={715} y={849} text="BUILT" anchor="middle" />
+      </g>
+      <g opacity={cl((frame - underF + 5) / 3)} transform={`translate(0,${(1 - cl(subP)) * 14})`}>
+        <Lbl x={160} y={330} text="THREE SUBSEA" />
+        <Lbl x={160} y={400} text="ABOUT" />
+        <Lbl x={160} y={520} text="2 MI" size={T.key} />
+      </g>
     </g>
   );
+};
+
+const Landfall: React.FC<{film: FilmData; shot: NShot; frame: number}> = ({film, shot, frame}) => {
+  const t = (frame - shot.from) / Math.max(1, shot.dur);
+  const ashF = wordF(film, 'l4', 'ashore') + 2;
+  const on = (k: number) => easeOut(cl((frame - (ashF - (2 - k) * 2 - 6)) / 6));
+  const labF = ashF + 7;
+  const labP = backOut(cl((frame - labF + 5) / 6));
+  const z = mix(1.0, 1.04, easeInOut(t));
+  const SHORE = 470;
+  const BLOCK = {x: 400, y: 640, w: 70, h: 190};
   return (
-    <>
-    <svg width={W} height={H} style={{position: 'absolute', left: 0, top: 0}}>
-      <defs>
-        <linearGradient id="v143lw" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor={C.resin} stopOpacity={0.5} />
-          <stop offset="100%" stopColor={C.cut} />
-        </linearGradient>
-        <pattern id="v143lh" width="20" height="20" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
-          <rect width="20" height="20" fill={C.sed} />
-          <line x1="0" y1="0" x2="0" y2="20" stroke={C.hatch} strokeWidth="3" />
-        </pattern>
-        <pattern id="v143soil" width="24" height="24" patternUnits="userSpaceOnUse">
-          <rect width="24" height="24" fill={C.soil2} />
-          <circle cx="6" cy="8" r="2" fill={C.soil1} />
-          <circle cx="17" cy="18" r="2.5" fill={C.soil1} />
-        </pattern>
-        <linearGradient id="v143pulse" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stopColor={C.key} stopOpacity={0} />
-          <stop offset="50%" stopColor={C.snow} stopOpacity={0.95} />
-          <stop offset="100%" stopColor={C.key} stopOpacity={0} />
-        </linearGradient>
-      </defs>
-      <rect width={W} height={H} fill={C.room} />
-      <g transform={`translate(540,720) scale(${z}) translate(${-fx},${-fy})`}>
-        {/* water over the seabed, then the shore and the ground */}
-        <path d={`M 80 560 L ${SHORE_X - 20} 560 L ${SHORE_X - 20} ${GROUND_Y} L ${SHORE_X} ${GROUND_Y} L ${SHORE_X} 1080 L 80 1080 Z`} fill="url(#v143lw)" />
-        <path d={`M 80 ${BED_Y} L 470 ${BED_Y} Q 560 ${BED_Y} ${SHORE_X} ${GROUND_Y} L 1000 ${GROUND_Y} L 1000 1080 L 80 1080 Z`} fill="url(#v143lh)" />
-        <path d={`M ${SHORE_X} ${GROUND_Y} L 1000 ${GROUND_Y} L 1000 1080 L ${SHORE_X + 40} 1080 Q ${SHORE_X - 10} 900 ${SHORE_X} ${GROUND_Y} Z`} fill="url(#v143soil)" />
-        <line x1={80} y1={560} x2={SHORE_X - 20} y2={560} stroke={C.label} strokeWidth={2} opacity={0.6} />
-        <path d={`M 80 ${BED_Y} L 470 ${BED_Y} Q 560 ${BED_Y} ${SHORE_X} ${GROUND_Y} L 1000 ${GROUND_Y}`} stroke={C.label} strokeWidth={3} fill="none" />
-        {/* platform topsides at the left, steel, legs phantom */}
-        <rect x={130} y={470} width={130} height={30} fill={C.steel} />
-        <rect x={146} y={430} width={60} height={40} fill={C.steelDark} />
-        {[150, 240].map((x) => (
-          <line key={x} x1={x} y1={500} x2={x} y2={BED_Y} stroke={C.steel} strokeWidth={5} strokeDasharray="9 8" opacity={0.5} />
-        ))}
-        {[0, 1, 2].map((k) => pipe(subPath(k), k, k))}
-        {[0, 1, 2].map((k) => pipe(onPath(k), k + 3, k))}
-        {pulse > 0 && pulse < 1 && [0, 1, 2].map((k) => (
-          <rect key={`p${k}`} x={mix(SHORE_X - 60, 860, pulse)} y={GROUND_Y + 12 + k * 16} width={90} height={14} fill="url(#v143pulse)" />
-        ))}
-        <text x={SHORE_X + 14} y={GROUND_Y - 18} fill={C.label} fontFamily={MONO_F} fontSize={id === 's4-a' ? 36 : 22} fontWeight={600}>SHORE</text>
-        <g opacity={id === 's4-a' ? subLab : 0}>
-          <text x={340} y={id === 's4-a' ? 640 : 760} fill={C.snow} fontFamily={MONO_F} fontSize={id === 's4-a' ? 46 : 24} fontWeight={600} textAnchor="middle">THREE SUBSEA</text>
-          <text x={340} y={id === 's4-a' ? 694 : 786} fill={C.label} fontFamily={MONO_F} fontSize={id === 's4-a' ? 40 : 20} textAnchor="middle">ABOUT 2 MI</text>
-        </g>
-        {id === 's4-b' && (
-          <g>
-            <text x={SHORE_X + 60} y={GROUND_Y + 96} fill={C.snow} fontFamily={MONO_F} fontSize={24} fontWeight={600}>THREE ONSHORE</text>
-            <text x={SHORE_X + 60} y={GROUND_Y + 122} fill={C.label} fontFamily={MONO_F} fontSize={20}>ABOUT 1.7 MI</text>
+    <g transform={`translate(540,760) scale(${z}) translate(-540,-760)`}>
+      {/* water to the left, land to the right, both to the foot of the frame */}
+      <rect x={-100} y={-100} width={SHORE + 100} height={2200} fill={C.cut} />
+      <Caustics frame={frame} x={-100} y={0} w={SHORE + 80} h={1920} n={20} op={0.3} amp={14} color="#5E7F86" speed={0.14} />
+      <path d={`M ${SHORE} -100 Q ${SHORE + 30} 400 ${SHORE - 10} 760 T ${SHORE + 10} 2100 L 1300 2100 L 1300 -100 Z`} fill={C.soil2} />
+      {Array.from({length: 70}, (_, i) => (
+        <circle key={i} cx={SHORE + 40 + ((i * 97) % 640)} cy={(i * 173) % 1900} r={4 + (i % 3)} fill={C.soil1} />
+      ))}
+      <path d={`M ${SHORE} -100 Q ${SHORE + 30} 400 ${SHORE - 10} 760 T ${SHORE + 10} 2100`} stroke={C.label} strokeWidth={4} fill="none" />
+      {/* three lit subsea strokes into the tie in block */}
+      {[0, 1, 2].map((k) => (
+        <line key={`s${k}`} x1={-100} y1={BLOCK.y + 40 + k * 55} x2={BLOCK.x} y2={BLOCK.y + 40 + k * 55} stroke={LIT} strokeWidth={14} />
+      ))}
+      <rect x={BLOCK.x} y={BLOCK.y} width={BLOCK.w} height={BLOCK.h} rx={6} fill={C.steel} stroke={C.steelDark} strokeWidth={4} />
+      {/* three separate onshore strokes, a 24 px break past the block */}
+      {[0, 1, 2].map((k) => {
+        const y = BLOCK.y + 40 + k * 55;
+        const x0 = BLOCK.x + BLOCK.w + 24;
+        const l = on(k);
+        const ey = 880 + k * 110;
+        const d = `M ${x0} ${y} L ${x0 + 90} ${y} Q ${x0 + 200} ${y} ${x0 + 240} ${mix(y, ey, 0.5)} T ${1200} ${ey + (y - ey) * 0.1}`;
+        return (
+          <g key={`o${k}`}>
+            <path d={d} stroke="#11171C" strokeWidth={20} fill="none" />
+            <path d={d} stroke={strokeCol(l)} strokeWidth={14} fill="none" />
           </g>
-        )}
+        );
+      })}
+      <g opacity={cl((frame - labF + 5) / 3)} transform={`translate(0,${(1 - cl(labP)) * 14})`}>
+        <Lbl x={560} y={330} text="THREE" />
+        <Lbl x={560} y={396} text="ONSHORE" />
+        <Lbl x={560} y={462} text="ABOUT" />
+        <Lbl x={560} y={528} text="1.7 MI" />
       </g>
-      <text x={540} y={1100} fill={C.label} fontFamily={MONO_F} fontSize={36} textAnchor="middle" opacity={0.8}>EXISTING LINES, SCHEMATIC</text>
-    </svg>
-    <RoomLight frame={frame} top={1150} />
-    </>
+    </g>
   );
 };
+
+const V143Lines: React.FC<Props> = ({film, shot, frame}) => (
+  <svg width={W} height={H} style={{position: 'absolute', left: 0, top: 0}}>
+    <rect width={W} height={H} fill={C.room} />
+    {shot.shot_id === 's4-a' ? <Section film={film} shot={shot} frame={frame} /> : <Landfall film={film} shot={shot} frame={frame} />}
+  </svg>
+);
 export default V143Lines;

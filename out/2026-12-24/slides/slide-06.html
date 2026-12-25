@@ -10,12 +10,12 @@ canvas#art{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:1}
 .foot{left:80px;top:1284px;font-size:20px;line-height:20px;color:#46545F;text-transform:none;letter-spacing:0.04em}
 .ticker{left:80px;top:1240px;font-size:28px;line-height:28px;color:#FFC72C}
 .tag{left:80px;top:1206px;font-size:20px;line-height:20px;color:#A9B6C2}
-.rl{top:1124px;font-size:28px;line-height:28px;color:#A9B6C2}
+.rl{top:1124px;font-size:28px;line-height:28px;color:#A9B6C2;letter-spacing:0}
 h2{left:80px;top:110px;width:920px;font-family:"Archivo",sans-serif;font-stretch:112%;font-weight:640;font-size:80px;line-height:1.0;letter-spacing:-0.02em;color:#F4F8FF}
-.body{left:80px;top:290px;width:840px;font-family:"Archivo",sans-serif;font-stretch:100%;font-weight:420;font-size:34px;line-height:1.36;color:#DCE4EC}
+.body{text-wrap:pretty;left:80px;top:290px;width:840px;font-family:"Archivo",sans-serif;font-stretch:100%;font-weight:420;font-size:34px;line-height:1.36;color:#DCE4EC}
 .dim{font-size:28px;line-height:28px;color:#F4F8FF}
 </style></head>
-<body data-contacts='[{"what":"the timber skid under the joint","shadow":[[466,975,26,10]],"ground":[[403,975,26,10]]}]'
+<body data-contacts='[{"what":"the timber skid under the joint","shadow":[[431,1022,26,10]],"ground":[[341,1022,26,10]]}]'
  data-ink='[{"hex":"#FFC72C","means":"the open comment window","state":"present"}]'
  data-scale='[{"what":"the route rail on the plinth edge","axis":"x","unit":"miles","from":[80,0],"to":[1000,11.4],"band":[1090,1118],"marks":[{"at":378.6,"means":"milepost 3.7, where the new line starts"},{"at":1000,"means":"milepost 11.4, where the new line ends"}]}]'>
 <canvas id="art" width="2160" height="2700"></canvas>
@@ -49,14 +49,20 @@ window.renderReady = (async () => {
   if (!AKT.webglOK()) { flat(); return true; }
 
   const R = AKT.setup(cv, { w: 1080, h: 1350, exposure: 1.0, supersample: 3, softShadows: 5, bg: P.room });
-  R.scene.fog = new THREE.FogExp2(new THREE.Color(P.room), 0.32);
-  AKT.frame(R, { from: [0.05, 0.30, 0.95], look: [-0.12, 0.085, 0], fov: 30 });
+  /* round 1: the white lee went saturated navy (L* about 12, target 62) under dense
+     room fog and a blue sky fill, and the pipe cast nothing on the strip. Thinner fog,
+     a ground bounce from the snow, the key's target moved so the cast falls forward
+     onto the visible strip, and the look raised so the pipe enters near 05's exit, y 760 */
+  R.scene.fog = new THREE.FogExp2(new THREE.Color(P.room), 0.18);
+  AKT.frame(R, { from: [0.05, 0.30, 0.95], look: [-0.12, 0.105, 0], fov: 30 });
   const B = AKSTUDY.three(THREE, AKT);
-  B.lamp(R, { intensity: 3.0, shadowSize: 0.7, fill: 0.5, env: 1.0, dist: 3, target: [-0.1, 0, -0.1] });
+  B.lamp(R, { intensity: 3.0, shadowSize: 0.9, fill: 0.4, env: 1.0, dist: 3, target: [-0.4, 0, 0.1] });
+  R.scene.add(new THREE.HemisphereLight(new THREE.Color('#D8E4EF'), new THREE.Color('#4A5862'), 0.55));
+  { const up = new THREE.DirectionalLight(new THREE.Color('#A8B4BC'), 0.9); up.position.set(0.2, -0.3, 1.0); R.scene.add(up); }   /* light back off the snow, from below front */
 
   /* the right-of-way: straight under the joint, then bending away into the distance */
   const ZF = 0.12, DEP = 3.0, WD = 3.2, HP = 0.10;
-  const path = [[-1.2, 0], [0.05, 0], [0.26, -0.35], [0.22, -1.0], [0.02, -1.8], [-0.25, -2.8]];
+  const path = [[-1.2, 0], [0.05, 0], [0.35, -0.6], [0.7, -1.6], [1.0, -2.8]];   /* straight away to the upper right (round 1: it curled into an oval) */
   const curve = new THREE.CatmullRomCurve3(path.map(p => new THREE.Vector3(p[0], 0, p[1])), false, 'centripetal');
   const cps = curve.getSpacedPoints(400);
   B.plinth(R, { w: WD, d: DEP, h: HP, zFront: ZF, x: 0, texW: 4096, faceW: 6144, faceGlow: 0.9,
@@ -77,10 +83,12 @@ window.renderReady = (async () => {
       trace(); g.strokeStyle = 'rgba(58,74,82,0.9)'; g.lineWidth = 0.26 / WD * W; g.stroke();
       g.restore();
       /* value noise and a snow stipple of 2,400 dots on the strip */
-      for (let i = 0; i < 2400; i++) {
+      /* snow grain: fine dots and short smears (round 1: big flat discs read as sprinkles) */
+      for (let i = 0; i < 6000; i++) {
         const p = cps[Math.floor(rnd() * cps.length)], off = (rnd() - 0.5) * 0.32;
         const tx = X(p.x) + off / WD * W * 0.3, tz = Z(p.z) + off / DEP * H * 0.95;
-        g.fillStyle = `rgba(216,228,239,${0.15 + rnd() * 0.35})`; g.beginPath(); g.arc(tx, tz, 1 + rnd() * 2.6, 0, 6.283); g.fill();
+        g.fillStyle = `rgba(216,228,239,${0.12 + rnd() * 0.3})`; g.beginPath(); g.arc(tx, tz, 0.6 + rnd() * 1.2, 0, 6.283); g.fill();
+        if (i % 3 === 0) { g.fillStyle = 'rgba(216,228,239,0.06)'; g.fillRect(tx - 3, tz, 6, 1.5); }
       }
       for (let i = 0; i < 900; i++) {
         const p = cps[Math.floor(rnd() * cps.length)], off = (rnd() - 0.5) * 0.3;
@@ -89,16 +97,20 @@ window.renderReady = (async () => {
       /* the strip's two edges, a snow berm thrown by the clearing */
       [-1, 1].forEach(s => { g.beginPath(); cps.forEach((p, i) => { const q = cps[Math.min(cps.length - 1, i + 1)], dx = q.x - p.x, dz = q.z - p.z, l = Math.hypot(dx, dz) || 1, nx = -dz / l, nz = dx / l;
         const x = X(p.x + s * nx * 0.185), z = Z(p.z + s * nz * 0.185); i ? g.lineTo(x, z) : g.moveTo(x, z); });
-        g.strokeStyle = 'rgba(200,214,224,0.16)'; g.lineWidth = 5; g.stroke(); });
+        g.save(); g.filter = 'blur(2px)'; g.strokeStyle = 'rgba(200,214,224,0.08)'; g.lineWidth = 5; g.stroke(); g.restore(); });
     },
     paintFace(g, W, H) {
       /* soil strata in section, darker and more hatched with depth */
-      const cols = ['#3B342B', '#352F27', '#2F2A24', '#2A2722'];
-      cols.forEach((c, i) => { g.fillStyle = c; g.beginPath(); g.moveTo(0, H * i / 4);
-        for (let x = 0; x <= W; x += 20) g.lineTo(x, H * i / 4 + 12 * AK.fbm2(x * 0.0015, i * 2.3, { octaves: 3 }));
-        g.lineTo(W, H); g.lineTo(0, H); g.closePath(); g.fill(); });
+      /* round 1: values too close to separate, and the hatch was clipped to straight
+         quarters across wavy strata. Wider values, and each hatch pass clipped to its
+         own stratum's wavy polygon so the marks follow the form */
+      const cols = ['#4A4034', '#3B342B', '#2E2924', '#221F1B'];
+      const topOf = (i, x) => i >= 4 ? H : H * i / 4 + (i ? 12 * AK.fbm2(x * 0.0015, i * 2.3, { octaves: 3 }) : 0);
+      const band = i => { g.beginPath(); g.moveTo(0, topOf(i, 0)); for (let x = 0; x <= W; x += 20) g.lineTo(x, topOf(i, x));
+        for (let x = W; x >= 0; x -= 20) g.lineTo(x, topOf(i + 1, x)); g.closePath(); };
+      cols.forEach((c, i) => { g.fillStyle = c; band(i); g.fill(); });
       for (let i = 0; i < 4; i++) {
-        g.save(); g.beginPath(); g.rect(0, H * i / 4, W, H / 4); g.clip();
+        g.save(); band(i); g.clip();
         g.strokeStyle = 'rgba(75,66,53,0.7)'; g.lineWidth = 2.5;
         for (let x = -H; x < W; x += 34 - i * 6) { g.beginPath(); g.moveTo(x, H); g.lineTo(x + H, 0); g.stroke(); }
         g.restore();
@@ -108,7 +120,7 @@ window.renderReady = (async () => {
 
   /* ---- the joint: one length of new 12-inch line pipe, matte white ---- */
   const RS = 0.055, SK = 0.016, YC = SK + RS, X1 = -0.03, X0 = -1.4;
-  const white = B.white({ roughness: 0.82 });
+  const white = B.white({ roughness: 0.82 }); white.envMapIntensity = 0.35;
   const body = new THREE.Mesh(new THREE.CylinderGeometry(RS, RS, X1 - X0 - 0.006, 96, 1, true), white);
   body.rotation.z = Math.PI / 2; body.position.set((X0 + X1 - 0.006) / 2, YC, 0); AKT.add(R, body);
   /* the girth-weld bevel: a 37.5 degree chamfer to a narrow land */
@@ -136,7 +148,7 @@ window.renderReady = (async () => {
   const skids = [-0.50, -0.14].map(x => {
     const s = new THREE.Mesh(new THREE.BoxGeometry(0.045, SK, 0.22), [side, side, side, side, endM, endM]);
     s.position.set(x, SK / 2, 0); AKT.add(R, s); s.updateMatrixWorld(true);
-    AKT.contactAO(R, s, { opacity: 0.6, spread: 1.25 });
+    AKT.contactAO(R, s, { opacity: 0.85, spread: 1.25 });
     return s;
   });
 

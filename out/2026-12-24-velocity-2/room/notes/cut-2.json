@@ -2,111 +2,89 @@
  "stage": "cut",
  "cut_round": 2,
  "video": "out/velocity/2026-12-24-velocity-2/reel.mp4",
- "sha256": "005d5b8ee5f3358436156c9598a256ab572ef2e51f081f4360d5740f3d0102c2",
+ "sha256": "3bd22054bae761816bacb8c7a8a926fd42b2b8750a200404c57f694138670237",
  "voice_only_sha256": null,
  "voice_only": null,
- "square_sha256": "5a6589c902595ec05b19c3ccaa9e6f5fc603d6c53de424bbaeff8c655da34a26",
+ "square_sha256": "342fb5b006ed1decb5534acf063097267c891e3f964daa4d098997b6bf561b8c",
  "square": "out/velocity/2026-12-24-velocity-2/reel_square.mp4",
- "plan_sha": "5f8ac2cd1e568d29c016b27a3358dfe0a33d8b8da47eb12581c471777ec63316",
- "voice_sha": "6f76637e70b685022c803ad686be924a029213a0a1767a82c030bad7970464f1",
- "total": 58,
+ "plan_sha": "7887917637569a6ed9c397afa2065ac16ebc158a6d717392e7e5583244b51e8b",
+ "voice_sha": "c0a8a71daf91161f9fdc1899b1d4efb11677ee08e5a76ad56699828326a6fd2e",
+ "total": 66,
  "bar": 85,
  "hard_fails": [
-  "A9",
-  "S2",
-  "T4",
   "T5"
  ],
- "transcript_match": 0.947,
+ "transcript_match": 0.954,
  "fixes": [
   {
-   "rule": "S2",
-   "problem": "judge hard fail S2: Two non-causal links in a row. 'Still, in a separate April offer' adds an unrelated record that the producer keeps apart on purpose (and also), then 'Now bids for that hookup are due' goes back to the bid without following from it (and then). The BUT labels on both are cosmetic",
-   "route": "beats",
-   "fix": "rebreak the story (round 1): five to eight beats linked by BUT or THEREFORE, then re-voice and replan"
-  },
-  {
-   "rule": "A9",
-   "problem": "judge hard fail A9: real_ending false and fade_s 1.92: the last 2s fade a sustained section of bff_hella instead of holding its real ending. bed_last_20_lufs -23.9 against bed_first_80 -19.6",
-   "route": "remix",
-   "fix": "remix the sound (bed from frame 0, voice 18 LU over the music and at least 10 over it between the lines, -16 LUFS, real ending) and render again"
-  },
-  {
-   "rule": "T4",
-   "problem": "judge hard fail T4: Text outside x 120 to 900. The 'PLANNED REACTOR' legend reaches about x 978 (f0235). The notice 'EIE490 MICROREACTOR' reaches about x 1040 and the page runs off the frame edge (f0350 and f0870). The REACTOR box reaches about x 962 and 'MICROGRID' about x 990, with 'COAL CHPP' starting at about x 90 (f0470). 'REACTOR SITE' reaches about x 1018 and 'BASE GRID' starts at about x 62 (f0545). 'UNDERGROUND' starts at about x 102 (f0625). The APRIL stamp is cut off at x 1080 (f0680)",
-   "route": "retime",
-   "fix": "re-time the named shots, captions or effects to the word times and render again"
-  },
-  {
    "rule": "T5",
-   "problem": "judge hard fail T5: Text under 48 px. The ILLUSTRATION chip's letters are about 18 px tall in a 36 px chip at x 713 to 900, y 252 to 288, on every frame (the handoff admits about 24 px). The notice lines 'W911KB27RWP09' and 'SYNCHRONIZATION EIELSON AFB 99702' are about 20 px cap height (f0000). 'ILLUSTRATIVE LAYOUT' is about 22 px (f0545). The April notice rows are about 16 px (f0680). The key number on the payoff, 'DUE JAN 6 2 PM AKST, 2027', is about 20 to 24 px letters against the 90 px key-number floor (f0960)",
+   "problem": "judge hard fail T5: Contrast is under 4.5 to 1. + INVERTER BLDG is mid grey (about #8090A8) on the mid blue panel (about #1E4A80) in f0470.png, roughly 2.7 to 1. In f0540.png, ILLUSTRATION (grey) and POWER (cyan) sit on the light slate sky (about #5F7896), roughly 1.5 to 1 and 2.7 to 1, and both read as faint at full size. Snowflakes also land on letters there.",
    "route": "retime",
    "fix": "re-time the named shots, captions or effects to the word times and render again"
   },
   {
    "rule": "hook_test",
-   "problem": "judge: no on Passes all four hook-test questions (Q1 and Q3 pass (0.0 to 3.0s: the Eielson nuclear hookup went out to bid, and the question is what has to change). Q2 fails: nothing by 3.0s says why an Alaskan should care, no bill, job or Fairbanks consequence, only that a bid posted. Q4 fails: stills/f0000.png is a paper notice on a cork board with small serif type, no face, motion or big number, and nothing moves until the stamp at 1.41s)",
+   "problem": "judge: no on Passes all four hook-test questions (Q1, Q3 and Q4 pass: f0000.png is a big 14 DAYS TO BID with EIELSON AFB and the DEC 23 to JAN 6 bar. Q2 fails: by 3.0s the voice says only 'Fourteen days to bid, a planned reactor at Eielson', so nobody gains or loses yet (the base's heat and power comes at 10.0s). Eielson at 2.98s is also unconfirmed by ear. Whisper hears 'Eilsson', and this judge has no audio playback to settle it, so the brief makes it a no.)",
    "route": "plan",
    "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
   },
   {
-   "rule": "nothing_off_hook",
-   "problem": "judge: no on Nothing off-hook in the first 3s (stills/f0100.png at 3.33s: the Alaska map is pasted half over the window and half over the cork board, with the bookshelf above it and the Aleutians running off the left edge under the caption. The office set dressing does nothing for 'Eielson' and pulls the eye off the pin)",
+   "rule": "hook_answered",
+   "problem": "judge: no on Question answered at the named second (Plan hook_answered_at_s is 14.502 ('microgrid'). But line 4 (16.77 to 22.78s) says battery and microgrid are not enough: 'Yet ... would still need a new utilidor (20.11s) and new power lines (21.89s)'. So what has to be built is not answered at the named second.)",
    "route": "plan",
    "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
   },
   {
    "rule": "links_but_therefore",
-   "problem": "judge: no on Every link BUT or THEREFORE (b4 to b5 is labelled BUT but 'Still, in a separate April offer' (21.17s) adds an unrelated record, which the handoff says is shown in a separate room on purpose: really 'and also'. b5 to b6 is labelled BUT but 'Now bids for that hookup are due' (27.46s) goes back to the bid and doesn't follow from b5: really 'and then')",
+   "problem": "judge: no on Every link BUT or THEREFORE (At 11.44s, the line 3 'So' is narrative. The fact-check signature in handoff.md says storage was not added because of the sync, so b2 to b3 is an AND wearing a THEREFORE. At 23.48s, 'So builders ... must bid by January sixth' does not follow from the utilidor. The deadline was set on December 23rd whatever line 4 says. Only b1 to b2 (5.99s) and b3 to b4 (16.77s) are real turns.)",
    "route": "beats",
    "fix": "rebreak the story (round 1): five to eight beats linked by BUT or THEREFORE, then re-voice and replan"
   },
   {
-   "rule": "stake_line",
-   "problem": "judge: no on Stake line present (No line says who gains or loses. l1 to l6 (0.15 to 32.2s) list scope items, a separate offer and a deadline. No line names what changes for the base, Fairbanks or ratepayers)",
+   "rule": "one_fact_per_sentence",
+   "problem": "judge: no on One new fact per sentence (Line 2 (5.99 to 11.14s, 19 words) carries two facts: the reactor must run in step with the coal plant, and the coal plant makes the base's heat and power. Line 3 (11.44 to 16.47s) stacks battery storage, microgrid and SCADA controls.)",
    "route": "beats",
    "fix": "rebreak the story (round 1): five to eight beats linked by BUT or THEREFORE, then re-voice and replan"
   },
   {
-   "rule": "adds_beyond_words",
-   "problem": "judge: no on Every shot adds something beyond its words (Shot s6a at 27.66 to 29.55s (stills/f0870.png) is s3a again (stills/f0350.png): the same officer at the same easel and the same notice, with only the hand pose changed. Under 'bids for that hookup are due' it adds nothing the words and s6b don't already give. s2b at 10.0s (stills/f0300.png) is a generic factory and the STEAM DRIVEN CHPP label isn't on screen yet)",
-   "route": "remix",
-   "fix": "remix the sound (bed from frame 0, voice 18 LU over the music and at least 10 over it between the lines, -16 LUFS, real ending) and render again"
+   "rule": "three_metaphors",
+   "problem": "judge: no on Key idea chose among three metaphors (Plan field key_idea_metaphors.candidates lists four images, and every one ships as its own shot (s2a, s3b, s4a, s4b). There is no single key idea, no pick and no written reason, so this is a shot list and not a choice among three.)",
+   "route": "beats",
+   "fix": "rebreak the story (round 1): five to eight beats linked by BUT or THEREFORE, then re-voice and replan"
   },
   {
    "rule": "sound_off_ease",
-   "problem": "judge: no on Sound-off test passes with ease, not barely (Muted, the 'separate' record is not separate: stills/f0350.png (11.67s, Army Corps) and stills/f0680.png (22.67s, Air Force) show the same drawn man in the same suit, room and easel, so a muted viewer reads one office issuing both. Nothing on screen says who is affected beyond the base name. It passes P7 only barely)",
+   "problem": "judge: no on Sound-off test passes with ease, not barely (Muted, the middle is jargon. SMR at 2.5s (f0075.png), 15.67s (f0470.png) and 18.0s (f0540.png) is never spelled out, and the voice says 'reactor'. SCADA and + INVERTER BLDG at 15.67s go unexplained. The 18.0s frame (f0540.png) is two grey blocks, a stub line and a faint POWER label. A muted viewer gets the deadline but only barely gets what is being built, or why.)",
    "route": "plan",
    "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
   },
   {
    "rule": "verb_objective_obstacle",
-   "problem": "judge: no on Every appearance has verb, objective and obstacle that make sense together (s5a characters[0].obstacle reads 'it is a separate record and must not be read as the reactor's customer'. That is an editorial caution, not something in the Air Force officer's way, so verb, objective and obstacle don't make sense together. The corps officer's obstacle (the coal plant) is never in his scene)",
-   "route": "plan",
-   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
-  },
-  {
-   "rule": "entrances_fit",
-   "problem": "judge: no on Entrances from E1 to E6 and fit their use (s3a (11.04s), s5a (21.37s) and s6a (27.66s) are marked E3 (a cut on action into a close framing mid-gesture), but each is framed wide and the officer is simply standing at the easel (stills/f0350.png, f0680.png, f0870.png). That is E1, labelled wrong, and no shot uses E3 as its use calls for)",
-   "route": "plan",
-   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
-  },
-  {
-   "rule": "recurring_job",
-   "problem": "judge: no on Recurring character used only for its job (One figure plays two roles: the same face, hair, navy suit and pose set is the Army Corps officer in stills/f0350.png (11.67s) and f0870.png (29.0s) and the Air Force officer in f0680.png (22.67s). A recurring figure is used outside its one job)",
+   "problem": "judge: no on Every appearance has verb, objective and obstacle that make sense together (s3a at 12.5s (f0375.png): the plan's obstacle is a coal plant icon on the office windowsill labelled COAL PLANT, which is in nobody's way. The verb 'holds up the bid call' isn't performed either: the BID CALL card floats with its bottom edge near y 680, and the raised hand is a small curl near y 735 to 790 that never touches it.)",
    "route": "plan",
    "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
   },
   {
    "rule": "downbeats_real_ending",
-   "problem": "judge: no on Music edits on downbeats and a real ending (scene_plan music.real_ending false, fade_s 1.92: 'the track is too short for its real ending'. The last 2s are a fade of the bed, not its ending, and the sound check reads bed_last_20_lufs at -23.9 against -19.6)",
+   "problem": "judge: no on Music edits on downbeats and a real ending (Not confirmed by ear: this judge can't play reel.mp4, and the sound check doesn't measure an ending. The real ending rests only on plan music.real_ending true with a 0.12s fade, while bed_last_20_lufs -17.5 shows the bed still up at the close. Cuts at 8.6s and 13.4s fall off the 125 BPM grid (8.28/8.76, 13.08/13.56), and only 3 of 9 cuts land on downbeats (6.36, 23.64, 25.56).)",
    "route": "remix",
    "fix": "remix the sound (bed from frame 0, voice 18 LU over the music and at least 10 over it between the lines, -16 LUFS, real ending) and render again"
   }
  ],
  "pass": false,
- "review_round": 2,
- "at": "2026-12-25T08:05:12Z",
- "escalated_to": "beats",
- "next": "beats"
+ "review_round": 4,
+ "at": "2026-12-25T08:44:22Z",
+ "released_why": "review reached ten percent of the run's spend (owner, December 10th, 2026)",
+ "released_at_cap": true,
+ "released": {
+  "video": "out/velocity/2026-12-24-velocity-2/reel.mp4",
+  "sha256": "3bd22054bae761816bacb8c7a8a926fd42b2b8750a200404c57f694138670237",
+  "voice_only": null,
+  "voice_only_sha256": null,
+  "square": "out/velocity/2026-12-24-velocity-2/reel_square.mp4",
+  "square_sha256": "342fb5b006ed1decb5534acf063097267c891e3f964daa4d098997b6bf561b8c",
+  "total": 0,
+  "hard_fails": []
+ },
+ "next": "passed"
 }

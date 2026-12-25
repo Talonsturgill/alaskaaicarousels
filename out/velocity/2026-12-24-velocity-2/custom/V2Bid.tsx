@@ -4,7 +4,7 @@ import React from 'react';
 import {W, H, clamp01} from '../core';
 import type {Cam, FilmData, NShot} from '../core';
 import type {RScene} from '../World';
-import {C, MONO, SANS, at, prog, push, tag, bgOf, sweep} from './V2Common';
+import {C, MONO, SANS, at, prog, push, tag, bgOf, sweep, plate} from './V2Common';
 
 type Props = {film: FilmData; shot: NShot; frame: number; cam: Cam; scene: RScene};
 
@@ -41,7 +41,7 @@ const V2Bid: React.FC<Props> = ({film, shot, frame}) => {
               return d < 1 ? <Env key={i} x={x} y={y} rot={(i - 1) * 8 * (1 - d)} /> : null;
             })}
           </g>
-          <text x={510} y={slotY + 150} textAnchor="middle" fill={C.dim} fontFamily={MONO} fontSize={64}>W911KB27RWP09</text>
+          {plate('rec', 510, slotY + 150, 'W911KB27RWP09', 64, {anchor: 'middle', fill: '#c9d5e1'})}
         </g>
         {sweep(frame)}
         {tag()}

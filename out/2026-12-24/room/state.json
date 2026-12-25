@@ -3,13 +3,13 @@
  "version": 1,
  "edition": "2026-12-24",
  "lane": "deck",
- "round": "room",
- "attempt": 1,
+ "round": "animatic",
+ "attempt": 2,
  "debate_round": 0,
  "cut_round": 0,
  "suspicious": false,
- "plan_sha": "25255fac5f2fb662d8fe76393ad52e3c0bdafeca61e30db061d2921974e4e73c",
- "voice_sha": "9f41d09492aad3a49c378ac7111d9c374c903ee7f2b93f7f94c581a513f02b6c",
+ "plan_sha": "02863a0617a4a51fc4488cd05ba038ac377869ab7ac6235c43fc159d63dbc66f",
+ "voice_sha": "1e6f9a1c8df515b67b406532d0646932fa6a672feb8790871a9a0961f24e77c3",
  "plan_verdict": null,
  "final": {},
  "history": [
@@ -78,6 +78,49 @@
    "event": "notes",
    "role": "fact-checker",
    "count": 5
+  },
+  {
+   "at": "2026-12-25T08:38:46Z",
+   "round": "room",
+   "event": "debated",
+   "accepted": true,
+   "notes": 51
+  },
+  {
+   "at": "2026-12-25T08:43:49Z",
+   "round": "room",
+   "event": "plan refused",
+   "hard": 1
+  },
+  {
+   "at": "2026-12-25T08:47:03Z",
+   "round": "room",
+   "event": "archived",
+   "why": "revoice: length_route of debate look-1 (accepted): re-lock the same six paid takes, trimmed to 0.05 s pads, pause before line 6 0.55 s; no spoken word changes, zero Gemini takes",
+   "to": "attempts/1"
+  },
+  {
+   "at": "2026-12-25T08:47:03Z",
+   "round": "voice",
+   "event": "revoiced",
+   "to": "voice",
+   "why": "length_route of debate look-1 (accepted): re-lock the same six paid takes, trimmed to 0.05 s pads, pause before line 6 0.55 s; no spoken word changes, zero Gemini takes",
+   "revoices": 1
+  },
+  {
+   "at": "2026-12-25T08:47:09Z",
+   "round": "plan",
+   "event": "voice locked",
+   "voice_sha": "1e6f9a1c8df515b67b406532d0646932fa6a672feb8790871a9a0961f24e77c3",
+   "seconds": 34.13,
+   "notes": []
+  },
+  {
+   "at": "2026-12-25T09:09:02Z",
+   "round": "animatic",
+   "event": "plan validated",
+   "plan_sha": "02863a0617a4a51fc4488cd05ba038ac377869ab7ac6235c43fc159d63dbc66f",
+   "scored_notes": 3
   }
  ],
  "review_round": 0,
@@ -85,5 +128,10 @@
  "panel": "full",
  "voice_lines": 6,
  "notes_plan_sha": "25255fac5f2fb662d8fe76393ad52e3c0bdafeca61e30db061d2921974e4e73c",
- "animatic_plan_sha": "25255fac5f2fb662d8fe76393ad52e3c0bdafeca61e30db061d2921974e4e73c"
+ "animatic_plan_sha": null,
+ "needs_replan": false,
+ "panel_done": true,
+ "director": "director",
+ "debate_plan_sha": "25255fac5f2fb662d8fe76393ad52e3c0bdafeca61e30db061d2921974e4e73c",
+ "revoices": 1
 }

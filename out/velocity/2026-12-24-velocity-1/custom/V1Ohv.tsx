@@ -134,7 +134,8 @@ const Worker: React.FC<{x: number; y: number; s?: number; step: number; plant: n
       <rect x={-34} y={-160} width={68} height={10} fill="#F4F4F0" />
       <circle cx={0} cy={-232} r={26} fill="#C68F6A" />
       <path d="M -32 -238 Q 0 -280 32 -238 L 38 -232 L -38 -232 Z" fill={ORANGE} />
-      <g transform={`translate(52 ${(1 - plant) * -30}) rotate(${(1 - plant) * -14} 0 0)`}>
+      {/* round 3: the staff leans away from his face (out to the right) and comes upright as he plants it */}
+      <g transform={`translate(64 ${(1 - plant) * -30}) rotate(${(1 - plant) * 14} 0 0)`}>
         <rect x={-5} y={-300} width={10} height={300} fill="#F4F4F0" />
         {[0, 1, 2, 3, 4, 5].map((i) => <rect key={i} x={-5} y={-300 + i * 50} width={10} height={25} fill={RED} />)}
       </g>
@@ -221,33 +222,42 @@ const Tag: React.FC = () => (
 /* ---------- the map, shared by frame 0 and the payoff ---------- */
 
 const MAPX = 200;
-const MAPY = 560;
+const MAPY = 530;
 const MAPW = 680;
+// Round 4 (final fact check): no claim gives Alaska's total area or where BLM land lies, so the 70 million
+// acres show as an even, visibly non-geographic hatch across the whole outline (no share, no located blob),
+// under the ILLUSTRATION tag. No label, no boundary.
+// Round 3 (credit and payoff): the ground line sits at y 1060, clear of the music credit band (y 1083 to 1248)
+const GROUND = 1060;
+const RS = 0.68;
 
 const MapScene: React.FC<{f: number; lit: number; riderX: number; spray: number; look: number; arm: number; breath: number; stamp: number; snow?: number}> = ({f, lit, riderX, spray, look, arm, breath, stamp, snow = 0}) => (
   <g>
     <rect x={0} y={0} width={W} height={H} fill={NAVY} />
-    <rect x={0} y={1100} width={W} height={H - 1100} fill="#1A2C45" />
-    <text x={510} y={450} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={116} fill={ORANGE}>70 MILLION</text>
-    <text x={510} y={520} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={52} fill="#DCE5EE">ACRES BLM MANAGES</text>
+    <rect x={0} y={GROUND} width={W} height={H - GROUND} fill="#1A2C45" />
+    <text x={510} y={434} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={116} fill={ORANGE}>70 MILLION</text>
+    <text x={510} y={500} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={52} fill="#DCE5EE">ACRES BLM MANAGES</text>
     <AlaskaOutline x={MAPX} y={MAPY} w={MAPW} fill="#E7E2D2" stroke="#1B1A22" strokeWidth={3} shadow={6} />
     <defs>
-      <clipPath id="v1lit"><rect x={MAPX - 10} y={MAPY - 10} width={(MAPW + 20) * lit} height={420} /></clipPath>
+      <pattern id="v1hatch" width={26} height={26} patternUnits="userSpaceOnUse" patternTransform={`rotate(45) translate(${(f * 0.9) % 26} 0)`}>
+        <rect x={0} y={0} width={7} height={26} fill={ORANGE} />
+      </pattern>
     </defs>
-    {lit > 0 && (
-      <g clipPath="url(#v1lit)">
-        <AlaskaOutline x={MAPX} y={MAPY} w={MAPW} fill={ORANGE} stroke="#1B1A22" strokeWidth={3} />
-      </g>
-    )}
-    <rect x={60} y={1100} width={960} height={6} fill="#2C4060" />
+    {/* frame 0 already shows the hatch, pale; on "seventy" it saturates and the outline rim flashes */}
+    <g opacity={lerp(0.45, 1, lit)}>
+      <AlaskaOutline x={MAPX} y={MAPY} w={MAPW} fill="url(#v1hatch)" stroke="none" strokeWidth={0} />
+    </g>
+    {lit > 0 && lit < 1 && <g opacity={1 - lit}><AlaskaOutline x={MAPX} y={MAPY} w={MAPW} fill="none" stroke="#FFFFFF" strokeWidth={8 * (1 - lit) + 2} /></g>}
+    <rect x={60} y={GROUND} width={960} height={6} fill="#2C4060" />
     {snow > 0 && <Snowfall f={f} n={22} op={0.35 * snow} />}
-    <Snowmachine x={riderX} y={1096} s={0.72} spray={spray} look={look} arm={arm} breath={breath} bob={Math.sin(f / 3) * (spray > 0 ? 2 : 0)} />
-    {breath > 0.6 && <circle cx={riderX + 40} cy={1096 - 0.72 * 230 - (breath - 0.6) * 60} r={10 + (breath - 0.6) * 40} fill="#FFFFFF" opacity={(1 - breath) * 1.4} />}
+    <Snowmachine x={riderX} y={GROUND - 4} s={RS} spray={spray} look={look} arm={arm} breath={breath} bob={Math.sin(f / 3) * (spray > 0 ? 2 : 0)} />
+    {breath > 0.6 && <ellipse cx={riderX + 14 + (breath - 0.6) * 50} cy={GROUND - 4 - RS * 232 - (breath - 0.6) * 30} rx={7 + (breath - 0.6) * 30} ry={5 + (breath - 0.6) * 18} fill="#FFFFFF" opacity={(1 - breath) * 1.2} />}
+    {/* the deadline stamp lands beside the rider, below the map, so the frame 0 map echo stays whole */}
     {stamp > 0 && (
-      <g transform={`translate(540 760) rotate(-5) scale(${lerp(1.6, 1, stamp)})`} opacity={Math.min(1, stamp * 1.6)}>
-        <rect x={-250} y={-150} width={500} height={250} rx={16} fill={CREAM} stroke={RED} strokeWidth={10} />
-        <text x={0} y={-80} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={52} fill={RED}>COMMENTS DUE</text>
-        <text x={0} y={50} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={124} fill={RED}>FEB 26</text>
+      <g transform={`translate(306 992) rotate(-3) scale(${lerp(1.5, 1, stamp)})`} opacity={Math.min(1, stamp * 1.6)}>
+        <rect x={-190} y={-88} width={380} height={160} rx={14} fill={CREAM} stroke={RED} strokeWidth={8} />
+        <text x={0} y={-38} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={48} fill={RED}>COMMENTS DUE</text>
+        <text x={0} y={50} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={100} fill={RED}>FEB 26</text>
       </g>
     )}
   </g>
@@ -260,6 +270,13 @@ const Bracket: React.FC<{k: number; y0?: number; y1?: number; label?: string}> =
     <rect x={110} y={y0} width={860} height={y1 - y0} rx={24} fill="none" stroke={GOLD} strokeWidth={8} strokeDasharray="30 16" />
     <rect x={510 - 340} y={y0 - 50} width={680} height={78} rx={12} fill="#0B1626" />
     <text x={510} y={y0 + 6} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={54} fill={GOLD}>{label}</text>
+  </g>
+);
+
+const LeftOutside: React.FC<{k: number}> = ({k}) => (
+  <g opacity={k}>
+    <rect x={468} y={708} width={420} height={74} rx={12} fill="#0B1626" stroke={CREAM} strokeWidth={3} />
+    <text x={678} y={764} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={54} fill={CREAM} letterSpacing={0}>LEFT OUTSIDE</text>
   </g>
 );
 
@@ -282,13 +299,16 @@ const V1Ohv: React.FC<Props> = ({film, shot, frame: f}) => {
     const t70 = at('l1', 'seventy');
     const tC = at('l6', 'comment');
     const tF = at('l6', 'February');
-    const lit = first ? prog(f, t70 - sec(0.1), 1.0, EASE.inOut) : 1;
+    // the share saturates on "seventy", complete by about 1.4 s (judge first_change_1_5s)
+    const lit = first ? prog(f, t70 - sec(0.2), 0.3, EASE.decel) : 1;
     // frame 0: the rider is already riding (E1), throttles on "riders"
-    const riderX = first ? lerp(300, 440, prog(f, 0, 2.4, EASE.decel)) : 440;
+    const riderX = first ? lerp(560, 690, prog(f, 0, 2.4, EASE.decel)) : 690;
     const spray = first ? Math.max(0.35, 1 - Math.abs(f - tR) / sec(0.8)) : 0;
-    const look = first ? 0 : prog(f, tC, 0.5) * 0.5 + prog(f, tF - sec(0.25), 0.3) * 0.5;
-    const arm = first ? 0 : prog(f, tF - sec(0.1), 0.35, EASE.decel);
-    const breath = first ? 0 : f > tF + sec(0.4) ? ((f - tF) / sec(1.3)) % 1 : 0;
+    // one focal motion at a time: the stamp lands on "February", the rider looks and raises his arm a beat later
+    const tArm = tF + sec(0.6);
+    const look = first ? 0 : prog(f, tC, 0.5) * 0.4 + prog(f, tArm - sec(0.2), 0.3) * 0.6;
+    const arm = first ? 0 : prog(f, tArm, 0.35, EASE.decel);
+    const breath = first ? 0 : f > tArm + sec(0.6) ? ((f - tArm) / sec(1.3)) % 1 : 0;
     const stamp = first ? 0 : prog(f, tF - sec(0.12), 0.16, EASE.decel);
     body = <MapScene f={f} lit={lit} riderX={riderX} spray={spray} look={look} arm={arm} breath={breath} stamp={stamp} snow={first ? 0 : 1} />;
   } else if (id === 's1b') {
@@ -299,7 +319,7 @@ const V1Ohv: React.FC<Props> = ({film, shot, frame: f}) => {
     const py = lerp(-900, 0, drop);
     body = (
       <g>
-        <MapScene f={f} lit={1} riderX={440} spray={0} look={0} arm={0} breath={0} stamp={0} />
+        <MapScene f={f} lit={1} riderX={690} spray={0} look={0} arm={0} breath={0} stamp={0} />
         <rect x={0} y={0} width={W} height={H} fill="#000" opacity={0.35 * drop} />
         <g transform={`translate(0 ${py}) rotate(${lerp(-4, -1.5, drop)} 540 720)`}>
           <Paper x={130} y={340} w={820} h={760} />
@@ -359,18 +379,21 @@ const V1Ohv: React.FC<Props> = ({film, shot, frame: f}) => {
     const tV = at('l2', 'vehicle');
     // all three already on the line at the cut (E1): the rider rides, the robot creeps, the drone sits
     const rx = lerp(240, 300, prog(f, s0, (tM - s0) / FPS + 0.4, EASE.decel));
-    const bx = lerp(700, 600, prog(f, tU - sec(0.5), 0.6, EASE.decel));
-    const lift = prog(f, tMo - sec(0.3), 0.7, EASE.decel);
-    const dy = lerp(980, 640, lift);
-    const br = prog(f, tV - sec(0.1), 0.4);
-    const air = prog(f, tMo + sec(0.2), 0.35);
+    // round 3: one signal per word. The drone is already climbing at the cut and hovers by "covers";
+    // "unmanned" moves the robot, "motorized" lands AIRCRAFT INCLUDED, "vehicle" closes the bracket.
+    const bx = lerp(700, 595, prog(f, tU - sec(0.5), 0.6, EASE.decel));
+    const lift = prog(f, s0, 0.9, EASE.decel);
+    const dy = lerp(900, 640, lift) + Math.sin(f / 9) * 5 * lift;
+    const br = prog(f, tV + sec(0.15), 0.35);
+    const air = prog(f, tMo - sec(0.05), 0.2, EASE.decel);
+    void tMo;
     body = (
       <g>
         <FieldSky />
         <Snowmachine x={rx} y={1000} s={0.95} spray={0.6} bob={Math.sin(f / 3) * 2} />
         <Robot x={bx} y={1000} s={0.9} spin={f / 6} />
-        <Drone x={820} y={dy} s={1.2} f={f} tilt={lift > 0 && lift < 1 ? -6 : 0} />
-        {lift > 0.05 && <ellipse cx={820} cy={1004} rx={90 * (1 - lift * 0.5)} ry={10} fill="#000" opacity={0.15} />}
+        <Drone x={790} y={dy} s={1.2} f={f} tilt={lift > 0 && lift < 1 ? -6 : 0} />
+        {lift < 0.98 && <ellipse cx={790} cy={1004} rx={90 * (1 - lift * 0.5)} ry={10} fill="#000" opacity={0.15} />}
         <Label x={510} y={430} text="AIRCRAFT INCLUDED" k={air} size={52} color={GOLD} bg="#0B1626" />
         <Bracket k={br} y0={560} y1={1060} label="ONE DEFINITION" />
       </g>
@@ -459,28 +482,28 @@ const V1Ohv: React.FC<Props> = ({film, shot, frame: f}) => {
         {!s3 && (
           <g>
             {Array.from({length: 7}).map((_, i) => {
-              const k = prog(f, t7 - sec(0.12) + sec(0.07) * i, 0.25, EASE.decel);
-              const out = prog(f, tX + sec(0.06) * i, 0.25, EASE.decel);
+              // round 3: the seven tiles fall out of the bracket together on "seven" (no strike-outs:
+              // an exclusion is not counted, not banned)
+              const k = prog(f, t7 - sec(0.12) + sec(0.03) * i, 0.25, EASE.decel);
               const col = i % 4;
               const row = Math.floor(i / 4);
               const x = 150 + col * 200 + row * 100;
               const y = 800 + row * 170;
               return (
-                <g key={i} opacity={k} transform={`translate(${x} ${y + (1 - k) * -120 + out * 10})`}>
-                  <rect x={0} y={0} width={170} height={140} rx={16} fill="#34507A" stroke={out > 0 ? '#9FB0C4' : '#3A4F70'} strokeWidth={4} />
+                <g key={i} opacity={k} transform={`translate(${x} ${y + (1 - k) * -200})`}>
+                  <rect x={0} y={0} width={170} height={140} rx={16} fill="#34507A" stroke="#9FB0C4" strokeWidth={4} />
                   <g transform="translate(85 108)">
                     {i === 0 && <g transform="scale(0.34)"><Ambulance x={0} y={0} lights={0} f={f} /></g>}
                     {i === 1 && <g transform="scale(0.36)"><path d="M -180 -10 L -180 -110 L 40 -110 L 80 -60 L 180 -50 L 180 -10 Z" fill="#E4E8EE" /><circle cx={-110} cy={-6} r={30} fill="#23252E" /><circle cx={110} cy={-6} r={30} fill="#23252E" /><path d="M -60 -90 L -50 -60 L -80 -80 L -40 -80 L -70 -60 Z" fill={GOLD} /></g>}
                     {i === 2 && <g transform="scale(0.42)"><circle cx={-80} cy={-40} r={40} fill="none" stroke="#E4E8EE" strokeWidth={10} /><circle cx={80} cy={-40} r={40} fill="none" stroke="#E4E8EE" strokeWidth={10} /><path d="M -80 -40 L -20 -110 L 50 -110 L 80 -40 M -20 -110 L 10 -40 L 50 -110" stroke={GOLD} strokeWidth={10} fill="none" /><rect x={-10} y={-90} width={34} height={22} fill="#7FE0B0" /></g>}
                     {i === 3 && <g transform="scale(0.42)"><Wheelchair x={0} y={0} roll={0} /></g>}
-                    {i > 3 && <rect x={-50} y={-50} width={100} height={22} rx={11} fill="#3A4F70" />}
                   </g>
-                  {out > 0 && <path d={`M 20 120 L 150 20`} stroke="#9FB0C4" strokeWidth={6} opacity={out} />}
                 </g>
               );
             })}
             <text x={150} y={772} fontFamily={MONO} fontWeight={800} fontSize={96} fill={CREAM} opacity={prog(f, t7 - sec(0.1), 0.2)}>SEVEN</text>
-            <text x={480} y={762} fontFamily={MONO} fontWeight={700} fontSize={50} fill="#C9D6E4" opacity={prog(f, tX, 0.3)}>LEFT OUTSIDE</text>
+            {/* T5: solid, cream on near-black, 54 px, from "exclusions" and carried into s4b */}
+            {f >= tX - sec(0.05) && <LeftOutside k={prog(f, tX - sec(0.05), 0.1, EASE.decel)} />}
           </g>
         )}
       </g>
@@ -502,33 +525,64 @@ const V1Ohv: React.FC<Props> = ({film, shot, frame: f}) => {
         <Wheelchair x={cx} y={1000} s={1.0} roll={(1200 - cx) * 0.9} />
         {r1 > 0 && <ellipse cx={ax} cy={915} rx={240 * lerp(1.2, 1, r1)} ry={140 * lerp(1.2, 1, r1)} fill="none" stroke={CREAM} strokeWidth={6} strokeDasharray="22 14" opacity={r1} />}
         {r2 > 0 && <circle cx={760} cy={905} r={150 * lerp(1.2, 1, r2)} fill="none" stroke={CREAM} strokeWidth={6} strokeDasharray="22 14" opacity={r2} />}
+        {/* LEFT OUTSIDE carries over the cut from s4a so it reads for three seconds, then gives way */}
+        {f < tN + sec(0.2) && <LeftOutside k={1 - prog(f, tN, 0.2)} />}
         <Label x={510} y={430} text="NOT COUNTED AS OHVS" k={prog(f, tN, 0.3)} size={52} bg="#0B1626" />
       </g>
     );
   } else if (id === 's5a') {
-    // the dashed exclusion ring from s4b shrinks into the BLM seal: the line BLM draws, then BLM reaching out
+    // round 4 (final fact check, C19 is a plan: BLM "will send" the offer by electronic mail). s4b's dashed
+    // ring turns solid into BLM's seal on an OFFER TO CONSULT card with a PLANNED chip. On "email" dashed
+    // routes reach toward the row of offices and stop short: nothing lands, no window lights, nothing answers.
     const tE = at('l5', 'email');
-    const tB = at('l5', 'BLM');
-    const shrink = prog(f, s0, (tB - s0) / FPS + 0.25, EASE.inOut);
-    const env = prog(f, s0 + sec(0.1), 0.4);
-    const close = prog(f, tB, (tE - tB) / FPS, EASE.inOut);
-    const fly = prog(f, tE, 0.65, EASE.accel);
-    const dx = lerp(0, 420, fly);
-    const dy = lerp(0, -980, fly);
+    const shrink = prog(f, s0, 0.4, EASE.inOut);
+    const cardIn = prog(f, s0 + sec(0.2), 0.3, EASE.decel);
+    const chipIn = prog(f, s0 + sec(0.45), 0.25, EASE.decel);
+    const route = prog(f, tE - sec(0.1), 0.5, EASE.decel);
+    const ringX = lerp(760, 540, shrink);
+    const ringY = lerp(905, 540, shrink);
+    const lift = lerp(0, -16, route);
+    const offices = [190, 365, 540, 715, 890];
     body = (
       <g>
         <rect x={0} y={0} width={W} height={H} fill={NAVY} />
-        {fly > 0 && [0, 1, 2].map((i) => (
-          <path key={i} d={`M ${640 + i * 60 + dx * 0.6} ${1000 + dy * 0.6} L ${700 + i * 60 + dx * 0.9} ${940 + dy * 0.9}`} stroke={GOLD} strokeWidth={6} opacity={0.6 * (1 - fly)} strokeLinecap="round" />
-        ))}
-        <g transform={`translate(${dx} ${dy}) rotate(${-14 * fly} 760 845)`}>
-          <g opacity={env}>
-            <rect x={530} y={700} width={460} height={290} rx={18} fill={CREAM} />
-            <path d="M 530 990 L 760 850 L 990 990" fill="none" stroke="#C9C2AE" strokeWidth={6} />
-            <path d={`M 530 700 L 760 ${lerp(560, 905, close)} L 990 700 Z`} fill="#E3DBC5" stroke="#C9C2AE" strokeWidth={6} />
+        <rect x={0} y={1060} width={W} height={H - 1060} fill="#1A2C45" />
+        <rect x={60} y={1060} width={960} height={6} fill="#2C4060" />
+        {offices.map((ox, i) => {
+          const w = 124;
+          const h = 160;
+          return (
+            <g key={i} transform={`translate(${ox} 1060)`}>
+              <rect x={-w / 2} y={-h} width={w} height={h} rx={6} fill="#2A3B5C" stroke="#9FB0C4" strokeWidth={3} />
+              {Array.from({length: 6}).map((_, j) => (
+                <rect key={j} x={-w / 2 + 18 + (j % 2) * (w / 2 - 6)} y={-h + 22 + Math.floor(j / 2) * 40} width={w / 2 - 30} height={22} rx={3} fill="#3A4F70" />
+              ))}
+              <rect x={-16} y={-44} width={32} height={44} fill="#1B2840" />
+            </g>
+          );
+        })}
+        {/* planned routes: dashed, drawn only part way, never reaching an office */}
+        {route > 0 && offices.map((ox, i) => {
+          const x0 = 540;
+          const y0 = 800 + lift;
+          const x1 = lerp(x0, ox, 0.6 * route);
+          const y1 = lerp(y0, 880, 0.6 * route);
+          return <line key={`r${i}`} x1={x0} y1={y0} x2={x1} y2={y1} stroke={GOLD} strokeWidth={5} strokeDasharray="14 12" strokeDashoffset={-f * 2} strokeLinecap="round" opacity={0.9} />;
+        })}
+        {/* the ring, turning from a dashed cream exclusion line into the solid BLM seal */}
+        {shrink < 1 && (
+          <circle cx={ringX} cy={ringY} r={lerp(150, 50, shrink)} fill="none" stroke={shrink > 0.7 ? '#2A4C8C' : CREAM} strokeWidth={6} strokeDasharray={shrink > 0.7 ? '0' : '22 14'} />
+        )}
+        <g transform={`translate(540 ${620 + lift + Math.sin(f / 6) * 6}) rotate(${-3 * (1 - cardIn) + Math.sin(f / 9) * 1.2})`} opacity={cardIn}>
+          <rect x={-224} y={-150} width={448} height={320} rx={14} fill={CREAM} stroke="#C9C2AE" strokeWidth={5} />
+          <circle cx={0} cy={-80} r={50} fill="#2A4C8C" />
+          <text x={0} y={-63} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={48} fill={CREAM}>BLM</text>
+          <text x={0} y={50} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={48} fill="#2A4C8C">OFFER</text>
+          <text x={0} y={112} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={48} fill="#2A4C8C">TO CONSULT</text>
+          <g transform={`translate(150 -168) rotate(6) scale(${lerp(1.3, 1, chipIn)})`} opacity={chipIn}>
+            <rect x={-130} y={-40} width={260} height={70} rx={10} fill={NAVY} stroke={GOLD} strokeWidth={5} strokeDasharray="16 10" />
+            <text x={0} y={12} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={48} fill={GOLD}>PLANNED</text>
           </g>
-          <circle cx={760} cy={lerp(905, 905, close)} r={lerp(150, 66, shrink)} fill={shrink > 0.85 ? '#2A4C8C' : 'none'} stroke={shrink > 0.85 ? '#2A4C8C' : CREAM} strokeWidth={6} strokeDasharray={shrink > 0.85 ? '0' : '22 14'} />
-          {shrink > 0.85 && <text x={760} y={923} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={52} fill={CREAM}>BLM</text>}
         </g>
       </g>
     );
@@ -537,9 +591,6 @@ const V1Ohv: React.FC<Props> = ({film, shot, frame: f}) => {
     const tA = at('l5', 'Alaska');
     const tC = at('l5', 'Corporations');
     const lit = prog(f, tA, (tC - tA) / FPS + 0.3, EASE.inOut);
-    const ein = prog(f, s0, (tA - s0) / FPS, EASE.decel);
-    const ex = lerp(980, 708, ein);
-    const ey = lerp(240, 520, ein);
     const fade = prog(f, tC + sec(0.9), 0.8);
     const grow = prog(f, tC + sec(1.2), 0.8, EASE.inOut);
     body = (
@@ -552,18 +603,11 @@ const V1Ohv: React.FC<Props> = ({film, shot, frame: f}) => {
           const cx = 168 + col * 36;
           const cy = 540 + row * 36;
           const key = col === 15 && row === 0;
-          const order = ((i * 37) % 200) / 200;
+          const order = i / 200;
           const on = lit >= order && lit > 0;
           const op = key ? 1 : 1 - fade * 0.75;
           return <circle key={i} cx={cx} cy={cy} r={key ? lerp(on ? 13 : 11, 40, grow) : on ? 13 : 11} fill={on ? GOLD : '#2C4060'} opacity={op} />;
         })}
-        {ein < 1 && (
-          <g transform={`translate(${ex} ${ey}) scale(${lerp(0.5, 0.15, ein)}) rotate(-14)`}>
-            <rect x={-230} y={-145} width={460} height={290} rx={18} fill={CREAM} />
-            <path d="M -230 -145 L 0 60 L 230 -145" fill="none" stroke="#C9C2AE" strokeWidth={10} />
-            <circle cx={0} cy={60} r={66} fill="#2A4C8C" />
-          </g>
-        )}
         <text x={510} y={960} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={48} fill="#A9B8CC">DOTS ARE ILLUSTRATIVE</text>
       </g>
     );

@@ -10,7 +10,7 @@ canvas#art{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:1}
 .foot{left:80px;top:1284px;font-size:20px;line-height:20px;color:#46545F;text-transform:none;letter-spacing:0.04em}
 .ticker{left:80px;top:1240px;font-size:28px;line-height:28px;color:#FFC72C}
 .tag{left:80px;top:1206px;font-size:20px;line-height:20px;color:#A9B6C2}
-.rl{top:1124px;font-size:28px;line-height:28px;color:#A9B6C2}
+.rl{top:1124px;font-size:28px;line-height:28px;color:#A9B6C2;letter-spacing:0}
 h1{left:80px;top:116px;width:920px;height:300px;font-family:"Archivo",sans-serif;font-stretch:112%;font-weight:640;font-size:96px;line-height:1.0;letter-spacing:-0.02em;color:#F4F8FF}
 h1 .hollow{color:#F4F8FF;-webkit-text-fill-color:transparent;-webkit-text-stroke:2.5px #F4F8FF}
 </style></head>
@@ -51,7 +51,12 @@ window.renderReady = (async () => {
   const HX = 0.11, HZ = -0.16;                 // the hull's centre on the resin
   const ZF = 0.15, RES = 0.066, SED = 0.034;    // front edge, resin depth, sediment depth
   const legsX = [-0.04, 0.0];                   // the platform's leg columns, for the phantom on the face
-  const fluX = [-0.62, -0.38, -0.16, 0.36, 0.58, 0.79];   // six buried flukes in the cut face
+  /* six buried flukes in the cut face, placed where the camera actually sees
+   * the face (pixel round 1: five of the six sat outside the frame). A line
+   * of constant y and z on the face projects linearly in x, so two projected
+   * points give the world x of any design-px column. */
+  const fA = AKT.projectPoint(R, -0.3, -0.07, ZF), fB = AKT.projectPoint(R, 0.4, -0.07, ZF);
+  const fluX = [140, 300, 470, 640, 810, 960].map(sx => -0.3 + (sx - fA.x) * 0.7 / (fB.x - fA.x));
   const pl = B.plinth(R, { w: 2.2, d: 1.1, h: 0.112, zFront: ZF, texW: 2048, faceW: 6144, faceGlow: 0.95,
     paintTop(g, W, H) {
       /* cast resin over slate: a teal-slate ground, slow silt swirls, the lit pool round the hull */
@@ -63,9 +68,12 @@ window.renderReady = (async () => {
         const swirl = AK.fbm2(u + 0.6 * AK.simplex2(v * 0.7, u * 0.4), v * 1.7, { octaves: 4 });
         const r = Math.hypot(x - px, (y - pz) * 1.0) / Rp, m = Math.pow(2, -3 * r * r);
         const k = (y * W + x) * 4, s = 0.5 + 0.5 * swirl;
-        d[k]     = 14 + 22 * m + 7 * s * (0.4 + m);
-        d[k + 1] = 26 + 40 * m + 11 * s * (0.4 + m);
-        d[k + 2] = 36 + 50 * m + 12 * s * (0.4 + m);
+        /* the far slate falls off toward the back wall's value (round 1: a
+         * value step sat under the hollow line), smoothstep over the back 36 percent */
+        const fz = Math.min(1, y / (0.36 * H)), far = 0.22 + 0.78 * fz * fz * (3 - 2 * fz);
+        d[k]     = (14 + 22 * m + 7 * s * (0.4 + m)) * far;
+        d[k + 1] = (26 + 40 * m + 11 * s * (0.4 + m)) * far;
+        d[k + 2] = (36 + 50 * m + 12 * s * (0.4 + m)) * far;
       }
       g.putImageData(img, 0, 0);
     },
@@ -98,17 +106,33 @@ window.renderReady = (async () => {
       g.setLineDash([14, 10]); g.strokeStyle = 'rgba(227,232,235,0.55)'; g.lineWidth = 3;
       legsX.forEach(x => { const a = mx(x - 0.0034 * 1.0), b = mx(x + 0.0034); g.strokeRect(a, 6, b - a, sy0 + 6); });
       g.setLineDash([]);
-      /* six flukes buried flush, white with a lit upper edge, a drag scar trailing */
+      /* six flukes buried flush (pixel round 1): each sits wholly INSIDE the
+       * sediment, its top 8 texture px (about 5 design px) under the seabed
+       * line, so the hatch runs above and around it. A shaded wedge, lit
+       * arris on top, lee below, and the sediment hatch laid back over its
+       * lower body at 0.6 so it reads as set into the bed, not lying on it. */
       fluX.forEach((x, i) => {
-        const cxp = mx(x), top = sy0 + 10 + (i % 2) * 6, Lf = 64 + (i % 3) * 10;
-        g.fillStyle = 'rgba(8,14,20,0.55)';
-        g.beginPath(); g.moveTo(cxp - Lf * 1.5, sy0 + 2); g.quadraticCurveTo(cxp - Lf * 0.6, top + 4, cxp - 4, top + 6); g.lineTo(cxp - 4, top + 14); g.quadraticCurveTo(cxp - Lf * 0.7, top + 10, cxp - Lf * 1.5, sy0 + 6); g.closePath(); g.fill();
-        g.fillStyle = '#C9D1D6';
-        g.beginPath(); g.moveTo(cxp - Lf * 0.5, top); g.lineTo(cxp + Lf * 0.5, top + 2); g.lineTo(cxp + Lf * 0.18, top + 26); g.lineTo(cxp - Lf * 0.36, top + 18); g.closePath(); g.fill();
-        g.strokeStyle = '#F4F8FF'; g.lineWidth = 3;
-        g.beginPath(); g.moveTo(cxp - Lf * 0.5, top); g.lineTo(cxp + Lf * 0.5, top + 2); g.stroke();
-        g.strokeStyle = 'rgba(227,232,235,0.8)'; g.lineWidth = 3;
-        g.beginPath(); g.moveTo(cxp - Lf * 0.1, top + 4); g.lineTo(cxp - Lf * 0.35, sy0 - 2); g.stroke();
+        /* a fluke in section is a plate dipping into the bed at about 25
+         * degrees, its shank rising toward the seabed line but stopping under it */
+        const cxp = mx(x), top = sy0 + 16 + (i % 2) * 4, Lf = 78 + (i % 3) * 8, th = 8;
+        const dip = Math.min(sy1 - top - th - 4, Lf * 0.42);
+        const poly = [[cxp - Lf * 0.5, top], [cxp + Lf * 0.5, top + dip], [cxp + Lf * 0.5 - 4, top + dip + th], [cxp - Lf * 0.5 - 3, top + th]];
+        const path = () => { g.beginPath(); g.moveTo(poly[0][0], poly[0][1]); for (let k = 1; k < 4; k++) g.lineTo(poly[k][0], poly[k][1]); g.closePath(); };
+        /* the disturbed sediment over the buried plate, a slightly darker lens */
+        g.fillStyle = 'rgba(8,14,20,0.35)';
+        g.beginPath(); g.ellipse(cxp, top + dip * 0.5 + th * 0.5, Lf * 0.62, dip * 0.5 + th + 3, Math.atan2(dip, Lf), 0, 6.283); g.fill();
+        const fg = g.createLinearGradient(0, top, 0, top + dip + th);
+        fg.addColorStop(0, '#DCE3E8'); fg.addColorStop(0.5, '#AEB8BF'); fg.addColorStop(1, '#6C7880');
+        g.fillStyle = fg; path(); g.fill();
+        g.save(); path(); g.clip();
+        g.globalAlpha = 0.5; g.strokeStyle = 'rgba(26,37,48,1)'; g.lineWidth = 2;
+        for (let hx = cxp - Lf * 2; hx < cxp + Lf; hx += 14) { g.beginPath(); g.moveTo(hx, top + dip + th); g.lineTo(hx + dip + th, top); g.stroke(); }
+        g.restore();
+        g.strokeStyle = '#EEF3F6'; g.lineWidth = 2;
+        g.beginPath(); g.moveTo(poly[0][0], poly[0][1]); g.lineTo(poly[1][0], poly[1][1]); g.stroke();
+        /* the shank, from the plate's middle up and back, ending under the seabed line */
+        g.strokeStyle = 'rgba(206,214,220,0.7)'; g.lineWidth = 3;
+        g.beginPath(); g.moveTo(cxp - Lf * 0.05, top + dip * 0.45 + 2); g.lineTo(cxp - Lf * 0.55, sy0 + 5); g.stroke();
       });
     } });
 
@@ -176,7 +200,9 @@ window.renderReady = (async () => {
 
   /* ---- declarations, measured from where the parts drew ----------------- */
   const pts = toks.map(t => { const p = AKT.projectPoint(R, t.x, 0.003, t.z); return [Math.round(p.x * 10) / 10, Math.round(p.y * 10) / 10]; });
-  window.__akAssert = [{ what: '30 drag-embedment anchors, one white token each', expect: 30, points: pts, unit: 'marks' }];
+  const fpts = fluX.map(x => { const p = AKT.projectPoint(R, x, -RES - 0.012, ZF); return [Math.round(p.x * 10) / 10, Math.round(p.y * 10) / 10]; });
+  window.__akAssert = [{ what: '30 drag-embedment anchors, one white token each', expect: 30, points: pts, unit: 'marks' },
+                       { what: 'six flukes buried in the cut face', expect: 6, points: fpts, unit: 'marks' }];
   const sb = AKT.screenBox(R, ship, { pad: 2 }), pb = AKT.screenBox(R, plat, { pad: 2 });
   window.__akMotifs = [
     { what: 'the white floating unit, the model of what is not built', rect: [Math.round(sb.x), Math.round(sb.y), Math.round(sb.w), Math.round(sb.h)] },

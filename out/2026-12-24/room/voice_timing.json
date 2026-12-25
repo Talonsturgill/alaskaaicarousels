@@ -1,8 +1,8 @@
 {
  "kind": "voice_timing",
  "version": 1,
- "voice_sha256": "9f41d09492aad3a49c378ac7111d9c374c903ee7f2b93f7f94c581a513f02b6c",
- "locked_utc": "2026-12-25T07:41:04Z",
+ "voice_sha256": "1e6f9a1c8df515b67b406532d0646932fa6a672feb8790871a9a0961f24e77c3",
+ "locked_utc": "2026-12-25T08:47:09Z",
  "voice": "Sulafat",
  "narration_sha256": "6c59a0b96ebfac4688917825bf039e9a8090e35c15e910f7b199b45a0a04d675",
  "pauses": [
@@ -11,9 +11,9 @@
   0.0,
   0.0,
   0.0,
-  0.6
+  0.55
  ],
- "takes_sha256": "3dbe285e5d04ee2fccb187ac6214d3f051e07f37848000b385fab147bf3a260a",
+ "takes_sha256": "d9f8294381d9dc5bd8e041ad6b8180357efca461d9edb6d06aca4eff4e634557",
  "lead_s": 0.15,
  "gap_s": 0.3,
  "method": "syllable_estimate",
@@ -22,49 +22,49 @@
    "index": 0,
    "text": "Up to thirty anchors in Cook Inlet seafloor would spread across about two hundred fifty acres.",
    "start_s": 0.15,
-   "end_s": 5.01,
+   "end_s": 4.92,
    "take": "e02f57e7ec6fa11dabc7.wav",
-   "seconds": 4.86
+   "seconds": 4.77
   },
   {
    "index": 1,
    "text": "Now FERC is scoping Cook Inlet LNG's import plan, in a notice dated December sixteenth.",
-   "start_s": 5.31,
-   "end_s": 11.26,
+   "start_s": 5.22,
+   "end_s": 11.06,
    "take": "38b01a263eb3f097efd9.wav",
-   "seconds": 5.95
+   "seconds": 5.84
   },
   {
    "index": 2,
    "text": "But the Osprey Platform it would convert already stands, about two miles off the West Foreland.",
-   "start_s": 11.56,
-   "end_s": 16.78,
+   "start_s": 11.36,
+   "end_s": 16.54,
    "take": "d07979844ae984461e9f.wav",
-   "seconds": 5.22
+   "seconds": 5.18
   },
   {
    "index": 3,
    "text": "So six existing pipelines would be reused, three under the inlet and three ashore.",
-   "start_s": 17.08,
-   "end_s": 22.11,
+   "start_s": 16.84,
+   "end_s": 21.77,
    "take": "329ecf116e481a2f1d73.wav",
-   "seconds": 5.03
+   "seconds": 4.93
   },
   {
    "index": 4,
    "text": "Still, seven point seven miles of new twelve inch pipeline would be built onshore.",
-   "start_s": 22.41,
-   "end_s": 27.36,
+   "start_s": 22.07,
+   "end_s": 26.99,
    "take": "0f1d197e5f67f8e63847.wav",
-   "seconds": 4.95
+   "seconds": 4.92
   },
   {
    "index": 5,
    "text": "So those anchors are still only planned, and comments to FERC close five p.m. Eastern, January fifteenth.",
-   "start_s": 27.96,
-   "end_s": 34.57,
+   "start_s": 27.54,
+   "end_s": 34.13,
    "take": "1b118e338a404c4219ef.wav",
-   "seconds": 6.61
+   "seconds": 6.59
   }
  ],
  "words": [
@@ -72,738 +72,738 @@
    "w": "Up",
    "norm": "up",
    "start_s": 0.15,
-   "end_s": 0.344,
+   "end_s": 0.341,
    "line": 0,
    "i": 0
   },
   {
    "w": "to",
    "norm": "to",
-   "start_s": 0.344,
-   "end_s": 0.539,
+   "start_s": 0.341,
+   "end_s": 0.532,
    "line": 0,
    "i": 1
   },
   {
    "w": "thirty",
    "norm": "thirty",
-   "start_s": 0.539,
-   "end_s": 0.928,
+   "start_s": 0.532,
+   "end_s": 0.913,
    "line": 0,
    "i": 2
   },
   {
    "w": "anchors",
    "norm": "anchors",
-   "start_s": 0.928,
-   "end_s": 1.316,
+   "start_s": 0.913,
+   "end_s": 1.295,
    "line": 0,
    "i": 3
   },
   {
    "w": "in",
    "norm": "in",
-   "start_s": 1.316,
-   "end_s": 1.511,
+   "start_s": 1.295,
+   "end_s": 1.486,
    "line": 0,
    "i": 4
   },
   {
    "w": "Cook",
    "norm": "cook",
-   "start_s": 1.511,
-   "end_s": 1.705,
+   "start_s": 1.486,
+   "end_s": 1.676,
    "line": 0,
    "i": 5
   },
   {
    "w": "Inlet",
    "norm": "inlet",
-   "start_s": 1.705,
-   "end_s": 2.094,
+   "start_s": 1.676,
+   "end_s": 2.058,
    "line": 0,
    "i": 6
   },
   {
    "w": "seafloor",
    "norm": "seafloor",
-   "start_s": 2.094,
-   "end_s": 2.483,
+   "start_s": 2.058,
+   "end_s": 2.44,
    "line": 0,
    "i": 7
   },
   {
    "w": "would",
    "norm": "would",
-   "start_s": 2.483,
-   "end_s": 2.677,
+   "start_s": 2.44,
+   "end_s": 2.63,
    "line": 0,
    "i": 8
   },
   {
    "w": "spread",
    "norm": "spread",
-   "start_s": 2.677,
-   "end_s": 2.872,
+   "start_s": 2.63,
+   "end_s": 2.821,
    "line": 0,
    "i": 9
   },
   {
    "w": "across",
    "norm": "across",
-   "start_s": 2.872,
-   "end_s": 3.26,
+   "start_s": 2.821,
+   "end_s": 3.203,
    "line": 0,
    "i": 10
   },
   {
    "w": "about",
    "norm": "about",
-   "start_s": 3.26,
-   "end_s": 3.649,
+   "start_s": 3.203,
+   "end_s": 3.584,
    "line": 0,
    "i": 11
   },
   {
    "w": "two",
    "norm": "two",
-   "start_s": 3.649,
-   "end_s": 3.844,
+   "start_s": 3.584,
+   "end_s": 3.775,
    "line": 0,
    "i": 12
   },
   {
    "w": "hundred",
    "norm": "hundred",
-   "start_s": 3.844,
-   "end_s": 4.232,
+   "start_s": 3.775,
+   "end_s": 4.157,
    "line": 0,
    "i": 13
   },
   {
    "w": "fifty",
    "norm": "fifty",
-   "start_s": 4.232,
-   "end_s": 4.621,
+   "start_s": 4.157,
+   "end_s": 4.538,
    "line": 0,
    "i": 14
   },
   {
    "w": "acres",
    "norm": "acres",
-   "start_s": 4.621,
-   "end_s": 5.01,
+   "start_s": 4.538,
+   "end_s": 4.92,
    "line": 0,
    "i": 15
   },
   {
    "w": "Now",
    "norm": "now",
-   "start_s": 5.31,
-   "end_s": 5.563,
+   "start_s": 5.22,
+   "end_s": 5.469,
    "line": 1,
    "i": 16
   },
   {
    "w": "FERC",
    "norm": "ferc",
-   "start_s": 5.563,
-   "end_s": 5.816,
+   "start_s": 5.469,
+   "end_s": 5.717,
    "line": 1,
    "i": 17
   },
   {
    "w": "is",
    "norm": "is",
-   "start_s": 5.816,
-   "end_s": 6.07,
+   "start_s": 5.717,
+   "end_s": 5.966,
    "line": 1,
    "i": 18
   },
   {
    "w": "scoping",
    "norm": "scoping",
-   "start_s": 6.07,
-   "end_s": 6.576,
+   "start_s": 5.966,
+   "end_s": 6.463,
    "line": 1,
    "i": 19
   },
   {
    "w": "Cook",
    "norm": "cook",
-   "start_s": 6.576,
-   "end_s": 6.829,
+   "start_s": 6.463,
+   "end_s": 6.711,
    "line": 1,
    "i": 20
   },
   {
    "w": "Inlet",
    "norm": "inlet",
-   "start_s": 6.829,
-   "end_s": 7.336,
+   "start_s": 6.711,
+   "end_s": 7.208,
    "line": 1,
    "i": 21
   },
   {
    "w": "LNG's",
    "norm": "lngs",
-   "start_s": 7.336,
-   "end_s": 7.589,
+   "start_s": 7.208,
+   "end_s": 7.457,
    "line": 1,
    "i": 22
   },
   {
    "w": "import",
    "norm": "import",
-   "start_s": 7.589,
-   "end_s": 8.095,
+   "start_s": 7.457,
+   "end_s": 7.954,
    "line": 1,
    "i": 23
   },
   {
    "w": "plan",
    "norm": "plan",
-   "start_s": 8.095,
-   "end_s": 8.348,
+   "start_s": 7.954,
+   "end_s": 8.202,
    "line": 1,
    "i": 24
   },
   {
    "w": "in",
    "norm": "in",
-   "start_s": 8.475,
-   "end_s": 8.728,
+   "start_s": 8.326,
+   "end_s": 8.575,
    "line": 1,
    "i": 25
   },
   {
    "w": "a",
    "norm": "a",
-   "start_s": 8.728,
-   "end_s": 8.981,
+   "start_s": 8.575,
+   "end_s": 8.823,
    "line": 1,
    "i": 26
   },
   {
    "w": "notice",
    "norm": "notice",
-   "start_s": 8.981,
-   "end_s": 9.488,
+   "start_s": 8.823,
+   "end_s": 9.32,
    "line": 1,
    "i": 27
   },
   {
    "w": "dated",
    "norm": "dated",
-   "start_s": 9.488,
-   "end_s": 9.994,
+   "start_s": 9.32,
+   "end_s": 9.817,
    "line": 1,
    "i": 28
   },
   {
    "w": "December",
    "norm": "december",
-   "start_s": 9.994,
-   "end_s": 10.754,
+   "start_s": 9.817,
+   "end_s": 10.563,
    "line": 1,
    "i": 29
   },
   {
    "w": "sixteenth",
    "norm": "sixteenth",
-   "start_s": 10.754,
-   "end_s": 11.26,
+   "start_s": 10.563,
+   "end_s": 11.06,
    "line": 1,
    "i": 30
   },
   {
    "w": "But",
    "norm": "but",
-   "start_s": 11.56,
-   "end_s": 11.765,
+   "start_s": 11.36,
+   "end_s": 11.563,
    "line": 2,
    "i": 31
   },
   {
    "w": "the",
    "norm": "the",
-   "start_s": 11.765,
-   "end_s": 11.969,
+   "start_s": 11.563,
+   "end_s": 11.766,
    "line": 2,
    "i": 32
   },
   {
    "w": "Osprey",
    "norm": "osprey",
-   "start_s": 11.969,
-   "end_s": 12.379,
+   "start_s": 11.766,
+   "end_s": 12.173,
    "line": 2,
    "i": 33
   },
   {
    "w": "Platform",
    "norm": "platform",
-   "start_s": 12.379,
-   "end_s": 12.788,
+   "start_s": 12.173,
+   "end_s": 12.579,
    "line": 2,
    "i": 34
   },
   {
    "w": "it",
    "norm": "it",
-   "start_s": 12.788,
-   "end_s": 12.993,
+   "start_s": 12.579,
+   "end_s": 12.782,
    "line": 2,
    "i": 35
   },
   {
    "w": "would",
    "norm": "would",
-   "start_s": 12.993,
-   "end_s": 13.198,
+   "start_s": 12.782,
+   "end_s": 12.985,
    "line": 2,
    "i": 36
   },
   {
    "w": "convert",
    "norm": "convert",
-   "start_s": 13.198,
-   "end_s": 13.607,
+   "start_s": 12.985,
+   "end_s": 13.391,
    "line": 2,
    "i": 37
   },
   {
    "w": "already",
    "norm": "already",
-   "start_s": 13.607,
-   "end_s": 14.221,
+   "start_s": 13.391,
+   "end_s": 14.001,
    "line": 2,
    "i": 38
   },
   {
    "w": "stands",
    "norm": "stands",
-   "start_s": 14.221,
-   "end_s": 14.426,
+   "start_s": 14.001,
+   "end_s": 14.204,
    "line": 2,
    "i": 39
   },
   {
    "w": "about",
    "norm": "about",
-   "start_s": 14.528,
-   "end_s": 14.938,
+   "start_s": 14.305,
+   "end_s": 14.712,
    "line": 2,
    "i": 40
   },
   {
    "w": "two",
    "norm": "two",
-   "start_s": 14.938,
-   "end_s": 15.142,
+   "start_s": 14.712,
+   "end_s": 14.915,
    "line": 2,
    "i": 41
   },
   {
    "w": "miles",
    "norm": "miles",
-   "start_s": 15.142,
-   "end_s": 15.552,
+   "start_s": 14.915,
+   "end_s": 15.321,
    "line": 2,
    "i": 42
   },
   {
    "w": "off",
    "norm": "off",
-   "start_s": 15.552,
-   "end_s": 15.756,
+   "start_s": 15.321,
+   "end_s": 15.524,
    "line": 2,
    "i": 43
   },
   {
    "w": "the",
    "norm": "the",
-   "start_s": 15.756,
-   "end_s": 15.961,
+   "start_s": 15.524,
+   "end_s": 15.727,
    "line": 2,
    "i": 44
   },
   {
    "w": "West",
    "norm": "west",
-   "start_s": 15.961,
-   "end_s": 16.166,
+   "start_s": 15.727,
+   "end_s": 15.931,
    "line": 2,
    "i": 45
   },
   {
    "w": "Foreland",
    "norm": "foreland",
-   "start_s": 16.166,
-   "end_s": 16.78,
+   "start_s": 15.931,
+   "end_s": 16.54,
    "line": 2,
    "i": 46
   },
   {
    "w": "So",
    "norm": "so",
-   "start_s": 17.08,
-   "end_s": 17.294,
+   "start_s": 16.84,
+   "end_s": 17.05,
    "line": 3,
    "i": 47
   },
   {
    "w": "six",
    "norm": "six",
-   "start_s": 17.294,
-   "end_s": 17.508,
+   "start_s": 17.05,
+   "end_s": 17.26,
    "line": 3,
    "i": 48
   },
   {
    "w": "existing",
    "norm": "existing",
-   "start_s": 17.508,
-   "end_s": 18.15,
+   "start_s": 17.26,
+   "end_s": 17.889,
    "line": 3,
    "i": 49
   },
   {
    "w": "pipelines",
    "norm": "pipelines",
-   "start_s": 18.15,
-   "end_s": 19.006,
+   "start_s": 17.889,
+   "end_s": 18.728,
    "line": 3,
    "i": 50
   },
   {
    "w": "would",
    "norm": "would",
-   "start_s": 19.006,
-   "end_s": 19.22,
+   "start_s": 18.728,
+   "end_s": 18.938,
    "line": 3,
    "i": 51
   },
   {
    "w": "be",
    "norm": "be",
-   "start_s": 19.22,
-   "end_s": 19.434,
+   "start_s": 18.938,
+   "end_s": 19.148,
    "line": 3,
    "i": 52
   },
   {
    "w": "reused",
    "norm": "reused",
-   "start_s": 19.434,
-   "end_s": 19.863,
+   "start_s": 19.148,
+   "end_s": 19.567,
    "line": 3,
    "i": 53
   },
   {
    "w": "three",
    "norm": "three",
-   "start_s": 19.97,
-   "end_s": 20.184,
+   "start_s": 19.672,
+   "end_s": 19.882,
    "line": 3,
    "i": 54
   },
   {
    "w": "under",
    "norm": "under",
-   "start_s": 20.184,
-   "end_s": 20.612,
+   "start_s": 19.882,
+   "end_s": 20.301,
    "line": 3,
    "i": 55
   },
   {
    "w": "the",
    "norm": "the",
-   "start_s": 20.612,
-   "end_s": 20.826,
+   "start_s": 20.301,
+   "end_s": 20.511,
    "line": 3,
    "i": 56
   },
   {
    "w": "inlet",
    "norm": "inlet",
-   "start_s": 20.826,
-   "end_s": 21.254,
+   "start_s": 20.511,
+   "end_s": 20.931,
    "line": 3,
    "i": 57
   },
   {
    "w": "and",
    "norm": "and",
-   "start_s": 21.254,
-   "end_s": 21.468,
+   "start_s": 20.931,
+   "end_s": 21.141,
    "line": 3,
    "i": 58
   },
   {
    "w": "three",
    "norm": "three",
-   "start_s": 21.468,
-   "end_s": 21.682,
+   "start_s": 21.141,
+   "end_s": 21.35,
    "line": 3,
    "i": 59
   },
   {
    "w": "ashore",
    "norm": "ashore",
-   "start_s": 21.682,
-   "end_s": 22.11,
+   "start_s": 21.35,
+   "end_s": 21.77,
    "line": 3,
    "i": 60
   },
   {
    "w": "Still",
    "norm": "still",
-   "start_s": 22.41,
-   "end_s": 22.651,
+   "start_s": 22.07,
+   "end_s": 22.31,
    "line": 4,
    "i": 61
   },
   {
    "w": "seven",
    "norm": "seven",
-   "start_s": 22.772,
-   "end_s": 23.255,
+   "start_s": 22.43,
+   "end_s": 22.91,
    "line": 4,
    "i": 62
   },
   {
    "w": "point",
    "norm": "point",
-   "start_s": 23.255,
-   "end_s": 23.497,
+   "start_s": 22.91,
+   "end_s": 23.15,
    "line": 4,
    "i": 63
   },
   {
    "w": "seven",
    "norm": "seven",
-   "start_s": 23.497,
-   "end_s": 23.98,
+   "start_s": 23.15,
+   "end_s": 23.63,
    "line": 4,
    "i": 64
   },
   {
    "w": "miles",
    "norm": "miles",
-   "start_s": 23.98,
-   "end_s": 24.462,
+   "start_s": 23.63,
+   "end_s": 24.11,
    "line": 4,
    "i": 65
   },
   {
    "w": "of",
    "norm": "of",
-   "start_s": 24.462,
-   "end_s": 24.704,
+   "start_s": 24.11,
+   "end_s": 24.35,
    "line": 4,
    "i": 66
   },
   {
    "w": "new",
    "norm": "new",
-   "start_s": 24.704,
-   "end_s": 24.945,
+   "start_s": 24.35,
+   "end_s": 24.59,
    "line": 4,
    "i": 67
   },
   {
    "w": "twelve",
    "norm": "twelve",
-   "start_s": 24.945,
-   "end_s": 25.187,
+   "start_s": 24.59,
+   "end_s": 24.83,
    "line": 4,
    "i": 68
   },
   {
    "w": "inch",
    "norm": "inch",
-   "start_s": 25.187,
-   "end_s": 25.428,
+   "start_s": 24.83,
+   "end_s": 25.07,
    "line": 4,
    "i": 69
   },
   {
    "w": "pipeline",
    "norm": "pipeline",
-   "start_s": 25.428,
-   "end_s": 26.153,
+   "start_s": 25.07,
+   "end_s": 25.79,
    "line": 4,
    "i": 70
   },
   {
    "w": "would",
    "norm": "would",
-   "start_s": 26.153,
-   "end_s": 26.394,
+   "start_s": 25.79,
+   "end_s": 26.03,
    "line": 4,
    "i": 71
   },
   {
    "w": "be",
    "norm": "be",
-   "start_s": 26.394,
-   "end_s": 26.636,
+   "start_s": 26.03,
+   "end_s": 26.27,
    "line": 4,
    "i": 72
   },
   {
    "w": "built",
    "norm": "built",
-   "start_s": 26.636,
-   "end_s": 26.877,
+   "start_s": 26.27,
+   "end_s": 26.51,
    "line": 4,
    "i": 73
   },
   {
    "w": "onshore",
    "norm": "onshore",
-   "start_s": 26.877,
-   "end_s": 27.36,
+   "start_s": 26.51,
+   "end_s": 26.99,
    "line": 4,
    "i": 74
   },
   {
    "w": "So",
    "norm": "so",
-   "start_s": 27.96,
-   "end_s": 28.207,
+   "start_s": 27.54,
+   "end_s": 27.786,
    "line": 5,
    "i": 75
   },
   {
    "w": "those",
    "norm": "those",
-   "start_s": 28.207,
-   "end_s": 28.453,
+   "start_s": 27.786,
+   "end_s": 28.032,
    "line": 5,
    "i": 76
   },
   {
    "w": "anchors",
    "norm": "anchors",
-   "start_s": 28.453,
-   "end_s": 28.947,
+   "start_s": 28.032,
+   "end_s": 28.524,
    "line": 5,
    "i": 77
   },
   {
    "w": "are",
    "norm": "are",
-   "start_s": 28.947,
-   "end_s": 29.193,
+   "start_s": 28.524,
+   "end_s": 28.769,
    "line": 5,
    "i": 78
   },
   {
    "w": "still",
    "norm": "still",
-   "start_s": 29.193,
-   "end_s": 29.44,
+   "start_s": 28.769,
+   "end_s": 29.015,
    "line": 5,
    "i": 79
   },
   {
    "w": "only",
    "norm": "only",
-   "start_s": 29.44,
-   "end_s": 29.933,
+   "start_s": 29.015,
+   "end_s": 29.507,
    "line": 5,
    "i": 80
   },
   {
    "w": "planned",
    "norm": "planned",
-   "start_s": 29.933,
-   "end_s": 30.426,
+   "start_s": 29.507,
+   "end_s": 29.999,
    "line": 5,
    "i": 81
   },
   {
    "w": "and",
    "norm": "and",
-   "start_s": 30.55,
-   "end_s": 30.796,
+   "start_s": 30.122,
+   "end_s": 30.368,
    "line": 5,
    "i": 82
   },
   {
    "w": "comments",
    "norm": "comments",
-   "start_s": 30.796,
-   "end_s": 31.29,
+   "start_s": 30.368,
+   "end_s": 30.86,
    "line": 5,
    "i": 83
   },
   {
    "w": "to",
    "norm": "to",
-   "start_s": 31.29,
-   "end_s": 31.536,
+   "start_s": 30.86,
+   "end_s": 31.105,
    "line": 5,
    "i": 84
   },
   {
    "w": "FERC",
    "norm": "ferc",
-   "start_s": 31.536,
-   "end_s": 31.783,
+   "start_s": 31.105,
+   "end_s": 31.351,
    "line": 5,
    "i": 85
   },
   {
    "w": "close",
    "norm": "close",
-   "start_s": 31.783,
-   "end_s": 32.03,
+   "start_s": 31.351,
+   "end_s": 31.597,
    "line": 5,
    "i": 86
   },
   {
    "w": "five",
    "norm": "five",
-   "start_s": 32.03,
-   "end_s": 32.276,
+   "start_s": 31.597,
+   "end_s": 31.843,
    "line": 5,
    "i": 87
   },
   {
    "w": "p.m",
    "norm": "p.m",
-   "start_s": 32.276,
-   "end_s": 32.523,
+   "start_s": 31.843,
+   "end_s": 32.089,
    "line": 5,
    "i": 88
   },
   {
    "w": "Eastern",
    "norm": "eastern",
-   "start_s": 32.72,
-   "end_s": 33.213,
+   "start_s": 32.286,
+   "end_s": 32.778,
    "line": 5,
    "i": 89
   },
   {
    "w": "January",
    "norm": "january",
-   "start_s": 33.337,
-   "end_s": 34.077,
+   "start_s": 32.901,
+   "end_s": 33.638,
    "line": 5,
    "i": 90
   },
   {
    "w": "fifteenth",
    "norm": "fifteenth",
-   "start_s": 34.077,
-   "end_s": 34.57,
+   "start_s": 33.638,
+   "end_s": 34.13,
    "line": 5,
    "i": 91
   }
  ],
- "length_s": 34.57
+ "length_s": 34.13
 }

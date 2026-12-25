@@ -1,0 +1,787 @@
+{
+ "film_id": "alaska-ai-2026-12-24-deck-reel",
+ "edition": "2026-12-24",
+ "fps": 30,
+ "planned_utc": "2026-12-25T08:04:07Z",
+ "proposition": "FERC is scoping a Cook Inlet LNG import plan whose platform and six lines are steel already, but whose thirty anchors and new pipe are still only paper.",
+ "payoff_frame": "The study model in frame 0's framing with the gold COMMENTS CLOSE, JANUARY 15TH, 5 P.M. EASTERN held 5 seconds.",
+ "hook_question": "How much seafloor would thirty anchors take?",
+ "hook_answered_at_s": 4.721,
+ "voice": {
+  "sha256": "9f41d09492aad3a49c378ac7111d9c374c903ee7f2b93f7f94c581a513f02b6c",
+  "lead_s": 0.15,
+  "gap_s": 0.3,
+  "timing": "room/voice_timing.json"
+ },
+ "stake": {
+  "words": "Cook Inlet seafloor",
+  "on_screen_s": 2.1,
+  "shot_id": "s1-b"
+ },
+ "protagonist": {
+  "cast_id": "anchors",
+  "named_in_line": "l1",
+  "objective": "Hold a floating gas import unit in Cook Inlet.",
+  "obstacle": "They are only planned, and FERC's scoping and public comments come first."
+ },
+ "cast": [
+  {
+   "cast_id": "anchors",
+   "role": "the planned mooring, up to thirty anchors",
+   "named_in_line": "l1",
+   "named_words": "thirty anchors"
+  }
+ ],
+ "beats": [
+  {
+   "beat_id": "b1",
+   "summary": "Up to thirty anchors would spread across about 250 acres of Cook Inlet seafloor.",
+   "link_to_next": "THEREFORE",
+   "lines": [
+    {
+     "line_id": "l1",
+     "text": "Up to thirty anchors in Cook Inlet seafloor would spread across about two hundred fifty acres.",
+     "start_s": 0.15,
+     "end_s": 5.01,
+     "accent_word": "seafloor",
+     "accent_word_s": 2.094,
+     "claim_ids": [
+      "C27"
+     ],
+     "shots": [
+      {
+       "shot_id": "s1-a",
+       "start_s": 0.0,
+       "duration_s": 2.04,
+       "purpose": "Opens on the count itself, anchors already landing round the white model.",
+       "what_the_viewer_sees": "An overhead white study model of a floating unit moored beside a steel platform, its last anchors dropping onto the slate one by one.",
+       "what_it_adds_beyond_the_words": "The anchors encircle a white hull moored to a small steel platform, so the count has a place and a scale.",
+       "action": {
+        "who": "white anchors",
+        "verb": "drop onto the slate, the thirtieth landing",
+        "peak_s": 0.649,
+        "peak_word": "thirty"
+       },
+       "characters": [
+        {
+         "cast_id": "anchors",
+         "acts_on_words": "thirty anchors",
+         "verb": "land one by one round the hull",
+         "peak_s": 0.649,
+         "objective": "Hold the floating unit in place on the seafloor.",
+         "obstacle": "They exist only on paper until FERC finishes scoping.",
+         "entrance": "E1",
+         "entrance_why": "Already landing at frame 0 so the film opens in motion."
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "mooring-model",
+         "carries_words": "anchors"
+        }
+       ],
+       "camera": {
+        "angle": "overhead",
+        "move": "slow push in",
+        "motivated_by": "Lean in on the anchors as the last ones land.",
+        "easing": "ease in out"
+       },
+       "carry_into_next_cut": "The last anchor's landing carries into the seabed section.",
+       "transition": "cut on action",
+       "sound": [
+        {
+         "type": "sfx",
+         "what": "drop",
+         "kind": "drop",
+         "at_s": 0.649,
+         "why": "The thirtieth anchor lands on the count.",
+         "gain_db": -26
+        }
+       ],
+       "caption_chunk": "UP TO 30 ANCHORS",
+       "framing": "medium",
+       "scene": "room"
+      },
+      {
+       "shot_id": "s1-b",
+       "start_s": 2.04,
+       "duration_s": 1.36,
+       "purpose": "Shows what one anchor does to the seafloor, the stake the hook names.",
+       "what_the_viewer_sees": "A cut section of resin water over hatched sediment, a white drag embedment anchor dragging until its fluke bites in.",
+       "what_it_adds_beyond_the_words": "The fluke ploughs a scar and buries itself, so seafloor becomes something dug into.",
+       "action": {
+        "who": "white anchor fluke",
+        "verb": "bites into the hatched sediment",
+        "peak_s": 2.194,
+        "peak_word": "seafloor"
+       },
+       "characters": [
+        {
+         "cast_id": "anchors",
+         "acts_on_words": "seafloor",
+         "verb": "digs its fluke in",
+         "peak_s": 2.194,
+         "objective": "Hold the floating unit in place on the seafloor.",
+         "obstacle": "They exist only on paper until FERC finishes scoping.",
+         "entrance": "E3",
+         "entrance_why": "Drags in from the left on its chain."
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "lbl-type",
+         "carries_words": "spread across",
+         "text_on_screen": "DRAG EMBEDMENT TYPE",
+         "at_s": 2.992
+        }
+       ],
+       "camera": {
+        "angle": "close",
+        "move": "slow push",
+        "motivated_by": "Follow the fluke into the seabed.",
+        "easing": "ease in out"
+       },
+       "carry_into_next_cut": "The buried anchor cuts back up to the whole spread.",
+       "transition": "cut",
+       "sound": [
+        {
+         "type": "sfx",
+         "what": "hit",
+         "kind": "hit",
+         "at_s": 2.194,
+         "why": "The fluke strikes the seabed.",
+         "gain_db": -26
+        }
+       ],
+       "caption_chunk": "INTO THE SEAFLOOR",
+       "framing": "close",
+       "scene": "room"
+      },
+      {
+       "shot_id": "s1-c",
+       "start_s": 3.4,
+       "duration_s": 2.04,
+       "purpose": "Answers how much seafloor, by closing the spread ring round all thirty anchors.",
+       "what_the_viewer_sees": "The study model from higher up, a dashed ring tracing round all thirty anchors and closing.",
+       "what_it_adds_beyond_the_words": "A closed ring encloses the whole layout, the footprint the voice gives in acres.",
+       "action": {
+        "who": "dashed spread ring",
+        "verb": "traces round the anchors and closes",
+        "peak_s": 4.721,
+        "peak_word": "acres"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "mooring-model",
+         "carries_words": "acres"
+        }
+       ],
+       "camera": {
+        "angle": "wide",
+        "move": "pull back",
+        "motivated_by": "Pull back so the whole spread fits.",
+        "easing": "ease in out"
+       },
+       "carry_into_next_cut": "The ring holds as the notice cuts in.",
+       "transition": "cut",
+       "sound": [],
+       "caption_chunk": "ABOUT 250 ACRES",
+       "framing": "wide",
+       "scene": "room"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat_id": "b2",
+   "summary": "FERC opened scoping on Cook Inlet LNG's import plan in a notice dated December 16th.",
+   "link_to_next": "BUT",
+   "lines": [
+    {
+     "line_id": "l2",
+     "text": "Now FERC is scoping Cook Inlet LNG's import plan, in a notice dated December sixteenth.",
+     "start_s": 5.31,
+     "end_s": 11.26,
+     "accent_word": "scoping",
+     "accent_word_s": 6.07,
+     "claim_ids": [
+      "C24"
+     ],
+     "shots": [
+      {
+       "shot_id": "s2-a",
+       "start_s": 5.44,
+       "duration_s": 2.72,
+       "purpose": "Names who acts, FERC, with its notice printing and the scoping stamp striking.",
+       "what_the_viewer_sees": "A white notice sheet on slate, its rows printing in, then a SCOPING stamp striking the page.",
+       "what_it_adds_beyond_the_words": "The docket number and project name print on the sheet, the paperwork behind the plan.",
+       "action": {
+        "who": "SCOPING stamp",
+        "verb": "strikes the notice",
+        "peak_s": 6.27,
+        "peak_word": "scoping"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "notice",
+         "carries_words": "notice"
+        }
+       ],
+       "camera": {
+        "angle": "medium",
+        "move": "slow push in",
+        "motivated_by": "Toward the stamp as it strikes.",
+        "easing": "ease in out"
+       },
+       "carry_into_next_cut": "The sheet stays as the camera drops to the date row.",
+       "transition": "cut on action",
+       "sound": [
+        {
+         "type": "sfx",
+         "what": "stamp",
+         "kind": "stamp",
+         "at_s": 6.27,
+         "why": "FERC opens scoping, the stamp lands.",
+         "gain_db": -26
+        }
+       ],
+       "caption_chunk": "FERC OPENS SCOPING",
+       "framing": "medium",
+       "scene": "room"
+      },
+      {
+       "shot_id": "s2-b",
+       "start_s": 8.16,
+       "duration_s": 3.59,
+       "purpose": "Puts the date on the record by underlining it on the notice itself.",
+       "what_the_viewer_sees": "An insert on the notice's date row, an ink line underlining DATED DECEMBER 16TH.",
+       "what_it_adds_beyond_the_words": "The date sits on a real line of the document, ink under it.",
+       "action": {
+        "who": "ink underline",
+        "verb": "runs under the date row",
+        "peak_s": 10.884,
+        "peak_word": "sixteenth"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "notice",
+         "carries_words": "dated December sixteenth"
+        }
+       ],
+       "camera": {
+        "angle": "insert",
+        "move": "slow push",
+        "motivated_by": "Onto the date the voice reads.",
+        "easing": "ease in out"
+       },
+       "carry_into_next_cut": "The ink line hands over to the steel.",
+       "transition": "match cut",
+       "sound": [],
+       "caption_chunk": "DATED DECEMBER 16TH",
+       "framing": "insert",
+       "scene": "room",
+       "hold": "reading hold on the date row"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat_id": "b3",
+   "summary": "The Osprey Platform the plan would convert already stands about two miles off the West Foreland.",
+   "link_to_next": "THEREFORE",
+   "lines": [
+    {
+     "line_id": "l3",
+     "text": "But the Osprey Platform it would convert already stands, about two miles off the West Foreland.",
+     "start_s": 11.56,
+     "end_s": 16.78,
+     "accent_word": "Platform",
+     "accent_word_s": 12.379,
+     "claim_ids": [
+      "C26"
+     ],
+     "shots": [
+      {
+       "shot_id": "s3-a",
+       "start_s": 11.75,
+       "duration_s": 1.7,
+       "purpose": "Turns the argument, the platform is real steel, while the floating unit beside it is only an outline.",
+       "what_the_viewer_sees": "A low elevation of steel platform topsides over the water, the lamp running across the steel, a white dashed hull outline beside it.",
+       "what_it_adds_beyond_the_words": "The legend sets the code the whole film uses, steel for built and white for planned.",
+       "action": {
+        "who": "the lamp",
+        "verb": "runs across the steel topsides",
+        "peak_s": 12.509,
+        "peak_word": "Platform"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "lbl-legend",
+         "carries_words": "would convert",
+         "text_on_screen": "STEEL MEANS BUILT",
+         "at_s": 13.113
+        }
+       ],
+       "camera": {
+        "angle": "medium",
+        "move": "tilt up",
+        "motivated_by": "Rise from the waterline to the topsides as the lamp runs.",
+        "easing": "ease in out"
+       },
+       "carry_into_next_cut": "The steel's place on the inlet is the next question.",
+       "transition": "cut",
+       "sound": [],
+       "caption_chunk": "THE OSPREY PLATFORM",
+       "framing": "medium",
+       "scene": "room"
+      },
+      {
+       "shot_id": "s3-b",
+       "start_s": 13.45,
+       "duration_s": 3.85,
+       "purpose": "Places the platform on the real map, about two miles off the West Foreland.",
+       "what_the_viewer_sees": "Cook Inlet terrain from the elevation model with East Foreland, Nikiski, Tyonek and Kenai marked, a white two mile ring drawing round the West Foreland.",
+       "what_it_adds_beyond_the_words": "The towns across the inlet give the distance a neighbourhood, and the ring shows two miles without guessing a bearing.",
+       "action": {
+        "who": "white two mile ring",
+        "verb": "draws round the West Foreland",
+        "peak_s": 15.252,
+        "peak_word": "miles"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "lbl-wf",
+         "carries_words": "West Foreland",
+         "text_on_screen": "WEST FORELAND",
+         "at_s": 16.286
+        }
+       ],
+       "camera": {
+        "angle": "overhead",
+        "move": "slow push in",
+        "motivated_by": "Close on the West Foreland as the ring draws.",
+        "easing": "ease in out"
+       },
+       "carry_into_next_cut": "The cape's shore becomes the section's shore.",
+       "transition": "J cut",
+       "sound": [
+        {
+         "type": "sfx",
+         "what": "drop",
+         "kind": "drop",
+         "at_s": 16.286,
+         "why": "The West Foreland label lands on the map.",
+         "gain_db": -26
+        }
+       ],
+       "caption_chunk": "2 MILES OFFSHORE",
+       "framing": "wide",
+       "scene": "room"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat_id": "b4",
+   "summary": "Six existing pipelines would be reused, three subsea and three onshore.",
+   "link_to_next": "BUT",
+   "lines": [
+    {
+     "line_id": "l4",
+     "text": "So six existing pipelines would be reused, three under the inlet and three ashore.",
+     "start_s": 17.08,
+     "end_s": 22.11,
+     "accent_word": "pipelines",
+     "accent_word_s": 18.15,
+     "claim_ids": [
+      "C29"
+     ],
+     "shots": [
+      {
+       "shot_id": "s4-a",
+       "start_s": 17.3,
+       "duration_s": 3.78,
+       "purpose": "Shows what is reused, six steel lines lighting one by one from platform to shore.",
+       "what_the_viewer_sees": "A long section from the platform under the water to the shore, six steel lines lighting one after another.",
+       "what_it_adds_beyond_the_words": "Three lines run along the seabed and three continue inland, and the subsea run is about two miles.",
+       "action": {
+        "who": "six steel lines",
+        "verb": "light one after another",
+        "peak_s": 18.4,
+        "peak_word": "pipelines"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "lbl-sub",
+         "carries_words": "three under the inlet",
+         "text_on_screen": "THREE SUBSEA",
+         "at_s": 20.304
+        }
+       ],
+       "camera": {
+        "angle": "wide",
+        "move": "slow truck right",
+        "motivated_by": "Travel with the lines toward the shore.",
+        "easing": "ease in out"
+       },
+       "carry_into_next_cut": "The light carries to the landfall.",
+       "transition": "J cut",
+       "sound": [],
+       "caption_chunk": "6 PIPELINES REUSED",
+       "framing": "wide",
+       "scene": "room"
+      },
+      {
+       "shot_id": "s4-b",
+       "start_s": 21.08,
+       "duration_s": 1.36,
+       "purpose": "Carries the reused lines ashore at the landfall.",
+       "what_the_viewer_sees": "A close section of the landfall, light running along the three onshore steel lines.",
+       "what_it_adds_beyond_the_words": "The onshore three run about 1.7 miles, labelled at the shore.",
+       "action": {
+        "who": "light",
+        "verb": "runs ashore along the onshore lines",
+        "peak_s": 21.752,
+        "peak_word": "ashore"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "lbl-on",
+         "carries_words": "three ashore"
+        }
+       ],
+       "camera": {
+        "angle": "close",
+        "move": "push in",
+        "motivated_by": "Onto the landfall where the lines come ashore.",
+        "easing": "ease in out"
+       },
+       "carry_into_next_cut": "The steel stops where the white begins.",
+       "transition": "cut on action",
+       "sound": [],
+       "caption_chunk": "3 ASHORE",
+       "framing": "close",
+       "scene": "room"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat_id": "b5",
+   "summary": "About 7.7 miles of new 12-inch pipeline would still be built onshore.",
+   "link_to_next": "THEREFORE",
+   "lines": [
+    {
+     "line_id": "l5",
+     "text": "Still, seven point seven miles of new twelve inch pipeline would be built onshore.",
+     "start_s": 22.41,
+     "end_s": 27.36,
+     "accent_word": "twelve",
+     "accent_word_s": 24.945,
+     "claim_ids": [
+      "C28"
+     ],
+     "shots": [
+      {
+       "shot_id": "s5-a",
+       "start_s": 22.44,
+       "duration_s": 2.21,
+       "purpose": "Shows the new line as white paper, drawn long past the short steel.",
+       "what_the_viewer_sees": "A ground section with soil strata, three short steel lines stopping and a white pipe drawing long to the right.",
+       "what_it_adds_beyond_the_words": "The white run is far longer than the steel, and its length is given while its route is not.",
+       "action": {
+        "who": "white pipe",
+        "verb": "draws long through the ground",
+        "peak_s": 23.505,
+        "peak_word": "point"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "lbl-77",
+         "carries_words": "seven point seven miles",
+         "text_on_screen": "7.7 MI, NEW",
+         "at_s": 24.1
+        }
+       ],
+       "camera": {
+        "angle": "wide",
+        "move": "slow truck left",
+        "motivated_by": "Drift with the white line as it lengthens.",
+        "easing": "ease in out"
+       },
+       "carry_into_next_cut": "The white pipe's end cuts to its joint.",
+       "transition": "match cut",
+       "sound": [],
+       "caption_chunk": "7.7 MILES NEW PIPE",
+       "framing": "wide",
+       "scene": "room"
+      },
+      {
+       "shot_id": "s5-b",
+       "start_s": 24.65,
+       "duration_s": 3.23,
+       "purpose": "Gives the new pipe its size and marks it as planned, not built.",
+       "what_the_viewer_sees": "The end of one white pipe joint, a caliper closing on it, then a dashed PLANNED stamp.",
+       "what_it_adds_beyond_the_words": "A caliper sets the diameter and a dashed stamp marks the joint as paper.",
+       "action": {
+        "who": "caliper",
+        "verb": "closes on the white pipe joint",
+        "peak_s": 25.257,
+        "peak_word": "inch"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "lbl-planned",
+         "carries_words": "built onshore",
+         "text_on_screen": "PLANNED",
+         "at_s": 26.756
+        }
+       ],
+       "camera": {
+        "angle": "insert",
+        "move": "slow arc",
+        "motivated_by": "Turn round the joint as the caliper closes.",
+        "easing": "ease in out"
+       },
+       "carry_into_next_cut": "The white of the joint returns as the white anchors.",
+       "transition": "cut",
+       "sound": [
+        {
+         "type": "sfx",
+         "what": "stamp",
+         "kind": "stamp",
+         "at_s": 26.756,
+         "why": "The PLANNED stamp lands.",
+         "gain_db": -26
+        }
+       ],
+       "caption_chunk": "12 INCH, ONSHORE",
+       "framing": "insert",
+       "scene": "room"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat_id": "b6",
+   "summary": "The anchors are still only planned, and comments to FERC close at 5 in the evening Eastern on January 15th.",
+   "link_to_next": "END",
+   "lines": [
+    {
+     "line_id": "l6",
+     "text": "So those anchors are still only planned, and comments to FERC close five p.m. Eastern, January fifteenth.",
+     "start_s": 27.96,
+     "end_s": 34.57,
+     "accent_word": "planned",
+     "accent_word_s": 29.933,
+     "claim_ids": [
+      "C27",
+      "C25"
+     ],
+     "shots": [
+      {
+       "shot_id": "s6-a",
+       "start_s": 27.88,
+       "duration_s": 2.72,
+       "purpose": "Pays the turn, the anchors go to phantom outline because they are only planned.",
+       "what_the_viewer_sees": "The overhead study model again, every white anchor and mooring line turning to a dashed phantom outline.",
+       "what_it_adds_beyond_the_words": "Solid white becomes dashed outline, drawn and not built, beside the steel that stays solid.",
+       "action": {
+        "who": "the anchors",
+        "verb": "turn to dashed phantom outlines",
+        "peak_s": 30.053,
+        "peak_word": "planned"
+       },
+       "characters": [
+        {
+         "cast_id": "anchors",
+         "acts_on_words": "only planned",
+         "verb": "fade to dashed outlines",
+         "peak_s": 30.053,
+         "objective": "Hold the floating unit in place on the seafloor.",
+         "obstacle": "They exist only on paper until FERC finishes scoping.",
+         "entrance": "E1",
+         "entrance_why": "They are where frame 0 left them."
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "mooring-model",
+         "carries_words": "anchors"
+        }
+       ],
+       "camera": {
+        "angle": "overhead",
+        "move": "slow push in",
+        "motivated_by": "Settle back onto the model the film opened on.",
+        "easing": "ease in out"
+       },
+       "carry_into_next_cut": "The model holds as the gold comment window opens.",
+       "transition": "cut",
+       "sound": [],
+       "caption_chunk": "STILL ONLY PLANNED",
+       "framing": "medium wide",
+       "scene": "room"
+      },
+      {
+       "shot_id": "s6-b",
+       "start_s": 30.6,
+       "duration_s": 5.3,
+       "purpose": "Hands the reader the one open window, the gold comment deadline, held as the payoff.",
+       "what_the_viewer_sees": "The study model in frame 0's framing, a gold rule drawing under it with COMMENTS CLOSE, then the date and time.",
+       "what_it_adds_beyond_the_words": "The deadline gets its date and hour in gold, the only gold in the film.",
+       "action": {
+        "who": "gold rule",
+        "verb": "draws under the model with COMMENTS CLOSE",
+        "peak_s": 30.926,
+        "peak_word": "comments"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "mooring-model",
+         "carries_words": "comments"
+        },
+        {
+         "id": "lbl-date",
+         "carries_words": "January fifteenth",
+         "text_on_screen": "JANUARY 15TH, 5 P.M. EASTERN",
+         "at_s": 33.457
+        }
+       ],
+       "camera": {
+        "angle": "overhead",
+        "move": "hold",
+        "motivated_by": "Hold for the payoff, frame 0's framing for the loop.",
+        "easing": "ease in out"
+       },
+       "carry_into_next_cut": "The model sits in frame 0's framing, so the loop restarts on the same anchors.",
+       "transition": "hard cut, end",
+       "sound": [
+        {
+         "type": "sfx",
+         "what": "chime",
+         "kind": "chime",
+         "at_s": 33.457,
+         "why": "The payoff, the date the window closes.",
+         "gain_db": -26
+        }
+       ],
+       "caption_chunk": "COMMENTS TO FERC",
+       "framing": "medium",
+       "scene": "room",
+       "hold": "payoff, 5.2 s on the deadline with no camera move"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "music": {
+  "track_id": "silent_partner_vhs",
+  "in_at_frame": 0,
+  "ending": "The bed plays to the last frame (the track is too short for its real ending).",
+  "edits_on_downbeats": true,
+  "bpm": 88.2,
+  "skip_s": 17.16,
+  "fade_s": 2.72,
+  "drop_at_s": 4.76,
+  "real_ending": false,
+  "beats": [
+   0.0,
+   0.68,
+   1.36,
+   2.04,
+   2.72,
+   3.4,
+   4.08,
+   4.76,
+   5.44,
+   6.12,
+   6.8,
+   7.48,
+   8.16,
+   8.84,
+   9.52,
+   10.2,
+   10.88,
+   11.56,
+   12.24,
+   12.92,
+   13.6,
+   14.28,
+   14.96,
+   15.64,
+   16.32,
+   17.0,
+   17.68,
+   18.36,
+   19.04,
+   19.72,
+   20.4,
+   21.08,
+   21.76,
+   22.44,
+   23.12,
+   23.8,
+   24.48,
+   25.16,
+   25.84,
+   26.52,
+   27.2,
+   27.88,
+   28.56,
+   29.24,
+   29.92,
+   30.6,
+   31.28,
+   31.96,
+   32.64,
+   33.32,
+   34.0
+  ],
+  "downbeats": [
+   2.04,
+   4.76,
+   7.48,
+   10.2,
+   12.92,
+   15.64,
+   18.36,
+   21.08,
+   23.8,
+   26.52,
+   29.24,
+   31.96
+  ]
+ },
+ "ending": {
+  "last_line_id": "l6",
+  "loops_to_frame_0": "The overhead study model with its anchors and the steel platform returns to frame 0's framing, mooring-model in both."
+ },
+ "length_s": 35.9,
+ "key_idea_metaphors": {
+  "candidates": [
+   "Steel against study white: what exists is steel, what is only on paper is white.",
+   "A museum study model of a project not built yet, set beside the real platform.",
+   "A plan set unrolled over the real seafloor, its anchors pencilled in."
+  ],
+  "chosen": 0
+ },
+ "notes": "Weighed three pictures for the key idea and chose steel against study white. Every scene is code; the map is ak-cookinlet-dem through akProject with gazetteer labels.",
+ "kit": "film/kit.json"
+}

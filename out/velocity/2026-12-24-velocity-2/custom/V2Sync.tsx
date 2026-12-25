@@ -4,7 +4,7 @@ import React from 'react';
 import {W, H, clamp01} from '../core';
 import type {Cam, FilmData, NShot} from '../core';
 import type {RScene} from '../World';
-import {C, MONO, at, prog, push, tag, bgOf, sweep} from './V2Common';
+import {C, MONO, at, prog, push, tag, bgOf, sweep, plate} from './V2Common';
 
 type Props = {film: FilmData; shot: NShot; frame: number; cam: Cam; scene: RScene};
 
@@ -44,13 +44,13 @@ const V2Sync: React.FC<Props> = ({film, shot, frame}) => {
         {sweep(frame)}
         {tag()}
         <rect x={130} y={905} width={44} height={16} fill={C.coal} />
-        <text x={190} y={935} fill={C.coal} fontFamily={MONO} fontSize={64}>COAL PLANT</text>
+        {plate('cp', 190, 935, 'COAL PLANT', 64, {fill: C.coal})}
         <rect x={130} y={995} width={44} height={16} fill={C.reactor} />
-        <text x={190} y={1025} fill={C.reactor} fontFamily={MONO} fontSize={64}>REACTOR</text>
+        {plate('re', 190, 1025, 'REACTOR', 64, {fill: C.reactor})}
         <circle cx={800} cy={975} r={52} fill={lamp > 0.5 ? C.battery : '#1c2a1e'} stroke={C.battery} strokeWidth={5} />
         <circle cx={800} cy={975} r={52 + 60 * clamp01((frame - fStep) / 14)} fill="none" stroke={C.battery}
           strokeWidth={5} opacity={frame >= fStep ? 1 - clamp01((frame - fStep) / 14) : 0} />
-        <text x={900} y={1100} textAnchor="end" fill={lamp > 0.5 ? C.battery : C.dim} fontFamily={MONO} fontSize={64}>IN STEP</text>
+        {plate('is', 900, 1100, 'IN STEP', 64, {anchor: 'end', fill: lamp > 0.5 ? C.battery : '#b3c2d1'})}
       </svg>
     </div>
   );

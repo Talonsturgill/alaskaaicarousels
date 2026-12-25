@@ -1,0 +1,47 @@
+{
+ "agent": "fact-checker",
+ "edition": "2026-12-24-velocity-1",
+ "checked": {
+  "reel_sha256": "70a80bad4d40acd4e26ae0c6894f027e68b8a53a7bf75b95b3a534ae7efda14e",
+  "pin_sha256": "7987ce4f266219f7b668a7b18d5268b8e85cefef1145fc0b13b2326afd9f12fa",
+  "sources": ["claims.json (C15 to C23)", "narration.json (6 signed lines)", "handoff.md FIX round 3", "pin.jpg", "stills/index.json (32 frames)", "custom/V1Ohv.tsx (every drawn string, incl. s5a card text not caught by a still)"],
+  "web_fetches": 0
+ },
+ "verdict": "flags",
+ "flags": [
+  {
+   "frame_or_file": "pin.jpg (title)",
+   "string_or_element": "Alaska in BLM's proposed national OHV rule",
+   "claim": "C15 (BLM filed a proposed rule titled Off-Highway Vehicles, RIN 1004-AF55); no claim states the rule's geographic scope",
+   "problem": "\"national\" is in no claim. C15 gives only the title, RIN and filing date. C19 (email to all 574 tribes and about 200 ANCs) and C21 (E.O. on access to Federal Lands) suggest national reach, but neither says it. The spoken lines never say national.",
+   "fix": "Drop the word: \"Alaska in BLM's proposed OHV rule\" (keep \"BLM's\" ending its line so the apostrophe stays straight). The other way is to add a sourced claim from the Federal Register text that the rule covers BLM public lands nationwide. Everything else on the pin checks out: \"70 million\" / \"acres BLM manages in Alaska\" = C23 verbatim value, and \"Comments due Feb 26\" = C20."
+  },
+  {
+   "frame_or_file": "s5a (about 25.0 to 26.4 s; stills f0760, f0786, f0790; V1Ohv.tsx lines 532 to 585) and s5b f0870",
+   "string_or_element": "Cream card reading \"BLM\" / \"CONSULTATION\" drops onto one Native corporation's office on \"email\". Its windows light up, then the neighbouring offices light outward.",
+   "claim": "C19: BLM says it will email about 200 Alaska Native Corporations to offer consultation on the rule (verbatim: \"we will send communication via electronic mail ... to approximately 200 Alaska Native Corporations\")",
+   "problem": "C19 does support BLM offering consultation to ANCs, so the subject is fine. The tense is the problem. C19 is a plan, \"will send\". The picture shows the offer delivered and received, and the spreading lit windows read as corporations responding. The card's single word \"CONSULTATION\" can read as a consultation already under way, when C19 only supports an offer of one. A paper card landing on a building also reads as mail, while C19 says email. Only the spoken \"will\" carries the future tense, so a muted viewer gets the past.",
+   "fix": "Smallest fix: change the card text to \"OFFER\" over \"TO CONSULT\" (two 48 px lines, both fit the 448 px card), or add a small \"PLANNED\" chip on the card. Take out the outward window cascade, or limit it to the notice arriving (the windows of the one office light on landing, the neighbours don't light as if they had answered). If the room can't change the picture at the cap, the caption and first comment must say \"BLM says it will email\" and must never say BLM consulted or notified ANCs."
+  },
+  {
+   "frame_or_file": "s1a / s1b / s6b map (f0000, f0040, f0075, f1050, f1090, f1160); V1Ohv.tsx SHARE path",
+   "string_or_element": "Orange blob covering about 20 percent of the Alaska outline, interior and north, under \"70 MILLION / ACRES BLM MANAGES\"",
+   "claim": "C23: BLM says it manages 70 million acres in Alaska (no claim gives Alaska's total acreage or where BLM land lies)",
+   "problem": "On the question asked, it's clear. No label says the 70 million acres are the rule's, and the blob is a share of the state, not the whole state. The label reads \"ACRES BLM MANAGES\", which matches C23 with the Alaska outline standing in for \"in Alaska\". But no claim supports the fraction itself (about 1/5 needs Alaska's total area) or the blob's location (the code comment's \"where BLM land mostly lies\" is unsourced). A single solid blob in the interior can read as a map of where BLM land is, when it is really scattered.",
+   "fix": "Low severity, because the frame carries the ILLUSTRATION tag. Either add a sourced claim for Alaska's total acreage so the proportion is carried, or make the share visibly non-geographic (for example a proportion bar or a hatched fill), so it doesn't read as BLM's footprint. No label change is needed. Never caption it as where BLM land is."
+  }
+ ],
+ "cleared": [
+  "f0000/f0075/f1050: \"70 MILLION\" + \"ACRES BLM MANAGES\" = C23. Nowhere called the rule's figure or Alaska's whole area.",
+  "f0125: FEDERAL REGISTER / Bureau of Land Management / RIN 1004-AF55 / Off-Highway Vehicles / PROPOSED RULE = C15 (title, RIN, ACTION: Proposed rule).",
+  "f0236: the definition text is C16 verbatim, the highlight covers \"manned and unmanned\", and FILED DEC 23 = C15 (Filed 12-23-26). No year shown, correct for this year.",
+  "f0345: AIRCRAFT INCLUDED = C16 (\"including over-snow vehicles and aircraft, helicopters\"). ONE DEFINITION and the OFF-HIGHWAY VEHICLE bracket holding a snowmachine, ATV, robot and drone = C16 (manned and unmanned, over land, includes aircraft).",
+  "f0420: the self-driving robot = C17, shown as something the proposal addresses and never as its reason.",
+  "f0600: SEVEN with seven tiles. The four drawn (ambulance, official vehicle, e-bike, wheelchair) are all C18 items, with no order claimed. LEFT OUTSIDE = excluded from the definition, no strike-outs.",
+  "f0700/f0745: the ambulance with lights on (emergency use) and the wheelchair, NOT COUNTED AS OHVS = C18 (excluded from the OHV definition).",
+  "f0870/f0920: ABOUT 200 + DOTS ARE ILLUSTRATIVE = C19 \"approximately 200\".",
+  "f1090/f1160: COMMENTS DUE FEB 26 = C20 (on or before February 26, 2027). The year is dropped because the deadline is next year and the spoken line carries it. Optional: the caption's source block keeps 2027.",
+  "Every frame: no ANILCA claim, no \"more than any state\", no killed claim (the drone phrase and the closure characterization) appears anywhere.",
+  "The music credit is not a factual claim and was not checked against claims. The handoff notes that assets/reel/music/tracks.json was edited outside this folder, and the orchestrator decides on that."
+ ]
+}

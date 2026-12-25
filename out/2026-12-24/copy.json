@@ -2,7 +2,11 @@
   "post_copy": "1 platform and 6 old pipelines already exist. The rest of Cook Inlet LNG's import plan is on paper.\n\nAlready in the water or the ground.\n1 Osprey Platform, about 2 miles off West Foreland.\n3 subsea gas lines of about 2 miles.\n3 onshore lines of about 1.7 miles.\n\nStill on paper.\n1 floating storage and regasification unit.\nUp to 30 drag-embedment anchors over about 250 acres of seafloor.\nAbout 7.7 miles of new 12-inch onshore pipe.\n\nFERC's scoping notice of December 16th takes comments until 5 p.m. Eastern on January 15th. Every line on the second list is still a plan.\n\nThe slides show the site on a real Cook Inlet map, the anchor spread to scale, old and new pipe in one section and FERC's two acreage figures.\n\nIf you file one comment, should it be about the anchors on the seafloor or the new pipe on land?\n\n#CookInlet #LNGImport #FERC",
   "hook_chars": 99,
   "total_chars": 844,
-  "hashtags": ["#CookInlet", "#LNGImport", "#FERC"],
+  "hashtags": [
+    "#CookInlet",
+    "#LNGImport",
+    "#FERC"
+  ],
   "caption_meta": {
     "opening_move": "LEDGER TALLY",
     "structure": "PUNCH THEN PROOF",
@@ -30,6 +34,792 @@
     "Reply to every comment in the first 90 minutes. The fork question (anchors on the seafloor or new pipe on land) is the opener.",
     "After 48 hours, note saves and comments in the run ledger."
   ],
-  "claims_used": ["C24", "C25", "C26", "C27", "C28", "C29", "C30"],
-  "notes": "Caption carried byte for byte from out/2026-12-24/caption.txt with the final newline removed. Every figure checked against C24 to C30, and I found no factual error. The 'floating storage and regasification unit' line rests on C26 notes and C27, as winner.json maps it. All seven claims cite one primary document, so the source block has one source line. Pipeline & Gas Journal corroborates C25 and C28 in the claim notes, but no URL for it was recorded, so it is left out rather than cited without a link. The block has no music credit, because the deck Reel credit goes in its own block later. Instagram caption runs 54 words before the hashtags, with '30' as the third word. The only slide correction is the slide 08 tile label (land and seabed, per the brief's C30 lock). Every other slide string passed voice, date, colon, dash, banned-word and word-budget checks. Search title is not in config/search_titles.json. I didn't read knowledge/CAROUSEL_CRAFT.md (the post copy section). The top instincts in ledger/instincts.json are render and layout lessons that don't change this copy."
+  "claims_used": [
+    "C24",
+    "C25",
+    "C26",
+    "C27",
+    "C28",
+    "C29",
+    "C30"
+  ],
+  "notes": "Caption carried byte for byte from out/2026-12-24/caption.txt with the final newline removed. Every figure checked against C24 to C30, and I found no factual error. The 'floating storage and regasification unit' line rests on C26 notes and C27, as winner.json maps it. All seven claims cite one primary document, so the source block has one source line. Pipeline & Gas Journal corroborates C25 and C28 in the claim notes, but no URL for it was recorded, so it is left out rather than cited without a link. The block has no music credit, because the deck Reel credit goes in its own block later. Instagram caption runs 54 words before the hashtags, with '30' as the third word. The only slide correction is the slide 08 tile label (land and seabed, per the brief's C30 lock). Every other slide string passed voice, date, colon, dash, banned-word and word-budget checks. Search title is not in config/search_titles.json. I didn't read knowledge/CAROUSEL_CRAFT.md (the post copy section). The top instincts in ledger/instincts.json are render and layout lessons that don't change this copy.",
+  "slides": [
+    {
+      "n": 1,
+      "beat": "cover",
+      "kicker": "",
+      "headline": "Up to 30 anchors. About 250 acres. Not built yet.",
+      "body": "",
+      "labels": [
+        "Platform",
+        "Study model, types shown",
+        "Comments close January 15th",
+        "01 / 09",
+        "alaskaaihq.com"
+      ],
+      "claim_ids": [
+        "C25",
+        "C26",
+        "C27"
+      ],
+      "lines": [
+        {
+          "text": "Up to 30 anchors. About 250 acres. Not built yet.",
+          "claim_ids": [
+            "C27"
+          ]
+        },
+        {
+          "text": "Platform",
+          "claim_ids": [
+            "C26"
+          ]
+        },
+        {
+          "text": "Study model, types shown",
+          "claim_ids": []
+        },
+        {
+          "text": "Comments close January 15th",
+          "claim_ids": [
+            "C25"
+          ]
+        },
+        {
+          "text": "01 / 09",
+          "claim_ids": []
+        },
+        {
+          "text": "alaskaaihq.com",
+          "claim_ids": []
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "beat": "site",
+      "kicker": "FERC, notice dated December 16th",
+      "headline": "An import terminal that floats, about 2 miles off West Foreland.",
+      "body": "FERC opened scoping on Cook Inlet LNG's plan. A floating storage and regasification unit would moor at the Osprey Platform, which the company would convert.",
+      "labels": [
+        "West Foreland",
+        "East Foreland",
+        "Nikiski",
+        "Kenai",
+        "About 2 mi",
+        "First, what already stands.",
+        "Platform",
+        "Comments close January 15th",
+        "02 / 09",
+        "alaskaaihq.com"
+      ],
+      "claim_ids": [
+        "C24",
+        "C25",
+        "C26",
+        "C27"
+      ],
+      "lines": [
+        {
+          "text": "FERC, notice dated December 16th",
+          "claim_ids": [
+            "C24"
+          ]
+        },
+        {
+          "text": "An import terminal that floats, about 2 miles off West Foreland.",
+          "claim_ids": [
+            "C24",
+            "C26",
+            "C27"
+          ]
+        },
+        {
+          "text": "FERC opened scoping on Cook Inlet LNG's plan. A floating storage and regasification unit would moor at the Osprey Platform, which the company would convert.",
+          "claim_ids": [
+            "C24",
+            "C26",
+            "C27"
+          ]
+        },
+        {
+          "text": "West Foreland",
+          "claim_ids": [
+            "C26"
+          ]
+        },
+        {
+          "text": "East Foreland",
+          "claim_ids": []
+        },
+        {
+          "text": "Nikiski",
+          "claim_ids": []
+        },
+        {
+          "text": "Kenai",
+          "claim_ids": []
+        },
+        {
+          "text": "About 2 mi",
+          "claim_ids": [
+            "C26"
+          ]
+        },
+        {
+          "text": "First, what already stands.",
+          "claim_ids": [
+            "C26"
+          ]
+        },
+        {
+          "text": "Platform",
+          "claim_ids": [
+            "C26"
+          ]
+        },
+        {
+          "text": "Comments close January 15th",
+          "claim_ids": [
+            "C25"
+          ]
+        },
+        {
+          "text": "02 / 09",
+          "claim_ids": []
+        },
+        {
+          "text": "alaskaaihq.com",
+          "claim_ids": []
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "beat": "split",
+      "kicker": "",
+      "headline": "The platform is already there. The ship is not.",
+      "body": "The Osprey Platform is existing steel. The floating unit, its up to 30 drag-embedment anchors and about 250 acres of anchored seafloor are still on paper.",
+      "labels": [
+        "There now",
+        "On paper only",
+        "About 250 acres",
+        "Platform",
+        "Anchor spread, area to scale, layout schematic",
+        "Comments close January 15th",
+        "03 / 09",
+        "alaskaaihq.com"
+      ],
+      "claim_ids": [
+        "C25",
+        "C26",
+        "C27"
+      ],
+      "lines": [
+        {
+          "text": "The platform is already there. The ship is not.",
+          "claim_ids": [
+            "C26",
+            "C27"
+          ]
+        },
+        {
+          "text": "The Osprey Platform is existing steel. The floating unit, its up to 30 drag-embedment anchors and about 250 acres of anchored seafloor are still on paper.",
+          "claim_ids": [
+            "C26",
+            "C27"
+          ]
+        },
+        {
+          "text": "There now",
+          "claim_ids": [
+            "C26"
+          ]
+        },
+        {
+          "text": "On paper only",
+          "claim_ids": [
+            "C27"
+          ]
+        },
+        {
+          "text": "About 250 acres",
+          "claim_ids": [
+            "C27"
+          ]
+        },
+        {
+          "text": "Platform",
+          "claim_ids": [
+            "C26"
+          ]
+        },
+        {
+          "text": "Anchor spread, area to scale, layout schematic",
+          "claim_ids": []
+        },
+        {
+          "text": "Comments close January 15th",
+          "claim_ids": [
+            "C25"
+          ]
+        },
+        {
+          "text": "03 / 09",
+          "claim_ids": []
+        },
+        {
+          "text": "alaskaaihq.com",
+          "claim_ids": []
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "beat": "breather",
+      "kicker": "",
+      "headline": "Up to 30 of these, set into the seafloor.",
+      "body": "",
+      "labels": [
+        "Drag-embedment anchor, type shown",
+        "Comments close January 15th",
+        "04 / 09",
+        "alaskaaihq.com"
+      ],
+      "claim_ids": [
+        "C25",
+        "C27"
+      ],
+      "lines": [
+        {
+          "text": "Up to 30 of these, set into the seafloor.",
+          "claim_ids": [
+            "C27"
+          ]
+        },
+        {
+          "text": "Drag-embedment anchor, type shown",
+          "claim_ids": []
+        },
+        {
+          "text": "Comments close January 15th",
+          "claim_ids": [
+            "C25"
+          ]
+        },
+        {
+          "text": "04 / 09",
+          "claim_ids": []
+        },
+        {
+          "text": "alaskaaihq.com",
+          "claim_ids": []
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "beat": "reused pipe",
+      "kicker": "",
+      "headline": "Six old pipelines, reused.",
+      "body": "Three existing subsea lines run about 2 miles to shore. Three existing onshore lines carry on for about 1.7 miles more. All six are already in the water or the ground.",
+      "labels": [
+        "3 subsea, about 2 mi",
+        "3 onshore, about 1.7 mi",
+        "Platform",
+        "Shore",
+        "3.7",
+        "Study model, line sizes not shown",
+        "Comments close January 15th",
+        "05 / 09",
+        "alaskaaihq.com"
+      ],
+      "claim_ids": [
+        "C25",
+        "C26",
+        "C28",
+        "C29"
+      ],
+      "lines": [
+        {
+          "text": "Six old pipelines, reused.",
+          "claim_ids": [
+            "C29"
+          ]
+        },
+        {
+          "text": "Three existing subsea lines run about 2 miles to shore. Three existing onshore lines carry on for about 1.7 miles more. All six are already in the water or the ground.",
+          "claim_ids": [
+            "C29"
+          ]
+        },
+        {
+          "text": "3 subsea, about 2 mi",
+          "claim_ids": [
+            "C29"
+          ]
+        },
+        {
+          "text": "3 onshore, about 1.7 mi",
+          "claim_ids": [
+            "C29"
+          ]
+        },
+        {
+          "text": "Platform",
+          "claim_ids": [
+            "C26"
+          ]
+        },
+        {
+          "text": "Shore",
+          "claim_ids": [
+            "C29"
+          ]
+        },
+        {
+          "text": "3.7",
+          "claim_ids": [
+            "C28",
+            "C29"
+          ]
+        },
+        {
+          "text": "Study model, line sizes not shown",
+          "claim_ids": []
+        },
+        {
+          "text": "Comments close January 15th",
+          "claim_ids": [
+            "C25"
+          ]
+        },
+        {
+          "text": "05 / 09",
+          "claim_ids": []
+        },
+        {
+          "text": "alaskaaihq.com",
+          "claim_ids": []
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "beat": "new pipe",
+      "kicker": "",
+      "headline": "Then 7.7 miles of new 12-inch pipe.",
+      "body": "From milepost 3.7 to milepost 11.4, the onshore natural gas line would be built new. Every mile of it is still on paper.",
+      "labels": [
+        "12-inch",
+        "3.7",
+        "11.4",
+        "Study model, types shown",
+        "Comments close January 15th",
+        "06 / 09",
+        "alaskaaihq.com"
+      ],
+      "claim_ids": [
+        "C25",
+        "C28"
+      ],
+      "lines": [
+        {
+          "text": "Then 7.7 miles of new 12-inch pipe.",
+          "claim_ids": [
+            "C28"
+          ]
+        },
+        {
+          "text": "From milepost 3.7 to milepost 11.4, the onshore natural gas line would be built new. Every mile of it is still on paper.",
+          "claim_ids": [
+            "C28"
+          ]
+        },
+        {
+          "text": "12-inch",
+          "claim_ids": [
+            "C28"
+          ]
+        },
+        {
+          "text": "3.7",
+          "claim_ids": [
+            "C28"
+          ]
+        },
+        {
+          "text": "11.4",
+          "claim_ids": [
+            "C28"
+          ]
+        },
+        {
+          "text": "Study model, types shown",
+          "claim_ids": []
+        },
+        {
+          "text": "Comments close January 15th",
+          "claim_ids": [
+            "C25"
+          ]
+        },
+        {
+          "text": "06 / 09",
+          "claim_ids": []
+        },
+        {
+          "text": "alaskaaihq.com",
+          "claim_ids": []
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "beat": "long section",
+      "kicker": "",
+      "headline": "The steel is short. The paper is long.",
+      "body": "About 3.7 miles of the route is pipe already in the water or the ground. The 7.7 miles past milepost 3.7 would be new, and so would the ship and every anchor.",
+      "labels": [
+        "Existing, about 3.7 mi",
+        "New, 7.7 mi",
+        "Platform",
+        "Shore",
+        "3.7",
+        "11.4",
+        "Route straightened, lengths to scale",
+        "Comments close January 15th",
+        "07 / 09",
+        "alaskaaihq.com"
+      ],
+      "claim_ids": [
+        "C25",
+        "C26",
+        "C27",
+        "C28",
+        "C29"
+      ],
+      "lines": [
+        {
+          "text": "The steel is short. The paper is long.",
+          "claim_ids": [
+            "C28",
+            "C29"
+          ]
+        },
+        {
+          "text": "About 3.7 miles of the route is pipe already in the water or the ground. The 7.7 miles past milepost 3.7 would be new, and so would the ship and every anchor.",
+          "claim_ids": [
+            "C27",
+            "C28",
+            "C29"
+          ]
+        },
+        {
+          "text": "Existing, about 3.7 mi",
+          "claim_ids": [
+            "C28",
+            "C29"
+          ]
+        },
+        {
+          "text": "New, 7.7 mi",
+          "claim_ids": [
+            "C28"
+          ]
+        },
+        {
+          "text": "Platform",
+          "claim_ids": [
+            "C26"
+          ]
+        },
+        {
+          "text": "Shore",
+          "claim_ids": [
+            "C29"
+          ]
+        },
+        {
+          "text": "3.7",
+          "claim_ids": [
+            "C28",
+            "C29"
+          ]
+        },
+        {
+          "text": "11.4",
+          "claim_ids": [
+            "C28"
+          ]
+        },
+        {
+          "text": "Route straightened, lengths to scale",
+          "claim_ids": []
+        },
+        {
+          "text": "Comments close January 15th",
+          "claim_ids": [
+            "C25"
+          ]
+        },
+        {
+          "text": "07 / 09",
+          "claim_ids": []
+        },
+        {
+          "text": "alaskaaihq.com",
+          "claim_ids": []
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "beat": "keepable",
+      "kicker": "FERC docket PF26-11-000, notice dated December 16th",
+      "headline": "The plan, piece by piece",
+      "body": "",
+      "labels": [
+        "Part",
+        "Figure",
+        "Status",
+        "Osprey Platform",
+        "about 2 mi off West Foreland",
+        "Existing, converted",
+        "Floating unit and anchors",
+        "up to 30 anchors, about 250 acres",
+        "New",
+        "Subsea lines",
+        "3, about 2 mi",
+        "Reused",
+        "Onshore lines",
+        "3, about 1.7 mi",
+        "New pipeline",
+        "12-inch, 7.7 mi, milepost 3.7 to 11.4",
+        "Platform",
+        "Shore",
+        "3.7",
+        "11.4",
+        "About 421 acres of land and seabed used in construction",
+        "About 534 acres kept for operation",
+        "Two figures as FERC gives them",
+        "Comments close January 15th",
+        "08 / 09",
+        "alaskaaihq.com"
+      ],
+      "claim_ids": [
+        "C24",
+        "C25",
+        "C26",
+        "C27",
+        "C28",
+        "C29",
+        "C30"
+      ],
+      "lines": [
+        {
+          "text": "FERC docket PF26-11-000, notice dated December 16th",
+          "claim_ids": [
+            "C24"
+          ]
+        },
+        {
+          "text": "The plan, piece by piece",
+          "claim_ids": []
+        },
+        {
+          "text": "Part",
+          "claim_ids": []
+        },
+        {
+          "text": "Figure",
+          "claim_ids": []
+        },
+        {
+          "text": "Status",
+          "claim_ids": []
+        },
+        {
+          "text": "Osprey Platform",
+          "claim_ids": [
+            "C26"
+          ]
+        },
+        {
+          "text": "about 2 mi off West Foreland",
+          "claim_ids": [
+            "C26"
+          ]
+        },
+        {
+          "text": "Existing, converted",
+          "claim_ids": [
+            "C26"
+          ]
+        },
+        {
+          "text": "Floating unit and anchors",
+          "claim_ids": [
+            "C27"
+          ]
+        },
+        {
+          "text": "up to 30 anchors, about 250 acres",
+          "claim_ids": [
+            "C27"
+          ]
+        },
+        {
+          "text": "New",
+          "claim_ids": [
+            "C27"
+          ]
+        },
+        {
+          "text": "Subsea lines",
+          "claim_ids": [
+            "C29"
+          ]
+        },
+        {
+          "text": "3, about 2 mi",
+          "claim_ids": [
+            "C29"
+          ]
+        },
+        {
+          "text": "Reused",
+          "claim_ids": [
+            "C29"
+          ]
+        },
+        {
+          "text": "Onshore lines",
+          "claim_ids": [
+            "C29"
+          ]
+        },
+        {
+          "text": "3, about 1.7 mi",
+          "claim_ids": [
+            "C29"
+          ]
+        },
+        {
+          "text": "New pipeline",
+          "claim_ids": [
+            "C28"
+          ]
+        },
+        {
+          "text": "12-inch, 7.7 mi, milepost 3.7 to 11.4",
+          "claim_ids": [
+            "C28"
+          ]
+        },
+        {
+          "text": "Platform",
+          "claim_ids": [
+            "C26"
+          ]
+        },
+        {
+          "text": "Shore",
+          "claim_ids": [
+            "C29"
+          ]
+        },
+        {
+          "text": "3.7",
+          "claim_ids": [
+            "C28",
+            "C29"
+          ]
+        },
+        {
+          "text": "11.4",
+          "claim_ids": [
+            "C28"
+          ]
+        },
+        {
+          "text": "About 421 acres of land and seabed used in construction",
+          "claim_ids": [
+            "C30"
+          ]
+        },
+        {
+          "text": "About 534 acres kept for operation",
+          "claim_ids": [
+            "C30"
+          ]
+        },
+        {
+          "text": "Two figures as FERC gives them",
+          "claim_ids": [
+            "C30"
+          ]
+        },
+        {
+          "text": "Comments close January 15th",
+          "claim_ids": [
+            "C25"
+          ]
+        },
+        {
+          "text": "08 / 09",
+          "claim_ids": []
+        },
+        {
+          "text": "alaskaaihq.com",
+          "claim_ids": []
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "beat": "close",
+      "kicker": "",
+      "headline": "File a scoping comment by January 15th.",
+      "body": "FERC's notice asks for comments on environmental issues for the planned Cook Inlet LNG project. Docket PF26-11-000. Due 5 p.m. Eastern.",
+      "labels": [
+        "ALASKA.AI",
+        "09 / 09",
+        "alaskaaihq.com"
+      ],
+      "claim_ids": [
+        "C24",
+        "C25"
+      ],
+      "lines": [
+        {
+          "text": "File a scoping comment by January 15th.",
+          "claim_ids": [
+            "C24",
+            "C25"
+          ]
+        },
+        {
+          "text": "FERC's notice asks for comments on environmental issues for the planned Cook Inlet LNG project. Docket PF26-11-000. Due 5 p.m. Eastern.",
+          "claim_ids": [
+            "C24",
+            "C25"
+          ]
+        },
+        {
+          "text": "ALASKA.AI",
+          "claim_ids": []
+        },
+        {
+          "text": "09 / 09",
+          "claim_ids": []
+        },
+        {
+          "text": "alaskaaihq.com",
+          "claim_ids": []
+        }
+      ]
+    }
+  ]
 }

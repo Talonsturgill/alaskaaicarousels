@@ -1,5 +1,9 @@
 {
  "verdict": "pass",
  "hard_fails": [],
- "scored_notes": []
+ "scored_notes": [
+  "P2 s3-b: the action peaks more than 0.3s from its word",
+  "R1 s2-b: held 4.08s with no named hold",
+  "R1 s4-a: held 4.08s with no named hold"
+ ]
 }

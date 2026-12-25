@@ -69,3 +69,67 @@ Older stops are kept in handoff_script_stage.md (script stage) and in git histor
 ## Gemini takes left
 - reel_voice.spent('2026-12-24-velocity-3') = (14, 43): 4 left for this post, 17 left in the worktree ledger for the run (the run checkout's
   out/paid/voice_budget.json holds 14 more under its own run id). A re-voice can't be paid (4 < 6 lines): fixes go in the picture.
+
+## FIX round (corrected render at the cap), velocity-producer fix stage, 2026-12-25 ~09:00Z
+Picture and sound only. Voice locked (voice_sha e6333fd7...), same track bff_caught_in_the_beat (music_log "kept"), no Gemini take,
+no `submit`, nothing under out/2026-12-24-velocity-3/room/ edited. Nothing published, committed, pushed or scored.
+Cut 1 kept for reference as reel_cut1.mp4 / reel_square_cut1.mp4; its stills moved to stills_cut1/ and stills_square_cut1/.
+Working files changed: custom/V3Slope.tsx (rewritten), gen_plan.py, new keep_cuts.py (puts cut 1's music-snapped shot starts back,
+so every cut sits where the room's plan has it, and keys each J-cut ambience 0.3 s early), scene_plan.json, film.json, film_pin.json.
+scene_plan validate PASS (one note R7); film_preflight 95, pass, no hard fail (lost only pace_pause and length_l3, locked voice).
+
+1. FACT dock: no dock anywhere on the slope or by the town (frame 0, payoff, pin). The dock exists only in s5a as a stylus sketch on
+   Billmeier's tablet and in s5b as a white line drawing on a blueprint sheet tagged CONCEPT SKETCH. The payoff drone lifts above a
+   small operator by the town and flies past the end of his dashed sight line (the rule's possibility), no dock.
+2. FACT Corax/surveys: s3c is a plain building whose window lights on a contour-line screen, no drone, no painted sign. s4a's teal
+   researcher carries a yellow/teal survey drone; s4b shows Conway and Morino from above with the controller and that same yellow drone
+   flying lanes (dashed link to the controller). No CORAX text anywhere after s3c until s5a (BILLMEIER, CORAX).
+3. P4: every shot's props_and_labels lists each drawn prop ("drawn", text_on_screen "") and each text with its words, tag included.
+4. T4: ILLUSTRATION tag now x 130 to 550, y 250 to 314. All labels centred so the box ends by x 900 (COULD BLOCK THE RIVER 48 px at
+   x 510, GEOMORPHOLOGISTS at x 510, CONNECTIVITY at x 670), all text between y 250 and 1112 (captions keep the kit box y 1130 to 1234).
+5. T5/clean_lettering: smallest text 48 px (tag, labels), key numbers 104 to 110 px (130 MILLION, Part 108, 2023 at 110). FAA letterhead
+   and title removed: s6a is a plain page with Part 108, PROPOSED stamp, NOT YET FINAL. CORAX LLC is a plain caption chip, not a sign.
+6. no_generic_people: Head component with eyes, brows, nose, mouth, blink. Higman bearded, red beanie. Researchers distinct (teal shell,
+   long auburn hair, taller; orange shell, cap, glasses, darker skin, shorter). Billmeier chest-up, white hair and beard, a tablet held
+   in both hands at about 1.3 head widths.
+7. moving_holds_one_focal: held characters blink on their own clocks; one focal motion each (Higman lifts the phone; Billmeier looks up,
+   then the stylus draws). Preflight one_signal_per_word and moving_holds_one_focal pass (labels moved off the actors' peak words).
+8. polish: truck shots scale 1.08 and every backdrop overdraws the frame (no edge band); the slide slab has crack lines and boulders, no
+   windows; every 9:16 frame's y 1250 to 1920 is composed (snow bank, spruce, boulders outdoors; desk, pencil, ruler, mug indoors;
+   map continues in overheads).
+9. linkedin_frame: reel_square.mp4 is a plain 1080x1080 crop of reel.mp4 at y 200 to 1280 (ffmpeg crop, audio stream copied), no
+   pillarbox and no blurred bands. Frame 0 of both cuts shows 130 MILLION / CUBIC YARDS / HIGMAN'S ESTIMATE over the slope and town.
+   For the sheet: `video_kit.py voice --square-out` (deck_reel square_cut) always builds the 956 px pillarbox on blurred bands; the
+   square was replaced after it, and reel_square.mp4.reel.json sha256 updated with a square_window note.
+10. hook: hook_answered_at_s now 19.087 ("covered"): s4b shows the researchers spreading sensors whose arrows show the slope moving,
+   the plan's answer to "who watches". 0.0 to 2.9 s holds only slope, town, rock mass and the number.
+11. links: on "But" (6.31) the cube face flashes red and its cracks widen before the cut to the slide; the orange mass outline carries
+   through s1a, s1b (orange core), s2a, s3a, s4b, s5a (window), s6b.
+12. three_metaphors: chosen = the slope cross-section, with key_idea_metaphors.why written against the other two.
+13. adds_beyond_words: SURVEY DATA removed; s4b shows displacement arrows (long red inside the slump outline, short grey outside) and the
+   tag THE SLOPE IS MOVING at y 400, clear of the caption. s6a adds a sight-circle diagram (drone outside it) on "rule".
+14. pairs_mean: s3c (building, data screen) to s4a (researchers with their own drone) carries nothing of Corax into the surveys;
+   s5b blueprint to s6a: the rule page slides up over the concept.
+15. sound_off_ease: muted, the number at frame 0, the sensors/arrows, the CONCEPT SKETCH tag and the stamped page carry the change.
+16. verb_objective_obstacle: s5a he looks up at the mountain on "Billmeier", then sketches a dock on "interested"; the window shows a
+   dashed sight line that stops short of the slump (the obstacle).
+17. j_l_cuts: every shot after s1a has an ambience entry at its cut minus 0.3 s (plan). Note for the sheet: the mixer skips ambience
+   entries, so the audible J cut is the music bed only.
+18. A5: five sfx (hit 2.448, beep 14.062, pop 27.087, stamp 29.986, chime 33.182), never two at once; ambience entries say they duck
+   out under every effect.
+19. length: 35.80 s kept (plan length, 1074 frames). The tail can't trim: deck_reel lays line 6 only with the 1.3 s past it.
+
+Checks: reel.mp4 sound pass (-16.0 LUFS, voice 22.1 dB over music), motion pass (median 0.0492, dominant 0.139);
+reel_square.mp4 sound pass, motion pass (median 0.0813). `cut` (no --score): no hard fails, transcript 0.94, only "JUDGE: not scored".
+- reel.mp4 sha256 83c6031610982ef6ab20772efc9b69d4cd872dba385b4f121cafca0c6f013f73, 35.80 s, 1074 frames, 1080x1920
+- reel_square.mp4 sha256 373ba85870b1ec6602b8c1d1e9a4d849df1c0ed2817142708d9032a001a4fe55, 35.80 s, 1074 frames, 1080x1080
+- pin.jpg sha256 338520666a3ddfd9dec1fc742a965a7eb463af12e5dd20637918b5a86c5afa0b (pin_art.png = film_pin.json frame 1008, no tag,
+  no foreground, no stamp, no dock; compose with the brief's number, label and kicker; then an ILLUSTRATION chip drawn at x 655 to 936,
+  y 48 to 96 inside the art). pinterest_route: link https://alaskaaihq.com/, board null.
+- Stills: stills/index.json and stills_square/index.json (frames 0, 80, 225, 310, 435, 500, 560, 670, 760, 870, 920, 1040, 1073,
+  pulled from the new cuts).
+- `status`: round passed, cut_round 3, review_round 3 of 3, released sha 83c60316... (= new reel.mp4), square 373ba858..., total 0
+  (the judge has not scored this corrected cut).
+- Gemini takes: reel_voice.spent = (14, 43), unchanged; 4 left for the post.
+- Caption writer must not claim (adds to the list above): a dock exists or stands anywhere (it's a concept sketch); that the operator
+  figure in the payoff is anyone real or that such flights happen now.

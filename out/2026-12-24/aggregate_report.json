@@ -3,7 +3,7 @@
   "render_report": "out/2026-12-24/render/render_report.json",
   "aggregates_file": "out/2026-12-24/aggregates.json",
   "detected": 20,
-  "declared": 0,
+  "declared": 20,
   "detections": [
     {
       "slide": 1,
@@ -107,37 +107,37 @@
     {
       "slide": 5,
       "kind": "count",
-      "fragment": "7 miles",
-      "at": 106,
+      "fragment": "1.7 miles",
+      "at": 104,
       "text": "Three existing subsea lines run about 2 miles to shore. Three existing onshore lines carry on for about 1.7 miles more. All six are already in the water or the ground.",
-      "n": 7,
+      "n": 1.7,
       "subject": "miles"
     },
     {
       "slide": 6,
       "kind": "count",
-      "fragment": "7 miles",
-      "at": 7,
+      "fragment": "7.7 miles",
+      "at": 5,
       "text": "Then 7.7 miles of new 12-inch pipe.",
-      "n": 7,
+      "n": 7.7,
       "subject": "miles"
     },
     {
       "slide": 7,
       "kind": "count",
-      "fragment": "7 miles",
-      "at": 8,
+      "fragment": "3.7 miles",
+      "at": 6,
       "text": "About 3.7 miles of the route is pipe already in the water or the ground. The 7.7 miles past milepost 3.7 would be new, and so would the ship and every anchor.",
-      "n": 7,
+      "n": 3.7,
       "subject": "miles"
     },
     {
       "slide": 7,
       "kind": "count",
-      "fragment": "7 miles",
-      "at": 79,
+      "fragment": "7.7 miles",
+      "at": 77,
       "text": "About 3.7 miles of the route is pipe already in the water or the ground. The 7.7 miles past milepost 3.7 would be new, and so would the ship and every anchor.",
-      "n": 7,
+      "n": 7.7,
       "subject": "miles"
     },
     {
@@ -187,10 +187,18 @@
     }
   ],
   "not_rederived": [],
-  "subsets": [],
-  "fails": [
-    "DECLARATION: 20 aggregate assertion(s) are printed on the slides but out/2026-12-24/aggregates.json does not exist. Every number a slide derives from claims has to be declared and re-derivable."
+  "subsets": [
+    {
+      "slide": 5,
+      "fragment": "All six",
+      "member": "C29",
+      "predicate": null,
+      "terms": null,
+      "selected": null,
+      "remainder": null
+    }
   ],
+  "fails": [],
   "warns": [],
-  "verdict": "FAIL"
+  "verdict": "PASS"
 }

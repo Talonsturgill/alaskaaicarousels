@@ -1,0 +1,7 @@
+{
+ "verdict": "fail",
+ "hard_fails": [
+  "LAW1 voice: no locked voice was given; the script and Gemini voice are locked first (scene_plan.py lock), then shots are planned against their words"
+ ],
+ "scored_notes": []
+}

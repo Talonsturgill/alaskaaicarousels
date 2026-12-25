@@ -1,5 +1,5 @@
 // Shared palette and timing helpers for edition 2026-12-24 ("Not Built Yet"). No JSX here.
-import {resolveAt, sec} from '../core';
+import {FPS, resolveAt, sec} from '../core';
 
 export const C = {
   room: '#050B14', wall: '#0B1724', slate: '#1C2D3C', pool: '#2B4256', cut: '#101E2B',
@@ -34,3 +34,14 @@ export const toward = (frame: number, peakF: number, durS: number) =>
 // 0 to 1 progress starting at `startF` for `durS` seconds.
 export const after = (frame: number, startF: number, durS: number) => cl((frame - startF) / sec(durS));
 export const S = (s: number) => sec(s);
+
+// Frame of the idx-th word (0 based) of a line, read by position so a rewritten caption word (line 5's
+// 'Still, 7.7 miles' card) never breaks a cue.
+export const wordI = (film: any, line: string, idx: number, end = false): number => {
+  const lt = (film.timing.lines as any[]).find((l) => l.line_id === line);
+  const w = lt.words[idx];
+  return Math.round((end ? w.e : w.s) * FPS);
+};
+// Type scale (debate look-1, props_and_labels): every label 56 px or more, key numerals cap 90 or more
+// (JetBrains Mono Bold caps sit at 0.73 em, so 128 px for cap 93), text inside x 140 to 880, y 260 to 1230.
+export const T = {label: 56, key: 128, keyXL: 152, safeX0: 140, safeX1: 880, safeY0: 260, safeY1: 1230};

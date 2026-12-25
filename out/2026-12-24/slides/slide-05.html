@@ -10,12 +10,12 @@ canvas#art{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:1}
 .foot{left:80px;top:1284px;font-size:20px;line-height:20px;color:#46545F;text-transform:none;letter-spacing:0.04em}
 .ticker{left:80px;top:1240px;font-size:28px;line-height:28px;color:#FFC72C}
 .tag{left:80px;top:1206px;font-size:20px;line-height:20px;color:#A9B6C2}
-.rl{top:1124px;font-size:28px;line-height:28px;color:#A9B6C2}
+.rl{top:1124px;font-size:28px;line-height:28px;color:#A9B6C2;letter-spacing:0}
 h2{left:80px;top:110px;width:920px;font-family:"Archivo",sans-serif;font-stretch:112%;font-weight:640;font-size:76px;line-height:1.02;letter-spacing:-0.02em;color:#F4F8FF}
 .body{left:80px;top:212px;width:860px;font-family:"Archivo",sans-serif;font-stretch:100%;font-weight:420;font-size:34px;line-height:1.36;color:#DCE4EC}
 .sl{font-size:28px;line-height:28px;color:#F4F8FF;padding:4px 8px;background:rgba(9,18,28,0.82)}
 </style></head>
-<body data-contacts='[{"what":"a timber sleeper on the tundra","shadow":[[703,830,26,10]],"ground":[[703,866,26,10]]},{"what":"a timber sleeper under the onshore lines","shadow":[[777,834,26,10]],"ground":[[777,859,26,10]]}]'
+<body data-contacts='[{"what":"a timber sleeper on the tundra","shadow":[[623,816,26,10]],"ground":[[531,816,26,10]]},{"what":"a timber sleeper under the onshore lines","shadow":[[763,820,26,10]],"ground":[[718,820,26,10]]}]'
  data-ink='[{"hex":"#FFC72C","means":"the open comment window","state":"present"}]'
  data-scale='[{"what":"the route rail on the plinth edge","axis":"x","unit":"miles","from":[80,0],"to":[1000,11.4],"band":[1090,1118],"marks":[{"at":80,"means":"the Osprey Platform, where the route starts"},{"at":241.4,"means":"the shore, about 2 miles in"},{"at":378.6,"means":"milepost 3.7, where the reused onshore lines end"}]}]'>
 <canvas id="art" width="2160" height="2700"></canvas>
@@ -50,13 +50,13 @@ window.renderReady = (async () => {
   if (!AKT.webglOK()) { flat(); return true; }
 
   const R = AKT.setup(cv, { w: 1080, h: 1350, exposure: 1.0, supersample: 3, softShadows: 4, bg: P.room });
-  AKT.frame(R, { from: [0.30, 1.40, 2.55], look: [-0.02, 0.10, 0], fov: 22 });
+  AKT.frame(R, { from: [0.30, 1.40, 2.55], look: [-0.02, 0.10, 0], fov: 23.5 });   /* round 1: pulled back so both runs show end to end */
   const B = AKSTUDY.three(THREE, AKT);
-  B.lamp(R, { intensity: 2.8, shadowSize: 0.9, fill: 0.5, env: 1.0, dist: 4 });
+  B.lamp(R, { intensity: 2.8, shadowSize: 0.9, fill: 0.35, env: 1.0, dist: 4 });
 
   /* the route in model units: the shore at x 0, subsea and onshore runs in the ratio 2 to 1.7 */
   const SUB = 0.40, ONS = SUB * 1.7 / 2, RT = 0.010, ZS = [-0.042, 0, 0.042];
-  const ZF = 0.20, DEP = 0.66, H = 0.12, W = 1.6, BERM = [-0.035, 0.055];
+  const ZF = 0.20, DEP = 0.66, H = 0.20, W = 1.6, BERM = [-0.035, 0.055];   /* deeper slab: its face now reaches the fascia, no void wedge under it */
   const pl = B.plinth(R, { w: W, d: DEP, h: H, zFront: ZF, x: 0, texW: 3072, faceW: 6144, faceGlow: 1.05,
     paintTop(g, Wt, Ht) {
       const X = x => (x / W + 0.5) * Wt;
@@ -90,12 +90,28 @@ window.renderReady = (async () => {
       const X = x => (x / W + 0.5) * Wf, Y = y => (-y / H) * Hf;
       /* left: sediment under the sea, hatched; right: soil strata that thicken under the berm */
       g.fillStyle = '#16212A'; g.fillRect(0, 0, X(0), Hf);
+      /* round 1: three hatch bands at straight thirds left two seams. Now: a resin
+         section on top with its silt, then ONE hatch whose density rises smoothly
+         with depth (a second, offset set faded in by a vertical mask), so no seam can
+         form, and three fbm-wavy bedding lines */
+      const RZ = Hf * 0.22;
       g.save(); g.beginPath(); g.rect(0, 0, X(0), Hf); g.clip();
-      for (let p = 0; p < 3; p++) {
-        g.strokeStyle = `rgba(58,74,82,${0.5 + p * 0.15})`; g.lineWidth = 3;
-        const pitch = 30 - p * 7, y0 = Hf * p / 3, y1 = Hf * (p + 1) / 3;
-        for (let x = -Hf; x < X(0); x += pitch) { g.beginPath(); g.moveTo(x, y1); g.lineTo(x + (y1 - y0), y0); g.stroke(); }
-      }
+      const rg = g.createLinearGradient(0, 0, 0, RZ); rg.addColorStop(0, 'rgba(84,112,111,0.75)'); rg.addColorStop(1, 'rgba(46,72,74,0.7)');
+      g.fillStyle = rg; g.fillRect(0, 0, X(0), RZ);
+      for (let i = 0; i < 300; i++) { g.fillStyle = `rgba(190,214,210,${0.08 + rnd() * 0.2})`; g.beginPath(); g.arc(rnd() * X(0), rnd() * RZ, 0.8 + rnd() * 2, 0, 6.283); g.fill(); }
+      g.fillStyle = 'rgba(216,228,239,0.5)'; g.fillRect(0, 0, X(0), 3);
+      const hatchSet = (gg, off, alpha) => { gg.strokeStyle = `rgba(58,74,82,${alpha})`; gg.lineWidth = 3;
+        for (let x = -Hf + off; x < X(0); x += 30) { gg.beginPath(); gg.moveTo(x, Hf); gg.lineTo(x + (Hf - RZ), RZ); gg.stroke(); } };
+      hatchSet(g, 0, 0.8);
+      const hc = document.createElement('canvas'); hc.width = Math.ceil(X(0)); hc.height = Hf;
+      const hg = hc.getContext('2d'); hatchSet(hg, 15, 0.8);
+      hg.globalCompositeOperation = 'destination-in';
+      const hm = hg.createLinearGradient(0, RZ, 0, Hf); hm.addColorStop(0, 'rgba(0,0,0,0)'); hm.addColorStop(1, 'rgba(0,0,0,1)');
+      hg.fillStyle = hm; hg.fillRect(0, 0, hc.width, Hf);
+      g.drawImage(hc, 0, 0);
+      g.strokeStyle = 'rgba(58,74,82,0.9)'; g.lineWidth = 4;
+      [0.42, 0.62, 0.82].forEach((f, i) => { g.beginPath();
+        for (let x = 0; x <= X(0); x += 16) { const y = Hf * f + 14 * AK.fbm2(x * 0.0018, i * 2.3 + 5, { octaves: 3 }); x ? g.lineTo(x, y) : g.moveTo(x, y); } g.stroke(); });
       g.restore();
       const bands = ['#3B342B', '#332D26', '#2A2722', '#221F1B'];
       let top = 0;
@@ -152,6 +168,7 @@ window.renderReady = (async () => {
   for (let x = BERM[1] + 0.02; x < ONS + 0.04; x += 0.06) {
     const sl = new THREE.Mesh(new THREE.BoxGeometry(0.014, SLP, 0.14), timber);
     sl.position.set(x, SLP / 2, 0); AKT.add(R, sl); sleepers.push(sl);
+    sl.updateMatrixWorld(true); AKT.contactAO(R, sl, { opacity: 0.6, spread: 1.25 });   /* round 1: the sleepers floated */
   }
 
   /* ---- three equal steel tubes: on the seabed, over the berm, onto the sleepers ---- */
@@ -165,17 +182,20 @@ window.renderReady = (async () => {
   const tubes = [];
   ZS.forEach(z => {
     const pts = [];
-    for (let x = -SUB - 0.25; x <= ONS + 0.0001; x += 0.01) pts.push([x, yOf(x), z]);
-    const t = AKT.tube(pts, RT, steel, { segments: 260, radial: 24 });
-    AKT.add(R, t); tubes.push(t);
+    for (let x = -SUB; x <= ONS + 0.0001; x += 0.01) pts.push([x, yOf(x), z]);
+    const t = AKT.tube(pts, RT, steel, { segments: 220, radial: 24 });
+    AKT.add(R, t, { cast: true, receive: true }); tubes.push(t);
+    /* the platform end of the subsea run, capped, so both runs read end to end (2 to 1.7) */
+    const cap0 = new THREE.Mesh(new THREE.CylinderGeometry(RT * 1.15, RT * 1.15, 0.006, 24), B.steel({ color: '#6E777E', roughness: 0.5 }));
+    cap0.rotation.z = Math.PI / 2; cap0.position.set(-SUB, RT, z); AKT.add(R, cap0);
     /* an end cap where the reused line stops at milepost 3.7 */
     const cap = new THREE.Mesh(new THREE.CylinderGeometry(RT * 1.15, RT * 1.15, 0.006, 24), B.steel({ color: '#6E777E', roughness: 0.5 }));
     cap.rotation.z = Math.PI / 2; cap.position.set(ONS, SLP + RT, z); AKT.add(R, cap);
   });
 
   /* ---- the resin sea: a translucent slab over the subsea run ---- */
-  const resin = new THREE.Mesh(new THREE.BoxGeometry(W / 2 - 0.004, 0.03, DEP), new THREE.MeshStandardMaterial({ color: new THREE.Color('#1C3533'), roughness: 0.1, metalness: 0, transparent: true, opacity: 0.4, depthWrite: false, envMapIntensity: 2.2 }));
-  resin.position.set(-W / 4 - 0.002, 0.015, ZF - DEP / 2); resin.renderOrder = 2; R.scene.add(resin);
+  const resin = new THREE.Mesh(new THREE.BoxGeometry(W / 2 - 0.004, 0.03, DEP), new THREE.MeshStandardMaterial({ color: new THREE.Color('#2A4A48'), roughness: 0.1, metalness: 0, transparent: true, opacity: 0.5, depthWrite: false, envMapIntensity: 2.2 }));
+  resin.position.set(-W / 4 - 0.002, 0.015, ZF - DEP / 2); resin.renderOrder = 2; resin.userData.edgeShown = true; R.scene.add(resin);
 
   /* ---- the white stub of the new line, cut by the frame (06 picks it up) ---- */
   const white = B.white({ roughness: 0.86 });
@@ -187,6 +207,7 @@ window.renderReady = (async () => {
   const bore = new THREE.Mesh(new THREE.CircleGeometry(RS * 0.82, 48), new THREE.MeshBasicMaterial({ color: new THREE.Color('#1C2D3C') }));
   bore.rotation.y = -Math.PI / 2; bore.position.set(stubX + 0.002, SLP + RS, 0); R.scene.add(bore);
   const sk = new THREE.Mesh(new THREE.BoxGeometry(0.014, SLP, 0.07), timber); sk.position.set(stubX + 0.05, SLP / 2, 0); AKT.add(R, sk);
+  sk.updateMatrixWorld(true); AKT.contactAO(R, sk, { opacity: 0.6, spread: 1.25 });
 
   /* ---- three steel offcuts lying overlapped near the front edge ---- */
   const offs = new THREE.Group();
@@ -196,6 +217,7 @@ window.renderReady = (async () => {
     offs.add(o);
   });
   AKT.add(R, offs);
+  offs.updateMatrixWorld(true); offs.children.forEach(o => AKT.contactAO(R, o, { opacity: 0.55, spread: 1.3 }));
 
   const snap = await AKT.snapshot(R);
   if (!snap.ok) { flat(); return true; }
@@ -227,7 +249,7 @@ window.renderReady = (async () => {
   /* labels on leaders, landing on the back tube of each run */
   const put = (id, x, y) => { const el = document.getElementById(id); el.style.left = Math.round(x) + 'px'; el.style.top = Math.round(y) + 'px'; return el.getBoundingClientRect(); };
   const aSub = AKT.projectPoint(R, -SUB * 0.62, RT * 2, ZS[0]), aOn = AKT.projectPoint(R, ONS * 0.55, SLP + RT * 2, ZS[0]);
-  const lSub = put('l-sub', Math.max(80, aSub.x - 90), aSub.y - 170);
+  const lSub = put('l-sub', Math.max(80, aSub.x - 170), aSub.y - 170);
   const lOn = put('l-on', 1000 - document.getElementById('l-on').offsetWidth, aOn.y - 104);
   const leaders = [];
   [[lSub, aSub, '3 SUBSEA, ABOUT 2 MI', 'the subsea run'], [lOn, aOn, '3 ONSHORE, ABOUT 1.7 MI', 'the onshore run']].forEach(([r, a, label, tgt]) => {

@@ -4,7 +4,7 @@ import React from 'react';
 import {W, H, clamp01} from '../core';
 import type {Cam, FilmData, NShot} from '../core';
 import type {RScene} from '../World';
-import {C, MONO, SANS, at, pop, prog, push, tag, bgOf, snow} from './V2Common';
+import {C, MONO, SANS, at, pop, prog, push, tag, bgOf, snow, plate, textBox} from './V2Common';
 
 type Props = {film: FilmData; shot: NShot; frame: number; cam: Cam; scene: RScene};
 
@@ -48,12 +48,12 @@ const V2Utilidor: React.FC<Props> = ({film, shot, frame}) => {
           <path d="M 220 445 Q 365 495 510 445 Q 655 495 800 445" fill="none" stroke={C.reactor} strokeWidth={6}
             strokeDasharray={`${700 * ln} 700`} />
         </g>
-        {snow(frame, 40, 0, 640)}
+        {snow(frame, 40, 0, 640, [textBox(900, 400, 'OVERHEAD', 64, 'end')])}
         {tag()}
         <g opacity={clamp01(ut * 1.3)}>
-          <text x={120} y={1105} fill={C.ink} fontFamily={SANS} fontWeight={800} fontSize={80}>NEW UTILIDOR</text>
+          {plate('ut', 120, 1105, 'NEW UTILIDOR', 80, {mono: false})}
         </g>
-        <text x={900} y={400} textAnchor="end" fill={C.reactor} fontFamily={MONO} fontSize={64} opacity={ln}>OVERHEAD</text>
+        {plate('oh', 900, 400, 'OVERHEAD', 64, {anchor: 'end', fill: C.reactor, opacity: ln})}
       </svg>
     </div>
   );

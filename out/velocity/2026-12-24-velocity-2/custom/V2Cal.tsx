@@ -5,7 +5,7 @@ import React from 'react';
 import {W, H, clamp01} from '../core';
 import type {Cam, FilmData, NShot} from '../core';
 import type {RScene} from '../World';
-import {C, MONO, SANS, SAFE, at, pop, prog, bgStyle, snow} from './V2Common';
+import {C, MONO, SANS, SAFE, at, pop, prog, bgStyle} from './V2Common';
 
 type Props = {film: FilmData; shot: NShot; frame: number; cam: Cam; scene: RScene};
 
@@ -68,7 +68,6 @@ const V2Cal: React.FC<Props> = ({film, shot, frame}) => {
             <text x={SAFE.x0} y={880} fill={C.dim} fontFamily={MONO} fontSize={64} opacity={ak}>JANUARY 6TH, 2027</text>
           </g>
         ) : null}
-        {snow(frame, 55)}
         {/* the 14-day bar */}
         <rect x={BAR.x0} y={BAR.y - 14} width={BAR.x1 - BAR.x0} height={28} rx={14} fill="#1b2c40" />
         <rect x={BAR.x0} y={BAR.y - 14} width={Math.max(0, fx - BAR.x0)} height={28} rx={14} fill={C.coal} />

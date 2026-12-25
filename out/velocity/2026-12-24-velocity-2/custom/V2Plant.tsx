@@ -5,7 +5,7 @@ import React from 'react';
 import {W, H, clamp01} from '../core';
 import type {Cam, FilmData, NShot} from '../core';
 import type {RScene} from '../World';
-import {C, MONO, SANS, at, pop, prog, push, tag, bgOf, snow} from './V2Common';
+import {C, MONO, SANS, at, pop, prog, push, tag, bgOf, snow, plate, textBox} from './V2Common';
 
 type Props = {film: FilmData; shot: NShot; frame: number; cam: Cam; scene: RScene};
 
@@ -55,13 +55,12 @@ const V2Plant: React.FC<Props> = ({film, shot, frame}) => {
           <line x1={420} y1={660} x2={600} y2={700} stroke={pow > 0 ? C.scada : '#3a4652'} strokeWidth={8} />
           <line x1={720} y1={700} x2={740} y2={760} stroke={pow > 0 ? C.scada : '#3a4652'} strokeWidth={8} />
         </g>
-        {snow(frame, 60)}
+        {snow(frame, 60, 0, 1300, [textBox(120, 430, 'COAL PLANT', 96, 'start', false), textBox(120, 1095, 'BASE HEAT', 64),
+          textBox(900, 1095, 'BASE POWER', 64, 'end')])}
         {tag()}
-        <g opacity={clamp01(coal * 1.4)}>
-          <text x={120} y={430} fill={C.coal} fontFamily={SANS} fontWeight={800} fontSize={96}>COAL PLANT</text>
-        </g>
-        <text x={120} y={1095} fill={C.steam} fontFamily={MONO} fontSize={64} opacity={heat}>BASE HEAT</text>
-        <text x={900} y={1095} textAnchor="end" fill={C.scada} fontFamily={MONO} fontSize={64} opacity={pow}>BASE POWER</text>
+        {plate('coal', 120, 430, 'COAL PLANT', 96, {mono: false, fill: C.coal, opacity: clamp01(coal * 1.4)})}
+        {plate('heat', 120, 1095, 'BASE HEAT', 64, {fill: C.steam, opacity: heat})}
+        {plate('pow', 900, 1095, 'BASE POWER', 64, {anchor: 'end', fill: C.scada, opacity: pow})}
       </svg>
     </div>
   );

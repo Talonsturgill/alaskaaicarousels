@@ -71,30 +71,29 @@
   "effects": 5,
   "sound_check": "pass",
   "motion_check": "pass",
-  "contact_sheet": "out/velocity/2026-12-24-velocity-2/reel.mp4.sheet.jpg",
+  "contact_sheet": "out/velocity/2026-12-24-velocity-2/reel_rerender.mp4.sheet.jpg",
   "motion": {
     "seconds_sampled": 31.0,
     "samples": 62,
-    "mean_frame_change": 10.13,
-    "mean_change_after_pan_zoom": 10.3,
-    "cuts": 7,
-    "compositions": 7,
+    "mean_frame_change": 8.41,
+    "mean_change_after_pan_zoom": 8.6,
+    "cuts": 6,
+    "compositions": 6,
     "composition_seconds": [
       6.5,
       5.0,
       1.5,
       3.5,
-      2.5,
-      4.0,
+      6.5,
       7.5
     ],
     "dominant_share": 0.242,
-    "live_motion_median": 0.0701,
-    "live_motion_mean": 0.1175,
+    "live_motion_median": 0.0575,
+    "live_motion_mean": 0.1093,
     "black_seconds": 0.0,
     "opening_first_frame_black": false,
-    "opening_first_second_motion": 0.0699,
-    "opening_live_motion_median": 0.0635
+    "opening_first_second_motion": 0.0461,
+    "opening_live_motion_median": 0.0524
   },
   "sound": {
     "integrated_lufs": -15.9,
@@ -105,5 +104,5 @@
     "voice_over_music_db": 22.4
   },
   "lufs": -15.9,
-  "sha256": "342fb5b006ed1decb5534acf063097267c891e3f964daa4d098997b6bf561b8c"
+  "sha256": "a8641043958037b271e4325413112b9747135a3098dd16f834ed652ee22aac17"
 }

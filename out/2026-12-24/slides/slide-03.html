@@ -10,7 +10,7 @@ canvas#art{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:1}
 .foot{left:80px;top:1284px;font-size:20px;line-height:20px;color:#46545F;text-transform:none;letter-spacing:0.04em}
 .ticker{left:80px;top:1240px;font-size:28px;line-height:28px;color:#FFC72C}
 .tag{left:80px;top:1206px;font-size:20px;line-height:20px;color:#A9B6C2}
-.rl{top:1124px;font-size:28px;line-height:28px;color:#A9B6C2}
+.rl{top:1124px;font-size:28px;line-height:28px;color:#A9B6C2;letter-spacing:0}
 h2{left:80px;top:104px;width:920px;font-family:"Archivo",sans-serif;font-stretch:112%;font-weight:640;font-size:72px;line-height:1.02;letter-spacing:-0.02em;color:#F4F8FF}
 .body{left:80px;top:268px;width:920px;font-family:"Archivo",sans-serif;font-stretch:100%;font-weight:420;font-size:34px;line-height:1.36;color:#DCE4EC}
 .lg{font-size:28px;line-height:28px;color:#F4F8FF;padding:3px 6px;background:rgba(5,11,20,0.8)}
@@ -56,6 +56,9 @@ window.renderReady = (async () => {
      model's 1 : 4,204 that is 0.135 model metres. Ship and platform are types, not sizes. */
   const ACRE = 4046.86, AREA = 250 * ACRE, RREAL = Math.sqrt(AREA / Math.PI), SCALE = 4204;
   const RM = RREAL / SCALE, CXr = 0.02, CZr = 0.02, ZF = 0.175;
+  /* the face columns the camera sees, for the buried flukes (round 1) */
+  const fA = AKT.projectPoint(R, -0.2, -0.05, ZF), fB = AKT.projectPoint(R, 0.2, -0.05, ZF);
+  const fluU = [200, 370, 540, 710, 880].map(sx => ((-0.2 + (sx - fA.x) * 0.4 / (fB.x - fA.x)) / 1.3 + 0.5));
   const pl = B.plinth(R, { w: 1.3, d: 0.95, h: 0.08, zFront: ZF, texW: 2048, faceW: 4096, faceGlow: 0.9,
     paintTop(g, W, H) {
       const img = g.createImageData(W, H), d = img.data;
@@ -74,13 +77,23 @@ window.renderReady = (async () => {
       g.fillStyle = wg; g.fillRect(0, 0, W, sy0);
       for (let i = 0; i < 1400; i++) { g.fillStyle = `rgba(190,214,210,${0.1 + rnd() * 0.25})`; g.beginPath(); g.arc(rnd() * W, rnd() * sy0, 0.6 + rnd() * 2, 0, 6.283); g.fill(); }
       g.fillStyle = '#1B2833'; g.fillRect(0, sy0, W, H - sy0);
-      g.strokeStyle = 'rgba(58,74,82,0.9)'; g.lineWidth = 2;
+      /* the near cluster's flukes, set INTO the sediment (round 1: flat chevrons laid
+         on the hatch). Each is a plate dipping about 25 degrees, top 12 texture px under
+         the seabed line, shaded lit arris to lee, drawn BEFORE the hatch so the hatch
+         crosses its lower body, then its lit arris restated on top. */
+      const fl5 = fluU.map((u, i) => { const x = u * W, t = sy0 + 18 + (i % 2) * 6, Lf = 66, dip = 40, th = 14;   /* the face texture is about 4 px per design px vertically, 1.75 across */
+        return { x, t, poly: [[x - Lf / 2, t], [x + Lf / 2, t + dip], [x + Lf / 2 - 2, t + dip + th], [x - Lf / 2 - 1, t + th]], Lf, dip }; });
+      fl5.forEach(f => {
+        g.fillStyle = 'rgba(8,14,20,0.35)'; g.beginPath(); g.ellipse(f.x, f.t + f.dip / 2 + 7, f.Lf * 0.64, f.dip / 2 + 16, Math.atan2(f.dip, f.Lf), 0, 6.283); g.fill();
+        const fg = g.createLinearGradient(0, f.t, 0, f.t + f.dip + 14); fg.addColorStop(0, '#DCE3E8'); fg.addColorStop(0.5, '#AEB8BF'); fg.addColorStop(1, '#6C7880');
+        g.fillStyle = fg; g.beginPath(); f.poly.forEach((q, k) => k ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1])); g.closePath(); g.fill();
+      });
+      g.save(); g.globalAlpha = 0.9; g.strokeStyle = 'rgba(58,74,82,1)'; g.lineWidth = 2;
       for (let x = -H; x < W; x += 12) { g.beginPath(); g.moveTo(x, H); g.lineTo(x + (H - sy0), sy0); g.stroke(); }
-      /* the buried flukes of the near cluster, flush in the sediment */
-      [0.34, 0.40, 0.46, 0.53, 0.59].forEach(u => {
-        const x = u * W, t = sy0 + 8;
-        g.fillStyle = '#CCD4D9'; g.beginPath(); g.moveTo(x - 30, t); g.lineTo(x + 30, t + 2); g.lineTo(x + 10, t + 22); g.lineTo(x - 20, t + 15); g.closePath(); g.fill();
-        g.strokeStyle = '#F4F8FF'; g.lineWidth = 2.5; g.beginPath(); g.moveTo(x - 30, t); g.lineTo(x + 30, t + 2); g.stroke();
+      g.restore();
+      fl5.forEach(f => {
+        g.strokeStyle = '#EEF3F6'; g.lineWidth = 4; g.beginPath(); g.moveTo(f.poly[0][0], f.poly[0][1]); g.lineTo(f.poly[1][0], f.poly[1][1]); g.stroke();
+        g.strokeStyle = 'rgba(206,214,220,0.6)'; g.lineWidth = 5; g.beginPath(); g.moveTo(f.x - 3, f.t + f.dip * 0.45); g.lineTo(f.x - f.Lf * 0.55, sy0 + 8); g.stroke();
       });
       g.fillStyle = 'rgba(216,228,239,0.5)'; g.fillRect(0, 0, W, 2);
     } });
@@ -90,12 +103,14 @@ window.renderReady = (async () => {
   const ship = B.fsru({ len: 0.10 });
   ship.position.set(CXr - 0.004, 0, CZr + 0.004); ship.rotation.y = 0.06; AKT.add(R, ship);
   ship.updateMatrixWorld(true); AKT.contactAO(R, ship.children[0], { opacity: 0.65, spread: 1.15 });
-  const plat = B.platform({ scale: 0.62 });
-  plat.position.set(CXr + 0.072, 0, CZr - 0.032); plat.rotation.y = -0.2; AKT.add(R, plat);
+  /* round 1: the one steel thing was the smallest, darkest object. 1.4x, and set
+     clear of the ship's stern and the NE leg fan */
+  const plat = B.platform({ scale: 0.87 });
+  plat.position.set(CXr + 0.092, 0, CZr - 0.026); plat.rotation.y = -0.2; AKT.add(R, plat);
 
   const toks = B.pattern(CXr, CZr, RM, [330, 30, 150, 210], 22);
   const legMat = new THREE.MeshStandardMaterial({ color: new THREE.Color('#E3E8EB').multiplyScalar(1.4), roughness: 0.8, emissive: new THREE.Color('#5A6670'), emissiveIntensity: 0.5 });
-  const tokMat = B.white({ roughness: 0.85 });
+  const tokMat = B.white({ roughness: 0.9, lift: 1.12 });   /* matte white, not steel grey (round 1) */
   ship.updateMatrixWorld(true);
   const fl = ship.userData.fairleads.map(f => new THREE.Vector3(f[0], f[1], f[2]).applyMatrix4(ship.matrixWorld));
   const lead = [fl[1], fl[3], fl[2], fl[0]];
@@ -103,7 +118,7 @@ window.renderReady = (async () => {
     const f = lead[t.quarter];
     AKT.add(R, AKT.tube([[f.x, f.y, f.z], [(f.x + t.x) / 2, 0.0018, (f.z + t.z) / 2], [t.x, 0.0008, t.z]], 0.00042, legMat, { segments: 30, radial: 6 }), { receive: false });
     const tk = B.token(0.0068, tokMat); tk.position.set(t.x, 0, t.z); tk.rotation.y = -t.bearing + Math.PI; AKT.add(R, tk);
-    tk.updateMatrixWorld(true); AKT.contactAO(R, tk.children[0], { opacity: 0.75, spread: 1.6 });
+    tk.updateMatrixWorld(true); AKT.contactAO(R, tk.children[0], { opacity: 0.35, spread: 1.35 });
   });
 
   /* the legend cubes on the plinth lip: one steel, one white, each casting */
@@ -127,7 +142,7 @@ window.renderReady = (async () => {
     tg.strokeStyle = 'rgba(120,140,155,0.7)'; tg.lineWidth = 3; tg.beginPath(); tg.ellipse(u + 2, v + 2, 30, 22, 0, 0.2, 2.6); tg.stroke();
   }
   const trayT = new THREE.CanvasTexture(trayC); trayT.colorSpace = THREE.SRGBColorSpace;
-  const TW = 0.13, TD = 0.032, TX = -0.16, TZ = 0.145;
+  const TW = 0.118, TD = 0.029, TX = -0.112, TZ = 0.148;   /* inside the 80 px margin (round 1) */
   const tray = new THREE.Mesh(new THREE.BoxGeometry(TW, 0.004, TD), [B.steel({ color: '#3E4850' }), B.steel({ color: '#3E4850' }), new THREE.MeshStandardMaterial({ map: trayT, roughness: 1 }), B.steel({ color: '#3E4850' }), B.steel({ color: '#3E4850' }), B.steel({ color: '#3E4850' })]);
   tray.position.set(TX, 0.002, TZ); AKT.add(R, tray); AKT.contactAO(R, tray, { opacity: 0.8, spread: 1.12 });
 
@@ -138,7 +153,7 @@ window.renderReady = (async () => {
   AKSTUDY.fascia(cx, { seed: 3 });
   AKSTUDY.table(cx, { scale: 2 });
   AKSTUDY.rail(cx, { segs: [[0, 11.4, 'phantom']], ticks: [[0, 'steel']], ring: 0, ringFill: P.steel });
-  AKSTUDY.fanGlyph(cx, 132, 1088);
+  AKSTUDY.fanGlyph(cx, 132, 1086, { color: P.label, arc: 60, r0: 4, r1: 14, width: 1 });
   AKPOST.grade(cx, { w: 1080, h: 1350, exposure: -0.03, saturation: 1.0, contrast: 1.08, lift: [0.004, 0.008, 0.014], gain: [0.99, 1.0, 1.02], vignette: 0.2, bloom: { threshold: 0.82, strength: 0.15, radius: 6 }, grain: { amount: 0.035, size: 1, seed: AKSTUDY.SEED + 3 }, dither: true });
 
   /* labels and leaders, placed from where the parts actually drew */

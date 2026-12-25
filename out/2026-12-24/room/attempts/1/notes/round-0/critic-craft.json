@@ -1,0 +1,147 @@
+{
+ "agent": "critic-craft",
+ "strict": false,
+ "premortem": "It played as a slideshow with a voice on it because, after the first five seconds, nothing on screen does what the words say. From 5.4s to 27.9s the protagonist (the anchors) is gone. In its place come five diagrams, and each one is a still drawing that is pushed in on, then scaled up for a second 'shot'. The notice sheet is zoomed into its own date row. The pipeline section is zoomed into its own landfall, and its honesty line stays put on screen. The motion check counts 10 compositions against 13 planned shots, with one 7.0s block and one 8.0s block. The one count-carrying picture contradicts its line: three continuous lines are drawn under 'six existing pipelines'. Some pictures just repeat the word: '12 IN' sits over 'twelve inch', and 'DATED DECEMBER 16TH' over 'December sixteenth'. The caption says 'seven miles' while the voice says seven point seven. The map draws its two-mile ring while the only Foreland labelled on screen is the East one. The payoff is 5.3s in which the only things that change are two gold text lines over a frozen model. In this film text and pushes carry the change, and the subject itself barely moves.",
+ "notes": [
+  {
+   "id": "c1",
+   "rubric": "P5",
+   "where": "shots s4-a and s4-b, 17.3s to 22.44s",
+   "evidence": "Line l4 says 'six existing pipelines ... three under the inlet and three ashore'. In /home/user/alaskaaicarousels/out/2026-12-24/film/stills/f0562.png and f0663.png, exactly three lines leave the seabed, curve up the bank and carry on onshore as the same three strokes. 'THREE ONSHORE' is written on the onshore part of those same three lines. The plan's what_it_adds says 'three lines run along the seabed and three continue inland'.",
+   "note": "The picture counts three pipelines while the voice counts six, so the shot contradicts its own line instead of adding to it."
+  },
+  {
+   "id": "c2",
+   "rubric": "T1",
+   "where": "shot s5-a, 23.867s (line l5)",
+   "evidence": "The index words at frame 716 are 'seven point seven miles'. The burned caption in /home/user/alaskaaicarousels/out/2026-12-24/film/stills/f0716.png reads 'seven miles of new', and the contact sheet cell shows the same.",
+   "note": "The caption drops 'point seven', so on screen the number reads as seven miles. That doesn't match the voice and it misstates the fact."
+  },
+  {
+   "id": "c3",
+   "rubric": "D3",
+   "where": "shots s4-a, s4-b and s5-a, 17.3s to 24.65s",
+   "evidence": "s4-b ('a close section of the landfall', 'cut on action') is the s4-a drawing scaled about 1.4x. In f0562.png and f0663.png the honesty line 'EXISTING LINES, SCHEMATIC' sits at the same screen position (x about 271 to 809, y about 1087) while the art behind it grows. The planned actions are 'six steel lines light one after another' (peak 18.4s) and 'light runs ashore' (peak 21.752s). In f0562.png (0.33s after the first peak) and f0663.png (0.35s after the second) every line is the same flat grey. animatic.json measures a single 7.0s composition across 17.5s to 24.5s.",
+   "note": "Three planned shots read as one still diagram under a truck and a push, and the stills show none of the lighting action the plan sets on the accent words."
+  },
+  {
+   "id": "c4",
+   "rubric": "R4",
+   "where": "shots s4-a, s4-b, s5-a (camera.angle wide, close, wide)",
+   "evidence": "All three are the same side-on ground section with the same strata and grey steel lines, seen from the same direction (f0562.png, f0663.png, f0716.png). The plan labels them as different angles, but the camera position never changes.",
+   "note": "Three shots in a row share one angle and one picture type, so the middle of the film has no change of view to lean on."
+  },
+  {
+   "id": "c5",
+   "rubric": "P5",
+   "where": "shot s5-b, 24.65s to 27.88s",
+   "evidence": "/home/user/alaskaaicarousels/out/2026-12-24/film/stills/f0768.png at 25.6s, 0.34s after the caliper peak, shows a white ring under a dimension bracket marked '12 IN', with the caption 'twelve inch pipeline' below. There is no caliper, no pipe joint end and no scale reference. The plan promises 'a caliper closing on it' and a 'slow arc' around what is a flat 2D circle.",
+   "note": "Say twelve inch, show '12 IN'. The picture repeats the number and adds nothing about how big twelve inches is or what is acting on it."
+  },
+  {
+   "id": "c6",
+   "rubric": "P7",
+   "where": "shot s3-b, 15.6s (words 'about two miles off the West Foreland')",
+   "evidence": "In /home/user/alaskaaicarousels/out/2026-12-24/film/stills/f0468.png the 'ABOUT 2 MI' ring (about 85 px across) circles an unnamed dot. The only Foreland labelled on screen is 'EAST FORELAND', across the inlet. 'WEST FORELAND' lands at 16.286s, 0.69s later. The platform is deliberately not plotted, and the voice says 'Forland'.",
+   "note": "With the sound off, the two-mile ring has no named anchor point while it draws, and the one Foreland on screen is the wrong one."
+  },
+  {
+   "id": "c7",
+   "rubric": "half_cuts_carry",
+   "where": "cut s1-c to s2-a, 5.44s",
+   "evidence": "s1-c carry_into_next_cut: 'The ring holds as the notice cuts in.' /home/user/alaskaaicarousels/out/2026-12-24/film/stills/f0199.png at 6.633s shows the notice sheet on slate with no ring or ring shape anywhere in frame.",
+   "note": "The planned carry isn't in the picture, so this cut is a reset dressed up as a held anchor."
+  },
+  {
+   "id": "c8",
+   "rubric": "pairs_mean",
+   "where": "cut s6-a to s6-b, 30.6s",
+   "evidence": "f0912.png (30.4s, end of s6-a) and f0938.png (31.267s, s6-b) show the same overhead model from the same angle with the anchors already dashed. The only differences are a scale jump of about 10 percent (anchor spread x 160 to 915 against x 197 to 883) and the spread ring, which disappears with no word asking for it.",
+   "note": "The pair is a jump cut on one subject, so the two shots together say nothing that either shot doesn't say alone."
+  },
+  {
+   "id": "c9",
+   "rubric": "D10",
+   "where": "shot s6-b, 30.6s to 35.9s (payoff hold)",
+   "evidence": "The model, the dashed anchors and the platform sit at identical positions in f0938.png, f1010.png and f1076.png. The only changes over the 5.3s are the gold 'COMMENTS CLOSE' rule and the 'JANUARY 15TH, 5 P.M. EASTERN' line. The plan states 'no camera move'. animatic.json measures the last 8.0s as one composition.",
+   "note": "Over the payoff, text is the only thing that changes, and the held model shows no moving hold."
+  },
+  {
+   "id": "c10",
+   "rubric": "no_static_line_over_3s",
+   "where": "shots s2-a and s2-b, 6.27s to 10.884s (line l2)",
+   "evidence": "The SCOPING stamp lands at 6.27s and the next planned action is the underline at 10.884s. Between them is a push on the sheet and a cut into the same sheet. In f0337.png the s2-b 'insert' is the s2-a notice enlarged, with the same tilt and the stamp still struck across the same grey rows as f0199.png. The insert then shows 'DATED DECEMBER 16TH' under the caption 'December sixteenth.'",
+   "note": "For 4.6s the line has only a push over a still page, and the shot it ends on repeats the spoken date in two text blocks."
+  },
+  {
+   "id": "c11",
+   "rubric": "verb_objective_obstacle",
+   "where": "shots s1-a and s1-b (0s to 3.4s) against s6-a (27.88s); protagonist absent 5.44s to 27.88s",
+   "evidence": "The plan's obstacle is 'They exist only on paper until FERC finishes scoping'. Yet in s1-b (/home/user/alaskaaicarousels/out/2026-12-24/film/stills/f0076.png) a solid white anchor digs a scar into hatched sediment, and that frame carries no honesty line. The white-means-planned code arrives only with 'STEEL MEANS BUILT' at 13.113s. The anchors then leave the film for 22.4s (beats b2 to b5) and come back only to fade at 30.053s.",
+   "note": "The protagonist succeeds at its objective on screen before its obstacle exists, and the obstacle (scoping) is never staged against the anchors. Their one later act is to give up."
+  },
+  {
+   "id": "c12",
+   "rubric": "P4",
+   "where": "shot s3-a, props_and_labels lbl-legend, 13.113s",
+   "evidence": "lbl-legend has carries_words 'would convert' and text_on_screen 'STEEL MEANS BUILT'. The label states the film's colour code. It doesn't carry 'would convert', which no element in the shot shows.",
+   "note": "The element's named words aren't what it says, so the label is a key to the film, not a carrier of its line."
+  },
+  {
+   "id": "c13",
+   "rubric": "P8",
+   "where": "cut s1-a to s1-b, 2.04s",
+   "evidence": "In f0030.png the thirty anchors are small pentagon flukes with T-bar shanks. In f0076.png, 2.04s into the film, the 'same' anchor is a large plain white rectangle half sunk in sediment, with a dotted chain from the top left and no fluke shape.",
+   "note": "The protagonist's design changes across the cut, so the pair doesn't read as one of those thirty biting the seafloor."
+  },
+  {
+   "id": "c14",
+   "rubric": "P5",
+   "where": "line l1, 1.316s to 2.483s ('in Cook Inlet seafloor')",
+   "evidence": "Heard on the mix, 'in' can sound like 'and'. Under those words, f0030.png shows the model on a blank slate and f0076.png shows a generic sediment section. Neither has any inlet shape, place label or coastline. The first picture of Cook Inlet is the map at 13.45s.",
+   "note": "The stake's place is only in the words, and those words are the ones that blur on the mix. Nothing in the first 3s puts the anchors in Cook Inlet."
+  },
+  {
+   "id": "c15",
+   "rubric": "T5",
+   "where": "1.0s to 35.9s, every key number and honesty line",
+   "evidence": "Read off full-size frames. In f0152.png, 'ABOUT 250 ACRES' has a cap height of about 33 px (y about 237 to 270). In f0768.png, '12 IN' has a cap height of about 45 px. In f0468.png, 'ABOUT 2 MI' is about 34 px. In f0000.png, 'STUDY MODEL, LAYOUT SCHEMATIC' is about 29 px cap height (y about 1033 to 1062). Each of these is a font well under 90 px for key numbers, and the honesty lines are under 48 px.",
+   "note": "The film's key numbers and its honesty lines are set below the size floor."
+  },
+  {
+   "id": "c16",
+   "rubric": "T5",
+   "where": "shot s2-a, 6.633s",
+   "evidence": "In /home/user/alaskaaicarousels/out/2026-12-24/film/stills/f0199.png the grey honesty line 'NOTICE RETYPED, NOT A SCAN' (y about 1087) is laid over the white bottom edge of the notice sheet (sheet edge about y 1105). Grey on near-white is far below 4.5 to 1.",
+   "note": "The honesty line for this scene is close to unreadable where it sits."
+  },
+  {
+   "id": "c17",
+   "rubric": "T4",
+   "where": "8.16s to 35.9s, several labels",
+   "evidence": "Read off full-size frames, all right of x 900 or left of x 120. In f0337.png the SCOPING stamp ends near x 980 and 'DATED DECEMBER 16TH' near x 930. In f0468.png 'EAST FORELAND' ends near x 950. In f0386.png 'TOPSIDES SKETCHED, LEGS NOT SURVEYED' runs from x about 152 to 928. In f0663.png 'THREE ONSHORE' ends near x 975. In f0716.png 'STEEL' starts near x 78. In f1010.png 'JANUARY 15TH, 5 P.M. EASTERN' runs to x about 925.",
+   "note": "On-screen text leaves the safe box in six shots, including the payoff date."
+  },
+  {
+   "id": "c18",
+   "rubric": "A9",
+   "where": "scene_plan music.real_ending and music.ending",
+   "evidence": "The plan's own track (silent_partner_vhs) has real_ending false, fade_s 2.72, and ending 'The bed plays to the last frame (the track is too short for its real ending).'",
+   "note": "The plan as written ends on a fade of a running section, not on the track's real ending."
+  },
+  {
+   "id": "c19",
+   "rubric": "A10",
+   "where": "scene_plan cuts against music.beats and music.downbeats",
+   "evidence": "The cuts at 2.04, 3.4, 5.44, 8.16, 21.08, 22.44, 27.88 and 30.6 fall on beats, and the cuts at 11.75, 13.45, 17.3 and 24.65 don't. That is 8 of 12, or 67 percent. Only 2.04 and 21.08 fall on the plan's downbeats (2 of 12), and the scene change into the platform (11.75) and the map (13.45) are both off the beat.",
+   "note": "Scene changes sit under the 70 percent on-beat bar, and almost none land on a downbeat."
+  },
+  {
+   "id": "c20",
+   "rubric": "ambient_quarter",
+   "where": "shots s4-a, s4-b, s5-b, s6-b",
+   "evidence": "In the stills these four show no subject acting. In s4-a and s4-b no line is lit (f0562.png, f0663.png, see c3). In s5-b the ring and bracket are static with no caliper (f0768.png). In s6-b the model is identical across three frames (f0938.png, f1010.png, f1076.png). That is 4 of 13 shots, against a limit of 1 in 4 (3.25). Measured live motion median is 4.9 percent, close to the 4 percent floor.",
+   "note": "More than one shot in four is a drift, a push or a text change over a still subject."
+  }
+ ]
+}

@@ -115,3 +115,39 @@ Post: 13 spent, 5 left (no re-voice possible). Run: worktree run carousels-2026-
 
 ## Gemini takes left
 reel_voice.spent = (13, 43): 5 left for this post. No take spent in this round.
+
+# handoff: FIX round 3 done (velocity-producer, fix, corrected render at the cap), 2026-12-25 08:58Z
+
+Picture and sound only. Voice, words, the 12 cut times, the room's scene_plan.json and film.json were not changed; no `submit`, nothing under out/2026-12-24-velocity-1/room/ was edited. Every change is in custom/V1Ohv.tsx (installed into out/velocity/engine/video-engine), then render, voice and crop in place. The old cut is kept at reel_cut2.mp4.
+
+## Each fix item and what was done
+1. true_geography / sound_off_ease / first_change_1_5s: the Alaska outline (s1a, s1b, s6b) no longer floods. Only an illustrative interior and north share fills, measured on the stills at 19 to 20 percent of the outline's pixels (stills/f0075.png, f1050.png). No label, no boundary. Frame 0 shows the share pale; on "seventy" it turns full orange and its rim flashes white, finished by about 1.4 s (f0040.png at 1.333 s differs from f0000.png). No label was added, so geo_check was not needed.
+2. A5: the heard mix carries voice, music and one effect at a time. Kit sheet section 7: "ambience, ambient, room tone and bed entries are skipped by the mixer", so the plan's ambience rows (s5a room tone 24.89, s6b wind 33.77, the J-cut ambiences) are not in the audio at all. reel.mp4.sfx.json holds only the 6 effects (0.732, 3.836, 7.652, 19.434, 26.028, 35.798), at least 3.8 s apart, so none overlaps another. The room's plan text can't change at the cap (the room refuses `submit plan` here), so its ambience rows still read as written.
+3. T5: LEFT OUTSIDE is now solid cream #F3EEDF on #0B1626 (about 16 to 1) at 54 px in a framed box (x 468 to 888, y 708 to 782). It appears at full strength within 0.1 s of "exclusions" (19.83 s) and carries over the cut into s4b at the same spot until "and" (about 23.8 s), so it is on screen for about 4 s.
+4. clean_lettering: the three plain tiles (s4a, f0600) are now blank tiles with no placeholder bars. The pin's apostrophe is straight (see the pin below).
+5. moving_holds_one_focal: the COMMENTS DUE FEB 26 stamp lands on "February" (35.798, with the stamp sfx). The rider looks up and raises his arm 0.6 s later (about 36.4 s). Breath clouds start after the arm (f1076 stamp alone, f1090 arm).
+6. polish / payoff hold / credit: the payoff picture now sits wholly above y 1066. Ground line y 1060, rider at x 690, scale 0.68, and the stamp is set BELOW the map beside the rider (x 116 to 496, y 904 to 1064), so the map echo of frame 0 (number, outline, share) stays whole. The kit's credit band (y 1083 to 1248, from 37.13 s) clears the rider, snowmachine and stamp (stills/f1140.png, f1160.png). The credit names the artist once: `Music "Walking In Like You Own The Place" by Punch Deck / Internet Archive, CC BY 4.0, trimmed`. To get that I corrected `source` from "Punch Deck" to "Internet Archive" for punch_deck_walking_in and punch_deck_i_cant_stop in assets/reel/music/tracks.json (both files are archive.org downloads). That file is OUTSIDE this edition's folder: the orchestrator should keep it (it also fixes the caption credit, which now reads "by Punch Deck (Internet Archive)") or revert it.
+7. polish: s2b's drone is already climbing at the cut and hovers at x 790, y 640, clear of the robot (which settles at x 595, clear of the ski). At 10.0 s (f0300) they no longer overlap. s6a's survey staff now leans outward to the right and comes upright on "works", so it never crosses his face (f0960).
+8. one_signal_per_word: s2b. The drone lift is the opening move (8.15 to 9.05 s). "unmanned" moves the robot, "motorized" lands AIRCRAFT INCLUDED (11.15 s), and the ONE DEFINITION bracket closes after "vehicle" (about 12.1 s), so they come one after another. s4a. On "seven" the seven tiles fall out of the bracket together with SEVEN and the tick. The strike-outs are gone (they read as "banned"). LEFT OUTSIDE comes alone on "exclusions".
+9. adds_beyond_words / links_but_therefore: s5a no longer shows an envelope flying off. s4b's dashed exclusion ring (the line that left things OUT) carries over the cut, turns solid and shrinks into BLM's seal on a cream CONSULTATION notice. On "email" the notice drops onto one Native corporation's office in a row of five. Its windows light, then the neighbours light outward, and the notice flies on into s5b's grid of about 200 (s5b's card is the same notice now). So the turn reads as BUT in the picture: from shutting things out to reaching in. The words fade before the card shrinks under 48 px. The sfx is unchanged (whoosh at 26.028 while the notice drops; it lands at about 26.03).
+10. hook_test: frame 0 has 70 MILLION / ACRES BLM MANAGES, the outline with the share filled (pale) and the rider moving (x 560 to 690 with snow spray), in both the 9:16 and the square (stills_square/f0000.png).
+
+## Checks
+- reel.mp4: 38.7 s, 1161 frames, 1080x1920. sound_check pass (-16.0 LUFS, voice over music 22.0 to 23.0 dB, 6 effects). motion_check pass (film v3, live motion median 0.0403, dominant share 0.156, 10 compositions).
+- reel_square.mp4: a true 1080x1080 crop of reel.mp4 (window y 200 to 1280, audio copied, stem reel_square.mp4.voice.flac = the reel stem). 38.7 s, 1161 frames. sound_check pass, motion_check pass.
+- Length 38.7 s = room plan length_s 38.7.
+- Voice remixed through `video_kit.py voice` (logged, track punch_deck_walking_in kept, cached takes only). reel_voice.spent = (13, 43) before and after.
+
+## Final
+- reel.mp4 sha256 70a80bad4d40acd4e26ae0c6894f027e68b8a53a7bf75b95b3a534ae7efda14e
+- reel_square.mp4 sha256 7ee49925b513b36fa2a37c8de4072d31d3f93626994956fa42bb82b9ce0b4365
+- pin.jpg sha256 7987ce4f266219f7b668a7b18d5268b8e85cefef1145fc0b13b2326afd9f12fa. Title "Alaska in BLM's proposed national OHV rule" (straight apostrophe), number "70 million", label "acres BLM manages in Alaska", kicker "Comments due Feb 26", no Alaska fill. pinterest_route: link https://alaskaaihq.com/, board null ("no page matches better").
+  Kit sheet note: Manrope's contextual alternates (calt) draw a STRAIGHT ' as a curly glyph whenever a space and another word follow "BLM's" on the same line (raqm, pinterest_pins title_font). A no-break space or word joiner doesn't help, because compose's split() or raqm removes them. I could only keep it straight by wording the title so that "BLM's" ends its line. Fix for the machine: `features=['-calt']` on the title draw.
+- Stills from the NEW cuts: out/velocity/2026-12-24-velocity-1/stills/index.json and stills_square/index.json (32 frames each: 0, 40, 75, 110, 125, 200, 236, 300, 340, 345, 360, 420, 480, 520, 560, 600, 640, 700, 745, 760, 786, 790, 870, 920, 960, 1015, 1050, 1076, 1090, 1110, 1140, 1160).
+- `cut` (no --score): checks pass, transcript 0.978, review_round 5. The room released it at the cap: released.sha256 70a80bad... = the new reel.mp4, square 7ee49925... `status` round `passed`, last event names sha 70a80bad...
+- Still lost: pace_pause (145 wpm) and length_l3 (38.7 s). The voice is locked.
+- Map declaration: the outline is now at x 200, y 530, w 680 (s1a, s1b, s6b), with no labels and no boundaries. The orange share is illustrative, about one fifth of the outline, never a BLM boundary.
+- Caption limits unchanged. Also: the s5a offices and the CONSULTATION notice are illustrative (C19 says BLM will email about 200 ANCs to offer consultation). No corporation is named.
+
+## Gemini takes left
+reel_voice.spent = (13, 43), unchanged: 5 left for this post. No take spent in this round.
