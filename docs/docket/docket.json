@@ -11,7 +11,7 @@
   "publisher": "Alaska AI",
   "spatial_coverage": "Alaska, United States",
   "temporal_coverage": "2022-02-02/2032-08-31",
-  "count": 48,
+  "count": 49,
   "fields": {
     "id": "Stable kebab-case identifier. Never reused, never renamed.",
     "url": "Canonical page for this decision on alaskaaihq.com.",
@@ -3314,6 +3314,16 @@
           "date": "2026-10-16",
           "label": "Responses to the Army Corps request for information due, 2 p.m. Alaska time",
           "kind": "deadline"
+        },
+        {
+          "date": "2026-12-23",
+          "label": "Army Corps posts a solicitation to tie the reactor's power and steam into the base grid",
+          "kind": "milestone"
+        },
+        {
+          "date": "2027-01-06",
+          "label": "Responses to the grid tie-in solicitation due, 2 p.m. Alaska time",
+          "kind": "milestone"
         }
       ],
       "location": {
@@ -3361,10 +3371,15 @@
           "url": "https://sam.gov/api/prod/opps/v2/opportunities/8f49aa20106643ea9fb4c235d4811a80",
           "outlet": "SAM.gov, U.S. Army Corps of Engineers Alaska District",
           "date": "2026-10-02"
+        },
+        {
+          "url": "https://sam.gov/api/prod/opps/v2/opportunities/f207becf06104a8faa6edff67ffaa34d",
+          "outlet": "SAM.gov, U.S. Army Corps of Engineers Alaska District",
+          "date": "2026-12-23"
         }
       ],
       "first_seen": "2026-08-06",
-      "last_updated": "2026-12-23",
+      "last_updated": "2026-12-24",
       "history": [
         {
           "date": "2026-08-06",
@@ -3525,6 +3540,10 @@
         {
           "date": "2026-12-23",
           "note": "Searched the Federal Register today for Alaska documents published December 16th to December 23rd, 34 in all, and found no Air Force, Oklo or reactor notice. Checked and unchanged."
+        },
+        {
+          "date": "2026-12-24",
+          "note": "The Army Corps of Engineers posted solicitation W911KB27RWP09, EIE490 Microreactor Synchronization, on SAM.gov on December 23rd. The work would carry nuclear-generated electricity and industrial steam from a small modular reactor into Eielson, add a battery storage system and a microgrid with SCADA controls, and synchronize with the base's coal-fired combined heat and power plant. Responses are due 2 p.m. Alaska time on January 6th, 2027."
         }
       ],
       "url": "https://alaskaaihq.com/docket/eielson-oklo-microreactor/"
@@ -8546,6 +8565,49 @@
         }
       ],
       "url": "https://alaskaaihq.com/docket/ferc-cook-inlet-lng-import-terminal/"
+    },
+    {
+      "id": "dmv-knowledge-test-ai-monitoring",
+      "title": "The DMV's new online driver test, with AI-assisted monitoring photos",
+      "kind": "procurement",
+      "status": "pending-decision",
+      "decider": "Alaska Department of Administration, Division of Motor Vehicles",
+      "public_access": "closed",
+      "access_note": "This is an invitation to bid. Vendors submit bids by 2 p.m. Alaska time on January 4th, 2027, and there is no public comment path before the state picks a vendor.",
+      "summary": "The Division of Motor Vehicles is buying a new online driver knowledge testing system under invitation to bid 2027-0200-0183. Amendment One, issued December 23rd, says the state will accept AI-assisted monitoring photos taken at the start of the test and at random points during it, and describes today's at-home monitoring as more AI recorded than human, with a photo every 25 to 30 seconds and a person reviewing a disqualification afterward. The vendor's all-inclusive test fee is capped at 15 dollars.",
+      "key_dates": [
+        {
+          "date": "2026-12-23",
+          "label": "Amendment One issued, answering 62 bidder questions",
+          "kind": "milestone"
+        },
+        {
+          "date": "2027-01-04",
+          "label": "Bids due, 2 p.m. Alaska time",
+          "kind": "milestone"
+        },
+        {
+          "date": "2027-03-29",
+          "label": "The state's go-live target for the new system",
+          "kind": "milestone"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=165958",
+          "outlet": "Alaska Online Public Notices, Amendment One to ITB 2027-0200-0183",
+          "date": "2026-12-23"
+        }
+      ],
+      "first_seen": "2026-12-24",
+      "last_updated": "2026-12-24",
+      "history": [
+        {
+          "date": "2026-12-24",
+          "note": "Added. Read today against Amendment One to invitation to bid 2027-0200-0183, DMV Knowledge Testing, issued December 23rd. It moved the bid deadline from December 29th to 2 p.m. Alaska time on January 4th, 2027, and names Neumo DMV, LLC as the current provider."
+        }
+      ],
+      "url": "https://alaskaaihq.com/docket/dmv-knowledge-test-ai-monitoring/"
     }
   ]
 }
