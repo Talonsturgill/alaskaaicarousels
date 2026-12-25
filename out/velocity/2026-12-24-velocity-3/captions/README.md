@@ -17,3 +17,5 @@ Gates run 2026-12-25 UTC: velocity.py copy-check on all files "copy rules OK"; s
 - pinterest_title.txt: 76 chars, opens with "Alaska". style_lint clean
 
 Claims used: C03 to C09, C11 to C14 (C04 to C06, C08, C11 to C13 hedged). Never says Corax surveys the Narrows, names no highway, no "one in 30", no Billmeier quote.
+
+Must-not-claim pass (2026-12-25, before publish): linkedin.txt drops "3D point clouds" and "The people watching the slope came to it through Higman"; pinterest_title.txt no longer says drones map the 130 million (now "Alaska drones and an estimated 130 million cubic yards of unstable rock"); facebook.txt "The idea now is drones that could live on the mountain"; x.txt opens "An estimated 130 million" (comma rate 6.52 to 2.08). Originals in ../captions_before_mustnot/. copy-check, style_lint, caption_gate and hook_problems clear on every file.

@@ -1,6 +1,6 @@
 // Overhead study model (APPLY-1): the white floating unit, bow and bridge, moored beside the steel platform
 // on its legs, up to 30 white anchors on dashed chains. s1-a: the last four land from frame 4 and the tally
-// ticks 26 to 29, UP TO 30 ANCHORS on "thirty"; the Cook Inlet locator presses in on "Cook". s1-c: pulled
+// shows ANCHORS alone, UP TO / 30 land together on "thirty"; the Cook Inlet locator presses in on "Cook". s1-c: pulled
 // back, the spread ring closes on "acres", ABOUT / 250 / ACRES and LAYOUT SCHEMATIC. s6-a: chains taut on
 // "anchors", slack and dashed with a 6 px lift on "planned", PLANNED, an ease to frame 0's framing, the gold
 // rule and COMMENTS CLOSE on "comments", JANUARY / 15TH / 5 P.M. EASTERN on "close", a moving hold.
@@ -228,7 +228,8 @@ const V143Mooring: React.FC<Props> = ({film, shot, frame}) => {
         <g>
           <Lbl x={150} y={312} text="UP TO" op={upOp} />
           <g transform={`translate(150,420) scale(${1 + 0.08 * tallyHit}) translate(-150,-420)`}>
-            <Lbl x={150} y={420} text={String(Math.max(26, tallyN))} size={T.key} />
+            {/* no numeral before "thirty" (fact-checker look-2 f1, C27 says up to 30): the count shows only as 30 */}
+            <Lbl x={150} y={420} text="30" size={T.key} op={upOp} />
           </g>
           <Lbl x={150} y={490} text="ANCHORS" />
         </g>

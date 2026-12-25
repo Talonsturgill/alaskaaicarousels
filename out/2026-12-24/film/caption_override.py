@@ -10,16 +10,23 @@ p = Path(sys.argv[1] if len(sys.argv) > 1 else Path(__file__).with_name("film.js
 f = json.loads(p.read_text())
 lt = next(l for l in f["timing"]["lines"] if l["line_id"] == "l5")
 ws = [w["w"] for w in lt["words"]]
-if ws[1:4] == ["7.7", "", ""] and "about two miles" in [w["w"] for l in f["timing"]["lines"] for w in l["words"]]:
-    print("already rewritten"); sys.exit(0)
-assert [w.lower().strip(",.") for w in ws[1:4]] == ["seven", "point", "seven"], ws[:6]
-lt["words"][1]["w"], lt["words"][2]["w"], lt["words"][3]["w"] = "7.7", "", ""
+if ws[1:4] != ["7.7", "", ""]:  # each rewrite runs once, so a partly rewritten film.json is finished, not refused
+    assert [w.lower().strip(",.") for w in ws[1:4]] == ["seven", "point", "seven"], ws[:6]
+    lt["words"][1]["w"], lt["words"][2]["w"], lt["words"][3]["w"] = "7.7", "", ""
 # line 3: keep "about two miles" on one card (debate look-1, kit.json item), which also keeps "the West
 # Foreland." whole on the next card
 l3 = next(l for l in f["timing"]["lines"] if l["line_id"] == "l3")
 w3 = [w["w"] for w in l3["words"]]
-i = w3.index("about")
-assert w3[i + 1:i + 3] == ["two", "miles"], w3
-l3["words"][i]["w"], l3["words"][i + 1]["w"], l3["words"][i + 2]["w"] = "about two miles", "", ""
+i = next(k for k, w in enumerate(w3) if w.startswith("about"))
+if w3[i] != "about two miles":
+    assert w3[i + 1:i + 3] == ["two", "miles"], w3
+    l3["words"][i]["w"], l3["words"][i + 1]["w"], l3["words"][i + 2]["w"] = "about two miles", "", ""
+# line 3: "off the West Foreland." on one card too (fact-checker look-2 f2: the cards split "West" from
+# "Foreland."), merged into one display word the same way
+j = next(k for k, w in enumerate(w3) if k > i and w.startswith("off"))
+if w3[j] != "off the West Foreland.":
+    assert [w.strip(".") for w in w3[j:j + 4]] == ["off", "the", "West", "Foreland"], w3
+    for k, t in enumerate(["off the West Foreland.", "", "", ""]):
+        l3["words"][j + k]["w"] = t
 p.write_text(json.dumps(f))
-print("line 5 caption words:", [w["w"] for w in lt["words"]][:6], "line 3:", [w["w"] for w in l3["words"]][i:i + 4])
+print("line 5 caption words:", [w["w"] for w in lt["words"]][:6], "line 3:", [w["w"] for w in l3["words"]][i:])

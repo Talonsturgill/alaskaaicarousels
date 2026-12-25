@@ -61,8 +61,21 @@
         "out/2026-12-24/final/"
       ]
     },
-    "flow_review": "pending",
-    "assemble": "pending",
+    "flow_review": {
+      "status": "done",
+      "note": "not run: run_cost review-room AT CAP (10.8%) after pixel round 1, so no flow critic (START rule 10: ship the best version, start no more review); shortfall disclosed to the scorer and the email",
+      "artifacts": []
+    },
+    "assemble": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-12-24/final/carousel.pdf",
+        "out/2026-12-24/final/contact_sheet.png",
+        "out/2026-12-24/final/thumbs/",
+        "out/2026-12-24/final/assemble_report.json"
+      ],
+      "note": "Phase 9 runner Dec 25: pdf_mode vector, 7.34 MB, 9 slides, 9 thumbs, sources verified; site rebuilt at --date 2026-12-24 (commit e916d4f44) so site_fresh PASS; gate_status --sync: only ship_gate FAIL (unscored)"
+    },
     "scoring": "pending",
     "ship": "pending",
     "upgrade": "pending",
@@ -94,5 +107,6 @@
     "status": "none",
     "reader": "[] (optional feedback unavailable)",
     "archive": "write runs/2026-12-24/social_feedback.json as []"
-  }
+  },
+  "revision_rounds": 1
 }

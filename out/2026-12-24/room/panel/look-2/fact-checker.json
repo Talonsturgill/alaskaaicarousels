@@ -1,0 +1,10 @@
+{"agent": "fact-checker",
+ "premortem": "a viewer wrote in to say the number was wrong, because the Reel's opening frame, which is also where the loop restarts, reads 26 ANCHORS with no UP TO, and the FERC notice gives up to 30, never 26.",
+ "notes": [
+  {"id": "f1", "rubric": "FACT", "where": "s1-a, frame 0 (f0000.png), tally top left, until UP TO 30 lands at about 0.63 s",
+   "evidence": "C27 verbatim: 'up to 30 drag-embedment anchors spread over a gross area of approximately 250 acres of seafloor'. f0000.png reads '26' over 'ANCHORS', with no UP TO and no LAYOUT SCHEMATIC on screen.",
+   "note": "Frame 0 shows a standalone count of 26 anchors, a figure the source never gives. Frame 0 is the loop's restart and the likely cover frame, so a screenshot of it misstates C27. The fix goes in the picture. Keep the numeral off screen until '30' lands with 'UP TO' on 'thirty', for example with tick marks or the word ANCHORS alone while the last anchors fall. Do not write 'UP TO 26', which would be wrong too. Every frame from f0028 on already reads UP TO / 30 / ANCHORS correctly."},
+  {"id": "f2", "rubric": "FACT", "where": "s3-b, burned caption card at 15.5 s (f0465.png), line 3 'off the West Foreland.'",
+   "evidence": "C26 verbatim: 'approximately 2 miles offshore of the West Foreland in Cook Inlet, Alaska.' The f0465.png card reads 'off the West', so 'Foreland.' falls on the next card. caption_override.py says it 'also keeps \"the West Foreland.\" whole on the next card', and the frame contradicts that.",
+   "note": "The place name is split across two cards, so the card on screen reads as a compass direction, not the named cape the platform sits off. The brief and the look-1 work order both require 'the West Foreland.' whole on one card. Re-chunk line 3's caption so 'off the West Foreland.' (or 'the West Foreland.') is one card from 'off' or 'the' (15.32 s) through 16.54 s. Words and timing stay as they are. The 'about two miles' card couldn't be confirmed on a still because none falls between 14.31 s and 14.92 s. Read that card back on the render."}
+ ]}

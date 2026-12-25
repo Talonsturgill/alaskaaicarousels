@@ -38,7 +38,7 @@ const V143Map: React.FC<Props> = ({film, shot, frame}) => {
   const circ = 2 * Math.PI * r;
   const labP = backOut(cl((frame - (milesF + 4) + 5) / 6));
   const labOp = cl((frame - (milesF + 4) + 5) / 3);
-  const wfF = wordF(film, 'l3', 'Foreland') + 4;
+  const wfF = wordI(film, 'l3', 15) + 4; // "Foreland" by position (its caption text is rewritten)
   const pulse = Math.max(0, 1 - Math.abs(frame - wfF) / 8);
   const imgX = OX + (0 - OX) * z;
   const imgY = OY + (0 - OY) * z;
