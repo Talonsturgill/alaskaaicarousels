@@ -27,7 +27,7 @@ S = [
     ("s1b", 1, wt(1, "cubic"), "insert", "insert", "creep", "rockface"),
     ("s2a", 2, wt(2, "a"), "medium", "medium", "hold", "slide"),
     ("s2b", 2, wt(2, "highway"), "overhead", "overhead", "hold", "roadmap"),
-    ("s3a", 3, wt(3, "in"), "insert", "insert", "creep", "calendar"),
+    ("s3a", 3, wt(3, "twenty"), "insert", "insert", "creep", "calendar"),
     ("s3b", 3, wt(3, "geologist"), "medium", "medium", "truck", "field"),
     ("s3c", 3, round(wt(3, "Corax") - 0.10, 3), "wide", "wide", "hold", "hangar"),
     ("s4a", 4, round(L[4]["start_s"] + 0.20, 3), "medium", "medium wide", "truck", "crew"),
@@ -37,11 +37,12 @@ S = [
     ("s6a", 6, round(L[6]["start_s"] + 0.21, 3), "insert", "insert", "hold", "rule"),
     ("s6b", 6, wt(6, "eight"), "wide", "wide", "hold", "slope"),
 ]
-starts = [s[2] for s in S] + [T["length_s"]]
+LEN = round(T["length_s"] + 1.34, 2)  # deck_reel lays the last line only when the film runs 1.3 s past it
+starts = [s[2] for s in S] + [LEN]
 
 
 def sfx(kind, what, at, why):
-    return {"type": "sfx", "kind": kind, "what": what, "at_s": at, "why": why, "gain_db": -26}
+    return {"type": "sfx", "kind": kind, "what": what, "at_s": at, "why": why, "gain_db": -32}
 
 
 def amb(what, at):
@@ -79,7 +80,7 @@ detail = {
         chars=[ch("town", "View", "lights its windows under the slope", wt(1, "View"), TOWN_OBJ, TOWN_OBS, "the town is on screen from frame 0 so the first frame reads as a still")],
         props=[lab("mass", "unstable rock"), lab("count", "hundred thirty million")],
         carry="the orange rock mass carries into the close view of the rock face",
-        sound=sfx("rumble", "low rock rumble", wt(1, "million"), "the counter lands on the rock mass on million"),
+        sound=sfx("hit", "low thump", wt(1, "million"), "the counter lands on the rock mass on million"),
         caption="375 PEOPLE BELOW",
         hold="hold the slope while the counter lands and the town lights"),
     "s1b": dict(
@@ -101,7 +102,7 @@ detail = {
         chars=[],
         props=[lab("slab", "collapse")],
         carry="the dust cloud clears onto the valley seen from above",
-        sound=sfx("rumble", "rockslide roar", wt(2, "collapse"), "the rock mass breaks loose on collapse"),
+        sound=amb("wind over the valley", wt(2, "a")),
         caption="IF IT LETS GO"),
     "s2b": dict(
         purpose="Show the road and the power line into town both cut by the debris, then the river blocked",
@@ -273,7 +274,7 @@ plan = {
     "beats": beats,
     "music": old or {"track_id": "tbd", "in_at_frame": 0, "ending": "The track's real ending lands on the last frame.", "edits_on_downbeats": False},
     "ending": {"last_line_id": "l6", "loops_to_frame_0": "the slope, the town lights and the rock mass match frame 0 for the loop"},
-    "length_s": T["length_s"],
+    "length_s": LEN,
     "key_idea_metaphors": {"candidates": [
         "a slope cross-section with the town at its foot and the rock mass counted in cubic yards",
         "a face of cube blocks cracking apart so the volume reads as blocks",
@@ -294,7 +295,7 @@ scenes = {sc: {"set": "office", "set_args": {}, "actors": [],
                "events": evs} for sc, evs in ev_by_scene.items()}
 kit = {"scenes": scenes,
        "shots": {s["shot_id"]: {"scene": s["scene"], "component": "V3Slope"} for ss in shots_by_line.values() for s in ss},
-       "captions": True, "tag": "ILLUSTRATION",
+       "captions": True, "tag": "",
        "grade": {"warmth": 0.04, "vignette": 0.4, "grain": 0.04, "bloom": 0.3}}
 json.dump(kit, open(D / "kit.json", "w"), indent=1)
 print("ok", len(S), "shots", [(s[0], s[2], round(starts[i + 1] - s[2], 2)) for i, s in enumerate(S)])

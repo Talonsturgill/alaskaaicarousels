@@ -1,0 +1,14 @@
+{"reviewer": "video-judge", "rounds": 1,
+ "checks": {"story_specific": "pass", "no_slideshow": "fail", "clean_lettering": "fail", "no_generic_people": "pass", "true_geography": "fail", "numbers_match": "pass", "voice_natural": "pass", "captions_earned": "pass", "linkedin_frame": "fail", "polish": "fail"},
+ "notes": {
+  "story_specific": "pass: the Federal Register page with RIN 1004-AF55 (f0125), the definition's own words (f0236), the seven exclusions (f0600) and the Alaska outline with BLM's 70 million acres (f0075)",
+  "no_slideshow": "text cards read aloud: 14.5 to 18.1s (stills/f0520.png) shows 'including unmanned and self-driving vehicles' while the voice says it, and 18.1 to 20.5s (f0600) reads out the exclusion rows; 32.0s (f0960) is an empty tundra backdrop waiting for its cast. Fails rubric adds_beyond_words",
+  "clean_lettering": "the ILLUSTRATION tag on every frame (f0000, about 24 px) is unreadable at phone size; at 36.3s (f1090) the map's coastline cuts through the S of COMMENTS on the stamp; the tag collides with the envelope corner at 26.3s (f0790) and the first exclusion row at 20.0s (f0600). Fails T5 with the rubric",
+  "no_generic_people": "pass: the rider, the survey worker with a staff (f1015) and the wheelchair user (f0745) are each drawn for a line they act on",
+  "true_geography": "pin.jpg title says 'Alaska BLM rule', but C15 and C16 make it BLM's national proposed OHV rule; Alaska is only where BLM manages 70 million acres (C23). The film's own map is a correct, unlabeled outline",
+  "numbers_match": "pass: 70 million acres (C23), RIN 1004-AF55 and Dec 23 (C15), seven rows (C18), about 200 with 200 dots (C19) and Feb 26 (C20) all match the narration and claims.json",
+  "voice_natural": "pass on the transcript match of 0.978 and the heard list read as written (BLM, Alaska Native Corporations); the slow 145 wpm read is scored under pace_pause",
+  "captions_earned": "pass: captions are 2 to 3 word chunks, not blocks, and the labels add RIN, BLM'S OWN COUNT, NOT COUNTED AS OHVS and DOTS ARE ILLUSTRATIVE",
+  "linkedin_frame": "stills_square/f0000.png puts the 9:16 frame in a square with dark side bands (x 0 to 62 and 1018 to 1080), and its first frame is an empty grid with a small rider, no number and no word, so at feed size it says nothing about the story; in stills_square/f1110.png the title touches the top edge at about y 20",
+  "polish": "the drone's body is half transparent at 10.0s (f0300) and its left rotor disc is gone at 12.0s (f0360); the envelope sits on a pole at 26.3s (f0790) and reads as a sign, not a launch; the tundra is empty at 32.0s (f0960); the square cut is pillarboxed (stills_square/f0000.png). Fails rubric entrances_fit and polish-level craft"
+ }}

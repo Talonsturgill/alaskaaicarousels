@@ -1,0 +1,160 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#050B14}
+canvas#art{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:1}
+.abs{position:absolute;z-index:3}
+.mon{font-family:"JetBrains Mono",monospace;font-weight:500;text-transform:uppercase;letter-spacing:0.08em;font-variant-numeric:tabular-nums}
+.counter{right:80px;top:64px;font-size:28px;line-height:28px;color:#A9B6C2}
+.foot{left:80px;top:1284px;font-size:20px;line-height:20px;color:#46545F;text-transform:none;letter-spacing:0.04em}
+.ticker{left:80px;top:1240px;font-size:28px;line-height:28px;color:#FFC72C}
+.ink{color:#13202C}
+.hdr{left:116px;top:142px;width:840px;font-size:28px;line-height:32px;letter-spacing:0.04em}
+.ttl{left:114px;top:222px;width:840px;font-family:"Archivo",sans-serif;font-stretch:112%;font-weight:640;font-size:56px;line-height:1.0;letter-spacing:-0.015em}
+.row{left:116px;width:850px;display:grid;grid-template-columns:300px 330px 220px;column-gap:0}
+.ch{top:302px;font-size:28px;line-height:28px;letter-spacing:0.06em;color:#46545F}
+.r{height:80px;align-items:center}
+.pt{font-family:"Archivo",sans-serif;font-stretch:100%;font-weight:600;font-size:30px;line-height:1.12;padding-right:18px}
+.fg{font-family:"Archivo",sans-serif;font-stretch:100%;font-weight:480;font-size:28px;line-height:1.18;font-variant-numeric:tabular-nums;padding-right:18px}
+.st{font-size:28px;line-height:1.1;letter-spacing:0.04em}
+.rk{font-size:28px;line-height:28px;letter-spacing:0.04em}
+.tl{width:340px;text-align:center;font-family:"Archivo",sans-serif;font-stretch:100%;font-weight:420;font-size:28px;line-height:1.24;color:#F4F8FF}
+.guard{left:80px;top:1188px;font-size:28px;line-height:28px;color:#A9B6C2}
+</style></head>
+<body data-ink='[{"hex":"#FFC72C","means":"the open comment window","state":"present"}]'
+ data-scale='[{"what":"the route rail printed on the sheet foot","axis":"x","unit":"miles","from":[146,0],"to":[860,11.4],"band":[778,806],"marks":[{"at":146,"means":"the Osprey Platform"},{"at":271.3,"means":"the shore, about 2 miles"},{"at":377.7,"means":"milepost 3.7"},{"at":860,"means":"milepost 11.4"}]}]'>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div class="abs mon ink hdr">FERC docket PF26-11-000,<br>notice dated December 16th</div>
+<div class="abs ink ttl" id="tt">The plan, piece by piece</div>
+<div class="abs mon row ch"><div>Part</div><div>Figure</div><div>Status</div></div>
+<div class="abs row r ink" style="top:340px"><div class="pt">Osprey Platform</div><div class="fg">about 2 mi off West Foreland</div><div class="mon st">Existing, converted</div></div>
+<div class="abs row r ink" style="top:420px"><div class="pt">Floating unit and anchors</div><div class="fg">up to 30 anchors, about 250 acres</div><div class="mon st">New</div></div>
+<div class="abs row r ink" style="top:500px"><div class="pt">Subsea lines</div><div class="fg">3, about 2 mi</div><div class="mon st">Reused</div></div>
+<div class="abs row r ink" style="top:580px"><div class="pt">Onshore lines</div><div class="fg">3, about 1.7 mi</div><div class="mon st">Reused</div></div>
+<div class="abs row r ink" style="top:660px"><div class="pt">New pipeline</div><div class="fg" id="f5">12-inch, 7.7 mi, milepost 3.7 to 11.4</div><div class="mon st">New</div></div>
+<div class="abs mon rk ink" id="k0">Platform</div>
+<div class="abs mon rk ink" id="k1">Shore</div>
+<div class="abs mon rk ink" id="k2">3.7</div>
+<div class="abs mon rk ink" id="k3">11.4</div>
+<div class="abs tl" id="t1">About 421 acres of land and seabed used in construction</div>
+<div class="abs tl" id="t2">About 534 acres kept for operation</div>
+<div class="abs mon guard">Two figures as FERC gives them</div>
+<div class="abs mon ticker">Comments close January 15th</div>
+<div class="abs mon counter">08 / 09</div>
+<div class="abs mon foot" data-decorative>alaskaaihq.com</div>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/aktype.js"></script>
+<script src="@@ASSETS@@/js/akpost.js"></script>
+<script src="@@ASSETS@@/js/akstudy.js"></script>
+<script>
+const P = AKSTUDY.PAL;
+window.renderReady = (async () => {
+  await document.fonts.ready;
+  AK.fitText(document.getElementById('tt'), { min: 48, max: 56, maxLines: 1 });
+  AK.fitText(document.getElementById('f5'), { min: 28, max: 28, maxLines: 2 });
+  AK.reseed(AKSTUDY.SEED + 8);
+  const rnd = AK.rng(AKSTUDY.SEED + 8);
+  const cv = document.getElementById('art'), cx = cv.getContext('2d');
+  cx.setTransform(2, 0, 0, 2, 0, 0);
+
+  /* ---- the slate, seen straight down, under the lamp ---- */
+  cx.fillStyle = P.slate; cx.fillRect(0, 0, 1080, 1350);
+  const sl = cx.createImageData(2160, 2700), sd = sl.data;
+  for (let y = 0; y < 2700; y += 1) for (let x = 0; x < 2160; x += 1) {
+    const n = AK.fbm2(x * 0.0016, y * 0.0016, { octaves: 4 }), cl = AK.simplex2(x * 0.0005 + 3, y * 0.004);
+    const k = (y * 2160 + x) * 4, v = 22 + 6 * n + 3 * cl;
+    sd[k] = v * 0.62; sd[k + 1] = v * 0.98; sd[k + 2] = v * 1.32; sd[k + 3] = 255;
+  }
+  cx.save(); cx.setTransform(1, 0, 0, 1, 0, 0); cx.putImageData(sl, 0, 0); cx.restore();
+  AKSTUDY.pool(cx, 420, 520, 640, 640, P.pool, 0.6, { op: 'screen' });
+
+  /* ---- the sheet: x 80 to 1000, y 116 to 850, lower-right corner lifted ---- */
+  const SX0 = 80, SX1 = 1000, SY0 = 116, SY1 = 850, LIFT = 120;
+  const outline = (dx, dy, lift) => {
+    cx.beginPath(); cx.moveTo(SX0 + dx, SY0 + dy); cx.lineTo(SX1 + dx, SY0 + dy);
+    cx.lineTo(SX1 + dx, SY1 - LIFT + dy);
+    cx.quadraticCurveTo(SX1 + dx - lift * 0.1, SY1 + dy - lift * 0.35, SX1 - LIFT * 0.92 + dx, SY1 + dy - lift * 0.15);
+    cx.lineTo(SX0 + dx, SY1 + dy); cx.closePath();
+  };
+  /* two-part cast shadow, light from the upper left: penumbra 22 px, umbra 6 px, longer under the lifted corner */
+  cx.save(); cx.filter = 'blur(22px)'; cx.fillStyle = 'rgba(2,6,12,0.55)'; outline(16, 20, 0);
+  cx.fill(); cx.restore();
+  cx.save(); cx.filter = 'blur(18px)'; cx.fillStyle = 'rgba(2,6,12,0.5)';
+  cx.beginPath(); cx.moveTo(SX1 - LIFT, SY1 - 10); cx.lineTo(SX1 + 34, SY1 - LIFT + 20); cx.lineTo(SX1 + 40, SY1 + 30); cx.lineTo(SX1 - LIFT + 10, SY1 + 36); cx.closePath(); cx.fill(); cx.restore();
+  cx.save(); cx.filter = 'blur(6px)'; cx.fillStyle = 'rgba(2,6,12,0.6)'; outline(4, 5, 0); cx.fill(); cx.restore();
+
+  /* the paper with tooth, value noise at 0.04 amplitude */
+  const pc = document.createElement('canvas'); pc.width = 1840; pc.height = 1468;
+  const pg = pc.getContext('2d'), pi = pg.createImageData(1840, 1468), pd = pi.data;
+  for (let y = 0; y < 1468; y++) for (let x = 0; x < 1840; x++) {
+    const t = 1 + 0.04 * AK.simplex2(x * 0.35, y * 0.35) + 0.02 * AK.fbm2(x * 0.01, y * 0.01, { octaves: 3 });
+    const k = (y * 1840 + x) * 4; pd[k] = 0xE6 * t; pd[k + 1] = 0xEA * t; pd[k + 2] = 0xEC * t; pd[k + 3] = 255;
+  }
+  pg.putImageData(pi, 0, 0);
+  cx.save(); outline(0, 0, LIFT); cx.clip();
+  cx.drawImage(pc, SX0, SY0, SX1 - SX0, SY1 - SY0);
+  /* the lamp falls off across the sheet */
+  const lg = cx.createLinearGradient(SX0, SY0, SX1, SY1);
+  lg.addColorStop(0, 'rgba(255,255,255,0.0)'); lg.addColorStop(1, 'rgba(20,32,44,0.16)');
+  cx.fillStyle = lg; cx.fillRect(SX0, SY0, SX1 - SX0, SY1 - SY0);
+  /* the corner lift: a quadratic shading ramp over the last 120 px */
+  const cg = cx.createLinearGradient(SX1 - LIFT * 1.2, SY1 - LIFT * 1.2, SX1, SY1);
+  cg.addColorStop(0, 'rgba(19,32,44,0)'); cg.addColorStop(0.55, 'rgba(19,32,44,0.10)'); cg.addColorStop(0.8, 'rgba(19,32,44,0.24)'); cg.addColorStop(1, 'rgba(255,255,255,0.3)');
+  cx.fillStyle = cg; cx.fillRect(SX1 - LIFT * 1.3, SY1 - LIFT * 1.3, LIFT * 1.3, LIFT * 1.3);
+  cx.restore();
+  /* the curl's underside showing at the lifted edge */
+  cx.fillStyle = '#C9D0D4';
+  cx.beginPath(); cx.moveTo(SX1, SY1 - LIFT); cx.quadraticCurveTo(SX1 - LIFT * 0.1, SY1 - LIFT * 0.35, SX1 - LIFT * 0.92, SY1 - LIFT * 0.15);
+  cx.quadraticCurveTo(SX1 - LIFT * 0.4, SY1 - LIFT * 0.32, SX1, SY1 - LIFT); cx.fill();
+  cx.strokeStyle = 'rgba(255,255,255,0.6)'; cx.lineWidth = 1; cx.stroke();
+
+  /* printed rules: a title-block frame, the column heads rule, row rules */
+  cx.strokeStyle = '#13202C'; cx.lineWidth = 2; cx.beginPath(); cx.moveTo(SX1 - LIFT - 14, SY1 - 18); cx.lineTo(SX0 + 18, SY1 - 18); cx.lineTo(SX0 + 18, SY0 + 18); cx.lineTo(SX1 - 18, SY0 + 18); cx.lineTo(SX1 - 18, SY1 - LIFT - 14); cx.stroke();
+  cx.lineWidth = 1.4; cx.beginPath(); cx.moveTo(SX0 + 18, 206); cx.lineTo(SX1 - 18, 206); cx.stroke();
+  cx.lineWidth = 2; cx.beginPath(); cx.moveTo(116, 336); cx.lineTo(964, 336); cx.stroke();
+  cx.strokeStyle = 'rgba(19,32,44,0.35)'; cx.lineWidth = 1;
+  for (let i = 1; i < 5; i++) { cx.beginPath(); cx.moveTo(116, 340 + i * 80); cx.lineTo(964, 340 + i * 80); cx.stroke(); }
+  /* row 5, the new pipeline, carries a faint highlight band: the focal row */
+  cx.fillStyle = 'rgba(19,32,44,0.06)'; cx.fillRect(100, 662, 880, 76);
+
+  /* ---- the rail, printed across the sheet foot, same marks as the deck's rail ---- */
+  const RX0 = 146, RX1 = 860, ppm = (RX1 - RX0) / 11.4, ry = 792, rm = mi => RX0 + mi * ppm;
+  cx.strokeStyle = '#13202C';
+  [-3.5, 0, 3.5].forEach(d => { cx.lineWidth = 1.6; cx.beginPath(); cx.moveTo(rm(0), ry + d); cx.lineTo(rm(3.7), ry + d); cx.stroke(); });
+  cx.lineWidth = 4; cx.beginPath(); cx.moveTo(rm(3.7), ry); cx.lineTo(rm(11.4), ry); cx.stroke();
+  cx.strokeStyle = '#E6EAEC'; cx.lineWidth = 1.6; cx.beginPath(); cx.moveTo(rm(3.7) + 2, ry); cx.lineTo(rm(11.4) - 2, ry); cx.stroke();
+  cx.strokeStyle = '#13202C'; cx.lineWidth = 2.6;
+  [0, 2, 3.7, 11.4].forEach(m => { cx.beginPath(); cx.moveTo(rm(m), 778); cx.lineTo(rm(m), 806); cx.stroke(); });
+  const place = (id, x, y, right) => { const el = document.getElementById(id); el.style.left = Math.round(right ? x - el.offsetWidth : x) + 'px'; el.style.top = y + 'px'; };
+  place('k0', rm(0) + 8, 810); place('k1', rm(2) + 8, 746); place('k2', rm(3.7) + 8, 810); place('k3', rm(11.4) - 8, 810, true);
+
+  /* ---- the two acreage tiles, sides in proportion to the square roots, cabinet extrusion ---- */
+  const S1 = 150, S2 = Math.round(S1 * Math.sqrt(534 / 421)), TH = 14, OB = TH * 0.5 / Math.SQRT2 * 2;
+  const tiles = [{ s: S1, cx: 310, id: 't1', lw: 460 }, { s: S2, cx: 760, id: 't2', lw: 400 }];
+  const TY = 896;
+  tiles.forEach(t => {
+    const x = t.cx - t.s / 2, y = TY + (S2 - t.s);
+    /* contact pair: a broad soft pool and a tight dark seam, offset away from the lamp */
+    cx.save(); cx.filter = 'blur(16px)'; cx.fillStyle = 'rgba(2,6,12,0.55)'; cx.fillRect(x + 10, y + 14, t.s + OB, t.s + OB); cx.restore();
+    cx.save(); cx.filter = 'blur(3px)'; cx.fillStyle = 'rgba(2,6,12,0.75)'; cx.fillRect(x + OB * 0.5, y + OB * 0.5, t.s + OB, t.s + OB); cx.restore();
+    /* front (lower) face and side (right) face, then the top */
+    cx.fillStyle = '#BCC5CB'; cx.beginPath(); cx.moveTo(x, y + t.s); cx.lineTo(x + t.s, y + t.s); cx.lineTo(x + t.s + OB, y + t.s + OB); cx.lineTo(x + OB, y + t.s + OB); cx.closePath(); cx.fill();
+    cx.fillStyle = '#9AA5AD'; cx.beginPath(); cx.moveTo(x + t.s, y); cx.lineTo(x + t.s + OB, y + OB); cx.lineTo(x + t.s + OB, y + t.s + OB); cx.lineTo(x + t.s, y + t.s); cx.closePath(); cx.fill();
+    const tg = cx.createLinearGradient(x, y, x + t.s, y + t.s);
+    tg.addColorStop(0, '#EEF2F4'); tg.addColorStop(1, '#DCE2E6');
+    cx.fillStyle = tg; cx.fillRect(x, y, t.s, t.s);
+    cx.strokeStyle = 'rgba(255,255,255,0.8)'; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(x, y + t.s); cx.lineTo(x, y); cx.lineTo(x + t.s, y); cx.stroke();
+    t.box = [x, y, t.s + OB, t.s + OB];
+    const el = document.getElementById(t.id);
+    el.style.width = t.lw + 'px'; el.style.left = Math.round(t.cx - t.lw / 2) + 'px'; el.style.top = Math.round(TY + S2 + OB + 16) + 'px';
+  });
+
+  AKPOST.grade(cx, { w: 1080, h: 1350, exposure: 0, saturation: 1.0, contrast: 1.04, lift: [0.004, 0.008, 0.014], gain: [0.99, 1.0, 1.02], vignette: 0.2, grain: { amount: 0.03, size: 1, seed: AKSTUDY.SEED + 8 }, dither: true });
+
+  window.__akAssert = [{ what: 'two acreage figures, two tiles, no sum', expect: 2, points: tiles.map(t => [t.cx, Math.round(t.box[1] + t.s / 2)]), unit: 'tiles' }];
+  window.__akMotifs = [{ what: 'the parts sheet with the lifted corner', rect: [SX0, SY0, SX1 - SX0, SY1 - SY0] },
+    { what: 'the 421 acre tile', rect: tiles[0].box.map(Math.round) }, { what: 'the 534 acre tile', rect: tiles[1].box.map(Math.round) }];
+  return true;
+})();
+</script></body></html>

@@ -5,6 +5,7 @@ import React from 'react';
 import {H, W} from '../core';
 import type {Cam, FilmData, NShot} from '../core';
 import type {RScene} from '../World';
+import {RoomLight} from './V143Room';
 import {akProject} from '../../lib/akgeo';
 import {C, MONO_F, after, backOut, cl, easeInOut, easeOut, mix, toward, wordF} from './V143Common';
 import {MAP_IMG, MAP_W, MAP_X, MAP_Y} from './V143MapData';
@@ -40,6 +41,7 @@ const V143Map: React.FC<Props> = ({film, shot, frame}) => {
   const circ = 2 * Math.PI * r2 * z;
   const [cix, ciy] = S(...P(-151.62, 60.86));
   return (
+    <>
     <svg width={W} height={H} style={{position: 'absolute', left: 0, top: 0}}>
       <rect width={W} height={H} fill={C.room} />
       <g transform={`translate(${ox},${oy}) scale(${z}) translate(${-ox},${-oy})`}>
@@ -63,8 +65,8 @@ const V143Map: React.FC<Props> = ({film, shot, frame}) => {
           strokeDasharray={`${circ * ring} ${circ}`} transform={`rotate(-90 ${swx} ${swy})`} />
       )}
       <g opacity={easeOut(after(frame, ringF, 0.25))}>
-        <line x1={swx} y1={swy} x2={swx + r2 * z} y2={swy} stroke={C.white} strokeWidth={3} />
-        <text x={swx + r2 * z + 18} y={swy + 14} fill={C.white} fontFamily={MONO_F} fontSize={44} fontWeight={600} textAnchor="start"
+        <line x1={swx} y1={swy} x2={swx} y2={swy - r2 * z} stroke={C.white} strokeWidth={3} />
+        <text x={swx} y={swy - r2 * z - 18} fill={C.white} fontFamily={MONO_F} fontSize={44} fontWeight={600} textAnchor="middle"
           stroke={C.room} strokeWidth={6} paintOrder="stroke">ABOUT 2 MI</text>
       </g>
       <circle cx={swx} cy={swy} r={10} fill={C.snow} stroke={C.room} strokeWidth={3} />
@@ -73,6 +75,8 @@ const V143Map: React.FC<Props> = ({film, shot, frame}) => {
           stroke={C.room} strokeWidth={7} paintOrder="stroke">WEST FORELAND</text>
       </g>
     </svg>
+    <RoomLight frame={frame} top={1290} />
+    </>
   );
 };
 export default V143Map;

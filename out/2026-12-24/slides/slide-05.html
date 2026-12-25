@@ -1,0 +1,256 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#050B14}
+canvas#art{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:1}
+.abs{position:absolute;z-index:3}
+.mon{font-family:"JetBrains Mono",monospace;font-weight:500;text-transform:uppercase;letter-spacing:0.08em;font-variant-numeric:tabular-nums}
+.counter{right:80px;top:72px;font-size:28px;line-height:28px;color:#A9B6C2}
+.foot{left:80px;top:1284px;font-size:20px;line-height:20px;color:#46545F;text-transform:none;letter-spacing:0.04em}
+.ticker{left:80px;top:1240px;font-size:28px;line-height:28px;color:#FFC72C}
+.tag{left:80px;top:1206px;font-size:20px;line-height:20px;color:#A9B6C2}
+.rl{top:1124px;font-size:28px;line-height:28px;color:#A9B6C2}
+h2{left:80px;top:110px;width:920px;font-family:"Archivo",sans-serif;font-stretch:112%;font-weight:640;font-size:76px;line-height:1.02;letter-spacing:-0.02em;color:#F4F8FF}
+.body{left:80px;top:212px;width:860px;font-family:"Archivo",sans-serif;font-stretch:100%;font-weight:420;font-size:34px;line-height:1.36;color:#DCE4EC}
+.sl{font-size:28px;line-height:28px;color:#F4F8FF;padding:4px 8px;background:rgba(9,18,28,0.82)}
+</style></head>
+<body data-ink='[{"hex":"#FFC72C","means":"the open comment window","state":"present"}]'
+ data-scale='[{"what":"the route rail on the plinth edge","axis":"x","unit":"miles","from":[80,0],"to":[1000,11.4],"band":[1090,1118],"marks":[{"at":80,"means":"the Osprey Platform, where the route starts"},{"at":241.4,"means":"the shore, about 2 miles in"},{"at":378.6,"means":"milepost 3.7, where the reused onshore lines end"}]}]'>
+<canvas id="art" width="2160" height="2700"></canvas>
+<h2 class="abs" id="hl">Six old pipelines, reused.</h2>
+<p class="abs body" id="bd">Three existing subsea lines run about 2 miles to shore. Three existing onshore lines carry on for about 1.7 miles more. All six are already in the water or the ground.</p>
+<div class="abs mon sl" id="l-sub">3 subsea, about 2 mi</div>
+<div class="abs mon sl" id="l-on">3 onshore, about 1.7 mi</div>
+<div class="abs mon rl" style="left:88px">Platform</div>
+<div class="abs mon rl" style="left:249px">Shore</div>
+<div class="abs mon rl" style="left:387px">3.7</div>
+<div class="abs mon tag" data-decorative>Study model, line sizes not shown</div>
+<div class="abs mon ticker">Comments close January 15th</div>
+<div class="abs mon counter">05 / 09</div>
+<div class="abs mon foot" data-decorative>alaskaaihq.com</div>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/aktype.js"></script>
+<script src="@@ASSETS@@/js/akpost.js"></script>
+<script src="@@ASSETS@@/js/akstudy.js"></script>
+<script type="module">
+const P = AKSTUDY.PAL;
+window.renderReady = (async () => {
+  await document.fonts.ready;
+  const hl = document.getElementById('hl'), bd = document.getElementById('bd');
+  AK.fitText(hl, { min: 68, max: 80, maxLines: 1 });
+  bd.style.top = Math.round(hl.offsetTop + hl.offsetHeight + 20) + 'px';
+  AK.reseed(AKSTUDY.SEED + 5);
+  const rnd = AK.rng(AKSTUDY.SEED + 5);
+  const cv = document.getElementById('art'), cx = cv.getContext('2d');
+  const THREE = await import('@@ASSETS@@/js/three.module.min.js');
+  const AKT = (await import('@@ASSETS@@/js/akthree.js')).init(THREE);
+  await new Promise(r => setTimeout(r, 0));
+  if (!AKT.webglOK()) { flat(); return true; }
+
+  const R = AKT.setup(cv, { w: 1080, h: 1350, exposure: 1.0, supersample: 3, softShadows: 4, bg: P.room });
+  AKT.frame(R, { from: [0.30, 1.40, 2.55], look: [-0.02, 0.10, 0], fov: 22 });
+  const B = AKSTUDY.three(THREE, AKT);
+  B.lamp(R, { intensity: 2.8, shadowSize: 0.9, fill: 0.5, env: 1.0, dist: 4 });
+
+  /* the route in model units: the shore at x 0, subsea and onshore runs in the ratio 2 to 1.7 */
+  const SUB = 0.40, ONS = SUB * 1.7 / 2, RT = 0.010, ZS = [-0.042, 0, 0.042];
+  const ZF = 0.20, DEP = 0.66, H = 0.12, W = 1.6, BERM = [-0.035, 0.055];
+  const pl = B.plinth(R, { w: W, d: DEP, h: H, zFront: ZF, x: 0, texW: 3072, faceW: 6144, faceGlow: 1.05,
+    paintTop(g, Wt, Ht) {
+      const X = x => (x / W + 0.5) * Wt;
+      const img = g.createImageData(Wt, Ht), d = img.data;
+      for (let y = 0; y < Ht; y++) for (let x = 0; x < Wt; x++) {
+        const wx = (x / Wt - 0.5) * W, k = (y * Wt + x) * 4;
+        const n = AK.fbm2(x * 0.004, y * 0.006, { octaves: 4 });
+        if (wx < 0) {               /* seabed under the resin: rippled sand-silt */
+          const rip = 0.5 + 0.5 * Math.sin(wx * 300 + 6 * AK.simplex2(x * 0.002, y * 0.003));
+          d[k] = 30 + 10 * n + 6 * rip; d[k + 1] = 40 + 10 * n + 6 * rip; d[k + 2] = 46 + 10 * n + 5 * rip;
+        } else {                    /* tundra: low peat and moss, mottled */
+          const m = AK.fbm2(x * 0.012, y * 0.012, { octaves: 3 });
+          d[k] = 40 + 14 * n + 6 * m; d[k + 1] = 50 + 16 * n + 10 * m; d[k + 2] = 52 + 12 * n;
+        }
+        d[k + 3] = 255;
+      }
+      g.putImageData(img, 0, 0);
+      /* tundra stipple, 3,200 dots */
+      for (let i = 0; i < 3200; i++) {
+        const x = X(BERM[1]) + rnd() * (Wt - X(BERM[1])), y = rnd() * Ht;
+        g.fillStyle = rnd() < 0.5 ? 'rgba(43,66,86,0.8)' : 'rgba(78,92,90,0.7)';
+        g.beginPath(); g.arc(x, y, 1.2 + rnd() * 2.4, 0, 6.283); g.fill();
+      }
+      /* the cleared corridor under the onshore lines: worn, lighter */
+      const zc = z => ((z - (ZF - DEP)) / DEP) * Ht;
+      const cg = g.createLinearGradient(0, zc(-0.11), 0, zc(0.11));
+      cg.addColorStop(0, 'rgba(70,84,95,0)'); cg.addColorStop(0.2, 'rgba(70,84,95,0.45)'); cg.addColorStop(0.8, 'rgba(70,84,95,0.45)'); cg.addColorStop(1, 'rgba(70,84,95,0)');
+      g.fillStyle = cg; g.fillRect(X(BERM[1]), zc(-0.11), Wt, zc(0.11) - zc(-0.11));
+    },
+    paintFace(g, Wf, Hf) {
+      const X = x => (x / W + 0.5) * Wf, Y = y => (-y / H) * Hf;
+      /* left: sediment under the sea, hatched; right: soil strata that thicken under the berm */
+      g.fillStyle = '#16212A'; g.fillRect(0, 0, X(0), Hf);
+      g.save(); g.beginPath(); g.rect(0, 0, X(0), Hf); g.clip();
+      for (let p = 0; p < 3; p++) {
+        g.strokeStyle = `rgba(58,74,82,${0.5 + p * 0.15})`; g.lineWidth = 3;
+        const pitch = 30 - p * 7, y0 = Hf * p / 3, y1 = Hf * (p + 1) / 3;
+        for (let x = -Hf; x < X(0); x += pitch) { g.beginPath(); g.moveTo(x, y1); g.lineTo(x + (y1 - y0), y0); g.stroke(); }
+      }
+      g.restore();
+      const bands = ['#3B342B', '#332D26', '#2A2722', '#221F1B'];
+      let top = 0;
+      bands.forEach((c, i) => {
+        const th = Hf * (0.2 + 0.06 * i);
+        g.fillStyle = c; g.beginPath(); g.moveTo(X(0), top + 6 * AK.simplex2(i, 0));
+        for (let x = X(0); x <= Wf; x += 16) g.lineTo(x, top + 10 * AK.fbm2(x * 0.002, i * 3.1, { octaves: 3 }));
+        g.lineTo(Wf, Hf); g.lineTo(X(0), Hf); g.closePath(); g.fill();
+        top += th;
+      });
+      for (let i = 0; i < 1800; i++) {
+        const x = X(0) + rnd() * (Wf - X(0)), y = rnd() * Hf;
+        g.fillStyle = `rgba(120,108,92,${0.1 + rnd() * 0.25})`; g.beginPath(); g.arc(x, y, 1 + rnd() * 3, 0, 6.283); g.fill();
+      }
+      /* the shore line in section */
+      g.strokeStyle = 'rgba(216,228,239,0.5)'; g.lineWidth = 3;
+      g.beginPath(); g.moveTo(X(0), 0); g.lineTo(X(0), Hf); g.stroke();
+      g.fillStyle = 'rgba(216,228,239,0.45)'; g.fillRect(X(0), 0, Wf - X(0), 3);
+    } });
+
+  /* the back wall, under the lamp's spill */
+  const wc = document.createElement('canvas'); wc.width = 512; wc.height = 256;
+  const wg = wc.getContext('2d'), wr = wg.createRadialGradient(150, 200, 10, 150, 200, 380);
+  wr.addColorStop(0, '#12233A'); wr.addColorStop(0.6, '#0A1522'); wr.addColorStop(1, '#050B14');
+  wg.fillStyle = wr; wg.fillRect(0, 0, 512, 256);
+  const wt = new THREE.CanvasTexture(wc); wt.colorSpace = THREE.SRGBColorSpace;
+  const wall = new THREE.Mesh(new THREE.PlaneGeometry(6, 2.4), new THREE.MeshBasicMaterial({ map: wt }));
+  wall.position.set(0, 0.5, -1.6); R.scene.add(wall);
+
+  /* ---- the shingle berm: a raised strip of real pebbles at the shore ---- */
+  const bermH = x => { const t = (x - BERM[0]) / (BERM[1] - BERM[0]); return t <= 0 || t >= 1 ? 0 : 0.017 * Math.pow(Math.sin(Math.PI * t), 1.3); };
+  const bg = new THREE.PlaneGeometry(BERM[1] - BERM[0], DEP, 60, 160);
+  bg.rotateX(-Math.PI / 2); bg.translate((BERM[0] + BERM[1]) / 2, 0, ZF - DEP / 2);
+  const bp = bg.attributes.position;
+  for (let i = 0; i < bp.count; i++) { const x = bp.getX(i), z = bp.getZ(i); bp.setY(i, bermH(x) * (1 + 0.15 * AK.simplex2(z * 20, 1.3)) + 0.0004); }
+  bg.computeVertexNormals();
+  AKT.add(R, new THREE.Mesh(bg, new THREE.MeshStandardMaterial({ color: new THREE.Color('#4A5258'), roughness: 0.95 })), { cast: true, receive: true });
+  const pebG = new THREE.IcosahedronGeometry(1, 1);
+  const NP = 1400, peb = new THREE.InstancedMesh(pebG, new THREE.MeshStandardMaterial({ roughness: 0.75, metalness: 0 }), NP);
+  const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), col = new THREE.Color();
+  for (let i = 0; i < NP; i++) {
+    const x = BERM[0] + 0.004 + rnd() * (BERM[1] - BERM[0] - 0.008), z = ZF - 0.004 - rnd() * (DEP - 0.01);
+    const s = 0.0018 + rnd() * 0.0028;
+    e.set(rnd() * 3, rnd() * 3, rnd() * 3); q.setFromEuler(e);
+    m4.compose(new THREE.Vector3(x, bermH(x) + s * 0.4, z), q, new THREE.Vector3(s, s * 0.6, s * 0.85));
+    peb.setMatrixAt(i, m4);
+    const v = 0.16 + rnd() * 0.26; col.setRGB(v * 0.95, v, v * 1.04); peb.setColorAt(i, col);
+  }
+  peb.castShadow = true; peb.receiveShadow = true; R.scene.add(peb);
+
+  /* ---- timber sleepers on the land, every 0.06 ---- */
+  const timber = new THREE.MeshStandardMaterial({ color: new THREE.Color('#5A4E40'), roughness: 0.9 });
+  const SLP = 0.008, sleepers = [];
+  for (let x = BERM[1] + 0.02; x < ONS + 0.04; x += 0.06) {
+    const sl = new THREE.Mesh(new THREE.BoxGeometry(0.014, SLP, 0.14), timber);
+    sl.position.set(x, SLP / 2, 0); AKT.add(R, sl); sleepers.push(sl);
+  }
+
+  /* ---- three equal steel tubes: on the seabed, over the berm, onto the sleepers ---- */
+  const steel = new THREE.MeshStandardMaterial({ color: new THREE.Color('#A7B1B8').multiplyScalar(1.15), metalness: 0.0, roughness: 0.42, envMapIntensity: 1.0 });
+  const yOf = x => {
+    if (x <= BERM[0] - 0.01) return RT;
+    if (x >= BERM[1] + 0.01) return SLP + RT;
+    const t = (x - (BERM[0] - 0.01)) / (BERM[1] - BERM[0] + 0.02);
+    return RT + Math.max(bermH(x) + 0.002, t * SLP);
+  };
+  const tubes = [];
+  ZS.forEach(z => {
+    const pts = [];
+    for (let x = -SUB - 0.25; x <= ONS + 0.0001; x += 0.01) pts.push([x, yOf(x), z]);
+    const t = AKT.tube(pts, RT, steel, { segments: 260, radial: 24 });
+    AKT.add(R, t); tubes.push(t);
+    /* an end cap where the reused line stops at milepost 3.7 */
+    const cap = new THREE.Mesh(new THREE.CylinderGeometry(RT * 1.15, RT * 1.15, 0.006, 24), B.steel({ color: '#6E777E', roughness: 0.5 }));
+    cap.rotation.z = Math.PI / 2; cap.position.set(ONS, SLP + RT, z); AKT.add(R, cap);
+  });
+
+  /* ---- the resin sea: a translucent slab over the subsea run ---- */
+  const resin = new THREE.Mesh(new THREE.BoxGeometry(W / 2 - 0.004, 0.03, DEP), new THREE.MeshStandardMaterial({ color: new THREE.Color('#5E8582'), roughness: 0.12, metalness: 0, transparent: true, opacity: 0.28, depthWrite: false, envMapIntensity: 1.4 }));
+  resin.position.set(-W / 4 - 0.002, 0.015, ZF - DEP / 2); resin.renderOrder = 2; R.scene.add(resin);
+
+  /* ---- the white stub of the new line, cut by the frame (06 picks it up) ---- */
+  const white = B.white({ roughness: 0.86 });
+  const stubX = ONS + 0.035, RS = 0.014;
+  const stub = new THREE.Mesh(new THREE.CylinderGeometry(RS, RS, 0.5, 48, 1, true), white);
+  stub.rotation.z = Math.PI / 2; stub.position.set(stubX + 0.25, SLP + RS, 0); AKT.add(R, stub);
+  const bev = new THREE.Mesh(new THREE.RingGeometry(RS * 0.82, RS, 48), B.white({ roughness: 0.6, lift: 1.05 }));
+  bev.rotation.y = -Math.PI / 2; bev.position.set(stubX, SLP + RS, 0); R.scene.add(bev);
+  const bore = new THREE.Mesh(new THREE.CircleGeometry(RS * 0.82, 48), new THREE.MeshBasicMaterial({ color: new THREE.Color('#1C2D3C') }));
+  bore.rotation.y = -Math.PI / 2; bore.position.set(stubX + 0.002, SLP + RS, 0); R.scene.add(bore);
+  const sk = new THREE.Mesh(new THREE.BoxGeometry(0.014, SLP, 0.07), timber); sk.position.set(stubX + 0.05, SLP / 2, 0); AKT.add(R, sk);
+
+  /* ---- three steel offcuts lying overlapped near the front edge ---- */
+  const offs = new THREE.Group();
+  [[0.16, 0.155, 0.4], [0.20, 0.168, -0.25], [0.235, 0.15, 0.9]].forEach(([x, z, a], i) => {
+    const o = new THREE.Mesh(new THREE.CylinderGeometry(RT, RT, 0.05 + i * 0.008, 24), steel);
+    o.rotation.z = Math.PI / 2; o.rotation.y = a; o.position.set(x, RT + (i === 1 ? RT * 1.6 : 0), z);
+    offs.add(o);
+  });
+  AKT.add(R, offs);
+
+  const snap = await AKT.snapshot(R);
+  if (!snap.ok) { flat(); return true; }
+  cx.setTransform(2, 0, 0, 2, 0, 0);
+
+  /* defocus the near offcuts: blur their region, feathered */
+  const ob = AKT.screenBox(R, offs, { pad: 26 });
+  (function () {
+    const off = document.createElement('canvas'); off.width = 2160; off.height = 2700;
+    const oc = off.getContext('2d'); oc.filter = 'blur(6px)'; oc.drawImage(cv, 0, 0); oc.filter = 'none';
+    oc.globalCompositeOperation = 'destination-in';
+    const ccx = (ob.x + ob.w / 2) * 2, ccy = (ob.y + ob.h / 2) * 2, rr = Math.max(ob.w, ob.h);
+    const mg = oc.createRadialGradient(ccx, ccy, rr * 0.4, ccx, ccy, rr * 1.1);
+    mg.addColorStop(0, 'rgba(0,0,0,1)'); mg.addColorStop(1, 'rgba(0,0,0,0)');
+    oc.fillStyle = mg; oc.fillRect(0, 0, 2160, 2700);
+    cx.save(); cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(off, 0, 0); cx.restore();
+  })();
+  /* the type band: the back wall darkened behind the copy */
+  const tb = cx.createLinearGradient(0, 80, 0, 470);
+  tb.addColorStop(0, 'rgba(5,11,20,0.55)'); tb.addColorStop(0.8, 'rgba(5,11,20,0.35)'); tb.addColorStop(1, 'rgba(5,11,20,0)');
+  cx.fillStyle = tb; cx.fillRect(0, 80, 1080, 390);
+
+  AKSTUDY.fascia(cx, { seed: 5 });
+  AKSTUDY.table(cx, { scale: 2 });
+  AKSTUDY.rail(cx, { segs: [[0, 2, 'steel3'], [2, 3.7, 'steel3']], ticks: [[0, 'steel'], [2, 'steel'], [3.7, 'snow']] });
+
+  AKPOST.grade(cx, { w: 1080, h: 1350, exposure: -0.02, saturation: 1.0, contrast: 1.08, lift: [0.004, 0.008, 0.014], gain: [0.99, 1.0, 1.02], vignette: 0.2, bloom: { threshold: 0.82, strength: 0.15, radius: 6 }, grain: { amount: 0.035, size: 1, seed: AKSTUDY.SEED + 5 }, dither: true });
+
+  /* labels on leaders, landing on the back tube of each run */
+  const put = (id, x, y) => { const el = document.getElementById(id); el.style.left = Math.round(x) + 'px'; el.style.top = Math.round(y) + 'px'; return el.getBoundingClientRect(); };
+  const aSub = AKT.projectPoint(R, -SUB * 0.62, RT * 2, ZS[0]), aOn = AKT.projectPoint(R, ONS * 0.55, SLP + RT * 2, ZS[0]);
+  const lSub = put('l-sub', Math.max(80, aSub.x - 90), aSub.y - 170);
+  const lOn = put('l-on', 1000 - document.getElementById('l-on').offsetWidth, aOn.y - 104);
+  const leaders = [];
+  [[lSub, aSub, '3 SUBSEA, ABOUT 2 MI', 'the subsea run'], [lOn, aOn, '3 ONSHORE, ABOUT 1.7 MI', 'the onshore run']].forEach(([r, a, label, tgt]) => {
+    const from = [Math.round(a.x), Math.round(r.bottom + 2)], to = [Math.round(a.x), Math.round(a.y - 3)];
+    cx.fillStyle = P.snow;
+    for (let y = from[1] + 3; y < to[1] - 4; y += 7) { cx.beginPath(); cx.arc(to[0], y, 1.1, 0, 6.283); cx.fill(); }
+    cx.beginPath(); cx.arc(to[0], to[1], 3, 0, 6.283); cx.fill();
+    leaders.push({ target: tgt, at: [Math.round(a.x), Math.round(a.y)], to, from, label });
+  });
+  window.__akLeaders = leaders;
+  const s0 = AKT.projectPoint(R, -SUB, RT, 0), s1 = AKT.projectPoint(R, 0, RT, 0), s2 = AKT.projectPoint(R, ONS, RT, 0);
+  const tb3 = tubes.map(t => AKT.screenBox(R, t, { pad: 1 }));
+  window.__akAssert = [{ what: 'six reused pipelines: three subsea, three onshore', expect: 6, points: ZS.map(z => { const p = AKT.projectPoint(R, -SUB * 0.5, RT, z); return [Math.round(p.x), Math.round(p.y)]; }).concat(ZS.map(z => { const p = AKT.projectPoint(R, ONS * 0.5, SLP + RT, z); return [Math.round(p.x), Math.round(p.y)]; })), unit: 'lines' }];
+  const sb = AKT.screenBox(R, stub, { pad: 2 });
+  window.__akMotifs = [{ what: 'three steel tubes crossing the shingle berm', rect: [Math.round(s1.x - 70), Math.round(Math.min(...tb3.map(b => b.y))), 140, 80] },
+    { what: 'the white stub of the new line, cut by the frame', rect: [Math.round(sb.x), Math.round(sb.y), Math.round(Math.min(1080, sb.x + sb.w) - sb.x), Math.round(sb.h)] }];
+  window.__s05 = { subPx: s1.x - s0.x, onPx: s2.x - s1.x, sleepers: sleepers.map(s => { const p = AKT.projectPoint(R, s.position.x, 0, 0.07); return [Math.round(p.x), Math.round(p.y)]; }), offcuts: ob, stub: sb };
+  return true;
+
+  function flat() {
+    cx.setTransform(2, 0, 0, 2, 0, 0); cx.fillStyle = P.room; cx.fillRect(0, 0, 1080, 1350);
+    cx.fillStyle = '#22343C'; cx.fillRect(0, 600, 560, 300); cx.fillStyle = '#2E3A3E'; cx.fillRect(560, 600, 520, 300);
+    cx.strokeStyle = P.steel; cx.lineWidth = 20; [700, 740, 780].forEach(y => { cx.beginPath(); cx.moveTo(0, y); cx.lineTo(970, y + 30); cx.stroke(); });
+    AKSTUDY.fascia(cx); AKSTUDY.table(cx); AKSTUDY.rail(cx, { segs: [[0, 3.7, 'steel3']], ticks: [[0, 'steel'], [2, 'steel'], [3.7, 'snow']] });
+  }
+})();
+</script></body></html>

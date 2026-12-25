@@ -195,7 +195,7 @@ const SlopeScene: React.FC<{f: number; lit: number; mass: number; count: number;
           <text x={540} y={478} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={54} fill="#E7EEF5" letterSpacing={4}>CUBIC YARDS</text>
         </g>
       )}
-      <Stamp x={540} y={420} text="PROPOSED PART 108" k={stamp} size={58} rot={-5} />
+      <Stamp x={540} y={300} text="PROPOSED PART 108" k={stamp} size={44} rot={-5} />
     </g>
   );
 };
@@ -278,7 +278,7 @@ const V3Slope: React.FC<Props> = ({film, shot, frame: f}) => {
       <g>
         <Sky f={f} />
         <path d="M 1080 330 L 1080 1270 L 0 1270 L 0 1040 L 160 1030 Z" fill="#4A607E" />
-        <rect x={0} y={1040} width={W} height={240} fill="#2B3A4F" />
+        <rect x={0} y={1040} width={W} height={H - 1040} fill="#2B3A4F" />
         <rect x={0} y={1058} width={W} height={12} fill="#7D8794" />
         <path d="M 0 1100 L 1080 1120 L 1080 1150 L 0 1130 Z" fill={RIVER} />
         <g transform={`translate(${sx} ${sy}) rotate(${-8 * slide} 760 560)`}>
@@ -320,9 +320,15 @@ const V3Slope: React.FC<Props> = ({film, shot, frame: f}) => {
             </g>
           );
         })}
-        <path d={`M 1000 620 Q ${lerp(900, 380, fan)} ${lerp(640, 600, fan)} ${lerp(980, 300, fan)} ${lerp(760, 760, fan)} Q ${lerp(960, 520, river)} ${lerp(820, 880, river)} 1000 840 Z`} fill="#8A6A55" opacity={fan > 0 ? 0.95 : 0} />
+        {fan > 0 && (
+          <g transform={`translate(1000 700) scale(${fan}) translate(-1000 -700)`}>
+            <path d="M 1100 520 Q 760 540 640 620 Q 470 640 350 700 Q 330 770 420 800 Q 520 830 640 800 Q 820 880 1100 880 Z" fill="#8A6A55" />
+            {[[560, 700], [700, 680], [820, 720], [460, 740], [900, 640]].map(([bx, by], i) => <circle key={i} cx={bx} cy={by} r={18 + (i % 3) * 8} fill="#6E5444" />)}
+          </g>
+        )}
+        {river > 0 && <path d="M 560 780 Q 600 860 520 900 Q 480 880 500 820 Z" fill="#8A6A55" opacity={river} />}
         {fan > 0.6 && <path d="M 380 740 l 50 50 m 0 -50 l -50 50" stroke="#FF6B5A" strokeWidth={12} strokeLinecap="round" opacity={clamp01((fan - 0.6) * 3)} />}
-        <g transform="translate(240 380)">
+        <g transform="translate(230 400) scale(2.2)">
           {[[-40, -30], [10, -40], [50, -10], [-20, 10], [30, 26], [-60, 20]].map(([hx, hy], i) => (
             <g key={i}>
               <rect x={hx - 14} y={hy - 14} width={28} height={28} fill="#5C4A3E" />
@@ -369,7 +375,7 @@ const V3Slope: React.FC<Props> = ({film, shot, frame: f}) => {
       <g>
         <Sky f={f} />
         <path d="M 0 1060 L 300 1040 L 560 980 L 1080 760 L 1080 1270 L 0 1270 Z" fill="#5A6D86" />
-        <rect x={0} y={1060} width={W} height={220} fill="#2B3A4F" />
+        <rect x={0} y={1060} width={W} height={H - 1060} fill="#2B3A4F" />
         <path d={`M 560 1000 l ${60 * cr} ${-20 * cr} l ${40 * cr} ${14 * cr} l ${70 * cr} ${-34 * cr}`} stroke="#120E0C" strokeWidth={9} fill="none" strokeLinecap="round" />
         <g transform={`translate(${hx} ${hy})`}>
           <rect x={-60} y={-70} width={120} height={70} fill="#4D5A6E" />
@@ -396,7 +402,7 @@ const V3Slope: React.FC<Props> = ({film, shot, frame: f}) => {
         <Sky f={f} />
         <path d="M 0 760 L 260 560 L 420 640 L 640 420 L 860 600 L 1080 520 L 1080 1000 L 0 1000 Z" fill="#4A607E" />
         <path d="M 640 420 L 700 470 L 660 480 L 600 460 Z" fill={SNOW} />
-        <rect x={0} y={980} width={W} height={300} fill="#2B3A4F" />
+        <rect x={0} y={980} width={W} height={H - 980} fill="#2B3A4F" />
         <rect x={190} y={640} width={700} height={360} fill="#5E6B7A" />
         <path d="M 170 650 Q 540 500 910 650 Z" fill="#46525F" />
         <rect x={330} y={780} width={420} height={220} fill="#1D2633" />
@@ -419,7 +425,7 @@ const V3Slope: React.FC<Props> = ({film, shot, frame: f}) => {
     body = (
       <g>
         <Sky f={f} />
-        <path d="M 0 1120 L 1080 740 L 1080 1270 L 0 1270 Z" fill="#E1E8EF" />
+        <path d="M 0 1120 L 1080 740 L 1080 1920 L 0 1920 Z" fill="#E1E8EF" />
         <path d="M 620 940 L 1080 540 L 1080 760 Z" fill="#4A607E" />
         {[x1, x2].map((x, i) => (
           <Person key={i} x={x} y={yOn(x)} s={1.15} coat={ORANGE} hat={i ? '#2E4A78' : '#1B1A22'} step={f / 3 + i * 2} arm={0.25} look={-8}>
@@ -489,7 +495,7 @@ const V3Slope: React.FC<Props> = ({film, shot, frame: f}) => {
     const tB = at('l5', 'Billmeier');
     const tI = at('l5', 'interested');
     const look = prog(f, tB - sec(0.2), 0.4);
-    const sketch = prog(f, tI - sec(0.15), 1.4, EASE.inOut);
+    const sketch = prog(f, tI - sec(0.15), 0.9, EASE.inOut);
     body = (
       <g>
         <rect x={0} y={0} width={W} height={H} fill="#28313E" />
@@ -503,8 +509,8 @@ const V3Slope: React.FC<Props> = ({film, shot, frame: f}) => {
         </g>
         <rect x={80} y={330} width={540} height={560} fill="none" stroke="#5E6B7A" strokeWidth={18} />
         <rect x={340} y={330} width={14} height={560} fill="#5E6B7A" />
-        <Person x={330} y={1250} s={1.3} coat="#2E4A78" hat="#3F5E46" arm={0.3} look={lerp(14, -22, look)} />
-        <g transform="translate(660 760) rotate(4)">
+        <Person x={300} y={1090} s={1.75} coat="#2E4A78" hat="#3F5E46" arm={0.3} look={lerp(14, -22, look)} />
+        <g transform="translate(640 560) rotate(4)">
           <rect x={0} y={0} width={360} height={470} rx={22} fill="#1B1A22" />
           <rect x={18} y={20} width={324} height={430} rx={8} fill="#EAF1F7" />
           <path d={`M 70 330 L 290 330 L 290 250 L 70 250 Z`} stroke="#2E4A78" strokeWidth={6} fill="none" strokeDasharray="620" strokeDashoffset={620 * (1 - clamp01(sketch * 1.6))} />
@@ -525,9 +531,9 @@ const V3Slope: React.FC<Props> = ({film, shot, frame: f}) => {
     body = (
       <g>
         <Sky f={f} />
-        <path d="M 0 700 L 320 380 L 520 520 L 760 300 L 1080 600 L 1080 1270 L 0 1270 Z" fill="#4A607E" />
+        <path d="M 0 700 L 320 380 L 520 520 L 760 300 L 1080 600 L 1080 1920 L 0 1920 Z" fill="#4A607E" />
         <path d="M 640 400 Q 740 360 860 420 Q 900 520 820 560 Q 700 560 640 400 Z" fill={ORANGE} opacity={0.5} />
-        <path d="M 0 980 L 1080 880 L 1080 1270 L 0 1270 Z" fill="#DCE5EE" />
+        <path d="M 0 980 L 1080 880 L 1080 1920 L 0 1920 Z" fill="#DCE5EE" />
         <Dock x={520} y={1010} s={1.35} open={open} f={f} lights={p1} />
         <g opacity={p1}>
           <rect x={150} y={760} width={150} height={90} fill="#2E4A78" stroke="#C9CFD6" strokeWidth={5} transform="skewX(-12)" />
@@ -579,7 +585,10 @@ const V3Slope: React.FC<Props> = ({film, shot, frame: f}) => {
       <rect x={0} y={0} width={W} height={H} fill={NAVY} />
       <g transform={`translate(${540 + truck} 700) scale(${push}) translate(-540 -700)`}>{body}</g>
       {snow && <Snowfall f={f} />}
-      <rect x={0} y={1290} width={W} height={H - 1290} fill={NAVY} />
+      <g>
+        <rect x={28} y={110} width={430} height={70} rx={10} fill="rgba(15,28,46,0.78)" />
+        <text x={243} y={162} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={48} fill="#E7EEF5" letterSpacing={3}>ILLUSTRATION</text>
+      </g>
     </svg>
   );
 };

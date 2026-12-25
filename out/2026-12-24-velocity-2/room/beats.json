@@ -1,17 +1,18 @@
 {
- "payoff_frame": "The Eielson base grid diagram complete and synchronized, reactor, battery and coal plant pulsing in step, with January 6th, 2 in the afternoon Alaska time stamped on the solicitation page.",
+ "payoff_frame": "The solicitation page with the deadline stamped huge, JAN 6, 2 PM AKST, after the reactor feed, battery, microgrid controls and coal plant have locked in step and the new utilidor carries the power across the base grid.",
  "beats": [
   {
-   "summary": "On December 23rd, the work to tie Eielson's planned microreactor into the base grid went out to bid.",
+   "summary": "Builders get fourteen days, December 23rd to January 6th, to bid on wiring Eielson Air Force Base's planned reactor into the base grid.",
    "traces_to": [
     "C31",
+    "C32",
     "C33",
     "C36"
    ],
    "link_to_next": "BUT"
   },
   {
-   "summary": "But the new controls must synchronize with the base's existing coal-fired heat and power plant.",
+   "summary": "But the base's own coal-fired plant, which makes its heat and power, would have to run in step with that reactor.",
    "traces_to": [
     "C35"
    ],
@@ -23,26 +24,18 @@
     "C31",
     "C34"
    ],
-   "link_to_next": "THEREFORE"
+   "link_to_next": "BUT"
   },
   {
-   "summary": "That means reactor electricity and steam would run through a new utilidor and new distribution lines.",
+   "summary": "Yet controls move nothing by themselves: reactor electricity and steam would still need a new utilidor and new lines.",
    "traces_to": [
     "C33",
     "C38"
    ],
-   "link_to_next": "BUT"
+   "link_to_next": "THEREFORE"
   },
   {
-   "summary": "Still, in a separate April offer, the Air Force named Eielson for commercial AI data center development.",
-   "traces_to": [
-    "C39",
-    "C40"
-   ],
-   "link_to_next": "BUT"
-  },
-  {
-   "summary": "Now bids for that hookup are due January 6th at 2 in the afternoon, Alaska time.",
+   "summary": "So builders who want that job must respond by January 6th at 2 in the afternoon, Alaska time.",
    "traces_to": [
     "C32",
     "C37"

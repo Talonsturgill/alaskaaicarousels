@@ -5,12 +5,13 @@ import React from 'react';
 import {H, W} from '../core';
 import type {Cam, FilmData, NShot} from '../core';
 import type {RScene} from '../World';
+import {RoomLight} from './V143Room';
 import {C, MONO_F, SANS, after, backOut, cl, easeInOut, easeOut, mix, toward, wordF} from './V143Common';
 
 type Props = {film: FilmData; shot: NShot; frame: number; cam: Cam; scene: RScene};
 
 const CX = 540;
-const CY = 650;
+const CY = 615;
 const R = 330;
 const N = 30;
 // Six groups of five, a schematic spread (the notice gives no layout).
@@ -28,7 +29,7 @@ const Anchor: React.FC<{x: number; y: number; a: number; s: number; drop: number
   const sc = s * (1 + (1 - drop) * 0.8);
   const op = cl(drop * 3);
   const deg = (a * 180) / Math.PI;
-  const shape = 'M 16 0 L -10 -13 L -5 0 L -10 13 Z';
+  const shape = 'M 14 -15 L 20 -4 L 20 4 L 14 15 L -2 9 L -2 -9 Z';
   return (
     <g opacity={op}>
       <g transform={`translate(${x + 3 + lift * 0.6},${y + 4 + lift}) rotate(${deg}) scale(${sc})`} opacity={0.45 * (1 - phantom)}>
@@ -37,7 +38,8 @@ const Anchor: React.FC<{x: number; y: number; a: number; s: number; drop: number
       <g transform={`translate(${x},${y}) rotate(${deg}) scale(${sc})`}>
         <path d={shape} fill={C.white} fillOpacity={1 - phantom} stroke={phantom > 0 ? C.white : C.whiteShade}
           strokeWidth={phantom > 0 ? 2.4 : 1} strokeDasharray={phantom > 0.05 ? '4 3' : undefined} />
-        <line x1={-5} y1={0} x2={-22} y2={0} stroke={C.white} strokeWidth={3} opacity={1 - phantom * 0.5} />
+        <line x1={-2} y1={0} x2={-24} y2={0} stroke={C.white} strokeWidth={4} opacity={1 - phantom * 0.5} />
+        <line x1={-24} y1={-5} x2={-24} y2={5} stroke={C.white} strokeWidth={3} opacity={1 - phantom * 0.5} />
       </g>
     </g>
   );
@@ -48,11 +50,11 @@ const V143Mooring: React.FC<Props> = ({film, shot, frame}) => {
   const from = shot.from;
   const t = (frame - from) / Math.max(1, shot.dur);
   // Camera per shot. s6-b holds exactly frame 0's framing so the loop closes.
-  let z = 1.25;
-  if (id === 's1-a') z = mix(1.25, 1.29, easeInOut(t));
-  if (id === 's1-c') z = mix(0.98, 0.92, easeInOut(t));
-  if (id === 's6-a') z = mix(1.04, 1.1, easeInOut(t));
-  if (id === 's6-b') z = 1.25;
+  let z = 1.0;
+  if (id === 's1-a') z = mix(1.0, 1.04, easeInOut(t));
+  if (id === 's1-c') z = mix(0.96, 0.9, easeInOut(t));
+  if (id === 's6-a') z = mix(1.06, 1.1, easeInOut(t));
+  if (id === 's6-b') z = 1.0;
 
   // Anchors placed: s1-a lands the last four, the thirtieth on "thirty".
   const thirty = wordF(film, 'l1', 'thirty');
@@ -65,8 +67,8 @@ const V143Mooring: React.FC<Props> = ({film, shot, frame}) => {
   if (id === 's6-b') phantom = 1;
 
   // Ring: s1-c traces the spread and closes on "acres".
-  const ringP = id === 's1-c' ? easeInOut(toward(frame, wordF(film, 'l1', 'acres') + 3, 1.15)) : id === 's6-a' || id === 's6-b' ? 1 : 0;
-  const ringR = R + 46;
+  const ringP = id === 's1-c' ? easeInOut(toward(frame, wordF(film, 'l1', 'acres') + 3, 1.15)) : id === 's6-a' ? 1 : 0;
+  const ringR = R + 30;
   const circ = 2 * Math.PI * ringR;
 
   // Gold comment window on s6-b: rule draws on "comments", the date reads on "January".
@@ -77,6 +79,7 @@ const V143Mooring: React.FC<Props> = ({film, shot, frame}) => {
 
   const lineOp = 0.55 * (1 - phantom * 0.4);
   return (
+    <>
     <svg width={W} height={H} style={{position: 'absolute', left: 0, top: 0}}>
       <defs>
         <radialGradient id="v143pool" cx="50%" cy="45%" r="60%">
@@ -96,8 +99,8 @@ const V143Mooring: React.FC<Props> = ({film, shot, frame}) => {
       <rect width={W} height={H} fill={C.room} />
       <g transform={`translate(${CX},${CY}) scale(${z}) translate(${-CX},${-CY})`}>
         {/* slate plinth with the lit pool, resin water top */}
-        <rect x={60} y={170} width={960} height={960} rx={18} fill="url(#v143pool)" />
-        <rect x={60} y={1130} width={960} height={40} fill={C.cut} />
+        <rect x={60} y={150} width={960} height={930} rx={18} fill="url(#v143pool)" />
+        <rect x={60} y={1080} width={960} height={36} fill={C.cut} />
         {Array.from({length: 22}, (_, i) => (
           <path key={i} d={`M ${90 + i * 44} 260 q 12 4 24 0`} stroke={C.resin} strokeWidth={2} opacity={0.18} fill="none"
             transform={`translate(0,${(i % 5) * 170 + ((frame * 0.3 + i * 13) % 40)})`} />
@@ -108,7 +111,7 @@ const V143Mooring: React.FC<Props> = ({film, shot, frame}) => {
             strokeDasharray={`${circ * ringP} ${circ}`} transform={`rotate(-90 ${CX} ${CY})`} opacity={0.85} />
         )}
         {ringP >= 1 && id === 's1-c' && (
-          <text x={CX} y={CY + ringR + 62} fill={C.snow} fontFamily={MONO_F} fontSize={48} fontWeight={600} textAnchor="middle"
+          <text x={CX} y={CY - ringR - 24} fill={C.snow} fontFamily={MONO_F} fontSize={48} fontWeight={600} textAnchor="middle"
             opacity={easeOut(after(frame, wordF(film, 'l1', 'acres') + 3, 0.25))}>ABOUT 250 ACRES</text>
         )}
         {/* mooring lines from the hull ends */}
@@ -150,19 +153,21 @@ const V143Mooring: React.FC<Props> = ({film, shot, frame}) => {
         ))}
       </g>
       {/* honesty tag, room air */}
-      <text x={540} y={1100} fill={C.label} fontFamily={MONO_F} fontSize={40} textAnchor="middle" opacity={0.85}
+      <text x={540} y={1060} fill={C.label} fontFamily={MONO_F} fontSize={36} textAnchor="middle" opacity={0.85}
         style={{display: id === 's6-b' ? 'none' : undefined}}>STUDY MODEL, LAYOUT SCHEMATIC</text>
       {id === 's6-b' && (
         <g>
-          <rect x={540 - 400 * goldRule} y={968} width={800 * goldRule} height={6} fill={C.gold} />
-          <text x={540} y={944} fill={C.gold} fontFamily={SANS} fontSize={64} fontWeight={700} textAnchor="middle"
+          <rect x={540 - 400 * goldRule} y={1042} width={800 * goldRule} height={6} fill={C.gold} />
+          <text x={540} y={1028} fill={C.gold} fontFamily={SANS} fontSize={56} fontWeight={700} textAnchor="middle"
             letterSpacing={2} opacity={goldRule}>COMMENTS CLOSE</text>
           <g opacity={goldDate} transform={`translate(0,${(1 - goldDate) * 14})`}>
-            <text x={540} y={1044} fill={C.gold} fontFamily={MONO_F} fontSize={50} fontWeight={600} textAnchor="middle">JANUARY 15TH, 5 P.M. EASTERN</text>
+            <text x={540} y={1102} fill={C.gold} fontFamily={MONO_F} fontSize={46} fontWeight={600} textAnchor="middle">JANUARY 15TH, 5 P.M. EASTERN</text>
           </g>
         </g>
       )}
     </svg>
+    <RoomLight frame={frame} top={1150} />
+    </>
   );
 };
 export default V143Mooring;

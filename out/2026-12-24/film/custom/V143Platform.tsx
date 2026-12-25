@@ -5,6 +5,7 @@ import React from 'react';
 import {H, W} from '../core';
 import type {Cam, FilmData, NShot} from '../core';
 import type {RScene} from '../World';
+import {RoomLight} from './V143Room';
 import {C, MONO_F, after, cl, easeInOut, easeOut, mix, toward, wordF} from './V143Common';
 
 type Props = {film: FilmData; shot: NShot; frame: number; cam: Cam; scene: RScene};
@@ -19,8 +20,10 @@ const V143Platform: React.FC<Props> = ({film, shot, frame}) => {
   const legendF = wordF(film, 'l3', 'would');
   const legend = easeOut(after(frame, legendF, 0.3));
   const tilt = mix(30, -10, easeInOut(t));
-  const sx = mix(140, 960, sweep);
+  const sx = mix(140, 720, sweep);
+  const glintOp = cl(1 - Math.abs(frame - peakF) / 12);
   return (
+    <>
     <svg width={W} height={H} style={{position: 'absolute', left: 0, top: 0}}>
       <defs>
         <linearGradient id="v143sea" x1="0" y1="0" x2="0" y2="1">
@@ -63,7 +66,7 @@ const V143Platform: React.FC<Props> = ({film, shot, frame}) => {
           {Array.from({length: 8}, (_, i) => (
             <line key={i} x1={210 + i * 50} y1={642} x2={235 + i * 50} y2={700} stroke={C.steelDark} strokeWidth={4} />
           ))}
-          <rect x={sx - 90} y={420} width={180} height={WL - 420} fill="url(#v143glint)" opacity={0.85} />
+          <rect x={sx - 90} y={420} width={180} height={WL - 420} fill="url(#v143glint)" opacity={0.85 * glintOp} />
           <rect x={200} y={470} width={480} height={310} fill={C.key} opacity={0.18 * glow} />
         </g>
         {/* planned floating unit beside it, outline only */}
@@ -81,6 +84,8 @@ const V143Platform: React.FC<Props> = ({film, shot, frame}) => {
       </g>
       <text x={540} y={1100} fill={C.label} fontFamily={MONO_F} fontSize={36} textAnchor="middle" opacity={0.8}>TOPSIDES SKETCHED, LEGS NOT SURVEYED</text>
     </svg>
+    <RoomLight frame={frame} top={1150} />
+    </>
   );
 };
 export default V143Platform;

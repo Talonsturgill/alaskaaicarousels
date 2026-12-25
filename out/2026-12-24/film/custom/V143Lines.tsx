@@ -5,6 +5,7 @@ import React from 'react';
 import {H, W} from '../core';
 import type {Cam, FilmData, NShot} from '../core';
 import type {RScene} from '../World';
+import {RoomLight} from './V143Room';
 import {C, MONO_F, after, cl, easeInOut, easeOut, mix, toward, wordF} from './V143Common';
 
 type Props = {film: FilmData; shot: NShot; frame: number; cam: Cam; scene: RScene};
@@ -36,6 +37,7 @@ const V143Lines: React.FC<Props> = ({film, shot, frame}) => {
     </g>
   );
   return (
+    <>
     <svg width={W} height={H} style={{position: 'absolute', left: 0, top: 0}}>
       <defs>
         <linearGradient id="v143lw" x1="0" y1="0" x2="0" y2="1">
@@ -77,19 +79,21 @@ const V143Lines: React.FC<Props> = ({film, shot, frame}) => {
           <rect key={`p${k}`} x={mix(SHORE_X - 60, 860, pulse)} y={GROUND_Y + 12 + k * 16} width={90} height={14} fill="url(#v143pulse)" />
         ))}
         <text x={SHORE_X + 14} y={GROUND_Y - 18} fill={C.label} fontFamily={MONO_F} fontSize={id === 's4-a' ? 36 : 22} fontWeight={600}>SHORE</text>
-        <g opacity={subLab}>
-          <text x={340} y={id === 's4-a' ? 640 : 760} fill={C.snow} fontFamily={MONO_F} fontSize={id === 's4-a' ? 46 : 24} fontWeight={600} textAnchor="middle">3 SUBSEA</text>
+        <g opacity={id === 's4-a' ? subLab : 0}>
+          <text x={340} y={id === 's4-a' ? 640 : 760} fill={C.snow} fontFamily={MONO_F} fontSize={id === 's4-a' ? 46 : 24} fontWeight={600} textAnchor="middle">THREE SUBSEA</text>
           <text x={340} y={id === 's4-a' ? 694 : 786} fill={C.label} fontFamily={MONO_F} fontSize={id === 's4-a' ? 40 : 20} textAnchor="middle">ABOUT 2 MI</text>
         </g>
         {id === 's4-b' && (
           <g>
-            <text x={SHORE_X + 60} y={GROUND_Y + 96} fill={C.snow} fontFamily={MONO_F} fontSize={24} fontWeight={600}>3 ONSHORE</text>
+            <text x={SHORE_X + 60} y={GROUND_Y + 96} fill={C.snow} fontFamily={MONO_F} fontSize={24} fontWeight={600}>THREE ONSHORE</text>
             <text x={SHORE_X + 60} y={GROUND_Y + 122} fill={C.label} fontFamily={MONO_F} fontSize={20}>ABOUT 1.7 MI</text>
           </g>
         )}
       </g>
       <text x={540} y={1100} fill={C.label} fontFamily={MONO_F} fontSize={36} textAnchor="middle" opacity={0.8}>EXISTING LINES, SCHEMATIC</text>
     </svg>
+    <RoomLight frame={frame} top={1150} />
+    </>
   );
 };
 export default V143Lines;

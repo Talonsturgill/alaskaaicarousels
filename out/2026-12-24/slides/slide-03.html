@@ -142,8 +142,8 @@ window.renderReady = (async () => {
   /* labels and leaders, placed from where the parts actually drew */
   const pS = AKT.projectPoint(R, 0.135, 0.019, 0.15), pW = AKT.projectPoint(R, 0.205, 0.019, 0.15);
   const put = (id, x, y) => { const el = document.getElementById(id); el.style.left = x + 'px'; el.style.top = y + 'px'; return el.getBoundingClientRect(); };
-  const gS = put('g-steel', 1000 - document.getElementById('g-steel').offsetWidth, pS.y - 116);
-  const gW = put('g-white', 1000 - document.getElementById('g-white').offsetWidth, pS.y - 72);
+  const gS = put('g-steel', pS.x - 44 - document.getElementById('g-steel').offsetWidth, pS.y - 6 - 50);
+  const gW = put('g-white', 1000 - document.getElementById('g-white').offsetWidth, pW.y - 96);
   const east = AKT.projectPoint(R, CXr - RM, 0.0006, CZr);
   const gA = put('g-acres', 80, east.y - 60);
   cx.strokeStyle = P.snow; cx.lineWidth = 1.5; cx.lineCap = 'round';

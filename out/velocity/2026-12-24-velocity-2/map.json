@@ -1,0 +1,30 @@
+{
+ "projection": {
+  "type": "conicEqualArea",
+  "parallels": [
+   55,
+   65
+  ],
+  "rotate": [
+   154,
+   0
+  ],
+  "center": [
+   0,
+   50
+  ],
+  "scale": 1048.190011036728,
+  "translate": [
+   355.3356197876559,
+   390.9152676239749
+  ]
+ },
+ "labels": [
+  {
+   "place": "Eielson Air Force Base",
+   "text": "EIELSON AFB",
+   "x": 409.6,
+   "y": 119.92
+  }
+ ]
+}

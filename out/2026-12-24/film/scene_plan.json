@@ -2,9 +2,9 @@
  "film_id": "alaska-ai-2026-12-24-deck-reel",
  "edition": "2026-12-24",
  "fps": 30,
- "planned_utc": "2026-12-25T07:52:30Z",
+ "planned_utc": "2026-12-25T08:04:07Z",
  "proposition": "FERC is scoping a Cook Inlet LNG import plan whose platform and six lines are steel already, but whose thirty anchors and new pipe are still only paper.",
- "payoff_frame": "The study model in frame 0's framing with the gold COMMENTS CLOSE, JANUARY 15TH, 5 P.M. EASTERN held 3.8 seconds.",
+ "payoff_frame": "The study model in frame 0's framing with the gold COMMENTS CLOSE, JANUARY 15TH, 5 P.M. EASTERN held 5 seconds.",
  "hook_question": "How much seafloor would thirty anchors take?",
  "hook_answered_at_s": 4.721,
  "voice": {
@@ -94,14 +94,8 @@
          "what": "drop",
          "kind": "drop",
          "at_s": 0.649,
-         "why": "The thirtieth anchor lands on the count."
-        },
-        {
-         "type": "ambience",
-         "what": "low room tone of the model room",
-         "at_s": 0.0,
-         "why": "One quiet room under every shot.",
-         "kind": "ambience"
+         "why": "The thirtieth anchor lands on the count.",
+         "gain_db": -26
         }
        ],
        "caption_chunk": "UP TO 30 ANCHORS",
@@ -155,14 +149,8 @@
          "what": "hit",
          "kind": "hit",
          "at_s": 2.194,
-         "why": "The fluke strikes the seabed."
-        },
-        {
-         "type": "ambience",
-         "what": "low room tone of the model room",
-         "at_s": 1.95,
-         "why": "One quiet room under every shot.",
-         "kind": "ambience"
+         "why": "The fluke strikes the seabed.",
+         "gain_db": -26
         }
        ],
        "caption_chunk": "INTO THE SEAFLOOR",
@@ -197,15 +185,7 @@
        },
        "carry_into_next_cut": "The ring holds as the notice cuts in.",
        "transition": "cut",
-       "sound": [
-        {
-         "type": "ambience",
-         "what": "low room tone of the model room",
-         "at_s": 3.45,
-         "why": "One quiet room under every shot.",
-         "kind": "ambience"
-        }
-       ],
+       "sound": [],
        "caption_chunk": "ABOUT 250 ACRES",
        "framing": "wide",
        "scene": "room"
@@ -264,14 +244,8 @@
          "what": "stamp",
          "kind": "stamp",
          "at_s": 6.27,
-         "why": "FERC opens scoping, the stamp lands."
-        },
-        {
-         "type": "ambience",
-         "what": "low room tone of the model room",
-         "at_s": 5.45,
-         "why": "One quiet room under every shot.",
-         "kind": "ambience"
+         "why": "FERC opens scoping, the stamp lands.",
+         "gain_db": -26
         }
        ],
        "caption_chunk": "FERC OPENS SCOPING",
@@ -306,15 +280,7 @@
        },
        "carry_into_next_cut": "The ink line hands over to the steel.",
        "transition": "match cut",
-       "sound": [
-        {
-         "type": "ambience",
-         "what": "low room tone of the model room",
-         "at_s": 8.3,
-         "why": "One quiet room under every shot.",
-         "kind": "ambience"
-        }
-       ],
+       "sound": [],
        "caption_chunk": "DATED DECEMBER 16TH",
        "framing": "insert",
        "scene": "room",
@@ -370,15 +336,7 @@
        },
        "carry_into_next_cut": "The steel's place on the inlet is the next question.",
        "transition": "cut",
-       "sound": [
-        {
-         "type": "ambience",
-         "what": "low room tone of the model room",
-         "at_s": 11.75,
-         "why": "One quiet room under every shot.",
-         "kind": "ambience"
-        }
-       ],
+       "sound": [],
        "caption_chunk": "THE OSPREY PLATFORM",
        "framing": "medium",
        "scene": "room"
@@ -419,14 +377,8 @@
          "what": "drop",
          "kind": "drop",
          "at_s": 16.286,
-         "why": "The West Foreland label lands on the map."
-        },
-        {
-         "type": "ambience",
-         "what": "low room tone of the model room",
-         "at_s": 13.45,
-         "why": "One quiet room under every shot.",
-         "kind": "ambience"
+         "why": "The West Foreland label lands on the map.",
+         "gain_db": -26
         }
        ],
        "caption_chunk": "2 MILES OFFSHORE",
@@ -471,7 +423,7 @@
         {
          "id": "lbl-sub",
          "carries_words": "three under the inlet",
-         "text_on_screen": "3 SUBSEA",
+         "text_on_screen": "THREE SUBSEA",
          "at_s": 20.304
         }
        ],
@@ -483,15 +435,7 @@
        },
        "carry_into_next_cut": "The light carries to the landfall.",
        "transition": "J cut",
-       "sound": [
-        {
-         "type": "ambience",
-         "what": "low room tone of the model room",
-         "at_s": 17.3,
-         "why": "One quiet room under every shot.",
-         "kind": "ambience"
-        }
-       ],
+       "sound": [],
        "caption_chunk": "6 PIPELINES REUSED",
        "framing": "wide",
        "scene": "room"
@@ -524,15 +468,7 @@
        },
        "carry_into_next_cut": "The steel stops where the white begins.",
        "transition": "cut on action",
-       "sound": [
-        {
-         "type": "ambience",
-         "what": "low room tone of the model room",
-         "at_s": 21.05,
-         "why": "One quiet room under every shot.",
-         "kind": "ambience"
-        }
-       ],
+       "sound": [],
        "caption_chunk": "3 ASHORE",
        "framing": "close",
        "scene": "room"
@@ -567,8 +503,8 @@
        "action": {
         "who": "white pipe",
         "verb": "draws long through the ground",
-        "peak_s": 24.05,
-        "peak_word": "miles"
+        "peak_s": 23.505,
+        "peak_word": "point"
        },
        "characters": [],
        "props_and_labels": [
@@ -576,7 +512,7 @@
          "id": "lbl-77",
          "carries_words": "seven point seven miles",
          "text_on_screen": "7.7 MI, NEW",
-         "at_s": 24.582
+         "at_s": 24.1
         }
        ],
        "camera": {
@@ -587,15 +523,7 @@
        },
        "carry_into_next_cut": "The white pipe's end cuts to its joint.",
        "transition": "match cut",
-       "sound": [
-        {
-         "type": "ambience",
-         "what": "low room tone of the model room",
-         "at_s": 22.55,
-         "why": "One quiet room under every shot.",
-         "kind": "ambience"
-        }
-       ],
+       "sound": [],
        "caption_chunk": "7.7 MILES NEW PIPE",
        "framing": "wide",
        "scene": "room"
@@ -636,14 +564,8 @@
          "what": "stamp",
          "kind": "stamp",
          "at_s": 26.756,
-         "why": "The PLANNED stamp lands."
-        },
-        {
-         "type": "ambience",
-         "what": "low room tone of the model room",
-         "at_s": 24.65,
-         "why": "One quiet room under every shot.",
-         "kind": "ambience"
+         "why": "The PLANNED stamp lands.",
+         "gain_db": -26
         }
        ],
        "caption_chunk": "12 INCH, ONSHORE",
@@ -710,15 +632,7 @@
        },
        "carry_into_next_cut": "The model holds as the gold comment window opens.",
        "transition": "cut",
-       "sound": [
-        {
-         "type": "ambience",
-         "what": "low room tone of the model room",
-         "at_s": 27.75,
-         "why": "One quiet room under every shot.",
-         "kind": "ambience"
-        }
-       ],
+       "sound": [],
        "caption_chunk": "STILL ONLY PLANNED",
        "framing": "medium wide",
        "scene": "room"
@@ -726,7 +640,7 @@
       {
        "shot_id": "s6-b",
        "start_s": 30.6,
-       "duration_s": 3.97,
+       "duration_s": 5.3,
        "purpose": "Hands the reader the one open window, the gold comment deadline, held as the payoff.",
        "what_the_viewer_sees": "The study model in frame 0's framing, a gold rule drawing under it with COMMENTS CLOSE, then the date and time.",
        "what_it_adds_beyond_the_words": "The deadline gets its date and hour in gold, the only gold in the film.",
@@ -763,20 +677,14 @@
          "what": "chime",
          "kind": "chime",
          "at_s": 33.457,
-         "why": "The payoff, the date the window closes."
-        },
-        {
-         "type": "ambience",
-         "what": "low room tone of the model room",
-         "at_s": 30.7,
-         "why": "One quiet room under every shot.",
-         "kind": "ambience"
+         "why": "The payoff, the date the window closes.",
+         "gain_db": -26
         }
        ],
        "caption_chunk": "COMMENTS TO FERC",
        "framing": "medium",
        "scene": "room",
-       "hold": "payoff, 3.8 s on the deadline with no camera move"
+       "hold": "payoff, 5.2 s on the deadline with no camera move"
       }
      ]
     }
@@ -865,7 +773,7 @@
   "last_line_id": "l6",
   "loops_to_frame_0": "The overhead study model with its anchors and the steel platform returns to frame 0's framing, mooring-model in both."
  },
- "length_s": 34.57,
+ "length_s": 35.9,
  "key_idea_metaphors": {
   "candidates": [
    "Steel against study white: what exists is steel, what is only on paper is white.",

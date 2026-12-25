@@ -1,0 +1,115 @@
+{
+ "stage": "cut",
+ "cut_round": 2,
+ "video": "out/velocity/2026-12-24-velocity-1/reel.mp4",
+ "sha256": "469ed3a5b63e9d19e5e07e601b1a720993b5a5acdc82e35117a2c094ea1bb657",
+ "voice_only_sha256": null,
+ "voice_only": null,
+ "square_sha256": "7aa3e3078f80b2f921f2684d17ca5ae6a4e4feab14128a19a554d5168a7e8d0f",
+ "square": "out/velocity/2026-12-24-velocity-1/reel_square.mp4",
+ "plan_sha": "95d45de2645934977d43e2ed9492cf6e347b47350b92577cd72de9ca2933e34a",
+ "voice_sha": "af0f64d68f1d33d72e1d72c27fa35ee954a9b122bf7d343f085e6c08932cc00b",
+ "total": 50,
+ "bar": 85,
+ "hard_fails": [
+  "D2",
+  "T4",
+  "T5"
+ ],
+ "transcript_match": 0.978,
+ "fixes": [
+  {
+   "rule": "T4",
+   "problem": "judge hard fail T4: text outside x 120 to 900 and y 240 to 1248: stills/f0075.png '70 MILLION ACRES' at about y 65 to 130 and 'BLM'S OWN COUNT, ALASKA' at about y 160 to 195; stills/f1090.png and f1160.png the same title at about y 90 to 215; stills/f0600.png 'EXCLUDED FROM THE DEFINITION' at about y 158 to 205, x 105 to 975; stills/f0125.png 'DEPARTMENT OF THE INTERIOR' runs to about x 988; stills/f0360.png 'ON OR IMMEDIATELY OVER LAND' spans about x 100 to 925; stills/f0520.png 'FEDERAL REGISTER TEXT' at about y 170 to 212",
+   "route": "retime",
+   "fix": "re-time the named shots, captions or effects to the word times and render again"
+  },
+  {
+   "rule": "T5",
+   "problem": "judge hard fail T5: the ILLUSTRATION tag on every frame (stills/f0000.png at x 713 to 900, y 252 to 288) is set at about 24 px with caps about 18 px tall, under the 48 px floor; stills/f0125.png 'FEDERAL REGISTER' has caps about 28 px tall, also under 48 px",
+   "route": "retime",
+   "fix": "re-time the named shots, captions or effects to the word times and render again"
+  },
+  {
+   "rule": "D2",
+   "problem": "judge hard fail D2: the rider's planned action, 'looks up at the stamp' on 'February' at 35.798s, never happens: stills/f1090.png (36.3s) and f1160.png (38.7s) show him parked in frame 0's pose, idling through the payoff",
+   "route": "plan",
+   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
+  },
+  {
+   "rule": "hook_test",
+   "problem": "judge: no on Passes all four hook-test questions (0.0 to 3.0s the words are 'Alaska riders on seventy million acres of BLM land face a new proposed': who and how much, but no consequence, so question 2 (why care, a named stake) has no answer; what the rule does (counts unmanned machines) is not said until 10.6s. Frame 0 (stills/f0000.png) is a dim map, an empty outline grid and a small rider, no number and no word, a weak thumb stop for question 4)",
+   "route": "plan",
+   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
+  },
+  {
+   "rule": "hook_answered",
+   "problem": "judge: no on Question answered at the named second (hook_question 'What does a new federal vehicle rule mean for Alaska riders on BLM land?' is set to be answered at 35.798s, but that line only gives the comment deadline; no line in the film says what the rule changes for a rider, so the question is never answered)",
+   "route": "plan",
+   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
+  },
+  {
+   "rule": "links_but_therefore",
+   "problem": "judge: no on Every link BUT or THEREFORE (b4 to b5 is labelled BUT, yet at 25.13s 'Now BLM says it will email about two hundred Alaska Native Corporations' does not turn on b4's seven exclusions; it is an 'and then' link)",
+   "route": "beats",
+   "fix": "rebreak the story (round 1): five to eight beats linked by BUT or THEREFORE, then re-voice and replan"
+  },
+  {
+   "rule": "three_metaphors",
+   "problem": "judge: no on Key idea chose among three metaphors (key_idea_metaphors lists three candidates but 'chosen' is 'all three, one per beat group', so nothing was picked among them and no reason for a pick is written)",
+   "route": "beats",
+   "fix": "rebreak the story (round 1): five to eight beats linked by BUT or THEREFORE, then re-voice and replan"
+  },
+  {
+   "rule": "adds_beyond_words",
+   "problem": "judge: no on Every shot adds something beyond its words (s3b 14.54 to 18.09s (stills/f0520.png) puts 'including unmanned and self-driving vehicles' on the page while the voice says those words, say it and show it; s6a at 32.0s (stills/f0960.png) is an empty tundra under 'Still, any Alaskan' and adds nothing)",
+   "route": "remix",
+   "fix": "remix the sound (bed from frame 0, voice 18 LU over the music and at least 10 over it between the lines, -16 LUFS, real ending) and render again"
+  },
+  {
+   "rule": "verb_objective_obstacle",
+   "problem": "judge: no on Every appearance has verb, objective and obstacle that make sense together (s6b rider's verb is 'looks up at the stamp' peaking at 35.798s, but stills/f1090.png at 36.3s and f1160.png at 38.7s show the same forward pose as f0000.png, so no look-up is visible; the robot's obstacle 'nobody is aboard to answer for it' does not stand in the way of its objective 'do its survey run')",
+   "route": "plan",
+   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
+  },
+  {
+   "rule": "entrances_fit",
+   "problem": "judge: no on Entrances from E1 to E6 and fit their use (s6a is planned E1 but stills/f0960.png at 32.0s, 1.1s into the shot, is an empty tundra with no rider, drone or worker, so they enter later; s2b plans the rider as E1 but stills/f0300.png at 10.0s shows him coming in cut off at the left frame edge, and the contact sheet shows the tundra empty at the start of s2b)",
+   "route": "plan",
+   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
+  },
+  {
+   "rule": "moving_holds_one_focal",
+   "problem": "judge: no on Moving holds, one focal motion at a time (the payoff hold looks frozen: stills/f1090.png at 36.3s and stills/f1160.png at 38.7s are identical in the rider, stamp and bar, with no breath or blink visible across 2.3s)",
+   "route": "plan",
+   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
+  },
+  {
+   "rule": "half_cuts_carry",
+   "problem": "judge: no on At least half of cuts carry something (of 11 cuts only 3.18 to 6.47 (page held), 13.12 (robot) and 34.07 (rider and map) carry a shape or anchor; 3.18 map to page, 18.09 quote to panel, 25.19 road to envelope and 30.87 dot grid to empty tundra carry nothing and are not named topic turns)",
+   "route": "plan",
+   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
+  },
+  {
+   "rule": "j_l_cuts",
+   "problem": "judge: no on J or L cuts at scene changes (scene sound does not lead the cut: s4b's ambience starts at 20.513s, on the cut, s5b's room tone at 26.747s after the 26.61s cut, and s6a's wind at 31.05s after the 30.87s cut)",
+   "route": "plan",
+   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
+  },
+  {
+   "rule": "pace_pause",
+   "problem": "judge: no on Voice pace 160 to 185 wpm with a pause before the payoff (the voice reads at 145 wpm (voice locked over budget, 37.28s), under the 160 floor; the 0.7s pause before l6 is there, but the pace fails)",
+   "route": "voice",
+   "fix": "rewrite and re-voice the line (round 2), relock the word times, then replan its shots"
+  },
+  {
+   "rule": "length_l3",
+   "problem": "judge: no on Length within L3 (runtime 38.7s, over L3's 35s ceiling)",
+   "route": "plan",
+   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
+  }
+ ],
+ "pass": false,
+ "review_round": 2,
+ "at": "2026-12-25T08:02:59Z"
+}

@@ -1,21 +1,19 @@
 {
   "lines": [
-    "On December twenty third, the nuclear hookup for Eielson Air Force Base went out to bid.",
-    "But current controls must be modified to synchronize with the base's coal-fired heat and power plant.",
+    "Fourteen days to bid, a planned reactor at Eielson Air Force Base needs its grid hookup built.",
+    "But it would have to run in step with the base's own coal plant, which makes its heat and power.",
     "So the Army Corps call adds battery storage and a microgrid run by SCADA controls.",
-    "That means reactor power and steam would run through a new utilidor and new lines.",
-    "Still, in a separate April offer, the Air Force named Eielson for commercial AI data centers.",
-    "Now bids for that hookup are due January sixth at two in the afternoon, Alaska time."
+    "Yet reactor electricity and steam would still need a new utilidor and new power lines to move.",
+    "So builders who want that job must bid by January sixth at two in the afternoon, Alaska time."
   ],
   "hook_options": [
-    "On December twenty third, the nuclear hookup for Eielson Air Force Base went out to bid.",
-    "December twenty third, Eielson Air Force Base's planned microreactor hookup went out to bid.",
-    "On December twenty third, nuclear power for Eielson Air Force Base reached the bid stage."
+    "Fourteen days to bid, a planned reactor at Eielson Air Force Base needs its grid hookup built.",
+    "Fourteen days to bid, the planned reactor at Eielson Air Force Base needs a hookup to the grid.",
+    "On December twenty third, Eielson Air Force Base's planned reactor hookup went out to bid for fourteen days."
   ],
   "hook_who": "Eielson",
-  "hook_stake": "nuclear",
+  "hook_stake": "reactor",
   "pause_before_s": [
-    0,
     0,
     0,
     0,
@@ -24,7 +22,7 @@
   ],
   "fact_check": {
     "by": "fact-checker",
-    "lines_sha256": "91a78ab1ef5cbcd292abd93655728f328f1e2a62f634cc4a5fa39f153df95f0f",
+    "lines_sha256": "2d720fa7301367cb470f219dfa9aaaabe7908dc1880dc5d6f0f17019184f5ac0",
     "open_flags": []
   },
   "voice": "Sulafat",
@@ -36,6 +34,7 @@
   "line_claims": [
     [
       "C31",
+      "C32",
       "C33",
       "C36"
     ],
@@ -51,11 +50,8 @@
       "C38"
     ],
     [
-      "C39",
-      "C40"
-    ],
-    [
-      "C32"
+      "C32",
+      "C37"
     ]
   ]
 }

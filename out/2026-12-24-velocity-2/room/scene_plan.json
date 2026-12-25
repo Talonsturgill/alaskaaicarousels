@@ -1,0 +1,837 @@
+{
+ "film_id": "2026-12-24-velocity-2",
+ "edition": "2026-12-24-velocity-2",
+ "fps": 30,
+ "proposition": "The Army Corps put the work of tying Eielson's planned microreactor into the base grid out to bid, and it has to run in step with the coal plant.",
+ "payoff_frame": "The SAM.gov solicitation from frame 0 with POSTED DEC 23 and DUE JAN 6, 2027 stamped on it.",
+ "hook_question": "What has to change before a reactor can feed Eielson's grid?",
+ "hook_answered_at_s": 7.422,
+ "voice": {
+  "sha256": "6f76637e70b685022c803ad686be924a029213a0a1767a82c030bad7970464f1",
+  "timing": "voice_timing.json",
+  "lead_s": 0.15,
+  "gap_s": 0.3
+ },
+ "stake": {
+  "words": "nuclear",
+  "on_screen_s": 2.357,
+  "shot_id": "s1b"
+ },
+ "protagonist": {
+  "cast_id": "corps",
+  "named_in_line": "l3",
+  "objective": "hire a builder to tie the planned reactor into the base grid",
+  "obstacle": "the coal plant and its controls must run in step with it"
+ },
+ "cast": [
+  {
+   "cast_id": "corps",
+   "role": "Army Corps contracting officer, no real likeness",
+   "named_in_line": "l3",
+   "named_words": "Army Corps"
+  },
+  {
+   "cast_id": "airforce",
+   "role": "Air Force officer for the separate April offer, no real likeness",
+   "named_in_line": "l5",
+   "named_words": "Air Force"
+  }
+ ],
+ "beats": [
+  {
+   "beat_id": "b1",
+   "summary": "On December 23rd, the work to tie Eielson's planned microreactor into the base grid went out to bid.",
+   "link_to_next": "BUT",
+   "lines": [
+    {
+     "line_id": "l1",
+     "text": "On December twenty third, the nuclear hookup for Eielson Air Force Base went out to bid.",
+     "accent_word": "Eielson",
+     "accent_word_s": 2.988,
+     "claim_ids": [
+      "C31",
+      "C33",
+      "C36"
+     ],
+     "shots": [
+      {
+       "shot_id": "s1a",
+       "start_s": 0.0,
+       "duration_s": 1.44,
+       "purpose": "open on the actual solicitation record so the date is a document not a claim",
+       "what_the_viewer_sees": "the SAM.gov notice W911KB27RWP09 EIE490 Microreactor Synchronization fills the frame and a red POSTED stamp hits it",
+       "what_it_adds_beyond_the_words": "the record number and its SAM.gov source",
+       "action": {
+        "who": "solicitation notice",
+        "verb": "takes the POSTED stamp",
+        "peak_s": 1.411,
+        "peak_word": "third"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "stamp1",
+         "carries_words": "December twenty third",
+         "text_on_screen": "POSTED DEC 23"
+        }
+       ],
+       "camera": {
+        "angle": "insert",
+        "move": "hold steady on the notice",
+        "motivated_by": "the date lands on the page",
+        "easing": "ease in out"
+       },
+       "carry_into_next_cut": "red stamp ink carries into the map pin",
+       "transition": "cut",
+       "sound": [
+        {
+         "type": "sfx",
+         "kind": "stamp",
+         "what": "rubber stamp hits paper",
+         "at_s": 1.411,
+         "why": "the posting date lands on the record",
+         "gain_db": -26
+        }
+       ],
+       "caption_chunk": "Out to bid",
+       "framing": "medium",
+       "scene": "page"
+      },
+      {
+       "shot_id": "s1b",
+       "start_s": 1.44,
+       "duration_s": 3.84,
+       "purpose": "place the base on a true map of Alaska so viewers know where Eielson is",
+       "what_the_viewer_sees": "the Alaska coastline traces and a pin drops on Eielson Air Force Base southeast of Fairbanks",
+       "what_it_adds_beyond_the_words": "where the base sits in Interior Alaska and that the reactor is only planned",
+       "action": {
+        "who": "map pin",
+        "verb": "drops on Eielson",
+        "peak_s": 2.988,
+        "peak_word": "Eielson"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "chipR",
+         "carries_words": "nuclear hookup",
+         "text_on_screen": "PLANNED MICROREACTOR",
+         "at_s": 2.357
+        },
+        {
+         "id": "pinE",
+         "carries_words": "Eielson Air Force Base",
+         "text_on_screen": "EIELSON AFB"
+        }
+       ],
+       "camera": {
+        "angle": "wide",
+        "move": "slow push in toward the pin",
+        "motivated_by": "the pin names the place",
+        "easing": "ease in out"
+       },
+       "carry_into_next_cut": "the pin's position becomes the panel's center",
+       "transition": "cut",
+       "sound": [
+        {
+         "type": "sfx",
+         "kind": "drop",
+         "what": "pin drop on the map",
+         "at_s": 2.988,
+         "why": "the place lands",
+         "gain_db": -26
+        }
+       ],
+       "caption_chunk": "Eielson AFB",
+       "framing": "medium wide",
+       "scene": "map",
+       "hold": "the pin holds on Eielson while the line finishes"
+      }
+     ],
+     "start_s": 0.15,
+     "end_s": 4.88
+    }
+   ]
+  },
+  {
+   "beat_id": "b2",
+   "summary": "But the new controls must synchronize with the base's existing coal-fired heat and power plant.",
+   "link_to_next": "THEREFORE",
+   "lines": [
+    {
+     "line_id": "l2",
+     "text": "But current controls must be modified to synchronize with the base's coal-fired heat and power plant.",
+     "accent_word": "synchronize",
+     "accent_word_s": 7.422,
+     "claim_ids": [
+      "C35"
+     ],
+     "shots": [
+      {
+       "shot_id": "s2a",
+       "start_s": 5.28,
+       "duration_s": 3.12,
+       "purpose": "show the hard part as a machine problem: two waves that must lock in phase",
+       "what_the_viewer_sees": "a base control panel scope: the amber coal plant wave and the dashed cyan planned reactor wave slide into one, the IN STEP lamp lights",
+       "what_it_adds_beyond_the_words": "that synchronizing means matching phase on one grid",
+       "action": {
+        "who": "control panel",
+        "verb": "locks the reactor wave in phase",
+        "peak_s": 7.422,
+        "peak_word": "synchronize"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "lamp",
+         "carries_words": "synchronize",
+         "text_on_screen": "IN STEP"
+        }
+       ],
+       "camera": {
+        "angle": "close",
+        "move": "slow push in on the scope",
+        "motivated_by": "the waves converge",
+        "easing": "ease in out"
+       },
+       "carry_into_next_cut": "amber coal wave color carries into the plant",
+       "transition": "match cut on amber",
+       "sound": [
+        {
+         "type": "sfx",
+         "kind": "beep",
+         "what": "lock tone as the lamp lights",
+         "at_s": 7.422,
+         "why": "the two waves lock",
+         "gain_db": -26
+        }
+       ],
+       "caption_chunk": "Controls must change",
+       "framing": "close",
+       "scene": "grid",
+       "hold": "the locked waves hold in step"
+      },
+      {
+       "shot_id": "s2b",
+       "start_s": 8.4,
+       "duration_s": 2.64,
+       "purpose": "show the existing coal plant the new work has to match",
+       "what_the_viewer_sees": "the base's coal-fired plant: coal pile, boiler house windows glow, smoke rises from the stack, the turbine spins and the power line lights",
+       "what_it_adds_beyond_the_words": "that it is steam driven and makes heat and power together",
+       "action": {
+        "who": "coal plant furnace",
+        "verb": "fires up",
+        "peak_s": 8.849,
+        "peak_word": "coal-fired"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "chpp",
+         "carries_words": "heat and power plant",
+         "text_on_screen": "STEAM DRIVEN CHPP",
+         "at_s": 10.276
+        }
+       ],
+       "camera": {
+        "angle": "wide",
+        "move": "slow push in on the stack",
+        "motivated_by": "the furnace fires",
+        "easing": "ease in out"
+       },
+       "carry_into_next_cut": "the plant becomes the amber node in the next schematic",
+       "transition": "cut",
+       "sound": [
+        {
+         "type": "ambience",
+         "what": "room tone under the voice",
+         "at_s": 8.4,
+         "why": "bed only, no event"
+        }
+       ],
+       "caption_chunk": "Coal plant stays",
+       "framing": "wide",
+       "scene": "grid"
+      }
+     ],
+     "start_s": 5.18,
+     "end_s": 10.48
+    }
+   ]
+  },
+  {
+   "beat_id": "b3",
+   "summary": "So the Army Corps call adds battery storage and a microgrid run by SCADA controls.",
+   "link_to_next": "THEREFORE",
+   "lines": [
+    {
+     "line_id": "l3",
+     "text": "So the Army Corps call adds battery storage and a microgrid run by SCADA controls.",
+     "accent_word": "microgrid",
+     "accent_word_s": 13.842,
+     "claim_ids": [
+      "C31",
+      "C34"
+     ],
+     "shots": [
+      {
+       "shot_id": "s3a",
+       "start_s": 11.04,
+       "duration_s": 1.16,
+       "purpose": "put the Army Corps contracting officer on screen issuing the call",
+       "what_the_viewer_sees": "the Army Corps officer presents the solicitation on the easel",
+       "what_it_adds_beyond_the_words": "who issued the solicitation, a person doing the job",
+       "action": {
+        "who": "Army Corps officer",
+        "verb": "presents the solicitation",
+        "peak_s": 11.873,
+        "peak_word": "call"
+       },
+       "characters": [
+        {
+         "cast_id": "corps",
+         "objective": "hire a builder to tie the planned reactor into the base grid",
+         "obstacle": "the coal plant and its controls must run in step with it",
+         "entrance": "E3",
+         "entrance_why": "the contracting officer is already at the record when we cut in",
+         "acts_on_words": "call",
+         "verb": "presents the solicitation",
+         "peak_s": 11.873
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "nC",
+         "carries_words": "Army Corps call"
+        }
+       ],
+       "camera": {
+        "angle": "medium",
+        "move": "slow push in",
+        "motivated_by": "the officer presents",
+        "easing": "ease in out"
+       },
+       "carry_into_next_cut": "the page's rows become the schematic's nodes",
+       "transition": "cut",
+       "sound": [
+        {
+         "type": "ambience",
+         "what": "room tone under the voice",
+         "at_s": 11.04,
+         "why": "bed only, no event"
+        }
+       ],
+       "caption_chunk": "Army Corps call",
+       "framing": "wide",
+       "scene": "corps"
+      },
+      {
+       "shot_id": "s3b",
+       "start_s": 12.2,
+       "duration_s": 4.12,
+       "purpose": "build the new grid pieces in the order the line names them",
+       "what_the_viewer_sees": "a base grid schematic: battery storage drops in beside an inverter building, the microgrid loop closes around coal plant, reactor and battery, a SCADA screen takes control",
+       "what_it_adds_beyond_the_words": "the inverter building and how the pieces connect in one loop",
+       "action": {
+        "who": "microgrid loop",
+        "verb": "closes around the plant, reactor and battery",
+        "peak_s": 13.842,
+        "peak_word": "microgrid"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "inv",
+         "carries_words": "battery storage",
+         "text_on_screen": "INVERTER BUILDING",
+         "at_s": 12.967
+        },
+        {
+         "id": "scada",
+         "carries_words": "SCADA controls",
+         "text_on_screen": "SCADA",
+         "at_s": 14.935
+        }
+       ],
+       "camera": {
+        "angle": "wide",
+        "move": "slow push in on the loop",
+        "motivated_by": "the loop closes",
+        "easing": "ease in out"
+       },
+       "carry_into_next_cut": "the reactor node carries to the reactor site on the plan",
+       "transition": "cut",
+       "sound": [
+        {
+         "type": "sfx",
+         "kind": "whoosh",
+         "what": "line trace whoosh as the loop closes",
+         "at_s": 13.842,
+         "why": "the microgrid closes",
+         "gain_db": -26
+        }
+       ],
+       "caption_chunk": "Battery and microgrid",
+       "framing": "wide",
+       "scene": "grid",
+       "hold": "the closed loop holds while SCADA comes on"
+      }
+     ],
+     "start_s": 10.78,
+     "end_s": 15.81
+    }
+   ]
+  },
+  {
+   "beat_id": "b4",
+   "summary": "That means reactor electricity and steam would run through a new utilidor and new distribution lines.",
+   "link_to_next": "BUT",
+   "lines": [
+    {
+     "line_id": "l4",
+     "text": "That means reactor power and steam would run through a new utilidor and new lines.",
+     "accent_word": "utilidor",
+     "accent_word_s": 19.057,
+     "claim_ids": [
+      "C33",
+      "C38"
+     ],
+     "shots": [
+      {
+       "shot_id": "s4a",
+       "start_s": 16.32,
+       "duration_s": 2.4,
+       "purpose": "show the route reactor power and steam would take to the base grid",
+       "what_the_viewer_sees": "an overhead site plan: a cyan power line and a white steam line trace from the reactor site to the base grid and start to flow",
+       "what_it_adds_beyond_the_words": "an illustrative route from the reactor site to the base grid tie in",
+       "action": {
+        "who": "steam line",
+        "verb": "traces from the reactor site to the grid",
+        "peak_s": 17.697,
+        "peak_word": "steam"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "illus",
+         "carries_words": "reactor power and steam",
+         "text_on_screen": "ILLUSTRATIVE LAYOUT"
+        }
+       ],
+       "camera": {
+        "angle": "medium",
+        "move": "slow push in along the route",
+        "motivated_by": "the lines trace",
+        "easing": "ease in out"
+       },
+       "carry_into_next_cut": "the steam line dives underground into the cross section",
+       "transition": "cut",
+       "sound": [
+        {
+         "type": "ambience",
+         "what": "room tone under the voice",
+         "at_s": 16.32,
+         "why": "bed only, no event"
+        }
+       ],
+       "caption_chunk": "Power and steam",
+       "framing": "medium",
+       "scene": "grid"
+      },
+      {
+       "shot_id": "s4b",
+       "start_s": 18.72,
+       "duration_s": 2.65,
+       "purpose": "open the ground to show what a utilidor is",
+       "what_the_viewer_sees": "a ground cross section: the soil cuts away to a concrete utilidor carrying a steam pipe and power cables, then overhead and underground lines draw",
+       "what_it_adds_beyond_the_words": "that a utilidor is a buried corridor and that lines run both overhead and underground",
+       "action": {
+        "who": "soil cutaway",
+        "verb": "opens on the utilidor",
+        "peak_s": 19.057,
+        "peak_word": "utilidor"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "ut",
+         "carries_words": "new utilidor",
+         "text_on_screen": "NEW UTILIDOR"
+        },
+        {
+         "id": "ln",
+         "carries_words": "new lines",
+         "text_on_screen": "OVERHEAD",
+         "at_s": 20.417
+        }
+       ],
+       "camera": {
+        "angle": "close",
+        "move": "slow push in on the trench",
+        "motivated_by": "the cutaway opens",
+        "easing": "ease in out"
+       },
+       "carry_into_next_cut": "the paper record returns in the next room",
+       "transition": "match cut on the steam line",
+       "sound": [
+        {
+         "type": "ambience",
+         "what": "room tone under the voice",
+         "at_s": 18.72,
+         "why": "bed only, no event"
+        }
+       ],
+       "caption_chunk": "New utilidor",
+       "framing": "close",
+       "scene": "grid"
+      }
+     ],
+     "start_s": 16.11,
+     "end_s": 20.87
+    }
+   ]
+  },
+  {
+   "beat_id": "b5",
+   "summary": "Still, in a separate April offer, the Air Force named Eielson for commercial AI data center development.",
+   "link_to_next": "BUT",
+   "lines": [
+    {
+     "line_id": "l5",
+     "text": "Still, in a separate April offer, the Air Force named Eielson for commercial AI data centers.",
+     "accent_word": "Eielson",
+     "accent_word_s": 24.483,
+     "claim_ids": [
+      "C39",
+      "C40"
+     ],
+     "shots": [
+      {
+       "shot_id": "s5a",
+       "start_s": 21.37,
+       "duration_s": 1.67,
+       "purpose": "set a different record apart from the reactor call",
+       "what_the_viewer_sees": "an Air Force officer presents a separate notice, AFCEC-26-R-0006, and an APRIL 10 stamp hits it",
+       "what_it_adds_beyond_the_words": "the April record's own number and date, a different office",
+       "action": {
+        "who": "April notice",
+        "verb": "takes the APRIL 10 stamp",
+        "peak_s": 22.516,
+        "peak_word": "April"
+       },
+       "characters": [
+        {
+         "cast_id": "airforce",
+         "objective": "offer base land for commercial AI data centers",
+         "obstacle": "it is a separate record and must not be read as the reactor's customer",
+         "entrance": "E3",
+         "entrance_why": "the Air Force officer is already at the April record when we cut in",
+         "acts_on_words": "separate",
+         "verb": "presents the April record",
+         "peak_s": 21.895
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "stamp2",
+         "carries_words": "April",
+         "text_on_screen": "APRIL 10"
+        }
+       ],
+       "camera": {
+        "angle": "medium",
+        "move": "slow push in",
+        "motivated_by": "the stamp lands",
+        "easing": "ease in out"
+       },
+       "carry_into_next_cut": "the notice rows fill the next frame",
+       "transition": "cut",
+       "sound": [
+        {
+         "type": "ambience",
+         "what": "room tone under the voice",
+         "at_s": 21.37,
+         "why": "bed only, no event"
+        }
+       ],
+       "caption_chunk": "A separate offer",
+       "framing": "wide",
+       "scene": "april"
+      },
+      {
+       "shot_id": "s5b",
+       "start_s": 23.04,
+       "duration_s": 4.62,
+       "purpose": "show Eielson named among three sites in that separate record",
+       "what_the_viewer_sees": "close on the April notice rows: Joint Base Elmendorf Richardson, Eielson Air Force Base, Clear Space Force Station, the Eielson row marked",
+       "what_it_adds_beyond_the_words": "that two other installations share that list",
+       "action": {
+        "who": "Eielson row",
+        "verb": "gets marked",
+        "peak_s": 24.483,
+        "peak_word": "Eielson"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "nArow",
+         "carries_words": "Eielson"
+        }
+       ],
+       "camera": {
+        "angle": "insert",
+        "move": "slow push in on the row",
+        "motivated_by": "the row is marked",
+        "easing": "ease in out"
+       },
+       "carry_into_next_cut": "paper record carries to the officer",
+       "transition": "cut",
+       "sound": [
+        {
+         "type": "ambience",
+         "what": "room tone under the voice",
+         "at_s": 23.04,
+         "why": "bed only, no event"
+        }
+       ],
+       "caption_chunk": "AI data centers",
+       "framing": "medium wide",
+       "scene": "april",
+       "hold": "the marked row holds while the line finishes"
+      }
+     ],
+     "start_s": 21.17,
+     "end_s": 26.76
+    }
+   ]
+  },
+  {
+   "beat_id": "b6",
+   "summary": "Now bids for that hookup are due January 6th at 2 in the afternoon, Alaska time.",
+   "link_to_next": "END",
+   "lines": [
+    {
+     "line_id": "l6",
+     "text": "Now bids for that hookup are due January sixth at two in the afternoon, Alaska time.",
+     "accent_word": "sixth",
+     "accent_word_s": 29.679,
+     "claim_ids": [
+      "C32"
+     ],
+     "shots": [
+      {
+       "shot_id": "s6a",
+       "start_s": 27.66,
+       "duration_s": 1.89,
+       "purpose": "return to the Army Corps officer for the deadline",
+       "what_the_viewer_sees": "the Army Corps officer taps the solicitation on the easel",
+       "what_it_adds_beyond_the_words": "the same office now waits for bids",
+       "action": {
+        "who": "Army Corps officer",
+        "verb": "taps the solicitation",
+        "peak_s": 28.872,
+        "peak_word": "due"
+       },
+       "characters": [
+        {
+         "cast_id": "corps",
+         "objective": "hire a builder to tie the planned reactor into the base grid",
+         "obstacle": "the coal plant and its controls must run in step with it",
+         "entrance": "E3",
+         "entrance_why": "the contracting officer is already at the record when we cut in",
+         "acts_on_words": "due",
+         "verb": "taps the solicitation",
+         "peak_s": 28.872
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "nC2",
+         "carries_words": "bids for that hookup"
+        }
+       ],
+       "camera": {
+        "angle": "medium",
+        "move": "slow push in",
+        "motivated_by": "the officer taps",
+        "easing": "ease in out"
+       },
+       "carry_into_next_cut": "the notice fills the frame again as in frame 0",
+       "transition": "cut",
+       "sound": [
+        {
+         "type": "ambience",
+         "what": "room tone under the voice",
+         "at_s": 27.66,
+         "why": "bed only, no event"
+        }
+       ],
+       "caption_chunk": "Bids due",
+       "framing": "wide",
+       "scene": "corps"
+      },
+      {
+       "shot_id": "s6b",
+       "start_s": 29.55,
+       "duration_s": 4.05,
+       "purpose": "land the deadline on the record and loop to the opening frame",
+       "what_the_viewer_sees": "the SAM.gov notice from frame 0 again, now with a DUE JAN 6 2 PM AKST stamp beside POSTED DEC 23",
+       "what_it_adds_beyond_the_words": "the year 2027 and the Alaska time zone on the record",
+       "action": {
+        "who": "solicitation notice",
+        "verb": "takes the DUE stamp",
+        "peak_s": 29.679,
+        "peak_word": "sixth"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "stamp3",
+         "carries_words": "January sixth at two in the afternoon",
+         "text_on_screen": "DUE JAN 6, 2027"
+        }
+       ],
+       "camera": {
+        "angle": "insert",
+        "move": "hold steady on the notice",
+        "motivated_by": "the deadline lands",
+        "easing": "ease in out"
+       },
+       "carry_into_next_cut": "the solicitation notice W911KB27RWP09 back in frame 0's framing",
+       "transition": "match cut to frame 0 framing",
+       "sound": [
+        {
+         "type": "sfx",
+         "kind": "stamp",
+         "what": "rubber stamp on the deadline",
+         "at_s": 29.679,
+         "why": "the deadline lands on the record",
+         "gain_db": -26
+        }
+       ],
+       "caption_chunk": "Jan 6, 2 PM",
+       "framing": "medium",
+       "scene": "page",
+       "hold": "payoff hold on the deadline stamp"
+      }
+     ],
+     "start_s": 27.46,
+     "end_s": 32.2
+    }
+   ]
+  }
+ ],
+ "music": {
+  "track_id": "bff_hella",
+  "in_at_frame": 0,
+  "ending": "The bed plays to the last frame (the track is too short for its real ending).",
+  "edits_on_downbeats": true,
+  "real_ending": false,
+  "bpm": 125.0,
+  "skip_s": 191.7,
+  "fade_s": 1.92,
+  "drop_at_s": 7.2,
+  "beats": [
+   0.0,
+   0.48,
+   0.96,
+   1.44,
+   1.92,
+   2.4,
+   2.88,
+   3.36,
+   3.84,
+   4.32,
+   4.8,
+   5.28,
+   5.76,
+   6.24,
+   6.72,
+   7.2,
+   7.68,
+   8.16,
+   8.64,
+   9.12,
+   9.6,
+   10.08,
+   10.56,
+   11.04,
+   11.52,
+   12.0,
+   12.48,
+   12.96,
+   13.44,
+   13.92,
+   14.4,
+   14.88,
+   15.36,
+   15.84,
+   16.32,
+   16.8,
+   17.28,
+   17.76,
+   18.24,
+   18.72,
+   19.2,
+   19.68,
+   20.16,
+   20.64,
+   21.12,
+   21.6,
+   22.08,
+   22.56,
+   23.04,
+   23.52,
+   24.0,
+   24.48,
+   24.96,
+   25.44,
+   25.92,
+   26.4,
+   26.88,
+   27.36,
+   27.84,
+   28.32,
+   28.8,
+   29.28,
+   29.76,
+   30.24,
+   30.72,
+   31.2,
+   31.68,
+   32.16
+  ],
+  "downbeats": [
+   1.44,
+   3.36,
+   5.28,
+   7.2,
+   9.12,
+   11.04,
+   12.96,
+   14.88,
+   16.8,
+   18.72,
+   20.64,
+   22.56,
+   24.48,
+   26.4,
+   28.32,
+   30.24,
+   32.16
+  ]
+ },
+ "ending": {
+  "last_line_id": "l6",
+  "loops_to_frame_0": "the solicitation notice W911KB27RWP09 returns in frame 0's framing"
+ },
+ "length_s": 33.6,
+ "key_idea_metaphors": {
+  "candidates": [
+   "two waves locking in phase on a control scope",
+   "a loop closing around plant, reactor and battery",
+   "a cutaway trench showing the buried corridor"
+  ]
+ },
+ "notes": "Weighed three pictures for synchronize: a handshake, two gears meshing, two waves locking in phase; chose the waves because grid synchronization is phase matching."
+}

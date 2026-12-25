@@ -4,6 +4,7 @@ import React from 'react';
 import {H, W} from '../core';
 import type {Cam, FilmData, NShot} from '../core';
 import type {RScene} from '../World';
+import {RoomLight} from './V143Room';
 import {C, MONO_F, SANS, after, backOut, cl, easeInOut, easeOut, mix, toward, wordF} from './V143Common';
 
 type Props = {film: FilmData; shot: NShot; frame: number; cam: Cam; scene: RScene};
@@ -29,9 +30,10 @@ const V143Notice: React.FC<Props> = ({film, shot, frame}) => {
   const ul = id === 's2-b' ? easeInOut(toward(frame, ulF, 0.45)) : 0;
   // camera: s2-a whole sheet with a slow push, s2-b insert on the date row
   const z = id === 's2-a' ? mix(1.0, 1.05, easeInOut(t)) : mix(1.85, 1.95, easeInOut(t));
-  const fy = id === 's2-a' ? 640 : DATE_Y - 30;
+  const fy = id === 's2-a' ? 640 : 960;
   const fx = id === 's2-a' ? 540 : 405;
   return (
+    <>
     <svg width={W} height={H} style={{position: 'absolute', left: 0, top: 0}}>
       <defs>
         <radialGradient id="v143desk" cx="50%" cy="40%" r="70%">
@@ -63,7 +65,7 @@ const V143Notice: React.FC<Props> = ({film, shot, frame}) => {
           <text x={210} y={DATE_Y} fill={C.ink} fontFamily={MONO_F} fontSize={34} fontWeight={600}>DATED DECEMBER 16TH</text>
           <line x1={206} y1={DATE_Y + 14} x2={206 + 400 * ul} y2={DATE_Y + 14} stroke={C.ink} strokeWidth={6} strokeLinecap="round" />
           {/* SCOPING stamp, ink on paper */}
-          <g opacity={stampOp} transform={`translate(700,455) rotate(-9) scale(${mix(1.5, 1, cl(stamp))})`}>
+          <g opacity={stampOp} transform={`translate(470,790) rotate(-9) scale(${mix(1.5, 1, cl(stamp))})`}>
             <rect x={-150} y={-46} width={300} height={92} rx={8} fill="none" stroke={C.ink} strokeWidth={7} />
             <text x={0} y={22} fill={C.ink} fontFamily={SANS} fontSize={60} fontWeight={900} textAnchor="middle" letterSpacing={3}>SCOPING</text>
           </g>
@@ -71,6 +73,8 @@ const V143Notice: React.FC<Props> = ({film, shot, frame}) => {
       </g>
       <text x={540} y={1100} fill={C.label} fontFamily={MONO_F} fontSize={36} textAnchor="middle" opacity={0.8}>NOTICE RETYPED, NOT A SCAN</text>
     </svg>
+    <RoomLight frame={frame} top={1150} />
+    </>
   );
 };
 export default V143Notice;

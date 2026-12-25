@@ -12,7 +12,9 @@ ROOM = HERE.parent / "room"
 timing = json.loads((ROOM / "voice_timing.json").read_text())
 narr = json.loads((HERE.parent / "narration.json").read_text())
 L = timing["lines"]
-LEN = timing["length_s"]
+VOICE_LEN = timing["length_s"]
+# deck_reel lays the last line only when the film runs 1.3 s past its end (ends = total - 1.0, plus the 0.3 s breath)
+LEN = round(VOICE_LEN + 1.33, 2)
 words = timing["words"]
 
 
@@ -106,7 +108,7 @@ SHOTS = [
          sees="A long section from the platform under the water to the shore, six steel lines lighting one after another.",
          adds="Three lines run along the seabed and three continue inland, and the subsea run is about two miles.",
          who="six steel lines", verb="light one after another", pw="pipelines", pd=0.25,
-         chars=[], props=[dict(id="lbl-sub", carries_words="three under the inlet", text_on_screen="3 SUBSEA", at_s="under")],
+         chars=[], props=[dict(id="lbl-sub", carries_words="three under the inlet", text_on_screen="THREE SUBSEA", at_s="under")],
          sound=[],
          caption="6 PIPELINES REUSED", transition="J cut", carry="The light carries to the landfall."),
     dict(id="s4-b", li=3, start=21.05, comp="V143Lines", angle="close", framing="close", move="push in",
@@ -122,8 +124,8 @@ SHOTS = [
          purpose="Shows the new line as white paper, drawn long past the short steel.",
          sees="A ground section with soil strata, three short steel lines stopping and a white pipe drawing long to the right.",
          adds="The white run is far longer than the steel, and its length is given while its route is not.",
-         who="white pipe", verb="draws long through the ground", pw="miles", pd=0.07,
-         chars=[], props=[dict(id="lbl-77", carries_words="seven point seven miles", text_on_screen="7.7 MI, NEW", at_s="of")],
+         who="white pipe", verb="draws long through the ground", pw="point", pd=0.25,
+         chars=[], props=[dict(id="lbl-77", carries_words="seven point seven miles", text_on_screen="7.7 MI, NEW", at_s="miles")],
          sound=[], caption="7.7 MILES NEW PIPE", transition="match cut", carry="The white pipe's end cuts to its joint."),
     dict(id="s5-b", li=4, start=24.65, comp="V143NewPipe", angle="insert", framing="insert", move="slow arc",
          mot="Turn round the joint as the caliper closes.",
@@ -153,7 +155,7 @@ SHOTS = [
          chars=[], props=[dict(id="mooring-model", carries_words="comments"),
                           dict(id="lbl-date", carries_words="January fifteenth", text_on_screen="JANUARY 15TH, 5 P.M. EASTERN", at_s="January")],
          sound=[dict(type="sfx", what="chime", kind="chime", at_s="January", why="The payoff, the date the window closes.")],
-         caption="COMMENTS TO FERC", transition="hard cut, end", hold="payoff, 3.8 s on the deadline with no camera move",
+         caption="COMMENTS TO FERC", transition="hard cut, end", hold="payoff, 5.2 s on the deadline with no camera move",
          carry="The model sits in frame 0's framing, so the loop restarts on the same anchors."),
 ]
 
@@ -189,9 +191,7 @@ def build(cuts=None):
             snd = []
             for x in s["sound"]:
                 at = peak if x["at_s"] is None else P(li, x["at_s"], 0.12)
-                snd.append({"type": x["type"], "what": x["what"], "kind": x["kind"], "at_s": at, "why": x["why"]})
-            snd.append({"type": "ambience", "what": "low room tone of the model room", "at_s": round(s["start"], 3),
-                        "why": "One quiet room under every shot.", "kind": "ambience"})
+                snd.append({"type": x["type"], "what": x["what"], "kind": x["kind"], "at_s": at, "why": x["why"], "gain_db": -26})
             chars = []
             for c in s["chars"]:
                 chars.append({"cast_id": c["cast_id"], "acts_on_words": c["acts_on_words"], "verb": c["verb"], "peak_s": peak,
@@ -220,7 +220,7 @@ def build(cuts=None):
         "film_id": "alaska-ai-2026-12-24-deck-reel", "edition": "2026-12-24", "fps": 30,
         "planned_utc": None,
         "proposition": "FERC is scoping a Cook Inlet LNG import plan whose platform and six lines are steel already, but whose thirty anchors and new pipe are still only paper.",
-        "payoff_frame": "The study model in frame 0's framing with the gold COMMENTS CLOSE, JANUARY 15TH, 5 P.M. EASTERN held 3.8 seconds.",
+        "payoff_frame": "The study model in frame 0's framing with the gold COMMENTS CLOSE, JANUARY 15TH, 5 P.M. EASTERN held 5 seconds.",
         "hook_question": "How much seafloor would thirty anchors take?",
         "hook_answered_at_s": P(0, "acres", 0.1),
         "voice": {"sha256": timing["voice_sha256"], "lead_s": timing["lead_s"], "gap_s": timing["gap_s"], "timing": "room/voice_timing.json"},
@@ -254,7 +254,7 @@ def kit(shots):
                                 "props": [{"id": "k", "type": "chip", "x": -600, "y": -600, "args": {"text": "k"}}],
                                 "events": ev}},
             "shots": {s["id"]: {"scene": "room", "component": s["comp"]} for s in shots},
-            "captions": True, "tag": "ILLUSTRATION",
+            "captions": True, "tag": "",
             "grade": {"warmth": 0.0, "vignette": 0.45, "grain": 0.04, "bloom": 0.3}}
 
 
@@ -263,6 +263,8 @@ if __name__ == "__main__":
     if len(sys.argv) > 2 and sys.argv[1] == "--cuts":
         cuts = json.loads(Path(sys.argv[2]).read_text())
     plan, shots = build(cuts)
+    if (HERE / "music.json").exists():
+        plan["music"] = json.loads((HERE / "music.json").read_text())
     (HERE / "scene_plan.json").write_text(json.dumps(plan, indent=1, ensure_ascii=False) + "\n")
     (HERE / "kit.json").write_text(json.dumps(kit(shots), indent=1) + "\n")
     print("wrote", len(shots), "shots, length", LEN)

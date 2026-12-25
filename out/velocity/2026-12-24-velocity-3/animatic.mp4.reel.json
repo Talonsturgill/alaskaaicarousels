@@ -1,0 +1,118 @@
+{
+  "path": "out/velocity/2026-12-24-velocity-3/animatic.mp4",
+  "seconds": 35.8,
+  "width": 1080,
+  "height": 1920,
+  "film": "out/velocity/2026-12-24-velocity-3/animatic_silent.mp4",
+  "slides": 0,
+  "starts": [
+    0.15,
+    6.31,
+    10.96,
+    17.25,
+    22.83,
+    29.56
+  ],
+  "audio": true,
+  "music": "Spark",
+  "track_id": "vexento_spark",
+  "music_log": "off",
+  "credit": "Music \"Spark\" by Vexento (auboutdufil.com) / Licensed under CC BY 4.0, creativecommons.org/licenses/by/4.0 / Trimmed and mixed for this video",
+  "credit_drawn": true,
+  "credit_from_s": 34.31,
+  "credit_drawn_text": "Music \"Spark\" by Vexento / auboutdufil.com, CC BY 4.0, trimmed",
+  "voice": "Sulafat via gemini-3.1-flash-tts-preview",
+  "narration_source": "out/velocity/2026-12-24-velocity-3/narration.json",
+  "narration": [
+    "Glacier View faces a hundred thirty million cubic yards of unstable rock, by one estimate.",
+    "But a collapse could destroy its highway access and cut its utilities.",
+    "So in twenty twenty three, geologist Bretwood Higman contacted Corax, a local data company.",
+    "Researchers Higman recruited covered the slopes with GPS sensors and flew drone surveys.",
+    "Still, Corax's Bill Billmeier is interested in remote drone docks near unstable mountains.",
+    "But the proposed Part one oh eight rule could open routine flights beyond visual line of sight."
+  ],
+  "heard": [
+    "Glacier View faces 130 million cubic yards of unstable rock by one estimate.",
+    "but a collapse could destroy its highway access and cut its utilities.",
+    "So in 2023, Geologist Bret Wood-Higman contacted Corax, a local data company.",
+    "Researchers Higman Recruited covered the slopes with GPS sensors and flu drone surveys.",
+    "Still, Corax's Bill Billmeyer is interested in remote drone docs near unstable mountains.",
+    "But the proposed Part 108 rule could open routine flights beyond visual line of sight."
+  ],
+  "voice_seconds": 32.56,
+  "voice_lufs": -15.8,
+  "music_under_voice_lufs": -39.0,
+  "music_in_pauses_lufs": -28.8,
+  "voice_over_music_db": 23.2,
+  "bed_offset_seconds": 224.0,
+  "real_ending": true,
+  "drop_at_s": null,
+  "duck_db": 10.2,
+  "pause_under_voice_db": 13.0,
+  "voiced": [
+    [
+      0.2,
+      5.96
+    ],
+    [
+      6.34,
+      10.34
+    ],
+    [
+      10.98,
+      16.86
+    ],
+    [
+      17.26,
+      22.48
+    ],
+    [
+      22.86,
+      28.96
+    ],
+    [
+      29.58,
+      34.4
+    ]
+  ],
+  "effects": 5,
+  "sound_check": "pass",
+  "motion_check": "pass",
+  "contact_sheet": "out/velocity/2026-12-24-velocity-3/animatic.mp4.sheet.jpg",
+  "motion": {
+    "seconds_sampled": 36.0,
+    "samples": 72,
+    "mean_frame_change": 12.1,
+    "mean_change_after_pan_zoom": 12.65,
+    "cuts": 10,
+    "compositions": 9,
+    "composition_seconds": [
+      3.0,
+      3.5,
+      5.0,
+      5.0,
+      1.5,
+      4.0,
+      3.5,
+      3.5,
+      5.0
+    ],
+    "dominant_share": 0.139,
+    "live_motion_median": 0.0499,
+    "live_motion_mean": 0.0643,
+    "black_seconds": 0.0,
+    "opening_first_frame_black": false,
+    "opening_first_second_motion": 0.071,
+    "opening_live_motion_median": 0.0769
+  },
+  "sound": {
+    "integrated_lufs": -16.0,
+    "true_peak_dbtp": -2.6,
+    "first_second_lufs": -15.9,
+    "longest_silence_seconds": 0.0,
+    "bed_jump_db": -0.3,
+    "voice_over_music_db": 21.8
+  },
+  "lufs": -16.0,
+  "sha256": "9b158c613adc0143421f0d0468cc41e5548df45606a3295e1125672af864b30e"
+}

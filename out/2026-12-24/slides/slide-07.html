@@ -1,0 +1,187 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#050B14}
+canvas#art{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:1}
+.abs{position:absolute;z-index:3}
+.mon{font-family:"JetBrains Mono",monospace;font-weight:500;text-transform:uppercase;letter-spacing:0.08em;font-variant-numeric:tabular-nums}
+.counter{right:80px;top:72px;font-size:28px;line-height:28px;color:#A9B6C2}
+.foot{left:80px;top:1284px;font-size:20px;line-height:20px;color:#46545F;text-transform:none;letter-spacing:0.04em}
+.ticker{left:80px;top:1240px;font-size:28px;line-height:28px;color:#FFC72C}
+.tag{left:80px;top:1206px;font-size:20px;line-height:20px;color:#A9B6C2}
+.rl{top:1124px;font-size:28px;line-height:28px;color:#A9B6C2}
+h2{left:80px;top:110px;width:920px;font-family:"Archivo",sans-serif;font-stretch:112%;font-weight:640;font-size:76px;line-height:1.02;letter-spacing:-0.02em;color:#F4F8FF}
+.body{left:80px;top:290px;width:900px;font-family:"Archivo",sans-serif;font-stretch:100%;font-weight:420;font-size:34px;line-height:1.36;color:#DCE4EC}
+.sec{font-size:28px;line-height:28px;color:#F4F8FF}
+</style></head>
+<body data-ink='[{"hex":"#FFC72C","means":"the open comment window","state":"present"}]'
+ data-scale='[{"what":"the route in long section and on the rail, one scale","axis":"x","unit":"miles","from":[80,0],"to":[1000,11.4],"band":[1090,1118],"marks":[{"at":80,"means":"the Osprey Platform"},{"at":241.4,"means":"the shore, about 2 miles"},{"at":378.6,"means":"milepost 3.7, steel ends and new pipe starts"},{"at":1000,"means":"milepost 11.4"}]}]'
+ data-encodes='[{"claim":"the new white run is about twice the reused steel run","reads":"differ","a":[[112,772,262,36]],"b":[[382,780,614,20]]}]'>
+<canvas id="art" width="2160" height="2700"></canvas>
+<h2 class="abs" id="hl">The steel is short.<br>The paper is long.</h2>
+<p class="abs body" id="bd">About 3.7 miles of the route is pipe already in the water or the ground. The 7.7 miles past milepost 3.7 would be new, and so would the ship and every anchor.</p>
+<div class="abs mon sec" id="s-ex">Existing, about 3.7 mi</div>
+<div class="abs mon sec" id="s-new">New, 7.7 mi</div>
+<div class="abs mon rl" style="left:88px">Platform</div>
+<div class="abs mon rl" style="left:249px">Shore</div>
+<div class="abs mon rl" style="left:387px">3.7</div>
+<div class="abs mon rl" id="r114">11.4</div>
+<div class="abs mon tag" data-decorative>Route straightened, lengths to scale</div>
+<div class="abs mon ticker">Comments close January 15th</div>
+<div class="abs mon counter">07 / 09</div>
+<div class="abs mon foot" data-decorative>alaskaaihq.com</div>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/aktype.js"></script>
+<script src="@@ASSETS@@/js/akpost.js"></script>
+<script src="@@ASSETS@@/js/akstudy.js"></script>
+<script>
+const P = AKSTUDY.PAL;
+window.renderReady = (async () => {
+  await document.fonts.ready;
+  const hl = document.getElementById('hl'), bd = document.getElementById('bd');
+  AK.fitText(hl, { min: 66, max: 78, maxLines: 2 });
+  bd.style.top = Math.round(hl.offsetTop + hl.offsetHeight + 22) + 'px';
+  const r114 = document.getElementById('r114'); r114.style.left = (992 - r114.offsetWidth) + 'px';
+  AK.reseed(AKSTUDY.SEED + 7);
+  const rnd = AK.rng(AKSTUDY.SEED + 7);
+  const cv = document.getElementById('art'), cx = cv.getContext('2d');
+  cx.setTransform(2, 0, 0, 2, 0, 0);
+
+  /* one scale for the whole section, the rail's: 80.7 px per mile */
+  const mx = AKSTUDY.mx, XS = mx(2), X37 = mx(3.7), XE = mx(11.4);
+  const YS = 700, YP = 790, BASE = 1070;               /* surface, pipe axis, section base */
+  const ground = x => YS - 10 - 14 * AK.fbm2(x * 0.004, 2.7, { octaves: 3 }) - 8 * Math.min(1, (x - XS) / 300);
+  const seabed = x => YP + 22 + 6 * AK.fbm2(x * 0.02, 0.4, { octaves: 3 });
+
+  /* room air and the lamp pool falling off left to right */
+  cx.fillStyle = P.room; cx.fillRect(0, 0, 1080, 1350);
+  AKSTUDY.pool(cx, 300, 760, 620, 360, P.pool, 0.55);
+
+  /* ---- the strata, as polygons from a seeded 1D fbm, darker by depth ---- */
+  const bandTops = [0, 70, 150, 250];
+  const bandCols = ['#4A4034', '#3B342B', '#302B25', '#25221E'];
+  const top = x => x < XS ? seabed(x) : ground(x);
+  bandTops.forEach((dt, i) => {
+    cx.fillStyle = bandCols[i];
+    cx.beginPath(); cx.moveTo(0, BASE);
+    for (let x = 0; x <= 1080; x += 4) {
+      const y = i === 0 ? top(x) : Math.max(top(x) + 6, YP + 30 + dt - 70 + 12 * AK.fbm2(x * 0.003, i * 1.9, { octaves: 3 }));
+      cx.lineTo(x, y);
+    }
+    cx.lineTo(1080, BASE); cx.closePath(); cx.fill();
+  });
+  /* sediment under the water reads cooler */
+  cx.save(); cx.beginPath(); cx.rect(0, 0, XS, BASE); cx.clip();
+  cx.globalCompositeOperation = 'color'; cx.fillStyle = 'rgba(26,37,48,0.75)'; cx.fillRect(0, 0, XS, BASE);
+  cx.restore();
+
+  /* ---- hatch at 45 and 135 degrees, pitch 9 px near the surface tightening to 5 px at the base ---- */
+  const bandsY = [[YS - 20, 790, 9], [790, 870, 8], [870, 950, 7], [950, 1010, 6], [1010, BASE, 5]];
+  cx.save();
+  cx.beginPath(); cx.moveTo(0, BASE); for (let x = 0; x <= 1080; x += 4) cx.lineTo(x, top(x) + 3); cx.lineTo(1080, BASE); cx.closePath(); cx.clip();
+  bandsY.forEach(([y0, y1, pitch], bi) => {
+    cx.save(); cx.beginPath(); cx.rect(0, y0, 1080, y1 - y0); cx.clip();
+    [1, -1].forEach(dir => {
+      if (dir < 0 && bi < 1) return;                    /* the second angle joins below the first band */
+      for (let x = -400; x < 1500; x += pitch) {
+        cx.strokeStyle = x < XS ? 'rgba(70,88,98,0.85)' : 'rgba(92,80,64,0.85)';
+        cx.lineWidth = 1.2;
+        cx.beginPath(); cx.moveTo(x, y1); cx.lineTo(x + dir * (y1 - y0), y0); cx.stroke();
+      }
+    });
+    cx.restore();
+  });
+  /* pebbles and grit in the soil */
+  for (let i = 0; i < 900; i++) {
+    const x = XS + rnd() * (1080 - XS), y = YS + rnd() * (BASE - YS);
+    if (y < ground(x) + 6) continue;
+    cx.fillStyle = `rgba(120,106,88,${0.15 + rnd() * 0.3})`; cx.beginPath(); cx.ellipse(x, y, 1 + rnd() * 3, 0.8 + rnd() * 1.8, rnd() * 3, 0, 6.283); cx.fill();
+  }
+  cx.restore();
+
+  /* ---- the water column, resin teal graded by depth, 400 silt particles ---- */
+  const wg = cx.createLinearGradient(0, YS, 0, YP + 30);
+  wg.addColorStop(0, '#54706F'); wg.addColorStop(1, '#16303A');
+  cx.fillStyle = wg; cx.beginPath(); cx.moveTo(0, YS);
+  cx.lineTo(XS, YS); for (let x = XS; x >= 0; x -= 4) cx.lineTo(x, seabed(x)); cx.closePath(); cx.fill();
+  for (let i = 0; i < 400; i++) {
+    const x = rnd() * XS, y = YS + 3 + rnd() * (YP + 18 - YS);
+    if (y > seabed(x) - 2) continue;
+    cx.fillStyle = `rgba(200,222,218,${0.12 + rnd() * 0.3})`; cx.beginPath(); cx.arc(x, y, 0.5 + rnd() * 1.3, 0, 6.283); cx.fill();
+  }
+  cx.strokeStyle = 'rgba(216,228,239,0.7)'; cx.lineWidth = 1.5;
+  cx.beginPath(); cx.moveTo(0, YS); cx.lineTo(XS, YS); cx.stroke();
+  /* the shore: the ground rises out of the water at about 2 miles */
+  cx.fillStyle = bandCols[0];
+  cx.beginPath(); cx.moveTo(XS - 26, seabed(XS - 26)); cx.quadraticCurveTo(XS - 8, YS + 4, XS, ground(XS)); cx.lineTo(XS + 4, YP + 40); cx.lineTo(XS - 26, YP + 40); cx.closePath(); cx.fill();
+  /* the ground's lit surface line */
+  cx.strokeStyle = 'rgba(216,228,239,0.55)'; cx.lineWidth = 1.5;
+  cx.beginPath(); for (let x = XS - 26; x <= 1080; x += 4) { const y = x < XS ? null : ground(x); if (y != null) (x <= XS + 2 ? cx.moveTo(x, y) : cx.lineTo(x, y)); } cx.stroke();
+
+  /* ---- the platform's legs at x 80, steel, standing to the seabed; topsides above ---- */
+  cx.fillStyle = P.steel;
+  [mx(0) + 2, mx(0) + 22].forEach(x => { cx.fillRect(x, YS - 46, 5, seabed(x) - (YS - 46)); });
+  cx.fillStyle = '#6E777E'; cx.fillRect(mx(0) - 8, YS - 50, 44, 5); cx.fillStyle = P.steel; cx.fillRect(mx(0) - 10, YS - 62, 48, 6);
+  cx.fillRect(mx(0) - 4, YS - 78, 14, 16); cx.fillRect(mx(0) + 16, YS - 72, 16, 10);
+  cx.strokeStyle = 'rgba(216,228,239,0.6)'; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(mx(0) - 10, YS - 62); cx.lineTo(mx(0) + 38, YS - 62); cx.stroke();
+
+  /* ---- the trench under the land, lit on its key (left) wall ---- */
+  const TW = 22 * 1.6;
+  cx.fillStyle = '#1D1A16';
+  cx.beginPath(); cx.moveTo(XS, ground(XS)); for (let x = XS; x <= XE; x += 6) cx.lineTo(x, YP - TW / 2); cx.lineTo(XE, YP + TW / 2 + 2); cx.lineTo(XS, YP + TW / 2 + 2); cx.closePath(); cx.fill();
+  /* backfill above the trench, looser: lighter stipple over the cut */
+  for (let i = 0; i < 1400; i++) {
+    const x = XS + rnd() * (XE - XS), g = ground(x), y = g + 2 + rnd() * (YP - TW / 2 - g - 2);
+    cx.fillStyle = `rgba(110,96,78,${0.2 + rnd() * 0.3})`; cx.fillRect(x, y, 1.5, 1.5);
+  }
+  cx.strokeStyle = '#2B4256'; cx.lineWidth = 2;
+  cx.beginPath(); cx.moveTo(XS, YP - TW / 2); cx.lineTo(XE, YP - TW / 2); cx.stroke();
+
+  /* ---- the pipe: three equal steel lines to milepost 3.7, then the white 12-inch run to 11.4 ---- */
+  [YP - 14, YP, YP + 14].forEach(y => {
+    const x0 = mx(0) + 12;
+    cx.fillStyle = P.steel; cx.fillRect(x0, y - 5, X37 - x0, 10);
+    cx.fillStyle = 'rgba(216,228,239,0.85)'; cx.fillRect(x0, y - 5, X37 - x0, 1);
+    cx.fillStyle = 'rgba(30,40,48,0.7)'; cx.fillRect(x0, y + 4, X37 - x0, 1);
+  });
+  /* the steel ends in caps; the white starts after a hair of daylight */
+  cx.fillStyle = '#6E777E'; cx.fillRect(X37 - 3, YP - 21, 3, 42);
+  cx.fillStyle = P.white; cx.fillRect(X37 + 1, YP - 11, XE - X37 - 1, 22);
+  cx.fillStyle = P.snow; cx.fillRect(X37 + 1, YP - 11, XE - X37 - 1, 2);
+  cx.fillStyle = P.label; cx.fillRect(X37 + 1, YP + 8, XE - X37 - 1, 3);
+  /* the trench lip occludes the pipe's top a hair at each girth weld: joints every 40 px */
+  cx.strokeStyle = 'rgba(169,182,194,0.55)'; cx.lineWidth = 1;
+  for (let x = X37 + 40; x < XE - 4; x += 40) { cx.beginPath(); cx.moveTo(x, YP - 10); cx.lineTo(x, YP + 10); cx.stroke(); }
+
+  /* ---- dimension brackets, technique 73, labels 12 px above ---- */
+  const BY = 612;
+  const bracket = (a, b) => {
+    cx.strokeStyle = P.snow; cx.lineWidth = 2;
+    cx.beginPath(); cx.moveTo(a, BY); cx.lineTo(b, BY); cx.stroke();
+    [a, b].forEach(x => { cx.beginPath(); cx.moveTo(x, BY - 8); cx.lineTo(x, BY + 8); cx.stroke();
+      cx.save(); cx.setLineDash([2, 4]); cx.strokeStyle = 'rgba(244,248,255,0.4)'; cx.lineWidth = 1; cx.beginPath(); cx.moveTo(x, BY + 10); cx.lineTo(x, YP - 24); cx.stroke(); cx.restore(); });
+  };
+  bracket(mx(0) + 1, X37 - 1); bracket(X37 + 1, XE - 1);
+  const sEx = document.getElementById('s-ex'), sNew = document.getElementById('s-new');
+  sEx.style.left = mx(0) + 'px'; sEx.style.top = (BY - 12 - 28) + 'px';
+  sNew.style.left = (XE - sNew.offsetWidth) + 'px'; sNew.style.top = (BY - 12 - 28) + 'px';
+
+  /* ---- milepost drop lines to the rail ---- */
+  cx.save(); cx.setLineDash([1, 5]); cx.strokeStyle = 'rgba(244,248,255,0.28)'; cx.lineWidth = 1;
+  [mx(0), XS, X37, XE].forEach(x => { cx.beginPath(); cx.moveTo(x, YP + 26); cx.lineTo(x, BASE); cx.stroke(); });
+  cx.restore();
+
+  /* ---- the plinth fascia carries the same route as the rail ---- */
+  AKSTUDY.fascia(cx, { seed: 7 });
+  AKSTUDY.table(cx, { scale: 2 });
+  AKSTUDY.rail(cx, { segs: [[0, 3.7, 'steel3'], [3.7, 11.4, 'white']], ticks: [[0, 'steel'], [2, 'steel'], [3.7, 'snow'], [11.4, 'white']] });
+
+  AKPOST.grade(cx, { w: 1080, h: 1350, exposure: 0, saturation: 1.0, contrast: 1.06, lift: [0.004, 0.008, 0.014], gain: [0.99, 1.0, 1.02], vignette: 0.18, grain: { amount: 0.035, size: 1, seed: AKSTUDY.SEED + 7 }, dither: true });
+
+  window.__akAssert = [{ what: 'three reused steel lines in section', expect: 3, points: [[230, YP - 14], [230, YP], [230, YP + 14]], unit: 'lines' }];
+  window.__akMotifs = [{ what: 'the steel-to-white joint at milepost 3.7', rect: [Math.round(X37 - 40), YP - 30, 80, 60] }];
+  window.__s07 = { steel: [mx(0), X37 - mx(0)], white: [X37, XE - X37], shore: XS };
+  return true;
+})();
+</script></body></html>

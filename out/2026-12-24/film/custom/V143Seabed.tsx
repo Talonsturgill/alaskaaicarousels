@@ -3,6 +3,7 @@ import React from 'react';
 import {H, W} from '../core';
 import type {Cam, FilmData, NShot} from '../core';
 import type {RScene} from '../World';
+import {RoomLight} from './V143Room';
 import {C, MONO_F, after, cl, easeInOut, easeOut, mix, toward, wordF} from './V143Common';
 
 type Props = {film: FilmData; shot: NShot; frame: number; cam: Cam; scene: RScene};
@@ -14,7 +15,7 @@ const V143Seabed: React.FC<Props> = ({film, shot, frame}) => {
   const hitF = wordF(film, 'l1', 'seafloor') + 3;
   const drag = easeInOut(toward(frame, hitF, 0.55));
   const settle = easeOut(after(frame, hitF, 0.9));
-  const ax = mix(330, 560, drag) + settle * 40;
+  const ax = mix(360, 600, drag) + settle * 40;
   const dig = mix(-4, -30, drag) - settle * 6; // fluke rotation, degrees
   const sink = mix(-6, 34, drag) + settle * 10;
   const z = mix(1.0, 1.07, easeInOut(t));
@@ -22,6 +23,7 @@ const V143Seabed: React.FC<Props> = ({film, shot, frame}) => {
   const labelOp = easeOut(after(frame, labelF, 0.3));
   const puff = cl((frame - hitF + 2) / 26);
   return (
+    <>
     <svg width={W} height={H} style={{position: 'absolute', left: 0, top: 0}}>
       <defs>
         <linearGradient id="v143water" x1="0" y1="0" x2="0" y2="1">
@@ -40,9 +42,9 @@ const V143Seabed: React.FC<Props> = ({film, shot, frame}) => {
           <circle key={i} cx={100 + ((i * 97 + frame * 0.8) % 880)} cy={360 + ((i * 53) % 380)} r={2 + (i % 3)} fill={C.key} opacity={0.12} />
         ))}
         {/* chain up to the floating unit, out of frame */}
-        <path d={`M ${ax - 150} ${BED - 8 + sink * 0.2} Q ${ax - 420} ${BED - 40} 70 380`} stroke={C.white} strokeWidth={6} fill="none" strokeDasharray="12 7" opacity={0.85} />
+        <path d={`M ${ax - 250} ${BED - 14 + sink * 0.3} Q ${ax - 420} ${BED - 40} 70 380`} stroke={C.white} strokeWidth={6} fill="none" strokeDasharray="12 7" opacity={0.85} />
         {/* the anchor: shank and fluke */}
-        <g transform={`translate(${ax},${BED + sink}) rotate(${dig})`}>
+        <g transform={`translate(${ax},${BED + sink * 1.6}) rotate(${dig}) scale(1.7)`}>
           <path d="M -150 -6 L 10 -6 L 10 6 L -150 6 Z" fill={C.whiteShade} />
           <path d="M -150 -10 L -132 -10 L -132 10 L -150 10 Z" fill={C.white} />
           <path d="M -40 0 L 120 -60 L 150 4 L 20 44 Z" fill={C.white} stroke={C.whiteShade} strokeWidth={3} />
@@ -61,6 +63,8 @@ const V143Seabed: React.FC<Props> = ({film, shot, frame}) => {
       <text x={540} y={420} fill={C.snow} fontFamily={MONO_F} fontSize={48} fontWeight={600} textAnchor="middle" opacity={labelOp}>DRAG EMBEDMENT TYPE</text>
       <text x={540} y={480} fill={C.label} fontFamily={MONO_F} fontSize={36} textAnchor="middle" opacity={labelOp * 0.9}>SECTION, NOT TO SCALE</text>
     </svg>
+    <RoomLight frame={frame} top={1150} />
+    </>
   );
 };
 export default V143Seabed;

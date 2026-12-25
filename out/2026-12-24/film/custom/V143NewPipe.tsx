@@ -5,6 +5,7 @@ import React from 'react';
 import {H, W} from '../core';
 import type {Cam, FilmData, NShot} from '../core';
 import type {RScene} from '../World';
+import {RoomLight} from './V143Room';
 import {C, MONO_F, SANS, after, backOut, cl, easeInOut, easeOut, mix, toward, wordF} from './V143Common';
 
 type Props = {film: FilmData; shot: NShot; frame: number; cam: Cam; scene: RScene};
@@ -12,9 +13,10 @@ type Props = {film: FilmData; shot: NShot; frame: number; cam: Cam; scene: RScen
 const GY = 640;
 
 const Section: React.FC<{film: FilmData; frame: number; t: number}> = ({film, frame, t}) => {
-  const milesF = wordF(film, 'l5', 'miles') + 2;
-  const draw = easeInOut(toward(frame, milesF, 1.35));
-  const lab = easeOut(after(frame, milesF + 8, 0.3));
+  const milesF = wordF(film, 'l5', 'miles');
+  const drawF = wordF(film, 'l5', 'seven', 2) + 4;
+  const draw = easeInOut(toward(frame, drawF, 1.1));
+  const lab = easeOut(after(frame, milesF, 0.25));
   const x0 = 250;
   const x1 = mix(x0, 1000, draw);
   const px = mix(0, -24, easeInOut(t));
@@ -100,6 +102,7 @@ const JointEnd: React.FC<{film: FilmData; frame: number; t: number}> = ({film, f
 const V143NewPipe: React.FC<Props> = ({film, shot, frame}) => {
   const t = (frame - shot.from) / Math.max(1, shot.dur);
   return (
+    <>
     <svg width={W} height={H} style={{position: 'absolute', left: 0, top: 0}}>
       <rect width={W} height={H} fill={C.room} />
       <rect x={0} y={0} width={W} height={1300} fill={C.wall} opacity={0.5} />
@@ -108,6 +111,8 @@ const V143NewPipe: React.FC<Props> = ({film, shot, frame}) => {
         {shot.shot_id === 's5-a' ? 'ROUTE NOT DRAWN, LENGTH ONLY' : 'PIPE JOINT, TYPE SHOWN'}
       </text>
     </svg>
+    <RoomLight frame={frame} top={1150} />
+    </>
   );
 };
 export default V143NewPipe;
