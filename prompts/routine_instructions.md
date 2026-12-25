@@ -74,9 +74,14 @@ here keeps the work and the quality exactly as they are and removes the waste.
    percent of what the run has spent so far, the round it is on is the cap, so the next score ships the
    best plan or cut (`released_why` says so). Every review loop outside the room (the copy chamber's
    caption rounds, PHASE 8's pixel and flow rounds, the deck Reel's
-   rounds) runs `python3 scripts/run_cost.py review-room` before any round past the first. "AT CAP"
+   rounds) runs `python3 scripts/run_cost.py review-room --run-dir out/<date>` before any round past the
+   first, and the deck's flow critic runs it with `--for flow`. "AT CAP"
    means ship the best version you have and start no more review. It never stops a run, never skips a
-   post and always exits 0. Quality comes from the first draft: write it to pass on its own.
+   post and always exits 0. Quality comes from the first draft: write it to pass on its own. THE DECK'S
+   FLOW CRITIC HAS A RESERVE (2026-12-24, weekly pass): until `out/<date>/flow_review.json` is written,
+   every other review round, film scores in the room included, stops three points under the cap, so the
+   one reader that grades the art across frames is never the round the cap cuts (it was, on December
+   22nd, 23rd and 24th). The cap itself never moves.
 11. **The main session directs, and a fresh `phase-runner` does the work (owner, December 17th, 2026:
    about $250 a night for all four runs, quality held).** On December 17th the main session made 493
    calls, each re-reading 90K to 760K tokens of its own history, and about three quarters of its spend

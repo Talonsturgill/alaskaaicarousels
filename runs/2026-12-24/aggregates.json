@@ -1,0 +1,166 @@
+{
+  "run_date": "2026-12-24",
+  "note": "No slide sums, counts across claims or spans dates. Every printed figure is quoted from one claim (from_claim), and 'All six' on slide 05 is the six pipelines C29 states, declared as a subset.",
+  "aggregates": [
+    {
+      "kind": "from_claim",
+      "slide": 1,
+      "text": "Up to 30 anchors. About 250 acres. Not built yet.",
+      "fragment": "30 anchors",
+      "member": "C27",
+      "note": "up to 30 drag-embedment anchors, quoted"
+    },
+    {
+      "kind": "from_claim",
+      "slide": 1,
+      "text": "Up to 30 anchors. About 250 acres. Not built yet.",
+      "fragment": "250 acres",
+      "member": "C27",
+      "note": "about 250 acres of seafloor, quoted"
+    },
+    {
+      "kind": "from_claim",
+      "slide": 2,
+      "text": "An import terminal that floats, about 2 miles off West Foreland.",
+      "fragment": "2 miles",
+      "member": "C26",
+      "note": "about 2 miles offshore of the West Foreland, quoted"
+    },
+    {
+      "kind": "from_claim",
+      "slide": 3,
+      "text": "The Osprey Platform is existing steel. The floating unit, its up to 30 drag-embedment anchors and about 250 acres of anchored seafloor are still on paper.",
+      "fragment": "30 drag-embedment anchors",
+      "member": "C27",
+      "note": "quoted"
+    },
+    {
+      "kind": "from_claim",
+      "slide": 3,
+      "text": "The Osprey Platform is existing steel. The floating unit, its up to 30 drag-embedment anchors and about 250 acres of anchored seafloor are still on paper.",
+      "fragment": "250 acres",
+      "member": "C27",
+      "note": "quoted"
+    },
+    {
+      "kind": "from_claim",
+      "slide": 3,
+      "text": "About 250 acres",
+      "fragment": "250 acres",
+      "member": "C27",
+      "note": "ring dimension call, quoted"
+    },
+    {
+      "kind": "from_claim",
+      "slide": 5,
+      "text": "Six old pipelines, reused.",
+      "fragment": "Six old pipelines",
+      "member": "C29",
+      "note": "C29's verified value is '6 existing pipelines': three subsea plus three onshore, both sets in its claim text"
+    },
+    {
+      "kind": "subset",
+      "slide": 5,
+      "text": "Three existing subsea lines run about 2 miles to shore. Three existing onshore lines carry on for about 1.7 miles more. All six are already in the water or the ground.",
+      "fragment": "All six",
+      "member": "C29",
+      "basis": "All six means every one of the six existing lines C29 names (three subsea, three onshore); the notice states the two sets of three in prose and no (1)..(6) enumeration exists, and C29's verified value carries the 6."
+    },
+    {
+      "kind": "from_claim",
+      "slide": 5,
+      "text": "Three existing subsea lines run about 2 miles to shore. Three existing onshore lines carry on for about 1.7 miles more. All six are already in the water or the ground.",
+      "fragment": "Three existing subsea lines",
+      "member": "C29",
+      "note": "three existing subsea pipelines, quoted"
+    },
+    {
+      "kind": "from_claim",
+      "slide": 5,
+      "text": "Three existing subsea lines run about 2 miles to shore. Three existing onshore lines carry on for about 1.7 miles more. All six are already in the water or the ground.",
+      "fragment": "2 miles",
+      "member": "C29",
+      "note": "three approximately 2-mile-long subsea pipelines, quoted"
+    },
+    {
+      "kind": "from_claim",
+      "slide": 5,
+      "text": "Three existing subsea lines run about 2 miles to shore. Three existing onshore lines carry on for about 1.7 miles more. All six are already in the water or the ground.",
+      "fragment": "Three existing onshore lines",
+      "member": "C29",
+      "note": "three existing onshore pipelines, quoted"
+    },
+    {
+      "kind": "from_claim",
+      "slide": 5,
+      "text": "Three existing subsea lines run about 2 miles to shore. Three existing onshore lines carry on for about 1.7 miles more. All six are already in the water or the ground.",
+      "fragment": "1.7 miles",
+      "member": "C29",
+      "note": "C29's approximately 1.7-mile onshore lines, quoted"
+    },
+    {
+      "kind": "from_claim",
+      "slide": 6,
+      "text": "Then 7.7 miles of new 12-inch pipe.",
+      "fragment": "7.7 miles",
+      "member": "C28",
+      "note": "C28's approximately 7.7-mile line, quoted"
+    },
+    {
+      "kind": "from_claim",
+      "slide": 7,
+      "text": "About 3.7 miles of the route is pipe already in the water or the ground. The 7.7 miles past milepost 3.7 would be new, and so would the ship and every anchor.",
+      "fragment": "3.7 miles",
+      "member": "C28",
+      "note": "C28's own start milepost ('from mileposts 3.7'), the end of C29's existing onshore lines; the milepost the notice prints, not a re-summed 2 plus 1.7"
+    },
+    {
+      "kind": "from_claim",
+      "slide": 7,
+      "text": "About 3.7 miles of the route is pipe already in the water or the ground. The 7.7 miles past milepost 3.7 would be new, and so would the ship and every anchor.",
+      "fragment": "7.7 miles",
+      "member": "C28",
+      "note": "C28's approximately 7.7-mile new line, quoted"
+    },
+    {
+      "kind": "from_claim",
+      "slide": 8,
+      "text": "up to 30 anchors, about 250 acres",
+      "fragment": "30 anchors",
+      "member": "C27",
+      "note": "quoted"
+    },
+    {
+      "kind": "from_claim",
+      "slide": 8,
+      "text": "up to 30 anchors, about 250 acres",
+      "fragment": "250 acres",
+      "member": "C27",
+      "note": "quoted"
+    },
+    {
+      "kind": "from_claim",
+      "slide": 8,
+      "text": "12-inch, 7.7 mi, milepost 3.7 to 11.4",
+      "fragment": "7 to 11",
+      "member": "C28",
+      "note": "not a date span: mileposts 3.7 to 11.4 from C28's verbatim, quoted"
+    },
+    {
+      "kind": "from_claim",
+      "slide": 8,
+      "text": "About 421 acres of land and seabed used in construction",
+      "fragment": "421 acres",
+      "member": "C30",
+      "note": "quoted"
+    },
+    {
+      "kind": "from_claim",
+      "slide": 8,
+      "text": "About 534 acres kept for operation",
+      "fragment": "534 acres",
+      "member": "C30",
+      "note": "quoted from the claim text"
+    }
+  ]
+}

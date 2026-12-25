@@ -3799,7 +3799,14 @@ def main():
                 # 2026-11-27, weekly pass: No.126 08's stripe and side glass on
                 # the body's bevelled faces, an earlier brass body on its type
                 # bed; the flow critic's cause d on four of six runs that week.
-                res["warns"].append(
+                # A FAIL since 2026-12-24 (weekly pass): as a WARN it shipped on
+                # 3 frames of No.142 (2026-12-22, slides 01, 06, 09) and on
+                # No.131 (2026-12-04), and No.142's scorer charged "three
+                # z-fights remain" on 01 to art after the craft cycle (6 to 6).
+                # The finding is read from geometry and exact where it speaks;
+                # the cure is a 0.5 percent nudge or polygonOffset, and flush
+                # faces that are meant still opt out with userData.coplanar.
+                res["fails"].append(
                     "coplanar faces z-fight: %s (%s %s) and %s (%s %s) both have a flat face "
                     "on the same %s plane over %s of the smaller face, so the depth test "
                     "dithers the two colours into streaks or speckle that critics read as "

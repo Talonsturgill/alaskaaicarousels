@@ -147,6 +147,11 @@ const DATA = await p.evaluate(() =>
    ================================================================== */
 head(`A. all ${DATA.q.length} catalogued questions`);
 const expand = (entry) => {
+  // A line with no bar is "t.n", template t of DATA.qt for row n.
+  if (entry.indexOf('|') === -1 && DATA.qt) {
+    const dot = entry.indexOf('.');
+    entry = DATA.qt[+entry.slice(0, dot)] + ':#' + entry.slice(dot + 1);
+  }
   const bar = entry.indexOf('|');
   let q = entry.slice(0, bar);
   let route = entry.slice(bar + 1);
@@ -256,7 +261,10 @@ const Q = [
   ['what changed on the kenai school policy', { kick: /CHANGED|LAST MOVED/, top: ID('kpbsd-ai-policy-package') }],
   ['what are the sources for the terra energy grant', { kick: /SOURCE/, top: ID('terra-energy-center-doe-grant') }],
   ['what happens next with the aklng tax bill', { kick: /HAPPENS NEXT/, top: ID('aklng-tax-bill-second-special-session') }],
-  ['what kind of decision is the dmv one', { kick: /TYPE/, top: ID('dmv-automated-compliance-rfi') }],
+  // Two DMV decisions from December 24th (the commercial license RFI and the
+  // knowledge test bid), so the question names which one.
+  ['what kind of decision is the dmv commercial license one', { kick: /TYPE/, top: ID('dmv-automated-compliance-rfi') }],
+  ['what kind of decision is the dmv driver test', { kick: /TYPE/, top: ID('dmv-knowledge-test-ai-monitoring') }],
   ['when did the stak lease start', { kick: /TRACKED SINCE/, top: ID('adl-422741-stak-north-slope-lease') }],
   ['tell me about the oklo reactor', { top: ID('eielson-oklo-microreactor') }],
   ['why does the ratepayer pledge matter', { top: ID('ratepayer-protection-pledge-alaska-utilities') }],
@@ -387,7 +395,7 @@ const Q = [
   ['aidea', { min: 3, lead: /3 decisions match AIDEA/ }],
   ['aidea houston', { top: ID('aidea-houston-industrial-park') }],
   ['aklng', { top: ID('aklng-tax-bill-second-special-session') }],
-  ['dmv', { top: ID('dmv-automated-compliance-rfi') }],
+  ['dmv', { min: 2 }],
   ['jber', { min: 1 }],
   ['500 comments', { min: 1 }],
 

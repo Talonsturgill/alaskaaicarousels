@@ -826,6 +826,127 @@ export function init(THREE) {
     return m;
   };
 
+  /* AKT.contactShadow (2026-12-24, weekly pass): a soft cast measured from the
+   * object's own shape where it meets the ground, with no shadow map. The
+   * three.js webgl_shadow_contact recipe (https://threejs.org/examples/
+   * webgl_shadow_contact.html; drei ContactShadows), re-implemented here with
+   * no addon: an orthographic camera at the ground looks UP through `height`
+   * scene units, renders only `target` (layer 31) with a depth material whose
+   * alpha is (1 - depth) x darkness, so what touches the ground prints darkest
+   * and what stands `height` above it prints nothing; two separable 9-tap blur
+   * passes (blur, then blur x 0.4) soften it; a ground-plane decal carries it.
+   * Why: the scorer's "floats / no contact shadow" theme reached 2 real runs in
+   * the week to December 24th (No.142 06's hanging tyre and 08's stake, No.143
+   * 04's fluke), the trigger the 2026-11 FIELD_NOTES park named. AKT.contactAO
+   * is a footprint blob that ignores shape; this reads the shape: each tyre
+   * gets its own pad, a stake its own point.
+   *   AKT.contactShadow(R, target, {y: 0, height: 0.5, blur: 3.5, darkness: 1.2,
+   *     opacity: 0.85, pad: 1.5, res: 512})  -> the decal mesh (already added)
+   * Static: it renders once, so call it after the target is posed and before
+   * AKT.snapshot. Lift: the decal sits y + 0.002 to stay off the ground plane
+   * (and polygonOffset keeps it out of the coplanar audit's way). Verified by
+   * tests/akthree_contact_shadow_verify.py. */
+  AKT.contactShadow = function (R, target, o) {
+    o = o || {};
+    const r = R.renderer, LAYER = 31;
+    target.updateMatrixWorld(true);
+    const bb = new THREE.Box3().setFromObject(target);
+    if (bb.isEmpty()) return null;
+    const y = o.y != null ? o.y : 0;
+    const pad = o.pad != null ? o.pad : 1.5;
+    const size = Math.max(bb.max.x - bb.min.x, bb.max.z - bb.min.z) * pad;
+    const cx = (bb.min.x + bb.max.x) / 2, cz = (bb.min.z + bb.max.z) / 2;
+    const height = o.height != null ? o.height : Math.max(0.05, (bb.max.y - y) * 0.35);
+    const res = o.res || 512;
+    const blur = o.blur != null ? o.blur : 3.5;
+    const darkness = o.darkness != null ? o.darkness : 1.2;
+    const opt = { generateMipmaps: false, depthBuffer: true };
+    const rtA = new THREE.WebGLRenderTarget(res, res, opt);
+    const rtB = new THREE.WebGLRenderTarget(res, res, opt);
+    const cam = new THREE.OrthographicCamera(-size / 2, size / 2, size / 2, -size / 2, 0, height);
+    cam.position.set(cx, y, cz);
+    cam.up.set(0, 0, 1);
+    cam.lookAt(cx, y + 1, cz);   // looking up; screen right = world +x, screen up = world +z
+    cam.layers.set(LAYER);
+    cam.updateMatrixWorld(true);
+    const depthMat = new THREE.MeshDepthMaterial();
+    depthMat.side = THREE.DoubleSide;
+    depthMat.depthTest = false; depthMat.depthWrite = false;
+    depthMat.userData.darkness = { value: darkness };
+    depthMat.onBeforeCompile = (sh) => {
+      sh.uniforms.darkness = depthMat.userData.darkness;
+      sh.fragmentShader = 'uniform float darkness;\n' + sh.fragmentShader.replace(
+        'gl_FragColor = vec4( vec3( 1.0 - fragCoordZ ), opacity );',
+        'gl_FragColor = vec4( vec3( 0.0 ), ( 1.0 - fragCoordZ ) * darkness );');
+    };
+    const blurMat = new THREE.ShaderMaterial({
+      uniforms: { tDiffuse: { value: null }, dir: { value: new THREE.Vector2() } },
+      vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }',
+      fragmentShader: 'uniform sampler2D tDiffuse; uniform vec2 dir; varying vec2 vUv;\n' +
+        'void main(){ vec4 s = vec4(0.0);\n' +
+        ' s += texture2D(tDiffuse, vUv - 4.0*dir) * 0.051; s += texture2D(tDiffuse, vUv - 3.0*dir) * 0.0918;\n' +
+        ' s += texture2D(tDiffuse, vUv - 2.0*dir) * 0.12245; s += texture2D(tDiffuse, vUv - dir) * 0.1531;\n' +
+        ' s += texture2D(tDiffuse, vUv) * 0.1633;\n' +
+        ' s += texture2D(tDiffuse, vUv + dir) * 0.1531; s += texture2D(tDiffuse, vUv + 2.0*dir) * 0.12245;\n' +
+        ' s += texture2D(tDiffuse, vUv + 3.0*dir) * 0.0918; s += texture2D(tDiffuse, vUv + 4.0*dir) * 0.051;\n' +
+        ' gl_FragColor = s; }',
+      depthTest: false, depthWrite: false });
+    const quadScene = new THREE.Scene();
+    const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), blurMat);
+    quad.frustumCulled = false;
+    quadScene.add(quad);
+    const quadCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+    // render state to restore
+    const prev = { rt: r.getRenderTarget(), alpha: r.getClearAlpha(), color: new THREE.Color(),
+      bg: R.scene.background, over: R.scene.overrideMaterial, auto: r.autoClear };
+    r.getClearColor(prev.color);
+    const masks = [];
+    target.traverse((m) => { masks.push([m, m.layers.mask]); m.layers.enable(LAYER); });
+    try {
+      R.scene.background = null;
+      R.scene.overrideMaterial = depthMat;
+      r.autoClear = true;
+      r.setClearColor(0x000000, 0);
+      r.setRenderTarget(rtA); r.clear();
+      r.render(R.scene, cam);
+      R.scene.overrideMaterial = prev.over;
+      const pass = (amount) => {
+        blurMat.uniforms.tDiffuse.value = rtA.texture;
+        blurMat.uniforms.dir.value.set(amount / 256, 0);
+        r.setRenderTarget(rtB); r.clear(); r.render(quadScene, quadCam);
+        blurMat.uniforms.tDiffuse.value = rtB.texture;
+        blurMat.uniforms.dir.value.set(0, amount / 256);
+        r.setRenderTarget(rtA); r.clear(); r.render(quadScene, quadCam);
+      };
+      pass(blur);
+      pass(blur * 0.4);
+    } finally {
+      for (const [m, mask] of masks) m.layers.mask = mask;
+      R.scene.background = prev.bg;
+      R.scene.overrideMaterial = prev.over;
+      r.autoClear = prev.auto;
+      r.setClearColor(prev.color, prev.alpha);
+      r.setRenderTarget(prev.rt);
+    }
+    rtB.dispose(); blurMat.dispose(); depthMat.dispose(); quad.geometry.dispose();
+    const decal = new THREE.Mesh(new THREE.PlaneGeometry(size, size),
+      new THREE.MeshBasicMaterial({ map: rtA.texture, transparent: true, depthWrite: false,
+        opacity: o.opacity != null ? o.opacity : 0.85, polygonOffset: true,
+        polygonOffsetFactor: -1, polygonOffsetUnits: -1, toneMapped: false }));
+    // The capture's screen right is world +x and its screen up world +z. A plane
+    // laid flat with rotation.x = -PI/2 runs its v along -z, so scale.y = -1
+    // turns v to +z (three flips the winding for a mirrored matrix).
+    decal.rotation.x = -Math.PI / 2;
+    decal.scale.y = -1;
+    decal.position.set(cx, y + 0.002, cz);
+    decal.renderOrder = 1;
+    decal.castShadow = false; decal.receiveShadow = false;
+    decal.userData.coplanar = true;
+    decal.name = 'contactShadow';
+    R.scene.add(decal);
+    return decal;
+  };
+
   // THE DECK'S PAPER GRAMMAR, PROJECTED (2026-08-15). Returns the four ground
   // corners of a flat sheet in screen space so a slide can stroke its outline
   // in SVG: SOLID for a record that was fetched and read, DASHED for one that

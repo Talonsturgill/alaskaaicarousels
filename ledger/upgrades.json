@@ -4282,6 +4282,64 @@
    "verification": "python3 tests/test_owner_rules.py: 37 tests OK (3 failures before, all round-cap, all cured by the env alone). No gate or rule changed.",
    "rollback": "revert the upgrade(2026-12-23) commit",
    "commit": "73e2e435a"
+  },
+  {
+   "run_date": "2026-12-24",
+   "kind": "fix",
+   "area": "scripts/run_cost + director_room",
+   "change": "The deck's flow critic has a reserve inside the review cap: until out/<date>/flow_review.json exists, every review round other than `review-room --for flow` (pixel, caption, and film scores in director_room, which reads the date from the edition) is AT CAP at 7 percent instead of 10. The flow critic keeps the full 10 percent; no limit is ever above REVIEW_CAP. Routine item 10 names --for flow and --run-dir.",
+   "trigger": "Queue 'review cap ordering', repeat 2 (3 runs: No.141, No.142, No.143): the flow critic was skipped AT CAP on all three, video-judge $14.23 of No.143's $23.27 review; the week digest's flow critic cause tables read zero because no flow critic ran, which hides the art theme itself.",
+   "files": [
+    "scripts/run_cost.py",
+    "scripts/director_room.py",
+    "prompts/routine_instructions.md"
+   ],
+   "verification": "python3 scripts/run_cost.py --self-test (new: film at 8 percent AT CAP while owed, no run dir holds the reserve, flow open at 8, released once flow_review.json exists, everything AT CAP at 10, no limit above the cap); python3 scripts/director_room.py --self-test passed (new reserve cases); python3 -m pytest -q tests/test_owner_rules.py 37 passed; runbook_split --check current.",
+   "rollback": "revert the upgrade(2026-12-24) commit",
+   "commit": "389491ef5"
+  },
+  {
+   "run_date": "2026-12-24",
+   "kind": "fix",
+   "area": "engine/qa",
+   "change": "qa.py: AKT.audit's coplanar finding (two opaque meshes with a flat face on the same plane, facing the same way) is a FAIL, not a WARN. Opt-outs unchanged: polygonOffset, depthWrite false, userData.coplanar.",
+   "trigger": "Artwork craft, trend_check top stale offender (weakest 2 of 7, 4 of 10). The coplanar WARN shipped on 3 frames of No.142 (2026-12-22 slides 01, 06, 09) and on No.131 (2026-12-04); No.142's scorer charged 'three z-fights remain' on 01 to art after the craft cycle (art 6 to 6).",
+   "files": [
+    ".claude/skills/carousel-engine/qa.py",
+    ".claude/skills/carousel-engine/SKILL.md",
+    "tests/akthree_coplanar_verify.py"
+   ],
+   "verification": "python3 tests/akthree_coplanar_verify.py ALL HOLD: the three reconstructions (No.126 flush stripe, brass bed, yawed group) now FAIL and the four clean cases stay clean; render+qa on out/2026-12-24/slides and examples/demo-deck: 0 fails.",
+   "rollback": "revert the upgrade(2026-12-24) commit",
+   "commit": "389491ef5"
+  },
+  {
+   "run_date": "2026-12-24",
+   "kind": "improvement",
+   "area": "assets/js akthree",
+   "change": "AKT.contactShadow(R, target, {height, blur, darkness, opacity, pad, res}): the target is rendered from below by an orthographic camera at the ground on layer 31 through a depth material whose alpha is (1 - depth) x darkness, blurred in two separable 9-tap passes (blur, then 0.4 x blur), and laid on a ground decal (polygonOffset, userData.coplanar). About 110 lines of vanilla three, no addon, render state restored. Additive: no existing slide's pixels move.",
+   "trigger": "Scorer theme 'no contact shadow, or an object that floats' on 3 of 3 runs by word match, 2 real on reading (No.142 06 tyre and 08 stake, No.143 04 fluke); the unblock condition of the 2026-11 FIELD_NOTES park (two runs). Source: https://threejs.org/examples/webgl_shadow_contact.html (read from the three.js repo).",
+   "files": [
+    "assets/js/akthree.js",
+    ".claude/skills/carousel-engine/SKILL.md",
+    "tests/akthree_contact_shadow_verify.py"
+   ],
+   "verification": "python3 tests/akthree_contact_shadow_verify.py ALL HOLD: the grounded cube's quadrant darkens (max 84 levels), the sphere floating 1.0 above with height 0.5 gets nothing (max 0), the left quarter is untouched, the decal never lightens, qa raises no coplanar finding and no page error; looked at the pair, the pad sits centred under the cube. Re-render of out/2026-12-24/slides with the new akthree.js: the six GPU frames (01, 03, 04, 05, 06, 09) are pixel-identical to the shipped renders (max diff 0); qa 0 fails, the same two motif warns as the shipped machine_qa; examples/demo-deck qa 0 fails.",
+   "rollback": "revert the upgrade(2026-12-24) commit",
+   "commit": "389491ef5"
+  },
+  {
+   "run_date": "2026-12-24",
+   "kind": "fix",
+   "area": "scripts/director_room",
+   "change": "`submit plan` is accepted in round animatic: a plan changed before its animatic is measured is validated like any other, the round stays animatic and no review round is spent or skipped. With `revoice` (back to the voice) this gives the room a CLI route back for every case the queue item names.",
+   "trigger": "Queue 'director_room: no CLI route back', repeat 2 (No.136, No.140, No.141): No.140 velocity-2's animatic was refused for a label not in the signed brief and `submit plan` was refused in round animatic, so the producer resubmitted the same animatic until the three-refusal release.",
+   "files": [
+    "scripts/director_room.py"
+   ],
+   "verification": "python3 scripts/director_room.py --self-test passed, new case 'a plan changed before its animatic is measured is accepted in round animatic, no round spent'; tests/test_owner_rules.py 37 passed.",
+   "rollback": "revert the upgrade(2026-12-24) commit",
+   "commit": "389491ef5"
   }
  ],
  "scan_log": [
@@ -4886,6 +4944,13 @@
    "searches": "4 searches, 4 fetches (Skia SkPDFBitmap.cpp m138; Playwright Python page.pdf reference, two pages; pdfa.org jpegli article refused 403)",
    "found": "Skia's PDF backend JPEG-encodes a bitmap only when it is opaque (serialize_image: encodeJPEG && quality <= 100 && isOpaque), else lossless Flate with a Flate SMask (https://skia.googlesource.com/skia/+/chrome/m138/src/pdf/SkPDFBitmap.cpp): the root cause of the 41 MB PDF, so the fix re-encodes the colour stream after print and keeps the mask. Playwright page.pdf has had tagged (accessible PDF) and outline options since v1.42 (https://playwright.dev/python/docs/api/class-page); the installed 1.63 supports both. jpegli in PDF could not be read (403).",
    "outcome": "applied (alpha colour JPEG in assemble.py, root cause confirmed in Skia source); parked: page.pdf tagged=True (FIELD_NOTES 2026-12-23 candidate, the per-page merge would drop the structure tree)"
+  },
+  {
+   "run_date": "2026-12-24",
+   "focus": "(c) generative and procedural technique portable to offline Canvas/three, narrowed to ground contact shadows. Legal and distinct from the last three logged foci: 2026-12-23 (e), 2026-12-15 (a), 2026-12-07 (f) (last (c) 2026-11-27). Chosen on relevance: the scorer's floats theme reached the two-run unblock of the 2026-11 park.",
+   "searches": "1 search, 1 fetch (three.js examples/webgl_shadow_contact.html from the repo); time went to the week's themes",
+   "found": "The three.js contact shadow recipe (ortho camera from below, depth alpha (1-z) x darkness, two separable blur passes at blur and 0.4 x blur, 512 px targets); WebGPU/TSL ContactOcclusion and screen-space contact shadow plugins exist but need WebGPU or addons.",
+   "outcome": "applied (AKT.contactShadow, vanilla, no addon); parked: SSAO/GTAO and TSL ContactOcclusion (WebGPU only, not in the offline r170 bench)"
   }
  ]
 }

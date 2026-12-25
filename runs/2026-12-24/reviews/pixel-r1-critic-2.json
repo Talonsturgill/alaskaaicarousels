@@ -1,0 +1,92 @@
+[
+  {
+    "slide": 3,
+    "verdict": "revise",
+    "encoding_reads": "no, at 432 px the white ship and legs read, but the 30 anchor tokens render mid-grey metallic like the platform and the platform is a 25 px dark block, so the 'one steel thing against white' claim only lands once 'THERE NOW' and 'ON PAPER ONLY' are read (cause: value/hue on the tokens, scale on the platform).",
+    "transcription": [
+      "03 / 09",
+      "The platform is already there.",
+      "The ship is not.",
+      "The Osprey Platform is existing steel. The floating unit, its up to 30 drag-embedment anchors and about 250 acres of anchored seafloor are still on paper.",
+      "ABOUT 250 ACRES",
+      "ON PAPER ONLY",
+      "THERE NOW",
+      "PLATFORM",
+      "ANCHOR SPREAD, AREA TO SCALE, LAYOUT SCHEMATIC",
+      "COMMENTS CLOSE JANUARY 15TH",
+      "alaskaaihq.com"
+    ],
+    "transcription_diffs": [],
+    "frame_causes": {
+      "b": {"ok": false, "object": "the dashed 250-acre ring with the white FSRU and 30 anchor legs at its centre", "where": "x 290-875, y 448-962", "why": "The plan says matte white tokens and hull lit by the key. The hull is lit and casts, but all 30 tokens render as grey metallic diamonds with dark halos (tile r2c1 top right, r2c2 top left, r3c1 top right), so the plan's material did not survive. The ring is a flat 2D dash decal with no lit face. The best-modelled object on the frame is the small platform, not the largest one."},
+      "c": {"ok": false, "where": "y 1160-1350, full width; tray at x 25-327, y 906-978", "why": "4a puts the felt parts tray at y 1150-1240. It was built at y 906-978 on the slate instead. Below a hard edge at y 1160 the band is flat near-black (r3c1, r3c2) carrying only the tag, ticker and fixture. That is about 190 px with no event and it is not a declared quiet zone. The cut face (y 1006-1070) has 5 flat white trapezoid 'flukes' pasted on top of the sediment strip rather than buried with lit edges."},
+      "d": {"ok": false, "where": "tiles r3c1 and r3c2, y 1160 full width; r3c1 x 120-145, y 1075-1088", "why": "A hard horizontal seam at design y 1160 where the navy fascia fill meets the black ground, cut straight across the frame (machine QA's 'ground ends inside the picture' at x 0.04, y 0.97 is the same defect). The flukes in the cut face are flat polygons with no shading, laid across the hatch rather than embedded in it. Hatch pitch is otherwise clean, with no stair-stepping on the ring dashes or legs."}
+    },
+    "checklist_results": [
+      {"item": "exactly 30 tokens on the ring and 30 empty pockets in the tray", "pass": true},
+      {"item": "steel versus white reads at 432 px", "pass": false},
+      {"item": "the ring is a complete closed dashed circle", "pass": true},
+      {"item": "legend cubes cast visible contact shadows on the lip", "pass": true},
+      {"item": "body text clear of the ring by 24 px", "pass": true},
+      {"item": "gold only on the ticker", "pass": true}
+    ],
+    "issues": [
+      {"severity": "major", "where": "30 anchor tokens on the ring, x 385-770, y 450-955", "problem": "Tokens render grey and metallic (the steel material, or white under a heavy contact-shadow pool) so they read as steel, the same value as the platform. That breaks the wordless claim and the CRAFT PLAN 'matte white tokens'.", "fix": "Give the token InstancedMesh the FSRU material (MeshStandardMaterial #E3E8EB, roughness 0.9, metalness 0, the same [1.5,1.6,1.74] albedo lift) and cut the token contact-shadow pool alpha to about 0.35 so the lit top face holds L* 80 or more."},
+      {"severity": "major", "where": "steel platform, x 695-785, y 560-660", "problem": "The one steel object is the smallest object in the model, about 25 px at the thumb, and dark slate rather than readable steel. The claim's 'one thing' does not dominate.", "fix": "Scale the platform group 1.4x about its centre, move it to world x so it projects around (720, 640) clear of the NE leg fan, and raise the steel to metalness 0.85, roughness 0.45 with the #8C969E base so the key gives a specular top-deck face."},
+      {"severity": "major", "where": "lower band y 1070-1350, tray x 25-327 y 906-978", "problem": "The parts tray sits in the slate field (breaking the 80 px left margin at x 25) instead of at y 1150-1240 as 4a says. The band under the y 1160 seam is flat black.", "fix": "Move the tray mesh so it projects to x 120-520, y 1150-1240, in front of the cut face with DOF blur sigma 3, and extend the slate/table plane past the frustum (or set FogExp2 so its edge never shows) so the y 1160 step disappears. Keep the tag/ticker on top of the defocused tray, which must stay dark enough for 4.5:1."},
+      {"severity": "major", "where": "cut face, y 1006-1070, five white trapezoids at x 55-820", "problem": "The 'buried flukes' are flat unshaded white chevrons sitting on the top of the hatch band, with no lit upper edge and no sediment over them.", "fix": "Draw each fluke as a shaded wedge whose top edge is the lit #E3E8EB arris and whose lower body is overlaid by sediment hatch at 0.6. Sink them 8 px below the resin/sediment line, or render them in the three.js cut-face pass instead of as DOM/2D polygons."},
+      {"severity": "polish", "where": "legend labels, 'THERE NOW' box x 624-808 y 880-913, 'ON PAPER ONLY' box x 740-1000 y 842-876", "problem": "Both label plates sit over the SE leg fan, the tokens and the ring dashes, so the legend collides with the model it explains.", "fix": "Move both labels below the ring rim: 'THERE NOW' at (640, 990) and 'ON PAPER ONLY' at (820, 990), with leaders up to the cubes. Or move the cubes and labels to the left lip beside the tray."},
+      {"severity": "polish", "where": "'ABOUT 250 ACRES' dimension, x 80-378, y 632-692", "problem": "The dossier asks for a technique-73 dimension line across the ring. What rendered is an elbow leader to the west rim only, so it doesn't dimension anything.", "fix": "Replace the elbow with a horizontal dimension line from the west rim (x 290) to the east rim (x 875) at y 700 with end ticks, and keep the label plate where it is."},
+      {"severity": "polish", "where": "rail, x 75-145, y 1075-1110", "problem": "The PLATFORM node renders as a hollow crosshair, not solid steel, and the 30-tick fan glyph renders as a small white semicircle blob.", "fix": "Fill the node #8C969E. Draw the fan as 30 1 px radial ticks over a 60 degree arc with radius 14, in #A9B6C2."},
+      {"severity": "polish", "where": "x 870-990, y 720-745", "problem": "The crane boom's cast shadow runs out of the ring as a thin scratch to x 990.", "fix": "Shorten the boom or lift the shadow camera's near bound so the boom shadow ends inside the slate pool."}
+    ],
+    "strengths": [
+      "Headline and body set cleanly in the room air at 19:1 with the ring top 70 px clear of the body",
+      "The FSRU hull is lit with a believable lee and cast shadow, and the leg fans give a strong radial structure",
+      "Exactly 30 tokens and 30 tray pockets, both asserted",
+      "The legend cubes really sit and cast"
+    ],
+    "score_0_10": 6.0
+  },
+  {
+    "slide": 4,
+    "verdict": "revise",
+    "encoding_reads": "n/a, no field 11a. At 432 px it reads as a blue-and-white sled resting on rippled sand, not as a white anchor set into the bed.",
+    "transcription": [
+      "04 / 09",
+      "Up to 30 of these,",
+      "set into the seafloor.",
+      "DRAG-EMBEDMENT ANCHOR, TYPE SHOWN",
+      "COMMENTS CLOSE JANUARY 15TH",
+      "alaskaaihq.com"
+    ],
+    "transcription_diffs": [],
+    "frame_causes": {
+      "b": {"ok": false, "object": "the drag-embedment anchor (twin-plate shank and fluke)", "where": "x 90-960, y 730-990", "why": "The plan says a matte white anchor with lit fluke and lee shank, fluke flush in hatched sediment. The shank plates and fins render saturated blue (about #2B5A8A, tiles r2c1 and r2c2), not white in shadow, so 'one white object' is lost. The fluke rests on top of the bed with its full thickness and a front bevel showing (r3c2 top), not set into it. The shank lies nearly flat and reads as a channel box. No visible furrow scar."},
+      "c": {"ok": false, "where": "y 1070-1350, full width", "why": "4a's breather promised the fluke buried in a hatched sediment section. The section is a 25 px strip (y 1045-1070) with faint hatch. Below it a navy fascia band and then flat black from y 1160 carry only the ticker and fixture, about 280 px of eventless tone. The breather excuses the words, not an empty band."},
+      "d": {"ok": false, "where": "tiles r3c1 and r3c2, y 1040-1062 and y 1160", "why": "The 3D seabed edge is a bright line tilted from about y 1043 at left to y 1062 at right, crossing the level 2D cut-face strip and the tick row, so the 3D and 2D layers visibly disagree. A hard fill seam at y 1160 cuts the frame (machine QA's ground-ends warn at x 0.04, y 0.97). Ripples and silt are clean, with no banding in the fog."}
+    },
+    "checklist_results": [
+      {"item": "fluke is flush in the sediment, no gap line", "pass": false},
+      {"item": "drag scar reads as a furrow in shadow behind the fluke", "pass": false},
+      {"item": "shank and fins read as a real anchor type at 432 px, not a generic hook", "pass": false},
+      {"item": "29 ghost ticks present along the section base", "pass": true},
+      {"item": "no silt particle inside the copy box", "pass": true},
+      {"item": "gold only on the ticker", "pass": true}
+    ],
+    "issues": [
+      {"severity": "major", "where": "anchor shank and fins, x 90-760, y 730-990", "problem": "The shank reads as saturated blue paint. This is the deck's one white object and the material arc says white means 'on paper'.", "fix": "Set the shank, fin and shackle meshes to the fluke's material (#E3E8EB, roughness 0.88, metalness 0, albedo lift), and lower the hemisphere fill's blue contribution on them (fill intensity 0.2, color #0B1724) so the lee faces grade to a cool grey around L* 55, not blue."},
+      {"severity": "major", "where": "fluke, x 540-960, y 740-985", "problem": "The fluke sits on the surface with its edge thickness and bevel exposed. The headline says 'set into the seafloor' and the picture shows it lying on it.", "fix": "Lower the anchor group so the fluke tip and its rear half sit 0.012 model units below the heightfield. Boolean-clip at the seabed as the dossier specifies, and add a sediment lip mesh (a displaced ridge) over the buried edge with its own contact shadow."},
+      {"severity": "major", "where": "lower third, y 1040-1350", "problem": "The promised hatched sediment section (y 800-1150) shrank to a 25 px strip. The rest is fascia plus flat black, with a tilted 3D seabed line that disagrees with the level 2D strip.", "fix": "Raise the camera look-at so the seabed sits at y 820, then render a cut sediment face from y 900 to 1180 in the three.js pass: #1A2530 with 45 degree hatch #3A4A52 at 7 px pitch, the buried fluke visible in section, and the 29 ticks on its lower edge. Level the seabed edge to the cut face (or drop the 2D strip) and extend the ground past the frustum to remove the y 1160 seam."},
+      {"severity": "major", "where": "behind the fluke, x 960-1080, y 900-1000", "problem": "No drag scar furrow reads. There is only a dark shadow mass to the right.", "fix": "Displace a 0.12 m raked furrow into the heightfield behind the fluke along the shank axis, with lit key-side walls and a lee shadow, and keep it inside the frame."},
+      {"severity": "polish", "where": "wire, x 0-100, y 670-780", "problem": "The wire leaves the left edge. The dossier has it leave the top edge, rising toward the lamp, and the shank reads too flat.", "fix": "Pitch the anchor up about 12 degrees at the shackle and aim the wire tube toward (40, 0) so it exits the top edge."},
+      {"severity": "polish", "where": "upper field, y 320-560", "problem": "A full-width empty fog band sits under the tag, larger than the 'under a quarter' quiet zone.", "fix": "With the camera change above, let the anchor's shackle and wire occupy y 480-640 on the left."}
+    ],
+    "strengths": [
+      "The rippled seabed has real texture, and the fog recession and silt bokeh read as underwater depth",
+      "The copy is calm and correct, with the tag at 7:1 and the copy box free of silt",
+      "29 ghost ticks plus one anchor make an honest count"
+    ],
+    "score_0_10": 5.0
+  }
+]

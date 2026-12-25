@@ -3329,9 +3329,25 @@
       "id": "primitive-vehicles-cap-art-at-six",
       "learned": "2026-12-22",
       "instinct": "A VEHICLE BUILT FROM PRIMITIVES (boxes, a flat DOM sign) CAPS A HERO FRAME. A pickup needs glazed glass, a readable bed and a contact shadow under every tyre before it can carry a breather frame.",
-      "evidence": "No.142 slide 06: two library rebuilds of the pickup still read as low-poly to the scorer; the one-sentence fix asked for windscreen glass, tyre contact pads and a lit 45 MPH plate.",
+      "evidence": "No.142 slide 06: two library rebuilds of the pickup still read as low-poly to the scorer; the one-sentence fix asked for windscreen glass, tyre contact pads and a lit 45 MPH plate. Confirmed by No.143 slide 04: an anchor built from box geometry was named as the deck's weakest frame in rounds 1 and 2, and the rebuilt drag-embedment form still carried render slivers in round 3.",
+      "confidence": 0.6,
+      "last_confirmed": "2026-12-24"
+    },
+    {
+      "id": "model-a-hero-object-from-its-real-type",
+      "learned": "2026-12-24",
+      "instinct": "BUILD A HERO OBJECT FROM ITS REAL ENGINEERING TYPE ON THE FIRST PASS. A named object (a drag-embedment anchor) needs its true silhouette, a cast that lies flat on its ground and an edge where it meets the section before any review round.",
+      "evidence": "No.143 slide 04: the box-geometry anchor was the scorer's one-sentence fix twice; the third build got the shape right but still showed slivers where the fluke crosses the bed line, and artwork held at 7.",
+      "confidence": 0.6,
+      "last_confirmed": "2026-12-24"
+    },
+    {
+      "id": "at-cap-the-scorer-is-the-only-eye",
+      "learned": "2026-12-24",
+      "instinct": "WHEN THE REVIEW ROOM IS AT CAP AFTER PIXEL ROUND 1, CHECK EVERY REPAIRED FRAME AT FULL SIZE AND AT 432 PX YOURSELF BEFORE SCORING, because no critic will see the fixes and the scorer prices every leftover artefact.",
+      "evidence": "No.143: review hit about 10.5 percent after one pixel round; three scoring rounds each landed at 8.08, and round 3's leftovers (04 slivers, 06 stray arc, 09 gold rule) were visible at thumb size.",
       "confidence": 0.55,
-      "last_confirmed": "2026-12-22"
+      "last_confirmed": "2026-12-24"
     }
   ]
 }

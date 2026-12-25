@@ -828,12 +828,12 @@ def map_svg(ordered_items, today=None, w=1000, h=620):
     DOT_R0 = 3.4
     coast_x0 = min(T(p)[0] for ring in coast for p in ring)
     coast_x1 = max(T(p)[0] for ring in coast for p in ring)
-    def hneed(ls):                       # a portrait phone is bound by WIDTH, so this must never grow
-        lo, hi = coast_x0 * KK, coast_x1 * KK
+    def hneed(ls, kk=KK, ms=MS):         # a portrait phone is bound by WIDTH, so this must never grow
+        lo, hi = coast_x0 * kk, coast_x1 * kk
         for g, (lx, ly) in zip(groups, ls):
             hw = badge_w(g) / 2.0
             lf = max(DOT_R0, g[0] - lx + hw); rt = max(DOT_R0, lx - g[0] + hw)
-            lo = min(lo, g[0] * KK - lf * MS); hi = max(hi, g[0] * KK + rt * MS)
+            lo = min(lo, g[0] * kk - lf * ms); hi = max(hi, g[0] * kk + rt * ms)
         return hi - lo
     def free(i, c, ls):
         if c[1] < BADGE_TOP:
@@ -860,6 +860,44 @@ def map_svg(ordered_items, today=None, w=1000, h=620):
                     v = vneed(trial)
                     if v < base - 0.5 and hneed(trial) <= hbase + 0.01 and (best is None or v < best[0]):
                         best = (v, i, c)
+        if best is None:
+            break
+        labels[best[1]] = [best[2][0], best[2][1]]
+
+    # AND THE SAME SEARCH FOR WIDTH (2026-12-25, No.143). A portrait phone 320
+    # px wide is bound by width, and a badge hung far east or west of its dot
+    # sets that frame the way a low badge sets a landscape one. One Eielson
+    # date moving the item up the list renumbered the badges and left three
+    # pins off a Galaxy S9+ frame. So a displaced badge may also move to a
+    # tethered spot that strictly shrinks the horizontal need while the
+    # vertical need does not grow. The need is read at the narrow phone's own
+    # fit, the 0.28 zoom floor with the badge at its 24 px floor (a mark scale
+    # of about 1.45 in a 288 px frame), and the landscape width may not grow
+    # either. Dots never move.
+    PK, PM = 0.28, 1.45
+    for _ in range(len(groups)):
+        base = hneed(labels, PK, PM); vbase = vneed(labels); lbase = hneed(labels)
+        best = None
+        for i, g in enumerate(groups):
+            dx = labels[i][0] - g[0]; dy = labels[i][1] - g[1]
+            L = math.hypot(dx, dy)
+            if L <= 0.5:
+                continue
+            # Shorter tethers too, down to LEAD_MIN, because a badge pushed far
+            # out by the relaxation is the one that sets the width.
+            for f in (0.3, 0.45, 0.6, 0.8, 1.0, 1.4, 1.8, 2.2):
+                if L * f < LEAD_MIN:
+                    continue
+                for deg in range(0, 360, 15):
+                    t = math.radians(deg)
+                    c = (g[0] + math.cos(t) * L * f, g[1] - math.sin(t) * L * f)
+                    if not free(i, c, labels):
+                        continue
+                    trial = [list(l) for l in labels]; trial[i] = [c[0], c[1]]
+                    hv = hneed(trial, PK, PM)
+                    if (hv < base - 0.5 and vneed(trial) <= vbase + 0.01 and hneed(trial) <= lbase + 0.01
+                            and (best is None or hv < best[0])):
+                        best = (hv, i, c)
         if best is None:
             break
         labels[best[1]] = [best[2][0], best[2][1]]

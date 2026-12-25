@@ -172,7 +172,16 @@ NUMWORD = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6,
            "twelve": 12, "thirteen": 13, "fourteen": 14, "fifteen": 15,
            "sixteen": 16, "seventeen": 17, "eighteen": 18, "nineteen": 19,
            "twenty": 20, "thirty": 30, "forty": 40, "fifty": 50}
-_NUM = r"(?:\d[\d,]*|" + "|".join(sorted(NUMWORD, key=len, reverse=True)) + r")"
+# A DECIMAL IS ONE NUMBER (2026-12-24, No.143). The digit form ended at the
+# decimal point and `\b` matches between "." and a digit, so "3.7 miles" and
+# "7.7 miles" both detected as "7 miles", and one slide printing both was failed
+# as AMBIGUOUS over two phrases that read differently. _DIGITS takes the whole
+# token, fraction included, and never starts inside one ("3.7" yields no "7",
+# "15,141" no "141"). A decimal keeps its value (parse_number returns a float),
+# so it is still detected and still checked: a decimal count can never equal a
+# number of member claims, and a from_claim decimal must appear in its claim.
+_DIGITS = r"(?<!\d[.,])\d[\d,]*(?:\.\d+)?"
+_NUM = r"(?:" + _DIGITS + r"|" + "|".join(sorted(NUMWORD, key=len, reverse=True)) + r")"
 
 UNIT_DAYS = {"day": 1, "days": 1, "week": 7, "weeks": 7}
 # CALENDAR UNITS (2026-09-17, run No.61). Months and years were not in the
@@ -213,7 +222,7 @@ RX_SCALE_LEGEND = re.compile(r"(?i)\bpx\s*=")
 # reading" is a real shipped string and the bare word list reads it as
 # "two of thirty".
 _TENS = ("twenty", "thirty", "forty", "fifty")
-_NUMC = (r"(?:\d[\d,]*"
+_NUMC = (r"(?:" + _DIGITS +
          r"|(?:" + "|".join(_TENS) + r")[\s\-](?:one|two|three|four|five|six|"
          r"seven|eight|nine)"
          r"|" + "|".join(sorted(NUMWORD, key=len, reverse=True)) + r")")
@@ -334,6 +343,8 @@ def parse_number(tok):
     t = (tok or "").strip().lower().replace(",", "")
     if t.isdigit():
         return int(t)
+    if re.fullmatch(r"\d+\.\d+", t):
+        return float(t)          # a decimal is one number, never its tail
     return NUMWORD.get(t)
 
 
@@ -601,7 +612,10 @@ def detect(strings):
                 continue
             n = parse_number(m.group(1))
             noun = m.group(2).split()[-1].lower()
-            if n is None or n < 2 or noun in STOP_PLURAL or len(noun) < 4:
+            # "n < 2" is the singular rule ("one item"); a decimal is a
+            # measurement, never singular, so "1.7 miles" is still detected.
+            if (n is None or (isinstance(n, int) and n < 2)
+                    or noun in STOP_PLURAL or len(noun) < 4):
                 continue
             hits.append({"slide": slide, "kind": "count", "fragment": m.group(0), "at": m.start(),
                          "text": text, "n": n, "subject": m.group(2).lower()})
@@ -866,7 +880,7 @@ def verify(decl, claims, fails, warns):
                 if it not in uniq_items:
                     uniq_items.append(it)
             if len(uniq_items) != n:
-                fails.append("%s: prints %d but enumerates %d distinct item(s) (%s)"
+                fails.append("%s: prints %s but enumerates %d distinct item(s) (%s)"
                              % (where, n, len(uniq_items), ", ".join(uniq_items) or "none"))
             check_items(uniq_items, members, claims, fails, where)
             if not members:
@@ -875,7 +889,7 @@ def verify(decl, claims, fails, warns):
         else:
             uniq = sorted(set(members))
             if len(uniq) != n:
-                fails.append("%s: prints %d but declares %d distinct member claim(s) "
+                fails.append("%s: prints %s but declares %d distinct member claim(s) "
                              "(%s). Re-derive the number or name the missing claim."
                              % (where, n, len(uniq), ", ".join(uniq) or "none"))
         # subject / source coherence
@@ -916,14 +930,14 @@ def verify(decl, claims, fails, warns):
             per = UNIT_MONTHS[unit]
             if months % per or months // per != n:
                 got = months / per if months % per else months // per
-                fails.append("%s: prints %d %s but %s to %s re-derives to %s %s"
+                fails.append("%s: prints %s %s but %s to %s re-derives to %s %s"
                              % (where, n, unit, a.isoformat(), b.isoformat(), got, unit))
             return
         days = abs((b - a).days)
         per = UNIT_DAYS.get(unit, 1)
         if days % per or days // per != n:
             got = days / per if days % per else days // per
-            fails.append("%s: prints %d %s but %s to %s re-derives to %s %s"
+            fails.append("%s: prints %s %s but %s to %s re-derives to %s %s"
                          % (where, n, unit, a.isoformat(), b.isoformat(), got, unit))
 
     elif kind == "span":
@@ -1012,6 +1026,18 @@ def verify(decl, claims, fails, warns):
             fails.append("%s: no number found in the text to verify" % where)
             return
         n = parse_number(m.group(1))
+        if isinstance(n, float):
+            # A decimal is matched as its printed token, with its point, in the
+            # claim's own text: norm() drops the point, so "3.7" would
+            # otherwise be found inside "137" or "2.37".
+            raw = " ".join(str(claims[cid].get(k, "")) for k in
+                           ("claim", "value", "verbatim", "date_of_source", "notes"))
+            tok = m.group(1).replace(",", "")
+            ok = re.search(r"(?<![\d.])" + re.escape(tok) + r"(?!\.?\d)", raw.replace(",", ""))
+            if not ok:
+                fails.append("%s: the number %s is not present in claim %s, so it is "
+                             "not quoted from it." % (where, tok, cid))
+            n = None             # checked; skip the integer word-form test
         wordforms = {str(n), "%d" % n} if n is not None else set()
         for w, v in NUMWORD.items():
             if n is not None and v == n:

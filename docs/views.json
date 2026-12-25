@@ -1,14 +1,14 @@
 {
  "name": "Alaska AI view scorecard",
  "description": "Which Alaska AI posts earn views on which platform, projected to 7 days and divided by each platform median. A lift of 1.0 is a typical post.",
- "updated": "2026-12-24T16:07:42Z",
+ "updated": "2026-12-25T06:43:56Z",
  "canonical": "https://alaskaaihq.com/views.json",
  "baseline_days": 30,
- "posts_scored": 312,
+ "posts_scored": 313,
  "platform_share_of_views": {
-  "facebook": 0.757,
+  "facebook": 0.755,
+  "instagram": 0.097,
   "tiktok": 0.096,
-  "instagram": 0.095,
   "x": 0.02,
   "youtube": 0.015,
   "linkedin": 0.014,
@@ -19,11 +19,11 @@
   "beat": {
    "energy_data_centers": {
     "n": 57,
-    "weighted_lift": 1.51
+    "weighted_lift": 1.5
    },
    "maritime_arctic": {
     "n": 11,
-    "weighted_lift": 1.34
+    "weighted_lift": 1.33
    },
    "transportation": {
     "n": 23,
@@ -31,15 +31,15 @@
    },
    "public_safety": {
     "n": 18,
-    "weighted_lift": 1.05
+    "weighted_lift": 1.04
    },
    "science_climate": {
     "n": 35,
     "weighted_lift": 0.75
    },
    "education": {
-    "n": 20,
-    "weighted_lift": 0.59
+    "n": 21,
+    "weighted_lift": 0.61
    },
    "health": {
     "n": 18,
@@ -64,7 +64,7 @@
   },
   "hook": {
    "number": {
-    "n": 128,
+    "n": 129,
     "weighted_lift": 1.0
    },
    "named_actor": {
@@ -77,7 +77,7 @@
    },
    "callback": {
     "n": 4,
-    "weighted_lift": 0.28
+    "weighted_lift": 0.27
    },
    "question": {
     "n": 5,
@@ -90,7 +90,7 @@
     "weighted_lift": 0.75
    },
    "medium": {
-    "n": 124,
+    "n": 125,
     "weighted_lift": 0.64
    },
    "long": {
@@ -104,7 +104,7 @@
     "weighted_lift": 1.26
    },
    "film": {
-    "n": 166,
+    "n": 167,
     "weighted_lift": 1.13
    },
    "deck_pdf": {
@@ -122,7 +122,7 @@
   },
   "lane": {
    "film": {
-    "n": 166,
+    "n": 167,
     "weighted_lift": 1.13
    },
    "other": {
@@ -144,13 +144,13 @@
   "platform": "instagram",
   "what": "percent of viewers who left before second 3 (lower is better)",
   "target_under": 30.0,
-  "reels": 34,
-  "median_skip_3s": 49.1,
+  "reels": 35,
+  "median_skip_3s": 48.2,
   "by": {
    "lane": {
     "film": {
-     "n": 28,
-     "median_skip_3s": 44.0
+     "n": 29,
+     "median_skip_3s": 43.6
     },
     "deck": {
      "n": 6,
@@ -159,8 +159,8 @@
    },
    "format": {
     "film": {
-     "n": 28,
-     "median_skip_3s": 44.0
+     "n": 29,
+     "median_skip_3s": 43.6
     },
     "deck_reel": {
      "n": 6,
@@ -177,8 +177,8 @@
      "median_skip_3s": 44.8
     },
     "number": {
-     "n": 17,
-     "median_skip_3s": 63.3
+     "n": 18,
+     "median_skip_3s": 55.8
     },
     "callback": {
      "n": 1,
@@ -193,7 +193,7 @@
   "by_platform": {
    "facebook": {
     "follows": 77.0,
-    "posts_measured": 76,
+    "posts_measured": 83,
     "source": "Page daily follows shared by views (estimate)"
    },
    "tiktok": {
@@ -217,32 +217,32 @@
     "energy_data_centers": {
      "n": 34,
      "follows": 28.5,
-     "expected": 15.6,
-     "lift": 1.78
+     "expected": 14.5,
+     "lift": 1.9
     },
     "business_economy": {
      "n": 18,
      "follows": 10.5,
-     "expected": 8.2,
-     "lift": 1.24
-    },
-    "maritime_arctic": {
-     "n": 2,
-     "follows": 1.1,
-     "expected": 1.2,
-     "lift": 1.0
-    },
-    "government_policy": {
-     "n": 49,
-     "follows": 24.0,
-     "expected": 24.6,
-     "lift": 0.98
+     "expected": 7.6,
+     "lift": 1.33
     },
     "education": {
      "n": 9,
      "follows": 5.0,
-     "expected": 5.1,
-     "lift": 0.98
+     "expected": 4.7,
+     "lift": 1.04
+    },
+    "maritime_arctic": {
+     "n": 2,
+     "follows": 1.1,
+     "expected": 1.1,
+     "lift": 1.03
+    },
+    "government_policy": {
+     "n": 52,
+     "follows": 24.0,
+     "expected": 25.0,
+     "lift": 0.96
     },
     "other": {
      "n": 1,
@@ -253,46 +253,46 @@
     "wildlife_fisheries": {
      "n": 6,
      "follows": 1.2,
-     "expected": 2.3,
-     "lift": 0.67
+     "expected": 2.2,
+     "lift": 0.7
     },
     "science_climate": {
-     "n": 18,
+     "n": 19,
      "follows": 4.3,
-     "expected": 8.2,
-     "lift": 0.58
-    },
-    "transportation": {
-     "n": 8,
-     "follows": 1.2,
-     "expected": 4.6,
-     "lift": 0.39
+     "expected": 8.3,
+     "lift": 0.57
     },
     "public_safety": {
      "n": 6,
      "follows": 0.3,
-     "expected": 2.7,
-     "lift": 0.35
+     "expected": 2.5,
+     "lift": 0.36
+    },
+    "transportation": {
+     "n": 10,
+     "follows": 1.2,
+     "expected": 5.8,
+     "lift": 0.32
     },
     "health": {
-     "n": 8,
+     "n": 9,
      "follows": 0.2,
-     "expected": 3.5,
-     "lift": 0.27
+     "expected": 4.0,
+     "lift": 0.24
     }
    },
    "hook": {
     "question": {
      "n": 3,
      "follows": 5.0,
-     "expected": 1.2,
-     "lift": 2.78
+     "expected": 1.1,
+     "lift": 2.87
     },
     "number": {
-     "n": 71,
+     "n": 77,
      "follows": 50.2,
-     "expected": 39.3,
-     "lift": 1.27
+     "expected": 41.0,
+     "lift": 1.22
     },
     "callback": {
      "n": 1,
@@ -303,94 +303,94 @@
     "statement": {
      "n": 28,
      "follows": 8.4,
-     "expected": 11.3,
-     "lift": 0.77
+     "expected": 10.5,
+     "lift": 0.82
     },
     "named_actor": {
-     "n": 56,
+     "n": 57,
      "follows": 12.6,
-     "expected": 24.5,
-     "lift": 0.54
+     "expected": 23.6,
+     "lift": 0.55
     }
    },
    "length": {
     "medium": {
-     "n": 69,
+     "n": 75,
      "follows": 57.2,
-     "expected": 46.4,
-     "lift": 1.23
+     "expected": 47.2,
+     "lift": 1.21
     },
     "short": {
      "n": 57,
      "follows": 9.0,
-     "expected": 11.9,
-     "lift": 0.78
+     "expected": 11.6,
+     "lift": 0.79
     },
     "long": {
-     "n": 33,
+     "n": 34,
      "follows": 10.0,
-     "expected": 17.9,
-     "lift": 0.58
+     "expected": 17.4,
+     "lift": 0.6
     }
    },
    "format": {
     "roundup_video": {
-     "n": 2,
+     "n": 3,
      "follows": 3.5,
-     "expected": 1.6,
-     "lift": 1.74
+     "expected": 2.2,
+     "lift": 1.42
     },
     "film": {
-     "n": 73,
+     "n": 78,
      "follows": 52.6,
-     "expected": 45.8,
-     "lift": 1.14
+     "expected": 46.5,
+     "lift": 1.13
     },
     "deck_reel": {
-     "n": 10,
+     "n": 11,
      "follows": 7.0,
-     "expected": 7.9,
-     "lift": 0.9
+     "expected": 8.0,
+     "lift": 0.89
     },
     "photo_post": {
      "n": 1,
      "follows": 0.3,
-     "expected": 0.8,
-     "lift": 0.72
+     "expected": 0.7,
+     "lift": 0.75
     },
     "deck_photos": {
      "n": 73,
      "follows": 12.8,
-     "expected": 20.1,
-     "lift": 0.65
+     "expected": 18.9,
+     "lift": 0.69
     }
    },
    "lane": {
     "roundup": {
-     "n": 2,
+     "n": 3,
      "follows": 3.5,
-     "expected": 1.6,
-     "lift": 1.74
+     "expected": 2.2,
+     "lift": 1.42
     },
     "film": {
-     "n": 74,
+     "n": 79,
      "follows": 52.9,
-     "expected": 46.6,
-     "lift": 1.13
+     "expected": 47.2,
+     "lift": 1.12
     },
     "deck": {
-     "n": 83,
+     "n": 84,
      "follows": 19.8,
-     "expected": 28.0,
-     "lift": 0.72
+     "expected": 26.9,
+     "lift": 0.75
     }
    }
   }
  },
  "platforms": {
   "instagram": {
-   "posts_scored": 45,
-   "baseline_7d_views": 73.0,
+   "posts_scored": 46,
+   "baseline_7d_views": 75.5,
    "winners": {
     "beat": [
      "transportation",
@@ -414,10 +414,14 @@
      "night",
      "midday"
     ],
-    "weekday": []
+    "weekday": [
+     "weekday"
+    ]
    },
    "losers": {
     "beat": [
+     "government_policy",
+     "education",
      "business_economy"
     ],
     "hook": [],
@@ -441,7 +445,7 @@
      "beat": "transportation",
      "hook": "named_actor",
      "projected_7d_views": 1364,
-     "lift": 18.68
+     "lift": 18.07
     },
     {
      "title": "Alaska added about half the world's new lake area at glacier edges, by a tally of the auth",
@@ -449,7 +453,7 @@
      "beat": "science_climate",
      "hook": "named_actor",
      "projected_7d_views": 942,
-     "lift": 12.9
+     "lift": 12.48
     },
     {
      "title": "Five doctors can pull a stroke clot in all of Alaska. Just sending the scan could take 45 ",
@@ -457,7 +461,7 @@
      "beat": "health",
      "hook": "named_actor",
      "projected_7d_views": 681,
-     "lift": 9.33
+     "lift": 9.02
     }
    ]
   },
