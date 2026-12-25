@@ -1,0 +1,110 @@
+{
+ "themes": [
+  {
+   "theme": "Artwork craft and genuine detail (trend_check top stale offender, weakest 2 of 7, 4 of 10)",
+   "runs": 3,
+   "frames": 6,
+   "action": "fixed",
+   "why": "Worked first, through the two causes this week measured: the coplanar z-fight WARN that shipped on 3 frames of No.142 and was charged to art by the scorer is now a qa FAIL, and AKT.contactShadow answers the scorer's floats theme (2 real runs: No.142 06 and 08, No.143 04). The flow critic cause tables read zero because no flow critic ran all week, which the review reserve fixes."
+  },
+  {
+   "theme": "review cap ordering: the deck flow critic skipped AT CAP (queue repeat 2)",
+   "runs": 3,
+   "frames": 0,
+   "action": "fixed",
+   "why": "3-point reserve for the deck's flow critic inside the 10 percent cap until out/<date>/flow_review.json exists. It only tightens the other rounds, and the cap itself never moves."
+  },
+  {
+   "theme": "director_room: no CLI route back from round animatic (queue repeat 2)",
+   "runs": 3,
+   "frames": 0,
+   "action": "fixed",
+   "why": "submit plan accepted in round animatic; revoice already covers the voice cases"
+  },
+  {
+   "theme": "run_checkpoint prune 403 (queue repeat 2)",
+   "runs": 3,
+   "frames": 0,
+   "action": "escalated",
+   "why": "deleting remote refs by API can't be verified without deleting real branches"
+  },
+  {
+   "theme": "voice_takes reuse and booking (queue repeat 2)",
+   "runs": 3,
+   "frames": 0,
+   "action": "escalated",
+   "why": "a redesign across two checkouts and ledgers, not a bounded change"
+  },
+  {
+   "theme": "Legibility and platform fitness; Story arc (stale, 2 of 7 each)",
+   "runs": 2,
+   "frames": 0,
+   "action": "deferred",
+   "why": "art came first. To tackle legibility, the owner has to decide whether the 20 px page counter warn becomes a fail. Story arc needs a flow critic reading, which the reserve now guarantees."
+  }
+ ],
+ "fixed": [
+  {
+   "theme": "coplanar z-fight becomes a qa FAIL",
+   "files": [
+    ".claude/skills/carousel-engine/qa.py",
+    ".claude/skills/carousel-engine/SKILL.md",
+    "tests/akthree_coplanar_verify.py"
+   ],
+   "verify": [
+    "python3 tests/akthree_coplanar_verify.py"
+   ]
+  },
+  {
+   "theme": "AKT.contactShadow ground contact cast",
+   "files": [
+    "assets/js/akthree.js",
+    ".claude/skills/carousel-engine/SKILL.md",
+    "tests/akthree_contact_shadow_verify.py"
+   ],
+   "verify": [
+    "python3 tests/akthree_contact_shadow_verify.py"
+   ]
+  },
+  {
+   "theme": "deck flow critic reserve inside the review cap",
+   "files": [
+    "scripts/run_cost.py",
+    "scripts/director_room.py",
+    "prompts/routine_instructions.md"
+   ],
+   "verify": [
+    "python3 scripts/run_cost.py --self-test",
+    "python3 scripts/director_room.py --self-test",
+    "python3 -m pytest -q tests/test_owner_rules.py",
+    "python3 scripts/runbook_split.py --check"
+   ]
+  },
+  {
+   "theme": "submit plan accepted in round animatic",
+   "files": [
+    "scripts/director_room.py"
+   ],
+   "verify": [
+    "python3 scripts/director_room.py --self-test"
+   ]
+  }
+ ],
+ "escalated": [
+  {
+   "theme": "run_checkpoint prune 403",
+   "why": "The owner needs to decide whether the routine may delete claude/checkpoint-* refs through the GitHub API, or whether a scheduled workflow with contents write should do it. A pass can't verify a remote delete safely."
+  },
+  {
+   "theme": "voice_takes reuse and booking",
+   "why": "It spans voice_takes.py, the reel_voice cache, two voice_budget ledgers in two checkouts and PRODUCER_KIT. It goes to the next pass with a replay fixture (measure, then voice_takes pays 0)."
+  }
+ ],
+ "email_lines": [
+  "Machine: a coplanar z-fight in a 3D frame is now a QA fail, not a warning. It shipped as a warning on three frames on December 22nd and the scorer took points off the art for it.",
+  "Machine: new AKT.contactShadow renders a soft ground cast from below, so tyres, stakes and anchors sit on the ground. It answers the scorer's 'floats' note from December 22nd and 24th.",
+  "Machine: the deck's flow critic now has a 3-point reserve inside the ten percent review cap until it has run. Video judges used up the cap before it on December 22nd, 23rd and 24th. The cap itself is unchanged.",
+  "Machine: the director's room now takes a changed plan before its animatic is measured, so a producer no longer has to resubmit a refused animatic.",
+  "For the owner: should the routine delete old checkpoint branches through the GitHub API? The push delete gets a 403 on every run."
+ ]
+}
