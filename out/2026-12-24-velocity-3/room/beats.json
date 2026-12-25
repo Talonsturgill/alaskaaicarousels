@@ -1,0 +1,49 @@
+{
+ "payoff_frame": "The drone docked on its station below the slumping mountain above Glacier View, the beyond visual line of sight range drawn out across the slope and stamped PROPOSED PART 108.",
+ "beats": [
+  {
+   "summary": "Above Glacier View an estimated 130 million cubic yards of unstable rock sit on a slumping mountain.",
+   "traces_to": [
+    "C04",
+    "C07"
+   ],
+   "link_to_next": "BUT"
+  },
+  {
+   "summary": "But a collapse could destroy the community's highway access and interrupt its essential utilities.",
+   "traces_to": [
+    "C05"
+   ],
+   "link_to_next": "THEREFORE"
+  },
+  {
+   "summary": "So in 2023 geologist Bretwood Higman contacted Corax, a Glacier View aerial imaging company, about the deforming ground.",
+   "traces_to": [
+    "C03",
+    "C02"
+   ],
+   "link_to_next": "THEREFORE"
+  },
+  {
+   "summary": "Now researchers Higman recruited have covered the slopes with GPS sensors and flown drone surveys.",
+   "traces_to": [
+    "C14"
+   ],
+   "link_to_next": "BUT"
+  },
+  {
+   "summary": "Still, Corax's Bill Billmeier is interested in remotely operated drone docking stations near unstable mountains.",
+   "traces_to": [
+    "C11",
+    "C12"
+   ],
+   "link_to_next": "BUT"
+  },
+  {
+   "summary": "But routine flight beyond visual line of sight depends on the proposed Part 108 rule.",
+   "traces_to": [
+    "C13"
+   ]
+  }
+ ]
+}

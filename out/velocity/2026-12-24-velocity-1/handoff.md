@@ -32,3 +32,8 @@ lines_sha256 of these lines: 1f2ff6030cac18d41398735f42553aad79a863ed791c4f2a58a
 
 ## Gemini takes left
 reel_voice.spent('2026-12-24-velocity-1') = (0, 0): 18 for this post (run total read 0 in the worktree; check the run's out/paid/RUN_ID). No take spent.
+
+## Fact-check signature
+- Signed on content, hash pending: every number, name and date in all six lines matches C15 to C20 and C23 verbatim (filed 12-23, comments by February 26th, about 200 ANCs, 70 million acres as BLM's own count, C17 framed as what the proposal addresses, no ANILCA claim); `fact_check.by` is "fact-checker" but `lines_sha256` is empty and one open flag stands.
+- Line 4 changed (C18 overstated): now "Yet the definition lists seven exclusions, including emergency vehicles in emergency use and powered wheelchairs." (15 words, C18's own wording; "from ... to" also implied emergency vehicles were the first exclusion, they are item 2 of 7). Lines 1, 2, 3, 5, 6 unchanged.
+- sha: the old 1f2ff603... no longer applies; the new lines_sha256 was not computed and `reel_voice.py --lint --film` was not re-run because this session had no shell. Next step: recompute the sha with the room helper, run the lint, write the sha and clear `open_flags`. No Gemini take spent.

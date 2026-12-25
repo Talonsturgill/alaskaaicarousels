@@ -1,0 +1,93 @@
+{
+ "producer": "velocity-producer",
+ "proposition": "Above Glacier View an estimated 130 million cubic yards of unstable rock could cut the community's highway access, and the drones that watch such slopes wait on the proposed Part 108 rule for routine flight beyond visual line of sight.",
+ "viewer": "An Alaskan in the Mat-Su or anywhere below an unstable slope, and anyone who flies drones for a living in Alaska.",
+ "payoff_frame": "The drone docked on its station below the slumping mountain above Glacier View, the beyond visual line of sight range drawn out across the slope and stamped PROPOSED PART 108.",
+ "mandatories": [
+  "130 million cubic yards is an estimate (Higman's calculation), always 'estimated' (C04).",
+  "Collapse consequences take 'could' (C05, C06); never name the highway, only 'the community's highway access'.",
+  "Never say Corax surveys the Narrows; drone surveys at Glacier View are by researchers Higman recruited (C14).",
+  "Docking stations are Billmeier's interest, never installed (C11); never quote Billmeier.",
+  "Part 108 is proposed, never final (C13). Never 'one in 30'. Never say an agency documented the Narrows.",
+  "Glacier View and the Matanuska Narrows are not in the gazetteer; only Matanuska River can be a plotted map label."
+ ],
+ "target_runtime_s": 32,
+ "claims": [
+  {
+   "id": "C02",
+   "text": "Bill Billmeier and Betsy Young operate Corax LLC, a geospatial data acquisition company based in Glacier View.",
+   "source_url": "https://www.commercialuavnews.com/when-mountains-move-mapping-alaska-with-uncrewed-aircraft",
+   "quote": "Bill Billmeier and Betsy Young operate Corax LLC, a geospatial data acquisition company based in Glacier View, Alaska."
+  },
+  {
+   "id": "C03",
+   "text": "In 2023 geologist Bretwood Higman contacted Billmeier and Young after identifying evidence of terrain deformation near Glacier View.",
+   "source_url": "https://www.commercialuavnews.com/when-mountains-move-mapping-alaska-with-uncrewed-aircraft",
+   "quote": "In 2023, Higman contacted Billmeier and Young after identifying evidence of terrain deformation near their community."
+  },
+  {
+   "id": "C04",
+   "text": "The Matanuska Narrows Instability contains an estimated 130 million cubic yards of unstable rock.",
+   "source_url": "https://www.commercialuavnews.com/when-mountains-move-mapping-alaska-with-uncrewed-aircraft",
+   "quote": "contains an estimated 130 million cubic yards of unstable rock."
+  },
+  {
+   "id": "C05",
+   "text": "A catastrophic collapse at the Narrows could destroy Glacier View's highway access and interrupt essential utilities.",
+   "source_url": "https://www.commercialuavnews.com/when-mountains-move-mapping-alaska-with-uncrewed-aircraft",
+   "quote": "A catastrophic collapse could destroy the community's highway access, interrupt essential utilities"
+  },
+  {
+   "id": "C06",
+   "text": "A collapse could obstruct the Matanuska River and potentially cause extensive flooding.",
+   "source_url": "https://www.commercialuavnews.com/when-mountains-move-mapping-alaska-with-uncrewed-aircraft",
+   "quote": "and obstruct the Matanuska River, potentially causing extensive flooding."
+  },
+  {
+   "id": "C07",
+   "text": "National Geographic describes Glacier View as a community of 375 residents about two hours outside Anchorage, below the slumping mountain.",
+   "source_url": "https://www.nationalgeographic.com/environment/article/alaska-landslides-geologist-detective",
+   "quote": "a community of 375 residents about two hours outside Anchorage."
+  },
+  {
+   "id": "C11",
+   "text": "Billmeier is particularly interested in remotely operated drone docking stations installed near unstable mountains.",
+   "source_url": "https://www.commercialuavnews.com/when-mountains-move-mapping-alaska-with-uncrewed-aircraft",
+   "quote": "Billmeier is particularly interested in the potential of remotely operated drone docking stations installed near unstable mountains."
+  },
+  {
+   "id": "C12",
+   "text": "The article names power, connectivity and wildlife protection as essential components of autonomous data acquisition infrastructure.",
+   "source_url": "https://www.commercialuavnews.com/when-mountains-move-mapping-alaska-with-uncrewed-aircraft",
+   "quote": "essential components of any autonomous data acquisition infrastructure."
+  },
+  {
+   "id": "C13",
+   "text": "The interview with Corax covered the proposed FAA Part 108 rule and the opportunities routine BVLOS operations could open for the company.",
+   "source_url": "https://www.commercialuavnews.com/when-mountains-move-mapping-alaska-with-uncrewed-aircraft",
+   "quote": "Part 108 regulation"
+  },
+  {
+   "id": "C14",
+   "text": "Geomorphologists Susan Conway and Costanza Morino, recruited by Higman, covered slopes around Glacier View with GPS sensors and flew drone surveys.",
+   "source_url": "https://www.nationalgeographic.com/environment/article/alaska-landslides-geologist-detective",
+   "quote": "They covered slopes with GPS sensors and flew drone surveys."
+  }
+ ],
+ "fact_check": {
+  "by": "fact-checker",
+  "signed": [
+   "C02",
+   "C03",
+   "C04",
+   "C05",
+   "C06",
+   "C07",
+   "C11",
+   "C12",
+   "C13",
+   "C14"
+  ],
+  "open_flags": []
+ }
+}
