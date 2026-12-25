@@ -821,5 +821,23 @@
         }
       ]
     }
+  ],
+  "editor_notes_for_email": [
+    "Deck score history: 7.92 in round 1, 8.08 in round 2 and 8.08 in round 3, against the round 3 threshold of 8.0. Art scored 7. It ships on the round 3 ladder, not on the standard 8.3 bar.",
+    "The review room hit its cost cap. One pixel round ran, no flow critic ran and no pixel critic saw the fixes, so the scorer was the only check on them.",
+    "Velocity: three films posted, each on 10 platforms. The judge scored them 59, 66 and 71, and all three were released at the review cap, not on a pass.",
+    "Deck Reel: judged about 69 and released at the cap. It runs 35.47 s against the 35.0 s cap, the music has no real ending, and the credit on the square cut is about 44 px. Telegram carried the alert at once (t.me/alaskaaihq/152) and nine platforms are scheduled through December 26th at 05:00 UTC.",
+    "Model lock: the main session ran on the trigger's own model setting, not Opus 5.5, and one early agent ran on that same model for 161 calls. A run can't change the trigger, so this one is your call.",
+    "Story guard: a runner changed scripts/story_guard.py so its manifest check strips the ALERT ask line the way upload() does, and restored ledger/story_guard.json to its committed state to drop three false entries.",
+    "The X series segments were held by the X budget. Discord is not connected.",
+    "Scheduled jobs: news.yml failed on December 24th at 19:23 UTC and passed on re-run. The Gas Watch collector ran late and passed on re-run.",
+    "The lead story has no AI tie by claim. No claim links the Cook Inlet LNG plan to AI or data centers, so expect a 'why is this on an AI page' reply.",
+    "Cost so far: $196, with review at 12 percent of the run against the ten percent cap.",
+    "The weekly machine pass made four changes:",
+    "Machine: a coplanar z-fight in a 3D frame is now a QA fail, not a warning. It shipped as a warning on three frames on December 22nd and the scorer took points off the art for it.",
+    "Machine: new AKT.contactShadow renders a soft ground cast from below, so tyres, stakes and anchors sit on the ground. It answers the scorer's 'floats' note from December 22nd and 24th.",
+    "Machine: the deck's flow critic now has a 3-point reserve inside the ten percent review cap until it has run. Video judges used up the cap before it on December 22nd, 23rd and 24th. The cap itself is unchanged.",
+    "Machine: the director's room now takes a changed plan before its animatic is measured, so a producer no longer has to resubmit a refused animatic.",
+    "For the owner: should the routine delete old checkpoint branches through the GitHub API? The push delete gets a 403 on every run. The prune push returned 403 again this run."
   ]
 }
