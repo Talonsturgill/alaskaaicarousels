@@ -6,56 +6,41 @@
  "problems": [],
  "stories": [
   {
-   "id": "nmfs-hilcorp-ringed-seal-drone-itr",
-   "role": "lead",
+   "id": "dmv-ai-monitoring",
+   "role": "candidate",
    "ok": true,
    "reasons": [],
-   "primary_event_age": 2
+   "primary_event_age": 1,
+   "new_development_age": 1
   },
   {
-   "id": "propublica-adn-gci-erate-part-two",
-   "role": "candidate",
+   "id": "ferc-cook-inlet-lng",
+   "role": "lead",
    "ok": true,
    "reasons": [],
    "primary_event_age": 3
   },
   {
-   "id": "petersburg-data-center-moratorium-adopted",
+   "id": "blm-ohv-unmanned",
    "role": "candidate",
    "ok": true,
    "reasons": [],
-   "primary_event_age": 10
+   "primary_event_age": 1
   },
   {
-   "id": "uaf-chena-lidar-drone-fort",
+   "id": "eielson-microreactor-sync",
    "role": "candidate",
    "ok": true,
    "reasons": [],
-   "primary_event_age": 7
-  },
-  {
-   "id": "aoos-ocean-technology-day",
-   "role": "candidate",
-   "ok": true,
-   "reasons": [],
-   "primary_event_age": 8
-  },
-  {
-   "id": "aoos-backyard-buoys-2026",
-   "role": "candidate",
-   "ok": true,
-   "reasons": [],
-   "primary_event_age": 14
+   "primary_event_age": 1
   }
  ],
  "rejected": [],
  "eligible": [
-  "nmfs-hilcorp-ringed-seal-drone-itr",
-  "propublica-adn-gci-erate-part-two",
-  "petersburg-data-center-moratorium-adopted",
-  "uaf-chena-lidar-drone-fort",
-  "aoos-ocean-technology-day",
-  "aoos-backyard-buoys-2026"
+  "dmv-ai-monitoring",
+  "ferc-cook-inlet-lng",
+  "blm-ohv-unmanned",
+  "eielson-microreactor-sync"
  ],
- "lead": "nmfs-hilcorp-ringed-seal-drone-itr"
+ "lead": "ferc-cook-inlet-lng"
 }
