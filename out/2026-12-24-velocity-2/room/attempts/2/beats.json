@@ -1,0 +1,45 @@
+{
+ "payoff_frame": "The solicitation page with the deadline stamped huge, JAN 6, 2 PM AKST, after the reactor feed, battery, microgrid controls and coal plant have locked in step and the new utilidor carries the power across the base grid.",
+ "beats": [
+  {
+   "summary": "Builders get fourteen days, December 23rd to January 6th, to bid on wiring Eielson Air Force Base's planned reactor into the base grid.",
+   "traces_to": [
+    "C31",
+    "C32",
+    "C33",
+    "C36"
+   ],
+   "link_to_next": "BUT"
+  },
+  {
+   "summary": "But the base's own coal-fired plant, which makes its heat and power, would have to run in step with that reactor.",
+   "traces_to": [
+    "C35"
+   ],
+   "link_to_next": "THEREFORE"
+  },
+  {
+   "summary": "So the Army Corps call adds battery storage and a microgrid run by SCADA controls.",
+   "traces_to": [
+    "C31",
+    "C34"
+   ],
+   "link_to_next": "BUT"
+  },
+  {
+   "summary": "Yet controls move nothing by themselves: reactor electricity and steam would still need a new utilidor and new lines.",
+   "traces_to": [
+    "C33",
+    "C38"
+   ],
+   "link_to_next": "THEREFORE"
+  },
+  {
+   "summary": "So builders who want that job must respond by January 6th at 2 in the afternoon, Alaska time.",
+   "traces_to": [
+    "C32",
+    "C37"
+   ]
+  }
+ ]
+}

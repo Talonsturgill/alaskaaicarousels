@@ -15,7 +15,9 @@ h2{left:80px;top:104px;width:920px;font-family:"Archivo",sans-serif;font-stretch
 .body{left:80px;top:268px;width:920px;font-family:"Archivo",sans-serif;font-stretch:100%;font-weight:420;font-size:34px;line-height:1.36;color:#DCE4EC}
 .lg{font-size:28px;line-height:28px;color:#F4F8FF;padding:3px 6px;background:rgba(5,11,20,0.8)}
 </style></head>
-<body data-ink='[{"hex":"#FFC72C","means":"the open comment window","state":"present"}]'
+<body data-encodes='[{"claim":"one thing is steel and everything around it is white","reads":"differ","a":[[705,575,70,70]],"b":[[480,668,190,40]]}]'
+ data-contacts='[{"what":"the steel legend cube","shadow":[[835,975,26,10]],"ground":[[835,1006,26,10]]},{"what":"the white legend cube","shadow":[[997,975,26,10]],"ground":[[997,1006,26,10]]}]'
+ data-ink='[{"hex":"#FFC72C","means":"the open comment window","state":"present"}]'
  data-scale='[{"what":"the route rail on the plinth edge","axis":"x","unit":"miles","from":[80,0],"to":[1000,11.4],"band":[1090,1118],"marks":[{"at":80,"means":"the Osprey Platform, where the route starts"}]}]'>
 <canvas id="art" width="2160" height="2700"></canvas>
 <h2 class="abs" id="hl">The platform is already there.<br>The ship is not.</h2>
@@ -121,7 +123,7 @@ window.renderReady = (async () => {
     const u = 60 + c * 100, v = 50 + r * 78; pocketsUV.push([u / 1024, v / 256]);
     const pg = tg.createRadialGradient(u - 6, v - 5, 2, u, v, 30);
     pg.addColorStop(0, '#0C1218'); pg.addColorStop(0.7, '#141C23'); pg.addColorStop(1, 'rgba(20,28,35,0)');
-    tg.fillStyle = pg; tg.beginPath(); tg.ellipse(u, v, 34, 26, 0, 0, 6.283); tg.fill();
+    tg.save(); tg.translate(u, v); tg.scale(1, 26 / 34); tg.translate(-u, -v); tg.fillStyle = tg.createRadialGradient(u - 6, v - 5, 2, u, v, 34); tg.fillStyle.addColorStop(0, '#0C1218'); tg.fillStyle.addColorStop(0.7, '#141C23'); tg.fillStyle.addColorStop(1, 'rgba(20,28,35,0)'); tg.beginPath(); tg.arc(u, v, 34, 0, 6.283); tg.fill(); tg.restore();
     tg.strokeStyle = 'rgba(120,140,155,0.7)'; tg.lineWidth = 3; tg.beginPath(); tg.ellipse(u + 2, v + 2, 30, 22, 0, 0.2, 2.6); tg.stroke();
   }
   const trayT = new THREE.CanvasTexture(trayC); trayT.colorSpace = THREE.SRGBColorSpace;

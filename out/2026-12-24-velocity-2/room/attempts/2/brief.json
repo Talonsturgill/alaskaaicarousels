@@ -1,0 +1,84 @@
+{
+ "producer": "velocity-producer",
+ "proposition": "The Army Corps of Engineers posted solicitation W911KB27RWP09 on December 23rd for a builder to tie Eielson Air Force Base's planned microreactor into the base grid, with battery storage, SCADA controls and coal plant synchronization, and responses are due January 6th.",
+ "viewer": "An Interior Alaskan in the Fairbanks North Star Borough who wants to know how nuclear power and steam would reach Eielson Air Force Base, and who builds it.",
+ "payoff_frame": "The Eielson base grid diagram complete and synchronized, reactor, battery and coal plant pulsing in step, with January 6th, 2 p.m. Alaska time stamped on the solicitation page.",
+ "mandatories": [
+  "The Army Corps attribution rests on the record's usace.army.mil contacts (C31); never say Alaska District.",
+  "The AI data center offer (C39, C40) is a separate fact about the same base: never say or imply the reactor powers a data center.",
+  "Never use anything in claims.json killed: no Enhanced Use Lease, no 12 parcels, no Oklo, no 5 megawatts, no 30 year agreement.",
+  "The solicitation names no reactor vendor; say planned microreactor or SMR initiative only."
+ ],
+ "target_runtime_s": 33,
+ "claims": [
+  {
+   "id": "C31",
+   "text": "Solicitation W911KB27RWP09, titled EIE490 Microreactor Synchronization CM@R OTA, was posted on SAM.gov on December 23rd.",
+   "source_url": "https://sam.gov/api/prod/opps/v2/opportunities/f207becf06104a8faa6edff67ffaa34d",
+   "quote": "EIE490 Microreactor Synchronization CM@R OTA ... W911KB27RWP09 ... 2026-12-23T18:47:42.413Z"
+  },
+  {
+   "id": "C32",
+   "text": "Responses to the Eielson microreactor synchronization solicitation are due January 6th, 2027 at 2 p.m. Alaska time.",
+   "source_url": "https://sam.gov/api/prod/opps/v2/opportunities/f207becf06104a8faa6edff67ffaa34d",
+   "quote": "2027-01-06T14:00:00-09:00"
+  },
+  {
+   "id": "C33",
+   "text": "The work would build infrastructure extensions to deliver nuclear-generated electricity and industrial steam from a small modular reactor initiative.",
+   "source_url": "https://sam.gov/api/prod/opps/v2/opportunities/f207becf06104a8faa6edff67ffaa34d",
+   "quote": "Construct infrastructure extensions to deliver nuclear-generated electricity and industrial steam from an SMR initiative"
+  },
+  {
+   "id": "C34",
+   "text": "The scope includes a battery energy storage system with an inverter building and a microgrid control system with SCADA controls.",
+   "source_url": "https://sam.gov/api/prod/opps/v2/opportunities/f207becf06104a8faa6edff67ffaa34d",
+   "quote": "a battery energy storage system (BESS) with an associated inverter building"
+  },
+  {
+   "id": "C35",
+   "text": "The scope includes modifying current controls to synchronize with the base's existing coal-fired steam-driven combined heat and power plant.",
+   "source_url": "https://sam.gov/api/prod/opps/v2/opportunities/f207becf06104a8faa6edff67ffaa34d",
+   "quote": "modification of current controls to synchronize with the existing coal-fired steam-driven CHPP"
+  },
+  {
+   "id": "C36",
+   "text": "The solicitation lists its place of performance as Eielson AFB, Alaska, ZIP code 99702.",
+   "source_url": "https://sam.gov/api/prod/opps/v2/opportunities/f207becf06104a8faa6edff67ffaa34d",
+   "quote": "Eielson AFB, Alaska ... 99702"
+  },
+  {
+   "id": "C38",
+   "text": "The scope includes a new utilidor and underground and overhead electrical distribution lines.",
+   "source_url": "https://sam.gov/api/prod/opps/v2/opportunities/f207becf06104a8faa6edff67ffaa34d",
+   "quote": "new utilidor, underground and overhead electrical distribution lines"
+  },
+  {
+   "id": "C39",
+   "text": "A Department of the Air Force solicitation sought proposals for commercial AI data center development at Joint Base Elmendorf Richardson, Eielson Air Force Base and Clear Space Force Station.",
+   "source_url": "https://sam.gov/api/prod/opps/v2/opportunities/e1f00a73b56e493eaa84ba281e9db695",
+   "quote": "RFLP Artificial Intelligence (AI) Data Center Development at Joint Base Elmendorf Richardson, Eielson Air Force Base, and Clear Space Force Station"
+  },
+  {
+   "id": "C40",
+   "text": "The Air Force AI data center solicitation was posted on SAM.gov on April 10th.",
+   "source_url": "https://sam.gov/api/prod/opps/v2/opportunities/e1f00a73b56e493eaa84ba281e9db695",
+   "quote": "2026-04-10T18:01:22.623Z"
+  }
+ ],
+ "fact_check": {
+  "by": "fact-checker",
+  "signed": [
+   "C31",
+   "C32",
+   "C33",
+   "C34",
+   "C35",
+   "C36",
+   "C38",
+   "C39",
+   "C40"
+  ],
+  "open_flags": []
+ }
+}

@@ -15,7 +15,8 @@ h2{left:80px;top:110px;width:920px;font-family:"Archivo",sans-serif;font-stretch
 .body{left:80px;top:212px;width:860px;font-family:"Archivo",sans-serif;font-stretch:100%;font-weight:420;font-size:34px;line-height:1.36;color:#DCE4EC}
 .sl{font-size:28px;line-height:28px;color:#F4F8FF;padding:4px 8px;background:rgba(9,18,28,0.82)}
 </style></head>
-<body data-ink='[{"hex":"#FFC72C","means":"the open comment window","state":"present"}]'
+<body data-contacts='[{"what":"a timber sleeper on the tundra","shadow":[[703,830,26,10]],"ground":[[703,866,26,10]]},{"what":"a timber sleeper under the onshore lines","shadow":[[777,834,26,10]],"ground":[[777,859,26,10]]}]'
+ data-ink='[{"hex":"#FFC72C","means":"the open comment window","state":"present"}]'
  data-scale='[{"what":"the route rail on the plinth edge","axis":"x","unit":"miles","from":[80,0],"to":[1000,11.4],"band":[1090,1118],"marks":[{"at":80,"means":"the Osprey Platform, where the route starts"},{"at":241.4,"means":"the shore, about 2 miles in"},{"at":378.6,"means":"milepost 3.7, where the reused onshore lines end"}]}]'>
 <canvas id="art" width="2160" height="2700"></canvas>
 <h2 class="abs" id="hl">Six old pipelines, reused.</h2>
@@ -173,7 +174,7 @@ window.renderReady = (async () => {
   });
 
   /* ---- the resin sea: a translucent slab over the subsea run ---- */
-  const resin = new THREE.Mesh(new THREE.BoxGeometry(W / 2 - 0.004, 0.03, DEP), new THREE.MeshStandardMaterial({ color: new THREE.Color('#5E8582'), roughness: 0.12, metalness: 0, transparent: true, opacity: 0.28, depthWrite: false, envMapIntensity: 1.4 }));
+  const resin = new THREE.Mesh(new THREE.BoxGeometry(W / 2 - 0.004, 0.03, DEP), new THREE.MeshStandardMaterial({ color: new THREE.Color('#1C3533'), roughness: 0.1, metalness: 0, transparent: true, opacity: 0.4, depthWrite: false, envMapIntensity: 2.2 }));
   resin.position.set(-W / 4 - 0.002, 0.015, ZF - DEP / 2); resin.renderOrder = 2; R.scene.add(resin);
 
   /* ---- the white stub of the new line, cut by the frame (06 picks it up) ---- */

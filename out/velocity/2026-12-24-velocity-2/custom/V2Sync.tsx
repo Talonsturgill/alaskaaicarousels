@@ -1,9 +1,10 @@
-// s2a: the base control panel. The planned reactor's wave is brought into phase with the coal plant's.
+// s2a: the base grid's scope. The planned reactor's wave drifts out of phase with the coal plant's and
+// locks onto it on "step"; the IN STEP lamp lights on the same beat (one signal: the lock).
 import React from 'react';
 import {W, H, clamp01} from '../core';
 import type {Cam, FilmData, NShot} from '../core';
 import type {RScene} from '../World';
-import {C, MONO, at, prog, push} from './V2Common';
+import {C, MONO, at, prog, push, tag, bgOf, sweep} from './V2Common';
 
 type Props = {film: FilmData; shot: NShot; frame: number; cam: Cam; scene: RScene};
 
@@ -18,54 +19,38 @@ const wave = (x0: number, y0: number, w: number, amp: number, phase: number, t: 
 };
 
 const V2Sync: React.FC<Props> = ({film, shot, frame}) => {
-  const fMod = at(film, shot.line_id, 'modified');
-  const fSync = at(film, shot.line_id, 'synchronize');
-  const knob = prog(frame, fMod, 0.45, -0.1);
-  const lock = prog(frame, fSync, 0.42, -0.3);
-  const lamp = prog(frame, fSync, 0.15, 0.05);
+  const fStep = at(film, 'l2', 'step');
+  const lock = prog(frame, fStep, 0.4, -0.3);
+  const lamp = clamp01((frame - fStep) / 4);
   const t = frame * 0.16;
-  const phase = (1 - lock) * 2.3 + Math.sin(frame * 0.05) * 0.25 * (1 - lock);
-  const s = push(frame, shot.from, shot.dur, 0.06);
-  const ox = 540, oy = 700;
+  const phase = (1 - lock) * 2.4 + Math.sin(frame * 0.06) * 0.3 * (1 - lock);
+  const s = push(frame, shot.from, shot.dur, 0.05);
+  const ox = 510, oy = 700;
   return (
-    <div style={{position: 'absolute', inset: 0, background: `radial-gradient(circle at 50% 40%, ${C.bg1}, ${C.bg0})`}}>
+    <div style={bgOf('#0f3a30', '#05140f')}>
       <svg width={W} height={H} style={{position: 'absolute', left: 0, top: 0}}>
         <g transform={`translate(${ox} ${oy}) scale(${s}) translate(${-ox} ${-oy})`}>
-          {/* panel bezel */}
-          <rect x={90} y={330} width={900} height={760} rx={28} fill="#0a121c" stroke="#2b4461" strokeWidth={4} />
-          <text x={130} y={392} fill={C.dim} fontFamily={MONO} fontSize={40} letterSpacing={3}>BASE GRID CONTROLS</text>
-          {/* scope */}
-          <rect x={130} y={420} width={820} height={420} rx={10} fill="#050a10" stroke="#1f3550" strokeWidth={3} />
-          {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => (
-            <line key={`v${i}`} x1={130 + i * 117} y1={420} x2={130 + i * 117} y2={840} stroke={C.grid} strokeWidth={2} />
+          <rect x={130} y={380} width={760} height={470} rx={14} fill="#050a10" stroke="#2b4461" strokeWidth={4} />
+          {[0, 1, 2, 3, 4, 5, 6].map((i) => (
+            <line key={`v${i}`} x1={130 + i * 126.7} y1={380} x2={130 + i * 126.7} y2={850} stroke={C.grid} strokeWidth={2} />
           ))}
-          {[0, 1, 2, 3].map((i) => (
-            <line key={`h${i}`} x1={130} y1={420 + i * 140} x2={950} y2={420 + i * 140} stroke={C.grid} strokeWidth={2} />
+          {[1, 2, 3].map((i) => (
+            <line key={`h${i}`} x1={130} y1={380 + i * 117.5} x2={890} y2={380 + i * 117.5} stroke={C.grid} strokeWidth={2} />
           ))}
-          <polyline points={wave(140, 630, 800, 120, 0, t)} fill="none" stroke={C.coal} strokeWidth={8} strokeLinecap="round" />
-          <polyline points={wave(140, 630, 800, 120, phase, t)} fill="none" stroke={C.reactor} strokeWidth={7}
-            strokeDasharray="22 14" strokeLinecap="round" opacity={0.95} />
-          {/* legend */}
-          <rect x={150} y={866} width={34} height={12} fill={C.coal} />
-          <text x={198} y={890} fill={C.coal} fontFamily={MONO} fontSize={46}>COAL CHPP</text>
-          <rect x={494} y={866} width={34} height={12} fill={C.reactor} />
-          <text x={540} y={890} fill={C.reactor} fontFamily={MONO} fontSize={46}>PLANNED REACTOR</text>
-          {/* control knob that gets modified */}
-          <g transform={`translate(300 990) rotate(${-70 + knob * 110})`}>
-            <circle r={62} fill="#1a2a3c" stroke="#3d5a7a" strokeWidth={5} />
-            <rect x={-6} y={-58} width={12} height={36} rx={5} fill={C.ink} />
-          </g>
-          <text x={390} y={972} fill={C.dim} fontFamily={MONO} fontSize={46}>CONTROLS</text>
-          <text x={390} y={1030} fill={knob > 0.5 ? C.scada : C.dim} fontFamily={MONO} fontSize={46}>
-            {knob > 0.5 ? 'MODIFIED' : 'CURRENT'}
-          </text>
-          {/* in-phase lamp */}
-          <circle cx={830} cy={990} r={40} fill={lamp > 0.5 ? C.battery : '#203020'}
-            stroke={C.battery} strokeWidth={4} opacity={0.5 + 0.5 * lamp} />
-          <circle cx={830} cy={990} r={40 + 50 * clamp01(lamp) } fill="none" stroke={C.battery}
-            strokeWidth={4} opacity={(1 - clamp01((frame - fSync) / 18)) * (lamp > 0 ? 1 : 0)} />
-          <text x={830} y={1078} textAnchor="middle" fill={lamp > 0.5 ? C.battery : C.dim} fontFamily={MONO} fontSize={46}>IN STEP</text>
+          <polyline points={wave(145, 615, 730, 140, 0, t)} fill="none" stroke={C.coal} strokeWidth={10} strokeLinecap="round" />
+          <polyline points={wave(145, 615, 730, 140, phase, t)} fill="none" stroke={C.reactor} strokeWidth={8}
+            strokeDasharray="24 14" strokeLinecap="round" />
         </g>
+        {sweep(frame)}
+        {tag()}
+        <rect x={130} y={905} width={44} height={16} fill={C.coal} />
+        <text x={190} y={935} fill={C.coal} fontFamily={MONO} fontSize={64}>COAL PLANT</text>
+        <rect x={130} y={995} width={44} height={16} fill={C.reactor} />
+        <text x={190} y={1025} fill={C.reactor} fontFamily={MONO} fontSize={64}>REACTOR</text>
+        <circle cx={800} cy={975} r={52} fill={lamp > 0.5 ? C.battery : '#1c2a1e'} stroke={C.battery} strokeWidth={5} />
+        <circle cx={800} cy={975} r={52 + 60 * clamp01((frame - fStep) / 14)} fill="none" stroke={C.battery}
+          strokeWidth={5} opacity={frame >= fStep ? 1 - clamp01((frame - fStep) / 14) : 0} />
+        <text x={900} y={1100} textAnchor="end" fill={lamp > 0.5 ? C.battery : C.dim} fontFamily={MONO} fontSize={64}>IN STEP</text>
       </svg>
     </div>
   );

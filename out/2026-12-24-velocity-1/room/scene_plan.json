@@ -3,8 +3,8 @@
  "edition": "2026-12-24-velocity-1",
  "fps": 30,
  "proposition": "BLM's proposed off-highway vehicle rule, filed December 23rd, would count unmanned machines as off-highway vehicles on the 70 million acres BLM says it manages in Alaska, and Alaskans can comment until February 26th.",
- "payoff_frame": "The comment window on the Alaska map: February 26th stamped over BLM land, the rider, the ground robot and the drone stopped on the same tundra line.",
- "hook_question": "What does a new federal vehicle rule mean for Alaska riders on BLM land?",
+ "payoff_frame": "Frame 0's map and 70 MILLION title return; the rider, who has just seen his machine share one OFF-HIGHWAY VEHICLE bracket with a robot and a drone, looks up and raises his arm as COMMENTS DUE FEB 26 stamps over the map.",
+ "hook_question": "What can an Alaska rider do about BLM's proposed vehicle rule?",
  "hook_answered_at_s": 35.798,
  "voice": {
   "sha256": "af0f64d68f1d33d72e1d72c27fa35ee954a9b122bf7d343f085e6c08932cc00b",
@@ -20,8 +20,8 @@
  "protagonist": {
   "cast_id": "rider",
   "named_in_line": "l1",
-  "objective": "keep riding the BLM land he has always used",
-  "obstacle": "a proposed federal rule that redefines what counts as an off-highway vehicle"
+  "objective": "keep riding the BLM land he has always used, on his own say",
+  "obstacle": "a proposed national definition that puts his snowmachine in one class with robots and drones"
  },
  "cast": [
   {
@@ -65,11 +65,11 @@
        "start_s": 0.0,
        "duration_s": 3.18,
        "purpose": "Open on the number and the place, the rider who stands to lose, by three seconds",
-       "what_the_viewer_sees": "A coded Alaska map over a grid of seventy acre squares that light on seventy, a snowmachine rider rolling in below",
-       "what_it_adds_beyond_the_words": "The seventy squares make the acreage countable and BLM's own count is named as the source",
+       "what_the_viewer_sees": "Frame 0: 70 MILLION in big orange type over ACRES BLM MANAGES, the Alaska outline, the rider already riding below it; on seventy the outline floods orange left to right",
+       "what_it_adds_beyond_the_words": "Puts BLM's own acreage on the state's shape at frame 0, so the number stops the thumb before it is said",
        "action": {
-        "who": "the acreage grid",
-        "verb": "lights square by square to seventy",
+        "who": "the orange fill",
+        "verb": "floods the Alaska outline left to right",
         "peak_s": 1.314,
         "peak_word": "seventy"
        },
@@ -77,12 +77,12 @@
         {
          "cast_id": "rider",
          "acts_on_words": "riders",
-         "verb": "throttles forward",
+         "verb": "throttles forward, snow spraying",
          "peak_s": 0.732,
-         "objective": "keep riding the BLM land he has always used",
-         "obstacle": "a proposed federal rule that redefines what counts as an off-highway vehicle",
+         "objective": "keep riding the BLM land he has always used, on his own say",
+         "obstacle": "a proposed national definition that puts his snowmachine in one class with robots and drones",
          "entrance": "E1",
-         "entrance_why": "the rider is on screen from frame 0 so the first frame reads as a still"
+         "entrance_why": "already riding at frame 0, so the film opens mid-action"
         }
        ],
        "props_and_labels": [
@@ -105,7 +105,7 @@
        },
        "framing": "wide",
        "scene": "map",
-       "carry_into_next_cut": "the orange acreage grid carries into the rule document",
+       "carry_into_next_cut": "the lit map holds in place while the rule page drops onto it",
        "transition": "cut",
        "sound": [
         {
@@ -113,7 +113,7 @@
          "kind": "whoosh",
          "what": "snowmachine pass",
          "at_s": 0.732,
-         "why": "the rider throttles forward on riders",
+         "why": "the rider throttles on riders",
          "gain_db": -26
         }
        ],
@@ -125,8 +125,8 @@
        "start_s": 3.18,
        "duration_s": 3.288,
        "purpose": "Show the rule itself, a real Federal Register heading with its RIN",
-       "what_the_viewer_sees": "The top of a Federal Register page, Off-Highway Vehicles, a red PROPOSED RULE stamp landing on proposed",
-       "what_it_adds_beyond_the_words": "The page shows the RIN 1004-AF55 and that it is the Interior Department's Bureau of Land Management",
+       "what_the_viewer_sees": "The Federal Register page drops onto the lit map, RIN 1004-AF55 highlighted, a red PROPOSED RULE stamp striking on proposed",
+       "what_it_adds_beyond_the_words": "The page lands on the map, so the national rule visibly falls on Alaska ground; the RIN names the document",
        "action": {
         "who": "the red stamp",
         "verb": "strikes PROPOSED RULE onto the page",
@@ -154,7 +154,7 @@
        },
        "framing": "insert",
        "scene": "doc",
-       "carry_into_next_cut": "the page stays as the camera closes on its definition",
+       "carry_into_next_cut": "the same page, pushed in to its definition paragraph",
        "transition": "cut",
        "sound": [
         {
@@ -195,8 +195,8 @@
        "start_s": 6.468,
        "duration_s": 1.682,
        "purpose": "Put the definition paragraph in front of the reader with its filing date",
-       "what_the_viewer_sees": "The definition paragraph of the rule, a yellow highlight sweeping its first words and a FILED DEC 23 stamp",
-       "what_it_adds_beyond_the_words": "The quoted paragraph is the rule's own text and the filing stamp dates it",
+       "what_the_viewer_sees": "Close on the definition paragraph, a yellow highlight sweeping over any manned and unmanned, a blue FILED DEC 23 stamp landing",
+       "what_it_adds_beyond_the_words": "The highlight shows where in the rule's own text the change sits",
        "action": {
         "who": "the highlighter",
         "verb": "sweeps across the definition paragraph",
@@ -224,7 +224,7 @@
        },
        "framing": "close",
        "scene": "doc",
-       "carry_into_next_cut": "the highlighted words become the machines on the tundra",
+       "carry_into_next_cut": "the yellow highlight on manned and unmanned becomes the yellow bracket on the tundra line",
        "transition": "cut",
        "sound": [
         {
@@ -234,6 +234,12 @@
          "at_s": 7.652,
          "why": "the filing stamp lands on filed",
          "gain_db": -26
+        },
+        {
+         "type": "ambience",
+         "what": "wind over snow, leading the tundra cut",
+         "at_s": 7.85,
+         "why": "J cut: the tundra wind starts 0.3 s before the cut to s2b"
         }
        ],
        "caption_chunk": "FILED DECEMBER 23RD"
@@ -243,11 +249,11 @@
        "start_s": 8.15,
        "duration_s": 4.97,
        "purpose": "Show the definition reaching both kinds of machine on the same tundra line",
-       "what_the_viewer_sees": "A twilight tundra line, the rider on a snowmachine, then a driverless ground robot rolling in, then a drone lifting off",
-       "what_it_adds_beyond_the_words": "Rider, ground robot and drone share one ground line under the label on or immediately over land",
+       "what_the_viewer_sees": "The tundra line: the rider already riding, the ground robot creeping up beside him on unmanned, the drone lifting off the snow on motorized, AIRCRAFT INCLUDED, then a dashed ONE DEFINITION bracket closing round all three",
+       "what_it_adds_beyond_the_words": "The drone shows aircraft count too, and the bracket puts the rider in one class with machines nobody rides",
        "action": {
         "who": "the ground robot",
-        "verb": "rolls onto the tundra line beside the rider",
+        "verb": "creeps up beside the rider",
         "peak_s": 10.615,
         "peak_word": "unmanned"
        },
@@ -255,52 +261,54 @@
         {
          "cast_id": "rider",
          "acts_on_words": "manned",
-         "verb": "rides into the line",
+         "verb": "rides along the line",
          "peak_s": 10.022,
-         "objective": "keep riding the BLM land he has always used",
-         "obstacle": "a proposed federal rule that redefines what counts as an off-highway vehicle",
+         "objective": "keep riding the BLM land he has always used, on his own say",
+         "obstacle": "a proposed national definition that puts his snowmachine in one class with robots and drones",
          "entrance": "E1",
-         "entrance_why": "the rider returns so the viewer sees who the rule touches"
+         "entrance_why": "already riding when the cut lands, fully in frame"
         },
         {
          "cast_id": "robot",
          "acts_on_words": "unmanned",
-         "verb": "rolls up beside the rider",
+         "verb": "creeps up beside the rider",
          "peak_s": 10.615,
-         "objective": "do its survey run on the tundra",
-         "obstacle": "nobody is aboard to answer for it",
+         "objective": "finish its survey run along the track",
+         "obstacle": "a boulder on the track with no driver aboard to see it",
          "entrance": "E1",
-         "entrance_why": "the robot is the new machine the definition names"
+         "entrance_why": "already on the line at the cut, creeping"
         }
        ],
        "props_and_labels": [
         {
          "id": "drone",
-         "carries_words": "motorized vehicle"
+         "carries_words": "motorized vehicle",
+         "text_on_screen": "AIRCRAFT INCLUDED",
+         "at_s": 11.41
         },
         {
-         "id": "over",
+         "id": "bracket",
          "carries_words": "vehicle",
-         "text_on_screen": "ON OR IMMEDIATELY OVER LAND",
-         "at_s": 11.997
+         "text_on_screen": "ONE DEFINITION",
+         "at_s": 11.9
         }
        ],
        "camera": {
         "angle": "wide",
-        "move": "truck",
-        "motivated_by": "follows the action toward its peak word",
+        "move": "hold",
+        "motivated_by": "holds the three machines on one line so they read together",
         "easing": "inOut"
        },
        "framing": "wide",
        "scene": "s2b",
-       "carry_into_next_cut": "the robot carries into the overhead view",
-       "transition": "match cut",
+       "carry_into_next_cut": "the robot, cut on its motion to the overhead",
+       "transition": "cut on action",
        "sound": [
         {
          "type": "ambience",
          "what": "wind over snow",
-         "at_s": 8.05,
-         "why": "room tone under the voice, no event"
+         "at_s": 7.85,
+         "why": "the tundra wind leads the cut into this shot"
         }
        ],
        "caption_chunk": "MANNED OR UNMANNED",
@@ -331,11 +339,11 @@
        "start_s": 13.12,
        "duration_s": 1.42,
        "purpose": "Show the self-driving machine doing its own job with nobody aboard",
-       "what_the_viewer_sees": "Overhead, the ground robot alone on snow, its sensor rings sweeping out as it steers itself along a track",
-       "what_it_adds_beyond_the_words": "The empty seat and the sensor sweep show there is no driver at all",
+       "what_the_viewer_sees": "Overhead, the robot alone on the survey track, a boulder ahead; its sensor rings sweep out on self-driving, ring the boulder, and it steers itself round it",
+       "what_it_adds_beyond_the_words": "Shows what self-driving means on the ground: no driver aboard, the machine itself finds the boulder and steers round it",
        "action": {
         "who": "the ground robot",
-        "verb": "sweeps its sensors and steers itself",
+        "verb": "senses the boulder and steers round it",
         "peak_s": 14.014,
         "peak_word": "self-driving"
        },
@@ -343,17 +351,17 @@
         {
          "cast_id": "robot",
          "acts_on_words": "self-driving",
-         "verb": "steers itself along its track",
+         "verb": "senses the boulder and steers round it",
          "peak_s": 14.014,
-         "objective": "do its survey run on the tundra",
-         "obstacle": "nobody is aboard to answer for it",
+         "objective": "finish its survey run along the track",
+         "obstacle": "a boulder on the track with no driver aboard to see it",
          "entrance": "E1",
-         "entrance_why": "the robot carries over from the tundra line"
+         "entrance_why": "carried from s2b mid-run"
         }
        ],
        "props_and_labels": [
         {
-         "id": "track",
+         "id": "boulder",
          "carries_words": "vehicles"
         }
        ],
@@ -365,14 +373,14 @@
        },
        "framing": "overhead",
        "scene": "s3a",
-       "carry_into_next_cut": "the robot's track becomes the underline in the rule text",
-       "transition": "match cut",
+       "carry_into_next_cut": "the robot, still rolling, enters the line-up",
+       "transition": "cut on action",
        "sound": [
         {
          "type": "ambience",
          "what": "motor hum",
-         "at_s": 13.077,
-         "why": "room tone under the voice, no event"
+         "at_s": 12.82,
+         "why": "J cut: the robot hum starts 0.3 s before the overhead cut"
         }
        ],
        "caption_chunk": "NO DRIVER ABOARD"
@@ -382,43 +390,63 @@
        "start_s": 14.54,
        "duration_s": 3.55,
        "purpose": "Show the exact phrase the proposal uses so the claim is the document's own",
-       "what_the_viewer_sees": "The rule text again, the phrase including unmanned and self-driving vehicles underlined in orange",
-       "what_it_adds_beyond_the_words": "The underline marks the phrase as quoted Federal Register text, never a stated reason",
+       "what_the_viewer_sees": "The line-up: the rider's snowmachine and an ATV inside a dashed OFF-HIGHWAY VEHICLE bracket, the robot rolls in beside them, the drone drops into the bracket on machines, the rider turns his head to look at the robot",
+       "what_it_adds_beyond_the_words": "Answers what changes for a rider: his snowmachine now shares one class with a robot and a drone, which no word says",
        "action": {
-        "who": "the orange underline",
-        "verb": "draws under the quoted phrase",
-        "peak_s": 16.636,
-        "peak_word": "proposal"
+        "who": "the drone",
+        "verb": "drops into the bracket beside the rider",
+        "peak_s": 15.89,
+        "peak_word": "machines"
        },
-       "characters": [],
-       "props_and_labels": [
+       "characters": [
         {
-         "id": "quote",
-         "carries_words": "proposal"
+         "cast_id": "rider",
+         "acts_on_words": "among",
+         "verb": "turns his head to look at the robot",
+         "peak_s": 15.32,
+         "objective": "keep riding the BLM land he has always used, on his own say",
+         "obstacle": "a proposed national definition that puts his snowmachine in one class with robots and drones",
+         "entrance": "E1",
+         "entrance_why": "already parked in the bracket when the cut lands"
         },
         {
-         "id": "fr",
-         "carries_words": "machines",
-         "text_on_screen": "FEDERAL REGISTER TEXT",
-         "at_s": 15.887
+         "cast_id": "robot",
+         "acts_on_words": "vehicles",
+         "verb": "rolls into the bracket beside the rider",
+         "peak_s": 14.75,
+         "objective": "finish its survey run along the track",
+         "obstacle": "a boulder on the track with no driver aboard to see it",
+         "entrance": "E1",
+         "entrance_why": "carried from s3a still rolling"
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "bracket",
+         "carries_words": "proposal",
+         "text_on_screen": "OFF-HIGHWAY VEHICLE"
+        },
+        {
+         "id": "atv",
+         "carries_words": "machines"
         }
        ],
        "camera": {
-        "angle": "insert",
+        "angle": "medium",
         "move": "creep",
-        "motivated_by": "follows the action toward its peak word",
+        "motivated_by": "leans in as the bracket fills",
         "easing": "inOut"
        },
        "framing": "insert",
        "scene": "doc",
-       "carry_into_next_cut": "the page turns to its list of exclusions",
-       "transition": "cut",
+       "carry_into_next_cut": "the bracket and its four machines hold and shrink to make room for the exclusions",
+       "transition": "match cut",
        "sound": [
         {
          "type": "ambience",
-         "what": "paper room tone",
-         "at_s": 14.576,
-         "why": "room tone under the voice, no event"
+         "what": "wind under the line-up",
+         "at_s": 14.24,
+         "why": "J cut: the wind of the line-up leads the cut by 0.3 s"
         }
        ],
        "caption_chunk": "NAMED IN THE PROPOSAL"
@@ -429,7 +457,7 @@
   },
   {
    "beat_id": "b4",
-   "summary": "Yet the definition lists seven exclusions, from emergency vehicles in use to powered wheelchairs.",
+   "summary": "Yet the definition draws its own edge: seven exclusions, emergency vehicles in emergency use and powered wheelchairs among them, sit outside the bracket.",
    "link_to_next": "BUT",
    "lines": [
     {
@@ -448,44 +476,45 @@
        "start_s": 18.09,
        "duration_s": 2.423,
        "purpose": "Count the seven exclusions so the turn has a number the eye can check",
-       "what_the_viewer_sees": "A panel of seven rows dropping in on seven, each taking a grey EXCLUDED tab, two rows named emergency use and powered wheelchairs",
-       "what_it_adds_beyond_the_words": "Two more exclusions the voice skips, official use and qualifying e-bikes, are named on the rows",
+       "what_the_viewer_sees": "The bracket shrinks up the frame; on seven, seven tiles drop below it, an ambulance, an official truck, an e-bike, a wheelchair and three plain tiles, each struck out on exclusions, a big SEVEN with LEFT OUTSIDE",
+       "what_it_adds_beyond_the_words": "Shows the exclusions as machines outside the bracket, and names official use and e-bikes the voice skips",
        "action": {
-        "who": "the seven rows",
-        "verb": "drop into the exclusions panel",
+        "who": "the seven tiles",
+        "verb": "drop below the bracket and are struck out",
         "peak_s": 19.434,
         "peak_word": "seven"
        },
        "characters": [],
        "props_and_labels": [
         {
-         "id": "rows",
-         "carries_words": "seven exclusions"
+         "id": "tiles",
+         "carries_words": "seven exclusions",
+         "text_on_screen": "LEFT OUTSIDE",
+         "at_s": 19.83
         },
         {
-         "id": "head",
-         "carries_words": "definition",
-         "text_on_screen": "EXCLUDED FROM THE DEFINITION",
-         "at_s": 18.452
+         "id": "count",
+         "carries_words": "seven",
+         "text_on_screen": "SEVEN"
         }
        ],
        "camera": {
         "angle": "medium",
-        "move": "slow push",
-        "motivated_by": "follows the action toward its peak word",
+        "move": "hold",
+        "motivated_by": "holds the bracket and the tiles in one frame",
         "easing": "inOut"
        },
        "framing": "medium",
        "scene": "s4a",
-       "carry_into_next_cut": "the emergency row becomes the ambulance",
-       "transition": "cut",
+       "carry_into_next_cut": "the ambulance tile matches the ambulance's spot on the road",
+       "transition": "match cut",
        "sound": [
         {
          "type": "sfx",
          "kind": "tick",
-         "what": "rows clicking in",
+         "what": "tiles clicking in",
          "at_s": 19.434,
-         "why": "the rows drop in on seven",
+         "why": "the tiles drop on seven",
          "gain_db": -26
         }
        ],
@@ -496,8 +525,8 @@
        "start_s": 20.513,
        "duration_s": 4.677,
        "purpose": "Show two excluded machines on the same ground the rule covers",
-       "what_the_viewer_sees": "An ambulance on the tundra road with its lights flashing, then a powered wheelchair rolling on, each ringed as excluded",
-       "what_it_adds_beyond_the_words": "The ring marks both as outside the vehicle definition while the rider's machines are inside it",
+       "what_the_viewer_sees": "The road: the ambulance already rolling, its lights flash on emergency and a dashed ring closes round it; a powered wheelchair rolls in and is ringed on wheelchairs, NOT COUNTED AS OHVS",
+       "what_it_adds_beyond_the_words": "The rings show these machines are outside the definition, on the same land the riders use",
        "action": {
         "who": "the ambulance",
         "verb": "flashes its lights on the road",
@@ -523,20 +552,20 @@
        ],
        "camera": {
         "angle": "wide",
-        "move": "truck",
-        "motivated_by": "follows the action toward its peak word",
+        "move": "hold",
+        "motivated_by": "holds the road so both excluded machines read",
         "easing": "inOut"
        },
        "framing": "wide",
        "scene": "s4b",
-       "carry_into_next_cut": "the road leads to the agency's email",
+       "carry_into_next_cut": "the wheelchair's dashed ring holds its spot and shrinks into the BLM seal",
        "transition": "match cut",
        "sound": [
         {
          "type": "ambience",
-         "what": "wind and siren far off",
-         "at_s": 20.513,
-         "why": "room tone under the voice, no event"
+         "what": "wind and a far siren",
+         "at_s": 20.21,
+         "why": "J cut: the road sound leads the cut to s4b by 0.3 s"
         }
        ],
        "caption_chunk": "EMERGENCY USE, WHEELCHAIRS",
@@ -548,7 +577,7 @@
   },
   {
    "beat_id": "b5",
-   "summary": "Now BLM says it will email about 200 Alaska Native Corporations to offer consultation.",
+   "summary": "BUT BLM does not draw that edge alone in Alaska: the same dashed exclusion ring closes into the BLM seal, and BLM says it will email about 200 Alaska Native Corporations to offer consultation.",
    "link_to_next": "BUT",
    "lines": [
     {
@@ -567,11 +596,11 @@
        "start_s": 25.19,
        "duration_s": 1.42,
        "purpose": "Show the agency acting, its email leaving for the corporations",
-       "what_the_viewer_sees": "A sealed envelope with the BLM seal folding shut and launching upward",
-       "what_it_adds_beyond_the_words": "The seal names the sender as the agency and the launch shows the offer going out",
+       "what_the_viewer_sees": "The dashed exclusion ring from the road shrinks into a blue BLM seal, an envelope closes round it and flies up and away on email",
+       "what_it_adds_beyond_the_words": "The ring that marked who is left out becomes BLM reaching out, the BUT of the turn",
        "action": {
         "who": "the BLM envelope",
-        "verb": "seals and launches upward",
+        "verb": "seals and flies up and away",
         "peak_s": 26.028,
         "peak_word": "email"
        },
@@ -590,16 +619,22 @@
        },
        "framing": "close",
        "scene": "s5a",
-       "carry_into_next_cut": "the envelope becomes one of two hundred lights",
-       "transition": "cut",
+       "carry_into_next_cut": "the envelope flies on into the dot grid",
+       "transition": "match cut",
        "sound": [
         {
          "type": "sfx",
-         "kind": "paper",
+         "kind": "whoosh",
          "what": "envelope launch",
          "at_s": 26.028,
-         "why": "the envelope seals and launches on email",
+         "why": "the envelope flies on email",
          "gain_db": -26
+        },
+        {
+         "type": "ambience",
+         "what": "soft room tone",
+         "at_s": 24.89,
+         "why": "J cut: the room tone leads the cut to s5a by 0.3 s"
         }
        ],
        "caption_chunk": "BY EMAIL"
@@ -609,11 +644,11 @@
        "start_s": 26.61,
        "duration_s": 4.26,
        "purpose": "Make about two hundred corporations countable as a grid that lights up",
-       "what_the_viewer_sees": "A grid of two hundred dots lighting one by one as envelopes reach them, ABOUT 200 above it",
-       "what_it_adds_beyond_the_words": "The grid shows the scale of the outreach, each dot one corporation, the dots illustrative",
+       "what_the_viewer_sees": "The envelope arrives over a grid of 200 dots and the dots light one by one across Alaska Native Corporations, ABOUT 200; the other dots dim and one dot swells",
+       "what_it_adds_beyond_the_words": "The count reads as many separate parties, each one reached",
        "action": {
         "who": "the dot grid",
-        "verb": "lights as the envelopes land",
+        "verb": "lights as the envelope arrives",
         "peak_s": 28.184,
         "peak_word": "Corporations"
        },
@@ -638,14 +673,14 @@
        },
        "framing": "insert",
        "scene": "s5b",
-       "carry_into_next_cut": "the lit grid gives way to the riders who can answer too",
+       "carry_into_next_cut": "the one swelling dot becomes the low sun over the tundra, same spot",
        "transition": "match cut",
        "sound": [
         {
          "type": "ambience",
          "what": "soft room tone",
-         "at_s": 26.747,
-         "why": "room tone under the voice, no event"
+         "at_s": 26.31,
+         "why": "J cut: the grid tone leads the cut by 0.3 s"
         }
        ],
        "caption_chunk": "ABOUT 200 CORPORATIONS",
@@ -657,7 +692,7 @@
   },
   {
    "beat_id": "b6",
-   "summary": "Still, any Alaskan who rides, flies or works this land can comment until February 26th.",
+   "summary": "THEREFORE the people on that land have a say: any Alaskan who rides, flies or works it can comment until February 26th.",
    "link_to_next": "END",
    "lines": [
     {
@@ -676,11 +711,11 @@
        "start_s": 30.87,
        "duration_s": 3.201,
        "purpose": "Show who can comment, a rider, a drone flyer and a field worker acting on the land",
-       "what_the_viewer_sees": "The rider rides, a drone flies over the ridge, a field worker in a hard hat walks the line with a survey staff",
-       "what_it_adds_beyond_the_words": "Three different users of the same BLM ground, each acting on its own word",
+       "what_the_viewer_sees": "The tundra under a low sun: the rider already riding, a drone already hovering, a field worker already walking; the rider throws snow on rides, the drone climbs on flies, the worker plants his survey staff on works",
+       "what_it_adds_beyond_the_words": "Three different people on the same land, each doing the thing that makes them a commenter",
        "action": {
         "who": "the rider",
-        "verb": "rides along the tundra line",
+        "verb": "throws a snow spray riding the line",
         "peak_s": 32.712,
         "peak_word": "rides"
        },
@@ -688,46 +723,50 @@
         {
          "cast_id": "rider",
          "acts_on_words": "rides",
-         "verb": "rides along the line",
+         "verb": "throws a snow spray riding the line",
          "peak_s": 32.712,
-         "objective": "keep riding the BLM land he has always used",
-         "obstacle": "a proposed federal rule that redefines what counts as an off-highway vehicle",
+         "objective": "keep riding the BLM land he has always used, on his own say",
+         "obstacle": "a proposed national definition that puts his snowmachine in one class with robots and drones",
          "entrance": "E1",
-         "entrance_why": "the rider returns as one of the people who can answer"
+         "entrance_why": "already riding at the cut"
         },
         {
          "cast_id": "worker",
          "acts_on_words": "works",
-         "verb": "walks the line with a survey staff",
+         "verb": "plants his survey staff",
          "peak_s": 33.823,
-         "objective": "finish the survey before dark",
-         "obstacle": "the same rule covers the ground she works",
+         "objective": "mark his survey point on the land",
+         "obstacle": "frozen ground under the staff",
          "entrance": "E1",
-         "entrance_why": "the worker is named in this line"
+         "entrance_why": "already walking at the cut"
         }
        ],
        "props_and_labels": [
         {
          "id": "drone2",
          "carries_words": "flies"
+        },
+        {
+         "id": "sun",
+         "carries_words": "land"
         }
        ],
        "camera": {
         "angle": "medium",
-        "move": "truck",
-        "motivated_by": "follows the action toward its peak word",
+        "move": "hold",
+        "motivated_by": "holds all three at work",
         "easing": "inOut"
        },
        "framing": "medium wide",
        "scene": "s6a",
-       "carry_into_next_cut": "the rider parks where the film began, on the map",
+       "carry_into_next_cut": "the rider, carried onto the map",
        "transition": "cut",
        "sound": [
         {
          "type": "ambience",
          "what": "wind over snow",
-         "at_s": 31.05,
-         "why": "room tone under the voice, no event"
+         "at_s": 30.57,
+         "why": "J cut: the wind leads the cut to s6a by 0.3 s"
         }
        ],
        "caption_chunk": "RIDE, FLY OR WORK HERE"
@@ -737,11 +776,11 @@
        "start_s": 34.071,
        "duration_s": 4.629,
        "purpose": "Answer the hook with the dated next step on the same map the film opened on",
-       "what_the_viewer_sees": "The opening Alaska map and acreage grid, the comment window bar filling, FEB 26 stamped over it, the rider parked below",
-       "what_it_adds_beyond_the_words": "The stamp gives the deadline year and the map returns to frame 0 for the loop",
+       "what_the_viewer_sees": "Frame 0's map returns, lit orange under 70 MILLION; the rider turns on comment, looks up and raises his arm as COMMENTS DUE FEB 26 stamps over the map, then breathes in the cold as snow falls",
+       "what_it_adds_beyond_the_words": "The stamp gives the deadline on the land itself and the rider claims it; the map returns to frame 0 for the loop",
        "action": {
         "who": "the comment stamp",
-        "verb": "lands FEB 26 on the comment window",
+        "verb": "lands FEB 26 over the map",
         "peak_s": 35.798,
         "peak_word": "February"
        },
@@ -749,12 +788,12 @@
         {
          "cast_id": "rider",
          "acts_on_words": "February",
-         "verb": "looks up at the stamp",
+         "verb": "looks up and raises his arm at the stamp",
          "peak_s": 35.798,
-         "objective": "keep riding the BLM land he has always used",
-         "obstacle": "a proposed federal rule that redefines what counts as an off-highway vehicle",
+         "objective": "keep riding the BLM land he has always used, on his own say",
+         "obstacle": "a proposed national definition that puts his snowmachine in one class with robots and drones",
          "entrance": "E1",
-         "entrance_why": "the rider is back where frame 0 has him"
+         "entrance_why": "carried from s6a, back where frame 0 has him"
         }
        ],
        "props_and_labels": [
@@ -785,10 +824,16 @@
          "at_s": 35.798,
          "why": "the deadline stamp lands on February",
          "gain_db": -26
+        },
+        {
+         "type": "ambience",
+         "what": "wind over the map",
+         "at_s": 33.77,
+         "why": "J cut: the wind of the payoff leads the cut by 0.3 s"
         }
        ],
        "caption_chunk": "COMMENT BY FEBRUARY 26TH",
-       "hold": "payoff hold on the comment window and FEB 26 stamp to the last frame, no camera move"
+       "hold": "payoff hold from 36.3 s to the last frame: one focal motion, the rider breathing, his breath clouding in the cold, light snow behind"
       }
      ]
     }
@@ -881,16 +926,17 @@
  },
  "ending": {
   "last_line_id": "l6",
-  "loops_to_frame_0": "the Alaska map, the acreage grid and the rider parked below match frame 0"
+  "loops_to_frame_0": "the Alaska map lit orange, the 70 MILLION title and the rider on the ground line match frame 0"
  },
  "length_s": 38.7,
  "key_idea_metaphors": {
   "candidates": [
-   "one tundra line where a rider, a ground robot and a drone stand together under one definition",
+   "one tundra line where a rider, a ground robot and a drone sit inside one dashed OFF-HIGHWAY VEHICLE bracket",
    "a rule page with the definition highlighted and its exclusions counted out",
    "a map that fills with BLM's own acreage count and ends with the comment deadline stamped on it"
   ],
-  "chosen": "all three, one per beat group, the tundra line carrying the turn"
+  "chosen": "one tundra line inside one definition bracket",
+  "why": "It is the only one of the three that shows what the words never say: the rider's own machine now sits in one class with a robot and a drone. The page only repeats the text and the map only repeats the count, so they stay as supporting inserts and the bracket carries the turns (s2b draws it, s3b fills it, s4a shrinks it and sets the seven exclusions outside it)."
  },
- "notes": "Weighed three pictures for the key idea. Map and acreage grid are illustrative, no BLM boundaries drawn. Voice locked over budget at 145 wpm and 37.28 s."
+ "notes": "Round 2 fix: picture rebuilt against the judge notes; voice, words and cut times unchanged (Gemini budget spent). All text inside x 120 to 900, y 240 to 1248 at 48 px or more, key numbers 96 px or more; the corner tag is drawn by the shot at 48 px and the kit tag is hidden; the story lives in y 200 to 1280 so the square is a real 1080 crop."
 }

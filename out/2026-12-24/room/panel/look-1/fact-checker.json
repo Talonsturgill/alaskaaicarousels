@@ -1,0 +1,19 @@
+{"agent": "fact-checker",
+ "premortem": "a viewer wrote in to say the number was wrong, because the burned-in caption read 'seven miles of new' while FERC's notice says approximately 7.7 miles, and the 2 mile ring on the map measured shorter than 2 miles against the East Foreland.",
+ "notes": [
+  {"id": "f1", "rubric": "FACT", "where": "l5, shot s5-a, frame 716 (23.87s), word caption",
+   "evidence": "C28 verbatim: 'an approximately 7.7-mile-long, 12-inch-diameter new onshore natural gas pipeline'. The frame's caption box reads 'seven miles of new'. The words 'point seven' (voice_timing 23.255s to 23.98s) are missing, and the 7.7 MI, NEW label isn't due until 24.1s.",
+   "note": "On screen the caption says seven miles, not 7.7. Keep 'seven point seven' in the caption chunk for as long as 'miles' shows, or render it as '7.7 miles'."},
+  {"id": "f2", "rubric": "FACT", "where": "l3, shot s3-b, frame 468 (15.6s), map ring labelled ABOUT 2 MI",
+   "evidence": "C26 verbatim: 'approximately 2 miles offshore of the West Foreland'. On the frame the West Foreland and East Foreland dots are about 272 px apart, which is roughly 16 km (both sit near 60 deg 43 min N, 0.3 deg of longitude apart), so about 17 px per km. A 2 mile (3.2 km) radius should then measure about 55 px. The ring's radius tick measures about 43 px, roughly 1.6 miles. That matches the zoom 1.0 radius in map.json, which suggests the ring isn't scaling with the push in.",
+   "note": "The ring labelled ABOUT 2 MI is drawn smaller than 2 miles at this zoom. Draw it in map units so it stays a true 2 mile radius through the push in, and check it with geo_check."},
+  {"id": "f3", "rubric": "FACT", "where": "scene_plan s3-b caption_chunk '2 MILES OFFSHORE'",
+   "evidence": "C26 verbatim: 'approximately 2 miles offshore of the West Foreland in Cook Inlet, Alaska.' The map label on frame 468 correctly reads 'ABOUT 2 MI'.",
+   "note": "The plan string drops the source's hedge. Change it to 'ABOUT 2 MILES OFFSHORE'."},
+  {"id": "f4", "rubric": "FACT", "where": "scene_plan s4-a caption_chunk '6 PIPELINES REUSED'",
+   "evidence": "C29 claim: 'The project would reuse three existing subsea gas pipelines of about 2 miles and three existing onshore pipelines of about 1.7 miles.' The line says 'would be reused'.",
+   "note": "Past-tense 'REUSED' presents a planned reuse as already done. Change it to '6 PIPELINES TO BE REUSED' or '6 EXISTING PIPELINES, REUSE PLANNED'."},
+  {"id": "f5", "rubric": "FACT", "where": "scene_plan proposition and hook_question",
+   "evidence": "C27 verbatim: 'up to 30 drag-embedment anchors'. The proposition reads 'whose thirty anchors and new pipe are still only paper' and hook_question reads 'How much seafloor would thirty anchors take?'",
+   "note": "Both plan strings turn 'up to 30' into exactly thirty. Write 'up to thirty anchors' in both. The 30 drawn anchors are acceptable only because the frames carry the line STUDY MODEL, LAYOUT SCHEMATIC."}
+ ]}

@@ -3,14 +3,22 @@
  "version": 1,
  "edition": "2026-12-24-velocity-2",
  "lane": "velocity",
- "round": "plan",
- "attempt": 2,
+ "round": "render",
+ "attempt": 3,
  "debate_round": 0,
  "cut_round": 0,
  "suspicious": false,
- "plan_sha": null,
- "voice_sha": "5f239b5b78ef9267cdd7fee40bb3048f6ca6097af9cf07d49c068fb5e6721a3f",
- "plan_verdict": null,
+ "plan_sha": "7887917637569a6ed9c397afa2065ac16ebc158a6d717392e7e5583244b51e8b",
+ "voice_sha": "c0a8a71daf91161f9fdc1899b1d4efb11677ee08e5a76ad56699828326a6fd2e",
+ "plan_verdict": {
+  "stage": "plan",
+  "pass": true,
+  "room_skipped": true,
+  "why": "owner, December 17th, 2026: velocity skips the animatic review",
+  "plan_sha": "7887917637569a6ed9c397afa2065ac16ebc158a6d717392e7e5583244b51e8b",
+  "voice_sha": "c0a8a71daf91161f9fdc1899b1d4efb11677ee08e5a76ad56699828326a6fd2e",
+  "at": "2026-12-25T08:33:16Z"
+ },
  "final": {},
  "history": [
   {
@@ -101,6 +109,41 @@
    "voice_sha": "5f239b5b78ef9267cdd7fee40bb3048f6ca6097af9cf07d49c068fb5e6721a3f",
    "seconds": 28.79,
    "notes": []
+  },
+  {
+   "at": "2026-12-25T08:26:56Z",
+   "round": "plan",
+   "event": "archived",
+   "why": "revoice: re-lock the same signed lines with the seconds deck_reel measures for its cached takes (line 2 5.15 s, line 3 5.03 s); the first lock used voice_all's trimmed seconds (4.92, 4.97) and deck_reel refuses the mix: line 2 needs 5.5s, its scene gives 5.2s. No word changes, takes cached, no paid take.",
+   "to": "attempts/2"
+  },
+  {
+   "at": "2026-12-25T08:26:56Z",
+   "round": "voice",
+   "event": "revoiced",
+   "to": "voice",
+   "why": "re-lock the same signed lines with the seconds deck_reel measures for its cached takes (line 2 5.15 s, line 3 5.03 s); the first lock used voice_all's trimmed seconds (4.92, 4.97) and deck_reel refuses the mix: line 2 needs 5.5s, its scene gives 5.2s. No word changes, takes cached, no paid take.",
+   "revoices": 2
+  },
+  {
+   "at": "2026-12-25T08:26:57Z",
+   "round": "plan",
+   "event": "voice locked",
+   "voice_sha": "c0a8a71daf91161f9fdc1899b1d4efb11677ee08e5a76ad56699828326a6fd2e",
+   "seconds": 29.21,
+   "notes": []
+  },
+  {
+   "at": "2026-12-25T08:33:07Z",
+   "round": "animatic",
+   "event": "plan validated",
+   "plan_sha": "7887917637569a6ed9c397afa2065ac16ebc158a6d717392e7e5583244b51e8b",
+   "scored_notes": 0
+  },
+  {
+   "at": "2026-12-25T08:33:16Z",
+   "round": "render",
+   "event": "animatic measured, renders without a room look (velocity)"
   }
  ],
  "review_round": 2,
@@ -146,8 +189,9 @@
  "panel": "judge",
  "deadline_utc": "2026-12-25T10:24:15Z",
  "voice_lines": 5,
- "animatic_plan_sha": "5f8ac2cd1e568d29c016b27a3358dfe0a33d8b8da47eb12581c471777ec63316",
+ "animatic_plan_sha": "7887917637569a6ed9c397afa2065ac16ebc158a6d717392e7e5583244b51e8b",
  "panel_done": false,
  "best_plan_total": null,
- "revoices": 1
+ "revoices": 2,
+ "needs_replan": false
 }

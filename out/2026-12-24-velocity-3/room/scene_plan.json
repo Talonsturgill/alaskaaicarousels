@@ -1,0 +1,1002 @@
+{
+ "film_id": "2026-12-24-velocity-3",
+ "edition": "2026-12-24-velocity-3",
+ "fps": 30,
+ "proposition": "Above Glacier View an estimated 130 million cubic yards of unstable rock could cut the community's highway access, and the drones that watch such slopes wait on the proposed Part 108 rule for routine flight beyond visual line of sight.",
+ "payoff_frame": "The drone docked on its station below the slumping mountain above Glacier View, the beyond visual line of sight range drawn out across the slope and stamped PROPOSED PART 108.",
+ "hook_question": "Who watches a mountain of unstable rock hanging over an Alaska town?",
+ "hook_answered_at_s": 33.182,
+ "voice": {
+  "sha256": "e6333fd7f7becacd8df0fe8cc990b7d64f8c558ab1684e7b69ea620a5fbd2cba",
+  "timing": "out/2026-12-24-velocity-3/room/voice_timing.json",
+  "lead_s": 0.15,
+  "gap_s": 0.3
+ },
+ "stake": {
+  "words": "hundred thirty million",
+  "on_screen_s": 2.448,
+  "shot_id": "s1a"
+ },
+ "protagonist": {
+  "cast_id": "town",
+  "named_in_line": "l1",
+  "objective": "keep its one way in and out, its power and its homes",
+  "obstacle": "an estimated 130 million cubic yards of unstable rock on the mountain above it"
+ },
+ "cast": [
+  {
+   "cast_id": "town",
+   "role": "Glacier View, the small town below the slumping mountain",
+   "named_in_line": "l1",
+   "named_words": "Glacier View"
+  },
+  {
+   "cast_id": "higman",
+   "role": "geologist Bretwood Higman, who spotted the deforming ground",
+   "named_in_line": "l3",
+   "named_words": "Bretwood Higman"
+  },
+  {
+   "cast_id": "researchers",
+   "role": "the geomorphologists Higman recruited, who measure the slope",
+   "named_in_line": "l4",
+   "named_words": "Researchers"
+  },
+  {
+   "cast_id": "drone",
+   "role": "the survey drone that measures the slope",
+   "named_in_line": "l4",
+   "named_words": "drone"
+  },
+  {
+   "cast_id": "billmeier",
+   "role": "Bill Billmeier of Corax, who wants docks near unstable mountains",
+   "named_in_line": "l5",
+   "named_words": "Billmeier"
+  }
+ ],
+ "beats": [
+  {
+   "beat_id": "b1",
+   "summary": "Above Glacier View an estimated 130 million cubic yards of unstable rock sit on a slumping mountain.",
+   "link_to_next": "BUT",
+   "lines": [
+    {
+     "line_id": "l1",
+     "text": "Glacier View faces a hundred thirty million cubic yards of unstable rock, by one estimate.",
+     "start_s": 0.15,
+     "end_s": 6.01,
+     "accent_word": "million",
+     "accent_word_s": 2.448,
+     "claim_ids": [
+      "C04",
+      "C07"
+     ],
+     "shots": [
+      {
+       "shot_id": "s1a",
+       "start_s": 0.0,
+       "duration_s": 2.9,
+       "purpose": "Open on the number and the town under it, the stake said and counted by three seconds",
+       "what_the_viewer_sees": "A slope cross-section, a small town of lit houses at the foot of a mountain, an orange rock mass outlined above it with a volume counter landing on 130 MILLION CU YD",
+       "what_it_adds_beyond_the_words": "The cross-section puts the houses directly below the rock and the counter gives the unit in cubic yards",
+       "action": {
+        "who": "the volume counter",
+        "verb": "lands on 130 million cubic yards",
+        "peak_s": 2.448,
+        "peak_word": "million"
+       },
+       "characters": [
+        {
+         "cast_id": "town",
+         "acts_on_words": "View",
+         "verb": "lights its windows under the slope",
+         "peak_s": 0.61,
+         "objective": "keep its one way in and out, its power and its homes",
+         "obstacle": "an estimated 130 million cubic yards of unstable rock on the mountain above it",
+         "entrance": "E1",
+         "entrance_why": "the town is on screen from frame 0 so the first frame reads as a still"
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "mass",
+         "carries_words": "unstable rock"
+        },
+        {
+         "id": "count",
+         "carries_words": "hundred thirty million"
+        }
+       ],
+       "camera": {
+        "angle": "wide",
+        "move": "slow push",
+        "motivated_by": "follows the action toward its peak word",
+        "easing": "inOut"
+       },
+       "framing": "wide",
+       "scene": "slope",
+       "carry_into_next_cut": "the orange rock mass carries into the close view of the rock face",
+       "transition": "cut",
+       "sound": [
+        {
+         "type": "sfx",
+         "kind": "hit",
+         "what": "low thump",
+         "at_s": 2.448,
+         "why": "the counter lands on the rock mass on million",
+         "gain_db": -32
+        }
+       ],
+       "caption_chunk": "375 PEOPLE BELOW",
+       "hold": "hold the slope while the counter lands and the town lights"
+      },
+      {
+       "shot_id": "s1b",
+       "start_s": 2.9,
+       "duration_s": 3.5667,
+       "purpose": "Make the volume physical as a face of cubic blocks that crack apart on unstable",
+       "what_the_viewer_sees": "Close on the rock face cut into a grid of cube blocks, cracks running between them and the blocks shifting downhill, a tag naming whose estimate it is",
+       "what_it_adds_beyond_the_words": "The cube grid turns cubic yards into blocks the eye can see and the tag names Higman as the source of the estimate",
+       "action": {
+        "who": "the cracks",
+        "verb": "split open between the cube blocks",
+        "peak_s": 3.827,
+        "peak_word": "unstable"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "face",
+         "carries_words": "rock"
+        },
+        {
+         "id": "est",
+         "carries_words": "estimate",
+         "text_on_screen": "HIGMAN'S ESTIMATE",
+         "at_s": 5.321
+        }
+       ],
+       "camera": {
+        "angle": "insert",
+        "move": "creep",
+        "motivated_by": "follows the action toward its peak word",
+        "easing": "inOut"
+       },
+       "framing": "insert",
+       "scene": "rockface",
+       "carry_into_next_cut": "the cracked blocks let go in the next shot",
+       "transition": "cut",
+       "sound": [
+        {
+         "type": "ambience",
+         "what": "grinding rock bed",
+         "at_s": 2.908,
+         "why": "room tone under the voice, no event"
+        }
+       ],
+       "caption_chunk": "A SLUMPING MOUNTAIN",
+       "hold": "hold the face so the cracks and the source tag read"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat_id": "b2",
+   "summary": "But a collapse could destroy the town's highway access and cut its utilities.",
+   "link_to_next": "THEREFORE",
+   "lines": [
+    {
+     "line_id": "l2",
+     "text": "But a collapse could destroy its highway access and cut its utilities.",
+     "start_s": 6.31,
+     "end_s": 10.66,
+     "accent_word": "collapse",
+     "accent_word_s": 6.768,
+     "claim_ids": [
+      "C05",
+      "C06"
+     ],
+     "shots": [
+      {
+       "shot_id": "s2a",
+       "start_s": 6.4667,
+       "duration_s": 1.6666,
+       "purpose": "Show what a collapse would do, the rock mass sliding off the slope toward the valley",
+       "what_the_viewer_sees": "Side view of the slope, the orange rock mass breaking loose and sliding down toward the valley floor in a dust cloud",
+       "what_it_adds_beyond_the_words": "The slide shows the direction of travel, down into the valley where the road and river run",
+       "action": {
+        "who": "the rock mass",
+        "verb": "breaks loose and slides downhill",
+        "peak_s": 6.768,
+        "peak_word": "collapse"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "slab",
+         "carries_words": "collapse"
+        }
+       ],
+       "camera": {
+        "angle": "medium",
+        "move": "hold",
+        "motivated_by": "follows the action toward its peak word",
+        "easing": "inOut"
+       },
+       "framing": "medium",
+       "scene": "slide",
+       "carry_into_next_cut": "the dust cloud clears onto the valley seen from above",
+       "transition": "match cut",
+       "sound": [
+        {
+         "type": "ambience",
+         "what": "wind over the valley",
+         "at_s": 6.539,
+         "why": "room tone under the voice, no event"
+        }
+       ],
+       "caption_chunk": "IF IT LETS GO"
+      },
+      {
+       "shot_id": "s2b",
+       "start_s": 8.1333,
+       "duration_s": 3.3667,
+       "purpose": "Show the road and the power line into town both cut by the debris, then the river blocked",
+       "what_the_viewer_sees": "Overhead diagram of the valley, one road and one power line running to the town, a debris fan crossing the road, the line snapping and the town lights going dark",
+       "what_it_adds_beyond_the_words": "The debris also crosses the river, the flooding risk the voice leaves out",
+       "action": {
+        "who": "the debris fan",
+        "verb": "spreads across the road",
+        "peak_s": 8.599,
+        "peak_word": "access"
+       },
+       "characters": [
+        {
+         "cast_id": "town",
+         "acts_on_words": "utilities",
+         "verb": "loses its window lights",
+         "peak_s": 9.744,
+         "objective": "keep its one way in and out, its power and its homes",
+         "obstacle": "an estimated 130 million cubic yards of unstable rock on the mountain above it",
+         "entrance": "E1",
+         "entrance_why": "the town returns to show who loses the road and power"
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "road",
+         "carries_words": "highway access"
+        },
+        {
+         "id": "river",
+         "carries_words": "cut",
+         "text_on_screen": "COULD BLOCK THE RIVER",
+         "at_s": 9.057
+        }
+       ],
+       "camera": {
+        "angle": "overhead",
+        "move": "hold",
+        "motivated_by": "follows the action toward its peak word",
+        "easing": "inOut"
+       },
+       "framing": "overhead",
+       "scene": "roadmap",
+       "carry_into_next_cut": "the dark town gives way to the year the watching started",
+       "transition": "cut",
+       "sound": [
+        {
+         "type": "ambience",
+         "what": "wind over the valley",
+         "at_s": 8.142,
+         "why": "room tone under the voice, no event"
+        }
+       ],
+       "caption_chunk": "THE WAY IN AND OUT",
+       "hold": "hold the overhead so the cut road and the dark town read"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat_id": "b3",
+   "summary": "So in 2023 geologist Bretwood Higman contacted Corax and researchers he recruited began measuring the slope.",
+   "link_to_next": "BUT",
+   "lines": [
+    {
+     "line_id": "l3",
+     "text": "So in twenty twenty three, geologist Bretwood Higman contacted Corax, a local data company.",
+     "start_s": 10.96,
+     "end_s": 16.95,
+     "accent_word": "Corax",
+     "accent_word_s": 14.704,
+     "claim_ids": [
+      "C03",
+      "C02"
+     ],
+     "shots": [
+      {
+       "shot_id": "s3a",
+       "start_s": 11.5,
+       "duration_s": 1.1,
+       "purpose": "Date the turn, the year the geologist reached out",
+       "what_the_viewer_sees": "A field notebook page, a red ink date stamp landing 2023 beside a sketched slope",
+       "what_it_adds_beyond_the_words": "The notebook sketch shows the year tied to the slope he had been watching",
+       "action": {
+        "who": "the date stamp",
+        "verb": "lands 2023 on the notebook page",
+        "peak_s": 12.244,
+        "peak_word": "three"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "book",
+         "carries_words": "twenty twenty three"
+        }
+       ],
+       "camera": {
+        "angle": "insert",
+        "move": "creep",
+        "motivated_by": "follows the action toward its peak word",
+        "easing": "inOut"
+       },
+       "framing": "insert",
+       "scene": "calendar",
+       "carry_into_next_cut": "the notebook is in the geologist's hand in the next shot",
+       "transition": "cut",
+       "sound": [
+        {
+         "type": "ambience",
+         "what": "paper room tone",
+         "at_s": 11.174,
+         "why": "room tone under the voice, no event"
+        }
+       ],
+       "caption_chunk": "BACK IN 2023"
+      },
+      {
+       "shot_id": "s3b",
+       "start_s": 12.6,
+       "duration_s": 2.0,
+       "purpose": "Show the geologist acting, reading the deforming ground and reaching out to the local company",
+       "what_the_viewer_sees": "The geologist kneeling on the slope beside a fresh crack with his notebook, then a signal arc leaving his phone toward a building in the valley",
+       "what_it_adds_beyond_the_words": "The fresh crack at his feet is the terrain deformation that made him call",
+       "action": {
+        "who": "the signal arc",
+        "verb": "travels from his phone to the valley",
+        "peak_s": 14.062,
+        "peak_word": "contacted"
+       },
+       "characters": [
+        {
+         "cast_id": "higman",
+         "acts_on_words": "Higman",
+         "verb": "kneels by the crack and lifts his phone",
+         "peak_s": 13.634,
+         "objective": "measure how fast the mountain above the town is moving",
+         "obstacle": "a slope too big and too dangerous to walk every week",
+         "entrance": "E1",
+         "entrance_why": "the geologist enters on his own name"
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "crack",
+         "carries_words": "geologist"
+        },
+        {
+         "id": "phone",
+         "carries_words": "contacted"
+        }
+       ],
+       "camera": {
+        "angle": "medium",
+        "move": "truck",
+        "motivated_by": "follows the action toward its peak word",
+        "easing": "inOut"
+       },
+       "framing": "medium",
+       "scene": "field",
+       "carry_into_next_cut": "the arc lands on the hangar in the next shot",
+       "transition": "cut",
+       "sound": [
+        {
+         "type": "sfx",
+         "kind": "beep",
+         "what": "phone signal ping",
+         "at_s": 14.062,
+         "why": "the signal arc leaves his phone on contacted",
+         "gain_db": -32
+        }
+       ],
+       "caption_chunk": "GROUND ON THE MOVE"
+      },
+      {
+       "shot_id": "s3c",
+       "start_s": 14.6,
+       "duration_s": 3.0667,
+       "purpose": "Introduce the local company and the two people who run it",
+       "what_the_viewer_sees": "A small hangar in the valley with a drone on its bench, the sign CORAX LLC lighting, two names tagging the door",
+       "what_it_adds_beyond_the_words": "The tag names Bill Billmeier and Betsy Young as the people who run the company",
+       "action": {
+        "who": "the CORAX LLC sign",
+        "verb": "lights over the hangar door",
+        "peak_s": 14.704,
+        "peak_word": "Corax"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "sign",
+         "carries_words": "Corax"
+        },
+        {
+         "id": "names",
+         "carries_words": "local",
+         "text_on_screen": "BILLMEIER AND YOUNG",
+         "at_s": 15.452
+        },
+        {
+         "id": "kind",
+         "carries_words": "data company",
+         "text_on_screen": "GEOSPATIAL DATA",
+         "at_s": 16.308
+        }
+       ],
+       "camera": {
+        "angle": "wide",
+        "move": "hold",
+        "motivated_by": "follows the action toward its peak word",
+        "easing": "inOut"
+       },
+       "framing": "wide",
+       "scene": "hangar",
+       "carry_into_next_cut": "the hangar's valley carries to the slope where the crew works",
+       "transition": "cut",
+       "sound": [
+        {
+         "type": "ambience",
+         "what": "hangar room tone",
+         "at_s": 14.604,
+         "why": "room tone under the voice, no event"
+        }
+       ],
+       "caption_chunk": "MAPPERS IN TOWN",
+       "hold": "hold the hangar so the sign and both tags read"
+      }
+     ]
+    },
+    {
+     "line_id": "l4",
+     "text": "Researchers Higman recruited covered the slopes with GPS sensors and flew drone surveys.",
+     "start_s": 17.25,
+     "end_s": 22.53,
+     "accent_word": "drone",
+     "accent_word_s": 21.841,
+     "claim_ids": [
+      "C14",
+      "C09"
+     ],
+     "shots": [
+      {
+       "shot_id": "s4a",
+       "start_s": 17.6667,
+       "duration_s": 1.2666,
+       "purpose": "Show the researchers the geologist recruited walking onto the slope with sensor stakes",
+       "what_the_viewer_sees": "Two geomorphologists in orange shells walking up the slope carrying GPS stakes, the mountain behind them",
+       "what_it_adds_beyond_the_words": "The tag names their field, geomorphology, and the caption names Conway and Morino",
+       "action": {
+        "who": "the two researchers",
+        "verb": "walk up the slope with sensor stakes",
+        "peak_s": 18.398,
+        "peak_word": "recruited"
+       },
+       "characters": [
+        {
+         "cast_id": "researchers",
+         "acts_on_words": "recruited",
+         "verb": "walk up the slope carrying stakes",
+         "peak_s": 18.398,
+         "objective": "measure how fast the mountain above the town is moving",
+         "obstacle": "a slope too big and too dangerous to walk every week",
+         "entrance": "E1",
+         "entrance_why": "the researchers enter on the word that brings them in"
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "stakes",
+         "carries_words": "researchers"
+        },
+        {
+         "id": "field",
+         "carries_words": "Higman",
+         "text_on_screen": "GEOMORPHOLOGISTS",
+         "at_s": 17.939
+        }
+       ],
+       "camera": {
+        "angle": "medium",
+        "move": "truck",
+        "motivated_by": "follows the action toward its peak word",
+        "easing": "inOut"
+       },
+       "framing": "medium wide",
+       "scene": "crew",
+       "carry_into_next_cut": "their stakes go into the slope seen from above",
+       "transition": "cut",
+       "sound": [
+        {
+         "type": "ambience",
+         "what": "wind on the slope",
+         "at_s": 17.45,
+         "why": "room tone under the voice, no event"
+        }
+       ],
+       "caption_chunk": "CONWAY AND MORINO"
+      },
+      {
+       "shot_id": "s4b",
+       "start_s": 18.9333,
+       "duration_s": 4.1,
+       "purpose": "Show the measuring itself, sensors spreading over the slope and a drone flying survey lanes",
+       "what_the_viewer_sees": "Overhead on the slope, GPS sensor dots spreading across it, then a drone flying back and forth in lanes and a point cloud filling in behind it",
+       "what_it_adds_beyond_the_words": "The point cloud behind the drone is what repeat surveys compare to measure how the ground moves",
+       "action": {
+        "who": "the drone",
+        "verb": "flies its survey lanes over the slope",
+        "peak_s": 21.841,
+        "peak_word": "drone"
+       },
+       "characters": [
+        {
+         "cast_id": "researchers",
+         "acts_on_words": "covered",
+         "verb": "plant sensors across the slope",
+         "peak_s": 19.087,
+         "objective": "measure how fast the mountain above the town is moving",
+         "obstacle": "a slope too big and too dangerous to walk every week",
+         "entrance": "E1",
+         "entrance_why": "the researchers carry over from the walk up"
+        },
+        {
+         "cast_id": "drone",
+         "acts_on_words": "drone",
+         "verb": "flies lanes over the slope",
+         "peak_s": 21.841,
+         "objective": "fly the slope on schedule with nobody on site",
+         "obstacle": "routine flight out of the pilot's sight is not yet allowed",
+         "entrance": "E1",
+         "entrance_why": "the drone enters on its own word"
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "gps",
+         "carries_words": "GPS sensors"
+        },
+        {
+         "id": "cloud",
+         "carries_words": "surveys",
+         "text_on_screen": "3D POINT CLOUDS",
+         "at_s": 22.301
+        }
+       ],
+       "camera": {
+        "angle": "overhead",
+        "move": "hold",
+        "motivated_by": "follows the action toward its peak word",
+        "easing": "inOut"
+       },
+       "framing": "overhead",
+       "scene": "survey",
+       "carry_into_next_cut": "the drone's lanes become the man who wants them flown from a dock",
+       "transition": "match cut",
+       "sound": [
+        {
+         "type": "ambience",
+         "what": "drone hum",
+         "at_s": 18.947,
+         "why": "room tone under the voice, no event"
+        }
+       ],
+       "caption_chunk": "MEASURING THE SLIDE",
+       "hold": "hold the overhead while the sensors spread and the cloud fills"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat_id": "b4",
+   "summary": "Still, Corax's Bill Billmeier is interested in remotely operated drone docks near unstable mountains.",
+   "link_to_next": "BUT",
+   "lines": [
+    {
+     "line_id": "l5",
+     "text": "Still, Corax's Bill Billmeier is interested in remote drone docks near unstable mountains.",
+     "start_s": 22.83,
+     "end_s": 29.01,
+     "accent_word": "docks",
+     "accent_word_s": 27.087,
+     "claim_ids": [
+      "C11",
+      "C12"
+     ],
+     "shots": [
+      {
+       "shot_id": "s5a",
+       "start_s": 23.0333,
+       "duration_s": 3.2334,
+       "purpose": "Show Billmeier acting, looking up at the mountain and sketching a dock on his tablet",
+       "what_the_viewer_sees": "Billmeier at the hangar window, the mountain outside, he looks up from his tablet and sketches a box with a drone on it",
+       "what_it_adds_beyond_the_words": "The sketch on his tablet shows the docking station idea before the voice names it",
+       "action": {
+        "who": "Billmeier",
+        "verb": "sketches a drone dock on his tablet",
+        "peak_s": 24.89,
+        "peak_word": "interested"
+       },
+       "characters": [
+        {
+         "cast_id": "billmeier",
+         "acts_on_words": "Billmeier",
+         "verb": "looks up from his tablet at the mountain",
+         "peak_s": 24.066,
+         "objective": "put remotely operated drone docks beside unstable mountains",
+         "obstacle": "routine flights beyond visual line of sight wait on a proposed rule",
+         "entrance": "E1",
+         "entrance_why": "he enters on his own name"
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "tablet",
+         "carries_words": "interested"
+        }
+       ],
+       "camera": {
+        "angle": "medium",
+        "move": "slow push",
+        "motivated_by": "follows the action toward its peak word",
+        "easing": "inOut"
+       },
+       "framing": "medium",
+       "scene": "billmeier",
+       "carry_into_next_cut": "his sketch becomes the real dock on the slope",
+       "transition": "cut",
+       "sound": [
+        {
+         "type": "ambience",
+         "what": "hangar room tone",
+         "at_s": 23.03,
+         "why": "room tone under the voice, no event"
+        }
+       ],
+       "caption_chunk": "RUNS CORAX",
+       "hold": "hold on him while the sketch draws"
+      },
+      {
+       "shot_id": "s5b",
+       "start_s": 26.2667,
+       "duration_s": 3.5,
+       "purpose": "Show the dock itself on the slope and what it needs to run alone",
+       "what_the_viewer_sees": "Close on a drone dock below the mountain, its lid opening on the drone inside, three tags lighting one after another for power, connectivity and wildlife protection",
+       "what_it_adds_beyond_the_words": "The three tags name what a dock needs to run alone, the article's own list",
+       "action": {
+        "who": "the dock lid",
+        "verb": "opens on the drone inside",
+        "peak_s": 27.087,
+        "peak_word": "docks"
+       },
+       "characters": [
+        {
+         "cast_id": "drone",
+         "acts_on_words": "docks",
+         "verb": "sits ready in the opening dock",
+         "peak_s": 27.087,
+         "objective": "fly the slope on schedule with nobody on site",
+         "obstacle": "routine flight out of the pilot's sight is not yet allowed",
+         "entrance": "E1",
+         "entrance_why": "the drone returns inside its dock"
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "dock",
+         "carries_words": "drone docks"
+        },
+        {
+         "id": "p1",
+         "carries_words": "near",
+         "text_on_screen": "POWER",
+         "at_s": 27.617
+        },
+        {
+         "id": "p2",
+         "carries_words": "unstable",
+         "text_on_screen": "CONNECTIVITY",
+         "at_s": 28.057
+        },
+        {
+         "id": "p3",
+         "carries_words": "mountains",
+         "text_on_screen": "WILDLIFE PROTECTION",
+         "at_s": 28.461
+        }
+       ],
+       "camera": {
+        "angle": "close",
+        "move": "creep",
+        "motivated_by": "follows the action toward its peak word",
+        "easing": "inOut"
+       },
+       "framing": "close",
+       "scene": "dock",
+       "carry_into_next_cut": "the dock waits on the rule in the next shot",
+       "transition": "match cut",
+       "sound": [
+        {
+         "type": "sfx",
+         "kind": "pop",
+         "what": "dock lid latch",
+         "at_s": 27.087,
+         "why": "the dock lid opens on docks",
+         "gain_db": -32
+        }
+       ],
+       "caption_chunk": "RUN FROM AFAR"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat_id": "b5",
+   "summary": "But routine flight beyond visual line of sight depends on the proposed Part 108 rule.",
+   "link_to_next": "END",
+   "lines": [
+    {
+     "line_id": "l6",
+     "text": "But the proposed Part one oh eight rule could open routine flights beyond visual line of sight.",
+     "start_s": 29.56,
+     "end_s": 34.46,
+     "accent_word": "beyond",
+     "accent_word_s": 33.182,
+     "claim_ids": [
+      "C13"
+     ],
+     "shots": [
+      {
+       "shot_id": "s6a",
+       "start_s": 29.7667,
+       "duration_s": 1.3333,
+       "purpose": "Show the rule that decides it, stamped as proposed",
+       "what_the_viewer_sees": "An FAA rule page headed Part 108, a red PROPOSED stamp landing on it and a tag that it is not yet final",
+       "what_it_adds_beyond_the_words": "The page names the FAA as the agency and the tag says the rule is not final",
+       "action": {
+        "who": "the red stamp",
+        "verb": "strikes PROPOSED onto the rule page",
+        "peak_s": 29.986,
+        "peak_word": "proposed"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "page",
+         "carries_words": "rule"
+        },
+        {
+         "id": "part",
+         "carries_words": "Part",
+         "text_on_screen": "FAA PART 108",
+         "at_s": 30.625
+        },
+        {
+         "id": "nf",
+         "carries_words": "could",
+         "text_on_screen": "NOT YET FINAL",
+         "at_s": 31.021
+        }
+       ],
+       "camera": {
+        "angle": "insert",
+        "move": "hold",
+        "motivated_by": "follows the action toward its peak word",
+        "easing": "inOut"
+       },
+       "framing": "insert",
+       "scene": "rule",
+       "carry_into_next_cut": "the stamp carries onto the slope where the drone waits",
+       "transition": "cut",
+       "sound": [
+        {
+         "type": "sfx",
+         "kind": "stamp",
+         "what": "rubber stamp",
+         "at_s": 29.986,
+         "why": "the stamp strikes on proposed",
+         "gain_db": -32
+        }
+       ],
+       "caption_chunk": "FAA, NOT FINAL"
+      },
+      {
+       "shot_id": "s6b",
+       "start_s": 31.1,
+       "duration_s": 4.7,
+       "purpose": "Answer the hook, the drone lifting off its dock and flying past the line of sight over the slope, back on the frame 0 slope",
+       "what_the_viewer_sees": "The opening slope and town again, the drone lifting from its dock and flying past a dashed line of sight toward the rock mass, PROPOSED PART 108 stamped over the range",
+       "what_it_adds_beyond_the_words": "The dashed sight line shows where a pilot's view ends and the stamp keeps the rule proposed",
+       "action": {
+        "who": "the drone",
+        "verb": "flies past the dashed line of sight",
+        "peak_s": 33.182,
+        "peak_word": "beyond"
+       },
+       "characters": [
+        {
+         "cast_id": "drone",
+         "acts_on_words": "open",
+         "verb": "lifts off its dock",
+         "peak_s": 32.117,
+         "objective": "fly the slope on schedule with nobody on site",
+         "obstacle": "routine flight out of the pilot's sight is not yet allowed",
+         "entrance": "E1",
+         "entrance_why": "the drone returns from its dock on the slope"
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "mass",
+         "carries_words": "routine flights"
+        },
+        {
+         "id": "stamp",
+         "carries_words": "sight",
+         "text_on_screen": "PROPOSED PART 108",
+         "at_s": 33.821
+        }
+       ],
+       "camera": {
+        "angle": "wide",
+        "move": "hold",
+        "motivated_by": "follows the action toward its peak word",
+        "easing": "inOut"
+       },
+       "framing": "wide",
+       "scene": "slope",
+       "carry_into_next_cut": "the slope, the town and the docked drone match frame 0 for the loop",
+       "transition": "match cut",
+       "sound": [
+        {
+         "type": "sfx",
+         "kind": "chime",
+         "what": "soft payoff chime",
+         "at_s": 33.182,
+         "why": "the drone crosses the line of sight on beyond",
+         "gain_db": -32
+        }
+       ],
+       "caption_chunk": "FLIGHTS OUT OF SIGHT",
+       "hold": "payoff hold on the drone crossing the sight line over the slope to the last frame, no camera move"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "music": {
+  "track_id": "bff_caught_in_the_beat",
+  "in_at_frame": 0,
+  "ending": "The track's real ending lands on the last frame.",
+  "edits_on_downbeats": true,
+  "bpm": 107.1,
+  "skip_s": 224.0,
+  "fade_s": 0.12,
+  "drop_at_s": null,
+  "real_ending": true,
+  "beats": [
+   0.29,
+   0.85,
+   1.41,
+   1.97,
+   2.53,
+   3.09,
+   3.65,
+   4.21,
+   4.77,
+   5.33,
+   5.89,
+   6.45,
+   7.01,
+   7.57,
+   8.13,
+   8.69,
+   9.25,
+   9.81,
+   10.37,
+   10.93,
+   11.49,
+   12.05,
+   12.61,
+   13.17,
+   13.73,
+   14.29,
+   14.85,
+   15.41,
+   15.97,
+   16.53,
+   17.09,
+   17.65,
+   18.21,
+   18.77,
+   19.33,
+   19.89,
+   20.45,
+   21.01,
+   21.57,
+   22.13,
+   22.69,
+   23.25,
+   23.81,
+   24.37,
+   24.93,
+   25.49,
+   26.05,
+   26.61,
+   27.17,
+   27.73,
+   28.29,
+   28.85,
+   29.41,
+   29.97,
+   30.53,
+   31.09,
+   31.65,
+   32.21,
+   32.77,
+   33.33,
+   33.89,
+   34.45,
+   35.01,
+   35.57
+  ],
+  "downbeats": [
+   1.97,
+   4.21,
+   6.45,
+   8.69,
+   10.93,
+   13.17,
+   15.41,
+   17.65,
+   19.89,
+   22.13,
+   24.37,
+   26.61,
+   28.85,
+   31.09,
+   33.33,
+   35.57
+  ]
+ },
+ "ending": {
+  "last_line_id": "l6",
+  "loops_to_frame_0": "the slope, the town lights and the rock mass match frame 0 for the loop"
+ },
+ "length_s": 35.8,
+ "key_idea_metaphors": {
+  "candidates": [
+   "a slope cross-section with the town at its foot and the rock mass counted in cubic yards",
+   "a face of cube blocks cracking apart so the volume reads as blocks",
+   "a drone dock on the slope whose drone flies past a dashed line of sight"
+  ],
+  "chosen": "all three, the cross-section opening and closing the film, the dock carrying the turn"
+ },
+ "notes": "Weighed three pictures for the key idea. Every slope, town and road drawing is an illustration with no plotted places and no map. Voice locked over budget at 147 wpm and 34.46 s."
+}

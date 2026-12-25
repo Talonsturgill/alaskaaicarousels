@@ -43,8 +43,17 @@
         "out/2026-12-24/captions/winner.json"
       ]
     },
-    "art_build": "in_progress: run_cost phase 7 marked; slides not started (out/2026-12-24/slides/ absent)",
-    "pixel_review": "pending",
+    "art_build": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-12-24/slides/slide-01.html..slide-09.html",
+        "out/2026-12-24/render/",
+        "out/2026-12-24/render/machine_qa.json",
+        "assets/js/akstudy.js"
+      ],
+      "note": "qa.py exit 0 (WARN, 0 fails), bespoke_check PASS 0.090, dossier_check 0 fails"
+    },
+    "pixel_review": "in_progress: step 1 assemble and 1b reconcile done; pixel-critic briefs written to out/2026-12-24/briefs/8-2-pixel-critic-*.md",
     "flow_review": "pending",
     "assemble": "pending",
     "scoring": "pending",

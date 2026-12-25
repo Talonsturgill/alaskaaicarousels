@@ -1,0 +1,760 @@
+{
+ "kind": "voice_timing",
+ "version": 1,
+ "voice_sha256": "5f239b5b78ef9267cdd7fee40bb3048f6ca6097af9cf07d49c068fb5e6721a3f",
+ "locked_utc": "2026-12-25T08:11:35Z",
+ "voice": "Sulafat",
+ "narration_sha256": "2d720fa7301367cb470f219dfa9aaaabe7908dc1880dc5d6f0f17019184f5ac0",
+ "pauses": [
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.7
+ ],
+ "takes_sha256": "fb4c78bfe8a89ebb8e7f39ca24425bef25e9758eec1b5154c157b06b3fd39788",
+ "lead_s": 0.15,
+ "gap_s": 0.3,
+ "method": "syllable_estimate",
+ "lines": [
+  {
+   "index": 0,
+   "text": "Fourteen days to bid, a planned reactor at Eielson Air Force Base needs its grid hookup built.",
+   "start_s": 0.15,
+   "end_s": 5.74,
+   "take": "out/velocity/2026-12-24-velocity-2/takes/939068f340000e4a02a0.wav",
+   "seconds": 5.59
+  },
+  {
+   "index": 1,
+   "text": "But it would have to run in step with the base's own coal plant, which makes its heat and power.",
+   "start_s": 6.04,
+   "end_s": 10.96,
+   "take": "out/velocity/2026-12-24-velocity-2/takes/f12f4f1b022dfea7651a.wav",
+   "seconds": 4.92
+  },
+  {
+   "index": 2,
+   "text": "So the Army Corps call adds battery storage and a microgrid run by SCADA controls.",
+   "start_s": 11.26,
+   "end_s": 16.23,
+   "take": "out/velocity/2026-12-24-velocity-2/takes/ba1d6026562d935f5eeb.wav",
+   "seconds": 4.97
+  },
+  {
+   "index": 3,
+   "text": "Yet reactor electricity and steam would still need a new utilidor and new power lines to move.",
+   "start_s": 16.53,
+   "end_s": 22.46,
+   "take": "out/velocity/2026-12-24-velocity-2/takes/529328b6951489836402.wav",
+   "seconds": 5.93
+  },
+  {
+   "index": 4,
+   "text": "So builders who want that job must bid by January sixth at two in the afternoon, Alaska time.",
+   "start_s": 23.16,
+   "end_s": 28.79,
+   "take": "out/velocity/2026-12-24-velocity-2/takes/8cc54678a7c2a5e41bed.wav",
+   "seconds": 5.63
+  }
+ ],
+ "words": [
+  {
+   "w": "Fourteen",
+   "norm": "fourteen",
+   "start_s": 0.15,
+   "end_s": 0.647,
+   "line": 0,
+   "i": 0
+  },
+  {
+   "w": "days",
+   "norm": "days",
+   "start_s": 0.647,
+   "end_s": 0.895,
+   "line": 0,
+   "i": 1
+  },
+  {
+   "w": "to",
+   "norm": "to",
+   "start_s": 0.895,
+   "end_s": 1.144,
+   "line": 0,
+   "i": 2
+  },
+  {
+   "w": "bid",
+   "norm": "bid",
+   "start_s": 1.144,
+   "end_s": 1.392,
+   "line": 0,
+   "i": 3
+  },
+  {
+   "w": "a",
+   "norm": "a",
+   "start_s": 1.516,
+   "end_s": 1.765,
+   "line": 0,
+   "i": 4
+  },
+  {
+   "w": "planned",
+   "norm": "planned",
+   "start_s": 1.765,
+   "end_s": 2.262,
+   "line": 0,
+   "i": 5
+  },
+  {
+   "w": "reactor",
+   "norm": "reactor",
+   "start_s": 2.262,
+   "end_s": 2.759,
+   "line": 0,
+   "i": 6
+  },
+  {
+   "w": "at",
+   "norm": "at",
+   "start_s": 2.759,
+   "end_s": 3.007,
+   "line": 0,
+   "i": 7
+  },
+  {
+   "w": "Eielson",
+   "norm": "eielson",
+   "start_s": 3.007,
+   "end_s": 3.504,
+   "line": 0,
+   "i": 8
+  },
+  {
+   "w": "Air",
+   "norm": "air",
+   "start_s": 3.504,
+   "end_s": 3.752,
+   "line": 0,
+   "i": 9
+  },
+  {
+   "w": "Force",
+   "norm": "force",
+   "start_s": 3.752,
+   "end_s": 4.001,
+   "line": 0,
+   "i": 10
+  },
+  {
+   "w": "Base",
+   "norm": "base",
+   "start_s": 4.001,
+   "end_s": 4.249,
+   "line": 0,
+   "i": 11
+  },
+  {
+   "w": "needs",
+   "norm": "needs",
+   "start_s": 4.249,
+   "end_s": 4.498,
+   "line": 0,
+   "i": 12
+  },
+  {
+   "w": "its",
+   "norm": "its",
+   "start_s": 4.498,
+   "end_s": 4.746,
+   "line": 0,
+   "i": 13
+  },
+  {
+   "w": "grid",
+   "norm": "grid",
+   "start_s": 4.746,
+   "end_s": 4.995,
+   "line": 0,
+   "i": 14
+  },
+  {
+   "w": "hookup",
+   "norm": "hookup",
+   "start_s": 4.995,
+   "end_s": 5.492,
+   "line": 0,
+   "i": 15
+  },
+  {
+   "w": "built",
+   "norm": "built",
+   "start_s": 5.492,
+   "end_s": 5.74,
+   "line": 0,
+   "i": 16
+  },
+  {
+   "w": "But",
+   "norm": "but",
+   "start_s": 6.04,
+   "end_s": 6.249,
+   "line": 1,
+   "i": 17
+  },
+  {
+   "w": "it",
+   "norm": "it",
+   "start_s": 6.249,
+   "end_s": 6.459,
+   "line": 1,
+   "i": 18
+  },
+  {
+   "w": "would",
+   "norm": "would",
+   "start_s": 6.459,
+   "end_s": 6.668,
+   "line": 1,
+   "i": 19
+  },
+  {
+   "w": "have",
+   "norm": "have",
+   "start_s": 6.668,
+   "end_s": 6.877,
+   "line": 1,
+   "i": 20
+  },
+  {
+   "w": "to",
+   "norm": "to",
+   "start_s": 6.877,
+   "end_s": 7.087,
+   "line": 1,
+   "i": 21
+  },
+  {
+   "w": "run",
+   "norm": "run",
+   "start_s": 7.087,
+   "end_s": 7.296,
+   "line": 1,
+   "i": 22
+  },
+  {
+   "w": "in",
+   "norm": "in",
+   "start_s": 7.296,
+   "end_s": 7.506,
+   "line": 1,
+   "i": 23
+  },
+  {
+   "w": "step",
+   "norm": "step",
+   "start_s": 7.506,
+   "end_s": 7.715,
+   "line": 1,
+   "i": 24
+  },
+  {
+   "w": "with",
+   "norm": "with",
+   "start_s": 7.715,
+   "end_s": 7.924,
+   "line": 1,
+   "i": 25
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 7.924,
+   "end_s": 8.134,
+   "line": 1,
+   "i": 26
+  },
+  {
+   "w": "base's",
+   "norm": "bases",
+   "start_s": 8.134,
+   "end_s": 8.552,
+   "line": 1,
+   "i": 27
+  },
+  {
+   "w": "own",
+   "norm": "own",
+   "start_s": 8.552,
+   "end_s": 8.762,
+   "line": 1,
+   "i": 28
+  },
+  {
+   "w": "coal",
+   "norm": "coal",
+   "start_s": 8.762,
+   "end_s": 8.971,
+   "line": 1,
+   "i": 29
+  },
+  {
+   "w": "plant",
+   "norm": "plant",
+   "start_s": 8.971,
+   "end_s": 9.18,
+   "line": 1,
+   "i": 30
+  },
+  {
+   "w": "which",
+   "norm": "which",
+   "start_s": 9.285,
+   "end_s": 9.494,
+   "line": 1,
+   "i": 31
+  },
+  {
+   "w": "makes",
+   "norm": "makes",
+   "start_s": 9.494,
+   "end_s": 9.913,
+   "line": 1,
+   "i": 32
+  },
+  {
+   "w": "its",
+   "norm": "its",
+   "start_s": 9.913,
+   "end_s": 10.123,
+   "line": 1,
+   "i": 33
+  },
+  {
+   "w": "heat",
+   "norm": "heat",
+   "start_s": 10.123,
+   "end_s": 10.332,
+   "line": 1,
+   "i": 34
+  },
+  {
+   "w": "and",
+   "norm": "and",
+   "start_s": 10.332,
+   "end_s": 10.541,
+   "line": 1,
+   "i": 35
+  },
+  {
+   "w": "power",
+   "norm": "power",
+   "start_s": 10.541,
+   "end_s": 10.96,
+   "line": 1,
+   "i": 36
+  },
+  {
+   "w": "So",
+   "norm": "so",
+   "start_s": 11.26,
+   "end_s": 11.476,
+   "line": 2,
+   "i": 37
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 11.476,
+   "end_s": 11.692,
+   "line": 2,
+   "i": 38
+  },
+  {
+   "w": "Army",
+   "norm": "army",
+   "start_s": 11.692,
+   "end_s": 12.124,
+   "line": 2,
+   "i": 39
+  },
+  {
+   "w": "Corps",
+   "norm": "corps",
+   "start_s": 12.124,
+   "end_s": 12.34,
+   "line": 2,
+   "i": 40
+  },
+  {
+   "w": "call",
+   "norm": "call",
+   "start_s": 12.34,
+   "end_s": 12.557,
+   "line": 2,
+   "i": 41
+  },
+  {
+   "w": "adds",
+   "norm": "adds",
+   "start_s": 12.557,
+   "end_s": 12.773,
+   "line": 2,
+   "i": 42
+  },
+  {
+   "w": "battery",
+   "norm": "battery",
+   "start_s": 12.773,
+   "end_s": 13.421,
+   "line": 2,
+   "i": 43
+  },
+  {
+   "w": "storage",
+   "norm": "storage",
+   "start_s": 13.421,
+   "end_s": 13.853,
+   "line": 2,
+   "i": 44
+  },
+  {
+   "w": "and",
+   "norm": "and",
+   "start_s": 13.853,
+   "end_s": 14.069,
+   "line": 2,
+   "i": 45
+  },
+  {
+   "w": "a",
+   "norm": "a",
+   "start_s": 14.069,
+   "end_s": 14.285,
+   "line": 2,
+   "i": 46
+  },
+  {
+   "w": "microgrid",
+   "norm": "microgrid",
+   "start_s": 14.285,
+   "end_s": 14.933,
+   "line": 2,
+   "i": 47
+  },
+  {
+   "w": "run",
+   "norm": "run",
+   "start_s": 14.933,
+   "end_s": 15.15,
+   "line": 2,
+   "i": 48
+  },
+  {
+   "w": "by",
+   "norm": "by",
+   "start_s": 15.15,
+   "end_s": 15.366,
+   "line": 2,
+   "i": 49
+  },
+  {
+   "w": "SCADA",
+   "norm": "scada",
+   "start_s": 15.366,
+   "end_s": 15.798,
+   "line": 2,
+   "i": 50
+  },
+  {
+   "w": "controls",
+   "norm": "controls",
+   "start_s": 15.798,
+   "end_s": 16.23,
+   "line": 2,
+   "i": 51
+  },
+  {
+   "w": "Yet",
+   "norm": "yet",
+   "start_s": 16.53,
+   "end_s": 16.75,
+   "line": 3,
+   "i": 52
+  },
+  {
+   "w": "reactor",
+   "norm": "reactor",
+   "start_s": 16.75,
+   "end_s": 17.189,
+   "line": 3,
+   "i": 53
+  },
+  {
+   "w": "electricity",
+   "norm": "electricity",
+   "start_s": 17.189,
+   "end_s": 18.287,
+   "line": 3,
+   "i": 54
+  },
+  {
+   "w": "and",
+   "norm": "and",
+   "start_s": 18.287,
+   "end_s": 18.507,
+   "line": 3,
+   "i": 55
+  },
+  {
+   "w": "steam",
+   "norm": "steam",
+   "start_s": 18.507,
+   "end_s": 18.726,
+   "line": 3,
+   "i": 56
+  },
+  {
+   "w": "would",
+   "norm": "would",
+   "start_s": 18.726,
+   "end_s": 18.946,
+   "line": 3,
+   "i": 57
+  },
+  {
+   "w": "still",
+   "norm": "still",
+   "start_s": 18.946,
+   "end_s": 19.166,
+   "line": 3,
+   "i": 58
+  },
+  {
+   "w": "need",
+   "norm": "need",
+   "start_s": 19.166,
+   "end_s": 19.385,
+   "line": 3,
+   "i": 59
+  },
+  {
+   "w": "a",
+   "norm": "a",
+   "start_s": 19.385,
+   "end_s": 19.605,
+   "line": 3,
+   "i": 60
+  },
+  {
+   "w": "new",
+   "norm": "new",
+   "start_s": 19.605,
+   "end_s": 19.824,
+   "line": 3,
+   "i": 61
+  },
+  {
+   "w": "utilidor",
+   "norm": "utilidor",
+   "start_s": 19.824,
+   "end_s": 20.703,
+   "line": 3,
+   "i": 62
+  },
+  {
+   "w": "and",
+   "norm": "and",
+   "start_s": 20.703,
+   "end_s": 20.923,
+   "line": 3,
+   "i": 63
+  },
+  {
+   "w": "new",
+   "norm": "new",
+   "start_s": 20.923,
+   "end_s": 21.142,
+   "line": 3,
+   "i": 64
+  },
+  {
+   "w": "power",
+   "norm": "power",
+   "start_s": 21.142,
+   "end_s": 21.581,
+   "line": 3,
+   "i": 65
+  },
+  {
+   "w": "lines",
+   "norm": "lines",
+   "start_s": 21.581,
+   "end_s": 22.021,
+   "line": 3,
+   "i": 66
+  },
+  {
+   "w": "to",
+   "norm": "to",
+   "start_s": 22.021,
+   "end_s": 22.24,
+   "line": 3,
+   "i": 67
+  },
+  {
+   "w": "move",
+   "norm": "move",
+   "start_s": 22.24,
+   "end_s": 22.46,
+   "line": 3,
+   "i": 68
+  },
+  {
+   "w": "So",
+   "norm": "so",
+   "start_s": 23.16,
+   "end_s": 23.381,
+   "line": 4,
+   "i": 69
+  },
+  {
+   "w": "builders",
+   "norm": "builders",
+   "start_s": 23.381,
+   "end_s": 23.822,
+   "line": 4,
+   "i": 70
+  },
+  {
+   "w": "who",
+   "norm": "who",
+   "start_s": 23.822,
+   "end_s": 24.043,
+   "line": 4,
+   "i": 71
+  },
+  {
+   "w": "want",
+   "norm": "want",
+   "start_s": 24.043,
+   "end_s": 24.264,
+   "line": 4,
+   "i": 72
+  },
+  {
+   "w": "that",
+   "norm": "that",
+   "start_s": 24.264,
+   "end_s": 24.485,
+   "line": 4,
+   "i": 73
+  },
+  {
+   "w": "job",
+   "norm": "job",
+   "start_s": 24.485,
+   "end_s": 24.705,
+   "line": 4,
+   "i": 74
+  },
+  {
+   "w": "must",
+   "norm": "must",
+   "start_s": 24.705,
+   "end_s": 24.926,
+   "line": 4,
+   "i": 75
+  },
+  {
+   "w": "bid",
+   "norm": "bid",
+   "start_s": 24.926,
+   "end_s": 25.147,
+   "line": 4,
+   "i": 76
+  },
+  {
+   "w": "by",
+   "norm": "by",
+   "start_s": 25.147,
+   "end_s": 25.368,
+   "line": 4,
+   "i": 77
+  },
+  {
+   "w": "January",
+   "norm": "january",
+   "start_s": 25.368,
+   "end_s": 26.03,
+   "line": 4,
+   "i": 78
+  },
+  {
+   "w": "sixth",
+   "norm": "sixth",
+   "start_s": 26.03,
+   "end_s": 26.251,
+   "line": 4,
+   "i": 79
+  },
+  {
+   "w": "at",
+   "norm": "at",
+   "start_s": 26.251,
+   "end_s": 26.472,
+   "line": 4,
+   "i": 80
+  },
+  {
+   "w": "two",
+   "norm": "two",
+   "start_s": 26.472,
+   "end_s": 26.693,
+   "line": 4,
+   "i": 81
+  },
+  {
+   "w": "in",
+   "norm": "in",
+   "start_s": 26.693,
+   "end_s": 26.913,
+   "line": 4,
+   "i": 82
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 26.913,
+   "end_s": 27.134,
+   "line": 4,
+   "i": 83
+  },
+  {
+   "w": "afternoon",
+   "norm": "afternoon",
+   "start_s": 27.134,
+   "end_s": 27.796,
+   "line": 4,
+   "i": 84
+  },
+  {
+   "w": "Alaska",
+   "norm": "alaska",
+   "start_s": 27.907,
+   "end_s": 28.569,
+   "line": 4,
+   "i": 85
+  },
+  {
+   "w": "time",
+   "norm": "time",
+   "start_s": 28.569,
+   "end_s": 28.79,
+   "line": 4,
+   "i": 86
+  }
+ ],
+ "length_s": 28.79
+}

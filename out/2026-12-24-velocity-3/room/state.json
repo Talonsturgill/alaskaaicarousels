@@ -3,14 +3,22 @@
  "version": 1,
  "edition": "2026-12-24-velocity-3",
  "lane": "velocity",
- "round": "plan",
+ "round": "cut",
  "attempt": 1,
  "debate_round": 0,
- "cut_round": 0,
+ "cut_round": 1,
  "suspicious": false,
- "plan_sha": null,
+ "plan_sha": "ad6c9f850518c1ad6aa6170b77f6032699c12aba3fb2f9cfaed0105beb3a9111",
  "voice_sha": "e6333fd7f7becacd8df0fe8cc990b7d64f8c558ab1684e7b69ea620a5fbd2cba",
- "plan_verdict": null,
+ "plan_verdict": {
+  "stage": "plan",
+  "pass": true,
+  "room_skipped": true,
+  "why": "owner, December 17th, 2026: velocity skips the animatic review",
+  "plan_sha": "ad6c9f850518c1ad6aa6170b77f6032699c12aba3fb2f9cfaed0105beb3a9111",
+  "voice_sha": "e6333fd7f7becacd8df0fe8cc990b7d64f8c558ab1684e7b69ea620a5fbd2cba",
+  "at": "2026-12-25T08:23:21Z"
+ },
  "final": {},
  "history": [
   {
@@ -40,11 +48,89 @@
    "notes": [
     "locked over budget: A11: the takes read at 147 words a minute; the voice locks only at 160 to 185. Voice the lines again (reel_voice asks for about 170), never time-stretch"
    ]
+  },
+  {
+   "at": "2026-12-25T08:14:41Z",
+   "round": "animatic",
+   "event": "plan validated",
+   "plan_sha": "ad6c9f850518c1ad6aa6170b77f6032699c12aba3fb2f9cfaed0105beb3a9111",
+   "scored_notes": 1
+  },
+  {
+   "at": "2026-12-25T08:14:49Z",
+   "round": "animatic",
+   "event": "animatic refused",
+   "failures": [
+    "preflight: the film scores 95 on what a machine can measure (bar 92); the room sees only films that clear it. Fix and measure again:",
+    "  FACT: s4b label '3D POINT CLOUDS' shows 3, which no claim or spoken line carries",
+    "  pace_pause: 160 to 185 wpm, and narration.json pause_before_s gives the last line at least 0.55s",
+    "  length_l3: 20 to 35 seconds"
+   ]
+  },
+  {
+   "at": "2026-12-25T08:18:39Z",
+   "round": "animatic",
+   "event": "animatic refused",
+   "failures": [
+    "preflight: the film scores 95 on what a machine can measure (bar 92); the room sees only films that clear it. Fix and measure again:",
+    "  FACT: s4b label '3D POINT CLOUDS' shows 3, which no claim or spoken line carries",
+    "  pace_pause: 160 to 185 wpm, and narration.json pause_before_s gives the last line at least 0.55s",
+    "  length_l3: 20 to 35 seconds"
+   ]
+  },
+  {
+   "at": "2026-12-25T08:23:05Z",
+   "round": "animatic",
+   "event": "animatic refused",
+   "failures": [
+    "preflight: the film scores 95 on what a machine can measure (bar 92); the room sees only films that clear it. Fix and measure again:",
+    "  FACT: s4b label '3D POINT CLOUDS' shows 3, which no claim or spoken line carries",
+    "  pace_pause: 160 to 185 wpm, and narration.json pause_before_s gives the last line at least 0.55s",
+    "  length_l3: 20 to 35 seconds"
+   ]
+  },
+  {
+   "at": "2026-12-25T08:23:21Z",
+   "round": "animatic",
+   "event": "preflight below the bar, room takes it",
+   "estimate": 95,
+   "tries": 3
+  },
+  {
+   "at": "2026-12-25T08:23:21Z",
+   "round": "render",
+   "event": "animatic measured, renders without a room look (velocity)"
+  },
+  {
+   "at": "2026-12-25T08:27:44Z",
+   "round": "cut",
+   "event": "cut failed",
+   "route": "rerender",
+   "fixes": 1
   }
  ],
- "review_round": 0,
- "cuts": [],
+ "review_round": 1,
+ "cuts": [
+  {
+   "sha256": "79d7c510ae316d1def0b79ef848c4e91b7fee18bc2cc339d393a06d2a20d9f47",
+   "video": "out/velocity/2026-12-24-velocity-3/reel.mp4",
+   "voice_only_sha256": null,
+   "voice_only": null,
+   "square_sha256": "5686a888e575382a3b48578fa3f62b15a4d60fc15c1d6b0daa3a1c8515876776",
+   "square": "out/velocity/2026-12-24-velocity-3/reel_square.mp4",
+   "plan_sha": "ad6c9f850518c1ad6aa6170b77f6032699c12aba3fb2f9cfaed0105beb3a9111",
+   "voice_sha": "e6333fd7f7becacd8df0fe8cc990b7d64f8c558ab1684e7b69ea620a5fbd2cba",
+   "total": 0,
+   "hard_fails": [],
+   "cut_round": 1,
+   "review_round": 1,
+   "at": "2026-12-25T08:27:44Z",
+   "fixes": 1
+  }
+ ],
  "panel": "judge",
  "deadline_utc": "2026-12-25T10:24:03Z",
- "voice_lines": 6
+ "voice_lines": 6,
+ "preflight_refusals": 3,
+ "animatic_plan_sha": "ad6c9f850518c1ad6aa6170b77f6032699c12aba3fb2f9cfaed0105beb3a9111"
 }

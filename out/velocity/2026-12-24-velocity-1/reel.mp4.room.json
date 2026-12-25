@@ -1,0 +1,40 @@
+{
+ "stage": "cut",
+ "cut_round": 1,
+ "video": "out/velocity/2026-12-24-velocity-1/reel.mp4",
+ "sha256": "ea0479645306ce39c5b93c4b3f1824831e64b358d133c79851aa548ea82ae547",
+ "voice_only_sha256": null,
+ "voice_only": null,
+ "square_sha256": "3e592d032f0fa3dc34b3a8f81333f5429ca5d92f3658e2972958d68d3352b981",
+ "square": "out/velocity/2026-12-24-velocity-1/reel_square.mp4",
+ "plan_sha": "2a64fe7142755745f28e0d9bc4daa630b2d4b0ddc4a4a4d0f5f744e4ca93d8ba",
+ "voice_sha": "af0f64d68f1d33d72e1d72c27fa35ee954a9b122bf7d343f085e6c08932cc00b",
+ "total": 0,
+ "bar": 85,
+ "hard_fails": [],
+ "transcript_match": 0.978,
+ "fixes": [
+  {
+   "rule": "JUDGE",
+   "problem": "the video-judge has not scored this cut",
+   "route": "rerender",
+   "fix": "have video-judge score the cut from its contact sheet, sampled frames and transcript, then run cut again"
+  }
+ ],
+ "pass": false,
+ "review_round": 3,
+ "at": "2026-12-25T08:27:21Z",
+ "released_at_cap": true,
+ "released": {
+  "video": "out/velocity/2026-12-24-velocity-1/reel.mp4",
+  "sha256": "ea0479645306ce39c5b93c4b3f1824831e64b358d133c79851aa548ea82ae547",
+  "voice_only": null,
+  "voice_only_sha256": null,
+  "square": "out/velocity/2026-12-24-velocity-1/reel_square.mp4",
+  "square_sha256": "3e592d032f0fa3dc34b3a8f81333f5429ca5d92f3658e2972958d68d3352b981",
+  "total": 0,
+  "hard_fails": []
+ },
+ "next": "passed",
+ "state": "/home/user/velocity-worktree/out/2026-12-24-velocity-1/room/state.json"
+}

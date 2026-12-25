@@ -3,15 +3,48 @@
  "version": 1,
  "edition": "2026-12-24-velocity-1",
  "lane": "velocity",
- "round": "plan",
+ "round": "passed",
  "attempt": 2,
  "debate_round": 0,
- "cut_round": 0,
+ "cut_round": 1,
  "suspicious": false,
- "plan_sha": null,
+ "plan_sha": "2a64fe7142755745f28e0d9bc4daa630b2d4b0ddc4a4a4d0f5f744e4ca93d8ba",
  "voice_sha": "af0f64d68f1d33d72e1d72c27fa35ee954a9b122bf7d343f085e6c08932cc00b",
- "plan_verdict": null,
- "final": {},
+ "plan_verdict": {
+  "stage": "plan",
+  "pass": true,
+  "room_skipped": true,
+  "why": "owner, December 17th, 2026: velocity skips the animatic review",
+  "plan_sha": "2a64fe7142755745f28e0d9bc4daa630b2d4b0ddc4a4a4d0f5f744e4ca93d8ba",
+  "voice_sha": "af0f64d68f1d33d72e1d72c27fa35ee954a9b122bf7d343f085e6c08932cc00b",
+  "at": "2026-12-25T08:24:03Z"
+ },
+ "final": {
+  "ea0479645306ce39c5b93c4b3f1824831e64b358d133c79851aa548ea82ae547": {
+   "sha256": "ea0479645306ce39c5b93c4b3f1824831e64b358d133c79851aa548ea82ae547",
+   "plan_sha": "2a64fe7142755745f28e0d9bc4daa630b2d4b0ddc4a4a4d0f5f744e4ca93d8ba",
+   "voice_sha": "af0f64d68f1d33d72e1d72c27fa35ee954a9b122bf7d343f085e6c08932cc00b",
+   "total": 0,
+   "hard_fails": [],
+   "cut_round": 1,
+   "at": "2026-12-25T08:27:21Z",
+   "released_at_cap": true,
+   "review_round": 3
+  },
+  "3e592d032f0fa3dc34b3a8f81333f5429ca5d92f3658e2972958d68d3352b981": {
+   "sha256": "3e592d032f0fa3dc34b3a8f81333f5429ca5d92f3658e2972958d68d3352b981",
+   "plan_sha": "2a64fe7142755745f28e0d9bc4daa630b2d4b0ddc4a4a4d0f5f744e4ca93d8ba",
+   "voice_sha": "af0f64d68f1d33d72e1d72c27fa35ee954a9b122bf7d343f085e6c08932cc00b",
+   "total": 0,
+   "hard_fails": [],
+   "cut_round": 1,
+   "at": "2026-12-25T08:27:21Z",
+   "released_at_cap": true,
+   "review_round": 3,
+   "variant": "square",
+   "film_sha256": "ea0479645306ce39c5b93c4b3f1824831e64b358d133c79851aa548ea82ae547"
+  }
+ },
  "history": [
   {
    "at": "2026-12-25T07:17:43Z",
@@ -98,9 +131,82 @@
     "verb_objective_obstacle"
    ],
    "why": "the cut needs round beats"
+  },
+  {
+   "at": "2026-12-25T08:15:17Z",
+   "round": "animatic",
+   "event": "plan validated",
+   "plan_sha": "dad6e37a0998d7c7f6f70cc595add58e97446f3f501679461a473cd8f3111e4d",
+   "scored_notes": 0
+  },
+  {
+   "at": "2026-12-25T08:18:55Z",
+   "round": "animatic",
+   "event": "animatic refused",
+   "failures": [
+    "preflight: the film scores 95 on what a machine can measure (bar 92); the room sees only films that clear it. Fix and measure again:",
+    "  FACT: s4a label '7' shows 7, which no claim or spoken line carries",
+    "  pace_pause: 160 to 185 wpm, and narration.json pause_before_s gives the last line at least 0.55s",
+    "  length_l3: 20 to 35 seconds"
+   ]
+  },
+  {
+   "at": "2026-12-25T08:22:50Z",
+   "round": "animatic",
+   "event": "animatic refused",
+   "failures": [
+    "preflight: the film scores 95 on what a machine can measure (bar 92); the room sees only films that clear it. Fix and measure again:",
+    "  FACT: s4a label '7' shows 7, which no claim or spoken line carries",
+    "  pace_pause: 160 to 185 wpm, and narration.json pause_before_s gives the last line at least 0.55s",
+    "  length_l3: 20 to 35 seconds"
+   ]
+  },
+  {
+   "at": "2026-12-25T08:23:17Z",
+   "round": "animatic",
+   "event": "animatic refused",
+   "failures": [
+    "preflight: the film scores 95 on what a machine can measure (bar 92); the room sees only films that clear it. Fix and measure again:",
+    "  FACT: s4a label '7' shows 7, which no claim or spoken line carries",
+    "  pace_pause: 160 to 185 wpm, and narration.json pause_before_s gives the last line at least 0.55s",
+    "  length_l3: 20 to 35 seconds"
+   ]
+  },
+  {
+   "at": "2026-12-25T08:23:39Z",
+   "round": "animatic",
+   "event": "preflight below the bar, room takes it",
+   "estimate": 95,
+   "tries": 3
+  },
+  {
+   "at": "2026-12-25T08:23:39Z",
+   "round": "render",
+   "event": "animatic measured, renders without a room look (velocity)"
+  },
+  {
+   "at": "2026-12-25T08:23:45Z",
+   "round": "animatic",
+   "event": "plan validated",
+   "plan_sha": "2a64fe7142755745f28e0d9bc4daa630b2d4b0ddc4a4a4d0f5f744e4ca93d8ba",
+   "scored_notes": 0
+  },
+  {
+   "at": "2026-12-25T08:24:03Z",
+   "round": "render",
+   "event": "animatic measured, renders without a room look (velocity)"
+  },
+  {
+   "at": "2026-12-25T08:27:21Z",
+   "round": "passed",
+   "event": "released at the round cap",
+   "sha256": "ea0479645306ce39c5b93c4b3f1824831e64b358d133c79851aa548ea82ae547",
+   "total": 0,
+   "hard": [],
+   "review_round": 3
   }
  ],
- "review_round": 2,
+ "review_round": 3,
  "cuts": [
   {
    "sha256": "469ed3a5b63e9d19e5e07e601b1a720993b5a5acdc82e35117a2c094ea1bb657",
@@ -137,10 +243,27 @@
    "review_round": 2,
    "at": "2026-12-25T08:02:59Z",
    "fixes": 15
+  },
+  {
+   "sha256": "ea0479645306ce39c5b93c4b3f1824831e64b358d133c79851aa548ea82ae547",
+   "video": "out/velocity/2026-12-24-velocity-1/reel.mp4",
+   "voice_only_sha256": null,
+   "voice_only": null,
+   "square_sha256": "3e592d032f0fa3dc34b3a8f81333f5429ca5d92f3658e2972958d68d3352b981",
+   "square": "out/velocity/2026-12-24-velocity-1/reel_square.mp4",
+   "plan_sha": "2a64fe7142755745f28e0d9bc4daa630b2d4b0ddc4a4a4d0f5f744e4ca93d8ba",
+   "voice_sha": "af0f64d68f1d33d72e1d72c27fa35ee954a9b122bf7d343f085e6c08932cc00b",
+   "total": 0,
+   "hard_fails": [],
+   "cut_round": 1,
+   "review_round": 3,
+   "at": "2026-12-25T08:27:21Z",
+   "fixes": 1
   }
  ],
  "panel": "judge",
  "deadline_utc": "2026-12-25T10:17:43Z",
  "voice_lines": 6,
- "animatic_plan_sha": "95d45de2645934977d43e2ed9492cf6e347b47350b92577cd72de9ca2933e34a"
+ "animatic_plan_sha": "2a64fe7142755745f28e0d9bc4daa630b2d4b0ddc4a4a4d0f5f744e4ca93d8ba",
+ "preflight_refusals": 3
 }

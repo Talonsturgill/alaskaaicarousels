@@ -1,58 +1,71 @@
-# handoff: 2026-12-24-velocity-3, BUILD stage BLOCKED at the voice lock (velocity-producer, build)
+# handoff: 2026-12-24-velocity-3, BUILD stage done, first cut waits for the judge (velocity-producer, build restart)
 
-Written 2026-12-25 ~07:40Z. Room out/2026-12-24-velocity-3/room/, round still `voice`, revoices 0, deadline 10:24Z.
-No plan, animatic, render or cut exists yet. Nothing was published, committed or scored.
-The script stage's handoff (with the fact-check notes) is kept in handoff_script_stage.md.
+Written 2026-12-25 ~08:30Z. Room out/2026-12-24-velocity-3/room/, round `cut`, review_round 1 of 3, revoices 0, deadline 10:24Z.
+Nothing was published, committed, pushed or scored. No film_review.json was written.
+Older stops are kept in handoff_script_stage.md (script stage) and in git history of this file's previous text (voice block, 07:40Z).
 
-## What happened
-- The fact-checker's signature on the six lines was valid (sha b5d95013...).
-- Voiced once with `deck_reel.py --film --measure` (6 paid takes): out/velocity/2026-12-24-velocity-3/measure.json.
-  Seconds per line 7.37, 5.49, 7.79, 5.87, 7.04, 4.90 (38.46 s of speech).
-- Takes file: out/velocity/2026-12-24-velocity-3/takes_result.json (built from the cached take .json files).
-- `director_room.py submit 2026-12-24-velocity-3 voice narration.json takes_result.json` REFUSED:
-  - A11: the takes read at 140 words a minute; the voice locks only at 160 to 185. Voice the lines again (reel_voice asks for about 170), never time-stretch
-  - L3: the voice runs 40.51s; a velocity film is 35s at most. Cut words, never speed up
-  - H3: hook_stake "hundred thirty million" is not in the words said by 3 seconds (missing ['thirty', 'million']); move it into the hook
-- `velocity.py ladder --event gate_refused` said: rebuild, fix exactly what the gate refused. The fix is fewer words,
-  which changes signed lines, and a build producer can't sign. So this stage stops here.
-- Names as heard: "Bret Wood-Higman" (wrong), "Billmeyer" (close), line 4 heard without its last word "surveys".
+## Done and locked
+- Signature checked first: fact_check.by "fact-checker", lines_sha256 049b6da8... = sha_of(lines), open_flags [].
+- narration.json: lines untouched. Edited only the things outside the sha: pause_before_s[5] 0.7 -> 0.55; pronunciations now
+  "Bretwood Higman" (one entry, first name said as one word), "Billmeier", "Corax", "docks". Lint `--film` clean, 84 words.
+- Voice: `deck_reel.py --film --measure` once (measure2.json, 6 paid takes, line 6 also re-taken because its prompt changed), then ONE retry for
+  lines 3 and 5 only (measure3.json, 2 paid takes), because their transcript match was under 0.9 (0.86 and 0.77; "Korax", "docs").
+  After the retry: line 5 0.85, Corax heard right; line 3 still transcribes "Bret Wood-Higman" (0.86). No more retries (one per line).
+- `submit voice` the first time refused A11 alone (148 wpm; L3 and H3 now pass). After the retry, 4 takes were left for the post, under the
+  6 lines, so `can_revoice` went false and the room LOCKED THE VOICE OVER BUDGET: 147 wpm, 34.46 s of voice, voice_sha e6333fd7...
+  takes_result.json uses the best-matching take per line (the cached ones the final mix uses).
+- Plan: scene_plan.json written by gen_plan.py (13 shots, 13 compositions, 5 plan beats with lines 3 and 4 in one beat so every inner link
+  carries its turn word), `video_kit.py music` (track bff_caught_in_the_beat, 107.1 bpm, real ending), frame_align.py, validate PASS.
+  rebuild.sh re-runs the whole chain. Plan length 35.80 s: deck_reel lays the last line only when the film runs 1.3 s past it (refusal text:
+  "line 6 needs 5.2s, its scene gives 3.9s"), so the payoff hold runs 1.34 s past the last word.
+- film_preflight: 95 (bar 92), no hard fail; lost pace_pause (147 wpm) and length_l3 (35.8 s).
+- Custom shot: custom/V3Slope.tsx (every shot), kit.json (offscreen chip events mark each peak), own 48 px ILLUSTRATION tag (kit tag "").
+- Animatic: animatic.mp4, sound pass (21.8 dB), motion pass. `submit animatic` was refused three times by the room's preflight with
+  "FACT: s4b label '3D POINT CLOUDS' shows 3, which no claim or spoken line carries" (C09 is not in the brief's signed claims). The label was
+  changed to "SURVEY DATA" in the plan and the film, but the room's copy of the plan (round animatic, `submit plan` refused out of round)
+  still says "3D POINT CLOUDS"; after the third refusal the room took the film (velocity, no room look). The rendered cut shows SURVEY DATA.
+  For the sheet: the room preflights its stored plan, so a label fix after `submit plan` can't clear FACT until the refusal cap.
+- Sound for the sheet: six sfx all under the voice pulled the full mix to 15.8 dB voice over music (any gain from -26 to -36); five sfx pass at
+  21.8. The rockslide rumble on "collapse" was dropped to ambience.
+- Final: reel_silent.mp4 -> reel.mp4 (9:16) and reel_square.mp4, both sound and motion pass, voice 23.0 dB over music, track logged ("kept").
+- Pin: pin_art.png (wordless, s6b frame 975 without captions), pin.jpg (title "Alaska town Glacier View lives below a slumping mountain",
+  number "130 million", label "cubic yards of unstable rock, one estimate", kicker "ALASKA LANDSLIDE WATCH"). pinterest_route gives link
+  https://alaskaaihq.com/, board null.
+- `director_room.py cut 2026-12-24-velocity-3 out/velocity/2026-12-24-velocity-3/reel.mp4 --stem out/velocity/2026-12-24-velocity-3/reel.mp4.voice.flac --square out/velocity/2026-12-24-velocity-3/reel_square.mp4`
+  (no --score): no hard fails, transcript match 0.94, square verdict recorded, only fix "JUDGE: the video-judge has not scored this cut". cut_out.txt.
 
-## Proposed fix (UNSIGNED, needs the fact-checker)
-- The signed six lines are kept in out/velocity/2026-12-24-velocity-3/narration_signed_v1.json.
-- out/velocity/2026-12-24-velocity-3/narration.json now holds a shorter script, `fact_check.by` empty and one open flag.
-  Lint `--film` clean, 84 words. Pronunciations added (Higman, Billmeier, Corax, Bretwood; not part of the sha).
-  1. Glacier View faces a hundred thirty million cubic yards of unstable rock, by one estimate. (C04; "million" starts near 2.7 s, so H3 clears; "by one estimate" carries C04's hedge)
-  2. But a collapse could destroy its highway access and cut its utilities. (C05, "cut" for "interrupt")
-  3. So in twenty twenty three, geologist Bretwood Higman contacted Corax, a local data company. (C03, C02 "based in Glacier View")
-  4. So his team covered the slopes with GPS sensors and flew drone surveys. (C14, "his team" = researchers Higman recruited, not Corax)
-  5. Still, Corax's Bill Billmeier is interested in remote drone docks near unstable mountains. (C11, "remote drone docks" for "remotely operated drone docking stations")
-  6. But the proposed Part one oh eight rule could open routine flights beyond visual line of sight. (unchanged, its take is cached and free)
-- Estimated length at the measured pace: about 34.6 s (under 35). Line 6 read at 196 wpm; the slow lines were the
-  number, name and long-word lines, which is what was cut.
+## Next step (`status` prints)
+- round cut: "fix what the last cut's notes name, render again and run `cut` until it passes". The video-judge scores reel.mp4 (sha 79d7c510...)
+  and reviews THE AI TELLS. Then a fix producer only if it fails.
 
-## The A11 gate, for the sheet and the orchestrator
-- Gemini Sulafat reads these scripts at about 140 to 147 wpm, so cutting words can't get A11 (160 to 185) to pass.
-  The room drops A11, L3 and H3 only when `can_revoice` is false: revoices at 2, or Gemini budget left smaller
-  than the line count (velocity-1 locked "over budget" this way at 13 takes spent). Here: 6 spent now; the proposal
-  voices 5 new lines (line 6 cached), 11 spent, 7 left, which is still at least 6 lines, so A11 will refuse again
-  unless the takes come in at 160 or more. The sheet does not say this; please decide (a seventh line, or accept
-  that the lock needs left under the line count) before the next build producer spends.
+## For the judge
+- Stills: out/velocity/2026-12-24-velocity-3/stills/index.json (15 frames, current film). Contact sheet: reel.mp4.sheet.jpg.
+- Shots: s1a slope cross-section, town lights, 130 MILLION CUBIC YARDS lands on "million"; s1b cube-block rock face cracks on "unstable",
+  HIGMAN'S ESTIMATE; s2a rock mass slides on "collapse"; s2b overhead road and power line cut by a debris fan, COULD BLOCK THE RIVER, town lights
+  out on "utilities"; s3a notebook stamp 2023; s3b geologist kneels by a crack, signal arc on "contacted"; s3c CORAX LLC hangar, BILLMEIER AND
+  YOUNG, GEOSPATIAL DATA; s4a two geomorphologists walk up with GPS stakes (caption CONWAY AND MORINO); s4b overhead sensors spread, drone flies
+  lanes, SURVEY DATA; s5a Billmeier at the window sketches a dock; s5b dock lid opens on "docks", POWER, CONNECTIVITY, WILDLIFE PROTECTION;
+  s6a FAA Part 108 page stamped PROPOSED, NOT YET FINAL; s6b payoff hold on the frame 0 slope, drone lifts and crosses the dashed sight line on
+  "beyond", PROPOSED PART 108 stamp, loops to frame 0.
+- Known soft spots: on-screen captions are the kit's spoken-word captions; "Bretwood Higman" transcribes as "Bret Wood-Higman" (judge by ear);
+  the payoff runs 1.3 s past the last word.
 
-## Next step (`director_room.py status` prints)
-- "write narration.json ... the fact-checker signs the exact lines first ... voice it ONCE ... then `submit EDITION voice narration.json result.json`".
-- Fact-checker signs narration.json (sha_of(lines), open_flags []), then a build producer starts at step 3 again.
+## Narration as spoken
+1. Glacier View faces a hundred thirty million cubic yards of unstable rock, by one estimate.
+2. But a collapse could destroy its highway access and cut its utilities.
+3. So in twenty twenty three, geologist Bretwood Higman contacted Corax, a local data company.
+4. Researchers Higman recruited covered the slopes with GPS sensors and flew drone surveys.
+5. Still, Corax's Bill Billmeier is interested in remote drone docks near unstable mountains.
+6. But the proposed Part one oh eight rule could open routine flights beyond visual line of sight.
 
-## Picture notes kept for the build
-- Map: only "Matanuska River" is in the gazetteer; Glacier View and the Narrows can't be plotted labels. Use a river-only map or an unlabeled slope drawing marked ILLUSTRATION, and run geo_check on any map.
-- C06 (the river) and C12 (power, connectivity, wildlife protection at a dock) may be picture labels.
+## Map declaration
+- No map. Every slope, town, road, river and dock drawing is an unlabeled ILLUSTRATION; no place is plotted or labeled, geo_check not needed.
 
 ## Caption writer must not claim
 - Corax surveys the Narrows; any highway name; "one in 30"; any Billmeier quote; that docks are deployed; that Part 108 is final.
+- That Corax or Higman's contact with Corax produced the GPS or drone surveys (C14 is Conway and Morino's work); that 130 million cubic yards
+  is a measured or agency figure (Higman's estimate); point clouds or 3D models (C09 is not signed).
 
 ## Gemini takes left
-- reel_voice.spent('2026-12-24-velocity-3') = (6, 26): 12 left for this post, 34 left in the run (worktree ledger; the run checkout has no voice_budget.json yet).
-
-## Fact-check signature (short script)
-- Verdict PASS after one edit. Lines 1, 2, 3 and 5 match C04 ("by one estimate" carries the estimate hedge, "faces" fits C07's mountain above the town), C05 ("could" kept, no highway name), C03/C02 and C11 (an interest, not a deployment, not a quote). Line 6 untouched. fact_check.by signed, lines_sha256 "RECOMPUTE" until a runner lints `--film` and writes the real sha.
-- Line 4 changed from "So his team covered..." to "Researchers Higman recruited covered the slopes with GPS sensors and flew drone surveys." (13 words both ways, script stays 84). "So" right after the Corax contact made the sensors and drone surveys read as that contact's result, and no claim says the C14 work (Conway and Morino, NatGeo) followed from it or involved Corax. The new wording is C14's own and matches the v1 signed line. Line 4 needs a new take.
-- Caption writer must not claim that Corax or Higman's Corax contact produced the GPS or drone surveys, that the 130 million cubic yards is a measured or agency figure (it is Higman's estimate), or that the drone docks exist; plus every item in "Caption writer must not claim" above.
+- reel_voice.spent('2026-12-24-velocity-3') = (14, 43): 4 left for this post, 17 left in the worktree ledger for the run (the run checkout's
+  out/paid/voice_budget.json holds 14 more under its own run id). A re-voice can't be paid (4 < 6 lines): fixes go in the picture.

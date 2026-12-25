@@ -335,8 +335,8 @@ const V1Ohv: React.FC<Props> = ({film, shot, frame: f}) => {
         <Paper x={90} y={340} w={900} h={780} />
         <text x={150} y={420} fontFamily={SERIF} fontWeight={700} fontSize={56} fill={INKC}>Definitions</text>
         <rect x={150} y={442} width={300} height={4} fill={INKC} />
-        <rect x={142} y={522} width={600 * clamp01(hl * 2)} height={60} fill="#F2D64B" opacity={0.8} />
-        <rect x={142} y={592} width={560 * clamp01(hl * 2 - 1)} height={60} fill="#F2D64B" opacity={0.8} />
+        <rect x={142} y={522} width={660 * clamp01(hl * 2)} height={60} fill="#F2D64B" opacity={0.8} />
+        <rect x={142} y={592} width={640 * clamp01(hl * 2 - 1)} height={60} fill="#F2D64B" opacity={0.8} />
         {lines.map((l, i) => (
           <text key={i} x={150} y={570 + i * 70} fontFamily={SERIF} fontSize={50} fill={INKC}>{l}</text>
         ))}
@@ -369,8 +369,8 @@ const V1Ohv: React.FC<Props> = ({film, shot, frame: f}) => {
         <FieldSky />
         <Snowmachine x={rx} y={1000} s={0.95} spray={0.6} bob={Math.sin(f / 3) * 2} />
         <Robot x={bx} y={1000} s={0.9} spin={f / 6} />
-        <Drone x={860} y={dy} s={1.2} f={f} tilt={lift > 0 && lift < 1 ? -6 : 0} />
-        {lift > 0.05 && <ellipse cx={860} cy={1004} rx={90 * (1 - lift * 0.5)} ry={10} fill="#000" opacity={0.15} />}
+        <Drone x={820} y={dy} s={1.2} f={f} tilt={lift > 0 && lift < 1 ? -6 : 0} />
+        {lift > 0.05 && <ellipse cx={820} cy={1004} rx={90 * (1 - lift * 0.5)} ry={10} fill="#000" opacity={0.15} />}
         <Label x={510} y={430} text="AIRCRAFT INCLUDED" k={air} size={52} color={GOLD} bg="#0B1626" />
         <Bracket k={br} y0={560} y1={1060} label="ONE DEFINITION" />
       </g>
@@ -445,9 +445,17 @@ const V1Ohv: React.FC<Props> = ({film, shot, frame: f}) => {
           <Robot x={robotX} y={980} s={0.62} spin={f / 6} />
           <Drone x={840} y={droneY} s={0.95} f={f} />
           <rect x={110} y={600} width={860} height={420} rx={24} fill="none" stroke={GOLD} strokeWidth={8} strokeDasharray="30 16" opacity={0.75 + 0.25 * pulse} />
-          <rect x={170} y={550} width={680} height={78} rx={12} fill="#0B1626" stroke={GOLD} strokeWidth={pulse * 4} />
-          <text x={510} y={606} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={54} fill={GOLD}>OFF-HIGHWAY VEHICLE</text>
+          <g opacity={1 - shrink}>
+            <rect x={170} y={550} width={680} height={78} rx={12} fill="#0B1626" stroke={GOLD} strokeWidth={pulse * 4} />
+            <text x={510} y={606} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={54} fill={GOLD}>OFF-HIGHWAY VEHICLE</text>
+          </g>
         </g>
+        {shrink > 0 && (
+          <g opacity={shrink}>
+            <rect x={170} y={350} width={680} height={78} rx={12} fill="#0B1626" stroke={GOLD} strokeWidth={4} />
+            <text x={510} y={406} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={54} fill={GOLD}>OFF-HIGHWAY VEHICLE</text>
+          </g>
+        )}
         {!s3 && (
           <g>
             {Array.from({length: 7}).map((_, i) => {
@@ -459,7 +467,7 @@ const V1Ohv: React.FC<Props> = ({film, shot, frame: f}) => {
               const y = 800 + row * 170;
               return (
                 <g key={i} opacity={k} transform={`translate(${x} ${y + (1 - k) * -120 + out * 10})`}>
-                  <rect x={0} y={0} width={170} height={140} rx={16} fill="#1C2E48" stroke={out > 0 ? '#9FB0C4' : '#3A4F70'} strokeWidth={4} />
+                  <rect x={0} y={0} width={170} height={140} rx={16} fill="#34507A" stroke={out > 0 ? '#9FB0C4' : '#3A4F70'} strokeWidth={4} />
                   <g transform="translate(85 108)">
                     {i === 0 && <g transform="scale(0.34)"><Ambulance x={0} y={0} lights={0} f={f} /></g>}
                     {i === 1 && <g transform="scale(0.36)"><path d="M -180 -10 L -180 -110 L 40 -110 L 80 -60 L 180 -50 L 180 -10 Z" fill="#E4E8EE" /><circle cx={-110} cy={-6} r={30} fill="#23252E" /><circle cx={110} cy={-6} r={30} fill="#23252E" /><path d="M -60 -90 L -50 -60 L -80 -80 L -40 -80 L -70 -60 Z" fill={GOLD} /></g>}
@@ -471,8 +479,8 @@ const V1Ohv: React.FC<Props> = ({film, shot, frame: f}) => {
                 </g>
               );
             })}
-            <text x={150} y={770} fontFamily={MONO} fontWeight={800} fontSize={110} fill={CREAM} opacity={prog(f, t7 - sec(0.1), 0.2)}>7</text>
-            <text x={240} y={760} fontFamily={MONO} fontWeight={700} fontSize={50} fill="#C9D6E4" opacity={prog(f, tX, 0.3)}>LEFT OUTSIDE</text>
+            <text x={150} y={772} fontFamily={MONO} fontWeight={800} fontSize={96} fill={CREAM} opacity={prog(f, t7 - sec(0.1), 0.2)}>SEVEN</text>
+            <text x={480} y={762} fontFamily={MONO} fontWeight={700} fontSize={50} fill="#C9D6E4" opacity={prog(f, tX, 0.3)}>LEFT OUTSIDE</text>
           </g>
         )}
       </g>
@@ -566,13 +574,13 @@ const V1Ohv: React.FC<Props> = ({film, shot, frame: f}) => {
     // everyone is already at work at the cut (E1); each one's action peaks on its own verb
     const rx = lerp(200, 380, prog(f, s0, (tR - s0) / FPS + 0.3, EASE.inOut));
     const climb = prog(f, tFl - sec(0.35), 0.6, EASE.inOut);
-    const dX = lerp(600, 680, climb);
-    const dY = lerp(700, 600, climb) + Math.sin(f / 9) * 6;
+    const dX = lerp(520, 590, climb);
+    const dY = lerp(720, 640, climb) + Math.sin(f / 9) * 6;
     const walking = f < tWk - sec(0.15);
     const wx = lerp(930, 860, prog(f, s0, (tWk - s0) / FPS, EASE.decel));
     body = (
       <g>
-        <FieldSky horizon={760} sun={[708, 520, 40]} />
+        <FieldSky horizon={760} sun={[708, 540, 40]} />
         <Snowmachine x={rx} y={1010} s={0.95} spray={Math.max(0.3, 1 - Math.abs(f - tR) / sec(0.6))} bob={Math.sin(f / 3) * 2} />
         <Drone x={dX} y={dY} s={1.2} f={f} tilt={climb > 0 && climb < 1 ? -8 : 0} />
         <Worker x={wx} y={1010} s={0.95} step={walking ? f / 3 : 0} plant={prog(f, tWk - sec(0.1), 0.3)} />

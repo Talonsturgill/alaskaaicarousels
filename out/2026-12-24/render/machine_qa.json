@@ -1,0 +1,316 @@
+{
+  "slides": [
+    {
+      "file": "slide-01.html",
+      "fails": [],
+      "warns": [
+        "the ground ends inside the picture: mesh 46 (footprint [2.2, 1.1]) runs out under 60 of 180 sample rays, the most visible at frame x 0.04, y 0.97 with 1 of its surface still through the fog, so the background shows where ground should be (No.116 08's 'lighter trapezoid' and 'curved mesh boundary', the flow critic's cause d at ship). Size the ground past the frustum, or close the fog (THREE.Fog far, or FogExp2 density) before its edge; if the edge is meant to show, set userData.edgeShown = true on the mesh"
+      ],
+      "contacts": [
+        "'a white anchor token on the resin': shadow L* 11.2 vs ground L* 59.7, dL 48.4 at 432w",
+        "'the white floating unit on the resin': shadow L* 14.5 vs ground L* 28.3, dL 13.8 at 432w"
+      ],
+      "motifs": [
+        "'the white floating unit, the model of what is not built': canvas 50.5 dE, page 51.5 dE, 100% of its rect is clear of opaque DOM",
+        "'the steel Osprey Platform, the part that exists': canvas 70.8 dE, page 71.0 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "scales": [
+        "'the route rail on the plinth edge' runs 0 miles at 80 to 11.40 miles at 1000; 1 declared mark(s), and the band's census finds no others"
+      ],
+      "fits": [
+        "hl 'Up to 30 anchors.About 250 acres.Not built y' fits 3/3 lines at 99.5px"
+      ],
+      "asserts": [
+        "'30 drag-embedment anchors, one white token each' holds: 30 vs 30 marks, counted over 30 declared marks (within 0)",
+        "'30 drag-embedment anchors, one white token each': 30 mark centres probed at r=10px, cohort median 65.8 dE, all present (weakest 45.2 dE)"
+      ]
+    },
+    {
+      "file": "slide-02.html",
+      "fails": [],
+      "warns": [],
+      "motifs": [
+        "'the white 2-mile arc on the water side of West Foreland': canvas 47.6 dE, page 74.0 dE, 84% of its rect is clear of opaque DOM (div#L-wf.abs stands on the rest)"
+      ],
+      "scales": [
+        "'the route rail on the plinth edge' runs 0 miles at 80 to 11.40 miles at 1000; 1 declared mark(s), and the band's census finds no others"
+      ],
+      "leaders": [
+        "leader 'the 2-mile arc off West Foreland' lands 0.0px from its target",
+        "leader 'the 2-mile arc off West Foreland' meets its label 0.5px away",
+        "leader 'the 2-mile arc off West Foreland' is drawn 137 px at 72 degrees, inside the pointer band"
+      ],
+      "fits": [
+        "hl 'An import terminal that floats,about 2 miles' fits 2/2 lines at 56.5px"
+      ]
+    },
+    {
+      "file": "slide-03.html",
+      "fails": [],
+      "warns": [
+        "the ground ends inside the picture: mesh 46 (footprint [1.3, 0.9]) runs out under 36 of 180 sample rays, the most visible at frame x 0.04, y 0.97 with 1 of its surface still through the fog, so the background shows where ground should be (No.116 08's 'lighter trapezoid' and 'curved mesh boundary', the flow critic's cause d at ship). Size the ground past the frustum, or close the fog (THREE.Fog far, or FogExp2 density) before its edge; if the edge is meant to show, set userData.edgeShown = true on the mesh"
+      ],
+      "encodings": [
+        "'one thing is steel and everything around it is white': dE 57.1, AUC 0.88, visible 100%/100%, seen 784/1216px at 432w"
+      ],
+      "contacts": [
+        "'the steel legend cube': shadow L* 4.8 vs ground L* 42.7, dL 37.9 at 432w",
+        "'the white legend cube': shadow L* 3.7 vs ground L* 41.8, dL 38.0 at 432w"
+      ],
+      "motifs": [
+        "'the steel platform, there now': canvas 71.8 dE, page 72.8 dE, 100% of its rect is clear of opaque DOM",
+        "'the white floating unit, on paper': canvas 48.5 dE, page 48.3 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "scales": [
+        "'the route rail on the plinth edge' runs 0 miles at 80 to 11.40 miles at 1000; 1 declared mark(s), and the band's census finds no others"
+      ],
+      "leaders": [
+        "leader 'there now legend cube' lands 4.0px from its target",
+        "leader 'on paper only legend cube' lands 4.0px from its target",
+        "leader 'the 250-acre ring, west rim' lands 3.0px from its target",
+        "leader 'there now legend cube' meets its label 3.9px away",
+        "leader 'on paper only legend cube' meets its label 2.5px away",
+        "leader 'the 250-acre ring, west rim' meets its label 2.3px away",
+        "leader 'there now legend cube' is drawn 50 px at 36 degrees, inside the pointer band",
+        "leader 'on paper only legend cube' is drawn 70 px at 81 degrees, inside the pointer band",
+        "leader 'the 250-acre ring, west rim' is drawn 170 px at 8 degrees, inside the pointer band"
+      ],
+      "fits": [
+        "hl 'The platform is already there.The ship is no' fits 2/2 lines at 62.5px"
+      ],
+      "asserts": [
+        "'30 anchor tokens on the 250-acre ring' holds: 30 vs 30 marks, counted over 30 declared marks (within 0)",
+        "'30 anchor tokens on the 250-acre ring': 30 mark centres probed at r=8px, cohort median 45.7 dE, all present (weakest 33.3 dE)",
+        "'30 empty pockets in the parts tray' holds: 30 vs 30 marks, counted over 30 declared marks (within 0)",
+        "'30 empty pockets in the parts tray': 30 mark centres probed at r=10px, cohort median 38.3 dE, all present (weakest 36.9 dE)"
+      ]
+    },
+    {
+      "file": "slide-04.html",
+      "fails": [],
+      "warns": [
+        "the ground ends inside the picture: mesh 46 (footprint [2.4, 2]) runs out under 36 of 180 sample rays, the most visible at frame x 0.04, y 0.97 with 0.81 of its surface still through the fog, so the background shows where ground should be (No.116 08's 'lighter trapezoid' and 'curved mesh boundary', the flow critic's cause d at ship). Size the ground past the frustum, or close the fog (THREE.Fog far, or FogExp2 density) before its edge; if the edge is meant to show, set userData.edgeShown = true on the mesh"
+      ],
+      "motifs": [
+        "'the white drag-embedment anchor, fluke flush in the bed': canvas 66.7 dE, page 66.5 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "fits": [
+        "hl 'Up to 30 of these,set into the seafloor.' fits 2/2 lines at 67.5px"
+      ],
+      "asserts": [
+        "'up to 30 anchors: this one and 29 ghost ticks' holds: 30 vs 30 marks, counted over 30 declared marks (within 0)",
+        "'up to 30 anchors: this one and 29 ghost ticks': 30 mark centres probed at r=7px, cohort median 61.5 dE, all present (weakest 51.7 dE)"
+      ]
+    },
+    {
+      "file": "slide-05.html",
+      "fails": [],
+      "warns": [
+        "the ground ends inside the picture: mesh 46 (footprint [1.6, 0.7]) runs out under 100 of 180 sample rays, the most visible at frame x 0.04, y 0.97 with 1 of its surface still through the fog, so the background shows where ground should be (No.116 08's 'lighter trapezoid' and 'curved mesh boundary', the flow critic's cause d at ship). Size the ground past the frustum, or close the fog (THREE.Fog far, or FogExp2 density) before its edge; if the edge is meant to show, set userData.edgeShown = true on the mesh"
+      ],
+      "contacts": [
+        "'a timber sleeper on the tundra': shadow L* 13.6 vs ground L* 63.3, dL 49.7 at 432w",
+        "'a timber sleeper under the onshore lines': shadow L* 9.2 vs ground L* 77.3, dL 68.2 at 432w"
+      ],
+      "motifs": [
+        "'three steel tubes crossing the shingle berm': canvas 58.6 dE, page 59.6 dE, 95% of its rect is clear of opaque DOM (div#l-on.abs stands on the rest)",
+        "'the white stub of the new line, cut by the frame': canvas 66.3 dE, page 65.8 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "scales": [
+        "'the route rail on the plinth edge' runs 0 miles at 80 to 11.40 miles at 1000; 3 declared mark(s), and the band's census finds no others"
+      ],
+      "leaders": [
+        "leader 'the subsea run' lands 3.0px from its target",
+        "leader 'the onshore run' lands 3.0px from its target",
+        "leader 'the subsea run' meets its label 2.0px away",
+        "leader 'the onshore run' meets its label 2.0px away",
+        "leader 'the subsea run' is drawn 129 px at 90 degrees, inside the pointer band",
+        "leader 'the onshore run' is drawn 63 px at 90 degrees, inside the pointer band"
+      ],
+      "fits": [
+        "hl 'Six old pipelines, reused.' fits 1/1 lines at 73.5px"
+      ],
+      "asserts": [
+        "'six reused pipelines: three subsea, three onshore' holds: 6 vs 6 lines, counted over 6 declared marks (within 0)",
+        "'six reused pipelines: three subsea, three onshore': 6 mark centres probed at r=12px, cohort median 36.1 dE, all present (weakest 32.2 dE)"
+      ]
+    },
+    {
+      "file": "slide-06.html",
+      "fails": [],
+      "warns": [
+        "the ground ends inside the picture: mesh 46 (footprint [3.2, 3]) runs out under 43 of 180 sample rays, the most visible at frame x 0.46, y 0.97 with 0.94 of its surface still through the fog, so the background shows where ground should be (No.116 08's 'lighter trapezoid' and 'curved mesh boundary', the flow critic's cause d at ship). Size the ground past the frustum, or close the fog (THREE.Fog far, or FogExp2 density) before its edge; if the edge is meant to show, set userData.edgeShown = true on the mesh"
+      ],
+      "contacts": [
+        "'the timber skid under the joint': shadow L* 17.2 vs ground L* 53.3, dL 36.1 at 432w"
+      ],
+      "motifs": [
+        "'one joint of new 12-inch line pipe, bevel and bore': canvas 61.9 dE, page 62.8 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "scales": [
+        "'the route rail on the plinth edge' runs 0 miles at 80 to 11.40 miles at 1000; 2 declared mark(s), and the band's census finds no others"
+      ],
+      "leaders": [
+        "leader 'the pipe end, its diameter' lands 0.0px from its target",
+        "leader 'the pipe end, its diameter' meets its label 2.0px away",
+        "leader 'the pipe end, its diameter' is drawn 12 px at 0 degrees, inside the pointer band"
+      ],
+      "fits": [
+        "hl 'Then 7.7 milesof new 12-inch pipe.' fits 2/2 lines at 83.5px"
+      ]
+    },
+    {
+      "file": "slide-07.html",
+      "fails": [],
+      "warns": [],
+      "encodings": [
+        "'the new white run is about twice the reused steel run': dE 19.3, AUC 1.00, visible 100%/100%, seen 1575/1968px at 432w"
+      ],
+      "motifs": [
+        "'the steel-to-white joint at milepost 3.7': canvas 57.1 dE, page 59.0 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "scales": [
+        "'the route in long section and on the rail, one scale' runs 0 miles at 80 to 11.40 miles at 1000; 4 declared mark(s), and the band's census finds no others"
+      ],
+      "fits": [
+        "hl 'The steel is short.The paper is long.' fits 2/2 lines at 77.5px"
+      ],
+      "asserts": [
+        "'three reused steel lines in section' holds: 3 vs 3 lines, counted over 3 declared marks (within 0)"
+      ]
+    },
+    {
+      "file": "slide-08.html",
+      "fails": [],
+      "warns": [
+        "motif: 'the parts sheet with the lifted corner': canvas 84.1 dE, page 83.9 dE, 27% of its rect is clear of opaque DOM (div.abs stands on the rest) -- most of its rect is under opaque DOM"
+      ],
+      "contacts": [
+        "'the 421 acre tile on the slate': shadow L* 13.9 vs ground L* 39.4, dL 25.5 at 432w",
+        "'the 534 acre tile on the slate': shadow L* 10.0 vs ground L* 19.9, dL 9.9 at 432w"
+      ],
+      "motifs": [
+        "'the 421 acre tile': canvas 26.1 dE, page 39.7 dE, 100% of its rect is clear of opaque DOM",
+        "'the 534 acre tile': canvas 27.4 dE, page 38.3 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "scales": [
+        "'the route rail printed on the sheet foot' runs 0 miles at 146 to 11.40 miles at 860; 4 declared mark(s), and the band's census finds no others"
+      ],
+      "fits": [
+        "tt 'The plan, piece by piece' fits 1/1 lines at 55.5px",
+        "f5 '12-inch, 7.7 mi, milepost 3.7 to 11.4' fits 2/2 lines at 28px"
+      ],
+      "asserts": [
+        "'two acreage figures, two tiles, no sum' holds: 2 vs 2 tiles, counted over 2 declared marks (within 0)"
+      ]
+    },
+    {
+      "file": "slide-09.html",
+      "fails": [],
+      "warns": [
+        "the ground ends inside the picture: mesh 46 (footprint [2.2, 1.1]) runs out under 60 of 180 sample rays, the most visible at frame x 0.04, y 0.97 with 1 of its surface still through the fog, so the background shows where ground should be (No.116 08's 'lighter trapezoid' and 'curved mesh boundary', the flow critic's cause d at ship). Size the ground past the frustum, or close the fog (THREE.Fog far, or FogExp2 density) before its edge; if the edge is meant to show, set userData.edgeShown = true on the mesh",
+        "motif: 'the placard on its easel, the one ask': canvas 48.6 dE, page 115.8 dE, 40% of its rect is clear of opaque DOM (p#pb.abs stands on the rest) -- most of its rect is under opaque DOM"
+      ],
+      "contacts": [
+        "'the easel left foot on the table': shadow L* 8.2 vs ground L* 33.3, dL 25.1 at 432w",
+        "'the easel right foot on the table': shadow L* 5.7 vs ground L* 29.1, dL 23.5 at 432w"
+      ],
+      "motifs": [
+        "'01s model behind, the white floating unit, soft': canvas 42.9 dE, page 43.0 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "fits": [
+        "ph 'File a scoping commentby January 15th.' fits 2/2 lines at 59px",
+        "pb 'FERC's notice asks for comments on environme' fits 4/4 lines at 31.5px"
+      ]
+    }
+  ],
+  "fails": 0,
+  "warns": 8,
+  "verdict": "WARN",
+  "reuse": {
+    "limit": 3,
+    "recorded": 9,
+    "helpers": [
+      {
+        "call": "AKSTUDY.fascia",
+        "slides": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          9
+        ]
+      },
+      {
+        "call": "AKSTUDY.pool",
+        "slides": [
+          1,
+          2,
+          3,
+          7,
+          9
+        ]
+      },
+      {
+        "call": "AKSTUDY.rail",
+        "slides": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          9
+        ]
+      },
+      {
+        "call": "AKSTUDY.table",
+        "slides": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          9
+        ]
+      },
+      {
+        "call": "AKSTUDY.three",
+        "slides": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          9
+        ]
+      },
+      {
+        "call": "akthree.contactAO",
+        "slides": [
+          1,
+          3,
+          6,
+          9
+        ]
+      },
+      {
+        "call": "akthree.tube",
+        "slides": [
+          1,
+          3,
+          4,
+          5,
+          9
+        ]
+      }
+    ],
+    "functions": []
+  }
+}

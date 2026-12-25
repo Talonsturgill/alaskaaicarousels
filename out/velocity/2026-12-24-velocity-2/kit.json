@@ -1,241 +1,5 @@
 {
  "scenes": {
-  "page": {
-   "set": "office",
-   "set_args": {},
-   "actors": [],
-   "props": [
-    {
-     "id": "nP",
-     "type": "notice",
-     "x": 540,
-     "y": 700,
-     "args": {
-      "ref": "W911KB27RWP09",
-      "title": "EIE490 MICROREACTOR",
-      "subtitle": "SYNCHRONIZATION  EIELSON AFB 99702",
-      "rows": [
-       "NUCLEAR POWER AND STEAM",
-       "BATTERY STORAGE",
-       "MICROGRID, SCADA",
-       "NEW UTILIDOR"
-      ]
-     }
-    }
-   ],
-   "events": [
-    {
-     "prop": "nP",
-     "act": "stamp",
-     "at": {
-      "line": "l1",
-      "word": "third"
-     },
-     "args": {
-      "text": "POSTED",
-      "sub": "DEC 23",
-      "rot": -8,
-      "x": 290,
-      "y": 140
-     }
-    },
-    {
-     "prop": "nP",
-     "act": "stamp",
-     "at": {
-      "line": "l6",
-      "word": "sixth"
-     },
-     "args": {
-      "text": "DUE JAN 6",
-      "sub": "2 PM AKST, 2027",
-      "rot": 6,
-      "x": 285,
-      "y": 200
-     }
-    }
-   ]
-  },
-  "map": {
-   "set": "office",
-   "set_args": {},
-   "actors": [],
-   "props": [
-    {
-     "id": "m",
-     "type": "map",
-     "x": 240,
-     "y": 560,
-     "args": {
-      "w": 600
-     }
-    },
-    {
-     "id": "chipR",
-     "type": "chip",
-     "x": 540,
-     "y": 520,
-     "args": {
-      "text": "PLANNED MICROREACTOR"
-     }
-    }
-   ],
-   "events": [
-    {
-     "prop": "m",
-     "act": "draw",
-     "at": {
-      "s": 1.44
-     }
-    },
-    {
-     "prop": "chipR",
-     "act": "show",
-     "at": {
-      "line": "l1",
-      "word": "hookup"
-     }
-    },
-    {
-     "prop": "m",
-     "act": "pin",
-     "at": {
-      "line": "l1",
-      "word": "Eielson"
-     },
-     "args": {
-      "place": "Eielson Air Force Base",
-      "label": "EIELSON AFB"
-     }
-    }
-   ]
-  },
-  "corps": {
-   "set": "office",
-   "set_args": {},
-   "actors": [
-    {
-     "id": "corps",
-     "cast": "official",
-     "x": 330,
-     "y": 1280,
-     "facing": 1,
-     "speaks": false,
-     "emotion": "neutral"
-    }
-   ],
-   "props": [
-    {
-     "id": "nC",
-     "type": "notice",
-     "x": 640,
-     "y": 760,
-     "scale": 1.2,
-     "args": {
-      "ref": "W911KB27RWP09",
-      "title": "EIE490 MICROREACTOR",
-      "subtitle": "SYNCHRONIZATION  EIELSON AFB 99702",
-      "rows": [
-       "NUCLEAR POWER AND STEAM",
-       "BATTERY STORAGE",
-       "MICROGRID, SCADA",
-       "NEW UTILIDOR"
-      ]
-     }
-    }
-   ],
-   "events": [
-    {
-     "actor": "corps",
-     "gesture": "present",
-     "at": {
-      "line": "l3",
-      "word": "call"
-     },
-     "target": "prop:nC.center",
-     "hold_s": 0.8
-    },
-    {
-     "actor": "corps",
-     "gesture": "tap",
-     "at": {
-      "line": "l6",
-      "word": "due"
-     },
-     "target": "prop:nC.row3"
-    }
-   ]
-  },
-  "april": {
-   "set": "office",
-   "set_args": {},
-   "actors": [
-    {
-     "id": "af",
-     "cast": "official",
-     "x": 330,
-     "y": 1280,
-     "facing": 1,
-     "speaks": false,
-     "emotion": "neutral"
-    }
-   ],
-   "props": [
-    {
-     "id": "nA",
-     "type": "notice",
-     "x": 640,
-     "y": 760,
-     "scale": 1.2,
-     "args": {
-      "ref": "AFCEC-26-R-0006",
-      "title": "AI DATA CENTERS",
-      "subtitle": "DEPT OF THE AIR FORCE",
-      "rows": [
-       "JB ELMENDORF RICHARDSON",
-       "EIELSON AFB",
-       "CLEAR SFS"
-      ]
-     }
-    }
-   ],
-   "events": [
-    {
-     "actor": "af",
-     "gesture": "present",
-     "at": {
-      "line": "l5",
-      "word": "separate"
-     },
-     "target": "prop:nA.center",
-     "hold_s": 0.6
-    },
-    {
-     "prop": "nA",
-     "act": "stamp",
-     "at": {
-      "line": "l5",
-      "word": "April"
-     },
-     "args": {
-      "text": "APRIL 10",
-      "sub": "AIR FORCE",
-      "rot": -6
-     }
-    },
-    {
-     "prop": "nA",
-     "act": "highlight",
-     "at": {
-      "line": "l5",
-      "word": "Eielson"
-     },
-     "args": {
-      "row": 2
-     }
-    }
-   ]
-  },
   "grid": {
    "set": "office",
    "set_args": {},
@@ -256,8 +20,16 @@
      "prop": "g",
      "act": "show",
      "at": {
-      "line": "l2",
-      "word": "synchronize"
+      "line": "l1",
+      "word": "bid"
+     }
+    },
+    {
+     "prop": "g",
+     "act": "show",
+     "at": {
+      "line": "l1",
+      "word": "Eielson"
      }
     },
     {
@@ -265,7 +37,15 @@
      "act": "show",
      "at": {
       "line": "l2",
-      "word": "coal-fired"
+      "word": "step"
+     }
+    },
+    {
+     "prop": "g",
+     "act": "show",
+     "at": {
+      "line": "l2",
+      "word": "coal"
      }
     },
     {
@@ -291,29 +71,61 @@
       "line": "l4",
       "word": "utilidor"
      }
+    },
+    {
+     "prop": "g",
+     "act": "show",
+     "at": {
+      "line": "l5",
+      "word": "bid"
+     }
+    },
+    {
+     "prop": "g",
+     "act": "show",
+     "at": {
+      "line": "l5",
+      "word": "sixth"
+     }
+    }
+   ]
+  },
+  "corps": {
+   "set": "office",
+   "set_args": {},
+   "actors": [
+    {
+     "id": "corps",
+     "cast": "official",
+     "x": 300,
+     "y": 1280,
+     "facing": 1,
+     "speaks": false,
+     "emotion": "neutral"
+    }
+   ],
+   "props": [],
+   "events": [
+    {
+     "actor": "corps",
+     "gesture": "holdup",
+     "at": {
+      "line": "l3",
+      "word": "call"
+     },
+     "hold_s": 0.8
     }
    ]
   }
  },
  "shots": {
   "s1a": {
-   "scene": "page",
-   "subject": "prop:nP.center",
-   "camera": [
-    {
-     "dy": 90
-    }
-   ]
+   "scene": "grid",
+   "component": "V2Cal"
   },
   "s1b": {
-   "scene": "map",
-   "subject": "prop:m.center",
-   "camera": [
-    {
-     "dx": 90,
-     "zoom": 1.8
-    }
-   ]
+   "scene": "grid",
+   "component": "V2Base"
   },
   "s2a": {
    "scene": "grid",
@@ -326,11 +138,7 @@
   "s3a": {
    "scene": "corps",
    "subject": "actor:corps.medium",
-   "camera": [
-    {
-     "dx": 200
-    }
-   ]
+   "component": "V2Corps"
   },
   "s3b": {
    "scene": "grid",
@@ -338,55 +146,26 @@
   },
   "s4a": {
    "scene": "grid",
-   "component": "V2Route"
+   "component": "V2Gap"
   },
   "s4b": {
    "scene": "grid",
    "component": "V2Utilidor"
   },
   "s5a": {
-   "scene": "april",
-   "subject": "actor:af.medium",
-   "camera": [
-    {
-     "dx": 200
-    }
-   ]
+   "scene": "grid",
+   "component": "V2Bid"
   },
   "s5b": {
-   "scene": "april",
-   "subject": "prop:nA.center",
-   "camera": [
-    {
-     "dx": -40,
-     "dy": 120
-    }
-   ]
-  },
-  "s6a": {
-   "scene": "corps",
-   "subject": "actor:corps.medium",
-   "camera": [
-    {
-     "dx": 200
-    }
-   ]
-  },
-  "s6b": {
-   "scene": "page",
-   "subject": "prop:nP.center",
-   "camera": [
-    {
-     "dy": 90
-    }
-   ]
+   "scene": "grid",
+   "component": "V2Cal"
   }
  },
  "captions": true,
- "tag": "ILLUSTRATION",
+ "tag": "",
  "grade": {
   "warmth": 0.03,
-  "vignette": 0.4,
+  "vignette": 0.35,
   "grain": 0.04,
   "bloom": 0.3
  }

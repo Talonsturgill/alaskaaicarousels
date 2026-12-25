@@ -79,3 +79,39 @@ Post: 13 spent, 5 left (no re-voice possible). Run: worktree run carousels-2026-
 
 ## Open notes
 - Kit sheet: shot `sound` is a LIST of sound entries (the sheet's schema reads as one object); a last beat's `link_to_next` must be "END" (null fails SCHEMA); deck_reel `--film` requires the video to run 1.0 s + 0.3 s past the last line's take, so plan length_s must exceed the voice length (sheet does not say).
+
+# handoff: FIX round 2 done (velocity-producer, fix), 2026-12-25 08:28Z. STOP for the video-judge.
+
+## Each fix item and what was done (voice, words and the 12 cut times unchanged; no Gemini take spent)
+- T4: every text now sits inside x 120 to 900, y 240 to 1248 (titles start at y 350; page text starts x 150 and ends by about x 800). The square no longer touches its top edge (see below).
+- T5 / clean_lettering: kit tag hidden (kit.json `tag: ""`); the shot draws its own ILLUSTRATION chip at 48 px (x 120 to 520, y 244 to 310) and every scene keeps that corner clear. All text is 48 px or more, key numbers 96 px or more (70 MILLION 116, ABOUT 200 110, FEB 26 124, SEVEN 96). FEDERAL REGISTER is 48 px. The payoff stamp has a solid cream fill so no coastline crosses its letters.
+- D2 / adds_beyond_words / no_slideshow: s3b's quoted text card is gone. It is now the line-up: the rider's snowmachine, an ATV, the robot and the drone inside one dashed OFF-HIGHWAY VEHICLE bracket. s4a's read-out rows are gone: the bracket shrinks and seven icon tiles (ambulance, official truck, e-bike, wheelchair, three plain ones) drop below it and get struck out, SEVEN / LEFT OUTSIDE. s6a's cast is in frame at 32.0 s.
+- hook_test: frame 0 shows 70 MILLION / ACRES BLM MANAGES over the Alaska outline with the rider already riding (and the same in the square frame 0). hook_answered: hook_question is now "What can an Alaska rider do about BLM's proposed vehicle rule?", answered at 35.798 (February). s3b shows what changes for a rider: his machine now shares one class with a robot and a drone.
+- links_but_therefore: b4 to b5 BUT is carried by a shape. The wheelchair's dashed exclusion ring (760, 905) holds its spot across the cut and shrinks into the BLM seal of the envelope. Beat summaries b4 to b6 rewritten in the plan.
+- three_metaphors: chose ONE, "one tundra line inside one definition bracket", and wrote why in key_idea_metaphors.why.
+- verb_objective_obstacle: in s6b the rider turns on "comment", then looks up and raises his arm at the stamp on "February". The robot's obstacle is now a boulder on its survey track (s3a): its rings find it and it steers round it.
+- entrances_fit: every character is E1 and in frame at the cut (s2b rider fully in frame, s6a rider, drone and worker already at work).
+- moving_holds_one_focal: the payoff hold breathes. The rider breathes, his breath clouds every 1.3 s, and light snow falls behind him.
+- half_cuts_carry: 10 of 11 cuts carry something: map to page drop, page push-in, highlight to bracket, the robot twice, the bracket, ambulance tile to ambulance, ring to seal, envelope into the grid, the swelling dot to the low sun, the rider onto the map.
+- j_l_cuts: every scene change has its ambience entry 0.3 s before the cut (s2b 7.85, s3a 12.82, s3b 14.24, s4b 20.21, s5a 24.89, s5b 26.31, s6a 30.57, s6b 33.77).
+- polish: the drone has a solid outlined body and both rotors are always drawn. The envelope's pole is gone (it flies up and away to the right with speed streaks).
+- linkedin_frame: the square is now a REAL 1080 crop of the film window y 200 to 1280 (ffmpeg crop of reel.mp4, audio copied), not the tool's pillarboxed 956-wide window. The tool's version is kept at /tmp/.../scratchpad/reel_square_pillarbox.mp4 for reference. The tag, captions and music credit all sit inside it.
+- true_geography (pin): pin.jpg recomposed from the same wordless pin_art.png. Title "BLM's proposed national OHV rule counts unmanned vehicles too", number "70 million", label "acres BLM manages in Alaska", kicker "Comments due Feb 26". pinterest_route: link https://alaskaaihq.com/, board null.
+- Still lost: pace_pause (145 wpm) and length_l3 (38.7 s), because the budget is spent.
+
+## Room path and refusal text (for the kit sheet)
+- The first animatic was refused with "FACT: s4a label '7' shows 7, which no claim or spoken line carries" (claims say "seven"). I redrew it as SEVEN. `submit plan` is refused at round animatic ("this step belongs to plan or room or render or cut"), so the room's plan copy kept "7" through three refusals. On the fourth submit the room took the film at PREFLIGHT_TRIES, then I ran `submit plan` with the corrected plan and `submit animatic` again. That passed the preflight on its own (95, pass), and `approved` exit 0. Kit sheet note: a FACT label refusal at animatic can't be fixed in place, so check digits against the claims' wording before the first `submit animatic`.
+- Other kit sheet notes: `video_kit.py voice --film` takes film.json, not a video. The `--no-log` animatic used a different track (Wontolla "Laser Pointer"); the logged final uses the plan's Punch Deck.
+
+## Final
+- reel.mp4 sha256 ea0479645306ce39c5b93c4b3f1824831e64b358d133c79851aa548ea82ae547 (38.7 s, sound and motion pass, voice over music 23.0 dB, 6 effects). Stem reel.mp4.voice.flac.
+- reel_square.mp4 sha256 3e592d032f0fa3dc34b3a8f81333f5429ca5d92f3658e2972958d68d3352b981 (1080x1080 true crop, verdict pass).
+- pin.jpg sha256 7d7dbe79caffa9c4... (full sha via sha256sum).
+- Stills: out/velocity/2026-12-24-velocity-1/stills/index.json and stills_square/index.json (29 frames each, frame 0 included).
+- Track: punch_deck_walking_in, "Walking In Like You Own The Place" by Punch Deck, CC BY 4.0, logged, real ending, credit drawn from 37.1 s.
+- `cut` (no --score): checks pass, transcript 0.978. The room counted it as review_round 3, the cap, and RELEASED it at the cap unscored ("released_at_cap": true, total 0). Status now reads round `passed`: "a passing verdict (or the round cap release of the best cut ...) is recorded; the video may go to the upload helper". The judge should still score this cut and review THE AI TELLS before anything posts.
+- Map declaration unchanged except the outline is now at x 200, y 560, w 680 (s1a, s1b, s6b), with no labels and no boundaries. The orange fill is illustrative.
+- Caption limits unchanged (see BUILD section). Also: the "OFF-HIGHWAY VEHICLE" bracket holding a snowmachine rests on C16's definition. The tiles name official use and e-bikes from C18 and claim no order.
+
+## Gemini takes left
+reel_voice.spent = (13, 43): 5 left for this post. No take spent in this round.

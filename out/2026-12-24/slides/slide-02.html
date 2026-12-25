@@ -151,7 +151,7 @@ window.renderReady = (async () => {
   });
   const put = (id, x, y) => { const el = document.getElementById(id); el.style.left = x + 'px'; el.style.top = y + 'px'; return el.getBoundingClientRect(); };
   const wfR = document.getElementById('L-wf').getBoundingClientRect();
-  put('L-wf', placed['L-wf'][0] - wfR.width - 12, placed['L-wf'][1] - 18);
+  put('L-wf', Math.max(84, placed['L-wf'][0] - wfR.width - 12), placed['L-wf'][0] - wfR.width - 12 < 84 ? placed['L-wf'][1] - 62 : placed['L-wf'][1] - 18);
   put('L-ef', placed['L-ef'][0] + 14, placed['L-ef'][1] - 52);
   put('L-nk', placed['L-nk'][0] + 14, placed['L-nk'][1] - 6);
   put('L-kn', placed['L-kn'][0] + 14, placed['L-kn'][1] - 18);

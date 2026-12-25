@@ -159,11 +159,11 @@ detail = {
     "s4b": dict(
         purpose="Show the measuring itself, sensors spreading over the slope and a drone flying survey lanes",
         sees="Overhead on the slope, GPS sensor dots spreading across it, then a drone flying back and forth in lanes and a point cloud filling in behind it",
-        adds="The point cloud behind the drone is what repeat surveys compare to measure how the ground moves",
+        adds="The data trail filling in behind the drone shows the slope being mapped lane by lane",
         action=("the drone", "flies its survey lanes over the slope", wt(4, "drone"), "drone"),
         chars=[ch("researchers", "covered", "plant sensors across the slope", wt(4, "covered"), SCI_OBJ, SCI_OBS, "the researchers carry over from the walk up"),
                ch("drone", "drone", "flies lanes over the slope", wt(4, "drone"), DRONE_OBJ, DRONE_OBS, "the drone enters on its own word")],
-        props=[lab("gps", "GPS sensors"), lab("cloud", "surveys", "3D POINT CLOUDS", round(wt(4, "surveys") + 0.23, 3))],
+        props=[lab("gps", "GPS sensors"), lab("cloud", "surveys", "SURVEY DATA", round(wt(4, "surveys") + 0.23, 3))],
         carry="the drone's lanes become the man who wants them flown from a dock",
         sound=amb("drone hum", round(wt(4, "covered") - 0.14, 3)),
         caption="MEASURING THE SLIDE",
@@ -234,7 +234,7 @@ for k, (sid, line, st, angle, framing, move, scene) in enumerate(S):
     shots_by_line[line].append(shot)
 
 accent = {1: "million", 2: "collapse", 3: "Corax", 4: "drone", 5: "docks", 6: "beyond"}
-claims = {1: ["C04", "C07"], 2: ["C05", "C06"], 3: ["C03", "C02"], 4: ["C14", "C09"], 5: ["C11", "C12"], 6: ["C13"]}
+claims = {1: ["C04", "C07"], 2: ["C05", "C06"], 3: ["C03", "C02"], 4: ["C14"], 5: ["C11", "C12"], 6: ["C13"]}
 # plan beats: lines 3 and 4 share one beat (the watching begins), so every inner link has its turn word
 groups = [([1], "BUT"), ([2], "THEREFORE"), ([3, 4], "BUT"), ([5], "BUT"), ([6], "END")]
 summ = {

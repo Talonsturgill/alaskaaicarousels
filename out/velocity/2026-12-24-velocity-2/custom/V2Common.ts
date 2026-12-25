@@ -40,3 +40,33 @@ export const pop = (u: number) => {
 // slow camera push across a shot: scale about a point
 export const push = (frame: number, from: number, dur: number, amount = 0.05) =>
   1 + amount * EASE.inOut(clamp01((frame - from) / Math.max(1, dur)));
+
+// Round 2: safe text box (x 120 to 900, y 240 to 1248) and the 48 px floor (cap height, so font 64 and up).
+import React from 'react';
+export const SAFE = {x0: 120, x1: 900, y0: 240, y1: 1248, cx: 510};
+export const F = {label: 64, head: 80, key: 200};
+// the ILLUSTRATION tag, drawn by the shot at a readable size (kit tag is hidden)
+export const tag = (o = 1) =>
+  React.createElement('text', {x: SAFE.x0, y: 318, fill: '#9fb3c8', fontFamily: MONO, fontSize: 64,
+    letterSpacing: 2, opacity: 0.85 * o}, 'ILLUSTRATION');
+export const bgStyle = {position: 'absolute' as const, inset: 0,
+  background: `radial-gradient(circle at 50% 42%, ${C.bg1}, ${C.bg0})`};
+
+export const bgOf = (c1: string, c0: string) => ({position: 'absolute' as const, inset: 0,
+  background: `radial-gradient(circle at 50% 42%, ${c1}, ${c0})`});
+
+// live motion that is not a camera move: falling snow (outdoor shots) and a slow light sweep (screens, paper)
+export const snow = (frame: number, n = 70, y0 = 0, y1 = 1300) =>
+  React.createElement('g', {key: 'snow'}, ...Array.from({length: n}, (_, i) => {
+    const sp = 2.2 + ((i * 37) % 10) / 4;
+    const span = y1 - y0;
+    const y = y0 + ((i * 131 + frame * sp) % span);
+    const x = ((i * 97) % 1080) + Math.sin((frame + i * 13) / 18) * 14;
+    return React.createElement('circle', {key: i, cx: x, cy: y, r: 5 + (i % 4) * 2.5, fill: '#ffffff', opacity: 0.55});
+  }));
+export const sweep = (frame: number, period = 75) => {
+  const u = (frame % period) / period;
+  const x = -500 + u * 2100;
+  return React.createElement('rect', {key: 'sweep', x, y: -200, width: 260, height: 2400, fill: '#ffffff', opacity: 0.09,
+    transform: `rotate(18 ${x + 130} 960)`});
+};

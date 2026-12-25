@@ -487,7 +487,7 @@ const V3Slope: React.FC<Props> = ({film, shot, frame: f}) => {
             <rect x={-18} y={-18} width={36} height={36} rx={8} fill="#E3E7EC" stroke={ORANGE} strokeWidth={4} />
           </g>
         )}
-        <Label x={540} y={1080} text="3D POINT CLOUDS" k={prog(f, tS + sec(0.2), 0.3)} size={54} />
+        <Label x={540} y={1080} text="SURVEY DATA" k={prog(f, tS + sec(0.2), 0.3)} size={54} />
       </g>
     );
     snow = false;

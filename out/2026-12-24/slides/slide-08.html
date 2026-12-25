@@ -6,7 +6,7 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#050B14}
 canvas#art{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:1}
 .abs{position:absolute;z-index:3}
 .mon{font-family:"JetBrains Mono",monospace;font-weight:500;text-transform:uppercase;letter-spacing:0.08em;font-variant-numeric:tabular-nums}
-.counter{right:80px;top:64px;font-size:28px;line-height:28px;color:#A9B6C2}
+.counter{right:80px;top:72px;font-size:28px;line-height:28px;color:#A9B6C2}
 .foot{left:80px;top:1284px;font-size:20px;line-height:20px;color:#46545F;text-transform:none;letter-spacing:0.04em}
 .ticker{left:80px;top:1240px;font-size:28px;line-height:28px;color:#FFC72C}
 .ink{color:#13202C}
@@ -22,7 +22,8 @@ canvas#art{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:1}
 .tl{width:340px;text-align:center;font-family:"Archivo",sans-serif;font-stretch:100%;font-weight:420;font-size:28px;line-height:1.24;color:#F4F8FF}
 .guard{left:80px;top:1188px;font-size:28px;line-height:28px;color:#A9B6C2}
 </style></head>
-<body data-ink='[{"hex":"#FFC72C","means":"the open comment window","state":"present"}]'
+<body data-contacts='[{"what":"the 421 acre tile on the slate","shadow":[[398,1030,16,10]],"ground":[[470,1030,26,10]]},{"what":"the 534 acre tile on the slate","shadow":[[858,1030,16,10]],"ground":[[930,1030,26,10]]}]'
+ data-ink='[{"hex":"#FFC72C","means":"the open comment window","state":"present"}]'
  data-scale='[{"what":"the route rail printed on the sheet foot","axis":"x","unit":"miles","from":[146,0],"to":[860,11.4],"band":[778,806],"marks":[{"at":146,"means":"the Osprey Platform"},{"at":271.3,"means":"the shore, about 2 miles"},{"at":377.7,"means":"milepost 3.7"},{"at":860,"means":"milepost 11.4"}]}]'>
 <canvas id="art" width="2160" height="2700"></canvas>
 <div class="abs mon ink hdr">FERC docket PF26-11-000,<br>notice dated December 16th</div>
@@ -64,10 +65,12 @@ window.renderReady = (async () => {
   for (let y = 0; y < 2700; y += 1) for (let x = 0; x < 2160; x += 1) {
     const n = AK.fbm2(x * 0.0016, y * 0.0016, { octaves: 4 }), cl = AK.simplex2(x * 0.0005 + 3, y * 0.004);
     const k = (y * 2160 + x) * 4, v = 22 + 6 * n + 3 * cl;
-    sd[k] = v * 0.62; sd[k + 1] = v * 0.98; sd[k + 2] = v * 1.32; sd[k + 3] = 255;
+    /* the lamp falls on the slate itself: m(r) = 2^(-3 r^2), one broad pool and its spill toward the tiles */
+    const r1 = Math.hypot(x - 840, y - 1040) / 1280, r2 = Math.hypot((x - 1100) / 1500, (y - 2000) / 420);
+    const m1 = Math.pow(2, -3 * r1 * r1) * 0.6, m2 = Math.pow(2, -3 * r2 * r2) * 0.7;
+    sd[k] = v * 0.62 + 43 * m1 + 58 * m2; sd[k + 1] = v * 0.98 + 66 * m1 + 90 * m2; sd[k + 2] = v * 1.32 + 86 * m1 + 116 * m2; sd[k + 3] = 255;
   }
   cx.save(); cx.setTransform(1, 0, 0, 1, 0, 0); cx.putImageData(sl, 0, 0); cx.restore();
-  AKSTUDY.pool(cx, 420, 520, 640, 640, P.pool, 0.6, { op: 'screen' });
 
   /* ---- the sheet: x 80 to 1000, y 116 to 850, lower-right corner lifted ---- */
   const SX0 = 80, SX1 = 1000, SY0 = 116, SY1 = 850, LIFT = 120;
@@ -111,7 +114,7 @@ window.renderReady = (async () => {
 
   /* printed rules: a title-block frame, the column heads rule, row rules */
   cx.strokeStyle = '#13202C'; cx.lineWidth = 2; cx.beginPath(); cx.moveTo(SX1 - LIFT - 14, SY1 - 18); cx.lineTo(SX0 + 18, SY1 - 18); cx.lineTo(SX0 + 18, SY0 + 18); cx.lineTo(SX1 - 18, SY0 + 18); cx.lineTo(SX1 - 18, SY1 - LIFT - 14); cx.stroke();
-  cx.lineWidth = 1.4; cx.beginPath(); cx.moveTo(SX0 + 18, 206); cx.lineTo(SX1 - 18, 206); cx.stroke();
+  cx.lineWidth = 1.4; cx.beginPath(); cx.moveTo(SX0 + 18, 212); cx.lineTo(SX1 - 18, 212); cx.stroke();
   cx.lineWidth = 2; cx.beginPath(); cx.moveTo(116, 336); cx.lineTo(964, 336); cx.stroke();
   cx.strokeStyle = 'rgba(19,32,44,0.35)'; cx.lineWidth = 1;
   for (let i = 1; i < 5; i++) { cx.beginPath(); cx.moveTo(116, 340 + i * 80); cx.lineTo(964, 340 + i * 80); cx.stroke(); }
@@ -136,7 +139,7 @@ window.renderReady = (async () => {
   tiles.forEach(t => {
     const x = t.cx - t.s / 2, y = TY + (S2 - t.s);
     /* contact pair: a broad soft pool and a tight dark seam, offset away from the lamp */
-    cx.save(); cx.filter = 'blur(16px)'; cx.fillStyle = 'rgba(2,6,12,0.55)'; cx.fillRect(x + 10, y + 14, t.s + OB, t.s + OB); cx.restore();
+    cx.save(); cx.filter = 'blur(14px)'; cx.fillStyle = 'rgba(2,6,12,0.8)'; cx.fillRect(x + 12, y + 16, t.s + OB, t.s + OB); cx.restore();
     cx.save(); cx.filter = 'blur(3px)'; cx.fillStyle = 'rgba(2,6,12,0.75)'; cx.fillRect(x + OB * 0.5, y + OB * 0.5, t.s + OB, t.s + OB); cx.restore();
     /* front (lower) face and side (right) face, then the top */
     cx.fillStyle = '#BCC5CB'; cx.beginPath(); cx.moveTo(x, y + t.s); cx.lineTo(x + t.s, y + t.s); cx.lineTo(x + t.s + OB, y + t.s + OB); cx.lineTo(x + OB, y + t.s + OB); cx.closePath(); cx.fill();

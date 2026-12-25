@@ -15,7 +15,8 @@ h2{left:80px;top:110px;width:920px;font-family:"Archivo",sans-serif;font-stretch
 .body{left:80px;top:290px;width:840px;font-family:"Archivo",sans-serif;font-stretch:100%;font-weight:420;font-size:34px;line-height:1.36;color:#DCE4EC}
 .dim{font-size:28px;line-height:28px;color:#F4F8FF}
 </style></head>
-<body data-ink='[{"hex":"#FFC72C","means":"the open comment window","state":"present"}]'
+<body data-contacts='[{"what":"the timber skid under the joint","shadow":[[466,975,26,10]],"ground":[[403,975,26,10]]}]'
+ data-ink='[{"hex":"#FFC72C","means":"the open comment window","state":"present"}]'
  data-scale='[{"what":"the route rail on the plinth edge","axis":"x","unit":"miles","from":[80,0],"to":[1000,11.4],"band":[1090,1118],"marks":[{"at":378.6,"means":"milepost 3.7, where the new line starts"},{"at":1000,"means":"milepost 11.4, where the new line ends"}]}]'>
 <canvas id="art" width="2160" height="2700"></canvas>
 <h2 class="abs" id="hl">Then 7.7 miles<br>of new 12-inch pipe.</h2>
@@ -48,7 +49,7 @@ window.renderReady = (async () => {
   if (!AKT.webglOK()) { flat(); return true; }
 
   const R = AKT.setup(cv, { w: 1080, h: 1350, exposure: 1.0, supersample: 3, softShadows: 5, bg: P.room });
-  R.scene.fog = new THREE.FogExp2(new THREE.Color('#070F19'), 0.32);
+  R.scene.fog = new THREE.FogExp2(new THREE.Color(P.room), 0.32);
   AKT.frame(R, { from: [0.05, 0.30, 0.95], look: [-0.12, 0.085, 0], fov: 30 });
   const B = AKSTUDY.three(THREE, AKT);
   B.lamp(R, { intensity: 3.0, shadowSize: 0.7, fill: 0.5, env: 1.0, dist: 3, target: [-0.1, 0, -0.1] });

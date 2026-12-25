@@ -44,8 +44,8 @@ window.renderReady = (async () => {
 
   /* ---- the seabed: a heightfield with the ploughed drag scar raked behind the fluke ---- */
   const ZC = 0.11;                                   /* where the section is cut, toward the camera */
-  const sea = new THREE.PlaneGeometry(1.2, 1.0, 360, 300);
-  sea.rotateX(-Math.PI / 2); sea.translate(0, 0, ZC - 0.5);
+  const sea = new THREE.PlaneGeometry(2.4, 2.0, 600, 500);
+  sea.rotateX(-Math.PI / 2); sea.translate(0, 0, ZC - 1.0);
   const pos = sea.attributes.position;
   const scar = (x, z) => {                           /* furrow from the fluke back along +x, berms either side */
     const t = (x - 0.02) / 0.14; if (t < 0) return 0;
@@ -71,7 +71,7 @@ window.renderReady = (async () => {
   for (let i = 0; i < 900; i++) { fg.fillStyle = `rgba(150,170,180,${0.05 + rnd() * 0.12})`; fg.beginPath(); fg.arc(rnd() * 4096, rnd() * 600, 1 + rnd() * 3, 0, 6.283); fg.fill(); }
   fg.fillStyle = 'rgba(216,228,239,0.6)'; fg.fillRect(0, 0, 4096, 4);
   const ft = new THREE.CanvasTexture(fc); ft.colorSpace = THREE.SRGBColorSpace;
-  const face = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 0.16), new THREE.MeshStandardMaterial({ map: ft, roughness: 1, emissive: new THREE.Color('#ffffff'), emissiveMap: ft, emissiveIntensity: 0.55 }));
+  const face = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 0.16), new THREE.MeshStandardMaterial({ map: ft, roughness: 1, emissive: new THREE.Color('#ffffff'), emissiveMap: ft, emissiveIntensity: 0.55 }));
   face.position.set(0, -0.08, ZC); R.scene.add(face);
 
   /* ---- the anchor: a drag-embedment type, twin-plate shank, wide swept fluke, fins, shackle ---- */
@@ -98,7 +98,7 @@ window.renderReady = (async () => {
   const pin = new THREE.Mesh(new THREE.CylinderGeometry(0.0022, 0.0022, 0.04, 16), whiteS);
   pin.rotation.x = Math.PI / 2; pin.position.set(-0.114, 0.098, 0); A.add(pin);
   /* the fluke dips into the bed toward its tip; part of it is under the sediment, flush */
-  A.rotation.z = 0.32; A.rotation.y = 0.55; A.position.set(0.02, -0.004, 0.0);
+  A.rotation.z = 0.32; A.rotation.y = 0.55; A.position.set(-0.012, -0.004, 0.0);
   AKT.add(R, A);
   A.updateMatrixWorld(true);
   const shackleW = new THREE.Vector3(-0.120, 0.104, 0).applyMatrix4(A.matrixWorld);
@@ -141,7 +141,8 @@ window.renderReady = (async () => {
 
   const tip = new THREE.Vector3(-0.075, 0.003, 0).applyMatrix4(A.matrixWorld);
   const ab = AKT.screenBox(R, A, { pad: 2 });
-  const anchorPt = [Math.round(ab.cx), Math.round(ab.cy)];
+  const flc = new THREE.Vector3(0.0, 0.006, 0.0).applyMatrix4(A.matrixWorld), fcp = AKT.projectPoint(R, flc.x, flc.y, flc.z);
+  const shp = AKT.projectPoint(R, shackleW.x, shackleW.y, shackleW.z), anchorPt = [Math.round(shp.x), Math.round(shp.y)];
   window.__akAssert = [{ what: 'up to 30 anchors: this one and 29 ghost ticks', expect: 30, points: ticks.concat([anchorPt]), unit: 'marks' }];
   window.__akMotifs = [{ what: 'the white drag-embedment anchor, fluke flush in the bed', rect: [Math.round(ab.x), Math.round(ab.y), Math.round(ab.w), Math.round(ab.h)] }];
   window.__s04 = { anchor: ab, tip: AKT.projectPoint(R, tip.x, tip.y, tip.z) };

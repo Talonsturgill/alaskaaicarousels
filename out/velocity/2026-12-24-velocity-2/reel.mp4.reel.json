@@ -1,17 +1,16 @@
 {
   "path": "out/velocity/2026-12-24-velocity-2/reel.mp4",
-  "seconds": 33.6,
+  "seconds": 31.1,
   "width": 1080,
   "height": 1920,
   "film": "out/velocity/2026-12-24-velocity-2/reel_silent.mp4",
   "slides": 0,
   "starts": [
     0.15,
-    5.18,
-    10.78,
-    16.11,
-    21.17,
-    27.46
+    5.99,
+    11.44,
+    16.77,
+    23.48
   ],
   "audio": true,
   "music": "Hella",
@@ -19,60 +18,54 @@
   "music_log": "kept",
   "credit": "Music \"Hella\" by Broke For Free (Free Music Archive) / Licensed under CC BY 3.0, creativecommons.org/licenses/by/3.0 / Trimmed and mixed for this video",
   "credit_drawn": true,
-  "credit_from_s": 32.05,
+  "credit_from_s": 29.06,
   "credit_drawn_text": "Music \"Hella\" by Broke For Free / Free Music Archive, CC BY 3.0, trimmed",
   "voice": "Sulafat via gemini-3.1-flash-tts-preview",
   "narration_source": "out/velocity/2026-12-24-velocity-2/narration.json",
   "narration": [
-    "On December twenty third, the nuclear hookup for Eielson Air Force Base went out to bid.",
-    "But current controls must be modified to synchronize with the base's coal-fired heat and power plant.",
+    "Fourteen days to bid, a planned reactor at Eielson Air Force Base needs its grid hookup built.",
+    "But it would have to run in step with the base's own coal plant, which makes its heat and power.",
     "So the Army Corps call adds battery storage and a microgrid run by SCADA controls.",
-    "That means reactor power and steam would run through a new utilidor and new lines.",
-    "Still, in a separate April offer, the Air Force named Eielson for commercial AI data centers.",
-    "Now bids for that hookup are due January sixth at two in the afternoon, Alaska time."
+    "Yet reactor electricity and steam would still need a new utilidor and new power lines to move.",
+    "So builders who want that job must bid by January sixth at two in the afternoon, Alaska time."
   ],
   "heard": [
-    "On December 23rd, the nuclear hookup for Isles and Air Force Base went out to bid.",
-    "But current controls must be modified to synchronize with the base's coal-fired heat and power plant.",
+    "14 days to bid. A planned reactor at Eilsson Air Force Base needs its grid hook up built.",
+    "But it would have to run in step with the base's own coal plant, which makes its heat and power.",
     "So the Army Corps call adds battery storage and a microgrid run by SCADA controls.",
-    "That means reactor power and steam would run through a new utility door and new lines.",
-    "Still, in a separate April offer, the Air Force named Ielson for Commercial AI Data Centers.",
-    "Now, bids for that hook up are due January 6th at 2 in the afternoon, Alaska time."
+    "Yet reactor electricity and steam would still need a new utility door and new power lines to move.",
+    "So builders who want that job must bid by January 6th at 2 in the afternoon Alaska time."
   ],
-  "voice_seconds": 30.15,
-  "voice_lufs": -15.8,
-  "music_under_voice_lufs": -38.8,
-  "music_in_pauses_lufs": -39.8,
+  "voice_seconds": 27.46,
+  "voice_lufs": -16.0,
+  "music_under_voice_lufs": -39.0,
+  "music_in_pauses_lufs": -36.3,
   "voice_over_music_db": 23.0,
-  "bed_offset_seconds": 191.7,
-  "real_ending": false,
+  "bed_offset_seconds": 236.7,
+  "real_ending": true,
   "drop_at_s": null,
-  "duck_db": -1.0,
-  "pause_under_voice_db": 24.0,
+  "duck_db": 2.7,
+  "pause_under_voice_db": 20.3,
   "voiced": [
     [
       0.18,
-      4.82
+      5.64
     ],
     [
-      5.2,
-      10.42
+      6.0,
+      11.08
     ],
     [
-      10.8,
-      15.76
+      11.46,
+      16.42
     ],
     [
-      16.14,
-      20.82
+      16.8,
+      22.72
     ],
     [
-      21.18,
-      26.7
-    ],
-    [
-      27.48,
-      32.1
+      23.52,
+      29.1
     ]
   ],
   "effects": 5,
@@ -80,41 +73,37 @@
   "motion_check": "pass",
   "contact_sheet": "out/velocity/2026-12-24-velocity-2/reel.mp4.sheet.jpg",
   "motion": {
-    "seconds_sampled": 33.5,
-    "samples": 67,
-    "mean_frame_change": 19.39,
-    "mean_change_after_pan_zoom": 18.65,
-    "cuts": 13,
-    "compositions": 11,
+    "seconds_sampled": 31.0,
+    "samples": 62,
+    "mean_frame_change": 10.13,
+    "mean_change_after_pan_zoom": 10.3,
+    "cuts": 7,
+    "compositions": 7,
     "composition_seconds": [
+      6.5,
+      5.0,
       1.5,
-      4.0,
-      3.0,
+      3.5,
       2.5,
-      4.5,
-      2.0,
-      3.0,
-      1.5,
-      4.5,
-      1.5,
-      4.0
+      4.0,
+      7.5
     ],
-    "dominant_share": 0.134,
-    "live_motion_median": 0.063,
-    "live_motion_mean": 0.0989,
+    "dominant_share": 0.242,
+    "live_motion_median": 0.0701,
+    "live_motion_mean": 0.1175,
     "black_seconds": 0.0,
     "opening_first_frame_black": false,
-    "opening_first_second_motion": 0.1698,
-    "opening_live_motion_median": 0.1682
+    "opening_first_second_motion": 0.0699,
+    "opening_live_motion_median": 0.0635
   },
   "sound": {
     "integrated_lufs": -15.9,
-    "true_peak_dbtp": -3.0,
-    "first_second_lufs": -14.7,
+    "true_peak_dbtp": -3.3,
+    "first_second_lufs": -15.0,
     "longest_silence_seconds": 0.0,
-    "bed_jump_db": -4.3,
+    "bed_jump_db": 4.2,
     "voice_over_music_db": 22.4
   },
   "lufs": -15.9,
-  "sha256": "005d5b8ee5f3358436156c9598a256ab572ef2e51f081f4360d5740f3d0102c2"
+  "sha256": "3bd22054bae761816bacb8c7a8a926fd42b2b8750a200404c57f694138670237"
 }

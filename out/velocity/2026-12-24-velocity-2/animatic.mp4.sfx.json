@@ -1,32 +1,32 @@
 [
  {
-  "at_s": 1.411,
-  "what": "rubber stamp hits paper",
-  "kind": "stamp",
-  "gain_db": -26.0
- },
- {
-  "at_s": 2.988,
-  "what": "pin drop on the map",
+  "at_s": 2.982,
+  "what": "pin drop on the base",
   "kind": "drop",
-  "gain_db": -26.0
+  "gain_db": -24.0
  },
  {
-  "at_s": 7.422,
+  "at_s": 7.524,
   "what": "lock tone as the lamp lights",
   "kind": "beep",
-  "gain_db": -26.0
+  "gain_db": -24.0
  },
  {
-  "at_s": 13.842,
-  "what": "line trace whoosh as the loop closes",
-  "kind": "whoosh",
-  "gain_db": -26.0
+  "at_s": 20.109,
+  "what": "soil gives way as the utilidor cuts in",
+  "kind": "rumble",
+  "gain_db": -24.0
  },
  {
-  "at_s": 29.679,
-  "what": "rubber stamp on the deadline",
-  "kind": "stamp",
-  "gain_db": -26.0
+  "at_s": 25.278,
+  "what": "envelope thump into the box",
+  "kind": "hit",
+  "gain_db": -24.0
+ },
+ {
+  "at_s": 26.401,
+  "what": "payoff chime as the deadline lands",
+  "kind": "chime",
+  "gain_db": -24.0
  }
 ]

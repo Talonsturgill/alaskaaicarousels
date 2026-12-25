@@ -478,8 +478,7 @@
      "accent_word": "drone",
      "accent_word_s": 21.841,
      "claim_ids": [
-      "C14",
-      "C09"
+      "C14"
      ],
      "shots": [
       {
@@ -545,7 +544,7 @@
        "duration_s": 4.1,
        "purpose": "Show the measuring itself, sensors spreading over the slope and a drone flying survey lanes",
        "what_the_viewer_sees": "Overhead on the slope, GPS sensor dots spreading across it, then a drone flying back and forth in lanes and a point cloud filling in behind it",
-       "what_it_adds_beyond_the_words": "The point cloud behind the drone is what repeat surveys compare to measure how the ground moves",
+       "what_it_adds_beyond_the_words": "The data trail filling in behind the drone shows the slope being mapped lane by lane",
        "action": {
         "who": "the drone",
         "verb": "flies its survey lanes over the slope",
@@ -582,7 +581,7 @@
         {
          "id": "cloud",
          "carries_words": "surveys",
-         "text_on_screen": "3D POINT CLOUDS",
+         "text_on_screen": "SURVEY DATA",
          "at_s": 22.301
         }
        ],

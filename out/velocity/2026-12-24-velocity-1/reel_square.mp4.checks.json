@@ -1,5 +1,5 @@
 {
- "sha256": "7aa3e3078f80b2f921f2684d17ca5ae6a4e4feab14128a19a554d5168a7e8d0f",
+ "sha256": "3e592d032f0fa3dc34b3a8f81333f5429ca5d92f3658e2972958d68d3352b981",
  "sound_check": {
   "check": "sound_check",
   "version": 3,
@@ -30,8 +30,8 @@
    "bed_read_from": "quietest tenth",
    "voice_stem_matched_seconds": 34.7,
    "voice_lufs_while_speaking": -15.8,
-   "music_lufs_while_speaking": -37.9,
-   "voice_over_music_db": 22.1,
+   "music_lufs_while_speaking": -37.8,
+   "voice_over_music_db": 22.0,
    "music_in_pauses_lufs": -43.8,
    "pause_music_under_voice_db": 28.0
   },
@@ -62,31 +62,29 @@
   "measurements": {
    "seconds_sampled": 38.5,
    "samples": 77,
-   "mean_frame_change": 15.98,
-   "mean_change_after_pan_zoom": 16.54,
-   "cuts": 11,
-   "compositions": 12,
+   "mean_frame_change": 16.21,
+   "mean_change_after_pan_zoom": 17.06,
+   "cuts": 10,
+   "compositions": 10,
    "composition_seconds": [
     3.0,
-    3.5,
+    3.0,
     1.5,
     5.0,
     1.5,
-    3.5,
-    2.5,
+    6.0,
     4.5,
-    1.5,
-    4.5,
+    6.0,
     3.0,
     4.5
    ],
-   "dominant_share": 0.13,
-   "live_motion_median": 0.0686,
-   "live_motion_mean": 0.0905,
+   "dominant_share": 0.156,
+   "live_motion_median": 0.0763,
+   "live_motion_mean": 0.0979,
    "black_seconds": 0.0,
    "opening_first_frame_black": false,
-   "opening_first_second_motion": 0.0648,
-   "opening_live_motion_median": 0.0741
+   "opening_first_second_motion": 0.1001,
+   "opening_live_motion_median": 0.0878
   },
   "thresholds": {
    "min_compositions": 3,

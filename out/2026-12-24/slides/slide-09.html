@@ -14,7 +14,8 @@ canvas#art{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:1}
 .pb{left:180px;top:985px;width:720px;font-family:"Archivo",sans-serif;font-stretch:100%;font-weight:420;font-size:32px;line-height:1.36;color:#DCE4EC}
 .wm{left:80px;top:110px;font-family:"Archivo",sans-serif;font-stretch:112%;font-weight:700;font-size:32px;line-height:40px;letter-spacing:0.02em;color:#F4F8FF}
 </style></head>
-<body data-ink='[{"hex":"#FFC72C","means":"the open comment window","state":"present"}]'>
+<body data-contacts='[{"what":"the easel left foot on the table","shadow":[[338,1263,26,10]],"ground":[[422,1263,26,10]]},{"what":"the easel right foot on the table","shadow":[[723,1263,26,10]],"ground":[[640,1263,26,10]]}]'
+ data-ink='[{"hex":"#FFC72C","means":"the open comment window","state":"present"}]'>
 <canvas id="art" width="2160" height="2700"></canvas>
 <div class="abs wm">ALASKA.AI</div>
 <h2 class="abs ph" id="ph">File a scoping comment<br>by January 15th.</h2>
@@ -176,6 +177,16 @@ window.renderReady = (async () => {
     cx.strokeStyle = lit; cx.lineWidth = 1.2; cx.beginPath(); cx.moveTo(x0 - nx, y0 - ny); cx.lineTo(x1 - nx, y1 - ny); cx.stroke();
   };
   /* foot contact: a soft pool and a tight seam each */
+  /* the lamp's spill on the table where the easel stands */
+  (function tableLight() {
+    /* the room lamp lights the table top where the easel stands: the table's own pixels brighten by m(r) */
+    const y0 = 2330, img = cx.getImageData(0, y0, 2160, 2700 - y0), q = img.data;
+    for (let y = 0; y < 2700 - y0; y++) for (let x = 0; x < 2160; x++) {
+      const rx = (x - 1040) / 880, ry = (y + y0 - 2532) / 92, m = Math.pow(2, -3 * (rx * rx + ry * ry)) * 0.85, k = (y * 2160 + x) * 4;
+      q[k] = Math.min(255, q[k] + 58 * m); q[k + 1] = Math.min(255, q[k + 1] + 90 * m); q[k + 2] = Math.min(255, q[k + 2] + 116 * m);
+    }
+    cx.putImageData(img, 0, y0);
+  })();
   const feet = [[352, FLOOR], [728, FLOOR], [540, FLOOR - 20]];
   feet.forEach(([x, y], i) => {
     cx.save(); cx.filter = 'blur(8px)'; cx.fillStyle = 'rgba(0,0,0,0.6)'; cx.beginPath(); cx.ellipse(x + 10, y + 3, 34, 7, 0, 0, 6.283); cx.fill(); cx.restore();
