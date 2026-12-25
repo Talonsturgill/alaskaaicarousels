@@ -311,7 +311,7 @@ This checkout 2026-12-24: 8 tagged + 6 untagged = 14; worktree 43; run total 57 
   990, 1030, 1063). Every file in the folder is from this render.
 - Backups of every pre-render working file: `room/paid_takes/render_backup/`.
 
-### NOT DONE: the final mix is refused, and nothing after it could run
+### (SUPERSEDED by "FINAL MIX DONE" below) NOT DONE: the final mix is refused, and nothing after it could run
 - `deck_reel.py --film film/reel_silent.mp4 --out film/reel.mp4 --square-out film/reel_square.mp4 --copy
   ../copy.json --edition 2026-12-24 --track silent_partner_vhs --music-skip 69.64 --music-fade 0.12 --lane deck
   --sfx film/final.sfx.json --starts 0.15,5.22,11.36,16.84,22.07,27.54` exits 1. REFUSAL TEXT: "deck_reel:
@@ -351,3 +351,42 @@ This checkout 2026-12-24: 8 tagged + 6 untagged = 14; worktree 43; run total 57 
 ### Gemini takes
 spent('2026-12-24') = (8, 14) before and after. Run total 57 of 60. Zero spent.
 Not touched: slides, render, final, pixel_review, copy.json (read only). No publish, no commit, no score.
+
+### FINAL MIX DONE (velocity-producer, 2026-12-25, main session's decision: obey the gate, no --track, no --lane velocity, log untouched)
+- Track: the log picked **cattails** ("Cattails", Kevin MacLeod, incompetech.com, CC BY 4.0), the deck play this post
+  already had (`music_log: kept`, no new log entry; the log still ends `deck 2026-12-24 cattails` 08:50:44Z). Picked
+  once with `video_kit.py music --lane deck` on a SCRATCH copy of the plan (grid only), then `deck_reel.py` with no --track.
+- Credit, exactly as the track data and deck_reel give it: Music "Cattails" by Kevin MacLeod (incompetech.com) /
+  Licensed under CC BY 4.0, creativecommons.org/licenses/by/4.0 / Trimmed and mixed for this video. deck_reel drew
+  "Music "Cattails" by Kevin MacLeod / incompetech.com, CC BY 4.0, trimmed" on the picture from 33.98 s. Pinterest silent.
+- Mix: `deck_reel.py --film film/reel_silent.mp4 --out film/reel.mp4 --square-out film/reel_square.mp4 --copy copy.json
+  --edition 2026-12-24 --lane deck --music-skip 73.72 --music-fade 3.0 --sfx film/final.sfx.json --starts
+  0.15,5.22,11.36,16.84,22.07,27.54` (skip and fade are the picker's own values for this length), exit 0.
+- Final length 35.467 s, 1064 frames, both cuts (1080x1920 and 1080x1080). Picture unchanged: reel_silent.mp4 b5c48332...
+- Sound pass on both (-15.9 LUFS, TP -1.8, voice over music 22.4 dB, longest silence 0.0). Motion pass on both (live
+  median 0.0861, first second 0.1314, 10 compositions, largest 21.1 percent). Transcript: faster-whisper base.en of the
+  final mix matches the script 0.957 (`film/reel.mp4.transcript.json`); room's own read 0.957. geo_check map.json OK,
+  map_last.json OK.
+- A7: `film/sfx_sync.py` rerun (final.sfx.json unchanged, 5da39409...), `film/a7_measure.py film/reel_silent.mp4
+  film/final.sfx.json`: all six effects at 0 frames offset. No prep ran, so caption_override.py had nothing to redo.
+- `director_room.py cut 2026-12-24 out/2026-12-24/film/reel.mp4 --square out/2026-12-24/film/reel_square.mp4 --stem
+  out/2026-12-24/film/reel.mp4.voice.flac --transcript out/2026-12-24/film/reel.mp4.transcript.json` (no --score),
+  exit 0. Room: **round passed, released_at_cap** ("review reached ten percent of the run's spend"), review_round 2,
+  total 0, hard none, fix listed "the video-judge has not scored this cut". THE CUT WAS RELEASED WITHOUT A JUDGE LOOK.
+- sha256: reel.mp4 3e53ec405eaac88b7fddcb43c972d8fa80a5a2516dbe34ddffb481303fa51098; reel_square.mp4
+  5f408e2f7bce0b04e862a94bcda2a99dd9e0019a07b6a6eb80a36997d57a4a98; reel.mp4.reel.json 6d468082...96231dd;
+  reel_square.mp4.reel.json 441730c5...2444a90c; reel.mp4.checks.json 930922a0...a70fcc; voice stem (both)
+  fdc3b316...ba043876; reel.mp4.transcript.json da9b0e0d...320cde1; pin.jpg a4094807b3b96c967dc6b013bf30b59feee5dbba44d97e360b4d4d4c4a5debc9
+  (kept); stills/index.json e52f6375... (34 frames from film.json, frame 0 included); stills_square/index.json
+  d5c37a68... (the same 34 frames, frame 0 included, read out of reel_square.mp4 by ffmpeg, no crop).
+  Plan b9e9d760 and voice 1e6f9a1c unchanged. Sidecars reel.mp4.room.json, *.sheet.jpg, reel_square.mp4.checks.json written by the tools.
+- KNOWN LOSSES. (1) Cuts on beat: cattails' grid (76.9 bpm) snaps only 3 of 11 cuts (5.32 to 5.46, 14.84 to 14.82,
+  20.96 to 21.06), still under half, and a changed plan at round render moves the room back to animatic and breaks
+  `approved` (kit sheet: plan sha must be unchanged), so the approved cuts are kept; the plan's music block still names
+  silent_partner_vhs and its grid. (2) A9: cattails has no real ending (real_ending false); the bed fades 3.0 s to the
+  last frame. (3) The kit's drawn credit box (33.98 s to the end) touches the bottom of the LAYOUT SCHEMATIC label in
+  both cuts, and the last frame now carries the credit that frame 0 doesn't, so the loop seam shows it.
+- REFUSAL/BUGS FOR THE KIT SHEET: `video_kit.py music` left `music.title` as "VHS Sample Pack Demo" when it switched the
+  track to cattails (scratch plan only, nothing shipped carries it).
+- Gemini takes: spent('2026-12-24') = (8, 14) before and after. Run 57 of 60. Zero spent. Not touched: slides, render,
+  final, pixel_review, copy.json, the music log. No publish, no commit, no score.

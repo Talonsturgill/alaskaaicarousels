@@ -3,7 +3,7 @@
  "sound_check": {
   "check": "sound_check",
   "version": 3,
-  "file": "film/reel.mp4",
+  "file": "out/2026-12-24/film/reel.mp4",
   "voice_only": false,
   "verdict": "pass",
   "failures": [],
@@ -33,10 +33,7 @@
    "music_lufs_while_speaking": -38.3,
    "voice_over_music_db": 22.4,
    "music_in_pauses_lufs": -46.0,
-   "pause_music_under_voice_db": 30.1,
-   "narration_lines": 6,
-   "narration_words": 92,
-   "words_per_second": 2.86
+   "pause_music_under_voice_db": 30.1
   },
   "thresholds": {
    "lufs": [
@@ -58,7 +55,7 @@
  "motion_check": {
   "check": "motion_check",
   "version": 3,
-  "file": "film/reel.mp4",
+  "file": "out/2026-12-24/film/reel.mp4",
   "kind": "film",
   "verdict": "pass",
   "failures": [],
@@ -98,6 +95,6 @@
    "opening_first_second_min": 0.02,
    "opening_live_motion_median_min": 0.03
   },
-  "contact_sheet": "film/reel.mp4.sheet.jpg"
+  "contact_sheet": "out/2026-12-24/film/reel.mp4.sheet.jpg"
  }
 }

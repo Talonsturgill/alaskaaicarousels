@@ -1,43 +1,172 @@
 {
   "hard_fails": [
-    {"rule": "em dash or en dash anywhere (slides, post copy, comment block)", "status": "pass", "evidence": "I read post_copy, first_comment, instagram_caption, document_title, search fields and all 83 slide strings in copy.json and found no U+2014 or U+2013. The only dashes are ASCII hyphens in compounds ('drag-embedment', '12-inch', 'PF26-11-000'). caption_check PASS (out/2026-12-24/caption_report.json, 0 fails)."},
-    {"rule": "emoji anywhere", "status": "pass", "evidence": "None in copy.json, caption.txt or any of the nine renders. The only glyph-like mark is the four-point Polaris star on 09, which is drawn art, not a character."},
-    {"rule": "factual claim without a claim-id resolving to a verified source", "status": "pass", "evidence": "Every fact-bearing line carries C24 to C30, and all seven resolve to the FERC Federal Register notice 2026-25940 (fetched, primary, confidence 0.93 to 0.98). I checked the figures against the verbatims: 30 anchors and 250 acres (C27), 2 mi off West Foreland (C26), 3 x 2 mi subsea and 3 x 1.7 mi onshore (C29), 7.7 mi of 12-inch from MP 3.7 to 11.4 (C28), 421 acres of land and seabed and 534 acres (C30), 5 p.m. Eastern January 15th (C25). The 3.7-mile existing total is 2 + 1.7, which matches C29's milepost notes. aggregate_check 20/20 PASS. The lines with no claim-id are labels only ('Study model, types shown', 'Part', counters)."},
-    {"rule": "typo or misspelling in any rendered slide (critics transcribe and diff)", "status": "pass", "evidence": "I transcribed every render myself. 01 'Up to 30 anchors. About 250 acres. Not built yet.' 02 'An import terminal that floats, about 2 miles off West Foreland.' plus body and the labels WEST FORELAND / EAST FORELAND / NIKISKI / KENAI / ABOUT 2 MI. 03 'The platform is already there. The ship is not.' 04 'Up to 30 of these, set into the seafloor.' 05 'Six old pipelines, reused.' 06 'Then 7.7 miles of new 12-inch pipe.' 07 'The steel is short. The paper is long.' 08 table 'Osprey Platform / about 2 mi off West Foreland / EXISTING, CONVERTED ... 12-inch, 7.7 mi, milepost 3.7 to 11.4 / NEW'. 09 'File a scoping comment by January 15th.' plus body. Every one matches copy.json with no misspelling, and copy_sync PASS confirms all 83 authored strings are present."},
-    {"rule": "clipped, overlapping, or cut-off text in any render", "status": "pass", "evidence": "No text is clipped or cut off, and no text runs into other text. machine_qa fits all hold (for example 08 f5 fits 2/2 lines at 28 px, 09 pb fits 4/4). On 03 the 'ON PAPER ONLY' and 'THERE NOW' label boxes stack about 10 px apart and both sit on the lower-right anchor fan, covering mooring lines and tokens. That is crowding over art, not text over text, so it is charged under Artwork and Legibility. On 08 the tile caption '...used in construction' ends about 40 px above 'TWO FIGURES AS FERC GIVES THEM'. That is tight but does not overlap."},
-    {"rule": "primary text contrast below 4.5:1 at worst point (critic-verified)", "status": "pass", "evidence": "All headlines and bodies are snow on navy (about 15:1 or better), the 08 sheet is ink on pale paper, and the 09 placard is snow on #101E2B, about 16:1 per the dossier. The dim alaskaaihq.com fixture is secondary, not primary text. No round 1 critic flagged contrast."},
-    {"rule": "slide count outside 6-12", "status": "pass", "evidence": "9 slides (assemble_report slides: 9, counters 01/09 to 09/09)."},
-    {"rule": "machine_qa verdict FAIL, or pdf_mode != vector", "status": "pass", "evidence": "machine_qa.json verdict WARN with fails 0 and warns 2 (08 parts-sheet motif 39% clear of DOM, 09 placard motif 40% clear). assemble_report pdf_mode 'vector', 7.34 MB, title 'Cook Inlet LNG Import Plan, the Part Not Built Yet' from copy.json."},
-    {"rule": "topic repeats a ledger entry within 30 days without a material new development framed as an update", "status": "pass", "evidence": "selection.md dedupe: strongest match No.137 (December 10th, SOFT, 0 shared entities), and No.132 and No.137 were read in full. Those decks covered Chugach Electric's Kenai LNG booking in Nikiski, RCA dockets U-26-030/031. This deck is a different developer (Cook Inlet LNG, LLC), site (Osprey Platform, West Foreland), decider (FERC PF26-11-000) and public step (scoping). story_guard CLEAR on all ten platforms. freshness PASS, primary event 3 days old."},
-    {"rule": "hero visual structure identical to any of the last 4 decks (artwork ledger)", "status": "pass", "evidence": "The hero is a new 'study model' system: white plan-set model beside steel Osprey topsides on a cut-open plinth, built on a new chassis, assets/js/akstudy.js. bespoke_check PASS, median pairwise similarity 0.087 (fail at 0.60), max pair 0.629, and ledger_guard PASS. Nothing I saw in the renders repeats a recent map-hero or panorama structure."},
-    {"rule": "banned phrase from brand.yaml in copy or slides", "status": "pass", "evidence": "caption_check PASS with 74 brand phrases loaded and 87 copy fields checked. word_ban PASS (0 banned words; my own read found no 'gap', 'matters' or 'pattern'). No 'cannot'. No year on a current-year date: 'December 16th', 'January 15th'. The one 2026 is in the first-comment citation, where the year is allowed."},
-    {"rule": "hashtag count != 3, or link in post body", "status": "pass", "evidence": "Exactly 3: #CookInlet #LNGImport #FERC. post_copy has no URL. Both URLs sit in first_comment."},
-    {"rule": "any placeholder, lorem, TODO, or unfinished element in any artifact", "status": "pass", "evidence": "No placeholder text in copy.json or the renders. gate 'artifacts' PASS: every named artifact present, JSON parses, 9 slides valid. Quote marks are straight U+0027 in copy.json ('LNG's', 'FERC's'), and copy_sync reports 'no curl'. The curly-looking apostrophes in Space Grotesk and Manrope are the faces' drawn slant, not a finding."}
+    {
+      "rule": "em dash or en dash anywhere (slides, post copy, comment block)",
+      "status": "pass",
+      "evidence": "I read post_copy, first_comment, instagram_caption, document_title, search_title, search_description, aftercare and all slide lines in out/2026-12-24/copy.json and found no U+2014 or U+2013. The only dashes are ASCII hyphens in 'drag-embedment', '12-inch' and 'PF26-11-000'. None of the nine renders shows a long dash. The round 2 changes touched no copy (copy_sync PASS on the same 83 strings)."
+    },
+    {
+      "rule": "emoji anywhere",
+      "status": "pass",
+      "evidence": "There are none in copy.json, caption.txt or the nine renders. The four-point gold star on the 09 placard corner is drawn art, not a character."
+    },
+    {
+      "rule": "factual claim without a claim-id resolving to a verified source",
+      "status": "pass",
+      "evidence": "Every fact-bearing line in copy.json carries C24 to C30, all from FERC Federal Register notice 2026-25940. Some figures I checked on the renders: 30 anchors / 250 acres (C27), 2 mi off West Foreland (C26), 3 x 2 mi and 3 x 1.7 mi (C29), 7.7 mi of 12-inch from MP 3.7 to 11.4 (C28), 421 and 534 acres (C30), January 15th 5 p.m. Eastern (C25). The lines without a claim-id are labels, counters and the URL. The new 02 platform glyph adds no claim: it is placed from C26 distance only, unlabelled, with a dashed uncertainty ring. aggregate 20/20 PASS."
+    },
+    {
+      "rule": "typo or misspelling in any rendered slide (critics transcribe and diff)",
+      "status": "pass",
+      "evidence": "I transcribed the current renders myself. 01 'Up to 30 anchors. About 250 acres. Not built yet.' 02 'FERC, NOTICE DATED DECEMBER 16TH / An import terminal that floats, about 2 miles off West Foreland.' plus body and WEST FORELAND, EAST FORELAND, NIKISKI, KENAI, ABOUT 2 MI, FIRST, WHAT ALREADY STANDS. 03 'The platform is already there. The ship is not.' plus ABOUT 250 ACRES, THERE NOW, ON PAPER ONLY, ANCHOR SPREAD, AREA TO SCALE, LAYOUT SCHEMATIC. 04 'Up to 30 of these, set into the seafloor. / DRAG-EMBEDMENT ANCHOR, TYPE SHOWN'. 05 'Six old pipelines, reused.' plus 3 SUBSEA, ABOUT 2 MI and 3 ONSHORE, ABOUT 1.7 MI. 06 'Then 7.7 miles of new 12-inch pipe.' plus 12-INCH, 3.7, 11.4. 07 'The steel is short. The paper is long.' 08 'FERC DOCKET PF26-11-000, NOTICE DATED DECEMBER 16TH / The plan, piece by piece' with five table rows, 'About 421 acres of land and seabed used in construction', 'About 534 acres kept for operation', TWO FIGURES AS FERC GIVES THEM. 09 'File a scoping comment by January 15th.' plus body. Every string matches copy.json. There is no misspelling. The 06 stencil mark is ticks only, with no letters."
+    },
+    {
+      "rule": "clipped, overlapping, or cut-off text in any render",
+      "status": "pass",
+      "evidence": "No text is clipped and no text overlaps other text. The 08 kicker is now one line inside the sheet's rule box, and the tile captions sit well clear of 'TWO FIGURES AS FERC GIVES THEM' (34 px per the brief; visibly about 60 px at display scale). On 03 the THERE NOW / ON PAPER ONLY labels now sit in the open lower left, off the ring. On 02, ABOUT 2 MI and EAST FORELAND sit over thin contour strokes only, which is legible and is not text over text. machine_qa fits hold (01 3/3, 02 2/2, 03 2/2)."
+    },
+    {
+      "rule": "primary text contrast below 4.5:1 at worst point (critic-verified)",
+      "status": "pass",
+      "evidence": "Headlines and bodies are near-white on navy at roughly 15:1. The 08 sheet is dark ink on pale paper. The 09 placard is snow on a dark navy panel. The 02 map labels are white with a dark halo on warm stone or teal, comfortably above 4.5:1. The dim alaskaaihq.com fixture is secondary text."
+    },
+    {
+      "rule": "slide count outside 6-12",
+      "status": "pass",
+      "evidence": "9 slides (assemble_report slides: 9, counters 01 / 09 to 09 / 09)."
+    },
+    {
+      "rule": "machine_qa verdict FAIL, or pdf_mode != vector",
+      "status": "pass",
+      "evidence": "machine_qa is WARN with 0 fails (08 parts-sheet motif 45 percent clear of DOM, 09 placard 40 percent). Slides 01, 02 and 03 show empty fails arrays. assemble_report.json has pdf_mode 'vector', 7.44 MB, 9 slides, and title 'Cook Inlet LNG Import Plan, the Part Not Built Yet' from copy.json."
+    },
+    {
+      "rule": "topic repeats a ledger entry within 30 days without a material new development framed as an update",
+      "status": "pass",
+      "evidence": "This is unchanged since round 1, and I re-checked the reasoning. The nearest ledger match, No.137 (December 10th), covered Chugach Electric's Kenai LNG booking under RCA dockets. This deck is a different developer (Cook Inlet LNG, LLC), a different site (Osprey Platform, West Foreland) and a different decider and step (FERC PF26-11-000 scoping). story_guard is CLEAR and freshness PASS."
+    },
+    {
+      "rule": "hero visual structure identical to any of the last 4 decks (artwork ledger)",
+      "status": "pass",
+      "evidence": "The study-model system (white plan-set model versus steel Osprey topsides on a cut plinth, akstudy chassis) is new. The brief's gate block reports bespoke PASS at median pairwise similarity 0.064, against a 0.60 fail line. I saw no recent map-hero or panorama structure repeated."
+    },
+    {
+      "rule": "banned phrase from brand.yaml in copy or slides",
+      "status": "pass",
+      "evidence": "caption_check and word_ban are both PASS. On my own read there is no 'gap', 'matters', 'pattern(s)' or 'cannot'. Current-year dates carry no year ('December 16th', 'January 15th'). The 2026 appears only in the first-comment citation, where the year is allowed."
+    },
+    {
+      "rule": "hashtag count != 3, or link in post body",
+      "status": "pass",
+      "evidence": "There are exactly 3 hashtags: #CookInlet #LNGImport #FERC. post_copy contains no URL. Both URLs are in first_comment."
+    },
+    {
+      "rule": "any placeholder, lorem, TODO, or unfinished element in any artifact",
+      "status": "pass",
+      "evidence": "I found no placeholder text in copy.json or the renders. The apostrophes in copy.json ('LNG's', 'FERC's') are straight U+0027. The curly look in Manrope and Space Grotesk is the faces' drawn shape, not a curly codepoint. The 04 lower-left tick row and half-dome glyph are the plinth rail fixture (unlabelled on this slide), not an unfinished element, though they read oddly. I charge that under Artwork."
+    }
   ],
   "criteria": [
-    {"name": "Thumb-stop cover", "score": 8, "weight": 0.14, "notes": "A specific number tension in 9 words: 'Up to 30 anchors. About 250 acres. Not built yet.' The type is huge and the outlined 'Not built yet' is a smart value shift. One focal point: the white ship and its 30-line fan beside the dark steel platform reads at the 432 px thumb. Two things hold it under 9. The frame does not read as Alaska without the caption, with no coastline or place cue on the cover. The seabed band with six flukes and phantom legs adds a second busy strip under the hero."},
-    {"name": "Story arc & swipe momentum", "score": 7, "weight": 0.14, "notes": "The reveal order is clean (site, split, anchor, old pipe, new pipe, long section, parts sheet, ask) and slide 2 delivers the what and where at once. The steel-versus-white grammar holds across the contact sheet. But 04 is a breather that repeats the 30 from 01 and 03 and could move without loss. 07 largely re-says 05 and 06. 08 is a recap table that breaks the tonal arc (L* 46.9 against 12.6 to 22.5 everywhere else, tonal_arc WARN). No flow critic ran."},
-    {"name": "Artwork craft & genuine detail", "score": 6, "weight": 0.16, "notes": "The hero climbs the rendered ladder: three.js PBR with contact AO on 01, 03, 05 and 06, a real-depth pebble berm and translucent resin sea on 05, and a defocused bookend on 09. 01 and 05 survive the zoom test. Several frames fail it. 04: the headline says 'set into the seafloor', but the anchor sits on top of the bed with the fluke flat on the surface. A detached shank bar floats inside the cut face. Above it is a large undifferentiated ripple field. This is broken physics on the deck's one hero object, and no promised shank shadow is measured. 02: the Osprey Platform, the slide's subject, is not drawn on the map. The 2-mile line reads as a dashed coastline, and land versus water is ambiguous (teal and navy both read as water). 08: the two acreage tiles are blank white blocks with no material or detail, and the sheet is a flat UI card. 06: half the frame is one flat white cylinder face with a single skid. 03: the legend labels pile onto the lower-right anchor fan. 09: the placard reads as a UI card and the easel is mostly hidden behind it (machine_qa: placard motif 40% clear)."},
-    {"name": "Story-art fusion", "score": 8, "weight": 0.14, "notes": "The art encodes the numbers. 01 and 03 have exactly 30 anchor tokens (machine_qa counted 30/30) on a ring drawn to true area scale, and 03 adds a 30-pocket parts tray. 05 has 6 tubes at a 2:1.7 run ratio. 07 is a long section with steel at 3.7 and white to 11.4, to scale (AUC 1.00). 08's tiles keep the 421:534 ratio unsummed. Steel means exists and white means paper, a literal anchor a stranger could follow. Held down by 02, where the map never places the platform, and by 08's near-equal tiles carrying little at thumb."},
-    {"name": "Alaska authenticity & local relevance", "score": 7, "weight": 0.12, "notes": "Named places are geographically sound: West Foreland across from East Foreland, Nikiski just south, Kenai further south, from a conic equal-area DEM. Osprey Platform, Cook Inlet, docket PF26-11-000. But the deck never says why an Alaskan should care. No claim carries Railbelt gas supply, so the stake stays implicit, and the deck reads as a project inventory more than a local story."},
-    {"name": "Insight density & factual weight", "score": 7, "weight": 0.10, "notes": "Every figure is verified and there is no filler language. 02, 03, 05, 06 and 08 each add a new specific (FSRU and conversion, 250 acres and drag-embedment, 6 reused lines, 7.7 mi of 12-inch, 421/534 acres). 04 adds no new fact (30 again), 07 mostly re-states 3.7 and 7.7, and the 08 table repeats the deck before its one new pair of figures."},
-    {"name": "Variety vs ledger", "score": 7, "weight": 0.08, "notes": "Fresh hero concept (study model on a plinth, new akstudy chassis), bespoke median similarity 0.087, and a 'not built yet' hook archetype. But the dark navy and teal palette, the mono-caps footer system with the gold 'COMMENTS CLOSE' ticker and the plinth rail fixture are house subsystems that recur deck to deck. Helper reuse is wide: fascia, rail and table on 8 slides."},
-    {"name": "Legibility & platform fitness", "score": 7, "weight": 0.07, "notes": "Counters on every frame. Vector PDF of 7.34 MB with title. Headlines and bodies read at 432 px. The squeakers: 08's tile captions and table run near the 28 px floor, and the tile caption crowds the 'TWO FIGURES AS FERC GIVES THEM' line. 03's stacked legend labels crowd one another. The alaskaaihq.com fixture is very dim."},
-    {"name": "Copy: voice & hook", "score": 7, "weight": 0.05, "notes": "Hook is 99 characters and number-first. Caption is 844 chars, 0.49 commas per 100 words. The deck-summary line is present and the closing fork (anchors on the seafloor or new pipe on land) is a real choice. But the body is two dry inventories with little analytical position. The voice reports and never argues. The opening '1 platform and 6 old pipelines' leads with a clunky numeral."},
-    {"name": "Deliverable completeness", "score": 8, "weight": 0.10, "notes": "copy.json holds the caption, exactly 3 hashtags, a first-comment source block with a primary URL, the document title, the Instagram caption and the aftercare list. Assemble PASS: 9 thumbs, contact sheet, vector PDF. Most gates pass, but ship_gate is still FAIL until this report exists and the Gmail draft and its image and PDF URLs aren't built or verified yet, so the email side can't be credited at 9 or above."}
+    {
+      "name": "Thumb-stop cover",
+      "score": 8,
+      "weight": 0.14,
+      "notes": "Unchanged and byte-identical to round 1. 'Up to 30 anchors. About 250 acres. Not built yet.' is a specific 9-word number tension in huge type. The outlined 'Not built yet.' is a smart value shift. White ship, 30-line fan and dark steel platform make one focal point, and it reads in the contact sheet. It stays under 9 for two reasons: nothing on the cover reads as Alaska without the caption, and the teal seabed band with six flukes and dashed phantom legs is a second busy strip under the hero."
+    },
+    {
+      "name": "Story arc & swipe momentum",
+      "score": 7,
+      "weight": 0.14,
+      "notes": "The order is clean: site, split, anchor, old pipe, new pipe, long section, parts sheet, ask. Slide 2 delivers the what and where at once, and the steel-versus-white grammar holds across the contact sheet. 04 is still a breather that restates the 30 and could move without loss. 07 re-says 05 plus 06. 08 is a recap table that is still the tonal spike (L* 43.3 against 11.6 to 18.6, tonal_arc WARN). No flow critic ran."
+    },
+    {
+      "name": "Artwork craft & genuine detail",
+      "score": 7,
+      "weight": 0.16,
+      "notes": "The craft cycle produced real gains, and I credit them. 02 now has a warm stone land board against teal resin water, with a small steel platform glyph, its cast and a dashed uncertainty ring offshore of the cape. Land and water now read without labels. 08's tiles are physical resin plates with bevel, arris highlight, casting bubbles and contact shadow, and the sheet has a curled corner. 03's legend is off the ring. 06 has a stencil mark, an inspection ring, draw streaks and a second skid. 01 and 05 (pebble berm, translucent resin sea) were already zoom-proof. It is still not 8. 04, the deck's one hero object, reads crude at full size. The shank is a flat-sided rectangular beam and the fluke is a thin stepped plate. The cast shadow is a dark ribbon that climbs vertically up the bed into the background, which reads as a crack or a separate object rather than a shadow on a floor. The bed is seen near top-down behind the anchor but side-on in the cut face, so the perspective doesn't agree. The tick row and half-dome glyph in the lower left float with no meaning on this slide. 09's placard is still a gold-bordered UI card on a ledge. 06's right-hand blue swoosh shape behind the pipe end is an unexplained flat region, and the cylinder's lighting is still fairly even. 02's platform glyph is tiny, about 40 px, for the slide's subject."
+    },
+    {
+      "name": "Story-art fusion",
+      "score": 8,
+      "weight": 0.14,
+      "notes": "The art encodes the numbers. There are 30 anchor tokens on 01 and 03 (machine_qa 30/30), a 30-pocket tray, a 250-acre ring to area scale, 6 tubes at 2:1.7 on 05, 3.7 versus 7.7 to scale on 07, and 421:534 tiles unsummed on 08. Steel means exists and white means paper, a literal anchor a stranger could follow. 02 now places the platform offshore at the C26 distance, which fixes round 1's biggest fusion miss. It stays under 9 because the glyph is small at thumb and the two 08 tiles are near-equal blocks that carry little."
+    },
+    {
+      "name": "Alaska authenticity & local relevance",
+      "score": 7,
+      "weight": 0.12,
+      "notes": "Named places are geographically sound: West Foreland across from East Foreland, with Nikiski and Kenai south on the east shore, all from the gazetteer (geo_check none). The deck names the Osprey Platform, Cook Inlet and PF26-11-000. But the Alaskan stake (Railbelt gas supply) is never stated because no claim carries it, so the deck reads as a project inventory more than a local story."
+    },
+    {
+      "name": "Insight density & factual weight",
+      "score": 7,
+      "weight": 0.1,
+      "notes": "Every figure is verified and there is no filler. 02, 03, 05, 06 and 08 each add a new specific. 04 adds no new fact, 07 mostly restates 3.7 and 7.7, and the 08 table repeats the deck before its one new pair of figures (421 and 534 acres)."
+    },
+    {
+      "name": "Variety vs ledger",
+      "score": 7,
+      "weight": 0.08,
+      "notes": "The hero concept is fresh (study model, new akstudy chassis), bespoke median similarity is 0.064, and the 'not built yet' hook archetype is new. But the navy and teal palette, the mono-caps footer with the gold COMMENTS CLOSE ticker and the plinth rail fixture are recurring house subsystems, repeated on 8 of 9 slides."
+    },
+    {
+      "name": "Legibility & platform fitness",
+      "score": 7,
+      "weight": 0.07,
+      "notes": "Counters are on every frame and the vector PDF (7.44 MB) carries a title. Headlines and bodies read in the contact sheet. 08 caption clearance and 03 legend crowding are fixed. The remaining squeakers: 08's tile captions and table figures run near the 28 px floor, the 02 map labels sit on contour strokes, and the alaskaaihq.com fixture is very dim."
+    },
+    {
+      "name": "Copy: voice & hook",
+      "score": 7,
+      "weight": 0.05,
+      "notes": "Unchanged. The hook is 99 characters and number-first, the caption is 844 characters, the deck-summary line is present, and the closing fork (anchors on the seafloor or new pipe on land) is a real choice. The body is two dry inventories that report rather than argue, and the opener '1 platform and 6 old pipelines' leads with a clunky numeral."
+    },
+    {
+      "name": "Deliverable completeness",
+      "score": 8,
+      "weight": 0.1,
+      "notes": "copy.json holds the caption, exactly 3 hashtags, a first-comment source block with the primary URL, the document title, the Instagram caption and aftercare. Assemble is PASS with 9 thumbs, contact sheet and a vector PDF. The Gmail draft and its resolving image and PDF URLs are not built or verified at scoring time, so this can't be credited at 9."
+    }
   ],
-  "calculation": "(8x0.14)+(7x0.14)+(6x0.16)+(8x0.14)+(7x0.12)+(7x0.10)+(7x0.08)+(7x0.07)+(7x0.05)+(8x0.10) = 1.12+0.98+0.96+1.12+0.84+0.70+0.56+0.49+0.35+0.80 = 7.92",
-  "weighted_total": 7.92,
+  "calculation": "(8x0.14)+(7x0.14)+(7x0.16)+(8x0.14)+(7x0.12)+(7x0.10)+(7x0.08)+(7x0.07)+(7x0.05)+(8x0.10) = 1.12+0.98+1.12+1.12+0.84+0.70+0.56+0.49+0.35+0.80 = 8.08",
+  "weighted_total": 8.08,
   "threshold": 8.3,
   "ship": false,
-  "weakest_criterion": "Artwork craft & genuine detail",
-  "one_sentence_fix": "Rebuild slide 04 so the drag-embedment anchor is visibly buried in the seabed: fluke cut into the sediment with a berm of displaced bed, the shank meeting the chain at the mudline, the detached bar in the cut face removed, and a measured shank shadow declared in data-contacts.",
+  "weakest_criterion": "Story arc & swipe momentum",
+  "one_sentence_fix": "Give slide 04 a job and a believable object at once: rebuild the anchor as a real drag-embedment form (tapered shank, wide angled fluke with stiffening ribs), drop the vertical ribbon shadow for a cast that lies flat on a bed seen from the same eye height as the cut face, and replace the bare 'set into the seafloor' beat with a new verified specific about the anchor spread, so the breather stops being a reorderable repeat.",
   "artwork_weakest_frames": [
-    {"slide": 4, "problem": "The headline says 'set into the seafloor' but the anchor sits on top of the bed with the fluke flat on the surface. A separate white shank bar floats inside the cut-face section, which is broken physics on the deck's single hero object. Above it is a large dead ripple field, and the dossier's shank shadow onto the seabed isn't declared or measured.", "fix": "Sink the fluke tip and half the fluke into the sediment along the drag line with a displaced-bed lip and darkened disturbed sediment. Delete the floating bar or show it as the buried fluke continuing in the cut face, aligned with the visible part. Cast the shank shadow onto the bed and declare it in data-contacts."},
-    {"slide": 2, "problem": "The map never marks the Osprey Platform, the slide's subject. The 2-mile line reads as a dashed coastline hugging the cape rather than a distance offshore, and land versus water is ambiguous because the teal and navy fills both read as water at 432 px.", "fix": "Put a steel platform glyph (the same steel token as 01 and 03) on the water side at about 2 miles from the West Foreland point, with the 2 MI leader measuring point to platform. Give land a distinct warm or slate fill against the teal water so the coastline reads without labels."},
-    {"slide": 8, "problem": "The two acreage tiles are blank white blocks with no material, edge light or detail, and the parts sheet reads as a flat UI card. The frame is the deck's one tonal spike (L* 46.9), and the tile caption crowds the 'TWO FIGURES' line.", "fix": "Make the tiles physical, as white resin plates matching the study-model material with a bevel, a top-edge highlight and a proper contact shadow on the slate, and pull the slate and sheet value down toward the deck's L* range. Add 24 px or more between the tile captions and the guard line."},
-    {"slide": 3, "problem": "The 'ON PAPER ONLY' and 'THERE NOW' label boxes stack onto the lower-right anchor fan, covering mooring lines and tokens, and the two legend cubes sit in a cramped corner with long elbow leaders.", "fix": "Move the legend to the open lower-left beside the parts tray, with the two cubes side by side and their labels directly above each cube, so no label box covers the 30-anchor ring."},
-    {"slide": 6, "problem": "Half the frame is one flat, evenly lit white cylinder face with no surface detail, and the single skid gives weak support physics.", "fix": "Add mill-coating texture, a stencilled joint mark and a bevel highlight to the pipe. Angle the key light so the cylinder carries a real terminator and a reflected-light underside, and bring the second skid into frame under the left end."}
+    {
+      "slide": 4,
+      "problem": "The hero anchor is a flat rectangular beam with a thin stepped plate for a fluke, so it reads as primitive boxes. Its cast shadow is a dark ribbon running vertically up the bed into the background, reading as a crack rather than a shadow on a floor. The background bed is seen near top-down while the cut face is side-on, so the perspective disagrees. The lower-left tick row and half-dome glyph float with no meaning on this slide.",
+      "fix": "Model the anchor as a real drag-embedment form (tapered shank, broad fluke at about 30 to 50 degrees with ribs and a bevelled tip). Lower the camera so the bed and the cut face share one eye height and the shadow lies flat on the bed behind the shank. Remove or label the stray rail ticks."
+    },
+    {
+      "slide": 9,
+      "problem": "The closing placard is still a flat navy card with a gold UI border sitting on a thin ledge, so it reads as a web modal pasted over the blurred model rather than an object on the easel (placard motif 40 percent clear).",
+      "fix": "Make the placard a physical board: paper or resin face with edge thickness, a key-light gradient and a soft cast onto the easel. Swap the gold stroke for a printed or inlaid rule, and show more easel crossbar above and behind it."
+    },
+    {
+      "slide": 6,
+      "problem": "The pipe's lighting is still fairly even across the barrel, and a large flat blue swoosh shape behind the open pipe end at right has no material or meaning, leaving a dead region beside the 12-INCH dimension.",
+      "fix": "Lower and side the key so the barrel carries a clear terminator, with darker underside and reflected-light bounce. Replace the swoosh with a continuation of the textured table or a soft-focus trench edge."
+    },
+    {
+      "slide": 2,
+      "problem": "The Osprey Platform glyph, the slide's subject, is about 40 px at full size and nearly vanishes at thumb, and a faint contour line running north-south through the water near it still competes as a coastline.",
+      "fix": "Scale the glyph and its uncertainty ring up by about 1.5 to 2x with a stronger rim light. Drop or fade the water-side contour strokes near the platform so the only lines in the channel belong to the dimension."
+    }
   ],
-  "editor_notes_for_email": "Score 7.92 against a threshold of 8.3: DOES NOT SHIP as is. No hard fails: no dashes, emoji, typos or clipped text, 3 hashtags, no link in the body, vector PDF 7.34 MB, every fact on C24 to C30 from the FERC notice. Review-cap disclosure: the review room hit its cost cap (10.5 percent of the run), so only one pixel-review round ran. All nine round 1 verdicts were 'revise' (scores 5.0 to 7.0), the fixes were applied but no critic re-reviewed them, and no flow critic ran. Shortfalls still visible on the renders: (1) slide 04's anchor sits on top of the seabed with a detached bar floating in the cut face, which contradicts its headline; (2) slide 02's map does not mark the Osprey Platform, and its 2-mile line reads as a coastline; (3) slide 03's legend labels crowd one another and cover the anchor fan; (4) slide 08's kicker wraps to 2 lines, its tiles are blank blocks and it is the one tonal spike; (5) slide 09's placard reads as a UI card, and the easel's right-foot contact reading samples the object itself, so it is not a true ground measure; (6) the cast shadows promised on 02 and 04 are not declared in data-contacts, so no gate measured them. Also: no claim ties this deck to AI or data centers and the local stake (Railbelt gas) is unstated, so expect a 'why is this on an AI page' reply. The suggested posting slot is Tuesday, December 29th, inside a comment window that closes January 15th at 5 p.m. Eastern."
+  "editor_notes_for_email": "Score 8.08 against a threshold of 8.3: below the line. This was the last scoring cycle and the one craft cycle has run, so the deck ships as is and the shortfall is flagged here. There are no hard fails: no dashes, emoji, typos or clipped text, exactly 3 hashtags, no link in the body, a vector PDF of 7.44 MB, and every fact on C24 to C30 from the FERC notice. Artwork moved from 6 to 7. 02 now shows land versus water and places an unlabelled, approximate platform glyph about 2 miles offshore. 08's tiles are physical plates and the kicker is one line. 03's legend is off the anchor ring. 06 gained surface detail and a second skid. Disclosures: the review room hit its cost cap (about 10.5 percent of the run against the ten percent rule), so only one pixel-review round ran (all nine verdicts 'revise') and no flow critic ran. None of the round 1 pixel fixes or round 2 craft fixes was re-reviewed by a pixel critic, so this score is the only check on them. Shortfalls still visible: (1) 04's anchor is still crude box geometry with a shadow that runs up the background like a crack, and the bed perspective disagrees with the cut face; (2) 09's placard reads as a UI card; (3) 06 has a flat dead swoosh behind the pipe end; (4) 02's platform glyph is very small; (5) 08 is still the deck's one tonal spike (tonal_arc WARN). No claim ties this deck to AI or data centers and the local stake (Railbelt gas) is unstated, so expect a 'why is this on an AI page' reply. The suggested posting slot still holds: Tuesday, December 29th, 8 to 11 a.m. AKT, inside a comment window that closes January 15th at 5 p.m. Eastern. Report inputs: /home/user/alaskaaicarousels/out/2026-12-24/render/, /home/user/alaskaaicarousels/out/2026-12-24/final/assemble_report.json, /home/user/alaskaaicarousels/out/2026-12-24/copy.json.",
+  "craft_cycle": {
+    "frames": [
+      4,
+      2,
+      8,
+      3,
+      6,
+      9
+    ],
+    "art_before": 6,
+    "art_after": 7
+  }
 }
