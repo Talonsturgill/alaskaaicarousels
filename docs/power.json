@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-25T23:45:39Z",
+ "generated": "2026-12-25T20:48:19Z",
  "source": "US Energy Information Administration, bulk electricity file",
  "source_url": "https://api.eia.gov/bulk/ELEC.zip",
  "geography": "Alaska, all utilities, state average",
@@ -7,15 +7,19 @@
  "sectors": {
   "residential": {
    "series_id": "ELEC.PRICE.AK-RES.M",
-   "eia_updated": "2026-11-20",
-   "latest_period": "202609",
-   "latest_label": "September 2026",
-   "latest": 28,
-   "year_ago": 27.22,
-   "change_year": 0.78,
-   "points": 307,
+   "eia_updated": "2026-12-22",
+   "latest_period": "202610",
+   "latest_label": "October 2026",
+   "latest": 28.54,
+   "year_ago": 26.5,
+   "change_year": 2.04,
+   "points": 308,
    "first_period": "200101",
    "data": [
+    [
+     "202610",
+     28.54
+    ],
     [
      "202609",
      28
@@ -1248,15 +1252,19 @@
   },
   "commercial": {
    "series_id": "ELEC.PRICE.AK-COM.M",
-   "eia_updated": "2026-11-20",
-   "latest_period": "202609",
-   "latest_label": "September 2026",
-   "latest": 23.3,
-   "year_ago": 23.31,
-   "change_year": -0.01,
-   "points": 309,
+   "eia_updated": "2026-12-22",
+   "latest_period": "202610",
+   "latest_label": "October 2026",
+   "latest": 23.61,
+   "year_ago": 22.7,
+   "change_year": 0.91,
+   "points": 310,
    "first_period": "200101",
    "data": [
+    [
+     "202610",
+     23.61
+    ],
     [
      "202609",
      23.3
@@ -2497,15 +2505,19 @@
   },
   "industrial": {
    "series_id": "ELEC.PRICE.AK-IND.M",
-   "eia_updated": "2026-11-20",
-   "latest_period": "202609",
-   "latest_label": "September 2026",
-   "latest": 19.43,
-   "year_ago": 19.27,
-   "change_year": 0.16,
-   "points": 309,
+   "eia_updated": "2026-12-22",
+   "latest_period": "202610",
+   "latest_label": "October 2026",
+   "latest": 23.08,
+   "year_ago": 19.22,
+   "change_year": 3.86,
+   "points": 310,
    "first_period": "200101",
    "data": [
+    [
+     "202610",
+     23.08
+    ],
     [
      "202609",
      19.43
@@ -3746,15 +3758,19 @@
   },
   "all": {
    "series_id": "ELEC.PRICE.AK-ALL.M",
-   "eia_updated": "2026-11-20",
-   "latest_period": "202609",
-   "latest_label": "September 2026",
-   "latest": 23.73,
-   "year_ago": 23.44,
-   "change_year": 0.29,
-   "points": 309,
+   "eia_updated": "2026-12-22",
+   "latest_period": "202610",
+   "latest_label": "October 2026",
+   "latest": 25.02,
+   "year_ago": 22.99,
+   "change_year": 2.03,
+   "points": 310,
    "first_period": "200101",
    "data": [
+    [
+     "202610",
+     25.02
+    ],
     [
      "202609",
      23.73
@@ -4998,9 +5014,13 @@
   "residential": {
    "series_id": "ELEC.SALES.AK-RES.M",
    "units": "million kilowatthours",
-   "latest_period": "202609",
-   "latest": 145.00561,
+   "latest_period": "202610",
+   "latest": 158.65993,
    "data": [
+    [
+     "202610",
+     158.65993
+    ],
     [
      "202609",
      145.00561
@@ -6194,9 +6214,13 @@
   "all": {
    "series_id": "ELEC.SALES.AK-ALL.M",
    "units": "million kilowatthours",
-   "latest_period": "202609",
-   "latest": 478.35367,
+   "latest_period": "202610",
+   "latest": 504.92858,
    "data": [
+    [
+     "202610",
+     504.92858
+    ],
     [
      "202609",
      478.35367
