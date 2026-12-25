@@ -4109,8 +4109,15 @@ ASK_JS = r"""
   var CAT = [], CATMAP = {};
   (function(){
     for (var i = 0; i < DATA.q.length; i++) {
-      var bar = DATA.q[i].indexOf('|');
-      var q = DATA.q[i].slice(0, bar), route = DATA.q[i].slice(bar + 1);
+      var line = DATA.q[i];
+      // A line with no bar is "t.n", template t of DATA.qt for row n
+      // (ask_answers.ship, where it builds qt).
+      if (line.indexOf('|') === -1 && DATA.qt) {
+        var dot = line.indexOf('.');
+        line = DATA.qt[+line.slice(0, dot)] + ':#' + line.slice(dot + 1);
+      }
+      var bar = line.indexOf('|');
+      var q = line.slice(0, bar), route = line.slice(bar + 1);
       // A shipped route names its decision as #n, the row at position n of
       // the index, and the id goes back here (ask_answers.ship_route).
       var hash = route.indexOf(':#');

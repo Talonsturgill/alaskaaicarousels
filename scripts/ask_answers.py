@@ -1470,6 +1470,28 @@ def ship(out):
     packed = dict(out, index=rows, ol=ol) if ol else dict(out, index=rows)
     if "q" in out:
         packed["q"] = [ship_route(e, pos) for e in out["q"]]
+        # Fourteen question templates repeat for every decision ("What is ~?",
+        # "Who decides ~?" and the rest), so 48 decisions shipped each template
+        # 48 times. A template that targets a row and recurs ships once in `qt`
+        # and its lines ship as "t.n", template t for row n, with no bar in
+        # them, which no question line lacks. The page expands them back
+        # (site_build.py, where it builds CAT). Lossless, and it bought the room
+        # No.143's DMV knowledge test item needed (2026-12-25, 575 bytes left).
+        counts = {}
+        for e in packed["q"]:
+            t = qt_key(e)
+            if t:
+                counts[t] = counts.get(t, 0) + 1
+        qt = [t for t in counts if counts[t] > 1]
+        if qt:
+            tpos = {t: n for n, t in enumerate(qt)}
+            def short(e):
+                t = qt_key(e)
+                if t in tpos:
+                    return f"{tpos[t]}.{e.rsplit(':#', 1)[1]}"
+                return e
+            packed["q"] = [short(e) for e in packed["q"]]
+            packed["qt"] = qt
     # Versioned row references only in the two known membership collections.
     # Unknown strings are retained verbatim rather than silently discarded.
     def group(entry):
@@ -1491,8 +1513,21 @@ def ship_route(entry, pos):
     return entry
 
 
-def unship_route(entry, index):
+def qt_key(entry):
+    """The template of a shipped catalogue line that targets a row, or None."""
+    if "|" not in entry:
+        return None
+    head, sep, n = entry.rpartition(":#")
+    if not sep or not n.isdigit() or "|" not in head:
+        return None
+    return head
+
+
+def unship_route(entry, index, qt=None):
     """What the page does with a shipped catalogue line, for the self test."""
+    if "|" not in entry and qt is not None:
+        t, n = entry.split(".", 1)
+        entry = f"{qt[int(t)]}:#{n}"
     q, route = entry.split("|", 1)
     kind, sep, target = route.partition(":")
     if sep and target.startswith("#") and target[1:].isdigit():
@@ -1759,7 +1794,7 @@ def self_test():
           all(unship_hay(s) == r["hay"] for s, r in zip(shipped["index"], out["index"])),
           f"{sum(1 for s in shipped['index'] if s.get('h'))} of {len(shipped['index'])} rows trimmed")
     check("the shipped catalogue rebuilds line for line",
-          [unship_route(e, shipped["index"]) for e in shipped["q"]] == out["q"],
+          [unship_route(e, shipped["index"], shipped.get("qt")) for e in shipped["q"]] == out["q"],
           f"{sum(1 for a, b in zip(shipped['q'], out['q']) if a != b)} of {len(out['q'])} routes shortened")
     check("the shipped rows rebuild their labels and outlets",
           all({k: unship_row(sr, shipped.get("ol")).get(k) for k in ("kind", "agency", "statusLabel", "outlets", "checked", *EMPTY_DEFAULTS)}
