@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "checked_utc": "2026-12-25T06:27:40.183259Z",
+  "checked_utc": "2026-12-25T06:41:48.949124Z",
   "repository": "Talonsturgill/alaskaaicarousels",
   "site_url": "https://alaskaaihq.com",
-  "main_sha": "3e759987d32cf12414b84931f7b2380da0d9fffa",
+  "main_sha": "24ec8d42914fbd95fbb74eda6f2d9780b185b1ce",
   "workflows": {
     "agency-watch.yml": [
       "35 1 * * *",
@@ -180,14 +180,14 @@
     {
       "id": "gaswatch.yml:completion",
       "status": "PASS",
-      "detail": "success at 2026-12-24T23:35:22Z",
-      "evidence_url": "https://github.com/Talonsturgill/alaskaaicarousels/actions/runs/51687303422"
+      "detail": "success at 2026-12-25T06:30:44Z",
+      "evidence_url": "https://github.com/Talonsturgill/alaskaaicarousels/actions/runs/51739994979"
     },
     {
       "id": "gaswatch.yml:steps",
       "status": "PASS",
       "detail": "job steps clean",
-      "evidence_url": "https://github.com/Talonsturgill/alaskaaicarousels/actions/runs/51687303422"
+      "evidence_url": "https://github.com/Talonsturgill/alaskaaicarousels/actions/runs/51739994979"
     },
     {
       "id": "news.yml:enabled",
@@ -203,15 +203,15 @@
     },
     {
       "id": "news.yml:completion",
-      "status": "FAIL",
-      "detail": "failure at 2026-12-24T19:33:30Z",
-      "evidence_url": "https://github.com/Talonsturgill/alaskaaicarousels/actions/runs/51653693533"
+      "status": "PASS",
+      "detail": "success at 2026-12-25T06:30:20Z",
+      "evidence_url": "https://github.com/Talonsturgill/alaskaaicarousels/actions/runs/51739934773"
     },
     {
       "id": "news.yml:steps",
-      "status": "FAIL",
-      "detail": "collect: Verify the headline a reader actually sees (failure); collect (failure)",
-      "evidence_url": "https://github.com/Talonsturgill/alaskaaicarousels/actions/runs/51653693533"
+      "status": "PASS",
+      "detail": "job steps clean",
+      "evidence_url": "https://github.com/Talonsturgill/alaskaaicarousels/actions/runs/51739934773"
     },
     {
       "id": "power-utility.yml:enabled",
@@ -270,31 +270,31 @@
     {
       "id": "pages:completion",
       "status": "PASS",
-      "detail": "success at 2026-12-25T00:40:46Z",
-      "evidence_url": "https://github.com/Talonsturgill/alaskaaicarousels/actions/runs/51695701049"
+      "detail": "success at 2026-12-25T06:39:15Z",
+      "evidence_url": "https://github.com/Talonsturgill/alaskaaicarousels/actions/runs/51741110263"
     },
     {
       "id": "pages:steps",
       "status": "PASS",
       "detail": "job steps clean",
-      "evidence_url": "https://github.com/Talonsturgill/alaskaaicarousels/actions/runs/51695701049"
+      "evidence_url": "https://github.com/Talonsturgill/alaskaaicarousels/actions/runs/51741110263"
     },
     {
       "id": "pages:revision",
       "status": "PASS",
-      "detail": "deployment 3e759987d32c includes latest docs 3e759987d32c",
-      "evidence_url": "https://github.com/Talonsturgill/alaskaaicarousels/actions/runs/51695701049"
+      "detail": "deployment 24ec8d42914f includes latest docs 24ec8d42914f",
+      "evidence_url": "https://github.com/Talonsturgill/alaskaaicarousels/actions/runs/51741110263"
     },
     {
       "id": "live:gas-watch/",
       "status": "PASS",
-      "detail": "public bytes match main 3e759987d32c",
+      "detail": "public bytes match main 24ec8d42914f",
       "evidence_url": "https://alaskaaihq.com/gas-watch/"
     },
     {
       "id": "live:gas-watch.json",
       "status": "PASS",
-      "detail": "public bytes match main 3e759987d32c",
+      "detail": "public bytes match main 24ec8d42914f",
       "evidence_url": "https://alaskaaihq.com/gas-watch.json"
     },
     {
@@ -313,26 +313,26 @@
       "id": "output:docket-watch",
       "status": "PASS",
       "detail": "queue generated 2026-12-24T20:04:00Z; failed sources: []",
-      "evidence_url": "https://github.com/Talonsturgill/alaskaaicarousels/tree/3e759987d32cf12414b84931f7b2380da0d9fffa"
+      "evidence_url": "https://github.com/Talonsturgill/alaskaaicarousels/tree/24ec8d42914fbd95fbb74eda6f2d9780b185b1ce"
     },
     {
       "id": "output:bill-tracker",
       "status": "PASS",
       "detail": "ledger generated 2026-12-25T00:12:07Z; last good read 2026-12-25T00:12:07Z; failed sources: []",
-      "evidence_url": "https://github.com/Talonsturgill/alaskaaicarousels/tree/3e759987d32cf12414b84931f7b2380da0d9fffa"
+      "evidence_url": "https://github.com/Talonsturgill/alaskaaicarousels/tree/24ec8d42914fbd95fbb74eda6f2d9780b185b1ce"
     },
     {
       "id": "output:weather",
       "status": "PASS",
       "detail": "weather history through 2026-12-17; expected at least 2026-12-16",
-      "evidence_url": "https://github.com/Talonsturgill/alaskaaicarousels/tree/3e759987d32cf12414b84931f7b2380da0d9fffa"
+      "evidence_url": "https://github.com/Talonsturgill/alaskaaicarousels/tree/24ec8d42914fbd95fbb74eda6f2d9780b185b1ce"
     },
     {
       "id": "output:gas-model",
       "status": "PASS",
       "detail": "published model, EIA month and weather span match main",
-      "evidence_url": "https://github.com/Talonsturgill/alaskaaicarousels/tree/3e759987d32cf12414b84931f7b2380da0d9fffa"
+      "evidence_url": "https://github.com/Talonsturgill/alaskaaicarousels/tree/24ec8d42914fbd95fbb74eda6f2d9780b185b1ce"
     }
   ],
-  "verdict": "FAIL"
+  "verdict": "PASS"
 }

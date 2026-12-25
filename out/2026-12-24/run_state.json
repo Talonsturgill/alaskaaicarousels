@@ -9,8 +9,29 @@
     "craft_refresh": "done: knowledge/FIELD_NOTES.md (2026-12-24 No.143 craft refresh, 3 bullets)",
     "research": "done: out/2026-12-24/scouts/{maritime,science,power,policy,field,community}.json, out/2026-12-24/scouts_merged.json; freshness_gate scouts PASS (1 FULL, 5 EMPTY_DECLARED, lead-eligible 4)",
     "claims": "done: out/2026-12-24/claims.json (fact_check_result.json verbatim; 60 verified, 13 killed, 15 flagged needs_softening; claims_check PASS 60/60 usable, 51 primary; 11 stories, lead-eligible 4)",
-    "docket": "pending",
-    "gas_watch": "pending",
+    "docket": {
+      "status": "partial",
+      "artifacts": [
+        "ledger/docket.json",
+        "ledger/agency_ai.json"
+      ],
+      "note": "Steps 0,2,5,6 done 2026-12-25 runner: watch.json bills HB259/SB250 unchanged vs docket (closed), 0 hearings (out of session), 29 candidates the same standing session-34 BASIS bills plus 3 FR notices already dropped this morning, failed none. Staleness worklist empty (48 tracked, 31 live). agency_watch 0 candidates, 0 failed. Ask payload headroom 575 bytes. STEP 1 OWED once claims.json lands."
+    },
+    "gas_watch": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-12-24/cron_health.json",
+        "out/2026-12-24/gaswatch_health.json",
+        "docs/"
+      ],
+      "lines": [
+        "SITE SIGN-OFF: PASS, 362 pages, 18 checks",
+        "GAS WATCH: PASS, read 2026-12-24, 142 days on record, chart present",
+        "GAS WATCH LIVE: PASS, checked 2026-12-25T06:35:31Z, late post repaired by dispatching gaswatch.yml on main (run 51739994979) and waiting for Pages, re-audit PASS",
+        "CRON HEALTH: PASS, 9 scheduled workflows checked, news.yml 19:23 UTC run 51653693533 failed its live phone-width headline height check (transient, same pool passes locally), redispatched run 51739934773 succeeded, re-audit PASS",
+        "SITE FIXES: none needed, rebuild carried the governor check"
+      ]
+    },
     "selection": "pending",
     "directors_room": "pending",
     "copy": "pending",
@@ -22,6 +43,17 @@
     "ship": "pending",
     "upgrade": "pending",
     "gmail": "pending",
-    "retro": "pending"
+    "retro": "pending",
+    "bills": {
+      "status": "done",
+      "note": "15 bills, every summary at the newest version, moved empty, failed none"
+    },
+    "promises": {
+      "status": "done",
+      "artifacts": [
+        "ledger/governor_ai.json"
+      ],
+      "note": "nothing moved, check logged"
+    }
   }
 }

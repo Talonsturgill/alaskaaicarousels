@@ -15,3 +15,8 @@
 - Lead candidates dated in window: policy 2026-12-23 (aws.state.ak.us notice id=165958; sam.gov opp f207becf), field 2026-12-23 (Federal Register 2026-26242), power 2026-12-21 (Federal Register 2026-25940). Science empty, maritime has no lead-eligible story.
 - PHASE 3 step 1: fact-checker brief written, out/2026-12-24/briefs/3-1-fact-checker-1.md; result to out/2026-12-24/fact_check_result.json.
 - NEXT: PHASE 3 after spawn: persist result to out/2026-12-24/claims.json, run claims_check.py --date 2026-12-24; if fewer than 2 stories survive, follow phase_3 rerun path.
+- PHASE 3 DONE: out/2026-12-24/claims.json = fact_check_result.json verbatim (60 verified, 13 killed). claims_check.py --date 2026-12-24 PASS (60/60 usable URL, 51 primary, 60 outlet); schema says extra fields welcome, so `needs_softening` and `notes` kept as-is.
+- 15 claims flagged needs_softening (C07 C10 C13 C17 C38 C42 C44 C45 C46 C47 + 5 more): copy must hedge or attribute these, never state them flat. Claims carry no story field; stories map by id ranges: DMV AI test monitoring C01-C14, BLM OHV unmanned C15-C23, FERC Cook Inlet LNG C24-C30, Eielson microreactor grid C31-C35, Fairbanks moratorium C36-C38, Petersburg C39-C44, SEAPA background C45-C48, Guardrails town hall C49-C51, Kaye op-ed C52-C54, AOOS C55-C57, Saildrone background C58-C60.
+- Stories surviving with >=3 claims: well over 2, so no Phase 2 rerun owed. Lead-eligible 4 (DMV, BLM, FERC, Eielson).
+- run_state claims done; checkpoint saved (30 files). run_cost phase 3 was never marked and was NOT marked now (3.5 to 3.6 marks already exist; a late mark would misattribute).
+- NEXT: PHASE 3.5 onward is owned by the parallel runner; after it, PHASE 4 (selection) step 1.
