@@ -4296,7 +4296,7 @@
    ],
    "verification": "python3 scripts/run_cost.py --self-test (new: film at 8 percent AT CAP while owed, no run dir holds the reserve, flow open at 8, released once flow_review.json exists, everything AT CAP at 10, no limit above the cap); python3 scripts/director_room.py --self-test passed (new reserve cases); python3 -m pytest -q tests/test_owner_rules.py 37 passed; runbook_split --check current.",
    "rollback": "revert the upgrade(2026-12-24) commit",
-   "commit": ""
+   "commit": "389491ef5"
   },
   {
    "run_date": "2026-12-24",
@@ -4311,7 +4311,7 @@
    ],
    "verification": "python3 tests/akthree_coplanar_verify.py ALL HOLD: the three reconstructions (No.126 flush stripe, brass bed, yawed group) now FAIL and the four clean cases stay clean; render+qa on out/2026-12-24/slides and examples/demo-deck: 0 fails.",
    "rollback": "revert the upgrade(2026-12-24) commit",
-   "commit": ""
+   "commit": "389491ef5"
   },
   {
    "run_date": "2026-12-24",
@@ -4326,7 +4326,7 @@
    ],
    "verification": "python3 tests/akthree_contact_shadow_verify.py ALL HOLD: the grounded cube's quadrant darkens (max 84 levels), the sphere floating 1.0 above with height 0.5 gets nothing (max 0), the left quarter is untouched, the decal never lightens, qa raises no coplanar finding and no page error; looked at the pair, the pad sits centred under the cube. Re-render of out/2026-12-24/slides with the new akthree.js: the six GPU frames (01, 03, 04, 05, 06, 09) are pixel-identical to the shipped renders (max diff 0); qa 0 fails, the same two motif warns as the shipped machine_qa; examples/demo-deck qa 0 fails.",
    "rollback": "revert the upgrade(2026-12-24) commit",
-   "commit": ""
+   "commit": "389491ef5"
   },
   {
    "run_date": "2026-12-24",
@@ -4339,7 +4339,7 @@
    ],
    "verification": "python3 scripts/director_room.py --self-test passed, new case 'a plan changed before its animatic is measured is accepted in round animatic, no round spent'; tests/test_owner_rules.py 37 passed.",
    "rollback": "revert the upgrade(2026-12-24) commit",
-   "commit": ""
+   "commit": "389491ef5"
   }
  ],
  "scan_log": [
