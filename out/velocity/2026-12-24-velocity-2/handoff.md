@@ -34,3 +34,8 @@ lines_sha256 (scene_plan.sha_of): 0dbb7b2c25584099fee0240aac2fd06d4d0ad7d9103369
 
 ## Gemini takes left
 reel_voice.spent('2026-12-24-velocity-2') = (0, 0): 18 for this post. No take spent.
+
+## Fact-check signature
+- NOT SIGNED. Line 2 changed (FACT) to "But current controls must be modified to synchronize with the base's coal-fired heat and power plant." because C35 verbatim reads "modification of current controls", not "new controls" (16 words, total now 94). Line 6 line_claims remapped to [C32] alone (C32 already says 2 p.m. Alaska time), so every id is on brief.json's signed list. Lines 1, 3, 4, 5, 6 pass as written.
+- Lint and sha NOT run: the fact-checker session had no shell tool. The old sha 0dbb7b2c25584099fee0240aac2fd06d4d0ad7d9103369d12e5d258257b58134 is void for the new line 2. open_flags in narration.json records this.
+- To close it, run `reel_voice.py --lint ... --film` and `scene_plan.sha_of` on the new lines, then the fact-checker signs {"by": "fact-checker", "lines_sha256": "<new sha>", "open_flags": []}. No Gemini take spent.

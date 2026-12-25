@@ -36,3 +36,8 @@ lines_sha256 (scene_plan.sha_of): d86c0016a63f1d8fd8ec91763a9a40b2b203d94b3584d8
 
 ## Gemini takes left
 reel_voice.spent('2026-12-24-velocity-3') = (0, 0) in the worktree: 18 for this post. No take spent.
+
+## Fact-check signature
+- NOT SIGNED. Every fact is approved, but lint and sha_of were not run because this session had no shell. fact_check.by is empty and open_flags says what to run.
+- Lines changed: L3 "aerial imaging company" became "geospatial data company" (C02 verbatim; "aerial imaging" was only in a NatGeo paraphrase). L6 became "But the proposed Part one oh eight rule could open routine flights beyond visual line of sight." ("depend on" went past C13, which says routine BVLOS "could open" opportunities.) Each line is 16 words, the script is now 93 words, and L1, L2, L4 and L5 are unchanged.
+- sha: d86c0016... is out of date. Compute the new one with scene_plan.sha_of after lint --film is clean, then sign.

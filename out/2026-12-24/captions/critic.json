@@ -1,0 +1,21 @@
+{
+  "winner": "A",
+  "verdicts": {
+    "A": {
+      "passes": true,
+      "fails": []
+    },
+    "B": {
+      "passes": false,
+      "fails": [
+        "ANTI-TEMPLATE: the deck summary opens 'The slides set ... beside ...'. The 2026-12-03 ledger entry (No.131, inside the last 12) burns that exact construction as a deck summary opener.",
+        "COMMITTED CRAFT: COUNTDOWN is only gestured at. The January 15th deadline shows up once in paragraph three and once more in a line about paper having a closing time. Nothing counts down and time doesn't organize the caption. Read for what it actually is, the shape is absurd detail followed by a parts list.",
+        "TRUE AND SPECIFIC: 'Only the platform and six old pipelines exist' says the floating storage and regasification unit doesn't exist anywhere. C26 and C27 only say it would be moored there, and C26's notes describe it as an internationally flagged vessel, so nothing supports saying it doesn't exist.",
+        "TRUE AND SPECIFIC: the close asks who should have to explain the bigger operating number. That treats C30 as an anomaly that needs explaining, which breaks the story lock to give the two figures as FERC gives them and not explain them. The hook also drops C30's 'of land and seabed', so '421 used to build it' reads as land only."
+      ]
+    }
+  },
+  "one_fix": "Replace 'Nothing on the second list is built yet.' with 'Every line on the second list is still a plan.' No claim says the floating storage and regasification unit is unbuilt. C27 only says it would be moored there, and an internationally flagged unit may already exist as a vessel. Every item on the second list is written as a 'would' in C27 and C28, so 'still a plan' is fully supported. The change adds 6 characters, about 846 total, and the comma count stays the same.",
+  "if_neither": "",
+  "deck_summary": "The slides show the site on a real Cook Inlet map, the anchor spread to scale, old and new pipe in one section and FERC's two acreage figures."
+}
