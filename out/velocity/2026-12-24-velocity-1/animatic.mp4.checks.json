@@ -1,0 +1,100 @@
+{
+ "sha256": "cd37c70da9a6e79cd5479693253f7cab96444bff2897a6a32851a5e15156b1ae",
+ "sound_check": {
+  "check": "sound_check",
+  "version": 3,
+  "file": "out/velocity/2026-12-24-velocity-1/animatic.mp4",
+  "voice_only": false,
+  "verdict": "pass",
+  "failures": [],
+  "measurements": {
+   "seconds": 38.72,
+   "integrated_lufs": -16.0,
+   "lra": 2.7,
+   "true_peak_dbtp": -3.6,
+   "narrated": true,
+   "lufs_target": -16.0,
+   "short_term_max_lufs": -14.1,
+   "first_second_lufs": -15.6,
+   "first_1_5_seconds_lufs": -14.3,
+   "longest_silence_seconds": 0.0,
+   "voice_map": "voice stem",
+   "voiced_seconds": 34.7,
+   "voiced_span": [
+    0.18,
+    37.22
+   ],
+   "bed_first_80_lufs": -19.3,
+   "bed_last_20_lufs": -19.2,
+   "bed_jump_db": 0.1,
+   "bed_read_from": "quietest tenth",
+   "voice_stem_matched_seconds": 34.7,
+   "voice_lufs_while_speaking": -15.8,
+   "music_lufs_while_speaking": -38.1,
+   "voice_over_music_db": 22.3,
+   "music_in_pauses_lufs": -28.9,
+   "pause_music_under_voice_db": 13.1
+  },
+  "thresholds": {
+   "lufs": [
+    -17.0,
+    -15.0
+   ],
+   "max_true_peak": -1.0,
+   "first_second_min_lufs": -30.0,
+   "silence_lufs": -40.0,
+   "max_silence_seconds": 1.2,
+   "max_bed_jump_db": 6.0,
+   "voice_over_music_db": [
+    21.0,
+    26.0
+   ],
+   "pause_music_under_voice_db": 8.0
+  }
+ },
+ "motion_check": {
+  "check": "motion_check",
+  "version": 3,
+  "file": "out/velocity/2026-12-24-velocity-1/animatic.mp4",
+  "kind": "film",
+  "verdict": "pass",
+  "failures": [],
+  "measurements": {
+   "seconds_sampled": 38.5,
+   "samples": 77,
+   "mean_frame_change": 15.3,
+   "mean_change_after_pan_zoom": 15.57,
+   "cuts": 9,
+   "compositions": 10,
+   "composition_seconds": [
+    3.0,
+    5.0,
+    5.0,
+    1.5,
+    3.5,
+    2.5,
+    4.5,
+    6.0,
+    3.0,
+    4.5
+   ],
+   "dominant_share": 0.156,
+   "live_motion_median": 0.0521,
+   "live_motion_mean": 0.0666,
+   "black_seconds": 0.0,
+   "opening_first_frame_black": false,
+   "opening_first_second_motion": 0.0456,
+   "opening_live_motion_median": 0.057
+  },
+  "thresholds": {
+   "min_compositions": 3,
+   "min_shot_seconds": 1.5,
+   "max_dominant_share": 0.5,
+   "min_live_motion_median_film": 0.04,
+   "opening_seconds": 3.0,
+   "opening_first_second_min": 0.02,
+   "opening_live_motion_median_min": 0.03
+  },
+  "contact_sheet": "out/velocity/2026-12-24-velocity-1/animatic.mp4.sheet.jpg"
+ }
+}

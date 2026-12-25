@@ -1,54 +1,59 @@
 {
-  "lines": [
-    "Above Glacier View, an estimated hundred thirty million cubic yards of unstable rock loom over the town.",
-    "But a collapse could destroy the community's highway access and interrupt its essential utilities.",
-    "So in twenty twenty three, geologist Bretwood Higman contacted Corax, a Glacier View geospatial data company.",
-    "Now researchers Higman recruited have covered the slopes with GPS sensors and flown drone surveys.",
-    "Still, Corax's Bill Billmeier is interested in remotely operated drone docking stations near unstable mountains.",
-    "But the proposed Part one oh eight rule could open routine flights beyond visual line of sight."
+ "lines": [
+  "Glacier View faces a hundred thirty million cubic yards of unstable rock, by one estimate.",
+  "But a collapse could destroy its highway access and cut its utilities.",
+  "So in twenty twenty three, geologist Bretwood Higman contacted Corax, a local data company.",
+  "Researchers Higman recruited covered the slopes with GPS sensors and flew drone surveys.",
+  "Still, Corax's Bill Billmeier is interested in remote drone docks near unstable mountains.",
+  "But the proposed Part one oh eight rule could open routine flights beyond visual line of sight."
+ ],
+ "hook_options": [
+  "Glacier View faces a hundred thirty million cubic yards of unstable rock, by one estimate.",
+  "Above Glacier View, an estimated hundred thirty million cubic yards of unstable rock loom over the town.",
+  "An estimated hundred thirty million cubic yards of unstable rock sit on a mountain above Glacier View.",
+  "Above Glacier View, Alaska, a slumping mountain holds an estimated hundred thirty million cubic yards of rock."
+ ],
+ "hook_who": "Glacier View",
+ "hook_stake": "hundred thirty million",
+ "pause_before_s": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0.55
+ ],
+ "fact_check": {
+  "by": "fact-checker",
+  "lines_sha256": "049b6da8dda1ef6d411ac59204e982b5363cab5575477336695f8e6722b3df45",
+  "open_flags": []
+ },
+ "voice": "Sulafat",
+ "pronunciations": {
+  "Bretwood Higman": "BRETwood HIGman: the first name Bretwood is ONE word, like Brentwood without the n, then the surname Higman",
+  "Billmeier": "BILL-my-er",
+  "Corax": "KOR-ax",
+  "docks": "DOCKS, as in boat docks, a crisp k sound"
+ },
+ "line_claims": [
+  [
+   "C04"
   ],
-  "hook_options": [
-    "Above Glacier View, an estimated hundred thirty million cubic yards of unstable rock loom over the town.",
-    "An estimated hundred thirty million cubic yards of unstable rock sit on a mountain above Glacier View.",
-    "Above Glacier View, Alaska, a slumping mountain holds an estimated hundred thirty million cubic yards of rock."
+  [
+   "C05"
   ],
-  "hook_who": "Glacier View",
-  "hook_stake": "hundred thirty million",
-  "pause_before_s": [
-    0,
-    0,
-    0,
-    0,
-    0,
-    0.7
+  [
+   "C03",
+   "C02"
   ],
-  "fact_check": {
-    "by": "fact-checker",
-    "lines_sha256": "b5d950134c36e5103b907252a3031b3365ffcb9db47502b72a278c82ee8dd7e4",
-    "open_flags": []
-  },
-  "voice": "Sulafat",
-  "pronunciations": {},
-  "line_claims": [
-    [
-      "C04",
-      "C07"
-    ],
-    [
-      "C05"
-    ],
-    [
-      "C03",
-      "C02"
-    ],
-    [
-      "C14"
-    ],
-    [
-      "C11"
-    ],
-    [
-      "C13"
-    ]
+  [
+   "C14"
+  ],
+  [
+   "C11"
+  ],
+  [
+   "C13"
   ]
+ ]
 }

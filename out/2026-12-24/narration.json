@@ -14,8 +14,24 @@
   ],
   "hook_who": "Cook Inlet",
   "hook_stake": "seafloor",
-  "pause_before_s": [0, 0, 0, 0, 0, 0.7],
+  "pause_before_s": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0.6
+  ],
   "voice": "Sulafat",
-  "pronunciations": {"Osprey": "OSS-pree", "Foreland": "FOR-lund", "FERC": "furk", "LNG": "L N G"},
-  "fact_check": {"by": "fact-checker", "lines_sha256": "6c59a0b96ebfac4688917825bf039e9a8090e35c15e910f7b199b45a0a04d675", "open_flags": []}
+  "pronunciations": {
+    "Osprey": "OSS-pree",
+    "Foreland": "FOR-lund",
+    "FERC": "furk",
+    "LNG": "L N G"
+  },
+  "fact_check": {
+    "by": "fact-checker",
+    "lines_sha256": "6c59a0b96ebfac4688917825bf039e9a8090e35c15e910f7b199b45a0a04d675",
+    "open_flags": []
+  }
 }

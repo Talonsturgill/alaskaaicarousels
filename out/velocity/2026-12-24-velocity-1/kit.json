@@ -1,0 +1,330 @@
+{
+ "scenes": {
+  "map": {
+   "set": "office",
+   "set_args": {},
+   "actors": [],
+   "props": [
+    {
+     "id": "mark",
+     "type": "chip",
+     "x": -600,
+     "y": -600,
+     "args": {
+      "text": "OHV",
+      "fill": "#E2563E"
+     }
+    }
+   ],
+   "events": [
+    {
+     "prop": "mark",
+     "act": "show",
+     "at": {
+      "line": "l1",
+      "word": "seventy"
+     }
+    },
+    {
+     "prop": "mark",
+     "act": "show",
+     "at": {
+      "line": "l6",
+      "word": "February"
+     }
+    }
+   ]
+  },
+  "doc": {
+   "set": "office",
+   "set_args": {},
+   "actors": [],
+   "props": [
+    {
+     "id": "mark",
+     "type": "chip",
+     "x": -600,
+     "y": -600,
+     "args": {
+      "text": "OHV",
+      "fill": "#E2563E"
+     }
+    }
+   ],
+   "events": [
+    {
+     "prop": "mark",
+     "act": "show",
+     "at": {
+      "line": "l1",
+      "word": "proposed"
+     }
+    },
+    {
+     "prop": "mark",
+     "act": "show",
+     "at": {
+      "line": "l2",
+      "word": "definition"
+     }
+    },
+    {
+     "prop": "mark",
+     "act": "show",
+     "at": {
+      "line": "l3",
+      "word": "proposal"
+     }
+    }
+   ]
+  },
+  "s2b": {
+   "set": "office",
+   "set_args": {},
+   "actors": [],
+   "props": [
+    {
+     "id": "mark",
+     "type": "chip",
+     "x": -600,
+     "y": -600,
+     "args": {
+      "text": "OHV",
+      "fill": "#E2563E"
+     }
+    }
+   ],
+   "events": [
+    {
+     "prop": "mark",
+     "act": "show",
+     "at": {
+      "line": "l2",
+      "word": "unmanned"
+     }
+    }
+   ]
+  },
+  "s3a": {
+   "set": "office",
+   "set_args": {},
+   "actors": [],
+   "props": [
+    {
+     "id": "mark",
+     "type": "chip",
+     "x": -600,
+     "y": -600,
+     "args": {
+      "text": "OHV",
+      "fill": "#E2563E"
+     }
+    }
+   ],
+   "events": [
+    {
+     "prop": "mark",
+     "act": "show",
+     "at": {
+      "line": "l3",
+      "word": "self-driving"
+     }
+    }
+   ]
+  },
+  "s4a": {
+   "set": "office",
+   "set_args": {},
+   "actors": [],
+   "props": [
+    {
+     "id": "mark",
+     "type": "chip",
+     "x": -600,
+     "y": -600,
+     "args": {
+      "text": "OHV",
+      "fill": "#E2563E"
+     }
+    }
+   ],
+   "events": [
+    {
+     "prop": "mark",
+     "act": "show",
+     "at": {
+      "line": "l4",
+      "word": "seven"
+     }
+    }
+   ]
+  },
+  "s4b": {
+   "set": "office",
+   "set_args": {},
+   "actors": [],
+   "props": [
+    {
+     "id": "mark",
+     "type": "chip",
+     "x": -600,
+     "y": -600,
+     "args": {
+      "text": "OHV",
+      "fill": "#E2563E"
+     }
+    }
+   ],
+   "events": [
+    {
+     "prop": "mark",
+     "act": "show",
+     "at": {
+      "line": "l4",
+      "word": "emergency",
+      "occurrence": 2
+     }
+    }
+   ]
+  },
+  "s5a": {
+   "set": "office",
+   "set_args": {},
+   "actors": [],
+   "props": [
+    {
+     "id": "mark",
+     "type": "chip",
+     "x": -600,
+     "y": -600,
+     "args": {
+      "text": "OHV",
+      "fill": "#E2563E"
+     }
+    }
+   ],
+   "events": [
+    {
+     "prop": "mark",
+     "act": "show",
+     "at": {
+      "line": "l5",
+      "word": "email"
+     }
+    }
+   ]
+  },
+  "s5b": {
+   "set": "office",
+   "set_args": {},
+   "actors": [],
+   "props": [
+    {
+     "id": "mark",
+     "type": "chip",
+     "x": -600,
+     "y": -600,
+     "args": {
+      "text": "OHV",
+      "fill": "#E2563E"
+     }
+    }
+   ],
+   "events": [
+    {
+     "prop": "mark",
+     "act": "show",
+     "at": {
+      "line": "l5",
+      "word": "Corporations"
+     }
+    }
+   ]
+  },
+  "s6a": {
+   "set": "office",
+   "set_args": {},
+   "actors": [],
+   "props": [
+    {
+     "id": "mark",
+     "type": "chip",
+     "x": -600,
+     "y": -600,
+     "args": {
+      "text": "OHV",
+      "fill": "#E2563E"
+     }
+    }
+   ],
+   "events": [
+    {
+     "prop": "mark",
+     "act": "show",
+     "at": {
+      "line": "l6",
+      "word": "rides"
+     }
+    }
+   ]
+  }
+ },
+ "shots": {
+  "s1a": {
+   "scene": "map",
+   "component": "V1Ohv"
+  },
+  "s1b": {
+   "scene": "doc",
+   "component": "V1Ohv"
+  },
+  "s2a": {
+   "scene": "doc",
+   "component": "V1Ohv"
+  },
+  "s2b": {
+   "scene": "s2b",
+   "component": "V1Ohv"
+  },
+  "s3a": {
+   "scene": "s3a",
+   "component": "V1Ohv"
+  },
+  "s3b": {
+   "scene": "doc",
+   "component": "V1Ohv"
+  },
+  "s4a": {
+   "scene": "s4a",
+   "component": "V1Ohv"
+  },
+  "s4b": {
+   "scene": "s4b",
+   "component": "V1Ohv"
+  },
+  "s5a": {
+   "scene": "s5a",
+   "component": "V1Ohv"
+  },
+  "s5b": {
+   "scene": "s5b",
+   "component": "V1Ohv"
+  },
+  "s6a": {
+   "scene": "s6a",
+   "component": "V1Ohv"
+  },
+  "s6b": {
+   "scene": "map",
+   "component": "V1Ohv"
+  }
+ },
+ "captions": true,
+ "tag": "ILLUSTRATION",
+ "grade": {
+  "warmth": 0.04,
+  "vignette": 0.4,
+  "grain": 0.04,
+  "bloom": 0.3
+ }
+}

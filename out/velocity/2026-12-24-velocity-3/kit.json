@@ -1,0 +1,398 @@
+{
+ "scenes": {
+  "slope": {
+   "set": "office",
+   "set_args": {},
+   "actors": [],
+   "props": [
+    {
+     "id": "mark",
+     "type": "chip",
+     "x": -600,
+     "y": -600,
+     "args": {
+      "text": "SLOPE",
+      "fill": "#E2563E"
+     }
+    }
+   ],
+   "events": [
+    {
+     "prop": "mark",
+     "act": "show",
+     "at": {
+      "line": "l1",
+      "word": "million"
+     }
+    },
+    {
+     "prop": "mark",
+     "act": "show",
+     "at": {
+      "line": "l6",
+      "word": "beyond"
+     }
+    }
+   ]
+  },
+  "rockface": {
+   "set": "office",
+   "set_args": {},
+   "actors": [],
+   "props": [
+    {
+     "id": "mark",
+     "type": "chip",
+     "x": -600,
+     "y": -600,
+     "args": {
+      "text": "SLOPE",
+      "fill": "#E2563E"
+     }
+    }
+   ],
+   "events": [
+    {
+     "prop": "mark",
+     "act": "show",
+     "at": {
+      "line": "l1",
+      "word": "unstable"
+     }
+    }
+   ]
+  },
+  "slide": {
+   "set": "office",
+   "set_args": {},
+   "actors": [],
+   "props": [
+    {
+     "id": "mark",
+     "type": "chip",
+     "x": -600,
+     "y": -600,
+     "args": {
+      "text": "SLOPE",
+      "fill": "#E2563E"
+     }
+    }
+   ],
+   "events": [
+    {
+     "prop": "mark",
+     "act": "show",
+     "at": {
+      "line": "l2",
+      "word": "collapse"
+     }
+    }
+   ]
+  },
+  "roadmap": {
+   "set": "office",
+   "set_args": {},
+   "actors": [],
+   "props": [
+    {
+     "id": "mark",
+     "type": "chip",
+     "x": -600,
+     "y": -600,
+     "args": {
+      "text": "SLOPE",
+      "fill": "#E2563E"
+     }
+    }
+   ],
+   "events": [
+    {
+     "prop": "mark",
+     "act": "show",
+     "at": {
+      "line": "l2",
+      "word": "access"
+     }
+    }
+   ]
+  },
+  "calendar": {
+   "set": "office",
+   "set_args": {},
+   "actors": [],
+   "props": [
+    {
+     "id": "mark",
+     "type": "chip",
+     "x": -600,
+     "y": -600,
+     "args": {
+      "text": "SLOPE",
+      "fill": "#E2563E"
+     }
+    }
+   ],
+   "events": [
+    {
+     "prop": "mark",
+     "act": "show",
+     "at": {
+      "line": "l3",
+      "word": "three"
+     }
+    }
+   ]
+  },
+  "field": {
+   "set": "office",
+   "set_args": {},
+   "actors": [],
+   "props": [
+    {
+     "id": "mark",
+     "type": "chip",
+     "x": -600,
+     "y": -600,
+     "args": {
+      "text": "SLOPE",
+      "fill": "#E2563E"
+     }
+    }
+   ],
+   "events": [
+    {
+     "prop": "mark",
+     "act": "show",
+     "at": {
+      "line": "l3",
+      "word": "contacted"
+     }
+    }
+   ]
+  },
+  "hangar": {
+   "set": "office",
+   "set_args": {},
+   "actors": [],
+   "props": [
+    {
+     "id": "mark",
+     "type": "chip",
+     "x": -600,
+     "y": -600,
+     "args": {
+      "text": "SLOPE",
+      "fill": "#E2563E"
+     }
+    }
+   ],
+   "events": [
+    {
+     "prop": "mark",
+     "act": "show",
+     "at": {
+      "line": "l3",
+      "word": "Corax"
+     }
+    }
+   ]
+  },
+  "crew": {
+   "set": "office",
+   "set_args": {},
+   "actors": [],
+   "props": [
+    {
+     "id": "mark",
+     "type": "chip",
+     "x": -600,
+     "y": -600,
+     "args": {
+      "text": "SLOPE",
+      "fill": "#E2563E"
+     }
+    }
+   ],
+   "events": [
+    {
+     "prop": "mark",
+     "act": "show",
+     "at": {
+      "line": "l4",
+      "word": "recruited"
+     }
+    }
+   ]
+  },
+  "survey": {
+   "set": "office",
+   "set_args": {},
+   "actors": [],
+   "props": [
+    {
+     "id": "mark",
+     "type": "chip",
+     "x": -600,
+     "y": -600,
+     "args": {
+      "text": "SLOPE",
+      "fill": "#E2563E"
+     }
+    }
+   ],
+   "events": [
+    {
+     "prop": "mark",
+     "act": "show",
+     "at": {
+      "line": "l4",
+      "word": "drone"
+     }
+    }
+   ]
+  },
+  "billmeier": {
+   "set": "office",
+   "set_args": {},
+   "actors": [],
+   "props": [
+    {
+     "id": "mark",
+     "type": "chip",
+     "x": -600,
+     "y": -600,
+     "args": {
+      "text": "SLOPE",
+      "fill": "#E2563E"
+     }
+    }
+   ],
+   "events": [
+    {
+     "prop": "mark",
+     "act": "show",
+     "at": {
+      "line": "l5",
+      "word": "interested"
+     }
+    }
+   ]
+  },
+  "dock": {
+   "set": "office",
+   "set_args": {},
+   "actors": [],
+   "props": [
+    {
+     "id": "mark",
+     "type": "chip",
+     "x": -600,
+     "y": -600,
+     "args": {
+      "text": "SLOPE",
+      "fill": "#E2563E"
+     }
+    }
+   ],
+   "events": [
+    {
+     "prop": "mark",
+     "act": "show",
+     "at": {
+      "line": "l5",
+      "word": "docks"
+     }
+    }
+   ]
+  },
+  "rule": {
+   "set": "office",
+   "set_args": {},
+   "actors": [],
+   "props": [
+    {
+     "id": "mark",
+     "type": "chip",
+     "x": -600,
+     "y": -600,
+     "args": {
+      "text": "SLOPE",
+      "fill": "#E2563E"
+     }
+    }
+   ],
+   "events": [
+    {
+     "prop": "mark",
+     "act": "show",
+     "at": {
+      "line": "l6",
+      "word": "proposed"
+     }
+    }
+   ]
+  }
+ },
+ "shots": {
+  "s1a": {
+   "scene": "slope",
+   "component": "V3Slope"
+  },
+  "s1b": {
+   "scene": "rockface",
+   "component": "V3Slope"
+  },
+  "s2a": {
+   "scene": "slide",
+   "component": "V3Slope"
+  },
+  "s2b": {
+   "scene": "roadmap",
+   "component": "V3Slope"
+  },
+  "s3a": {
+   "scene": "calendar",
+   "component": "V3Slope"
+  },
+  "s3b": {
+   "scene": "field",
+   "component": "V3Slope"
+  },
+  "s3c": {
+   "scene": "hangar",
+   "component": "V3Slope"
+  },
+  "s4a": {
+   "scene": "crew",
+   "component": "V3Slope"
+  },
+  "s4b": {
+   "scene": "survey",
+   "component": "V3Slope"
+  },
+  "s5a": {
+   "scene": "billmeier",
+   "component": "V3Slope"
+  },
+  "s5b": {
+   "scene": "dock",
+   "component": "V3Slope"
+  },
+  "s6a": {
+   "scene": "rule",
+   "component": "V3Slope"
+  },
+  "s6b": {
+   "scene": "slope",
+   "component": "V3Slope"
+  }
+ },
+ "captions": true,
+ "tag": "ILLUSTRATION",
+ "grade": {
+  "warmth": 0.04,
+  "vignette": 0.4,
+  "grain": 0.04,
+  "bloom": 0.3
+ }
+}

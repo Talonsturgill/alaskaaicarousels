@@ -1,0 +1,188 @@
+{
+ "scenes": {
+  "room": {
+   "set": "office",
+   "set_args": {},
+   "actors": [],
+   "props": [
+    {
+     "id": "k",
+     "type": "chip",
+     "x": -600,
+     "y": -600,
+     "args": {
+      "text": "k"
+     }
+    }
+   ],
+   "events": [
+    {
+     "prop": "k",
+     "act": "show",
+     "at": {
+      "line": "l1",
+      "word": "thirty"
+     }
+    },
+    {
+     "prop": "k",
+     "act": "show",
+     "at": {
+      "line": "l1",
+      "word": "seafloor"
+     }
+    },
+    {
+     "prop": "k",
+     "act": "show",
+     "at": {
+      "line": "l1",
+      "word": "acres"
+     }
+    },
+    {
+     "prop": "k",
+     "act": "show",
+     "at": {
+      "line": "l2",
+      "word": "scoping"
+     }
+    },
+    {
+     "prop": "k",
+     "act": "show",
+     "at": {
+      "line": "l2",
+      "word": "sixteenth"
+     }
+    },
+    {
+     "prop": "k",
+     "act": "show",
+     "at": {
+      "line": "l3",
+      "word": "Platform"
+     }
+    },
+    {
+     "prop": "k",
+     "act": "show",
+     "at": {
+      "line": "l3",
+      "word": "miles"
+     }
+    },
+    {
+     "prop": "k",
+     "act": "show",
+     "at": {
+      "line": "l4",
+      "word": "pipelines"
+     }
+    },
+    {
+     "prop": "k",
+     "act": "show",
+     "at": {
+      "line": "l4",
+      "word": "ashore"
+     }
+    },
+    {
+     "prop": "k",
+     "act": "show",
+     "at": {
+      "line": "l5",
+      "word": "miles"
+     }
+    },
+    {
+     "prop": "k",
+     "act": "show",
+     "at": {
+      "line": "l5",
+      "word": "inch"
+     }
+    },
+    {
+     "prop": "k",
+     "act": "show",
+     "at": {
+      "line": "l6",
+      "word": "planned"
+     }
+    },
+    {
+     "prop": "k",
+     "act": "show",
+     "at": {
+      "line": "l6",
+      "word": "comments"
+     }
+    }
+   ]
+  }
+ },
+ "shots": {
+  "s1-a": {
+   "scene": "room",
+   "component": "V143Mooring"
+  },
+  "s1-b": {
+   "scene": "room",
+   "component": "V143Seabed"
+  },
+  "s1-c": {
+   "scene": "room",
+   "component": "V143Mooring"
+  },
+  "s2-a": {
+   "scene": "room",
+   "component": "V143Notice"
+  },
+  "s2-b": {
+   "scene": "room",
+   "component": "V143Notice"
+  },
+  "s3-a": {
+   "scene": "room",
+   "component": "V143Platform"
+  },
+  "s3-b": {
+   "scene": "room",
+   "component": "V143Map"
+  },
+  "s4-a": {
+   "scene": "room",
+   "component": "V143Lines"
+  },
+  "s4-b": {
+   "scene": "room",
+   "component": "V143Lines"
+  },
+  "s5-a": {
+   "scene": "room",
+   "component": "V143NewPipe"
+  },
+  "s5-b": {
+   "scene": "room",
+   "component": "V143NewPipe"
+  },
+  "s6-a": {
+   "scene": "room",
+   "component": "V143Mooring"
+  },
+  "s6-b": {
+   "scene": "room",
+   "component": "V143Mooring"
+  }
+ },
+ "captions": true,
+ "tag": "ILLUSTRATION",
+ "grade": {
+  "warmth": 0.0,
+  "vignette": 0.45,
+  "grain": 0.04,
+  "bloom": 0.3
+ }
+}

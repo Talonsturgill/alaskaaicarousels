@@ -1,0 +1,119 @@
+{
+  "path": "out/velocity/2026-12-24-velocity-1/reel.mp4",
+  "seconds": 38.7,
+  "width": 1080,
+  "height": 1920,
+  "film": "out/velocity/2026-12-24-velocity-1/silent.mp4",
+  "slides": 0,
+  "starts": [
+    0.15,
+    6.27,
+    12.89,
+    18.06,
+    25.13,
+    30.86
+  ],
+  "audio": true,
+  "music": "Walking In Like You Own The Place",
+  "track_id": "punch_deck_walking_in",
+  "music_log": "kept",
+  "credit": "Music \"Walking In Like You Own The Place\" by Punch Deck (Punch Deck) / Licensed under CC BY 4.0, creativecommons.org/licenses/by/4.0 / Trimmed and mixed for this video",
+  "credit_drawn": true,
+  "credit_from_s": 37.13,
+  "credit_drawn_text": "Music \"Walking In Like You Own The Place\" by Punch Deck / Punch Deck, CC BY 4.0, trimmed",
+  "voice": "Sulafat via gemini-3.1-flash-tts-preview",
+  "narration_source": "out/velocity/2026-12-24-velocity-1/narration.json",
+  "narration": [
+    "Alaska riders on seventy million acres of BLM land face a new proposed federal vehicle rule.",
+    "But the definition BLM filed December twenty third covers any manned and unmanned motorized vehicle.",
+    "That means unmanned and self-driving vehicles are among the machines the proposal addresses.",
+    "Yet the definition lists seven exclusions, including emergency vehicles in emergency use and powered wheelchairs.",
+    "Now BLM says it will email about two hundred Alaska Native Corporations to offer consultation.",
+    "Still, any Alaskan who rides, flies or works this land can comment until February twenty sixth."
+  ],
+  "heard": [
+    "Alaska riders on 70 million acres of BLM land face a new proposed federal vehicle rule.",
+    "But the Definition BLM filed December 23rd covers any manned and unmanned motorized vehicle.",
+    "That means unmanned and self-driving vehicles are among the machines the proposal addresses.",
+    "Yet the definition lists seven exclusions, including emergency vehicles in emergency use and powered wheelchairs.",
+    "Now BLM says it will email about 200 Alaska Native corporations to offer consultation.",
+    "Still, any Alaskan who rides, flies, or works this land can comment until February 26th."
+  ],
+  "voice_seconds": 35.23,
+  "voice_lufs": -15.8,
+  "music_under_voice_lufs": -38.8,
+  "music_in_pauses_lufs": -43.7,
+  "voice_over_music_db": 23.0,
+  "bed_offset_seconds": 135.8,
+  "real_ending": true,
+  "drop_at_s": null,
+  "duck_db": -4.9,
+  "pause_under_voice_db": 27.9,
+  "voiced": [
+    [
+      0.18,
+      5.92
+    ],
+    [
+      6.28,
+      12.54
+    ],
+    [
+      12.9,
+      17.7
+    ],
+    [
+      18.16,
+      24.78
+    ],
+    [
+      25.16,
+      30.1
+    ],
+    [
+      30.88,
+      37.22
+    ]
+  ],
+  "effects": 6,
+  "sound_check": "pass",
+  "motion_check": "pass",
+  "contact_sheet": "out/velocity/2026-12-24-velocity-1/reel.mp4.sheet.jpg",
+  "motion": {
+    "seconds_sampled": 38.5,
+    "samples": 77,
+    "mean_frame_change": 15.3,
+    "mean_change_after_pan_zoom": 15.73,
+    "cuts": 9,
+    "compositions": 10,
+    "composition_seconds": [
+      3.0,
+      5.0,
+      5.0,
+      1.5,
+      3.5,
+      2.5,
+      4.5,
+      6.0,
+      3.0,
+      4.5
+    ],
+    "dominant_share": 0.156,
+    "live_motion_median": 0.0521,
+    "live_motion_mean": 0.0674,
+    "black_seconds": 0.0,
+    "opening_first_frame_black": false,
+    "opening_first_second_motion": 0.0456,
+    "opening_live_motion_median": 0.057
+  },
+  "sound": {
+    "integrated_lufs": -16.0,
+    "true_peak_dbtp": -3.2,
+    "first_second_lufs": -15.6,
+    "longest_silence_seconds": 0.0,
+    "bed_jump_db": 0.1,
+    "voice_over_music_db": 22.1
+  },
+  "lufs": -16.0,
+  "sha256": "469ed3a5b63e9d19e5e07e601b1a720993b5a5acdc82e35117a2c094ea1bb657"
+}

@@ -1,0 +1,186 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#050B14}
+canvas#art{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:1}
+.abs{position:absolute;z-index:3}
+.mon{font-family:"JetBrains Mono",monospace;font-weight:500;text-transform:uppercase;letter-spacing:0.08em;font-variant-numeric:tabular-nums}
+.counter{right:80px;top:72px;font-size:28px;line-height:28px;color:#A9B6C2}
+.foot{left:80px;top:1284px;font-size:20px;line-height:20px;color:#46545F;text-transform:none;letter-spacing:0.04em}
+.ticker{left:80px;top:1240px;font-size:28px;line-height:28px;color:#FFC72C}
+.tag{left:80px;top:1206px;font-size:20px;line-height:20px;color:#A9B6C2}
+.rl{top:1124px;font-size:28px;line-height:28px;color:#A9B6C2}
+h2{left:80px;top:104px;width:920px;font-family:"Archivo",sans-serif;font-stretch:112%;font-weight:640;font-size:72px;line-height:1.02;letter-spacing:-0.02em;color:#F4F8FF}
+.body{left:80px;top:268px;width:920px;font-family:"Archivo",sans-serif;font-stretch:100%;font-weight:420;font-size:34px;line-height:1.36;color:#DCE4EC}
+.lg{font-size:28px;line-height:28px;color:#F4F8FF;padding:3px 6px;background:rgba(5,11,20,0.8)}
+</style></head>
+<body data-ink='[{"hex":"#FFC72C","means":"the open comment window","state":"present"}]'
+ data-scale='[{"what":"the route rail on the plinth edge","axis":"x","unit":"miles","from":[80,0],"to":[1000,11.4],"band":[1090,1118],"marks":[{"at":80,"means":"the Osprey Platform, where the route starts"}]}]'>
+<canvas id="art" width="2160" height="2700"></canvas>
+<h2 class="abs" id="hl">The platform is already there.<br>The ship is not.</h2>
+<p class="abs body" id="bd">The Osprey Platform is existing steel. The floating unit, its up to 30 drag-embedment anchors and about 250 acres of anchored seafloor are still on paper.</p>
+<div class="abs mon lg" id="g-steel">There now</div>
+<div class="abs mon lg" id="g-white">On paper only</div>
+<div class="abs mon lg" id="g-acres">About 250 acres</div>
+<div class="abs mon rl" style="left:88px">Platform</div>
+<div class="abs mon tag" data-decorative>Anchor spread, area to scale, layout schematic</div>
+<div class="abs mon ticker">Comments close January 15th</div>
+<div class="abs mon counter">03 / 09</div>
+<div class="abs mon foot" data-decorative>alaskaaihq.com</div>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/aktype.js"></script>
+<script src="@@ASSETS@@/js/akpost.js"></script>
+<script src="@@ASSETS@@/js/akstudy.js"></script>
+<script type="module">
+const P = AKSTUDY.PAL;
+window.renderReady = (async () => {
+  await document.fonts.ready;
+  AK.fitText(document.getElementById('hl'), { min: 48, max: 72, maxLines: 2 });
+  { const hb = document.getElementById('hl').getBoundingClientRect(); document.getElementById('bd').style.top = Math.round(hb.bottom + 18) + 'px'; }
+  const rnd = AK.rng(AKSTUDY.SEED + 3);
+  const cv = document.getElementById('art'), cx = cv.getContext('2d');
+  const THREE = await import('@@ASSETS@@/js/three.module.min.js');
+  const AKT = (await import('@@ASSETS@@/js/akthree.js')).init(THREE);
+  await new Promise(r => setTimeout(r, 0));
+  if (!AKT.webglOK()) { flat(); return true; }
+
+  const R = AKT.setup(cv, { w: 1080, h: 1350, exposure: 1.0, supersample: 3, bg: P.room });
+  AKT.frame(R, { from: [0, 1.10, 0.62], look: [0, 0, 0.01], fov: 28 });
+  const B = AKSTUDY.three(THREE, AKT);
+  B.lamp(R, { intensity: 2.6, shadowSize: 0.5, fill: 0.55, env: 1.1 });
+
+  /* THE RING IS THE ONE THING TO SCALE: 250 acres is 1,011,714 m2, radius 567.5 m; at this
+     model's 1 : 4,204 that is 0.135 model metres. Ship and platform are types, not sizes. */
+  const ACRE = 4046.86, AREA = 250 * ACRE, RREAL = Math.sqrt(AREA / Math.PI), SCALE = 4204;
+  const RM = RREAL / SCALE, CXr = 0.02, CZr = 0.02, ZF = 0.175;
+  const pl = B.plinth(R, { w: 1.3, d: 0.95, h: 0.08, zFront: ZF, texW: 2048, faceW: 4096, faceGlow: 0.9,
+    paintTop(g, W, H) {
+      const img = g.createImageData(W, H), d = img.data;
+      const pc = [(CXr / 1.3 + 0.5) * W, ((CZr - (ZF - 0.95)) / 0.95) * H], Rp = 0.36 / 1.3 * W;
+      for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+        const r = Math.hypot(x - pc[0], y - pc[1]) / Rp, m = Math.pow(2, -3 * r * r);
+        const tex = AK.warp2 ? AK.fbm2(x * 0.004 + AK.simplex2(y * 0.002, 1.7), y * 0.006, { octaves: 5 }) : 0;
+        const k = (y * W + x) * 4, t = 0.5 + 0.5 * tex;
+        d[k] = 15 + 24 * m + 6 * t; d[k + 1] = 27 + 41 * m + 9 * t; d[k + 2] = 38 + 50 * m + 10 * t; d[k + 3] = 255;
+      }
+      g.putImageData(img, 0, 0);
+    },
+    paintFace(g, W, H) {
+      const my = y => (-y / 0.08) * H, sy0 = my(-0.045);
+      const wg = g.createLinearGradient(0, 0, 0, sy0); wg.addColorStop(0, '#4E6C6B'); wg.addColorStop(1, '#173039');
+      g.fillStyle = wg; g.fillRect(0, 0, W, sy0);
+      for (let i = 0; i < 1400; i++) { g.fillStyle = `rgba(190,214,210,${0.1 + rnd() * 0.25})`; g.beginPath(); g.arc(rnd() * W, rnd() * sy0, 0.6 + rnd() * 2, 0, 6.283); g.fill(); }
+      g.fillStyle = '#1B2833'; g.fillRect(0, sy0, W, H - sy0);
+      g.strokeStyle = 'rgba(58,74,82,0.9)'; g.lineWidth = 2;
+      for (let x = -H; x < W; x += 12) { g.beginPath(); g.moveTo(x, H); g.lineTo(x + (H - sy0), sy0); g.stroke(); }
+      /* the buried flukes of the near cluster, flush in the sediment */
+      [0.34, 0.40, 0.46, 0.53, 0.59].forEach(u => {
+        const x = u * W, t = sy0 + 8;
+        g.fillStyle = '#CCD4D9'; g.beginPath(); g.moveTo(x - 30, t); g.lineTo(x + 30, t + 2); g.lineTo(x + 10, t + 22); g.lineTo(x - 20, t + 15); g.closePath(); g.fill();
+        g.strokeStyle = '#F4F8FF'; g.lineWidth = 2.5; g.beginPath(); g.moveTo(x - 30, t); g.lineTo(x + 30, t + 2); g.stroke();
+      });
+      g.fillStyle = 'rgba(216,228,239,0.5)'; g.fillRect(0, 0, W, 2);
+    } });
+
+  /* the ring, complete and closed this time: the tease from 01 paid */
+  R.scene.add(B.ring(CXr, CZr, RM, { width: 0.0011, opacity: 0.85, dash: 0.0052, gap: 0.0032 }));
+  const ship = B.fsru({ len: 0.10 });
+  ship.position.set(CXr - 0.004, 0, CZr + 0.004); ship.rotation.y = 0.06; AKT.add(R, ship);
+  ship.updateMatrixWorld(true); AKT.contactAO(R, ship.children[0], { opacity: 0.65, spread: 1.15 });
+  const plat = B.platform({ scale: 0.62 });
+  plat.position.set(CXr + 0.072, 0, CZr - 0.032); plat.rotation.y = -0.2; AKT.add(R, plat);
+
+  const toks = B.pattern(CXr, CZr, RM, [330, 30, 150, 210], 22);
+  const legMat = new THREE.MeshStandardMaterial({ color: new THREE.Color('#E3E8EB').multiplyScalar(1.4), roughness: 0.8, emissive: new THREE.Color('#5A6670'), emissiveIntensity: 0.5 });
+  const tokMat = B.white({ roughness: 0.85 });
+  ship.updateMatrixWorld(true);
+  const fl = ship.userData.fairleads.map(f => new THREE.Vector3(f[0], f[1], f[2]).applyMatrix4(ship.matrixWorld));
+  const lead = [fl[1], fl[3], fl[2], fl[0]];
+  toks.forEach(t => {
+    const f = lead[t.quarter];
+    AKT.add(R, AKT.tube([[f.x, f.y, f.z], [(f.x + t.x) / 2, 0.0018, (f.z + t.z) / 2], [t.x, 0.0008, t.z]], 0.00042, legMat, { segments: 30, radial: 6 }), { receive: false });
+    const tk = B.token(0.0068, tokMat); tk.position.set(t.x, 0, t.z); tk.rotation.y = -t.bearing + Math.PI; AKT.add(R, tk);
+    tk.updateMatrixWorld(true); AKT.contactAO(R, tk.children[0], { opacity: 0.75, spread: 1.6 });
+  });
+
+  /* the legend cubes on the plinth lip: one steel, one white, each casting */
+  const cubeS = new THREE.Mesh(new THREE.BoxGeometry(0.018, 0.018, 0.018), B.steel({ roughness: 0.45 }));
+  const cubeW = new THREE.Mesh(new THREE.BoxGeometry(0.018, 0.018, 0.018), B.white());
+  cubeS.position.set(0.135, 0.009, 0.15); cubeW.position.set(0.205, 0.009, 0.15);
+  cubeS.rotation.y = cubeW.rotation.y = 0.32;
+  AKT.add(R, cubeS); AKT.add(R, cubeW);
+  AKT.contactAO(R, cubeS, { opacity: 0.8, spread: 1.4 }); AKT.contactAO(R, cubeW, { opacity: 0.8, spread: 1.4 });
+
+  /* the parts tray, front left, empty: thirty shallow pockets in felt where the anchors came from */
+  const trayC = document.createElement('canvas'); trayC.width = 1024; trayC.height = 256;
+  const tg = trayC.getContext('2d'); tg.fillStyle = '#26323C'; tg.fillRect(0, 0, 1024, 256);
+  for (let i = 0; i < 9000; i++) { tg.fillStyle = `rgba(${rnd() < 0.5 ? '70,86,98' : '14,20,26'},0.35)`; tg.fillRect(rnd() * 1024, rnd() * 256, 2, 1); }
+  const pocketsUV = [];
+  for (let r = 0; r < 3; r++) for (let c = 0; c < 10; c++) {
+    const u = 60 + c * 100, v = 50 + r * 78; pocketsUV.push([u / 1024, v / 256]);
+    const pg = tg.createRadialGradient(u - 6, v - 5, 2, u, v, 30);
+    pg.addColorStop(0, '#0C1218'); pg.addColorStop(0.7, '#141C23'); pg.addColorStop(1, 'rgba(20,28,35,0)');
+    tg.fillStyle = pg; tg.beginPath(); tg.ellipse(u, v, 34, 26, 0, 0, 6.283); tg.fill();
+    tg.strokeStyle = 'rgba(120,140,155,0.7)'; tg.lineWidth = 3; tg.beginPath(); tg.ellipse(u + 2, v + 2, 30, 22, 0, 0.2, 2.6); tg.stroke();
+  }
+  const trayT = new THREE.CanvasTexture(trayC); trayT.colorSpace = THREE.SRGBColorSpace;
+  const TW = 0.13, TD = 0.032, TX = -0.16, TZ = 0.145;
+  const tray = new THREE.Mesh(new THREE.BoxGeometry(TW, 0.004, TD), [B.steel({ color: '#3E4850' }), B.steel({ color: '#3E4850' }), new THREE.MeshStandardMaterial({ map: trayT, roughness: 1 }), B.steel({ color: '#3E4850' }), B.steel({ color: '#3E4850' }), B.steel({ color: '#3E4850' })]);
+  tray.position.set(TX, 0.002, TZ); AKT.add(R, tray); AKT.contactAO(R, tray, { opacity: 0.8, spread: 1.12 });
+
+  const snap = await AKT.snapshot(R);
+  if (!snap.ok) { flat(); return true; }
+  cx.setTransform(2, 0, 0, 2, 0, 0);
+
+  AKSTUDY.fascia(cx, { seed: 3 });
+  AKSTUDY.table(cx, { scale: 2 });
+  AKSTUDY.rail(cx, { segs: [[0, 11.4, 'phantom']], ticks: [[0, 'steel']], ring: 0, ringFill: P.steel });
+  AKSTUDY.fanGlyph(cx, 132, 1088);
+  AKPOST.grade(cx, { w: 1080, h: 1350, exposure: -0.03, saturation: 1.0, contrast: 1.08, lift: [0.004, 0.008, 0.014], gain: [0.99, 1.0, 1.02], vignette: 0.2, bloom: { threshold: 0.82, strength: 0.15, radius: 6 }, grain: { amount: 0.035, size: 1, seed: AKSTUDY.SEED + 3 }, dither: true });
+
+  /* labels and leaders, placed from where the parts actually drew */
+  const pS = AKT.projectPoint(R, 0.135, 0.019, 0.15), pW = AKT.projectPoint(R, 0.205, 0.019, 0.15);
+  const put = (id, x, y) => { const el = document.getElementById(id); el.style.left = x + 'px'; el.style.top = y + 'px'; return el.getBoundingClientRect(); };
+  const gS = put('g-steel', 1000 - document.getElementById('g-steel').offsetWidth, pS.y - 116);
+  const gW = put('g-white', 1000 - document.getElementById('g-white').offsetWidth, pS.y - 72);
+  const east = AKT.projectPoint(R, CXr - RM, 0.0006, CZr);
+  const gA = put('g-acres', 80, east.y - 60);
+  cx.strokeStyle = P.snow; cx.lineWidth = 1.5; cx.lineCap = 'round';
+  const leaders = [];
+  const lead2 = (id, r, at, label) => {
+    let from, pts;
+    if (at[0] > r.left + 10 && at[0] < r.right - 10) { from = [at[0], r.bottom + 2]; pts = [from, [at[0], at[1] - 4]]; }
+    else { const sx = at[0] > r.right ? r.right + 3 : r.left - 3; from = [sx, r.top + r.height / 2]; pts = [from, [at[0], from[1]], [at[0], at[1] - 4]]; }
+    cx.beginPath(); pts.forEach((q, i) => i ? cx.lineTo(q[0], q[1]) : cx.moveTo(q[0], q[1])); cx.stroke();
+    cx.beginPath(); cx.arc(at[0], at[1] - 4, 2.2, 0, 6.283); cx.fillStyle = P.snow; cx.fill();
+    leaders.push({ target: label.toLowerCase() + ' legend cube', at: at, to: [at[0], at[1] - 4], from: from, label: label }); };
+  lead2('g-steel', gS, [pS.x, pS.y - 6], 'THERE NOW');
+  lead2('g-white', gW, [pW.x, pW.y - 6], 'ON PAPER ONLY');
+  /* the area call: a technique 73 leader that lands on the ring's west rim */
+  const aFrom = [gA.left + 40, gA.bottom + 2];
+  cx.beginPath(); cx.moveTo(aFrom[0], aFrom[1]); cx.lineTo(aFrom[0], east.y); cx.lineTo(east.x - 3, east.y); cx.stroke();
+  cx.beginPath(); cx.moveTo(east.x - 3, east.y - 7); cx.lineTo(east.x - 3, east.y + 7); cx.stroke();
+  leaders.push({ target: 'the 250-acre ring, west rim', at: [east.x, east.y], to: [east.x - 3, east.y], from: aFrom, label: 'ABOUT 250 ACRES' });
+  window.__akLeaders = leaders;
+
+  const tokPts = toks.map(t => { const p = AKT.projectPoint(R, t.x, 0.002, t.z); return [Math.round(p.x * 10) / 10, Math.round(p.y * 10) / 10]; });
+  const pocketPts = pocketsUV.map(([u, v]) => { const p = AKT.projectPoint(R, TX - TW / 2 + u * TW, 0.004, TZ - TD / 2 + v * TD); return [Math.round(p.x * 10) / 10, Math.round(p.y * 10) / 10]; });
+  window.__akAssert = [
+    { what: '30 anchor tokens on the 250-acre ring', expect: 30, points: tokPts, unit: 'marks' },
+    { what: '30 empty pockets in the parts tray', expect: 30, points: pocketPts, unit: 'marks' }];
+  const sb = AKT.screenBox(R, ship, { pad: 2 }), pb = AKT.screenBox(R, plat, { pad: 2 });
+  window.__akMotifs = [
+    { what: 'the steel platform, there now', rect: [Math.round(pb.x), Math.round(pb.y), Math.round(pb.w), Math.round(pb.h)] },
+    { what: 'the white floating unit, on paper', rect: [Math.round(sb.x), Math.round(sb.y), Math.round(sb.w), Math.round(sb.h)] }];
+  window.__s03 = { ship: sb, plat: pb, ringRM: RM };
+  return true;
+
+  function flat() {
+    cx.setTransform(2, 0, 0, 2, 0, 0); cx.fillStyle = P.room; cx.fillRect(0, 0, 1080, 1350);
+    AKSTUDY.pool(cx, 583, 700, 420, 300, P.pool, 0.9);
+    cx.strokeStyle = P.white; cx.setLineDash([10, 6]); cx.beginPath(); cx.ellipse(583, 707, 292, 257, 0, 0, 6.283); cx.stroke(); cx.setLineDash([]);
+    AKSTUDY.fascia(cx); AKSTUDY.table(cx); AKSTUDY.rail(cx, { segs: [[0, 11.4, 'phantom']], ticks: [[0, 'steel']], ring: 0 });
+  }
+})();
+</script></body></html>

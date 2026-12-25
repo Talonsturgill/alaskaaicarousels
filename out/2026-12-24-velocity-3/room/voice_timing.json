@@ -1,0 +1,745 @@
+{
+ "kind": "voice_timing",
+ "version": 1,
+ "voice_sha256": "e6333fd7f7becacd8df0fe8cc990b7d64f8c558ab1684e7b69ea620a5fbd2cba",
+ "locked_utc": "2026-12-25T07:44:15Z",
+ "voice": "Sulafat",
+ "narration_sha256": "049b6da8dda1ef6d411ac59204e982b5363cab5575477336695f8e6722b3df45",
+ "pauses": [
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.55
+ ],
+ "takes_sha256": "45654203fdbbc71098e0cec7d1f550df42bbe921600fe71db48185a786ae7d83",
+ "lead_s": 0.15,
+ "gap_s": 0.3,
+ "method": "syllable_estimate",
+ "lines": [
+  {
+   "index": 0,
+   "text": "Glacier View faces a hundred thirty million cubic yards of unstable rock, by one estimate.",
+   "start_s": 0.15,
+   "end_s": 6.01,
+   "take": "/home/user/velocity-worktree/.tmp/reel-voice/67592c5f582e61c9df51.wav",
+   "seconds": 5.86
+  },
+  {
+   "index": 1,
+   "text": "But a collapse could destroy its highway access and cut its utilities.",
+   "start_s": 6.31,
+   "end_s": 10.66,
+   "take": "/home/user/velocity-worktree/.tmp/reel-voice/0cbeebe6eb7a7d9e06ff.wav",
+   "seconds": 4.35
+  },
+  {
+   "index": 2,
+   "text": "So in twenty twenty three, geologist Bretwood Higman contacted Corax, a local data company.",
+   "start_s": 10.96,
+   "end_s": 16.95,
+   "take": "/home/user/velocity-worktree/.tmp/reel-voice/5092d581cfe0b3e702bb.wav",
+   "seconds": 5.99
+  },
+  {
+   "index": 3,
+   "text": "Researchers Higman recruited covered the slopes with GPS sensors and flew drone surveys.",
+   "start_s": 17.25,
+   "end_s": 22.53,
+   "take": "/home/user/velocity-worktree/.tmp/reel-voice/2f8fc8a5ab68475698a9.wav",
+   "seconds": 5.28
+  },
+  {
+   "index": 4,
+   "text": "Still, Corax's Bill Billmeier is interested in remote drone docks near unstable mountains.",
+   "start_s": 22.83,
+   "end_s": 29.01,
+   "take": "/home/user/velocity-worktree/.tmp/reel-voice/b860503b6095c7317888.wav",
+   "seconds": 6.18
+  },
+  {
+   "index": 5,
+   "text": "But the proposed Part one oh eight rule could open routine flights beyond visual line of sight.",
+   "start_s": 29.56,
+   "end_s": 34.46,
+   "take": "/home/user/velocity-worktree/.tmp/reel-voice/d4eb1689c5d730278ae7.wav",
+   "seconds": 4.9
+  }
+ ],
+ "words": [
+  {
+   "w": "Glacier",
+   "norm": "glacier",
+   "start_s": 0.15,
+   "end_s": 0.61,
+   "line": 0,
+   "i": 0
+  },
+  {
+   "w": "View",
+   "norm": "view",
+   "start_s": 0.61,
+   "end_s": 0.839,
+   "line": 0,
+   "i": 1
+  },
+  {
+   "w": "faces",
+   "norm": "faces",
+   "start_s": 0.839,
+   "end_s": 1.299,
+   "line": 0,
+   "i": 2
+  },
+  {
+   "w": "a",
+   "norm": "a",
+   "start_s": 1.299,
+   "end_s": 1.529,
+   "line": 0,
+   "i": 3
+  },
+  {
+   "w": "hundred",
+   "norm": "hundred",
+   "start_s": 1.529,
+   "end_s": 1.988,
+   "line": 0,
+   "i": 4
+  },
+  {
+   "w": "thirty",
+   "norm": "thirty",
+   "start_s": 1.988,
+   "end_s": 2.448,
+   "line": 0,
+   "i": 5
+  },
+  {
+   "w": "million",
+   "norm": "million",
+   "start_s": 2.448,
+   "end_s": 2.908,
+   "line": 0,
+   "i": 6
+  },
+  {
+   "w": "cubic",
+   "norm": "cubic",
+   "start_s": 2.908,
+   "end_s": 3.367,
+   "line": 0,
+   "i": 7
+  },
+  {
+   "w": "yards",
+   "norm": "yards",
+   "start_s": 3.367,
+   "end_s": 3.597,
+   "line": 0,
+   "i": 8
+  },
+  {
+   "w": "of",
+   "norm": "of",
+   "start_s": 3.597,
+   "end_s": 3.827,
+   "line": 0,
+   "i": 9
+  },
+  {
+   "w": "unstable",
+   "norm": "unstable",
+   "start_s": 3.827,
+   "end_s": 4.516,
+   "line": 0,
+   "i": 10
+  },
+  {
+   "w": "rock",
+   "norm": "rock",
+   "start_s": 4.516,
+   "end_s": 4.746,
+   "line": 0,
+   "i": 11
+  },
+  {
+   "w": "by",
+   "norm": "by",
+   "start_s": 4.861,
+   "end_s": 5.091,
+   "line": 0,
+   "i": 12
+  },
+  {
+   "w": "one",
+   "norm": "one",
+   "start_s": 5.091,
+   "end_s": 5.321,
+   "line": 0,
+   "i": 13
+  },
+  {
+   "w": "estimate",
+   "norm": "estimate",
+   "start_s": 5.321,
+   "end_s": 6.01,
+   "line": 0,
+   "i": 14
+  },
+  {
+   "w": "But",
+   "norm": "but",
+   "start_s": 6.31,
+   "end_s": 6.539,
+   "line": 1,
+   "i": 15
+  },
+  {
+   "w": "a",
+   "norm": "a",
+   "start_s": 6.539,
+   "end_s": 6.768,
+   "line": 1,
+   "i": 16
+  },
+  {
+   "w": "collapse",
+   "norm": "collapse",
+   "start_s": 6.768,
+   "end_s": 7.226,
+   "line": 1,
+   "i": 17
+  },
+  {
+   "w": "could",
+   "norm": "could",
+   "start_s": 7.226,
+   "end_s": 7.455,
+   "line": 1,
+   "i": 18
+  },
+  {
+   "w": "destroy",
+   "norm": "destroy",
+   "start_s": 7.455,
+   "end_s": 7.913,
+   "line": 1,
+   "i": 19
+  },
+  {
+   "w": "its",
+   "norm": "its",
+   "start_s": 7.913,
+   "end_s": 8.142,
+   "line": 1,
+   "i": 20
+  },
+  {
+   "w": "highway",
+   "norm": "highway",
+   "start_s": 8.142,
+   "end_s": 8.599,
+   "line": 1,
+   "i": 21
+  },
+  {
+   "w": "access",
+   "norm": "access",
+   "start_s": 8.599,
+   "end_s": 9.057,
+   "line": 1,
+   "i": 22
+  },
+  {
+   "w": "and",
+   "norm": "and",
+   "start_s": 9.057,
+   "end_s": 9.286,
+   "line": 1,
+   "i": 23
+  },
+  {
+   "w": "cut",
+   "norm": "cut",
+   "start_s": 9.286,
+   "end_s": 9.515,
+   "line": 1,
+   "i": 24
+  },
+  {
+   "w": "its",
+   "norm": "its",
+   "start_s": 9.515,
+   "end_s": 9.744,
+   "line": 1,
+   "i": 25
+  },
+  {
+   "w": "utilities",
+   "norm": "utilities",
+   "start_s": 9.744,
+   "end_s": 10.66,
+   "line": 1,
+   "i": 26
+  },
+  {
+   "w": "So",
+   "norm": "so",
+   "start_s": 10.96,
+   "end_s": 11.174,
+   "line": 2,
+   "i": 27
+  },
+  {
+   "w": "in",
+   "norm": "in",
+   "start_s": 11.174,
+   "end_s": 11.388,
+   "line": 2,
+   "i": 28
+  },
+  {
+   "w": "twenty",
+   "norm": "twenty",
+   "start_s": 11.388,
+   "end_s": 11.816,
+   "line": 2,
+   "i": 29
+  },
+  {
+   "w": "twenty",
+   "norm": "twenty",
+   "start_s": 11.816,
+   "end_s": 12.244,
+   "line": 2,
+   "i": 30
+  },
+  {
+   "w": "three",
+   "norm": "three",
+   "start_s": 12.244,
+   "end_s": 12.457,
+   "line": 2,
+   "i": 31
+  },
+  {
+   "w": "geologist",
+   "norm": "geologist",
+   "start_s": 12.564,
+   "end_s": 13.206,
+   "line": 2,
+   "i": 32
+  },
+  {
+   "w": "Bretwood",
+   "norm": "bretwood",
+   "start_s": 13.206,
+   "end_s": 13.634,
+   "line": 2,
+   "i": 33
+  },
+  {
+   "w": "Higman",
+   "norm": "higman",
+   "start_s": 13.634,
+   "end_s": 14.062,
+   "line": 2,
+   "i": 34
+  },
+  {
+   "w": "contacted",
+   "norm": "contacted",
+   "start_s": 14.062,
+   "end_s": 14.704,
+   "line": 2,
+   "i": 35
+  },
+  {
+   "w": "Corax",
+   "norm": "corax",
+   "start_s": 14.704,
+   "end_s": 15.132,
+   "line": 2,
+   "i": 36
+  },
+  {
+   "w": "a",
+   "norm": "a",
+   "start_s": 15.239,
+   "end_s": 15.452,
+   "line": 2,
+   "i": 37
+  },
+  {
+   "w": "local",
+   "norm": "local",
+   "start_s": 15.452,
+   "end_s": 15.88,
+   "line": 2,
+   "i": 38
+  },
+  {
+   "w": "data",
+   "norm": "data",
+   "start_s": 15.88,
+   "end_s": 16.308,
+   "line": 2,
+   "i": 39
+  },
+  {
+   "w": "company",
+   "norm": "company",
+   "start_s": 16.308,
+   "end_s": 16.95,
+   "line": 2,
+   "i": 40
+  },
+  {
+   "w": "Researchers",
+   "norm": "researchers",
+   "start_s": 17.25,
+   "end_s": 17.939,
+   "line": 3,
+   "i": 41
+  },
+  {
+   "w": "Higman",
+   "norm": "higman",
+   "start_s": 17.939,
+   "end_s": 18.398,
+   "line": 3,
+   "i": 42
+  },
+  {
+   "w": "recruited",
+   "norm": "recruited",
+   "start_s": 18.398,
+   "end_s": 19.087,
+   "line": 3,
+   "i": 43
+  },
+  {
+   "w": "covered",
+   "norm": "covered",
+   "start_s": 19.087,
+   "end_s": 19.775,
+   "line": 3,
+   "i": 44
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 19.775,
+   "end_s": 20.005,
+   "line": 3,
+   "i": 45
+  },
+  {
+   "w": "slopes",
+   "norm": "slopes",
+   "start_s": 20.005,
+   "end_s": 20.464,
+   "line": 3,
+   "i": 46
+  },
+  {
+   "w": "with",
+   "norm": "with",
+   "start_s": 20.464,
+   "end_s": 20.693,
+   "line": 3,
+   "i": 47
+  },
+  {
+   "w": "GPS",
+   "norm": "gps",
+   "start_s": 20.693,
+   "end_s": 20.923,
+   "line": 3,
+   "i": 48
+  },
+  {
+   "w": "sensors",
+   "norm": "sensors",
+   "start_s": 20.923,
+   "end_s": 21.382,
+   "line": 3,
+   "i": 49
+  },
+  {
+   "w": "and",
+   "norm": "and",
+   "start_s": 21.382,
+   "end_s": 21.612,
+   "line": 3,
+   "i": 50
+  },
+  {
+   "w": "flew",
+   "norm": "flew",
+   "start_s": 21.612,
+   "end_s": 21.841,
+   "line": 3,
+   "i": 51
+  },
+  {
+   "w": "drone",
+   "norm": "drone",
+   "start_s": 21.841,
+   "end_s": 22.071,
+   "line": 3,
+   "i": 52
+  },
+  {
+   "w": "surveys",
+   "norm": "surveys",
+   "start_s": 22.071,
+   "end_s": 22.53,
+   "line": 3,
+   "i": 53
+  },
+  {
+   "w": "Still",
+   "norm": "still",
+   "start_s": 22.83,
+   "end_s": 23.105,
+   "line": 4,
+   "i": 54
+  },
+  {
+   "w": "Corax's",
+   "norm": "coraxs",
+   "start_s": 23.242,
+   "end_s": 23.791,
+   "line": 4,
+   "i": 55
+  },
+  {
+   "w": "Bill",
+   "norm": "bill",
+   "start_s": 23.791,
+   "end_s": 24.066,
+   "line": 4,
+   "i": 56
+  },
+  {
+   "w": "Billmeier",
+   "norm": "billmeier",
+   "start_s": 24.066,
+   "end_s": 24.615,
+   "line": 4,
+   "i": 57
+  },
+  {
+   "w": "is",
+   "norm": "is",
+   "start_s": 24.615,
+   "end_s": 24.89,
+   "line": 4,
+   "i": 58
+  },
+  {
+   "w": "interested",
+   "norm": "interested",
+   "start_s": 24.89,
+   "end_s": 25.989,
+   "line": 4,
+   "i": 59
+  },
+  {
+   "w": "in",
+   "norm": "in",
+   "start_s": 25.989,
+   "end_s": 26.263,
+   "line": 4,
+   "i": 60
+  },
+  {
+   "w": "remote",
+   "norm": "remote",
+   "start_s": 26.263,
+   "end_s": 26.813,
+   "line": 4,
+   "i": 61
+  },
+  {
+   "w": "drone",
+   "norm": "drone",
+   "start_s": 26.813,
+   "end_s": 27.087,
+   "line": 4,
+   "i": 62
+  },
+  {
+   "w": "docks",
+   "norm": "docks",
+   "start_s": 27.087,
+   "end_s": 27.362,
+   "line": 4,
+   "i": 63
+  },
+  {
+   "w": "near",
+   "norm": "near",
+   "start_s": 27.362,
+   "end_s": 27.637,
+   "line": 4,
+   "i": 64
+  },
+  {
+   "w": "unstable",
+   "norm": "unstable",
+   "start_s": 27.637,
+   "end_s": 28.461,
+   "line": 4,
+   "i": 65
+  },
+  {
+   "w": "mountains",
+   "norm": "mountains",
+   "start_s": 28.461,
+   "end_s": 29.01,
+   "line": 4,
+   "i": 66
+  },
+  {
+   "w": "But",
+   "norm": "but",
+   "start_s": 29.56,
+   "end_s": 29.773,
+   "line": 5,
+   "i": 67
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 29.773,
+   "end_s": 29.986,
+   "line": 5,
+   "i": 68
+  },
+  {
+   "w": "proposed",
+   "norm": "proposed",
+   "start_s": 29.986,
+   "end_s": 30.625,
+   "line": 5,
+   "i": 69
+  },
+  {
+   "w": "Part",
+   "norm": "part",
+   "start_s": 30.625,
+   "end_s": 30.838,
+   "line": 5,
+   "i": 70
+  },
+  {
+   "w": "one",
+   "norm": "one",
+   "start_s": 30.838,
+   "end_s": 31.051,
+   "line": 5,
+   "i": 71
+  },
+  {
+   "w": "oh",
+   "norm": "oh",
+   "start_s": 31.051,
+   "end_s": 31.264,
+   "line": 5,
+   "i": 72
+  },
+  {
+   "w": "eight",
+   "norm": "eight",
+   "start_s": 31.264,
+   "end_s": 31.477,
+   "line": 5,
+   "i": 73
+  },
+  {
+   "w": "rule",
+   "norm": "rule",
+   "start_s": 31.477,
+   "end_s": 31.903,
+   "line": 5,
+   "i": 74
+  },
+  {
+   "w": "could",
+   "norm": "could",
+   "start_s": 31.903,
+   "end_s": 32.117,
+   "line": 5,
+   "i": 75
+  },
+  {
+   "w": "open",
+   "norm": "open",
+   "start_s": 32.117,
+   "end_s": 32.543,
+   "line": 5,
+   "i": 76
+  },
+  {
+   "w": "routine",
+   "norm": "routine",
+   "start_s": 32.543,
+   "end_s": 32.969,
+   "line": 5,
+   "i": 77
+  },
+  {
+   "w": "flights",
+   "norm": "flights",
+   "start_s": 32.969,
+   "end_s": 33.182,
+   "line": 5,
+   "i": 78
+  },
+  {
+   "w": "beyond",
+   "norm": "beyond",
+   "start_s": 33.182,
+   "end_s": 33.395,
+   "line": 5,
+   "i": 79
+  },
+  {
+   "w": "visual",
+   "norm": "visual",
+   "start_s": 33.395,
+   "end_s": 33.821,
+   "line": 5,
+   "i": 80
+  },
+  {
+   "w": "line",
+   "norm": "line",
+   "start_s": 33.821,
+   "end_s": 34.034,
+   "line": 5,
+   "i": 81
+  },
+  {
+   "w": "of",
+   "norm": "of",
+   "start_s": 34.034,
+   "end_s": 34.247,
+   "line": 5,
+   "i": 82
+  },
+  {
+   "w": "sight",
+   "norm": "sight",
+   "start_s": 34.247,
+   "end_s": 34.46,
+   "line": 5,
+   "i": 83
+  }
+ ],
+ "length_s": 34.46
+}

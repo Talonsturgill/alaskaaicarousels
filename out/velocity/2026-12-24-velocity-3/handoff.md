@@ -1,43 +1,58 @@
-# handoff: 2026-12-24-velocity-3, SCRIPT stage done (velocity-producer)
+# handoff: 2026-12-24-velocity-3, BUILD stage BLOCKED at the voice lock (velocity-producer, build)
 
-## Done and locked
-- Room: out/2026-12-24-velocity-3/room/ (init 2026-12-25T07:24Z, lane velocity, deadline 3 h from init). Round now `voice`.
-- brief.json (out/velocity/2026-12-24-velocity-3/brief.json): submitted, signed claims C02 C03 C04 C05 C06 C07 C11 C12 C13 C14, fact_check.by "fact-checker", open_flags empty.
-- beats.json: six beats, links BUT, THEREFORE, THEREFORE, BUT, BUT; submitted.
-- narration.json: six lines, 94 words (L3 cap 95, so any edit must not add words), lint `--film` clean, opener_problems clean, film_problems clean. hook_who "Glacier View" (words 2 to 3), hook_stake "hundred thirty million" (words 6 to 8). pause_before_s 0.7 on line 6. `line_claims` set.
-- copy.json: document_title, deck_summary_line.
+Written 2026-12-25 ~07:40Z. Room out/2026-12-24-velocity-3/room/, round still `voice`, revoices 0, deadline 10:24Z.
+No plan, animatic, render or cut exists yet. Nothing was published, committed or scored.
+The script stage's handoff (with the fact-check notes) is kept in handoff_script_stage.md.
 
-## Lines as written (unsigned)
-1. Above Glacier View, an estimated hundred thirty million cubic yards of unstable rock loom over the town. (C04, C07)
-2. But a collapse could destroy the community's highway access and interrupt its essential utilities. (C05)
-3. So in twenty twenty three, geologist Bretwood Higman contacted Corax, a Glacier View aerial imaging company. (C03, C02)
-4. Now researchers Higman recruited have covered the slopes with GPS sensors and flown drone surveys. (C14)
-5. Still, Corax's Bill Billmeier is interested in remotely operated drone docking stations near unstable mountains. (C11)
-6. But routine flights beyond visual line of sight depend on the proposed Part one oh eight rule. (C13)
+## What happened
+- The fact-checker's signature on the six lines was valid (sha b5d95013...).
+- Voiced once with `deck_reel.py --film --measure` (6 paid takes): out/velocity/2026-12-24-velocity-3/measure.json.
+  Seconds per line 7.37, 5.49, 7.79, 5.87, 7.04, 4.90 (38.46 s of speech).
+- Takes file: out/velocity/2026-12-24-velocity-3/takes_result.json (built from the cached take .json files).
+- `director_room.py submit 2026-12-24-velocity-3 voice narration.json takes_result.json` REFUSED:
+  - A11: the takes read at 140 words a minute; the voice locks only at 160 to 185. Voice the lines again (reel_voice asks for about 170), never time-stretch
+  - L3: the voice runs 40.51s; a velocity film is 35s at most. Cut words, never speed up
+  - H3: hook_stake "hundred thirty million" is not in the words said by 3 seconds (missing ['thirty', 'million']); move it into the hook
+- `velocity.py ladder --event gate_refused` said: rebuild, fix exactly what the gate refused. The fix is fewer words,
+  which changes signed lines, and a build producer can't sign. So this stage stops here.
+- Names as heard: "Bret Wood-Higman" (wrong), "Billmeyer" (close), line 4 heard without its last word "surveys".
 
-lines_sha256 (scene_plan.sha_of): d86c0016a63f1d8fd8ec91763a9a40b2b203d94b3584d8d595838e9b08491611
+## Proposed fix (UNSIGNED, needs the fact-checker)
+- The signed six lines are kept in out/velocity/2026-12-24-velocity-3/narration_signed_v1.json.
+- out/velocity/2026-12-24-velocity-3/narration.json now holds a shorter script, `fact_check.by` empty and one open flag.
+  Lint `--film` clean, 84 words. Pronunciations added (Higman, Billmeier, Corax, Bretwood; not part of the sha).
+  1. Glacier View faces a hundred thirty million cubic yards of unstable rock, by one estimate. (C04; "million" starts near 2.7 s, so H3 clears; "by one estimate" carries C04's hedge)
+  2. But a collapse could destroy its highway access and cut its utilities. (C05, "cut" for "interrupt")
+  3. So in twenty twenty three, geologist Bretwood Higman contacted Corax, a local data company. (C03, C02 "based in Glacier View")
+  4. So his team covered the slopes with GPS sensors and flew drone surveys. (C14, "his team" = researchers Higman recruited, not Corax)
+  5. Still, Corax's Bill Billmeier is interested in remote drone docks near unstable mountains. (C11, "remote drone docks" for "remotely operated drone docking stations")
+  6. But the proposed Part one oh eight rule could open routine flights beyond visual line of sight. (unchanged, its take is cached and free)
+- Estimated length at the measured pace: about 34.6 s (under 35). Line 6 read at 196 wpm; the slow lines were the
+  number, name and long-word lines, which is what was cut.
 
-## Next
-- Fact-checker signs narration.json: `fact_check {by: "<fact-checker>", lines_sha256: <sha above>, open_flags: []}`. A changed line needs a new sha.
-- Then build producer: `deck_reel.py --film x --measure --copy out/velocity/2026-12-24-velocity-3/copy.json --out x`, then `submit 2026-12-24-velocity-3 voice ...`.
-- `director_room.py status 2026-12-24-velocity-3` next text: write narration.json ... the fact-checker signs the exact lines first ... voice it ONCE with Gemini Sulafat ... then `submit EDITION voice narration.json result.json`.
+## The A11 gate, for the sheet and the orchestrator
+- Gemini Sulafat reads these scripts at about 140 to 147 wpm, so cutting words can't get A11 (160 to 185) to pass.
+  The room drops A11, L3 and H3 only when `can_revoice` is false: revoices at 2, or Gemini budget left smaller
+  than the line count (velocity-1 locked "over budget" this way at 13 takes spent). Here: 6 spent now; the proposal
+  voices 5 new lines (line 6 cached), 11 spent, 7 left, which is still at least 6 lines, so A11 will refuse again
+  unless the takes come in at 160 or more. The sheet does not say this; please decide (a seventh line, or accept
+  that the lock needs left under the line count) before the next build producer spends.
 
-## Open notes for the fact-checker
-- Line 1 "loom over the town": C07 places Glacier View below the slumping mountain. If too strong, "sit above the town" keeps the count.
-- Line 1 says "an estimated hundred thirty million" (no "one") so the number lands inside the first six words; hedge is "estimated" per C04.
-- Line 2 never names the highway (C05 verbatim "the community's highway access").
-- Line 3 "aerial imaging company" follows NatGeo's "aerial imaging and geospatial data company" (C02 says geospatial data acquisition company). It does not say Corax surveys the Narrows.
-- Line 4 credits the GPS sensors and drone surveys to researchers Higman recruited (C14, Conway and Morino), not Corax.
-- Line 5 is Billmeier's interest (C11), not a deployment, and not a quote.
-- Line 6 "depend on the proposed Part one oh eight rule" rests on C13 (proposed, BVLOS context paraphrased); the FAA is not named.
-- C06 and C12 are signed in the brief but not spoken; the picture may use C06 (the river) and C12 (power, connectivity, wildlife protection at a dock) as labels.
-- Map: only "Matanuska River" is in assets/geo/ak-gazetteer.json. Glacier View and the Matanuska Narrows are NOT, so neither can be a plotted map label; the build needs another way to show the place (an unlabeled slope drawing marked ILLUSTRATION, or a river-only map).
-- Pronunciations to watch at voicing: Higman, Billmeier, Corax.
+## Next step (`director_room.py status` prints)
+- "write narration.json ... the fact-checker signs the exact lines first ... voice it ONCE ... then `submit EDITION voice narration.json result.json`".
+- Fact-checker signs narration.json (sha_of(lines), open_flags []), then a build producer starts at step 3 again.
+
+## Picture notes kept for the build
+- Map: only "Matanuska River" is in the gazetteer; Glacier View and the Narrows can't be plotted labels. Use a river-only map or an unlabeled slope drawing marked ILLUSTRATION, and run geo_check on any map.
+- C06 (the river) and C12 (power, connectivity, wildlife protection at a dock) may be picture labels.
+
+## Caption writer must not claim
+- Corax surveys the Narrows; any highway name; "one in 30"; any Billmeier quote; that docks are deployed; that Part 108 is final.
 
 ## Gemini takes left
-reel_voice.spent('2026-12-24-velocity-3') = (0, 0) in the worktree: 18 for this post. No take spent.
+- reel_voice.spent('2026-12-24-velocity-3') = (6, 26): 12 left for this post, 34 left in the run (worktree ledger; the run checkout has no voice_budget.json yet).
 
-## Fact-check signature
-- NOT SIGNED. Every fact is approved, but lint and sha_of were not run because this session had no shell. fact_check.by is empty and open_flags says what to run.
-- Lines changed: L3 "aerial imaging company" became "geospatial data company" (C02 verbatim; "aerial imaging" was only in a NatGeo paraphrase). L6 became "But the proposed Part one oh eight rule could open routine flights beyond visual line of sight." ("depend on" went past C13, which says routine BVLOS "could open" opportunities.) Each line is 16 words, the script is now 93 words, and L1, L2, L4 and L5 are unchanged.
-- sha: d86c0016... is out of date. Compute the new one with scene_plan.sha_of after lint --film is clean, then sign.
+## Fact-check signature (short script)
+- Verdict PASS after one edit. Lines 1, 2, 3 and 5 match C04 ("by one estimate" carries the estimate hedge, "faces" fits C07's mountain above the town), C05 ("could" kept, no highway name), C03/C02 and C11 (an interest, not a deployment, not a quote). Line 6 untouched. fact_check.by signed, lines_sha256 "RECOMPUTE" until a runner lints `--film` and writes the real sha.
+- Line 4 changed from "So his team covered..." to "Researchers Higman recruited covered the slopes with GPS sensors and flew drone surveys." (13 words both ways, script stays 84). "So" right after the Corax contact made the sensors and drone surveys read as that contact's result, and no claim says the C14 work (Conway and Morino, NatGeo) followed from it or involved Corax. The new wording is C14's own and matches the v1 signed line. Line 4 needs a new take.
+- Caption writer must not claim that Corax or Higman's Corax contact produced the GPS or drone surveys, that the 130 million cubic yards is a measured or agency figure (it is Higman's estimate), or that the drone docks exist; plus every item in "Caption writer must not claim" above.
