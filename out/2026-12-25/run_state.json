@@ -1,0 +1,35 @@
+{
+ "run_date": "2026-12-25",
+ "carousel_no": 144,
+ "effort": "medium",
+ "branch": "tsturg/amazing-newton-00g0xc",
+ "date_note": "Anchorage date 2026-12-25 reads CLEAR in run_guard; the UTC date (2026-12-26) listed 2026-12-25 as a missed night only because it is tonight's own date. No night is truly missed since the last shipped run (2026-12-24).",
+ "effort_note": "CLAUDE_EFFORT=medium, matching settings.json effortLevel medium under the December 9th owner model lock.",
+ "phases": {
+  "wake": {
+   "status": "done",
+   "artifacts": [
+    "out/2026-12-25/plan.md",
+    "out/2026-12-25/run_state.json",
+    "out/2026-12-25/WORKLOG.md"
+   ]
+  },
+  "craft_refresh": "pending",
+  "research": "pending",
+  "claims": "pending",
+  "docket": "pending",
+  "gas_watch": "pending",
+  "selection": "pending",
+  "directors_room": "pending",
+  "copy": "pending",
+  "art_build": "pending",
+  "pixel_review": "pending",
+  "flow_review": "pending",
+  "assemble": "pending",
+  "scoring": "pending",
+  "ship": "pending",
+  "upgrade": "pending",
+  "gmail": "pending",
+  "retro": "pending"
+ }
+}
