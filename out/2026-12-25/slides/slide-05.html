@@ -62,11 +62,11 @@ window.renderReady=(async()=>{
   g=cx.createLinearGradient(0,792,0,880);g.addColorStop(0,'#9EA39F');g.addColorStop(1,'#8A8670');
   cx.fillStyle=g;cx.fillRect(0,792,W,100);
   const farCol=FY.mix('#22301F','#A7ADB0',0.68);
-  FY.plane(SLIDE,0).forEach(t=>FY.spruce(cx,{x:t.x,base:t.base,h:t.h,seed:t.seed,col:farCol,detail:0.6,slim:20,snow:'#C8CCCC',snowA:0.5,snowK:0.3}));
+  FY.farBand(cx,SLIDE,{col:farCol,hk:0.75,skirt:6});
   const midCol=FY.mix('#22301F','#A7ADB0',0.30);
   FY.plane(SLIDE,1).forEach(t=>{ if(hitsType(t.x-20,t.x+20,t.base-t.h)) return;
-    contact(cx,t.x,t.base,t.h/8,'#40443C',0.4);
-    FY.spruce(cx,{x:t.x,base:t.base,h:t.h,seed:t.seed,col:midCol,snow:'#D8DCDC',snowA:0.75,snowK:0.35,detail:0.8});
+    FY.treeWell(cx,{x:t.x,y:t.base,w:t.h/5.5,flat:0.2,deep:'#3C3C32',hollow:'#5E5A48',a:0.6});
+    FY.spruce(cx,{x:t.x,base:t.base,h:t.h,seed:t.seed,col:midCol,snow:'#D8DCDC',snowA:0.75,snowK:0.35,detail:0.8,skirt:true});
   });
   for(let k=0;k<60;k++){
     const y=830+R()*40, d=FY.depth(y), x=R()*W, rx=FY.px(0.35+0.35*R(),d), ry=FY.px(0.3+0.2*R(),d);
@@ -116,16 +116,22 @@ window.renderReady=(async()=>{
     let a=b/5*6.2832+rng()*0.6, x=CRACK[0], y=CRACK[1], L=180+rng()*260;
     const pts=[[x,y]];
     for(let j=0;j<8;j++){a+=(rng()-0.5)*0.5;x+=Math.cos(a)*L/8;y+=Math.sin(a)*L/8*0.32;pts.push([x,y]);}
-    cx.strokeStyle='rgba(10,16,20,0.75)';cx.lineWidth=3;cx.beginPath();pts.forEach((p,i)=>i?cx.lineTo(p[0],p[1]+1.5):cx.moveTo(p[0],p[1]+1.5));cx.stroke();
-    cx.save();cx.filter='blur(3px)';cx.strokeStyle='rgba(200,216,222,0.35)';cx.lineWidth=7;cx.beginPath();pts.forEach((p,i)=>i?cx.lineTo(p[0],p[1]):cx.moveTo(p[0],p[1]));cx.stroke();cx.restore();
-    cx.strokeStyle='rgba(224,234,238,0.9)';cx.lineWidth=1.4;cx.beginPath();pts.forEach((p,i)=>i?cx.lineTo(p[0],p[1]):cx.moveTo(p[0],p[1]));cx.stroke();
-    // a short side split off the middle
-    const m=pts[4];cx.beginPath();cx.moveTo(m[0],m[1]);cx.lineTo(m[0]+Math.cos(a+1)*30,m[1]+Math.sin(a+1)*10);cx.stroke();
+    // a fracture INSIDE the ice: a dark lower lip offset 1.5 px under a thin lit
+    // edge, tapering from 2 px at the origin to 0.5 px at the tips, no glow
+    for(let q=1;q<pts.length;q++){ const w=2-1.5*(q/(pts.length-1)), p0=pts[q-1], p1=pts[q];
+      cx.strokeStyle='rgba(14,20,24,0.6)';cx.lineWidth=w;cx.beginPath();cx.moveTo(p0[0],p0[1]+1.5);cx.lineTo(p1[0],p1[1]+1.5);cx.stroke();
+      cx.strokeStyle='rgba(233,238,240,0.55)';cx.lineWidth=Math.max(0.5,w*0.5);cx.beginPath();cx.moveTo(p0[0],p0[1]);cx.lineTo(p1[0],p1[1]);cx.stroke(); }
+    const m=pts[4];cx.strokeStyle='rgba(233,238,240,0.4)';cx.lineWidth=0.6;cx.beginPath();cx.moveTo(m[0],m[1]);cx.lineTo(m[0]+Math.cos(a+1)*30,m[1]+Math.sin(a+1)*10);cx.stroke();
   }
   cx.restore();
   // the hoarfrost margin: a stipple of 1 px crystals, denser at the shore
-  for(let k=0;k<5200;k++){const x=R()*W, sy=878+8*AK.simplex2((x+4320)*0.006,2.2), y=sy+Math.pow(R(),2.4)*70;
-    cx.fillStyle=FY.rgba('#E9EEF0',0.35+0.5*R()*(1-(y-sy)/70));cx.fillRect(x,y,1,1);}
+  for(let k=0;k<4200;k++){const x=R()*W, sy=878+8*AK.simplex2((x+4320)*0.006,2.2), reach=40+30*(0.5+0.5*AK.simplex2(x*0.02,7.7));
+    const y=sy+Math.pow(R(),2.2)*reach, f=Math.pow(Math.max(0,1-(y-sy)/reach),1.5);
+    if(R()>f) continue;
+    cx.fillStyle=FY.rgba('#E9EEF0',0.3+0.55*f);cx.fillRect(x,y,1,1);}
+  // crystal clusters near the shore, 2 to 3 px
+  for(let k=0;k<140;k++){const x=R()*W, sy=878+8*AK.simplex2((x+4320)*0.006,2.2), y=sy+Math.pow(R(),3)*24;
+    cx.fillStyle=FY.rgba('#F2F6F7',0.55+0.3*R());for(let c=0;c<3+Math.floor(R()*3);c++) cx.fillRect(x+(R()-0.5)*4,y+(R()-0.5)*2,1.2,1.2);}
   g=cx.createLinearGradient(0,872,0,900);g.addColorStop(0,'rgba(222,228,230,0.65)');g.addColorStop(1,'rgba(222,228,230,0)');
   cx.fillStyle=g;cx.beginPath();shore.forEach((p,i)=>i?cx.lineTo(p[0],p[1]-3):cx.moveTo(p[0],p[1]-3));cx.lineTo(1090,905);cx.lineTo(-10,905);cx.closePath();cx.fill();
 

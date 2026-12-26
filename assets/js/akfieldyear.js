@@ -19,6 +19,7 @@
  *   FY.ground(cx, o)                                per-pixel muskeg ground
  *   FY.wedge(cx, o)                                 the true-angle wedge
  *   FY.lineRects(sel, pad)                          per-line type boxes
+ *   FY.dome / FY.cushion / FY.treeWell / FY.farBand  modelled masses (Phase 8)
  *
  * Deterministic: AK.rng and AK.simplex2 only (noise.js must load first).
  */
@@ -149,13 +150,27 @@
       // a few tufts clinging to the stem itself
       if (R() < 0.6) tufts.push([trunkX(t) + (R() - 0.5) * hw * 0.2, ty, hw * 0.18 + minR, hw * 0.12 + minR * 0.7, 0]);
     }
+    // o.skirt: the lowest boughs rest ON the snow and hide the stem foot
+    if (o.skirt) {
+      for (var sk = 0; sk < 4; sk++) {
+        var st = 0.006 + 0.04 * sk / 3;
+        for (var ss = -1; ss <= 1; ss += 2) {
+          var SL = hw * (0.95 + 0.4 * R()) * 1.35 * (1 - sk * 0.08), kk = Math.max(3, Math.round(SL / Math.max(2.2, h / 160)));
+          for (var jj = 0; jj < kk; jj++) {
+            var uu = (jj + 0.5) / kk, rr = Math.max(minR, SL * 0.22 * (1.05 - 0.5 * uu) * (0.75 + 0.5 * R()));
+            var yy = Math.min(base - rr * (0.5 - 0.9 * R()), base - h * st + SL * 0.45 * uu * uu);
+            tufts.push([trunkX(st) + ss * SL * uu, yy, rr * 1.25, rr * 0.6, ss * 0.35]);
+          }
+        }
+      }
+    }
     // the club top-knot: a dense cluster
-    var kn = Math.max(7, Math.round(16 * detail));
+    var big = Math.max(1, h / 320), kn = Math.max(7, Math.round(16 * detail * big));
     for (var q = 0; q < kn; q++) {
       var tq = 0.79 + 0.18 * (q / (kn - 1)) + (R() - 0.5) * 0.025;
       var bulge = Math.sin(Math.PI * (tq - 0.77) / 0.22);
-      var kr = hw * (0.16 + 0.22 * bulge) * (0.8 + 0.4 * R()) + minR;
-      tufts.push([trunkX(tq) + (R() - 0.5) * hw * 0.5 * bulge, base - h * tq, kr * 1.05, kr * 0.85, (R() - 0.5) * 0.8]);
+      var kr = (hw * (0.16 + 0.22 * bulge) * (0.8 + 0.4 * R())) / Math.sqrt(big) + minR;
+      tufts.push([trunkX(tq) + (R() - 0.5) * hw * 0.7 * bulge, base - h * tq, kr * (0.9 + 0.5 * R()), kr * (0.55 + 0.3 * R()), (R() - 0.5) * 1.2]);
     }
     function silhouette(dx, dy) {
       cx.beginPath();
@@ -184,13 +199,37 @@
       silhouette(0, 0);
     }
     if (o.snow) {
-      cx.fillStyle = FY.rgba(o.snow, o.snowA == null ? 0.9 : o.snowA);
+      // each cap is modelled: a lee band (snow toward the bough colour) under
+      // a smaller lit crown shifted toward the sky, so it has a top and a side
+      var sa = o.snowA == null ? 0.9 : o.snowA, leeC = FY.rgba(FY.mix(o.snow, col, 0.45), sa), litC = FY.rgba(o.snow, sa);
       tufts.forEach(function (f) {
         if (R() > (o.snowK == null ? 0.45 : o.snowK) || f[2] < minR * 1.6) return;
-        cx.beginPath();
-        cx.ellipse(f[0], f[1] - f[3] * 0.45, f[2] * 0.85, f[3] * 0.5, f[4], Math.PI * 1.02, Math.PI * 1.98);
+        var w0 = 0.7 + 0.25 * R();
+        cx.fillStyle = leeC; cx.beginPath();
+        cx.ellipse(f[0], f[1] - f[3] * 0.35, f[2] * w0, f[3] * 0.55, f[4], Math.PI * 1.02, Math.PI * 1.98);
+        cx.closePath(); cx.fill();
+        if (f[2] < minR * 2.4) return;
+        cx.fillStyle = litC; cx.beginPath();
+        cx.ellipse(f[0] - f[2] * 0.05, f[1] - f[3] * 0.48, f[2] * w0 * 0.82, f[3] * 0.38, f[4], Math.PI * 1.04, Math.PI * 1.96);
         cx.closePath(); cx.fill();
       });
+    }
+    if (o.hoar) {
+      // hoarfrost: a thin soft coat riding the UPPER edge of each bough pad
+      // only (clipped to the pad, a 3 to 5 px band), windward side heavier
+      var ha = o.hoarA == null ? 0.35 : o.hoarA, wind = o.windward == null ? -1 : o.windward;
+      cx.save(); cx.filter = "blur(" + (o.hoarBlur == null ? 1.2 : o.hoarBlur) + "px)";
+      tufts.forEach(function (f) {
+        if (f[2] < minR * 2.2 || R() < 0.4) return;
+        var side = (f[0] - x) * wind > 0 ? 1.3 : 0.7;
+        var band = Math.min(3.5, Math.max(1.5, f[3] * 0.3));
+        cx.save(); cx.beginPath(); cx.ellipse(f[0], f[1], f[2], f[3], f[4], 0, 6.2832); cx.clip();
+        cx.fillStyle = FY.rgba(o.hoar, Math.min(0.9, ha * side));
+        cx.beginPath(); cx.ellipse(f[0], f[1] - f[3] * 0.15, f[2] * 1.02, f[3], f[4], Math.PI, 0);
+        cx.ellipse(f[0], f[1] - f[3] * 0.15 + band, f[2] * 1.02, f[3], f[4], 0, Math.PI, true);
+        cx.closePath(); cx.fill(); cx.restore();
+      });
+      cx.restore();
     }
     if (o.rime) {
       cx.strokeStyle = FY.rgba(o.rime, 0.8); cx.lineWidth = 0.8;
@@ -318,6 +357,245 @@
       });
     });
     return out;
+  };
+
+
+  /* ---- MODELLED MASSES (Phase 8 round 1, 2026-12-25) ----------------------
+   * Round 1's critics named one failure on every frame: snow domes, tussocks
+   * and sphagnum cushions drawn as an outline filled with one vertical ramp,
+   * which reads as a pancake, a basket or a granite slab whatever the outline.
+   * These builders shade the FORM instead: every device pixel inside a mass
+   * gets a surface normal from the shape's own geometry (an ellipsoid dome or a
+   * surface of revolution), lit by the frame's one light, with a bump field for
+   * the material, and the base is blended into whatever ground is already on
+   * the canvas (read back, never a fixed plate colour). No strokes, no rings. */
+  function clamp01(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+  function sstep(a, b, v) { var t = clamp01((v - a) / (b - a)); return t * t * (3 - 2 * t); }
+  function norm3(v) { var l = Math.hypot(v[0], v[1], v[2]) || 1; return [v[0] / l, v[1] / l, v[2] / l]; }
+  function devBox(cx, x0, y0, x1, y1) {
+    var t = cx.getTransform(), s = t.a || 1;
+    var X0 = Math.max(0, Math.floor(x0 * s + t.e)), Y0 = Math.max(0, Math.floor(y0 * s + t.f));
+    var X1 = Math.min(cx.canvas.width, Math.ceil(x1 * s + t.e)), Y1 = Math.min(cx.canvas.height, Math.ceil(y1 * s + t.f));
+    return { X0: X0, Y0: Y0, w: X1 - X0, h: Y1 - Y0, s: s, e: t.e, f: t.f };
+  }
+  /* shade(n) -> [r,g,b] from a unit normal (x right, y up, z to camera). */
+  function shader(o) {
+    var L = norm3(o.light || [-0.5, 0.6, 0.35]);
+    var lit = hx(o.lit), body = hx(o.body || FY.mix(o.lit, o.lee, 0.5)), lee = hx(o.lee);
+    var rim = o.rim ? hx(o.rim) : null, rimK = o.rimK == null ? 0.7 : o.rimK;
+    var back = o.backlit ? 1 : 0;
+    return function (n) {
+      var lam = Math.max(0, n[0] * L[0] + n[1] * L[1] + n[2] * L[2]);
+      var sky = 0.5 + 0.5 * n[1];
+      var c0 = lee, c1 = body, t = clamp01(sky * 0.9 + lam * 0.4);
+      var r = c0[0] + (c1[0] - c0[0]) * t, g = c0[1] + (c1[1] - c0[1]) * t, b = c0[2] + (c1[2] - c0[2]) * t;
+      var k = Math.pow(lam, 1.4);
+      r += (lit[0] - r) * k; g += (lit[1] - g) * k; b += (lit[2] - b) * k;
+      if (rim) {
+        // a rim only where the surface turns away from the camera AND faces the light
+        var edge = Math.pow(1 - Math.max(0, n[2]), 3);
+        var face = back ? clamp01(0.35 + n[1] * 0.8 + n[0] * L[0]) : clamp01(n[0] * L[0] + n[1] * L[1]);
+        var q = clamp01(edge * face * rimK * 1.6);
+        r += (rim[0] - r) * q; g += (rim[1] - g) * q; b += (rim[2] - b) * q;
+      }
+      return [r, g, b];
+    };
+  }
+
+  /* FY.dome: a buried tussock or drift under snow, seen from 1.6 m.
+   *   o = {x, y (base centre), rx, ry (height), seed, lit, body, lee,
+   *        light, rim, rimK, backlit, lobes (1|2), bump (0..1), melt (base
+   *        blend 0..0.4), cast: {col, a, dx (+right), len}}
+   * The profile is an uneven 1 or 2 lobed curve (never a flat top), the
+   * shading is per pixel from an ellipsoid normal plus a lumpy bump, and the
+   * base melts into the snow already drawn. Returns {x0,x1,top,base}. */
+  FY.dome = function (cx, o) {
+    var x = o.x, y = o.y, rx = o.rx, ry = o.ry;
+    if (rx < 1) return null;
+    var R = AK.rng((o.seed || 1) >>> 0), nz = R() * 50, lobes = o.lobes || (R() < 0.4 ? 2 : 1);
+    var skew = (R() - 0.5) * 0.5, lobeP = 0.3 + R() * 0.4, pw = o.pw || (0.62 + R() * 0.35);
+    var melt = o.melt == null ? 0.22 : o.melt, bump = o.bump == null ? 0.5 : o.bump;
+    function hgt(u) {          // u in [-1,1]
+      var a = 1 - u * u; if (a <= 0) return 0;
+      var hh = Math.pow(a, pw) * (1 + skew * u);
+      if (lobes === 2) hh *= 0.78 + 0.22 * Math.abs(Math.cos((u * 0.5 + 0.5 - lobeP) * Math.PI * 1.6));
+      hh *= 1 + 0.07 * AK.simplex2(u * 2.6 + nz, 3.1);
+      return hh;
+    }
+    if (o.cast) {
+      var cs = o.cast, cl = cs.len == null ? 0.7 : cs.len;
+      cx.save(); cx.translate(x + (cs.dx == null ? 0.35 : cs.dx) * rx, y + ry * 0.04); cx.scale(1, 0.2);
+      var cg = cx.createRadialGradient(0, 0, 0, 0, 0, rx * (0.8 + cl));
+      cg.addColorStop(0, FY.rgba(cs.col, cs.a == null ? 0.45 : cs.a)); cg.addColorStop(0.55, FY.rgba(cs.col, (cs.a == null ? 0.45 : cs.a) * 0.4));
+      cg.addColorStop(1, FY.rgba(cs.col, 0));
+      cx.fillStyle = cg; cx.beginPath(); cx.arc(0, 0, rx * (0.8 + cl), 0, 6.2832); cx.fill(); cx.restore();
+    }
+    var top = y - ry * 1.6, bot = y + ry * melt + 1;
+    var B = devBox(cx, x - rx - 2, top, x + rx + 2, bot);
+    if (B.w < 1 || B.h < 1) return null;
+    var img = cx.getImageData(B.X0, B.Y0, B.w, B.h), D = img.data, sh = shader(o);
+    var bs = Math.max(3, Math.min(16, rx * (o.bumpScale || 0.45)));     // bump cell in design px
+    for (var j = 0; j < B.h; j++) {
+      var py = (B.Y0 + j + 0.5 - B.f) / B.s, w = (y - py) / ry;
+      for (var i = 0; i < B.w; i++) {
+        var pxx = (B.X0 + i + 0.5 - B.e) / B.s, u = (pxx - x) / rx;
+        if (u <= -1 || u >= 1) continue;
+        var hu = hgt(u); if (hu <= 0) continue;
+        var cov = clamp01((hu - w) * ry * B.s);                 // AA on the crest
+        cov *= clamp01((1 - Math.abs(u)) * rx * B.s);
+        var a = cov * sstep(-melt, melt * 0.6, w);               // the base melts into the snow
+        if (a <= 0.003) continue;
+        var wv = Math.max(0, w) / hu, zz = 1 - u * u - wv * wv;
+        var n = [u, wv * 0.9 + 0.1, Math.sqrt(Math.max(0.03, zz))];
+        if (bump) {
+          var bx = pxx / bs, by = py / bs;
+          var e1 = AK.simplex2(bx + nz, by), e2 = AK.simplex2(bx + nz + 0.3, by), e3 = AK.simplex2(bx + nz, by + 0.3);
+          n[0] += (e2 - e1) * bump * 1.2; n[1] -= (e3 - e1) * bump * 1.2;
+        }
+        n = norm3(n);
+        var c = sh(n), p = (j * B.w + i) * 4;
+        var ao = 0.62 + 0.38 * sstep(-0.05, 0.4, w);           // occlusion where the dome meets the snow
+        c[0] *= ao; c[1] *= ao; c[2] *= ao;
+        D[p] += (c[0] - D[p]) * a; D[p + 1] += (c[1] - D[p + 1]) * a; D[p + 2] += (c[2] - D[p + 2]) * a;
+      }
+    }
+    cx.putImageData(img, B.X0, B.Y0);
+    return { x0: x - rx, x1: x + rx, top: y - ry, base: y };
+  };
+
+  /* FY.cushion: a tussock pedestal or sphagnum hummock as a surface of
+   * revolution. Narrow at the base (waist), widest at belly height, a rounded
+   * crown, an optional lean. Normals come from the profile, so the sun face,
+   * the lee face and the crown model across the form. Material bump:
+   *   'fiber' slumped curved leaf-base ribbons that follow the bulge
+   *   'moss'  clustered capitulum rosettes, lighter on the upper half
+   *   o = {x, base, R (half width at belly), H, seed, lit, body, lee, foot,
+   *        light, rim, rimK, waist, belly, lean, tex, texK, cellPx, melt}
+   * foot is the colour the lowest 14 percent darkens toward (wet base or
+   * moss contact). Returns {x0,x1,top,base}. */
+  FY.cushion = function (cx, o) {
+    var X = o.x, base = o.base, Rr = o.R, Hh = o.H;
+    var Rn = AK.rng((o.seed || 7) >>> 0), nz = Rn() * 60;
+    var waist = o.waist == null ? 0.72 : o.waist, tb = o.belly == null ? 0.55 : o.belly, lean = o.lean || 0;
+    var melt = o.melt == null ? 0.06 : o.melt, texK = o.texK == null ? 1 : o.texK;
+    var foot = o.foot ? hx(o.foot) : null, sh = shader(o);
+    var cell = o.cellPx || Math.max(2, Rr * 0.07);
+    var asym = (Rn() - 0.5) * 0.16;
+    function rad0(t) {
+      var r;
+      if (t <= tb) r = waist + (1 - waist) * Math.sin(Math.PI / 2 * t / tb);
+      else { var q = (t - tb) / (1 - tb); r = o.dome ? Math.sqrt(Math.max(0, 1 - q * q)) : Math.sqrt(Math.max(0, 1 - q * q * q * 0.85 - q * 0.15)); }
+      return Rr * r;
+    }
+    // the silhouette carries a slow wobble; the NORMAL reads the clean profile,
+    // so the wobble never turns into horizontal shading bands
+    function rad(t) { return rad0(t) * (1 + 0.05 * AK.simplex2(t * 3 + nz, 1.7)); }
+    function cxt(t) { return X + lean * Hh * t; }
+    var B = devBox(cx, X - Rr * 1.15 - Math.abs(lean) * Hh, base - Hh - 2, X + Rr * 1.15 + Math.abs(lean) * Hh, base + Hh * melt + 1);
+    if (B.w < 1 || B.h < 1) return null;
+    var img = cx.getImageData(B.X0, B.Y0, B.w, B.h), D = img.data, dt = 0.01;
+    for (var j = 0; j < B.h; j++) {
+      var py = (B.Y0 + j + 0.5 - B.f) / B.s, t = (base - py) / Hh;
+      if (t > 1 || t < -melt) continue;
+      var tc = Math.max(0, t), r = rad(tc), rp = (rad0(Math.min(1, tc + dt)) - rad0(Math.max(0, tc - dt))) / (2 * dt * Hh);
+      if (r <= 0.3) continue;
+      var c0 = cxt(tc);
+      for (var i = 0; i < B.w; i++) {
+        var pxx = (B.X0 + i + 0.5 - B.e) / B.s;
+        var sgn = pxx < c0 ? -1 : 1, rg = o.rag ? 1 + o.rag * (AK.simplex2(t * 26 + nz, sgn * 3.3) * 0.7 + AK.simplex2(t * 61 + nz, sgn * 7.1) * 0.3) : 1;
+        var u = (pxx - c0) / (r * rg * (1 + asym * sgn));
+        if (u <= -1 || u >= 1) continue;
+        var cov = clamp01((1 - Math.abs(u)) * r * B.s * 0.9);
+        if (t > 0.9) cov *= clamp01((1 - t) * Hh * B.s + (1 - Math.abs(u)) * 2);
+        var a = cov * sstep(-melt, melt + 0.01, t);
+        if (o.baseCurve) { var bcu = o.baseCurve * u * u; a *= sstep(bcu - 0.01, bcu + 0.05, t); }   // the base curves under
+        if (a <= 0.003) continue;
+        var sz = Math.sqrt(1 - u * u), n = [u, -rp * 1.0 + 0.05, sz], tex = 0;
+        if (o.tex === "fiber") {
+          // ribbons: high frequency across the form, slumping outward with height
+          // shaggy dead leaf bases: short irregular streaks hanging off the
+          // crown, fanning a little outward with depth, never a regular weave
+          var ph = Math.asin(u) * (0.8 + 0.5 * (1 - t)) + lean * t * 2;
+          var f = AK.simplex2(ph * 7 + nz, t * 3.4) * 0.6 + AK.simplex2(ph * 17 + nz + 4.1, t * 7.5) * 0.4;
+          var clumpF = AK.simplex2(ph * 2.2 + nz, t * 1.3);
+          n[0] += f * 0.35 * texK; tex = (f * 0.09 + clumpF * 0.07) * texK;
+        } else if (o.tex === "moss") {
+          // capitula: a jittered cell lattice, each cell a tiny lit dome (the
+          // rosette head), crevices dark between them, caps lighter up top
+          var mx = pxx / cell, my = py / (cell * 0.8), ci = Math.floor(mx), cj = Math.floor(my), bd = 9, bdx = 0, bdy = 0;
+          for (var qi = -1; qi <= 1; qi++) for (var qj = -1; qj <= 1; qj++) {
+            var hi = ci + qi, hj = cj + qj, h1 = Math.sin(hi * 127.1 + hj * 311.7 + nz) * 43758.5453, h2 = Math.sin(hi * 269.5 + hj * 183.3 + nz) * 43758.5453;
+            var ox = hi + 0.5 + 0.7 * (h1 - Math.floor(h1) - 0.5), oy = hj + 0.5 + 0.7 * (h2 - Math.floor(h2) - 0.5);
+            var ddx = mx - ox, ddy = my - oy, dd = ddx * ddx + ddy * ddy;
+            if (dd < bd) { bd = dd; bdx = ddx; bdy = ddy; }
+          }
+          var dr = Math.sqrt(bd) / 0.62, dome = clamp01(1 - dr * dr);
+          n[0] += bdx * 1.4 * texK * dome; n[1] -= bdy * 1.4 * texK * dome;
+          var up = 0.4 + 0.6 * clamp01(t * 1.3);
+          tex = ((dome > 0 ? 0.05 + 0.12 * dome * up : 0) - 0.16 * (1 - sstep(0.75, 1.0, 1 - dr * 0.8))) * texK;
+        }
+        n = norm3(n);
+        var c = sh(n);
+        if (tex) { c[0] *= 1 + tex; c[1] *= 1 + tex; c[2] *= 1 + tex; }
+        if (foot) { var fk = (1 - sstep(0, o.footH || 0.16, t)) * (o.footK || 0.75); c[0] += (foot[0] - c[0]) * fk; c[1] += (foot[1] - c[1]) * fk; c[2] += (foot[2] - c[2]) * fk; }
+        var p = (j * B.w + i) * 4;
+        D[p] += (c[0] - D[p]) * a; D[p + 1] += (c[1] - D[p + 1]) * a; D[p + 2] += (c[2] - D[p + 2]) * a;
+      }
+    }
+    cx.putImageData(img, B.X0, B.Y0);
+    return { x0: X - Rr, x1: X + Rr, top: base - Hh, base: base };
+  };
+
+  /* FY.treeWell: the hollow a spruce holds open in the snow, drawn BEFORE the
+   * tree. A filled depression darker toward the trunk and a soft lit far lip
+   * as a filled crescent. Never a stroked ring.
+   *   o = {x, y (trunk foot), w (half width), deep, hollow, lip, lipA, a} */
+  FY.treeWell = function (cx, o) {
+    var x = o.x, y = o.y, w = o.w, ry = w * (o.flat || 0.2), a = o.a == null ? 0.85 : o.a;
+    cx.save(); cx.translate(x, y + ry * 0.15); cx.scale(1, ry / w);
+    var g = cx.createRadialGradient(w * 0.05, 0, 0, 0, 0, w);
+    g.addColorStop(0, FY.rgba(o.deep, a)); g.addColorStop(0.45, FY.rgba(o.hollow, a * 0.75));
+    g.addColorStop(0.8, FY.rgba(o.hollow, a * 0.25)); g.addColorStop(1, FY.rgba(o.hollow, 0));
+    cx.fillStyle = g; cx.beginPath(); cx.arc(0, 0, w, 0, 6.2832); cx.fill(); cx.restore();
+    if (o.lip) {
+      // the far lip: the band between two offset ellipses, fading at both ends
+      cx.save();
+      cx.beginPath(); cx.ellipse(x, y - ry * 0.55, w * 0.86, ry * 0.9, 0, Math.PI, 0); cx.ellipse(x, y - ry * 0.2, w * 0.8, ry * 0.75, 0, 0, Math.PI, true);
+      cx.closePath(); cx.clip();
+      var lg = cx.createLinearGradient(x - w, 0, x + w, 0), la = o.lipA == null ? 0.45 : o.lipA;
+      lg.addColorStop(0, FY.rgba(o.lip, 0)); lg.addColorStop(0.3, FY.rgba(o.lip, la)); lg.addColorStop(0.7, FY.rgba(o.lip, la));
+      lg.addColorStop(1, FY.rgba(o.lip, 0));
+      cx.filter = "blur(" + Math.max(0.6, w / 60) + "px)";
+      cx.fillStyle = lg; cx.fillRect(x - w, y - ry * 2, w * 2, ry * 2.2); cx.restore();
+    }
+  };
+
+  /* FY.farBand: the 120 m spruce plane as ONE fogged silhouette, not a row
+   * of stems. A continuous low canopy with clumped, irregular spires (heights
+   * seeded 0.5 to 1.3 of the plane's, narrow ragged cones with a small club
+   * top), filled in one path. Continuous in global x, so seams hold. */
+  FY.farBand = function (cx, slide, o) {
+    o = o || {};
+    var x0 = (slide - 1) * 1080, base = o.base || FY.groundY(120) + 4, col = o.col;
+    var top = new Float32Array(FY.W + 1);
+    for (var x = 0; x <= FY.W; x++) {
+      var g = x0 + x;
+      top[x] = base - (o.canopy || 6) * (0.55 + 0.45 * AK.simplex2(g * 0.02, 8.8)) - 3 * Math.max(0, AK.simplex2(g * 0.07, 2.4));
+    }
+    FY.plane(slide, 0).forEach(function (t) {
+      var R = AK.rng(t.seed), hh = t.h * (o.hk || 1) * (0.45 + 0.75 * R()), hw = Math.max(2, hh / (6.5 + 3 * R()));
+      for (var dx = -Math.ceil(hw); dx <= Math.ceil(hw); dx++) {
+        var xi = Math.round(t.x + dx); if (xi < 0 || xi > FY.W) continue;
+        var f = 1 - Math.abs(dx) / hw; if (f <= 0) continue;
+        // a black spruce spire: a thin stem-line core, ragged bough tiers, a club near the top
+        var tier = 0.7 + 0.3 * Math.abs(AK.simplex2((t.x + dx) * 1.1, t.seed % 17));
+        var yy = base - hh * Math.min(1, Math.pow(f, 1.15) * tier);
+        if (yy < top[xi]) top[xi] = yy;
+      }
+    });
+    cx.fillStyle = col; cx.beginPath(); cx.moveTo(0, base + (o.skirt || 8));
+    for (var k = 0; k <= FY.W; k++) cx.lineTo(k, top[k]);
+    cx.lineTo(FY.W, base + (o.skirt || 8)); cx.closePath(); cx.fill();
   };
 
   global.FY = FY;

@@ -32,7 +32,7 @@ canvas{position:absolute;left:0;top:0;width:1080px;height:1350px}
   font-stretch:75%;font-variation-settings:"opsz" 12;font-size:20px;letter-spacing:.08em;color:#F4F8FF;
   text-shadow:0 0 4px rgba(30,30,60,.85)}
 </style></head><body
-  data-contacts='[{"what":"the near black spruce in its tree well","shadow":[[871,1041,26,10]],"ground":[[871,1104,26,10]]},{"what":"the 14 m spruce on the snow","shadow":[[687,959,26,10]],"ground":[[687,1016,26,10]]}]'
+  data-contacts='[{"what":"the near black spruce in its tree well","shadow":[[871,1041,26,10]],"ground":[[871,1104,26,10]]},{"what":"the 14 m spruce on the snow","shadow":[[687,945,26,10]],"ground":[[687,1016,26,10]]}]'
   data-ink='[{"hex":"#FFC72C","means":"the measured seasonal angle","state":"present"}]'>
 <canvas id="art" width="2160" height="2700"></canvas>
 <div id="grain"></div>
@@ -64,12 +64,7 @@ window.renderReady=(async()=>{
   g.addColorStop(0,'rgba(246,196,160,0.55)');g.addColorStop(0.25,'rgba(230,160,140,0.22)');g.addColorStop(1,'rgba(217,154,142,0)');
   cx.save();cx.translate(SUN[0],SUN[1]);cx.scale(1,0.34);cx.translate(-SUN[0],-SUN[1]);
   cx.fillStyle=g;cx.beginPath();cx.arc(SUN[0],SUN[1],420,0,6.2832);cx.fill();cx.restore();
-  // thin high cirrus catching the alpenglow, drawn as tapered filled streaks
-  for(let i=0;i<14;i++){
-    const y=600+R()*130, x0=R()*1080, L=120+R()*260, th=1+R()*2.2;
-    cx.fillStyle=FY.rgba('#C99098',0.10+0.12*(y-600)/130);
-    cx.beginPath();cx.moveTo(x0,y);cx.quadraticCurveTo(x0+L*0.5,y-th*2,x0+L,y-1);cx.quadraticCurveTo(x0+L*0.5,y+th,x0,y);cx.fill();
-  }
+  // no cirrus: the gradient carries the sky (round 1: the streaks read as scan lines)
 
   /* 2. the ground first (so planes stand on it): calm Interior snow, no
      sastrugi. A far-to-near value ramp, then soft drift rows in perspective,
@@ -92,7 +87,7 @@ window.renderReady=(async()=>{
     cx.fillStyle=m;cx.beginPath();cx.arc(0,0,rx,0,6.2832);cx.fill();cx.restore();
   }
   const MOUNDS=[];   // buried tussocks under the snow, placed in perspective
-  for(let k=0;k<150;k++){ const y=812+Math.pow(R(),0.62)*540; MOUNDS.push({x:R()*W,y:y,d:FY.depth(y),s:R()}); }
+  for(let k=0;k<150;k++){ const y=812+Math.pow(R(),0.62)*540, x=R()*W, sv=R(); if(k%3===2) continue; MOUNDS.push({x:x,y:y,d:FY.depth(y),s:sv}); }
   MOUNDS.sort((a,b)=>a.y-b.y);
   MOUNDS.filter(m=>m.d>8.9).forEach(m=>mound(cx,m));
 
@@ -102,7 +97,7 @@ window.renderReady=(async()=>{
   cx.fillStyle=FY.mix(farCol,'#D99A8E',0.25);cx.beginPath();cx.moveTo(0,812);
   for(let x=0;x<=W;x+=8) cx.lineTo(x,803-5*(0.5+0.5*AK.simplex2(x*0.012,4.4))-3*AK.simplex2(x*0.05,1.2));
   cx.lineTo(W,812);cx.closePath();cx.fill();
-  FY.plane(SLIDE,0).forEach(t=>FY.spruce(cx,{x:t.x,base:t.base,h:t.h,seed:t.seed,col:farCol,detail:0.6,slim:20}));
+  FY.farBand(cx,SLIDE,{col:farCol,hk:0.75});
   // a low fog bank sitting on the far line
   g=cx.createLinearGradient(0,770,0,830);g.addColorStop(0,'rgba(217,154,142,0)');g.addColorStop(0.5,'rgba(217,160,150,0.35)');g.addColorStop(1,'rgba(200,150,150,0)');
   cx.fillStyle=g;cx.fillRect(0,770,W,60);
@@ -110,45 +105,32 @@ window.renderReady=(async()=>{
   /* 4. mid plane, 30 m, fog 35 percent, rim lit */
   const midCol=FY.mix('#1B2620','#B98A8A',0.34);
   FY.plane(SLIDE,1).forEach(t=>{ if(hitsType(t.x-20,t.x+20,t.base-t.h)) return;
-    FY.spruce(cx,{x:t.x,base:t.base,h:t.h,seed:t.seed,col:midCol,rim:'#E7AE98',rimA:0.5,sunX:SUN[0],snow:'#C4B3C2',snowA:0.5,snowK:0.3,detail:0.8});
-    AKSNOWLESS_contact(cx,t.x,t.base,t.h/9,'#5A5478',0.30);
+    FY.treeWell(cx,{x:t.x,y:t.base,w:Math.max(10,t.h/7),deep:'#4A4470',hollow:'#7E78A2',a:0.7});
+    FY.spruce(cx,{x:t.x,base:t.base,h:t.h,seed:t.seed,col:midCol,rim:'#E7AE98',rimA:0.5,sunX:SUN[0],snow:'#C4B3C2',snowA:0.5,snowK:0.3,detail:0.8,skirt:true});
   });
 
   /* 5. the 14 m pair, rim lit, snow capped */
   [[700,4.1,11],[742,3.0,12]].forEach(([x,hm,s])=>{ const d=14, b=FY.groundY(d), hh=FY.px(hm,d);
     if(hitsType(x-30,x+30,b-hh)) return;
-    pool(cx,x,b+4,58,12,'#E9BFB3',0.5);
-    FY.spruce(cx,{x:x,base:b,h:hh,seed:SEED+s,col:'#202B26',rim:'#F2C1A8',rimA:0.8,sunX:SUN[0],snow:'#BDB5CE',snowA:0.85,snowK:0.3});
-    AKSNOWLESS_contact(cx,x,b,30,'#4A4670',0.55);
+    FY.treeWell(cx,{x:x,y:b,w:hh/6.5,deep:'#3E3866',hollow:'#7A74A0',lip:'#F0C6B8',lipA:0.35,a:0.8});
+    FY.spruce(cx,{x:x,base:b,h:hh,seed:SEED+s,col:'#202B26',rim:'#F2C1A8',rimA:0.8,sunX:SUN[0],snow:'#BDB5CE',snowA:0.85,snowK:0.3,skirt:true});
   });
 
   /* 6. the near black spruce in its tree well */
-  // lit pool first, then the lilac hollow, then the cast seam
-  pool(cx,NEAR.x,NEAR.base+14,150,26,'#F3C9B9',0.75);
-  cx.save();cx.translate(NEAR.x,NEAR.base+6);cx.scale(1,0.22);
-  g=cx.createRadialGradient(0,0,0,0,0,100);g.addColorStop(0,'rgba(70,64,104,0.82)');g.addColorStop(0.6,'rgba(98,92,134,0.5)');g.addColorStop(1,'rgba(139,138,166,0)');
-  cx.fillStyle=g;cx.beginPath();cx.arc(0,0,100,0,6.2832);cx.fill();cx.restore();
-  const box=FY.spruce(cx,{x:NEAR.x,base:NEAR.base,h:NEAR.h,seed:SEED+77,col:'#1B2620',rim:'#F2C1A8',rimA:0.95,sunX:SUN[0],snow:'#C8C0D8',snowA:0.9,snowK:0.3,detail:1.25});
-  AKSNOWLESS_contact(cx,NEAR.x,NEAR.base+2,46,'#3C3860',0.7);
-  // the hollow's lit far lip, catching the 1.7 deg sun
-  cx.strokeStyle='rgba(246,206,190,0.75)';cx.lineWidth=2;cx.beginPath();cx.ellipse(NEAR.x+6,NEAR.base+4,96,16,0,Math.PI*1.08,Math.PI*1.92);cx.stroke();
+  // the well first: a lilac hollow darker toward the trunk, a soft lit far
+  // lip catching the 1.7 deg sun, no ring. The skirt boughs then rest on it.
+  FY.treeWell(cx,{x:NEAR.x,y:NEAR.base+6,w:175,flat:0.15,deep:'#3A3462',hollow:'#8B8AA6',a:0.88});
+  const box=FY.spruce(cx,{x:NEAR.x,base:NEAR.base,h:NEAR.h,seed:SEED+77,col:'#1B2620',rim:'#F2C1A8',rimA:0.95,sunX:SUN[0],snow:'#C8C0D8',snowA:0.9,snowK:0.3,detail:1.25,skirt:true});
 
-  MOUNDS.filter(m=>m.d<=8.9&&!(Math.abs(m.x-NEAR.x)<150&&m.y<1090)).forEach(m=>mound(cx,m));
+  MOUNDS.filter(m=>m.d<=8.9&&!(Math.abs(m.x-NEAR.x)<150&&m.y<1090)&&!(m.x<640&&m.y>1225)).forEach(m=>mound(cx,m));
 
   /* 7. near hummock rows over buried tussocks, two overlapping rows */
   hummockRow(cx,{y:1150,amp:34,seed:SEED+5,lit:'#F2C6B8',body:'#8D8AAE',lee:'#5C5980',n:7,depth:110,glints:26,rimW:1.6});
   hummockRow(cx,{y:1258,amp:46,seed:SEED+6,lit:'#F6CDBF',body:'#7F7CA2',lee:'#45426A',n:5,depth:110,glints:30,rimW:1.8});
 
-  // near drift mounds in front of the rows, and a snowshoe hare's line receding
+  // near drift mounds in front of the rows (no trail on 01: it belongs to 06 and 07)
   const R2=AK.rng(SEED+12);
-  for(let k=0;k<14;k++){ const y=1200+R2()*150; mound(cx,{x:R2()*W,y:y,d:FY.depth(y),s:0.3+0.7*R2()}); }
-  for(let k=0;k<12;k++){
-    const u=k/11, y=1340-u*250, d=FY.depth(y), x=640+u*u*120+Math.sin(k*1.7)*8;
-    const r=FY.px(0.05,d);
-    cx.fillStyle='rgba(78,72,112,0.55)';
-    [[-1.6,0],[1.6,0],[0,-2.4]].forEach(([a,b])=>{cx.beginPath();cx.ellipse(x+a*r,y+b*r*0.5,r*0.9,r*0.45,0,0,6.2832);cx.fill();});
-    cx.fillStyle='rgba(240,206,198,0.45)';cx.beginPath();cx.ellipse(x,y-2.4*r*0.5-r*0.35,r*0.8,r*0.18,0,Math.PI,0);cx.fill();
-  }
+  for(let k=0;k<14;k++){ const y=1200+R2()*150, x=R2()*W, sv=0.3+0.7*R2(); if(x<640&&y>1215) continue; mound(cx,{x:x,y:y,d:FY.depth(y),s:sv}); }
 
   /* 8. defocused sapling bleeding off the left edge, 1.5 m */
   const off=document.createElement('canvas');off.width=2160;off.height=2700;const oc=off.getContext('2d');oc.scale(2,2);
@@ -156,13 +138,19 @@ window.renderReady=(async()=>{
   cx.save();cx.filter='blur(12px)';cx.globalAlpha=0.92;cx.drawImage(off,0,0,W,H);cx.restore();
 
   // a quiet ground under the honesty stamp and the site fixture
-  AKPOST.reserve(cx,FY.lineRects('.stamp,.site',6),{color:'#6F6A93',feather:14,strength:0.85});
+  AKPOST.reserve(cx,FY.lineRects('.stamp,.site',6),{color:'#6F6A93',feather:24,strength:0.55});
 
   /* 9. grade, then the gold wedge, then hold the gold */
   AKPOST.grade(cx,{w:W,h:H,exposure:-0.04,saturation:1.04,contrast:1.08,filmic:true,
     lift:[0.012,0.012,0.03],gain:[1.02,1.0,0.98],vignette:0.18,bloom:{threshold:0.8,strength:0.25,radius:8},
     grain:{amount:0.03,size:1,seed:SEED},dither:true,sharpen:0.25});
-  const wg=FY.wedge(cx,{vx:96,vy:1196,r:1700,ang:0.12,fill:0.45,edge:2,ray:'#13201B',taper:[2,4],arc:false});
+  const wg=FY.wedge(cx,{vx:96,vy:1196,r:1700,ang:0.12,fill:0.6,edge:0,ray:'#13201B',taper:[2,4],arc:false});
+  // a 2 px gold inner edge just inside each dark ray
+  cx.strokeStyle=FY.GOLD;cx.lineWidth=2;cx.beginPath();
+  { const a=0.12, t0=6/Math.sin(a), ux=Math.cos(a), uy=-Math.sin(a), nx=Math.sin(a), ny=Math.cos(a);
+    cx.moveTo(96+t0*ux,1196-3.2);cx.lineTo(1080,1196-3.2);
+    cx.moveTo(96+t0*ux+2.8*nx,1196+t0*uy+2.8*ny);cx.lineTo(96+1100*ux+2.8*nx,1196+1100*uy+2.8*ny); }
+  cx.stroke();
   // gold is drawn after the grade, so no hold pass is needed (holdInk would only bleach the fill)
   AK.grainOn(document.getElementById('grain'),{size:280,strength:44,seed:SEED});
 
@@ -183,17 +171,14 @@ function pool(cx,x,y,rx,ry,col,a){
 /* one buried tussock: a snow dome, rose rim on its crest, lilac lee on the
    camera face, a cast seam where it meets the flat, stems poking through */
 function mound(cx,m){
-  const rx=FY.px(0.26+0.2*m.s,m.d), ry=FY.px(0.10+0.07*m.s,m.d), x=m.x, y=m.y;
+  /* a buried tussock under snow, modelled (FY.dome): the 1.7 deg sun is
+     ahead of the camera, so the upper faces take the rose sky, the camera
+     face falls into lilac lee and the crest carries a rose rim */
+  const rx=FY.px(0.22+0.22*m.s,m.d), ry=rx*(0.38+0.2*((m.s*5.17)%1)), x=m.x, y=m.y;
   if(rx<1.2) return;
-  const g=cx.createLinearGradient(0,y-ry,0,y+ry*0.35);
-  g.addColorStop(0,'rgba(226,190,192,1)');g.addColorStop(0.35,'rgba(160,152,190,0.95)');g.addColorStop(0.8,'rgba(124,118,158,0.7)');g.addColorStop(1,'rgba(124,118,158,0)');
-  cx.fillStyle=g;cx.beginPath();cx.ellipse(x,y,rx,ry,0,Math.PI,0);
-  cx.bezierCurveTo(x+rx*1.15,y+ry*0.3,x-rx*1.15,y+ry*0.3,x-rx,y);cx.fill();
-  cx.strokeStyle='rgba(248,212,200,0.55)';cx.lineWidth=Math.min(1.4,0.4+rx*0.025);
-  cx.beginPath();cx.ellipse(x,y,rx,ry,0,Math.PI*1.12,Math.PI*1.88);cx.stroke();
-  cx.save();cx.translate(x,y+ry*0.08);cx.scale(1,0.16);
-  const c=cx.createRadialGradient(0,0,0,0,0,rx*1.25);c.addColorStop(0,'rgba(64,60,100,0.32)');c.addColorStop(1,'rgba(64,60,100,0)');
-  cx.fillStyle=c;cx.beginPath();cx.arc(0,0,rx*1.25,0,6.2832);cx.fill();cx.restore();
+  FY.dome(cx,{x:x,y:y,rx:rx,ry:ry,seed:Math.round(x*7+y*3),lit:'#F2C6B8',body:'#A49DC2',lee:'#6C6892',
+    light:[0.1,0.6,-0.55],backlit:true,rim:'#F7D0C0',rimK:0.8,bump:0.12,melt:0.3,
+    cast:{col:'#4E4A78',a:0.35,dx:0,len:0.45}});
   if(rx>14&&m.s>0.5){ // a few of last year's sedge leaves through the snow
     const R=AK.rng(Math.round(x*7+y));cx.strokeStyle='rgba(84,72,70,0.6)';cx.lineWidth=Math.max(0.6,rx/60);
     for(let i=0;i<Math.round(rx/16);i++){const sx=x+(R()-0.5)*rx*1.1, sy=y-ry*(0.6+0.3*R());

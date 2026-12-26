@@ -107,3 +107,11 @@
 - storyboard.md: BUILD RECONCILIATION (12 rows) + gate block synced. Open FAIL rows owed later in Phase 8: aggregate (no aggregates.json, 13 assertions, step 6), plan_drift (C03 indexed to slide 07 but copy.json doesn't carry it, step 7), ship_gate (no score yet).
 - Critics: 4 briefs out/2026-12-25/briefs/8-2-pixel-critic-{1..4}.md (01+02, 03+04, 05+06, 07); each writes out/2026-12-25/reviews/pixel-r1-critic-N.json itself.
 - Next runner: Phase 8 step 3 (check every slide has its own object, apply fixes, re-render changed, qa, re-sync gate block; run_cost review-room before round 2), then steps 4-7.
+- PACE NOTE for retro and the owner email: Sulafat read at 144 to 157 wpm tonight. v2 locked at 146 and v3 at 157, under the 160 floor, only because retakes used up the post's take budget. Say it plainly, don't call it a pass. Script budget in the kit should be about 84 words, not 95.
+## Phase 8 step 3, pixel round 1 fixes (runner 15)
+- Root fix in assets/js/akfieldyear.js: new per-pixel modelled masses FY.dome (snow mounds), FY.cushion (tussocks 02, moss hummocks 03), FY.treeWell (filled hollows), FY.farBand (120 m treeline as one silhouette), plus spruce skirt, top knot and hoar options. Outlined wells, pancake mounds, basket tussocks, granite hummocks and the 06 row knockout plates are gone.
+- CHANGED SLIDES for the deck Reel producer: all seven, 01 02 03 04 05 06 07 (slides/slide-0N.html, renders re-made). Wedge geometry, headlines and __akAssert values unchanged. 01 contact declaration for the 14 m spruce moved to y 945.
+- 06 "forests" kept as the deliberate trim. Left for critics: 03 wedge ochre, 03 horizon step, 01 sedge scribbles.
+- qa.py WARN, 0 fails (06 contrast warns on Authors 2.9 worst point; 04 label ring 3%). tonal_arc WARN: 04 within 3 L* of the 03 peak.
+- Round 2 briefs: out/2026-12-25/briefs/8-3-pixel-critic-{1..4}.md (01+02, 03+04, 05+06, 07) write reviews/pixel-r2-critic-N.json.
+- Still owed: assemble (stale), aggregate (step 6), plan_drift C03 (step 7), score, ship_gate.
