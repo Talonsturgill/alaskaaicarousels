@@ -77,7 +77,7 @@ Edition ids for velocity are `<Alaska date>-velocity-1`, `-2`, `-3`. An id must 
 
 ### film_preflight.py
 
-`python3 scripts/film_preflight.py --plan scene_plan.json --timing voice_timing.json [--narration narration.json] [--animatic VIDEO] [--claims claims.json]`. Prints estimate, bar, pass, measured_points, hard, fixes, unchecked. Exit 0 on pass, 1 on fail.
+`python3 scripts/film_preflight.py --plan scene_plan.json --timing voice_timing.json [--narration narration.json] [--animatic VIDEO] [--claims claims.json]`. Prints estimate, bar, pass, measured_points, hard, fixes, unchecked. Exit 0 on pass, 1 on fail. `--claims` takes the run's claims.json, the room's brief.json (its `text`/`quote` claims) or a bare list (2026-12-25).
 
 ### video_kit.py
 

@@ -213,10 +213,12 @@ def windows():
 
 # ------------------------------------------------------------------ plan
 
-def plan(now=None, data=None):
+def plan(now=None, data=None, day=None):
+    """`day` (YYYY-MM-DD) names the Alaska night the run owns. Without it the night is the Alaska
+    date of `now`, which after local midnight is the next night (No.143 and No.144)."""
     pw = windows()
     now = now or datetime.now(timezone.utc)
-    day = pw.to_local(now).date().isoformat()
+    day = day or pw.to_local(now).date().isoformat()
     data = data if data is not None else load()
     done = {p.get("edition_id") for p in data["posts"]}
     out = {"alaska_date": day, "editions": []}
@@ -728,10 +730,10 @@ def record(post, data):
     return []
 
 
-def owed(now=None, data=None):
+def owed(now=None, data=None, day=None):
     """What tonight still owes: the Alaska date, the editions recorded and the ones missing."""
     data = data if data is not None else load()
-    p = plan(now, data)
+    p = plan(now, data, day)
     missing = [e for e in p["editions"] if not e["recorded"]]
     return {"alaska_date": p["alaska_date"], "owed": OWED,
             "recorded": OWED - len(missing),
@@ -739,10 +741,10 @@ def owed(now=None, data=None):
             "window_passed": [e["edition_id"] for e in missing if e["would_post_now"]]}
 
 
-def log_run(data, outcome, note, now=None, cause=None):
+def log_run(data, outcome, note, now=None, cause=None, day=None):
     if outcome not in OUTCOMES:
         return f"outcome must be one of {sorted(OUTCOMES)}"
-    o = owed(now, data)
+    o = owed(now, data, day)
     if outcome == "published" and o["missing"]:
         return (f"published means all {OWED} editions are recorded, and {', '.join(o['missing'])} "
                 "is not. Make it, then record it.")
@@ -971,6 +973,10 @@ def self_test():
        "a cause can still be recorded (the wrap refuses the night, tests/wrap_run_velocity_verify.py)")
     ok(owed(night, d)["missing"] == [f"2026-12-06-velocity-{n}" for n in (1, 2, 3)],
        "a logged cause leaves all three editions owed")
+    after_midnight = datetime(2026, 12, 7, 10, 30, tzinfo=timezone.utc)   # 1:30 AM Alaska, December 7th
+    ok(owed(after_midnight, d)["alaska_date"] == "2026-12-07"
+       and owed(after_midnight, d, "2026-12-06")["missing"] == [f"2026-12-06-velocity-{n}" for n in (1, 2, 3)],
+       "--date keeps the run's own night after Alaska midnight")
     hist = []
     steps = []
     for ev in ("gate_refused",) * 6:
@@ -1095,6 +1101,7 @@ def main(argv=None):
     c.add_argument("--post", required=True, help="JSON file with the published post")
     c = sub.add_parser("owed")
     c.add_argument("--now")
+    c.add_argument("--date", help="the run date (YYYY-MM-DD, Alaska) when the run is past local midnight")
     c = sub.add_parser("ladder")
     c.add_argument("--edition", required=True, help="<date>-velocity-<n>")
     c.add_argument("--event", required=True, choices=sorted(LADDER_EVENTS))
@@ -1110,6 +1117,7 @@ def main(argv=None):
     c.add_argument("--note", required=True)
     c.add_argument("--cause", choices=sorted(CAUSES))
     c.add_argument("--now")
+    c.add_argument("--date", help="the run date (YYYY-MM-DD, Alaska) when the run is past local midnight")
     a = ap.parse_args(argv)
     now = parse_time(getattr(a, "now", None)) or datetime.now(timezone.utc)
 
@@ -1168,18 +1176,18 @@ def main(argv=None):
         print("recorded")
         return 0
     if a.cmd == "owed":
-        res = owed(now, data)
+        res = owed(now, data, getattr(a, "date", None))
         print(json.dumps(res, indent=1))
         # Every missing edition is owed, a passed window included: it posts now, paced.
         return 1 if res["missing"] else 0
     if a.cmd == "log":
-        err = log_run(data, a.outcome, a.note, now, a.cause)
+        err = log_run(data, a.outcome, a.note, now, a.cause, a.date)
         if err:
             print(err)
             return 2
         save(data)
         if a.outcome != "published":
-            left = owed(now, data)["missing"]
+            left = owed(now, data, a.date)["missing"]
             print(f"logged as a record of what was tried, not a pass. Still owed: {', '.join(left)}. "
                   "Run `velocity.py ladder` for each and post them today; scripts/wrap_run.py refuses "
                   "(exit 4) until three are recorded.")

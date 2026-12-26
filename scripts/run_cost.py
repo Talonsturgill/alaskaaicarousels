@@ -372,6 +372,16 @@ def flow_review_owed(run_dir=None):
     return not (Path(run_dir) / "flow_review.json").exists()
 
 
+def latest_run_dir(root=None):
+    """The newest out/<YYYY-MM-DD>/ that holds a run_state.json: tonight's run, for a review-room call
+    that gave no --run-dir (No.144, 2026-12-25: the bare call kept the deck's reserve after
+    flow_review.json was written). None when there is no such folder, so the reserve still holds."""
+    out = Path(root or REPO) / "out"
+    dated = sorted(d for d in out.glob("[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]")
+                   if (d / "run_state.json").is_file()) if out.is_dir() else []
+    return dated[-1] if dated else None
+
+
 def review_limit(role=None, run_dir=None):
     """The share at which a review round of this role is AT CAP: the owner's ten percent for the deck's
     flow critic, and ten percent less the deck's reserve for every other round while that review is owed.
@@ -527,6 +537,11 @@ def self_test():
                        and "held for the deck's flow critic" in review_room_line(review_now(role="film", run_dir=rd)),
                        "a film round at 8 percent stops while the deck's flow review is owed"))
         checks.append((review_now(role="pixel")["at_cap"], "no run dir: the reserve holds"))
+        checks.append((latest_run_dir(root) is None, "no run_state.json: no run dir is guessed"))
+        (rd / "run_state.json").write_text("{}")
+        (root / "out" / "2025-12-31").mkdir()
+        (root / "out" / "2025-12-31" / "run_state.json").write_text("{}")
+        checks.append((latest_run_dir(root) == rd, "the bare call reads the newest run folder"))
         checks.append((not review_now(role="flow", run_dir=rd)["at_cap"], "the flow critic still has its room"))
         (rd / "flow_review.json").write_text("{}")
         checks.append((not review_now(role="film", run_dir=rd)["at_cap"],
@@ -565,7 +580,8 @@ def main():
     rr.add_argument("--for", dest="role", default=None,
                     help="flow for the deck's flow critic (the full cap); anything else stops under the "
                          "deck's reserve while out/<date>/flow_review.json is missing")
-    rr.add_argument("--run-dir", default=None, help="out/<date>, where the deck's flow_review.json lands")
+    rr.add_argument("--run-dir", default=None, help="out/<date>, where the deck's flow_review.json lands "
+                    "(default: the newest out/<date> with a run_state.json)")
     a = ap.parse_args()
     if a.self_test:
         return self_test()
@@ -574,7 +590,9 @@ def main():
             mark_phase(a.name)
             print(f"phase {a.name} marked")
         elif a.cmd == "review-room":
-            print(review_room_line(review_now(role=a.role, run_dir=a.run_dir)))
+            rd = a.run_dir or latest_run_dir()
+            line = review_room_line(review_now(role=a.role, run_dir=rd))
+            print(line if a.run_dir or not rd else f"{line} (run dir {Path(rd).name}, the newest with a run_state.json)")
         elif a.cmd == "report":
             report(a.run_id, transcript=a.transcript, out=a.out)
         else:

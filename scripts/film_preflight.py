@@ -133,6 +133,22 @@ def dominant_share(video: Path) -> float | None:
         return None
 
 
+def claim_list(claims) -> list:
+    """The claims a FACT check reads: a claims.json or room brief.json ({"claims": [...]}), or a bare
+    list. Each entry is a claim dict or a plain string."""
+    if isinstance(claims, dict):
+        claims = claims.get("claims")
+    return [c for c in (claims or []) if isinstance(c, (dict, str))]
+
+
+def claim_text(c) -> str:
+    """The signed words of one claim: claims.json's value/verbatim/claim, or the room brief's
+    text/quote (the brief's own schema)."""
+    if isinstance(c, str):
+        return c
+    return " ".join(str(c.get(k, "")) for k in ("value", "verbatim", "claim", "text", "quote"))
+
+
 def check(plan: dict, timing: dict | None, narration: dict | None = None, animatic: Path | None = None,
           claims: dict | None = None, measured: dict | None = None) -> dict:
     """{"estimate", "bar", "pass", "items": {key: {"pass", "why", "checked"}}, "hard": [...], "fixes": [...]}"""
@@ -367,8 +383,8 @@ def check(plan: dict, timing: dict | None, narration: dict | None = None, animat
         if re.search(rf"\b{word}\b", spoken, re.I):
             said_nums.add(n)
     claim_nums = set()
-    for c in (claims or {}).get("claims") or []:
-        claim_nums |= set(re.findall(r"\d[\d,.]*", " ".join(str(c.get(k, "")) for k in ("value", "verbatim", "claim"))))
+    for c in claim_list(claims):
+        claim_nums |= set(re.findall(r"\d[\d,.]*", claim_text(c)))
     allowed = {x.rstrip(".,").replace(",", "") for x in said_nums | claim_nums}
     for s in shots:
         for p in s.get("props_and_labels") or []:
@@ -436,6 +452,15 @@ def self_test() -> int:
     expect(any(h.startswith("FACT") for h in check(p5, t, claims={"claims": [{"value": "90,000"}]},
                                                     measured={"loop_diff": 5})["hard"]),
            "a label number no claim or line carries is a FACT fail")
+    expect(not any(h.startswith("FACT") for h in check(p5, t, claims={"claims": [{"id": "C1", "text": "678 tons"}]},
+                                                        measured={"loop_diff": 5})["hard"]),
+           "a room brief claim's text carries its number")
+    expect(not any(h.startswith("FACT") for h in check(p5, t, claims=["678 tons", {"quote": "x"}],
+                                                        measured={"loop_diff": 5})["hard"]),
+           "a bare claims list is read, not a crash")
+    expect(any(h.startswith("FACT") for h in check(p5, t, claims=[{"text": "90,000"}],
+                                                    measured={"loop_diff": 5})["hard"]),
+           "a bare list still fails a label no claim carries")
     expect(not check(plan, t, measured={"loop_diff": 5})["items"]["one_fact_per_sentence"]["pass"] is None,
            "one fact per sentence is measured")
     bad = [l for ok_, l in results if not ok_]
