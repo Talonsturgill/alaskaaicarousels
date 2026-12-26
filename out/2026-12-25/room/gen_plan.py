@@ -35,7 +35,7 @@ RT = {'Fairbanks': 0.33, 'permafrost': 1.17, 'radians1': 3.65, 'geometric': 5.35
       'paper': 10.26, 'two': 10.84, 'scientists': 11.52, 'fifteen': 13.78, 'months': 14.38, 'attribute': 16.66, 'radians3': 18.45,
       'shifts': 19.72, 'changes': 22.44, 'ground': 23.2, 'dominate': 24.02, 'signals': 24.96, 'continuous': 28.24, 'September': 30.66}
 # every cut on an airport_lounge beat (130.4 bpm, skip 269.52 so the real ending lands on the last frame)
-C = [0.0, 1.5, 7.94, 10.24, 13.92, 15.76, 19.44, 22.21, 26.81, 28.65, END]
+C = [0.0, 1.5, 7.94, 10.24, 13.92, 15.76, 19.91, 22.21, 26.81, 28.65, END]
 authors = lambda words, verb, t, obj, obs: {"cast_id": "authors", "acts_on_words": words, "verb": verb, "peak_s": t,
     "objective": obj, "obstacle": obs, "entrance": "E1"}
 def pk(s, t):
@@ -73,7 +73,7 @@ shots = {
      "cut", [snd("tick as the 0.12 label pulses", RT['radians1'], "the exact number locks", "tick")],
      "0.12 radians",
      props=[lab("phase", "zero point one two radians", "+0.12 RAD", RT['radians1']), {"id": "phlab", "carries_words": "geometric phase", "text_on_screen": "GEOMETRIC PHASE OF SEISMIC NOISE"},
-            lab("thawlab", "thaw", "THAW", RT['thaw']), {"id": "refrlab", "carries_words": "refreeze", "text_on_screen": "REFREEZE"},
+            lab("thawlab", "thaw", "THAW", RT['thaw']),
             {"id": "active", "carries_words": "thaw", "text_on_screen": "ACTIVE LAYER thaws and refreezes yearly"}]), 6.5),
      pk(shot("s1c", 0, C[2], C[3], "complete the cycle so the swing reads as seasonal",
      "Close in the active layer: on fell the gold dot drops back down the curve, and ice crystals grow back up through the brown wet soil and close it on refreeze, the pools close and snow starts falling again, REFREEZE marked above.",
@@ -81,7 +81,8 @@ shots = {
      "the ice in the active layer", "grows back up through the soil", "refreeze",
      "medium", "locked off, no move", "the fall completes the season", "medium", "the refrozen ground hands off to the page",
      "cut", [], "fell in the refreeze",
-     props=[{"id": "refrlab", "carries_words": "refreeze", "text_on_screen": "REFREEZE"}, {"id": "active", "carries_words": "thaw", "text_on_screen": "ACTIVE LAYER thaws and refreezes yearly"}]), RT['refreeze'])],
+     props=[{"id": "refrlab", "carries_words": "refreeze", "text_on_screen": "REFREEZE"}, {"id": "active", "carries_words": "thaw", "text_on_screen": "ACTIVE LAYER thaws and refreezes yearly"},
+            {"id": "perma", "carries_words": "permafrost", "text_on_screen": "PERMAFROST"}]), RT['refreeze'])],
  1: [pk(shot("s2a", 1, C[3], C[4], "introduce the paper by its real title and the two UAF scientists among its authors",
      "The paper's first page lands on a lit desk: JOURNAL OF VIBRATION AND ACOUSTICS, the full real title underlined in gold on paper, Online December 20th, and a row of 11 plain author figures; on two, the 2nd and 4th (the two UAF authors in the Crossref order) turn gold and step up, and 2 AT UAF with University of Alaska Fairbanks lands on scientists.",
      "The journal, the online date, the real title and that the two UAF scientists are two of 11 authors",
@@ -115,7 +116,7 @@ shots = {
      "the noise source", "swings to a new bearing", "shifts",
      "overhead", "locked off, no move", "the bearing swing is the idea", "medium", "the ground in the ring carries into the cross section",
      "cut", [], "shifts in where the noise comes from",
-     props=[{"id": "src", "carries_words": "where the noise comes from", "text_on_screen": "NOISE SOURCE"}, {"id": "ring", "carries_words": "noise", "text_on_screen": "THIS GROUND"}]), RT['shifts'])],
+     props=[{"id": "src", "carries_words": "where the noise comes from", "text_on_screen": "NOISE SOURCE"}, {"id": "ring", "carries_words": "noise", "text_on_screen": "THIS GROUND"}]), 20.15)],
  3: [pk(shot("s4a", 3, C[7], C[8], "answer the hook: the ground itself dominates, held long enough to read",
      "Back in the ground cross section, closer, while the last words about the noise end: on changes the thaw front sinks through the ACTIVE LAYER; on dominate the gold waves swell through both layers; on ground MAINLY THE GROUND lands in a gold box and holds about 3 s over the ground; on dominate the gold waves swell through both layers; the box lifts away before the network line.",
      "The answer drawn on the ground: changes in the ground, not the noise source, dominate",
@@ -182,7 +183,7 @@ plan['music'] = dict(old, skip_s=269.52, edits_on_downbeats=True,
     beats=[round(b0 + k * P, 2) for k in range(200) if b0 + k * P < END],
     downbeats=[round(d0 + k * 4 * P, 2) for k in range(60) if d0 + k * 4 * P < END])
 TR = {"s1b": "match cut", "s2a": "J cut", "s3a": "L cut", "s4a": "J cut", "s5a": "J cut", "s5b": "cut"}
-HD = {"s1b": "the number holds under GEOMETRIC PHASE while the dot waits at the start of the curve, then climbs on rose", "s3a": "the two figures and the 0.06 RAD label hold still on the tundra while the noise rings roll in, so the label reads", "s2a": "the page holds still so the real title reads", "s2b": "the fifteen cells hold full so the count reads"}
+HD = {"s5b": "the frame 0 view holds still while the date chip lands on September and lifts, then the curve redraws so the last frame is frame 0", "s1b": "the number holds under GEOMETRIC PHASE while the dot waits at the start of the curve, then climbs on rose", "s3a": "the two figures and the 0.06 RAD label hold still on the tundra while the noise rings roll in, so the label reads", "s2a": "the page holds still so the real title reads", "s2b": "the fifteen cells hold full so the count reads"}
 for b in beats:
     for sh in b['lines'][0]['shots']:
         sh['transition'] = TR.get(sh['shot_id'], 'cut')

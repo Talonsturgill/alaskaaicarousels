@@ -14,7 +14,7 @@ const CAMS: Record<string, {k: number; wx: number; wy: number; sx: number; sy: n
   s1b: {k: 1.25, wx: 470, wy: 640, sx: 540, sy: 770},
   s1c: {k: 1.6, wx: 560, wy: 725, sx: 540, sy: 770},
   s4a: {k: 1.3, wx: 540, wy: 760, sx: 540, sy: 750},
-  s5a: {k: 2.1, wx: 600, wy: 1000, sx: 540, sy: 700},
+  s5a: {k: 2.1, wx: 600, wy: 1000, sx: 540, sy: 760},
   s5b: {k: 1, wx: 540, wy: 640, sx: 540, sy: 790},
 };
 
@@ -156,7 +156,7 @@ const V144Ground: React.FC<Props> = ({shot, frame}) => {
       <g><g transform={`translate(${c.sx - c.wx * c.k} ${c.sy - c.wy * c.k}) scale(${c.k})`}>
         <rect x={-400} y={-200} width={1900} height={SURF + 200} fill="url(#v144sky)" />
         {/* snow falling while the ground is frozen, kept below the tag band (y 250 on screen) */}
-        {Array.from({length: 46}, (_, i) => {
+        {Array.from({length: 84}, (_, i) => {
           const x = -120 + ((i * 197.3) % 1320) + 14 * Math.sin(frame * 0.035 + i);
           const y = 240 + ((i * 83 + frame * (1.8 + (i % 3) * 0.6)) % 470);
           if (sY(y) < 372) return null;
@@ -212,14 +212,14 @@ const V144Ground: React.FC<Props> = ({shot, frame}) => {
         {LENS.map(([x, y, w], i) => {
           // no ice lens within 30 px of the band labels or the caption card
           const yy = sY(y);
-          if ((yy > pT + pOff - 80 && yy < pT + pOff + (sub ? 92 : 32)) || yy > 1100 || (id === 's5a' && yy > 915)) return null;
+          if ((yy > pT + pOff - 80 && yy < pT + pOff + (sub ? 92 : 32)) || yy > 1100 || (id === 's5a' && yy > 975)) return null;
           return (
           <line key={i} x1={x} y1={y} x2={x + w} y2={y} stroke="#BFE3F2" strokeLinecap="round"
             strokeWidth={6} opacity={Math.min(1, 0.3 + 0.5 * glint + 0.7 * Math.exp(-(((x - glintX) / 140) ** 2)) * (glint > 0 && glint < 1 ? 1 : 0))} />
           );
         })}
-        {/* seismic noise travelling through both layers, kept above the caption card (screen y 1105) */}
-        <clipPath id="v144wclip"><rect x={-400} y={-400} width={1900} height={c.wy + (1105 - c.sy) / c.k + 400} /></clipPath>
+        {/* seismic noise travelling through both layers, kept above the caption card (screen y 1080, so a wave sits wholly above it or is not drawn, never as loose crests) */}
+        <clipPath id="v144wclip"><rect x={-400} y={-400} width={1900} height={c.wy + (1080 - c.sy) / c.k + 400} /></clipPath>
         <g clipPath="url(#v144wclip)">
         <path d={wavePath(862, pos, lam, 18 * (1 + 0.8 * swell))} stroke={GOLD} strokeWidth={6 + 3 * swell} fill="none" opacity={0.75 + 0.25 * swell} />
         <path d={wavePath(1060, pos2, 60, 22 * (1 + 0.6 * swell))} stroke={GOLD} strokeWidth={6 + 3 * swell} fill="none" opacity={0.75 + 0.25 * swell} />
@@ -254,8 +254,8 @@ const V144Ground: React.FC<Props> = ({shot, frame}) => {
       )}
       {net > 0 && (
         <g opacity={net}>
-          <Label x={140} y={995} t="THE NETWORK" size={56} bold />
-          <Label x={140} y={1058} t="KEEPS LISTENING" size={56} bold />
+          <Label x={140} y={1040} t="THE NETWORK" size={56} bold />
+          <Label x={140} y={1100} t="KEEPS LISTENING" size={56} bold />
         </g>
       )}
       {dateIn > 0 && (

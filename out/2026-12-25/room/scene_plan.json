@@ -145,11 +145,6 @@
          "at_s": 7.19
         },
         {
-         "id": "refrlab",
-         "carries_words": "refreeze",
-         "text_on_screen": "REFREEZE"
-        },
-        {
          "id": "active",
          "carries_words": "thaw",
          "text_on_screen": "ACTIVE LAYER thaws and refreezes yearly"
@@ -201,6 +196,11 @@
          "id": "active",
          "carries_words": "thaw",
          "text_on_screen": "ACTIVE LAYER thaws and refreezes yearly"
+        },
+        {
+         "id": "perma",
+         "carries_words": "permafrost",
+         "text_on_screen": "PERMAFROST"
         }
        ],
        "camera": {
@@ -365,7 +365,7 @@
       {
        "shot_id": "s3a",
        "start_s": 15.76,
-       "duration_s": 3.68,
+       "duration_s": 4.15,
        "purpose": "show the authors attributing 0.06 radians to the noise direction",
        "what_the_viewer_sees": "Out on the tundra at dusk, two plain author figures under THE AUTHORS; gold noise rings roll in across the ground from a glow on the left horizon; the second figure already watches the glow and only breathes and blinks; the first figure lifts an arm and points at it on attribute, and on radians 0.06 RAD FROM NOISE DIRECTION lands over the glow with a dotted line to the source.",
        "what_it_adds_beyond_the_words": "The 0.06 belongs to where the noise comes from, not to the ground, shown on the land itself",
@@ -422,15 +422,15 @@
       },
       {
        "shot_id": "s3b",
-       "start_s": 19.44,
-       "duration_s": 2.77,
+       "start_s": 19.91,
+       "duration_s": 2.3,
        "purpose": "show what a seasonal shift in noise direction means",
        "what_the_viewer_sees": "Seen from above, the same tundra with spruce crowns and ponds around a dashed ring marked THIS GROUND; gold rings spread from a NOISE SOURCE glow at the upper left, and on shifts the glow swings round the ring to the lower right with a white arrow tracing the move.",
        "what_it_adds_beyond_the_words": "Direction drawn as a bearing that moves while the ground stays put",
        "action": {
         "who": "the noise source",
         "verb": "swings to a new bearing",
-        "peak_s": 19.72,
+        "peak_s": 20.15,
         "peak_word": "shifts"
        },
        "characters": [],
@@ -656,7 +656,8 @@
          "gain_db": -26
         }
        ],
-       "caption_chunk": "near Fairbanks until September 2027"
+       "caption_chunk": "near Fairbanks until September 2027",
+       "hold": "the frame 0 view holds still while the date chip lands on September and lifts, then the curve redraws so the last frame is frame 0"
       }
      ]
     }

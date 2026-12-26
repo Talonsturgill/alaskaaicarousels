@@ -12,7 +12,7 @@ const pt = (a: number, r = R) => [CX + r * Math.cos((a * Math.PI) / 180), CY + r
 
 const V144Sources: React.FC<Props> = ({shot, frame}) => {
   const t = frame / FPS;
-  const sw = ez(frame, RT['l3:shifts'] - 0.1, 0.7); // swings on "shifts" (heard 19.72), just after the cut at 19.44
+  const sw = ez(frame, 19.91, 0.5); // swings as the shot opens on "shifts" (heard 19.72, timed 20.01), cut at 19.91
   const a = lerp(A0, A1, sw);
   const [sx, sy] = pt(a);
   const arcs = [0, 1, 2].map((i) => ((t - shot.from / FPS) / 1.3 + i / 3) % 1);

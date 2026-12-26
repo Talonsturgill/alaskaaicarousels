@@ -173,3 +173,15 @@
 - Gates: qa WARN 0 fails (02 ring 3%), copy_sync, aggregate, plan_drift, tonal_arc PASS; assemble vector 8.29 MB; storyboard 6 "(craft cycle)" rows + layout map synced. revision_rounds 4.
 - craft_cycle pending in out/2026-12-25/craft_cycle.json {frames [5,4,2,6,1], art_before 7.0, art_after null}. When the new scorer returns: save old report as score_report_r3.json, persist the new one verbatim, then add craft_cycle with art_after = new Artwork score. If art_after < 7, restore 656d2f9e8's slides/renders and the old report (gate: report art must equal max).
 - Open: gate site_fresh FAIL (main's docs/ built for 2026-12-26) for Phase 11's site build. Deck Reel producer: slides 01-06 changed again.
+## Phase 4 publish v2 + velocity Wrap (runner, Dec 26th)
+- 2026-12-25-velocity-2 PUBLISHED to all 10 (exit 0, read-back ok 10, X slot velocity_2 23:15Z, no alert). Lands Dec 26th 20:45Z (YouTube) to Dec 27th 01:15Z (TikTok). Files reel_r4.mp4 / reel_r4_square.mp4 (shas checked). Results: out/2026-12-25/briefs/results/publish_v2.md.
+- Recorded (post.json, map declared; reel_r4 unscored, voice/pace open). owed --now Dec 25th: 3 of 3, missing none. velocity.py log published.
+- Music log: v1 Funk City, v2 Sankalpa Trailhead, v3 Calmant (latest entries). Velocity Wrap DONE: PR #729 merged to main (c8af0760), ledger/velocity.json + ledger/story_guard.json. Deck branch untouched.
+- Phase 14 summary owes one line per edition (headline, film, lands) from publish_v1/v2/v3.md.
+## Phase 10 close + Phase 11 (runner, 10:20Z Dec 26th)
+- Phase 10 closed: craft_cycle {frames [5,4,2,6,1], art 7.0 -> 7.5} added to score_report.json (nothing else changed); ship_gate PASS 8.57 vs 7.7. run_state scoring + craft_cycle done.
+- Phase 11 done except the PR: runs/2026-12-25/ (7 webp slides, og.jpg, contact_sheet.webp, PDF 7.91 MB, shrink declined 0%, reviews/, storyboard, run_state); ledgers topics/artwork/instincts (+2, at-cap instinct bumped) and captions (No.143 backfill LEDGER TALLY / PUNCH THEN PROOF / FORK, then No.144); FIELD_NOTES retro; TECHNIQUE_LIBRARY akfieldyear entry.
+- Merged origin/main (PR 729 velocity ledgers landed, ledgers merged clean; 5 generated docs/ conflicts took main, then rebuilt). Site built at --date 2026-12-26 (main's cron date): parsers, scanner_sync, docket_dates, seo (0 problems, 31 warns), site_fresh OK. gate_status --require 0 FAIL; storyboard block synced, verify-pasted PASS.
+- docket_alerts: dry run "No alerts due", not run live (brief: no publishing). prune_runs applied (2026-11-25 apparatus, 2.4 MB).
+- Pushed tsturg/amazing-newton-00g0xc at 718d22f40. No PR opened (brief). run_state ship = in_progress until the PR.
+- Waits on the deck Reel: copying reel.json/reel files and room verdict into runs/2026-12-25, rebuilding docs (Our Latest Video) if the Reel feeds it, the PR + merge (Phase 12 step 5), Gmail draft (Phase 13), deck social delivery.
