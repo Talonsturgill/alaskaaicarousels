@@ -3345,9 +3345,25 @@
       "id": "at-cap-the-scorer-is-the-only-eye",
       "learned": "2026-12-24",
       "instinct": "WHEN THE REVIEW ROOM IS AT CAP AFTER PIXEL ROUND 1, CHECK EVERY REPAIRED FRAME AT FULL SIZE AND AT 432 PX YOURSELF BEFORE SCORING, because no critic will see the fixes and the scorer prices every leftover artefact.",
-      "evidence": "No.143: review hit about 10.5 percent after one pixel round; three scoring rounds each landed at 8.08, and round 3's leftovers (04 slivers, 06 stray arc, 09 gold rule) were visible at thumb size.",
-      "confidence": 0.55,
-      "last_confirmed": "2026-12-24"
+      "evidence": "No.143: review hit about 10.5 percent after one pixel round; three scoring rounds each landed at 8.08, and round 3's leftovers (04 slivers, 06 stray arc, 09 gold rule) were visible at thumb size. Confirmed No.144: pixel review at cap after round 2 and one flow round; the scorer alone saw the craft cycle repairs.",
+      "confidence": 0.6,
+      "last_confirmed": "2026-12-25"
+    },
+    {
+      "id": "a-shared-scene-module-makes-repairs-cross-frame",
+      "learned": "2026-12-25",
+      "instinct": "WHEN SEVERAL FRAMES SHARE ONE SCENE MODULE (a panorama spine, a model room), GIVE A REPAIR TO A SHARED BUILDER AS AN OPT-IN OPTION AND CHECK THE UNTOUCHED FRAMES BYTE FOR BYTE, because a default change in the module silently re-renders every frame the critics already passed.",
+      "evidence": "No.144: FY.spruce gained opt-in varied, capBreak and needles for slide 01 in the craft cycle, and slide 07 stayed byte-identical; earlier rounds changed farBand defaults and every frame needed a re-check.",
+      "confidence": 0.5,
+      "last_confirmed": "2026-12-25"
+    },
+    {
+      "id": "thin-record-short-deck-holds-score",
+      "learned": "2026-12-25",
+      "instinct": "A ONE-SOURCE STORY SHIPS AS A SEVEN-FRAME DECK WITHOUT LOSING SCORE when every frame is carried by its own claim family and the thinness is disclosed, so cut to the claims instead of padding to nine.",
+      "evidence": "No.144: one primary source and seven deck claims, seven slides, 8.57 with no completeness penalty for the count.",
+      "confidence": 0.45,
+      "last_confirmed": "2026-12-25"
     }
   ]
 }

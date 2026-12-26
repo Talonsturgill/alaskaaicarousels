@@ -1,0 +1,176 @@
+{
+  "hard_fails": [
+    {
+      "rule": "em dash or en dash anywhere (slides, post copy, comment block)",
+      "status": "pass",
+      "evidence": "I read every string in copy.json (post_copy, first_comment, instagram_caption, all 7 slides' lines) and caption.txt. None contains U+2014 or U+2013. The only dash-like marks are ASCII hyphens in 'FREEZE-UP' and 'LATE SUMMER'-style compounds. The rendered slides match."
+    },
+    {
+      "rule": "emoji anywhere",
+      "status": "pass",
+      "evidence": "No emoji in the caption, first comment or slide strings. The gold four-point star beside ALASKA.AI on slide 07 is the drawn brand Polaris glyph (data-decorative), not an emoji codepoint."
+    },
+    {
+      "rule": "factual claim without a claim-id resolving to a verified source",
+      "status": "pass",
+      "evidence": "Every factual slide line has a claim id in copy.json, and C01 to C07 all resolve to fetched primary sources: the Crossref record for jova.70011 and arXiv 2602.18485. Caption facts check out: the names Whitney and Huettmann and the 11 authors are in C06, 0.06 'the authors attribute' is C04, September 2027 is C05, December 20th is C01. NewFoS at the University of Arizona in the first comment is in the C05 notes. 0.06 and 0.12 are never related: slide 04 draws them on separate vertices 762 px apart facing opposite ways (asserted in machine_qa) under 'TWO FIGURES FROM THE PAPER, NOT ONE SPLIT'. No AI claim about the December 20th paper ('abstract names no machine learning')."
+    },
+    {
+      "rule": "typo or misspelling in any rendered slide (critics transcribe and diff)",
+      "status": "pass",
+      "evidence": "Transcribed from the 2160x2700 renders. 01 '0.12 / radians / Fairbanks ground, heard thawing and refreezing in its own noise.' 02 'Up 0.12 in the thaw. Down 0.12 in the refreeze.' plus the 46-word body, '0.12 RADIANS', 'thaw', 'refreeze'. 03 'The array just listened, for about 15 months.' 'It tracked one quantity in the ground's noise, the geometric phase. Two of the 11 authors work at UAF's EWHALE Lab.' 04 headline, body, guard tag and both wedge labels. 05 'The paper's abstract names no machine learning.' plus the preprint sentence. 06: all seven rows, the locator caption and the stamp. 07: the ask and the wedge label. All match copy.json exactly, and copy_sync reports 49/49 strings present. Quote census: every apostrophe is U+0027. The curly look in the Fraunces and Bricolage glyphs is how those faces draw the straight mark, so it is not a finding."
+    },
+    {
+      "rule": "clipped, overlapping, or cut-off text in any render",
+      "status": "pass",
+      "evidence": "render: 0 overflow warnings. machine_qa warned that art touches 3% of the ring around '0.12 RADIANS' on slide 02. Checked at full size and in the 432 px thumb: the spruce reflection tips stop just above the cap line, the dot leader meets the label 4 px away below the '0', and no glyph is crossed. On slide 04 the final 'IT' of 'AS THE AUTHORS ATTRIBUTE IT' sits right against the fireweed coma, but the letters stay clear and readable. On slide 07 'SET TO RECORD UNTIL SEPTEMBER 2027' crosses snow domes but has a dark halo and reads cleanly."
+    },
+    {
+      "rule": "primary text contrast below 4.5:1 at worst point (critic-verified)",
+      "status": "pass",
+      "evidence": "Dark ink #13201B on light skies 02 to 05 is about 7.5 to 13:1. Slide 05 body worst case is about 7:1 on #A7ADB0. On dark frames #F4F8FF is 9 to 18:1. Slide 06 rows 6 and 7 sit on the dusk band and still read at about 8:1. Wedge labels on 03 and 04 have a knockout feather over the grass."
+    },
+    {
+      "rule": "slide count outside 6-12",
+      "status": "pass",
+      "evidence": "assemble_report.json: slides 7."
+    },
+    {
+      "rule": "machine_qa verdict FAIL, or pdf_mode != vector",
+      "status": "pass",
+      "evidence": "machine_qa.json: verdict WARN, fails 0, warns 1 (the slide 02 ring, verified above). assemble_report.json: pdf_mode 'vector', 8.29 MB, title present."
+    },
+    {
+      "rule": "topic repeats a ledger entry within 30 days without a material new development framed as an update",
+      "status": "pass",
+      "evidence": "gate_status freshness: PASS, lead fairbanks-permafrost-seismic, primary event 5 days old, 0 rejected. The last 4 decks in the storyboard's variety check (140 to 143) and the ledger entries I read do not cover a seismic or permafrost paper."
+    },
+    {
+      "rule": "hero visual structure identical to any of the last 4 decks (artwork ledger)",
+      "status": "pass",
+      "evidence": "Last 4 heroes: THE CORRECTED CHART (140), THE SCALE DESCENT (141), THE CRANE SHOT ON ONE ROAD (142), THE STUDY MODEL ON A SECTION PLINTH (143). This deck is a locked-camera time-slice panorama, THE FIELD YEAR, which is structurally distinct. bespoke_check PASS, median pairwise similarity 0.079."
+    },
+    {
+      "rule": "banned phrase from brand.yaml in copy or slides",
+      "status": "pass",
+      "evidence": "caption_report: 74 brand phrases loaded, 53 copy fields checked, 0 fails. word_ban: 0 banned words. Read with fresh eyes: no 'gap', 'matters', 'pattern' or 'cannot', and no bare dates. 'December 20th', 'February 10th' and 'September 2027' carry the year only where it is a different year."
+    },
+    {
+      "rule": "hashtag count != 3, or link in post body",
+      "status": "pass",
+      "evidence": "#Permafrost #Seismology #FairbanksAlaska, exactly 3. No URL in post_copy. URLs appear only in first_comment."
+    },
+    {
+      "rule": "any placeholder, lorem, TODO, or unfinished element in any artifact",
+      "status": "pass",
+      "evidence": "No placeholder text in copy.json, caption.txt or the renders. Every slide has a counter and the site fixture."
+    }
+  ],
+  "criteria": [
+    {
+      "name": "Thumb-stop cover",
+      "score": 8,
+      "weight": 0.14,
+      "notes": "'0.12 / radians' is huge Fraunces and reads at 432 px. The gold true-size wedge running off the right edge is a single clean device. Black spruce muskeg under a rose low-sun horizon is visibly Interior Alaska without cliche. 12 words. Held below 9 because the number is unitless to a cold scroller: the tension lives in the deck line, not the display. The near spruce also competes a little with the wedge as the focal point."
+    },
+    {
+      "name": "Story arc & swipe momentum",
+      "score": 8,
+      "weight": 0.14,
+      "notes": "The seasons run in order (winter, breakup, summer, late summer, freeze-up, first dark, aurora). The wedge state evolves: full, arc arrives, small, two separate, hairline, legend, phantom. Edge teases carry across the cuts, and the contact sheet reads as one composed sequence. Slide 02 delivers the what, where, when and number at once. The doubt on 04 and the field card on 06 both pay earlier loops. Held at 8 because 03 (method and people) is thin and could swap with 04 with little loss."
+    },
+    {
+      "name": "Artwork craft & genuine detail",
+      "score": 7.5,
+      "weight": 0.16,
+      "notes": "Up from the pre-cycle state. 01 is the strongest frame: five-plane parallax, a defocused sapling, tree-well contacts, broken snow caps. 04's backlit fireweed coma and grass tone field are good. 05's ice now has depth-graded bubbles and a crack network. But the deck is flat vector illustration throughout, and no dossier line argues for flat over the rendered ladder. 05's crack reads as white twigs lying on the ice and its bubbles as flat coins. 06 and 07 reuse one stamped snow-dome shape in rows. 03's hummocks are uniform stippled domes with weak form shading, and the gold overlay muddies them orange. 02's snow sheet is a flat pale shape, and the tinted wedge panel reads like a translucent box over the water."
+    },
+    {
+      "name": "Story-art fusion",
+      "score": 8,
+      "weight": 0.14,
+      "notes": "Every wedge is drawn at its true angle and asserted (0.12 and 0.06 rad). The season sequence literally stages thaw and refreeze. The hairline at zero opening on freeze-up and the dashed phantom for unrecorded future readings are both meaningful. The 0.06 wedge is separated and mirrored so it can't read as a share of 0.12. A stranger would guess 'seasons on Interior ground' from the art. Without the text they would not guess 'seismic noise', since no instrument is drawn (an honest choice)."
+    },
+    {
+      "name": "Alaska authenticity & local relevance",
+      "score": 8,
+      "weight": 0.12,
+      "notes": "Fairbanks, UAF's EWHALE Lab, black spruce muskeg, cotton-grass tussocks, sphagnum, fireweed, breakup and freeze-up vocabulary, and an aurora on a correct south-facing camera. The locator shows only Fairbanks from the gazetteer. Held at 8 because the people (Whitney, Huettmann) appear only in the caption, and the slides never say why the reading matters to anyone in the Interior."
+    },
+    {
+      "name": "Insight density & factual weight",
+      "score": 7,
+      "weight": 0.1,
+      "notes": "Thin record from one source, disclosed. 02 and 04 are dense and specific. 03 is 21 words and adds only the UAF and 11-author fact. 05 is a deliberate breather, but it carries the AI line and the 86 percent preprint figure. 06 repeats figures already shown, which a keepable card is allowed to do. The 0.12 figure recurs on 01, 02, 03, 04 and 06."
+    },
+    {
+      "name": "Variety vs ledger",
+      "score": 8,
+      "weight": 0.08,
+      "notes": "New hero (time-slice panorama), new atmosphere (one solved noon sun per season), new palette (black spruce field year), new type pairing (Fraunces SOFT 100 + Bricolage, mono only on the fixtures), new hook archetype (true-size angle). Dials are justified in the dossier. The labelled-gold-wedge annotation system is close kin to recent annotated-device decks."
+    },
+    {
+      "name": "Legibility & platform fitness",
+      "score": 8,
+      "weight": 0.07,
+      "notes": "Body at 34 px, labels at 28 px caps, counters on every frame, vector PDF of 8.29 MB with a title. Everything reads in the 432 px thumbs. Squeakers: the 20 px honesty stamps on 01 and 06 and the 20 px locator caption on 06 sit at the decorative floor, and slide 04's label B butts against the fireweed."
+    },
+    {
+      "name": "Copy: voice & hook",
+      "score": 7,
+      "weight": 0.05,
+      "notes": "The hook is 134 chars and carries the number at word 4. 871 chars total. The deck-summary line is present, and the closing question ('Is about 15 months of noise enough to trust...') is genuinely debatable. Soft spots: the season-label fragments ('Breakup.' 'Summer.' 'First dark.') read mannered. 'Summer. Elizabeth Whitney and Falk Huettmann...' ties a season to an unrelated fact. The voice reports more than it takes a position."
+    },
+    {
+      "name": "Deliverable completeness",
+      "score": 8,
+      "weight": 0.1,
+      "notes": "Present: copy, exactly 3 hashtags, a first-comment source block with both raw URLs (the preprint labelled not peer reviewed), document_title, the vector PDF, thumbs, contact sheet and aftercare list. The Gmail draft and URL resolution can't be verified from here. gate_status still shows site_fresh FAIL and a stale 8.18 score row from the earlier cycle."
+    }
+  ],
+  "calculation": "(8x0.14)+(8x0.14)+(7.5x0.16)+(8x0.14)+(8x0.12)+(7x0.10)+(8x0.08)+(8x0.07)+(7x0.05)+(8x0.10) = 1.12+1.12+1.20+1.12+0.96+0.70+0.64+0.56+0.35+0.80 = 8.57",
+  "weighted_total": 8.57,
+  "threshold": 7.7,
+  "ship": true,
+  "weakest_criterion": "Artwork craft & genuine detail",
+  "one_sentence_fix": "Rebuild slide 05's skim ice so the crack network is a thin, refracted, partly submerged fracture and the bubbles are irregular white discs at varied depths, not white twigs and flat coins on a uniform dark field. This is the deck's breather and its least convincing surface.",
+  "artwork_weakest_frames": [
+    {
+      "slide": 5,
+      "problem": "The radial crack reads as white sticks laid on top of the ice, with uniform-brightness strokes and no refraction. The bubbles are same-shape flat grey coins with specular dots. The mid-pool band from y about 1350 to 1600 (display px) is a large flat dark-teal field with sparse dots, and the stem collars read as pushpins.",
+      "fix": "Draw the crack as a 1 to 2 px dark-edged line with a thin bright inner refraction and a faint offset shadow below, fading in and out as it dips under the surface. Make the bubbles irregular stacked white discs (flattened ellipses with a darker rim, sizes varying by depth). Break the mid-pool field with a broad soft overcast reflection gradient and a few frost flowers."
+    },
+    {
+      "slide": 6,
+      "problem": "The lower half is one snow-dome shape stamped about 40 times in loose rows, with the same lit-top and lilac-lee profile at every depth. The flat lilac plane between the card and the dome field has no surface modelling.",
+      "fix": "Vary the dome silhouettes (merged clusters, low ridges, half-buried tussock tufts poking through, a wind-scoured crest). Add a soft perspective snow-surface texture (faint sastrugi-free undulation and long low-sun shadows raking right) across the empty plane."
+    },
+    {
+      "slide": 3,
+      "problem": "The sphagnum hummocks are near-identical smooth domes with an even stipple. Form shading is weak (no lit crown or shaded base), so they read as textured blobs. The gold wedge overlay turns the hummocks under it a muddy orange.",
+      "fix": "Give each hummock a top-lit crown highlight, a dark undercut base, an irregular lumpy silhouette with mixed red and green moss patches, and cotton-grass rooted on top. Draw the wedge as a thinner gold film with a hard gold edge, so the hummocks under it keep their own colour."
+    },
+    {
+      "slide": 7,
+      "problem": "The foreground snow domes repeat 06's stamped dome. The far treeline is a flat row of near-identical silhouettes against the aurora, so the depth between the spruce pair and the far line goes flat.",
+      "fix": "Vary the domes and add faint green aurora sheen on the snow plane between them. Fog the far spruce rows in two steps toward the aurora glow, with varied heights and spacing, so the pair stands clearly in front."
+    },
+    {
+      "slide": 2,
+      "problem": "The breakup snow sheet across the middle is a large flat pale shape with sparse dot litter. The tinted wedge reads as a translucent rectangle laid over the water, not an angle.",
+      "fix": "Model the rotting snow with candled-grain stipple, soaked blue-grey edges and meltwater channels cutting through it. Keep the wedge as two hard gold rays plus a narrow gold arc band only, and drop the sector tint."
+    }
+  ],
+  "editor_notes_for_email": "Clears the 4+ round threshold of 7.7 at 8.57, with no hard fails. The review room is at its cap (4 of 5 rounds used). Artwork craft scores 7.5 after the craft cycle (art_after). That is still under the 8.5 craft floor, so ship_gate may still call for the floor repair on frames 5, 6, 3, 7 and 2. The deck is flat illustration with no rendered hero. The record is thin and primary-only: one Crossref abstract (the Wiley page returned 403) plus a background arXiv preprint that is labelled not peer reviewed. The 0.06 and 0.12 radian figures are two separate figures from the paper. The paper compares 0.06 with its own 0.11 to 0.53 rad range, never with 0.12. Never describe 0.06 as part or half of 0.12 in comments. The December 20th paper's abstract names no machine learning; the AI angle is only the February preprint. gate_status still shows site_fresh FAIL (docs/ built for 2026-12-25, behind main's 2026-12-26) and a stale score row. Both must be refreshed before merge. Files: /home/user/alaskaaicarousels/out/2026-12-25/final/carousel.pdf, /home/user/alaskaaicarousels/out/2026-12-25/final/contact_sheet.png, /home/user/alaskaaicarousels/out/2026-12-25/copy.json.",
+  "craft_cycle": {
+    "frames": [
+      5,
+      4,
+      2,
+      6,
+      1
+    ],
+    "art_before": 7.0,
+    "art_after": 7.5
+  }
+}

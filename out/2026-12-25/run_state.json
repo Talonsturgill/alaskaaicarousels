@@ -157,13 +157,22 @@
       ],
       "note": "vector pdf 8.38 MB, 7 slides"
     },
-    "scoring": "in_progress: scorer briefed out/2026-12-25/briefs/10-1-scorer-1.md",
+    "scoring": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-12-25/score_report.json",
+        "out/2026-12-25/score_report_r3.json"
+      ],
+      "score": 8.57,
+      "threshold": 7.7,
+      "ship_gate": "PASS"
+    },
     "ship": "pending",
     "upgrade": "pending",
     "gmail": "pending",
     "retro": "pending",
     "craft_cycle": {
-      "status": "done_awaiting_rescore",
+      "status": "done",
       "frames": [
         5,
         4,
@@ -172,9 +181,10 @@
         1
       ],
       "art_before": 7.0,
-      "art_after": null,
-      "record": "out/2026-12-25/craft_cycle.json",
-      "note": "art_after comes only from the fresh scorer (briefs/10-3-scorer-2.md); score_report.json from round 3 kept verbatim as score_report_r3.json once the new one lands"
+      "art_after": 7.5,
+      "artifacts": [
+        "out/2026-12-25/craft_cycle.json"
+      ]
     }
   },
   "revision_rounds": 4

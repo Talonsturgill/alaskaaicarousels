@@ -1,0 +1,94 @@
+[
+  {
+    "slide": 5,
+    "verdict": "revise",
+    "encoding_reads": "n/a, no field 11a wordless claim is stated in the dossier",
+    "transcription": [
+      "FREEZE-UP",
+      "The paper's abstract names",
+      "no machine learning.",
+      "An overlapping team's February 10th preprint, not peer reviewed, did use it. It sorted Alaska seismic noise by forest cover at 86 percent accuracy. Forests, not thaw.",
+      "BACKGROUND. PREPRINT, NOT PEER REVIEWED.",
+      "05 / 07",
+      "alaskaaihq.com"
+    ],
+    "transcription_diffs": [],
+    "frame_causes": {
+      "b": {"ok": true, "object": "the skim-iced muskeg pool, full width", "where": "x 0-1080, y 860-1350", "why": "Transmission is graded from #4A5A60-ish at the margin to deep black-teal toward the viewer. Bubbles come in two depths, sharp near ones with a 1 px specular and soft far ones, and there are vertical bubble trains. Rimed straw stems carry dark occlusion rings and flipped reflections at low alpha. A radial crack is present. It reads as a modelled dark surface, not asphalt. The weak point is the crack styling, logged as a major issue below."},
+      "c": {"ok": true, "where": "y 900-1350", "why": "The breather is declared in 4a and the band renders as promised: stems in clumps, occlusion rings, reflections, bubbles, the crack and the gold hairline at y 1120 from x 180 to 900. Every 150 px stretch has an event in it."},
+      "d": {"ok": true, "where": "tiles r2c1/r2c2 (y 450-900), r3c1/r3c2 (y 900-1350)", "why": "I read all six tiles. The sky gradient shows no banding, I found no stair-stepping on the stems or the hairline, and there's no upscale blur. The hoarfrost stipple band (y 870-935) is uniform noise, but it is under 60 px tall and I log it as polish. The hard horizontal edge of the fogged ground at y ~792 is the horizon, not a seam."}
+    },
+    "checklist_results": [
+      {"item": "\"preprint\" and \"not peer reviewed\" both on the slide", "pass": true},
+      {"item": "\"Forests, not thaw.\" present; 86 percent appears as text only", "pass": true},
+      {"item": "the ice reads as clear black ice at 432 px (bubbles, crack, stems)", "pass": true},
+      {"item": "every stem has an occlusion ring", "pass": true},
+      {"item": "data-breather on the body", "pass": true},
+      {"item": "gold only on the hairline", "pass": true}
+    ],
+    "issues": [
+      {"severity": "major", "where": "far stem row, x 0-1080, y 730-810 (tiles r2c1, r2c2)", "problem": "The fishbone fix did not read on the far plane. The reconciliation changed the stems on the ice, but the horizon row is still one stamped glyph repeated about 120 times: a lollipop head on a straight stem with symmetric paired ticks, all the same grey, all standing on one ruler-straight baseline. At 432 px it reads as a comb or a fence of fishbones, and it is the single most mechanical thing on the frame.", "fix": "In the far-stem layer of slide-05, swap the symmetric tick glyph for the seeded clump generator used on the ice (1 to 4 stems, 30 percent broken, lean +-8 deg). Vary height by +-35 percent and head size by +-40 percent. Drop the paired side ticks entirely at this distance. Jitter base y by +-6 px. Cut the count to about 60 and leave runs of empty space, so the row reads as dwarf birch and sedge fog, not a fence."},
+      {"severity": "major", "where": "radial crack, x 350-810, y 1100-1240 (tiles r3c1, r3c2)", "problem": "The crack is a uniform-width white stroke with an outer glow, so it reads as a neon decal laid on top rather than a fracture inside the ice. It also makes a second glowing path that competes with the gold hairline focal point: at 432 px the eye lands on the crack junction at about (620, 1180) before it reaches the hairline end at (900, 1120).", "fix": "Redraw the crack as two offset strokes, a 1 px #E9EEF0 at alpha 0.55 on the lit edge and a 1 px #0E1418 at 0.6 offset 1.5 px down. Taper the width from 2 px at the origin to 0.5 px at the tips. Remove the blur glow. Add a faint refraction shift where it crosses bubbles and stems. Hold its peak value under the hairline's."},
+      {"severity": "polish", "where": "hoarfrost margin, x 0-1080, y 870-935", "problem": "The stipple is uniform white noise of even density in a hard band, so it reads like static or falling snow rather than a frost fringe thinning away from the shore.", "fix": "Scale stipple density by distance to the shoreline with a falloff from 1.0 to 0 over 70 px. Add 2 to 3 px crystal clusters near the shore. Feather the lower edge with seeded noise."},
+      {"severity": "polish", "where": "spruce bases, x 0-80, 230-290, 410-460, 820-880, 920-1020 at y ~860", "problem": "No contact shadow or tree-well darkening where the trunks meet the frosted sedge. They stand on the grass rather than in it.", "fix": "Add a multiply ellipse at #5E5A48, alpha 0.35, width 1.4x the skirt and 10 px tall, under each spruce foot."}
+    ],
+    "strengths": [
+      "The gold hairline sits exactly at y 1120 from x 180 to 900, crisp at 2 px, and is the only gold on the frame.",
+      "Stem occlusion rings and low-alpha reflections sell the stems going into ice; keep them.",
+      "Bubble depth (sharp specular near, blurred far) and the vertical bubble trains read as genuine black ice.",
+      "The overcast quiet zone behind the type is clean and the ink contrast is strong; keep the 92 px headline."
+    ],
+    "score_0_10": 6.9
+  },
+  {
+    "slide": 6,
+    "verdict": "revise",
+    "encoding_reads": "n/a, no field 11a wordless claim is stated in the dossier",
+    "transcription": [
+      "The field record,",
+      "on one card.",
+      "06 / 07",
+      "Fairbanks shown. Station positions",
+      "not in the record.",
+      "PUBLISHED", "December 20th, Journal of Vibration and Acoustics",
+      "RECORDING", "about 15 months of continuous ambient noise",
+      "SEASONAL SWING", "about 0.12 radians, up in thaw, down in refreeze",
+      "NOISE DIRECTION", "about 0.06 radians, as the authors attribute it",
+      "RUNNING UNTIL", "September 2027",
+      "AUTHORS", "11, two at UAF's EWHALE Lab",
+      "MACHINE LEARNING", "None in the abstract. A February 10th preprint, not peer reviewed, used it on forests.",
+      "REPRESENTATIVE GROUND. SEASONS IN ORDER, NOT A CALENDAR.",
+      "alaskaaihq.com"
+    ],
+    "transcription_diffs": [
+      {"expected": "None in the abstract. A February 10th preprint, not peer reviewed, used it on forest cover.", "rendered": "None in the abstract. A February 10th preprint, not peer reviewed, used it on forests.", "severity": "minor"}
+    ],
+    "frame_causes": {
+      "b": {"ok": false, "object": "the snowpack with the near snow mounds and the posthole trail", "where": "x 0-1080, y 940-1350", "why": "The pancake fix did not read. The mounds are flat-topped lozenges with flat bottoms and one lilac top-to-bottom gradient, stacked like plates (tiles r3c1, r3c2). There is no lit left shoulder against a lee face and no cast shadow to the right. The postholes are perfect ellipses with a bright rim arc, a floor lit lighter than the surrounding snow and a single caret in the centre, so they read as manhole covers or drains, not deep holes with lilac lee inside. I could find no drag marks."},
+      "c": {"ok": false, "where": "x 0-1080, y 940-1350", "why": "There is an event (the trail recedes from about (990, 1350) to (545, 1010) and shrinks with distance), but 4a promised items that did not render. There are no drag marks between the holes, no cloven prints (only a single caret), and no hummock overlapping the trail edge, since every mound sits clear of the trail. The posthole lee reads inverted, a lit floor rather than lilac shadow."},
+      "d": {"ok": false, "where": "x 0-80 and x 280-370, y 690-860 (tile r2c1); x 520-560 at y 700-900 (r2c1/r2c2)", "why": "The row knockouts render as soft-edged dark rectangles, and where they stop there are visible reserve edges. The horizon band and spruce line show through as lighter vertical slots between the label block and the value block, plus a pinkish glow stripe at the left edge, so the horizon is chopped into strips. Grain and sky have no banding, and I saw no aliasing on the locator outline."}
+    },
+    "checklist_results": [
+      {"item": "all seven rows legible at 432 px", "pass": true},
+      {"item": "the machine learning row says \"None in the abstract\" and \"not peer reviewed\"", "pass": true},
+      {"item": "locator shows only Fairbanks, geo_check passes", "pass": true},
+      {"item": "postholes shrink with distance and carry lee shadow", "pass": false},
+      {"item": "no plate behind the rows", "pass": false},
+      {"item": "gold only on the legend wedge", "pass": true}
+    ],
+    "issues": [
+      {"severity": "major", "where": "near snow mounds, x 0-1080, y 960-1300 (tiles r3c1, r3c2)", "problem": "Snow mounds still read as pancakes: flat tops, flat bottoms, horizontal slab outlines, one vertical gradient, and stacked overlaps like a plate pile. The reconciliation's 'lit on the left shoulder, lee shadow cast right' isn't visible.", "fix": "In the hummock builder, make the profile a domed curve (height 0.45 to 0.6 of half-width, not a flat top). Light it with a side ramp: left 30 percent at #C9CFE0, crest falloff, right face #5E5D7A. Add a cast lee shadow to the right of each mound at #3E3D5E, alpha 0.5, length 0.6x the width, feathered. Kill the hard bottom edge with a 6 px blur into the snow plane. Halve the count so they stop stacking."},
+      {"severity": "major", "where": "posthole trail, x 540-1080, y 1010-1350 (tile r3c2)", "problem": "The postholes read as manhole covers or drains. Each one is a perfect ellipse, the floor is lighter than the surrounding snow, a bright rim arc runs on top, and the 'cloven print' is one caret. The holes have no depth, the lee is inverted, and the drag marks are missing.", "fix": "Darken the inner far wall to #5E5D7A and grade it to #8B8AA6 only on the near-lit wall, so the lee is on the sun-away side and the floor reads below grade. Break the rim with seeded noise and put the lit rim on the far lip only. Draw two teardrop toe marks per hole in place of the caret. Add tapered drag ribbons (#59) at #6E6C90 alpha 0.4 linking consecutive holes. Rotate each ellipse +-6 deg and vary aspect by +-15 percent."},
+      {"severity": "major", "where": "row knockouts, rows 5-7, x 0-1000, y 690-990 (tile r2c1)", "problem": "The '6 px dusk-sky knockout feather' renders as wide dark rectangles: a plate in effect, which fails 'no plate behind the rows'. The horizon and spruce line appear only in the slots between the knockouts (x 280-370) and at the left edge, so the horizon is cut into strips with reserve edges.", "fix": "Replace the rectangular knockout with a per-glyph text-shadow halo (0 0 6px rgba(46,57,86,0.85)), or lower the horizon band's value behind rows 5-7 to L* 25 so no knockout is needed. Remove the block-shaped dark fills entirely."},
+      {"severity": "polish", "where": "row 7 value, x 380-1000, y 940-1060", "problem": "The rendered row reads 'used it on forests.' where the dossier has 'used it on forest cover.' copy_sync passes, so copy.json probably carries the shorter form, but C07's 'forest cover' wording is lost from the card.", "fix": "Confirm copy.json is the source of truth. If width allows, restore 'forest cover.' to match C07, since the row already runs three lines."},
+      {"severity": "polish", "where": "stamp, x 80-640, y 1250-1275", "problem": "The stamp runs over the edges of the lilac mounds behind it, and contrast drops where the mound tops pass under the caps.", "fix": "Move the mounds under y 1240-1290 clear of x 80-650, or add a 4 px dusk halo to the stamp text."}
+    ],
+    "strengths": [
+      "The card set straight on the sky is calm and fully legible at 432 px, with strong value contrast on every row.",
+      "The legend wedge at about x 900-990, y 565-585 is a true 0.12 rad sliver, and gold appears nowhere else.",
+      "Locator: a clean Alaska outline with the single Fairbanks dot in the right Interior position, and an honest caption.",
+      "The trail does recede in perspective, with the holes shrinking toward (545, 1010) and crossing the right cut; keep the path geometry."
+    ],
+    "score_0_10": 5.8
+  }
+]

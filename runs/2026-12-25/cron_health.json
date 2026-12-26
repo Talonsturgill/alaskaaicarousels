@@ -1,0 +1,338 @@
+{
+  "schema_version": 1,
+  "checked_utc": "2026-12-26T06:13:10.564563Z",
+  "repository": "Talonsturgill/alaskaaicarousels",
+  "site_url": "https://alaskaaihq.com",
+  "main_sha": "3d8e9f1a82a4bbcbf291096d3a19851167c20cc3",
+  "workflows": {
+    "agency-watch.yml": [
+      "35 1 * * *",
+      "35 14 * * *",
+      "35 20 * * *",
+      "35 6 * * *"
+    ],
+    "bill-tracker.yml": [
+      "11 20 * * *",
+      "17 6 * * *",
+      "40 2 * * *",
+      "43 15 * * *"
+    ],
+    "broadband-pipeline.yml": [
+      "17 9 * * 1"
+    ],
+    "docket-watch.yml": [
+      "20 14 * * *"
+    ],
+    "gaswatch-eia.yml": [
+      "40 8 18 * *",
+      "40 8 3 * *"
+    ],
+    "gaswatch.yml": [
+      "20 19 * * *",
+      "20 7 * * *",
+      "40 15 * * *",
+      "40 4 * * *",
+      "50 13 * * *"
+    ],
+    "news.yml": [
+      "23 1,7,13,19 * * *"
+    ],
+    "power-utility.yml": [
+      "0 16 12 * *"
+    ],
+    "power.yml": [
+      "30 15 25 * *"
+    ]
+  },
+  "checks": [
+    {
+      "id": "agency-watch.yml:enabled",
+      "status": "PASS",
+      "detail": "workflow state: active",
+      "evidence_url": "https://github.com/Talonsturgill/alaskaaicarousels/actions/workflows/agency-watch.yml"
+    },
+    {
+      "id": "agency-watch.yml:schedule",
+      "status": "PASS",
+      "detail": "scheduled run due since 2026-12-25T20:35:00Z; latest 2026-12-26T00:28:24Z",
+      "evidence_url": "https://github.com/Talonsturgill/alaskaaicarousels/actions/workflows/agency-watch.yml"
+    },
+    {
+      "id": "agency-watch.yml:completion",
+      "status": "PASS",
+      "detail": "success at 2026-12-26T00:28:24Z",
+      "evidence_url": "https://github.com/Talonsturgill/alaskaaicarousels/actions/runs/51870888018"
+    },
+    {
+      "id": "agency-watch.yml:steps",
+      "status": "PASS",
+      "detail": "job steps clean",
+      "evidence_url": "https://github.com/Talonsturgill/alaskaaicarousels/actions/runs/51870888018"
+    },
+    {
+      "id": "bill-tracker.yml:enabled",
+      "status": "PASS",
+      "detail": "workflow state: active",
+      "evidence_url": "https://github.com/Talonsturgill/alaskaaicarousels/actions/workflows/bill-tracker.yml"
+    },
+    {
+      "id": "bill-tracker.yml:schedule",
+      "status": "PASS",
+      "detail": "scheduled run due since 2026-12-25T20:11:00Z; latest 2026-12-25T23:53:54Z",
+      "evidence_url": "https://github.com/Talonsturgill/alaskaaicarousels/actions/workflows/bill-tracker.yml"
+    },
+    {
+      "id": "bill-tracker.yml:completion",
+      "status": "PASS",
+      "detail": "success at 2026-12-25T23:53:54Z",
+      "evidence_url": "https://github.com/Talonsturgill/alaskaaicarousels/actions/runs/51867101297"
+    },
+    {
+      "id": "bill-tracker.yml:steps",
+      "status": "PASS",
+      "detail": "job steps clean",
+      "evidence_url": "https://github.com/Talonsturgill/alaskaaicarousels/actions/runs/51867101297"
+    },
+    {
+      "id": "broadband-pipeline.yml:enabled",
+      "status": "PASS",
+      "detail": "workflow state: active",
+      "evidence_url": "https://github.com/Talonsturgill/alaskaaicarousels/actions/workflows/broadband-pipeline.yml"
+    },
+    {
+      "id": "broadband-pipeline.yml:schedule",
+      "status": "PASS",
+      "detail": "scheduled run due since 2026-12-21T09:17:00Z; latest 2026-12-21T19:06:38Z",
+      "evidence_url": "https://github.com/Talonsturgill/alaskaaicarousels/actions/workflows/broadband-pipeline.yml"
+    },
+    {
+      "id": "broadband-pipeline.yml:completion",
+      "status": "PASS",
+      "detail": "success at 2026-12-21T19:06:38Z",
+      "evidence_url": "https://github.com/Talonsturgill/alaskaaicarousels/actions/runs/50876647271"
+    },
+    {
+      "id": "broadband-pipeline.yml:steps",
+      "status": "PASS",
+      "detail": "job steps clean",
+      "evidence_url": "https://github.com/Talonsturgill/alaskaaicarousels/actions/runs/50876647271"
+    },
+    {
+      "id": "docket-watch.yml:enabled",
+      "status": "PASS",
+      "detail": "workflow state: active",
+      "evidence_url": "https://github.com/Talonsturgill/alaskaaicarousels/actions/workflows/docket-watch.yml"
+    },
+    {
+      "id": "docket-watch.yml:schedule",
+      "status": "PASS",
+      "detail": "scheduled run due since 2026-12-25T14:20:00Z; latest 2026-12-25T19:57:02Z",
+      "evidence_url": "https://github.com/Talonsturgill/alaskaaicarousels/actions/workflows/docket-watch.yml"
+    },
+    {
+      "id": "docket-watch.yml:completion",
+      "status": "PASS",
+      "detail": "success at 2026-12-25T19:57:02Z",
+      "evidence_url": "https://github.com/Talonsturgill/alaskaaicarousels/actions/runs/51839862683"
+    },
+    {
+      "id": "docket-watch.yml:steps",
+      "status": "PASS",
+      "detail": "job steps clean",
+      "evidence_url": "https://github.com/Talonsturgill/alaskaaicarousels/actions/runs/51839862683"
+    },
+    {
+      "id": "gaswatch-eia.yml:enabled",
+      "status": "PASS",
+      "detail": "workflow state: active",
+      "evidence_url": "https://github.com/Talonsturgill/alaskaaicarousels/actions/workflows/gaswatch-eia.yml"
+    },
+    {
+      "id": "gaswatch-eia.yml:schedule",
+      "status": "PASS",
+      "detail": "scheduled run due since 2026-12-18T08:40:00Z; latest 2026-12-18T15:15:24Z",
+      "evidence_url": "https://github.com/Talonsturgill/alaskaaicarousels/actions/workflows/gaswatch-eia.yml"
+    },
+    {
+      "id": "gaswatch-eia.yml:completion",
+      "status": "PASS",
+      "detail": "success at 2026-12-18T15:15:24Z",
+      "evidence_url": "https://github.com/Talonsturgill/alaskaaicarousels/actions/runs/50324339140"
+    },
+    {
+      "id": "gaswatch-eia.yml:steps",
+      "status": "PASS",
+      "detail": "job steps clean",
+      "evidence_url": "https://github.com/Talonsturgill/alaskaaicarousels/actions/runs/50324339140"
+    },
+    {
+      "id": "gaswatch.yml:enabled",
+      "status": "PASS",
+      "detail": "workflow state: active",
+      "evidence_url": "https://github.com/Talonsturgill/alaskaaicarousels/actions/workflows/gaswatch.yml"
+    },
+    {
+      "id": "gaswatch.yml:schedule",
+      "status": "PASS",
+      "detail": "scheduled run due since 2026-12-25T19:20:00Z; latest 2026-12-25T23:27:54Z",
+      "evidence_url": "https://github.com/Talonsturgill/alaskaaicarousels/actions/workflows/gaswatch.yml"
+    },
+    {
+      "id": "gaswatch.yml:completion",
+      "status": "PASS",
+      "detail": "success at 2026-12-25T23:27:54Z",
+      "evidence_url": "https://github.com/Talonsturgill/alaskaaicarousels/actions/runs/51864234034"
+    },
+    {
+      "id": "gaswatch.yml:steps",
+      "status": "PASS",
+      "detail": "job steps clean",
+      "evidence_url": "https://github.com/Talonsturgill/alaskaaicarousels/actions/runs/51864234034"
+    },
+    {
+      "id": "news.yml:enabled",
+      "status": "PASS",
+      "detail": "workflow state: active",
+      "evidence_url": "https://github.com/Talonsturgill/alaskaaicarousels/actions/workflows/news.yml"
+    },
+    {
+      "id": "news.yml:schedule",
+      "status": "PASS",
+      "detail": "scheduled run due since 2026-12-25T19:23:00Z; latest 2026-12-25T23:28:03Z",
+      "evidence_url": "https://github.com/Talonsturgill/alaskaaicarousels/actions/workflows/news.yml"
+    },
+    {
+      "id": "news.yml:completion",
+      "status": "PASS",
+      "detail": "success at 2026-12-25T23:28:03Z",
+      "evidence_url": "https://github.com/Talonsturgill/alaskaaicarousels/actions/runs/51864249630"
+    },
+    {
+      "id": "news.yml:steps",
+      "status": "PASS",
+      "detail": "job steps clean",
+      "evidence_url": "https://github.com/Talonsturgill/alaskaaicarousels/actions/runs/51864249630"
+    },
+    {
+      "id": "power-utility.yml:enabled",
+      "status": "PASS",
+      "detail": "workflow state: active",
+      "evidence_url": "https://github.com/Talonsturgill/alaskaaicarousels/actions/workflows/power-utility.yml"
+    },
+    {
+      "id": "power-utility.yml:schedule",
+      "status": "PASS",
+      "detail": "scheduled run due since 2026-12-12T16:00:00Z; latest 2026-12-13T06:16:05Z",
+      "evidence_url": "https://github.com/Talonsturgill/alaskaaicarousels/actions/workflows/power-utility.yml"
+    },
+    {
+      "id": "power-utility.yml:completion",
+      "status": "PASS",
+      "detail": "success at 2026-12-13T06:16:05Z",
+      "evidence_url": "https://github.com/Talonsturgill/alaskaaicarousels/actions/runs/49075766602"
+    },
+    {
+      "id": "power-utility.yml:steps",
+      "status": "PASS",
+      "detail": "job steps clean",
+      "evidence_url": "https://github.com/Talonsturgill/alaskaaicarousels/actions/runs/49075766602"
+    },
+    {
+      "id": "power.yml:enabled",
+      "status": "PASS",
+      "detail": "workflow state: active",
+      "evidence_url": "https://github.com/Talonsturgill/alaskaaicarousels/actions/workflows/power.yml"
+    },
+    {
+      "id": "power.yml:schedule",
+      "status": "PASS",
+      "detail": "scheduled run due since 2026-12-25T15:30:00Z; latest 2026-12-25T20:46:56Z",
+      "evidence_url": "https://github.com/Talonsturgill/alaskaaicarousels/actions/workflows/power.yml"
+    },
+    {
+      "id": "power.yml:completion",
+      "status": "PASS",
+      "detail": "success at 2026-12-25T20:46:56Z",
+      "evidence_url": "https://github.com/Talonsturgill/alaskaaicarousels/actions/runs/51845758128"
+    },
+    {
+      "id": "power.yml:steps",
+      "status": "PASS",
+      "detail": "job steps clean",
+      "evidence_url": "https://github.com/Talonsturgill/alaskaaicarousels/actions/runs/51845758128"
+    },
+    {
+      "id": "pages:enabled",
+      "status": "PASS",
+      "detail": "active",
+      "evidence_url": ""
+    },
+    {
+      "id": "pages:completion",
+      "status": "PASS",
+      "detail": "success at 2026-12-26T00:32:31Z",
+      "evidence_url": "https://github.com/Talonsturgill/alaskaaicarousels/actions/runs/51871366755"
+    },
+    {
+      "id": "pages:steps",
+      "status": "PASS",
+      "detail": "job steps clean",
+      "evidence_url": "https://github.com/Talonsturgill/alaskaaicarousels/actions/runs/51871366755"
+    },
+    {
+      "id": "pages:revision",
+      "status": "PASS",
+      "detail": "deployment 3d8e9f1a82a4 includes latest docs 3d8e9f1a82a4",
+      "evidence_url": "https://github.com/Talonsturgill/alaskaaicarousels/actions/runs/51871366755"
+    },
+    {
+      "id": "live:gas-watch/",
+      "status": "PASS",
+      "detail": "public bytes match main 3d8e9f1a82a4",
+      "evidence_url": "https://alaskaaihq.com/gas-watch/"
+    },
+    {
+      "id": "live:gas-watch.json",
+      "status": "PASS",
+      "detail": "public bytes match main 3d8e9f1a82a4",
+      "evidence_url": "https://alaskaaihq.com/gas-watch.json"
+    },
+    {
+      "id": "output:power",
+      "status": "PASS",
+      "detail": "household price and month match main: October 2026",
+      "evidence_url": "https://alaskaaihq.com/gas-watch/"
+    },
+    {
+      "id": "output:power-utility",
+      "status": "PASS",
+      "detail": "utility year and every household price match main",
+      "evidence_url": "https://alaskaaihq.com/gas-watch/"
+    },
+    {
+      "id": "output:docket-watch",
+      "status": "PASS",
+      "detail": "queue generated 2026-12-25T19:58:23Z; failed sources: []",
+      "evidence_url": "https://github.com/Talonsturgill/alaskaaicarousels/tree/3d8e9f1a82a4bbcbf291096d3a19851167c20cc3"
+    },
+    {
+      "id": "output:bill-tracker",
+      "status": "PASS",
+      "detail": "ledger generated 2026-12-25T23:57:19Z; last good read 2026-12-25T23:57:19Z; failed sources: []",
+      "evidence_url": "https://github.com/Talonsturgill/alaskaaicarousels/tree/3d8e9f1a82a4bbcbf291096d3a19851167c20cc3"
+    },
+    {
+      "id": "output:weather",
+      "status": "PASS",
+      "detail": "weather history through 2026-12-17; expected at least 2026-12-16",
+      "evidence_url": "https://github.com/Talonsturgill/alaskaaicarousels/tree/3d8e9f1a82a4bbcbf291096d3a19851167c20cc3"
+    },
+    {
+      "id": "output:gas-model",
+      "status": "PASS",
+      "detail": "published model, EIA month and weather span match main",
+      "evidence_url": "https://github.com/Talonsturgill/alaskaaicarousels/tree/3d8e9f1a82a4bbcbf291096d3a19851167c20cc3"
+    }
+  ],
+  "verdict": "PASS"
+}

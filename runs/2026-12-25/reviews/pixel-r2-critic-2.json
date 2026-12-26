@@ -1,0 +1,98 @@
+[
+  {
+    "slide": 3,
+    "verdict": "revise",
+    "encoding_reads": "n/a, no field 11a wordless claim is stated in the dossier",
+    "transcription": [
+      "SUMMER",
+      "The array just listened,",
+      "for about 15 months.",
+      "It recorded the ground's ambient seismic noise continuously and tracked one quantity in it, the geometric phase. Two of the paper's 11 authors work at UAF's EWHALE Lab.",
+      "0.12 RADIANS",
+      "03 / 07",
+      "alaskaaihq.com"
+    ],
+    "transcription_diffs": [],
+    "frame_causes": {
+      "b": {"ok": false, "object": "the near sphagnum hummock row, largest the wine cushion at x 540-1080, y 1130-1330", "where": "x 300-1080, y 1080-1340 (tiles r3c1, r3c2)", "why": "Round 1 fix partly landed. The FY.cushion domes now carry a capitula texture and a soft lit crown, and they no longer read as granite. But each cushion still ends in a ruler-straight horizontal bottom edge. The contact shadow is a separate dark ellipse set a few px below and offset from that edge, with sedge strokes visible between, so every hummock hovers like a loaf over its own shadow. The silhouette is a flat-bottomed lens, not a mound that swells out of the moss. The 'sedge in front' is only a few long cotton-grass stalks; no blades overlap the base. The plan names contact, and that is what failed."},
+      "c": {"ok": true, "where": "y 900-1350", "why": "The band renders what 4a promised: the near hummock row overlaps the mid row, with cotton-grass heads, varied Labrador tea clusters and the gold wedge along the mid crest. Events run across the full width, and no eventless run reaches 150 px."},
+      "d": {"ok": false, "where": "x 0-1080, y 1110-1330 (r3c1, r3c2, hummock base edges); x 0-1080, y 790-800 (r2c1, r2c2, horizon); x 0-540, y 1050-1180 (r3c1, sedge lay); x 1020-1080, y 1090-1140 (r3c1, wine cushion outline)", "why": "Crops current, all six tiles read. (1) Every cushion's bottom is a straight reserve edge, with a hard seam where the fill stops above its offset shadow ellipse. (2) The far meadow still meets the sky in a hard pale horizontal step at about y 792. (3) In the mid meadow, long pale and dark engraved strokes still cross each other in X shapes, so the lay reads as combed hair, not sedge. (4) The left end of the wine cushion at the r3c1 right edge has a ragged, torn-paper outline. No banding and no upscale blur."}
+    },
+    "checklist_results": [
+      {"item": "four spruce planes separable by fog at 432 px", "pass": true},
+      {"item": "the near hummock overlaps the mid row; bases carry a contact gradient", "pass": false},
+      {"item": "engraving punched clear of every text box", "pass": true},
+      {"item": "the frame is the brightest of the deck by mean L* (visual: 03 is now lighter than 04; machine_qa carries no tonal_arc row to confirm)", "pass": true},
+      {"item": "wedge label readable at 432 px, no printed definition", "pass": true},
+      {"item": "gold only on the wedge", "pass": true}
+    ],
+    "issues": [
+      {"severity": "major", "where": "hummock bases, x 0-1080, y 1110-1340", "problem": "Round 1 issue NOT FIXED. Each FY.cushion still has a straight horizontal bottom edge. Its contact shadow is a detached ellipse below it, so the cushion hovers.", "fix": "In FY.cushion, curve the base: bottom edge an arc sagging 6 to 10 px below the chord, its ends tucking under. Draw the contact as a multiply gradient centred ON the base line (#2A2A1E 0.55 to 0 over 18 px, spreading 4 px up into the cushion and 14 px down), not as an ellipse offset below it. Then draw 4 to 8 sedge blades over the bottom 10 to 14 px of each near cushion."},
+      {"severity": "major", "where": "mid meadow engraving, x 0-540, y 1050-1180", "problem": "Round 1 issue NOT FIXED. Crossed long strokes in X shapes read as combed hair.", "fix": "In the akengrave sedge pass, reject a stroke whose angle differs from the local flow by more than 20 deg. Cap stroke length at 40 px at this depth, and drop the pale highlight strokes to 0.5 alpha, so the lay runs one way."},
+      {"severity": "major", "where": "horizon, y 788-800 full width", "problem": "Round 1 issue NOT FIXED. There's a hard pale horizontal step between the far meadow and the sky.", "fix": "Blend the far meadow top into the sky haze with a 24 px vertical gradient (meadow tone to #DDE2D6). Seat the far spruce bases on it, with no flat band."},
+      {"severity": "polish", "where": "wine cushion left outline, x 1020-1080, y 1090-1140", "problem": "The outline is ragged and torn-paper.", "fix": "Smooth the FY.cushion outline noise amplitude (halve it) or raise its sample count, so the silhouette stays a clean convex curve."},
+      {"severity": "polish", "where": "site fixture, x 80-250, y 1290-1305", "problem": "'alaskaaihq.com' sits on an olive cushion, pale on mid tone and close to illegible.", "fix": "Drop a near cushion so the fixture sits on darker sedge, or shift that cushion 120 px right."},
+      {"severity": "polish", "where": "far spruce row, x 0-1080, y 730-800", "problem": "The farthest spruce are repeated pin or candelabra sticks, which read as a stamp.", "fix": "Merge the two farthest planes into one FY.farBand filled silhouette, as on the rebuilt furniture, or vary their crown widths 0.6 to 1.4."}
+    ],
+    "round1_followup": {
+      "fixed": ["granite boulder look (now domed moss cushions with capitula texture)", "tonal peak on 03 (visually now lighter than 04)", "Labrador tea stamp (now varied and off centre)", "leader meets the arc's upper end, outside the fill", "cotton-grass heads droop"],
+      "not_fixed": ["straight hummock base and detached contact shadow", "crossed X sedge strokes", "horizon step at y 790"]
+    },
+    "strengths": [
+      "The headline, kicker and body hierarchy and the generous quiet haze above y 600. Keep them.",
+      "The four fogged spruce planes and the dark near spruce at x 820-930 give real depth.",
+      "The wedge geometry is correct (vertex near (300, 1010), mouth near (900, 940)), and the leader now lands outside the fill.",
+      "The capitula texture and the muted wine and olive palette on the cushions: do not push toward red, and do not revert to stipple.",
+      "The feed thumb reads: headline legible, wedge and label clear at 432 px."
+    ],
+    "score_0_10": 7.0
+  },
+  {
+    "slide": 4,
+    "verdict": "revise",
+    "encoding_reads": "n/a, no field 11a wordless claim is stated in the dossier",
+    "transcription": [
+      "LATE SUMMER",
+      "Is it the ground,",
+      "or the noise?",
+      "Noise sources shift with the seasons too. The authors attribute about 0.06 radians to seasonal changes in the direction the noise comes from. They point to changes in the ground as the larger cause.",
+      "TWO FIGURES FROM THE PAPER, NOT ONE SPLIT",
+      "0.12 RADIANS, THE SEASONAL SWING",
+      "0.06 RADIANS, AS THE AUTHORS ATTRIBUTE IT",
+      "04 / 07",
+      "alaskaaihq.com"
+    ],
+    "transcription_diffs": [],
+    "frame_causes": {
+      "b": {"ok": false, "object": "the fireweed stand, x 730-1080, y 620-1350", "where": "x 730-1080, y 620-1000 (r2c2, upper r3c2)", "why": "The lower two thirds now land: lanceolate crimson leaves on a spiral, two-tone lit and lee faces, and contact ellipses at the feet. The upper third does not. The seed heads read as a tangle of thin branching dark red twigs with loose straw-white strokes, like pampas or burnt reeds. No split linear pods with valve lines are legible at 100 percent, and the coma has no backlit rim, so 'silky coma backlit' from the plan did not survive."},
+      "c": {"ok": false, "where": "x 0-300, y 1000-1350 (r3c1)", "why": "4a promised graded, lit, modelled ground. The hachure now darkens toward the bottom, which partly fixes round 1, but the left foreground is a uniform field of short vertical dashes with no event. That's about 300 x 350 px holding only the site fixture. The vertical dashes read as falling rain, not grass on a receding plane."},
+      "d": {"ok": false, "where": "x 0-740, y 1000-1350 (r3c1, r3c2, hachure); x 320-880, y 1140-1190 (r3c1, r3c2, 0.06 label halo and drop shadow); x 0-1080, y 775-820 (r2c1, r2c2, far band)", "why": "Crops current, all six tiles read. (1) The meadow hachure is uniform short vertical dashes of one length, so it reads as rain streaks crossing the ground plane rather than lying on it. Lengths don't shrink toward the horizon. (2) The 0.06 label's text halo makes a pale smear around the glyphs, with a dark blurred drop shadow under 'THE AUTHORS ATTRIBUTE IT'. Where the label crosses the fireweed stems at x 740-880, the halo washes them. (3) FY.farBand renders as a flat grey stripe topped by grey sawtooth spikes (shark teeth), not a filled treeline silhouette, so the horizon seam remains."}
+    },
+    "checklist_results": [
+      {"item": "the 0.06 wedge is on its own vertex, never inside or touching the 0.12 wedge", "pass": true},
+      {"item": "the body says \"The authors attribute\"", "pass": true},
+      {"item": "guard tag present and legible at full size", "pass": true},
+      {"item": "fireweed reads as fireweed (crimson leaves, split pods with coma)", "pass": false},
+      {"item": "stalk bases carry contact shading in the grass", "pass": true},
+      {"item": "gold only on the two wedges", "pass": true}
+    ],
+    "issues": [
+      {"severity": "major", "where": "0.06 label over the fireweed, x 740-880, y 1150-1185", "problem": "'ATTRIBUTE IT' runs into the fireweed stems (machine_qa warns that art touches glyphs over 80 percent of the ring). The halo washes the stems, and a dark blurred drop shadow sits under the text.", "fix": "Move label B so it ends left of x 720: set it at (300, 1165) with letter-spacing cut from +8% to +4%, or break it onto two lines ('0.06 RADIANS,' / 'AS THE AUTHORS ATTRIBUTE IT'). Remove the text-shadow drop and keep only a tight 3 px halo in the local meadow tone."},
+      {"severity": "major", "where": "meadow hachure, x 0-740, y 900-1350", "problem": "Uniform vertical dashes of one length read as rain. There's no perspective scale, and the lower-left 300 x 350 px is eventless.", "fix": "Scale stroke length and spacing with depth (4 px at y 820 to 16 px at y 1350). Tilt strokes into short V tufts (paired strokes plus or minus 12 deg from vertical) and cluster them into seeded grass clumps with a darker base. Add 2 to 3 low clumps or a dwarf birch at x 60-280, y 1180-1320, each with a contact ellipse, so the near band carries an event."},
+      {"severity": "major", "where": "far band, x 0-1080, y 775-820", "problem": "FY.farBand renders as a flat grey stripe with sawtooth spike triangles. It reads as a picket of teeth, and the round 1 horizon stripe is still there.", "fix": "Draw FY.farBand as one filled silhouette with a rounded, irregular spruce-crown top edge (crown width 6 to 14 px, height noise 8 to 30 px), in the fogged spruce tone. Fade its base into the meadow over 20 px, with no flat grey strip under it."},
+      {"severity": "major", "where": "fireweed seed heads, x 730-1080, y 620-1000", "problem": "Pods and coma read as tangled red twigs with straw strokes, not split pods with backlit silk.", "fix": "Draw 6 to 10 pods per stalk in the top quarter as 1.5 px #5A2A2A curves 30 to 50 px long, each split at the tip into two curling valves. Emit coma from the split tips only, as fan tufts of 0.75 px #F4F2EC filaments leaning one way (away from the sun). Add a 1 px warm #FFF1D6 rim on the sun side, and cut the free-floating straw strokes."},
+      {"severity": "polish", "where": "dwarf birch in the mid plane, x 540-760, y 800-880", "problem": "The rust birch reads as scattered orange confetti dots.", "fix": "Group the dots into 3 to 4 filled shrub masses, each with a darker lee side and a contact shadow."}
+    ],
+    "round1_followup": {
+      "fixed": ["fireweed leaves now lanceolate on a spiral with lit and lee faces", "contact ellipses at the stalk feet", "defocused mauve stalk replaced by a sharp stalk", "guard tag clear of the spruce", "knockout box gone (now a halo, but see the label issue)", "hachure near vertical and darker toward the viewer"],
+      "not_fixed": ["horizon stripe (now a grey sawtooth band)", "hachure has no perspective scale and reads as rain", "pods and backlit coma", "label B still washes the near stems"]
+    },
+    "strengths": [
+      "The wedge geometry and honesty: vertices (80, 990) and (300, 1225), 322 px apart, equal 440 radii, never nested. Asserts hold.",
+      "The headline 'Is it the ground, / or the noise?' and the body in the quiet sky. Keep the type exactly.",
+      "The crimson lanceolate leaf masses with two-tone faces and contact ellipses at the feet: the best modelling on the frame, so don't regress it.",
+      "The feed thumb reads: headline, both wedges and both labels legible at 432 px, and the 0.06 hachure stays distinct from the solid 0.12."
+    ],
+    "score_0_10": 6.5
+  }
+]
