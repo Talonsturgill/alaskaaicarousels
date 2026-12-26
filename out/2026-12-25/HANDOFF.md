@@ -206,3 +206,16 @@
 - Reel filled (final/final_square), sound+motion pass, dry runs exit 0 x11, then sent one at a time: all 11 exit 3 ACCEPTED, read status queued (x_seg1 16:45Z sent in time; seg 2/3 HELD by budget; YouTube 01:30Z by human pace). Job list: briefs/results/social_sent.md.
 - caption_audit --hours 30: 0 fixed, 0 need writer (ledger unchanged). platform_coverage edition exit 0 (10/10). runs/2026-12-25/social_delivery.json written; landed on main via the social PR (see below).
 - Open for 13.85: 2026-12-24 youtube FAILED (c04d1e61...), 2026-12-22 x missing. Phase 13 (Gmail draft) next.
+## Phase 13 Gmail draft (runner, ~11:10Z Dec 26th)
+- No existing No.144 draft found. gmail_draft.py --preview-mode remote -> out/2026-12-25/gmail_payload.json (23 KB); body passed verbatim, to docket@alaskaaihq.com (as No.143). Draft id r-6038673835392035392, read back OK.
+- Notes went in via out/2026-12-25/copy.json editor_notes_for_email (deck 8.57/7.7, art 7.5, single source, Reel 78/85 unscored at 10.3 percent, velocity 1/2/3 caveats, sign-off lines, post-time table, site_fresh cleared). run_state phase_3_6 block added so the sign-off table shows verdicts. caption_check rerun PASS (report identical to runs/).
+- All 11 raw URLs on main returned 200. runs/2026-12-25/gmail_draft_id.txt committed straight to main 04025661d. run_state gmail done; checkpoint saved.
+- Local checkout now on branch main (= origin/main). Subject keeps the script's em dashes (verbatim rule). Gmail connector reports account talon.sturgill@gmail.com, not docket@ as phase 13 states.
+## Phases 13.4 to 13.85 (runner, ~11:05Z Dec 26th)
+- 13.4: weekly_roundup due false (2026-12-24-weekly already published). 13.5: agency candidates shortlist empty (1 below bar, Law RFI covered by 2026-12-23-velocity-2); logged none; PR #732 merged (2597f65ea). out/agency/candidates.json.
+- 13.6: velocity owed --date 2026-12-25: 3 of 3, missing none, exit 0.
+- 13.7: 1 new comment (IG, BLM OHV rule reel: "This says nothing about what the rule is."), a fair critique, not sideways: no reply, no ledger change. out/2026-12-25/comments.json.
+- 13.8: caption_audit --hours 30: 0 fixed, 0 need writer; ledger unchanged, nothing to commit. Log out/2026-12-25/caption_audit_1385.txt.
+- 13.85: 2026-12-24 YouTube retried (failed on Upload-Post's shared YouTube daily limit, reset 08:00Z) -> request 45d69e66..., LIVE https://www.youtube.com/watch?v=g8iyKQFrUos. Now 10/10.
+- 13.85 OPEN: 2026-12-22 X still missing. Not healed: its film_square.mp4 (sha ac293a75...) is gone from this container and checkpoint, no room verdict here, and X 24h budget is at 9 of 10 through Dec 27th. Needs a re-render through the room or a later run. Film "The Bar for These Ears" (2026-12-22) 0/10: film lane, report only.
+- For 13.9 / Phase 14: tonight's deck YouTube is scheduled 01:30Z Dec 27th on the same shared YouTube quota that failed 12-24; check it landed. Coverage logs out/2026-12-25/coverage_1385*.txt.
