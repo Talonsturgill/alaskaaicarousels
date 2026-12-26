@@ -74,3 +74,29 @@ local stake for the permafrost deck, and the copy must not invent one.
   phase dial swinging through a year, thaw and refreeze as a two-season curve. Nothing that looks
   like a borehole or an AI brain.
 - Dates are "December 20th", "February 10th", "September 2027".
+
+## Director's room synthesis (Phase 5 step 2)
+
+Three treatments: 1 systems-illustrator (exploded seismic node on its spike, phase meter, parts
+list), 2 field-documentarian (THE FIELD YEAR, one muskeg panorama with the seasons passing left to
+right, a true 0.12 rad wedge), 3 editorial-essayist (a protractor on a record strip, a separate AI
+line slide). All three hold the same honest position: the December 20th paper's abstract names no
+machine learning, C07 is labelled background, and 0.06 is never drawn inside 0.12.
+
+WINNER, treatment 2. Sharpest honesty: it refuses to draw hardware the record never names (1's
+node is a stand-in, however well ridered) and it needs no metaphor that could read as a ground
+tilt (3's protractor). Most Alaskan at thumb size: black spruce in a 1.7 degree noon sun, BREAKUP
+and FREEZE-UP as the season words. The wedge is drawn true, so the radian is seen, not explained.
+ORGANS TAKEN. From 3, a frame of its own for the AI line (the contrarian beat an AI page owes its
+readers), with "preprint" and "not peer reviewed" on the slide and "Forests, not thaw." as the
+guard, plus the close question about who should read a record still running to September 2027 and
+the guard tag for the two figures on 04. From 1, the rule that 0.06 gets its own vertex at least
+300 px from the 0.12 vertex, and the abstract-only wording ("the paper's abstract names no machine
+learning"), because only the abstract was read.
+CUT under tonight's rule (any conversion or definition needs the fact-checker's signature): "about
+7 degrees", 2's radian definition ("arc equals its radius", "12 percent of the radius"), 3's "no
+blast and no drill" gloss and its "angle computed from the waves, not a tilt" line, and every
+printed arc length. 2's 7,560 px = 15 months scale is dropped: the panorama shows seasons in order
+only, stamped so, and encodes no duration. 2's C06 breather and its 11 sedge stems are dropped; the
+people line folds into 03. Seven slides, thin record disclosed: hook, payoff, method and people,
+the doubt, the AI line (breather), the field card (keepable), one ask.
