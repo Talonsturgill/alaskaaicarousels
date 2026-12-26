@@ -111,7 +111,7 @@ CAUSES = {
                     "paced slot",
 }
 # Hours of the Alaska day when Alaskans are online (the earliest and latest velocity windows in
-# scripts/post_windows.py are 5:15 AM and 7:30 PM). A copy moved for a platform cap lands inside
+# scripts/post_windows.py are 5 AM and 7:30 PM). A copy moved for a platform cap lands inside
 # them, never at 2 AM.
 ONLINE_HOURS = (5, 21)
 # THE STORY MATTERS (owner, December 9th, 2026): "make that part of the requirement... the story
@@ -956,14 +956,14 @@ def self_test():
     ok(log_run(d, "published", "3 of 3", night) is None and d["runs"][-1]["recorded"] == 3,
        "logs published once all three are recorded")
     ok(log_run(d, "partial", "x", night, "outage") is not None, "refuses partial when all three are recorded")
-    day = datetime(2026, 12, 7, 23, 0, tzinfo=timezone.utc)     # 2 PM Alaska, December 7th
+    day = datetime(2026, 12, 7, 19, 0, tzinfo=timezone.utc)     # 10 AM Alaska, December 7th
     d = {"posts": [], "runs": []}
     o = owed(day, d)
     ok(o["window_passed"] == ["2026-12-07-velocity-1", "2026-12-07-velocity-2"], "a daytime run sees passed windows")
-    ok(log_run(d, "partial", "woke at 2 PM", day, "window_passed") is not None,
+    ok(log_run(d, "partial", "woke at 10 AM", day, "window_passed") is not None,
        "window_passed never excuses an edition that can still land")
     record({**good, "edition_id": "2026-12-07-velocity-3"}, d)
-    ok(log_run(d, "partial", "woke at 2 PM", day, "window_passed") is None,
+    ok(log_run(d, "partial", "woke at 10 AM", day, "window_passed") is None,
        "window_passed excuses only the editions whose windows passed")
 
     # No exit from the loop (owner, December 9th, 2026). A logged cause is a record, and every
@@ -1008,7 +1008,7 @@ def self_test():
        "the ladder file remembers earlier breaks across calls")
     cap = defer("youtube", 2, datetime(2026, 12, 7, 18, 0, tzinfo=timezone.utc), now=night)
     at = parse_time(cap["not_before"])
-    ok(at >= datetime(2026, 12, 7, 18, 0, tzinfo=timezone.utc) and pw.to_local(at).strftime("%H:%M") == "11:45",
+    ok(at >= datetime(2026, 12, 7, 18, 0, tzinfo=timezone.utc) and pw.to_local(at).strftime("%H:%M") == "09:00",
        f"a YouTube daily limit moves that copy to its next velocity_2 window ({cap['local']})")
 
     # The story matters (owner, December 9th, 2026): stakes, who, a fresh source and online slots.
