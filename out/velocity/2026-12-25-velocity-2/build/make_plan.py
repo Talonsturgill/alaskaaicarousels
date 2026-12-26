@@ -73,12 +73,12 @@ LEN = 34.85  # the mixer needs the last line to end 1.3 s before the last frame
 p = 0.05  # action lands just after its word starts
 
 shot(0, "s1a", 0.0, 1.45, "Places the story on the Nome coast before anything else is said.",
-     "Overhead on polygon tundra by the Norton Sound shore; a locator map of Alaska pulses its Nome pin.",
-     "The ice wedge polygon ground and the shoreline at Nome, with a locator map placing it on the coast.",
+     "Overhead on polygon tundra by the Norton Sound shore; a locator map of Alaska pulses its Nome pin; a generic diagram card shows a house on piles tilting as the ground thaws beneath it, labelled INFRASTRUCTURE RISK IN ARCTIC REGIONS.",
+     "The stake before a word of it is said: what thaw does under a building in the Arctic (a generic diagram, no Nome building), over the Nome coast and its locator map.",
      "Nome pin", "pulses on the locator map", W(0, "nome") + 0.15, "Nome", "overhead", "slow push in",
      "Toward the town the pin names.", "The dark pond under the pin becomes the next close up.",
      "Nome, Alaska",
-     props=[lab("pin-nome", "Nome, Alaska")],
+     props=[lab("pin-nome", "Nome, Alaska"), lab("card-risk", "thaw", "INFRASTRUCTURE RISK IN ARCTIC REGIONS")],
      sound=sfx("drop", "pin drop on the locator map", W(0, "nome") + 0.15, "The place lands first."))
 shot(0, "s1b", 1.45, 3.9, "Shows what a thaw pond is, close enough to read its edge.",
      "Close on one dark thaw pond in the tundra; a ripple rings out across its water on ponds.",
@@ -242,7 +242,7 @@ kit = {"scenes": {"film": {"set": "office", "set_args": {}, "actors": [],
                            "props": [{"id": "cue", "type": "chip", "x": -900, "y": -900, "args": {"text": "cue"}}],
                            "events": ev}},
        "shots": {s["shot_id"]: {"scene": "film", "component": "V2Film"} for (_, s, _) in SH},
-       "captions": True, "tag": "ILLUSTRATION",
+       "captions": False, "tag": "",
        "grade": {"warmth": 0.03, "vignette": 0.4, "grain": 0.035, "bloom": 0.3}}
 (B / "kit.json").write_text(json.dumps(kit, indent=1))
 print("ok", len(SH), "shots")

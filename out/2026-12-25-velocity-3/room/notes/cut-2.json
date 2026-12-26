@@ -1,0 +1,106 @@
+{
+ "stage": "cut",
+ "cut_round": 2,
+ "video": "out/velocity/2026-12-25-velocity-3/reel.mp4",
+ "sha256": "a0c7833d138293dcf966503621e13ba0ca386ae8a3bbfae230f6429ef98e76f4",
+ "voice_only_sha256": null,
+ "voice_only": null,
+ "square_sha256": "fd23d2cb9147cc63617da7e52ee48c36c6d418f33f2f16481703a5cc5c5f94ec",
+ "square": "out/velocity/2026-12-25-velocity-3/reel_square.mp4",
+ "plan_sha": "8c65a154c26627d0ca94bc4bb2409eeae2a1da5b2088cebd6be298f8fb463d53",
+ "voice_sha": "c64a47cc142f145ad18165652eeeb58278bf71a07ca7ad74b2775f571b726937",
+ "total": 63,
+ "bar": 85,
+ "hard_fails": [
+  "A9",
+  "P4",
+  "T4",
+  "T5"
+ ],
+ "transcript_match": 0.988,
+ "fixes": [
+  {
+   "rule": "P4",
+   "problem": "judge hard fail P4: The 'MEMO TEXT RESET IN TYPE' tag is on screen in every frame but appears in no shot's props_and_labels and carries no voiced words. Name it in the plan as a labelled disclosure inside the safe zone, or remove it.",
+   "route": "plan",
+   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
+  },
+  {
+   "rule": "A9",
+   "problem": "judge hard fail A9: real_ending false, fade_s 1.8: the last 2s fade a sustained section of 'Simple Hop' instead of holding a real ending. The track is also an upbeat 133 BPM hop groove that breaks the SOMBER restrained-music lock. Pick a slow, restrained track whose real ending lands on 33.7s.",
+   "route": "remix",
+   "fix": "remix the sound (bed from frame 0, voice 18 LU over the music and at least 10 over it between the lines, -16 LUFS, real ending) and render again"
+  },
+  {
+   "rule": "T4",
+   "problem": "judge hard fail T4: The 'MEMO TEXT RESET IN TYPE' tag spans y about 96 to 150 on every frame, and the '1 OF 4' chip (f0353.png) and '18 PAGES' chip (f0065.png, top about 185) are also above y 240. Memo type runs past x 900: 'the' ends near x 944 in f0000.png, 'to' near x 982 in f0263.png.",
+   "route": "retime",
+   "fix": "re-time the named shots, captions or effects to the word times and render again"
+  },
+  {
+   "rule": "T5",
+   "problem": "judge hard fail T5: The page nine paragraph in f0758.png is about 20 px type, and the rotated FROM/TO header on the fanned sheet in f0065.png is about 22 px. Both are under the 48 px floor.",
+   "route": "retime",
+   "fix": "re-time the named shots, captions or effects to the word times and render again"
+  },
+  {
+   "rule": "hook_test",
+   "problem": "judge: no on Passes all four hook-test questions (Q1 and Q3 pass ('One Alaska case is in a White House memo', which case and why). Q4 fails: f0000.png (0.0s) is a plain cream page of serif body type with no red mark, no big number and no headline yet. The top half is the payoff partners sentence. Nothing in it stops a thumb with the sound off. Q2 fails: by 3.0s nothing says why an Alaskan should care, only that a case is cited.)",
+   "route": "plan",
+   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
+  },
+  {
+   "rule": "nothing_off_hook",
+   "problem": "judge: no on Nothing off-hook in the first 3s (From 0.0 to 1.33s (f0000.png, f0025.png) the largest type on screen is the C17 partners sentence. That is the payoff, not the hook line 'One Alaska case'. The 'MEMO TEXT RESET IN TYPE' tag also sits on top with no hook job.)",
+   "route": "plan",
+   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
+  },
+  {
+   "rule": "links_but_therefore",
+   "problem": "judge: no on Every link BUT or THEREFORE (b1 to b2 is labelled THEREFORE, but at 3.58s 'So the memo, reported December twenty second, says relevant agencies will enforce existing law' does not follow from the case being in a footnote. It is an 'and then' with 'So' pasted on.)",
+   "route": "beats",
+   "fix": "rebreak the story (round 1): five to eight beats linked by BUT or THEREFORE, then re-voice and replan"
+  },
+  {
+   "rule": "stake_line",
+   "problem": "judge: no on Stake line present (No line says who in Alaska gains or loses. The nearest is l6 at 25.64s, which names 'state, local and tribal partners' but gives no consequence for anyone, and l5 (20.62s) names no one it affects.)",
+   "route": "beats",
+   "fix": "rebreak the story (round 1): five to eight beats linked by BUT or THEREFORE, then re-voice and replan"
+  },
+  {
+   "rule": "sound_off_ease",
+   "problem": "judge: no on Sound-off test passes with ease, not barely (Muted, the meaning rides on legal type and captions. f0758.png (25.27s) has no caption and the page text is about 20 px. Nothing muted shows who is affected, so the test passes only barely.)",
+   "route": "plan",
+   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
+  },
+  {
+   "rule": "verb_objective_obstacle",
+   "problem": "judge: no on Every appearance has verb, objective and obstacle that make sense together (All 14 shots copy the same objective ('put its own words in front of the viewer') and obstacle ('one footnote line is easy to miss in eighteen pages'). In s2a (5.11s) the memo 'strikes December 22nd onto the clippings', but the stamp is on outside clippings and that obstacle has nothing to do with it.)",
+   "route": "plan",
+   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
+  },
+  {
+   "rule": "moving_holds_one_focal",
+   "problem": "judge: no on Moving holds, one focal motion at a time (The payoff hold freezes. The last underline lands at 31.43s, and f0957.png (31.9s) and f1010.png (33.67s) look identical: the camera is locked off and nothing breathes for about 2.2s.)",
+   "route": "plan",
+   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
+  },
+  {
+   "rule": "downbeats_real_ending",
+   "problem": "judge: no on Music edits on downbeats and a real ending (music.real_ending false, fade_s 1.8: 'the bed plays to the last frame (the track is too short for its real ending)', so 31.9 to 33.7s is a fade, not an ending. The track is also wrong for the story. 'Simple Hop' (Broke For Free, 133.3 BPM) is a lo-fi hop groove under a child exploitation citation, and the SOMBER lock asks for a slow, restrained bed with no groove. Burying it at -37.7 LUFS does not change what it is. Replace it.)",
+   "route": "remix",
+   "fix": "remix the sound (bed from frame 0, voice 18 LU over the music and at least 10 over it between the lines, -16 LUFS, real ending) and render again"
+  },
+  {
+   "rule": "pace_pause",
+   "problem": "judge: no on Voice pace 160 to 185 wpm with a pause before the payoff (84 words voiced from 0.16 to 32.16s is about 157 wpm, under the 160 floor. The 0.7s pause before l6 (24.94 to 25.64s) is there, but the pace misses.)",
+   "route": "voice",
+   "fix": "rewrite and re-voice the line (round 2), relock the word times, then replan its shots"
+  }
+ ],
+ "pass": false,
+ "review_round": 2,
+ "at": "2026-12-26T08:12:00Z",
+ "escalated_to": "plan",
+ "next": "plan"
+}

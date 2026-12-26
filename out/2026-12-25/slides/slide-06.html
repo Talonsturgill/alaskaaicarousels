@@ -2,9 +2,8 @@
 <!-- SLIDE 06 KEEPABLE. The field card, the whole record in seven rows, set
      straight on the Interior dusk (no plate). Panorama window gx 5400 to 6480,
      FIRST DARK plateau. Dusk sky to a faint rose band, far spruce line, dusk
-     snowpack with a moose trail receding from the bottom right toward the mid
-     plane: deep oval postholes shrinking with distance, lilac lee inside, cloven
-     prints and drag marks, snow hummocks overlapping the trail edge. Gold only on
+     snowpack: side-lit buried-tussock domes with lee faces and cast shadows,
+     saplings in dark tree wells (round 3 cut the moose trail). Gold only on
      the legend wedge beside the swing row, exactly 0.12 rad. A locator top right:
      the Alaska outline and one Fairbanks dot from the gazetteer, nothing else. -->
 <html><head><meta charset="utf-8">
@@ -24,9 +23,9 @@ canvas{position:absolute;left:0;top:0;width:1080px;height:1350px}
 h1{position:absolute;left:80px;top:104px;width:640px;font-family:"Fraunces",serif;font-weight:440;color:#F4F8FF;
   font-variation-settings:"opsz" 144,"SOFT" 100,"WONK" 0;letter-spacing:-.02em;line-height:1.0;font-size:72px}
 .row{position:absolute;left:80px;width:920px}
-.row .lab{position:absolute;left:0;top:6px;width:280px;font-family:"Bricolage Grotesque",sans-serif;font-weight:600;
+.row .lab{text-shadow:0 0 2px rgba(30,36,64,.95),0 0 6px rgba(30,36,64,.9),0 0 14px rgba(30,36,64,.7);position:absolute;left:0;top:6px;width:280px;font-family:"Bricolage Grotesque",sans-serif;font-weight:600;
   font-stretch:75%;font-variation-settings:"opsz" 12;font-size:26px;letter-spacing:.08em;text-transform:uppercase;color:#B4C2CF}
-.row .val{position:absolute;left:300px;top:0;width:600px;font-family:"Bricolage Grotesque",sans-serif;font-weight:450;
+.row .val{text-shadow:0 0 2px rgba(30,36,64,.95),0 0 6px rgba(30,36,64,.9),0 0 14px rgba(30,36,64,.7);position:absolute;left:300px;top:0;width:600px;font-family:"Bricolage Grotesque",sans-serif;font-weight:450;
   font-stretch:88%;font-variation-settings:"opsz" 24;font-size:32px;line-height:1.25;color:#F4F8FF;font-variant-numeric:tabular-nums}
 .row.sw .val{width:500px}
 .loccap{position:absolute;right:80px;top:254px;width:270px;text-align:right;font-family:"Bricolage Grotesque",sans-serif;
@@ -39,7 +38,7 @@ h1{position:absolute;left:80px;top:104px;width:640px;font-family:"Fraunces",seri
 .site{position:absolute;left:80px;top:1280px;font-family:"JetBrains Mono",monospace;font-weight:500;font-size:20px;
   color:#C9CFE0;opacity:.8}
 </style></head><body
-  data-contacts='[{"what":"the low-left sapling in its tree well","shadow":[[118,1222,26,10]],"ground":[[86,1222,26,10]]},{"what":"the second sapling in its tree well","shadow":[[239,1160,26,10]],"ground":[[239,1166,26,10]]}]'
+  data-contacts='[{"what":"the low-left sapling in its tree well","shadow":[[133,1226,26,10]],"ground":[[96,1216,26,10]]},{"what":"the second sapling in its tree well","shadow":[[239,1166,26,10]],"ground":[[300,1154,26,10]]}]'
   data-ink='[{"hex":"#FFC72C","means":"the measured seasonal angle, at legend size","state":"present"}]'>
 <canvas id="art" width="2160" height="2700"></canvas>
 <div id="grain"></div>
@@ -75,7 +74,7 @@ window.renderReady=(async()=>{
 
   /* 1. dusk sky, the sun under 6 deg behind the spruce line: a faint rose band */
   FY.sky(cx,DUSK,FREEZE,NIGHT,800);
-  let g=cx.createLinearGradient(0,700,0,800);g.addColorStop(0,'rgba(150,110,130,0)');g.addColorStop(1,'rgba(160,112,128,0.28)');
+  let g=cx.createLinearGradient(0,700,0,800);g.addColorStop(0,'rgba(150,110,130,0)');g.addColorStop(1,'rgba(160,112,128,0.16)');
   cx.fillStyle=g;cx.fillRect(0,700,W,100);
 
   /* 2. the dusk snowpack first, value ramp far to near, soft drift rows */
@@ -97,11 +96,8 @@ window.renderReady=(async()=>{
   }
 
   /* 3. far spruce line, 120 m, fogged toward the dusk band */
-  const farCol=FY.mix('#141C22','#5A5C7C',0.55);
-  cx.fillStyle=FY.mix(farCol,'#5A5C7C',0.2);cx.beginPath();cx.moveTo(0,812);
-  for(let x=0;x<=W;x+=8) cx.lineTo(x,803-5*(0.5+0.5*AK.simplex2(x*0.012,6.6))-3*AK.simplex2(x*0.05,2.2));
-  cx.lineTo(W,812);cx.closePath();cx.fill();
-  FY.plane(SLIDE,0).forEach(t=>FY.spruce(cx,{x:t.x,base:t.base,h:t.h,seed:t.seed,col:farCol,detail:0.6,slim:20,snow:'#8C8AA8',snowA:0.5,snowK:0.3}));
+  const farCol=FY.mix('#141C22','#5A5C7C',0.72);
+  FY.farBand(cx,SLIDE,{col:farCol,haze:'#5A5C7C',lowK:0.1,hazeK:0.3,hk:0.45});
   const midCol=FY.mix('#141C22','#5A5C7C',0.25);
   const MIDS=[];
   FY.plane(SLIDE,1).forEach(t=>{ if(hitsType(t.x-t.h/14,t.x+t.h/14,t.base-t.h,t.base)) return;
@@ -112,35 +108,22 @@ window.renderReady=(async()=>{
 
   /* 4. buried tussocks, far ones first */
   const MOUNDS=[];
-  for(let k=0;k<70;k++){ const y=830+Math.pow(R(),0.6)*520; MOUNDS.push({x:R()*W,y:y,d:FY.depth(y),s:R()}); }
+  for(let k=0;k<96;k++){ const y=830+Math.pow(R(),0.6)*520, x=R()*W, s=R(); if(k%2) continue; if(x<680&&y>1215) continue; if(x>40&&x<360&&y>1100&&y<1250) continue; if(x>340&&x<1010&&y<985) continue; MOUNDS.push({x:x,y:y,d:FY.depth(y),s:s}); }
   MOUNDS.sort((a,b)=>a.y-b.y);
-  MOUNDS.filter(m=>m.y<1080&&!onTrail(m.x,m.y,1.4)).forEach(m=>mound(cx,m));
+  MOUNDS.filter(m=>m.y<1080).forEach(m=>mound(cx,m));
 
-  /* 5. the moose trail, receding from (980,1350) toward (520,1010) */
-  const STEPS=[];
-  for(let k=0;k<16;k++){
-    const u=Math.pow(k/15,1.6), y=1352-u*342, d=FY.depth(y);
-    const cxp=trailX(y), side=(k%2?1:-1), x=cxp+side*FY.px(0.22,d);
-    STEPS.push({x:x,y:y,d:d});
-  }
-  // drag marks first, tapered ribbons between consecutive holes
-  for(let k=1;k<STEPS.length;k++){
-    const a=STEPS[k-1], b=STEPS[k], wA=FY.px(0.07,a.d), wB=FY.px(0.07,b.d);
-    cx.fillStyle='rgba(44,44,76,0.38)';cx.beginPath();
-    cx.moveTo(a.x-wA,a.y);cx.quadraticCurveTo((a.x+b.x)/2,(a.y+b.y)/2+wA*0.3,b.x-wB*0.4,b.y);
-    cx.lineTo(b.x+wB*0.4,b.y);cx.quadraticCurveTo((a.x+b.x)/2+wA*0.6,(a.y+b.y)/2,a.x+wA,a.y);cx.fill();
-  }
-  // postholes far to near
-  STEPS.slice().reverse().forEach(s=>{ s.rx=posthole(cx,s.x,s.y,s.d); });
-  // hummocks overlapping the trail edge, near
-  MOUNDS.filter(m=>m.y>=1080).forEach(m=>{ if(onTrail(m.x,m.y,0.6)) return; mound(cx,m); });
+  /* 5. round 3: the moose trail is CUT. Its postholes failed twice (manholes,
+     then pucks), so the lower third is the snowpack's own modelled domes,
+     side-lit from the sunken sun with a lee and a cast shadow. */
+  MOUNDS.filter(m=>m.y>=1080).forEach(m=>mound(cx,m));
 
   /* 6. two saplings in tree wells low left, where no row sits */
   [[146,1222,210,11],[252,1160,140,12],[996,1060,240,13]].forEach(([x,b,h,s])=>{
     if(hitsType(x-30,x+30,b-h,b)) return;
-    pool(cx,x,b+8,80,14,'#9A98C0',0.75);
+    // a soft snow apron (wide and low, never a spotlight), then the dark well
+    pool(cx,x,b-4,92,12,'#76749E',0.6);   // the far lip of the well catches the dusk
     cx.save();cx.translate(x,b+4);cx.scale(1,0.22);
-    g=cx.createRadialGradient(0,0,0,0,0,56);g.addColorStop(0,'rgba(30,30,58,0.8)');g.addColorStop(1,'rgba(30,30,58,0)');
+    g=cx.createRadialGradient(0,0,0,0,0,56);g.addColorStop(0,'rgba(22,22,46,0.92)');g.addColorStop(1,'rgba(30,30,58,0)');
     cx.fillStyle=g;cx.beginPath();cx.arc(0,0,56,0,6.2832);cx.fill();cx.restore();
     FY.spruce(cx,{x:x,base:b,h:h,seed:SEED+s,col:'#151C22',snow:'#9E9CC0',snowA:0.8,snowK:0.3,detail:1.0});
     contact(cx,x,b+1,24,'#1E1E40',0.75);
@@ -148,10 +131,9 @@ window.renderReady=(async()=>{
   });
   hummockRow(cx,{y:1300,amp:30,seed:SEED+66,lit:'#9C9ABC',body:'#45476C',lee:'#2E3052',n:5,depth:70,glints:16,rimW:1.2,x1:820});
 
-  /* 7. a dusk knockout feathered under the rows and the locator, no plate */
-  AKPOST.reserve(cx,FY.lineRects('.lab,.val,h1,.loccap',10),{color:'#2E3956',feather:18,strength:0.55});
-  AKPOST.reserve(cx,FY.lineRects('.lab,.val',8).filter(b=>b[1]+b[3]>700&&b[1]<860),{color:'#2C3560',feather:16,strength:0.8});
-  AKPOST.reserve(cx,FY.lineRects('.stamp,.site',6),{color:'#2E3150',feather:14,strength:0.8});
+  /* 7. no knockout plates (round 1): every row carries a per-glyph dusk halo
+     in CSS, and only the two fixture lines get a wide, faint ground lift */
+  AKPOST.reserve(cx,FY.lineRects('.stamp,.site',6),{color:'#33365A',feather:22,strength:0.45});
 
   /* 8. hand-ink hairlines between the rows, a rough double stroke */
   const rows=[...document.querySelectorAll('.row')].map(r=>r.getBoundingClientRect().top);
@@ -179,13 +161,11 @@ window.renderReady=(async()=>{
   const wg=FY.wedge(cx,{vx:LEG.vx,vy:LEG.vy,r:LEG.r,ang:0.12,fill:0.6,edge:2,taper:[2,2],arc:true});
   AK.grainOn(document.getElementById('grain'),{size:280,strength:40,seed:SEED});
 
-  const near=STEPS[0], far=STEPS[STEPS.length-1];
   window.__akAssert=[
-    {what:"the legend wedge opens at the true 0.12 radians",expect:0.12,actual:wg.actual,tol:0.0005,unit:"rad",at:[960,LEG.vy-6],r:12},
-    {what:"postholes shrink with distance: nearest to farthest drawn width ratio equals the depth ratio",expect:far.d/near.d,actual:near.rx/far.rx,tol:0.01,unit:"x"}
+    {what:"the legend wedge opens at the true 0.12 radians",expect:0.12,actual:wg.actual,tol:0.0005,unit:"rad",at:[960,LEG.vy-6],r:12}
   ];
   window.__akMotifs=[{what:"the gold 0.12 rad legend wedge",rect:[896,LEG.vy-18,100,24]},
-                     {what:"the moose trail",rect:[500,1000,520,350]}];
+                     {what:"the dusk snowpack domes",rect:[500,1000,520,350]}];
 
   function trailX(y){ const u=(1352-y)/342; return 980-u*460+Math.sin(u*3.2)*30; }
   function onTrail(x,y,k){ if(y<1000) return false; const d=FY.depth(y); return Math.abs(x-trailX(y))<FY.px(0.5*k+0.3,d); }
@@ -194,28 +174,32 @@ window.renderReady=(async()=>{
 /* one posthole: a deep oval, foreshortened by depth, lilac lee inside on the
    camera side, a lit rim on the far lip, a cloven print at the bottom */
 function posthole(cx,x,y,d){
-  const rx=FY.px(0.12,d), ry=rx*Math.max(0.24,Math.min(0.5,(y-790)/1384*1.3));
-  if(rx<1.5) return rx;
-  cx.save();cx.translate(x,y);
-  // kicked-out spoil thrown forward and aside, faint and lumpy
+  /* a deep oval below grade: the far inner wall in lilac lee (the light is
+     behind it), the floor darker than the snow, a broken lit far lip, two
+     toe marks. Each hole turned and squashed a little differently. */
   const R=AK.rng(Math.round(x*13+y));
-  for(let i=0;i<5;i++){ cx.fillStyle='rgba(110,110,148,0.16)';cx.beginPath();
-    cx.ellipse((R()-0.5)*rx*1.6,ry*(0.7+R()*0.6),rx*(0.25+R()*0.3),ry*(0.25+R()*0.2),0,0,6.2832);cx.fill(); }
-  // the hole: dark throat, the far inner wall catching dusk sky (lee #8B8AA6 to #5E5D7A)
-  cx.fillStyle='#1A1930';cx.beginPath();cx.ellipse(0,0,rx,ry,0,0,6.2832);cx.fill();
-  cx.save();cx.beginPath();cx.ellipse(0,0,rx,ry,0,0,6.2832);cx.clip();
-  // backlit: the far lip casts its lee down the inside, the floor and near wall take the sky
+  const rx=FY.px(0.12,d), asp=Math.max(0.24,Math.min(0.5,(y-790)/1384*1.3))*(0.87+0.26*R()), ry=rx*asp;
+  if(rx<1.5) return rx;
+  const rot=(R()-0.5)*0.21;
+  cx.save();cx.translate(x,y);cx.rotate(rot);
+  // kicked-out spoil, thrown forward, low and soft
+  for(let i=0;i<4;i++){ cx.fillStyle='rgba(112,112,150,0.10)';cx.beginPath();
+    cx.ellipse((R()-0.5)*rx*1.6,ry*(0.8+R()*0.5),rx*(0.25+R()*0.3),ry*(0.22+R()*0.18),0,0,6.2832);cx.fill(); }
+  // the hole, a lumpy rim (seeded radius), filled far wall to floor
+  const pts=[];for(let a=0;a<28;a++){const t=a/28*6.2832, k=1+0.07*AK.simplex2(Math.cos(t)*1.3+x*0.01,Math.sin(t)*1.3+y*0.01);pts.push([Math.cos(t)*rx*k,Math.sin(t)*ry*k]);}
+  const hole=()=>{cx.beginPath();pts.forEach((p,i)=>i?cx.lineTo(p[0],p[1]):cx.moveTo(p[0],p[1]));cx.closePath();};
+  // dark under the far lip (the light is behind the hole), lifting to a floor
+  // that still sits darker than the snow around it
   const g=cx.createLinearGradient(0,-ry,0,ry);
-  g.addColorStop(0,'rgba(26,25,48,0)');g.addColorStop(0.45,'rgba(58,57,88,0.6)');g.addColorStop(0.8,'#5E5D7A');g.addColorStop(1,'#8B8AA6');
-  cx.fillStyle=g;cx.beginPath();cx.ellipse(0,ry*0.35,rx*0.9,ry*0.7,0,0,6.2832);cx.fill();
-  // a single cloven slot at the bottom, off centre, only where it can be seen
-  if(rx>9){ cx.fillStyle='rgba(16,15,34,0.7)';cx.beginPath();cx.moveTo(-rx*0.12,ry*0.45);
-    cx.quadraticCurveTo(0,ry*0.05,rx*0.12,ry*0.45);cx.quadraticCurveTo(0,ry*0.3,-rx*0.12,ry*0.45);cx.fill(); }
-  cx.restore();
-  // the far lip: a crumbled snow edge catching the sky, broken, not a ring
-  cx.strokeStyle='rgba(196,200,222,0.55)';cx.lineWidth=Math.min(1.4,0.4+rx*0.035);
-  cx.beginPath();cx.ellipse(0,-ry*0.04,rx*1.03,ry*1.08,0,Math.PI+0.35,Math.PI*1.55);cx.stroke();
-  cx.beginPath();cx.ellipse(0,-ry*0.04,rx*1.03,ry*1.08,0,Math.PI*1.68,-0.4);cx.stroke();
+  g.addColorStop(0,'#121126');g.addColorStop(0.4,'#1C1B34');g.addColorStop(1,'#33335A');
+  cx.fillStyle=g;hole();cx.fill();
+  // the far lip: the snow surface just beyond the hole catches the dusk sky,
+  // a soft lit crescent riding the upper edge, thinning toward both ends
+  cx.save();cx.filter='blur('+Math.max(0.6,rx*0.05).toFixed(2)+'px)';
+  const lg=cx.createLinearGradient(-rx,0,rx,0);
+  lg.addColorStop(0,'rgba(140,142,182,0)');lg.addColorStop(0.35,'rgba(150,152,192,0.5)');lg.addColorStop(0.7,'rgba(150,152,192,0.42)');lg.addColorStop(1,'rgba(140,142,182,0)');
+  cx.fillStyle=lg;cx.beginPath();cx.ellipse(0,-ry*0.12,rx*1.02,ry*1.0,0,Math.PI*1.04,Math.PI*1.96);
+  cx.ellipse(0,ry*0.1,rx*0.98,ry*0.92,0,Math.PI*1.96,Math.PI*1.04,true);cx.closePath();cx.fill();cx.restore();
   cx.restore();
   return rx;
 }
@@ -230,35 +214,14 @@ function contact(cx,x,y,w,col,a){
   cx.fillStyle=g;cx.beginPath();cx.arc(0,0,w,0,6.2832);cx.fill();cx.restore();
 }
 function mound(cx,m){
-  /* a buried tussock: a lumpy snow dome, not a disc. Height about half its
-     half-width, a noisy crest, one or two lobes, lit on the sky-facing left
-     shoulder, its lee side sinking into a blue shadow on the snow */
-  const rx=FY.px(0.2+0.18*m.s,m.d), ry=rx*(0.30+0.16*((m.s*7.31)%1)), x=m.x, y=m.y;
+  /* a buried tussock under dusk snow: a modelled dome (FY.dome), lit on the
+     sky-facing left shoulder, lee face to the right, a lee shadow cast right
+     onto the snow, its base melted into the snowpack already drawn */
+  const rx=FY.px(0.2+0.18*m.s,m.d), ry=rx*(0.45+0.15*((m.s*7.31)%1));
   if(rx<1.2) return;
-  const sd=Math.round(m.x*13+m.y*7), lobes=((m.s*11.7)%1)<0.4?2:1, nz=sd%97;
-  const top=[];
-  for(let a=0;a<=32;a++){const u=a/32, t=Math.PI*(1-u);
-    let hgt=Math.pow(Math.sin(t),0.75);
-    if(lobes===2) hgt*=0.82+0.18*Math.cos(u*Math.PI*2+0.6);
-    const wob=1+0.08*AK.simplex2(u*5+nz,0.7);
-    top.push([x+Math.cos(t)*rx*wob, y-ry*hgt*wob]);}
-  cx.save();cx.filter='blur('+Math.min(1.6,0.4+FY.px(0.012,m.d))+'px)';
-  // lee shadow cast to the right onto the snow
-  cx.save();cx.translate(x+rx*0.35,y+ry*0.06);cx.scale(1,0.2);
-  const c=cx.createRadialGradient(0,0,0,0,0,rx*1.3);c.addColorStop(0,'rgba(28,28,58,0.42)');c.addColorStop(1,'rgba(28,28,58,0)');
-  cx.fillStyle=c;cx.beginPath();cx.arc(0,0,rx*1.3,0,6.2832);cx.fill();cx.restore();
-  // the dome, shaded left lit to right lee, grounded with no fade-out
-  const g=cx.createLinearGradient(x-rx,y-ry,x+rx,y);
-  g.addColorStop(0,'rgba(132,130,170,0.95)');g.addColorStop(0.45,'rgba(98,98,136,0.92)');g.addColorStop(1,'rgba(62,62,98,0.9)');
-  cx.fillStyle=g;cx.beginPath();cx.moveTo(x-rx,y);top.forEach(q=>cx.lineTo(q[0],q[1]));
-  cx.quadraticCurveTo(x,y+ry*0.18,x-rx,y);cx.fill();
-  // base blends into the snow plane: a soft band in ground tone
-  const b=cx.createLinearGradient(0,y-ry*0.5,0,y+ry*0.15);b.addColorStop(0,'rgba(74,74,112,0)');b.addColorStop(1,'rgba(74,74,112,0.9)');
-  cx.fillStyle=b;cx.beginPath();cx.moveTo(x-rx,y);top.forEach(q=>cx.lineTo(q[0],q[1]));cx.quadraticCurveTo(x,y+ry*0.18,x-rx,y);cx.fill();
-  // rim light only along the lit left shoulder, broken
-  cx.strokeStyle='rgba(196,192,222,0.5)';cx.lineWidth=Math.min(1.3,0.4+rx*0.02);cx.lineCap='round';
-  cx.beginPath();for(let a=4;a<=15;a++){const q=top[a]; a===4?cx.moveTo(q[0],q[1]+0.5):cx.lineTo(q[0],q[1]+0.5);}cx.stroke();
-  cx.restore();
+  FY.dome(cx,{x:m.x,y:m.y,rx:rx,ry:ry,seed:Math.round(m.x*13+m.y*7),
+    lit:'#9C9EC2',body:'#616290',lee:'#3E3F66',light:[-0.75,0.4,0.4],rim:'#B9BEDA',rimK:0.45,
+    bump:0.12,melt:0.35,cast:{col:'#2A2A50',a:0.5,dx:0.55,len:0.6}});
 }
 function hummockRow(cx,o){
   const R=AK.rng(o.seed), crest=[], x1=o.x1||1120;

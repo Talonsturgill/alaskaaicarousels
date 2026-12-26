@@ -102,3 +102,49 @@ Sign-off: /home/user/alaskaaicarousels/out/2026-12-25/briefs/results/velocity_v3
 5. Still, the memo creates no right enforceable against the United States.
 6. But if federal options prove unavailable, the Justice Department will coordinate with state, local and tribal partners.
 Voice once (changed lines only are paid) and submit. If A11 alone still refuses: one `revoice` is allowed inside the post's 18 takes. Never time-stretch, never reword.
+
+
+## BUILD stage DONE, cut ready for the video-judge (build producer, 2026-12-26T08:08Z)
+Done and locked:
+- Voice LOCKED over budget (round plan reached 07:29Z), voice_sha c64a47cc..., 32.23 s of speech. Takes: `out/velocity/2026-12-25-velocity-3/build/takes_result2.json`. Refusal before the lock, verbatim: "A11: the takes read at 157 words a minute; the voice locks only at 160 to 185." `revoice` is refused in round voice (it needs plan or later), so I retook slow lines through `pronunciations` hints. That leaves `lines` and lines_sha256 a6618159... unchanged. Line 2 ("twenty second" -> "twenty-second") came back 0.07 s faster and stays. Lines 5 and 6 came back slower, so their hints were dropped and the cached takes reused. That spent 3 takes, leaving 4 of 18, under a six-line re-voice, so the room locked over the soft A11 as the kit sheet says. narration.json `pronunciations` = {"twenty second": "twenty-second"}.
+- Plan: `out/velocity/2026-12-25-velocity-3/scene_plan.json` (14 shots, 33.7 s with a 1.47 s payoff tail; deck_reel needs the last line to end 1 s before the film ends), validate clean, preflight 97 (only pace_pause lost, from the 157 wpm voice). Generator `build/make_plan.py` plus `build/frame_align.py` (run after `video_kit.py music`: snapped cuts land on half frames and prep refuses -1 frame gaps). Kit `kit.json`, custom shot `build/custom/V3Memo.tsx` (installed in the engine), film `film.json`.
+- Animatic `build/animatic.mp4` measured, room moved to render, `approved` exit 0.
+- CUT: `out/velocity/2026-12-25-velocity-3/reel.mp4` sha256 a0c7833d138293dcf966503621e13ba0ca386ae8a3bbfae230f6429ef98e76f4 (33.7 s), square `reel_square.mp4` sha fd23d2cb9147cc63617da7e52ee48c36c6d418f33f2f16481703a5cc5c5f94ec, voice stem `reel.mp4.voice.flac`. `cut` without --score: sound, motion and square checks pass, transcript 0.988, no hard fails. Only fix is JUDGE.
+- Stills index for the judge: `/home/user/velocity-worktree/out/velocity/2026-12-25-velocity-3/stills/index.json` (frame 0, one per shot, last frame). Contact sheet `reel.mp4.sheet.jpg`.
+- Pin: `pin_art.png` (wordless: paper sheets, grey rules, one red box), `pin.jpg` (title "Alaska case cited in a White House AI enforcement memo", number 7, label FOOTNOTE). Route link https://alaskaaihq.com/, no board matched.
+- Track: bff_simple_hop "Simple Hop" by Broke For Free (CC BY 3.0, credit drawn from 32.08 s), music_log kept. OPEN: music_log.choose picks for the velocity lane with no mood filter, so the SOMBER "restrained music" lock could not be honoured by choice. The bed sits 23 dB under the voice, there are no stingers, and the 5 sfx are soft paper, stamp and lift sounds at -28 to -30 dB. The judge should rule on the track.
+
+## Next step (`director_room.py status` prints)
+Round cut, review round 1: the video-judge scores reel.mp4 (sha above) and its AI tells. On a fail, a fix producer works the judge's failing items. Revoices 0 used, but only 4 takes are left, so a full re-voice can't be paid: fix in the picture.
+
+## Picture as built (SOMBER, document only)
+Frame 0 and the last frame share one composition: page nine's partners sentence on top, footnote 7 (case No. 3:24-cr-00091-SLG-KFR, D. Alaska June 24, 2026) on the page beneath. Red ink marks D. Alaska and the case number in the hook, and state, local and tribal in the payoff. Shots in order: 18 sheets fan open with an "18 PAGES" chip (puts back the eighteen pages the voice dropped, from C05) and a FOOTNOTE 7 tab; the Government Executive and AP clippings with their exact quotes, a DECEMBER 22ND stamp and "THE MEMO PDF PRINTS NO DATE"; the FROM/TO header; the "Vigorously enforce existing federal law" bullet; four cards with only card 1 numbered ("1 OF 4", "Harms children and families"); the C07 heading with its three agencies; footnote 7 boxed with a "DISTRICT OF ALASKA" chip; "(guilty plea by an Army soldier" with "REST OF FOOTNOTE CROPPED" and "THE MEMO SAYS SI TOOLS"; the C18 disclaimer bracketed, then underlined from a low angle; the page lifted off; the exact C17 sentence washed. A top-left "MEMO TEXT RESET IN TYPE" tag runs on every shot. No person, child, image or photo. Footnote text never runs past "soldier". No map, so no map declaration.
+
+## Open notes for the caption writer (in addition to those above)
+Never say the memo is dated December 22nd (the frame says the PDF prints no date). Never call 15 to 20 years a sentence (C16 is not on screen). Never say the memo names Alaska tribes or any state. The memo's term is SI tools. The narration as spoken is the SHORTENED SIGNED LINES above.
+
+## Gemini takes
+14 of 18 spent for this post (4 left), 40 of 60 for the run.
+
+
+## FIX round 2 DONE (fix producer, 2026-12-26T08:42Z): cut rendered, room released it
+- Judge's round 1 score recorded: `director_room.py cut ... --score cut_score.json` (it failed and sent the room back to plan, review_round 2).
+- Fixed in the picture and the mix only. No new spoken words, no paid takes (Gemini still 14 of 18 for this post, 40 of 60 for the run; 4 left), revoices 0.
+  - A9 and tone: Simple Hop is out. The new track is **Calmant** (Kevin MacLeod, incompetech, CC BY 4.0), a slow, sparse piano bed at about 57 BPM by onset analysis (the beat grid reads 125). It went on record with `music_log.record` (the newest play for this edition, so `already()` returns it and the voice step logged "kept"). Simple Hop's earlier play can't be removed because the log is append-only. Plan music: skip_s 169.1 from `deck_reel.ending_offset`, so the track's own ending lands on 33.7 s. fade_s 0.12, real_ending true, ending "The track's real ending lands on the last frame." I set this block by hand because `video_kit.py music` picks a drop placement over a real ending (beat_cut) and returned real_ending false for Calmant. Cuts were snapped to the Calmant grid, 12 of 13 on a beat. Voice over music is 21.8 dB, -16.0 LUFS.
+  - T4/T5: all type now sits in x 150 to 870 and y 262 to 1110 and is set at 48 px or more (body 52 to 56, P9 54, chips 48 to 60). The 19 to 22 px page text (fan header, s5c lift pages) is gone.
+  - P4: the every-frame tag is removed. "MEMO TEXT RESET IN TYPE" is said once, planned, as a labelled chip in s2b (prop `reset`).
+  - Hook: frame 0 is the footnote 7 page. A big red 7, FOOTNOTE 7 / WHITE HOUSE MEMO, the citation at 56 px, D. Alaska underlined on "Alaska" and the case number boxed on "case". The payoff sentence is gone from frame 0.
+  - Payoff: the camera eases back through s6b. state, local and tribal are underlined one at a time. After "partners", page nine is drawn off to the left (about 32.2 to 33.0 s) and uncovers the frame 0 page, so the picture moves to the last frame and the loop closes. One focal per hold: the "REST OF FOOTNOTE CROPPED" chip is removed (the footnote is still cropped after "soldier").
+  - Every shot has its own objective and obstacle (verb_objective_obstacle). s2a's verb is now "strikes December 22nd between the two clippings". The stamp no longer covers a quote.
+- CAN'T FIX WITHOUT NEW WORDS: links_but_therefore (the b1 to b2 "So" link) and stake_line. The words are locked and no paid re-voice is affordable. pace_pause (157 wpm) is upstream too.
+- Plan `scene_plan.json` (validate clean, preflight 97; only pace_pause lost), plan_sha f019d73b... Animatic `build/animatic.mp4` measured.
+- CUT: `out/velocity/2026-12-25-velocity-3/reel.mp4` sha256 a00f9885acb02de84c4d7ba205c3e60b4ba433695d97e88430e59c4ab69f70e7 (33.7 s). Square `reel_square.mp4` (1080x1080) sha 9fc02eac2ba4229e96e7cc0ee1cd9301a9f78ee427a4dd179034622a701cd5c2. Voice stem `reel.mp4.voice.flac`. `cut` without --score: sound, motion and square checks pass. The room then RELEASED this cut at the spend cap ("review reached ten percent of the run's spend"). Round is now `passed`, released_at_cap true, and the cut has no judge score yet.
+- Stills for the next judge: vertical `out/velocity/2026-12-25-velocity-3/stills/index.json`, square `out/velocity/2026-12-25-velocity-3/stills_square/index.json` (same 18 frames, 0 to 1010).
+- Pin unchanged: `pin_art.png` / `pin.jpg` (silent).
+- For the judge: deck_reel draws the MacLeod credit chip (small type, bottom) from 32.08 s. It is the required credit, not plan type.
+
+## Next step (`director_room.py status` prints)
+Round `passed` (released at cap). The video-judge may score reel.mp4 (sha a00f9885...) for the record. No further fix rounds are open.
+
+## Caption writer (additions)
+Music credit: Music "Calmant" by Kevin MacLeod (incompetech.com), CC BY 4.0. Every earlier caption note still stands.

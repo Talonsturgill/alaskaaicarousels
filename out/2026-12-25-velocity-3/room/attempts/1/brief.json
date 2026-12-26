@@ -1,0 +1,118 @@
+{
+ "edition": "2026-12-25-velocity-3",
+ "lane": "velocity",
+ "producer": "velocity-producer-3",
+ "proposition": "A White House memo telling every federal agency to vigorously enforce existing law on AI harms now cites a District of Alaska case as its example, while creating no new right and pointing to state, local and tribal partners when federal options fail.",
+ "viewer": "An Alaskan on LinkedIn or Facebook who follows AI and public safety, and wants to know what Washington's new AI enforcement push means at home, told plainly and with restraint.",
+ "payoff_frame": "Memo page 9 on a dark desk, the sentence 'if federal options prove unavailable, the Department will coordinate with its state, local, and tribal partners' lit line by line, the footnote 7 case number 3:24-cr-00091-SLG-KFR still visible on the page beneath; document only, no people, no pictures.",
+ "target_runtime_s": 32,
+ "mandatories": [
+  "SOMBER: restrained tone, no jokes, no edge, voice_mode --somber (voice false)",
+  "Visuals are the document only: its 18 pages, the four category headings, footnote 7 and the case number. Never draw, depict or suggest a child, a person's image or any picture",
+  "Never use or paraphrase the footnote's image wording; never name or describe victims; the defendant's name appears only inside the case caption",
+  "Never retell the December 16th sentencing; the 15 to 20 years (C16) stays out",
+  "Never say the memo is dated December 22nd; the date rests on Government Executive and AP",
+  "The memo names no state or tribe; never say it names Alaska tribes",
+  "Category one, if quoted on screen, reads exactly 'Harms children and families'",
+  "Restrained, slow music bed; no build or drop"
+ ],
+ "claims": [
+  {
+   "id": "C01",
+   "text": "The memo went to all federal agency heads on Tuesday, December 22nd, according to Government Executive.",
+   "source_url": "https://www.govexec.com/technology/2026/12/white-house-tells-agencies-enforce-existing-laws-ai/417964/",
+   "quote": "in a Tuesday memo to all agency heads"
+  },
+  {
+   "id": "C02",
+   "text": "The Associated Press reported on December 22nd that the task force laid out existing federal laws on Tuesday.",
+   "source_url": "https://www.alaskasnewssource.com/2026/12/22/facing-ai-fears-trump-task-force-says-new-memo-it-will-enforce-laws-protect-americans/",
+   "quote": "took the unusual step Tuesday of laying out the suite of federal laws that already exists"
+  },
+  {
+   "id": "C03",
+   "text": "The memo is from the Super Intelligence Force to the heads of federal agencies.",
+   "source_url": "https://www.whitehouse.gov/wp-content/uploads/2026/12/SI_Force_Protecting_America.pdf",
+   "quote": "FROM: SUPER INTELLIGENCE FORCE TO: HEADS OF FEDERAL AGENCIES"
+  },
+  {
+   "id": "C05",
+   "text": "The memo runs 18 pages.",
+   "source_url": "https://www.whitehouse.gov/wp-content/uploads/2026/12/SI_Force_Protecting_America.pdf",
+   "quote": "/Count 18"
+  },
+  {
+   "id": "C06",
+   "text": "The memo sorts the authorities it lists into 4 broad risk categories.",
+   "source_url": "https://www.whitehouse.gov/wp-content/uploads/2026/12/SI_Force_Protecting_America.pdf",
+   "quote": "The authorities described below cover four broad risk categories"
+  },
+  {
+   "id": "C07",
+   "text": "The first risk category is harms to children and families.",
+   "source_url": "https://www.whitehouse.gov/wp-content/uploads/2026/12/SI_Force_Protecting_America.pdf",
+   "quote": "1. Harms children and families, primarily addressed by the Federal Trade Commission, the Department of Justice, and the Federal Communications Commission."
+  },
+  {
+   "id": "C11",
+   "text": "The memo says the relevant agencies will vigorously enforce existing federal law.",
+   "source_url": "https://www.whitehouse.gov/wp-content/uploads/2026/12/SI_Force_Protecting_America.pdf",
+   "quote": "Vigorously enforce existing federal law to protect the American people and our way of life; to protect our critical infrastructure; to defend our national security; and to protect the federal government's information systems;"
+  },
+  {
+   "id": "C12",
+   "text": "Footnote 7 of the memo cites United States v. Herrera, a District of Alaska case numbered 3:24-cr-00091-SLG-KFR.",
+   "source_url": "https://www.whitehouse.gov/wp-content/uploads/2026/12/SI_Force_Protecting_America.pdf",
+   "quote": "See also, e.g., United States v. Herrera, No. 3:24-cr-00091-SLG-KFR (D. Alaska June 24, 2026)"
+  },
+  {
+   "id": "C13",
+   "text": "The memo's citation dates the Herrera guilty plea to June 24th.",
+   "source_url": "https://www.whitehouse.gov/wp-content/uploads/2026/12/SI_Force_Protecting_America.pdf",
+   "quote": "(D. Alaska June 24, 2026) (guilty plea by an Army soldier"
+  },
+  {
+   "id": "C14",
+   "text": "The memo describes the Herrera case as a guilty plea by an Army soldier to attempted production and trafficking of child sexual abuse material.",
+   "source_url": "https://www.whitehouse.gov/wp-content/uploads/2026/12/SI_Force_Protecting_America.pdf",
+   "quote": "guilty plea by an Army soldier to attempted production and trafficking of CSAM;"
+  },
+  {
+   "id": "C15",
+   "text": "The memo says the Herrera defendant used SI tools to make the images.",
+   "source_url": "https://www.whitehouse.gov/wp-content/uploads/2026/12/SI_Force_Protecting_America.pdf",
+   "quote": "he used SI tools to digitally undress and morph non-explicit images of children, including children he knew;"
+  },
+  {
+   "id": "C17",
+   "text": "The memo says that if federal options prove unavailable, the Justice Department will coordinate with state, local and tribal partners.",
+   "source_url": "https://www.whitehouse.gov/wp-content/uploads/2026/12/SI_Force_Protecting_America.pdf",
+   "quote": "And if federal options prove unavailable, the Department will coordinate with its state, local, and tribal partners to ensure that justice is served in the appropriate forum."
+  },
+  {
+   "id": "C18",
+   "text": "The memo says it does not create any right or benefit enforceable against the United States.",
+   "source_url": "https://www.whitehouse.gov/wp-content/uploads/2026/12/SI_Force_Protecting_America.pdf",
+   "quote": "This memorandum is intended to improve the internal management of the Executive Branch and does not create any right or benefit, substantive or procedural, enforceable at law or in equity by any party against the United States"
+  }
+ ],
+ "fact_check": {
+  "by": "fact-checker",
+  "signed": [
+   "C01",
+   "C02",
+   "C03",
+   "C05",
+   "C06",
+   "C07",
+   "C11",
+   "C12",
+   "C13",
+   "C14",
+   "C15",
+   "C17",
+   "C18"
+  ],
+  "open_flags": []
+ }
+}

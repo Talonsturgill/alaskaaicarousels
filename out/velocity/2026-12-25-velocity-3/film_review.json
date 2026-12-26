@@ -1,0 +1,14 @@
+{"reviewer": "video-judge", "rounds": 1,
+ "checks": {"story_specific": "pass", "no_slideshow": "pass", "clean_lettering": "fail", "no_generic_people": "pass", "true_geography": "pass", "numbers_match": "pass", "voice_natural": "pass", "captions_earned": "pass", "linkedin_frame": "fail", "polish": "fail"},
+ "notes": {
+  "story_specific": "Every frame draws this memo's own text: footnote 7 and case No. 3:24-cr-00091-SLG-KFR (f0495.png 16.5s), the category heading (f0413.png 13.77s), C17 (f0957.png 31.9s). The pin.jpg art is grey placeholder bars that could front any memo story, but its title and 'FOOTNOTE 7' make it specific.",
+  "no_slideshow": "Every shot has a staged action (fan 1.67s, stamp 5.11s, cards dealt 11.28s, box 16.22s, page lift 24.8s). The frozen tail from 31.43 to 33.7s is the named payoff hold and is scored under moving_holds_one_focal.",
+  "clean_lettering": "f0758.png (25.27s): the page nine paragraph is about 20 px type and can't be read at phone size. f0065.png (2.17s): the rotated FROM/TO header on the fanned sheet is about 22 px. Spelling is right everywhere and pin.jpg lettering is clean.",
+  "no_generic_people": "No person, child, hand or face appears in any frame or in pin.jpg, as the SOMBER lock requires.",
+  "true_geography": "No map or place plotting. 'D. Alaska' and 'DISTRICT OF ALASKA' are the court caption from C12.",
+  "numbers_match": "18 PAGES (C05), DECEMBER 22ND (C01, C02), 1 OF 4 (C06), footnote 7 and the case number (C12), June 24, 2026 (C13). pin.jpg shows 7 (C12). No 15 to 20 years anywhere.",
+  "voice_natural": "Every name in reel.json 'heard' matches the narration (transcript 0.988). The read is slow at about 157 wpm, which is scored under pace_pause.",
+  "captions_earned": "Captions are 2 to 4 word chunks of the voice. The page text adds wording the voice drops ('Vigorously', 'substantive or procedural', 'appropriate forum').",
+  "linkedin_frame": "reel_square.mp4.sheet.jpg cell 1: the square's first frame is f0000.png cropped, a page of serif body type with no red mark and no headline, so at feed size it reads as a blank memo, not a story. The tag sits at the square's top edge in cells 3 and 5. No square stills index was given, so no pixel size is claimed.",
+  "polish": "Under a child exploitation citation, the 133 BPM 'Simple Hop' groove ends in a fade (31.9 to 33.7s, real_ending false) instead of an ending, and the picture freezes from 31.43s. A stranger would read both as an automated assembly. Fix with a restrained track that has a real ending and a breathing payoff hold."
+ }}

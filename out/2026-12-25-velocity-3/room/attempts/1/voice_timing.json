@@ -1,0 +1,745 @@
+{
+ "kind": "voice_timing",
+ "version": 1,
+ "voice_sha256": "c64a47cc142f145ad18165652eeeb58278bf71a07ca7ad74b2775f571b726937",
+ "locked_utc": "2026-12-26T07:29:30Z",
+ "voice": "Sulafat",
+ "narration_sha256": "a6618159e4883cc65708d6b58c2f06e8a28c82795027a919a56e23985007d1fb",
+ "pauses": [
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.7
+ ],
+ "takes_sha256": "179a3ed2bdc61b424610a46ad466757833716af43262238bc3d5774763293a24",
+ "lead_s": 0.15,
+ "gap_s": 0.3,
+ "method": "syllable_estimate",
+ "lines": [
+  {
+   "index": 0,
+   "text": "One Alaska case is in a White House memo, footnote seven.",
+   "start_s": 0.15,
+   "end_s": 3.28,
+   "take": ".tmp/reel-voice/d4ecfe60adeff64bfafb.wav",
+   "seconds": 3.13
+  },
+  {
+   "index": 1,
+   "text": "So the memo, reported December twenty second, says relevant agencies will enforce existing law.",
+   "start_s": 3.58,
+   "end_s": 9.51,
+   "take": ".tmp/reel-voice/bf974e5338553bf7abc7.wav",
+   "seconds": 5.93
+  },
+  {
+   "index": 2,
+   "text": "Now it sorts those laws into four risk categories, starting with harms to children and families.",
+   "start_s": 9.81,
+   "end_s": 14.96,
+   "take": ".tmp/reel-voice/498c714e2b60be4a0644.wav",
+   "seconds": 5.15
+  },
+  {
+   "index": 3,
+   "text": "So the footnote cites a guilty plea by an Army soldier who used AI tools.",
+   "start_s": 15.26,
+   "end_s": 20.32,
+   "take": ".tmp/reel-voice/cf307c2640006c20a563.wav",
+   "seconds": 5.06
+  },
+  {
+   "index": 4,
+   "text": "Still, the memo creates no right enforceable against the United States.",
+   "start_s": 20.62,
+   "end_s": 24.94,
+   "take": ".tmp/reel-voice/95a78186c03414662cf0.wav",
+   "seconds": 4.32
+  },
+  {
+   "index": 5,
+   "text": "But if federal options prove unavailable, the Justice Department will coordinate with state, local and tribal partners.",
+   "start_s": 25.64,
+   "end_s": 32.23,
+   "take": ".tmp/reel-voice/914622c7d47682831ae8.wav",
+   "seconds": 6.59
+  }
+ ],
+ "words": [
+  {
+   "w": "One",
+   "norm": "one",
+   "start_s": 0.15,
+   "end_s": 0.34,
+   "line": 0,
+   "i": 0
+  },
+  {
+   "w": "Alaska",
+   "norm": "alaska",
+   "start_s": 0.34,
+   "end_s": 0.909,
+   "line": 0,
+   "i": 1
+  },
+  {
+   "w": "case",
+   "norm": "case",
+   "start_s": 0.909,
+   "end_s": 1.098,
+   "line": 0,
+   "i": 2
+  },
+  {
+   "w": "is",
+   "norm": "is",
+   "start_s": 1.098,
+   "end_s": 1.288,
+   "line": 0,
+   "i": 3
+  },
+  {
+   "w": "in",
+   "norm": "in",
+   "start_s": 1.288,
+   "end_s": 1.478,
+   "line": 0,
+   "i": 4
+  },
+  {
+   "w": "a",
+   "norm": "a",
+   "start_s": 1.478,
+   "end_s": 1.668,
+   "line": 0,
+   "i": 5
+  },
+  {
+   "w": "White",
+   "norm": "white",
+   "start_s": 1.668,
+   "end_s": 1.857,
+   "line": 0,
+   "i": 6
+  },
+  {
+   "w": "House",
+   "norm": "house",
+   "start_s": 1.857,
+   "end_s": 2.047,
+   "line": 0,
+   "i": 7
+  },
+  {
+   "w": "memo",
+   "norm": "memo",
+   "start_s": 2.047,
+   "end_s": 2.426,
+   "line": 0,
+   "i": 8
+  },
+  {
+   "w": "footnote",
+   "norm": "footnote",
+   "start_s": 2.521,
+   "end_s": 2.901,
+   "line": 0,
+   "i": 9
+  },
+  {
+   "w": "seven",
+   "norm": "seven",
+   "start_s": 2.901,
+   "end_s": 3.28,
+   "line": 0,
+   "i": 10
+  },
+  {
+   "w": "So",
+   "norm": "so",
+   "start_s": 3.58,
+   "end_s": 3.784,
+   "line": 1,
+   "i": 11
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 3.784,
+   "end_s": 3.989,
+   "line": 1,
+   "i": 12
+  },
+  {
+   "w": "memo",
+   "norm": "memo",
+   "start_s": 3.989,
+   "end_s": 4.398,
+   "line": 1,
+   "i": 13
+  },
+  {
+   "w": "reported",
+   "norm": "reported",
+   "start_s": 4.5,
+   "end_s": 5.114,
+   "line": 1,
+   "i": 14
+  },
+  {
+   "w": "December",
+   "norm": "december",
+   "start_s": 5.114,
+   "end_s": 5.727,
+   "line": 1,
+   "i": 15
+  },
+  {
+   "w": "twenty",
+   "norm": "twenty",
+   "start_s": 5.727,
+   "end_s": 6.136,
+   "line": 1,
+   "i": 16
+  },
+  {
+   "w": "second",
+   "norm": "second",
+   "start_s": 6.136,
+   "end_s": 6.545,
+   "line": 1,
+   "i": 17
+  },
+  {
+   "w": "says",
+   "norm": "says",
+   "start_s": 6.647,
+   "end_s": 6.852,
+   "line": 1,
+   "i": 18
+  },
+  {
+   "w": "relevant",
+   "norm": "relevant",
+   "start_s": 6.852,
+   "end_s": 7.465,
+   "line": 1,
+   "i": 19
+  },
+  {
+   "w": "agencies",
+   "norm": "agencies",
+   "start_s": 7.465,
+   "end_s": 8.079,
+   "line": 1,
+   "i": 20
+  },
+  {
+   "w": "will",
+   "norm": "will",
+   "start_s": 8.079,
+   "end_s": 8.283,
+   "line": 1,
+   "i": 21
+  },
+  {
+   "w": "enforce",
+   "norm": "enforce",
+   "start_s": 8.283,
+   "end_s": 8.692,
+   "line": 1,
+   "i": 22
+  },
+  {
+   "w": "existing",
+   "norm": "existing",
+   "start_s": 8.692,
+   "end_s": 9.306,
+   "line": 1,
+   "i": 23
+  },
+  {
+   "w": "law",
+   "norm": "law",
+   "start_s": 9.306,
+   "end_s": 9.51,
+   "line": 1,
+   "i": 24
+  },
+  {
+   "w": "Now",
+   "norm": "now",
+   "start_s": 9.81,
+   "end_s": 10.02,
+   "line": 2,
+   "i": 25
+  },
+  {
+   "w": "it",
+   "norm": "it",
+   "start_s": 10.02,
+   "end_s": 10.23,
+   "line": 2,
+   "i": 26
+  },
+  {
+   "w": "sorts",
+   "norm": "sorts",
+   "start_s": 10.23,
+   "end_s": 10.441,
+   "line": 2,
+   "i": 27
+  },
+  {
+   "w": "those",
+   "norm": "those",
+   "start_s": 10.441,
+   "end_s": 10.651,
+   "line": 2,
+   "i": 28
+  },
+  {
+   "w": "laws",
+   "norm": "laws",
+   "start_s": 10.651,
+   "end_s": 10.861,
+   "line": 2,
+   "i": 29
+  },
+  {
+   "w": "into",
+   "norm": "into",
+   "start_s": 10.861,
+   "end_s": 11.281,
+   "line": 2,
+   "i": 30
+  },
+  {
+   "w": "four",
+   "norm": "four",
+   "start_s": 11.281,
+   "end_s": 11.492,
+   "line": 2,
+   "i": 31
+  },
+  {
+   "w": "risk",
+   "norm": "risk",
+   "start_s": 11.492,
+   "end_s": 11.702,
+   "line": 2,
+   "i": 32
+  },
+  {
+   "w": "categories",
+   "norm": "categories",
+   "start_s": 11.702,
+   "end_s": 12.543,
+   "line": 2,
+   "i": 33
+  },
+  {
+   "w": "starting",
+   "norm": "starting",
+   "start_s": 12.648,
+   "end_s": 13.068,
+   "line": 2,
+   "i": 34
+  },
+  {
+   "w": "with",
+   "norm": "with",
+   "start_s": 13.068,
+   "end_s": 13.278,
+   "line": 2,
+   "i": 35
+  },
+  {
+   "w": "harms",
+   "norm": "harms",
+   "start_s": 13.278,
+   "end_s": 13.489,
+   "line": 2,
+   "i": 36
+  },
+  {
+   "w": "to",
+   "norm": "to",
+   "start_s": 13.489,
+   "end_s": 13.699,
+   "line": 2,
+   "i": 37
+  },
+  {
+   "w": "children",
+   "norm": "children",
+   "start_s": 13.699,
+   "end_s": 14.119,
+   "line": 2,
+   "i": 38
+  },
+  {
+   "w": "and",
+   "norm": "and",
+   "start_s": 14.119,
+   "end_s": 14.329,
+   "line": 2,
+   "i": 39
+  },
+  {
+   "w": "families",
+   "norm": "families",
+   "start_s": 14.329,
+   "end_s": 14.96,
+   "line": 2,
+   "i": 40
+  },
+  {
+   "w": "So",
+   "norm": "so",
+   "start_s": 15.26,
+   "end_s": 15.501,
+   "line": 3,
+   "i": 41
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 15.501,
+   "end_s": 15.742,
+   "line": 3,
+   "i": 42
+  },
+  {
+   "w": "footnote",
+   "norm": "footnote",
+   "start_s": 15.742,
+   "end_s": 16.224,
+   "line": 3,
+   "i": 43
+  },
+  {
+   "w": "cites",
+   "norm": "cites",
+   "start_s": 16.224,
+   "end_s": 16.706,
+   "line": 3,
+   "i": 44
+  },
+  {
+   "w": "a",
+   "norm": "a",
+   "start_s": 16.706,
+   "end_s": 16.947,
+   "line": 3,
+   "i": 45
+  },
+  {
+   "w": "guilty",
+   "norm": "guilty",
+   "start_s": 16.947,
+   "end_s": 17.429,
+   "line": 3,
+   "i": 46
+  },
+  {
+   "w": "plea",
+   "norm": "plea",
+   "start_s": 17.429,
+   "end_s": 17.67,
+   "line": 3,
+   "i": 47
+  },
+  {
+   "w": "by",
+   "norm": "by",
+   "start_s": 17.67,
+   "end_s": 17.91,
+   "line": 3,
+   "i": 48
+  },
+  {
+   "w": "an",
+   "norm": "an",
+   "start_s": 17.91,
+   "end_s": 18.151,
+   "line": 3,
+   "i": 49
+  },
+  {
+   "w": "Army",
+   "norm": "army",
+   "start_s": 18.151,
+   "end_s": 18.633,
+   "line": 3,
+   "i": 50
+  },
+  {
+   "w": "soldier",
+   "norm": "soldier",
+   "start_s": 18.633,
+   "end_s": 19.115,
+   "line": 3,
+   "i": 51
+  },
+  {
+   "w": "who",
+   "norm": "who",
+   "start_s": 19.115,
+   "end_s": 19.356,
+   "line": 3,
+   "i": 52
+  },
+  {
+   "w": "used",
+   "norm": "used",
+   "start_s": 19.356,
+   "end_s": 19.838,
+   "line": 3,
+   "i": 53
+  },
+  {
+   "w": "AI",
+   "norm": "ai",
+   "start_s": 19.838,
+   "end_s": 20.079,
+   "line": 3,
+   "i": 54
+  },
+  {
+   "w": "tools",
+   "norm": "tools",
+   "start_s": 20.079,
+   "end_s": 20.32,
+   "line": 3,
+   "i": 55
+  },
+  {
+   "w": "Still",
+   "norm": "still",
+   "start_s": 20.62,
+   "end_s": 20.831,
+   "line": 4,
+   "i": 56
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 20.936,
+   "end_s": 21.147,
+   "line": 4,
+   "i": 57
+  },
+  {
+   "w": "memo",
+   "norm": "memo",
+   "start_s": 21.147,
+   "end_s": 21.568,
+   "line": 4,
+   "i": 58
+  },
+  {
+   "w": "creates",
+   "norm": "creates",
+   "start_s": 21.568,
+   "end_s": 21.99,
+   "line": 4,
+   "i": 59
+  },
+  {
+   "w": "no",
+   "norm": "no",
+   "start_s": 21.99,
+   "end_s": 22.2,
+   "line": 4,
+   "i": 60
+  },
+  {
+   "w": "right",
+   "norm": "right",
+   "start_s": 22.2,
+   "end_s": 22.411,
+   "line": 4,
+   "i": 61
+  },
+  {
+   "w": "enforceable",
+   "norm": "enforceable",
+   "start_s": 22.411,
+   "end_s": 23.254,
+   "line": 4,
+   "i": 62
+  },
+  {
+   "w": "against",
+   "norm": "against",
+   "start_s": 23.254,
+   "end_s": 23.676,
+   "line": 4,
+   "i": 63
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 23.676,
+   "end_s": 23.886,
+   "line": 4,
+   "i": 64
+  },
+  {
+   "w": "United",
+   "norm": "united",
+   "start_s": 23.886,
+   "end_s": 24.519,
+   "line": 4,
+   "i": 65
+  },
+  {
+   "w": "States",
+   "norm": "states",
+   "start_s": 24.519,
+   "end_s": 24.94,
+   "line": 4,
+   "i": 66
+  },
+  {
+   "w": "But",
+   "norm": "but",
+   "start_s": 25.64,
+   "end_s": 25.84,
+   "line": 5,
+   "i": 67
+  },
+  {
+   "w": "if",
+   "norm": "if",
+   "start_s": 25.84,
+   "end_s": 26.039,
+   "line": 5,
+   "i": 68
+  },
+  {
+   "w": "federal",
+   "norm": "federal",
+   "start_s": 26.039,
+   "end_s": 26.638,
+   "line": 5,
+   "i": 69
+  },
+  {
+   "w": "options",
+   "norm": "options",
+   "start_s": 26.638,
+   "end_s": 27.038,
+   "line": 5,
+   "i": 70
+  },
+  {
+   "w": "prove",
+   "norm": "prove",
+   "start_s": 27.038,
+   "end_s": 27.238,
+   "line": 5,
+   "i": 71
+  },
+  {
+   "w": "unavailable",
+   "norm": "unavailable",
+   "start_s": 27.238,
+   "end_s": 28.236,
+   "line": 5,
+   "i": 72
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 28.336,
+   "end_s": 28.536,
+   "line": 5,
+   "i": 73
+  },
+  {
+   "w": "Justice",
+   "norm": "justice",
+   "start_s": 28.536,
+   "end_s": 28.935,
+   "line": 5,
+   "i": 74
+  },
+  {
+   "w": "Department",
+   "norm": "department",
+   "start_s": 28.935,
+   "end_s": 29.534,
+   "line": 5,
+   "i": 75
+  },
+  {
+   "w": "will",
+   "norm": "will",
+   "start_s": 29.534,
+   "end_s": 29.734,
+   "line": 5,
+   "i": 76
+  },
+  {
+   "w": "coordinate",
+   "norm": "coordinate",
+   "start_s": 29.734,
+   "end_s": 30.333,
+   "line": 5,
+   "i": 77
+  },
+  {
+   "w": "with",
+   "norm": "with",
+   "start_s": 30.333,
+   "end_s": 30.533,
+   "line": 5,
+   "i": 78
+  },
+  {
+   "w": "state",
+   "norm": "state",
+   "start_s": 30.533,
+   "end_s": 30.732,
+   "line": 5,
+   "i": 79
+  },
+  {
+   "w": "local",
+   "norm": "local",
+   "start_s": 30.832,
+   "end_s": 31.232,
+   "line": 5,
+   "i": 80
+  },
+  {
+   "w": "and",
+   "norm": "and",
+   "start_s": 31.232,
+   "end_s": 31.431,
+   "line": 5,
+   "i": 81
+  },
+  {
+   "w": "tribal",
+   "norm": "tribal",
+   "start_s": 31.431,
+   "end_s": 31.831,
+   "line": 5,
+   "i": 82
+  },
+  {
+   "w": "partners",
+   "norm": "partners",
+   "start_s": 31.831,
+   "end_s": 32.23,
+   "line": 5,
+   "i": 83
+  }
+ ],
+ "length_s": 32.23
+}

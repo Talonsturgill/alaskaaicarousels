@@ -1,0 +1,76 @@
+[
+  {
+    "slide": 1,
+    "verdict": "revise",
+    "encoding_reads": "n/a, no field 11a stated in the dossier",
+    "transcription": ["01 / 07", "0.12", "radians", "Fairbanks ground, heard thawing", "and refreezing in its own noise.", "REPRESENTATIVE GROUND. STATIONS NOT SHOWN.", "alaskaaihq.com"],
+    "transcription_diffs": [],
+    "frame_causes": {
+      "b": {"ok": false, "object": "the near black spruce", "where": "x 800-995, y 262-1045", "why": "Narrow spire, club top and peach rim light all survive the build. Two plan items do not. The tree well is a pale stroked ellipse ring at x 795-985, y 1030-1045 (crop r3c2), so it reads as a hoop drawn round the foot, not a lilac hollow. The lowest boughs stop about 20 px above the snow and leave the trunk bare, so the tree stands on a stick instead of its branches layering onto the snow as the technique stack asks. The snow caps are flat white chevron dashes with no lit or lee tone, and the top knot reads as stacked pebbles (crop r1c2, x 830-920, y 260-450)."},
+      "c": {"ok": true, "where": "y 900-1350", "why": "4a survives: two overlapping hummock rows, the defocused sapling at x 0-140, the tree-well pool and the gold wedge band to the right edge. There is an event in every 150 px band. Hummock form and lighting are logged as a separate major issue."},
+      "d": {"ok": false, "where": "x 50-1080, y 610-760 (crops r2c1, r2c2); x 540-1080, y 1200-1350 (crop r3c2)", "why": "Native crops are current and I read all six tiles. The thin cloud strokes in the sky are ruler-straight hairlines 1 to 2 px tall at about y 625, 642, 690, 725 and 760, running edge to edge at constant width, so they read as scan lines, not cloud. The near hummock row is drawn translucent: each hummock's outline and the posthole ellipses show through the one in front of it (r3c2, x 560-1080, y 1200-1340), which leaves a see-through seam where there should be occlusion."}
+    },
+    "checklist_results": [
+      {"item": "the near spruce reads as black spruce at 160 px (club top, drooping short boughs)", "pass": true},
+      {"item": "wedge mouth leaves the right edge about 118 px open", "pass": true},
+      {"item": "five planes separable at 432 px, sapling defocused off the left edge", "pass": true},
+      {"item": "tree-well contact shadow under every spruce foot, no floating trunk", "pass": false},
+      {"item": "no spruce mass within 24 px of a display glyph", "pass": true},
+      {"item": "gold only on the wedge", "pass": true},
+      {"item": "cover word count 12 or fewer", "pass": true}
+    ],
+    "issues": [
+      {"severity": "major", "where": "near spruce foot, x 795-990, y 990-1050", "problem": "The tree well is rendered as a stroked pale ellipse ring, and the trunk shows bare for about 20 px under the lowest bough, so the tree reads as standing on a stick inside a hoop.", "fix": "Delete the ellipse stroke around the foot. Build the well as a filled lilac (#8B8AA6) hollow, darker toward the trunk with a lit pink rim on its far (south) lip. Extend the lowest two bough tiers down and out so they rest on the snow at y 1035-1045 and hide the trunk. Then run AKSNOW.contactShadow with foot width 90 after the boughs."},
+      {"severity": "major", "where": "mid spruce feet, x 600-790, y 900-960; far-mid spruces x 300-560", "problem": "The mid spruces have no readable tree-well contact shadow. A small brown smudge sits at about (730, 950) instead, so the 'no floating trunk' check fails.", "fix": "Call AKSNOW.contactShadow at every spruce foot (foot width scaled by depth, about 40 px at 30 m), and remove the brown blob drawn at about (730, 950)."},
+      {"severity": "major", "where": "sky, x 50-1080, y 610-760", "problem": "The cloud strokes are constant-width hairlines that run ruler-straight across the frame and read as scan lines at 100 percent.", "fix": "Draw the cloud wisps as tapered filled polygons 4 to 14 px tall with a soft 3 px blur, lengths of 120-420 px, broken ends and a slight seeded curve. Or remove them and let the gradient carry the sky."},
+      {"severity": "major", "where": "near and mid hummocks, x 0-1080, y 860-1350", "problem": "Almost every hummock is a flat-bottomed lozenge with the same profile, which is the pancake read the 06 fix addressed but was never applied on 01. The near row is also translucent, so outlines and postholes show through. Pink sun faces are barely present, and the hummocks read lilac with a pale top.", "fix": "Reuse 06's lumpy one- or two-lobed dome builder (height 0.30-0.46 of half-width, broken rim, base blended into the snow plane). Draw the near rows fully opaque, back to front. Put a #F2C1A8 rim on the south-facing (far) crest of each dome so the 1.7 degree back light reads."},
+      {"severity": "major", "where": "wedge fill, x 96-1080, y 1077-1196 (crop r3c2)", "problem": "Gold #FFC72C at 0.45 alpha over lilac snow comes out a muddy tan or sand colour, which is the exact 'gold drifts ochre' risk flag. At the 432 px thumb the anchor reads as a beige band, not a gold angle. The rays are uniform dark ink lines, not tapered 2 to 4 px rays with the 2 px gold edge the header specifies.", "fix": "Raise the fill alpha to about 0.62, or composite it in 'screen' over the graded art. Draw the two rays as tapered filled polygons (2 px at the vertex to 4 px at the edge) in #13201B with a 2 px #FFC72C inner edge. Keep it drawn after AKPOST.grade."},
+      {"severity": "polish", "where": "far spruce line, x 0-1080, y 705-760", "problem": "The 120 m spruce plane is a row of near-identical matchstick stems with knobbed tops at an even pitch. It reads as cattails or bulrushes, the same fishbone repetition fixed on 05.", "fix": "Draw the far plane as a continuous fogged silhouette band with irregular spire heights (seeded 30-70 px), clumped spacing and no single-stem ticks."},
+      {"severity": "polish", "where": "posthole trail, x 600-740, y 1060-1350", "problem": "A posthole trail appears on 01, but neither 4a nor the continuity table plans one (the moose trail belongs to 06 and 07). It is drawn as flat translucent ellipse dots over the wedge mouth and pulls attention from the focal point.", "fix": "Remove the trail from slide 01's s(gx) window, or limit it to the hummocks below y 1220 as opaque lilac lee-shadowed postholes outside the wedge."}
+    ],
+    "strengths": [
+      "The '0.12 / radians' Fraunces display stops the scroll at 432 px and the quiet zone stays clean",
+      "The wedge geometry is exact: vertex at (96, 1196), upper ray at y 1077 at the right edge, mouth bleeding 118 px open",
+      "The defocused sapling bleeding off the left edge gives a real near plane",
+      "The alpenglow horizon with fogged mid spruce gives good atmospheric depth, and the near spruce's rim light separates it from the sky"
+    ],
+    "score_0_10": 7.0
+  },
+  {
+    "slide": 2,
+    "verdict": "revise",
+    "encoding_reads": "n/a, no field 11a stated in the dossier",
+    "transcription": ["BREAKUP", "02 / 07", "Up 0.12 in the thaw.", "Down 0.12 in the refreeze.", "The Journal of Vibration and Acoustics", "published the study on December 20th. A", "seismic array near Fairbanks recorded about", "15 months of continuous ambient noise. Its", "geometric phase rose about 0.12 radians in", "the spring thaw and fell by about as much in", "the autumn refreeze.", "0.12 RADIANS", "thaw", "refreeze", "alaskaaihq.com"],
+    "transcription_diffs": [],
+    "frame_causes": {
+      "b": {"ok": false, "object": "the cotton-grass tussock cluster", "where": "x 0-560, y 950-1350", "why": "The leaves now slump over the shoulders and each pedestal has a soft contact band and a reflection. But the pedestals still have straight sides, flat bottoms and vertical striation with a dark base band, so they read as woven baskets or plant pots at 432 px. There is no sun-side versus lee asymmetry: lighting is the same on every pedestal with the 38 degree sun ahead. And the gold wedge fill tints two thirds of the cluster mustard, so the best-modelled object sits under a translucent yellow panel."},
+      "c": {"ok": false, "where": "x 560-1080, y 1180-1350", "why": "4a's tussocks, pools, reflections, arc and arrows are all present above y 1180. Below the arrows, though, the right-hand pool is a band of about 520 x 170 px with nothing in it except uniform white ripple dashes: no reflection, no tussock, no ice pan. That is an eventless region over 150 px outside any reserved quiet zone."},
+      "d": {"ok": false, "where": "x 0-3, y 1050-1300 (crop r3c1); x 1077-1080, y 900-1260 (crop r3c2)", "why": "Native crops are current and I read all six tiles. A dark vertical sliver 2 to 3 px wide runs down both the left and right edges through the pool region. It is a reserve edge, most likely the 2 px ripple displacement sampling off canvas. The white ripple dashes are also laid evenly over the wedge fill and the tussock reflections alike, so they read as scratches on the glass rather than on the water."}
+    },
+    "checklist_results": [
+      {"item": "the arc continues 01's wedge exactly at local x 704 to 716", "pass": true},
+      {"item": "tussocks read as pedestals with leaves, not hay, at 432 px", "pass": false},
+      {"item": "every pedestal has a wet waterline ring and a reflection", "pass": true},
+      {"item": "body fits in eight lines or fewer, clear of the spruce line", "pass": true},
+      {"item": "thaw and refreeze arrows readable at 432 px", "pass": true},
+      {"item": "gold only on the arc", "pass": true}
+    ],
+    "issues": [
+      {"severity": "major", "where": "'refreeze' label and return arrow, x 893-990, y 1130-1180 (crop r3c2)", "problem": "The return-arrow shaft at x about 898 touches the 'r' of 'refreeze', which starts at x about 901. The label collides with its own arrow.", "fix": "Move the 'refreeze' label to x 914 (16 px clear of the shaft), or move the return arrow to x 880, keeping the label's halo."},
+      {"severity": "major", "where": "pool edges, x 0-3 and x 1077-1080, y 900-1300", "problem": "Dark vertical slivers run down both frame edges through the meltwater: a reserve edge from the reflection or ripple layer.", "fix": "Render the mirrored-sky reflection layer with 8 px overscan on each side, or clamp the sine displacement to the canvas, before compositing."},
+      {"severity": "major", "where": "tussock pedestals, x 0-560, y 950-1340", "problem": "The pedestals still read as baskets or pots: straight sides, flat bottoms, vertical striation and a uniform dark base band, with no lit and lee side. The Phase 8 'basket read' fix does not read at 432 px.", "fix": "Give each pedestal a convex bulging profile that narrows to the waterline, with the widest point at 60 percent height and a per-tussock lean. Shade it lit #B59E66 on the sun (upper or far) face and lee #7A6A44 on the camera side, shading across the form. Replace the vertical striation with slumped curved leaf-base ribbons that follow the bulge."},
+      {"severity": "major", "where": "wedge fill on 02, x 0-716, y 993-1196", "problem": "The 0.45 gold fill over the tussocks and water reads as a khaki translucent box with a hard right side. At the thumb it is the loudest shape on the frame and it buries the hero cluster. The gold itself reads olive, not #FFC72C.", "fix": "Cut the 02 fill to 0.22 alpha, or draw only a 24 px gold band inside the arc fading left to zero by x 400. Keep the full-strength 2 px gold arc and both rays, so the continuation from 01 reads without tinting the tussocks."},
+      {"severity": "major", "where": "right pool, x 560-1080, y 1180-1350", "problem": "This is an eventless region of open water carrying only uniform ripple dashes.", "fix": "Add a near-plane event here: the near tussock's reflection extended right, a floating candle-ice pan with a lit edge, or the inverted mid spruce reflections carried down to y 1300 with the 2 px ripple. Tie the ripple dash density to the reflection value instead of a uniform fill."},
+      {"severity": "polish", "where": "spruce crown beside body line 6, x 700-730, y 605-645", "problem": "The tallest mid spruce tip rises about 26 px from the end of 'as much in', which crowds the body column.", "fix": "Lower that spruce by 40 px or shift it to x 760."},
+      {"severity": "polish", "where": "far spruce line, x 0-1080, y 720-760", "problem": "The same matchstick cattail repetition as 01.", "fix": "Use the same continuous irregular fogged silhouette band as the 01 fix."},
+      {"severity": "polish", "where": "snow remnants, x 0-760, y 860-990", "problem": "Flat white polygons with hard straight edges and almost no lee tone.", "fix": "Add a lilac-grey lee band along each remnant's camera-facing edge and a wet dark rim where it meets the water."}
+    ],
+    "strengths": [
+      "The headline is set by sense in two Fraunces lines and is legible at the thumb",
+      "The body fits in seven lines with a clean breakup-sky quiet zone",
+      "The arc meets 01's wedge exactly at x 716, y 993 to 1196, and the dotted leader to '0.12 RADIANS' works",
+      "The mid spruce reflections in the pool with the ripple break are the frame's best passage"
+    ],
+    "score_0_10": 6.5
+  }
+]

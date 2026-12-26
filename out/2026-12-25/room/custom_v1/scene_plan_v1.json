@@ -1,0 +1,719 @@
+{
+ "film_id": "2026-12-25-deck-reel",
+ "edition": "2026-12-25",
+ "fps": 30,
+ "proposition": "A seismic array near Fairbanks heard its permafrost signal rise 0.12 radians in spring thaw and fall in refreeze, and the authors say changes in the ground dominate it.",
+ "payoff_frame": "The opening map of Alaska with the Fairbanks pin and SEPTEMBER 2027 under it.",
+ "hook_question": "Why would permafrost near Fairbanks move a seismic reading 0.12 radians?",
+ "hook_answered_at_s": 20.16,
+ "voice": {
+  "sha256": "f1bca9588bb26dab9f9d578634d7311bdb5ad26cfa9ce8293540798b4675c4c5",
+  "timing": "voice_timing.json",
+  "lead_s": 0.15,
+  "gap_s": 0.3
+ },
+ "stake": {
+  "words": "permafrost",
+  "on_screen_s": 1.13,
+  "shot_id": "s1a"
+ },
+ "protagonist": {
+  "cast_id": "authors",
+  "named_in_line": "l2",
+  "objective": "read what the ground near Fairbanks does through the seasons",
+  "obstacle": "the noise itself shifts direction with the seasons"
+ },
+ "cast": [
+  {
+   "cast_id": "authors",
+   "role": "the two UAF scientists among the paper's authors, drawn as two plain figures, no likeness",
+   "named_in_line": "l2",
+   "named_words": "UAF scientists"
+  }
+ ],
+ "beats": [
+  {
+   "beat_id": "b1",
+   "summary": "The Fairbanks area permafrost seismic phase rose 0.12 radians in the thaw and fell back in the refreeze.",
+   "link_to_next": "THEREFORE",
+   "lines": [
+    {
+     "line_id": "l1",
+     "text": "Fairbanks-area permafrost seismic phase rose zero point one two radians in the thaw and then fell back in the refreeze.",
+     "start_s": 0.15,
+     "end_s": 7.23,
+     "accent_word": "rose",
+     "accent_word_s": 2.59,
+     "claim_ids": [
+      "C01",
+      "C03"
+     ],
+     "shots": [
+      {
+       "shot_id": "s1a",
+       "start_s": 0.0,
+       "duration_s": 1.75,
+       "purpose": "place the story near Fairbanks and name permafrost as the stake",
+       "what_the_viewer_sees": "An Alaska map in brand gold; a pin drops near Fairbanks and a PERMAFROST chip lands under it.",
+       "what_it_adds_beyond_the_words": "Where Fairbanks sits in Alaska, the Interior",
+       "action": {
+        "who": "the Fairbanks pin",
+        "verb": "drops onto the map",
+        "peak_s": 0.15,
+        "peak_word": "Fairbanks-area"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "pin",
+         "carries_words": "Fairbanks-area",
+         "text_on_screen": "NEAR FAIRBANKS"
+        },
+        {
+         "id": "stake",
+         "carries_words": "permafrost",
+         "text_on_screen": "PERMAFROST",
+         "at_s": 1.13
+        }
+       ],
+       "camera": {
+        "angle": "wide",
+        "move": "slow push toward the pin",
+        "motivated_by": "the pin drop names the place",
+        "easing": "ease in out"
+       },
+       "framing": "wide",
+       "carry_into_next_cut": "the gold line colour carries into the trace",
+       "transition": "cut",
+       "sound": [
+        {
+         "type": "sfx",
+         "what": "pin drop on the Fairbanks pin",
+         "at_s": 0.15,
+         "why": "the place lands",
+         "kind": "drop",
+         "gain_db": -26
+        }
+       ],
+       "caption_chunk": "Fairbanks area permafrost"
+      },
+      {
+       "shot_id": "s1b",
+       "start_s": 1.75,
+       "duration_s": 3.65,
+       "purpose": "show the seasonal swing rising to its exact size",
+       "what_the_viewer_sees": "Close on a gold phase trace that climbs from its baseline; a bracket and 0.12 RADIANS land at the top, SPRING THAW under the rise.",
+       "what_it_adds_beyond_the_words": "Season named spring and the bracket gives the swing a visible scale",
+       "action": {
+        "who": "the gold phase trace",
+        "verb": "climbs",
+        "peak_s": 2.59,
+        "peak_word": "rose"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "num",
+         "carries_words": "zero point one two radians",
+         "text_on_screen": "0.12 RADIANS",
+         "at_s": 4.06
+        },
+        {
+         "id": "thaw",
+         "carries_words": "thaw",
+         "text_on_screen": "SPRING THAW",
+         "at_s": 5.03
+        }
+       ],
+       "camera": {
+        "angle": "close",
+        "move": "creep in on the rising trace",
+        "motivated_by": "the rise is the news",
+        "easing": "ease in out"
+       },
+       "framing": "close",
+       "carry_into_next_cut": "the trace tip stays at the plateau into the next cut",
+       "transition": "match cut",
+       "sound": [
+        {
+         "type": "sfx",
+         "what": "tick as the 0.12 bracket lands",
+         "at_s": 4.06,
+         "why": "the exact number locks",
+         "kind": "tick",
+         "gain_db": -26
+        }
+       ],
+       "caption_chunk": "phase rose 0.12 radians in the thaw",
+       "hold": "the trace holds at 0.12 RADIANS so the number reads"
+      },
+      {
+       "shot_id": "s1c",
+       "start_s": 5.4,
+       "duration_s": 2.4,
+       "purpose": "complete the cycle so the swing reads as seasonal",
+       "what_the_viewer_sees": "The view pulls out to the whole cycle; the trace falls back to its baseline and AUTUMN REFREEZE marks the fall.",
+       "what_it_adds_beyond_the_words": "Season named autumn and the full cycle returns to baseline",
+       "action": {
+        "who": "the gold phase trace",
+        "verb": "falls back",
+        "peak_s": 5.76,
+        "peak_word": "fell"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "refr",
+         "carries_words": "refreeze",
+         "text_on_screen": "AUTUMN REFREEZE",
+         "at_s": 6.74
+        }
+       ],
+       "camera": {
+        "angle": "medium",
+        "move": "pull back to the whole cycle",
+        "motivated_by": "the fall completes the season",
+        "easing": "ease in out"
+       },
+       "framing": "medium",
+       "carry_into_next_cut": "gold trace colour carries into the paper",
+       "transition": "cut",
+       "sound": [],
+       "caption_chunk": "and then fell back in the refreeze"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat_id": "b2",
+   "summary": "A paper with two UAF scientists reports that swing from about 15 months of seismic noise.",
+   "link_to_next": "BUT",
+   "lines": [
+    {
+     "line_id": "l2",
+     "text": "Now a paper with two UAF scientists reports that swing from about fifteen months of seismic noise.",
+     "start_s": 7.53,
+     "end_s": 13.61,
+     "accent_word": "fifteen",
+     "accent_word_s": 11.76,
+     "claim_ids": [
+      "C01",
+      "C02",
+      "C03",
+      "C06"
+     ],
+     "shots": [
+      {
+       "shot_id": "s2a",
+       "start_s": 7.8,
+       "duration_s": 2.0,
+       "purpose": "introduce the paper and the two UAF scientists behind it",
+       "what_the_viewer_sees": "The paper's first page rises into frame; two plain figures step up beside it and the row Two at UAF EWHALE Lab lights gold.",
+       "what_it_adds_beyond_the_words": "The journal, eleven authors and the EWHALE Lab",
+       "action": {
+        "who": "the two author figures",
+        "verb": "step up beside the page",
+        "peak_s": 8.85,
+        "peak_word": "two"
+       },
+       "characters": [
+        {
+         "cast_id": "authors",
+         "acts_on_words": "two",
+         "verb": "step up beside the author row",
+         "peak_s": 8.85,
+         "objective": "show who wrote the study",
+         "obstacle": "the study is a page of names",
+         "entrance": "E1"
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "page",
+         "carries_words": "paper",
+         "text_on_screen": "JOURNAL OF VIBRATION AND ACOUSTICS",
+         "at_s": 8.06
+        },
+        {
+         "id": "row",
+         "carries_words": "UAF scientists",
+         "text_on_screen": "TWO AT UAF EWHALE LAB",
+         "at_s": 9.38
+        }
+       ],
+       "camera": {
+        "angle": "wide",
+        "move": "slow push toward the page",
+        "motivated_by": "the figures lead the eye to the row",
+        "easing": "ease in out"
+       },
+       "framing": "medium wide",
+       "carry_into_next_cut": "the page row stays lit into the months strip",
+       "transition": "J cut",
+       "sound": [],
+       "caption_chunk": "Now a paper with two UAF scientists"
+      },
+      {
+       "shot_id": "s2b",
+       "start_s": 9.8,
+       "duration_s": 4.3,
+       "purpose": "make the fifteen months of recording countable",
+       "what_the_viewer_sees": "Fifteen cells fill one by one, the last in gold as 15 MONTHS lands; a gold noise trace swells below on noise.",
+       "what_it_adds_beyond_the_words": "Continuous recording, one cell per month, the length made visible",
+       "action": {
+        "who": "the fifteenth month cell",
+        "verb": "fills in gold",
+        "peak_s": 11.76,
+        "peak_word": "fifteen"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "months",
+         "carries_words": "fifteen months",
+         "text_on_screen": "15 MONTHS",
+         "at_s": 12.29
+        },
+        {
+         "id": "cont",
+         "carries_words": "seismic noise",
+         "text_on_screen": "CONTINUOUS RECORDING",
+         "at_s": 12.82
+        }
+       ],
+       "camera": {
+        "angle": "insert",
+        "move": "creep in on the strip",
+        "motivated_by": "the count is the evidence",
+        "easing": "ease in out"
+       },
+       "framing": "insert",
+       "carry_into_next_cut": "the noise trace carries into the bearing ring",
+       "transition": "cut",
+       "sound": [],
+       "caption_chunk": "about 15 months of seismic noise",
+       "hold": "the fifteen cells hold full so the count reads"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat_id": "b3",
+   "summary": "The authors attribute 0.06 radians to seasonal shifts in where the noise comes from.",
+   "link_to_next": "BUT",
+   "lines": [
+    {
+     "line_id": "l3",
+     "text": "The authors attribute zero point zero six radians to seasonal shifts in where the noise comes from.",
+     "start_s": 13.91,
+     "end_s": 19.43,
+     "accent_word": "radians",
+     "accent_word_s": 16.46,
+     "claim_ids": [
+      "C04"
+     ],
+     "shots": [
+      {
+       "shot_id": "s3a",
+       "start_s": 14.1,
+       "duration_s": 2.6,
+       "purpose": "show the authors attributing a share of the signal",
+       "what_the_viewer_sees": "Closer on the page; the gold author figure raises an arm and a red stamp reading 0.06 RADIANS slams onto the page.",
+       "what_it_adds_beyond_the_words": "The figure is stamped as the authors' attribution, on the page itself",
+       "action": {
+        "who": "the page stamp",
+        "verb": "stamps 0.06 RADIANS",
+        "peak_s": 16.46,
+        "peak_word": "radians"
+       },
+       "characters": [
+        {
+         "cast_id": "authors",
+         "acts_on_words": "attribute",
+         "verb": "raises an arm to the page",
+         "peak_s": 14.55,
+         "objective": "credit part of the swing to the noise",
+         "obstacle": "the noise moves with the seasons",
+         "entrance": "E1"
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "stamp",
+         "carries_words": "zero point zero six radians",
+         "text_on_screen": "0.06 RADIANS"
+        }
+       ],
+       "camera": {
+        "angle": "close",
+        "move": "push in on the stamp",
+        "motivated_by": "the stamp is the claim",
+        "easing": "ease in out"
+       },
+       "framing": "medium",
+       "carry_into_next_cut": "the stamp's gold carries into the ring",
+       "transition": "cut",
+       "sound": [
+        {
+         "type": "sfx",
+         "what": "stamp hit on the page",
+         "at_s": 16.46,
+         "why": "the attribution lands",
+         "kind": "stamp",
+         "gain_db": -26
+        }
+       ],
+       "caption_chunk": "The authors attribute 0.06 radians"
+      },
+      {
+       "shot_id": "s3b",
+       "start_s": 16.7,
+       "duration_s": 3.1,
+       "purpose": "show what seasonal shifts in noise direction means",
+       "what_the_viewer_sees": "Overhead on a bearing ring around NEAR FAIRBANKS; gold wavefronts roll in from one side, then their bearing swings across the ring.",
+       "what_it_adds_beyond_the_words": "Direction as a compass bearing that moves through the year",
+       "action": {
+        "who": "the incoming wavefronts",
+        "verb": "swing to a new bearing",
+        "peak_s": 17.73,
+        "peak_word": "shifts"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "bear",
+         "carries_words": "where the noise comes from",
+         "text_on_screen": "NOISE SOURCE BEARING",
+         "at_s": 19.22
+        }
+       ],
+       "camera": {
+        "angle": "overhead",
+        "move": "slow pull back from the ring",
+        "motivated_by": "the bearing swing is the idea",
+        "easing": "ease in out"
+       },
+       "framing": "medium",
+       "carry_into_next_cut": "gold wavefronts give way to the ground",
+       "transition": "match cut",
+       "sound": [],
+       "caption_chunk": "where the noise comes from"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat_id": "b4",
+   "summary": "They say changes in the ground itself dominate the signals they observed.",
+   "link_to_next": "THEREFORE",
+   "lines": [
+    {
+     "line_id": "l4",
+     "text": "They say changes in the ground itself dominate the signals they observed.",
+     "start_s": 19.73,
+     "end_s": 23.81,
+     "accent_word": "dominate",
+     "accent_word_s": 21.66,
+     "claim_ids": [
+      "C04"
+     ],
+     "shots": [
+      {
+       "shot_id": "s4a",
+       "start_s": 19.8,
+       "duration_s": 1.5,
+       "purpose": "turn attention to the ground itself",
+       "what_the_viewer_sees": "Close on a cross section of ground; a thaw front ripples down through the top layer and a gold outline rings the ground.",
+       "what_it_adds_beyond_the_words": "Layers below the surface, drawn as an illustration",
+       "action": {
+        "who": "the thaw front",
+        "verb": "ripples down through the layer",
+        "peak_s": 20.16,
+        "peak_word": "changes"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "below",
+         "carries_words": "itself",
+         "text_on_screen": "BELOW THE SURFACE",
+         "at_s": 21.23
+        }
+       ],
+       "camera": {
+        "angle": "close",
+        "move": "creep in on the layer",
+        "motivated_by": "the change is in the ground",
+        "easing": "ease in out"
+       },
+       "framing": "close",
+       "carry_into_next_cut": "the outlined ground carries into the wide",
+       "transition": "J cut",
+       "sound": [],
+       "caption_chunk": "They say changes in the ground"
+      },
+      {
+       "shot_id": "s4b",
+       "start_s": 21.3,
+       "duration_s": 3.22,
+       "purpose": "make the ground the dominant signal",
+       "what_the_viewer_sees": "The cross section widens and a bold gold wave swells through the ground and runs across it; THE AUTHORS' READING marks it.",
+       "what_it_adds_beyond_the_words": "Attribution to the authors, the signal drawn through the layers",
+       "action": {
+        "who": "the gold ground wave",
+        "verb": "swells through the layers",
+        "peak_s": 21.66,
+        "peak_word": "dominate"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "read",
+         "carries_words": "they observed",
+         "text_on_screen": "THE AUTHORS' READING",
+         "at_s": 23.17
+        }
+       ],
+       "camera": {
+        "angle": "medium",
+        "move": "pull back to the full section",
+        "motivated_by": "the swell is the answer",
+        "easing": "ease in out"
+       },
+       "framing": "medium",
+       "carry_into_next_cut": "the gold line carries into the timeline",
+       "transition": "cut",
+       "sound": [
+        {
+         "type": "sfx",
+         "what": "low rumble as the ground wave swells",
+         "at_s": 21.66,
+         "why": "the ground takes over",
+         "kind": "rumble",
+         "gain_db": -26
+        }
+       ],
+       "caption_chunk": "itself dominate the signals they observed"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat_id": "b5",
+   "summary": "The network near Fairbanks is set to stay in continuous operation until September 2027.",
+   "link_to_next": "END",
+   "lines": [
+    {
+     "line_id": "l5",
+     "text": "The network is set to stay in continuous operation near Fairbanks until September twenty twenty seven.",
+     "start_s": 24.41,
+     "end_s": 30.09,
+     "accent_word": "September",
+     "accent_word_s": 28.33,
+     "claim_ids": [
+      "C05"
+     ],
+     "shots": [
+      {
+       "shot_id": "s5a",
+       "start_s": 24.52,
+       "duration_s": 1.84,
+       "purpose": "carry the record forward past the paper",
+       "what_the_viewer_sees": "Fifteen pale month bars under 15 MONTHS STUDIED; a gold line runs on past them and a flag rises where it ends.",
+       "what_it_adds_beyond_the_words": "The paper's record set against the time still to come",
+       "action": {
+        "who": "the gold network line",
+        "verb": "runs on past the record",
+        "peak_s": 25.98,
+        "peak_word": "continuous"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "studied",
+         "carries_words": "network",
+         "text_on_screen": "15 MONTHS STUDIED",
+         "at_s": 24.6
+        }
+       ],
+       "camera": {
+        "angle": "insert",
+        "move": "slow pull back along the line",
+        "motivated_by": "the line carries the time",
+        "easing": "ease in out"
+       },
+       "framing": "insert",
+       "carry_into_next_cut": "the flag hands off to the map pin",
+       "transition": "J cut",
+       "sound": [],
+       "caption_chunk": "stay in continuous operation"
+      },
+      {
+       "shot_id": "s5b",
+       "start_s": 26.36,
+       "duration_s": 5.14,
+       "purpose": "land the payoff date on the place it started",
+       "what_the_viewer_sees": "Back on the opening Alaska map with the Fairbanks pin; a SEPTEMBER 2027 chip lands under the pin and holds.",
+       "what_it_adds_beyond_the_words": "The date sits on the same place the film opened on",
+       "action": {
+        "who": "the date chip",
+        "verb": "lands under the pin",
+        "peak_s": 28.33,
+        "peak_word": "September"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "date",
+         "carries_words": "September twenty twenty seven",
+         "text_on_screen": "SEPTEMBER 2027"
+        }
+       ],
+       "camera": {
+        "angle": "wide",
+        "move": "hold on the map",
+        "motivated_by": "the payoff date needs a still frame",
+        "easing": "ease in out"
+       },
+       "framing": "wide",
+       "carry_into_next_cut": "the map and pin match frame 0 for the loop",
+       "transition": "match cut",
+       "sound": [
+        {
+         "type": "sfx",
+         "what": "chime on the payoff date",
+         "at_s": 28.33,
+         "why": "the answer lands",
+         "kind": "chime",
+         "gain_db": -26
+        }
+       ],
+       "caption_chunk": "near Fairbanks until September 2027",
+       "hold": "payoff hold on SEPTEMBER 2027 over the opening map, no camera move"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "music": {
+  "track_id": "airport_lounge",
+  "in_at_frame": 0,
+  "ending": "The track's real ending lands on the last frame.",
+  "edits_on_downbeats": true,
+  "bpm": 130.4,
+  "skip_s": 271.8,
+  "fade_s": 0.12,
+  "drop_at_s": null,
+  "real_ending": true,
+  "beats": [
+   0.14,
+   0.6,
+   1.06,
+   1.52,
+   1.98,
+   2.44,
+   2.9,
+   3.36,
+   3.82,
+   4.28,
+   4.74,
+   5.2,
+   5.66,
+   6.12,
+   6.58,
+   7.04,
+   7.5,
+   7.96,
+   8.42,
+   8.88,
+   9.34,
+   9.8,
+   10.26,
+   10.72,
+   11.18,
+   11.64,
+   12.1,
+   12.56,
+   13.02,
+   13.48,
+   13.94,
+   14.4,
+   14.86,
+   15.32,
+   15.78,
+   16.24,
+   16.7,
+   17.16,
+   17.62,
+   18.08,
+   18.54,
+   19.0,
+   19.46,
+   19.92,
+   20.38,
+   20.84,
+   21.3,
+   21.76,
+   22.22,
+   22.68,
+   23.14,
+   23.6,
+   24.06,
+   24.52,
+   24.98,
+   25.44,
+   25.9,
+   26.36,
+   26.82,
+   27.28,
+   27.74,
+   28.2,
+   28.66,
+   29.12,
+   29.58,
+   30.04,
+   30.5,
+   30.96,
+   31.42
+  ],
+  "downbeats": [
+   0.6,
+   2.44,
+   4.28,
+   6.12,
+   7.96,
+   9.8,
+   11.64,
+   13.48,
+   15.32,
+   17.16,
+   19.0,
+   20.84,
+   22.68,
+   24.52,
+   26.36,
+   28.2,
+   30.04
+  ]
+ },
+ "ending": {
+  "last_line_id": "l5",
+  "loops_to_frame_0": "The last frame is the opening Alaska map with the same Fairbanks pin, the same framing as frame 0."
+ },
+ "length_s": 31.5,
+ "key_idea_metaphors": {
+  "candidates": [
+   "a seasonal trace that climbs in thaw and falls in refreeze like a tide line",
+   "a compass ring whose incoming noise swings bearing through the year",
+   "a cut through the ground whose top layer changes colour as it thaws"
+  ],
+  "pick": "all three, one per beat: the trace for the swing, the ring for the noise direction, the ground section for the authors' reading",
+  "why": "each picture carries one claim and none of them compares 0.06 with 0.12"
+ },
+ "notes": "Deck Reel No.144. No sensors, stations or hardware drawn. 0.06 never shown with 0.12. No AI. No cause drawn for September 2027."
+}

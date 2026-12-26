@@ -1,0 +1,89 @@
+{
+  "slide": 7,
+  "verdict": "revise",
+  "encoding_reads": "n/a, no field 11a wordless claim is stated in the slide 07 dossier",
+  "transcription": [
+    "07 / 07",
+    "Who in Alaska should",
+    "be reading this record",
+    "before September 2027?",
+    "ALASKA.AI",
+    "SET TO RECORD UNTIL SEPTEMBER 2027",
+    "alaskaaihq.com"
+  ],
+  "transcription_diffs": [
+    {"expected": "Who in Alaska should be reading / this record before September 2027?", "rendered": "Who in Alaska should / be reading this record / before September 2027?", "severity": "minor"}
+  ],
+  "frame_causes": {
+    "b": {
+      "ok": false,
+      "object": "the black spruce pair, design x 340-625, y 438-1055",
+      "where": "x 340-625, y 438-1055; tree-well strokes at x 355-505, y 1025-1040 (tile r3c1) and x 495-610, y 1000-1015",
+      "why": "The silhouettes and the 1.5 px green aurora rim survive, and the far row passes the 160 px read. Two plan items did not survive the build. (1) The tree-well contact is drawn as a thin green stroked ellipse that runs ACROSS the lowest bough skirt of each tree (tile r3c1, crop y 255-270). The tree looks like it stands inside a hoop, and there is no dark hollow or contact shadow under the skirt. (2) The reconciled rime fix ('blurred low-alpha hoar coat feathered along the upper bough edges, heavier windward') reads at 100 percent as grey-blue horizontal smears across the middle of each bough pad (tile r2c1, x 380-500, y 450-900). They look like lacquer gloss or brush scratches, not frost on the upper edges. The sparkle is gone, but it has not turned into hoarfrost."
+    },
+    "c": {
+      "ok": false,
+      "where": "y 900-1350, full width; hummocks x 0-1080, y 1000-1320",
+      "why": "The band does have events in it: the phantom wedge, its label, and the moose-trail postholes ending near x 285. But 4a's 'hummocks lit faintly green on their upper faces with lilac-black lee' render as blurred teal lozenges, each with a dark navy smudge directly under it (tiles r3c1 and r3c2). They read as floating discs with drop shadows, which is the same pancake read the 06 fix removed, and the lee is navy-black, not lilac. The tree-well hollows 4a promises are not visible as hollows (see b). The modelled night ground is only half delivered."
+    },
+    "d": {
+      "ok": false,
+      "where": "x 355-505, y 1025-1040 and x 495-610, y 1000-1015 (tile r3c1); x 380-620, y 450-1000 (tiles r2c1, r3c1); y 880, 942, 1305 full width (tiles r2c2, r3c1, r3c2)",
+      "why": "Read all six tiles. Defects: (1) the tree-well ellipse stroke crosses the boughs, which reads as a reserve and occlusion seam; (2) the rime smears lie as scratch strokes across the bough pads rather than along their upper edges; (3) three full-width cyan hairlines with evenly spaced white specks at design y about 880, 942 and 1305 read as ruled lines across the snow, not as lit crests. The sky and aurora gradients show no banding, and the type has no stair-stepping."
+    }
+  },
+  "checklist_results": [
+    {"item": "one ask, no source note anywhere", "pass": true},
+    {"item": "aurora reads green first, never behind the ask above L* 25", "pass": true},
+    {"item": "spruce pair has tree-well contact shadows", "pass": false},
+    {"item": "phantom wedge dashed, unfilled, at 01's vertex geometry", "pass": true},
+    {"item": "gold only on the phantom wedge and the brand Polaris", "pass": true},
+    {"item": "site fixture present", "pass": true}
+  ],
+  "issues": [
+    {
+      "severity": "major",
+      "where": "spruce pair bases, x 355-505, y 1025-1040 and x 495-610, y 1000-1015",
+      "problem": "The tree-well is a stroked green ellipse drawn over the lowest boughs, with no hollow and no contact shadow under the skirt.",
+      "fix": "In the 07 slide code, drop the stroke on the tree-well ellipse. Draw the well BEFORE the tree: a filled ellipse about 1.6x the skirt width, multiply #070C18 at 0.55, blurred 6 px, offset 4 px down. Then add AKSNOW.contactShadow at each foot (radius about 0.5 of skirt width, alpha 0.6). Paint a thin lilac #8B8AA6 lit lip at 0.25 only on the far (upper) rim of the well, behind the trunk."
+    },
+    {
+      "severity": "major",
+      "where": "spruce pair bough pads, x 380-620, y 450-1000",
+      "problem": "The reconciled hoar coat reads as grey-blue smears across mid-pad, like gloss or scratches, not frost on the upper edges.",
+      "fix": "Confine the hoar coat to a band of 3 to 5 px along each pad's upper edge: clip it to the pad path and mask it with a vertical gradient from 1.0 at the top edge to 0 at 6 px. Use #DDE6EE at 0.35, blur 1.5 px, with the windward (left) side at 1.3x alpha. Remove the mid-pad streak strokes completely."
+    },
+    {
+      "severity": "major",
+      "where": "lower third hummocks, x 0-1080, y 1000-1320",
+      "problem": "The hummocks render as blurred lozenges floating over drop-shadow smudges, the same pancake read 06 was fixed for, and the lee is navy, not lilac-black.",
+      "fix": "Port 06's reconciled snow-dome builder (lumpy one- or two-lobed domes, height 0.30-0.46 of half-width, base blended into the snow plane) to 07. Light the upper faces with #3CE6B4 at 0.10-0.14 from above. Tint the lee to a #8B8AA6 and #070C18 mix (about 25 percent lilac) on the lower face instead of a separate offset smudge. Remove the blur on the dome top edge so the silhouettes hold."
+    },
+    {
+      "severity": "major",
+      "where": "full-width hairlines at design y about 880, 942 and 1305",
+      "problem": "Cyan crest hairlines with regularly spaced white specks span the whole width and read as ruled lines and seams across the snow.",
+      "fix": "Break each crest line into segments of varying length (seeded, 80-300 px, gaps 40-160 px). Taper alpha toward the segment ends, cut peak alpha to 0.35, and remove the white speck dots or randomise them to at most 3 per segment."
+    },
+    {
+      "severity": "polish",
+      "where": "left spruce tip at x 425-445, y 436-450 against the 'p' descender of 'September'",
+      "problem": "The tree tip comes within about 3 design px of the ask's descender (tile r1c1), a tangent right at the focal point.",
+      "fix": "Lower the spruce pair's top by 24 px (scale the left tree height to 0.96 about its base) or move the ask top up 12 px, so the tip has at least 20 px of clear sky under the descender."
+    },
+    {
+      "severity": "polish",
+      "where": "site fixture alaskaaihq.com at x 80-250, y 1280-1305",
+      "problem": "The fixture sits on top of a posthole rim (tile r3c1, crop x 80-170, y 755-815), so the trail's last posthole and the fixture tangle.",
+      "fix": "Shift the first posthole of the trail up to y 1240 or start the trail at x 30, y 1225, so that no posthole overlaps the fixture's bounding box plus 12 px."
+    }
+  ],
+  "strengths": [
+    "The ask is three clean lines of Fraunces at 84 px, held over a true quiet night sky. The aurora is masked below the type, and contrast is about 18:1.",
+    "The phantom wedge is geometrically exact: vertex at about (98, 1195), opening 0.12 rad, dashed gold, unfilled, with the label set along the upper ray. Do not touch it.",
+    "The aurora reads green first, with vertical ray structure and a sharp lower edge, and it is occluded cleanly by the far ridge and spruce row.",
+    "The far spruce row, sedge spikes and the pair layer well by scale and occlusion, the horizon sits at y about 800, and the pair's bases land near the planned y 1039.",
+    "Gold is limited to the wedge and the brand Polaris. The thumb yields the ask, the pair and the wedge label at 432 px."
+  ],
+  "score_0_10": 7.0
+}

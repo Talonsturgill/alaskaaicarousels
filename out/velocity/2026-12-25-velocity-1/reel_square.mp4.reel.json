@@ -1,12 +1,12 @@
 {
   "path": "out/velocity/2026-12-25-velocity-1/reel_square.mp4",
-  "seconds": 34.47,
+  "seconds": 34.43,
   "width": 1080,
   "height": 1080,
   "film": "out/velocity/2026-12-25-velocity-1/build/reel_silent.mp4",
   "slides": 0,
   "starts": [
-    0.15,
+    0.0,
     6.44,
     11.41,
     16.68,
@@ -42,17 +42,17 @@
   "voice_seconds": 31.07,
   "voice_lufs": -15.8,
   "music_under_voice_lufs": -38.8,
-  "music_in_pauses_lufs": -44.3,
+  "music_in_pauses_lufs": -48.2,
   "voice_over_music_db": 23.0,
-  "bed_offset_seconds": 59.55,
-  "real_ending": false,
+  "bed_offset_seconds": 242.05,
+  "real_ending": true,
   "drop_at_s": null,
-  "duck_db": -5.5,
-  "pause_under_voice_db": 28.5,
+  "duck_db": -9.4,
+  "pause_under_voice_db": 32.4,
   "voiced": [
     [
-      0.4,
-      6.04
+      0.24,
+      5.9
     ],
     [
       6.46,
@@ -82,38 +82,38 @@
   "motion": {
     "seconds_sampled": 34.5,
     "samples": 69,
-    "mean_frame_change": 8.63,
-    "mean_change_after_pan_zoom": 9.25,
-    "cuts": 12,
+    "mean_frame_change": 9.84,
+    "mean_change_after_pan_zoom": 10.59,
+    "cuts": 13,
     "compositions": 10,
     "composition_seconds": [
-      1.5,
-      2.0,
-      4.0,
+      2.5,
+      3.5,
       2.5,
       1.5,
-      5.5,
+      1.5,
+      6.0,
+      3.0,
       4.0,
       1.5,
-      3.5,
-      6.5
+      5.5
     ],
-    "dominant_share": 0.188,
-    "live_motion_median": 0.056,
-    "live_motion_mean": 0.0684,
+    "dominant_share": 0.174,
+    "live_motion_median": 0.0595,
+    "live_motion_mean": 0.0944,
     "black_seconds": 0.0,
     "opening_first_frame_black": false,
-    "opening_first_second_motion": 0.0421,
-    "opening_live_motion_median": 0.0591
+    "opening_first_second_motion": 1.0,
+    "opening_live_motion_median": 0.0513
   },
   "sound": {
     "integrated_lufs": -16.0,
     "true_peak_dbtp": -1.5,
-    "first_second_lufs": -15.7,
+    "first_second_lufs": -15.3,
     "longest_silence_seconds": 0.0,
-    "bed_jump_db": -0.5,
-    "voice_over_music_db": 21.2
+    "bed_jump_db": -0.3,
+    "voice_over_music_db": 21.8
   },
   "lufs": -16.0,
-  "sha256": "53737f4d7b17036f79054b8c7951ed9f29a41649a5e46536e3ed3b42aba8a5aa"
+  "sha256": "7253dd10ce1dc2375a1aef2332a2b063ee9023311e754b55d5221a8410481be1"
 }

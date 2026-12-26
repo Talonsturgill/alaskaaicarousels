@@ -1,0 +1,201 @@
+{
+ "scenes": {
+  "film": {
+   "set": "office",
+   "set_args": {},
+   "actors": [],
+   "props": [
+    {
+     "id": "cue",
+     "type": "chip",
+     "x": -900,
+     "y": -900,
+     "args": {
+      "text": "cue"
+     }
+    }
+   ],
+   "events": [
+    {
+     "prop": "cue",
+     "act": "show",
+     "at": {
+      "line": "l1",
+      "word": "nome"
+     }
+    },
+    {
+     "prop": "cue",
+     "act": "show",
+     "at": {
+      "line": "l1",
+      "word": "ponds"
+     }
+    },
+    {
+     "prop": "cue",
+     "act": "show",
+     "at": {
+      "line": "l1",
+      "word": "tracked"
+     }
+    },
+    {
+     "prop": "cue",
+     "act": "show",
+     "at": {
+      "line": "l2",
+      "word": "trained"
+     }
+    },
+    {
+     "prop": "cue",
+     "act": "show",
+     "at": {
+      "line": "l2",
+      "word": "minimal"
+     }
+    },
+    {
+     "prop": "cue",
+     "act": "show",
+     "at": {
+      "line": "l3",
+      "word": "maps"
+     }
+    },
+    {
+     "prop": "cue",
+     "act": "show",
+     "at": {
+      "line": "l3",
+      "word": "thirty"
+     }
+    },
+    {
+     "prop": "cue",
+     "act": "show",
+     "at": {
+      "line": "l4",
+      "word": "seven"
+     }
+    },
+    {
+     "prop": "cue",
+     "act": "show",
+     "at": {
+      "line": "l4",
+      "word": "eight",
+      "occurrence": 2
+     }
+    },
+    {
+     "prop": "cue",
+     "act": "show",
+     "at": {
+      "line": "l4",
+      "word": "misses"
+     }
+    },
+    {
+     "prop": "cue",
+     "act": "show",
+     "at": {
+      "line": "l5",
+      "word": "crucial"
+     }
+    },
+    {
+     "prop": "cue",
+     "act": "show",
+     "at": {
+      "line": "l5",
+      "word": "risk"
+     }
+    },
+    {
+     "prop": "cue",
+     "act": "show",
+     "at": {
+      "line": "l6",
+      "word": "paper"
+     }
+    },
+    {
+     "prop": "cue",
+     "act": "show",
+     "at": {
+      "line": "l6",
+      "word": "23rd"
+     }
+    }
+   ]
+  }
+ },
+ "shots": {
+  "s1a": {
+   "scene": "film",
+   "component": "V2Film"
+  },
+  "s1b": {
+   "scene": "film",
+   "component": "V2Film"
+  },
+  "s1c": {
+   "scene": "film",
+   "component": "V2Film"
+  },
+  "s2a": {
+   "scene": "film",
+   "component": "V2Film"
+  },
+  "s2b": {
+   "scene": "film",
+   "component": "V2Film"
+  },
+  "s3a": {
+   "scene": "film",
+   "component": "V2Film"
+  },
+  "s3b": {
+   "scene": "film",
+   "component": "V2Film"
+  },
+  "s4a": {
+   "scene": "film",
+   "component": "V2Film"
+  },
+  "s4b": {
+   "scene": "film",
+   "component": "V2Film"
+  },
+  "s4c": {
+   "scene": "film",
+   "component": "V2Film"
+  },
+  "s5a": {
+   "scene": "film",
+   "component": "V2Film"
+  },
+  "s5b": {
+   "scene": "film",
+   "component": "V2Film"
+  },
+  "s6a": {
+   "scene": "film",
+   "component": "V2Film"
+  },
+  "s6b": {
+   "scene": "film",
+   "component": "V2Film"
+  }
+ },
+ "captions": true,
+ "tag": "ILLUSTRATION",
+ "grade": {
+  "warmth": 0.03,
+  "vignette": 0.4,
+  "grain": 0.035,
+  "bloom": 0.3
+ }
+}

@@ -1,0 +1,178 @@
+{
+ "scenes": {
+  "lab": {
+   "set": "office",
+   "set_args": {},
+   "actors": [],
+   "props": [
+    {
+     "id": "k",
+     "type": "chip",
+     "x": -400,
+     "y": -400,
+     "args": {
+      "text": "K"
+     }
+    }
+   ],
+   "events": [
+    {
+     "prop": "k",
+     "act": "show",
+     "at": {
+      "line": "l1",
+      "word": "Fairbanks-area"
+     }
+    },
+    {
+     "prop": "k",
+     "act": "show",
+     "at": {
+      "line": "l1",
+      "word": "rose"
+     }
+    },
+    {
+     "prop": "k",
+     "act": "show",
+     "at": {
+      "line": "l1",
+      "word": "fell"
+     }
+    },
+    {
+     "prop": "k",
+     "act": "show",
+     "at": {
+      "line": "l2",
+      "word": "fifteen"
+     }
+    },
+    {
+     "prop": "k",
+     "act": "show",
+     "at": {
+      "line": "l3",
+      "word": "shifts"
+     }
+    },
+    {
+     "prop": "k",
+     "act": "show",
+     "at": {
+      "line": "l4",
+      "word": "changes"
+     }
+    },
+    {
+     "prop": "k",
+     "act": "show",
+     "at": {
+      "line": "l4",
+      "word": "dominate"
+     }
+    },
+    {
+     "prop": "k",
+     "act": "show",
+     "at": {
+      "line": "l5",
+      "word": "continuous"
+     }
+    },
+    {
+     "prop": "k",
+     "act": "show",
+     "at": {
+      "line": "l5",
+      "word": "September"
+     }
+    },
+    {
+     "prop": "k",
+     "act": "show",
+     "at": {
+      "line": "l2",
+      "word": "two"
+     }
+    },
+    {
+     "prop": "k",
+     "act": "show",
+     "at": {
+      "line": "l3",
+      "word": "radians"
+     }
+    },
+    {
+     "prop": "k",
+     "act": "show",
+     "at": {
+      "line": "l1",
+      "word": "refreeze"
+     }
+    }
+   ]
+  }
+ },
+ "shots": {
+  "s1a": {
+   "scene": "lab",
+   "component": "V144Ground",
+   "angle": "front"
+  },
+  "s1b": {
+   "scene": "lab",
+   "component": "V144Ground",
+   "angle": "front"
+  },
+  "s1c": {
+   "scene": "lab",
+   "component": "V144Ground",
+   "angle": "front"
+  },
+  "s2a": {
+   "scene": "lab",
+   "component": "V144Paper",
+   "angle": "front"
+  },
+  "s2b": {
+   "scene": "lab",
+   "component": "V144Months",
+   "angle": "front"
+  },
+  "s3a": {
+   "scene": "lab",
+   "component": "V144Field",
+   "angle": "front"
+  },
+  "s3b": {
+   "scene": "lab",
+   "component": "V144Sources",
+   "angle": "front"
+  },
+  "s4a": {
+   "scene": "lab",
+   "component": "V144Ground",
+   "angle": "front"
+  },
+  "s5a": {
+   "scene": "lab",
+   "component": "V144Ground",
+   "angle": "front"
+  },
+  "s5b": {
+   "scene": "lab",
+   "component": "V144Ground",
+   "angle": "front"
+  }
+ },
+ "captions": true,
+ "tag": "ILLUSTRATION",
+ "grade": {
+  "warmth": 0.04,
+  "vignette": 0.45,
+  "grain": 0.04,
+  "bloom": 0.35
+ }
+}

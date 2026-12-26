@@ -3,7 +3,7 @@
  "edition": "2026-12-25-velocity-1",
  "fps": 30,
  "proposition": "At home, two flags fail an Alaska DMV test, mostly raised by AI, and now a person can review why.",
- "payoff_frame": "The bid card at JAN 4, 2027 over the strip of webcam photos with two lowered flags.",
+ "payoff_frame": "The office wall at JAN 4, 2027 and 2 PM, bids going in, over the strip of webcam photos with two lowered flags.",
  "hook_question": "Who decides an at home DMV test failed?",
  "hook_answered_at_s": 19.48,
  "voice": {
@@ -63,7 +63,7 @@
       {
        "shot_id": "s1a",
        "start_s": 0.0,
-       "duration_s": 1.64,
+       "duration_s": 1.18,
        "purpose": "Opens on the two flags that decide an at home test.",
        "what_the_viewer_sees": "Two flag poles over a strip of webcam photos; both pennants snap up on violations.",
        "what_it_adds_beyond_the_words": "A strip of webcam photos under two empty flag poles, the record a flag is raised on.",
@@ -75,6 +75,11 @@
        },
        "characters": [],
        "props_and_labels": [
+        {
+         "id": "lbl-two",
+         "carries_words": "Two violations",
+         "text_on_screen": "TWO VIOLATIONS"
+        },
         {
          "id": "lbl-test",
          "carries_words": "DMV test",
@@ -96,8 +101,8 @@
       },
       {
        "shot_id": "s1b",
-       "start_s": 1.64,
-       "duration_s": 1.64,
+       "start_s": 1.18,
+       "duration_s": 2.46,
        "purpose": "Puts the stake on a real person at a kitchen table in Alaska.",
        "what_the_viewer_sees": "Over the shoulder of a test taker at a kitchen table, a red FAIL stamp slams onto the laptop.",
        "what_it_adds_beyond_the_words": "A kitchen window onto spruce and mountains, the laptop question screen, the knowledge test name.",
@@ -150,8 +155,8 @@
       },
       {
        "shot_id": "s1c",
-       "start_s": 3.28,
-       "duration_s": 4.1,
+       "start_s": 3.64,
+       "duration_s": 3.28,
        "purpose": "Shows the rule comes from the state's own written amendment.",
        "what_the_viewer_sees": "Amendment One on paper; the automatic failure sentence highlights, then a red DEC 23 stamp lands.",
        "what_it_adds_beyond_the_words": "The amendment's own sentence on paper and the Department of Administration letterhead.",
@@ -167,7 +172,7 @@
          "id": "lbl-amend",
          "carries_words": "DMV test",
          "text_on_screen": "AMENDMENT ONE",
-         "at_s": 3.6999999999999997
+         "at_s": 3.85
         },
         {
          "id": "lbl-dec",
@@ -211,7 +216,7 @@
      "shots": [
       {
        "shot_id": "s2a",
-       "start_s": 7.38,
+       "start_s": 6.92,
        "duration_s": 2.46,
        "purpose": "Shows the watcher is the laptop camera, not a person.",
        "what_the_viewer_sees": "Extreme close on the laptop webcam; the lens focuses and its red recording light ignites on recorded.",
@@ -257,31 +262,36 @@
       },
       {
        "shot_id": "s2b",
-       "start_s": 9.84,
+       "start_s": 9.38,
        "duration_s": 1.64,
-       "purpose": "Weighs machine watching against human watching.",
-       "what_the_viewer_sees": "A balance with a webcam on one pan and a person on the other tips toward the webcam.",
-       "what_it_adds_beyond_the_words": "A balance beam weighing a webcam against a person.",
+       "purpose": "Shows who is watching at the kitchen table, and who is not.",
+       "what_the_viewer_sees": "Reverse angle across the kitchen table: the webcam's amber view cone holds the test taker, and on human a light finds the empty chair beside the table.",
+       "what_it_adds_beyond_the_words": "No proctor sits beside an at home test taker: the chair is empty and the camera's view cone does the watching.",
        "action": {
-        "who": "balance beam",
-        "verb": "tips toward the webcam",
+        "who": "light",
+        "verb": "finds the empty chair",
         "peak_s": 10.26,
         "peak_word": "human"
        },
        "characters": [],
-       "props_and_labels": [],
+       "props_and_labels": [
+        {
+         "id": "chair",
+         "carries_words": "a human person"
+        }
+       ],
        "camera": {
-        "angle": "medium",
+        "angle": "reverse",
         "move": "hold",
-        "motivated_by": "Let the beam do the moving.",
+        "motivated_by": "The light does the moving.",
         "easing": "ease in out"
        },
-       "carry_into_next_cut": "The heavy webcam pan drops toward the next shot's camera view.",
+       "carry_into_next_cut": "The view cone carries into the camera's own view in the next shot.",
        "transition": "hard cut",
        "sound": [],
        "caption_chunk": "a human person",
        "scene": "film",
-       "framing": "medium"
+       "framing": "reverse"
       }
      ]
     }
@@ -305,11 +315,11 @@
      "shots": [
       {
        "shot_id": "s3a",
-       "start_s": 11.48,
-       "duration_s": 0.82,
+       "start_s": 11.02,
+       "duration_s": 1.64,
        "purpose": "Shows what the camera keeps: a still photo, not a recording.",
        "what_the_viewer_sees": "The webcam's view of the test taker freezes with a white flash into a bordered still photo.",
-       "what_it_adds_beyond_the_words": "The webcam's own view of the kitchen and a still photo frame, static images only.",
+       "what_it_adds_beyond_the_words": "The webcam's own view of the kitchen and a still photo frame, static images only, no recording badge.",
        "action": {
         "who": "webcam",
         "verb": "snaps a still photo",
@@ -353,8 +363,8 @@
       },
       {
        "shot_id": "s3b",
-       "start_s": 12.3,
-       "duration_s": 4.1,
+       "start_s": 12.66,
+       "duration_s": 3.64,
        "purpose": "Turns the photos into a timeline where a flag can land.",
        "what_the_viewer_sees": "A strip of still photos runs left, a bracket marks the spacing, and an amber flag plants on one frame.",
        "what_it_adds_beyond_the_words": "The spacing bracket between photos and an amber warning flag, the first strike.",
@@ -387,7 +397,7 @@
          "id": "lbl-warn",
          "carries_words": "answer the questions",
          "text_on_screen": "WARNING",
-         "at_s": 16.048
+         "at_s": 15.623999999999999
         }
        ],
        "camera": {
@@ -426,8 +436,8 @@
      "shots": [
       {
        "shot_id": "s4a",
-       "start_s": 16.4,
-       "duration_s": 1.64,
+       "start_s": 16.3,
+       "duration_s": 2.1,
        "purpose": "Lands the second flag, the one that fails the test.",
        "what_the_viewer_sees": "Close on two frames; a red flag slams onto the second frame beside the amber one.",
        "what_it_adds_beyond_the_words": "The red second flag beside the amber first one and the automatic failure label.",
@@ -481,8 +491,8 @@
       },
       {
        "shot_id": "s4b",
-       "start_s": 18.04,
-       "duration_s": 4.1,
+       "start_s": 18.4,
+       "duration_s": 3.28,
        "purpose": "Shows the new possible step: a person can look at why.",
        "what_the_viewer_sees": "A dotted loop draws from the red flagged frame to a reviewer's monitor; the reviewer turns to it.",
        "what_it_adds_beyond_the_words": "A dotted, optional loop to a reviewer's screen, and that this review is new in Amendment One.",
@@ -548,14 +558,14 @@
      "shots": [
       {
        "shot_id": "s5a",
-       "start_s": 22.14,
-       "duration_s": 2.46,
-       "purpose": "Shows how many sessions this rule reaches.",
-       "what_the_viewer_sees": "From overhead a grid of tiny laptop tiles fills in a wave across the frame.",
-       "what_it_adds_beyond_the_words": "A grid of test sessions filling in, illustrative, not to scale.",
+       "start_s": 21.68,
+       "duration_s": 1.64,
+       "purpose": "Shows that the reviewed session is one of many the rule reaches.",
+       "what_the_viewer_sees": "The camera cranes up off the reviewer's flagged screen until it is one laptop tile in a field of sessions lighting up in a wave.",
+       "what_it_adds_beyond_the_words": "The reviewed session is one tile among many, so the review answer reaches every session the state counts; illustrative, not to scale.",
        "action": {
         "who": "laptop tiles",
-        "verb": "fill the grid in a wave",
+        "verb": "light up in a wave",
         "peak_s": 22.604999999999997,
         "peak_word": "counts"
        },
@@ -570,11 +580,11 @@
        "camera": {
         "angle": "overhead",
         "move": "crane up",
-        "motivated_by": "Rising to see more of the grid.",
+        "motivated_by": "Rising off the one reviewed session to see the whole field.",
         "easing": "ease in out"
        },
-       "carry_into_next_cut": "The filled grid stays behind the number.",
-       "transition": "hard cut",
+       "carry_into_next_cut": "The lit field stays under the number.",
+       "transition": "match cut on the reviewer's screen",
        "sound": [],
        "caption_chunk": "the state counts",
        "scene": "film",
@@ -582,14 +592,14 @@
       },
       {
        "shot_id": "s5b",
-       "start_s": 24.6,
-       "duration_s": 3.28,
-       "purpose": "Pins the exact count the state wrote.",
-       "what_the_viewer_sees": "The whole number 9,645 lands at once over the dimmed grid, then the year tag joins under it.",
-       "what_it_adds_beyond_the_words": "The year tag and the knowledge test type under the exact figure.",
+       "start_s": 23.32,
+       "duration_s": 4.1,
+       "purpose": "Pins the exact count the state wrote on a living field of sessions.",
+       "what_the_viewer_sees": "Rows of laptop sessions roll up the frame, each screen flashing as its webcam photo is taken, and 9,645 lands whole above them.",
+       "what_it_adds_beyond_the_words": "The sessions keep running and photographing under the figure, plus the year tag and the knowledge test type.",
        "action": {
         "who": "9,645 figure",
-        "verb": "lands over the grid",
+        "verb": "lands above the rolling sessions",
         "peak_s": 24.71,
         "peak_word": "five"
        },
@@ -613,12 +623,12 @@
         }
        ],
        "camera": {
-        "angle": "close",
-        "move": "hold",
-        "motivated_by": "The number is the subject.",
+        "angle": "medium",
+        "move": "slow push in",
+        "motivated_by": "Closer to the field as the count lands.",
         "easing": "ease in out"
        },
-       "carry_into_next_cut": "The year tag hands off to the calendar.",
+       "carry_into_next_cut": "The rolling rows fold toward the calendar wall.",
        "transition": "cut on action",
        "sound": [
         {
@@ -630,9 +640,10 @@
          "gain_db": -26
         }
        ],
-       "caption_chunk": "online tests",
+       "caption_chunk": "9,645 online tests",
        "scene": "film",
-       "framing": "close"
+       "framing": "medium",
+       "hold": "the field of sessions keeps running while the count lands"
       }
      ]
     }
@@ -657,11 +668,11 @@
      "shots": [
       {
        "shot_id": "s6a",
-       "start_s": 27.88,
-       "duration_s": 0.82,
-       "purpose": "Crosses out the old deadline the amendment replaced.",
-       "what_the_viewer_sees": "A calendar page reading DEC 29 gets a red strike line across it.",
-       "what_it_adds_beyond_the_words": "The old December 29th deadline, struck.",
+       "start_s": 27.42,
+       "duration_s": 1.64,
+       "purpose": "Crosses out the old deadline and tears it off the wall.",
+       "what_the_viewer_sees": "A wall calendar page reading DEC 29 gets a red strike line, then tears off its nail and falls.",
+       "what_it_adds_beyond_the_words": "The old December 29th bid deadline, struck and torn away.",
        "action": {
         "who": "red strike line",
         "verb": "crosses out the old date",
@@ -684,11 +695,11 @@
        "camera": {
         "angle": "insert",
         "move": "hold",
-        "motivated_by": "The strike is the event.",
+        "motivated_by": "The strike and the tear are the events.",
         "easing": "ease in out"
        },
-       "carry_into_next_cut": "The struck page flips into the new card.",
-       "transition": "match cut on the date",
+       "carry_into_next_cut": "The falling page carries into the wide office wall.",
+       "transition": "hard cut",
        "sound": [],
        "caption_chunk": "the next step",
        "scene": "film",
@@ -696,13 +707,13 @@
       },
       {
        "shot_id": "s6b",
-       "start_s": 28.7,
-       "duration_s": 5.75,
-       "purpose": "Pays off on the new date: bids are due January 4th, 2027.",
-       "what_the_viewer_sees": "The bid card flips to JAN 4, 2027 and holds over the strip of photos with two lowered flags.",
-       "what_it_adds_beyond_the_words": "The 2 PM Alaska Time cutoff and the strip of photos the next vendor will run.",
+       "start_s": 29.06,
+       "duration_s": 5.39,
+       "purpose": "Pays off on the new date: bids to run these tests are due January 4th, 2027.",
+       "what_the_viewer_sees": "On the office wall the calendar flips to JAN 4, 2027, the clock hand sweeps to two, and sealed bid envelopes travel into the BIDS DUE box over the strip of photos with two lowered flags.",
+       "what_it_adds_beyond_the_words": "The 2 PM Alaska Time cutoff on the clock, and sealed bids to run these same webcam tests going in.",
        "action": {
-        "who": "bid card",
+        "who": "wall calendar",
         "verb": "flips to the new date",
         "peak_s": 29.48,
         "peak_word": "4th"
@@ -715,14 +726,20 @@
          "text_on_screen": "JAN 4, 2027"
         },
         {
+         "id": "lbl-box",
+         "carries_words": "bids to run these tests are due",
+         "text_on_screen": "BIDS DUE",
+         "at_s": 31.270000000000003
+        },
+        {
          "id": "lbl-time",
          "carries_words": "bids to run these tests are due",
          "text_on_screen": "2 PM ALASKA TIME",
-         "at_s": 31.23
+         "at_s": 32.739999999999995
         }
        ],
        "camera": {
-        "angle": "medium",
+        "angle": "wide",
         "move": "hold",
         "motivated_by": "Payoff hold, no camera move.",
         "easing": "ease in out"
@@ -741,7 +758,7 @@
        ],
        "caption_chunk": "when bids are due",
        "scene": "film",
-       "framing": "medium",
+       "framing": "wide",
        "hold": "payoff hold on the new bid date"
       }
      ]
@@ -751,67 +768,71 @@
  ],
  "music": {
   "track_id": "reatch_funk_city",
+  "title": "Funk City",
   "in_at_frame": 0,
-  "ending": "The bed plays to the last frame (the track is too short for its real ending).",
+  "ending": "The track's real ending lands on the last frame.",
   "edits_on_downbeats": true,
   "bpm": 73.2,
-  "skip_s": 59.55,
-  "fade_s": 3.0,
-  "drop_at_s": 18.86,
-  "real_ending": false,
+  "skip_s": 242.05,
+  "fade_s": 0.12,
+  "drop_at_s": null,
+  "real_ending": true,
   "beats": [
-   0.0,
-   0.82,
-   1.64,
-   2.46,
-   3.28,
-   4.1,
-   4.92,
-   5.74,
-   6.56,
-   7.38,
-   8.2,
-   9.02,
-   9.84,
-   10.66,
-   11.48,
-   12.3,
-   13.12,
-   13.94,
-   14.76,
-   15.58,
-   16.4,
-   17.22,
-   18.04,
-   18.86,
-   19.68,
-   20.5,
-   21.32,
-   22.14,
-   22.96,
-   23.78,
-   24.6,
-   25.42,
-   26.24,
-   27.06,
-   27.88,
-   28.7,
-   29.52,
-   30.34,
-   31.16,
-   31.98
+   0.36,
+   1.18,
+   2.0,
+   2.82,
+   3.64,
+   4.46,
+   5.28,
+   6.1,
+   6.92,
+   7.74,
+   8.56,
+   9.38,
+   10.2,
+   11.02,
+   11.84,
+   12.66,
+   13.48,
+   14.3,
+   15.12,
+   15.94,
+   16.76,
+   17.58,
+   18.4,
+   19.22,
+   20.04,
+   20.86,
+   21.68,
+   22.5,
+   23.32,
+   24.14,
+   24.96,
+   25.78,
+   26.6,
+   27.42,
+   28.24,
+   29.06,
+   29.88,
+   30.7,
+   31.52,
+   32.34,
+   33.16,
+   33.98
   ],
   "downbeats": [
-   2.46,
-   5.74,
-   9.02,
-   12.3,
-   15.58,
-   18.86,
-   22.14,
-   25.42,
-   28.7,
-   31.98
+   0.36,
+   3.64,
+   6.92,
+   10.2,
+   13.48,
+   16.76,
+   20.04,
+   23.32,
+   26.6,
+   29.88,
+   33.16
   ]
  },
  "ending": {

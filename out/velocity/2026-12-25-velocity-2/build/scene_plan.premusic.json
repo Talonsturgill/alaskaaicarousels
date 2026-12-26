@@ -84,7 +84,7 @@
          "what": "pin drop on the locator map",
          "at_s": 0.3,
          "why": "The place lands first.",
-         "gain_db": -26
+         "gain_db": -34
         }
        ],
        "caption_chunk": "Nome, Alaska",
@@ -213,7 +213,7 @@
          "id": "lbl-arc",
          "carries_words": "deep learning detector",
          "text_on_screen": "ARCGIS PRO",
-         "at_s": 8.87
+         "at_s": 8.686
         }
        ],
        "camera": {
@@ -336,7 +336,7 @@
          "what": "box snap tick",
          "at_s": 12.254,
          "why": "The detector's first box is its job done.",
-         "gain_db": -26
+         "gain_db": -34
         }
        ],
        "caption_chunk": "it maps the ponds",
@@ -436,10 +436,10 @@
          "what": "needle stop pop",
          "at_s": 18.365,
          "why": "The exact score lands.",
-         "gain_db": -26
+         "gain_db": -34
         }
        ],
-       "caption_chunk": "F1 of 0.70",
+       "caption_chunk": "F1 0.70",
        "scene": "film",
        "framing": "close"
       },
@@ -478,7 +478,7 @@
        "carry_into_next_cut": "The gap between the needles points to the missed ponds.",
        "transition": "hard cut",
        "sound": [],
-       "caption_chunk": "0.88 precision",
+       "caption_chunk": "vs 0.88 precision",
        "scene": "film",
        "framing": "medium"
       },
@@ -530,7 +530,7 @@
          "what": "soft miss beep",
          "at_s": 22.165,
          "why": "A pond the detector did not find.",
-         "gain_db": -26
+         "gain_db": -34
         }
        ],
        "caption_chunk": "misses some ponds",
@@ -666,7 +666,7 @@
         {
          "id": "card-j",
          "carries_words": "Journal of Water and Climate Change",
-         "text_on_screen": "J. WATER AND CLIMATE CHANGE"
+         "text_on_screen": "JOURNAL OF WATER AND CLIMATE CHANGE"
         }
        ],
        "camera": {
@@ -685,7 +685,7 @@
       {
        "shot_id": "s6b",
        "start_s": 30.6,
-       "duration_s": 2.91,
+       "duration_s": 4.25,
        "purpose": "Pays off on the outlined Nome tile with the publication date.",
        "what_the_viewer_sees": "Back on frame 0's overhead Nome tile, every found pond boxed and two left unmarked; a DEC 23 stamp lands.",
        "what_it_adds_beyond_the_words": "The whole tile as the detector left it, honest misses included, dated by the paper.",
@@ -705,6 +705,12 @@
         {
          "id": "map-loc",
          "carries_words": "Journal"
+        },
+        {
+         "id": "cite",
+         "carries_words": "the paper ran",
+         "text_on_screen": "PUBLISHED ONLINE",
+         "at_s": 32.198
         }
        ],
        "camera": {
@@ -722,7 +728,7 @@
          "what": "date stamp hit",
          "at_s": 30.836,
          "why": "The answer lands on its date.",
-         "gain_db": -26
+         "gain_db": -34
         }
        ],
        "caption_chunk": "December 23rd",
@@ -736,16 +742,91 @@
   }
  ],
  "music": {
-  "track_id": "tbd",
+  "track_id": "deadman_digi_hartatak_drummo",
   "in_at_frame": 0,
-  "ending": "real ending",
-  "edits_on_downbeats": false
+  "ending": "The track's real ending lands on the last frame.",
+  "edits_on_downbeats": true,
+  "bpm": 90.9,
+  "skip_s": 183.95,
+  "fade_s": 0.12,
+  "drop_at_s": null,
+  "real_ending": true,
+  "beats": [
+   0.43,
+   1.09,
+   1.75,
+   2.41,
+   3.07,
+   3.73,
+   4.39,
+   5.05,
+   5.71,
+   6.37,
+   7.03,
+   7.69,
+   8.35,
+   9.01,
+   9.67,
+   10.33,
+   10.99,
+   11.65,
+   12.31,
+   12.97,
+   13.63,
+   14.29,
+   14.95,
+   15.61,
+   16.27,
+   16.93,
+   17.59,
+   18.25,
+   18.91,
+   19.57,
+   20.23,
+   20.89,
+   21.55,
+   22.21,
+   22.87,
+   23.53,
+   24.19,
+   24.85,
+   25.51,
+   26.17,
+   26.83,
+   27.49,
+   28.15,
+   28.81,
+   29.47,
+   30.13,
+   30.79,
+   31.45,
+   32.11,
+   32.77,
+   33.43,
+   34.09,
+   34.75
+  ],
+  "downbeats": [
+   1.09,
+   3.73,
+   6.37,
+   9.01,
+   11.65,
+   14.29,
+   16.93,
+   19.57,
+   22.21,
+   24.85,
+   27.49,
+   30.13,
+   32.77
+  ]
  },
  "ending": {
   "last_line_id": "l6",
   "loops_to_frame_0": "The overhead Nome tile, the locator map and the Nome pin return to frame 0's framing."
  },
- "length_s": 33.51,
+ "length_s": 34.85,
  "key_idea_metaphors": {
   "candidates": [
    "a scan frame boxing ponds on the tile",

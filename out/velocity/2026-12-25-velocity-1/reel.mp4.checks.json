@@ -1,5 +1,5 @@
 {
- "sha256": "789d3cb8f494f4e44c971c5e7d4773d567dda8ce38bb480ad97a2be442fa3be9",
+ "sha256": "452a7cd46e998a08711396c3358d0e6f3998281ed9ee355567204c8dee884310",
  "sound_check": {
   "check": "sound_check",
   "version": 3,
@@ -8,32 +8,32 @@
   "verdict": "pass",
   "failures": [],
   "measurements": {
-   "seconds": 34.47,
+   "seconds": 34.45,
    "integrated_lufs": -16.0,
    "lra": 1.4,
    "true_peak_dbtp": -1.5,
    "narrated": true,
    "lufs_target": -16.0,
-   "short_term_max_lufs": -14.5,
-   "first_second_lufs": -15.7,
-   "first_1_5_seconds_lufs": -15.0,
+   "short_term_max_lufs": -15.3,
+   "first_second_lufs": -15.3,
+   "first_1_5_seconds_lufs": -15.5,
    "longest_silence_seconds": 0.0,
    "voice_map": "voice stem",
-   "voiced_seconds": 30.28,
+   "voiced_seconds": 30.3,
    "voiced_span": [
-    0.4,
+    0.24,
     33.04
    ],
-   "bed_first_80_lufs": -19.0,
-   "bed_last_20_lufs": -19.4,
-   "bed_jump_db": -0.5,
+   "bed_first_80_lufs": -18.9,
+   "bed_last_20_lufs": -19.2,
+   "bed_jump_db": -0.3,
    "bed_read_from": "quietest tenth",
-   "voice_stem_matched_seconds": 30.28,
-   "voice_lufs_while_speaking": -15.8,
-   "music_lufs_while_speaking": -37.0,
-   "voice_over_music_db": 21.2,
-   "music_in_pauses_lufs": -44.4,
-   "pause_music_under_voice_db": 28.6
+   "voice_stem_matched_seconds": 30.3,
+   "voice_lufs_while_speaking": -15.9,
+   "music_lufs_while_speaking": -37.7,
+   "voice_over_music_db": 21.8,
+   "music_in_pauses_lufs": -48.1,
+   "pause_music_under_voice_db": 32.2
   },
   "thresholds": {
    "lufs": [
@@ -62,29 +62,29 @@
   "measurements": {
    "seconds_sampled": 34.5,
    "samples": 69,
-   "mean_frame_change": 8.63,
-   "mean_change_after_pan_zoom": 9.25,
-   "cuts": 12,
+   "mean_frame_change": 9.84,
+   "mean_change_after_pan_zoom": 10.59,
+   "cuts": 13,
    "compositions": 10,
    "composition_seconds": [
-    1.5,
-    2.0,
-    4.0,
+    2.5,
+    3.5,
     2.5,
     1.5,
-    5.5,
+    1.5,
+    6.0,
+    3.0,
     4.0,
     1.5,
-    3.5,
-    6.5
+    5.5
    ],
-   "dominant_share": 0.188,
-   "live_motion_median": 0.056,
-   "live_motion_mean": 0.0684,
+   "dominant_share": 0.174,
+   "live_motion_median": 0.0595,
+   "live_motion_mean": 0.0944,
    "black_seconds": 0.0,
    "opening_first_frame_black": false,
-   "opening_first_second_motion": 0.0421,
-   "opening_live_motion_median": 0.0591
+   "opening_first_second_motion": 1.0,
+   "opening_live_motion_median": 0.0513
   },
   "thresholds": {
    "min_compositions": 3,

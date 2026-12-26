@@ -1,0 +1,86 @@
+{
+ "stage": "cut",
+ "cut_round": 2,
+ "video": "out/velocity/2026-12-25-velocity-2/reel.mp4",
+ "sha256": "edc4c7a264aab449ef43b826c2fe9b8d329b34d67933e03317933e63ba4b55b3",
+ "voice_only_sha256": null,
+ "voice_only": null,
+ "square_sha256": "369b5d8905b3f628d432e6ea2a489faf902658236f55ac0b3c3f46cfba4a6a5d",
+ "square": "out/velocity/2026-12-25-velocity-2/reel_square.mp4",
+ "plan_sha": "b398e87226e51de07299687270e15a2ca9d16846a1a9a3478907ed5b8d7b0b3d",
+ "voice_sha": "728ae03d74c4d895342fb940509cb6cfef81e7b8b4b1d6c4da8647bcba63408c",
+ "total": 78,
+ "bar": 85,
+ "hard_fails": [
+  "A9",
+  "T4",
+  "T5"
+ ],
+ "transcript_match": 0.943,
+ "fixes": [
+  {
+   "rule": "A9",
+   "problem": "judge hard fail A9: The track has no real ending: plan music.real_ending false and fade_s 2.48, so the bed fades a sustained section (bed_jump_db -10.7)",
+   "route": "remix",
+   "fix": "remix the sound (bed from frame 0, voice 18 LU over the music and at least 10 over it between the lines, -16 LUFS, real ending) and render again"
+  },
+  {
+   "rule": "T4",
+   "problem": "judge hard fail T4: The text of the PONDS SIGNAL PERMAFROST MELT label starts at about x 89, left of x 120. PRECISION on the right gauge ends at about x 918, right of x 900",
+   "route": "retime",
+   "fix": "re-time the named shots, captions or effects to the word times and render again"
+  },
+  {
+   "rule": "T5",
+   "problem": "judge hard fail T5: The ILLUSTRATION tag's letters are about 16 px tall (y 262 to 278), under 48 px. The key numbers 0.70 and 0.88 in f0628.png have caps about 54 px tall (y 838 to 892), under the 90 px floor for key numbers",
+   "route": "retime",
+   "fix": "re-time the named shots, captions or effects to the word times and render again"
+  },
+  {
+   "rule": "hook_test",
+   "problem": "judge: no on Passes all four hook-test questions (Words 0.15 to 3.0s are 'Nome, Alaska, thaw ponds from 2012 to': questions 1, 3 and 4 pass (f0021.png at 0.7s shows the Nome tile and locator pin, f0060.png at 2.0s shows a pond close-up), but question 2 fails because no stake for an Alaskan comes before 'infrastructure risk' at 27.2s)",
+   "route": "plan",
+   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
+  },
+  {
+   "rule": "links_but_therefore",
+   "problem": "judge: no on Every link BUT or THEREFORE (Beat b5 to b6 is marked THEREFORE, but 'So the paper ran December 23rd' at 28.97s is not caused by 'the authors call this tracking crucial'. It is an 'and then' under a 'So')",
+   "route": "beats",
+   "fix": "rebreak the story (round 1): five to eight beats linked by BUT or THEREFORE, then re-voice and replan"
+  },
+  {
+   "rule": "sound_off_ease",
+   "problem": "judge: no on Sound-off test passes with ease, not barely (Muted, the miss doesn't read. In f0677.png at 22.567s the red-ringed 'missed' pond sits inside teal corner brackets (x 675 to 945, y 485 to 755) that look like the found-pond boxes. In f0855.png at 28.5s the permafrost layer is drawn as grey water under icicles)",
+   "route": "plan",
+   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
+  },
+  {
+   "rule": "downbeats_real_ending",
+   "problem": "judge: no on Music edits on downbeats and a real ending (The cuts are on the 96.8 bpm grid, but plan music.real_ending is false and fade_s is 2.48: Sankalpa Trailhead fades out a sustained section (bed_last_20_lufs -29.8 against bed_first_80 -19.1))",
+   "route": "remix",
+   "fix": "remix the sound (bed from frame 0, voice 18 LU over the music and at least 10 over it between the lines, -16 LUFS, real ending) and render again"
+  },
+  {
+   "rule": "pace_pause",
+   "problem": "judge: no on Voice pace 160 to 185 wpm with a pause before the payoff (81 words from 0.15 to 33.51s is about 146 wpm, under the 160 floor (voice_timing.json). The 0.7s pause before l6 is present)",
+   "route": "voice",
+   "fix": "rewrite and re-voice the line (round 2), relock the word times, then replan its shots"
+  }
+ ],
+ "pass": false,
+ "review_round": 2,
+ "at": "2026-12-26T08:46:16Z",
+ "released_why": "review reached ten percent of the run's spend, or a film round reached it less the deck flow critic's reserve (owner, December 10th, 2026; reserve 2026-12-24)",
+ "released_at_cap": true,
+ "released": {
+  "video": "out/velocity/2026-12-25-velocity-2/reel.mp4",
+  "sha256": "edc4c7a264aab449ef43b826c2fe9b8d329b34d67933e03317933e63ba4b55b3",
+  "voice_only": null,
+  "voice_only_sha256": null,
+  "square": "out/velocity/2026-12-25-velocity-2/reel_square.mp4",
+  "square_sha256": "369b5d8905b3f628d432e6ea2a489faf902658236f55ac0b3c3f46cfba4a6a5d",
+  "total": 0,
+  "hard_fails": []
+ },
+ "next": "passed"
+}

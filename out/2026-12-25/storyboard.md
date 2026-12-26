@@ -10,7 +10,7 @@
 - **Continuity system.** Four devices, none on the forbidden list.
   1. PANORAMA SPINE (TIME-SLICE). One 7,560 px stretch of Interior black spruce muskeg [design], locked ground camera, horizon y 790 on every frame. Terrain profile, spruce positions, tussock positions and season state are pure functions of global x, gx = (slide - 1) x 1080 + local x. Season state s(gx) plateaus over each frame's centre and blends only within 120 px of each cut. The seasons run in order only; the panorama encodes no duration (stamped on 06).
   2. MOTIF EVOLUTION, THE TRUE 0.12 RADIAN WEDGE. Two tapered ink rays from one vertex, opening at exactly 0.12 rad, filled gold #FFC72C at 0.45 alpha with a 2 px gold edge. A flat overlay in screen space, never in perspective, so the angle on the page is the true angle.
-  3. EDGE-TEASE. 01's wedge (vertex global (96, 1196), radius 1,700 [design]) leaves 01's right edge 118 px open and its arc lands on 02 at local x 704 to 716, y 992 to 1196. Each later frame lets one panorama element cross its right cut whole (a tussock on 02, a hummock on 03, a fireweed stalk on 04, the ice rim on 05, the moose trail on 06).
+  3. EDGE-TEASE. 01's wedge (vertex global (96, 1196), radius 1,700 [design]) leaves 01's right edge 118 px open and its arc lands on 02 at local x 704 to 716, y 992 to 1196. Each later frame lets one panorama element cross its right cut whole (a tussock on 02, a hummock on 03, a fireweed stalk on 04, the ice rim on 05, the snow domes on 06).
   4. PALETTE ARC BY SEASON. L* climbs winter to the summer peak (03), falls through freeze-up, ends darkest under aurora (07).
 
 | slide | season (art) | wedge state | tease off the right edge |
@@ -20,7 +20,7 @@
 | 03 | SUMMER, 48.6 deg [design] | one small 0.12 wedge along a hummock crest, radius 600 [design] | the sphagnum hummock |
 | 04 | LATE SUMMER, about 35 deg [design] | two wedges on separate vertices, 0.12 filled, 0.06 outlined and hachured, never nested | a fireweed stalk in seed |
 | 05 | FREEZE-UP, overcast, about 17 deg [design] | collapsed to one gold hairline lying on skim ice, opening 0 | the ice rim and a rimed sedge stem |
-| 06 | FIRST DARK, dusk, under 6 deg [design] | legend size in the card, beside the swing row | the moose trail |
+| 06 | FIRST DARK, dusk, under 6 deg [design] | legend size in the card, beside the swing row | the snow domes |
 | 07 | WINTER AGAIN, aurora night | 01's vertex geometry reopening as an unfilled phantom dash | none (the one permitted dead end) |
 
 - **Variety ledger check (ledger/artwork.json).** Hero structure, last 4: THE CORRECTED CHART (140), THE SCALE DESCENT (141), THE CRANE SHOT ON ONE ROAD (142), THE STUDY MODEL ON A SECTION PLINTH (143). This deck: NEW "THE FIELD YEAR TIME-SLICE", one locked ground-level camera on one stretch of muskeg while the year moves through it left to right; no chart, no descent, no crane move, no model or plinth. Atmosphere, last 3: the ping pool (141), spring glare (142), the model room with one raking north lamp (143). This deck: NEW "THE FIELD YEAR'S SUN", one sun at Fairbanks solar noon due south, its elevation solved per season (1.7 deg in December up to 48.6 deg at midsummer [design]), sky following it. Continuity, last 2: gold marker stake, long shadow from one sun, one crane move (142); route rail, steel to white arc, camera bookend (143). This deck: time-slice panorama spine, the true-angle wedge, element teases, season palette arc; 07 uses 01's wedge vertex but the same locked camera is a spine, not a bookend move. Hook, last 3: error bar first, altitude first, the count of a thing not built. This deck: NEW "THE TRUE-SIZE ANGLE", a unitless number drawn at its true angle as the cover image. Palette, last 3: sediment under sound, snowblind and shadow blue, study white on inlet slate. This deck: NEW "BLACK SPRUCE FIELD YEAR". Type, last 2: Fraunces wght 560 SOFT 0 + Space Grotesk + JBM (142); Archivo wdth 112 + JBM (143). This deck: Fraunces opsz 144 wght 440 SOFT 100 WONK 0 + Bricolage Grotesque, JetBrains Mono only on the two brand fixtures (breaks the four-deck mono habit). Ground: mixed by season, dark 01, 06, 07, light 02 to 05.
@@ -50,12 +50,12 @@
 | slide | primary mark-making | largest object, and how it is modelled |
 |---|---|---|
 | 01 | carved snow surface with painted bough masses | the near black spruce, filled drooping bough masses rim lit by a 1.7 degree sun, snow caps on upper faces, lilac tree-well hollow with a contact shadow at the foot |
-| 02 | mirrored-sky meltwater reflection with tapered-ribbon leaves | the cotton-grass tussock cluster, straw pedestals lit on the sun side with a dark wet waterline ring and a broken reflection in the pool |
+| 02 | mirrored-sky meltwater reflection with tapered-ribbon leaves | the cotton-grass tussock cluster, low domed straw mounds lit on the sun side, every leaf rooted on the mound, each mirrored about its waterline in the pool |
 | 03 | akengrave swelled-line engraving of the sedge lay | the flowering sphagnum hummock, red and green cushion modelled lit crown to shaded base with a multiply contact gradient |
 | 04 | seeded hachure over the late-summer meadow | the fireweed stand in seed, crimson leaf masses with lit and lee faces, silky coma backlit, grass-clump contact shading at the stalk bases |
 | 05 | transmitted light through new black ice | the skim-iced muskeg pool, dark transmission graded by depth with trapped bubbles, a radial crack, rimed stems and occlusion rings |
-| 06 | carved snow surface with a receding moose trail | the snowpack and moose trail, postholes with lilac lee shadow inside each, drag marks, the trail receding in perspective over the mid plane |
-| 07 | aurora veil glow with rim-lit silhouettes | the hoarfrosted spruce pair, silhouettes edged green by the aurora, rime lit from above, tree-well contact shadows on aurora-lit snow |
+| 06 | carved snow surface with side-lit snow domes | the dusk snowpack, buried-tussock domes side-lit from the sunken sun with a lee face and a cast shadow, saplings in dark tree wells |
+| 07 | aurora veil glow with rim-lit silhouettes | the hoarfrosted spruce pair, silhouettes edged green by the aurora, frost only on the upper bough edges, dark tree-well hollows on pale aurora-lit snow with lilac shade |
 
 Masterful depth frame: 01, multiplane parallax in five planes, the far spruce line fogged toward the alpenglow, mid and near spruce, overlapping near snow hummocks in the foreground and a defocused sapling bleeding off the left edge, the near spruce in a tree well with a contact shadow, the rim light separating every plane. Built first.
 Tonal arc: a dark winter cover on 01 (rose horizon, dark sky), the lit peak on 03 (summer haze, the brightest frame), stepping down through 05's overcast and 06's dusk, the darkest close on 07 (aurora night).
@@ -227,22 +227,22 @@ Per-frame craft checks (plan.md standing weakness): (1) the largest object is bu
 - stamp `REPRESENTATIVE GROUND. SEASONS IN ORDER, NOT A CALENDAR.` [design]
 - counter `06 / 07`, site fixture `alaskaaihq.com`
 3. **Reader takeaway.** Everything on the record in one saveable card, including the honest AI line.
-4. **Layout map.** Headline columns 1 to 8, y 110 to 220. Locator top right x 820 to 1000, y 110 to 290. Rows y 300 to 960, label column x 80 to 360, value column x 380 to 1000, 94 px pitch, hand-ink hairline between rows. Legend wedge beside the swing row at x 900 to 1000. Dusk horizon y 790 sits behind rows 6 and 7 (rows carry a 6 px dusk-sky knockout feather, no plate). Moose trail lower third, receding from (980, 1350) to (520, 1010), crossing the right cut. Focal point the swing row's gold legend at (950, 500), near the upper-right third (720, 450). Eye path: headline, rows top to bottom, the trail, off the right edge. Quiet zone the dusk sky behind the rows.
-4a. **Lower-third treatment.** The bottom band carries the dusk taiga snowpack with the moose trail receding diagonally over the mid plane, deep oval postholes with lilac lee shadow inside each, cloven prints at their bottoms and drag marks between them, snow hummocks overlapping the trail edge and spruce feet in tree wells, so the lowest third is modelled snow carrying depth under the card.
-5. **Depth plan.** Dusk sky #2E3956 to #6C6F8E at the horizon; sun under 6 deg behind the spruce line, faint rose band; far spruce silhouettes; mid snow plane; trail at 3 to 15 m in perspective (posthole size by d = 1384 x 1.6 / (y - 790)); near hummocks; rows and locator; grain. Cues: occlusion (hummocks over trail), scale (postholes shrink with distance), perspective recession, atmosphere at the horizon, lee shadow. Focal plane the rows; the trail at 4 m sharp.
-6. **Continuity device state.** Panorama window gx 5400 to 6480, FIRST DARK plateau. Wedge at legend size, 0.12 rad, radius 90 [design], filled gold, beside the swing row. The moose trail crosses the right cut into 07.
-7. **Technique stack.** Typographic field card set straight on the sky (no plate), hand-ink hairlines (#62 rough double stroke, 1 px, #A9B8C6 at 0.5). Snow: AKSNOW surface, nearEdge bottom, dusk tint. Postholes: ellipses foreshortened by depth, inner lee #8B8AA6 graded to #5E5D7A, lit rim #C9CFE0 1 px; cloven print as two teardrop marks at each bottom [design]; drag marks as tapered ribbons (#59). Locator via aklocator.js: Alaska outline from assets/geo, single Fairbanks dot from ak-gazetteer.json, geo_check.py. AKPOST.grade, gold legend, holdInk.
+4. **Layout map.** Headline columns 1 to 8, y 110 to 220. Locator top right x 820 to 1000, y 110 to 290. Rows y 300 to 960, label column x 80 to 360, value column x 380 to 1000, 94 px pitch, hand-ink hairline between rows. Legend wedge beside the swing row at x 900 to 1000. Dusk horizon y 790 sits behind rows 6 and 7 (rows carry a 6 px dusk-sky knockout feather, no plate). Snow domes in the lower third, side-lit, crossing the right cut. Focal point the swing row's gold legend at (950, 500), near the upper-right third (720, 450). Eye path: headline, rows top to bottom, the domes, off the right edge. Quiet zone the dusk sky behind the rows.
+4a. **Lower-third treatment.** The bottom band carries the dusk taiga snowpack, buried-tussock snow domes side-lit from the sunken sun with a lee face and a cast shadow, overlapping in depth, and sapling feet in dark tree wells (round 3 cut the moose trail: its postholes failed twice), so the lowest third is modelled snow carrying depth under the card.
+5. **Depth plan.** Dusk sky #2E3956 to #6C6F8E at the horizon; sun under 6 deg behind the spruce line, faint rose band; far spruce silhouettes; mid snow plane; snow domes at 3 to 15 m in perspective (dome size by d = 1384 x 1.6 / (y - 790)); near hummocks; rows and locator; grain. Cues: occlusion (near domes over far domes), scale (domes shrink with distance), perspective recession, atmosphere at the horizon, lee shadow. Focal plane the rows; the domes at 4 m sharp.
+6. **Continuity device state.** Panorama window gx 5400 to 6480, FIRST DARK plateau. Wedge at legend size, 0.12 rad, radius 90 [design], filled gold, beside the swing row. The snow domes cross the right cut into 07.
+7. **Technique stack.** Typographic field card set straight on the sky (no plate), hand-ink hairlines (#62 rough double stroke, 1 px, #A9B8C6 at 0.5). Snow: AKSNOW surface, nearEdge bottom, dusk tint. Snow domes: FY.dome, side light from the sunken sun, lee #3E3F66, cast shadow #2A2A50 [design]. Locator via aklocator.js: Alaska outline from assets/geo, single Fairbanks dot from ak-gazetteer.json, geo_check.py. AKPOST.grade, gold legend, holdInk.
 8. **Data-in-art mapping.** Legend wedge exactly 0.12 rad (C03). Every row figure from its claim; no figure drawn as a bar.
 9. **Palette.** Row values #F4F8FF on #3A4562 about 9:1; labels #A9B8C6 on #3A4562 about 5:1 (28 px caps); locator outline #A9B8C6, Fairbanks dot #F4F8FF. Gold only on the legend wedge.
 10. **Type spec.** Headline Fraunces 72 px, fit 64 to 80, one line, max width 720. Row labels Bricolage opsz 12 wdth 75 wght 600 caps 28 px +8% #A9B8C6. Row values Bricolage opsz 24 wdth 88 wght 450 32 px, leading 1.25, max width 600, two lines max per row, tabular numerals. Locator caption Bricolage 600 20 px, data-decorative. Stamp Bricolage 600 caps 20 px, data-decorative, at (80, 1262).
-11. **Iconography/anchor spec.** The card's rows are the anchor. The locator: Alaska outline, Fairbanks (gazetteer GNIS 1401958) dot 7 px, no other label, no station marks. Moose trail reference: Alaska Department of Fish and Game moose species profile and a track guide.
+11. **Iconography/anchor spec.** The card's rows are the anchor. The locator: Alaska outline, Fairbanks (gazetteer GNIS 1401958) dot 7 px, no other label, no station marks.
 12. **Reference intent.** A Rite in the Rain field book page held up against the Interior dusk.
 13. **Risk flags.** Row 7 runs three lines (max width 600, value shortened only by the copywriter, claim wording kept). Rows over the bright horizon band (horizon behind rows 6 and 7 is the dusk band at L* 30 or lower; knockout feather). Postholes read as dots (lee gradient and lit rim).
 14. **Acceptance checklist.**
 - [ ] all seven rows legible at 432 px
 - [ ] the machine learning row says "None in the abstract" and "not peer reviewed"
 - [ ] locator shows only Fairbanks, geo_check passes
-- [ ] postholes shrink with distance and carry lee shadow
+- [ ] snow domes side-lit with a lee face and a cast shadow
 - [ ] no plate behind the rows
 - [ ] gold only on the legend wedge
 
@@ -256,9 +256,9 @@ Per-frame craft checks (plan.md standing weakness): (1) the largest object is bu
 - counter `07 / 07`, site fixture `alaskaaihq.com`
 3. **Reader takeaway.** The record is still running until September 2027, and someone in Alaska should be reading it.
 4. **Layout map.** Ask columns 1 to 9, y 150 to 420 (three lines max). Wordmark and gold brand Polaris at (80, 470 to 520). Aurora veil y 60 to 620 behind and above the ask (values held under the type). Spruce pair left of centre x 300 to 620, y 280 to 1060. Phantom wedge from local (96, 1196), radius 1,700 [design], upper ray to the right edge, label along it at (420, 1120). Focal point the spruce pair against the aurora at (460, 600), near the upper-left third (360, 450). Eye path: ask, wordmark, the spruce, the phantom wedge to the right edge. Quiet zone the night sky under the ask.
-4a. **Lower-third treatment.** The bottom band carries aurora-lit taiga snow, hummocks lit faintly green on their upper faces with lilac-black lee, the spruce pair's tree-well hollows with contact shadows, the moose trail arriving from 06 and ending at x 260, and the phantom wedge laid over the snow, so the lowest third is a modelled night ground.
+4a. **Lower-third treatment.** The bottom band carries aurora-lit taiga snow, hummocks lit faintly green on their upper faces with lilac-black lee, the spruce pair's tree-well hollows with contact shadows, a short line of moose prints in flat snow between the domes, ending at x 260, and the phantom wedge laid over the snow, so the lowest third is a modelled night ground.
 5. **Depth plan.** Polar night #070C18; two aurora veil layers (green first #3CE6B4, upper #7A5FC0 at low alpha) with vertical ray structure; far spruce silhouettes; aurora sky reflected faintly on the snow (pool lit first in #3CE6B4 at 0.08); spruce pair at 9 m rimed; near hummocks; phantom wedge; type; grain. Cues: occlusion, silhouette against a lit sky, scale, contact shadows, light from above (aurora as fill). Focal plane the spruce pair.
-6. **Continuity device state.** Panorama window gx 6480 to 7560, WINTER AGAIN. Wedge reopens as an unfilled phantom dash (#67 phantom, 30 5 6 5 [design], 2 px gold) on 01's local vertex geometry: the next thaw isn't measured yet. The trail ends. No tease.
+6. **Continuity device state.** Panorama window gx 6480 to 7560, WINTER AGAIN. Wedge reopens as an unfilled phantom dash (#67 phantom, 30 5 6 5 [design], 2 px gold) on 01's local vertex geometry: the next thaw isn't measured yet. No tease.
 7. **Technique stack.** Aurora veil (#1): two curtain layers, each 140 vertical rays [design] with a seeded fold curve (seed 20261225, frequency 0.003), additive glow, lower edge sharp, upper edge fading; values masked to L* 25 or less behind measured type rects. Spruce pair from the shared spruce builder with rime (1 px ticks #DDE6EE on upper bough edges) and a 1.5 px green rim #3CE6B4 at 0.6. Snow AKSNOW surface, aurora tint, AKSNOW.contactShadow at each foot. Gold phantom wedge after grade, holdInk last. Brand Polaris glyph 28 px gold, data-decorative.
 8. **Data-in-art mapping.** Phantom wedge angle exactly 0.12 rad (C03), dashed because readings after the paper are not in the record; September 2027 (C05) is text only, no distance encodes it.
 9. **Palette.** Ask #F4F8FF on #070C18 about 18:1 (aurora held under L* 25 behind type, worst case #1B3A40 about 11:1); label #F4F8FF with dark halo. Gold only on the phantom wedge and the brand Polaris.
@@ -291,6 +291,13 @@ Every dossier number or planned element the Phase 7 build and the Phase 8 pre-cr
 | 07 | headline Fraunces, three lines max | 84 px, three lines |
 | 07 | "rime lit from above" | the shared helper's vertical rime ticks are switched off on 07; rime is a blurred low-alpha hoar coat feathered along the upper bough edges, heavier windward. Fix for the sparkle read |
 | all | gold only on the device | unchanged; gold is drawn after AKPOST.grade on every slide, so no holdInk |
+| all | far 120 m spruce plane (FY.farBand) | round 3: one hazed, low-contrast silhouette of ragged spindle crowns on an uneven canopy, a few px above the horizon, fading to nothing below (no strip, no straight top, no triangles, no lower edge). The per-slide forest floor bands under it are removed (01, 02, 06, 07) and 03's farthest plane is now the same band |
+| 01 | snow caps on upper faces | round 3: each cap one level crescent clipped to its own bough tuft, #E9EEF0 falling to #8B8AA6, no dark band or outline (shared spruce builder); a lilac multiply tree-well hollow drawn after the tree shows below and beside each skirt |
+| 02 | straw pedestals with a wet waterline ring and a reflection | round 3: the drum pedestals failed twice and are simplified to low domed straw mounds (FY.cushion dome profile) with every leaf rooted on the mound; reflections mirrored about the waterline; meltwater ripple hairlines removed; snow-remnant wet band now inside each patch (no offset copy) |
+| 03 | hummocks with a multiply contact gradient | round 3: contact pool centred on the base line and drawn first, then a ragged sedge fringe buries each near base; meadow strokes in one lay (no crossed X), the horizon step gone; one near cushion under the site fixture removed |
+| 04 | seeded hachure over the meadow | round 3: seeded grass clumps (V tufts) sized by depth replace the vertical dashes; three dwarf birch masses with contact shadows at the lower left; 0.06 label on two lines left of x 720 with no text-shadow halo; fireweed stalks start at x 800 |
+| 06 | moose trail, postholes, cloven prints, drag marks | round 3: CUT (postholes failed twice). The lower third is side-lit snow domes; sapling tree wells are dark (the pale pools are gone). The posthole size assert is removed with the trail |
+| 07 | rime lit from above; hummocks lit faintly green | round 3: frost is a 2.5 px pale band inside the green rim on the upper bough edges only (FY.spruce frost option, snow caps off); dark multiply hollows and a contact at each foot; domes pale night snow (#6E8A98 lit) with lilac lee and green only in the rim; prints moved onto flat snow, no rim stroke; three small far domes right of the pair |
 | 01, 04 | (no change from the dossier at Phase 8) | qa.py PASS with 0 warns after this pass (the 06 low-left sapling contact warn cleared) |
 
 ## GATE STATUS, generated by scripts/gate_status.py --sync
@@ -298,16 +305,16 @@ Every dossier number or planned element the Phase 7 build and the Phase 8 pre-cr
 ```
 GATE STATUS -- generated by scripts/gate_status.py from the artifacts in out/2026-12-25. Do not hand-write these lines.
 [PASS] render         7/7 slides OK, 0 page errors, 0 overflow warnings
-[PASS] qa.py          PASS, 0 fails, 0 warns
+[WARN] qa.py          WARN, 0 fails, 2 warns
 [PASS] dossier_check  PASS, 7 dossiers, 0 fails, 0 warns
-[PASS] reconciled     BUILD RECONCILIATION present, 12 table row(s), 2451 chars
+[PASS] reconciled     BUILD RECONCILIATION present, 19 table row(s), 4647 chars
 [PASS] caption_check  PASS, 877 chars, hook 134, 3 hashtags
 [PASS] word_ban       word_ban: 0 banned word(s) in out/2026-12-25 and the docket
 [PASS] copy_sync      copy_sync_check: PASS -- 50 authored slide strings all present in the render; alaskaaihq.com on every slide; no banned slide string; no curl
 [FAIL] aggregate      FAIL: DECLARATION: 13 aggregate assertion(s) are printed on the slides but out/2026-12-25/aggregates.json does not exist. Every number a sli
 [FAIL] plan_drift     plan_drift_check: FAIL -- 7 claims indexed, 0 declared counts checked, 4 body qu (FAIL: C03: the index assigns it to slide 07 where copy.json does not carry it (slide 07 do)
-[PASS] tonal_arc      brightest 04, darkest 07, span 65.3 L*, as declared
-[PASS] bespoke        bespoke_check: PASS -- 7 slides, median pairwise art similarity 0.132 (fail at 0.60), max pair 0.275, drawn share 84% (143 drawn vs 27 block
+[PASS] tonal_arc      brightest 03, darkest 07, span 64.7 L*, as declared
+[PASS] bespoke        bespoke_check: PASS -- 7 slides, median pairwise art similarity 0.123 (fail at 0.60), max pair 0.325, drawn share 81% (117 drawn vs 27 block
 [PASS] scanner_sync   the live scan page still matches the routine contract
 [PASS] ledger_guard   LEDGER GUARD: PASS, 8 cron-written file(s) untouched
 [PASS] freshness      lead fairbanks-permafrost-seismic, primary event 5 day(s) old; 0 rejected
@@ -316,7 +323,7 @@ GATE STATUS -- generated by scripts/gate_status.py from the artifacts in out/202
 [PASS] gas_watch_live PASS, checked 2026-12-26T06:33:35Z
 [PASS] cron_health    9 scheduled workflows audited at 2026-12-26T06:13:10.564563Z
 [PASS] site_fresh     OK: docs/ is exactly a fresh build at --date 2026-12-25 (534 generated files)
-[PASS] assemble       7 slides, pdf vector 13.38 MB, 7 thumbs, sources verified
+[PASS] assemble       7 slides, pdf vector 8.59 MB, 7 thumbs, sources verified
 [n/a ] score          score_report.json missing
 [FAIL] ship_gate      score_report.json missing. The run cannot ship or stop until it has been scored. ITERATE, do not stop. weakest: ?
 [PASS] artifacts      every named artifact present, JSON parses, 7 slides valid

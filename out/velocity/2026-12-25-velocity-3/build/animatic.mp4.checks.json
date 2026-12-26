@@ -1,5 +1,5 @@
 {
- "sha256": "b878d50c7c9bee9f7a1f5c3df429e731dd800e69dd8ba55ca715f9cc15879527",
+ "sha256": "a00f9885acb02de84c4d7ba205c3e60b4ba433695d97e88430e59c4ab69f70e7",
  "sound_check": {
   "check": "sound_check",
   "version": 3,
@@ -10,30 +10,30 @@
   "measurements": {
    "seconds": 33.71,
    "integrated_lufs": -16.0,
-   "lra": 2.0,
-   "true_peak_dbtp": -1.6,
+   "lra": 2.1,
+   "true_peak_dbtp": -1.7,
    "narrated": true,
    "lufs_target": -16.0,
    "short_term_max_lufs": -14.9,
    "first_second_lufs": -15.7,
    "first_1_5_seconds_lufs": -15.1,
-   "longest_silence_seconds": 0.0,
+   "longest_silence_seconds": 0.4,
    "voice_map": "voice stem",
    "voiced_seconds": 29.62,
    "voiced_span": [
     0.16,
     32.16
    ],
-   "bed_first_80_lufs": -19.7,
+   "bed_first_80_lufs": -19.6,
    "bed_last_20_lufs": -18.9,
-   "bed_jump_db": 0.8,
+   "bed_jump_db": 0.6,
    "bed_read_from": "quietest tenth",
    "voice_stem_matched_seconds": 29.62,
    "voice_lufs_while_speaking": -15.8,
-   "music_lufs_while_speaking": -37.7,
-   "voice_over_music_db": 21.9,
-   "music_in_pauses_lufs": -37.6,
-   "pause_music_under_voice_db": 21.8
+   "music_lufs_while_speaking": -37.6,
+   "voice_over_music_db": 21.8,
+   "music_in_pauses_lufs": -43.7,
+   "pause_music_under_voice_db": 27.9
   },
   "thresholds": {
    "lufs": [
@@ -62,29 +62,26 @@
   "measurements": {
    "seconds_sampled": 33.5,
    "samples": 67,
-   "mean_frame_change": 20.16,
-   "mean_change_after_pan_zoom": 19.3,
-   "cuts": 17,
-   "compositions": 11,
+   "mean_frame_change": 16.46,
+   "mean_change_after_pan_zoom": 14.97,
+   "cuts": 8,
+   "compositions": 8,
    "composition_seconds": [
     1.5,
+    5.0,
+    1.5,
     2.0,
-    3.0,
-    1.5,
-    1.5,
-    3.0,
-    4.5,
     2.5,
+    11.0,
     1.5,
-    2.0,
-    5.0
+    7.5
    ],
-   "dominant_share": 0.149,
-   "live_motion_median": 0.0693,
-   "live_motion_mean": 0.1106,
+   "dominant_share": 0.328,
+   "live_motion_median": 0.1207,
+   "live_motion_mean": 0.13,
    "black_seconds": 0.0,
    "opening_first_frame_black": false,
-   "opening_first_second_motion": 0.1389,
+   "opening_first_second_motion": 0.1478,
    "opening_live_motion_median": 0.0745
   },
   "thresholds": {

@@ -54,7 +54,7 @@ const pop = (t: number, at: number, d = 0.25) => decel((t - at) / d);
 // ---------------------------------------------------------------- the Nome tile (world 1080 x 1920)
 type Pond = {x: number; y: number; r: number; missed?: boolean; seed: number};
 const PONDS: Pond[] = [
-  {x: 300, y: 520, r: 70, seed: 1}, {x: 565, y: 420, r: 48, seed: 2}, {x: 820, y: 560, r: 84, seed: 3},
+  {x: 300, y: 520, r: 70, seed: 1}, {x: 700, y: 650, r: 48, seed: 2}, {x: 820, y: 560, r: 84, seed: 3},
   {x: 175, y: 765, r: 42, seed: 4}, {x: 480, y: 705, r: 96, seed: 5}, {x: 765, y: 830, r: 56, seed: 6},
   {x: 935, y: 735, r: 28, seed: 7, missed: true}, {x: 300, y: 960, r: 62, seed: 8}, {x: 625, y: 985, r: 45, seed: 9},
   {x: 870, y: 1020, r: 68, seed: 10}, {x: 135, y: 1075, r: 32, seed: 11, missed: true}, {x: 480, y: 1185, r: 52, seed: 12},
@@ -115,11 +115,11 @@ const TUSS = (() => {
 })();
 
 const Shore: React.FC<{t: number}> = ({t}) => {
-  let d = 'M-40,1600';
-  for (let x = -40; x <= 1120; x += 40) d += ` L${x},${1560 + Math.sin(x / 90) * 26 + Math.sin(x / 31) * 9}`;
-  d += ' L1120,1960 L-40,1960 Z';
-  let f = 'M-40,1600';
-  for (let x = -40; x <= 1120; x += 30) f += ` L${x},${1572 + Math.sin(x / 90) * 26 + Math.sin(x / 31 + t * 1.4) * 9}`;
+  let d = 'M-400,1600';
+  for (let x = -400; x <= 1600; x += 40) d += ` L${x},${1560 + Math.sin(x / 90) * 26 + Math.sin(x / 31) * 9}`;
+  d += ' L1600,2300 L-400,2300 Z';
+  let f = 'M-400,1600';
+  for (let x = -400; x <= 1600; x += 30) f += ` L${x},${1572 + Math.sin(x / 90) * 26 + Math.sin(x / 31 + t * 1.4) * 9}`;
   return (
     <>
       <path d={d} fill={C.sea} />
@@ -206,7 +206,7 @@ const Locator: React.FC<{t: number; pulseAt?: number}> = ({t, pulseAt}) => {
 
 const Tile: React.FC<{t: number; boxes?: (p: Pond) => number; dim?: number}> = ({t, boxes, dim = 0}) => (
   <>
-    <rect x={-200} y={-200} width={1480} height={2400} fill={C.tundra2} />
+    <rect x={-400} y={-400} width={2000} height={2800} fill={C.tundra2} />
     {LAT.map((c, i) => (
       <path key={i} d={c.d} fill={c.f} stroke={C.trough} strokeWidth={9} strokeLinejoin="round" />
     ))}
@@ -239,6 +239,87 @@ const Label: React.FC<{x: number; y: number; text: string; k: number; size?: num
   );
 };
 
+
+// Round 2 (T5, T4): the ILLUSTRATION tag is drawn here at 48 px inside x 120 to 900 (kit tag off).
+const Tag: React.FC = () => (
+  <g>
+    <rect x={120} y={244} width={430} height={82} rx={12} fill={C.ink} opacity={0.92} stroke={C.amber} strokeWidth={3} />
+    <text x={335} y={302} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={48} letterSpacing={2} fill={C.amber}>ILLUSTRATION</text>
+  </g>
+);
+
+// Round 2 (clean_lettering): captions are drawn here from the word clock, one card at a time, so a crossfade between
+// two shots shows the same card on both sides and never two different cards stacked. Word-for-word, numbers as numerals.
+const CHUNKS: [number, number, string][][] = [
+  [[0, 1, 'Nome, Alaska,'], [2, 4, 'thaw ponds from'], [5, 7, '2012 to 2023'], [8, 9, 'were tracked'], [10, 12, 'as they emerged'],
+    [13, 14, 'over permafrost.']],
+  [[0, 1, 'So researchers'], [2, 4, 'trained a deep'], [5, 6, 'learning detector'], [7, 8, 'on minimal'], [9, 10, 'training data.']],
+  [[0, 2, 'Now it maps'], [3, 4, 'those ponds'], [5, 8, 'at 30 to 50'], [9, 10, 'centimeter detail.']],
+  [[0, 2, 'Still, an F1'], [3, 6, 'of 0.7'], [7, 11, 'against 0.88'], [12, 12, 'precision'], [13, 15, 'means it misses'],
+    [16, 17, 'some ponds.']],
+  [[0, 2, 'Yet the authors'], [3, 5, 'call this tracking'], [6, 7, 'crucial to'], [8, 9, 'mitigating Arctic'],
+    [10, 11, 'infrastructure risk.']],
+  [[0, 3, 'So the paper ran'], [4, 5, 'December 23rd'], [6, 8, 'in the Journal'], [9, 10, 'of Water'], [11, 13, 'and Climate Change.']],
+];
+const CREDIT_AT = 33.3; // the mixer draws the music credit in the caption band near the end; the caption clears first
+
+function caption(film: FilmData, t: number): [string, number] {
+  const lines: any[] = (film.timing as any).lines;
+  let out: [string, number] = ['', 0];
+  lines.forEach((L, li) => {
+    const ws = L.words;
+    const ch = CHUNKS[li] || [];
+    ch.forEach(([a, b, txt], ci) => {
+      if (!ws[a] || !ws[b]) return;
+      const on = ws[a].s - 0.06;
+      const next = ci + 1 < ch.length && ws[ch[ci + 1][0]] ? ws[ch[ci + 1][0]].s - 0.06 : ws[ws.length - 1].e + 0.2;
+      const off = Math.min(next, li === lines.length - 1 ? CREDIT_AT : 1e9);
+      if (t >= on && t < off) {
+        const first = ci === 0, last = ci === ch.length - 1;
+        out = [txt, Math.min(first ? decel((t - on) / 0.1) : 1, last ? clamp01((off - t) / 0.1) : 1)];
+      }
+    });
+  });
+  return out;
+}
+
+const Caption: React.FC<{text: string; k: number}> = ({text, k}) => {
+  if (k <= 0 || !text) return null;
+  const fs = 64;
+  const w = Math.min(860, text.length * fs * 0.6 + 64);
+  return (
+    <g opacity={k}>
+      <rect x={510 - w / 2} y={1130} width={w} height={104} rx={18} fill="#0A1418" stroke="#F4EEE0" strokeWidth={3} />
+      <text x={510} y={1204} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={fs} fill="#F4EEE0">{text}</text>
+    </g>
+  );
+};
+
+// Round 3 (correction): frame 0 is the story itself, no building, road or runway anywhere. One focal pond is ringed
+// and the title card names it: THAW PONDS, NOME, ALASKA, 2012 TO 2023, all 56 px or more, inside x 120 to 900.
+const HookTitle: React.FC<{t: number; part: 'ring' | 'card'}> = ({t, part}) => {
+  const p = PONDS[4];
+  const ring = (t % 1.4) / 1.4;
+  const X = 120, Y = 850, Wd = 780, Hd = 262;
+  if (part === 'ring')
+    return (
+      <g>
+        <ellipse cx={p.x} cy={p.y} rx={p.r * 1.62} ry={p.r * 1.3} fill="none" stroke={C.amber} strokeWidth={8} />
+      <ellipse cx={p.x} cy={p.y} rx={p.r * (1.62 + ring * 0.35)} ry={p.r * (1.3 + ring * 0.28)} fill="none" stroke={C.amber}
+        strokeWidth={4} opacity={0.8 * (1 - ring)} />
+      </g>
+    );
+  return (
+    <g>
+      <line x1={480} y1={836} x2={480} y2={Y} stroke={C.amber} strokeWidth={6} />
+      <rect x={X} y={Y} width={Wd} height={Hd} rx={20} fill={C.ink} opacity={0.93} stroke={C.amber} strokeWidth={4} />
+      <text x={X + 34} y={Y + 104} fontFamily={MONO} fontWeight={800} fontSize={100} fill={C.cream}>THAW PONDS</text>
+      <text x={X + 36} y={Y + 172} fontFamily={MONO} fontWeight={700} fontSize={56} fill={C.cream}>NOME, ALASKA</text>
+      <text x={X + 36} y={Y + 236} fontFamily={MONO} fontWeight={700} fontSize={56} fill={C.amber}>2012 TO 2023</text>
+    </g>
+  );
+};
+
 const camT = (z: number, fx: number, fy: number, cx = 540, cy = 700) => `translate(${cx},${cy}) scale(${z}) translate(${-fx},${-fy})`;
 
 // ---------------------------------------------------------------- shots
@@ -247,7 +328,12 @@ function S1a(t: number, film: FilmData) {
   const z = 1 + 0.05 * ease(t / 1.1);
   return (
     <>
-      <g transform={camT(z, 540, 700)}><Tile t={t} /></g>
+      <g transform={camT(z, 540, 700)}>
+        <Tile t={t} dim={0.28} />
+        <PondShape p={PONDS[4]} t={t} />
+        <HookTitle t={t} part="ring" />
+      </g>
+      <HookTitle t={t} part="card" />
       <Locator t={t} pulseAt={nome} />
     </>
   );
@@ -275,20 +361,24 @@ function S1b(t: number, film: FilmData) {
         <line x1={170} x2={170} y1={985} y2={1035} stroke={C.cream} strokeWidth={6} />
         <line x1={910} x2={910} y1={985} y2={1035} stroke={C.cream} strokeWidth={6} />
       </g>
-      <Label x={540} y={950} text="STUDY WINDOW 2012 TO 2023" k={pop(t, yrs)} anchor="middle" color={C.amber} />
+      <Label x={525} y={950} text="STUDY WINDOW 2012 TO 2023" k={pop(t, yrs)} anchor="middle" color={C.amber} />
     </>
   );
 }
 
-// cross section, world 1080 wide; surface at y 600
-const Section: React.FC<{t: number; bulb?: number; dashT?: number}> = ({t, bulb = 0, dashT = 0}) => {
+// cross section, world 1080 wide; surface at y 600. Round 2 (sound_off_ease, polish): the frozen layer reads as
+// soil with frost in it, the ice wedges are outlined and labelled, and nothing under the ground looks like water.
+const WEDGES = [250, 830];
+const Section: React.FC<{t: number; bulb?: number; labels?: number}> = ({t, bulb = 0, labels = 0}) => {
   const surf = (x: number) => 600 + Math.sin(x / 70) * 5;
   let ground = 'M-300,600';
   for (let x = -300; x <= 1380; x += 30) ground += ` L${x},${x > 360 && x < 720 ? 600 + 70 * Math.sin(((x - 360) / 360) * Math.PI) : surf(x)}`;
   ground += ' L1380,3000 L-300,3000 Z';
   const R = rnd(5);
-  const wedges = Array.from({length: 9}, (_, i) => -260 + i * 190 + R() * 40).filter((x) => (x < 330 || x > 760) && (x < 970 || x > 1210));
-  const lenses = Array.from({length: 60}, () => ({x: -280 + R() * 1640, y: 790 + R() * 1300, w: 30 + R() * 70}));
+  const pebbles = Array.from({length: 150}, () => ({x: -280 + R() * 1640, y: 610 + R() * 1500, r: 4 + R() * 9, d: R()}));
+  const frost = Array.from({length: 260}, () => ({x: -280 + R() * 1640, y: 760 + R() * 1350, r: 1.5 + R() * 2.5}));
+  const lenses = Array.from({length: 34}, () => ({x: -280 + R() * 1640, y: 800 + R() * 1250, w: 40 + R() * 70}))
+    .filter((l) => WEDGES.every((w) => Math.abs(l.x + l.w / 2 - w) > 90) && !(l.y > 840 && l.y < 980 && l.x > 300 && l.x < 820));
   return (
     <>
       <rect x={-300} y={-200} width={1680} height={820} fill="url(#v2sky)" />
@@ -296,14 +386,18 @@ const Section: React.FC<{t: number; bulb?: number; dashT?: number}> = ({t, bulb 
         <ellipse key={i} cx={((i * 520 + t * 30) % 1900) - 400} cy={330 + i * 60} rx={170} ry={38} fill="#ffffff" opacity={0.5} />
       ))}
       <path d={ground} fill={C.active} />
-      {/* frozen ground below the active layer; a thawed break under the pond makes it discontinuous */}
-      <path d="M-300,740 L330,740 Q540,880 760,740 L1380,740 L1380,3000 L-300,3000 Z" fill={C.frozen} />
-      <rect x={-300} y={1000} width={1680} height={2000} fill="#5d717e" opacity={0.55} />
-      <path d="M1000,740 L1180,740 Q1150,1000 1090,1180 Q1030,1000 1000,740 Z" fill={C.active} opacity={0.9} />
-      {wedges.map((x, i) => (
-        <path key={i} d={`M${x - 26},742 L${x + 26},742 L${x},${900 + (i % 3) * 40} Z`} fill={C.ice} opacity={0.9} />
+      {/* frozen ground: grey brown soil, frost speckle, a thawed dip under the pond */}
+      <path d="M-300,740 L330,740 Q540,880 760,740 L1380,740 L1380,3000 L-300,3000 Z" fill="#5c5a4f" />
+      <path d="M-300,740 L330,740 Q540,880 760,740 L1380,740" stroke="#c9dde6" strokeWidth={5} fill="none" strokeDasharray="22 12" opacity={0.85} />
+      {pebbles.map((q, i) => <ellipse key={i} cx={q.x} cy={q.y} rx={q.r} ry={q.r * 0.7} fill={q.d > 0.5 ? '#3f3c33' : '#8a8370'} opacity={0.75} />)}
+      {frost.map((q, i) => (q.y > 760 + (q.x > 330 && q.x < 760 ? 120 : 0) ? <circle key={i} cx={q.x} cy={q.y} r={q.r} fill="#e8f3f7" opacity={0.7} /> : null))}
+      {lenses.map((l, i) => <rect key={i} x={l.x} y={l.y} width={l.w} height={12} rx={6} fill={C.ice} stroke="#8fb3c4" strokeWidth={2} />)}
+      {WEDGES.map((x, i) => (
+        <g key={i}>
+          <path d={`M${x - 58},742 L${x + 58},742 L${x + 8},${1010 + i * 30} L${x - 8},${1010 + i * 30} Z`} fill={C.ice} stroke="#8fb3c4" strokeWidth={5} strokeLinejoin="round" />
+          {[-30, -12, 6, 24].map((o, j) => <line key={j} x1={x + o} y1={752} x2={x + o * 0.2} y2={990 + i * 30} stroke="#a9c8d6" strokeWidth={3} />)}
+        </g>
       ))}
-      {lenses.map((l, i) => (l.x > 990 && l.x < 1190 && l.y < 1200 ? null : <rect key={i} x={l.x} y={l.y} width={l.w} height={7} rx={3} fill={C.ice} opacity={0.75} />))}
       {bulb > 0 && <ellipse cx={540} cy={760} rx={230 + 70 * bulb} ry={120 + 110 * bulb} fill="url(#v2bulb)" opacity={0.35 + 0.65 * bulb} />}
       {/* the pond in its depression */}
       <path d="M372,604 Q540,690 708,604 Z" fill={C.water} />
@@ -314,7 +408,12 @@ const Section: React.FC<{t: number; bulb?: number; dashT?: number}> = ({t, bulb 
         const sw = Math.sin(t * 2.4 + i) * 4;
         return <path key={i} d={`M${x},${surf(x)} q${sw},-22 ${4 + sw},-34`} stroke="#9aa86a" strokeWidth={5} fill="none" />;
       })}
-      {dashT > 0 && null}
+      {labels > 0 && (
+        <g opacity={labels}>
+          <line x1={WEDGES[0] + 30} y1={860} x2={WEDGES[0] + 110} y2={900} stroke={C.ice} strokeWidth={5} />
+          <Label x={WEDGES[0] + 110} y={930} text="ICE WEDGE" k={1} size={56} color={C.ice} />
+        </g>
+      )}
     </>
   );
 };
@@ -329,7 +428,7 @@ function S1c(t: number, film: FilmData) {
   return (
     <>
       <g transform={camT(1.05, 540, dy, 540, 700)}>
-        <Section t={t} />
+        <Section t={t} labels={pop(t, pf - 0.5, 0.3)} />
         <line x1={540} x2={540} y1={60} y2={60 + 520 * dropK} stroke={C.teal} strokeWidth={6} strokeDasharray="18 16"
           strokeDashoffset={-t * 60} />
         {rk > 0 && (
@@ -340,10 +439,7 @@ function S1c(t: number, film: FilmData) {
           </g>
         )}
       </g>
-      <g opacity={pop(t, pf, 0.3)}>
-        <line x1={300} x2={300} y1={862} y2={936} stroke={C.ice} strokeWidth={5} />
-      </g>
-      <Label x={80} y={1060} text="DISCONTINUOUS PERMAFROST" k={pop(t, pf)} color={C.ice} />
+      <Label x={100} y={1060} text="DISCONTINUOUS PERMAFROST" k={pop(t, pf)} color={C.ice} />
     </>
   );
 }
@@ -383,7 +479,7 @@ function S2a(t: number, film: FilmData) {
         })}
         {t > at && <rect x={fx - 144} y={fy - 104} width={288} height={288} rx={22} fill={C.teal} opacity={Math.max(0, 0.35 - (t - at) * 0.8)} />}
       </g>
-      <Label x={130} y={380} text="ARCGIS PRO" k={pop(t, arc)} />
+      <Label x={130} y={400} text="ARCGIS PRO" k={pop(t, arc)} />
     </>
   );
 }
@@ -413,7 +509,7 @@ function S2b(t: number, film: FilmData) {
         }
         return <Chip key={i} x={x} y={y} s={0.42} seed={40 + i} />;
       })}
-      <Label x={90} y={760} text="REMOTE SENSING CHIPS" k={pop(t, lab)} />
+      <Label x={100} y={760} text="REMOTE SENSING CHIPS" k={pop(t, lab)} />
     </>
   );
 }
@@ -488,13 +584,13 @@ function S3b(t: number, film: FilmData) {
           </g>
         )}
       </g>
-      <Label x={90} y={1060} text="30 TO 50 CM PIXELS" k={pop(t, lab)} />
+      <Label x={100} y={1060} text="30 TO 50 CM PIXELS" k={pop(t, lab)} />
     </>
   );
 }
 
-const Gauge: React.FC<{cx: number; cy: number; r: number; v: number; name: string; value: string; shown: number; color: string; ghost?: number}> = ({
-  cx, cy, r, v, name, value, shown, color, ghost,
+const Gauge: React.FC<{cx: number; cy: number; r: number; v: number; name: string; value: string; shown: number; color: string; ghost?: number; vs?: number}> = ({
+  cx, cy, r, v, name, value, shown, color, ghost, vs = 132,
 }) => {
   const ang = (x: number) => Math.PI * (1 - x);
   const pt = (x: number, rr: number) => [cx + Math.cos(ang(x)) * rr, cy - Math.sin(ang(x)) * rr];
@@ -515,8 +611,9 @@ const Gauge: React.FC<{cx: number; cy: number; r: number; v: number; name: strin
       <line x1={cx} y1={cy} x2={nx} y2={ny} stroke={C.cream} strokeWidth={Math.max(6, r * 0.035)} strokeLinecap="round" />
       <circle cx={cx} cy={cy} r={r * 0.07} fill={C.cream} />
       <text x={cx} y={cy + r * 0.32} textAnchor="middle" fill={C.cream} fontFamily={MONO} fontSize={Math.max(48, r * 0.2)} fontWeight={700}>{name}</text>
-      <text x={cx} y={cy + r * 0.32 + Math.max(60, r * 0.34)} textAnchor="middle" fill={color} fontFamily={MONO}
-        fontSize={Math.max(64, r * 0.36)} fontWeight={800} opacity={shown}>{value}</text>
+      {/* Round 2 (T5): the key numbers are set at 132 px or more, caps about 95 px */}
+      <text x={cx} y={cy + r * 0.32 + vs * 0.95} textAnchor="middle" fill={color} fontFamily={MONO}
+        fontSize={vs} fontWeight={800} opacity={shown}>{value}</text>
     </g>
   );
 };
@@ -530,7 +627,7 @@ function S4a(t: number, film: FilmData) {
       <Panel t={t} />
       <g transform={camT(z, 540, 700)}>
         <rect x={90} y={360} width={900} height={720} rx={26} fill={C.ink} opacity={0.82} />
-        <Gauge cx={540} cy={790} r={330} v={v} name="F1" value="0.70" shown={pop(t, at, 0.12)} color={C.teal} />
+        <Gauge cx={540} cy={740} r={330} v={v} name="F1" value="0.70" shown={pop(t, at, 0.12)} color={C.teal} vs={150} />
       </g>
     </>
   );
@@ -542,9 +639,10 @@ function S4b(t: number, film: FilmData) {
   return (
     <>
       <Panel t={t} />
-      <rect x={40} y={420} width={1000} height={640} rx={26} fill={C.ink} opacity={0.82} />
-      <Gauge cx={290} cy={760} r={200} v={0.7} name="F1" value="0.70" shown={1} color={C.teal} />
-      <Gauge cx={790} cy={760} r={200} v={v} name="PRECISION" value="0.88" shown={pop(t, at, 0.12)} color={C.amber} />
+      <rect x={60} y={440} width={960} height={640} rx={26} fill={C.ink} opacity={0.82} />
+      {/* Round 2 (T4): every letter inside x 120 to 900 */}
+      <Gauge cx={305} cy={720} r={175} v={0.7} name="F1" value="0.70" shown={1} color={C.teal} />
+      <Gauge cx={735} cy={720} r={175} v={v} name="PRECISION" value="0.88" shown={pop(t, at, 0.12)} color={C.amber} />
     </>
   );
 }
@@ -554,22 +652,25 @@ function S4c(t: number, film: FilmData) {
   const lab = wordS(film, 3, 'ponds') + 0.05;
   const z = 1.25 + 0.25 * ease((t - 20.87) / 2.6);
   const p = MISSED;
-  const sx = 520 + (p.x - 520) * ease((t - (at - 0.9)) / 0.9) + 260 * ease((t - at - 0.2) / 1.2);
-  const sy = 760 + (p.y - 760) * ease((t - (at - 0.9)) / 0.9);
+  // Round 2 (sound_off_ease): the scan frame sweeps across the pond without snapping a box and is off the frame
+  // before the ring lands, so the missed pond sits clearly outside every box.
+  const sweep = (t - (at - 1.35)) / 1.2;
+  const sx = 560 + 760 * EASE.inOut(clamp01(sweep));
+  const sy = p.y;
   const rk = t - at;
   return (
     <g transform={camT(z, 640 + 160 * ease((t - 20.87) / 2.6), 790)}>
-      <Tile t={t} boxes={(q) => (q.missed || q.y < 330 || q.y > 1100 ? 0 : 1)} />
-      <ScanFrame x={sx} y={sy} s={0.8} t={t} o={0.9} />
+      <Tile t={t} boxes={(q) => (q.missed || q.y <= 340 || q.y > 1100 ? 0 : 1)} />
+      {sweep < 1 && <ScanFrame x={sx} y={sy} s={0.8} t={t} o={0.9 * (1 - clamp01((sweep - 0.85) / 0.15))} />}
       {rk > 0 && (
         <g>
-          <ellipse cx={p.x} cy={p.y} rx={p.r * 1.9} ry={p.r * 1.5} fill="none" stroke={C.red} strokeWidth={6} strokeDasharray="14 10" />
-          <ellipse cx={p.x} cy={p.y} rx={p.r * (1.9 + (rk % 1.2) * 1.4)} ry={p.r * (1.5 + (rk % 1.2) * 1.1)} fill="none" stroke={C.red}
+          <ellipse cx={p.x} cy={p.y} rx={p.r * 1.8} ry={p.r * 1.45} fill="none" stroke={C.red} strokeWidth={7} strokeDasharray="14 10" />
+          <ellipse cx={p.x} cy={p.y} rx={p.r * (1.8 + (rk % 1.2) * 0.5)} ry={p.r * (1.45 + (rk % 1.2) * 0.4)} fill="none" stroke={C.red}
             strokeWidth={4} opacity={Math.max(0, 1 - (rk % 1.2) / 1.2)} />
         </g>
       )}
-      <g transform={`translate(${p.x + p.r * 1.9 + 8},${p.y + 22}) scale(${1 / z})`}>
-        <Label x={0} y={0} text="NO BOX" k={pop(t, lab)} color={C.red} />
+      <g transform={`translate(${p.x},${p.y + p.r * 1.45 + 30}) scale(${1 / z})`}>
+        <Label x={0} y={66} text="NO BOX" k={pop(t, lab)} color={C.red} anchor="middle" />
       </g>
     </g>
   );
@@ -581,19 +682,19 @@ function S5a(t: number, film: FilmData) {
   const hx = 0.45 + 0.55 * ease((t - (at - 0.45)) / 0.45);
   const tx = -20 * ease((t - 23.51) / 2.0);
   const R = rnd(3);
-  const bars = Array.from({length: 13}, (_, i) => ({y: 470 + i * 46, w: 560 + R() * 220})).filter((b) => b.y < 640 || b.y > 900);
+  const bars = Array.from({length: 12}, (_, i) => ({y: 530 + i * 46, w: 560 + R() * 220})).filter((b) => b.y < 700 || b.y > 960);
   return (
     <>
       <Panel t={t} />
       <g transform={`translate(${tx},0) rotate(-1.2 540 760)`}>
-        <rect x={100} y={400} width={880} height={700} rx={8} fill={C.paper} />
+        <rect x={100} y={460} width={880} height={660} rx={8} fill={C.paper} />
         {bars.map((b, i) => <rect key={i} x={150} y={b.y} width={b.w} height={16} rx={8} fill="#c9c3b3" />)}
-        <rect x={150} y={668} width={(SERIF ? 470 : 470) * (t > at - 0.45 ? hx : 0)} height={70} fill="#ffe46b" opacity={0.85} />
-        <text x={150} y={720} fill="#1b1b1b" fontFamily={SERIF} fontSize={56} fontWeight={600}>"... a crucial aspect of</text>
-        <text x={150} y={792} fill="#1b1b1b" fontFamily={SERIF} fontSize={56} fontWeight={600}>mitigating infrastructure</text>
-        <text x={150} y={864} fill="#1b1b1b" fontFamily={SERIF} fontSize={56} fontWeight={600}>risk in Arctic regions ..."</text>
+        <rect x={150} y={728} width={(SERIF ? 470 : 470) * (t > at - 0.45 ? hx : 0)} height={70} fill="#ffe46b" opacity={0.85} />
+        <text x={150} y={780} fill="#1b1b1b" fontFamily={SERIF} fontSize={56} fontWeight={600}>"... a crucial aspect of</text>
+        <text x={150} y={852} fill="#1b1b1b" fontFamily={SERIF} fontSize={56} fontWeight={600}>mitigating infrastructure</text>
+        <text x={150} y={924} fill="#1b1b1b" fontFamily={SERIF} fontSize={56} fontWeight={600}>risk in Arctic regions ..."</text>
       </g>
-      <Label x={100} y={350} text="FROM THE ABSTRACT" k={pop(t, lab)} />
+      <Label x={100} y={430} text="FROM THE ABSTRACT" k={pop(t, lab)} />
     </>
   );
 }
@@ -606,9 +707,13 @@ function S5b(t: number, film: FilmData) {
   return (
     <>
       <g transform={camT(z, 540, 820, 540, 720)}>
-        <Section t={t} bulb={bulb} />
+        <Section t={t} bulb={bulb} labels={1} />
+        <g transform={`translate(380,1120) scale(${1 / z})`}>
+          <Label x={0} y={0} text="PERMAFROST" k={1} size={52} color={C.ice} />
+        </g>
       </g>
-      <Label x={60} y={420} text="PONDS SIGNAL PERMAFROST MELT" k={pop(t, lab)} color={C.amber} />
+      <Label x={100} y={420} text="PONDS SIGNAL" k={pop(t, lab)} color={C.amber} />
+      <Label x={100} y={510} text="PERMAFROST MELT" k={pop(t, lab + 0.12)} color={C.amber} />
     </>
   );
 }
@@ -647,14 +752,14 @@ function S6b(t: number, film: FilmData) {
   return (
     <>
       <g transform={camT(1, 540, 700)}>
-        <Tile t={t} boxes={(q) => (q.missed || q.y < 330 || q.y > 1100 ? 0 : 1)} />
+        <Tile t={t} boxes={(q) => (q.missed || q.y <= 340 || q.y > 1100 ? 0 : 1)} />
       </g>
       <Locator t={t} />
       {k > 0 && (
-        <g transform={`translate(300,880) rotate(-7) scale(${s * settle})`} opacity={k}>
-          <rect x={-190} y={-95} width={380} height={190} rx={14} fill={C.ink} opacity={0.55} />
-          <rect x={-190} y={-95} width={380} height={190} rx={14} fill="none" stroke={C.amber} strokeWidth={9} />
-          <text x={0} y={34} textAnchor="middle" fill={C.amber} fontFamily={MONO} fontSize={104} fontWeight={800}>DEC 23</text>
+        <g transform={`translate(400,870) rotate(-6) scale(${s * settle})`} opacity={k}>
+          <rect x={-255} y={-100} width={510} height={200} rx={14} fill={C.ink} opacity={0.6} />
+          <rect x={-255} y={-100} width={510} height={200} rx={14} fill="none" stroke={C.amber} strokeWidth={9} />
+          <text x={0} y={46} textAnchor="middle" fill={C.amber} fontFamily={MONO} fontSize={128} fontWeight={800}>DEC 23</text>
         </g>
       )}
       <Label x={110} y={1060} text="PUBLISHED ONLINE" k={pop(t, cite)} color={C.amber} />
@@ -691,6 +796,8 @@ const V2Film: React.FC<Props> = ({film, shot, frame}) => {
       </defs>
       <rect x={0} y={0} width={W} height={H} fill={C.ink} />
       {draw(t, film)}
+      <Tag />
+      {(() => { const [txt, k] = caption(film, t); return <Caption text={txt} k={k} />; })()}
     </svg>
   );
 };

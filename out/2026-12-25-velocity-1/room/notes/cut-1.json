@@ -2,17 +2,17 @@
  "stage": "cut",
  "cut_round": 1,
  "video": "out/velocity/2026-12-25-velocity-1/reel.mp4",
- "sha256": "789d3cb8f494f4e44c971c5e7d4773d567dda8ce38bb480ad97a2be442fa3be9",
+ "sha256": "452a7cd46e998a08711396c3358d0e6f3998281ed9ee355567204c8dee884310",
  "voice_only_sha256": null,
  "voice_only": null,
- "square_sha256": "53737f4d7b17036f79054b8c7951ed9f29a41649a5e46536e3ed3b42aba8a5aa",
+ "square_sha256": "7253dd10ce1dc2375a1aef2332a2b063ee9023311e754b55d5221a8410481be1",
  "square": "out/velocity/2026-12-25-velocity-1/reel_square.mp4",
- "plan_sha": "f94cefe56da3c26d6f3b5d87688d55f80d29fe525902ee46a5d9371381906618",
+ "plan_sha": "b38e2de71e40c0c8b0cca116413be0ea13576693def1f71223ab68a159caef32",
  "voice_sha": "833a6194b8e5d0c2dfee27637dcdb42440cd7dd60af67fe2c707ddc02ece8b87",
  "total": 0,
  "bar": 85,
  "hard_fails": [],
- "transcript_match": 0.98,
+ "transcript_match": 0.99,
  "fixes": [
   {
    "rule": "JUDGE",
@@ -22,7 +22,18 @@
   }
  ],
  "pass": false,
- "review_round": 1,
- "at": "2026-12-26T07:58:06Z",
- "next": "cut"
+ "review_round": 3,
+ "at": "2026-12-26T08:34:41Z",
+ "released_at_cap": true,
+ "released": {
+  "video": "out/velocity/2026-12-25-velocity-1/reel.mp4",
+  "sha256": "452a7cd46e998a08711396c3358d0e6f3998281ed9ee355567204c8dee884310",
+  "voice_only": null,
+  "voice_only_sha256": null,
+  "square": "out/velocity/2026-12-25-velocity-1/reel_square.mp4",
+  "square_sha256": "7253dd10ce1dc2375a1aef2332a2b063ee9023311e754b55d5221a8410481be1",
+  "total": 0,
+  "hard_fails": []
+ },
+ "next": "passed"
 }

@@ -24,12 +24,13 @@ const backOut = (x: number) => {
 const Chip: React.FC<{x: number; y: number; text: string; k: number; color?: string; fill?: string; size?: number}> =
   ({x, y, text, k, color = CREAM, fill = INK, size = 50}) => {
     if (k <= 0) return null;
-    const w = text.length * size * 0.62 + 44;
-    const h = size + 30;
+    // Round 2: room for the glyphs plus their letter spacing and a 34 px margin each side (clean lettering).
+    const w = text.length * (size * 0.62 + 2) + 68;
+    const h = size + 34;
     return (
       <g opacity={clamp01(k * 1.4)} transform={`translate(${x},${y + (1 - k) * 18})`}>
-        <rect x={0} y={0} width={w} height={h} rx={12} fill={fill} opacity={0.92} stroke={color} strokeWidth={3} />
-        <text x={22} y={h / 2 + size * 0.36} fontFamily={MONO} fontWeight={700} fontSize={size} letterSpacing={2} fill={color}>{text}</text>
+        <rect x={0} y={0} width={w} height={h} rx={12} fill={fill} opacity={0.94} stroke={color} strokeWidth={3} />
+        <text x={w / 2} y={h / 2 + size * 0.36} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={size} letterSpacing={2} fill={color}>{text}</text>
       </g>
     );
   };
@@ -56,23 +57,23 @@ const Photo: React.FC<{x: number; y: number; w: number; h: number; v: number; ti
     );
   };
 
-const Flag: React.FC<{x: number; top: number; bottom: number; raise: number; color?: string; filled?: boolean; size?: number}> =
-  ({x, top, bottom, raise, color = CREAM, filled = false, size = 1}) => {
+const Flag: React.FC<{x: number; top: number; bottom: number; raise: number; color?: string; filled?: boolean; size?: number; fillK?: number}> =
+  ({x, top, bottom, raise, color = CREAM, filled = false, size = 1, fillK}) => {
     const fh = 54 * size, fw = 84 * size;
     const py = lerp(bottom - fh - 8, top, raise);
     return (
       <g>
         <line x1={x} y1={top - 10} x2={x} y2={bottom} stroke={CREAM} strokeWidth={6 * size} strokeLinecap="round" />
         <circle cx={x} cy={top - 12} r={8 * size} fill={CREAM} />
-        <path d={`M${x + 3} ${py} L${x + fw} ${py + fh / 2} L${x + 3} ${py + fh} Z`} fill={filled ? color : 'none'}
-          stroke={color} strokeWidth={5 * size} strokeLinejoin="round" />
+        <path d={`M${x + 3} ${py} L${x + fw} ${py + fh / 2} L${x + 3} ${py + fh} Z`} fill={filled ? color : fillK ? color : 'none'}
+          fillOpacity={filled ? 1 : fillK ?? 1} stroke={color} strokeWidth={5 * size} strokeLinejoin="round" />
       </g>
     );
   };
 
 // The strip of webcam stills along the bottom of frame 0 and of the last shot (the loop).
 const Strip: React.FC<{off: number; flags: number}> = ({off, flags}) => {
-  const y0 = 830, h = 230;
+  const y0 = 860, h = 230; // round 3: strip 30 px lower, poles start at 690 so no lettering crosses them
   const cells = [];
   for (let i = -1; i < 6; i++) {
     const x = 60 + i * 250 + (((off % 250) + 250) % 250) - 250;
@@ -89,8 +90,8 @@ const Strip: React.FC<{off: number; flags: number}> = ({off, flags}) => {
       <rect x={0} y={y0} width={W} height={h} fill="#05080e" />
       {holes}
       {cells}
-      <Flag x={402} top={540} bottom={y0} raise={flags} />
-      <Flag x={652} top={540} bottom={y0} raise={flags} />
+      <Flag x={402} top={690} bottom={y0} raise={flags} color={flags > 0.05 ? AMBER : CREAM} fillK={clamp01(flags)} />
+      <Flag x={652} top={690} bottom={y0} raise={flags} color={flags > 0.05 ? RED : CREAM} fillK={clamp01(flags)} />
     </g>
   );
 };
@@ -127,10 +128,29 @@ const Tester: React.FC<{x: number; y: number; s: number; lean: number}> = ({x, y
   </g>
 );
 
-const CAPS: Record<string, [number, string, number?]> = {
-  s1a: [1, 'two'], s1b: [1, 'fail'], s1c: [1, 'wrote'], s2a: [2, 'more'], s2b: [2, 'a'], s3a: [3, 'a'],
-  s3b: [3, 'twenty'], s4a: [4, 'in'], s4b: [4, 'a'], s5a: [5, 'the'], s5b: [5, 'online'], s6a: [6, 'the'], s6b: [6, 'when'],
-};
+// Round 2 (T1, sound_off_ease): captions run from each line's first word to its last, as whole phrases of
+// the signed words keyed to the word clock: [first word index, last word index, text]. Numbers as numerals.
+const CHUNKS: [number, number, string][][] = [
+  [[0, 1, 'Two violations'], [2, 3, 'and Alaskans'], [4, 6, 'testing at home'], [7, 10, 'fail the DMV test'],
+    [11, 13, 'the state wrote'], [14, 15, 'December 23rd']],
+  [[0, 3, 'Yet the state wrote'], [4, 7, 'that the watching is'], [8, 10, 'more AI recorded'], [11, 14, 'versus a human person']],
+  [[0, 4, 'So a photo is taken'], [5, 10, 'every 25 to 30 seconds'], [11, 13, 'while you answer'], [14, 15, 'the questions']],
+  [[0, 3, 'Still, in this update'], [4, 6, 'the state says'], [7, 10, 'a person can review'], [11, 13, 'why you were'],
+    [14, 14, 'disqualified']],
+  [[0, 3, 'Now the state counts'], [4, 11, '9,645 online tests'], [12, 15, 'in 2026']],
+  [[0, 4, 'So the next step is'], [5, 7, 'January 4th, 2027'], [8, 11, 'when bids to run'], [12, 15, 'these tests are due']],
+];
+const CREDIT_AT = 32.95; // deck_reel draws the music credit in the caption band from 32.97 s; the caption clears for it
+
+// Round 3 (T4): inside the safe area (x 120 to 900, y 240 to 1248), x 120 to 550, y 244 to 326. Every shot keeps
+// its own lettering below y 336.
+const TAG_X = 120, TAG_Y = 244, TAG_W = 430;
+const Tag: React.FC = () => (
+  <g>
+    <rect x={TAG_X} y={TAG_Y} width={TAG_W} height={82} rx={12} fill={INK} opacity={0.92} stroke={AMBER} strokeWidth={3} />
+    <text x={TAG_X + TAG_W / 2} y={TAG_Y + 41 + 17} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={48} letterSpacing={2} fill={AMBER}>ILLUSTRATION</text>
+  </g>
+);
 
 const Caption: React.FC<{text: string; k: number}> = ({text, k}) => {
   if (k <= 0 || !text) return null;
@@ -153,44 +173,59 @@ const V1Film: React.FC<Props> = ({film, shot, frame}) => {
     throw new Error(`V1Film: no word ${word} in l${line}`);
   };
   const lines = film.timing.lines;
-  const END = (film.plan as any).length_s as number;
   const r = (a: number, d: number) => clamp01((t - a) / d);
   const e = (a: number, d: number) => EASE.standard(r(a, d));
   const st = shot.from / FPS, sd = shot.dur / FPS;
   const u = clamp01((t - st) / sd);
   const id = shot.shot_id;
   let body: React.ReactNode = null;
-  const cw = CAPS[id];
-  let capAt = st;
-  if (cw) {
-    try { capAt = Math.max(st, wt(cw[0], cw[1], cw[2] ?? 1) - 0.02); } catch (err) { capAt = st; }
-  }
-  const capK = EASE.decel(clamp01((t - capAt) / 0.12));
+  let capText = '';
+  let capK = 0;
+  lines.forEach((L, li) => {
+    const ws = L.words;
+    const ch = CHUNKS[li] || [];
+    ch.forEach(([a, b, txt], ci) => {
+      if (!ws[a] || !ws[b]) return;
+      const on = ws[a].s - 0.06;
+      const next = ci + 1 < ch.length && ws[ch[ci + 1][0]] ? ws[ch[ci + 1][0]].s - 0.06 : ws[ws.length - 1].e + 0.2;
+      const off = Math.min(next, li === lines.length - 1 && ci === ch.length - 1 ? CREDIT_AT : 1e9);
+      if (t >= on && t < off) {
+        capText = txt;
+        const first = ci === 0;
+        const last = ci === ch.length - 1;
+        capK = Math.min(first ? EASE.decel(clamp01((t - on) / 0.1)) : 1, last ? clamp01((off - t) / 0.1) : 1);
+      }
+    });
+  });
 
   if (id === 's1a') {
-    const raise = backOut(r(0.36, 0.3));
+    const raise = backOut(r(wt(1, 'violations') - 0.14, 0.3));
     body = (
       <>
         <Bg id="g1a" />
-        <Chip x={270} y={330} text="AT HOME DMV TEST" k={1} />
+        <text x={540} y={448} textAnchor="middle" fontFamily={SERIF} fontWeight={800} fontSize={84} fill={CREAM}>TWO VIOLATIONS</text>
+        <Chip x={540 - (16 * (50 * 0.62 + 2) + 68) / 2} y={486} text="AT HOME DMV TEST" k={1} />
         <Strip off={-24 * t} flags={raise} />
       </>
     );
   } else if (id === 's1b') {
     const push = 1 + 0.06 * EASE.inOut(u);
-    const lean = e(1.92, 0.3);
-    const sk = r(2.72, 0.13);
+    const fk = wt(1, 'fail') + 0.25; // round 3: lands at 2.85 s, the stamp hit in reel.mp4.sfx.json
+    const lean = e(wt(1, 'testing') - 0.13, 0.3);
+    const sk = r(fk - 0.13, 0.13);
     const sc = lerp(1.9, 1, EASE.decel(sk));
-    const shake = sk >= 1 ? Math.sin((t - 2.85) * 60) * 7 * Math.max(0, 1 - (t - 2.85) / 0.3) : 0;
+    const shake = sk >= 1 ? Math.sin((t - fk) * 60) * 7 * Math.max(0, 1 - (t - fk) / 0.3) : 0;
     const stars = [[600, 360], [700, 410], [840, 350], [910, 430], [640, 470], [780, 380]];
     body = (
       <>
         <Bg id="g1b" c1="#1f3446" c2="#122030" />
         <g transform={`translate(${540 + shake},700) scale(${push}) translate(-540,-700)`}>
+          <g transform="translate(30,40)">
           <rect x={560} y={320} width={400} height={360} fill="#0b1830" stroke="#3b2c22" strokeWidth={18} />
           {stars.map(([sx, sy], i) => <circle key={i} cx={sx} cy={sy} r={3 + (i % 2)} fill="#ffffff" opacity={0.5 + 0.4 * Math.sin(t * 3 + i)} />)}
           <Mountains x={569} y={500} w={382} h={171} />
           <line x1={760} y1={320} x2={760} y2={680} stroke="#3b2c22" strokeWidth={10} />
+          </g>
           <rect x={0} y={880} width={W} height={H} fill="#5a3e2b" />
           <rect x={0} y={880} width={W} height={14} fill="#6e4d36" />
           <rect x={300} y={540} width={480} height={330} rx={14} fill="#202634" />
@@ -218,28 +253,29 @@ const V1Film: React.FC<Props> = ({film, shot, frame}) => {
     );
   } else if (id === 's1c') {
     const push = 1 + 0.08 * EASE.inOut(u);
-    const hl = e(4.7, 0.36);
-    const sk = r(5.27, 0.1);
+    const hl = e(wt(1, 'wrote') - 0.03, 0.36);
+    const sk = r(wt(1, '23rd') - 0.02, 0.1);
+    const amendAt = wt(1, 'test') + 0.12;
     body = (
       <>
         <Bg id="g1c" c1="#2a2420" c2="#18130f" />
-        <g transform={`translate(540,760) scale(${push}) translate(-540,-760) rotate(-2 540 700)`}>
+        <g transform={`translate(540,760) scale(${push}) translate(-540,-760) translate(540,1110) scale(0.88) translate(-540,-1110) rotate(-2 540 700)`}>
           <rect x={150} y={300} width={780} height={820} fill="#f6f0e2" />
           <rect x={150} y={300} width={780} height={820} fill="none" stroke="#d8ccb4" strokeWidth={2} />
-          <text x={200} y={378} fontFamily={MONO} fontWeight={700} fontSize={34} letterSpacing={3} fill="#3a3a3a">STATE OF ALASKA</text>
-          <text x={200} y={422} fontFamily={MONO} fontWeight={700} fontSize={26} letterSpacing={2} fill="#6a6a6a">DEPT. OF ADMINISTRATION</text>
-          <line x1={200} y1={446} x2={880} y2={446} stroke="#3a3a3a" strokeWidth={3} />
-          <g opacity={e(3.62, 0.25)} transform={`translate(0,${(1 - e(3.62, 0.25)) * 14})`}>
-            <text x={200} y={530} fontFamily={SERIF} fontWeight={700} fontSize={72} fill="#1a1a1a">AMENDMENT ONE</text>
+          <text x={200} y={372} fontFamily={MONO} fontWeight={700} fontSize={48} fill="#3a3a3a">STATE OF ALASKA</text>
+          <text x={200} y={430} fontFamily={MONO} fontWeight={700} fontSize={48} fill="#5a5a5a">DEPT. OF ADMINISTRATION</text>
+          <line x1={200} y1={456} x2={880} y2={456} stroke="#3a3a3a" strokeWidth={3} />
+          <g opacity={e(amendAt, 0.25)} transform={`translate(0,${(1 - e(amendAt, 0.25)) * 14})`}>
+            <text x={200} y={548} fontFamily={SERIF} fontWeight={700} fontSize={72} fill="#1a1a1a">AMENDMENT ONE</text>
           </g>
-          {[590, 626, 662].map((yy, i) => <rect key={i} x={200} y={yy} width={i === 2 ? 420 : 660} height={16} rx={8} fill="#c9c1b2" />)}
+          {[600, 636, 672].map((yy, i) => <rect key={i} x={200} y={yy} width={i === 2 ? 420 : 660} height={16} rx={8} fill="#c9c1b2" />)}
           <rect x={192} y={712} width={680 * hl} height={130} fill={AMBER} opacity={0.5} />
           <text x={204} y={764} fontFamily={SERIF} fontSize={50} fill="#1a1a1a">"the second violation</text>
           <text x={204} y={824} fontFamily={SERIF} fontSize={50} fill="#1a1a1a">is an automatic failure."</text>
           {[880, 916, 952, 988].map((yy, i) => <rect key={i} x={200} y={yy} width={i === 3 ? 360 : 660} height={16} rx={8} fill="#c9c1b2" />)}
           {sk > 0 && (
             <g transform={`translate(700,1010) rotate(8) scale(${lerp(1.6, 1, EASE.decel(sk))})`} opacity={0.88 * clamp01(sk * 1.5)}>
-              <rect x={-150} y={-62} width={300} height={124} rx={10} fill="none" stroke={RED} strokeWidth={9} />
+              <rect x={-205} y={-70} width={410} height={140} rx={12} fill="none" stroke={RED} strokeWidth={9} />
               <text x={0} y={30} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={84} letterSpacing={4} fill={RED}>DEC 23</text>
             </g>
           )}
@@ -284,46 +320,59 @@ const V1Film: React.FC<Props> = ({film, shot, frame}) => {
       </>
     );
   } else if (id === 's2b') {
-    const ang = -13 * backOut(r(wt(2, 'human') - 0.35, 0.43));
-    const a = ang * Math.PI / 180;
-    const cx = 540, cy = 560, L = 340;
-    const lx = cx - Math.cos(a) * L, ly = cy - Math.sin(a) * L;
-    const rx = cx + Math.cos(a) * L, ry = cy + Math.sin(a) * L;
-    const pan = (x: number, y: number, kids: React.ReactNode) => (
-      <g>
-        <line x1={x} y1={y} x2={x - 110} y2={y + 220} stroke={CREAM} strokeWidth={3} opacity={0.8} />
-        <line x1={x} y1={y} x2={x + 110} y2={y + 220} stroke={CREAM} strokeWidth={3} opacity={0.8} />
-        <path d={`M${x - 140} ${y + 220} Q${x} ${y + 290} ${x + 140} ${y + 220} Z`} fill="#c9a86a" />
-        <g transform={`translate(${x},${y + 220})`}>{kids}</g>
-      </g>
-    );
+    // Round 2 (adds_beyond_words, pairs_mean): the reverse angle at the kitchen table. The webcam's amber
+    // view cone holds the test taker; on "human" a light finds the empty chair beside the table, where no
+    // person sits. Faceless on purpose (no face box, no face matching).
+    // Round 3 (polish): solid silhouettes, no stray scan line; the table has legs and the empty chair stands on
+    // the floor beside it, under its own light.
+    const hk = wt(2, 'human') + 0.08;
+    const spot = e(hk - 0.18, 0.3);
+    const FL = 1100; // floor line
     body = (
       <>
-        <Bg id="g2b" />
-        <path d={`M${cx} ${cy} L${cx - 90} 1000 L${cx + 90} 1000 Z`} fill="#c9a86a" />
-        <rect x={cx - 160} y={990} width={320} height={26} rx={8} fill="#a8894f" />
-        {pan(lx, ly, (
-          <g>
-            <rect x={-80} y={-110} width={160} height={110} rx={18} fill="#22262f" stroke={CREAM} strokeWidth={4} />
-            <circle cx={0} cy={-55} r={34} fill="#0c1424" stroke="#5a6a86" strokeWidth={6} />
-            <circle cx={52} cy={-90} r={8} fill={RED} />
-          </g>
-        ))}
-        {pan(rx, ry, (
-          <g>
-            <circle cx={0} cy={-105} r={30} fill={MUTED} />
-            <path d="M-55 0 C-55 -55 -30 -70 0 -70 C30 -70 55 -55 55 0 Z" fill={MUTED} />
-          </g>
-        ))}
-        <line x1={lx} y1={ly} x2={rx} y2={ry} stroke={CREAM} strokeWidth={14} strokeLinecap="round" />
-        <circle cx={cx} cy={cy} r={18} fill={AMBER} />
+        <Bg id="g2b" c1="#34485f" c2="#22324a" />
+        <rect x={0} y={FL} width={W} height={H - FL} fill="#2a1f18" />
+        <rect x={0} y={FL} width={W} height={10} fill="#3a2b20" />
+        <rect x={130} y={360} width={260} height={300} fill="#0b1830" stroke="#3b2c22" strokeWidth={16} />
+        <Mountains x={138} y={520} w={244} h={132} />
+        <line x1={260} y1={360} x2={260} y2={660} stroke="#3b2c22" strokeWidth={9} />
+        <defs>
+          <linearGradient id="cone2b" x1="0" y1="1" x2="0" y2="0">
+            <stop offset="0" stopColor={AMBER} stopOpacity={0.1} />
+            <stop offset="1" stopColor={AMBER} stopOpacity={0.34} />
+          </linearGradient>
+        </defs>
+        <path d="M540 742 L405 380 L675 380 Z" fill="url(#cone2b)" />
+        <path d="M335 928 C345 700 430 650 540 646 C650 650 735 700 745 928 Z" fill="#0d131c" />
+        <rect x={510} y={600} width={60} height={60} fill="#0b1018" />
+        <ellipse cx={540 + Math.sin(t * 1.4) * 4} cy={530} rx={100} ry={112} fill="#111823" />
+        <path d="M440 520 C436 420 644 420 640 520 C610 468 470 468 440 520 Z" fill="#0c121b" />
+        <rect x={250} y={930} width={500} height={170} fill="#0a0f17" opacity={0.55} />
+        <rect x={190} y={862} width={620} height={30} rx={6} fill="#7a5638" />
+        <rect x={190} y={890} width={620} height={40} fill="#5a3e2b" />
+        <rect x={222} y={930} width={30} height={170} fill="#4e3626" />
+        <rect x={748} y={930} width={30} height={170} fill="#4e3626" />
+        <path d="M336 866 L744 866 L722 722 L358 722 Z" fill="#1b2029" stroke="#566075" strokeWidth={5} strokeLinejoin="round" />
+        <circle cx={540} cy={742} r={8} fill="#0a0d12" />
+        <circle cx={566} cy={742} r={6} fill={RED} />
+        {spot > 0 && <path d={`M870 330 L990 330 L${930 + 170} ${FL + 10} L${930 - 170} ${FL + 10} Z`} fill="#f3ead8" opacity={0.1 * spot} />}
+        {spot > 0 && <ellipse cx={930} cy={FL + 12} rx={150 * spot} ry={26 * spot} fill="#f3ead8" opacity={0.22} />}
+        <g>
+          <rect x={858} y={700} width={22} height={250} rx={5} fill="#7a5638" />
+          <rect x={980} y={700} width={22} height={250} rx={5} fill="#7a5638" />
+          <rect x={850} y={700} width={160} height={30} rx={8} fill="#8a6442" />
+          <rect x={858} y={790} width={144} height={18} rx={5} fill="#7a5638" />
+          <rect x={846} y={940} width={168} height={30} rx={8} fill="#8a6442" />
+          <rect x={856} y={970} width={22} height={FL - 966} rx={5} fill="#6a4a30" />
+          <rect x={982} y={970} width={22} height={FL - 966} rx={5} fill="#6a4a30" />
+        </g>
       </>
     );
   } else if (id === 's3a') {
     const pk = wt(3, 'photo') + 0.1;
     const fl = t < pk - 0.077 ? 0 : Math.max(0, 1 - (t - pk) / 0.22) * (t < pk ? (t - pk + 0.077) / 0.077 : 1);
     const k = EASE.standard(r(pk, 0.2));
-    const s = lerp(1, 0.8, k);
+    const s = 0.86 * lerp(1, 0.8, k); // round 3: the frame starts below the tag
     body = (
       <>
         <Bg id="g3a" />
@@ -340,8 +389,6 @@ const V1Film: React.FC<Props> = ({film, shot, frame}) => {
             <rect x={100} y={1000} width={880} height={80} fill="#6a5040" opacity={0.9} />
             <rect x={100} y={300} width={880} height={780} fill="#9fc3ff" opacity={0.08} />
           </g>
-          <circle cx={820} cy={355} r={14} fill={RED} opacity={0.6 + 0.4 * Math.sin(t * 8)} />
-          <text x={846} y={372} fontFamily={MONO} fontWeight={700} fontSize={48} fill={CREAM}>REC</text>
         </g>
         {fl > 0 && <rect x={0} y={0} width={W} height={H} fill="#ffffff" opacity={0.85 * fl} />}
       </>
@@ -380,7 +427,7 @@ const V1Film: React.FC<Props> = ({film, shot, frame}) => {
     body = (
       <>
         <Bg id="g3b" />
-        <g transform={`translate(${540 + shake},740) scale(${sc}) translate(${-cxFocus},-740)`}>
+        <g transform={`translate(${540 + shake},${big ? 800 : 740}) scale(${sc}) translate(${-cxFocus},-740)`}>
           <rect x={-400} y={590} width={2000} height={300} fill="#05080e" />
           {holes}
           {frames}
@@ -390,7 +437,7 @@ const V1Film: React.FC<Props> = ({film, shot, frame}) => {
               <line x1={(b1 + b2) / 2} y1={560} x2={(b1 + b2) / 2} y2={545} stroke={AMBER} strokeWidth={5} />
             </g>
           )}
-          {plant > 0 && (
+          {r(wt(3, 'answer') - 0.08, 0.15) > 0 && (
             <g transform={`translate(0,${(1 - Math.min(1, plant)) * -260})`}>
               <Flag x={fx(2) + 40} top={470} bottom={642} raise={1} color={AMBER} filled />
             </g>
@@ -402,15 +449,15 @@ const V1Film: React.FC<Props> = ({film, shot, frame}) => {
           )}
         </g>
         {!big && <Chip x={120} y={960} text="STILLS, NOT VIDEO" k={backOut(r(wt(3, 'thirty') - 0.05, 0.22))} />}
-        {!big && <Chip x={fx(2) + 150} y={440} text="WARNING" k={backOut(r(wt(3, 'questions') + 0.0, 0.22))} color={AMBER} />}
-        {big && <Chip x={120} y={960} text="AUTOMATIC FAILURE" k={backOut(r(wt(4, 'update') + 0.0, 0.1))} color={RED} />}
+        {!big && <Chip x={fx(2) + 150} y={440} text="WARNING" k={backOut(r(wt(3, 'answer') + 0.2, 0.22))} color={AMBER} />}
+        {big && <Chip x={120} y={1040} text="AUTOMATIC FAILURE" k={backOut(r(wt(4, 'update') + 0.0, 0.1))} color="#ff6b57" size={48} />}
       </>
     );
   } else if (id === 's4b') {
     const turn = e(wt(4, 'person') - 0.2, 0.3);
     const draw = e(wt(4, 'review') - 0.33, 0.45);
     const onMon = backOut(r(wt(4, 'review') + 0.07, 0.25));
-    const path = 'M265 500 C265 330 520 290 650 320 C760 350 790 420 790 530';
+    const path = 'M265 512 C265 450 520 428 650 438 C760 448 790 480 790 530'; // round 3: flattened under the chip
     body = (
       <>
         <Bg id="g4b" />
@@ -422,7 +469,7 @@ const V1Film: React.FC<Props> = ({film, shot, frame}) => {
         <rect x={0} y={900} width={W} height={H} fill="#3b3f48" />
         <rect x={0} y={900} width={W} height={12} fill="#50555f" />
         <Photo x={110} y={520} w={310} h={240} v={3} tint={RED} tintK={1} />
-        <Flag x={150} top={420} bottom={522} raise={1} color={RED} filled size={0.8} />
+        <Flag x={150} top={458} bottom={522} raise={1} color={RED} filled size={0.8} />
         <rect x={600} y={530} width={380} height={290} rx={12} fill="#1d222b" />
         <rect x={616} y={546} width={348} height={258} rx={4} fill="#d9e2ec" />
         {onMon > 0 && (
@@ -434,83 +481,133 @@ const V1Film: React.FC<Props> = ({film, shot, frame}) => {
         <rect x={720} y={876} width={140} height={18} rx={6} fill="#1d222b" />
         <path d={path} fill="none" stroke={AMBER} strokeWidth={8} strokeDasharray="4 22" strokeLinecap="round" mask="url(#loopmask)" />
         {draw > 0.95 && <path d="M772 508 L790 540 L808 508" fill="none" stroke={AMBER} strokeWidth={8} strokeLinecap="round" />}
-        <g transform={`translate(${lerp(700, 760, turn)},935) rotate(${lerp(-6, 6, turn)})`}>
+        <g transform={`translate(${lerp(700, 760, turn) + Math.sin(t * 1.3) * 6},${935 + Math.sin(t * 2.6) * 7}) rotate(${lerp(-6, 6, turn) + Math.sin(t * 1.9) * 1.5})`}>
           <path d="M-190 300 C-180 120 -110 90 0 85 C110 90 180 120 190 300 Z" fill="#141c28" />
           <ellipse cx={lerp(-10, 14, turn)} cy={0} rx={74} ry={84} fill="#1a2330" />
           <path d="M-72 -12 C-72 -76 72 -76 72 -12 C54 -48 -54 -48 -72 -12 Z" fill="#0c121b" />
         </g>
-        <Chip x={120} y={300} text="NEW IN AMENDMENT ONE" k={backOut(r(wt(4, 'disqualified') + 0.05, 0.22))} color={AMBER} />
+        <Chip x={120} y={336} text="NEW IN AMENDMENT ONE" k={backOut(r(wt(4, 'disqualified') + 0.05, 0.22))} color={AMBER} size={48} />
       </>
     );
   } else if (id === 's5a' || id === 's5b') {
-    const cols = 28, rows = 22, pitch = 30, x0 = 120, y0 = 330;
+    // Round 2: a living field of test sessions, not a card. s5a cranes up off the reviewer's flagged
+    // screen (the centre tile) until it is one laptop among many; s5b rolls the rows up the frame, every
+    // screen flashing as its webcam photo is taken, and 9,645 lands whole above them.
     const big = id === 's5b';
-    const crane = big ? 1 : lerp(1.3, 1, EASE.inOut(u));
+    const cols = 12, rows = big ? 16 : 10, pitch = 70, x0 = 120;
+    const scroll = big ? ((t - st) * 34) % pitch : 0;
+    const y0 = big ? 740 - scroll : 430; // round 3: below the tag and the NOT TO SCALE chip
+    const cA = 5, rA = 6;
+    const crane = big ? 1 + 0.05 * EASE.inOut(u) : lerp(5.2, 1, EASE.inOut(clamp01((t - st) / 1.4)));
+    const fx0 = x0 + cA * pitch + 35, fy0 = 430 + rA * pitch + 30;
     const tiles = [];
     for (let rI = 0; rI < rows; rI++) {
       for (let c = 0; c < cols; c++) {
-        const on = r(wt(5, 'counts') + 0.02 + (c + rI) * 0.028, 0.18);
-        const tw = big ? 0.55 + 0.45 * Math.sin(t * 3 + (c * 13 + rI * 7) % 17) : 1;
         const x = x0 + c * pitch, y = y0 + rI * pitch;
+        if (big && (y < 720 || y > 1050)) continue;
+        const centre = !big && c === cA && rI === rA;
+        const d = Math.abs(c - cA) + Math.abs(rI - rA);
+        const on = big ? 1 : centre ? 1 : r(wt(5, 'counts') - 0.05 + d * 0.045, 0.16);
+        const seed = (c * 37 + rI * 101) % 97;
+        const ph = ((t * 1.6 + seed / 97 * 4) % 4);
+        const flash = big ? Math.max(0, 1 - ph / 0.18) * (ph < 0.18 ? 1 : 0) : 0;
         tiles.push(
-          <g key={`${rI}-${c}`} opacity={(0.18 + 0.82 * on) * tw}>
-            <rect x={x + 3} y={y + 3} width={22} height={15} rx={2} fill={on > 0.5 ? CREAM : MUTED} />
-            <rect x={x} y={y + 19} width={28} height={4} rx={1} fill={on > 0.5 ? AMBER : MUTED} />
+          <g key={`${rI}-${c}`} opacity={0.25 + 0.75 * on}>
+            <rect x={x + 6} y={y + 4} width={58} height={40} rx={4} fill={on > 0.5 ? '#22303f' : '#1a2433'} stroke={on > 0.5 ? CREAM : MUTED} strokeWidth={3} />
+            {on > 0.5 && <rect x={x + 10} y={y + 8} width={50} height={32} fill={centre ? '#5a2a2a' : '#3a4a5e'} />}
+            {on > 0.5 && <circle cx={x + 35} cy={y + 20} r={6} fill="#141c28" />}
+            {on > 0.5 && <path d={`M${x + 23} ${y + 40} C${x + 24} ${y + 28} ${x + 46} ${y + 28} ${x + 47} ${y + 40} Z`} fill="#141c28" />}
+            <path d={`M${x} ${y + 46} L${x + 70} ${y + 46} L${x + 62} ${y + 54} L${x + 8} ${y + 54} Z`} fill={on > 0.5 ? AMBER : MUTED} />
+            {flash > 0 && <rect x={x + 10} y={y + 8} width={50} height={32} fill="#ffffff" opacity={0.9 * flash} />}
           </g>,
         );
       }
     }
-    const land = r(wt(5, 'five') - 0.02, 0.09);
+    const land = r(wt(5, 'five') + 0.05, 0.09);
     body = (
       <>
         <Bg id="g5" />
-        <g transform={`translate(540,660) scale(${crane}) translate(-540,-660)`} opacity={big ? 0.28 : 1}>{tiles}</g>
-        {!big && <Chip x={120} y={1010} text="NOT TO SCALE" k={1} size={48} />}
+        <g transform={big ? `translate(540,820) scale(${crane}) translate(-540,-820)` : `translate(${fx0},${fy0}) scale(${crane}) translate(${-fx0},${-fy0})`}>{tiles}</g>
+        {big && <rect x={0} y={200} width={W} height={350} fill={NAVY} opacity={0.0} />}
+        {!big && <Chip x={120} y={336} text="NOT TO SCALE" k={EASE.decel(r(st + 0.9, 0.25))} size={48} />}
         {big && land > 0 && (
-          <g transform={`translate(540,690) scale(${lerp(1.25, 1, EASE.decel(land))})`} opacity={clamp01(land * 2)}>
-            <text x={0} y={60} textAnchor="middle" fontFamily={SERIF} fontWeight={800} fontSize={240} fill={CREAM}>9,645</text>
-            <text x={0} y={150} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={52} letterSpacing={4} fill={CREAM}>KNOWLEDGE TESTS</text>
+          <g transform={`translate(540,505) scale(${lerp(1.1, 1, EASE.decel(land))})`} opacity={clamp01(land * 2)}>
+            <text x={0} y={0} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={196} fill={CREAM}>9,645</text>
+            <text x={0} y={102} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={52} letterSpacing={4} fill={CREAM}>KNOWLEDGE TESTS</text>
           </g>
         )}
-        {big && <Chip x={420} y={900} text="IN 2026" k={backOut(r(wt(5, 'twenty') + 0.03, 0.22))} color={AMBER} />}
+        {big && <rect x={0} y={1100} width={W} height={20} fill={NAVY} opacity={0} />}
+        {big && <Chip x={540 - (7 * (50 * 0.62 + 2) + 68) / 2} y={630} text="IN 2026" k={backOut(r(wt(5, 'twenty') + 0.03, 0.22))} color={AMBER} />}
       </>
     );
-  } else if (id === 's6a' || id === 's6b') {
-    const pay = id === 's6b';
-    const strike = e(wt(6, 'step') - 0.04, 0.14);
-    const flip = r(wt(6, '4th') + 0.03, 0.2);
-    const sy = pay ? Math.abs(Math.cos(Math.PI * Math.min(1, flip))) : 1;
-    const showNew = pay && flip >= 0.5;
+  } else if (id === 's6a') {
+    // The old deadline, close on a wall calendar: struck on "step", torn off its nail on "January".
+    const strike = e(wt(6, 'step') + 0.06, 0.14);
+    const tear = r(wt(6, 'january') - 0.05, 0.5);
+    const fall = EASE.accel(tear);
     body = (
       <>
-        <Bg id="g6" />
-        <Chip x={270} y={330} text="AT HOME DMV TEST" k={1} />
-        <Strip off={24 * (END - t)} flags={0} />
-        <g transform={`translate(540,540) scale(1,${Math.max(0.02, sy)}) translate(-540,-540)`}>
-          {!showNew ? (
-            <g>
-              <rect x={230} y={300} width={620} height={480} rx={22} fill={CREAM} />
-              <rect x={230} y={300} width={620} height={110} rx={22} fill={RED} />
-              <rect x={230} y={380} width={620} height={30} fill={RED} />
-              <text x={540} y={382} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={66} letterSpacing={8} fill={CREAM}>DEC</text>
-              <text x={540} y={660} textAnchor="middle" fontFamily={SERIF} fontWeight={800} fontSize={250} fill="#1a1a1a">29</text>
-              <text x={540} y={742} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={36} letterSpacing={3} fill="#5a5a5a">OLD BID DEADLINE</text>
-              {strike > 0 && <line x1={270} y1={690} x2={270 + 540 * strike} y2={690 - 330 * strike} stroke={RED} strokeWidth={22} strokeLinecap="round" />}
-            </g>
-          ) : (
-            <g>
-              <rect x={190} y={290} width={700} height={500} rx={22} fill={SLATE} stroke={CREAM} strokeWidth={4} />
-              <rect x={190} y={290} width={700} height={106} rx={22} fill={RED} />
-              <rect x={190} y={370} width={700} height={26} fill={RED} />
-              <text x={540} y={368} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={62} letterSpacing={6} fill={CREAM}>BIDS DUE</text>
-              <text x={540} y={590} textAnchor="middle" fontFamily={SERIF} fontWeight={800} fontSize={190} fill={CREAM}>JAN 4</text>
-              <text x={540} y={680} textAnchor="middle" fontFamily={SERIF} fontWeight={700} fontSize={84} fill={AMBER}>2027</text>
-              <g opacity={backOut(r(wt(6, 'bids') + 0.03, 0.22))}>
-                <text x={540} y={760} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={48} letterSpacing={3} fill={CREAM}>2 PM ALASKA TIME</text>
-              </g>
-            </g>
-          )}
+        <Bg id="g6a" c1="#2c3a4c" c2="#1c2735" />
+        <rect x={0} y={1000} width={W} height={300} fill="#3b2c22" />
+        <g transform="translate(0,100)">
+        <circle cx={540} cy={262} r={12} fill="#8a8f98" />
+        <g>
+          <rect x={200} y={290} width={680} height={600} rx={20} fill={CREAM} />
+          <rect x={200} y={290} width={680} height={120} rx={20} fill={RED} />
+          <rect x={200} y={380} width={680} height={30} fill={RED} />
+          <text x={540} y={378} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={72} letterSpacing={8} fill={CREAM}>JAN</text>
         </g>
+        <g transform={`translate(${200 + fall * 60},${290 + fall * 900}) rotate(${fall * 24})`} opacity={1 - clamp01((tear - 0.75) * 4)}>
+          <rect x={0} y={0} width={680} height={600} rx={20} fill="#efe5d0" stroke="#d8ccb4" strokeWidth={3} />
+          <rect x={0} y={0} width={680} height={120} rx={20} fill="#9a3427" />
+          <rect x={0} y={90} width={680} height={30} fill="#9a3427" />
+          <text x={340} y={88} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={72} letterSpacing={8} fill={CREAM}>DEC</text>
+          <text x={340} y={390} textAnchor="middle" fontFamily={SERIF} fontWeight={800} fontSize={250} fill="#1a1a1a">29</text>
+          <text x={340} y={510} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={48} fill="#4a4a4a">OLD BID DEADLINE</text>
+          {strike > 0 && <line x1={60} y1={440} x2={60 + 560 * strike} y2={440 - 330 * strike} stroke={RED} strokeWidth={24} strokeLinecap="round" />}
+        </g>
+        </g>
+      </>
+    );
+  } else if (id === 's6b') {
+    // Payoff: the office wall. The calendar flips to JAN 4, 2027, sealed bids to run these tests travel into
+    // the BIDS DUE box, the clock hand sweeps to two, over the strip and lowered flags of frame 0 (the loop).
+    // Round 3 (clean lettering, moving_holds_one_focal): a quieter end board. Calendar flips to JAN 4 2027 on
+    // "4th", BIDS DUE stamps in on "bids", 2 PM ALASKA TIME on "due", then one slow push on the board. The strip
+    // and lowered flags of frame 0 hold still under it (the loop), and every letter sits clear of the poles.
+    const flip = r(wt(6, '4th') + 0.08, 0.3);
+    const sy = Math.abs(Math.cos(Math.PI * flip));
+    const shownew = flip >= 0.5;
+    const boxK = backOut(r(wt(6, 'bids') + 0.1, 0.22));
+    const timeK = backOut(r(wt(6, 'due') + 0.05, 0.22));
+    const push = 1 + 0.025 * EASE.inOut(u);
+    body = (
+      <>
+        <Bg id="g6b" c1="#24334a" c2="#141f30" />
+        <g transform={`translate(510,500) scale(${push}) translate(-510,-500)`}>
+          <circle cx={275} cy={352} r={9} fill="#8a8f98" />
+          <g transform={`translate(275,505) scale(1,${Math.max(0.03, sy)}) translate(-275,-505)`}>
+            <rect x={140} y={364} width={270} height={290} rx={16} fill={CREAM} />
+            <rect x={140} y={364} width={270} height={76} rx={16} fill={RED} />
+            <rect x={140} y={416} width={270} height={24} fill={RED} />
+            <text x={275} y={420} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={52} letterSpacing={6} fill={CREAM}>JAN</text>
+            {shownew && (
+              <g>
+                <text x={275} y={572} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={140} fill="#1a1a1a">4</text>
+                <text x={275} y={632} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={50} letterSpacing={2} fill="#7a2418">2027</text>
+              </g>
+            )}
+          </g>
+          <g opacity={clamp01(boxK * 1.4)} transform={`translate(0,${(1 - Math.min(1, boxK)) * 18})`}>
+            <rect x={470} y={372} width={400} height={96} rx={12} fill={INK} stroke={CREAM} strokeWidth={4} />
+            <text x={670} y={439} textAnchor="middle" fontFamily={MONO} fontWeight={800} fontSize={56} letterSpacing={2} fill={CREAM}>BIDS DUE</text>
+          </g>
+          <g opacity={clamp01(timeK * 1.4)} transform={`translate(0,${(1 - Math.min(1, timeK)) * 18})`}>
+            <text x={670} y={578} textAnchor="middle" fontFamily={SERIF} fontWeight={800} fontSize={104} fill={AMBER}>2 PM</text>
+            <text x={670} y={636} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={48} letterSpacing={2} fill={AMBER}>ALASKA TIME</text>
+          </g>
+        </g>
+        <Strip off={0} flags={0} />
       </>
     );
   }
@@ -518,7 +615,8 @@ const V1Film: React.FC<Props> = ({film, shot, frame}) => {
   return (
     <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{position: 'absolute', left: 0, top: 0}}>
       {body}
-      <Caption text={(shot.plan as any).caption_chunk} k={capK} />
+      <Tag />
+      <Caption text={capText} k={capK} />
     </svg>
   );
 };

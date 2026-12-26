@@ -1,0 +1,57 @@
+{
+ "stage": "cut",
+ "cut_round": 2,
+ "video": "out/velocity/2026-12-25-velocity-1/reel.mp4",
+ "sha256": "452a7cd46e998a08711396c3358d0e6f3998281ed9ee355567204c8dee884310",
+ "voice_only_sha256": null,
+ "voice_only": null,
+ "square_sha256": "7253dd10ce1dc2375a1aef2332a2b063ee9023311e754b55d5221a8410481be1",
+ "square": "out/velocity/2026-12-25-velocity-1/reel_square.mp4",
+ "plan_sha": "b38e2de71e40c0c8b0cca116413be0ea13576693def1f71223ab68a159caef32",
+ "voice_sha": "833a6194b8e5d0c2dfee27637dcdb42440cd7dd60af67fe2c707ddc02ece8b87",
+ "total": 91,
+ "bar": 85,
+ "hard_fails": [
+  "S2",
+  "T4",
+  "T5"
+ ],
+ "transcript_match": 0.99,
+ "fixes": [
+  {
+   "rule": "S2",
+   "problem": "judge hard fail S2: LOCKED WORDS: 'Now the state counts nine thousand six hundred forty five online tests' and 'So the next step is January 4th, 2027' follow the review line as two AND THEN links in a row; the picture argues cause but the spoken turns do not, and 0 re-voices are left",
+   "route": "beats",
+   "fix": "rebreak the story (round 1): five to eight beats linked by BUT or THEREFORE, then re-voice and replan"
+  },
+  {
+   "rule": "T4",
+   "problem": "judge hard fail T4: PICTURE: the ILLUSTRATION tag sits at about x 55 to 505, y 100 to 182 on every frame (f0000.png), outside x 120 to 900 / y 240 to 1248; NEW IN AMENDMENT ONE top at y 202 (f0640.png); NOT TO SCALE top at y 202 (f0693.png); BIDS DUE chip runs to x 1050 with its B and E clipped by the chip edge (f0960.png, f1000.png, f1032.png)",
+   "route": "retime",
+   "fix": "re-time the named shots, captions or effects to the word times and render again"
+  },
+  {
+   "rule": "T5",
+   "problem": "judge hard fail T5: PICTURE: the calendar's ochre 2027 on cream reads about 3.5 to 4 to 1 by eye from the frame colours (f0900.png, f1000.png), under the 4.5 to 1 floor; the two flag poles also run through the 2 PM ALASKA TIME letters (f1000.png)",
+   "route": "retime",
+   "fix": "re-time the named shots, captions or effects to the word times and render again"
+  }
+ ],
+ "pass": false,
+ "review_round": 4,
+ "at": "2026-12-26T08:40:33Z",
+ "released_why": "review reached ten percent of the run's spend, or a film round reached it less the deck flow critic's reserve (owner, December 10th, 2026; reserve 2026-12-24)",
+ "released_at_cap": true,
+ "released": {
+  "video": "out/velocity/2026-12-25-velocity-1/reel.mp4",
+  "sha256": "452a7cd46e998a08711396c3358d0e6f3998281ed9ee355567204c8dee884310",
+  "voice_only": null,
+  "voice_only_sha256": null,
+  "square": "out/velocity/2026-12-25-velocity-1/reel_square.mp4",
+  "square_sha256": "7253dd10ce1dc2375a1aef2332a2b063ee9023311e754b55d5221a8410481be1",
+  "total": 0,
+  "hard_fails": []
+ },
+ "next": "passed",
+ "state": "/home/user/velocity-worktree/out/2026-12-25-velocity-1/room/state.json"
+}
