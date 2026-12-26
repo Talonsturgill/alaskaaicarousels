@@ -30,3 +30,10 @@
 - Wrote out/2026-12-25/findings_merged.json (12 stories S1 to S12, tiers 1 to 3, Petersburg vote merged from 4 scouts as S7; excluded list with reasons) and briefs/3-claims-fact-checker-1.md (fact-checker writes out/2026-12-25/claims.json itself).
 - run_cost phase 3 marked; run_state research done, claims in_progress; checkpoint saved.
 - Next runner: Phase 3 from "Then run claims_check.py --date 2026-12-25" (fix schema per phase file), then Phase 3.5 step 1 (owed) and the rest of Phase 3.6.
+## Phases 3, 3.5 step 1, 3.6, 4 DONE (runner 6)
+- Phase 3: claims_check PASS (71/71 usable, 59 primary). 12 stories survive (claims.json stories_surviving); killed list includes "S1 paper shows ML".
+- 3.5 step 1: no new docket item (Petersburg 2026-24A, FNSB 2026-42 with Jan 7/14 dates, SEAPA Dec 2 all tracked). No docket edit, so no preflight rerun; ask headroom 15,639 bytes.
+- 3.6: gas watch live FAIL late_post -> dispatched gaswatch.yml (run 51909340222 ok, Pages ok), live re-audit PASS 06:33:35Z. Merged origin/main (2026-12-25 reading) into run branch, rebuilt docs, signoff PASS 365 pages, pagecheck PASS. LOOK done (home, docket, gas watch, desk + phone): clean. Lines in out/2026-12-25/signoff_lines.txt (carry into Phase 13 draft).
+- Phase 4: LEAD fairbanks-permafrost-seismic (C01 to C06, C07 background only). Runner-up uaf-nsf-aurora-titan3d. beat_weight printed aurora above (schools stake); overridden for no AI stake, dedupe exit 1 vs No.82, tangibility (selection.md). freshness PASS 5 days (edge), story_guard CLEAR all, dedupe exit 0. No secondaries. view_choices.json in runs/.
+- LOCKED for the room: the Dec 20 paper has no AI; ML is only the Feb 10th arXiv preprint (86 percent forest cover, not peer reviewed). C04 needs softening. Thin record (one primary source, 7 claims): 6 to 7 slides allowed, disclosed. No local stake claim exists, invent none.
+- Commit 918c983ed, checkpoint saved. Next: Phase 4.6 velocity lane (needs its own fresh sweep, source_date on/after Dec 21), then Phase 5 director's room.
