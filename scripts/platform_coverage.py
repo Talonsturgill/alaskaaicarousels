@@ -33,7 +33,7 @@ voice before it queues YouTube.
 The daily film (alaska-ai-weekly) posts through its own routine and leaves no claim here, so its
 copies are found by story instead: every film in docs/videos/videos.json dated inside the window is
 fingerprinted the way scripts/story_guard.py fingerprints a story, and each Alaska video post or
-scheduled video in the 48 hours from the film's Alaska day that tells the same story, and that no
+scheduled video in the 96 hours from the film's Alaska day that tells the same story, and that no
 lane here claimed, counts for its platform. A failed film copy is retried here with retry_post. A
 missing one is named in the run report, because the film routine queues its own posts and this
 repository never writes to alaska-ai-weekly.
@@ -55,7 +55,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
 FILM_FEED = REPO / 'docs' / 'videos' / 'videos.json'
-FILM_HOURS = 48
+FILM_HOURS = 96  # the film routine can post days after its date (2026-12-22's posted Dec 24th to 25th)
 ALASKA_OFFSET = timedelta(hours=-9)
 PROFILE = 'alaska_ai'
 STATE_REF = 'refs/heads/claude/social-delivery-state-v1'
@@ -421,7 +421,7 @@ def self_test():
     live.append(row('x', 'f-x-tx', text, profile_username='default'))
     live.append(row('pinterest', 'claimed', text))
     live.append(row('x', 'f-x-other', other))
-    live.append(row('x', 'f-x-late', text, at='2026-12-10T12:00:00Z'))
+    live.append(row('x', 'f-x-late', text, at='2026-12-12T12:00:00Z'))
     sched = [{'job_id': 'pin', 'profile_username': PROFILE, 'platforms': ['pinterest'], 'post_type': 'video',
               'scheduled_date': '2026-12-08T03:00:00', 'title': text}]
     state = {'deliveries': [claim('2026-12-07', 'pinterest', req='claimed')]}
