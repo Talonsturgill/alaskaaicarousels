@@ -183,7 +183,17 @@
       "prune": "2026-11-25 review apparatus pruned",
       "pending": "deck Reel (out/2026-12-25/room) and the deck PR, opened in Phase 12 flow per main session"
     },
-    "upgrade": "pending",
+    "upgrade": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-12-25/automation_retro.md",
+        "runs/2026-12-25/automation_retro.md",
+        "ledger/upgrades.json",
+        "knowledge/MACHINE_QUEUE.md",
+        "runs/2026-12-25/cost.json"
+      ],
+      "note": "weekly pass not due (last 2026-12-24); 4 in-run fixes in upgrade(2026-12-25) b00df34f5; queue +4 new, 2 raised, 1 closed; review 10.3 percent over cap"
+    },
     "gmail": "pending",
     "retro": "pending",
     "craft_cycle": {

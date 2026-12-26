@@ -4340,6 +4340,61 @@
    "verification": "python3 scripts/director_room.py --self-test passed, new case 'a plan changed before its animatic is measured is accepted in round animatic, no round spent'; tests/test_owner_rules.py 37 passed.",
    "rollback": "revert the upgrade(2026-12-24) commit",
    "commit": "389491ef5"
+  },
+  {
+   "run_date": "2026-12-25",
+   "kind": "fix",
+   "commit": "b00df34f5",
+   "area": "scripts/film_preflight",
+   "change": "--claims reads the run's claims.json, the room's brief.json (its text and quote keys) or a bare list; before, brief claims contributed no numbers and a bare list crashed.",
+   "trigger": "No.144 deck Reel room: `film_preflight.py --claims room/brief.json` reported 9 false FACT hard fails; a bare list crashed it (room/handoff.md).",
+   "files": [
+    "scripts/film_preflight.py",
+    "knowledge/PRODUCER_KIT.md"
+   ],
+   "verification": "self-test 13/13 with three new checks (brief text carries its number, a bare list is read, a bare list still fails an unsigned label); replay on tonight's plan: 9 FACT fails to 2 real ones.",
+   "rollback": "git revert b00df34f5"
+  },
+  {
+   "run_date": "2026-12-25",
+   "kind": "fix",
+   "commit": "b00df34f5",
+   "area": "scripts/run_cost",
+   "change": "`review-room` with no --run-dir reads the newest out/<date> holding a run_state.json and names it; with none the deck's reserve still holds. Cap and reserve unchanged.",
+   "trigger": "No.144 Phase 8: a bare review-room call kept the flow critic's reserve after flow_review.json was written.",
+   "files": [
+    "scripts/run_cost.py"
+   ],
+   "verification": "run_cost --self-test passed with two new checks (no run_state: nothing guessed; the newest run folder is read).",
+   "rollback": "git revert b00df34f5"
+  },
+  {
+   "run_date": "2026-12-25",
+   "kind": "fix",
+   "commit": "b00df34f5",
+   "area": "scripts/velocity",
+   "change": "`velocity.py owed` and `log` take --date <run date>; plan/owed/log_run carry the day; the routine names it at both call sites. Bare default unchanged.",
+   "trigger": "Queue 2026-12-24 velocity owed item; No.143 and No.144 Wraps needed --now inside the Alaska day after local midnight.",
+   "files": [
+    "scripts/velocity.py",
+    "prompts/velocity_routine.md",
+    "knowledge/MACHINE_QUEUE.md"
+   ],
+   "verification": "velocity --self-test 0 fails with a new 1:30 AM Alaska check; tests/test_velocity_no_exit.py OK; tests/wrap_run_velocity_verify.py ok; owed --date 2026-12-25 reads 3 of 3.",
+   "rollback": "git revert b00df34f5"
+  },
+  {
+   "run_date": "2026-12-25",
+   "kind": "fix",
+   "commit": "b00df34f5",
+   "area": "prompts/velocity_routine",
+   "change": "The fact-checker's sign-off brief states the voice gate's line 1 rule: a hard number in the first 6 words, the who and the stake by 3.0 seconds.",
+   "trigger": "No.144 deck Reel: three signed line 1 openers failed reel_voice.py --lint, a second sign-off.",
+   "files": [
+    "prompts/velocity_routine.md"
+   ],
+   "verification": "scripts/freshness_gate_test.py 16 passed (reads the routine); tests/test_owner_rules.py 37 OK.",
+   "rollback": "git revert b00df34f5"
   }
  ],
  "scan_log": [
