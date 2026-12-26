@@ -23,8 +23,6 @@ h1{position:absolute;left:80px;top:154px;width:920px;font-family:"Fraunces",seri
   font-variation-settings:"opsz" 144,"SOFT" 100,"WONK" 0;letter-spacing:-.02em;line-height:1.0;font-size:92px}
 .body{position:absolute;left:80px;top:382px;width:560px;font-family:"Bricolage Grotesque",sans-serif;font-weight:450;
   font-stretch:88%;font-variation-settings:"opsz" 24;font-size:34px;line-height:1.38;color:#13201B}
-.tag{position:absolute;left:80px;top:640px;font-family:"Bricolage Grotesque",sans-serif;font-weight:600;font-stretch:75%;
-  font-variation-settings:"opsz" 12;font-size:28px;letter-spacing:.08em;color:#2A3430}
 .ctr{position:absolute;right:80px;top:80px;font-family:"JetBrains Mono",monospace;font-weight:500;font-size:28px;
   color:#2A3430;letter-spacing:.04em;font-variant-numeric:tabular-nums}
 .site{position:absolute;left:80px;top:1280px;font-family:"JetBrains Mono",monospace;font-weight:500;font-size:20px;color:#C9D0D2;opacity:.85}
@@ -34,8 +32,7 @@ h1{position:absolute;left:80px;top:154px;width:920px;font-family:"Fraunces",seri
 <div id="grain"></div>
 <div class="kick">FREEZE-UP</div>
 <h1>The paper's abstract names<br>no machine learning.</h1>
-<div class="body">An overlapping team's February 10th preprint, not peer reviewed, did use it. It sorted Alaska seismic noise by forest cover at 86 percent accuracy. Forests, not thaw.</div>
-<div class="tag">BACKGROUND. PREPRINT, NOT PEER REVIEWED.</div>
+<div class="body">An overlapping team's February 10th preprint, not peer reviewed, used it to sort Alaska seismic noise by forest cover at 86 percent accuracy.</div>
 <div class="ctr">05 / 07</div>
 <div class="site" data-decorative>alaskaaihq.com</div>
 <script>
@@ -50,7 +47,7 @@ window.renderReady=(async()=>{
   AK.fitText(document.querySelector('h1'),{min:72,max:96,maxLines:2,authored:true,width:920});
   await new Promise(r=>setTimeout(r,0));
   const R=AK.rng(SEED+5);
-  const typeBoxes=FY.lineRects('h1,.body,.kick,.tag',24);
+  const typeBoxes=FY.lineRects('h1,.body,.kick',24).concat([[56,600,690,96]]);   // the breather keeps its quiet sky where the tag stood
   const hitsType=(x0,x1,top)=>typeBoxes.some(b=>x1>b[0]&&x0<b[0]+b[2]&&top<b[1]+b[3]);
 
   /* 1. flat freeze-up overcast, a faint lighter band low in the south */
@@ -66,7 +63,7 @@ window.renderReady=(async()=>{
   const midCol=FY.mix('#22301F','#A7ADB0',0.30);
   FY.plane(SLIDE,1).forEach(t=>{ if(hitsType(t.x-20,t.x+20,t.base-t.h)) return;
     FY.treeWell(cx,{x:t.x,y:t.base,w:t.h/5.5,flat:0.2,deep:'#3C3C32',hollow:'#5E5A48',a:0.6});
-    FY.spruce(cx,{x:t.x,base:t.base,h:t.h,seed:t.seed,col:midCol,snow:'#D8DCDC',snowA:0.75,snowK:0.35,detail:0.8,skirt:true});
+    hoarSpruce(cx,t,c=>FY.spruce(c,{x:t.x,base:t.base,h:t.h,seed:t.seed,col:midCol,snow:'#D8DCDC',snowA:0.6,snowK:0.25,detail:0.8,skirt:true}));
   });
   for(let k=0;k<60;k++){
     const y=830+R()*40, d=FY.depth(y), x=R()*W, rx=FY.px(0.35+0.35*R(),d), ry=FY.px(0.3+0.2*R(),d);
@@ -157,6 +154,10 @@ window.renderReady=(async()=>{
       cx.beginPath();cx.moveTo(hx,hy);cx.lineTo(hx-(0.8+1.6*u*sr()),hy-0.6-sr());cx.stroke();}
   });
 
+  /* 4b. flow round: the fireweed stalk 04 cut at its right edge (gx 4306)
+     finishes here, same seed, frost-bitten above the ice */
+  fireweed(cx,{x:1066-1080,d:2.3,base:FY.groundY(2.3),hm:1.6,seed:SEED+499,near:false});
+
   /* 5. grade, then the gold hairline lying on the ice (opening 0) */
   AKPOST.grade(cx,{w:W,h:H,exposure:0.0,saturation:0.95,contrast:1.06,filmic:true,
     lift:[0.012,0.014,0.02],gain:[1.0,1.0,1.0],vignette:0.1,grain:{amount:0.025,size:1,seed:SEED},dither:true,sharpen:0.2});
@@ -169,6 +170,69 @@ window.renderReady=(async()=>{
                      {what:"the skim-iced pool, bubbles and crack",rect:[0,900,1080,440]}];
 })();
 
+/* the freeze-up spruce surface (05 only): windward hoarfrost. The tree is
+   drawn on its own layer; its upwind (left) and upper edges are cut out as a
+   2 to 3 px fringe and laid back in a broken pale rime, so frost edges the
+   boughs from the north wind and never sits on a pad face. */
+function hoarSpruce(cx,t,draw){
+  const L=document.createElement('canvas');L.width=2160;L.height=2700;const lc=L.getContext('2d');lc.scale(2,2);
+  draw(lc);
+  const E=document.createElement('canvas');E.width=2160;E.height=2700;const ec=E.getContext('2d');
+  ec.drawImage(L,0,0);ec.globalCompositeOperation='destination-out';ec.drawImage(L,5,0);
+  ec.globalCompositeOperation='source-in';ec.fillStyle='rgba(232,238,240,0.7)';ec.fillRect(0,0,2160,2700);
+  // break the fringe into crystals: knock out a seeded speckle
+  ec.globalCompositeOperation='destination-out';const RR=AK.rng(t.seed+21);
+  const x0=Math.max(0,(t.x-t.h*0.2)*2), y0=Math.max(0,(t.base-t.h)*2), w=t.h*0.8, h=t.h*2;
+  for(let k=0;k<t.h*6;k++){ ec.fillStyle='rgba(0,0,0,'+(0.5+0.5*RR()).toFixed(2)+')';ec.fillRect(x0+RR()*w,y0+RR()*h,2,2); }
+  cx.drawImage(L,0,0,1080,1350);cx.drawImage(E,0,0,1080,1350);
+}
+/* ONE FIREWEED STALK IN SEED (Chamaenerion angustifolium). A dark red stalk,
+   alternate lanceolate leaves turning crimson (lit face, lee face, midrib),
+   longest mid-stalk; the top third carries split linear pods curling open with
+   silky white coma, backlit and rimmed; grass-clump contact shading at the base. */
+function fireweed(cx,t){
+  const R=AK.rng(t.seed>>>0), hpx=FY.px(t.hm,t.d), x=t.x, base=t.base, top=base-hpx;
+  const s=FY.px(1,t.d)/300;              // scale: px per 3.3 mm-ish
+  const lean=(R()-0.5)*0.12;
+  const sx=u=>x+lean*hpx*u*u+Math.sin(u*3+t.seed)*hpx*0.01;
+  if(base<1360) contact(cx,x,base,FY.px(0.22,t.d),'#3A3424',0.55);
+  // stalk
+  cx.strokeStyle='#5A2A2A';cx.lineWidth=Math.max(1,3*s);cx.lineCap='round';
+  cx.beginPath();cx.moveTo(sx(0),base);for(let u=0.05;u<=1.001;u+=0.05) cx.lineTo(sx(u),base-hpx*u);cx.stroke();
+  // leaves, alternate, ascending then arching, crimson low, rust mid, green high
+  const nL=Math.round(22+6*R());
+  for(let i=0;i<nL;i++){
+    const u=0.05+0.64*i/nL, ph=i*2.399, side=Math.sin(ph)>=0?1:-1, fs=0.3+0.7*Math.abs(Math.sin(ph));
+    const px=sx(u), py=base-hpx*u;
+    const L=hpx*0.2*(1-u*0.85)*(0.85+0.3*R())*fs, w=Math.max(1,hpx*0.2*(1-u*0.85)*0.1);
+    const up=0.55+0.4*R();                        // ascending, long and narrow, a slight droop at the tip
+    const tipx=px+side*Math.cos(up)*L, tipy=py-Math.sin(up)*L*0.7+L*0.1;
+    const c1x=px+side*Math.cos(up)*L*0.5, c1y=py-Math.sin(up)*L*0.5;
+    const lit=u<0.34?'#C8505A':(u<0.52?(R()<0.5?'#B0563E':'#C8505A'):(R()<0.6?'#8A8440':'#A0603A'));
+    const lee=u<0.34?'#5E1C24':(u<0.52?'#4E2420':'#3A4022');
+    const sun=side<0;                                  // the sun side is the left
+    cx.fillStyle=sun?lit:lee;cx.beginPath();cx.moveTo(px,py);cx.quadraticCurveTo(c1x,c1y-w,tipx,tipy);cx.quadraticCurveTo(c1x,c1y+w,px,py);cx.fill();
+    // the other face, a thin sliver along one edge
+    cx.fillStyle=sun?lee:lit;cx.globalAlpha=0.7;cx.beginPath();cx.moveTo(px,py);cx.quadraticCurveTo(c1x,c1y+w,tipx,tipy);cx.quadraticCurveTo(c1x,c1y+w*0.2,px,py);cx.fill();cx.globalAlpha=1;
+  }
+  // seed pods split open with coma, top 30 percent
+  const nP=Math.round(10+6*R());
+  for(let i=0;i<nP;i++){
+    const u=0.7+0.3*i/nP, side=R()<0.5?1:-1, px=sx(u), py=base-hpx*u;
+    const L=hpx*0.09*(0.7+0.5*R()), a=-Math.PI/2+side*(0.4+0.5*R());
+    const ex=px+Math.cos(a)*L, ey=py+Math.sin(a)*L;
+    cx.strokeStyle='#5A2A2A';cx.lineWidth=1.5;
+    // two valves curling back
+    [-1,1].forEach(v=>{cx.beginPath();cx.moveTo(px,py);cx.quadraticCurveTo(ex+v*L*0.25,ey,ex+v*L*0.35+Math.cos(a)*L*0.1,ey+L*0.2);cx.stroke();});
+    // silky coma: white filaments, backlit, a soft core
+    const cr=L*0.9, wind=-0.35;                     // the coma streams one way, up and to the right
+    cx.lineWidth=0.75;
+    for(let f=0;f<12;f++){const fa=wind+(a+Math.PI/2)*0.25+(R()-0.5)*0.9, fl=cr*(0.6+0.7*R());
+      const fx=ex+Math.cos(fa)*fl, fy=ey+Math.sin(fa)*fl-fl*0.35;
+      cx.strokeStyle=FY.rgba('#F4F2EC',0.75);cx.beginPath();cx.moveTo(ex,ey);cx.quadraticCurveTo(ex+Math.cos(fa)*fl*0.5,ey-fl*0.25,fx,fy);cx.stroke();
+      if(f%3===0){cx.strokeStyle=FY.rgba('#F6D8A8',0.8);cx.lineWidth=1;cx.beginPath();cx.moveTo(ex-0.6,ey);cx.quadraticCurveTo(ex+Math.cos(fa)*fl*0.5-0.8,ey-fl*0.25-0.6,fx-0.8,fy-0.6);cx.stroke();cx.lineWidth=0.75;}}
+  }
+}
 function contact(cx,x,y,w,col,a){
   cx.save();cx.translate(x+w*0.08,y+1);cx.scale(1,0.2);
   const g=cx.createRadialGradient(0,0,0,0,0,w);g.addColorStop(0,FY.rgba(col,a));g.addColorStop(0.5,FY.rgba(col,a*0.55));g.addColorStop(1,FY.rgba(col,0));

@@ -146,3 +146,18 @@
 - Brief: briefs/8-4-flow-critic-1.md writes out/2026-12-25/flow_review.json. Next runner: phase 8 step 4 (apply flow fixes), then 5-7.
 - Owed gate FAILs: aggregate (aggregates.json, step 6), plan_drift (C03 indexed to slide 07, copy.json lacks it, step 7), ship_gate (no score yet).
 - Deck Reel producer: all seven slides changed after round 2.
+
+## 09:17Z, after compaction
+- v2: ship reel_r3.mp4 (a9a81703) + reel_r3_square.mp4 (fbe30423). Main session viewed it: no building anywhere. Final judge out (brief 4_6-5-video-judge-2b.md, writes cut_score_final.json and film_review.json rounds 2). Never ship reel.mp4.
+- Deck Reel: plan judge out, writes room/plan_score.json.
+## Phase 4 publish v1 (runner, 09:22Z Dec 26th)
+- 2026-12-25-velocity-1 PUBLISHED to all 10 platforms (exit 0, read-back ok 10). Telegram deadline alert posted 09:21Z; X 14:15Z, YouTube 14:30Z, LinkedIn/Threads 16:45Z, IG 17:45Z, FB 19:30Z, Pinterest 20:00Z, TikTok 20:30Z, Bluesky 21:15Z. Files reel_r3.mp4 / reel_r3_square.mp4 (shas checked). Results: out/2026-12-25/briefs/results/publish_v1.md.
+- Recorded in worktree ledger/velocity.json (post.json in out/velocity/2026-12-25-velocity-1/). Uncommitted with ledger/story_guard.json for the Wrap.
+- Wrap: `velocity.py owed` without --now now reads Alaska date Dec 26th; pass --now inside the Dec 25th Alaska day.
+## Phase 8 step 4 to 7 + phase 9, flow round fixes (runner 17)
+- Done: flow_review.json fixes on slides 02-07 (02 rotting breakup snow, varied tussocks, gold wedge; 04 clumped meadow + calm openings under both wedges; 03 receding sedge + melt margin; 07 prints and ridge cut; seams 2/3..5/6 continued by global x; per-season spruce surfaces 02-05; sky washes). 01 untouched; akfieldyear.js untouched.
+- Words: 05 one-sentence breather (tag cut), 03 body shorter, 06 leads with Running until, C07 off 06, C03 added on 07 in copy.json; storyboard + copy.json synced. caption.txt untouched.
+- 04 assertion point moved onto wedge A's upper ray (flat fill under calm opening tripped qa).
+- Gates: qa WARN (02 label ring 3%), copy_sync, aggregate (aggregates.json written, 13 declared), plan_drift, tonal_arc PASS; assemble vector 8.38 MB. gate_status synced; only ship_gate FAIL (no score).
+- Review room AT CAP (10.2%): no flow round 2. run_state: pixel_review/flow_review/assemble done, revision_rounds 3.
+- Scorer brief: out/2026-12-25/briefs/10-1-scorer-1.md; main session persists JSON to score_report.json. Deck Reel producer: slides 02-07 changed again.

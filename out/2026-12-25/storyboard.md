@@ -43,7 +43,7 @@
 | C04 the authors attribute about 0.06 rad to seasonal shifts in noise source direction, ground changes the larger cause | 04, 06 |
 | C05 the NewFoS network stays in continuous operation until September 2027 | 06, 07 |
 | C06 11 authors, two (Whitney, Huettmann) at UAF's EWHALE Lab; abstract names no machine learning (AI element note) | 03, 05, 06 |
-| C07 BACKGROUND, February 10th arXiv preprint, not peer reviewed, supervised machine learning on Alaska seismic noise classified forest cover at 86 percent | 05, 06 |
+| C07 BACKGROUND, February 10th arXiv preprint, not peer reviewed, supervised machine learning on Alaska seismic noise classified forest cover at 86 percent | 05 |
 
 ## CRAFT PLAN
 
@@ -128,7 +128,7 @@ Per-frame craft checks (plan.md standing weakness): (1) the largest object is bu
 2. **COPY**
 - kicker `SUMMER`
 - headline `The array just listened,` / `for about 15 months.` (C02), 44 chars
-- body `It recorded the ground's ambient seismic noise continuously and tracked one quantity in it, the geometric phase. Two of the paper's 11 authors work at UAF's EWHALE Lab.` (C02, C01, C03, C06), 30 words
+- body `It tracked one quantity in the ground's noise, the geometric phase. Two of the 11 authors work at UAF's EWHALE Lab.` (C02, C01, C03, C06), 21 words (flow round cut)
 - wedge label `0.12 RADIANS` (C03)
 - counter `03 / 07`, site fixture `alaskaaihq.com`
 3. **Reader takeaway.** No experiment was set off; the array listened to the ground's own noise for about 15 months, and UAF is on the paper.
@@ -188,8 +188,7 @@ Per-frame craft checks (plan.md standing weakness): (1) the largest object is bu
 2. **COPY**
 - kicker `FREEZE-UP`
 - headline `The paper's abstract names` / `no machine learning.` (C06 AI element note, C01), 46 chars
-- body `An overlapping team's February 10th preprint, not peer reviewed, did use it. It sorted Alaska seismic noise by forest cover at 86 percent accuracy. Forests, not thaw.` (C07), 27 words
-- tag `BACKGROUND. PREPRINT, NOT PEER REVIEWED.` (C07)
+- body `An overlapping team's February 10th preprint, not peer reviewed, used it to sort Alaska seismic noise by forest cover at 86 percent accuracy.` (C07), 22 words, one sentence (flow round: the tag is folded into it and `Forests, not thaw.` is cut so the breather lands)
 - counter `05 / 07`, site fixture `alaskaaihq.com`
 3. **Reader takeaway.** This study is listening and physics; the group's machine learning so far is a forest preprint.
 4. **Layout map.** Kicker y 110 to 140; headline columns 1 to 9, y 160 to 340; body columns 1 to 7 (x 80 to 640), y 380 to 560; tag (80, 600). Overcast horizon y 790, frosted dwarf birch and snow-dusted spruce. Skim-ice pool y 840 to 1350, full width, its rim crossing the right cut. Gold hairline lying on the ice from (180, 1120) to (900, 1120). Focal point the hairline's right end at (900, 1120), near the lower-right third. Eye path: headline, body, tag, down to the hairline on the black ice. Quiet zone the overcast x 80 to 1000, y 96 to 640.
@@ -205,7 +204,7 @@ Per-frame craft checks (plan.md standing weakness): (1) the largest object is bu
 13. **Risk flags.** Words over 25 on a breather (27 body words plus 7 headline; the art stays quiet, no hachure under the type). Black ice reads as asphalt (bubbles, crack, stem reflections). The AI line reads as a dig at the authors (copy names their preprint fairly).
 14. **Acceptance checklist.**
 - [ ] "preprint" and "not peer reviewed" both on the slide
-- [ ] "Forests, not thaw." present; 86 percent appears as text only
+- [ ] "forest cover" in the same sentence as the 86 percent; 86 percent appears as text only
 - [ ] the ice reads as clear black ice at 432 px (bubbles, crack, stems)
 - [ ] every stem has an occlusion ring
 - [ ] `data-breather` on the body
@@ -216,13 +215,13 @@ Per-frame craft checks (plan.md standing weakness): (1) the largest object is bu
 1. **Beat.** The field card, the whole record in seven rows. Inherits "what is on the record?", plants "is it still recording?"
 2. **COPY**
 - headline `The field record, on one card.`, 30 chars
+- row `Running until` / `September 2027` (C05), first and set apart (flow round: the card points forward to 07)
 - row `Published` / `December 20th, Journal of Vibration and Acoustics` (C01)
-- row `Recording` / `about 15 months of continuous ambient noise` (C02)
-- row `Seasonal swing` / `about 0.12 radians, up in thaw, down in refreeze` (C03)
+- row `Recording` / `about 15 months` (C02)
+- row `Seasonal swing` / `about 0.12 radians` (C03)
 - row `Noise direction` / `about 0.06 radians, as the authors attribute it` (C04)
-- row `Running until` / `September 2027` (C05)
 - row `Authors` / `11, two at UAF's EWHALE Lab` (C06)
-- row `Machine learning` / `None in the abstract. A February 10th preprint, not peer reviewed, used it on forest cover.` (C06 note, C07)
+- row `Machine learning` / `None in the abstract` (C06 note; the preprint repeat is cut, 05 carries C07)
 - locator caption `Fairbanks shown. Station positions not in the record.`
 - stamp `REPRESENTATIVE GROUND. SEASONS IN ORDER, NOT A CALENDAR.` [design]
 - counter `06 / 07`, site fixture `alaskaaihq.com`
@@ -298,6 +297,12 @@ Every dossier number or planned element the Phase 7 build and the Phase 8 pre-cr
 | 04 | seeded hachure over the meadow | round 3: seeded grass clumps (V tufts) sized by depth replace the vertical dashes; three dwarf birch masses with contact shadows at the lower left; 0.06 label on two lines left of x 720 with no text-shadow halo; fireweed stalks start at x 800 |
 | 06 | moose trail, postholes, cloven prints, drag marks | round 3: CUT (postholes failed twice). The lower third is side-lit snow domes; sapling tree wells are dark (the pale pools are gone). The posthole size assert is removed with the trail |
 | 07 | rime lit from above; hummocks lit faintly green | round 3: frost is a 2.5 px pale band inside the green rim on the upper bough edges only (FY.spruce frost option, snow caps off); dark multiply hollows and a contact at each foot; domes pale night snow (#6E8A98 lit) with lilac lee and green only in the rim; prints moved onto flat snow, no rim stroke; three small far domes right of the pair |
+| 02 (flow round) | snow remnants as grey-white patches; eleven tussocks; mid spruce one fogged silhouette; wedge fill 0.45 over the water | rotting breakup snow (soaked grey-blue margin, lit crest to grey near edge, ablation cups by depth, candled grain, wet rim, litter melting out); seven varied tussocks (height, lean, age, leaf colour) plus one straddling the cut at gx 2142; spruce on its own layer, wet-dark boughs, cold windward sheen, lee snow pockets; wedge takes gold's hue in colour mode with a thin gold film; sky multiplied cooler and darker inside the seam zones |
+| 03 (flow round) | sedge engraving one uniform stroke; dry meadow at the left cut | sedge in clumps with gaps, short pale and fogged far to long sparse dark near; 02's meltwater runs into the first 120 px with the seam tussock's remainder; near spruce planes carry top-lit needle-tuft highlights; summer wash warmer; body cut to 21 words |
+| 04 (flow round) | V-tuft clumps stamped over a flat tone; three dwarf birch masses | lit/lee tone field, grass clumps as filled masses clustered with swales, depth-sized, an overlapping foreground row off the bottom edge, calm lit openings under both wedges and their labels; one birch mass; 03's two cut hummocks finish at the left edge; 0.06 hachure 8 px step, 2.2 px strokes; spruce warm side-light and rust skirt; sky multiplied warmer and lower |
+| 05 (flow round) | body three sentences plus tag; spruce snow caps only | one-sentence body, tag folded in; 04's fireweed stalk (seed +499) finishes at the left edge; spruce windward hoarfrost fringe cut from its own layer |
+| 06 (flow round) | seven rows led by Published; snow plain at the left cut | Running until leads at 44 px with 52 px air; repeats trimmed to figures; 05's skim ice crosses the cut and closes in a frosted rim; rows 6 and 7 held to the dusk band by a soft reserve |
+| 07 (flow round) | moose prints at the lower left; aurora hem at y 680 (the dark sky under it read as a ridge) | prints CUT; aurora curtains lowered to hang straight over FY.farBand (hems at y 762 and 772) |
 | 01, 04 | (no change from the dossier at Phase 8) | qa.py PASS with 0 warns after this pass (the 06 low-left sapling contact warn cleared) |
 
 ## GATE STATUS, generated by scripts/gate_status.py --sync
@@ -305,16 +310,16 @@ Every dossier number or planned element the Phase 7 build and the Phase 8 pre-cr
 ```
 GATE STATUS -- generated by scripts/gate_status.py from the artifacts in out/2026-12-25. Do not hand-write these lines.
 [PASS] render         7/7 slides OK, 0 page errors, 0 overflow warnings
-[WARN] qa.py          WARN, 0 fails, 2 warns
+[WARN] qa.py          WARN, 0 fails, 1 warns
 [PASS] dossier_check  PASS, 7 dossiers, 0 fails, 0 warns
-[PASS] reconciled     BUILD RECONCILIATION present, 19 table row(s), 4647 chars
+[PASS] reconciled     BUILD RECONCILIATION present, 25 table row(s), 6716 chars
 [PASS] caption_check  PASS, 877 chars, hook 134, 3 hashtags
 [PASS] word_ban       word_ban: 0 banned word(s) in out/2026-12-25 and the docket
-[PASS] copy_sync      copy_sync_check: PASS -- 50 authored slide strings all present in the render; alaskaaihq.com on every slide; no banned slide string; no curl
-[FAIL] aggregate      FAIL: DECLARATION: 13 aggregate assertion(s) are printed on the slides but out/2026-12-25/aggregates.json does not exist. Every number a sli
-[FAIL] plan_drift     plan_drift_check: FAIL -- 7 claims indexed, 0 declared counts checked, 4 body qu (FAIL: C03: the index assigns it to slide 07 where copy.json does not carry it (slide 07 do)
-[PASS] tonal_arc      brightest 03, darkest 07, span 64.7 L*, as declared
-[PASS] bespoke        bespoke_check: PASS -- 7 slides, median pairwise art similarity 0.123 (fail at 0.60), max pair 0.325, drawn share 81% (117 drawn vs 27 block
+[PASS] copy_sync      copy_sync_check: PASS -- 49 authored slide strings all present in the render; alaskaaihq.com on every slide; no banned slide string; no curl
+[PASS] aggregate      aggregate_check: PASS -- 13 aggregate assertion(s) detected, 13 declared -> out/2026-12-25/aggregate_report.json
+[PASS] plan_drift     plan_drift_check: PASS -- 7 claims indexed, 0 declared counts checked, 4 body quote(s) checked, 0 11a region set(s) checked, 0 drift(s)
+[PASS] tonal_arc      brightest 03, darkest 07, span 63.7 L*, as declared
+[PASS] bespoke        bespoke_check: PASS -- 7 slides, median pairwise art similarity 0.085 (fail at 0.60), max pair 0.294, drawn share 77% (161 drawn vs 49 block
 [PASS] scanner_sync   the live scan page still matches the routine contract
 [PASS] ledger_guard   LEDGER GUARD: PASS, 8 cron-written file(s) untouched
 [PASS] freshness      lead fairbanks-permafrost-seismic, primary event 5 day(s) old; 0 rejected
@@ -323,10 +328,10 @@ GATE STATUS -- generated by scripts/gate_status.py from the artifacts in out/202
 [PASS] gas_watch_live PASS, checked 2026-12-26T06:33:35Z
 [PASS] cron_health    9 scheduled workflows audited at 2026-12-26T06:13:10.564563Z
 [PASS] site_fresh     OK: docs/ is exactly a fresh build at --date 2026-12-25 (534 generated files)
-[PASS] assemble       7 slides, pdf vector 8.59 MB, 7 thumbs, sources verified
+[PASS] assemble       7 slides, pdf vector 8.38 MB, 7 thumbs, sources verified
 [n/a ] score          score_report.json missing
 [FAIL] ship_gate      score_report.json missing. The run cannot ship or stop until it has been scored. ITERATE, do not stop. weakest: ?
 [PASS] artifacts      every named artifact present, JSON parses, 7 slides valid
->> 3 FAIL row(s). Fix the artifact, not the sentence.
+>> 1 FAIL row(s). Fix the artifact, not the sentence.
 ```
 
