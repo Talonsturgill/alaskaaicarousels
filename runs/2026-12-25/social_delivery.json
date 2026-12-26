@@ -1,0 +1,163 @@
+{
+ "edition_id": "2026-12-25",
+ "edition": "No.144",
+ "checked_at": "2026-12-26T10:49:54Z",
+ "reel": "released at the review cap: director_room cut 2026-12-25, status passed, review_round 3, transcript 0.943; the plan scored 78 of 85 (released_at_cap) and no judge scored the final cut",
+ "video": {
+  "path": "out/2026-12-25/room/render/final.mp4",
+  "sha256": "61bbffacef77fa355eda1bff7895afd08ac5d2b7941b6f92a78c9cb5dac3e340",
+  "square_path": "out/2026-12-25/room/render/final_square.mp4",
+  "square_sha256": "083f2ba9e03ab86a2cbc1831e86a5e85b49bfe566f82847f3e48789d13bee81e",
+  "seconds": 33.77,
+  "tall": "1080x1920",
+  "square": "1080x1080"
+ },
+ "music": "Airport Lounge",
+ "track_id": "airport_lounge",
+ "music_log": "kept",
+ "credit": "Music \"Airport Lounge\" by Kevin MacLeod / Licensed under CC BY 4.0 / Trimmed and mixed for this video",
+ "credit_on_picture": "drawn end credit from 32.22 s (carries incompetech.com, from the tooling)",
+ "voice": "Sulafat (Gemini TTS via reel_voice.py)",
+ "narration_source": "out/2026-12-25/narration.json",
+ "voice_over_music_db": 22.2,
+ "sound_check": "pass (tall and square, re-run before upload)",
+ "motion_check": "pass (tall and square, re-run before upload)",
+ "room_verdict": "both shas in out/video_checks/room_verdicts.json",
+ "deck_format": "video on every feed platform (square on linkedin, x, telegram; tall elsewhere), designed pin on pinterest",
+ "alert": "none (no deadline, window or breaking item; September 2027 is a plan)",
+ "story_guard": "clear on every platform at upload (helper publish_check)",
+ "route": {
+  "profile": "alaska_ai",
+  "facebook_pin": "2003130316607965 (matches)",
+  "linkedin_pin": "urn:li:organization:117084989 (matches)",
+  "accounts": "all 10 connected, none reauth (users.json)",
+  "tiktok": "PUBLIC_TO_EVERYONE available",
+  "state_before": "no claims for 2026-12-25"
+ },
+ "connected": {
+  "threads": "CONNECTED",
+  "bluesky": "CONNECTED",
+  "pinterest": "CONNECTED, brand board 257760847362320801, helper routes to Alaska Science and Ocean Tech 257760847362354037",
+  "telegram": "CONNECTED",
+  "discord": "NOT_CONNECTED (no Discord account on profile alaska_ai)"
+ },
+ "pinterest_link": "https://alaskaaihq.com/archive/2026-12-25/",
+ "platforms": {
+  "linkedin": {
+   "request_id": "eca5e430fc074883a38ec6696d654e2e",
+   "job_id": "e9a5371b3746400a8470f8f2634dcb33",
+   "media": "square reel",
+   "story_guard": "clear",
+   "state": "ACCEPTED (exit 3)",
+   "scheduled_utc": "2026-12-26T18:00:00Z",
+   "status_read": "queued"
+  },
+  "facebook": {
+   "request_id": "ffde1f90c4d24eb2ba292f1a8afca39c",
+   "job_id": "b2ffc5b8ac0a46c78471abda72db4f30",
+   "media": "tall reel",
+   "story_guard": "clear",
+   "state": "ACCEPTED (exit 3)",
+   "scheduled_utc": "2026-12-27T04:00:00Z",
+   "status_read": "queued"
+  },
+  "instagram": {
+   "request_id": "262f7c4bd47946fea6577963a919e9f2",
+   "job_id": "aa2ae4e21fd9424399874c14dd2f93c0",
+   "media": "tall reel",
+   "story_guard": "clear",
+   "state": "ACCEPTED (exit 3)",
+   "scheduled_utc": "2026-12-27T02:00:00Z",
+   "status_read": "queued"
+  },
+  "tiktok": {
+   "request_id": "d0d97dc626274f5986c5c84382345785",
+   "job_id": "e58ccdf4c21644ae814cb9dabe821242",
+   "media": "tall reel",
+   "story_guard": "clear",
+   "state": "ACCEPTED (exit 3)",
+   "scheduled_utc": "2026-12-27T04:00:00Z",
+   "status_read": "queued"
+  },
+  "youtube": {
+   "request_id": "e8711e970964440c850402bd9198a9e7",
+   "job_id": "37b3495c59674aecad78b456de55de87",
+   "media": "tall reel",
+   "story_guard": "clear",
+   "state": "ACCEPTED (exit 3)",
+   "scheduled_utc": "2026-12-27T01:30:00Z",
+   "status_read": "queued"
+  },
+  "x": {
+   "request_id": "46865a54fb3f4d159bba8b84fa3b66c7",
+   "job_id": "ab959d9275714105880cf7a5981fa376",
+   "media": "square reel",
+   "story_guard": "clear",
+   "state": "ACCEPTED (exit 3)",
+   "scheduled_utc": "2026-12-26T21:00:00Z",
+   "status_read": "queued"
+  },
+  "x_seg1": {
+   "request_id": "e7d04ac01bb2408f81996a0a01c5fabe",
+   "job_id": "3629be086c49479fa027342c07eb4f1b",
+   "media": "slide 02 still (X series segment 1)",
+   "story_guard": "clear",
+   "state": "ACCEPTED (exit 3)",
+   "scheduled_utc": "2026-12-26T16:45:00Z",
+   "status_read": "queued"
+  },
+  "threads": {
+   "request_id": "3295443437454fedbef32911e16bb75e",
+   "job_id": "7ec92f814e2c4182849622a3f3e579ce",
+   "media": "tall reel",
+   "story_guard": "clear",
+   "state": "ACCEPTED (exit 3)",
+   "scheduled_utc": "2026-12-26T18:00:00Z",
+   "status_read": "queued"
+  },
+  "bluesky": {
+   "request_id": "65dcd6f0d68d47e495c052a50606ce02",
+   "job_id": "aeeacd6c8de2447099266f696b258e7e",
+   "media": "tall reel",
+   "story_guard": "clear",
+   "state": "ACCEPTED (exit 3)",
+   "scheduled_utc": "2026-12-27T02:00:00Z",
+   "status_read": "queued"
+  },
+  "pinterest": {
+   "request_id": "3f4ccbf8700f4d9e88b4d82c6ced1068",
+   "job_id": "905d5e757c60432191e365f4e54f144e",
+   "media": "designed pin (runs/2026-12-25/pinterest/pin-01.jpg)",
+   "story_guard": "clear",
+   "state": "ACCEPTED (exit 3)",
+   "scheduled_utc": "2026-12-27T03:00:00Z",
+   "status_read": "queued"
+  },
+  "telegram": {
+   "request_id": "fc3e8f8d530f4a99a3cf446e33cdc034",
+   "job_id": "121773de6ecb4cefa3af07125b705b41",
+   "media": "square reel",
+   "story_guard": "clear",
+   "state": "ACCEPTED (exit 3)",
+   "scheduled_utc": "2026-12-26T18:00:00Z",
+   "status_read": "queued"
+  }
+ },
+ "x_series": {
+  "1": "SENT, scheduled 2026-12-26T16:45Z (sent before 16:15Z)",
+  "2": "HELD by the X budget: with seg 2 the window reaches 10 of 10 (0 free), with seg 3 11",
+  "3": "HELD by the X budget: with seg 2 the window reaches 10 of 10 (0 free), with seg 3 11"
+ },
+ "stories": "NOT_APPLICABLE (the deck posts no Story frames)",
+ "linkedin_mentions": "ran, exit 0, no registry organization named, plain caption",
+ "linkedin_first_comment": "The full story and every source we checked https://alaskaaihq.com/archive/2026-12-25/?c=li",
+ "caption_gate": "exit 0 on all 11 texts; linkedin fix: opening lines joined (helper applies)",
+ "voice_mode": "false (voice_mode.py pick)",
+ "captions": "out/2026-12-25/social/captions/",
+ "read_back": "caption_audit.py run --hours 30: 0 fixed, 0 need the writer; every job read back queued with read status",
+ "platform_coverage": "edition 2026-12-25 exit 0, 10/10 platforms live or queued",
+ "manifests_dir": "out/2026-12-25/social/manifests",
+ "receipts_dir": "out/2026-12-25/social",
+ "gmail_draft": "not updated: Phase 13 carries this receipt",
+ "complete": "yes for this run: 11 jobs accepted and queued (10 platforms plus X segment 1); every scheduled post is checked live by the next run"
+}
