@@ -1,0 +1,171 @@
+[
+ {
+  "id": "fairbanks-permafrost-seismic",
+  "headline": "A seismic array near Fairbanks hears permafrost thaw and refreeze in 15 months of background noise",
+  "summary": "A paper published December 20th in the Journal of Vibration and Acoustics, with two UAF EWHALE Lab authors among 11, used about 15 months of ambient seismic noise near Fairbanks and found a geometric phase swing of about 0.12 radians through spring thaw and autumn refreeze. The authors put about 0.06 radians down to shifting noise sources, and the network keeps recording until September 2027.",
+  "editorial": 7.5,
+  "verified": true,
+  "number": "0.12 radians over 15 months",
+  "date_ahead": "2027-09-30",
+  "stakes": [],
+  "who": "Interior Alaskans who live and build on frozen ground, and the UAF researchers running the network.",
+  "beat": "science_climate",
+  "source_date": "2026-12-20",
+  "entities": [
+   "University of Alaska Fairbanks",
+   "EWHALE Lab",
+   "University of Arizona New Frontiers of Sound",
+   "Journal of Vibration and Acoustics",
+   "Elizabeth Whitney",
+   "Falk Huettmann"
+  ],
+  "keywords": [
+   "permafrost",
+   "ambient seismic noise",
+   "geometric phase",
+   "thaw and refreeze",
+   "seismic array",
+   "Fairbanks"
+  ],
+  "primary_event": {
+   "kind": "publication",
+   "date": "2026-12-20",
+   "url": "https://api.crossref.org/works/10.1002/jova.70011",
+   "what": "Journal of Vibration and Acoustics published the Fairbanks permafrost geometric phase sensing paper online"
+  },
+  "role": "lead"
+ },
+ {
+  "id": "uaf-nsf-aurora-titan3d",
+  "headline": "NSF awards UAF $459,185 to study the aurora's upper atmosphere with TITAN-3D and EISCAT-3D",
+  "summary": "On December 21st NSF made award 2628482 to UAF for $459,185, running January 15th, 2027 to December 31st, 2029. Mark Conde's team will coordinate the three-site TITAN-3D network of four instrument types with Europe's EISCAT-3D radar and release the dataset openly.",
+  "editorial": 6.5,
+  "verified": true,
+  "number": "$459,185",
+  "date_ahead": "2027-01-15",
+  "stakes": [
+   "schools"
+  ],
+  "who": "UAF's Geophysical Institute researchers and anyone who uses the open aurora dataset.",
+  "beat": "science_climate",
+  "source_date": "2026-12-21",
+  "entities": [
+   "National Science Foundation",
+   "University of Alaska Fairbanks",
+   "Mark Conde",
+   "TITAN-3D",
+   "EISCAT-3D"
+  ],
+  "keywords": [
+   "aurora",
+   "upper atmosphere",
+   "NSF award 2628482",
+   "Fabry-Perot",
+   "all-sky cameras",
+   "open dataset"
+  ],
+  "primary_event": {
+   "kind": "award",
+   "date": "2026-12-21",
+   "url": "https://api.nsf.gov/services/v1/awards/2628482.json",
+   "what": "NSF made award 2628482 to the University of Alaska Fairbanks for $459,185"
+  }
+ },
+ {
+  "id": "alaska-met-toolkit",
+  "headline": "A 20 TB hourly 2 km weather record of Alaska, pitched for machine-learning weather emulators",
+  "summary": "Earth System Science Data published the Alaska MET Toolkit on December 14th, about 20 terabytes of hourly weather on a 2 kilometer grid from 2019 to 2025, validated against more than 150 sites. The authors pitch it as training and benchmarking data for machine-learning weather emulators.",
+  "editorial": 7.0,
+  "verified": true,
+  "number": "20 terabytes",
+  "stakes": [
+   "power"
+  ],
+  "who": "Alaska utilities, microgrid planners and modelers who need a statewide weather record.",
+  "beat": "science_climate",
+  "source_date": "2026-12-14",
+  "entities": [
+   "Alaska MET Toolkit",
+   "Earth System Science Data",
+   "National Laboratory of the Rockies",
+   "NOAA Global Systems Laboratory"
+  ],
+  "keywords": [
+   "weather dataset",
+   "machine-learning emulators",
+   "HRRR-Alaska",
+   "2 km grid",
+   "microgrids"
+  ],
+  "primary_event": {
+   "kind": "publication",
+   "date": "2026-12-14",
+   "url": "https://essd.copernicus.org/articles/18/9607/2026/",
+   "what": "Earth System Science Data published the Alaska MET Toolkit dataset paper"
+  }
+ },
+ {
+  "id": "petersburg-moratorium-adopted",
+  "headline": "Petersburg adopts a data center freeze 5 to 2 through September 30th, 2027, its definition naming AI computing",
+  "summary": "The Petersburg Borough Assembly adopted Ordinance 2026-24A at final reading December 14th, 5 to 2. It defines a data center to include artificial intelligence computing and expires September 30th, 2027.",
+  "editorial": 7.0,
+  "verified": true,
+  "number": "5 to 2",
+  "date_ahead": "2027-06-21",
+  "stakes": [
+   "power",
+   "local_fight"
+  ],
+  "who": "Petersburg residents and SEAPA's three hydropower communities.",
+  "source_date": "2026-12-14",
+  "entities": [
+   "Petersburg Borough Assembly",
+   "Ordinance 2026-24A",
+   "Southeast Alaska Power Agency"
+  ],
+  "keywords": [
+   "data center moratorium",
+   "Petersburg",
+   "AI computing",
+   "hydropower"
+  ],
+  "primary_event": {
+   "kind": "vote",
+   "date": "2026-12-14",
+   "url": "https://www.kfsk.org/wp-content/uploads/2026/12/Ord-2026-24A-Data-Center-Moratorium-final-amded.pdf",
+   "what": "Petersburg Borough Assembly adopted Ordinance 2026-24A at final reading"
+  }
+ },
+ {
+  "id": "fnsb-ordinance-2026-42-hearing",
+  "headline": "Fairbanks Ordinance 2026-42, a data center permit pause, heads to a January 14th public hearing",
+  "summary": "The Fairbanks North Star Borough Assembly took up Ordinance 2026-42 on December 17th, sponsored by Mayor Grier Hopkins and Assemblymember Armstrong, referred it to the Committee of the Whole on January 7th and set a public hearing for January 14th, 2027.",
+  "editorial": 6.5,
+  "verified": true,
+  "number": "January 14th",
+  "date_ahead": "2027-01-14",
+  "stakes": [
+   "power",
+   "local_fight"
+  ],
+  "who": "Fairbanks North Star Borough residents who can testify January 14th.",
+  "source_date": "2026-12-17",
+  "entities": [
+   "Fairbanks North Star Borough Assembly",
+   "Ordinance 2026-42",
+   "Grier Hopkins"
+  ],
+  "keywords": [
+   "data center moratorium",
+   "Fairbanks",
+   "public hearing",
+   "land use permits"
+  ],
+  "primary_event": {
+   "kind": "vote",
+   "date": "2026-12-17",
+   "url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13528,plainText=true)",
+   "what": "FNSB Assembly agenda item 18.c introduced Ordinance 2026-42 and set a January 14th public hearing"
+  }
+ }
+]
