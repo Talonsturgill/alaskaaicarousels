@@ -1,0 +1,141 @@
+{
+  "run_dir": "out/2026-12-25",
+  "render_report": "out/2026-12-25/render/render_report.json",
+  "aggregates_file": "out/2026-12-25/aggregates.json",
+  "detected": 13,
+  "declared": 13,
+  "detections": [
+    {
+      "slide": 2,
+      "kind": "duration",
+      "fragment": "15 months",
+      "at": 123,
+      "text": "The Journal of Vibration and Acoustics published the study on December 20th. A seismic array near Fairbanks recorded about 15 months of continuous ambient noise. Its geometric phase rose about 0.12 radians in the spring thaw and fell by about as much in the autumn refreeze.",
+      "n": 15,
+      "unit": "months"
+    },
+    {
+      "slide": 2,
+      "kind": "count",
+      "fragment": "0.12 radians",
+      "at": 193,
+      "text": "The Journal of Vibration and Acoustics published the study on December 20th. A seismic array near Fairbanks recorded about 15 months of continuous ambient noise. Its geometric phase rose about 0.12 radians in the spring thaw and fell by about as much in the autumn refreeze.",
+      "n": 0.12,
+      "subject": "radians"
+    },
+    {
+      "slide": 2,
+      "kind": "count",
+      "fragment": "0.12 RADIANS",
+      "at": 0,
+      "text": "0.12 RADIANS",
+      "n": 0.12,
+      "subject": "radians"
+    },
+    {
+      "slide": 3,
+      "kind": "duration",
+      "fragment": "15 months",
+      "at": 35,
+      "text": "The array just listened, for about 15 months.",
+      "n": 15,
+      "unit": "months"
+    },
+    {
+      "slide": 3,
+      "kind": "subset",
+      "fragment": "Two of the 11",
+      "at": 68,
+      "text": "It tracked one quantity in the ground's noise, the geometric phase. Two of the 11 authors work at UAF's EWHALE Lab.",
+      "n": 2,
+      "of": 11
+    },
+    {
+      "slide": 3,
+      "kind": "count",
+      "fragment": "0.12 RADIANS",
+      "at": 0,
+      "text": "0.12 RADIANS",
+      "n": 0.12,
+      "subject": "radians"
+    },
+    {
+      "slide": 4,
+      "kind": "count",
+      "fragment": "0.06 radians",
+      "at": 70,
+      "text": "Noise sources shift with the seasons too. The authors attribute about 0.06 radians to seasonal changes in the direction the noise comes from. They point to changes in the ground as the larger cause.",
+      "n": 0.06,
+      "subject": "radians"
+    },
+    {
+      "slide": 4,
+      "kind": "count",
+      "fragment": "TWO FIGURES",
+      "at": 0,
+      "text": "TWO FIGURES FROM THE PAPER, NOT ONE SPLIT",
+      "n": 2,
+      "subject": "figures"
+    },
+    {
+      "slide": 4,
+      "kind": "count",
+      "fragment": "0.12 RADIANS",
+      "at": 0,
+      "text": "0.12 RADIANS, THE SEASONAL SWING",
+      "n": 0.12,
+      "subject": "radians"
+    },
+    {
+      "slide": 4,
+      "kind": "count",
+      "fragment": "0.06 RADIANS",
+      "at": 0,
+      "text": "0.06 RADIANS, AS THE AUTHORS ATTRIBUTE IT",
+      "n": 0.06,
+      "subject": "radians"
+    },
+    {
+      "slide": 6,
+      "kind": "duration",
+      "fragment": "15 months",
+      "at": 6,
+      "text": "about 15 months",
+      "n": 15,
+      "unit": "months"
+    },
+    {
+      "slide": 6,
+      "kind": "count",
+      "fragment": "0.12 radians",
+      "at": 6,
+      "text": "about 0.12 radians",
+      "n": 0.12,
+      "subject": "radians"
+    },
+    {
+      "slide": 6,
+      "kind": "count",
+      "fragment": "0.06 radians",
+      "at": 6,
+      "text": "about 0.06 radians, as the authors attribute it",
+      "n": 0.06,
+      "subject": "radians"
+    }
+  ],
+  "not_rederived": [],
+  "subsets": [
+    {
+      "slide": 3,
+      "fragment": "Two of the 11",
+      "member": "C06",
+      "predicate": null,
+      "terms": null,
+      "selected": null,
+      "remainder": null
+    }
+  ],
+  "fails": [],
+  "warns": [],
+  "verdict": "PASS"
+}
