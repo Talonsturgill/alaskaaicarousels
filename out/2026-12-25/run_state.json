@@ -1,219 +1,237 @@
 {
- "run_date": "2026-12-25",
- "carousel_no": 144,
- "effort": "medium",
- "branch": "tsturg/amazing-newton-00g0xc",
- "date_note": "Anchorage date 2026-12-25 reads CLEAR in run_guard; the UTC date (2026-12-26) listed 2026-12-25 as a missed night only because it is tonight's own date. No night is truly missed since the last shipped run (2026-12-24).",
- "effort_note": "CLAUDE_EFFORT=medium, matching settings.json effortLevel medium under the December 9th owner model lock.",
- "phases": {
-  "wake": {
-   "status": "done",
-   "artifacts": [
-    "out/2026-12-25/plan.md",
-    "out/2026-12-25/run_state.json",
-    "out/2026-12-25/WORKLOG.md"
-   ]
+  "run_date": "2026-12-25",
+  "carousel_no": 144,
+  "effort": "medium",
+  "branch": "tsturg/amazing-newton-00g0xc",
+  "date_note": "Anchorage date 2026-12-25 reads CLEAR in run_guard; the UTC date (2026-12-26) listed 2026-12-25 as a missed night only because it is tonight's own date. No night is truly missed since the last shipped run (2026-12-24).",
+  "effort_note": "CLAUDE_EFFORT=medium, matching settings.json effortLevel medium under the December 9th owner model lock.",
+  "phases": {
+    "wake": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-12-25/plan.md",
+        "out/2026-12-25/run_state.json",
+        "out/2026-12-25/WORKLOG.md"
+      ]
+    },
+    "craft_refresh": {
+      "status": "done",
+      "artifacts": [
+        "knowledge/FIELD_NOTES.md"
+      ],
+      "searches": 2
+    },
+    "research": {
+      "status": "done",
+      "briefs": [
+        "out/2026-12-25/briefs/2-scouts-scout-1.md",
+        "out/2026-12-25/briefs/2-scouts-scout-2.md",
+        "out/2026-12-25/briefs/2-scouts-scout-3.md",
+        "out/2026-12-25/briefs/2-scouts-scout-4.md",
+        "out/2026-12-25/briefs/2-scouts-scout-5.md",
+        "out/2026-12-25/briefs/2-scouts-scout-6.md"
+      ],
+      "artifacts": [
+        "out/2026-12-25/scouts/maritime.json",
+        "out/2026-12-25/scouts/science.json",
+        "out/2026-12-25/scouts/power.json",
+        "out/2026-12-25/scouts/policy.json",
+        "out/2026-12-25/scouts/field.json",
+        "out/2026-12-25/scouts/community.json",
+        "out/2026-12-25/findings_merged.json"
+      ],
+      "freshness_gate": "SCOUT GATE PASS (science FULL 6/4 lead-eligible 2; power FULL; community FULL; maritime, field, policy EMPTY_DECLARED); no THIN re-brief"
+    },
+    "claims": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-12-25/claims.json"
+      ],
+      "briefs": [
+        "out/2026-12-25/briefs/3-claims-fact-checker-1.md"
+      ],
+      "gate": "claims_check PASS 71/71 usable, 59 primary"
+    },
+    "docket": {
+      "status": "done",
+      "artifacts": [
+        "ledger/docket.json"
+      ],
+      "note": "step 1 no new item (Petersburg, FNSB 2026-42 and SEAPA already tracked); worklist 3 checked; preflights PASS, ask headroom 15,639 bytes"
+    },
+    "gas_watch": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-12-25/cron_health.json",
+        "out/2026-12-25/gaswatch_health.json",
+        "out/2026-12-25/signoff_lines.txt"
+      ],
+      "live": "PASS after late_post dispatch"
+    },
+    "selection": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-12-25/candidates.json",
+        "out/2026-12-25/freshness.json",
+        "out/2026-12-25/story_guard.json",
+        "out/2026-12-25/beat_rank.txt",
+        "out/2026-12-25/selection.md",
+        "runs/2026-12-25/view_choices.json"
+      ],
+      "lead": "fairbanks-permafrost-seismic"
+    },
+    "directors_room": {
+      "status": "done",
+      "briefs": [
+        "out/2026-12-25/briefs/5-1-treatment-director-1.md",
+        "out/2026-12-25/briefs/5-1-treatment-director-2.md",
+        "out/2026-12-25/briefs/5-1-treatment-director-3.md"
+      ],
+      "lenses": [
+        "systems-illustrator",
+        "field-documentarian",
+        "editorial-essayist"
+      ],
+      "social_feedback": {
+        "action": null,
+        "reason": "reader returned [] (unavailable); write runs/2026-12-25/social_feedback.json as [] at archive"
+      },
+      "deck_room": "out/2026-12-25/room opened (lane deck, round brief, cap 3)",
+      "artifacts": [
+        "out/2026-12-25/treatments/treatment-1-systems-illustrator.md",
+        "out/2026-12-25/treatments/treatment-2-field-documentarian.md",
+        "out/2026-12-25/treatments/treatment-3-editorial-essayist.md",
+        "out/2026-12-25/selection.md",
+        "out/2026-12-25/storyboard.md"
+      ],
+      "winner": "treatment 2 field-documentarian (THE FIELD YEAR), organs from 3 and 1; 7 slides",
+      "dossier_check": "PASS 7 dossiers, 0 fails, 0 warns"
+    },
+    "copy": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-12-25/caption.txt",
+        "out/2026-12-25/copy.json",
+        "out/2026-12-25/caption_report.json",
+        "out/2026-12-25/copywriter.json"
+      ],
+      "caption_check": "PASS 877/134 with --copy, 54 copy fields"
+    },
+    "art_build": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-12-25/slides/slide-01.html",
+        "out/2026-12-25/slides/slide-02.html",
+        "out/2026-12-25/slides/slide-03.html",
+        "out/2026-12-25/slides/slide-04.html",
+        "out/2026-12-25/slides/slide-05.html",
+        "out/2026-12-25/slides/slide-06.html",
+        "out/2026-12-25/slides/slide-07.html",
+        "assets/js/akfieldyear.js",
+        "out/2026-12-25/render/machine_qa.json"
+      ],
+      "notes": "qa.py exit 0 (one warn: 06 low-left sapling contact dL 6.7, reads); bespoke median 0.135, drawn share 84%"
+    },
+    "pixel_review": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-12-25/reviews",
+        "out/2026-12-25/render/machine_qa.json"
+      ],
+      "note": "two pixel critic rounds; pixel room at cap"
+    },
+    "flow_review": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-12-25/flow_review.json",
+        "out/2026-12-25/aggregates.json"
+      ],
+      "note": "flow round 1 (7.0 revise) applied as the craft cycle to 02-07; review room AT CAP 10.2%, no flow round 2"
+    },
+    "assemble": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-12-25/final/carousel.pdf",
+        "out/2026-12-25/final/contact_sheet.png",
+        "out/2026-12-25/final/assemble_report.json"
+      ],
+      "note": "vector pdf 8.38 MB, 7 slides"
+    },
+    "scoring": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-12-25/score_report.json",
+        "out/2026-12-25/score_report_r3.json"
+      ],
+      "score": 8.57,
+      "threshold": 7.7,
+      "ship_gate": "PASS"
+    },
+    "ship": {
+      "status": "done",
+      "artifacts": [
+        "runs/2026-12-25/",
+        "ledger/topics.json",
+        "ledger/artwork.json",
+        "ledger/captions.json",
+        "ledger/instincts.json",
+        "docs/"
+      ],
+      "site_build_date": "2026-12-26",
+      "gates": "gate_status --require 0 FAIL; verify-pasted PASS; site_fresh OK at 2026-12-26",
+      "docket_alerts": "dry run: no alerts due",
+      "prune": "2026-11-25 review apparatus pruned",
+      "pending": "deck Reel (out/2026-12-25/room) and the deck PR, opened in Phase 12 flow per main session",
+      "pr": 730,
+      "merge_commit": "89ca1a3ba68d92d8d31874615f203d925e86128d",
+      "spot_urls": "slide-01.webp 200, carousel.pdf 200, alaskaaihq.com/archive/2026-12-25/ 200 (Dec 26th ~10:50Z)"
+    },
+    "upgrade": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-12-25/automation_retro.md",
+        "runs/2026-12-25/automation_retro.md",
+        "ledger/upgrades.json",
+        "knowledge/MACHINE_QUEUE.md",
+        "runs/2026-12-25/cost.json"
+      ],
+      "note": "weekly pass not due (last 2026-12-24); 4 in-run fixes in upgrade(2026-12-25) b00df34f5; queue +4 new, 2 raised, 1 closed; review 10.3 percent over cap"
+    },
+    "gmail": "done",
+    "retro": "done",
+    "craft_cycle": {
+      "status": "done",
+      "frames": [
+        5,
+        4,
+        2,
+        6,
+        1
+      ],
+      "art_before": 7.0,
+      "art_after": 7.5,
+      "artifacts": [
+        "out/2026-12-25/craft_cycle.json"
+      ]
+    }
   },
-  "craft_refresh": {
-   "status": "done",
-   "artifacts": [
-    "knowledge/FIELD_NOTES.md"
-   ],
-   "searches": 2
+  "revision_rounds": 4,
+  "phase_3_6": {
+    "site_signoff": "SITE SIGN-OFF: PASS, 365 pages, 18 checks",
+    "gaswatch_live": "GAS WATCH LIVE: PASS, checked 2026-12-26T06:33:35Z, late post repaired (CINGSA posted 01:00Z after the 23:27Z collection; gaswatch.yml dispatched on main, run 51909340222 success, Pages 51909597909 success, live audit re-run PASS)",
+    "gaswatch_pagecheck": "GAS WATCH: PASS, read 2026-12-25, 143 days on record, chart present",
+    "cron_health": "CRON HEALTH: PASS, 9 scheduled workflows checked, no repairs needed",
+    "site_fixes": "SITE FIXES: none needed beyond the gas watch collection dispatch; main's 2026-12-25 reading merged into the run branch and docs rebuilt, local page check FAIL (unavailable reading) cleared to PASS"
   },
-  "research": {
-   "status": "done",
-   "briefs": [
-    "out/2026-12-25/briefs/2-scouts-scout-1.md",
-    "out/2026-12-25/briefs/2-scouts-scout-2.md",
-    "out/2026-12-25/briefs/2-scouts-scout-3.md",
-    "out/2026-12-25/briefs/2-scouts-scout-4.md",
-    "out/2026-12-25/briefs/2-scouts-scout-5.md",
-    "out/2026-12-25/briefs/2-scouts-scout-6.md"
-   ],
-   "artifacts": [
-    "out/2026-12-25/scouts/maritime.json",
-    "out/2026-12-25/scouts/science.json",
-    "out/2026-12-25/scouts/power.json",
-    "out/2026-12-25/scouts/policy.json",
-    "out/2026-12-25/scouts/field.json",
-    "out/2026-12-25/scouts/community.json",
-    "out/2026-12-25/findings_merged.json"
-   ],
-   "freshness_gate": "SCOUT GATE PASS (science FULL 6/4 lead-eligible 2; power FULL; community FULL; maritime, field, policy EMPTY_DECLARED); no THIN re-brief"
+  "artifacts": {
+    "gmail": [
+      "runs/2026-12-25/gmail_draft_id.txt",
+      "out/2026-12-25/gmail_payload.json"
+    ],
+    "retro": [
+      "out/2026-12-25/retro.md",
+      "out/cost_final.json"
+    ]
   },
-  "claims": {
-   "status": "done",
-   "artifacts": [
-    "out/2026-12-25/claims.json"
-   ],
-   "briefs": [
-    "out/2026-12-25/briefs/3-claims-fact-checker-1.md"
-   ],
-   "gate": "claims_check PASS 71/71 usable, 59 primary"
-  },
-  "docket": {
-   "status": "done",
-   "artifacts": [
-    "ledger/docket.json"
-   ],
-   "note": "step 1 no new item (Petersburg, FNSB 2026-42 and SEAPA already tracked); worklist 3 checked; preflights PASS, ask headroom 15,639 bytes"
-  },
-  "gas_watch": {
-   "status": "done",
-   "artifacts": [
-    "out/2026-12-25/cron_health.json",
-    "out/2026-12-25/gaswatch_health.json",
-    "out/2026-12-25/signoff_lines.txt"
-   ],
-   "live": "PASS after late_post dispatch"
-  },
-  "selection": {
-   "status": "done",
-   "artifacts": [
-    "out/2026-12-25/candidates.json",
-    "out/2026-12-25/freshness.json",
-    "out/2026-12-25/story_guard.json",
-    "out/2026-12-25/beat_rank.txt",
-    "out/2026-12-25/selection.md",
-    "runs/2026-12-25/view_choices.json"
-   ],
-   "lead": "fairbanks-permafrost-seismic"
-  },
-  "directors_room": {
-   "status": "done",
-   "briefs": [
-    "out/2026-12-25/briefs/5-1-treatment-director-1.md",
-    "out/2026-12-25/briefs/5-1-treatment-director-2.md",
-    "out/2026-12-25/briefs/5-1-treatment-director-3.md"
-   ],
-   "lenses": [
-    "systems-illustrator",
-    "field-documentarian",
-    "editorial-essayist"
-   ],
-   "social_feedback": {
-    "action": null,
-    "reason": "reader returned [] (unavailable); write runs/2026-12-25/social_feedback.json as [] at archive"
-   },
-   "deck_room": "out/2026-12-25/room opened (lane deck, round brief, cap 3)",
-   "artifacts": [
-    "out/2026-12-25/treatments/treatment-1-systems-illustrator.md",
-    "out/2026-12-25/treatments/treatment-2-field-documentarian.md",
-    "out/2026-12-25/treatments/treatment-3-editorial-essayist.md",
-    "out/2026-12-25/selection.md",
-    "out/2026-12-25/storyboard.md"
-   ],
-   "winner": "treatment 2 field-documentarian (THE FIELD YEAR), organs from 3 and 1; 7 slides",
-   "dossier_check": "PASS 7 dossiers, 0 fails, 0 warns"
-  },
-  "copy": {
-   "status": "done",
-   "artifacts": [
-    "out/2026-12-25/caption.txt",
-    "out/2026-12-25/copy.json",
-    "out/2026-12-25/caption_report.json",
-    "out/2026-12-25/copywriter.json"
-   ],
-   "caption_check": "PASS 877/134 with --copy, 54 copy fields"
-  },
-  "art_build": {
-   "status": "done",
-   "artifacts": [
-    "out/2026-12-25/slides/slide-01.html",
-    "out/2026-12-25/slides/slide-02.html",
-    "out/2026-12-25/slides/slide-03.html",
-    "out/2026-12-25/slides/slide-04.html",
-    "out/2026-12-25/slides/slide-05.html",
-    "out/2026-12-25/slides/slide-06.html",
-    "out/2026-12-25/slides/slide-07.html",
-    "assets/js/akfieldyear.js",
-    "out/2026-12-25/render/machine_qa.json"
-   ],
-   "notes": "qa.py exit 0 (one warn: 06 low-left sapling contact dL 6.7, reads); bespoke median 0.135, drawn share 84%"
-  },
-  "pixel_review": {
-   "status": "done",
-   "artifacts": [
-    "out/2026-12-25/reviews",
-    "out/2026-12-25/render/machine_qa.json"
-   ],
-   "note": "two pixel critic rounds; pixel room at cap"
-  },
-  "flow_review": {
-   "status": "done",
-   "artifacts": [
-    "out/2026-12-25/flow_review.json",
-    "out/2026-12-25/aggregates.json"
-   ],
-   "note": "flow round 1 (7.0 revise) applied as the craft cycle to 02-07; review room AT CAP 10.2%, no flow round 2"
-  },
-  "assemble": {
-   "status": "done",
-   "artifacts": [
-    "out/2026-12-25/final/carousel.pdf",
-    "out/2026-12-25/final/contact_sheet.png",
-    "out/2026-12-25/final/assemble_report.json"
-   ],
-   "note": "vector pdf 8.38 MB, 7 slides"
-  },
-  "scoring": {
-   "status": "done",
-   "artifacts": [
-    "out/2026-12-25/score_report.json",
-    "out/2026-12-25/score_report_r3.json"
-   ],
-   "score": 8.57,
-   "threshold": 7.7,
-   "ship_gate": "PASS"
-  },
-  "ship": {
-   "status": "done",
-   "artifacts": [
-    "runs/2026-12-25/",
-    "ledger/topics.json",
-    "ledger/artwork.json",
-    "ledger/captions.json",
-    "ledger/instincts.json",
-    "docs/"
-   ],
-   "site_build_date": "2026-12-26",
-   "gates": "gate_status --require 0 FAIL; verify-pasted PASS; site_fresh OK at 2026-12-26",
-   "docket_alerts": "dry run: no alerts due",
-   "prune": "2026-11-25 review apparatus pruned",
-   "pending": "deck Reel (out/2026-12-25/room) and the deck PR, opened in Phase 12 flow per main session",
-   "pr": 730,
-   "merge_commit": "89ca1a3ba68d92d8d31874615f203d925e86128d",
-   "spot_urls": "slide-01.webp 200, carousel.pdf 200, alaskaaihq.com/archive/2026-12-25/ 200 (Dec 26th ~10:50Z)"
-  },
-  "upgrade": {
-   "status": "done",
-   "artifacts": [
-    "out/2026-12-25/automation_retro.md",
-    "runs/2026-12-25/automation_retro.md",
-    "ledger/upgrades.json",
-    "knowledge/MACHINE_QUEUE.md",
-    "runs/2026-12-25/cost.json"
-   ],
-   "note": "weekly pass not due (last 2026-12-24); 4 in-run fixes in upgrade(2026-12-25) b00df34f5; queue +4 new, 2 raised, 1 closed; review 10.3 percent over cap"
-  },
-  "gmail": "pending",
-  "retro": "pending",
-  "craft_cycle": {
-   "status": "done",
-   "frames": [
-    5,
-    4,
-    2,
-    6,
-    1
-   ],
-   "art_before": 7.0,
-   "art_after": 7.5,
-   "artifacts": [
-    "out/2026-12-25/craft_cycle.json"
-   ]
-  }
- },
- "revision_rounds": 4
+  "status": "complete"
 }

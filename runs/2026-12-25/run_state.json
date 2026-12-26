@@ -168,7 +168,7 @@
       "ship_gate": "PASS"
     },
     "ship": {
-      "status": "in_progress",
+      "status": "done",
       "artifacts": [
         "runs/2026-12-25/",
         "ledger/topics.json",
@@ -181,7 +181,10 @@
       "gates": "gate_status --require 0 FAIL; verify-pasted PASS; site_fresh OK at 2026-12-26",
       "docket_alerts": "dry run: no alerts due",
       "prune": "2026-11-25 review apparatus pruned",
-      "pending": "deck Reel (out/2026-12-25/room) and the deck PR, opened in Phase 12 flow per main session"
+      "pending": "deck Reel (out/2026-12-25/room) and the deck PR, opened in Phase 12 flow per main session",
+      "pr": 730,
+      "merge_commit": "89ca1a3ba68d92d8d31874615f203d925e86128d",
+      "spot_urls": "slide-01.webp 200, carousel.pdf 200, alaskaaihq.com/archive/2026-12-25/ 200 (Dec 26th ~10:50Z)"
     },
     "upgrade": {
       "status": "done",
@@ -194,8 +197,8 @@
       ],
       "note": "weekly pass not due (last 2026-12-24); 4 in-run fixes in upgrade(2026-12-25) b00df34f5; queue +4 new, 2 raised, 1 closed; review 10.3 percent over cap"
     },
-    "gmail": "pending",
-    "retro": "pending",
+    "gmail": "done",
+    "retro": "done",
     "craft_cycle": {
       "status": "done",
       "frames": [
@@ -212,5 +215,23 @@
       ]
     }
   },
-  "revision_rounds": 4
+  "revision_rounds": 4,
+  "phase_3_6": {
+    "site_signoff": "SITE SIGN-OFF: PASS, 365 pages, 18 checks",
+    "gaswatch_live": "GAS WATCH LIVE: PASS, checked 2026-12-26T06:33:35Z, late post repaired (CINGSA posted 01:00Z after the 23:27Z collection; gaswatch.yml dispatched on main, run 51909340222 success, Pages 51909597909 success, live audit re-run PASS)",
+    "gaswatch_pagecheck": "GAS WATCH: PASS, read 2026-12-25, 143 days on record, chart present",
+    "cron_health": "CRON HEALTH: PASS, 9 scheduled workflows checked, no repairs needed",
+    "site_fixes": "SITE FIXES: none needed beyond the gas watch collection dispatch; main's 2026-12-25 reading merged into the run branch and docs rebuilt, local page check FAIL (unavailable reading) cleared to PASS"
+  },
+  "artifacts": {
+    "gmail": [
+      "runs/2026-12-25/gmail_draft_id.txt",
+      "out/2026-12-25/gmail_payload.json"
+    ],
+    "retro": [
+      "out/2026-12-25/retro.md",
+      "out/cost_final.json"
+    ]
+  },
+  "status": "complete"
 }
