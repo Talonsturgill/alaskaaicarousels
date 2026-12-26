@@ -80,7 +80,24 @@
    ],
    "lead": "fairbanks-permafrost-seismic"
   },
-  "directors_room": "pending",
+  "directors_room": {
+   "status": "in_progress",
+   "briefs": [
+    "out/2026-12-25/briefs/5-1-treatment-director-1.md",
+    "out/2026-12-25/briefs/5-1-treatment-director-2.md",
+    "out/2026-12-25/briefs/5-1-treatment-director-3.md"
+   ],
+   "lenses": [
+    "systems-illustrator",
+    "field-documentarian",
+    "editorial-essayist"
+   ],
+   "social_feedback": {
+    "action": null,
+    "reason": "reader returned [] (unavailable); write runs/2026-12-25/social_feedback.json as [] at archive"
+   },
+   "deck_room": "out/2026-12-25/room opened (lane deck, round brief, cap 3)"
+  },
   "copy": "pending",
   "art_build": "pending",
   "pixel_review": "pending",
