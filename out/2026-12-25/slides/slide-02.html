@@ -177,13 +177,17 @@ function tussock(cx,t,refl){
   const R=AK.rng(20261225+t.i*131), s=t.s;
   const pw=52*s, ph=46*s, x=t.x, y=t.y;          // pedestal half-width and height
   const crownY=y-ph;
-  function pedestal(c,flip){
-    c.beginPath();
-    c.moveTo(x-pw*0.62,y);
-    c.bezierCurveTo(x-pw*0.8,y-ph*0.35,x-pw*1.12,crownY+ph*0.35,x-pw*0.92,crownY+ph*0.08);
-    c.bezierCurveTo(x-pw*0.6,crownY-ph*0.3,x+pw*0.6,crownY-ph*0.3,x+pw*0.92,crownY+ph*0.08);
-    c.bezierCurveTo(x+pw*1.12,crownY+ph*0.35,x+pw*0.8,y-ph*0.35,x+pw*0.62,y);
-    c.closePath();
+  // an irregular, leaning cushion: per-tussock asymmetry plus a noisy rim, so no
+  // two read as the same turned pot
+  const aL=0.85+R()*0.35, aR=0.85+R()*0.35, lean=(R()-0.5)*pw*0.25, nz=t.i*7.3;
+  const OUT=[];
+  for(let k=0;k<=40;k++){const u=k/40, th=Math.PI*(1-u);       // left base, over the crown, right base
+    const side=Math.cos(th)<0?aL:aR, sx=Math.cos(th), sy=Math.sin(th);
+    const wob=1+0.09*AK.simplex2(u*4+nz,1.7)+0.05*AK.simplex2(u*11+nz,3.1);
+    const bulge=0.78+0.3*Math.pow(sy,0.6);                       // shoulders wider than the waterline
+    OUT.push([x+lean*sy+sx*pw*side*bulge*wob, y-ph*Math.pow(sy,0.8)*wob*(1+0.12*sy)]);}
+  function pedestal(c){
+    c.beginPath();c.moveTo(x-pw*aL*0.7,y);OUT.forEach(q=>c.lineTo(q[0],q[1]));c.lineTo(x+pw*aR*0.7,y);c.closePath();
   }
   const leaves=[];
   for(let k=0;k<Math.round(46*s);k++){
@@ -196,7 +200,8 @@ function tussock(cx,t,refl){
     leaves.forEach(l=>ribbon(cx,l,crownY,'#4A4434',(R()-0.5)*2));
     cx.restore();
     // waterline ring
-    cx.strokeStyle='rgba(42,52,56,0.7)';cx.lineWidth=3;cx.beginPath();cx.ellipse(x,y+1,pw*0.86,pw*0.13,0,0,6.2832);cx.stroke();
+    cx.save();cx.filter='blur(3px)';cx.fillStyle='rgba(34,42,40,0.55)';
+    cx.beginPath();cx.ellipse(x+lean*0.3,y+2,pw*0.8,pw*0.09,0,0,6.2832);cx.fill();cx.restore();
     return;
   }
   // pedestal: straw lit on top, lee below, dead leaf bases as vertical striae
@@ -216,6 +221,11 @@ function tussock(cx,t,refl){
   const wb=cx.createLinearGradient(0,y-ph*0.22,0,y);wb.addColorStop(0,'rgba(40,40,30,0)');wb.addColorStop(1,'rgba(36,38,30,0.75)');
   cx.fillStyle=wb;cx.fillRect(x-pw*1.2,y-ph*0.25,pw*2.4,ph*0.26);
   cx.restore();
+  // last year's dead leaves slumped over the shoulders, hiding the cushion's rim
+  for(let k=0;k<Math.round(54*s);k++){const sd=R()<0.5?-1:1, u=0.35+0.65*R();
+    const bx=x+lean*0.6+sd*pw*(0.15+0.6*u), y0=crownY+ph*(0.02+0.3*u*u);
+    const a=sd>0?(0.15+0.9*R()):(Math.PI-0.15-0.9*R()), L=(22+R()*40)*s;
+    ribbon(cx,{bx,a,L,w:(1.0+R()*1.4)*s},y0,R()<0.6?(R()<0.5?'#BCA56C':'#94804F'):'#6E6040',0);}
   // splayed leaves, back to front
   leaves.forEach(l=>ribbon(cx,l,crownY,l.col,0));
   // new green shoots at the crown

@@ -131,20 +131,24 @@ window.renderReady=(async()=>{
 
   /* 4. rimed sedge stems piercing the ice: reflection, occlusion ring, stem */
   const STEMS=[];
-  for(let k=0;k<46;k++){const y=900+Math.pow(R(),0.75)*440; STEMS.push({x:R()*W,y:y,d:FY.depth(y)});}
+  // sedge grows in clumps, not on a grid: 20 clump centres, 1 to 4 stems each, some broken short
+  for(let k=0;k<20;k++){const y=900+Math.pow(R(),0.75)*440, x=R()*W, n=1+Math.floor(R()*R()*4.2);
+    for(let m=0;m<n;m++){const yy=y+(R()-0.5)*6; STEMS.push({x:x+(R()-0.5)*FY.px(0.25,FY.depth(yy)),y:yy,d:FY.depth(yy),k:R()});}}
   STEMS.push({x:1068,y:1040,d:FY.depth(1040)});           // the stem that crosses the right cut
   STEMS.sort((a,b)=>a.y-b.y).forEach(s=>{
     if(Math.abs(s.y-HAIR[0][1])<10&&s.x>170&&s.x<910) return;
-    const L=FY.px(0.22+0.2*AK.rng(Math.round(s.x))(),s.d), lw=Math.max(0.8,FY.px(0.006,s.d)*1.5), lean=(AK.rng(Math.round(s.y))()-0.5)*L*0.3;
+    const sr=AK.rng(Math.round(s.x*7+s.y*13)), brk=sr()<0.3;
+    const L=FY.px((brk?0.07:0.16)+0.3*sr(),s.d), lw=Math.max(0.8,FY.px(0.006,s.d)*(1.1+0.8*sr())), lean=(sr()-0.5)*L*0.55;
     cx.strokeStyle='rgba(140,122,94,0.3)';cx.lineWidth=lw;cx.beginPath();cx.moveTo(s.x,s.y);cx.lineTo(s.x+lean*0.6,s.y+L*0.45);cx.stroke();
     cx.save();cx.translate(s.x,s.y);cx.scale(1,0.35);
     const o=cx.createRadialGradient(0,0,lw,0,0,lw*4+6);o.addColorStop(0,'rgba(14,20,24,0.6)');o.addColorStop(1,'rgba(14,20,24,0)');
     cx.fillStyle=o;cx.beginPath();cx.arc(0,0,lw*4+6,0,6.2832);cx.fill();cx.restore();
     cx.strokeStyle='rgba(220,228,230,0.55)';cx.lineWidth=0.8;cx.beginPath();cx.ellipse(s.x,s.y,lw*2.5+2,(lw*2.5+2)*0.3,0,Math.PI*1.1,Math.PI*1.9);cx.stroke();
-    cx.strokeStyle='#8C7A5E';cx.lineWidth=lw;cx.beginPath();cx.moveTo(s.x,s.y);cx.quadraticCurveTo(s.x+lean*0.3,s.y-L*0.6,s.x+lean,s.y-L);cx.stroke();
-    cx.strokeStyle='rgba(233,238,240,0.85)';cx.lineWidth=0.8;
-    for(let j=0;j<Math.round(L/4);j++){const u=j/(L/4), hx=s.x+lean*u*u, hy=s.y-L*u;
-      cx.beginPath();cx.moveTo(hx,hy);cx.lineTo(hx+(j%2?2:-2)*(0.6+0.6*u),hy-1.2);cx.stroke();}
+    cx.strokeStyle=['#8C7A5E','#7A6A52','#9C8A68'][Math.floor(sr()*3)];cx.lineWidth=lw;cx.beginPath();cx.moveTo(s.x,s.y);cx.quadraticCurveTo(s.x+lean*0.3,s.y-L*0.6,s.x+lean,s.y-L);cx.stroke();
+    // hoar on the windward side only, irregular, thickest near the tip
+    cx.strokeStyle='rgba(233,238,240,0.8)';cx.lineWidth=0.7;
+    for(let j=0;j<Math.round(L/6);j++){if(sr()<0.45) continue; const u=0.3+0.7*sr(), hx=s.x+lean*u*u, hy=s.y-L*u;
+      cx.beginPath();cx.moveTo(hx,hy);cx.lineTo(hx-(0.8+1.6*u*sr()),hy-0.6-sr());cx.stroke();}
   });
 
   /* 5. grade, then the gold hairline lying on the ice (opening 0) */
