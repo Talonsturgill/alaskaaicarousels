@@ -1,0 +1,46 @@
+{
+  "velocity-1": {
+    "signed": true,
+    "why": "Signed as written. Every line and both copy strings match Amendment One claims C01 to C16, so no replacement is needed.",
+    "lines": [
+      {"n": 1, "ok": true, "claims": ["C04", "C01"], "replacement": null, "why": "C04 says the first violation draws a warning and 'the second violation is an automatic failure'. 'Two violations and ... fail' carries that conditional to a listener. The line does not suggest one violation fails or that every home tester fails. December 23rd is the amendment's issue date per C01 ('AMENDMENT ISSUED: December 23, 2026'), and 'the state wrote' fits a written amendment."},
+      {"n": 2, "ok": true, "claims": ["C06"], "replacement": null, "why": "Verbatim C06 'It's more AI recorded versus a human person', attributed to the state's written answers as C06 notes require. No official is named."},
+      {"n": 3, "ok": true, "claims": ["C03"], "replacement": null, "why": "C03 'Every 25 to 30 seconds, a photograph is taken.' The Q40 answer describes the current process, so present tense is right."},
+      {"n": 4, "ok": true, "claims": ["C07"], "replacement": null, "why": "Keeps 'can review' as C07 requires ('a person can then go review the test for the reason the Home Applicant was disqualified'). It doesn't promise review of every flag, and 'will' or 'must' is not used."},
+      {"n": 5, "ok": true, "claims": ["C10"], "replacement": null, "why": "9,645 online knowledge tests 'in 2026', worded the way the table words it, with no 'all of 2026'. The row sum checks."},
+      {"n": 6, "ok": true, "claims": ["C14", "C16"], "replacement": null, "why": "Bids are due January 4th, 2027 per Change 1, corroborated by the notice page. The year is kept because it is a different calendar year."}
+    ],
+    "copy_fixes": [],
+    "copy_review": "document_title 'The Second Flag' agrees with C04. deck_summary_line: 'mostly AI' is a fair reading of C06 and matches the claims story line, 'two violations fail you' agrees with C04, 'a person can review' agrees with C07, and January 4th, 2027 agrees with C14. Neither string mentions face matching."
+  },
+  "velocity-2": {
+    "signed": true,
+    "why": "Signed only once the line 1 replacement is applied. Lines 2 to 6 and both copy strings are supported as written.",
+    "lines": [
+      {"n": 1, "ok": false, "claims": ["C04", "C05", "C06"], "replacement": "In Nome, Alaska, from 2012 to 2023, a study tracked thaw ponds emerging over permafrost.", "why": "'Kept melting into new thaw ponds' tells a listener the ponds grew steadily. claims.json killed every pond count, area change and year-by-year trend, because the full text returned 403. C06 supports only 'observe emerging thaw ponds from 2012 to 2023'. The replacement states only what the study observed, using C04 'in Nome, Alaska' and C05 discontinuous permafrost. It runs 15 words with the place and the years early. hook_options 1 and 2 repeat the same trend claim, and option 3 ('saw new thaw ponds open as its permafrost melted') leans the same way, so none of them should be used."},
+      {"n": 2, "ok": true, "claims": ["C02", "C03"], "replacement": null, "why": "Deep learning object detection in ArcGIS Pro, and 'minimal' training data in the source's own word."},
+      {"n": 3, "ok": true, "claims": ["C07", "C06"], "replacement": null, "why": "C07 gives 30 to 50 cm. 'Watching new ones emerge' mirrors 'observe emerging thaw ponds'. The line states no count or trend."},
+      {"n": 4, "ok": true, "claims": ["C08", "C09"], "replacement": null, "why": "Precision 0.88 is paired with F1 0.70 as C08 requires. 'Misses ponds' is safe because an F1 below precision means recall is below precision, which is below 1. The line gives no recall figure, as C09 forbids."},
+      {"n": 5, "ok": true, "claims": ["C11"], "replacement": null, "why": "The C11 softening is applied. The line uses the checker's suggested attribution ('the authors call ... a crucial aspect of mitigating infrastructure risk in Arctic regions') and stays general. No road, runway or building is named and no Nome risk is claimed, so the killed claim stays dead."},
+      {"n": 6, "ok": true, "claims": ["C01"], "replacement": null, "why": "Published online December 23rd in the Journal of Water and Climate Change, per the Crossref deposit and OpenAlex."}
+    ],
+    "copy_fixes": [],
+    "copy_review": "document_title names 2012 to 2023 as the study span with no trend, which is fine. deck_summary_line covers minimal data, Nome, Alaska, 2012 to 2023, 30 to 50 cm, and precision 0.88 paired with F1 0.70 (C03, C04, C06, C07, C08, C09). It says nothing about risk to infrastructure."
+  },
+  "velocity-3": {
+    "signed": true,
+    "why": "Signed only once the line 1, 2 and 3 replacements and the deck_summary_line fix are applied. Lines 4 to 6 and document_title are supported as written. Update claims_per_line for the replaced lines to [C03, C05, C12], [C01, C02, C11] and [C06, C07].",
+    "lines": [
+      {"n": 1, "ok": false, "claims": ["C03", "C05", "C12"], "replacement": "Eighteen White House memo pages sent to federal agency heads cite one Alaska case in footnote seven.", "why": "'As an example for every federal agency' tells a listener the Alaska case is the memo's single example, aimed at every agency. Herrera is actually the second 'See also, e.g.' entry in footnote 7, after Tatum (W.D.N.C.), inside the DOJ child exploitation section (C12). The memo is addressed 'TO: HEADS OF FEDERAL AGENCIES' (C03), but nothing makes the citation an example for each agency. The replacement keeps 18 pages (C05), the addressees and the footnote, and it runs 17 words."},
+      {"n": 2, "ok": false, "claims": ["C01", "C02", "C11"], "replacement": "So the memo, reported December twenty second, says the relevant agencies will vigorously enforce existing federal law.", "why": "C11's verbatim is 'the relevant agencies will' 'Vigorously enforce existing federal law'. That is 'relevant agencies', not 'every agency head was told'. The memo also prints no date on any page (C01 notes, killed claim). December 22nd rests on Government Executive and AP, both published that day and both saying 'Tuesday', so the replacement ties the date to the reporting. It runs 17 words."},
+      {"n": 3, "ok": false, "claims": ["C06", "C07"], "replacement": "Now the memo sorts those laws into four broad risk categories, starting with harms to children and families.", "why": "The memo says 'four broad risk categories' (C06). 'AI risk categories' is Government Executive's gloss and isn't the memo's wording. 'Starting with children and families' drops the harm and turns the category into a topic. Category 1 reads 'Harms children and families' (C07), which Government Executive and AP render as 'harms to'. The replacement runs 18 words."},
+      {"n": 4, "ok": true, "claims": ["C12", "C14", "C15"], "replacement": null, "why": "The memo says 'SI tools'. C15 notes approve 'used AI tools' because SI is the memo's term where others say AI. 'Guilty plea by an Army soldier' is the memo's own wording (C14) for a District of Alaska case (C12). The line stays within the footnote's wording, which the somber limit requires."},
+      {"n": 5, "ok": true, "claims": ["C18"], "replacement": null, "why": "Faithful compression of C18, 'does not create any right or benefit ... enforceable ... against the United States'."},
+      {"n": 6, "ok": true, "claims": ["C17"], "replacement": null, "why": "C17 reads 'And if federal options prove unavailable, the Department will coordinate with its state, local, and tribal partners to ensure that justice is served in the appropriate forum.' The narration drops 'its' and the purpose clause and names 'the Department' as Justice, which the section context supports (section II, DOJ). The spoken paraphrase keeps the meaning and names no Alaska tribe. Any on-screen quotation must use the exact sentence."}
+    ],
+    "copy_fixes": [
+      {"field": "deck_summary_line", "was": "An 18 page White House memo tells every federal agency to vigorously enforce existing law on AI harms, cites a District of Alaska case in footnote 7, and creates no new right.", "now": "An 18 page White House memo to federal agency heads says the relevant agencies will vigorously enforce existing law on AI harms, cites a District of Alaska case in footnote 7, and creates no enforceable right.", "why": "C11 says 'the relevant agencies will', not that every agency is told to. 'No new right' understates C18, which says the memo does not create 'any right or benefit ... enforceable'. 'AI harms' agrees with C06 and C10 notes, where SI is the memo's term for AI."}
+    ],
+    "copy_review": "document_title 'White House AI enforcement memo cites an Alaska case' agrees with C03 and C12."
+  }
+}

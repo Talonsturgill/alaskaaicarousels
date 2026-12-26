@@ -1,0 +1,118 @@
+{
+ "producer": "velocity-producer",
+ "proposition": "From 2012 to 2023 a study tracked thaw ponds emerging over permafrost in Nome, Alaska, and a deep learning detector trained on minimal data now maps them at 30 to 50 cm, precise but still missing some.",
+ "viewer": "An Alaskan on LinkedIn or Instagram who knows Nome sits on thawing ground and wants to see what a trainable AI detector can and can't see of it.",
+ "payoff_frame": "The Nome tile with every detected pond outlined across 2012 to 2023, a few undetected ponds left honestly unmarked, held on the published paper date December 23rd.",
+ "mandatories": [
+  "Say 2012 to 2023, never a pond count, area change or trend",
+  "minimal training data, never a small amount",
+  "in Nome, Alaska, never near Nome",
+  "precision 0.88 always with F1 0.70 and an honest misses line, never a recall figure",
+  "infrastructure risk only as the authors' framing for Arctic regions, never a Nome road, runway or building",
+  "funding names the Cold Regions Research and Engineering Laboratory and the Broad Agency Announcement Program, never Army",
+  "no Alaska-based author implied",
+  "no Fairbanks, seismic sensing or the deck's paper",
+  "map labels only from the gazetteer via geo_check.py",
+  "a 30 to 50 cm pixel at true scale"
+ ],
+ "target_runtime_s": 30,
+ "claims": [
+  {
+   "id": "C01",
+   "text": "The paper \"A machine learning-based approach to detect and assess thaw pond change in permafrost landscapes\" was published online in the Journal of Water and Climate Change on December 23rd.",
+   "source_url": "https://api.crossref.org/works/10.2166/wcc.2026.439",
+   "quote": "Published-online date-parts: [[2026,12,23]]"
+  },
+  {
+   "id": "C02",
+   "text": "The method uses deep learning object detection in ArcGIS Pro 3.4.3.",
+   "source_url": "https://api.crossref.org/works/10.2166/wcc.2026.439",
+   "quote": "utilizes deep learning object detection in ArcGIS Pro3.4.3"
+  },
+  {
+   "id": "C03",
+   "text": "The detector was built using minimal remote sensing training data.",
+   "source_url": "https://api.crossref.org/works/10.2166/wcc.2026.439",
+   "quote": "using minimal remote sensing training data"
+  },
+  {
+   "id": "C04",
+   "text": "The study area is Nome, Alaska.",
+   "source_url": "https://api.crossref.org/works/10.2166/wcc.2026.439",
+   "quote": "in Nome, Alaska"
+  },
+  {
+   "id": "C05",
+   "text": "The abstract describes the study region as a coastal Arctic region over discontinuous permafrost.",
+   "source_url": "https://api.openalex.org/works/doi:10.2166/wcc.2026.439",
+   "quote": "highlight changing thaw ponds in a coastal Arctic region over discontinuous permafrost"
+  },
+  {
+   "id": "C06",
+   "text": "The study observes emerging thaw ponds from 2012 to 2023.",
+   "source_url": "https://api.crossref.org/works/10.2166/wcc.2026.439",
+   "quote": "observe emerging thaw ponds from 2012 to 2023"
+  },
+  {
+   "id": "C07",
+   "text": "The analysis is high resolution at 30 to 50 cm.",
+   "source_url": "https://api.crossref.org/works/10.2166/wcc.2026.439",
+   "quote": "fine-scale, high-resolution (30\u201350 cm) analysis"
+  },
+  {
+   "id": "C08",
+   "text": "The detector reached a precision of 0.88.",
+   "source_url": "https://api.crossref.org/works/10.2166/wcc.2026.439",
+   "quote": "with high precision (precision: 0.88, F1: 0.70)"
+  },
+  {
+   "id": "C09",
+   "text": "The detector reached an F1 score of 0.70.",
+   "source_url": "https://api.crossref.org/works/10.2166/wcc.2026.439",
+   "quote": "precision: 0.88, F1: 0.70"
+  },
+  {
+   "id": "C10",
+   "text": "The abstract says thaw ponds serve as indicators of Arctic permafrost melt.",
+   "source_url": "https://api.crossref.org/works/10.2166/wcc.2026.439",
+   "quote": "thaw ponds serve as indicators of Arctic permafrost melt"
+  },
+  {
+   "id": "C11",
+   "text": "The abstract links thaw pond monitoring to mitigating infrastructure risk in Arctic regions.",
+   "source_url": "https://api.openalex.org/works/doi:10.2166/wcc.2026.439",
+   "quote": "a crucial aspect of mitigating infrastructure risk in Arctic regions as climate"
+  },
+  {
+   "id": "C12",
+   "text": "The work was funded by the Broad Agency Announcement Program and the Cold Regions Research and Engineering Laboratory under award W913E522C0001.",
+   "source_url": "https://api.crossref.org/works/10.2166/wcc.2026.439",
+   "quote": "Broad Agency Announcement Program and the Cold Regions Research and Engineering Laboratory"
+  },
+  {
+   "id": "C13",
+   "text": "The authors are Sharon Kuo, Siona Roberts, Emma L. Verstraete and Alexandra J. Zachwieja.",
+   "source_url": "https://api.crossref.org/works/10.2166/wcc.2026.439",
+   "quote": "Sharon Kuo; Siona Roberts; Emma L. Verstraete; Alexandra J. Zachwieja"
+  }
+ ],
+ "fact_check": {
+  "by": "fact-checker",
+  "signed": [
+   "C01",
+   "C02",
+   "C03",
+   "C04",
+   "C05",
+   "C06",
+   "C07",
+   "C08",
+   "C09",
+   "C10",
+   "C11",
+   "C12",
+   "C13"
+  ],
+  "open_flags": []
+ }
+}

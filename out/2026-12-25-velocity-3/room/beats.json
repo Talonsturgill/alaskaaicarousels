@@ -1,0 +1,55 @@
+{
+ "edition": "2026-12-25-velocity-3",
+ "payoff_frame": "Memo page 9, the state, local and tribal partners sentence lit line by line, footnote 7's case number still on the page beneath. Document only, no people, no pictures.",
+ "beats": [
+  {
+   "summary": "An 18 page White House memo addressed to federal agency heads cites one District of Alaska case in footnote 7, after a North Carolina case.",
+   "traces_to": [
+    "C03",
+    "C05",
+    "C12"
+   ],
+   "link_to_next": "THEREFORE"
+  },
+  {
+   "summary": "So on December 22nd, as Government Executive and AP report, agency heads were told the relevant agencies will vigorously enforce existing federal law.",
+   "traces_to": [
+    "C01",
+    "C02",
+    "C11"
+   ],
+   "link_to_next": "THEREFORE"
+  },
+  {
+   "summary": "Now the memo sorts that law into four risk categories, the first headed Harms children and families.",
+   "traces_to": [
+    "C06",
+    "C07"
+   ],
+   "link_to_next": "THEREFORE"
+  },
+  {
+   "summary": "So footnote 7 cites case 3:24-cr-00091-SLG-KFR, a June 24th guilty plea by an Army soldier who used what the memo calls SI tools.",
+   "traces_to": [
+    "C12",
+    "C13",
+    "C14",
+    "C15"
+   ],
+   "link_to_next": "BUT"
+  },
+  {
+   "summary": "Still, the memo creates no right or benefit enforceable against the United States.",
+   "traces_to": [
+    "C18"
+   ],
+   "link_to_next": "BUT"
+  },
+  {
+   "summary": "But if federal options prove unavailable, the Justice Department will coordinate with state, local and tribal partners, and the memo names no state or tribe.",
+   "traces_to": [
+    "C17"
+   ]
+  }
+ ]
+}

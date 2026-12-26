@@ -81,3 +81,16 @@
 - v2 must not mention Fairbanks/seismic (tonight's deck lead). v3: document-only visuals, never a child or image, no voice mode.
 - Briefs: briefs/4_6-2-fact-checker-{1,2,3}.md; fact-checkers write claims.json into /home/user/velocity-worktree/out/velocity/<edition>/.
 - Next runner: velocity Phase 2 claims_check per edition, read lead fact at primary, then overrides, then Phase 3. A failed v3 goes down the ladder (re-scout edition 3).
+## Phase 4.6 velocity Phase 2 DONE, Phase 3 script producers briefed (runner 12)
+- claims_check PASS all three (v1 18/18, v2 13/13, v3 18/18). Lead facts read at primary myself: v1 Amendment PDF (issued Dec 23, Q40 25-30 s, "person can then go review"), v2 OpenAlex abstract (2026-12-23, 0.88/0.70, 30-50 cm), v3 memo PDF fn 7 Herrera + DOJ tribal line.
+- story_guard overrides RECORDED for v1 and v3 (worktree ledger/story_guard.json modified, uncommitted: commit it with ledger/velocity.json at the Wrap).
+- voice_mode: v1 false, v2 TRUE (captions only, not LI/Pinterest), v3 false (somber). Gemini spent 0/0/0.
+- Rooms OPEN at 2026-12-26T07:10:30Z (3-hour deadline from then): worktree out/2026-12-25-velocity-{1,2,3}/room, round brief. Narration/copy go in out/velocity/<edition>/.
+- Briefs: briefs/4_6-3-velocity-producer-{1,2,3}.md + briefs/ctx/velocity_script_common.md (softening and killed claims written as locks; v3 bans footnote's image wording).
+- Next runner: Phase 4.6 velocity Phase 3 after the script producers: fact-checker briefs to sign each narration.json (lines_sha256), then build producers.
+## Phase 4.6 velocity Phase 3 sign-off applied, build producers briefed (runner 13)
+- Applied briefs/results/velocity_script_signoff.json in worktree narration.json/copy.json: v1 as written; v2 line 1, v3 lines 1 to 3 + deck_summary_line replaced; claims_per_line set on all three; fact_check {by fact-checker, lines_sha256 = scene_plan.sha_of(lines), open_flags []}. Lint --film clean (v1 94, v2 90, v3 95 words), style_lint + word_ban clean.
+- LINT-FORCED EDITS (minimal, no meaning added): v2 line 1 reordered to "Over Nome, Alaska, permafrost from 2012 to 2023, a study tracked thaw ponds emerging." ("In" dropped; number first vs who/stake in first 9 spoken words). v3: 98 words over the 95 cap and "Alaska case" late, so line 1 dropped "memo" and moved "addressed to federal agency heads" to the end, line 2 dropped "the", line 3 dropped "broad".
+- Hook options repeating struck lines replaced (v2 all three, v3 option 2). Room beats.json beat 1 reworded for v2 and v3, v2 brief.json proposition reworded (struck trend / "as an example" wording removed). Each room handoff.md has a "Fact-check applied" section.
+- Build briefs: briefs/4_6-3b-velocity-producer-build-{1,2,3}.md + briefs/ctx/velocity_build_common.md. Room deadline 2026-12-26T10:10:30Z. Gemini 0/0/0 spent.
+- Next runner: Phase 4.6 velocity Phase 3 step 5 (video-judge briefs per cut, film_review.json), then captions/copy-check, Phase 4 publish.

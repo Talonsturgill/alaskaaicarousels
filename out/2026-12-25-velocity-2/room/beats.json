@@ -1,0 +1,54 @@
+{
+ "payoff_frame": "The Nome tile with every detected pond outlined across 2012 to 2023, a few undetected ponds left honestly unmarked, held on the published paper date December 23rd.",
+ "beats": [
+  {
+   "summary": "From 2012 to 2023 a study tracked thaw ponds emerging over permafrost in Nome, Alaska, on a Nome-area tile.",
+   "traces_to": [
+    "C04",
+    "C05",
+    "C06",
+    "C10"
+   ],
+   "link_to_next": "THEREFORE"
+  },
+  {
+   "summary": "So researchers trained a deep learning object detector in ArcGIS Pro on minimal remote sensing training data.",
+   "traces_to": [
+    "C02",
+    "C03",
+    "C13"
+   ],
+   "link_to_next": "THEREFORE"
+  },
+  {
+   "summary": "Now the detector boxes ponds at 30 to 50 cm, shown as one pixel at true scale beside a single pond.",
+   "traces_to": [
+    "C07",
+    "C06"
+   ],
+   "link_to_next": "BUT"
+  },
+  {
+   "summary": "Still, precision 0.88 paired with F1 0.70 means it misses some ponds, shown as ponds left unboxed.",
+   "traces_to": [
+    "C08",
+    "C09"
+   ],
+   "link_to_next": "BUT"
+  },
+  {
+   "summary": "Yet the authors call this monitoring a crucial aspect of mitigating infrastructure risk in Arctic regions.",
+   "traces_to": [
+    "C11"
+   ],
+   "link_to_next": "THEREFORE"
+  },
+  {
+   "summary": "So the paper, funded through CRREL and the Broad Agency Announcement Program, ran December 23rd in the Journal of Water and Climate Change, held on the outlined Nome tile.",
+   "traces_to": [
+    "C01",
+    "C12"
+   ]
+  }
+ ]
+}
