@@ -94,3 +94,8 @@
 - Hook options repeating struck lines replaced (v2 all three, v3 option 2). Room beats.json beat 1 reworded for v2 and v3, v2 brief.json proposition reworded (struck trend / "as an example" wording removed). Each room handoff.md has a "Fact-check applied" section.
 - Build briefs: briefs/4_6-3b-velocity-producer-build-{1,2,3}.md + briefs/ctx/velocity_build_common.md. Room deadline 2026-12-26T10:10:30Z. Gemini 0/0/0 spent.
 - Next runner: Phase 4.6 velocity Phase 3 step 5 (video-judge briefs per cut, film_review.json), then captions/copy-check, Phase 4 publish.
+- Phase 6 step 5-6 (runner, Dec 26th): out/2026-12-25/copy.json built from copywriter.json; caption_check PASS (877 chars, 0 fails, 0 warns) -> caption_report.json. Deck Reel producer SCRIPT brief: out/2026-12-25/briefs/6-6-velocity-producer-1.md (room init'd, cap 3, 0 Gemini takes); not yet spawned.
+- Phase 7 DONE: slides 01-07 in out/2026-12-25/slides, new deck furniture assets/js/akfieldyear.js (rides the PR). Full render + qa.py exit 0, one warn kept (06 low-left sapling contact dL 6.7, reads). bespoke_check PASS median 0.135, drawn share 84%. run_state art_build done; commits 9f5d19133, 169f783bc; checkpoint art-build-done.
+- Gold is drawn after AKPOST.grade on every slide, so no holdInk (it bleached the fill on 01). 06 locator declares Fairbanks via AKGeo.place (window.__akMap).
+- Craft concerns for Phase 8 critics: 02 tussocks still read a little like baskets; 03 hummocks warm red/green saturated; 05 far sedge stems repeat (fishbone); 06 snow mounds read as pancakes; 07 rime ticks read as sparkle. No BUILD RECONCILIATION written yet (Phase 8 step 1b).
+- Next: Phase 8 step 1 (assemble.py, then 1b reconciliation, then pixel critic briefs).
