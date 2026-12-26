@@ -1,0 +1,109 @@
+{
+  "path": "out/2026-12-25/room/render/final_square.mp4",
+  "seconds": 33.77,
+  "width": 1080,
+  "height": 1080,
+  "film": "out/2026-12-25/room/render/final_silent.mp4",
+  "slides": 0,
+  "starts": [
+    0.15,
+    9.81,
+    16.19,
+    22.01,
+    26.69
+  ],
+  "audio": true,
+  "music": "Airport Lounge",
+  "track_id": "airport_lounge",
+  "music_log": "kept",
+  "credit": "Music \"Airport Lounge\" by Kevin MacLeod (incompetech.com) / Licensed under CC BY 4.0, creativecommons.org/licenses/by/4.0 / Trimmed and mixed for this video",
+  "credit_drawn": true,
+  "credit_from_s": 32.22,
+  "credit_drawn_text": "Music \"Airport Lounge\" by Kevin MacLeod / incompetech.com, CC BY 4.0, trimmed",
+  "voice": "Sulafat via gemini-3.1-flash-tts-preview",
+  "narration_source": "out/2026-12-25/narration.json",
+  "narration": [
+    "At a Fairbanks-area permafrost site, zero point one two radians is how far geometric phase rose in the thaw and fell in the refreeze.",
+    "Now a paper with two UAF scientists reports that swing from about fifteen months of seismic noise.",
+    "The authors attribute zero point zero six radians to seasonal shifts in where the noise comes from.",
+    "They say changes in the ground itself dominate the signals they observed.",
+    "The network is set to stay in continuous operation near Fairbanks until September twenty twenty seven."
+  ],
+  "heard": [
+    "At a Fairbanks area permafrost site, 0.12 radians is how far geometric phase rows in the thaw and fell in the refreeze.",
+    "Now, a paper with two UAF scientists reports that swing from about 15 months of seismic noise.",
+    "The author's attribute 0.06 radians to seasonal shifts and where the noise comes from.",
+    "They say changes in the ground itself dominate the signals they observed.",
+    "The network is set to stay in continuous operation near Fairbanks until September, 2027."
+  ],
+  "voice_seconds": 30.72,
+  "voice_lufs": -15.9,
+  "music_under_voice_lufs": -38.9,
+  "music_in_pauses_lufs": -46.9,
+  "voice_over_music_db": 23.0,
+  "bed_offset_seconds": 269.52,
+  "real_ending": true,
+  "drop_at_s": null,
+  "duck_db": -8.0,
+  "pause_under_voice_db": 31.0,
+  "voiced": [
+    [
+      0.18,
+      9.46
+    ],
+    [
+      9.82,
+      15.84
+    ],
+    [
+      16.34,
+      21.66
+    ],
+    [
+      22.04,
+      26.02
+    ],
+    [
+      26.7,
+      32.32
+    ]
+  ],
+  "effects": 5,
+  "sound_check": "pass",
+  "motion_check": "pass",
+  "contact_sheet": "out/2026-12-25/room/render/final.mp4.sheet.jpg",
+  "motion": {
+    "seconds_sampled": 34.0,
+    "samples": 68,
+    "mean_frame_change": 6.1,
+    "mean_change_after_pan_zoom": 6.6,
+    "cuts": 6,
+    "compositions": 7,
+    "composition_seconds": [
+      10.0,
+      4.0,
+      2.0,
+      4.0,
+      7.0,
+      1.5,
+      5.5
+    ],
+    "dominant_share": 0.294,
+    "live_motion_median": 0.0443,
+    "live_motion_mean": 0.0682,
+    "black_seconds": 0.0,
+    "opening_first_frame_black": false,
+    "opening_first_second_motion": 0.0435,
+    "opening_live_motion_median": 0.0332
+  },
+  "sound": {
+    "integrated_lufs": -15.9,
+    "true_peak_dbtp": -3.5,
+    "first_second_lufs": -17.5,
+    "longest_silence_seconds": 0.0,
+    "bed_jump_db": 2.3,
+    "voice_over_music_db": 22.2
+  },
+  "lufs": -15.9,
+  "sha256": "083f2ba9e03ab86a2cbc1831e86a5e85b49bfe566f82847f3e48789d13bee81e"
+}

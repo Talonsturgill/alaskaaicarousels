@@ -44,12 +44,12 @@ export const Captions = ({frame}: {frame: number}) => {
   if (!text) return null;
   const w = text.length * 0.6 * 60 + 44;
   return React.createElement('svg', {width: 1080, height: 1920, style: {position: 'absolute', left: 0, top: 0}},
-    React.createElement('rect', {x: 540 - w / 2, y: 1150, width: w, height: 104, rx: 16, fill: '#0A1116', stroke: '#F4EFE6', strokeWidth: 3}),
-    React.createElement('text', {x: 540, y: 1222, textAnchor: 'middle', fill: '#F4EFE6', fontFamily: MONOF, fontSize: 60, fontWeight: 700}, text));
+    React.createElement('rect', {x: 540 - w / 2, y: 1135, width: w, height: 104, rx: 16, fill: '#0A1116', stroke: '#F4EFE6', strokeWidth: 3}),
+    React.createElement('text', {x: 540, y: 1207, textAnchor: 'middle', fill: '#F4EFE6', fontFamily: MONOF, fontSize: 60, fontWeight: 700}, text));
 };
 
 // The ILLUSTRATION disclosure, drawn here at 48 px (kit tag off) in a band no other element enters (y 250..322;
-// every component keeps its drawing below y 352). Captions sit at y 1150..1254, inside the square window y 70..1290.
+// every component keeps its drawing below y 352). Captions sit at y 1135..1239, inside the square window y 70..1290.
 export const Tag = () =>
   React.createElement('svg', {width: 1080, height: 1920, style: {position: 'absolute', left: 0, top: 0}},
     React.createElement('rect', {x: 130, y: 250, width: 386, height: 72, rx: 10, fill: '#0A1116', stroke: '#F4EFE6', strokeWidth: 2}),

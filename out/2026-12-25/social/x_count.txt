@@ -1,0 +1,10 @@
+deck X anchor at 2026-12-26T21:00Z (noon AKST): worst rolling-24h count before 7 after 8 cap 10 near [] X_SPACING 0:30:00
+X posts counted 20 ['2026-12-25T21:00:31Z', '2026-12-25T23:15:19Z', '2026-12-26T01:15:03Z', '2026-12-26T04:30:21Z', '2026-12-26T14:15:00Z', '2026-12-26T15:30:00Z', '2026-12-26T18:00:00Z', '2026-12-26T23:15:00Z', '2026-12-27T01:15:00Z', '2026-12-27T04:30:00Z']
+series [1, 2, 3] worst rolling 24h incl anchor 11 free -1 pairs under 30 min [('2026-12-25T01:15:02Z', '2026-12-25T01:15:03Z')]
+series [1, 2] worst rolling 24h incl anchor 10 free 0 pairs under 30 min [('2026-12-25T01:15:02Z', '2026-12-25T01:15:03Z')]
+series [1] worst rolling 24h incl anchor 10 free 0 pairs under 30 min [('2026-12-25T01:15:02Z', '2026-12-25T01:15:03Z')]
+series [] worst rolling 24h incl anchor 10 free 0 pairs under 30 min [('2026-12-25T01:15:02Z', '2026-12-25T01:15:03Z')]
+deck X with series [1, 2, 3] : worst rolling 24h holding a deck post 11 of 10, free -1
+deck X with series [1, 2] : worst rolling 24h holding a deck post 10 of 10, free 0
+deck X with series [1] : worst rolling 24h holding a deck post 9 of 10, free 1
+deck X with series [] : worst rolling 24h holding a deck post 8 of 10, free 2

@@ -1,20 +1,5 @@
 {
  "agent": "fact-checker",
- "premortem": "a viewer wrote in to say the title on our paper page was wrong, because they searched 'Seismic noise and permafrost near Fairbanks' and found no such paper; the real title is 'A Seismic Deployment in Central Alaska to Investigate Permafrost Habitat Dynamics Using Geometric Phase Sensing'.",
- "notes": [
-  {
-   "id": "f1",
-   "rubric": "FACT",
-   "where": "s2a and s3a, 7.8s to 16.7s, frames f0270.png and f0495.png (V144Paper.tsx lines 41 and 42)",
-   "evidence": "C01 verbatim (Crossref record of the paper): \"A Seismic Deployment in Central Alaska to Investigate Permafrost Habitat Dynamics Using Geometric Phase Sensing\". The page draws the headline \"Seismic noise and / permafrost near Fairbanks\" in title type under JOURNAL OF VIBRATION AND ACOUSTICS.",
-   "note": "The headline on the mock first page reads as the paper's title and that title does not exist. Use the real title (or a shortened run of its own words, such as \"A Seismic Deployment in Central Alaska ... Geometric Phase Sensing\"), or drop the headline and keep the factual rows (journal, Online December 20th, 11 authors, Two at UAF EWHALE Lab, About 15 months of noise), which all match C01, C02 and C06."
-  },
-  {
-   "id": "f2",
-   "rubric": "FACT",
-   "where": "s5b, 29.94s to 31.5s, frames f0900.png (30.0s) and f0944.png (31.467s)",
-   "evidence": "animatic.mp4.reel.json: \"credit_drawn\": true, \"credit_from_s\": 29.94, \"credit_drawn_text\": \"Music \\\"Airport Lounge\\\" by Kevin MacLeod / incompetech.com, CC BY 4.0, trimmed\". Neither still past 29.94s shows any credit text.",
-   "note": "The record says the MacLeod CC BY 4.0 credit is on screen from 29.94s but the frames from that window carry none. Either the stills were taken before the credit overlay, in which case pull a frame from animatic.mp4 at 30.5s that shows it, or the credit is missing and must be drawn. The attribution has to be verifiable on a frame before this ships."
-  }
- ]
+ "premortem": "this film was corrected publicly because a viewer read 0.06 RAD as a share of the 0.12 swing, or the two lit figures as the only authors; neither happens in this cut, 0.06 sits alone on the tundra shot with no 0.12 in frame (C04) and 11 AUTHORS / 2 AT UAF lights the 2nd and 4th figures, Whitney and Huettmann in Crossref order (C06)",
+ "notes": []
 }

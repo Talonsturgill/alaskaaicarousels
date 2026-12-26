@@ -3,15 +3,54 @@
  "version": 1,
  "edition": "2026-12-25",
  "lane": "deck",
- "round": "room",
+ "round": "passed",
  "attempt": 2,
  "debate_round": 0,
- "cut_round": 0,
+ "cut_round": 1,
  "suspicious": false,
  "plan_sha": "5f2d76243571ed7640ae7564a74dee41cf7ec32d0fb08d44b9a19909a9e85e7c",
  "voice_sha": "64a0e6c91d1c2bd128c9a647c926e0c3d113674c6be3b9deffd912cc047cc085",
- "plan_verdict": null,
- "final": {},
+ "plan_verdict": {
+  "stage": "plan",
+  "total": 78,
+  "bar": 85,
+  "hard_fails": [],
+  "pass": false,
+  "plan_sha": "5f2d76243571ed7640ae7564a74dee41cf7ec32d0fb08d44b9a19909a9e85e7c",
+  "voice_sha": "64a0e6c91d1c2bd128c9a647c926e0c3d113674c6be3b9deffd912cc047cc085",
+  "judge": "video-judge",
+  "debate_round": 0,
+  "review_round": 2,
+  "at": "2026-12-26T10:20:20Z",
+  "released_at_cap": true,
+  "released_why": "review reached ten percent of the run's spend, or a film round reached it less the deck flow critic's reserve (owner, December 10th, 2026; reserve 2026-12-24)"
+ },
+ "final": {
+  "61bbffacef77fa355eda1bff7895afd08ac5d2b7941b6f92a78c9cb5dac3e340": {
+   "sha256": "61bbffacef77fa355eda1bff7895afd08ac5d2b7941b6f92a78c9cb5dac3e340",
+   "plan_sha": "5f2d76243571ed7640ae7564a74dee41cf7ec32d0fb08d44b9a19909a9e85e7c",
+   "voice_sha": "64a0e6c91d1c2bd128c9a647c926e0c3d113674c6be3b9deffd912cc047cc085",
+   "total": 0,
+   "hard_fails": [],
+   "cut_round": 1,
+   "at": "2026-12-26T10:28:30Z",
+   "released_at_cap": true,
+   "review_round": 3
+  },
+  "083f2ba9e03ab86a2cbc1831e86a5e85b49bfe566f82847f3e48789d13bee81e": {
+   "sha256": "083f2ba9e03ab86a2cbc1831e86a5e85b49bfe566f82847f3e48789d13bee81e",
+   "plan_sha": "5f2d76243571ed7640ae7564a74dee41cf7ec32d0fb08d44b9a19909a9e85e7c",
+   "voice_sha": "64a0e6c91d1c2bd128c9a647c926e0c3d113674c6be3b9deffd912cc047cc085",
+   "total": 0,
+   "hard_fails": [],
+   "cut_round": 1,
+   "at": "2026-12-26T10:28:30Z",
+   "released_at_cap": true,
+   "review_round": 3,
+   "variant": "square",
+   "film_sha256": "61bbffacef77fa355eda1bff7895afd08ac5d2b7941b6f92a78c9cb5dac3e340"
+  }
+ },
  "history": [
   {
    "at": "2026-12-26T06:36:51Z",
@@ -181,10 +220,58 @@
    "at": "2026-12-26T10:12:42Z",
    "round": "room",
    "event": "animatic measured"
+  },
+  {
+   "at": "2026-12-26T10:20:16Z",
+   "round": "room",
+   "event": "notes",
+   "role": "fact-checker",
+   "count": 0
+  },
+  {
+   "at": "2026-12-26T10:20:17Z",
+   "round": "room",
+   "event": "debated",
+   "accepted": false,
+   "notes": 0
+  },
+  {
+   "at": "2026-12-26T10:20:21Z",
+   "round": "render",
+   "event": "plan released: review reached ten percent of the run's spend, or a film round reached it less the deck flow critic's reserve (owner, December 10th, 2026; reserve 2026-12-24)",
+   "total": 78,
+   "hard": [],
+   "review_round": 2
+  },
+  {
+   "at": "2026-12-26T10:28:30Z",
+   "round": "passed",
+   "event": "released at the round cap: review reached ten percent of the run's spend, or a film round reached it less the deck flow critic's reserve (owner, December 10th, 2026; reserve 2026-12-24)",
+   "sha256": "61bbffacef77fa355eda1bff7895afd08ac5d2b7941b6f92a78c9cb5dac3e340",
+   "total": 0,
+   "hard": [],
+   "review_round": 3
   }
  ],
- "review_round": 1,
- "cuts": [],
+ "review_round": 3,
+ "cuts": [
+  {
+   "sha256": "61bbffacef77fa355eda1bff7895afd08ac5d2b7941b6f92a78c9cb5dac3e340",
+   "video": "out/2026-12-25/room/render/final.mp4",
+   "voice_only_sha256": null,
+   "voice_only": null,
+   "square_sha256": "083f2ba9e03ab86a2cbc1831e86a5e85b49bfe566f82847f3e48789d13bee81e",
+   "square": "out/2026-12-25/room/render/final_square.mp4",
+   "plan_sha": "5f2d76243571ed7640ae7564a74dee41cf7ec32d0fb08d44b9a19909a9e85e7c",
+   "voice_sha": "64a0e6c91d1c2bd128c9a647c926e0c3d113674c6be3b9deffd912cc047cc085",
+   "total": 0,
+   "hard_fails": [],
+   "cut_round": 1,
+   "review_round": 3,
+   "at": "2026-12-26T10:28:29Z",
+   "fixes": 1
+  }
+ ],
  "panel": "full",
  "voice_lines": 5,
  "notes_plan_sha": "5f2d76243571ed7640ae7564a74dee41cf7ec32d0fb08d44b9a19909a9e85e7c",
@@ -192,8 +279,8 @@
  "needs_replan": false,
  "panel_done": true,
  "director": "velocity-producer",
- "debate_plan_sha": "cfe5eaba10bfc00ac1f458587687d4ccbd615148e3ad4391caebbce592a6cfc6",
- "best_plan_total": 49,
+ "debate_plan_sha": "5f2d76243571ed7640ae7564a74dee41cf7ec32d0fb08d44b9a19909a9e85e7c",
+ "best_plan_total": 78,
  "look": 1,
  "revoices": 1
 }

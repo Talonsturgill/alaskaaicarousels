@@ -44,12 +44,13 @@ const V144Months: React.FC<Props> = ({shot, frame}) => {
       <path d={trace(X0, X0 + 15 * CW, (Y0 + Y1) / 2, frame)} stroke={GOLD} strokeWidth={4} fill="none" clipPath="url(#v144pen)" />
       <line x1={pen} y1={Y0 - 16} x2={pen} y2={Y1 + 16} stroke={PALE} strokeWidth={5} />
       <circle cx={pen} cy={(Y0 + Y1) / 2} r={10} fill={PALE} />
-      <text x={X0} y={970} fill={PALE} fontFamily={MONOF} fontSize={48}>MONTH 1</text>
-      <text x={X0 + 15 * CW} y={970} textAnchor="end" fill={GOLD} fontFamily={MONOF} fontSize={48} fontWeight={700}>MONTH 15</text>
+      <text x={X0} y={962} fill={PALE} fontFamily={MONOF} fontSize={48}>MONTH 1</text>
+      <text x={X0 + 15 * CW} y={962} textAnchor="end" fill={GOLD} fontFamily={MONOF} fontSize={48} fontWeight={700}>MONTH 15</text>
+      {/* the key number at 96 px (T5: 90 px or more), ABOUT at 52 px on the same baseline, the line spans x 171..853 */}
       <g opacity={Math.min(1, brk)} transform={`translate(0 ${lerp(30, 0, Math.min(1, brk))})`}>
-        <path d={`M${X0},1000 L${X0},1020 L${X0 + 15 * CW},1020 L${X0 + 15 * CW},1000`} stroke={GOLD} strokeWidth={6} fill="none" />
-        <text x={540} y={1092} textAnchor="middle" fill={GOLD} fontFamily={MONOF} fontSize={64} fontWeight={700}
-          stroke={HALO} strokeWidth={8} paintOrder="stroke">ABOUT 15 MONTHS</text>
+        <path d={`M${X0},982 L${X0},1000 L${X0 + 15 * CW},1000 L${X0 + 15 * CW},982`} stroke={GOLD} strokeWidth={6} fill="none" />
+        <text x={512} y={1100} textAnchor="middle" fill={GOLD} fontFamily={MONOF} fontWeight={700}
+          stroke={HALO} strokeWidth={8} paintOrder="stroke"><tspan fontSize={52}>ABOUT </tspan><tspan fontSize={96}>15 MONTHS</tspan></text>
       </g>
     </svg>
     <Tag />

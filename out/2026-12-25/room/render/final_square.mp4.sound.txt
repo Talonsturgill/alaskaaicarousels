@@ -1,0 +1,52 @@
+{
+ "check": "sound_check",
+ "version": 3,
+ "file": "out/2026-12-25/room/render/final_square.mp4",
+ "voice_only": false,
+ "verdict": "pass",
+ "failures": [],
+ "measurements": {
+  "seconds": 33.77,
+  "integrated_lufs": -15.9,
+  "lra": 3.3,
+  "true_peak_dbtp": -3.5,
+  "narrated": true,
+  "lufs_target": -16.0,
+  "short_term_max_lufs": -14.4,
+  "first_second_lufs": -17.5,
+  "first_1_5_seconds_lufs": -17.8,
+  "longest_silence_seconds": 0.0,
+  "voice_map": "voice stem",
+  "voiced_seconds": 30.22,
+  "voiced_span": [
+   0.18,
+   32.32
+  ],
+  "bed_first_80_lufs": -20.4,
+  "bed_last_20_lufs": -18.0,
+  "bed_jump_db": 2.3,
+  "bed_read_from": "quietest tenth",
+  "voice_stem_matched_seconds": 30.22,
+  "voice_lufs_while_speaking": -15.9,
+  "music_lufs_while_speaking": -38.1,
+  "voice_over_music_db": 22.2,
+  "music_in_pauses_lufs": -46.9,
+  "pause_music_under_voice_db": 31.0
+ },
+ "thresholds": {
+  "lufs": [
+   -17.0,
+   -15.0
+  ],
+  "max_true_peak": -1.0,
+  "first_second_min_lufs": -30.0,
+  "silence_lufs": -40.0,
+  "max_silence_seconds": 1.2,
+  "max_bed_jump_db": 6.0,
+  "voice_over_music_db": [
+   21.0,
+   26.0
+  ],
+  "pause_music_under_voice_db": 8.0
+ }
+}

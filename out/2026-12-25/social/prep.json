@@ -1,0 +1,17 @@
+{
+ "edition_id": "2026-12-25",
+ "prepared_at": "2026-12-26T10:45:00Z",
+ "route": {"profile": "alaska_ai", "facebook_pin": "2003130316607965 (matches)", "linkedin_pin": "urn:li:organization:117084989 (matches)", "accounts": "all 10 connected, none reauth (users.json)", "tiktok": "PUBLIC_TO_EVERYONE available", "state_before": "no claims for 2026-12-25"},
+ "connected": {"threads": "CONNECTED", "bluesky": "CONNECTED", "pinterest": "CONNECTED, brand board 257760847362320801, helper routes to Alaska Science and Ocean Tech 257760847362354037", "telegram": "CONNECTED", "discord": "NOT_CONNECTED (no Discord account on profile alaska_ai)"},
+ "deck_format": "video on every feed platform (square on linkedin, x, telegram; tall elsewhere), designed pin on pinterest",
+ "open_field": "REEL_TALL / REEL_SQUARE in 9 manifests; fill with fill_reel.py from the last section of out/2026-12-25/room/handoff.md",
+ "music": {"track_id": "airport_lounge", "credit": "Music \"Airport Lounge\" by Kevin MacLeod / Licensed under CC BY 4.0 / Trimmed and mixed for this video", "checked_against": "assets/reel/music/tracks.json (title Airport Lounge, artist Kevin MacLeod, licence CC BY 4.0)", "on": "every video body and the YouTube description; not Pinterest or the x_seg1 still"},
+ "alert": "none (no deadline, window or breaking item; September 2027 is a plan)",
+ "voice_mode": "false (voice_mode.py pick)",
+ "linkedin_mentions": "ran, exit 0, no registry organization named, plain caption",
+ "linkedin_first_comment": "The full story and every source we checked https://alaskaaihq.com/archive/2026-12-25/?c=li",
+ "pinterest": {"pin": "runs/2026-12-25/pinterest/pin-01.jpg (1000x1500, from slide-01 art layer)", "link": "https://alaskaaihq.com/archive/2026-12-25/"},
+ "x": {"anchor": "2026-12-26T21:00Z, rolling 24h 8 of 10 with it", "segment_1": "2026-12-26T16:45Z (slide 02), 9 of 10, send before 16:15Z or the helper skips it", "segments_2_3": "HELD by the X budget: with seg 2 the window reaches 10 of 10 (0 free), with seg 3 11", "evidence": "x_count.txt"},
+ "stories": "NOT_APPLICABLE (the deck posts no Story frames)",
+ "checks": {"caption_gate": "exit 0 on all 11 texts; linkedin fix: opening lines joined (helper applies)", "house_rules": "house_check.json, no problems", "x_series_check": "ok (anchor + seg 1)", "story_guard": "CLEAR on all (story_guard.txt; video copy checked with the animatic as stand-in media)", "dry_runs": "pinterest and x_seg1 real (dry_*.txt); the 9 video manifests copy-only with stand-in media, all exit 0", "platform_coverage": "edition exit 1 (no claims yet, expected)"}
+}

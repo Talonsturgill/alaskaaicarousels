@@ -185,3 +185,9 @@
 - docket_alerts: dry run "No alerts due", not run live (brief: no publishing). prune_runs applied (2026-11-25 apparatus, 2.4 MB).
 - Pushed tsturg/amazing-newton-00g0xc at 718d22f40. No PR opened (brief). run_state ship = in_progress until the PR.
 - Waits on the deck Reel: copying reel.json/reel files and room verdict into runs/2026-12-25, rebuilding docs (Our Latest Video) if the Reel feeds it, the PR + merge (Phase 12 step 5), Gmail draft (Phase 13), deck social delivery.
+## Phase 12 steps 1 to 4b (runner, Dec 26th)
+- machine_due exit 1 (not due, last pass 12-24). trend_check top offender Artwork craft 5/10: queued for the weekly pass (stated in automation_retro.md).
+- In-run fixes, commit b00df34f5 upgrade(2026-12-25): film_preflight --claims reads room brief.json and bare lists; run_cost review-room defaults to newest out/<date> with run_state; velocity.py owed/log --date; velocity_routine sign-off brief names the line 1 gate; PRODUCER_KIT --claims note. Self-tests pass; test_owner_rules 37 OK.
+- Queue: +4 new (script words vs pace, scoreless cut/cap release vs publish gate, resubmit after release, square stills index + ILLUSTRATION), raised voice_takes (3) and video_kit music (1), closed velocity owed. Four Reel files untouched.
+- ledger/upgrades.json +4 entries (commit b00df34f5) in c70878914; out+runs automation_retro.md; run_state upgrade done; cost.json 48f875a73 ($225.51, review 10.3 percent OVER cap). Pushed; checkpoint saved.
+- Next: Phase 12 step 5 (ledger_guard PASS now; rerun before merge), after the deck Reel lands in runs/.

@@ -79,6 +79,8 @@ const TREES: [number, number][] = [[-160, 120], [-60, 96], [40, 132], [118, 84],
   [625, 126], [720, 88], [812, 136], [905, 100], [985, 124], [1070, 92], [1160, 130], [1250, 100]];
 const LENS: [number, number, number][] = [];
 for (let i = 0; i < 34; i++) LENS.push([-300 + ((i * 263) % 1800), 905 + ((i * 97) % 520), 30 + ((i * 41) % 60)]);
+// s1b's close framing puts the permafrost line at screen y 1070, so it gets its own lit lenses just below it (screen y 1080..1095, x 480..1040)
+const LENS1B: [number, number, number][] = [[430, 892, 52], [545, 899, 40], [660, 893, 58], [770, 898, 44], [870, 892, 40]];
 const SPECK: [number, number][] = [];
 for (let i = 0; i < 40; i++) SPECK.push([-300 + ((i * 211) % 1800), 712 + ((i * 59) % 160)]);
 
@@ -136,7 +138,7 @@ const V144Ground: React.FC<Props> = ({shot, frame}) => {
   const thawX = Math.max(135, sX(130)), thawY = sY(545);
   const refX = sX(630), refY = sY(545);
   const triW = 36;
-  const pOff = id === 's5a' ? 112 : id === 's4a' ? 92 : 62;
+  const pOff = id === 's5a' ? 112 : id === 's4a' ? 92 : id === 's1b' ? 36 : 62;
   const sub = id !== 's4a'; // the band subtitles stay off the payoff shot so the swelled waves keep 30 px from every label
   return (
     <>
@@ -212,19 +214,32 @@ const V144Ground: React.FC<Props> = ({shot, frame}) => {
         {LENS.map(([x, y, w], i) => {
           // no ice lens within 30 px of the band labels or the caption card
           const yy = sY(y);
-          if ((yy > pT + pOff - 80 && yy < pT + pOff + (sub ? 92 : 32)) || yy > 1100 || (id === 's5a' && yy > 975)) return null;
+          if (id === 's4a' || (yy > pT + pOff - 80 && yy < pT + pOff + (sub ? 92 : 32)) || yy > 1100 || (id === 's5a' && yy > 975)) return null;
           return (
           <line key={i} x1={x} y1={y} x2={x + w} y2={y} stroke="#BFE3F2" strokeLinecap="round"
             strokeWidth={6} opacity={Math.min(1, 0.3 + 0.5 * glint + 0.7 * Math.exp(-(((x - glintX) / 140) ** 2)) * (glint > 0 && glint < 1 ? 1 : 0))} />
           );
         })}
+        {id === 's1b' && LENS1B.map(([x, y, w], i) => (
+          <line key={`b${i}`} x1={x} y1={y} x2={x + w} y2={y} stroke="#BFE3F2" strokeLinecap="round" strokeWidth={5}
+            opacity={Math.min(1, 0.3 + 0.5 * glint + 0.7 * Math.exp(-(((x - glintX) / 140) ** 2)) * (glint > 0 && glint < 1 ? 1 : 0))} />
+        ))}
         {/* seismic noise travelling through both layers, kept above the caption card (screen y 1080, so a wave sits wholly above it or is not drawn, never as loose crests) */}
-        <clipPath id="v144wclip"><rect x={-400} y={-400} width={1900} height={c.wy + (1080 - c.sy) / c.k + 400} /></clipPath>
+        <clipPath id="v144wclip"><rect x={-400} y={-400} width={1900} height={c.wy + ((id === 's4a' ? 1112 : 1080) - c.sy) / c.k + 400} /></clipPath>
         <g clipPath="url(#v144wclip)">
         <path d={wavePath(862, pos, lam, 18 * (1 + 0.8 * swell))} stroke={GOLD} strokeWidth={6 + 3 * swell} fill="none" opacity={0.75 + 0.25 * swell} />
-        <path d={wavePath(1060, pos2, 60, 22 * (1 + 0.6 * swell))} stroke={GOLD} strokeWidth={6 + 3 * swell} fill="none" opacity={0.75 + 0.25 * swell} />
+        {id !== 's4a' && <path d={wavePath(1060, pos2, 60, 22 * (1 + 0.6 * swell))} stroke={GOLD} strokeWidth={6 + 3 * swell} fill="none" opacity={0.75 + 0.25 * swell} />}
+        {/* s4a: the swell runs through both bands, so the permafrost band gets its own wave (screen y about 1065, between the label row and the caption) */}
+        {id === 's4a' && <path d={wavePath(1002, pos2, 60, 10 * (1 + 0.8 * swell))} stroke={GOLD} strokeWidth={5 + 3 * swell} fill="none" opacity={0.75 + 0.25 * swell} />}
         </g>
       </g></g>
+      {/* s4a: the noise source stays a small dim glow at the frame edge while the ground waves swell */}
+      {id === 's4a' && (
+        <g opacity={0.5 - 0.2 * swell}>
+          <circle cx={1052} cy={610} r={46} fill={GOLD} opacity={0.18} />
+          <circle cx={1052} cy={610} r={20} fill={GOLD} opacity={0.6} />
+        </g>
+      )}
       {/* labels, screen space, at least 48 px, inside x 130..895 */}
       {(id === 's1a' || id === 's5b') && <Label x={140} y={392} t="NEAR FAIRBANKS" size={52} bold />}
       {curveOn > 0 && (sY(490) - 186 > 376) && <Label x={subCx} y={sY(490) - 186} t="GEOMETRIC PHASE" o={curveOn} anchor="middle" bold />}
@@ -243,7 +258,7 @@ const V144Ground: React.FC<Props> = ({shot, frame}) => {
       {id === 's1c' && <g><Tri x={632} y={441} up={false} /><Label x={668} y={445} t="REFREEZE" bold /></g>}
       {inY(sT + 58) && <Label x={140} y={sT + 58} t="ACTIVE LAYER" size={52} bold />}
       {sub && inY(sT + 114) && <Label x={140} y={sT + 114} t="thaws and refreezes yearly" serif />}
-      {inY(pT + pOff) && <Label x={140} y={pT + pOff} t="PERMAFROST" size={52} bold />}
+      {inY(pT + pOff) && <Label x={140} y={pT + pOff} t="PERMAFROST" size={id === 's1b' ? 48 : 52} bold />}
       {sub && inY(pT + pOff + 56) && <Label x={140} y={pT + pOff + 56} t="stays frozen" serif />}
       {inY(pT + pOff) && id === 's4a' && <Label x={895} y={pT + pOff} t="SEISMIC NOISE" fill={GOLD} anchor="end" />}
       {payoff > 0 && (
@@ -259,9 +274,11 @@ const V144Ground: React.FC<Props> = ({shot, frame}) => {
         </g>
       )}
       {dateIn > 0 && (
-        <g opacity={Math.min(1, dateIn) * (1 - dateOut)} transform={`translate(540 ${580 - 40 * dateOut}) scale(${lerp(0.8, 1, Math.min(1, dateIn))})`}>
-          <rect x={-345} y={-64} width={690} height={92} rx={14} fill={GOLD} />
-          <text x={0} y={0} textAnchor="middle" fill={HALO} fontFamily={MONOF} fontSize={54} fontWeight={700}>UNTIL SEPTEMBER 2027</text>
+        <g opacity={Math.min(1, dateIn) * (1 - dateOut)} transform={`translate(512 ${580 - 40 * dateOut}) scale(${lerp(0.8, 1, Math.min(1, dateIn))})`}>
+          {/* the date at 92 px (T5: 90 px or more) on two lines, chip x 132..892 */}
+          <rect x={-380} y={-140} width={760} height={190} rx={16} fill={GOLD} />
+          <text x={0} y={-76} textAnchor="middle" fill={HALO} fontFamily={MONOF} fontSize={52} fontWeight={700}>UNTIL</text>
+          <text x={0} y={22} textAnchor="middle" fill={HALO} fontFamily={MONOF} fontSize={92} fontWeight={700} letterSpacing={-4}>SEPTEMBER 2027</text>
         </g>
       )}
     </svg>

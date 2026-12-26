@@ -1,0 +1,42 @@
+{
+ "check": "motion_check",
+ "version": 3,
+ "file": "out/2026-12-25/room/render/final.mp4",
+ "kind": "film",
+ "verdict": "pass",
+ "failures": [],
+ "measurements": {
+  "seconds_sampled": 34.0,
+  "samples": 68,
+  "mean_frame_change": 6.1,
+  "mean_change_after_pan_zoom": 6.6,
+  "cuts": 6,
+  "compositions": 7,
+  "composition_seconds": [
+   10.0,
+   4.0,
+   2.0,
+   4.0,
+   7.0,
+   1.5,
+   5.5
+  ],
+  "dominant_share": 0.294,
+  "live_motion_median": 0.0443,
+  "live_motion_mean": 0.0682,
+  "black_seconds": 0.0,
+  "opening_first_frame_black": false,
+  "opening_first_second_motion": 0.0435,
+  "opening_live_motion_median": 0.0332
+ },
+ "thresholds": {
+  "min_compositions": 3,
+  "min_shot_seconds": 1.5,
+  "max_dominant_share": 0.5,
+  "min_live_motion_median_film": 0.04,
+  "opening_seconds": 3.0,
+  "opening_first_second_min": 0.02,
+  "opening_live_motion_median_min": 0.03
+ },
+ "contact_sheet": "out/2026-12-25/room/render/final.mp4.sheet.jpg"
+}
