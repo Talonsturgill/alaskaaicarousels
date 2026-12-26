@@ -23,3 +23,10 @@
 - Step 5 preflight: ask_answers self-test clean, 15,639 bytes headroom; browser_suites mobile_docket_map + docket_ask PASS at run date.
 - Step 6 agency_watch (generated 2026-12-26T00:31Z): 0 candidates, 0 failed; agency_ai.json untouched.
 - OWED to next runner: Phase 3.5 step 1 (new decision items from this run's verified claims.json, once Phase 3 claims exist), then re-run step 5 preflights if docket changes; run_state docket left pending. Final site build stays Phase 11 (and 3.6 site build/signoff still owed).
+## Phase 2 closed, Phase 3 fact-checker brief written (runner 5)
+- freshness_gate scouts: PASS (science FULL 6/4, 2 lead-eligible; power, community FULL; maritime, field, policy EMPTY_DECLARED). No THIN, no re-brief, no top-up owed by the phase file.
+- Lead-eligible only: S1 Fairbanks permafrost seismic paper (Dec 20, AI element unconfirmed in the paper itself) and S2 NSF 2628482 UAF $459,185 (Dec 21, no AI element). Strongest AI stake (S3 MET Toolkit for AI emulators, Dec 14) is NOT lead-eligible. Phase 4 must weigh this; plan.md wants a real AI stake.
+- Velocity editions (Dec 26 date) need source_date on/after Dec 21: only S2 qualifies from tonight's sweep, so Phase 4.6 will need its own fresh sweep per prompts/velocity_routine.md.
+- Wrote out/2026-12-25/findings_merged.json (12 stories S1 to S12, tiers 1 to 3, Petersburg vote merged from 4 scouts as S7; excluded list with reasons) and briefs/3-claims-fact-checker-1.md (fact-checker writes out/2026-12-25/claims.json itself).
+- run_cost phase 3 marked; run_state research done, claims in_progress; checkpoint saved.
+- Next runner: Phase 3 from "Then run claims_check.py --date 2026-12-25" (fix schema per phase file), then Phase 3.5 step 1 (owed) and the rest of Phase 3.6.
