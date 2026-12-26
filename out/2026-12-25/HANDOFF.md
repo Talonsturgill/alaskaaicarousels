@@ -37,3 +37,9 @@
 - Phase 4: LEAD fairbanks-permafrost-seismic (C01 to C06, C07 background only). Runner-up uaf-nsf-aurora-titan3d. beat_weight printed aurora above (schools stake); overridden for no AI stake, dedupe exit 1 vs No.82, tangibility (selection.md). freshness PASS 5 days (edge), story_guard CLEAR all, dedupe exit 0. No secondaries. view_choices.json in runs/.
 - LOCKED for the room: the Dec 20 paper has no AI; ML is only the Feb 10th arXiv preprint (86 percent forest cover, not peer reviewed). C04 needs softening. Thin record (one primary source, 7 claims): 6 to 7 slides allowed, disclosed. No local stake claim exists, invent none.
 - Commit 918c983ed, checkpoint saved. Next: Phase 4.6 velocity lane (needs its own fresh sweep, source_date on/after Dec 21), then Phase 5 director's room.
+## Phase 5 step 1 briefs written (runner 7)
+- run_cost phase 5 marked. Social feedback: repo attached, read_social_feedback.py printed [] (unavailable): no experiment this week; archive writes runs/2026-12-25/social_feedback.json as [] (12-22, 12-23 also []).
+- Deck Reel room OPEN: director_room.py init 2026-12-25 --lane deck -> out/2026-12-25/room, round brief, cap 3. Next room step: producer writes brief.json from released claims and copy (after Phase 6), fact-checker signs.
+- Lenses (rotated off cartographer, which ran 12-22/23/24): 1 systems-illustrator, 2 field-documentarian, 3 editorial-essayist. Briefs out/2026-12-25/briefs/5-1-treatment-director-{1,2,3}.md.
+- treatment-director has Read only: main session saves each final markdown verbatim to out/2026-12-25/treatments/treatment-{1-systems-illustrator,2-field-documentarian,3-editorial-essayist}.md (folder exists).
+- Next runner: Phase 5 step 2 (judge, synthesize into selection.md), step 3 storyboard.md with CRAFT PLAN, step 4 dossier_check.py.
