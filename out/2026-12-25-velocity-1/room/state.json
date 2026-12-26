@@ -3,14 +3,22 @@
  "version": 1,
  "edition": "2026-12-25-velocity-1",
  "lane": "velocity",
- "round": "plan",
- "attempt": 1,
+ "round": "render",
+ "attempt": 3,
  "debate_round": 0,
  "cut_round": 0,
  "suspicious": false,
- "plan_sha": null,
- "voice_sha": "50c0b0b10bfd037ab6b577431024e75875f4b237607a4eda9aaccf1225a13e3c",
- "plan_verdict": null,
+ "plan_sha": "f94cefe56da3c26d6f3b5d87688d55f80d29fe525902ee46a5d9371381906618",
+ "voice_sha": "833a6194b8e5d0c2dfee27637dcdb42440cd7dd60af67fe2c707ddc02ece8b87",
+ "plan_verdict": {
+  "stage": "plan",
+  "pass": true,
+  "room_skipped": true,
+  "why": "owner, December 17th, 2026: velocity skips the animatic review",
+  "plan_sha": "f94cefe56da3c26d6f3b5d87688d55f80d29fe525902ee46a5d9371381906618",
+  "voice_sha": "833a6194b8e5d0c2dfee27637dcdb42440cd7dd60af67fe2c707ddc02ece8b87",
+  "at": "2026-12-26T07:50:26Z"
+ },
  "final": {},
  "history": [
   {
@@ -38,11 +46,72 @@
    "voice_sha": "50c0b0b10bfd037ab6b577431024e75875f4b237607a4eda9aaccf1225a13e3c",
    "seconds": 32.34,
    "notes": []
+  },
+  {
+   "at": "2026-12-26T07:33:51Z",
+   "round": "plan",
+   "event": "archived",
+   "why": "revoice: The locked takes_result.json carried the wrong take lengths (voice_takes job copies, not the cached takes deck_reel renders with), so video_kit prep refused every line; re-lock the same cached Sulafat takes with their true lengths and whisper word times. No new Gemini take.",
+   "to": "attempts/1"
+  },
+  {
+   "at": "2026-12-26T07:33:51Z",
+   "round": "voice",
+   "event": "revoiced",
+   "to": "voice",
+   "why": "The locked takes_result.json carried the wrong take lengths (voice_takes job copies, not the cached takes deck_reel renders with), so video_kit prep refused every line; re-lock the same cached Sulafat takes with their true lengths and whisper word times. No new Gemini take.",
+   "revoices": 1
+  },
+  {
+   "at": "2026-12-26T07:33:56Z",
+   "round": "plan",
+   "event": "voice locked",
+   "voice_sha": "54fd2a46fd2ee8a03f8970b8b69e8cd7e409d34e4528010b9289ff38d769813a",
+   "seconds": 32.87,
+   "notes": []
+  },
+  {
+   "at": "2026-12-26T07:35:21Z",
+   "round": "plan",
+   "event": "archived",
+   "why": "revoice: Same cached takes again: whisper word ends stopped short of each take's tail, so video_kit prep refused lines 1, 2, 4 and 6 (take ends past end_s plus 0.15). Re-lock with each line's last word ending at its take's tail. No new Gemini take.",
+   "to": "attempts/2"
+  },
+  {
+   "at": "2026-12-26T07:35:21Z",
+   "round": "voice",
+   "event": "revoiced",
+   "to": "voice",
+   "why": "Same cached takes again: whisper word ends stopped short of each take's tail, so video_kit prep refused lines 1, 2, 4 and 6 (take ends past end_s plus 0.15). Re-lock with each line's last word ending at its take's tail. No new Gemini take.",
+   "revoices": 2
+  },
+  {
+   "at": "2026-12-26T07:35:22Z",
+   "round": "plan",
+   "event": "voice locked",
+   "voice_sha": "833a6194b8e5d0c2dfee27637dcdb42440cd7dd60af67fe2c707ddc02ece8b87",
+   "seconds": 33.04,
+   "notes": []
+  },
+  {
+   "at": "2026-12-26T07:49:59Z",
+   "round": "animatic",
+   "event": "plan validated",
+   "plan_sha": "f94cefe56da3c26d6f3b5d87688d55f80d29fe525902ee46a5d9371381906618",
+   "scored_notes": 0
+  },
+  {
+   "at": "2026-12-26T07:50:26Z",
+   "round": "render",
+   "event": "animatic measured, renders without a room look (velocity)"
   }
  ],
  "review_round": 0,
  "cuts": [],
  "panel": "judge",
  "deadline_utc": "2026-12-26T10:10:30Z",
- "voice_lines": 6
+ "voice_lines": 6,
+ "revoices": 2,
+ "needs_replan": false,
+ "animatic_plan_sha": "f94cefe56da3c26d6f3b5d87688d55f80d29fe525902ee46a5d9371381906618"
 }

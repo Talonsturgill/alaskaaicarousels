@@ -1,0 +1,32 @@
+[
+ {
+  "at_s": 0.3,
+  "what": "pin drop on the locator map",
+  "kind": "drop",
+  "gain_db": -26.0
+ },
+ {
+  "at_s": 12.254,
+  "what": "box snap tick",
+  "kind": "tick",
+  "gain_db": -26.0
+ },
+ {
+  "at_s": 18.365,
+  "what": "needle stop pop",
+  "kind": "pop",
+  "gain_db": -26.0
+ },
+ {
+  "at_s": 22.165,
+  "what": "soft miss beep",
+  "kind": "beep",
+  "gain_db": -26.0
+ },
+ {
+  "at_s": 30.836,
+  "what": "date stamp hit",
+  "kind": "stamp",
+  "gain_db": -26.0
+ }
+]

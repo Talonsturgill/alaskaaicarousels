@@ -1,0 +1,721 @@
+{
+ "kind": "voice_timing",
+ "version": 1,
+ "voice_sha256": "728ae03d74c4d895342fb940509cb6cfef81e7b8b4b1d6c4da8647bcba63408c",
+ "locked_utc": "2026-12-26T07:29:40Z",
+ "voice": "Sulafat",
+ "narration_sha256": "410a1c7c2fbaf69562f88dc354a520abcade24a696d7aed569efca055e4aaaae",
+ "pauses": [
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.7
+ ],
+ "takes_sha256": "f80a47f2f328f783c7e4f5cc95cd950b02d422bfa818e728c0661468468d8530",
+ "lead_s": 0.15,
+ "gap_s": 0.3,
+ "method": "syllable_estimate",
+ "lines": [
+  {
+   "index": 0,
+   "text": "Nome, Alaska, thaw ponds from 2012 to 2023 were tracked as they emerged over permafrost.",
+   "start_s": 0.15,
+   "end_s": 7.23,
+   "take": "70aafb2cb88404262071.wav",
+   "seconds": 7.08
+  },
+  {
+   "index": 1,
+   "text": "So researchers trained a deep learning detector on minimal training data.",
+   "start_s": 7.53,
+   "end_s": 11.4,
+   "take": "bddcc242102beeda4c76.wav",
+   "seconds": 3.87
+  },
+  {
+   "index": 2,
+   "text": "Now it maps those ponds at thirty to fifty centimeter detail.",
+   "start_s": 11.7,
+   "end_s": 15.98,
+   "take": "7ba406e22251b5ed70b4.wav",
+   "seconds": 4.28
+  },
+  {
+   "index": 3,
+   "text": "Still, an F1 of zero point seven against zero point eight eight precision means it misses some ponds.",
+   "start_s": 16.28,
+   "end_s": 23.2,
+   "take": "f1dcaf3fc4120c3f3f70.wav",
+   "seconds": 6.92
+  },
+  {
+   "index": 4,
+   "text": "Yet the authors call this tracking crucial to mitigating Arctic infrastructure risk.",
+   "start_s": 23.5,
+   "end_s": 28.27,
+   "take": "74b1d469c15b410a64b8.wav",
+   "seconds": 4.77
+  },
+  {
+   "index": 5,
+   "text": "So the paper ran December 23rd in the Journal of Water and Climate Change.",
+   "start_s": 28.97,
+   "end_s": 33.51,
+   "take": "a116e7f711d6fca8d2a4.wav",
+   "seconds": 4.54
+  }
+ ],
+ "words": [
+  {
+   "w": "Nome",
+   "norm": "nome",
+   "start_s": 0.15,
+   "end_s": 0.386,
+   "line": 0,
+   "i": 0
+  },
+  {
+   "w": "Alaska",
+   "norm": "alaska",
+   "start_s": 0.504,
+   "end_s": 1.212,
+   "line": 0,
+   "i": 1
+  },
+  {
+   "w": "thaw",
+   "norm": "thaw",
+   "start_s": 1.33,
+   "end_s": 1.566,
+   "line": 0,
+   "i": 2
+  },
+  {
+   "w": "ponds",
+   "norm": "ponds",
+   "start_s": 1.566,
+   "end_s": 1.802,
+   "line": 0,
+   "i": 3
+  },
+  {
+   "w": "from",
+   "norm": "from",
+   "start_s": 1.802,
+   "end_s": 2.038,
+   "line": 0,
+   "i": 4
+  },
+  {
+   "w": "2012",
+   "norm": "2012",
+   "start_s": 2.038,
+   "end_s": 2.982,
+   "line": 0,
+   "i": 5
+  },
+  {
+   "w": "to",
+   "norm": "to",
+   "start_s": 2.982,
+   "end_s": 3.218,
+   "line": 0,
+   "i": 6
+  },
+  {
+   "w": "2023",
+   "norm": "2023",
+   "start_s": 3.218,
+   "end_s": 4.162,
+   "line": 0,
+   "i": 7
+  },
+  {
+   "w": "were",
+   "norm": "were",
+   "start_s": 4.162,
+   "end_s": 4.398,
+   "line": 0,
+   "i": 8
+  },
+  {
+   "w": "tracked",
+   "norm": "tracked",
+   "start_s": 4.398,
+   "end_s": 4.87,
+   "line": 0,
+   "i": 9
+  },
+  {
+   "w": "as",
+   "norm": "as",
+   "start_s": 4.87,
+   "end_s": 5.106,
+   "line": 0,
+   "i": 10
+  },
+  {
+   "w": "they",
+   "norm": "they",
+   "start_s": 5.106,
+   "end_s": 5.342,
+   "line": 0,
+   "i": 11
+  },
+  {
+   "w": "emerged",
+   "norm": "emerged",
+   "start_s": 5.342,
+   "end_s": 6.05,
+   "line": 0,
+   "i": 12
+  },
+  {
+   "w": "over",
+   "norm": "over",
+   "start_s": 6.05,
+   "end_s": 6.522,
+   "line": 0,
+   "i": 13
+  },
+  {
+   "w": "permafrost",
+   "norm": "permafrost",
+   "start_s": 6.522,
+   "end_s": 7.23,
+   "line": 0,
+   "i": 14
+  },
+  {
+   "w": "So",
+   "norm": "so",
+   "start_s": 7.53,
+   "end_s": 7.714,
+   "line": 1,
+   "i": 15
+  },
+  {
+   "w": "researchers",
+   "norm": "researchers",
+   "start_s": 7.714,
+   "end_s": 8.267,
+   "line": 1,
+   "i": 16
+  },
+  {
+   "w": "trained",
+   "norm": "trained",
+   "start_s": 8.267,
+   "end_s": 8.636,
+   "line": 1,
+   "i": 17
+  },
+  {
+   "w": "a",
+   "norm": "a",
+   "start_s": 8.636,
+   "end_s": 8.82,
+   "line": 1,
+   "i": 18
+  },
+  {
+   "w": "deep",
+   "norm": "deep",
+   "start_s": 8.82,
+   "end_s": 9.004,
+   "line": 1,
+   "i": 19
+  },
+  {
+   "w": "learning",
+   "norm": "learning",
+   "start_s": 9.004,
+   "end_s": 9.373,
+   "line": 1,
+   "i": 20
+  },
+  {
+   "w": "detector",
+   "norm": "detector",
+   "start_s": 9.373,
+   "end_s": 9.926,
+   "line": 1,
+   "i": 21
+  },
+  {
+   "w": "on",
+   "norm": "on",
+   "start_s": 9.926,
+   "end_s": 10.11,
+   "line": 1,
+   "i": 22
+  },
+  {
+   "w": "minimal",
+   "norm": "minimal",
+   "start_s": 10.11,
+   "end_s": 10.663,
+   "line": 1,
+   "i": 23
+  },
+  {
+   "w": "training",
+   "norm": "training",
+   "start_s": 10.663,
+   "end_s": 11.031,
+   "line": 1,
+   "i": 24
+  },
+  {
+   "w": "data",
+   "norm": "data",
+   "start_s": 11.031,
+   "end_s": 11.4,
+   "line": 1,
+   "i": 25
+  },
+  {
+   "w": "Now",
+   "norm": "now",
+   "start_s": 11.7,
+   "end_s": 11.952,
+   "line": 2,
+   "i": 26
+  },
+  {
+   "w": "it",
+   "norm": "it",
+   "start_s": 11.952,
+   "end_s": 12.204,
+   "line": 2,
+   "i": 27
+  },
+  {
+   "w": "maps",
+   "norm": "maps",
+   "start_s": 12.204,
+   "end_s": 12.455,
+   "line": 2,
+   "i": 28
+  },
+  {
+   "w": "those",
+   "norm": "those",
+   "start_s": 12.455,
+   "end_s": 12.707,
+   "line": 2,
+   "i": 29
+  },
+  {
+   "w": "ponds",
+   "norm": "ponds",
+   "start_s": 12.707,
+   "end_s": 12.959,
+   "line": 2,
+   "i": 30
+  },
+  {
+   "w": "at",
+   "norm": "at",
+   "start_s": 12.959,
+   "end_s": 13.211,
+   "line": 2,
+   "i": 31
+  },
+  {
+   "w": "thirty",
+   "norm": "thirty",
+   "start_s": 13.211,
+   "end_s": 13.714,
+   "line": 2,
+   "i": 32
+  },
+  {
+   "w": "to",
+   "norm": "to",
+   "start_s": 13.714,
+   "end_s": 13.966,
+   "line": 2,
+   "i": 33
+  },
+  {
+   "w": "fifty",
+   "norm": "fifty",
+   "start_s": 13.966,
+   "end_s": 14.469,
+   "line": 2,
+   "i": 34
+  },
+  {
+   "w": "centimeter",
+   "norm": "centimeter",
+   "start_s": 14.469,
+   "end_s": 15.476,
+   "line": 2,
+   "i": 35
+  },
+  {
+   "w": "detail",
+   "norm": "detail",
+   "start_s": 15.476,
+   "end_s": 15.98,
+   "line": 2,
+   "i": 36
+  },
+  {
+   "w": "Still",
+   "norm": "still",
+   "start_s": 16.28,
+   "end_s": 16.551,
+   "line": 3,
+   "i": 37
+  },
+  {
+   "w": "an",
+   "norm": "an",
+   "start_s": 16.687,
+   "end_s": 16.958,
+   "line": 3,
+   "i": 38
+  },
+  {
+   "w": "F1",
+   "norm": "f1",
+   "start_s": 16.958,
+   "end_s": 17.23,
+   "line": 3,
+   "i": 39
+  },
+  {
+   "w": "of",
+   "norm": "of",
+   "start_s": 17.23,
+   "end_s": 17.501,
+   "line": 3,
+   "i": 40
+  },
+  {
+   "w": "zero",
+   "norm": "zero",
+   "start_s": 17.501,
+   "end_s": 18.044,
+   "line": 3,
+   "i": 41
+  },
+  {
+   "w": "point",
+   "norm": "point",
+   "start_s": 18.044,
+   "end_s": 18.315,
+   "line": 3,
+   "i": 42
+  },
+  {
+   "w": "seven",
+   "norm": "seven",
+   "start_s": 18.315,
+   "end_s": 18.858,
+   "line": 3,
+   "i": 43
+  },
+  {
+   "w": "against",
+   "norm": "against",
+   "start_s": 18.858,
+   "end_s": 19.401,
+   "line": 3,
+   "i": 44
+  },
+  {
+   "w": "zero",
+   "norm": "zero",
+   "start_s": 19.401,
+   "end_s": 19.944,
+   "line": 3,
+   "i": 45
+  },
+  {
+   "w": "point",
+   "norm": "point",
+   "start_s": 19.944,
+   "end_s": 20.215,
+   "line": 3,
+   "i": 46
+  },
+  {
+   "w": "eight",
+   "norm": "eight",
+   "start_s": 20.215,
+   "end_s": 20.486,
+   "line": 3,
+   "i": 47
+  },
+  {
+   "w": "eight",
+   "norm": "eight",
+   "start_s": 20.486,
+   "end_s": 20.758,
+   "line": 3,
+   "i": 48
+  },
+  {
+   "w": "precision",
+   "norm": "precision",
+   "start_s": 20.758,
+   "end_s": 21.572,
+   "line": 3,
+   "i": 49
+  },
+  {
+   "w": "means",
+   "norm": "means",
+   "start_s": 21.572,
+   "end_s": 21.843,
+   "line": 3,
+   "i": 50
+  },
+  {
+   "w": "it",
+   "norm": "it",
+   "start_s": 21.843,
+   "end_s": 22.115,
+   "line": 3,
+   "i": 51
+  },
+  {
+   "w": "misses",
+   "norm": "misses",
+   "start_s": 22.115,
+   "end_s": 22.657,
+   "line": 3,
+   "i": 52
+  },
+  {
+   "w": "some",
+   "norm": "some",
+   "start_s": 22.657,
+   "end_s": 22.929,
+   "line": 3,
+   "i": 53
+  },
+  {
+   "w": "ponds",
+   "norm": "ponds",
+   "start_s": 22.929,
+   "end_s": 23.2,
+   "line": 3,
+   "i": 54
+  },
+  {
+   "w": "Yet",
+   "norm": "yet",
+   "start_s": 23.5,
+   "end_s": 23.717,
+   "line": 4,
+   "i": 55
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 23.717,
+   "end_s": 23.934,
+   "line": 4,
+   "i": 56
+  },
+  {
+   "w": "authors",
+   "norm": "authors",
+   "start_s": 23.934,
+   "end_s": 24.367,
+   "line": 4,
+   "i": 57
+  },
+  {
+   "w": "call",
+   "norm": "call",
+   "start_s": 24.367,
+   "end_s": 24.584,
+   "line": 4,
+   "i": 58
+  },
+  {
+   "w": "this",
+   "norm": "this",
+   "start_s": 24.584,
+   "end_s": 24.801,
+   "line": 4,
+   "i": 59
+  },
+  {
+   "w": "tracking",
+   "norm": "tracking",
+   "start_s": 24.801,
+   "end_s": 25.235,
+   "line": 4,
+   "i": 60
+  },
+  {
+   "w": "crucial",
+   "norm": "crucial",
+   "start_s": 25.235,
+   "end_s": 25.668,
+   "line": 4,
+   "i": 61
+  },
+  {
+   "w": "to",
+   "norm": "to",
+   "start_s": 25.668,
+   "end_s": 25.885,
+   "line": 4,
+   "i": 62
+  },
+  {
+   "w": "mitigating",
+   "norm": "mitigating",
+   "start_s": 25.885,
+   "end_s": 26.752,
+   "line": 4,
+   "i": 63
+  },
+  {
+   "w": "Arctic",
+   "norm": "arctic",
+   "start_s": 26.752,
+   "end_s": 27.186,
+   "line": 4,
+   "i": 64
+  },
+  {
+   "w": "infrastructure",
+   "norm": "infrastructure",
+   "start_s": 27.186,
+   "end_s": 28.053,
+   "line": 4,
+   "i": 65
+  },
+  {
+   "w": "risk",
+   "norm": "risk",
+   "start_s": 28.053,
+   "end_s": 28.27,
+   "line": 4,
+   "i": 66
+  },
+  {
+   "w": "So",
+   "norm": "so",
+   "start_s": 28.97,
+   "end_s": 29.197,
+   "line": 5,
+   "i": 67
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 29.197,
+   "end_s": 29.424,
+   "line": 5,
+   "i": 68
+  },
+  {
+   "w": "paper",
+   "norm": "paper",
+   "start_s": 29.424,
+   "end_s": 29.878,
+   "line": 5,
+   "i": 69
+  },
+  {
+   "w": "ran",
+   "norm": "ran",
+   "start_s": 29.878,
+   "end_s": 30.105,
+   "line": 5,
+   "i": 70
+  },
+  {
+   "w": "December",
+   "norm": "december",
+   "start_s": 30.105,
+   "end_s": 30.786,
+   "line": 5,
+   "i": 71
+  },
+  {
+   "w": "23rd",
+   "norm": "23rd",
+   "start_s": 30.786,
+   "end_s": 31.013,
+   "line": 5,
+   "i": 72
+  },
+  {
+   "w": "in",
+   "norm": "in",
+   "start_s": 31.013,
+   "end_s": 31.24,
+   "line": 5,
+   "i": 73
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 31.24,
+   "end_s": 31.467,
+   "line": 5,
+   "i": 74
+  },
+  {
+   "w": "Journal",
+   "norm": "journal",
+   "start_s": 31.467,
+   "end_s": 31.921,
+   "line": 5,
+   "i": 75
+  },
+  {
+   "w": "of",
+   "norm": "of",
+   "start_s": 31.921,
+   "end_s": 32.148,
+   "line": 5,
+   "i": 76
+  },
+  {
+   "w": "Water",
+   "norm": "water",
+   "start_s": 32.148,
+   "end_s": 32.602,
+   "line": 5,
+   "i": 77
+  },
+  {
+   "w": "and",
+   "norm": "and",
+   "start_s": 32.602,
+   "end_s": 32.829,
+   "line": 5,
+   "i": 78
+  },
+  {
+   "w": "Climate",
+   "norm": "climate",
+   "start_s": 32.829,
+   "end_s": 33.283,
+   "line": 5,
+   "i": 79
+  },
+  {
+   "w": "Change",
+   "norm": "change",
+   "start_s": 33.283,
+   "end_s": 33.51,
+   "line": 5,
+   "i": 80
+  }
+ ],
+ "length_s": 33.51
+}

@@ -1,0 +1,248 @@
+{
+ "scenes": {
+  "doc": {
+   "set": "office",
+   "set_args": {},
+   "actors": [],
+   "props": [
+    {
+     "id": "n",
+     "type": "notice",
+     "x": 540,
+     "y": 600,
+     "args": {
+      "ref": "memo",
+      "title": "memo",
+      "subtitle": "",
+      "rows": [
+       "a"
+      ]
+     }
+    }
+   ],
+   "events": [
+    {
+     "prop": "n",
+     "act": "highlight",
+     "at": {
+      "line": "l1",
+      "word": "alaska"
+     },
+     "args": {
+      "row": 0
+     }
+    },
+    {
+     "prop": "n",
+     "act": "highlight",
+     "at": {
+      "line": "l1",
+      "word": "white"
+     },
+     "args": {
+      "row": 0
+     }
+    },
+    {
+     "prop": "n",
+     "act": "highlight",
+     "at": {
+      "line": "l2",
+      "word": "december"
+     },
+     "args": {
+      "row": 0
+     }
+    },
+    {
+     "prop": "n",
+     "act": "highlight",
+     "at": {
+      "line": "l2",
+      "word": "agencies"
+     },
+     "args": {
+      "row": 0
+     }
+    },
+    {
+     "prop": "n",
+     "act": "highlight",
+     "at": {
+      "line": "l2",
+      "word": "enforce"
+     },
+     "args": {
+      "row": 0
+     }
+    },
+    {
+     "prop": "n",
+     "act": "highlight",
+     "at": {
+      "line": "l3",
+      "word": "four"
+     },
+     "args": {
+      "row": 0
+     }
+    },
+    {
+     "prop": "n",
+     "act": "highlight",
+     "at": {
+      "line": "l3",
+      "word": "harms"
+     },
+     "args": {
+      "row": 0
+     }
+    },
+    {
+     "prop": "n",
+     "act": "highlight",
+     "at": {
+      "line": "l4",
+      "word": "cites"
+     },
+     "args": {
+      "row": 0
+     }
+    },
+    {
+     "prop": "n",
+     "act": "highlight",
+     "at": {
+      "line": "l4",
+      "word": "army"
+     },
+     "args": {
+      "row": 0
+     }
+    },
+    {
+     "prop": "n",
+     "act": "highlight",
+     "at": {
+      "line": "l5",
+      "word": "no"
+     },
+     "args": {
+      "row": 0
+     }
+    },
+    {
+     "prop": "n",
+     "act": "highlight",
+     "at": {
+      "line": "l5",
+      "word": "united"
+     },
+     "args": {
+      "row": 0
+     }
+    },
+    {
+     "prop": "n",
+     "act": "highlight",
+     "at": {
+      "line": "l5",
+      "word": "states",
+      "offset_s": 0.28
+     },
+     "args": {
+      "row": 0
+     }
+    },
+    {
+     "prop": "n",
+     "act": "highlight",
+     "at": {
+      "line": "l6",
+      "word": "unavailable"
+     },
+     "args": {
+      "row": 0
+     }
+    },
+    {
+     "prop": "n",
+     "act": "highlight",
+     "at": {
+      "line": "l6",
+      "word": "tribal"
+     },
+     "args": {
+      "row": 0
+     }
+    }
+   ]
+  }
+ },
+ "shots": {
+  "s1a": {
+   "scene": "doc",
+   "component": "V3Memo"
+  },
+  "s1b": {
+   "scene": "doc",
+   "component": "V3Memo"
+  },
+  "s2a": {
+   "scene": "doc",
+   "component": "V3Memo"
+  },
+  "s2b0": {
+   "scene": "doc",
+   "component": "V3Memo"
+  },
+  "s2b": {
+   "scene": "doc",
+   "component": "V3Memo"
+  },
+  "s3a": {
+   "scene": "doc",
+   "component": "V3Memo"
+  },
+  "s3b": {
+   "scene": "doc",
+   "component": "V3Memo"
+  },
+  "s4a": {
+   "scene": "doc",
+   "component": "V3Memo"
+  },
+  "s4b": {
+   "scene": "doc",
+   "component": "V3Memo"
+  },
+  "s5a": {
+   "scene": "doc",
+   "component": "V3Memo"
+  },
+  "s5b": {
+   "scene": "doc",
+   "component": "V3Memo"
+  },
+  "s5c": {
+   "scene": "doc",
+   "component": "V3Memo"
+  },
+  "s6a": {
+   "scene": "doc",
+   "component": "V3Memo"
+  },
+  "s6b": {
+   "scene": "doc",
+   "component": "V3Memo"
+  }
+ },
+ "captions": true,
+ "tag": "",
+ "grade": {
+  "warmth": 0.02,
+  "vignette": 0.45,
+  "grain": 0.04,
+  "bloom": 0.15
+ }
+}

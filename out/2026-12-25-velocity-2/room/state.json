@@ -3,13 +3,13 @@
  "version": 1,
  "edition": "2026-12-25-velocity-2",
  "lane": "velocity",
- "round": "voice",
+ "round": "plan",
  "attempt": 1,
  "debate_round": 0,
  "cut_round": 0,
  "suspicious": false,
  "plan_sha": null,
- "voice_sha": null,
+ "voice_sha": "728ae03d74c4d895342fb940509cb6cfef81e7b8b4b1d6c4da8647bcba63408c",
  "plan_verdict": null,
  "final": {},
  "history": [
@@ -30,10 +30,21 @@
    "round": "voice",
    "event": "beats broken",
    "beats": 6
+  },
+  {
+   "at": "2026-12-26T07:29:40Z",
+   "round": "plan",
+   "event": "voice locked",
+   "voice_sha": "728ae03d74c4d895342fb940509cb6cfef81e7b8b4b1d6c4da8647bcba63408c",
+   "seconds": 33.51,
+   "notes": [
+    "locked over budget: A11: the takes read at 146 words a minute; the voice locks only at 160 to 185. Voice the lines again (reel_voice asks for about 170), never time-stretch"
+   ]
   }
  ],
  "review_round": 0,
  "cuts": [],
  "panel": "judge",
- "deadline_utc": "2026-12-26T10:10:30Z"
+ "deadline_utc": "2026-12-26T10:10:30Z",
+ "voice_lines": 6
 }

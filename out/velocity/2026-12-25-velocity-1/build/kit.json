@@ -1,0 +1,188 @@
+{
+ "scenes": {
+  "film": {
+   "set": "office",
+   "set_args": {},
+   "actors": [],
+   "props": [
+    {
+     "id": "cue",
+     "type": "chip",
+     "x": -900,
+     "y": -900,
+     "args": {
+      "text": "cue"
+     }
+    }
+   ],
+   "events": [
+    {
+     "prop": "cue",
+     "act": "show",
+     "at": {
+      "line": "l1",
+      "word": "violations"
+     }
+    },
+    {
+     "prop": "cue",
+     "act": "show",
+     "at": {
+      "line": "l1",
+      "word": "fail"
+     }
+    },
+    {
+     "prop": "cue",
+     "act": "show",
+     "at": {
+      "line": "l1",
+      "word": "23rd"
+     }
+    },
+    {
+     "prop": "cue",
+     "act": "show",
+     "at": {
+      "line": "l2",
+      "word": "recorded"
+     }
+    },
+    {
+     "prop": "cue",
+     "act": "show",
+     "at": {
+      "line": "l2",
+      "word": "human"
+     }
+    },
+    {
+     "prop": "cue",
+     "act": "show",
+     "at": {
+      "line": "l3",
+      "word": "photo"
+     }
+    },
+    {
+     "prop": "cue",
+     "act": "show",
+     "at": {
+      "line": "l3",
+      "word": "answer"
+     }
+    },
+    {
+     "prop": "cue",
+     "act": "show",
+     "at": {
+      "line": "l4",
+      "word": "still"
+     }
+    },
+    {
+     "prop": "cue",
+     "act": "show",
+     "at": {
+      "line": "l4",
+      "word": "review"
+     }
+    },
+    {
+     "prop": "cue",
+     "act": "show",
+     "at": {
+      "line": "l5",
+      "word": "counts"
+     }
+    },
+    {
+     "prop": "cue",
+     "act": "show",
+     "at": {
+      "line": "l5",
+      "word": "five"
+     }
+    },
+    {
+     "prop": "cue",
+     "act": "show",
+     "at": {
+      "line": "l6",
+      "word": "step"
+     }
+    },
+    {
+     "prop": "cue",
+     "act": "show",
+     "at": {
+      "line": "l6",
+      "word": "4th"
+     }
+    }
+   ]
+  }
+ },
+ "shots": {
+  "s1a": {
+   "scene": "film",
+   "component": "V1Film"
+  },
+  "s1b": {
+   "scene": "film",
+   "component": "V1Film"
+  },
+  "s1c": {
+   "scene": "film",
+   "component": "V1Film"
+  },
+  "s2a": {
+   "scene": "film",
+   "component": "V1Film"
+  },
+  "s2b": {
+   "scene": "film",
+   "component": "V1Film"
+  },
+  "s3a": {
+   "scene": "film",
+   "component": "V1Film"
+  },
+  "s3b": {
+   "scene": "film",
+   "component": "V1Film"
+  },
+  "s4a": {
+   "scene": "film",
+   "component": "V1Film"
+  },
+  "s4b": {
+   "scene": "film",
+   "component": "V1Film"
+  },
+  "s5a": {
+   "scene": "film",
+   "component": "V1Film"
+  },
+  "s5b": {
+   "scene": "film",
+   "component": "V1Film"
+  },
+  "s6a": {
+   "scene": "film",
+   "component": "V1Film"
+  },
+  "s6b": {
+   "scene": "film",
+   "component": "V1Film"
+  }
+ },
+ "captions": false,
+ "tag": "ILLUSTRATION",
+ "grade": {
+  "warmth": 0.05,
+  "vignette": 0.45,
+  "grain": 0.04,
+  "bloom": 0.35
+ }
+}

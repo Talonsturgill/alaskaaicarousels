@@ -1,0 +1,79 @@
+{
+ "producer": "velocity-producer-script",
+ "proposition": "An update to Alaska's at-home DMV test bid says the watching is mostly AI and two violations fail you, but a person can review a disqualification.",
+ "viewer": "An Alaskan who will take or has taken a DMV driver, motorcycle or alcohol awareness knowledge test at home, scrolling LinkedIn or Facebook.",
+ "payoff_frame": "The test strip's second red flag closes into a dotted loop back to a single human reviewer, then the strip resolves onto a calendar page reading January 4th, 2027 with the bid stamp.",
+ "mandatories": [
+  "Say it is an update (Amendment One, December 23rd)",
+  "'can review', never will or must",
+  "Never face matching, facial recognition or facial",
+  "No accuracy figure claim quoted to the state",
+  "9,645 tests 'in 2026', never all of 2026",
+  "Bids due January 4th, 2027"
+ ],
+ "target_runtime_s": 32,
+ "claims": [
+  {
+   "id": "C01",
+   "text": "The Alaska Department of Administration issued Amendment One to DMV bid ITB 2027-0200-0183 on December 23rd.",
+   "source_url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=165958",
+   "quote": "THIS IS NOT AN ORDER DATE AMENDMENT ISSUED: December 23, 2026"
+  },
+  {
+   "id": "C03",
+   "text": "The amendment says a photograph is taken every 25 to 30 seconds during the test.",
+   "source_url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=165958",
+   "quote": "Every 25 to 30 seconds, a photograph is taken."
+  },
+  {
+   "id": "C04",
+   "text": "A home test taker gets a warning after the first violation and fails automatically on the second.",
+   "source_url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=165958",
+   "quote": "The Home Applicant will receive a warning after the first violation, and then the second violation is an automatic failure."
+  },
+  {
+   "id": "C06",
+   "text": "The state described the monitoring as more AI recorded than watched by a human.",
+   "source_url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=165958",
+   "quote": "It's more AI recorded versus a human person"
+  },
+  {
+   "id": "C07",
+   "text": "When a home test taker is disqualified, a person can review the test for the reason.",
+   "source_url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=165958",
+   "quote": "a person can then go review the test for the reason the Home Applicant was disqualified"
+  },
+  {
+   "id": "C10",
+   "text": "The amendment counts 9,645 online knowledge tests in 2026.",
+   "source_url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=165958",
+   "quote": "2026 7,031 1,432 1,182 9,645"
+  },
+  {
+   "id": "C14",
+   "text": "Bids are now due by 2 p.m. Alaska Time on January 4th, 2027.",
+   "source_url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=165958",
+   "quote": "Bids must be received no later than 2:00:00 PM Alaska Time on January 4, 2027."
+  },
+  {
+   "id": "C15",
+   "text": "The old bid deadline was December 29th.",
+   "source_url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=165958",
+   "quote": "REMOVE: Bids must be received no later than 2:00:00 PM Alaska Time on December 29, 2026."
+  }
+ ],
+ "fact_check": {
+  "by": "fact-checker",
+  "signed": [
+   "C01",
+   "C03",
+   "C04",
+   "C06",
+   "C07",
+   "C10",
+   "C14",
+   "C15"
+  ],
+  "open_flags": []
+ }
+}

@@ -1,10 +1,10 @@
 {
  "lines": [
   "Nome, Alaska, thaw ponds from 2012 to 2023 were tracked as they emerged over permafrost.",
-  "So researchers trained a deep learning detector in ArcGIS Pro on minimal training data.",
-  "Now it maps those ponds at thirty to fifty centimeter detail, watching new ones emerge.",
-  "Still, an F1 of zero point seven against zero point eight eight precision means it misses ponds.",
-  "Yet the authors call this tracking a crucial aspect of mitigating infrastructure risk in Arctic regions.",
+  "So researchers trained a deep learning detector on minimal training data.",
+  "Now it maps those ponds at thirty to fifty centimeter detail.",
+  "Still, an F1 of zero point seven against zero point eight eight precision means it misses some ponds.",
+  "Yet the authors call this tracking crucial to mitigating Arctic infrastructure risk.",
   "So the paper ran December 23rd in the Journal of Water and Climate Change."
  ],
  "hook_options": [
@@ -24,14 +24,15 @@
  ],
  "fact_check": {
   "by": "fact-checker",
-  "lines_sha256": "5bf63afad37d5fccaa69a35db8197e816ec459b2b44c169e72a4be8577f3f913",
+  "lines_sha256": "410a1c7c2fbaf69562f88dc354a520abcade24a696d7aed569efca055e4aaaae",
   "open_flags": []
  },
  "voice": "Sulafat",
  "pronunciations": {
   "Nome": "nohm",
   "ArcGIS": "arc G I S",
-  "F1": "F one"
+  "F1": "F one",
+  "ponds": "pahndz"
  },
  "claims_per_line": [
   [
@@ -44,8 +45,7 @@
    "C03"
   ],
   [
-   "C07",
-   "C06"
+   "C07"
   ],
   [
    "C08",

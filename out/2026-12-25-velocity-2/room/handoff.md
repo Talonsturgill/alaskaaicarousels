@@ -95,3 +95,14 @@ Do not reword a line. If one must change, stop and say so in the handoff.
 
 ## Gemini takes left
 11 of 18 for this post, 35 of 60 for the run.
+
+
+## SHORTENED SIGNED LINES. These replace every earlier list and proposal in this file
+Sign-off: /home/user/alaskaaicarousels/out/2026-12-25/briefs/results/velocity_v2_short_sign.json, sha 410a1c7c2fbaf69562f88dc354a520abcade24a696d7aed569efca055e4aaaae. Already in narration.json.
+1. Nome, Alaska, thaw ponds from 2012 to 2023 were tracked as they emerged over permafrost.
+2. So researchers trained a deep learning detector on minimal training data.
+3. Now it maps those ponds at thirty to fifty centimeter detail.
+4. Still, an F1 of zero point seven against zero point eight eight precision means it misses some ponds.
+5. Yet the authors call this tracking crucial to mitigating Arctic infrastructure risk.
+6. So the paper ran December 23rd in the Journal of Water and Climate Change.
+Voice once (changed lines only are paid) and submit. If A11 alone still refuses: one `revoice` is allowed inside the post's 18 takes. Never time-stretch, never reword.

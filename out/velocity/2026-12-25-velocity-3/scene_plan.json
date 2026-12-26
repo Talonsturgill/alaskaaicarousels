@@ -1,0 +1,987 @@
+{
+ "film_id": "2026-12-25-velocity-3-film",
+ "edition": "2026-12-25-velocity-3",
+ "fps": 30,
+ "proposition": "A White House memo on enforcing existing law against AI harms cites one Alaska guilty plea in footnote 7, creates no enforceable right, and points to state, local and tribal partners when federal options fail.",
+ "payoff_frame": "Page nine's state, local and tribal partners sentence ruled in red, footnote 7's boxed Alaska case number still on the page beneath. Document only.",
+ "hook_question": "Which Alaska case is in a White House memo, and why?",
+ "hook_answered_at_s": 16.224,
+ "voice": {
+  "sha256": "c64a47cc142f145ad18165652eeeb58278bf71a07ca7ad74b2775f571b726937",
+  "timing": "out/2026-12-25-velocity-3/room/voice_timing.json",
+  "lead_s": 0.15,
+  "gap_s": 0.3
+ },
+ "stake": {
+  "words": "Alaska case",
+  "on_screen_s": 0.34,
+  "shot_id": "s1a"
+ },
+ "protagonist": {
+  "cast_id": "memo",
+  "named_in_line": "l1",
+  "objective": "tell agencies to enforce existing law against AI harms, with an Alaska case as its citation",
+  "obstacle": "it creates no enforceable right and leans on state, local and tribal partners when federal options fail"
+ },
+ "cast": [
+  {
+   "cast_id": "memo",
+   "role": "protagonist document, the White House memo, shown only as paper and type",
+   "named_in_line": "l1",
+   "named_words": "White House memo"
+  }
+ ],
+ "beats": [
+  {
+   "beat_id": "b1",
+   "summary": "An 18 page White House memo addressed to federal agency heads cites one District of Alaska case in footnote 7, after a North Carolina case.",
+   "link_to_next": "THEREFORE",
+   "lines": [
+    {
+     "line_id": "l1",
+     "text": "One Alaska case is in a White House memo, footnote seven.",
+     "start_s": 0.15,
+     "end_s": 3.28,
+     "shots": [
+      {
+       "shot_id": "s1a",
+       "start_s": 0.0,
+       "duration_s": 1.35,
+       "purpose": "Name the Alaska case in the document itself before anything else",
+       "what_the_viewer_sees": "Two memo sheets on a dark desk: page with the partners sentence on top, the footnote 7 strip beneath, a red rule drawing under D. Alaska",
+       "what_it_adds_beyond_the_words": "District court caption and the case number in the footnote's own type",
+       "action": {
+        "who": "red ink rule",
+        "verb": "underlines D. Alaska",
+        "peak_s": 0.34,
+        "peak_word": "alaska"
+       },
+       "characters": [
+        {
+         "cast_id": "memo",
+         "acts_on_words": "alaska",
+         "verb": "underlines D. Alaska",
+         "peak_s": 0.34,
+         "objective": "put its own words in front of the viewer",
+         "obstacle": "one footnote line is easy to miss in eighteen pages",
+         "entrance": "E1",
+         "entrance_why": "the memo is on the desk in every frame; it never walks in"
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "stake",
+         "carries_words": "Alaska case",
+         "text_on_screen": "D. ALASKA"
+        },
+        {
+         "id": "caseno",
+         "carries_words": "case",
+         "text_on_screen": "No. 3:24-cr-00091-SLG-KFR"
+        }
+       ],
+       "camera": {
+        "angle": "medium",
+        "move": "slow creep in",
+        "motivated_by": "the eye goes to the one Alaska line on the page",
+        "easing": "standard"
+       },
+       "carry_into_next_cut": "the red rule under D. Alaska carries into the full stack of pages",
+       "transition": "cut",
+       "sound": [],
+       "caption_chunk": "One Alaska case",
+       "framing": "medium",
+       "scene": "stack"
+      },
+      {
+       "shot_id": "s1b",
+       "start_s": 1.35,
+       "duration_s": 2.25,
+       "purpose": "Scale the memo and point to footnote seven inside it",
+       "what_the_viewer_sees": "The memo's sheets fan open like a hand of cards, the top sheet's FROM and TO header readable, a red tab flags footnote 7",
+       "what_it_adds_beyond_the_words": "Eighteen pages and the sender line Super Intelligence Force, words the voice drops",
+       "action": {
+        "who": "eighteen memo sheets",
+        "verb": "fan open across the desk",
+        "peak_s": 1.668,
+        "peak_word": "white"
+       },
+       "characters": [
+        {
+         "cast_id": "memo",
+         "acts_on_words": "white",
+         "verb": "fan open across the desk",
+         "peak_s": 1.668,
+         "objective": "put its own words in front of the viewer",
+         "obstacle": "one footnote line is easy to miss in eighteen pages",
+         "entrance": "E1",
+         "entrance_why": "the memo is on the desk in every frame; it never walks in"
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "pages",
+         "carries_words": "memo",
+         "text_on_screen": "18 PAGES",
+         "at_s": 2.047
+        },
+        {
+         "id": "fn7",
+         "carries_words": "footnote seven",
+         "text_on_screen": "FOOTNOTE 7",
+         "at_s": 2.901
+        }
+       ],
+       "camera": {
+        "angle": "wide",
+        "move": "slow pull back",
+        "motivated_by": "pulling back shows how big the memo is around one footnote",
+        "easing": "standard"
+       },
+       "carry_into_next_cut": "the fanned memo hands over to the reporting dateline",
+       "transition": "cut",
+       "sound": [
+        {
+         "type": "sfx",
+         "kind": "paper",
+         "what": "paper sheets fanning",
+         "at_s": 1.668,
+         "why": "the pages physically fan open on White House",
+         "gain_db": -28
+        }
+       ],
+       "caption_chunk": "in a White House memo, footnote 7",
+       "framing": "wide",
+       "scene": "fan"
+      }
+     ],
+     "accent_word": "alaska",
+     "accent_word_s": 0.34,
+     "claim_ids": [
+      "C12"
+     ]
+    }
+   ]
+  },
+  {
+   "beat_id": "b2",
+   "summary": "So on December 22nd, as Government Executive and AP report, agency heads were told the relevant agencies will vigorously enforce existing federal law.",
+   "link_to_next": "THEREFORE",
+   "lines": [
+    {
+     "line_id": "l2",
+     "text": "So the memo, reported December twenty second, says relevant agencies will enforce existing law.",
+     "start_s": 3.58,
+     "end_s": 9.51,
+     "shots": [
+      {
+       "shot_id": "s2a",
+       "start_s": 3.6,
+       "duration_s": 3.15,
+       "purpose": "Date the memo honestly from the reporting, not from the page",
+       "what_the_viewer_sees": "Two newsprint mastheads, Government Executive and The Associated Press, take a red DECEMBER 22ND stamp, then a small note says the PDF prints no date",
+       "what_it_adds_beyond_the_words": "Which outlets carried the date, and that the memo PDF itself prints none",
+       "action": {
+        "who": "red date stamp",
+        "verb": "strikes December 22nd onto the clippings",
+        "peak_s": 5.114,
+        "peak_word": "december"
+       },
+       "characters": [
+        {
+         "cast_id": "memo",
+         "acts_on_words": "december",
+         "verb": "strikes December 22nd onto the clippings",
+         "peak_s": 5.114,
+         "objective": "put its own words in front of the viewer",
+         "obstacle": "one footnote line is easy to miss in eighteen pages",
+         "entrance": "E1",
+         "entrance_why": "the memo is on the desk in every frame; it never walks in"
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "date",
+         "carries_words": "December twenty second",
+         "text_on_screen": "DECEMBER 22ND"
+        },
+        {
+         "id": "nodate",
+         "carries_words": "reported",
+         "text_on_screen": "THE MEMO PDF PRINTS NO DATE",
+         "at_s": 6.136
+        }
+       ],
+       "camera": {
+        "angle": "insert",
+        "move": "slow push",
+        "motivated_by": "the push follows the date stamp as it lands",
+        "easing": "standard"
+       },
+       "carry_into_next_cut": "the red ink of the stamp carries to the red rule on page one",
+       "transition": "J cut",
+       "sound": [
+        {
+         "type": "sfx",
+         "kind": "stamp",
+         "what": "soft rubber stamp",
+         "at_s": 5.114,
+         "why": "the date stamp strikes the clipping",
+         "gain_db": -30
+        }
+       ],
+       "caption_chunk": "So the memo, reported December 22nd",
+       "framing": "insert",
+       "scene": "dateline",
+       "hold": "held 3.2 s so both mastheads and the no date note read"
+      },
+      {
+       "shot_id": "s2b0",
+       "start_s": 6.75,
+       "duration_s": 0.9,
+       "purpose": "Show who the memo is addressed to before its promise",
+       "what_the_viewer_sees": "Close on the memo's header: FROM: SUPER INTELLIGENCE FORCE, then TO: HEADS OF FEDERAL AGENCIES washed in a pale band",
+       "what_it_adds_beyond_the_words": "The sender, the Super Intelligence Force, and that every agency head is the addressee",
+       "action": {
+        "who": "pale highlight band",
+        "verb": "washes over TO: HEADS OF FEDERAL AGENCIES",
+        "peak_s": 7.465,
+        "peak_word": "agencies"
+       },
+       "characters": [
+        {
+         "cast_id": "memo",
+         "acts_on_words": "agencies",
+         "verb": "washes over TO: HEADS OF FEDERAL AGENCIES",
+         "peak_s": 7.465,
+         "objective": "put its own words in front of the viewer",
+         "obstacle": "one footnote line is easy to miss in eighteen pages",
+         "entrance": "E1",
+         "entrance_why": "the memo is on the desk in every frame; it never walks in"
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "to",
+         "carries_words": "agencies",
+         "text_on_screen": "TO: HEADS OF FEDERAL AGENCIES"
+        }
+       ],
+       "camera": {
+        "angle": "close",
+        "move": "slow truck",
+        "motivated_by": "the truck reads along the addressee line",
+        "easing": "standard"
+       },
+       "carry_into_next_cut": "the header line hands down to the bullet under it",
+       "transition": "cut",
+       "sound": [],
+       "caption_chunk": "relevant agencies",
+       "framing": "close",
+       "scene": "page1to"
+      },
+      {
+       "shot_id": "s2b",
+       "start_s": 7.65,
+       "duration_s": 2.25,
+       "purpose": "Show the enforcement promise in the memo's exact words",
+       "what_the_viewer_sees": "Memo page one: FROM Super Intelligence Force, TO Heads of Federal Agencies, then the bullet Vigorously enforce existing federal law ruled in red",
+       "what_it_adds_beyond_the_words": "The addressee line and the memo's own word vigorously",
+       "action": {
+        "who": "red ink rule",
+        "verb": "underlines Vigorously enforce existing federal law",
+        "peak_s": 8.283,
+        "peak_word": "enforce"
+       },
+       "characters": [
+        {
+         "cast_id": "memo",
+         "acts_on_words": "enforce",
+         "verb": "underlines Vigorously enforce existing federal law",
+         "peak_s": 8.283,
+         "objective": "put its own words in front of the viewer",
+         "obstacle": "one footnote line is easy to miss in eighteen pages",
+         "entrance": "E1",
+         "entrance_why": "the memo is on the desk in every frame; it never walks in"
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "bul",
+         "carries_words": "enforce existing law",
+         "text_on_screen": "Vigorously enforce existing federal law"
+        }
+       ],
+       "camera": {
+        "angle": "medium",
+        "move": "slow push in",
+        "motivated_by": "the push closes on the enforce bullet as it is ruled",
+        "easing": "standard"
+       },
+       "carry_into_next_cut": "the ruled bullet hands over to the four category cards",
+       "transition": "cut",
+       "sound": [],
+       "caption_chunk": "will enforce existing law",
+       "framing": "medium",
+       "scene": "page1"
+      }
+     ],
+     "accent_word": "enforce",
+     "accent_word_s": 8.283,
+     "claim_ids": [
+      "C01",
+      "C02",
+      "C11"
+     ]
+    }
+   ]
+  },
+  {
+   "beat_id": "b3",
+   "summary": "Now the memo sorts that law into four risk categories, the first headed Harms children and families.",
+   "link_to_next": "THEREFORE",
+   "lines": [
+    {
+     "line_id": "l3",
+     "text": "Now it sorts those laws into four risk categories, starting with harms to children and families.",
+     "start_s": 9.81,
+     "end_s": 14.96,
+     "shots": [
+      {
+       "shot_id": "s3a",
+       "start_s": 9.9,
+       "duration_s": 2.7,
+       "purpose": "Count the four risk categories as physical cards",
+       "what_the_viewer_sees": "Seen from above, four numbered cards deal out of one stack into a column, 1 to 4, card 1 carrying its heading",
+       "what_it_adds_beyond_the_words": "The memo numbers its categories 1 to 4 and leads with the first",
+       "action": {
+        "who": "four category cards",
+        "verb": "deal out into a column",
+        "peak_s": 11.281,
+        "peak_word": "four"
+       },
+       "characters": [
+        {
+         "cast_id": "memo",
+         "acts_on_words": "four",
+         "verb": "deal out into a column",
+         "peak_s": 11.281,
+         "objective": "put its own words in front of the viewer",
+         "obstacle": "one footnote line is easy to miss in eighteen pages",
+         "entrance": "E1",
+         "entrance_why": "the memo is on the desk in every frame; it never walks in"
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "cards",
+         "carries_words": "four risk categories",
+         "text_on_screen": "1 2 3 4"
+        }
+       ],
+       "camera": {
+        "angle": "overhead",
+        "move": "crane down",
+        "motivated_by": "looking straight down lets the four cards read as one set",
+        "easing": "standard"
+       },
+       "carry_into_next_cut": "card 1 carries into its own heading in close",
+       "transition": "J cut",
+       "sound": [
+        {
+         "type": "sfx",
+         "kind": "paper",
+         "what": "cards dealt on the desk",
+         "at_s": 11.281,
+         "why": "the four cards land on four",
+         "gain_db": -28
+        }
+       ],
+       "caption_chunk": "sorts those laws into 4 risk categories",
+       "framing": "overhead",
+       "scene": "tabs"
+      },
+      {
+       "shot_id": "s3b",
+       "start_s": 12.6,
+       "duration_s": 2.7,
+       "purpose": "Read category one in the memo's exact words",
+       "what_the_viewer_sees": "The heading 1. Harms children and families in the memo's type, with the agencies that handle it, the FTC, DOJ and FCC, running after it",
+       "what_it_adds_beyond_the_words": "The memo's exact heading and the three agencies it assigns",
+       "action": {
+        "who": "red ink rule",
+        "verb": "underlines Harms children and families",
+        "peak_s": 13.278,
+        "peak_word": "harms"
+       },
+       "characters": [
+        {
+         "cast_id": "memo",
+         "acts_on_words": "harms",
+         "verb": "underlines Harms children and families",
+         "peak_s": 13.278,
+         "objective": "put its own words in front of the viewer",
+         "obstacle": "one footnote line is easy to miss in eighteen pages",
+         "entrance": "E1",
+         "entrance_why": "the memo is on the desk in every frame; it never walks in"
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "h1",
+         "carries_words": "harms to children and families",
+         "text_on_screen": "1. Harms children and families"
+        }
+       ],
+       "camera": {
+        "angle": "insert",
+        "move": "creep",
+        "motivated_by": "the creep stays on the exact heading wording",
+        "easing": "standard"
+       },
+       "carry_into_next_cut": "the heading hands down to footnote 7 beneath it",
+       "transition": "cut",
+       "sound": [],
+       "caption_chunk": "harms to children and families",
+       "framing": "extreme close",
+       "scene": "heading"
+      }
+     ],
+     "accent_word": "four",
+     "accent_word_s": 11.281,
+     "claim_ids": [
+      "C06",
+      "C07"
+     ]
+    }
+   ]
+  },
+  {
+   "beat_id": "b4",
+   "summary": "So footnote 7 cites case 3:24-cr-00091-SLG-KFR, a June 24th guilty plea by an Army soldier who used what the memo calls SI tools.",
+   "link_to_next": "BUT",
+   "lines": [
+    {
+     "line_id": "l4",
+     "text": "So the footnote cites a guilty plea by an Army soldier who used AI tools.",
+     "start_s": 15.26,
+     "end_s": 20.32,
+     "shots": [
+      {
+       "shot_id": "s4a",
+       "start_s": 15.3,
+       "duration_s": 1.35,
+       "purpose": "Answer the hook: show the exact Alaska citation",
+       "what_the_viewer_sees": "Footnote 7 under its rule: See also, e.g., United States v. Herrera, No. 3:24-cr-00091-SLG-KFR (D. Alaska June 24, 2026), the case number boxed in red",
+       "what_it_adds_beyond_the_words": "The case number, the court and the plea date June 24th",
+       "action": {
+        "who": "red ink box",
+        "verb": "draws around case No. 3:24-cr-00091-SLG-KFR",
+        "peak_s": 16.224,
+        "peak_word": "cites"
+       },
+       "characters": [
+        {
+         "cast_id": "memo",
+         "acts_on_words": "cites",
+         "verb": "draws around case No. 3:24-cr-00091-SLG-KFR",
+         "peak_s": 16.224,
+         "objective": "put its own words in front of the viewer",
+         "obstacle": "one footnote line is easy to miss in eighteen pages",
+         "entrance": "E1",
+         "entrance_why": "the memo is on the desk in every frame; it never walks in"
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "dist",
+         "carries_words": "footnote",
+         "text_on_screen": "DISTRICT OF ALASKA",
+         "at_s": 15.742
+        },
+        {
+         "id": "box",
+         "carries_words": "cites",
+         "text_on_screen": "No. 3:24-cr-00091-SLG-KFR"
+        }
+       ],
+       "camera": {
+        "angle": "close",
+        "move": "slow push",
+        "motivated_by": "the push lands on the case number as it is boxed",
+        "easing": "standard"
+       },
+       "carry_into_next_cut": "the boxed citation carries into the plea words beside it",
+       "transition": "J cut",
+       "sound": [],
+       "caption_chunk": "So the footnote cites",
+       "framing": "close",
+       "scene": "footnote"
+      },
+      {
+       "shot_id": "s4b",
+       "start_s": 16.65,
+       "duration_s": 4.5,
+       "purpose": "Name the plea plainly and show the memo's own term for the tools",
+       "what_the_viewer_sees": "Extreme close on the footnote words guilty plea by an Army soldier, the rest of the footnote cropped away, then a small chip says the memo's term is SI tools",
+       "what_it_adds_beyond_the_words": "The memo itself says SI tools, and the footnote's further wording is cropped on purpose",
+       "action": {
+        "who": "red ink rule",
+        "verb": "underlines guilty plea by an Army soldier",
+        "peak_s": 18.151,
+        "peak_word": "army"
+       },
+       "characters": [
+        {
+         "cast_id": "memo",
+         "acts_on_words": "army",
+         "verb": "underlines guilty plea by an Army soldier",
+         "peak_s": 18.151,
+         "objective": "put its own words in front of the viewer",
+         "obstacle": "one footnote line is easy to miss in eighteen pages",
+         "entrance": "E1",
+         "entrance_why": "the memo is on the desk in every frame; it never walks in"
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "crop",
+         "carries_words": "guilty plea",
+         "text_on_screen": "REST OF FOOTNOTE CROPPED"
+        },
+        {
+         "id": "si",
+         "carries_words": "AI tools",
+         "text_on_screen": "THE MEMO SAYS SI TOOLS",
+         "at_s": 19.838
+        }
+       ],
+       "camera": {
+        "angle": "insert",
+        "move": "slow truck",
+        "motivated_by": "the truck reads along the parenthetical with the voice",
+        "easing": "standard"
+       },
+       "carry_into_next_cut": "the cropped footnote hands over to the disclaimer page",
+       "transition": "cut",
+       "sound": [],
+       "caption_chunk": "a guilty plea by an Army soldier",
+       "framing": "insert",
+       "scene": "plea",
+       "hold": "held 4.5 s on the plea words; the footnote is cropped, never shown past CSAM"
+      }
+     ],
+     "accent_word": "cites",
+     "accent_word_s": 16.224,
+     "claim_ids": [
+      "C12",
+      "C14",
+      "C15"
+     ]
+    }
+   ]
+  },
+  {
+   "beat_id": "b5",
+   "summary": "Still, the memo creates no right or benefit enforceable against the United States.",
+   "link_to_next": "BUT",
+   "lines": [
+    {
+     "line_id": "l5",
+     "text": "Still, the memo creates no right enforceable against the United States.",
+     "start_s": 20.62,
+     "end_s": 24.94,
+     "shots": [
+      {
+       "shot_id": "s5a",
+       "start_s": 21.15,
+       "duration_s": 2.25,
+       "purpose": "Show the limit the memo puts on itself",
+       "what_the_viewer_sees": "The memo's disclaimer paragraph, a red bracket closing around does not create any right or benefit",
+       "what_it_adds_beyond_the_words": "The memo's full disclaimer wording, substantive or procedural",
+       "action": {
+        "who": "red bracket",
+        "verb": "closes around does not create any right or benefit",
+        "peak_s": 21.99,
+        "peak_word": "no"
+       },
+       "characters": [
+        {
+         "cast_id": "memo",
+         "acts_on_words": "no",
+         "verb": "closes around does not create any right or benefit",
+         "peak_s": 21.99,
+         "objective": "put its own words in front of the viewer",
+         "obstacle": "one footnote line is easy to miss in eighteen pages",
+         "entrance": "E1",
+         "entrance_why": "the memo is on the desk in every frame; it never walks in"
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "disc",
+         "carries_words": "creates no right",
+         "text_on_screen": "does not create any right"
+        }
+       ],
+       "camera": {
+        "angle": "medium",
+        "move": "slow push",
+        "motivated_by": "the push follows the bracket closing on the disclaimer",
+        "easing": "standard"
+       },
+       "carry_into_next_cut": "the bracket carries down the same paragraph",
+       "transition": "J cut",
+       "sound": [],
+       "caption_chunk": "Still, the memo creates no right",
+       "framing": "medium close",
+       "scene": "page4"
+      },
+      {
+       "shot_id": "s5b",
+       "start_s": 23.4,
+       "duration_s": 0.9,
+       "purpose": "Land the limit on who it protects",
+       "what_the_viewer_sees": "The disclaimer's tail from a low reverse angle: enforceable at law or in equity by any party against the United States, ruled in red",
+       "what_it_adds_beyond_the_words": "At law or in equity, by any party: the reach of the disclaimer",
+       "action": {
+        "who": "red ink rule",
+        "verb": "underlines against the United States",
+        "peak_s": 23.886,
+        "peak_word": "united"
+       },
+       "characters": [
+        {
+         "cast_id": "memo",
+         "acts_on_words": "united",
+         "verb": "underlines against the United States",
+         "peak_s": 23.886,
+         "objective": "put its own words in front of the viewer",
+         "obstacle": "one footnote line is easy to miss in eighteen pages",
+         "entrance": "E1",
+         "entrance_why": "the memo is on the desk in every frame; it never walks in"
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "us",
+         "carries_words": "United States",
+         "text_on_screen": "against the United States"
+        }
+       ],
+       "camera": {
+        "angle": "reverse",
+        "move": "slow tilt",
+        "motivated_by": "the tilt follows the sentence down to the United States",
+        "easing": "standard"
+       },
+       "carry_into_next_cut": "the ruled paragraph is lifted off the stack",
+       "transition": "cut",
+       "sound": [],
+       "caption_chunk": "enforceable",
+       "framing": "close",
+       "scene": "page4low"
+      },
+      {
+       "shot_id": "s5c",
+       "start_s": 24.3,
+       "duration_s": 1.8,
+       "purpose": "Turn from the limit to what the memo offers instead",
+       "what_the_viewer_sees": "From above, the disclaimer page lifts off the memo stack and uncovers the next page beneath",
+       "what_it_adds_beyond_the_words": "The memo goes on after its disclaimer: there is more under it",
+       "action": {
+        "who": "disclaimer page",
+        "verb": "lifts off the stack",
+        "peak_s": 24.799,
+        "peak_word": "states"
+       },
+       "characters": [
+        {
+         "cast_id": "memo",
+         "acts_on_words": "states",
+         "verb": "lifts off the stack",
+         "peak_s": 24.799,
+         "objective": "put its own words in front of the viewer",
+         "obstacle": "one footnote line is easy to miss in eighteen pages",
+         "entrance": "E1",
+         "entrance_why": "the memo is on the desk in every frame; it never walks in"
+        }
+       ],
+       "props_and_labels": [],
+       "camera": {
+        "angle": "overhead",
+        "move": "hold",
+        "motivated_by": "looking down on the stack shows the disclaimer page leave and page nine wait under it",
+        "easing": "standard"
+       },
+       "carry_into_next_cut": "the uncovered page becomes page nine",
+       "transition": "cut",
+       "sound": [
+        {
+         "type": "sfx",
+         "kind": "paper",
+         "what": "sheet lifted off the stack",
+         "at_s": 24.799,
+         "why": "the disclaimer page lifts on States",
+         "gain_db": -28
+        }
+       ],
+       "caption_chunk": "against the United States",
+       "framing": "wide",
+       "scene": "lift",
+       "hold": "held through the 0.7 s pause before the last line"
+      }
+     ],
+     "accent_word": "no",
+     "accent_word_s": 21.99,
+     "claim_ids": [
+      "C18"
+     ]
+    }
+   ]
+  },
+  {
+   "beat_id": "b6",
+   "summary": "But if federal options prove unavailable, the Justice Department will coordinate with state, local and tribal partners, and the memo names no state or tribe.",
+   "link_to_next": "END",
+   "lines": [
+    {
+     "line_id": "l6",
+     "text": "But if federal options prove unavailable, the Justice Department will coordinate with state, local and tribal partners.",
+     "start_s": 25.64,
+     "end_s": 32.23,
+     "shots": [
+      {
+       "shot_id": "s6a",
+       "start_s": 26.1,
+       "duration_s": 2.25,
+       "purpose": "Set up the payoff sentence in the memo's own words",
+       "what_the_viewer_sees": "Page nine of the memo turns over onto the stack, and a pale band washes across And if federal options prove unavailable",
+       "what_it_adds_beyond_the_words": "The exact sentence on its page, set as the memo sets it",
+       "action": {
+        "who": "pale highlight band",
+        "verb": "washes over And if federal options prove unavailable",
+        "peak_s": 27.238,
+        "peak_word": "unavailable"
+       },
+       "characters": [
+        {
+         "cast_id": "memo",
+         "acts_on_words": "unavailable",
+         "verb": "washes over And if federal options prove unavailable",
+         "peak_s": 27.238,
+         "objective": "put its own words in front of the viewer",
+         "obstacle": "one footnote line is easy to miss in eighteen pages",
+         "entrance": "E1",
+         "entrance_why": "the memo is on the desk in every frame; it never walks in"
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "c17a",
+         "carries_words": "federal options prove unavailable",
+         "text_on_screen": "And if federal options prove unavailable,"
+        }
+       ],
+       "camera": {
+        "angle": "wide",
+        "move": "slow push in",
+        "motivated_by": "the push brings page nine's sentence up to reading size",
+        "easing": "standard"
+       },
+       "carry_into_next_cut": "page nine settles onto page eight, the frame 0 stack",
+       "transition": "J cut",
+       "sound": [
+        {
+         "type": "sfx",
+         "kind": "paper",
+         "what": "page turned over",
+         "at_s": 26.1,
+         "why": "page nine turns onto the stack at the cut",
+         "gain_db": -28
+        }
+       ],
+       "caption_chunk": "But if federal options prove unavailable",
+       "framing": "medium wide",
+       "scene": "page9"
+      },
+      {
+       "shot_id": "s6b",
+       "start_s": 28.35,
+       "duration_s": 5.35,
+       "purpose": "Payoff: who the Justice Department turns to, held on the page",
+       "what_the_viewer_sees": "The frame 0 stack: page nine's sentence on top with state, local and tribal ruled in red one by one, footnote 7 and its boxed case number still on the page beneath",
+       "what_it_adds_beyond_the_words": "The full sentence to ensure that justice is served in the appropriate forum, and the Alaska citation still under it",
+       "action": {
+        "who": "red ink rule",
+        "verb": "underlines state, local and tribal in turn",
+        "peak_s": 31.431,
+        "peak_word": "tribal"
+       },
+       "characters": [
+        {
+         "cast_id": "memo",
+         "acts_on_words": "tribal",
+         "verb": "underlines state, local and tribal in turn",
+         "peak_s": 31.431,
+         "objective": "put its own words in front of the viewer",
+         "obstacle": "one footnote line is easy to miss in eighteen pages",
+         "entrance": "E1",
+         "entrance_why": "the memo is on the desk in every frame; it never walks in"
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "c17b",
+         "carries_words": "state, local and tribal partners",
+         "text_on_screen": "state, local, and tribal partners"
+        }
+       ],
+       "camera": {
+        "angle": "medium",
+        "move": "locked off hold",
+        "motivated_by": "no move: the payoff reads in a still frame",
+        "easing": "standard"
+       },
+       "carry_into_next_cut": "returns to the frame 0 stack, footnote 7 beneath, so the loop closes",
+       "transition": "match cut",
+       "sound": [],
+       "caption_chunk": "state, local and tribal partners",
+       "framing": "medium",
+       "scene": "stack",
+       "hold": "payoff hold 5.3 s locked off on the partners sentence, no camera move"
+      }
+     ],
+     "accent_word": "tribal",
+     "accent_word_s": 31.431,
+     "claim_ids": [
+      "C17"
+     ]
+    }
+   ]
+  }
+ ],
+ "music": {
+  "track_id": "bff_simple_hop",
+  "in_at_frame": 0,
+  "ending": "The bed plays to the last frame (the track is too short for its real ending).",
+  "edits_on_downbeats": true,
+  "bpm": 133.3,
+  "skip_s": 214.94,
+  "fade_s": 1.8,
+  "drop_at_s": 16.2,
+  "real_ending": false,
+  "beats": [
+   0.0,
+   0.45,
+   0.9,
+   1.35,
+   1.8,
+   2.25,
+   2.7,
+   3.15,
+   3.6,
+   4.05,
+   4.5,
+   4.95,
+   5.4,
+   5.85,
+   6.3,
+   6.75,
+   7.2,
+   7.65,
+   8.1,
+   8.55,
+   9.0,
+   9.45,
+   9.9,
+   10.35,
+   10.8,
+   11.25,
+   11.7,
+   12.15,
+   12.6,
+   13.05,
+   13.5,
+   13.95,
+   14.4,
+   14.85,
+   15.3,
+   15.75,
+   16.2,
+   16.65,
+   17.1,
+   17.55,
+   18.0,
+   18.45,
+   18.9,
+   19.35,
+   19.8,
+   20.25,
+   20.7,
+   21.15,
+   21.6,
+   22.05,
+   22.5,
+   22.95,
+   23.4,
+   23.85,
+   24.3,
+   24.75,
+   25.2,
+   25.65,
+   26.1,
+   26.55,
+   27.0,
+   27.45,
+   27.9,
+   28.35,
+   28.8,
+   29.25,
+   29.7,
+   30.15,
+   30.6,
+   31.05,
+   31.5,
+   31.95,
+   32.4,
+   32.85,
+   33.3
+  ],
+  "downbeats": [
+   0.0,
+   1.8,
+   3.6,
+   5.4,
+   7.2,
+   9.0,
+   10.8,
+   12.6,
+   14.4,
+   16.2,
+   18.0,
+   19.8,
+   21.6,
+   23.4,
+   25.2,
+   27.0,
+   28.8,
+   30.6,
+   32.4
+  ]
+ },
+ "ending": {
+  "last_line_id": "l6",
+  "loops_to_frame_0": "Ends on the frame 0 stack: page nine on top, footnote 7 with D. Alaska and the case number beneath, same framing and marks"
+ },
+ "length_s": 33.7,
+ "key_idea_metaphors": {
+  "candidates": [
+   "a hand of eighteen cards with one marked card (the fan)",
+   "a citation boxed in red ink like an editor's mark",
+   "the partners sentence laid on top of the Alaska footnote, one page over the other"
+  ],
+  "chosen": "the stacked pages, with editor's red ink as the only mark"
+ },
+ "notes": "Weighed three pictures for the key idea (fan of cards, editor's red box, stacked pages) and kept all three as the film's spine. SOMBER: document only, no person, child, image or photo; footnote cropped before its description of the conduct. Voice locked over budget at 157 wpm (A11) after the post's takes ran under a full re-voice."
+}

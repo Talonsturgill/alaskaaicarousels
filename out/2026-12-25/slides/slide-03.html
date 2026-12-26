@@ -113,6 +113,7 @@ window.renderReady=(async()=>{
   midRow.forEach(h=>hummock(cx,h,R));
   nearRow.sort((a,b)=>a.y-b.y).forEach(h=>hummock(cx,h,R));
 
+  AKPOST.reserve(cx,FY.lineRects('#wLab',8),{color:'#C3C98F',feather:16,strength:0.75});
   /* 5. grade, then the gold wedge along the near crest, with a dot leader */
   AKPOST.grade(cx,{w:W,h:H,exposure:0.04,saturation:0.98,contrast:1.05,filmic:true,
     lift:[0.012,0.012,0.008],gain:[1.02,1.01,0.98],vignette:0.08,grain:{amount:0.025,size:1,seed:SEED},dither:true,sharpen:0.25});

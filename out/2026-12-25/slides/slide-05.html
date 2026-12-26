@@ -1,0 +1,168 @@
+<!doctype html>
+<!-- SLIDE 05 BREATHER. Freeze-up, and the AI line. Panorama window gx 4320 to
+     5400, FREEZE-UP plateau, overcast (1.5 to 1 key). A skim-iced muskeg pool
+     fills the bottom: clear black ice graded by depth, trapped bubbles at two
+     depths, one radial crack, rimed sedge stems with occlusion rings and faint
+     reflections, a hoarfrost margin. The wedge has closed to one gold hairline
+     lying on the ice, opening 0. 86 percent is text only. -->
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/akcolor.js"></script>
+<script src="@@ASSETS@@/js/aktype.js"></script>
+<script src="@@ASSETS@@/js/akpost.js"></script>
+<script src="@@ASSETS@@/js/akfieldyear.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#A7ADB0}
+canvas{position:absolute;left:0;top:0;width:1080px;height:1350px}
+#grain{position:absolute;inset:0;mix-blend-mode:overlay;opacity:.05;pointer-events:none}
+.kick{position:absolute;left:80px;top:108px;font-family:"Bricolage Grotesque",sans-serif;font-weight:600;font-stretch:75%;
+  font-variation-settings:"opsz" 12;font-size:28px;letter-spacing:.08em;color:#2A3430}
+h1{position:absolute;left:80px;top:154px;width:920px;font-family:"Fraunces",serif;font-weight:440;color:#13201B;
+  font-variation-settings:"opsz" 144,"SOFT" 100,"WONK" 0;letter-spacing:-.02em;line-height:1.0;font-size:92px}
+.body{position:absolute;left:80px;top:382px;width:560px;font-family:"Bricolage Grotesque",sans-serif;font-weight:450;
+  font-stretch:88%;font-variation-settings:"opsz" 24;font-size:34px;line-height:1.38;color:#13201B}
+.tag{position:absolute;left:80px;top:640px;font-family:"Bricolage Grotesque",sans-serif;font-weight:600;font-stretch:75%;
+  font-variation-settings:"opsz" 12;font-size:28px;letter-spacing:.08em;color:#2A3430}
+.ctr{position:absolute;right:80px;top:80px;font-family:"JetBrains Mono",monospace;font-weight:500;font-size:28px;
+  color:#2A3430;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.site{position:absolute;left:80px;top:1280px;font-family:"JetBrains Mono",monospace;font-weight:500;font-size:20px;color:#C9D0D2;opacity:.85}
+</style></head><body data-breather
+  data-ink='[{"hex":"#FFC72C","means":"the measured seasonal angle","state":"present"}]'>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div id="grain"></div>
+<div class="kick">FREEZE-UP</div>
+<h1>The paper's abstract names<br>no machine learning.</h1>
+<div class="body">An overlapping team's February 10th preprint, not peer reviewed, did use it. It sorted Alaska seismic noise by forest cover at 86 percent accuracy. Forests, not thaw.</div>
+<div class="tag">BACKGROUND. PREPRINT, NOT PEER REVIEWED.</div>
+<div class="ctr">05 / 07</div>
+<div class="site" data-decorative>alaskaaihq.com</div>
+<script>
+const W=1080,H=1350,SEED=20261225,SLIDE=5;
+const LATE=[[0,'#C4CABC'],[470,'#CFD3C6'],[620,'#D4D8CC'],[712,'#D8DBCF'],[760,'#DBDDD1'],[796,'#DEDFD3']];
+const FREEZE=[[0,'#979DA1'],[470,'#A2A8AB'],[620,'#A7ADB0'],[712,'#ABB0B3'],[760,'#AFB4B6'],[796,'#B3B7B8']];
+const DUSK=[[0,'#1E2740'],[470,'#2A3450'],[620,'#2E3956'],[712,'#454A68'],[760,'#5E6080'],[796,'#6C6F8E']];
+const CRACK=[620,1180], HAIR=[[180,1120],[900,1120]];
+window.renderReady=(async()=>{
+  const cv=document.getElementById('art'), cx=cv.getContext('2d'); cx.scale(2,2);
+  await document.fonts.ready;
+  AK.fitText(document.querySelector('h1'),{min:72,max:96,maxLines:2,authored:true,width:920});
+  await new Promise(r=>setTimeout(r,0));
+  const R=AK.rng(SEED+5);
+  const typeBoxes=FY.lineRects('h1,.body,.kick,.tag',24);
+  const hitsType=(x0,x1,top)=>typeBoxes.some(b=>x1>b[0]&&x0<b[0]+b[2]&&top<b[1]+b[3]);
+
+  /* 1. flat freeze-up overcast, a faint lighter band low in the south */
+  FY.sky(cx,FREEZE,LATE,DUSK,800);
+  let g=cx.createLinearGradient(0,600,0,800);g.addColorStop(0,'rgba(196,200,202,0)');g.addColorStop(1,'rgba(196,200,202,0.35)');
+  cx.fillStyle=g;cx.fillRect(0,600,W,200);
+
+  /* 2. frosted shore: snow-dusted spruce fogged, frosted dwarf birch rust */
+  g=cx.createLinearGradient(0,792,0,880);g.addColorStop(0,'#9EA39F');g.addColorStop(1,'#8A8670');
+  cx.fillStyle=g;cx.fillRect(0,792,W,100);
+  const farCol=FY.mix('#22301F','#A7ADB0',0.68);
+  FY.plane(SLIDE,0).forEach(t=>FY.spruce(cx,{x:t.x,base:t.base,h:t.h,seed:t.seed,col:farCol,detail:0.6,slim:20,snow:'#C8CCCC',snowA:0.5,snowK:0.3}));
+  const midCol=FY.mix('#22301F','#A7ADB0',0.30);
+  FY.plane(SLIDE,1).forEach(t=>{ if(hitsType(t.x-20,t.x+20,t.base-t.h)) return;
+    contact(cx,t.x,t.base,t.h/8,'#40443C',0.4);
+    FY.spruce(cx,{x:t.x,base:t.base,h:t.h,seed:t.seed,col:midCol,snow:'#D8DCDC',snowA:0.75,snowK:0.35,detail:0.8});
+  });
+  for(let k=0;k<60;k++){
+    const y=830+R()*40, d=FY.depth(y), x=R()*W, rx=FY.px(0.35+0.35*R(),d), ry=FY.px(0.3+0.2*R(),d);
+    if(hitsType(x-rx,x+rx,y-ry)) continue;
+    for(let j=0;j<18;j++){const a=R()*6.28, rr=Math.sqrt(R());
+      cx.fillStyle=R()<0.3?'#C8CCCA':FY.mix(['#8C5A3C','#7A5236','#96664A'][j%3],'#A7ADB0',0.3);
+      cx.beginPath();cx.ellipse(x+Math.cos(a)*rx*rr,y-ry*0.6+Math.sin(a)*ry*0.6*rr,Math.max(0.7,rx*0.1),Math.max(0.5,ry*0.08),R(),0,6.2832);cx.fill();}
+  }
+  // the frosted sedge margin, straw stems furred with hoar
+  for(let k=0;k<1600;k++){
+    const y=846+R()*44, d=FY.depth(y), x=R()*W, L=FY.px(0.15+0.15*R(),d);
+    cx.strokeStyle=R()<0.4?'rgba(222,226,226,0.7)':'rgba(140,122,94,0.7)';cx.lineWidth=Math.max(0.5,FY.px(0.006,d));
+    cx.beginPath();cx.moveTo(x,y);cx.lineTo(x+(R()-0.5)*L*0.4,y-L);cx.stroke();
+  }
+
+  /* 3. the skim-iced pool: the shore line, the dark transmission ramp */
+  const shore=[];for(let x=-10;x<=1090;x+=6) shore.push([x,878+8*AK.simplex2((x+4320)*0.006,2.2)+4*AK.simplex2(x*0.03,5)]);
+  function poolPath(c){c.beginPath();c.moveTo(-10,1360);shore.forEach(p=>c.lineTo(p[0],p[1]));c.lineTo(1090,1360);c.closePath();}
+  poolPath(cx);
+  g=cx.createLinearGradient(0,880,0,H);g.addColorStop(0,'#4A5A60');g.addColorStop(0.18,'#33444A');g.addColorStop(0.6,'#22323A');g.addColorStop(1,'#1C2A30');
+  cx.fillStyle=g;cx.fill();
+  cx.save();poolPath(cx);cx.clip();
+  // the overcast's sheen on the new ice, broken by depth variation
+  for(let k=0;k<160;k++){const y=890+Math.pow(R(),1.3)*460, x=R()*W, rx=FY.px(0.8+2*R(),FY.depth(y)), ry=rx*0.08;
+    cx.save();cx.translate(x,y);cx.scale(1,ry/rx);
+    const m=cx.createRadialGradient(0,0,0,0,0,rx);const lift=R()<0.6;
+    m.addColorStop(0,lift?'rgba(150,164,168,0.14)':'rgba(14,22,26,0.22)');m.addColorStop(1,'rgba(0,0,0,0)');
+    cx.fillStyle=m;cx.beginPath();cx.arc(0,0,rx,0,6.2832);cx.fill();cx.restore();}
+  // far bubbles, soft and small (deep in the ice)
+  const off=document.createElement('canvas');off.width=2160;off.height=2700;const oc=off.getContext('2d');oc.scale(2,2);
+  for(let k=0;k<70;k++){const y=900+Math.pow(R(),0.8)*440, x=R()*W, r=(3+R()*8)*Math.min(1,(y-860)/400);
+    oc.fillStyle='rgba(170,188,194,0.35)';oc.beginPath();oc.ellipse(x,y,r,r*0.45,0,0,6.2832);oc.fill();}
+  cx.save();cx.filter='blur(4px)';cx.drawImage(off,0,0,W,H);cx.restore();
+  // trapped bubble columns: strings of flattened discs, larger near the top of the ice
+  for(let k=0;k<16;k++){const x=R()*W, y0=940+Math.pow(R(),0.7)*380, sc=Math.min(1,(y0-860)/420);
+    for(let j=0;j<6+R()*8;j++){const r=(2+R()*7)*sc*(1-j*0.05), y=y0+j*(r*0.9+2)*0.5;
+      cx.fillStyle='rgba(176,196,204,0.42)';cx.beginPath();cx.ellipse(x+(R()-0.5)*4,y,r,r*0.38,0,0,6.2832);cx.fill();
+      cx.fillStyle='rgba(236,242,244,0.85)';cx.fillRect(x-r*0.3,y-r*0.15,1,0.8);}}
+  // near bubbles, sharp, with a 1 px specular and a dark lower rim
+  for(let k=0;k<50;k++){const y=960+Math.pow(R(),0.7)*390, x=R()*W, r=(3+R()*11)*Math.min(1,(y-860)/420);
+    cx.fillStyle='rgba(120,140,148,0.35)';cx.beginPath();cx.ellipse(x,y,r,r*0.45,0,0,6.2832);cx.fill();
+    cx.strokeStyle='rgba(200,214,218,0.55)';cx.lineWidth=1;cx.beginPath();cx.ellipse(x,y,r,r*0.45,0,Math.PI*1.05,Math.PI*1.95);cx.stroke();
+    cx.fillStyle='rgba(233,238,240,0.9)';cx.fillRect(x-r*0.4,y-r*0.25,1.2,1);}
+  // one radial crack with five branches, foreshortened onto the ice plane
+  const rng=AK.rng(SEED+55);
+  for(let b=0;b<5;b++){
+    let a=b/5*6.2832+rng()*0.6, x=CRACK[0], y=CRACK[1], L=180+rng()*260;
+    const pts=[[x,y]];
+    for(let j=0;j<8;j++){a+=(rng()-0.5)*0.5;x+=Math.cos(a)*L/8;y+=Math.sin(a)*L/8*0.32;pts.push([x,y]);}
+    cx.strokeStyle='rgba(10,16,20,0.75)';cx.lineWidth=3;cx.beginPath();pts.forEach((p,i)=>i?cx.lineTo(p[0],p[1]+1.5):cx.moveTo(p[0],p[1]+1.5));cx.stroke();
+    cx.save();cx.filter='blur(3px)';cx.strokeStyle='rgba(200,216,222,0.35)';cx.lineWidth=7;cx.beginPath();pts.forEach((p,i)=>i?cx.lineTo(p[0],p[1]):cx.moveTo(p[0],p[1]));cx.stroke();cx.restore();
+    cx.strokeStyle='rgba(224,234,238,0.9)';cx.lineWidth=1.4;cx.beginPath();pts.forEach((p,i)=>i?cx.lineTo(p[0],p[1]):cx.moveTo(p[0],p[1]));cx.stroke();
+    // a short side split off the middle
+    const m=pts[4];cx.beginPath();cx.moveTo(m[0],m[1]);cx.lineTo(m[0]+Math.cos(a+1)*30,m[1]+Math.sin(a+1)*10);cx.stroke();
+  }
+  cx.restore();
+  // the hoarfrost margin: a stipple of 1 px crystals, denser at the shore
+  for(let k=0;k<5200;k++){const x=R()*W, sy=878+8*AK.simplex2((x+4320)*0.006,2.2), y=sy+Math.pow(R(),2.4)*70;
+    cx.fillStyle=FY.rgba('#E9EEF0',0.35+0.5*R()*(1-(y-sy)/70));cx.fillRect(x,y,1,1);}
+  g=cx.createLinearGradient(0,872,0,900);g.addColorStop(0,'rgba(222,228,230,0.65)');g.addColorStop(1,'rgba(222,228,230,0)');
+  cx.fillStyle=g;cx.beginPath();shore.forEach((p,i)=>i?cx.lineTo(p[0],p[1]-3):cx.moveTo(p[0],p[1]-3));cx.lineTo(1090,905);cx.lineTo(-10,905);cx.closePath();cx.fill();
+
+  /* 4. rimed sedge stems piercing the ice: reflection, occlusion ring, stem */
+  const STEMS=[];
+  for(let k=0;k<46;k++){const y=900+Math.pow(R(),0.75)*440; STEMS.push({x:R()*W,y:y,d:FY.depth(y)});}
+  STEMS.push({x:1068,y:1040,d:FY.depth(1040)});           // the stem that crosses the right cut
+  STEMS.sort((a,b)=>a.y-b.y).forEach(s=>{
+    if(Math.abs(s.y-HAIR[0][1])<10&&s.x>170&&s.x<910) return;
+    const L=FY.px(0.22+0.2*AK.rng(Math.round(s.x))(),s.d), lw=Math.max(0.8,FY.px(0.006,s.d)*1.5), lean=(AK.rng(Math.round(s.y))()-0.5)*L*0.3;
+    cx.strokeStyle='rgba(140,122,94,0.3)';cx.lineWidth=lw;cx.beginPath();cx.moveTo(s.x,s.y);cx.lineTo(s.x+lean*0.6,s.y+L*0.45);cx.stroke();
+    cx.save();cx.translate(s.x,s.y);cx.scale(1,0.35);
+    const o=cx.createRadialGradient(0,0,lw,0,0,lw*4+6);o.addColorStop(0,'rgba(14,20,24,0.6)');o.addColorStop(1,'rgba(14,20,24,0)');
+    cx.fillStyle=o;cx.beginPath();cx.arc(0,0,lw*4+6,0,6.2832);cx.fill();cx.restore();
+    cx.strokeStyle='rgba(220,228,230,0.55)';cx.lineWidth=0.8;cx.beginPath();cx.ellipse(s.x,s.y,lw*2.5+2,(lw*2.5+2)*0.3,0,Math.PI*1.1,Math.PI*1.9);cx.stroke();
+    cx.strokeStyle='#8C7A5E';cx.lineWidth=lw;cx.beginPath();cx.moveTo(s.x,s.y);cx.quadraticCurveTo(s.x+lean*0.3,s.y-L*0.6,s.x+lean,s.y-L);cx.stroke();
+    cx.strokeStyle='rgba(233,238,240,0.85)';cx.lineWidth=0.8;
+    for(let j=0;j<Math.round(L/4);j++){const u=j/(L/4), hx=s.x+lean*u*u, hy=s.y-L*u;
+      cx.beginPath();cx.moveTo(hx,hy);cx.lineTo(hx+(j%2?2:-2)*(0.6+0.6*u),hy-1.2);cx.stroke();}
+  });
+
+  /* 5. grade, then the gold hairline lying on the ice (opening 0) */
+  AKPOST.grade(cx,{w:W,h:H,exposure:0.0,saturation:0.95,contrast:1.06,filmic:true,
+    lift:[0.012,0.014,0.02],gain:[1.0,1.0,1.0],vignette:0.1,grain:{amount:0.025,size:1,seed:SEED},dither:true,sharpen:0.2});
+  const wg=FY.wedge(cx,{vx:HAIR[0][0],vy:HAIR[0][1],r:HAIR[1][0]-HAIR[0][0],ang:0,fill:0,edge:2,ray:null,arc:false});
+  cx.fillStyle='rgba(255,199,44,0.18)';cx.fillRect(HAIR[0][0],HAIR[0][1]+1.5,HAIR[1][0]-HAIR[0][0],1.5);   // its faint reflection
+  AK.grainOn(document.getElementById('grain'),{size:280,strength:40,seed:SEED+5});
+
+  window.__akAssert=[{what:"the wedge closed to a hairline, opening 0",expect:0,actual:wg.actual,tol:0.0005,unit:"rad",at:[880,1120],r:8}];
+  window.__akMotifs=[{what:"the gold hairline lying on the black ice",rect:[180,1114,720,12]},
+                     {what:"the skim-iced pool, bubbles and crack",rect:[0,900,1080,440]}];
+})();
+
+function contact(cx,x,y,w,col,a){
+  cx.save();cx.translate(x+w*0.08,y+1);cx.scale(1,0.2);
+  const g=cx.createRadialGradient(0,0,0,0,0,w);g.addColorStop(0,FY.rgba(col,a));g.addColorStop(0.5,FY.rgba(col,a*0.55));g.addColorStop(1,FY.rgba(col,0));
+  cx.fillStyle=g;cx.beginPath();cx.arc(0,0,w,0,6.2832);cx.fill();cx.restore();
+}
+</script>
+</body></html>

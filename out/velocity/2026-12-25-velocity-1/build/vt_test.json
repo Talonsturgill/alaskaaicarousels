@@ -1,0 +1,825 @@
+{
+ "kind": "voice_timing",
+ "version": 1,
+ "voice_sha256": "833a6194b8e5d0c2dfee27637dcdb42440cd7dd60af67fe2c707ddc02ece8b87",
+ "locked_utc": "2026-12-26T07:35:16Z",
+ "voice": "Sulafat",
+ "narration_sha256": "bd04ba3a040b2e5397903e4fe2e8c5af159f5ae21be1490e88c5c1306b39056d",
+ "pauses": [
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.7
+ ],
+ "takes_sha256": "ebbc8d318f76b8f5c17faec19369d3e5dc691c07088feea64137394d085897c5",
+ "lead_s": 0.15,
+ "gap_s": 0.3,
+ "method": "whisper",
+ "lines": [
+  {
+   "index": 0,
+   "text": "Two violations and Alaskans testing at home fail the DMV test, the state wrote December 23rd.",
+   "start_s": 0.15,
+   "end_s": 6.06,
+   "take": "1f7376f0aac2b6c031bc.wav",
+   "seconds": 5.99
+  },
+  {
+   "index": 1,
+   "text": "Yet the state wrote that the watching is more AI recorded versus a human person.",
+   "start_s": 6.44,
+   "end_s": 11.03,
+   "take": "d3436a300b584974db94.wav",
+   "seconds": 4.67
+  },
+  {
+   "index": 2,
+   "text": "So a photo is taken every twenty five to thirty seconds while you answer the questions.",
+   "start_s": 11.41,
+   "end_s": 16.38,
+   "take": "7259a405f6c8347a4a9c.wav",
+   "seconds": 4.97
+  },
+  {
+   "index": 3,
+   "text": "Still, in this update the state says a person can review why you were disqualified.",
+   "start_s": 16.68,
+   "end_s": 21.44,
+   "take": "2447629069d45146c81c.wav",
+   "seconds": 4.84
+  },
+  {
+   "index": 4,
+   "text": "Now the state counts nine thousand six hundred forty five online tests in twenty twenty six.",
+   "start_s": 21.82,
+   "end_s": 26.99,
+   "take": "d2268fc83d41abc2d6a6.wav",
+   "seconds": 5.17
+  },
+  {
+   "index": 5,
+   "text": "So the next step is January 4th, 2027, when bids to run these tests are due.",
+   "start_s": 27.69,
+   "end_s": 33.04,
+   "take": "57fcf440899dc20f4a54.wav",
+   "seconds": 5.43
+  }
+ ],
+ "words": [
+  {
+   "w": "Two",
+   "norm": "two",
+   "start_s": 0.15,
+   "end_s": 0.49,
+   "line": 0,
+   "i": 0
+  },
+  {
+   "w": "violations",
+   "norm": "violations",
+   "start_s": 0.49,
+   "end_s": 0.97,
+   "line": 0,
+   "i": 1
+  },
+  {
+   "w": "and",
+   "norm": "and",
+   "start_s": 0.97,
+   "end_s": 1.55,
+   "line": 0,
+   "i": 2
+  },
+  {
+   "w": "Alaskans",
+   "norm": "alaskans",
+   "start_s": 1.55,
+   "end_s": 2.05,
+   "line": 0,
+   "i": 3
+  },
+  {
+   "w": "testing",
+   "norm": "testing",
+   "start_s": 2.05,
+   "end_s": 2.29,
+   "line": 0,
+   "i": 4
+  },
+  {
+   "w": "at",
+   "norm": "at",
+   "start_s": 2.29,
+   "end_s": 2.57,
+   "line": 0,
+   "i": 5
+  },
+  {
+   "w": "home",
+   "norm": "home",
+   "start_s": 2.57,
+   "end_s": 2.75,
+   "line": 0,
+   "i": 6
+  },
+  {
+   "w": "fail",
+   "norm": "fail",
+   "start_s": 2.75,
+   "end_s": 3.17,
+   "line": 0,
+   "i": 7
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 3.17,
+   "end_s": 3.41,
+   "line": 0,
+   "i": 8
+  },
+  {
+   "w": "DMV",
+   "norm": "dmv",
+   "start_s": 3.41,
+   "end_s": 3.65,
+   "line": 0,
+   "i": 9
+  },
+  {
+   "w": "test",
+   "norm": "test",
+   "start_s": 3.65,
+   "end_s": 4.13,
+   "line": 0,
+   "i": 10
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 4.49,
+   "end_s": 4.55,
+   "line": 0,
+   "i": 11
+  },
+  {
+   "w": "state",
+   "norm": "state",
+   "start_s": 4.55,
+   "end_s": 4.73,
+   "line": 0,
+   "i": 12
+  },
+  {
+   "w": "wrote",
+   "norm": "wrote",
+   "start_s": 4.73,
+   "end_s": 4.95,
+   "line": 0,
+   "i": 13
+  },
+  {
+   "w": "December",
+   "norm": "december",
+   "start_s": 4.95,
+   "end_s": 5.29,
+   "line": 0,
+   "i": 14
+  },
+  {
+   "w": "23rd",
+   "norm": "23rd",
+   "start_s": 5.29,
+   "end_s": 6.06,
+   "line": 0,
+   "i": 15
+  },
+  {
+   "w": "Yet",
+   "norm": "yet",
+   "start_s": 6.44,
+   "end_s": 6.58,
+   "line": 1,
+   "i": 16
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 6.58,
+   "end_s": 6.72,
+   "line": 1,
+   "i": 17
+  },
+  {
+   "w": "state",
+   "norm": "state",
+   "start_s": 6.72,
+   "end_s": 6.94,
+   "line": 1,
+   "i": 18
+  },
+  {
+   "w": "wrote",
+   "norm": "wrote",
+   "start_s": 6.94,
+   "end_s": 7.26,
+   "line": 1,
+   "i": 19
+  },
+  {
+   "w": "that",
+   "norm": "that",
+   "start_s": 7.26,
+   "end_s": 7.54,
+   "line": 1,
+   "i": 20
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 7.54,
+   "end_s": 7.66,
+   "line": 1,
+   "i": 21
+  },
+  {
+   "w": "watching",
+   "norm": "watching",
+   "start_s": 7.66,
+   "end_s": 8.06,
+   "line": 1,
+   "i": 22
+  },
+  {
+   "w": "is",
+   "norm": "is",
+   "start_s": 8.06,
+   "end_s": 8.3,
+   "line": 1,
+   "i": 23
+  },
+  {
+   "w": "more",
+   "norm": "more",
+   "start_s": 8.3,
+   "end_s": 8.52,
+   "line": 1,
+   "i": 24
+  },
+  {
+   "w": "AI",
+   "norm": "ai",
+   "start_s": 8.52,
+   "end_s": 8.9,
+   "line": 1,
+   "i": 25
+  },
+  {
+   "w": "recorded",
+   "norm": "recorded",
+   "start_s": 8.9,
+   "end_s": 9.5,
+   "line": 1,
+   "i": 26
+  },
+  {
+   "w": "versus",
+   "norm": "versus",
+   "start_s": 9.5,
+   "end_s": 9.96,
+   "line": 1,
+   "i": 27
+  },
+  {
+   "w": "a",
+   "norm": "a",
+   "start_s": 9.96,
+   "end_s": 10.18,
+   "line": 1,
+   "i": 28
+  },
+  {
+   "w": "human",
+   "norm": "human",
+   "start_s": 10.18,
+   "end_s": 10.44,
+   "line": 1,
+   "i": 29
+  },
+  {
+   "w": "person",
+   "norm": "person",
+   "start_s": 10.44,
+   "end_s": 11.03,
+   "line": 1,
+   "i": 30
+  },
+  {
+   "w": "So",
+   "norm": "so",
+   "start_s": 11.41,
+   "end_s": 11.601,
+   "line": 2,
+   "i": 31
+  },
+  {
+   "w": "a",
+   "norm": "a",
+   "start_s": 11.601,
+   "end_s": 11.792,
+   "line": 2,
+   "i": 32
+  },
+  {
+   "w": "photo",
+   "norm": "photo",
+   "start_s": 11.792,
+   "end_s": 12.175,
+   "line": 2,
+   "i": 33
+  },
+  {
+   "w": "is",
+   "norm": "is",
+   "start_s": 12.175,
+   "end_s": 12.366,
+   "line": 2,
+   "i": 34
+  },
+  {
+   "w": "taken",
+   "norm": "taken",
+   "start_s": 12.366,
+   "end_s": 12.748,
+   "line": 2,
+   "i": 35
+  },
+  {
+   "w": "every",
+   "norm": "every",
+   "start_s": 12.748,
+   "end_s": 13.322,
+   "line": 2,
+   "i": 36
+  },
+  {
+   "w": "twenty",
+   "norm": "twenty",
+   "start_s": 13.322,
+   "end_s": 13.704,
+   "line": 2,
+   "i": 37
+  },
+  {
+   "w": "five",
+   "norm": "five",
+   "start_s": 13.704,
+   "end_s": 13.895,
+   "line": 2,
+   "i": 38
+  },
+  {
+   "w": "to",
+   "norm": "to",
+   "start_s": 13.895,
+   "end_s": 14.086,
+   "line": 2,
+   "i": 39
+  },
+  {
+   "w": "thirty",
+   "norm": "thirty",
+   "start_s": 14.086,
+   "end_s": 14.468,
+   "line": 2,
+   "i": 40
+  },
+  {
+   "w": "seconds",
+   "norm": "seconds",
+   "start_s": 14.468,
+   "end_s": 14.851,
+   "line": 2,
+   "i": 41
+  },
+  {
+   "w": "while",
+   "norm": "while",
+   "start_s": 14.851,
+   "end_s": 15.233,
+   "line": 2,
+   "i": 42
+  },
+  {
+   "w": "you",
+   "norm": "you",
+   "start_s": 15.233,
+   "end_s": 15.424,
+   "line": 2,
+   "i": 43
+  },
+  {
+   "w": "answer",
+   "norm": "answer",
+   "start_s": 15.424,
+   "end_s": 15.807,
+   "line": 2,
+   "i": 44
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 15.807,
+   "end_s": 15.998,
+   "line": 2,
+   "i": 45
+  },
+  {
+   "w": "questions",
+   "norm": "questions",
+   "start_s": 15.998,
+   "end_s": 16.38,
+   "line": 2,
+   "i": 46
+  },
+  {
+   "w": "Still",
+   "norm": "still",
+   "start_s": 16.68,
+   "end_s": 17.02,
+   "line": 3,
+   "i": 47
+  },
+  {
+   "w": "in",
+   "norm": "in",
+   "start_s": 17.34,
+   "end_s": 17.44,
+   "line": 3,
+   "i": 48
+  },
+  {
+   "w": "this",
+   "norm": "this",
+   "start_s": 17.44,
+   "end_s": 17.56,
+   "line": 3,
+   "i": 49
+  },
+  {
+   "w": "update",
+   "norm": "update",
+   "start_s": 17.56,
+   "end_s": 17.92,
+   "line": 3,
+   "i": 50
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 18.14,
+   "end_s": 18.18,
+   "line": 3,
+   "i": 51
+  },
+  {
+   "w": "state",
+   "norm": "state",
+   "start_s": 18.18,
+   "end_s": 18.36,
+   "line": 3,
+   "i": 52
+  },
+  {
+   "w": "says",
+   "norm": "says",
+   "start_s": 18.36,
+   "end_s": 18.62,
+   "line": 3,
+   "i": 53
+  },
+  {
+   "w": "a",
+   "norm": "a",
+   "start_s": 18.62,
+   "end_s": 18.84,
+   "line": 3,
+   "i": 54
+  },
+  {
+   "w": "person",
+   "norm": "person",
+   "start_s": 18.84,
+   "end_s": 19.1,
+   "line": 3,
+   "i": 55
+  },
+  {
+   "w": "can",
+   "norm": "can",
+   "start_s": 19.1,
+   "end_s": 19.36,
+   "line": 3,
+   "i": 56
+  },
+  {
+   "w": "review",
+   "norm": "review",
+   "start_s": 19.36,
+   "end_s": 19.72,
+   "line": 3,
+   "i": 57
+  },
+  {
+   "w": "why",
+   "norm": "why",
+   "start_s": 19.72,
+   "end_s": 20.28,
+   "line": 3,
+   "i": 58
+  },
+  {
+   "w": "you",
+   "norm": "you",
+   "start_s": 20.28,
+   "end_s": 20.46,
+   "line": 3,
+   "i": 59
+  },
+  {
+   "w": "were",
+   "norm": "were",
+   "start_s": 20.46,
+   "end_s": 20.56,
+   "line": 3,
+   "i": 60
+  },
+  {
+   "w": "disqualified",
+   "norm": "disqualified",
+   "start_s": 20.56,
+   "end_s": 21.44,
+   "line": 3,
+   "i": 61
+  },
+  {
+   "w": "Now",
+   "norm": "now",
+   "start_s": 21.82,
+   "end_s": 22.055,
+   "line": 4,
+   "i": 62
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 22.055,
+   "end_s": 22.29,
+   "line": 4,
+   "i": 63
+  },
+  {
+   "w": "state",
+   "norm": "state",
+   "start_s": 22.29,
+   "end_s": 22.525,
+   "line": 4,
+   "i": 64
+  },
+  {
+   "w": "counts",
+   "norm": "counts",
+   "start_s": 22.525,
+   "end_s": 22.76,
+   "line": 4,
+   "i": 65
+  },
+  {
+   "w": "nine",
+   "norm": "nine",
+   "start_s": 22.76,
+   "end_s": 22.995,
+   "line": 4,
+   "i": 66
+  },
+  {
+   "w": "thousand",
+   "norm": "thousand",
+   "start_s": 22.995,
+   "end_s": 23.465,
+   "line": 4,
+   "i": 67
+  },
+  {
+   "w": "six",
+   "norm": "six",
+   "start_s": 23.465,
+   "end_s": 23.7,
+   "line": 4,
+   "i": 68
+  },
+  {
+   "w": "hundred",
+   "norm": "hundred",
+   "start_s": 23.7,
+   "end_s": 24.17,
+   "line": 4,
+   "i": 69
+  },
+  {
+   "w": "forty",
+   "norm": "forty",
+   "start_s": 24.17,
+   "end_s": 24.64,
+   "line": 4,
+   "i": 70
+  },
+  {
+   "w": "five",
+   "norm": "five",
+   "start_s": 24.64,
+   "end_s": 24.875,
+   "line": 4,
+   "i": 71
+  },
+  {
+   "w": "online",
+   "norm": "online",
+   "start_s": 24.875,
+   "end_s": 25.345,
+   "line": 4,
+   "i": 72
+  },
+  {
+   "w": "tests",
+   "norm": "tests",
+   "start_s": 25.345,
+   "end_s": 25.58,
+   "line": 4,
+   "i": 73
+  },
+  {
+   "w": "in",
+   "norm": "in",
+   "start_s": 25.58,
+   "end_s": 25.815,
+   "line": 4,
+   "i": 74
+  },
+  {
+   "w": "twenty",
+   "norm": "twenty",
+   "start_s": 25.815,
+   "end_s": 26.285,
+   "line": 4,
+   "i": 75
+  },
+  {
+   "w": "twenty",
+   "norm": "twenty",
+   "start_s": 26.285,
+   "end_s": 26.755,
+   "line": 4,
+   "i": 76
+  },
+  {
+   "w": "six",
+   "norm": "six",
+   "start_s": 26.755,
+   "end_s": 26.99,
+   "line": 4,
+   "i": 77
+  },
+  {
+   "w": "So",
+   "norm": "so",
+   "start_s": 27.69,
+   "end_s": 27.87,
+   "line": 5,
+   "i": 78
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 27.87,
+   "end_s": 28.01,
+   "line": 5,
+   "i": 79
+  },
+  {
+   "w": "next",
+   "norm": "next",
+   "start_s": 28.01,
+   "end_s": 28.23,
+   "line": 5,
+   "i": 80
+  },
+  {
+   "w": "step",
+   "norm": "step",
+   "start_s": 28.23,
+   "end_s": 28.57,
+   "line": 5,
+   "i": 81
+  },
+  {
+   "w": "is",
+   "norm": "is",
+   "start_s": 28.57,
+   "end_s": 28.85,
+   "line": 5,
+   "i": 82
+  },
+  {
+   "w": "January",
+   "norm": "january",
+   "start_s": 28.85,
+   "end_s": 29.25,
+   "line": 5,
+   "i": 83
+  },
+  {
+   "w": "4th",
+   "norm": "4th",
+   "start_s": 29.25,
+   "end_s": 29.95,
+   "line": 5,
+   "i": 84
+  },
+  {
+   "w": "2027",
+   "norm": "2027",
+   "start_s": 30.01,
+   "end_s": 30.77,
+   "line": 5,
+   "i": 85
+  },
+  {
+   "w": "when",
+   "norm": "when",
+   "start_s": 31.01,
+   "end_s": 31.17,
+   "line": 5,
+   "i": 86
+  },
+  {
+   "w": "bids",
+   "norm": "bids",
+   "start_s": 31.17,
+   "end_s": 31.43,
+   "line": 5,
+   "i": 87
+  },
+  {
+   "w": "to",
+   "norm": "to",
+   "start_s": 31.43,
+   "end_s": 31.67,
+   "line": 5,
+   "i": 88
+  },
+  {
+   "w": "run",
+   "norm": "run",
+   "start_s": 31.67,
+   "end_s": 31.87,
+   "line": 5,
+   "i": 89
+  },
+  {
+   "w": "these",
+   "norm": "these",
+   "start_s": 31.87,
+   "end_s": 32.05,
+   "line": 5,
+   "i": 90
+  },
+  {
+   "w": "tests",
+   "norm": "tests",
+   "start_s": 32.05,
+   "end_s": 32.35,
+   "line": 5,
+   "i": 91
+  },
+  {
+   "w": "are",
+   "norm": "are",
+   "start_s": 32.35,
+   "end_s": 32.69,
+   "line": 5,
+   "i": 92
+  },
+  {
+   "w": "due",
+   "norm": "due",
+   "start_s": 32.69,
+   "end_s": 33.04,
+   "line": 5,
+   "i": 93
+  }
+ ],
+ "length_s": 33.04
+}

@@ -1,0 +1,119 @@
+{
+  "path": "out/velocity/2026-12-25-velocity-1/build/animatic.mp4",
+  "seconds": 34.47,
+  "width": 1080,
+  "height": 1920,
+  "film": "out/velocity/2026-12-25-velocity-1/build/animatic_silent.mp4",
+  "slides": 0,
+  "starts": [
+    0.15,
+    6.44,
+    11.41,
+    16.68,
+    21.82,
+    27.69
+  ],
+  "audio": true,
+  "music": "Chill Trap",
+  "track_id": "aries_beats_chill_trap",
+  "music_log": "off",
+  "credit": "Music \"Chill Trap\" by Aries Beats (auboutdufil.com) / Licensed under CC BY 4.0, creativecommons.org/licenses/by/4.0 / Trimmed and mixed for this video",
+  "credit_drawn": true,
+  "credit_from_s": 32.97,
+  "credit_drawn_text": "Music \"Chill Trap\" by Aries Beats / auboutdufil.com, CC BY 4.0, trimmed",
+  "voice": "Sulafat via gemini-3.1-flash-tts-preview",
+  "narration_source": "out/velocity/2026-12-25-velocity-1/narration.json",
+  "narration": [
+    "Two violations and Alaskans testing at home fail the DMV test, the state wrote December 23rd.",
+    "Yet the state wrote that the watching is more AI recorded versus a human person.",
+    "So a photo is taken every twenty five to thirty seconds while you answer the questions.",
+    "Still, in this update the state says a person can review why you were disqualified.",
+    "Now the state counts nine thousand six hundred forty five online tests in twenty twenty six.",
+    "So the next step is January 4th, 2027, when bids to run these tests are due."
+  ],
+  "heard": [
+    "Two violations and Alaskan's testing at home failed the DMV test. The state wrote December 23rd.",
+    "Yet the state wrote that the watching is more AI-recorded, versus a human person.",
+    "So a photo is taken every 25 to 30 seconds while you answer the questions.",
+    "Still, in this update, the state says a person can review why you are disqualified.",
+    "Now the state counts 9,645 online tests in 2026.",
+    "So the next step is January 4th, 2027, when bids to run these tests are due."
+  ],
+  "voice_seconds": 31.07,
+  "voice_lufs": -15.8,
+  "music_under_voice_lufs": -38.8,
+  "music_in_pauses_lufs": -43.8,
+  "voice_over_music_db": 23.0,
+  "bed_offset_seconds": 59.55,
+  "real_ending": false,
+  "drop_at_s": null,
+  "duck_db": -5.0,
+  "pause_under_voice_db": 28.0,
+  "voiced": [
+    [
+      0.4,
+      6.04
+    ],
+    [
+      6.46,
+      11.06
+    ],
+    [
+      11.48,
+      16.32
+    ],
+    [
+      16.7,
+      21.46
+    ],
+    [
+      21.84,
+      26.94
+    ],
+    [
+      27.7,
+      33.04
+    ]
+  ],
+  "effects": 5,
+  "sound_check": "pass",
+  "motion_check": "pass",
+  "contact_sheet": "out/velocity/2026-12-25-velocity-1/build/animatic.mp4.sheet.jpg",
+  "motion": {
+    "seconds_sampled": 34.5,
+    "samples": 69,
+    "mean_frame_change": 8.63,
+    "mean_change_after_pan_zoom": 9.25,
+    "cuts": 12,
+    "compositions": 10,
+    "composition_seconds": [
+      1.5,
+      2.0,
+      4.0,
+      2.5,
+      1.5,
+      5.5,
+      4.0,
+      1.5,
+      3.5,
+      6.5
+    ],
+    "dominant_share": 0.188,
+    "live_motion_median": 0.0559,
+    "live_motion_mean": 0.0684,
+    "black_seconds": 0.0,
+    "opening_first_frame_black": false,
+    "opening_first_second_motion": 0.0421,
+    "opening_live_motion_median": 0.0591
+  },
+  "sound": {
+    "integrated_lufs": -16.0,
+    "true_peak_dbtp": -1.5,
+    "first_second_lufs": -15.7,
+    "longest_silence_seconds": 0.0,
+    "bed_jump_db": -0.4,
+    "voice_over_music_db": 22.3
+  },
+  "lufs": -16.0,
+  "sha256": "c064f8ba07387ced4f4bb6ab68e68b0d628d7538d41f6d8c7c05ef7ce54d12c1"
+}
