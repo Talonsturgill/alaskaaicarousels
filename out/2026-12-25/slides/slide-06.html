@@ -99,6 +99,9 @@ window.renderReady=(async()=>{
 
   /* 2b. flow round: 05's skim-iced pool runs across the cut and closes here
      in a frosted rim (05's own shore line, evaluated at gx 5400 on) */
+  // craft cycle: the carved hummock relief carried up into the empty mid band
+  [9.5].forEach((d,i)=>hummockRow(cx,{y:FY.groundY(d),amp:FY.px(0.2,d),seed:SEED+80+i,lit:FY.mix('#A8A6C4','#6C6A88',d/40),
+    body:FY.mix('#5E5F84','#6A6888',d/40),lee:FY.mix('#3E4064','#5A5A7C',d/40),n:4+i,depth:FY.px(0.5,d),glints:8+i*4,rimW:0.9+i*0.2}));
   freezeRim(cx);
 
   /* 3. far spruce line, 120 m, fogged toward the dusk band */
@@ -114,7 +117,10 @@ window.renderReady=(async()=>{
 
   /* 4. buried tussocks, far ones first */
   const MOUNDS=[];
-  for(let k=0;k<96;k++){ const y=830+Math.pow(R(),0.6)*520, x=R()*W, s=R(); if(k%2) continue; if(x<680&&y>1215) continue; if(x>40&&x<360&&y>1100&&y<1250) continue; if(x>340&&x<1010&&y<985) continue; if(x<rimX(y)+40) continue; MOUNDS.push({x:x,y:y,d:FY.depth(y),s:s}); }
+  for(let k=0;k<96;k++){ const y=830+Math.pow(R(),0.6)*520, x=R()*W, s=R(); if(k%2&&y>1120) continue; if(x<680&&y>1215) continue; if(x>40&&x<360&&y>1100&&y<1250) continue; if(y<990&&hitsType(x-30,x+30,y-20,y)) continue; if(x<rimX(y)+40) continue; MOUNDS.push({x:x,y:y,d:FY.depth(y),s:s}); }
+  // craft cycle: the empty mid band (y 870 to 1190) gets the carved hummock
+  // relief and far domes, falling off in size with perspective
+  for(let k=0;k<26;k++){ const y=880+R()*300, x=R()*W, s=R(); if(hitsType(x-30,x+30,y-20,y)) continue; if(x<rimX(y)+40) continue; if(x>40&&x<360&&y>1100) continue; MOUNDS.push({x:x,y:y,d:FY.depth(y),s:s}); }
   MOUNDS.sort((a,b)=>a.y-b.y);
   MOUNDS.filter(m=>m.y<1080).forEach(m=>mound(cx,m));
 
@@ -131,7 +137,7 @@ window.renderReady=(async()=>{
     cx.save();cx.translate(x,b+4);cx.scale(1,0.22);
     g=cx.createRadialGradient(0,0,0,0,0,56);g.addColorStop(0,'rgba(22,22,46,0.92)');g.addColorStop(1,'rgba(30,30,58,0)');
     cx.fillStyle=g;cx.beginPath();cx.arc(0,0,56,0,6.2832);cx.fill();cx.restore();
-    FY.spruce(cx,{x:x,base:b,h:h,seed:SEED+s,col:'#151C22',snow:'#9E9CC0',snowA:0.8,snowK:0.3,detail:1.0});
+    FY.spruce(cx,{varied:true,capBreak:true,needles:true,slim:11,x:x,base:b,h:h,seed:SEED+s,col:'#151C22',snow:'#B4B2D4',snowA:0.85,snowK:0.5,detail:1.3});   // craft cycle: fuller bough masses, snow caps
     contact(cx,x,b+1,24,'#1E1E40',0.75);
     MIDS.push({x:x,base:b,h:h});
   });

@@ -118,7 +118,7 @@ window.renderReady=(async()=>{
     oc.closePath();oc.fill();
   } }
   // punch the engraving clear of the type and draw it
-  AKPOST.reserve(oc,typeBoxes,{erase:true,feather:16});
+  AKPOST.reserve(oc,typeBoxes.concat(FY.lineRects('.site',10)),{erase:true,feather:16});   // craft cycle: keep the sedge off the alaskaaihq.com fixture
   cx.drawImage(off,0,0,W,H);
 
   /* 3b. flow round: 02's meltwater runs out into the first 120 px, and the
@@ -130,7 +130,7 @@ window.renderReady=(async()=>{
   /* 4. the mid hummock row at about 4 m, then the near row at 2 m over it */
   const midRow=[], nearRow=[];
   for(let x=-40;x<1140;x+=70+R()*60){ const hm={x:x,y:1000+R()*36,rx:44+R()*30,ry:24+R()*12,red:R()<0.35}; if(x>150) midRow.push(hm); }
-  [[600,1150,120,62],[760,1120,110,58],[930,1160,150,78],[1080,1130,120,64],[460,1210,110,58],[700,1260,170,90],[930,1320,180,90],[220,1250,130,64],[400,1330,150,70]]
+  [[600,1150,120,62],[760,1120,110,58],[930,1160,150,78],[1080,1130,120,64],[460,1210,110,58],[700,1260,170,90],[930,1320,180,90],[220,1250,130,64],[480,1330,150,70]]
     .forEach(([x,y,rx,ry])=>{ const red=R()<0.4; nearRow.push({x,y,rx,ry,red:x===1080?false:(x===930?true:red)}); });
   midRow.forEach(h=>hummock(cx,h,R));
   nearRow.sort((a,b)=>a.y-b.y).forEach(h=>hummock(cx,h,(h.x===1080||h.x===930)?AK.rng(SEED+3000+h.x):R));

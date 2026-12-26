@@ -109,7 +109,7 @@ window.renderReady=(async()=>{
   [[700,4.1,11],[742,3.0,12]].forEach(([x,hm,s])=>{ const d=14, b=FY.groundY(d), hh=FY.px(hm,d);
     if(hitsType(x-30,x+30,b-hh)) return;
     FY.treeWell(cx,{x:x,y:b,w:hh/6.5,deep:'#3E3866',hollow:'#7A74A0',lip:'#F0C6B8',lipA:0.35,a:0.8});
-    FY.spruce(cx,{x:x,base:b,h:hh,seed:SEED+s,col:'#202B26',rim:'#F2C1A8',rimA:0.8,sunX:SUN[0],snow:'#E2E2EA',snowLee:'#8B8AA6',snowA:0.8,snowK:0.3,skirt:true});
+    FY.spruce(cx,{varied:true,capBreak:true,needles:true,x:x,base:b,h:hh,seed:SEED+s,col:'#202B26',rim:'#F2C1A8',rimA:0.8,sunX:SUN[0],snow:'#E2E2EA',snowLee:'#8B8AA6',snowA:0.8,snowK:0.3,skirt:true});
     hollow(cx,x,b+6,hh/3.6,9,0.65);
   });
 
@@ -117,7 +117,7 @@ window.renderReady=(async()=>{
   // the well first: a lilac hollow darker toward the trunk, a soft lit far
   // lip catching the 1.7 deg sun, no ring. The skirt boughs then rest on it.
   FY.treeWell(cx,{x:NEAR.x,y:NEAR.base+6,w:175,flat:0.15,deep:'#3A3462',hollow:'#8B8AA6',a:0.88});
-  const box=FY.spruce(cx,{x:NEAR.x,base:NEAR.base,h:NEAR.h,seed:SEED+77,col:'#1B2620',rim:'#F2C1A8',rimA:0.95,sunX:SUN[0],snow:'#E9EEF0',snowLee:'#8B8AA6',snowA:0.85,snowK:0.3,detail:1.25,skirt:true});
+  const box=FY.spruce(cx,{varied:true,capBreak:true,needles:true,x:NEAR.x,base:NEAR.base,h:NEAR.h,seed:SEED+77,col:'#1B2620',rim:'#F2C1A8',rimA:0.95,sunX:SUN[0],snow:'#E9EEF0',snowLee:'#8B8AA6',snowA:0.85,snowK:0.3,detail:1.25,skirt:true});
   hollow(cx,NEAR.x,NEAR.base+12,185,22,0.75);
 
   MOUNDS.filter(m=>m.d<=8.9&&!(Math.abs(m.x-NEAR.x)<150&&m.y<1090)&&!(m.x<640&&m.y>1225)).forEach(m=>mound(cx,m));

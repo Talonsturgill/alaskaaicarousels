@@ -130,6 +130,15 @@ window.renderReady=(async()=>{
   cx.globalCompositeOperation='source-over';
   g=cx.createLinearGradient(0,820,0,H);g.addColorStop(0,'rgba(40,56,62,0)');g.addColorStop(1,'rgba(28,40,46,0.45)');
   cx.fillStyle=g;cx.fillRect(0,800,W,H-800);
+  // craft cycle: the open right water. A brighter sky sheen toward the far
+  // edge and cat's-paw ripple patches (clusters of short lit and dark dashes) that break it
+  cx.save();cx.translate(920,1120);cx.scale(1,0.45);
+  g=cx.createRadialGradient(0,0,0,0,0,300);g.addColorStop(0,'rgba(200,212,216,0.24)');g.addColorStop(1,'rgba(200,212,216,0)');
+  cx.fillStyle=g;cx.beginPath();cx.arc(0,0,300,0,6.2832);cx.fill();cx.restore();
+  { const RW=AK.rng(SEED+881);
+    for(let p=0;p<9;p++){const px=730+RW()*340, py=1150+RW()*190, sp=30+RW()*50, n=30+Math.floor(RW()*40);
+      for(let j=0;j<n;j++){const dx=(RW()+RW()-1)*sp, dy=(RW()+RW()-1)*sp*0.18, L=3+RW()*9*(py-1100)/250;
+        cx.fillStyle=RW()<0.55?'rgba(214,224,228,0.38)':'rgba(24,36,42,0.32)';cx.fillRect(px+dx,py+dy,L,0.9);}}}
   // candle-ice pans drifting in the open right pool: flat, foreshortened, a
   // lit far edge and a darker wet near edge, each with its own short reflection
   [[640,1318,62],[812,1262,44],[968,1302,70],[1030,1214,34],[720,1214,26]].forEach(([px,py,pr],i)=>{
@@ -137,10 +146,12 @@ window.renderReady=(async()=>{
     for(let a=0;a<14;a++){const t=a/14*6.2832, k=0.8+0.35*RR();pts.push([px+Math.cos(t)*pr*k,py+Math.sin(t)*pry*k]);}
     const path=(oy)=>{cx.beginPath();pts.forEach((q,j)=>j?cx.lineTo(q[0],q[1]+oy):cx.moveTo(q[0],q[1]+oy));cx.closePath();};
     cx.save();cx.filter='blur(2px)';cx.fillStyle='rgba(200,210,214,0.18)';path(pry*1.6);cx.fill();cx.restore();
-    cx.fillStyle='#5E6E72';path(1.5);cx.fill();
+    for(let o=Math.max(2,pry*0.6);o>0;o-=0.5){cx.fillStyle=o>1?'#56666C':'#7A8A90';path(o);cx.fill();}   // the rotting floe's lee face: a real thickness, darker toward the water
     const ig=cx.createLinearGradient(0,py-pry,0,py+pry);ig.addColorStop(0,'#D8E0E2');ig.addColorStop(0.6,'#AEBAC0');ig.addColorStop(1,'#8494A0');
     cx.fillStyle=ig;path(0);cx.fill();
-    cx.save();path(0);cx.clip();cx.fillStyle='rgba(246,248,246,0.8)';cx.beginPath();
+    cx.save();path(0);cx.clip();
+    for(let c=0;c<pr*3;c++){cx.fillStyle=RR()<0.5?'rgba(120,136,146,0.35)':'rgba(255,255,255,0.5)';cx.fillRect(px+(RR()-0.5)*pr*2,py+(RR()-0.5)*pry*2,1.2,0.7);}   // candled grain
+    cx.fillStyle='rgba(246,248,246,0.8)';cx.beginPath();
     cx.ellipse(px,py-pry*0.2,pr*0.95,pry*0.9,0,Math.PI*1.1,Math.PI*1.9);cx.ellipse(px,py+pry*0.15,pr*0.9,pry*0.9,0,Math.PI*1.9,Math.PI*1.1,true);cx.fill();cx.restore();
   });
   // round 3: the ripple hairlines are gone (they read as scan lines twice);
@@ -152,7 +163,7 @@ window.renderReady=(async()=>{
   // flow round: seven tussocks, not eleven, each its own height, lean, age
   // and leaf colour; the eighth (i 99) straddles the cut at gx 2142 and 03
   // draws its remainder with the same seeds
-  [[110,1032,0.62],[318,1050,0.9],[520,1074,0.55],[176,1150,1.12],[436,1196,0.8],[84,1282,1.42],[368,1316,1.18]]
+  [[110,1032,0.62],[318,1050,0.9],[520,1074,0.55],[176,1150,1.12],[436,1196,0.8],[96,1232,1.3],[470,1322,1.1]]   // craft cycle: the two near tussocks step off the alaskaaihq.com fixture
     .forEach(([x,y,s],i)=>TUS.push({x,y,s,i}));
   TUS.push({x:1062,y:1010,s:0.85,i:99});
   TUS.sort((a,b)=>a.y-b.y);
@@ -175,15 +186,23 @@ window.renderReady=(async()=>{
   // light stays, tussocks keep their modelling), then a thin gold film; 01's
   // 0.45 still arrives at the cut
   cx.clip();
-  cx.globalCompositeOperation='screen';cx.fillStyle=FY.rgba('#FFE7A8',0.22);cx.fillRect(0,900,800,320);
-  cx.globalCompositeOperation='color';cx.fillStyle=FY.rgba('#FFC72C',0.55);cx.fillRect(0,900,800,320);
+  // craft cycle: a TRANSLUCENT film. The hue shift keeps 01's strength only at
+  // the cut and eases away by x 240, so the tussocks and water read through in
+  // their own colour; the bright gold lives on the edges and the arc band
+  let cg=cx.createLinearGradient(0,0,716,0);cg.addColorStop(0,FY.rgba('#FFE7A8',0.22));cg.addColorStop(0.33,FY.rgba('#FFE7A8',0.05));cg.addColorStop(1,FY.rgba('#FFE7A8',0.05));
+  cx.globalCompositeOperation='screen';cx.fillStyle=cg;cx.fillRect(0,900,800,320);
+  cg=cx.createLinearGradient(0,0,716,0);cg.addColorStop(0,FY.rgba('#FFC72C',0.55));cg.addColorStop(0.33,FY.rgba('#FFC72C',0.14));cg.addColorStop(1,FY.rgba('#FFC72C',0.12));
+  cx.globalCompositeOperation='color';cx.fillStyle=cg;cx.fillRect(0,900,800,320);
   cx.globalCompositeOperation='source-over';
-  const fg=cx.createLinearGradient(0,0,716,0);fg.addColorStop(0,FY.rgba('#FFC72C',0.45));fg.addColorStop(0.3,FY.rgba('#FFC72C',0.12));
-  fg.addColorStop(1,FY.rgba('#FFC72C',0.12));
+  const fg=cx.createLinearGradient(0,0,716,0);fg.addColorStop(0,FY.rgba('#FFC72C',0.45));fg.addColorStop(0.33,FY.rgba('#FFC72C',0.08));
+  fg.addColorStop(1,FY.rgba('#FFC72C',0.08));
   cx.fillStyle=fg;cx.fillRect(0,900,800,320);
   // the band inside the arc follows the arc (an annular sector, not a stripe)
-  cx.beginPath();cx.arc(VX,VY,RAD,0,-0.12,true);cx.arc(VX,VY,RAD-24,-0.12,0,false);cx.closePath();
-  cx.fillStyle=FY.rgba('#FFC72C',0.72);cx.fill();cx.restore();
+  cx.beginPath();cx.arc(VX,VY,RAD,0,-0.12,true);cx.arc(VX,VY,RAD-12,-0.12,0,false);cx.closePath();
+  cx.fillStyle=FY.rgba('#FFC72C',0.62);cx.fill();
+  // and a soft inner glow off the band instead of a hard slab edge
+  cx.beginPath();cx.arc(VX,VY,RAD-12,0,-0.12,true);cx.arc(VX,VY,RAD-60,-0.12,0,false);cx.closePath();
+  const bgl=cx.createLinearGradient(VX+RAD-60,0,VX+RAD-12,0);bgl.addColorStop(0,FY.rgba('#FFC72C',0));bgl.addColorStop(1,FY.rgba('#FFC72C',0.22));cx.fillStyle=bgl;cx.fill();cx.restore();
   const wg=FY.wedge(cx,{vx:VX,vy:VY,r:RAD,ang:0.12,fill:0,edge:2,ray:'#13201B',taper:[3,4]});
   // round-cap dot leader from the label to the arc's midpoint
   const MID=[VX+RAD*Math.cos(0.06),VY-RAD*Math.sin(0.06)];

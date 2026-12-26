@@ -163,7 +163,7 @@ Per-frame craft checks (plan.md standing weakness): (1) the largest object is bu
 - guard tag `TWO FIGURES FROM THE PAPER, NOT ONE SPLIT`
 - counter `04 / 07`, site fixture `alaskaaihq.com`
 3. **Reader takeaway.** The authors put about 0.06 radians down to where the noise comes from and say the ground does more.
-4. **Layout map.** Kicker y 110 to 140; headline columns 1 to 8, y 160 to 340; body columns 1 to 7 (x 80 to 640), y 370 to 620; guard tag (80, 860). Fireweed stand right, x 640 to 1080, y 560 to 1350, crossing the right cut. Wedge A (0.12) vertex (80, 990), radius 440 [design], label above it at (110, 930). Wedge B (0.06) vertex (300, 1225), radius 440 [design], label at (330, 1165). Vertex distance sqrt(220^2 + 235^2) = 322 px, never nested. Focal point between the wedges at (400, 1100), near the lower-left third (360, 900). Eye path: headline, body, guard tag, wedge A, wedge B, the fireweed. Quiet zone the late-summer sky x 80 to 640, y 96 to 640.
+4. **Layout map.** Kicker y 110 to 140; headline columns 1 to 8, y 160 to 340; body columns 1 to 7 (x 80 to 640), y 370 to 620; guard tag (80, 860). Fireweed stand right, x 640 to 1080, y 560 to 1350, crossing the right cut. Wedge A (0.12) vertex (80, 990), radius 440 [design], label above it at (110, 930). Wedge B (0.06) vertex (800, 1240), radius 440 [design], mirrored to open LEFT, label at (356, 1136). Vertex distance sqrt(720^2 + 250^2) = 762 px, facing opposite ways, never nested (craft cycle). Focal point between the wedges at (400, 1100), near the lower-left third (360, 900). Eye path: headline, body, guard tag, wedge A, wedge B, the fireweed. Quiet zone the late-summer sky x 80 to 640, y 96 to 640.
 4a. **Lower-third treatment.** The bottom band carries a graded, lit foreground plane of late-summer meadow, its tone built in seeded hachure that darkens into cast shadow at the stalk bases, the fireweed stand's crimson leaf masses with lit faces and lee shadow on the right, silky coma backlit with a rim light, and the two separate gold wedges laid over that modelled grass on the left, so the lowest third carries the frame's argument on modelled ground.
 5. **Depth plan.** Late summer sky #D4D8CC, sun off the top (35 deg); far spruce fogged; dwarf birch turning rust #B5582A in the mid plane; meadow hachure at 3 to 12 m; fireweed stand at 2 to 4 m; one near fireweed stalk at 1.2 m defocused 4 px crossing the right cut; wedges overlay; type; grain. Cues: occlusion, atmosphere, scale, DOF, backlight on the coma. Focal plane the fireweed stand.
 6. **Continuity device state.** Panorama window gx 3240 to 4320, LATE SUMMER plateau. Wedges: 0.12 filled gold 0.45; 0.06 outlined gold 2 px and filled with seeded hachure (#63) in gold at 0.6, no solid fill, on its own vertex. A fireweed stalk crosses the right cut into 05.
@@ -173,7 +173,7 @@ Per-frame craft checks (plan.md standing weakness): (1) the largest object is bu
 10. **Type spec.** Kicker as 02. Headline Fraunces 96 px, fit 88 to 104, two lines, max width 600. Body Bricolage 34 px, max width 560, seven lines max. Labels Bricolage opsz 12 wdth 75 wght 600 caps 28 px. Guard Bricolage 600 caps 20 px #3E4A44, data-decorative.
 11. **Iconography/anchor spec.** The two wedges are the anchor. Fireweed reference USDA PLANTS, Chamaenerion angustifolium. Labels on round-cap dot leaders (#69) 1.5 px.
 12. **Reference intent.** A scientist's figure redrawn into a field-guide meadow plate, honest about two numbers.
-13. **Risk flags.** A reader sees 0.06 as half of 0.12 (separate vertices 322 px apart, guard tag, labels say the authors attribute it). Wedge B too thin at thumb (26 px opening at the arc, hachure plus 2 px outline; check at 432 px). Fireweed into the body text (stand right of x 640).
+13. **Risk flags.** A reader sees 0.06 as half of 0.12 (separate vertices 762 px apart facing opposite ways, guard tag at 28 px, labels say the authors attribute it). Wedge B too thin at thumb (26 px opening at the arc, hachure plus 2 px outline; check at 432 px). Fireweed into the body text (stand right of x 640).
 14. **Acceptance checklist.**
 - [ ] the 0.06 wedge is on its own vertex, never inside or touching the 0.12 wedge
 - [ ] the body says "The authors attribute"
@@ -304,6 +304,12 @@ Every dossier number or planned element the Phase 7 build and the Phase 8 pre-cr
 | 06 (flow round) | seven rows led by Published; snow plain at the left cut | Running until leads at 44 px with 52 px air; repeats trimmed to figures; 05's skim ice crosses the cut and closes in a frosted rim; rows 6 and 7 held to the dusk band by a soft reserve |
 | 07 (flow round) | moose prints at the lower left; aurora hem at y 680 (the dark sky under it read as a ridge) | prints CUT; aurora curtains lowered to hang straight over FY.farBand (hems at y 762 and 772) |
 | 01, 04 | (no change from the dossier at Phase 8) | qa.py PASS with 0 warns after this pass (the 06 low-left sapling contact warn cleared) |
+| 05 (craft cycle) | skim ice: horizontal sheen streaks, uniform bubbles, faint hairline crack | still black ice: one glassy overcast sheen (no streaks), broad deep-tone pools, wind-scoured snow dust lying on the ice, bubbles in 13 depth-graded clusters (far blurred, near sharp with specular and shadow), a lit white radial crack network with branches and a ring crack, a frozen white collar at every stem base, short faint stem reflections, 14 clumps not 20 |
+| 04 (craft cycle) | guard tag 20 px #3E4A44 decorative; wedge B vertex (300, 1225), 322 px from A, opening right | guard tag 28 px #13201B at y 838, content (not decorative); wedge B mirrored about its own vertex (800, 1240), opening LEFT, 762 px from A, same 440 px radius, hachure step 7 / 2.6 px; label B at (356, 1136); clumps grow up to the lower rays (calm falloff 16 px under the wedges), stronger lit/lee tone field, clump size grows toward the foreground row, a soft lee band in the grass under each lower ray; grass kept off the site fixture |
+| 02 (craft cycle) | wedge 'color' tint 0.55 and screen 0.22 over the whole sector, 24 px arc band at 0.72 | the tint keeps 01's strength only at the cut and eases to 0.12 by x 240 (film 0.08), so tussocks and water read in their own colour; 12 px arc band at 0.62 with a soft inner glow; open right water gets a soft sky sheen and cat's-paw ripple clusters; floes carry a lee thickness face and candled grain; the two near tussocks moved to (96, 1232) and (470, 1322), off the site fixture |
+| 06 (craft cycle) | flat purple band between the card and the domes; saplings thin | a carved hummock row at 9.5 m plus 26 far domes in the y 880 to 1190 band (perspective falloff, skipping type); saplings slim 11, detail 1.3, varied tiers, broken snow caps, needle ticks |
+| 01 (craft cycle) | near spruce and the 14 m pair: even tiers with uniform caps | FY.spruce opt-in options varied (tier spacing, length, droop and gaps vary), capBreak (partial off-centre crescents, about 45 percent of boughs bare) and needles (ticks off each pad's lower edge, own rng); other slides' spruce unchanged (07 render byte-identical) |
+| 03 (craft cycle) | sedge engraving and the near hummock crossing the site fixture | the engraving reserve includes the site line; near hummock moved from x 400 to 480 |
 
 ## GATE STATUS, generated by scripts/gate_status.py --sync
 
@@ -312,14 +318,14 @@ GATE STATUS -- generated by scripts/gate_status.py from the artifacts in out/202
 [PASS] render         7/7 slides OK, 0 page errors, 0 overflow warnings
 [WARN] qa.py          WARN, 0 fails, 1 warns
 [PASS] dossier_check  PASS, 7 dossiers, 0 fails, 0 warns
-[PASS] reconciled     BUILD RECONCILIATION present, 25 table row(s), 6716 chars
-[PASS] caption_check  PASS, 877 chars, hook 134, 3 hashtags
+[PASS] reconciled     BUILD RECONCILIATION present, 31 table row(s), 9015 chars
+[PASS] caption_check  PASS, 871 chars, hook 134, 3 hashtags
 [PASS] word_ban       word_ban: 0 banned word(s) in out/2026-12-25 and the docket
 [PASS] copy_sync      copy_sync_check: PASS -- 49 authored slide strings all present in the render; alaskaaihq.com on every slide; no banned slide string; no curl
 [PASS] aggregate      aggregate_check: PASS -- 13 aggregate assertion(s) detected, 13 declared -> out/2026-12-25/aggregate_report.json
 [PASS] plan_drift     plan_drift_check: PASS -- 7 claims indexed, 0 declared counts checked, 4 body quote(s) checked, 0 11a region set(s) checked, 0 drift(s)
 [PASS] tonal_arc      brightest 03, darkest 07, span 63.7 L*, as declared
-[PASS] bespoke        bespoke_check: PASS -- 7 slides, median pairwise art similarity 0.085 (fail at 0.60), max pair 0.294, drawn share 77% (161 drawn vs 49 block
+[PASS] bespoke        bespoke_check: PASS -- 7 slides, median pairwise art similarity 0.079 (fail at 0.60), max pair 0.309, drawn share 76% (166 drawn vs 54 block
 [PASS] scanner_sync   the live scan page still matches the routine contract
 [PASS] ledger_guard   LEDGER GUARD: PASS, 8 cron-written file(s) untouched
 [PASS] freshness      lead fairbanks-permafrost-seismic, primary event 5 day(s) old; 0 rejected
@@ -327,11 +333,11 @@ GATE STATUS -- generated by scripts/gate_status.py from the artifacts in out/202
 [PASS] gas_watch      143 day(s) on record, 129 verified, no gaps, latest 2026-12-25, EIA through 202609 over 132 months, model misses by 6.82%
 [PASS] gas_watch_live PASS, checked 2026-12-26T06:33:35Z
 [PASS] cron_health    9 scheduled workflows audited at 2026-12-26T06:13:10.564563Z
-[PASS] site_fresh     OK: docs/ is exactly a fresh build at --date 2026-12-25 (534 generated files)
-[PASS] assemble       7 slides, pdf vector 8.38 MB, 7 thumbs, sources verified
-[n/a ] score          score_report.json missing
-[FAIL] ship_gate      score_report.json missing. The run cannot ship or stop until it has been scored. ITERATE, do not stop. weakest: ?
+[FAIL] site_fresh     docs/ records a build for 2026-12-25, behind main's 2026-12-26: rebuild with site_build.py --date 2026-12-26
+[PASS] assemble       7 slides, pdf vector 8.29 MB, 7 thumbs, sources verified
+[PASS] score          8.18 / 10 vs threshold 8.0, scorer says passes=True
+[FAIL] ship_gate      CRAFT FLOOR: the total passes but artwork craft is 7.0, under the 8.5 craft floor, with 4 of 5 rounds used. Run ONE craft cycle on the frames the scorer named ([5, 4, 2, 6, 1]), re-render, re-gate, re-score, and record score_report.craft_cycle {frames, art_before, art_after}.
 [PASS] artifacts      every named artifact present, JSON parses, 7 slides valid
->> 1 FAIL row(s). Fix the artifact, not the sentence.
+>> 2 FAIL row(s). Fix the artifact, not the sentence.
 ```
 

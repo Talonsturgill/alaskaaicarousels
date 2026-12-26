@@ -3,7 +3,7 @@
      window gx 3240 to 4320, LATE SUMMER plateau, sun 35 deg above the frame.
      The meadow is built in seeded hachure that darkens into cast shadow at the
      stalk bases; a fireweed stand in seed fills the right; two separate gold
-     wedges with equal radii sit on separate vertices 322 px apart, 0.12 filled,
+     wedges with equal radii sit on separate vertices 762 px apart, facing opposite ways, 0.12 filled,
      0.06 outlined and hachured, never nested. -->
 <html><head><meta charset="utf-8">
 <link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
@@ -26,9 +26,9 @@ h1{position:absolute;left:80px;top:154px;width:640px;font-family:"Fraunces",seri
 .lab{position:absolute;font-family:"Bricolage Grotesque",sans-serif;font-weight:600;font-stretch:75%;
   font-variation-settings:"opsz" 12;font-size:28px;letter-spacing:.08em;color:#13201B;white-space:nowrap;line-height:1.15}
 #labB{letter-spacing:.04em}
-.guard{position:absolute;left:80px;top:852px;font-family:"Bricolage Grotesque",sans-serif;font-weight:600;font-stretch:75%;
-  font-variation-settings:"opsz" 12;font-size:20px;letter-spacing:.08em;color:#3E4A44;
-  text-shadow:0 0 3px #D4D8CC,0 0 6px #D4D8CC}
+.guard{position:absolute;left:80px;top:838px;font-family:"Bricolage Grotesque",sans-serif;font-weight:600;font-stretch:75%;
+  font-variation-settings:"opsz" 12;font-size:28px;letter-spacing:.06em;color:#13201B;
+  text-shadow:0 0 3px #D4D8CC,0 0 8px #D4D8CC}
 .ctr{position:absolute;right:80px;top:80px;font-family:"JetBrains Mono",monospace;font-weight:500;font-size:28px;
   color:#3E4A44;letter-spacing:.04em;font-variant-numeric:tabular-nums}
 .site{position:absolute;left:80px;top:1280px;font-family:"JetBrains Mono",monospace;font-weight:500;font-size:20px;color:#F0EEDC;opacity:.85}
@@ -39,9 +39,9 @@ h1{position:absolute;left:80px;top:154px;width:640px;font-family:"Fraunces",seri
 <div class="kick">LATE SUMMER</div>
 <h1>Is it the ground,<br>or the noise?</h1>
 <div class="body">Noise sources shift with the seasons too. The authors attribute about 0.06 radians to seasonal changes in the direction the noise comes from. They point to changes in the ground as the larger cause.</div>
-<div class="guard" data-decorative>TWO FIGURES FROM THE PAPER, NOT ONE SPLIT</div>
-<div class="lab" id="labA" style="left:110px;top:900px">0.12 RADIANS, THE SEASONAL SWING</div>
-<div class="lab" id="labB" style="left:316px;top:1116px">0.06 RADIANS,<br>AS THE AUTHORS ATTRIBUTE IT</div>
+<div class="guard">TWO FIGURES FROM THE PAPER, NOT ONE SPLIT</div>
+<div class="lab" id="labA" style="left:110px;top:904px">0.12 RADIANS, THE SEASONAL SWING</div>
+<div class="lab" id="labB" style="left:356px;top:1136px">0.06 RADIANS,<br>AS THE AUTHORS ATTRIBUTE IT</div>
 <div class="ctr">04 / 07</div>
 <div class="site" data-decorative>alaskaaihq.com</div>
 <script>
@@ -49,7 +49,8 @@ const W=1080,H=1350,SEED=20261225,SLIDE=4;
 const SUMMER=[[0,'#CDD5CB'],[470,'#D7DDD1'],[620,'#DDE2D6'],[712,'#E1E5DA'],[760,'#E4E7DC'],[796,'#E6E8DD']];
 const LATE=[[0,'#C4CABC'],[470,'#CFD3C6'],[620,'#D4D8CC'],[712,'#D8DBCF'],[760,'#DBDDD1'],[796,'#DEDFD3']];
 const FREEZE=[[0,'#979DA1'],[470,'#A2A8AB'],[620,'#A7ADB0'],[712,'#ABB0B3'],[760,'#AFB4B6'],[796,'#B3B7B8']];
-const A={v:[80,990],r:440,ang:0.12}, B={v:[300,1225],r:440,ang:0.06};
+// CRAFT CYCLE: B faces the other way from its own vertex, far from A, so 0.06 reads as a second figure, never a half
+const A={v:[80,990],r:440,ang:0.12}, B={v:[800,1240],r:440,ang:0.06,flip:true};
 window.renderReady=(async()=>{
   const cv=document.getElementById('art'), cx=cv.getContext('2d'); cx.scale(2,2);
   await document.fonts.ready;
@@ -111,18 +112,18 @@ window.renderReady=(async()=>{
   // under the fireweed and the clumps), then grass CLUMPS as filled masses:
   // clustered by noise with open swales between, sized by depth with a jump
   // to an overlapping foreground row, and calm openings under both wedges.
-  const calmRects=[[A.v[0]-10,A.v[1]-64,A.r+30,80],[B.v[0]-10,B.v[1]-40,B.r+30,56]].concat(FY.lineRects('.lab,.guard',6));
+  const calmRects=[[A.v[0]-10,A.v[1]-64,A.r+30,64,16],[B.v[0]-B.r-20,B.v[1]-34,B.r+30,34,16]].concat(FY.lineRects('.lab,.guard',6).map(b=>b.concat([46])));
   const calm=(x,y)=>{ let c=0;
-    calmRects.forEach(([x0,y0,w,h])=>{
-      const dx=Math.max(0,x0-x,x-(x0+w)), dy=Math.max(0,y0-y,y-(y0+h)); c=Math.max(c,Math.exp(-(dx*dx+dy*dy)/(46*46))); });
+    calmRects.forEach(([x0,y0,w,h,sg])=>{
+      const dx=Math.max(0,x0-x,x-(x0+w)), dy=Math.max(0,y0-y,y-(y0+h)); c=Math.max(c,Math.exp(-(dx*dx+dy*dy)/(sg*sg))); });
     return c; };
   // the tone field: soft flattened swells and hollows
-  for(let k=0;k<70;k++){
+  for(let k=0;k<110;k++){
     const y=812+Math.pow(R(),0.9)*540, d=FY.depth(y), x=R()*W, rx=FY.px(1.2+2.4*R(),d), ry=rx*0.16;
     const n=AK.simplex2((x+3240)*0.004,y*0.012), lit=n>0;
     hx.save();hx.translate(x,y);hx.scale(1,ry/rx);
     const tg=hx.createRadialGradient(0,0,0,0,0,rx);
-    tg.addColorStop(0,lit?'rgba(214,204,148,0.2)':'rgba(84,86,52,0.14)');tg.addColorStop(1,'rgba(0,0,0,0)');
+    tg.addColorStop(0,lit?'rgba(220,206,146,0.3)':'rgba(70,74,44,0.24)');tg.addColorStop(1,'rgba(0,0,0,0)');
     hx.fillStyle=tg;hx.beginPath();hx.arc(0,0,rx,0,6.2832);hx.fill();hx.restore();
   }
   // clumps, far to near
@@ -132,7 +133,7 @@ window.renderReady=(async()=>{
     const cl=0.5+0.5*AK.simplex2((x+3240)*0.0045,y*0.011);
     if(R()>0.28+0.9*cl*cl) continue;                       // swales open between clusters
     const cm=Math.max(calm(x,y),calm(x,y-FY.px(0.3,d))); if(R()<cm*0.99) continue;
-    const sz=FY.px(0.16+0.22*Math.pow(R(),2.2),d)*(0.8+0.5*cl);
+    const sz=FY.px(0.16+0.22*Math.pow(R(),2.2),d)*(0.8+0.5*cl)*(1+1.1*Math.pow(Math.max(0,(y-812)/538),3));   // strong growth toward the foreground row
     if(sz<1.2) continue;
     CL.push({x,y,d,sz,tone:AK.simplex2((x+3240)*0.002,y*0.006),cl,shade:shade(x,y)});
   }
@@ -143,7 +144,7 @@ window.renderReady=(async()=>{
   // smooth lit openings under the wedges and their labels, so the type sits
   // on calm lit meadow and the 0.06 hachure reads against it
   hx.save();hx.filter='blur(22px)';hx.fillStyle='rgba(196,190,146,0.35)';
-  calmRects.forEach(([x0,y0,w,h])=>{hx.beginPath();hx.ellipse(x0+w/2,y0+h/2,w/2+20,h/2+16,0,0,6.2832);hx.fill();});hx.restore();
+  calmRects.forEach(([x0,y0,w,h])=>{h=Math.max(h,40);hx.beginPath();hx.ellipse(x0+w/2,y0+h/2,w/2+20,h/2+16,0,0,6.2832);hx.fill();});hx.restore();
   CL.sort((a,b)=>a.y-b.y);
   CL.forEach(c=>{
     const near=Math.min(1,(c.y-812)/538), fog=Math.pow(1-near,2.2)*0.55;
@@ -173,7 +174,7 @@ window.renderReady=(async()=>{
     if(w>14) for(let k=0;k<Math.round(w/12);k++){ const sx=c.x+(RR()-0.5)*w*0.5, sy=c.y-h*(0.8+0.4*RR());
       hx.fillStyle=FY.rgba('#EDE2B4',0.65*(1-fog));hx.beginPath();hx.ellipse(sx,sy,Math.max(0.6,w*0.012),Math.max(1,w*0.04),0.3,0,6.2832);hx.fill(); }
   });
-  AKPOST.reserve(hx,artBoxes,{erase:true,feather:24});
+  AKPOST.reserve(hx,artBoxes.concat(FY.lineRects('.site',10)),{erase:true,feather:24});   // keep the grass off the alaskaaihq.com fixture
   cx.drawImage(hc,0,0,W,H);
 
   /* 3b. the near band's events: three low dwarf birch masses at the lower
@@ -205,17 +206,26 @@ window.renderReady=(async()=>{
   /* 5. grade, then the defocused near stalk, then the two wedges */
   AKPOST.grade(cx,{w:W,h:H,exposure:0.0,saturation:1.0,contrast:1.06,filmic:true,
     lift:[0.012,0.012,0.01],gain:[1.02,1.0,0.98],vignette:0.1,grain:{amount:0.025,size:1,seed:SEED},dither:true,sharpen:0.2});
+  // the wedges LIE on the meadow: a soft lee band in the grass under each lower ray
+  cx.save();cx.globalCompositeOperation='multiply';
+  [[A.v[0],A.v[1],A.r],[B.v[0]-B.r,B.v[1],B.r]].forEach(([x0,y0,r])=>{
+    cx.save();cx.translate(x0+r/2,y0+5);cx.scale(1,14/(r/2));
+    const lg=cx.createRadialGradient(0,0,0,0,0,r/2);lg.addColorStop(0,'rgba(74,76,44,0.42)');lg.addColorStop(0.7,'rgba(74,76,44,0.22)');lg.addColorStop(1,'rgba(74,76,44,0)');
+    cx.fillStyle=lg;cx.beginPath();cx.arc(0,0,r/2,0,6.2832);cx.fill();cx.restore();});
+  cx.restore();
   const wA=FY.wedge(cx,{vx:A.v[0],vy:A.v[1],r:A.r,ang:A.ang,fill:0.45,edge:2,ray:'#13201B',taper:[2,4]});
-  const wB=FY.wedge(cx,{vx:B.v[0],vy:B.v[1],r:B.r,ang:B.ang,fill:0,edge:2,ray:'#13201B',taper:[2,4],hatch:{step:8,angDeg:45,alpha:0.95,w:2.2}});
+  cx.save();cx.translate(2*B.v[0],0);cx.scale(-1,1);     // mirrored about its own vertex: it opens to the left
+  const wB=FY.wedge(cx,{vx:B.v[0],vy:B.v[1],r:B.r,ang:B.ang,fill:0,edge:2,ray:'#13201B',taper:[2,4],hatch:{step:7,angDeg:45,alpha:1,w:2.6}});
+  cx.restore();
   AK.grainOn(document.getElementById('grain'),{size:280,strength:40,seed:SEED+4});
 
   window.__akAssert=[
     {what:"wedge A opens at the true 0.12 radians",expect:0.12,actual:wA.actual,tol:0.0005,unit:"rad",at:[A.v[0]+300,Math.round(A.v[1]-300*Math.tan(A.ang))],r:12},
-    {what:"wedge B opens at the true 0.06 radians",expect:0.06,actual:wB.actual,tol:0.0005,unit:"rad",at:[B.v[0]+320,B.v[1]-10],r:10},
-    {what:"the two vertices stand 322 px apart, never nested",expect:322,actual:Math.hypot(B.v[0]-A.v[0],B.v[1]-A.v[1]),tol:2,unit:"px"},
+    {what:"wedge B opens at the true 0.06 radians",expect:0.06,actual:wB.actual,tol:0.0005,unit:"rad",at:[B.v[0]-320,B.v[1]-10],r:10},
+    {what:"the two vertices stand 762 px apart, facing opposite ways, never nested",expect:762,actual:Math.hypot(B.v[0]-A.v[0],B.v[1]-A.v[1]),tol:2,unit:"px"},
     {what:"the two wedges share one radius so the angles compare",expect:A.r,actual:Math.hypot(wB.lower[0]-B.v[0],wB.lower[1]-B.v[1]),tol:0.5,unit:"px"}
   ];
-  window.__akMotifs=[{what:"wedge A, 0.12 filled",rect:[120,950,400,40]},{what:"wedge B, 0.06 outlined and hachured",rect:[360,1200,380,25]},
+  window.__akMotifs=[{what:"wedge A, 0.12 filled",rect:[120,950,400,40]},{what:"wedge B, 0.06 outlined and hachured, facing left",rect:[370,1215,420,25]},
                      {what:"the fireweed stand in seed",rect:[650,600,420,700]}];
 })();
 

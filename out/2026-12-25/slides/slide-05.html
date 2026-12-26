@@ -86,40 +86,54 @@ window.renderReady=(async()=>{
   g=cx.createLinearGradient(0,880,0,H);g.addColorStop(0,'#4A5A60');g.addColorStop(0.18,'#33444A');g.addColorStop(0.6,'#22323A');g.addColorStop(1,'#1C2A30');
   cx.fillStyle=g;cx.fill();
   cx.save();poolPath(cx);cx.clip();
-  // the overcast's sheen on the new ice, broken by depth variation
-  for(let k=0;k<160;k++){const y=890+Math.pow(R(),1.3)*460, x=R()*W, rx=FY.px(0.8+2*R(),FY.depth(y)), ry=rx*0.08;
-    cx.save();cx.translate(x,y);cx.scale(1,ry/rx);
-    const m=cx.createRadialGradient(0,0,0,0,0,rx);const lift=R()<0.6;
-    m.addColorStop(0,lift?'rgba(150,164,168,0.14)':'rgba(14,22,26,0.22)');m.addColorStop(1,'rgba(0,0,0,0)');
-    cx.fillStyle=m;cx.beginPath();cx.arc(0,0,rx,0,6.2832);cx.fill();cx.restore();}
-  // far bubbles, soft and small (deep in the ice)
+  // CRAFT CYCLE: still black ice, not water. One glassy overcast sheen (no
+  // streaks), lighter toward the shore and toward the bright south sky
+  g=cx.createLinearGradient(0,880,0,H);g.addColorStop(0,'rgba(178,190,194,0.22)');g.addColorStop(0.25,'rgba(150,164,170,0.08)');g.addColorStop(1,'rgba(150,164,170,0)');
+  cx.fillStyle=g;cx.fillRect(0,870,W,H-870);
+  g=cx.createLinearGradient(0,0,W,0);g.addColorStop(0,'rgba(190,200,204,0)');g.addColorStop(0.7,'rgba(190,200,204,0.05)');g.addColorStop(1,'rgba(190,200,204,0.11)');
+  cx.fillStyle=g;cx.fillRect(0,870,W,H-870);
+  // depth tone: a few broad, soft, round lifts and pools of deeper black under the ice
+  for(let k=0;k<9;k++){const x=R()*W, y=960+R()*360, r=90+R()*140;
+    const m=cx.createRadialGradient(x,y,0,x,y,r);m.addColorStop(0,k%3?'rgba(10,18,22,0.22)':'rgba(84,102,108,0.12)');m.addColorStop(1,'rgba(0,0,0,0)');
+    cx.fillStyle=m;cx.fillRect(x-r,y-r,2*r,2*r);}
+  // wind-scoured snow dust lying ON the ice: thin irregular pale patches
+  for(let k=0;k<26;k++){const x=R()*W, y=900+Math.pow(R(),1.4)*430, d=FY.depth(y), rx=FY.px(0.6+1.6*R(),d), n=40+Math.floor(rx*1.5);
+    for(let j=0;j<n;j++){const a=R()*6.2832, rr=Math.pow(R(),0.7);
+      cx.fillStyle='rgba(214,222,224,'+(0.10+0.28*(1-rr)*R()).toFixed(3)+')';
+      cx.fillRect(x+Math.cos(a)*rx*rr,y+Math.sin(a)*rx*rr*0.18,1+R()*1.5,0.8);}}
+  // bubbles in depth-graded CLUSTERS: far groups small and blurred, near groups sharp and specular
+  const near=y=>Math.min(1,Math.max(0,(y-900)/420));
+  const clusters=[];for(let k=0;k<13;k++){let x,y,t=0;do{x=60+R()*960;y=930+Math.pow(R(),0.85)*400;t++;}while(t<20&&(x<380&&y>1240||Math.abs(y-1120)<16));clusters.push({x,y,n:10+Math.floor(R()*26),sp:FY.px(0.5+0.9*R(),FY.depth(y))});}
   const off=document.createElement('canvas');off.width=2160;off.height=2700;const oc=off.getContext('2d');oc.scale(2,2);
-  for(let k=0;k<70;k++){const y=900+Math.pow(R(),0.8)*440, x=R()*W, r=(3+R()*8)*Math.min(1,(y-860)/400);
-    oc.fillStyle='rgba(170,188,194,0.35)';oc.beginPath();oc.ellipse(x,y,r,r*0.45,0,0,6.2832);oc.fill();}
-  cx.save();cx.filter='blur(4px)';cx.drawImage(off,0,0,W,H);cx.restore();
-  // trapped bubble columns: strings of flattened discs, larger near the top of the ice
-  for(let k=0;k<16;k++){const x=R()*W, y0=940+Math.pow(R(),0.7)*380, sc=Math.min(1,(y0-860)/420);
-    for(let j=0;j<6+R()*8;j++){const r=(2+R()*7)*sc*(1-j*0.05), y=y0+j*(r*0.9+2)*0.5;
-      cx.fillStyle='rgba(176,196,204,0.42)';cx.beginPath();cx.ellipse(x+(R()-0.5)*4,y,r,r*0.38,0,0,6.2832);cx.fill();
-      cx.fillStyle='rgba(236,242,244,0.85)';cx.fillRect(x-r*0.3,y-r*0.15,1,0.8);}}
-  // near bubbles, sharp, with a 1 px specular and a dark lower rim
-  for(let k=0;k<50;k++){const y=960+Math.pow(R(),0.7)*390, x=R()*W, r=(3+R()*11)*Math.min(1,(y-860)/420);
-    cx.fillStyle='rgba(120,140,148,0.35)';cx.beginPath();cx.ellipse(x,y,r,r*0.45,0,0,6.2832);cx.fill();
-    cx.strokeStyle='rgba(200,214,218,0.55)';cx.lineWidth=1;cx.beginPath();cx.ellipse(x,y,r,r*0.45,0,Math.PI*1.05,Math.PI*1.95);cx.stroke();
-    cx.fillStyle='rgba(233,238,240,0.9)';cx.fillRect(x-r*0.4,y-r*0.25,1.2,1);}
-  // one radial crack with five branches, foreshortened onto the ice plane
+  clusters.filter(c=>near(c.y)<0.45).forEach(c=>{for(let j=0;j<c.n;j++){const gx=(R()+R()+R()-1.5)*c.sp, gy=(R()+R()+R()-1.5)*c.sp*0.22, r=(1.5+R()*4)*(0.4+near(c.y));
+    oc.fillStyle='rgba(176,194,200,0.5)';oc.beginPath();oc.ellipse(c.x+gx,c.y+gy,r,r*0.4,0,0,6.2832);oc.fill();}});
+  cx.save();cx.filter='blur(2.2px)';cx.drawImage(off,0,0,W,H);cx.restore();
+  clusters.filter(c=>near(c.y)>=0.45).forEach(c=>{const sz=0.5+near(c.y);for(let j=0;j<c.n;j++){
+    const gx=(R()+R()+R()-1.5)*c.sp, gy=(R()+R()+R()-1.5)*c.sp*0.24, r=(2+R()*R()*12)*sz, x=c.x+gx, y=c.y+gy;
+    cx.fillStyle='rgba(20,30,36,0.35)';cx.beginPath();cx.ellipse(x+0.6,y+r*0.22,r,r*0.4,0,0,6.2832);cx.fill();   // shadow under the disc
+    const bg=cx.createLinearGradient(0,y-r*0.4,0,y+r*0.4);bg.addColorStop(0,'rgba(214,226,230,0.75)');bg.addColorStop(1,'rgba(120,140,148,0.35)');
+    cx.fillStyle=bg;cx.beginPath();cx.ellipse(x,y,r,r*0.4,0,0,6.2832);cx.fill();
+    cx.strokeStyle='rgba(236,242,244,0.8)';cx.lineWidth=0.8;cx.beginPath();cx.ellipse(x,y,r,r*0.4,0,Math.PI*1.08,Math.PI*1.92);cx.stroke();
+    cx.fillStyle='rgba(250,252,252,0.95)';cx.fillRect(x-r*0.45,y-r*0.22,Math.max(1,r*0.25),1);}});
+  // one radial crack network, a LIT white fracture plane with branches and a dark shadow lip
   const rng=AK.rng(SEED+55);
-  for(let b=0;b<5;b++){
-    let a=b/5*6.2832+rng()*0.6, x=CRACK[0], y=CRACK[1], L=180+rng()*260;
-    const pts=[[x,y]];
-    for(let j=0;j<8;j++){a+=(rng()-0.5)*0.5;x+=Math.cos(a)*L/8;y+=Math.sin(a)*L/8*0.32;pts.push([x,y]);}
-    // a fracture INSIDE the ice: a dark lower lip offset 1.5 px under a thin lit
-    // edge, tapering from 2 px at the origin to 0.5 px at the tips, no glow
-    for(let q=1;q<pts.length;q++){ const w=2-1.5*(q/(pts.length-1)), p0=pts[q-1], p1=pts[q];
-      cx.strokeStyle='rgba(14,20,24,0.6)';cx.lineWidth=w;cx.beginPath();cx.moveTo(p0[0],p0[1]+1.5);cx.lineTo(p1[0],p1[1]+1.5);cx.stroke();
-      cx.strokeStyle='rgba(233,238,240,0.55)';cx.lineWidth=Math.max(0.5,w*0.5);cx.beginPath();cx.moveTo(p0[0],p0[1]);cx.lineTo(p1[0],p1[1]);cx.stroke(); }
-    const m=pts[4];cx.strokeStyle='rgba(233,238,240,0.4)';cx.lineWidth=0.6;cx.beginPath();cx.moveTo(m[0],m[1]);cx.lineTo(m[0]+Math.cos(a+1)*30,m[1]+Math.sin(a+1)*10);cx.stroke();
+  function crackLine(pts,w0,alpha){
+    for(let q=1;q<pts.length;q++){const w=w0*(1-0.75*q/(pts.length-1)), p0=pts[q-1], p1=pts[q];
+      cx.strokeStyle='rgba(8,14,18,0.7)';cx.lineWidth=w+0.6;cx.beginPath();cx.moveTo(p0[0],p0[1]+1.6);cx.lineTo(p1[0],p1[1]+1.6);cx.stroke();
+      cx.strokeStyle='rgba(200,216,222,'+(alpha*0.25).toFixed(2)+')';cx.lineWidth=w*3.2;cx.beginPath();cx.moveTo(p0[0],p0[1]);cx.lineTo(p1[0],p1[1]);cx.stroke();
+      cx.strokeStyle='rgba(244,248,250,'+alpha+')';cx.lineWidth=w;cx.beginPath();cx.moveTo(p0[0],p0[1]);cx.lineTo(p1[0],p1[1]);cx.stroke();}}
+  function walk(x,y,a,L,n,sq){const pts=[[x,y]];for(let j=0;j<n;j++){a+=(rng()-0.5)*0.55;x+=Math.cos(a)*L/n;y+=Math.sin(a)*L/n*sq;pts.push([x,y]);}return {pts,a};}
+  cx.lineCap='round';
+  for(let b=0;b<6;b++){
+    const r0=walk(CRACK[0],CRACK[1],b/6*6.2832+rng()*0.5,200+rng()*280,10,0.32);
+    crackLine(r0.pts,2.0,0.8);
+    for(let k=0;k<3;k++){const i=2+Math.floor(rng()*6), p=r0.pts[i], sa=r0.a+(rng()<0.5?1:-1)*(0.6+rng()*0.6);
+      crackLine(walk(p[0],p[1],sa,40+rng()*90,5,0.32).pts,1.3,0.75);}
   }
+  // a short concentric ring crack around the impact point
+  const ring=[];for(let t=0;t<=1;t+=0.05){const a=-0.4+t*3.6;ring.push([CRACK[0]+Math.cos(a)*(46+rng()*6),CRACK[1]+Math.sin(a)*(15+rng()*2)]);}
+  crackLine(ring,1.2,0.7);
+  cx.lineCap='butt';
   cx.restore();
   // the hoarfrost margin: a stipple of 1 px crystals, denser at the shore
   for(let k=0;k<4200;k++){const x=R()*W, sy=878+8*AK.simplex2((x+4320)*0.006,2.2), reach=40+30*(0.5+0.5*AK.simplex2(x*0.02,7.7));
@@ -135,18 +149,19 @@ window.renderReady=(async()=>{
   /* 4. rimed sedge stems piercing the ice: reflection, occlusion ring, stem */
   const STEMS=[];
   // sedge grows in clumps, not on a grid: 20 clump centres, 1 to 4 stems each, some broken short
-  for(let k=0;k<20;k++){const y=900+Math.pow(R(),0.75)*440, x=R()*W, n=1+Math.floor(R()*R()*4.2);
+  for(let k=0;k<14;k++){const y=900+Math.pow(R(),0.75)*440, x=R()*W, n=1+Math.floor(R()*R()*4.2);
     for(let m=0;m<n;m++){const yy=y+(R()-0.5)*6; STEMS.push({x:x+(R()-0.5)*FY.px(0.25,FY.depth(yy)),y:yy,d:FY.depth(yy),k:R()});}}
   STEMS.push({x:1068,y:1040,d:FY.depth(1040)});           // the stem that crosses the right cut
   STEMS.sort((a,b)=>a.y-b.y).forEach(s=>{
     if(Math.abs(s.y-HAIR[0][1])<10&&s.x>170&&s.x<910) return;
-    const sr=AK.rng(Math.round(s.x*7+s.y*13)), brk=sr()<0.3;
+    const sr=AK.rng(Math.round(s.x*7+s.y*13)), brk=sr()<0.5;
     const L=FY.px((brk?0.07:0.16)+0.3*sr(),s.d), lw=Math.max(0.8,FY.px(0.006,s.d)*(1.1+0.8*sr())), lean=(sr()-0.5)*L*0.55;
-    cx.strokeStyle='rgba(140,122,94,0.3)';cx.lineWidth=lw;cx.beginPath();cx.moveTo(s.x,s.y);cx.lineTo(s.x+lean*0.6,s.y+L*0.45);cx.stroke();
+    cx.strokeStyle='rgba(140,122,94,0.22)';cx.lineWidth=lw;cx.beginPath();cx.moveTo(s.x,s.y);cx.lineTo(s.x+lean*0.3,s.y+L*0.18);cx.stroke();   // short, faint: a reflection in ice, not water
     cx.save();cx.translate(s.x,s.y);cx.scale(1,0.35);
     const o=cx.createRadialGradient(0,0,lw,0,0,lw*4+6);o.addColorStop(0,'rgba(14,20,24,0.6)');o.addColorStop(1,'rgba(14,20,24,0)');
     cx.fillStyle=o;cx.beginPath();cx.arc(0,0,lw*4+6,0,6.2832);cx.fill();cx.restore();
-    cx.strokeStyle='rgba(220,228,230,0.55)';cx.lineWidth=0.8;cx.beginPath();cx.ellipse(s.x,s.y,lw*2.5+2,(lw*2.5+2)*0.3,0,Math.PI*1.1,Math.PI*1.9);cx.stroke();
+    cx.fillStyle='rgba(226,234,236,0.7)';cx.beginPath();cx.ellipse(s.x,s.y,lw*2.2+2,(lw*2.2+2)*0.32,0,0,6.2832);cx.fill();   // the frozen collar the ice grew round the stem
+    cx.strokeStyle='rgba(248,250,250,0.9)';cx.lineWidth=0.8;cx.beginPath();cx.ellipse(s.x,s.y,lw*2.2+2,(lw*2.2+2)*0.32,0,Math.PI*1.1,Math.PI*1.9);cx.stroke();
     cx.strokeStyle=['#8C7A5E','#7A6A52','#9C8A68'][Math.floor(sr()*3)];cx.lineWidth=lw;cx.beginPath();cx.moveTo(s.x,s.y);cx.quadraticCurveTo(s.x+lean*0.3,s.y-L*0.6,s.x+lean,s.y-L);cx.stroke();
     // hoar on the windward side only, irregular, thickest near the tip
     cx.strokeStyle='rgba(233,238,240,0.8)';cx.lineWidth=0.7;

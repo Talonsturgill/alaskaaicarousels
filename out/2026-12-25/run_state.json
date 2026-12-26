@@ -161,7 +161,21 @@
     "ship": "pending",
     "upgrade": "pending",
     "gmail": "pending",
-    "retro": "pending"
+    "retro": "pending",
+    "craft_cycle": {
+      "status": "done_awaiting_rescore",
+      "frames": [
+        5,
+        4,
+        2,
+        6,
+        1
+      ],
+      "art_before": 7.0,
+      "art_after": null,
+      "record": "out/2026-12-25/craft_cycle.json",
+      "note": "art_after comes only from the fresh scorer (briefs/10-3-scorer-2.md); score_report.json from round 3 kept verbatim as score_report_r3.json once the new one lands"
+    }
   },
-  "revision_rounds": 3
+  "revision_rounds": 4
 }

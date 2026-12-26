@@ -127,16 +127,19 @@
     var tufts = [];      // [x, y, rx, ry, rot]
     var minR = Math.max(0.9, h / 420);
     for (var i = 0; i < n; i++) {
-      var t = 0.04 + 0.78 * (i / (n - 1)) + (R() - 0.5) * (0.7 / n);
+      // o.varied (craft cycle 2026-12-25, opt-in): Picea mariana, not a stack of
+      // discs. Tier spacing, length and droop vary much more, with more bare gaps.
+      var vr = !!o.varied;
+      var t = 0.04 + 0.78 * (i / (n - 1)) + (R() - 0.5) * ((vr ? 1.7 : 0.7) / n);
       var ty = base - h * t;
-      var prof = (0.5 + 0.5 * Math.pow(1 - t, 1.1)) * (0.45 + 0.8 * R());
-      if (R() < 0.16 && t > 0.18 && t < 0.78) prof *= 0.3;      // ragged gaps
+      var prof = (0.5 + 0.5 * Math.pow(1 - t, 1.1)) * (vr ? (0.22 + 0.95 * R()) : (0.45 + 0.8 * R()));
+      if (R() < (vr ? 0.28 : 0.16) && t > 0.18 && t < 0.78) prof *= 0.3;      // ragged gaps
       if (t < 0.07) prof *= 1.2;                               // skirt
       for (var s = -1; s <= 1; s += 2) {
         if (R() < 0.15 && t > 0.15) continue;
         var L = hw * prof * (0.7 + 0.6 * R()) * 1.35;
         if (L < minR * 1.5) continue;
-        var droop = (0.30 + 0.35 * R()) * (t < 0.09 ? 1.5 : 1);
+        var droop = (vr ? (0.3 + 0.8 * R()) : (0.30 + 0.35 * R())) * (t < 0.09 ? 1.5 : 1);
         var k = Math.max(2, Math.round(L / Math.max(2.2, h / 160)));
         var x0 = trunkX(t);
         for (var j = 0; j < k; j++) {
@@ -199,6 +202,25 @@
       cx.fillStyle = col;
       silhouette(0, 0);
     }
+    if (o.needles) {
+      // o.needles (craft cycle, opt-in): short needle ticks off the LOWER edge of
+      // every sizable bough pad, in the body colour, so the edge reads as
+      // needles and not as a smooth ellipse. Own rng: the tree's shape is unchanged.
+      var NR = AK.rng((o.seed * 7 + 3) >>> 0);
+      cx.strokeStyle = col; cx.lineWidth = Math.max(0.6, h / 700); cx.lineCap = "round";
+      cx.beginPath();
+      tufts.forEach(function (f) {
+        if (f[2] < minR * 2.2) return;
+        var m = Math.round(f[2] / 1.6), cr = Math.cos(f[4]), sr = Math.sin(f[4]);
+        for (var q = 0; q < m; q++) {
+          var a = Math.PI * (0.08 + 0.84 * NR()), ex = Math.cos(a) * f[2], ey = Math.sin(a) * f[3];
+          var px = f[0] + ex * cr - ey * sr, py = f[1] + ex * sr + ey * cr;
+          var tl = (1.2 + 2.6 * NR()) * Math.max(1, h / 500), ta = a + (NR() - 0.5) * 0.6 + f[4];
+          cx.moveTo(px - Math.cos(ta) * 0.8, py - Math.sin(ta) * 0.8); cx.lineTo(px + Math.cos(ta) * tl * 0.6, py + Math.abs(Math.sin(ta)) * tl);
+        }
+      });
+      cx.stroke();
+    }
     if (o.frost) {
       // round 3 (07): frost ONLY on the upper edges. Inside the body's own
       // silhouette, a pale band of o.frost.w px is left between the rim and
@@ -219,12 +241,20 @@
       tufts.forEach(function (f) {
         if (R() > (o.snowK == null ? 0.45 : o.snowK) || f[2] < minR * 1.8) return;
         var rot = f[4] * 0.2, cy = f[1] - f[3] * 0.25, cw = f[2] * (0.72 + 0.2 * R()), ch = Math.max(0.8, f[3] * 0.42);
+        // o.capBreak (craft cycle, opt-in): caps break into irregular PARTIAL
+        // crescents, off centre, some thin, some boughs left bare
+        var a0 = Math.PI, a1 = 2 * Math.PI, ox = 0;
+        if (o.capBreak) {
+          if (R() < 0.45) return;
+          a0 = Math.PI + R() * 0.9; a1 = 2 * Math.PI - R() * 0.9; ox = (R() - 0.5) * f[2] * 0.5;
+          cw *= 0.35 + 0.55 * R(); ch *= 0.35 + 0.6 * R();
+        }
         cx.save(); cx.beginPath(); cx.ellipse(f[0], f[1], f[2], f[3], f[4], 0, 6.2832); cx.clip();
         var sg = cx.createLinearGradient(0, cy - ch, 0, cy + ch * 0.5);
         sg.addColorStop(0, FY.rgba(o.snow, sa)); sg.addColorStop(1, FY.rgba(sLee, sa * 0.85));
         cx.fillStyle = sg; cx.beginPath();
-        cx.ellipse(f[0], cy, cw, ch, rot, Math.PI, 2 * Math.PI);
-        cx.ellipse(f[0], cy, cw, ch * 0.35, rot, 0, Math.PI, true);
+        cx.ellipse(f[0] + ox, cy, cw, ch, rot, a0, a1);
+        cx.ellipse(f[0] + ox, cy, cw, ch * 0.35, rot, a1, a0, true);
         cx.closePath(); cx.fill(); cx.restore();
       });
     }
