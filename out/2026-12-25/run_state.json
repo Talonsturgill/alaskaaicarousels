@@ -43,14 +43,43 @@
    "freshness_gate": "SCOUT GATE PASS (science FULL 6/4 lead-eligible 2; power FULL; community FULL; maritime, field, policy EMPTY_DECLARED); no THIN re-brief"
   },
   "claims": {
-   "status": "in_progress",
+   "status": "done",
+   "artifacts": [
+    "out/2026-12-25/claims.json"
+   ],
    "briefs": [
     "out/2026-12-25/briefs/3-claims-fact-checker-1.md"
-   ]
+   ],
+   "gate": "claims_check PASS 71/71 usable, 59 primary"
   },
-  "docket": "pending",
-  "gas_watch": "pending",
-  "selection": "pending",
+  "docket": {
+   "status": "done",
+   "artifacts": [
+    "ledger/docket.json"
+   ],
+   "note": "step 1 no new item (Petersburg, FNSB 2026-42 and SEAPA already tracked); worklist 3 checked; preflights PASS, ask headroom 15,639 bytes"
+  },
+  "gas_watch": {
+   "status": "done",
+   "artifacts": [
+    "out/2026-12-25/cron_health.json",
+    "out/2026-12-25/gaswatch_health.json",
+    "out/2026-12-25/signoff_lines.txt"
+   ],
+   "live": "PASS after late_post dispatch"
+  },
+  "selection": {
+   "status": "done",
+   "artifacts": [
+    "out/2026-12-25/candidates.json",
+    "out/2026-12-25/freshness.json",
+    "out/2026-12-25/story_guard.json",
+    "out/2026-12-25/beat_rank.txt",
+    "out/2026-12-25/selection.md",
+    "runs/2026-12-25/view_choices.json"
+   ],
+   "lead": "fairbanks-permafrost-seismic"
+  },
   "directors_room": "pending",
   "copy": "pending",
   "art_build": "pending",

@@ -1,0 +1,96 @@
+[
+ {
+  "id": "petersburg-moratorium-adopted",
+  "headline": "Petersburg adopts a data center freeze 5 to 2 through September 30th, 2027, its definition naming AI computing",
+  "beat": "energy_data_centers",
+  "editorial": 7.0,
+  "beat_weight": 1.689,
+  "beat_bonus": 0.756,
+  "stakes": [
+   "power",
+   "local_fight"
+  ],
+  "score": 9.256,
+  "can_lead": true,
+  "number": "5 to 2",
+  "date_ahead": "2027-06-21",
+  "why": [
+   "local stakes (power, local_fight), +1.50 points",
+   "energy_data_centers beat follows lift 1.98 over 33 posts, +0.76 points"
+  ]
+ },
+ {
+  "id": "alaska-met-toolkit",
+  "headline": "A 20 TB hourly 2 km weather record of Alaska, pitched for machine-learning weather emulators",
+  "beat": "science_climate",
+  "editorial": 7.0,
+  "beat_weight": 0.679,
+  "beat_bonus": -0.558,
+  "stakes": [
+   "power"
+  ],
+  "score": 8.5,
+  "can_lead": true,
+  "number": "20 terabytes",
+  "date_ahead": null,
+  "why": [
+   "science_climate beat lift 0.56 not counted against a story with local stakes",
+   "local stakes (power), +1.50 points"
+  ]
+ },
+ {
+  "id": "uaf-nsf-aurora-titan3d",
+  "headline": "NSF awards UAF $459,185 to study the aurora's upper atmosphere with TITAN-3D and EISCAT-3D",
+  "beat": "science_climate",
+  "editorial": 6.5,
+  "beat_weight": 0.679,
+  "beat_bonus": -0.558,
+  "stakes": [
+   "schools"
+  ],
+  "score": 8.0,
+  "can_lead": true,
+  "number": "$459,185",
+  "date_ahead": "2027-01-15",
+  "why": [
+   "science_climate beat lift 0.56 not counted against a story with local stakes",
+   "local stakes (schools), +1.50 points"
+  ]
+ },
+ {
+  "id": "fnsb-ordinance-2026-42-hearing",
+  "headline": "Fairbanks Ordinance 2026-42, a data center permit pause, heads to a January 14th public hearing",
+  "beat": "government_policy",
+  "editorial": 6.5,
+  "beat_weight": 0.907,
+  "beat_bonus": -0.14,
+  "stakes": [
+   "power",
+   "local_fight"
+  ],
+  "score": 8.0,
+  "can_lead": true,
+  "number": "January 14th",
+  "date_ahead": "2027-01-14",
+  "why": [
+   "government_policy beat lift 0.89 not counted against a story with local stakes",
+   "local stakes (power, local_fight), +1.50 points"
+  ]
+ },
+ {
+  "id": "fairbanks-permafrost-seismic",
+  "headline": "A seismic array near Fairbanks hears permafrost thaw and refreeze in 15 months of background noise",
+  "beat": "science_climate",
+  "editorial": 7.5,
+  "beat_weight": 0.679,
+  "beat_bonus": -0.558,
+  "stakes": [],
+  "score": 6.942,
+  "can_lead": true,
+  "number": "0.12 radians over 15 months",
+  "date_ahead": "2027-09-30",
+  "why": [
+   "science_climate beat follows lift 0.56 over 20 posts, -0.56 points"
+  ]
+ }
+]
