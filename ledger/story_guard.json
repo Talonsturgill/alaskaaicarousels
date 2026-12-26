@@ -36,6 +36,18 @@
    "url": "https://omb.alaska.gov/ombfiles/28_budget/Admin/Proposed/28crdetail_admin.pdf",
    "what": "The new governor's first budget is released with no AI line in the state IT office",
    "why": "No.122 covered the AI budget order changing hands before the budget existed; the released budget is the new fact"
+  },
+  "2026-12-25-velocity-1": {
+   "date": "2026-12-23",
+   "url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=165958",
+   "what": "DMV Amendment One answers bidder questions: monitoring is mostly AI with photos every 25 to 30 seconds, a person can review a disqualification, 9,645 tests in 2026, bids moved to January 4th, 2027",
+   "why": "The state answered in writing the human review question the December 18th post said was open, and gave a new test count"
+  },
+  "2026-12-25-velocity-3": {
+   "date": "2026-12-22",
+   "url": "https://www.whitehouse.gov/wp-content/uploads/2026/12/SI_Force_Protecting_America.pdf",
+   "what": "White House memo to the heads of federal agencies on enforcing existing law against AI harms cites the District of Alaska Herrera case in footnote 7",
+   "why": "A new federal directive to all agencies now cites the Alaska case and says DOJ will coordinate with state, local and tribal partners"
   }
  },
  "log": [
@@ -423,6 +435,33 @@
    "url": "https://www.juneauindependent.com/post/governor-explores-priorities-after-revealing-budget-and-before-hosting-holiday-open-house",
    "what": "The new governor says on the record he wants legislation regulating data center development in Alaska and that an executive order would need a conversation with DNR",
    "why": "The December 16th post covered DNR reconsidering one North Slope lease; this is the governor's first stated call for a statewide data center law, a new policy position, not a retelling"
+  },
+  {
+   "at": "2026-12-26T07:10:17.871756+00:00",
+   "stage": "override recorded",
+   "edition": "2026-12-25-velocity-1",
+   "date": "2026-12-23",
+   "url": "https://aws.state.ak.us/OnlinePublicNotices/Notices/Attachment.aspx?id=165958",
+   "what": "DMV Amendment One answers bidder questions: monitoring is mostly AI with photos every 25 to 30 seconds, a person can review a disqualification, 9,645 tests in 2026, bids moved to January 4th, 2027",
+   "why": "The state answered in writing the human review question the December 18th post said was open, and gave a new test count"
+  },
+  {
+   "at": "2026-12-26T07:10:17.929577+00:00",
+   "stage": "override recorded",
+   "edition": "2026-12-25-velocity-3",
+   "date": "2026-12-22",
+   "url": "https://www.whitehouse.gov/wp-content/uploads/2026/12/SI_Force_Protecting_America.pdf",
+   "what": "White House memo directs every federal agency to enforce existing law against AI harms and cites the District of Alaska Herrera case as its example",
+   "why": "A presidential directive to all agencies now uses the Alaska case as the model, and names state and tribal partners in enforcement"
+  },
+  {
+   "at": "2026-12-26T09:39:27.609055+00:00",
+   "stage": "override recorded",
+   "edition": "2026-12-25-velocity-3",
+   "date": "2026-12-22",
+   "url": "https://www.whitehouse.gov/wp-content/uploads/2026/12/SI_Force_Protecting_America.pdf",
+   "what": "White House memo to the heads of federal agencies on enforcing existing law against AI harms cites the District of Alaska Herrera case in footnote 7",
+   "why": "A new federal directive to all agencies now cites the Alaska case and says DOJ will coordinate with state, local and tribal partners"
   }
  ]
 }
