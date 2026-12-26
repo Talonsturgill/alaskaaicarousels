@@ -56,3 +56,8 @@
 - run_cost phase 6 marked. voice_mode: voice false. Burns in out/2026-12-25/caption_burns.txt. ledger/captions.json is MISSING No.143 (12-24 LEDGER TALLY / PUNCH THEN PROOF / FORK): treated as forbidden; Phase 11 should check both 12-24 and 12-25 entries land.
 - Caption room: briefs/6-2-caption-director-{1,2}.md + briefs/ctx/caption_room_common.md. Directors are Read-only: main session saves each reply verbatim to out/2026-12-25/caption_room/director-{1,2}.md (folder exists).
 - Next runner: Phase 6 step 3 (caption-critic brief with both candidates), then copywriter, caption.txt, caption_check with --deck-summary and --copy, copy.json. Deck Reel room still at round brief (producer after Phase 6).
+## Phase 6 step 3 pre-critic checks done, critic briefed (runner 9)
+- Both candidates extracted (caption_room/candidate-{A,B}.txt, .summary, instagram-{A,B}.txt). caption_check with --ledger --deck-summary: A PASS 887/137, B PASS 880/119; caption_gate 0 blocks; IG words A 43, B 49. Summary in caption_room/machine_checks.md.
+- Open for critic: A capitalized C03's verbatim inside quotes; hashtags invented by both (brand.yaml has none).
+- Critic brief briefs/6-3-caption-critic-1.md. caption-critic is Read-only: main session saves its JSON verbatim to out/2026-12-25/caption_room/critic.json.
+- Next runner: Phase 6 step 3 apply verdict (winner + one fix, or one director rerun on "neither"), then step 4 copywriter brief.
