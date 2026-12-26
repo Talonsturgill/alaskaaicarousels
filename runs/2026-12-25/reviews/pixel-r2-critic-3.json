@@ -1,0 +1,103 @@
+[
+  {
+    "slide": 5,
+    "verdict": "revise",
+    "encoding_reads": "n/a, no field 11a wordless claim is stated in the dossier",
+    "transcription": [
+      "FREEZE-UP",
+      "The paper's abstract names",
+      "no machine learning.",
+      "An overlapping team's February 10th preprint, not peer reviewed, did use it. It sorted Alaska seismic noise by forest cover at 86 percent accuracy. Forests, not thaw.",
+      "BACKGROUND. PREPRINT, NOT PEER REVIEWED.",
+      "05 / 07",
+      "alaskaaihq.com"
+    ],
+    "transcription_diffs": [],
+    "frame_causes": {
+      "b": {"ok": true, "object": "the skim-iced muskeg pool, full width", "where": "x 0-1080, y 860-1350", "why": "The transmission is graded from the margin down to deep black-teal. Bubbles come in two depths, sharp with a specular near and soft far, and there are vertical bubble trains. Rimed stems carry occlusion rings and flipped reflections, and the radial crack now sits inside the ice (tiles r3c1, r3c2). It is the best-modelled thing on the frame."},
+      "c": {"ok": true, "where": "y 900-1350", "why": "4a declares the breather, and the band renders what 4a promised: bubbles, the crack junction near (620, 1177), stems with rings and reflections, a hoarfrost margin that falls off, and the gold hairline at y 1120 from x 180 to 900. Every 150 px stretch has an event in it."},
+      "d": {"ok": false, "where": "x 0-1080, y 790-820 (tiles r2c1, r2c2)", "why": "I read all six tiles. The far band FY.farBand renders as a pale grey rectangle whose top edge is ruler-straight across the full width at about y 792, with a second fill (the darker undulating profile) inside it and isolated isosceles spikes standing on that line. Two fills meet in a hard horizontal seam, and it reads as a cut-paper strip with saw teeth, not a fogged treeline. Elsewhere I found no banding in the sky, no stair-stepping on the stems, the hairline or the crack, and no upscale blur."}
+    },
+    "checklist_results": [
+      {"item": "\"preprint\" and \"not peer reviewed\" both on the slide", "pass": true},
+      {"item": "\"Forests, not thaw.\" present; 86 percent appears as text only", "pass": true},
+      {"item": "the ice reads as clear black ice at 432 px (bubbles, crack, stems)", "pass": true},
+      {"item": "every stem has an occlusion ring", "pass": true},
+      {"item": "data-breather on the body", "pass": true},
+      {"item": "gold only on the hairline", "pass": true}
+    ],
+    "issues": [
+      {"severity": "major", "where": "far band, x 0-1080, y 785-820 (tiles r2c1, r2c2)", "problem": "R1 far-row issue, partly fixed. The fishbone comb is gone, but FY.farBand is a flat rectangle with a ruler-straight top at y ~792. Evenly spaced symmetric triangular spikes rise off that line and a second, darker profile fill sits inside it, so the treeline reads as a saw blade on a strip of card. The same band shows on 06, so the root is in assets/js/akfieldyear.js.", "fix": "In FY.farBand, drop the rectangular fog slab and make the silhouette itself the top edge: build one path whose upper contour is a sum of spruce crowns (narrow spires of seeded height 8 to 40 px, base widths 3 to 9 px, clumped with gaps, 20 percent lean or broken tops) over a low undulating canopy line, filled in one value fogged toward #A7ADB0. Feather the bottom edge into the sedge band over 8 px with no hard horizontal line anywhere."},
+      {"severity": "polish", "where": "mid spruce crowns, x 0-60, 240-290, 400-440, 820-880, 930-990, y 600-700 (tiles r2c1, r2c2)", "problem": "The top whorls are stacked rounded pebbles, so the crowns read as cairns, not the club-topped spire of a black spruce.", "fix": "Narrow the top 15 percent of each crown into a dense dark club (one filled ellipse 0.6x wide, 1.6x tall) with two or three tiny drooping tufts. No stacked discs."},
+      {"severity": "polish", "where": "right edge sky, x 1050-1080, y 400-790 (tile r2c2)", "problem": "A darker lilac vignette strip runs down the right edge of the overcast and makes the sky look unevenly lit beside the flat overcast plan.", "fix": "Lower the vignette strength on the right edge to match the left, or remove the vignette above y 790."}
+    ],
+    "r1_issue_status": [
+      "major far stem row fishbones: partly fixed. The fishbones are gone, and the new farBand slab with saw teeth is logged above.",
+      "major neon crack: fixed. It is now thin two-tone offset strokes with no glow, and the hairline keeps the focal point at 432 px.",
+      "polish hoarfrost stipple: fixed. Density falls off from the shore.",
+      "polish spruce contact: fixed. Snow skirts and well hollows now sit at each foot."
+    ],
+    "strengths": [
+      "The gold hairline at y 1120, x 180 to 900 is crisp, the only gold on the frame, and now the clear focal point at the 432 px thumb.",
+      "The crack is quiet and inside the ice. Keep its two-tone offset strokes.",
+      "Bubble depth, bubble trains, stem occlusion rings and reflections all read as black ice.",
+      "The headline, the body and the clean overcast quiet zone read perfectly in the feed thumb."
+    ],
+    "score_0_10": 7.7
+  },
+  {
+    "slide": 6,
+    "verdict": "revise",
+    "encoding_reads": "n/a, no field 11a wordless claim is stated in the dossier",
+    "transcription": [
+      "The field record,",
+      "on one card.",
+      "06 / 07",
+      "Fairbanks shown. Station positions",
+      "not in the record.",
+      "PUBLISHED", "December 20th, Journal of Vibration and Acoustics",
+      "RECORDING", "about 15 months of continuous ambient noise",
+      "SEASONAL SWING", "about 0.12 radians, up in thaw, down in refreeze",
+      "NOISE DIRECTION", "about 0.06 radians, as the authors attribute it",
+      "RUNNING UNTIL", "September 2027",
+      "AUTHORS", "11, two at UAF's EWHALE Lab",
+      "MACHINE LEARNING", "None in the abstract. A February 10th preprint, not peer reviewed, used it on forests.",
+      "REPRESENTATIVE GROUND. SEASONS IN ORDER, NOT A CALENDAR.",
+      "alaskaaihq.com"
+    ],
+    "transcription_diffs": [],
+    "frame_causes": {
+      "b": {"ok": false, "object": "the snowpack with the posthole trail and the near snow domes", "where": "x 0-1080, y 1000-1350", "why": "The domes improved: they are rounded with lit crowns and texture. But they are lit evenly from above, with no lee face away from a sun under 6 degrees and no cast shadow, and their bottoms fade to a blur (tile r3c2). The postholes are dark discs with a lit top rim and a pale blob under each, so they read as pucks or stepping stones sitting on the snow, not holes cut into it. The farthest hole at about (540, 1010) to (560, 1045) renders as a disc on a vertical stalk, a mushroom (tiles r3c1 right edge, r3c2 left edge). There are no cloven prints."},
+      "c": {"ok": false, "where": "x 0-1080, y 1000-1350", "why": "The trail recedes and the holes shrink with distance, and drag marks now exist. But they are straight hard dark lines zigzagging hole to hole, a connect-the-dots diagram rather than tapered drag ribbons. 4a's cloven prints at the hole bottoms did not render, and no hummock overlaps the trail edge: every dome sits clear of the holes. The tree wells under the two left saplings render as lighter glowing ellipses (tile r3c1, x 180-330, y 1155-1180), so they read as spotlights, not hollows."},
+      "d": {"ok": false, "where": "x 0-1040, y 790-820 (tiles r2c1, r2c2); x 540-560, y 1010-1045 (r3c1/r3c2)", "why": "I read all six tiles. The far band is a hard-edged pale rectangle with a ruler-straight top and bottom from y ~790 to ~820, and it stops abruptly at x ~1040 behind the right spruce, leaving a reserve edge. It sits squarely behind the AUTHORS row and its spikes cross the label caps, which is what machine QA's 2.9 worst-point contrast on 'Authors' measures. The mushroom stalk under the far posthole is a drawing artifact. I found no banding in the sky and no aliasing on the locator or the hairlines."}
+    },
+    "checklist_results": [
+      {"item": "all seven rows legible at 432 px", "pass": true},
+      {"item": "the machine learning row says \"None in the abstract\" and \"not peer reviewed\"", "pass": true},
+      {"item": "locator shows only Fairbanks, geo_check passes", "pass": true},
+      {"item": "postholes shrink with distance and carry lee shadow", "pass": true},
+      {"item": "no plate behind the rows", "pass": true},
+      {"item": "gold only on the legend wedge", "pass": true}
+    ],
+    "issues": [
+      {"severity": "major", "where": "far band behind row 6, x 0-1040, y 785-822 (tiles r2c1, r2c2)", "problem": "FY.farBand renders as a hard-edged pale rectangle with straight top and bottom edges that ends abruptly at x ~1040. Triangular spikes on it run through 'AUTHORS', so worst-point contrast drops to 2.9 (machine QA), and the band reads as a plate behind row 6.", "fix": "Apply the same FY.farBand rebuild as on 05: one silhouette path with crowned spires and no rectangular slab, running to x 1080 under the spruce. Hold its value at L* 25 or lower on 06 (darker than #3A4562) so the 'AUTHORS' label in #A9B8C6 clears 4.5:1. Or shift the far band to y 822-845, between rows 6 and 7, so no spire crosses a glyph."},
+      {"severity": "major", "where": "posthole trail, x 540-1080, y 1005-1350 (tile r3c2)", "problem": "R1 manhole issue, partly fixed. The interiors are darker now, but each hole is a uniform dark disc with a lit top rim and a pale soft blob below, which reads as a raised puck or stepping stone. No cloven prints render. The farthest hole at about (545, 1012) carries a vertical stalk under it and reads as a mushroom.", "fix": "Draw each hole as a cut. Light the far inner wall (the upper half of the ellipse interior) from #8B8AA6 at the lip down to #5E5D7A, keep the near wall hidden behind a lit near rim of 1.5 px #C9CFE0 on the lower edge, and put the darkest #3E3D5E on the floor just behind the near rim. Move the spoil to a soft lighter crescent outside the far lip, not under the hole. Add two 3 to 6 px teardrop toe marks at each floor, scaled by depth. Delete the stalk or spoil shape under the farthest hole."},
+      {"severity": "major", "where": "drag marks and domes on the trail, x 540-1080, y 1010-1350 (tile r3c2)", "problem": "The drag marks are straight uniform dark lines linking hole centres, like a dot diagram. No dome overlaps the trail edge, though 4a promised it, and the domes are top-lit with no lee or cast shadow.", "fix": "Replace the lines with tapered ribbons (#59): width 4 px near to 1 px far, slightly curved, #5E5D7A at alpha 0.35, running from the near rim of one hole to the far lip of the next. Place two domes so their near edges overlap the trail's outer holes at about (820, 1180) and (940, 1290). Side-light each dome from the sun direction (lit crown biased toward the horizon side, lee #5E5D7A on the viewer side) and add a feathered #3E3D5E cast shadow on the near side at alpha 0.45."},
+      {"severity": "polish", "where": "sapling tree wells, x 180-330, y 1150-1185 (tile r3c1)", "problem": "The tree wells render as lighter glowing ellipses, so the saplings look spotlit rather than sunk in hollows (contact dL 7.7 warn).", "fix": "Invert FY.treeWell on dusk frames: centre #3E3D5E multiply at alpha 0.5, rim lit 1 px #C9CFE0 on the far side only."}
+    ],
+    "r1_issue_status": [
+      "major pancake mounds: largely fixed. The domes are modelled, but the side light and cast shadow are still missing (folded into the drag-and-domes issue).",
+      "major manhole postholes: partly fixed. They still read as pucks, the mushroom artifact is new, and there are no toe prints.",
+      "major knockout plates: fixed for the rows, which now carry halos. The far band rectangle behind row 6 now does the same damage and is logged.",
+      "polish 'forests' trim: accepted as deliberate per the brief.",
+      "polish stamp over mounds: fixed. The stamp is clear."
+    ],
+    "strengths": [
+      "Rows set on the sky with halos, not plates, are calm and legible at 432 px. Keep the hand-ink hairlines.",
+      "The legend wedge at x 900-990, y 570-582 is a true 0.12 rad sliver and the only gold.",
+      "The locator is clean, with Alaska and the single Fairbanks dot, and the caption is honest.",
+      "The trail geometry recedes correctly and the holes shrink with depth. Keep the path."
+    ],
+    "score_0_10": 6.6
+  }
+]

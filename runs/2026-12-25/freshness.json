@@ -1,0 +1,53 @@
+{
+ "run_date": "2026-12-25",
+ "lead_days": 5,
+ "other_days": 14,
+ "verdict": "PASS",
+ "problems": [],
+ "stories": [
+  {
+   "id": "fairbanks-permafrost-seismic",
+   "role": "lead",
+   "ok": true,
+   "reasons": [],
+   "primary_event_age": 5
+  },
+  {
+   "id": "uaf-nsf-aurora-titan3d",
+   "role": "candidate",
+   "ok": true,
+   "reasons": [],
+   "primary_event_age": 4
+  },
+  {
+   "id": "alaska-met-toolkit",
+   "role": "candidate",
+   "ok": true,
+   "reasons": [],
+   "primary_event_age": 11
+  },
+  {
+   "id": "petersburg-moratorium-adopted",
+   "role": "candidate",
+   "ok": true,
+   "reasons": [],
+   "primary_event_age": 11
+  },
+  {
+   "id": "fnsb-ordinance-2026-42-hearing",
+   "role": "candidate",
+   "ok": true,
+   "reasons": [],
+   "primary_event_age": 8
+  }
+ ],
+ "rejected": [],
+ "eligible": [
+  "fairbanks-permafrost-seismic",
+  "uaf-nsf-aurora-titan3d",
+  "alaska-met-toolkit",
+  "petersburg-moratorium-adopted",
+  "fnsb-ordinance-2026-42-hearing"
+ ],
+ "lead": "fairbanks-permafrost-seismic"
+}

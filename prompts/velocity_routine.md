@@ -303,7 +303,8 @@ does not count a low beat against a candidate that names its stakes.
    edition with `would_post_now` means the run reached the Alaska daytime and its windows passed:
    it is still made and posts now, and the helper's human pace holds each platform 20 minutes
    (YouTube 120) from the last post there, so three never stack. It is never skipped (owner,
-   December 9th, 2026). `python3 scripts/velocity.py owed` shows what tonight owes.
+   December 9th, 2026). `python3 scripts/velocity.py owed --date <run date>` shows what tonight owes
+   (without `--date` it reads the Alaska date of the clock, the next night once Alaska passes midnight).
 2. `python3 scripts/upload_post_rest.py connected --repository Talonsturgill/alaskaaicarousels`
    and save it to `out/velocity/connected.json`.
 3. `python3 scripts/velocity.py brief --days 21 > out/velocity/told.json` and
@@ -436,7 +437,10 @@ Scope guard), so the engine is cloned READ ONLY into this run's scratch and neve
    line with `python3 scripts/deck_reel.py --film x --measure --copy out/velocity/<edition>/copy.json`
    (voiced once, cached, so the final mix reuses the same takes). BEFORE that first paid take the
    orchestrator's fact-checker signs the exact lines (narration.json `fact_check: {by, lines_sha256}`,
-   the room refuses an unsigned velocity script), lines run 13 to 18 words, and the last line carries
+   the room refuses an unsigned velocity script; the sign-off brief states the voice gate's rule for
+   line 1, a hard number in its first 6 words and the who and the stake by 3.0 seconds, because on
+   December 25th the deck Reel's signed openers failed `reel_voice.py --lint` and cost a second sign-off),
+   lines run 13 to 18 words, and the last line carries
    `pause_before_s` 0.6 to 0.8 (knowledge/VELOCITY_FILM_CRAFT.md). Submit the brief, the beats and
    the voice to the room (`director_room.py submit <edition> brief|beats|voice`). The voice locks
    only at 160 to 185 words a minute, 35 seconds at most, with the who and the stake said by 3.0
@@ -607,7 +611,7 @@ caption fix cannot clear. The rules below are what the command enforces; they ex
    "x": "<scheduled UTC>"` (a deferred X copy gives its not_before), and for a photo post
    `"fallback"`}` and run
    `python3 scripts/velocity.py record --post out/velocity/<edition>/post.json`.
-2. `python3 scripts/velocity.py owed` must exit 0. While it exits 1, an edition is still missing:
+2. `python3 scripts/velocity.py owed --date <run date>` must exit 0 (`log` takes the same `--date`). While it exits 1, an edition is still missing:
    run `velocity.py ladder` for it and do the step it prints, back to Phase 1 for a new story if it
    says so. Then
    `python3 scripts/velocity.py log --outcome published --note "<one line: editions, formats, X result>"`.

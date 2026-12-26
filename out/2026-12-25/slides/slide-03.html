@@ -1,0 +1,295 @@
+<!doctype html>
+<!-- SLIDE 03 SUMMER. The method and the people: the array just listened.
+     Panorama window gx 2160 to 3240, SUMMER plateau, the lit peak of the deck.
+     Four spruce planes fogged 0.72^i toward the haze; the mid meadow's sedge
+     lay engraved in swelled lines that follow a seeded wind field; a mid and a
+     near row of flowering sphagnum hummocks with cotton-grass and Labrador tea;
+     one small 0.12 rad gold wedge lies along the near crest. -->
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/akcolor.js"></script>
+<script src="@@ASSETS@@/js/aktype.js"></script>
+<script src="@@ASSETS@@/js/akpost.js"></script>
+<script src="@@ASSETS@@/js/akfieldyear.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#DDE2D6}
+canvas{position:absolute;left:0;top:0;width:1080px;height:1350px}
+#grain{position:absolute;inset:0;mix-blend-mode:overlay;opacity:.05;pointer-events:none}
+.kick{position:absolute;left:80px;top:108px;font-family:"Bricolage Grotesque",sans-serif;font-weight:600;font-stretch:75%;
+  font-variation-settings:"opsz" 12;font-size:28px;letter-spacing:.08em;color:#3E4A44}
+h1{position:absolute;left:80px;top:156px;width:880px;font-family:"Fraunces",serif;font-weight:440;color:#13201B;
+  font-variation-settings:"opsz" 144,"SOFT" 100,"WONK" 0;letter-spacing:-.02em;line-height:1.0;font-size:88px}
+.body{position:absolute;left:80px;top:372px;width:560px;font-family:"Bricolage Grotesque",sans-serif;font-weight:450;
+  font-stretch:88%;font-variation-settings:"opsz" 24;font-size:34px;line-height:1.38;color:#13201B}
+.lab{position:absolute;font-family:"Bricolage Grotesque",sans-serif;font-weight:600;font-stretch:75%;
+  font-variation-settings:"opsz" 12;font-size:28px;letter-spacing:.08em;color:#13201B;white-space:nowrap;
+  text-shadow:0 0 3px #DDE2D6,0 0 7px #DDE2D6,0 0 12px rgba(221,226,214,.95)}
+.ctr{position:absolute;right:80px;top:80px;font-family:"JetBrains Mono",monospace;font-weight:500;font-size:28px;
+  color:#3E4A44;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.site{position:absolute;left:80px;top:1280px;font-family:"JetBrains Mono",monospace;font-weight:500;font-size:20px;color:#EEF0E6;opacity:.85}
+</style></head><body
+  data-ink='[{"hex":"#FFC72C","means":"the measured seasonal angle","state":"present"}]'>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div id="grain"></div>
+<div class="kick">SUMMER</div>
+<h1>The array just listened,<br>for about 15 months.</h1>
+<div class="body">It tracked one quantity in the ground's noise, the geometric phase. Two of the 11 authors work at UAF's EWHALE Lab.</div>
+<div class="lab" id="wLab" style="left:626px;top:880px">0.12 RADIANS</div>
+<div class="ctr">03 / 07</div>
+<div class="site" data-decorative>alaskaaihq.com</div>
+<script>
+const W=1080,H=1350,SEED=20261225,SLIDE=3;
+const BREAKUP=[[0,'#B4C0C6'],[470,'#C2CCD0'],[620,'#C9D3D6'],[712,'#CDD5D7'],[760,'#D2D9DA'],[796,'#D6DCDB']];
+const SUMMER=[[0,'#CDD5CB'],[470,'#D7DDD1'],[620,'#DDE2D6'],[712,'#E1E5DA'],[760,'#E4E7DC'],[796,'#E6E8DD']];
+const LATE=[[0,'#C4CABC'],[470,'#CFD3C6'],[620,'#D4D8CC'],[712,'#D8DBCF'],[760,'#DBDDD1'],[796,'#DEDFD3']];
+const WV=[300,1010], WR=600;                 // the small wedge on the near crest
+window.renderReady=(async()=>{
+  const cv=document.getElementById('art'), cx=cv.getContext('2d'); cx.scale(2,2);
+  await document.fonts.ready;
+  await new Promise(r=>setTimeout(r,0));
+  const R=AK.rng(SEED+3);
+  const typeBoxes=FY.lineRects('h1,.body,.kick',28);
+  const hitsType=(x0,x1,top)=>typeBoxes.some(b=>x1>b[0]&&x0<b[0]+b[2]&&top<b[1]+b[3]);
+
+  /* 1. summer haze, the high sun (48.6 deg) above the frame */
+  FY.sky(cx,SUMMER,BREAKUP,LATE,800);
+  let g=cx.createLinearGradient(0,0,0,300);g.addColorStop(0,'rgba(250,250,240,0.35)');g.addColorStop(1,'rgba(250,250,240,0)');
+  cx.fillStyle=g;cx.fillRect(0,0,W,300);
+  // 03 is the deck's lit peak: a high-summer wash over the sky, faded to zero
+  // inside the 120 px seam zones so both cuts keep their shared colour
+  { const wg=cx.createLinearGradient(0,0,W,0);wg.addColorStop(0,'rgba(252,247,226,0)');wg.addColorStop(0.11,'rgba(252,247,226,0.5)');
+    wg.addColorStop(0.89,'rgba(252,247,226,0.5)');wg.addColorStop(1,'rgba(252,247,226,0)');cx.fillStyle=wg;cx.fillRect(0,0,W,792); }
+
+  /* 2. four spruce planes, 160 / 70 / 30 / 14 m, fog 0.72^i toward the haze */
+  const HAZE='#DDE2D6', SP='#22301F';
+  const planes=[{d:160,step:7,h:[3,6]},{d:70,step:16,h:[3,6]},{d:30,step:44,h:[3.5,6]},{d:14,step:150,h:[3,5.5]}];
+  // meadow floor first, far to near: sedge green, a tonal body for the engraving
+  g=cx.createLinearGradient(0,792,0,H);
+  g.addColorStop(0,'#DCE1D2');g.addColorStop(0.035,'#C6CFAE');g.addColorStop(0.12,'#B6C090');g.addColorStop(0.45,'#A0B07A');g.addColorStop(1,'#829664');
+  cx.fillStyle=g;cx.fillRect(0,792,W,H-792);
+  // round 3: the farthest plane is one hazed silhouette with no lower edge
+  // (FY.farBand), so the meadow meets the sky without a step
+  FY.farBand(cx,SLIDE,{col:FY.mix(SP,HAZE,0.8),haze:HAZE,hazeK:0.5,hk:0.7});
+  planes.forEach((P,i)=>{
+    if(i===0) return;
+    const fog=1-Math.pow(0.72,4-i), col=FY.mix(SP,HAZE,fog*0.92);
+    const RR=AK.rng(SEED+300+i), TR=[];
+    for(let gx=2160-100;gx<3340;gx+=P.step*(0.6+0.8*RR())){
+      if(RR()>0.6+0.3*AK.simplex2(gx*0.003,i)) continue;
+      const x=gx-2160, hm=P.h[0]+(P.h[1]-P.h[0])*RR(), d=P.d*(0.92+0.16*RR()), b=FY.groundY(d), hh=FY.px(hm,d);
+      if(hitsType(x-hh/10,x+hh/10,b-hh)) continue;
+      if(i>=2) contact(cx,x,b,hh/7,'#3E4A2C',0.45);
+      TR.push({x:x,base:b,h:hh,seed:(SEED+i*977+Math.round(gx))>>>0});
+    }
+    const drawT=(c,t)=>FY.spruce(c,{x:t.x,base:t.base,h:t.h,seed:t.seed,col:col,detail:i<2?0.6:1,slim:i<1?20:15,rim:i>=2?'#F0F2E4':null,rimA:0.5});
+    if(i>=2) summerSpruceLayer(cx,TR,drawT,i); else TR.forEach(t=>drawT(cx,t));
+    // a haze sheet over each plane once it is drawn
+    g=cx.createLinearGradient(0,FY.groundY(P.d)-FY.px(6,P.d),0,FY.groundY(P.d)+4);
+    g.addColorStop(0,FY.rgba(HAZE,0));g.addColorStop(1,FY.rgba(HAZE,0.18*(3-i)/3));
+    cx.fillStyle=g;cx.fillRect(0,FY.groundY(P.d)-FY.px(6,P.d),W,FY.px(6,P.d)+4);
+  });
+
+  /* 3. the mid meadow, engraved: swelled lines along a seeded wind field,
+        width 0.6 to 2.2 px with tone, ink #3D4A35 over the tonal body */
+  const off=document.createElement('canvas');off.width=2160;off.height=2700;const oc=off.getContext('2d');oc.scale(2,2);
+  oc.lineCap='round';
+  // flow round: the sedge recedes. Strokes grow in CLUMPS with gaps between
+  // them; far clumps are short, dense, pale and fogged toward the haze, near
+  // ones long, sparse and dark, so the lay reads as depth, never as a texture
+  for(let k=0,c=0;k<5200&&c<2600;c++){
+    const cy=830+Math.pow(R(),1.35)*520, cxp=R()*W, near=(cy-830)/520, dC=FY.depth(cy);
+    if(AK.simplex2((cxp+2160)*0.006,cy*0.012)<-0.5+0.55*near) continue;      // the gaps open toward the camera
+    const nS=Math.round(3+R()*(6+8*(1-near))), spread=FY.px(0.18,dC);
+    for(let j=0;j<nS;j++,k++){
+    let y=cy+(R()-0.5)*spread*0.25, x=cxp+(R()-0.5)*spread;
+    const d=FY.depth(y), L=Math.min(78,FY.px(0.2+0.2*R(),d)*(0.55+0.75*near)), n=7;
+    const tone=0.35+0.65*(0.5+0.5*AK.simplex2(x*0.004,y*0.01));
+    const lean=0.18+0.16*AK.simplex2((x+2160)*0.0025,y*0.003)+(R()-0.5)*0.08+(j-nS/2)*0.04;   // one lay, fanned a little per clump
+    const light=R()<0.22, ink=FY.mix('#3D4A35','#C6CFAE',0.45*(1-near)*(1-near));
+    oc.fillStyle=FY.rgba(light?'#E3E8C8':ink,light?(0.3+0.3*tone)*0.5:(0.22+0.4*tone)*(0.8+0.35*near));
+    const w=Math.max(0.3,Math.min(1.5,(0.3+0.8*tone)*Math.min(1.4,FY.px(0.012,d))*(0.7+0.6*near)));
+    // a swelled blade: a filled sliver, widest at its lower third, along a lean
+    const pts=[];for(let j=0;j<=n;j++){const u=j/n;pts.push([x+Math.sin(lean)*L*u+lean*L*0.25*u*u,y-Math.cos(lean)*L*u]);}
+    oc.beginPath();
+    pts.forEach((q,j)=>{const ww=w*Math.sin(Math.PI*Math.min(1,(j/n)*1.4+0.05));j?oc.lineTo(q[0]-ww,q[1]):oc.moveTo(q[0]-ww,q[1]);});
+    for(let j=n;j>=0;j--){const q=pts[j], ww=w*Math.sin(Math.PI*Math.min(1,(j/n)*1.4+0.05));oc.lineTo(q[0]+ww,q[1]);}
+    oc.closePath();oc.fill();
+  } }
+  // punch the engraving clear of the type and draw it
+  AKPOST.reserve(oc,typeBoxes.concat(FY.lineRects('.site',10)),{erase:true,feather:16});   // craft cycle: keep the sedge off the alaskaaihq.com fixture
+  cx.drawImage(off,0,0,W,H);
+
+  /* 3b. flow round: 02's meltwater runs out into the first 120 px, and the
+     tussock 02 cut at its right edge stands in it (same seeds, gx 2142) */
+  meltMargin(cx);
+  tussock(cx,{x:-18,y:1010,s:0.85,i:99},true);
+  tussock(cx,{x:-18,y:1010,s:0.85,i:99},false);
+
+  /* 4. the mid hummock row at about 4 m, then the near row at 2 m over it */
+  const midRow=[], nearRow=[];
+  for(let x=-40;x<1140;x+=70+R()*60){ const hm={x:x,y:1000+R()*36,rx:44+R()*30,ry:24+R()*12,red:R()<0.35}; if(x>150) midRow.push(hm); }
+  [[600,1150,120,62],[760,1120,110,58],[930,1160,150,78],[1080,1130,120,64],[460,1210,110,58],[700,1260,170,90],[930,1320,180,90],[220,1250,130,64],[480,1330,150,70]]
+    .forEach(([x,y,rx,ry])=>{ const red=R()<0.4; nearRow.push({x,y,rx,ry,red:x===1080?false:(x===930?true:red)}); });
+  midRow.forEach(h=>hummock(cx,h,R));
+  nearRow.sort((a,b)=>a.y-b.y).forEach(h=>hummock(cx,h,(h.x===1080||h.x===930)?AK.rng(SEED+3000+h.x):R));
+
+  AKPOST.reserve(cx,FY.lineRects('#wLab',8),{color:'#C3C98F',feather:16,strength:0.75});
+  /* 5. grade, then the gold wedge along the near crest, with a dot leader */
+  AKPOST.grade(cx,{w:W,h:H,exposure:0.04,saturation:0.98,contrast:1.05,filmic:true,
+    lift:[0.012,0.012,0.008],gain:[1.02,1.01,0.98],vignette:0.08,grain:{amount:0.025,size:1,seed:SEED},dither:true,sharpen:0.25});
+  const wg=FY.wedge(cx,{vx:WV[0],vy:WV[1],r:WR,ang:0.12,fill:0.45,edge:2,ray:'#13201B',taper:[2,4]});
+  const MID=[WV[0]+WR*Math.cos(0.112),WV[1]-WR*Math.sin(0.112)];   // the arc's upper end, so the leader never crosses the fill
+  const lab=document.getElementById('wLab').getBoundingClientRect();
+  const L0=[lab.left+lab.width*0.5,lab.bottom+4];
+  cx.fillStyle='#13201B';
+  for(let k=0;k<=6;k++){const u=k/6;cx.beginPath();cx.arc(L0[0]+(MID[0]-L0[0])*u,L0[1]+(MID[1]-L0[1])*u,1.5,0,6.2832);cx.fill();}
+  AK.grainOn(document.getElementById('grain'),{size:280,strength:40,seed:SEED+3});
+
+  window.__akAssert=[{what:"the small wedge opens at the true 0.12 radians",expect:0.12,actual:wg.actual,tol:0.0005,unit:"rad",at:[MID[0]-60,MID[1]+12],r:12}];
+  window.__akLeaders=[{target:"the gold wedge's arc",at:MID,to:MID,from:L0,label:"0.12 RADIANS"}];
+  window.__akMotifs=[{what:"the small gold wedge on the hummock crest",rect:[320,940,580,70]},
+                     {what:"the near sphagnum hummock row",rect:[460,1060,620,290]}];
+})();
+
+/* ONE COTTON-GRASS TUSSOCK. The pedestal first, a filled mass of dead leaf
+   bases (straw lit on top, lee below), then last year's splayed leaves as
+   filled tapered ribbons, then new green shoots at the crown. With refl=true
+   it draws only the broken, darkened reflection and the waterline ring. */
+function tussock(cx,t,refl){
+  /* round 3, simplified (the drum pedestal failed twice): a rounded mound of
+     straw, widest at the waterline and domed on top, lit on the sun side and
+     in lee on the other, with every leaf rooted ON the dome's surface. */
+  const R=AK.rng(20261225+t.i*131), s=t.s;
+  // per-tussock character: squat or tall, upright or slumped, fresh or old
+  const tall=0.5+0.55*R(), slump=R(), age=R();
+  const pw=50*s*(0.85+0.35*R()), ph=34*s*tall*1.3, x=t.x, y=t.y, lean=(R()-0.5)*pw*(0.2+0.5*slump);
+  const LC=age<0.33?['#B8A878','#968A62','#6C6448']:(age<0.66?['#C9B37A','#A8925C','#7C6C48']:['#D2BC82','#B39A5E','#8A7448']);
+  const surf=(bx)=>{const u=(bx-x)/pw; return y-ph*Math.sqrt(Math.max(0,1-u*u));};
+  const leaves=[];
+  const nLv=Math.round((40+50*R())*s), Lk=0.7+0.6*R(), spread=0.9+0.6*slump;
+  for(let k=0;k<nLv;k++){
+    const u=(R()*2-1)*0.85, bx=x+u*pw, a=-Math.PI/2+u*1.1*spread+(R()-0.5)*1.4, L=(30+R()*46)*s*Lk;
+    leaves.push({bx,a,L,y0:surf(bx)+R()*ph*0.15,w:(1.1+R()*1.5)*s,col:R()<0.7?(R()<0.5?LC[0]:LC[1]):LC[2]});
+  }
+  if(refl){
+    // the reflection: the leaves mirrored about the waterline, dark and soft
+    cx.save();cx.translate(x,y+2);cx.scale(0.95,-0.7);cx.translate(-x,-y);cx.globalAlpha=0.38;cx.filter='blur(1.2px)';
+    leaves.forEach(l=>ribbon(cx,l,l.y0,'#3E3A2C',0));
+    cx.beginPath();cx.ellipse(x,y+1,pw*0.95,ph*0.95,0,Math.PI,0);cx.fillStyle='#2E2A20';cx.fill();
+    cx.restore();
+    return;
+  }
+  FY.cushion(cx,{x:x,base:y+2,R:pw,H:ph,seed:20261225+t.i*17,lean:lean/ph*0.4,dome:true,
+    waist:0.92,belly:0.18,rag:0.05,footH:0.3,footK:0.6,lit:'#C9B27A',body:'#8E7A4E',lee:'#4E422C',foot:'#33301F',
+    light:[-0.65,0.6,0.25],rim:'#D8C690',rimK:0.2,tex:'fiber',texK:1,melt:0.02});
+  // slumped dead leaves over the sides, rooted on the surface
+  for(let k=0;k<Math.round(60*s);k++){const sd=R()<0.5?-1:1, u=0.3+0.65*R(), bx=x+sd*pw*u;
+    const a=sd>0?0.5+0.7*R():Math.PI-(0.5+0.7*R()), L=(22+R()*30)*s;
+    ribbon(cx,{bx,a,L,w:(1.0+R()*1.3)*s},surf(bx)+2,R()<0.5?'#BCA56C':(R()<0.5?'#94804F':'#6E6040'),0);}
+  leaves.forEach(l=>ribbon(cx,l,l.y0,l.col,0));
+  for(let k=0;k<Math.round(14*s*(1.4-age));k++){const bx=x+(R()-0.5)*pw*0.8, L=(14+R()*20)*s;
+    ribbon(cx,{bx,a:-Math.PI/2+(R()-0.5)*0.7,L,w:1.1*s},surf(bx)+1,R()<0.5?'#6E8A44':'#5E7A3E',0);}
+}
+function ribbon(cx,l,y0,col,jit){
+  // a filled tapered leaf that arches over and droops at its tip
+  const ex=l.bx+Math.cos(l.a)*l.L, ey=y0+Math.sin(l.a)*l.L*0.7+l.L*0.38+jit;
+  const cxp=l.bx+Math.cos(l.a)*l.L*0.45, cyp=y0+Math.sin(l.a)*l.L*0.9;
+  const nx=l.w;
+  cx.beginPath();cx.moveTo(l.bx-nx,y0);cx.quadraticCurveTo(cxp-nx*0.6,cyp,ex,ey);cx.quadraticCurveTo(cxp+nx*0.6,cyp,l.bx+nx,y0);cx.closePath();
+  cx.fillStyle=col;cx.fill();
+}
+/* 02's meltwater, run out into this frame's first 120 px: the same slate
+   ramp sampled off 02's right cut, a ragged wet margin of soaked sedge, and
+   the pale sky mirrored at the far edge of the water. */
+function meltMargin(cx){
+  const edge=y=>Math.min(1,(y-900)/60)*(100+24*AK.simplex2(y*0.007,4.4)+7*AK.simplex2(y*0.03,1.3))-(y>1250?(y-1250)*0.4:0);
+  const path=(k)=>{cx.beginPath();cx.moveTo(-4,904);for(let y=904;y<=1354;y+=6) cx.lineTo(edge(y)*k,y);cx.lineTo(-4,1354);cx.closePath();};
+  cx.save();cx.filter='blur(10px)';cx.fillStyle='rgba(56,70,46,0.6)';path(1.28);cx.fill();cx.filter='blur(4px)';cx.fillStyle='rgba(70,92,96,0.5)';path(1.08);cx.fill();cx.restore();
+  let g=cx.createLinearGradient(0,904,0,1350);
+  g.addColorStop(0,'#7F969C');g.addColorStop(0.08,'#738B92');g.addColorStop(0.4,'#627C86');g.addColorStop(0.75,'#506A76');g.addColorStop(1,'#445C66');
+  cx.save();cx.filter='blur(1.5px)';path(1);cx.clip();cx.filter='none';cx.fillStyle=g;cx.fillRect(-4,900,200,460);
+  // a soft lighter sheen toward the far water and a fade at the margin
+  g=cx.createLinearGradient(0,0,140,0);g.addColorStop(0,'rgba(200,214,216,0.0)');g.addColorStop(0.55,'rgba(120,140,120,0.0)');g.addColorStop(1,'rgba(96,116,84,0.6)');
+  cx.fillStyle=g;cx.fillRect(-4,900,200,460);
+  cx.restore();
+  // sedge tips standing in the shallow edge
+  const RR=AK.rng(20261225+333);
+  for(let k=0;k<70;k++){ const y=910+RR()*440, x=edge(y)-RR()*40, L=6+(y-900)*0.05*RR();
+    cx.fillStyle=RR()<0.5?'#4E5A36':'#7A8650';cx.beginPath();cx.moveTo(x-0.8,y);cx.quadraticCurveTo(x+1,y-L*0.6,x+2+L*0.15,y-L);cx.lineTo(x+0.8,y);cx.fill(); }
+}
+/* the summer spruce surface (03 only): needle-tuft highlights where the high
+   sun tops each bough under the haze, laid on the near planes' own layer */
+function summerSpruceLayer(cx,trees,draw,plane){
+  const L=document.createElement('canvas');L.width=2160;L.height=2700;const lc=L.getContext('2d');lc.scale(2,2);
+  // one tree at a time, so a mark never lands on a neighbour
+  trees.forEach(t=>{ lc.setTransform(1,0,0,1,0,0);lc.clearRect(0,0,2160,2700);lc.setTransform(2,0,0,2,0,0);
+    lc.globalCompositeOperation='source-over';draw(lc,t);lc.globalCompositeOperation='source-atop'; const RR=AK.rng(t.seed+9), top=t.base-t.h, hw=t.h/15;
+    let g=lc.createLinearGradient(0,top,0,top+t.h*0.45);g.addColorStop(0,'rgba(226,232,190,0.22)');g.addColorStop(1,'rgba(226,232,190,0)');
+    lc.fillStyle=g;lc.fillRect(t.x-hw*2.5,top,hw*5,t.h*0.45);
+    const n=Math.round(t.h*(plane>2?0.45:0.35));
+    for(let k=0;k<n;k++){ const u=0.06+0.9*Math.pow(RR(),0.8), y=t.base-t.h*u, span=hw*1.4*(0.5+0.5*Math.pow(1-u,1.1));
+      const x=t.x+(RR()*2-1)*span, r=Math.max(0.8,t.h*0.008)*(0.6+0.8*RR());
+      lc.fillStyle=RR()<0.6?'rgba(206,218,150,0.32)':'rgba(236,240,200,0.26)';
+      lc.beginPath();lc.ellipse(x,y-r*0.4,r*1.0,r*0.32,(RR()-0.5)*0.5,0,6.2832);lc.fill(); }
+    lc.globalCompositeOperation='source-over';cx.drawImage(L,0,0,1080,1350);
+  });
+}
+function contact(cx,x,y,w,col,a){
+  cx.save();cx.translate(x+w*0.08,y+1);cx.scale(1,0.2);
+  const g=cx.createRadialGradient(0,0,0,0,0,w);g.addColorStop(0,FY.rgba(col,a));g.addColorStop(0.5,FY.rgba(col,a*0.55));g.addColorStop(1,FY.rgba(col,0));
+  cx.fillStyle=g;cx.beginPath();cx.arc(0,0,w,0,6.2832);cx.fill();cx.restore();
+}
+/* ONE SPHAGNUM HUMMOCK in flower. A cushion modelled lit crown to shaded base
+   (top light from the 48.6 deg sun), a multiply contact gradient where it meets
+   the wet hollow, a stipple of moss capitula on the crown, cotton-grass stalks
+   with white bristle heads and a Labrador tea cluster. */
+function hummock(cx,h,R){
+  const x=h.x,y=h.y,rx=h.rx,ry=h.ry;
+  const lit=h.red?'#8E7266':'#A2A678', mid=h.red?'#5C4A42':'#66704E', base=h.red?'#342A26':'#323A28';   // muted wine and olive moss, not paint
+  // the cushion, modelled (FY.cushion, moss): a dome whose base curves under,
+  // lit crown from the 48.6 deg sun falling to a shaded base, clustered
+  // capitulum rosettes lighter on the upper half, the base settling into moss
+  // round 3: the hummock sits IN the sedge. The contact is a multiply pool
+  // centred on the base line and drawn first, so it touches the cushion; the
+  // cushion follows, then a ragged fringe of sedge buries its lower edge, so
+  // no base reads as a ruled line.
+  const by=y+ry*0.12;
+  cx.save();cx.globalCompositeOperation='multiply';cx.translate(x,by+3);cx.scale(1,0.13);
+  let g=cx.createRadialGradient(0,0,0,0,0,rx*1.08);g.addColorStop(0,'rgba(42,42,30,0.6)');g.addColorStop(0.75,'rgba(42,42,30,0.35)');g.addColorStop(1,'rgba(42,42,30,0)');
+  cx.fillStyle=g;cx.beginPath();cx.arc(0,0,rx*1.08,0,6.2832);cx.fill();cx.restore();
+  FY.cushion(cx,{x:x,base:by,R:rx,H:ry*1.25,seed:h.seed||Math.round(x*7+y*3),waist:0.97,belly:0.08,dome:true,baseCurve:0.12,
+    lit:lit,body:mid,lee:base,foot:'#2A2A1E',footH:0.3,footK:0.7,light:[-0.3,0.85,0.35],
+    tex:'moss',texK:0.7,cellPx:Math.max(2.4,rx/22),melt:0.06,rag:0.006});
+  { const nb=Math.round(rx*1.6), sc=Math.max(0.45,Math.min(1.2,rx/120));
+    for(let k=0;k<nb;k++){ const u=(R()*2-1)*1.05, bx=x+u*rx, yb=by+3+R()*7*sc, L=(12+R()*24)*sc*(1-0.25*Math.abs(u)), ln=0.18+(R()-0.5)*0.3;
+      cx.fillStyle=R()<0.5?'#3E4C2E':(R()<0.6?'#5E7044':'#8FA066');
+      cx.beginPath();cx.moveTo(bx-1.2*sc,yb);cx.quadraticCurveTo(bx+ln*L*0.3,yb-L*0.6,bx+ln*L,yb-L);cx.lineTo(bx+1.2*sc,yb);cx.fill(); } }
+  // cotton-grass stalks, 30 to 50 cm, white bristle heads
+  const nS=Math.round(rx/45);
+  for(let k=0;k<nS;k++){const sx=x+(R()-0.5)*rx*1.2, sy=y-ry*(0.6+0.5*R()), L=ry*(1.6+1.6*R());
+    const ex=sx+(R()-0.5)*L*0.2, ey=sy-L;
+    cx.strokeStyle='#4E5E36';cx.lineWidth=Math.max(0.8,rx/110);cx.beginPath();cx.moveTo(sx,sy);cx.quadraticCurveTo(sx,sy-L*0.6,ex,ey);cx.stroke();
+    const hr=Math.max(2.5,rx/26), tilt=(R()-0.5)*0.6;
+    // a drooping teardrop tuft: a filled head, bristle ticks on its lower half only
+    cx.save();cx.translate(ex,ey);cx.rotate(tilt);
+    cx.fillStyle='rgba(242,242,236,0.9)';cx.beginPath();cx.moveTo(0,-hr*0.2);
+    cx.bezierCurveTo(hr*0.75,hr*0.1,hr*0.6,hr*1.4,0,hr*1.5);cx.bezierCurveTo(-hr*0.6,hr*1.4,-hr*0.75,hr*0.1,0,-hr*0.2);cx.fill();
+    cx.strokeStyle='rgba(242,242,236,0.75)';cx.lineWidth=0.55;
+    for(let b=0;b<9;b++){const a=Math.PI*(0.15+0.7*R());cx.beginPath();cx.moveTo(Math.cos(a)*hr*0.4,hr*0.9);cx.lineTo(Math.cos(a)*hr*0.9,hr*0.9+Math.sin(a)*hr*0.9);cx.stroke();}
+    cx.fillStyle='rgba(150,150,140,0.45)';cx.beginPath();cx.ellipse(hr*0.15,hr*1.0,hr*0.35,hr*0.45,0,0,Math.PI);cx.fill();
+    cx.restore();
+  }
+  // Labrador tea: 0 to 3 clusters per crown, off centre, scale and turn varied
+  if(rx>70){ const nC=Math.floor(R()*4);
+    for(let c=0;c<nC;c++){ const lx=x+(R()-0.5)*rx*1.2, ly=y-ry*(0.75+0.35*R()), s=rx/120*(0.7+0.5*R()), rot=(R()-0.5)*0.9;
+      cx.save();cx.translate(lx,ly);cx.rotate(rot);
+      for(let k=0;k<5+Math.round(R()*3);k++){const a=-Math.PI/2+(k-3)*0.48+(R()-0.5)*0.2;cx.fillStyle=k%2?'#3E5A2E':'#55703A';
+        cx.beginPath();cx.ellipse(Math.cos(a)*10*s,Math.sin(a)*8*s+8*s,3.6*s,10*s,a+Math.PI/2,0,6.2832);cx.fill();}
+      for(let k=0;k<7+Math.round(R()*5);k++){const a=R()*6.28, r=R()*8*s;cx.fillStyle='#F6F4EA';cx.beginPath();cx.arc(Math.cos(a)*r,-6*s+Math.sin(a)*r*0.6,2.2*s,0,6.2832);cx.fill();
+        cx.fillStyle='rgba(160,150,120,0.6)';cx.beginPath();cx.arc(Math.cos(a)*r+0.6,-6*s+Math.sin(a)*r*0.6+0.8,0.9*s,0,6.2832);cx.fill();}
+      cx.restore(); } }
+}
+</script>
+</body></html>

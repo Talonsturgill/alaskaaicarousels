@@ -5368,6 +5368,48 @@
         "weighted_total": 8.08,
         "artwork": 7
       }
+    },
+    {
+      "run_date": "2026-12-25",
+      "carousel_no": 144,
+      "slide_count": 7,
+      "hero_structure": "NEW: THE FIELD YEAR TIME-SLICE, one locked ground-level camera on one 7,560 px stretch of Interior black spruce muskeg while the year moves through it left to right, winter to winter",
+      "atmosphere": "NEW: THE FIELD YEAR'S SUN, one sun at Fairbanks solar noon due south, its elevation solved per season (about 1.7 deg in December to 48.6 deg at midsummer), the sky following it, aurora night on 07",
+      "depth_technique": "Canvas 2D multiplane parallax through assets/js/akfieldyear.js (far and mid spruce planes as pure functions of global x, AKPOST.depthGrade fog toward each season's horizon, contact shadows, tree wells, defocused near plants); five planes on 01; transmitted light through skim ice on 05; perspective snow domes on 06",
+      "line_voice": "hand-ink (thaw and refreeze arrows on 02) over swelled-line engraving of the sedge lay on 03",
+      "continuity_device": "panorama (time-slice spine) plus motif:the true 0.12 radian gold wedge evolving frame to frame",
+      "continuity_devices": [
+        "time-slice panorama spine",
+        "the true-angle gold wedge (full, arc, small, two vertices, hairline, legend, phantom)",
+        "element edge teases across each cut",
+        "palette arc by season"
+      ],
+      "hook_archetype": "NEW: THE TRUE-SIZE ANGLE (a unitless number drawn at its true angle as the cover image)",
+      "palette_family": "NEW: BLACK SPRUCE FIELD YEAR (winter sky #0E1830, alpenglow #D99A8E, breakup meltwater #4F6F7A, red sphagnum #8E3B2E, dwarf birch rust #B5582A, black ice #1C2A30, polar night #070C18, aurora #3CE6B4; gold #FFC72C only on the wedge and the brand Polaris)",
+      "type_pairing": "Fraunces variable opsz 144 wght 440 SOFT 100 + Bricolage Grotesque variable; JetBrains Mono only on the counter and site fixture",
+      "narrative_structure": "field year: the true-size angle in winter, breakup pays the what and the number, summer the method and the people, late summer the doubt in the authors' words, freeze-up the breather and the AI line, first dark the field card, winter again under aurora with one ask about a record still running",
+      "variance_dials": {
+        "design_variance": 4,
+        "visual_density": 3,
+        "type_temperature": 5
+      },
+      "techniques": [
+        "akfieldyear time-slice panorama",
+        "season seam blend by global x",
+        "FY.spruce Picea mariana builder (opt-in varied, capBreak, needles)",
+        "true-angle wedge overlay drawn after grade",
+        "akengrave swelled-line sedge lay",
+        "transmitted light through black ice with depth-graded bubbles",
+        "perspective snow domes by ground depth",
+        "two-layer aurora veil"
+      ],
+      "new_techniques_logged": [
+        "field year time-slice chassis (TECHNIQUE_LIBRARY, NEW 2026-12-25)"
+      ],
+      "scores": {
+        "weighted_total": 8.57,
+        "artwork": 7.5
+      }
     }
   ]
 }

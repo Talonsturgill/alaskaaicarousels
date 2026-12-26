@@ -1,0 +1,352 @@
+<!doctype html>
+<!-- SLIDE 04 LATE SUMMER. The doubt, answered in the authors' words. Panorama
+     window gx 3240 to 4320, LATE SUMMER plateau, sun 35 deg above the frame.
+     The meadow is built in seeded hachure that darkens into cast shadow at the
+     stalk bases; a fireweed stand in seed fills the right; two separate gold
+     wedges with equal radii sit on separate vertices 762 px apart, facing opposite ways, 0.12 filled,
+     0.06 outlined and hachured, never nested. -->
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/akcolor.js"></script>
+<script src="@@ASSETS@@/js/aktype.js"></script>
+<script src="@@ASSETS@@/js/akpost.js"></script>
+<script src="@@ASSETS@@/js/akfieldyear.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#D4D8CC}
+canvas{position:absolute;left:0;top:0;width:1080px;height:1350px}
+#grain{position:absolute;inset:0;mix-blend-mode:overlay;opacity:.05;pointer-events:none}
+.kick{position:absolute;left:80px;top:108px;font-family:"Bricolage Grotesque",sans-serif;font-weight:600;font-stretch:75%;
+  font-variation-settings:"opsz" 12;font-size:28px;letter-spacing:.08em;color:#3E4A44}
+h1{position:absolute;left:80px;top:154px;width:640px;font-family:"Fraunces",serif;font-weight:440;color:#13201B;
+  font-variation-settings:"opsz" 144,"SOFT" 100,"WONK" 0;letter-spacing:-.02em;line-height:1.0;font-size:96px}
+.body{position:absolute;left:80px;top:376px;width:560px;font-family:"Bricolage Grotesque",sans-serif;font-weight:450;
+  font-stretch:88%;font-variation-settings:"opsz" 24;font-size:34px;line-height:1.38;color:#13201B}
+.lab{position:absolute;font-family:"Bricolage Grotesque",sans-serif;font-weight:600;font-stretch:75%;
+  font-variation-settings:"opsz" 12;font-size:28px;letter-spacing:.08em;color:#13201B;white-space:nowrap;line-height:1.15}
+#labB{letter-spacing:.04em}
+.guard{position:absolute;left:80px;top:838px;font-family:"Bricolage Grotesque",sans-serif;font-weight:600;font-stretch:75%;
+  font-variation-settings:"opsz" 12;font-size:28px;letter-spacing:.06em;color:#13201B;
+  text-shadow:0 0 3px #D4D8CC,0 0 8px #D4D8CC}
+.ctr{position:absolute;right:80px;top:80px;font-family:"JetBrains Mono",monospace;font-weight:500;font-size:28px;
+  color:#3E4A44;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.site{position:absolute;left:80px;top:1280px;font-family:"JetBrains Mono",monospace;font-weight:500;font-size:20px;color:#F0EEDC;opacity:.85}
+</style></head><body
+  data-ink='[{"hex":"#FFC72C","means":"the measured seasonal angle","state":"present"}]'>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div id="grain"></div>
+<div class="kick">LATE SUMMER</div>
+<h1>Is it the ground,<br>or the noise?</h1>
+<div class="body">Noise sources shift with the seasons too. The authors attribute about 0.06 radians to seasonal changes in the direction the noise comes from. They point to changes in the ground as the larger cause.</div>
+<div class="guard">TWO FIGURES FROM THE PAPER, NOT ONE SPLIT</div>
+<div class="lab" id="labA" style="left:110px;top:904px">0.12 RADIANS, THE SEASONAL SWING</div>
+<div class="lab" id="labB" style="left:356px;top:1136px">0.06 RADIANS,<br>AS THE AUTHORS ATTRIBUTE IT</div>
+<div class="ctr">04 / 07</div>
+<div class="site" data-decorative>alaskaaihq.com</div>
+<script>
+const W=1080,H=1350,SEED=20261225,SLIDE=4;
+const SUMMER=[[0,'#CDD5CB'],[470,'#D7DDD1'],[620,'#DDE2D6'],[712,'#E1E5DA'],[760,'#E4E7DC'],[796,'#E6E8DD']];
+const LATE=[[0,'#C4CABC'],[470,'#CFD3C6'],[620,'#D4D8CC'],[712,'#D8DBCF'],[760,'#DBDDD1'],[796,'#DEDFD3']];
+const FREEZE=[[0,'#979DA1'],[470,'#A2A8AB'],[620,'#A7ADB0'],[712,'#ABB0B3'],[760,'#AFB4B6'],[796,'#B3B7B8']];
+// CRAFT CYCLE: B faces the other way from its own vertex, far from A, so 0.06 reads as a second figure, never a half
+const A={v:[80,990],r:440,ang:0.12}, B={v:[800,1240],r:440,ang:0.06,flip:true};
+window.renderReady=(async()=>{
+  const cv=document.getElementById('art'), cx=cv.getContext('2d'); cx.scale(2,2);
+  await document.fonts.ready;
+  await new Promise(r=>setTimeout(r,0));
+  const R=AK.rng(SEED+4);
+  const typeBoxes=FY.lineRects('h1,.body,.kick,.guard,.lab',22), artBoxes=FY.lineRects('h1,.body,.kick',22);
+  const hitsType=(x0,x1,top)=>artBoxes.some(b=>x1>b[0]&&x0<b[0]+b[2]&&top<b[1]+b[3]);
+
+  /* 1. late summer sky */
+  FY.sky(cx,LATE,SUMMER,FREEZE,800);
+  // flow round: late summer sits WARMER and a step LOWER than 03's haze,
+  // multiplied in and faded to zero inside both 120 px seam zones
+  { const sk=document.createElement('canvas');sk.width=2160;sk.height=2700;const sc=sk.getContext('2d');sc.scale(2,2);
+    let hg=sc.createLinearGradient(0,0,W,0);hg.addColorStop(0,'rgba(222,204,170,0)');hg.addColorStop(0.11,'rgba(222,204,170,1)');
+    hg.addColorStop(0.89,'rgba(222,204,170,1)');hg.addColorStop(1,'rgba(222,204,170,0)');sc.fillStyle=hg;sc.fillRect(0,0,W,800);
+    sc.globalCompositeOperation='destination-in';hg=sc.createLinearGradient(0,0,0,796);hg.addColorStop(0,'rgba(0,0,0,0.5)');hg.addColorStop(0.75,'rgba(0,0,0,0.32)');hg.addColorStop(1,'rgba(0,0,0,0)');
+    sc.fillStyle=hg;sc.fillRect(0,0,W,800);
+    cx.save();cx.globalCompositeOperation='multiply';cx.drawImage(sk,0,0,W,H);cx.restore(); }
+
+  /* 2. meadow tone, then far spruce fogged and dwarf birch turning rust */
+  let g=cx.createLinearGradient(0,792,0,H);
+  g.addColorStop(0,'#BDB894');g.addColorStop(0.15,'#AFA87E');g.addColorStop(0.5,'#A8A27A');g.addColorStop(1,'#8A8460');
+  cx.fillStyle=g;cx.fillRect(0,792,W,H-792);
+  const farCol=FY.mix('#22301F','#D4D8CC',0.72);
+  FY.farBand(cx,SLIDE,{col:FY.mix(farCol,'#D4D8CC',0.12),hk:0.8,skirt:6});
+  // the far forest base melts into the meadow over 20 px, no flat stripe
+  g=cx.createLinearGradient(0,806,0,830);g.addColorStop(0,FY.rgba(FY.mix(farCol,'#BDB894',0.5),0.85));g.addColorStop(1,FY.rgba('#BDB894',0));
+  cx.fillStyle=g;cx.fillRect(0,806,W,24);
+  const midCol=FY.mix('#22301F','#D4D8CC',0.38);
+  const guardB=FY.lineRects('.guard',30);
+  const P1=FY.plane(SLIDE,1).filter(t=>!hitsType(t.x-20,t.x+20,t.base-t.h)&&!guardB.some(b=>t.x+t.h/12>b[0]&&t.x-t.h/12<b[0]+b[2]&&t.base>b[1]));
+  P1.forEach(t=>contact(cx,t.x,t.base,t.h/8,'#4A4630',0.4));
+  lateSpruceLayer(cx,P1,(c,t)=>FY.spruce(c,{x:t.x,base:t.base,h:t.h,seed:t.seed,col:midCol,rim:'#ECEBDC',rimA:0.35,detail:0.8}));
+  // dwarf birch shrubs in the mid plane, rust and amber leaf masses
+  for(let k=0;k<90;k++){
+    const y=818+Math.pow(R(),1.3)*80, d=FY.depth(y), x=R()*W, rx=FY.px(0.35+0.4*R(),d), ry=FY.px(0.3+0.25*R(),d);
+    if(typeBoxes.some(b=>x+rx>b[0]&&x-rx<b[0]+b[2]&&y>b[1]&&y-ry*1.5<b[1]+b[3])) continue;
+    contact(cx,x,y,rx*1.1,'#4E4630',0.35);
+    const cols=['#A8603A','#B4703E','#8C5430','#9A6A40'];
+    for(let j=0;j<26;j++){const a=R()*6.28, rr=Math.sqrt(R());
+      cx.fillStyle=FY.mix(cols[(j+k)%4],'#C9C8B0',0.25+0.25*(1-(y-818)/80));
+      cx.beginPath();cx.ellipse(x+Math.cos(a)*rx*rr,y-ry*0.6+Math.sin(a)*ry*0.6*rr,Math.max(0.8,rx*0.09),Math.max(0.6,ry*0.07),R(),0,6.2832);cx.fill();}
+  }
+
+  /* 3. the meadow in seeded hachure: strokes 6 to 14 px along a slope field,
+        density by tone, darkening into cast shadow toward the stalk bases */
+  const STALKS=[];
+  for(let k=0;k<26;k++){
+    const d=2.9+R()*5.5, x=800+R()*310, base=FY.groundY(d);
+    STALKS.push({x,d,base,hm:1.05+0.6*R(),seed:SEED+400+k,near:false});
+  }
+  STALKS.push({x:1066,d:2.3,base:FY.groundY(2.3),hm:1.6,seed:SEED+499,near:false});
+  STALKS.sort((a,b)=>b.d-a.d);
+  const shade=(x,y)=>{ let s=0; STALKS.forEach(t=>{ if(t.near) return; const dx=(x-t.x)/(FY.px(0.6,t.d)), dy=(y-Math.min(t.base,1350))/(FY.px(0.25,t.d));
+    s=Math.max(s,Math.exp(-(dx*dx+dy*dy)));}); return s; };
+  const hc=document.createElement('canvas');hc.width=2160;hc.height=2700;const hx=hc.getContext('2d');hx.scale(2,2);
+  // flow round: the stamped V-tufts are gone. The meadow is a LIT/LEE TONE
+  // FIELD first (warm lit swells, cool lee hollows, darker cast-shadow pools
+  // under the fireweed and the clumps), then grass CLUMPS as filled masses:
+  // clustered by noise with open swales between, sized by depth with a jump
+  // to an overlapping foreground row, and calm openings under both wedges.
+  const calmRects=[[A.v[0]-10,A.v[1]-64,A.r+30,64,16],[B.v[0]-B.r-20,B.v[1]-34,B.r+30,34,16]].concat(FY.lineRects('.lab,.guard',6).map(b=>b.concat([46])));
+  const calm=(x,y)=>{ let c=0;
+    calmRects.forEach(([x0,y0,w,h,sg])=>{
+      const dx=Math.max(0,x0-x,x-(x0+w)), dy=Math.max(0,y0-y,y-(y0+h)); c=Math.max(c,Math.exp(-(dx*dx+dy*dy)/(sg*sg))); });
+    return c; };
+  // the tone field: soft flattened swells and hollows
+  for(let k=0;k<110;k++){
+    const y=812+Math.pow(R(),0.9)*540, d=FY.depth(y), x=R()*W, rx=FY.px(1.2+2.4*R(),d), ry=rx*0.16;
+    const n=AK.simplex2((x+3240)*0.004,y*0.012), lit=n>0;
+    hx.save();hx.translate(x,y);hx.scale(1,ry/rx);
+    const tg=hx.createRadialGradient(0,0,0,0,0,rx);
+    tg.addColorStop(0,lit?'rgba(220,206,146,0.3)':'rgba(70,74,44,0.24)');tg.addColorStop(1,'rgba(0,0,0,0)');
+    hx.fillStyle=tg;hx.beginPath();hx.arc(0,0,rx,0,6.2832);hx.fill();hx.restore();
+  }
+  // clumps, far to near
+  const CL=[];
+  for(let k=0;k<2600;k++){
+    const y=812+Math.pow(R(),1.15)*538, x=R()*W, d=FY.depth(y);
+    const cl=0.5+0.5*AK.simplex2((x+3240)*0.0045,y*0.011);
+    if(R()>0.28+0.9*cl*cl) continue;                       // swales open between clusters
+    const cm=Math.max(calm(x,y),calm(x,y-FY.px(0.3,d))); if(R()<cm*0.99) continue;
+    const sz=FY.px(0.16+0.22*Math.pow(R(),2.2),d)*(0.8+0.5*cl)*(1+1.1*Math.pow(Math.max(0,(y-812)/538),3));   // strong growth toward the foreground row
+    if(sz<1.2) continue;
+    CL.push({x,y,d,sz,tone:AK.simplex2((x+3240)*0.002,y*0.006),cl,shade:shade(x,y)});
+  }
+  // the foreground row: overlapping big clumps rising off the bottom edge,
+  // kept under the 0.06 wedge's opening
+  for(let x=-30;x<1000;x+=46+R()*40){ const y=1356+R()*24, sz=70+R()*60; if(calm(x,y-sz*0.75)>0.55) continue;
+    CL.push({x,y,d:3.2,sz,tone:AK.simplex2((x+3240)*0.002,9.1),cl:1,shade:0.3,front:true}); }
+  // smooth lit openings under the wedges and their labels, so the type sits
+  // on calm lit meadow and the 0.06 hachure reads against it
+  hx.save();hx.filter='blur(22px)';hx.fillStyle='rgba(196,190,146,0.35)';
+  calmRects.forEach(([x0,y0,w,h])=>{h=Math.max(h,40);hx.beginPath();hx.ellipse(x0+w/2,y0+h/2,w/2+20,h/2+16,0,0,6.2832);hx.fill();});hx.restore();
+  CL.sort((a,b)=>a.y-b.y);
+  CL.forEach(c=>{
+    const near=Math.min(1,(c.y-812)/538), fog=Math.pow(1-near,2.2)*0.55;
+    const warm=0.5+0.5*c.tone, sh=Math.min(1,c.shade*0.9);
+    const litC=FY.mix(FY.mix('#9C9A58','#C2AE6C',warm),'#C9C8A8',fog), bodyC=FY.mix(FY.mix('#5E6A38','#7E7444',warm),'#B4B496',fog), leeC=FY.mix('#363E22','#A6A68A',fog);
+    const w=c.sz, h=c.sz*(0.55+0.25*c.cl);
+    // cast-shadow pool under the clump, thrown right and toward the camera
+    hx.save();hx.translate(c.x+w*0.25,c.y+1);hx.scale(1,0.22);
+    let g=hx.createRadialGradient(0,0,0,0,0,w*0.9);g.addColorStop(0,FY.rgba('#2E3420',0.12*(1-fog)));g.addColorStop(1,'rgba(46,52,32,0)');
+    hx.fillStyle=g;hx.beginPath();hx.arc(0,0,w*0.9,0,6.2832);hx.fill();hx.restore();
+    // the mass: blades as filled slivers fanned from one root, lee blades first
+    const RR=AK.rng(Math.round(c.x*31+c.y*17)), nb=Math.max(5,Math.min(46,Math.round(w*0.9)));
+    const lean=0.25*AK.simplex2((c.x+3240)*0.002,c.y*0.002);
+    for(let pass=0;pass<2;pass++) for(let b=0;b<nb;b++){
+      const u=RR()*2-1, side=u>0;                    // the sun is up and to the left
+      if(pass===0&&!side) continue; if(pass===1&&side&&RR()<0.6) continue;
+      const a=-Math.PI/2+lean+u*0.85+(RR()-0.5)*0.25, L=h*(0.55+0.6*RR())*(1-0.3*Math.abs(u));
+      const bx=c.x+u*w*0.22, ex=bx+Math.cos(a)*L, ey=c.y+Math.sin(a)*L, bw=Math.max(0.35,w*0.022)*(0.7+0.6*RR());
+      const tLit=(1-sh)*(pass===1?0.75:0.2)*(0.6+0.4*RR());
+      hx.fillStyle=FY.mix(FY.mix(leeC,bodyC,0.5+0.5*(1-sh)),litC,tLit);
+      hx.beginPath();hx.moveTo(bx-bw,c.y);hx.quadraticCurveTo(bx+Math.cos(a)*L*0.45-bw*0.4,c.y+Math.sin(a)*L*0.55,ex,ey);
+      hx.quadraticCurveTo(bx+Math.cos(a)*L*0.45+bw*0.4,c.y+Math.sin(a)*L*0.55,bx+bw,c.y);hx.fill();
+    }
+    // a dark root band that seats the clump in its own shade
+    hx.fillStyle=FY.rgba(leeC,0.55);hx.beginPath();hx.ellipse(c.x,c.y,w*0.3,Math.max(0.6,h*0.07),0,0,6.2832);hx.fill();
+    // a few seed heads catching the 35 deg sun on the bigger clumps
+    if(w>14) for(let k=0;k<Math.round(w/12);k++){ const sx=c.x+(RR()-0.5)*w*0.5, sy=c.y-h*(0.8+0.4*RR());
+      hx.fillStyle=FY.rgba('#EDE2B4',0.65*(1-fog));hx.beginPath();hx.ellipse(sx,sy,Math.max(0.6,w*0.012),Math.max(1,w*0.04),0.3,0,6.2832);hx.fill(); }
+  });
+  AKPOST.reserve(hx,artBoxes.concat(FY.lineRects('.site',10)),{erase:true,feather:24});   // keep the grass off the alaskaaihq.com fixture
+  cx.drawImage(hc,0,0,W,H);
+
+  /* 3b. the near band's events: three low dwarf birch masses at the lower
+     left, each a filled shrub with a lit and a lee side and a contact shadow */
+  [[150,1206,56,30]].forEach(([x,y,rx,ry],i)=>{
+    const RR=AK.rng(SEED+700+i);
+    contact(cx,x,y,rx*1.25,'#3E3A26',0.6);
+    FY.dome(cx,{x:x,y:y,rx:rx,ry:ry,seed:SEED+710+i,lobes:2,lit:'#B8743E',body:'#8A4E2E',lee:'#4A2A1C',light:[-0.5,0.7,0.3],bump:0.8,bumpScale:0.12,melt:0.1});
+    for(let j=0;j<Math.round(rx*1.4);j++){ const a=RR()*Math.PI, rr=Math.sqrt(RR());
+      const lx=x+Math.cos(a)*rx*rr*0.95, ly=y-Math.sin(a)*ry*1.2*rr, sun=lx<x;
+      cx.fillStyle=sun?(RR()<0.5?'#C8803E':'#D09048'):(RR()<0.5?'#7A4228':'#5E3420');
+      cx.beginPath();cx.ellipse(lx,ly,2.2+RR()*1.6,1.5+RR(),RR()*3,0,6.2832);cx.fill(); }
+  });
+
+  /* 3c. flow round: the two hummocks 03 cut at its right edge finish here
+     (03's seeds and streams, global x 3240 and 3090) */
+  hummock(cx,{x:0,y:1130,rx:120,ry:64,red:false,seed:Math.round(1080*7+1130*3)},AK.rng(SEED+3000+1080));
+  hummock(cx,{x:-150,y:1320,rx:180,ry:90,red:true,seed:Math.round(930*7+1320*3)},AK.rng(SEED+3000+930));
+
+  /* 4. the fireweed stand in seed, far to near */
+  STALKS.forEach(t=>{ if(t.near) return; fireweed(cx,t); });
+  // the stand's feet in grass shade: a multiply ellipse at each base in frame
+  cx.save();cx.globalCompositeOperation='multiply';
+  STALKS.forEach(t=>{ if(t.base>1345) return; const w=Math.max(20,FY.px(0.12,t.d)), hh=w*0.25;
+    const cg=cx.createRadialGradient(t.x,t.base,0,t.x,t.base,w);cg.addColorStop(0,'rgba(84,90,58,0.32)');cg.addColorStop(1,'rgba(84,90,58,0)');
+    cx.save();cx.translate(t.x,t.base);cx.scale(1,hh/w);cx.translate(-t.x,-t.base);cx.fillStyle=cg;cx.beginPath();cx.arc(t.x,t.base,w,0,6.2832);cx.fill();cx.restore(); });
+  cx.restore();
+
+  /* 5. grade, then the defocused near stalk, then the two wedges */
+  AKPOST.grade(cx,{w:W,h:H,exposure:0.0,saturation:1.0,contrast:1.06,filmic:true,
+    lift:[0.012,0.012,0.01],gain:[1.02,1.0,0.98],vignette:0.1,grain:{amount:0.025,size:1,seed:SEED},dither:true,sharpen:0.2});
+  // the wedges LIE on the meadow: a soft lee band in the grass under each lower ray
+  cx.save();cx.globalCompositeOperation='multiply';
+  [[A.v[0],A.v[1],A.r],[B.v[0]-B.r,B.v[1],B.r]].forEach(([x0,y0,r])=>{
+    cx.save();cx.translate(x0+r/2,y0+5);cx.scale(1,14/(r/2));
+    const lg=cx.createRadialGradient(0,0,0,0,0,r/2);lg.addColorStop(0,'rgba(74,76,44,0.42)');lg.addColorStop(0.7,'rgba(74,76,44,0.22)');lg.addColorStop(1,'rgba(74,76,44,0)');
+    cx.fillStyle=lg;cx.beginPath();cx.arc(0,0,r/2,0,6.2832);cx.fill();cx.restore();});
+  cx.restore();
+  const wA=FY.wedge(cx,{vx:A.v[0],vy:A.v[1],r:A.r,ang:A.ang,fill:0.45,edge:2,ray:'#13201B',taper:[2,4]});
+  cx.save();cx.translate(2*B.v[0],0);cx.scale(-1,1);     // mirrored about its own vertex: it opens to the left
+  const wB=FY.wedge(cx,{vx:B.v[0],vy:B.v[1],r:B.r,ang:B.ang,fill:0,edge:2,ray:'#13201B',taper:[2,4],hatch:{step:7,angDeg:45,alpha:1,w:2.6}});
+  cx.restore();
+  AK.grainOn(document.getElementById('grain'),{size:280,strength:40,seed:SEED+4});
+
+  window.__akAssert=[
+    {what:"wedge A opens at the true 0.12 radians",expect:0.12,actual:wA.actual,tol:0.0005,unit:"rad",at:[A.v[0]+300,Math.round(A.v[1]-300*Math.tan(A.ang))],r:12},
+    {what:"wedge B opens at the true 0.06 radians",expect:0.06,actual:wB.actual,tol:0.0005,unit:"rad",at:[B.v[0]-320,B.v[1]-10],r:10},
+    {what:"the two vertices stand 762 px apart, facing opposite ways, never nested",expect:762,actual:Math.hypot(B.v[0]-A.v[0],B.v[1]-A.v[1]),tol:2,unit:"px"},
+    {what:"the two wedges share one radius so the angles compare",expect:A.r,actual:Math.hypot(wB.lower[0]-B.v[0],wB.lower[1]-B.v[1]),tol:0.5,unit:"px"}
+  ];
+  window.__akMotifs=[{what:"wedge A, 0.12 filled",rect:[120,950,400,40]},{what:"wedge B, 0.06 outlined and hachured, facing left",rect:[370,1215,420,25]},
+                     {what:"the fireweed stand in seed",rect:[650,600,420,700]}];
+})();
+
+/* the late-summer spruce surface (04 only): the 35 deg sun from the left
+   warms each tree's sunward edge in a soft ochre falloff, and the lowest
+   boughs carry rust where the dead skirt branches are browning */
+function lateSpruceLayer(cx,trees,draw){
+  const L=document.createElement('canvas');L.width=2160;L.height=2700;const lc=L.getContext('2d');lc.scale(2,2);
+  // one tree at a time, so a mark never lands on a neighbour
+  trees.forEach(t=>{ lc.setTransform(1,0,0,1,0,0);lc.clearRect(0,0,2160,2700);lc.setTransform(2,0,0,2,0,0);
+    lc.globalCompositeOperation='source-over';draw(lc,t);lc.globalCompositeOperation='source-atop'; const RR=AK.rng(t.seed+13), top=t.base-t.h, hw=t.h/15*1.6;
+    let g=lc.createLinearGradient(t.x-hw,0,t.x+hw*0.3,0);g.addColorStop(0,'rgba(226,206,150,0.3)');g.addColorStop(1,'rgba(226,206,150,0)');
+    lc.fillStyle=g;lc.fillRect(t.x-hw*2,top,hw*2.6,t.h+2);
+    g=lc.createLinearGradient(0,t.base-t.h*0.28,0,t.base);g.addColorStop(0,'rgba(140,96,58,0)');g.addColorStop(1,'rgba(140,96,58,0.45)');
+    lc.fillStyle=g;lc.fillRect(t.x-hw*1.5,t.base-t.h*0.28,hw*3,t.h*0.28+2);
+    for(let k=0;k<Math.round(t.h/10);k++){ const u=0.03+0.22*RR(), y=t.base-t.h*u, x=t.x+(RR()*2-1)*hw*0.9;
+      lc.fillStyle=RR()<0.5?'rgba(150,98,56,0.6)':'rgba(116,82,50,0.55)';lc.beginPath();lc.ellipse(x,y,hw*0.25,hw*0.08,(RR()-0.5)*0.6,0,6.2832);lc.fill(); }
+    lc.globalCompositeOperation='source-over';cx.drawImage(L,0,0,1080,1350);
+  });
+}
+/* ONE SPHAGNUM HUMMOCK in flower. A cushion modelled lit crown to shaded base
+   (top light from the 48.6 deg sun), a multiply contact gradient where it meets
+   the wet hollow, a stipple of moss capitula on the crown, cotton-grass stalks
+   with white bristle heads and a Labrador tea cluster. */
+function hummock(cx,h,R){
+  const x=h.x,y=h.y,rx=h.rx,ry=h.ry;
+  const lit=h.red?'#8E7266':'#A2A678', mid=h.red?'#5C4A42':'#66704E', base=h.red?'#342A26':'#323A28';   // muted wine and olive moss, not paint
+  // the cushion, modelled (FY.cushion, moss): a dome whose base curves under,
+  // lit crown from the 48.6 deg sun falling to a shaded base, clustered
+  // capitulum rosettes lighter on the upper half, the base settling into moss
+  // round 3: the hummock sits IN the sedge. The contact is a multiply pool
+  // centred on the base line and drawn first, so it touches the cushion; the
+  // cushion follows, then a ragged fringe of sedge buries its lower edge, so
+  // no base reads as a ruled line.
+  const by=y+ry*0.12;
+  cx.save();cx.globalCompositeOperation='multiply';cx.translate(x,by+3);cx.scale(1,0.13);
+  let g=cx.createRadialGradient(0,0,0,0,0,rx*1.08);g.addColorStop(0,'rgba(42,42,30,0.6)');g.addColorStop(0.75,'rgba(42,42,30,0.35)');g.addColorStop(1,'rgba(42,42,30,0)');
+  cx.fillStyle=g;cx.beginPath();cx.arc(0,0,rx*1.08,0,6.2832);cx.fill();cx.restore();
+  FY.cushion(cx,{x:x,base:by,R:rx,H:ry*1.25,seed:h.seed||Math.round(x*7+y*3),waist:0.97,belly:0.08,dome:true,baseCurve:0.12,
+    lit:lit,body:mid,lee:base,foot:'#2A2A1E',footH:0.3,footK:0.7,light:[-0.3,0.85,0.35],
+    tex:'moss',texK:0.7,cellPx:Math.max(2.4,rx/22),melt:0.06,rag:0.006});
+  { const nb=Math.round(rx*1.6), sc=Math.max(0.45,Math.min(1.2,rx/120));
+    for(let k=0;k<nb;k++){ const u=(R()*2-1)*1.05, bx=x+u*rx, yb=by+3+R()*7*sc, L=(12+R()*24)*sc*(1-0.25*Math.abs(u)), ln=0.18+(R()-0.5)*0.3;
+      cx.fillStyle=R()<0.5?'#3E4C2E':(R()<0.6?'#5E7044':'#8FA066');
+      cx.beginPath();cx.moveTo(bx-1.2*sc,yb);cx.quadraticCurveTo(bx+ln*L*0.3,yb-L*0.6,bx+ln*L,yb-L);cx.lineTo(bx+1.2*sc,yb);cx.fill(); } }
+  // cotton-grass stalks, 30 to 50 cm, white bristle heads
+  const nS=Math.round(rx/45);
+  for(let k=0;k<nS;k++){const sx=x+(R()-0.5)*rx*1.2, sy=y-ry*(0.6+0.5*R()), L=ry*(1.6+1.6*R());
+    const ex=sx+(R()-0.5)*L*0.2, ey=sy-L;
+    cx.strokeStyle='#4E5E36';cx.lineWidth=Math.max(0.8,rx/110);cx.beginPath();cx.moveTo(sx,sy);cx.quadraticCurveTo(sx,sy-L*0.6,ex,ey);cx.stroke();
+    const hr=Math.max(2.5,rx/26), tilt=(R()-0.5)*0.6;
+    // a drooping teardrop tuft: a filled head, bristle ticks on its lower half only
+    cx.save();cx.translate(ex,ey);cx.rotate(tilt);
+    cx.fillStyle='rgba(242,242,236,0.9)';cx.beginPath();cx.moveTo(0,-hr*0.2);
+    cx.bezierCurveTo(hr*0.75,hr*0.1,hr*0.6,hr*1.4,0,hr*1.5);cx.bezierCurveTo(-hr*0.6,hr*1.4,-hr*0.75,hr*0.1,0,-hr*0.2);cx.fill();
+    cx.strokeStyle='rgba(242,242,236,0.75)';cx.lineWidth=0.55;
+    for(let b=0;b<9;b++){const a=Math.PI*(0.15+0.7*R());cx.beginPath();cx.moveTo(Math.cos(a)*hr*0.4,hr*0.9);cx.lineTo(Math.cos(a)*hr*0.9,hr*0.9+Math.sin(a)*hr*0.9);cx.stroke();}
+    cx.fillStyle='rgba(150,150,140,0.45)';cx.beginPath();cx.ellipse(hr*0.15,hr*1.0,hr*0.35,hr*0.45,0,0,Math.PI);cx.fill();
+    cx.restore();
+  }
+  // Labrador tea: 0 to 3 clusters per crown, off centre, scale and turn varied
+  if(rx>70){ const nC=Math.floor(R()*4);
+    for(let c=0;c<nC;c++){ const lx=x+(R()-0.5)*rx*1.2, ly=y-ry*(0.75+0.35*R()), s=rx/120*(0.7+0.5*R()), rot=(R()-0.5)*0.9;
+      cx.save();cx.translate(lx,ly);cx.rotate(rot);
+      for(let k=0;k<5+Math.round(R()*3);k++){const a=-Math.PI/2+(k-3)*0.48+(R()-0.5)*0.2;cx.fillStyle=k%2?'#3E5A2E':'#55703A';
+        cx.beginPath();cx.ellipse(Math.cos(a)*10*s,Math.sin(a)*8*s+8*s,3.6*s,10*s,a+Math.PI/2,0,6.2832);cx.fill();}
+      for(let k=0;k<7+Math.round(R()*5);k++){const a=R()*6.28, r=R()*8*s;cx.fillStyle='#F6F4EA';cx.beginPath();cx.arc(Math.cos(a)*r,-6*s+Math.sin(a)*r*0.6,2.2*s,0,6.2832);cx.fill();
+        cx.fillStyle='rgba(160,150,120,0.6)';cx.beginPath();cx.arc(Math.cos(a)*r+0.6,-6*s+Math.sin(a)*r*0.6+0.8,0.9*s,0,6.2832);cx.fill();}
+      cx.restore(); } }
+}
+function contact(cx,x,y,w,col,a){
+  cx.save();cx.translate(x+w*0.08,y+1);cx.scale(1,0.2);
+  const g=cx.createRadialGradient(0,0,0,0,0,w);g.addColorStop(0,FY.rgba(col,a));g.addColorStop(0.5,FY.rgba(col,a*0.55));g.addColorStop(1,FY.rgba(col,0));
+  cx.fillStyle=g;cx.beginPath();cx.arc(0,0,w,0,6.2832);cx.fill();cx.restore();
+}
+/* ONE FIREWEED STALK IN SEED (Chamaenerion angustifolium). A dark red stalk,
+   alternate lanceolate leaves turning crimson (lit face, lee face, midrib),
+   longest mid-stalk; the top third carries split linear pods curling open with
+   silky white coma, backlit and rimmed; grass-clump contact shading at the base. */
+function fireweed(cx,t){
+  const R=AK.rng(t.seed>>>0), hpx=FY.px(t.hm,t.d), x=t.x, base=t.base, top=base-hpx;
+  const s=FY.px(1,t.d)/300;              // scale: px per 3.3 mm-ish
+  const lean=(R()-0.5)*0.12;
+  const sx=u=>x+lean*hpx*u*u+Math.sin(u*3+t.seed)*hpx*0.01;
+  if(base<1360) contact(cx,x,base,FY.px(0.22,t.d),'#3A3424',0.55);
+  // stalk
+  cx.strokeStyle='#5A2A2A';cx.lineWidth=Math.max(1,3*s);cx.lineCap='round';
+  cx.beginPath();cx.moveTo(sx(0),base);for(let u=0.05;u<=1.001;u+=0.05) cx.lineTo(sx(u),base-hpx*u);cx.stroke();
+  // leaves, alternate, ascending then arching, crimson low, rust mid, green high
+  const nL=Math.round(22+6*R());
+  for(let i=0;i<nL;i++){
+    const u=0.05+0.64*i/nL, ph=i*2.399, side=Math.sin(ph)>=0?1:-1, fs=0.3+0.7*Math.abs(Math.sin(ph));
+    const px=sx(u), py=base-hpx*u;
+    const L=hpx*0.2*(1-u*0.85)*(0.85+0.3*R())*fs, w=Math.max(1,hpx*0.2*(1-u*0.85)*0.1);
+    const up=0.55+0.4*R();                        // ascending, long and narrow, a slight droop at the tip
+    const tipx=px+side*Math.cos(up)*L, tipy=py-Math.sin(up)*L*0.7+L*0.1;
+    const c1x=px+side*Math.cos(up)*L*0.5, c1y=py-Math.sin(up)*L*0.5;
+    const lit=u<0.34?'#C8505A':(u<0.52?(R()<0.5?'#B0563E':'#C8505A'):(R()<0.6?'#8A8440':'#A0603A'));
+    const lee=u<0.34?'#5E1C24':(u<0.52?'#4E2420':'#3A4022');
+    const sun=side<0;                                  // the sun side is the left
+    cx.fillStyle=sun?lit:lee;cx.beginPath();cx.moveTo(px,py);cx.quadraticCurveTo(c1x,c1y-w,tipx,tipy);cx.quadraticCurveTo(c1x,c1y+w,px,py);cx.fill();
+    // the other face, a thin sliver along one edge
+    cx.fillStyle=sun?lee:lit;cx.globalAlpha=0.7;cx.beginPath();cx.moveTo(px,py);cx.quadraticCurveTo(c1x,c1y+w,tipx,tipy);cx.quadraticCurveTo(c1x,c1y+w*0.2,px,py);cx.fill();cx.globalAlpha=1;
+  }
+  // seed pods split open with coma, top 30 percent
+  const nP=Math.round(10+6*R());
+  for(let i=0;i<nP;i++){
+    const u=0.7+0.3*i/nP, side=R()<0.5?1:-1, px=sx(u), py=base-hpx*u;
+    const L=hpx*0.09*(0.7+0.5*R()), a=-Math.PI/2+side*(0.4+0.5*R());
+    const ex=px+Math.cos(a)*L, ey=py+Math.sin(a)*L;
+    cx.strokeStyle='#5A2A2A';cx.lineWidth=1.5;
+    // two valves curling back
+    [-1,1].forEach(v=>{cx.beginPath();cx.moveTo(px,py);cx.quadraticCurveTo(ex+v*L*0.25,ey,ex+v*L*0.35+Math.cos(a)*L*0.1,ey+L*0.2);cx.stroke();});
+    // silky coma: white filaments, backlit, a soft core
+    const cr=L*0.9, wind=-0.35;                     // the coma streams one way, up and to the right
+    cx.lineWidth=0.75;
+    for(let f=0;f<12;f++){const fa=wind+(a+Math.PI/2)*0.25+(R()-0.5)*0.9, fl=cr*(0.6+0.7*R());
+      const fx=ex+Math.cos(fa)*fl, fy=ey+Math.sin(fa)*fl-fl*0.35;
+      cx.strokeStyle=FY.rgba('#F4F2EC',0.75);cx.beginPath();cx.moveTo(ex,ey);cx.quadraticCurveTo(ex+Math.cos(fa)*fl*0.5,ey-fl*0.25,fx,fy);cx.stroke();
+      if(f%3===0){cx.strokeStyle=FY.rgba('#F6D8A8',0.8);cx.lineWidth=1;cx.beginPath();cx.moveTo(ex-0.6,ey);cx.quadraticCurveTo(ex+Math.cos(fa)*fl*0.5-0.8,ey-fl*0.25-0.6,fx-0.8,fy-0.6);cx.stroke();cx.lineWidth=0.75;}}
+  }
+}
+</script>
+</body></html>
