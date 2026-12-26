@@ -1,0 +1,159 @@
+{
+  "slides": [
+    {
+      "file": "slide-01.html",
+      "fails": [],
+      "warns": [],
+      "contacts": [
+        "'the near black spruce in its tree well': shadow L* 32.3 vs ground L* 77.4, dL 45.2 at 432w",
+        "'the 14 m spruce on the snow': shadow L* 63.9 vs ground L* 79.8, dL 15.9 at 432w"
+      ],
+      "motifs": [
+        "'the gold 0.12 rad wedge': canvas 65.6 dE, page 65.7 dE, 100% of its rect is clear of opaque DOM",
+        "'the near black spruce': canvas 75.1 dE, page 75.8 dE, 100% of its rect is clear of opaque DOM",
+        "'the wedge opens at the true 0.12 radians': canvas 10.8 dE, page 12.5 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "fits": [
+        "num '0.12' fits 1/1 lines at 251.5px"
+      ],
+      "asserts": [
+        "'the wedge opens at the true 0.12 radians' holds: 0.12 vs 0.12 rad (within 0.0005)",
+        "'the wedge mouth leaves the right edge about 118 px open' holds: 118 vs 118.65 px (within 2)"
+      ]
+    },
+    {
+      "file": "slide-02.html",
+      "fails": [],
+      "warns": [],
+      "motifs": [
+        "'the gold wedge arriving from 01': canvas 61.0 dE, page 60.8 dE, 100% of its rect is clear of opaque DOM",
+        "'the cotton-grass tussock cluster': canvas 55.4 dE, page 55.4 dE, 98% of its rect is clear of opaque DOM (div.site stands on the rest)",
+        "'the arc closes 01's wedge at the true 0.12 radians': canvas 61.8 dE, page 61.8 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "leaders": [
+        "leader \"the gold arc's midpoint\" lands 0.0px from its target",
+        "leader \"the gold arc's midpoint\" meets its label 4.0px away",
+        "leader \"the gold arc's midpoint\" is drawn 111 px at 69 degrees, inside the pointer band"
+      ],
+      "asserts": [
+        "\"the arc closes 01's wedge at the true 0.12 radians\" holds: 0.12 vs 0.12 rad (within 0.0005)",
+        "'the arc lands on 02 at local x 704 to 716' holds: 716 vs 716 px (within 1)"
+      ]
+    },
+    {
+      "file": "slide-03.html",
+      "fails": [],
+      "warns": [],
+      "motifs": [
+        "'the small gold wedge on the hummock crest': canvas 72.0 dE, page 71.8 dE, 100% of its rect is clear of opaque DOM",
+        "'the near sphagnum hummock row': canvas 51.9 dE, page 53.7 dE, 100% of its rect is clear of opaque DOM",
+        "'the small wedge opens at the true 0.12 radians': canvas 26.4 dE, page 34.9 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "leaders": [
+        "leader \"the gold wedge's arc\" lands 0.0px from its target",
+        "leader \"the gold wedge's arc\" meets its label 4.0px away",
+        "leader \"the gold wedge's arc\" is drawn 201 px at 16 degrees, inside the pointer band"
+      ],
+      "asserts": [
+        "'the small wedge opens at the true 0.12 radians' holds: 0.12 vs 0.12 rad (within 0.0005)"
+      ]
+    },
+    {
+      "file": "slide-04.html",
+      "fails": [],
+      "warns": [],
+      "motifs": [
+        "'wedge A, 0.12 filled': canvas 84.2 dE, page 84.1 dE, 100% of its rect is clear of opaque DOM",
+        "'wedge B, 0.06 outlined and hachured': canvas 64.8 dE, page 65.1 dE, 100% of its rect is clear of opaque DOM",
+        "'the fireweed stand in seed': canvas 69.7 dE, page 69.8 dE, 96% of its rect is clear of opaque DOM (div#labB.lab stands on the rest)",
+        "'wedge A opens at the true 0.12 radians': canvas 1.5 dE, page 3.4 dE, 100% of its rect is clear of opaque DOM",
+        "'wedge B opens at the true 0.06 radians': canvas 64.3 dE, page 64.4 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "asserts": [
+        "'wedge A opens at the true 0.12 radians' holds: 0.12 vs 0.12 rad (within 0.0005)",
+        "'wedge B opens at the true 0.06 radians' holds: 0.06 vs 0.06 rad (within 0.0005)",
+        "'the two vertices stand 322 px apart, never nested' holds: 322 vs 321.908 px (within 2)",
+        "'the two wedges share one radius so the angles compare' holds: 440 vs 440 px (within 0.5)"
+      ]
+    },
+    {
+      "file": "slide-05.html",
+      "fails": [],
+      "warns": [],
+      "motifs": [
+        "'the gold hairline lying on the black ice': canvas 69.8 dE, page 106.0 dE, 100% of its rect is clear of opaque DOM",
+        "'the skim-iced pool, bubbles and crack': canvas 61.0 dE, page 79.9 dE, 99% of its rect is clear of opaque DOM (div.site stands on the rest)",
+        "'the wedge closed to a hairline, opening 0': canvas 60.4 dE, page 107.9 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "fits": [
+        "h1 'The paper's abstract namesno machine learnin' fits 2/2 lines at 91px"
+      ],
+      "asserts": [
+        "'the wedge closed to a hairline, opening 0' holds: 0 vs 0 rad (within 0.0005)"
+      ]
+    },
+    {
+      "file": "slide-06.html",
+      "fails": [],
+      "warns": [
+        "contact shadow: 'the low-left sapling in its tree well': shadow L* 16.9 vs ground L* 23.6, dL 6.7 at 432w -- under the 8.0 L* comfort band; it reads, barely"
+      ],
+      "contacts": [
+        "'the second sapling in its tree well': shadow L* 20.0 vs ground L* 34.1, dL 14.0 at 432w"
+      ],
+      "motifs": [
+        "'the gold 0.12 rad legend wedge': canvas 124.1 dE, page 123.9 dE, 100% of its rect is clear of opaque DOM",
+        "'the moose trail': canvas 46.7 dE, page 59.1 dE, 98% of its rect is clear of opaque DOM (div.stamp stands on the rest)",
+        "'the legend wedge opens at the true 0.12 radians': canvas 123.8 dE, page 123.4 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "fits": [
+        "h1 'The field record,on one card.' fits 2/2 lines at 79.5px"
+      ],
+      "asserts": [
+        "'the legend wedge opens at the true 0.12 radians' holds: 0.12 vs 0.12 rad (within 0.0005)",
+        "'postholes shrink with distance: nearest to farthest drawn width ratio equals the depth rat' holds: 2.55455 vs 2.55455 x (within 0.01)"
+      ]
+    },
+    {
+      "file": "slide-07.html",
+      "fails": [],
+      "warns": [],
+      "contacts": [
+        "'the near rimed spruce in its tree well': shadow L* 2.3 vs ground L* 10.7, dL 8.4 at 432w",
+        "'the far rimed spruce in its tree well': shadow L* 2.4 vs ground L* 40.3, dL 37.9 at 432w"
+      ],
+      "motifs": [
+        "'the phantom gold wedge': canvas 116.6 dE, page 119.3 dE, 84% of its rect is clear of opaque DOM (div.lab stands on the rest)",
+        "'the rimed spruce pair': canvas 76.8 dE, page 82.6 dE, 100% of its rect is clear of opaque DOM",
+        "'the phantom wedge opens at the true 0.12 radians': canvas 1.7 dE, page 3.6 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "fits": [
+        "h1 'Who in Alaska shouldbe reading this recordbe' fits 3/3 lines at 91.5px"
+      ],
+      "asserts": [
+        "'the phantom wedge opens at the true 0.12 radians' holds: 0.12 vs 0.12 rad (within 0.0005)",
+        "\"the phantom shares 01's vertex and mouth, about 118 px open at the right edge\" holds: 118 vs 118.65 px (within 2)"
+      ]
+    }
+  ],
+  "fails": 0,
+  "warns": 1,
+  "verdict": "WARN",
+  "reuse": {
+    "limit": 3,
+    "recorded": 7,
+    "helpers": [
+      {
+        "call": "AKPOST.reserve",
+        "slides": [
+          1,
+          3,
+          4,
+          6,
+          7
+        ]
+      }
+    ],
+    "functions": []
+  }
+}

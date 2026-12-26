@@ -118,6 +118,7 @@ window.renderReady=(async()=>{
   STALKS.forEach(t=>{ if(t.near) return; fireweed(cx,t); });
 
   /* 5. grade, then the defocused near stalk, then the two wedges */
+  AKPOST.reserve(cx,FY.lineRects('#labB',8),{color:'#C2BD94',feather:16,strength:0.75});
   AKPOST.grade(cx,{w:W,h:H,exposure:0.0,saturation:1.0,contrast:1.06,filmic:true,
     lift:[0.012,0.012,0.01],gain:[1.02,1.0,0.98],vignette:0.1,grain:{amount:0.025,size:1,seed:SEED},dither:true,sharpen:0.2});
   const nc=document.createElement('canvas');nc.width=2160;nc.height=2700;const nx=nc.getContext('2d');nx.scale(2,2);

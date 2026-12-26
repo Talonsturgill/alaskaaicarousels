@@ -117,7 +117,21 @@
       ],
       "caption_check": "PASS 877/134 with --copy, 54 copy fields"
     },
-    "art_build": "pending",
+    "art_build": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-12-25/slides/slide-01.html",
+        "out/2026-12-25/slides/slide-02.html",
+        "out/2026-12-25/slides/slide-03.html",
+        "out/2026-12-25/slides/slide-04.html",
+        "out/2026-12-25/slides/slide-05.html",
+        "out/2026-12-25/slides/slide-06.html",
+        "out/2026-12-25/slides/slide-07.html",
+        "assets/js/akfieldyear.js",
+        "out/2026-12-25/render/machine_qa.json"
+      ],
+      "notes": "qa.py exit 0 (one warn: 06 low-left sapling contact dL 6.7, reads); bespoke median 0.135, drawn share 84%"
+    },
     "pixel_review": "pending",
     "flow_review": "pending",
     "assemble": "pending",
