@@ -514,5 +514,20 @@
         }
       ]
     }
+  ],
+  "editor_notes_for_email": [
+    "Since the scorer wrote its note above, the site was rebuilt for December 26th and gate_status showed 0 FAIL before the merge (PR 730), so its site_fresh warning is cleared.",
+    "Deck: 8.57 with no hard fails, against the 7.7 bar that applies at round 4. Artwork scores 7.5 after the one craft cycle (7.0 before), still under the 8.5 craft floor.",
+    "Sourcing: a single primary source, one paper's abstract read through Crossref, because the publisher page returned 403. The one arXiv preprint is background only and is not peer reviewed. The paper's abstract names no AI. The AI angle comes only from that preprint.",
+    "Deck Reel: its plan scored 78 against the 85 bar, and its final file has no judge score. It was released at the review spend limit (review was 10.3 percent of run cost, over the 10 percent cap).",
+    "Velocity film 1: its posted file was corrected after the judge looked at it, so no score is quoted.",
+    "Velocity film 2: the voice reads at 146 words a minute against a 160 floor, a transcriber hears \"ponds\" as \"pawns\" in places, and its last fixes were not re-judged.",
+    "Velocity film 3: the voice reads at 157 words a minute, and its posted file came after an 82 of 85.",
+    "SITE SIGN-OFF: PASS, 365 pages, 18 checks",
+    "GAS WATCH: PASS, read 2026-12-25, 143 days on record, chart present",
+    "GAS WATCH LIVE: PASS, checked 2026-12-26T06:33:35Z, late post repaired (CINGSA posted 01:00Z after the 23:27Z collection; gaswatch.yml dispatched on main, run 51909340222 success, Pages 51909597909 success, live audit re-run PASS)",
+    "CRON HEALTH: PASS, 9 scheduled workflows checked, no repairs needed",
+    "SITE FIXES: none needed beyond the gas watch collection dispatch; main's 2026-12-25 reading merged into the run branch and docs rebuilt, local page check FAIL (unavailable reading) cleared to PASS",
+    "Post times, UTC (Alaska is 9 hours behind):\nDeck No.144 | LinkedIn 18:00 December 26th | all 10 platforms December 26th 16:45 (X segment 1) to December 27th 04:00\nVelocity 1, DMV Amendment One | LinkedIn 16:45 December 26th | December 26th 09:21 (Telegram alert, posted at once) to 21:15\nVelocity 2, Nome thaw ponds | LinkedIn 00:15 December 27th | December 26th 20:45 to December 27th 01:15\nVelocity 3, White House memo cites an Alaska case | LinkedIn 01:30 December 27th | December 26th 23:30 to December 27th 04:30"
   ]
 }
