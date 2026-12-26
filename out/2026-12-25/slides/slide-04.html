@@ -23,9 +23,9 @@ h1{position:absolute;left:80px;top:154px;width:640px;font-family:"Fraunces",seri
   font-variation-settings:"opsz" 144,"SOFT" 100,"WONK" 0;letter-spacing:-.02em;line-height:1.0;font-size:96px}
 .body{position:absolute;left:80px;top:376px;width:560px;font-family:"Bricolage Grotesque",sans-serif;font-weight:450;
   font-stretch:88%;font-variation-settings:"opsz" 24;font-size:34px;line-height:1.38;color:#13201B}
-.lab{text-shadow:0 0 5px rgba(196,190,150,.95),0 0 2px rgba(196,190,150,.9);position:absolute;font-family:"Bricolage Grotesque",sans-serif;font-weight:600;font-stretch:75%;
-  font-variation-settings:"opsz" 12;font-size:28px;letter-spacing:.08em;color:#13201B;white-space:nowrap;
-  text-shadow:0 0 3px #CFCFB6,0 0 7px #CFCFB6,0 0 12px rgba(207,207,182,.95)}
+.lab{position:absolute;font-family:"Bricolage Grotesque",sans-serif;font-weight:600;font-stretch:75%;
+  font-variation-settings:"opsz" 12;font-size:28px;letter-spacing:.08em;color:#13201B;white-space:nowrap;line-height:1.15}
+#labB{letter-spacing:.04em}
 .guard{position:absolute;left:80px;top:852px;font-family:"Bricolage Grotesque",sans-serif;font-weight:600;font-stretch:75%;
   font-variation-settings:"opsz" 12;font-size:20px;letter-spacing:.08em;color:#3E4A44;
   text-shadow:0 0 3px #D4D8CC,0 0 6px #D4D8CC}
@@ -41,7 +41,7 @@ h1{position:absolute;left:80px;top:154px;width:640px;font-family:"Fraunces",seri
 <div class="body">Noise sources shift with the seasons too. The authors attribute about 0.06 radians to seasonal changes in the direction the noise comes from. They point to changes in the ground as the larger cause.</div>
 <div class="guard" data-decorative>TWO FIGURES FROM THE PAPER, NOT ONE SPLIT</div>
 <div class="lab" id="labA" style="left:110px;top:900px">0.12 RADIANS, THE SEASONAL SWING</div>
-<div class="lab" id="labB" style="left:330px;top:1140px">0.06 RADIANS, AS THE AUTHORS ATTRIBUTE IT</div>
+<div class="lab" id="labB" style="left:316px;top:1116px">0.06 RADIANS,<br>AS THE AUTHORS ATTRIBUTE IT</div>
 <div class="ctr">04 / 07</div>
 <div class="site" data-decorative>alaskaaihq.com</div>
 <script>
@@ -91,7 +91,7 @@ window.renderReady=(async()=>{
         density by tone, darkening into cast shadow toward the stalk bases */
   const STALKS=[];
   for(let k=0;k<26;k++){
-    const d=2.9+R()*5.5, x=750+R()*360, base=FY.groundY(d);
+    const d=2.9+R()*5.5, x=800+R()*310, base=FY.groundY(d);
     STALKS.push({x,d,base,hm:1.05+0.6*R(),seed:SEED+400+k,near:false});
   }
   STALKS.push({x:1066,d:2.3,base:FY.groundY(2.3),hm:1.6,seed:SEED+499,near:false});
@@ -99,15 +99,21 @@ window.renderReady=(async()=>{
   const shade=(x,y)=>{ let s=0; STALKS.forEach(t=>{ if(t.near) return; const dx=(x-t.x)/(FY.px(0.6,t.d)), dy=(y-Math.min(t.base,1350))/(FY.px(0.25,t.d));
     s=Math.max(s,Math.exp(-(dx*dx+dy*dy)));}); return s; };
   const hc=document.createElement('canvas');hc.width=2160;hc.height=2700;const hx=hc.getContext('2d');hx.scale(2,2);
-  for(let k=0;k<16000;k++){
+  // round 3: the uniform vertical dashes read as rain twice, so the meadow
+  // is drawn as seeded grass CLUMPS instead: each a small fan of 3 to 6 blades
+  // (V tufts, 10 to 28 deg off vertical) with a darker root, sized by depth
+  // (about 4 px tall near the horizon, 16 to 22 px at the bottom edge)
+  for(let k=0;k<5200;k++){
     const y=812+Math.pow(R(),0.8)*538, x=R()*W, d=FY.depth(y);
     const near=(y-812)/538;
     const tone=0.38+0.25*AK.simplex2(x*0.004,y*0.008)+0.3*near+0.7*shade(x,y);
     if(R()>tone) continue;
-    // lying with the receding ground: near vertical (within 25 deg), slow field, longer near the camera
-    const ang=-Math.PI/2+0.42*AK.simplex2((x+3240)*0.002,y*0.002)+(R()-0.5)*0.12, L=(6+10*near)*(0.75+0.5*R());
-    hx.strokeStyle=FY.rgba('#3D4A35',0.22+0.5*Math.min(1,tone));hx.lineWidth=Math.max(0.5,Math.min(1.4,FY.px(0.006,d)));
-    hx.beginPath();hx.moveTo(x,y);hx.lineTo(x+Math.cos(ang)*L,y+Math.sin(ang)*L);hx.stroke();
+    const L=Math.max(3,Math.min(22,FY.px(0.16,d)))*(0.7+0.6*R()), nb=3+Math.floor(R()*4), lean=0.12*AK.simplex2((x+3240)*0.002,y*0.002);
+    const ink=FY.rgba('#3D4A35',0.25+0.45*Math.min(1,tone)), lw=Math.max(0.5,Math.min(1.5,L/14));
+    hx.fillStyle=FY.rgba('#3D4A35',0.18*Math.min(1,tone));hx.beginPath();hx.ellipse(x,y,L*0.35,L*0.08+0.4,0,0,6.2832);hx.fill();
+    hx.strokeStyle=ink;hx.lineWidth=lw;hx.lineCap='round';
+    for(let b=0;b<nb;b++){ const a=-Math.PI/2+lean+(b/(nb-1||1)-0.5)*0.9+(R()-0.5)*0.15, bl=L*(0.6+0.5*R());
+      hx.beginPath();hx.moveTo(x+(R()-0.5)*L*0.15,y);hx.quadraticCurveTo(x+Math.cos(a)*bl*0.4,y+Math.sin(a)*bl*0.6,x+Math.cos(a)*bl,y+Math.sin(a)*bl*0.95);hx.stroke(); }
   }
   // lit hachure: sunlit seed heads of the grass, sparse, catching the high sun
   for(let k=0;k<2400;k++){
@@ -116,6 +122,18 @@ window.renderReady=(async()=>{
   }
   AKPOST.reserve(hx,typeBoxes,{erase:true,feather:14});
   cx.drawImage(hc,0,0,W,H);
+
+  /* 3b. the near band's events: three low dwarf birch masses at the lower
+     left, each a filled shrub with a lit and a lee side and a contact shadow */
+  [[150,1206,56,30],[40,1250,40,22],[312,1300,46,26]].forEach(([x,y,rx,ry],i)=>{
+    const RR=AK.rng(SEED+700+i);
+    contact(cx,x,y,rx*1.25,'#3E3A26',0.6);
+    FY.dome(cx,{x:x,y:y,rx:rx,ry:ry,seed:SEED+710+i,lobes:2,lit:'#B8743E',body:'#8A4E2E',lee:'#4A2A1C',light:[-0.5,0.7,0.3],bump:0.8,bumpScale:0.12,melt:0.1});
+    for(let j=0;j<Math.round(rx*1.4);j++){ const a=RR()*Math.PI, rr=Math.sqrt(RR());
+      const lx=x+Math.cos(a)*rx*rr*0.95, ly=y-Math.sin(a)*ry*1.2*rr, sun=lx<x;
+      cx.fillStyle=sun?(RR()<0.5?'#C8803E':'#D09048'):(RR()<0.5?'#7A4228':'#5E3420');
+      cx.beginPath();cx.ellipse(lx,ly,2.2+RR()*1.6,1.5+RR(),RR()*3,0,6.2832);cx.fill(); }
+  });
 
   /* 4. the fireweed stand in seed, far to near */
   STALKS.forEach(t=>{ if(t.near) return; fireweed(cx,t); });

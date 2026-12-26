@@ -172,19 +172,20 @@
       var kr = (hw * (0.16 + 0.22 * bulge) * (0.8 + 0.4 * R())) / Math.sqrt(big) + minR;
       tufts.push([trunkX(tq) + (R() - 0.5) * hw * 0.7 * bulge, base - h * tq, kr * (0.9 + 0.5 * R()), kr * (0.55 + 0.3 * R()), (R() - 0.5) * 1.2]);
     }
-    function silhouette(dx, dy) {
+    function silhouette(dx, dy) { silhouettePath(dx, dy); cx.fill("nonzero"); }
+    function silhouettePath(dx, dy) {
       cx.beginPath();
       var sw = Math.max(0.7, h / 300);
-      cx.moveTo(x - sw + dx, base + 2 + dy);
+      var sb = o.skirt ? -h * 0.03 : 2;     // a skirted tree hides its stem foot (no drip under the skirt)
+      cx.moveTo(x - sw + dx, base + sb + dy);
       cx.lineTo(trunkX(1) - 0.3 + dx, top + dy);
       cx.lineTo(trunkX(1) + 0.3 + dx, top + dy);
-      cx.lineTo(x + sw + dx, base + 2 + dy);
+      cx.lineTo(x + sw + dx, base + sb + dy);
       cx.closePath();
       tufts.forEach(function (f) {
         cx.moveTo(f[0] + dx + f[2], f[1] + dy);
         cx.ellipse(f[0] + dx, f[1] + dy, f[2], f[3], f[4], 0, 6.2832);
       });
-      cx.fill("nonzero");
     }
     cx.save();
     if (o.alpha != null) cx.globalAlpha = o.alpha;
@@ -198,20 +199,33 @@
       cx.fillStyle = col;
       silhouette(0, 0);
     }
+    if (o.frost) {
+      // round 3 (07): frost ONLY on the upper edges. Inside the body's own
+      // silhouette, a pale band of o.frost.w px is left between the rim and
+      // the body by refilling the body shifted down, so no frost mark ever
+      // crosses a pad face. o.frost = {col, a, w}
+      var fo = o.frost, fr = o.rim ? (o.rimOff == null ? Math.max(0.8, Math.min(2.2, h / 380)) : o.rimOff) : 0;
+      cx.save(); silhouettePath(fr * 0.35, fr); cx.clip();
+      cx.fillStyle = FY.rgba(fo.col, fo.a == null ? 0.5 : fo.a); cx.fillRect(x - h, top - 10, h * 2, h + 20);
+      cx.fillStyle = col; silhouette(fr * 0.35, fr + (fo.w || 3));
+      cx.restore();
+    }
     if (o.snow) {
-      // each cap is modelled: a lee band (snow toward the bough colour) under
-      // a smaller lit crown shifted toward the sky, so it has a top and a side
-      var sa = o.snowA == null ? 0.9 : o.snowA, leeC = FY.rgba(FY.mix(o.snow, col, 0.45), sa), litC = FY.rgba(o.snow, sa);
+      // round 3: each cap is ONE soft crescent lying level on the top of its
+      // own tuft (rotation damped, so caps never cross), clipped to that tuft,
+      // lit on top and falling toward o.snowLee at its lower edge, no dark band
+      // and no outline. Round 2's tilted two-tone slivers crossed as scratches.
+      var sa = o.snowA == null ? 0.9 : o.snowA, sLee = o.snowLee || FY.mix(o.snow, col, 0.35);
       tufts.forEach(function (f) {
-        if (R() > (o.snowK == null ? 0.45 : o.snowK) || f[2] < minR * 1.6) return;
-        var w0 = 0.7 + 0.25 * R();
-        cx.fillStyle = leeC; cx.beginPath();
-        cx.ellipse(f[0], f[1] - f[3] * 0.35, f[2] * w0, f[3] * 0.55, f[4], Math.PI * 1.02, Math.PI * 1.98);
-        cx.closePath(); cx.fill();
-        if (f[2] < minR * 2.4) return;
-        cx.fillStyle = litC; cx.beginPath();
-        cx.ellipse(f[0] - f[2] * 0.05, f[1] - f[3] * 0.48, f[2] * w0 * 0.82, f[3] * 0.38, f[4], Math.PI * 1.04, Math.PI * 1.96);
-        cx.closePath(); cx.fill();
+        if (R() > (o.snowK == null ? 0.45 : o.snowK) || f[2] < minR * 1.8) return;
+        var rot = f[4] * 0.2, cy = f[1] - f[3] * 0.25, cw = f[2] * (0.72 + 0.2 * R()), ch = Math.max(0.8, f[3] * 0.42);
+        cx.save(); cx.beginPath(); cx.ellipse(f[0], f[1], f[2], f[3], f[4], 0, 6.2832); cx.clip();
+        var sg = cx.createLinearGradient(0, cy - ch, 0, cy + ch * 0.5);
+        sg.addColorStop(0, FY.rgba(o.snow, sa)); sg.addColorStop(1, FY.rgba(sLee, sa * 0.85));
+        cx.fillStyle = sg; cx.beginPath();
+        cx.ellipse(f[0], cy, cw, ch, rot, Math.PI, 2 * Math.PI);
+        cx.ellipse(f[0], cy, cw, ch * 0.35, rot, 0, Math.PI, true);
+        cx.closePath(); cx.fill(); cx.restore();
       });
     }
     if (o.hoar) {
@@ -570,32 +584,75 @@
     }
   };
 
-  /* FY.farBand: the 120 m spruce plane as ONE fogged silhouette, not a row
-   * of stems. A continuous low canopy with clumped, irregular spires (heights
-   * seeded 0.5 to 1.3 of the plane's, narrow ragged cones with a small club
-   * top), filled in one path. Continuous in global x, so seams hold. */
+  /* FY.farBand: the 120 m spruce plane as ONE fogged silhouette (round 3,
+   * 2026-12-25). Round 2's band was a flat strip with triangular spires on a
+   * straight canopy line, and three critics read it as a saw blade on card.
+   * Now: no strip, no straight top, no triangles and no lower edge. An uneven
+   * canopy (three octaves of noise) carries clumped crowns built from filled
+   * needle-tuft ellipses (a club top, ragged tiers, seeded lean), all in one
+   * path, painted with a vertical gradient that is hazed toward o.haze at the
+   * tips, holds its value through the canopy and fades to nothing below, so
+   * the band dissolves into the ground already drawn. The canopy sits a few
+   * px above the horizon, covering the sky/ground seam.
+   *   o = {col, haze, hazeK (tip haze 0..1), hk (height scale), canopy (px),
+   *        fade (px of fade below the canopy line), alpha, x1 (stop x)} */
   FY.farBand = function (cx, slide, o) {
     o = o || {};
-    var x0 = (slide - 1) * 1080, base = o.base || FY.groundY(120) + 4, col = o.col;
-    var top = new Float32Array(FY.W + 1);
-    for (var x = 0; x <= FY.W; x++) {
+    var x0 = (slide - 1) * 1080, haze = o.haze || FY.mix(o.col, "#C8CCCC", 0.5), col = FY.mix(o.col, haze, o.lowK == null ? 0.22 : o.lowK);
+    var line = o.base || FY.HZ + 3, can = o.canopy || 9, fade = o.fade == null ? 30 : o.fade;
+    var xEnd = o.x1 == null ? FY.W : o.x1;
+    cx.save();
+    if (o.alpha != null) cx.globalAlpha = o.alpha;
+    cx.beginPath();
+    // the canopy: an uneven low mass, never a ruled line
+    cx.moveTo(-4, line + fade + 2);
+    var minTop = line;
+    for (var x = -4; x <= xEnd + 4; x += 2) {
       var g = x0 + x;
-      top[x] = base - (o.canopy || 6) * (0.55 + 0.45 * AK.simplex2(g * 0.02, 8.8)) - 3 * Math.max(0, AK.simplex2(g * 0.07, 2.4));
+      var t = line - can * (0.35 + 0.65 * (0.5 + 0.5 * AK.simplex2(g * 0.009, 8.8)))
+              - 4.5 * Math.max(0, AK.simplex2(g * 0.05, 2.4)) - 2 * Math.abs(AK.simplex2(g * 0.16, 5.7));
+      if (t < minTop) minTop = t;
+      cx.lineTo(x, t);
     }
-    FY.plane(slide, 0).forEach(function (t) {
-      var R = AK.rng(t.seed), hh = t.h * (o.hk || 1) * (0.45 + 0.75 * R()), hw = Math.max(2, hh / (6.5 + 3 * R()));
-      for (var dx = -Math.ceil(hw); dx <= Math.ceil(hw); dx++) {
-        var xi = Math.round(t.x + dx); if (xi < 0 || xi > FY.W) continue;
-        var f = 1 - Math.abs(dx) / hw; if (f <= 0) continue;
-        // a black spruce spire: a thin stem-line core, ragged bough tiers, a club near the top
-        var tier = 0.7 + 0.3 * Math.abs(AK.simplex2((t.x + dx) * 1.1, t.seed % 17));
-        var yy = base - hh * Math.min(1, Math.pow(f, 1.15) * tier);
-        if (yy < top[xi]) top[xi] = yy;
+    cx.lineTo(xEnd + 4, line + fade + 2); cx.closePath();
+    // crowns: clumped, uneven, tuft-built (filled ellipses in the same path)
+    FY.plane(slide, 0).forEach(function (tr) {
+      if (tr.x > xEnd + 6) return;
+      var R = AK.rng(tr.seed), clump = 0.5 + 0.5 * AK.simplex2((x0 + tr.x) * 0.006, 1.9);
+      if (R() > 0.55 + 0.45 * clump) return;
+      var hh = tr.h * (o.hk || 1) * (0.25 + 0.6 * R()) * (0.55 + 0.5 * clump), hw = Math.max(1.8, hh / (4.2 + 2.5 * R()));
+      var lean = (R() - 0.5) * 0.16, bx = tr.x, by = line - can * (0.3 + 0.5 * R());
+      // one spindle path per crown: ragged edges (noise per side), a narrow
+      // club just under a rounded tip, never a straight-sided triangle
+      var NS = 14, L = [], Rt = [], ph = R() * 40;
+      for (var k = 0; k <= NS; k++) {
+        var sv = k / NS;
+        var club = 0.12 * Math.exp(-Math.pow((sv - 0.84) / 0.07, 2));
+        var w = hw * (0.6 * Math.pow(1 - sv, 0.75) + club + 0.12) ;
+        var cxk = bx + lean * hh * sv, cyk = by - hh * sv;
+        L.push([cxk - w * (0.75 + 0.5 * Math.abs(AK.simplex2(sv * 9 + ph, 1.1))), cyk]);
+        Rt.push([cxk + w * (0.75 + 0.5 * Math.abs(AK.simplex2(sv * 9 + ph, 4.4))), cyk]);
       }
+      var tip = [bx + lean * hh, by - hh - hw * 0.35];
+      cx.moveTo(L[0][0], L[0][1] + 2);
+      for (var k = 0; k <= NS; k++) cx.lineTo(L[k][0], L[k][1]);
+      cx.quadraticCurveTo(L[NS][0], tip[1], tip[0], tip[1]);
+      cx.quadraticCurveTo(Rt[NS][0], tip[1], Rt[NS][0], Rt[NS][1]);
+      for (var k = NS; k >= 0; k--) cx.lineTo(Rt[k][0], Rt[k][1]);
+      cx.lineTo(Rt[0][0], Rt[0][1] + 2); cx.closePath();
+      if (tip[1] < minTop) minTop = tip[1];
     });
-    cx.fillStyle = col; cx.beginPath(); cx.moveTo(0, base + (o.skirt || 8));
-    for (var k = 0; k <= FY.W; k++) cx.lineTo(k, top[k]);
-    cx.lineTo(FY.W, base + (o.skirt || 8)); cx.closePath(); cx.fill();
+    var gr = cx.createLinearGradient(0, minTop, 0, line + fade);
+    var tipC = FY.mix(col, haze, o.hazeK == null ? 0.45 : o.hazeK);
+    var span = (line + fade) - minTop, kc = Math.max(0.05, Math.min(0.9, (line - can - minTop) / span));
+    var kl = Math.max(kc + 0.01, Math.min(0.95, (line + 2 - minTop) / span));
+    gr.addColorStop(0, FY.rgba(tipC, 1));
+    gr.addColorStop(kc, FY.rgba(col, 1));
+    gr.addColorStop(kl, FY.rgba(col, 0.92));
+    gr.addColorStop(Math.min(0.99, kl + (1 - kl) * 0.5), FY.rgba(col, 0.35));
+    gr.addColorStop(1, FY.rgba(col, 0));
+    cx.fillStyle = gr; cx.fill("nonzero");
+    cx.restore();
   };
 
   global.FY = FY;

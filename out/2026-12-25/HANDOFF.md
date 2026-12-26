@@ -115,3 +115,34 @@
 - qa.py WARN, 0 fails (06 contrast warns on Authors 2.9 worst point; 04 label ring 3%). tonal_arc WARN: 04 within 3 L* of the 03 peak.
 - Round 2 briefs: out/2026-12-25/briefs/8-3-pixel-critic-{1..4}.md (01+02, 03+04, 05+06, 07) write reviews/pixel-r2-critic-N.json.
 - Still owed: assemble (stale), aggregate (step 6), plan_drift C03 (step 7), score, ship_gate.
+## Deck Reel ROOM prep (runner, Dec 26th): music settled, panel look 1 briefed
+- Music was logged under the wrong lane (video_kit music defaults to velocity; humdrm and Funk City are velocity-only). Logged `deck 2026-12-25 airport_lounge`, plan re-snapped and resubmitted, animatic re-rendered and mixed with the log on (sha dd2a5846, sound/motion pass, preflight 92). Stale `velocity 2026-12-25 humdrm_yakoezi` log entry stays (append-only).
+- geo_check OK on out/2026-12-25/room/map.json (pin tip). Stills: room/render/stills/index.json; transcript room/render/transcript_words.json.
+- Briefs: briefs/6-7-{naive-viewer,critic-swipe,critic-craft,fact-checker}-1.md -> reviews/room-look1-<role>.json. Next runner: submit notes x4, room-moderator brief, then director debate, then video-judge.
+- Phase 12 fix owed: video_kit.py music/voice default `--lane velocity` and --no-log previews ignore the post's logged track (same slip on Dec 23rd and 24th decks).
+- VELOCITY REVIEW STATE (08:45Z, main session): v3 final cut sha a00f9885... released at the spend cap, NOT yet judged. Its film_review.json is the round 1 fail for the OLDER cut. The publish gate needs a pass or a real second look. review-room is AT CAP (8.2 percent, 3 points held for the flow critic): re-run `run_cost.py review-room` before the v3 slot; when it opens, one video-judge look on the final sha writes film_review rounds 2. Never write rounds 2 by hand. v1: lettering fixes in progress, scored cut is 452a7cd4 (S2, T4, T5 open).
+- Phase 12 candidates: video_kit music defaults to --lane velocity; --no-log mixes ignore the logged track; `cut` without --score counts as a review round; the review spend cap can release a film the publish gate then refuses (rounds 1).
+- v2 music: the producer swapped this edition's music_log entry (deadman to mylar_man_sankalpa_trailhead) with the tool's own _push, since music_log has no replace command. Verify the log with music_log.py at the Wrap; Phase 12 candidate: a real replace command.
+- v2 fix round: before publishing, check frame 0 to 3s shows no buildings/roads/runway over thaw (correction appended to v2 room handoff after the producer started).
+## Deck Reel ROOM, look 1 notes submitted (runner, Dec 26th)
+- All four panel notes accepted by `director_room.py submit 2026-12-25 notes ROLE FILE` (room/notes/round-0/): critic-swipe 12, critic-craft 16, fact-checker 2 FACT (f1 invented paper title, f2 MacLeod credit not seen on stills), naive-viewer 9.
+- naive-viewer was refused for non-id rubrics; submitted re-cited copy reviews/room-look1-naive-viewer.cited.json (n2 hook->H3, n4 who->P5, n8 ending->L1, `rubric_as_written` kept). Original file untouched.
+- Status: round room, debate_round 0, round_cap 1 (likely one judge look only). Next: room-moderator (Read-only: its reply JSON must be saved verbatim to reviews/room-look1-moderated.json), then producer debate + rebuild, then video-judge.
+- Briefs: briefs/6-7b-room-moderator-1.md, briefs/6-7c-velocity-producer-1.md (owner's rebuild list: 0.12 hook from frame 0, real scenes, 15 months once, ground labels, payoff over date, real C01 title, credit visible, 48 px in safe zone, lines locked, 11 authors / 2 at UAF).
+## Phase 4.6 velocity Phase 3 Copy (runner, Dec 26th): three copy briefs written, not spawned
+- Briefs (general-purpose, write files): briefs/4_6-6-copy-{1,2,3}.md + briefs/ctx/velocity_copy_common.md. Each writes 13 files in worktree out/velocity/<ed>/captions/ (linkedin, linkedin_comment, facebook, instagram, tiktok, youtube_title, youtube, x, threads, bluesky, telegram, pinterest_title, pinterest) + out/velocity/<ed>/copy_claims.json, ends on velocity.py copy-check exit 0.
+- Voice mode: v2 only (voice_mode pick agrees: v1 standard, v3 somber). Credits from reel.json: v1 Funk City/Reatch CC BY 4.0 (reel_r3), v2 Sankalpa Trailhead/Mylar Man CC BY 3.0, v3 Calmant/MacLeod CC BY 4.0; credit line last in every caption but Pinterest.
+- v1 Telegram written as a deadline alert: publish runner passes `--alert deadline:2027-01-04`. v2, v3 no alert. linkedin_comment = subscribe/?c=li on all three.
+- Publish runner owes: story_guard override for v1 and v3 (commands in pick.md; v3's --what says "as its example", consider rewording to "cites"); v1 must send reel_r3.mp4 / reel_r3_square.mp4; v2 captions written without frames (fix round open); no judge round started here.
+- MUSIC CREDITS: captions name track, artist, licence and changes, no web address (precedent Dec 17th; publisher refuses domains). Done on v2; v1 and v3 the same once their copy agents finish.
+- Credits cleaned on v1, v2, v3 captions; copy-check OK on all three. Recheck v2's credit against its final reel.json.
+- v2 cut 2ca82a5b is BLOCKED from publishing (frame 0 shows a cracked house beside the NOME pin, unsupported; the brief's fault). A producer is removing it. Ship only the corrected file it names.
+- v2 AND v3 film_review.json are round 1 fails for older cuts. Both need one real video-judge look on the final sha before publish. The review cap frees 3 points once out/2026-12-25/flow_review.json exists, so run the flow critic, then review-room, then those two looks.
+
+## Phase 8 step 3, pixel round 2 fixes (runner 16)
+- Done: FY.farBand rewritten in assets/js/akfieldyear.js (hazy uneven spindle crowns, one fade, no strip/edge); FY.spruce gained o.frost (upper-edge only) and level snow crescents. Slides 01-07 fixed per reviews/pixel-r2-critic-{1..4}.json; 06 moose trail CUT (snow domes only), storyboard synced, 7 BUILD RECONCILIATION rows added.
+- Checks: qa WARN 0 fails (06: two warns, worst-point 4.4 on 'Machine learning', canvas mark near line 1 at 380,858); copy_sync PASS; tonal_arc PASS (03 76.6, 07 11.9); assemble PASS 09:03Z.
+- Review cost cap: pixel review AT CAP (8.7%), so NO round 3 pixel critics; flow room open. Rounds used: 2 of 5.
+- Brief: briefs/8-4-flow-critic-1.md writes out/2026-12-25/flow_review.json. Next runner: phase 8 step 4 (apply flow fixes), then 5-7.
+- Owed gate FAILs: aggregate (aggregates.json, step 6), plan_drift (C03 indexed to slide 07, copy.json lacks it, step 7), ship_gate (no score yet).
+- Deck Reel producer: all seven slides changed after round 2.

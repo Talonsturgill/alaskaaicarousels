@@ -2,9 +2,8 @@
 <!-- SLIDE 06 KEEPABLE. The field card, the whole record in seven rows, set
      straight on the Interior dusk (no plate). Panorama window gx 5400 to 6480,
      FIRST DARK plateau. Dusk sky to a faint rose band, far spruce line, dusk
-     snowpack with a moose trail receding from the bottom right toward the mid
-     plane: deep oval postholes shrinking with distance, lilac lee inside, cloven
-     prints and drag marks, snow hummocks overlapping the trail edge. Gold only on
+     snowpack: side-lit buried-tussock domes with lee faces and cast shadows,
+     saplings in dark tree wells (round 3 cut the moose trail). Gold only on
      the legend wedge beside the swing row, exactly 0.12 rad. A locator top right:
      the Alaska outline and one Fairbanks dot from the gazetteer, nothing else. -->
 <html><head><meta charset="utf-8">
@@ -24,9 +23,9 @@ canvas{position:absolute;left:0;top:0;width:1080px;height:1350px}
 h1{position:absolute;left:80px;top:104px;width:640px;font-family:"Fraunces",serif;font-weight:440;color:#F4F8FF;
   font-variation-settings:"opsz" 144,"SOFT" 100,"WONK" 0;letter-spacing:-.02em;line-height:1.0;font-size:72px}
 .row{position:absolute;left:80px;width:920px}
-.row .lab{text-shadow:0 0 6px rgba(38,46,76,.9),0 0 2px rgba(38,46,76,.8);position:absolute;left:0;top:6px;width:280px;font-family:"Bricolage Grotesque",sans-serif;font-weight:600;
+.row .lab{text-shadow:0 0 2px rgba(30,36,64,.95),0 0 6px rgba(30,36,64,.9),0 0 14px rgba(30,36,64,.7);position:absolute;left:0;top:6px;width:280px;font-family:"Bricolage Grotesque",sans-serif;font-weight:600;
   font-stretch:75%;font-variation-settings:"opsz" 12;font-size:26px;letter-spacing:.08em;text-transform:uppercase;color:#B4C2CF}
-.row .val{text-shadow:0 0 6px rgba(38,46,76,.9),0 0 2px rgba(38,46,76,.8);position:absolute;left:300px;top:0;width:600px;font-family:"Bricolage Grotesque",sans-serif;font-weight:450;
+.row .val{text-shadow:0 0 2px rgba(30,36,64,.95),0 0 6px rgba(30,36,64,.9),0 0 14px rgba(30,36,64,.7);position:absolute;left:300px;top:0;width:600px;font-family:"Bricolage Grotesque",sans-serif;font-weight:450;
   font-stretch:88%;font-variation-settings:"opsz" 24;font-size:32px;line-height:1.25;color:#F4F8FF;font-variant-numeric:tabular-nums}
 .row.sw .val{width:500px}
 .loccap{position:absolute;right:80px;top:254px;width:270px;text-align:right;font-family:"Bricolage Grotesque",sans-serif;
@@ -39,7 +38,7 @@ h1{position:absolute;left:80px;top:104px;width:640px;font-family:"Fraunces",seri
 .site{position:absolute;left:80px;top:1280px;font-family:"JetBrains Mono",monospace;font-weight:500;font-size:20px;
   color:#C9CFE0;opacity:.8}
 </style></head><body
-  data-contacts='[{"what":"the low-left sapling in its tree well","shadow":[[118,1222,26,10]],"ground":[[86,1222,26,10]]},{"what":"the second sapling in its tree well","shadow":[[239,1160,26,10]],"ground":[[239,1166,26,10]]}]'
+  data-contacts='[{"what":"the low-left sapling in its tree well","shadow":[[133,1226,26,10]],"ground":[[96,1216,26,10]]},{"what":"the second sapling in its tree well","shadow":[[239,1166,26,10]],"ground":[[300,1154,26,10]]}]'
   data-ink='[{"hex":"#FFC72C","means":"the measured seasonal angle, at legend size","state":"present"}]'>
 <canvas id="art" width="2160" height="2700"></canvas>
 <div id="grain"></div>
@@ -98,10 +97,7 @@ window.renderReady=(async()=>{
 
   /* 3. far spruce line, 120 m, fogged toward the dusk band */
   const farCol=FY.mix('#141C22','#5A5C7C',0.72);
-  cx.fillStyle=FY.mix(farCol,'#5A5C7C',0.2);cx.beginPath();cx.moveTo(0,812);
-  for(let x=0;x<=W;x+=8) cx.lineTo(x,803-5*(0.5+0.5*AK.simplex2(x*0.012,6.6))-3*AK.simplex2(x*0.05,2.2));
-  cx.lineTo(W,812);cx.closePath();cx.fill();
-  FY.farBand(cx,SLIDE,{col:farCol,hk:0.6});
+  FY.farBand(cx,SLIDE,{col:farCol,haze:'#5A5C7C',lowK:0.1,hazeK:0.3,hk:0.45});
   const midCol=FY.mix('#141C22','#5A5C7C',0.25);
   const MIDS=[];
   FY.plane(SLIDE,1).forEach(t=>{ if(hitsType(t.x-t.h/14,t.x+t.h/14,t.base-t.h,t.base)) return;
@@ -112,35 +108,22 @@ window.renderReady=(async()=>{
 
   /* 4. buried tussocks, far ones first */
   const MOUNDS=[];
-  for(let k=0;k<70;k++){ const y=830+Math.pow(R(),0.6)*520, x=R()*W, s=R(); if(k%2) continue; if(x<680&&y>1215) continue; MOUNDS.push({x:x,y:y,d:FY.depth(y),s:s}); }
+  for(let k=0;k<96;k++){ const y=830+Math.pow(R(),0.6)*520, x=R()*W, s=R(); if(k%2) continue; if(x<680&&y>1215) continue; if(x>40&&x<360&&y>1100&&y<1250) continue; if(x>340&&x<1010&&y<985) continue; MOUNDS.push({x:x,y:y,d:FY.depth(y),s:s}); }
   MOUNDS.sort((a,b)=>a.y-b.y);
-  MOUNDS.filter(m=>m.y<1080&&!onTrail(m.x,m.y,1.4)).forEach(m=>mound(cx,m));
+  MOUNDS.filter(m=>m.y<1080).forEach(m=>mound(cx,m));
 
-  /* 5. the moose trail, receding from (980,1350) toward (520,1010) */
-  const STEPS=[];
-  for(let k=0;k<16;k++){
-    const u=Math.pow(k/15,1.6), y=1352-u*342, d=FY.depth(y);
-    const cxp=trailX(y), side=(k%2?1:-1), x=cxp+side*FY.px(0.22,d);
-    STEPS.push({x:x,y:y,d:d});
-  }
-  // drag marks first, tapered ribbons between consecutive holes
-  for(let k=1;k<STEPS.length;k++){
-    const a=STEPS[k-1], b=STEPS[k], wA=FY.px(0.07,a.d), wB=FY.px(0.07,b.d);
-    cx.fillStyle='rgba(30,30,58,0.32)';cx.beginPath();
-    cx.moveTo(a.x-wA,a.y);cx.quadraticCurveTo((a.x+b.x)/2,(a.y+b.y)/2+wA*0.3,b.x-wB*0.4,b.y);
-    cx.lineTo(b.x+wB*0.4,b.y);cx.quadraticCurveTo((a.x+b.x)/2+wA*0.6,(a.y+b.y)/2,a.x+wA,a.y);cx.fill();
-  }
-  // postholes far to near
-  STEPS.slice().reverse().forEach(s=>{ s.rx=posthole(cx,s.x,s.y,s.d); });
-  // hummocks overlapping the trail edge, near
-  MOUNDS.filter(m=>m.y>=1080).forEach(m=>{ if(onTrail(m.x,m.y,0.6)) return; mound(cx,m); });
+  /* 5. round 3: the moose trail is CUT. Its postholes failed twice (manholes,
+     then pucks), so the lower third is the snowpack's own modelled domes,
+     side-lit from the sunken sun with a lee and a cast shadow. */
+  MOUNDS.filter(m=>m.y>=1080).forEach(m=>mound(cx,m));
 
   /* 6. two saplings in tree wells low left, where no row sits */
   [[146,1222,210,11],[252,1160,140,12],[996,1060,240,13]].forEach(([x,b,h,s])=>{
     if(hitsType(x-30,x+30,b-h,b)) return;
-    pool(cx,x,b+8,80,14,'#9A98C0',0.75);
+    // a soft snow apron (wide and low, never a spotlight), then the dark well
+    pool(cx,x,b-4,92,12,'#76749E',0.6);   // the far lip of the well catches the dusk
     cx.save();cx.translate(x,b+4);cx.scale(1,0.22);
-    g=cx.createRadialGradient(0,0,0,0,0,56);g.addColorStop(0,'rgba(30,30,58,0.8)');g.addColorStop(1,'rgba(30,30,58,0)');
+    g=cx.createRadialGradient(0,0,0,0,0,56);g.addColorStop(0,'rgba(22,22,46,0.92)');g.addColorStop(1,'rgba(30,30,58,0)');
     cx.fillStyle=g;cx.beginPath();cx.arc(0,0,56,0,6.2832);cx.fill();cx.restore();
     FY.spruce(cx,{x:x,base:b,h:h,seed:SEED+s,col:'#151C22',snow:'#9E9CC0',snowA:0.8,snowK:0.3,detail:1.0});
     contact(cx,x,b+1,24,'#1E1E40',0.75);
@@ -178,13 +161,11 @@ window.renderReady=(async()=>{
   const wg=FY.wedge(cx,{vx:LEG.vx,vy:LEG.vy,r:LEG.r,ang:0.12,fill:0.6,edge:2,taper:[2,2],arc:true});
   AK.grainOn(document.getElementById('grain'),{size:280,strength:40,seed:SEED});
 
-  const near=STEPS[0], far=STEPS[STEPS.length-1];
   window.__akAssert=[
-    {what:"the legend wedge opens at the true 0.12 radians",expect:0.12,actual:wg.actual,tol:0.0005,unit:"rad",at:[960,LEG.vy-6],r:12},
-    {what:"postholes shrink with distance: nearest to farthest drawn width ratio equals the depth ratio",expect:far.d/near.d,actual:near.rx/far.rx,tol:0.01,unit:"x"}
+    {what:"the legend wedge opens at the true 0.12 radians",expect:0.12,actual:wg.actual,tol:0.0005,unit:"rad",at:[960,LEG.vy-6],r:12}
   ];
   window.__akMotifs=[{what:"the gold 0.12 rad legend wedge",rect:[896,LEG.vy-18,100,24]},
-                     {what:"the moose trail",rect:[500,1000,520,350]}];
+                     {what:"the dusk snowpack domes",rect:[500,1000,520,350]}];
 
   function trailX(y){ const u=(1352-y)/342; return 980-u*460+Math.sin(u*3.2)*30; }
   function onTrail(x,y,k){ if(y<1000) return false; const d=FY.depth(y); return Math.abs(x-trailX(y))<FY.px(0.5*k+0.3,d); }

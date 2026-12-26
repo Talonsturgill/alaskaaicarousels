@@ -31,7 +31,7 @@ h1{position:absolute;left:80px;top:150px;width:880px;font-family:"Fraunces",seri
 .site{position:absolute;left:80px;top:1280px;font-family:"JetBrains Mono",monospace;font-weight:500;font-size:20px;
   color:#9AA6B8;opacity:.8}
 </style></head><body
-  data-contacts='[{"what":"the near rimed spruce in its tree well","shadow":[[421,1036,26,10]],"ground":[[491,1036,26,10]]},{"what":"the far rimed spruce in its tree well","shadow":[[536,1003,26,10]],"ground":[[443,1003,26,10]]}]'
+  data-contacts='[{"what":"the near rimed spruce in its tree well","shadow":[[421,1036,26,10]],"ground":[[518,1040,26,10]]},{"what":"the far rimed spruce in its tree well","shadow":[[536,1003,26,10]],"ground":[[628,1008,26,10]]}]'
   data-ink='[{"hex":"#FFC72C","means":"the measured seasonal angle, reopened as a phantom: not yet measured","state":"present"},{"hex":"#FFC72C","means":"the brand Polaris beside the wordmark","state":"present"}]'>
 <canvas id="art" width="2160" height="2700"></canvas>
 <div id="grain"></div>
@@ -104,8 +104,8 @@ window.renderReady=(async()=>{
   cx.fillStyle=g;cx.fillRect(0,790,W,H-790);
   [42,24,14].forEach((d,i)=>{
     const y=FY.groundY(d), a=FY.px(0.22,d);
-    hummockRow(cx,{y:y,amp:a,seed:SEED+70+i,lit:FY.mix('#5EB8A4','#1E3A40',Math.min(1,d/60)),
-      body:FY.mix('#1E2C3E','#1C3440',Math.min(1,d/60)),lee:FY.mix('#141A2C','#18263A',Math.min(1,d/60)),
+    hummockRow(cx,{y:y,amp:a,seed:SEED+70+i,lit:FY.mix('#7E96A8','#1E3A40',Math.min(1,d/60)),
+      body:FY.mix('#242A44','#1C3440',Math.min(1,d/60)),lee:FY.mix('#1A1830','#18263A',Math.min(1,d/60)),
       depth:FY.px(0.5,d),glints:4+i*3,rimW:0.6+i*0.2});
   });
   // the aurora's pool on the snow, lit first in green
@@ -113,10 +113,7 @@ window.renderReady=(async()=>{
 
   /* 4. far spruce line, silhouettes against the lit sky */
   const farCol='#0B1218';
-  cx.fillStyle=farCol;cx.beginPath();cx.moveTo(0,812);
-  for(let x=0;x<=W;x+=8) cx.lineTo(x,803-5*(0.5+0.5*AK.simplex2(x*0.012,8.8))-3*AK.simplex2(x*0.05,3.3));
-  cx.lineTo(W,812);cx.closePath();cx.fill();
-  FY.farBand(cx,SLIDE,{col:farCol,hk:0.8});
+  FY.farBand(cx,SLIDE,{col:farCol,haze:'#16283A',lowK:0,hazeK:0.25,hk:0.8,fade:22});
   const typeBoxes=FY.lineRects('h1,.wm,.lab',16);
   const hitsType=(x0,x1,top,bot)=>typeBoxes.some(b=>x1>b[0]&&x0<b[0]+b[2]&&top<b[1]+b[3]&&bot>b[1]);
   FY.plane(SLIDE,1).forEach(t=>{ if(hitsType(t.x-t.h/14,t.x+t.h/14,t.base-t.h,t.base)) return;
@@ -126,7 +123,9 @@ window.renderReady=(async()=>{
 
   /* 5. buried tussocks */
   const MOUNDS=[];
-  for(let k=0;k<34;k++){ const y=840+Math.pow(R(),0.6)*500; MOUNDS.push({x:R()*W,y:y,d:FY.depth(y),s:R()}); }
+  for(let k=0;k<34;k++){ const y=840+Math.pow(R(),0.6)*500, x=R()*W; const s=R(); if(x<330&&y>1185&&y<1290) continue; MOUNDS.push({x:x,y:y,d:FY.depth(y),s:s}); }
+  // round 3: two or three small far domes so the mid ground right of the pair carries an event
+  [[720,930,0.5],[820,965,0.8],[930,915,0.35]].forEach(([x,y,s])=>MOUNDS.push({x:x,y:y,d:FY.depth(y),s:s}));
   MOUNDS.sort((a,b)=>a.y-b.y);
   MOUNDS.filter(m=>m.d>10.4).forEach(m=>mound(cx,m));
 
@@ -135,10 +134,14 @@ window.renderReady=(async()=>{
   PAIR.slice().reverse().forEach(p=>{
     const b=FY.groundY(p.d), h=FY.px(p.hm,p.d);
     // the well first, a dark filled hollow with a faint lilac far lip, never a ring
-    FY.treeWell(cx,{x:p.x,y:b+3,w:FY.px(0.75,p.d),flat:0.16,deep:'#020409',hollow:'#0C1222',lip:'#8B8AA6',lipA:0.22,a:0.9});
-    pool(cx,p.x,b+10,FY.px(1.1,p.d),FY.px(0.16,p.d),'#3CE6B4',0.07);
+    // the aurora-lit snow apron the well is cut into, then the well itself
+    pool(cx,p.x,b+6,FY.px(1.35,p.d),FY.px(0.2,p.d),'#4A5A7C',0.6);
+    FY.treeWell(cx,{x:p.x,y:b+3,w:FY.px(0.5,p.d),flat:0.16,deep:'#020409',hollow:'#0C1222',a:0.9});
     const bx=FY.spruce(cx,{x:p.x,base:b,h:h,seed:SEED+p.s,col:'#0A1015',rim:'#3CE6B4',rimA:0.6,rimOff:1.5,sunX:520,
-      snow:'#4C6670',snowA:0.5,snowK:0.12,detail:1.15,skirt:true,hoar:'#DDE6EE',hoarA:0.2,hoarBlur:1.1,windward:-1});
+      frost:{col:'#C8D6E0',a:0.42,w:2.5},detail:1.15,skirt:true});
+    // the dark hollow AFTER the tree (multiply), showing below and beside the skirt
+    hollow(cx,p.x,b+8,FY.px(0.45,p.d),FY.px(0.08,p.d),0.85);
+    contact(cx,p.x,b+2,FY.px(0.3,p.d),'#02040A',0.7);
     boxes.push({x:p.x,y:b,top:b-h,bx:bx});
   });
   // the hoar coat is drawn by FY.spruce on the upper pad edges only (round 1)
@@ -148,9 +151,9 @@ window.renderReady=(async()=>{
   /* 7. the moose trail from 06 arrives at the left edge and ends at x 260 */
   for(let k=0;k<5;k++){
     const u=k/4, x=6+u*254, y=1250-u*25+Math.sin(k*1.3)*2, d=FY.depth(y);
-    posthole(cx,x+(k%2?1:-1)*FY.px(0.2,d),y,d);
+    posthole(cx,x+(k%2?1:-1)*FY.px(0.2,d),y+18,d);
   }
-  hummockRow(cx,{y:1312,amp:26,seed:SEED+77,lit:'#4C9C8C',body:'#162234',lee:'#0C1220',depth:60,glints:14,rimW:1.1});
+  hummockRow(cx,{y:1312,amp:26,seed:SEED+77,lit:'#7E92A6',body:'#1E2238',lee:'#100E1E',depth:60,glints:14,rimW:1.1});
 
   // a quiet ground under the site fixture
   AKPOST.reserve(cx,FY.lineRects('.site',6),{color:'#0C1220',feather:12,strength:0.8});
@@ -182,17 +185,22 @@ function polaris(cx,x,y,r){
   cx.closePath();cx.fill();cx.restore();
 }
 function posthole(cx,x,y,d){
+  // round 3: a hole in FLAT snow between the domes, no bright rim stroke. A
+  // dark floor under the far lip and a lilac lee on the near wall.
   const rx=FY.px(0.075,d), ry=rx*Math.max(0.24,Math.min(0.5,(y-790)/1384*1.3));
   if(rx<1.5) return;
   cx.save();cx.translate(x,y);
-  cx.fillStyle='#05080F';cx.beginPath();cx.ellipse(0,0,rx,ry,0,0,6.2832);cx.fill();
+  cx.fillStyle='#04060C';cx.beginPath();cx.ellipse(0,0,rx,ry,0,0,6.2832);cx.fill();
   cx.save();cx.beginPath();cx.ellipse(0,0,rx,ry,0,0,6.2832);cx.clip();
   const g=cx.createLinearGradient(0,-ry,0,ry);
-  g.addColorStop(0,'rgba(5,8,15,0)');g.addColorStop(0.5,'rgba(20,40,48,0.6)');g.addColorStop(1,'#2C5C58');
-  cx.fillStyle=g;cx.beginPath();cx.ellipse(0,ry*0.35,rx*0.9,ry*0.7,0,0,6.2832);cx.fill();cx.restore();
-  cx.strokeStyle='rgba(110,200,180,0.5)';cx.lineWidth=Math.min(1.4,0.4+rx*0.035);
-  cx.beginPath();cx.ellipse(0,-ry*0.04,rx*1.03,ry*1.08,0,Math.PI+0.35,-0.4);cx.stroke();
+  g.addColorStop(0,'rgba(4,6,12,0)');g.addColorStop(0.55,'rgba(40,38,64,0.55)');g.addColorStop(1,'rgba(92,90,126,0.8)');
+  cx.fillStyle=g;cx.beginPath();cx.ellipse(0,ry*0.4,rx*0.95,ry*0.75,0,0,6.2832);cx.fill();cx.restore();
   cx.restore();
+}
+function hollow(cx,x,y,w,ry,a){
+  cx.save();cx.globalCompositeOperation='multiply';cx.translate(x,y);cx.scale(1,ry/w);
+  const g=cx.createRadialGradient(0,0,0,0,0,w);g.addColorStop(0,FY.rgba('#03050C',a));g.addColorStop(0.6,FY.rgba('#0A0E1C',a*0.6));g.addColorStop(1,'rgba(10,14,28,0)');
+  cx.fillStyle=g;cx.beginPath();cx.arc(0,0,w,0,6.2832);cx.fill();cx.restore();
 }
 function pool(cx,x,y,rx,ry,col,a){
   cx.save();cx.translate(x,y);cx.scale(1,ry/rx);
@@ -210,8 +218,8 @@ function mound(cx,m){
      lilac-black lee on the dome itself, no separate drop shadow */
   const rx=FY.px(0.2+0.18*m.s,m.d), ry=rx*(0.4+0.16*((m.s*3.7)%1));
   if(rx<1.2) return;
-  FY.dome(cx,{x:m.x,y:m.y,rx:rx,ry:ry,seed:Math.round(m.x*11+m.y*5),lit:'#1F4A4C',body:'#152030',lee:'#1C1E30',
-    light:[-0.15,0.85,0.25],rim:'#4FA896',rimK:0.25,bump:0.12,melt:0.3});
+  FY.dome(cx,{x:m.x,y:m.y,rx:rx,ry:ry,seed:Math.round(m.x*11+m.y*5),lit:'#6E8A98',body:'#2C3450',lee:'#1E1A30',
+    light:[-0.15,0.85,0.25],rim:'#7FD8C0',rimK:0.18,bump:0.12,melt:0.3});
 }
 function hummockRow(cx,o){
   const R=AK.rng(o.seed), crest=[], x0=o.x0==null?-200:o.x0;

@@ -67,9 +67,13 @@ window.renderReady=(async()=>{
   const planes=[{d:160,step:7,h:[3,6]},{d:70,step:16,h:[3,6]},{d:30,step:44,h:[3.5,6]},{d:14,step:150,h:[3,5.5]}];
   // meadow floor first, far to near: sedge green, a tonal body for the engraving
   g=cx.createLinearGradient(0,792,0,H);
-  g.addColorStop(0,'#C6CFAE');g.addColorStop(0.12,'#B6C090');g.addColorStop(0.45,'#A0B07A');g.addColorStop(1,'#829664');
+  g.addColorStop(0,'#DCE1D2');g.addColorStop(0.035,'#C6CFAE');g.addColorStop(0.12,'#B6C090');g.addColorStop(0.45,'#A0B07A');g.addColorStop(1,'#829664');
   cx.fillStyle=g;cx.fillRect(0,792,W,H-792);
+  // round 3: the farthest plane is one hazed silhouette with no lower edge
+  // (FY.farBand), so the meadow meets the sky without a step
+  FY.farBand(cx,SLIDE,{col:FY.mix(SP,HAZE,0.8),haze:HAZE,hazeK:0.5,hk:0.7});
   planes.forEach((P,i)=>{
+    if(i===0) return;
     const fog=1-Math.pow(0.72,4-i), col=FY.mix(SP,HAZE,fog*0.92);
     const RR=AK.rng(SEED+300+i);
     for(let gx=2160-100;gx<3340;gx+=P.step*(0.6+0.8*RR())){
@@ -92,11 +96,11 @@ window.renderReady=(async()=>{
   oc.lineCap='round';
   for(let k=0;k<5200;k++){
     let y=830+Math.pow(R(),0.85)*520, x=R()*W;
-    const d=FY.depth(y), L=FY.px(0.28+0.22*R(),d), n=7;
+    const d=FY.depth(y), L=Math.min(40,FY.px(0.28+0.22*R(),d)), n=7;
     const tone=0.35+0.65*(0.5+0.5*AK.simplex2(x*0.004,y*0.01));
-    const lean=0.55*AK.simplex2((x+2160)*0.0035,y*0.004)+(R()-0.5)*0.08;   // the wind field
+    const lean=0.18+0.16*AK.simplex2((x+2160)*0.0025,y*0.003)+(R()-0.5)*0.05;   // one lay, never crossed   // the wind field
     const light=R()<0.22;
-    oc.fillStyle=FY.rgba(light?'#E3E8C8':'#3D4A35',light?0.35+0.3*tone:0.28+0.42*tone);
+    oc.fillStyle=FY.rgba(light?'#E3E8C8':'#3D4A35',light?(0.35+0.3*tone)*0.5:0.28+0.42*tone);
     const w=Math.max(0.3,Math.min(1.1,(0.3+0.8*tone)*Math.min(1,FY.px(0.012,d))));
     // a swelled blade: a filled sliver, widest at its lower third, along a lean
     const pts=[];for(let j=0;j<=n;j++){const u=j/n;pts.push([x+Math.sin(lean)*L*u+lean*L*0.25*u*u,y-Math.cos(lean)*L*u]);}
@@ -112,7 +116,7 @@ window.renderReady=(async()=>{
   /* 4. the mid hummock row at about 4 m, then the near row at 2 m over it */
   const midRow=[], nearRow=[];
   for(let x=-40;x<1140;x+=70+R()*60) midRow.push({x:x,y:1000+R()*36,rx:44+R()*30,ry:24+R()*12,red:R()<0.35});
-  [[600,1150,120,62],[760,1120,110,58],[930,1160,150,78],[1080,1130,120,64],[460,1210,110,58],[700,1260,170,90],[930,1320,180,90],[220,1250,130,64],[60,1290,150,78],[400,1330,150,70]]
+  [[600,1150,120,62],[760,1120,110,58],[930,1160,150,78],[1080,1130,120,64],[460,1210,110,58],[700,1260,170,90],[930,1320,180,90],[220,1250,130,64],[400,1330,150,70]]
     .forEach(([x,y,rx,ry])=>nearRow.push({x,y,rx,ry,red:R()<0.4}));
   midRow.forEach(h=>hummock(cx,h,R));
   nearRow.sort((a,b)=>a.y-b.y).forEach(h=>hummock(cx,h,R));
@@ -150,16 +154,21 @@ function hummock(cx,h,R){
   // the cushion, modelled (FY.cushion, moss): a dome whose base curves under,
   // lit crown from the 48.6 deg sun falling to a shaded base, clustered
   // capitulum rosettes lighter on the upper half, the base settling into moss
-  FY.cushion(cx,{x:x,base:y+ry*0.12,R:rx,H:ry*1.25,seed:Math.round(x*7+y*3),waist:0.97,belly:0.08,dome:true,baseCurve:0.22,
-    lit:lit,body:mid,lee:base,foot:'#2A2A1E',footH:0.25,footK:0.5,light:[-0.3,0.85,0.35],
-    tex:'moss',texK:0.7,cellPx:Math.max(2.4,rx/22),melt:0.06,rag:0.012});
-  // an 18 px multiply contact gradient under the cushion, after it
-  cx.save();cx.globalCompositeOperation='multiply';
-  let g=cx.createLinearGradient(0,y+ry*0.12-6,0,y+ry*0.12+18);g.addColorStop(0,'rgba(42,42,30,0.55)');g.addColorStop(1,'rgba(42,42,30,0)');
-  cx.fillStyle=g;cx.beginPath();cx.ellipse(x,y+ry*0.12+2,rx*0.92,14,0,0,6.2832);cx.fill();cx.restore();
-  // sedge blades in front overlapping the lower 10 px, so the base sits in the moss
-  if(rx>60){ for(let k=0;k<3+Math.round(R()*3);k++){ const bx=x+(R()-0.5)*rx*1.6, by=y+ry*0.12+4+R()*6, L=10+R()*10, ln=(R()-0.5)*0.5;
-    cx.fillStyle=R()<0.5?'#4A5A36':'#7E8E56';cx.beginPath();cx.moveTo(bx-1.1,by);cx.quadraticCurveTo(bx+ln*L*0.3,by-L*0.6,bx+ln*L,by-L);cx.lineTo(bx+1.1,by);cx.fill(); } }
+  // round 3: the hummock sits IN the sedge. The contact is a multiply pool
+  // centred on the base line and drawn first, so it touches the cushion; the
+  // cushion follows, then a ragged fringe of sedge buries its lower edge, so
+  // no base reads as a ruled line.
+  const by=y+ry*0.12;
+  cx.save();cx.globalCompositeOperation='multiply';cx.translate(x,by+3);cx.scale(1,0.13);
+  let g=cx.createRadialGradient(0,0,0,0,0,rx*1.08);g.addColorStop(0,'rgba(42,42,30,0.6)');g.addColorStop(0.75,'rgba(42,42,30,0.35)');g.addColorStop(1,'rgba(42,42,30,0)');
+  cx.fillStyle=g;cx.beginPath();cx.arc(0,0,rx*1.08,0,6.2832);cx.fill();cx.restore();
+  FY.cushion(cx,{x:x,base:by,R:rx,H:ry*1.25,seed:Math.round(x*7+y*3),waist:0.97,belly:0.08,dome:true,baseCurve:0.12,
+    lit:lit,body:mid,lee:base,foot:'#2A2A1E',footH:0.3,footK:0.7,light:[-0.3,0.85,0.35],
+    tex:'moss',texK:0.7,cellPx:Math.max(2.4,rx/22),melt:0.06,rag:0.006});
+  { const nb=Math.round(rx*1.6), sc=Math.max(0.45,Math.min(1.2,rx/120));
+    for(let k=0;k<nb;k++){ const u=(R()*2-1)*1.05, bx=x+u*rx, yb=by+3+R()*7*sc, L=(12+R()*24)*sc*(1-0.25*Math.abs(u)), ln=0.18+(R()-0.5)*0.3;
+      cx.fillStyle=R()<0.5?'#3E4C2E':(R()<0.6?'#5E7044':'#8FA066');
+      cx.beginPath();cx.moveTo(bx-1.2*sc,yb);cx.quadraticCurveTo(bx+ln*L*0.3,yb-L*0.6,bx+ln*L,yb-L);cx.lineTo(bx+1.2*sc,yb);cx.fill(); } }
   // cotton-grass stalks, 30 to 50 cm, white bristle heads
   const nS=Math.round(rx/45);
   for(let k=0;k<nS;k++){const sx=x+(R()-0.5)*rx*1.2, sy=y-ry*(0.6+0.5*R()), L=ry*(1.6+1.6*R());
