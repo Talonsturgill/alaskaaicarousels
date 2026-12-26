@@ -202,3 +202,7 @@
 - Reel files checked (final 61bbffac, square 083f2ba9, both in room_verdicts). No Reel copied to runs/ (12-24 keeps none); site video is videos.json (video automation), no rebuild for it.
 - Merged origin/main (feed commit 30e25464d), site rebuilt --date 2026-12-26, storyboard block synced (out + runs). gate_status --require 0 FAIL, verify-pasted, ledger_guard, model_guard, ship_gate PASS. Commit 6fafd924a.
 - PR #730 READY, CI 12/12 green, ledger_guard rerun PASS, MERGED 89ca1a3ba. Spot URLs: slide-01.webp 200, PDF 200, archive/2026-12-25 200 (CDN had a cached 404 briefly). run_state ship done.
+## Deck social SEND (runner, ~11:00Z Dec 26th)
+- Reel filled (final/final_square), sound+motion pass, dry runs exit 0 x11, then sent one at a time: all 11 exit 3 ACCEPTED, read status queued (x_seg1 16:45Z sent in time; seg 2/3 HELD by budget; YouTube 01:30Z by human pace). Job list: briefs/results/social_sent.md.
+- caption_audit --hours 30: 0 fixed, 0 need writer (ledger unchanged). platform_coverage edition exit 0 (10/10). runs/2026-12-25/social_delivery.json written; landed on main via the social PR (see below).
+- Open for 13.85: 2026-12-24 youtube FAILED (c04d1e61...), 2026-12-22 x missing. Phase 13 (Gmail draft) next.
