@@ -1,0 +1,40 @@
+[
+ {
+  "id": "nome-thaw-ponds-deep-learning",
+  "headline": "Deep learning maps 11 years of thaw ponds around Nome at 30 to 50 cm detail",
+  "summary": "A paper published online December 23rd in the Journal of Water and Climate Change trains a deep learning object detector in ArcGIS Pro on a small amount of imagery and tracks thaw ponds around Nome from 2012 to 2023 at 30 to 50 cm resolution, with precision 0.88 and F1 0.70. The Army's Cold Regions Research and Engineering Laboratory funded it as a tool for permafrost and infrastructure risk.",
+  "editorial": 7.0,
+  "verified": true,
+  "number": "0.88 precision at 30 to 50 cm, 2012 to 2023",
+  "date_ahead": null,
+  "stakes": [
+   "land",
+   "money"
+  ],
+  "who": "Nome residents and the roads, runways and buildings around Nome sit on thawing discontinuous permafrost, and a trainable AI detector now maps the thaw ponds that mark it at 30 to 50 cm detail.",
+  "source_date": "2026-12-23",
+  "beat": "science_climate",
+  "entities": [
+   "Journal of Water and Climate Change",
+   "Cold Regions Research and Engineering Laboratory",
+   "Nome",
+   "Sharon Kuo",
+   "IWA Publishing"
+  ],
+  "keywords": [
+   "thaw ponds",
+   "deep learning",
+   "object detection",
+   "permafrost",
+   "Nome",
+   "remote sensing"
+  ],
+  "primary_event": {
+   "kind": "publication",
+   "date": "2026-12-23",
+   "url": "https://doi.org/10.2166/wcc.2026.439",
+   "what": "Journal of Water and Climate Change published online the machine learning thaw pond detection paper for Nome, Alaska"
+  },
+  "role": "lead"
+ }
+]

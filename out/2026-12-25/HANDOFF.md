@@ -61,3 +61,15 @@
 - Open for critic: A capitalized C03's verbatim inside quotes; hashtags invented by both (brand.yaml has none).
 - Critic brief briefs/6-3-caption-critic-1.md. caption-critic is Read-only: main session saves its JSON verbatim to out/2026-12-25/caption_room/critic.json.
 - Next runner: Phase 6 step 3 apply verdict (winner + one fix, or one director rerun on "neither"), then step 4 copywriter brief.
+## Phase 6 step 3 critic verdict "neither", one director rerun briefed (runner 10)
+- critic.json winner neither. Rerun brief briefs/6-3-caption-director-3.md: TIMELINE COLLAPSE / NEW: THE FIELD YEAR / SUFFICIENCY TEST (menu name, last 2026-11-07).
+- Corrections to critic's if_neither: close may not subtract or compare 0.06 with 0.12 (C04); season labels are frame only (record places only spring-thaw rise and autumn-refreeze fall, C03); AI line moved to first dark beat tied to December 20th, C07 keeps its own date; no summer field work implied.
+- Main session saves director reply verbatim to out/2026-12-25/caption_room/director-3.md.
+- This is the cap: if it fails, the showrunner writes the caption under the same laws (phase_6 step 3).
+- Next runner: Phase 6 step 3 again, extract candidate-C, machine checks (caption_check --ledger --deck-summary, caption_gate, IG words), then judge per phase file and step 4 copywriter brief.
+## Phase 6 step 3 DONE, step 4 copywriter briefed (runner 11)
+- Candidate C (director-3.md) extracted: caption_room/candidate-C.{txt,summary}, instagram-C.txt. caption_check --ledger --deck-summary PASS 877/134, 5 commas; caption_gate 0 blocks (li, fb, threads, ig); IG 40 words. Details + verdict in caption_room/machine_checks.md.
+- WINNER C, byte for byte (capped round met the critic's if_neither and every hard rule of the rerun brief). out/2026-12-25/caption.txt written, caption_check PASS (caption_report.json).
+- caption_meta: TIMELINE COLLAPSE / NEW: THE FIELD YEAR / SUFFICIENCY TEST. Ledger note demerits: C04 in freeze-up beat, TIMELINE COLLAPSE 13th use, refreeze said twice.
+- Copywriter brief briefs/6-4-copywriter-1.md (search_title + required search_description + aftercare list). Read-only agent: main session saves its JSON verbatim to out/2026-12-25/copywriter.json.
+- Next runner: Phase 6 step 5/6 from copywriter.json: build copy.json (post_copy = caption.txt verbatim, deck_summary_line, instagram_caption, voice false, caption_meta, search_title/description), style_lint first_comment, final caption_check with --copy LAST. Then deck Reel room producer (brief stage).

@@ -1,0 +1,28 @@
+{
+  "winner": "neither",
+  "verdicts": {
+    "A": {
+      "passes": false,
+      "fails": [
+        "ANTI-TEMPLATE. The middle is three internal questions in a row (What did it hear, Is it the ground or the noise, Where is the AI). The ledger burned exactly that shape on December 7th (No.135, Q AND A, note says 'three internal questions in a row, the scorer called it near formula'). The prediction close is the PREDICTION family from December 22nd, three days ago, and its fourth or fifth use in the window.",
+        "HOOK STANDS ALONE. 'Increased and decreased by 0.12 rad' has no subject, and 'rad' is an unexplained abbreviation. A stranger scrolling reads a riddle (what increased?), which is the 'one column of WHAT' failure CAPTION_CRAFT names. QUOTE FIRST asks for a human sentence, and this is a clipped fragment of an abstract. Capitalizing the first letter inside the straight quotes is acceptable on its own, since silently capitalizing a quoted fragment that opens a sentence is standard practice. The quote is the trouble, not the capital letter.",
+        "COMMITTED CRAFT. 'What did it hear?' has no antecedent that can hear (an abstract doesn't). The Q AND A answers aren't the questions an owner would ask. They're the deck's slide beats turned into questions.",
+        "TRUE AND SPECIFIC. Whitney and Huettmann (C06) are on record and unnamed. UAF never appears, so there's no Alaska institution in the caption at all. The deck summary's 'the AI line' tells a screen reader nothing about what that frame says.",
+        "CLOSE. It's a real question, but 'train a model on this record' builds an AI expectation that no claim supports. The record only says the abstract has no machine learning and a separate preprint used it on forests."
+      ]
+    },
+    "B": {
+      "passes": false,
+      "fails": [
+        "ANTI-TEMPLATE. THE ABSURD DETAIL plus COLD OPEN, WARM CLOSE is the exact pairing No.133 shipped on December 5th. COLD OPEN, WARM CLOSE is on its third use in the last 12 (December 1st, 5th, 15th). The skeleton is place and number, then a data paragraph, then a stacked recital paragraph, then a deck line, then a who-decides question. That's the house default and matches December 15th's shape with the nouns swapped. A regular reader could predict it.",
+        "COMMITTED CRAFT. The warm close never arrives. The 'human consequence' paragraph is four unrelated facts in a row (authors, abstract, preprint, end date), a recital and not a consequence. The structure is named but not executed.",
+        "CLOSE NOT SUPPORTED. 'Who in Alaska should decide what its record gets used for' assumes a decision Alaskans hold. The network belongs to the University of Arizona's NewFoS center (C05 note), and no claim mentions any decision over data use. It also paraphrases the slide 07 ask ('Who in Alaska should be reading this record') too closely.",
+        "TRUE AND SPECIFIC. It names the lab but not Whitney or Huettmann. 'A 0.12 radian swing' never says a swing of what, so the hook lands as a claim only because the verb is vivid. The AI correction is honest ('abstract', 'preprint, not peer reviewed', 'forest cover', no 86 percent) but it's buried mid-list, where it reads as housekeeping."
+      ]
+    }
+  },
+  "one_fix": "",
+  "if_neither": "Reassign opening TIMELINE COLLAPSE with structure NEW: THE FIELD YEAR (one short paragraph per season, breakup, summer, freeze-up, first dark, each carrying one claim, so the caption walks the same muskeg year the deck draws) and close on a SUFFICIENCY TEST question built on C04, for example whether about 0.06 radians the authors put down to the noise's direction leaves enough of the swing to trust as a reading of the ground. The story's whole argument is one place heard changing across one year, so a then and now opening in two beats ('Spring thaw, up 0.12 radians. Autumn refreeze, back down.') puts the number first and stands alone, and the seasonal walk is a shape no entry in the last 12 has used. Name Elizabeth Whitney and Falk Huettmann of UAF's EWHALE Lab in the summer beat, give the honest AI line its own freeze-up beat, and avoid the PREDICTION, FORK, STAKE and WHO DECIDES families.",
+  "deck_summary": "",
+  "deck_summary_note": "No winner, so there's no verbatim line to pass on. A line that would serve the reassignment, with no colon, dash or slide count, is this one. One black spruce muskeg near Fairbanks runs from winter to winter, with the 0.12 and 0.06 radian angles drawn true on separate wedges, a freeze-up frame on the abstract naming no machine learning, and a field card of the whole record."
+}
