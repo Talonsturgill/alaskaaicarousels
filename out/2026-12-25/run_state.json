@@ -108,7 +108,17 @@
    "dossier_check": "PASS 7 dossiers, 0 fails, 0 warns"
   },
   "copy": {
-   "status": "in_progress"
+   "status": "in_progress",
+   "voice": false,
+   "briefs": [
+    "out/2026-12-25/briefs/6-2-caption-director-1.md",
+    "out/2026-12-25/briefs/6-2-caption-director-2.md"
+   ],
+   "assignments": {
+    "1": "QUOTE FIRST / Q AND A / PREDICTION",
+    "2": "THE ABSURD DETAIL / COLD OPEN, WARM CLOSE / WHO DECIDES"
+   },
+   "ledger_note": "ledger/captions.json lacks No.143 (2026-12-24: LEDGER TALLY / PUNCH THEN PROOF / FORK); treated as forbidden; append owed at ship"
   },
   "art_build": "pending",
   "pixel_review": "pending",
