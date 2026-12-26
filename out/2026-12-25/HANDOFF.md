@@ -61,3 +61,36 @@
 - Open for critic: A capitalized C03's verbatim inside quotes; hashtags invented by both (brand.yaml has none).
 - Critic brief briefs/6-3-caption-critic-1.md. caption-critic is Read-only: main session saves its JSON verbatim to out/2026-12-25/caption_room/critic.json.
 - Next runner: Phase 6 step 3 apply verdict (winner + one fix, or one director rerun on "neither"), then step 4 copywriter brief.
+## Phase 6 step 3 critic verdict "neither", one director rerun briefed (runner 10)
+- critic.json winner neither. Rerun brief briefs/6-3-caption-director-3.md: TIMELINE COLLAPSE / NEW: THE FIELD YEAR / SUFFICIENCY TEST (menu name, last 2026-11-07).
+- Corrections to critic's if_neither: close may not subtract or compare 0.06 with 0.12 (C04); season labels are frame only (record places only spring-thaw rise and autumn-refreeze fall, C03); AI line moved to first dark beat tied to December 20th, C07 keeps its own date; no summer field work implied.
+- Main session saves director reply verbatim to out/2026-12-25/caption_room/director-3.md.
+- This is the cap: if it fails, the showrunner writes the caption under the same laws (phase_6 step 3).
+- Next runner: Phase 6 step 3 again, extract candidate-C, machine checks (caption_check --ledger --deck-summary, caption_gate, IG words), then judge per phase file and step 4 copywriter brief.
+## Phase 6 step 3 DONE, step 4 copywriter briefed (runner 11)
+- Candidate C (director-3.md) extracted: caption_room/candidate-C.{txt,summary}, instagram-C.txt. caption_check --ledger --deck-summary PASS 877/134, 5 commas; caption_gate 0 blocks (li, fb, threads, ig); IG 40 words. Details + verdict in caption_room/machine_checks.md.
+- WINNER C, byte for byte (capped round met the critic's if_neither and every hard rule of the rerun brief). out/2026-12-25/caption.txt written, caption_check PASS (caption_report.json).
+- caption_meta: TIMELINE COLLAPSE / NEW: THE FIELD YEAR / SUFFICIENCY TEST. Ledger note demerits: C04 in freeze-up beat, TIMELINE COLLAPSE 13th use, refreeze said twice.
+- Copywriter brief briefs/6-4-copywriter-1.md (search_title + required search_description + aftercare list). Read-only agent: main session saves its JSON verbatim to out/2026-12-25/copywriter.json.
+- Next runner: Phase 6 step 5/6 from copywriter.json: build copy.json (post_copy = caption.txt verbatim, deck_summary_line, instagram_caption, voice false, caption_meta, search_title/description), style_lint first_comment, final caption_check with --copy LAST. Then deck Reel room producer (brief stage).
+## Phase 4.6 velocity Phase 1 DONE, Phase 2 fact-checkers briefed (runner 11)
+- Worktree out/velocity/candidates.json + beat_rank.json: DMV 9.0, Nome 8.5, WH memo 7.5, Begich chip vote 3.95 (can_lead false, no stake: never a velocity post). Checks in out/velocity/checks/.
+- PICKS (pick.md, candidates.json, freshness.json PASS in each): v1 DMV Amendment One (Dec 23, UPDATE of Dec 18 "The Blank Row", velocity.check flags it), v2 Nome thaw ponds deep learning (Dec 23, all checks clear; voice_mode TRUE), v3 White House Dec 22 memo citing D. Alaska Herrera case (SOMBER, voice false; velocity.check + dedupe flag carousel No.139 Dec 16, story_guard clear).
+- v3 is the only third candidate left: runner re-swept (OpenAlex Dec 20+, FAA APD/Mat-Su waivers = Jan/Apr 2026, tracker leads stale, web search) and found nothing else.
+- OWED before publish: story_guard override for v1 and v3 (exact commands in each pick.md), only after claims_check passes.
+- v2 must not mention Fairbanks/seismic (tonight's deck lead). v3: document-only visuals, never a child or image, no voice mode.
+- Briefs: briefs/4_6-2-fact-checker-{1,2,3}.md; fact-checkers write claims.json into /home/user/velocity-worktree/out/velocity/<edition>/.
+- Next runner: velocity Phase 2 claims_check per edition, read lead fact at primary, then overrides, then Phase 3. A failed v3 goes down the ladder (re-scout edition 3).
+## Phase 4.6 velocity Phase 2 DONE, Phase 3 script producers briefed (runner 12)
+- claims_check PASS all three (v1 18/18, v2 13/13, v3 18/18). Lead facts read at primary myself: v1 Amendment PDF (issued Dec 23, Q40 25-30 s, "person can then go review"), v2 OpenAlex abstract (2026-12-23, 0.88/0.70, 30-50 cm), v3 memo PDF fn 7 Herrera + DOJ tribal line.
+- story_guard overrides RECORDED for v1 and v3 (worktree ledger/story_guard.json modified, uncommitted: commit it with ledger/velocity.json at the Wrap).
+- voice_mode: v1 false, v2 TRUE (captions only, not LI/Pinterest), v3 false (somber). Gemini spent 0/0/0.
+- Rooms OPEN at 2026-12-26T07:10:30Z (3-hour deadline from then): worktree out/2026-12-25-velocity-{1,2,3}/room, round brief. Narration/copy go in out/velocity/<edition>/.
+- Briefs: briefs/4_6-3-velocity-producer-{1,2,3}.md + briefs/ctx/velocity_script_common.md (softening and killed claims written as locks; v3 bans footnote's image wording).
+- Next runner: Phase 4.6 velocity Phase 3 after the script producers: fact-checker briefs to sign each narration.json (lines_sha256), then build producers.
+## Phase 4.6 velocity Phase 3 sign-off applied, build producers briefed (runner 13)
+- Applied briefs/results/velocity_script_signoff.json in worktree narration.json/copy.json: v1 as written; v2 line 1, v3 lines 1 to 3 + deck_summary_line replaced; claims_per_line set on all three; fact_check {by fact-checker, lines_sha256 = scene_plan.sha_of(lines), open_flags []}. Lint --film clean (v1 94, v2 90, v3 95 words), style_lint + word_ban clean.
+- LINT-FORCED EDITS (minimal, no meaning added): v2 line 1 reordered to "Over Nome, Alaska, permafrost from 2012 to 2023, a study tracked thaw ponds emerging." ("In" dropped; number first vs who/stake in first 9 spoken words). v3: 98 words over the 95 cap and "Alaska case" late, so line 1 dropped "memo" and moved "addressed to federal agency heads" to the end, line 2 dropped "the", line 3 dropped "broad".
+- Hook options repeating struck lines replaced (v2 all three, v3 option 2). Room beats.json beat 1 reworded for v2 and v3, v2 brief.json proposition reworded (struck trend / "as an example" wording removed). Each room handoff.md has a "Fact-check applied" section.
+- Build briefs: briefs/4_6-3b-velocity-producer-build-{1,2,3}.md + briefs/ctx/velocity_build_common.md. Room deadline 2026-12-26T10:10:30Z. Gemini 0/0/0 spent.
+- Next runner: Phase 4.6 velocity Phase 3 step 5 (video-judge briefs per cut, film_review.json), then captions/copy-check, Phase 4 publish.
