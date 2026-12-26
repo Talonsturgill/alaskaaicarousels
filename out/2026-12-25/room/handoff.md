@@ -257,3 +257,38 @@ Nothing committed, pushed or published. Only the Reel's room files were touched.
 - Changes: F1 GEOMETRIC PHASE / OF SEISMIC NOISE on s1a, s1b, s5b; F2 figures 2 and 4 lit; F3 THE AUTHORS in s3a (signed label); F4 plan text; T4 tag y 250..322, stacks ~110 px lower, captions y 1150..1254; s3a nod and look-turn dropped; MAINLY THE GROUND on "ground" 23.2 to 26.2 s, gone 26.45 s; SEISMIC NOISE off line 1 (no spoken word carries it); cuts on beats 1.5/7.94/10.24/13.92/15.76/19.91/22.21 (J, "They" 22.04)/26.81/28.65; key_idea_metaphors now records two weighed alternatives. Earlier fixes kept.
 - For the kit sheet: `video_kit.py voice` without `--lane deck` picked another track (Funk City with --no-log, humdrm_yakoezi "kept" without); with `--lane deck` it keeps airport_lounge. `video_kit.py music` would re-pick a track, so plan.music was carried and re-gridded in gen_plan.py instead.
 - Next: fact-checker look on the animatic, then the video-judge `submit 2026-12-25 score`; after `approved` exits 0, the build commands in the PLAN SCORE 1 FIX section (voice with `--lane deck`). Nothing committed, pushed or published.
+
+## FINAL REEL brief 6-7o (velocity-producer, 2026-12-26): plan released, final cut built, room RELEASED at cap (round `passed`)
+
+### Room
+- `submit notes fact-checker notes_in/fact-checker_look3.json` (0 notes); `submit debate debate_look3_in.json` (director velocity-producer, nothing merged, plan stands); `submit score plan_score_3.json` as written -> total 78, no hard fail, `released_at_cap` (review spend cap), round render. `approved` exit 0. Plan and animatic NOT changed or resubmitted (plan 5f2d7624..., voice 64a0e6c9...).
+- `cut 2026-12-25 render/final.mp4 --square render/final_square.mp4` (no --score): transcript match 0.943, no hard fail, released at the round cap (review_round 3), status `passed`, next "the video may go to the upload helper". The judge never scored this cut (total 0 in the room record).
+
+### Picture fixes in TSX only (each a difference from the plan; plan file unchanged)
+- s1b: PERMAFROST label kept (48 px at y 1106) while "permafrost site" plays, plus five lit ice lenses right of it (LENS1B). Not in s1b's props_and_labels.
+- s4a: the lone dash under SEISMIC NOISE removed (no ice lenses in s4a); a second wave in the PERMAFROST band (screen y about 1065) swells with the first; the deep 1060 wave is off in s4a; a small dim gold NOISE SOURCE glow (no text) at the right edge, x 1052 y 610, dimming as the ground swells.
+- T4: caption card moved up 15 px to y 1135..1239 on every shot (V144Lib).
+- T5: ABOUT 15 MONTHS is now "ABOUT" 52 px + "15 MONTHS" 96 px on one line (x 171..853), bracket and MONTH labels up 8 to 18 px; date chip is "UNTIL" 52 px over "SEPTEMBER 2027" 92 px (letterSpacing -4), chip x 132..892, y 440..630.
+- Skipped: the 0.12 pulse/tick move (the tick at 3.65 s is a plan sfx and the pulse already sits with it on the heard number: whisper on the stem hears "0.12" from 2.58 to 3.84 s; the judge read voice_timing's estimated word times, which run about 0.4 s late on line 1), and the glint move to 1.78 s (the glint runs 1.02 to 1.52 s on the heard "permafrost" at 1.16 s; moving it would mean re-rendering the released file). Locked spoken items (stake_line, links_but_therefore, pace_pause) untouched.
+
+### Files (sha256)
+- `render/final.mp4` 61bbffacef77fa355eda1bff7895afd08ac5d2b7941b6f92a78c9cb5dac3e340 (33.77 s, 1080x1920), RELEASED
+- `render/final_square.mp4` 083f2ba9e03ab86a2cbc1831e86a5e85b49bfe566f82847f3e48789d13bee81e (1080x1080)
+- `render/final_silent.mp4` 7f45ec8d..., `render/pin/pin-reel-01.jpg` aaefbc89... (wordless `render/pin/pin_art.png` 393a0c98..., drawn by `pin_art.py`; title "Alaska permafrost near Fairbanks heard in its own seismic noise", number 0.12, label "radians the phase rose in the thaw")
+- Stills, 13 frames each covering all 10 shots, every one viewed full size: `render/stills_final/index.json` cb2c8c1b..., `render/stills_final_square/index.json` a36a6aaa... (each frame's sha inside; made by `stills_final.py`). Pre-render stills `render/stills_v5`, `render/stills_v5b`.
+- custom: V144Ground 35c31ebd..., V144Lib e3ee7df0..., V144Months 66aa64bd..., V144Field/Paper/Sources unchanged. Pre-fix copy in `custom_v4/`.
+
+### Checks
+- sound_check pass on both (-15.9 LUFS, true peak -3.5, voice over music 22.2 dB); motion_check pass on both (7 compositions, dominant 0.294, live median 0.044); geo_check n/a, no map in this cut (stale `map.json` still checks OK); transcript 0.943.
+- Track: airport_lounge, confirmed in the voice output (`music_log: kept`). music_log `show`: the latest entry for edition 2026-12-25 is `deck 2026-12-25 airport_lounge` (08:32Z), so nothing recorded. An earlier entry `velocity 2026-12-25 humdrm_yakoezi` (08:07Z) is still in the log, which is append-only.
+- Gemini: 0 takes spent, spent('2026-12-25') stays (7, 12).
+- Credit line: Music "Airport Lounge" by Kevin MacLeod, licensed under CC BY 4.0, trimmed and mixed for this video.
+
+### Open items
+- Nobody has judged this cut. It shipped by the cap release, not by a score.
+- Script misses stay lost: no stake line, the b4->b5 AND THEN, no long pause before l4. Whisper hears "rows" for "rose" and "and where" for "in where".
+- No ice lenses show in s1a (the label band hides them), so the glint has nothing to sweep until s1b. The s2a paper card's bottom edge sits about 5 px above the raised caption. The drawn end credit (from 32.22 s) carries incompetech.com, from the tooling.
+- For the kit sheet: voice_timing.json word times on the revoiced line 1 run about 0.4 s behind the heard audio (permafrost 1.78 vs 1.16, radians 4.36 vs 3.84), so judges reading voice_timing see sync misses that aren't in the audio.
+
+### Next command
+None in the room (status `passed`). Publishing goes through the upload helper / orchestrator. Nothing committed, pushed or published.

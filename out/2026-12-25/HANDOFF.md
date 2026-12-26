@@ -191,3 +191,14 @@
 - Queue: +4 new (script words vs pace, scoreless cut/cap release vs publish gate, resubmit after release, square stills index + ILLUSTRATION), raised voice_takes (3) and video_kit music (1), closed velocity owed. Four Reel files untouched.
 - ledger/upgrades.json +4 entries (commit b00df34f5) in c70878914; out+runs automation_retro.md; run_state upgrade done; cost.json 48f875a73 ($225.51, review 10.3 percent OVER cap). Pushed; checkpoint saved.
 - Next: Phase 12 step 5 (ledger_guard PASS now; rerun before merge), after the deck Reel lands in runs/.
+## Deck social PREP 12-3 (runner, 10:50Z Dec 26th): prepared, nothing sent
+- 11 manifests in out/2026-12-25/social/manifests/ (captions/, prep.json, house_check.json, story_guard.txt, x_count.txt, lands_projection.txt). Only open field: REEL_TALL/REEL_SQUARE, filled by `out/2026-12-25/social/fill_reel.py <tall> <square>` (square on linkedin/x/telegram).
+- Route OK (pins match, 10 accounts connected, Discord NOT_CONNECTED). No alert. voice false. Credit "Airport Lounge" checked vs tracks.json, on every video body, none on the pin.
+- Gates: caption_gate exit 0 x11, house rules clean, x_series check ok, story_guard CLEAR all, dry runs exit 0 (pinterest, x_seg1 real; video copy with stand-in media).
+- X: anchor 21:00Z (8 of 10) + seg 1 16:45Z (send before 16:15Z); seg 2 and 3 HELD by budget. YouTube moves 22:00Z -> 01:30Z by human pace.
+- Pin runs/2026-12-25/pinterest/pin-01.jpg committed 9fc3a3ce6, pushed; checkpoint saved. Send plan: briefs/results/social_send_plan.md.
+- Coverage report open items for 13.85: 2026-12-24 youtube FAILED (c04d1e61...), 2026-12-22 x missing.
+## Phase 12 steps 5-6 (runner, ~10:55Z Dec 26th)
+- Reel files checked (final 61bbffac, square 083f2ba9, both in room_verdicts). No Reel copied to runs/ (12-24 keeps none); site video is videos.json (video automation), no rebuild for it.
+- Merged origin/main (feed commit 30e25464d), site rebuilt --date 2026-12-26, storyboard block synced (out + runs). gate_status --require 0 FAIL, verify-pasted, ledger_guard, model_guard, ship_gate PASS. Commit 6fafd924a.
+- PR #730 READY, CI 12/12 green, ledger_guard rerun PASS, MERGED 89ca1a3ba. Spot URLs: slide-01.webp 200, PDF 200, archive/2026-12-25 200 (CDN had a cached 404 briefly). run_state ship done.
