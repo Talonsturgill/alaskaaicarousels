@@ -1,0 +1,250 @@
+<!doctype html>
+<!-- SLIDE 02 BREAKUP. The payoff: what was measured, where, when, by how much.
+     Panorama window gx 1080 to 2160, BREAKUP plateau, sun 38 deg (above the
+     frame top). Cotton-grass tussocks on straw pedestals stand in dark
+     meltwater that mirrors the pale sky and the inverted spruce line, broken by
+     a 2 px ripple. 01's gold wedge arrives from the left edge and its arc
+     closes at local x 704 to 716; hand-ink arrows say thaw and refreeze. -->
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/akcolor.js"></script>
+<script src="@@ASSETS@@/js/aktype.js"></script>
+<script src="@@ASSETS@@/js/akpost.js"></script>
+<script src="@@ASSETS@@/js/akfieldyear.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#C9D3D6}
+canvas{position:absolute;left:0;top:0;width:1080px;height:1350px}
+#grain{position:absolute;inset:0;mix-blend-mode:overlay;opacity:.06;pointer-events:none}
+.kick{position:absolute;left:80px;top:108px;font-family:"Bricolage Grotesque",sans-serif;font-weight:600;font-stretch:75%;
+  font-variation-settings:"opsz" 12;font-size:28px;letter-spacing:.08em;color:#3E4A44}
+h1{position:absolute;left:80px;top:156px;width:900px;font-family:"Fraunces",serif;font-weight:440;color:#13201B;
+  font-variation-settings:"opsz" 144,"SOFT" 100,"WONK" 0;letter-spacing:-.02em;line-height:1.0;font-size:88px}
+.body{position:absolute;left:80px;top:372px;width:640px;font-family:"Bricolage Grotesque",sans-serif;font-weight:450;
+  font-stretch:88%;font-variation-settings:"opsz" 24;font-size:34px;line-height:1.38;color:#13201B}
+.lab{position:absolute;font-family:"Bricolage Grotesque",sans-serif;font-weight:600;font-stretch:75%;
+  font-variation-settings:"opsz" 12;font-size:28px;letter-spacing:.08em;color:#13201B;white-space:nowrap;
+  text-shadow:0 0 3px #C9D3D6,0 0 6px #C9D3D6,0 0 10px rgba(201,211,214,.9)}
+.arw{position:absolute;font-family:"Bricolage Grotesque",sans-serif;font-weight:500;font-stretch:88%;
+  font-variation-settings:"opsz" 24;font-size:28px;color:#13201B;white-space:nowrap;
+  text-shadow:0 0 3px #C9D3D6,0 0 7px #C9D3D6,0 0 12px rgba(201,211,214,.9)}
+.ctr{position:absolute;right:80px;top:80px;font-family:"JetBrains Mono",monospace;font-weight:500;font-size:28px;
+  color:#3E4A44;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.site{position:absolute;left:80px;top:1280px;font-family:"JetBrains Mono",monospace;font-weight:500;font-size:20px;color:#DCE3E3;opacity:.85}
+</style></head><body
+  data-ink='[{"hex":"#FFC72C","means":"the measured seasonal angle","state":"present"}]'>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div id="grain"></div>
+<div class="kick">BREAKUP</div>
+<h1>Up 0.12 in the thaw.<br>Down 0.12 in the refreeze.</h1>
+<div class="body">The Journal of Vibration and Acoustics published the study on December 20th. A seismic array near Fairbanks recorded about 15 months of continuous ambient noise. Its geometric phase rose about 0.12 radians in the spring thaw and fell by about as much in the autumn refreeze.</div>
+<div class="lab" id="arcLab" style="left:744px;top:952px">0.12 RADIANS</div>
+<div class="arw" id="thaw" style="left:782px;top:1062px">thaw</div>
+<div class="arw" id="refr" style="left:918px;top:1080px">refreeze</div>
+<div class="ctr">02 / 07</div>
+<div class="site" data-decorative>alaskaaihq.com</div>
+<script>
+const W=1080,H=1350,SEED=20261225,SLIDE=2;
+const WINTER=[[0,'#0E1830'],[470,'#18213C'],[620,'#2A3048'],[712,'#5A4E6C'],[760,'#B07F86'],[796,'#D99A8E']];
+const BREAKUP=[[0,'#B4C0C6'],[470,'#C2CCD0'],[620,'#C9D3D6'],[712,'#CDD5D7'],[760,'#D2D9DA'],[796,'#D6DCDB']];
+const SUMMER=[[0,'#CDD5CB'],[470,'#D7DDD1'],[620,'#DDE2D6'],[712,'#E1E5DA'],[760,'#E4E7DC'],[796,'#E6E8DD']];
+const VX=96-1080, VY=1196, RAD=1700;          // 01's wedge vertex, in 02's local px
+window.renderReady=(async()=>{
+  const cv=document.getElementById('art'), cx=cv.getContext('2d'); cx.scale(2,2);
+  await document.fonts.ready;
+  await new Promise(r=>setTimeout(r,0));
+  const R=AK.rng(SEED+2);
+
+  /* 1. the pale breakup sky, soft stratus, seam-blended both ways */
+  FY.sky(cx,BREAKUP,WINTER,SUMMER,800);
+  for(let i=0;i<22;i++){            // soft cloud banks: wide low-alpha ellipses
+    const x=R()*1200-60, y=520+R()*230, rx=160+R()*260, ry=14+R()*26;
+    cx.save();cx.translate(x,y);cx.scale(1,ry/rx);
+    const g=cx.createRadialGradient(0,0,0,0,0,rx);g.addColorStop(0,'rgba(236,240,240,0.42)');g.addColorStop(1,'rgba(236,240,240,0)');
+    cx.fillStyle=g;cx.beginPath();cx.arc(0,0,rx,0,6.2832);cx.fill();cx.restore();
+  }
+
+  /* 2. far spruce fogged to #B8C2C4, a forest floor band, mid spruce with snow
+        remnants lying in their shade */
+  const farCol='#9AA6A8';
+  cx.fillStyle='#A9B3B4';cx.beginPath();cx.moveTo(0,814);
+  for(let x=0;x<=W;x+=8) cx.lineTo(x,804-5*(0.5+0.5*AK.simplex2((x+1080)*0.012,4.4))-3*AK.simplex2((x+1080)*0.05,1.2));
+  cx.lineTo(W,814);cx.closePath();cx.fill();
+  FY.plane(SLIDE,0).forEach(t=>FY.spruce(cx,{x:t.x,base:t.base,h:t.h,seed:t.seed,col:farCol,detail:0.6,slim:20}));
+  // wet ground under the planes: thawed sedge, straw, last snow in the lee
+  let g=cx.createLinearGradient(0,800,0,H);
+  g.addColorStop(0,'#9C9A84');g.addColorStop(0.15,'#8E8462');g.addColorStop(0.5,'#7A6C4C');g.addColorStop(1,'#5E5238');
+  cx.fillStyle=g;cx.fillRect(0,812,W,H-812);
+  // seeded sedge texture: short tapered strokes as filled slivers, finer with distance
+  for(let k=0;k<5200;k++){
+    const y=816+Math.pow(R(),0.75)*534, d=FY.depth(y), x=R()*W, L=FY.px(0.12+0.1*R(),d), w=Math.max(0.5,FY.px(0.006,d));
+    const lit=R()<0.45; cx.fillStyle=lit?FY.rgba('#C2AE78',0.55):FY.rgba('#4E4630',0.45);
+    const lean=(R()-0.5)*L*0.6;
+    cx.beginPath();cx.moveTo(x-w,y);cx.quadraticCurveTo(x+lean*0.3,y-L*0.6,x+lean,y-L);cx.lineTo(x+w,y);cx.fill();
+  }
+  // snow remnants: grey-white patches in the spruce shade, sinking into the sedge
+  for(let k=0;k<26;k++){
+    const y=818+Math.pow(R(),1.4)*200, d=FY.depth(y), x=R()*W, rx=FY.px(1.2+R()*2.5,d), ry=rx*(0.12+0.06*R());
+    cx.fillStyle=FY.rgba('#DDE2E2',0.85);cx.beginPath();
+    for(let a=0;a<=24;a++){const t=a/24*6.2832, rr=1+0.25*AK.simplex2(Math.cos(t)*1.5+k,Math.sin(t)*1.5);cx.lineTo(x+Math.cos(t)*rx*rr,y+Math.sin(t)*ry*rr);}
+    cx.fill();
+    cx.fillStyle=FY.rgba('#9AA4AA',0.5);cx.beginPath();cx.ellipse(x,y+ry*0.35,rx*0.85,ry*0.4,0,0,Math.PI);cx.fill();
+  }
+  const midCol=FY.mix('#1B2620','#B8C2C4',0.30);
+  FY.plane(SLIDE,1).forEach(t=>{ if(t.x<720&&t.base-t.h<700) return;
+    contact(cx,t.x,t.base,t.h/8,'#3C3A2C',0.4);
+    FY.spruce(cx,{x:t.x,base:t.base,h:t.h,seed:t.seed,col:midCol,rim:'#E8EDEA',rimA:0.35,detail:0.8});
+  });
+  FY.plane(SLIDE,2).forEach(t=>{ if(t.x<760) return;
+    contact(cx,t.x,t.base,t.h/7,'#34301F',0.5);
+    FY.spruce(cx,{x:t.x,base:t.base,h:t.h,seed:t.seed,col:'#26302A',rim:'#EEF1EE',rimA:0.45});
+  });
+
+  /* 3. meltwater: pools that mirror the sky and the spruce, 2 px ripple */
+  const up=document.createElement('canvas');up.width=2160;up.height=2700;up.getContext('2d').drawImage(cv,0,0);
+  const pools=[];
+  for(let k=0;k<34;k++){ const y=850+Math.pow(R(),0.7)*500, d=FY.depth(y);
+    pools.push({x:R()*W,y:y,rx:FY.px(1.6+R()*3.2,d),ry:FY.px(0.5+R()*0.9,d)*0.32}); }
+  pools.push({x:330,y:1250,rx:420,ry:120},{x:560,y:1120,rx:260,ry:40},{x:160,y:1080,rx:200,ry:30});
+  function poolPath(c){ c.beginPath(); pools.forEach((p,i)=>{
+    for(let a=0;a<=28;a++){const t=a/28*6.2832, rr=1+0.22*AK.simplex2(Math.cos(t)*1.3+i*3.1,Math.sin(t)*1.3);
+      const px=p.x+Math.cos(t)*p.rx*rr, py=p.y+Math.sin(t)*p.ry*rr; if(a===0) c.moveTo(px,py); else c.lineTo(px,py);} c.closePath(); }); }
+  // a soft dark wet margin under the union of the pools, then the mirror inside it
+  cx.save();cx.filter='blur(10px)';cx.fillStyle='rgba(44,50,40,0.75)';poolPath(cx);cx.fill();cx.restore();
+  cx.save();poolPath(cx);cx.clip();
+  for(let y=800;y<H;y+=0.5){
+    const src=2*790-y, dx=2*Math.sin(y*0.08*6.2832/6+AK.simplex2(y*0.02,9)*2);
+    if(src<0) continue;
+    cx.drawImage(up,0,src*2,2160,1,dx,y,W,0.5);
+  }
+  cx.globalCompositeOperation='multiply';cx.fillStyle=FY.rgba('#4F6F7A',0.55);cx.fillRect(0,800,W,H-800);
+  cx.globalCompositeOperation='source-over';
+  g=cx.createLinearGradient(0,820,0,H);g.addColorStop(0,'rgba(40,56,62,0)');g.addColorStop(1,'rgba(28,40,46,0.45)');
+  cx.fillStyle=g;cx.fillRect(0,800,W,H-800);
+  // sky glints on the ripple
+  for(let k=0;k<420;k++){const y=830+R()*520, x=R()*W, L=FY.px(0.25,FY.depth(y))*(0.6+R());
+    cx.fillStyle=FY.rgba('#E6ECEC',0.25+0.35*R());cx.fillRect(x,y,L,0.6);}
+  cx.restore();
+
+  /* 4. the tussock cluster on straw pedestals, far to near, reflections first */
+  const TUS=[];
+  [[90,1040,0.8],[200,1012,0.7],[300,1046,0.9],[420,1020,0.75],[505,1058,0.85],[150,1120,1.0],[350,1140,1.1],[470,1176,1.0],
+   [250,1236,1.25],[70,1262,1.3],[430,1300,1.45]].forEach(([x,y,s],i)=>TUS.push({x,y,s,i}));
+  TUS.sort((a,b)=>a.y-b.y);
+  TUS.forEach(t=>tussock(cx,t,true));
+  TUS.forEach(t=>tussock(cx,t,false));
+
+  /* 5. hand-ink arrows (thaw up, refreeze back down), before the grade */
+  inkArrow(cx,[[762,1176],[770,1110],[760,1034]],'up');
+  inkArrow(cx,[[896,1016],[906,1092],[898,1170]],'down');
+
+  /* 6. grade, then the gold wedge from 01, its arc closing here */
+  AKPOST.grade(cx,{w:W,h:H,exposure:0.0,saturation:1.02,contrast:1.06,filmic:true,
+    lift:[0.01,0.012,0.016],gain:[1.0,1.0,0.99],vignette:0.12,grain:{amount:0.03,size:1,seed:SEED},dither:true,sharpen:0.25});
+    // the fill carries 01's 0.45 in at the cut and eases to 0.3 at the arc, so the tussocks keep their straw
+  cx.save();cx.beginPath();cx.moveTo(VX,VY);cx.lineTo(VX+RAD,VY);cx.arc(VX,VY,RAD,0,-0.12,true);cx.closePath();
+  const fg=cx.createLinearGradient(0,0,716,0);fg.addColorStop(0,FY.rgba('#FFC72C',0.45));fg.addColorStop(1,FY.rgba('#FFC72C',0.30));
+  cx.fillStyle=fg;cx.fill();cx.restore();
+  const wg=FY.wedge(cx,{vx:VX,vy:VY,r:RAD,ang:0.12,fill:0,edge:2,ray:'#13201B',taper:[3,4]});
+  // round-cap dot leader from the label to the arc's midpoint
+  const MID=[VX+RAD*Math.cos(0.06),VY-RAD*Math.sin(0.06)];
+  const lab=document.getElementById('arcLab').getBoundingClientRect();
+  const L0=[lab.left+8,lab.bottom+4];
+  cx.fillStyle='#13201B';
+  for(let k=0;k<=8;k++){const u=k/8;cx.beginPath();cx.arc(L0[0]+(MID[0]-L0[0])*u,L0[1]+(MID[1]-L0[1])*u,1.5,0,6.2832);cx.fill();}
+  AK.grainOn(document.getElementById('grain'),{size:280,strength:44,seed:SEED+2});
+
+  window.__akAssert=[
+    {what:"the arc closes 01's wedge at the true 0.12 radians",expect:0.12,actual:wg.actual,tol:0.0005,unit:"rad",at:[MID[0],MID[1]],r:12},
+    {what:"the arc lands on 02 at local x 704 to 716",expect:716,actual:Math.round(wg.lower[0]),tol:1,unit:"px"}
+  ];
+  window.__akLeaders=[{target:"the gold arc's midpoint",at:MID,to:MID,from:L0,label:"0.12 RADIANS"}];
+  window.__akMotifs=[{what:"the gold wedge arriving from 01",rect:[200,1000,500,180]},
+                     {what:"the cotton-grass tussock cluster",rect:[40,980,500,360]}];
+})();
+
+function contact(cx,x,y,w,col,a){
+  cx.save();cx.translate(x+w*0.08,y+1);cx.scale(1,0.2);
+  const g=cx.createRadialGradient(0,0,0,0,0,w);g.addColorStop(0,FY.rgba(col,a));g.addColorStop(0.5,FY.rgba(col,a*0.55));g.addColorStop(1,FY.rgba(col,0));
+  cx.fillStyle=g;cx.beginPath();cx.arc(0,0,w,0,6.2832);cx.fill();cx.restore();
+}
+/* ONE COTTON-GRASS TUSSOCK. The pedestal first, a filled mass of dead leaf
+   bases (straw lit on top, lee below), then last year's splayed leaves as
+   filled tapered ribbons, then new green shoots at the crown. With refl=true
+   it draws only the broken, darkened reflection and the waterline ring. */
+function tussock(cx,t,refl){
+  const R=AK.rng(20261225+t.i*131), s=t.s;
+  const pw=52*s, ph=46*s, x=t.x, y=t.y;          // pedestal half-width and height
+  const crownY=y-ph;
+  function pedestal(c,flip){
+    c.beginPath();
+    c.moveTo(x-pw*0.62,y);
+    c.bezierCurveTo(x-pw*0.8,y-ph*0.35,x-pw*1.12,crownY+ph*0.35,x-pw*0.92,crownY+ph*0.08);
+    c.bezierCurveTo(x-pw*0.6,crownY-ph*0.3,x+pw*0.6,crownY-ph*0.3,x+pw*0.92,crownY+ph*0.08);
+    c.bezierCurveTo(x+pw*1.12,crownY+ph*0.35,x+pw*0.8,y-ph*0.35,x+pw*0.62,y);
+    c.closePath();
+  }
+  const leaves=[];
+  for(let k=0;k<Math.round(46*s);k++){
+    const bx=x+(R()-0.5)*pw*1.4, a=-Math.PI/2+(R()-0.5)*2.6, L=(40+R()*55)*s;
+    leaves.push({bx,a,L,w:(1.2+R()*1.6)*s,col:R()<0.7?(R()<0.5?'#C9B37A':'#A8925C'):'#7C6C48'});
+  }
+  if(refl){
+    cx.save();cx.translate(0,2*y);cx.scale(1,-1);cx.globalAlpha=0.55;
+    pedestal(cx);cx.fillStyle='#3E3A2C';cx.fill();
+    leaves.forEach(l=>ribbon(cx,l,crownY,'#4A4434',(R()-0.5)*2));
+    cx.restore();
+    // waterline ring
+    cx.strokeStyle='rgba(42,52,56,0.7)';cx.lineWidth=3;cx.beginPath();cx.ellipse(x,y+1,pw*0.86,pw*0.13,0,0,6.2832);cx.stroke();
+    return;
+  }
+  // pedestal: straw lit on top, lee below, dead leaf bases as vertical striae
+  pedestal(cx);
+  const g=cx.createLinearGradient(0,crownY-ph*0.2,0,y);
+  g.addColorStop(0,'#C8B27A');g.addColorStop(0.35,'#9C8656');g.addColorStop(1,'#5E5236');
+  cx.fillStyle=g;cx.fill();
+  cx.save();pedestal(cx);cx.clip();
+  for(let k=0;k<Math.round(60*s);k++){const sx=x-pw+R()*pw*2, sy=crownY+R()*ph*0.5, ey=sy+ph*(0.25+0.4*R());
+    cx.strokeStyle=R()<0.5?'rgba(80,68,44,0.30)':'rgba(214,196,140,0.25)';cx.lineWidth=0.7*s;
+    cx.beginPath();cx.moveTo(sx,sy);cx.quadraticCurveTo(sx+(sx-x)*0.2,(sy+ey)/2,sx+(sx-x)*0.12,ey);cx.stroke();}
+  // the lit crown cap and the camera-side lee, a modelled cushion
+  const cap=cx.createRadialGradient(x-pw*0.2,crownY,2,x,crownY+ph*0.2,pw*1.1);
+  cap.addColorStop(0,'rgba(226,208,150,0.55)');cap.addColorStop(0.5,'rgba(200,180,120,0.12)');cap.addColorStop(1,'rgba(60,50,30,0.25)');
+  cx.fillStyle=cap;cx.fillRect(x-pw*1.2,crownY-ph*0.3,pw*2.4,ph*1.4);
+  // wet dark band at the waterline
+  const wb=cx.createLinearGradient(0,y-ph*0.22,0,y);wb.addColorStop(0,'rgba(40,40,30,0)');wb.addColorStop(1,'rgba(36,38,30,0.75)');
+  cx.fillStyle=wb;cx.fillRect(x-pw*1.2,y-ph*0.25,pw*2.4,ph*0.26);
+  cx.restore();
+  // splayed leaves, back to front
+  leaves.forEach(l=>ribbon(cx,l,crownY,l.col,0));
+  // new green shoots at the crown
+  for(let k=0;k<Math.round(16*s);k++){const bx=x+(R()-0.5)*pw*0.9, L=(14+R()*22)*s;
+    ribbon(cx,{bx,a:-Math.PI/2+(R()-0.5)*0.7,L,w:1.1*s},crownY+2,R()<0.5?'#6E8A44':'#5E7A3E',0);}
+}
+function ribbon(cx,l,y0,col,jit){
+  // a filled tapered leaf that arches over and droops at its tip
+  const ex=l.bx+Math.cos(l.a)*l.L, ey=y0+Math.sin(l.a)*l.L*0.7+l.L*0.38+jit;
+  const cxp=l.bx+Math.cos(l.a)*l.L*0.45, cyp=y0+Math.sin(l.a)*l.L*0.9;
+  const nx=l.w;
+  cx.beginPath();cx.moveTo(l.bx-nx,y0);cx.quadraticCurveTo(cxp-nx*0.6,cyp,ex,ey);cx.quadraticCurveTo(cxp+nx*0.6,cyp,l.bx+nx,y0);cx.closePath();
+  cx.fillStyle=col;cx.fill();
+}
+/* a hand-ink arrow: a tapered ribbon along the points with a filled head and a
+   4 px dot terminal at its tail */
+function inkArrow(cx,p,dir){
+  cx.fillStyle='#13201B';
+  cx.beginPath();cx.arc(p[0][0],p[0][1],2.4,0,6.2832);cx.fill();
+  const n=24, pts=[];
+  for(let i=0;i<=n;i++){const u=i/n, a=(1-u)*(1-u), b=2*(1-u)*u, c=u*u;
+    pts.push([a*p[0][0]+b*p[1][0]+c*p[2][0],a*p[0][1]+b*p[1][1]+c*p[2][1]]);}
+  const L=[],Rr=[];
+  pts.forEach((q,i)=>{const j=Math.min(n,i+1),k=Math.max(0,i-1),dx=pts[j][0]-pts[k][0],dy=pts[j][1]-pts[k][1],l=Math.hypot(dx,dy);
+    const w=0.9+1.3*Math.sin(Math.PI*i/n);L.push([q[0]-dy/l*w,q[1]+dx/l*w]);Rr.push([q[0]+dy/l*w,q[1]-dx/l*w]);});
+  cx.beginPath();L.forEach((q,i)=>i?cx.lineTo(q[0],q[1]):cx.moveTo(q[0],q[1]));Rr.reverse().forEach(q=>cx.lineTo(q[0],q[1]));cx.closePath();cx.fill();
+  const e=pts[n], f=pts[n-3], ang=Math.atan2(e[1]-f[1],e[0]-f[0]);
+  cx.beginPath();cx.moveTo(e[0]+Math.cos(ang)*9,e[1]+Math.sin(ang)*9);
+  cx.lineTo(e[0]+Math.cos(ang+2.5)*10,e[1]+Math.sin(ang+2.5)*10);cx.lineTo(e[0]+Math.cos(ang-2.5)*10,e[1]+Math.sin(ang-2.5)*10);cx.closePath();cx.fill();
+}
+</script>
+</body></html>

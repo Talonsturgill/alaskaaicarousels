@@ -1,0 +1,520 @@
+{
+  "post_copy": "Spring thaw, up 0.12 radians. Autumn refreeze, back down. The phase of the ground's own noise near Fairbanks, read by a seismic array.\n\nBreakup. The paper calls it geometric phase. It rises with the thaw.\n\nSummer. Elizabeth Whitney and Falk Huettmann of UAF's EWHALE Lab are two of 11 authors.\n\nFreeze-up. Refreezing takes it back down. The authors attribute about 0.06 radians to shifts in where the noise comes from. They point to changes in the ground as the larger cause.\n\nFirst dark. The permafrost paper came out December 20th. Its abstract names no machine learning.\n\nThe slides follow a black spruce muskeg through the seasons, each angle drawn true on its own wedge, then a field card of the record.\n\nThe network is set to run until September 2027. Is about 15 months from one array enough to trust as a reading of the ground?\n\n#Permafrost #Seismology #FairbanksAlaska",
+  "hook_chars": 134,
+  "total_chars": 877,
+  "hashtags": [
+    "#Permafrost",
+    "#Seismology",
+    "#FairbanksAlaska"
+  ],
+  "caption_meta": {
+    "opening_move": "TIMELINE COLLAPSE",
+    "structure": "NEW: THE FIELD YEAR",
+    "closing_move": "SUFFICIENCY TEST",
+    "hook_type": "then and now in two seasons, with the number at word 4 and the subject named in the same line",
+    "first_8_words": "Spring thaw, up 0.12 radians. Autumn refreeze, back"
+  },
+  "deck_summary_line": "The slides follow a black spruce muskeg through the seasons, each angle drawn true on its own wedge, then a field card of the record.",
+  "first_comment": "Sources, primary first\nJournal of Vibration and Acoustics (ASME/Wiley), Crossref record, \"A Seismic Deployment in Central Alaska to Investigate Permafrost Habitat Dynamics Using Geometric Phase Sensing\", published online December 20th, 2026, network run by the University of Arizona's NewFoS center https://api.crossref.org/works/10.1002/jova.70011\narXiv, preprint, not peer reviewed, \"Hearing the forest for the trees\", posted February 10th, 2026, background for slides 5 and 6 https://arxiv.org/abs/2602.18485\nEvery story in this series, with its sources and live deadlines, sits at https://alaskaaihq.com\nIf you work on Interior permafrost or seismic monitoring, add the context the abstract leaves out below.",
+  "document_title": "Fairbanks Permafrost, Heard in 15 Months of Seismic Noise",
+  "search_title": "Fairbanks Seismic Array Tracks Permafrost Thaw",
+  "search_description": "Researchers report a Fairbanks seismic array heard the ground's geometric phase rise and fall 0.12 radians through spring thaw and autumn refreeze.",
+  "instagram_caption": "0.12 radians up in the spring thaw, back down in the autumn refreeze. That is the phase of the ground's own noise near Fairbanks, heard by a seismic array over about 15 months. The paper's abstract names no machine learning.\n#Permafrost #Seismology #FairbanksAlaska",
+  "voice": false,
+  "slide_copy_corrections": [
+    {
+      "slide": 6,
+      "field": "row Machine learning value",
+      "was": "None in the abstract. A February 10th preprint, not peer reviewed, used it on forest cover.",
+      "now": "None in the abstract. A February 10th preprint, not peer reviewed, used it on forests.",
+      "why": "Storyboard risk flag says row 7 runs three lines at 32 px in a 600 px measure. This cuts it toward two lines and keeps the claim wording and both checklist phrases ('None in the abstract', 'not peer reviewed'). Slide 05 still carries 'forest cover' in the same frame as the 86 percent (C06 note, C07)."
+    }
+  ],
+  "aftercare": [
+    "Post this draft when it suits your cadence. Drafts arrive every day and you decide when each one goes out. Tuesday to Thursday, 8 to 11am AKT, are the strongest slots, so the next is Tuesday, December 29th.",
+    "Paste the sources comment within 60 seconds of posting, raw URLs included.",
+    "Reply to every comment in the first 90 minutes.",
+    "After 48 hours, note saves and comments in the run ledger."
+  ],
+  "claims_used": [
+    "C01",
+    "C02",
+    "C03",
+    "C04",
+    "C05",
+    "C06",
+    "C07"
+  ],
+  "notes": "post_copy is caption.txt byte for byte with no trailing newline. I hand-counted it at 877 chars, which matches caption_check's 877, and the hook at 134. The caption is unchanged and I found no factual error. One soft point for the showrunner: the closer says 'from one array', but the claims say 'array' and 'seismic deployment' and never count the arrays. It reads as an inference, not a misstatement. Slides 02 to 05 sit within 25 to 50 words of body copy. The slide 05 breather runs 34 words with its headline, which the storyboard already flags and accepts. C07 is cited in the first comment only because slides 05 and 06 use it. It is labelled as a preprint, not peer reviewed. No music credit block was added, as the brief says. The network is credited to the University of Arizona's NewFoS center. Nothing claims AI in the December 20th paper. The main session saves this to /home/user/alaskaaicarousels/out/2026-12-25/copywriter.json.",
+  "slides": [
+    {
+      "n": 1,
+      "beat": "cover",
+      "kicker": "",
+      "headline": "0.12 radians",
+      "body": "Fairbanks ground, heard thawing and refreezing in its own noise.",
+      "labels": [
+        "REPRESENTATIVE GROUND. STATIONS NOT SHOWN.",
+        "01 / 07",
+        "alaskaaihq.com"
+      ],
+      "claim_ids": [
+        "C02",
+        "C03"
+      ],
+      "lines": [
+        {
+          "text": "0.12",
+          "claim_ids": [
+            "C03"
+          ]
+        },
+        {
+          "text": "radians",
+          "claim_ids": [
+            "C03"
+          ]
+        },
+        {
+          "text": "Fairbanks ground, heard thawing and refreezing in its own noise.",
+          "claim_ids": [
+            "C02",
+            "C03"
+          ]
+        },
+        {
+          "text": "REPRESENTATIVE GROUND. STATIONS NOT SHOWN.",
+          "claim_ids": []
+        },
+        {
+          "text": "01 / 07",
+          "claim_ids": []
+        },
+        {
+          "text": "alaskaaihq.com",
+          "claim_ids": []
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "beat": "payoff",
+      "kicker": "BREAKUP",
+      "headline": "Up 0.12 in the thaw. Down 0.12 in the refreeze.",
+      "body": "The Journal of Vibration and Acoustics published the study on December 20th. A seismic array near Fairbanks recorded about 15 months of continuous ambient noise. Its geometric phase rose about 0.12 radians in the spring thaw and fell by about as much in the autumn refreeze.",
+      "labels": [
+        "0.12 RADIANS",
+        "thaw",
+        "refreeze",
+        "02 / 07",
+        "alaskaaihq.com"
+      ],
+      "claim_ids": [
+        "C01",
+        "C02",
+        "C03"
+      ],
+      "lines": [
+        {
+          "text": "BREAKUP",
+          "claim_ids": []
+        },
+        {
+          "text": "Up 0.12 in the thaw. Down 0.12 in the refreeze.",
+          "claim_ids": [
+            "C03"
+          ]
+        },
+        {
+          "text": "The Journal of Vibration and Acoustics published the study on December 20th. A seismic array near Fairbanks recorded about 15 months of continuous ambient noise. Its geometric phase rose about 0.12 radians in the spring thaw and fell by about as much in the autumn refreeze.",
+          "claim_ids": [
+            "C01",
+            "C02",
+            "C03"
+          ]
+        },
+        {
+          "text": "0.12 RADIANS",
+          "claim_ids": [
+            "C03"
+          ]
+        },
+        {
+          "text": "thaw",
+          "claim_ids": [
+            "C03"
+          ]
+        },
+        {
+          "text": "refreeze",
+          "claim_ids": [
+            "C03"
+          ]
+        },
+        {
+          "text": "02 / 07",
+          "claim_ids": []
+        },
+        {
+          "text": "alaskaaihq.com",
+          "claim_ids": []
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "beat": "method",
+      "kicker": "SUMMER",
+      "headline": "The array just listened, for about 15 months.",
+      "body": "It recorded the ground's ambient seismic noise continuously and tracked one quantity in it, the geometric phase. Two of the paper's 11 authors work at UAF's EWHALE Lab.",
+      "labels": [
+        "0.12 RADIANS",
+        "03 / 07",
+        "alaskaaihq.com"
+      ],
+      "claim_ids": [
+        "C01",
+        "C02",
+        "C03",
+        "C06"
+      ],
+      "lines": [
+        {
+          "text": "SUMMER",
+          "claim_ids": []
+        },
+        {
+          "text": "The array just listened, for about 15 months.",
+          "claim_ids": [
+            "C02"
+          ]
+        },
+        {
+          "text": "It recorded the ground's ambient seismic noise continuously and tracked one quantity in it, the geometric phase. Two of the paper's 11 authors work at UAF's EWHALE Lab.",
+          "claim_ids": [
+            "C01",
+            "C02",
+            "C03",
+            "C06"
+          ]
+        },
+        {
+          "text": "0.12 RADIANS",
+          "claim_ids": [
+            "C03"
+          ]
+        },
+        {
+          "text": "03 / 07",
+          "claim_ids": []
+        },
+        {
+          "text": "alaskaaihq.com",
+          "claim_ids": []
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "beat": "doubt",
+      "kicker": "LATE SUMMER",
+      "headline": "Is it the ground, or the noise?",
+      "body": "Noise sources shift with the seasons too. The authors attribute about 0.06 radians to seasonal changes in the direction the noise comes from. They point to changes in the ground as the larger cause.",
+      "labels": [
+        "0.12 RADIANS, THE SEASONAL SWING",
+        "0.06 RADIANS, AS THE AUTHORS ATTRIBUTE IT",
+        "TWO FIGURES FROM THE PAPER, NOT ONE SPLIT",
+        "04 / 07",
+        "alaskaaihq.com"
+      ],
+      "claim_ids": [
+        "C03",
+        "C04"
+      ],
+      "lines": [
+        {
+          "text": "LATE SUMMER",
+          "claim_ids": []
+        },
+        {
+          "text": "Is it the ground, or the noise?",
+          "claim_ids": [
+            "C04"
+          ]
+        },
+        {
+          "text": "Noise sources shift with the seasons too. The authors attribute about 0.06 radians to seasonal changes in the direction the noise comes from. They point to changes in the ground as the larger cause.",
+          "claim_ids": [
+            "C04"
+          ]
+        },
+        {
+          "text": "0.12 RADIANS, THE SEASONAL SWING",
+          "claim_ids": [
+            "C03"
+          ]
+        },
+        {
+          "text": "0.06 RADIANS, AS THE AUTHORS ATTRIBUTE IT",
+          "claim_ids": [
+            "C04"
+          ]
+        },
+        {
+          "text": "TWO FIGURES FROM THE PAPER, NOT ONE SPLIT",
+          "claim_ids": [
+            "C03",
+            "C04"
+          ]
+        },
+        {
+          "text": "04 / 07",
+          "claim_ids": []
+        },
+        {
+          "text": "alaskaaihq.com",
+          "claim_ids": []
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "beat": "breather",
+      "kicker": "FREEZE-UP",
+      "headline": "The paper's abstract names no machine learning.",
+      "body": "An overlapping team's February 10th preprint, not peer reviewed, did use it. It sorted Alaska seismic noise by forest cover at 86 percent accuracy. Forests, not thaw.",
+      "labels": [
+        "BACKGROUND. PREPRINT, NOT PEER REVIEWED.",
+        "05 / 07",
+        "alaskaaihq.com"
+      ],
+      "claim_ids": [
+        "C01",
+        "C06",
+        "C07"
+      ],
+      "lines": [
+        {
+          "text": "FREEZE-UP",
+          "claim_ids": []
+        },
+        {
+          "text": "The paper's abstract names no machine learning.",
+          "claim_ids": [
+            "C01",
+            "C06"
+          ]
+        },
+        {
+          "text": "An overlapping team's February 10th preprint, not peer reviewed, did use it. It sorted Alaska seismic noise by forest cover at 86 percent accuracy. Forests, not thaw.",
+          "claim_ids": [
+            "C07"
+          ]
+        },
+        {
+          "text": "BACKGROUND. PREPRINT, NOT PEER REVIEWED.",
+          "claim_ids": [
+            "C07"
+          ]
+        },
+        {
+          "text": "05 / 07",
+          "claim_ids": []
+        },
+        {
+          "text": "alaskaaihq.com",
+          "claim_ids": []
+        }
+      ],
+      "breather": true
+    },
+    {
+      "n": 6,
+      "beat": "keepable",
+      "kicker": "",
+      "headline": "The field record, on one card.",
+      "body": "",
+      "labels": [
+        "Published",
+        "December 20th, Journal of Vibration and Acoustics",
+        "Recording",
+        "about 15 months of continuous ambient noise",
+        "Seasonal swing",
+        "about 0.12 radians, up in thaw, down in refreeze",
+        "Noise direction",
+        "about 0.06 radians, as the authors attribute it",
+        "Running until",
+        "September 2027",
+        "Authors",
+        "11, two at UAF's EWHALE Lab",
+        "Machine learning",
+        "None in the abstract. A February 10th preprint, not peer reviewed, used it on forests.",
+        "Fairbanks shown. Station positions not in the record.",
+        "REPRESENTATIVE GROUND. SEASONS IN ORDER, NOT A CALENDAR.",
+        "06 / 07",
+        "alaskaaihq.com"
+      ],
+      "claim_ids": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06",
+        "C07"
+      ],
+      "lines": [
+        {
+          "text": "The field record, on one card.",
+          "claim_ids": []
+        },
+        {
+          "text": "Published",
+          "claim_ids": [
+            "C01"
+          ]
+        },
+        {
+          "text": "December 20th, Journal of Vibration and Acoustics",
+          "claim_ids": [
+            "C01"
+          ]
+        },
+        {
+          "text": "Recording",
+          "claim_ids": [
+            "C02"
+          ]
+        },
+        {
+          "text": "about 15 months of continuous ambient noise",
+          "claim_ids": [
+            "C02"
+          ]
+        },
+        {
+          "text": "Seasonal swing",
+          "claim_ids": [
+            "C03"
+          ]
+        },
+        {
+          "text": "about 0.12 radians, up in thaw, down in refreeze",
+          "claim_ids": [
+            "C03"
+          ]
+        },
+        {
+          "text": "Noise direction",
+          "claim_ids": [
+            "C04"
+          ]
+        },
+        {
+          "text": "about 0.06 radians, as the authors attribute it",
+          "claim_ids": [
+            "C04"
+          ]
+        },
+        {
+          "text": "Running until",
+          "claim_ids": [
+            "C05"
+          ]
+        },
+        {
+          "text": "September 2027",
+          "claim_ids": [
+            "C05"
+          ]
+        },
+        {
+          "text": "Authors",
+          "claim_ids": [
+            "C06"
+          ]
+        },
+        {
+          "text": "11, two at UAF's EWHALE Lab",
+          "claim_ids": [
+            "C06"
+          ]
+        },
+        {
+          "text": "Machine learning",
+          "claim_ids": [
+            "C06",
+            "C07"
+          ]
+        },
+        {
+          "text": "None in the abstract. A February 10th preprint, not peer reviewed, used it on forests.",
+          "claim_ids": [
+            "C06",
+            "C07"
+          ]
+        },
+        {
+          "text": "Fairbanks shown. Station positions not in the record.",
+          "claim_ids": [
+            "C01"
+          ]
+        },
+        {
+          "text": "REPRESENTATIVE GROUND. SEASONS IN ORDER, NOT A CALENDAR.",
+          "claim_ids": []
+        },
+        {
+          "text": "06 / 07",
+          "claim_ids": []
+        },
+        {
+          "text": "alaskaaihq.com",
+          "claim_ids": []
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "beat": "close",
+      "kicker": "",
+      "headline": "Who in Alaska should be reading this record before September 2027?",
+      "body": "",
+      "labels": [
+        "SET TO RECORD UNTIL SEPTEMBER 2027",
+        "ALASKA.AI",
+        "07 / 07",
+        "alaskaaihq.com"
+      ],
+      "claim_ids": [
+        "C05"
+      ],
+      "lines": [
+        {
+          "text": "Who in Alaska should be reading this record before September 2027?",
+          "claim_ids": [
+            "C05"
+          ]
+        },
+        {
+          "text": "SET TO RECORD UNTIL SEPTEMBER 2027",
+          "claim_ids": [
+            "C05"
+          ]
+        },
+        {
+          "text": "ALASKA.AI",
+          "claim_ids": []
+        },
+        {
+          "text": "07 / 07",
+          "claim_ids": []
+        },
+        {
+          "text": "alaskaaihq.com",
+          "claim_ids": []
+        }
+      ]
+    }
+  ]
+}
