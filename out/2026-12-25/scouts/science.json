@@ -1,0 +1,194 @@
+{
+  "beat": "Science & climate (Beat B)",
+  "stories": [
+    {
+      "story_title": "A seismic array near Fairbanks hears permafrost thaw and refreeze: about 0.12 radians of phase shift over 15 months",
+      "summary_2_sentences": "A University of Arizona and UAF team (the NSF New Frontiers of Sound center) published on December 20th the results of a dense seismic deployment near Fairbanks. It used about 15 months of ambient seismic noise to follow freeze and thaw in permafrost, and it found a geometric phase change of about 0.12 rad during spring thaw and autumn refreeze, plus smaller short-term shifts after rain and meltwater soaked in.",
+      "why_it_matters_to_alaskans": "Interior roads, foundations and pipelines all sit on ground that freezes and thaws. A passive sensor network that listens to background noise instead of drilling boreholes could watch thaw continuously and cheaply, and the same group has already shown in an earlier paper that machine learning can classify Alaska ground cover from this kind of seismic noise.",
+      "the_numbers": [
+        {"value": "about 15 months", "what": "of ambient seismic noise recordings from the dense network near Fairbanks", "source_url": "https://api.crossref.org/works/10.1002/jova.70011"},
+        {"value": "about 0.12 rad", "what": "geometric phase change during spring thaw and autumn refreezing", "source_url": "https://api.crossref.org/works/10.1002/jova.70011"},
+        {"value": "about 0.06 rad", "what": "the share of the signal that beamforming and simulation put down to seasonal changes in noise-source direction, so changes in the ground itself dominate", "source_url": "https://api.crossref.org/works/10.1002/jova.70011"},
+        {"value": "September 2027", "what": "how long the network keeps operating", "source_url": "https://api.crossref.org/works/10.1002/jova.70011"},
+        {"value": "11", "what": "authors, two of them (Whitney, Huettmann) at UAF's Institute of Arctic Biology EWHALE Lab", "source_url": "https://api.crossref.org/works/10.1002/jova.70011"},
+        {"value": "86%", "what": "classification accuracy of the same group's supervised machine learning on Alaska seismic noise to detect forest cover (arXiv, February 10th: background context only)", "source_url": "https://arxiv.org/abs/2602.18485"}
+      ],
+      "visual_potential": "A seasonal phase curve: a year-long line that dips at thaw and rises at refreeze, with rain events as small ticks. Or a station grid near Fairbanks with paired cross-correlation lines between sensors. Timeline geometry, a 15-month band with a September 2027 end marker.",
+      "primary_event": {"kind": "publication", "date": "2026-12-20", "url": "https://doi.org/10.1002/jova.70011", "what": "Journal of Vibration and Acoustics publishes 'A Seismic Deployment in Central Alaska to Investigate Permafrost Habitat Dynamics Using Geometric Phase Sensing' online (Crossref published-online December 20th)"},
+      "new_development": null,
+      "sources": [
+        {"url": "https://api.crossref.org/works/10.1002/jova.70011", "outlet": "Crossref metadata for J. Vib. Acoust. (ASME/Wiley)", "pub_date": "2026-12-20", "author": "Bingxu Luo, Elizabeth Whitney, Susan Beck, Falk Huettmann, Pierre Deymier et al.", "primary_source": true},
+        {"url": "https://arxiv.org/abs/2602.18485", "outlet": "arXiv (background, the ML companion work)", "pub_date": "2026-02-10", "author": "Jiayang Wang, I-Tzu Huang, Bingxu Luo et al.", "primary_source": true}
+      ],
+      "confidence": "medium",
+      "is_in_window": true,
+      "background_context": false
+    },
+    {
+      "story_title": "NSF gives UAF $459,185 to watch the aurora's upper atmosphere with a three-site sensor network and Europe's EISCAT-3D radar",
+      "summary_2_sentences": "On December 21st the National Science Foundation awarded the University of Alaska Fairbanks $459,185 (award 2628482, aeronomy, funded through the EPSCoR line) for ground-based studies of how charged particles and neutral gas trade energy in the high-latitude upper atmosphere. PI Mark Conde and co-PIs Miguel Larsen, Donald Hampton and Kylee Branning will combine three TITAN-3D sites (Fabry-Perot Doppler spectrometers, two-color all-sky cameras, fluxgate magnetometers and GNSS receivers) with EISCAT-3D radar data from January 15th, 2027 to December 31st, 2029, and release an open multi-instrument dataset.",
+      "why_it_matters_to_alaskans": "Space weather disrupts GPS, HF radio and satellite links, and rural Alaska and its aviation lean on all three harder than anywhere else in the country. This keeps an instrument-building and data program in Fairbanks with federal money through 2029.",
+      "the_numbers": [
+        {"value": "$459,185", "what": "FY2027 obligation and estimated total, NSF award 2628482", "source_url": "https://api.nsf.gov/services/v1/awards/2628482.json"},
+        {"value": "3", "what": "TITAN-3D ground sites in the distributed observing array", "source_url": "https://api.nsf.gov/services/v1/awards/2628482.json"},
+        {"value": "4", "what": "instrument types: Fabry-Perot optical Doppler spectrometers, two-color low-light all-sky cameras, three-axis fluxgate magnetometers, GNSS receivers", "source_url": "https://api.nsf.gov/services/v1/awards/2628482.json"},
+        {"value": "January 15th, 2027 to December 31st, 2029", "what": "award period", "source_url": "https://api.nsf.gov/services/v1/awards/2628482.json"}
+      ],
+      "visual_potential": "Three site markers with all-sky camera circles overlapping a radar beam, a vertical slice of the atmosphere with ions and neutrals as two particle fields, a three-year timeline bar.",
+      "primary_event": {"kind": "award", "date": "2026-12-21", "url": "https://api.nsf.gov/services/v1/awards/2628482.json", "what": "NSF award 2628482 to UAF (initial amendment date December 21st), $459,185, Collaborative Research: Ground-based observational studies of ion-neutral coupling in the upper atmosphere"},
+      "new_development": null,
+      "sources": [
+        {"url": "https://api.nsf.gov/services/v1/awards/2628482.json", "outlet": "NSF Award API", "pub_date": "2026-12-21", "author": "National Science Foundation", "primary_source": true}
+      ],
+      "confidence": "high",
+      "is_in_window": true,
+      "background_context": false
+    },
+    {
+      "story_title": "A 20 TB, 2 km, hourly weather record of Alaska, built for grid planning and for training AI emulators",
+      "summary_2_sentences": "Earth System Science Data published on December 14th the Alaska Meteorology, Energy, and Transmission (MET) Toolkit, from the National Laboratory of the Rockies and NOAA's Global Systems Laboratory. It repackages NOAA's HRRR-Alaska forecast archive into a continuous hourly record for 2019 to 2025 on a 2 km grid, with wind and temperature from 10 to 500 m. The record is about 20 TB, is free on AWS under CC BY 4.0 and is DOE-funded, and the authors pitch it for power system planning, microgrids and training ML emulators and downscaling models.",
+      "why_it_matters_to_alaskans": "Islanded microgrids and off-grid villages plan wind, heat and load with almost no local weather data. This hands utilities, AEA, UAF and anyone siting turbines or data centers a validated, analysis-ready weather record for the whole state, and it beat ERA5 at coastal and inland sites.",
+      "the_numbers": [
+        {"value": "about 20 TB", "what": "dataset size, as annual HDF5 files on AWS (s3://nrel-pds-wtk/met_toolkit/alaska/)", "source_url": "https://essd.copernicus.org/articles/18/9607/2026/"},
+        {"value": "2 km", "what": "grid spacing (source model 3 km, effective resolution closer to about 20 km by the authors' own account)", "source_url": "https://essd.copernicus.org/articles/18/9607/2026/"},
+        {"value": "2019 to 2025", "what": "hourly coverage", "source_url": "https://essd.copernicus.org/articles/18/9607/2026/"},
+        {"value": "10 to 500 m", "what": "fixed heights above ground for wind speed, direction and temperature", "source_url": "https://essd.copernicus.org/articles/18/9607/2026/"},
+        {"value": "more than 150", "what": "in situ validation sites (NDBC, USCRN, ARM North Slope lidar)", "source_url": "https://essd.copernicus.org/articles/18/9607/2026/"}
+      ],
+      "visual_potential": "A statewide 2 km grid as a fine mesh over Alaska, a vertical stack of height levels from 10 to 500 m, a block for 20 TB against the 150 validation points scattered on the map.",
+      "primary_event": {"kind": "publication", "date": "2026-12-14", "url": "https://essd.copernicus.org/articles/18/9607/2026/", "what": "ESSD publishes 'The Alaska Meteorology, Energy, and Transmission (MET) Toolkit dataset' (accepted December 8th, published December 14th); data DOI 10.25984/3441605"},
+      "new_development": null,
+      "sources": [
+        {"url": "https://essd.copernicus.org/articles/18/9607/2026/", "outlet": "Earth System Science Data (Copernicus)", "pub_date": "2026-12-14", "author": "Nicola Bodini, Grant Buster, David D. Turner", "primary_source": true}
+      ],
+      "confidence": "high",
+      "is_in_window": true,
+      "background_context": false
+    },
+    {
+      "story_title": "Machine learning on 27 years of Bering Sea trawl data: flounder density in water of 4 C or warmer went from 4.2% to 59.8%",
+      "summary_2_sentences": "A Frontiers in Ecology and Evolution paper published December 16th applied 16 regression families (gradient boosting, ExtraTrees, a neural network, a GLM), explained with TreeSHAP, to eastern Bering Sea bottom-trawl records of arrowtooth flounder from 1993 to 2019. Mean bottom temperature at 118 recurrent stations rose 1.64 C between 2007-2013 and 2014-2019, and the predicted share of flounder density in water of 4 C or warmer jumped from 4.2% to 59.8% as the fish moved shallower.",
+      "why_it_matters_to_alaskans": "Arrowtooth flounder are a large predator of juvenile pollock, the Bering Sea's biggest fishery. The study also shows explainable AI being run on U.S. survey data by researchers outside Alaska, all from Chinese institutions, with honest caveats: the gain from the best model was small and uncertain.",
+      "the_numbers": [
+        {"value": "1.64 C", "what": "rise in mean measured bottom temperature at 118 stations, from 2.06 C (2007-2013) to 3.70 C (2014-2019)", "source_url": "https://www.frontiersin.org/journals/ecology-and-evolution/articles/10.3389/fevo.2026.2017826/full"},
+        {"value": "4.2% to 59.8%", "what": "predicted share of density in the 4 C or warmer class", "source_url": "https://www.frontiersin.org/journals/ecology-and-evolution/articles/10.3389/fevo.2026.2017826/full"},
+        {"value": "3,795", "what": "positive arrowtooth flounder records from 269 stations, June to August, 1993 to 2019", "source_url": "https://www.frontiersin.org/journals/ecology-and-evolution/articles/10.3389/fevo.2026.2017826/full"},
+        {"value": "16", "what": "regression model families compared", "source_url": "https://www.frontiersin.org/journals/ecology-and-evolution/articles/10.3389/fevo.2026.2017826/full"},
+        {"value": "0.501 vs 0.492", "what": "pooled R-squared of the hybrid vs the ExtraTrees anchor (95% interval of the gain -0.051 to 0.040)", "source_url": "https://www.frontiersin.org/journals/ecology-and-evolution/articles/10.3389/fevo.2026.2017826/full"},
+        {"value": "66.4%", "what": "share of attribution from depth, bottom temperature and preceding spring temperature in 2014-2019", "source_url": "https://www.frontiersin.org/journals/ecology-and-evolution/articles/10.3389/fevo.2026.2017826/full"}
+      ],
+      "visual_potential": "A depth profile with flounder density shifting from the 140-175 m band up to 60-85 m, a two-bar comparison (4.2% vs 59.8%), and station dots on the eastern Bering shelf shaded by temperature.",
+      "primary_event": {"kind": "publication", "date": "2026-12-16", "url": "https://www.frontiersin.org/journals/ecology-and-evolution/articles/10.3389/fevo.2026.2017826/full", "what": "Frontiers in Ecology and Evolution publishes 'Explainable models describe changing concentration of positive arrowtooth flounder catch density during eastern Bering Sea warming'"},
+      "new_development": null,
+      "sources": [
+        {"url": "https://www.frontiersin.org/journals/ecology-and-evolution/articles/10.3389/fevo.2026.2017826/full", "outlet": "Frontiers in Ecology and Evolution", "pub_date": "2026-12-16", "author": "Peng Lian, Xindong Pan, Zhanxian Cui, Hui Zhang, Qingpeng Han, Jing Zhao", "primary_source": true}
+      ],
+      "confidence": "high",
+      "is_in_window": true,
+      "background_context": false
+    },
+    {
+      "story_title": "IARC: April to June heat-index days are rising 10 to 17 percent a decade, and early snowoff years held 56 to 95 percent of burned area",
+      "summary_2_sentences": "UAF's International Arctic Research Center (Lader, Coffey, Bhatt, Bieniek, Waigl) published on December 16th in Environmental Research: Climate a study of 1959-2025 ERA5 reanalysis, checked against the Alaska Large Fire Database. Fire-relevant drying is concentrated early in the season: vapor pressure deficit rose 4.84 to 5.34 percent a decade in April to June, and VPD correlates with annual area burned at up to 0.71.",
+      "why_it_matters_to_alaskans": "It moves the fire-danger clock earlier in the year. That bears on when crews, aircraft and smoke forecasts need to be ready, and it shows the existing drought indices were not designed for Alaska's fire environment.",
+      "the_numbers": [
+        {"value": "10.14% to 16.75% per decade", "what": "rise in April to June heat-index days (20 C or more)", "source_url": "https://iopscience.iop.org/article/10.1088/2752-5295/aecaf2"},
+        {"value": "4.84% to 5.34% per decade", "what": "rise in April to June vapor pressure deficit across the predictive service area groups", "source_url": "https://iopscience.iop.org/article/10.1088/2752-5295/aecaf2"},
+        {"value": "56% to 95%", "what": "share of historical area burned in early-snowoff years, by region", "source_url": "https://iopscience.iop.org/article/10.1088/2752-5295/aecaf2"},
+        {"value": "2 to 4 days per decade", "what": "how much earlier spring snowoff has come since 1959", "source_url": "https://iopscience.iop.org/article/10.1088/2752-5295/aecaf2"},
+        {"value": "0.37 to 0.71", "what": "correlation of full-season VPD with annual area burned", "source_url": "https://iopscience.iop.org/article/10.1088/2752-5295/aecaf2"}
+      ],
+      "visual_potential": "A season calendar with the fire-conducive window creeping earlier, five predictive-service-area regions on a map shaded by trend, and a 67-year timeline (1959-2025).",
+      "primary_event": {"kind": "publication", "date": "2026-12-16", "url": "https://iopscience.iop.org/article/10.1088/2752-5295/aecaf2", "what": "Environmental Research: Climate publishes 'Influences of warming on heat and drought indicators relevant to wildland fire in Alaska' (5, 045031)"},
+      "new_development": null,
+      "sources": [
+        {"url": "https://iopscience.iop.org/article/10.1088/2752-5295/aecaf2", "outlet": "Environmental Research: Climate (IOP)", "pub_date": "2026-12-16", "author": "Rick Lader, Jacob R. Coffey, Uma S. Bhatt, Peter A. Bieniek, Chris F. Waigl", "primary_source": true}
+      ],
+      "confidence": "high",
+      "is_in_window": true,
+      "background_context": false
+    },
+    {
+      "story_title": "An automated earthquake-alarm triage rule, tested on 540 days of Alaska Earthquake Center data, over-dismissed small quakes",
+      "summary_2_sentences": "A Sensors paper published December 15th froze a criteria-based seismic alarm triage rule and tested it on Alaska network station AK.CUT and three neighbors (29.4 to 642.7 km away) across 540 days and 17,126 episodes, from January 8th, 2024 to June 30th, 2025. Against analyst decisions in the USGS catalog, the full-weight rule dismissed 4.29% of confirmed episodes against 0.53% for the comparator, mostly events below M2, so the authors decline to claim it is reliable enough to run.",
+      "why_it_matters_to_alaskans": "Alaska's seismic network is sparse and stations drop out, so automating which alarms reach a human analyst is a real operational question. This is a documented case of an automated rule failing on Alaska data where it held elsewhere.",
+      "the_numbers": [
+        {"value": "17,126", "what": "alarm episodes in the Alaska test, 2,034 of them catalogue-associated", "source_url": "https://www.mdpi.com/1424-8220/26/24/7940"},
+        {"value": "540 days", "what": "Alaska test period, January 8th, 2024 to June 30th, 2025", "source_url": "https://www.mdpi.com/1424-8220/26/24/7940"},
+        {"value": "4.29% vs 0.53%", "what": "confirmed episodes dismissed by the full-weight rule vs the comparator", "source_url": "https://www.mdpi.com/1424-8220/26/24/7940"},
+        {"value": "9.65% vs 98.25%", "what": "rejected episodes alerted, full-weight rule vs classic coincidence", "source_url": "https://www.mdpi.com/1424-8220/26/24/7940"},
+        {"value": "29.4, 537.6, 642.7 km", "what": "distances from AK.CUT to neighbors L22K, COLD and E22K", "source_url": "https://www.mdpi.com/1424-8220/26/24/7940"}
+      ],
+      "visual_potential": "Four station nodes with distance-labeled edges (a network), and a funnel from 17,126 episodes to analyst escalations.",
+      "primary_event": {"kind": "publication", "date": "2026-12-15", "url": "https://www.mdpi.com/1424-8220/26/24/7940", "what": "Sensors 26(24), 7940 publishes 'Missing Versus Non-Confirming Neighbour Evidence in Sparse Seismic Alarm Triage: A Criteria-Governed Rule Tested at Kazakhstan and Alaska Stations'"},
+      "new_development": null,
+      "sources": [
+        {"url": "https://www.mdpi.com/1424-8220/26/24/7940", "outlet": "Sensors (MDPI)", "pub_date": "2026-12-15", "author": "Syrym Zhakypbekov, Artem Bykov, Ainagul Abzhanova et al.", "primary_source": true}
+      ],
+      "confidence": "medium",
+      "is_in_window": true,
+      "background_context": false
+    },
+    {
+      "story_title": "AOOS Alaska Marine Heatwave Tracker (background)",
+      "summary_2_sentences": "AOOS launched a marine heatwave resource page on December 7th, outside the window. The Beacon (Yereth Rosen) covered it on December 22nd, and the page's December 18th header says no marine heatwave conditions are active in Alaska waters; the eastern Gulf is above normal and the southern Bering below.",
+      "why_it_matters_to_alaskans": "Early warning for the kind of heatwaves that caused seabird die-offs and fishery collapses. It is a curated catalog, not a model, and carries no AI.",
+      "the_numbers": [
+        {"value": "1991-2020", "what": "baseline for the ACCAP status map", "source_url": "https://aoos.org/data-hub/data-products-and-portals/alaska-marine-heatwave-tracker/"}
+      ],
+      "visual_potential": "Five regional status tiles on a map of Alaska waters.",
+      "primary_event": null,
+      "new_development": null,
+      "sources": [
+        {"url": "https://aoos.org/new-webpage-brings-together-alaska-marine-heatwave-resources/", "outlet": "AOOS", "pub_date": "2026-12-07", "author": "AOOS", "primary_source": true},
+        {"url": "https://www.adn.com/alaska-news/science/2026/12/23/new-online-tool-tracks-surface-temperatures-in-alaska-ocean-waters/", "outlet": "Alaska Beacon via ADN", "pub_date": "2026-12-22", "author": "Yereth Rosen", "primary_source": false}
+      ],
+      "confidence": "medium",
+      "is_in_window": false,
+      "background_context": true
+    }
+  ],
+  "new_sources_to_consider": [
+    {"url": "https://api.crossref.org/works?query.bibliographic=Alaska&filter=from-online-pub-date:YYYY-MM-DD,until-online-pub-date:YYYY-MM-DD,type:journal-article&rows=80&select=DOI,title,container-title,published-online", "why": "Keyless dated sweep of every new journal article with Alaska in the title. It found four of tonight's six stories at zero search cost after WebSearch returned nothing dated December 2026. It belongs in keyless_primary_routes."},
+    {"url": "http://export.arxiv.org/api/query?search_query=all:Alaska&sortBy=submittedDate&sortOrder=descending&max_results=40", "why": "Keyless dated preprint sweep. It was thin tonight but surfaces ML papers on Alaska data (sonar fish counting, caribou detection, drone search and rescue)."},
+    {"url": "https://aoos.org/news/", "why": "Dated AOOS news index (gliders, ROVs, Backyard Buoys, IFCBs). It reads cleanly and is not in the science feed list."},
+    {"url": "https://www.fisheries.noaa.gov/news-and-announcements/news?oregion=Alaska", "why": "Dated NOAA Fisheries Alaska news listing that reads cleanly. The /region/alaska/news path returns 404."},
+    {"url": "https://arxiv.org/abs/2612.37961", "why": "Nilas, a generative sea ice forecast (British Antarctic Survey, December 22nd): 16-member, 15-day forecasts at 6.25 km, 29-57% CRPS gains. No Alaska waters named, so it is not a story, but it fits a future Bering and Chukchi shipping angle."}
+  ],
+  "searches_used": 13,
+  "queries": [
+    "Alaska ocean surface temperature marine heatwave online tool December 2026",
+    "Alaska Volcano Observatory December 2026",
+    "University of Alaska Fairbanks machine learning study December 2026",
+    "NSF award University of Alaska artificial intelligence December 2026",
+    "Alaska Native language AI model December 2026",
+    "Alaska permafrost study published December 2026",
+    "NOAA Alaska Fisheries Science Center feature December 2026 artificial intelligence",
+    "Alaska glacier sea ice satellite deep learning paper December 2026",
+    "USGS Alaska earthquake tsunami research release December 2026",
+    "\"Alaska\" AI wildfire OR permafrost OR \"sea ice\" model researchers announce December 21 2026",
+    "ACUASI drone UAF December 2026",
+    "EurekAlert Alaska study December 2026 machine learning Arctic",
+    "NOAA Alaska weather forecast AI model Arctic announcement December 2026"
+  ],
+  "feeds_read": [
+    "https://www.nomenugget.net/rss.xml",
+    "https://alaskaseagrant.org/feed/",
+    "https://www.ktoo.org/feed/",
+    "https://alaskabeacon.com/feed/",
+    "https://alaska-native-news.com/category/science/feed/",
+    "https://www.uaf.edu/news/"
+  ],
+  "nothing_new": null,
+  "dead_ends": [
+    "Primary set: I ran 13 of the 14 queries. Every WebSearch returned nothing dated December 2026, because the index lags, so I switched to keyless routes (NSF Award API, Federal Register API, Crossref, arXiv). Those produced every story here.",
+    "https://asme.onlinelibrary.wiley.com/doi/10.1002/jova.70011 returned 403. Authors, date and abstract were read from https://api.crossref.org/works/10.1002/jova.70011. The full paper is unread, and so is its funder (likely NSF, NewFoS STC).",
+    "https://alaskabeacon.com/2026/12/22/new-online-tool-tracks-surface-temperatures-in-alaska-ocean-waters/ returned 403. I read it through the ADN republication and the AOOS page instead.",
+    "https://www.fisheries.noaa.gov/region/alaska/news returned 404. The working route is /news-and-announcements/news?oregion=Alaska.",
+    "https://earthquake.alaska.edu/news returned 404, and https://dggs.alaska.gov/pubs/latest returned 404. No alternative was tried within budget.",
+    "The Federal Register Alaska sweep from December 11th onward had no science, AI or drone item on this beat. Fisheries TAC rules (2026-26058, 2026-26046) and Ketchikan and Juneau IHAs belong to Beat A.",
+    "NSF Award API, Alaska awardees, December 1st to 26th: one award only (2628482, used above).",
+    "Leads followed and dropped as out of window or off beat. Mercury and Yukon diet study, Nature Communications 10.1038/s41467-026-79288-w, published online November 27th per Crossref (outside 14 days). Backyard Buoys recap, December 10th (one day outside). AOOS Ocean Technology Day, December 16th: about 90 Anchorage students on gliders and ROVs, a student event and not a research action. UAF Chena River corridor, December 17th: drone LiDAR used, no AI, history piece. SeaBank natural capital report, released in September. S. 620 IHS veterinary bill with a USDA study of rabies vaccines for Arctic wildlife: House final passage reported December 22nd, congress.gov action not read, no AI stake, left for Beat C if wanted.",
+    "Hacker News not queried (sources.yaml measures it as empty for Alaska, one query maximum)."
+  ]
+}

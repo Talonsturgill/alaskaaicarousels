@@ -22,7 +22,7 @@
    "searches": 2
   },
   "research": {
-   "status": "in_progress",
+   "status": "done",
    "briefs": [
     "out/2026-12-25/briefs/2-scouts-scout-1.md",
     "out/2026-12-25/briefs/2-scouts-scout-2.md",
@@ -30,9 +30,24 @@
     "out/2026-12-25/briefs/2-scouts-scout-4.md",
     "out/2026-12-25/briefs/2-scouts-scout-5.md",
     "out/2026-12-25/briefs/2-scouts-scout-6.md"
+   ],
+   "artifacts": [
+    "out/2026-12-25/scouts/maritime.json",
+    "out/2026-12-25/scouts/science.json",
+    "out/2026-12-25/scouts/power.json",
+    "out/2026-12-25/scouts/policy.json",
+    "out/2026-12-25/scouts/field.json",
+    "out/2026-12-25/scouts/community.json",
+    "out/2026-12-25/findings_merged.json"
+   ],
+   "freshness_gate": "SCOUT GATE PASS (science FULL 6/4 lead-eligible 2; power FULL; community FULL; maritime, field, policy EMPTY_DECLARED); no THIN re-brief"
+  },
+  "claims": {
+   "status": "in_progress",
+   "briefs": [
+    "out/2026-12-25/briefs/3-claims-fact-checker-1.md"
    ]
   },
-  "claims": "pending",
   "docket": "pending",
   "gas_watch": "pending",
   "selection": "pending",

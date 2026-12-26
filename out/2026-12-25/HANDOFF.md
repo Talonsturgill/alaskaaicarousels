@@ -17,3 +17,9 @@
 - 3.7: collect hit live analytics rate limit after 42 reads, FB daily follows HTTP 429 (scored from stored). Scorecard in out/2026-12-25/view_scorecard.txt (carry into Phase 4/13). EXPLOIT day; follows 95/30d; best follows beat energy_data_centers 1.98x, then business_economy 1.40x; number hook; film/deck_reel beat deck_photos. Commit 810f12e (ledger/views/*, docs/views.json).
 - runs/2026-12-25/view_choices.json NOT yet written: Phase 4 writes it once the beat is picked.
 - 3.6 step 0a: CRON HEALTH: PASS, 9 scheduled workflows, 48 checks, no incidents (out/2026-12-25/cron_health.json, checked 2026-12-26T06:13Z). Still owed after 3.5: 0b gaswatch_health.py live audit, site build, site_signoff, gaswatch_pagecheck, LOOK, sign-off lines.
+## Phase 3.5 steps 0, 2 to 6 DONE (runner 4); step 1 and final site build OWED
+- Step 0 watch.json: bills HB259/SB250 match docket (closed, unchanged); 0 hearings (out of session); 29 candidates are the standing BASIS list plus 3 FR notices (AEA 2026-24651 already tracked on bradley-lake; DOE info collection and FERC rehearing denial off beat): nothing added. failed=[].
+- Step 2 worklist (budget 6) named only 3, none deferred or rotten: bradley-lake-dixon-diversion (FR search), rhtp-year-2-awards (CMS fact sheet, Nov 9), ua-regents-ai-policy (BOR index, updated 12/01, no AI policy). Each re-fetched, "checked and unchanged" note dated 2026-12-25, last_updated set. Notes style_lint clean.
+- Step 5 preflight: ask_answers self-test clean, 15,639 bytes headroom; browser_suites mobile_docket_map + docket_ask PASS at run date.
+- Step 6 agency_watch (generated 2026-12-26T00:31Z): 0 candidates, 0 failed; agency_ai.json untouched.
+- OWED to next runner: Phase 3.5 step 1 (new decision items from this run's verified claims.json, once Phase 3 claims exist), then re-run step 5 preflights if docket changes; run_state docket left pending. Final site build stays Phase 11 (and 3.6 site build/signoff still owed).

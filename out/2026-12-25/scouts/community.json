@@ -1,0 +1,156 @@
+{
+  "beat": "F: Community signal (what Alaskans are actually discussing about tech and AI)",
+  "stories": [
+    {
+      "story_title": "Petersburg adopts a data center permit freeze through September 30th, 2027, after its hydro supplier refused to sell to the town's 2 MW AI data center developer",
+      "summary_2_sentences": "The Petersburg Borough Assembly's December 14th regular meeting had Ordinance #2026-24A, 'An Ordinance Establishing a Temporary Moratorium on Issuance of Borough Permits for Data Center Development,' up for its final reading. Under the agenda text it takes effect on adoption and expires automatically on September 30th, 2027, and KFSK/CoastAlaska reports the Assembly approved it on December 14th. Earlier, on December 2nd, the Southeast Alaska Power Agency board voted unanimously not to sell surplus hydropower to Mazzella Alaska LLC, the developer of a 2 MW data center at the former Ocean Beauty cannery.",
+      "why_it_matters_to_alaskans": "This is the first Southeast Alaska community to finish putting a data center permit freeze into law. It comes as Fairbanks heads for its own January vote and the new governor calls for a statewide moratorium. It also shows that a hydro-rich region's shared power agency (Ketchikan, Wrangell, Petersburg) says it has 'no power available for sale to outside customers in the foreseeable future.'",
+      "the_numbers": [
+        {"value": "September 30th, 2027", "what": "Ordinance #2026-24A expires automatically on this date unless the Assembly extends it by resolution or repeals it earlier", "source_url": "https://petersburgak.api.civicclerk.com/v1/Meetings/858"},
+        {"value": "5-1, 7-0, 4-3", "what": "Reading history recorded on the December 14th agenda item: first reading 5-1 on November 2nd, second reading as amended 7-0 after the November 16th hearing, and the November 30th second hearing on the amended ordinance listed as passed 4-3", "source_url": "https://petersburgak.api.civicclerk.com/v1/Meetings/858"},
+        {"value": "2 MW", "what": "Size of the Mazzella Alaska LLC data center proposed at the former Ocean Beauty cannery, which the developer wanted to expand", "source_url": "https://www.kfsk.org/2026/12/15/southeast-alaska-hydropower-company-declines-sale-to-data-center-developer/"},
+        {"value": "unanimous, December 2nd", "what": "SEAPA board vote against selling surplus power to the data center developer; the board chair is Petersburg Mayor Bob Lynn", "source_url": "https://www.kfsk.org/2026/12/15/southeast-alaska-hydropower-company-declines-sale-to-data-center-developer/"},
+        {"value": "5% a year", "what": "SEAPA CEO's figure for year-over-year growth in energy demand across its three communities", "source_url": "https://www.kfsk.org/2026/12/15/southeast-alaska-hydropower-company-declines-sale-to-data-center-developer/"},
+        {"value": "$3,315,000", "what": "Electric utility revenue bonds for the Scow Bay Standby Generation Project, Ordinance #2026-25, third reading on the same December 14th agenda", "source_url": "https://petersburgak.api.civicclerk.com/v1/Meetings/858"}
+      ],
+      "visual_potential": "Timeline: November 2nd, November 16th, November 30th and December 14th readings with their vote tallies, running out to a September 30th, 2027 end bar. Geography: SEAPA's three-town hydro network (Ketchikan, Wrangell, Petersburg) with the cannery site marked on the Petersburg waterfront and a closed valve on the line to it.",
+      "primary_event": {"kind": "vote", "date": "2026-12-14", "url": "https://petersburgak.api.civicclerk.com/v1/Meetings/858", "what": "Petersburg Borough Assembly final reading of Ordinance #2026-24A, temporary data center permit moratorium to September 30th, 2027 (agenda item 2026-322); KFSK reports it was approved that day"},
+      "new_development": null,
+      "sources": [
+        {"url": "https://petersburgak.api.civicclerk.com/v1/Meetings/858", "outlet": "Petersburg Borough (CivicClerk agenda API, Regular Assembly Meeting 12.14.2026)", "pub_date": "2026-12-14", "author": "Petersburg Borough Clerk", "primary_source": true},
+        {"url": "https://www.kfsk.org/2026/12/15/southeast-alaska-hydropower-company-declines-sale-to-data-center-developer/", "outlet": "KFSK / CoastAlaska", "pub_date": "2026-12-15", "author": "Angela Denning", "primary_source": false},
+        {"url": "https://www.ktoo.org/2026/12/23/newscast-wednesday-dec-23-2026/", "outlet": "KTOO newscast", "pub_date": "2026-12-23", "author": "KTOO", "primary_source": false}
+      ],
+      "confidence": "medium",
+      "is_in_window": true,
+      "background_context": false,
+      "notes": "UPDATE of No.123 (November 24th, 'Petersburg drafted three data center tests. Then it widened the freeze.'). What is new is the final adoption on December 14th with a fixed September 30th, 2027 end date, plus the December 2nd SEAPA refusal to sell power. The minutes recording the December 14th vote tally are not published yet; they should be in the January 4th, 2027 Assembly packet (CivicClerk event 886, no files yet). The ordinance text is attached to agenda item 2026-322 as 'Ord 2026-24A Data Center Moratorium (final amded)' in Word and PDF, and I did not read it. The final-vote count is not confirmed in any source I read. In window but NOT lead-eligible (December 14th is earlier than December 20th)."
+    },
+    {
+      "story_title": "Army Garrison Alaska turns on free 1 Gbps barracks Wi-Fi at Fort Wainwright and Fort Greely, with UAF running the network",
+      "summary_2_sentences": "On December 18th U.S. Army Garrison Alaska activated BaseNet, a fully managed wireless service, at Fort Wainwright and Fort Greely, according to a garrison public affairs official. Fort Wainwright is the first Army installation to go from pilot coverage to no-cost Wi-Fi in every permanent party barracks, and the University of Alaska Fairbanks runs deployment and operation under an Intergovernmental Support Agreement.",
+      "why_it_matters_to_alaskans": "Soldiers had been paying $100 to $200 a month for commercial barracks internet. The Army says it will expand the model, which runs through Alaska's own public university, to other bases, so a UAF connectivity contract becomes the Army's template. That is a concrete state-federal digital infrastructure link at the bases that also feature in the Air Force's Alaska AI data center plans.",
+      "the_numbers": [
+        {"value": "December 18th", "what": "BaseNet activated at Fort Wainwright and Fort Greely, per garrison public affairs", "source_url": "https://federalnewsnetwork.com/army/2026/12/army-completes-free-wi-fi-rollout-at-two-alaska-installations/"},
+        {"value": "up to 1 Gbps, 10 devices", "what": "Speed and device limit per free individual account", "source_url": "https://federalnewsnetwork.com/army/2026/12/army-completes-free-wi-fi-rollout-at-two-alaska-installations/"},
+        {"value": "$100 to $200 a month", "what": "What commercial barracks internet typically cost soldiers before", "source_url": "https://federalnewsnetwork.com/army/2026/12/army-completes-free-wi-fi-rollout-at-two-alaska-installations/"},
+        {"value": "6 barracks", "what": "Size of the Fort Wainwright pilot before it went installation-wide", "source_url": "https://www.ktoo.org/2026/12/24/fort-wainwright-soldiers-get-free-wi-fi-just-in-time-to-phone-home-for-the-holidays/"},
+        {"value": "about 5,000", "what": "Enlisted personnel at Fort Wainwright (KUAC)", "source_url": "https://www.ktoo.org/2026/12/24/fort-wainwright-soldiers-get-free-wi-fi-just-in-time-to-phone-home-for-the-holidays/"}
+      ],
+      "visual_potential": "Comparison: the old $100 to $200 a month bill against $0. Map: Fort Wainwright and Fort Greely in the Interior with UAF as the hub. Quantity: 10 device icons per soldier.",
+      "primary_event": {"kind": "launch", "date": "2026-12-18", "url": "https://federalnewsnetwork.com/army/2026/12/army-completes-free-wi-fi-rollout-at-two-alaska-installations/", "what": "U.S. Army Garrison Alaska activated no-cost BaseNet Wi-Fi in all permanent party barracks at Fort Wainwright and at Fort Greely (date per garrison public affairs official quoted by FNN)"},
+      "new_development": null,
+      "sources": [
+        {"url": "https://federalnewsnetwork.com/army/2026/12/army-completes-free-wi-fi-rollout-at-two-alaska-installations/", "outlet": "Federal News Network", "pub_date": "2026-12-22", "author": "Anastasia Obis", "primary_source": false},
+        {"url": "https://www.ktoo.org/2026/12/24/fort-wainwright-soldiers-get-free-wi-fi-just-in-time-to-phone-home-for-the-holidays/", "outlet": "KUAC via KTOO / Alaska Public Media", "pub_date": "2026-12-24", "author": "Shelby Herbert", "primary_source": false},
+        {"url": "https://www.army.mil/article/292875/fort_wainwright_launches_free_barracks_wifi_pilot_program", "outlet": "army.mil (May 2026 pilot launch, background)", "pub_date": "2026-05-19", "author": "Fort Wainwright Public Affairs", "primary_source": true}
+      ],
+      "confidence": "medium",
+      "is_in_window": true,
+      "background_context": false,
+      "notes": "Two independent outlets. I found no Army release for the December 18th activation; the date comes from the garrison PAO as quoted. This is connectivity, not AI. It fits the community beat only as tech-salience and is weak for the brand's AI/compute stake. In window, NOT lead-eligible."
+    },
+    {
+      "story_title": "MTA launches Alaska's first 5 Gig symmetrical residential fiber tier in Mat-Su and Eagle River",
+      "summary_2_sentences": "Matanuska Telecom Association released 'Fast Frontier' on December 15th, a fiber lineup topped by a symmetrical 5 Gbps residential tier that it calls a first for Alaska, available that day in select areas of the Mat-Su Valley and Eagle River. The tiers are 500/250 Mbps (capped at 250 GB or unlimited), 1 Gig/500, 3 Gig/1 Gig and 5 Gig/5 Gig, and all but one include unlimited data.",
+      "why_it_matters_to_alaskans": "Upload capacity at home was the Railbelt's weak point for remote technical work, cloud and AI tools. A Mat-Su cooperative now advertises speeds it compares to Seattle, Los Angeles and Denver, in the same borough where residents have fought data center siting. Prices and household counts were not published, which limits how far the claim can be tested.",
+      "the_numbers": [
+        {"value": "5 Gbps symmetrical", "what": "Top residential tier, which MTA calls Alaska's first", "source_url": "https://www.mtasolutions.com/news-alerts/mta-launches-fast-frontier-bringing-alaska-its-first-5-gig-residential-fiber-internet/"},
+        {"value": "3 Gbps / 1 Gbps", "what": "Fiber 3 Gig download/upload", "source_url": "https://www.mtasolutions.com/news-alerts/mta-launches-fast-frontier-bringing-alaska-its-first-5-gig-residential-fiber-internet/"},
+        {"value": "250 GB", "what": "Data cap on Fiber 500 Capped, the only tier without unlimited data", "source_url": "https://www.mtasolutions.com/news-alerts/mta-launches-fast-frontier-bringing-alaska-its-first-5-gig-residential-fiber-internet/"},
+        {"value": "$119.99 a month", "what": "Starting price MTA lists for its unlimited home internet plans generally (not confirmed as the fiber tier price)", "source_url": "https://www.mtasolutions.com/residential/internet/"}
+      ],
+      "visual_potential": "Comparison: a bar ladder of download against upload for five tiers, with the 5 Gig tier as a square. Geography: MTA's Mat-Su and Eagle River footprint.",
+      "primary_event": {"kind": "launch", "date": "2026-12-15", "url": "https://www.mtasolutions.com/news-alerts/mta-launches-fast-frontier-bringing-alaska-its-first-5-gig-residential-fiber-internet/", "what": "MTA release launching Fast Frontier fiber tiers including symmetrical 5 Gig residential service, available that day"},
+      "new_development": null,
+      "sources": [
+        {"url": "https://www.mtasolutions.com/news-alerts/mta-launches-fast-frontier-bringing-alaska-its-first-5-gig-residential-fiber-internet/", "outlet": "MTA (Matanuska Telecom Association)", "pub_date": "2026-12-15", "author": "MTA", "primary_source": true},
+        {"url": "https://mustreadalaska.com/mta-launches-fast-frontier-bringing-alaska-its-first-5-gig-residential-fiber-internet/", "outlet": "Must Read Alaska", "pub_date": "2026-12-18", "author": "Must Read Alaska", "primary_source": false}
+      ],
+      "confidence": "medium",
+      "is_in_window": true,
+      "background_context": false,
+      "notes": "The release date in the WebFetch summary (December 15th) is not visible on the MTA homepage card. The release page itself was read as dated December 15th, so recheck it. The homepage FAQ still says fiber reaches 'up to 1 Gbps', an internal inconsistency. No prices for the new tiers and no household count. Connectivity, not AI. In window, NOT lead-eligible."
+    },
+    {
+      "story_title": "Fairbanks school district opens AI and classroom-technology policy work with a parent conversation; teachers' union asks for an AI committee",
+      "summary_2_sentences": "KTUU reports that the Fairbanks North Star Borough School District held a community conversation on AI and technology use with about two dozen parents and plans draft technology guidelines for next school year, and that Superintendent Luke Meinert said teachers must be specific about AI use on any assignment that allows it. Fairbanks Education Association president Danette Peterson asked the FEA board to form an ad hoc committee to review the NEA AI Task Force Report.",
+      "why_it_matters_to_alaskans": "This is the clearest dated sign this month of parents and teachers in Alaska arguing about classroom AI, and it lines up with Kenai Peninsula's December 7th 8-0 screen-time limits. It is background only: I could not reach a district primary to date the event.",
+      "the_numbers": [
+        {"value": "about two dozen", "what": "Parents at the district's AI community conversation", "source_url": "https://www.alaskasnewssource.com/2026/12/15/fairbanks-school-district-begins-work-ai-policy-with-community-conversation/"}
+      ],
+      "visual_potential": "Weak: a timeline from conversation to draft guidelines next school year.",
+      "primary_event": null,
+      "new_development": null,
+      "sources": [
+        {"url": "https://www.alaskasnewssource.com/2026/12/15/fairbanks-school-district-begins-work-ai-policy-with-community-conversation/", "outlet": "KTUU/KTVF Alaska's News Source", "pub_date": "2026-12-14", "author": "Adrian Peterson", "primary_source": false}
+      ],
+      "confidence": "low",
+      "is_in_window": false,
+      "background_context": true
+    },
+    {
+      "story_title": "Kenai Peninsula school board caps K-5 device screen time, 15 minutes a day for K-1 (December 7th vote, outside window)",
+      "summary_2_sentences": "The KPBSD Board of Education voted 8-0 on December 7th to approve classroom technology guidelines capping routine individual-device time at 15 minutes for kindergarten and first grade, 20 for second, up to 60 for third and 90 for fourth and fifth. Skyview Middle School's model (20% screen cap) is cited alongside math proficiency rising from 14% to 39%.",
+      "why_it_matters_to_alaskans": "Community salience on classroom tech, context for any AI-in-schools deck. The December 7th vote is outside the 14-day window, so this is background only.",
+      "the_numbers": [
+        {"value": "8-0", "what": "KPBSD board vote, December 7th", "source_url": "https://www.homernews.com/2026/12/20/every-minute-counts-kenai-peninsula-schools-limit-screen-time/"},
+        {"value": "15 / 20 / 60 / 90 minutes", "what": "Daily device caps for K-1, grade 2, grade 3, grades 4-5", "source_url": "https://www.homernews.com/2026/12/20/every-minute-counts-kenai-peninsula-schools-limit-screen-time/"}
+      ],
+      "visual_potential": "Stepped bar of minutes by grade.",
+      "primary_event": null,
+      "new_development": null,
+      "sources": [
+        {"url": "https://www.homernews.com/2026/12/20/every-minute-counts-kenai-peninsula-schools-limit-screen-time/", "outlet": "Homer News", "pub_date": "2026-12-20", "author": "Jeffrey Kennett", "primary_source": false}
+      ],
+      "confidence": "medium",
+      "is_in_window": false,
+      "background_context": true
+    }
+  ],
+  "new_sources_to_consider": [
+    {"url": "https://petersburgak.api.civicclerk.com/v1/Events?$filter=startDateTime+ge+2026-12-01T00:00:00Z&$orderby=startDateTime", "why": "Keyless CivicClerk JSON API for Petersburg Borough: events plus /v1/Meetings/{agendaId} returns full agenda item text including ordinance reading histories. Same pattern likely works for other CivicClerk towns ({tenant}.api.civicclerk.com)."},
+    {"url": "https://www.kfsk.org/feed/", "why": "KFSK Petersburg feed carried the only report of the December 14th moratorium adoption and the SEAPA refusal; worth adding to the community feed list."},
+    {"url": "https://mustreadalaska.com/feed/", "why": "Fetches fine; carried the MTA launch and the Meta-settlement op-ed before Homer News."},
+    {"url": "https://www.propublica.org/article/alaska-telecom-gci-lawmakers-schools", "why": "ProPublica investigation on GCI shaping a law that raised telecom subsidies 65%, discussed on HN December 21st ('$80,000 or more per student for internet'). Not read in full and not AI, but high community salience on school broadband; possible lead for a connectivity beat."},
+    {"url": "https://www.ktoo.org/2026/12/23/economic-report-highlights-value-of-natural-environmental-assets-of-southeast-alaska/", "why": "Alaska Beacon (Margaret Bauman) restates the governor's December 7th inaugural call for a statewide moratorium on all new data centers until the Legislature passes comprehensive regulation and projects get local approval; the inaugural text itself would be the primary for any follow-up."}
+  ],
+  "searches_used": 14,
+  "queries": [
+    "Petersburg Borough Assembly data center moratorium nine months December 2026",
+    "KFSK Petersburg assembly data center ordinance adopted December",
+    "Petersburg Alaska ordinance 2026-24 data center moratorium third reading December 14",
+    "Kreiss-Tomkins data center moratorium bill legislature prefiled December 2026",
+    "Alaska Beacon data center AI December 21 2026 OR December 22 2026 OR December 23 2026",
+    "Anchorage Assembly December 2026 artificial intelligence OR \"data center\" ordinance public testimony",
+    "Mat-Su Borough Assembly data center ordinance December 2026 vote",
+    "mustreadalaska.com AI OR \"data center\" Kreiss-Tomkins moratorium December 2026",
+    "Alaska school board artificial intelligence policy approved December 2026",
+    "Fairbanks North Star Borough School District AI community conversation December 2026 Meinert technology guidelines",
+    "Meta multistate attorneys general settlement 2026 youth social media Alaska Department of Law announces",
+    "Fort Wainwright BaseNet barracks Wi-Fi University of Alaska Fairbanks intergovernmental support agreement December 2026",
+    "Chugach Electric LNG Regulatory Commission public comments December 23 ratepayers U-26-030",
+    "\"letter\" OR \"commentary\" Alaska AI data centers ratepayers December 2026 Fairbanks Daily News-Miner OR Peninsula Clarion"
+  ],
+  "feeds_read": [
+    "https://www.ktoo.org/feed/",
+    "https://www.juneauempire.com/feed/",
+    "https://www.homernews.com/feed/",
+    "https://hn.algolia.com/api/v1/search_by_date?query=Alaska&tags=(story,comment)&hitsPerPage=20",
+    "https://www.kfsk.org/feed/",
+    "https://alaskabeacon.com/feed/",
+    "https://mustreadalaska.com/feed/",
+    "https://www.alaskalandmine.com/feed/"
+  ],
+  "nothing_new": null,
+  "dead_ends": [
+    "Minimum met on count only. All three fresh candidates are dated December 14th to 18th, so NONE is lead-eligible (the lead window opens December 20th), and only the Petersburg moratorium carries a real compute/data center stake. The other two are connectivity. I found no lead-eligible community item with an AI stake after 14 searches and 8 feeds. Feeds were quiet for the holiday: Juneau Empire had zero tech items, and the Alaska Landmine feed was mostly donation records.",
+    "Petersburg December 14th vote tally: minutes not yet published (expected in the January 4th, 2027 packet, CivicClerk event 886, no files yet). The ordinance attachment on agenda item 2026-322 is a PDF/Word file I did not open. The agenda PDF is https://petersburgak.api.civicclerk.com/v1/Meetings/858 (JSON read). For the showrunner, the packet PDF is on CivicClerk stream path stream/PETERSBURGAK/1d678eb7-8e85-4dc0-80a7-b44df046ceda.pdf: PDF, no HTML rendering found.",
+    "https://alaskabeacon.com/2026/12/22/new-online-tool-tracks-surface-temperatures-in-alaska-ocean-waters/ and the Beacon year-end politics piece returned 403. The feed copy was truncated before the tool details (AOOS tag). Not pursued further; it does not appear to be AI.",
+    "https://www.k12northstar.org/ returned 403, so I could not date the Fairbanks school district AI community conversation at a primary source; kept as background only.",
+    "RCA docket U-26-030 public comments (deadline December 23rd): no search route found. The RCA 'Find a Matter' at rca.alaska.gov was not tried by WebFetch; it would be a new_development route on No.137 if comments mention data centers.",
+    "Meta settlement op-ed ($16.7M to Alaska over 10 payments of $1,665,969.26): the underlying settlement was announced August 26th (law.alaska.gov/press/releases/2026/082626-BigTech.html), so stale. Settlement PDF at https://ag.ny.gov/sites/default/files/settlements-agreements/california-et-al-v-meta-platforms-inc-et-al-settlement-2026.pdf not read: PDF, no HTML rendering found.",
+    "Governor Kreiss-Tomkins's statewide data center moratorium proposal: December 7th inaugural address, outside the 14-day window, and I found no bill prefile or written order. Reddit, ADN and alaskapublic.org were not attempted, per the brief.",
+    "Stopped at 14 of 15 WebSearch calls, leaving 1 spare. All later work was by WebFetch on URLs in hand."
+  ]
+}

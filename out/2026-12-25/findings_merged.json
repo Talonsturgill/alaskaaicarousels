@@ -1,0 +1,1091 @@
+{
+ "run_date": "2026-12-25",
+ "lead_window_from": "2026-12-20",
+ "story_window_from": "2026-12-11",
+ "note": "Merged verbatim from out/2026-12-25/scouts/*.json by the phase runner. Scout objects are unedited.",
+ "stories": [
+  {
+   "merged_id": "S1",
+   "tier": 1,
+   "from_beat": "science",
+   "role": "LEAD-ELIGIBLE (primary event 2026-12-20)",
+   "scout_story": {
+    "story_title": "A seismic array near Fairbanks hears permafrost thaw and refreeze: about 0.12 radians of phase shift over 15 months",
+    "summary_2_sentences": "A University of Arizona and UAF team (the NSF New Frontiers of Sound center) published on December 20th the results of a dense seismic deployment near Fairbanks. It used about 15 months of ambient seismic noise to follow freeze and thaw in permafrost, and it found a geometric phase change of about 0.12 rad during spring thaw and autumn refreeze, plus smaller short-term shifts after rain and meltwater soaked in.",
+    "why_it_matters_to_alaskans": "Interior roads, foundations and pipelines all sit on ground that freezes and thaws. A passive sensor network that listens to background noise instead of drilling boreholes could watch thaw continuously and cheaply, and the same group has already shown in an earlier paper that machine learning can classify Alaska ground cover from this kind of seismic noise.",
+    "the_numbers": [
+     {
+      "value": "about 15 months",
+      "what": "of ambient seismic noise recordings from the dense network near Fairbanks",
+      "source_url": "https://api.crossref.org/works/10.1002/jova.70011"
+     },
+     {
+      "value": "about 0.12 rad",
+      "what": "geometric phase change during spring thaw and autumn refreezing",
+      "source_url": "https://api.crossref.org/works/10.1002/jova.70011"
+     },
+     {
+      "value": "about 0.06 rad",
+      "what": "the share of the signal that beamforming and simulation put down to seasonal changes in noise-source direction, so changes in the ground itself dominate",
+      "source_url": "https://api.crossref.org/works/10.1002/jova.70011"
+     },
+     {
+      "value": "September 2027",
+      "what": "how long the network keeps operating",
+      "source_url": "https://api.crossref.org/works/10.1002/jova.70011"
+     },
+     {
+      "value": "11",
+      "what": "authors, two of them (Whitney, Huettmann) at UAF's Institute of Arctic Biology EWHALE Lab",
+      "source_url": "https://api.crossref.org/works/10.1002/jova.70011"
+     },
+     {
+      "value": "86%",
+      "what": "classification accuracy of the same group's supervised machine learning on Alaska seismic noise to detect forest cover (arXiv, February 10th: background context only)",
+      "source_url": "https://arxiv.org/abs/2602.18485"
+     }
+    ],
+    "visual_potential": "A seasonal phase curve: a year-long line that dips at thaw and rises at refreeze, with rain events as small ticks. Or a station grid near Fairbanks with paired cross-correlation lines between sensors. Timeline geometry, a 15-month band with a September 2027 end marker.",
+    "primary_event": {
+     "kind": "publication",
+     "date": "2026-12-20",
+     "url": "https://doi.org/10.1002/jova.70011",
+     "what": "Journal of Vibration and Acoustics publishes 'A Seismic Deployment in Central Alaska to Investigate Permafrost Habitat Dynamics Using Geometric Phase Sensing' online (Crossref published-online December 20th)"
+    },
+    "new_development": null,
+    "sources": [
+     {
+      "url": "https://api.crossref.org/works/10.1002/jova.70011",
+      "outlet": "Crossref metadata for J. Vib. Acoust. (ASME/Wiley)",
+      "pub_date": "2026-12-20",
+      "author": "Bingxu Luo, Elizabeth Whitney, Susan Beck, Falk Huettmann, Pierre Deymier et al.",
+      "primary_source": true
+     },
+     {
+      "url": "https://arxiv.org/abs/2602.18485",
+      "outlet": "arXiv (background, the ML companion work)",
+      "pub_date": "2026-02-10",
+      "author": "Jiayang Wang, I-Tzu Huang, Bingxu Luo et al.",
+      "primary_source": true
+     }
+    ],
+    "confidence": "medium",
+    "is_in_window": true,
+    "background_context": false
+   }
+  },
+  {
+   "merged_id": "S2",
+   "tier": 1,
+   "from_beat": "science",
+   "role": "LEAD-ELIGIBLE (primary event 2026-12-21)",
+   "scout_story": {
+    "story_title": "NSF gives UAF $459,185 to watch the aurora's upper atmosphere with a three-site sensor network and Europe's EISCAT-3D radar",
+    "summary_2_sentences": "On December 21st the National Science Foundation awarded the University of Alaska Fairbanks $459,185 (award 2628482, aeronomy, funded through the EPSCoR line) for ground-based studies of how charged particles and neutral gas trade energy in the high-latitude upper atmosphere. PI Mark Conde and co-PIs Miguel Larsen, Donald Hampton and Kylee Branning will combine three TITAN-3D sites (Fabry-Perot Doppler spectrometers, two-color all-sky cameras, fluxgate magnetometers and GNSS receivers) with EISCAT-3D radar data from January 15th, 2027 to December 31st, 2029, and release an open multi-instrument dataset.",
+    "why_it_matters_to_alaskans": "Space weather disrupts GPS, HF radio and satellite links, and rural Alaska and its aviation lean on all three harder than anywhere else in the country. This keeps an instrument-building and data program in Fairbanks with federal money through 2029.",
+    "the_numbers": [
+     {
+      "value": "$459,185",
+      "what": "FY2027 obligation and estimated total, NSF award 2628482",
+      "source_url": "https://api.nsf.gov/services/v1/awards/2628482.json"
+     },
+     {
+      "value": "3",
+      "what": "TITAN-3D ground sites in the distributed observing array",
+      "source_url": "https://api.nsf.gov/services/v1/awards/2628482.json"
+     },
+     {
+      "value": "4",
+      "what": "instrument types: Fabry-Perot optical Doppler spectrometers, two-color low-light all-sky cameras, three-axis fluxgate magnetometers, GNSS receivers",
+      "source_url": "https://api.nsf.gov/services/v1/awards/2628482.json"
+     },
+     {
+      "value": "January 15th, 2027 to December 31st, 2029",
+      "what": "award period",
+      "source_url": "https://api.nsf.gov/services/v1/awards/2628482.json"
+     }
+    ],
+    "visual_potential": "Three site markers with all-sky camera circles overlapping a radar beam, a vertical slice of the atmosphere with ions and neutrals as two particle fields, a three-year timeline bar.",
+    "primary_event": {
+     "kind": "award",
+     "date": "2026-12-21",
+     "url": "https://api.nsf.gov/services/v1/awards/2628482.json",
+     "what": "NSF award 2628482 to UAF (initial amendment date December 21st), $459,185, Collaborative Research: Ground-based observational studies of ion-neutral coupling in the upper atmosphere"
+    },
+    "new_development": null,
+    "sources": [
+     {
+      "url": "https://api.nsf.gov/services/v1/awards/2628482.json",
+      "outlet": "NSF Award API",
+      "pub_date": "2026-12-21",
+      "author": "National Science Foundation",
+      "primary_source": true
+     }
+    ],
+    "confidence": "high",
+    "is_in_window": true,
+    "background_context": false
+   }
+  },
+  {
+   "merged_id": "S3",
+   "tier": 2,
+   "from_beat": "science",
+   "role": "supporting or velocity candidate (2026-12-14, strongest AI stake: built for training AI emulators)",
+   "scout_story": {
+    "story_title": "A 20 TB, 2 km, hourly weather record of Alaska, built for grid planning and for training AI emulators",
+    "summary_2_sentences": "Earth System Science Data published on December 14th the Alaska Meteorology, Energy, and Transmission (MET) Toolkit, from the National Laboratory of the Rockies and NOAA's Global Systems Laboratory. It repackages NOAA's HRRR-Alaska forecast archive into a continuous hourly record for 2019 to 2025 on a 2 km grid, with wind and temperature from 10 to 500 m. The record is about 20 TB, is free on AWS under CC BY 4.0 and is DOE-funded, and the authors pitch it for power system planning, microgrids and training ML emulators and downscaling models.",
+    "why_it_matters_to_alaskans": "Islanded microgrids and off-grid villages plan wind, heat and load with almost no local weather data. This hands utilities, AEA, UAF and anyone siting turbines or data centers a validated, analysis-ready weather record for the whole state, and it beat ERA5 at coastal and inland sites.",
+    "the_numbers": [
+     {
+      "value": "about 20 TB",
+      "what": "dataset size, as annual HDF5 files on AWS (s3://nrel-pds-wtk/met_toolkit/alaska/)",
+      "source_url": "https://essd.copernicus.org/articles/18/9607/2026/"
+     },
+     {
+      "value": "2 km",
+      "what": "grid spacing (source model 3 km, effective resolution closer to about 20 km by the authors' own account)",
+      "source_url": "https://essd.copernicus.org/articles/18/9607/2026/"
+     },
+     {
+      "value": "2019 to 2025",
+      "what": "hourly coverage",
+      "source_url": "https://essd.copernicus.org/articles/18/9607/2026/"
+     },
+     {
+      "value": "10 to 500 m",
+      "what": "fixed heights above ground for wind speed, direction and temperature",
+      "source_url": "https://essd.copernicus.org/articles/18/9607/2026/"
+     },
+     {
+      "value": "more than 150",
+      "what": "in situ validation sites (NDBC, USCRN, ARM North Slope lidar)",
+      "source_url": "https://essd.copernicus.org/articles/18/9607/2026/"
+     }
+    ],
+    "visual_potential": "A statewide 2 km grid as a fine mesh over Alaska, a vertical stack of height levels from 10 to 500 m, a block for 20 TB against the 150 validation points scattered on the map.",
+    "primary_event": {
+     "kind": "publication",
+     "date": "2026-12-14",
+     "url": "https://essd.copernicus.org/articles/18/9607/2026/",
+     "what": "ESSD publishes 'The Alaska Meteorology, Energy, and Transmission (MET) Toolkit dataset' (accepted December 8th, published December 14th); data DOI 10.25984/3441605"
+    },
+    "new_development": null,
+    "sources": [
+     {
+      "url": "https://essd.copernicus.org/articles/18/9607/2026/",
+      "outlet": "Earth System Science Data (Copernicus)",
+      "pub_date": "2026-12-14",
+      "author": "Nicola Bodini, Grant Buster, David D. Turner",
+      "primary_source": true
+     }
+    ],
+    "confidence": "high",
+    "is_in_window": true,
+    "background_context": false
+   }
+  },
+  {
+   "merged_id": "S4",
+   "tier": 2,
+   "from_beat": "science",
+   "role": "supporting or velocity candidate (2026-12-16, machine learning on Bering Sea trawl data)",
+   "scout_story": {
+    "story_title": "Machine learning on 27 years of Bering Sea trawl data: flounder density in water of 4 C or warmer went from 4.2% to 59.8%",
+    "summary_2_sentences": "A Frontiers in Ecology and Evolution paper published December 16th applied 16 regression families (gradient boosting, ExtraTrees, a neural network, a GLM), explained with TreeSHAP, to eastern Bering Sea bottom-trawl records of arrowtooth flounder from 1993 to 2019. Mean bottom temperature at 118 recurrent stations rose 1.64 C between 2007-2013 and 2014-2019, and the predicted share of flounder density in water of 4 C or warmer jumped from 4.2% to 59.8% as the fish moved shallower.",
+    "why_it_matters_to_alaskans": "Arrowtooth flounder are a large predator of juvenile pollock, the Bering Sea's biggest fishery. The study also shows explainable AI being run on U.S. survey data by researchers outside Alaska, all from Chinese institutions, with honest caveats: the gain from the best model was small and uncertain.",
+    "the_numbers": [
+     {
+      "value": "1.64 C",
+      "what": "rise in mean measured bottom temperature at 118 stations, from 2.06 C (2007-2013) to 3.70 C (2014-2019)",
+      "source_url": "https://www.frontiersin.org/journals/ecology-and-evolution/articles/10.3389/fevo.2026.2017826/full"
+     },
+     {
+      "value": "4.2% to 59.8%",
+      "what": "predicted share of density in the 4 C or warmer class",
+      "source_url": "https://www.frontiersin.org/journals/ecology-and-evolution/articles/10.3389/fevo.2026.2017826/full"
+     },
+     {
+      "value": "3,795",
+      "what": "positive arrowtooth flounder records from 269 stations, June to August, 1993 to 2019",
+      "source_url": "https://www.frontiersin.org/journals/ecology-and-evolution/articles/10.3389/fevo.2026.2017826/full"
+     },
+     {
+      "value": "16",
+      "what": "regression model families compared",
+      "source_url": "https://www.frontiersin.org/journals/ecology-and-evolution/articles/10.3389/fevo.2026.2017826/full"
+     },
+     {
+      "value": "0.501 vs 0.492",
+      "what": "pooled R-squared of the hybrid vs the ExtraTrees anchor (95% interval of the gain -0.051 to 0.040)",
+      "source_url": "https://www.frontiersin.org/journals/ecology-and-evolution/articles/10.3389/fevo.2026.2017826/full"
+     },
+     {
+      "value": "66.4%",
+      "what": "share of attribution from depth, bottom temperature and preceding spring temperature in 2014-2019",
+      "source_url": "https://www.frontiersin.org/journals/ecology-and-evolution/articles/10.3389/fevo.2026.2017826/full"
+     }
+    ],
+    "visual_potential": "A depth profile with flounder density shifting from the 140-175 m band up to 60-85 m, a two-bar comparison (4.2% vs 59.8%), and station dots on the eastern Bering shelf shaded by temperature.",
+    "primary_event": {
+     "kind": "publication",
+     "date": "2026-12-16",
+     "url": "https://www.frontiersin.org/journals/ecology-and-evolution/articles/10.3389/fevo.2026.2017826/full",
+     "what": "Frontiers in Ecology and Evolution publishes 'Explainable models describe changing concentration of positive arrowtooth flounder catch density during eastern Bering Sea warming'"
+    },
+    "new_development": null,
+    "sources": [
+     {
+      "url": "https://www.frontiersin.org/journals/ecology-and-evolution/articles/10.3389/fevo.2026.2017826/full",
+      "outlet": "Frontiers in Ecology and Evolution",
+      "pub_date": "2026-12-16",
+      "author": "Peng Lian, Xindong Pan, Zhanxian Cui, Hui Zhang, Qingpeng Han, Jing Zhao",
+      "primary_source": true
+     }
+    ],
+    "confidence": "high",
+    "is_in_window": true,
+    "background_context": false
+   }
+  },
+  {
+   "merged_id": "S5",
+   "tier": 2,
+   "from_beat": "science",
+   "role": "supporting or velocity candidate (2026-12-16, IARC wildfire heat indicators)",
+   "scout_story": {
+    "story_title": "IARC: April to June heat-index days are rising 10 to 17 percent a decade, and early snowoff years held 56 to 95 percent of burned area",
+    "summary_2_sentences": "UAF's International Arctic Research Center (Lader, Coffey, Bhatt, Bieniek, Waigl) published on December 16th in Environmental Research: Climate a study of 1959-2025 ERA5 reanalysis, checked against the Alaska Large Fire Database. Fire-relevant drying is concentrated early in the season: vapor pressure deficit rose 4.84 to 5.34 percent a decade in April to June, and VPD correlates with annual area burned at up to 0.71.",
+    "why_it_matters_to_alaskans": "It moves the fire-danger clock earlier in the year. That bears on when crews, aircraft and smoke forecasts need to be ready, and it shows the existing drought indices were not designed for Alaska's fire environment.",
+    "the_numbers": [
+     {
+      "value": "10.14% to 16.75% per decade",
+      "what": "rise in April to June heat-index days (20 C or more)",
+      "source_url": "https://iopscience.iop.org/article/10.1088/2752-5295/aecaf2"
+     },
+     {
+      "value": "4.84% to 5.34% per decade",
+      "what": "rise in April to June vapor pressure deficit across the predictive service area groups",
+      "source_url": "https://iopscience.iop.org/article/10.1088/2752-5295/aecaf2"
+     },
+     {
+      "value": "56% to 95%",
+      "what": "share of historical area burned in early-snowoff years, by region",
+      "source_url": "https://iopscience.iop.org/article/10.1088/2752-5295/aecaf2"
+     },
+     {
+      "value": "2 to 4 days per decade",
+      "what": "how much earlier spring snowoff has come since 1959",
+      "source_url": "https://iopscience.iop.org/article/10.1088/2752-5295/aecaf2"
+     },
+     {
+      "value": "0.37 to 0.71",
+      "what": "correlation of full-season VPD with annual area burned",
+      "source_url": "https://iopscience.iop.org/article/10.1088/2752-5295/aecaf2"
+     }
+    ],
+    "visual_potential": "A season calendar with the fire-conducive window creeping earlier, five predictive-service-area regions on a map shaded by trend, and a 67-year timeline (1959-2025).",
+    "primary_event": {
+     "kind": "publication",
+     "date": "2026-12-16",
+     "url": "https://iopscience.iop.org/article/10.1088/2752-5295/aecaf2",
+     "what": "Environmental Research: Climate publishes 'Influences of warming on heat and drought indicators relevant to wildland fire in Alaska' (5, 045031)"
+    },
+    "new_development": null,
+    "sources": [
+     {
+      "url": "https://iopscience.iop.org/article/10.1088/2752-5295/aecaf2",
+      "outlet": "Environmental Research: Climate (IOP)",
+      "pub_date": "2026-12-16",
+      "author": "Rick Lader, Jacob R. Coffey, Uma S. Bhatt, Peter A. Bieniek, Chris F. Waigl",
+      "primary_source": true
+     }
+    ],
+    "confidence": "high",
+    "is_in_window": true,
+    "background_context": false
+   }
+  },
+  {
+   "merged_id": "S6",
+   "tier": 2,
+   "from_beat": "science",
+   "role": "supporting or velocity candidate (2026-12-15, automated earthquake-alarm triage on Alaska stations)",
+   "scout_story": {
+    "story_title": "An automated earthquake-alarm triage rule, tested on 540 days of Alaska Earthquake Center data, over-dismissed small quakes",
+    "summary_2_sentences": "A Sensors paper published December 15th froze a criteria-based seismic alarm triage rule and tested it on Alaska network station AK.CUT and three neighbors (29.4 to 642.7 km away) across 540 days and 17,126 episodes, from January 8th, 2024 to June 30th, 2025. Against analyst decisions in the USGS catalog, the full-weight rule dismissed 4.29% of confirmed episodes against 0.53% for the comparator, mostly events below M2, so the authors decline to claim it is reliable enough to run.",
+    "why_it_matters_to_alaskans": "Alaska's seismic network is sparse and stations drop out, so automating which alarms reach a human analyst is a real operational question. This is a documented case of an automated rule failing on Alaska data where it held elsewhere.",
+    "the_numbers": [
+     {
+      "value": "17,126",
+      "what": "alarm episodes in the Alaska test, 2,034 of them catalogue-associated",
+      "source_url": "https://www.mdpi.com/1424-8220/26/24/7940"
+     },
+     {
+      "value": "540 days",
+      "what": "Alaska test period, January 8th, 2024 to June 30th, 2025",
+      "source_url": "https://www.mdpi.com/1424-8220/26/24/7940"
+     },
+     {
+      "value": "4.29% vs 0.53%",
+      "what": "confirmed episodes dismissed by the full-weight rule vs the comparator",
+      "source_url": "https://www.mdpi.com/1424-8220/26/24/7940"
+     },
+     {
+      "value": "9.65% vs 98.25%",
+      "what": "rejected episodes alerted, full-weight rule vs classic coincidence",
+      "source_url": "https://www.mdpi.com/1424-8220/26/24/7940"
+     },
+     {
+      "value": "29.4, 537.6, 642.7 km",
+      "what": "distances from AK.CUT to neighbors L22K, COLD and E22K",
+      "source_url": "https://www.mdpi.com/1424-8220/26/24/7940"
+     }
+    ],
+    "visual_potential": "Four station nodes with distance-labeled edges (a network), and a funnel from 17,126 episodes to analyst escalations.",
+    "primary_event": {
+     "kind": "publication",
+     "date": "2026-12-15",
+     "url": "https://www.mdpi.com/1424-8220/26/24/7940",
+     "what": "Sensors 26(24), 7940 publishes 'Missing Versus Non-Confirming Neighbour Evidence in Sparse Seismic Alarm Triage: A Criteria-Governed Rule Tested at Kazakhstan and Alaska Stations'"
+    },
+    "new_development": null,
+    "sources": [
+     {
+      "url": "https://www.mdpi.com/1424-8220/26/24/7940",
+      "outlet": "Sensors (MDPI)",
+      "pub_date": "2026-12-15",
+      "author": "Syrym Zhakypbekov, Artem Bykov, Ainagul Abzhanova et al.",
+      "primary_source": true
+     }
+    ],
+    "confidence": "medium",
+    "is_in_window": true,
+    "background_context": false
+   }
+  },
+  {
+   "merged_id": "S7",
+   "tier": 2,
+   "from_beat": "policy",
+   "role": "supporting or velocity candidate (2026-12-14 vote, UPDATE of No.123); the same vote was scouted four times",
+   "scout_story": {
+    "story_title": "Petersburg adopts its data center freeze, 5 to 2, through September 30th, 2027. The ordinance names AI computing in its definition.",
+    "summary_2_sentences": "On December 14th, at final reading, the Petersburg Borough Assembly voted 5 to 2 to adopt Ordinance 2026-24A. It halts every borough building, electrical, plumbing and land use permit for any new or expanded data center, on-grid or off-grid and even where an application is already pending, until 11:59 p.m. on September 30th, 2027, and it defines a data center as a facility whose principal use is servers for 'data processing, storage, hosting, artificial intelligence computing, or digital asset computing.' On December 2nd the Southeast Alaska Power Agency board voted unanimously not to sell surplus hydropower to the only named developer, Mazzella Alaska LLC, which plans a 2 MW data center on the former Ocean Beauty cannery site. With SEAPA saying no and the borough freezing permits, the project is blocked on both power and permits.",
+    "why_it_matters_to_alaskans": "This is the first Southeast Alaska borough to finish a data center moratorium. The final text drops the targeted version's grid-capacity, generator and closed-loop cooling tests, which are struck through in the adopted PDF, in favor of a blanket freeze. It is a template, or a warning, for the Fairbanks North Star Borough Assembly, which takes up Ordinance 2026-42 on January 14th, and for the new governor's statewide moratorium idea. It also shows that a small hydro grid shared by Ketchikan, Wrangell and Petersburg has no spare power for even a 2 MW load.",
+    "the_numbers": [
+     {
+      "value": "5-2",
+      "what": "Final-reading vote on December 14th. Mayor Bob Lynn and Assembly Member Donna Marsh voted no, and an earlier motion to go back to the narrower original failed 4-3.",
+      "source_url": "https://www.kfsk.org/2026/12/18/petersburg-borough-assembly-adopts-temporary-data-center-moratorium/"
+     },
+     {
+      "value": "September 30th, 2027, 11:59 p.m.",
+      "what": "Automatic expiry of the moratorium unless extended by Assembly resolution (Ordinance 2026-24A, Section 6). The ordinance takes effect on adoption.",
+      "source_url": "https://www.kfsk.org/wp-content/uploads/2026/12/Ord-2026-24A-Data-Center-Moratorium-final-amded.pdf"
+     },
+     {
+      "value": "June 21st, 2027",
+      "what": "Deadline for the Borough Manager to return findings and recommendations to the Assembly on eight study areas, A through H (Section 4)",
+      "source_url": "https://www.kfsk.org/wp-content/uploads/2026/12/Ord-2026-24A-Data-Center-Moratorium-final-amded.pdf"
+     },
+     {
+      "value": "2 MW",
+      "what": "Existing grid feed at Mazzella Alaska's waterfront property, which the company planned to use for the data center",
+      "source_url": "https://www.kfsk.org/2026/12/18/petersburg-borough-assembly-adopts-temporary-data-center-moratorium/"
+     },
+     {
+      "value": "5%",
+      "what": "Year-over-year growth in energy demand reported by SEAPA. On December 2nd the board voted unanimously that no power is available for outside sales.",
+      "source_url": "https://www.kfsk.org/2026/12/15/southeast-alaska-hydropower-company-declines-sale-to-data-center-developer/"
+     },
+     {
+      "value": "3 communities",
+      "what": "Ketchikan, Wrangell and Petersburg, the only utilities SEAPA will sell to until it can show it can deliver more",
+      "source_url": "https://www.kfsk.org/2026/12/15/southeast-alaska-hydropower-company-declines-sale-to-data-center-developer/"
+     }
+    ],
+    "visual_potential": "Timeline: May 2026 developer announcement, September stalemate, November broadening, December 2nd SEAPA no, December 14th adoption, June 21st, 2027 findings, September 30th, 2027 expiry. Redline: the adopted PDF shows the targeted tests (grid capacity, generators, closed-loop cooling) struck through, a ready-made strikethrough graphic. Geography: SEAPA's three-town hydro grid (Ketchikan, Wrangell, Petersburg), with one 2 MW dot on Petersburg's waterfront. Comparison: Petersburg (adopted) beside Fairbanks Ordinance 2026-42 (Assembly vote January 14th).",
+    "primary_event": {
+     "kind": "vote",
+     "date": "2026-12-14",
+     "url": "https://www.kfsk.org/wp-content/uploads/2026/12/Ord-2026-24A-Data-Center-Moratorium-final-amded.pdf",
+     "what": "Petersburg Borough Assembly adopted Ordinance 2026-24A, a borough-wide data center permit moratorium through September 30th, 2027, 5-2 at final reading. The ordinance text was read in full. The PDF leaves the signature date blank, so the December 14th vote date comes from KFSK and CoastAlaska."
+    },
+    "new_development": null,
+    "sources": [
+     {
+      "url": "https://www.kfsk.org/wp-content/uploads/2026/12/Ord-2026-24A-Data-Center-Moratorium-final-amded.pdf",
+      "outlet": "Petersburg Borough (Ordinance 2026-24A, adopted text, hosted by KFSK)",
+      "pub_date": "2026-12-14",
+      "author": "Petersburg Borough",
+      "primary_source": true
+     },
+     {
+      "url": "https://www.kfsk.org/2026/12/18/petersburg-borough-assembly-adopts-temporary-data-center-moratorium/",
+      "outlet": "KFSK Community Radio",
+      "pub_date": "2026-12-18",
+      "author": "Olivia Rose",
+      "primary_source": false
+     },
+     {
+      "url": "https://www.kfsk.org/2026/12/15/southeast-alaska-hydropower-company-declines-sale-to-data-center-developer/",
+      "outlet": "KFSK / CoastAlaska (republished by KTOO December 21st)",
+      "pub_date": "2026-12-15",
+      "author": "Angela Denning",
+      "primary_source": false
+     },
+     {
+      "url": "https://www.ktoo.org/2026/12/23/newscast-wednesday-dec-23-2026/",
+      "outlet": "KTOO",
+      "pub_date": "2026-12-23",
+      "author": "KTOO newsroom",
+      "primary_source": false
+     }
+    ],
+    "confidence": "high",
+    "is_in_window": true,
+    "background_context": false,
+    "update_of": "No.123 (November 24th, 'Petersburg drafted three data center tests. Then it widened the freeze.'). The new material is final adoption on December 14th: a 5-2 vote, effective on adoption, a fixed expiry and study deadline, the targeted tests struck from the final text, and SEAPA's December 2nd refusal to sell power. Not lead-eligible: December 14th is before the December 20th lead cutoff."
+   },
+   "also_scouted_as": [
+    {
+     "beat": "power",
+     "scout_story": {
+      "story_title": "Petersburg adopts a full data center permit freeze, 5 to 2, through September 30th, 2027, and its definition names AI computing",
+      "summary_2_sentences": "On December 14th the Petersburg Borough Assembly adopted Ordinance 2026-24A, 5 to 2, at final reading. It bars every borough building, electrical, plumbing and land use permit for any new or expanded data center, on-grid or off-grid, until 11:59 p.m. on September 30th, 2027. The adopted text defines a data center as a facility whose principal use is servers for 'data processing, storage, hosting, artificial intelligence computing, or digital asset computing'. It struck the November draft's narrower carve-outs (grid-capacity test, closed-loop cooling, generator limits) and orders the borough manager to report findings to the Assembly by June 21st, 2027. The one project it stops is Mazzella Alaska LLC's 2 MW data center in a former downtown cannery. Twelve days earlier, on December 2nd, the Southeast Alaska Power Agency board voted unanimously not to sell surplus hydropower to that developer.",
+      "why_it_matters_to_alaskans": "This is the second Alaska municipality, after Houston, to adopt a data center moratorium. Fairbanks holds its public hearing on January 14th. Petersburg's ordinance is now the most detailed Alaska text defining an AI data center for permitting. Its study list (grid capacity, SEAPA power-supply limits, cooling water, emergency services, costs of closure or abandonment) is a ready template for Fairbanks, the Legislature and the new governor's promised statewide rules. A Southeast hydro community with a growing load is saying no to selling its spare power to compute for now. The deeper reason sits in SEAPA's own plan, which projects about 5 percent yearly growth in demand.",
+      "the_numbers": [
+       {
+        "value": "5-2",
+        "what": "final Assembly vote adopting Ordinance 2026-24A on December 14th (yes: Valentine, Stanton Gregor, Newman, Martin, Meucci; no: Mayor Bob Lynn, Donna Marsh)",
+        "source_url": "https://www.kfsk.org/2026/12/18/petersburg-borough-assembly-adopts-temporary-data-center-moratorium/"
+       },
+       {
+        "value": "4-3",
+        "what": "failed December motion to revert to the original, narrower off-grid-only version",
+        "source_url": "https://www.kfsk.org/2026/12/18/petersburg-borough-assembly-adopts-temporary-data-center-moratorium/"
+       },
+       {
+        "value": "September 30th, 2027, 11:59 p.m.",
+        "what": "automatic expiry of the moratorium unless extended by Assembly resolution (Section 6)",
+        "source_url": "https://www.kfsk.org/wp-content/uploads/2026/12/Ord-2026-24A-Data-Center-Moratorium-final-amded.pdf"
+       },
+       {
+        "value": "June 21st, 2027",
+        "what": "deadline for the borough manager's findings and recommendations to the Assembly (Section 4)",
+        "source_url": "https://www.kfsk.org/wp-content/uploads/2026/12/Ord-2026-24A-Data-Center-Moratorium-final-amded.pdf"
+       },
+       {
+        "value": "8",
+        "what": "study areas A to H in Section 4 (environment, quality of life, economics, emergency services, electrical capacity, siting standards, applicant studies, borough-wide authority)",
+        "source_url": "https://www.kfsk.org/wp-content/uploads/2026/12/Ord-2026-24A-Data-Center-Moratorium-final-amded.pdf"
+       },
+       {
+        "value": "2 MW",
+        "what": "existing grid feed at Mazzella Alaska LLC's former cannery site, the only data center project the ordinance pauses",
+        "source_url": "https://www.kfsk.org/2026/12/18/petersburg-borough-assembly-adopts-temporary-data-center-moratorium/"
+       },
+       {
+        "value": "0",
+        "what": "data center development permits the borough has issued to date",
+        "source_url": "https://www.kfsk.org/2026/12/18/petersburg-borough-assembly-adopts-temporary-data-center-moratorium/"
+       },
+       {
+        "value": "5% a year",
+        "what": "growth in energy use SEAPA's CEO cited when the board unanimously declined to sell power to the developer on December 2nd (background, outside the window)",
+        "source_url": "https://www.kfsk.org/2026/12/15/southeast-alaska-hydropower-company-declines-sale-to-data-center-developer/"
+       }
+      ],
+      "visual_potential": "A redline: the adopted ordinance prints its deletions in brackets, so the art can show the November 'targeted' draft (grid-capacity test, closed-loop cooling, generator limits) struck through down to one sentence. Timeline: Nov 2nd proposed, Nov 23rd broadened, Dec 2nd SEAPA no, Dec 14th adopted, June 21st, 2027 report, Sept 30th, 2027 expiry. Geography: the SEAPA triangle of Ketchikan, Wrangell and Petersburg on one hydro grid, with a 2 MW dot at the Petersburg waterfront. The vote can be shown as a 5 to 2 seat diagram.",
+      "primary_event": {
+       "kind": "vote",
+       "date": "2026-12-14",
+       "url": "https://www.kfsk.org/wp-content/uploads/2026/12/Ord-2026-24A-Data-Center-Moratorium-final-amded.pdf",
+       "what": "Petersburg Borough Assembly adopted Ordinance 2026-24A, a moratorium on all data center permits through September 30th, 2027, 5-2 at final reading (the final amended ordinance text is hosted by KFSK; the vote date and tally come from KFSK's December 18th report)"
+      },
+      "new_development": null,
+      "sources": [
+       {
+        "url": "https://www.kfsk.org/wp-content/uploads/2026/12/Ord-2026-24A-Data-Center-Moratorium-final-amded.pdf",
+        "outlet": "Petersburg Borough (Ordinance 2026-24A, final amended text, as linked by KFSK)",
+        "pub_date": "2026-11-25",
+        "author": "Petersburg Borough",
+        "primary_source": true
+       },
+       {
+        "url": "https://www.kfsk.org/2026/12/18/petersburg-borough-assembly-adopts-temporary-data-center-moratorium/",
+        "outlet": "KFSK",
+        "pub_date": "2026-12-18",
+        "author": "Olivia Rose",
+        "primary_source": false
+       },
+       {
+        "url": "https://alaskapublic.org/2026-12-24/petersburg-borough-assembly-adopts-temporary-data-center-moratorium",
+        "outlet": "Alaska Public Media (republished KFSK)",
+        "pub_date": "2026-12-24",
+        "author": "Olivia Rose",
+        "primary_source": false
+       },
+       {
+        "url": "https://www.kfsk.org/2026/12/15/southeast-alaska-hydropower-company-declines-sale-to-data-center-developer/",
+        "outlet": "KFSK / CoastAlaska",
+        "pub_date": "2026-12-15",
+        "author": "Angela Denning",
+        "primary_source": false
+       }
+      ],
+      "confidence": "high",
+      "is_in_window": true,
+      "background_context": false
+     }
+    },
+    {
+     "beat": "field",
+     "scout_story": {
+      "story_title": "Petersburg's data center freeze, written to cover AI computing, came up for final reading December 14th and runs to September 30th, 2027",
+      "summary_2_sentences": "Ordinance 2026-24A, 'An Ordinance Establishing a Temporary Moratorium on Issuance of Borough Permits for Data Center Development', was on the Petersburg Borough Assembly's December 14th agenda for final reading. KTOO/CoastAlaska reports the Assembly approved it. The ordinance defines a data center as a facility whose principal use is housing servers for data processing, storage, hosting, AI computing or digital asset computing, with no megawatt or square-foot floor. Twelve days earlier, on December 2nd, the Southeast Alaska Power Agency board unanimously refused to sell power directly to Mazzella Alaska LLC's proposed 2 MW data center at the former Ocean Beauty cannery.",
+      "why_it_matters_to_alaskans": "It is the first Alaska borough freeze we have seen that names AI computing in its definition and sets no size threshold, so a single containerized rack counts. It also lands in a hydro-supplied region where the wholesale supplier has just said it has no power for outside sales for the foreseeable future. Fairbanks introduced its own moratorium (Ordinance 2026-42) on December 17th, with a hearing on January 14th, so Petersburg is the template that ordinance will be read against.",
+      "the_numbers": [
+       {
+        "value": "September 30th, 2027, 11:59 p.m.",
+        "what": "the moratorium's expiry unless the Assembly extends it by resolution or repeals it earlier (Section 6)",
+        "source_url": "https://petersburgak.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2031,plainText=true)"
+       },
+       {
+        "value": "June 21st, 2027",
+        "what": "deadline for the Borough Manager to report findings to the Assembly (Section 4)",
+        "source_url": "https://petersburgak.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2031,plainText=true)"
+       },
+       {
+        "value": "5-1, 7-0, 4-3",
+        "what": "the earlier votes: first reading November 2nd (5-1), second reading as amended November 16th (7-0), second public hearing November 30th (4-3; yes Meucci, Martin, Valentine, Newman; no Lynn, Stanton-Gregor, Marsh)",
+        "source_url": "https://petersburgak.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2027,plainText=true)"
+       },
+       {
+        "value": "2 MW",
+        "what": "size of the Mazzella Alaska project at the former Ocean Beauty cannery site, as Tara Favilla described it in the November 30th minutes and KTOO reported it",
+        "source_url": "https://www.ktoo.org/2026/12/21/southeast-alaska-hydropower-company-declines-sale-to-data-center-developer/"
+       },
+       {
+        "value": "5%",
+        "what": "year-over-year growth in energy use that SEAPA CEO Robert Siedman cited when the board refused the direct sale",
+        "source_url": "https://www.ktoo.org/2026/12/21/southeast-alaska-hydropower-company-declines-sale-to-data-center-developer/"
+       },
+       {
+        "value": "0 MW / 0 sq ft",
+        "what": "size threshold in the data center definition: there is none. Accessory server rooms, telecom rooms and network closets are excluded",
+        "source_url": "https://petersburgak.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2031,plainText=true)"
+       }
+      ],
+      "visual_potential": "A timeline: four readings with their vote tallies (5-1, 7-0, 4-3, final), then a long bar to September 30th, 2027, with June 21st, 2027 marked as the report date. Geography: a SEAPA triangle (Ketchikan, Wrangell, Petersburg) with the cannery site pinned on the Petersburg waterfront. Comparison: Petersburg (no threshold, AI computing named) against Fairbanks Ordinance 2026-42 (large-scale centers only, hearing January 14th).",
+      "primary_event": {
+       "kind": "vote",
+       "date": "2026-12-14",
+       "url": "https://petersburgak.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2027,plainText=true)",
+       "what": "Petersburg Borough Assembly regular meeting, Item 14A: final reading of Ordinance 2026-24A, the temporary data center permit moratorium (KTOO reports it was approved)"
+      },
+      "new_development": {
+       "kind": "vote",
+       "date": "2026-12-14",
+       "url": "https://petersburgak.api.civicclerk.com/v1/Events?$filter=startDateTime%20ge%202026-12-01T00:00:00Z",
+       "what": "UPDATE of No.123 (November 24th, Ordinance 2026-24): final reading and adoption of the amended 2026-24A after the November 30th 4-3 hearing vote"
+      },
+      "sources": [
+       {
+        "url": "https://petersburgak.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2027,plainText=true)",
+        "outlet": "Petersburg Borough (CivicClerk), December 14th Assembly agenda",
+        "pub_date": "2026-12-14",
+        "author": "Petersburg Borough Clerk",
+        "primary_source": true
+       },
+       {
+        "url": "https://petersburgak.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2031,plainText=true)",
+        "outlet": "Petersburg Borough (CivicClerk), December 14th Assembly packet (ordinance text and November 30th minutes)",
+        "pub_date": "2026-12-14",
+        "author": "Petersburg Borough Clerk",
+        "primary_source": true
+       },
+       {
+        "url": "https://www.ktoo.org/2026/12/21/southeast-alaska-hydropower-company-declines-sale-to-data-center-developer/",
+        "outlet": "KTOO / CoastAlaska",
+        "pub_date": "2026-12-21",
+        "author": "Angela Denning",
+        "primary_source": false
+       }
+      ],
+      "confidence": "medium",
+      "is_in_window": true,
+      "background_context": false,
+      "notes": "The final vote tally is not yet in a primary record. The December 14th minutes will be approved January 4th, 2027 (CivicClerk event 886, no files yet), so the adoption rests on KTOO's report. Much of the ordinance's Sections B.2 to E appears in square brackets in the packet (probably struck or proposed language). Only Sections A, B.1, C, 4 and 6 should be treated as operative until the adopted version is posted. The packet spells the developer 'Mazella Alaska' and KTOO spells it 'Mazzella'. SEAPA's December 2nd decision is outside the 14-day window and is context only. This is a data center/energy story with AI computing written into the definition. It is thin on its own AI facts and sits outside the field beat proper."
+     }
+    },
+    {
+     "beat": "community",
+     "scout_story": {
+      "story_title": "Petersburg adopts a data center permit freeze through September 30th, 2027, after its hydro supplier refused to sell to the town's 2 MW AI data center developer",
+      "summary_2_sentences": "The Petersburg Borough Assembly's December 14th regular meeting had Ordinance #2026-24A, 'An Ordinance Establishing a Temporary Moratorium on Issuance of Borough Permits for Data Center Development,' up for its final reading. Under the agenda text it takes effect on adoption and expires automatically on September 30th, 2027, and KFSK/CoastAlaska reports the Assembly approved it on December 14th. Earlier, on December 2nd, the Southeast Alaska Power Agency board voted unanimously not to sell surplus hydropower to Mazzella Alaska LLC, the developer of a 2 MW data center at the former Ocean Beauty cannery.",
+      "why_it_matters_to_alaskans": "This is the first Southeast Alaska community to finish putting a data center permit freeze into law. It comes as Fairbanks heads for its own January vote and the new governor calls for a statewide moratorium. It also shows that a hydro-rich region's shared power agency (Ketchikan, Wrangell, Petersburg) says it has 'no power available for sale to outside customers in the foreseeable future.'",
+      "the_numbers": [
+       {
+        "value": "September 30th, 2027",
+        "what": "Ordinance #2026-24A expires automatically on this date unless the Assembly extends it by resolution or repeals it earlier",
+        "source_url": "https://petersburgak.api.civicclerk.com/v1/Meetings/858"
+       },
+       {
+        "value": "5-1, 7-0, 4-3",
+        "what": "Reading history recorded on the December 14th agenda item: first reading 5-1 on November 2nd, second reading as amended 7-0 after the November 16th hearing, and the November 30th second hearing on the amended ordinance listed as passed 4-3",
+        "source_url": "https://petersburgak.api.civicclerk.com/v1/Meetings/858"
+       },
+       {
+        "value": "2 MW",
+        "what": "Size of the Mazzella Alaska LLC data center proposed at the former Ocean Beauty cannery, which the developer wanted to expand",
+        "source_url": "https://www.kfsk.org/2026/12/15/southeast-alaska-hydropower-company-declines-sale-to-data-center-developer/"
+       },
+       {
+        "value": "unanimous, December 2nd",
+        "what": "SEAPA board vote against selling surplus power to the data center developer; the board chair is Petersburg Mayor Bob Lynn",
+        "source_url": "https://www.kfsk.org/2026/12/15/southeast-alaska-hydropower-company-declines-sale-to-data-center-developer/"
+       },
+       {
+        "value": "5% a year",
+        "what": "SEAPA CEO's figure for year-over-year growth in energy demand across its three communities",
+        "source_url": "https://www.kfsk.org/2026/12/15/southeast-alaska-hydropower-company-declines-sale-to-data-center-developer/"
+       },
+       {
+        "value": "$3,315,000",
+        "what": "Electric utility revenue bonds for the Scow Bay Standby Generation Project, Ordinance #2026-25, third reading on the same December 14th agenda",
+        "source_url": "https://petersburgak.api.civicclerk.com/v1/Meetings/858"
+       }
+      ],
+      "visual_potential": "Timeline: November 2nd, November 16th, November 30th and December 14th readings with their vote tallies, running out to a September 30th, 2027 end bar. Geography: SEAPA's three-town hydro network (Ketchikan, Wrangell, Petersburg) with the cannery site marked on the Petersburg waterfront and a closed valve on the line to it.",
+      "primary_event": {
+       "kind": "vote",
+       "date": "2026-12-14",
+       "url": "https://petersburgak.api.civicclerk.com/v1/Meetings/858",
+       "what": "Petersburg Borough Assembly final reading of Ordinance #2026-24A, temporary data center permit moratorium to September 30th, 2027 (agenda item 2026-322); KFSK reports it was approved that day"
+      },
+      "new_development": null,
+      "sources": [
+       {
+        "url": "https://petersburgak.api.civicclerk.com/v1/Meetings/858",
+        "outlet": "Petersburg Borough (CivicClerk agenda API, Regular Assembly Meeting 12.14.2026)",
+        "pub_date": "2026-12-14",
+        "author": "Petersburg Borough Clerk",
+        "primary_source": true
+       },
+       {
+        "url": "https://www.kfsk.org/2026/12/15/southeast-alaska-hydropower-company-declines-sale-to-data-center-developer/",
+        "outlet": "KFSK / CoastAlaska",
+        "pub_date": "2026-12-15",
+        "author": "Angela Denning",
+        "primary_source": false
+       },
+       {
+        "url": "https://www.ktoo.org/2026/12/23/newscast-wednesday-dec-23-2026/",
+        "outlet": "KTOO newscast",
+        "pub_date": "2026-12-23",
+        "author": "KTOO",
+        "primary_source": false
+       }
+      ],
+      "confidence": "medium",
+      "is_in_window": true,
+      "background_context": false,
+      "notes": "UPDATE of No.123 (November 24th, 'Petersburg drafted three data center tests. Then it widened the freeze.'). What is new is the final adoption on December 14th with a fixed September 30th, 2027 end date, plus the December 2nd SEAPA refusal to sell power. The minutes recording the December 14th vote tally are not published yet; they should be in the January 4th, 2027 Assembly packet (CivicClerk event 886, no files yet). The ordinance text is attached to agenda item 2026-322 as 'Ord 2026-24A Data Center Moratorium (final amded)' in Word and PDF, and I did not read it. The final-vote count is not confirmed in any source I read. In window but NOT lead-eligible (December 14th is earlier than December 20th)."
+     }
+    }
+   ],
+   "background": [
+    {
+     "beat": "power",
+     "scout_story": {
+      "story_title": "BACKGROUND: SEAPA board declines to sell hydropower to a data center developer",
+      "summary_2_sentences": "On December 2nd the Southeast Alaska Power Agency board voted unanimously that it would not sell power to Mazzella Alaska LLC. It also said it would sell no power outside Ketchikan, Wrangell and Petersburg until it can confirm delivery. The CEO cited contract obligations and about 5 percent yearly growth in energy use.",
+      "why_it_matters_to_alaskans": "Context for the Petersburg vote: a hydro wholesaler serving three towns closed off direct power sales to a data center developer.",
+      "the_numbers": [
+       {
+        "value": "3",
+        "what": "member utilities SEAPA is obligated to serve (Ketchikan, Wrangell, Petersburg)",
+        "source_url": "https://www.kfsk.org/2026/12/15/southeast-alaska-hydropower-company-declines-sale-to-data-center-developer/"
+       }
+      ],
+      "visual_potential": "Folded into story 1.",
+      "primary_event": null,
+      "new_development": null,
+      "sources": [
+       {
+        "url": "https://www.kfsk.org/2026/12/15/southeast-alaska-hydropower-company-declines-sale-to-data-center-developer/",
+        "outlet": "KFSK / CoastAlaska",
+        "pub_date": "2026-12-15",
+        "author": "Angela Denning",
+        "primary_source": false
+       }
+      ],
+      "confidence": "high",
+      "is_in_window": false,
+      "background_context": true
+     }
+    }
+   ]
+  },
+  {
+   "merged_id": "S8",
+   "tier": 2,
+   "from_beat": "power",
+   "role": "supporting or velocity candidate (2026-12-17 introduction, hearing January 14th)",
+   "scout_story": {
+    "story_title": "Fairbanks puts its data center moratorium on the calendar: introduced December 17th, Committee of the Whole January 7th, hearing January 14th",
+    "summary_2_sentences": "The Fairbanks North Star Borough Assembly's December 17th regular meeting agenda carried Ordinance 2026-42, 'An Ordinance Establishing A Temporary Moratorium On Land Use Permits For Large Scale Data Centers', as consent item 18.c. Sponsored by Mayor Grier Hopkins and Assemblymember Armstrong, it goes to the Committee of the Whole on January 7th, 2027 and to public hearing on January 14th, 2027. This is a procedural step on a story already covered (No.125 reported the January 14th date). The only new fact is the January 7th committee referral, so treat it as a dated companion to the Petersburg vote, not a standalone lead.",
+    "why_it_matters_to_alaskans": "Alaska's two largest data center freezes are now on the same timeline. Petersburg adopted its freeze on December 14th, and Fairbanks introduced its own three days later for a January vote. That gives the Legislature two local templates before the session opens.",
+    "the_numbers": [
+     {
+      "value": "18.c",
+      "what": "consent agenda item number for Ordinance 2026-42 at the December 17th regular Assembly meeting",
+      "source_url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13528,plainText=true)"
+     },
+     {
+      "value": "January 7th, 2027",
+      "what": "Committee of the Whole referral date",
+      "source_url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13528,plainText=true)"
+     },
+     {
+      "value": "January 14th, 2027",
+      "what": "public hearing date",
+      "source_url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13528,plainText=true)"
+     }
+    ],
+    "visual_potential": "Two-track timeline (Petersburg and Fairbanks), each with its dates marked, ending on a single January 14th marker.",
+    "primary_event": {
+     "kind": "notice",
+     "date": "2026-12-17",
+     "url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13528,plainText=true)",
+     "what": "FNSB Assembly regular meeting agenda item 18.c introduces Ordinance 2026-42 (large-scale data center moratorium), referring it to the Committee of the Whole January 7th and public hearing January 14th"
+    },
+    "new_development": null,
+    "sources": [
+     {
+      "url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13528,plainText=true)",
+      "outlet": "Fairbanks North Star Borough (CivicClerk agenda, December 17th regular Assembly meeting)",
+      "pub_date": "2026-12-17",
+      "author": "FNSB Clerk",
+      "primary_source": true
+     }
+    ],
+    "confidence": "medium",
+    "is_in_window": true,
+    "background_context": false
+   },
+   "also_scouted_as": [
+    {
+     "beat": "field",
+     "scout_story": {
+      "story_title": "Fairbanks' data center moratorium was introduced at the Assembly December 17th, hearing January 14th",
+      "summary_2_sentences": "The FNSB Assembly's December 17th agenda carried Ordinance 2026-42, a temporary moratorium on land use permits for large-scale data centers sponsored by Mayor Hopkins and Assemblymember Armstrong, as consent item 18.c for introduction. It was referred to the Committee of the Whole on January 7th and advanced to public hearing January 14th. This is the procedural step No.125 already anticipated, not new substance.",
+      "why_it_matters_to_alaskans": "It confirms the January 14th date for the state's largest local data center decision. No new terms are visible.",
+      "the_numbers": [
+       {
+        "value": "January 14th, 2027",
+        "what": "FNSB Assembly public hearing on Ordinance 2026-42",
+        "source_url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13528,plainText=true)"
+       }
+      ],
+      "visual_potential": "A dated step on an existing Fairbanks timeline.",
+      "primary_event": null,
+      "new_development": null,
+      "sources": [
+       {
+        "url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13528,plainText=true)",
+        "outlet": "Fairbanks North Star Borough (CivicClerk), December 17th Assembly agenda",
+        "pub_date": "2026-12-17",
+        "author": "FNSB Clerk",
+        "primary_source": true
+       }
+      ],
+      "confidence": "high",
+      "is_in_window": false,
+      "background_context": true
+     }
+    }
+   ]
+  },
+  {
+   "merged_id": "S9",
+   "tier": 2,
+   "from_beat": "maritime",
+   "role": "supporting or velocity candidate (2026-12-16 publication, ocean tech in schools)",
+   "scout_story": {
+    "story_title": "About 90 Anchorage students piloted ROVs and ran a glider in the Bartlett High pool: AOOS's second Ocean Technology Day",
+    "summary_2_sentences": "On December 16th the Alaska Ocean Observing System posted a recap of its second annual Ocean Technology Day. About 90 students from Bartlett, Eagle River and West high schools worked through about six stations in the Bartlett High School pool, where every student piloted a mini ROV and UAF ran an autonomous underwater glider through a deployment and recovery.",
+    "why_it_matters_to_alaskans": "It is a small, real robotics item with an Alaska workforce angle: the ocean-observing network that runs Alaska's gliders, buoys and algal-bloom imagers is recruiting the next operators. It's NOT lead-eligible (December 16th is before the December 20th cutoff), and the page names no AI.",
+    "the_numbers": [
+     {
+      "value": "about 90",
+      "what": "students taking part",
+      "source_url": "https://aoos.org/students-get-hands-on-with-ocean-tech/"
+     },
+     {
+      "value": "3",
+      "what": "high schools (Bartlett, Eagle River, West)",
+      "source_url": "https://aoos.org/students-get-hands-on-with-ocean-tech/"
+     },
+     {
+      "value": "about 6",
+      "what": "stations: sound, glider, plankton and IFCB, ROV, water level/drifters/wave buoys, moorings",
+      "source_url": "https://aoos.org/students-get-hands-on-with-ocean-tech/"
+     },
+     {
+      "value": "2nd",
+      "what": "year the event has run",
+      "source_url": "https://aoos.org/students-get-hands-on-with-ocean-tech/"
+     }
+    ],
+    "visual_potential": "A pool cross-section with the shallow end and deep end mapped as a scale ocean: glider path, ROV trash pickup, moored observatory and Niskin bottle on the bottom. Six station icons laid along the lanes.",
+    "primary_event": {
+     "kind": "publication",
+     "date": "2026-12-16",
+     "url": "https://aoos.org/students-get-hands-on-with-ocean-tech/",
+     "what": "AOOS publishes its recap of the second annual Ocean Technology Day. The page doesn't state the event date."
+    },
+    "new_development": null,
+    "sources": [
+     {
+      "url": "https://aoos.org/students-get-hands-on-with-ocean-tech/",
+      "outlet": "Alaska Ocean Observing System",
+      "pub_date": "2026-12-16",
+      "author": "AOOS",
+      "primary_source": true
+     },
+     {
+      "url": "https://aoos.org/news/",
+      "outlet": "AOOS news index",
+      "pub_date": "2026-12-16",
+      "author": "AOOS",
+      "primary_source": true
+     }
+    ],
+    "confidence": "medium",
+    "is_in_window": true,
+    "background_context": false
+   }
+  },
+  {
+   "merged_id": "S10",
+   "tier": 3,
+   "from_beat": "power",
+   "role": "low priority: verify the date and the vote only (2026-12-15/17)",
+   "scout_story": {
+    "story_title": "Six antenna towers for a space-RF company approved in North Pole, 10-0",
+    "summary_2_sentences": "On December 15th the Fairbanks North Star Borough Planning Commission voted 10-0 to approve conditional use CU2027-006. It lets AnySignal, Inc. (applicant Fausto Cattani, on behalf of landowner Aron Wilder) build six minor communication towers, each 19 feet 4 inches tall, in the GU-1 zone at 746 Finell Drive, North Pole. AnySignal is a Los Angeles company that makes RF communications, ground-modem and S- and X-band antenna hardware, and it lists the U.S. Space Force and NOAA among its customers, so this looks like a new satellite ground site in the Interior. The memo does not say so, and nothing here ties it to AI or compute.",
+    "why_it_matters_to_alaskans": "Fairbanks's high latitude already draws satellite ground stations (the Alaska Satellite Facility and commercial antenna farms). A new private RF site near Eielson and Fort Wainwright adds to the Interior's role as the downlink end of the space data chain. Check fit before using it: it is satellite and RF infrastructure, not AI. The staff report holding the antenna purpose sits in an agenda packet too large for WebFetch.",
+    "the_numbers": [
+     {
+      "value": "6",
+      "what": "minor communication towers approved",
+      "source_url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13553,plainText=false)"
+     },
+     {
+      "value": "19 ft 4 in",
+      "what": "total height of each tower",
+      "source_url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13553,plainText=false)"
+     },
+     {
+      "value": "10-0",
+      "what": "Planning Commission vote adopting the staff report, conditions and findings",
+      "source_url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13553,plainText=false)"
+     }
+    ],
+    "visual_potential": "Six short towers drawn to scale against a 19-foot ruler on a North Pole parcel, with satellite passes arcing overhead. A map could place the site with the other Interior ground stations.",
+    "primary_event": {
+     "kind": "decision",
+     "date": "2026-12-15",
+     "url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13553,plainText=false)",
+     "what": "FNSB Planning Commission approved CU2027-006 (AnySignal, six 19 ft 4 in communication towers, 746 Finell Drive, North Pole), 10-0; action memorandum dated December 17th"
+    },
+    "new_development": null,
+    "sources": [
+     {
+      "url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13553,plainText=false)",
+      "outlet": "Fairbanks North Star Borough, Planning Commission action memorandum (PDF, read in full)",
+      "pub_date": "2026-12-17",
+      "author": "Allison Donovan, Assistant Clerk I",
+      "primary_source": true
+     },
+     {
+      "url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13503,plainText=true)",
+      "outlet": "Fairbanks North Star Borough, Planning Commission agenda December 15th",
+      "pub_date": "2026-12-15",
+      "author": "FNSB",
+      "primary_source": true
+     },
+     {
+      "url": "https://www.anysignal.com/",
+      "outlet": "AnySignal company site",
+      "pub_date": "2026-12-26",
+      "author": "AnySignal",
+      "primary_source": true
+     }
+    ],
+    "confidence": "medium",
+    "is_in_window": true,
+    "background_context": false
+   }
+  },
+  {
+   "merged_id": "S11",
+   "tier": 3,
+   "from_beat": "community",
+   "role": "low priority: verify the date and one number only (2026-12-18)",
+   "scout_story": {
+    "story_title": "Army Garrison Alaska turns on free 1 Gbps barracks Wi-Fi at Fort Wainwright and Fort Greely, with UAF running the network",
+    "summary_2_sentences": "On December 18th U.S. Army Garrison Alaska activated BaseNet, a fully managed wireless service, at Fort Wainwright and Fort Greely, according to a garrison public affairs official. Fort Wainwright is the first Army installation to go from pilot coverage to no-cost Wi-Fi in every permanent party barracks, and the University of Alaska Fairbanks runs deployment and operation under an Intergovernmental Support Agreement.",
+    "why_it_matters_to_alaskans": "Soldiers had been paying $100 to $200 a month for commercial barracks internet. The Army says it will expand the model, which runs through Alaska's own public university, to other bases, so a UAF connectivity contract becomes the Army's template. That is a concrete state-federal digital infrastructure link at the bases that also feature in the Air Force's Alaska AI data center plans.",
+    "the_numbers": [
+     {
+      "value": "December 18th",
+      "what": "BaseNet activated at Fort Wainwright and Fort Greely, per garrison public affairs",
+      "source_url": "https://federalnewsnetwork.com/army/2026/12/army-completes-free-wi-fi-rollout-at-two-alaska-installations/"
+     },
+     {
+      "value": "up to 1 Gbps, 10 devices",
+      "what": "Speed and device limit per free individual account",
+      "source_url": "https://federalnewsnetwork.com/army/2026/12/army-completes-free-wi-fi-rollout-at-two-alaska-installations/"
+     },
+     {
+      "value": "$100 to $200 a month",
+      "what": "What commercial barracks internet typically cost soldiers before",
+      "source_url": "https://federalnewsnetwork.com/army/2026/12/army-completes-free-wi-fi-rollout-at-two-alaska-installations/"
+     },
+     {
+      "value": "6 barracks",
+      "what": "Size of the Fort Wainwright pilot before it went installation-wide",
+      "source_url": "https://www.ktoo.org/2026/12/24/fort-wainwright-soldiers-get-free-wi-fi-just-in-time-to-phone-home-for-the-holidays/"
+     },
+     {
+      "value": "about 5,000",
+      "what": "Enlisted personnel at Fort Wainwright (KUAC)",
+      "source_url": "https://www.ktoo.org/2026/12/24/fort-wainwright-soldiers-get-free-wi-fi-just-in-time-to-phone-home-for-the-holidays/"
+     }
+    ],
+    "visual_potential": "Comparison: the old $100 to $200 a month bill against $0. Map: Fort Wainwright and Fort Greely in the Interior with UAF as the hub. Quantity: 10 device icons per soldier.",
+    "primary_event": {
+     "kind": "launch",
+     "date": "2026-12-18",
+     "url": "https://federalnewsnetwork.com/army/2026/12/army-completes-free-wi-fi-rollout-at-two-alaska-installations/",
+     "what": "U.S. Army Garrison Alaska activated no-cost BaseNet Wi-Fi in all permanent party barracks at Fort Wainwright and at Fort Greely (date per garrison public affairs official quoted by FNN)"
+    },
+    "new_development": null,
+    "sources": [
+     {
+      "url": "https://federalnewsnetwork.com/army/2026/12/army-completes-free-wi-fi-rollout-at-two-alaska-installations/",
+      "outlet": "Federal News Network",
+      "pub_date": "2026-12-22",
+      "author": "Anastasia Obis",
+      "primary_source": false
+     },
+     {
+      "url": "https://www.ktoo.org/2026/12/24/fort-wainwright-soldiers-get-free-wi-fi-just-in-time-to-phone-home-for-the-holidays/",
+      "outlet": "KUAC via KTOO / Alaska Public Media",
+      "pub_date": "2026-12-24",
+      "author": "Shelby Herbert",
+      "primary_source": false
+     },
+     {
+      "url": "https://www.army.mil/article/292875/fort_wainwright_launches_free_barracks_wifi_pilot_program",
+      "outlet": "army.mil (May 2026 pilot launch, background)",
+      "pub_date": "2026-05-19",
+      "author": "Fort Wainwright Public Affairs",
+      "primary_source": true
+     }
+    ],
+    "confidence": "medium",
+    "is_in_window": true,
+    "background_context": false,
+    "notes": "Two independent outlets. I found no Army release for the December 18th activation; the date comes from the garrison PAO as quoted. This is connectivity, not AI. It fits the community beat only as tech-salience and is weak for the brand's AI/compute stake. In window, NOT lead-eligible."
+   }
+  },
+  {
+   "merged_id": "S12",
+   "tier": 3,
+   "from_beat": "community",
+   "role": "low priority: verify the date and one number only (2026-12-15)",
+   "scout_story": {
+    "story_title": "MTA launches Alaska's first 5 Gig symmetrical residential fiber tier in Mat-Su and Eagle River",
+    "summary_2_sentences": "Matanuska Telecom Association released 'Fast Frontier' on December 15th, a fiber lineup topped by a symmetrical 5 Gbps residential tier that it calls a first for Alaska, available that day in select areas of the Mat-Su Valley and Eagle River. The tiers are 500/250 Mbps (capped at 250 GB or unlimited), 1 Gig/500, 3 Gig/1 Gig and 5 Gig/5 Gig, and all but one include unlimited data.",
+    "why_it_matters_to_alaskans": "Upload capacity at home was the Railbelt's weak point for remote technical work, cloud and AI tools. A Mat-Su cooperative now advertises speeds it compares to Seattle, Los Angeles and Denver, in the same borough where residents have fought data center siting. Prices and household counts were not published, which limits how far the claim can be tested.",
+    "the_numbers": [
+     {
+      "value": "5 Gbps symmetrical",
+      "what": "Top residential tier, which MTA calls Alaska's first",
+      "source_url": "https://www.mtasolutions.com/news-alerts/mta-launches-fast-frontier-bringing-alaska-its-first-5-gig-residential-fiber-internet/"
+     },
+     {
+      "value": "3 Gbps / 1 Gbps",
+      "what": "Fiber 3 Gig download/upload",
+      "source_url": "https://www.mtasolutions.com/news-alerts/mta-launches-fast-frontier-bringing-alaska-its-first-5-gig-residential-fiber-internet/"
+     },
+     {
+      "value": "250 GB",
+      "what": "Data cap on Fiber 500 Capped, the only tier without unlimited data",
+      "source_url": "https://www.mtasolutions.com/news-alerts/mta-launches-fast-frontier-bringing-alaska-its-first-5-gig-residential-fiber-internet/"
+     },
+     {
+      "value": "$119.99 a month",
+      "what": "Starting price MTA lists for its unlimited home internet plans generally (not confirmed as the fiber tier price)",
+      "source_url": "https://www.mtasolutions.com/residential/internet/"
+     }
+    ],
+    "visual_potential": "Comparison: a bar ladder of download against upload for five tiers, with the 5 Gig tier as a square. Geography: MTA's Mat-Su and Eagle River footprint.",
+    "primary_event": {
+     "kind": "launch",
+     "date": "2026-12-15",
+     "url": "https://www.mtasolutions.com/news-alerts/mta-launches-fast-frontier-bringing-alaska-its-first-5-gig-residential-fiber-internet/",
+     "what": "MTA release launching Fast Frontier fiber tiers including symmetrical 5 Gig residential service, available that day"
+    },
+    "new_development": null,
+    "sources": [
+     {
+      "url": "https://www.mtasolutions.com/news-alerts/mta-launches-fast-frontier-bringing-alaska-its-first-5-gig-residential-fiber-internet/",
+      "outlet": "MTA (Matanuska Telecom Association)",
+      "pub_date": "2026-12-15",
+      "author": "MTA",
+      "primary_source": true
+     },
+     {
+      "url": "https://mustreadalaska.com/mta-launches-fast-frontier-bringing-alaska-its-first-5-gig-residential-fiber-internet/",
+      "outlet": "Must Read Alaska",
+      "pub_date": "2026-12-18",
+      "author": "Must Read Alaska",
+      "primary_source": false
+     }
+    ],
+    "confidence": "medium",
+    "is_in_window": true,
+    "background_context": false,
+    "notes": "The release date in the WebFetch summary (December 15th) is not visible on the MTA homepage card. The release page itself was read as dated December 15th, so recheck it. The homepage FAQ still says fiber reaches 'up to 1 Gbps', an internal inconsistency. No prices for the new tiers and no household count. Connectivity, not AI. In window, NOT lead-eligible."
+   }
+  }
+ ],
+ "excluded": [
+  {
+   "title": "Port of Nome's federal spending cap rises from $505 million to $1.4 billion in WRDA 2026, now headed to the President (NO AI STAKE)",
+   "why": "no AI stake, bill passage read only from search snippets"
+  },
+  {
+   "title": "Saildrone Voyager's three-month Arctic mission for NOAA from Dutch Harbor (BACKGROUND)",
+   "why": "background, outside window"
+  },
+  {
+   "title": "AOOS Alaska Marine Heatwave Tracker (BACKGROUND) / AOOS Alaska Marine Heatwave Tracker (background)",
+   "why": "background, launched December 7th, no AI"
+  },
+  {
+   "title": "Fairbanks school district opens AI and classroom-technology policy work with a parent conversation; teachers' union asks for an AI committee",
+   "why": "no dated primary event in window"
+  },
+  {
+   "title": "Kenai Peninsula school board caps K-5 device screen time, 15 minutes a day for K-1 (December 7th vote, outside window)",
+   "why": "December 7th vote, outside window"
+  }
+ ]
+}
