@@ -1,0 +1,258 @@
+{
+  "run_date": "2026-12-25",
+  "story": "The White House Super Intelligence Force memo of December 22nd tells every federal agency to enforce existing law against AI harms and cites the District of Alaska Herrera case in footnote 7",
+  "source_fetch_summary": {
+    "webfetch_calls": 3,
+    "distinct_urls_fetched": 3,
+    "repeat_reasons": []
+  },
+  "claims": [
+    {
+      "id": "C01",
+      "claim": "The memo went to all federal agency heads on Tuesday, December 22nd, according to Government Executive.",
+      "value": "December 22nd",
+      "verbatim": "in a Tuesday memo to all agency heads",
+      "source_url": "https://www.govexec.com/technology/2026/12/white-house-tells-agencies-enforce-existing-laws-ai/417964/",
+      "source_outlet": "Government Executive (Nextgov/FCW, Christian Robles)",
+      "source_is_primary": false,
+      "date_of_source": "2026-12-22",
+      "fetched": true,
+      "confidence": 0.9,
+      "notes": "Primary event date 2026-12-22 (Tuesday). Lead-eligible, with one caveat for the showrunner. The memo PDF itself prints no date anywhere in its 18 pages (no date line in the FROM/TO/SUBJECT header); its upload path is /2026/12/ and the scout reported PDF metadata creation 2026-12-22, which this checker could not read. The calendar date rests on two independent reports both published December 22nd and both saying 'Tuesday' (Government Executive, article dated December 22, 2026; AP via Alaska's News Source, C02). December 22nd, 2026 is a Tuesday. Context: the Herrera case itself was told December 16th (carousel No.139); this memo is the new dated action, a directive to every agency that cites the case. SOMBER story about child sexual abuse material, claims are limited to the memo's own words."
+    },
+    {
+      "id": "C02",
+      "claim": "The Associated Press reported on December 22nd that the task force laid out existing federal laws on Tuesday.",
+      "value": "Tuesday",
+      "verbatim": "took the unusual step Tuesday of laying out the suite of federal laws that already exists",
+      "source_url": "https://www.alaskasnewssource.com/2026/12/22/facing-ai-fears-trump-task-force-says-new-memo-it-will-enforce-laws-protect-americans/",
+      "source_outlet": "Alaska's News Source (The Associated Press)",
+      "source_is_primary": false,
+      "date_of_source": "2026-12-22",
+      "fetched": true,
+      "confidence": 0.9,
+      "notes": "Published Dec. 22, 2026 at 7:22 AM AKST. Independent corroboration of C01's date. The AP story does not mention Alaska or Herrera and does not name the addressees."
+    },
+    {
+      "id": "C03",
+      "claim": "The memo is from the Super Intelligence Force to the heads of federal agencies.",
+      "value": "heads of federal agencies",
+      "verbatim": "FROM: SUPER INTELLIGENCE FORCE TO: HEADS OF FEDERAL AGENCIES",
+      "source_url": "https://www.whitehouse.gov/wp-content/uploads/2026/12/SI_Force_Protecting_America.pdf",
+      "source_outlet": "The White House (Super Intelligence Force)",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-22",
+      "fetched": true,
+      "confidence": 0.98,
+      "notes": "Memo page 1 header, read from the saved PDF. Government Executive corroborates 'all agency heads'. date_of_source per C01 and C02; the PDF prints no date."
+    },
+    {
+      "id": "C04",
+      "claim": "The memo is titled \"Coordinating the Enforcement of Federal Law to Protect America and the American People\".",
+      "value": "Coordinating the Enforcement of Federal Law to Protect America and the American People",
+      "verbatim": "SUBJECT: COORDINATING THE ENFORCEMENT OF FEDERAL LAW TO PROTECT AMERICA AND THE AMERICAN PEOPLE",
+      "source_url": "https://www.whitehouse.gov/wp-content/uploads/2026/12/SI_Force_Protecting_America.pdf",
+      "source_outlet": "The White House (Super Intelligence Force)",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-22",
+      "fetched": true,
+      "confidence": 0.98,
+      "notes": "Memo page 1 SUBJECT line, set in capitals on the page."
+    },
+    {
+      "id": "C05",
+      "claim": "The memo runs 18 pages.",
+      "value": "18 pages",
+      "verbatim": "/Count 18",
+      "source_url": "https://www.whitehouse.gov/wp-content/uploads/2026/12/SI_Force_Protecting_America.pdf",
+      "source_outlet": "The White House (Super Intelligence Force)",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-22",
+      "fetched": true,
+      "confidence": 0.97,
+      "notes": "PDF page tree count is 18, and the last page carries the printed page number 18. Read all 18 pages."
+    },
+    {
+      "id": "C06",
+      "claim": "The memo sorts the authorities it lists into 4 broad risk categories.",
+      "value": "4 broad risk categories",
+      "verbatim": "The authorities described below cover four broad risk categories",
+      "source_url": "https://www.whitehouse.gov/wp-content/uploads/2026/12/SI_Force_Protecting_America.pdf",
+      "source_outlet": "The White House (Super Intelligence Force)",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-22",
+      "fetched": true,
+      "confidence": 0.98,
+      "notes": "Memo page 3. Government Executive ('four broad AI risks where existing laws apply') and AP ('four broad risks') corroborate."
+    },
+    {
+      "id": "C07",
+      "claim": "The first risk category is harms to children and families.",
+      "value": "Harms children and families",
+      "verbatim": "1. Harms children and families, primarily addressed by the Federal Trade Commission, the Department of Justice, and the Federal Communications Commission.",
+      "source_url": "https://www.whitehouse.gov/wp-content/uploads/2026/12/SI_Force_Protecting_America.pdf",
+      "source_outlet": "The White House (Super Intelligence Force)",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-22",
+      "fetched": true,
+      "confidence": 0.95,
+      "notes": "Memo page 3. The memo's own heading reads 'Harms children and families' (no 'to'); Government Executive and AP both render it 'harms to children and families'. If an on-screen frame quotes the memo, use the memo's wording exactly."
+    },
+    {
+      "id": "C08",
+      "claim": "The second risk category is fraud and financial crime.",
+      "value": "Fraud and financial crime",
+      "verbatim": "2. Fraud and financial crime, primarily addressed by the Department of Justice, the Department of the Treasury (including the Internal Revenue Service), and the Securities and Exchange Commission.",
+      "source_url": "https://www.whitehouse.gov/wp-content/uploads/2026/12/SI_Force_Protecting_America.pdf",
+      "source_outlet": "The White House (Super Intelligence Force)",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-22",
+      "fetched": true,
+      "confidence": 0.98,
+      "notes": "Memo page 3."
+    },
+    {
+      "id": "C09",
+      "claim": "The third risk category is cyberattacks and threats to critical infrastructure.",
+      "value": "Cyberattacks and threats to critical infrastructure",
+      "verbatim": "3. Cyberattacks and threats to critical infrastructure, primarily addressed through law enforcement by the Department of Justice",
+      "source_url": "https://www.whitehouse.gov/wp-content/uploads/2026/12/SI_Force_Protecting_America.pdf",
+      "source_outlet": "The White House (Super Intelligence Force)",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-22",
+      "fetched": true,
+      "confidence": 0.98,
+      "notes": "Memo page 3."
+    },
+    {
+      "id": "C10",
+      "claim": "The fourth risk category is threats to national security and American SI leadership.",
+      "value": "Threats to national security and American SI leadership",
+      "verbatim": "4. Threats to national security and American SI leadership, primarily addressed by the Department of Justice, the Department of Commerce, the Department of the Treasury, and the Department of War.",
+      "source_url": "https://www.whitehouse.gov/wp-content/uploads/2026/12/SI_Force_Protecting_America.pdf",
+      "source_outlet": "The White House (Super Intelligence Force)",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-22",
+      "fetched": true,
+      "confidence": 0.98,
+      "notes": "Memo page 3. 'SI' is the memo's term for Super Intelligence, used where others say AI (memo page 1). Government Executive paraphrases it as 'American AI leadership'."
+    },
+    {
+      "id": "C11",
+      "claim": "The memo says the relevant agencies will vigorously enforce existing federal law.",
+      "value": "Vigorously enforce existing federal law",
+      "verbatim": "Vigorously enforce existing federal law to protect the American people and our way of life; to protect our critical infrastructure; to defend our national security; and to protect the federal government's information systems;",
+      "source_url": "https://www.whitehouse.gov/wp-content/uploads/2026/12/SI_Force_Protecting_America.pdf",
+      "source_outlet": "The White House (Super Intelligence Force)",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-22",
+      "fetched": true,
+      "confidence": 0.98,
+      "notes": "Memo page 1, second bullet under 'the relevant agencies will'. The page uses a curly apostrophe in 'government's'."
+    },
+    {
+      "id": "C12",
+      "claim": "Footnote 7 of the memo cites United States v. Herrera, a District of Alaska case numbered 3:24-cr-00091-SLG-KFR.",
+      "value": "No. 3:24-cr-00091-SLG-KFR",
+      "verbatim": "See also, e.g., United States v. Herrera, No. 3:24-cr-00091-SLG-KFR (D. Alaska June 24, 2026)",
+      "source_url": "https://www.whitehouse.gov/wp-content/uploads/2026/12/SI_Force_Protecting_America.pdf",
+      "source_outlet": "The White House (Super Intelligence Force)",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-22",
+      "fetched": true,
+      "confidence": 0.98,
+      "notes": "Memo page 8, footnote 7, in the Child Sexual Exploitation section of the DOJ part. Herrera is the second case in the footnote after United States v. David Tatum (W.D.N.C.). The Herrera case was told December 16th (carousel No.139); this memo is the new dated action. Per pick.md the defendant's name appears only as the case caption."
+    },
+    {
+      "id": "C13",
+      "claim": "The memo's citation dates the Herrera guilty plea to June 24th.",
+      "value": "June 24th",
+      "verbatim": "(D. Alaska June 24, 2026) (guilty plea by an Army soldier",
+      "source_url": "https://www.whitehouse.gov/wp-content/uploads/2026/12/SI_Force_Protecting_America.pdf",
+      "source_outlet": "The White House (Super Intelligence Force)",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-22",
+      "fetched": true,
+      "confidence": 0.95,
+      "notes": "Memo page 8, footnote 7. The memo describes the case by the plea, not the sentence; the sentencing told December 16th is not in the memo."
+    },
+    {
+      "id": "C14",
+      "claim": "The memo describes the Herrera case as a guilty plea by an Army soldier to attempted production and trafficking of child sexual abuse material.",
+      "value": "guilty plea by an Army soldier",
+      "verbatim": "guilty plea by an Army soldier to attempted production and trafficking of CSAM;",
+      "source_url": "https://www.whitehouse.gov/wp-content/uploads/2026/12/SI_Force_Protecting_America.pdf",
+      "source_outlet": "The White House (Super Intelligence Force)",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-22",
+      "fetched": true,
+      "confidence": 0.97,
+      "notes": "Memo page 8, footnote 7. The memo defines CSAM as child sexual abuse material on the same page. Full footnote wording for the Herrera entry, word for word: 'See also, e.g., United States v. Herrera, No. 3:24-cr-00091-SLG-KFR (D. Alaska June 24, 2026) (guilty plea by an Army soldier to attempted production and trafficking of CSAM; he used SI tools to digitally undress and morph non-explicit images of children, including children he knew; plea agreement provides for 15 to 20 years' imprisonment);'. SOMBER: no frame or line may go beyond this wording or depict anything."
+    },
+    {
+      "id": "C15",
+      "claim": "The memo says the Herrera defendant used SI tools to make the images.",
+      "value": "SI tools",
+      "verbatim": "he used SI tools to digitally undress and morph non-explicit images of children, including children he knew;",
+      "source_url": "https://www.whitehouse.gov/wp-content/uploads/2026/12/SI_Force_Protecting_America.pdf",
+      "source_outlet": "The White House (Super Intelligence Force)",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-22",
+      "fetched": true,
+      "confidence": 0.95,
+      "notes": "Memo page 8, footnote 7. This is the AI element tying the Alaska case to the memo. Recommend the deck say only 'used SI tools' or 'used AI tools' and quote no further, per the brief's rule on detail of the images."
+    },
+    {
+      "id": "C16",
+      "claim": "The memo says the Herrera plea agreement provides for 15 to 20 years in prison.",
+      "value": "15 to 20 years",
+      "verbatim": "plea agreement provides for 15 to 20 years' imprisonment",
+      "source_url": "https://www.whitehouse.gov/wp-content/uploads/2026/12/SI_Force_Protecting_America.pdf",
+      "source_outlet": "The White House (Super Intelligence Force)",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-22",
+      "fetched": true,
+      "confidence": 0.95,
+      "notes": "Memo page 8, footnote 7. This is the plea agreement's range as the memo states it, not the sentence imposed. Do not present it as the sentence."
+    },
+    {
+      "id": "C17",
+      "claim": "The memo says that if federal options prove unavailable, the Justice Department will coordinate with state, local and tribal partners.",
+      "value": "state, local, and tribal partners",
+      "verbatim": "And if federal options prove unavailable, the Department will coordinate with its state, local, and tribal partners to ensure that justice is served in the appropriate forum.",
+      "source_url": "https://www.whitehouse.gov/wp-content/uploads/2026/12/SI_Force_Protecting_America.pdf",
+      "source_outlet": "The White House (Super Intelligence Force)",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-22",
+      "fetched": true,
+      "confidence": 0.97,
+      "notes": "Memo page 9, in section II, The Department of Justice, so 'the Department' is DOJ. The memo names no specific state or tribe; do not say it names Alaska tribes."
+    },
+    {
+      "id": "C18",
+      "claim": "The memo says it does not create any right or benefit enforceable against the United States.",
+      "value": "does not create any right or benefit",
+      "verbatim": "This memorandum is intended to improve the internal management of the Executive Branch and does not create any right or benefit, substantive or procedural, enforceable at law or in equity by any party against the United States",
+      "source_url": "https://www.whitehouse.gov/wp-content/uploads/2026/12/SI_Force_Protecting_America.pdf",
+      "source_outlet": "The White House (Super Intelligence Force)",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-22",
+      "fetched": true,
+      "confidence": 0.98,
+      "notes": "Memo page 4, before section I. Standard boilerplate; it supports the copy's line on what the memo does not do."
+    }
+  ],
+  "stories_surviving": [
+    "The White House's December 22nd AI enforcement memo uses an Alaska federal case as its example of AI-made child abuse imagery"
+  ],
+  "killed": [
+    {
+      "claim": "The memo PDF itself is dated December 22nd (PDF created 2026-12-22).",
+      "why": "The memo's printed text carries no date on any of its 18 pages, and the PDF metadata creation date the scout cited could not be read in this run. The date stands on Government Executive and AP instead (C01, C02)."
+    },
+    {
+      "claim": "Government Executive or AP report the 18 page count or the Alaska Herrera citation.",
+      "why": "Neither secondary page states the page count or mentions Herrera or Alaska. Both facts rest on the primary PDF alone, which is the primary source."
+    }
+  ]
+}

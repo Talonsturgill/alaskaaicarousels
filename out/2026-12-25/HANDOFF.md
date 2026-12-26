@@ -73,3 +73,11 @@
 - caption_meta: TIMELINE COLLAPSE / NEW: THE FIELD YEAR / SUFFICIENCY TEST. Ledger note demerits: C04 in freeze-up beat, TIMELINE COLLAPSE 13th use, refreeze said twice.
 - Copywriter brief briefs/6-4-copywriter-1.md (search_title + required search_description + aftercare list). Read-only agent: main session saves its JSON verbatim to out/2026-12-25/copywriter.json.
 - Next runner: Phase 6 step 5/6 from copywriter.json: build copy.json (post_copy = caption.txt verbatim, deck_summary_line, instagram_caption, voice false, caption_meta, search_title/description), style_lint first_comment, final caption_check with --copy LAST. Then deck Reel room producer (brief stage).
+## Phase 4.6 velocity Phase 1 DONE, Phase 2 fact-checkers briefed (runner 11)
+- Worktree out/velocity/candidates.json + beat_rank.json: DMV 9.0, Nome 8.5, WH memo 7.5, Begich chip vote 3.95 (can_lead false, no stake: never a velocity post). Checks in out/velocity/checks/.
+- PICKS (pick.md, candidates.json, freshness.json PASS in each): v1 DMV Amendment One (Dec 23, UPDATE of Dec 18 "The Blank Row", velocity.check flags it), v2 Nome thaw ponds deep learning (Dec 23, all checks clear; voice_mode TRUE), v3 White House Dec 22 memo citing D. Alaska Herrera case (SOMBER, voice false; velocity.check + dedupe flag carousel No.139 Dec 16, story_guard clear).
+- v3 is the only third candidate left: runner re-swept (OpenAlex Dec 20+, FAA APD/Mat-Su waivers = Jan/Apr 2026, tracker leads stale, web search) and found nothing else.
+- OWED before publish: story_guard override for v1 and v3 (exact commands in each pick.md), only after claims_check passes.
+- v2 must not mention Fairbanks/seismic (tonight's deck lead). v3: document-only visuals, never a child or image, no voice mode.
+- Briefs: briefs/4_6-2-fact-checker-{1,2,3}.md; fact-checkers write claims.json into /home/user/velocity-worktree/out/velocity/<edition>/.
+- Next runner: velocity Phase 2 claims_check per edition, read lead fact at primary, then overrides, then Phase 3. A failed v3 goes down the ladder (re-scout edition 3).

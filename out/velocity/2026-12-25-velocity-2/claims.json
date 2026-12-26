@@ -1,0 +1,195 @@
+{
+  "run_date": "2026-12-25",
+  "story": "Deep learning object detection in ArcGIS Pro tracks thaw ponds in Nome, Alaska, from 2012 to 2023 (Journal of Water and Climate Change, DOI 10.2166/wcc.2026.439)",
+  "source_fetch_summary": {
+    "webfetch_calls": 6,
+    "distinct_urls_fetched": 4,
+    "repeat_reasons": [
+      {"url": "https://api.crossref.org/works/10.2166/wcc.2026.439", "reason": "First response was a paraphrased summary with no verbatim abstract text; one targeted repeat retrieved exact short abstract excerpts and the funder strings."},
+      {"url": "https://api.openalex.org/works/doi:10.2166/wcc.2026.439", "reason": "First response was a paraphrased summary; one targeted repeat retrieved exact excerpts from the rebuilt inverted-index abstract to corroborate Crossref and get the context of the infrastructure and discontinuous permafrost lines."}
+    ]
+  },
+  "claims": [
+    {
+      "id": "C01",
+      "claim": "The paper \"A machine learning-based approach to detect and assess thaw pond change in permafrost landscapes\" was published online in the Journal of Water and Climate Change on December 23rd.",
+      "value": "December 23rd",
+      "verbatim": "Published-online date-parts: [[2026,12,23]]",
+      "source_url": "https://api.crossref.org/works/10.2166/wcc.2026.439",
+      "source_outlet": "IWA Publishing (Crossref deposit for the Journal of Water and Climate Change)",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-23",
+      "fetched": true,
+      "confidence": 0.95,
+      "notes": "Primary event date 2026-12-23. Lead-eligible. Crossref record created 2026-12-23T10:47:49Z; OpenAlex publication_date \"2026-12-23\" corroborates. Title as deposited uses an en dash in \"machine learning-based\", rendered here as a hyphen per house rule. doi.org redirects (302) to iwaponline.com, which returned 403 to the scout and the open-access PDF returned 403 to this check, so the FULL TEXT WAS NOT READ. Evidence is the publisher's Crossref deposit and the OpenAlex copy of the same abstract."
+    },
+    {
+      "id": "C02",
+      "claim": "The method uses deep learning object detection in ArcGIS Pro 3.4.3.",
+      "value": "ArcGIS Pro 3.4.3",
+      "verbatim": "utilizes deep learning object detection in ArcGIS Pro3.4.3",
+      "source_url": "https://api.crossref.org/works/10.2166/wcc.2026.439",
+      "source_outlet": "IWA Publishing (Crossref deposit for the Journal of Water and Climate Change)",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-23",
+      "fetched": true,
+      "confidence": 0.95,
+      "notes": "Abstract writes \"ArcGIS Pro3.4.3\" with no space. OpenAlex corroborates with \"object detection in ArcGIS Pro3.4.3 to develop\"."
+    },
+    {
+      "id": "C03",
+      "claim": "The detector was built using minimal remote sensing training data.",
+      "value": "minimal training data",
+      "verbatim": "using minimal remote sensing training data",
+      "source_url": "https://api.crossref.org/works/10.2166/wcc.2026.439",
+      "source_outlet": "IWA Publishing (Crossref deposit for the Journal of Water and Climate Change)",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-23",
+      "fetched": true,
+      "confidence": 0.93,
+      "notes": "The abstract says \"minimal\", not \"a small amount\". Copy should say minimal training data; the scout's \"small amount of data\" wording is not on the page."
+    },
+    {
+      "id": "C04",
+      "claim": "The study area is Nome, Alaska.",
+      "value": "Nome, Alaska",
+      "verbatim": "in Nome, Alaska",
+      "source_url": "https://api.crossref.org/works/10.2166/wcc.2026.439",
+      "source_outlet": "IWA Publishing (Crossref deposit for the Journal of Water and Climate Change)",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-23",
+      "fetched": true,
+      "confidence": 0.95,
+      "notes": "Abstract says \"in Nome\", not \"near Nome\". Map labels still come from the gazetteer per house rule."
+    },
+    {
+      "id": "C05",
+      "claim": "The abstract describes the study region as a coastal Arctic region over discontinuous permafrost.",
+      "value": "discontinuous permafrost",
+      "verbatim": "highlight changing thaw ponds in a coastal Arctic region over discontinuous permafrost",
+      "source_url": "https://api.openalex.org/works/doi:10.2166/wcc.2026.439",
+      "source_outlet": "OpenAlex (abstract as deposited by IWA Publishing)",
+      "source_is_primary": false,
+      "date_of_source": "2026-12-23",
+      "fetched": true,
+      "confidence": 0.88,
+      "notes": "Crossref abstract carries \"over discontinuous permafrost\" too. The abstract ties this phrase to the study; it is read as describing the Nome site, consistent with OpenAlex's own summary, but the sentence linking Nome and the phrase was not retrieved whole."
+    },
+    {
+      "id": "C06",
+      "claim": "The study observes emerging thaw ponds from 2012 to 2023.",
+      "value": "2012 to 2023",
+      "verbatim": "observe emerging thaw ponds from 2012 to 2023",
+      "source_url": "https://api.crossref.org/works/10.2166/wcc.2026.439",
+      "source_outlet": "IWA Publishing (Crossref deposit for the Journal of Water and Climate Change)",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-23",
+      "fetched": true,
+      "confidence": 0.95,
+      "notes": "No pond counts, area change or year-by-year trend may be stated; the abstract mentions annual fluctuations and pond number and area only in general terms, and the full text was not read."
+    },
+    {
+      "id": "C07",
+      "claim": "The analysis is high resolution at 30 to 50 cm.",
+      "value": "30 to 50 cm",
+      "verbatim": "fine-scale, high-resolution (30–50 cm) analysis",
+      "source_url": "https://api.crossref.org/works/10.2166/wcc.2026.439",
+      "source_outlet": "IWA Publishing (Crossref deposit for the Journal of Water and Climate Change)",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-23",
+      "fetched": true,
+      "confidence": 0.95,
+      "notes": "Source writes the range with an en dash; render as \"30 to 50 cm\" in copy."
+    },
+    {
+      "id": "C08",
+      "claim": "The detector reached a precision of 0.88.",
+      "value": "0.88 precision",
+      "verbatim": "with high precision (precision: 0.88, F1: 0.70)",
+      "source_url": "https://api.crossref.org/works/10.2166/wcc.2026.439",
+      "source_outlet": "IWA Publishing (Crossref deposit for the Journal of Water and Climate Change)",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-23",
+      "fetched": true,
+      "confidence": 0.96,
+      "notes": "OpenAlex carries the identical string. Pair with C09 whenever used: precision 0.88 with F1 0.70 implies recall near 0.58, so the detector misses a substantial share of ponds (recall is derived, not stated in the source)."
+    },
+    {
+      "id": "C09",
+      "claim": "The detector reached an F1 score of 0.70.",
+      "value": "F1 of 0.70",
+      "verbatim": "precision: 0.88, F1: 0.70",
+      "source_url": "https://api.crossref.org/works/10.2166/wcc.2026.439",
+      "source_outlet": "IWA Publishing (Crossref deposit for the Journal of Water and Climate Change)",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-23",
+      "fetched": true,
+      "confidence": 0.96,
+      "notes": "Sanity check passes, F1 below precision means recall is lower than precision. Do not state a recall figure as sourced."
+    },
+    {
+      "id": "C10",
+      "claim": "The abstract says thaw ponds serve as indicators of Arctic permafrost melt.",
+      "value": "indicators of Arctic permafrost melt",
+      "verbatim": "thaw ponds serve as indicators of Arctic permafrost melt",
+      "source_url": "https://api.crossref.org/works/10.2166/wcc.2026.439",
+      "source_outlet": "IWA Publishing (Crossref deposit for the Journal of Water and Climate Change)",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-23",
+      "fetched": true,
+      "confidence": 0.96,
+      "notes": "OpenAlex carries the identical string."
+    },
+    {
+      "id": "C11",
+      "claim": "The abstract links thaw pond monitoring to mitigating infrastructure risk in Arctic regions.",
+      "value": "infrastructure risk",
+      "verbatim": "a crucial aspect of mitigating infrastructure risk in Arctic regions as climate",
+      "source_url": "https://api.openalex.org/works/doi:10.2166/wcc.2026.439",
+      "source_outlet": "OpenAlex (abstract as deposited by IWA Publishing)",
+      "source_is_primary": false,
+      "date_of_source": "2026-12-23",
+      "fetched": true,
+      "confidence": 0.8,
+      "needs_softening": true,
+      "notes": "Crossref abstract carries \"mitigating infrastructure risk in Arctic regions\". The grammatical subject of \"a crucial aspect\" was not retrieved, so attribute it as the authors' framing (\"the authors call it a crucial aspect of mitigating infrastructure risk\") and do not claim the study measured risk to any Nome road, runway or building."
+    },
+    {
+      "id": "C12",
+      "claim": "The work was funded by the Broad Agency Announcement Program and the Cold Regions Research and Engineering Laboratory under award W913E522C0001.",
+      "value": "W913E522C0001",
+      "verbatim": "Broad Agency Announcement Program and the Cold Regions Research and Engineering Laboratory",
+      "source_url": "https://api.crossref.org/works/10.2166/wcc.2026.439",
+      "source_outlet": "IWA Publishing (Crossref deposit for the Journal of Water and Climate Change)",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-23",
+      "fetched": true,
+      "confidence": 0.94,
+      "notes": "Award string returned exactly as \"W913E522C0001\". The deposit does not say \"Army\" or \"Army Corps\"; CRREL is an Army Corps of Engineers lab as general knowledge, but copy should name the lab, not add the Army, unless separately sourced."
+    },
+    {
+      "id": "C13",
+      "claim": "The authors are Sharon Kuo, Siona Roberts, Emma L. Verstraete and Alexandra J. Zachwieja.",
+      "value": "four authors",
+      "verbatim": "Sharon Kuo; Siona Roberts; Emma L. Verstraete; Alexandra J. Zachwieja",
+      "source_url": "https://api.crossref.org/works/10.2166/wcc.2026.439",
+      "source_outlet": "IWA Publishing (Crossref deposit for the Journal of Water and Climate Change)",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-23",
+      "fetched": true,
+      "confidence": 0.9,
+      "notes": "Names come from the structured author list (given and family fields) as returned, joined here with semicolons; OpenAlex matches and lists Sharon Kuo as corresponding author. Affiliations per both records are University of Minnesota Duluth (Medical School and Department of Geography), Max Planck Institute for Evolutionary Anthropology and University of Illinois Urbana-Champaign, returned only in condensed form, so they are not offered as a separate claim. No author is Alaska-based."
+    }
+  ],
+  "stories_surviving": [
+    "Deep learning maps thaw ponds in Nome from 2012 to 2023 at 30 to 50 cm detail"
+  ],
+  "killed": [
+    {"claim": "The detector was trained on a small amount of data.", "why": "The abstract says \"minimal remote sensing training data\", not \"a small amount\"; replaced by C03 in the source's own word."},
+    {"claim": "The study area is near Nome.", "why": "The abstract says \"in Nome, Alaska\"; replaced by C04."},
+    {"claim": "The work was funded through the Army or Army Corps' Cold Regions Research and Engineering Laboratory.", "why": "The Crossref funder string names the Broad Agency Announcement Program and CRREL only, with no Army wording."},
+    {"claim": "Any pond count, pond area change or year-by-year trend around Nome.", "why": "Not in the abstract; the full text (iwaponline.com article and PDF) returned 403 and was not read."},
+    {"claim": "The method is easily transferable to other sites.", "why": "Appeared only in a tool paraphrase of the abstract; no verbatim string retrieved."},
+    {"claim": "Thaw ponds in Nome threaten specific roads, runways or buildings.", "why": "Not in the source; the abstract speaks of infrastructure risk in Arctic regions generally (see C11)."}
+  ]
+}
