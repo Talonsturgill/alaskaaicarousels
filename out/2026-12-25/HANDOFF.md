@@ -43,3 +43,10 @@
 - Lenses (rotated off cartographer, which ran 12-22/23/24): 1 systems-illustrator, 2 field-documentarian, 3 editorial-essayist. Briefs out/2026-12-25/briefs/5-1-treatment-director-{1,2,3}.md.
 - treatment-director has Read only: main session saves each final markdown verbatim to out/2026-12-25/treatments/treatment-{1-systems-illustrator,2-field-documentarian,3-editorial-essayist}.md (folder exists).
 - Next runner: Phase 5 step 2 (judge, synthesize into selection.md), step 3 storyboard.md with CRAFT PLAN, step 4 dossier_check.py.
+## Phase 4.6 velocity, Phase 0 done + Phase 1 sweep started (runner 7)
+- run_cost phase 4.6 marked. velocity.py owed: 3 missing (2026-12-25-velocity-1..3, land Sat Dec 26; v1 X 05:15 AKST = 14:15Z first).
+- Worktree /home/user/velocity-worktree (detached origin/main f5db4e2a6). In it: out/velocity/connected.json, told.json, told_deck.txt; engine clone + npm ci + video_kit install (log out/velocity/engine_clone.log).
+- No VELOCITY_QUEUE entry. Tonight's research gives nothing usable (only S2 aurora is Dec 21+, set aside for no AI = stays out).
+- Own sweep (~16 searches, feeds, FR/NSF/Crossref/USAspending APIs) found no clean Dec 21+ AI story; every hit told or stale. What was checked: briefs/ctx/velocity_sweep_checked.md.
+- SPAWNED: 3 velocity scouts briefs/4_6-1-scout-{1,2,3}.md (government, science/maritime, national). Main session saves each JSON verbatim to /home/user/velocity-worktree/out/velocity/scouts/v{1_government,2_science,3_national}.json.
+- Next runner: Phase 4.6 at velocity Phase 1 ranking (candidates.json, beat_weight rank --velocity, checks, pick.md, freshness), then Phase 2 fact-checker briefs.
