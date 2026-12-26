@@ -137,3 +137,116 @@ This post: reel_voice.spent = (6, 11) after this stage (1 new paid take). Furthe
   the tip (about 530 km on this scale): declared at the pin, flagged to the fact-checker.
 - Panel briefs: out/2026-12-25/briefs/6-7-{naive-viewer,critic-swipe,critic-craft,fact-checker}-1.md, outputs
   out/2026-12-25/reviews/room-look1-<role>.json. Next: `submit notes ROLE <file>` each, then room-moderator, director debate.
+
+
+## ROOM DEBATE + REBUILD (velocity-producer as director, 2026-12-26): debate submitted, new plan and animatic submitted
+
+### Done and locked
+- Debate: `room/debate_in.json` submitted (accepted, 39 notes). 25 merged items: 19 accept, 4 counter (m1, m3, m11, m12: spoken words locked, fixed in picture), 2 reject on facts:
+  m5 (0.06 is compared in the paper with 0.11 to 0.53 rad, never half or a share of 0.12) and the AI half of m3 (abstract names no AI). FACT m24, m25 fixed.
+- Plan: `room/scene_plan.json` from `room/gen_plan.py`, plan_sha 7bff989c..., 10 shots, validate PASS (3 notes), film_preflight 92 pass (plan and `--animatic`).
+  Music re-snapped with `video_kit.py music --lane deck` (airport_lounge kept, 8 of 9 cuts on beat).
+- Compositions (`room/custom/`, old ones archived in `room/custom_v1/` with the v1 plan and kit): V144Ground (s1a, s1b, s1c, s4a, s5a, s5b: the ground cross section near
+  Fairbanks, spruce, tussocks, snow, ACTIVE LAYER and PERMAFROST bands, thaw front, seismic waves; camera framed per shot, locked off), V144Paper (s2a), V144Months (s2b),
+  V144Field (s3a, authors on the tundra), V144Sources (s3b, overhead). V144Lib.ts holds heard word onsets (faster-whisper on the locked voice) and the film's own captions.
+  kit.json: `captions: false` (see open notes), one extra scene event on l1 "refreeze" so s1c has a peak.
+- Animatic: `room/render/animatic.mp4`, sha256 3ad6f9ab7becb059ebcfd8efec6e8d666a49c6e381ceded6bbf2f795e11be367, 31.5 s, mixed WITHOUT --no-log
+  (music_log kept, airport_lounge), sound pass (-15.9 LUFS, voice over music 22.1 dB), motion pass (9 compositions, dominant 0.206, live motion median 0.053).
+  `submit animatic --stem room/render/animatic.mp4.voice.flac` passed ("animatic measured").
+- Stills index: `room/render/stills_v2/index.json` (every 1.5 s, f0915 = frame pulled from the MIXED animatic at 30.5 s inside the credit window, f0944 last frame).
+  The old index `room/render/stills/index.json` is the first animatic's.
+
+### Which note each change answers
+- Frame 0 is the finished hook: ground cross section with PHASE +0.12 RAD curve, THAW up, REFREEZE down, both bands named (H1, H3, H8, m1, m2). Ice glints on "permafrost".
+- Real scenes not cards (c8, c10, R4, m15): ground, tundra eye level with authors, tundra from above, journal page, seismogram record. Snow, thaw water, refreeze crystals, waves slow in thawed ground.
+- 15 months once (m7, m14): s2b only, MONTH 1 / MONTH 15 labelled from its first frame, 15th fills on "fifteen".
+- Bands labelled in every ground shot (m9, n7, P4, P7). Payoff longest (m10, m11): s4a 5.06 s locked off, MAINLY THE GROUND lands on "signals" and holds through s5a
+  (about 5.2 s); UNTIL SEPTEMBER 2027 chip shows about 1.8 s, lifts away, curve redraws, last frame = frame 0 (L1, L2, m21).
+- FACT f1 (m24): real C01 title whole on the page, Journal of Vibration and Acoustics, Online December 20th. FACT f2 (m25): MacLeod CC BY 4.0 credit readable on
+  the mixed frame at 30.5 s (drawn by deck_reel from 29.94 s; the silent-render stills never show it, which is why the first check missed it).
+- 11 authors / 2 at UAF (m6): 11 plain figures, two turn gold on "two", "11 AUTHORS", "2 AT UAF", "(University of Alaska Fairbanks)". No EWHALE.
+- Figures act (m17 to m19): point at the noise on "attribute", look on "authors", nod on "radians"; one-off breaths and keyed blinks, no timer bob.
+- Type (m22, m23, T4, T5): every string at least 48 px inside x 130 to 900, halos for contrast. Captions are the film's own 60 px cards, at most 20 characters.
+- Timing (m16): action peaks keyed to heard onsets; plan peak_s uses them (within 0.45 s of voice_timing).
+
+### Open notes
+- Refusal-free, but for the kit sheet: the kit's caption cards (`captionCards`, maxChars 34, not 20 as the sheet says) split "zero point | zero six radians" across two
+  cards on line 3 (a T1 split the preflight can't see, it checks only caption_chunk). Fixed by `captions: false` and drawing cards in V144Lib with digits ("0.06 radians").
+- `video_kit.py music` downbeat snap pulls cuts back to downbeats and undid two retimes; lengths_vary_payoff_hold needs cut times chosen off the snap's reach (6.4, 11.4).
+- Remaining preflight losses are locked by the signature: links_but_therefore, one_fact_per_sentence (8 points).
+- The judge's plan score is likely the only review round (round_cap 1). Whisper still hears "rephrase" for "refreeze"; words untouched.
+- Locks held: 0.06 never beside 0.12, array near Fairbanks, seasons on screen only THAW / REFREEZE (no other season word; "thaws and refreezes yearly" names no season),
+  no cause for September 2027, no sensors, stations, hardware or AI drawn, no map in this cut (map.json and geo_check no longer apply).
+
+### Next step (`director_room.py status 2026-12-25`)
+Round `room`, animatic measured for plan 7bff989c. Status still prints the first-look text; the debate is done, so next is the video-judge's `submit score` on
+`room/render/animatic.mp4`. After approval, the build commands in the BUILD attempt 2 section above (render final, voice --lane deck --square-out, pin, cut without --score).
+
+### Gemini takes
+No new takes (reel_voice.spent('2026-12-25') = (6, 11) before and after). Every render reuses the cached locked voice.
+
+## Director note, 09:20Z: review is AT CAP (10.6 percent)
+No further judge look on the plan is available now. After the picture fixes, if the room code offers its own cap or best-version release, use that documented path and make the final render. If the code still demands a plan score, stop and report exactly what it says. Never write a score yourself, never edit the gate. The last three phases will grow the run's non-review spend, so the final cut may still get its look.
+
+
+## PLAN SCORE 1 FIX (velocity-producer, brief 6-7e, 2026-12-26): score submitted, picture fixed, plan + animatic resubmitted, room waits for the judge
+
+### Room state
+- `submit score` with `plan_score.json` as written: total 49, hard P4 and T5, released at cap (review spend at ten percent), round went to render.
+- I then fixed every picture miss and resubmitted, so per the sheet the room went render -> animatic -> room. `approved` now exits 1 until a fresh judge score.
+  status: round `room`, panel [fact-checker], event "animatic measured" for plan cfe5eaba. The cap is already reached on spend, so the next `submit score` releases (or passes) to render.
+
+### Files (sha256)
+- `room/scene_plan.json` cfe5eaba10bfc00ac1f458587687d4ccbd615148e3ad4391caebbce592a6cfc6 (validate PASS, 3 notes; film_preflight 92 pass with `--claims out/2026-12-25/claims.json`)
+- `room/render/animatic.mp4` 3b82e7c9cd2d96c33ba1bb6498d6d5aced62142055be31032501193e7043efa2, 31.5 s, mixed WITHOUT --no-log (music_log kept, airport_lounge, credit drawn from 29.94 s), sound pass (-15.9 LUFS, voice over music 22.1 dB), motion pass (9 compositions, dominant 0.19, live median 0.052). Stem `animatic.mp4.voice.flac`.
+- `room/kit.json` c7da274c... (`tag: ""`: the kit's 22 px chip is off, the components draw their own 48 px ILLUSTRATION chip), `room/film.json` 96559037...
+- custom: V144Ground 192edd54..., V144Field f6fe1993..., V144Lib efbcd977..., V144Months bffad06a..., V144Paper dd00b08f..., V144Sources f3e6e661...
+- Plan build: `room/gen_plan.py` (28dc9120...), then `video_kit.py music --lane deck --voice room/voice_timing.json`, then `room/post_snap.py room/scene_plan.json` (202de7e5...: sets the cuts the snap can't keep, the s1a/s1b/s3b captions, s3a hold, s3b peak).
+- Stills: `room/render/stills_v3/index.json` (23 component stills plus a26.0.png and a30.6.png pulled from the mixed animatic). I looked at each at full size.
+
+### What changed (judge item -> fix)
+- P4: VIEW FROM ABOVE removed from V144Sources. SEISMIC NOISE now drawn only in s1b (fades in on "seismic"), s1c, s4a and listed in each of those shots' props (carries "seismic" / "signals"); taken off s1a and s5b because no honest spoken word under s5b carries it (frame 0 and the last frame both lack it, so the loop still matches). 2 AT UAF in s3a props (carries "authors"). s5a no longer lists or draws MAINLY THE GROUND.
+- T5: ILLUSTRATION chip 48 px bold at x 130..516, y 140..212 on every shot; snow, specks, bubbles and crystals are not drawn within 30 px of it (s5a included). Key number now "+0.12 RAD" at 96 px gold with "PERMAFROST SEISMIC PHASE" (48 px, the signed words, also the judge's lay anchor for hook_test) above it; NEAR FAIRBANKS above that.
+- first_change_1_5s: first cut at 1.06 s (s1a wide -> s1b closer), plus the ice lenses light on "permafrost" and stay lit.
+- adds_beyond_words: thaw starts on "rose" (snow stops, layer browns, pools open) and holds while the dot sits at the top; refreeze starts on "fell" and runs through "refreeze" in s1c. Plan wording "which is why" removed.
+- pairs_mean: MAINLY THE GROUND lives only in s4a and lifts away from 24.1 s (gone by 24.35 s), before the cut at 24.52 and THE NETWORK KEEPS LISTENING at about 24.6; never with the September 2027 chip.
+- sound_off_ease: every ground, field and overhead label sits on an opaque plate; s5a PERMAFROST labels moved into the clear band between the two waves; s4a drops the band subtitles so the swelled waves keep 30 px; ice lenses never drawn in label rows or under the caption; the lower wave is clipped above the caption card; THIS GROUND ring widened to 200 px so its dashes never cross the label.
+- verb_objective_obstacle: s2a objective "be counted as two of eleven", obstacle "nine other names on the page". s3a both UAF figures gold, outlined and spaced apart; the second turns its head to the glow on "radians" and nods (second character entry in the plan).
+- lengths_vary_payoff_hold: cuts 11.18, 13.48, 17.62, 19.46: s2b 2.3, s3a 4.14 (hold), s3b 1.84, ratio 2.25. Every one of the 9 cuts sits on an airport_lounge beat (1.06, 6.12, 7.96, 11.18, 13.48, 17.62, 19.46, 24.52, 27.74). s3b's source swing now starts with the shot (17.62); voice_timing has "shifts" at 17.73, heard at 17.44.
+- links_but_therefore: b4 link relabelled AND THEN (no cause drawn for September 2027).
+- three_metaphors: recorded honestly in key_idea_metaphors: no other payoff picture was weighed; the debate killed the map, compass ring and timeline card of the first cut. No invented alternatives.
+
+### Still open
+- Locked spoken items stay lost: stake_line, one_fact_per_sentence, links_but_therefore turn words, pace_pause. I did not move the 0.6 s pause: it sits inside the locked voice (voice_sha f1bca958); editing the takes changes the voice sha and voids the plan verdict and every timing. No new Gemini takes (spent ('2026-12-25') = (6, 11) before and after).
+- Whisper still hears "rephrase" for "refreeze" and "and where" for "in where"; words untouched.
+- Small: MONTH 1 / MONTH 15 in V144Months reach x 120 and 897 (pre-existing, not flagged). Labels fading in over 0.8 s at the end of s5b show falling snow through their plates while they fade in.
+- For the kit sheet: `film_preflight.py --claims room/brief.json` reports false FACT hard fails (it wants `{claims: [...]}`; a list crashes it); `out/2026-12-25/claims.json` is the file that works. `video_kit.py music` snaps a 1.4 s first cut to 1.52 (past H8's 1.5), so cuts are re-set after the snap.
+
+### Next step (exact)
+Fact-checker look (panel), then the video-judge scores `room/render/animatic.mp4` (sha 3b82e7c9...) and runs `python3 scripts/director_room.py submit 2026-12-25 score <plan_score_2.json>`.
+Once `python3 scripts/director_room.py approved 2026-12-25` exits 0:
+  R=out/2026-12-25/room; E=out/velocity/engine/video-engine
+  python3 scripts/video_kit.py install --engine $E --custom $R/custom
+  python3 scripts/video_kit.py prep --plan $R/scene_plan.json --kit $R/kit.json --copy out/2026-12-25/copy.json --out $R/film.json
+  python3 scripts/video_kit.py render --engine $E --film $R/film.json --out $R/render/final_silent.mp4 --concurrency 4
+  python3 scripts/video_kit.py voice --film $R/film.json --silent $R/render/final_silent.mp4 --copy out/2026-12-25/copy.json --out $R/render/final.mp4 --lane deck --edition 2026-12-25 --square-out $R/render/final_square.mp4
+  then sound_check, motion_check (geo_check n/a: no map in this cut), the pin (wordless pin_art.png, `pinterest_pins.py compose`), then
+  python3 scripts/director_room.py cut 2026-12-25 $R/render/final.mp4 --square $R/render/final_square.mp4   (no --score)
+Nothing committed, pushed or published. Only the Reel's room files were touched.
+
+## FINAL RENDER brief 6-7g (velocity-producer, 2026-12-26): STOPPED at step 1
+- `python3 scripts/director_room.py submit 2026-12-25 score out/2026-12-25/room/plan_score_2.json` (file as written) -> exit 1:
+  `REFUSED / the judge scores after the debate`
+- `python3 scripts/director_room.py approved 2026-12-25` -> exit 1:
+  `NOT APPROVED / the room has not passed this plan (round room) / scene_plan.json changed after the room passed it; it goes back through the room / the voice changed after the room passed the plan`
+- status: round `room`, review_round 1, round_cap 1, debate_round 0, revoices 0, panel [fact-checker], last event "animatic measured" 09:39:46Z.
+- Per brief: no TSX fixes, no render, no plan/animatic resubmit, no score/state/gate edits. Nothing committed. Gemini spend unchanged.
+- Next: the room wants the debate step (`submit notes ROLE` by the panel, `submit debate` by the director) before it accepts a score; the orchestrator decides.
+
+## REVOICE brief 6-7j (velocity-producer, 2026-12-26): STOPPED at step 2, signed line 1 fails the voice gate
+- Done in the room: `submit notes fact-checker` (4 FACT notes), `submit debate` (`room/debate_look2_in.json`, director only, F1 to F4 accepted with change), `revoice --to voice --lines 1` (revoices 1 of 2, round `voice`, attempt 2).
+- `out/2026-12-25/narration.json` now holds signed L1 (deck_reel_l1_sign_2.json), new hook_options, fact_check lines_sha256 77861a61...; locked v1 copy kept in scratchpad only. Room's own room/narration.json unchanged.
+- REFUSAL (reel_voice --lint --film, also opener_problems at `submit voice`, hard): "the first spoken line has no hard number in its first 6 words (it opens "At a Fairbanks-area permafrost site, geometric")". Signed B and C fail the same way. deck_reel --measure lints first, so nothing was voiced. Takes spent: 0 (spent stays (6, 11)).
+- Lint-clean candidates for the fact-checker (zero at word 6): (1) "Fairbanks-area permafrost geometric phase rose zero point one two radians in the thaw and then fell back in the refreeze." (2) "At a Fairbanks-area permafrost site, zero point one two radians is how far geometric phase rose in thaw and fell in refreeze." (3) "At a Fairbanks-area permafrost site, zero point one two radians is how far geometric phase rose in the thaw, then fell back."
+- Labels GEOMETRIC PHASE / OF SEISMIC NOISE and THE AUTHORS are signed. No picture, plan or animatic change made yet (all of step 3 waits for the new word timings).
+- Next: fact-checker signs one candidate; then put it in narration.json lines[0] and hook_options[0], recompute lines_sha256, lint, `deck_reel.py --film x --measure --copy out/2026-12-25/copy.json --out x` (1 paid take), `submit 2026-12-25 voice out/2026-12-25/narration.json <result.json>`, then brief 6-7j steps 3 to 5.

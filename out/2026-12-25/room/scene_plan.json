@@ -2,12 +2,12 @@
  "film_id": "2026-12-25-deck-reel",
  "edition": "2026-12-25",
  "fps": 30,
- "proposition": "A seismic array near Fairbanks heard its permafrost signal rise 0.12 radians in spring thaw and fall in refreeze, and the authors say changes in the ground dominate it.",
- "payoff_frame": "MAINLY THE GROUND held over the thawed ground cross section while the gold waves swell through it.",
- "hook_question": "Why would permafrost near Fairbanks move a seismic reading 0.12 radians?",
- "hook_answered_at_s": 21.74,
+ "proposition": "At a seismic deployment near Fairbanks, the geometric phase of seismic noise rose 0.12 radians in the spring thaw and fell in the refreeze, and the authors say changes in the ground dominate the signals.",
+ "payoff_frame": "MAINLY THE GROUND held over the ground cross section while the gold waves swell through both layers.",
+ "hook_question": "Why would the geometric phase of seismic noise near Fairbanks swing 0.12 radians?",
+ "hook_answered_at_s": 24.02,
  "voice": {
-  "sha256": "f1bca9588bb26dab9f9d578634d7311bdb5ad26cfa9ce8293540798b4675c4c5",
+  "sha256": "64a0e6c91d1c2bd128c9a647c926e0c3d113674c6be3b9deffd912cc047cc085",
   "timing": "voice_timing.json",
   "lead_s": 0.15,
   "gap_s": 0.3
@@ -34,16 +34,16 @@
  "beats": [
   {
    "beat_id": "b1",
-   "summary": "The Fairbanks area permafrost seismic phase rose 0.12 radians in the thaw and fell back in the refreeze.",
+   "summary": "At a Fairbanks area permafrost site, the geometric phase rose 0.12 radians in the thaw and fell in the refreeze.",
    "link_to_next": "THEREFORE",
    "lines": [
     {
      "line_id": "l1",
-     "text": "Fairbanks-area permafrost seismic phase rose zero point one two radians in the thaw and then fell back in the refreeze.",
+     "text": "At a Fairbanks-area permafrost site, zero point one two radians is how far geometric phase rose in the thaw and fell in the refreeze.",
      "start_s": 0.15,
-     "end_s": 7.23,
+     "end_s": 9.51,
      "accent_word": "rose",
-     "accent_word_s": 2.59,
+     "accent_word_s": 6.8,
      "claim_ids": [
       "C01",
       "C03"
@@ -52,15 +52,15 @@
       {
        "shot_id": "s1a",
        "start_s": 0.0,
-       "duration_s": 1.52,
+       "duration_s": 1.5,
        "purpose": "open on the finished hook: the ground near Fairbanks with the 0.12 swing drawn on it",
-       "what_the_viewer_sees": "Frame 0 is a cross section of the ground near Fairbanks under snow: spruce and tussocks on top, the ACTIVE LAYER and PERMAFROST bands labelled, gold seismic noise rolling through both, and a gold phase curve riding above the ground marked PHASE +0.12 RAD, THAW up and REFREEZE down. Ice lenses in the permafrost glint as the word lands.",
+       "what_the_viewer_sees": "Frame 0 is a cross section of the ground near Fairbanks under snow: spruce and tussocks on top, the ACTIVE LAYER and PERMAFROST bands labelled, gold seismic noise rolling through both, and a gold phase curve riding above the ground marked GEOMETRIC PHASE / OF SEISMIC NOISE over a large +0.12 RAD, THAW up and REFREEZE down. On Fairbanks-area the NEAR FAIRBANKS label settles; on permafrost a glint sweeps the ice lenses in the PERMAFROST band and they stay lit.",
        "what_it_adds_beyond_the_words": "The whole finding in one picture before it is said: which layer thaws, which stays frozen, and which way the phase moves in each season",
        "action": {
-        "who": "the permafrost band",
-        "verb": "glints with ice",
-        "peak_s": 0.88,
-        "peak_word": "permafrost"
+        "who": "the NEAR FAIRBANKS label",
+        "verb": "settles onto the ground it names",
+        "peak_s": 0.5,
+        "peak_word": "Fairbanks-area"
        },
        "characters": [],
        "props_and_labels": [
@@ -72,7 +72,12 @@
         {
          "id": "phase",
          "carries_words": "zero point one two radians",
-         "text_on_screen": "PHASE +0.12 RAD"
+         "text_on_screen": "+0.12 RAD"
+        },
+        {
+         "id": "phlab",
+         "carries_words": "geometric phase",
+         "text_on_screen": "GEOMETRIC PHASE OF SEISMIC NOISE"
         },
         {
          "id": "thawlab",
@@ -85,11 +90,6 @@
          "text_on_screen": "REFREEZE"
         },
         {
-         "id": "noise",
-         "carries_words": "seismic",
-         "text_on_screen": "SEISMIC NOISE"
-        },
-        {
          "id": "active",
          "carries_words": "thaw",
          "text_on_screen": "ACTIVE LAYER thaws and refreezes yearly"
@@ -97,7 +97,7 @@
         {
          "id": "perma",
          "carries_words": "permafrost",
-         "text_on_screen": "PERMAFROST stays frozen"
+         "text_on_screen": "PERMAFROST"
         }
        ],
        "camera": {
@@ -110,19 +110,19 @@
        "carry_into_next_cut": "the gold curve and the active layer carry into the close",
        "transition": "cut",
        "sound": [],
-       "caption_chunk": "Fairbanks area permafrost"
+       "caption_chunk": "At a Fairbanks area"
       },
       {
        "shot_id": "s1b",
-       "start_s": 1.52,
-       "duration_s": 4.88,
+       "start_s": 1.5,
+       "duration_s": 6.44,
        "purpose": "show the reading climbing in the thaw to its exact size and falling back",
-       "what_the_viewer_sees": "Closer on the curve: a gold dot climbs it on rose, the PHASE +0.12 RAD label pulses on radians, the thaw front sinks brown through the active layer as the snow melts into pools and the noise waves slow and bunch up in the wet ground, then the dot drops back to the baseline on fell.",
-       "what_it_adds_beyond_the_words": "Thawed ground slows the waves, which is why the phase rises",
+       "what_the_viewer_sees": "Closer on the curve under GEOMETRIC PHASE / OF SEISMIC NOISE: +0.12 RAD pulses on radians; on rose a gold dot climbs the curve while the snow stops, the thaw front sinks brown through the active layer and pools open, and THAW is marked as the voice says it.",
+       "what_it_adds_beyond_the_words": "The season is on screen with the number: the reading sits high while the active layer is thawed and comes down as it refreezes",
        "action": {
         "who": "the gold phase dot",
         "verb": "climbs the curve",
-        "peak_s": 2.45,
+        "peak_s": 6.5,
         "peak_word": "rose"
        },
        "characters": [],
@@ -130,24 +130,29 @@
         {
          "id": "phase",
          "carries_words": "zero point one two radians",
-         "text_on_screen": "PHASE +0.12 RAD",
-         "at_s": 3.84
+         "text_on_screen": "+0.12 RAD",
+         "at_s": 3.65
+        },
+        {
+         "id": "phlab",
+         "carries_words": "geometric phase",
+         "text_on_screen": "GEOMETRIC PHASE OF SEISMIC NOISE"
         },
         {
          "id": "thawlab",
          "carries_words": "thaw",
          "text_on_screen": "THAW",
-         "at_s": 4.96
+         "at_s": 7.19
+        },
+        {
+         "id": "refrlab",
+         "carries_words": "refreeze",
+         "text_on_screen": "REFREEZE"
         },
         {
          "id": "active",
          "carries_words": "thaw",
          "text_on_screen": "ACTIVE LAYER thaws and refreezes yearly"
-        },
-        {
-         "id": "perma",
-         "carries_words": "permafrost",
-         "text_on_screen": "PERMAFROST stays frozen"
         }
        ],
        "camera": {
@@ -163,26 +168,26 @@
         {
          "type": "sfx",
          "what": "tick as the 0.12 label pulses",
-         "at_s": 3.84,
+         "at_s": 3.65,
          "why": "the exact number locks",
          "kind": "tick",
          "gain_db": -26
         }
        ],
-       "caption_chunk": "phase rose 0.12 radians in the thaw",
-       "hold": "the dot holds at the top under PHASE +0.12 RAD so the number reads"
+       "caption_chunk": "0.12 radians",
+       "hold": "the number holds under GEOMETRIC PHASE while the dot waits at the start of the curve, then climbs on rose"
       },
       {
        "shot_id": "s1c",
-       "start_s": 6.4,
-       "duration_s": 1.56,
+       "start_s": 7.94,
+       "duration_s": 2.3,
        "purpose": "complete the cycle so the swing reads as seasonal",
-       "what_the_viewer_sees": "Close in the active layer under the resting gold dot: on refreeze ice crystals grow back up through the brown wet soil, the pools close and snow starts falling again, REFREEZE marked above.",
+       "what_the_viewer_sees": "Close in the active layer: on fell the gold dot drops back down the curve, and ice crystals grow back up through the brown wet soil and close it on refreeze, the pools close and snow starts falling again, REFREEZE marked above.",
        "what_it_adds_beyond_the_words": "The ground freezes back and the reading rests where it began",
        "action": {
         "who": "the ice in the active layer",
         "verb": "grows back up through the soil",
-        "peak_s": 6.5,
+        "peak_s": 8.75,
         "peak_word": "refreeze"
        },
        "characters": [],
@@ -196,11 +201,6 @@
          "id": "active",
          "carries_words": "thaw",
          "text_on_screen": "ACTIVE LAYER thaws and refreezes yearly"
-        },
-        {
-         "id": "perma",
-         "carries_words": "permafrost",
-         "text_on_screen": "PERMAFROST stays frozen"
         }
        ],
        "camera": {
@@ -213,7 +213,7 @@
        "carry_into_next_cut": "the refrozen ground hands off to the page",
        "transition": "cut",
        "sound": [],
-       "caption_chunk": "fell back in the refreeze"
+       "caption_chunk": "fell in the refreeze"
       }
      ]
     }
@@ -227,10 +227,10 @@
     {
      "line_id": "l2",
      "text": "Now a paper with two UAF scientists reports that swing from about fifteen months of seismic noise.",
-     "start_s": 7.53,
-     "end_s": 13.61,
+     "start_s": 9.81,
+     "end_s": 15.89,
      "accent_word": "fifteen",
-     "accent_word_s": 11.76,
+     "accent_word_s": 14.04,
      "claim_ids": [
       "C01",
       "C02",
@@ -240,15 +240,15 @@
      "shots": [
       {
        "shot_id": "s2a",
-       "start_s": 7.96,
-       "duration_s": 3.44,
+       "start_s": 10.24,
+       "duration_s": 3.68,
        "purpose": "introduce the paper by its real title and the two UAF scientists among its authors",
-       "what_the_viewer_sees": "The paper's first page lands on a lit desk: JOURNAL OF VIBRATION AND ACOUSTICS, the full real title underlined in gold on paper, Online December 20th, and a row of 11 plain author figures; on two, two of them turn gold and step up, and 2 AT UAF with University of Alaska Fairbanks lands on scientists.",
+       "what_the_viewer_sees": "The paper's first page lands on a lit desk: JOURNAL OF VIBRATION AND ACOUSTICS, the full real title underlined in gold on paper, Online December 20th, and a row of 11 plain author figures; on two, the 2nd and 4th (the two UAF authors in the Crossref order) turn gold and step up, and 2 AT UAF with University of Alaska Fairbanks lands on scientists.",
        "what_it_adds_beyond_the_words": "The journal, the online date, the real title and that the two UAF scientists are two of 11 authors",
        "action": {
         "who": "the two UAF author figures",
         "verb": "step up and turn gold",
-        "peak_s": 8.6,
+        "peak_s": 10.84,
         "peak_word": "two"
        },
        "characters": [
@@ -256,9 +256,9 @@
          "cast_id": "authors",
          "acts_on_words": "two",
          "verb": "step up from the author row",
-         "peak_s": 8.6,
-         "objective": "show who wrote the study",
-         "obstacle": "the study is a page of eleven names",
+         "peak_s": 10.84,
+         "objective": "be counted as two of eleven",
+         "obstacle": "nine other names on the page",
          "entrance": "E1"
         }
        ],
@@ -272,7 +272,7 @@
          "id": "uaf",
          "carries_words": "UAF scientists",
          "text_on_screen": "11 AUTHORS 2 AT UAF University of Alaska Fairbanks",
-         "at_s": 9.24
+         "at_s": 11.52
         }
        ],
        "camera": {
@@ -290,15 +290,15 @@
       },
       {
        "shot_id": "s2b",
-       "start_s": 11.4,
-       "duration_s": 2.7,
+       "start_s": 13.92,
+       "duration_s": 1.84,
        "purpose": "make the fifteen months of recording countable in one drawing",
-       "what_the_viewer_sees": "A seismogram record of fifteen month cells, labelled MONTH 1 and MONTH 15 from its first frame, already filled past month six; the pen races on and the fifteenth cell fills gold on fifteen, then a bracket and ABOUT 15 MONTHS land on months.",
+       "what_the_viewer_sees": "A seismogram record of fifteen month cells, labelled MONTH 1 and MONTH 15 from its first frame, already filled through month nine; on fifteen the pen races through the last six cells and the fifteenth fills gold, then a bracket and ABOUT 15 MONTHS land on months.",
        "what_it_adds_beyond_the_words": "Nonstop recording, one cell a month, the length made visible",
        "action": {
         "who": "the recording pen",
         "verb": "fills the fifteenth month",
-        "peak_s": 11.55,
+        "peak_s": 14.2,
         "peak_word": "fifteen"
        },
        "characters": [],
@@ -312,7 +312,7 @@
          "id": "months",
          "carries_words": "months",
          "text_on_screen": "ABOUT 15 MONTHS",
-         "at_s": 12.1
+         "at_s": 14.38
         },
         {
          "id": "nonstop",
@@ -333,7 +333,7 @@
         {
          "type": "sfx",
          "what": "pop as the fifteenth month fills",
-         "at_s": 11.55,
+         "at_s": 14.2,
          "why": "the count completes",
          "kind": "pop",
          "gain_db": -26
@@ -354,25 +354,25 @@
     {
      "line_id": "l3",
      "text": "The authors attribute zero point zero six radians to seasonal shifts in where the noise comes from.",
-     "start_s": 13.91,
-     "end_s": 19.43,
+     "start_s": 16.19,
+     "end_s": 21.71,
      "accent_word": "radians",
-     "accent_word_s": 16.46,
+     "accent_word_s": 18.74,
      "claim_ids": [
       "C04"
      ],
      "shots": [
       {
        "shot_id": "s3a",
-       "start_s": 14.1,
-       "duration_s": 3.06,
+       "start_s": 15.76,
+       "duration_s": 3.68,
        "purpose": "show the authors attributing 0.06 radians to the noise direction",
-       "what_the_viewer_sees": "Out on the tundra at dusk, the two plain author figures under 2 AT UAF; gold noise rings roll in across the ground from a glow on the left horizon; the gold figure lifts an arm and points at it on attribute, and 0.06 RAD FROM NOISE DIRECTION lands over the glow on radians with a dotted line to the source.",
+       "what_the_viewer_sees": "Out on the tundra at dusk, two plain author figures under THE AUTHORS; gold noise rings roll in across the ground from a glow on the left horizon; the second figure already watches the glow and only breathes and blinks; the first figure lifts an arm and points at it on attribute, and on radians 0.06 RAD FROM NOISE DIRECTION lands over the glow with a dotted line to the source.",
        "what_it_adds_beyond_the_words": "The 0.06 belongs to where the noise comes from, not to the ground, shown on the land itself",
        "action": {
         "who": "the gold author figure",
         "verb": "pins 0.06 RAD to the incoming noise",
-        "peak_s": 16.1,
+        "peak_s": 18.45,
         "peak_word": "radians"
        },
        "characters": [
@@ -380,8 +380,8 @@
          "cast_id": "authors",
          "acts_on_words": "attribute",
          "verb": "points at the incoming noise",
-         "peak_s": 14.4,
-         "objective": "credit part of the swing to the noise",
+         "peak_s": 16.66,
+         "objective": "credit part of the signal to the noise",
          "obstacle": "the noise moves with the seasons",
          "entrance": "E1"
         }
@@ -391,6 +391,11 @@
          "id": "r06",
          "carries_words": "zero point zero six radians",
          "text_on_screen": "0.06 RAD FROM NOISE DIRECTION"
+        },
+        {
+         "id": "authorslab",
+         "carries_words": "authors",
+         "text_on_screen": "THE AUTHORS"
         }
        ],
        "camera": {
@@ -401,30 +406,31 @@
        },
        "framing": "wide",
        "carry_into_next_cut": "the gold rings carry into the overhead view",
-       "transition": "J cut",
+       "transition": "L cut",
        "sound": [
         {
          "type": "sfx",
          "what": "hit as 0.06 RAD lands",
-         "at_s": 16.1,
+         "at_s": 18.45,
          "why": "the attribution lands",
          "kind": "hit",
          "gain_db": -26
         }
        ],
-       "caption_chunk": "The authors attribute 0.06 radians"
+       "caption_chunk": "The authors attribute 0.06 radians",
+       "hold": "the two figures and the 0.06 RAD label hold still on the tundra while the noise rings roll in, so the label reads"
       },
       {
        "shot_id": "s3b",
-       "start_s": 17.16,
-       "duration_s": 2.3,
+       "start_s": 19.44,
+       "duration_s": 2.77,
        "purpose": "show what a seasonal shift in noise direction means",
        "what_the_viewer_sees": "Seen from above, the same tundra with spruce crowns and ponds around a dashed ring marked THIS GROUND; gold rings spread from a NOISE SOURCE glow at the upper left, and on shifts the glow swings round the ring to the lower right with a white arrow tracing the move.",
        "what_it_adds_beyond_the_words": "Direction drawn as a bearing that moves while the ground stays put",
        "action": {
         "who": "the noise source",
         "verb": "swings to a new bearing",
-        "peak_s": 17.5,
+        "peak_s": 19.72,
         "peak_word": "shifts"
        },
        "characters": [],
@@ -459,49 +465,54 @@
   {
    "beat_id": "b4",
    "summary": "They say changes in the ground itself dominate the signals they observed.",
-   "link_to_next": "THEREFORE",
+   "link_to_next": "AND THEN",
    "lines": [
     {
      "line_id": "l4",
      "text": "They say changes in the ground itself dominate the signals they observed.",
-     "start_s": 19.73,
-     "end_s": 23.81,
+     "start_s": 22.01,
+     "end_s": 26.09,
      "accent_word": "dominate",
-     "accent_word_s": 21.66,
+     "accent_word_s": 23.94,
      "claim_ids": [
       "C04"
      ],
      "shots": [
       {
        "shot_id": "s4a",
-       "start_s": 19.46,
-       "duration_s": 5.06,
+       "start_s": 22.21,
+       "duration_s": 4.6,
        "purpose": "answer the hook: the ground itself dominates, held long enough to read",
-       "what_the_viewer_sees": "Back in the ground cross section, closer: on changes the thaw front sinks through the ACTIVE LAYER and the waves slow in the wet soil; on dominate the gold waves swell through both layers; on signals MAINLY THE GROUND lands in a gold box and holds over the ground.",
-       "what_it_adds_beyond_the_words": "The answer drawn on the ground: the layer that thaws is where the signal lives, not the noise source",
+       "what_the_viewer_sees": "Back in the ground cross section, closer, while the last words about the noise end: on changes the thaw front sinks through the ACTIVE LAYER; on dominate the gold waves swell through both layers; on ground MAINLY THE GROUND lands in a gold box and holds about 3 s over the ground; on dominate the gold waves swell through both layers; the box lifts away before the network line.",
+       "what_it_adds_beyond_the_words": "The answer drawn on the ground: changes in the ground, not the noise source, dominate",
        "action": {
         "who": "the seismic waves in the thawed ground",
         "verb": "swell gold through both layers",
-        "peak_s": 21.74,
+        "peak_s": 24.02,
         "peak_word": "dominate"
        },
        "characters": [],
        "props_and_labels": [
         {
          "id": "payoff",
-         "carries_words": "changes in the ground itself",
+         "carries_words": "ground",
          "text_on_screen": "MAINLY THE GROUND",
-         "at_s": 22.68
+         "at_s": 23.2
+        },
+        {
+         "id": "noise",
+         "carries_words": "signals",
+         "text_on_screen": "SEISMIC NOISE"
         },
         {
          "id": "active",
          "carries_words": "ground",
-         "text_on_screen": "ACTIVE LAYER thaws and refreezes yearly"
+         "text_on_screen": "ACTIVE LAYER"
         },
         {
          "id": "perma",
          "carries_words": "ground itself",
-         "text_on_screen": "PERMAFROST stays frozen"
+         "text_on_screen": "PERMAFROST"
         }
        ],
        "camera": {
@@ -511,20 +522,20 @@
         "easing": "ease in out"
        },
        "framing": "medium close",
-       "carry_into_next_cut": "MAINLY THE GROUND and the gold waves carry into the network line",
+       "carry_into_next_cut": "the gold waves carry into the network line",
        "transition": "J cut",
        "sound": [
         {
          "type": "sfx",
          "what": "low rumble as the ground waves swell",
-         "at_s": 21.74,
+         "at_s": 24.02,
          "why": "the ground takes over",
          "kind": "rumble",
          "gain_db": -26
         }
        ],
        "caption_chunk": "changes in the ground itself dominate",
-       "hold": "payoff hold: MAINLY THE GROUND over the thawed ground from signals to the end of the shot, no camera move"
+       "hold": "payoff hold: MAINLY THE GROUND over the ground from ground (23.2 s) until it lifts away at 26.2 s, gone by 26.45 s, before the network line at 26.69 s, no camera move"
       }
      ]
     }
@@ -538,25 +549,25 @@
     {
      "line_id": "l5",
      "text": "The network is set to stay in continuous operation near Fairbanks until September twenty twenty seven.",
-     "start_s": 24.41,
-     "end_s": 30.09,
+     "start_s": 26.69,
+     "end_s": 32.37,
      "accent_word": "September",
-     "accent_word_s": 28.33,
+     "accent_word_s": 30.61,
      "claim_ids": [
       "C05"
      ],
      "shots": [
       {
        "shot_id": "s5a",
-       "start_s": 24.52,
-       "duration_s": 3.22,
+       "start_s": 26.81,
+       "duration_s": 1.84,
        "purpose": "keep listening to the same ground past the paper",
-       "what_the_viewer_sees": "Deep in the same cross section the gold waves keep rolling through the PERMAFROST under MAINLY THE GROUND; THE NETWORK KEEPS LISTENING lands, and on continuous the active layer above freezes back with ice crystals.",
+       "what_the_viewer_sees": "Deep in the same cross section the gold waves keep rolling above and below the PERMAFROST label; THE NETWORK KEEPS LISTENING lands, and on continuous the active layer above freezes back with ice crystals.",
        "what_it_adds_beyond_the_words": "The record goes on through another refreeze, the same ground still heard",
        "action": {
         "who": "the seismic waves",
         "verb": "keep rolling through the refreezing ground",
-        "peak_s": 25.96,
+        "peak_s": 28.24,
         "peak_word": "continuous"
        },
        "characters": [],
@@ -565,12 +576,7 @@
          "id": "net",
          "carries_words": "network",
          "text_on_screen": "THE NETWORK KEEPS LISTENING",
-         "at_s": 24.75
-        },
-        {
-         "id": "payoff",
-         "carries_words": "network",
-         "text_on_screen": "MAINLY THE GROUND"
+         "at_s": 26.89
         },
         {
          "id": "active",
@@ -597,15 +603,15 @@
       },
       {
        "shot_id": "s5b",
-       "start_s": 27.74,
-       "duration_s": 3.76,
+       "start_s": 28.65,
+       "duration_s": 5.13,
        "purpose": "land the date small, then close the loop on the hook frame",
-       "what_the_viewer_sees": "The frame 0 view of the ground near Fairbanks returns, frozen under snow; UNTIL SEPTEMBER 2027 lands in a gold chip above the ground on September, lifts away as the voice ends, and the gold phase curve redraws with PHASE +0.12 RAD, THAW and REFREEZE.",
+       "what_the_viewer_sees": "The frame 0 view of the ground near Fairbanks returns, frozen under snow; UNTIL SEPTEMBER 2027 lands in a gold chip above the ground on September, lifts away as the voice ends, and the gold phase curve redraws with GEOMETRIC PHASE / OF SEISMIC NOISE, +0.12 RAD, THAW and REFREEZE.",
        "what_it_adds_beyond_the_words": "The date sits over the same ground the film opened on, and the picture becomes frame 0 again",
        "action": {
         "who": "the date chip",
         "verb": "lands above the ground",
-        "peak_s": 28.38,
+        "peak_s": 30.66,
         "peak_word": "September"
        },
        "characters": [],
@@ -628,7 +634,7 @@
         {
          "id": "perma",
          "carries_words": "near Fairbanks",
-         "text_on_screen": "PERMAFROST stays frozen"
+         "text_on_screen": "PERMAFROST"
         }
        ],
        "camera": {
@@ -644,7 +650,7 @@
         {
          "type": "sfx",
          "what": "chime on the date",
-         "at_s": 28.38,
+         "at_s": 30.66,
          "why": "the last fact lands",
          "kind": "chime",
          "gain_db": -26
@@ -663,114 +669,120 @@
   "ending": "The track's real ending lands on the last frame.",
   "edits_on_downbeats": true,
   "bpm": 130.4,
-  "skip_s": 271.8,
+  "skip_s": 269.52,
   "fade_s": 0.12,
   "drop_at_s": null,
   "real_ending": true,
   "beats": [
-   0.14,
-   0.6,
-   1.06,
-   1.52,
-   1.98,
-   2.44,
-   2.9,
-   3.36,
-   3.82,
-   4.28,
-   4.74,
-   5.2,
-   5.66,
-   6.12,
-   6.58,
-   7.04,
-   7.5,
-   7.96,
-   8.42,
-   8.88,
-   9.34,
-   9.8,
-   10.26,
-   10.72,
-   11.18,
-   11.64,
-   12.1,
-   12.56,
-   13.02,
-   13.48,
-   13.94,
-   14.4,
-   14.86,
-   15.32,
-   15.78,
-   16.24,
-   16.7,
-   17.16,
-   17.62,
-   18.08,
-   18.54,
-   19.0,
-   19.46,
-   19.92,
-   20.38,
-   20.84,
-   21.3,
-   21.76,
-   22.22,
-   22.68,
-   23.14,
-   23.6,
-   24.06,
-   24.52,
-   24.98,
-   25.44,
-   25.9,
-   26.36,
-   26.82,
-   27.28,
-   27.74,
-   28.2,
-   28.66,
-   29.12,
-   29.58,
-   30.04,
-   30.5,
-   30.96,
-   31.42
+   0.12,
+   0.58,
+   1.04,
+   1.5,
+   1.96,
+   2.42,
+   2.88,
+   3.34,
+   3.8,
+   4.26,
+   4.72,
+   5.18,
+   5.64,
+   6.1,
+   6.56,
+   7.02,
+   7.48,
+   7.94,
+   8.4,
+   8.86,
+   9.32,
+   9.78,
+   10.24,
+   10.7,
+   11.16,
+   11.62,
+   12.08,
+   12.54,
+   13.0,
+   13.46,
+   13.92,
+   14.38,
+   14.84,
+   15.3,
+   15.76,
+   16.22,
+   16.68,
+   17.14,
+   17.6,
+   18.06,
+   18.52,
+   18.99,
+   19.45,
+   19.91,
+   20.37,
+   20.83,
+   21.29,
+   21.75,
+   22.21,
+   22.67,
+   23.13,
+   23.59,
+   24.05,
+   24.51,
+   24.97,
+   25.43,
+   25.89,
+   26.35,
+   26.81,
+   27.27,
+   27.73,
+   28.19,
+   28.65,
+   29.11,
+   29.57,
+   30.03,
+   30.49,
+   30.95,
+   31.41,
+   31.87,
+   32.33,
+   32.79,
+   33.25,
+   33.71
   ],
   "downbeats": [
-   0.6,
-   2.44,
-   4.28,
-   6.12,
-   7.96,
-   9.8,
-   11.64,
-   13.48,
-   15.32,
-   17.16,
-   19.0,
-   20.84,
-   22.68,
-   24.52,
-   26.36,
-   28.2,
-   30.04
+   1.04,
+   2.88,
+   4.72,
+   6.56,
+   8.4,
+   10.24,
+   12.08,
+   13.92,
+   15.76,
+   17.6,
+   19.44,
+   21.29,
+   23.13,
+   24.97,
+   26.81,
+   28.65,
+   30.49,
+   32.33
   ]
  },
  "ending": {
   "last_line_id": "l5",
-  "loops_to_frame_0": "The last frame is the frame 0 cross section of the ground near Fairbanks, frozen, with the gold phase curve, PHASE +0.12 RAD, THAW and REFREEZE redrawn in the same framing."
+  "loops_to_frame_0": "The last frame is the frame 0 cross section of the ground near Fairbanks, frozen, with the gold phase curve, GEOMETRIC PHASE / OF SEISMIC NOISE, +0.12 RAD, THAW and REFREEZE redrawn in the same framing."
  },
- "length_s": 31.5,
+ "length_s": 33.78,
  "key_idea_metaphors": {
   "candidates": [
-   "a phase curve riding the ground that climbs in thaw and falls in refreeze",
-   "a noise source glowing on the horizon that swings to a new bearing seen from above",
-   "a cut through the ground whose top layer thaws brown and freezes back"
+   "the ground cross section whose gold waves swell through both layers under MAINLY THE GROUND",
+   "a balance scale with GROUND on one pan and NOISE DIRECTION on the other, tipping to the ground",
+   "the overhead ring from s3b with THIS GROUND pulsing while the noise source holds still"
   ],
-  "pick": "all three: the curve for the swing, the swinging source for the noise direction, the ground section for the authors' reading",
-  "why": "each picture carries one claim and none of them compares 0.06 with 0.12"
+  "pick": "the ground cross section (s4a)",
+  "why": "Weighed in this pass for the one payoff idea, ground changes dominate. The scale was dropped because two pans invite the viewer to weigh 0.06 against 0.12, which the paper never does (C04 compares 0.06 with 0.11 to 0.53). The pulsing ring was dropped because it repeats the s3b composition and hides which layers the ground is made of. The cross section shows the ground itself, both layers, without tying the signal to the active layer alone."
  },
- "notes": "Deck Reel No.144. No sensors, stations or hardware drawn. 0.06 never shown with 0.12 (the paper compares it with 0.11 to 0.53 rad). No AI. No cause drawn for September 2027. Action peaks key to the heard word onsets (faster-whisper on the locked voice), each within 0.45 s of voice_timing."
+ "notes": "Deck Reel No.144, line 1 re-voiced (F1: geometric phase). No sensors, stations or hardware drawn. 0.06 never shown with 0.12 (the paper compares it with 0.11 to 0.53 rad). No AI. No cause drawn for September 2027. Action peaks key to the heard word onsets (faster-whisper on the locked voice), each within 0.45 s of voice_timing."
 }

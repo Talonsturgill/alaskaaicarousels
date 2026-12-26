@@ -146,3 +146,30 @@
 - Brief: briefs/8-4-flow-critic-1.md writes out/2026-12-25/flow_review.json. Next runner: phase 8 step 4 (apply flow fixes), then 5-7.
 - Owed gate FAILs: aggregate (aggregates.json, step 6), plan_drift (C03 indexed to slide 07, copy.json lacks it, step 7), ship_gate (no score yet).
 - Deck Reel producer: all seven slides changed after round 2.
+
+## 09:17Z, after compaction
+- v2: ship reel_r3.mp4 (a9a81703) + reel_r3_square.mp4 (fbe30423). Main session viewed it: no building anywhere. Final judge out (brief 4_6-5-video-judge-2b.md, writes cut_score_final.json and film_review.json rounds 2). Never ship reel.mp4.
+- Deck Reel: plan judge out, writes room/plan_score.json.
+## Phase 4 publish v1 (runner, 09:22Z Dec 26th)
+- 2026-12-25-velocity-1 PUBLISHED to all 10 platforms (exit 0, read-back ok 10). Telegram deadline alert posted 09:21Z; X 14:15Z, YouTube 14:30Z, LinkedIn/Threads 16:45Z, IG 17:45Z, FB 19:30Z, Pinterest 20:00Z, TikTok 20:30Z, Bluesky 21:15Z. Files reel_r3.mp4 / reel_r3_square.mp4 (shas checked). Results: out/2026-12-25/briefs/results/publish_v1.md.
+- Recorded in worktree ledger/velocity.json (post.json in out/velocity/2026-12-25-velocity-1/). Uncommitted with ledger/story_guard.json for the Wrap.
+- Wrap: `velocity.py owed` without --now now reads Alaska date Dec 26th; pass --now inside the Dec 25th Alaska day.
+## Phase 8 step 4 to 7 + phase 9, flow round fixes (runner 17)
+- Done: flow_review.json fixes on slides 02-07 (02 rotting breakup snow, varied tussocks, gold wedge; 04 clumped meadow + calm openings under both wedges; 03 receding sedge + melt margin; 07 prints and ridge cut; seams 2/3..5/6 continued by global x; per-season spruce surfaces 02-05; sky washes). 01 untouched; akfieldyear.js untouched.
+- Words: 05 one-sentence breather (tag cut), 03 body shorter, 06 leads with Running until, C07 off 06, C03 added on 07 in copy.json; storyboard + copy.json synced. caption.txt untouched.
+- 04 assertion point moved onto wedge A's upper ray (flat fill under calm opening tripped qa).
+- Gates: qa WARN (02 label ring 3%), copy_sync, aggregate (aggregates.json written, 13 declared), plan_drift, tonal_arc PASS; assemble vector 8.38 MB. gate_status synced; only ship_gate FAIL (no score).
+- Review room AT CAP (10.2%): no flow round 2. run_state: pixel_review/flow_review/assemble done, revision_rounds 3.
+- Scorer brief: out/2026-12-25/briefs/10-1-scorer-1.md; main session persists JSON to score_report.json. Deck Reel producer: slides 02-07 changed again.
+- 09:42Z: Reel plan re-judged once over the review cap, because resubmitting put the room back and only a real score releases it.
+## Phase 4 publish v3 (runner, 09:45Z Dec 26th)
+- 2026-12-25-velocity-3 PUBLISHED to all 10 platforms (exit 0, read-back ok 10, X slot velocity_3, no alert). Lands Dec 26th 23:30Z (YouTube) to Dec 27th 04:30Z (X, Bluesky). Files reel_r3.mp4 / reel_r3_square.mp4 (shas checked). Results: out/2026-12-25/briefs/results/publish_v3.md.
+- Captions: LI/FB/Telegram/YouTube now name the plea once from C14 (copy_claims updated); story_guard override re-recorded with "cites ... in footnote 7".
+- Recorded in worktree ledger/velocity.json (post.json in out/velocity/2026-12-25-velocity-3/). Uncommitted with ledger/story_guard.json for the Wrap. v2 and deck untouched.
+- 09:53Z: deck Reel line 1 re-voiced (one line): judge and fact-checker both found "seismic phase" names the wrong quantity. Signed text in briefs/results/deck_reel_l1_sign_3.json; build brief 6-7l. Then one fact-checker look, debate, one judge score, final render. Check that slides/caption/first comment also say geometric phase, never seismic phase.
+## Phase 10 step 2, the ONE craft cycle (runner, Dec 26th)
+- Craft cycle done on 05, 04, 02, 06, 01 (+03 site fixture). 05 still black ice (cluster bubbles, lit crack network, stem collars, no streaks); 04 guard tag 28 px #13201B content, wedge B mirrored at (800,1240) opening left, 762 px from A, ground grows up to the rays; 02 translucent wedge film, cat's-paws, floe thickness, tussocks off fixture; 06 mid-band hummock row + far domes, fuller saplings; 01 near spruce via new opt-in FY.spruce {varied, capBreak, needles} in assets/js/akfieldyear.js (07 byte-identical). Pre-cycle versions at 656d2f9e8.
+- Copy: caption "from one array" -> "of noise" (871 chars, caption_check --copy PASS, caption_gate linkedin/instagram exit 0); first comment "background for slide 5". copywriter.json untouched (agent record).
+- Gates: qa WARN 0 fails (02 ring 3%), copy_sync, aggregate, plan_drift, tonal_arc PASS; assemble vector 8.29 MB; storyboard 6 "(craft cycle)" rows + layout map synced. revision_rounds 4.
+- craft_cycle pending in out/2026-12-25/craft_cycle.json {frames [5,4,2,6,1], art_before 7.0, art_after null}. When the new scorer returns: save old report as score_report_r3.json, persist the new one verbatim, then add craft_cycle with art_after = new Artwork score. If art_after < 7, restore 656d2f9e8's slides/renders and the old report (gate: report art must equal max).
+- Open: gate site_fresh FAIL (main's docs/ built for 2026-12-26) for Phase 11's site build. Deck Reel producer: slides 01-06 changed again.

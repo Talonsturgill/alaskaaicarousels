@@ -2,11 +2,11 @@ import React from 'react';
 import {W, H, FPS, clamp01, lerp, settle} from '../core';
 import type {Cam, FilmData, NShot} from '../core';
 import type {RScene} from '../World';
-import {GOLD, PALE, HALO, MONOF, RT, fr, ez} from './V144Lib';
+import {GOLD, PALE, HALO, MONOF, RT, fr, ez, Captions, Tag} from './V144Lib';
 
 type Props = {film: FilmData; shot: NShot; frame: number; cam: Cam; scene: RScene};
 // One record, drawn once: fifteen month cells of nonstop seismic noise, the pen filling the last on "fifteen".
-const X0 = 120, CW = 52, Y0 = 540, Y1 = 860;
+const X0 = 120, CW = 52, Y0 = 580, Y1 = 860;
 
 const trace = (x0: number, x1: number, y: number, frame: number) => {
   let d = '';
@@ -20,14 +20,15 @@ const trace = (x0: number, x1: number, y: number, frame: number) => {
 };
 
 const V144Months: React.FC<Props> = ({shot, frame}) => {
-  // the pen: already past month 6 on the cut, reaches the end of month 15 on "fifteen"
-  const pen = lerp(X0 + 4 * CW, X0 + 15 * CW, ez(frame, RT['l2:fifteen'] - 0.85, 0.97));
+  // the pen: already through month 9 on the cut (13.92 s), races to the end of month 15 on "fifteen" (done 14.2 s)
+  const pen = lerp(X0 + 9 * CW, X0 + 15 * CW, ez(frame, 13.9, 0.3));
   const brk = settle(clamp01((frame - fr(RT['l2:months']) + 2) / fr(0.35)));
   return (
+    <>
     <svg width={W} height={H} style={{position: 'absolute', left: 0, top: 0}}>
       <rect width={W} height={H} fill="#0F1A16" />
-      <rect x={90} y={470} width={900} height={460} rx={12} fill="#18261F" stroke="#2C3D35" strokeWidth={3} />
-      <text x={140} y={410} fill={PALE} fontFamily={MONOF} fontSize={56} fontWeight={700}>RECORDED NONSTOP</text>
+      <rect x={90} y={530} width={900} height={380} rx={12} fill="#18261F" stroke="#2C3D35" strokeWidth={3} />
+      <text x={140} y={480} fill={PALE} fontFamily={MONOF} fontSize={56} fontWeight={700}>RECORDED NONSTOP</text>
       {Array.from({length: 15}, (_, i) => {
         const x = X0 + i * CW;
         const full = clamp01((pen - x) / CW);
@@ -43,14 +44,17 @@ const V144Months: React.FC<Props> = ({shot, frame}) => {
       <path d={trace(X0, X0 + 15 * CW, (Y0 + Y1) / 2, frame)} stroke={GOLD} strokeWidth={4} fill="none" clipPath="url(#v144pen)" />
       <line x1={pen} y1={Y0 - 16} x2={pen} y2={Y1 + 16} stroke={PALE} strokeWidth={5} />
       <circle cx={pen} cy={(Y0 + Y1) / 2} r={10} fill={PALE} />
-      <text x={X0} y={910} fill={PALE} fontFamily={MONOF} fontSize={48}>MONTH 1</text>
-      <text x={X0 + 15 * CW} y={910} textAnchor="end" fill={GOLD} fontFamily={MONOF} fontSize={48} fontWeight={700}>MONTH 15</text>
+      <text x={X0} y={970} fill={PALE} fontFamily={MONOF} fontSize={48}>MONTH 1</text>
+      <text x={X0 + 15 * CW} y={970} textAnchor="end" fill={GOLD} fontFamily={MONOF} fontSize={48} fontWeight={700}>MONTH 15</text>
       <g opacity={Math.min(1, brk)} transform={`translate(0 ${lerp(30, 0, Math.min(1, brk))})`}>
-        <path d={`M${X0},985 L${X0},1005 L${X0 + 15 * CW},1005 L${X0 + 15 * CW},985`} stroke={GOLD} strokeWidth={6} fill="none" />
-        <text x={540} y={1075} textAnchor="middle" fill={GOLD} fontFamily={MONOF} fontSize={64} fontWeight={700}
+        <path d={`M${X0},1000 L${X0},1020 L${X0 + 15 * CW},1020 L${X0 + 15 * CW},1000`} stroke={GOLD} strokeWidth={6} fill="none" />
+        <text x={540} y={1092} textAnchor="middle" fill={GOLD} fontFamily={MONOF} fontSize={64} fontWeight={700}
           stroke={HALO} strokeWidth={8} paintOrder="stroke">ABOUT 15 MONTHS</text>
       </g>
     </svg>
+    <Tag />
+    <Captions frame={frame} />
+    </>
   );
 };
 export default V144Months;

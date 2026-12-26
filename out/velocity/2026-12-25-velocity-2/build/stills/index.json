@@ -1,7 +1,7 @@
 {
- "video": "out/velocity/2026-12-25-velocity-2/reel.mp4",
- "video_sha256": "2ca82a5bebbcab7e7e2f4b3c398faf264bc013d890dbe5e9745576917d0e2880",
- "source": "frames pulled from the finished reel.mp4 with ffmpeg",
+ "video": "out/velocity/2026-12-25-velocity-2/reel_r3.mp4",
+ "video_sha256": "a9a8170398d412309c57b751edb57bf3848459ed823a1cf4fd6eda167f645444",
+ "source": "frames pulled from the finished reel_r3.mp4 with ffmpeg",
  "stills": [
   {
    "frame": 0,
@@ -9,9 +9,19 @@
    "file": "f0000.png"
   },
   {
+   "frame": 10,
+   "t_s": 0.333,
+   "file": "f0010.png"
+  },
+  {
    "frame": 21,
    "t_s": 0.7,
    "file": "f0021.png"
+  },
+  {
+   "frame": 30,
+   "t_s": 1.0,
+   "file": "f0030.png"
   },
   {
    "frame": 46,
@@ -64,6 +74,11 @@
    "file": "f0346.png"
   },
   {
+   "frame": 365,
+   "t_s": 12.167,
+   "file": "f0365.png"
+  },
+  {
    "frame": 383,
    "t_s": 12.767,
    "file": "f0383.png"
@@ -104,14 +119,39 @@
    "file": "f0628.png"
   },
   {
+   "frame": 640,
+   "t_s": 21.333,
+   "file": "f0640.png"
+  },
+  {
+   "frame": 660,
+   "t_s": 22.0,
+   "file": "f0660.png"
+  },
+  {
+   "frame": 675,
+   "t_s": 22.5,
+   "file": "f0675.png"
+  },
+  {
    "frame": 690,
    "t_s": 23.0,
    "file": "f0690.png"
   },
   {
+   "frame": 700,
+   "t_s": 23.333,
+   "file": "f0700.png"
+  },
+  {
    "frame": 705,
    "t_s": 23.5,
    "file": "f0705.png"
+  },
+  {
+   "frame": 720,
+   "t_s": 24.0,
+   "file": "f0720.png"
   },
   {
    "frame": 737,

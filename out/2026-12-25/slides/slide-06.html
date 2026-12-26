@@ -28,6 +28,8 @@ h1{position:absolute;left:80px;top:104px;width:640px;font-family:"Fraunces",seri
 .row .val{text-shadow:0 0 2px rgba(30,36,64,.95),0 0 6px rgba(30,36,64,.9),0 0 14px rgba(30,36,64,.7);position:absolute;left:300px;top:0;width:600px;font-family:"Bricolage Grotesque",sans-serif;font-weight:450;
   font-stretch:88%;font-variation-settings:"opsz" 24;font-size:32px;line-height:1.25;color:#F4F8FF;font-variant-numeric:tabular-nums}
 .row.sw .val{width:500px}
+.row.lead .lab{top:14px;color:#DCE4EE}
+.row.lead .val{font-size:44px;line-height:1.1;font-weight:520}
 .loccap{position:absolute;right:80px;top:254px;width:270px;text-align:right;font-family:"Bricolage Grotesque",sans-serif;
   font-weight:600;font-stretch:75%;font-variation-settings:"opsz" 12;font-size:19px;line-height:1.2;color:#B4C2CF}
 .ctr{position:absolute;right:80px;top:80px;font-family:"JetBrains Mono",monospace;font-weight:500;font-size:28px;
@@ -44,13 +46,13 @@ h1{position:absolute;left:80px;top:104px;width:640px;font-family:"Fraunces",seri
 <div id="grain"></div>
 <h1>The field record,<br>on one card.</h1>
 <div class="loccap" data-decorative>Fairbanks shown. Station positions not in the record.</div>
-<div class="row" style="top:318px"><div class="lab">Published</div><div class="val">December 20th, Journal of Vibration and Acoustics</div></div>
-<div class="row" style="top:410px"><div class="lab">Recording</div><div class="val">about 15 months of continuous ambient noise</div></div>
-<div class="row sw" style="top:502px"><div class="lab">Seasonal swing</div><div class="val">about 0.12 radians, up in thaw, down in refreeze</div></div>
-<div class="row" style="top:594px"><div class="lab">Noise direction</div><div class="val">about 0.06 radians, as the authors attribute it</div></div>
-<div class="row" style="top:686px"><div class="lab">Running until</div><div class="val">September 2027</div></div>
-<div class="row" style="top:752px"><div class="lab">Authors</div><div class="val">11, two at UAF's EWHALE Lab</div></div>
-<div class="row" style="top:818px"><div class="lab">Machine learning</div><div class="val">None in the abstract. A February 10th preprint, not peer reviewed, used it on forests.</div></div>
+<div class="row lead" style="top:318px"><div class="lab">Running until</div><div class="val">September 2027</div></div>
+<div class="row" style="top:410px"><div class="lab">Published</div><div class="val">December 20th, Journal of Vibration and Acoustics</div></div>
+<div class="row" style="top:502px"><div class="lab">Recording</div><div class="val">about 15 months</div></div>
+<div class="row sw" style="top:594px"><div class="lab">Seasonal swing</div><div class="val">about 0.12 radians</div></div>
+<div class="row" style="top:686px"><div class="lab">Noise direction</div><div class="val">about 0.06 radians, as the authors attribute it</div></div>
+<div class="row low" style="top:752px"><div class="lab">Authors</div><div class="val">11, two at UAF's EWHALE Lab</div></div>
+<div class="row low" style="top:818px"><div class="lab">Machine learning</div><div class="val">None in the abstract</div></div>
 <div class="stamp" data-decorative>REPRESENTATIVE GROUND. SEASONS IN ORDER, NOT A CALENDAR.</div>
 <div class="ctr">06 / 07</div>
 <div class="site" data-decorative>alaskaaihq.com</div>
@@ -59,16 +61,16 @@ const W=1080,H=1350,SEED=20261225,SLIDE=6;
 const FREEZE=[[0,'#979DA1'],[470,'#A2A8AB'],[620,'#A7ADB0'],[712,'#ABB0B3'],[760,'#AFB4B6'],[796,'#B3B7B8']];
 const DUSK=[[0,'#1E2740'],[470,'#2A3450'],[620,'#2E3956'],[712,'#3E4562'],[760,'#4E5272'],[796,'#5A5C7C']];
 const NIGHT=[[0,'#070C18'],[470,'#0A1222'],[620,'#0E1628'],[712,'#121B2E'],[760,'#162034'],[796,'#1A2438']];
-const LEG={vx:900,vy:0,r:90};
+const LEG={vx:880,vy:0,r:90};
 window.renderReady=(async()=>{
   const cv=document.getElementById('art'), cx=cv.getContext('2d'); cx.scale(2,2);
   await document.fonts.ready;
   AK.fitText(document.querySelector('h1'),{min:64,max:80,maxLines:2,authored:true,width:640});
   { let y=318; document.querySelectorAll('.row').forEach(r=>{ r.style.top=y+'px';
-      const h=Math.max(r.querySelector('.val').offsetHeight,r.querySelector('.lab').offsetHeight); y+=h+30; }); }
+      const h=Math.max(r.querySelector('.val').offsetHeight,r.querySelector('.lab').offsetHeight); y+=h+(r.classList.contains('lead')?52:30); }); }
   await new Promise(r=>setTimeout(r,0));
   const R=AK.rng(SEED+6);
-  { const sw=document.querySelector('.row.sw').getBoundingClientRect(); LEG.vy=Math.round(sw.top+44); }
+  { const sw=document.querySelector('.row.sw').getBoundingClientRect(); LEG.vy=Math.round(sw.top+30); }
   const typeBoxes=FY.lineRects('h1,.lab,.val,.loccap,.ctr',18);
   const hitsType=(x0,x1,top,bot)=>typeBoxes.some(b=>x1>b[0]&&x0<b[0]+b[2]&&top<b[1]+b[3]&&(bot==null||bot>b[1]));
 
@@ -95,6 +97,13 @@ window.renderReady=(async()=>{
     cx.fillStyle=m;cx.beginPath();cx.arc(0,0,rx,0,6.2832);cx.fill();cx.restore();
   }
 
+  /* 2b. flow round: 05's skim-iced pool runs across the cut and closes here
+     in a frosted rim (05's own shore line, evaluated at gx 5400 on) */
+  // craft cycle: the carved hummock relief carried up into the empty mid band
+  [9.5].forEach((d,i)=>hummockRow(cx,{y:FY.groundY(d),amp:FY.px(0.2,d),seed:SEED+80+i,lit:FY.mix('#A8A6C4','#6C6A88',d/40),
+    body:FY.mix('#5E5F84','#6A6888',d/40),lee:FY.mix('#3E4064','#5A5A7C',d/40),n:4+i,depth:FY.px(0.5,d),glints:8+i*4,rimW:0.9+i*0.2}));
+  freezeRim(cx);
+
   /* 3. far spruce line, 120 m, fogged toward the dusk band */
   const farCol=FY.mix('#141C22','#5A5C7C',0.72);
   FY.farBand(cx,SLIDE,{col:farCol,haze:'#5A5C7C',lowK:0.1,hazeK:0.3,hk:0.45});
@@ -108,7 +117,10 @@ window.renderReady=(async()=>{
 
   /* 4. buried tussocks, far ones first */
   const MOUNDS=[];
-  for(let k=0;k<96;k++){ const y=830+Math.pow(R(),0.6)*520, x=R()*W, s=R(); if(k%2) continue; if(x<680&&y>1215) continue; if(x>40&&x<360&&y>1100&&y<1250) continue; if(x>340&&x<1010&&y<985) continue; MOUNDS.push({x:x,y:y,d:FY.depth(y),s:s}); }
+  for(let k=0;k<96;k++){ const y=830+Math.pow(R(),0.6)*520, x=R()*W, s=R(); if(k%2&&y>1120) continue; if(x<680&&y>1215) continue; if(x>40&&x<360&&y>1100&&y<1250) continue; if(y<990&&hitsType(x-30,x+30,y-20,y)) continue; if(x<rimX(y)+40) continue; MOUNDS.push({x:x,y:y,d:FY.depth(y),s:s}); }
+  // craft cycle: the empty mid band (y 870 to 1190) gets the carved hummock
+  // relief and far domes, falling off in size with perspective
+  for(let k=0;k<26;k++){ const y=880+R()*300, x=R()*W, s=R(); if(hitsType(x-30,x+30,y-20,y)) continue; if(x<rimX(y)+40) continue; if(x>40&&x<360&&y>1100) continue; MOUNDS.push({x:x,y:y,d:FY.depth(y),s:s}); }
   MOUNDS.sort((a,b)=>a.y-b.y);
   MOUNDS.filter(m=>m.y<1080).forEach(m=>mound(cx,m));
 
@@ -125,7 +137,7 @@ window.renderReady=(async()=>{
     cx.save();cx.translate(x,b+4);cx.scale(1,0.22);
     g=cx.createRadialGradient(0,0,0,0,0,56);g.addColorStop(0,'rgba(22,22,46,0.92)');g.addColorStop(1,'rgba(30,30,58,0)');
     cx.fillStyle=g;cx.beginPath();cx.arc(0,0,56,0,6.2832);cx.fill();cx.restore();
-    FY.spruce(cx,{x:x,base:b,h:h,seed:SEED+s,col:'#151C22',snow:'#9E9CC0',snowA:0.8,snowK:0.3,detail:1.0});
+    FY.spruce(cx,{varied:true,capBreak:true,needles:true,slim:11,x:x,base:b,h:h,seed:SEED+s,col:'#151C22',snow:'#B4B2D4',snowA:0.85,snowK:0.5,detail:1.3});   // craft cycle: fuller bough masses, snow caps
     contact(cx,x,b+1,24,'#1E1E40',0.75);
     MIDS.push({x:x,base:b,h:h});
   });
@@ -134,6 +146,9 @@ window.renderReady=(async()=>{
   /* 7. no knockout plates (round 1): every row carries a per-glyph dusk halo
      in CSS, and only the two fixture lines get a wide, faint ground lift */
   AKPOST.reserve(cx,FY.lineRects('.stamp,.site',6),{color:'#33365A',feather:22,strength:0.45});
+  // flow round: rows 6 and 7 sit over the horizon and the snowpack, so the
+  // ground under their lines is held to the dusk band (soft, never a plate)
+  AKPOST.reserve(cx,FY.lineRects('.row.low .lab,.row.low .val',10),{color:'#2C3354',feather:30,strength:0.55});
 
   /* 8. hand-ink hairlines between the rows, a rough double stroke */
   const rows=[...document.querySelectorAll('.row')].map(r=>r.getBoundingClientRect().top);
@@ -202,6 +217,30 @@ function posthole(cx,x,y,d){
   cx.ellipse(0,ry*0.1,rx*0.98,ry*0.92,0,Math.PI*1.96,Math.PI*1.04,true);cx.closePath();cx.fill();cx.restore();
   cx.restore();
   return rx;
+}
+function shoreY(x){ return 878+8*AK.simplex2((x+5400)*0.006,2.2)+4*AK.simplex2((x+1080)*0.03,5); }
+function rimX(y){ if(y<872) return -999; const u=Math.max(0,Math.min(1,(y-878)/472)); return 130-100*u+12*AK.simplex2(y*0.02,3.1); }
+function freezeRim(cx){
+  const path=()=>{cx.beginPath();cx.moveTo(-4,shoreY(-4));for(let x=0;x<=rimX(880);x+=6) cx.lineTo(x,shoreY(x));
+    for(let y=882;y<=1354;y+=6) cx.lineTo(rimX(y),y);cx.lineTo(-4,1354);cx.closePath();};
+  // the black ice, dusk-lit, graded by depth
+  let g=cx.createLinearGradient(0,878,0,1350);g.addColorStop(0,'#3E4A5C');g.addColorStop(0.2,'#2C384C');g.addColorStop(0.6,'#202A3C');g.addColorStop(1,'#1A2232');
+  cx.save();path();cx.fillStyle=g;cx.fill();cx.clip();
+  const RR=AK.rng(20261225+606);
+  for(let k=0;k<26;k++){ const y=900+RR()*440, x=RR()*rimX(y), r=2+RR()*6;
+    cx.fillStyle='rgba(150,160,196,0.35)';cx.beginPath();cx.ellipse(x,y,r,r*0.4,0,0,6.2832);cx.fill();
+    cx.fillStyle='rgba(226,230,246,0.8)';cx.fillRect(x-r*0.3,y-r*0.15,1,0.8); }
+  cx.restore();
+  // the frosted rim: snow drifted onto the ice edge, lit lilac on top, a lee
+  cx.save();cx.lineJoin='round';cx.filter='blur(3px)';cx.strokeStyle='rgba(120,120,164,0.8)';cx.lineWidth=9;
+  cx.beginPath();for(let y=882;y<=1354;y+=6) y===882?cx.moveTo(rimX(y)+3,y):cx.lineTo(rimX(y)+3,y);cx.stroke();
+  cx.filter='blur(1px)';cx.strokeStyle='rgba(176,176,214,0.75)';cx.lineWidth=2.5;
+  cx.beginPath();for(let y=882;y<=1354;y+=6) y===882?cx.moveTo(rimX(y),y):cx.lineTo(rimX(y),y);cx.stroke();cx.restore();
+  for(let k=0;k<700;k++){ const y=880+RR()*470, x=rimX(y)-Math.pow(RR(),2.2)*30;
+    cx.fillStyle='rgba(214,216,240,'+(0.3+0.5*RR()).toFixed(2)+')';cx.fillRect(x,y,1,1); }
+  // the shore frost band, continuing 05's
+  for(let k=0;k<400;k++){ const x=RR()*rimX(880), sy=shoreY(x), y=sy+Math.pow(RR(),2.2)*40;
+    cx.fillStyle='rgba(220,222,244,'+(0.3+0.5*RR()).toFixed(2)+')';cx.fillRect(x,y,1,1); }
 }
 function pool(cx,x,y,rx,ry,col,a){
   cx.save();cx.translate(x,y);cx.scale(1,ry/rx);

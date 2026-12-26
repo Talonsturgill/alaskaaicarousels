@@ -4,8 +4,8 @@
      violet upper fringe) with vertical ray structure, held dark behind the ask.
      A rimed black spruce pair at 9 and 10 m in tree wells with contact shadows
      and a green rim; aurora-lit taiga snow, hummocks lit green on their upper
-     faces with lilac-black lee; the moose trail from 06 arrives at the left edge
-     and ends at x 260. The wedge reopens on 01's vertex geometry as an unfilled
+     faces with lilac-black lee (flow round: the moose prints and the dark band
+     that read as a ridge are cut; the aurora hangs straight over FY.farBand). The wedge reopens on 01's vertex geometry as an unfilled
      phantom dash: the next thaw isn't measured yet. -->
 <html><head><meta charset="utf-8">
 <link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
@@ -91,8 +91,8 @@ window.renderReady=(async()=>{
       ac.fillStyle=g;ac.beginPath();ac.moveTo(a[0],a[1]-90);ac.lineTo(b[0],b[1]-90);ac.lineTo(b[0],b[1]);ac.lineTo(a[0],a[1]);ac.fill();
       ac.strokeStyle=FY.rgba(o.hem,0.3*br*o.a);ac.lineWidth=1.6;ac.beginPath();ac.moveTo(a[0],a[1]);ac.lineTo(b[0],b[1]);ac.stroke(); }
   }
-  curtain({seed:SEED+81,z:1.7,base:680,amp:60,len:340,w:9,col:'#3CE6B4',top:'#2FA88C',hem:'#B8FFE6',a:1.0});
-  curtain({seed:SEED+82,z:4.1,base:560,amp:70,len:260,w:8,col:'#3CC8A0',top:'#7A5FC0',hem:'#9CF2D4',a:0.55});
+  curtain({seed:SEED+81,z:1.7,base:772,amp:16,len:430,w:9,col:'#3CE6B4',top:'#2FA88C',hem:'#B8FFE6',a:1.0});
+  curtain({seed:SEED+82,z:4.1,base:762,amp:10,len:360,w:8,col:'#3CC8A0',top:'#7A5FC0',hem:'#9CF2D4',a:0.55});
   cx.save();cx.filter='blur(2.5px)';cx.drawImage(aur,0,0,W,H);cx.restore();
   cx.save();cx.globalAlpha=0.5;cx.filter='blur(14px)';cx.drawImage(aur,0,0,W,H);cx.restore();
   // values held under L*25 behind the ask and the wordmark
@@ -148,11 +148,8 @@ window.renderReady=(async()=>{
 
   MOUNDS.filter(m=>m.d<=10.4&&!PAIR.some(p=>Math.abs(m.x-p.x)<90&&Math.abs(m.y-FY.groundY(p.d))<40)).forEach(m=>mound(cx,m));
 
-  /* 7. the moose trail from 06 arrives at the left edge and ends at x 260 */
-  for(let k=0;k<5;k++){
-    const u=k/4, x=6+u*254, y=1250-u*25+Math.sin(k*1.3)*2, d=FY.depth(y);
-    posthole(cx,x+(k%2?1:-1)*FY.px(0.2,d),y+18,d);
-  }
+  /* 7. flow round: the moose prints are CUT (they read as pucks); the domes
+     and tree wells carry the lower third, as 06 does */
   hummockRow(cx,{y:1312,amp:26,seed:SEED+77,lit:'#7E92A6',body:'#1E2238',lee:'#100E1E',depth:60,glints:14,rimW:1.1});
 
   // a quiet ground under the site fixture

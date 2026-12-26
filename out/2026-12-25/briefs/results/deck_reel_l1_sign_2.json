@@ -1,0 +1,27 @@
+{
+  "id": "L1",
+  "text": "At a Fairbanks-area permafrost site, geometric phase rose zero point one two radians in the thaw and then fell back in the refreeze.",
+  "signed": true,
+  "claims": ["C01", "C02", "C03", "C04", "C06"],
+  "reason": "Re-read the Crossref abstract this run (https://api.crossref.org/works/10.1002/jova.70011). The 0.12 sentence reads '[symbol] increased and decreased by 0.12 rad during spring thawing and autumn refreezing'. Its subject is a math symbol that the metadata strips out. The sentence before it defines that symbol: 'the authors construct the observable of geometric phase changes from time-lapse cross-correlations'. So 'geometric phase rose ... then fell back' names the right quantity. 'Fairbanks-area' matches 'a dense seismic deployment near Fairbanks, Alaska'. 'Permafrost' matches the title ('Permafrost Habitat Dynamics') and 'Permafrost dynamics play a critical role'. The source gives exactly 0.12 rad, so 'zero point one two' with no 'about' is the source's own precision. 'Fell back' is fair because the source says it 'decreased by 0.12 rad', the same amount it rose. 'In the thaw ... in the refreeze' follows 'spring thawing and autumn refreezing'. The line is 24 words, numbers are spelled out, 'Fairbanks' and 'permafrost' both fall in words two to five, and nothing ties it to 0.06. Line 2 also checks out against the source. 'Two UAF scientists' is C06 (Whitney and Huettmann list UAF's EWHALE Lab, two of 11 authors). 'About fifteen months' is C02 ('approximately 15 months of continuous seismic recordings'). 'Seismic noise' matches 'apply geometric phase sensing to ambient seismic noise'. 'That swing' points back to the 0.12 rise and fall, which is what the paper reports. Caveat for the record: the abstract also gives '0.11-0.53 rad observed seasonal changes' across 'multiple frequency bands and spatial scales', so 0.12 is the headline figure in one sentence and not the only magnitude. The line doesn't call it the only magnitude, so it stands.",
+  "rejected": {
+    "B": "Supported, and only one word shorter than A. A ranks first and is fully supported, so A is signed. Note that 'In Fairbanks-area permafrost' reads like a regional claim, while the source describes one deployment near Fairbanks.",
+    "C": "Supported in substance ('geometric phase sensing to ambient seismic noise'). It ranks after A and is 25 words, over the 24-word limit. It also adds 'Near Fairbanks', so 'permafrost' lands in word nine, past the first seven words."
+  },
+  "labels": {
+    "GEOMETRIC PHASE OF SEISMIC NOISE": true,
+    "THE AUTHORS": true
+  },
+  "label_notes": {
+    "GEOMETRIC PHASE OF SEISMIC NOISE": "Fair. The source says the authors 'apply geometric phase sensing to ambient seismic noise' and build 'the observable of geometric phase changes from time-lapse cross-correlations'.",
+    "THE AUTHORS": "Fair, as long as the label stays beside 0.06 RAD with no arithmetic against 0.12. The source sentence is 'Beamforming analysis and numerical simulations show that seasonal source directivity variations contribute 0.06 rad', and the analysis is the paper's own, so crediting it to the authors is accurate. The paper sets 0.06 against '0.11-0.53 rad observed seasonal changes', never against 0.12 (C04)."
+  },
+  "source_fetch_summary": {
+    "webfetch_calls": 3,
+    "distinct_urls_fetched": 1,
+    "repeat_reasons": [
+      {"url": "https://api.crossref.org/works/10.1002/jova.70011", "reason": "The first response paraphrased the abstract. A targeted repeat got the grammatical subject of the 0.12 rad sentence and the deployment wording."},
+      {"url": "https://api.crossref.org/works/10.1002/jova.70011", "reason": "A targeted repeat got verbatim fragments for 'noise', 'permafrost' and 'observable of geometric phase changes' to check the on-screen label."}
+    ]
+  }
+}

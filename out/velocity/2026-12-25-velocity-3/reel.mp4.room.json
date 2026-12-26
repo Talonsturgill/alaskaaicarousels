@@ -1,6 +1,6 @@
 {
  "stage": "cut",
- "cut_round": 1,
+ "cut_round": 2,
  "video": "out/velocity/2026-12-25-velocity-3/reel.mp4",
  "sha256": "a00f9885acb02de84c4d7ba205c3e60b4ba433695d97e88430e59c4ab69f70e7",
  "voice_only_sha256": null,
@@ -9,21 +9,53 @@
  "square": "out/velocity/2026-12-25-velocity-3/reel_square.mp4",
  "plan_sha": "f019d73bc8218eae8f57f02b96185ac5fbdf8e84cf2815ce6e194670d2fb0842",
  "voice_sha": "c64a47cc142f145ad18165652eeeb58278bf71a07ca7ad74b2775f571b726937",
- "total": 0,
+ "total": 82,
  "bar": 85,
- "hard_fails": [],
+ "hard_fails": [
+  "T4"
+ ],
  "transcript_match": 0.988,
  "fixes": [
   {
-   "rule": "JUDGE",
-   "problem": "the video-judge has not scored this cut",
-   "route": "rerender",
-   "fix": "have video-judge score the cut from its contact sheet, sampled frames and transcript, then run cut again"
+   "rule": "T4",
+   "problem": "judge hard fail T4: PICTURE. The camera push carries memo type past the x 120 safe edge. In f0560.png '(D. Alaska June 24,', '2026)' and 'an Army soldier' start at about x 110. In f0210.png 'FROM: SUPER' and 'TO: HEADS OF' / 'FEDERAL AGENCIES' start at about x 115. Ease the push or shift the page so the type starts at x 150 or more",
+   "route": "retime",
+   "fix": "re-time the named shots, captions or effects to the word times and render again"
+  },
+  {
+   "rule": "links_but_therefore",
+   "problem": "judge: no on Every link BUT or THEREFORE (LOCKED WORDS. l1 to l2 at 3.58s: 'So the memo ... says relevant agencies will enforce existing law' does not follow from the case being in footnote 7. l2 to l3 at 9.81s opens 'Now', a sequence word. Labels say THEREFORE but the spoken links read 'and then')",
+   "route": "beats",
+   "fix": "rebreak the story (round 1): five to eight beats linked by BUT or THEREFORE, then re-voice and replan"
+  },
+  {
+   "rule": "stake_line",
+   "problem": "judge: no on Stake line present (LOCKED WORDS. No line in narration.json l1 to l6 says who gains or loses. The closest, l6 at 25.64s, names partners and not anyone affected)",
+   "route": "beats",
+   "fix": "rebreak the story (round 1): five to eight beats linked by BUT or THEREFORE, then re-voice and replan"
+  },
+  {
+   "rule": "moving_holds_one_focal",
+   "problem": "judge: no on Moving holds, one focal motion at a time (f0980.png (32.67s) and f1010.png (33.67s) are the same frame: the last 1.0s is a frozen hold, not a moving hold. f0263.png at 8.77s: the MEMO TEXT RESET IN TYPE chip (y 985 to 1110) sits 20px above the caption while the red rule lands on 'enforce', so two dark boxes and a rule fight for one look)",
+   "route": "plan",
+   "fix": "replan the named shots (round 3) against their words, then animatic and the room again"
+  },
+  {
+   "rule": "downbeats_real_ending",
+   "problem": "judge: no on Music edits on downbeats and a real ending (Cuts were snapped to a 125 BPM grid that the fix producer's own onset read says Calmant does not have (about 57 BPM). Only 1 of 13 cuts lands on a listed downbeat (6.6s), and the 26.1s cut is off the grid. The real ending was set by hand (skip_s 169.1) after video_kit returned real_ending false)",
+   "route": "remix",
+   "fix": "remix the sound (bed from frame 0, voice 18 LU over the music and at least 10 over it between the lines, -16 LUFS, real ending) and render again"
+  },
+  {
+   "rule": "pace_pause",
+   "problem": "judge: no on Voice pace 160 to 185 wpm with a pause before the payoff (LOCKED VOICE. 84 words in 32.08s of voice (0.15 to 32.23s) is about 157 wpm, under the 160 floor. The 0.7s pause before l6 (24.94 to 25.64s) is there)",
+   "route": "voice",
+   "fix": "rewrite and re-voice the line (round 2), relock the word times, then replan its shots"
   }
  ],
  "pass": false,
- "review_round": 3,
- "at": "2026-12-26T08:39:47Z",
+ "review_round": 4,
+ "at": "2026-12-26T09:15:27Z",
  "released_why": "review reached ten percent of the run's spend, or a film round reached it less the deck flow critic's reserve (owner, December 10th, 2026; reserve 2026-12-24)",
  "released_at_cap": true,
  "released": {

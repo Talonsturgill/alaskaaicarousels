@@ -1,0 +1,12 @@
+{
+  "id": "L1",
+  "text": "At a Fairbanks-area permafrost site, zero point one two radians is how far geometric phase rose in the thaw and fell in the refreeze.",
+  "signed": true,
+  "claims": ["C01", "C02", "C03", "C06"],
+  "reason": "No new fetch. The source reading in deck_reel_l1_sign_2.json stands, and I have no reason to doubt it. Candidate 1 says the same things as the line signed last round, in a new order. The figure is C03, verbatim 'increased and decreased by 0.12 rad during spring thawing and autumn refreezing'. The sentence before it in the Crossref abstract defines the stripped symbol as the observable of geometric phase changes, so 'geometric phase' names the right quantity. The source gives exactly 0.12 rad, so no hedge is needed. 'Is how far it rose and fell' states the size of a change, the same in both directions, which is what 'increased and decreased by 0.12 rad' says. 'In the thaw ... in the refreeze' follows 'spring thawing and autumn refreezing'. 'Fairbanks-area' follows 'a dense seismic deployment near Fairbanks, Alaska'. 'Permafrost' follows the title in C01. 'Site' is fair for one deployment. Read together with line 2, 'that swing' points back to the 0.12 rad rise and fall. 'About fifteen months' is C02 ('approximately 15 months of continuous seismic recordings'). 'Two UAF scientists' is C06 (Whitney and Huettmann, two of 11 authors). 'Seismic noise' follows 'ambient seismic noise'. The line is 24 words, the numbers are spelled out, and nothing ties it to 0.06 (C04). Same caveat as last round: the abstract also gives 0.11 to 0.53 rad across frequency bands and spatial scales. The line doesn't say 0.12 is the only magnitude, so it stands. Candidate 2 drops the two articles and is equally supported, but candidate 1 ranks first and is fully supported, so it is the one signed.",
+  "source_fetch_summary": {
+    "webfetch_calls": 0,
+    "distinct_urls_fetched": 0,
+    "repeat_reasons": []
+  }
+}

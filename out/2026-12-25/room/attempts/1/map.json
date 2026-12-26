@@ -1,0 +1,31 @@
+{
+ "projection": {
+  "type": "conicEqualArea",
+  "parallels": [
+   55,
+   65
+  ],
+  "rotate": [
+   154,
+   0
+  ],
+  "center": [
+   0,
+   50
+  ],
+  "scale": 1572.2850165550922,
+  "translate": [
+   533.0034296814839,
+   586.3729014359624
+  ]
+ },
+ "labels": [
+  {
+   "place": "Fairbanks",
+   "text": "NEAR FAIRBANKS",
+   "x": 606.19,
+   "y": 175.6
+  }
+ ],
+ "note": "V144Map (shots s1a, s5b): AlaskaOutline at x 90, y 500, w 900; pin tip drawn at akProject(-147.7163889, 64.8377778) = screen 696.19, 675.6; label text sits 130 px above the pin tip on the same x."
+}

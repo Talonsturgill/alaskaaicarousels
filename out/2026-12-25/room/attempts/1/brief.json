@@ -1,0 +1,72 @@
+{
+ "producer": "velocity-producer-1 (deck Reel, script stage)",
+ "proposition": "A seismic array near Fairbanks heard its permafrost signal rise 0.12 radians in spring thaw and fall in refreeze, and the authors point to the ground itself as the larger cause.",
+ "viewer": "A LinkedIn reader in Alaska who knows Interior permafrost and breakup but has never heard ground read from seismic noise.",
+ "payoff_frame": "The network near Fairbanks set to stay in continuous operation until September 2027, the next dated step in the record.",
+ "mandatories": [
+  "0.12 radians rise in spring thaw and fall in autumn refreeze (C03)",
+  "0.06 radians said as what the authors attribute, never compared to 0.12 (C04)",
+  "no AI implied in the December 20th paper; C07 preprint unused in voice",
+  "no sensors, cables, vaults or station positions shown",
+  "network runs until September 2027 (C05)",
+  "two UAF EWHALE Lab authors (C06)"
+ ],
+ "target_runtime_s": 30,
+ "claims": [
+  {
+   "id": "C01",
+   "text": "The Journal of Vibration and Acoustics published a paper on a seismic deployment near Fairbanks that studies permafrost with geometric phase sensing online on December 20th.",
+   "source_url": "https://api.crossref.org/works/10.1002/jova.70011",
+   "quote": "A Seismic Deployment in Central Alaska to Investigate Permafrost Habitat Dynamics Using Geometric Phase Sensing"
+  },
+  {
+   "id": "C02",
+   "text": "The Fairbanks seismic study used about 15 months of continuous recordings of ambient seismic noise.",
+   "source_url": "https://api.crossref.org/works/10.1002/jova.70011",
+   "quote": "approximately 15 months of continuous seismic recordings"
+  },
+  {
+   "id": "C03",
+   "text": "The geometric phase measured by the Fairbanks array rose and fell by about 0.12 radians during spring thaw and autumn refreezing.",
+   "source_url": "https://api.crossref.org/works/10.1002/jova.70011",
+   "quote": "increased and decreased by 0.12 rad during spring thawing and autumn refreezing"
+  },
+  {
+   "id": "C04",
+   "text": "The authors attribute about 0.06 radians of the seasonal signal to seasonal shifts in the direction of noise sources, pointing to changes in the ground as the larger cause.",
+   "source_url": "https://api.crossref.org/works/10.1002/jova.70011",
+   "quote": "seasonal source directivity variations contribute 0.06 rad to"
+  },
+  {
+   "id": "C05",
+   "text": "The seismic network near Fairbanks stays in continuous operation until September 2027.",
+   "source_url": "https://api.crossref.org/works/10.1002/jova.70011",
+   "quote": "The NewFoS network remains in continuous operation until September 2027."
+  },
+  {
+   "id": "C06",
+   "text": "The paper has 11 authors, and two of them, Elizabeth Whitney and Falk Huettmann, are at UAF's EWHALE Lab in the Institute of Arctic Biology.",
+   "source_url": "https://api.crossref.org/works/10.1002/jova.70011",
+   "quote": "EWHALE Lab, Department of Biology and Wildlife, Institute of Arctic Biology, University of Alaska Fairbanks"
+  },
+  {
+   "id": "C07",
+   "text": "In an earlier arXiv paper posted February 10th, an overlapping team reported that supervised machine learning on Alaska seismic noise classified forest cover with 86 percent accuracy.",
+   "source_url": "https://arxiv.org/abs/2602.18485",
+   "quote": "achieve a classification accuracy of 86%"
+  }
+ ],
+ "fact_check": {
+  "by": "claims-fact-checker-1",
+  "signed": [
+   "C01",
+   "C02",
+   "C03",
+   "C04",
+   "C05",
+   "C06",
+   "C07"
+  ],
+  "open_flags": []
+ }
+}

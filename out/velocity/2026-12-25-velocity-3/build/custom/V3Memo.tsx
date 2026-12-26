@@ -16,7 +16,7 @@ const PAPER = '#f4f1e9';
 const DESK = '#16181c';
 const MEMO = "'Liberation Serif', 'Times New Roman', serif";
 const MONO = "'JetBrains Mono', monospace";
-const LX = 150; // left edge of type
+const LX = 158; // left edge of type (round 3: 158, so rotated pages and serif overhangs still start at x 150 or more)
 const TW = 720; // type column width, so type ends by x 870
 
 const ease = (x: number) => EASE.standard(clamp01(x));
@@ -63,7 +63,7 @@ const Bracket: React.FC<{k: number; children: React.ReactNode}> = ({k, children}
 const Chip: React.FC<{x?: number; y: number; k: number; children: React.ReactNode; size?: number; dark?: boolean}> = ({x = LX, y, k, children, size = 48, dark = true}) => (
   <div style={{position: 'absolute', left: x, top: y + (1 - k) * 14, opacity: k, fontFamily: MONO, fontWeight: 700, fontSize: size,
     letterSpacing: 1, color: dark ? '#f4f1e9' : INK, background: dark ? 'rgba(22,24,28,0.92)' : 'rgba(244,241,233,0.95)',
-    padding: '8px 18px', borderLeft: `8px solid ${RED}`, lineHeight: 1.15, maxWidth: 870 - x - 44, boxSizing: 'content-box'}}>{children}</div>
+    padding: '8px 18px', borderLeft: `8px solid ${RED}`, lineHeight: 1.15, maxWidth: 912 - x - 44, boxSizing: 'content-box'}}>{children}</div>
 );
 
 const P9 = (k: {st?: number; lo?: number; tr?: number; wash?: number}) => (
@@ -76,9 +76,9 @@ const P9 = (k: {st?: number; lo?: number; tr?: number; wash?: number}) => (
 
 // page nine, set the same way in s5c (under the lifted page), s6a and s6b
 const P9Page: React.FC<{k: {st?: number; lo?: number; tr?: number; wash?: number}}> = ({k}) => (
-  <Page x={60} y={170} w={960} h={1580} r={0.4}>
-    <div style={{position: 'absolute', left: LX - 60, top: 300 - 170, width: 220, height: 3, background: INK, opacity: 0.35}} />
-    <At px={60} py={170} x={LX} y={360}>{P9(k)}</At>
+  <Page x={80} y={170} w={920} h={1580} r={0.4}>
+    <div style={{position: 'absolute', left: LX - 80, top: 300 - 170, width: 220, height: 3, background: INK, opacity: 0.35}} />
+    <At px={80} py={170} x={LX} y={360}>{P9(k)}</At>
   </Page>
 );
 
@@ -113,8 +113,10 @@ const V3Memo: React.FC<Props> = ({film, shot, frame}) => {
   // an action that lands on its word: starts b frames before, completes a frames after
   const on = (line: string, word: string, b = 4, a = 5, off = 0) => ease((frame - (at(line, word, off) - b)) / (a + b));
   const total = Math.round((((film as any).plan && (film as any).plan.length_s) || 33.7) * 30);
-  const ph = ((frame / total) * 2) % 1; // two passes of window light across the film, same at frame 0 and the end
-  const lightA = -70 + ph * 190;
+  // round 3: one repeating band of window light that slides exactly one period over the film, so the light is
+  // still moving on the last frame and the last frame flows into frame 0
+  const LP = 3270; // px along the 112 degree gradient line
+  const lightO = (frame / total) * LP - LP - 600;
 
   let world: React.ReactNode = null;
   let overlay: React.ReactNode = null;
@@ -123,7 +125,9 @@ const V3Memo: React.FC<Props> = ({film, shot, frame}) => {
   const cam = (z0: number, z1: number, ox: number, oy: number, dx = 0, dy = 0) => {
     const z = z0 + (z1 - z0) * pe;
     camT = `translate(${dx * pe}px, ${dy * pe}px) scale(${z})`;
-    camO = `${ox}px ${oy}px`;
+    // round 3 (T4): every push scales about the type's left edge, so no line starts left of x 150
+    camO = `${LX}px ${oy}px`;
+    void ox;
   };
   const id = shot.shot_id;
 
@@ -139,18 +143,19 @@ const V3Memo: React.FC<Props> = ({film, shot, frame}) => {
     // after "partners" the page nine sheet is drawn off to the left, uncovering the frame 0 footnote page
     const lift = ease((frame - (at('l6', 'partners') + 12)) / 26);
     // the camera eases back over the whole hold and lands on the frame 0 framing
-    const z = 1.035 - 0.035 * pe;
+    // round 3: a linear ease back, so the camera is still moving on the last frame and lands on frame 0's framing
+    const z = 1.04 - 0.04 * p;
     camT = `scale(${z})`;
-    camO = '540px 640px';
+    camO = `${LX}px 640px`;
     world = (
       <>
         <FnPage al={1} bx={1} />
         <div style={{position: 'absolute', left: 0, top: 0, width: 1080, height: 1920,
           transform: `translate(${-1250 * lift}px, ${-40 * lift}px) rotate(${-7 * lift}deg)`, transformOrigin: '540px 1500px'}}>
           <div style={{position: 'absolute', inset: 0}}>
-            <Page x={60} y={170} w={960} h={1580} r={0.4} lift={lift}>
-              <div style={{position: 'absolute', left: LX - 60, top: 300 - 170, width: 220, height: 3, background: INK, opacity: 0.35}} />
-              <At px={60} py={170} x={LX} y={360}>{P9({st, lo, tr, wash: 1})}</At>
+            <Page x={80} y={170} w={920} h={1580} r={0.4} lift={lift}>
+              <div style={{position: 'absolute', left: LX - 80, top: 300 - 170, width: 220, height: 3, background: INK, opacity: 0.35}} />
+              <At px={80} py={170} x={LX} y={360}>{P9({st, lo, tr, wash: 1})}</At>
             </Page>
           </div>
         </div>
@@ -210,11 +215,11 @@ const V3Memo: React.FC<Props> = ({film, shot, frame}) => {
     );
     overlay = <Chip y={1000} k={on('l2', 'second', 2, 6)}>THE MEMO PDF PRINTS NO DATE</Chip>;
   } else if (id === 's2b0') {
-    cam(1.0, 1.0, 540, 640, -40, 0);
+    cam(1.0, 1.0, 540, 640, -30, 0);
     const w = on('l2', 'agencies', 8, 4);
     world = (
-      <Page x={40} y={150} w={1100} h={1650} r={-0.4}>
-        <At px={40} py={150} x={LX} y={330}>
+      <Page x={110} y={150} w={920} h={1650} r={-0.4}>
+        <At px={110} py={150} x={LX + 30} y={330} w={TW - 30}>
           <div style={{fontFamily: MEMO, fontSize: 56, fontWeight: 700, color: INK, lineHeight: 1.45}}>
             FROM: SUPER<br />INTELLIGENCE FORCE<br /><br /><Wash k={w}>TO: HEADS OF</Wash><br /><Wash k={w}>FEDERAL AGENCIES</Wash>
           </div>
@@ -225,10 +230,8 @@ const V3Memo: React.FC<Props> = ({film, shot, frame}) => {
     cam(1.0, 1.04, 540, 620);
     const u = on('l2', 'enforce', 4, 8);
     world = (
-      <Page x={60} y={150} w={960} h={1600} r={0.4}>
-        <div style={{position: 'absolute', left: LX - 60, top: 290 - 150, width: 420, height: 8, background: 'rgba(30,29,27,0.22)'}} />
-        <div style={{position: 'absolute', left: LX - 60, top: 320 - 150, width: 520, height: 8, background: 'rgba(30,29,27,0.22)'}} />
-        <At px={60} py={150} x={LX} y={380}>
+      <Page x={80} y={150} w={920} h={1600} r={0.4}>
+        <At px={80} py={150} x={LX} y={430}>
           <div style={{fontFamily: MEMO, fontSize: 52, lineHeight: 1.42, color: INK}}>
             &#8226; <Ink k={u} w={0.1}>Vigorously enforce existing federal law</Ink> to protect the American people and our way of life; to protect our
             critical infrastructure; to defend our national security;
@@ -236,7 +239,7 @@ const V3Memo: React.FC<Props> = ({film, shot, frame}) => {
         </At>
       </Page>
     );
-    overlay = <Chip y={985} k={ease((frame - from - 6) / 8)}>MEMO TEXT RESET IN TYPE</Chip>;
+    overlay = <Chip y={262} k={ease((frame - from - 6) / 8)}>MEMO TEXT RESET IN TYPE</Chip>;
   } else if (id === 's3a') {
     cam(1.0, 1.04, 540, 700);
     const d = on('l3', 'four', 7, 6);
@@ -263,8 +266,8 @@ const V3Memo: React.FC<Props> = ({film, shot, frame}) => {
     cam(1.0, 1.04, 540, 600);
     const u = on('l3', 'harms', 4, 8);
     world = (
-      <Page x={40} y={150} w={1000} h={1600} r={-0.3}>
-        <At px={40} py={150} x={LX} y={320}>
+      <Page x={80} y={150} w={920} h={1600} r={-0.3}>
+        <At px={80} py={150} x={LX} y={320}>
           <div style={{fontFamily: MEMO, color: INK}}>
             <div style={{fontSize: 70, lineHeight: 1.3}}>1. <Ink k={u} w={0.09}>Harms children and families</Ink>,</div>
             <div style={{fontSize: 50, lineHeight: 1.45, marginTop: 22, opacity: 0.92}}>primarily addressed by the Federal Trade Commission, the Department of
@@ -277,9 +280,9 @@ const V3Memo: React.FC<Props> = ({film, shot, frame}) => {
     cam(1.0, 1.04, 540, 600);
     const bx = on('l4', 'cites', 3, 8);
     world = (
-      <Page x={40} y={150} w={1000} h={1600} r={0.3}>
-        <div style={{position: 'absolute', left: LX - 40, top: 360 - 150, width: 300, height: 3, background: INK, opacity: 0.7}} />
-        <At px={40} py={150} x={LX} y={330 + 50}>
+      <Page x={80} y={220} w={920} h={1000} r={0.3}>
+        <div style={{position: 'absolute', left: LX - 80, top: 360 - 220, width: 300, height: 3, background: INK, opacity: 0.7}} />
+        <At px={80} py={220} x={LX} y={330 + 50}>
           <div style={{fontFamily: MEMO, fontSize: 56, color: RED, fontWeight: 700, lineHeight: 1, marginBottom: 18}}>7</div>
           <Citation size={56} al={1} bx={bx} fadeTail={false} />
         </At>
@@ -287,14 +290,14 @@ const V3Memo: React.FC<Props> = ({film, shot, frame}) => {
     );
     overlay = <Chip y={985} k={on('l4', 'footnote', 2, 6)}>DISTRICT OF ALASKA</Chip>;
   } else if (id === 's4b') {
-    cam(1.0, 1.0, 540, 600, -50, 0);
+    cam(1.0, 1.0, 540, 600, -25, 0);
     // a red rule reads along under the words as the voice says them, landing on Army
     const a0 = at('l4', 'guilty');
     const a1 = at('l4', 'soldier', 0.35);
     const u = ease((frame - a0) / Math.max(1, a1 - a0));
     world = (
-      <Page x={40} y={150} w={1100} h={1600} r={0.3}>
-        <At px={40} py={150} x={LX} y={330}>
+      <Page x={105} y={150} w={920} h={1600} r={0.3}>
+        <At px={105} py={150} x={LX + 25} y={330} w={TW - 25}>
           <div style={{fontFamily: MEMO, fontSize: 76, lineHeight: 1.4, color: INK}}>
             (D. Alaska June 24, 2026) (<Ink k={u} w={0.08}>guilty plea by an Army soldier</Ink>
           </div>
@@ -306,8 +309,8 @@ const V3Memo: React.FC<Props> = ({film, shot, frame}) => {
     cam(1.0, 1.04, 540, 600);
     const b = on('l5', 'no', 4, 7);
     world = (
-      <Page x={60} y={150} w={960} h={1600} r={-0.5}>
-        <At px={60} py={150} x={LX} y={300}>
+      <Page x={80} y={200} w={920} h={1060} r={-0.5}>
+        <At px={80} py={200} x={LX} y={320}>
           <div style={{fontFamily: MEMO, fontSize: 52, lineHeight: 1.42, color: INK}}>
             This memorandum is intended to improve the internal management of the Executive Branch and{' '}
             <Bracket k={b}>does not create any right or benefit</Bracket>, substantive or procedural, enforceable at law or in equity by any party
@@ -321,9 +324,9 @@ const V3Memo: React.FC<Props> = ({film, shot, frame}) => {
     const u = on('l5', 'united', 4, 8);
     world = (
       <div style={{position: 'absolute', inset: 0, perspective: 1500}}>
-        <div style={{position: 'absolute', left: 40, top: 100, width: 1000, height: 1700, transform: 'rotateX(9deg) rotateZ(-2deg)', transformOrigin: '50% 100%',
+        <div style={{position: 'absolute', left: 80, top: 100, width: 920, height: 1700, transform: 'rotateX(9deg) rotateZ(-2deg)', transformOrigin: '50% 100%',
           background: PAPER, boxShadow: '0 30px 60px rgba(0,0,0,0.5)'}}>
-          <At px={40} py={100} x={LX + 10} y={380} w={690}>
+          <At px={80} py={100} x={LX + 10} y={380} w={690}>
             <div style={{fontFamily: MEMO, fontSize: 72, lineHeight: 1.4, color: INK}}>
               substantive or procedural, enforceable at law or in equity by any party <Ink k={u} w={0.09}>against the United States</Ink> ...
             </div>
@@ -339,8 +342,8 @@ const V3Memo: React.FC<Props> = ({film, shot, frame}) => {
         <P9Page k={{}} />
         <div style={{position: 'absolute', left: 0, top: 0, width: 1080, height: 1920,
           transform: `translate(${-1250 * l}px, ${-30 * l}px) rotate(${-6 * l}deg)`, transformOrigin: '540px 1500px'}}>
-          <Page x={50} y={160} w={980} h={1600} r={-0.6} lift={l}>
-            <At px={50} py={160} x={LX} y={360}>
+          <Page x={80} y={160} w={920} h={1600} r={-0.6} lift={l}>
+            <At px={80} py={160} x={LX} y={360}>
               <div style={{fontFamily: MEMO, fontSize: 60, lineHeight: 1.42, color: INK}}>
                 <span style={{color: RED, fontWeight: 700}}>[</span>does not create any right or benefit<span style={{color: RED, fontWeight: 700}}>]</span>, substantive or
                 procedural, enforceable at law or in equity by any party <Ink k={1} w={0.09}>against the United States</Ink> ...
@@ -355,7 +358,7 @@ const V3Memo: React.FC<Props> = ({film, shot, frame}) => {
     const turn = ease((frame - from) / 10);
     const w = on('l6', 'unavailable', 14, 4);
     world = (
-      <div style={{position: 'absolute', inset: 0, transform: `translate(${(1 - turn) * -160}px, 0px) rotate(${(1 - turn) * -3}deg)`, transformOrigin: '540px 1400px'}}>
+      <div style={{position: 'absolute', inset: 0, transform: `translate(0px, ${(1 - turn) * 120}px)`}}>
         <P9Page k={{wash: w}} />
       </div>
     );
@@ -366,7 +369,7 @@ const V3Memo: React.FC<Props> = ({film, shot, frame}) => {
       background: `radial-gradient(ellipse at 50% 34%, #2a2d33 0%, ${DESK} 62%, #0e0f12 100%)`}}>
       <div style={{position: 'absolute', inset: 0, transform: camT, transformOrigin: camO}}>{world}</div>
       <div style={{position: 'absolute', inset: 0, pointerEvents: 'none',
-        background: `linear-gradient(112deg, rgba(0,0,0,0) ${lightA}%, rgba(255,238,205,0.10) ${lightA + 10}%, rgba(0,0,0,0) ${lightA + 20}%, rgba(0,0,0,0.16) ${lightA + 34}%, rgba(0,0,0,0) ${lightA + 48}%)`}} />
+        background: `repeating-linear-gradient(112deg, rgba(0,0,0,0) ${lightO}px, rgba(255,238,205,0.12) ${lightO + 172}px, rgba(0,0,0,0) ${lightO + 344}px, rgba(0,0,0,0.16) ${lightO + 585}px, rgba(0,0,0,0) ${lightO + 825}px, rgba(0,0,0,0) ${lightO + LP}px)`}} />
       {overlay}
     </div>
   );

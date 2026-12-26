@@ -1,0 +1,101 @@
+{
+ "run_date": "2026-12-25",
+ "aggregates": [
+  {
+   "kind": "from_claim",
+   "slide": 2,
+   "text": "The Journal of Vibration and Acoustics published the study on December 20th. A seismic array near Fairbanks recorded about 15 months of continuous ambient noise. Its geometric phase rose about 0.12 radians in the spring thaw and fell by about as much in the autumn refreeze.",
+   "fragment": "15 months",
+   "member": "C02"
+  },
+  {
+   "kind": "from_claim",
+   "slide": 2,
+   "text": "The Journal of Vibration and Acoustics published the study on December 20th. A seismic array near Fairbanks recorded about 15 months of continuous ambient noise. Its geometric phase rose about 0.12 radians in the spring thaw and fell by about as much in the autumn refreeze.",
+   "fragment": "0.12 radians",
+   "member": "C03"
+  },
+  {
+   "kind": "from_claim",
+   "slide": 2,
+   "text": "0.12 RADIANS",
+   "fragment": "0.12 RADIANS",
+   "member": "C03"
+  },
+  {
+   "kind": "from_claim",
+   "slide": 3,
+   "text": "The array just listened, for about 15 months.",
+   "fragment": "15 months",
+   "member": "C02"
+  },
+  {
+   "kind": "subset",
+   "slide": 3,
+   "text": "It tracked one quantity in the ground's noise, the geometric phase. Two of the 11 authors work at UAF's EWHALE Lab.",
+   "fragment": "Two of the 11",
+   "member": "C06",
+   "basis": "C06 names 11 authors, two of them at UAF's EWHALE Lab; the set is the paper's author list, not enumerated in the claim"
+  },
+  {
+   "kind": "from_claim",
+   "slide": 3,
+   "text": "0.12 RADIANS",
+   "fragment": "0.12 RADIANS",
+   "member": "C03"
+  },
+  {
+   "kind": "from_claim",
+   "slide": 4,
+   "text": "Noise sources shift with the seasons too. The authors attribute about 0.06 radians to seasonal changes in the direction the noise comes from. They point to changes in the ground as the larger cause.",
+   "fragment": "0.06 radians",
+   "member": "C04"
+  },
+  {
+   "kind": "count",
+   "slide": 4,
+   "text": "TWO FIGURES FROM THE PAPER, NOT ONE SPLIT",
+   "fragment": "TWO FIGURES",
+   "subject": "figures",
+   "members": [
+    "C03",
+    "C04"
+   ]
+  },
+  {
+   "kind": "from_claim",
+   "slide": 4,
+   "text": "0.12 RADIANS, THE SEASONAL SWING",
+   "fragment": "0.12 RADIANS",
+   "member": "C03"
+  },
+  {
+   "kind": "from_claim",
+   "slide": 4,
+   "text": "0.06 RADIANS, AS THE AUTHORS ATTRIBUTE IT",
+   "fragment": "0.06 RADIANS",
+   "member": "C04"
+  },
+  {
+   "kind": "from_claim",
+   "slide": 6,
+   "text": "about 15 months",
+   "fragment": "15 months",
+   "member": "C02"
+  },
+  {
+   "kind": "from_claim",
+   "slide": 6,
+   "text": "about 0.12 radians",
+   "fragment": "0.12 radians",
+   "member": "C03"
+  },
+  {
+   "kind": "from_claim",
+   "slide": 6,
+   "text": "about 0.06 radians, as the authors attribute it",
+   "fragment": "0.06 radians",
+   "member": "C04"
+  }
+ ]
+}

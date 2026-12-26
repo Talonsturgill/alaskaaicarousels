@@ -1,15 +1,15 @@
 {
  "lines": [
-  "Fairbanks-area permafrost seismic phase rose zero point one two radians in the thaw and then fell back in the refreeze.",
+  "At a Fairbanks-area permafrost site, zero point one two radians is how far geometric phase rose in the thaw and fell in the refreeze.",
   "Now a paper with two UAF scientists reports that swing from about fifteen months of seismic noise.",
   "The authors attribute zero point zero six radians to seasonal shifts in where the noise comes from.",
   "They say changes in the ground itself dominate the signals they observed.",
   "The network is set to stay in continuous operation near Fairbanks until September twenty twenty seven."
  ],
  "hook_options": [
-  "Fairbanks-area permafrost seismic phase rose zero point one two radians in the thaw and then fell back in the refreeze.",
-  "Fairbanks permafrost seismic phase rose zero point one two radians in thaw and fell in refreeze.",
-  "Zero point one two radians is how far Fairbanks-area permafrost seismic phase rose in thaw."
+  "At a Fairbanks-area permafrost site, zero point one two radians is how far geometric phase rose in the thaw and fell in the refreeze.",
+  "At a Fairbanks-area permafrost site, zero point one two radians is how far geometric phase rose in thaw and fell in refreeze.",
+  "At a Fairbanks-area permafrost site, zero point one two radians is how far geometric phase rose in the thaw, then fell back."
  ],
  "hook_who": "Fairbanks",
  "hook_stake": "permafrost",
@@ -45,7 +45,11 @@
  ],
  "fact_check": {
   "by": "fact-checker",
-  "lines_sha256": "09397e66ccd536e4f23450692eca1febad23af7f8d2b6c90d615d778f67ab5e6",
-  "open_flags": []
+  "lines_sha256": "31de515712575c6a5085ea670e6f4ed39e9ffc3937b0e4feab75b46d2537178e",
+  "open_flags": [],
+  "signed_lines": {
+   "1": "out/2026-12-25/briefs/results/deck_reel_l1_sign_3.json (L1, signed true)",
+   "2-5": "out/2026-12-25/briefs/results/deck_reel_script_sign.json (L2 signed; L3 to L5 signed as their replacements, unchanged since lines sha 09397e66)"
+  }
  }
 }

@@ -3,13 +3,13 @@
  "version": 1,
  "edition": "2026-12-25",
  "lane": "deck",
- "round": "room",
- "attempt": 1,
+ "round": "plan",
+ "attempt": 2,
  "debate_round": 0,
  "cut_round": 0,
  "suspicious": false,
- "plan_sha": "2d41227120d370b9e27719f7fd8d426e8b505b4402e9f1bae7248e6692d3cf58",
- "voice_sha": "f1bca9588bb26dab9f9d578634d7311bdb5ad26cfa9ce8293540798b4675c4c5",
+ "plan_sha": null,
+ "voice_sha": "64a0e6c91d1c2bd128c9a647c926e0c3d113674c6be3b9deffd912cc047cc085",
  "plan_verdict": null,
  "final": {},
  "history": [
@@ -90,12 +90,98 @@
    "event": "notes",
    "role": "naive-viewer",
    "count": 9
+  },
+  {
+   "at": "2026-12-26T09:09:39Z",
+   "round": "room",
+   "event": "debated",
+   "accepted": true,
+   "notes": 39
+  },
+  {
+   "at": "2026-12-26T09:09:48Z",
+   "round": "room",
+   "event": "plan validated",
+   "plan_sha": "7bff989cfdad37ef37f4a4b090923c29709f1b9776f9ecf94504f155c3ec7af5",
+   "scored_notes": 3
+  },
+  {
+   "at": "2026-12-26T09:13:06Z",
+   "round": "room",
+   "event": "animatic measured"
+  },
+  {
+   "at": "2026-12-26T09:19:44Z",
+   "round": "render",
+   "event": "plan released: review reached ten percent of the run's spend, or a film round reached it less the deck flow critic's reserve (owner, December 10th, 2026; reserve 2026-12-24)",
+   "total": 49,
+   "hard": [
+    "P4",
+    "T5"
+   ],
+   "review_round": 1
+  },
+  {
+   "at": "2026-12-26T09:39:40Z",
+   "round": "animatic",
+   "event": "plan validated",
+   "plan_sha": "cfe5eaba10bfc00ac1f458587687d4ccbd615148e3ad4391caebbce592a6cfc6",
+   "scored_notes": 3
+  },
+  {
+   "at": "2026-12-26T09:39:46Z",
+   "round": "room",
+   "event": "animatic measured"
+  },
+  {
+   "at": "2026-12-26T09:49:24Z",
+   "round": "room",
+   "event": "notes",
+   "role": "fact-checker",
+   "count": 4
+  },
+  {
+   "at": "2026-12-26T09:49:34Z",
+   "round": "room",
+   "event": "debated",
+   "accepted": true,
+   "notes": 4
+  },
+  {
+   "at": "2026-12-26T09:49:37Z",
+   "round": "room",
+   "event": "archived",
+   "why": "revoice: Fact-checker F1 accepted: line 1 named the quantity 'permafrost seismic phase'; the source says geometric phase. Signed replacement line 1 (deck_reel_l1_sign_2.json) is voiced alone; lines 2 to 5 unchanged and cached.",
+   "to": "attempts/1"
+  },
+  {
+   "at": "2026-12-26T09:49:37Z",
+   "round": "voice",
+   "event": "revoiced",
+   "to": "voice",
+   "why": "Fact-checker F1 accepted: line 1 named the quantity 'permafrost seismic phase'; the source says geometric phase. Signed replacement line 1 (deck_reel_l1_sign_2.json) is voiced alone; lines 2 to 5 unchanged and cached.",
+   "revoices": 1
+  },
+  {
+   "at": "2026-12-26T09:52:36Z",
+   "round": "plan",
+   "event": "voice locked",
+   "voice_sha": "64a0e6c91d1c2bd128c9a647c926e0c3d113674c6be3b9deffd912cc047cc085",
+   "seconds": 32.37,
+   "notes": []
   }
  ],
- "review_round": 0,
+ "review_round": 1,
  "cuts": [],
  "panel": "full",
  "voice_lines": 5,
- "notes_plan_sha": "05f41e469df8e14a2d96bfbb56ef67961694e79910c69e4624457062ef44e978",
- "animatic_plan_sha": "2d41227120d370b9e27719f7fd8d426e8b505b4402e9f1bae7248e6692d3cf58"
+ "notes_plan_sha": "cfe5eaba10bfc00ac1f458587687d4ccbd615148e3ad4391caebbce592a6cfc6",
+ "animatic_plan_sha": null,
+ "needs_replan": false,
+ "panel_done": true,
+ "director": "velocity-producer",
+ "debate_plan_sha": "cfe5eaba10bfc00ac1f458587687d4ccbd615148e3ad4391caebbce592a6cfc6",
+ "best_plan_total": 49,
+ "look": 1,
+ "revoices": 1
 }

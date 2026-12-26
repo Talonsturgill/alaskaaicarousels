@@ -1,31 +1,31 @@
 [
  {
-  "at_s": 0.15,
-  "what": "pin drop on the Fairbanks pin",
-  "kind": "drop",
-  "gain_db": -26.0
- },
- {
-  "at_s": 4.06,
-  "what": "tick as the 0.12 bracket lands",
+  "at_s": 3.84,
+  "what": "tick as the 0.12 label pulses",
   "kind": "tick",
   "gain_db": -26.0
  },
  {
-  "at_s": 16.46,
-  "what": "stamp hit on the page",
-  "kind": "stamp",
+  "at_s": 11.55,
+  "what": "pop as the fifteenth month fills",
+  "kind": "pop",
   "gain_db": -26.0
  },
  {
-  "at_s": 21.66,
-  "what": "low rumble as the ground wave swells",
+  "at_s": 16.1,
+  "what": "hit as 0.06 RAD lands",
+  "kind": "hit",
+  "gain_db": -26.0
+ },
+ {
+  "at_s": 21.74,
+  "what": "low rumble as the ground waves swell",
   "kind": "rumble",
   "gain_db": -26.0
  },
  {
-  "at_s": 28.33,
-  "what": "chime on the payoff date",
+  "at_s": 28.38,
+  "what": "chime on the date",
   "kind": "chime",
   "gain_db": -26.0
  }

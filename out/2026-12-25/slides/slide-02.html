@@ -65,6 +65,15 @@ window.renderReady=(async()=>{
     cx.fillStyle=g;cx.beginPath();cx.arc(0,0,rx,0,6.2832);cx.fill();cx.restore();
   }
 
+  // flow round: the breakup sky steps COOLER and DARKER than 03's summer haze,
+  // multiplied in and faded to zero inside both 120 px seam zones
+  { const sk=document.createElement('canvas');sk.width=2160;sk.height=2700;const sc=sk.getContext('2d');sc.scale(2,2);
+    let hg=sc.createLinearGradient(0,0,W,0);hg.addColorStop(0,'rgba(170,184,198,0)');hg.addColorStop(0.11,'rgba(170,184,198,1)');
+    hg.addColorStop(0.89,'rgba(170,184,198,1)');hg.addColorStop(1,'rgba(170,184,198,0)');sc.fillStyle=hg;sc.fillRect(0,0,W,800);
+    sc.globalCompositeOperation='destination-in';hg=sc.createLinearGradient(0,0,0,796);hg.addColorStop(0,'rgba(0,0,0,0.55)');hg.addColorStop(0.75,'rgba(0,0,0,0.3)');hg.addColorStop(1,'rgba(0,0,0,0)');
+    sc.fillStyle=hg;sc.fillRect(0,0,W,800);
+    cx.save();cx.globalCompositeOperation='multiply';cx.drawImage(sk,0,0,W,H);cx.restore(); }
+
   /* 2. far spruce fogged to #B8C2C4, a forest floor band, mid spruce with snow
         remnants lying in their shade */
   const farCol='#9AA6A8';
@@ -81,29 +90,24 @@ window.renderReady=(async()=>{
     const lean=(R()-0.5)*L*0.6;
     cx.beginPath();cx.moveTo(x-w,y);cx.quadraticCurveTo(x+lean*0.3,y-L*0.6,x+lean,y-L);cx.lineTo(x+w,y);cx.fill();
   }
-  // snow remnants: grey-white patches in the spruce shade, sinking into the sedge
-  for(let k=0;k<26;k++){
+  // flow round: ROTTING BREAKUP SNOW. Each remnant is granular, candled snow
+  // with relief: a soaked grey-blue margin bleeding into the sedge, a body lit
+  // on its far crest and grey toward the camera, ablation cups (lit far lip,
+  // lee hollow) sized by depth, a candled grain, wet edges, and last autumn's
+  // litter (dirt, birch leaves, twigs) lying in the cups as the snow sinks.
+  const SN=[];
+  for(let k=0;k<22;k++){
     const y=818+Math.pow(R(),1.4)*200, d=FY.depth(y), x=R()*W, rx=FY.px(1.2+R()*2.5,d), ry=rx*(0.12+0.06*R());
-    const shape=(ox,oy,kk)=>{cx.beginPath();
-      for(let a=0;a<=24;a++){const t=a/24*6.2832, rr=1+0.25*AK.simplex2(Math.cos(t)*1.5+k,Math.sin(t)*1.5);cx.lineTo(ox+x+Math.cos(t)*rx*rr*kk,oy+y+Math.sin(t)*ry*rr*kk);} };
-    // the wet dark margin where the rotten snow meets the sedge, then the patch
-    // round 3: no offset copy. The wet band sits INSIDE the patch along its
-    // camera-facing edge, and the patch grades far (lit) to near (grey)
-    cx.save();shape(0,0,1);cx.clip();
-    cx.filter='blur(2px)';cx.fillStyle=FY.rgba('#7F8C8E',0.75);shape(0,0,1);cx.fill();cx.filter='none';
-    const sg=cx.createLinearGradient(0,y-ry*1.3,0,y+ry*1.3);
-    sg.addColorStop(0,'#F2F5F6');sg.addColorStop(0.6,'#D6DCDF');sg.addColorStop(1,'#B9C2C8');
-    cx.fillStyle=sg;shape(0,-Math.max(2.5,ry*0.22),1);cx.fill();cx.restore();
+    SN.push({k,x,y,d,rx,ry});
   }
+  SN.sort((a,b)=>a.y-b.y).forEach(s=>rotSnow(cx,s));
   const midCol=FY.mix('#1B2620','#B8C2C4',0.30);
-  FY.plane(SLIDE,1).forEach(t=>{ if(t.x<790&&t.base-t.h<700) return;
-    contact(cx,t.x,t.base,t.h/8,'#3C3A2C',0.4);
-    FY.spruce(cx,{x:t.x,base:t.base,h:t.h,seed:t.seed,col:midCol,rim:'#E8EDEA',rimA:0.35,detail:0.8});
-  });
-  FY.plane(SLIDE,2).forEach(t=>{ if(t.x<760) return;
-    contact(cx,t.x,t.base,t.h/7,'#34301F',0.5);
-    FY.spruce(cx,{x:t.x,base:t.base,h:t.h,seed:t.seed,col:'#26302A',rim:'#EEF1EE',rimA:0.45});
-  });
+  const P1=FY.plane(SLIDE,1).filter(t=>!(t.x<790&&t.base-t.h<700));
+  P1.forEach(t=>contact(cx,t.x,t.base,t.h/8,'#3C3A2C',0.4));
+  wetSpruceLayer(cx,P1,(c,t)=>FY.spruce(c,{x:t.x,base:t.base,h:t.h,seed:t.seed,col:midCol,rim:'#E8EDEA',rimA:0.35,detail:0.8}));
+  const P2=FY.plane(SLIDE,2).filter(t=>t.x>=760);
+  P2.forEach(t=>contact(cx,t.x,t.base,t.h/7,'#34301F',0.5));
+  wetSpruceLayer(cx,P2,(c,t)=>FY.spruce(c,{x:t.x,base:t.base,h:t.h,seed:t.seed,col:'#26302A',rim:'#EEF1EE',rimA:0.45}));
 
   /* 3. meltwater: pools that mirror the sky and the spruce, 2 px ripple */
   const up=document.createElement('canvas');up.width=2160;up.height=2700;up.getContext('2d').drawImage(cv,0,0);
@@ -126,6 +130,15 @@ window.renderReady=(async()=>{
   cx.globalCompositeOperation='source-over';
   g=cx.createLinearGradient(0,820,0,H);g.addColorStop(0,'rgba(40,56,62,0)');g.addColorStop(1,'rgba(28,40,46,0.45)');
   cx.fillStyle=g;cx.fillRect(0,800,W,H-800);
+  // craft cycle: the open right water. A brighter sky sheen toward the far
+  // edge and cat's-paw ripple patches (clusters of short lit and dark dashes) that break it
+  cx.save();cx.translate(920,1120);cx.scale(1,0.45);
+  g=cx.createRadialGradient(0,0,0,0,0,300);g.addColorStop(0,'rgba(200,212,216,0.24)');g.addColorStop(1,'rgba(200,212,216,0)');
+  cx.fillStyle=g;cx.beginPath();cx.arc(0,0,300,0,6.2832);cx.fill();cx.restore();
+  { const RW=AK.rng(SEED+881);
+    for(let p=0;p<9;p++){const px=730+RW()*340, py=1150+RW()*190, sp=30+RW()*50, n=30+Math.floor(RW()*40);
+      for(let j=0;j<n;j++){const dx=(RW()+RW()-1)*sp, dy=(RW()+RW()-1)*sp*0.18, L=3+RW()*9*(py-1100)/250;
+        cx.fillStyle=RW()<0.55?'rgba(214,224,228,0.38)':'rgba(24,36,42,0.32)';cx.fillRect(px+dx,py+dy,L,0.9);}}}
   // candle-ice pans drifting in the open right pool: flat, foreshortened, a
   // lit far edge and a darker wet near edge, each with its own short reflection
   [[640,1318,62],[812,1262,44],[968,1302,70],[1030,1214,34],[720,1214,26]].forEach(([px,py,pr],i)=>{
@@ -133,10 +146,12 @@ window.renderReady=(async()=>{
     for(let a=0;a<14;a++){const t=a/14*6.2832, k=0.8+0.35*RR();pts.push([px+Math.cos(t)*pr*k,py+Math.sin(t)*pry*k]);}
     const path=(oy)=>{cx.beginPath();pts.forEach((q,j)=>j?cx.lineTo(q[0],q[1]+oy):cx.moveTo(q[0],q[1]+oy));cx.closePath();};
     cx.save();cx.filter='blur(2px)';cx.fillStyle='rgba(200,210,214,0.18)';path(pry*1.6);cx.fill();cx.restore();
-    cx.fillStyle='#5E6E72';path(1.5);cx.fill();
+    for(let o=Math.max(2,pry*0.6);o>0;o-=0.5){cx.fillStyle=o>1?'#56666C':'#7A8A90';path(o);cx.fill();}   // the rotting floe's lee face: a real thickness, darker toward the water
     const ig=cx.createLinearGradient(0,py-pry,0,py+pry);ig.addColorStop(0,'#D8E0E2');ig.addColorStop(0.6,'#AEBAC0');ig.addColorStop(1,'#8494A0');
     cx.fillStyle=ig;path(0);cx.fill();
-    cx.save();path(0);cx.clip();cx.fillStyle='rgba(246,248,246,0.8)';cx.beginPath();
+    cx.save();path(0);cx.clip();
+    for(let c=0;c<pr*3;c++){cx.fillStyle=RR()<0.5?'rgba(120,136,146,0.35)':'rgba(255,255,255,0.5)';cx.fillRect(px+(RR()-0.5)*pr*2,py+(RR()-0.5)*pry*2,1.2,0.7);}   // candled grain
+    cx.fillStyle='rgba(246,248,246,0.8)';cx.beginPath();
     cx.ellipse(px,py-pry*0.2,pr*0.95,pry*0.9,0,Math.PI*1.1,Math.PI*1.9);cx.ellipse(px,py+pry*0.15,pr*0.9,pry*0.9,0,Math.PI*1.9,Math.PI*1.1,true);cx.fill();cx.restore();
   });
   // round 3: the ripple hairlines are gone (they read as scan lines twice);
@@ -145,8 +160,12 @@ window.renderReady=(async()=>{
 
   /* 4. the tussock cluster on straw pedestals, far to near, reflections first */
   const TUS=[];
-  [[90,1040,0.8],[200,1012,0.7],[300,1046,0.9],[420,1020,0.75],[505,1058,0.85],[150,1120,1.0],[350,1140,1.1],[470,1176,1.0],
-   [250,1236,1.25],[70,1262,1.3],[430,1300,1.45]].forEach(([x,y,s],i)=>TUS.push({x,y,s,i}));
+  // flow round: seven tussocks, not eleven, each its own height, lean, age
+  // and leaf colour; the eighth (i 99) straddles the cut at gx 2142 and 03
+  // draws its remainder with the same seeds
+  [[110,1032,0.62],[318,1050,0.9],[520,1074,0.55],[176,1150,1.12],[436,1196,0.8],[96,1232,1.3],[470,1322,1.1]]   // craft cycle: the two near tussocks step off the alaskaaihq.com fixture
+    .forEach(([x,y,s],i)=>TUS.push({x,y,s,i}));
+  TUS.push({x:1062,y:1010,s:0.85,i:99});
   TUS.sort((a,b)=>a.y-b.y);
   TUS.forEach(t=>tussock(cx,t,true));
   TUS.forEach(t=>tussock(cx,t,false));
@@ -162,12 +181,28 @@ window.renderReady=(async()=>{
   cx.save();cx.beginPath();cx.moveTo(VX,VY);cx.lineTo(VX+RAD,VY);cx.arc(VX,VY,RAD,0,-0.12,true);cx.closePath();
   // 01's fill arrives at the cut and eases out by x 260, so the tussocks keep
   // their straw; a 24 px gold band rides inside the arc
-  const fg=cx.createLinearGradient(0,0,716,0);fg.addColorStop(0,FY.rgba('#FFC72C',0.6));fg.addColorStop(0.36,FY.rgba('#FFC72C',0.09));
-  fg.addColorStop(1,FY.rgba('#FFC72C',0.09));
-  cx.fillStyle=fg;cx.fill();
+  // flow round: over blue water a plain gold film mixes to olive, so the
+  // wedge first takes gold's hue and chroma in 'color' mode (the water's own
+  // light stays, tussocks keep their modelling), then a thin gold film; 01's
+  // 0.45 still arrives at the cut
+  cx.clip();
+  // craft cycle: a TRANSLUCENT film. The hue shift keeps 01's strength only at
+  // the cut and eases away by x 240, so the tussocks and water read through in
+  // their own colour; the bright gold lives on the edges and the arc band
+  let cg=cx.createLinearGradient(0,0,716,0);cg.addColorStop(0,FY.rgba('#FFE7A8',0.22));cg.addColorStop(0.33,FY.rgba('#FFE7A8',0.05));cg.addColorStop(1,FY.rgba('#FFE7A8',0.05));
+  cx.globalCompositeOperation='screen';cx.fillStyle=cg;cx.fillRect(0,900,800,320);
+  cg=cx.createLinearGradient(0,0,716,0);cg.addColorStop(0,FY.rgba('#FFC72C',0.55));cg.addColorStop(0.33,FY.rgba('#FFC72C',0.14));cg.addColorStop(1,FY.rgba('#FFC72C',0.12));
+  cx.globalCompositeOperation='color';cx.fillStyle=cg;cx.fillRect(0,900,800,320);
+  cx.globalCompositeOperation='source-over';
+  const fg=cx.createLinearGradient(0,0,716,0);fg.addColorStop(0,FY.rgba('#FFC72C',0.45));fg.addColorStop(0.33,FY.rgba('#FFC72C',0.08));
+  fg.addColorStop(1,FY.rgba('#FFC72C',0.08));
+  cx.fillStyle=fg;cx.fillRect(0,900,800,320);
   // the band inside the arc follows the arc (an annular sector, not a stripe)
-  cx.beginPath();cx.arc(VX,VY,RAD,0,-0.12,true);cx.arc(VX,VY,RAD-24,-0.12,0,false);cx.closePath();
-  cx.fillStyle=FY.rgba('#FFC72C',0.5);cx.fill();cx.restore();
+  cx.beginPath();cx.arc(VX,VY,RAD,0,-0.12,true);cx.arc(VX,VY,RAD-12,-0.12,0,false);cx.closePath();
+  cx.fillStyle=FY.rgba('#FFC72C',0.62);cx.fill();
+  // and a soft inner glow off the band instead of a hard slab edge
+  cx.beginPath();cx.arc(VX,VY,RAD-12,0,-0.12,true);cx.arc(VX,VY,RAD-60,-0.12,0,false);cx.closePath();
+  const bgl=cx.createLinearGradient(VX+RAD-60,0,VX+RAD-12,0);bgl.addColorStop(0,FY.rgba('#FFC72C',0));bgl.addColorStop(1,FY.rgba('#FFC72C',0.22));cx.fillStyle=bgl;cx.fill();cx.restore();
   const wg=FY.wedge(cx,{vx:VX,vy:VY,r:RAD,ang:0.12,fill:0,edge:2,ray:'#13201B',taper:[3,4]});
   // round-cap dot leader from the label to the arc's midpoint
   const MID=[VX+RAD*Math.cos(0.06),VY-RAD*Math.sin(0.06)];
@@ -186,6 +221,64 @@ window.renderReady=(async()=>{
                      {what:"the cotton-grass tussock cluster",rect:[40,980,500,360]}];
 })();
 
+function rotSnow(cx,s){
+  const {k,x,y,d,rx,ry}=s, RR=AK.rng(20261225+k*977+Math.round(x));
+  const shape=(ox,oy,kk)=>{cx.beginPath();
+    for(let a=0;a<=32;a++){const t=a/32*6.2832, rr=1+0.22*AK.simplex2(Math.cos(t)*1.5+k,Math.sin(t)*1.5)+0.06*AK.simplex2(Math.cos(t)*5+k,Math.sin(t)*5);
+      cx.lineTo(ox+x+Math.cos(t)*rx*rr*kk,oy+y+Math.sin(t)*ry*rr*kk);} cx.closePath(); };
+  // 1. the soaked margin: saturated grey-blue wet sedge around the patch, wider toward the camera
+  cx.save();cx.filter='blur('+Math.max(1.5,ry*0.12).toFixed(1)+'px)';
+  cx.fillStyle=FY.rgba('#4E6672',0.55);shape(0,ry*0.18,1.1);cx.fill();
+  cx.fillStyle=FY.rgba('#6E8794',0.5);shape(0,ry*0.06,1.04);cx.fill();cx.restore();
+  // 2. the body: lit far crest, grey near edge, a slumped lee on the right
+  cx.save();shape(0,0,1);cx.clip();
+  let g=cx.createLinearGradient(0,y-ry*1.2,0,y+ry*1.2);
+  g.addColorStop(0,'#EEF2F3');g.addColorStop(0.45,'#D3DADD');g.addColorStop(0.8,'#B2BDC3');g.addColorStop(1,'#93A3AC');
+  cx.fillStyle=g;cx.fillRect(x-rx*1.4,y-ry*1.4,rx*2.8,ry*2.8);
+  g=cx.createLinearGradient(x-rx,0,x+rx,0);g.addColorStop(0,'rgba(255,255,255,0.18)');g.addColorStop(0.55,'rgba(255,255,255,0)');g.addColorStop(1,'rgba(70,86,96,0.22)');
+  cx.fillStyle=g;cx.fillRect(x-rx*1.4,y-ry*1.4,rx*2.8,ry*2.8);
+  // 3. ablation cups, larger and fewer near the camera
+  const cupR=Math.max(2.2,FY.px(0.22,d)), nC=Math.min(260,Math.round(rx*ry/(cupR*cupR*0.5)));
+  for(let c=0;c<nC;c++){ const a=RR()*6.2832, rr=Math.sqrt(RR()), cxp=x+Math.cos(a)*rx*rr, cyp=y+Math.sin(a)*ry*rr;
+    const cr=cupR*(0.5+0.9*RR()), cry=cr*0.34;
+    const ca=0.5+0.5*AK.simplex2(cxp*0.02,cyp*0.05), rot=(RR()-0.5)*0.5;
+    cx.fillStyle='rgba(122,138,148,'+(0.08+0.18*ca).toFixed(3)+')';cx.beginPath();cx.ellipse(cxp,cyp+cry*0.2,cr,cry*(0.7+0.6*RR()),rot,0,6.2832);cx.fill();
+    cx.fillStyle='rgba(250,252,252,'+(0.12+0.25*ca).toFixed(3)+')';cx.beginPath();cx.ellipse(cxp,cyp+cry*0.75,cr*0.9,cry*0.4,rot,0,Math.PI);cx.fill(); }
+  // 4. candled grain: dark and light 1 px crystals
+  for(let c=0;c<Math.min(1400,rx*ry*0.25);c++){ const a=RR()*6.2832, rr=Math.sqrt(RR());
+    cx.fillStyle=RR()<0.5?'rgba(110,124,132,0.35)':'rgba(255,255,255,0.45)';cx.fillRect(x+Math.cos(a)*rx*rr,y+Math.sin(a)*ry*rr,0.8,0.8); }
+  // 5. wet edges: a grey-blue soaked rim inside the outline, heavier on the camera side
+  cx.lineJoin='round';cx.filter='blur('+Math.max(1,ry*0.08).toFixed(1)+'px)';
+  cx.strokeStyle=FY.rgba('#6A8290',0.7);cx.lineWidth=Math.max(2,ry*0.22);shape(0,ry*0.14,1);cx.stroke();cx.filter='none';
+  // 6. litter melting out: dirt, birch leaves and a twig or two
+  const nL=Math.round(Math.min(45,rx*0.14));
+  for(let c=0;c<nL;c++){ const a=RR()*6.2832, rr=Math.pow(RR(),0.6), lx=x+Math.cos(a)*rx*rr*0.92, ly=y+Math.sin(a)*ry*rr*0.92;
+    const sz=Math.max(0.6,FY.px(0.016,d))*(0.6+0.8*RR());
+    cx.fillStyle=['#5A4A34','#6E5A3A','#8A6A3E','#3E3428'][Math.floor(RR()*4)];
+    cx.beginPath();cx.ellipse(lx,ly,sz,sz*0.45,RR()*3,0,6.2832);cx.fill(); }
+  for(let c=0;c<Math.round(rx/120);c++){ const lx=x+(RR()-0.5)*rx*1.2, ly=y+(RR()-0.3)*ry*0.8, L=FY.px(0.25,d)*(0.6+RR()), a=(RR()-0.5)*0.6;
+    cx.strokeStyle='rgba(60,50,38,0.75)';cx.lineWidth=Math.max(0.7,FY.px(0.008,d));cx.beginPath();cx.moveTo(lx,ly);cx.lineTo(lx+Math.cos(a)*L,ly+Math.sin(a)*L*0.3);cx.stroke(); }
+  cx.restore();
+}
+/* the breakup spruce surface (02 only): the trees are drawn on a layer, and on
+   that layer alone the boughs go wet-dark, the lee side carries rotten snow
+   pockets and the windward tips catch a cold grey-blue sheen. */
+function wetSpruceLayer(cx,trees,draw){
+  const L=document.createElement('canvas');L.width=2160;L.height=2700;const lc=L.getContext('2d');lc.scale(2,2);
+  // one tree at a time, so a mark never lands on a neighbour
+  trees.forEach(t=>{ lc.setTransform(1,0,0,1,0,0);lc.clearRect(0,0,2160,2700);lc.setTransform(2,0,0,2,0,0);
+    lc.globalCompositeOperation='source-over';draw(lc,t);lc.globalCompositeOperation='source-atop'; const RR=AK.rng(t.seed+5), top=t.base-t.h;
+    let g=lc.createLinearGradient(0,top,0,t.base);g.addColorStop(0,'rgba(18,26,28,0.10)');g.addColorStop(1,'rgba(14,22,26,0.4)');
+    lc.fillStyle=g;lc.fillRect(t.x-t.h*0.2,top,t.h*0.4,t.h+4);
+    g=lc.createLinearGradient(t.x-t.h*0.09,0,t.x+t.h*0.02,0);g.addColorStop(0,'rgba(170,190,200,0.16)');g.addColorStop(1,'rgba(170,190,200,0)');
+    lc.fillStyle=g;lc.fillRect(t.x-t.h*0.2,top,t.h*0.24,t.h);
+    const nP=Math.round(t.h/24);
+    for(let p=0;p<nP;p++){ const u=0.08+0.7*RR(), py=t.base-t.h*u, px=t.x+t.h*(0.03+0.04*RR())*(1-u*0.6), w=Math.max(1.4,t.h*0.012*(1-u*0.5)*(0.6+0.8*RR()));
+      lc.fillStyle='rgba(222,228,230,0.6)';lc.beginPath();lc.ellipse(px,py,w,w*0.32,0,Math.PI,0);lc.fill();
+      lc.fillStyle='rgba(150,164,170,0.6)';lc.beginPath();lc.ellipse(px,py+w*0.1,w*0.9,w*0.14,0,0,Math.PI);lc.fill(); }
+    lc.globalCompositeOperation='source-over';cx.drawImage(L,0,0,1080,1350);
+  });
+}
 function contact(cx,x,y,w,col,a){
   cx.save();cx.translate(x+w*0.08,y+1);cx.scale(1,0.2);
   const g=cx.createRadialGradient(0,0,0,0,0,w);g.addColorStop(0,FY.rgba(col,a));g.addColorStop(0.5,FY.rgba(col,a*0.55));g.addColorStop(1,FY.rgba(col,0));
@@ -200,12 +293,16 @@ function tussock(cx,t,refl){
      straw, widest at the waterline and domed on top, lit on the sun side and
      in lee on the other, with every leaf rooted ON the dome's surface. */
   const R=AK.rng(20261225+t.i*131), s=t.s;
-  const pw=50*s, ph=34*s, x=t.x, y=t.y, lean=(R()-0.5)*pw*0.2;
+  // per-tussock character: squat or tall, upright or slumped, fresh or old
+  const tall=0.5+0.55*R(), slump=R(), age=R();
+  const pw=50*s*(0.85+0.35*R()), ph=34*s*tall*1.3, x=t.x, y=t.y, lean=(R()-0.5)*pw*(0.2+0.5*slump);
+  const LC=age<0.33?['#B8A878','#968A62','#6C6448']:(age<0.66?['#C9B37A','#A8925C','#7C6C48']:['#D2BC82','#B39A5E','#8A7448']);
   const surf=(bx)=>{const u=(bx-x)/pw; return y-ph*Math.sqrt(Math.max(0,1-u*u));};
   const leaves=[];
-  for(let k=0;k<Math.round(70*s);k++){
-    const u=(R()*2-1)*0.85, bx=x+u*pw, a=-Math.PI/2+u*1.1+(R()-0.5)*1.4, L=(34+R()*50)*s;
-    leaves.push({bx,a,L,y0:surf(bx)+R()*ph*0.15,w:(1.1+R()*1.5)*s,col:R()<0.7?(R()<0.5?'#C9B37A':'#A8925C'):'#7C6C48'});
+  const nLv=Math.round((40+50*R())*s), Lk=0.7+0.6*R(), spread=0.9+0.6*slump;
+  for(let k=0;k<nLv;k++){
+    const u=(R()*2-1)*0.85, bx=x+u*pw, a=-Math.PI/2+u*1.1*spread+(R()-0.5)*1.4, L=(30+R()*46)*s*Lk;
+    leaves.push({bx,a,L,y0:surf(bx)+R()*ph*0.15,w:(1.1+R()*1.5)*s,col:R()<0.7?(R()<0.5?LC[0]:LC[1]):LC[2]});
   }
   if(refl){
     // the reflection: the leaves mirrored about the waterline, dark and soft
@@ -223,7 +320,7 @@ function tussock(cx,t,refl){
     const a=sd>0?0.5+0.7*R():Math.PI-(0.5+0.7*R()), L=(22+R()*30)*s;
     ribbon(cx,{bx,a,L,w:(1.0+R()*1.3)*s},surf(bx)+2,R()<0.5?'#BCA56C':(R()<0.5?'#94804F':'#6E6040'),0);}
   leaves.forEach(l=>ribbon(cx,l,l.y0,l.col,0));
-  for(let k=0;k<Math.round(14*s);k++){const bx=x+(R()-0.5)*pw*0.8, L=(14+R()*20)*s;
+  for(let k=0;k<Math.round(14*s*(1.4-age));k++){const bx=x+(R()-0.5)*pw*0.8, L=(14+R()*20)*s;
     ribbon(cx,{bx,a:-Math.PI/2+(R()-0.5)*0.7,L,w:1.1*s},surf(bx)+1,R()<0.5?'#6E8A44':'#5E7A3E',0);}
 }
 function ribbon(cx,l,y0,col,jit){

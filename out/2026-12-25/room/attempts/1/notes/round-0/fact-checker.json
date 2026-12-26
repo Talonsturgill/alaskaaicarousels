@@ -1,0 +1,34 @@
+{
+ "agent": "fact-checker",
+ "premortem": "this film was corrected publicly because a seismologist pointed out that the paper measures a geometric phase, not a 'permafrost seismic phase', and a reader at UAF noticed the two lit author figures were not Whitney and Huettmann's places in the author list.",
+ "notes": [
+  {
+   "id": "F1",
+   "rubric": "FACT",
+   "where": "s1a 0.0s, s1b 1.06s, s5b 27.74s label 'phlab'; narration l1; plan proposition and hook_question",
+   "evidence": "f0000.png, f0135.png, f0944.png; C03 'The geometric phase measured by the Fairbanks array rose and fell by about 0.12 radians'; C01 title '...Using Geometric Phase Sensing'",
+   "note": "The quantity is wrong. Nothing in the source calls it a 'permafrost seismic phase'. The source says geometric phase. In seismology 'seismic phase' means something else (a P or S arrival), and 'permafrost' wrongly makes it a property of the frozen layer. Change the label to GEOMETRIC PHASE. Change line l1 to 'The geometric phase of seismic noise near Fairbanks rose zero point one two radians in the thaw and then fell back in the refreeze.' (or similar), and make the same change in the proposition and the hook question."
+  },
+  {
+   "id": "F2",
+   "rubric": "FACT",
+   "where": "s2a 7.96s, author row",
+   "evidence": "f0300.png; C06 notes give the Crossref author order Luo, Whitney, Beck, Huettmann, Deymier, Runge, Missoum, Latypov, Nepal, Rojas-Badillo, Teran",
+   "note": "The lit figures are 5th and 8th of 11. The UAF authors Whitney and Huettmann are 2nd and 4th. Light figures 2 and 4 and grey out 5 and 8."
+  },
+  {
+   "id": "F3",
+   "rubric": "FACT",
+   "where": "s3a 13.48s, label 'uaf' and cast role",
+   "evidence": "f0495.png; C04 'The authors attribute about 0.06 radians...'; C06 says all 11 authors list the University of Arizona center and only 2 also list UAF",
+   "note": "The '2 AT UAF' tag on the two figures who point at the noise and pin 0.06 RAD to it credits the attribution to the UAF pair. The source credits the paper's authors as a group, and the lead author is at Arizona. Drop '2 AT UAF' from s3a. Either leave the figures unlabelled as 'the authors' or relabel them THE AUTHORS."
+  },
+  {
+   "id": "F4",
+   "rubric": "FACT",
+   "where": "s4a plan field what_it_adds_beyond_the_words",
+   "evidence": "f0720.png; C04 verbatim 'indicating that ground medium changes dominate the observed signals'",
+   "note": "The plan says 'the layer that thaws is where the signal lives'. The source says only 'ground medium changes' and does not name the active layer. The rendered frame is fine because MAINLY THE GROUND sits over both layers. Change the plan field to 'changes in the ground, not the noise source, dominate' and do not tie the signal to the active layer alone in any later revision."
+  }
+ ]
+}

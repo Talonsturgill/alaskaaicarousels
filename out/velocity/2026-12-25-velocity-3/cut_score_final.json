@@ -1,0 +1,35 @@
+{"judge": "video-judge", "stage": "cut", "video_sha256": "a00f9885acb02de84c4d7ba205c3e60b4ba433695d97e88430e59c4ab69f70e7",
+ "items": {
+  "hook_test": {"pass": true, "evidence": "f0000.png at 0.0s: big red 7, FOOTNOTE 7 WHITE HOUSE MEMO and the D. Alaska citation at full size (stops a thumb muted). Voice says 'One Alaska case is in a White House memo, footnote seven' by 3.28s. About: an Alaska case cited by the White House. Stake: an Alaska federal case is the White House's cited example. Question: which case and why."},
+  "hook_concrete_noun": {"pass": true, "evidence": "l1 at 0.15s: 'Alaska case', 'White House memo', 'footnote seven'"},
+  "hook_answered": {"pass": true, "evidence": "hook_answered_at_s 16.224 ('cites'): f0495.png at 16.5s shows case No. 3:24-cr-00091-SLG-KFR boxed in red and D. Alaska ruled, after category 1 at 13.3s gives the why"},
+  "first_change_1_5s": {"pass": true, "evidence": "s1a ends at 1.333s, f0040.png at 1.33s is the memo sheet starting the s1b fan (f0065.png at 2.17s fanned)"},
+  "nothing_off_hook": {"pass": true, "evidence": "0 to 3s: footnote 7 page (f0000), memo sheet and 18 PAGES fan (f0040, f0065), each tied to 'Alaska case', 'memo', 'footnote seven'"},
+  "links_but_therefore": {"pass": false, "evidence": "LOCKED WORDS. l1 to l2 at 3.58s: 'So the memo ... says relevant agencies will enforce existing law' does not follow from the case being in footnote 7. l2 to l3 at 9.81s opens 'Now', a sequence word. Labels say THEREFORE but the spoken links read 'and then'"},
+  "stake_line": {"pass": false, "evidence": "LOCKED WORDS. No line in narration.json l1 to l6 says who gains or loses. The closest, l6 at 25.64s, names partners and not anyone affected"},
+  "one_fact_per_sentence": {"pass": true, "evidence": "each of l1 to l6 carries a new fact and no preview line (case in fn7, enforcement order, four categories, the plea, the disclaimer, the fallback)"},
+  "three_metaphors": {"pass": true, "evidence": "scene_plan key_idea_metaphors: fan of 18 cards, editor's red box, stacked pages, with the pick and its reason written"},
+  "adds_beyond_words": {"pass": true, "evidence": "every shot adds something: case number and court (0.0s), 18 pages (2.17s), outlets and quotes (5.6s), FROM Super Intelligence Force (7.0s), the FTC, DOJ and FCC (13.77s), the full disclaimer (22.47s), 'appropriate forum' (27.3s)"},
+  "no_static_line_over_3s": {"pass": true, "evidence": "l2 (5.93s) is cut into s2a, s2b0 and s2b. l4 s4b (4.33s) has the underline at 18.15s and the chip at 19.84s. l6 has the highlight at 27.24s, then underlines at 30.5, 30.8 and 31.4s, then the page pulled away at 32.2s"},
+  "one_signal_per_word": {"pass": true, "evidence": "one red mark per stressed word: D. Alaska 0.34s, stamp on 'December' 5.11s, rule on 'enforce' 8.28s, cards on 'four' 11.28s, box on 'cites' 16.22s, state, local and tribal ruled one at a time 30.5 to 31.4s (f0950)"},
+  "pairs_mean": {"pass": true, "evidence": "footnote then 18-page fan (one line in 18 pages, scale), category 1 at 13.77s then footnote 7 at 16.5s (cause), the disclaimer at 22.47s lifted off to show the partners sentence at 25.27s (contrast)"},
+  "sound_off_ease": {"pass": true, "evidence": "with the sound off, the document text plus the captions carry it: D. Alaska case (0.0s), 1 OF 4 Harms children and families (11.77s), 'does not create any right' (22.47s), state, local, tribal ruled (31.67s)"},
+  "verb_objective_obstacle": {"pass": true, "evidence": "all 14 shots list a physical verb, an objective and an obstacle that fit together, e.g. s4b 'underlines guilty plea by an Army soldier', 'say plainly what the Alaska case was', 'the rest of the footnote describes the conduct'"},
+  "entrances_fit": {"pass": true, "evidence": "the memo is the only cast, E1 in every shot, never slides in. The pages move only by fan, deal and lift (2.17s, 11.28s, 24.8s)"},
+  "recurring_job": {"pass": true, "evidence": "no recurring brand character appears. The memo is the protagonist and only acts on its own words in every shot"},
+  "moving_holds_one_focal": {"pass": false, "evidence": "f0980.png (32.67s) and f1010.png (33.67s) are the same frame: the last 1.0s is a frozen hold, not a moving hold. f0263.png at 8.77s: the MEMO TEXT RESET IN TYPE chip (y 985 to 1110) sits 20px above the caption while the red rule lands on 'enforce', so two dark boxes and a rule fight for one look"},
+  "lengths_vary_payoff_hold": {"pass": true, "evidence": "shots run 0.97s to 5.5s (s2b0 0.97, s4b 4.33, s6b 5.5), and s6b's 5.3s payoff hold is named in the plan"},
+  "half_cuts_carry": {"pass": true, "evidence": "carry_into_next_cut is named on all 13 cuts: red ink passes from stamp to rule to box, card 1 leads into its heading, the lifted page uncovers page nine, and page nine uncovers the frame 0 page"},
+  "ambient_quarter": {"pass": true, "evidence": "every shot has an in-frame act (rule, box, stamp, wash, fan, deal, lift). None is drift only. motion_check live_motion_median 0.12"},
+  "j_l_cuts": {"pass": true, "evidence": "J cuts at the scene changes s2a 3.73s, s3a 9.97s, s4a 15.23s, s5a 21.0s, s6a 26.1s. The voice and bed run across every cut (longest silence 0.4s)"},
+  "effects_count_reason": {"pass": true, "evidence": "5 effects in 33.7s (6.7 per 45s), each with a why in the plan: fan 1.668s, stamp 5.114s, cards 11.281s, lift 24.799s, page turn 26.1s, all soft at -28 to -30 dB"},
+  "downbeats_real_ending": {"pass": false, "evidence": "Cuts were snapped to a 125 BPM grid that the fix producer's own onset read says Calmant does not have (about 57 BPM). Only 1 of 13 cuts lands on a listed downbeat (6.6s), and the 26.1s cut is off the grid. The real ending was set by hand (skip_s 169.1) after video_kit returned real_ending false"},
+  "pace_pause": {"pass": false, "evidence": "LOCKED VOICE. 84 words in 32.08s of voice (0.15 to 32.23s) is about 157 wpm, under the 160 floor. The 0.7s pause before l6 (24.94 to 25.64s) is there"},
+  "loops_to_frame_0": {"pass": true, "evidence": "f1010.png (33.67s) is the f0000.png footnote 7 page in the same framing, with the red rule and box added"},
+  "length_l3": {"pass": true, "evidence": "33.7s, inside 20 to 35s"}
+ },
+ "hard_checked": {"H1": "clear", "H2": "clear", "H3": "clear", "S2": "clear", "P1": "clear", "P2": "clear", "P4": "clear", "P7": "clear", "C1": "clear", "C2": "clear", "C4": "clear", "M1": "clear", "A1": "clear", "A2": "clear", "A3": "clear", "A5": "clear", "A7": "clear", "A9": "clear", "T1": "clear", "T2": "clear", "T4": "fail", "T5": "clear", "L1": "clear", "D1": "clear", "D2": "clear", "D4": "clear", "D9": "clear", "FACT": "clear"},
+ "hard_fails": [
+  {"id": "T4", "where": "s4b, 18.67s (f0560.png), and s2b0, 7.0s (f0210.png)", "evidence": "PICTURE. The camera push carries memo type past the x 120 safe edge. In f0560.png '(D. Alaska June 24,', '2026)' and 'an Army soldier' start at about x 110. In f0210.png 'FROM: SUPER' and 'TO: HEADS OF' / 'FEDERAL AGENCIES' start at about x 115. Ease the push or shift the page so the type starts at x 150 or more"}
+ ]
+}

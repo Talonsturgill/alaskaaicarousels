@@ -3,7 +3,7 @@
   "render_report": "out/2026-12-25/render/render_report.json",
   "aggregates_file": "out/2026-12-25/aggregates.json",
   "detected": 13,
-  "declared": 0,
+  "declared": 13,
   "detections": [
     {
       "slide": 2,
@@ -43,12 +43,12 @@
     },
     {
       "slide": 3,
-      "kind": "count",
-      "fragment": "11 authors",
-      "at": 132,
-      "text": "It recorded the ground's ambient seismic noise continuously and tracked one quantity in it, the geometric phase. Two of the paper's 11 authors work at UAF's EWHALE Lab.",
-      "n": 11,
-      "subject": "authors"
+      "kind": "subset",
+      "fragment": "Two of the 11",
+      "at": 68,
+      "text": "It tracked one quantity in the ground's noise, the geometric phase. Two of the 11 authors work at UAF's EWHALE Lab.",
+      "n": 2,
+      "of": 11
     },
     {
       "slide": 3,
@@ -100,7 +100,7 @@
       "kind": "duration",
       "fragment": "15 months",
       "at": 6,
-      "text": "about 15 months of continuous ambient noise",
+      "text": "about 15 months",
       "n": 15,
       "unit": "months"
     },
@@ -109,7 +109,7 @@
       "kind": "count",
       "fragment": "0.12 radians",
       "at": 6,
-      "text": "about 0.12 radians, up in thaw, down in refreeze",
+      "text": "about 0.12 radians",
       "n": 0.12,
       "subject": "radians"
     },
@@ -124,10 +124,18 @@
     }
   ],
   "not_rederived": [],
-  "subsets": [],
-  "fails": [
-    "DECLARATION: 13 aggregate assertion(s) are printed on the slides but out/2026-12-25/aggregates.json does not exist. Every number a slide derives from claims has to be declared and re-derivable."
+  "subsets": [
+    {
+      "slide": 3,
+      "fragment": "Two of the 11",
+      "member": "C06",
+      "predicate": null,
+      "terms": null,
+      "selected": null,
+      "remainder": null
+    }
   ],
+  "fails": [],
   "warns": [],
-  "verdict": "FAIL"
+  "verdict": "PASS"
 }

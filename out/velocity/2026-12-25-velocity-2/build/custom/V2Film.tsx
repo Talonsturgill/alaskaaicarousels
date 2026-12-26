@@ -54,7 +54,7 @@ const pop = (t: number, at: number, d = 0.25) => decel((t - at) / d);
 // ---------------------------------------------------------------- the Nome tile (world 1080 x 1920)
 type Pond = {x: number; y: number; r: number; missed?: boolean; seed: number};
 const PONDS: Pond[] = [
-  {x: 300, y: 520, r: 70, seed: 1}, {x: 700, y: 650, r: 48, seed: 2}, {x: 820, y: 560, r: 84, seed: 3},
+  {x: 300, y: 520, r: 70, seed: 1}, {x: 565, y: 420, r: 48, seed: 2}, {x: 820, y: 560, r: 84, seed: 3},
   {x: 175, y: 765, r: 42, seed: 4}, {x: 480, y: 705, r: 96, seed: 5}, {x: 765, y: 830, r: 56, seed: 6},
   {x: 935, y: 735, r: 28, seed: 7, missed: true}, {x: 300, y: 960, r: 62, seed: 8}, {x: 625, y: 985, r: 45, seed: 9},
   {x: 870, y: 1020, r: 68, seed: 10}, {x: 135, y: 1075, r: 32, seed: 11, missed: true}, {x: 480, y: 1185, r: 52, seed: 12},
@@ -241,10 +241,14 @@ const Label: React.FC<{x: number; y: number; text: string; k: number; size?: num
 
 
 // Round 2 (T5, T4): the ILLUSTRATION tag is drawn here at 48 px inside x 120 to 900 (kit tag off).
+// Round 4 (T4, linkedin_frame): one fixed place on every frame, y 246 to 338, x 120 to 600: inside the vertical safe zone
+// (y 240 to 1248) and the LinkedIn square window (y 70 to 1290). 56 px letters, so the square (scaled 0.885) still draws
+// them at about 50 px. Shots that put detection boxes up there (s3a, s4c) frame the tile lower; s6b boxes only clear ponds.
+const TAG = {x: 120, y: 246, w: 480, h: 92};
 const Tag: React.FC = () => (
   <g>
-    <rect x={120} y={244} width={430} height={82} rx={12} fill={C.ink} opacity={0.92} stroke={C.amber} strokeWidth={3} />
-    <text x={335} y={302} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={48} letterSpacing={2} fill={C.amber}>ILLUSTRATION</text>
+    <rect x={TAG.x} y={TAG.y} width={TAG.w} height={TAG.h} rx={12} fill={C.ink} opacity={0.94} stroke={C.amber} strokeWidth={3} />
+    <text x={TAG.x + TAG.w / 2} y={TAG.y + 66} textAnchor="middle" fontFamily={MONO} fontWeight={700} fontSize={56} letterSpacing={2} fill={C.amber}>ILLUSTRATION</text>
   </g>
 );
 
@@ -300,7 +304,7 @@ const Caption: React.FC<{text: string; k: number}> = ({text, k}) => {
 const HookTitle: React.FC<{t: number; part: 'ring' | 'card'}> = ({t, part}) => {
   const p = PONDS[4];
   const ring = (t % 1.4) / 1.4;
-  const X = 120, Y = 850, Wd = 780, Hd = 262;
+  const X = 120, Y = 846, Wd = 780, Hd = 272;
   if (part === 'ring')
     return (
       <g>
@@ -313,9 +317,9 @@ const HookTitle: React.FC<{t: number; part: 'ring' | 'card'}> = ({t, part}) => {
     <g>
       <line x1={480} y1={836} x2={480} y2={Y} stroke={C.amber} strokeWidth={6} />
       <rect x={X} y={Y} width={Wd} height={Hd} rx={20} fill={C.ink} opacity={0.93} stroke={C.amber} strokeWidth={4} />
-      <text x={X + 34} y={Y + 104} fontFamily={MONO} fontWeight={800} fontSize={100} fill={C.cream}>THAW PONDS</text>
-      <text x={X + 36} y={Y + 172} fontFamily={MONO} fontWeight={700} fontSize={56} fill={C.cream}>NOME, ALASKA</text>
-      <text x={X + 36} y={Y + 236} fontFamily={MONO} fontWeight={700} fontSize={56} fill={C.amber}>2012 TO 2023</text>
+      <text x={X + 34} y={Y + 84} fontFamily={MONO} fontWeight={800} fontSize={80} fill={C.cream}>THAW PONDS</text>
+      <text x={X + 36} y={Y + 146} fontFamily={MONO} fontWeight={700} fontSize={50} fill={C.cream}>NOME, ALASKA</text>
+      <text x={X + 32} y={Y + 246} fontFamily={MONO} fontWeight={800} fontSize={96} fill={C.amber}>2012 TO 2023</text>
     </g>
   );
 };
@@ -479,7 +483,7 @@ function S2a(t: number, film: FilmData) {
         })}
         {t > at && <rect x={fx - 144} y={fy - 104} width={288} height={288} rx={22} fill={C.teal} opacity={Math.max(0, 0.35 - (t - at) * 0.8)} />}
       </g>
-      <Label x={130} y={400} text="ARCGIS PRO" k={pop(t, arc)} />
+      <Label x={150} y={1016} text="ARCGIS PRO" k={pop(t, arc)} />
     </>
   );
 }
@@ -530,7 +534,7 @@ function scanPath(t: number, t0: number, step: number) {
 
 function S3a(t: number, film: FilmData) {
   const t0 = wordS(film, 2, 'maps') + P;
-  const step = 0.075;
+  const step = 0.035; // round 4: every box lands inside the shot (it ends 12.74 s)
   const order = new Map(DETECTED.map((p, i) => [p.seed, i]));
   const boxes = (p: Pond) => {
     const i = order.get(p.seed);
@@ -539,9 +543,11 @@ function S3a(t: number, film: FilmData) {
   };
   const s = scanPath(t, t0, step);
   return (
-    <g transform={camT(1.32, 560 + 40 * ease((t - 11.85) / 1.1), 760)}>
+    // Round 4: framed wider and lower (z 1.1, fy 680) so every box sits between the tag (ends y 338) and the caption band,
+    // and the scan frame (smaller, its centre kept at world y 440 or lower) never passes under the tag.
+    <g transform={camT(1.1, 560 + 20 * ease((t - 11.85) / 1.1), 680)}>
       <Tile t={t} boxes={boxes} />
-      <ScanFrame x={s.x} y={s.y} s={0.95} t={t} />
+      <ScanFrame x={s.x} y={Math.max(440, s.y)} s={0.7} t={t} />
     </g>
   );
 }
@@ -584,7 +590,9 @@ function S3b(t: number, film: FilmData) {
           </g>
         )}
       </g>
-      <Label x={100} y={1060} text="30 TO 50 CM PIXELS" k={pop(t, lab)} />
+      {/* Round 4 (T5): the key number at 90 px, its unit on a second 48 px label */}
+      <Label x={120} y={1062} text="30 TO 50 CM" size={90} k={pop(t, lab)} />
+      <Label x={120} y={900} text="EACH PIXEL" k={pop(t, lab)} />
     </>
   );
 }
@@ -659,7 +667,7 @@ function S4c(t: number, film: FilmData) {
   const sy = p.y;
   const rk = t - at;
   return (
-    <g transform={camT(z, 640 + 160 * ease((t - 20.87) / 2.6), 790)}>
+    <g transform={camT(z, 640 + 160 * ease((t - 20.87) / 2.6), 600)}>
       <Tile t={t} boxes={(q) => (q.missed || q.y <= 340 || q.y > 1100 ? 0 : 1)} />
       {sweep < 1 && <ScanFrame x={sx} y={sy} s={0.8} t={t} o={0.9 * (1 - clamp01((sweep - 0.85) / 0.15))} />}
       {rk > 0 && (
@@ -731,17 +739,31 @@ function S6a(t: number, film: FilmData) {
         {!front && Array.from({length: 8}, (_, i) => <line key={i} x1={170} x2={910} y1={520 + i * 66} y2={520 + i * 66} stroke={C.teal} strokeWidth={3} opacity={0.25} />)}
         {front && (
           <>
-            <text x={540} y={610} textAnchor="middle" fill="#1b1b1b" fontFamily={SERIF} fontSize={62} fontWeight={700}>JOURNAL OF WATER</text>
-            <text x={540} y={690} textAnchor="middle" fill="#1b1b1b" fontFamily={SERIF} fontSize={62} fontWeight={700}>AND CLIMATE CHANGE</text>
-            <line x1={210} x2={870} y1={740} y2={740} stroke="#8a8270" strokeWidth={3} />
-            <text x={540} y={830} textAnchor="middle" fill="#3b3a34" fontFamily={MONO} fontSize={48} fontWeight={700}>PUBLISHED ONLINE</text>
-            <text x={540} y={920} textAnchor="middle" fill="#3b3a34" fontFamily={MONO} fontSize={48}>THAW PONDS, NOME</text>
+            {/* Round 4 (adds_beyond_words): the voice names the journal, so the card shows the paper itself (C13 authors,
+                C02 tool, C04 place), never the journal's name. */}
+            <text x={520} y={556} textAnchor="middle" fill="#6b6556" fontFamily={MONO} fontSize={48} fontWeight={700}>THE PAPER, BY</text>
+            <text x={520} y={644} textAnchor="middle" fill="#1b1b1b" fontFamily={SERIF} fontSize={62} fontWeight={700}>Kuo, Roberts,</text>
+            <text x={520} y={716} textAnchor="middle" fill="#1b1b1b" fontFamily={SERIF} fontSize={62} fontWeight={700}>Verstraete and</text>
+            <text x={520} y={788} textAnchor="middle" fill="#1b1b1b" fontFamily={SERIF} fontSize={62} fontWeight={700}>Zachwieja</text>
+            <line x1={210} x2={830} y1={836} y2={836} stroke="#8a8270" strokeWidth={3} />
+            <text x={520} y={914} textAnchor="middle" fill="#3b3a34" fontFamily={MONO} fontSize={48} fontWeight={700}>ARCGIS PRO 3.4.3</text>
+            <text x={520} y={990} textAnchor="middle" fill="#8a5a12" fontFamily={MONO} fontSize={48} fontWeight={700}>STUDY AREA NOME</text>
           </>
         )}
       </g>
     </>
   );
 }
+
+// Round 4 (polish): at the payoff a box is drawn only where it clears the DEC 23 stamp (x 140 to 665, y 715 to 1025),
+// the locator panel (x 636 to 1054, y 306 to 523), PUBLISHED ONLINE (x 110 to 630, y 1000 to 1094) and the tag.
+const S6B_CLEAR = new Set(
+  PONDS.filter((p) => {
+    const w = p.r * 2.6, h = p.r * 2.0, x0 = p.x - w / 2 - 8, x1 = p.x + w / 2 + 8, y0 = p.y - h / 2 - 8, y1 = p.y + h / 2 + 8;
+    const hit = (a: number, b: number, c: number, d: number) => !(x1 <= a || c <= x0 || y1 <= b || d <= y0);
+    return !hit(140, 715, 665, 1025) && !hit(636, 306, 1054, 523) && !hit(110, 1000, 630, 1094) && !hit(120, 246, 600, 338);
+  }).map((p) => p.seed),
+);
 
 function S6b(t: number, film: FilmData) {
   const at = wordS(film, 5, '23rd') + P;
@@ -752,12 +774,12 @@ function S6b(t: number, film: FilmData) {
   return (
     <>
       <g transform={camT(1, 540, 700)}>
-        <Tile t={t} boxes={(q) => (q.missed || q.y <= 340 || q.y > 1100 ? 0 : 1)} />
+        <Tile t={t} boxes={(q) => (q.missed || q.y <= 340 || q.y > 1100 || !S6B_CLEAR.has(q.seed) ? 0 : 1)} />
       </g>
       <Locator t={t} />
       {k > 0 && (
         <g transform={`translate(400,870) rotate(-6) scale(${s * settle})`} opacity={k}>
-          <rect x={-255} y={-100} width={510} height={200} rx={14} fill={C.ink} opacity={0.6} />
+          <rect x={-255} y={-100} width={510} height={200} rx={14} fill={C.ink} />
           <rect x={-255} y={-100} width={510} height={200} rx={14} fill="none" stroke={C.amber} strokeWidth={9} />
           <text x={0} y={46} textAnchor="middle" fill={C.amber} fontFamily={MONO} fontSize={128} fontWeight={800}>DEC 23</text>
         </g>
@@ -775,6 +797,9 @@ const SHOTS: Record<string, (t: number, film: FilmData) => React.ReactNode> = {
 const V2Film: React.FC<Props> = ({film, shot, frame}) => {
   const t = frame / FPS;
   const draw = SHOTS[shot.shot_id] || S1a;
+  // Round 4 (pin): a props copy with pin: true draws the wordless pin hero, one continuous tile with the detector's
+  // boxes on the detected ponds, no tag and no caption. The film itself never sets it.
+  const pin = Boolean((film as any).pin);
   return (
     <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{position: 'absolute', left: 0, top: 0}}>
       <defs>
@@ -795,9 +820,17 @@ const V2Film: React.FC<Props> = ({film, shot, frame}) => {
         </filter>
       </defs>
       <rect x={0} y={0} width={W} height={H} fill={C.ink} />
-      {draw(t, film)}
-      <Tag />
-      {(() => { const [txt, k] = caption(film, t); return <Caption text={txt} k={k} />; })()}
+      {pin ? (
+        <g transform={camT(1.32, 580, 640)}>
+          <Tile t={0} boxes={(q) => (DETECTED.includes(q) ? 1 : 0)} />
+        </g>
+      ) : (
+        <>
+          {draw(t, film)}
+          <Tag />
+          {(() => { const [txt, k] = caption(film, t); return <Caption text={txt} k={k} />; })()}
+        </>
+      )}
     </svg>
   );
 };

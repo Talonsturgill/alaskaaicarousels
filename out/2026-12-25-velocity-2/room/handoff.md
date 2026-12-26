@@ -201,3 +201,69 @@ Do NOT show thaw under a town, buildings, roads or a runway: no source supports 
 - Next (`director_room.py status`): passed. The video may go to the upload helper. The pin is unchanged (pin_art.png, pin.jpg).
 - Caption writer: as above, plus the on-screen INFRASTRUCTURE RISK IN ARCTIC REGIONS card is generic. Never write that Nome buildings are at risk. Music credit: "Sankalpa Trailhead" by Mylar Man (Internet Archive), CC BY 3.0.
 - Gemini: no new takes. 14 of 18 spent for this post (4 left), 40 of 60 for the run.
+
+
+## CORRECTION applied (fix producer, 2026-12-26T09:15Z): frame 0, shoreline, tag. Room RELEASED the corrected cut at the cap, unscored
+- Ship: out/velocity/2026-12-25-velocity-2/reel_r3.mp4 sha256 a9a8170398d412309c57b751edb57bf3848459ed823a1cf4fd6eda167f645444 (34.87 s, 1080x1920)
+  Square: reel_r3_square.mp4 sha256 fbe30423db6152700de5736229d5c4f02a2b6758a67d61a1e416a84e4c18b042 (1080x1080). Stem reel_r3.mp4.voice.flac.
+  `cut 2026-12-25-velocity-2 reel_r3.mp4 --stem ... --square reel_r3_square.mp4` (no --score) exit 0: hard_fails [], transcript 0.954, only fix JUDGE,
+  released_at_cap true, `released.video` = reel_r3.mp4, round 'passed', review_round 4. The earlier reel.mp4 (2ca82a5b...) is untouched and is NOT the file to ship.
+- The video-judge has not scored reel_r3.mp4. Nobody may quote a score for it.
+- Changes, only build/custom/V2Film.tsx (released copy kept at build/V2Film_r3_released.tsx.bak):
+  - Frame 0 (s1a): the TownThaw card (house, crack, INFRASTRUCTURE RISK / IN ARCTIC REGIONS) is deleted from the code. No building, road or runway is drawn anywhere in the film.
+    In its place: the tile dimmed 0.28 with one focal pond (PONDS[4], the pond s1b then zooms into) redrawn bright inside an amber ring with a slow pulse,
+    a leader to a title card at x 120 to 900, y 850 to 1112: THAW PONDS (100 px), NOME, ALASKA (56 px), 2012 TO 2023 (56 px, amber). Fully drawn at frame 0. Locator NOME pin unchanged.
+  - Shoreline: sea and foam paths now run x -400 to 1600 and the ground rect -400 to 1600, so the 21 to 23.5 s push (s4c) never reaches the path's end. No vertical step.
+  - ILLUSTRATION tag: moved from y 244-326 to y 1258-1340 (x 120 to 550, 48 px, every frame), under the caption band. Detection boxes never go below about y 1160, so no box is covered
+    (old position covered pond boxes in s3a and s4c). Checked against the end-credit band: clear.
+- Unchanged: plan (plan_sha b398e872..., no submit), words, voice (voice_sha 728ae03d...), cached takes, track Sankalpa Trailhead (log "kept", skip 103.55 s, real ending), cuts, sfx, loop, length.
+- Checks on the finished file: sound_check pass (voice over music 21.2 dB), motion_check pass (film and square), square 1080x1080 same length, geo kit_problems [] (map declaration unchanged, see above).
+- Stills from the finished reel_r3.mp4: build/stills/index.json (video_sha256 a9a81703...), 40 frames incl. 0, 10, 30, 640 to 720. Round 2 stills moved to build/stills_r2/.
+  Viewed full size: f0000 (title card, no house), f0690 and f0720 (shore continuous, tag clear of boxes), f0365, f0383, f1045.
+- Not fixed (out of brief): pin_art.png has a visible horizontal seam near y 820; the pin has no building.
+- Caption writer: the INFRASTRUCTURE RISK card is GONE; never describe a building, house or damage. On screen at frame 0: THAW PONDS, NOME, ALASKA, 2012 TO 2023. Everything else above still binds.
+- Next (`director_room.py status`): passed; the video may go to the upload helper. Gemini: no new takes, 14 of 18 for this post, 40 of 60 for the run. Re-voices 0.
+
+
+## PICTURE FIXES r4 (fix producer, 2026-12-26, brief 4_6-5-v2-fix-2). Room RELEASED reel_r4 at the cap, unscored
+- Ship: out/velocity/2026-12-25-velocity-2/reel_r4.mp4 sha256 dd209c727d2c03ee4bccc616e098d3265c0b600421af012d2239010c11427060 (34.87 s, 1080x1920)
+  Square: reel_r4_square.mp4 sha256 a241d1638da54f182662a24f0c9a9dffa53454b6f23c9eaafffcfd0a05bdb0d2. Stem reel_r4.mp4.voice.flac (400268f7...).
+  Silent render build/reel_silent_r4.mp4 (64454d5e...). Logs build/render_r4.log, build/voice_final_r4.log, build/cut_r4.log.
+  `cut 2026-12-25-velocity-2 reel_r4.mp4 --stem ... --square reel_r4_square.mp4` (no --score) exit 0: hard_fails [], transcript_match 0.954, only fix JUDGE,
+  released_at_cap true, released.video = reel_r4.mp4, review_round 5, next "passed". reel_r3 and every earlier file untouched. No score exists for reel_r4.
+- Checks on the finished files: sound_check pass on both (voice over music 21.2 dB, -15.9 LUFS, peak -2.4 dBTP), motion_check pass on both (film kind),
+  geo: kit_problems [] and `geo_check.py plot` of the declared projection puts Nome at x 146.31, y 64.82, equal to the declared label (locator untouched).
+- Only build/custom/V2Film.tsx changed (sha 093f6711...; the r3 source is kept at build/V2Film_r3.tsx.bak; note V2Film_r3_released.tsx.bak is really the r2 copy).
+  1. ILLUSTRATION tag: one fixed place on every frame, x 120 to 600, y 246 to 338, 56 px letters (about 50 px in the square, which scales 0.885).
+     Inside the vertical safe zone and the square window (y 70 to 1290). Never moves. To keep it clear of boxes: s3a reframed (z 1.1, fy 680, smaller scan frame
+     held at world y 440 or lower), s4c framed lower (fy 600), s6b draws boxes only on ponds clear of the stamp, locator, PUBLISHED ONLINE and tag.
+     ARCGIS PRO label moved from under the tag to the panel's lower left (y 960 to 1042). Nearest neighbours to the tag: pond box about 20 px (s3a, s4c), s4a panel 20 px,
+     s5a FROM THE ABSTRACT and s5b PONDS SIGNAL about 22 px. Caption box (y 1130 to 1234) never meets it.
+  2. Frame 0: 2012 TO 2023 at 96 px (x 152 to about 845), THAW PONDS 80 px, NOME, ALASKA 50 px; card y 846 to 1118, clear of the caption.
+  3. Payoff s6b: DEC 23 stamp fill fully opaque; boxes only on 4 ponds that clear the stamp (x 140 to 665, y 715 to 1025), the locator panel and PUBLISHED ONLINE.
+  4. s6a card no longer prints the journal's name. It reads THE PAPER, BY / Kuo, Roberts, Verstraete and Zachwieja (C13) / ARCGIS PRO 3.4.3 (C02) / STUDY AREA NOME (C04).
+     I left the paper's title off because it contains "thaw pond change" (trend lock). No open-access claim exists in claims.json, so none is shown.
+  Extra, for the judge's open notes: s3a boxes now step every 0.035 s, so all 9 boxes land inside the shot (before, about 4 showed before the cut).
+  T5 note: the 30 TO 50 label is now 30 TO 50 CM at 90 px with EACH PIXEL at 48 px above it (s3b).
+  5. Pin: pin_art.png re-drawn as one continuous frame (V2Film pin mode via build/film_pin.json; the film never sets it; source build/pinsrc/f0400_pinmode.png,
+     crop y 250 to 1750). pin.jpg composed with the same words: title "Alaska thaw ponds in Nome, mapped by a deep learning detector", number 0.88,
+     label "precision, with an F1 of 0.70". No seam. sha pin_art 72c3b7aa..., pin.jpg 762a894b.... Old ones kept at build/pin_art_r3.png, build/pin_r3.jpg.
+  6. Voice: NOT changed. The cache has one cleaner line 3 take with the same signed words (c3816474b43e2ef5c9f2.wav, heard "those ponds", 4.11 s),
+     but it was voiced without the `ponds = pahndz` guide. Takes are keyed by text, voice and guide, and the guide is per narration file, not per line, so
+     picking it means dropping the guide, which also swaps line 1 to 4be4a4e8... ("No Malaska, thought ponds", 0.85) and line 4 to e4489933... ("some palms",
+     7.42 s, 0.5 s longer than the plan line). Line 1 has no take that whisper hears as "thaw ponds". Net worse, so the locked takes stay. No paid takes (spent 14 of 18, 40 of 60).
+  7. Music, Sankalpa Trailhead source file (.tmp/reel-music/mylar_man_sankalpa_trailhead.mp3, 138.61 s; the film plays 103.55 to 138.42 s):
+     body 20 to 100 s RMS -10.6 dBFS; 100 to 130 s -32.5 to -33.3 (a quiet outro, so the whole film sits in it); 130 to 135 s -35.7;
+     last 3 s (135.61 to 138.61) -45.5; last 2 s -48.6; last 1 s -58.8; last 0.5 s -64.7 RMS, peak -40.8.
+     Verdict: the recording itself ends there (end of file, falling to near silence), but by a steady decay of about 20 dB over the last 3 s with no final hit.
+     It fades out inside the recording; it is not a composed button. Our mixer adds only a 0.12 s fade. Say "the track's own fade-out ending", not "a real ending".
+- Stills from the FINISHED files (ffmpeg, by frame number), 60 frames each, every shot at its start, mid, peak and end:
+  build/stills_r4/index.json (sha fad10be0..., video_sha256 dd209c72...), build/stills_r4_square/index.json (sha 8526f4b6..., video_sha256 a241d163...).
+  Viewed full size, square: f0000 f0099 f0229 f0285 f0341 f0378 f0438 f0583 f0620 f0732 f0754 f0849 f0890 f1042 (one per shot); tag whole on all.
+  Vertical: f0000 f0030 f0099 f0229 f0285 f0341 f0378 f0438 f0583 f0620 f0732 f0754 f0849 f0896 f1044, s2a, s3a and s3b looked at again after their fix.
+- Open, not fixed (locked words or out of brief): hook_test Q2 and links_but_therefore (words); pace_pause 146 wpm and voice_natural ("thought ponds", "pawns"),
+  both from the locked voice. Detection boxes still run under the caption box in s4c (two ponds at the bottom); this was true in r3 too.
+  The room's scene_plan text for s1a still describes the deleted house card (the room takes no new plan after the cap); the picture has no building anywhere.
+- Caption writer: everything above still binds. On screen now also: THE PAPER, BY Kuo, Roberts, Verstraete and Zachwieja, ARCGIS PRO 3.4.3, STUDY AREA NOME,
+  EACH PIXEL / 30 TO 50 CM. Never a pond count, trend, area, building, road, runway or damage. Music credit "Sankalpa Trailhead" by Mylar Man (Internet Archive), CC BY 3.0.
+- Next (`director_room.py status`): passed; the video-judge may score reel_r4.mp4. Not committed, pushed or published. Gemini: 14 of 18 post, 40 of 60 run. Re-voices 0.

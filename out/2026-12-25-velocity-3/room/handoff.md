@@ -148,3 +148,40 @@ Round `passed` (released at cap). The video-judge may score reel.mp4 (sha a00f98
 
 ## Caption writer (additions)
 Music credit: Music "Calmant" by Kevin MacLeod (incompetech.com), CC BY 4.0. Every earlier caption note still stands.
+
+
+## CORRECTIONS at the cap (fix producer, 2026-12-26T09:40Z): picture-only fixes, room released the corrected cut, unscored
+
+### Score recorded
+- `cut 2026-12-25-velocity-3 reel.mp4 --score cut_score_final.json --stem reel.mp4.voice.flac --square reel_square.mp4` exit 0. The room recorded the judge's score for sha a00f9885... as total 82, hard fail T4 (review_round 4).
+- Scored cut kept untouched: `out/velocity/2026-12-25-velocity-3/scored_a00f9885/` (reel.mp4 a00f9885..., reel_square.mp4 9fc02eac..., stems, sheets, silent.mp4, the round-2 V3Memo.tsx, room_state_before.json). `reel.mp4` itself is also unchanged.
+
+### Corrected cut (new file, NOT scored; the 82 does not belong to it)
+- `out/velocity/2026-12-25-velocity-3/reel_r3.mp4` sha256 f0dbc92140286a72afbf61d1cad97465d8dcc476ee5e541ee3781749c5b4848f, 33.7 s, 1080x1920. Square `reel_r3_square.mp4` 7634d9039bea608c8aca83c86273e78fd4d52be1f7a65c861ccefcbcfb9f7152 (1080x1080). Stems `reel_r3.mp4.voice.flac`, `reel_r3_square.mp4.voice.flac`. Silent `silent_r3.mp4`.
+- Same signed words, same cached takes (Gemini 14 of 18 for this post, 40 of 60 for the run, unchanged), same track (Calmant, music_log "kept", skip 169.1 s, real ending), same plan (plan_sha f019d73b..., approved exit 0), same line starts and sfx times, same length.
+- `cut ... reel_r3.mp4 --stem ... --square reel_r3_square.mp4` (no --score) exit 0: sound pass (-16.0 LUFS, voice over music 21.8 dB), motion pass (dominant 0.299, live median 0.067), square sound and motion pass, transcript 0.988, only fix JUDGE. review_round 5; the room released THIS file at the cap (`released.video` reel_r3.mp4, total 0). `verdict` passes reel_r3.mp4, reel_r3_square.mp4 and reel.mp4. geo kit_problems [] (no map).
+
+### Picture fixes (only `build/custom/V3Memo.tsx`)
+- T4: type column moved to x 158, and every push now scales about the type's left edge, so a push can't carry type left. The trucks in s2b0 and s4b start the type 30 and 25 px further right and end at x 158. s6a's page enters from below, not sideways through the margin. Measured on frames from the finished file at every shot's first and last frame (text-pixel scan): leftmost type x 153 to 189, rightmost 893 at most. Exception: in s5c and s6b a page is drawn off to the left and its type leaves the frame. That's a page exit, not a camera push, and the type is moving.
+- End: the s6b ease back is now linear (1.04 to 1.0), and the window light is a repeating band that slides one period over the film, so the frame still moves at 33.7 s and flows into frame 0. Frames 980 and 1010 now differ by 5.7 mean grey levels, against 0.46 before.
+- MEMO TEXT RESET IN TYPE chip moved to y 262 (one line, 48 px), with the bullet text lowered to y 430. At 8.77 s the caption sits alone at the bottom.
+- Square strips: every page now sits inside x 80 to 1000, so the square's side fill picks up desk, not paper. Strip mean grey at 13.77 s fell from 133/121 to 8/36. s4a and s5a pages are shorter (desk below them), so motion_check still sees separate compositions.
+
+### Refused or not done, verbatim
+- Cuts on Calmant's real beat. Measured: about 58 BPM at the start (period 1.03 s), then slowing to the ending. Attacks in film time: 0.71, 1.73, 2.77, 3.95, 5.18, 6.48, 7.92, 9.51, 11.21, 15.82, 17.97, 20.55, 23.06, then none (the last chord rings to the end). A plan with 7 of 13 cuts within 2 frames of those attacks validated clean (`scene_plan: PASS, 0 hard fails`). `submit plan` refused: "the room is at round 'passed'; this step belongs to plan or animatic or room or render or cut". So the cuts stay where they were. Rendering a plan the room hasn't passed would get around `approved`. The plan is saved at /tmp/claude-0/-home-user-alaskaaicarousels/37d1a90f-2a19-5973-9b5d-eef7239b4642/scratchpad/v3/plan_r3.json (scratch).
+- The "MEMO PDF PRINTS NO DATE" note: its 0.5 s slot is set in the locked plan (at_s 6.136, s2a ends 6.6), and the room won't take a new plan. Moving the AP clipping up to give the chip room put the DECEMBER 22ND stamp over the AP masthead, so s2a stays as it was in the scored cut.
+
+### Gate notes for the kit sheet
+- Copying `cut_score_final.json` into a backup folder is refused by the judge-file hook, even as a plain copy. Back up a scored cut without its score file.
+
+### Next step (director_room.py status)
+- Round `passed`, review_round 5, released reel_r3.mp4 at the cap. The video-judge should score reel_r3.mp4 (`cut ... --score`) before anyone quotes a score for it.
+
+### Stills
+- `out/velocity/2026-12-25-velocity-3/stills_r3/index.json` (29 frames pulled from reel_r3.mp4, its sha in the index), `stills_r3_square/index.json` (9 frames from reel_r3_square.mp4, its sha in the index). Engine stills used while fixing: `build/st_r3*`.
+
+### Caption writer
+- Nothing new on screen. Every earlier note still binds: never say the memo is dated December 22nd. Music "Calmant" by Kevin MacLeod (incompetech.com), CC BY 4.0. No map.
+
+### Gemini takes left
+- 14 of 18 spent for this post (4 left), 40 of 60 for the run. Re-voices 0 used.

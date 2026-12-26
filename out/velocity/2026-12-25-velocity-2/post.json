@@ -1,0 +1,109 @@
+{
+ "edition_id": "2026-12-25-velocity-2",
+ "headline": "A deep learning detector maps thaw ponds around Nome at 30 to 50 cm detail, from 2012 to 2023",
+ "angle": "A paper published online December 23rd in the Journal of Water and Climate Change trains a deep learning object detector in ArcGIS Pro on minimal training data and tracks thaw ponds in Nome from 2012 to 2023 at 30 to 50 cm resolution, with precision 0.88 and F1 0.70, so it misses some ponds.",
+ "stakes": [
+  "land",
+  "money"
+ ],
+ "who": "Nome residents and the roads, runways and buildings around Nome sit on thawing discontinuous permafrost, and a trainable AI detector now maps the thaw ponds that mark it at 30 to 50 cm detail.",
+ "source_date": "2026-12-23",
+ "lands": {
+  "pinterest": "2026-12-26T23:00:00Z",
+  "bluesky": "2026-12-26T22:30:00Z",
+  "instagram": "2026-12-26T22:30:00Z",
+  "facebook": "2026-12-26T23:30:00Z",
+  "youtube": "2026-12-26T20:45:00Z",
+  "telegram": "2026-12-26T21:00:00Z",
+  "tiktok": "2026-12-27T01:15:00Z",
+  "x": "2026-12-26T23:15:00Z",
+  "linkedin": "2026-12-27T00:15:00Z",
+  "threads": "2026-12-27T00:15:00Z"
+ },
+ "map": {
+  "projection": {
+   "type": "conicEqualArea",
+   "parallels": [
+    55,
+    65
+   ],
+   "rotate": [
+    154,
+    0
+   ],
+   "center": [
+    0,
+    50
+   ],
+   "scale": 576.504,
+   "translate": [
+    195.43441932579614,
+    215.0032084577797
+   ]
+  },
+  "labels": [
+   {
+    "place": "Nome",
+    "text": "NOME",
+    "x": 146.31,
+    "y": 64.82
+   }
+  ]
+ },
+ "entities": [
+  "Nome",
+  "Journal of Water and Climate Change",
+  "ArcGIS Pro",
+  "Cold Regions Research and Engineering Laboratory"
+ ],
+ "keywords": [
+  "thaw ponds",
+  "Nome permafrost",
+  "deep learning object detection",
+  "ArcGIS Pro",
+  "30 to 50 cm resolution",
+  "F1 0.70"
+ ],
+ "sources": [
+  "https://doi.org/10.2166/wcc.2026.439"
+ ],
+ "format": "film",
+ "made_by": {
+  "art": "velocity-producer (room 2026-12-25-velocity-2)",
+  "copy": "general-purpose copy agent (brief 4_6-6-copy-2, 2026-12-25-velocity-2)"
+ },
+ "film_review": "out/velocity/2026-12-25-velocity-2/film_review.json",
+ "readback": {
+  "pinterest": "ok",
+  "bluesky": "ok",
+  "instagram": "ok",
+  "facebook": "ok",
+  "youtube": "ok",
+  "telegram": "ok",
+  "tiktok": "ok",
+  "x": "ok",
+  "linkedin": "ok",
+  "threads": "ok"
+ },
+ "platforms": [
+  "bluesky",
+  "facebook",
+  "instagram",
+  "linkedin",
+  "pinterest",
+  "telegram",
+  "threads",
+  "tiktok",
+  "x",
+  "youtube"
+ ],
+ "track": "mylar_man_sankalpa_trailhead",
+ "voice": "Sulafat",
+ "x": "2026-12-26T23:15:00Z",
+ "released_at_cap": {
+  "video": "out/velocity/2026-12-25-velocity-2/reel_r4.mp4",
+  "video_sha256": "dd209c727d2c03ee4bccc616e098d3265c0b600421af012d2239010c11427060",
+  "square_sha256": "a241d1638da54f182662a24f0c9a9dffa53454b6f23c9eaafffcfd0a05bdb0d2",
+  "note": "room released reel_r4.mp4 at the review cap (cut_round 5); the shipped file is unscored. film_review.json is the second judged round, on reel_r3 (a9a81703). Open: voice_natural and the 146 wpm pace stand (locked voice); the lettering, square, pin and card faults were fixed in reel_r4 after that review and not re-judged."
+ }
+}

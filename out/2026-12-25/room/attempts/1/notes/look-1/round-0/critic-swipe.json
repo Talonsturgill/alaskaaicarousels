@@ -1,0 +1,91 @@
+{
+ "agent": "critic-swipe",
+ "strict": false,
+ "premortem": "This film flopped because the first three seconds ask a cold viewer to care about a 'seismic phase' measured in 'radians' with nothing at stake. Frame 0 is a bare grey outline of Alaska with an ILLUSTRATION chip: no number, no face, no motion. By 3.0s the viewer has heard 'Fairbanks-area permafrost seismic phase rose zero' and seen a gold line go up, but nobody has said what happens to anyone, so there is no reason to wait for 0.12. The thumb that stays then gets a printed journal page that already shows the 15-month figure, a strip that counts it again, and a return to the same page. The real answer to the hook ('changes in the ground itself') gets the film's shortest shot. The last seven seconds hand the hold to a schedule date. On replay the pin, the rings and both labels pop off the map, so the loop shows its seam instead of hiding it.",
+ "notes": [
+  {
+   "id": "s1",
+   "rubric": "hook_test",
+   "where": "0.0s to 3.0s, shots s1a and s1b",
+   "evidence": "Spoken by 3.0s (voice_timing words): 'Fairbanks-area permafrost seismic phase rose zero'. f0000.png shows only the Alaska outline, 'INTERIOR ALASKA' and the 'ILLUSTRATION' chip. f0090.png shows a gold line rising under 'SEISMIC PHASE, NEAR FAIRBANKS' with no number. Plan stake field: {\"words\": \"permafrost\", \"on_screen_s\": 1.13}.",
+   "note": "The hook fails Q2 and Q3. 'Permafrost' is a topic, not a stake. No one gains or loses, and 'seismic phase' gives a lay viewer no question to wait on. The plan's hook_question ('Why would permafrost move a seismic reading 0.12 radians?') depends on knowing what a radian of phase means. This is about the words."
+  },
+  {
+   "id": "s2",
+   "rubric": "H1",
+   "where": "frame 0, shot s1a",
+   "evidence": "f0000.png: a grey outline map on a dark field taking up roughly y 500 to 980, with no pin, no rings, no 'NEAR FAIRBANKS' and no 'PERMAFROST' chip, and no caption. The pin and chip first show in f0045.png. Plan action peak_s 0.15.",
+   "note": "Frame 0 is an empty backdrop waiting for its subject. Sound off, it shows no face, no number and no motion (hook-test Q4). Everything that makes the map mean something arrives after frame 0."
+  },
+  {
+   "id": "s3",
+   "rubric": "H3",
+   "where": "0.0s to 3.0s; number lands 4.06s",
+   "evidence": "Plan prop 'num' text_on_screen '0.12 RADIANS' at_s 4.06. The word 'radians' starts at 4.056s. f0090.png (3.0s) has no figure on screen. f0135.png (4.5s) first shows '0.12 RADIANS'.",
+   "note": "The only specific number arrives a full second after the 3.0s line. Neither a consequence nor a number is in words and picture by 3.0s, so a muted viewer at 3s can only say 'something about Alaska and a line'."
+  },
+  {
+   "id": "s4",
+   "rubric": "H7",
+   "where": "0.0s to 3.0s, shot s1a",
+   "evidence": "f0000.png and f0045.png: an 'ILLUSTRATION' chip at about y 270 carries no spoken words. f0045.png stacks the gold chip 'PERMAFROST' directly over the caption 'permafrost seismic', so the same word is printed twice, one above the other.",
+   "note": "In the first three seconds an unworded label and a doubled word compete for the reader's quarter second, before the subject has registered."
+  },
+  {
+   "id": "s5",
+   "rubric": "S2",
+   "where": "beat links b1 to b2 and b4 to b5",
+   "evidence": "b1 link_to_next 'THEREFORE' into 'Now a paper with two UAF scientists reports that swing'. b4 link_to_next 'THEREFORE' into 'The network is set to stay in continuous operation near Fairbanks until September twenty twenty seven.' Line l1 itself says 'and then fell back'.",
+   "note": "Two of the four links are labelled THEREFORE but play as AND THEN. The paper is where b1 comes from, not what b1 causes, and the network's run date doesn't follow from the ground dominating the signal. The spine sags into a list at both ends. This is about the words."
+  },
+  {
+   "id": "s6",
+   "rubric": "S3",
+   "where": "whole script, l1 to l5",
+   "evidence": "No line names anyone affected: l1 (phase rose and fell), l2 (paper, 15 months), l3 (0.06 attributed to noise), l4 (ground dominates), l5 (network runs until September 2027).",
+   "note": "No line says who gains or loses. Without that, nothing pulls a viewer past the hook. This is about the words."
+  },
+  {
+   "id": "s7",
+   "rubric": "S4",
+   "where": "9.0s, 12.0s and 25.5s; shots s2a, s2b, s5a",
+   "evidence": "f0270.png (9.0s, s2a) already prints 'About 15 months of noise' on the page before the voice says 'fifteen' at 11.76s. f0360-era s2b prints '15 MONTHS' over fifteen cells (sheet cell 5). f0765.png (25.5s, s5a) prints '15 MONTHS STUDIED' over fifteen grey bars.",
+   "note": "One fact is drawn three times. The 12.0s strip repeats what the page showed three seconds earlier, and the 25.5s strip repeats it again as the closing beat opens, so the viewer gets a beat they have already had."
+  },
+  {
+   "id": "s8",
+   "rubric": "R4",
+   "where": "7.8s to 16.7s, shots s2a, s2b, s3a",
+   "evidence": "f0270.png (9.0s) and f0450.png (15.0s) show the same journal page, title, three rows and two figures in the same layout, only slightly rescaled. The plan has s3a as 'Closer on the page'. animatic.mp4.checks.json reports 6 cuts and 7 compositions against 10 planned cuts.",
+   "note": "Through the middle of the film the picture leaves the page and comes back to it, and the measured cut count shows several planned cuts don't read as changes. The middle plays as one long document that a viewer has already read."
+  },
+  {
+   "id": "s9",
+   "rubric": "P3",
+   "where": "9.8s to about 11.76s, shot s2b",
+   "evidence": "f0315.png (10.5s), words 'reports that swing from': fifteen empty grey outline cells and a flat thin gold squiggle, with nothing filled and no label. The plan's first fill peak is 11.76s and the first label is at 12.29s.",
+   "note": "For about two seconds of a 4.3s shot the frame is an empty grid while the voice runs. Muted, it reads as a loading placeholder: a dead stretch at the 10s mark, where retention already decays."
+  },
+  {
+   "id": "s10",
+   "rubric": "R3",
+   "where": "19.8s to 24.5s, shots s4a and s4b; hook_answered_at_s 20.16",
+   "evidence": "s4a, which carries 'changes in the ground', runs 1.5s, the film's shortest shot. s4b runs 3.22s with the label 'THE AUTHORS' READING' at 23.17s (f0720.png). The one planned hold (s5b, 5.14s) goes to 'SEPTEMBER 2027'.",
+   "note": "The answer to the hook question gets the least screen time in the film, and the long hold goes to a schedule date. The moment the viewer waited for passes without a hold."
+  },
+  {
+   "id": "s11",
+   "rubric": "L1",
+   "where": "24.41s to 31.5s, line l5, shots s5a and s5b",
+   "evidence": "Last line: 'The network is set to stay in continuous operation near Fairbanks until September twenty twenty seven.' Plan notes: 'No cause drawn for September 2027.' f0765.png (25.5s) is a mostly empty frame: grey bars, a short gold dash and a tiny squiggle.",
+   "note": "The film ends on an operating schedule, not a payoff. After the hook is answered at about 20s, the viewer is asked to stay seven more seconds for a date that carries no consequence and no cause. That is the outro tax. This is about the words."
+  },
+  {
+   "id": "s12",
+   "rubric": "L2",
+   "where": "31.47s to 0.0s loop, shot s5b to s1a",
+   "evidence": "f0944.png (last frame): map with the gold pin, two rings, 'NEAR FAIRBANKS' and a 'SEPTEMBER 2027' chip. f0000.png (first frame): the same map and framing with none of those four elements.",
+   "note": "On replay the pin, rings and both labels vanish in one frame, then the pin drops again at 0.15s. The loop shows a visible pop instead of reading as continuous."
+  }
+ ]
+}

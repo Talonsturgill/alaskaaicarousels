@@ -1,0 +1,120 @@
+{
+  "path": "out/velocity/2026-12-25-velocity-2/reel_r4_square.mp4",
+  "seconds": 34.87,
+  "width": 1080,
+  "height": 1080,
+  "film": "out/velocity/2026-12-25-velocity-2/build/reel_silent_r4.mp4",
+  "slides": 0,
+  "starts": [
+    0.15,
+    7.53,
+    11.7,
+    16.28,
+    23.5,
+    28.97
+  ],
+  "audio": true,
+  "music": "Sankalpa Trailhead",
+  "track_id": "mylar_man_sankalpa_trailhead",
+  "music_log": "kept",
+  "credit": "Music \"Sankalpa Trailhead\" by Mylar Man (Internet Archive) / Licensed under CC BY 3.0, creativecommons.org/licenses/by/3.0 / Trimmed and mixed for this video",
+  "credit_drawn": true,
+  "credit_from_s": 33.36,
+  "credit_drawn_text": "Music \"Sankalpa Trailhead\" by Mylar Man / Internet Archive, CC BY 3.0, trimmed",
+  "voice": "Sulafat via gemini-3.1-flash-tts-preview",
+  "narration_source": "out/velocity/2026-12-25-velocity-2/narration.json",
+  "narration": [
+    "Nome, Alaska, thaw ponds from 2012 to 2023 were tracked as they emerged over permafrost.",
+    "So researchers trained a deep learning detector on minimal training data.",
+    "Now it maps those ponds at thirty to fifty centimeter detail.",
+    "Still, an F1 of zero point seven against zero point eight eight precision means it misses some ponds.",
+    "Yet the authors call this tracking crucial to mitigating Arctic infrastructure risk.",
+    "So the paper ran December 23rd in the Journal of Water and Climate Change."
+  ],
+  "heard": [
+    "Nome Alaska, thought ponds from 2012 to 2023 were tracked as they emerged over permafrost.",
+    "So researchers trained a deep learning detector on minimal training data.",
+    "Now it maps those pawns at 30 to 50 centimeter detail.",
+    "Still, an F1 of 0.7 against 0.88 precision means it misses some ponds.",
+    "Yet the authors call this tracking crucial to mitigating Arctic infrastructure risk.",
+    "So the paper ran December 23rd in the Journal of Water and Climate Change."
+  ],
+  "voice_seconds": 31.46,
+  "voice_lufs": -15.8,
+  "music_under_voice_lufs": -38.8,
+  "music_in_pauses_lufs": -43.2,
+  "voice_over_music_db": 23.0,
+  "bed_offset_seconds": 103.55,
+  "real_ending": true,
+  "drop_at_s": null,
+  "duck_db": -4.4,
+  "pause_under_voice_db": 27.4,
+  "voiced": [
+    [
+      0.16,
+      7.18
+    ],
+    [
+      7.54,
+      11.34
+    ],
+    [
+      11.98,
+      15.92
+    ],
+    [
+      16.3,
+      23.14
+    ],
+    [
+      23.52,
+      28.14
+    ],
+    [
+      28.98,
+      33.46
+    ]
+  ],
+  "effects": 5,
+  "sound_check": "pass",
+  "motion_check": "pass",
+  "contact_sheet": "out/velocity/2026-12-25-velocity-2/reel_r4.mp4.sheet.jpg",
+  "motion": {
+    "seconds_sampled": 35.0,
+    "samples": 70,
+    "mean_frame_change": 13.04,
+    "mean_change_after_pan_zoom": 13.06,
+    "cuts": 13,
+    "compositions": 11,
+    "composition_seconds": [
+      1.5,
+      2.0,
+      4.5,
+      3.5,
+      4.0,
+      4.5,
+      2.0,
+      1.5,
+      3.0,
+      1.5,
+      4.5
+    ],
+    "dominant_share": 0.129,
+    "live_motion_median": 0.0638,
+    "live_motion_mean": 0.0763,
+    "black_seconds": 0.0,
+    "opening_first_frame_black": false,
+    "opening_first_second_motion": 0.1739,
+    "opening_live_motion_median": 0.1154
+  },
+  "sound": {
+    "integrated_lufs": -15.9,
+    "true_peak_dbtp": -2.4,
+    "first_second_lufs": -15.2,
+    "longest_silence_seconds": 0.0,
+    "bed_jump_db": -11.1,
+    "voice_over_music_db": 21.2
+  },
+  "lufs": -15.9,
+  "sha256": "a241d1638da54f182662a24f0c9a9dffa53454b6f23c9eaafffcfd0a05bdb0d2"
+}
