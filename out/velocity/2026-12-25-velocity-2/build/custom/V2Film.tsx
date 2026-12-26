@@ -640,6 +640,7 @@ function S6a(t: number, film: FilmData) {
 
 function S6b(t: number, film: FilmData) {
   const at = wordS(film, 5, '23rd') + P;
+  const cite = wordS(film, 5, 'water') + 0.05;
   const k = clamp01((t - (at - 0.14)) / 0.14);
   const s = 1.5 - 0.5 * EASE.accel(k);
   const settle = t > at ? 1 + 0.04 * Math.exp(-(t - at) * 9) * Math.sin((t - at) * 40) : 1;
@@ -656,6 +657,7 @@ function S6b(t: number, film: FilmData) {
           <text x={0} y={34} textAnchor="middle" fill={C.amber} fontFamily={MONO} fontSize={104} fontWeight={800}>DEC 23</text>
         </g>
       )}
+      <Label x={110} y={1060} text="PUBLISHED ONLINE" k={pop(t, cite)} color={C.amber} />
     </>
   );
 }

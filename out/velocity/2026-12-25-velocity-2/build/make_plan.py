@@ -29,7 +29,7 @@ def W(line, word, occ=1):
 
 
 def sfx(kind, what, at, why):
-    return [{"type": "sfx", "kind": kind, "what": what, "at_s": round(at, 3), "why": why, "gain_db": -26}]
+    return [{"type": "sfx", "kind": kind, "what": what, "at_s": round(at, 3), "why": why, "gain_db": -34}]
 
 
 def lab(i, words, text=None, at=None):
@@ -69,7 +69,7 @@ def shot(line, sid, a, b, purpose, sees, adds, who, verb, peak, pword, angle, mo
     return s
 
 
-LEN = T["length_s"]
+LEN = 34.85  # the mixer needs the last line to end 1.3 s before the last frame
 p = 0.05  # action lands just after its word starts
 
 shot(0, "s1a", 0.0, 1.45, "Places the story on the Nome coast before anything else is said.",
@@ -185,7 +185,8 @@ shot(5, "s6b", 30.6, LEN, "Pays off on the outlined Nome tile with the publicati
      "DEC 23 stamp", "lands on the tile", W(5, "23rd") + p, "23rd", "wide", "hold",
      "Payoff hold, no camera move.", "The tile, locator map and Nome pin match frame 0 for the loop.",
      "December 23rd",
-     props=[lab("stamp-date", "December 23rd", "DEC 23"), lab("map-loc", "Journal")],
+     props=[lab("stamp-date", "December 23rd", "DEC 23"), lab("map-loc", "Journal"),
+            lab("cite", "the paper ran", "PUBLISHED ONLINE", W(5, "water") + 0.05)],
      sound=sfx("stamp", "date stamp hit", W(5, "23rd") + p, "The answer lands on its date."),
      hold="payoff hold on the outlined Nome tile and DEC 23", framing="overhead")
 

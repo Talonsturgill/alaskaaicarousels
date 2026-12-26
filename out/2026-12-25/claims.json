@@ -55,14 +55,14 @@
       "id": "C04",
       "claim": "The authors attribute about 0.06 radians of the seasonal signal to seasonal shifts in the direction of noise sources, pointing to changes in the ground as the larger cause.",
       "value": "0.06 rad",
-      "verbatim": "seasonal source directivity variations contribute 0.06 rad to",
+      "verbatim": "Beamforming analysis and numerical simulations show that seasonal source directivity variations contribute 0.06 rad to , compared with 0.11–0.53 rad observed seasonal changes, indicating that ground medium changes dominate the observed signals.",
       "source_url": "https://api.crossref.org/works/10.1002/jova.70011",
       "source_outlet": "Crossref metadata for the Journal of Vibration and Acoustics (ASME/Wiley)",
       "source_is_primary": true,
       "date_of_source": "2026-12-20",
       "fetched": true,
-      "confidence": 0.85,
-      "notes": "Story S1. The fragment is cut off after 'to' by the fetch tool's quote limit. The tool's summary says beamforming and simulation attribute only a small part of the signal to source directivity, with medium changes dominant. NEEDS SOFTENING: say 'the authors attribute' and do not present 0.06 as an exact half of 0.12 without the full sentence."
+      "confidence": 0.93,
+      "notes": "Story S1. Full sentence read in the Crossref abstract at the deck Reel sign-off. The paper compares 0.06 rad with its 0.11 to 0.53 rad observed seasonal changes, never with 0.12. Say 'the authors attribute'; never a share of, or subtracted from, 0.12."
     },
     {
       "id": "C05",
@@ -951,18 +951,57 @@
     "S12: MTA Fast Frontier fiber with a symmetrical 5 Gig residential tier"
   ],
   "killed": [
-    {"claim": "S1 abstract or journal page shows machine learning in the December 20th paper", "why": "Crossref abstract has no ML, AI or neural network mention; the ML work is only the February arXiv preprint (kept as background C07). Wiley landing page 403."},
-    {"claim": "S3 dataset has an effective resolution closer to about 20 km", "why": "Not located in the fetched text."},
-    {"claim": "S3 dataset beat ERA5 at coastal and inland sites", "why": "One-sided; the page also says ERA5 is as good or better at open-ocean buoys. Not used without caveat."},
-    {"claim": "S4 regression families included a neural network and a GLM", "why": "Not confirmed in the fetched response."},
-    {"claim": "S4 bottom temperature rise measured at 118 recurrent stations", "why": "Station count not in the returned verbatim; the temperature figures survive (C24) without it."},
-    {"claim": "S6 dismissed confirmed episodes were mostly events below M2", "why": "Not confirmed in the fetched response."},
-    {"claim": "S7 SEAPA said it has 'no power available for sale to outside customers in the foreseeable future'", "why": "That exact quote does not appear; the article says 'no power is available for an \"outside\" sale for the foreseeable future.'"},
-    {"claim": "S7 Petersburg is the first Southeast Alaska borough (or second Alaska municipality after Houston) to adopt a data center moratorium", "why": "Ranking framing not supported by any fetched source."},
-    {"claim": "S7 earlier reading votes 5-1, 7-0 and 4-3 on November 2nd, 16th and 30th", "why": "CivicClerk agenda and packet URLs were not fetched this run; unverified."},
-    {"claim": "S7 Scow Bay Standby Generation bonds of $3,315,000", "why": "Source (CivicClerk meeting 858) not fetched; off-topic."},
-    {"claim": "S9 about six stations at Ocean Technology Day", "why": "The AOOS page states no number of stations."},
-    {"claim": "S11 Fort Wainwright pilot covered 6 barracks", "why": "KTOO says six barracks across Fort Wainwright and Fort Riley in Kansas, not six at Fort Wainwright."},
-    {"claim": "S12 unlimited home internet starts at $119.99 a month", "why": "Residential internet page not fetched, and the scout itself said it was not confirmed as a fiber tier price."}
+    {
+      "claim": "S1 abstract or journal page shows machine learning in the December 20th paper",
+      "why": "Crossref abstract has no ML, AI or neural network mention; the ML work is only the February arXiv preprint (kept as background C07). Wiley landing page 403."
+    },
+    {
+      "claim": "S3 dataset has an effective resolution closer to about 20 km",
+      "why": "Not located in the fetched text."
+    },
+    {
+      "claim": "S3 dataset beat ERA5 at coastal and inland sites",
+      "why": "One-sided; the page also says ERA5 is as good or better at open-ocean buoys. Not used without caveat."
+    },
+    {
+      "claim": "S4 regression families included a neural network and a GLM",
+      "why": "Not confirmed in the fetched response."
+    },
+    {
+      "claim": "S4 bottom temperature rise measured at 118 recurrent stations",
+      "why": "Station count not in the returned verbatim; the temperature figures survive (C24) without it."
+    },
+    {
+      "claim": "S6 dismissed confirmed episodes were mostly events below M2",
+      "why": "Not confirmed in the fetched response."
+    },
+    {
+      "claim": "S7 SEAPA said it has 'no power available for sale to outside customers in the foreseeable future'",
+      "why": "That exact quote does not appear; the article says 'no power is available for an \"outside\" sale for the foreseeable future.'"
+    },
+    {
+      "claim": "S7 Petersburg is the first Southeast Alaska borough (or second Alaska municipality after Houston) to adopt a data center moratorium",
+      "why": "Ranking framing not supported by any fetched source."
+    },
+    {
+      "claim": "S7 earlier reading votes 5-1, 7-0 and 4-3 on November 2nd, 16th and 30th",
+      "why": "CivicClerk agenda and packet URLs were not fetched this run; unverified."
+    },
+    {
+      "claim": "S7 Scow Bay Standby Generation bonds of $3,315,000",
+      "why": "Source (CivicClerk meeting 858) not fetched; off-topic."
+    },
+    {
+      "claim": "S9 about six stations at Ocean Technology Day",
+      "why": "The AOOS page states no number of stations."
+    },
+    {
+      "claim": "S11 Fort Wainwright pilot covered 6 barracks",
+      "why": "KTOO says six barracks across Fort Wainwright and Fort Riley in Kansas, not six at Fort Wainwright."
+    },
+    {
+      "claim": "S12 unlimited home internet starts at $119.99 a month",
+      "why": "Residential internet page not fetched, and the scout itself said it was not confirmed as a fiber tier price."
+    }
   ]
 }

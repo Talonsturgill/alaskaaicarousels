@@ -201,13 +201,13 @@ const V3Memo: React.FC<Props> = ({film, shot, frame}) => {
     cam(0.96, 1.04, 540, 640);
     const d = on('l3', 'four', 7, 6);
     const cards = [0, 1, 2, 3].map((i) => {
-      const y = 640 + (230 + i * 230 - 640) * d;
+      const y = 640 + (300 + i * 210 - 640) * d;
       const r = (1 - d) * (i * 3 - 4);
       return (
         <div key={i} style={{position: 'absolute', left: 540 - 300 + (1 - d) * i * 6, top: y - 100, width: 600, height: 200,
           transform: `rotate(${r}deg)`, background: i === 0 ? '#f7f4ec' : '#efebe1', boxShadow: '0 12px 28px rgba(0,0,0,0.45)',
           display: 'flex', alignItems: 'center', padding: '0 36px', boxSizing: 'border-box', zIndex: 4 - i}}>
-          <div style={{fontFamily: MEMO, fontSize: 120, color: i === 0 ? RED : INK, width: 100}}>{i + 1}</div>
+          <div style={{fontFamily: MEMO, fontSize: 120, color: RED, width: 100}}>{i === 0 ? '1' : ''}</div>
           {i === 0 ? <div style={{fontFamily: MEMO, fontSize: 38, color: INK, lineHeight: 1.2, marginLeft: 20}}>Harms children<br />and families</div> : (
             <div style={{marginLeft: 20, display: 'flex', flexDirection: 'column', gap: 18}}>
               <div style={{width: 330, height: 3, background: 'rgba(30,29,27,0.18)'}} />
@@ -218,6 +218,7 @@ const V3Memo: React.FC<Props> = ({film, shot, frame}) => {
       );
     });
     world = <>{cards.reverse()}</>;
+    overlay = <Chip x={640} y={92} k={d} size={44}>1 OF 4</Chip>;
   } else if (id === 's3b') {
     cam(1.0, 1.06, 400, 520);
     const u = on('l3', 'harms', 4, 8);

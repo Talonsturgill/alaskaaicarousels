@@ -139,17 +139,21 @@ window.renderReady=(async()=>{
     g=cx.createRadialGradient(0,0,0,0,0,FY.px(0.55,p.d));g.addColorStop(0,'rgba(4,6,14,0.85)');g.addColorStop(0.6,'rgba(10,14,28,0.5)');g.addColorStop(1,'rgba(10,14,28,0)');
     cx.fillStyle=g;cx.beginPath();cx.arc(0,0,FY.px(0.55,p.d),0,6.2832);cx.fill();cx.restore();
     const bx=FY.spruce(cx,{x:p.x,base:b,h:h,seed:SEED+p.s,col:'#0A1015',rim:'#3CE6B4',rimA:0.6,rimOff:1.5,sunX:520,
-      snow:'#4C6670',snowA:0.55,snowK:0.14,rime:'#DDE6EE',detail:1.15});
+      snow:'#4C6670',snowA:0.55,snowK:0.14,detail:1.15});
     contact(cx,p.x,b+2,FY.px(0.28,p.d),'#020408',0.85);
     cx.strokeStyle='rgba(120,220,196,0.4)';cx.lineWidth=1.4;
     cx.beginPath();cx.ellipse(p.x+4,b+3,FY.px(0.5,p.d),FY.px(0.08,p.d),0,Math.PI*1.1,Math.PI*1.9);cx.stroke();
     boxes.push({x:p.x,y:b,top:b-h,bx:bx});
   });
-  // rime: fine pale ticks on the upper bough edges
+  // rime: a soft hoar coat feathered along the upper bough edges, windward (left)
+  // side heavier, drawn as blurred low-alpha drifts so it reads as frost, never as glitter
+  cx.save();cx.filter='blur(1.2px)';
   PAIR.forEach(p=>{ const b=FY.groundY(p.d), h=FY.px(p.hm,p.d), RR=AK.rng(SEED+p.s+5);
-    for(let i=0;i<110;i++){ const t=Math.pow(RR(),0.8), y=b-h*(0.05+0.92*t), hw=h/15*(1-t*0.85)*(0.4+RR()*0.9);
-      const x=p.x+(RR()<0.5?-1:1)*hw*RR();
-      cx.fillStyle='rgba(221,230,238,'+(0.3+RR()*0.5)+')';cx.fillRect(x,y,1+RR()*2.2,1); } });
+    for(let i=0;i<70;i++){ const t=Math.pow(RR(),0.8), y=b-h*(0.05+0.92*t), hw=h/15*(1-t*0.85)*(0.4+RR()*0.9);
+      const sd=RR()<0.7?-1:1, x=p.x+sd*hw*(0.3+0.7*RR()), L=3+RR()*6;
+      cx.fillStyle='rgba(184,206,214,'+(0.10+RR()*0.16)+')';
+      cx.beginPath();cx.ellipse(x,y,L,1.1+RR()*0.8,sd*(0.25+0.2*RR()),0,6.2832);cx.fill(); } });
+  cx.restore();
 
   MOUNDS.filter(m=>m.d<=10.4&&!PAIR.some(p=>Math.abs(m.x-p.x)<90&&Math.abs(m.y-FY.groundY(p.d))<40)).forEach(m=>mound(cx,m));
 

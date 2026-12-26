@@ -1,0 +1,120 @@
+{
+  "path": "out/velocity/2026-12-25-velocity-3/build/animatic.mp4",
+  "seconds": 33.7,
+  "width": 1080,
+  "height": 1920,
+  "film": "out/velocity/2026-12-25-velocity-3/build/animatic_silent.mp4",
+  "slides": 0,
+  "starts": [
+    0.15,
+    3.58,
+    9.81,
+    15.26,
+    20.62,
+    25.64
+  ],
+  "audio": true,
+  "music": "Simple Hop",
+  "track_id": "bff_simple_hop",
+  "music_log": "off",
+  "credit": "Music \"Simple Hop\" by Broke For Free (Free Music Archive) / Licensed under CC BY 3.0, creativecommons.org/licenses/by/3.0 / Trimmed and mixed for this video",
+  "credit_drawn": true,
+  "credit_from_s": 32.08,
+  "credit_drawn_text": "Music \"Simple Hop\" by Broke For Free / Free Music Archive, CC BY 3.0, trimmed",
+  "voice": "Sulafat via gemini-3.1-flash-tts-preview",
+  "narration_source": "out/velocity/2026-12-25-velocity-3/narration.json",
+  "narration": [
+    "One Alaska case is in a White House memo, footnote seven.",
+    "So the memo, reported December twenty second, says relevant agencies will enforce existing law.",
+    "Now it sorts those laws into four risk categories, starting with harms to children and families.",
+    "So the footnote cites a guilty plea by an Army soldier who used AI tools.",
+    "Still, the memo creates no right enforceable against the United States.",
+    "But if federal options prove unavailable, the Justice Department will coordinate with state, local and tribal partners."
+  ],
+  "heard": [
+    "One Alaska case is in a White House memo, footnote 7.",
+    "So the memo, reported December 22, says relevant agencies will enforce existing law.",
+    "Now it sorts those laws into four risk categories, starting with harms to children and families.",
+    "So the footnote cites a guilty plea by an army soldier who used AI tools.",
+    "Still, the memo creates no right enforceable against the United States.",
+    "But if federal options prove unavailable, the Justice Department will coordinate with state, local, and tribal partners."
+  ],
+  "voice_seconds": 30.18,
+  "voice_lufs": -15.8,
+  "music_under_voice_lufs": -38.8,
+  "music_in_pauses_lufs": -37.7,
+  "voice_over_music_db": 23.0,
+  "bed_offset_seconds": 214.94,
+  "real_ending": false,
+  "drop_at_s": null,
+  "duck_db": 1.1,
+  "pause_under_voice_db": 21.9,
+  "voiced": [
+    [
+      0.16,
+      3.18
+    ],
+    [
+      3.6,
+      9.46
+    ],
+    [
+      9.82,
+      14.9
+    ],
+    [
+      15.3,
+      20.26
+    ],
+    [
+      20.64,
+      24.88
+    ],
+    [
+      25.7,
+      32.16
+    ]
+  ],
+  "effects": 5,
+  "sound_check": "pass",
+  "motion_check": "pass",
+  "contact_sheet": "out/velocity/2026-12-25-velocity-3/build/animatic.mp4.sheet.jpg",
+  "motion": {
+    "seconds_sampled": 33.5,
+    "samples": 67,
+    "mean_frame_change": 20.16,
+    "mean_change_after_pan_zoom": 19.3,
+    "cuts": 17,
+    "compositions": 11,
+    "composition_seconds": [
+      1.5,
+      2.0,
+      3.0,
+      1.5,
+      1.5,
+      3.0,
+      4.5,
+      2.5,
+      1.5,
+      2.0,
+      5.0
+    ],
+    "dominant_share": 0.149,
+    "live_motion_median": 0.0693,
+    "live_motion_mean": 0.1106,
+    "black_seconds": 0.0,
+    "opening_first_frame_black": false,
+    "opening_first_second_motion": 0.1389,
+    "opening_live_motion_median": 0.0745
+  },
+  "sound": {
+    "integrated_lufs": -16.0,
+    "true_peak_dbtp": -1.6,
+    "first_second_lufs": -15.7,
+    "longest_silence_seconds": 0.0,
+    "bed_jump_db": 0.8,
+    "voice_over_music_db": 21.9
+  },
+  "lufs": -16.0,
+  "sha256": "b878d50c7c9bee9f7a1f5c3df429e731dd800e69dd8ba55ca715f9cc15879527"
+}

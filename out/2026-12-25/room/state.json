@@ -3,13 +3,13 @@
  "version": 1,
  "edition": "2026-12-25",
  "lane": "deck",
- "round": "brief",
+ "round": "plan",
  "attempt": 1,
  "debate_round": 0,
  "cut_round": 0,
  "suspicious": false,
  "plan_sha": null,
- "voice_sha": null,
+ "voice_sha": "f1bca9588bb26dab9f9d578634d7311bdb5ad26cfa9ce8293540798b4675c4c5",
  "plan_verdict": null,
  "final": {},
  "history": [
@@ -18,9 +18,30 @@
    "round": "brief",
    "event": "init",
    "lane": "deck"
+  },
+  {
+   "at": "2026-12-26T07:53:38Z",
+   "round": "beats",
+   "event": "brief signed",
+   "claims": 7
+  },
+  {
+   "at": "2026-12-26T07:53:47Z",
+   "round": "voice",
+   "event": "beats broken",
+   "beats": 5
+  },
+  {
+   "at": "2026-12-26T08:01:22Z",
+   "round": "plan",
+   "event": "voice locked",
+   "voice_sha": "f1bca9588bb26dab9f9d578634d7311bdb5ad26cfa9ce8293540798b4675c4c5",
+   "seconds": 30.09,
+   "notes": []
   }
  ],
  "review_round": 0,
  "cuts": [],
- "panel": "full"
+ "panel": "full",
+ "voice_lines": 5
 }

@@ -1,0 +1,41 @@
+{
+ "payoff_frame": "The network near Fairbanks set to stay in continuous operation until September 2027.",
+ "beats": [
+  {
+   "summary": "Near Fairbanks the permafrost reading rose 0.12 radians in spring thaw and fell back in autumn refreeze.",
+   "traces_to": [
+    "C03"
+   ],
+   "link_to_next": "THEREFORE"
+  },
+  {
+   "summary": "So a paper with two UAF EWHALE Lab authors reports that swing from about 15 months of continuous seismic noise.",
+   "traces_to": [
+    "C02",
+    "C06",
+    "C01"
+   ],
+   "link_to_next": "BUT"
+  },
+  {
+   "summary": "But the authors attribute 0.06 radians to seasonal shifts in where the noise comes from.",
+   "traces_to": [
+    "C04"
+   ],
+   "link_to_next": "BUT"
+  },
+  {
+   "summary": "Instead they point to changes in the ground itself as the larger cause.",
+   "traces_to": [
+    "C04"
+   ],
+   "link_to_next": "THEREFORE"
+  },
+  {
+   "summary": "So the network near Fairbanks is set to stay in continuous operation until September 2027.",
+   "traces_to": [
+    "C05"
+   ]
+  }
+ ]
+}

@@ -3,12 +3,12 @@
  "version": 1,
  "edition": "2026-12-25-velocity-3",
  "lane": "velocity",
- "round": "plan",
+ "round": "animatic",
  "attempt": 1,
  "debate_round": 0,
  "cut_round": 0,
  "suspicious": false,
- "plan_sha": null,
+ "plan_sha": "ebc2f6fe93bfb3e23abe969b498be94d1d826e75fd7dc0ef5f95a37e6daad86f",
  "voice_sha": "c64a47cc142f145ad18165652eeeb58278bf71a07ca7ad74b2775f571b726937",
  "plan_verdict": null,
  "final": {},
@@ -40,11 +40,29 @@
    "notes": [
     "locked over budget: A11: the takes read at 157 words a minute; the voice locks only at 160 to 185. Voice the lines again (reel_voice asks for about 170), never time-stretch"
    ]
+  },
+  {
+   "at": "2026-12-26T08:00:01Z",
+   "round": "animatic",
+   "event": "plan validated",
+   "plan_sha": "ebc2f6fe93bfb3e23abe969b498be94d1d826e75fd7dc0ef5f95a37e6daad86f",
+   "scored_notes": 0
+  },
+  {
+   "at": "2026-12-26T08:00:22Z",
+   "round": "animatic",
+   "event": "animatic refused",
+   "failures": [
+    "preflight: the film scores 97 on what a machine can measure (bar 92); the room sees only films that clear it. Fix and measure again:",
+    "  FACT: s3a label '1 2 3 4' shows 2, which no claim or spoken line carries",
+    "  pace_pause: 160 to 185 wpm, and narration.json pause_before_s gives the last line at least 0.55s"
+   ]
   }
  ],
  "review_round": 0,
  "cuts": [],
  "panel": "judge",
  "deadline_utc": "2026-12-26T10:10:30Z",
- "voice_lines": 6
+ "voice_lines": 6,
+ "preflight_refusals": 1
 }
