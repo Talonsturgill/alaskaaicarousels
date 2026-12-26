@@ -11,3 +11,9 @@
 - Scouts have no Write/Bash: main session must save each scout's final JSON verbatim to out/2026-12-25/scouts/<maritime|science|power|policy|field|community>.json.
 - agency_watch candidates: empty. coverage.py leads: 3 uncovered (myAlaska agentic AI RFI, Sourcewell AI readiness, state Copilot rollout), all 2026-11-30.
 - Next runner: Phase 2 from "Persist each scout's JSON" -> freshness_gate.py scouts; THIN scouts get ONE re-brief; then Phase 3.
+## Phases 3.55, 3.56, 3.7 DONE; 3.6 cron audit (0a) DONE (runner 3)
+- 3.55: all 15 bill summaries match newest version (nothing written); bills.json moved=[] , failed=[], last_success 2026-12-25T23:57Z: no bill leads for Phase 4.
+- 3.56: governor newsroom newest is Dec 24 Mt. Edgecumbe leadership (not AI); no promise moved; `governor_build.py checked` logged, validate OK. Commit 33d39a3.
+- 3.7: collect hit live analytics rate limit after 42 reads, FB daily follows HTTP 429 (scored from stored). Scorecard in out/2026-12-25/view_scorecard.txt (carry into Phase 4/13). EXPLOIT day; follows 95/30d; best follows beat energy_data_centers 1.98x, then business_economy 1.40x; number hook; film/deck_reel beat deck_photos. Commit 810f12e (ledger/views/*, docs/views.json).
+- runs/2026-12-25/view_choices.json NOT yet written: Phase 4 writes it once the beat is picked.
+- 3.6 step 0a: CRON HEALTH: PASS, 9 scheduled workflows, 48 checks, no incidents (out/2026-12-25/cron_health.json, checked 2026-12-26T06:13Z). Still owed after 3.5: 0b gaswatch_health.py live audit, site build, site_signoff, gaswatch_pagecheck, LOOK, sign-off lines.
