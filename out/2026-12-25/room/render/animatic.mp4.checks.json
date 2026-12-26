@@ -1,5 +1,5 @@
 {
- "sha256": "ce64ff87d175e7bae4a9e58f0b68363c9cc609e98cb026b928971317f3e71b71",
+ "sha256": "5e1fe099d8f95d561600f2c46e3e66b9d77c8772328bbe0fa9f31b57ae7676b6",
  "sound_check": {
   "check": "sound_check",
   "version": 3,
@@ -9,9 +9,9 @@
   "failures": [],
   "measurements": {
    "seconds": 33.77,
-   "integrated_lufs": -16.0,
-   "lra": 3.4,
-   "true_peak_dbtp": -3.4,
+   "integrated_lufs": -15.9,
+   "lra": 3.3,
+   "true_peak_dbtp": -3.5,
    "narrated": true,
    "lufs_target": -16.0,
    "short_term_max_lufs": -14.4,
@@ -25,15 +25,15 @@
     32.32
    ],
    "bed_first_80_lufs": -20.4,
-   "bed_last_20_lufs": -18.1,
-   "bed_jump_db": 2.4,
+   "bed_last_20_lufs": -18.0,
+   "bed_jump_db": 2.3,
    "bed_read_from": "quietest tenth",
    "voice_stem_matched_seconds": 30.22,
    "voice_lufs_while_speaking": -15.9,
-   "music_lufs_while_speaking": -38.3,
-   "voice_over_music_db": 22.4,
-   "music_in_pauses_lufs": -29.6,
-   "pause_music_under_voice_db": 13.7
+   "music_lufs_while_speaking": -38.1,
+   "voice_over_music_db": 22.2,
+   "music_in_pauses_lufs": -46.9,
+   "pause_music_under_voice_db": 31.0
   },
   "thresholds": {
    "lufs": [
@@ -57,15 +57,13 @@
   "version": 3,
   "file": "out/2026-12-25/room/render/animatic.mp4",
   "kind": "film",
-  "verdict": "fail",
-  "failures": [
-   "opening: a median 2.9% of the frame changes in the first 3 seconds, want at least 3%; a held title, a held slide or a still under a push loses most viewers before second 3"
-  ],
+  "verdict": "pass",
+  "failures": [],
   "measurements": {
    "seconds_sampled": 34.0,
    "samples": 68,
-   "mean_frame_change": 5.76,
-   "mean_change_after_pan_zoom": 6.2,
+   "mean_frame_change": 5.88,
+   "mean_change_after_pan_zoom": 6.32,
    "cuts": 6,
    "compositions": 7,
    "composition_seconds": [
@@ -78,12 +76,12 @@
     5.5
    ],
    "dominant_share": 0.294,
-   "live_motion_median": 0.0409,
-   "live_motion_mean": 0.063,
+   "live_motion_median": 0.0461,
+   "live_motion_mean": 0.0656,
    "black_seconds": 0.0,
    "opening_first_frame_black": false,
-   "opening_first_second_motion": 0.0384,
-   "opening_live_motion_median": 0.0292
+   "opening_first_second_motion": 0.0452,
+   "opening_live_motion_median": 0.0345
   },
   "thresholds": {
    "min_compositions": 3,

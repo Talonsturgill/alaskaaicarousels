@@ -1,0 +1,7 @@
+# Brief: fact-checker, one look at the deck Reel plan, edition 2026-12-25
+Repo /home/user/alaskaaicarousels. You are the only panel reviewer of this look. FACT flags only, no style notes.
+Read: plan `out/2026-12-25/room/scene_plan.json`; stills `out/2026-12-25/room/render/stills_v4/index.json` and the frames it lists; words `out/2026-12-25/narration.json`; facts `out/2026-12-25/claims.json` (C01 to C07). No web fetching is needed: the claims are verified.
+Check every word, number, label and drawn fact on screen (what the measured quantity is called, what thaws and what stays frozen, which author figures are lit against the author order, dates, counts, place) against the claims. Locks: 0.06 rad never related to 0.12; array near Fairbanks, not in it; no AI claim; no cause for September 2027; no hardware or station positions.
+Write `out/2026-12-25/room/notes_in/fact-checker_look3.json` (this path, repo root above): `{"agent":"fact-checker","premortem":"this film was corrected publicly, why?","notes":[{"id":"F1","rubric":"FACT","where":"shot and second or plan field","evidence":"frame file and claim id","note":"what is wrong and the exact correction"}]}`. An empty notes list is right if nothing is wrong. Raise every real problem; invent none.
+Reply in five lines or fewer.
+The spoken lines and the labels GEOMETRIC PHASE / OF SEISMIC NOISE and THE AUTHORS are signed in out/2026-12-25/briefs/results/ (deck_reel_l1_sign_2.json, deck_reel_l1_sign_3.json, deck_reel_script_sign.json). Raise a flag on them only if you find a real error.
