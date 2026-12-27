@@ -50,3 +50,11 @@
 - Velocity candidates for 4.6 in selection.md: Petersburg moratorium (5-2 and SEAPA single-outlet, attribute), FNSB Jan 14th hearing, NDAA 56 to 42 ($15M/$10M from Sullivan's June 23rd release, dated as such).
 - Committed by path cddd3ada0: runs/2026-12-26/{candidates,freshness,story_guard}.json, selection.md, view_choices.json. Docket runner's docs/ and ledger/docket.json changes left untouched. Not pushed.
 - Next: Phase 4.6 (velocity lane), then Phase 5.
+## Phase 3.5 (docket) + the post-docket build left by 3.6: DONE
+- run_cost phase 3.5 marked. watch.json: HB259 and SB250 match the docket (closed, unchanged); 0 hearings (out of session); 29 candidates triaged, none an AI-infrastructure decision (utility, LNG, crypto bills idle; FR AEA Bradley Lake notice already tracked, DOE collection extension off beat); failed empty.
+- agency_watch.json: 0 candidates, failed empty, nothing to record. agency_build valid.
+- Step 1: no new docket item from claims. S3 Petersburg and S4 FNSB 2026-42 already tracked and current. S2 BSEE SEMS OT cybersecurity rule left out (not AI infrastructure, thin Alaska tie).
+- Worklist (4, none deferred or rotten): bradley-lake, ferc-cook-inlet-lng (Jan 15th, 2027 deadline re-read on govinfo), rhtp-year-2, ua-regents, all checked and unchanged, last_updated 2026-12-26.
+- ask payload 174,384 of 190,000 bytes (15,616 headroom). docket_dates_check clean.
+- site_build --date 2026-12-26 --out docs (364 pages). SITE SIGN-OFF: PASS, 367 pages, 18 checks. Gas watch page check PASS. browser_suites ALL PASS (ask_engine, home_ask, docket_ask, power_line, mobile_docket_map 8 devices 148 checks). Logs out/2026-12-26/p2/{signoff,gaspagecheck,browser_suites}_35.log.
+- Committed by path f86c4fdda (ledger/docket.json + rebuilt docs). Not pushed. run_state docket done; checkpoint saved.
