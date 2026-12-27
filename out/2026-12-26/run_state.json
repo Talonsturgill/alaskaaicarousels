@@ -185,7 +185,14 @@
       "archive_page_ok": true
     },
     "gmail": "done",
-    "retro": "pending"
+    "retro": {
+      "status": "done",
+      "artifacts": [
+        "out/cost_final.json",
+        "knowledge/MACHINE_QUEUE.md"
+      ],
+      "completed_at": "2026-12-27T11:20:14Z"
+    }
   },
   "social_feedback": {
     "status": "none",
@@ -213,5 +220,7 @@
     "gaswatch_pagecheck": "GAS WATCH: PASS, page check clean, chart present.",
     "cron_health": "CRON HEALTH: PASS, 9 scheduled workflows checked, no repairs needed.",
     "site_fixes": "none. One gaswatch.yml dispatch for a late CINGSA post, no page repairs."
-  }
+  },
+  "complete": true,
+  "status": "complete"
 }
