@@ -1,0 +1,161 @@
+{
+ "edition_id": "2026-12-26",
+ "edition": "No.145",
+ "checked_at": "2026-12-27T10:40:00Z",
+ "reel": "released at the review cap: director_room cut r2 2026-12-26, total 73, pass false, released_at_cap, hard_fails none",
+ "video": {
+  "path": "out/2026-12-26/film/reel.mp4",
+  "sha256": "29aeac8cb18450ca91ed1a654e6945b98750619f6c13907392ae11ab1fc1fe69",
+  "square_path": "out/2026-12-26/film/reel_square.mp4",
+  "square_sha256": "6b8ce8e20aff75acc9ca928ffd19c20519a6c24f414a065b63a86251f0978673",
+  "seconds": 34.97,
+  "tall": "1080x1920",
+  "square": "1080x1080"
+ },
+ "music": "Comfortable Mystery",
+ "track_id": "comfortable_mystery",
+ "music_log": "kept",
+ "credit": "Music \"Comfortable Mystery\" by Kevin MacLeod (incompetech.com) / Licensed under CC BY 4.0, creativecommons.org/licenses/by/4.0 / Trimmed and mixed for this video",
+ "credit_on_picture": "drawn end credit from 33.49 s",
+ "voice": "Sulafat (Gemini TTS via reel_voice.py)",
+ "narration_source": "out/2026-12-26/narration.json",
+ "voice_over_music_db": 23.0,
+ "sound_check": "pass (tall and square, re-run before upload 2026-12-27)",
+ "motion_check": "pass (tall and square, re-run before upload 2026-12-27)",
+ "room_verdict": "reel.mp4 29aeac8c and reel_square.mp4 6b8ce8e2 in out/video_checks/room_verdicts.json",
+ "deck_format": "video on every feed platform (square on linkedin, x, telegram; tall elsewhere), designed pin on pinterest",
+ "alert": {
+  "kind": "deadline",
+  "date": "2027-02-22",
+  "order": "Telegram posted first at 10:25Z; every other platform scheduled at least 45 minutes later"
+ },
+ "story_guard": "clear on every platform at upload (helper publish_check)",
+ "route": {
+  "profile": "alaska_ai",
+  "facebook_pin": "2003130316607965 (matches)",
+  "linkedin_pin": "urn:li:organization:117084989 (matches)",
+  "accounts": "all 10 connected, none reauth (users.json)",
+  "tiktok": "PUBLIC_TO_EVERYONE available",
+  "state_before": "no claims for 2026-12-26",
+  "history": "page 1 (100 rows back to 2026-12-26T12:15Z), no row matches this edition"
+ },
+ "connected": {
+  "threads": "CONNECTED",
+  "bluesky": "CONNECTED",
+  "pinterest": "CONNECTED, brand board 257760847362320801 (pinterest_route: topic defense-and-federal, no subject board)",
+  "telegram": "CONNECTED",
+  "discord": "NOT_CONNECTED (no Discord account on profile alaska_ai)"
+ },
+ "pinterest_link": "https://alaskaaihq.com/archive/2026-12-26/",
+ "platforms": {
+  "telegram": {
+   "request_id": "1ab2b747228a416ab959254ab23360fe",
+   "job_id": "9e3ad507069540bab695ba17fe9b6eae",
+   "media": "square reel",
+   "story_guard": "clear",
+   "state": "PUBLISHED",
+   "scheduled_utc": "posted at once (alert, Telegram first) 2026-12-27T10:25Z",
+   "status_read": "completed",
+   "platform_post_id": "161",
+   "permalink": "none returned (Telegram channel post id only)"
+  },
+  "linkedin": {
+   "request_id": "c5a5c30cb7ec4dfaa6fd4b7f64e8c044",
+   "job_id": "5819e8e3f2ed45088920364580ddf094",
+   "media": "square reel",
+   "story_guard": "clear",
+   "state": "ACCEPTED (exit 3)",
+   "scheduled_utc": "2026-12-27T18:00:00Z",
+   "status_read": "queued",
+   "first_comment": "SCHEDULED with the post; helper first_comment.state UNKNOWN (text sha 6af5d5bf); next run verifies with read linkedin-comments"
+  },
+  "facebook": {
+   "request_id": "a81fb2bb090249e38958ec533839326b",
+   "job_id": "8fb04e6517904c78922c1838647f0d72",
+   "media": "tall reel",
+   "story_guard": "clear",
+   "state": "ACCEPTED (exit 3)",
+   "scheduled_utc": "2026-12-28T04:00:00Z",
+   "status_read": "queued"
+  },
+  "instagram": {
+   "request_id": "588330ac47394be6b8486cdf47bc1e9b",
+   "job_id": "c1dfaab4befc40febec24861969d6fc0",
+   "media": "tall reel",
+   "story_guard": "clear",
+   "state": "ACCEPTED (exit 3)",
+   "scheduled_utc": "2026-12-28T02:00:00Z",
+   "status_read": "queued"
+  },
+  "tiktok": {
+   "request_id": "b5708b3b69e04349b1b9a26a6409382c",
+   "job_id": "2855b69e545e496fab24196c5ae9be0f",
+   "media": "tall reel",
+   "story_guard": "clear",
+   "state": "ACCEPTED (exit 3)",
+   "scheduled_utc": "2026-12-28T04:00:00Z",
+   "status_read": "queued"
+  },
+  "youtube": {
+   "request_id": "9b19f8c4aef04571b9dbcc90c6c98080",
+   "job_id": "7d90294785574690ae632d294a033583",
+   "media": "tall reel",
+   "story_guard": "clear",
+   "state": "ACCEPTED (exit 3)",
+   "scheduled_utc": "2026-12-27T12:00:00Z",
+   "status_read": "queued"
+  },
+  "x": {
+   "request_id": "e0a43051d5274b08a01fa333a82d1036",
+   "job_id": "635c1ecfebb04265a3e936cbbf040297",
+   "media": "square reel",
+   "story_guard": "clear",
+   "state": "ACCEPTED (exit 3)",
+   "scheduled_utc": "2026-12-27T21:00:00Z",
+   "status_read": "queued"
+  },
+  "threads": {
+   "request_id": "f92f697e242b4e4fa631696ffb3ed458",
+   "job_id": "72ef06d89be64228ae3f442c5622ce46",
+   "media": "tall reel",
+   "story_guard": "clear",
+   "state": "ACCEPTED (exit 3)",
+   "scheduled_utc": "2026-12-27T18:00:00Z",
+   "status_read": "queued"
+  },
+  "bluesky": {
+   "request_id": "2a117c3c5edf4fa88be1c9b959eef075",
+   "job_id": "8a7051bb92544c55bd801c788b8d9204",
+   "media": "tall reel",
+   "story_guard": "clear",
+   "state": "ACCEPTED (exit 3)",
+   "scheduled_utc": "2026-12-27T18:00:00Z",
+   "status_read": "queued"
+  },
+  "pinterest": {
+   "request_id": "a0ad5d9d87534e28ace8614a543f0cd5",
+   "job_id": "17d899d9536545b0a9d7fe163a5855c8",
+   "media": "designed pin pin-01.jpg (sha 67e72754)",
+   "story_guard": "clear",
+   "state": "ACCEPTED (exit 3)",
+   "scheduled_utc": "2026-12-28T03:00:00Z",
+   "status_read": "queued"
+  }
+ },
+ "x_series": {
+  "1": "SCHEDULED 2026-12-27T16:45:00Z, job 6eacf37f9fa245bbba05ba0b6bee0069, request f4352b2de79348eda1962e0499be7cbb",
+  "2": "DROPPED by the X budget: with seg 2 the rolling 24 hours reach 10 of 10 (0 free), with seg 3 11 (over the cap)",
+  "3": "DROPPED by the X budget: with seg 3 the window reaches 11 of 10"
+ },
+ "stories": "NOT_APPLICABLE (the deck posts no Story frames)",
+ "linkedin_mentions": "exit 0, no tags (tagged == plain)",
+ "linkedin_first_comment": "https://alaskaaihq.com/archive/2026-12-26/?c=li in the native first comment; verified by the next run",
+ "caption_gate": "publish mode 0 blocks on all post texts; fact-check fixes applied (done/deck_social_fixes.txt)",
+ "captions": "out/2026-12-26/social/captions",
+ "read_back": "read status on all 11 jobs: Telegram completed (post 161), 10 queued; caption_audit.py run --hours 30: 0 fixed, 0 need the writer",
+ "platform_coverage": "edition 2026-12-26 exit 0, 10/10 platforms live or queued",
+ "manifests_dir": "out/2026-12-26/social/manifests",
+ "receipts_dir": "out/2026-12-26/social",
+ "gmail_draft": "not updated by the send step: Phase 13 carries this receipt",
+ "complete": "yes for this run: Telegram published, 10 jobs accepted and queued (9 platforms plus X segment 1); every scheduled post is checked live by the next run"
+}
