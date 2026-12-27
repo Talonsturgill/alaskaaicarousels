@@ -1,0 +1,54 @@
+{
+ "payoff_frame": "A field report card with a photo becomes one point among related reports, linked by place, time and meaning, held as the voice says it is a research framework tested on Local Environmental Observer Network data.",
+ "beats": [
+  {
+   "summary": "On December 22nd a journal paper by Arizona and Alaska researchers aimed AI at reports of unusual environmental events.",
+   "traces_to": [
+    "C01",
+    "C10",
+    "C11",
+    "C13"
+   ],
+   "link_to_next": "BUT"
+  },
+  {
+   "summary": "But only two of the seven listed authors work at the Alaska Native Tribal Health Consortium.",
+   "traces_to": [
+    "C12",
+    "C10",
+    "C11"
+   ],
+   "link_to_next": "BUT"
+  },
+  {
+   "summary": "Yet the paper's own example is set in Alaska, a dead whale washed ashore.",
+   "traces_to": [
+    "C09"
+   ],
+   "link_to_next": "THEREFORE"
+  },
+  {
+   "summary": "One method fuses a report's text and images, another reranks matches by place and time.",
+   "traces_to": [
+    "C04",
+    "C05",
+    "C06"
+   ],
+   "link_to_next": "THEREFORE"
+  },
+  {
+   "summary": "That is why, the authors report, it outperforms text only AI at ranking similar reports.",
+   "traces_to": [
+    "C07"
+   ],
+   "link_to_next": "BUT"
+  },
+  {
+   "summary": "Still, it is a research framework, tested on data from the Local Environmental Observer Network.",
+   "traces_to": [
+    "C08",
+    "C18"
+   ]
+  }
+ ]
+}

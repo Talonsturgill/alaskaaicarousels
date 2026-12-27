@@ -38,7 +38,7 @@
 | C09 published in the Federal Register December 22nd | 02 |
 | C10 BSEE and MMA at Interior; docket MMA-2026-0174, regulations.gov BSEE-2026-0331 | 07 |
 | C11 comments due February 22nd, 2027 | 07 |
-| C12 operators would assess their OT cybersecurity risk (OT = hardware and software that monitor and control equipment; not AI) | 02, 03 |
+| C12 operators would assess their OT cybersecurity risk (OT = hardware and software that monitor and control equipment; not AI) | 02, 03, 07 |
 | C13 OT hardware and software into the SEMS integrity rules | 03 |
 | C14 develop, implement and routinely exercise cyberattack response procedures | 03 |
 | C15 64 active operators assumed | 04, 06 |
@@ -163,8 +163,8 @@ Per-frame craft checks (plan.md standing weakness): (1) the largest object is bu
 2. **COPY**
 - title `Four numbers from Interior's own rule`, 37 chars
 - guard `Each panel is its own whole. Don't add them.`
-- legend `A to C, one window is 1%. D, one window per operator.` [design]
-- panel A numeral `27%` and line `of active drilling rigs had a SEMS audit in the past three years` (C20)
+- legend `A to C, one window is 1%. D, one per operator.` [design]
+- panel A numeral `27%` and line `of active drilling rigs had a SEMS audit in three years` (C20)
 - panel B numeral `50%` and line `of active drilling rigs had never been audited` (C20)
 - panel C numeral `15%` and line `the audit coverage requirement the rule describes` (C21)
 - panel D numeral `64` and line `active operators assumed in Interior's analysis` (C15)
@@ -230,7 +230,7 @@ Per-frame craft checks (plan.md standing weakness): (1) the largest object is bu
 - in 1 `One audit clause for exploratory drilling on the Arctic OCS` (C22)
 - in 2 `A record of consultation with ANCSA corporations` (C23)
 - kicker `NOT IN THE RULE`
-- not in `No named Alaska sea, no Alaska project, no count of Alaska operators among the 64` (C15, C22)
+- not in `No named Alaska sea or project, and no Alaska count among the 64` (C15, C22)
 - panel line `64 operators assumed. The rule doesn't say where.` (C15)
 - module legend `ARCTIC OCS` (C22)
 - counter `06 / 07`, site fixture `alaskaaihq.com`
@@ -259,7 +259,7 @@ Per-frame craft checks (plan.md standing weakness): (1) the largest object is bu
 1. **Beat.** One ask about the weak link, with a real date still ahead. Inherits "then who checks?", resolves.
 2. **COPY**
 - ask `If half the rigs were never audited, who checks the cyber assessment?` (C20, C12), 68 chars
-- date line `Comments are due February 22nd, 2027, at regulations.gov, docket BSEE-2026-0331` (C11, C10)
+- date line `Comments are due February 22nd, 2027. Search BSEE-2026-0331 at regulations.gov.` (C11, C10)
 - PROPOSED tag `PROPOSED`
 - wordmark `ALASKA.AI`
 - counter `07 / 07`, site fixture `alaskaaihq.com`

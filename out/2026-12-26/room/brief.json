@@ -1,0 +1,69 @@
+{
+ "producer": "velocity-producer (deck Reel, script stage)",
+ "proposition": "Interior's own proposed offshore safety rule says only 27 percent of active drilling rigs had a SEMS audit in three years and 50 percent were never audited, and it would now require operators to assess the cybersecurity risk of the control hardware and software that runs platform equipment, with comments due February 22nd, 2027.",
+ "viewer": "An Alaskan on LinkedIn or Instagram who works near oil and gas or follows the Arctic, scrolling past, who has never read a Federal Register notice and stops for a number about who checks offshore safety.",
+ "payoff_frame": "The annunciator panel from the open, every window settled (27 gold, the oxide half dark), now with the date line 'Comments due February 22nd, 2027' and 'MMA-2026-0174' stamping onto its nameplate on the last line after a 0.7 s pause, held about 1.5 s, the gold windows flickering back to the frame-0 state for the loop.",
+ "target_runtime_s": 33,
+ "mandatories": [
+  "OPENS MOVING AT FRAME 0: no black frame, no fade from black, no held title or slide, no still under a slow push. The annunciator's windows are already lighting at frame 0, the 27 gold windows first, then the oxide half (50) arriving as the hook line lands. motion_check fails a first second under threshold or a first three seconds that hold.",
+  "Say and show PROPOSED (C10). It is a proposed rule from BSEE and the Marine Minerals Administration at Interior.",
+  "27% and 50% (C20) carry NO YEAR. The 23 between them is never named, numbered or drawn as its own block. Never add or subtract the shares.",
+  "OT is the hardware and software that monitor and control platform equipment (C12, C13). It is NOT AI: the voice says so once (line 4); nothing on screen implies AI.",
+  "C21 (15%) is not in the film; if ever shown, only as 'the audit coverage requirement the rule describes'.",
+  "C17 ($826,311) is never said or shown. 64 operators (C15) is not in the film and never shares a frame with a dollar figure. No cost figures are divided.",
+  "Alaska only by the Arctic OCS exploratory drilling audit clause (C22). No named Alaska sea, project, well, operator count; no map labels; no rig, platform or place drawn as the rule's subject. A coast strip, if any, is code with zero labels.",
+  "Docket is MMA-2026-0174. BSEE-2026-0331 is only the regulations.gov search string, never 'the docket'. Date on screen 'February 22nd, 2027'.",
+  "Art source: the deck's annunciator / OT chassis look (storyboard 'The Annunciator Ledger'), generic hardware with no brand marks, honesty stamp 'ILLUSTRATION. EACH WINDOW IS ONE PERCENT OF RIGS.'",
+  "House rules: no dashes, no colons or semicolons in spoken copy, ordinal dates, can't never cannot, no gap/matters/pattern, no follow or subscribe line."
+ ],
+ "claims": [
+  {
+   "id": "C10",
+   "text": "The rule comes from the Bureau of Safety and Environmental Enforcement and the Marine Minerals Administration at Interior.",
+   "source_url": "https://www.federalregister.gov/documents/full_text/text/2026/12/22/2026-26076.txt",
+   "quote": "AGENCY: Bureau of Safety and Environmental Enforcement (BSEE), Marine Minerals Administration (MMA), Interior."
+  },
+  {
+   "id": "C11",
+   "text": "Comments on the proposed rule are due February 22nd, 2027.",
+   "source_url": "https://www.federalregister.gov/documents/full_text/text/2026/12/22/2026-26076.txt",
+   "quote": "Send your comments on this proposed rule to MMA on or before February 22, 2027."
+  },
+  {
+   "id": "C12",
+   "text": "The proposal would require offshore operators to assess their operational technology cybersecurity risk.",
+   "source_url": "https://www.federalregister.gov/documents/full_text/text/2026/12/22/2026-26076.txt",
+   "quote": "Require that Operators assess their OT cybersecurity risk."
+  },
+  {
+   "id": "C13",
+   "text": "The mechanical integrity program would cover all assets and processes, including operational technology hardware and software.",
+   "source_url": "https://www.federalregister.gov/documents/full_text/text/2026/12/22/2026-26076.txt",
+   "quote": "all assets and processes (including OT hardware and software)"
+  },
+  {
+   "id": "C20",
+   "text": "The rule says only 27% of active drilling rigs had received a SEMS audit in the past three years, and 50% had never been audited.",
+   "source_url": "https://www.federalregister.gov/documents/full_text/text/2026/12/22/2026-26076.txt",
+   "quote": "only 27% of active drilling rigs had received a SEMS audit in the past 3 years ... 50% of the rigs had never been audited"
+  },
+  {
+   "id": "C22",
+   "text": "The proposal keeps a separate audit provision for exploratory drilling on the Arctic OCS.",
+   "source_url": "https://www.federalregister.gov/documents/full_text/text/2026/12/22/2026-26076.txt",
+   "quote": "For exploratory drilling operations taking place on the Arctic OCS"
+  }
+ ],
+ "fact_check": {
+  "by": "fact-checker (Phase 3 claims, out/2026-12-26/briefs/3-claims-fact-checker-1.md; claims_check.py passed)",
+  "signed": [
+   "C10",
+   "C11",
+   "C12",
+   "C13",
+   "C20",
+   "C22"
+  ],
+  "open_flags": []
+ }
+}

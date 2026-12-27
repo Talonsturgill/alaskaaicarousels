@@ -7,6 +7,13 @@
    "platform": null,
    "detail": "freshness_gate.py candidates REJECT lead: ndaa-senate-cloture-fails 6 days old; the lead must be within 5 days",
    "next": "replace_story"
+  },
+  {
+   "at": "2026-12-27T07:00:01Z",
+   "event": "story_failed",
+   "platform": null,
+   "detail": "continued sweep 2026-12-27 found no further fresh Alaska AI story; Upward Bound FY2027 notice rejected as stale (Grants.gov posting Dec 16th)",
+   "next": "replace_story"
   }
  ]
 }

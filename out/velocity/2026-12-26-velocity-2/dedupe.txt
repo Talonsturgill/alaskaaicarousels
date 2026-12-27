@@ -1,0 +1,162 @@
+dedupe_check: candidate vs ledger/topics.json, window 30 days ending 2026-12-27
+candidate fingerprint: 11270, 23rd, act, adds, agriculture, bill, december, department, digital, extension, fairbanks, farm, food, grant, grants, host, hubs, land, lets, like, national, precision, purpose, research, schools, security, signed, uaf, university, usda
+
+  [SOFT OVERLAP] No.144 2026-12-25 (0.12 radians)
+    topic: A seismic deployment near Fairbanks (Journal of Vibration and Acoustics, DOI 10.1002/jova.70011, published online December 20th): about 15 m
+    shared entities: university of alaska fairbanks
+    token jaccard: 0.031
+
+  [SOFT OVERLAP] No.138 2026-12-15 (Houston land withdrawn. North Slope lease on hold.)
+    topic: UPDATE of No.120: AIDEA Resolution G26-17 (December 15th) withdraws the authority's original and revised application for about 19,500 acres 
+    shared keywords: land
+    token jaccard: 0.029
+
+  [SOFT OVERLAP] No.141 2026-12-23 (About 12 percent error.)
+    topic: NOAA Fisheries' Alaska Fisheries Science Center (December 22nd feature) describes a deep learning model that reads Gulf of Alaska seabed typ
+    shared keywords: precision
+    token jaccard: 0.018
+
+  soft overlaps only; confirm by eye that the angle/entities are genuinely distinct.
+
+  EARLIER COVERAGE, 31 to 120 days back (ledger/topics.json _spec: 90-day repeat rule, 120-day matching scan):
+
+  [SOFT OVERLAP, 91 to 120 days, matching scan only] No.45 2026-08-30, 119 days ago (Eight Machines, One Sheet)
+    topic: Alaska's Rural Health Transformation Program award list at 185 projects and $181,871,366, parsed out of the state's own Notice of Intent to 
+    shared entities: university of alaska fairbanks
+    token jaccard: 0.038
+
+  [SOFT OVERLAP, 91 to 120 days, matching scan only] No.44 2026-08-29, 120 days ago (Written Before the Water)
+    topic: The Woods Hole / Oregon State / UAF Chukchi Sea acoustic glider (Unit 595, deployed July 24th, 2026), its published eight-class call library
+    shared entities: university of alaska fairbanks
+    token jaccard: 0.033
+
+  [SOFT OVERLAP, inside the 90-day repeat rule] No.82 2026-10-09, 79 days ago (Alaska's newest rare-earth AI won't hunt for ore. It will mind microbes.)
+    topic: NSF's EPSCoR smart bio-refinery award: UAA leads (2614749, $3,824,575, PI Brandon Briggs) with UAF (2614751, $913,037, Srijan Aggarwal) and 
+    shared entities: university of alaska fairbanks
+    shared keywords: digital
+    token jaccard: 0.032
+
+  [SOFT OVERLAP, inside the 90-day repeat rule] No.109 2026-11-08, 49 days ago (Who drafted UA's AI statement?)
+    topic: The University of Alaska Board of Regents' system AI statement, "AI Engaged" (6 guiding principles, 4 investment priorities, 5 system-wide e
+    shared entities: university of alaska fairbanks
+    token jaccard: 0.03
+
+  [SOFT OVERLAP, inside the 90-day repeat rule] No.75 2026-10-02, 86 days ago (Alaska's SNAP Bill Reads a Year That Opened Thursday)
+    topic: Public Law 119-21's SNAP cost shift reached Alaska on October 1st: the federal share of SNAP administration fell from 50 to 25 percent in fi
+    shared entities: food
+    token jaccard: 0.029
+
+  [SOFT OVERLAP, inside the 90-day repeat rule] No.116 2026-11-15, 42 days ago ()
+    topic: UPDATE of No.109: University of Alaska regents postponed the vote on AI Engaged, the four-page system AI statement of intent, to February an
+    shared entities: university of alaska fairbanks
+    token jaccard: 0.028
+
+  [SOFT OVERLAP, 91 to 120 days, matching scan only] No.63 2026-09-19, 99 days ago (Utqiagvik Observers and an Arctic Ocean Model)
+    topic: Hauri et al. published "Indigenous Knowledge and observations improve Arctic Ocean model skill and relevance" in Communications Earth and En
+    shared entities: university of alaska fairbanks
+    token jaccard: 0.024
+
+  [SOFT OVERLAP, 91 to 120 days, matching scan only] No.67 2026-09-24, 94 days ago (Tested at Nenana. Awarded in New York. Next stop unnamed.)
+    topic: XPRIZE Wildfire's autonomous track was examined in June 2026 at Nenana, Alaska, with the finalists flying from Nenana Municipal Airport, UAF
+    shared entities: university of alaska fairbanks
+    token jaccard: 0.024
+
+  [SOFT OVERLAP, 91 to 120 days, matching scan only] No.53 2026-09-07, 111 days ago (A Comma Hides $20,632,119.41)
+    topic: Two FPDS-NG contract searches filtered identically to vendors with an Alaska address, differing only in the phrase searched, return 24 recor
+    shared entities: university of alaska fairbanks
+    token jaccard: 0.02
+
+  [SOFT OVERLAP, 91 to 120 days, matching scan only] No.59 2026-09-14, 104 days ago (The Plan Got $250,000. The Aircraft Got More.)
+    topic: Alaska's Rural Health Transformation Program awarded Ryan Air $4,171,115 on September 4th, row BP1-IA-284, category IMPLEMENTATION, to deplo
+    shared entities: university of alaska fairbanks
+    token jaccard: 0.018
+
+  [SOFT OVERLAP, 91 to 120 days, matching scan only] No.62 2026-09-18, 100 days ago (Out of Nenana and Back, With the Finding Pending)
+    topic: On August 19th ACUASI, part of the University of Alaska Fairbanks, flew a Windracers ULTRA 1,000 kilometres out of Nenana Municipal Airport 
+    shared entities: university of alaska fairbanks
+    token jaccard: 0.015
+
+  [SOFT OVERLAP, inside the 90-day repeat rule] No.81 2026-10-08, 80 days ago (829 Acres, 20 Years, and a Notice That Named No Tenant)
+    topic: The University of Alaska leased 829.34 acres at Port MacKenzie (four parcels in T14N R4W, Seward Meridian) to Terra Energy for 20 years, sig
+    shared keywords: land
+    token jaccard: 0.034
+
+  [SOFT OVERLAP, inside the 90-day repeat rule] No.120 2026-11-20, 37 days ago (Two land rights decided. One still open.)
+    topic: UPDATE of No.111 and No.112: three DNR land files in the outgoing administration's last weeks. Decided: the 50-year North Slope data center 
+    shared keywords: land
+    token jaccard: 0.033
+
+  [SOFT OVERLAP, inside the 90-day repeat rule] No.122 2026-11-22, 35 days ago (Alaska's AI budget order changes hands December 7th.)
+    topic: Administrative Order 359, signed by Gov. Mike Dunleavy on August 4th, 2025: an annual Government Efficiency Review of every executive branch
+    shared keywords: grants
+    token jaccard: 0.031
+
+  [SOFT OVERLAP, inside the 90-day repeat rule] No.85 2026-10-12, 76 days ago (57 of 112 said outlaw large AI data centers in Mat-Su.)
+    topic: The Mat-Su Sentinel's Flip the Script State Edition candidate forum at the Glenn Massey Theater in Palmer on October 4th: about 200 resident
+    shared keywords: bill, land
+    token jaccard: 0.027
+
+  [SOFT OVERLAP, inside the 90-day repeat rule] No.124 2026-11-25, 32 days ago (A $311 million line. Two ends. No named data center.)
+    topic: UPDATE of No.81 (October 8th) and the AIDEA Houston thread (No.111, No.120). The Alaska Railroad's board gave final approval in the week of 
+    shared keywords: extension, grant
+    token jaccard: 0.025
+
+  [SOFT OVERLAP, inside the 90-day repeat rule] No.108 2026-11-07, 50 days ago (A data center, sized like an 800-seat venue.)
+    topic: Fairbanks North Star Borough Ordinance 2026-42, a pause on land use permits for large-scale data centers through December 31st, 2027, goes t
+    shared keywords: land
+    token jaccard: 0.024
+
+  [SOFT OVERLAP, inside the 90-day repeat rule] No.117 2026-11-17, 40 days ago (On the Naknek, the newest salmon counter listens.)
+    topic: UPDATE of No.2 and No.77: BBRSDA announced a $188,268 NFWF award (National Fisherman, November 13th) for an automated sonar near King Salmon
+    shared keywords: grant
+    token jaccard: 0.024
+
+  [SOFT OVERLAP, inside the 90-day repeat rule] No.104 2026-11-03, 54 days ago (Pause. Never hyperscale. Believer. Embrace.)
+    topic: Alaska's November 3rd governor's race as the state's one statewide vote on data centers: four candidates, three answers in their own words (
+    shared keywords: bill
+    token jaccard: 0.023
+
+  [SOFT OVERLAP, 91 to 120 days, matching scan only] No.68 2026-09-25, 93 days ago (Six Data Center Sites. Two Answer to Juneau.)
+    topic: Six sites are in play for data centers in Alaska, and the November 3rd governor ballot could reach two of them, if their decisions are still
+    shared keywords: land
+    token jaccard: 0.022
+
+  [SOFT OVERLAP, inside the 90-day repeat rule] No.80 2026-10-07, 81 days ago (Alaska's second wire has a passenger list.)
+    topic: The Energy Department announced on October 5th its intent to put up to $150 million in Defense Production Act money into AEA's Beluga to Hea
+    shared keywords: land
+    token jaccard: 0.021
+
+  [SOFT OVERLAP, inside the 90-day repeat rule] No.111 2026-11-10, 47 days ago (6,800 acres, down from 19,500.)
+    topic: Alaska DNR's Final Finding and Decision on ADL 234762, signed by Commissioner John Crowther on November 10th: about 6,800 acres two miles no
+    shared keywords: land
+    token jaccard: 0.021
+
+  [SOFT OVERLAP, inside the 90-day repeat rule] No.88 2026-10-16, 72 days ago ("The Governor's office has not given us permission to attend.")
+    topic: Senate Resources voted on October 14th to subpoena Natural Resources Commissioner John Crowther, who will appear October 26th at 10 a.m. at 
+    shared keywords: land
+    token jaccard: 0.018
+
+  [SOFT OVERLAP, inside the 90-day repeat rule] No.97 2026-10-27, 61 days ago (The decision could beat December 7th. The handoff likely won't.)
+    topic: UPDATE of No.88 (October 16th) on the AIDEA Houston land transfer, ADL 234762, about 19,950 acres two miles north of Houston. Two new develo
+    shared keywords: land
+    token jaccard: 0.018
+
+  [SOFT OVERLAP, inside the 90-day repeat rule] No.113 2026-11-12, 45 days ago ()
+    topic: Alaska Data Corporation and InvestNorth, announced by Gov. Dunleavy on November 9th: an AIDEA subsidiary meant to facilitate distributed dat
+    shared keywords: digital
+    token jaccard: 0.014
+
+  [SOFT OVERLAP, 91 to 120 days, matching scan only] No.47 2026-09-01, 117 days ago (Fairbanks Wrote One Line Twice)
+    topic: The Fairbanks North Star Borough Assembly adopted Resolution 2026-25 on August 27th, 2026, its 2027 legislative priorities. The list carries
+    shared keywords: land
+    token jaccard: 0.013
+
+  [SOFT OVERLAP, 91 to 120 days, matching scan only] No.50 2026-09-04, 114 days ago (The state's own words go this far and stop.)
+    topic: Alaska DNR proposes to convey about 19,950 acres of state land two miles north of Houston in the Mat-Su Borough to AIDEA under a noncompetit
+    shared keywords: land
+    token jaccard: 0.013
+
+==========================================================================
+  STRONGEST MATCH: No.144 2026-12-25 (2 days ago) -- SOFT OVERLAP -- 1 shared entity, jaccard 0.031
+  >> READ THIS ENTRY IN FULL before the directors room. Do NOT `tail` this output.
+==========================================================================

@@ -33,3 +33,6 @@ Never draw a dead whale graphically; a map of Alaska places only from assets/geo
 Voice mode: false (standard voice). Format: illustrated film (a field report with a photo becoming a
 point on an Alaska map, linked to nearby similar reports by space, time and meaning).
 Alert: none (no date ahead).
+
+story_guard.py check re-run 2026-12-27 (phase4_6b runner): verdict CLEAR on all 10 platforms
+(out/velocity/2026-12-26-velocity-1/story_guard.txt).

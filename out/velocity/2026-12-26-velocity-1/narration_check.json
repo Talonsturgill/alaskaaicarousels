@@ -1,0 +1,26 @@
+{"by":"fact-checker","verdict":"fix",
+ "lines":[
+  {"n":1,"ok":false,"claims":["C01","C04","C10","C11","C12","C13"],
+   "problem":"'Alaska researchers aimed AI' makes Alaska the subject. Only 2 of 7 listed authors are at ANTHC (C12, a derived count), and 4 are at Arizona State with 1 at Woodwell (C13), so the line turns the majority into a side team. 'Wildlife and land reports' is the producer's framing. The source says 'unusual environmental events' (story line, C08), and its only example is a dead whale (C09). Hook options 2 and 3 use the same 'wildlife and land' framing, and option 2 makes the same Alaska-led overstatement, so don't swap either one in.",
+   "replacement":"December 22nd, Arizona and Alaska researchers aimed AI at reports of unusual environmental events."},
+  {"n":2,"ok":true,"claims":["C10","C11","C12","C13"],
+   "problem":"","replacement":""},
+  {"n":3,"ok":false,"claims":["C09"],
+   "problem":"C09 is an illustrative example in the abstract, not an actual report. Its notes say don't present it as a specific event. 'Example report is from Alaska' reads as if a real report came from Alaska.",
+   "replacement":"Yet the paper's own example is set in Alaska, a dead whale washed ashore."},
+  {"n":4,"ok":false,"claims":["C03","C05","C06"],
+   "problem":"'Place and time' is supported: the name 'Adaptive Spatial and Temporal Re-ranking Algorithm' is verbatim (C06), and so is 'Spatiotemporal' in the title (C03). But 'it fuses ... then reranks' presents one pipeline. The claims describe two separate methods, CAMERA (C05) and ASTRA (C06), and no claim says one feeds the other.",
+   "replacement":"One method fuses a report's text and images, another reranks matches by place and time."},
+  {"n":5,"ok":true,"claims":["C07"],
+   "problem":"","replacement":""},
+  {"n":6,"ok":true,"claims":["C08","C18"],
+   "problem":"","replacement":""}
+ ],
+ "captions":[
+  {"n":"document_title","ok":false,"claims":["C04","C12"],
+   "problem":"Same as line 1. 'Alaska researchers' overstates 2 of 7 authors, and 'wildlife and land' is not the source's framing ('unusual environmental events'). copy.json has no per-platform captions, only document_title and deck_summary_line, so those two fields are what was judged.",
+   "replacement":"2 Alaska co-authors on a paper aiming AI at environmental event reports"},
+  {"n":"deck_summary_line","ok":true,"claims":["C01","C04","C05","C08","C12","C18"],
+   "problem":"","replacement":""}
+ ]
+}

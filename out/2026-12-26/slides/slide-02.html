@@ -1,0 +1,150 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#0A141E}
+#gl{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:1}
+#grain{position:absolute;inset:0;z-index:2;mix-blend-mode:overlay;opacity:.05;pointer-events:none}
+svg#ink{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:3}
+.c{position:absolute;z-index:4}
+.m{font-family:"JetBrains Mono",monospace;font-weight:500}
+#count{right:80px;top:70px;font-size:28px;line-height:28px;color:#8C99A3}
+#site{left:80px;top:1282px;font-size:20px;line-height:20px;color:#46545F}
+#head{left:80px;top:100px;width:900px;height:190px;font-family:"Unbounded",sans-serif;font-weight:600;font-size:72px;line-height:1.02;letter-spacing:-0.02em;color:#F4F8FF}
+#body{left:80px;top:318px;width:900px;font-family:"Manrope",sans-serif;font-weight:500;font-size:32px;line-height:1.38;color:#F4F8FF}
+.num{font-family:"Unbounded",sans-serif;font-weight:600;font-size:44px;line-height:44px;font-variant-numeric:tabular-nums lining-nums}
+.cap{font-family:"Manrope",sans-serif;font-weight:650;font-size:22px;line-height:1.22;letter-spacing:0.08em;text-transform:uppercase;color:#F4F8FF;width:250px}
+#gnum{left:80px;color:#FFC72C}
+#onum{left:80px;color:#D9542A}
+#gcap,#ocap{left:80px}
+#tagtxt{font-family:"Manrope",sans-serif;font-weight:700;font-size:16px;line-height:16px;letter-spacing:0.06em;color:#2A2A24;transform-origin:0 0;white-space:nowrap}
+</style></head>
+<body data-ink='[{"hex":"#FFC72C","means":"audited in the past three years","state":"present"},{"hex":"#D9542A","means":"never audited","state":"present"}]'>
+<canvas id="gl" width="2160" height="2700"></canvas>
+<div id="grain"></div>
+<svg id="ink" viewBox="0 0 1080 1350"></svg>
+<div class="c" id="head">50% had never been audited at all</div>
+<div class="c" id="body">Interior's own proposed rule, published December 22nd, carries both numbers. It would require offshore operators to assess their operational technology cybersecurity risk, the hardware and software that monitor and control platform equipment.</div>
+<div class="c num" id="gnum">27%</div>
+<div class="c cap" id="gcap">Audited in the past three years</div>
+<div class="c num" id="onum">50%</div>
+<div class="c cap" id="ocap">Never audited</div>
+<div class="c" id="tagtxt" data-decorative>PROPOSED</div>
+<div class="c m" id="count">02 / 07</div>
+<div class="c m" id="site" data-decorative>alaskaaihq.com</div>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/aktype.js"></script>
+<script src="@@ASSETS@@/js/akpost.js"></script>
+<script src="@@ASSETS@@/js/akannunciator.js"></script>
+<script type="module">
+/* SLIDE 02. One alarm later: the same panel trucked out to a 54 px pitch (the camera's
+ * world-per-pixel is 66 / 54), the 27 gold kept, the bottom 50 lit oxide in reverse row-major
+ * from the bottom right, and the 23 between them unlit and unnamed. */
+const K = 66 / 54, SEED = AKANN.SEED + 2;
+const hold = { state: AKANN.states(100, { gold: 27, oxide: 50 }) };
+window.renderReady = (async () => {
+  await document.fonts.ready;
+  AK.fitText(document.getElementById('head'), { min: 64, max: 76, maxLines: 3 });
+  AK.fitText(document.getElementById('body'), { min: 30, max: 32, maxLines: 5 });
+  AK.grainOn(document.getElementById('grain'), { size: 280, strength: 46, seed: SEED });
+  const canvasEl = document.getElementById('gl'), g2 = canvasEl.getContext('2d');
+  const THREE = await import('@@ASSETS@@/js/three.module.min.js');
+  const AKT = (await import('@@ASSETS@@/js/akthree.js')).init(THREE);
+  await new Promise(r => setTimeout(r, 0));
+  let geo = null;
+  if (AKT.webglOK()) geo = await scene();
+  if (!geo) geo = flatPanel();
+  g2.setTransform(2, 0, 0, 2, 0, 0);
+  AKPOST.reserve(g2, [[80, 1282, 170, 20]], { color: '#1A252E', feather: 6, strength: 0.45 });
+  if (geo.gl) {
+    AKPOST.grade(g2, { w: 1080, h: 1350, exposure: 0.0, saturation: 1.02, contrast: 1.06, lift: [0.006, 0.010, 0.016],
+      gain: [1.01, 1.0, 0.995], vignette: 0.16, bloom: { threshold: 0.78, strength: 0.22, radius: 6 },
+      grain: { amount: 0.04, size: 1, seed: SEED }, dither: true });
+    AKPOST.holdInk(g2, { hex: '#FFC72C', rect: [390, 610, 560, 190] });
+  }
+  labels(geo);
+  return true;
+
+  async function scene() {
+    const R = AKT.setup(canvasEl, { w: 1080, h: 1350, exposure: 1.0, supersample: 3, bg: AKANN.PAL.base });
+    const V = AKANN.three(THREE, AKT);
+    const cam = V.camera(R, { scale: K, wx: 135, wz: 175, sx: 670, sy: 890 });
+    AKT.environment(R, { intensity: 0.7 });
+    R.scene.environmentRotation.set(-Math.PI / 2, 0, 0);
+    const M = V.materials();
+    V.lights(R, { key: 2.4, target: [100, 0, 300], ambient: 0.4, shadowSize: 1100 });
+    V.face(R, M);
+    const pan = V.panel(R, M, { cx: 135, cz: 175, cols: 10, rows: 10, pitch: 66, lens: 54, state: hold.state, pad: 24, proud: 24 });
+    const gri = V.grille(R, M, { x: -80, z: 563, w: 188, h: 36, pitch: 7, hole: 1.7 });
+    const caps = [280, 360, 440].map((x, i) => V.button(R, M, { x, z: 563, r: 24, cap: 17, proud: 18, mat: i === 0 ? M.capTest : M.cap }));
+    V.desk(R, M, { zHinge: 587, len: 500 });
+    /* the tag has swung 6 degrees on its wire since the cover */
+    const tag = V.tag(R, M, { x: 156, z: 566, w: 150, h: 40, angle: -0.105, lift: 5, anchor: [257, 7, 568] });
+    /* emissive spill: the oxide rows are the frame's brightest mass and warm the lower bezel
+     * lip and the desk, one light per lit row scaled by that row's count; gold warms the top */
+    for (let row = 5; row < 10; row++) V.spill(R, { color: '#E8724A', i: 70, x: 135, y: 60, z: 175 - 297 + row * 66, dist: 620 });
+    V.spill(R, { color: '#FFC27A', i: 200, x: 60, y: 70, z: -60, dist: 520 });
+    AKT.contactShadow(R, pan.bezel, { y: 0, height: 26, blur: 3.0, darkness: 1.25, opacity: 0.8 });
+    caps.forEach(b => AKT.contactShadow(R, b.collar, { y: 0, height: 9, blur: 2.2, darkness: 1.3, opacity: 0.85 }));
+    AKT.contactShadow(R, gri.group, { y: 0, height: 9, blur: 2.4, darkness: 1.2, opacity: 0.8 });
+    const shot = await AKT.snapshot(R);
+    if (!shot.ok) return null;
+    const P = (x, y, z) => { const p = AKT.projectPoint(R, x, y, z); return [+p.x.toFixed(1), +p.y.toFixed(1)]; };
+    const lens = pan.lenses.map(l => ({ at: P(l.x, l.y, l.z), state: l.state }));
+    const gridL = cam.toScreen(135 - 330, 0)[0];
+    const bz = AKT.screenBox(R, pan.bezel), tb = AKT.screenBox(R, tag.card);
+    const tc = tag.corners.map(c => P(...c));
+    return { gl: true, lens, gridL, bezel: [bz.x, bz.y, bz.w, bz.h].map(Math.round),
+             tagBox: [tb.x, tb.y, tb.w, tb.h].map(Math.round), tagCorners: tc, rowY: r => cam.toScreen(0, 175 - 330 + 33 + r * 66)[1] };
+  }
+
+  function flatPanel() {
+    g2.setTransform(2, 0, 0, 2, 0, 0);
+    g2.fillStyle = '#1B2731'; g2.fillRect(0, 0, 1080, 1350);
+    const out = AKANN.panel2d(g2, { x: 400, y: 620, cols: 10, rows: 10, pitch: 54, lens: 44, state: hold.state, pad: 20 });
+    return { gl: false, lens: out.centres.map((c, i) => ({ at: c, state: hold.state[i] })), gridL: 400,
+             bezel: out.bezel, tagBox: [600, 1196, 116, 34], tagCorners: [[600, 1230], [716, 1230], [716, 1196], [600, 1196]],
+             rowY: r => 620 + 27 + r * 54 };
+  }
+
+  function labels(G) {
+    /* each label is set left of the bezel on plain console steel, its numeral and caps line
+     * centred on the block it names, and its 45 degree tick lands on the grid's left edge */
+    const gy = G.rowY(1), oy = G.rowY(7.5);
+    const place = (n, c, cy) => {
+      const nEl = document.getElementById(n), cEl = document.getElementById(c);
+      const h = 44 + 8 + cEl.getBoundingClientRect().height, top = cy - h / 2;
+      nEl.style.top = top.toFixed(1) + 'px'; cEl.style.top = (top + 52).toFixed(1) + 'px';
+      return { top, mid: top + 22, right: 80 + nEl.getBoundingClientRect().width };
+    };
+    const a = place('gnum', 'gcap', gy), b = place('onum', 'ocap', oy);
+    const svg = document.getElementById('ink'), NS = 'http://www.w3.org/2000/svg', leaders = [];
+    [[a, '27%', 'the gold block, audited in the past three years', 0], [b, '50%', 'the oxide block, never audited', 1]].forEach(([L, lab, what, k]) => {
+      /* a level run from the numeral, then the 45 degree tick down onto the grid edge */
+      const from = [L.right + 14, L.mid];
+      const tx = G.gridL - 2, knee = [tx - 22, from[1]], to = [tx, from[1] + 22];
+      const line = document.createElementNS(NS, 'path');
+      line.setAttribute('d', `M${from[0].toFixed(1)} ${from[1].toFixed(1)} L${knee[0].toFixed(1)} ${knee[1].toFixed(1)} L${to[0].toFixed(1)} ${to[1].toFixed(1)}`);
+      line.setAttribute('stroke', '#8C99A3'); line.setAttribute('stroke-width', '1.5'); line.setAttribute('stroke-linecap', 'butt'); line.setAttribute('fill', 'none');
+      svg.appendChild(line);
+      leaders.push({ target: what, at: [G.gridL, +to[1].toFixed(1)], to: [+to[0].toFixed(1), +to[1].toFixed(1)], from: [+from[0].toFixed(1), +from[1].toFixed(1)], label: lab });
+    });
+    window.__akLeaders = leaders;
+    /* the tag's label rides the card */
+    const t = document.getElementById('tagtxt'), c = G.tagCorners;
+    const ang = Math.atan2(c[1][1] - c[0][1], c[1][0] - c[0][0]), ux = Math.cos(ang), uy = Math.sin(ang);
+    const hgt = Math.hypot(c[3][0] - c[0][0], c[3][1] - c[0][1]);
+    t.style.left = (c[3][0] + ux * 10 - uy * (hgt - 16) / 2).toFixed(1) + 'px';
+    t.style.top = (c[3][1] + uy * 10 + ux * (hgt - 16) / 2).toFixed(1) + 'px';
+    t.style.transform = `rotate(${(ang * 180 / Math.PI).toFixed(2)}deg)`;
+    const gold = G.lens.filter(l => l.state === 'gold').map(l => l.at), ox = G.lens.filter(l => l.state === 'oxide').map(l => l.at);
+    window.__akAssert = [
+      { what: '27 gold windows, audited in the past three years', expect: 27, points: gold, unit: 'marks' },
+      { what: '50 oxide windows, never audited, exactly the bottom five rows', expect: 50, points: ox, unit: 'marks' },
+      { what: '23 unlit windows between the two shares, unnamed', expect: 23, points: G.lens.filter(l => l.state === 'off').map(l => l.at), unit: 'marks' }];
+    window.__akMotifs = [
+      { what: 'the annunciator, 27 gold and 50 oxide of 100', rect: G.bezel },
+      { what: 'the PROPOSED tag, swung on its wire', rect: G.tagBox }];
+  }
+})();
+</script></body></html>

@@ -1,0 +1,5 @@
+STATUS: SPAWN
+SPAWN: velocity-producer /home/user/alaskaaicarousels/out/2026-12-26/briefs/6-6-velocity-producer-1.md
+AFTER: deck Reel room after the SCRIPT stage, reads out/2026-12-26/room/handoff.md and out/2026-12-26/narration.json (fact-checker signs it next); Phase 6 is DONE, Phase 7 art runs on out/2026-12-26/copy.json
+FILES: out/2026-12-26/copy.json, caption_report.json, storyboard.md (4 copy strings + C12 index row), p6/{build_copy.py,sync_storyboard.py,caption_check_copy.txt}, briefs/6-6-velocity-producer-1.md, HANDOFF.md
+NOTE: copy.json released; caption_check --copy PASS (883, hook 100), plan_drift PASS. Slide 07 now says "Search BSEE-2026-0331 at regulations.gov." out/ is gitignored, nothing to commit.

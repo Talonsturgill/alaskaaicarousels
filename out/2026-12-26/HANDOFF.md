@@ -92,3 +92,17 @@
 - LOCKED: out/2026-12-26/caption.txt (= post_copy), caption_room/final.md (caption, deck summary line, instagram_caption, caption_meta, claims). Deck summary line in lint/deck_summary-3.txt.
 - Copywriter brief: briefs/6-4-copywriter-1.md. Main session saves its JSON verbatim to out/2026-12-26/copywriter.json.
 - Next runner: Phase 6 steps 5 and 6, build copy.json from copywriter.json + final.md, style_lint first_comment, caption_check --copy LAST; then the deck Reel producer brief (room waits on released copy).
+## Phase 4.6 edition 1 (2026-12-26-velocity-1), Phase 2 claims to the script producer: SPAWN
+- claims_check PASS 18/18 on $VW/out/velocity/2026-12-26-velocity-1/claims.json. Lead fact read myself at OpenAlex (published 2026-12-22, ACM TSAS, 7 authors, 2 ANTHC, abstract phrases present); Crossref answered 429.
+- story_guard.py check rerun: CLEAR on all 10 platforms (saved to the edition's story_guard.txt). The 502 open item is closed for edition 1.
+- Room opened: director_room.py init 2026-12-26-velocity-1 --lane velocity -> $VW/out/2026-12-26-velocity-1/room, cap 3, next brief.json.
+- Script producer brief: out/2026-12-26/briefs/4.6-p3-velocity-producer-1.md (fact-checker limits: research framework, never "ANTHC's LEO Network", "the authors report", 2 of 7 derived, no accuracy/report counts; pick's "who" line killed).
+- Next: after the script producer, a fact-checker signs narration.json (fact_check by/lines_sha256), then ONE build producer. Checkpoint saved.
+## Phase 6 steps 5 and 6 + deck Reel producer brief (phase6d runner): SPAWN
+- LOCKED out/2026-12-26/copy.json (built by p6/build_copy.py): post_copy = caption.txt byte for byte (883, hook 100), 7 slides with lines/claim_ids, voice false, caption_meta, search_title/description, aftercare list.
+- Applied copywriter's 3 slide corrections (06 not-in item, 04 panel A line, 04 legend) + note 4 on 07: date line now "Comments are due February 22nd, 2027. Search BSEE-2026-0331 at regulations.gov." (docket stays MMA-2026-0174, first comment already right). Logged as 4th slide_copy_corrections row.
+- storyboard.md synced to the same 4 strings; C12 index row now lists 07 (plan_drift_check PASS, 0 drifts). Slide 02 HTML untouched by these edits.
+- style_lint clean on first_comment, document_title, search_title, search_description, instagram_caption, deck_summary_line. caption_check --ledger --deck-summary --copy run LAST: PASS 883 chars, hook 100 -> caption_report.json (log p6/caption_check_copy.txt).
+- OPEN: slide 04 stays about 58 words (declared exception per copywriter note 5). weighted_total and editor_notes_for_email are added to copy.json later (Phase 8/11).
+- Deck Reel room (out/2026-12-26/room, round brief, cap 3): producer SCRIPT brief briefs/6-6-velocity-producer-1.md, frame-0 motion mandatory, 0 Gemini takes spent.
+- Next runner: Phase 7 art continues on copy.json; after the producer, a fact-checker signs out/2026-12-26/narration.json, then a NEW build producer.

@@ -1,0 +1,55 @@
+{
+ "payoff_frame": "The annunciator panel from the open, every window settled (27 gold, the oxide half dark), now with the date line 'Comments due February 22nd, 2027' and 'MMA-2026-0174' stamping onto its nameplate on the last line after a 0.7 s pause, held about 1.5 s, the gold windows flickering back to the frame-0 state for the loop.",
+ "beats": [
+  {
+   "n": 1,
+   "summary": "From frame 0 the annunciator's windows are already lighting, 27 gold windows for the rigs audited in three years, as the hook line lands.",
+   "traces_to": [
+    "C20"
+   ],
+   "link_to_next": "BUT"
+  },
+  {
+   "n": 2,
+   "summary": "But the oxide half of the panel stays dark, the 50 percent of rigs that had never been audited at all.",
+   "traces_to": [
+    "C20"
+   ],
+   "link_to_next": "THEREFORE"
+  },
+  {
+   "n": 3,
+   "summary": "Now the same proposed rule from BSEE and the Marine Minerals Administration would require operators to assess their operational technology cybersecurity risk.",
+   "traces_to": [
+    "C10",
+    "C12"
+   ],
+   "link_to_next": "THEREFORE"
+  },
+  {
+   "n": 4,
+   "summary": "Which means the control hardware and software behind platform equipment comes into the safety rules, and none of it is AI.",
+   "traces_to": [
+    "C12",
+    "C13"
+   ],
+   "link_to_next": "BUT"
+  },
+  {
+   "n": 5,
+   "summary": "Still, Alaska appears in the rule through one audit clause for exploratory drilling on the Arctic OCS, drawn as an unlabeled coded coast strip.",
+   "traces_to": [
+    "C22"
+   ],
+   "link_to_next": "THEREFORE"
+  },
+  {
+   "n": 6,
+   "summary": "So the next dated step lands on the panel's nameplate, comments to the Marine Minerals Administration by February 22nd, 2027, docket MMA-2026-0174.",
+   "traces_to": [
+    "C11",
+    "C10"
+   ]
+  }
+ ]
+}
