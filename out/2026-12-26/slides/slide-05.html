@@ -11,7 +11,7 @@ canvas#art{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:1}
 #site{left:80px;top:1282px;font-size:20px;line-height:20px;color:#46545F}
 #head{left:80px;top:100px;width:900px;font-family:"Unbounded",sans-serif;font-weight:600;font-size:68px;line-height:1.02;letter-spacing:-0.02em;color:#F4F8FF}
 .pn{font-family:"Unbounded",sans-serif;font-weight:600;font-size:48px;line-height:48px;color:#E8EDF2;text-shadow:-1px -1px 0 rgba(2,6,10,.75),1px 1px 0 rgba(200,214,226,.10);font-variant-numeric:tabular-nums lining-nums;white-space:nowrap}
-.pc{width:380px;font-family:"Manrope",sans-serif;font-weight:650;font-size:20px;line-height:1.25;letter-spacing:0.08em;color:#D3DBE2;text-shadow:-1px -1px 0 rgba(2,6,10,.7),1px 1px 0 rgba(200,214,226,.08)}
+.pc{width:356px;font-family:"Manrope",sans-serif;font-weight:650;font-size:24px;line-height:1.2;letter-spacing:0.06em;color:#D3DBE2;text-shadow:-1px -1px 0 rgba(2,6,10,.7),1px 1px 0 rgba(200,214,226,.08)}
 #guard{left:80px;top:1100px;width:840px;font-family:"Manrope",sans-serif;font-weight:500;font-size:24px;line-height:32px;color:#8C99A3}
 .dg{width:44px;height:70px;text-align:center;font-family:"Manrope",sans-serif;font-weight:700;font-size:52px;line-height:70px;color:#F2F5F7;
   -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.1) 6%,rgba(0,0,0,.62) 24%,#000 40%,#000 58%,rgba(0,0,0,.62) 76%,rgba(0,0,0,.1) 94%);mask-image:linear-gradient(180deg,rgba(0,0,0,.1) 6%,rgba(0,0,0,.62) 24%,#000 40%,#000 58%,rgba(0,0,0,.62) 76%,rgba(0,0,0,.1) 94%)}
@@ -29,10 +29,10 @@ canvas#art{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:1}
 <div class="t dg" data-decorative style="left:543px;top:610px">2</div>
 <div class="t dg" data-decorative style="left:593px;top:610px">7</div>
 <div class="t dg" data-decorative style="left:643px;top:610px">1</div>
-<div class="t pn" id="p1n" style="left:110px;top:958px">4,271</div>
-<div class="t pc" id="p1c" style="left:110px;top:1022px">PAPERWORK HOURS A YEAR</div>
-<div class="t pn" id="p2n" style="left:610px;top:958px">$8,263,110</div>
-<div class="t pc" id="p2c" style="left:610px;top:1022px">ESTIMATED TOTAL, UNDISCOUNTED</div>
+<div class="t pn" id="p1n" style="left:110px;top:950px">4,271</div>
+<div class="t pc" id="p1c" style="left:110px;top:1010px">PAPERWORK HOURS A YEAR</div>
+<div class="t pn" id="p2n" style="left:610px;top:950px">$8,263,110</div>
+<div class="t pc" id="p2c" style="left:610px;top:1010px">ESTIMATED TOTAL, UNDISCOUNTED</div>
 <div class="t" id="guard">Interior's estimates, each set on its own basis.</div>
 <div class="t" id="link">The proposal also has a separate audit clause for Arctic offshore exploratory drilling.</div>
 <div class="t" id="tagtxt" data-decorative>PROPOSED</div>
@@ -299,22 +299,32 @@ window.renderReady = (async () => {
      * the upper left, a dark turn onto the face, and a key pool on the face itself that falls into
      * lee toward the lower right. Orbital finish and the louvre banks sit in that light. */
     const TOP = 1246;
-    const ao = cx.createLinearGradient(0, TOP - 18, 0, TOP); ao.addColorStop(0, 'rgba(0,0,0,0)'); ao.addColorStop(0.7, 'rgba(0,0,0,0.22)'); ao.addColorStop(1, 'rgba(0,0,0,0.55)');
-    cx.fillStyle = ao; cx.fillRect(0, TOP - 18, 1080, 18);
+    /* craft round 5: the cast on the panel above is two-part, a broad soft occlusion over 34 px and
+     * a tight contact core in the corner, both heavier toward the lee at the right */
+    const ao = cx.createLinearGradient(0, TOP - 34, 0, TOP); ao.addColorStop(0, 'rgba(0,0,0,0)'); ao.addColorStop(0.55, 'rgba(0,0,0,0.16)'); ao.addColorStop(0.88, 'rgba(0,0,0,0.42)'); ao.addColorStop(1, 'rgba(0,0,0,0.72)');
+    cx.fillStyle = ao; cx.fillRect(0, TOP - 34, 1080, 34);
+    const aoSeam = cx.createLinearGradient(0, 0, 1080, 0); aoSeam.addColorStop(0, 'rgba(0,0,0,0)'); aoSeam.addColorStop(1, 'rgba(0,0,0,0.22)');
+    cx.fillStyle = aoSeam; cx.fillRect(0, TOP - 20, 1080, 20);
     cx.fillStyle = '#03060A'; cx.fillRect(0, TOP, 1080, 2);
     const cf = cx.createLinearGradient(0, 0, 1080, 0);
     cf.addColorStop(0, '#9DABB6'); cf.addColorStop(0.3, '#7C8A96'); cf.addColorStop(0.7, '#4E5B66'); cf.addColorStop(1, '#36424C');
     cx.fillStyle = cf; cx.fillRect(0, TOP + 2, 1080, 7);
+    /* the specular run on the chamfer: hottest under the key, gone by the middle of the frame */
+    const sp = cx.createLinearGradient(0, 0, 1080, 0); sp.addColorStop(0, 'rgba(246,250,252,0.35)'); sp.addColorStop(0.16, 'rgba(246,250,252,0.85)'); sp.addColorStop(0.45, 'rgba(246,250,252,0.22)'); sp.addColorStop(0.75, 'rgba(246,250,252,0)');
+    cx.fillStyle = sp; cx.fillRect(0, TOP + 3, 1080, 1.6);
     const cfv = cx.createLinearGradient(0, TOP + 2, 0, TOP + 9); cfv.addColorStop(0, 'rgba(240,246,250,0.45)'); cfv.addColorStop(0.3, 'rgba(240,246,250,0.08)'); cfv.addColorStop(1, 'rgba(0,0,0,0.25)');
     cx.fillStyle = cfv; cx.fillRect(0, TOP + 2, 1080, 7);
     cx.fillStyle = 'rgba(4,8,12,0.7)'; cx.fillRect(0, TOP + 9, 1080, 1);
+    /* the cover's own face tone, a step apart from the brushed panel, before the pool lights it */
+    const face = cx.createLinearGradient(0, 0, 1080, 0); face.addColorStop(0, '#24303A'); face.addColorStop(0.5, '#19232C'); face.addColorStop(1, '#111920');
+    cx.fillStyle = face; cx.fillRect(0, TOP + 10, 1080, 1350 - TOP - 10);
     const low = cx.createLinearGradient(0, TOP + 10, 0, 1350); low.addColorStop(0, 'rgba(6,10,14,0.0)'); low.addColorStop(1, 'rgba(6,10,14,0.42)');
     cx.fillStyle = low; cx.fillRect(0, TOP + 10, 1080, 1350 - TOP - 10);
     cx.save(); cx.beginPath(); cx.rect(0, TOP + 10, 1080, 1350 - TOP - 10); cx.clip();
-    cx.save(); cx.translate(250, TOP + 10); cx.scale(1, 0.32);
-    const kp = cx.createRadialGradient(0, 0, 0, 0, 0, 720); kp.addColorStop(0, 'rgba(176,196,212,0.17)'); kp.addColorStop(0.45, 'rgba(176,196,212,0.06)'); kp.addColorStop(1, 'rgba(176,196,212,0)');
-    cx.fillStyle = kp; cx.beginPath(); cx.arc(0, 0, 720, 0, Math.PI * 2); cx.fill(); cx.restore();
-    const lee = cx.createLinearGradient(0, 0, 1080, 0); lee.addColorStop(0, 'rgba(0,0,0,0)'); lee.addColorStop(0.5, 'rgba(0,0,0,0.05)'); lee.addColorStop(1, 'rgba(0,0,0,0.30)');
+    cx.save(); cx.translate(240, TOP + 14); cx.scale(1, 0.26);
+    const kp = cx.createRadialGradient(0, 0, 0, 0, 0, 760); kp.addColorStop(0, 'rgba(176,196,212,0.30)'); kp.addColorStop(0.22, 'rgba(176,196,212,0.17)'); kp.addColorStop(0.5, 'rgba(176,196,212,0.06)'); kp.addColorStop(1, 'rgba(176,196,212,0)');
+    cx.fillStyle = kp; cx.beginPath(); cx.arc(0, 0, 760, 0, Math.PI * 2); cx.fill(); cx.restore();
+    const lee = cx.createLinearGradient(0, 0, 1080, 0); lee.addColorStop(0, 'rgba(0,0,0,0)'); lee.addColorStop(0.45, 'rgba(0,0,0,0.08)'); lee.addColorStop(1, 'rgba(0,0,0,0.42)');
     cx.fillStyle = lee; cx.fillRect(0, TOP + 10, 1080, 1350 - TOP - 10);
     const orb = AK.rng(SEED + 55);
     for (let k = 0; k < 1500; k++) {
