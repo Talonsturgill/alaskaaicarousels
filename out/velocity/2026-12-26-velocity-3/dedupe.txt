@@ -1,0 +1,30 @@
+dedupe_check: candidate vs ledger/topics.json, window 30 days ending 2026-12-27
+candidate fingerprint: 000, 22nd, 25, administration, community, credit, cybersecurity, december, designated, development, dollars, federal, fund, global, grant, grants, income, loan, low, matanuska, national, ncua, pays, projects, qualify, revolving, round, super, three, tongass, union, unions, up, valley
+  no overlap with any in-window entry.
+
+  EARLIER COVERAGE, 31 to 120 days back (ledger/topics.json _spec: 90-day repeat rule, 120-day matching scan):
+
+  [SOFT OVERLAP, inside the 90-day repeat rule] No.91 2026-10-20, 68 days ago (Played Bethel's Yup'ik, the model most often answered across the sea.)
+    topic: Open speech AI barely hears Central Alaskan Yup'ik: a Brandeis AmericasNLP 2026 paper played KYUK's Yup'ik clips (9 videos, 5.1 hours, via t
+    shared keywords: low
+    token jaccard: 0.031
+
+  [SOFT OVERLAP, 91 to 120 days, matching scan only] No.58 2026-09-13, 105 days ago (Alaska's Senate Voted on Who Pays. Its House Didn't.)
+    topic: H.R. 9340, the Ratepayer Protection Act, was reported to the House on September 10th as House Report 119-814 and sits on the Union Calendar 
+    shared keywords: union
+    token jaccard: 0.021
+
+  [SOFT OVERLAP, inside the 90-day repeat rule] No.122 2026-11-22, 35 days ago (Alaska's AI budget order changes hands December 7th.)
+    topic: Administrative Order 359, signed by Gov. Mike Dunleavy on August 4th, 2025: an annual Government Efficiency Review of every executive branch
+    shared keywords: grants
+    token jaccard: 0.018
+
+  [SOFT OVERLAP, inside the 90-day repeat rule] No.109 2026-11-08, 49 days ago (Who drafted UA's AI statement?)
+    topic: The University of Alaska Board of Regents' system AI statement, "AI Engaged" (6 guiding principles, 4 investment priorities, 5 system-wide e
+    shared keywords: credit
+    token jaccard: 0.007
+
+==========================================================================
+  STRONGEST MATCH: No.91 2026-10-20 (68 days ago) -- SOFT OVERLAP -- 0 shared entities, jaccard 0.031
+  >> READ THIS ENTRY IN FULL before the directors room. Do NOT `tail` this output.
+==========================================================================
