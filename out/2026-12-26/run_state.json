@@ -36,7 +36,15 @@
     },
     "claims": "pending",
     "docket": "pending",
-    "gas_watch": "pending",
+    "gas_watch": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-12-26/cron_health.json",
+        "out/2026-12-26/gaswatch_health.json",
+        "out/2026-12-26/site_look/"
+      ],
+      "note": "Live audit, cron audit and pre-docket sign-off done by 3.6 runner; final site build with tonight's docket update and its sign-off re-run belong to the Phase 3.5 runner."
+    },
     "selection": "pending",
     "directors_room": "pending",
     "copy": "pending",
