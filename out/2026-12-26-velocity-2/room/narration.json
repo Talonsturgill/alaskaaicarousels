@@ -4,7 +4,7 @@
   "The law lets 1862 land grant schools host hubs and UAF ties its roots to that year.",
   "Digital farming is one focus for the hubs and it takes in AI and remote sensing.",
   "But the law sets no dollar amount for hubs and any money depends on Congress.",
-  "So for now Alaska's school can only compete for a hub and there is no award."
+  "So for now Alaska's school can only compete for a hub and no money is promised."
  ],
  "hook_options": [
   "December 23rd UAF can compete to host new farm research hubs under the farm bill.",
@@ -26,9 +26,13 @@
  },
  "fact_check": {
   "by": "fact-checker",
-  "lines_sha256": "820924a10e7cb767aac933fc557695864d585431287f0a3ad2658a1b6e728760",
+  "lines_sha256": "a003502d8a1e9e4c86de737c11c9a5139c6a4bb46c5ce2aff0de3024e8ef1d27",
   "open_flags": [],
   "verdict": "pass",
-  "source": "narration_recheck3.json (line 4 fix and optional line 5 applied word for word)"
+  "claims_line5": [
+   "C10",
+   "C12"
+  ],
+  "source": "line5_fix.json (line 5 replaced word for word; lines 1 to 4 unchanged)"
  }
 }

@@ -5,6 +5,7 @@ cd /home/user/velocity-worktree
 B=out/velocity/2026-12-26-velocity-1/build
 V=out/2026-12-26-velocity-1/room/voice_timing.json
 python3 $B/make_plan.py
+python3 $B/set_music.py $B/scene_plan.json
 python3 scripts/scene_plan.py snap $B/scene_plan.json --voice $V --out $B/scene_plan.json | tail -1
 python3 $B/quantize.py $B/scene_plan.json >/dev/null
 python3 scripts/scene_plan.py validate $B/scene_plan.json --voice $V | tail -4

@@ -1,0 +1,10 @@
+{"reviewer": "video-judge", "rounds": 1,
+ "checks": {"story_specific": "pass", "no_slideshow": "pass", "clean_lettering": "pass", "no_generic_people": "pass", "true_geography": "pass", "numbers_match": "pass", "voice_natural": "pass", "captions_earned": "pass", "linkedin_frame": "fail", "polish": "fail"},
+ "notes": {
+  "linkedin_frame": "The brief had no frame from reel_square.mp4 (sha f9c0d198...b6f8), so the square was never seen at feed size. A center crop of f0000.png (y 420 to 1500) would cut the top card row and the AI chip and keep the dim ghost row. Still the square's frame 0 into the index and check it.",
+  "polish": "Every report card in f0000, f0057, f0684, f0753 and f1008 reuses the same three flat landscape thumbnails. In f0152, f0602 and f0871 the lower 40 percent of the frame is empty. f0602 (20.07s) is a bare bar chart. Next to the daily film it reads as an infographic, not illustration. Give each card a distinct drawn subject (never a whale), keep the source cards in view during the CAMERA fuse, and fill the dead space with the scene.",
+  "clean_lettering": "Passes: every word is spelled right (ARIZONA STATE AND WOODWELL, ANCHORAGE, CAMERA, ASTRA, the abstract quote). The small type is scored under T5 in cut_score.json.",
+  "numbers_match": "Passes: the big '7' in f0259.png (8.63s) matches the spoken 'seven' and C12. That frame shows '7 AUTHORS' with no SEVEN AUTHORS label, the wording the room's FACT check refused at the animatic. Confirm the cut carries the fixed label.",
+  "voice_natural": "Passes on the record only: transcript match 0.989, and pronunciation keys exist for Arizona and similar. No audio was in the brief. The slow read (149 wpm, line 1 at 126 wpm) is scored under pace_pause.",
+  "story_specific": "Passes: the paper's real title (f0259), the abstract's e.g. line (f0407), CAMERA and ASTRA (f0602, f0684) and TESTED ON LEO NETWORK DATA (f1008). Nothing on screen or on pin.jpg says ANTHC or LEO uses the system. ANTHC appears only as the pin's affiliation line."
+ }}

@@ -17,7 +17,7 @@ const V3Term: React.FC<Props> = ({film, shot, frame: f}) => {
   const pulse = 1 + 0.03 * Math.sin(f / 4) * eq;
   return (
     <Frame>
-      <Desk f={f} tint="#1b2a50" />
+      <Desk f={f} tint="#3b2d6a" />
       <g transform={camT(lerp(1.04, 0.98, EASE.inOut(t)), 540, 700)}>
         <text x={540} y={340} fontFamily={MONO} fontSize={48} fontWeight={700} fill={DIM} textAnchor="middle">FEDERAL TERM</text>
         <g transform={`translate(0 ${-gapY})`}>

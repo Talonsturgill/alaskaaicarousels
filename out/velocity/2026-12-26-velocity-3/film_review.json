@@ -1,0 +1,26 @@
+{"reviewer": "video-judge", "rounds": 1,
+ "checks": {
+  "story_specific": "pass",
+  "no_slideshow": "pass",
+  "clean_lettering": "fail",
+  "no_generic_people": "pass",
+  "true_geography": "pass",
+  "numbers_match": "pass",
+  "voice_natural": "pass",
+  "captions_earned": "pass",
+  "linkedin_frame": "pass",
+  "polish": "fail"
+ },
+ "notes": {
+  "story_specific": "Every scene draws this story's own things: the Federal Register CDRLF notice (f_05.00), the 2025 vs 2026 initiative names (f_07.00), the notice's three listed examples (f_11.00 to f_15.00), the Feb 26 calendar, a gazetteer map with the three named credit unions (f_25.00) and the SAM/12 CFR bars (f_28.50)",
+  "no_slideshow": "Each shot is staged motion: column fill, card landing, stamp, strike and type-in, gate, tag, page flip, pin drop, columns pushing through. No still under a pan",
+  "clean_lettering": "f_07.00.png: the SAME $25,000 CAP label sits half under the caption box and can't be read. Every frame: the ILLUSTRATION badge is about 16 px cap height, too small at phone size. f_25.00.png: KETCHIKAN and f_28.50.png: TONGASS run past x 900. pin-01.jpg: the column outlines cut through the kicker 'APPLICATIONS CLOSE FEBRUARY 26TH, 2027'",
+  "no_generic_people": "No people drawn",
+  "true_geography": "f_25.00.png: Anchorage pin near (647,697), Palmer about 15 px north-east, Ketchikan at the south tip of the panhandle (948,805). Matches build/map.json, gazetteer via akProject, and geo_check OK",
+  "numbers_match": "$25,000, December 22nd, noon Eastern, February 26th 2027, 11:59 p.m. Eastern, about $3.47 million nationwide expected and 12 CFR part 705 all match claims C03 to C08, C05 and C17, and the narration",
+  "voice_natural": "No proper names are spoken. The transcript heard 'superintelligence' for \"Super Intelligence\" (correct) and 'open' for 'opened' in line 1, read as a d-elision into 'December' that keeps a true meaning. Taken from the transcript, not a listen",
+  "captions_earned": "Captions are short verbatim chunks (T1). The added words are labels the voice leaves out: NOON EASTERN, VOICE RESPONSE, 11:59 P.M. EASTERN, the credit union names",
+  "linkedin_frame": "square_f0.png: UP TO $25,000 over the gold column reads as a still at feed size",
+  "polish": "Fails beside the daily film. f_17.00.png: the gate shows tagged branches stopped behind the bar, which reads as the opposite of the line. f_25.00.png: the MATANUSKA VALLEY / PALMER box covers the north of the Alaska outline (y up to 442), so the state reads cut off. Plus the lettering faults above"
+ }
+}

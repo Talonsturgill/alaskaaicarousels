@@ -1,0 +1,23 @@
+STATUS: DONE 8 step 3 (fix round B, slides 03 + 05) | NEXT 8 step 3 merge of fix rounds A/B/C, then critic_brief + gate_status --sync, re-review
+Self-score after: 03 8.5 (was 6.4 by critic-2), 05 8.6 (was 6.8 by critic-4). qa: 03 0 fails / 1 warn, 05 0 fails / 4 warns (all pre-existing kinds).
+
+SLIDE 03, before -> after per must-fix
+1 body over duct and wires: body 600 px wide, words on the duct, loose wires behind the text -> 540 px, 7 lines, right edge about 620, ends y 1246; wires leave under the blocks and sweep above the text into the duct; wire casts off (they were the "wires from nowhere").
+2 no cast shadow, no lit/lee: groups were added empty so nothing cast; flat lamp -> shadow flags set, soft VSM lamp with decay 1.5: soft cast to the left of the chassis (contact dL 35, declaration re-aimed to [212,760]/[98,760]); CPU face 72 L* top to 47 L* bottom.
+3 decal card faces, knob keyswitch, wires over screws -> 4x2 LED windows with legends (snow/green-grey, no gold), recessed label holders with engraved rules, card feet; brass key at RUN with keyway and three position ticks; wire entries visible, every wire leaves from under its block.
+4 duct navy, empty lower band -> duct lit grey by its own lamp, snap cover pushed back to show wires dropping in; rail lower run with an end stop and 22 feed-through terminals (2 blue), field wires off the bottom edge.
+5 spangle hatch polygons -> jittered-grid Voronoi, feathered 5 px edges, about 3 L*, blurred and mipmapped (anisotropy); no seams in r2c1 or r3c2.
+6 hard seam at y 371 -> a folded steel lip (lit top, front face, own cast); plate and lip edgeShown; qa ground-edge warn gone.
+7 focus-pull step and box reserve -> 11 slices (5 to 11 px steps of depth); reserve replaced by an elliptical plate-shade grade, no edges at 432 px.
+polish: door strip lit lip added; tag thickened (creased); rail and tag creaseNormals; coplanar fails fixed. Kept: focus geometry, brass screws, one gold disc, headline, tag focal.
+
+SLIDE 05, before -> after per must-fix
+1 drum window a flat stroke box, flat drums -> raised chrome bevel modelled in light (lit upper-left slopes, lee lower-right, dark step under the lip, pale lower-right inner wall), AO into the well; each drum dark top and bottom with a key sheen, digit mask stronger; 004271 and the gold tick unchanged.
+2 flange near black, contact dL 4.7 -> #2A3540, 5 mm creased bevel, soft lit rim upper-left and lee lower-right, 2D two-part cast clipped outside the flange: contact dL 8.0 (qa warn gone).
+3 plates read as UI cards -> two-tone 1.5 px bevel (#8C99A3 top/left, #0A141E bottom/right), contact core + (8,10) soft cast, engraved type (inner shadow upper-left), domed screws r 6 (old screw2d filled flat grey: gradient bug fixed).
+4 seam screws flat discs, plain band -> domed screws with cast, 2 px #05090D groove over a 1 px #4A5864 lip, left-to-right lee grade across the band.
+5 headline break -> "About $10,845<br>per company per year,<br>Interior estimates" (no word or number changed). qa still prints a ragged warn ending 'About': it tokenises "$10,845" as no word.
+polish: counter no longer crowds line 1 (line 1 ends near x 610); bevel faceting creased in flatLay.
+
+FILES: out/2026-12-26/slides/slide-03.html, out/2026-12-26/slides/slide-05.html (committed), render/slide-03.png, slide-05.png + crops (final render, --only-exact 3,5), HANDOFF.md appended.
+OPEN: 04 and 06 STALE (akannunciator.js changed by a sibling); 05 also loads it, so re-render 05 if it changes again. Storyboard BUILD RECONCILIATION still describes the old 03 and 05 builds (see HANDOFF).

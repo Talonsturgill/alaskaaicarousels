@@ -1,0 +1,9 @@
+STATUS: SPAWN
+SPAWN: pixel-critic /home/user/alaskaaicarousels/out/2026-12-26/briefs/8-2-pixel-critic-1.md
+SPAWN: pixel-critic /home/user/alaskaaicarousels/out/2026-12-26/briefs/8-2-pixel-critic-2.md
+SPAWN: pixel-critic /home/user/alaskaaicarousels/out/2026-12-26/briefs/8-2-pixel-critic-3.md
+SPAWN: pixel-critic /home/user/alaskaaicarousels/out/2026-12-26/briefs/8-2-pixel-critic-4.md
+SPAWN: pixel-critic /home/user/alaskaaicarousels/out/2026-12-26/briefs/8-2-pixel-critic-5.md
+AFTER: 8 3, reading out/2026-12-26/reviews/pixel-r1-critic-1..5.json
+FILES: out/2026-12-26/slides/slide-01..07.html, assets/js/akannunciator.js (committed), render/, final/, aggregates.json, storyboard.md (BUILD RECONCILIATION + gate block), run_state.json, HANDOFF.md
+NOTE: qa PASS 0 fails; 05 built in akthree not aksdf, 06 has no __akMap (both reconciled). ship_gate FAIL only because the deck is not scored yet.

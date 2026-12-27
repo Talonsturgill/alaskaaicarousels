@@ -2,12 +2,12 @@ import React from 'react';
 import {EASE, clamp01, sec} from '../core';
 import type {Cam, FilmData, NShot} from '../core';
 import type {RScene} from '../World';
-import {BODY, C, DISP, Defs, MONOF, Room, at, lin, stamp, useV145Fonts} from './V145Kit';
+import {BODY, C, DISP, Defs, MONOF, Plotter, Press, Room, at, lin, pressTravel, stamp, useV145Fonts} from './V145Kit';
 
 type Props = {film: FilmData; shot: NShot; frame: number; cam: Cam; scene: RScene};
 
 // s3b: the operator's risk assessment form on a clipboard. A scan line works down it from "assess",
-// the title types on "operational technology", and WOULD BE REQUIRED stamps on "risk".
+// a print head rides its rail and types the title on "operational technology", and a press stamps WOULD BE REQUIRED on "risk".
 const V145Form: React.FC<Props> = ({film, shot, frame}) => {
   useV145Fonts();
   const f = frame;
@@ -23,10 +23,17 @@ const V145Form: React.FC<Props> = ({film, shot, frame}) => {
   const scan = lin(f, tA, 3.0);
   const st = stamp(f, tK);
   const rows = 9;
+  const onL2 = typed > title1.length;
+  const doneT = typed >= title1.length + title2.length;
+  const park = doneT ? EASE.inOut(clamp01((f - (tT + sec(1.25))) / sec(0.3))) : 0;
+  const headX = 230 + (onL2 ? t2.length : t1.length) * 33 + 10 + park * 200;
+  const headDrop = (onL2 ? 176 : 120) - park * 90;
+  const p = pressTravel(f, tK - sec(0.7), tK, 0.3);
+  const face = -200 + (962 - -200) * p;
   return (
     <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{position: 'absolute', left: 0, top: 0}}>
       <Defs />
-      <Room />
+      <Room floor="desk2" f={f} />
       <g transform={`translate(540 660) rotate(${-2.5 + 1.5 * k}) scale(${0.98 + 0.07 * EASE.inOut(k)}) translate(-540 -660)`}>
         {/* clipboard */}
         <rect x={150} y={150} width={780} height={1060} rx={30} fill="#3B3226" filter="url(#v145shadow)" />
@@ -50,12 +57,14 @@ const V145Form: React.FC<Props> = ({film, shot, frame}) => {
         {/* the scan line */}
         <rect x={210} y={490 + scan * rows * 70} width={660} height={6} fill={C.snow} opacity={0.9 * (1 - st.o)} />
         <rect x={210} y={490 + scan * rows * 70 - 40} width={660} height={40} fill={C.snow} opacity={0.12 * (1 - st.o)} />
+        <Plotter y={236} x0={170} x1={910} cx={Math.min(880, headX)} drop={headDrop} pen="#22272B" />
         <g opacity={st.o} transform={`translate(560 880) rotate(-8) scale(${st.s}) translate(-560 -880)`}>
           <rect x={250} y={800} width={620} height={160} rx={14} fill="#E9E6DC" opacity={0.6} />
           <rect x={250} y={800} width={620} height={160} rx={14} fill="none" stroke="#1B3A52" strokeWidth={10} />
           <text x={560} y={870} textAnchor="middle" fontFamily={DISP} fontWeight={750} fontSize={52} letterSpacing={3} fill="#1B3A52">WOULD BE</text>
           <text x={560} y={935} textAnchor="middle" fontFamily={DISP} fontWeight={750} fontSize={52} letterSpacing={3} fill="#1B3A52">REQUIRED</text>
         </g>
+        {f < tK + sec(0.7) ? <Press x={560} face={face} w={560} color="#1B3A52" /> : null}
       </g>
     </svg>
   );

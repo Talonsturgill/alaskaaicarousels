@@ -1,0 +1,854 @@
+{
+ "film_id": "no145-ot-cyber-rule",
+ "edition": "2026-12-26",
+ "fps": 30,
+ "proposition": "Interior's own proposed rule says only 27 percent of active drilling rigs had a SEMS audit in three years and 50 percent were never audited, and it would require operators to assess the cybersecurity risk of the hardware and software that run platform equipment, with comments due February 22nd, 2027.",
+ "payoff_frame": "The annunciator panel from the open, every window settled (27 gold, the oxide half dark), now with the date line 'Comments due February 22nd, 2027' and 'MMA-2026-0174' stamping onto its nameplate on the last line after a 0.7 s pause, held about 1.5 s, the gold windows flickering back to the frame-0 state for the loop.",
+ "hook_question": "If only 27 percent of rigs had a SEMS audit, who checks the rest?",
+ "hook_answered_at_s": 7.126,
+ "voice": {
+  "sha256": "5a53504b0cf43d404681f9a9046ee3b2c087e490064233a4f3ae59a48890caa6",
+  "lead_s": 0.15,
+  "gap_s": 0.3,
+  "timing": "out/2026-12-26/room/voice_timing.json"
+ },
+ "stake": {
+  "words": "Twenty seven percent",
+  "on_screen_s": 0.978,
+  "shot_id": "s1a"
+ },
+ "protagonist": {
+  "cast_id": "rule",
+  "named_in_line": "l2",
+  "objective": "Make offshore operators assess the cybersecurity risk of the systems that run their equipment.",
+  "obstacle": "Half the rigs had never been audited, so a duty is only as good as its check."
+ },
+ "cast": [
+  {
+   "cast_id": "rule",
+   "role": "the proposed rule, drawn as the PROPOSED tag and its stamps",
+   "named_in_line": "l2",
+   "named_words": "the rule"
+  }
+ ],
+ "beats": [
+  {
+   "beat_id": "b1",
+   "summary": "From frame 0 the annunciator's windows are already lighting, 27 gold windows for the rigs that had a SEMS audit in three years, as the hook line lands.",
+   "link_to_next": "BUT",
+   "lines": [
+    {
+     "line_id": "l1",
+     "text": "Twenty seven percent of active drilling rigs had a SEMS audit in three years, Interior says.",
+     "start_s": 0.15,
+     "end_s": 5.22,
+     "accent_word": "percent",
+     "accent_word_s": 0.978,
+     "claim_ids": [
+      "C20"
+     ],
+     "shots": [
+      {
+       "shot_id": "s1a",
+       "start_s": 0.0,
+       "duration_s": 2.3,
+       "purpose": "Opens on the rule's own share as lit windows already counting up.",
+       "what_the_viewer_sees": "A steel alarm annunciator of 100 lens windows, the gold windows already lighting row by row from the top left as the line starts, the last of the 27 lighting on percent, then 27% in gold beside it.",
+       "what_it_adds_beyond_the_words": "Each window is one percent of active rigs, so the share is a part of a whole on real control hardware.",
+       "action": {
+        "who": "annunciator",
+        "verb": "lights its 27 gold windows",
+        "peak_s": 0.978,
+        "peak_word": "percent"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "annunciator",
+         "carries_words": "Twenty seven percent"
+        },
+        {
+         "id": "lbl-27",
+         "carries_words": "Twenty seven percent",
+         "text_on_screen": "27%",
+         "at_s": 1.599
+        }
+       ],
+       "camera": {
+        "angle": "wide",
+        "move": "slow push in",
+        "motivated_by": "Toward the lit gold rows the voice counts.",
+        "easing": "ease in out"
+       },
+       "carry_into_next_cut": "The gold windows hold while the camera moves into one of them.",
+       "transition": "cut on action",
+       "sound": [
+        {
+         "type": "sfx",
+         "what": "relay click as the last gold window lights",
+         "at_s": 0.978,
+         "why": "The 27th window landing is the hook number arriving.",
+         "kind": "tick",
+         "gain_db": -26,
+         "duration_s": 0.4
+        }
+       ],
+       "caption_chunk": "27 percent of active drilling rigs",
+       "framing": "wide",
+       "scene": "rig"
+      },
+      {
+       "shot_id": "s1b",
+       "start_s": 2.3,
+       "duration_s": 2.0,
+       "purpose": "Shows what a gold window means, a rig that got a SEMS audit.",
+       "what_the_viewer_sees": "A macro on one gold lens among its neighbours, a dark ink SEMS AUDIT stamp pressing onto the glass on audit, then a gold strip reading ONE OF THE 27 GOLD WINDOWS.",
+       "what_it_adds_beyond_the_words": "The audit is a stamp on one specific window, one of the 27, which places the lone rig inside the share.",
+       "action": {
+        "who": "audit stamp",
+        "verb": "presses onto the gold lens",
+        "peak_s": 3.254,
+        "peak_word": "audit"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "lens",
+         "carries_words": "SEMS audit"
+        },
+        {
+         "id": "lbl-one",
+         "carries_words": "three years",
+         "text_on_screen": "ONE OF THE 27 GOLD WINDOWS",
+         "at_s": 3.875
+        }
+       ],
+       "camera": {
+        "angle": "insert",
+        "move": "creep in",
+        "motivated_by": "The stamp is the subject.",
+        "easing": "ease in out"
+       },
+       "carry_into_next_cut": "The stamp's ink carries to the printed sentence it came from.",
+       "transition": "match cut on the gold",
+       "sound": [
+        {
+         "type": "sfx",
+         "what": "rubber stamp thump",
+         "at_s": 3.254,
+         "why": "The audit lands as a physical mark.",
+         "kind": "stamp",
+         "gain_db": -26,
+         "duration_s": 0.4
+        }
+       ],
+       "caption_chunk": "had a SEMS audit in three years",
+       "framing": "insert",
+       "scene": "rig"
+      },
+      {
+       "shot_id": "s1c",
+       "start_s": 4.3,
+       "duration_s": 1.45,
+       "purpose": "Puts the number in Interior's own printed words so the source is seen.",
+       "what_the_viewer_sees": "A tilted page headed DEPARTMENT OF THE INTERIOR, PROPOSED RULE, a gold highlighter sweeping across the printed sentence only 27% of active drilling rigs had received a SEMS audit in the past 3 years, finishing on says.",
+       "what_it_adds_beyond_the_words": "The word only and the printed page show it is the regulator's own admission in a proposed rule.",
+       "action": {
+        "who": "highlighter",
+        "verb": "sweeps the printed sentence",
+        "peak_s": 5.013,
+        "peak_word": "says"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "page",
+         "carries_words": "Interior says"
+        }
+       ],
+       "camera": {
+        "angle": "close",
+        "move": "slow tilt",
+        "motivated_by": "Following the highlighter along the sentence.",
+        "easing": "ease in out"
+       },
+       "carry_into_next_cut": "The highlighted line leads the eye down to the rest of the panel.",
+       "transition": "cut",
+       "sound": [],
+       "caption_chunk": "Interior says",
+       "framing": "close",
+       "scene": "rig"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat_id": "b2",
+   "summary": "But the oxide half of the panel stays dark, the 50 percent of rigs that had never been audited.",
+   "link_to_next": "THEREFORE",
+   "lines": [
+    {
+     "line_id": "l2",
+     "text": "But fifty percent of the rigs had never been audited, the rule says.",
+     "start_s": 5.52,
+     "end_s": 9.0,
+     "accent_word": "never",
+     "accent_word_s": 7.126,
+     "claim_ids": [
+      "C20"
+     ],
+     "shots": [
+      {
+       "shot_id": "s2a",
+       "start_s": 5.75,
+       "duration_s": 2.53,
+       "purpose": "Turns the BUT into light, the oxide half that was never audited.",
+       "what_the_viewer_sees": "The same annunciator from low and close, rotated, the bottom five rows lighting oxide from the lower right, 50% in oxide at the top, the gold rows above and an unlit band between.",
+       "what_it_adds_beyond_the_words": "Half the panel in alarm colour against the gold shows the larger share sits on the wrong side.",
+       "action": {
+        "who": "annunciator",
+        "verb": "floods its bottom half oxide",
+        "peak_s": 7.126,
+        "peak_word": "never"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "annunciator",
+         "carries_words": "fifty percent of the rigs"
+        },
+        {
+         "id": "lbl-50",
+         "carries_words": "fifty percent",
+         "text_on_screen": "50%",
+         "at_s": 6.055
+        }
+       ],
+       "camera": {
+        "angle": "medium",
+        "move": "tilt up",
+        "motivated_by": "Rising from the oxide rows to the gold ones above.",
+        "easing": "ease in out"
+       },
+       "carry_into_next_cut": "The oxide glow spills into the next shot as background light.",
+       "transition": "cut on action",
+       "sound": [
+        {
+         "type": "sfx",
+         "what": "low alarm beep as the last oxide window lights",
+         "at_s": 7.126,
+         "why": "The never audited half arrives as an alarm.",
+         "kind": "beep",
+         "gain_db": -26,
+         "duration_s": 0.4
+        }
+       ],
+       "caption_chunk": "But 50 percent had never been audited",
+       "framing": "medium",
+       "scene": "rig"
+      },
+      {
+       "shot_id": "s2b",
+       "start_s": 8.28,
+       "duration_s": 1.17,
+       "purpose": "Shows the source is a proposed rule, not a law in force.",
+       "what_the_viewer_sees": "A manila PROPOSED hang tag swinging down on its steel wire into frame against oxide and gold bokeh, settling on rule.",
+       "what_it_adds_beyond_the_words": "The tag says proposed, so the numbers come from a rule that is not final.",
+       "action": {
+        "who": "PROPOSED tag",
+        "verb": "swings down and settles",
+        "peak_s": 8.465,
+        "peak_word": "rule"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "tag",
+         "carries_words": "the rule"
+        }
+       ],
+       "camera": {
+        "angle": "close",
+        "move": "hold",
+        "motivated_by": "Let the tag's swing carry the motion.",
+        "easing": "ease in out"
+       },
+       "carry_into_next_cut": "The tag's word PROPOSED matches the stamp that lands next.",
+       "transition": "cut on action",
+       "sound": [],
+       "caption_chunk": "the rule says",
+       "framing": "close",
+       "scene": "rig"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat_id": "b3",
+   "summary": "Now the same proposed rule from BSEE and the Marine Minerals Administration would require operators to assess their operational technology cybersecurity risk.",
+   "link_to_next": "THEREFORE",
+   "lines": [
+    {
+     "line_id": "l3",
+     "text": "Now the proposed rule would require operators to assess their operational technology cybersecurity risk.",
+     "start_s": 9.3,
+     "end_s": 15.53,
+     "accent_word": "proposed",
+     "accent_word_s": 9.666,
+     "claim_ids": [
+      "C10",
+      "C12"
+     ],
+     "shots": [
+      {
+       "shot_id": "s3a",
+       "start_s": 9.45,
+       "duration_s": 2.51,
+       "purpose": "Names who wrote the rule and stamps it proposed.",
+       "what_the_viewer_sees": "An overhead of the whole printed page, a PROPOSED ink stamp dropping onto it on proposed, then the agency line BSEE AND MMA, INTERIOR marked on require.",
+       "what_it_adds_beyond_the_words": "The two agencies behind it, BSEE and the Marine Minerals Administration at Interior.",
+       "action": {
+        "who": "PROPOSED stamp",
+        "verb": "drops onto the page",
+        "peak_s": 9.666,
+        "peak_word": "proposed"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "page",
+         "carries_words": "proposed rule"
+        },
+        {
+         "id": "lbl-agency",
+         "carries_words": "would require operators",
+         "text_on_screen": "BSEE AND MMA, INTERIOR",
+         "at_s": 10.766
+        }
+       ],
+       "camera": {
+        "angle": "overhead",
+        "move": "slow rotate",
+        "motivated_by": "The page is read from above like a desk.",
+        "easing": "ease in out"
+       },
+       "carry_into_next_cut": "The page's text block lines up with the form that follows.",
+       "transition": "match cut on the rows",
+       "sound": [
+        {
+         "type": "sfx",
+         "what": "ink stamp thump",
+         "at_s": 9.666,
+         "why": "The proposed status is the point of the shot.",
+         "kind": "stamp",
+         "gain_db": -26,
+         "duration_s": 0.4
+        }
+       ],
+       "caption_chunk": "Now the proposed rule would require",
+       "framing": "overhead",
+       "scene": "rig"
+      },
+      {
+       "shot_id": "s3b",
+       "start_s": 11.96,
+       "duration_s": 4.14,
+       "purpose": "Shows the new duty, an operator's risk assessment of its control systems.",
+       "what_the_viewer_sees": "A clipboard form headed OFFSHORE OPERATOR, a white scan line working down its blank rows from assess, the title OT CYBERSECURITY RISK ASSESSMENT typing on, and a WOULD BE REQUIRED stamp landing on risk.",
+       "what_it_adds_beyond_the_words": "OT abbreviated on a form the operator fills in, and the stamp keeps it conditional, would be.",
+       "action": {
+        "who": "WOULD BE REQUIRED stamp",
+        "verb": "lands on the form",
+        "peak_s": 15.347,
+        "peak_word": "risk"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "form",
+         "carries_words": "assess their operational technology cybersecurity risk"
+        },
+        {
+         "id": "lbl-ot",
+         "carries_words": "operational technology",
+         "text_on_screen": "OT CYBERSECURITY RISK ASSESSMENT",
+         "at_s": 12.598
+        }
+       ],
+       "camera": {
+        "angle": "medium",
+        "move": "push in",
+        "motivated_by": "Toward the stamp as the requirement lands.",
+        "easing": "ease in out"
+       },
+       "carry_into_next_cut": "The form's rows carry into the rows of the controller's terminals.",
+       "transition": "cut",
+       "sound": [],
+       "caption_chunk": "operational technology cybersecurity risk",
+       "framing": "medium",
+       "scene": "rig",
+       "hold": "a held read of the form while the requirement builds, 4.1 s"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat_id": "b4",
+   "summary": "Which means the hardware and software that run platform equipment would come under the rule, a security rule, not AI.",
+   "link_to_next": "BUT",
+   "lines": [
+    {
+     "line_id": "l4",
+     "text": "So the hardware and software that run platform equipment would come under it, a security rule, not AI.",
+     "start_s": 15.83,
+     "end_s": 21.62,
+     "accent_word": "hardware",
+     "accent_word_s": 16.229,
+     "claim_ids": [
+      "C12",
+      "C13"
+     ],
+     "shots": [
+      {
+       "shot_id": "s4a",
+       "start_s": 16.1,
+       "duration_s": 2.3,
+       "purpose": "Shows what OT is, the controller hardware and its software.",
+       "what_the_viewer_sees": "A macro on a generic safety controller on a DIN rail, its six modules powering on in a cascade on hardware, ladder logic rungs drawing across its screen strip on software, then MONITORS AND CONTROLS below.",
+       "what_it_adds_beyond_the_words": "OT monitors as well as controls, and it is plain hardware with terminals and screws.",
+       "action": {
+        "who": "controller modules",
+        "verb": "power on in a cascade",
+        "peak_s": 16.229,
+        "peak_word": "hardware"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "controller",
+         "carries_words": "hardware and software"
+        },
+        {
+         "id": "lbl-mc",
+         "carries_words": "that run platform equipment",
+         "text_on_screen": "MONITORS AND CONTROLS",
+         "at_s": 17.427
+        }
+       ],
+       "camera": {
+        "angle": "close",
+        "move": "creep in",
+        "motivated_by": "Into the modules as they light.",
+        "easing": "ease in out"
+       },
+       "carry_into_next_cut": "Pull back to show what the controller is wired to.",
+       "transition": "cut",
+       "sound": [],
+       "caption_chunk": "the hardware and software that run",
+       "framing": "close",
+       "scene": "rig"
+      },
+      {
+       "shot_id": "s4b",
+       "start_s": 18.4,
+       "duration_s": 1.38,
+       "purpose": "Shows the controller and its equipment coming under the rule.",
+       "what_the_viewer_sees": "A wide of the controller wired to generic pump and valve symbols turning, a dashed white frame closing in around all of it on under, MECHANICAL INTEGRITY PROGRAM above.",
+       "what_it_adds_beyond_the_words": "The program the hardware would join, the mechanical integrity program.",
+       "action": {
+        "who": "dashed frame",
+        "verb": "closes around the controller",
+        "peak_s": 19.024,
+        "peak_word": "under"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "controller",
+         "carries_words": "come under it"
+        },
+        {
+         "id": "lbl-mip",
+         "carries_words": "come under it",
+         "text_on_screen": "MECHANICAL INTEGRITY PROGRAM",
+         "at_s": 19.424
+        }
+       ],
+       "camera": {
+        "angle": "wide",
+        "move": "pull back",
+        "motivated_by": "Revealing the equipment the controller runs.",
+        "easing": "ease in out"
+       },
+       "carry_into_next_cut": "The tag in the frame carries to its close up.",
+       "transition": "cut on action",
+       "sound": [],
+       "caption_chunk": "would come under it",
+       "framing": "wide",
+       "scene": "rig"
+      },
+      {
+       "shot_id": "s4c",
+       "start_s": 19.78,
+       "duration_s": 2.3,
+       "purpose": "Names the kind of rule, a security rule.",
+       "what_the_viewer_sees": "The manila PROPOSED tag hanging in front of the softened controller, a blue ink SECURITY RULE stamp landing on it on rule.",
+       "what_it_adds_beyond_the_words": "The tag still says proposed while it takes the security stamp.",
+       "action": {
+        "who": "SECURITY RULE stamp",
+        "verb": "lands on the PROPOSED tag",
+        "peak_s": 20.722,
+        "peak_word": "rule"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "tag",
+         "carries_words": "a security rule"
+        }
+       ],
+       "camera": {
+        "angle": "insert",
+        "move": "hold",
+        "motivated_by": "The stamp is the subject.",
+        "easing": "ease in out"
+       },
+       "carry_into_next_cut": "The tag's wire leads up to the north coast.",
+       "transition": "J cut",
+       "sound": [],
+       "caption_chunk": "a security rule, not AI",
+       "framing": "insert",
+       "scene": "rig"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat_id": "b5",
+   "summary": "Still, the Arctic OCS off Alaska shows up in one audit clause for exploratory drilling, drawn as an unlabeled coded coast strip.",
+   "link_to_next": "THEREFORE",
+   "lines": [
+    {
+     "line_id": "l5",
+     "text": "Still, the Arctic OCS off Alaska shows up in one audit clause for exploratory drilling.",
+     "start_s": 21.92,
+     "end_s": 27.68,
+     "accent_word": "OCS",
+     "accent_word_s": 22.978,
+     "claim_ids": [
+      "C22"
+     ],
+     "shots": [
+      {
+       "shot_id": "s5a",
+       "start_s": 22.08,
+       "duration_s": 2.76,
+       "purpose": "Places the Arctic OCS on a true coastline without naming any sea or site.",
+       "what_the_viewer_sees": "An unlabeled code drawn north coast of Alaska, its coastline tracing west to east into Arctic, then the offshore shelf band filling hatched along it on OCS.",
+       "what_it_adds_beyond_the_words": "Where the outer continental shelf sits, the water off the north coast, with no labels at all.",
+       "action": {
+        "who": "shelf band",
+        "verb": "fills along the coast",
+        "peak_s": 22.978,
+        "peak_word": "OCS"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "coast",
+         "carries_words": "the Arctic OCS off Alaska"
+        }
+       ],
+       "camera": {
+        "angle": "wide",
+        "move": "slow push in",
+        "motivated_by": "Toward the filled shelf.",
+        "easing": "ease in out"
+       },
+       "carry_into_next_cut": "The hatched band leads to the printed clause.",
+       "transition": "match cut on the line",
+       "sound": [],
+       "caption_chunk": "Still, the Arctic OCS off Alaska",
+       "framing": "wide",
+       "scene": "rig"
+      },
+      {
+       "shot_id": "s5b",
+       "start_s": 24.84,
+       "duration_s": 3.68,
+       "purpose": "Shows the one clause in the rule's own words.",
+       "what_the_viewer_sees": "A close page, the printed clause For exploratory drilling operations taking place on the Arctic OCS highlighted gold on clause, then a gold lamp and A SEPARATE AUDIT PROVISION below.",
+       "what_it_adds_beyond_the_words": "The clause is a separate audit provision, in the rule's printed wording.",
+       "action": {
+        "who": "highlighter",
+        "verb": "marks the Arctic OCS clause",
+        "peak_s": 25.564,
+        "peak_word": "clause"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "page",
+         "carries_words": "one audit clause"
+        },
+        {
+         "id": "lbl-sep",
+         "carries_words": "exploratory drilling",
+         "text_on_screen": "A SEPARATE AUDIT PROVISION",
+         "at_s": 26.034
+        }
+       ],
+       "camera": {
+        "angle": "insert",
+        "move": "creep in",
+        "motivated_by": "Along the clause line.",
+        "easing": "ease in out"
+       },
+       "carry_into_next_cut": "The gold lamp carries the audit colour to the docket.",
+       "transition": "cut",
+       "sound": [],
+       "caption_chunk": "one audit clause for exploratory drilling",
+       "framing": "insert",
+       "scene": "rig"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat_id": "b6",
+   "summary": "So the next dated step lands on the panel's nameplate, comments to the Marine Minerals Administration by February 22nd, 2027, docket MMA-2026-0174.",
+   "link_to_next": "END",
+   "lines": [
+    {
+     "line_id": "l6",
+     "text": "So comments go to the Marine Minerals Administration by February twenty second, twenty twenty seven.",
+     "start_s": 28.38,
+     "end_s": 33.64,
+     "accent_word": "February",
+     "accent_word_s": 31.312,
+     "claim_ids": [
+      "C11",
+      "C10"
+     ],
+     "shots": [
+      {
+       "shot_id": "s6a",
+       "start_s": 28.52,
+       "duration_s": 1.38,
+       "purpose": "Shows the viewer's next step, a comment into the docket.",
+       "what_the_viewer_sees": "A PUBLIC COMMENT ON THE PROPOSED RULE sheet dropping into the slot of a steel MMA DOCKET box, disappearing on go.",
+       "what_it_adds_beyond_the_words": "A comment is a document anyone files into the agency's docket.",
+       "action": {
+        "who": "comment sheet",
+        "verb": "drops into the docket slot",
+        "peak_s": 28.897,
+        "peak_word": "go"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "docket",
+         "carries_words": "comments go"
+        }
+       ],
+       "camera": {
+        "angle": "medium",
+        "move": "hold",
+        "motivated_by": "Let the drop be the motion.",
+        "easing": "ease in out"
+       },
+       "carry_into_next_cut": "The docket box's steel becomes the annunciator's bezel.",
+       "transition": "cut on action",
+       "sound": [],
+       "caption_chunk": "So comments go to the",
+       "framing": "medium",
+       "scene": "rig"
+      },
+      {
+       "shot_id": "s6b",
+       "start_s": 29.9,
+       "duration_s": 5.067,
+       "purpose": "Pays off on the panel from the open with the dated next step.",
+       "what_the_viewer_sees": "The annunciator from the open, 27 gold and the oxide half lit, the nameplate stamping PUBLIC COMMENT PERIOD on Administration and COMMENTS DUE February 22nd, 2027 stamping above on February, held, then the windows settling back to the frame zero state.",
+       "what_it_adds_beyond_the_words": "The written due date and an open public comment period make the ask something to act on, on the same panel as the numbers.",
+       "action": {
+        "who": "nameplate",
+        "verb": "stamps the due date",
+        "peak_s": 31.312,
+        "peak_word": "February"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "annunciator",
+         "carries_words": "Marine Minerals Administration"
+        },
+        {
+         "id": "lbl-comment",
+         "carries_words": "Marine Minerals Administration",
+         "text_on_screen": "PUBLIC COMMENT PERIOD",
+         "at_s": 30.277
+        },
+        {
+         "id": "lbl-date",
+         "carries_words": "February twenty second, twenty twenty seven",
+         "text_on_screen": "COMMENTS DUE February 22nd, 2027"
+        }
+       ],
+       "camera": {
+        "angle": "wide",
+        "move": "settle",
+        "motivated_by": "Settles to the opening framing for the loop.",
+        "easing": "ease in out"
+       },
+       "carry_into_next_cut": "The windows settle back to the opening state, the loop to frame 0.",
+       "transition": "hard cut, loop",
+       "sound": [
+        {
+         "type": "sfx",
+         "what": "soft chime as the date stamps",
+         "at_s": 31.312,
+         "why": "The payoff, the dated step, lands.",
+         "kind": "chime",
+         "gain_db": -26,
+         "duration_s": 0.6
+        }
+       ],
+       "caption_chunk": "the MMA by February 22nd, 2027",
+       "framing": "wide",
+       "scene": "rig",
+       "hold": "payoff hold on the dated next step, 2.5 s or more before any move"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "music": {
+  "track_id": "comfortable_mystery",
+  "in_at_frame": 0,
+  "ending": "The bed plays to the last frame (the track is too short for its real ending).",
+  "edits_on_downbeats": true,
+  "real_ending": false,
+  "bpm": 130.4,
+  "skip_s": 68.08,
+  "fade_s": 1.84,
+  "drop_at_s": 6.9,
+  "beats": [
+   0.0,
+   0.46,
+   0.92,
+   1.38,
+   1.84,
+   2.3,
+   2.76,
+   3.22,
+   3.68,
+   4.14,
+   4.6,
+   5.06,
+   5.52,
+   5.98,
+   6.44,
+   6.9,
+   7.36,
+   7.82,
+   8.28,
+   8.74,
+   9.2,
+   9.66,
+   10.12,
+   10.58,
+   11.04,
+   11.5,
+   11.96,
+   12.42,
+   12.88,
+   13.34,
+   13.8,
+   14.26,
+   14.72,
+   15.18,
+   15.64,
+   16.1,
+   16.56,
+   17.02,
+   17.48,
+   17.94,
+   18.4,
+   18.86,
+   19.32,
+   19.78,
+   20.24,
+   20.7,
+   21.16,
+   21.62,
+   22.08,
+   22.54,
+   23.0,
+   23.46,
+   23.92,
+   24.38,
+   24.84,
+   25.3,
+   25.76,
+   26.22,
+   26.68,
+   27.14,
+   27.6,
+   28.06,
+   28.52,
+   28.98,
+   29.44,
+   29.9,
+   30.36,
+   30.82,
+   31.28,
+   31.74,
+   32.2,
+   32.66,
+   33.12,
+   33.58
+  ],
+  "downbeats": [
+   1.38,
+   3.22,
+   5.06,
+   6.9,
+   8.74,
+   10.58,
+   12.42,
+   14.26,
+   16.1,
+   17.94,
+   19.78,
+   21.62,
+   23.46,
+   25.3,
+   27.14,
+   28.98,
+   30.82,
+   32.66
+  ]
+ },
+ "ending": {
+  "last_line_id": "l6",
+  "loops_to_frame_0": "The annunciator windows settle back to the frame 0 state, the gold rows lighting from the top left, same wide framing."
+ },
+ "length_s": 34.967,
+ "key_idea_metaphors": {
+  "candidates": [
+   "an alarm annunciator whose lit windows are the shares of rigs",
+   "a manila PROPOSED hang tag that moves through the machine",
+   "a docket slot the viewer's comment drops into"
+  ],
+  "chosen": "the annunciator, the story's own OT hardware as the chart"
+ },
+ "notes": "Weighed three pictures for the key idea (annunciator windows, a pie of rigs, a checklist); the annunciator wins because it is the story's own OT hardware. No rig or platform drawn as the subject; the coast strip has zero labels.",
+ "kit": "out/2026-12-26/film/kit.json"
+}

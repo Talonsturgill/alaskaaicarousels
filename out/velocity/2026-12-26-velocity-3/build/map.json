@@ -1,0 +1,43 @@
+{
+ "projection": {
+  "type": "conicEqualArea",
+  "parallels": [
+   55,
+   65
+  ],
+  "rotate": [
+   154,
+   0
+  ],
+  "center": [
+   0,
+   50
+  ],
+  "scale": 1292.7676802786311,
+  "translate": [
+   438.2472644047756,
+   482.128830069569
+  ]
+ },
+ "labels": [
+  {
+   "place": "Anchorage",
+   "text": "GLOBAL / ANCHORAGE",
+   "x": 482.59,
+   "y": 227.73
+  },
+  {
+   "place": "Palmer",
+   "text": "MATANUSKA VALLEY / PALMER",
+   "x": 490.46,
+   "y": 218.54
+  },
+  {
+   "place": "Ketchikan",
+   "text": "TONGASS / KETCHIKAN",
+   "x": 719.56,
+   "y": 314.26
+  }
+ ],
+ "note": "V3Map.tsx (shot s5-a): AlaskaOutline w 740 at screen (140, 530); pins via akProject from gazetteer lon/lat; label x,y are the pin points in map-local px; label boxes sit on leader lines."
+}

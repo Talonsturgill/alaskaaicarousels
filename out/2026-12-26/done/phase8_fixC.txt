@@ -1,0 +1,18 @@
+STATUS: DONE phase 8 step 3 (fix round after pixel round 1), slides 04 and 06
+04 (critic 3, 7.0 -> self 8.6)
+- cast shadow: before invisible, panel B dL 6.0 / after two-part #05090D cast (36 px at 0.5 off 10,12 + 5 px at 0.88 off 5,6), dL above 8, no qa warn
+- bezel/lee: before 1-2 px lit line, no lee, 20 px pad / after 24 px (D 26) mitred bezel, 5 px lit face #6A7884->#4A5864, 6 px lee #0E171F + 1 px #05090D line
+- grain across side faces: before horizontal streaks crossed vertical faces / after grain runs with each face (vertical on side runs); ground grain never reaches the panels
+- warm fringe on D lenses: before rgba(60,20,0) recess / after cool #0E171F at 0.5, lenses snapped to device px, snow #F4F8FF->#BFCBD8 + 6 px bloom
+- title break: before "Four numbers from / Interior's own rule" / after "Four numbers / from Interior's own rule" (authored <br>)
+- B label: before 3 lines, knockout past 1006 / after 2 lines at x 756 w 244, reserve from glyph runs clamped to 988
+- panel letters inline kept (reconciled)
+06 (critic 4, 6.5 -> self 8.5)
+- engraving: before equal hairlines + tangled crossing strands / after streamlines on smoothed contours, 3.5 px apart, never under 2.5 px, width and value from az 315 el 35 hillshade (lit heavier on white ink), plain lay steered by ramp only
+- shoreline: before stair-stepped, specks / after true 0 m coast, islets <40 px2 dropped, smoothed antialiased clip, one 1.2 px #C9D3DC stroke
+- bottom-right fade: before faint loops on dark / after 0.6 px, 0.7 alpha floor, hillshade underpaint, vignette 0.10; tone holds to the edges
+- headline: before "...in this / rule, and where it isn't" / after "Where Alaska is in this rule,<br>and where it isn't", top 116
+- sea ruling #24323E; fixture reserve rounded plate; module dL 4.2 -> 7.4; zero labels, coastline unchanged
+- not done: specular dots on the 64 lenses (shared panel2d, polish)
+qa.py (scratch render dir with only 04 and 06): 0 fails both. Renders installed in render/.
+FILES: out/2026-12-26/slides/slide-04.html, slide-06.html, render/slide-04*.png, slide-06*.png, render/crops/slide-04*, slide-06*, render/render_report.json (two records), storyboard.md (reconciliation), HANDOFF.md

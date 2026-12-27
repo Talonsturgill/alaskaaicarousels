@@ -1,0 +1,38 @@
+{
+ "lines": [
+  "December 23rd UAF can compete to host new farm research hubs under the farm bill.",
+  "The law lets 1862 land grant schools host hubs and UAF ties its roots to that year.",
+  "Digital farming is one focus for the hubs and it takes in AI and remote sensing.",
+  "But the law sets no dollar amount for hubs and any money depends on Congress.",
+  "So for now Alaska's school can only compete for a hub and no money is promised."
+ ],
+ "hook_options": [
+  "December 23rd UAF can compete to host new farm research hubs under the farm bill.",
+  "Eighty-eight senators to nine passed a farm bill that lets Alaska's land-grant university compete to host AI research hubs.",
+  "Five years of farm policy, signed December 23rd, let Alaska's land-grant university compete to host new AI research hubs."
+ ],
+ "hook_who": "UAF",
+ "hook_stake": "can compete",
+ "pause_before_s": [
+  0,
+  0,
+  0,
+  0,
+  0.7
+ ],
+ "voice": "Sulafat",
+ "pronunciations": {
+  "UAF": "U. A. F."
+ },
+ "fact_check": {
+  "by": "fact-checker",
+  "lines_sha256": "a003502d8a1e9e4c86de737c11c9a5139c6a4bb46c5ce2aff0de3024e8ef1d27",
+  "open_flags": [],
+  "verdict": "pass",
+  "claims_line5": [
+   "C10",
+   "C12"
+  ],
+  "source": "line5_fix.json (line 5 replaced word for word; lines 1 to 4 unchanged)"
+ }
+}

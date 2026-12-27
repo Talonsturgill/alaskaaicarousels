@@ -1,0 +1,119 @@
+{
+ "agent": "critic-craft",
+ "strict": false,
+ "premortem": "It flopped because the film is paperwork having text applied to it. In 14 shots the main action is a word landing on an object: stamps in s1b, s3a, s3b, s4c and s6b, a highlighter in s1c and s5b, a dated label in s6b. Four shots are cream pages on a dark field. The word PROPOSED is on screen in nine of the fourteen shots. No person, no rig and no operator appears, and the declared protagonist, the rule, is a manila tag that hangs or gets stamped and never once acts against its obstacle. Several labels are pinned to words they don't show. The page shots print the narrator's sentence a second time over the caption, which prints it a third time. Every stamp and tag lands with a visible jump as its text snaps from overflowing its box to fitting it. Then the payoff date comes in cut off at the frame edge and clears while the narrator is still saying the year. With the sound off, the viewer reads three copies of the same words and watches one gold panel bookend a stack of documents. A voiced slideshow with stamps for transitions.",
+ "notes": [
+  {
+   "id": "c1",
+   "rubric": "C1",
+   "where": "s1a, s2b, s4c, s6b (0.0s to 2.3s, 8.28s to 9.45s, 19.78s to 22.08s, 29.9s to 34.97s)",
+   "evidence": "protagonist.cast_id is 'rule', drawn as the PROPOSED tag. The tag is on screen in f0000.png, f0060.png, f0262.png, f0640.png and f0975.png, yet every shot in scene_plan.json has characters: []. No appearance has an acts_on_words, verb, objective or obstacle. In s2b its only verb is 'swings down and settles' (an entrance). In s4c it is the thing stamped, not the thing acting. In s1a and s6b it just hangs.",
+   "note": "the film's protagonist never acts. It enters, hangs and is acted on, and nothing on screen ever sets it against the obstacle the plan names ('half the rigs had never been audited')"
+  },
+  {
+   "id": "c2",
+   "rubric": "P4",
+   "where": "s1a, 0.0s to 2.3s",
+   "evidence": "f0000.png and f0060.png show the PROPOSED tag on the panel and a seven-word label, EACH WINDOW IS ONE PERCENT OF RIGS. s1a.props_and_labels lists only 'annunciator' and 'lbl-27'. Line l1 never mentions a rule or a proposal, and the plan says the rule is first named in l2.",
+   "note": "two elements in the hook carry no listed words, and the tag shows the protagonist before the voice has named it (H7, the casting rule in 6.4)"
+  },
+  {
+   "id": "c3",
+   "rubric": "D1",
+   "where": "s1b 3.875s, s3a 10.766s, s5b 26.034s, s6b 30.277s",
+   "evidence": "lbl-one reads ONE OF THE 27 GOLD WINDOWS but carries_words is 'three years'. lbl-agency reads BSEE AND MMA, INTERIOR but carries 'would require operators', and no agency is spoken in l3. lbl-sep reads A SEPARATE AUDIT PROVISION but carries 'exploratory drilling'. lbl-comment reads PUBLIC COMMENT PERIOD and the annunciator (27 gold, 50 oxide) carries 'Marine Minerals Administration', but neither shows the agency.",
+   "note": "four labels sit on words they don't depict, so the picture follows the topic and not the sentence under it. 'Three years' and 'Marine Minerals Administration' get no picture at all"
+  },
+  {
+   "id": "c4",
+   "rubric": "D10",
+   "where": "s1c, s3a, s3b, s4c, s5b, s6b",
+   "evidence": "In six of 14 shots the only planned change is text arriving. s1c: highlighter over printed text. s3a: PROPOSED stamp plus agency line. s3b: a typed title plus WOULD BE REQUIRED. s4c: SECURITY RULE stamp. s5b: highlight plus label. s6b: date and nameplate stamps. Frames f0160.png, f0305.png, f0470.png, f0640.png, f0790.png, f0975.png.",
+   "note": "text is the main thing moving in almost half the film. Stamp lands, highlight sweeps and label pops are one gesture repeated five times"
+  },
+  {
+   "id": "c5",
+   "rubric": "T6",
+   "where": "s1c 4.3s to 5.75s; s5b 24.84s to 28.52s",
+   "evidence": "f0160.png prints 'only 27% of active drilling rigs had received a SEMS audit in the past 3 years' (16 words) while the voice says l1 and the caption chip says 'says.'. f0790.png prints 'For exploratory drilling operations taking place on the Arctic OCS' (10 words) under the caption 'for exploratory'.",
+   "note": "the page graphic repeats the voice line for line on top of the caption, three copies of one sentence on screen at once"
+  },
+  {
+   "id": "c6",
+   "rubric": "P8",
+   "where": "s2b to s3a, 9.45s; s3a to s3b, 11.96s; s1c and s5b",
+   "evidence": "s2b ends on the PROPOSED tag (f0262.png) and s3a opens on a PROPOSED stamp landing on a PROPOSED RULE page (f0305.png). s3a (f0305.png) and s3b (f0470.png) are both a tilted cream sheet centred on dark, with a boxed ink stamp landing mid-page. s5b (f0790.png) is the s1c page (f0160.png) again: same header, same gold highlight, same framing.",
+   "note": "these pairs repeat each other instead of adding contrast, cause or scale. I can't say what any of them means together beyond 'another document'"
+  },
+  {
+   "id": "c7",
+   "rubric": "P6",
+   "where": "whole film",
+   "evidence": "PROPOSED is on screen in s1a, s1c, s2b, s3a, s4c, s5b, s6a and s6b (f0000.png, f0160.png, f0262.png, f0305.png, f0640.png, f0790.png, f0868.png, f0975.png), and on the s3a page as both header and stamp.",
+   "note": "the same signal fires on almost every shot, so it no longer marks a key word"
+  },
+  {
+   "id": "c8",
+   "rubric": "M2",
+   "where": "s1b about 3.25s to 3.67s; s2b about 8.47s to 8.73s; s4c about 20.72s to 21.33s; s1a about 1.67s",
+   "evidence": "f0105.png (3.5s): SEMS AUDIT is set on one line and runs past both sides of its stamp border. f0110.png (3.667s): it has reflowed to two lines inside the border. f0260.png (8.667s): PROPOSED runs past the tag's right edge and covers the punch hole. f0262.png (8.733s): it fits. f0630.png (21.0s): PROPOSED overflows the tag and SECURITY RULE overflows its stamp. f0640.png (21.333s): PROPOSED has been relaid out. f0050.png: the panel tag's PROPOSED runs past the tag edge, and in f0060.png it fits.",
+   "note": "every stamp and tag lands with a visible layout snap, text overflowing its container and then jumping to fit, at the exact moment the shot's action peaks"
+  },
+  {
+   "id": "c9",
+   "rubric": "C4",
+   "where": "s6b, 31.3s to 34.97s",
+   "evidence": "The date stamps on 'February' (31.312s). In f0950.png (31.667s) the year is cut off at the right frame edge. f0975.png (32.5s) shows the date and PUBLIC COMMENT PERIOD. In f1008.png (33.6s) both are gone and the panel is back to 8 gold windows, while the voice is still saying 'twenty seven' (33.295s to 33.64s). The plan's own hold field asks for 'payoff hold ... 2.5 s or more before any move'.",
+   "note": "the payoff text leaves on a timer during its own words, so it is readable for under 2 seconds. Then 1.33s of reset panel with no words closes the film"
+  },
+  {
+   "id": "c10",
+   "rubric": "T4",
+   "where": "s1a, s1b, s1c, s2a, s5b, s6b",
+   "evidence": "By eye on full-size frames against the box x 120 to 900, y 240 to 1248. f0060.png: 27% spans about y 165 to 268, and the EACH WINDOW label sits about y 210 to 280. f0230.png: 50% spans about y 150 to 255. f0160.png: DEPARTMENT OF THE INTERIOR about y 30 to 70, PROPOSED RULE about y 105 to 180, page text starting about x 40. f0125.png: ONE OF THE 27 GOLD WINDOWS runs to about x 952. f0790.png: A SEPARATE AUDIT PROVISION runs to about x 980, past its own chip, and the page header is cut by the top edge. f0975.png: COMMENTS DUE about y 145 to 178, ILLUSTRATION chip about y 128 to 182. f0950.png: the date's year runs off the frame at x 1080.",
+   "note": "the key numbers, the source header and the payoff date all sit outside the safe zone, and the payoff year is cut off by the frame edge"
+  },
+  {
+   "id": "c11",
+   "rubric": "P5",
+   "where": "s2a, 5.75s to 8.28s",
+   "evidence": "f0230.png: the 50% label's dark box covers roughly four or five gold windows in rows 1 and 2, and the panel's left edge is cropped. The 23 unlit windows between gold and oxide carry no words in any line or label ('23 never named', handoff).",
+   "note": "the one comparison the panel exists for, 27 against 50, is partly hidden, and a third, unexplained band sits between them"
+  },
+  {
+   "id": "c12",
+   "rubric": "P2",
+   "where": "s1a, 0.98s to 2.0s",
+   "evidence": "lbl-27 at_s is 1.599s ('active'), not the accent 'percent' at 0.978s. f0050.png (1.667s) has no 27% on screen. f0060.png (2.0s) shows it, while the voice is on 'drilling rigs'.",
+   "note": "the hook number lands about a second after its word, which splits the stake into two separate moments"
+  },
+  {
+   "id": "c13",
+   "rubric": "P5",
+   "where": "s4c, 19.78s to 22.08s",
+   "evidence": "Line l4 ends 'a security rule, not AI.' f0630.png and f0640.png show only the PROPOSED tag taking a SECURITY RULE stamp. what_it_adds_beyond_the_words reads 'The tag still says proposed', which restates a word already on screen in seven earlier shots. Nothing on screen carries 'not AI'.",
+   "note": "'say security rule, show security rule', and the film's one contrast, not AI, gets no picture"
+  },
+  {
+   "id": "c14",
+   "rubric": "M5",
+   "where": "s3b, 11.96s to 16.1s",
+   "evidence": "The plan's only timed events are the title at 12.598s and the stamp at 15.347s, with a 'scan line' and 'push in' between them. That is 2.75s under 'operational technology cybersecurity'. stills/index.json has no frame between f0305.png (10.167s) and f0470.png (15.667s), and f0470.png shows no scan line.",
+   "note": "the middle of the film's longest shot can't be confirmed as anything but a form under a slow push. No still in the brief covers it"
+  },
+  {
+   "id": "c15",
+   "rubric": "P2",
+   "where": "every peak_s in the plan",
+   "evidence": "voice_timing.json method is 'syllable_estimate'. Every accent_word_s and peak_s, for example 'percent' 0.978 and 'never' 7.126, is an estimated word time, not a measured one.",
+   "note": "the plan's sync claims, all within 0.0s of their words, rest on estimated timestamps, so contiguity is asserted, not shown"
+  },
+  {
+   "id": "c16",
+   "rubric": "M6",
+   "where": "all shots",
+   "evidence": "In all 24 frames in stills/index.json, for example f0000.png, f0470.png, f0700.png and f0975.png, the band below about y 1290 is the same flat dark desk gradient with nothing on it. The handoff says the kit's square-safe layout makes it so.",
+   "note": "a third of every frame is the same dead band, so every shot reads as the same card template with a different square in the middle"
+  }
+ ]
+}

@@ -1,0 +1,110 @@
+{
+  "path": "out/velocity/2026-12-26-velocity-3/build/animatic.mp4",
+  "seconds": 30.1,
+  "width": 1080,
+  "height": 1920,
+  "film": "out/velocity/2026-12-26-velocity-3/build/animatic_silent.mp4",
+  "slides": 0,
+  "starts": [
+    0.15,
+    5.42,
+    10.56,
+    15.49,
+    22.85
+  ],
+  "audio": true,
+  "music": "My Always Mood",
+  "track_id": "bff_my_always_mood",
+  "music_log": "off",
+  "credit": "Music \"My Always Mood\" by Broke For Free (Free Music Archive) / Licensed under CC BY 3.0, creativecommons.org/licenses/by/3.0 / Trimmed and mixed for this video",
+  "credit_drawn": true,
+  "credit_from_s": 28.66,
+  "credit_drawn_text": "Music \"My Always Mood\" by Broke For Free / Free Music Archive, CC BY 3.0, trimmed",
+  "voice": "Sulafat via gemini-3.1-flash-tts-preview",
+  "narration_source": "out/velocity/2026-12-26-velocity-3/narration.json",
+  "narration": [
+    "Up to twenty five thousand dollars per credit union grant for AI opened December 22nd.",
+    "But the notice calls AI \"Super Intelligence\" which is the new federal word for it.",
+    "So it lists a chatbot or a voice that answers and tools that sift big data.",
+    "But the round is only for credit unions with the low-income tag and shuts February 26th, 2027.",
+    "So three Alaska credit unions carry that tag in September federal data and clear that first bar."
+  ],
+  "heard": [
+    "Up to $25,000 per credit union grant for AI open December 22nd.",
+    "But the notice calls AI superintelligence, which is the new federal word for it.",
+    "So it lists a chatbot or a voice that answers and tools that sift big data.",
+    "But the round is only for credit unions with the low income tag, and shuts February 26, 2027.",
+    "So three Alaska Credit Unions carry that tag in September federal data and clear that first bar."
+  ],
+  "voice_seconds": 27.16,
+  "voice_lufs": -15.9,
+  "music_under_voice_lufs": -38.9,
+  "music_in_pauses_lufs": -32.1,
+  "voice_over_music_db": 23.0,
+  "bed_offset_seconds": 158.6,
+  "real_ending": true,
+  "drop_at_s": null,
+  "duck_db": 6.8,
+  "pause_under_voice_db": 16.2,
+  "voiced": [
+    [
+      0.16,
+      5.06
+    ],
+    [
+      5.44,
+      10.16
+    ],
+    [
+      10.58,
+      15.14
+    ],
+    [
+      15.5,
+      21.94
+    ],
+    [
+      22.86,
+      28.76
+    ]
+  ],
+  "effects": 5,
+  "sound_check": "pass",
+  "motion_check": "pass",
+  "contact_sheet": "out/velocity/2026-12-26-velocity-3/build/animatic.mp4.sheet.jpg",
+  "motion": {
+    "seconds_sampled": 30.0,
+    "samples": 60,
+    "mean_frame_change": 10.38,
+    "mean_change_after_pan_zoom": 11.44,
+    "cuts": 9,
+    "compositions": 8,
+    "composition_seconds": [
+      2.0,
+      1.5,
+      2.0,
+      3.0,
+      4.0,
+      6.0,
+      6.0,
+      3.5
+    ],
+    "dominant_share": 0.2,
+    "live_motion_median": 0.0802,
+    "live_motion_mean": 0.0967,
+    "black_seconds": 0.0,
+    "opening_first_frame_black": false,
+    "opening_first_second_motion": 0.0541,
+    "opening_live_motion_median": 0.0802
+  },
+  "sound": {
+    "integrated_lufs": -16.0,
+    "true_peak_dbtp": -1.5,
+    "first_second_lufs": -15.8,
+    "longest_silence_seconds": 0.0,
+    "bed_jump_db": 2.0,
+    "voice_over_music_db": 22.1
+  },
+  "lufs": -16.0,
+  "sha256": "031c03c8f6894b162a8a4ab467eceadd13604825eff0f8629af176faee1b62e8"
+}

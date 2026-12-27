@@ -1,0 +1,109 @@
+{
+  "path": "out/velocity/2026-12-26-velocity-2/reel.mp4",
+  "seconds": 28.77,
+  "width": 1080,
+  "height": 1920,
+  "film": "out/velocity/2026-12-26-velocity-2/build/reel_silent.mp4",
+  "slides": 0,
+  "starts": [
+    0.15,
+    5.7,
+    12.65,
+    17.72,
+    23.05
+  ],
+  "audio": true,
+  "music": "Drummo",
+  "track_id": "deadman_digi_hartatak_drummo",
+  "music_log": "kept",
+  "credit": "Music \"Drummo\" by Deadman and Digi Hartatak (Internet Archive) / Licensed under CC BY 3.0, creativecommons.org/licenses/by/3.0 / Trimmed and mixed for this video",
+  "credit_drawn": true,
+  "credit_from_s": 27.29,
+  "credit_drawn_text": "Music \"Drummo\" by Deadman and Digi Hartatak / Internet Archive, CC BY 3.0, trimmed",
+  "voice": "Sulafat via gemini-3.1-flash-tts-preview",
+  "narration_source": "out/velocity/2026-12-26-velocity-2/narration.json",
+  "narration": [
+    "December 23rd UAF can compete to host new farm research hubs under the farm bill.",
+    "The law lets 1862 land grant schools host hubs and UAF ties its roots to that year.",
+    "Digital farming is one focus for the hubs and it takes in AI and remote sensing.",
+    "But the law sets no dollar amount for hubs and any money depends on Congress.",
+    "So for now Alaska's school can only compete for a hub and there is no award."
+  ],
+  "heard": [
+    "December 23rd, UAF can compete to host new farm research hubs under the Farm Bill.",
+    "The law lets 1862 land-grant schools host hubs, and UAF ties its roots to that year.",
+    "Digital farming is one focus for the hubs, and it takes in AI and remote sensing.",
+    "but the law sets no dollar amount for hubs, and any money depends on Congress.",
+    "So for now Alaska School can only compete for a hub, and there is no reward."
+  ],
+  "voice_seconds": 25.69,
+  "voice_lufs": -15.8,
+  "music_under_voice_lufs": -38.8,
+  "music_in_pauses_lufs": -28.9,
+  "voice_over_music_db": 23.0,
+  "bed_offset_seconds": 126.67,
+  "real_ending": true,
+  "drop_at_s": null,
+  "duck_db": 9.9,
+  "pause_under_voice_db": 13.1,
+  "voiced": [
+    [
+      0.16,
+      5.34
+    ],
+    [
+      5.72,
+      12.26
+    ],
+    [
+      12.66,
+      17.38
+    ],
+    [
+      17.74,
+      22.3
+    ],
+    [
+      23.06,
+      27.36
+    ]
+  ],
+  "effects": 4,
+  "sound_check": "pass",
+  "motion_check": "pass",
+  "contact_sheet": "out/velocity/2026-12-26-velocity-2/reel.mp4.sheet.jpg",
+  "motion": {
+    "seconds_sampled": 29.0,
+    "samples": 58,
+    "mean_frame_change": 14.49,
+    "mean_change_after_pan_zoom": 14.52,
+    "cuts": 8,
+    "compositions": 7,
+    "composition_seconds": [
+      3.5,
+      2.5,
+      1.5,
+      5.5,
+      4.0,
+      1.5,
+      9.5
+    ],
+    "dominant_share": 0.328,
+    "live_motion_median": 0.06,
+    "live_motion_mean": 0.072,
+    "black_seconds": 0.0,
+    "opening_first_frame_black": false,
+    "opening_first_second_motion": 0.0781,
+    "opening_live_motion_median": 0.0509
+  },
+  "sound": {
+    "integrated_lufs": -15.9,
+    "true_peak_dbtp": -2.2,
+    "first_second_lufs": -15.8,
+    "longest_silence_seconds": 0.0,
+    "bed_jump_db": 0.6,
+    "voice_over_music_db": 21.8
+  },
+  "lufs": -15.9,
+  "sha256": "1f1da51216f0e68637aa7af74b2ce6968384d44416ef3fe396dd55e5b59d50e5"
+}

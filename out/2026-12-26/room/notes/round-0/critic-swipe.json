@@ -1,0 +1,84 @@
+{
+ "agent": "critic-swipe",
+ "strict": false,
+ "premortem": "Nobody stayed past second three because frame 0 asks the thumb to decode something before it gives anything back. A small grey grid of 100 dark squares fills the middle of the frame, 6 of them amber, with no number on it, an ILLUSTRATION badge and a two-line legend to read, and the bottom third of the frame empty. The 27% doesn't land until about 2.0 s, and then the film cuts to a macro of plain yellow squares with nothing to read on it. The voice opens on 'SEMS audit', jargon that is never explained, so the cold viewer can't say what this is, where it is, or why an Alaskan should care. Alaska doesn't show up until 21.9 s. The question the hook opens ('who checks the rest?') is never answered: the film turns into a cybersecurity rule and a comment deadline. The first five seconds say 27 percent four ways, which is a reason to leave. At the end the deadline is wiped off the panel before the voice finishes saying it, so the payoff never gets its hold.",
+ "notes": [
+  {
+   "id": "s1",
+   "rubric": "hook_test",
+   "where": "frame 0 (0.0s), shot s1a",
+   "evidence": "f0000.png (/home/user/alaskaaicarousels/out/2026-12-26/film/stills/f0000.png): a 10x10 grid of grey windows about 720 px wide at frame centre, 6 of the top row lit gold with a 7th half lit. Above it sit 'ILLUSTRATION' and 'EACH WINDOW IS ONE PERCENT OF RIGS', with a 'PROPOSED' tag on the right. No number, no face, no large object. From roughly y 1100 to 1920 the frame is empty backdrop. The plan's stake block claims 'on_screen_s': 0.978, but no numeral is in f0000 or f0015.",
+   "note": "Hook-test question 4 fails. With the sound off, frame 0 gives a thumb nothing to stop for. The only thing to read is a legend that explains how to read a chart the viewer hasn't decided to care about yet, and the meaning arrives only after the count builds."
+  },
+  {
+   "id": "s2",
+   "rubric": "H3",
+   "where": "0.978s to 2.0s, shot s1a",
+   "evidence": "The plan puts lbl-27 at_s 1.599 and stake on_screen_s 0.978. In f0050.png (1.667s) the 27 windows are lit and no '27%' is on screen. The '27%' numeral first appears in f0060.png (2.0s). The voice says 'percent' at 0.978s.",
+   "note": "The numeral reaches the picture about a second after the voice says it, and later than the plan claims. The one stake the hook has is shown for about 0.3 s before the cut at 2.3s takes the numeral away again (f0070 has no number). For a cold viewer the number shares the screen with the words only for an instant."
+  },
+  {
+   "id": "s3",
+   "rubric": "H7",
+   "where": "2.3s to 3.25s, shot s1b",
+   "evidence": "f0070.png (2.333s): full-frame macro of nine plain gold squares and three grey ones, the caption 'of active drilling' and nothing else. No number, no label, no stamp yet (the stamp lands at 3.254s per the plan, first visible in f0105.png).",
+   "note": "Just before second 3, the moment this account loses 78.8 percent of viewers, the screen shows nearly a full second of abstract yellow tiles that carry no information. A cold viewer who joins here sees a colour field and a subtitle."
+  },
+  {
+   "id": "s4",
+   "rubric": "hook_test",
+   "where": "0.15s to 3.0s, line l1",
+   "evidence": "Voice to 3.0s: 'Twenty seven percent of active drilling rigs had a SEMS audit'. No place, no Alaska, no consequence. 'Alaska' is first spoken at 23.448s (voice_timing word 66), and the coast first appears in shot s5a at 22.08s.",
+   "note": "Hook-test questions 1 and 2 fail. At 3 s the viewer can't say what this is about in one specific sentence: 'SEMS' is never explained, and nothing says offshore, cyber or Alaska. Nothing names why an Alaskan would care. The stake for this account's audience is 19 seconds away."
+  },
+  {
+   "id": "s5",
+   "rubric": "H5",
+   "where": "hook_question / hook_answered_at_s 7.126",
+   "evidence": "hook_question: 'If only 27 percent of rigs had a SEMS audit, who checks the rest?' At the plan's answer time, 7.126s, the voice says 'never' ('But fifty percent of the rigs had never been audited'). No later line says who checks. The film goes on to OT cyber assessment (l3), a security rule (l4), an Arctic clause (l5) and a comment deadline (l6).",
+   "note": "The question the hook opens is never answered. The 7.126s moment makes the question worse, and the film then drops it for a different subject. A viewer who stays for the answer doesn't get one, and the hook's promise doesn't match the film's proposition, which is the cyber requirement and the deadline."
+  },
+  {
+   "id": "s6",
+   "rubric": "S4",
+   "where": "0.0s to 5.75s, shots s1a, s1b, s1c",
+   "evidence": "The 27 share is said four times in the first 5.75 s: the lit windows plus the '27%' numeral (s1a, f0060), 'ONE OF THE 27 GOLD WINDOWS' (s1b, f0125), the highlighted 'only 27% of active drilling rigs had received a SEMS audit in the past 3 years' (s1c, f0160), and the voice.",
+   "note": "Three shots in a row repeat the beat before them. The macro and the printed page add a stamp and a source line, but to the viewer it is the same number three times. That is the first 5.75 s, when the film most needs to move forward."
+  },
+  {
+   "id": "s7",
+   "rubric": "H8",
+   "where": "0.0s to 2.3s, shot s1a",
+   "evidence": "Shot list: the first cut is at 2.3s (s1a to s1b). Inside s1a the only change is windows lighting one by one in a small grid (6 lit at 0.0s in f0000, 15 at 0.5s in f0015, 27 at 1.667s in f0050) plus a slow push in.",
+   "note": "No structural visual change comes by 1.5s. The first cut is at 2.3s, and the in-frame change before it is a slow fill of small tiles in the middle third of the frame, which barely registers on a phone in feed."
+  },
+  {
+   "id": "s8",
+   "rubric": "R3",
+   "where": "31.312s to 34.967s, shot s6b",
+   "evidence": "The date stamps at 31.312s ('February'). f0950.png (31.667s) and f0975.png (32.5s) show 'COMMENTS DUE February 22nd, 2027' over the full panel. By f1008.png (33.6s), still under the spoken 'twenty seven.', the date, the 'PUBLIC COMMENT PERIOD' nameplate text and all oxide windows are gone, leaving 8 gold windows. The plan's own hold field says 'payoff hold on the dated next step, 2.5 s or more before any move'.",
+   "note": "The payoff is wiped while the voice is still saying it. The date is on screen for under 2.3 s, shorter than the plan's own 2.5 s hold, and the caption 'twenty seven.' sits under a panel that no longer shows the year. The payoff has no real hold."
+  },
+  {
+   "id": "s9",
+   "rubric": "L1",
+   "where": "33.6s to 34.967s, last frames",
+   "evidence": "f1008.png (33.6s): the reset panel with 8 gold windows, a blank nameplate, no date and no numbers, under the caption 'twenty seven.'. Voice ends at 33.64s and the film runs to 34.967s, about 1.3 s after the last word on the reset picture.",
+   "note": "The film doesn't end on its payoff. The last 1.3 s show a reset panel with no new meaning, and that tail sits right against the 35 s L3 ceiling (length_s 34.967)."
+  },
+  {
+   "id": "s10",
+   "rubric": "L2",
+   "where": "last frame (34.967s) to frame 0",
+   "evidence": "f1008.png (33.6s, the latest still in the index): 8 gold windows, the legend 'EACH WINDOW IS ONE PERCENT OF RIGS' missing, nameplate blank. f0000.png: 6 gold windows plus a half-lit 7th, the legend present, nameplate 'ACTIVE DRILLING RIGS'. The index has no still at the true last frame (1048).",
+   "note": "On replay, the legend and the nameplate text pop on and the lit count steps backward, from 8 at the end to 6 at frame 0. The loop reads as a restart, not a continuous image. The true last frame isn't in the stills index, so the final state there can't be confirmed."
+  },
+  {
+   "id": "s11",
+   "rubric": "R1",
+   "where": "11.96s to 16.1s, shot s3b",
+   "evidence": "s3b duration_s 4.14, hold 'a held read of the form while the requirement builds, 4.1 s'. This is not the payoff hold; the payoff hold is s6b.",
+   "note": "A 4.14 s shot of a clipboard form runs past the 4.0 s limit after 10 s. It is named as a hold, but it isn't the emotional hold. It falls just after the 9.3s turn into jargon ('operational technology cybersecurity risk'), when attention is already thin."
+  }
+ ]
+}

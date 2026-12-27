@@ -1,0 +1,210 @@
+[
+  {
+    "slide": 1,
+    "verdict": "revise",
+    "encoding_reads": "n/a, no dossier states field 11a",
+    "transcription": [
+      "01 / 07",
+      "27%",
+      "of active offshore drilling rigs had a SEMS audit in",
+      "three years, Interior says",
+      "ILLUSTRATION.",
+      "EACH WINDOW IS",
+      "ONE PERCENT OF",
+      "RIGS.",
+      "PROPOSED",
+      "alaskaaihq.com"
+    ],
+    "transcription_diffs": [],
+    "frame_causes": {
+      "b": {
+        "ok": false,
+        "object": "the annunciator panel, bezel x 321-1029, y 496-1205",
+        "where": "x 345-1005, y 520-705 (the 27 gold windows); x 321-1029, y 496-1205 (bezel)",
+        "why": "The bezel, screws, the unlit lenses (inner gradient plus specular dot) and the buttons are modelled. The 27 gold windows, which are the cover's focal mass, are not. They are flat #FFC72C squares re-stamped after the grade, and each one is larger than the unlit lens (about 52 px against 44 px design, tiles r2c1 and r2c2). The stamp paints over the recess and the bezel occlusion ring, so the lenses show no glass, no specular and no recess, only a faint centre glow and the white bar. The panel face between the lenses is a flat near-black field. The plan's bezel-lip contact on the desk did not survive either: the bezel ends about 58 px above the desk. At full size the hero reads as a UI tile grid in a frame, not as glass lenses in metal."
+      },
+      "c": {
+        "ok": false,
+        "where": "desk y 1262-1350 full width; console face x 0-320, y 700-1240",
+        "why": "The lower four lens rows, the grille, the buttons and the tag render as promised. The desk does not. It is a near-uniform grey brushed band with a bright top line and no lit-to-lee grade from #4A5864 to #1B2731, and it carries no contact shadow from the bezel or the console foot (tile r3c2, y 1262-1350). Field 4a promised both. Separately, the console face left of the bezel is a 320 x 540 px field of plain brushed steel with nothing in it but the stamp. That region is outside the declared quiet zone (y 80-470) and has no event."
+      },
+      "d": {
+        "ok": false,
+        "where": "x 70-260, y 1272-1308 (tile r3c1); x 321-345 and x 1005-1029, y 496-1205 (tiles r2c1, r2c2, r3c1, r3c2); x 630-650, y 570-600 (tile r2c2)",
+        "why": "The native crops are current and I read all six. Three defects. (1) The site fixture's knockout prints as a hard-edged darker rectangle on the desk, a reserve edge. (2) The bezel's vertical stiles carry horizontal brush streaks, so the lay runs across the member instead of along it. (3) A stray amber hotspot or bloom sprite sits between rows 1 and 2 near column 5, unrelated to any lens."
+      }
+    },
+    "checklist_results": [
+      {"item": "exactly 27 gold windows, rows 1 and 2 and row 3 cols 1 to 7, countable at 432 px", "pass": true},
+      {"item": "the panel reads as hardware at 160 px (grid, bezel, three buttons)", "pass": true},
+      {"item": "contact shadow under the bezel lip and every button; the desk runs off three edges", "pass": true},
+      {"item": "no lens bloom within 24 px of a type box; deck line in two lines", "pass": true},
+      {"item": "gold only on the 27 lenses", "pass": true},
+      {"item": "cover word count 12 or fewer", "pass": true},
+      {"item": "the stamp says illustration and the unit", "pass": true}
+    ],
+    "issues": [
+      {
+        "severity": "major",
+        "where": "27 gold windows, x 345-1005, y 520-705",
+        "problem": "The lit lenses are flat gold stamps that overpaint their recess. Each is about 52 px wide against the unlit lens's 44 px, with no glass specular, no occlusion ring and no bloom beyond a faint centre glow. The focal mass reads as flat UI tiles, so cause b fails.",
+        "fix": "In akannunciator.js, clip the post-grade gold re-stamp to the lens aperture the unlit lenses use (inset to the same 44 px design square, keeping the 3 px dark recess ring around it). Draw it as a radial emissive fill: #FFE08A core of r 6 px, #FFC72C over the middle 60%, #C9961E at the edge. Then draw a white glass specular crescent (alpha 0.3, upper left) and the engraved bar. Run AKPOST.holdInk('#FFC72C') after this so the midfield stays exact. Cap the bloom at 6 px and let the recess ring occlude it, as the dossier's risk flag says."
+      },
+      {
+        "severity": "major",
+        "where": "desk, y 1262-1350",
+        "problem": "The desk is a flat grey band. It has no lit-to-lee grade and no contact shadow from the console foot or the buttons, although field 4a promised both. Cause c fails.",
+        "fix": "Give the desk plane a vertical gradient from #4A5864 at its lit lip (y 1262) to #1B2731 at y 1350, with a soft key pool at upper left. Add AKT.contactShadow along the console foot and under the button strip onto the desk at y 1262-1292 (radius 18, opacity 0.55). Keep the 1 px lit lip line."
+      },
+      {
+        "severity": "major",
+        "where": "console face, x 0-320, y 700-1240",
+        "problem": "This is a 320 x 540 px eventless brushed-steel field outside the declared quiet zone, holding only the stamp. The left third of the hardware has nothing happening in it.",
+        "fix": "Model the console face. Grade it from the overhead-left key (#22303B at upper left to #121C25 toward the bottom), add a vertical panel seam at x 296 (a 2 px groove with a lit right lip) with two screw heads at y 720 and y 1220, and let the bezel cast a soft shadow down and right onto the face. Keep the stamp where it is, on a calm patch."
+      },
+      {
+        "severity": "major",
+        "where": "site fixture knockout, x 70-260, y 1272-1308 (tile r3c1)",
+        "problem": "The 'alaskaaihq.com' knockout prints as a visible darker rectangle with hard edges, a reserve edge. Cause d fails.",
+        "fix": "Replace the box with a 6 px Gaussian-feathered elliptical knockout at alpha 0.25 or less, or drop the knockout: #46545F on the desk already reads as a decorative fixture."
+      },
+      {
+        "severity": "major",
+        "where": "bezel stiles, x 321-345 and x 1005-1029, y 496-1205 (tiles r2c1, r2c2)",
+        "problem": "The brushed texture runs horizontally across the vertical stiles, so the lay runs across the form instead of with it. Cause d fails.",
+        "fix": "In akannunciator.js, build the bezel as four mitred members, each with its own UV rotation, so the brushed map's lay runs along each member's length (rotate the stile texture 90 deg), and miter the corners at 45 deg."
+      },
+      {
+        "severity": "major",
+        "where": "x 630-650, y 570-600 (tile r2c2)",
+        "problem": "A stray amber hotspot sits between rows 1 and 2 near column 5. It belongs to no lens and reads as a rendering glitch next to the focal block.",
+        "fix": "Find the point light or bloom sprite at that position in the scene (most likely an emissive spill light placed at the block centroid, rendered visible or reflected in the face) and remove it, or set its sprite visible = false and keep only its light contribution."
+      },
+      {
+        "severity": "polish",
+        "where": "deck line line 1, y 350-450",
+        "problem": "Line 1 ends on the preposition 'in' ('...had a SEMS audit in').",
+        "fix": "Author the break: 'of active offshore drilling rigs had a SEMS audit<br>in three years, Interior says' (fits two lines at 37.5 px)."
+      },
+      {
+        "severity": "polish",
+        "where": "bezel material",
+        "problem": "The bezel reads saturated blue, about #4E6E90, not the palette's brushed steel #4A5864.",
+        "fix": "Desaturate the bezel base colour to #4A5864, or cool the environment map's blue cast on the bezel material, so the lenses stay the only saturated light (ISA-101 night shift)."
+      }
+    ],
+    "strengths": [
+      "The 27% hook at 240 px in Unbounded stops a scroll at 432 px, and the 27 gold windows are countable in the thumb.",
+      "The buttons on lit collars, the perforated horn grille and the manila PROPOSED tag wired to TEST are well modelled. Keep them.",
+      "The unlit lenses with their inner gradient and specular dot read as glass. Match the gold lenses to them, not the reverse.",
+      "Text never sits over geometry. The quiet zone above the panel is clean, and the eye path from the hook to the deck line to the gold block works."
+    ],
+    "score_0_10": 7.0
+  },
+  {
+    "slide": 2,
+    "verdict": "revise",
+    "encoding_reads": "n/a, no dossier states field 11a",
+    "transcription": [
+      "02 / 07",
+      "50% had never",
+      "been audited",
+      "Interior's own proposed rule, published December 22nd,",
+      "carries both numbers. It would require offshore operators to",
+      "assess their operational technology cybersecurity risk, the",
+      "hardware and software that monitor and control platform",
+      "equipment.",
+      "27%",
+      "SEMS AUDIT IN THE",
+      "PAST THREE YEARS",
+      "50%",
+      "NEVER AUDITED",
+      "PROPOSED",
+      "alaskaaihq.com"
+    ],
+    "transcription_diffs": [],
+    "frame_causes": {
+      "b": {
+        "ok": false,
+        "object": "the annunciator panel, bezel x 381-959, y 600-1178",
+        "where": "x 381-959, y 600-1178",
+        "why": "The plan names 50 oxide emissive lenses throwing warm spill onto the bezel and desk, glass specular on every lens, and a contact shadow at the bezel lip. The oxide lenses do glow, with a radial fill and a hot centre. The bezel's lower rail and the desk show no warm spill at all; both stay neutral blue-grey (tile r3c2). The gold lenses are the same flat oversized stamps as on 01, and neither the gold nor the oxide lenses carry a glass specular. The bezel does not meet the desk, so there is no lip contact there."
+      },
+      "c": {
+        "ok": false,
+        "where": "desk y 1225-1350 full width; left column x 0-380, y 760-1000 and y 1100-1225",
+        "why": "The five oxide rows, the leader, the buttons and the tag are present. The desk is a flat neutral grey band, about 125 px tall, with no oxide spill and no lit-to-lee grade or contact shadow. Field 4a promised the spill as the band's defining event. The label column also leaves a 300 x 240 px eventless steel field between the two labels and another empty strip below NEVER AUDITED, both outside the quiet zone (y 90-580)."
+      },
+      "d": {
+        "ok": false,
+        "where": "x 650-690, y 900-1135 (tile r3c2); x 620-635, y 690-705 (tile r2c2); x ~995, y 90-900 (tiles r1c2, r2c2); x 628-640, y 1227-1233 (tile r3c2); x 70-260, y 1272-1308 (tile r3c1)",
+        "why": "The crops are current and I read all six. Five defects. (1) Paired stray orange glints sit beside the lens centres in columns 5 and 6 of every oxide row, a duplicated highlight artifact. (2) A stray amber hotspot sits in row 2 near column 4. (3) A vertical seam runs at about x 995, where the brushed lay stops and the steel changes tone, a reserve edge. (4) A manila sliver pokes out below the PROPOSED tag. (5) The site fixture knockout prints as a hard rectangle."
+      }
+    },
+    "checklist_results": [
+      {"item": "27 gold, 50 oxide, 23 unlit, the oxide block exactly the bottom five rows", "pass": true},
+      {"item": "the 23 carries no number and no label", "pass": true},
+      {"item": "body fits in five lines, clear of the bezel", "pass": true},
+      {"item": "both labels readable at 432 px, leaders end on the grid edge", "pass": true},
+      {"item": "oxide spill on the bezel and desk, contact shadow at the lip", "pass": false},
+      {"item": "gold only on the 27 lenses and the gold numeral", "pass": true}
+    ],
+    "issues": [
+      {
+        "severity": "major",
+        "where": "bezel lower rail y 1155-1180 and desk y 1225-1350, x 380-960",
+        "problem": "There is no oxide spill anywhere. The bezel lip and the desk stay neutral, so the block reads as a lit sticker, not as light in a room. Cause b and cause c fail, and so does checklist item 5.",
+        "fix": "Add the planned per-row RectAreaLight (colour #D9542A, intensity scaled by each row's lit count, 540 mm wide, facing +z and tilted 30 deg down) so it lights the bezel's lower rail and the desk. Alternatively, after the render, composite a 2D warm pool: a radial gradient of #7A3420 at alpha 0.22 with screen blend, centred at (670, 1200), rx 360, ry 110, clipped to the bezel rail and desk and kept off the labels at x < 360. Grade the desk from lit to lee as described for 01, and add AKT.contactShadow along the console foot at y 1225-1255."
+      },
+      {
+        "severity": "major",
+        "where": "gold rows x 400-940, y 620-782; all lenses",
+        "problem": "The gold lenses are flat stamps that overpaint their recess, as on 01. Neither the oxide nor the gold lenses carry the planned glass specular.",
+        "fix": "Use the same clipped radial gold re-stamp inside the unlit lens aperture as on 01, with the recess ring kept. Add a white specular crescent at alpha 0.3, upper left, on every lit lens (gold and oxide) after the emissive re-stamp, then run holdInk."
+      },
+      {
+        "severity": "major",
+        "where": "oxide rows columns 5 and 6, x 650-690, y 900-1135 (tile r3c2); x 620-635, y 690-705 (tile r2c2)",
+        "problem": "Paired stray orange glints sit beside the lens centres in two columns of every oxide row, and an amber hotspot sits in gold row 2. Both are duplicated highlight or light-sprite artifacts. Cause d fails.",
+        "fix": "Remove the extra highlight source. Most likely two area or point lights sit at the block centre line and are reflected in the lens glass, or the bloom stamp is drawn twice with an x offset. Keep one specular per lens, placed by the key direction (upper left), and hide the light helper sprites."
+      },
+      {
+        "severity": "major",
+        "where": "x ~995, y 90-900 (tiles r1c2, r2c2)",
+        "problem": "A vertical seam at about x 995 marks where the brushed-steel lay ends and a darker, smoother fill begins. It is a reserve edge or tile boundary running the full height of the upper frame.",
+        "fix": "Size the console brushed texture plane or canvas past the frame (x -40 to 1120) and feather any AKPOST.reserve rect by 24 px or more, so no texture boundary falls inside the frame."
+      },
+      {
+        "severity": "major",
+        "where": "left label column, x 0-380, y 760-1000 and y 1100-1225",
+        "problem": "These are eventless brushed-steel fields outside the quiet zone. The left 35% of the lower two thirds carries only two labels.",
+        "fix": "Grade the console face from the key as on 01. Add a vertical panel seam at x 360 with screw heads at y 640 and y 1200, and let the oxide spill reach the console face's lower right (x 300-380, y 1000-1225). Optionally move the panel left by 40 px so it centres closer to x 640, and shorten the leaders' level run to match."
+      },
+      {
+        "severity": "polish",
+        "where": "PROPOSED tag lower edge, x 628-640, y 1227-1233 (tile r3c2); site knockout x 70-260, y 1272-1308 (tile r3c1)",
+        "problem": "A manila sliver of the tag's back face or duplicate shows below the tag, and the site fixture knockout prints as a hard rectangle.",
+        "fix": "Clip the tag's back face or shadow copy so only its soft cast shows (dark, alpha 0.35, no manila). Feather the site knockout as on 01 or drop it."
+      },
+      {
+        "severity": "polish",
+        "where": "body last line, y ~515-530",
+        "problem": "The fifth line holds one word, 'equipment.', a widow.",
+        "fix": "Set the body max width to 920 px, or the size to 31 px, so the fifth line carries at least 'platform equipment.'. Recheck the five-line maximum after fonts.ready."
+      },
+      {
+        "severity": "polish",
+        "where": "label caps 'SEMS AUDIT IN THE PAST THREE YEARS', 'NEVER AUDITED'",
+        "problem": "The label caps are set at 22 px, under the 24 px mobile floor (QA warn), though they are readable in the thumb.",
+        "fix": "Raise the label caps to 24 px at +6% tracking (two lines still fit in 270 px)."
+      }
+    ],
+    "strengths": [
+      "The oxide block is the slide's loudest mass, and the 27 / 23 / 50 split reads instantly at 432 px with no legend inside the grid.",
+      "The knee leaders are short, quiet and land on the grid edge (2 px). The gold and oxide label numerals tie colour to share cleanly.",
+      "The headline holds two lines, the body holds five and stays clear of the bezel, and no text sits over geometry.",
+      "The swung PROPOSED tag on TEST and the modelled buttons carry the continuity device well."
+    ],
+    "score_0_10": 7.2
+  }
+]

@@ -1,0 +1,128 @@
+{
+ "edition": "2026-12-26-velocity-1",
+ "producer": "velocity-producer",
+ "proposition": "A journal paper published December 22nd, with two Alaska Native Tribal Health Consortium researchers among its seven authors, aims AI at reports of unusual environmental events, and the authors report it ranks similar reports better than text only AI.",
+ "viewer": "An Alaskan scrolling LinkedIn who cares about land, fish and wildlife and has heard little about AI research with Alaska co-authors.",
+ "payoff_frame": "A field report card with a photo becomes one point among related reports, linked by place, time and meaning, held as the line says it is a research framework tested on Local Environmental Observer Network data.",
+ "mandatories": [
+  "Research framework only, never production use or rollout (C18)",
+  "Say the Local Environmental Observer Network, never ANTHC's LEO Network",
+  "Outperform is what the authors report (C07)",
+  "Two of the seven listed authors is a plain count (C12)",
+  "Dead whale is the paper's own example, never drawn, no place or date (C09)",
+  "No accuracy figures, report counts or dataset size",
+  "Do not expand CAMERA",
+  "Not brand new, a June preprint exists (C17); the dated event is December 22nd (C01)"
+ ],
+ "target_runtime_s": 32,
+ "stakes": [
+  "land",
+  "fish_and_resources"
+ ],
+ "claims": [
+  {
+   "id": "C01",
+   "text": "ACM Transactions on Spatial Algorithms and Systems published the paper online on December 22nd.",
+   "source_url": "https://api.crossref.org/works/10.1145/3828544",
+   "quote": "\"published-online\":{\"date-parts\":[[2026,12,22]]}"
+  },
+  {
+   "id": "C04",
+   "text": "The framework uses AI foundation models including large language models and vision-language models.",
+   "source_url": "https://api.crossref.org/works/10.1145/3828544",
+   "quote": "AI foundation models, including Large Language Models (LLMs) and Vision-Language Models (VLMs)"
+  },
+  {
+   "id": "C05",
+   "text": "One method in the paper, CAMERA, fuses text and images to build richer embeddings than text alone.",
+   "source_url": "https://api.crossref.org/works/10.1145/3828544",
+   "quote": "(CAMERA), which fuses textual and visual information to generate richer embeddings than those derived from text alone"
+  },
+  {
+   "id": "C06",
+   "text": "A second method, the Adaptive Spatial and Temporal Re-ranking Algorithm or ASTRA, improves similarity ranking by weighing place and time.",
+   "source_url": "https://api.crossref.org/works/10.1145/3828544",
+   "quote": "Adaptive Spatial and Temporal Re-ranking Algorithm (ASTRA), which improves similarity ranking"
+  },
+  {
+   "id": "C07",
+   "text": "The authors report that their vision-language methods outperform text-only LLM-based approaches at similarity ranking.",
+   "source_url": "https://api.crossref.org/works/10.1145/3828544",
+   "quote": "our VLM-enhanced methods outperform unimodal, LLM-based approaches in similarity ranking effectiveness"
+  },
+  {
+   "id": "C08",
+   "text": "The methods were tested on a dataset from the Local Environmental Observer Network.",
+   "source_url": "https://api.crossref.org/works/10.1145/3828544",
+   "quote": "using a dataset from the Local Environmental Observer Network"
+  },
+  {
+   "id": "C09",
+   "text": "The abstract's own example of an event report is a dead whale washed ashore in Alaska.",
+   "source_url": "https://api.crossref.org/works/10.1145/3828544",
+   "quote": "(e.g., a dead whale washed ashore in Alaska)"
+  },
+  {
+   "id": "C10",
+   "text": "Co-author Michael Brook is listed with the Alaska Native Tribal Health Consortium in Anchorage.",
+   "source_url": "https://api.crossref.org/works/10.1145/3828544",
+   "quote": "\"name\":\"Alaska Native Tribal Health Consortium\""
+  },
+  {
+   "id": "C11",
+   "text": "Co-author Michael Brubaker is listed with the Alaska Native Tribal Health Consortium.",
+   "source_url": "https://api.openalex.org/works/doi:10.1145/3828544",
+   "quote": "Alaska Native Tribal Health Consortium"
+  },
+  {
+   "id": "C12",
+   "text": "Two of the paper's seven authors are from the Alaska Native Tribal Health Consortium.",
+   "source_url": "https://api.crossref.org/works/10.1145/3828544",
+   "quote": "\"name\":\"Alaska Native Tribal Health Consortium\""
+  },
+  {
+   "id": "C13",
+   "text": "The other five authors are from Arizona State University and the Woodwell Climate Research Center.",
+   "source_url": "https://api.crossref.org/works/10.1145/3828544",
+   "quote": "Arizona State University, Tempe ... Woodwell Climate Research Center, Falmouth"
+  },
+  {
+   "id": "C16",
+   "text": "The paper runs 25 pages in the journal.",
+   "source_url": "https://api.crossref.org/works/10.1145/3828544",
+   "quote": "\"page\":\"1-25\""
+  },
+  {
+   "id": "C17",
+   "text": "An earlier version of the paper was posted to arXiv in June.",
+   "source_url": "https://arxiv.org/abs/2606.28369",
+   "quote": "Submitted 15 June 2026 (v1)"
+  },
+  {
+   "id": "C18",
+   "text": "The authors say the framework helps data curators and the general public by linking related event reports, and no fetched source says ANTHC or LEO uses it in production.",
+   "source_url": "https://api.crossref.org/works/10.1145/3828544",
+   "quote": "By automatically linking relevant event reports, the proposed framework helps both data curators"
+  }
+ ],
+ "fact_check": {
+  "by": "fact-checker",
+  "signed": [
+   "C01",
+   "C04",
+   "C05",
+   "C06",
+   "C07",
+   "C08",
+   "C09",
+   "C10",
+   "C11",
+   "C12",
+   "C13",
+   "C16",
+   "C17",
+   "C18"
+  ],
+  "open_flags": []
+ }
+}

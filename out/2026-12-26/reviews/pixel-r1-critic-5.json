@@ -1,0 +1,84 @@
+{
+  "slide": 7,
+  "verdict": "revise",
+  "encoding_reads": "n/a, no dossier on this deck states field 11a",
+  "transcription": [
+    "07 / 07",
+    "If half the rigs",
+    "were never audited,",
+    "who checks the cyber",
+    "assessment?",
+    "Comments are due February 22nd, 2027. Search BSEE-2026-0331 at",
+    "regulations.gov.",
+    "ALASKA.AI",
+    "PROPOSED",
+    "alaskaaihq.com"
+  ],
+  "transcription_diffs": [],
+  "frame_causes": {
+    "b": {
+      "ok": false,
+      "object": "the halftone annunciator panel, bezel plus 10 x 10 window grid",
+      "where": "x 287-814, y 578-1078",
+      "why": "The plan says halftone dot size should model the bezel's lit face and lee. What survived is a thin lighter strip on the left bezel (x 287-305), a bottom lip (y 1050-1075) and a dark lee gutter on the right (x 793-814). The TOP bezel face, the one an overhead-left key at elevation 35 lights hardest, has no lit row: the dots just thin out into the wall's top fade (tiles r2c1/r2c2, design y 575-610). The steel plate between the windows screens to near-empty black (tile r2c2), so no metal reads. At 432 px the panel looks like a black hole cut into a dotted wall, not a raised steel object with a bezel. The 2D button is far better modelled than the largest object on the frame."
+    },
+    "c": {
+      "ok": true,
+      "where": "y 900-1350",
+      "why": "The band renders what 4a promised. The gold ACK button sits in its guard ring with a lit crown, a darker skirt and a cast down-right (x 703-898, y 1095-1290). The PROPOSED tag hangs from the ring with a blank line under the word (x 570-695, y 1225-1290). The halftone desk runs off the left, right and bottom edges, and the Polaris and wordmark sit on the darkest field. One shortfall: the desk does not visibly grade from lit to lee. It is close to uniform apart from the reserve blot (see polish)."
+    },
+    "d": {
+      "ok": false,
+      "where": "x 50-460, y 1130-1330 (tile r3c1); x 0-1080, y 1076-1084 (tiles r3c1, r3c2)",
+      "why": "Read all six tiles. The 35 deg dot screen itself is clean, with no moire and no banding in the guard ring gradient (r3c2). Two artifacts remain. (1) The feathered knockout under the wordmark and site fixture is a darker soft rectangle in the desk halftone. In tile r3c1 it is a smudge, and on the 432 px feed thumb it reads as a dark box behind ALASKA.AI (thumb x 20-180, y 460-540). That is a reserve edge. (2) The desk-to-wall break at design y about 1080 is a row of dropped dots across the full width. Because the rotated screen is cut by a horizontal line, it shows as a dashed, stair-stepped seam, not a modelled desk edge."
+    }
+  },
+  "checklist_results": [
+    {"item": "one single ask, no source note anywhere", "pass": true},
+    {"item": "the date reads February 22nd, 2027 with the docket", "pass": true},
+    {"item": "the halftone panel's grid and bezel readable at 432 px", "pass": true},
+    {"item": "the ACK button is the only lit object, with a contact shadow on its collar", "pass": true},
+    {"item": "the frame is the darkest of the deck by mean L*", "pass": true},
+    {"item": "gold only on the button and the Polaris", "pass": true}
+  ],
+  "issues": [
+    {
+      "severity": "major",
+      "where": "halftone panel bezel and plate, x 287-814, y 578-1078",
+      "problem": "Frame cause b. The largest object is under-modelled. The top bezel face shows no lit dots, the plate between windows screens to empty black, and the panel reads as a recess cut into the wall, not a raised steel annunciator. Only a left strip and a right gutter carry light and lee.",
+      "fix": "In slide-07's halftone pass, apply a tone curve to the offscreen akthree luminance before computing dot radius: gamma about 0.7, then remap so the bezel's top and left faces (normal facing az 315 / el 35) land at dot radius 2.6 to 3.0 px of the 3.5 px half-cell. Set a dot floor of radius 0.9 px for any pixel of the plate material, so the steel face carries a fine even screen distinct from the #070D13 gaps. If the source is too dark, raise the key intensity or AKANN.three's environment intensity for this offscreen render only. The bezel should read lighter than the wall field it sits on, top and left lit, bottom and right in lee."
+    },
+    {
+      "severity": "major",
+      "where": "reserve under wordmark and site fixture, x 50-460, y 1130-1330",
+      "problem": "Frame cause d. The knockout under 'ALASKA.AI' and 'alaskaaihq.com' darkens the desk halftone in a soft rectangle that reads as a dark box on the 432 px thumb. That is a reserve edge.",
+      "fix": "Make the desk's darkest field part of the lee grade rather than a reserve. Feed a radial luminance falloff centred near (260, 1260), radius about 420, into the halftone source so the dots shrink smoothly toward it. Then cut the AKPOST.reserve on this frame to the 6 px feathered knockout under 'alaskaaihq.com' only, as the fixture spec says, and drop the wordmark reserve. White 30 px wordmark on #34414B dots at that size clears contrast without one."
+    },
+    {
+      "severity": "major",
+      "where": "desk-to-wall edge, full width, y 1076-1084",
+      "problem": "Frame cause d. The edge where the desk meets the console face is a row of dropped dots, a dashed and stair-stepped seam produced by a horizontal cut through a 35 deg screen, not a modelled edge.",
+      "fix": "Model the edge in the halftone source. Add a 6 to 8 px lit nosing strip (luminance about 0.55, lit from above) at y 1076-1084 with a 10 px soft shadow below it, so the screen makes a row of large dots over a row of small ones. Do not mask a row out. Optionally draw a 1 px #4A5864 hairline at 0.35 alpha along the nosing after the screen."
+    },
+    {
+      "severity": "polish",
+      "where": "desk halftone, x 0-1080, y 1084-1350",
+      "problem": "Field 4a promises the desk 'graded from lit to lee'. It reads close to uniform, so the band's event rests entirely on the button and tag.",
+      "fix": "Add a linear luminance ramp to the desk source, 0.38 at its top-left (0, 1084) to 0.14 at bottom-right (1080, 1350), before screening. It agrees with the az 315 key and folds into the lee field from the reserve fix."
+    },
+    {
+      "severity": "polish",
+      "where": "ACK cap specular, about (775, 1165)",
+      "problem": "The specular is a single thin stroked arc, a clip-art highlight that sits on the cap instead of in it.",
+      "fix": "Replace the stroked arc with a filled crescent: a radial gradient centred (770, 1160), r 38, #FFFFFF at 0.85 falling to 0 by 60 percent, clipped to the cap circle minus a circle offset (+10, +10). Add a faint warm bounce at the lower right of the cap (#FFE08A at 0.25)."
+    }
+  ],
+  "strengths": [
+    "The gold ACK button is the frame's one lit object, has a real turned guard ring, a collar and a cast down-right, and sits exactly at the declared focal point (800, 1192). Keep it.",
+    "The ask set in Unbounded with authored breaks; the sense break after 'audited,' holds, and the dark quiet zone above y 560 is clean.",
+    "The date keeps 2027 correctly, the docket ID reads at 432 px, and no source note appears.",
+    "The PROPOSED tag on its wire with the blank line is a strong reader's-act device. Do not move it off the ring.",
+    "The 35 deg 7 px screen is clean at native size, with no moire, and the 10 x 10 grid reads at 432 px."
+  ],
+  "score_0_10": 7.3
+}

@@ -1,10 +1,10 @@
 {
  "kind": "voice_timing",
  "version": 1,
- "voice_sha256": "84f8b564797a8e1aa7a61efb295173a0f5a758276db0f798571530243cbd8ea2",
- "locked_utc": "2026-12-27T07:27:24Z",
+ "voice_sha256": "03fd4b6a964f16edb577cc26b80be7cc2285ecdbfe06d8df0094221082635121",
+ "locked_utc": "2026-12-27T08:09:54Z",
  "voice": "Sulafat",
- "narration_sha256": "820924a10e7cb767aac933fc557695864d585431287f0a3ad2658a1b6e728760",
+ "narration_sha256": "a003502d8a1e9e4c86de737c11c9a5139c6a4bb46c5ce2aff0de3024e8ef1d27",
  "pauses": [
   0.0,
   0.0,
@@ -12,7 +12,7 @@
   0.0,
   0.7
  ],
- "takes_sha256": "10127f1d76c85d2819085baab75300b4659471bf200b15eb46248eca82e3bdfd",
+ "takes_sha256": "a9352245f24dddf43916cddea576b59a2c7c83540ef53d3ac83d1cf0947ce352",
  "lead_s": 0.15,
  "gap_s": 0.3,
  "method": "syllable_estimate",
@@ -51,11 +51,11 @@
   },
   {
    "index": 4,
-   "text": "So for now Alaska's school can only compete for a hub and there is no award.",
+   "text": "So for now Alaska's school can only compete for a hub and no money is promised.",
    "start_s": 23.05,
-   "end_s": 27.44,
-   "take": ".tmp/reel-voice/34ba11fbfda4f9c7a4ea.wav",
-   "seconds": 4.39
+   "end_s": 27.79,
+   "take": ".tmp/reel-voice/305eb00abacc80140d63.wav",
+   "seconds": 4.74
   }
  ],
  "words": [
@@ -567,130 +567,130 @@
    "w": "So",
    "norm": "so",
    "start_s": 23.05,
-   "end_s": 23.259,
+   "end_s": 23.256,
    "line": 4,
    "i": 63
   },
   {
    "w": "for",
    "norm": "for",
-   "start_s": 23.259,
-   "end_s": 23.468,
+   "start_s": 23.256,
+   "end_s": 23.462,
    "line": 4,
    "i": 64
   },
   {
    "w": "now",
    "norm": "now",
-   "start_s": 23.468,
-   "end_s": 23.677,
+   "start_s": 23.462,
+   "end_s": 23.668,
    "line": 4,
    "i": 65
   },
   {
    "w": "Alaska's",
    "norm": "alaskas",
-   "start_s": 23.677,
-   "end_s": 24.304,
+   "start_s": 23.668,
+   "end_s": 24.287,
    "line": 4,
    "i": 66
   },
   {
    "w": "school",
    "norm": "school",
-   "start_s": 24.304,
-   "end_s": 24.513,
+   "start_s": 24.287,
+   "end_s": 24.493,
    "line": 4,
    "i": 67
   },
   {
    "w": "can",
    "norm": "can",
-   "start_s": 24.513,
-   "end_s": 24.722,
+   "start_s": 24.493,
+   "end_s": 24.699,
    "line": 4,
    "i": 68
   },
   {
    "w": "only",
    "norm": "only",
-   "start_s": 24.722,
-   "end_s": 25.14,
+   "start_s": 24.699,
+   "end_s": 25.111,
    "line": 4,
    "i": 69
   },
   {
    "w": "compete",
    "norm": "compete",
-   "start_s": 25.14,
-   "end_s": 25.559,
+   "start_s": 25.111,
+   "end_s": 25.523,
    "line": 4,
    "i": 70
   },
   {
    "w": "for",
    "norm": "for",
-   "start_s": 25.559,
-   "end_s": 25.768,
+   "start_s": 25.523,
+   "end_s": 25.729,
    "line": 4,
    "i": 71
   },
   {
    "w": "a",
    "norm": "a",
-   "start_s": 25.768,
-   "end_s": 25.977,
+   "start_s": 25.729,
+   "end_s": 25.935,
    "line": 4,
    "i": 72
   },
   {
    "w": "hub",
    "norm": "hub",
-   "start_s": 25.977,
-   "end_s": 26.186,
+   "start_s": 25.935,
+   "end_s": 26.141,
    "line": 4,
    "i": 73
   },
   {
    "w": "and",
    "norm": "and",
-   "start_s": 26.186,
-   "end_s": 26.395,
+   "start_s": 26.141,
+   "end_s": 26.347,
    "line": 4,
    "i": 74
   },
   {
-   "w": "there",
-   "norm": "there",
-   "start_s": 26.395,
-   "end_s": 26.604,
+   "w": "no",
+   "norm": "no",
+   "start_s": 26.347,
+   "end_s": 26.553,
    "line": 4,
    "i": 75
   },
   {
-   "w": "is",
-   "norm": "is",
-   "start_s": 26.604,
-   "end_s": 26.813,
+   "w": "money",
+   "norm": "money",
+   "start_s": 26.553,
+   "end_s": 26.966,
    "line": 4,
    "i": 76
   },
   {
-   "w": "no",
-   "norm": "no",
-   "start_s": 26.813,
-   "end_s": 27.022,
+   "w": "is",
+   "norm": "is",
+   "start_s": 26.966,
+   "end_s": 27.172,
    "line": 4,
    "i": 77
   },
   {
-   "w": "award",
-   "norm": "award",
-   "start_s": 27.022,
-   "end_s": 27.44,
+   "w": "promised",
+   "norm": "promised",
+   "start_s": 27.172,
+   "end_s": 27.79,
    "line": 4,
    "i": 78
   }
  ],
- "length_s": 27.44
+ "length_s": 27.79
 }

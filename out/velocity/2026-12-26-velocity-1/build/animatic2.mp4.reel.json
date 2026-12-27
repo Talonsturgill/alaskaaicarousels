@@ -1,0 +1,121 @@
+{
+  "path": "out/velocity/2026-12-26-velocity-1/build/animatic2.mp4",
+  "seconds": 36.6,
+  "width": 1080,
+  "height": 1920,
+  "film": "out/velocity/2026-12-26-velocity-1/build/animatic2_silent.mp4",
+  "slides": 0,
+  "starts": [
+    0.15,
+    7.11,
+    12.09,
+    17.56,
+    23.56,
+    30.08
+  ],
+  "audio": true,
+  "music": "VHS Sample Pack Demo",
+  "track_id": "silent_partner_vhs",
+  "music_log": "off",
+  "credit": "Music \"VHS Sample Pack Demo\" by Tha Silent Partner (Internet Archive) / Licensed under CC BY 3.0, creativecommons.org/licenses/by/3.0 / Trimmed and mixed for this video",
+  "credit_drawn": true,
+  "credit_from_s": 35.12,
+  "credit_drawn_text": "Music \"VHS Sample Pack Demo\" by Tha Silent Partner / Internet Archive, CC BY 3.0, trimmed",
+  "voice": "Sulafat via gemini-3.1-flash-tts-preview",
+  "narration_source": "out/velocity/2026-12-26-velocity-1/narration.json",
+  "narration": [
+    "December 22nd, Arizona and Alaska researchers aimed AI at reports of unusual environmental events.",
+    "But only two of the seven listed authors work at the Alaska Native Tribal Health Consortium.",
+    "Yet the paper's own example is set in Alaska, a dead whale washed ashore.",
+    "One method fuses a report's text and images, another reranks matches by place and time.",
+    "That's why, the authors report, it outperforms text only AI at ranking similar reports.",
+    "Still, it's a research framework, tested on data from the Local Environmental Observer Network."
+  ],
+  "heard": [
+    "December 22nd, Arizona, and Alaska researchers aimed AI at reports of unusual environmental events.",
+    "But only two of the seven listed authors work at the Alaska Native Tribal Health Consortium.",
+    "Yet the paper's own example is set in Alaska, a dead whale washed ashore.",
+    "One method fuses a report's text and images, another reranks matches by place and time.",
+    "That's why the author's report it outperforms text-only AI at ranking similar reports.",
+    "Still, it's a research framework, tested on data from the local environmental observer network."
+  ],
+  "voice_seconds": 33.22,
+  "voice_lufs": -15.8,
+  "music_under_voice_lufs": -38.8,
+  "music_in_pauses_lufs": -28.9,
+  "voice_over_music_db": 23.0,
+  "bed_offset_seconds": 130.2,
+  "real_ending": true,
+  "drop_at_s": null,
+  "duck_db": 9.9,
+  "pause_under_voice_db": 13.1,
+  "voiced": [
+    [
+      0.18,
+      6.76
+    ],
+    [
+      7.22,
+      11.74
+    ],
+    [
+      12.1,
+      15.12
+    ],
+    [
+      15.48,
+      17.2
+    ],
+    [
+      17.58,
+      23.2
+    ],
+    [
+      23.58,
+      29.3
+    ],
+    [
+      30.1,
+      35.2
+    ]
+  ],
+  "effects": 6,
+  "sound_check": "pass",
+  "motion_check": "pass",
+  "contact_sheet": "out/velocity/2026-12-26-velocity-1/build/animatic2.mp4.sheet.jpg",
+  "motion": {
+    "seconds_sampled": 36.5,
+    "samples": 73,
+    "mean_frame_change": 8.66,
+    "mean_change_after_pan_zoom": 9.95,
+    "cuts": 8,
+    "compositions": 8,
+    "composition_seconds": [
+      2.5,
+      5.0,
+      5.0,
+      1.5,
+      6.5,
+      3.5,
+      5.5,
+      6.0
+    ],
+    "dominant_share": 0.178,
+    "live_motion_median": 0.0734,
+    "live_motion_mean": 0.0848,
+    "black_seconds": 0.0,
+    "opening_first_frame_black": false,
+    "opening_first_second_motion": 0.2005,
+    "opening_live_motion_median": 0.1688
+  },
+  "sound": {
+    "integrated_lufs": -15.9,
+    "true_peak_dbtp": -2.4,
+    "first_second_lufs": -15.8,
+    "longest_silence_seconds": 0.0,
+    "bed_jump_db": -10.8,
+    "voice_over_music_db": 22.2
+  },
+  "lufs": -15.9,
+  "sha256": "ca37df051d3eb33f2dce8462895fed0a48509fb0608731be2a0e6c52b1476403"
+}

@@ -25,6 +25,8 @@ export const WallView: React.FC<{film: FilmData; f: number; mode: 'open' | 'web'
     retLock = f >= lockF ? 1 : lerp(0.35, 0.6, m);
     zoom = lerp(1.0, 1.07, EASE.inOut(clamp01((f - from) / Math.max(1, dur))));
     journal = ramp(f, at(film, 'l1', '22nd') - sec(0.12), 0.25);
+    // the AI's job, shown before the words reach it: the new report's threads reach its relatives
+    threads = clamp01((f - sec(0.25)) / sec(0.9)) * 2 / 5;
   } else {
     const tie = at(film, 'l6', 'framework');
     const tail = end - sec(0.9);
@@ -43,15 +45,10 @@ export const WallView: React.FC<{film: FilmData; f: number; mode: 'open' | 'web'
     <Frame>
       <Board f={f} />
       <g transform={camT(zoom)}>
-        {/* faint extra reports below the square, so the tall frame is never empty */}
-        {WALL.slice(0, 3).map((c, i) => (
-          <g key={'lo' + i} opacity={0.22}><Card x={c.x} y={1330 + (i % 2) * 30} w={CW} h={CH} p={(i + 3) % 6} f={f} /></g>
-        ))}
         {WALL.map((c, i) => {
           const bob = i === DROP ? 0 : Math.sin(f / 22 + i * 1.7) * 5;
           return <Card key={i} x={c.x} y={c.y + bob + (i === DROP ? dropY : 0)} w={CW} h={CH} p={c.p} f={f + i * 9} glow={i === DROP ? Math.max(retLock - 0.6, 0) * 2.5 : 0} />;
         })}
-        {i0Shadow(d, dropY)}
         {links.map(([a, b], i) => {
           const [x1, y1] = ctr(a);
           const [x2, y2] = ctr(b);
@@ -62,14 +59,14 @@ export const WallView: React.FC<{film: FilmData; f: number; mode: 'open' | 'web'
         })}
         <Reticle x={retX} y={retY + (retX === d.x ? dropY : 0)} w={CW} h={CH} f={f} lock={retLock} />
         {stamp > 0 && (
-          <g transform={`translate(540, 690) rotate(-8) scale(${lerp(1.6, 1, stamp)})`} opacity={stamp}>
+          <g transform={`translate(540, 730) rotate(-8) scale(${lerp(1.6, 1, stamp)})`} opacity={stamp}>
             <rect x={-375} y={-62} width={750} height={124} rx={12} fill="rgba(13,27,36,0.82)" stroke={AMBER} strokeWidth={8} />
             <text x={0} y={22} fontFamily="'DejaVu Sans Mono', monospace" fontSize={54} fontWeight={800} fill={AMBER} textAnchor="middle" letterSpacing={3}>RESEARCH FRAMEWORK</text>
           </g>
         )}
       </g>
-      <Chip x={540} y={1060} text="ACM JOURNAL PAPER" k={journal * (1 - ramp(f, from + dur - sec(0.4), 0.3))} anchor="middle" />
-      <Chip x={540} y={1060} text="TESTED ON LEO NETWORK DATA" k={leo} anchor="middle" size={32} />
+      <Chip x={540} y={170} text="AI LINKS RELATED EVENT REPORTS" k={journal * (1 - ramp(f, from + dur - sec(0.4), 0.3))} anchor="middle" color={TEAL} />
+      <Chip x={540} y={170} text="TESTED ON LEO NETWORK DATA" k={leo} anchor="middle" />
     </Frame>
   );
 };

@@ -1,0 +1,107 @@
+{
+  "slide": 3,
+  "verdict": "revise",
+  "encoding_reads": "n/a, no dossier states field 11a for slide 03",
+  "transcription": [
+    "03 / 07",
+    "The software",
+    "that runs",
+    "the platform",
+    "PROPOSED",
+    "The rule would bring OT hardware and software into the SEMS integrity rules. Operators would be expected to develop, implement and routinely exercise response procedures for potential cyberattacks. This is control-system security, not AI.",
+    "alaskaaihq.com"
+  ],
+  "transcription_diffs": [],
+  "frame_causes": {
+    "b": {
+      "ok": false,
+      "object": "the safety controller chassis (power module, CPU with keyswitch and tag, eight I/O cards with green terminal blocks) on the DIN rail",
+      "where": "x 242-1040, y 410-901",
+      "why": "It is the best-modelled thing on the frame and reads as a rack at 160 px, but three of the CRAFT PLAN items did not survive the build. (1) There's no cast shadow onto the galvanized backplate. Tiles r2c1 (x 0-540, y 450-900) and r2c2 (x 540-1080, y 450-900) show the backplate at full value right up to the chassis's left and right edges, so the rack reads as pasted on. The measured dL 10.3 comes from the dark bevel outline, not from a cast. (2) The work lamp gives almost no lit face or lee. All ten module faces sit at one even mid grey with only a faint vertical gradient, and there's no falloff from a 400 mm lamp above. (3) The card faces are decals: a flat black square and a flat blank white rectangle on every card (r2c2), with no status LEDs, latch, engraved label or vent detail. The 'keyswitch' at (408, 577) is a round black knob with no key slot or key, so the plan's three-position keyswitch reads as a pot. Also, the wires on cards 1 to 4 lie DOWN THE FACE of the screw column, across the screws (r2c2, x 540-700, y 720-900), when they should leave from under the terminal entries."
+    },
+    "c": {
+      "ok": false,
+      "where": "x 630-1080, y 935-1350; x 640-1080, y 1190-1350",
+      "why": "Field 4a promised a slotted GREY duct (#7E8790) lit by the work lamp from above, with occlusion in the slots. What renders is a near-black navy block (r3c2, x 630-1080, y 935-1190) with a row of pale finger tips along its top, so it has no lit top face, no readable slot occlusion and none of the PVC's grey value. Below it, x 640-1080, y 1190-1350 (about 160 px by 440 px), is plain backplate camo-hatch with nothing happening in it, outside any quiet zone the dossier reserves. The 'DIN rail lower run with its contact shadow' that 4a places in this band isn't visible at all. In its place are loose vertical black wires (x 190-280, y 1180-1350) that come from nowhere: the duct is to their right, so they have no source."
+    },
+    "d": {
+      "ok": false,
+      "where": "r2c1 x 0-240, y 450-900; r3c2 x 760-1080, y 1180-1350; r1c1 y 371 full width; r3c2 x 600-700, y 930-1000; r3c1 x 0-640, y 930-1290",
+      "why": "I read all six native tiles. (1) The galvanized backplate is a Voronoi of hard-edged polygons, each filled with a straight hatch at its own angle. At 100 percent the patch boundaries are visible seams with stair-stepped edges (r2c1 left column, r3c2 lower right). It reads as camouflage stripes where a metal surface was meant, and it's crisp at a depth that should carry 1.5 px of blur. (2) A full-width hard horizontal seam at y 371 (r1c1 device y 740) where the flat black back panel ends and the lit backplate begins. No object explains it, and qa warns 'the ground ends inside the picture'. (3) A depth-slice seam: the wire bundle runs sharp up to x about 630 and then steps abruptly into the duct's blur (r3c2, x 600-700, y 930-1000). That's the five-slice focus pull showing its step. (4) A reserve edge: the darkened patch behind the body text is a soft-edged dark rounded box (r3c1, x 0-640, y 930-1290) that reads as a smudge, not as graded backplate. It's visible as a box even in the 432 px thumb."
+    }
+  },
+  "checklist_results": [
+    {"item": "the chassis reads as a controller rack at 160 px (cards on a rail, the keyswitch)", "pass": true},
+    {"item": "three depth planes separable at 432 px: blurred strip, sharp chassis, blurred duct", "pass": true},
+    {"item": "contact shadow where the chassis meets the rail", "pass": false},
+    {"item": "body in seven lines or fewer, on a calm graded patch, clear of the duct", "pass": false},
+    {"item": "\"not AI\" present in the body", "pass": true},
+    {"item": "the frame is the brightest of the deck by mean L* (gate_status tonal_arc: brightest 03)", "pass": true},
+    {"item": "gold only on the one pilot light", "pass": true}
+  ],
+  "issues": [
+    {
+      "severity": "major",
+      "where": "body text block x 80-673, y 990-1240 against the duct at x 630+ and the wires at x 190-280, y 1180-1350",
+      "problem": "Text sits over geometry. The body measures about 593 px wide, ending near x 673, so 'develop,', 'response' and 'This' sit on top of the blurred duct (r3c2, x 540-680, y 990-1180). Loose vertical black wires run behind 'is control-system security' and behind 'q.com' of the site fixture. The reconciliation says the wires turn right 'off the body text', but these didn't.",
+      "fix": "Set the body max-width to 540 px (Manrope 30 px holds 35 words in seven lines; refit with AK.fitText) so the right edge lands at x 620, the dossier's duct line. Delete the vertical wire tubes below y 1150 that sit left of the duct, or route them into the duct's left end. Check the body rect against the duct's projected bbox in __akAssert."
+    },
+    {
+      "severity": "major",
+      "where": "chassis on backplate, x 242-1040, y 410-901",
+      "problem": "No cast shadow from the chassis onto the galvanized backplate, and the work lamp gives no lit/lee falloff across the modules (frame cause b).",
+      "fix": "Turn on shadows for the work-lamp rect light, or add a directional light at the lamp position with castShadow and the backplate receiveShadow. If not, add AKT.contactShadow on the backplate plane offset 18 px down-right of the chassis bbox (radius 28, opacity 0.5). Raise the work-lamp intensity falloff so the top 120 px of the modules are about 15 L* above their bottoms."
+    },
+    {
+      "severity": "major",
+      "where": "I/O card faces and CPU keyswitch, x 450-1020, y 455-640; keyswitch (408, 577)",
+      "problem": "Every card face is a flat black square plus a blank white rectangle, with no LEDs, latch or label engraving. The keyswitch is a plain round knob with no key slot or key. The wires lie down the face of the screw columns (r2c2).",
+      "fix": "Replace the black square with a 4x2 status-LED window (small emissive snow/green-grey dots, not gold), give the label rectangle an engraved 1 px rule and a recessed bevel, and add a release latch at each card foot. Model the keyswitch as a cylinder lock with a slot and an inserted flat key (the tag wire through the key bow). Route each wire tube from the screw's lower entry hole downward, BELOW the terminal block, so it never crosses screw heads."
+    },
+    {
+      "severity": "major",
+      "where": "lower third duct and band, x 630-1080, y 935-1350",
+      "problem": "The duct renders near-black navy instead of the PVC grey #7E8790 lit from above, and the area below it (y 1190-1350) is eventless hatch. Field 4a isn't delivered (frame cause c).",
+      "fix": "Set the duct material color to #7E8790 at roughness 0.7 and make sure it sits inside the work-lamp cone (or add a weak rect fill above the duct). Extend the duct or its cover down to y 1350 so it runs off the bottom edge as 4a says, and show the DIN rail's lower run with its contact shadow at about y 1180-1220 across x 640-1080."
+    },
+    {
+      "severity": "major",
+      "where": "galvanized backplate, full frame below y 371 (r2c1, r3c2)",
+      "problem": "The spangle texture renders as hard-edged hatch polygons with stair-stepped seams (frame cause d).",
+      "fix": "In the backplate texture generator, feather each spangle cell's boundary (2 to 3 px blend), drop the hatch contrast to about 3 L*, render it at 2x and minify with mipmaps (texture.anisotropy = renderer.capabilities.getMaxAnisotropy()), and let the backplate depth slice take its 1.5 px CoC."
+    },
+    {
+      "severity": "major",
+      "where": "y 371 full width; door-strip housing bottom x 580-1080, y 360-385",
+      "problem": "A hard straight horizontal seam where the flat black back panel stops and the lit backplate begins. qa flags 'the ground ends inside the picture'.",
+      "fix": "Either extend the backplate mesh past the frustum top and grade it dark under the headline with a vertical falloff from the work lamp (no edge), or model the edge as the enclosure's top flange: a 30 px lit lip with its own cast onto the plate. Set userData.edgeShown only if it's built as that flange."
+    },
+    {
+      "severity": "major",
+      "where": "focus-pull slices: wire bundle at x 600-700, y 930-1000; body reserve x 0-640, y 930-1290",
+      "problem": "The five-slice focus pull shows a sharp-to-blur step on the wires entering the duct. The text reserve shows as a dark rounded box.",
+      "fix": "Raise the focus pull to at least 9 slices, or crossfade adjacent slice masks over 40 px of depth, so the wires defocus gradually toward the duct. Replace the box reserve with a darker grade on the backplate material itself (a vertical-and-left ramp to #1E262D baked into the plate under the text rect), so the dark reads as the plate in shadow, not a patch."
+    },
+    {
+      "severity": "polish",
+      "where": "door pilot-light strip far end, x 1020-1080, y 190-260",
+      "problem": "The ESD mushroom head is gone (declared absent in reconciliation), so the strip reads as four lenses on a black slab with no second event.",
+      "fix": "Optional: keep it absent as declared, but lift the strip housing's lit top edge (a 2 px soft highlight from the key) so the repoussoir reads as an object, not a dark rectangle."
+    },
+    {
+      "severity": "polish",
+      "where": "an ExtrudeGeometry mesh (qa: mesh 1161)",
+      "problem": "qa warns of faceted shading on a curved extrude, likely the keyswitch or tag eyelet.",
+      "fix": "Call AKT.creaseNormals(geometry, 40) on mesh 1161 before the render."
+    }
+  ],
+  "strengths": [
+    "The three depth planes read immediately, even at 432 px: blurred gold pilot light, sharp rack, blurred duct. Keep the focus geometry and the 23 px door-strip blur.",
+    "The terminal screws are lovely: brass specular on every screw, with consistent highlights (r2c2). Keep the material.",
+    "The gold budget is clean: one soft gold disc at (832, 228), nothing else gold.",
+    "The headline sits on a calm quiet zone with authored breaks, and the counter is right-aligned to x 1000.",
+    "The PROPOSED tag on its wire at the keyswitch is the focal point the dossier asked for, and it is legible at the thumb.",
+    "The copy matches the dossier exactly, with 'not AI' present, no dashes and no quote marks."
+  ],
+  "score_0_10": 6.4
+}

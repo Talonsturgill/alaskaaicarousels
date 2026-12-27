@@ -8,7 +8,7 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#1B2731}
 .jbm{font-family:"JetBrains Mono",monospace;font-weight:500}
 #count{right:80px;top:70px;font-size:28px;line-height:28px;color:#8C99A3}
 #site{left:80px;top:1282px;font-size:20px;line-height:20px;color:#8C99A3}
-#title{left:80px;top:100px;width:920px;font-family:"Unbounded",sans-serif;font-weight:600;font-size:60px;line-height:1.02;letter-spacing:-0.02em;color:#F4F8FF}
+#title{left:80px;top:116px;width:920px;font-family:"Unbounded",sans-serif;font-weight:600;font-size:60px;line-height:1.02;letter-spacing:-0.02em;color:#F4F8FF}
 .k{left:80px;font-family:"Manrope",sans-serif;font-weight:650;font-size:22px;line-height:22px;letter-spacing:0.08em;color:#8C99A3}
 .it{left:80px;width:470px;font-family:"Manrope",sans-serif;font-weight:500;font-size:28px;line-height:1.32;color:#F4F8FF}
 #pl{left:600px;top:738px;width:400px;font-family:"Manrope",sans-serif;font-weight:500;font-size:22px;line-height:1.3;color:#A3AFB8}
@@ -16,7 +16,7 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#1B2731}
 </style></head>
 <body data-contacts='[{"what":"the ARCTIC OCS module on the steel","shadow":[[836,931,26,10]],"ground":[[891,931,26,10]]}]' data-ink='[{"hex":"#FFC72C","means":"the one Arctic OCS audit clause, the separate lit module","state":"present"},{"hex":"#D9542A","means":"never audited, not on this frame","state":"absent"}]'>
 <canvas id="card" width="2160" height="2700"></canvas>
-<div class="x" id="title">Where Alaska is in this rule, and where it isn't</div>
+<div class="x" id="title">Where Alaska is in this rule,<br>and where it isn't</div>
 <div class="x k" id="kin" style="top:318px">IN THE RULE</div>
 <div class="x it" id="i1" style="top:356px">One audit clause for exploratory drilling on the Arctic OCS</div>
 <div class="x it" id="i2">A record of consultation with ANCSA corporations</div>
@@ -78,54 +78,159 @@ window.renderReady = (async () => {
       const u = Math.min(1, Math.max(0, fi - i)), v = Math.min(1, Math.max(0, fj - j)), c = meta.cols;
       return (dem[j * c + i] * (1 - u) + dem[j * c + i + 1] * u) * (1 - v) + (dem[(j + 1) * c + i] * (1 - u) + dem[(j + 1) * c + i + 1] * u) * v;
     };
-    const E5 = (x, y) => (elev(x, y) * 2 + elev(x - 4, y) + elev(x + 4, y) + elev(x, y - 4) + elev(x, y + 4)) / 6;
-    /* relief in px from a lightly smoothed DEM, plus the real southward rise of the plain toward
-     * the Brooks Range as a gentle ramp, so the flat coastal plain gets an even east-west lay */
-    const H = (x, y) => Math.max(0, E5(x, y)) * 0.07 + Math.max(0, y - 960) * 0.22;
-    const L = [Math.sin(315 * Math.PI / 180) * Math.cos(35 * Math.PI / 180), -Math.cos(315 * Math.PI / 180) * Math.cos(35 * Math.PI / 180), Math.sin(35 * Math.PI / 180)];
-    const shade = (x, y) => {
-      const Hs = (a, b) => Math.max(0, E5(a, b)) * 0.07; const dx = (Hs(x + 3, y) - Hs(x - 3, y)) / 6, dy = (Hs(x, y + 3) - Hs(x, y - 3)) / 6;
-      const n = [-dx * 2.2, dy * 2.2, 1], m = Math.hypot(...n);
-      return Math.max(0, (n[0] * L[0] + n[1] * L[1] + n[2] * L[2]) / m);
-    };
-    /* land mask, at the 2x backing */
-    const mk = document.createElement('canvas'); mk.width = 2160; mk.height = 780;
-    const mc = mk.getContext('2d'), id = mc.createImageData(2160, 780);
-    for (let j = 0; j < 780; j++) for (let i = 0; i < 2160; i++) {
-      const land = elev(i / 2, 960 + j / 2) > 0; const o = (j * 2160 + i) * 4;
-      id.data[o] = id.data[o + 1] = id.data[o + 2] = 255; id.data[o + 3] = land ? 255 : 0;
+    /* ENGRAVING, slide-local (pixel round 1). Lay: evenly spaced streamlines along the contour
+     * tangent of a smoothed field, log-compressed DEM blurred about 6 px (three 13 px box passes) plus a gentle southward ramp that
+     * only steers the lay on the flat plain (it never reaches the tone). Weight: the az 315 el 35
+     * hillshade of the DEM. White ink on dark steel, so a lit face is a heavier, brighter line and
+     * a lee a finer, dimmer one, never under 0.6 px or 0.7 alpha over land. The coast is the
+     * true 0 m line, islets and sea specks under 40 px2 dropped, smoothed and antialiased. */
+    const X0 = -24, Y0 = 936, W = 1128, HH = 438;                    // padded field, design px
+    const E = new Float32Array(W * HH);
+    for (let j = 0; j < HH; j++) for (let i = 0; i < W; i++) E[j * W + i] = elev(X0 + i + 0.5, Y0 + j + 0.5);
+    const boxBlur = (src, r) => {                                    // separable box, run twice by the caller
+      const t = new Float32Array(src.length), o = new Float32Array(src.length);
+      for (let j = 0; j < HH; j++) { let acc = 0; for (let i = -r; i <= r; i++) acc += src[j * W + Math.min(W - 1, Math.max(0, i))];
+        for (let i = 0; i < W; i++) { t[j * W + i] = acc / (2 * r + 1); acc += src[j * W + Math.min(W - 1, i + r + 1)] - src[j * W + Math.max(0, i - r)]; } }
+      for (let i = 0; i < W; i++) { let acc = 0; for (let j = -r; j <= r; j++) acc += t[Math.min(HH - 1, Math.max(0, j)) * W + i];
+        for (let j = 0; j < HH; j++) { o[j * W + i] = acc / (2 * r + 1); acc += t[Math.min(HH - 1, j + r + 1) * W + i] - t[Math.max(0, j - r) * W + i]; } }
+      return o; };
+    let G = new Float32Array(W * HH); for (let k = 0; k < G.length; k++) G[k] = Math.log1p(Math.max(0, E[k]) / 40) * 6;
+    G = boxBlur(boxBlur(boxBlur(G, 6), 6), 6);
+    for (let j = 0; j < HH; j++) for (let i = 0; i < W; i++) G[j * W + i] += Math.max(0, Y0 + j - 960) * 0.08;
+    let Es = new Float32Array(W * HH); for (let k = 0; k < Es.length; k++) Es[k] = Math.max(0, E[k]);
+    Es = boxBlur(boxBlur(Es, 1), 1);
+    const at = (A, x, y) => { const fx = Math.min(W - 1.001, Math.max(0, x - X0 - 0.5)), fy = Math.min(HH - 1.001, Math.max(0, y - Y0 - 0.5));
+      const i = fx | 0, j = fy | 0, u = fx - i, v = fy - j, k = j * W + i;
+      return (A[k] * (1 - u) + A[k + 1] * u) * (1 - v) + (A[k + W] * (1 - u) + A[k + W + 1] * u) * v; };
+    const azr = 315 * Math.PI / 180, elr = 35 * Math.PI / 180;
+    const Lv = [Math.sin(azr) * Math.cos(elr), -Math.cos(azr) * Math.cos(elr), Math.sin(elr)];  // screen x east, y south
+    const shade = (x, y) => {                                         // 0 deep lee, 0.5 flat, 1 full lit face
+      const zx = (at(Es, x + 1.5, y) - at(Es, x - 1.5, y)) / 3 / 807 * 14, zy = (at(Es, x, y + 1.5) - at(Es, x, y - 1.5)) / 3 / 807 * 14;
+      const d = (-zx * Lv[0] - zy * Lv[1] + Lv[2]) / Math.hypot(zx, zy, 1);
+      return Math.max(0, Math.min(1, 0.5 + (d - Lv[2]) * 1.6)); };
+    /* the land mask at the 2x backing, padded: islets and sea specks under 40 design px2 go */
+    const MW = W * 2, MH = HH * 2, M = new Uint8Array(MW * MH);
+    for (let j = 0; j < MH; j++) for (let i = 0; i < MW; i++) M[j * MW + i] = elev(X0 + (i + 0.5) / 2, Y0 + (j + 0.5) / 2) > 0 ? 1 : 0;
+    const lab = new Int32Array(MW * MH).fill(-1), stack = new Int32Array(MW * MH);
+    for (let s0 = 0; s0 < M.length; s0++) {
+      if (lab[s0] >= 0) continue;
+      const val = M[s0]; let sp = 0, n = 0, edge = false; stack[sp++] = s0; lab[s0] = s0; const mem = [];
+      while (sp) { const q = stack[--sp]; mem.push(q); n++; const qi = q % MW, qj = (q / MW) | 0;
+        if (qi === 0 || qj === 0 || qi === MW - 1 || qj === MH - 1) edge = true;
+        const nb = [qi > 0 ? q - 1 : -1, qi < MW - 1 ? q + 1 : -1, qj > 0 ? q - MW : -1, qj < MH - 1 ? q + MW : -1];
+        for (const r of nb) if (r >= 0 && lab[r] < 0 && M[r] === val) { lab[r] = s0; stack[sp++] = r; } }
+      if (n < 160 && !edge) for (const q of mem) M[q] = 1 - val;
     }
-    mc.putImageData(id, 0, 0);
-    /* the land field: inked dark, then engraved */
+    const mk = document.createElement('canvas'); mk.width = MW; mk.height = MH;
+    const mc = mk.getContext('2d'), mid = mc.createImageData(MW, MH);
+    for (let k = 0; k < M.length; k++) { mid.data[k * 4] = mid.data[k * 4 + 1] = mid.data[k * 4 + 2] = 255; mid.data[k * 4 + 3] = M[k] ? 255 : 0; }
+    mc.putImageData(mid, 0, 0);
+    const bl = document.createElement('canvas'); bl.width = MW; bl.height = MH; const blc = bl.getContext('2d');
+    blc.filter = 'blur(2.5px)'; blc.drawImage(mk, 0, 0); blc.filter = 'none';
+    const bd = blc.getImageData(0, 0, MW, MH), soft = new Float32Array(MW * MH);
+    for (let k = 0; k < soft.length; k++) soft[k] = bd.data[k * 4 + 3] / 255;
+    const landAt = (x, y) => { const i = Math.round((x - X0) * 2 - 0.5), j = Math.round((y - Y0) * 2 - 0.5);
+      return i >= 0 && j >= 0 && i < MW && j < MH ? soft[j * MW + i] : 0; };
+    const clipC = document.createElement('canvas'); clipC.width = MW; clipC.height = MH;    // smooth land alpha
+    const ccx = clipC.getContext('2d'), cid = ccx.createImageData(MW, MH);
+    const ring = document.createElement('canvas'); ring.width = MW; ring.height = MH;      // the shoreline
+    const rcx = ring.getContext('2d'), rid = rcx.createImageData(MW, MH);
+    for (let k = 0; k < soft.length; k++) {
+      const a = soft[k];
+      cid.data[k * 4] = cid.data[k * 4 + 1] = cid.data[k * 4 + 2] = 255; cid.data[k * 4 + 3] = Math.round(255 * Math.max(0, Math.min(1, (a - 0.5) * 4 + 0.5)));
+      rid.data[k * 4] = 0xC9; rid.data[k * 4 + 1] = 0xD3; rid.data[k * 4 + 2] = 0xDC; rid.data[k * 4 + 3] = Math.round(255 * 0.9 * Math.max(0, 1 - Math.abs(a - 0.5) / 0.3));
+    }
+    ccx.putImageData(cid, 0, 0); rcx.putImageData(rid, 0, 0);
+
+    /* the sea: calm steel ruled every 4 px in #24323E, fading in from the steel above */
+    const sg = g.createLinearGradient(0, 950, 0, 1040); sg.addColorStop(0, 'rgba(14,23,31,0)'); sg.addColorStop(1, 'rgba(14,23,31,1)');
+    g.fillStyle = sg; g.fillRect(0, 950, 1080, 400);
+    for (let yy = 958; yy < 1350; yy += 4) {
+      g.globalAlpha = Math.min(1, Math.max(0, (yy - 952) / 70)); g.strokeStyle = '#24323E'; g.lineWidth = 0.8;
+      g.beginPath(); g.moveTo(0, yy + 0.25); g.lineTo(1080, yy + 0.25); g.stroke();
+    }
+    g.globalAlpha = 1;
+
+    /* the land layer: a hillshade underpaint, then the lay, then clipped by the smooth coast */
     const ofs = document.createElement('canvas'); ofs.width = 2160; ofs.height = 2700;
     const oc = ofs.getContext('2d'); oc.scale(2, 2);
-    oc.fillStyle = '#0E171F'; oc.fillRect(0, 960, 1080, 390);
-    const eng = AKENGRAVE.create({ seed: 20261226, light: { azDeg: 315, elDeg: 35 } });
-    eng.reserve([[60, 1270, 210, 50]]);
-    eng.surface(oc, { region: [-20, 960, 1120, 410], form: H, tone: (x, y) => 1 - Math.min(1, shade(x, y) * 1.05),
-      budget: { main: 3.5, cross: 0, dots: false }, inkLo: '#4E5C67', inkHi: '#D5DDE4', wMax: 1.9, feather: 14, landformIntended: true });
-    oc.setTransform(1, 0, 0, 1, 0, 0);
-    oc.globalCompositeOperation = 'destination-in'; oc.fillStyle = '#000';
-    oc.clearRect(0, 0, 0, 0); oc.drawImage(mk, 0, 1920);
-    /* the sea: a calm field ruled every 4 px, fading into the steel above */
-    g.save();
-    const sg = g.createLinearGradient(0, 960, 0, 1100); sg.addColorStop(0, 'rgba(14,23,31,0)'); sg.addColorStop(1, 'rgba(14,23,31,0.85)');
-    g.fillStyle = sg; g.fillRect(0, 960, 1080, 390);
-    for (let yy = 962; yy < 1350; yy += 4) {
-      const a = Math.min(1, (yy - 960) / 120) * 0.16;
-      g.strokeStyle = `rgba(140,153,163,${a.toFixed(3)})`; g.lineWidth = 0.7;
-      g.beginPath(); g.moveTo(0, yy); g.lineTo(1080, yy); g.stroke();
+    const up = document.createElement('canvas'); up.width = W / 2 | 0; up.height = HH / 2 | 0;
+    const upc = up.getContext('2d'), uid = upc.createImageData(up.width, up.height);
+    for (let j = 0; j < up.height; j++) for (let i = 0; i < up.width; i++) {
+      const s = shade(X0 + i * 2 + 1, Y0 + j * 2 + 1), o = (j * up.width + i) * 4;
+      uid.data[o] = 10 + s * 22; uid.data[o + 1] = 18 + s * 26; uid.data[o + 2] = 25 + s * 28; uid.data[o + 3] = 255; }
+    upc.putImageData(uid, 0, 0);
+    oc.imageSmoothingQuality = 'high'; oc.drawImage(up, X0, Y0, W, HH);
+    const RES = [72, 1272, 208, 38];                                  // the fixture reserve, rounded 6
+    const inRes = (x, y) => x > RES[0] - 3 && x < RES[0] + RES[2] + 3 && y > RES[1] - 3 && y < RES[1] + RES[3] + 3;
+    const ok = (x, y) => x > -6 && x < 1086 && y > 950 && y < 1356 && landAt(x, y) > 0.5 && !inRes(x, y);
+    const DSEP = 3.5, DTEST = 2.5, CELL = DSEP, GW = Math.ceil(1100 / CELL), GH = Math.ceil(420 / CELL);
+    const grid = Array.from({ length: GW * GH }, () => []);
+    const cellOf = (x, y) => { const i = Math.floor((x + 10) / CELL), j = Math.floor((y - 945) / CELL); return i >= 0 && j >= 0 && i < GW && j < GH ? j * GW + i : -1; };
+    const clear = (x, y, d, line, idx) => {
+      const ci = Math.floor((x + 10) / CELL), cj = Math.floor((y - 945) / CELL), rr2 = d * d;
+      for (let j = cj - 1; j <= cj + 1; j++) for (let i = ci - 1; i <= ci + 1; i++) {
+        if (i < 0 || j < 0 || i >= GW || j >= GH) continue;
+        for (const p of grid[j * GW + i]) { if (p[2] === line && Math.abs(p[3] - idx) < 12) continue;
+          const dx = p[0] - x, dy = p[1] - y; if (dx * dx + dy * dy < rr2) return false; } }
+      return true; };
+    const dir = (x, y, px, py) => {
+      const gx = at(G, x + 1, y) - at(G, x - 1, y), gy = at(G, x, y + 1) - at(G, x, y - 1);
+      let tx = -gy, ty = gx; const m = Math.hypot(tx, ty) || 1; tx /= m; ty /= m;
+      if (tx * px + ty * py < 0) { tx = -tx; ty = -ty; } return [tx, ty]; };
+    const lines = []; let lineId = 0;
+    const trace = (sx, sy) => {
+      if (!ok(sx, sy) || !clear(sx, sy, DSEP * 0.95, -1, 0)) return null;
+      const id = lineId++, half = [[], []];
+      const d0 = dir(sx, sy, 1, 0);
+      [1, -1].forEach((sgn, h) => {
+        let x = sx, y = sy, px = d0[0] * sgn, py = d0[1] * sgn;
+        for (let n = 0; n < 1600; n++) {
+          const a = dir(x, y, px, py), mx = x + a[0] * 0.45, my = y + a[1] * 0.45, b = dir(mx, my, a[0], a[1]);
+          const nx = x + b[0] * 0.9, ny = y + b[1] * 0.9;
+          if (!ok(nx, ny) || !clear(nx, ny, DTEST, id, h === 0 ? n : -n)) break;
+          half[h].push([nx, ny]); x = nx; y = ny; px = b[0]; py = b[1];
+        }
+      });
+      const pts = half[1].reverse().concat([[sx, sy]], half[0]);
+      if (pts.length < 9) return null;
+      pts.forEach((p, k) => { const c = cellOf(p[0], p[1]); if (c >= 0) grid[c].push([p[0], p[1], id, k - half[1].length]); });
+      lines.push(pts); return pts; };
+    const queue = [];
+    const grow = pts => { for (let k = 0; k < pts.length; k += 2) { const a = pts[Math.max(0, k - 1)], b = pts[Math.min(pts.length - 1, k + 1)];
+      let nx = -(b[1] - a[1]), ny = b[0] - a[0]; const m = Math.hypot(nx, ny) || 1; nx /= m; ny /= m;
+      queue.push([pts[k][0] + nx * DSEP, pts[k][1] + ny * DSEP], [pts[k][0] - nx * DSEP, pts[k][1] - ny * DSEP]); } };
+    for (let sy = 952; sy < 1356; sy += 18) for (let sx = -4; sx < 1086; sx += 18) {
+      const first = trace(sx, sy); if (!first) continue; grow(first);
+      while (queue.length) { const q = queue.pop(); const l = trace(q[0], q[1]); if (l) grow(l); }
     }
-    g.restore();
-    g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(ofs, 0, 0); g.restore();
-    /* the shoreline itself: a fine light rule where land meets sea, traced from the mask */
-    g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 0.7;
-    const sh = document.createElement('canvas'); sh.width = 2160; sh.height = 780; const shc = sh.getContext('2d');
-    shc.drawImage(mk, 0, 0); shc.globalCompositeOperation = 'source-in'; shc.fillStyle = '#C9D2DA'; shc.fillRect(0, 0, 2160, 780);
-    shc.globalCompositeOperation = 'destination-out'; shc.drawImage(mk, 0, 3);
-    g.drawImage(sh, 0, 1920); g.restore();
+    /* stroke each line in short runs, weight and value from the hillshade */
+    const lerp = (a, b, t) => Math.round(a + (b - a) * t);
+    oc.lineCap = 'round'; oc.lineJoin = 'round';
+    for (const pts of lines) for (let k = 0; k + 1 < pts.length; k += 3) {
+      const e = Math.min(pts.length - 1, k + 3), mxp = pts[(k + e) >> 1], s = shade(mxp[0], mxp[1]);
+      const t = Math.round(Math.pow(s, 1.4) * 10) / 10;   // eleven inks, so the frame's paint census stays countable
+      oc.lineWidth = 0.6 + t * 1.6;
+      const al = 0.7 + 0.3 * t;   // alpha pre-mixed over the land ground, so overlapping run ends never stack into beads
+      oc.strokeStyle = `rgb(${lerp(0x14, lerp(0x7A, 0xE6, t), al)},${lerp(0x1E, lerp(0x89, 0xEC, t), al)},${lerp(0x28, lerp(0x94, 0xF1, t), al)})`;
+      oc.beginPath(); oc.moveTo(pts[k][0], pts[k][1]); for (let q = k + 1; q <= e; q++) oc.lineTo(pts[q][0], pts[q][1]); oc.stroke();
+    }
+    /* the fixture reserve: a calm rounded plate of land ground, a 6 px feather, line ends stop at it */
+    oc.save(); oc.shadowColor = '#0E171F'; oc.shadowBlur = 6 * 2; oc.fillStyle = '#0E171F';
+    oc.beginPath(); oc.roundRect(RES[0], RES[1], RES[2], RES[3], 6); oc.fill(); oc.restore();
+    oc.setTransform(1, 0, 0, 1, 0, 0); oc.globalCompositeOperation = 'destination-in';
+    oc.drawImage(clipC, X0 * 2, Y0 * 2);
+    oc.globalCompositeOperation = 'source-over';
+    g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(ofs, 0, 0); g.drawImage(ring, X0 * 2, Y0 * 2); g.restore();
+    window.__s06lines = lines.length;
     coastOK = true;
   } catch (e) { coastOK = false; }
+
+  /* the key pool on the steel around the module, so its cast has lit ground to fall on */
+  g.save(); g.translate(800, 915); g.scale(1, 0.5);
+  const kp = g.createRadialGradient(0, 0, 0, 0, 0, 190);
+  kp.addColorStop(0, 'rgba(120,140,156,0.30)'); kp.addColorStop(0.6, 'rgba(120,140,156,0.10)'); kp.addColorStop(1, 'rgba(120,140,156,0)');
+  g.fillStyle = kp; g.beginPath(); g.arc(0, 0, 190, 0, Math.PI * 2); g.fill(); g.restore();
 
   /* ---- the 8 x 8 panel, 64 unlit windows ---------------------------------------------- */
   const pan = AKANN.panel2d(g, { x: 616, y: 334, cols: 8, rows: 8, pitch: 46, lens: 37, state: AKANN.states(64, {}), pad: 16,
@@ -133,8 +238,8 @@ window.renderReady = (async () => {
 
   /* ---- the ARCTIC OCS module: one lit window in its own bezel, proud 8, casting down-right */
   const mx = 700, my = 820, mw = 160, mh = 110;
-  [[10, 30, 0.34], [4, 5, 0.65]].forEach(([off, blur, a]) => {
-    g.save(); g.shadowColor = `rgba(2,5,9,${a})`; g.shadowBlur = blur * 2; g.shadowOffsetX = off * 2; g.shadowOffsetY = off * 2.6;
+  [[10, 12, 24, 0.6], [3, 4, 3, 0.9]].forEach(([ox, oy, blur, a]) => {
+    g.save(); g.shadowColor = `rgba(2,5,9,${a})`; g.shadowBlur = blur * 2; g.shadowOffsetX = ox * 2; g.shadowOffsetY = oy * 2;
     g.fillStyle = '#0E171F'; rr(mx, my, mw, mh, 8); g.fill(); g.restore();
   });
   const bz = g.createLinearGradient(mx, my, mx + mw, my + mh);
@@ -160,9 +265,8 @@ window.renderReady = (async () => {
   });
 
   /* calm steel under the copy column and the panel line */
-  AKPOST.reserve(g, [[80, 1282, 170, 20]], { color: '#0E171F', feather: 8, strength: 0.6 });
   AKPOST.grade(g, { w: 1080, h: 1350, exposure: 0.0, saturation: 1.0, contrast: 1.05, lift: [0.006, 0.01, 0.016],
-    gain: [1.0, 1.0, 1.01], vignette: 0.16, bloom: { threshold: 0.86, strength: 0.14, radius: 5 },
+    gain: [1.0, 1.0, 1.01], vignette: 0.10, bloom: { threshold: 0.86, strength: 0.14, radius: 5 },
     grain: { amount: 0.035, size: 1, seed: 20261226 + 6 }, dither: true });
   AKPOST.holdInk(g, { hex: '#FFC72C', rect: [700, 820, 160, 110] });
 

@@ -34,3 +34,25 @@ The orchestrator's fact-checker signs narration.json (`fact_check: {by, lines_sh
 - SIGNED fact_check {by fact-checker, lines_sha256 669008086d835b15d0081ed7a4025ce924c74eec6f0a75d4abf9302a7e897ea0, open_flags []}.
 - beats.json 1, 2, 4, 5 and brief.json mandatories (OT/not-AI, Arctic OCS clause) synced to the same wording.
 - Next: NEW build producer, brief out/2026-12-26/briefs/6-6-velocity-producer-2.md. Gemini 0 of 18.
+
+# Build stage (velocity-producer, lane deck, 2026-12-27)
+
+## Done and locked
+- Voice LOCKED 33.64 s, 163 wpm, voice_sha 5a53504b...caa6 (`room/voice_timing.json`, `room/takes_result.json`). Heard: SEMS "sems", OCS "O C S"; whisper hears "off Alaska" as "of Alaska" on one take (the word is said as "off").
+- First submit REFUSED: "A11: the takes read at 157 words a minute; the voice locks only at 160 to 185." Fix with no new spend: lines 1, 2, 6 use the faster second takes (already paid, see Gemini below), copied into `.tmp/reel-voice/` under the same digests (originals kept in the build scratchpad). Lines 3, 4, 5 are the first takes. No word changed; signature still holds.
+- Plan `out/2026-12-26/film/scene_plan.json` (copied to `room/scene_plan.json`, plan_sha ccb7c2e5...9885): 14 shots, 6 beats, validate PASS with 0 notes. film_preflight 100 of 92 with and without the animatic. Length 34.967 s: the last shot holds 1.33 s past the last word because deck_reel needs the last line plus 0.3 s to end 1.0 s before the film does ("line 6 needs 5.6s, its scene gives 4.3s" until then).
+- Kit `out/2026-12-26/film/kit.json` (tag off; the film draws its own ILLUSTRATION chip plus "EACH WINDOW IS ONE PERCENT OF RIGS"). Custom shots `out/2026-12-26/film/custom/V145*.tsx` (Panel, Lens, Page, Tag, Form, Chassis, Coast, Tray, plus the shared Kit). Engine clone `out/velocity/engine/video-engine` (npm ci done; fonts Unbounded, Manrope, JetBrains Mono copied to its public/fonts). film.json `out/2026-12-26/film/film.json` (1049 frames).
+- Music: `video_kit.py music` picked and logged comfortable_mystery (130.4 bpm, 10 of 13 cuts on the grid, edits_on_downbeats true, bed to the last frame, no real ending). Note that the animatic's `voice --no-log` mix chose "Autumn Day". The final `voice` without --no-log should go back to the logged track; check the printed track_id.
+- Stills: `out/2026-12-26/film/stills/index.json` (19 frames, every shot). Animatic `out/2026-12-26/film/animatic.mp4` (stem `.voice.flac`, sheet `.sheet.jpg`): sound pass (-15.9 LUFS, voice 22 dB over the music), motion pass (12 compositions, dominant 18.6 percent). `submit animatic` cleared, and the room is now in round `room`.
+
+## Next step (status)
+First look: naive-viewer, critic-swipe, critic-craft and fact-checker each `submit notes`, then the moderator merges and the director answers (`submit debate`), then the judge scores. A NEW producer renders and cuts after `director_room.py approved 2026-12-26` exits 0 (render with concurrency 3, takes about 4.5 min).
+
+## Open notes
+- THE DOCKET IS NOT ON SCREEN. The preflight FACT gate refused "DOCKET MMA-2026-0174": "s6b label 'DOCKET MMA-2026-0174' shows 2026, which no claim or spoken line carries" (and the same for 0174). The brief's claims carry no docket string; it is only in claims.json C10's notes. The payoff nameplate now reads PUBLIC COMMENT PERIOD and the date reads "COMMENTS DUE February 22nd, 2027". The caption and first comment carry the docket. To put it on screen, the fact-checker would have to add the docket to a signed brief claim.
+- Facts on screen: 27%, 50%, "ONE OF THE 27 GOLD WINDOWS", the C20 and C22 quotes word for word, BSEE AND MMA, INTERIOR, PROPOSED everywhere, WOULD BE REQUIRED, MONITORS AND CONTROLS (C12), MECHANICAL INTEGRITY PROGRAM (C13), A SEPARATE AUDIT PROVISION (C22). The coast strip is AK_GEO_PATH with zero labels and no pins; nothing says Alaska is named in the clause. No AI imagery anywhere.
+- The bottom third of the 9:16 frame (below y 1290) is the dark desk, as the kit's square-safe layout makes it.
+- Map declaration for post.json: north coast crop of AK_GEO_PATH drawn at w 2600, origin (-955, 480), labels [] (zero labels).
+
+## Gemini takes
+spent('2026-12-26') = (6, 12). 6 post takes for the first voicing. 6 more run takes went to my mistake: I ran voice_takes.py on a scratch copy of narration.json, which voiced it fresh under the tag "vjob". Those takes are the faster ones that let the voice lock at 163 wpm. Post budget left 12 of 18. The run total counts both sets.

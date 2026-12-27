@@ -29,9 +29,27 @@ export const rnd = (i: number) => {
 export const camT = (z: number, cx = 540, cy = 700, dx = 0, dy = 0) =>
   `translate(${cx + dx} ${cy + dy}) scale(${z}) translate(${-cx} ${-cy})`;
 
+// The ILLUSTRATION badge at 48 px type (the kit's own tag chip draws about 22 px, under the T5 floor, so kit.tag is "").
+export const Badge: React.FC = () => {
+  const size = 48, text = 'ILLUSTRATION';
+  const w = text.length * size * 0.61 + 40, h = size + 26;
+  return (
+    <g>
+      <rect x={540 - w / 2} y={108} width={w} height={h} rx={10} fill="#0b1124" fillOpacity={0.88} stroke={GOLD} strokeOpacity={0.55} strokeWidth={2} />
+      <text x={540} y={108 + h / 2 + size * 0.36} fontFamily={MONO} fontSize={size} fontWeight={700} fill={GOLD} textAnchor="middle" letterSpacing={1}>{text}</text>
+    </g>
+  );
+};
+
 export const Frame: React.FC<{children: React.ReactNode}> = ({children}) => (
-  <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{position: 'absolute', left: 0, top: 0}}>{children}</svg>
+  <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{position: 'absolute', left: 0, top: 0}}>{children}<Badge /></svg>
 );
+
+export const shade = (hex: string, k: number) => {
+  const n = parseInt(hex.slice(1), 16);
+  const c = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((v) => Math.round(v * k));
+  return `rgb(${c[0]},${c[1]},${c[2]})`;
+};
 
 // The federal desk: deep navy, ruled ledger lines, rising gold dust (live motion in every shot).
 export const Desk: React.FC<{f: number; tint?: string; dust?: string}> = ({f, tint = '#1c2a52', dust = '#f3d48a'}) => {
@@ -51,7 +69,7 @@ export const Desk: React.FC<{f: number; tint?: string; dust?: string}> = ({f, ti
       <defs>
         <radialGradient id="v3bg" cx="50%" cy="34%" r="78%">
           <stop offset="0%" stopColor={tint} />
-          <stop offset="100%" stopColor="#070b18" />
+          <stop offset="100%" stopColor={shade(tint, 0.5)} />
         </radialGradient>
       </defs>
       <rect x={0} y={0} width={W} height={H} fill="url(#v3bg)" />

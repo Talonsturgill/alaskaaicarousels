@@ -78,7 +78,7 @@ const V145Chassis: React.FC<Props> = ({film, shot, frame}) => {
     return (
       <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{position: 'absolute', left: 0, top: 0}}>
         <Defs />
-        <Room />
+        <Room floor="rack" f={f} />
         <g transform={`translate(540 600) scale(${1.32 + 0.08 * EASE.inOut(k)}) rotate(-2) translate(-450 -330)`}>
           <Rack f={f} on={on} sw={sw} />
         </g>
@@ -99,8 +99,8 @@ const V145Chassis: React.FC<Props> = ({film, shot, frame}) => {
   return (
     <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{position: 'absolute', left: 0, top: 0}}>
       <Defs />
-      <Room />
-      <g transform={`translate(540 640) scale(${1.0 - 0.04 * k}) translate(-540 -640)`}>
+      <Room floor="rack" f={f} />
+      <g transform={`translate(540 700) scale(${0.86 - 0.03 * k}) translate(-540 -590)`}>
         <g transform="translate(300 260) scale(0.53)"><Rack f={f} on={1} sw={1} /></g>
         {/* wires out to the equipment */}
         {[[420, 590, 260, 860], [540, 590, 540, 860], [660, 590, 820, 860]].map(([x1, y1, x2, y2], i) => (
@@ -112,8 +112,9 @@ const V145Chassis: React.FC<Props> = ({film, shot, frame}) => {
         <rect x={150 - pad} y={210 - pad} width={780 + pad * 2} height={760 + pad * 2} rx={26} fill="none" stroke={C.snow} strokeWidth={5} strokeDasharray="22 14" opacity={br} />
       </g>
       <g opacity={lab} transform={`translate(0 ${16 * (1 - lab)})`}>
-        <rect x={120} y={110} width={840} height={110} rx={12} fill="#0A141E" opacity={0.92} />
-        <text x={540} y={182} textAnchor="middle" fontFamily={BODY} fontWeight={700} fontSize={42} letterSpacing={3} fill={C.snow}>MECHANICAL INTEGRITY PROGRAM</text>
+        <rect x={120} y={250} width={780} height={124} rx={12} fill="#0A141E" opacity={0.92} />
+        <text x={510} y={302} textAnchor="middle" fontFamily={BODY} fontWeight={700} fontSize={36} letterSpacing={3} fill={C.snow}>ALL ASSETS AND PROCESSES,</text>
+        <text x={510} y={350} textAnchor="middle" fontFamily={BODY} fontWeight={700} fontSize={36} letterSpacing={3} fill={C.snow}>INCLUDING OT</text>
       </g>
     </svg>
   );

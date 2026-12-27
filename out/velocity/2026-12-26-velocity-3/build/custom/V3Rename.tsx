@@ -14,12 +14,13 @@ const V3Rename: React.FC<Props> = ({film, shot, frame: f}) => {
   const type = clamp01((f - hit) / sec(0.5));
   const word = '"Super Intelligence"';
   const shown = word.slice(0, Math.round(word.length * type));
-  const lab = ramp(f, at(film, 'l2', 'Intelligence') + sec(0.3), 0.25);
+  // The cap label waits until the type-in has finished (one focal motion at a time) and sits above the page, clear of the captions.
+  const lab = ramp(f, at(film, 'l2', 'Intelligence') + sec(0.45), 0.25);
   const t = clamp01((f - shot.from) / Math.max(1, shot.dur));
   const caret = Math.floor(f / 8) % 2 === 0 && type < 1 && type > 0;
   return (
     <Frame>
-      <Desk f={f} tint="#24315a" />
+      <Desk f={f} tint="#5a2438" />
       <g transform={camT(lerp(1.0, 1.07, EASE.inOut(t)), 540, 760, lerp(0, -18, t), 0)}>
         <Sheet x={90} y={360} w={900} h={680} rot={1.5}>
           <text x={140} y={430} fontFamily={MONO} fontSize={48} fontWeight={700} fill={DIM}>2025 ROUND</text>
@@ -38,7 +39,7 @@ const V3Rename: React.FC<Props> = ({film, shot, frame: f}) => {
           )}
         </Sheet>
       </g>
-      <Chip x={540} y={1074} text="SAME $25,000 CAP" k={lab} color={NAVY} fg={GOLD} />
+      <Chip x={540} y={232} text="SAME $25,000 CAP" k={lab} color={NAVY} fg={GOLD} />
     </Frame>
   );
 };

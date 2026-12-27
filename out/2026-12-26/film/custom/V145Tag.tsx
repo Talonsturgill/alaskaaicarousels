@@ -2,7 +2,7 @@ import React from 'react';
 import {EASE, clamp01, sec} from '../core';
 import type {Cam, FilmData, NShot} from '../core';
 import type {RScene} from '../World';
-import {C, DISP, Defs, Room, Tag, at, stamp, useV145Fonts} from './V145Kit';
+import {C, DISP, Defs, Press, Room, Tag, at, pressTravel, stamp, useV145Fonts} from './V145Kit';
 
 type Props = {film: FilmData; shot: NShot; frame: number; cam: Cam; scene: RScene};
 
@@ -14,7 +14,7 @@ const V145Tag: React.FC<Props> = ({film, shot, frame}) => {
   const f = frame;
   const k = clamp01((f - shot.from) / Math.max(1, shot.dur));
   if (id.startsWith('s2')) {
-    const tR = at(film, 'l2', 'rule');
+    const tR = at(film, 'l2', 'says');
     // swings in from the top-left, settles on "rule" with a damped sway
     const a = EASE.decel(clamp01((f - shot.from) / Math.max(1, tR - shot.from)));
     const t = Math.max(0, f - tR);
@@ -29,7 +29,7 @@ const V145Tag: React.FC<Props> = ({film, shot, frame}) => {
     return (
       <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{position: 'absolute', left: 0, top: 0}}>
         <Defs />
-        <Room />
+        <Room floor="console" f={f} glow={C.oxide} />
         <g transform={`translate(540 640) scale(${1 + 0.05 * k}) translate(-540 -640)`}>{bok}</g>
         <Tag x={540} y={y} rot={rot} w={620} wireLen={420} />
       </svg>
@@ -38,11 +38,13 @@ const V145Tag: React.FC<Props> = ({film, shot, frame}) => {
   // s4c
   const tR = at(film, 'l4', 'rule');
   const st = stamp(f, tR);
-  const sway = 3 * Math.sin(f / 11);
+  const p = pressTravel(f, shot.from + sec(0.2), tR, 0.3);
+  const face = -100 + (760 - -100) * p;
+  const sway = f < tR ? 2 * Math.sin(f / 11) : 2 * Math.sin(f / 11) + 5 * Math.exp(-(f - tR) / 8) * Math.sin((f - tR) / 2.2);
   return (
     <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{position: 'absolute', left: 0, top: 0}}>
       <Defs />
-      <Room />
+      <Room floor="rack" f={f} />
       {/* the controller behind, out of focus */}
       <g filter="url(#v145soft)" opacity={0.75} transform={`translate(540 640) scale(${1.05 + 0.04 * k}) translate(-540 -640)`}>
         <rect x={60} y={180} width={960} height={980} rx={10} fill={C.plate} opacity={0.35} />
@@ -56,9 +58,10 @@ const V145Tag: React.FC<Props> = ({film, shot, frame}) => {
       <Tag x={540} y={470} rot={sway} w={640} wireLen={300}>
         <g opacity={st.o} transform={`translate(371 245) rotate(-5) scale(${st.s}) translate(-371 -245)`}>
           <rect x={156} y={200} width={430} height={84} rx={8} fill="none" stroke="#1B3A52" strokeWidth={6} />
-          <text x={371} y={258} textAnchor="middle" fontFamily={DISP} fontWeight={750} fontSize={42} letterSpacing={2} fill="#1B3A52">SECURITY RULE</text>
+          <text x={371} y={258} textAnchor="middle" fontFamily={DISP} fontWeight={750} fontSize={40} letterSpacing={1} textLength={380} lengthAdjust="spacingAndGlyphs" fill="#1B3A52">SECURITY RULE</text>
         </g>
       </Tag>
+      {f < tR + sec(0.7) ? <Press x={591} face={face} w={470} color="#1B3A52" /> : null}
     </svg>
   );
 };

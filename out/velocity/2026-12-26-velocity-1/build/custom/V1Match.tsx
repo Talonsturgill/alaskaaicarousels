@@ -23,7 +23,7 @@ const V1Match: React.FC<Props> = ({film, shot, frame: f}) => {
       <Board f={f} tint="#152733" />
       <g transform={camT(zoom, 540, 680)}>
         <Card x={ax} y={y + Math.sin(f / 21) * 5} w={w} h={h} p={0} f={f} glow={0.9} glowColor={AMBER} />
-        <Card x={bx} y={y + Math.sin(f / 21 + 2) * 5} w={w} h={h} p={0} f={f + 13} glow={thread * 0.9} glowColor={TEAL} />
+        <Card x={bx} y={y + Math.sin(f / 21 + 2) * 5} w={w} h={h} p={9} f={f + 13} glow={thread * 0.9} glowColor={TEAL} />
         <path d={`M${ax + w} ${y + h / 2} Q540 ${y + h / 2 - 140} ${lerp(ax + w, bx, thread)} ${y + h / 2}`} fill="none" stroke={TEAL} strokeWidth={9} strokeLinecap="round" opacity={thread * pulse} />
         <Reticle x={bx} y={y} w={w} h={h} f={f} lock={lock} />
       </g>

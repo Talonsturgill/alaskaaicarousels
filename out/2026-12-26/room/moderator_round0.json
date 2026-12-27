@@ -1,0 +1,232 @@
+{
+ "moderator": "room-moderator",
+ "merged": [
+  {
+   "note_ids": [
+    "fact-checker:f2",
+    "naive-viewer:n9",
+    "critic-swipe:s8",
+    "critic-swipe:s9",
+    "critic-craft:c9"
+   ],
+   "summary": "The payoff panel resets to the loop state (8 gold windows, date line and nameplate text gone) at about 33.6s while the voice is still saying 'twenty seven' (l6 ends 33.64s). Seeing 8 lit windows under 'twenty seven' on the panel that stands for 27 percent conflicts with C20. The date is readable for under 2.3s, short of the plan's own 2.5s payoff hold, and the film then runs about 1.3s of reset panel with no new meaning (L1, R3, C4). Fact checker's fix: hold the settled 27 gold panel and the date until l6 ends, then start the loop reset.",
+   "fact": true,
+   "priority": 1
+  },
+  {
+   "note_ids": [
+    "fact-checker:f1",
+    "naive-viewer:n8"
+   ],
+   "summary": "At 31.667s (f0950) the deadline stamp runs off the right frame edge and reads 'February 22nd, 202'. C11 and the brief require 'February 22nd, 2027'. The full date has to sit inside the frame on every frame it shows (also T5). The safe-zone side of this is in critic-craft:c10.",
+   "fact": true,
+   "priority": 2
+  },
+  {
+   "note_ids": [
+    "fact-checker:f4",
+    "naive-viewer:n2"
+   ],
+   "summary": "s2a (f0230) and the payoff panel draw 23 unlit windows as a separate band between the 27 gold and the 50 oxide. The brief says the 23 is never drawn as its own block. It reads as a third group (rigs audited more than three years ago) that no claim states, and the naive viewer read 27 'but' 50 as a contradiction because of it, adding that 'Interior says' and 'the rule says' sound like two sources that disagree. Fact checker's fix: light the oxide windows straight after the 27th gold one so the unlit windows are just the end of the panel.",
+   "fact": true,
+   "priority": 3
+  },
+  {
+   "note_ids": [
+    "fact-checker:f5",
+    "critic-craft:c11"
+   ],
+   "summary": "The 50% plate in s2a (f0230, from 6.055s) covers about 4 to 8 gold windows in rows 1 and 2 and the panel's left edge is cropped, so fewer than 27 gold windows are visible while the panel claims 27 (C20), and the 27 against 50 comparison is partly hidden. Fact checker's fix: move the 50% label off the gold rows.",
+   "fact": true,
+   "priority": 4
+  },
+  {
+   "note_ids": [
+    "fact-checker:f3"
+   ],
+   "summary": "From 30.277s the nameplate that read ACTIVE DRILLING RIGS over the 27 gold and 50 oxide windows reads PUBLIC COMMENT PERIOD, and the brief's mandatory key 'EACH WINDOW IS ONE PERCENT OF RIGS' is gone. The labels now say the C20 shares measure the comment period, which no claim supports. Fact checker's fix: keep ACTIVE DRILLING RIGS and the percent key, and put PUBLIC COMMENT PERIOD on its own plate apart from the windows.",
+   "fact": true,
+   "priority": 5
+  },
+  {
+   "note_ids": [
+    "fact-checker:f7"
+   ],
+   "summary": "s4b at 19.424s shows lbl-mip 'MECHANICAL INTEGRITY PROGRAM'. C13's verbatim is only 'all assets and processes (including OT hardware and software)', and C13's notes say the program name came from the scout's framing, not the page. Replace with supported wording such as 'ALL ASSETS AND PROCESSES, INCLUDING OT' or 'SEMS INTEGRITY RULES'. No still covers this frame.",
+   "fact": true,
+   "priority": 6
+  },
+  {
+   "note_ids": [
+    "fact-checker:f6"
+   ],
+   "summary": "s5a (22.08s to 24.84s, f0700): the hatched band starts at the shoreline and runs south past the Bering Strait to the Norton Sound coast, drawing an exact area as the Arctic OCS. No claim gives its bounds (C22 quotes only the clause). Drop the hatch, or use a soft unbounded offshore tint along the north coast with no edge that reads as a boundary.",
+   "fact": true,
+   "priority": 7
+  },
+  {
+   "note_ids": [
+    "critic-swipe:s4",
+    "naive-viewer:n6"
+   ],
+   "summary": "By 3.0s the voice has said only 'Twenty seven percent of active drilling rigs had a SEMS audit'. Nothing says offshore, safety, cyber or Alaska, and SEMS is never explained, so hook-test questions 1 and 2 fail (H3, H4). 'Alaska' is first spoken at 23.448s and the coast first appears at 22.08s, as one clause on an unlabeled map with OCS unexplained. Constraint on the answer: the brief forbids map labels and forbids showing Alaska as named in the clause, so this can't be fixed by labelling the map.",
+   "fact": false,
+   "priority": 8
+  },
+  {
+   "note_ids": [
+    "critic-swipe:s2",
+    "critic-craft:c12",
+    "naive-viewer:n1"
+   ],
+   "summary": "The hook number lands late. The accent 'percent' is at 0.978s, but lbl-27 is timed at 1.599s ('active'), f0050 (1.667s) has no numeral, and '27%' first shows in f0060 (2.0s), held about 0.3s before the 2.3s cut removes it. Before that the grid shows about 6 to 15 lit windows while the voice says 27, so the naive viewer counted tiles instead of listening (P2, H3). The plan's stake on_screen_s 0.978 doesn't match the frames.",
+   "fact": false,
+   "priority": 9
+  },
+  {
+   "note_ids": [
+    "critic-swipe:s5",
+    "naive-viewer:n3",
+    "naive-viewer:n4",
+    "naive-viewer:n7"
+   ],
+   "summary": "The story spine doesn't hold. hook_question 'who checks the rest?' is never answered: at hook_answered_at_s 7.126 the voice says 'never', and the film moves on to OT cyber assessment, a security rule, an Arctic clause and a deadline. The rule is first named at 8.7s, after the numbers it explains ('Which rule?'). The jump from audits to cybersecurity at 9.3s gives no cause, so the viewer can't tell if the numbers are the reason for the rule, and BSEE, MMA and OT go unexplained. 'So comments go to the Marine Minerals Administration' brings in a new agency name, and nothing before it leads to commenting (H5, S2, P2).",
+   "fact": false,
+   "priority": 10
+  },
+  {
+   "note_ids": [
+    "critic-swipe:s1",
+    "critic-swipe:s7"
+   ],
+   "summary": "Frame 0 (f0000) is a mid-frame grid of small grey windows with 6 gold, a legend and a PROPOSED tag, and no numeral, face or large object. The bottom third (about y 1100 to 1920) is empty backdrop, so it fails hook-test question 4. The first cut is at 2.3s, and the only change before it is small tiles filling under a slow push (H8, first visual change by 1.5s).",
+   "fact": false,
+   "priority": 11
+  },
+  {
+   "note_ids": [
+    "critic-craft:c1"
+   ],
+   "summary": "protagonist.cast_id is 'rule', drawn as the PROPOSED tag and on screen in f0000, f0060, f0262, f0640 and f0975, but every shot has characters: [], so no appearance carries acts_on_words, verb, objective or obstacle (C1, hard). It swings in (s2b), hangs (s1a, s6b) and gets stamped (s4c), and is never set against its named obstacle.",
+   "fact": false,
+   "priority": 12
+  },
+  {
+   "note_ids": [
+    "critic-craft:c3"
+   ],
+   "summary": "Four labels sit on words they don't show (detector 1, hard): lbl-one 'ONE OF THE 27 GOLD WINDOWS' carries 'three years'. lbl-agency 'BSEE AND MMA, INTERIOR' carries 'would require operators' though l3 names no agency. lbl-sep 'A SEPARATE AUDIT PROVISION' carries 'exploratory drilling'. lbl-comment and the annunciator carry 'Marine Minerals Administration' without showing the agency. 'Three years' and the agency name get no picture.",
+   "fact": false,
+   "priority": 13
+  },
+  {
+   "note_ids": [
+    "critic-craft:c2"
+   ],
+   "summary": "In the hook (s1a, f0000, f0060) the PROPOSED tag and the seven-word EACH WINDOW legend are on screen but s1a.props_and_labels lists only 'annunciator' and 'lbl-27' (P4, hard). The tag shows the protagonist before l2 names the rule (H7, casting rule 6.4). Constraint on the answer: the brief makes the honesty stamp wording a mandatory, so it has to be accounted for in the plan, not just removed.",
+   "fact": false,
+   "priority": 14
+  },
+  {
+   "note_ids": [
+    "critic-craft:c10"
+   ],
+   "summary": "Text outside the T4 safe box (x 120 to 900, y 240 to 1248), measured by eye on full-size frames (hard): 27% about y 165 to 268 (f0060), 50% about y 150 to 255 (f0230), the Interior page header from about y 30 and text from about x 40 (f0160), lbl-one to about x 952 (f0125), lbl-sep to about x 980 and header cut at top (f0790), COMMENTS DUE and the ILLUSTRATION chip about y 128 to 182 (f0975). The year clipped at x 1080 in f0950 is the same defect as fact-checker:f1.",
+   "fact": false,
+   "priority": 15
+  },
+  {
+   "note_ids": [
+    "critic-swipe:s3",
+    "critic-swipe:s6"
+   ],
+   "summary": "The first 5.75s say 27 percent four ways: lit windows plus numeral (s1a), 'ONE OF THE 27 GOLD WINDOWS' (s1b, f0125), the highlighted page sentence (s1c, f0160), and the voice (S4). s1b opens with almost a full second (2.3s to 3.25s, f0070) of plain gold and grey tiles with no number, label or stamp, right before the 3s mark (H7).",
+   "fact": false,
+   "priority": 16
+  },
+  {
+   "note_ids": [
+    "naive-viewer:n5",
+    "critic-craft:c13"
+   ],
+   "summary": "'a security rule, not AI' (s4c, 19.78s to 22.08s) arrives with no prior mention of AI, so the denial reads as unmotivated, and this is where the naive viewer stopped caring. On screen the tag only takes a SECURITY RULE stamp ('say security rule, show security rule'), and its what_it_adds_beyond_the_words ('The tag still says proposed') restates an existing on-screen word (P5). Constraint on the answer: the brief makes the voiced 'a security rule, not AI' mandatory and forbids showing that the hardware has no AI.",
+   "fact": false,
+   "priority": 17
+  },
+  {
+   "note_ids": [
+    "critic-craft:c4"
+   ],
+   "summary": "In six of 14 shots (s1c, s3a, s3b, s4c, s5b, s6b. f0160, f0305, f0470, f0640, f0790, f0975) the only planned change is text arriving: stamp, highlight sweep, label pop. One gesture repeated five times, so text is the main thing moving in almost half the film (detector 10).",
+   "fact": false,
+   "priority": 18
+  },
+  {
+   "note_ids": [
+    "critic-craft:c6"
+   ],
+   "summary": "Adjacent shots repeat each other instead of adding contrast, cause or scale (P8): s2b ends on the PROPOSED tag and s3a opens on a PROPOSED stamp (f0262 to f0305). s3a and s3b are both a tilted cream sheet with a stamp landing mid-page (f0305, f0470). s5b (f0790) repeats the s1c page framing and highlight (f0160).",
+   "fact": false,
+   "priority": 19
+  },
+  {
+   "note_ids": [
+    "critic-craft:c8"
+   ],
+   "summary": "Each stamp and tag lands with a visible layout snap at its action peak, text overflowing its container and then reflowing to fit: SEMS AUDIT (f0105 to f0110), PROPOSED on the tag (f0260 to f0262, f0630 to f0640, f0050 to f0060), SECURITY RULE (f0630). Cited as M2, it reads as a render defect.",
+   "fact": false,
+   "priority": 20
+  },
+  {
+   "note_ids": [
+    "critic-craft:c5"
+   ],
+   "summary": "The page graphics print the voice line on top of the caption: f0160 prints the 16-word C20 sentence during l1, and f0790 prints the 10-word Arctic OCS clause under the caption 'for exploratory'. That puts three copies of one sentence on screen (T6, over 6 words repeating the voice).",
+   "fact": false,
+   "priority": 21
+  },
+  {
+   "note_ids": [
+    "critic-craft:c7"
+   ],
+   "summary": "PROPOSED is on screen in 8 of 14 shots (s1a, s1c, s2b, s3a, s4c, s5b, s6a, s6b), and on the s3a page as both header and stamp, so it no longer signals a key word (P6). The brief requires 'say and show PROPOSED', so the question is frequency, not presence.",
+   "fact": false,
+   "priority": 22
+  },
+  {
+   "note_ids": [
+    "critic-swipe:s11",
+    "critic-craft:c14"
+   ],
+   "summary": "s3b (11.96s to 16.1s) runs 4.14s, past the 4.0s R1 limit after 10s, and isn't the emotional hold. Its only timed events are the title at 12.598s and the stamp at 15.347s, and no still covers 10.167s to 15.667s, so the middle can't be confirmed as anything but a form under a slow push (M5). It sits right after the jargon turn at 9.3s.",
+   "fact": false,
+   "priority": 23
+  },
+  {
+   "note_ids": [
+    "critic-craft:c15"
+   ],
+   "summary": "voice_timing.json method is 'syllable_estimate' (confirmed by the moderator), so every accent_word_s and peak_s, and every sync within 0.0s, is asserted against estimated word times, not measured ones (P2).",
+   "fact": false,
+   "priority": 24
+  },
+  {
+   "note_ids": [
+    "critic-swipe:s10"
+   ],
+   "summary": "The loop doesn't connect (L2). The latest still (f1008) has 8 gold windows, no legend and a blank nameplate, while f0000 has 6 plus a half-lit 7th, the legend, and 'ACTIVE DRILLING RIGS'. On replay the text pops on and the count steps backward. No still exists at the true last frame (1048).",
+   "fact": false,
+   "priority": 25
+  },
+  {
+   "note_ids": [
+    "critic-craft:c16"
+   ],
+   "summary": "In all 24 stills the band below about y 1290 is the same flat dark desk gradient with nothing on it, from the kit's square-safe layout, so every shot reads as one card template with a different square in the middle (M6).",
+   "fact": false,
+   "priority": 26
+  }
+ ],
+ "dropped": [],
+ "decision_log": "Round 0 (first look), deck Reel 2026-12-26. 43 notes in (naive-viewer 9, critic-swipe 11, critic-craft 16, fact-checker 7), merged into 26 items, none dropped. Every note cites a frame, timestamp or plan field, and duplicates were merged with all ids kept, not dropped. The suspicious-agreement rule doesn't apply (43 notes, both critics ran strict:false with substantive notes), so no strict rerun. All seven FACT flags are carried unsoftened as items 1 to 7 with the fact checker's fixes quoted. They block the round until closed, whatever the director answers on craft. The ranking puts open fact flags first, then hard fails that also cost the hook (H3 stake and numeral timing, story spine and hook question, frame 0), then the other hard fails (C1, detector 1, P4, T4), then scored items. Items 1, 2, 22 and 25 touch the same s6b payoff and end frames, so one change can answer them together but each needs its own response. Brief constraints the director has to respect when answering: map labels and 'Alaska as named in the clause' are forbidden (item 8), the honesty stamp and voiced 'a security rule, not AI' are mandatory (items 14 and 17), PROPOSED must be said and shown (item 22), and the 23 is never drawn as a block (item 3). The brief's payoff_frame asks for a hold of about 1.5s while the plan's hold field asks for 2.5s or more, and the director should settle which one governs in the response to item 1. Responses (accept with change, reject with reason, or counter with change) are left blank for the director. Every item needs one before scripts/director_room.py submit 2026-12-26 debate, or the round fails. Inputs: /home/user/alaskaaicarousels/out/2026-12-26/room/notes/round-0/, /home/user/alaskaaicarousels/out/2026-12-26/film/scene_plan.json, /home/user/alaskaaicarousels/out/2026-12-26/room/brief.json, /home/user/alaskaaicarousels/out/2026-12-26/room/voice_timing.json, /home/user/alaskaaicarousels/out/2026-12-26/film/stills/index.json."
+}

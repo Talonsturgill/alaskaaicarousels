@@ -1,141 +1,151 @@
 {
-  "run_date": "2026-12-26",
-  "carousel_no": 145,
-  "effort": "medium",
-  "branch": "tsturg/amazing-newton-a861uf",
-  "date_note": "Firing woke 2026-12-27 06:02 UTC = 2026-12-26 21:02 Anchorage. run_guard --run-date 2026-12-26 reads CLEAR. The UTC-date call listed 2026-12-26 as a missed night only because it is tonight's own Anchorage date; last shipped run 2026-12-25, so no night is truly missed.",
-  "effort_note": "CLAUDE_EFFORT=medium, matching settings.json effortLevel medium under the owner model lock.",
-  "model_note": "Main session was configured by the routine trigger as claude-opus-5-6, not the locked claude-opus-5-5. Reported to the owner in the retro; no model setting changed. model_guard.py exit 0 (agents and settings already on Opus 5.5 medium).",
-  "phases": {
-    "wake": {
-      "status": "done",
-      "artifacts": [
-        "out/2026-12-26/plan.md",
-        "out/2026-12-26/run_state.json",
-        "out/2026-12-26/WORKLOG.md"
-      ]
-    },
-    "craft_refresh": {
-      "status": "done",
-      "artifacts": [
-        "knowledge/FIELD_NOTES.md"
-      ]
-    },
-    "research": {
-      "status": "done",
-      "artifacts": [
-        "out/2026-12-26/scouts/maritime.json",
-        "out/2026-12-26/scouts/science.json",
-        "out/2026-12-26/scouts/power.json",
-        "out/2026-12-26/scouts/policy.json",
-        "out/2026-12-26/scouts/field.json",
-        "out/2026-12-26/scouts/community.json",
-        "out/2026-12-26/findings_merged.json"
-      ],
-      "note": "freshness_gate scouts PASS (2 FULL, 4 EMPTY_DECLARED, 0 THIN); lead-eligible S1 NSF 12-21, S2 BSEE SEMS 12-22; runner keyless FR+NSF sweep found nothing further"
-    },
-    "claims": {
-      "status": "done",
-      "artifacts": [
-        "out/2026-12-26/claims.json"
-      ],
-      "note": "claims_check PASS 60/60 usable, 52 primary, 60 with outlet; 8 stories survive (S1 to S8), S9 killed"
-    },
-    "docket": {
-      "status": "done",
-      "artifacts": [
-        "ledger/docket.json",
-        "docs/docket/index.html",
-        "out/2026-12-26/p2/signoff_35.log",
-        "out/2026-12-26/p2/browser_suites_35.log",
-        "out/2026-12-26/p2/gaspagecheck_35.log"
-      ]
-    },
-    "gas_watch": {
-      "status": "done",
-      "artifacts": [
-        "out/2026-12-26/cron_health.json",
-        "out/2026-12-26/gaswatch_health.json",
-        "out/2026-12-26/site_look/"
-      ],
-      "note": "Live audit, cron audit and pre-docket sign-off done by 3.6 runner; final site build with tonight's docket update and its sign-off re-run belong to the Phase 3.5 runner."
-    },
-    "selection": {
-      "status": "done",
-      "artifacts": [
-        "out/2026-12-26/candidates.json",
-        "out/2026-12-26/freshness.json",
-        "out/2026-12-26/story_guard.json",
-        "out/2026-12-26/selection.md",
-        "out/2026-12-26/beat_rank.txt",
-        "runs/2026-12-26/view_choices.json"
-      ],
-      "note": "lead bsee-sems-ot-cyber-rule (FR 2026-26076, 12-22, OT cybersecurity, thin Alaska tie); runner-up uaf-nsf-titan3d-award (not AI); EXPLORE day view_choices written"
-    },
-    "directors_room": {
-      "status": "done",
-      "artifacts": [
-        "out/2026-12-26/briefs/5-1-treatment-director-1.md",
-        "out/2026-12-26/briefs/5-1-treatment-director-2.md",
-        "out/2026-12-26/briefs/5-1-treatment-director-3.md",
-        "out/2026-12-26/room/",
-        "out/2026-12-26/treatments/treatment-1-systems-illustrator.md",
-        "out/2026-12-26/treatments/treatment-2-data-journalist.md",
-        "out/2026-12-26/treatments/treatment-3-cinematographer.md",
-        "out/2026-12-26/storyboard.md",
-        "out/2026-12-26/selection.md"
-      ],
-      "note": "winner treatment 2 (annunciator ledger) + organs of 1 and 3; 7 slides; dossier_check PASS 7/7 0 warns"
-    },
-    "copy": {
-      "status": "in_progress",
-      "artifacts": [
-        "out/2026-12-26/caption_burns.txt",
-        "out/2026-12-26/briefs/ctx/caption_room_common.md",
-        "out/2026-12-26/briefs/6-2-caption-director-1.md",
-        "out/2026-12-26/briefs/6-2-caption-director-2.md"
-      ],
-      "note": "voice false; assignments COLD NUMBER+COUNTDOWN+WHO DECIDES and QUOTE FIRST+Q AND A+FORK"
-    },
-    "art_build": {
-      "status": "done",
-      "artifacts": [
-        "out/2026-12-26/slides/slide-01.html",
-        "out/2026-12-26/slides/slide-02.html",
-        "out/2026-12-26/slides/slide-03.html",
-        "out/2026-12-26/slides/slide-04.html",
-        "out/2026-12-26/slides/slide-05.html",
-        "out/2026-12-26/slides/slide-06.html",
-        "out/2026-12-26/slides/slide-07.html",
-        "assets/js/akannunciator.js",
-        "out/2026-12-26/render/",
-        "out/2026-12-26/final/",
-        "out/2026-12-26/aggregates.json"
-      ],
-      "note": "7 slides rendered on copy.json strings; qa PASS 0 fails; bespoke PASS 0.068; aggregate PASS; tonal_arc PASS; BUILD RECONCILIATION + gate block synced; 5 pixel-critic briefs 8-2-pixel-critic-1..5"
-    },
-    "pixel_review": {
-      "status": "in_progress",
-      "artifacts": [
-        "out/2026-12-26/briefs/8-2-pixel-critic-1.md",
-        "out/2026-12-26/briefs/8-2-pixel-critic-2.md",
-        "out/2026-12-26/briefs/8-2-pixel-critic-3.md",
-        "out/2026-12-26/briefs/8-2-pixel-critic-4.md",
-        "out/2026-12-26/briefs/8-2-pixel-critic-5.md"
-      ],
-      "note": "round 1 critics briefed, not yet run"
-    },
-    "flow_review": "pending",
-    "assemble": "pending",
-    "scoring": "pending",
-    "ship": "pending",
-    "upgrade": "pending",
-    "gmail": "pending",
-    "retro": "pending"
+ "run_date": "2026-12-26",
+ "carousel_no": 145,
+ "effort": "medium",
+ "branch": "tsturg/amazing-newton-a861uf",
+ "date_note": "Firing woke 2026-12-27 06:02 UTC = 2026-12-26 21:02 Anchorage. run_guard --run-date 2026-12-26 reads CLEAR. The UTC-date call listed 2026-12-26 as a missed night only because it is tonight's own Anchorage date; last shipped run 2026-12-25, so no night is truly missed.",
+ "effort_note": "CLAUDE_EFFORT=medium, matching settings.json effortLevel medium under the owner model lock.",
+ "model_note": "Main session was configured by the routine trigger as claude-opus-5-6, not the locked claude-opus-5-5. Reported to the owner in the retro; no model setting changed. model_guard.py exit 0 (agents and settings already on Opus 5.5 medium).",
+ "phases": {
+  "wake": {
+   "status": "done",
+   "artifacts": [
+    "out/2026-12-26/plan.md",
+    "out/2026-12-26/run_state.json",
+    "out/2026-12-26/WORKLOG.md"
+   ]
   },
-  "social_feedback": {
-    "status": "none",
-    "reason": "read_social_feedback.py printed [] (unavailable)",
-    "archive": "runs/2026-12-26/social_feedback.json = []"
-  }
+  "craft_refresh": {
+   "status": "done",
+   "artifacts": [
+    "knowledge/FIELD_NOTES.md"
+   ]
+  },
+  "research": {
+   "status": "done",
+   "artifacts": [
+    "out/2026-12-26/scouts/maritime.json",
+    "out/2026-12-26/scouts/science.json",
+    "out/2026-12-26/scouts/power.json",
+    "out/2026-12-26/scouts/policy.json",
+    "out/2026-12-26/scouts/field.json",
+    "out/2026-12-26/scouts/community.json",
+    "out/2026-12-26/findings_merged.json"
+   ],
+   "note": "freshness_gate scouts PASS (2 FULL, 4 EMPTY_DECLARED, 0 THIN); lead-eligible S1 NSF 12-21, S2 BSEE SEMS 12-22; runner keyless FR+NSF sweep found nothing further"
+  },
+  "claims": {
+   "status": "done",
+   "artifacts": [
+    "out/2026-12-26/claims.json"
+   ],
+   "note": "claims_check PASS 60/60 usable, 52 primary, 60 with outlet; 8 stories survive (S1 to S8), S9 killed"
+  },
+  "docket": {
+   "status": "done",
+   "artifacts": [
+    "ledger/docket.json",
+    "docs/docket/index.html",
+    "out/2026-12-26/p2/signoff_35.log",
+    "out/2026-12-26/p2/browser_suites_35.log",
+    "out/2026-12-26/p2/gaspagecheck_35.log"
+   ]
+  },
+  "gas_watch": {
+   "status": "done",
+   "artifacts": [
+    "out/2026-12-26/cron_health.json",
+    "out/2026-12-26/gaswatch_health.json",
+    "out/2026-12-26/site_look/"
+   ],
+   "note": "Live audit, cron audit and pre-docket sign-off done by 3.6 runner; final site build with tonight's docket update and its sign-off re-run belong to the Phase 3.5 runner."
+  },
+  "selection": {
+   "status": "done",
+   "artifacts": [
+    "out/2026-12-26/candidates.json",
+    "out/2026-12-26/freshness.json",
+    "out/2026-12-26/story_guard.json",
+    "out/2026-12-26/selection.md",
+    "out/2026-12-26/beat_rank.txt",
+    "runs/2026-12-26/view_choices.json"
+   ],
+   "note": "lead bsee-sems-ot-cyber-rule (FR 2026-26076, 12-22, OT cybersecurity, thin Alaska tie); runner-up uaf-nsf-titan3d-award (not AI); EXPLORE day view_choices written"
+  },
+  "directors_room": {
+   "status": "done",
+   "artifacts": [
+    "out/2026-12-26/briefs/5-1-treatment-director-1.md",
+    "out/2026-12-26/briefs/5-1-treatment-director-2.md",
+    "out/2026-12-26/briefs/5-1-treatment-director-3.md",
+    "out/2026-12-26/room/",
+    "out/2026-12-26/treatments/treatment-1-systems-illustrator.md",
+    "out/2026-12-26/treatments/treatment-2-data-journalist.md",
+    "out/2026-12-26/treatments/treatment-3-cinematographer.md",
+    "out/2026-12-26/storyboard.md",
+    "out/2026-12-26/selection.md"
+   ],
+   "note": "winner treatment 2 (annunciator ledger) + organs of 1 and 3; 7 slides; dossier_check PASS 7/7 0 warns"
+  },
+  "copy": {
+   "status": "in_progress",
+   "artifacts": [
+    "out/2026-12-26/caption_burns.txt",
+    "out/2026-12-26/briefs/ctx/caption_room_common.md",
+    "out/2026-12-26/briefs/6-2-caption-director-1.md",
+    "out/2026-12-26/briefs/6-2-caption-director-2.md"
+   ],
+   "note": "voice false; assignments COLD NUMBER+COUNTDOWN+WHO DECIDES and QUOTE FIRST+Q AND A+FORK"
+  },
+  "art_build": {
+   "status": "done",
+   "artifacts": [
+    "out/2026-12-26/slides/slide-01.html",
+    "out/2026-12-26/slides/slide-02.html",
+    "out/2026-12-26/slides/slide-03.html",
+    "out/2026-12-26/slides/slide-04.html",
+    "out/2026-12-26/slides/slide-05.html",
+    "out/2026-12-26/slides/slide-06.html",
+    "out/2026-12-26/slides/slide-07.html",
+    "assets/js/akannunciator.js",
+    "out/2026-12-26/render/",
+    "out/2026-12-26/final/",
+    "out/2026-12-26/aggregates.json"
+   ],
+   "note": "7 slides rendered on copy.json strings; qa PASS 0 fails; bespoke PASS 0.068; aggregate PASS; tonal_arc PASS; BUILD RECONCILIATION + gate block synced; 5 pixel-critic briefs 8-2-pixel-critic-1..5"
+  },
+  "pixel_review": {
+   "status": "in_progress",
+   "artifacts": [
+    "out/2026-12-26/briefs/8-2-pixel-critic-1.md",
+    "out/2026-12-26/briefs/8-2-pixel-critic-2.md",
+    "out/2026-12-26/briefs/8-2-pixel-critic-3.md",
+    "out/2026-12-26/briefs/8-2-pixel-critic-4.md",
+    "out/2026-12-26/briefs/8-2-pixel-critic-5.md",
+    "out/2026-12-26/briefs/8-3-pixel-critic-1.md",
+    "out/2026-12-26/briefs/8-3-pixel-critic-2.md",
+    "out/2026-12-26/briefs/8-3-pixel-critic-3.md",
+    "out/2026-12-26/briefs/8-5-flow-critic-1.md",
+    "out/2026-12-26/reviews/pixel-r1-critic-1.json",
+    "out/2026-12-26/reviews/pixel-r1-critic-2.json",
+    "out/2026-12-26/reviews/pixel-r1-critic-3.json",
+    "out/2026-12-26/reviews/pixel-r1-critic-4.json",
+    "out/2026-12-26/reviews/pixel-r1-critic-5.json"
+   ],
+   "note": "round 1 critics done (all revise); fix round 1 applied to all 7 (revision_rounds 1); all 7 re-rendered, qa 0 fails, gates green except ship_gate (unscored); round 2 critics briefed (3 critics: 01+02+07, 03+05, 04+06); flow critic briefed"
+  },
+  "flow_review": "pending",
+  "assemble": "pending",
+  "scoring": "pending",
+  "ship": "pending",
+  "upgrade": "pending",
+  "gmail": "pending",
+  "retro": "pending"
+ },
+ "social_feedback": {
+  "status": "none",
+  "reason": "read_social_feedback.py printed [] (unavailable)",
+  "archive": "runs/2026-12-26/social_feedback.json = []"
+ },
+ "revision_rounds": 1
 }

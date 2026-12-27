@@ -11,9 +11,9 @@ svg#ink{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:3}
 #count{right:80px;top:70px;font-size:28px;line-height:28px;color:#8C99A3}
 #site{left:80px;top:1282px;font-size:20px;line-height:20px;color:#46545F}
 #head{left:80px;top:100px;width:900px;height:190px;font-family:"Unbounded",sans-serif;font-weight:600;font-size:72px;line-height:1.02;letter-spacing:-0.02em;color:#F4F8FF}
-#body{left:80px;top:318px;width:900px;font-family:"Manrope",sans-serif;font-weight:500;font-size:32px;line-height:1.38;color:#F4F8FF}
+#body{left:80px;top:318px;width:850px;font-family:"Manrope",sans-serif;font-weight:500;font-size:32px;line-height:1.38;color:#F4F8FF}
 .num{font-family:"Unbounded",sans-serif;font-weight:600;font-size:44px;line-height:44px;font-variant-numeric:tabular-nums lining-nums}
-.cap{font-family:"Manrope",sans-serif;font-weight:650;font-size:22px;line-height:1.22;letter-spacing:0.08em;text-transform:uppercase;color:#F4F8FF;width:250px}
+.cap{font-family:"Manrope",sans-serif;font-weight:650;font-size:24px;line-height:1.22;letter-spacing:0.06em;text-transform:uppercase;color:#F4F8FF;width:262px}
 #gnum{left:80px;color:#FFC72C}
 #onum{left:80px;color:#D9542A}
 #gcap,#ocap{left:80px}
@@ -55,8 +55,28 @@ window.renderReady = (async () => {
   if (AKT.webglOK()) geo = await scene();
   if (!geo) geo = flatPanel();
   g2.setTransform(2, 0, 0, 2, 0, 0);
-  AKPOST.reserve(g2, [[80, 1282, 170, 20]], { color: '#1A252E', feather: 6, strength: 0.45 });
   if (geo.gl) {
+    /* emissive spill as light in the room, composited in 2D: point lights over the domed glass
+     * printed their own reflections as paired glints beside the lens centres. The oxide rows
+     * warm the bezel's lower rail, the desk under it and the console face to its lower left;
+     * the gold rows warm the top rail. Kept off the label column. */
+    const bz = geo.bezel, bx1 = bz[0] + bz[2], by1 = bz[1] + bz[3];
+    g2.save(); g2.globalCompositeOperation = 'screen';
+    g2.beginPath(); g2.rect(bz[0], by1 - 26, bz[2], 26); g2.rect(300, by1, 780, 1350 - by1); g2.clip();
+    g2.translate(670, by1 + 10); g2.scale(1, 0.42);
+    { const op = g2.createRadialGradient(0, 0, 0, 0, 0, 380); op.addColorStop(0, 'rgba(236,112,66,0.5)'); op.addColorStop(0.45, 'rgba(170,66,32,0.24)'); op.addColorStop(1, 'rgba(122,52,32,0)');
+      g2.fillStyle = op; g2.fillRect(-400, -400, 800, 800); }
+    g2.restore();
+    /* the stiles beside the oxide block pick up a thinner wash */
+    g2.save(); g2.globalCompositeOperation = 'screen';
+    [[bz[0], 24], [bx1 - 24, 24]].forEach(([x, w]) => {
+      const sg = g2.createLinearGradient(0, geo.rowY(4.6), 0, by1);
+      sg.addColorStop(0, 'rgba(200,84,42,0)'); sg.addColorStop(1, 'rgba(200,84,42,0.16)');
+      g2.fillStyle = sg; g2.fillRect(x, geo.rowY(4.6), w, by1 - geo.rowY(4.6)); });
+    g2.beginPath(); g2.rect(bz[0], bz[1], bz[2], 24); g2.clip();
+    { const gp = g2.createRadialGradient(670, bz[1] + 10, 0, 670, bz[1] + 10, 330); gp.addColorStop(0, 'rgba(255,190,90,0.15)'); gp.addColorStop(1, 'rgba(255,190,90,0)');
+      g2.fillStyle = gp; g2.fillRect(bz[0], bz[1], bz[2], 24); }
+    g2.restore();
     AKPOST.grade(g2, { w: 1080, h: 1350, exposure: 0.0, saturation: 1.02, contrast: 1.06, lift: [0.006, 0.010, 0.016],
       gain: [1.01, 1.0, 0.995], vignette: 0.16, bloom: { threshold: 0.78, strength: 0.22, radius: 6 },
       grain: { amount: 0.04, size: 1, seed: SEED }, dither: true });
@@ -72,18 +92,23 @@ window.renderReady = (async () => {
     AKT.environment(R, { intensity: 0.7 });
     R.scene.environmentRotation.set(-Math.PI / 2, 0, 0);
     const M = V.materials();
+    M.grille.color.set('#62676C'); M.grille.envMapIntensity = 0.8;
     V.lights(R, { key: 2.4, target: [100, 0, 300], ambient: 0.4, shadowSize: 1100 });
     V.face(R, M);
     const pan = V.panel(R, M, { cx: 135, cz: 175, cols: 10, rows: 10, pitch: 66, lens: 54, state: hold.state, pad: 24, proud: 24 });
     const gri = V.grille(R, M, { x: -80, z: 563, w: 188, h: 36, pitch: 7, hole: 1.7 });
     const caps = [280, 360, 440].map((x, i) => V.button(R, M, { x, z: 563, r: 24, cap: 17, proud: 18, mat: i === 0 ? M.capTest : M.cap }));
-    V.desk(R, M, { zHinge: 587, len: 500 });
+    /* the desk ramp, laid over the first third of its canvas, the part this frame shows: a
+     * contact pool at the console foot, the lit nosing band, then lit to lee */
+    V.desk(R, M, { zHinge: 587, len: 500, mat: M.desk([[0, 'rgba(4,8,12,0.75)'], [0.008, 'rgba(10,16,22,0.5)'],
+      [0.018, 'rgba(126,142,156,0.5)'], [0.032, 'rgba(96,112,126,0.38)'], [0.06, 'rgba(14,20,26,0.66)'], [0.19, 'rgba(6,10,14,0.8)'], [1, 'rgba(6,10,14,0.8)']]) });
+    /* the legend plate the labels are set on, its right edge a seam at x 362 */
+    { const a = cam.toWorld(-60, 604), b = cam.toWorld(362, 1214); V.plate(R, M, { x0: a[0], z0: a[1], x1: b[0], z1: b[1], inset: 16 }); }
     /* the tag has swung 6 degrees on its wire since the cover */
-    const tag = V.tag(R, M, { x: 156, z: 566, w: 150, h: 40, angle: -0.105, lift: 5, anchor: [257, 7, 568] });
+    const tag = V.tag(R, M, { x: 156, z: 561, w: 150, h: 40, angle: -0.105, lift: 5, anchor: [257, 7, 568] });
     /* emissive spill: the oxide rows are the frame's brightest mass and warm the lower bezel
      * lip and the desk, one light per lit row scaled by that row's count; gold warms the top */
-    for (let row = 5; row < 10; row++) V.spill(R, { color: '#E8724A', i: 70, x: 135, y: 60, z: 175 - 297 + row * 66, dist: 620 });
-    V.spill(R, { color: '#FFC27A', i: 200, x: 60, y: 70, z: -60, dist: 520 });
+    /* (the spill is composited in 2D after the snapshot: see renderReady) */
     AKT.contactShadow(R, pan.bezel, { y: 0, height: 26, blur: 3.0, darkness: 1.25, opacity: 0.8 });
     caps.forEach(b => AKT.contactShadow(R, b.collar, { y: 0, height: 9, blur: 2.2, darkness: 1.3, opacity: 0.85 }));
     AKT.contactShadow(R, gri.group, { y: 0, height: 9, blur: 2.4, darkness: 1.2, opacity: 0.8 });

@@ -2,11 +2,11 @@ import React from 'react';
 import {EASE, clamp01} from '../core';
 import type {Cam, FilmData, NShot} from '../core';
 import type {RScene} from '../World';
-import {BODY, C, DISP, Defs, Room, at, rise, stamp, useV145Fonts} from './V145Kit';
+import {BODY, C, DISP, Defs, Press, Room, at, pressTravel, rise, stamp, useV145Fonts} from './V145Kit';
 
 type Props = {film: FilmData; shot: NShot; frame: number; cam: Cam; scene: RScene};
 
-// s1b: macro on one gold window. The SEMS audit stamp lands on its bezel on "audit".
+// s1b: macro on one gold window. A press comes down from the start of the shot and stamps SEMS AUDIT on it on "audit".
 const V145Lens: React.FC<Props> = ({film, shot, frame}) => {
   useV145Fonts();
   const f = frame;
@@ -16,6 +16,8 @@ const V145Lens: React.FC<Props> = ({film, shot, frame}) => {
   const tT = at(film, 'l1', 'three');
   const st = stamp(f, tA);
   const lab = rise(f, tT, 0.3);
+  const p = pressTravel(f, shot.from, tA, 0.3);
+  const face = -80 + (700 - -80) * p;
   const glow = 0.85 + 0.15 * Math.sin(f / 5);
   const cells: React.ReactNode[] = [];
   // neighbours: this lens is window 15 (row 2, col 6); left and above are gold, right of col 7 on row 3 unlit
@@ -37,7 +39,7 @@ const V145Lens: React.FC<Props> = ({film, shot, frame}) => {
   return (
     <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{position: 'absolute', left: 0, top: 0}}>
       <Defs />
-      <Room />
+      <Room floor="console" f={f} glow={C.gold} />
       <g transform={`translate(540 640) scale(${s}) translate(-540 -640)`}>
         <rect x={-200} y={0} width={1480} height={1300} fill={C.steel} />
         {cells}
@@ -48,9 +50,10 @@ const V145Lens: React.FC<Props> = ({film, shot, frame}) => {
           <text x={540} y={675} textAnchor="middle" fontFamily={DISP} fontWeight={700} fontSize={38} letterSpacing={2} fill="#3A2600">AUDIT</text>
         </g>
       </g>
+      <Press x={540} face={face} w={360} color="#3A2600" />
       <g opacity={lab} transform={`translate(0 ${16 * (1 - lab)})`}>
         <rect x={120} y={960} width={840} height={110} rx={12} fill="#0A141E" opacity={0.9} />
-        <text x={540} y={1032} textAnchor="middle" fontFamily={BODY} fontWeight={700} fontSize={50} letterSpacing={3} fill={C.gold}>ONE OF THE 27 GOLD WINDOWS</text>
+        <text x={540} y={1032} textAnchor="middle" fontFamily={BODY} fontWeight={700} fontSize={50} letterSpacing={3} fill={C.gold}>AUDITED IN THREE YEARS</text>
       </g>
     </svg>
   );

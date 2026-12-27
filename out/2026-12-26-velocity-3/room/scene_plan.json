@@ -1,0 +1,834 @@
+{
+ "film_id": "2026-12-26-velocity-3",
+ "edition": "2026-12-26-velocity-3",
+ "fps": 30,
+ "planned_utc": "2026-12-27T08:00:00Z",
+ "proposition": "NCUA opened a grant round of up to $25,000 per grant for AI, which it calls Super Intelligence, only for low-income designated credit unions, and three Alaska credit unions hold that designation.",
+ "payoff_frame": "Three gold columns named Global, Matanuska Valley and Tongass ticked through the LOW-INCOME DESIGNATION bar, with registration and federal rules still above.",
+ "hook_question": "Who can reach for up to $25,000 in federal AI grant money in Alaska?",
+ "hook_answered_at_s": 27.75,
+ "voice": {
+  "sha256": "18ab99767e17aab669da975bc984d529d87326de9e64f32fe51610a2343430cf",
+  "timing": "out/2026-12-26-velocity-3/room/voice_timing.json",
+  "lead_s": 0.15,
+  "gap_s": 0.3
+ },
+ "stake": {
+  "words": "twenty five thousand dollars",
+  "on_screen_s": 1.25,
+  "shot_id": "s1-a"
+ },
+ "protagonist": {
+  "cast_id": "credit-union",
+  "named_in_line": "l1",
+  "objective": "Win a grant of up to $25,000 for AI work.",
+  "obstacle": "Only credit unions with the low-income designation may enter, and the round shuts February 26th, 2027."
+ },
+ "cast": [
+  {
+   "cast_id": "credit-union",
+   "role": "the credit union that may seek the grant, drawn as a columned branch",
+   "named_in_line": "l1",
+   "named_words": "credit union"
+  }
+ ],
+ "beats": [
+  {
+   "beat_id": "b1",
+   "summary": "On December 22nd a grant round opened with up to $25,000 per credit union grant for AI.",
+   "link_to_next": "BUT",
+   "lines": [
+    {
+     "line_id": "l1",
+     "text": "Up to twenty five thousand dollars per credit union grant for AI opened December 22nd.",
+     "start_s": 0.15,
+     "end_s": 5.12,
+     "accent_word": "thousand",
+     "accent_word_s": 1.185,
+     "claim_ids": [
+      "C01",
+      "C03",
+      "C07",
+      "C08"
+     ],
+     "shots": [
+      {
+       "shot_id": "s1-a",
+       "start_s": 0.0,
+       "duration_s": 2.1333,
+       "purpose": "Opens on the grant ceiling, the gold column already rising at frame 0.",
+       "what_the_viewer_sees": "A gold column on a navy desk rising toward a dashed ceiling marked UP TO $25,000, topping out with a flash.",
+       "what_it_adds_beyond_the_words": "The figure is a maximum for one grant, a ceiling the column can reach and not pass.",
+       "action": {
+        "who": "gold column",
+        "verb": "tops out on the $25,000 ceiling",
+        "peak_s": 1.25,
+        "peak_word": "thousand"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "lbl-max",
+         "carries_words": "twenty five thousand dollars",
+         "text_on_screen": "MAXIMUM PER GRANT",
+         "at_s": 1.65
+        }
+       ],
+       "camera": {
+        "angle": "medium",
+        "move": "slow push in",
+        "motivated_by": "The ceiling is the number the film opens on.",
+        "easing": "ease in out"
+       },
+       "carry_into_next_cut": "The gold of the column carries into the gold edged grant card.",
+       "transition": "cut",
+       "sound": [
+        {
+         "type": "sfx",
+         "what": "tick as the column locks on the ceiling",
+         "at_s": 1.25,
+         "why": "The column reaching the cap is the hook's event.",
+         "kind": "tick",
+         "gain_db": -26
+        }
+       ],
+       "caption_chunk": "Up to $25,000",
+       "framing": "medium",
+       "scene": "v3"
+      },
+      {
+       "shot_id": "s1-b",
+       "start_s": 2.1333,
+       "duration_s": 1.3,
+       "purpose": "Shows who the money is for, a credit union, taking in one grant.",
+       "what_the_viewer_sees": "A columned credit union branch; a grant card edged in gold sails down and lands in its doorway, and the door lights.",
+       "what_it_adds_beyond_the_words": "Each grant goes to one credit union, and the round is run by NCUA.",
+       "action": {
+        "who": "grant card",
+        "verb": "lands in the credit union doorway",
+        "peak_s": 3.15,
+        "peak_word": "grant"
+       },
+       "characters": [
+        {
+         "cast_id": "credit-union",
+         "entrance": "E1",
+         "objective": "Win a grant of up to $25,000 for AI work.",
+         "obstacle": "Only credit unions with the low-income designation may enter, and the round shuts February 26th, 2027.",
+         "entrance_why": "The branch is already on screen when the cut lands, so it acts at once.",
+         "acts_on_words": "grant",
+         "verb": "takes the grant card in through its lit door",
+         "peak_s": 3.15
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "lbl-ncua",
+         "carries_words": "credit union",
+         "text_on_screen": "NCUA GRANT ROUND",
+         "at_s": 2.75
+        }
+       ],
+       "camera": {
+        "angle": "wide",
+        "move": "slow push in",
+        "motivated_by": "The branch receiving the card is the subject.",
+        "easing": "ease in out"
+       },
+       "carry_into_next_cut": "The lit doorway hands off to the paper notice that opened the round.",
+       "transition": "cut on action",
+       "sound": [],
+       "caption_chunk": "Per grant, for AI",
+       "framing": "medium wide",
+       "scene": "v3"
+      },
+      {
+       "shot_id": "s1-c",
+       "start_s": 3.4333,
+       "duration_s": 2.1334,
+       "purpose": "Dates the round with the Federal Register notice that opened it.",
+       "what_the_viewer_sees": "A Federal Register notice from the National Credit Union Administration; a coral OPEN DECEMBER 22ND stamp slams onto it.",
+       "what_it_adds_beyond_the_words": "The round opened through a Federal Register notice, at noon Eastern.",
+       "action": {
+        "who": "OPEN stamp",
+        "verb": "slams onto the notice",
+        "peak_s": 4.25,
+        "peak_word": "December"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "lbl-noon",
+         "carries_words": "opened December 22nd",
+         "text_on_screen": "NOON EASTERN",
+         "at_s": 4.85
+        }
+       ],
+       "camera": {
+        "angle": "insert",
+        "move": "slow pull back",
+        "motivated_by": "The notice is where the date lives.",
+        "easing": "ease in out"
+       },
+       "carry_into_next_cut": "The notice paper carries into the close up of the initiative's name.",
+       "transition": "cut on action",
+       "sound": [
+        {
+         "type": "sfx",
+         "what": "rubber stamp on paper",
+         "at_s": 4.25,
+         "why": "The stamp landing dates the round.",
+         "kind": "stamp",
+         "gain_db": -26
+        }
+       ],
+       "caption_chunk": "Opened December 22nd",
+       "framing": "close",
+       "scene": "v3"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat_id": "b2",
+   "summary": "But the notice calls AI \"Super Intelligence\", the new federal word for it.",
+   "link_to_next": "THEREFORE",
+   "lines": [
+    {
+     "line_id": "l2",
+     "text": "But the notice calls AI \"Super Intelligence\" which is the new federal word for it.",
+     "start_s": 5.42,
+     "end_s": 10.26,
+     "accent_word": "Super",
+     "accent_word_s": 6.74,
+     "claim_ids": [
+      "C07",
+      "C09",
+      "C12",
+      "C13"
+     ],
+     "shots": [
+      {
+       "shot_id": "s2-a",
+       "start_s": 5.5667,
+       "duration_s": 3.0333,
+       "purpose": "Shows the rename itself, the 2025 name above the 2026 name.",
+       "what_the_viewer_sees": "Close on a page: the 2025 round's Technology, Cybersecurity, and Artificial Intelligence above the 2026 line, where Artificial is struck and \"Super Intelligence\" types in, in quotes.",
+       "what_it_adds_beyond_the_words": "Last year NCUA called the same initiative Artificial Intelligence, with the same cap.",
+       "action": {
+        "who": "coral strike",
+        "verb": "crosses out Artificial as Super Intelligence types in",
+        "peak_s": 6.587,
+        "peak_word": "Super"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "lbl-cap",
+         "carries_words": "notice",
+         "text_on_screen": "SAME $25,000 CAP",
+         "at_s": 7.087
+        }
+       ],
+       "camera": {
+        "angle": "close",
+        "move": "slow track left",
+        "motivated_by": "Reading along the initiative's name.",
+        "easing": "ease in out"
+       },
+       "carry_into_next_cut": "The quoted term lifts off the page into its own card.",
+       "transition": "J cut under the voice",
+       "sound": [],
+       "caption_chunk": "\"Super Intelligence\"",
+       "framing": "insert",
+       "scene": "v3",
+       "hold": "The page holds while the new term types in and the old name stays readable above it."
+      },
+      {
+       "shot_id": "s2-b",
+       "start_s": 8.6,
+       "duration_s": 2.1333,
+       "purpose": "Glosses the federal term as plain AI.",
+       "what_the_viewer_sees": "A paper card reading AI above a navy card reading \"Super Intelligence\"; the two pull together and a gold equals sign draws between them.",
+       "what_it_adds_beyond_the_words": "It is the same technology under a new label, a federal style rule, not a new kind of machine.",
+       "action": {
+        "who": "gold equals sign",
+        "verb": "draws between AI and Super Intelligence",
+        "peak_s": 8.987,
+        "peak_word": "federal"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "lbl-same",
+         "carries_words": "federal word",
+         "text_on_screen": "SAME TECHNOLOGY",
+         "at_s": 9.553
+        }
+       ],
+       "camera": {
+        "angle": "wide",
+        "move": "slow pull back",
+        "motivated_by": "Both terms need to be read at once.",
+        "easing": "ease in out"
+       },
+       "carry_into_next_cut": "The AI card hands off to the first example the notice lists.",
+       "transition": "match cut on the quoted term",
+       "sound": [],
+       "caption_chunk": "The federal term",
+       "framing": "wide",
+       "scene": "v3"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat_id": "b3",
+   "summary": "So it lists a chatbot, a voice that answers and tools that sift big data.",
+   "link_to_next": "BUT",
+   "lines": [
+    {
+     "line_id": "l3",
+     "text": "So it lists a chatbot or a voice that answers and tools that sift big data.",
+     "start_s": 10.56,
+     "end_s": 15.19,
+     "accent_word": "chatbot",
+     "accent_word_s": 11.535,
+     "claim_ids": [
+      "C10",
+      "C11"
+     ],
+     "shots": [
+      {
+       "shot_id": "s3-a",
+       "start_s": 10.7333,
+       "duration_s": 1.7334,
+       "purpose": "Shows the first example the notice lists, a chatbot replying.",
+       "what_the_viewer_sees": "A chat window headed CHATBOT; a member's gold bubble, typing dots, then the bot's reply bubble pops open.",
+       "what_it_adds_beyond_the_words": "These are examples listed in the notice, not any Alaska credit union's project.",
+       "action": {
+        "who": "reply bubble",
+        "verb": "pops open in the chat window",
+        "peak_s": 11.56,
+        "peak_word": "chatbot"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "lbl-ex",
+         "carries_words": "lists",
+         "text_on_screen": "EXAMPLES THE NOTICE LISTS",
+         "at_s": 11.06
+        }
+       ],
+       "camera": {
+        "angle": "medium",
+        "move": "slow push in",
+        "motivated_by": "The chat window is the example.",
+        "easing": "ease in out"
+       },
+       "carry_into_next_cut": "The chat window's sea green carries into the voice line.",
+       "transition": "J cut under the voice",
+       "sound": [],
+       "caption_chunk": "A chatbot",
+       "framing": "medium",
+       "scene": "v3"
+      },
+      {
+       "shot_id": "s3-b",
+       "start_s": 12.4667,
+       "duration_s": 1.1333,
+       "purpose": "Shows the second listed example, voice response.",
+       "what_the_viewer_sees": "A handset in a sea green halo; a row of sound bars swells as it answers, labelled VOICE RESPONSE.",
+       "what_it_adds_beyond_the_words": "The notice's own term is voice response.",
+       "action": {
+        "who": "sound bars",
+        "verb": "swell as the line answers",
+        "peak_s": 13.027,
+        "peak_word": "answers"
+       },
+       "characters": [],
+       "props_and_labels": [],
+       "camera": {
+        "angle": "close",
+        "move": "slow pull back",
+        "motivated_by": "The sound bars are the answer.",
+        "easing": "ease in out"
+       },
+       "carry_into_next_cut": "The bars break into a field of data points.",
+       "transition": "cut on action",
+       "sound": [],
+       "caption_chunk": "A voice that answers",
+       "framing": "close",
+       "scene": "v3"
+      },
+      {
+       "shot_id": "s3-c",
+       "start_s": 13.6,
+       "duration_s": 2.0667,
+       "purpose": "Shows the third listed example, sifting large data sets for red flags.",
+       "what_the_viewer_sees": "A field of data points; a gold bar sweeps across it and a few points lift out as coral flags.",
+       "what_it_adds_beyond_the_words": "The notice lists finding trends, anomalies and red flags in large data sets.",
+       "action": {
+        "who": "gold sifting bar",
+        "verb": "sweeps the records and lifts out red flags",
+        "peak_s": 14.193,
+        "peak_word": "sift"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "lbl-flags",
+         "carries_words": "big data",
+         "text_on_screen": "RED FLAGS AND TRENDS",
+         "at_s": 14.66
+        }
+       ],
+       "camera": {
+        "angle": "overhead",
+        "move": "slow push in",
+        "motivated_by": "The field of records is the data.",
+        "easing": "ease in out"
+       },
+       "carry_into_next_cut": "The coral of the flags carries into the coral gate bar.",
+       "transition": "match cut on the sound bars",
+       "sound": [],
+       "caption_chunk": "Sifting big data",
+       "framing": "wide",
+       "scene": "v3"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat_id": "b4",
+   "summary": "But the round is only for low-income designated credit unions and shuts February 26th, 2027.",
+   "link_to_next": "THEREFORE",
+   "lines": [
+    {
+     "line_id": "l4",
+     "text": "But the round is only for credit unions with the low-income tag and shuts February 26th, 2027.",
+     "start_s": 15.49,
+     "end_s": 22.25,
+     "accent_word": "only",
+     "accent_word_s": 16.473,
+     "claim_ids": [
+      "C04",
+      "C05",
+      "C06",
+      "C17"
+     ],
+     "shots": [
+      {
+       "shot_id": "s4-a",
+       "start_s": 15.6667,
+       "duration_s": 2.4,
+       "purpose": "Shows the round's door closing to every credit union without the tag.",
+       "what_the_viewer_sees": "Credit union branches roll toward a gate; on only a coral bar drops, branches without a gold tag halt behind it, and tagged ones roll through in front.",
+       "what_it_adds_beyond_the_words": "The round is nationwide, about $3.47 million expected, and the tag decides who may enter.",
+       "action": {
+        "who": "coral gate bar",
+        "verb": "drops across the lane",
+        "peak_s": 16.357,
+        "peak_word": "only"
+       },
+       "characters": [
+        {
+         "cast_id": "credit-union",
+         "entrance": "E1",
+         "objective": "Win a grant of up to $25,000 for AI work.",
+         "obstacle": "Only credit unions with the low-income designation may enter, and the round shuts February 26th, 2027.",
+         "entrance_why": "The branch is already on screen when the cut lands, so it acts at once.",
+         "acts_on_words": "credit unions",
+         "verb": "rolls up to the gate and is stopped or passed",
+         "peak_s": 16.99
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "lbl-pot",
+         "carries_words": "the round",
+         "text_on_screen": "ABOUT $3.47 MILLION NATIONWIDE, EXPECTED",
+         "at_s": 17.423
+        }
+       ],
+       "camera": {
+        "angle": "wide",
+        "move": "slow push in",
+        "motivated_by": "The gate is the rule.",
+        "easing": "ease in out"
+       },
+       "carry_into_next_cut": "Cut in on one tagged branch.",
+       "transition": "J cut under the voice",
+       "sound": [
+        {
+         "type": "sfx",
+         "what": "gate bar drops shut",
+         "at_s": 16.357,
+         "why": "The bar dropping is the rule taking effect.",
+         "kind": "hit",
+         "gain_db": -26
+        }
+       ],
+       "caption_chunk": "Only with the tag",
+       "framing": "wide",
+       "scene": "v3"
+      },
+      {
+       "shot_id": "s4-b",
+       "start_s": 18.0667,
+       "duration_s": 1.2666,
+       "purpose": "Names the tag, the low-income designation, and marks it required.",
+       "what_the_viewer_sees": "Close on one branch; a gold tag reading LOW-INCOME DESIGNATION swings in and hooks onto it.",
+       "what_it_adds_beyond_the_words": "The designation is required but not enough alone to qualify.",
+       "action": {
+        "who": "gold tag",
+        "verb": "swings in and hooks onto the branch",
+        "peak_s": 18.29,
+        "peak_word": "low-income"
+       },
+       "characters": [
+        {
+         "cast_id": "credit-union",
+         "entrance": "E1",
+         "objective": "Win a grant of up to $25,000 for AI work.",
+         "obstacle": "Only credit unions with the low-income designation may enter, and the round shuts February 26th, 2027.",
+         "entrance_why": "The branch is already on screen when the cut lands, so it acts at once.",
+         "acts_on_words": "low-income",
+         "verb": "takes the tag on its facade",
+         "peak_s": 18.29
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "lbl-req",
+         "carries_words": "tag",
+         "text_on_screen": "REQUIRED, NOT SUFFICIENT",
+         "at_s": 19.157
+        }
+       ],
+       "camera": {
+        "angle": "close",
+        "move": "slow push in",
+        "motivated_by": "The tag on the branch is the subject.",
+        "easing": "ease in out"
+       },
+       "carry_into_next_cut": "The gold tag hands off to the calendar that limits the round.",
+       "transition": "cut in on the tagged branch",
+       "sound": [],
+       "caption_chunk": "The low-income tag",
+       "framing": "close",
+       "scene": "v3"
+      },
+      {
+       "shot_id": "s4-c",
+       "start_s": 19.3333,
+       "duration_s": 3.7334,
+       "purpose": "Shows the window shutting, from opening day to the last day.",
+       "what_the_viewer_sees": "A desk calendar; the DECEMBER 22 page flips over to a coral FEBRUARY 2027 page with a big 26, then a ROUND CLOSES bar seals it.",
+       "what_it_adds_beyond_the_words": "The round closes at 11:59 p.m. Eastern on that day.",
+       "action": {
+        "who": "calendar page",
+        "verb": "flips over to February 26th",
+        "peak_s": 19.89,
+        "peak_word": "February"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "lbl-time",
+         "carries_words": "February 26th, 2027",
+         "text_on_screen": "11:59 P.M. EASTERN",
+         "at_s": 21.66
+        }
+       ],
+       "camera": {
+        "angle": "medium",
+        "move": "slow push in",
+        "motivated_by": "The calendar is the deadline.",
+        "easing": "ease in out"
+       },
+       "carry_into_next_cut": "The coral page hands off to the map of Alaska.",
+       "transition": "cut on action",
+       "sound": [],
+       "caption_chunk": "Shuts February 26th",
+       "framing": "medium close",
+       "scene": "v3",
+       "hold": "The sealed page holds through 2027 and the breath before the last line."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat_id": "b5",
+   "summary": "So three Alaska credit unions carry the tag in September federal data and clear that first bar.",
+   "link_to_next": "END",
+   "lines": [
+    {
+     "line_id": "l5",
+     "text": "So three Alaska credit unions carry that tag in September federal data and clear that first bar.",
+     "start_s": 22.85,
+     "end_s": 28.81,
+     "accent_word": "three",
+     "accent_word_s": 23.071,
+     "claim_ids": [
+      "C06",
+      "C14",
+      "C15",
+      "C16",
+      "C17"
+     ],
+     "shots": [
+      {
+       "shot_id": "s5-a",
+       "start_s": 23.0667,
+       "duration_s": 2.3,
+       "purpose": "Places the three credit unions in Alaska.",
+       "what_the_viewer_sees": "Alaska from the house geography; three gold pins drop at Anchorage, Palmer and Ketchikan, labelled GLOBAL, MATANUSKA VALLEY and TONGASS.",
+       "what_it_adds_beyond_the_words": "The three are Global in Anchorage, Matanuska Valley in Palmer and Tongass in Ketchikan.",
+       "action": {
+        "who": "three gold pins",
+        "verb": "drop onto Anchorage, Palmer and Ketchikan",
+        "peak_s": 23.283,
+        "peak_word": "Alaska"
+       },
+       "characters": [],
+       "props_and_labels": [],
+       "camera": {
+        "angle": "overhead",
+        "move": "slow push in",
+        "motivated_by": "Alaska is drawn as the voice says it.",
+        "easing": "ease in out"
+       },
+       "carry_into_next_cut": "The pin labels hand off to the data rows they come from.",
+       "transition": "J cut under the voice",
+       "sound": [
+        {
+         "type": "sfx",
+         "what": "pins drop on the map",
+         "at_s": 23.283,
+         "why": "The pins landing put the story in Alaska.",
+         "kind": "pop",
+         "gain_db": -26
+        }
+       ],
+       "caption_chunk": "Three in Alaska",
+       "framing": "wide",
+       "scene": "v3"
+      },
+      {
+       "shot_id": "s5-b",
+       "start_s": 25.3667,
+       "duration_s": 1.3,
+       "purpose": "Shows where the three come from, NCUA's own data rows.",
+       "what_the_viewer_sees": "A data table with three rows, GLOBAL, MATANUSKA VALLEY and TONGASS with their towns; a gold sweep lights each row's flag of 1.",
+       "what_it_adds_beyond_the_words": "The flag is NCUA's low-income field in its September data, one source.",
+       "action": {
+        "who": "gold sweep",
+        "verb": "lights each row's low-income flag",
+        "peak_s": 25.617,
+        "peak_word": "September"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "lbl-flag",
+         "carries_words": "September federal data",
+         "text_on_screen": "NCUA LOW-INCOME FLAG",
+         "at_s": 25.417
+        }
+       ],
+       "camera": {
+        "angle": "insert",
+        "move": "slow track left",
+        "motivated_by": "Reading across the data rows.",
+        "easing": "ease in out"
+       },
+       "carry_into_next_cut": "The three rows rise into three gold columns.",
+       "transition": "cut on action",
+       "sound": [],
+       "caption_chunk": "September data",
+       "framing": "close",
+       "scene": "v3"
+      },
+      {
+       "shot_id": "s5-c",
+       "start_s": 26.6667,
+       "duration_s": 3.4333,
+       "purpose": "Pays off with the three clearing the first bar, the others still ahead, then settles back to frame 0.",
+       "what_the_viewer_sees": "Three gold columns named GLOBAL, MATANUSKA VALLEY and TONGASS push up through a LOW-INCOME DESIGNATION bar and tick it; SAM REGISTRATION and 12 CFR PART 705 RULES stay above, unlit; then the columns gather into frame 0's single gold column under the $25,000 ceiling.",
+       "what_it_adds_beyond_the_words": "Clearing the first bar is not winning: registration and federal rules still stand above.",
+       "action": {
+        "who": "three gold columns",
+        "verb": "push through the first bar",
+        "peak_s": 27.75,
+        "peak_word": "clear"
+       },
+       "characters": [
+        {
+         "cast_id": "credit-union",
+         "entrance": "E1",
+         "objective": "Win a grant of up to $25,000 for AI work.",
+         "obstacle": "Only credit unions with the low-income designation may enter, and the round shuts February 26th, 2027.",
+         "entrance_why": "The branch is already on screen when the cut lands, so it acts at once.",
+         "acts_on_words": "clear",
+         "verb": "pushes its column through the first bar",
+         "peak_s": 27.75
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "lbl-ahead",
+         "carries_words": "first bar",
+         "text_on_screen": "MORE CONDITIONS AHEAD",
+         "at_s": 28.517
+        }
+       ],
+       "camera": {
+        "angle": "medium",
+        "move": "hold",
+        "motivated_by": "Holding still on the payoff so it reads.",
+        "easing": "ease in out"
+       },
+       "carry_into_next_cut": "The columns gather into frame 0's gold column under the $25,000 ceiling, so the film loops.",
+       "transition": "match cut rows into columns",
+       "sound": [
+        {
+         "type": "sfx",
+         "what": "soft chime as the first bar is cleared",
+         "at_s": 27.75,
+         "why": "The chime marks the payoff.",
+         "kind": "chime",
+         "gain_db": -26
+        }
+       ],
+       "caption_chunk": "First bar cleared",
+       "framing": "medium",
+       "scene": "v3",
+       "hold": "payoff: the three ticked columns hold from clear to the last word before they gather into frame 0."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "music": {
+  "track_id": "bff_my_always_mood",
+  "in_at_frame": 0,
+  "ending": "The track's real ending lands on the last frame.",
+  "edits_on_downbeats": true,
+  "real_ending": true,
+  "bpm": 139.5,
+  "skip_s": 158.6,
+  "fade_s": 0.12,
+  "drop_at_s": null,
+  "beats": [
+   0.42,
+   0.85,
+   1.28,
+   1.71,
+   2.14,
+   2.57,
+   3.0,
+   3.43,
+   3.86,
+   4.29,
+   4.72,
+   5.15,
+   5.58,
+   6.01,
+   6.44,
+   6.87,
+   7.3,
+   7.73,
+   8.16,
+   8.59,
+   9.02,
+   9.45,
+   9.88,
+   10.31,
+   10.74,
+   11.17,
+   11.6,
+   12.03,
+   12.46,
+   12.89,
+   13.32,
+   13.75,
+   14.18,
+   14.61,
+   15.04,
+   15.47,
+   15.9,
+   16.33,
+   16.76,
+   17.19,
+   17.62,
+   18.05,
+   18.48,
+   18.91,
+   19.34,
+   19.77,
+   20.2,
+   20.63,
+   21.06,
+   21.49,
+   21.92,
+   22.35,
+   22.78,
+   23.21,
+   23.64,
+   24.07,
+   24.5,
+   24.93,
+   25.36,
+   25.79,
+   26.22,
+   26.65,
+   27.08,
+   27.51,
+   27.94,
+   28.37,
+   28.8,
+   29.23,
+   29.66
+  ],
+  "downbeats": [
+   1.28,
+   3.0,
+   4.72,
+   6.44,
+   8.16,
+   9.88,
+   11.6,
+   13.32,
+   15.04,
+   16.76,
+   18.48,
+   20.2,
+   21.92,
+   23.64,
+   25.36,
+   27.08,
+   28.8
+  ]
+ },
+ "ending": {
+  "last_line_id": "l5",
+  "loops_to_frame_0": "The three gold columns gather into frame 0's single gold column under the dashed $25,000 ceiling, at frame 0's fill."
+ },
+ "length_s": 30.1,
+ "key_idea_metaphors": {
+  "candidates": [
+   "A gold column under a $25,000 ceiling, with the conditions as bars to clear (chosen: the ceiling and the first bar are the story's own words)",
+   "A bank vault door opening (rejected: implies money is already flowing to Alaska)",
+   "A robot teller (rejected: draws AI as a sci-fi machine and invents a project)"
+  ],
+  "chosen": 0
+ },
+ "notes": "Weighed three metaphors; chose the column, ceiling and bars. $25,000 is always a per grant ceiling; $3.47 million only as about, nationwide, expected. The three only clear the first bar; registration and 12 CFR part 705 stay above. Super Intelligence only in quotes as NCUA's term; never drawn as a mind. Examples are the notice's list, never an Alaska project. Pins from the gazetteer through akProject."
+}

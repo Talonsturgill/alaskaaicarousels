@@ -15,7 +15,7 @@ const V3Notice: React.FC<Props> = ({film, shot, frame: f}) => {
   const t = clamp01((f - shot.from) / Math.max(1, shot.dur));
   return (
     <Frame>
-      <Desk f={f} tint="#1d2b4d" />
+      <Desk f={f} tint="#6a4630" />
       <g transform={`${camT(lerp(1.08, 1.0, EASE.inOut(t)), 540, 700)} translate(${shake} 0)`}>
         <Sheet x={130} y={330} w={820} h={720} rot={-2}>
           <text x={170} y={392} fontFamily={MONO} fontSize={30} fontWeight={700} fill={DIM}>FEDERAL REGISTER</text>

@@ -1,0 +1,37 @@
+{
+ "stage": "cut",
+ "cut_round": 2,
+ "video": "out/velocity/2026-12-26-velocity-3/reel.mp4",
+ "sha256": "031c03c8f6894b162a8a4ab467eceadd13604825eff0f8629af176faee1b62e8",
+ "voice_only_sha256": null,
+ "voice_only": null,
+ "square_sha256": "417cb030372eef9bae4fdf9e5f2012fe9bc7b03dfb565f0b4e88ac2b3d6ad930",
+ "square": "out/velocity/2026-12-26-velocity-3/reel_square.mp4",
+ "plan_sha": "4ec06a7c598df9d6993a5b35ac1b91625038670a39cf2fcb5347215a4686d906",
+ "voice_sha": "18ab99767e17aab669da975bc984d529d87326de9e64f32fe51610a2343430cf",
+ "total": 90,
+ "bar": 85,
+ "hard_fails": [
+  "T4",
+  "T5"
+ ],
+ "transcript_match": 0.942,
+ "fixes": [
+  {
+   "rule": "T4",
+   "problem": "judge hard fail T4: f_25.00.png: the map label glyphs 'KETCHIKAN' run to about x 932 (box to x 955). f_27.00.png and f_28.50.png: the column label 'TONGASS' runs from about x 752 to x 948. Both are past the x 900 safe edge",
+   "route": "retime",
+   "fix": "re-time the named shots, captions or effects to the word times and render again"
+  },
+  {
+   "rule": "T5",
+   "problem": "judge hard fail T5: f_00.00.png (and every cut frame): the ILLUSTRATION badge at x 728 to 888, y 262 to 278 has a cap height of about 16 px (roughly 22 px type), under the 48 px floor",
+   "route": "retime",
+   "fix": "re-time the named shots, captions or effects to the word times and render again"
+  }
+ ],
+ "pass": false,
+ "review_round": 2,
+ "at": "2026-12-27T07:58:53Z",
+ "next": "cut"
+}

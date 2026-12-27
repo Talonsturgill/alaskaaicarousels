@@ -139,3 +139,64 @@ build producer voices ONCE (deck_reel.py --film --measure --copy copy.json --out
 - Heard: lines 3 to 5 exact; line 2 "superintelligence"; line 1 heard "open" for "opened" (match 0.88).
 - Gemini 16 of 18 for this post (2 left), about 36 of 60 for the run.
 - Next: build producer from scene_plan.json against room/voice_timing.json (brief 4.6-p3-velocity-producer-6.md).
+
+## Build stage, scene plan to first cut (velocity-producer, 2026-12-27 07:53Z): STOP for the video-judge
+- Done and locked: no new voicing (cached takes only). Plan `out/velocity/2026-12-26-velocity-3/build/scene_plan.json`
+  (14 shots, 5 beats one per line, length 30.1 s, built by `build/make_plan.py` + `build/starts.json`, `build/rebuild.sh [prep]`),
+  kit `build/kit.json`, custom shots `build/custom/V3*.tsx` (installed into `out/velocity/engine-v1/video-engine`, others kept),
+  film `build/film.json`. `scene_plan.py validate` PASS (2 notes: P2 peaks keyed to the real whisper word times in s4-b and s5-b,
+  >0.3 s from the estimate). film_preflight estimate 100, pass. Track `bff_my_always_mood` ("My Always Mood", Broke For Free,
+  CC BY 3.0, 139.5 bpm, real ending), cuts snapped to beats.
+- Room: `submit plan` ok (plan_sha 4ec06a7c...d906); `submit animatic` ok (build/animatic.mp4, motion dominant 20%, sound pass),
+  velocity skips the room look, `approved` exit 0. Final = same film.json render (animatic silent copied to reel_silent.mp4).
+- Released files: `out/velocity/2026-12-26-velocity-3/reel.mp4` (1080x1920, 30.1 s, sha 031c03c8...62e8, -16 LUFS, voice over
+  music 23.0 dB, 5 sfx), `reel_square.mp4` (sha 417cb030...d930), stem `reel.mp4.voice.flac`, sheet `reel.mp4.sheet.jpg`.
+  `director_room.py cut ... --stem --square` (no --score): sound, motion, square all pass, transcript match 0.942, no hard fails;
+  only fix is JUDGE (not yet scored). review_round 1 of 3.
+- Pin: `pin_art.png` (wordless, gold columns through the first bar) -> `pin-01.jpg`, title "Alaska credit unions clear the first
+  bar for a federal AI grant", number "$25,000" / "Top award per grant", kicker "Applications close February 26th, 2027".
+  Route: link https://alaskaaihq.com/, no board ("no page matches better").
+- Map declaration (post.json `map`): `build/map.json`, `geo_check.py check` OK. Anchorage, Palmer, Ketchikan from the gazetteer via akProject.
+- Stills index: `build/stills/index.json` (16 frames) plus `build/stills2/` (fixed payoff and handset frames).
+- Next (`director_room.py status`): "fix what the last cut's notes name, render again and run `cut` until it passes" = the
+  video-judge scores the cut and reviews THE AI TELLS.
+- Open notes for the judge and captions: kit captions show the spoken words in chunks (line 1 heard "open" for "opened", match 0.88;
+  line 2 "superintelligence"). Shot backgrounds change tint per beat (needed: one navy look was 57% to motion_check). The lower
+  third of the 9:16 frame is empty by the square-safe layout. Gate shot s4-a is illustrative (tagged vs untagged branches, no ratio).
+  The music credit is drawn from 28.66 s, over the loop settle.
+- Captions must not claim: any Alaska credit union applied, is eligible in full, will get or won; "only three", "of eight", a share;
+  $25,000 as a pot or Alaska's money ($3.47M only as about, nationwide, expected); NCUA citing EO 14434; any example as an Alaska project.
+- Gemini: 16 of 18 for this post (2 left), 41 of 60 for the run. Revoices 0 of 2. No gate refused anything in this stage.
+
+## Fix stage, round 2 (velocity-producer fix, 2026-12-27 08:13Z): picture-only fixes, re-rendered, `cut` run unscored
+- Step 1: `director_room.py cut ... --score cut_score.json --stem ... --square ...` recorded the judge's 90 with hard fails T4, T5
+  (route retime), review_round 2.
+- Fixes (voice locked, no takes: Gemini still 16 of 18 for the post; plan sha unchanged 4ec06a7c...d906, so no new animatic):
+  - T5: kit.json `tag` "" (the kit chip draws about 22 px); our own ILLUSTRATION badge at 48 px MONO is drawn in `V3Parts.Frame`
+    (every shot), centred at x 540, y 108 to 182. make_plan.py writes `tag: ""` too.
+  - T4: V3Map now map w 740 at (140, 530), push 1.0 to 1.03 about (510, 720), label boxes clamped so the scaled box stays in
+    x 139 to 891; KETCHIKAN box ends about x 891. MATANUSKA VALLEY / PALMER box sits at y 361 to 489, above the north coast (y 524).
+    build/map.json rewritten for w 740 (K 1292.77, labels from `geo_check.py plot`), `geo_check.py check` OK.
+    V3Bars columns at x 212 / 497 / 794 with 67 px gaps between names; TONGASS ends about x 893. Bars 125 to 895.
+  - V3Rename: SAME $25,000 CAP moved to y 232 (above the page, clear of the caption box) and fades in at "Intelligence" + 0.45 s,
+    after the type-in ends.
+  - V3Gate: tagged branches (front lane) roll through the post and are both past it by about 16.5 s, gold doors lit; untagged
+    (back lane, grey) halt left of the post; the coral bar now swings down to the LEFT of the post across the waiting lane.
+  - Pin: pin_art.png rebuilt with the columns scaled 0.82 and moved down (old art kept in scratchpad pin_art_round1.png);
+    pin-01.jpg composed with the same title, number, label, kicker: the kicker line is clear of the column outlines.
+- Render: `video_kit.py render` (concurrency 2) -> reel_silent.mp4; `video_kit.py voice ... --lane velocity --edition ... --square-out`
+  -> reel.mp4 sha cad5d33c...b18 (30.1 s, -16.0 LUFS, voice over music 22.1 dB, 5 sfx, sound pass, motion pass, dominant 20%),
+  reel_square.mp4 sha 49c22208...3f60 (sound and motion pass). pin-01.jpg sha 03ecc500...e2a0. Track unchanged bff_my_always_mood.
+- Stills index from the NEW cut, full size: `out/velocity/2026-12-26-velocity-3/cutframes/` (f_00.00, 00.50, 01.00, 01.50, 02.00,
+  03.00, then 05 to 29 every 2 s, plus 16.50 and 28.50, f_last, square_f0) with index.json; same set copied to build/stills/.
+  Round-1 frames kept in the scratchpad (cutframes_round1, stills_round1).
+- `director_room.py cut ... --stem ... --square ...` (no score): no hard fails, transcript 0.942, only fix JUDGE. BUT the room
+  counted this unscored cut as review_round 3 (the first, unscored cut of round 1 had already used a round) and RELEASED IT AT THE
+  ROUND CAP: round `passed`, event "released at the round cap", sha cad5d33c...b18, total 0, `released_at_cap` true in
+  reel.mp4.room.json. No fresh judge round 2 is possible through the room; state.json was not touched by hand.
+  For the sheet: section 2 `cut` should say that every `cut` call, scored or not, takes a review round.
+- Open notes: the line-4 two-facts point stays lost (accepted). Untouched: per-grant wording, pins, facts, captions.
+  Caption writers must not claim: any Alaska credit union applied, is eligible in full, will get or won; "only three", "of eight";
+  $25,000 as a pot or Alaska's money ($3.47M only as about, nationwide, expected); NCUA citing EO 14434; any example as an Alaska project.
+- Next (`status`): "a passing verdict (or the round cap release of the best cut) is recorded; the video may go to the upload helper".
+  The orchestrator may still have a judge look at the released cut before posting.

@@ -1,0 +1,14 @@
+{"reviewer": "video-judge", "rounds": 1,
+ "checks": {"story_specific": "pass", "no_slideshow": "pass", "clean_lettering": "fail", "no_generic_people": "pass", "true_geography": "fail", "numbers_match": "pass", "voice_natural": "fail", "captions_earned": "pass", "linkedin_frame": "fail", "polish": "fail"},
+ "notes": {
+  "story_specific": "This story's own pieces: the Alaska map with Fairbanks from the gazetteer, Sec. 7211's eligibility line, the Morrill Act 1862 timeline and the appropriations clause.",
+  "no_slideshow": "Every shot has an acting subject (stamp, marker, pen, highlighter, root, card, grid, valve). No text card is read aloud word for word.",
+  "clean_lettering": "The ILLUSTRATION chip is about 16 px tall (f_00.00.png) and overlaps the bill page edge at 5.0s and the satellite at 17.0s (f_17.00.png). 'AGRICULTURE' runs past the card edges at 13.0s (f_13.00.png). The coastline cuts through 'FAIRBANKS' between A and I (f_00.00.png). The NO AWARD stamp's D runs into the panhandle coast (f_27.00.png). pin-01.jpg has an empty gold callout with no text.",
+  "no_generic_people": "No people are on screen.",
+  "true_geography": "Fairbanks itself is plotted right. But from 25.0s to the end (f_25.00, f_27.00, f_28.00) the UAF marker's tip leaves the Fairbanks dot and points at an unnamed spot about 80 px east. pin-01.jpg does the same. The HUB ring is drawn over Yukon, Canada, east of the border, and the NO AWARD stamp sits on the southeast panhandle. Keep UAF on Fairbanks, draw the ring off-map or as an inset that marks no ground, and move the stamp clear of the land. Nothing shows a hub existing at Fairbanks or money for UAF, and the fan at 13.0s shows AI as one focus among several, as the caller asked.",
+  "numbers_match": "DEC 23 (C01), 1862 (C10, C16), SEC. 7211 (C09 to C11) and 2026 in the act title all match the narration and claims.",
+  "voice_natural": "Line 5's last word at 27.02s is heard as 'no reward' in every transcript (handoff: faster-whisper base and small). Route: revoice --lines 5. UAF and the other names are said right.",
+  "captions_earned": "Spoken-word captions run in 3 to 4 word chunks, never blocks, and the labels add facts the voice leaves out (SIGNED DEC 23, SEC. 7211, MORRILL ACT 1862, the appropriations quote).",
+  "linkedin_frame": "square_f0.png has pillarbox bands at x 0 to 62 and 1018 to 1080 with smeared teal glow blobs (left near y 760, right near y 700). Its first frame is a bare map with no UAF, date or stake.",
+  "polish": "Labels run off the safe area on most shots (CAN COMPETE at 3.0s, SEC. 7211 at 5.0s, NO AWARD at 27.0s). Under-size chip type and the collisions above would read as unfinished on LinkedIn beside the daily film."
+ }}

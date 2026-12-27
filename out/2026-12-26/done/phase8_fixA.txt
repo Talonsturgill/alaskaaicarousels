@@ -1,0 +1,21 @@
+STATUS: DONE 8 step 3 (fix round 1, runner A: slides 01, 02, 07 + assets/js/akannunciator.js)
+qa.py: 01 0 fails 1 warn | 02 0 fails 2 warns | 07 0 fails 3 warns. Self-score after: 01 8.6, 02 8.5, 07 8.5 (critics: 7.0, 7.2, 7.3).
+01 b gold lenses flat stamps: before flat #FFC72C squares over the recess, no glass | after lensLit: radial emissive ramp, recess ring deeper top-left, glass crescent, holdInk kept
+01 c desk flat, no contact shadow: before uniform grey band | after contact pool at foot, lit nosing band, lit-to-lee ramp laid over the visible quarter of the desk UV
+01 c console face eventless x 0-320: before plain steel | after V.plate access cover with groove, lit lip, 4 screws, 9 louvres; key falloff multiply on the face
+01 d site knockout rectangle: before hard dark box | after knockout removed
+01 d stile lay across member: before horizontal grain on stiles | after mitred brushedFrame, vertical grain on stiles, 45 deg mitres
+01 d amber hotspot rows 1-2 col 5: before spill point light reflected in glass | after point light removed, 2D warm pool on the top rail only
+01 polish: deck break before "in" (width 845); bezel no longer saturated blue (tint + env 0.75)
+02 b/c no oxide spill: before neutral rail and desk | after 2D oxide pool on lower rail, desk and stiles, gold wash on top rail; desk lit-to-lee + contact pool
+02 b gold stamps, no specular: before flat | after lensLit on gold and oxide (recess + crescent)
+02 d paired glints + hotspot: before 6 point lights reflected | after removed (2D spill)
+02 d seam x~995: before face texture tile seam | after brushed() streaks wrap, seamless
+02 c label column eventless: before plain steel | after legend plate with seam at x 362 and screws
+02 polish: tag sliver (tag z 561), site knockout dropped, widow fixed (width 850), caps 24 px
+07 b bezel no lit top, plate empty black: before dots faded into wall top | after no fade inside panel box, tone curve 0.6 in panel, plate dot floor 1.15 px; top and left rails lit, right/bottom lee
+07 d reserve box under wordmark: before 26 px feathered box | after wordmark reserve dropped, desk lee falloff in the source, 6 px site knockout only
+07 d desk edge dashed seam: before dropped-dot row | after lit nosing row + shadow in the source + 1 px #4A5864 hairline
+07 polish: desk lit-to-lee ramp; ACK specular filled crescent + warm bounce
+FILES: assets/js/akannunciator.js (commit d4a0277ba), out/2026-12-26/slides/slide-01.html, slide-02.html, slide-07.html, render/slide-01,02,07 + crops, HANDOFF.md
+NOTE: module edit makes 03-06 PNGs stale until their runners or the next runner re-render them.

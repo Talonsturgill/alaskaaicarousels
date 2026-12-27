@@ -1,0 +1,208 @@
+[
+  {
+    "slide": 5,
+    "verdict": "revise",
+    "encoding_reads": "n/a, no dossier states field 11a for this slide",
+    "transcription": [
+      "05 / 07",
+      "About $10,845 per",
+      "company per year,",
+      "Interior estimates",
+      "PROPOSED",
+      "0 0 4 2 7 1",
+      "4,271",
+      "PAPERWORK HOURS A YEAR",
+      "$8,263,110",
+      "ESTIMATED TOTAL,",
+      "UNDISCOUNTED",
+      "Interior's estimates, each set on its own basis.",
+      "alaskaaihq.com"
+    ],
+    "transcription_diffs": [],
+    "frame_causes": {
+      "b": {
+        "ok": false,
+        "object": "the elapsed-hour meter: square cushion flange, chrome torus bezel, matte dial, drum window",
+        "where": "x 290-793, y 395-898; drum window x 380-700, y 600-690",
+        "why": "The chrome bezel is good: specular rim, environment reflection, and a soft key reflection on the glass at the top of the dial. The focal point is the drum window, though, and it is the worst-modelled part of the object. Its surround is a flat pale #9FB4C6 rounded-rect stroke about 7 px wide with no lit face, no lee and no recess, so it reads as a UI outline pasted over the render (tiles r2c1 and r2c2, design y 600-690). The drums show no cylinder curvature: each figure is evenly bright from top to bottom, and the 'masked top and bottom' falloff is too faint to read at 100 percent. So 'number drums shaded in their well' did not survive the build. The flange is near black (about #0B0F13) with no readable lit upper-left edge or lee against the steel, and machine QA measures its contact shadow at dL 4.7, under the comfort band."
+      },
+      "c": {
+        "ok": false,
+        "where": "y 900-1350 (plates y 960-1110, seam y 1212, band below the seam y 1212-1350)",
+        "why": "4a promised engraved two-ply lamacoid plates screwed to the panel, with lit bevels and contact shadows, plus a seam with screw heads. As rendered (tiles r3c1 and r3c2), each plate is a dark rounded rectangle with one even light stroke on all four sides, the bottom edge as bright as the top, so there is no lit bevel or lee. The text is plain white type, not white core cut through the face, and the plate's four 'screws' are empty outline rings with no heads. The four panel screws under the seam are flat grey discs with a slot line and no lit or lee side. The band reads as interface cards, not hardware, and machine QA independently reports the lower third as carrying only 20% of the frame's craft cells."
+      },
+      "d": {
+        "ok": true,
+        "where": "all six native tiles r1c1-r3c2",
+        "why": "I read all six tiles at 100 percent. The brushed-steel streaks run horizontally, along the brushing, with no seam where they meet the flange. I saw no banding in the dark dial or the graded band below the seam, no stair-stepping on the bezel or the tag, and no upscale blur. Machine QA flags 22.5 degree faceting on meshes 52 and 67, but the bezel torus reads as smooth at native size in r2c1 and r2c2, so I logged it as polish."
+      }
+    },
+    "checklist_results": [
+      {"item": "the meter reads as an hour meter at 160 px", "pass": true},
+      {"item": "the drum digits are legible at 432 px and match C19 (004271)", "pass": true},
+      {"item": "two plates exactly equal in size (x 80-500 and 580-1000, y 960-1110)", "pass": true},
+      {"item": "no operator count and no annualized figure on this frame", "pass": true},
+      {"item": "flange and plates carry contact shadows; steel runs off three edges", "pass": false},
+      {"item": "slide body carries data-breather", "pass": true},
+      {"item": "gold only on the index tick", "pass": true}
+    ],
+    "issues": [
+      {
+        "severity": "major",
+        "where": "drum window, x 380-700, y 600-690",
+        "problem": "The window surround is a flat pale stroke box and the drums are flat figures with no cylinder shading. The focal point reads as a 2D overlay on top of a rendered meter.",
+        "fix": "Replace the 2D stroke with a modelled window bezel in akthree: an inset rounded-rect frame in the chrome preset, lit on its upper-left lip and darkened on its lower-right inner wall, with 4 px of AO into the well. Over each drum, add a vertical gradient overlay: black at 0.85 alpha at the top and bottom 18 px, clear across the middle 40%, so every figure curves away. Keep the gold tick and the 004271 figures exactly as they are."
+      },
+      {
+        "severity": "major",
+        "where": "meter flange, x 290-793, y 395-898",
+        "problem": "The square cushion flange is near black with no readable lit face or lee, and its contact shadow measures dL 4.7.",
+        "fix": "Raise the flange material base colour to about #2A3540 with roughness 0.45 so the key at az 315 puts a lit rim on the top-left fillet. Increase the down-right cast to an offset of (10, 14) px with 0.6 opacity, plus a tight 3 px contact core, until contact_probe reads dL 8 or more."
+      },
+      {
+        "severity": "major",
+        "where": "lamacoid plates, x 80-500 and 580-1000, y 960-1110",
+        "problem": "The plates read as UI cards: an even 1 px light border on all sides, plain white text, and screw holes drawn as empty rings.",
+        "fix": "Bevel each plate in two tones: top and left edges 1.5 px #8C99A3, bottom and right edges 1.5 px #0A141E. Add a two-part cast, a 2 px contact core plus an (8, 10) px soft cast at 0.5 opacity. Draw the text as cut-through engraving: a #E8EDF2 core with a 1 px inner shadow on its upper-left edges. Replace the four rings with domed screw heads (radius 6, radial gradient lit top-left, slot line, 2 px shadow)."
+      },
+      {
+        "severity": "major",
+        "where": "panel seam and screws, y 1212-1350",
+        "problem": "The four screws under the seam are flat grey discs, and the band below the seam is otherwise plain dark steel.",
+        "fix": "Use the same domed screw-head drawing as the plates (radial gradient, lit top-left, 2 px contact shadow down-right). Give the seam a lit lower lip, 1 px #4A5864 under a 2 px #05090D groove, and carry the key's pool-to-lee grade visibly across this band (+4 L* at the left, -3 L* at the right)."
+      },
+      {
+        "severity": "major",
+        "where": "headline line 1, x 80-878, y 108-170",
+        "problem": "Line 1 ends on the preposition 'per' ('About $10,845 per / company per year,'), the ragged break machine QA flags.",
+        "fix": "Author the break in the headline as 'About $10,845<br>per company per year,<br>Interior estimates' and leave the fit at 60-72 px, three lines."
+      },
+      {
+        "severity": "polish",
+        "where": "counter 05 / 07, x 882-1000, y 70-98",
+        "problem": "The counter sits about 12 px above the headline's cap line, so the two crowd each other at top right.",
+        "fix": "Move the headline block to y 120, or keep line 1's right edge at least 40 px left of x 882."
+      },
+      {
+        "severity": "polish",
+        "where": "bezel meshes 52 and 67",
+        "problem": "Machine QA reports 22.5 degree normal steps on every corner of these meshes.",
+        "fix": "Call AKT.creaseNormals(geometry, 40) on both meshes before rendering."
+      }
+    ],
+    "strengths": [
+      "The chrome bezel's specular rim and environment reflection, and the soft key reflection on the dial glass",
+      "Drums read 004271 legibly at 432 px, with the two leading zeros dimmed and the gold tick as the only gold",
+      "The plates are exactly equal and the guard line is honest; no operator count or annualized figure appears",
+      "The PROPOSED tag on its wire from the upper-left flange screw, with its own small cast",
+      "The thumb: headline, meter and both plates all read at 432 px"
+    ],
+    "score_0_10": 6.8
+  },
+  {
+    "slide": 6,
+    "verdict": "revise",
+    "encoding_reads": "n/a, no dossier states field 11a for this slide",
+    "transcription": [
+      "06 / 07",
+      "Where Alaska is in this",
+      "rule, and where it isn't",
+      "IN THE RULE",
+      "One audit clause for exploratory",
+      "drilling on the Arctic OCS",
+      "A record of consultation with",
+      "ANCSA corporations",
+      "NOT IN THE RULE",
+      "No named Alaska sea or project,",
+      "and no Alaska count among the 64",
+      "64 operators assumed. The rule",
+      "doesn't say where.",
+      "ARCTIC OCS",
+      "alaskaaihq.com"
+    ],
+    "transcription_diffs": [],
+    "frame_causes": {
+      "b": {
+        "ok": false,
+        "object": "the engraved North Slope coast strip",
+        "where": "x 0-1080, y 965-1350",
+        "why": "The geography checks out: Point Barrow peaks near x 395, y 965, close to the x 387 the stated projection gives; Prudhoe sits near x 780, y 1090; Cape Lisburne runs off the left edge near y 1285. The modelling the plan names did not survive, though. The reconciled 'southward ramp' turned the coastal-plain lay into uniform horizontal hairlines of equal weight (tile r3c1, x 100-540, y 1000-1200), so there is no width swell with relief and no lit northwest face or lee. In the foothills (r3c2, x 540-1080, y 1180-1350) the lay breaks into tangled, crossing contour strands of uneven weight. Under a peaked silhouette, horizontal stripes read as a mountain seen in elevation rather than a coast in plan, and that is how the 432 px thumb reads: a ridge plot, not relief lit from the northwest."
+      },
+      "c": {
+        "ok": true,
+        "where": "y 960-1350",
+        "why": "The band carries the engraved coast with real events: the Barrow point, the bays, foothill lay and the ruled sea. A faint 4 px ruling is visible over the sea in r3c1 and r3c2 at y 900-1150. The module's down-right cast lands on the steel above the coast. The left copy column's empty steel at x 80-520, y 690-960 lies inside the dossier's declared quiet zone. The modelling quality of the relief is judged under cause b."
+      },
+      "d": {
+        "ok": false,
+        "where": "shoreline x 120-560, y 960-1110 (tile r3c1); foothills x 540-1080, y 1180-1350 (tile r3c2); fixture knockout x 80-270, y 1260-1320 (tile r3c1)",
+        "why": "At 100 percent: (1) the shoreline is a hard pixel staircase with stray one-pixel specks and broken islets along Barrow and the Teshekpuk bites, which is stair-step aliasing. (2) In the foothills the lay strands cross each other and double up, marks running across the form rather than along it, and at the bottom right (x 830-1080, y 1220-1350) they thin into faint bluish loops floating on dark steel, so the land loses its tone. (3) The knockout under alaskaaihq.com is a soft dark cloud that chews the line ends raggedly, so it shows as a reserve edge."
+      }
+    },
+    "checklist_results": [
+      {"item": "64 unlit windows, none lit, none detached", "pass": true},
+      {"item": "the ARCTIC OCS module is separate from the panel and carries the only gold", "pass": true},
+      {"item": "the map carries zero labels; no Beaufort, Chukchi, wells or boundary", "pass": true},
+      {"item": "geo_check passes on window.__akMap (reconciled away: no __akMap declared; shape checked by eye against the stated projection and correct)", "pass": false},
+      {"item": "the coast reads as relief at 432 px and runs off three edges", "pass": false},
+      {"item": "IN and NOT IN items readable at 432 px, clear of the panel", "pass": true}
+    ],
+    "issues": [
+      {
+        "severity": "major",
+        "where": "coast lay, x 0-1080, y 965-1350",
+        "problem": "The plain is engraved as equal-weight horizontal hairlines and the foothills as tangled crossing strands. There is no width swell, no northwest light and no lee, and the strip reads as a mountain silhouette, not a coast in plan.",
+        "fix": "In the akengrave call, drop the southward ramp from the tone field and keep it only for lay direction. Drive line width from the az 315 el 35 hillshade (eng.surface: 0.4 px on lit faces, 2.2 px in lee) so the Brooks foothills swell. Set lay to the smoothed contour tangent (blur the DEM about 6 px before taking the tangent) with a minimum line separation of 2.5 px, so strands never cross or double. Then lift the sea ruling from barely visible to about #24323E on #0E171F, so the sea above the shoreline reads as a ruled field and the strip reads as plan."
+      },
+      {
+        "severity": "major",
+        "where": "shoreline, x 120-1080, y 960-1160",
+        "problem": "The shoreline is stair-stepped and speckled with one-pixel islets.",
+        "fix": "Clip the lay with the coast as a smoothed vector path (simplify about 1.5 px, then antialiased canvas clip) rather than a raster mask, drop any islet under 40 px of area, and stroke the shoreline once at 1.2 px #C9D3DC."
+      },
+      {
+        "severity": "major",
+        "where": "bottom right of the land, x 830-1080, y 1220-1350",
+        "problem": "The lay thins into faint loops on dark steel, so the land loses its tone where it runs off the right and bottom edges.",
+        "fix": "Clamp the lay's minimum alpha to 0.7 and its minimum width to 0.6 px over land, and keep line spacing at 3.5 px down to the frame edge."
+      },
+      {
+        "severity": "major",
+        "where": "headline line 1, x 80-932, y 104-160",
+        "problem": "Line 1 ends on 'this' and splits 'this rule' ('Where Alaska is in this / rule, and where it isn't'), the ragged break machine QA flags.",
+        "fix": "Author 'Where Alaska is in this rule,<br>and where it isn't' and let AK.fitText settle in the 52-56 px range, max width 920."
+      },
+      {
+        "severity": "polish",
+        "where": "site fixture knockout, x 80-270, y 1260-1320",
+        "problem": "The feathered knockout reads as a dark smudge that chews the engraving lines.",
+        "fix": "Use eng.reserve with a rounded rect (x 72-280, y 1272-1310, radius 6) and a 6 px feather, so line ends stop cleanly at the reserve."
+      },
+      {
+        "severity": "polish",
+        "where": "ARCTIC OCS module cast, x 700-880, y 820-950",
+        "problem": "The contact shadow measures dL 4.2, under the comfort band.",
+        "fix": "Strengthen the two-part cast: a 3 px core at 0.8 opacity plus a (10, 12) px soft cast at 0.55."
+      },
+      {
+        "severity": "polish",
+        "where": "8 x 8 panel lenses, x 616-990, y 334-710",
+        "problem": "Every lens carries an identical flat white specular dot at its top left, which reads as stamped.",
+        "fix": "Replace the dot with a soft 6 x 3 px elliptical highlight at 0.35 alpha, angled toward the key."
+      },
+      {
+        "severity": "polish",
+        "where": "counter 06 / 07, x 882-1000, y 70-98",
+        "problem": "The counter sits about 12 px above the headline's cap line.",
+        "fix": "Start the headline at y 116, or let the authored break shorten line 1 so its right edge clears x 860."
+      }
+    ],
+    "strengths": [
+      "The coast geometry is right: Barrow, the Teshekpuk bites and Prudhoe all land where the stated projection puts them, with zero labels",
+      "The ARCTIC OCS module is the only gold, separate from the 64 unlit windows, and is the clear focal point at 432 px",
+      "The IN / NOT IN copy column is clean, readable at 432 px and fully clear of geometry",
+      "The 8 x 8 panel's bevel and recess read as hardware, and the windows count exactly 64"
+    ],
+    "score_0_10": 6.5
+  }
+]

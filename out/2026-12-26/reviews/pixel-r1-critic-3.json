@@ -1,0 +1,105 @@
+{
+  "slide": 4,
+  "verdict": "revise",
+  "encoding_reads": "n/a, no dossier field 11a is stated for slide 04",
+  "transcription": [
+    "Four numbers from",
+    "Interior's own rule",
+    "Each panel is its own whole. Don't add them.",
+    "A to C, one window is 1%. D, one per operator.",
+    "A",
+    "27%",
+    "of active drilling rigs had a SEMS audit in three years",
+    "B",
+    "50%",
+    "of active drilling rigs had never been audited",
+    "C",
+    "15%",
+    "the audit coverage requirement the rule describes",
+    "D",
+    "64",
+    "active operators assumed in Interior's analysis",
+    "04 / 07",
+    "alaskaaihq.com"
+  ],
+  "transcription_diffs": [],
+  "frame_causes": {
+    "b": {
+      "ok": false,
+      "object": "the four mini annunciator panels (each about 380 x 380), the largest being any one bezel with its lens grid",
+      "where": "A x 80-460, y 300-680; B x 600-980, y 300-680; C x 80-460, y 790-1170; D x 600-980, y 790-1170",
+      "why": "The lenses are modelled: inner gradient, recess and specular dot are all there. The bezel and the cast, which the CRAFT PLAN names as the modelling, did not survive. The bevel reads as a 1 to 2 px lit top line, with almost no lee on the right or bottom face, so each bezel reads as a flat grey frame. The two-part cast down-right is not visible in tiles r2c2 (B's right and bottom edge, x 980-1000, y 680-700) or r3c2 (D, x 980-1000, y 1170-1190). Machine QA measures B's contact shadow at dL 6.0, under the 8.0 band. The panels sit on the ground and do not stand off it."
+    },
+    "c": {
+      "ok": true,
+      "where": "y 900-1350",
+      "why": "As 4a promised, the band carries C's lower rows and D's full 8 x 8 of snow-lit lenses with inner gradients, and the C and D labels sit on hatch knockouts (hatch visible in r3c1 and r3c2 at y about 1240-1270). The only empty steel is y 1270-1350 (about 80 px) under the site fixture, under the 150 px threshold. The weak cast is charged to b, not here."
+    },
+    "d": {
+      "ok": false,
+      "where": "r2c1 and r3c1: A and C right bezel faces x 452-462, y 300-680 and y 790-1170; left bezel faces x 80-88 on the same rows; r2c2 and r3c2: D lens top edges x 625-955, y 800-1160",
+      "why": "In the 100 percent tiles the horizontal brushed-steel streaks of the ground run straight across the vertical bezel side faces (clearest at the right edge of A and C in r2c1 and r3c1). The marks cross the form instead of following it, so the ground texture reads as printed over the hardware. Second, every snow-lit D lens has a warm tan or brown 1 to 2 px fringe along its top and left edge (r3c2, r2c2). That reads as a tinted reserve edge or a stray spill, not as a recess shadow. There is no banding and no stair-stepping, and the crops are current."
+    }
+  },
+  "checklist_results": [
+    {"item": "A 27 gold, B 50 oxide, C 15 gold, D 64 lit, each countable at full size", "pass": true},
+    {"item": "the guard line and the unit legend present and readable at 432 px", "pass": true},
+    {"item": "every panel casts a two-part shadow onto the graded steel; the ground runs off three edges", "pass": false},
+    {"item": "no label collides with a panel below it", "pass": true},
+    {"item": "no figure on this card is divided, summed or compared by area", "pass": true},
+    {"item": "gold only on A and C", "pass": true}
+  ],
+  "issues": [
+    {
+      "severity": "major",
+      "where": "all four panels, cast shadow and bezel (x 80-1000, y 300-1190)",
+      "problem": "The two-part cast down-right doesn't read (QA puts panel B at dL 6.0, under 8.0, and none is visible in r2c2 or r3c2). The bevel is a thin lit top line with no visible lee, so the bezels look like flat frames rather than modelled hardware. This is frame cause b.",
+      "fix": "In the slide 04 panel2d call, raise the tight cast from 4 px at 0.55 to 5 px at 0.75, and the wide cast from 28 px at 0.22 to 36 px at 0.42, offset 10 px down-right in #05090D. Widen the bezel to 24 to 26 px. Draw the lit face as a 5 px upper-left gradient from #6A7884 to #4A5864, and the lee as a 6 px lower-right face in #0E171F with a 1 px #05090D outer line. Re-probe the contact to dL 8 or more."
+    },
+    {
+      "severity": "major",
+      "where": "bezel side faces, x 452-462 and x 80-88 (A, C), x 600-608 and x 972-980 (B, D), all panel rows",
+      "problem": "The ground's horizontal brushed grain streaks cross the vertical bezel faces, so the marks run across the form (frame cause d, r2c1 and r3c1).",
+      "fix": "Clip the ground grain and streak layer out of each panel rect (ctx.save, then an evenodd clip with the panel rects as holes), or draw the bezel after the grain. Give the left and right bezel faces their own grain tile rotated 90 degrees so the lay runs with the face."
+    },
+    {
+      "severity": "major",
+      "where": "panel D lenses, x 625-955, y 800-1160 (r2c2, r3c2)",
+      "problem": "Each snow-lit lens has a warm tan or brown 1 to 2 px fringe on its top and left edges. It reads as a tinted reserve edge or a stray warm spill on a snow lens (frame cause d).",
+      "fix": "Set D's lens recess or inner shadow colour to a cool #0E171F at 0.5, not the warm or spill tint. Make sure the gold or oxide emissive spill pass runs only on lit lenses of that colour (skip state 'snow'), and snap the lens rect to whole device pixels."
+    },
+    {
+      "severity": "polish",
+      "where": "panel letters A, B, C, D at x 80 and 600, y about 715 and 1205",
+      "problem": "Field 10 puts each panel letter at its bezel's top-left corner. The render puts them inline before the numeral in the label row.",
+      "fix": "Move each letter to the bezel top-left (inset 8 px, Manrope 650, 20 px, #8C99A3) or log the move in BUILD RECONCILIATION. Inline is readable and can stay if reconciled."
+    },
+    {
+      "severity": "polish",
+      "where": "panel B label, x 768-1006, y 690-775",
+      "problem": "'of active drilling rigs had never been audited' wraps to three lines with 'audited' alone on the last, and its dark knockout runs past the panel's right edge (980) to about 1006. It reads as a soft drop-shadowed box, and it ends 15 to 20 px above D's bezel.",
+      "fix": "Widen the B line box from 232 to 260 px (move the start x to 750 if needed) so it sets in two lines, and clamp the knockout's right edge to x 980."
+    },
+    {
+      "severity": "polish",
+      "where": "title, y 96-200",
+      "problem": "Line 1 ends on 'from' (QA ragged display line).",
+      "fix": "Author 'Four numbers<br>from Interior's own rule' if it fits 920 at 52 to 60 px, otherwise keep the current break."
+    },
+    {
+      "severity": "polish",
+      "where": "panel D lenses",
+      "problem": "The 64 snow lenses read at 432 px as flat white tiles with little glow (QA cohort median 9.0 dE against the bezel). The inner gradient and bloom are faint next to A to C.",
+      "fix": "Deepen D's inner gradient (centre #F4F8FF to edge #BFCBD8) and add a soft 6 px snow bloom at 0.12 outside each lens."
+    }
+  ],
+  "strengths": [
+    "The counts are exact and countable: 27 row-major gold, 50 oxide in the bottom five rows, 15 gold, 64 snow on a visibly different 8 x 8 grid.",
+    "The lens modelling is good: recess, inner gradient, specular dot and an engraved bar on the gold lenses.",
+    "The gold budget is clean: gold appears only on the A and C lenses and numerals.",
+    "The guard and the unit legend are present and readable at 432 px. The Z eye path and the 140 px gutters keep the panels from reading as one summed chart.",
+    "The thumb carries the takeaway: four numerals in their state colours are legible at 432 px.",
+    "There are no dashes, the quotes are straight by codepoint per the census, the counter reads 04 / 07, and the site fixture is present."
+  ],
+  "score_0_10": 7.0
+}

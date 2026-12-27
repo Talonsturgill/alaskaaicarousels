@@ -1,0 +1,200 @@
+{
+ "scenes": {
+  "v3": {
+   "set": "office",
+   "set_args": {},
+   "actors": [],
+   "props": [
+    {
+     "id": "mk",
+     "type": "chip",
+     "x": -4000,
+     "y": -4000,
+     "args": {
+      "text": "mark"
+     }
+    }
+   ],
+   "events": [
+    {
+     "prop": "mk",
+     "act": "show",
+     "at": {
+      "line": "l1",
+      "word": "thousand"
+     }
+    },
+    {
+     "prop": "mk",
+     "act": "show",
+     "at": {
+      "line": "l1",
+      "word": "grant"
+     }
+    },
+    {
+     "prop": "mk",
+     "act": "show",
+     "at": {
+      "line": "l1",
+      "word": "December"
+     }
+    },
+    {
+     "prop": "mk",
+     "act": "show",
+     "at": {
+      "line": "l2",
+      "word": "Super"
+     }
+    },
+    {
+     "prop": "mk",
+     "act": "show",
+     "at": {
+      "line": "l2",
+      "word": "federal"
+     }
+    },
+    {
+     "prop": "mk",
+     "act": "show",
+     "at": {
+      "line": "l3",
+      "word": "chatbot"
+     }
+    },
+    {
+     "prop": "mk",
+     "act": "show",
+     "at": {
+      "line": "l3",
+      "word": "answers"
+     }
+    },
+    {
+     "prop": "mk",
+     "act": "show",
+     "at": {
+      "line": "l3",
+      "word": "sift"
+     }
+    },
+    {
+     "prop": "mk",
+     "act": "show",
+     "at": {
+      "line": "l4",
+      "word": "only"
+     }
+    },
+    {
+     "prop": "mk",
+     "act": "show",
+     "at": {
+      "line": "l4",
+      "word": "low-income"
+     }
+    },
+    {
+     "prop": "mk",
+     "act": "show",
+     "at": {
+      "line": "l4",
+      "word": "February"
+     }
+    },
+    {
+     "prop": "mk",
+     "act": "show",
+     "at": {
+      "line": "l5",
+      "word": "Alaska"
+     }
+    },
+    {
+     "prop": "mk",
+     "act": "show",
+     "at": {
+      "line": "l5",
+      "word": "September"
+     }
+    },
+    {
+     "prop": "mk",
+     "act": "show",
+     "at": {
+      "line": "l5",
+      "word": "clear"
+     }
+    }
+   ]
+  }
+ },
+ "shots": {
+  "s1-a": {
+   "scene": "v3",
+   "component": "V3Meter"
+  },
+  "s1-b": {
+   "scene": "v3",
+   "component": "V3Grant"
+  },
+  "s1-c": {
+   "scene": "v3",
+   "component": "V3Notice"
+  },
+  "s2-a": {
+   "scene": "v3",
+   "component": "V3Rename"
+  },
+  "s2-b": {
+   "scene": "v3",
+   "component": "V3Term"
+  },
+  "s3-a": {
+   "scene": "v3",
+   "component": "V3Examples"
+  },
+  "s3-b": {
+   "scene": "v3",
+   "component": "V3Examples"
+  },
+  "s3-c": {
+   "scene": "v3",
+   "component": "V3Examples"
+  },
+  "s4-a": {
+   "scene": "v3",
+   "component": "V3Gate"
+  },
+  "s4-b": {
+   "scene": "v3",
+   "component": "V3Tag"
+  },
+  "s4-c": {
+   "scene": "v3",
+   "component": "V3Calendar"
+  },
+  "s5-a": {
+   "scene": "v3",
+   "component": "V3Map"
+  },
+  "s5-b": {
+   "scene": "v3",
+   "component": "V3Rows"
+  },
+  "s5-c": {
+   "scene": "v3",
+   "component": "V3Bars"
+  }
+ },
+ "captions": true,
+ "tag": "",
+ "grade": {
+  "warmth": 0.05,
+  "vignette": 0.42,
+  "grain": 0.05,
+  "bloom": 0.35
+ }
+}

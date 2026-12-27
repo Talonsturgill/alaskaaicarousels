@@ -1,0 +1,45 @@
+{
+ "payoff_frame": "An empty hub marker beside Fairbanks, plotted from the gazetteer, stays unlit while the law's line 'Subject to the availability of appropriations' holds on screen, as the voice says any money depends on Congress and Alaska's school can only compete for a hub, with no money promised.",
+ "beats": [
+  {
+   "summary": "December 23rd UAF can compete to host new farm research hubs under the farm bill.",
+   "traces_to": [
+    "C01",
+    "C09",
+    "C10",
+    "C12"
+   ],
+   "link_to_next": "THEREFORE"
+  },
+  {
+   "summary": "The law lets 1862 land grant schools host hubs and UAF ties its roots to that year.",
+   "traces_to": [
+    "C10",
+    "C16"
+   ],
+   "link_to_next": "AND THEN"
+  },
+  {
+   "summary": "Digital farming is one focus for the hubs and it takes in AI and remote sensing.",
+   "traces_to": [
+    "C11"
+   ],
+   "link_to_next": "BUT"
+  },
+  {
+   "summary": "But the law sets no dollar amount for hubs and any money depends on Congress.",
+   "traces_to": [
+    "C09",
+    "C12"
+   ],
+   "link_to_next": "THEREFORE"
+  },
+  {
+   "summary": "So for now Alaska's school can only compete for a hub and no money is promised.",
+   "traces_to": [
+    "C10",
+    "C12"
+   ]
+  }
+ ]
+}

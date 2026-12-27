@@ -10,10 +10,10 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#141E27}
 #count{right:80px;top:70px;font-size:28px;line-height:28px;color:#8C99A3}
 #site{left:80px;top:1282px;font-size:20px;line-height:20px;color:#46545F}
 #head{left:80px;top:100px;width:640px;height:230px;font-family:"Unbounded",sans-serif;font-weight:600;font-size:72px;line-height:1.02;letter-spacing:-0.02em;color:#F4F8FF}
-#body{left:80px;top:990px;width:600px;font-family:"Manrope",sans-serif;font-weight:500;font-size:30px;line-height:1.38;color:#F4F8FF}
+#body{left:80px;top:990px;width:540px;font-family:"Manrope",sans-serif;font-weight:500;font-size:30px;line-height:1.38;color:#F4F8FF}
 #tagtxt{font-family:"Manrope",sans-serif;font-weight:700;font-size:16px;line-height:16px;letter-spacing:0.06em;color:#2A2A24;transform-origin:0 0;white-space:nowrap}
 </style></head>
-<body data-contacts='[{"what":"the controller chassis on the backplate","shadow":[[1047,1004,26,10]],"ground":[[1047,1016,26,10]]}]' data-ink='[{"hex":"#FFC72C","means":"the one lit pilot light","state":"present"},{"hex":"#D9542A","means":"never audited; the door mushroom is lost to the focus blur","state":"absent"}]'>
+<body data-contacts='[{"what":"the controller chassis on the backplate","shadow":[[212,760,26,10]],"ground":[[98,760,26,10]]}]' data-ink='[{"hex":"#FFC72C","means":"the one lit pilot light","state":"present"},{"hex":"#D9542A","means":"never audited; the door mushroom is lost to the focus blur","state":"absent"}]'>
 <canvas id="plate" width="2160" height="2700"></canvas>
 <div id="grain"></div>
 <div class="w" id="head">The software<br> that runs<br> the platform</div>
@@ -38,6 +38,7 @@ window.renderReady = (async () => {
   await document.fonts.ready;
   AK.fitText(document.getElementById('head'), { min: 60, max: 72, maxLines: 3 });
   AK.fitText(document.getElementById('body'), { min: 28, max: 30, maxLines: 7 });
+  { const bd = document.getElementById('body'), h = bd.getBoundingClientRect().height; if (990 + h > 1256) bd.style.top = Math.round(1256 - h) + 'px'; }
   AK.grainOn(document.getElementById('grain'), { size: 280, strength: 46, seed: SEED });
   const out = document.getElementById('plate'), ctx = out.getContext('2d');
   const rnd = AK.rng(SEED);
@@ -47,10 +48,10 @@ window.renderReady = (async () => {
   if (!AKT.webglOK()) { wire2d(); return true; }
 
   const glc = document.createElement('canvas'); glc.width = 2160; glc.height = 2700;
-  const R = AKT.setup(glc, { w: 1080, h: 1350, exposure: 0.9, bg: 0x141E27 });
+  const R = AKT.setup(glc, { w: 1080, h: 1350, exposure: 0.9, bg: 0x141E27, softShadows: 14 });
   AKT.frame(R, { from: [-60, 250, 1180], look: [-60, 0, 0], fov: 38 });
   R.camera.near = 50; R.camera.far = 6000; R.camera.updateProjectionMatrix(); R.camera.updateMatrixWorld(true);
-  AKT.environment(R, { intensity: 0.65 });
+  AKT.environment(R, { intensity: 0.45 });
   const C = c => new THREE.Color(c);
   const std = (c, m, r, o) => new THREE.MeshStandardMaterial(Object.assign({ color: C(c), metalness: m, roughness: r }, o || {}));
   const cam = R.camera.position.clone();
@@ -63,24 +64,35 @@ window.renderReady = (async () => {
   /* ---- the cabinet: dark back wall, galvanized mounting plate ------------------------- */
   const wall = new THREE.Mesh(new THREE.PlaneGeometry(4000, 3000), std('#141E27', 0.1, 0.85));
   wall.position.set(0, 0, -175); AKT.add(R, wall, { cast: false });
-  const spangle = (() => {   /* hot-dip spangle: crystalline patches at slightly different greys */
-    const c = document.createElement('canvas'); c.width = 1024; c.height = 1024; const g = c.getContext('2d');
-    g.fillStyle = '#8C969E'; g.fillRect(0, 0, 1024, 1024);
-    const seeds = []; for (let i = 0; i < 700; i++) seeds.push([rnd() * 1024, rnd() * 1024, 0.95 + rnd() * 0.09, rnd() * Math.PI]);
-    const img = g.getImageData(0, 0, 1024, 1024), d = img.data;
-    for (let y = 0; y < 1024; y += 1) for (let x = 0; x < 1024; x += 1) {
-      let best = 1e9, k = 0;
-      for (let i = 0; i < seeds.length; i++) { const dx = x - seeds[i][0], dy = y - seeds[i][1], q = dx * dx + dy * dy; if (q < best) { best = q; k = i; } }
-      const s = seeds[k], fe = 1 + 0.015 * Math.sin((x * Math.cos(s[3]) + y * Math.sin(s[3])) * 0.9);
-      const o = (y * 1024 + x) * 4; d[o] *= s[2] * fe; d[o + 1] *= s[2] * fe; d[o + 2] *= s[2] * fe;
+  const spangle = (() => {   /* hot-dip spangle: crystalline patches a few L* apart, feathered edges */
+    const N = 1024, G = 24, cs = N / G, c = document.createElement('canvas'); c.width = N; c.height = N; const g = c.getContext('2d');
+    const seeds = []; for (let i = 0; i < G * G; i++) seeds.push([((i % G) + 0.1 + rnd() * 0.8) * cs, (Math.floor(i / G) + 0.1 + rnd() * 0.8) * cs, 0.978 + rnd() * 0.044, rnd() * Math.PI]);
+    const img = g.createImageData(N, N), d = img.data, base = [140, 150, 158];
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+      const gx = Math.floor(x / cs), gy = Math.floor(y / cs); let d1 = 1e9, d2 = 1e9, k1 = 0, k2 = 0;
+      for (let oy = -1; oy <= 1; oy++) for (let ox = -1; ox <= 1; ox++) {
+        const cx2 = (gx + ox + G) % G, cy2 = (gy + oy + G) % G, sd = seeds[cy2 * G + cx2];
+        const dx = x - (sd[0] + (gx + ox - cx2) * cs), dy = y - (sd[1] + (gy + oy - cy2) * cs), q = dx * dx + dy * dy;
+        if (q < d1) { d2 = d1; k2 = k1; d1 = q; k1 = cy2 * G + cx2; } else if (q < d2) { d2 = q; k2 = cy2 * G + cx2; }
+      }
+      const e = Math.min(1, (Math.sqrt(d2) - Math.sqrt(d1)) / 5), w = 0.5 + 0.5 * (e * e * (3 - 2 * e));
+      const s1 = seeds[k1], v1 = s1[2] * (1 + 0.005 * Math.sin((x * Math.cos(s1[3]) + y * Math.sin(s1[3])) * 0.35)), v2 = seeds[k2][2];
+      const v = v1 * w + v2 * (1 - w), o = (y * N + x) * 4;
+      d[o] = base[0] * v; d[o + 1] = base[1] * v; d[o + 2] = base[2] * v; d[o + 3] = 255;
     }
-    g.putImageData(img, 0, 0);
+    g.putImageData(img, 0, 0); g.filter = 'blur(1.2px)'; g.drawImage(c, 0, 0); g.filter = 'none';
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(1.4, 1.0);
+    t.anisotropy = R.renderer.capabilities.getMaxAnisotropy();
     return t;
   })();
   const pTop = onPlane(540, 372, -140).y;
-  const plate = new THREE.Mesh(new THREE.BoxGeometry(1700, 1200, 3), std('#FFFFFF', 0.55, 0.42, { map: spangle, envMapIntensity: 0.8 }));
-  plate.position.set(60, pTop - 600, -141.5); AKT.add(R, plate);
+  const plate = new THREE.Mesh(new THREE.BoxGeometry(1700, 1200, 3), std('#FFFFFF', 0.35, 0.5, { map: spangle, envMapIntensity: 0.32 }));
+  plate.position.set(60, pTop - 600, -141.5); plate.userData.edgeShown = true; AKT.add(R, plate);
+  /* the enclosure's top flange: a folded steel lip along the plate's top edge, its top face lit by
+   * the lamp and its cast laid on the plate below, so the plate ends at an object, not a seam */
+  const lipM = std('#69737B', 0.3, 0.45, { envMapIntensity: 1.2 });
+  const lip = new THREE.Mesh(new THREE.BoxGeometry(1700, 10, 52), lipM); lip.position.set(60, pTop + 5, -115); lip.userData.edgeShown = true; AKT.add(R, lip);
+  const lipFace = new THREE.Mesh(new THREE.BoxGeometry(1694, 21, 2.5), lipM); lipFace.position.set(60, pTop - 1.5, -88); AKT.add(R, lipFace);
 
   /* ---- the DIN rail: 35 mm top hat, steel, running the plate's width ------------------- */
   const hat = new THREE.Shape([[-17.5, 0], [-17.5, 1], [-12.5, 1], [-12.5, 7.5], [12.5, 7.5], [12.5, 1], [17.5, 1], [17.5, 0], [11.5, 0], [11.5, 6.5], [-11.5, 6.5], [-11.5, 0]].map(p => new THREE.Vector2(p[0], p[1])));
@@ -88,7 +100,7 @@ window.renderReady = (async () => {
   railGeo.translate(0, 0, -750);
   /* profile u across the 35 mm (world y), v standing off the plate (world z), extruded along x */
   railGeo.applyMatrix4(new THREE.Matrix4().set(0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1));
-  railGeo.computeVertexNormals();
+  railGeo.computeVertexNormals(); AKT.creaseNormals(railGeo, 40);
   const rail = new THREE.Mesh(railGeo, std('#C2CAD0', 0.9, 0.3, { envMapIntensity: 1.6 }));
   rail.position.set(60, -20, -140); AKT.add(R, rail);
   /* slotted holes along the rail's web */
@@ -127,11 +139,11 @@ window.renderReady = (async () => {
   /* power module, 72 mm: anodized fins over the face, a three-way power plug below */
   (function power() {
     const x = -196, b = rounded(70, 284, 110, 2.5, powder); b.position.set(x, 0, -110); chassis.add(b);
-    const fin = std('#4C5862', 0.85, 0.38, { envMapIntensity: 1.2 });
+    const fin = std('#56636D', 0.45, 0.42, { envMapIntensity: 1.0 });
     for (let i = 0; i < 11; i++) { const f = new THREE.Mesh(new THREE.BoxGeometry(2.2, 118, 12), fin); f.position.set(x - 28 + i * 5.6, 72, 6); chassis.add(f); }
     const plug = rounded(52, 70, 14, 2, std('#3F5A4E', 0.05, 0.5)); plug.position.set(x, -98, 0); chassis.add(plug);
     [-16, 0, 16].forEach((dx, i) => { const s = screwHead(3.6, brass); s.position.set(x + dx, -86, 15); chassis.add(s);
-      terminals.push({ at: [x + dx, -112, 14], col: ['#2A2A2A', '#8C99A3', '#2B3A55'][i], r: 2.4 }); });
+      terminals.push({ at: [x + dx, -133, 7], col: ['#2A2A2A', '#8C99A3', '#2B3A55'][i], r: 2.4 }); });
     const led = new THREE.Mesh(new THREE.BoxGeometry(5, 3, 1.2), new THREE.MeshBasicMaterial({ color: C('#E8F1FF'), toneMapped: false }));
     led.position.set(x + 22, -30, 0.7); chassis.add(led);
   })();
@@ -146,11 +158,17 @@ window.renderReady = (async () => {
     }
     const ring = AKT.lathe([[7.5, 0], [10, 0], [10, 3.5], [8.5, 5.5], [7.5, 5.5]], steelM, { segments: 48 }); ring.rotation.x = Math.PI / 2;
     ring.position.set(x, 60, 0); chassis.add(ring);
-    const barrel = AKT.lathe([[7.4, 0], [7.4, 4], [6.8, 6.0], [0.01, 6.2]], std('#9AA4AB', 0.95, 0.3), { segments: 48 }); barrel.rotation.x = Math.PI / 2;
+    const barrel = AKT.lathe([[7.4, 0], [7.4, 4], [6.8, 6.0], [0.01, 6.2]], std('#9AA4AB', 0.95, 0.3, { envMapIntensity: 1.6 }), { segments: 48 }); barrel.rotation.x = Math.PI / 2;
     barrel.position.set(x, 60, 0); chassis.add(barrel);
-    const key = new THREE.Group(); key.position.set(x, 60, 6); key.rotation.z = 0.35; chassis.add(key);
-    const blade = new THREE.Mesh(new THREE.BoxGeometry(2.4, 10, 8), steelM); blade.position.z = 4; key.add(blade);
-    const bow = rounded(14, 18, 4, 4, std('#1E2329', 0.05, 0.4)); bow.position.set(0, 0, 8); key.add(bow);
+    /* the keyway, three engraved position ticks on the ring, and a flat brass key standing out of
+     * the barrel at RUN: seen from the lens it is a lit brass bar across the cylinder */
+    const kw = new THREE.Mesh(new THREE.BoxGeometry(1.8, 9.5, 0.6), std('#06080A', 0.1, 0.9)); kw.position.set(x, 60, 6.3); kw.rotation.z = 0.62; chassis.add(kw);
+    [-0.62, 0, 0.62].forEach((a, i) => { const tk = new THREE.Mesh(new THREE.BoxGeometry(0.9, 3.2, 0.5), new THREE.MeshBasicMaterial({ color: C(i === 2 ? '#F4F8FF' : '#AEB8C0') }));
+      tk.position.set(x - Math.sin(a) * 13.2, 60 + Math.cos(a) * 13.2, 1.2); tk.rotation.z = a; chassis.add(tk); });
+    const key = new THREE.Group(); key.position.set(x, 60, 6.1); key.rotation.z = 0.62; chassis.add(key);
+    const blade = new THREE.Mesh(new THREE.BoxGeometry(1.6, 7.5, 3), brass); blade.position.z = 1.5; key.add(blade);
+    const bow = rounded(3.2, 17, 15, 1.2, brass); bow.position.set(0, 0, 2.6); key.add(bow);
+    const bowHole = new THREE.Mesh(new THREE.CylinderGeometry(2.2, 2.2, 3.6, 20), std('#0B0F12', 0.1, 0.8)); bowHole.rotation.z = Math.PI / 2; bowHole.position.set(0, 4.5, 13); key.add(bowHole);
     const slotM = new THREE.Mesh(new THREE.BoxGeometry(26, 3, 2), std('#0B1014', 0.1, 0.8)); slotM.position.set(x, -30, 0.9); chassis.add(slotM);
     const port = rounded(16, 14, 3, 1.5, std('#0F1418', 0.2, 0.6)); port.position.set(x, -90, 0); chassis.add(port);
     const portLip = new THREE.Mesh(new THREE.BoxGeometry(12, 1.2, 1), steelM); portLip.position.set(x, -83.5, 3.2); chassis.add(portLip);
@@ -162,48 +180,95 @@ window.renderReady = (async () => {
   for (let k = 0; k < 8; k++) {
     const x = -118 + cardW * (k + 0.5);
     const b = rounded(cardW - 1.6, 284, 110, 2.2, powder); b.position.set(x, 0, -110); chassis.add(b);
-    const win = rounded(cardW - 12, 30, 1.2, 1.5, std('#0C1116', 0.1, 0.15, { envMapIntensity: 2.0 })); win.position.set(x, 115, 0); chassis.add(win);
+    const win = rounded(cardW - 12, 30, 0.4, 1.5, std('#151C22', 0.1, 0.3, { envMapIntensity: 0.9 })); win.position.set(x, 115, 0); chassis.add(win);
     for (let j = 0; j < 8; j++) {
-      const on = rnd() < 0.3;
-      const m = on ? new THREE.MeshBasicMaterial({ color: C('#DDE9F5'), toneMapped: false }) : std('#2A333B', 0.1, 0.4);
-      const l = new THREE.Mesh(new THREE.BoxGeometry(2.6, 2.2, 0.6), m); l.position.set(x - 7 + (j % 2) * 14, 125 - Math.floor(j / 2) * 6.5, 1.4); chassis.add(l);
+      const on = rnd() < 0.34;
+      const m = on ? new THREE.MeshBasicMaterial({ color: C('#CDEBD5'), toneMapped: false }) : std('#34404A', 0.1, 0.35);
+      const l = new THREE.Mesh(new THREE.BoxGeometry(3.2, 2.4, 0.6), m); l.position.set(x - 7 + (j % 2) * 14, 125 - Math.floor(j / 2) * 6.5, 2.0); chassis.add(l);
+      const tx2 = new THREE.Mesh(new THREE.BoxGeometry(5, 0.7, 0.3), std('#6A757E', 0.0, 0.8)); tx2.position.set(x - 7 + (j % 2) * 14 + 5, 125 - Math.floor(j / 2) * 6.5, 1.8); chassis.add(tx2);
     }
-    const lab = rounded(cardW - 14, 56, 0.8, 1, std('#8E979E', 0.0, 0.85)); lab.position.set(x, 55, 0.2); chassis.add(lab);
+    /* the label holder: a dark recessed frame, the insert inside it, engraved legend rules */
+    const labF = rounded(cardW - 11, 62, 0.3, 1.8, std('#252E36', 0.1, 0.6)); labF.position.set(x, 55, 0); chassis.add(labF);
+    const lab = rounded(cardW - 15, 56, 0.3, 1, std('#A3ACB3', 0.0, 0.8)); lab.position.set(x, 55, 0.5); chassis.add(lab);
+    [[22, 1], [13, 0.7], [4, 1], [-5, 0.55], [-14, 0.8], [-23, 0.45]].forEach(([dy, f]) => {
+      const ln = new THREE.Mesh(new THREE.BoxGeometry((cardW - 22) * f, 0.9, 0.3), std('#4E5861', 0.0, 0.9));
+      ln.position.set(x - (cardW - 22) * (1 - f) / 2, 55 + dy, 2.2); chassis.add(ln); });
+    const foot = new THREE.Mesh(new THREE.BoxGeometry(12, 4, 5), std('#2C363E', 0.2, 0.5)); foot.position.set(x, -140, 1.5); chassis.add(foot);
     for (let v = 0; v < 7; v++) { const s = new THREE.Mesh(new THREE.BoxGeometry(cardW - 16, 0.8, 3.5), std('#0A0E12', 0.1, 0.9)); s.position.set(x, 143.2, -10 - v * 11); chassis.add(s); }
     const latch = new THREE.Mesh(new THREE.BoxGeometry(14, 5, 6), powderDk); latch.position.set(x, 139, 2); chassis.add(latch);
     const blk = rounded(cardW - 7, 122, 14, 2, std('#4F6B5E', 0.05, 0.55)); blk.position.set(x, -75, 0); chassis.add(blk);
     for (let r = 0; r < 10; r++) for (let c = 0; c < 2; c++) {
       const sx = x - 8.5 + c * 17, sy = -24 - r * 11;
       const s = screwHead(2.5, brass); s.position.set(sx, sy, 14.4); s.rotation.z = rnd() * 3; chassis.add(s);
-      const hole = new THREE.Mesh(new THREE.BoxGeometry(4.6, 3.4, 0.6), std('#0B0F12', 0.1, 0.9)); hole.position.set(sx, sy - 5, 14.3); chassis.add(hole);
-      terminals.push({ at: [sx, sy - 5, 14], col: wireCols[(k * 3 + r * 2 + c) % 4], r: 1.15 });
+      const hole = new THREE.Mesh(new THREE.BoxGeometry(4.6, 3.0, 0.3), std('#0B0F12', 0.1, 0.9)); hole.position.set(sx, sy - 5, 15.3); chassis.add(hole);
     }
   }
 
+  for (let k = 0; k < 8; k++) {
+    const x = -118 + cardW * (k + 0.5), n = [3, 3, 2, 3, 2, 3, 2, 3][k];
+    for (let j = 0; j < n; j++) terminals.push({ at: [x - 9 + j * (18 / Math.max(1, n - 1)), -131, 7], col: wireCols[(k * 3 + j * 2) % 4], r: 1.15 });
+  }
   /* ---- 24 ferruled wires, seeded, from the terminal entries down and forward into the duct */
   const duct = new THREE.Group(); AKT.add(R, duct);
   const dA = onPlane(620, 1060, 420);
   const ductY = dA.y, ductZ = 420, ductX0 = dA.x;
-  const pickT = terminals.filter((t, i) => i < 3 || (i - 3) % 3 === 0).slice(0, 24);
+  /* every wire leaves from UNDER its terminal block, drops below the chassis, and sweeps right
+   * through the band above the body text into the duct's open top: none crosses a screw head and
+   * none enters the body's calm ground (routed by screen position, so the layout holds) */
+  const pickT = terminals;
   pickT.forEach((t, i) => {
     const m = std(t.col, 0.0, 0.45), [x, y, z] = t.at;
-    const fer = new THREE.Mesh(new THREE.CylinderGeometry(t.r * 1.15, t.r * 1.15, 7, 16), tinned);
-    fer.position.set(x, y - 3.5, z + 1.2); chassis.add(fer);
-    const tx = ductX0 + 30 + (i % 8) * 7 + rnd() * 6, ty = ductY + 8 + Math.floor(i / 8) * 7 + rnd() * 3;
-    /* every wire turns right under the chassis, so none crosses the body's calm ground */
-    const pts = [[x, y - 7, z + 1.2], [x + 6 + rnd() * 8, -172 - rnd() * 16, z + 26 + rnd() * 16],
-                 [Math.max(x + 60, ductX0 + 20 + rnd() * 30), ductY - 30 + rnd() * 16, 230 + rnd() * 40], [tx - 10, ty + 4, ductZ - 12], [tx + 160, ty, ductZ + rnd() * 10], [tx + 600, ty - 2, ductZ + rnd() * 10]];
-    const w = AKT.tube(pts, t.r, m, { segments: 140, radial: 10, tension: 0.45 }); AKT.add(R, w);
+    const fer = new THREE.Mesh(new THREE.CylinderGeometry(t.r * 1.15, t.r * 1.15, 6, 16), tinned);
+    fer.position.set(x, y - 6, z); chassis.add(fer);
+    const sp = AKT.projectPoint(R, x, y - 10, z), j = i % 12;
+    const pts = [[x, y, z], [x, y - 9, z], [x + 1, -150 - rnd() * 6, z + 4 + rnd() * 4]];
+    let entry;
+    if (sp.x > 640) {
+      pts.push(onPlane(sp.x + 6, 922 + rnd() * 10, 90).toArray());
+      entry = Math.max(ductX0 + 30, onPlane(sp.x + 22, 1000, ductZ).x);
+    } else {
+      pts.push(onPlane(sp.x + 24, 918 + rnd() * 8, 40).toArray());
+      pts.push(onPlane(Math.max(sp.x + 150, 520 + j * 4), 930 + rnd() * 10, 140).toArray());
+      pts.push(onPlane(648 + j * 5, 944 + rnd() * 6, 290).toArray());
+      entry = ductX0 + 10 + (j % 8) * 5.5 + rnd() * 3;
+    }
+    const ty = ductY + 6 + rnd() * 14, tz = ductZ - 18 + rnd() * 36;
+    if (entry < ductX0 + 58) pts.push([entry, ductY + 60, tz], [entry + 18, ty + 6, tz]);
+    else pts.push([entry, ductY + 30, ductZ - 70], [entry + 6, ductY + 14, ductZ - 40], [entry + 18, ty + 4, tz - 10]);
+    pts.push([entry + 200, ty, tz], [entry + 700, ty - 2, tz]);
+    const w = AKT.tube(pts, t.r, m, { segments: 200, radial: 10, tension: 0.4 }); AKT.add(R, w, { cast: false });
   });
   /* the slotted PVC duct: a U channel with fingers along both walls, its near end capped */
   (function buildDuct() {
-    const pvc = std('#7E8790', 0.0, 0.7), L = 900, H = 80, D = 70, cx = ductX0 + L / 2;
+    const pvc = std('#7E8790', 0.0, 0.66), L = 900, H = 80, D = 70, cx = ductX0 + L / 2;
     const base = new THREE.Mesh(new THREE.BoxGeometry(L, 3, D), pvc); base.position.set(cx, ductY - H / 2, ductZ); duct.add(base);
     [ductZ - D / 2, ductZ + D / 2].forEach(z => {
       const low = new THREE.Mesh(new THREE.BoxGeometry(L, 22, 2.4), pvc); low.position.set(cx, ductY - H / 2 + 11, z); low.userData.coplanar = true; duct.add(low);
       for (let x = ductX0 + 4; x < ductX0 + L; x += 12) { const f = new THREE.Mesh(new THREE.BoxGeometry(7, H - 22, 2.4), pvc); f.position.set(x + 3.5, ductY + 11, z); duct.add(f); }
     });
     const cap = new THREE.Mesh(new THREE.BoxGeometry(2.4, H, D), pvc); cap.position.set(ductX0, ductY, ductZ); duct.add(cap);
+    /* the snap-on cover, pushed back 60 mm at the near end so the first wires show dropping in */
+    const lid = new THREE.Mesh(new THREE.BoxGeometry(L - 60, 3, D + 6), std('#8A939C', 0.0, 0.6)); lid.position.set(cx + 30, ductY + H / 2 + 1.6, ductZ); duct.add(lid);
+    const lidLip = new THREE.Mesh(new THREE.BoxGeometry(L - 60, 9, 1.6), std('#8A939C', 0.0, 0.6)); lidLip.position.set(cx + 30, ductY + H / 2 - 3, ductZ + D / 2 + 3.6); duct.add(lidLip);
+  })();
+
+  /* ---- the rail's lower run on the plate, below the duct: an end stop and a row of feed-through
+   * terminals whose field wires leave downward, off the frame; it fills the lower right band with hardware ------- */
+  const low = new THREE.Group(); AKT.add(R, low);
+  (function lowerRun() {
+    const a0 = onPlane(668, 1232, -140), y0 = a0.y, x0 = a0.x;
+    const lr = new THREE.Mesh(railGeo.clone(), std('#C2CAD0', 0.9, 0.3, { envMapIntensity: 1.6 })); lr.position.set(x0 + 758, y0, -140); low.add(lr);
+    const stop = rounded(10, 54, 46, 2, std('#3E4A54', 0.1, 0.55)); stop.position.set(x0 + 6, y0, -140); low.add(stop);
+    const grey = std('#7C858D', 0.0, 0.62), blue = std('#3A5880', 0.0, 0.55);
+    for (let i = 0; i < 22; i++) {
+      const tx = x0 + 22 + i * 8.4, mt = (i === 6 || i === 7) ? blue : grey;
+      const tb = rounded(7.6, 50, 40, 1.2, mt); tb.position.set(tx, y0, -138); low.add(tb);
+      [14, -14].forEach(dy => { const sc = screwHead(2.0, tinned); sc.position.set(tx, y0 + dy, -96.6); low.add(sc); });
+      if (i % 2 === 0) {
+        const wc = wireCols[i % 4], w = AKT.tube([[tx, y0 - 25, -110], [tx, y0 - 34, -104], [tx + 0.5, y0 - 60, -99], [tx + 1, y0 - 120, -101], [tx + 1.5, y0 - 200, -103]], 1.0, std(wc, 0.0, 0.45), { segments: 80, radial: 8, tension: 0.4 });
+        w.userData.noCast = true; low.add(w);
+      }
+    }
   })();
 
   /* ---- the door edge with the pilot-light strip, nearest the lens ---------------------- */
@@ -213,6 +278,7 @@ window.renderReady = (async () => {
     const y0 = dQ.y, y1 = dP.y + 20;
     const pan = new THREE.Mesh(new THREE.BoxGeometry(260, (y1 - y0) + 30, 6), std('#3E4A54', 0.2, 0.55));
     pan.position.set(dP.x + 120, (y0 + y1) / 2, 680); door.add(pan);
+    const panLip = new THREE.Mesh(new THREE.BoxGeometry(256, 3, 7), new THREE.MeshBasicMaterial({ color: C('#7E8A94') })); panLip.position.set(dP.x + 120, y1 + 15, 681); door.add(panLip);
     const cy = (y0 + y1) / 2 - 4;
     for (let i = 0; i < 4; i++) {
       const lx = dP.x + 22 + i * 30, lit = i === 1;
@@ -231,17 +297,22 @@ window.renderReady = (async () => {
     const s = new THREE.Shape(); const w = 30, h = 78, ch = 8;
     s.moveTo(-w / 2, -h); s.lineTo(w / 2, -h); s.lineTo(w / 2, -ch); s.lineTo(w / 2 - ch, 0); s.lineTo(-w / 2 + ch, 0); s.lineTo(-w / 2, -ch); s.lineTo(-w / 2, -h);
     const hole = new THREE.Path(); hole.absarc(0, -7, 2.4, 0, Math.PI * 2, true); s.holes.push(hole);
-    const geo = new THREE.ExtrudeGeometry(s, { depth: 0.5, bevelEnabled: false }); const card = new THREE.Mesh(geo, std('#C9B98F', 0, 0.92));
+    const geo = new THREE.ExtrudeGeometry(s, { depth: 1.6, bevelEnabled: false }); AKT.creaseNormals(geo, 40); const card = new THREE.Mesh(geo, std('#C9B98F', 0, 0.92));
     tagG.add(card); tagG.userData.card = card;
-    const eye = new THREE.Mesh(new THREE.TorusGeometry(3.4, 0.9, 10, 28), steelM); eye.position.set(0, -7, 0.6); tagG.add(eye);
+    const eye = new THREE.Mesh(new THREE.TorusGeometry(3.4, 0.9, 10, 28), steelM); eye.position.set(0, -7, 1.7); tagG.add(eye);
   })();
   const loop = AKT.tube([[cpuX + 4, 39, 22.6], [cpuX + 1, 50, 18], [cpuX - 1, 58, 12], [cpuX + 2, 62, 8]], 0.6, steelM, { segments: 40, radial: 6 }); AKT.add(R, loop);
 
   /* ---- light: the work lamp over the chassis, the deck's key, a front fill ------------- */
-  const lamp = new THREE.SpotLight(C('#FFF3E2'), 6.2, 0, 0.95, 0.85, 0);
+  const lamp = new THREE.SpotLight(C('#FFF3E2'), 78000, 0, 0.95, 0.8, 1.5);
   lamp.position.set(-40, 420, 300); lamp.target.position.set(10, -40, -100);
-  lamp.castShadow = true; lamp.shadow.mapSize.set(4096, 4096); lamp.shadow.camera.near = 80; lamp.shadow.camera.far = 2500; lamp.shadow.bias = -0.00015; lamp.shadow.normalBias = 0.4;
+  lamp.castShadow = true; lamp.shadow.mapSize.set(1024, 1024); lamp.shadow.radius = 14; lamp.shadow.blurSamples = 24; lamp.shadow.camera.near = 150; lamp.shadow.camera.far = 1600; lamp.shadow.bias = -0.0004; lamp.shadow.normalBias = 0.6;
   R.scene.add(lamp); R.scene.add(lamp.target);
+  /* a second, weaker lamp over the duct: the PVC reads grey, lit from above, its slots occluded */
+  const dl = new THREE.SpotLight(C('#FFF3E2'), 4.2, 0, 0.5, 0.85, 0);
+  dl.position.set(ductX0 + 120, ductY + 300, ductZ + 400); dl.target.position.set(ductX0 + 110, ductY - 10, ductZ);
+  dl.castShadow = false;
+  R.scene.add(dl); R.scene.add(dl.target);
   const key = new THREE.DirectionalLight(C('#E6EEF6'), 0.55); key.position.set(-700, 700, 700); R.scene.add(key);
   const fill = new THREE.DirectionalLight(C('#BFD4E6'), 0.14); fill.position.set(0, 0, 1000); R.scene.add(fill);
   R.scene.add(new THREE.HemisphereLight(C('#A9BCCD'), C('#0B1218'), 0.28));
@@ -254,13 +325,18 @@ window.renderReady = (async () => {
     m.position.set(6, -8, -139.6); m.renderOrder = 1; R.scene.add(m);
   })();
 
+  /* groups were added empty, so give every part its shadow flags now (wires excepted: a wire's
+   * cast on the plate far below reads as loose wires from nowhere) */
+  [chassis, duct, door, low].forEach(G => G.traverse(m => { if (m.isMesh) { m.castShadow = !m.userData.noCast; m.receiveShadow = true; } }));
   const shot = await AKT.snapshot(R);
   if (!shot.ok) { wire2d(); return true; }
 
   /* ---- the focus pull, five bands of camera distance ----------------------------------- */
   const fwd = new THREE.Vector3(); R.camera.getWorldDirection(fwd);
   const base = fwd.dot(cam);
-  const bands = [[1100, 6000], [960, 1100], [830, 960], [650, 830], [300, 650]];
+  /* eleven bands, finest where the wires run from the chassis into the duct, so the defocus grows
+   * in steps too small to see */
+  const bands = [[1100, 6000], [1045, 1100], [990, 1045], [935, 990], [880, 935], [825, 880], [770, 825], [715, 770], [650, 715], [520, 650], [300, 520]];
   R.renderer.setClearColor(0x000000, 0);
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   bands.forEach(([a, b], i) => {
@@ -277,7 +353,12 @@ window.renderReady = (async () => {
 
   /* the body's calm ground: the plate graded down under the measured text block */
   const bb = document.getElementById('body').getBoundingClientRect();
-  AKPOST.reserve(ctx, [[bb.left, bb.top, bb.width, bb.height]], { color: '#1E262D', feather: 26, strength: 0.88 });
+  (function plateShade() {   /* the plate falling into the lamp's lee: an elliptical grade, no edges */
+    ctx.save(); ctx.translate(bb.left + bb.width * 0.42, bb.top + bb.height * 0.56); ctx.scale(1, 0.62);
+    const r = bb.width * 0.98, gsh = ctx.createRadialGradient(0, 0, 0, 0, 0, r);
+    gsh.addColorStop(0, 'rgba(24,32,39,0.86)'); gsh.addColorStop(0.45, 'rgba(24,32,39,0.78)'); gsh.addColorStop(0.75, 'rgba(24,32,39,0.4)'); gsh.addColorStop(1, 'rgba(24,32,39,0)');
+    ctx.fillStyle = gsh; ctx.fillRect(-r, -r, 2 * r, 2 * r); ctx.restore();
+  })();
   const hb = document.getElementById('head').getBoundingClientRect();
   AKPOST.reserve(ctx, [[hb.left, hb.top, hb.width, hb.height]], { color: '#121B23', feather: 22, strength: 0.6 });
   AKPOST.reserve(ctx, [[80, 1282, 170, 20]], { color: '#1A2229', feather: 6, strength: 0.5 });
@@ -293,7 +374,7 @@ window.renderReady = (async () => {
 
   /* the tag's label, along the card */
   const card = tagG.userData.card; card.updateMatrixWorld(true);
-  const top = new THREE.Vector3(0, -16, 0.6).applyMatrix4(card.matrixWorld), bot = new THREE.Vector3(0, -74, 0.6).applyMatrix4(card.matrixWorld);
+  const top = new THREE.Vector3(0, -16, 1.7).applyMatrix4(card.matrixWorld), bot = new THREE.Vector3(0, -74, 1.7).applyMatrix4(card.matrixWorld);
   const pt = AKT.projectPoint(R, top.x, top.y, top.z), pb = AKT.projectPoint(R, bot.x, bot.y, bot.z);
   const ang = Math.atan2(pt.y - pb.y, pt.x - pb.x), tt = document.getElementById('tagtxt');
   const twd = tt.getBoundingClientRect().width, len = Math.hypot(pt.x - pb.x, pt.y - pb.y), st = (len - twd) / 2;

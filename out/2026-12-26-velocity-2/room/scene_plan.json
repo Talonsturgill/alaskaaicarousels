@@ -1,0 +1,626 @@
+{
+ "film_id": "2026-12-26-velocity-2",
+ "edition": "2026-12-26-velocity-2",
+ "fps": 30,
+ "planned_utc": "2026-12-27T07:45:00Z",
+ "proposition": "The farm bill signed December 23rd lets Alaska's land-grant university compete to host USDA research hubs, one focus of which is digital agriculture including AI, but it sets no dollar amount for the hubs and any money depends on Congress.",
+ "payoff_frame": "The Alaska map with the gold UAF marker on Fairbanks beside a dashed hub ring that stays unlit, a NO AWARD stamp beside it.",
+ "hook_question": "Does the farm bill send UAF money for AI farm research?",
+ "hook_answered_at_s": 26.95,
+ "voice": {
+  "sha256": "84f8b564797a8e1aa7a61efb295173a0f5a758276db0f798571530243cbd8ea2",
+  "timing": "out/2026-12-26-velocity-2/room/voice_timing.json",
+  "lead_s": 0.15,
+  "gap_s": 0.3
+ },
+ "stake": {
+  "words": "can compete",
+  "on_screen_s": 2.55,
+  "shot_id": "s1-a"
+ },
+ "protagonist": {
+  "cast_id": "uaf",
+  "named_in_line": "l1",
+  "objective": "Win the right to host a USDA research hub.",
+  "obstacle": "The law sets no dollar amount for the hubs; any money waits on Congress."
+ },
+ "cast": [
+  {
+   "cast_id": "uaf",
+   "role": "Alaska's land-grant university, drawn as a gold UAF marker that acts on the map and the timeline",
+   "named_in_line": "l1",
+   "named_words": "UAF"
+  }
+ ],
+ "beats": [
+  {
+   "beat_id": "b1",
+   "summary": "UAF can compete to host a farm research hub, as one of the 1862 schools the law lets host, and digital farming with AI is one focus.",
+   "link_to_next": "BUT",
+   "lines": [
+    {
+     "line_id": "l1",
+     "text": "December 23rd UAF can compete to host new farm research hubs under the farm bill.",
+     "start_s": 0.15,
+     "end_s": 5.4,
+     "accent_word": "compete",
+     "accent_word_s": 1.725,
+     "claim_ids": [
+      "C01",
+      "C09",
+      "C10",
+      "C12"
+     ],
+     "shots": [
+      {
+       "shot_id": "s1-a",
+       "start_s": 0.0,
+       "duration_s": 3.6,
+       "purpose": "Opens on Alaska with the law's date stamped and UAF dropped on Fairbanks.",
+       "what_the_viewer_sees": "A coded Alaska map on a night desk, Fairbanks plotted from the gazetteer, a SIGNED DEC 23 stamp, a gold UAF marker dropping on Fairbanks and a dashed hub ring tracing around it, unlit.",
+       "what_it_adds_beyond_the_words": "The school sits in Fairbanks, and the hub it can compete for is only an outline.",
+       "action": {
+        "who": "dashed hub ring",
+        "verb": "traces around the Fairbanks pin, unlit",
+        "peak_s": 1.817,
+        "peak_word": "compete"
+       },
+       "characters": [
+        {
+         "cast_id": "uaf",
+         "objective": "Win the right to host a USDA research hub.",
+         "obstacle": "The law sets no dollar amount for the hubs; any money waits on Congress.",
+         "acts_on_words": "UAF",
+         "verb": "drops onto Fairbanks",
+         "peak_s": 1.15,
+         "entrance": "E3",
+         "entrance_why": "It lands from above on its own name."
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "stamp-date",
+         "carries_words": "December 23rd",
+         "text_on_screen": "SIGNED DEC 23",
+         "at_s": 0.917
+        },
+        {
+         "id": "lbl-stake",
+         "carries_words": "can compete",
+         "text_on_screen": "CAN COMPETE",
+         "at_s": 2.55
+        }
+       ],
+       "camera": {
+        "angle": "wide",
+        "move": "slow push in",
+        "motivated_by": "The push closes on Fairbanks, where the story's school is.",
+        "easing": "ease in out"
+       },
+       "carry_into_next_cut": "The dashed hub ring carries into the law's hub section.",
+       "transition": "cut",
+       "sound": [
+        {
+         "type": "sfx",
+         "what": "rubber stamp on the map",
+         "at_s": 0.917,
+         "why": "The signing date is the first hard fact.",
+         "kind": "stamp",
+         "gain_db": -32
+        }
+       ],
+       "caption_chunk": "Fairbanks, Alaska",
+       "framing": "wide",
+       "scene": "v2",
+       "hold": "The map holds while three marks land on their words; the hub ring stays dark."
+      },
+      {
+       "shot_id": "s1-b",
+       "start_s": 3.6,
+       "duration_s": 2.6333,
+       "purpose": "Shows the hubs are written into the farm bill itself.",
+       "what_the_viewer_sees": "An enrolled bill page in close insert, the section heading RESEARCH INNOVATION HUB underlined by a gold pen stroke, the act's title band at the foot.",
+       "what_it_adds_beyond_the_words": "The hubs are a numbered section of a signed act, Sec. 7211.",
+       "action": {
+        "who": "gold pen stroke",
+        "verb": "underlines the hub section heading",
+        "peak_s": 3.783,
+        "peak_word": "hubs"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "lbl-sec",
+         "carries_words": "farm bill",
+         "text_on_screen": "SEC. 7211",
+         "at_s": 4.75
+        }
+       ],
+       "camera": {
+        "angle": "insert",
+        "move": "push in",
+        "motivated_by": "The pen draws the eye to the hub section.",
+        "easing": "ease in out"
+       },
+       "carry_into_next_cut": "The page tilts into an extreme close on the eligibility line.",
+       "transition": "cut on action",
+       "sound": [
+        {
+         "type": "sfx",
+         "what": "pen scratch on paper",
+         "at_s": 3.783,
+         "why": "The pen stroke marks the hub section.",
+         "kind": "paper",
+         "gain_db": -32
+        }
+       ],
+       "caption_chunk": "Farm, Food and National Security Act",
+       "framing": "insert",
+       "scene": "v2"
+      }
+     ]
+    },
+    {
+     "line_id": "l2",
+     "text": "The law lets 1862 land grant schools host hubs and UAF ties its roots to that year.",
+     "start_s": 5.7,
+     "end_s": 12.35,
+     "accent_word": "roots",
+     "accent_word_s": 11.02,
+     "claim_ids": [
+      "C10",
+      "C16"
+     ],
+     "shots": [
+      {
+       "shot_id": "s2-a",
+       "start_s": 6.2333,
+       "duration_s": 1.3,
+       "purpose": "Shows the law's own words naming 1862 Institutions as eligible hosts.",
+       "what_the_viewer_sees": "An extreme close on the law's sentence: institutions eligible to host or co-host a research innovation hub include, then 1862 Institutions swept by a gold highlighter.",
+       "what_it_adds_beyond_the_words": "The law's word is include: 1862 schools are one class of eligible hosts among others.",
+       "action": {
+        "who": "gold highlighter",
+        "verb": "sweeps across 1862 Institutions",
+        "peak_s": 6.633,
+        "peak_word": "1862"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "txt-law",
+         "carries_words": "land grant schools host hubs",
+         "text_on_screen": "1862 Institutions"
+        }
+       ],
+       "camera": {
+        "angle": "close",
+        "move": "track along the line",
+        "motivated_by": "The track follows the reading of the law's line.",
+        "easing": "ease in out"
+       },
+       "carry_into_next_cut": "The highlighted 1862 carries onto the timeline's first node.",
+       "transition": "J cut under the voice",
+       "sound": [],
+       "caption_chunk": "Eligible hosts include",
+       "framing": "extreme close",
+       "scene": "v2"
+      },
+      {
+       "shot_id": "s2-b",
+       "start_s": 7.5333,
+       "duration_s": 5.3,
+       "purpose": "Draws UAF's own claim to the 1862 Morrill Act as a root reaching back on a timeline.",
+       "what_the_viewer_sees": "A timeline from an 1862 node to today's farm bill; the gold UAF marker sits at today and drives a root line back along the years to the 1862 node.",
+       "what_it_adds_beyond_the_words": "The tie runs through the Morrill Act, and it is UAF's own account.",
+       "action": {
+        "who": "UAF marker",
+        "verb": "drives a root line back to the 1862 node",
+        "peak_s": 11.133,
+        "peak_word": "roots"
+       },
+       "characters": [
+        {
+         "cast_id": "uaf",
+         "objective": "Win the right to host a USDA research hub.",
+         "obstacle": "The law sets no dollar amount for the hubs; any money waits on Congress.",
+         "acts_on_words": "roots",
+         "verb": "drives a root line back to 1862",
+         "peak_s": 11.133,
+         "entrance": "E2",
+         "entrance_why": "The marker walks in from today's end of the line."
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "lbl-morrill",
+         "carries_words": "land grant",
+         "text_on_screen": "MORRILL ACT, 1862",
+         "at_s": 8.3
+        },
+        {
+         "id": "lbl-uaf",
+         "carries_words": "UAF",
+         "text_on_screen": "UAF",
+         "at_s": 10.3
+        },
+        {
+         "id": "lbl-own",
+         "carries_words": "that year",
+         "text_on_screen": "UAF'S OWN ACCOUNT",
+         "at_s": 11.967
+        }
+       ],
+       "camera": {
+        "angle": "wide",
+        "move": "truck left",
+        "motivated_by": "The truck follows the root line back in time.",
+        "easing": "ease in out"
+       },
+       "carry_into_next_cut": "The root line fades as the focus areas fan out.",
+       "transition": "cut",
+       "sound": [],
+       "caption_chunk": "Morrill Act roots",
+       "framing": "medium wide",
+       "scene": "v2",
+       "hold": "The timeline holds while the root line travels the full span of years."
+      }
+     ]
+    },
+    {
+     "line_id": "l3",
+     "text": "Digital farming is one focus for the hubs and it takes in AI and remote sensing.",
+     "start_s": 12.65,
+     "end_s": 17.42,
+     "accent_word": "AI",
+     "accent_word_s": 16.176,
+     "claim_ids": [
+      "C11"
+     ],
+     "shots": [
+      {
+       "shot_id": "s3-a",
+       "start_s": 12.8333,
+       "duration_s": 1.3,
+       "purpose": "Shows digital farming as one card among several hub focus areas.",
+       "what_the_viewer_sees": "A fan of focus area cards on the desk, most left blank and dim, one card marked DIGITAL AGRICULTURE lifting out of the fan.",
+       "what_it_adds_beyond_the_words": "It is one category among several in the law, not every hub's job.",
+       "action": {
+        "who": "digital agriculture card",
+        "verb": "lifts out of the fan of focus areas",
+        "peak_s": 13.817,
+        "peak_word": "one"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "card-dig",
+         "carries_words": "Digital farming",
+         "text_on_screen": "DIGITAL AGRICULTURE"
+        }
+       ],
+       "camera": {
+        "angle": "medium",
+        "move": "push in",
+        "motivated_by": "The push follows the card that lifts.",
+        "easing": "ease in out"
+       },
+       "carry_into_next_cut": "The lifted card turns into the overhead field it names.",
+       "transition": "J cut under the voice",
+       "sound": [],
+       "caption_chunk": "One of several focus areas",
+       "framing": "medium",
+       "scene": "v2"
+      },
+      {
+       "shot_id": "s3-b",
+       "start_s": 14.1333,
+       "duration_s": 3.9667,
+       "purpose": "Draws what the category covers: an AI grid reading field rows, a satellite pass sensing from above.",
+       "what_the_viewer_sees": "An overhead illustration of generic crop rows; a teal AI grid classifies the rows cell by cell, then a satellite pass sweeps a sensing band across them.",
+       "what_it_adds_beyond_the_words": "AI and remote sensing are the tools named in the category; the field is an illustration, not an Alaska farm.",
+       "action": {
+        "who": "teal AI grid",
+        "verb": "classifies the field rows cell by cell",
+        "peak_s": 16.15,
+        "peak_word": "AI"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "lbl-sat",
+         "carries_words": "remote sensing",
+         "text_on_screen": "SATELLITE PASS",
+         "at_s": 16.883
+        },
+        {
+         "id": "lbl-cat",
+         "carries_words": "takes in",
+         "text_on_screen": "THE CATEGORY, ILLUSTRATED"
+        }
+       ],
+       "camera": {
+        "angle": "overhead",
+        "move": "slow crane down",
+        "motivated_by": "The crane down meets the scan line at the field.",
+        "easing": "ease in out"
+       },
+       "carry_into_next_cut": "The grid's blank cells become the blank dollar field.",
+       "transition": "cut",
+       "sound": [],
+       "caption_chunk": "AI plus remote sensing",
+       "framing": "overhead",
+       "scene": "v2",
+       "hold": "Overhead hold while the grid reads the rows."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat_id": "b2",
+   "summary": "But the law sets no dollar amount for hubs, and any money depends on Congress.",
+   "link_to_next": "THEREFORE",
+   "lines": [
+    {
+     "line_id": "l4",
+     "text": "But the law sets no dollar amount for hubs and any money depends on Congress.",
+     "start_s": 17.72,
+     "end_s": 22.35,
+     "accent_word": "no",
+     "accent_word_s": 18.602,
+     "claim_ids": [
+      "C09",
+      "C12"
+     ],
+     "shots": [
+      {
+       "shot_id": "s4-a",
+       "start_s": 18.1,
+       "duration_s": 1.3333,
+       "purpose": "Shows the law's hub funding line has no dollar figure.",
+       "what_the_viewer_sees": "An insert on a funding ledger line for the hubs: a dollar sign, a long blank field and a cursor that blinks out with no figure typed.",
+       "what_it_adds_beyond_the_words": "The section carries no figure at all, not a small one.",
+       "action": {
+        "who": "ledger cursor",
+        "verb": "blinks out on a blank dollar field",
+        "peak_s": 18.587,
+        "peak_word": "no"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "lbl-line",
+         "carries_words": "for hubs",
+         "text_on_screen": "HUB FUNDING LINE"
+        }
+       ],
+       "camera": {
+        "angle": "insert",
+        "move": "hold",
+        "motivated_by": "The hold lets the blank field read.",
+        "easing": "ease in out"
+       },
+       "carry_into_next_cut": "The blank field slides up into the pipe that feeds it.",
+       "transition": "J cut under the voice",
+       "sound": [
+        {
+         "type": "sfx",
+         "what": "cursor tick on the blank field",
+         "at_s": 18.587,
+         "why": "The blank field is the turn.",
+         "kind": "tick",
+         "gain_db": -32
+        }
+       ],
+       "caption_chunk": "Amount left blank",
+       "framing": "insert",
+       "scene": "v2"
+      },
+      {
+       "shot_id": "s4-b",
+       "start_s": 19.4333,
+       "duration_s": 3.9667,
+       "purpose": "Puts the condition on screen in the law's own words: money flows only if Congress appropriates.",
+       "what_the_viewer_sees": "A pipe from a box marked CONGRESS down to the dashed hub ring, its gold valve shut; the law's words SUBJECT TO THE AVAILABILITY OF APPROPRIATIONS tagged on the valve.",
+       "what_it_adds_beyond_the_words": "The law's own clause is subject to the availability of appropriations; nothing flows yet.",
+       "action": {
+        "who": "gold valve",
+        "verb": "holds the flow shut below Congress",
+        "peak_s": 21.853,
+        "peak_word": "Congress"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "lbl-quote",
+         "carries_words": "depends on Congress",
+         "text_on_screen": "Subject to the availability of appropriations",
+         "at_s": 21.22
+        },
+        {
+         "id": "box-congress",
+         "carries_words": "Congress",
+         "text_on_screen": "CONGRESS"
+        }
+       ],
+       "camera": {
+        "angle": "medium",
+        "move": "tilt up",
+        "motivated_by": "The tilt follows the pipe up to Congress.",
+        "easing": "ease in out"
+       },
+       "carry_into_next_cut": "The dashed hub ring at the pipe's end carries back to the map.",
+       "transition": "cut on action",
+       "sound": [],
+       "caption_chunk": "The law's own words",
+       "framing": "medium",
+       "scene": "v2",
+       "hold": "The valve holds shut while the condition reads."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "beat_id": "b3",
+   "summary": "So for now Alaska's school can only compete for a hub, with no award.",
+   "link_to_next": "END",
+   "lines": [
+    {
+     "line_id": "l5",
+     "text": "So for now Alaska's school can only compete for a hub and there is no award.",
+     "start_s": 23.05,
+     "end_s": 27.44,
+     "accent_word": "award",
+     "accent_word_s": 27.022,
+     "claim_ids": [
+      "C10",
+      "C12"
+     ],
+     "shots": [
+      {
+       "shot_id": "s5-a",
+       "start_s": 23.4,
+       "duration_s": 5.37,
+       "purpose": "Lands the answer on the frame 0 map: UAF can only compete, the hub ring stays dark, no award.",
+       "what_the_viewer_sees": "The frame 0 Alaska map: the gold UAF marker on Fairbanks steps up to the dashed hub ring, the ring stays unlit, a NO AWARD stamp presses beside it, then the marks settle to the opening frame.",
+       "what_it_adds_beyond_the_words": "Eligible is not funded: the ring is still an outline, and Fairbanks has nothing lit.",
+       "action": {
+        "who": "NO AWARD stamp",
+        "verb": "presses beside the unlit hub ring",
+        "peak_s": 26.95,
+        "peak_word": "award"
+       },
+       "characters": [
+        {
+         "cast_id": "uaf",
+         "objective": "Win the right to host a USDA research hub.",
+         "obstacle": "The law sets no dollar amount for the hubs; any money waits on Congress.",
+         "acts_on_words": "compete",
+         "verb": "steps up to the dashed hub ring",
+         "peak_s": 25.017,
+         "entrance": "E1",
+         "entrance_why": "The marker is already on Fairbanks from frame 0's map."
+        }
+       ],
+       "props_and_labels": [
+        {
+         "id": "stamp-none",
+         "carries_words": "no award",
+         "text_on_screen": "NO AWARD"
+        }
+       ],
+       "camera": {
+        "angle": "wide",
+        "move": "hold",
+        "motivated_by": "The payoff holds still on the answer.",
+        "easing": "ease in out"
+       },
+       "carry_into_next_cut": "The stamp lifts and the marks settle into frame 0's map, so the film loops.",
+       "transition": "cut",
+       "sound": [
+        {
+         "type": "sfx",
+         "what": "soft stamp beside the ring",
+         "at_s": 26.95,
+         "why": "The answer lands as a stamp.",
+         "kind": "stamp",
+         "gain_db": -32
+        }
+       ],
+       "caption_chunk": "Eligible, not funded",
+       "framing": "wide",
+       "scene": "v2",
+       "hold": "payoff: the unlit hub ring and the UAF marker hold from compete to the last frame, no camera move after award."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "music": {
+  "track_id": "deadman_digi_hartatak_drummo",
+  "in_at_frame": 0,
+  "ending": "The track's real ending lands on the last frame.",
+  "edits_on_downbeats": true,
+  "real_ending": true,
+  "bpm": 90.9,
+  "skip_s": 126.67,
+  "fade_s": 0.12,
+  "drop_at_s": null,
+  "beats": [
+   0.29,
+   0.95,
+   1.61,
+   2.27,
+   2.93,
+   3.59,
+   4.25,
+   4.91,
+   5.57,
+   6.23,
+   6.89,
+   7.55,
+   8.21,
+   8.87,
+   9.53,
+   10.19,
+   10.85,
+   11.51,
+   12.17,
+   12.83,
+   13.49,
+   14.15,
+   14.81,
+   15.47,
+   16.13,
+   16.79,
+   17.45,
+   18.11,
+   18.77,
+   19.43,
+   20.09,
+   20.75,
+   21.41,
+   22.07,
+   22.73,
+   23.39,
+   24.05,
+   24.71,
+   25.37,
+   26.03,
+   26.69,
+   27.35,
+   28.01,
+   28.67
+  ],
+  "downbeats": [
+   0.29,
+   2.93,
+   5.57,
+   8.21,
+   10.85,
+   13.49,
+   16.13,
+   18.77,
+   21.41,
+   24.05,
+   26.69
+  ]
+ },
+ "ending": {
+  "last_line_id": "l5",
+  "loops_to_frame_0": "The Alaska map settles back to frame 0: Fairbanks pin, dashed hub ring unlit, the UAF marker lifting off as at the start."
+ },
+ "length_s": 28.77,
+ "key_idea_metaphors": {
+  "candidates": [
+   "An unlit dashed hub ring beside Fairbanks on a coded Alaska map (chosen: it is the law's hub, plotted where the school is, and it stays dark)",
+   "A starting line with no prize at the finish (rejected: a race implies a set contest and a prize amount)",
+   "An empty trophy pedestal (rejected: generic, and an award metaphor the law does not make)"
+  ],
+  "chosen": 0
+ },
+ "notes": "Weighed three metaphors; chose the unlit hub ring. Beats grouped as setup, BUT, THEREFORE for the plan (the room's five beats map to the five lines). No Sec. 7207 grant on screen. No hub lit or built, no money arrow reaching Alaska. The field in s3-b is a labelled illustration of the category, not an Alaska farm. Fairbanks plotted from the gazetteer through akProject. Line 5's last word is shown as NO AWARD."
+}

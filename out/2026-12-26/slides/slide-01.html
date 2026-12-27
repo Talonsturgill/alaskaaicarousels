@@ -10,7 +10,7 @@ canvas#art{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:1}
 #count{right:80px;top:70px;font-size:28px;line-height:28px;color:#8C99A3;text-align:right}
 #site{left:80px;top:1282px;font-size:20px;line-height:20px;color:#46545F}
 #hook{left:72px;top:80px;width:780px;height:250px;font-family:"Unbounded",sans-serif;font-weight:600;font-size:240px;line-height:1.0;letter-spacing:-0.02em;color:#F4F8FF;font-variant-numeric:tabular-nums lining-nums;white-space:nowrap}
-#deck{left:80px;top:350px;width:900px;font-family:"Manrope",sans-serif;font-weight:500;font-size:38px;line-height:1.3;color:#F4F8FF}
+#deck{left:80px;top:350px;width:845px;font-family:"Manrope",sans-serif;font-weight:500;font-size:38px;line-height:1.3;color:#F4F8FF}
 #stamp{left:80px;top:1132px;width:228px;font-family:"Manrope",sans-serif;font-weight:650;font-size:20px;line-height:1.25;letter-spacing:0.08em;text-transform:uppercase;color:#8C99A3}
 #tagtxt{font-family:"Manrope",sans-serif;font-weight:700;font-size:16px;line-height:16px;letter-spacing:0.06em;color:#2A2A24;transform-origin:0 0;white-space:nowrap}
 </style></head>
@@ -51,6 +51,8 @@ window.renderReady = (async () => {
   /* the studio's ceiling softbox belongs over the panel (screen up, -z), not behind the camera */
   R.scene.environmentRotation.set(-Math.PI / 2, 0, 0);
   const M = V.materials();
+  /* the grille housing at the palette's steel, not the environment's blue */
+  M.grille.color.set('#7A7E82'); M.grille.envMapIntensity = 0.9;
   V.lights(R, { key: 2.4, target: [100, 0, 300], ambient: 0.4 });
   V.face(R, M);
   const W = (sx, sy) => view.toWorld(sx, sy);
@@ -62,12 +64,16 @@ window.renderReady = (async () => {
   const btn = [820, 900, 980].map((sx, i) => { const p = W(sx, 1238);
     return V.button(R, M, { x: p[0], z: p[1], r: 24, cap: 17, proud: 18, mat: i === 0 ? M.capTest : M.cap }); });
   /* the sloped desk hinged at y 1262 */
-  V.desk(R, M, { zHinge: W(0, 1262)[1], len: 400 });
+  /* the desk's box UV runs its canvas top at the hinge, so the 88 px the frame
+   * shows are the FIRST quarter of the canvas: the ramp is laid there. A contact pool where the
+   * console foot meets it, the lit nosing band just below, then lit to lee down the frame. */
+  V.desk(R, M, { zHinge: W(0, 1262)[1], len: 400, mat: M.desk([[0, 'rgba(4,8,12,0.75)'], [0.01, 'rgba(10,16,22,0.5)'],
+    [0.022, 'rgba(126,142,156,0.5)'], [0.04, 'rgba(96,112,126,0.38)'], [0.075, 'rgba(14,20,26,0.66)'], [0.24, 'rgba(6,10,14,0.8)'], [1, 'rgba(6,10,14,0.8)']]) });
+  /* an access cover on the console face left of the bezel, so the left third has hardware */
+  { const a = W(84, 716), b = W(292, 1086); V.plate(R, M, { x0: a[0], z0: a[1], x1: b[0], z1: b[1], inset: 15, louvres: { n: 9, at: 0.56, pitch: 15 } }); }
   /* the PROPOSED tag on its wire to the TEST collar */
   const tc = W(706, 1240), an = W(797, 1243);
   const tag = V.tag(R, M, { x: tc[0], z: tc[1], w: 150, h: 40, angle: -0.035, lift: 5, anchor: [an[0], 7, an[1]] });
-  /* the 27 gold windows warm their own bezel: one short-throw spill over the gold block */
-  const gs = W(640, 600); V.spill(R, { color: '#FFC27A', i: 260, x: gs[0], y: 70, z: gs[1], dist: 560 });
 
   /* contact: the bezel and each button meet the face; the shadow is read off their shape */
   AKT.contactShadow(R, pan.bezel, { y: 0, height: 26, blur: 3.0, darkness: 1.25, opacity: 0.8 });
@@ -78,13 +84,19 @@ window.renderReady = (async () => {
   if (!snap.ok) { flat(); return finish(null); }
   cx.setTransform(2, 0, 0, 2, 0, 0);
 
-  /* the site fixture sits on a 6 px feathered knockout of the desk beneath it */
-  AKPOST.reserve(cx, [[80, 1282, 170, 20]], { color: '#1A252E', feather: 6, strength: 0.45 });
-  AKPOST.grade(cx, { w: 1080, h: 1350, exposure: 0.0, saturation: 1.0, contrast: 1.06, lift: [0.006, 0.010, 0.016],
-    gain: [1.0, 1.0, 1.01], vignette: 0.16, bloom: { threshold: 0.8, strength: 0.2, radius: 6 },
-    grain: { amount: 0.04, size: 1, seed: SEED }, dither: true });
-  AKPOST.holdInk(cx, { hex: '#FFC72C', rect: [330, 505, 690, 300] });
-
+  /* the 27 gold windows warm their own top rail: a 2D pool, since a point light over the
+   * glass printed its own reflection as a hotspot between rows 1 and 2 */
+  cx.save(); cx.beginPath(); cx.rect(321, 496, 708, 25); cx.clip(); cx.globalCompositeOperation = 'screen';
+  { const gp = cx.createRadialGradient(675, 512, 0, 675, 512, 380); gp.addColorStop(0, 'rgba(255,190,90,0.16)'); gp.addColorStop(1, 'rgba(255,190,90,0)');
+    cx.fillStyle = gp; cx.fillRect(321, 496, 708, 25); }
+  cx.restore();
+  /* the overhead-left key falls off across the console face: lit upper left, deeper low right,
+   * kept off the panel's own glass */
+  cx.save(); cx.beginPath(); cx.rect(0, 0, 1080, 1262); cx.rect(1029, 496, -708, 709); cx.clip('evenodd');
+  cx.globalCompositeOperation = 'multiply';
+  { const fg = cx.createLinearGradient(0, 380, 700, 1262); fg.addColorStop(0, 'rgb(255,255,255)'); fg.addColorStop(1, 'rgb(176,184,192)');
+    cx.fillStyle = fg; cx.fillRect(0, 0, 1080, 1262); }
+  cx.restore();
   /* the tag's DOM label, laid on the card through the same projection */
   const c0 = AKT.projectPoint(R, ...tag.corners[0]), c1 = AKT.projectPoint(R, ...tag.corners[1]), c3 = AKT.projectPoint(R, ...tag.corners[3]);
   const ang = Math.atan2(c1.y - c0.y, c1.x - c0.x);

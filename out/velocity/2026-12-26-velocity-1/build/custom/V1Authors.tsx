@@ -30,25 +30,25 @@ const V1Authors: React.FC<Props> = ({film, shot, frame: f}) => {
   const step = ramp(f, two - sec(0.12), 0.25, EASE.decel);
   const seven = ramp(f, at(film, 'l2', 'seven') - sec(0.12), 0.25);
   const zoom = lerp(1.04, 1.0, EASE.inOut(clamp01((f - shot.from) / Math.max(1, shot.dur))));
-  const pts = RING(540, 730, 230);
+  const pts = RING(540, 760, 215);
   return (
     <Frame>
       <Board f={f} tint="#152a33" />
-      <g transform={camT(zoom, 540, 700)}>
-        <text x={540} y={330} fontFamily={SERIF} fontSize={32} fill={PAPER} textAnchor="middle" opacity={0.88}>Multimodal and Multiscale Spatiotemporal</text>
-        <text x={540} y={371} fontFamily={SERIF} fontSize={32} fill={PAPER} textAnchor="middle" opacity={0.88}>Semantic Search and Recommendation</text>
-        <text x={540} y={412} fontFamily={SERIF} fontSize={32} fill={PAPER} textAnchor="middle" opacity={0.88}>with AI Foundation Models</text>
-        <line x1={240} y1={432} x2={840} y2={432} stroke={DIM} strokeWidth={2} opacity={0.6} />
+      <g transform={camT(zoom, 540, 340)}>
+        {['Multimodal and Multiscale', 'Spatiotemporal Semantic', 'Search and Recommendation', 'with AI Foundation Models'].map((t, i) => (
+          <text key={i} x={540} y={238 + i * 58} fontFamily={SERIF} fontSize={50} fill={PAPER} textAnchor="middle" opacity={0.92}>{t}</text>
+        ))}
+        <line x1={240} y1={440} x2={840} y2={440} stroke={DIM} strokeWidth={2} opacity={0.6} />
         {pts.map(([x, y], i) => {
           const isAk = ALASKA_PAIR.includes(i);
           const bob = Math.sin(f / 18 + i * 1.3) * 6;
-          const ox = isAk ? lerp(0, (x - 540) * 0.45, step) : 0;
-          const oy = isAk ? lerp(0, (y - 730) * 0.45, step) : 0;
+          const ox = isAk ? lerp(0, (x - 540) * 0.35, step) : 0;
+          const oy = isAk ? lerp(0, (y - 760) * 0.35, step) : 0;
           return <Token key={i} x={x + ox} y={y + oy + bob} s={isAk ? lerp(1, 1.18, step) : 1} color={isAk ? (step > 0.05 ? AMBER : DIM) : DIM} />;
         })}
         <g opacity={seven}>
-          <text x={540} y={765} fontFamily={MONO} fontSize={120} fontWeight={800} fill={PAPER} textAnchor="middle">7</text>
-          <text x={540} y={820} fontFamily={MONO} fontSize={40} fontWeight={700} fill={PAPER} textAnchor="middle" letterSpacing={3}>AUTHORS</text>
+          <text x={540} y={790} fontFamily={MONO} fontSize={120} fontWeight={800} fill={PAPER} textAnchor="middle">7</text>
+          <text x={540} y={850} fontFamily={MONO} fontSize={52} fontWeight={700} fill={PAPER} textAnchor="middle" letterSpacing={0}>AUTHORS</text>
         </g>
       </g>
     </Frame>

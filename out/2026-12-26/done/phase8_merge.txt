@@ -1,0 +1,8 @@
+STATUS: SPAWN 8 step 3 pixel round 2 (review room open, 6.7 percent, round stops at 7)
+SPAWN: pixel-critic out/2026-12-26/briefs/8-3-pixel-critic-1.md (01, 02, 07 -> reviews/pixel-r2-critic-1.json)
+SPAWN: pixel-critic out/2026-12-26/briefs/8-3-pixel-critic-2.md (03, 05 -> reviews/pixel-r2-critic-2.json)
+SPAWN: pixel-critic out/2026-12-26/briefs/8-3-pixel-critic-3.md (04, 06 -> reviews/pixel-r2-critic-3.json)
+LATER: flow-critic out/2026-12-26/briefs/8-5-flow-critic-1.md (after round 2 fixes + re-assemble + tonal_flow.txt refresh; returns JSON for flow_review.json)
+Merge work: 04 and 06 re-rendered --only-exact; all 7 viewed full size, text and art intact. Storyboard BUILD RECONCILIATION has 03, 05, 01/02/07 and 04/06 re-render lines.
+Gates: qa.py WARN 0 fails 28 warns; caption_check --ledger --deck-summary --copy PASS 883 chars hook 100; plan_drift PASS; copy_sync PASS; tonal_arc PASS (03 peak 36.7 L*, 07 darkest 11.2, span 25.5); bespoke PASS 0.053; assemble re-run (was STALE FAIL) PASS; gate_status --sync: only FAIL ship_gate (unscored).
+Logs: out/2026-12-26/p8/*_r2.txt. run_state revision_rounds 1.

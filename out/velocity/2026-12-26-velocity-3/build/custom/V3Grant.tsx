@@ -12,12 +12,12 @@ const V3Grant: React.FC<Props> = ({film, shot, frame: f}) => {
   const k = EASE.decel(clamp01((f - (land - sec(0.7))) / sec(0.7)));
   const x = lerp(880, 540, k), y = lerp(330, 700, k), rot = lerp(24, -4, k);
   const glow = f >= land ? clamp01((f - land) / sec(0.25)) : 0;
-  const lab = ramp(f, at(film, 'l1', 'AI') - sec(0.12), 0.25);
+  const lab = ramp(f, at(film, 'l1', 'union') - sec(0.12), 0.25);
   const t = clamp01((f - shot.from) / Math.max(1, shot.dur));
   const bob = Math.sin(f / 5) * 6 * (1 - k);
   return (
     <Frame>
-      <Desk f={f} tint="#22305a" />
+      <Desk f={f} tint="#185450" />
       <g transform={camT(lerp(1.0, 1.05, EASE.inOut(t)), 540, 800)}>
         <rect x={0} y={1000} width={1080} height={8} fill={PAPER} opacity={0.15} />
         <Branch x={540} y={1000} s={2.6} glow={glow} />

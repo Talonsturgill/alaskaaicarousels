@@ -1,7 +1,7 @@
 [
  {
   "at_s": 0.978,
-  "what": "relay click as the last gold window lights",
+  "what": "relay click as the light wave reaches the 27th window",
   "kind": "tick",
   "gain_db": -26.0
  },
@@ -18,8 +18,14 @@
   "gain_db": -26.0
  },
  {
-  "at_s": 9.666,
-  "what": "ink stamp thump",
+  "at_s": 15.347,
+  "what": "press stamp thump",
+  "kind": "stamp",
+  "gain_db": -26.0
+ },
+ {
+  "at_s": 20.722,
+  "what": "press stamp thump on the tag",
   "kind": "stamp",
   "gain_db": -26.0
  },

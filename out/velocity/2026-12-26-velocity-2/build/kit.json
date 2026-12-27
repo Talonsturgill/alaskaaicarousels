@@ -1,0 +1,140 @@
+{
+ "scenes": {
+  "v2": {
+   "set": "office",
+   "set_args": {},
+   "actors": [],
+   "props": [
+    {
+     "id": "mk",
+     "type": "chip",
+     "x": -4000,
+     "y": -4000,
+     "args": {
+      "text": "mark"
+     }
+    }
+   ],
+   "events": [
+    {
+     "prop": "mk",
+     "act": "show",
+     "at": {
+      "line": "l1",
+      "word": "compete"
+     }
+    },
+    {
+     "prop": "mk",
+     "act": "show",
+     "at": {
+      "line": "l1",
+      "word": "hubs"
+     }
+    },
+    {
+     "prop": "mk",
+     "act": "show",
+     "at": {
+      "line": "l2",
+      "word": "1862"
+     }
+    },
+    {
+     "prop": "mk",
+     "act": "show",
+     "at": {
+      "line": "l2",
+      "word": "roots"
+     }
+    },
+    {
+     "prop": "mk",
+     "act": "show",
+     "at": {
+      "line": "l3",
+      "word": "one"
+     }
+    },
+    {
+     "prop": "mk",
+     "act": "show",
+     "at": {
+      "line": "l3",
+      "word": "AI"
+     }
+    },
+    {
+     "prop": "mk",
+     "act": "show",
+     "at": {
+      "line": "l4",
+      "word": "no"
+     }
+    },
+    {
+     "prop": "mk",
+     "act": "show",
+     "at": {
+      "line": "l4",
+      "word": "Congress"
+     }
+    },
+    {
+     "prop": "mk",
+     "act": "show",
+     "at": {
+      "line": "l5",
+      "word": "award"
+     }
+    }
+   ]
+  }
+ },
+ "shots": {
+  "s1-a": {
+   "scene": "v2",
+   "component": "V2Map"
+  },
+  "s1-b": {
+   "scene": "v2",
+   "component": "V2Bill"
+  },
+  "s2-a": {
+   "scene": "v2",
+   "component": "V2Text"
+  },
+  "s2-b": {
+   "scene": "v2",
+   "component": "V2Roots"
+  },
+  "s3-a": {
+   "scene": "v2",
+   "component": "V2Focus"
+  },
+  "s3-b": {
+   "scene": "v2",
+   "component": "V2Scan"
+  },
+  "s4-a": {
+   "scene": "v2",
+   "component": "V2Purse"
+  },
+  "s4-b": {
+   "scene": "v2",
+   "component": "V2Valve"
+  },
+  "s5-a": {
+   "scene": "v2",
+   "component": "V2Map"
+  }
+ },
+ "captions": true,
+ "tag": "ILLUSTRATION",
+ "grade": {
+  "warmth": 0.05,
+  "vignette": 0.45,
+  "grain": 0.05,
+  "bloom": 0.3
+ }
+}

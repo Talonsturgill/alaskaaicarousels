@@ -53,7 +53,8 @@ window.renderReady = (async () => {
       const M = V.materials();
       V.lights(R, { key: 2.6, target: [0, 0, 0], ambient: 0.4 });
       V.face(R, M);
-      const pan = V.panel(R, M, { cx: 0, cz: 0, cols: 10, rows: 10, pitch: 46, lens: 37, state: AKANN.states(100, {}), pad: 22, proud: 22 });
+      /* the halftone source wants the bezel's full lit-to-lee range, not the colour frames' warm tint */
+      const pan = V.panel(R, M, { cx: 0, cz: 0, cols: 10, rows: 10, pitch: 46, lens: 37, state: AKANN.states(100, {}), pad: 22, proud: 22, bezelTint: '#FFFFFF', bezelEnv: 1.0 });
       V.desk(R, M, { zHinge: view.toWorld(0, 1078)[1], len: 400 });
       AKT.contactShadow(R, pan.bezel, { y: 0, height: 24, blur: 3.0, darkness: 1.25, opacity: 0.8 });
       const snap = await AKT.snapshot(R);
@@ -79,19 +80,40 @@ window.renderReady = (async () => {
   const A = 35 * Math.PI / 180, ca = Math.cos(A), sa = Math.sin(A), cell = 7;
   /* levels: stretch the render's range so the bezel's lit face prints as full dots */
   const lo = 0.07, hi = ok ? 0.55 : 0.6;
+  /* the panel's own box: inside it the dots never fade into the wall's dark top, so the top
+   * rail (the face the overhead-left key lights hardest) prints its full lit row; inside the
+   * grid the steel plate keeps a fine floor screen, distinct from the #070D13 gaps */
+  const PB = panBox, gx0 = PB[0] + 24, gx1 = PB[0] + PB[2] - 24, gy0 = PB[1] + 24, gy1 = PB[1] + PB[3] - 24;
+  const DESK = 1078;
+  const sstep = (a, b, v) => { const t = Math.min(1, Math.max(0, (v - a) / (b - a))); return t * t * (3 - 2 * t); };
   cx.fillStyle = '#34414B';
   for (let v = -1400; v < 1400; v += cell) for (let u = -1400; u < 1600; u += cell) {
     const x = u * ca - v * sa + 540, y = u * sa + v * ca + 675;
     if (x < -4 || x > 1084 || y < 560 || y > 1354) continue;
     let t = Math.min(1, Math.max(0, (lum(Math.min(1079, Math.max(0, x)), Math.min(1349, Math.max(0, y))) - lo) / (hi - lo)));
-    t = Math.pow(t, 0.8);
-    const fade = Math.min(1, (y - 560) / 70);          // the dots rise out of the dark ground
-    const r = Math.sqrt(t) * cell * 0.56 * fade;
+    const inPanel = x >= PB[0] - 2 && x <= PB[0] + PB[2] + 2 && y >= PB[1] - 2 && y <= PB[1] + PB[3] + 2;
+    /* the tone curve: lifts the bezel's lit faces toward full dots, keeps the lee small */
+    t = Math.pow(t, inPanel ? 0.6 : 0.8);
+    if (y >= DESK - 2 && y < DESK + 6) t = Math.max(t, 0.78);                 // the lit nosing
+    else if (y >= DESK + 6) {
+      if (y < DESK + 16) t *= 0.35 + 0.65 * (y - DESK - 6) / 10;               // its shadow
+      /* the desk: lit upper left to lee lower right, deepest under the wordmark */
+      const s = Math.min(1, Math.max(0, ((x / 1080) + (y - DESK) / 272) / 2));
+      const d = Math.hypot(x - 230, (y - 1250) * 1.3);
+      t *= (1.08 - 0.36 * s) * (0.42 + 0.58 * sstep(60, 430, d));
+    }
+    const fade = inPanel ? 1 : Math.min(1, (y - 560) / 70);    // the wall's dots rise out of the dark ground
+    let r = Math.sqrt(Math.min(1, t)) * cell * 0.56 * fade;
+    if (x > gx0 && x < gx1 && y > gy0 && y < gy1) r = Math.max(r, 1.15);
     if (r < 0.35) continue;
     cx.beginPath(); cx.arc(x, y, r, 0, Math.PI * 2); cx.fill();
   }
   /* the wordmark sits on the desk's darkest field: hold the dots back under it */
-  AKPOST.reserve(cx, [[80, 1196, 340, 46], [80, 1282, 170, 20]], { color: '#070D13', feather: 26, strength: 0.7 });
+  /* the desk's nosing, drawn as an edge after the screen */
+  cx.fillStyle = 'rgba(74,88,100,0.35)'; cx.fillRect(0, DESK + 1, 1080, 1);
+  /* the wordmark's dark field is the desk's own lee (above); only the site fixture keeps a
+   * 6 px feathered knockout */
+  AKPOST.reserve(cx, [[80, 1282, 170, 20]], { color: '#070D13', feather: 6, strength: 0.45 });
   AKPOST.grade(cx, { w: 1080, h: 1350, exposure: 0.0, saturation: 1.0, contrast: 1.04, lift: [0.004, 0.006, 0.01],
     gain: [1.0, 1.0, 1.0], vignette: 0.22, grain: { amount: 0.03, size: 1, seed: SEED }, dither: true });
 
@@ -110,9 +132,16 @@ window.renderReady = (async () => {
   const crown = cx.createLinearGradient(B[0] - 40, B[1] - 40, B[0] + 40, B[1] + 40);
   crown.addColorStop(0, '#FFD966'); crown.addColorStop(0.5, '#FFC72C'); crown.addColorStop(1, '#E6A915');
   cx.fillStyle = crown; cx.beginPath(); cx.arc(B[0] - 0.5, B[1] - 0.5, 48.5, 0, Math.PI * 2); cx.fill();
+  /* the specular: a filled crescent in the dome (the cap minus an offset circle), and a warm
+   * bounce low right */
   cx.save(); cx.beginPath(); cx.arc(B[0], B[1], 48, 0, Math.PI * 2); cx.clip();
-  cx.strokeStyle = 'rgba(255,255,255,0.75)'; cx.lineWidth = 4; cx.lineCap = 'round';
-  cx.beginPath(); cx.arc(B[0] + 2, B[1] + 2, 38, Math.PI * 1.08, Math.PI * 1.42); cx.stroke();
+  cx.beginPath(); cx.arc(B[0] - 4, B[1] - 4, 42, 0, Math.PI * 2); cx.arc(B[0] + 8, B[1] + 8, 42, 0, Math.PI * 2, true);
+  { const sp = cx.createRadialGradient(B[0] - 26, B[1] - 26, 0, B[0] - 26, B[1] - 26, 40);
+    sp.addColorStop(0, 'rgba(255,255,255,0.85)'); sp.addColorStop(0.6, 'rgba(255,255,255,0)');
+    cx.fillStyle = sp; cx.fill('evenodd'); }
+  { const wb = cx.createRadialGradient(B[0] + 26, B[1] + 28, 0, B[0] + 26, B[1] + 28, 26);
+    wb.addColorStop(0, 'rgba(255,224,138,0.25)'); wb.addColorStop(1, 'rgba(255,224,138,0)');
+    cx.fillStyle = wb; cx.fillRect(B[0], B[1], 52, 52); }
   cx.restore();
   /* the cap's glow on its own collar and the ring's inner wall */
   cx.save(); cx.globalCompositeOperation = 'screen';
