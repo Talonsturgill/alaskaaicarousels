@@ -1,0 +1,126 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="@@ASSETS@@/fonts/fonts.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden;background:#0A141E}
+canvas#art{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:1}
+#grain{position:absolute;inset:0;z-index:2;mix-blend-mode:overlay;opacity:.05;pointer-events:none}
+.t{position:absolute;z-index:3}
+.jb{font-family:"JetBrains Mono",monospace;font-weight:500}
+#count{right:80px;top:70px;font-size:28px;line-height:28px;color:#8C99A3;text-align:right}
+#site{left:80px;top:1282px;font-size:20px;line-height:20px;color:#46545F}
+#hook{left:72px;top:80px;width:600px;height:250px;font-family:"Unbounded",sans-serif;font-weight:600;font-size:240px;line-height:1.0;letter-spacing:-0.02em;color:#F4F8FF;font-variant-numeric:tabular-nums lining-nums;white-space:nowrap}
+#deck{left:80px;top:350px;width:900px;font-family:"Manrope",sans-serif;font-weight:500;font-size:38px;line-height:1.3;color:#F4F8FF}
+#stamp{left:80px;top:1132px;width:228px;font-family:"Manrope",sans-serif;font-weight:650;font-size:20px;line-height:1.25;letter-spacing:0.08em;text-transform:uppercase;color:#8C99A3}
+#tagtxt{font-family:"Manrope",sans-serif;font-weight:700;font-size:16px;line-height:16px;letter-spacing:0.1em;color:#2A2A24;transform-origin:0 0;white-space:nowrap}
+</style></head>
+<body data-ink='[{"hex":"#FFC72C","means":"audited, lit on the 27 windows","state":"present"},{"hex":"#D9542A","means":"never audited, which this frame does not show yet","state":"absent"}]'>
+<canvas id="art" width="2160" height="2700"></canvas>
+<div id="grain"></div>
+<div class="t" id="hook">27%</div>
+<div class="t" id="deck">of active offshore drilling rigs audited in three years, Interior says</div>
+<div class="t" id="stamp" data-decorative>Illustration. Each window is one percent of rigs.</div>
+<div class="t" id="tagtxt" data-decorative>PROPOSED</div>
+<div class="t jb" id="count">01 / 07</div>
+<div class="t jb" id="site" data-decorative>alaskaaihq.com</div>
+<script src="@@ASSETS@@/js/noise.js"></script>
+<script src="@@ASSETS@@/js/aktype.js"></script>
+<script src="@@ASSETS@@/js/akpost.js"></script>
+<script src="@@ASSETS@@/js/akannunciator.js"></script>
+<script type="module">
+/* SLIDE 01, the cover. 27 of 100 windows lit gold, row-major from the top left, on an
+ * orthographic front elevation at 1 mm = 1 px, so every window is the same 54 px lens on a
+ * 66 px pitch and the count never takes perspective. */
+const PAL = AKANN.PAL, SEED = AKANN.SEED + 1;
+window.renderReady = (async () => {
+  await document.fonts.ready;
+  AK.fitText(document.getElementById('hook'), { min: 220, max: 260, maxLines: 1 });
+  AK.fitText(document.getElementById('deck'), { min: 34, max: 38, maxLines: 2 });
+  AK.grainOn(document.getElementById('grain'), { size: 280, strength: 46, seed: SEED });
+  const cv = document.getElementById('art'), cx = cv.getContext('2d');
+  const STATE = AKANN.states(100, { gold: 27 });
+  const THREE = await import('@@ASSETS@@/js/three.module.min.js');
+  const AKT = (await import('@@ASSETS@@/js/akthree.js')).init(THREE);
+  await new Promise(r => setTimeout(r, 0));
+  if (!AKT.webglOK()) { flat(); return finish(null); }
+
+  const R = AKT.setup(cv, { w: 1080, h: 1350, exposure: 1.0, supersample: 3, bg: PAL.base });
+  const V = AKANN.three(THREE, AKT);
+  const view = V.camera(R, { scale: 1, wx: 135, wz: 175, sx: 675, sy: 850 });
+  AKT.environment(R, { intensity: 0.7 });
+  /* the studio's ceiling softbox belongs over the panel (screen up, -z), not behind the camera */
+  R.scene.environmentRotation.set(-Math.PI / 2, 0, 0);
+  const M = V.materials();
+  V.lights(R, { key: 2.4, target: [100, 0, 300], ambient: 0.4 });
+  V.face(R, M);
+  const W = (sx, sy) => view.toWorld(sx, sy);
+
+  /* the panel: grid x 345 to 1005, y 520 to 1180, bezel 24 proud */
+  const pan = V.panel(R, M, { cx: 135, cz: 175, cols: 10, rows: 10, pitch: 66, lens: 54, state: STATE, pad: 24, proud: 24 });
+  /* the horn grille and the three pushbuttons on the face below the bezel */
+  const gc = W(460, 1238); const gr = V.grille(R, M, { x: gc[0], z: gc[1], w: 188, h: 36, pitch: 7, hole: 1.7 });
+  const btn = [820, 900, 980].map((sx, i) => { const p = W(sx, 1238);
+    return V.button(R, M, { x: p[0], z: p[1], r: 24, cap: 17, proud: 18, mat: i === 0 ? M.capTest : M.cap }); });
+  /* the sloped desk hinged at y 1262 */
+  V.desk(R, M, { zHinge: W(0, 1262)[1], len: 400 });
+  /* the PROPOSED tag on its wire to the TEST collar */
+  const tc = W(702, 1240), an = W(797, 1243);
+  const tag = V.tag(R, M, { x: tc[0], z: tc[1], w: 140, h: 40, angle: -0.035, lift: 5, anchor: [an[0], 7, an[1]] });
+  /* the 27 gold windows warm their own bezel: one short-throw spill over the gold block */
+  const gs = W(640, 600); V.spill(R, { color: '#FFC27A', i: 260, x: gs[0], y: 70, z: gs[1], dist: 560 });
+
+  /* contact: the bezel and each button meet the face; the shadow is read off their shape */
+  AKT.contactShadow(R, pan.bezel, { y: 0, height: 26, blur: 3.0, darkness: 1.25, opacity: 0.8 });
+  btn.forEach(b => AKT.contactShadow(R, b.collar, { y: 0, height: 9, blur: 2.2, darkness: 1.3, opacity: 0.85 }));
+  AKT.contactShadow(R, gr.group, { y: 0, height: 9, blur: 2.4, darkness: 1.2, opacity: 0.8 });
+
+  const snap = await AKT.snapshot(R);
+  if (!snap.ok) { flat(); return finish(null); }
+  cx.setTransform(2, 0, 0, 2, 0, 0);
+
+  /* the site fixture sits on a 6 px feathered knockout of the desk beneath it */
+  AKPOST.reserve(cx, [[80, 1282, 170, 20]], { color: '#1A252E', feather: 6, strength: 0.45 });
+  AKPOST.grade(cx, { w: 1080, h: 1350, exposure: 0.0, saturation: 1.0, contrast: 1.06, lift: [0.006, 0.010, 0.016],
+    gain: [1.0, 1.0, 1.01], vignette: 0.16, bloom: { threshold: 0.8, strength: 0.2, radius: 6 },
+    grain: { amount: 0.04, size: 1, seed: SEED }, dither: true });
+  AKPOST.holdInk(cx, { hex: '#FFC72C', rect: [330, 505, 690, 300] });
+
+  /* the tag's DOM label, laid on the card through the same projection */
+  const c0 = AKT.projectPoint(R, ...tag.corners[0]), c1 = AKT.projectPoint(R, ...tag.corners[1]), c3 = AKT.projectPoint(R, ...tag.corners[3]);
+  const ang = Math.atan2(c1.y - c0.y, c1.x - c0.x);
+  const tt = document.getElementById('tagtxt');
+  const ux = Math.cos(ang), uy = Math.sin(ang), vx = -uy, vy = ux;
+  const tw = tt.getBoundingClientRect().width, cardH = Math.hypot(c3.x - c0.x, c3.y - c0.y);
+  const ox = c3.x + ux * 12 + vx * ((cardH - 16) / 2), oy = c3.y + uy * 12 + vy * ((cardH - 16) / 2);
+  tt.style.left = ox.toFixed(1) + 'px'; tt.style.top = oy.toFixed(1) + 'px';
+  tt.style.transform = 'rotate(' + (ang * 180 / Math.PI).toFixed(2) + 'deg)';
+  return finish({ R, pan, tag, btn });
+
+  function finish(S) {
+    const pts = [], gold = [];
+    if (S) {
+      S.pan.lenses.forEach(l => { const p = AKT.projectPoint(R, l.x, l.y, l.z); const q = [+p.x.toFixed(1), +p.y.toFixed(1)];
+        pts.push(q); if (l.state === 'gold') gold.push(q); });
+    } else {
+      for (let i = 0; i < 100; i++) { const q = [345 + (i % 10) * 66 + 33, 520 + Math.floor(i / 10) * 66 + 33]; pts.push(q); if (STATE[i] === 'gold') gold.push(q); }
+    }
+    window.__akAssert = [
+      { what: '27 of 100 windows lit gold, one per percent of active drilling rigs audited', expect: 27, points: gold, unit: 'marks' },
+      { what: '100 windows on the panel, the whole of active drilling rigs', expect: 100, points: pts, unit: 'marks' }];
+    let bz = [321, 496, 708, 708], tg = [646, 1212, 118, 56];
+    if (S) { const b = AKT.screenBox(R, S.pan.bezel); bz = [b.x, b.y, b.w, b.h].map(Math.round);
+      const t = AKT.screenBox(R, S.tag.card); tg = [t.x, t.y, t.w, t.h].map(Math.round); }
+    window.__akMotifs = [
+      { what: 'the annunciator, 27 gold windows of 100', rect: bz },
+      { what: 'the PROPOSED tag on the TEST button', rect: tg }];
+    return true;
+  }
+  function flat() {
+    /* designed Canvas fallback: the same panel as a front elevation from the 2D builder */
+    cx.setTransform(2, 0, 0, 2, 0, 0);
+    const g = cx.createLinearGradient(0, 0, 0, 1350); g.addColorStop(0, '#1E2A35'); g.addColorStop(1, '#141E27');
+    cx.fillStyle = g; cx.fillRect(0, 0, 1080, 1350);
+    AKANN.panel2d(cx, { x: 345, y: 520, cols: 10, rows: 10, pitch: 66, lens: 54, state: STATE, pad: 24 });
+  }
+})();
+</script></body></html>

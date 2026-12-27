@@ -1,0 +1,292 @@
+{
+  "run_date": "2026-12-26",
+  "story": "An AI search framework built on large language models and vision-language models ranks similar reports of unusual environmental events, tested on Local Environmental Observer Network data, published online December 22nd in ACM Transactions on Spatial Algorithms and Systems with two ANTHC co-authors",
+  "source_fetch_summary": {
+    "webfetch_calls": 10,
+    "distinct_urls_fetched": 7,
+    "repeat_reasons": [
+      {"url": "https://api.crossref.org/works/10.1145/3828544", "reason": "first response paraphrased the abstract and gave no verbatim strings; repeated to capture exact raw substrings for each claim"},
+      {"url": "https://api.crossref.org/works/10.1145/3828544", "reason": "second response still lacked the ASTRA passage, the page field, the NSF funder name string and the data curators passage; retrieved those sections instead of killing the claims"},
+      {"url": "https://api.openalex.org/works/doi:10.1145/3828544", "reason": "first response refused to rebuild the abstract verbatim; repeated to reconstruct short exact phrases and Michael Brubaker's institution string"}
+    ]
+  },
+  "claims": [
+    {
+      "id": "C01",
+      "claim": "ACM Transactions on Spatial Algorithms and Systems published the paper online on December 22nd.",
+      "value": "December 22nd",
+      "verbatim": "\"published-online\":{\"date-parts\":[[2026,12,22]]}",
+      "source_url": "https://api.crossref.org/works/10.1145/3828544",
+      "source_outlet": "Crossref metadata deposited by ACM",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-22",
+      "fetched": true,
+      "confidence": 0.97,
+      "needs_softening": false,
+      "notes": "Lead-eligible (velocity lead, within 5 days of 2026-12-26). Corroborated by OpenAlex publication_date 2026-12-22. The ACM Digital Library page returned HTTP 403, so the publisher's own landing page was not read; Crossref is ACM's own registered metadata. Crossref also lists a print date of March 31st, 2027, not quoted verbatim and not for use."
+    },
+    {
+      "id": "C02",
+      "claim": "The paper appears in volume 13, issue 1 of ACM Transactions on Spatial Algorithms and Systems.",
+      "value": "volume 13, issue 1",
+      "verbatim": "\"container-title\":[\"ACM Transactions on Spatial Algorithms and Systems\"] ... \"volume\":\"13\" ... \"issue\":\"1\"",
+      "source_url": "https://api.crossref.org/works/10.1145/3828544",
+      "source_outlet": "Crossref metadata deposited by ACM",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-22",
+      "fetched": true,
+      "confidence": 0.95,
+      "needs_softening": false,
+      "notes": "Three separate JSON fields joined with ellipses. Journal name corroborated by OpenAlex primary_location."
+    },
+    {
+      "id": "C03",
+      "claim": "The paper is titled Multimodal and Multiscale Spatiotemporal Semantic Search and Recommendation with AI Foundation Models.",
+      "value": "Multimodal and Multiscale Spatiotemporal Semantic Search and Recommendation with AI Foundation Models",
+      "verbatim": "Multimodal and Multiscale Spatiotemporal Semantic Search and Recommendation with AI Foundation Models",
+      "source_url": "https://api.crossref.org/works/10.1145/3828544",
+      "source_outlet": "Crossref metadata deposited by ACM",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-22",
+      "fetched": true,
+      "confidence": 0.97,
+      "needs_softening": false,
+      "notes": "Same title at OpenAlex. The June arXiv preprint title differs slightly (Spatial-Temporal rather than Spatiotemporal)."
+    },
+    {
+      "id": "C04",
+      "claim": "The framework uses AI foundation models including large language models and vision-language models.",
+      "value": "LLMs and VLMs",
+      "verbatim": "AI foundation models, including Large Language Models (LLMs) and Vision-Language Models (VLMs)",
+      "source_url": "https://api.crossref.org/works/10.1145/3828544",
+      "source_outlet": "Crossref metadata deposited by ACM (paper abstract)",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-22",
+      "fetched": true,
+      "confidence": 0.96,
+      "needs_softening": false,
+      "notes": "Abstract of the published version. Same in OpenAlex and in the arXiv preprint abstract."
+    },
+    {
+      "id": "C05",
+      "claim": "One method in the paper, CAMERA, fuses text and images to build richer embeddings than text alone.",
+      "value": "CAMERA",
+      "verbatim": "(CAMERA), which fuses textual and visual information to generate richer embeddings than those derived from text alone",
+      "source_url": "https://api.crossref.org/works/10.1145/3828544",
+      "source_outlet": "Crossref metadata deposited by ACM (paper abstract)",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-22",
+      "fetched": true,
+      "confidence": 0.95,
+      "needs_softening": false,
+      "notes": "The expansion Context-Aware Multimodal Event Retrieval Algorithm was read only from the arXiv preprint page summary and was not captured verbatim at Crossref; do not spell it out from this claim."
+    },
+    {
+      "id": "C06",
+      "claim": "A second method, the Adaptive Spatial and Temporal Re-ranking Algorithm or ASTRA, improves similarity ranking by weighing place and time.",
+      "value": "ASTRA",
+      "verbatim": "Adaptive Spatial and Temporal Re-ranking Algorithm (ASTRA), which improves similarity ranking",
+      "source_url": "https://api.crossref.org/works/10.1145/3828544",
+      "source_outlet": "Crossref metadata deposited by ACM (paper abstract)",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-22",
+      "fetched": true,
+      "confidence": 0.9,
+      "needs_softening": false,
+      "notes": "Verbatim covers the name and 'improves similarity ranking'. The 'place and time' part rests on the abstract summary (scale-dependent spatiotemporal relevance combined with semantic similarity) returned from Crossref, OpenAlex and arXiv, not a captured verbatim string."
+    },
+    {
+      "id": "C07",
+      "claim": "The authors report that their vision-language methods outperform text-only LLM-based approaches at similarity ranking.",
+      "value": "outperform",
+      "verbatim": "our VLM-enhanced methods outperform unimodal, LLM-based approaches in similarity ranking effectiveness",
+      "source_url": "https://api.crossref.org/works/10.1145/3828544",
+      "source_outlet": "Crossref metadata deposited by ACM (paper abstract)",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-22",
+      "fetched": true,
+      "confidence": 0.93,
+      "needs_softening": true,
+      "notes": "The authors' own result, not independently tested. Phrase as 'the authors report' or 'according to the paper'. No accuracy figure appears on any fetched page; the abstract gives no number."
+    },
+    {
+      "id": "C08",
+      "claim": "The methods were tested on a dataset from the Local Environmental Observer Network.",
+      "value": "Local Environmental Observer Network",
+      "verbatim": "using a dataset from the Local Environmental Observer Network",
+      "source_url": "https://api.crossref.org/works/10.1145/3828544",
+      "source_outlet": "Crossref metadata deposited by ACM (paper abstract)",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-22",
+      "fetched": true,
+      "confidence": 0.95,
+      "needs_softening": false,
+      "notes": "Corroborated at OpenAlex ('from the Local Environmental Observer Network, demonstrate that') and the arXiv abstract. The dataset size is not stated in any fetched source."
+    },
+    {
+      "id": "C09",
+      "claim": "The abstract's own example of an event report is a dead whale washed ashore in Alaska.",
+      "value": "a dead whale washed ashore in Alaska",
+      "verbatim": "(e.g., a dead whale washed ashore in Alaska)",
+      "source_url": "https://api.crossref.org/works/10.1145/3828544",
+      "source_outlet": "Crossref metadata deposited by ACM (paper abstract)",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-22",
+      "fetched": true,
+      "confidence": 0.95,
+      "needs_softening": false,
+      "notes": "An illustrative example in the abstract, not a reported incident with a place or date. Do not present it as a specific event."
+    },
+    {
+      "id": "C10",
+      "claim": "Co-author Michael Brook is listed with the Alaska Native Tribal Health Consortium in Anchorage.",
+      "value": "Michael Brook",
+      "verbatim": "\"name\":\"Alaska Native Tribal Health Consortium\"",
+      "source_url": "https://api.crossref.org/works/10.1145/3828544",
+      "source_outlet": "Crossref metadata deposited by ACM",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-22",
+      "fetched": true,
+      "confidence": 0.94,
+      "needs_softening": false,
+      "notes": "Affiliation string attached to author Michael Brook; Anchorage from the same affiliation entry as returned. Corroborated at OpenAlex authorships."
+    },
+    {
+      "id": "C11",
+      "claim": "Co-author Michael Brubaker is listed with the Alaska Native Tribal Health Consortium.",
+      "value": "Michael Brubaker",
+      "verbatim": "Alaska Native Tribal Health Consortium",
+      "source_url": "https://api.openalex.org/works/doi:10.1145/3828544",
+      "source_outlet": "OpenAlex",
+      "source_is_primary": false,
+      "date_of_source": "2026-12-22",
+      "fetched": true,
+      "confidence": 0.94,
+      "needs_softening": false,
+      "notes": "OpenAlex institution display_name for Michael Brubaker. Same affiliation in the Crossref author list (Alaska Native Tribal Health Consortium, Anchorage). Two independent records agree."
+    },
+    {
+      "id": "C12",
+      "claim": "Two of the paper's seven authors are from the Alaska Native Tribal Health Consortium.",
+      "value": "2 of 7 authors",
+      "verbatim": "\"name\":\"Alaska Native Tribal Health Consortium\"",
+      "source_url": "https://api.crossref.org/works/10.1145/3828544",
+      "source_outlet": "Crossref metadata deposited by ACM",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-22",
+      "fetched": true,
+      "confidence": 0.92,
+      "needs_softening": false,
+      "notes": "Suggested lead number. The count is derived by counting the seven listed authors and the two ANTHC affiliation strings; the numerals 2 and 7 are not printed on the page. Same count at OpenAlex and seven authors on arXiv."
+    },
+    {
+      "id": "C13",
+      "claim": "The other five authors are from Arizona State University and the Woodwell Climate Research Center.",
+      "value": "five authors",
+      "verbatim": "Arizona State University, Tempe ... Woodwell Climate Research Center, Falmouth",
+      "source_url": "https://api.crossref.org/works/10.1145/3828544",
+      "source_outlet": "Crossref metadata deposited by ACM",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-22",
+      "fetched": true,
+      "confidence": 0.9,
+      "needs_softening": false,
+      "notes": "Four Arizona State University authors (Yuanyuan Tian, Wenwen Li, Xiao Chen, Chitta Baral) and one Woodwell author (Anna Liljedahl), as returned in the author list; verbatim reflects the affiliation entries as relayed, not raw JSON. Corroborated at OpenAlex."
+    },
+    {
+      "id": "C14",
+      "claim": "The U.S. National Science Foundation funded the work under awards 2230034 and 2120943.",
+      "value": "awards 2230034 and 2120943",
+      "verbatim": "\"award\":[\"2230034 and 2120943\"]",
+      "source_url": "https://api.crossref.org/works/10.1145/3828544",
+      "source_outlet": "Crossref metadata deposited by ACM",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-22",
+      "fetched": true,
+      "confidence": 0.95,
+      "needs_softening": false,
+      "notes": "Funder name string 'U.S. National Science Foundation'. Only hard numerals verbatim on a fetched page. Single source (Crossref funder metadata); NSF award pages were not fetched."
+    },
+    {
+      "id": "C15",
+      "claim": "Google.org is also listed as a funder.",
+      "value": "Google.org",
+      "verbatim": "Google.org's",
+      "source_url": "https://api.crossref.org/works/10.1145/3828544",
+      "source_outlet": "Crossref metadata deposited by ACM",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-22",
+      "fetched": true,
+      "confidence": 0.85,
+      "needs_softening": false,
+      "notes": "Single source. Funder name as relayed from the first Crossref response (funder DOI 10.13039/100025886), no award number listed. Not captured as a raw JSON substring; use only as a secondary line."
+    },
+    {
+      "id": "C16",
+      "claim": "The paper runs 25 pages in the journal.",
+      "value": "25 pages",
+      "verbatim": "\"page\":\"1-25\"",
+      "source_url": "https://api.crossref.org/works/10.1145/3828544",
+      "source_outlet": "Crossref metadata deposited by ACM",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-22",
+      "fetched": true,
+      "confidence": 0.93,
+      "needs_softening": false,
+      "notes": "Page range 1-25. The arXiv preprint is 17 pages, a different layout."
+    },
+    {
+      "id": "C17",
+      "claim": "An earlier version of the paper was posted to arXiv in June.",
+      "value": "June 15th",
+      "verbatim": "Submitted 15 June 2026 (v1)",
+      "source_url": "https://arxiv.org/abs/2606.28369",
+      "source_outlet": "arXiv",
+      "source_is_primary": true,
+      "date_of_source": "2026-06-15",
+      "fetched": true,
+      "confidence": 0.9,
+      "needs_softening": false,
+      "notes": "Background, outside the window. Revised as v2 on June 30th. Means the copy must not call the idea brand new; the December 22nd journal publication is the dated event. Nothing in this claims file is taken only from the preprint except this date and the CAMERA expansion noted in C05."
+    },
+    {
+      "id": "C18",
+      "claim": "The authors say the framework helps data curators and the general public by linking related event reports, and no fetched source says ANTHC or LEO uses it in production.",
+      "value": "data curators and the general public",
+      "verbatim": "By automatically linking relevant event reports, the proposed framework helps both data curators",
+      "source_url": "https://api.crossref.org/works/10.1145/3828544",
+      "source_outlet": "Crossref metadata deposited by ACM (paper abstract)",
+      "source_is_primary": true,
+      "date_of_source": "2026-12-22",
+      "fetched": true,
+      "confidence": 0.85,
+      "needs_softening": true,
+      "notes": "The benefit is the authors' stated intent, not a deployment. Crossref, OpenAlex and arXiv abstracts carry no statement of production use; the ACM page and both LEO pages returned 403 and the ANTHC page came back empty, so absence is checked against abstracts only. Every caption and spoken line must call this a research framework and must not say ANTHC or LEO uses it."
+    }
+  ],
+  "stories_surviving": [
+    "AI search framework using LLMs and VLMs to rank LEO Network environmental event reports, ACM TSAS, published online December 22nd"
+  ],
+  "killed": [
+    {
+      "claim": "The LEO Network is run by the Alaska Native Tribal Health Consortium, described in its own words.",
+      "why": "leonetwork.org and leonetwork.org/en/about both returned HTTP 403 and the ANTHC LEO page returned no content. No fetched source states who runs LEO. Copy must not say 'ANTHC's LEO Network'; say 'the Local Environmental Observer (LEO) Network' and name ANTHC only as the co-authors' employer."
+    },
+    {
+      "claim": "Alaska Native and rural Alaska observers post sightings of unusual changes to land, water, fish and wildlife to LEO.",
+      "why": "From the pick's 'who' line. No fetched page describes LEO's contributors. Unverified."
+    },
+    {
+      "claim": "Any accuracy figure, count of LEO reports or dataset size.",
+      "why": "Not present on any fetched page. The abstract carries no numbers and the full text was not reachable (ACM 403)."
+    },
+    {
+      "claim": "Anything sourced to the ACM Digital Library landing page.",
+      "why": "dl.acm.org returned HTTP 403. No claim rests on it."
+    },
+    {
+      "claim": "The paper is open access under CC BY 4.0 and its print issue is dated March 31st, 2027.",
+      "why": "Relayed in the first Crossref response but never captured as a verbatim string. Not needed by the story; excluded."
+    }
+  ]
+}

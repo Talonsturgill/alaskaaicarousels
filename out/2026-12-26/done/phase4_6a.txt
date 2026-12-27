@@ -1,0 +1,5 @@
+STATUS: SPAWN
+SPAWN: fact-checker /home/user/alaskaaicarousels/out/2026-12-26/briefs/4.6-p2-fact-checker-1.md
+AFTER: 4.6 velocity Phase 1 (editions 2 and 3, continue the sweep) then Phase 2 claims_check for edition 1; reads /home/user/velocity-worktree/out/velocity/2026-12-26-velocity-1/claims.json and /home/user/velocity-worktree/out/velocity/sweep_2026-12-26.md
+FILES: /home/user/velocity-worktree/out/velocity/{connected.json,told.json,told_deck.txt,candidates.json,sweep_2026-12-26.md,2026-12-26-velocity-{1,2,3}/ladder.json,2026-12-26-velocity-1/{pick.md,candidates.json,freshness.json}}, /home/user/alaskaaicarousels/out/2026-12-26/briefs/4.6-p2-fact-checker-1.md, out/2026-12-26/vw_setup.sh, HANDOFF.md
+NOTE: The three named candidates (Petersburg, FNSB, NDAA) all fail the lane's five day rule (12, 9, 6 days; freshness_gate REJECT), so none was briefed. A full widened sweep found one fresh Alaska AI story (edition 1). Editions 2 and 3 still need stories: next runner sweeps the unswept list. Upload-Post returned HTTP 502 to story_guard twice. Worktree: /home/user/velocity-worktree.

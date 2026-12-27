@@ -1,0 +1,30 @@
+-- caption_check exit 0
+verdict: PASS (883 chars, hook 100) -> /home/user/alaskaaicarousels/out/2026-12-26/caption_room/lint/caption_report.json
+
+-- caption_gate linkedin exit 0
+{
+  "text": "50%. Interior's own proposed rule says that is how many active drilling rigs had never been audited. The rule would have operators assess the cyber risk in their own operational technology, the hardware and software that monitor and control platform equipment, not AI.\n\nThe same rule says only 27% had a SEMS audit in the past three years.\n\nOperators would also routinely exercise cyberattack response procedures. Interior puts the added cost at about $10,845 per company per year.\n\nAlaska is in it by reach through one audit clause for exploratory drilling on the Arctic OCS.\n\nAn alarm panel lights both audit shares before a controller rack, a four-number card, Interior's costs and the Alaska reach.\n\nComments are due February 22nd, 2027. If operators grade their own cyber risk and half the rigs were never audited, who should check the grade?\n\n#OTSecurity #OffshoreSafety #BSEE",
+  "fixes": [
+    "joined the opening lines so the first 250 characters read as one paragraph"
+  ],
+  "blocks": [],
+  "sources": []
+}
+
+-- caption_gate instagram exit 0
+{
+  "text": "50%. Interior's own proposed rule says that is how many active drilling rigs had never been audited, and only 27% had a SEMS audit in three years. The rule would have operators assess the cyber risk in their own operational technology. Comments are due February 22nd, 2027. Who should check it?\n\n#OTSecurity #OffshoreSafety #BSEE",
+  "fixes": [],
+  "blocks": [],
+  "sources": []
+}
+
+-- style_lint candidate-3.txt exit 0
+style_lint: clean (no prose colons)
+
+-- style_lint instagram-3.txt exit 0
+style_lint: clean (no prose colons)
+
+caption_meta {'opening_move': 'COLD NUMBER', 'structure': 'BRAID', 'closing_move': 'WHO DECIDES'} -> PASS
+instagram words (caption_gate.caption_words, cap 55) = 51
+caption words = 140

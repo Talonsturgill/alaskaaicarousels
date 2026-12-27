@@ -78,3 +78,17 @@
 - OPEN: B's instagram_caption is 57 words by caption_gate.caption_words (cap 55): must be cut if B wins. The LinkedIn gate's opening-join folds B's first Q into paragraph one.
 - Critic brief: briefs/6-3-caption-critic-1.md. Main session saves its JSON verbatim to caption_room/critic.json.
 - Next runner: Phase 6 step 3 apply verdict (on "neither", re-run ONE director once), then step 4 copywriter brief.
+## Phase 4.6 (velocity lane) runner A, Phase 0 to Phase 1: SPAWN (1 of 3)
+- run_cost phase 4.6 marked. owed exit 1 (3 missing). Worktree /home/user/velocity-worktree (detached origin/main 661180a76, made by out/2026-12-26/vw_setup.sh). velocity.py plan, connected.json, told.json, told_deck.txt in $VW/out/velocity/.
+- ALL THREE selection.md candidates FAIL freshness_gate.py as velocity leads (the lane holds each post to 5 days): Petersburg 12 days, FNSB 9, NDAA 6. Ladder story_failed -> replace_story logged for editions 1 to 3.
+- Full widened sweep (feeds, FR API, state notices, NSF, Crossref/OpenAlex/arXiv, delegation, Interior SOs): only ONE fresh Alaska AI story. Log: $VW/out/velocity/sweep_2026-12-26.md (what was swept, what is still unswept).
+- Edition 1 = anthc-leo-ai-search (ACM TSAS DOI 10.1145/3828544, Dec 22nd, LLM+VLM search of ANTHC's LEO Network reports). pick.md, candidates.json, freshness.json PASS (4 days), velocity check clean, dedupe soft only. voice_mode false. Fact-checker brief: out/2026-12-26/briefs/4.6-p2-fact-checker-1.md.
+- story_guard.py check returned "non-JSON provider response; HTTP 502" twice (Upload-Post): rerun before publish; may also hit publishing.
+- Editions 2 and 3 have NO story yet: next runner continues Phase 1 from the "Still unswept" list, then briefs their fact-checkers. Checkpoint saved.
+## Phase 6 step 3 (released) + step 4 copywriter brief (phase6c runner): SPAWN
+- Critic said neither; the one extra round (director-3.md, COLD NUMBER / BRAID / WHO DECIDES) is RELEASED. Checked against every critic.json if_neither rule: threads alternate, no FORK, one question only, deck summary opens "An alarm panel" and names panel, rack, card, costs, Alaska reach.
+- Lint (caption_room/lint/lint-3.txt, caption_report-3.json): caption_check --ledger --deck-summary PASS 883 chars hook 100; caption_gate linkedin/instagram exit 0; style_lint clean; caption_meta PASS. Gate's opening-join folds hook + OT line into one paragraph at upload (braid still alternates sentence by sentence).
+- One fix, Instagram only: "Who should check it?" -> "Who should check their work?" (52 words). LinkedIn caption byte for byte.
+- LOCKED: out/2026-12-26/caption.txt (= post_copy), caption_room/final.md (caption, deck summary line, instagram_caption, caption_meta, claims). Deck summary line in lint/deck_summary-3.txt.
+- Copywriter brief: briefs/6-4-copywriter-1.md. Main session saves its JSON verbatim to out/2026-12-26/copywriter.json.
+- Next runner: Phase 6 steps 5 and 6, build copy.json from copywriter.json + final.md, style_lint first_comment, caption_check --copy LAST; then the deck Reel producer brief (room waits on released copy).

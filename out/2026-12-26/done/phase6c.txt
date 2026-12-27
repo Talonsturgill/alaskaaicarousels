@@ -1,0 +1,5 @@
+STATUS: SPAWN
+SPAWN: copywriter /home/user/alaskaaicarousels/out/2026-12-26/briefs/6-4-copywriter-1.md
+AFTER: phase_6 step 5, reads out/2026-12-26/copywriter.json (main session saves the copywriter JSON verbatim there) and caption_room/final.md
+FILES: out/2026-12-26/caption.txt, caption_room/final.md, caption_room/lint/{candidate-3,deck_summary-3,instagram-3,instagram-3-final,lint-3}.txt, caption_room/lint/caption_report-3.json, caption_report.json, briefs/6-4-copywriter-1.md, HANDOFF.md
+NOTE: director-3 released after the one extra round, lint PASS (883 chars, hook 100), one Instagram-only fix. out/ is gitignored, nothing to commit.
