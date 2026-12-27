@@ -1,0 +1,36 @@
+{
+  "run_date": "2026-12-26",
+  "carousel_no": 145,
+  "effort": "medium",
+  "branch": "tsturg/amazing-newton-a861uf",
+  "date_note": "Firing woke 2026-12-27 06:02 UTC = 2026-12-26 21:02 Anchorage. run_guard --run-date 2026-12-26 reads CLEAR. The UTC-date call listed 2026-12-26 as a missed night only because it is tonight's own Anchorage date; last shipped run 2026-12-25, so no night is truly missed.",
+  "effort_note": "CLAUDE_EFFORT=medium, matching settings.json effortLevel medium under the owner model lock.",
+  "model_note": "Main session was configured by the routine trigger as claude-opus-5-6, not the locked claude-opus-5-5. Reported to the owner in the retro; no model setting changed. model_guard.py exit 0 (agents and settings already on Opus 5.5 medium).",
+  "phases": {
+    "wake": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-12-26/plan.md",
+        "out/2026-12-26/run_state.json",
+        "out/2026-12-26/WORKLOG.md"
+      ]
+    },
+    "craft_refresh": "pending",
+    "research": "pending",
+    "claims": "pending",
+    "docket": "pending",
+    "gas_watch": "pending",
+    "selection": "pending",
+    "directors_room": "pending",
+    "copy": "pending",
+    "art_build": "pending",
+    "pixel_review": "pending",
+    "flow_review": "pending",
+    "assemble": "pending",
+    "scoring": "pending",
+    "ship": "pending",
+    "upgrade": "pending",
+    "gmail": "pending",
+    "retro": "pending"
+  }
+}
