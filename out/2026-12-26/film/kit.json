@@ -1,0 +1,317 @@
+{
+ "scenes": {
+  "rig": {
+   "set": "office",
+   "set_args": {},
+   "actors": [],
+   "props": [
+    {
+     "id": "e-s1a",
+     "type": "chip",
+     "x": 540,
+     "y": -400,
+     "args": {
+      "text": "."
+     }
+    },
+    {
+     "id": "e-s1b",
+     "type": "chip",
+     "x": 540,
+     "y": -400,
+     "args": {
+      "text": "."
+     }
+    },
+    {
+     "id": "e-s1c",
+     "type": "chip",
+     "x": 540,
+     "y": -400,
+     "args": {
+      "text": "."
+     }
+    },
+    {
+     "id": "e-s2a",
+     "type": "chip",
+     "x": 540,
+     "y": -400,
+     "args": {
+      "text": "."
+     }
+    },
+    {
+     "id": "e-s2b",
+     "type": "chip",
+     "x": 540,
+     "y": -400,
+     "args": {
+      "text": "."
+     }
+    },
+    {
+     "id": "e-s3a",
+     "type": "chip",
+     "x": 540,
+     "y": -400,
+     "args": {
+      "text": "."
+     }
+    },
+    {
+     "id": "e-s3b",
+     "type": "chip",
+     "x": 540,
+     "y": -400,
+     "args": {
+      "text": "."
+     }
+    },
+    {
+     "id": "e-s4a",
+     "type": "chip",
+     "x": 540,
+     "y": -400,
+     "args": {
+      "text": "."
+     }
+    },
+    {
+     "id": "e-s4b",
+     "type": "chip",
+     "x": 540,
+     "y": -400,
+     "args": {
+      "text": "."
+     }
+    },
+    {
+     "id": "e-s4c",
+     "type": "chip",
+     "x": 540,
+     "y": -400,
+     "args": {
+      "text": "."
+     }
+    },
+    {
+     "id": "e-s5a",
+     "type": "chip",
+     "x": 540,
+     "y": -400,
+     "args": {
+      "text": "."
+     }
+    },
+    {
+     "id": "e-s5b",
+     "type": "chip",
+     "x": 540,
+     "y": -400,
+     "args": {
+      "text": "."
+     }
+    },
+    {
+     "id": "e-s6a",
+     "type": "chip",
+     "x": 540,
+     "y": -400,
+     "args": {
+      "text": "."
+     }
+    },
+    {
+     "id": "e-s6b",
+     "type": "chip",
+     "x": 540,
+     "y": -400,
+     "args": {
+      "text": "."
+     }
+    }
+   ],
+   "events": [
+    {
+     "prop": "e-s1a",
+     "act": "show",
+     "at": {
+      "line": "l1",
+      "word": "percent"
+     }
+    },
+    {
+     "prop": "e-s1b",
+     "act": "show",
+     "at": {
+      "line": "l1",
+      "word": "audit"
+     }
+    },
+    {
+     "prop": "e-s1c",
+     "act": "show",
+     "at": {
+      "line": "l1",
+      "word": "says"
+     }
+    },
+    {
+     "prop": "e-s2a",
+     "act": "show",
+     "at": {
+      "line": "l2",
+      "word": "never"
+     }
+    },
+    {
+     "prop": "e-s2b",
+     "act": "show",
+     "at": {
+      "line": "l2",
+      "word": "rule"
+     }
+    },
+    {
+     "prop": "e-s3a",
+     "act": "show",
+     "at": {
+      "line": "l3",
+      "word": "proposed"
+     }
+    },
+    {
+     "prop": "e-s3b",
+     "act": "show",
+     "at": {
+      "line": "l3",
+      "word": "risk"
+     }
+    },
+    {
+     "prop": "e-s4a",
+     "act": "show",
+     "at": {
+      "line": "l4",
+      "word": "hardware"
+     }
+    },
+    {
+     "prop": "e-s4b",
+     "act": "show",
+     "at": {
+      "line": "l4",
+      "word": "under"
+     }
+    },
+    {
+     "prop": "e-s4c",
+     "act": "show",
+     "at": {
+      "line": "l4",
+      "word": "rule"
+     }
+    },
+    {
+     "prop": "e-s5a",
+     "act": "show",
+     "at": {
+      "line": "l5",
+      "word": "OCS"
+     }
+    },
+    {
+     "prop": "e-s5b",
+     "act": "show",
+     "at": {
+      "line": "l5",
+      "word": "clause"
+     }
+    },
+    {
+     "prop": "e-s6a",
+     "act": "show",
+     "at": {
+      "line": "l6",
+      "word": "go"
+     }
+    },
+    {
+     "prop": "e-s6b",
+     "act": "show",
+     "at": {
+      "line": "l6",
+      "word": "February"
+     }
+    }
+   ]
+  }
+ },
+ "shots": {
+  "s1a": {
+   "scene": "rig",
+   "component": "V145Panel"
+  },
+  "s1b": {
+   "scene": "rig",
+   "component": "V145Lens"
+  },
+  "s1c": {
+   "scene": "rig",
+   "component": "V145Page"
+  },
+  "s2a": {
+   "scene": "rig",
+   "component": "V145Panel"
+  },
+  "s2b": {
+   "scene": "rig",
+   "component": "V145Tag"
+  },
+  "s3a": {
+   "scene": "rig",
+   "component": "V145Page"
+  },
+  "s3b": {
+   "scene": "rig",
+   "component": "V145Form"
+  },
+  "s4a": {
+   "scene": "rig",
+   "component": "V145Chassis"
+  },
+  "s4b": {
+   "scene": "rig",
+   "component": "V145Chassis"
+  },
+  "s4c": {
+   "scene": "rig",
+   "component": "V145Tag"
+  },
+  "s5a": {
+   "scene": "rig",
+   "component": "V145Coast"
+  },
+  "s5b": {
+   "scene": "rig",
+   "component": "V145Page"
+  },
+  "s6a": {
+   "scene": "rig",
+   "component": "V145Tray"
+  },
+  "s6b": {
+   "scene": "rig",
+   "component": "V145Panel"
+  }
+ },
+ "captions": true,
+ "tag": "",
+ "grade": {
+  "warmth": 0.02,
+  "vignette": 0.45,
+  "grain": 0.04,
+  "bloom": 0.35
+ }
+}

@@ -2,13 +2,14 @@ import React from 'react';
 import {EASE, clamp01, sec} from '../core';
 import type {Cam, FilmData, NShot} from '../core';
 import type {RScene} from '../World';
-import {BODY, C, DISP, Defs, MONOF, Room, at, lin, stamp} from './V145Kit';
+import {BODY, C, DISP, Defs, MONOF, Room, at, lin, stamp, useV145Fonts} from './V145Kit';
 
 type Props = {film: FilmData; shot: NShot; frame: number; cam: Cam; scene: RScene};
 
 // s3b: the operator's risk assessment form on a clipboard. A scan line works down it from "assess",
 // the title types on "operational technology", and WOULD BE REQUIRED stamps on "risk".
 const V145Form: React.FC<Props> = ({film, shot, frame}) => {
+  useV145Fonts();
   const f = frame;
   const k = clamp01((f - shot.from) / Math.max(1, shot.dur));
   const tA = at(film, 'l3', 'assess');

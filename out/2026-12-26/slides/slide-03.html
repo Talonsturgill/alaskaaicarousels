@@ -13,10 +13,10 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#141E27}
 #body{left:80px;top:990px;width:600px;font-family:"Manrope",sans-serif;font-weight:500;font-size:30px;line-height:1.38;color:#F4F8FF}
 #tagtxt{font-family:"Manrope",sans-serif;font-weight:700;font-size:16px;line-height:16px;letter-spacing:0.06em;color:#2A2A24;transform-origin:0 0;white-space:nowrap}
 </style></head>
-<body data-ink='[{"hex":"#FFC72C","means":"the one lit pilot light","state":"present"},{"hex":"#D9542A","means":"the ESD mushroom head on the door","state":"present"}]'>
+<body data-contacts='[{"what":"the controller chassis on the backplate","shadow":[[1047,1004,26,10]],"ground":[[1047,1016,26,10]]}]' data-ink='[{"hex":"#FFC72C","means":"the one lit pilot light","state":"present"},{"hex":"#D9542A","means":"never audited; the door mushroom is lost to the focus blur","state":"absent"}]'>
 <canvas id="plate" width="2160" height="2700"></canvas>
 <div id="grain"></div>
-<div class="w" id="head">The software that runs the platform</div>
+<div class="w" id="head">The software<br> that runs<br> the platform</div>
 <div class="w" id="body">The rule would bring OT hardware and software into the SEMS integrity rules. Operators would be expected to develop, implement and routinely exercise response procedures for potential cyberattacks. This is control-system security, not AI.</div>
 <div class="w" id="tagtxt" data-decorative>PROPOSED</div>
 <div class="w mono" id="count">03 / 07</div>
@@ -151,7 +151,7 @@ window.renderReady = (async () => {
     const key = new THREE.Group(); key.position.set(x, 60, 6); key.rotation.z = 0.35; chassis.add(key);
     const blade = new THREE.Mesh(new THREE.BoxGeometry(2.4, 10, 8), steelM); blade.position.z = 4; key.add(blade);
     const bow = rounded(14, 18, 4, 4, std('#1E2329', 0.05, 0.4)); bow.position.set(0, 0, 8); key.add(bow);
-    const slotM = new THREE.Mesh(new THREE.BoxGeometry(26, 3, 2), std('#0B1014', 0.1, 0.8)); slotM.position.set(x, -30, 0.2); chassis.add(slotM);
+    const slotM = new THREE.Mesh(new THREE.BoxGeometry(26, 3, 2), std('#0B1014', 0.1, 0.8)); slotM.position.set(x, -30, 0.9); chassis.add(slotM);
     const port = rounded(16, 14, 3, 1.5, std('#0F1418', 0.2, 0.6)); port.position.set(x, -90, 0); chassis.add(port);
     const portLip = new THREE.Mesh(new THREE.BoxGeometry(12, 1.2, 1), steelM); portLip.position.set(x, -83.5, 3.2); chassis.add(portLip);
   })();
@@ -200,7 +200,7 @@ window.renderReady = (async () => {
     const pvc = std('#7E8790', 0.0, 0.7), L = 900, H = 80, D = 70, cx = ductX0 + L / 2;
     const base = new THREE.Mesh(new THREE.BoxGeometry(L, 3, D), pvc); base.position.set(cx, ductY - H / 2, ductZ); duct.add(base);
     [ductZ - D / 2, ductZ + D / 2].forEach(z => {
-      const low = new THREE.Mesh(new THREE.BoxGeometry(L, 22, 2.4), pvc); low.position.set(cx, ductY - H / 2 + 11, z); duct.add(low);
+      const low = new THREE.Mesh(new THREE.BoxGeometry(L, 22, 2.4), pvc); low.position.set(cx, ductY - H / 2 + 11, z); low.userData.coplanar = true; duct.add(low);
       for (let x = ductX0 + 4; x < ductX0 + L; x += 12) { const f = new THREE.Mesh(new THREE.BoxGeometry(7, H - 22, 2.4), pvc); f.position.set(x + 3.5, ductY + 11, z); duct.add(f); }
     });
     const cap = new THREE.Mesh(new THREE.BoxGeometry(2.4, H, D), pvc); cap.position.set(ductX0, ductY, ductZ); duct.add(cap);

@@ -63,8 +63,8 @@ export const WallView: React.FC<{film: FilmData; f: number; mode: 'open' | 'web'
         <Reticle x={retX} y={retY + (retX === d.x ? dropY : 0)} w={CW} h={CH} f={f} lock={retLock} />
         {stamp > 0 && (
           <g transform={`translate(540, 690) rotate(-8) scale(${lerp(1.6, 1, stamp)})`} opacity={stamp}>
-            <rect x={-330} y={-62} width={660} height={124} rx={12} fill="rgba(13,27,36,0.82)" stroke={AMBER} strokeWidth={8} />
-            <text x={0} y={22} fontFamily="'DejaVu Sans Mono', monospace" fontSize={58} fontWeight={800} fill={AMBER} textAnchor="middle" letterSpacing={3}>RESEARCH FRAMEWORK</text>
+            <rect x={-375} y={-62} width={750} height={124} rx={12} fill="rgba(13,27,36,0.82)" stroke={AMBER} strokeWidth={8} />
+            <text x={0} y={22} fontFamily="'DejaVu Sans Mono', monospace" fontSize={54} fontWeight={800} fill={AMBER} textAnchor="middle" letterSpacing={3}>RESEARCH FRAMEWORK</text>
           </g>
         )}
       </g>

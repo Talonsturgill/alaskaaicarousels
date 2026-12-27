@@ -97,8 +97,34 @@
       ],
       "note": "voice false; assignments COLD NUMBER+COUNTDOWN+WHO DECIDES and QUOTE FIRST+Q AND A+FORK"
     },
-    "art_build": "pending",
-    "pixel_review": "pending",
+    "art_build": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-12-26/slides/slide-01.html",
+        "out/2026-12-26/slides/slide-02.html",
+        "out/2026-12-26/slides/slide-03.html",
+        "out/2026-12-26/slides/slide-04.html",
+        "out/2026-12-26/slides/slide-05.html",
+        "out/2026-12-26/slides/slide-06.html",
+        "out/2026-12-26/slides/slide-07.html",
+        "assets/js/akannunciator.js",
+        "out/2026-12-26/render/",
+        "out/2026-12-26/final/",
+        "out/2026-12-26/aggregates.json"
+      ],
+      "note": "7 slides rendered on copy.json strings; qa PASS 0 fails; bespoke PASS 0.068; aggregate PASS; tonal_arc PASS; BUILD RECONCILIATION + gate block synced; 5 pixel-critic briefs 8-2-pixel-critic-1..5"
+    },
+    "pixel_review": {
+      "status": "in_progress",
+      "artifacts": [
+        "out/2026-12-26/briefs/8-2-pixel-critic-1.md",
+        "out/2026-12-26/briefs/8-2-pixel-critic-2.md",
+        "out/2026-12-26/briefs/8-2-pixel-critic-3.md",
+        "out/2026-12-26/briefs/8-2-pixel-critic-4.md",
+        "out/2026-12-26/briefs/8-2-pixel-critic-5.md"
+      ],
+      "note": "round 1 critics briefed, not yet run"
+    },
     "flow_review": "pending",
     "assemble": "pending",
     "scoring": "pending",

@@ -2,12 +2,13 @@ import React from 'react';
 import {EASE, clamp01} from '../core';
 import type {Cam, FilmData, NShot} from '../core';
 import type {RScene} from '../World';
-import {BODY, C, DISP, Defs, Room, at, rise, stamp} from './V145Kit';
+import {BODY, C, DISP, Defs, Room, at, rise, stamp, useV145Fonts} from './V145Kit';
 
 type Props = {film: FilmData; shot: NShot; frame: number; cam: Cam; scene: RScene};
 
 // s1b: macro on one gold window. The SEMS audit stamp lands on its bezel on "audit".
 const V145Lens: React.FC<Props> = ({film, shot, frame}) => {
+  useV145Fonts();
   const f = frame;
   const k = clamp01((f - shot.from) / Math.max(1, shot.dur));
   const s = 1 + 0.06 * EASE.inOut(k);
@@ -42,8 +43,9 @@ const V145Lens: React.FC<Props> = ({film, shot, frame}) => {
         {cells}
         {/* the audit stamp, ink on the steel above the lit lens */}
         <g opacity={st.o} transform={`translate(540 640) rotate(-7) scale(${st.s}) translate(-540 -640)`}>
-          <rect x={330} y={578} width={420} height={124} rx={12} fill="none" stroke="#3A2600" strokeWidth={8} />
-          <text x={540} y={664} textAnchor="middle" fontFamily={DISP} fontWeight={700} fontSize={58} letterSpacing={3} fill="#3A2600">SEMS AUDIT</text>
+          <rect x={385} y={590} width={310} height={100} rx={12} fill="none" stroke="#3A2600" strokeWidth={8} />
+          <text x={540} y={630} textAnchor="middle" fontFamily={DISP} fontWeight={700} fontSize={38} letterSpacing={2} fill="#3A2600">SEMS</text>
+          <text x={540} y={675} textAnchor="middle" fontFamily={DISP} fontWeight={700} fontSize={38} letterSpacing={2} fill="#3A2600">AUDIT</text>
         </g>
       </g>
       <g opacity={lab} transform={`translate(0 ${16 * (1 - lab)})`}>

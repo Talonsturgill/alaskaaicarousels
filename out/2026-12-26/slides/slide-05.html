@@ -18,7 +18,7 @@ canvas#art{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:1}
 .dg.z{color:#4A545C}
 #tagtxt{font-family:"Manrope",sans-serif;font-weight:700;font-size:16px;line-height:16px;letter-spacing:0.06em;color:#2A2A24;transform-origin:0 0;white-space:nowrap}
 </style></head>
-<body data-breather="true" data-ink='[{"hex":"#FFC72C","means":"the meter index tick, the frame one lit mark","state":"present"},{"hex":"#D9542A","means":"never audited, not on this frame","state":"absent"}]'>
+<body data-breather="true" data-contacts='[{"what":"the meter flange on the brushed panel","shadow":[[527,897,26,10]],"ground":[[527,944,26,10]]}]' data-ink='[{"hex":"#FFC72C","means":"the meter index tick, the frame one lit mark","state":"present"},{"hex":"#D9542A","means":"never audited, not on this frame","state":"absent"}]'>
 <canvas id="art" width="2160" height="2700"></canvas>
 <div id="grain"></div>
 <div class="t" id="head">About $10,845 per company per year, Interior estimates</div>
@@ -187,7 +187,9 @@ window.renderReady = (async () => {
     const gl = cx.createRadialGradient(0, 0, 0, 0, 0, 150);
     gl.addColorStop(0, 'rgba(255,255,255,0.13)'); gl.addColorStop(1, 'rgba(255,255,255,0)');
     cx.fillStyle = gl; cx.beginPath(); cx.arc(0, 0, 150, 0, Math.PI * 2); cx.fill(); cx.restore();
-    AKPOST.holdInk(cx, { hex: '#FFC72C', rect: [520, 580, 40, 30] });
+    /* the index tick, re-stamped flat after the grade so it prints the deck's exact gold */
+    cx.fillStyle = '#FFC72C'; cx.beginPath(); cx.moveTo(531, 585); cx.lineTo(549, 585); cx.lineTo(540, 598); cx.closePath(); cx.fill();
+    AKPOST.holdInk(cx, { hex: '#FFC72C', rect: [520, 578, 40, 30] });
   }
   function rrp(x, y, w, h, r) { cx.beginPath(); cx.moveTo(x + r, y); cx.arcTo(x + w, y, x + w, y + h, r); cx.arcTo(x + w, y + h, x, y + h, r);
     cx.arcTo(x, y + h, x, y, r); cx.arcTo(x, y, x + w, y, r); cx.closePath(); }

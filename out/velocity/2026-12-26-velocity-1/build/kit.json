@@ -85,6 +85,14 @@
      "act": "show",
      "at": {
       "line": "l5",
+      "word": "authors"
+     }
+    },
+    {
+     "prop": "mk",
+     "act": "show",
+     "at": {
+      "line": "l5",
       "word": "outperforms"
      }
     },
@@ -145,6 +153,10 @@
    "component": "V1Race"
   },
   "s5-b": {
+   "scene": "v1",
+   "component": "V1Race"
+  },
+  "s5-c": {
    "scene": "v1",
    "component": "V1Match"
   },

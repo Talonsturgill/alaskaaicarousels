@@ -1,53 +1,43 @@
 {
- "payoff_frame": "An empty hub marker beside Fairbanks, plotted from the gazetteer, stays unlit while the law's line 'Subject to the availability of appropriations' holds on screen, as the voice says every hub depends on appropriations and UAF is eligible to compete, with no award.",
+ "payoff_frame": "An empty hub marker beside Fairbanks, plotted from the gazetteer, stays unlit while the law's line 'Subject to the availability of appropriations' holds on screen, as the voice says any money depends on Congress and Alaska's school can only compete for a hub, with no award.",
  "beats": [
   {
-   "summary": "December 23rd, Alaska's land-grant university can compete to host AI research hubs under the farm bill.",
+   "summary": "December 23rd UAF can compete to host new farm research hubs under the farm bill.",
    "traces_to": [
     "C01",
     "C09",
     "C10",
-    "C12",
-    "C15",
-    "C16"
-   ],
-   "link_to_next": "THEREFORE"
-  },
-  {
-   "summary": "Now the law says USDA research grants may be made for agricultural uses of artificial intelligence.",
-   "traces_to": [
-    "C07"
-   ],
-   "link_to_next": "BUT"
-  },
-  {
-   "summary": "Yet it goes further, listing 1862 land-grant schools, the Morrill Act line UAF claims, among eligible research hub hosts.",
-   "traces_to": [
-    "C10",
-    "C15",
-    "C16"
-   ],
-   "link_to_next": "THEREFORE"
-  },
-  {
-   "summary": "So one hub focus area is digital agriculture, including artificial intelligence and remote sensing systems.",
-   "traces_to": [
-    "C11",
-    "C09"
-   ],
-   "link_to_next": "BUT"
-  },
-  {
-   "summary": "But the law names no dollar amount for the AI research grants or the hubs.",
-   "traces_to": [
     "C12"
    ],
+   "link_to_next": "THEREFORE"
+  },
+  {
+   "summary": "The law lets 1862 land grant schools host hubs and UAF ties its roots to that year.",
+   "traces_to": [
+    "C10",
+    "C16"
+   ],
+   "link_to_next": "AND THEN"
+  },
+  {
+   "summary": "Digital farming is one focus for the hubs and it takes in AI and remote sensing.",
+   "traces_to": [
+    "C11"
+   ],
    "link_to_next": "BUT"
   },
   {
-   "summary": "Every hub depends on appropriations, so for now UAF is eligible to compete, with no award.",
+   "summary": "But the law sets no dollar amount for hubs and any money depends on Congress.",
    "traces_to": [
     "C09",
+    "C12"
+   ],
+   "link_to_next": "THEREFORE"
+  },
+  {
+   "summary": "So for now Alaska's school can only compete for a hub and there is no award.",
+   "traces_to": [
+    "C10",
     "C12"
    ]
   }

@@ -17,18 +17,27 @@ export const MONOF = 'V145Mono, JetBrains Mono, monospace';
 declare const window: any;
 declare const document: any;
 declare const FontFace: any;
-if (typeof window !== 'undefined' && !window.__v145fonts) {
-  window.__v145fonts = true;
-  const h = delayRender('v145 fonts');
-  const faces = [
-    new FontFace('V145Disp', `url(${staticFile('fonts/Unbounded-Var.ttf')})`, {weight: '200 900'}),
-    new FontFace('V145Body', `url(${staticFile('fonts/Manrope-Var.ttf')})`, {weight: '200 800'}),
-    new FontFace('V145Mono', `url(${staticFile('fonts/JetBrainsMono-Medium.ttf')})`),
-  ];
-  Promise.all(faces.map((f: any) => f.load()))
-    .then((fs: any[]) => { fs.forEach((f) => document.fonts.add(f)); continueRender(h); })
-    .catch(() => continueRender(h));
-}
+let fontsReady: Promise<void> | null = null;
+const loadFonts = (): Promise<void> => {
+  if (fontsReady) return fontsReady;
+  fontsReady = new Promise<void>((resolve) => {
+    if (typeof document === 'undefined') { resolve(); return; }
+    const faces = [
+      new FontFace('V145Disp', `url(${staticFile('fonts/Unbounded-Var.ttf')})`, {weight: '200 900'}),
+      new FontFace('V145Body', `url(${staticFile('fonts/Manrope-Var.ttf')})`, {weight: '200 800'}),
+      new FontFace('V145Mono', `url(${staticFile('fonts/JetBrainsMono-Medium.ttf')})`),
+    ];
+    faces.forEach((f: any) => { try { document.fonts.add(f); } catch (e) { /* ignore */ } });
+    Promise.all(faces.map((f: any) => f.load())).then(() => resolve(), () => resolve());
+    setTimeout(resolve, 8000);
+  });
+  return fontsReady;
+};
+/** Holds the frame until the three faces are loaded (the documented delayRender pattern). */
+export const useV145Fonts = () => {
+  const [handle] = React.useState(() => delayRender('v145 fonts', {timeoutInMilliseconds: 60000}));
+  React.useEffect(() => { loadFonts().then(() => continueRender(handle)); }, [handle]);
+};
 
 /** Frame at which `word` is said in `line`. */
 export const at = (film: FilmData, line: string, word: string, occurrence?: number): number =>
@@ -182,7 +191,7 @@ export const Tag: React.FC<{x: number; y: number; rot: number; w?: number; child
       <g transform={`translate(${-w / 2} 0)`} filter="url(#v145shadow)">
         <path d={`M${w * 0.14} 0 L${w} 0 L${w} ${h} L${w * 0.14} ${h} L0 ${h / 2} Z`} fill={C.manila} />
         <circle cx={w * 0.14} cy={h / 2} r={w * 0.035} fill="#0A141E" stroke="#8A7D55" strokeWidth={3} />
-        <text x={w * 0.6} y={h * 0.6} textAnchor="middle" fontFamily={DISP} fontWeight={650} fontSize={w * 0.13} letterSpacing={2} fill={C.ink}>PROPOSED</text>
+        <text x={w * 0.58} y={children ? h * 0.42 : h * 0.6} textAnchor="middle" fontFamily={DISP} fontWeight={650} fontSize={w * 0.1} letterSpacing={1} fill={C.ink}>PROPOSED</text>
         {children}
       </g>
     </g>

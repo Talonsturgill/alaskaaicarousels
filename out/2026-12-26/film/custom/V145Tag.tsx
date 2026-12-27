@@ -2,13 +2,14 @@ import React from 'react';
 import {EASE, clamp01, sec} from '../core';
 import type {Cam, FilmData, NShot} from '../core';
 import type {RScene} from '../World';
-import {C, DISP, Defs, Room, Tag, at, stamp} from './V145Kit';
+import {C, DISP, Defs, Room, Tag, at, stamp, useV145Fonts} from './V145Kit';
 
 type Props = {film: FilmData; shot: NShot; frame: number; cam: Cam; scene: RScene};
 
 // s2b: the PROPOSED tag swings into the oxide light on "rule".
 // s4c: the same tag, on the controller, takes the SECURITY RULE stamp on "rule".
 const V145Tag: React.FC<Props> = ({film, shot, frame}) => {
+  useV145Fonts();
   const id = String(shot.shot_id);
   const f = frame;
   const k = clamp01((f - shot.from) / Math.max(1, shot.dur));
@@ -53,9 +54,9 @@ const V145Tag: React.FC<Props> = ({film, shot, frame}) => {
         ))}
       </g>
       <Tag x={540} y={470} rot={sway} w={640} wireLen={300}>
-        <g opacity={st.o} transform={`translate(384 250) rotate(-6) scale(${st.s}) translate(-384 -250)`}>
-          <rect x={150} y={208} width={470} height={84} rx={8} fill="none" stroke="#1B3A52" strokeWidth={6} />
-          <text x={385} y={268} textAnchor="middle" fontFamily={DISP} fontWeight={750} fontSize={48} letterSpacing={3} fill="#1B3A52">SECURITY RULE</text>
+        <g opacity={st.o} transform={`translate(371 245) rotate(-5) scale(${st.s}) translate(-371 -245)`}>
+          <rect x={156} y={200} width={430} height={84} rx={8} fill="none" stroke="#1B3A52" strokeWidth={6} />
+          <text x={371} y={258} textAnchor="middle" fontFamily={DISP} fontWeight={750} fontSize={42} letterSpacing={2} fill="#1B3A52">SECURITY RULE</text>
         </g>
       </Tag>
     </svg>

@@ -3,7 +3,7 @@ import {EASE, clamp01, sec} from '../core';
 import type {Cam, FilmData, NShot} from '../core';
 import type {RScene} from '../World';
 import {AK_GEO_PATH} from '../../lib/akgeo';
-import {C, Defs, Honesty, Room, at} from './V145Kit';
+import {C, Defs, Honesty, Room, at, useV145Fonts} from './V145Kit';
 
 type Props = {film: FilmData; shot: NShot; frame: number; cam: Cam; scene: RScene};
 
@@ -15,6 +15,7 @@ const TY = 480;
 const S = MAP_W / 1000;
 
 const V145Coast: React.FC<Props> = ({film, shot, frame}) => {
+  useV145Fonts();
   const f = frame;
   const k = clamp01((f - shot.from) / Math.max(1, shot.dur));
   const tA = at(film, 'l5', 'Arctic');

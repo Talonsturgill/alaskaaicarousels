@@ -2,7 +2,7 @@ import React from 'react';
 import {EASE, clamp01, sec} from '../core';
 import type {Cam, FilmData, NShot} from '../core';
 import type {RScene} from '../World';
-import {BODY, C, DISP, Defs, MONOF, Room, at, lin, rise} from './V145Kit';
+import {BODY, C, DISP, Defs, MONOF, Room, at, lin, rise, useV145Fonts} from './V145Kit';
 
 type Props = {film: FilmData; shot: NShot; frame: number; cam: Cam; scene: RScene};
 
@@ -64,6 +64,7 @@ const Valve: React.FC<{x: number; y: number; open: number}> = ({x, y, open}) => 
 );
 
 const V145Chassis: React.FC<Props> = ({film, shot, frame}) => {
+  useV145Fonts();
   const id = String(shot.shot_id);
   const f = frame;
   const k = clamp01((f - shot.from) / Math.max(1, shot.dur));

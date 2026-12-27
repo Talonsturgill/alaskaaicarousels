@@ -2,12 +2,13 @@ import React from 'react';
 import {EASE, clamp01, sec} from '../core';
 import type {Cam, FilmData, NShot} from '../core';
 import type {RScene} from '../World';
-import {BODY, C, DISP, Defs, MONOF, Room, at} from './V145Kit';
+import {BODY, C, DISP, Defs, MONOF, Room, at, useV145Fonts} from './V145Kit';
 
 type Props = {film: FilmData; shot: NShot; frame: number; cam: Cam; scene: RScene};
 
 // s6a: a comment sheet drops into the docket slot on "go".
 const V145Tray: React.FC<Props> = ({film, shot, frame}) => {
+  useV145Fonts();
   const f = frame;
   const k = clamp01((f - shot.from) / Math.max(1, shot.dur));
   const tG = at(film, 'l6', 'go');

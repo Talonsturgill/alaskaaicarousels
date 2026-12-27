@@ -27,7 +27,7 @@ const V1Abstract: React.FC<Props> = ({film, shot, frame: f}) => {
             return (
               <g key={i}>
                 <rect x={160} y={y - 6} width={lerp(0, 770, hl)} height={62} rx={6} fill={AMBER} opacity={0.75} />
-                <text x={170} y={y + 40} fontFamily={SERIF} fontSize={40} fontStyle="italic" fill={INK}>(e.g., a dead whale washed ashore in Alaska)</text>
+                <text x={170} y={y + 40} fontFamily={SERIF} fontSize={35} fontStyle="italic" fill={INK}>(e.g., a dead whale washed ashore in Alaska)</text>
               </g>
             );
           }

@@ -1,0 +1,14 @@
+{"by":"fact-checker","verdict":"pass","lines":[
+{"n":1,"ok":true,"claims":["C01","C09","C10","C11","C15","C16"],"problem":"","replacement":"","notes":"Says 'can compete', so it promises no award and no money (C12). The date goes with the hubs, which are new in Sec. 7211 (C09). 'AI research hubs' is a shorthand, because AI is part of one focus area (C11). Line 3 states that limit in the next breath, so the shorthand is accepted, as it was in the previous recheck."},
+{"n":2,"ok":true,"claims":["C10","C16"],"problem":"","replacement":"","notes":"1862 Institutions are listed among the schools eligible to host or co-host (C10, 'include', so one class among several). UAF is tied to 1862 only through its own Morrill Act wording (C16). It doesn't state UAF's 1862 status as a bare fact."},
+{"n":3,"ok":true,"claims":["C11"],"problem":"","replacement":"","notes":"Matches Sec. 7211(c)(7), 'digital agriculture, including artificial intelligence and remote sensing systems'. Optional wording fix, not a factual error: the opening 'So' suggests the focus area follows from the 1862 eligibility in line 2, and it doesn't. 'And' would avoid that at the same length."},
+{"n":4,"ok":true,"claims":["C09","C12"],"problem":"","replacement":"","notes":"The absence claim covers only the hubs, as C12 hedges it. 'Depends on appropriations' keeps 'subject to the availability of appropriations' (C09) without turning it into a forecast."},
+{"n":5,"ok":true,"claims":["C10","C12"],"problem":"","replacement":"","notes":"Eligible only, limited to a hub, no award. Matches C12."}
+],"hooks":[
+{"n":1,"ok":true,"claims":["C01","C09","C10","C11"],"problem":"","replacement":"","notes":"Same text as line 1."},
+{"n":2,"ok":true,"claims":["C05","C10"],"problem":"","replacement":"","notes":"88 to 9 is the Senate passage vote, not a cloture vote (C05). It is the earlier checker's own replacement."},
+{"n":3,"ok":true,"claims":["C01","C02","C09","C10"],"problem":"","replacement":"","notes":"Five-year (C02) and the December 23rd signing (C01) are supported. It is the earlier checker's own replacement."}
+],"captions":[
+{"n":1,"field":"document_title","ok":true,"claims":["C01","C09","C10","C11"],"problem":"","replacement":"","notes":"It says 'compete to host', with no award and no amount."},
+{"n":2,"field":"deck_summary_line","ok":true,"claims":["C01","C02","C07","C09","C10","C11","C12","C16"],"problem":"","replacement":"","notes":"It is the earlier checker's replacement. It keeps 'may be made', 'one focus of which', 'no dollar amount' and 'subject to the availability of appropriations'."}
+],"word_count":75}

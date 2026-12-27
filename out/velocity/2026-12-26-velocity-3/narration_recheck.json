@@ -1,0 +1,17 @@
+{
+  "by": "fact-checker",
+  "verdict": "pass",
+  "lines": [
+    {"n": 1, "ok": true, "claims": ["C01", "C03", "C07", "C08"], "problem": "", "replacement": ""},
+    {"n": 2, "ok": true, "claims": ["C07", "C09", "C12"], "problem": "", "replacement": ""},
+    {"n": 3, "ok": true, "claims": ["C10", "C11"], "problem": "", "replacement": ""},
+    {"n": 4, "ok": true, "claims": ["C04", "C06"], "problem": "", "replacement": ""},
+    {"n": 5, "ok": true, "claims": ["C06", "C14", "C15", "C16", "C17"], "problem": "", "replacement": ""}
+  ],
+  "hooks": [
+    {"n": 1, "ok": true, "claims": ["C01", "C03", "C07", "C08"], "problem": "", "replacement": ""},
+    {"n": 2, "ok": true, "claims": ["C06", "C08", "C14", "C15", "C16", "C17"], "problem": "", "replacement": ""},
+    {"n": 3, "ok": true, "claims": ["C01", "C03", "C08"], "problem": "", "replacement": ""}
+  ],
+  "notes": "Checked against claims.json only. No web research. Line 1 and hooks 1 and 3 present $25,000 as a per-grant ceiling (C08, '$25,000 maximum award amount'), which is correct for the Technology, Cybersecurity, and Super Intelligence initiative. Dropping 'cybersecurity' from line 1 is a narrowing and does not make it false. Line 2 quotes the notice's own term (C07, C09) and glosses it as the federal term for AI (C12), without saying NCUA cited EO 14434. Line 5 and hook 2 say only that the three clear the first bar, which matches C17, because the designation is required but SAM registration and 12 CFR 705 also apply. Neither line says 'only three' or 'three of eight', so the killed count is not used. No line says anyone in Alaska applied or won. Deadline February 26th, 2027 matches C04. C14 to C16 rest on the local FOICU copy (fetched false) and are single-sourced, as before."
+}

@@ -1,0 +1,696 @@
+{
+ "kind": "voice_timing",
+ "version": 1,
+ "voice_sha256": "84f8b564797a8e1aa7a61efb295173a0f5a758276db0f798571530243cbd8ea2",
+ "locked_utc": "2026-12-27T07:27:24Z",
+ "voice": "Sulafat",
+ "narration_sha256": "820924a10e7cb767aac933fc557695864d585431287f0a3ad2658a1b6e728760",
+ "pauses": [
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.7
+ ],
+ "takes_sha256": "10127f1d76c85d2819085baab75300b4659471bf200b15eb46248eca82e3bdfd",
+ "lead_s": 0.15,
+ "gap_s": 0.3,
+ "method": "syllable_estimate",
+ "lines": [
+  {
+   "index": 0,
+   "text": "December 23rd UAF can compete to host new farm research hubs under the farm bill.",
+   "start_s": 0.15,
+   "end_s": 5.4,
+   "take": ".tmp/reel-voice/8e1706db09c832ec6c92.wav",
+   "seconds": 5.25
+  },
+  {
+   "index": 1,
+   "text": "The law lets 1862 land grant schools host hubs and UAF ties its roots to that year.",
+   "start_s": 5.7,
+   "end_s": 12.35,
+   "take": ".tmp/reel-voice/c6c5d44aa1f4de229a47.wav",
+   "seconds": 6.65
+  },
+  {
+   "index": 2,
+   "text": "Digital farming is one focus for the hubs and it takes in AI and remote sensing.",
+   "start_s": 12.65,
+   "end_s": 17.42,
+   "take": ".tmp/reel-voice/63f5a8c57e455db60103.wav",
+   "seconds": 4.77
+  },
+  {
+   "index": 3,
+   "text": "But the law sets no dollar amount for hubs and any money depends on Congress.",
+   "start_s": 17.72,
+   "end_s": 22.35,
+   "take": ".tmp/reel-voice/a64691c1f4ff420bb581.wav",
+   "seconds": 4.63
+  },
+  {
+   "index": 4,
+   "text": "So for now Alaska's school can only compete for a hub and there is no award.",
+   "start_s": 23.05,
+   "end_s": 27.44,
+   "take": ".tmp/reel-voice/34ba11fbfda4f9c7a4ea.wav",
+   "seconds": 4.39
+  }
+ ],
+ "words": [
+  {
+   "w": "December",
+   "norm": "december",
+   "start_s": 0.15,
+   "end_s": 0.938,
+   "line": 0,
+   "i": 0
+  },
+  {
+   "w": "23rd",
+   "norm": "23rd",
+   "start_s": 0.938,
+   "end_s": 1.2,
+   "line": 0,
+   "i": 1
+  },
+  {
+   "w": "UAF",
+   "norm": "uaf",
+   "start_s": 1.2,
+   "end_s": 1.463,
+   "line": 0,
+   "i": 2
+  },
+  {
+   "w": "can",
+   "norm": "can",
+   "start_s": 1.463,
+   "end_s": 1.725,
+   "line": 0,
+   "i": 3
+  },
+  {
+   "w": "compete",
+   "norm": "compete",
+   "start_s": 1.725,
+   "end_s": 2.25,
+   "line": 0,
+   "i": 4
+  },
+  {
+   "w": "to",
+   "norm": "to",
+   "start_s": 2.25,
+   "end_s": 2.513,
+   "line": 0,
+   "i": 5
+  },
+  {
+   "w": "host",
+   "norm": "host",
+   "start_s": 2.513,
+   "end_s": 2.775,
+   "line": 0,
+   "i": 6
+  },
+  {
+   "w": "new",
+   "norm": "new",
+   "start_s": 2.775,
+   "end_s": 3.038,
+   "line": 0,
+   "i": 7
+  },
+  {
+   "w": "farm",
+   "norm": "farm",
+   "start_s": 3.038,
+   "end_s": 3.3,
+   "line": 0,
+   "i": 8
+  },
+  {
+   "w": "research",
+   "norm": "research",
+   "start_s": 3.3,
+   "end_s": 3.825,
+   "line": 0,
+   "i": 9
+  },
+  {
+   "w": "hubs",
+   "norm": "hubs",
+   "start_s": 3.825,
+   "end_s": 4.088,
+   "line": 0,
+   "i": 10
+  },
+  {
+   "w": "under",
+   "norm": "under",
+   "start_s": 4.088,
+   "end_s": 4.613,
+   "line": 0,
+   "i": 11
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 4.613,
+   "end_s": 4.875,
+   "line": 0,
+   "i": 12
+  },
+  {
+   "w": "farm",
+   "norm": "farm",
+   "start_s": 4.875,
+   "end_s": 5.138,
+   "line": 0,
+   "i": 13
+  },
+  {
+   "w": "bill",
+   "norm": "bill",
+   "start_s": 5.138,
+   "end_s": 5.4,
+   "line": 0,
+   "i": 14
+  },
+  {
+   "w": "The",
+   "norm": "the",
+   "start_s": 5.7,
+   "end_s": 6.033,
+   "line": 1,
+   "i": 15
+  },
+  {
+   "w": "law",
+   "norm": "law",
+   "start_s": 6.033,
+   "end_s": 6.365,
+   "line": 1,
+   "i": 16
+  },
+  {
+   "w": "lets",
+   "norm": "lets",
+   "start_s": 6.365,
+   "end_s": 6.697,
+   "line": 1,
+   "i": 17
+  },
+  {
+   "w": "1862",
+   "norm": "1862",
+   "start_s": 6.697,
+   "end_s": 8.027,
+   "line": 1,
+   "i": 18
+  },
+  {
+   "w": "land",
+   "norm": "land",
+   "start_s": 8.027,
+   "end_s": 8.36,
+   "line": 1,
+   "i": 19
+  },
+  {
+   "w": "grant",
+   "norm": "grant",
+   "start_s": 8.36,
+   "end_s": 8.692,
+   "line": 1,
+   "i": 20
+  },
+  {
+   "w": "schools",
+   "norm": "schools",
+   "start_s": 8.692,
+   "end_s": 9.025,
+   "line": 1,
+   "i": 21
+  },
+  {
+   "w": "host",
+   "norm": "host",
+   "start_s": 9.025,
+   "end_s": 9.357,
+   "line": 1,
+   "i": 22
+  },
+  {
+   "w": "hubs",
+   "norm": "hubs",
+   "start_s": 9.357,
+   "end_s": 9.69,
+   "line": 1,
+   "i": 23
+  },
+  {
+   "w": "and",
+   "norm": "and",
+   "start_s": 9.69,
+   "end_s": 10.022,
+   "line": 1,
+   "i": 24
+  },
+  {
+   "w": "UAF",
+   "norm": "uaf",
+   "start_s": 10.022,
+   "end_s": 10.355,
+   "line": 1,
+   "i": 25
+  },
+  {
+   "w": "ties",
+   "norm": "ties",
+   "start_s": 10.355,
+   "end_s": 10.687,
+   "line": 1,
+   "i": 26
+  },
+  {
+   "w": "its",
+   "norm": "its",
+   "start_s": 10.687,
+   "end_s": 11.02,
+   "line": 1,
+   "i": 27
+  },
+  {
+   "w": "roots",
+   "norm": "roots",
+   "start_s": 11.02,
+   "end_s": 11.352,
+   "line": 1,
+   "i": 28
+  },
+  {
+   "w": "to",
+   "norm": "to",
+   "start_s": 11.352,
+   "end_s": 11.685,
+   "line": 1,
+   "i": 29
+  },
+  {
+   "w": "that",
+   "norm": "that",
+   "start_s": 11.685,
+   "end_s": 12.017,
+   "line": 1,
+   "i": 30
+  },
+  {
+   "w": "year",
+   "norm": "year",
+   "start_s": 12.017,
+   "end_s": 12.35,
+   "line": 1,
+   "i": 31
+  },
+  {
+   "w": "Digital",
+   "norm": "digital",
+   "start_s": 12.65,
+   "end_s": 13.272,
+   "line": 2,
+   "i": 32
+  },
+  {
+   "w": "farming",
+   "norm": "farming",
+   "start_s": 13.272,
+   "end_s": 13.687,
+   "line": 2,
+   "i": 33
+  },
+  {
+   "w": "is",
+   "norm": "is",
+   "start_s": 13.687,
+   "end_s": 13.894,
+   "line": 2,
+   "i": 34
+  },
+  {
+   "w": "one",
+   "norm": "one",
+   "start_s": 13.894,
+   "end_s": 14.102,
+   "line": 2,
+   "i": 35
+  },
+  {
+   "w": "focus",
+   "norm": "focus",
+   "start_s": 14.102,
+   "end_s": 14.517,
+   "line": 2,
+   "i": 36
+  },
+  {
+   "w": "for",
+   "norm": "for",
+   "start_s": 14.517,
+   "end_s": 14.724,
+   "line": 2,
+   "i": 37
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 14.724,
+   "end_s": 14.931,
+   "line": 2,
+   "i": 38
+  },
+  {
+   "w": "hubs",
+   "norm": "hubs",
+   "start_s": 14.931,
+   "end_s": 15.139,
+   "line": 2,
+   "i": 39
+  },
+  {
+   "w": "and",
+   "norm": "and",
+   "start_s": 15.139,
+   "end_s": 15.346,
+   "line": 2,
+   "i": 40
+  },
+  {
+   "w": "it",
+   "norm": "it",
+   "start_s": 15.346,
+   "end_s": 15.553,
+   "line": 2,
+   "i": 41
+  },
+  {
+   "w": "takes",
+   "norm": "takes",
+   "start_s": 15.553,
+   "end_s": 15.968,
+   "line": 2,
+   "i": 42
+  },
+  {
+   "w": "in",
+   "norm": "in",
+   "start_s": 15.968,
+   "end_s": 16.176,
+   "line": 2,
+   "i": 43
+  },
+  {
+   "w": "AI",
+   "norm": "ai",
+   "start_s": 16.176,
+   "end_s": 16.383,
+   "line": 2,
+   "i": 44
+  },
+  {
+   "w": "and",
+   "norm": "and",
+   "start_s": 16.383,
+   "end_s": 16.59,
+   "line": 2,
+   "i": 45
+  },
+  {
+   "w": "remote",
+   "norm": "remote",
+   "start_s": 16.59,
+   "end_s": 17.005,
+   "line": 2,
+   "i": 46
+  },
+  {
+   "w": "sensing",
+   "norm": "sensing",
+   "start_s": 17.005,
+   "end_s": 17.42,
+   "line": 2,
+   "i": 47
+  },
+  {
+   "w": "But",
+   "norm": "but",
+   "start_s": 17.72,
+   "end_s": 17.94,
+   "line": 3,
+   "i": 48
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 17.94,
+   "end_s": 18.161,
+   "line": 3,
+   "i": 49
+  },
+  {
+   "w": "law",
+   "norm": "law",
+   "start_s": 18.161,
+   "end_s": 18.381,
+   "line": 3,
+   "i": 50
+  },
+  {
+   "w": "sets",
+   "norm": "sets",
+   "start_s": 18.381,
+   "end_s": 18.602,
+   "line": 3,
+   "i": 51
+  },
+  {
+   "w": "no",
+   "norm": "no",
+   "start_s": 18.602,
+   "end_s": 18.822,
+   "line": 3,
+   "i": 52
+  },
+  {
+   "w": "dollar",
+   "norm": "dollar",
+   "start_s": 18.822,
+   "end_s": 19.263,
+   "line": 3,
+   "i": 53
+  },
+  {
+   "w": "amount",
+   "norm": "amount",
+   "start_s": 19.263,
+   "end_s": 19.704,
+   "line": 3,
+   "i": 54
+  },
+  {
+   "w": "for",
+   "norm": "for",
+   "start_s": 19.704,
+   "end_s": 19.925,
+   "line": 3,
+   "i": 55
+  },
+  {
+   "w": "hubs",
+   "norm": "hubs",
+   "start_s": 19.925,
+   "end_s": 20.145,
+   "line": 3,
+   "i": 56
+  },
+  {
+   "w": "and",
+   "norm": "and",
+   "start_s": 20.145,
+   "end_s": 20.366,
+   "line": 3,
+   "i": 57
+  },
+  {
+   "w": "any",
+   "norm": "any",
+   "start_s": 20.366,
+   "end_s": 20.807,
+   "line": 3,
+   "i": 58
+  },
+  {
+   "w": "money",
+   "norm": "money",
+   "start_s": 20.807,
+   "end_s": 21.248,
+   "line": 3,
+   "i": 59
+  },
+  {
+   "w": "depends",
+   "norm": "depends",
+   "start_s": 21.248,
+   "end_s": 21.689,
+   "line": 3,
+   "i": 60
+  },
+  {
+   "w": "on",
+   "norm": "on",
+   "start_s": 21.689,
+   "end_s": 21.909,
+   "line": 3,
+   "i": 61
+  },
+  {
+   "w": "Congress",
+   "norm": "congress",
+   "start_s": 21.909,
+   "end_s": 22.35,
+   "line": 3,
+   "i": 62
+  },
+  {
+   "w": "So",
+   "norm": "so",
+   "start_s": 23.05,
+   "end_s": 23.259,
+   "line": 4,
+   "i": 63
+  },
+  {
+   "w": "for",
+   "norm": "for",
+   "start_s": 23.259,
+   "end_s": 23.468,
+   "line": 4,
+   "i": 64
+  },
+  {
+   "w": "now",
+   "norm": "now",
+   "start_s": 23.468,
+   "end_s": 23.677,
+   "line": 4,
+   "i": 65
+  },
+  {
+   "w": "Alaska's",
+   "norm": "alaskas",
+   "start_s": 23.677,
+   "end_s": 24.304,
+   "line": 4,
+   "i": 66
+  },
+  {
+   "w": "school",
+   "norm": "school",
+   "start_s": 24.304,
+   "end_s": 24.513,
+   "line": 4,
+   "i": 67
+  },
+  {
+   "w": "can",
+   "norm": "can",
+   "start_s": 24.513,
+   "end_s": 24.722,
+   "line": 4,
+   "i": 68
+  },
+  {
+   "w": "only",
+   "norm": "only",
+   "start_s": 24.722,
+   "end_s": 25.14,
+   "line": 4,
+   "i": 69
+  },
+  {
+   "w": "compete",
+   "norm": "compete",
+   "start_s": 25.14,
+   "end_s": 25.559,
+   "line": 4,
+   "i": 70
+  },
+  {
+   "w": "for",
+   "norm": "for",
+   "start_s": 25.559,
+   "end_s": 25.768,
+   "line": 4,
+   "i": 71
+  },
+  {
+   "w": "a",
+   "norm": "a",
+   "start_s": 25.768,
+   "end_s": 25.977,
+   "line": 4,
+   "i": 72
+  },
+  {
+   "w": "hub",
+   "norm": "hub",
+   "start_s": 25.977,
+   "end_s": 26.186,
+   "line": 4,
+   "i": 73
+  },
+  {
+   "w": "and",
+   "norm": "and",
+   "start_s": 26.186,
+   "end_s": 26.395,
+   "line": 4,
+   "i": 74
+  },
+  {
+   "w": "there",
+   "norm": "there",
+   "start_s": 26.395,
+   "end_s": 26.604,
+   "line": 4,
+   "i": 75
+  },
+  {
+   "w": "is",
+   "norm": "is",
+   "start_s": 26.604,
+   "end_s": 26.813,
+   "line": 4,
+   "i": 76
+  },
+  {
+   "w": "no",
+   "norm": "no",
+   "start_s": 26.813,
+   "end_s": 27.022,
+   "line": 4,
+   "i": 77
+  },
+  {
+   "w": "award",
+   "norm": "award",
+   "start_s": 27.022,
+   "end_s": 27.44,
+   "line": 4,
+   "i": 78
+  }
+ ],
+ "length_s": 27.44
+}

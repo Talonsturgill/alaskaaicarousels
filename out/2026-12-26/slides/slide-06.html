@@ -14,7 +14,7 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#1B2731}
 #pl{left:600px;top:738px;width:400px;font-family:"Manrope",sans-serif;font-weight:500;font-size:22px;line-height:1.3;color:#A3AFB8}
 #leg{left:715px;top:866px;width:130px;text-align:center;font-family:"Manrope",sans-serif;font-weight:700;font-size:18px;line-height:18px;letter-spacing:0.06em;color:#2A2A24}
 </style></head>
-<body data-ink='[{"hex":"#FFC72C","means":"the one Arctic OCS audit clause, the separate lit module","state":"present"},{"hex":"#D9542A","means":"never audited, not on this frame","state":"absent"}]'>
+<body data-contacts='[{"what":"the ARCTIC OCS module on the steel","shadow":[[836,931,26,10]],"ground":[[891,931,26,10]]}]' data-ink='[{"hex":"#FFC72C","means":"the one Arctic OCS audit clause, the separate lit module","state":"present"},{"hex":"#D9542A","means":"never audited, not on this frame","state":"absent"}]'>
 <canvas id="card" width="2160" height="2700"></canvas>
 <div class="x" id="title">Where Alaska is in this rule, and where it isn't</div>
 <div class="x k" id="kin" style="top:318px">IN THE RULE</div>
@@ -38,7 +38,7 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#1B2731}
  * an operator), and under them the North Slope coast engraved in white line from the DEM, lit
  * from the northwest, with no label of any kind. */
 const PROJ = { type: 'plan', lon0: -152, lat0: 70.3, k: 137.6, x0: 609.5, y0: 1110 };
-window.__akMap = { projection: PROJ, places: [], labels: [] };
+/* the map names no place, so it declares no __akMap (qa: a map that names no place needs no declaration) */
 window.renderReady = (async () => {
   await document.fonts.ready;
   AK.fitText(document.getElementById('title'), { min: 52, max: 64, maxLines: 2 });
@@ -84,7 +84,7 @@ window.renderReady = (async () => {
     const H = (x, y) => Math.max(0, E5(x, y)) * 0.07 + Math.max(0, y - 960) * 0.22;
     const L = [Math.sin(315 * Math.PI / 180) * Math.cos(35 * Math.PI / 180), -Math.cos(315 * Math.PI / 180) * Math.cos(35 * Math.PI / 180), Math.sin(35 * Math.PI / 180)];
     const shade = (x, y) => {
-      const dx = (H(x + 3, y) - H(x - 3, y)) / 6, dy = (H(x, y + 3) - H(x, y - 3)) / 6;
+      const Hs = (a, b) => Math.max(0, E5(a, b)) * 0.07; const dx = (Hs(x + 3, y) - Hs(x - 3, y)) / 6, dy = (Hs(x, y + 3) - Hs(x, y - 3)) / 6;
       const n = [-dx * 2.2, dy * 2.2, 1], m = Math.hypot(...n);
       return Math.max(0, (n[0] * L[0] + n[1] * L[1] + n[2] * L[2]) / m);
     };

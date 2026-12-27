@@ -1,0 +1,5 @@
+STATUS: SPAWN
+SPAWN: velocity-producer /home/user/alaskaaicarousels/out/2026-12-26/briefs/4.6-p3-velocity-producer-5.md
+AFTER: 4.6 velocity Phase 3 step 5 for 2026-12-26-velocity-2 (fresh video-judge scores the cut), reading $VW/out/2026-12-26-velocity-2/room/handoff.md
+FILES: $VW/out/velocity/2026-12-26-velocity-2/narration.json (signed, sha 36838e1e...03f3c5), copy.json; $VW/out/2026-12-26-velocity-2/room/{beats.json,brief.json,handoff.md}; out/2026-12-26/briefs/4.6-p3-velocity-producer-5.md; out/2026-12-26/HANDOFF.md
+NOTE: Lint forced smallest edits beyond checker text: line 1 uses checker's hook 2 framing, lines 2/4 "AI", line 6 drops "and no dollar figure" (said in line 5); recorded in fact_check.verdict. Per-platform captions for editions 1 to 3 don't exist yet; check against claims.json before publish.

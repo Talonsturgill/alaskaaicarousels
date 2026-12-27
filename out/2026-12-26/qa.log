@@ -1,0 +1,39 @@
+[warn] slide-01.html  fails=0 warns=2
+    warn: a material flag that may not reach the shader: bmat.map is assigned at assets/js/akannunciator.js:240 after the material was built, and nothing sets bmat.needsUpdate afterwards. This is CORRECT and needs nothing if the material has not been rendered yet, because three.js compiles the program at first render. Check it only if this material was already drawn, in which case add bmat.needsUpdate = true or pass the property in the constructor's options object
+    warn: outside safe zone: '01 / 07' at 882,70 118x28 (margin 80px)
+[warn] slide-02.html  fails=0 warns=4
+    warn: a material flag that may not reach the shader: bmat.map is assigned at assets/js/akannunciator.js:240 after the material was built, and nothing sets bmat.needsUpdate afterwards. This is CORRECT and needs nothing if the material has not been rendered yet, because three.js compiles the program at first render. Check it only if this material was already drawn, in which case add bmat.needsUpdate = true or pass the property in the constructor's options object
+    warn: tiny-text: 'SEMS audit in the past three years' (font-size 22px < 24px mobile floor (mark data-decorative if intentional))
+    warn: tiny-text: 'Never audited' (font-size 22px < 24px mobile floor (mark data-decorative if intentional))
+    warn: outside safe zone: '02 / 07' at 882,70 118x28 (margin 80px)
+[warn] slide-03.html  fails=0 warns=3
+    warn: curved surface shades as flat bands: mesh 1161 (ExtrudeGeometry) has 48 of 60 corner positions where neighbouring faces' normals step by up to 15 degrees, so every curve and bevel segment catches the light as its own flat facet (No.118 02's banded bore walls, two critic rounds). Call AKT.creaseNormals(geometry, 40) on it before it is rendered (AKT.extrude does by default); if the facets are meant, set userData.faceted = true
+    warn: the ground ends inside the picture: mesh 995 (footprint [900, 70]) runs out under 52 of 180 sample rays, the most visible at frame x 0.04, y 0.97 with 1 of its surface still through the fog, so the background shows where ground should be (No.116 08's 'lighter trapezoid' and 'curved mesh boundary', the flow critic's cause d at ship). Size the ground past the frustum, or close the fog (THREE.Fog far, or FogExp2 density) before its edge; if the edge is meant to show, set userData.edgeShown = true on the mesh
+    warn: outside safe zone: '03 / 07' at 882,70 118x28 (margin 80px)
+[warn] slide-04.html  fails=0 warns=14
+    warn: a material flag that may not reach the shader: bmat.map is assigned at assets/js/akannunciator.js:240 after the material was built, and nothing sets bmat.needsUpdate afterwards. This is CORRECT and needs nothing if the material has not been rendered yet, because three.js compiles the program at first render. Check it only if this material was already drawn, in which case add bmat.needsUpdate = true or pass the property in the constructor's options object
+    warn: tiny-text: 'Each panel is its own whole. Don't add them.' (font-size 22px < 24px mobile floor (mark data-decorative if intentional))
+    warn: tiny-text: 'A to C, one window is 1%. D, one per operator.' (font-size 22px < 24px mobile floor (mark data-decorative if intentional))
+    warn: tiny-text: 'A' (font-size 20px < 24px mobile floor (mark data-decorative if intentional))
+    warn: tiny-text: 'of active drilling rigs had a SEMS audit in three ' (font-size 22px < 24px mobile floor (mark data-decorative if intentional))
+    warn: tiny-text: 'B' (font-size 20px < 24px mobile floor (mark data-decorative if intentional))
+[warn] slide-05.html  fails=0 warns=9
+    warn: a material flag that may not reach the shader: bmat.map is assigned at assets/js/akannunciator.js:240 after the material was built, and nothing sets bmat.needsUpdate afterwards. This is CORRECT and needs nothing if the material has not been rendered yet, because three.js compiles the program at first render. Check it only if this material was already drawn, in which case add bmat.needsUpdate = true or pass the property in the constructor's options object
+    warn: curved surface shades as flat bands: mesh 52 (ExtrudeGeometry) has 1960 of 1960 corner positions where neighbouring faces' normals step by up to 22.5 degrees, so every curve and bevel segment catches the light as its own flat facet (No.118 02's banded bore walls, two critic rounds). Call AKT.creaseNormals(geometry, 40) on it before it is rendered (AKT.extrude does by default); if the facets are meant, set userData.faceted = true
+    warn: curved surface shades as flat bands: mesh 67 (ExtrudeGeometry) has 3920 of 3920 corner positions where neighbouring faces' normals step by up to 22.5 degrees, so every curve and bevel segment catches the light as its own flat facet (No.118 02's banded bore walls, two critic rounds). Call AKT.creaseNormals(geometry, 40) on it before it is rendered (AKT.extrude does by default); if the facets are meant, set userData.faceted = true
+    warn: top-loaded composition: the bottom third carries 68% of this slide's own average craft density (top 39% / mid 29% / bottom 20% of cells carrying craft) -- the dead lower zone. Extend the anchor, run the annotation furniture down, or move the mass; do not answer it with a bigger quiet zone [data-breather]
+    warn: tiny-text: 'PAPERWORK HOURS A YEAR' (font-size 20px < 24px mobile floor (mark data-decorative if intentional))
+    warn: tiny-text: 'ESTIMATED TOTAL, UNDISCOUNTED' (font-size 20px < 24px mobile floor (mark data-decorative if intentional))
+[warn] slide-06.html  fails=0 warns=8
+    warn: a material flag that may not reach the shader: bmat.map is assigned at assets/js/akannunciator.js:240 after the material was built, and nothing sets bmat.needsUpdate afterwards. This is CORRECT and needs nothing if the material has not been rendered yet, because three.js compiles the program at first render. Check it only if this material was already drawn, in which case add bmat.needsUpdate = true or pass the property in the constructor's options object
+    warn: tiny-text: 'IN THE RULE' (font-size 22px < 24px mobile floor (mark data-decorative if intentional))
+    warn: tiny-text: 'NOT IN THE RULE' (font-size 22px < 24px mobile floor (mark data-decorative if intentional))
+    warn: tiny-text: '64 operators assumed. The rule doesn't say where.' (font-size 22px < 24px mobile floor (mark data-decorative if intentional))
+    warn: tiny-text: 'ARCTIC OCS' (font-size 18px < 24px mobile floor (mark data-decorative if intentional))
+    warn: contact shadow: 'the ARCTIC OCS module on the steel': shadow L* 4.2 vs ground L* 8.4, dL 4.2 at 432w -- under the 8.0 L* comfort band; it reads, barely
+[warn] slide-07.html  fails=0 warns=3
+    warn: a material flag that may not reach the shader: bmat.map is assigned at assets/js/akannunciator.js:240 after the material was built, and nothing sets bmat.needsUpdate afterwards. This is CORRECT and needs nothing if the material has not been rendered yet, because three.js compiles the program at first render. Check it only if this material was already drawn, in which case add bmat.needsUpdate = true or pass the property in the constructor's options object
+    warn: contact shadow: 'the ACK guard ring on the desk': shadow L* 0.8 vs ground L* 7.1, dL 6.4 at 432w -- under the 8.0 L* comfort band; it reads, barely
+    warn: outside safe zone: '07 / 07' at 882,70 118x28 (margin 80px)
+reuse census (a record for the flow critic, not a gate): on more than 3 frames: AKANN.panel2d on 01,02,04,06,07; AKANN.states on 01,02,04,06,07; AKANN.three on 01,02,05,07; AKPOST.holdInk on 01,02,03,04,05,06,07; AKPOST.reserve on 01,02,03,04,05,06,07; akthree.contactShadow on 01,02,05,07; akthree.environment on 01,02,03,05,07
+verdict: WARN  (report -> out/2026-12-26/render/machine_qa.json)

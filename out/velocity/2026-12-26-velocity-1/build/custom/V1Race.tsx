@@ -13,7 +13,9 @@ const V1Race: React.FC<Props> = ({film, shot, frame: f}) => {
   const k = ramp(f, op - sec(0.35), 0.45, EASE.inOut);
   const lab = ramp(f, at(film, 'l5', 'report') - sec(0.12), 0.25);
   const t = clamp01((f - shot.from) / Math.max(1, shot.dur));
-  const zoom = lerp(1.05, 1.0, EASE.inOut(t));
+  const close = shot.shot_id === 's5-b';
+  const zoom = close ? lerp(1.45, 1.55, EASE.inOut(t)) : lerp(1.05, 1.0, EASE.inOut(t));
+  const qland = ramp(f, at(film, 'l5', 'authors') - sec(0.35), 0.35, EASE.decel);
   const slotY = (s: number) => 640 + s * 150;
   // [palette, matches query, slot before, slot after] for each column
   const right: [number, boolean, number, number][] = [[3, false, 0, 2], [0, true, 1, 0], [0, true, 2, 1]];
@@ -25,15 +27,15 @@ const V1Race: React.FC<Props> = ({film, shot, frame: f}) => {
   return (
     <Frame>
       <Board f={f} tint="#132430" />
-      <g transform={camT(zoom, 540, 700)}>
-        <Card x={415} y={300} w={250} h={175} p={0} f={f} glow={0.9} glowColor={AMBER} />
+      <g transform={close ? camT(zoom, 790, 760, -250, 60) : camT(zoom, 540, 700)}>
+        <g opacity={close ? 0 : qland} transform={`translate(0, ${close ? 0 : lerp(-240, 0, qland)})`}><Card x={415} y={300} w={250} h={175} p={0} f={f} glow={0.9} glowColor={AMBER} /></g>
         <text x={290} y={590} fontFamily={MONO} fontSize={34} fontWeight={700} fill={DIM} textAnchor="middle">TEXT ONLY</text>
         <text x={790} y={590} fontFamily={MONO} fontSize={34} fontWeight={700} fill={PAPER} textAnchor="middle">TEXT AND IMAGES</text>
         <line x1={540} y1={560} x2={540} y2={1100} stroke={DIM} strokeWidth={3} opacity={0.5} />
         {col(left, 190, false)}
         {col(right, 690, true)}
       </g>
-      <Chip x={540} y={495} text="SAME QUERY, TWO RANKINGS" k={lab} anchor="middle" size={30} />
+      {!close && <Chip x={540} y={495} text="SAME QUERY, TWO RANKINGS" k={lab} anchor="middle" size={30} />}
     </Frame>
   );
 };

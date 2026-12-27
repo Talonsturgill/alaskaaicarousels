@@ -6,7 +6,7 @@
  "proposition": "A journal paper by Arizona and Alaska researchers built AI that links reports of unusual environmental events by meaning, place and time, and it is still a research framework.",
  "payoff_frame": "The wall of field reports tied by teal threads under a RESEARCH FRAMEWORK stamp.",
  "hook_question": "What does this AI actually do with reports of unusual events?",
- "hook_answered_at_s": 18.258,
+ "hook_answered_at_s": 18.193,
  "voice": {
   "sha256": "ab8bcab0bb304616b1fc27fac7bfecab7cdd1a4a5e7da288ff5c1a46aa180f05",
   "timing": "out/2026-12-26-velocity-1/room/voice_timing.json",
@@ -15,7 +15,7 @@
  },
  "stake": {
   "words": "Arizona and Alaska",
-  "on_screen_s": 1.072,
+  "on_screen_s": 1.522,
   "shot_id": "s1-a"
  },
  "protagonist": {
@@ -55,14 +55,14 @@
       {
        "shot_id": "s1-a",
        "start_s": 0.0,
-       "duration_s": 2.2,
+       "duration_s": 2.7333,
        "purpose": "Opens on the wall of field reports the paper is about, one landing.",
        "what_the_viewer_sees": "A dark research board of nine field report cards, photo above notes, one card dropping into place while a teal AI reading frame travels across them.",
        "what_it_adds_beyond_the_words": "Reports carry a photo and written notes, and they arrive as a stream on one board.",
        "action": {
         "who": "report card",
         "verb": "drops into its slot on the board",
-        "peak_s": 1.072,
+        "peak_s": 1.522,
         "peak_word": "Arizona"
        },
        "characters": [
@@ -74,7 +74,7 @@
          "entrance_why": "The reader frame is already at work when the cut lands.",
          "acts_on_words": "Alaska",
          "verb": "locks its reading frame on the new report",
-         "peak_s": 2.097
+         "peak_s": 2.45
         }
        ],
        "props_and_labels": [
@@ -82,7 +82,7 @@
          "id": "lbl-journal",
          "carries_words": "December 22nd",
          "text_on_screen": "ACM JOURNAL PAPER",
-         "at_s": 0.765
+         "at_s": 0.95
         }
        ],
        "camera": {
@@ -97,7 +97,7 @@
         {
          "type": "sfx",
          "what": "paper card drop onto the board",
-         "at_s": 1.072,
+         "at_s": 1.522,
          "why": "The new report landing is the first event.",
          "kind": "paper",
          "gain_db": -26
@@ -109,15 +109,15 @@
       },
       {
        "shot_id": "s1-b",
-       "start_s": 2.2,
-       "duration_s": 5.15,
+       "start_s": 2.7333,
+       "duration_s": 4.6,
        "purpose": "Shows the AI reading one report, photo first and then the notes.",
        "what_the_viewer_sees": "Close on one report card, the teal frame snapping shut around it and a read line passing down the photo while the note lines light teal.",
        "what_it_adds_beyond_the_words": "The AI reads both the photo and the written notes of a single report.",
        "action": {
         "who": "AI reading frame",
         "verb": "snaps shut on the report",
-        "peak_s": 3.326,
+        "peak_s": 3.583,
         "peak_word": "aimed"
        },
        "characters": [
@@ -129,7 +129,7 @@
          "entrance_why": "The reader frame is already at work when the cut lands.",
          "acts_on_words": "aimed AI",
          "verb": "snaps shut and reads the report",
-         "peak_s": 3.326
+         "peak_s": 3.583
         }
        ],
        "props_and_labels": [
@@ -137,7 +137,7 @@
          "id": "lbl-photo",
          "carries_words": "reports",
          "text_on_screen": "PHOTO AND FIELD NOTES",
-         "at_s": 4.761
+         "at_s": 4.683
         }
        ],
        "camera": {
@@ -178,15 +178,15 @@
      "shots": [
       {
        "shot_id": "s2-a",
-       "start_s": 7.35,
-       "duration_s": 2.35,
+       "start_s": 7.3333,
+       "duration_s": 1.4667,
        "purpose": "Shows who wrote the paper and that Alaska is the smaller part.",
        "what_the_viewer_sees": "Under the paper's real title, seven author badges in a ring; two of them step outward and turn amber.",
        "what_it_adds_beyond_the_words": "The paper's full title, and the authors drawn as a ring with no lead.",
        "action": {
         "who": "two author badges",
         "verb": "step out of the ring and turn amber",
-        "peak_s": 7.65,
+        "peak_s": 7.71,
         "peak_word": "two"
        },
        "characters": [],
@@ -194,8 +194,8 @@
         {
          "id": "lbl-seven",
          "carries_words": "seven listed authors",
-         "text_on_screen": "7 AUTHORS",
-         "at_s": 8.19
+         "text_on_screen": "SEVEN AUTHORS",
+         "at_s": 8.243
         }
        ],
        "camera": {
@@ -210,7 +210,7 @@
         {
          "type": "sfx",
          "what": "soft pop as two badges step out",
-         "at_s": 7.65,
+         "at_s": 7.71,
          "why": "The two Alaska authors separate from the rest.",
          "kind": "pop",
          "gain_db": -26
@@ -222,15 +222,15 @@
       },
       {
        "shot_id": "s2-b",
-       "start_s": 9.7,
-       "duration_s": 2.6,
+       "start_s": 8.8,
+       "duration_s": 3.5,
        "purpose": "Separates the five non Alaska authors from the two at the consortium.",
        "what_the_viewer_sees": "Five grey badges move left under ARIZONA STATE AND WOODWELL, the two amber badges hold right under ANCHORAGE, a dashed line between.",
        "what_it_adds_beyond_the_words": "The other five authors are at Arizona State and Woodwell, and the consortium sits in Anchorage.",
        "action": {
         "who": "five grey badges",
         "verb": "move left across a dashed divider",
-        "peak_s": 9.81,
+        "peak_s": 9.777,
         "peak_word": "Alaska"
        },
        "characters": [],
@@ -239,13 +239,13 @@
          "id": "lbl-az",
          "carries_words": "authors",
          "text_on_screen": "ARIZONA STATE AND WOODWELL",
-         "at_s": 10.71
+         "at_s": 10.643
         },
         {
          "id": "lbl-anc",
          "carries_words": "Alaska Native Tribal Health Consortium",
          "text_on_screen": "ANCHORAGE",
-         "at_s": 11.25
+         "at_s": 11.177
         }
        ],
        "camera": {
@@ -259,7 +259,8 @@
        "sound": [],
        "caption_chunk": "Two at ANTHC",
        "framing": "medium close",
-       "scene": "v1"
+       "scene": "v1",
+       "hold": "The split holds while the consortium's full name is said."
       }
      ]
     }
@@ -284,14 +285,14 @@
       {
        "shot_id": "s3-a",
        "start_s": 12.3,
-       "duration_s": 1.65,
+       "duration_s": 1.6333,
        "purpose": "Shows that the dead whale is the abstract's own example, in its words.",
        "what_the_viewer_sees": "A close-up of the paper's abstract page, an amber highlighter sweeping across the line (e.g., a dead whale washed ashore in Alaska).",
        "what_it_adds_beyond_the_words": "It is the paper's own words, an e.g. in the abstract, not a reported event.",
        "action": {
         "who": "highlighter",
         "verb": "sweeps across the example line",
-        "peak_s": 13.239,
+        "peak_s": 13.19,
         "peak_word": "example"
        },
        "characters": [],
@@ -300,7 +301,7 @@
          "id": "lbl-abs",
          "carries_words": "the paper's own example",
          "text_on_screen": "FROM THE ABSTRACT",
-         "at_s": 12.55
+         "at_s": 12.523
         }
        ],
        "camera": {
@@ -318,15 +319,15 @@
       },
       {
        "shot_id": "s3-b",
-       "start_s": 13.95,
-       "duration_s": 3.65,
+       "start_s": 13.9333,
+       "duration_s": 3.6667,
        "purpose": "Places the example in Alaska without inventing a site for it.",
        "what_the_viewer_sees": "An overhead outline of Alaska tracing itself from the house geography, then an example report card dropping onto the map.",
        "what_it_adds_beyond_the_words": "No site is named in the paper, so none is pinned on the map.",
        "action": {
         "who": "Alaska coastline",
         "verb": "traces itself onto the board",
-        "peak_s": 14.618,
+        "peak_s": 14.49,
         "peak_word": "Alaska"
        },
        "characters": [],
@@ -335,7 +336,7 @@
          "id": "lbl-site",
          "carries_words": "washed ashore",
          "text_on_screen": "SITE NOT NAMED",
-         "at_s": 16.8
+         "at_s": 16.723
         }
        ],
        "camera": {
@@ -350,7 +351,7 @@
         {
          "type": "sfx",
          "what": "card drop on the map",
-         "at_s": 16.8,
+         "at_s": 16.723,
          "why": "The example report lands in Alaska.",
          "kind": "drop",
          "gain_db": -26
@@ -385,7 +386,7 @@
        "action": {
         "who": "notes card and photo card",
         "verb": "slide together and fuse",
-        "peak_s": 18.258,
+        "peak_s": 18.193,
         "peak_word": "fuses"
        },
        "characters": [
@@ -397,7 +398,7 @@
          "entrance_why": "The reader frame is already at work when the cut lands.",
          "acts_on_words": "fuses",
          "verb": "fuses the notes and the photo into one row",
-         "peak_s": 18.258
+         "peak_s": 18.193
         }
        ],
        "props_and_labels": [
@@ -405,7 +406,7 @@
          "id": "lbl-camera",
          "carries_words": "One method",
          "text_on_screen": "CAMERA",
-         "at_s": 19.887
+         "at_s": 19.693
         }
        ],
        "camera": {
@@ -420,7 +421,7 @@
         {
          "type": "sfx",
          "what": "whoosh as the two cards fuse",
-         "at_s": 18.258,
+         "at_s": 18.193,
          "why": "The fusion is the method's single act.",
          "kind": "whoosh",
          "gain_db": -26
@@ -440,7 +441,7 @@
        "action": {
         "who": "candidate list",
         "verb": "reorders with the near reports rising",
-        "peak_s": 21.399,
+        "peak_s": 21.327,
         "peak_word": "reranks"
        },
        "characters": [
@@ -452,7 +453,7 @@
          "entrance_why": "The reader frame is already at work when the cut lands.",
          "acts_on_words": "reranks",
          "verb": "reranks the candidate list",
-         "peak_s": 21.399
+         "peak_s": 21.327
         }
        ],
        "props_and_labels": [
@@ -460,7 +461,7 @@
          "id": "lbl-astra",
          "carries_words": "another reranks",
          "text_on_screen": "ASTRA",
-         "at_s": 22.562
+         "at_s": 22.427
         }
        ],
        "camera": {
@@ -475,7 +476,7 @@
         {
          "type": "sfx",
          "what": "tick as the list reorders",
-         "at_s": 21.399,
+         "at_s": 21.327,
          "why": "The rerank is the method's act.",
          "kind": "tick",
          "gain_db": -26
@@ -508,14 +509,49 @@
       {
        "shot_id": "s5-a",
        "start_s": 23.8,
-       "duration_s": 3.15,
-       "purpose": "Shows the authors' result as two rankings of the same query.",
-       "what_the_viewer_sees": "One query card above two columns, TEXT ONLY and TEXT AND IMAGES; on outperforms the right column pulls the matching reports to the top.",
-       "what_it_adds_beyond_the_words": "The same query ranked two ways, with no score drawn because the abstract gives none.",
+       "duration_s": 1.5,
+       "purpose": "Sets up the authors' result as one query ranked two ways.",
+       "what_the_viewer_sees": "A query report drops in above two columns of candidate reports, headed TEXT ONLY and TEXT AND IMAGES.",
+       "what_it_adds_beyond_the_words": "The same query is ranked two ways, with no score drawn because the abstract gives none.",
+       "action": {
+        "who": "query report",
+        "verb": "drops in above both columns",
+        "peak_s": 24.26,
+        "peak_word": "authors"
+       },
+       "characters": [],
+       "props_and_labels": [
+        {
+         "id": "lbl-same",
+         "carries_words": "the authors report",
+         "text_on_screen": "SAME QUERY, TWO RANKINGS",
+         "at_s": 24.727
+        }
+       ],
+       "camera": {
+        "angle": "wide",
+        "move": "slow pull back",
+        "motivated_by": "Showing both rankings side by side.",
+        "easing": "ease in out"
+       },
+       "carry_into_next_cut": "The cut moves in on the right column, which is about to move.",
+       "transition": "J cut under the voice",
+       "sound": [],
+       "caption_chunk": "The authors report",
+       "framing": "wide",
+       "scene": "v1"
+      },
+      {
+       "shot_id": "s5-b",
+       "start_s": 25.3,
+       "duration_s": 1.6333,
+       "purpose": "Shows the authors' result, the text and images ranking beating text only.",
+       "what_the_viewer_sees": "Closer on the TEXT AND IMAGES column as its two amber matching reports rise to the top past a grey one.",
+       "what_it_adds_beyond_the_words": "The matching reports rise only where the photo is read too.",
        "action": {
         "who": "text and images column",
         "verb": "pulls the matching reports to the top",
-        "peak_s": 25.742,
+        "peak_s": 25.66,
         "peak_word": "outperforms"
        },
        "characters": [
@@ -527,41 +563,34 @@
          "entrance_why": "The reader frame is already at work when the cut lands.",
          "acts_on_words": "outperforms",
          "verb": "pulls the matching reports up",
-         "peak_s": 25.742
+         "peak_s": 25.66
         }
        ],
-       "props_and_labels": [
-        {
-         "id": "lbl-same",
-         "carries_words": "the authors report",
-         "text_on_screen": "SAME QUERY, TWO RANKINGS",
-         "at_s": 24.894
-        }
-       ],
+       "props_and_labels": [],
        "camera": {
-        "angle": "wide",
-        "move": "slow pull back",
-        "motivated_by": "Showing both rankings side by side.",
+        "angle": "medium",
+        "move": "creep in",
+        "motivated_by": "The column that moves is the subject.",
         "easing": "ease in out"
        },
-       "carry_into_next_cut": "The top match in the right column becomes the close up.",
-       "transition": "J cut under the voice",
+       "carry_into_next_cut": "The top match becomes the close up.",
+       "transition": "cut on action",
        "sound": [],
        "caption_chunk": "Beats text only AI",
-       "framing": "wide",
+       "framing": "medium close",
        "scene": "v1"
       },
       {
-       "shot_id": "s5-b",
-       "start_s": 26.95,
-       "duration_s": 3.3,
+       "shot_id": "s5-c",
+       "start_s": 26.9333,
+       "duration_s": 3.3334,
        "purpose": "Shows what ranking similar reports means on one pair.",
        "what_the_viewer_sees": "Close on the query report and its top match side by side; the AI frame settles on the match and a teal thread ties the two.",
        "what_it_adds_beyond_the_words": "A match is another report of the same kind of event, tied to the query.",
        "action": {
         "who": "teal thread",
         "verb": "ties the query to its top match",
-        "peak_s": 28.167,
+        "peak_s": 27.96,
         "peak_word": "similar"
        },
        "characters": [
@@ -573,7 +602,7 @@
          "entrance_why": "The reader frame is already at work when the cut lands.",
          "acts_on_words": "ranking",
          "verb": "settles on the top match",
-         "peak_s": 27.682
+         "peak_s": 27.527
         }
        ],
        "props_and_labels": [
@@ -581,7 +610,7 @@
          "id": "lbl-top",
          "carries_words": "similar reports",
          "text_on_screen": "TOP MATCH",
-         "at_s": 28.895
+         "at_s": 28.66
         }
        ],
        "camera": {
@@ -620,15 +649,15 @@
      "shots": [
       {
        "shot_id": "s6-a",
-       "start_s": 30.25,
-       "duration_s": 5.02,
+       "start_s": 30.2667,
+       "duration_s": 6.3333,
        "purpose": "Pays off with the wall of reports linked, stamped as a research framework, then settles back to the first frame.",
        "what_the_viewer_sees": "The first frame's wall of report cards, now tied by teal threads, a RESEARCH FRAMEWORK stamp landing over it, then the threads letting go and the card lifting as in frame 0.",
        "what_it_adds_beyond_the_words": "It is a framework in a paper, tested on LEO Network data, not a tool in use.",
        "action": {
         "who": "research framework stamp",
         "verb": "lands over the linked wall",
-        "peak_s": 31.099,
+        "peak_s": 31.247,
         "peak_word": "framework"
        },
        "characters": [],
@@ -637,7 +666,7 @@
          "id": "lbl-leo",
          "carries_words": "data from the Local Environmental Observer Network",
          "text_on_screen": "TESTED ON LEO NETWORK DATA",
-         "at_s": 33.046
+         "at_s": 33.213
         }
        ],
        "camera": {
@@ -652,7 +681,7 @@
         {
          "type": "sfx",
          "what": "rubber stamp on the board",
-         "at_s": 31.099,
+         "at_s": 31.247,
          "why": "The stamp is the film's verdict.",
          "kind": "stamp",
          "gain_db": -26
@@ -769,7 +798,7 @@
   "last_line_id": "l6",
   "loops_to_frame_0": "The wall of report cards settles back to frame 0, threads released and the same card lifted, under the teal reading frame."
  },
- "length_s": 35.27,
+ "length_s": 36.6,
  "key_idea_metaphors": {
   "candidates": [
    "A wall of field report cards tied by threads, the AI as a reading frame (chosen: it is the data itself)",

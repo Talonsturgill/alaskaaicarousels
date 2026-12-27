@@ -26,7 +26,7 @@ const V1Coast: React.FC<Props> = ({film, shot, frame: f}) => {
       <Board f={f} tint="#10273a" />
       <g transform={camT(zoom, 540, 650)}>
         <g transform={`translate(${MX}, ${MY}) scale(${s})`}>
-          <path d={AK_GEO_PATH} fill={TEAL} fillOpacity={0.22 * fill} stroke={TEAL} strokeOpacity={0.25 + 0.25 * shimmer * fill} strokeWidth={14 / s} />
+          <path d={AK_GEO_PATH} fill={TEAL} fillOpacity={0.22 * fill} stroke={TEAL} strokeOpacity={0.25 + 0.25 * shimmer * fill} strokeWidth={6 / s} strokeLinejoin="round" />
           <path d={AK_GEO_PATH} fill="none" stroke={PAPER} strokeWidth={3.2 / s} pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - draw} />
         </g>
         <g opacity={land} transform={`translate(0, ${lerp(-260, 0, land)})`}>

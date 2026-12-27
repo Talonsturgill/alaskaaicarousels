@@ -9,12 +9,12 @@ canvas#art{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:1}
 .jb{font-family:"JetBrains Mono",monospace;font-weight:500}
 #count{right:80px;top:70px;font-size:28px;line-height:28px;color:#8C99A3;text-align:right}
 #site{left:80px;top:1282px;font-size:20px;line-height:20px;color:#46545F}
-#hook{left:72px;top:80px;width:600px;height:250px;font-family:"Unbounded",sans-serif;font-weight:600;font-size:240px;line-height:1.0;letter-spacing:-0.02em;color:#F4F8FF;font-variant-numeric:tabular-nums lining-nums;white-space:nowrap}
+#hook{left:72px;top:80px;width:780px;height:250px;font-family:"Unbounded",sans-serif;font-weight:600;font-size:240px;line-height:1.0;letter-spacing:-0.02em;color:#F4F8FF;font-variant-numeric:tabular-nums lining-nums;white-space:nowrap}
 #deck{left:80px;top:350px;width:900px;font-family:"Manrope",sans-serif;font-weight:500;font-size:38px;line-height:1.3;color:#F4F8FF}
 #stamp{left:80px;top:1132px;width:228px;font-family:"Manrope",sans-serif;font-weight:650;font-size:20px;line-height:1.25;letter-spacing:0.08em;text-transform:uppercase;color:#8C99A3}
 #tagtxt{font-family:"Manrope",sans-serif;font-weight:700;font-size:16px;line-height:16px;letter-spacing:0.06em;color:#2A2A24;transform-origin:0 0;white-space:nowrap}
 </style></head>
-<body data-ink='[{"hex":"#FFC72C","means":"audited, lit on the 27 windows","state":"present"},{"hex":"#D9542A","means":"never audited, which this frame does not show yet","state":"absent"}]'>
+<body data-contacts='[{"what":"the panel bezel on the console face","shadow":[[587,1208,26,8]],"ground":[[587,1244,26,8]]}]' data-ink='[{"hex":"#FFC72C","means":"audited, lit on the 27 windows","state":"present"},{"hex":"#D9542A","means":"never audited, which this frame does not show yet","state":"absent"}]'>
 <canvas id="art" width="2160" height="2700"></canvas>
 <div id="grain"></div>
 <div class="t" id="hook">27%</div>
@@ -34,7 +34,7 @@ canvas#art{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:1}
 const PAL = AKANN.PAL, SEED = AKANN.SEED + 1;
 window.renderReady = (async () => {
   await document.fonts.ready;
-  AK.fitText(document.getElementById('hook'), { min: 220, max: 260, maxLines: 1 });
+  AK.fitText(document.getElementById('hook'), { min: 220, max: 240, maxLines: 1 });
   AK.fitText(document.getElementById('deck'), { min: 34, max: 38, maxLines: 2 });
   AK.grainOn(document.getElementById('grain'), { size: 280, strength: 46, seed: SEED });
   const cv = document.getElementById('art'), cx = cv.getContext('2d');

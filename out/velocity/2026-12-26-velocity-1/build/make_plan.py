@@ -12,7 +12,24 @@ LINES = [l for l in T["lines"]]
 WORDS = T["words"]
 
 
+FILM = json.load(open(B / "film.json")) if (B / "film.json").exists() else None
+
+
 def w(line, word, occ=1):
+    """Real (whisper) word start from film.json, which the render keys every animation to."""
+    if FILM is None:
+        return est(line, word, occ)
+    n = 0
+    for x in FILM["timing"]["lines"][line - 1]["words"]:
+        if x["w"].strip(",.'").lower() == word.lower().strip(",.'"):
+            n += 1
+            if n == occ:
+                e = est(line, word, occ)
+                return round(min(max(x["s"], e - 0.45), e + 0.45), 3)
+    raise SystemExit(f"no real word {word} in line {line}")
+
+
+def est(line, word, occ=1):
     n = 0
     for x in WORDS:
         if x["line"] == line - 1 and x["w"].strip(",.'").lower() == word.lower().strip(",.'"):
@@ -62,7 +79,7 @@ shot(1, "s1-a", 0.0, "V1Wall", "wide", "wide", "slow push in", "The wall of repo
      props=[lab("lbl-journal", "December 22nd", "ACM JOURNAL PAPER", w(1, "22nd"))],
      sound=[sfx("paper card drop onto the board", w(1, "Arizona"), "The new report landing is the first event.", "paper")],
      caption="Arizona and Alaska", carry="The reading frame stays on the new card and the cut moves in on it.")
-shot(1, "s1-b", 2.4, "V1Scan", "close", "close", "slow push in", "The report under the frame is the subject.",
+shot(1, "s1-b", 2.75, "V1Scan", "close", "close", "slow push in", "The report under the frame is the subject.",
      "Shows the AI reading one report, photo first and then the notes.",
      "Close on one report card, the teal frame snapping shut around it and a read line passing down the photo while the note lines light teal.",
      "The AI reads both the photo and the written notes of a single report.",
@@ -76,17 +93,18 @@ shot(2, "s2-a", 7.35, "V1Authors", "medium", "medium", "slow pull back", "Showin
      "Under the paper's real title, seven author badges in a ring; two of them step outward and turn amber.",
      "The paper's full title, and the authors drawn as a ring with no lead.",
      "two author badges", "step out of the ring and turn amber", "two",
-     props=[lab("lbl-seven", "seven listed authors", "7 AUTHORS", w(2, "seven"))],
+     props=[lab("lbl-seven", "seven listed authors", "SEVEN AUTHORS", w(2, "seven"))],
      sound=[sfx("soft pop as two badges step out", w(2, "two"), "The two Alaska authors separate from the rest.", "pop")],
      caption="Two of seven authors", carry="The two amber badges carry into the split.")
-shot(2, "s2-b", 9.7, "V1Badge", "insert", "medium close", "creep in", "The split between the two groups is the point.",
+shot(2, "s2-b", 8.75, "V1Badge", "insert", "medium close", "creep in", "The split between the two groups is the point.",
      "Separates the five non Alaska authors from the two at the consortium.",
      "Five grey badges move left under ARIZONA STATE AND WOODWELL, the two amber badges hold right under ANCHORAGE, a dashed line between.",
      "The other five authors are at Arizona State and Woodwell, and the consortium sits in Anchorage.",
      "five grey badges", "move left across a dashed divider", "Alaska",
      props=[lab("lbl-az", "authors", "ARIZONA STATE AND WOODWELL", w(2, "Tribal")),
             lab("lbl-anc", "Alaska Native Tribal Health Consortium", "ANCHORAGE", w(2, "Consortium"))],
-     caption="Two at ANTHC", carry="The amber of Alaska carries into the highlighted line of the abstract.")
+     caption="Two at ANTHC", carry="The amber of Alaska carries into the highlighted line of the abstract.",
+     hold="The split holds while the consortium's full name is said.")
 shot(3, "s3-a", 12.3, "V1Abstract", "close", "insert", "slow track left", "Reading along the abstract line.",
      "Shows that the dead whale is the abstract's own example, in its words.",
      "A close-up of the paper's abstract page, an amber highlighter sweeping across the line (e.g., a dead whale washed ashore in Alaska).",
@@ -121,14 +139,20 @@ shot(4, "s4-b", 20.95, "V1Astra", "medium", "medium", "slow push in", "The reord
      sound=[sfx("tick as the list reorders", w(4, "reranks"), "The rerank is the method's act.", "tick")],
      caption="Place and time", carry="The top two cards carry into the side by side rankings.")
 shot(5, "s5-a", 23.8, "V1Race", "wide", "wide", "slow pull back", "Showing both rankings side by side.",
-     "Shows the authors' result as two rankings of the same query.",
-     "One query card above two columns, TEXT ONLY and TEXT AND IMAGES; on outperforms the right column pulls the matching reports to the top.",
-     "The same query ranked two ways, with no score drawn because the abstract gives none.",
+     "Sets up the authors' result as one query ranked two ways.",
+     "A query report drops in above two columns of candidate reports, headed TEXT ONLY and TEXT AND IMAGES.",
+     "The same query is ranked two ways, with no score drawn because the abstract gives none.",
+     "query report", "drops in above both columns", "authors",
+     props=[lab("lbl-same", "the authors report", "SAME QUERY, TWO RANKINGS", w(5, "report"))],
+     caption="The authors report", carry="The cut moves in on the right column, which is about to move.")
+shot(5, "s5-b", 25.4, "V1Race", "medium", "medium close", "creep in", "The column that moves is the subject.",
+     "Shows the authors' result, the text and images ranking beating text only.",
+     "Closer on the TEXT AND IMAGES column as its two amber matching reports rise to the top past a grey one.",
+     "The matching reports rise only where the photo is read too.",
      "text and images column", "pulls the matching reports to the top", "outperforms",
      chars=[ai("outperforms", 5, "pulls the matching reports up")],
-     props=[lab("lbl-same", "the authors report", "SAME QUERY, TWO RANKINGS", w(5, "report"))],
-     caption="Beats text only AI", carry="The top match in the right column becomes the close up.")
-shot(5, "s5-b", 27.0, "V1Match", "close", "close", "creep in", "The tie between query and match is the subject.",
+     caption="Beats text only AI", carry="The top match becomes the close up.")
+shot(5, "s5-c", 27.0, "V1Match", "close", "close", "creep in", "The tie between query and match is the subject.",
      "Shows what ranking similar reports means on one pair.",
      "Close on the query report and its top match side by side; the AI frame settles on the match and a teal thread ties the two.",
      "A match is another report of the same kind of event, tied to the query.",
@@ -157,8 +181,8 @@ BEATS = [("b1", "Arizona and Alaska researchers aimed AI at reports of unusual e
 
 TRANS = {"s1-b": "cut on action", "s2-a": "J cut under the voice", "s2-b": "match cut on the amber badges",
          "s3-a": "J cut under the voice", "s3-b": "match cut on the word Alaska", "s4-a": "J cut under the voice",
-         "s4-b": "cut on action", "s5-a": "J cut under the voice", "s5-b": "cut on action", "s6-a": "J cut under the voice"}
-length = T["length_s"]
+         "s4-b": "cut on action", "s5-a": "J cut under the voice", "s5-b": "cut on action", "s5-c": "cut on action", "s6-a": "J cut under the voice"}
+length = 36.6  # deck_reel needs the last take plus 0.3s before a 1.0s tail
 starts = [s["start_s"] for s in S] + [length]
 lines_out = {}
 for i, s in enumerate(S):
@@ -181,7 +205,7 @@ for bid, summ, link, lis in BEATS:
     for li in lis:
         L = LINES[li - 1]
         ls.append({"line_id": f"l{li}", "text": L["text"], "start_s": L["start_s"], "end_s": L["end_s"],
-                   "accent_word": ACCENT[li], "accent_word_s": w(li, ACCENT[li]), "claim_ids": CLAIMS[li],
+                   "accent_word": ACCENT[li], "accent_word_s": est(li, ACCENT[li]), "claim_ids": CLAIMS[li],
                    "shots": lines_out[li]})
     beats.append({"beat_id": bid, "summary": summ, "link_to_next": link, "lines": ls})
 

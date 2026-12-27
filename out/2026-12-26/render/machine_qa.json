@@ -1,0 +1,280 @@
+{
+  "slides": [
+    {
+      "file": "slide-01.html",
+      "fails": [],
+      "warns": [
+        "a material flag that may not reach the shader: bmat.map is assigned at assets/js/akannunciator.js:240 after the material was built, and nothing sets bmat.needsUpdate afterwards. This is CORRECT and needs nothing if the material has not been rendered yet, because three.js compiles the program at first render. Check it only if this material was already drawn, in which case add bmat.needsUpdate = true or pass the property in the constructor's options object",
+        "outside safe zone: '01 / 07' at 882,70 118x28 (margin 80px)"
+      ],
+      "contacts": [
+        "'the panel bezel on the console face': shadow L* 3.1 vs ground L* 12.2, dL 9.0 at 432w"
+      ],
+      "motifs": [
+        "'the annunciator, 27 gold windows of 100': canvas 98.8 dE, page 99.1 dE, 100% of its rect is clear of opaque DOM",
+        "'the PROPOSED tag on the TEST button': canvas 73.3 dE, page 73.0 dE, 77% of its rect is clear of opaque DOM (div#tagtxt.t stands on the rest)"
+      ],
+      "fits": [
+        "hook '27%' fits 1/1 lines at 239.5px",
+        "deck 'of active offshore drilling rigs had a SEMS ' fits 2/2 lines at 37.5px"
+      ],
+      "asserts": [
+        "'27 of 100 windows lit gold, one per percent of active drilling rigs audited' holds: 27 vs 27 marks, counted over 27 declared marks (within 0)",
+        "'27 of 100 windows lit gold, one per percent of active drilling rigs audited': 27 mark centres probed at r=14px, cohort median 58.7 dE, all present (weakest 57.3 dE)",
+        "'100 windows on the panel, the whole of active drilling rigs' holds: 100 vs 100 marks, counted over 100 declared marks (within 0)",
+        "'100 windows on the panel, the whole of active drilling rigs': 100 mark centres probed at r=14px, cohort median 31.3 dE, all present (weakest 29.7 dE)"
+      ]
+    },
+    {
+      "file": "slide-02.html",
+      "fails": [],
+      "warns": [
+        "a material flag that may not reach the shader: bmat.map is assigned at assets/js/akannunciator.js:240 after the material was built, and nothing sets bmat.needsUpdate afterwards. This is CORRECT and needs nothing if the material has not been rendered yet, because three.js compiles the program at first render. Check it only if this material was already drawn, in which case add bmat.needsUpdate = true or pass the property in the constructor's options object",
+        "tiny-text: 'SEMS audit in the past three years' (font-size 22px < 24px mobile floor (mark data-decorative if intentional))",
+        "tiny-text: 'Never audited' (font-size 22px < 24px mobile floor (mark data-decorative if intentional))",
+        "outside safe zone: '02 / 07' at 882,70 118x28 (margin 80px)"
+      ],
+      "contacts": [
+        "'the panel bezel on the console face': shadow L* 3.0 vs ground L* 12.3, dL 9.4 at 432w"
+      ],
+      "motifs": [
+        "'the annunciator, 27 gold and 50 oxide of 100': canvas 88.4 dE, page 91.5 dE, 100% of its rect is clear of opaque DOM",
+        "'the PROPOSED tag, swung on its wire': canvas 75.8 dE, page 58.1 dE, 72% of its rect is clear of opaque DOM (div#tagtxt.c stands on the rest)"
+      ],
+      "leaders": [
+        "leader 'the gold block, audited in the past three years' lands 2.0px from its target",
+        "leader 'the oxide block, never audited' lands 2.0px from its target",
+        "leader 'the gold block, audited in the past three years' meets its label 13.7px away",
+        "leader 'the oxide block, never audited' meets its label 13.7px away",
+        "leader 'the gold block, audited in the past three years' is drawn 181 px at 7 degrees, inside the pointer band",
+        "leader 'the oxide block, never audited' is drawn 181 px at 7 degrees, inside the pointer band"
+      ],
+      "fits": [
+        "head '50% had never been audited' fits 2/3 lines at 75.5px",
+        "body 'Interior's own proposed rule, published Dece' fits 5/5 lines at 31.5px"
+      ],
+      "asserts": [
+        "'27 gold windows, audited in the past three years' holds: 27 vs 27 marks, counted over 27 declared marks (within 0)",
+        "'27 gold windows, audited in the past three years': 27 mark centres probed at r=14px, cohort median 66.8 dE, all present (weakest 65.6 dE)",
+        "'50 oxide windows, never audited, exactly the bottom five rows' holds: 50 vs 50 marks, counted over 50 declared marks (within 0)",
+        "'50 oxide windows, never audited, exactly the bottom five rows': 50 mark centres probed at r=14px, cohort median 44.7 dE, all present (weakest 43.3 dE)",
+        "'23 unlit windows between the two shares, unnamed' holds: 23 vs 23 marks, counted over 23 declared marks (within 0)",
+        "'23 unlit windows between the two shares, unnamed': 23 mark centres probed at r=14px, cohort median 30.6 dE, all present (weakest 30.1 dE)"
+      ]
+    },
+    {
+      "file": "slide-03.html",
+      "fails": [],
+      "warns": [
+        "curved surface shades as flat bands: mesh 1161 (ExtrudeGeometry) has 48 of 60 corner positions where neighbouring faces' normals step by up to 15 degrees, so every curve and bevel segment catches the light as its own flat facet (No.118 02's banded bore walls, two critic rounds). Call AKT.creaseNormals(geometry, 40) on it before it is rendered (AKT.extrude does by default); if the facets are meant, set userData.faceted = true",
+        "the ground ends inside the picture: mesh 995 (footprint [900, 70]) runs out under 52 of 180 sample rays, the most visible at frame x 0.04, y 0.97 with 1 of its surface still through the fog, so the background shows where ground should be (No.116 08's 'lighter trapezoid' and 'curved mesh boundary', the flow critic's cause d at ship). Size the ground past the frustum, or close the fog (THREE.Fog far, or FogExp2 density) before its edge; if the edge is meant to show, set userData.edgeShown = true on the mesh",
+        "outside safe zone: '03 / 07' at 882,70 118x28 (margin 80px)"
+      ],
+      "contacts": [
+        "'the controller chassis on the backplate': shadow L* 11.2 vs ground L* 21.4, dL 10.3 at 432w"
+      ],
+      "motifs": [
+        "'the safety controller chassis on its DIN rail, on the focal plane': canvas 50.3 dE, page 59.1 dE, 99% of its rect is clear of opaque DOM (div#tagtxt.w stands on the rest)",
+        "'the PROPOSED tag hung on the CPU keyswitch': canvas 46.6 dE, page 70.8 dE, 77% of its rect is clear of opaque DOM (div#tagtxt.w stands on the rest)",
+        "'the one lit pilot light, blurred, nearest the lens': canvas 2.0 dE, page 2.8 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "fits": [
+        "head 'The software that runs the platform' fits 3/3 lines at 71.5px",
+        "body 'The rule would bring OT hardware and softwar' fits 6/7 lines at 29.5px"
+      ]
+    },
+    {
+      "file": "slide-04.html",
+      "fails": [],
+      "warns": [
+        "a material flag that may not reach the shader: bmat.map is assigned at assets/js/akannunciator.js:240 after the material was built, and nothing sets bmat.needsUpdate afterwards. This is CORRECT and needs nothing if the material has not been rendered yet, because three.js compiles the program at first render. Check it only if this material was already drawn, in which case add bmat.needsUpdate = true or pass the property in the constructor's options object",
+        "tiny-text: 'Each panel is its own whole. Don't add them.' (font-size 22px < 24px mobile floor (mark data-decorative if intentional))",
+        "tiny-text: 'A to C, one window is 1%. D, one per operator.' (font-size 22px < 24px mobile floor (mark data-decorative if intentional))",
+        "tiny-text: 'A' (font-size 20px < 24px mobile floor (mark data-decorative if intentional))",
+        "tiny-text: 'of active drilling rigs had a SEMS audit in three ' (font-size 22px < 24px mobile floor (mark data-decorative if intentional))",
+        "tiny-text: 'B' (font-size 20px < 24px mobile floor (mark data-decorative if intentional))",
+        "tiny-text: 'of active drilling rigs had never been audited' (font-size 22px < 24px mobile floor (mark data-decorative if intentional))",
+        "tiny-text: 'C' (font-size 20px < 24px mobile floor (mark data-decorative if intentional))",
+        "tiny-text: 'the audit coverage requirement the rule describes' (font-size 22px < 24px mobile floor (mark data-decorative if intentional))",
+        "tiny-text: 'D' (font-size 20px < 24px mobile floor (mark data-decorative if intentional))",
+        "tiny-text: 'active operators assumed in Interior's analysis' (font-size 22px < 24px mobile floor (mark data-decorative if intentional))",
+        "contact shadow: 'panel B on the steel ground': shadow L* 10.0 vs ground L* 16.0, dL 6.0 at 432w -- under the 8.0 L* comfort band; it reads, barely",
+        "ragged display line: line 1 of 2 in 'Four numbers from Interior's own rule' ends 'from' -- an article, conjunction or preposition left hanging at the line end. It reads at 59.5px, so the break is the first thing a feed sees. Author the break with <br> before 'Interior's' (AK.fitText honours an authored <br> and soft-wraps everything else), or shorten the line",
+        "outside safe zone: '04 / 07' at 882,70 118x28 (margin 80px)"
+      ],
+      "encodings": [
+        "'27 of 100 audited, panel A': dE 83.1, AUC 0.80, visible 100%/100%, seen 5265/6615px at 432w",
+        "'50 of 100 never audited, panel B': dE 70.0, AUC 0.82, visible 100%/100%, seen 9045/7020px at 432w"
+      ],
+      "motifs": [
+        "'panel A, a small annunciator': canvas 102.0 dE, page 101.7 dE, 100% of its rect is clear of opaque DOM",
+        "'panel B, a small annunciator': canvas 81.2 dE, page 80.8 dE, 100% of its rect is clear of opaque DOM",
+        "'panel C, a small annunciator': canvas 102.5 dE, page 102.0 dE, 100% of its rect is clear of opaque DOM",
+        "'panel D, a small annunciator': canvas 67.6 dE, page 59.5 dE, 100% of its rect is clear of opaque DOM"
+      ],
+      "fits": [
+        "title 'Four numbers from Interior's own rule' fits 2/2 lines at 59.5px"
+      ],
+      "asserts": [
+        "'27 gold windows of 100, audited in three years' holds: 27 vs 27 marks, counted over 27 declared marks (within 0)",
+        "'27 gold windows of 100, audited in three years': 27 mark centres probed at r=14px, cohort median 82.1 dE, all present (weakest 81.8 dE)",
+        "'50 oxide windows of 100, never audited' holds: 50 vs 50 marks, counted over 50 declared marks (within 0)",
+        "'50 oxide windows of 100, never audited': 50 mark centres probed at r=14px, cohort median 66.8 dE, all present (weakest 66.4 dE)",
+        "'15 gold windows of 100, the coverage requirement' holds: 15 vs 15 marks, counted over 15 declared marks (within 0)",
+        "'15 gold windows of 100, the coverage requirement': 15 mark centres probed at r=14px, cohort median 82.0 dE, all present (weakest 81.7 dE)",
+        "'64 lit windows, one per assumed operator' holds: 64 vs 64 marks, counted over 64 declared marks (within 0)",
+        "'64 lit windows, one per assumed operator': 64 mark centres probed at r=14px, cohort median 9.0 dE, all present (weakest 9.0 dE)"
+      ]
+    },
+    {
+      "file": "slide-05.html",
+      "fails": [],
+      "warns": [
+        "a material flag that may not reach the shader: bmat.map is assigned at assets/js/akannunciator.js:240 after the material was built, and nothing sets bmat.needsUpdate afterwards. This is CORRECT and needs nothing if the material has not been rendered yet, because three.js compiles the program at first render. Check it only if this material was already drawn, in which case add bmat.needsUpdate = true or pass the property in the constructor's options object",
+        "curved surface shades as flat bands: mesh 52 (ExtrudeGeometry) has 1960 of 1960 corner positions where neighbouring faces' normals step by up to 22.5 degrees, so every curve and bevel segment catches the light as its own flat facet (No.118 02's banded bore walls, two critic rounds). Call AKT.creaseNormals(geometry, 40) on it before it is rendered (AKT.extrude does by default); if the facets are meant, set userData.faceted = true",
+        "curved surface shades as flat bands: mesh 67 (ExtrudeGeometry) has 3920 of 3920 corner positions where neighbouring faces' normals step by up to 22.5 degrees, so every curve and bevel segment catches the light as its own flat facet (No.118 02's banded bore walls, two critic rounds). Call AKT.creaseNormals(geometry, 40) on it before it is rendered (AKT.extrude does by default); if the facets are meant, set userData.faceted = true",
+        "top-loaded composition: the bottom third carries 68% of this slide's own average craft density (top 39% / mid 29% / bottom 20% of cells carrying craft) -- the dead lower zone. Extend the anchor, run the annotation furniture down, or move the mass; do not answer it with a bigger quiet zone [data-breather]",
+        "tiny-text: 'PAPERWORK HOURS A YEAR' (font-size 20px < 24px mobile floor (mark data-decorative if intentional))",
+        "tiny-text: 'ESTIMATED TOTAL, UNDISCOUNTED' (font-size 20px < 24px mobile floor (mark data-decorative if intentional))",
+        "contact shadow: 'the meter flange on the brushed panel': shadow L* 2.7 vs ground L* 7.4, dL 4.7 at 432w -- under the 8.0 L* comfort band; it reads, barely",
+        "ragged display line: line 1 of 3 in 'About $10,845 per company per year, Interior' ends 'per' -- an article, conjunction or preposition left hanging at the line end. It reads at 71.5px, so the break is the first thing a feed sees. Author the break with <br> before 'company' (AK.fitText honours an authored <br> and soft-wraps everything else), or shorten the line",
+        "outside safe zone: '05 / 07' at 882,70 118x28 (margin 80px)"
+      ],
+      "motifs": [
+        "'the elapsed-hour meter reading 4,271 hours': canvas 87.7 dE, page 90.9 dE, 93% of its rect is clear of opaque DOM (div.t stands on the rest)",
+        "'the PROPOSED tag wired to the flange screw': canvas 74.2 dE, page 49.7 dE, 86% of its rect is clear of opaque DOM (div#tagtxt.t stands on the rest)",
+        "'two equal engraved plates': canvas 12.5 dE, page 82.9 dE, 64% of its rect is clear of opaque DOM (div#p2c.t stands on the rest)"
+      ],
+      "fits": [
+        "head 'About $10,845 per company per year, Interior' fits 3/3 lines at 71.5px"
+      ]
+    },
+    {
+      "file": "slide-06.html",
+      "fails": [],
+      "warns": [
+        "a material flag that may not reach the shader: bmat.map is assigned at assets/js/akannunciator.js:240 after the material was built, and nothing sets bmat.needsUpdate afterwards. This is CORRECT and needs nothing if the material has not been rendered yet, because three.js compiles the program at first render. Check it only if this material was already drawn, in which case add bmat.needsUpdate = true or pass the property in the constructor's options object",
+        "tiny-text: 'IN THE RULE' (font-size 22px < 24px mobile floor (mark data-decorative if intentional))",
+        "tiny-text: 'NOT IN THE RULE' (font-size 22px < 24px mobile floor (mark data-decorative if intentional))",
+        "tiny-text: '64 operators assumed. The rule doesn't say where.' (font-size 22px < 24px mobile floor (mark data-decorative if intentional))",
+        "tiny-text: 'ARCTIC OCS' (font-size 18px < 24px mobile floor (mark data-decorative if intentional))",
+        "contact shadow: 'the ARCTIC OCS module on the steel': shadow L* 4.2 vs ground L* 8.4, dL 4.2 at 432w -- under the 8.0 L* comfort band; it reads, barely",
+        "ragged display line: line 1 of 2 in 'Where Alaska is in this rule, and where it i' ends 'this' -- an article, conjunction or preposition left hanging at the line end. It reads at 63.5px, so the break is the first thing a feed sees. Author the break with <br> before 'rule,' (AK.fitText honours an authored <br> and soft-wraps everything else), or shorten the line",
+        "outside safe zone: '06 / 07' at 882,70 118x28 (margin 80px)"
+      ],
+      "motifs": [
+        "'the 8 x 8 panel, 64 unlit windows': canvas 46.1 dE, page 51.8 dE, 100% of its rect is clear of opaque DOM",
+        "'the ARCTIC OCS module, lit gold': canvas 84.4 dE, page 82.8 dE, 90% of its rect is clear of opaque DOM (div#leg.x stands on the rest)",
+        "'the engraved North Slope coast, unlabelled': canvas 73.1 dE, page 75.2 dE, 99% of its rect is clear of opaque DOM (div#site.x stands on the rest)"
+      ],
+      "fits": [
+        "title 'Where Alaska is in this rule, and where it i' fits 2/2 lines at 63.5px"
+      ],
+      "asserts": [
+        "'64 unlit windows, one per operator Interior assumes' holds: 64 vs 64 marks, counted over 64 declared marks (within 0)",
+        "'64 unlit windows, one per operator Interior assumes': 64 mark centres probed at r=14px, cohort median 48.3 dE, all present (weakest 46.8 dE)",
+        "'one lit module, the Arctic OCS audit clause' holds: 1 vs 1 marks, counted over 1 declared mark (within 0)"
+      ]
+    },
+    {
+      "file": "slide-07.html",
+      "fails": [],
+      "warns": [
+        "a material flag that may not reach the shader: bmat.map is assigned at assets/js/akannunciator.js:240 after the material was built, and nothing sets bmat.needsUpdate afterwards. This is CORRECT and needs nothing if the material has not been rendered yet, because three.js compiles the program at first render. Check it only if this material was already drawn, in which case add bmat.needsUpdate = true or pass the property in the constructor's options object",
+        "contact shadow: 'the ACK guard ring on the desk': shadow L* 0.8 vs ground L* 7.1, dL 6.4 at 432w -- under the 8.0 L* comfort band; it reads, barely",
+        "outside safe zone: '07 / 07' at 882,70 118x28 (margin 80px)"
+      ],
+      "motifs": [
+        "'the dark annunciator in halftone, all 100 windows off': canvas 24.7 dE, page 25.5 dE, 100% of its rect is clear of opaque DOM",
+        "'the gold ACK button in its guard ring': canvas 85.3 dE, page 85.9 dE, 100% of its rect is clear of opaque DOM",
+        "'the PROPOSED tag with a blank line': canvas 72.0 dE, page 71.6 dE, 84% of its rect is clear of opaque DOM (div#tagtxt.t stands on the rest)"
+      ],
+      "fits": [
+        "ask 'If half the rigs were never audited, who che' fits 4/4 lines at 67.5px",
+        "date 'Comments are due February 22nd, 2027. Search' fits 2/2 lines at 27.5px"
+      ]
+    }
+  ],
+  "fails": 0,
+  "warns": 43,
+  "verdict": "WARN",
+  "reuse": {
+    "limit": 3,
+    "recorded": 7,
+    "helpers": [
+      {
+        "call": "AKANN.panel2d",
+        "slides": [
+          1,
+          2,
+          4,
+          6,
+          7
+        ]
+      },
+      {
+        "call": "AKANN.states",
+        "slides": [
+          1,
+          2,
+          4,
+          6,
+          7
+        ]
+      },
+      {
+        "call": "AKANN.three",
+        "slides": [
+          1,
+          2,
+          5,
+          7
+        ]
+      },
+      {
+        "call": "AKPOST.holdInk",
+        "slides": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      {
+        "call": "AKPOST.reserve",
+        "slides": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      {
+        "call": "akthree.contactShadow",
+        "slides": [
+          1,
+          2,
+          5,
+          7
+        ]
+      },
+      {
+        "call": "akthree.environment",
+        "slides": [
+          1,
+          2,
+          3,
+          5,
+          7
+        ]
+      }
+    ],
+    "functions": []
+  }
+}

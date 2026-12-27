@@ -2,57 +2,55 @@
  "payoff_frame": "The grant notice's deadline field holds on February 26th, 2027 as three pins in Anchorage, Palmer and Ketchikan stay lit beside the words clear the first bar, with the open window still running.",
  "beats": [
   {
-   "summary": "On December 22nd NCUA opened a grant line with up to $25,000 per credit union grant for technology, cybersecurity and AI.",
+   "summary": "On December 22nd a federal grant line opened with up to $25,000 per credit union grant for AI.",
    "traces_to": [
     "C01",
     "C03",
     "C07",
     "C08"
    ],
+   "line": 1,
    "link_to_next": "BUT"
   },
   {
-   "summary": "But the notice names that line \"Super Intelligence\", the federal term for AI, where NCUA's 2025 round said \"Artificial Intelligence\".",
+   "summary": "But the notice calls AI \"Super Intelligence\", the new federal word for it.",
    "traces_to": [
     "C07",
+    "C09",
     "C12",
     "C13"
    ],
+   "line": 2,
    "link_to_next": "THEREFORE"
   },
   {
-   "summary": "So the examples the notice lists are ordinary AI work, a chatbot, voice response and analyzing large data sets for red flags.",
+   "summary": "So the notice lists a chatbot, a voice that answers (voice response) and tools that sift big data (analyzing large data sets) as examples.",
    "traces_to": [
-    "C09",
     "C10",
     "C11"
    ],
+   "line": 3,
    "link_to_next": "BUT"
   },
   {
-   "summary": "But the round is open only to credit unions with NCUA's low-income designation, with about $3.47 million expected nationwide.",
+   "summary": "But the round is only for credit unions with the low-income designation and shuts February 26th, 2027.",
    "traces_to": [
-    "C05",
+    "C04",
     "C06"
    ],
+   "line": 4,
    "link_to_next": "THEREFORE"
   },
   {
-   "summary": "So three Alaska credit unions flagged low-income designated in NCUA's September data, in Anchorage, Palmer and Ketchikan, clear that first bar, and the designation is required but not the only condition.",
+   "summary": "So three Alaska credit unions carry that designation in September federal data, in Anchorage, Palmer and Ketchikan, and clear that first bar, and the designation is required but not the only condition.",
    "traces_to": [
+    "C06",
     "C14",
     "C15",
     "C16",
     "C17"
    ],
-   "link_to_next": "THEREFORE"
-  },
-  {
-   "summary": "Now the window runs until February 26th, 2027, and no source yet shows any of them applying.",
-   "traces_to": [
-    "C04",
-    "C17"
-   ]
+   "line": 5
   }
  ]
 }

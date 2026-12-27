@@ -1,0 +1,79 @@
+{
+  "run_dir": "out/2026-12-26",
+  "render_report": "out/2026-12-26/render/render_report.json",
+  "aggregates_file": "out/2026-12-26/aggregates.json",
+  "detected": 6,
+  "declared": 6,
+  "detections": [
+    {
+      "slide": 1,
+      "kind": "duration",
+      "fragment": "three years",
+      "at": 53,
+      "text": "of active offshore drilling rigs had a SEMS audit in three years, Interior says",
+      "n": 3,
+      "unit": "years"
+    },
+    {
+      "slide": 2,
+      "kind": "duration",
+      "fragment": "three years",
+      "at": 23,
+      "text": "SEMS audit in the past three years",
+      "n": 3,
+      "unit": "years"
+    },
+    {
+      "slide": 4,
+      "kind": "count",
+      "fragment": "Four numbers",
+      "at": 0,
+      "text": "Four numbers from Interior's own rule",
+      "n": 4,
+      "subject": "numbers"
+    },
+    {
+      "slide": 4,
+      "kind": "duration",
+      "fragment": "three years",
+      "at": 44,
+      "text": "of active drilling rigs had a SEMS audit in three years",
+      "n": 3,
+      "unit": "years"
+    },
+    {
+      "slide": 6,
+      "kind": "count",
+      "fragment": "64 operators",
+      "at": 0,
+      "text": "64 operators assumed. The rule doesn't say where.",
+      "n": 64,
+      "subject": "operators"
+    },
+    {
+      "slide": 7,
+      "kind": "count",
+      "fragment": "0331 at regulations",
+      "at": 55,
+      "text": "Comments are due February 22nd, 2027. Search BSEE-2026-0331 at regulations.gov.",
+      "n": 331,
+      "subject": "at regulations"
+    }
+  ],
+  "not_rederived": [
+    {
+      "slide": 4,
+      "text": "Four numbers from Interior's own rule",
+      "note": "a count of the figures printed on this card itself (27%, 50%, 15%, 64 on panels A to D), a property of the artwork; each figure carries its own claim id (C20, C20, C21, C15)"
+    },
+    {
+      "slide": 7,
+      "text": "Comments are due February 22nd, 2027. Search BSEE-2026-0331 at regulations.gov.",
+      "note": "part of the docket identifier BSEE-2026-0331 (C10, C11), an address and not a quantity"
+    }
+  ],
+  "subsets": [],
+  "fails": [],
+  "warns": [],
+  "verdict": "PASS"
+}

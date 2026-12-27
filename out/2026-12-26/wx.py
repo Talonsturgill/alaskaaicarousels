@@ -9,7 +9,7 @@ def done(i):
         except ValueError: continue
         if isinstance(c,list) and any(b.get('type')=='tool_use' and b.get('name')=='SubagentHandback' for b in c): return True
     return False
-e=time.time()+25
+e=time.time()+10
 while time.time()<e:
     d=[i for i in sys.argv[1:] if done(i)]
     if d: break

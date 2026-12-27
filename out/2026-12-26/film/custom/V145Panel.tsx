@@ -2,12 +2,13 @@ import React from 'react';
 import {EASE, clamp01, sec} from '../core';
 import type {Cam, FilmData, NShot} from '../core';
 import type {RScene} from '../World';
-import {BODY, C, DISP, Defs, Honesty, MONOF, Panel, PANEL, Room, Tag, at, panelState, rise, stamp} from './V145Kit';
+import {BODY, C, DISP, Defs, Honesty, MONOF, Panel, PANEL, Room, Tag, at, panelState, rise, stamp, useV145Fonts} from './V145Kit';
 
 type Props = {film: FilmData; shot: NShot; frame: number; cam: Cam; scene: RScene};
 
 // The annunciator: s1a (front, the 27 gold), s2a (low and close, the oxide half), s6b (front, the payoff plate).
 const V145Panel: React.FC<Props> = ({film, shot, frame}) => {
+  useV145Fonts();
   const id = String(shot.shot_id);
   const f = frame;
   const end = String(shot.shot_id).startsWith('s6') ? shot.from + shot.dur : 1e9;
@@ -54,13 +55,13 @@ const V145Panel: React.FC<Props> = ({film, shot, frame}) => {
     const fade = 1 - clamp01((f - (end - sec(0.45))) / sec(0.4));
     plate = (
       <g opacity={d.o * fade} transform={`translate(540 ${PANEL.y + PANEL.h - 50}) scale(${d.s}) translate(-540 ${-(PANEL.y + PANEL.h - 50)})`}>
-        <text x={540} y={PANEL.y + PANEL.h - 46} textAnchor="middle" fontFamily={MONOF} fontSize={34} letterSpacing={4} fill={C.snow}>DOCKET MMA-2026-0174</text>
+        <text x={540} y={PANEL.y + PANEL.h - 46} textAnchor="middle" fontFamily={MONOF} fontSize={34} letterSpacing={4} fill={C.snow}>PUBLIC COMMENT PERIOD</text>
       </g>
     );
     header = (
       <g opacity={dt.o * fade} transform={`translate(160 200) scale(${dt.s}) translate(-160 -200)`}>
         <text x={160} y={175} fontFamily={BODY} fontWeight={700} fontSize={40} letterSpacing={4} fill={C.grey}>COMMENTS DUE</text>
-        <text x={160} y={262} fontFamily={DISP} fontWeight={650} fontSize={74} letterSpacing={-1} fill={C.snow}>February 22nd, 2027</text>
+        <text x={160} y={262} fontFamily={DISP} fontWeight={650} fontSize={60} letterSpacing={-1} fill={C.snow}>February 22nd, 2027</text>
       </g>
     );
     tag = <Tag x={862} y={PANEL.y + 110} rot={8 * Math.sin(f / 14)} w={170} wireLen={70} />;

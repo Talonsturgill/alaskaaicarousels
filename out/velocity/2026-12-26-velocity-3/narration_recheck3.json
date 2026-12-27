@@ -1,0 +1,17 @@
+{
+  "by": "fact-checker",
+  "verdict": "pass",
+  "lines": [
+    {"n": 1, "ok": true, "claims": ["C01", "C03", "C07", "C08"], "problem": "", "replacement": ""},
+    {"n": 2, "ok": true, "claims": ["C07", "C09", "C12", "C13"], "problem": "", "replacement": ""},
+    {"n": 3, "ok": true, "claims": ["C10", "C11"], "problem": "", "replacement": ""},
+    {"n": 4, "ok": true, "claims": ["C04", "C06"], "problem": "", "replacement": ""},
+    {"n": 5, "ok": true, "claims": ["C06", "C14", "C15", "C16", "C17"], "problem": "", "replacement": ""}
+  ],
+  "hooks": [
+    {"n": 1, "ok": true, "claims": ["C01", "C03", "C07", "C08"], "problem": "", "replacement": ""},
+    {"n": 2, "ok": true, "claims": ["C06", "C08", "C14", "C15", "C16", "C17"], "problem": "", "replacement": ""},
+    {"n": 3, "ok": true, "claims": ["C01", "C03", "C08"], "problem": "", "replacement": ""}
+  ],
+  "notes": "Checked against claims.json only, with no web research. Line 1: C08 gives '$25,000 maximum award amount' for Technology, Cybersecurity, and Super Intelligence, so 'up to $25,000 per grant' is right. Saying 'for AI' leaves out the technology and cybersecurity parts, which narrows the initiative but does not make the line false. Line 2: 'new' holds because EO 14434 (C12) was signed September 29th, 2026 and the 2025 notice still said 'Artificial Intelligence' (C13). 'Word' is loose for a two-word term, but it is fair in speech. 'Federal' holds because the EO directs agencies to use the term (C12). The line does not say NCUA cited the EO. Line 3: 'a voice that answers' is a fair plain-English version of 'voice response' (C10), and 'sift big data' is fair for 'analyzing large data sets' (C11). 'It lists' reads as items on the notice's list and does not claim the list is complete, so it stays inside the example framing. Line 4: 'the low-income tag' is a plain way to say the low-income designation, and the round is open only to LID credit unions (C06). The close date is February 26th, 2027 (C04), and keeping the year is correct because 2027 is a different year. Line 5 and hook 2: these match C14 to C16 and C17 ('first bar', not full eligibility). Soft spot, not a fix: 'three Alaska credit unions carry that tag' is literally true, but the full count of Alaska LID credit unions was never verified (see killed claim 1). Nothing should add 'only' or 'all' unless a STATE AK grep of the local FOICU file confirms it."
+}

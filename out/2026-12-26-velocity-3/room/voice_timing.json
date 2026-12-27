@@ -1,0 +1,704 @@
+{
+ "kind": "voice_timing",
+ "version": 1,
+ "voice_sha256": "18ab99767e17aab669da975bc984d529d87326de9e64f32fe51610a2343430cf",
+ "locked_utc": "2026-12-27T07:26:58Z",
+ "voice": "Sulafat",
+ "narration_sha256": "05c7648b62ab948fb00dc4a4f6432f39fa3bcdd1cb22e82007c6191ab881bd25",
+ "pauses": [
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.6
+ ],
+ "takes_sha256": "cfd91db8f566c4e2eb7aed527148010f2eadc9e8ce42e68dd4fe95dc4918be4b",
+ "lead_s": 0.15,
+ "gap_s": 0.3,
+ "method": "syllable_estimate",
+ "lines": [
+  {
+   "index": 0,
+   "text": "Up to twenty five thousand dollars per credit union grant for AI opened December 22nd.",
+   "start_s": 0.15,
+   "end_s": 5.12,
+   "take": "/home/user/velocity-worktree/.tmp/reel-voice/2f6acb23b999939c9472.wav",
+   "seconds": 4.97
+  },
+  {
+   "index": 1,
+   "text": "But the notice calls AI \"Super Intelligence\" which is the new federal word for it.",
+   "start_s": 5.42,
+   "end_s": 10.26,
+   "take": "/home/user/velocity-worktree/.tmp/reel-voice/ec4575d449cae72e7efe.wav",
+   "seconds": 4.84
+  },
+  {
+   "index": 2,
+   "text": "So it lists a chatbot or a voice that answers and tools that sift big data.",
+   "start_s": 10.56,
+   "end_s": 15.19,
+   "take": "/home/user/velocity-worktree/.tmp/reel-voice/6e97359efc57a5c75585.wav",
+   "seconds": 4.63
+  },
+  {
+   "index": 3,
+   "text": "But the round is only for credit unions with the low-income tag and shuts February 26th, 2027.",
+   "start_s": 15.49,
+   "end_s": 22.25,
+   "take": "/home/user/velocity-worktree/.tmp/reel-voice/2a0727548fc24a9dade2.wav",
+   "seconds": 6.76
+  },
+  {
+   "index": 4,
+   "text": "So three Alaska credit unions carry that tag in September federal data and clear that first bar.",
+   "start_s": 22.85,
+   "end_s": 28.81,
+   "take": "/home/user/velocity-worktree/.tmp/reel-voice/362d8e65503f92baa2db.wav",
+   "seconds": 5.96
+  }
+ ],
+ "words": [
+  {
+   "w": "Up",
+   "norm": "up",
+   "start_s": 0.15,
+   "end_s": 0.357,
+   "line": 0,
+   "i": 0
+  },
+  {
+   "w": "to",
+   "norm": "to",
+   "start_s": 0.357,
+   "end_s": 0.564,
+   "line": 0,
+   "i": 1
+  },
+  {
+   "w": "twenty",
+   "norm": "twenty",
+   "start_s": 0.564,
+   "end_s": 0.978,
+   "line": 0,
+   "i": 2
+  },
+  {
+   "w": "five",
+   "norm": "five",
+   "start_s": 0.978,
+   "end_s": 1.185,
+   "line": 0,
+   "i": 3
+  },
+  {
+   "w": "thousand",
+   "norm": "thousand",
+   "start_s": 1.185,
+   "end_s": 1.6,
+   "line": 0,
+   "i": 4
+  },
+  {
+   "w": "dollars",
+   "norm": "dollars",
+   "start_s": 1.6,
+   "end_s": 2.014,
+   "line": 0,
+   "i": 5
+  },
+  {
+   "w": "per",
+   "norm": "per",
+   "start_s": 2.014,
+   "end_s": 2.221,
+   "line": 0,
+   "i": 6
+  },
+  {
+   "w": "credit",
+   "norm": "credit",
+   "start_s": 2.221,
+   "end_s": 2.635,
+   "line": 0,
+   "i": 7
+  },
+  {
+   "w": "union",
+   "norm": "union",
+   "start_s": 2.635,
+   "end_s": 3.049,
+   "line": 0,
+   "i": 8
+  },
+  {
+   "w": "grant",
+   "norm": "grant",
+   "start_s": 3.049,
+   "end_s": 3.256,
+   "line": 0,
+   "i": 9
+  },
+  {
+   "w": "for",
+   "norm": "for",
+   "start_s": 3.256,
+   "end_s": 3.463,
+   "line": 0,
+   "i": 10
+  },
+  {
+   "w": "AI",
+   "norm": "ai",
+   "start_s": 3.463,
+   "end_s": 3.67,
+   "line": 0,
+   "i": 11
+  },
+  {
+   "w": "opened",
+   "norm": "opened",
+   "start_s": 3.67,
+   "end_s": 4.292,
+   "line": 0,
+   "i": 12
+  },
+  {
+   "w": "December",
+   "norm": "december",
+   "start_s": 4.292,
+   "end_s": 4.913,
+   "line": 0,
+   "i": 13
+  },
+  {
+   "w": "22nd",
+   "norm": "22nd",
+   "start_s": 4.913,
+   "end_s": 5.12,
+   "line": 0,
+   "i": 14
+  },
+  {
+   "w": "But",
+   "norm": "but",
+   "start_s": 5.42,
+   "end_s": 5.64,
+   "line": 1,
+   "i": 15
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 5.64,
+   "end_s": 5.86,
+   "line": 1,
+   "i": 16
+  },
+  {
+   "w": "notice",
+   "norm": "notice",
+   "start_s": 5.86,
+   "end_s": 6.3,
+   "line": 1,
+   "i": 17
+  },
+  {
+   "w": "calls",
+   "norm": "calls",
+   "start_s": 6.3,
+   "end_s": 6.52,
+   "line": 1,
+   "i": 18
+  },
+  {
+   "w": "AI",
+   "norm": "ai",
+   "start_s": 6.52,
+   "end_s": 6.74,
+   "line": 1,
+   "i": 19
+  },
+  {
+   "w": "Super",
+   "norm": "super",
+   "start_s": 6.74,
+   "end_s": 7.18,
+   "line": 1,
+   "i": 20
+  },
+  {
+   "w": "Intelligence",
+   "norm": "intelligence",
+   "start_s": 7.18,
+   "end_s": 8.06,
+   "line": 1,
+   "i": 21
+  },
+  {
+   "w": "which",
+   "norm": "which",
+   "start_s": 8.06,
+   "end_s": 8.28,
+   "line": 1,
+   "i": 22
+  },
+  {
+   "w": "is",
+   "norm": "is",
+   "start_s": 8.28,
+   "end_s": 8.5,
+   "line": 1,
+   "i": 23
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 8.5,
+   "end_s": 8.72,
+   "line": 1,
+   "i": 24
+  },
+  {
+   "w": "new",
+   "norm": "new",
+   "start_s": 8.72,
+   "end_s": 8.94,
+   "line": 1,
+   "i": 25
+  },
+  {
+   "w": "federal",
+   "norm": "federal",
+   "start_s": 8.94,
+   "end_s": 9.6,
+   "line": 1,
+   "i": 26
+  },
+  {
+   "w": "word",
+   "norm": "word",
+   "start_s": 9.6,
+   "end_s": 9.82,
+   "line": 1,
+   "i": 27
+  },
+  {
+   "w": "for",
+   "norm": "for",
+   "start_s": 9.82,
+   "end_s": 10.04,
+   "line": 1,
+   "i": 28
+  },
+  {
+   "w": "it",
+   "norm": "it",
+   "start_s": 10.04,
+   "end_s": 10.26,
+   "line": 1,
+   "i": 29
+  },
+  {
+   "w": "So",
+   "norm": "so",
+   "start_s": 10.56,
+   "end_s": 10.804,
+   "line": 2,
+   "i": 30
+  },
+  {
+   "w": "it",
+   "norm": "it",
+   "start_s": 10.804,
+   "end_s": 11.047,
+   "line": 2,
+   "i": 31
+  },
+  {
+   "w": "lists",
+   "norm": "lists",
+   "start_s": 11.047,
+   "end_s": 11.291,
+   "line": 2,
+   "i": 32
+  },
+  {
+   "w": "a",
+   "norm": "a",
+   "start_s": 11.291,
+   "end_s": 11.535,
+   "line": 2,
+   "i": 33
+  },
+  {
+   "w": "chatbot",
+   "norm": "chatbot",
+   "start_s": 11.535,
+   "end_s": 12.022,
+   "line": 2,
+   "i": 34
+  },
+  {
+   "w": "or",
+   "norm": "or",
+   "start_s": 12.022,
+   "end_s": 12.266,
+   "line": 2,
+   "i": 35
+  },
+  {
+   "w": "a",
+   "norm": "a",
+   "start_s": 12.266,
+   "end_s": 12.509,
+   "line": 2,
+   "i": 36
+  },
+  {
+   "w": "voice",
+   "norm": "voice",
+   "start_s": 12.509,
+   "end_s": 12.753,
+   "line": 2,
+   "i": 37
+  },
+  {
+   "w": "that",
+   "norm": "that",
+   "start_s": 12.753,
+   "end_s": 12.997,
+   "line": 2,
+   "i": 38
+  },
+  {
+   "w": "answers",
+   "norm": "answers",
+   "start_s": 12.997,
+   "end_s": 13.484,
+   "line": 2,
+   "i": 39
+  },
+  {
+   "w": "and",
+   "norm": "and",
+   "start_s": 13.484,
+   "end_s": 13.728,
+   "line": 2,
+   "i": 40
+  },
+  {
+   "w": "tools",
+   "norm": "tools",
+   "start_s": 13.728,
+   "end_s": 13.972,
+   "line": 2,
+   "i": 41
+  },
+  {
+   "w": "that",
+   "norm": "that",
+   "start_s": 13.972,
+   "end_s": 14.215,
+   "line": 2,
+   "i": 42
+  },
+  {
+   "w": "sift",
+   "norm": "sift",
+   "start_s": 14.215,
+   "end_s": 14.459,
+   "line": 2,
+   "i": 43
+  },
+  {
+   "w": "big",
+   "norm": "big",
+   "start_s": 14.459,
+   "end_s": 14.703,
+   "line": 2,
+   "i": 44
+  },
+  {
+   "w": "data",
+   "norm": "data",
+   "start_s": 14.703,
+   "end_s": 15.19,
+   "line": 2,
+   "i": 45
+  },
+  {
+   "w": "But",
+   "norm": "but",
+   "start_s": 15.49,
+   "end_s": 15.736,
+   "line": 3,
+   "i": 46
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 15.736,
+   "end_s": 15.982,
+   "line": 3,
+   "i": 47
+  },
+  {
+   "w": "round",
+   "norm": "round",
+   "start_s": 15.982,
+   "end_s": 16.227,
+   "line": 3,
+   "i": 48
+  },
+  {
+   "w": "is",
+   "norm": "is",
+   "start_s": 16.227,
+   "end_s": 16.473,
+   "line": 3,
+   "i": 49
+  },
+  {
+   "w": "only",
+   "norm": "only",
+   "start_s": 16.473,
+   "end_s": 16.965,
+   "line": 3,
+   "i": 50
+  },
+  {
+   "w": "for",
+   "norm": "for",
+   "start_s": 16.965,
+   "end_s": 17.211,
+   "line": 3,
+   "i": 51
+  },
+  {
+   "w": "credit",
+   "norm": "credit",
+   "start_s": 17.211,
+   "end_s": 17.702,
+   "line": 3,
+   "i": 52
+  },
+  {
+   "w": "unions",
+   "norm": "unions",
+   "start_s": 17.702,
+   "end_s": 18.194,
+   "line": 3,
+   "i": 53
+  },
+  {
+   "w": "with",
+   "norm": "with",
+   "start_s": 18.194,
+   "end_s": 18.44,
+   "line": 3,
+   "i": 54
+  },
+  {
+   "w": "the",
+   "norm": "the",
+   "start_s": 18.44,
+   "end_s": 18.686,
+   "line": 3,
+   "i": 55
+  },
+  {
+   "w": "low-income",
+   "norm": "low-income",
+   "start_s": 18.686,
+   "end_s": 19.423,
+   "line": 3,
+   "i": 56
+  },
+  {
+   "w": "tag",
+   "norm": "tag",
+   "start_s": 19.423,
+   "end_s": 19.669,
+   "line": 3,
+   "i": 57
+  },
+  {
+   "w": "and",
+   "norm": "and",
+   "start_s": 19.669,
+   "end_s": 19.915,
+   "line": 3,
+   "i": 58
+  },
+  {
+   "w": "shuts",
+   "norm": "shuts",
+   "start_s": 19.915,
+   "end_s": 20.161,
+   "line": 3,
+   "i": 59
+  },
+  {
+   "w": "February",
+   "norm": "february",
+   "start_s": 20.161,
+   "end_s": 20.898,
+   "line": 3,
+   "i": 60
+  },
+  {
+   "w": "26th",
+   "norm": "26th",
+   "start_s": 20.898,
+   "end_s": 21.144,
+   "line": 3,
+   "i": 61
+  },
+  {
+   "w": "2027",
+   "norm": "2027",
+   "start_s": 21.267,
+   "end_s": 22.25,
+   "line": 3,
+   "i": 62
+  },
+  {
+   "w": "So",
+   "norm": "so",
+   "start_s": 22.85,
+   "end_s": 23.071,
+   "line": 4,
+   "i": 63
+  },
+  {
+   "w": "three",
+   "norm": "three",
+   "start_s": 23.071,
+   "end_s": 23.291,
+   "line": 4,
+   "i": 64
+  },
+  {
+   "w": "Alaska",
+   "norm": "alaska",
+   "start_s": 23.291,
+   "end_s": 23.954,
+   "line": 4,
+   "i": 65
+  },
+  {
+   "w": "credit",
+   "norm": "credit",
+   "start_s": 23.954,
+   "end_s": 24.395,
+   "line": 4,
+   "i": 66
+  },
+  {
+   "w": "unions",
+   "norm": "unions",
+   "start_s": 24.395,
+   "end_s": 24.837,
+   "line": 4,
+   "i": 67
+  },
+  {
+   "w": "carry",
+   "norm": "carry",
+   "start_s": 24.837,
+   "end_s": 25.278,
+   "line": 4,
+   "i": 68
+  },
+  {
+   "w": "that",
+   "norm": "that",
+   "start_s": 25.278,
+   "end_s": 25.499,
+   "line": 4,
+   "i": 69
+  },
+  {
+   "w": "tag",
+   "norm": "tag",
+   "start_s": 25.499,
+   "end_s": 25.72,
+   "line": 4,
+   "i": 70
+  },
+  {
+   "w": "in",
+   "norm": "in",
+   "start_s": 25.72,
+   "end_s": 25.94,
+   "line": 4,
+   "i": 71
+  },
+  {
+   "w": "September",
+   "norm": "september",
+   "start_s": 25.94,
+   "end_s": 26.603,
+   "line": 4,
+   "i": 72
+  },
+  {
+   "w": "federal",
+   "norm": "federal",
+   "start_s": 26.603,
+   "end_s": 27.265,
+   "line": 4,
+   "i": 73
+  },
+  {
+   "w": "data",
+   "norm": "data",
+   "start_s": 27.265,
+   "end_s": 27.706,
+   "line": 4,
+   "i": 74
+  },
+  {
+   "w": "and",
+   "norm": "and",
+   "start_s": 27.706,
+   "end_s": 27.927,
+   "line": 4,
+   "i": 75
+  },
+  {
+   "w": "clear",
+   "norm": "clear",
+   "start_s": 27.927,
+   "end_s": 28.148,
+   "line": 4,
+   "i": 76
+  },
+  {
+   "w": "that",
+   "norm": "that",
+   "start_s": 28.148,
+   "end_s": 28.369,
+   "line": 4,
+   "i": 77
+  },
+  {
+   "w": "first",
+   "norm": "first",
+   "start_s": 28.369,
+   "end_s": 28.589,
+   "line": 4,
+   "i": 78
+  },
+  {
+   "w": "bar",
+   "norm": "bar",
+   "start_s": 28.589,
+   "end_s": 28.81,
+   "line": 4,
+   "i": 79
+  }
+ ],
+ "length_s": 28.81
+}

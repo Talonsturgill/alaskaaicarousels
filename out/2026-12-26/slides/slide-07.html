@@ -8,15 +8,15 @@ canvas#art{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:1}
 .jb{font-family:"JetBrains Mono",monospace;font-weight:500}
 #count{right:80px;top:70px;font-size:28px;line-height:28px;color:#8C99A3;text-align:right}
 #site{left:80px;top:1282px;font-size:20px;line-height:20px;color:#5A6873}
-#ask{left:80px;top:100px;width:900px;font-family:"Unbounded",sans-serif;font-weight:600;font-size:70px;line-height:1.04;letter-spacing:-0.02em;color:#F4F8FF}
+#ask{left:80px;top:100px;width:920px;font-family:"Unbounded",sans-serif;font-weight:600;font-size:70px;line-height:1.04;letter-spacing:-0.02em;color:#F4F8FF}
 #date{left:80px;top:452px;width:900px;font-family:"Manrope",sans-serif;font-weight:500;font-size:28px;line-height:1.32;color:#8C99A3}
 #wm{left:122px;top:1205px;font-family:"Unbounded",sans-serif;font-weight:600;font-size:30px;line-height:30px;letter-spacing:0.02em;color:#F4F8FF}
 #pol{position:absolute;left:80px;top:1206px;width:28px;height:28px;z-index:3}
 #tagtxt{font-family:"Manrope",sans-serif;font-weight:700;font-size:16px;line-height:16px;letter-spacing:0.06em;color:#2A2A24;transform-origin:0 0;white-space:nowrap}
 </style></head>
-<body data-ink='[{"hex":"#FFC72C","means":"the ACK button, the reader act, and the Polaris","state":"present"},{"hex":"#D9542A","means":"never audited, not on this frame","state":"absent"}]'>
+<body data-contacts='[{"what":"the ACK guard ring on the desk","shadow":[[899,1200,10,12]],"ground":[[990,1150,26,10]]}]' data-ink='[{"hex":"#FFC72C","means":"the ACK button, the reader act, and the Polaris","state":"present"},{"hex":"#D9542A","means":"never audited, not on this frame","state":"absent"}]'>
 <canvas id="art" width="2160" height="2700"></canvas>
-<div class="t" id="ask">If half the rigs were never audited, <br>who checks the cyber assessment?</div>
+<div class="t" id="ask">If half the rigs<br> were never audited,<br> who checks the cyber<br> assessment?</div>
 <div class="t" id="date">Comments are due February 22nd, 2027. Search BSEE-2026-0331 at regulations.gov.</div>
 <svg id="pol" viewBox="-14 -14 28 28" data-decorative><path d="M0,-14 C1.2,-4 4,-1.2 14,0 C4,1.2 1.2,4 0,14 C-1.2,4 -4,1.2 -14,0 C-4,-1.2 -1.2,-4 0,-14Z" fill="#FFC72C"/></svg>
 <div class="t" id="wm">ALASKA.AI</div>
@@ -35,7 +35,7 @@ const SEED = AKANN.SEED + 7;
 const PC = [540, 820];
 window.renderReady = (async () => {
   await document.fonts.ready;
-  AK.fitText(document.getElementById('ask'), { min: 64, max: 70, maxLines: 4 });
+  AK.fitText(document.getElementById('ask'), { min: 64, max: 68, maxLines: 4 });
   AK.fitText(document.getElementById('date'), { min: 26, max: 28, maxLines: 2 });
   const cv = document.getElementById('art'), cx = cv.getContext('2d');
   const src = document.createElement('canvas'); src.width = 2160; src.height = 2700;
@@ -98,7 +98,7 @@ window.renderReady = (async () => {
   /* ---- the ACK button, after the grade: guard ring, steel collar, gold cap ---------------- */
   const B = [800, 1190];
   /* contact shadow of the guard ring and collar on the desk, two-part, down-right */
-  shadowDisc(B[0] + 7, B[1] + 10, 104, 30, 0.55); shadowDisc(B[0] + 3, B[1] + 4, 98, 6, 0.7);
+  shadowDisc(B[0] + 9, B[1] + 12, 104, 22, 0.9); shadowDisc(B[0] + 3, B[1] + 4, 99, 5, 0.85);
   /* the guard ring: a raised steel torus, lit upper left */
   ring(B[0], B[1], 98, 80, ['#C3CCD3', '#5F6C76', '#1C252D']);
   cx.fillStyle = '#0B1117'; cx.beginPath(); cx.arc(B[0], B[1], 80, 0, Math.PI * 2); cx.fill();

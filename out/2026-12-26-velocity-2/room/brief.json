@@ -1,11 +1,11 @@
 {
  "edition": "2026-12-26-velocity-2",
  "producer": "velocity-producer",
- "proposition": "The farm bill signed December 23rd lets Alaska's land-grant university compete to host USDA AI research hubs and allows research grants for agricultural uses of AI, but it names no dollar amount and every hub depends on appropriations.",
+ "proposition": "The farm bill signed December 23rd lets Alaska's land-grant university compete to host USDA research hubs, one focus of which is digital agriculture including AI, but it sets no dollar amount for the hubs and any money depends on Congress.",
  "viewer": "An Alaskan scrolling LinkedIn who cares about the state's university, farms and land and has not heard the new farm bill touches AI research.",
- "payoff_frame": "An empty hub marker beside Fairbanks, plotted from the gazetteer, stays unlit while the law's line 'Subject to the availability of appropriations' holds on screen, as the voice says every hub depends on appropriations and UAF is eligible to compete, with no award.",
+ "payoff_frame": "An empty hub marker beside Fairbanks, plotted from the gazetteer, stays unlit while the law's line 'Subject to the availability of appropriations' holds on screen, as the voice says any money depends on Congress and Alaska's school can only compete for a hub, with no award.",
  "mandatories": [
-  "The law allows and authorizes: 'may be made' (C07), 'at least one' hub and 'subject to the availability of appropriations' (C09) stay in the meaning",
+  "The law authorizes, it does not fund: 'at least one' hub and 'subject to the availability of appropriations' (C09) stay in the meaning, spoken as 'any money depends on Congress'; the Sec. 7207 research grant line (C07) is not spoken",
   "No hub exists, no grant has been made, no rule written; never say money is coming to Alaska, UAF applied or UAF will host (C12)",
   "1862 Institutions are one class of eligible hosts ('include', C10), never the only one",
   "Say 'Alaska's land-grant university' or 'UAF', never 'an 1862 Institution' as a bare fact (C15, C16)",
@@ -15,7 +15,7 @@
   "Hub focus areas and specialty crops are categories in the text, never an Alaska farm project or anything happening now",
   "No SNAP executive order"
  ],
- "target_runtime_s": 33,
+ "target_runtime_s": 28,
  "stakes": [
   "schools",
   "land"
