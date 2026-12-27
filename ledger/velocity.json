@@ -2219,6 +2219,265 @@
     "note": "room released reel_r4.mp4 at the review cap (cut_round 5); the shipped file is unscored. film_review.json is the second judged round, on reel_r3 (a9a81703). Open: voice_natural and the 146 wpm pace stand (locked voice); the lettering, square, pin and card faults were fixed in reel_r4 after that review and not re-judged."
    },
    "published": "2026-12-25"
+  },
+  {
+   "edition_id": "2026-12-26-velocity-3",
+   "headline": "Up to $25,000 per grant for credit union AI, and 3 Alaska credit unions hold the required designation",
+   "angle": "On December 22nd NCUA opened a national technical assistance grant round whose technology initiative pays up to $25,000 a grant for projects that can include what its notice calls \"Super Intelligence\", the federal term for AI, open only to low-income-designated credit unions, and NCUA's September data flags three Alaska credit unions with that designation before applications close February 26th, 2027.",
+   "stakes": [
+    "money"
+   ],
+   "who": "Members of Global in Anchorage, Matanuska Valley in Palmer and Tongass in Ketchikan, whose credit unions hold the low-income designation this AI grant round requires.",
+   "source_date": "2026-12-22",
+   "lands": {
+    "youtube": "2026-12-27T20:00:00Z",
+    "tiktok": "2026-12-28T02:45:00Z",
+    "x": "2026-12-28T04:30:00Z",
+    "bluesky": "2026-12-28T04:30:00Z",
+    "threads": "2026-12-28T02:00:00Z",
+    "pinterest": "2026-12-28T01:00:00Z",
+    "linkedin": "2026-12-28T01:30:00Z",
+    "instagram": "2026-12-28T00:45:00Z",
+    "facebook": "2026-12-28T02:30:00Z",
+    "telegram": "2026-12-27T08:41:12Z"
+   },
+   "map": {
+    "projection": {
+     "type": "conicEqualArea",
+     "parallels": [
+      55,
+      65
+     ],
+     "rotate": [
+      154,
+      0
+     ],
+     "center": [
+      0,
+      50
+     ],
+     "scale": 1292.7676802786311,
+     "translate": [
+      438.2472644047756,
+      482.128830069569
+     ]
+    },
+    "labels": [
+     {
+      "place": "Anchorage",
+      "text": "GLOBAL / ANCHORAGE",
+      "x": 482.59,
+      "y": 227.73
+     },
+     {
+      "place": "Palmer",
+      "text": "MATANUSKA VALLEY / PALMER",
+      "x": 490.46,
+      "y": 218.54
+     },
+     {
+      "place": "Ketchikan",
+      "text": "TONGASS / KETCHIKAN",
+      "x": 719.56,
+      "y": 314.26
+     }
+    ]
+   },
+   "entities": [
+    "NCUA",
+    "Community Development Revolving Loan Fund",
+    "Global Credit Union",
+    "Matanuska Valley Federal Credit Union",
+    "Tongass Federal Credit Union",
+    "Anchorage",
+    "Palmer",
+    "Ketchikan",
+    "Federal Register"
+   ],
+   "keywords": [
+    "NCUA grant",
+    "credit union AI",
+    "Super Intelligence",
+    "low-income designation",
+    "CDRLF technical assistance grants",
+    "up to $25,000",
+    "February 26th, 2027 deadline"
+   ],
+   "sources": [
+    "https://ncua.gov/newsroom/press-release/2026/ncua-awards-347-million-through-expanded-cdrlf-grants-december-2026",
+    "https://www.govinfo.gov/content/pkg/FR-2026-12-22/html/2026-25968.htm",
+    "https://ncua.gov/files/publications/analysis/call-report-data-2026-09.zip",
+    "https://www.govinfo.gov/content/pkg/FR-2026-10-02/html/2026-20321.htm",
+    "https://www.govinfo.gov/content/pkg/FR-2025-10-01/html/2025-19091.htm"
+   ],
+   "format": "film",
+   "made_by": {
+    "art": "velocity-producer (room 2026-12-26-velocity-3)",
+    "copy": "phase-runner vcap (Phase 4.6 velocity captions, editions 1 to 3, no separate copy agent); caption fact-checker flags (brief 4.6-p4-caption-check-3) applied by a phase runner"
+   },
+   "film_review": "out/velocity/2026-12-26-velocity-3/film_review.json",
+   "readback": {
+    "youtube": "ok",
+    "tiktok": "ok",
+    "x": "ok",
+    "bluesky": "ok",
+    "threads": "ok",
+    "pinterest": "ok",
+    "linkedin": "ok",
+    "instagram": "ok",
+    "facebook": "ok",
+    "telegram": "ok"
+   },
+   "platforms": [
+    "bluesky",
+    "facebook",
+    "instagram",
+    "linkedin",
+    "pinterest",
+    "telegram",
+    "threads",
+    "tiktok",
+    "x",
+    "youtube"
+   ],
+   "track": "bff_my_always_mood",
+   "voice": "Sulafat",
+   "x": "2026-12-28T04:30:00Z",
+   "alert": {
+    "kind": "deadline",
+    "date": "2027-02-26"
+   },
+   "room": {
+    "video_sha256": "99213c7dace5185888049d8e78c05b884a3d2d9abf234ac85fca7ab6109f5943",
+    "square_sha256": "9609b090f37cd16cc4dbfaf516b997e49d856868a733c1289fcade5eda1a147d",
+    "total": 97,
+    "cut_round": 5,
+    "score": "out/velocity/2026-12-26-velocity-3/cut_score_r3.json",
+    "note": "judged pass, no hard fails; soft item one_fact_per_sentence open (line 4 carries two facts, voice locked)"
+   },
+   "published": "2026-12-26"
+  },
+  {
+   "edition_id": "2026-12-26-velocity-2",
+   "headline": "December 23rd farm bill lets UAF compete to host new farm research hubs, with AI in one focus and no money promised",
+   "angle": "The five year farm bill signed December 23rd lets 1862 land-grant schools host new research innovation hubs, one focus of which is digital agriculture including AI and remote sensing, so UAF can compete for a hub, but the law names no dollar amount for the hubs and every hub depends on appropriations.",
+   "stakes": [
+    "schools",
+    "land"
+   ],
+   "who": "The University of Alaska Fairbanks, which ties its land-grant roots to 1862 and can now compete to host the farm bill's new research hubs, one focus of which is digital agriculture including AI.",
+   "source_date": "2026-12-23",
+   "lands": {
+    "bluesky": "2026-12-27T23:00:00Z",
+    "threads": "2026-12-28T00:15:00Z",
+    "tiktok": "2026-12-28T01:15:00Z",
+    "telegram": "2026-12-27T21:00:00Z",
+    "instagram": "2026-12-27T22:30:00Z",
+    "pinterest": "2026-12-27T23:00:00Z",
+    "linkedin": "2026-12-28T00:15:00Z",
+    "youtube": "2026-12-27T18:00:00Z",
+    "x": "2026-12-27T23:15:00Z",
+    "facebook": "2026-12-27T23:30:00Z"
+   },
+   "map": {
+    "projection": {
+     "type": "conicEqualArea",
+     "parallels": [
+      55,
+      65
+     ],
+     "rotate": [
+      154,
+      0
+     ],
+     "center": [
+      0,
+      50
+     ],
+     "scale": 1502.405682485977,
+     "translate": [
+      509.31438836230683,
+      560.3118835943641
+     ]
+    },
+    "labels": [
+     {
+      "place": "Fairbanks",
+      "text": "FAIRBANKS",
+      "x": 579.25,
+      "y": 167.79
+     }
+    ]
+   },
+   "entities": [
+    "Farm, Food, and National Security Act of 2026",
+    "H.R. 11270",
+    "USDA",
+    "University of Alaska Fairbanks",
+    "Fairbanks",
+    "1862 Institutions",
+    "Congress",
+    "Alaska Beacon"
+   ],
+   "keywords": [
+    "farm bill",
+    "research innovation hubs",
+    "digital agriculture",
+    "AI in agriculture",
+    "land-grant university",
+    "UAF",
+    "appropriations"
+   ],
+   "sources": [
+    "https://www.whitehouse.gov/releases/2026/12/president-trump-signs-farm-bill-into-law-delivering-historic-victory-for-american-farmers-ranchers-and-agriculture/",
+    "https://www.whitehouse.gov/fact-sheets/2026/12/fact-sheet-president-donald-j-trump-signs-the-farm-bill-into-law/",
+    "https://www.govinfo.gov/content/pkg/BILLS-119hr11270enr/html/BILLS-119hr11270enr.htm",
+    "https://www.uaf.edu/uaf/about/",
+    "https://www.uaf.edu/ianre/",
+    "https://alaskabeacon.com/2026/12/24/repub/trump-signs-farm-bill-along-with-order-weakening-food-assistance-provision/"
+   ],
+   "format": "film",
+   "made_by": {
+    "art": "velocity-producer (room 2026-12-26-velocity-2: build, fix and polish producers)",
+    "copy": "phase-runner vcap (Phase 4.6 velocity captions, editions 1 to 3, no separate copy agent); caption fact-checker flags (brief 4.6-p4-caption-check-2) applied by a phase runner; pin title aligned to the pin image by a phase runner"
+   },
+   "film_review": "out/velocity/2026-12-26-velocity-2/film_review.json",
+   "readback": {
+    "bluesky": "ok",
+    "threads": "ok",
+    "tiktok": "ok",
+    "telegram": "ok",
+    "instagram": "ok",
+    "pinterest": "ok",
+    "linkedin": "ok",
+    "youtube": "ok",
+    "x": "ok",
+    "facebook": "ok"
+   },
+   "platforms": [
+    "bluesky",
+    "facebook",
+    "instagram",
+    "linkedin",
+    "pinterest",
+    "telegram",
+    "threads",
+    "tiktok",
+    "x",
+    "youtube"
+   ],
+   "track": "deadman_digi_hartatak_drummo",
+   "voice": "Sulafat",
+   "x": "2026-12-27T23:15:00Z",
+   "room": {
+    "video_sha256": "edd5fd8cc97c7669f0261e4a206fe223db2cfc07c1078600c142aa600ed80573",
+    "square_sha256": "e3e314649c748516c3564bec0cc4e4ee1e81a1d2d47b0f0ee9d50ff6fa19ae35",
+    "total": 92,
+    "cut_round": 3,
+    "score": "out/velocity/2026-12-26-velocity-2/cut_score_r3.json",
+    "note": "judged pass, no hard fails, film_review all ten checks pass"
+   },
+   "published": "2026-12-26"
   }
  ],
  "runs": [

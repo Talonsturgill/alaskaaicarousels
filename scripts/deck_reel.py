@@ -380,7 +380,16 @@ def credit_strip(track: dict, out: Path) -> None:
                 cur = cur + joint + word
         return out + [cur]
 
-    rows = [r for line in credit_rows(track) for r in wrap(line)]
+    def keep_names(line: str) -> list[str]:
+        # Judge clean_lettering (2026-12-26-velocity-2, cut round 2): a long artist wrapped word by
+        # word split "Digi / Hartatak" across rows. A title row that overflows breaks before " by "
+        # first, so the artist's name stays on one row.
+        if d.textlength(line, font=small) > limit and " by " in line:
+            head, tail = line.split(" by ", 1)
+            return wrap(head) + wrap("by " + tail)
+        return wrap(line)
+
+    rows = [r for line in credit_rows(track) for r in keep_names(line)]
     step = 52
     top = foot - 10 - 46 - step * (len(rows) - 1)   # 46 px: the ascender-to-descender run of a 50 px row
     d.rounded_rectangle([left, top - 4, right, foot], radius=14, fill=(6, 9, 14, 220))
