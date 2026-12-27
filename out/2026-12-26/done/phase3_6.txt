@@ -1,0 +1,4 @@
+STATUS: NEXT 3.5 (the post-docket site build and sign-off re-run, owned by the Phase 3.5 runner)
+AFTER: Phase 3.5 runner, after its docket update: site_build.py --date 2026-12-26 --out docs, site_signoff.py --out docs, gaswatch_pagecheck.py --out docs, browser_suites.py --date 2026-12-26
+FILES: out/2026-12-26/cron_health.json, out/2026-12-26/gaswatch_health.json, out/2026-12-26/site_look/, out/2026-12-26/run_state.json, out/2026-12-26/HANDOFF.md, docs/governor-ai.json, docs/governor-ai/index.html, docs/sitemap.xml (commit 1580de04d), merge of origin/main
+NOTE: CRON HEALTH PASS (9 workflows); GAS WATCH LIVE WARN late_post -> dispatched gaswatch.yml, collected 58.3 percent, Pages deployed, re-audit PASS; SITE SIGN-OFF PASS 367 pages 18 checks; GAS WATCH PASS read 2026-12-26, 144 days, chart present. Branch not pushed.

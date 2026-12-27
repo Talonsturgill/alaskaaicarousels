@@ -34,3 +34,10 @@
 - Merged: out/2026-12-26/findings_merged.json (S1-S9, versions verbatim, 4 background excluded). run_state research done; checkpoint saved; run_cost phase 3 marked.
 - Fact-checker brief: out/2026-12-26/briefs/3-claims-fact-checker-1.md, writes out/2026-12-26/claims.json.
 - Next runner: Phase 3 after the fact-checker: claims_check.py --date 2026-12-26; if fewer than 2 stories survive, rerun the Phase 2 fallback ladder for 5-day events (maritime/science feeds first). Phase 4 must weigh that both leads have a thin AI tie.
+## Phase 3.6 (site sign-off), all steps but the post-docket build: DONE
+- run_cost phase 3.6 marked. CRON HEALTH: PASS, 9 scheduled workflows checked (48 checks), no repairs needed. out/2026-12-26/cron_health.json (checked 06:1x Z, re-run after the dispatch).
+- GAS WATCH LIVE first read WARN late_post (CINGSA posted 06:02Z after the 22:51Z collection). Dispatched gaswatch.yml on main (run 52067295188, success, 58.3 percent, 7.58 Bcf); Pages 52067523067 success (52067484161 cancelled as superseded). Re-audit: GAS WATCH LIVE: PASS, out/2026-12-26/gaswatch_health.json. No incident files.
+- Merged origin/main into the run branch (cron's gaswatch line + page rebuild, no conflicts). Rebuilt docs; committed governor-ai + sitemap rebuild by path (1580de04d). Not pushed.
+- SITE SIGN-OFF: PASS, 367 pages, 18 checks. GAS WATCH: PASS, read 2026-12-26, 144 days on record, chart present. SITE FIXES: none needed (collector dispatch only).
+- Looked at home, docket, gas watch, governor at 1366 and 390 px (out/2026-12-26/site_look/): no overflow, meter matches tiles. Minor: docket's "DEC 30" next-date tile is an abbreviated date, left as is (long-standing design, docket_build is the 3.5 runner's surface tonight).
+- LEFT FOR THE PHASE 3.5 RUNNER: after the docket update, site_build.py --date 2026-12-26 --out docs, then site_signoff.py and gaswatch_pagecheck.py, plus browser_suites.py --date 2026-12-26 since the docket changes. Copy the four lines above into the record and Gmail draft (Phase 13).

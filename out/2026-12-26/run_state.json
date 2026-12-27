@@ -34,7 +34,13 @@
       ],
       "note": "freshness_gate scouts PASS (2 FULL, 4 EMPTY_DECLARED, 0 THIN); lead-eligible S1 NSF 12-21, S2 BSEE SEMS 12-22; runner keyless FR+NSF sweep found nothing further"
     },
-    "claims": "pending",
+    "claims": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-12-26/claims.json"
+      ],
+      "note": "claims_check PASS 60/60 usable, 52 primary, 60 with outlet; 8 stories survive (S1 to S8), S9 killed"
+    },
     "docket": "pending",
     "gas_watch": {
       "status": "done",
