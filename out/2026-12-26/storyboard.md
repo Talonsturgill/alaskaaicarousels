@@ -321,6 +321,10 @@ What the build changed against the dossiers above (Phase 7, art build runner):
 - 07 (fix round 4): panel re-screened with a wider range: lit top and left members near-solid dots (arris row full), lee members a sparse fine dot with a 0.3 arris row, the plate's webs a mid tone falling from upper left, and no dot inside a lens recess except a thin lit far wall (lower and right). Panel dots #4E5D69, wall #34414B. A faint key pool (centre 120, 260) carries the screen up the wall behind the ask in #2C3843. 07 stays the darkest frame (L* 12.2) with one gold button.
 - 05 (fix round 4): closing line "The proposal also has a separate audit clause for Arctic offshore exploratory drilling." (C22, text exactly p8/link_lines_check.json "05"), Manrope 500 32 px/40, two lines, y 1146 to 1226. Lower cover reseated: seam at y 1246 with a contact cast on the panel above, 2 px groove, lit 45 degree chamfer falling off left to right, key pool on the face into the lee lower right, orbital finish weighted to the pool, louvre highlights following the key. Plates moved y 960 to 928, guard 1140 to 1100. Mean L* 15.0 to 15.8.
 - 06 (fix round 4): the 8x8 panel rebuilt as a pixel-snapped ruled plate: every cut a device-pixel rect, whole device px wide, no sine wobble and no gradients; bezel five rules per member (top/left 3, 3, 2, 1, 1 px heavy outside, bottom/right reversed), face lay 1 px every 4 px locked to the 46 px cell, windows a fine lee rule top/left plus a 3 px lit rule and fine second cut bottom/right, faint floor lay out of the wall shadow. Same geometry and the same 64 __akAssert centres. Coast: below y 1000 the lay opens from SEP 3.5 to 5.5 px (LOW ramp y 1000 to 1130), steered by a 22 px blurred field, with hillshade weight and underpaint from a 12 px blurred DEM at 0.6 contrast, so the lower lay carries no moire at 100 percent or at 432 px. Zero labels, DEM projection and the ARCTIC OCS module unchanged. Mean L* 21.0 to 19.8.
+- 04 (craft round 5, scorer artwork_weakest_frames): every window is now a recessed beveled lens cut into the printed card: lit arris top and left, dark arris foot and right, a mitred lip (lit top-left faces, lee bottom-right faces), glass with an inner radial gradient (hot centre toward the lee), the lip's shade falling into the glass from the upper left, a small specular toward the key, and a soft bloom from each lit lens onto the stock (gold and oxide blur 10, snow 7). Tooth and fibres now sit under the windows. Cards varied: A stock #3C4750 corner 1.6 lip 2.6 single rule; B #424A51 corner 4.2 lip 3.0 double rule, targets left/right; C #353F48 corner 0.8 lip 2.3 corner ticks only, targets left/right; D #45505A corner 7.5 lip 3.6 heavy rule. Guard and legend 24 px (y 222 and 250, leading 28), panel letters 24 px (y 702 and 1208), numerals 4 px right (x 106 and 634). Counted off the render: A 15, B 27, C 50, D 64. Mean L* 27.1. Words and numbers unchanged.
+- 07 (craft round 5): the wall screen graded across the whole right half from an upper-left key (centre 40, 300, falloff 1560), taking the max with the round 4 pools, so the right of the panel carries tone instead of floor dots; the panel's cast on the wall (box offset 26, 30, feather 46, plus a tight 6 px occlusion); on the desk the nosing is occluded under the panel's foot, a sheared cast falls down-right and fades over 70 px, and a 4 px dark contact seam runs under the panel. The source render no longer limits the wall screen. Mean L* 12.2 to 13.4, still the darkest frame; the gold ACK button is the one lit object.
+- 06 (craft round 5, scorer artwork_weakest_frames): the coast lay recedes with depth, DEEP(y) 0 at y 1070 to 1 at 1350 stepped in fifths, cutting line width up to 42 percent and ink mix up to 45 percent, with the hillshade underpaint contrast halved over the same span. The rectangular footer knockout (RES roundRect plus line stop) is gone: a feathered ellipse around the site line (centre 168, 1292, radii 190 x 52, stepped in fifths) thins lines up to 55 percent width and 70 percent ink. Kickers 22 to 24 px, panel line 22 to 24 px, ARCTIC OCS 18 to 24 px (letter-spacing 0.04em); the module widened 160 to 210 (x 675 to 885, lens 690 to 870 x 180, motif rect [675, 820, 210, 110]), centre x 780 kept so the assert point [780, 875] holds. 64 unlit windows plus 1 lit module, coast geometry and PROJ unchanged; data-contacts shadow [836, 931, 26, 6], ground [900, 929, 26, 10].
+- 05 (craft round 5, scorer artwork_weakest_frames): the lower cover is lit (seam y 1246 kept): a two-part cast on the panel above (34 px occlusion plus contact core, heavier to the right), a specular run along the lit chamfer peaking under the key, the cover's own face tone (#24303A to #111920 left to right), the key pool raised (0.30 core, radius 760) into a deeper lee (0.42 at the right). Louvres and screws kept. Plate captions 20 to 24 px (width 356, letter-spacing 0.06em); numbers y 958 to 950, captions y 1022 to 1010, inside the 928 to 1078 plates and clear of the screws. Plate 1 caption one line, plate 2 two lines.
 
 ## FLOW REVIEW ANSWERS (flow_review.json, revise 7.3, answered in the one craft cycle, revision round 3)
 
@@ -340,17 +344,17 @@ What the build changed against the dossiers above (Phase 7, art build runner):
 
 ```
 GATE STATUS -- generated by scripts/gate_status.py from the artifacts in out/2026-12-26. Do not hand-write these lines.
-[WARN] render         7/7 slides OK, 0 page errors, 12 overflow warnings
-[WARN] qa.py          WARN, 0 fails, 27 warns
+[PASS] render         7/7 slides OK, 0 page errors, 0 overflow warnings
+[WARN] qa.py          WARN, 0 fails, 17 warns
 [PASS] dossier_check  PASS, 7 dossiers, 0 fails, 0 warns
-[PASS] reconciled     BUILD RECONCILIATION present, 33 line(s), 14333 chars
+[PASS] reconciled     BUILD RECONCILIATION present, 37 line(s), 17439 chars
 [PASS] caption_check  PASS, 883 chars, hook 100, 3 hashtags
 [PASS] word_ban       word_ban: 0 banned word(s) in out/2026-12-26 and the docket
 [PASS] copy_sync      copy_sync_check: PASS -- 46 authored slide strings all present in the render; alaskaaihq.com on every slide; no banned slide string; no curl
 [PASS] aggregate      aggregate_check: PASS -- 6 aggregate assertion(s) detected, 6 declared -> out/2026-12-26/aggregate_report.json
 [PASS] plan_drift     plan_drift_check: PASS -- 15 claims indexed, 0 declared counts checked, 2 body quote(s) checked, 0 11a region set(s) checked, 0 drift(s)
-[PASS] tonal_arc      brightest 03, darkest 07, span 24.2 L*, as declared
-[PASS] bespoke        bespoke_check: PASS -- 7 slides, median pairwise art similarity 0.048 (fail at 0.60), max pair 0.116, drawn share 73% (223 drawn vs 81 block
+[PASS] tonal_arc      brightest 03, darkest 07, span 23.0 L*, as declared
+[PASS] bespoke        bespoke_check: PASS -- 7 slides, median pairwise art similarity 0.038 (fail at 0.60), max pair 0.114, drawn share 72% (229 drawn vs 87 block
 [PASS] scanner_sync   the live scan page still matches the routine contract
 [PASS] ledger_guard   LEDGER GUARD: PASS, 8 cron-written file(s) untouched
 [PASS] freshness      lead bsee-sems-ot-cyber-rule, primary event 4 day(s) old; 0 rejected
@@ -359,10 +363,10 @@ GATE STATUS -- generated by scripts/gate_status.py from the artifacts in out/202
 [PASS] gas_watch_live PASS, checked 2026-12-27T06:17:25Z
 [PASS] cron_health    9 scheduled workflows audited at 2026-12-27T06:17:27.661331Z
 [PASS] site_fresh     OK: docs/ is exactly a fresh build at --date 2026-12-26 (537 generated files)
-[PASS] assemble       7 slides, pdf vector 8.66 MB, 7 thumbs, sources verified
-[FAIL] score          7.99 / 10 vs threshold 8.0, scorer says passes=False
-[FAIL] ship_gate      scored 7.99 against a threshold of 8.00. This run does NOT stop here. ITERATE, do not stop. weakest: Alaska authenticity & local relevance
+[PASS] assemble       7 slides, pdf vector 8.81 MB, 7 thumbs, sources verified
+[PASS] score          8.06 / 10 vs threshold 7.7, scorer says passes=True
+[PASS] ship_gate      scored 8.06 against a threshold of 7.70; craft floor capped, artwork craft 8.0, but the run is at the 5-round cap
 [PASS] artifacts      every named artifact present, JSON parses, 7 slides valid
->> 2 FAIL row(s). Fix the artifact, not the sentence.
+>> 0 FAIL row(s). Paste this block verbatim into the run record.
 ```
 

@@ -9,12 +9,12 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#1B2731}
 #count{right:80px;top:70px;font-size:28px;line-height:28px;color:#8C99A3}
 #site{left:80px;top:1282px;font-size:20px;line-height:20px;color:#8C99A3}
 #title{left:80px;top:116px;width:920px;font-family:"Unbounded",sans-serif;font-weight:600;font-size:60px;line-height:1.02;letter-spacing:-0.02em;color:#F4F8FF}
-.k{left:80px;font-family:"Manrope",sans-serif;font-weight:650;font-size:22px;line-height:22px;letter-spacing:0.08em;color:#8C99A3}
+.k{left:80px;font-family:"Manrope",sans-serif;font-weight:650;font-size:24px;line-height:24px;letter-spacing:0.08em;color:#8C99A3}
 .it{left:80px;width:470px;font-family:"Manrope",sans-serif;font-weight:500;font-size:28px;line-height:1.32;color:#F4F8FF}
-#pl{left:600px;top:738px;width:400px;font-family:"Manrope",sans-serif;font-weight:500;font-size:22px;line-height:1.3;color:#A3AFB8}
-#leg{left:715px;top:866px;width:130px;text-align:center;font-family:"Manrope",sans-serif;font-weight:700;font-size:18px;line-height:18px;letter-spacing:0.06em;color:#2A2A24}
+#pl{left:600px;top:738px;width:400px;font-family:"Manrope",sans-serif;font-weight:500;font-size:24px;line-height:1.3;color:#A3AFB8}
+#leg{left:690px;top:863px;width:180px;text-align:center;font-family:"Manrope",sans-serif;font-weight:700;font-size:24px;line-height:24px;letter-spacing:0.04em;color:#2A2A24}
 </style></head>
-<body data-contacts='[{"what":"the ARCTIC OCS module on the steel","shadow":[[836,931,26,10]],"ground":[[891,931,26,10]]}]' data-ink='[{"hex":"#FFC72C","means":"the one Arctic OCS audit clause, the separate lit module","state":"present"},{"hex":"#D9542A","means":"never audited, not on this frame","state":"absent"}]'>
+<body data-contacts='[{"what":"the ARCTIC OCS module on the steel","shadow":[[836,931,26,6]],"ground":[[900,929,26,10]]}]' data-ink='[{"hex":"#FFC72C","means":"the one Arctic OCS audit clause, the separate lit module","state":"present"},{"hex":"#D9542A","means":"never audited, not on this frame","state":"absent"}]'>
 <canvas id="card" width="2160" height="2700"></canvas>
 <div class="x" id="title">Where Alaska is in this rule,<br>and where it isn't</div>
 <div class="x k" id="kin" style="top:318px">IN THE RULE</div>
@@ -47,7 +47,7 @@ window.renderReady = (async () => {
   const i1 = document.getElementById('i1'), i2 = document.getElementById('i2'), ko = document.getElementById('kout'), i3 = document.getElementById('i3');
   let y = 356 + i1.offsetHeight + 24; i2.style.top = y + 'px';
   y += i2.offsetHeight + 44; ko.style.top = y + 'px';
-  y += 22 + 16; i3.style.top = y + 'px';
+  y += 24 + 16; i3.style.top = y + 'px';
   const el = document.getElementById('card'), g = el.getContext('2d');
   g.scale(2, 2);
   const rnd = AK.rng(20261226 + 6);
@@ -181,15 +181,19 @@ window.renderReady = (async () => {
     const up = document.createElement('canvas'); up.width = W * 2; up.height = HH * 2;
     const upc = up.getContext('2d'), uid = upc.createImageData(up.width, up.height);
     for (let j = 0; j < up.height; j++) for (let i = 0; i < up.width; i++) {
-      const s = shade(X0 + (i + 0.5) / 2, Y0 + (j + 0.5) / 2), o = (j * up.width + i) * 4;
+      const yy0 = Y0 + (j + 0.5) / 2, s0 = shade(X0 + (i + 0.5) / 2, yy0), s = 0.5 + (s0 - 0.5) * (1 - 0.5 * sm((yy0 - 1070) / 280)), o = (j * up.width + i) * 4;
       uid.data[o] = 8 + s * 16; uid.data[o + 1] = 15 + s * 19; uid.data[o + 2] = 21 + s * 21; uid.data[o + 3] = 255; }   // darker, so the larger strip keeps the frame near 21 L*
     upc.putImageData(uid, 0, 0);
     oc.save(); oc.setTransform(1, 0, 0, 1, 0, 0); oc.drawImage(up, X0 * 2, Y0 * 2); oc.restore();
-    const RES = [72, 1272, 208, 38];                                  // the fixture reserve, rounded 6
-    const inRes = (x, y) => x > RES[0] - 3 && x < RES[0] + RES[2] + 3 && y > RES[1] - 3 && y < RES[1] + RES[3] + 3;
-    const ok = (x, y) => x > -6 && x < 1086 && y > 825 && y < 1356 && landAt(x, y) > 0.5 && !inRes(x, y);
+    const ok = (x, y) => x > -6 && x < 1086 && y > 825 && y < 1356 && landAt(x, y) > 0.5;
     /* fix round 4: the lay opens from 3.5 px on the plain to 5.5 px in the foothills */
     const SEP = y => 3.5 + 2.0 * LOW(y);
+    /* craft round 5: below the coastal plain the lay recedes with depth, thinner and dimmer toward
+     * the bottom edge (DEEP 0 at y 1070, 1 at 1350), and the footer sits in a feathered local
+     * thinning of the engraved lines (FOOT, an ellipse around the site line) instead of a pasted box.
+     * Both factors step in fifths, so the frame's ink census stays countable. */
+    const DEEP = y => Math.round(sm((y - 1070) / 280) * 5) / 5;
+    const FOOT = (x, y) => { const r = Math.hypot((x - 168) / 190, (y - 1292) / 52); return Math.round((1 - sm((r - 0.45) / 0.75)) * 5) / 5; };
     const DSEP = 3.5, MINLEN = 40, TAPER = 6, CELL = 5.5, GW = Math.ceil(1100 / CELL), GH = Math.ceil(545 / CELL);
     const grid = Array.from({ length: GW * GH }, () => []);
     const cellOf = (x, y) => { const i = Math.floor((x + 10) / CELL), j = Math.floor((y - 820) / CELL); return i >= 0 && j >= 0 && i < GW && j < GH ? j * GW + i : -1; };
@@ -253,16 +257,14 @@ window.renderReady = (async () => {
       const t = Math.round(Math.pow(s, 1.4) * 10) / 10;   // eleven inks, so the frame's paint census stays countable
       const c = cv[m];
       const endD = Math.min((k + e) / 2, L - (k + e) / 2) * 0.9, tp = Math.min(1, endD / TAPER);
-      oc.lineWidth = (0.6 + t * 1.1 * c) * (0.15 + 0.85 * tp);
+      const dp = DEEP(pts[m][1]), ft = FOOT(pts[m][0], pts[m][1]);
+      oc.lineWidth = (0.6 + t * 1.1 * c) * (0.15 + 0.85 * tp) * (1 - 0.42 * dp) * (1 - 0.55 * ft);
       oc.globalAlpha = 0.5 + 0.5 * tp;
-      const al = 0.7 + 0.3 * t;   // alpha pre-mixed over the land ground, so overlapping run ends never stack into beads
+      const al = (0.7 + 0.3 * t) * (1 - 0.45 * dp) * (1 - 0.7 * ft);   // alpha pre-mixed over the land ground, so overlapping run ends never stack into beads
       oc.strokeStyle = `rgb(${lerp(0x14, lerp(0x7A, 0xE6, t), al)},${lerp(0x1E, lerp(0x89, 0xEC, t), al)},${lerp(0x28, lerp(0x94, 0xF1, t), al)})`;
       oc.beginPath(); oc.moveTo(pts[k][0], pts[k][1]); for (let q = k + 1; q <= e; q++) oc.lineTo(pts[q][0], pts[q][1]); oc.stroke();
      } }
     oc.globalAlpha = 1;
-    /* the fixture reserve: a calm rounded plate of land ground, a 6 px feather, line ends stop at it */
-    oc.save(); oc.shadowColor = '#0E171F'; oc.shadowBlur = 6 * 2; oc.fillStyle = '#0E171F';
-    oc.beginPath(); oc.roundRect(RES[0], RES[1], RES[2], RES[3], 6); oc.fill(); oc.restore();
     oc.setTransform(1, 0, 0, 1, 0, 0); oc.globalCompositeOperation = 'destination-in';
     oc.drawImage(clipC, X0 * 2, Y0 * 2);
     oc.globalCompositeOperation = 'source-over';
@@ -348,7 +350,7 @@ window.renderReady = (async () => {
   })();
 
   /* ---- the ARCTIC OCS module: one lit window in its own bezel, proud 8, casting down-right */
-  const mx = 700, my = 820, mw = 160, mh = 110;
+  const mx = 675, my = 820, mw = 210, mh = 110;
   [[10, 12, 24, 0.6], [3, 4, 3, 0.9]].forEach(([ox, oy, blur, a]) => {
     g.save(); g.shadowColor = `rgba(2,5,9,${a})`; g.shadowBlur = blur * 2; g.shadowOffsetX = ox * 2; g.shadowOffsetY = oy * 2;
     g.fillStyle = '#0E171F'; rr(mx, my, mw, mh, 8); g.fill(); g.restore();
@@ -358,16 +360,16 @@ window.renderReady = (async () => {
   g.fillStyle = bz; rr(mx, my, mw, mh, 8); g.fill();
   g.lineWidth = 2.5; g.strokeStyle = '#97A4AE'; g.beginPath(); g.moveTo(mx + 8, my + 1.3); g.lineTo(mx + mw - 8, my + 1.3); g.moveTo(mx + 1.3, my + 8); g.lineTo(mx + 1.3, my + mh - 8); g.stroke();
   g.strokeStyle = '#0B1218'; g.beginPath(); g.moveTo(mx + 8, my + mh - 1.3); g.lineTo(mx + mw - 8, my + mh - 1.3); g.moveTo(mx + mw - 1.3, my + 8); g.lineTo(mx + mw - 1.3, my + mh - 8); g.stroke();
-  g.fillStyle = '#0B1218'; g.fillRect(713, 833, 134, 84);
+  g.fillStyle = '#0B1218'; g.fillRect(688, 833, 184, 84);
   /* the lit lens: gold, hottest a little above centre, its own bloom on the bezel */
   g.save(); g.shadowColor = 'rgba(255,199,44,0.55)'; g.shadowBlur = 36;
   const lens = g.createLinearGradient(0, 835, 0, 915);
   lens.addColorStop(0, '#FFD86A'); lens.addColorStop(0.45, '#FFC72C'); lens.addColorStop(1, '#E9A916');
-  g.fillStyle = lens; rr(715, 835, 130, 80, 4); g.fill(); g.restore();
-  const hot = g.createRadialGradient(780, 862, 0, 780, 862, 70);
+  g.fillStyle = lens; rr(690, 835, 180, 80, 4); g.fill(); g.restore();
+  const hot = g.createRadialGradient(780, 862, 0, 780, 862, 90);
   hot.addColorStop(0, 'rgba(255,246,214,0.55)'); hot.addColorStop(1, 'rgba(255,246,214,0)');
-  g.save(); rr(715, 835, 130, 80, 4); g.clip(); g.fillStyle = hot; g.fillRect(715, 835, 130, 80);
-  g.fillStyle = 'rgba(255,255,255,0.35)'; g.beginPath(); g.ellipse(735, 845, 9, 3.5, -0.2, 0, Math.PI * 2); g.fill(); g.restore();
+  g.save(); rr(690, 835, 180, 80, 4); g.clip(); g.fillStyle = hot; g.fillRect(690, 835, 180, 80);
+  g.fillStyle = 'rgba(255,255,255,0.35)'; g.beginPath(); g.ellipse(712, 845, 10, 3.5, -0.2, 0, Math.PI * 2); g.fill(); g.restore();
   /* four screws in the bezel corners */
   [[mx + 9, my + 9], [mx + mw - 9, my + 9], [mx + 9, my + mh - 9], [mx + mw - 9, my + mh - 9]].forEach(([sx, sy], i) => {
     const sgr = g.createRadialGradient(sx - 1.5, sy - 1.5, 0, sx, sy, 5); sgr.addColorStop(0, '#E1E7EC'); sgr.addColorStop(1, '#3E4A53');
@@ -379,14 +381,14 @@ window.renderReady = (async () => {
   AKPOST.grade(g, { w: 1080, h: 1350, exposure: 0.0, saturation: 1.0, contrast: 1.05, lift: [0.006, 0.01, 0.016],
     gain: [1.0, 1.0, 1.01], vignette: 0.10, bloom: { threshold: 0.86, strength: 0.14, radius: 5 },
     grain: { amount: 0.035, size: 1, seed: 20261226 + 6 }, dither: true });
-  AKPOST.holdInk(g, { hex: '#FFC72C', rect: [700, 820, 160, 110] });
+  AKPOST.holdInk(g, { hex: '#FFC72C', rect: [675, 820, 210, 110] });
 
   const pts = (pan && pan.centres) ? pan.centres.map(c => [+c[0].toFixed(1), +c[1].toFixed(1)]) : [];
   window.__akAssert = [{ what: '64 unlit windows, one per operator Interior assumes', expect: 64, points: pts, unit: 'marks' },
     { what: 'one lit module, the Arctic OCS audit clause', expect: 1, points: [[780, 875]], unit: 'marks' }];
   window.__akMotifs = [
     { what: 'the 8 x 8 panel, 64 unlit windows', rect: [600, 318, 400, 400] },
-    { what: 'the ARCTIC OCS module, lit gold', rect: [700, 820, 160, 110] },
+    { what: 'the ARCTIC OCS module, lit gold', rect: [675, 820, 210, 110] },
     { what: 'the engraved North Slope coast, unlabelled', rect: [0, 960, 1080, 390] }];
   window.__s06 = { coastOK };
   return true;

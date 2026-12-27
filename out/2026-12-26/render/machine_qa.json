@@ -79,47 +79,40 @@
       "file": "slide-04.html",
       "fails": [],
       "warns": [
-        "tiny-text: 'Each panel is its own whole. Don't add them.' (font-size 22px < 24px mobile floor (mark data-decorative if intentional))",
-        "tiny-text: 'A to C, one window is 1%. D, one per operator.' (font-size 22px < 24px mobile floor (mark data-decorative if intentional))",
-        "tiny-text: 'A' (font-size 20px < 24px mobile floor (mark data-decorative if intentional))",
-        "tiny-text: 'B' (font-size 20px < 24px mobile floor (mark data-decorative if intentional))",
-        "tiny-text: 'C' (font-size 20px < 24px mobile floor (mark data-decorative if intentional))",
-        "tiny-text: 'D' (font-size 20px < 24px mobile floor (mark data-decorative if intentional))",
         "contact shadow: 'card B on the brushed desk': shadow L* 11.4 vs ground L* 17.4, dL 5.9 at 432w -- under the 8.0 L* comfort band; it reads, barely",
         "worst-point contrast 4.3 on 'Each panel is its own whole. Don't add t' (box mean 5.6) -- below the rubric's 4.5 line somewhere along the run of the text",
+        "worst-point contrast 4.5 on 'A to C, one window is 1%. D, one per ope' (box mean 5.9) -- below the rubric's 4.5 line somewhere along the run of the text",
         "outside safe zone: '04 / 07' at 882,70 118x28 (margin 80px)",
         "worst-point contrast 4.4 on '04 / 07' (box mean 4.6) -- below the rubric's 4.5 line somewhere along the run of the text"
       ],
       "encodings": [
-        "'27 of 100 audited, panel B': dE 93.3, AUC 0.92, visible 100%/100%, seen 1872/5824px at 432w",
-        "'50 of 100 never audited, panel C': dE 58.8, AUC 0.85, visible 100%/100%, seen 6032/6032px at 432w"
+        "'27 of 100 audited, panel B': dE 42.8, AUC 0.84, visible 100%/100%, seen 1872/5824px at 432w",
+        "'50 of 100 never audited, panel C': dE 28.1, AUC 0.83, visible 100%/100%, seen 6032/6032px at 432w"
       ],
       "motifs": [
-        "'panel A, the annunciator as a printed card': canvas 98.7 dE, page 99.0 dE, 100% of its rect is clear of opaque DOM",
-        "'panel B, the annunciator as a printed card': canvas 97.1 dE, page 97.3 dE, 100% of its rect is clear of opaque DOM",
-        "'panel C, the annunciator as a printed card': canvas 70.9 dE, page 70.9 dE, 100% of its rect is clear of opaque DOM",
-        "'panel D, the annunciator as a printed card': canvas 59.7 dE, page 59.8 dE, 100% of its rect is clear of opaque DOM"
+        "'panel A, the annunciator as a printed card': canvas 97.3 dE, page 97.7 dE, 100% of its rect is clear of opaque DOM",
+        "'panel B, the annunciator as a printed card': canvas 92.8 dE, page 94.0 dE, 100% of its rect is clear of opaque DOM",
+        "'panel C, the annunciator as a printed card': canvas 71.3 dE, page 71.4 dE, 100% of its rect is clear of opaque DOM",
+        "'panel D, the annunciator as a printed card': canvas 59.2 dE, page 59.3 dE, 100% of its rect is clear of opaque DOM"
       ],
       "fits": [
         "title 'Four numbersfrom Interior's own rule' fits 2/2 lines at 59.5px"
       ],
       "asserts": [
         "'15 gold windows of 100, the coverage requirement' holds: 15 vs 15 marks, counted over 15 declared marks (within 0)",
-        "'15 gold windows of 100, the coverage requirement': 15 mark centres probed at r=14px, cohort median 102.9 dE, all present (weakest 101.2 dE)",
+        "'15 gold windows of 100, the coverage requirement': 15 mark centres probed at r=14px, cohort median 96.5 dE, all present (weakest 92.5 dE)",
         "'27 gold windows of 100, audited in three years' holds: 27 vs 27 marks, counted over 27 declared marks (within 0)",
-        "'27 gold windows of 100, audited in three years': 27 mark centres probed at r=14px, cohort median 99.4 dE, all present (weakest 95.4 dE)",
+        "'27 gold windows of 100, audited in three years': 27 mark centres probed at r=14px, cohort median 78.9 dE, all present (weakest 74.1 dE)",
         "'50 oxide windows of 100, never audited' holds: 50 vs 50 marks, counted over 50 declared marks (within 0)",
-        "'50 oxide windows of 100, never audited': 50 mark centres probed at r=14px, cohort median 71.0 dE, all present (weakest 61.4 dE)",
+        "'50 oxide windows of 100, never audited': 50 mark centres probed at r=14px, cohort median 61.7 dE, all present (weakest 53.3 dE)",
         "'64 lit windows, one per assumed operator' holds: 64 vs 64 marks, counted over 64 declared marks (within 0)",
-        "'64 lit windows, one per assumed operator': 64 mark centres probed at r=14px, cohort median 4.9 dE, all present (weakest 4.0 dE)"
+        "'64 lit windows, one per assumed operator': 64 mark centres probed at r=14px, cohort median 79.2 dE, all present (weakest 67.2 dE)"
       ]
     },
     {
       "file": "slide-05.html",
       "fails": [],
       "warns": [
-        "tiny-text: 'PAPERWORK HOURS A YEAR' (font-size 20px < 24px mobile floor (mark data-decorative if intentional))",
-        "tiny-text: 'ESTIMATED TOTAL, UNDISCOUNTED' (font-size 20px < 24px mobile floor (mark data-decorative if intentional))",
         "ragged display line: line 1 of 3 in 'About $10,845 per company per year, Interior' ends 'About' -- an article, conjunction or preposition left hanging at the line end. It reads at 67.5px, so the break is the first thing a feed sees. Author the break with <br> before 'per' (AK.fitText honours an authored <br> and soft-wraps everything else), or shorten the line",
         "outside safe zone: '05 / 07' at 882,70 118x28 (margin 80px)"
       ],
@@ -129,7 +122,7 @@
       "motifs": [
         "'the elapsed-hour meter reading 4,271 hours': canvas 83.2 dE, page 86.2 dE, 93% of its rect is clear of opaque DOM (div.t stands on the rest)",
         "'the PROPOSED tag wired to the flange screw': canvas 74.1 dE, page 49.8 dE, 86% of its rect is clear of opaque DOM (div#tagtxt.t stands on the rest)",
-        "'two equal engraved plates': canvas 5.3 dE, page 82.4 dE, 64% of its rect is clear of opaque DOM (div#p2c.t stands on the rest)"
+        "'two equal engraved plates': canvas 5.3 dE, page 82.4 dE, 63% of its rect is clear of opaque DOM (div#p2c.t stands on the rest)"
       ],
       "fits": [
         "head 'About $10,845per company per year,Interior e' fits 3/3 lines at 67.5px"
@@ -139,17 +132,15 @@
       "file": "slide-06.html",
       "fails": [],
       "warns": [
-        "tiny-text: 'IN THE RULE' (font-size 22px < 24px mobile floor (mark data-decorative if intentional))",
-        "tiny-text: 'NOT IN THE RULE' (font-size 22px < 24px mobile floor (mark data-decorative if intentional))",
-        "tiny-text: '64 operators assumed. The rule doesn't say where.' (font-size 22px < 24px mobile floor (mark data-decorative if intentional))",
-        "tiny-text: 'ARCTIC OCS' (font-size 18px < 24px mobile floor (mark data-decorative if intentional))",
-        "contact shadow: 'the ARCTIC OCS module on the steel': shadow L* 6.7 vs ground L* 14.1, dL 7.4 at 432w -- under the 8.0 L* comfort band; it reads, barely",
         "outside safe zone: '06 / 07' at 882,70 118x28 (margin 80px)"
+      ],
+      "contacts": [
+        "'the ARCTIC OCS module on the steel': shadow L* 3.4 vs ground L* 12.4, dL 9.0 at 432w"
       ],
       "motifs": [
         "'the 8 x 8 panel, 64 unlit windows': canvas 85.7 dE, page 85.9 dE, 100% of its rect is clear of opaque DOM",
-        "'the ARCTIC OCS module, lit gold': canvas 85.2 dE, page 83.5 dE, 90% of its rect is clear of opaque DOM (div#leg.x stands on the rest)",
-        "'the engraved North Slope coast, unlabelled': canvas 69.9 dE, page 70.9 dE, 99% of its rect is clear of opaque DOM (div#site.x stands on the rest)"
+        "'the ARCTIC OCS module, lit gold': canvas 89.0 dE, page 85.2 dE, 78% of its rect is clear of opaque DOM (div#leg.x stands on the rest)",
+        "'the engraved North Slope coast, unlabelled': canvas 67.3 dE, page 69.6 dE, 99% of its rect is clear of opaque DOM (div#site.x stands on the rest)"
       ],
       "fits": [
         "title 'Where Alaska is in this rule,and where it is' fits 2/2 lines at 56.5px"
@@ -164,14 +155,16 @@
       "file": "slide-07.html",
       "fails": [],
       "warns": [
-        "contact shadow: 'the ACK guard ring on the desk': shadow L* 0.7 vs ground L* 6.0, dL 5.3 at 432w -- under the 8.0 L* comfort band; it reads, barely",
+        "contact shadow: 'the ACK guard ring on the desk': shadow L* 0.9 vs ground L* 6.0, dL 5.1 at 432w -- under the 8.0 L* comfort band; it reads, barely",
+        "busy art under text (bg edge density 0.03) beneath 'If half the rigs were never audited, who' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility",
+        "busy art under text (bg edge density 0.03) beneath 'Comments are due February 22nd, 2027. Se' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility",
         "busy art under text (bg edge density 0.04) beneath 'ALASKA.AI' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility",
         "outside safe zone: '07 / 07' at 882,70 118x28 (margin 80px)"
       ],
       "motifs": [
         "'the dark annunciator in halftone, all 100 windows off': canvas 42.4 dE, page 42.7 dE, 100% of its rect is clear of opaque DOM",
         "'the gold ACK button in its guard ring': canvas 85.3 dE, page 85.9 dE, 100% of its rect is clear of opaque DOM",
-        "'the PROPOSED tag with a blank line': canvas 71.9 dE, page 71.6 dE, 84% of its rect is clear of opaque DOM (div#tagtxt.t stands on the rest)"
+        "'the PROPOSED tag with a blank line': canvas 71.8 dE, page 71.5 dE, 84% of its rect is clear of opaque DOM (div#tagtxt.t stands on the rest)"
       ],
       "fits": [
         "ask 'If half the rigs were never audited, who che' fits 4/4 lines at 67.5px",
@@ -180,7 +173,7 @@
     }
   ],
   "fails": 0,
-  "warns": 27,
+  "warns": 17,
   "verdict": "WARN",
   "reuse": {
     "limit": 3,

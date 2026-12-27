@@ -28,6 +28,8 @@ canvas#art{position:absolute;left:0;top:0;width:1080px;height:1350px;z-index:1}
 <script src="@@ASSETS@@/js/akpost.js"></script>
 <script src="@@ASSETS@@/js/akannunciator.js"></script>
 <script type="module">
+/* Craft round 5: the wall screen graded across the right half from the upper-left key, the
+ * panel's halftone cast on the wall and desk and a contact seam at its foot. */
 /* Fix round 4: a wider dot range on the panel (near-solid lit members, no dots in the lens
  * recesses but a lit far wall) and a faint key pool up the wall behind the ask. */
 /* SLIDE 07, the close. The 01 panel with every window off, rendered once from the shared
@@ -132,13 +134,24 @@ window.renderReady = (async () => {
        * own cast (darker source) keeps its darkness through the min. */
       const d = Math.hypot(x, (y - 580) * 1.25);
       let L = 0.06 + 0.24 * (1 - sstep(0, 1050, d));
+      /* craft round 5: the key falls off across the whole wall, so the right half carries a
+       * graded screen from the upper left instead of a floor-dot void */
+      const Lr = 0.066 + 0.2 * (1 - sstep(0, 1560, Math.hypot(x - 40, (y - 300) * 1.1)));
       /* fix round 4: the key's pool carries up the wall behind the ask, faint, so the top half
        * has tone; above the panel the source render is the dark ground, so the pool alone sets it */
       if (y < 600) L = (0.06 + 0.2 * (1 - sstep(0, 980, Math.hypot(x - 120, (y - 260) * 1.2)))) * (0.75 + 0.25 * sstep(560, 600, y));
+      L = Math.max(L, Lr);
+      /* the panel's own cast on the wall: its box offset down-right from the key, feathered,
+       * with a tighter occlusion hugging the lee edges */
+      const sd = (ox, oy, f) => { const qx = Math.max(PB[0] + ox - x, 0, x - (PB[0] + PB[2] + ox)), qy = Math.max(PB[1] + oy - y, 0, y - (PB[1] + PB[3] + oy));
+        return 1 - sstep(0, f, Math.hypot(qx, qy)); };
+      L *= 1 - 0.62 * sd(26, 30, 46) - 0.25 * sd(6, 6, 10);
       const tw = Math.pow(Math.max(0, (L - lo) / (hi - lo)), 0.8);
-      t = y < 600 && !inPanel ? tw : Math.min(t, tw);
+      t = tw;
     }
-    if (y >= DESK - 2 && y < DESK + 6) t = Math.max(t, 0.78);                 // the lit nosing
+    /* the panel's foot: where it stands on the nosing the lit edge is occluded */
+    const underP = x > PB[0] - 2 && x < PB[0] + PB[2] + 14;
+    if (y >= DESK - 2 && y < DESK + 6) t = underP ? 0.12 : Math.max(t, 0.78);                 // the lit nosing
     else if (y >= DESK + 6) {
       /* the desk: a ramp from 0.42 at the lit upper left to 0.10 at the lower right, and a
        * radial lee under the wordmark (multiply 0.5), then the nosing's own shadow */
@@ -146,6 +159,12 @@ window.renderReady = (async () => {
       const L = (0.42 + (0.09 - 0.42) * s) * (0.38 + 0.62 * sstep(0, 420, Math.hypot(x - 260, (y - 1260) * 1.2)));
       t = Math.pow(Math.max(0, (L - lo) / (hi - lo)), 0.8) * Math.min(1, 0.6 + 0.4 * t / 0.5);
       if (y < DESK + 16) t *= 0.35 + 0.65 * (y - DESK - 6) / 10;               // its shadow
+      /* craft round 5: the panel's cast on the desk, falling down-right from its foot and
+       * softening with distance, sheared so it leans away from the key */
+      { const dy = y - DESK, sx0 = PB[0] + 8 + dy * 0.45, sx1 = PB[0] + PB[2] + 20 + dy * 0.45;
+        const ins = Math.min(x - sx0, sx1 - x), f = 8 + dy * 0.5;
+        const k = sstep(-f, f, ins) * (1 - sstep(0, 70, dy));
+        t *= 1 - 0.8 * k; }
     }
     const fade = 1;
     let r = Math.sqrt(Math.min(1, t)) * cell * 0.56 * fade;
@@ -166,6 +185,10 @@ window.renderReady = (async () => {
   /* the wordmark sits on the desk's darkest field: hold the dots back under it */
   /* the desk's nosing, drawn as an edge after the screen */
   cx.fillStyle = 'rgba(74,88,100,0.35)'; cx.fillRect(0, DESK + 1, 1080, 1);
+  /* the contact line where the panel stands on the desk: a tight dark seam, feathered at its ends */
+  { const cl = cx.createLinearGradient(PB[0] - 6, 0, PB[0] + PB[2] + 16, 0);
+    cl.addColorStop(0, 'rgba(2,4,6,0)'); cl.addColorStop(0.04, 'rgba(2,4,6,0.9)'); cl.addColorStop(0.96, 'rgba(2,4,6,0.9)'); cl.addColorStop(1, 'rgba(2,4,6,0)');
+    cx.fillStyle = cl; cx.fillRect(PB[0] - 6, DESK - 2, PB[2] + 22, 4); }
   /* the wordmark's dark field is the desk's own lee (above); only the site fixture keeps a
    * 6 px feathered knockout */
   AKPOST.reserve(cx, [[80, 1282, 170, 20]], { color: '#070D13', feather: 6, strength: 0.45 });

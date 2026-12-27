@@ -9,8 +9,8 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#1B2731}
 #count{right:80px;top:70px;font-size:28px;line-height:28px;color:#8C99A3}
 #site{left:80px;top:1282px;font-size:20px;line-height:20px;color:#46545F}
 #title{left:80px;top:96px;width:860px;height:124px;font-family:"Unbounded",sans-serif;font-weight:600;font-size:56px;line-height:1.02;letter-spacing:-0.02em;color:#F4F8FF}
-.note{left:80px;width:920px;font-family:"Manrope",sans-serif;font-weight:500;font-size:22px;line-height:28px;color:#A3AFB8}
-.lt{font-family:"Manrope",sans-serif;font-weight:650;font-size:20px;line-height:20px;letter-spacing:0.08em;color:#8C99A3}
+.note{left:80px;width:920px;font-family:"Manrope",sans-serif;font-weight:500;font-size:24px;line-height:28px;color:#A3AFB8}
+.lt{font-family:"Manrope",sans-serif;font-weight:650;font-size:24px;line-height:24px;letter-spacing:0.08em;color:#8C99A3}
 .nm{font-family:"Unbounded",sans-serif;font-weight:600;font-size:44px;line-height:44px;font-variant-numeric:tabular-nums lining-nums}
 .ln{width:232px;font-family:"Manrope",sans-serif;font-weight:500;font-size:24px;line-height:1.28;color:#F4F8FF}
 </style></head>
@@ -18,19 +18,19 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#1B2731}
  data-encodes='[{"claim":"27 of 100 audited, panel B","reads":"differ","a":[[618,326,260,46]],"b":[[618,456,260,140]]},{"claim":"50 of 100 never audited, panel C","reads":"differ","a":[[172,996,260,146]],"b":[[172,830,260,146]]}]'>
 <canvas id="card" width="2160" height="2700"></canvas>
 <div class="x" id="title">Four numbers<br>from Interior's own rule</div>
-<div class="x note" id="guard" style="top:226px">Each panel is its own whole. Don't add them.</div>
-<div class="x note" id="legend" style="top:254px">A to C, one window is 1%. D, one per operator.</div>
-<div class="x lt" id="la" style="left:80px;top:704px">A</div>
-<div class="x nm" id="na" style="left:102px;top:694px;color:#FFC72C">15%</div>
+<div class="x note" id="guard" style="top:222px">Each panel is its own whole. Don't add them.</div>
+<div class="x note" id="legend" style="top:250px">A to C, one window is 1%. D, one per operator.</div>
+<div class="x lt" id="la" style="left:80px;top:702px">A</div>
+<div class="x nm" id="na" style="left:106px;top:694px;color:#FFC72C">15%</div>
 <div class="x ln" id="ta" style="left:240px;top:692px;width:360px">the audit coverage requirement the rule describes</div>
-<div class="x lt" id="lb" style="left:608px;top:704px">B</div>
-<div class="x nm" id="nb" style="left:630px;top:694px;color:#FFC72C">27%</div>
+<div class="x lt" id="lb" style="left:608px;top:702px">B</div>
+<div class="x nm" id="nb" style="left:634px;top:694px;color:#FFC72C">27%</div>
 <div class="x ln" id="tb" style="left:768px;top:692px;width:234px">of active drilling rigs had a SEMS audit in three years</div>
-<div class="x lt" id="lc" style="left:80px;top:1210px">C</div>
-<div class="x nm" id="nc" style="left:102px;top:1200px;color:#D9542A">50%</div>
+<div class="x lt" id="lc" style="left:80px;top:1208px">C</div>
+<div class="x nm" id="nc" style="left:106px;top:1200px;color:#D9542A">50%</div>
 <div class="x ln" id="tc" style="left:240px;top:1198px;width:330px">of active drilling rigs had never been audited</div>
-<div class="x lt" id="ld" style="left:608px;top:1210px">D</div>
-<div class="x nm" id="nd" style="left:630px;top:1200px;color:#F4F8FF">64</div>
+<div class="x lt" id="ld" style="left:608px;top:1208px">D</div>
+<div class="x nm" id="nd" style="left:634px;top:1200px;color:#F4F8FF">64</div>
 <div class="x ln" id="td" style="left:710px;top:1198px;width:294px">active operators assumed in Interior's analysis</div>
 <div class="x jbm" id="count">04 / 07</div>
 <div class="x jbm" id="site" data-decorative>alaskaaihq.com</div>
@@ -39,7 +39,7 @@ html,body{width:1080px;height:1350px;overflow:hidden;background:#1B2731}
 <script src="@@ASSETS@@/js/akpost.js"></script>
 <script>
 /* SLIDE 04, the keepable card. Four small annunciators, each its own whole, printed as flat
- * cards (card04, this slide's own mark-making, no shared module): matte card stock with paper
+ * cards (card04, this slide's own mark-making; craft round 5: each window now a recessed beveled lens with lit and lee lips, an inner gradient, a specular and, lit, a soft bloom, and each card its own stock, lens corner, lip and rule, no shared module): matte card stock with paper
  * tooth and fibres, every window a flat ink square inside a printed keyline, the colour laid a
  * hair off register, no bevel, no lens and no specular, so at 432 px the card reads as print and
  * never as the 01/02 bezel. Each card lies on the graded steel with a tight contact and a soft
@@ -77,10 +77,10 @@ window.renderReady = (async () => {
    * corner lies over D's. Draw order puts the overlapping card last. Grid (x, y) is in the
    * card's own frame before the turn; cw is the card width (wide margins, blank stock). */
   const P = [
-    { key: 'A', x: 137, y: 316, cols: 10, rows: 10, pitch: 33, lens: 27, rot: 1.8, cw: 460, state: lamps04(100, { gold: 15 }) },
-    { key: 'B', x: 583, y: 316, cols: 10, rows: 10, pitch: 33, lens: 27, rot: -2.2, cw: 460, state: lamps04(100, { gold: 27 }) },
-    { key: 'D', x: 585, y: 823, cols: 8, rows: 8, pitch: 41, lens: 34, rot: 2.6, cw: 460, state: lamps04(64, { snow: 64 }) },
-    { key: 'C', x: 137, y: 822, cols: 10, rows: 10, pitch: 33, lens: 27, rot: -1.3, cw: 460, state: lamps04(100, { oxide: 50 }) }];
+    { key: 'A', x: 137, y: 316, cols: 10, rows: 10, pitch: 33, lens: 27, rot: 1.8, cw: 460, look: { stock: '#3C4750', q: 1.6, lip: 2.6, rule: 'single', targets: 'tb' }, state: lamps04(100, { gold: 15 }) },
+    { key: 'B', x: 583, y: 316, cols: 10, rows: 10, pitch: 33, lens: 27, rot: -2.2, cw: 460, look: { stock: '#424A51', q: 4.2, lip: 3.0, rule: 'double', targets: 'lr' }, state: lamps04(100, { gold: 27 }) },
+    { key: 'D', x: 585, y: 823, cols: 8, rows: 8, pitch: 41, lens: 34, rot: 2.6, cw: 460, look: { stock: '#45505A', q: 7.5, lip: 3.6, rule: 'heavy', targets: 'tb' }, state: lamps04(64, { snow: 64 }) },
+    { key: 'C', x: 137, y: 822, cols: 10, rows: 10, pitch: 33, lens: 27, rot: -1.3, cw: 460, look: { stock: '#353F48', q: 0.8, lip: 2.3, rule: 'ticks', targets: 'lr' }, state: lamps04(100, { oxide: 50 }) }];
   const drawn = P.map(p => Object.assign(p, card04(g, p, p.key === 'D' ? 25 : 24, 20261226 + p.key.charCodeAt(0))))
     .sort((a, b) => a.key.localeCompare(b.key));
 
@@ -146,35 +146,20 @@ window.renderReady = (async () => {
     });
     /* the stock: matte board, then the key's light laid on it in page space, so the card
      * nearest the pool is brightest and each card falls off toward its lower right */
-    g.fillStyle = '#3C4750'; path(bx, by, bw, bh, rad); g.fill();
+    g.fillStyle = o.look.stock; path(bx, by, bw, bh, rad); g.fill();
     g.save(); path(bx, by, bw, bh, rad); g.clip();
     g.save(); g.setTransform(sc, 0, 0, sc, 0, 0);
     const kl = g.createRadialGradient(KEY[0], KEY[1], 0, KEY[0], KEY[1], KR * 1.05);
     kl.addColorStop(0, 'rgba(156,172,186,0.5)'); kl.addColorStop(0.5, 'rgba(120,136,150,0.16)'); kl.addColorStop(1, 'rgba(110,124,138,0)');
     g.fillStyle = kl; g.fillRect(0, 0, 1080, 1350); g.restore();
     /* the print: border rule, crop ticks at the grid corners, then the windows */
-    g.strokeStyle = 'rgba(16,22,28,0.7)'; g.lineWidth = 1.2; g.strokeRect(gx - 9.5, gy - 9.5, gw + 19, gh + 19);
+    const rl = o.look.rule;
+    if (rl !== 'ticks') { g.strokeStyle = 'rgba(16,22,28,0.7)'; g.lineWidth = rl === 'heavy' ? 2.4 : 1.2; g.strokeRect(gx - 9.5, gy - 9.5, gw + 19, gh + 19); }
+    if (rl === 'double') { g.lineWidth = 0.7; g.strokeRect(gx - 13.5, gy - 13.5, gw + 27, gh + 27); }
     g.strokeStyle = 'rgba(16,22,28,0.55)'; g.lineWidth = 0.8;
     [[gx - 9.5, gy - 9.5, -1, -1], [gx + gw + 9.5, gy - 9.5, 1, -1], [gx - 9.5, gy + gh + 9.5, -1, 1], [gx + gw + 9.5, gy + gh + 9.5, 1, 1]].forEach(([x, y, sx, sy]) => {
       g.beginPath(); g.moveTo(x + sx * 6, y); g.lineTo(x + sx * 22, y); g.moveTo(x, y + sy * 6); g.lineTo(x, y + sy * 14); g.stroke(); });
-    const centres = [];
-    const INK = { gold: '#FFC72C', oxide: '#D9542A', snow: '#EEF2F6', off: '#2B353D' };
-    const reg = [0.6, 0.45];
-    for (let k = 0, i = 0; k < o.rows; k++) for (let c = 0; c < o.cols; c++, i++) {
-      const s = o.state[i] || 'off', lx = gx + c * P + (P - Ls) / 2, ly = gy + k * P + (P - Ls) / 2;
-      centres.push(toPage(lx + Ls / 2, ly + Ls / 2));
-      g.fillStyle = INK[s];
-      g.fillRect(lx + 1 + reg[0], ly + 1 + reg[1], Ls - 2, Ls - 2);
-      g.strokeStyle = s === 'off' ? 'rgba(18,24,30,0.85)' : 'rgba(18,24,30,0.55)'; g.lineWidth = 1.1;
-      g.strokeRect(lx + 0.5, ly + 0.5, Ls - 1, Ls - 1);
-    }
-    /* the key on the ink too: lit ink is not emissive, so it takes the same falloff (multiply
-     * toward the lee), which keeps every lit card in the one room */
-    g.save(); g.setTransform(sc, 0, 0, sc, 0, 0); g.globalCompositeOperation = 'multiply';
-    const lee = g.createRadialGradient(KEY[0], KEY[1], 200, KEY[0], KEY[1], KR * 1.1);
-    lee.addColorStop(0, 'rgba(255,255,255,1)'); lee.addColorStop(1, 'rgba(200,205,210,1)');
-    g.fillStyle = lee; g.fillRect(0, 0, 1080, 1350); g.restore();
-    /* paper tooth over stock and ink alike: a speckle tile laid soft-light in the card frame */
+    /* paper tooth and fibres go down before the windows, so the glass stays clean of them */
     const tw = Math.ceil(bw * sc), th = Math.ceil(bh * sc), tc = document.createElement('canvas'); tc.width = tw; tc.height = th;
     const tg = tc.getContext('2d'), id = tg.createImageData(tw, th);
     for (let q = 0; q < tw * th; q++) {
@@ -183,12 +168,69 @@ window.renderReady = (async () => {
     }
     tg.putImageData(id, 0, 0);
     g.save(); g.globalCompositeOperation = 'soft-light'; g.drawImage(tc, bx, by, bw, bh); g.restore();
-    /* fibres: short pale and dark hairs in no one direction */
     for (let f = 0; f < 120; f++) {
       const x = bx + r() * bw, y = by + r() * bh, a = r() * Math.PI, L = 3 + r() * 9, v = r() < 0.6 ? 235 : 10;
       g.strokeStyle = `rgba(${v},${v},${v},${0.05 + r() * 0.07})`; g.lineWidth = 0.5;
       g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + Math.cos(a) * L * 0.5 + (r() - 0.5) * 2, y + Math.sin(a) * L * 0.5 + (r() - 0.5) * 2, x + Math.cos(a) * L, y + Math.sin(a) * L); g.stroke();
     }
+    /* craft round 5: every window is a recessed, beveled lens cut into the plate. Pass one lays
+     * the lit lenses' soft bloom on the card face; pass two cuts each window: a lit arris on the
+     * top and left edge of the cut and a dark arris on the foot and right, a bevelled lip (lit
+     * top-left faces, lee bottom-right faces), the glass with an inner radial gradient whose hot
+     * centre sits a little toward the lee, the lip's own shade falling into the glass from the
+     * upper left, and a small glass specular toward the key. The look (corner radius, lip width)
+     * changes from card to card. */
+    const centres = [];
+    const INK = { gold: [255, 199, 44], oxide: [217, 84, 42], snow: [238, 242, 246], off: [40, 50, 58] };
+    const mix = (c, t, k) => c.map((v, i) => Math.round(v + (t[i] - v) * k));
+    const rgb = (c, a) => a === undefined ? `rgb(${c[0]},${c[1]},${c[2]})` : `rgba(${c[0]},${c[1]},${c[2]},${a})`;
+    const Q = o.look.q, LIP = o.look.lip, cells = [];
+    for (let k = 0, i = 0; k < o.rows; k++) for (let c = 0; c < o.cols; c++, i++) {
+      const s = o.state[i] || 'off', lx = gx + c * P + (P - Ls) / 2, ly = gy + k * P + (P - Ls) / 2;
+      centres.push(toPage(lx + Ls / 2, ly + Ls / 2));
+      cells.push([s, lx, ly, keyL(...toPage(lx + Ls / 2, ly + Ls / 2))]);
+    }
+    cells.forEach(([s, lx, ly]) => { if (s === 'off') return;
+      g.save(); g.shadowColor = rgb(INK[s], s === 'snow' ? 0.28 : 0.5); g.shadowBlur = (s === 'snow' ? 7 : 10) * sc;
+      g.fillStyle = rgb(INK[s], 0.9); path(lx + 3, ly + 3, Ls - 6, Ls - 6, Q); g.fill(); g.restore(); });
+    cells.forEach(([s, lx, ly, kk]) => {
+      const L0 = Ls, c0 = INK[s], lit = s !== 'off';
+      /* the cut's arrises: lit top and left, dark foot and right */
+      g.lineWidth = 1;
+      g.strokeStyle = `rgba(214,224,232,${0.22 + 0.4 * kk})`;
+      g.beginPath(); g.moveTo(lx - 0.5, ly + L0 - Q); g.lineTo(lx - 0.5, ly + Q); g.quadraticCurveTo(lx - 0.5, ly - 0.5, lx + Q, ly - 0.5); g.lineTo(lx + L0 - Q, ly - 0.5); g.stroke();
+      g.strokeStyle = 'rgba(5,8,11,0.85)';
+      g.beginPath(); g.moveTo(lx + L0 + 0.5, ly + Q); g.lineTo(lx + L0 + 0.5, ly + L0 - Q); g.quadraticCurveTo(lx + L0 + 0.5, ly + L0 + 0.5, lx + L0 - Q, ly + L0 + 0.5); g.lineTo(lx + Q, ly + L0 + 0.5); g.stroke();
+      /* the lip: a bevel ring, top/left faces lit, bottom/right faces lee, mitred at the corners */
+      g.save(); path(lx, ly, L0, L0, Q); g.clip();
+      g.fillStyle = 'rgba(14,19,24,1)'; g.fillRect(lx, ly, L0, L0);
+      const lt = mix([118, 132, 144], [196, 208, 218], kk), le = [10, 14, 18];
+      g.fillStyle = rgb(lt); g.beginPath(); g.moveTo(lx, ly); g.lineTo(lx + L0, ly); g.lineTo(lx + L0 - LIP, ly + LIP); g.lineTo(lx + LIP, ly + LIP); g.lineTo(lx + LIP, ly + L0 - LIP); g.lineTo(lx, ly + L0); g.closePath(); g.fill();
+      g.fillStyle = rgb(le); g.beginPath(); g.moveTo(lx + L0, ly); g.lineTo(lx + L0, ly + L0); g.lineTo(lx, ly + L0); g.lineTo(lx + LIP, ly + L0 - LIP); g.lineTo(lx + L0 - LIP, ly + L0 - LIP); g.lineTo(lx + L0 - LIP, ly + LIP); g.closePath(); g.fill();
+      g.restore();
+      /* the glass: inner radial gradient, hot centre a little toward the lee */
+      const ix = lx + LIP, iy = ly + LIP, iw = L0 - 2 * LIP, iq = Math.max(0.5, Q - LIP * 0.6);
+      const rg = g.createRadialGradient(ix + iw * 0.56, iy + iw * 0.58, 0, ix + iw * 0.5, iy + iw * 0.5, iw * 0.78);
+      if (lit) { rg.addColorStop(0, rgb(mix(c0, [255, 255, 250], s === 'snow' ? 0.4 : 0.3))); rg.addColorStop(0.5, rgb(c0)); rg.addColorStop(1, rgb(mix(c0, [20, 14, 8], 0.42))); }
+      else { rg.addColorStop(0, 'rgb(52,62,71)'); rg.addColorStop(0.55, 'rgb(31,39,46)'); rg.addColorStop(1, 'rgb(13,18,23)'); }
+      g.fillStyle = rg; path(ix, iy, iw, iw, iq); g.fill();
+      /* the lip's shade into the glass from the upper left */
+      g.save(); path(ix, iy, iw, iw, iq); g.clip();
+      const sh = g.createLinearGradient(ix, iy, ix + iw * 0.35, iy + iw * 0.35);
+      sh.addColorStop(0, `rgba(4,6,9,${lit ? 0.45 : 0.6})`); sh.addColorStop(1, 'rgba(4,6,9,0)');
+      g.fillStyle = sh; g.fillRect(ix, iy, iw, iw);
+      /* the specular toward the key: a soft streak and a hard pip */
+      const sp = g.createRadialGradient(ix + iw * 0.3, iy + iw * 0.27, 0, ix + iw * 0.3, iy + iw * 0.27, iw * 0.3);
+      sp.addColorStop(0, `rgba(255,255,255,${(lit ? 0.6 : 0.26) * (0.6 + 0.4 * kk)})`); sp.addColorStop(1, 'rgba(255,255,255,0)');
+      g.fillStyle = sp; g.fillRect(ix, iy, iw, iw);
+      g.fillStyle = `rgba(255,255,255,${lit ? 0.85 : 0.4})`; g.beginPath(); g.ellipse(ix + iw * 0.27, iy + iw * 0.24, iw * 0.08, iw * 0.05, -0.7, 0, Math.PI * 2); g.fill();
+      g.restore();
+    });
+    /* the key on the stock and the lee edge (multiply toward the lee), keeping every card in the one room */
+    g.save(); g.setTransform(sc, 0, 0, sc, 0, 0); g.globalCompositeOperation = 'multiply';
+    const lee = g.createRadialGradient(KEY[0], KEY[1], 200, KEY[0], KEY[1], KR * 1.1);
+    lee.addColorStop(0, 'rgba(255,255,255,1)'); lee.addColorStop(1, 'rgba(214,218,222,1)');
+    g.fillStyle = lee; g.fillRect(0, 0, 1080, 1350); g.restore();
     /* a faint bow: the loose board lifts a hair along its lee edge, so a soft shade runs in
      * along the right and foot */
     const bow = g.createLinearGradient(bx + bw * 0.55, by + bh * 0.55, bx + bw, by + bh);
@@ -196,7 +238,7 @@ window.renderReady = (async () => {
     g.fillStyle = bow; g.fillRect(bx, by, bw, bh);
     g.restore();
     /* two printer's registration targets in the margin, top centre and foot centre */
-    [[0, by + (gy - 9.5 - by) / 2], [0, gy + gh + 9.5 + (by + bh - gy - gh - 9.5) / 2]].forEach(([x, y]) => {
+    (o.look.targets === 'tb' ? [[0, by + (gy - 9.5 - by) / 2], [0, gy + gh + 9.5 + (by + bh - gy - gh - 9.5) / 2]] : [[bx + (gx - 9.5 - bx) / 2, 0], [gx + gw + 9.5 + (bx + bw - gx - gw - 9.5) / 2, 0]]).forEach(([x, y]) => {
       g.strokeStyle = 'rgba(16,22,28,0.75)'; g.lineWidth = 0.9;
       g.beginPath(); g.arc(x, y, 3.6, 0, Math.PI * 2); g.moveTo(x - 6.5, y); g.lineTo(x + 6.5, y); g.moveTo(x, y - 6.5); g.lineTo(x, y + 6.5); g.stroke();
     });

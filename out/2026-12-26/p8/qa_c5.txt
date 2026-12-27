@@ -1,0 +1,26 @@
+[warn] slide-01.html  fails=0 warns=1
+    warn: outside safe zone: '01 / 07' at 882,70 118x28 (margin 80px)
+[warn] slide-02.html  fails=0 warns=2
+    warn: contact shadow: 'the panel bezel on the console face': shadow L* 5.0 vs ground L* 12.2, dL 7.2 at 432w -- under the 8.0 L* comfort band; it reads, barely
+    warn: outside safe zone: '02 / 07' at 882,70 118x28 (margin 80px)
+[warn] slide-03.html  fails=0 warns=1
+    warn: outside safe zone: '03 / 07' at 882,70 118x28 (margin 80px)
+[warn] slide-04.html  fails=0 warns=5
+    warn: contact shadow: 'card B on the brushed desk': shadow L* 11.4 vs ground L* 17.4, dL 5.9 at 432w -- under the 8.0 L* comfort band; it reads, barely
+    warn: worst-point contrast 4.3 on 'Each panel is its own whole. Don't add t' (box mean 5.6) -- below the rubric's 4.5 line somewhere along the run of the text
+    warn: worst-point contrast 4.5 on 'A to C, one window is 1%. D, one per ope' (box mean 5.9) -- below the rubric's 4.5 line somewhere along the run of the text
+    warn: outside safe zone: '04 / 07' at 882,70 118x28 (margin 80px)
+    warn: worst-point contrast 4.4 on '04 / 07' (box mean 4.6) -- below the rubric's 4.5 line somewhere along the run of the text
+[warn] slide-05.html  fails=0 warns=2
+    warn: ragged display line: line 1 of 3 in 'About $10,845 per company per year, Interior' ends 'About' -- an article, conjunction or preposition left hanging at the line end. It reads at 67.5px, so the break is the first thing a feed sees. Author the break with <br> before 'per' (AK.fitText honours an authored <br> and soft-wraps everything else), or shorten the line
+    warn: outside safe zone: '05 / 07' at 882,70 118x28 (margin 80px)
+[warn] slide-06.html  fails=0 warns=1
+    warn: outside safe zone: '06 / 07' at 882,70 118x28 (margin 80px)
+[warn] slide-07.html  fails=0 warns=5
+    warn: contact shadow: 'the ACK guard ring on the desk': shadow L* 0.9 vs ground L* 6.0, dL 5.1 at 432w -- under the 8.0 L* comfort band; it reads, barely
+    warn: busy art under text (bg edge density 0.03) beneath 'If half the rigs were never audited, who' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility
+    warn: busy art under text (bg edge density 0.03) beneath 'Comments are due February 22nd, 2027. Se' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility
+    warn: busy art under text (bg edge density 0.04) beneath 'ALASKA.AI' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility
+    warn: outside safe zone: '07 / 07' at 882,70 118x28 (margin 80px)
+reuse census (a record for the flow critic, not a gate): on more than 3 frames: AKANN.three on 01,02,05,07; AKPOST.holdInk on 02,03,04,05,06,07; AKPOST.reserve on 03,04,05,07; akthree.contactShadow on 01,02,05,07; akthree.environment on 01,02,03,05,07
+verdict: WARN  (report -> out/2026-12-26/render/machine_qa.json)

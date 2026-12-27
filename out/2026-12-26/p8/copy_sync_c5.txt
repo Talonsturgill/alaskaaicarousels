@@ -1,0 +1,7 @@
+copy_sync_check: PASS -- 46 authored slide strings all present in the render; alaskaaihq.com on every slide; no banned slide string; no curly quote or em or en dash in the rendered text
+quote marks as rendered (codepoints, not glyph shapes; every one is the neutral mark the house requires):
+  S2  U+0027 x1 in manrope (drawn slanted)
+  S4  U+0027 x2 in manrope (drawn slanted); U+0027 x1 in unbounded
+  S5  U+0027 x1 in manrope (drawn slanted)
+  S6  U+0027 x1 in manrope (drawn slanted); U+0027 x1 in unbounded
+  (drawn slanted) = this face draws the neutral mark slanted, so it LOOKS curly and is not. Hand critics this list rather than letting them judge the glyph.

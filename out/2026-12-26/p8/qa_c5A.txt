@@ -1,0 +1,13 @@
+[warn] slide-04.html  fails=0 warns=5
+    warn: contact shadow: 'card B on the brushed desk': shadow L* 11.4 vs ground L* 17.4, dL 5.9 at 432w -- under the 8.0 L* comfort band; it reads, barely
+    warn: worst-point contrast 4.3 on 'Each panel is its own whole. Don't add t' (box mean 5.6) -- below the rubric's 4.5 line somewhere along the run of the text
+    warn: worst-point contrast 4.5 on 'A to C, one window is 1%. D, one per ope' (box mean 5.9) -- below the rubric's 4.5 line somewhere along the run of the text
+    warn: outside safe zone: '04 / 07' at 882,70 118x28 (margin 80px)
+    warn: worst-point contrast 4.4 on '04 / 07' (box mean 4.6) -- below the rubric's 4.5 line somewhere along the run of the text
+[warn] slide-07.html  fails=0 warns=5
+    warn: contact shadow: 'the ACK guard ring on the desk': shadow L* 0.9 vs ground L* 6.0, dL 5.1 at 432w -- under the 8.0 L* comfort band; it reads, barely
+    warn: busy art under text (bg edge density 0.03) beneath 'If half the rigs were never audited, who' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility
+    warn: busy art under text (bg edge density 0.03) beneath 'Comments are due February 22nd, 2027. Se' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility
+    warn: busy art under text (bg edge density 0.04) beneath 'ALASKA.AI' -- canvas/bitmap may be crossing a text line box; pixel critic verify legibility
+    warn: outside safe zone: '07 / 07' at 882,70 118x28 (margin 80px)
+verdict: WARN  (report -> render/machine_qa.json)

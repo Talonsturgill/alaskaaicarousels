@@ -297,3 +297,21 @@
 - Film line checked against reel and square sheets: on screen, in order.
 - Rebuild 17/13, mentions no tags, caption_gate publish 0 blocks, x_series ok, dry run 13/13 DRY_RUN, no receipts. Details done/deck_social_fixes.txt.
 - Send still waits for the scorer, Phase 11/12 merge (archive page live); order in done/deck_social_prep.txt.
+## Phase 8 fix round 4 merge + Phase 9 (runner p9r4): SPAWN scorer
+- Storyboard: 05 and 06 fix round 4 rows in BUILD RECONCILIATION. run_state revision_rounds 4 plus a round_log entry. copy.json already carried C22.
+- qa: no STALE slide (renders and crops newer than the HTML), so nothing re-rendered. 0 fails, 27 warns. All 7 viewed full size: intact, no clipping.
+- final/ re-assembled: vector, 7 pages, 8.66 MB. tonal_flow PASS (03 36.4 peak, 07 12.2 darkest, span 24.2).
+- Gates p8/*_r5.txt all PASS: copy_sync, plan_drift, aggregate, bespoke, caption_check (--ledger --deck-summary --copy). gate_status --sync FAILs only score and ship_gate, both stale at 7.99 against 8.0.
+- Commit 001811304 (slides 03 and 05 only; social/ and pinterest/ left alone). Checkpoint saved.
+- briefs/10-1-scorer-1.md refreshed for round 4 (bar 7.7) -> score_report.json. No new critic.
+- Next runner: Phase 10 after the scorer: persist score_report.json, then gate_status --sync. The craft cycle stands down at the cap (rounds 4, cap 5: check ship_gate).
+## Phase 10 craft floor round 5, runner B (05 + 06): DONE, nothing committed
+- 06: coast lay fades in weight and contrast with depth (y 1070 to 1350); footer box knockout replaced by a feathered thinning ellipse; kickers, panel line and ARCTIC OCS at 24 px (module widened to 210, centre x 780 kept). 64 + 1 marks, coast geometry and projection unchanged.
+- 05: lower cover lit (two-part cast above the seam, chamfer specular, face tone, stronger key pool into lee); plate captions 24 px, numbers y 950, captions y 1010.
+- Installed slides/slide-05,06.html, render PNGs/canvases/crops, 2 render_report records. Scratch qa 05/06: 0 fails, 3 pre-existing warns. Deck machine_qa.json not rewritten.
+- Merger: storyboard rows in done/craft5_B.txt, deck qa, assemble, tonal_flow, gate_status --sync, re-score, craft_cycle record.
+## Phase 10 craft cycle round 5, runner A (04, 07): DONE, nothing committed
+- 04: recessed beveled lenses (lit/lee lips, inner gradient, specular, bloom on lit), four card looks varied; guard, legend and panel letters 24 px. Render counts A 15, B 27, C 50, D 64.
+- 07: graded halftone wall across the right half, panel cast on wall and desk, contact seam. L* 13.4, still darkest.
+- Installed slides/slide-04,07.html, renders, canvases, crops, 2 render_report records; storyboard 2 reconciliation rows. qa 0 fails (04 5 warns, 07 5 warns), copy_sync, plan_drift, tonal PASS (p8/*_c5A.txt).
+- Merger: deck qa, assemble, tonal_flow, gate_status --sync, revision_rounds 5, craft_cycle record, re-score. Details done/craft5_A.txt.
