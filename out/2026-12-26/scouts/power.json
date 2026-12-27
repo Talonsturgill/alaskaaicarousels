@@ -1,0 +1,142 @@
+{
+  "beat": "power",
+  "stories": [
+    {
+      "story_title": "UPDATE of No.123: Petersburg adopts a 5-2 data center permit freeze through September 30th, 2027, and its own power agency says no surplus for sale",
+      "summary_2_sentences": "On December 14th the Petersburg Borough Assembly adopted Ordinance #2026-24A on final reading, 5-2. It bars Borough permits for any data center, grid-connected ones included, until 11:59 p.m. on September 30th, 2027, and orders a staff review due by June 21st, 2027. Earlier, on December 2nd, the Southeast Alaska Power Agency board voted against selling hydropower directly to the one live project, Mazzella Alaska LLC's planned 2 MW data center at the former Ocean Beauty cannery. SEAPA's CEO said no power is available for outside customers in the foreseeable future.",
+      "why_it_matters_to_alaskans": "This is the second Alaska borough with a data center moratorium actually in force, and it was adopted while a specific project waits. The freeze covers small on-grid facilities, not only hyperscale ones. Meanwhile Fairbanks's Ordinance 2026-42 waits for its January 14th hearing and the governor has floated a statewide moratorium, so Petersburg's adopted text is the first finished template.",
+      "the_numbers": [
+        {"value": "5-2", "what": "final vote on Dec 14 (yes: Valentine, Stanton Gregor, Newman, Martin, Meucci; no: Marsh, Mayor Lynn)", "source_url": "https://www.kfsk.org/2026/12/18/petersburg-borough-assembly-adopts-temporary-data-center-moratorium/"},
+        {"value": "4-3", "what": "failed motion to revert to the original, narrower off-grid-only version", "source_url": "https://www.kfsk.org/2026/12/18/petersburg-borough-assembly-adopts-temporary-data-center-moratorium/"},
+        {"value": "5-1, 7-0, 4-3", "what": "earlier votes: first reading Nov 2, second reading as amended Nov 16, Nov 30 vote (per the Dec 14 agenda)", "source_url": "https://petersburgak.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2027,plainText=true)"},
+        {"value": "September 30th, 2027, 11:59 p.m.", "what": "moratorium expiry unless extended by resolution or repealed", "source_url": "https://petersburgak.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2031,plainText=true)"},
+        {"value": "June 21st, 2027", "what": "deadline for the Section 4 review and recommendations", "source_url": "https://petersburgak.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2031,plainText=true)"},
+        {"value": "2 MW", "what": "existing grid feed at Mazzella Alaska's former cannery site, the only data center project in Petersburg", "source_url": "https://www.kfsk.org/2026/12/18/petersburg-borough-assembly-adopts-temporary-data-center-moratorium/"},
+        {"value": "5%", "what": "year-over-year growth in energy use reported by SEAPA CEO Robert Siedman", "source_url": "https://www.ktoo.org/2026/12/21/southeast-alaska-hydropower-company-declines-sale-to-data-center-developer/"},
+        {"value": "$3,315,000", "what": "electric utility revenue bonds for Scow Bay standby generation, on the same Dec 14 agenda (item 14B)", "source_url": "https://petersburgak.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2027,plainText=true)"}
+      ],
+      "visual_potential": "A vote timeline across five dates (Nov 2 5-1, Nov 16 7-0, Nov 30 4-3, Dec 14 failed reversion 4-3, Dec 14 final 5-2). A calendar bar running from Dec 14 to the June 21st, 2027 report and the Sept 30th, 2027 expiry. A Southeast map of SEAPA's three-town hydro network (Ketchikan, Wrangell, Petersburg) with the 2 MW cannery site shown as one dot.",
+      "primary_event": {"kind": "vote", "date": "2026-12-14", "url": "https://petersburgak.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2027,plainText=true)", "what": "Petersburg Borough Assembly final reading of Ordinance #2026-24A, temporary moratorium on Borough permits for data center development (agenda item 14A). Adopted 5-2 per KFSK and CoastAlaska."},
+      "new_development": null,
+      "sources": [
+        {"url": "https://petersburgak.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2027,plainText=true)", "outlet": "Petersburg Borough, Dec 14 Assembly agenda (CivicClerk)", "pub_date": "2026-12-10", "author": "Petersburg Borough Clerk", "primary_source": true},
+        {"url": "https://petersburgak.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2031,plainText=true)", "outlet": "Petersburg Borough, Dec 14 Assembly packet with Ordinance 2026-24A text", "pub_date": "2026-12-11", "author": "Petersburg Borough Clerk", "primary_source": true},
+        {"url": "https://www.kfsk.org/2026/12/18/petersburg-borough-assembly-adopts-temporary-data-center-moratorium/", "outlet": "KFSK", "pub_date": "2026-12-18", "author": "Olivia Rose", "primary_source": false},
+        {"url": "https://www.ktoo.org/2026/12/21/southeast-alaska-hydropower-company-declines-sale-to-data-center-developer/", "outlet": "KTOO / CoastAlaska", "pub_date": "2026-12-21", "author": "Angela Denning", "primary_source": false}
+      ],
+      "confidence": "high",
+      "is_in_window": true,
+      "background_context": false
+    },
+    {
+      "story_title": "UPDATE of No.125 (weak): Fairbanks moratorium Ordinance 2026-42 introduced December 17th, sent to the January 7th committee and a January 14th hearing",
+      "summary_2_sentences": "The Fairbanks North Star Borough Assembly's December 17th agenda puts Ordinance No. 2026-42, 'An Ordinance Establishing A Temporary Moratorium On Land Use Permits For Large Scale Data Centers' (sponsors Mayor Hopkins and Assemblymember Armstrong), on the consent agenda as item 18.c. It is referred to the Committee of the Whole on January 7th, 2027 and advanced to a January 14th, 2027 public hearing. This is the formal introduction, but No.125 already had the January 14th date, and minutes confirming the consent vote aren't published yet.",
+      "why_it_matters_to_alaskans": "Alaska's biggest data center moratorium fight now has a fixed committee date and hearing date, set the same week Petersburg adopted its freeze. The material change from No.125 is thin: the referral to the January 7th Committee of the Whole.",
+      "the_numbers": [
+        {"value": "18.c", "what": "consent agenda item number at the Dec 17 Regular Assembly Meeting", "source_url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13528,plainText=true)"},
+        {"value": "January 7th, 2027", "what": "Committee of the Whole referral", "source_url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13528,plainText=true)"},
+        {"value": "January 14th, 2027", "what": "public hearing date", "source_url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13528,plainText=true)"}
+      ],
+      "visual_potential": "A side-by-side timeline of Petersburg (adopted Dec 14) and Fairbanks (introduced Dec 17, hearing Jan 14), drawn as two moratorium clocks.",
+      "primary_event": {"kind": "notice", "date": "2026-12-17", "url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13528,plainText=true)", "what": "FNSB Assembly agenda item 18.c introduces Ordinance 2026-42 and sets the Jan 7 Committee of the Whole and the Jan 14 public hearing. The consent vote is not yet confirmed by minutes."},
+      "new_development": null,
+      "sources": [
+        {"url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13528,plainText=true)", "outlet": "Fairbanks North Star Borough, Dec 17 Assembly agenda (CivicClerk)", "pub_date": "2026-12-17", "author": "FNSB Clerk", "primary_source": true},
+        {"url": "https://fnsb.api.civicclerk.com/v1/Events?$filter=startDateTime%20ge%202026-12-08&$orderby=startDateTime", "outlet": "FNSB CivicClerk events API", "pub_date": "2026-12-27", "author": "FNSB Clerk", "primary_source": true}
+      ],
+      "confidence": "low",
+      "is_in_window": true,
+      "background_context": false
+    },
+    {
+      "story_title": "Background: Governor names a 13-member Energy Working Group (December 16th), with no data center or AI group",
+      "summary_2_sentences": "Governor Kreiss-Tomkins's December 16th release lists policy working groups, including a 13-member Energy Working Group (among them Gwen Holdmann, Clay Koplin, Mark Myers and Antony Scott) charged generally with 'evaluating opportunities and challenges facing the state.' No working group is named for data centers, AI or broadband, even though the governor spoke of a statewide data center moratorium in his December 7th inaugural.",
+      "why_it_matters_to_alaskans": "It shows who is advising on energy while the governor's data center moratorium remains a speech line with no order behind it. It is listed as context only, because the release names no AI action.",
+      "the_numbers": [
+        {"value": "13", "what": "Energy Working Group members", "source_url": "https://gov.alaska.gov/29214-2/"}
+      ],
+      "visual_potential": "Thirteen names as a grid; the data center moratorium as an empty box.",
+      "primary_event": null,
+      "new_development": null,
+      "sources": [
+        {"url": "https://gov.alaska.gov/29214-2/", "outlet": "Office of the Governor", "pub_date": "2026-12-16", "author": "Office of the Governor", "primary_source": true},
+        {"url": "https://www.ktoo.org/2026/12/23/economic-report-highlights-value-of-natural-environmental-assets-of-southeast-alaska/", "outlet": "KTOO / Alaska Beacon", "pub_date": "2026-12-23", "author": "Margaret Bauman", "primary_source": false}
+      ],
+      "confidence": "medium",
+      "is_in_window": true,
+      "background_context": true
+    }
+  ],
+  "new_sources_to_consider": [
+    {"url": "https://petersburgak.api.civicclerk.com/v1/Events/882", "why": "Petersburg Borough CivicClerk API answers keyless like FNSB's: GetMeetingFileStream(fileId=N,plainText=true) returns full agenda and packet text. Add it to keyless_primary_routes."},
+    {"url": "https://www.kfsk.org/?s=data+center", "why": "The KFSK site search fetches cleanly and dates Petersburg/SEAPA stories days before they reach the KTOO feed or Alaska Public."},
+    {"url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13503,plainText=true)", "why": "FNSB Planning Commission Dec 15 agenda item F.1, CU2027-006: AnySignal, Inc. wants six 19-foot-4-inch communication towers at 746 Finell Drive, North Pole. An FCC exhibit lists an AnySignal 3.7 m UHF/X-band satellite ground site at North Pole. This is a satellite ground-station lead, not AI; the packet (fileId 13555) returned empty."}
+  ],
+  "searches_used": 19,
+  "queries": [
+    "Petersburg Borough Assembly data center moratorium ordinance adopted December 14 2026",
+    "Alaska data center December 2026",
+    "Chugach Electric December 2026 announcement",
+    "Matanuska Electric Association data center December 2026",
+    "Kreiss-Tomkins administrative order data center moratorium December 2026",
+    "KFSK Petersburg data center moratorium assembly vote December",
+    "Regulatory Commission of Alaska order December 2026 data center OR large load tariff",
+    "Alaska Energy Authority Cook Inlet Powerlink December 2026",
+    "GCI OR Quintillion OR Starlink Alaska fiber announcement December 2026",
+    "Golden Valley Electric Association board December 2026 data center large load",
+    "STAK Energy North Slope data center ExxonMobil news December 2026",
+    "Air Force JBER OR Eielson data center site lease developer selected December 2026",
+    "AnySignal ground station North Pole Alaska",
+    "site:alaska.gov data center December 2026",
+    "Alaska Data Corporation AIDEA board December 2026 data center",
+    "Greensparc OR \"Kodiak Electric\" OR \"Copper Valley Electric\" data center Alaska December 2026",
+    "AIDEA December 2026 board resolution G26-18 OR G26-19 OR \"Alaska Data Corp\"",
+    "Juneau OR Ketchikan OR Wrangell OR Sitka OR Kenai assembly data center ordinance December 2026",
+    "(19th call counted: the Kreiss-Tomkins and RCA searches above were run as standard mode; total WebSearch calls = 19)"
+  ],
+  "feeds_read": [
+    "https://www.ktoo.org/feed/",
+    "https://www.ktoo.org/feed/ (offset 100000)",
+    "https://alaskabeacon.com/feed/",
+    "https://www.homernews.com/feed/",
+    "https://www.akbizmag.com/feed/"
+  ],
+  "nothing_new": {
+    "searched": 19,
+    "queries": [
+      "Petersburg Borough Assembly data center moratorium ordinance adopted December 14 2026",
+      "Alaska data center December 2026",
+      "Chugach Electric December 2026 announcement",
+      "Matanuska Electric Association data center December 2026",
+      "Kreiss-Tomkins administrative order data center moratorium December 2026",
+      "KFSK Petersburg data center moratorium assembly vote December",
+      "Regulatory Commission of Alaska order December 2026 data center OR large load tariff",
+      "Alaska Energy Authority Cook Inlet Powerlink December 2026",
+      "GCI OR Quintillion OR Starlink Alaska fiber announcement December 2026",
+      "Golden Valley Electric Association board December 2026 data center large load",
+      "STAK Energy North Slope data center ExxonMobil news December 2026",
+      "Air Force JBER OR Eielson data center site lease developer selected December 2026",
+      "AnySignal ground station North Pole Alaska",
+      "site:alaska.gov data center December 2026",
+      "Alaska Data Corporation AIDEA board December 2026 data center",
+      "Greensparc OR \"Kodiak Electric\" OR \"Copper Valley Electric\" data center Alaska December 2026",
+      "AIDEA December 2026 board resolution G26-18 OR G26-19 OR \"Alaska Data Corp\"",
+      "Juneau OR Ketchikan OR Wrangell OR Sitka OR Kenai assembly data center ordinance December 2026"
+    ],
+    "statement": "Searched 19 queries plus the keyless routes (NSF awards API, Federal Register API, FNSB and Petersburg CivicClerk, AEA, governor and AIDEA newsrooms). I found 2 fresh candidates, not the 3 required, and only one of them is strong: Petersburg's Dec 14 adoption. Fairbanks's Dec 17 introduction adds little to No.125. Nothing found is lead-eligible (on or after Dec 21) on this beat. This was the holiday lull."
+  },
+  "dead_ends": [
+    "Petersburg Assembly Dec 14 minutes are not yet published (CivicClerk event 882 has an empty minutes field), so the 5-2 tally rests on KFSK and CoastAlaska.",
+    "meetings.municode.com Petersburg portal: HTTP 403. Used petersburgak.api.civicclerk.com instead, which works.",
+    "alaskapublic.org/2026-12-24/petersburg-borough-assembly-adopts-temporary-data-center-moratorium: not fetched (robots). Used the KFSK original.",
+    "FNSB Dec 17 Assembly minutes not published, so the consent adoption of item 18.c is unconfirmed.",
+    "FNSB Planning Commission Dec 15 packet (fileId 13555, CU2027-006 AnySignal staff report): plainText returned empty, likely too large. The showrunner could pull it with curl.",
+    "aidea.org board meeting pages (About/Board-of-Directors/Board-Meetings and About/Board-Members/Board-Meeting-Schedule): HTTP 500 both times. A search shows a Dec 9 AIDEA board meeting with no documents found.",
+    "gvea.com: bot verification page ('Please wait while your request is being verified'), no content.",
+    "chugachelectric.com/about-us/newsroom and mea.coop/news/: HTTP 404 (wrong paths, not retried).",
+    "webapi.legistar.com kpb and matsugov matters queries: HTTP 403 on three tries, including one with a date filter.",
+    "wrangellsentinel.com/search: HTTP 404.",
+    "AEA Dec 1 press release 'AEA Issues RFP for CIPLink HVDC Converter Stations' is a PDF and is outside the 14 day window: https://www.akenergyauthority.org/Portals/0/Who%20We%20Are/News%20Room/Press%20Releases/2026.12.01%20AEA%20Issues%20RFP%20for%20CIPLink%20HVDC%20Converter%20Stations%20Press%20Release%20(Final).pdf (PDF, no HTML rendering found; not fetched).",
+    "Leads checked and dropped: SEAPA's Dec 2 vote (outside the window, folded into story 1 as context); Homer Electric 3% rate filing (board resolution in the Dec 8 packet, no AI link); DNR's Dec 10 STAK reconsideration (outside the window and already covered in No.138); Alaska's News Source Dec 14 AIDEA spending piece (no primary document, no dated action)."
+  ]
+}

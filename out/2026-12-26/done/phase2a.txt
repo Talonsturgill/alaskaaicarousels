@@ -1,0 +1,10 @@
+STATUS: SPAWN
+SPAWN: scout out/2026-12-26/briefs/2-1-scout-1-maritime.md
+SPAWN: scout out/2026-12-26/briefs/2-1-scout-2-science.md
+SPAWN: scout out/2026-12-26/briefs/2-1-scout-3-power.md
+SPAWN: scout out/2026-12-26/briefs/2-1-scout-4-policy.md
+SPAWN: scout out/2026-12-26/briefs/2-1-scout-5-field.md
+SPAWN: scout out/2026-12-26/briefs/2-1-scout-6-community.md
+AFTER: phase 2 at "Persist each scout's JSON verbatim to out/2026-12-26/scouts/<beat key>.json", then freshness_gate.py scouts; the runner reads the six scouts' final JSON messages (save them to scouts/<key>.json, keys maritime science power policy field community).
+FILES: out/2026-12-26/briefs/2-1-scout-*.md (6), out/2026-12-26/p2/*, out/2026-12-26/HANDOFF.md (appended). out/ is gitignored, nothing committed.
+NOTE: Phase file order: start scouts 1 (maritime) and 2 (science) together in one message first, then 3 to 6 in the next. Scouts return JSON in their last message only; the main session or next runner must write it to out/2026-12-26/scouts/. Agency watch candidates empty tonight.

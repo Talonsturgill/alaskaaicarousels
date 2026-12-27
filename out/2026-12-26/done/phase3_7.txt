@@ -1,0 +1,4 @@
+STATUS: DONE 3.7
+AFTER: Phase 4 reads out/2026-12-26/view_scorecard.txt (EXPLORE day) and writes runs/2026-12-26/view_choices.json
+FILES: docs/views.json, ledger/views/{follows_daily,posts,scorecard}.json, ledger/views/snapshots.jsonl (commit 8b686c2), out/2026-12-26/view_scorecard.txt, out/2026-12-26/p2/view_collect.log, out/2026-12-26/HANDOFF.md
+NOTE: 87 follows/30d, energy_data_centers leads follows 2.07x; explore day lever owed at Phase 4; commit not pushed yet.

@@ -21,7 +21,19 @@
         "knowledge/FIELD_NOTES.md"
       ]
     },
-    "research": "pending",
+    "research": {
+      "status": "done",
+      "artifacts": [
+        "out/2026-12-26/scouts/maritime.json",
+        "out/2026-12-26/scouts/science.json",
+        "out/2026-12-26/scouts/power.json",
+        "out/2026-12-26/scouts/policy.json",
+        "out/2026-12-26/scouts/field.json",
+        "out/2026-12-26/scouts/community.json",
+        "out/2026-12-26/findings_merged.json"
+      ],
+      "note": "freshness_gate scouts PASS (2 FULL, 4 EMPTY_DECLARED, 0 THIN); lead-eligible S1 NSF 12-21, S2 BSEE SEMS 12-22; runner keyless FR+NSF sweep found nothing further"
+    },
     "claims": "pending",
     "docket": "pending",
     "gas_watch": "pending",

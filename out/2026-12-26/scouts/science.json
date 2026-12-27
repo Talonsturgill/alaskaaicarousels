@@ -1,0 +1,185 @@
+{
+  "beat": "Science & climate [science], run 2026-12-26",
+  "stories": [
+    {
+      "story_title": "NSF gives UAF $459,185 to run a three-site upper-atmosphere sensor network and release the data openly",
+      "summary_2_sentences": "NSF award 2628482 to the University of Alaska Fairbanks (PI Mark Conde; co-PIs Miguel Larsen, Donald Hampton, Kylee Branning) was dated December 21st. It pairs UAF's three-site TITAN-3D network of optical Doppler spectrometers, low-light cameras, magnetometers and GNSS receivers with Europe's EISCAT-3D radar to study ion-neutral coupling and improve space weather prediction, and it commits to an open dataset and a prototype 'distributed observing array'.",
+      "why_it_matters_to_alaskans": "Space weather affects GPS, HF radio and power lines at high latitudes, and this keeps UAF's instruments and student training funded through 2029. The AI link is weak: this is a sensor network with large-data analysis and modeling, not ML.",
+      "the_numbers": [
+        {"value": "$459,185", "what": "obligated FY2027, standard grant (Aeronomy, EPSCoR program element 152100)", "source_url": "https://api.nsf.gov/services/v1/awards/2628482.json?printFields=id,title,date,startDate,expDate,awardeeName,fundsObligatedAmt,estimatedTotalAmt,piFirstName,piLastName,coPDPI,poName,fundProgramName,abstractText"},
+        {"value": "3 sites", "what": "TITAN-3D observatories combined with EISCAT-3D radar", "source_url": "https://api.nsf.gov/services/v1/awards/2628482.json?printFields=id,title,date,startDate,expDate,awardeeName,fundsObligatedAmt,estimatedTotalAmt,piFirstName,piLastName,coPDPI,poName,fundProgramName,abstractText"},
+        {"value": "January 15th, 2027 to December 31st, 2029", "what": "award period", "source_url": "https://api.nsf.gov/services/v1/awards/2628482.json?printFields=id,title,date,startDate,expDate,awardeeName,fundsObligatedAmt,estimatedTotalAmt,piFirstName,piLastName,coPDPI,poName,fundProgramName,abstractText"}
+      ],
+      "visual_potential": "network: three Alaska ground stations linked to a Scandinavian radar across the pole; a three-year timeline bar",
+      "primary_event": {"kind": "award", "date": "2026-12-21", "url": "https://api.nsf.gov/services/v1/awards/2628482.json", "what": "NSF award 2628482 to UAF, initial amendment date December 21st, $459,185"},
+      "new_development": null,
+      "sources": [
+        {"url": "https://api.nsf.gov/services/v1/awards/2628482.json", "outlet": "NSF Award API", "pub_date": "2026-12-21", "author": "National Science Foundation", "primary_source": true}
+      ],
+      "confidence": "medium",
+      "is_in_window": true,
+      "background_context": false
+    },
+    {
+      "story_title": "Alaska's new Marine Heatwave Tracker posts its December 18th reading: no active marine heatwave in Alaska waters",
+      "summary_2_sentences": "The Alaska Ocean Observing System's Marine Heatwave Tracker, built with UAF's ACCAP, NOAA PMEL and the Alaska Fisheries Science Center, posted a December 18th status of no active marine heatwave conditions, with a map for December 12th to 18th: Eastern Gulf above normal, Western Gulf near normal, Southern Bering and Aleutians below normal. The page pulls together satellite SST products (NOAA OISST v2.1, Coral Reef Watch 5 km, AFSC dashboard from 1985) and forecast models (NMME, PSL experimental, GFDL MOM6 in development), while El Nino sits at 'Very Strong' with an August to October index second only to 1997 since 1950.",
+      "why_it_matters_to_alaskans": "Earlier marine heatwaves caused seabird die-offs and fishery collapses, including Gulf cod, and this is now one public page for fishermen and managers going into a Super El Nino winter. Note: the page launched December 7th (outside the window). The in-window event is the December 18th data release, and the AI link is data and model products, not ML.",
+      "the_numbers": [
+        {"value": "December 12th to 18th", "what": "week covered by the latest map, posted December 18th", "source_url": "https://aoos.org/data-hub/data-products-and-portals/alaska-marine-heatwave-tracker/"},
+        {"value": "5 regions", "what": "N. Bering near-to-below, S. Bering below, Aleutians below, W. Gulf near, E. Gulf above normal", "source_url": "https://aoos.org/data-hub/data-products-and-portals/alaska-marine-heatwave-tracker/"},
+        {"value": "90th percentile for 5+ days", "what": "Hobday 2016 marine heatwave definition most sources use", "source_url": "https://aoos.org/data-hub/data-products-and-portals/alaska-marine-heatwave-tracker/"},
+        {"value": "2nd highest since 1950", "what": "El Nino August to October index, behind 1997", "source_url": "https://aoos.org/data-hub/data-products-and-portals/alaska-marine-heatwave-tracker/"}
+      ],
+      "visual_potential": "geography: Alaska's seas as five tinted regions (warm east Gulf, cool Bering); a weekly anomaly strip as the tracker updates",
+      "primary_event": {"kind": "release", "date": "2026-12-18", "url": "https://aoos.org/data-hub/data-products-and-portals/alaska-marine-heatwave-tracker/", "what": "AOOS tracker posts its December 18th status: no active marine heatwave conditions, map for December 12th to 18th"},
+      "new_development": null,
+      "sources": [
+        {"url": "https://aoos.org/data-hub/data-products-and-portals/alaska-marine-heatwave-tracker/", "outlet": "Alaska Ocean Observing System", "pub_date": "2026-12-18", "author": "AOOS", "primary_source": true},
+        {"url": "https://aoos.org/new-webpage-brings-together-alaska-marine-heatwave-resources/", "outlet": "Alaska Ocean Observing System", "pub_date": "2026-12-07", "author": "AOOS", "primary_source": true}
+      ],
+      "confidence": "medium",
+      "is_in_window": true,
+      "background_context": false
+    },
+    {
+      "story_title": "About 90 Anchorage high schoolers pilot ROVs and deploy an autonomous ocean glider at AOOS Ocean Technology Day",
+      "summary_2_sentences": "AOOS's second annual Ocean Technology Day, posted December 16th, put about 90 students from Bartlett, Eagle River and West high schools in the Bartlett pool. Every student piloted a mini ROV (Prince William Sound Science Center) and practiced deploying and recovering a UAF autonomous underwater glider that sends ocean data in near real time, alongside Imaging FlowCytobots for harmful algal blooms, drifters, wave buoys and a mock mooring.",
+      "why_it_matters_to_alaskans": "It is a pipeline into the ocean-robotics workforce Alaska's ocean observing network relies on (gliders, ROVs, automated plankton imagers). It's a light story: the event date isn't stated, only the December 16th post date.",
+      "the_numbers": [
+        {"value": "about 90", "what": "students from 3 Anchorage-area high schools", "source_url": "https://aoos.org/students-get-hands-on-with-ocean-tech/"},
+        {"value": "2nd annual", "what": "Ocean Technology Day", "source_url": "https://aoos.org/students-get-hands-on-with-ocean-tech/"}
+      ],
+      "visual_potential": "a pool cross-section with a glider, an ROV and a mooring; stations as a loop",
+      "primary_event": {"kind": "publication", "date": "2026-12-16", "url": "https://aoos.org/students-get-hands-on-with-ocean-tech/", "what": "AOOS posts its account of the second annual Ocean Technology Day (event date not stated; on or before December 16th)"},
+      "new_development": null,
+      "sources": [
+        {"url": "https://aoos.org/students-get-hands-on-with-ocean-tech/", "outlet": "Alaska Ocean Observing System", "pub_date": "2026-12-16", "author": "AOOS (no byline)", "primary_source": true}
+      ],
+      "confidence": "low",
+      "is_in_window": true,
+      "background_context": false
+    },
+    {
+      "story_title": "A UAA spatial model puts Pacific sleeper sharks where 18 juvenile Steller sea lions died",
+      "summary_2_sentences": "UAA News (December 14th, Keenan James Britt) reports on graduate Lizi Byrd's thesis, defended in November. It built a spatial distribution model of Pacific sleeper sharks in the Gulf of Alaska from observations, pop-up satellite tags and acoustic soundings from 2018 to 2025, and found it overlapped 18 documented juvenile Steller sea lion predations where the sea lions' tags cooled after death as if swallowed by a cold-blooded animal.",
+      "why_it_matters_to_alaskans": "The western Steller sea lion population is endangered, and the model may help reduce bycatch of a shark fishermen often catch but know little about. The AI link is weak (a statistical model and sensor tags), and the underlying thesis predates the window.",
+      "the_numbers": [
+        {"value": "18", "what": "documented juvenile Steller sea lion predation cases overlapping shark distribution", "source_url": "https://www.uaa.alaska.edu/news/archive/2026/12/cold-blooded-suspect.cshtml"},
+        {"value": "2018 to 2025", "what": "years of tag, observation and acoustic data", "source_url": "https://www.uaa.alaska.edu/news/archive/2026/12/cold-blooded-suspect.cshtml"}
+      ],
+      "visual_potential": "a Gulf of Alaska and Prince William Sound map with a shark-habitat heat layer and 18 dots; a temperature trace dropping after death",
+      "primary_event": {"kind": "publication", "date": "2026-12-14", "url": "https://www.uaa.alaska.edu/news/archive/2026/12/cold-blooded-suspect.cshtml", "what": "UAA publishes the findings of a November-defended thesis on sleeper shark distribution and sea lion predation"},
+      "new_development": null,
+      "sources": [
+        {"url": "https://www.uaa.alaska.edu/news/archive/2026/12/cold-blooded-suspect.cshtml", "outlet": "UAA News", "pub_date": "2026-12-14", "author": "Keenan James Britt", "primary_source": true}
+      ],
+      "confidence": "low",
+      "is_in_window": true,
+      "background_context": false
+    },
+    {
+      "story_title": "BACKGROUND: Small seismic arrays could speed early warning for Alaska's offshore quakes (The Seismic Record, Quigley and West)",
+      "summary_2_sentences": "An Alaska Earthquake Center article dated December 4th reports that three temporary 11-to-13 seismometer arrays on Unalaska Island cut direction errors from 60 to 70 degrees to about 4 degrees after correction, across more than 1,200 earthquakes of M3 or larger within 1,000 km (DOI 10.1785/0320260041). ShakeAlert planning budgets 10 to 12 coastal arrays, and Quigley says real-time use is 'a few years' away.",
+      "why_it_matters_to_alaskans": "Earthquake early warning for the Aleutian and Gulf coast. It falls outside the 14-day window and uses no ML.",
+      "the_numbers": [
+        {"value": "about 4 degrees", "what": "average direction error after correction (from 60-70)", "source_url": "https://earthquake.alaska.edu/how-small-arrays-can-sharpen-early-warnings-alaskas-offshore-earthquakes"},
+        {"value": "1,200+", "what": "earthquakes M3.0+ analyzed", "source_url": "https://earthquake.alaska.edu/how-small-arrays-can-sharpen-early-warnings-alaskas-offshore-earthquakes"}
+      ],
+      "visual_potential": "arrows from Unalaska arrays toward epicenters, before and after correction",
+      "primary_event": null,
+      "new_development": null,
+      "sources": [
+        {"url": "https://earthquake.alaska.edu/how-small-arrays-can-sharpen-early-warnings-alaskas-offshore-earthquakes", "outlet": "Alaska Earthquake Center", "pub_date": "2026-12-04", "author": "Elisabeth Nadin", "primary_source": true}
+      ],
+      "confidence": "high",
+      "is_in_window": false,
+      "background_context": true
+    }
+  ],
+  "new_sources_to_consider": [
+    {"url": "https://earthquake.alaska.edu/news-stories", "why": "Alaska Earthquake Center research stories, 2 to 3 a month with study DOIs; not on the science feed list"},
+    {"url": "https://aoos.org/news/", "why": "AOOS newsroom: dated, first-party, ocean tech, gliders, buoys and data tools; fetches cleanly"},
+    {"url": "http://export.arxiv.org/api/query?search_query=abs:Alaska&sortBy=submittedDate&sortOrder=descending&max_results=40", "why": "keyless, dated sweep of new Alaska ML preprints (for example Kic'i drone hyperspectral SAR, November 20th; CFC26 sonar fish counting, October 15th), costs no searches"},
+    {"url": "https://api.crossref.org/works?query.bibliographic=Alaska+machine+learning&filter=from-online-pub-date:YYYY-MM-DD", "why": "keyless dated sweep of journal articles. Too noisy as written; add filter=type:journal-article and a narrower query"},
+    {"url": "https://www.uaa.alaska.edu/news", "why": "UAA newsroom with dated research stories; fetches cleanly"}
+  ],
+  "searches_used": 26,
+  "queries": [
+    "Alaska marine heatwave online tool weekly sea surface temperature December 2026",
+    "UAF Geophysical Institute machine learning December 2026",
+    "Alaska Volcano Observatory December 2026",
+    "NSF award University of Alaska December 2026 artificial intelligence",
+    "permafrost deep learning Alaska study December 2026",
+    "AOOS Alaska Marine Heatwave Tracker launch ACCAP",
+    "Alaska sea ice machine learning forecast study published December 2026",
+    "Alaska earthquake AI detection USGS Alaska Earthquake Center December 2026",
+    "University of Alaska Fairbanks researchers AI study published December 2026",
+    "Alaska Native language AI model Yup'ik Tlingit December 2026",
+    "NOAA Alaska uncrewed saildrone drone survey December 2026",
+    "Alaska wildfire science machine learning study December 2026 boreal",
+    "Sealaska OR ANSEP artificial intelligence announcement December 2026",
+    "NOAA Fisheries Alaska Fisheries Science Center feature December 2026 AI cameras",
+    "USGS Alaska glacier landslide monitoring satellite study December 2026",
+    "site:fisheries.noaa.gov Alaska feature story December 2026",
+    "site:alaska.edu news December 2026 drone OR AI OR machine learning",
+    "site:usgs.gov Alaska news December 2026",
+    "\"Alaska\" researchers \"artificial intelligence\" OR \"machine learning\" study news December 22 2026",
+    "International Arctic Research Center December 2026 new model OR dataset Alaska",
+    "Alaska drone OR uncrewed research flight Arctic December 2026 news",
+    "ACUASI OR \"Geophysical Institute\" drone announcement December 2026",
+    "NOAA AI weather model upgrade Alaska forecasts December 2026",
+    "Permafrost Discovery Gateway OR \"Arctic\" AI dataset release Alaska December 2026",
+    "University of Alaska supercomputer GPU research computing December 2026",
+    "Alaska tribal Indigenous data sovereignty AI December 2026"
+  ],
+  "feeds_read": [
+    "https://www.nomenugget.net/rss.xml",
+    "https://alaskaseagrant.org/feed/",
+    "https://www.ktoo.org/feed/",
+    "https://alaskabeacon.com/feed/",
+    "https://alaska-native-news.com/category/science/feed/",
+    "https://www.uaf.edu/news/"
+  ],
+  "nothing_new": {
+    "searched": 26,
+    "queries": [
+      "Alaska marine heatwave online tool weekly sea surface temperature December 2026",
+      "UAF Geophysical Institute machine learning December 2026",
+      "Alaska Volcano Observatory December 2026",
+      "NSF award University of Alaska December 2026 artificial intelligence",
+      "permafrost deep learning Alaska study December 2026",
+      "AOOS Alaska Marine Heatwave Tracker launch ACCAP",
+      "Alaska sea ice machine learning forecast study published December 2026",
+      "Alaska earthquake AI detection USGS Alaska Earthquake Center December 2026",
+      "University of Alaska Fairbanks researchers AI study published December 2026",
+      "Alaska Native language AI model Yup'ik Tlingit December 2026",
+      "NOAA Alaska uncrewed saildrone drone survey December 2026",
+      "Alaska wildfire science machine learning study December 2026 boreal",
+      "Sealaska OR ANSEP artificial intelligence announcement December 2026",
+      "NOAA Fisheries Alaska Fisheries Science Center feature December 2026 AI cameras",
+      "USGS Alaska glacier landslide monitoring satellite study December 2026",
+      "site:fisheries.noaa.gov Alaska feature story December 2026",
+      "site:alaska.edu news December 2026 drone OR AI OR machine learning",
+      "site:usgs.gov Alaska news December 2026",
+      "\"Alaska\" researchers \"artificial intelligence\" OR \"machine learning\" study news December 22 2026",
+      "International Arctic Research Center December 2026 new model OR dataset Alaska",
+      "Alaska drone OR uncrewed research flight Arctic December 2026 news",
+      "ACUASI OR \"Geophysical Institute\" drone announcement December 2026",
+      "NOAA AI weather model upgrade Alaska forecasts December 2026",
+      "Permafrost Discovery Gateway OR \"Arctic\" AI dataset release Alaska December 2026",
+      "University of Alaska supercomputer GPU research computing December 2026",
+      "Alaska tribal Indigenous data sovereignty AI December 2026"
+    ],
+    "statement": "Searched 26 queries and found no new AI or ML story. The four returned stories meet the minimum on dates only: each is a dated in-window event, but each ties to Alaska through data, sensors or autonomy (an NSF sensor-network award, a heatwave data tracker, a student ROV and glider day, a shark distribution model), not AI or ML. The only fresh Alaska AI science items found were already covered (No.141 AFSC seabed deep learning, No.142 drone seal survey, No.144 seismic permafrost). Keyless sweeps found nothing else: the NSF Award API (AK, December 1st to 27th: one award), the Federal Register API (Alaska, December 12th onward: 46 documents, none AI), Crossref, arXiv, and the newsrooms of AOOS, UAA, the GI, ACUASI, the Alaska Earthquake Center, the USGS Alaska Science Center and NOAA Fisheries Alaska science. Holiday lull."
+  },
+  "dead_ends": [
+    "https://alaskabeacon.com/2026/12/22/new-online-tool-tracks-surface-temperatures-in-alaska-ocean-waters/ : 403. The Beacon feed (1.26M chars) didn't carry this article in the excerpts read at offsets 0, 1,100,000 and 1,200,000, so I went to the AOOS primary tracker page instead. adn.com copy not fetched (robots)",
+    "https://www.ktoo.org/2026/12/23/newscast-wednesday-dec-23-2026/ : the overturned unmanned boat in Sitka Sound (USCG and Sitka Fire responded 'last week') appears only as a one-line teaser. No owner, date or autonomy detail found; it may belong to the maritime beat",
+    "https://www.usgs.gov/centers/alaska-science-center/science/weekly-findings : 403",
+    "https://uaf.edu/iarc/news/ : 404; IARC news not reached",
+    "https://www.federalregister.gov/documents/full_text/text/2026/12/21/2026-25856.txt : read. USCG permit for M/V Remote Supplier (Ketchikan bulk fuel landing craft), not autonomous, so dropped",
+    "https://acuasi.alaska.edu/news/ : stale, newest item January 2024",
+    "Alaska Earthquake Center 'A New Earthquake Location for the Minto Region' (December 11th, M5.2 December 10th): one day outside the window, no ML, dropped",
+    "AOOS Backyard Buoys 2026 recap (December 10th: 14 AEWC buoys, 14.5 ft max wave off Wainwright, Yup'ik added to app): outside the window by two days, no AI"
+  ]
+}

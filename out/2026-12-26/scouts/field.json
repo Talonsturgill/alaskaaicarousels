@@ -1,0 +1,127 @@
+{
+  "beat": "Beat E: Field AI, robotics & national-with-AK-teeth [field], run 2026-12-26",
+  "stories": [
+    {
+      "story_title": "The FY2027 NDAA died in the Senate 56 to 42, and with it $15 million for autonomous sensing in the Arctic",
+      "summary_2_sentences": "At 3:17 AM on December 20th the Senate rejected cloture on the motion to proceed to S. 4784, the FY2027 National Defense Authorization Act, 56 yea to 42 nay against a three-fifths requirement, with Murkowski and Sullivan both voting yea (roll call 340). Sullivan's December 22nd release says the bill 'has passed Congress every year for the past 65 years' and did not this cycle, which strands the committee bill's Alaska autonomy lines, including '$15 million for resilient autonomous sensing in the Arctic' and '$10 million for autonomy within the Golden Dome missile defense system, which will include projects in Alaska.'",
+      "why_it_matters_to_alaskans": "Alaska hosts the Army's Arctic drone units, the Clear and Eielson missile defense radars and much of the planned Golden Dome footprint, so a lapsed authorization leaves Arctic autonomy and sensor money unauthorized going into a new Congress. Sullivan's own release called the bill's Alaska authorizations 'the biggest annual buildup of the military in Alaska's history.'",
+      "the_numbers": [
+        {"value": "56 to 42", "what": "cloture vote on the motion to proceed to S. 4784, rejected (3/5 required), 2 not voting, December 20th, 3:17 AM", "source_url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00340.htm"},
+        {"value": "$15 million", "what": "'resilient autonomous sensing in the Arctic' in the committee-passed FY2027 NDAA, per Sullivan's June 23rd release", "source_url": "https://www.sullivan.senate.gov/newsroom/press-releases/sullivan-secures-56-provisions-historic-26-billion-for-alaska-in-fy-2027-defense-authorization"},
+        {"value": "$10 million", "what": "'autonomy within the Golden Dome missile defense system, which will include projects in Alaska'", "source_url": "https://www.sullivan.senate.gov/newsroom/press-releases/sullivan-secures-56-provisions-historic-26-billion-for-alaska-in-fy-2027-defense-authorization"},
+        {"value": "65 years", "what": "consecutive years the NDAA had passed Congress, per Sullivan's December 22nd release", "source_url": "https://www.sullivan.senate.gov/newsroom/press-releases/sullivan-runs-through-the-tape-delivers-historic-victories-for-alaska-in-final-weeks/"},
+        {"value": "50 to 46", "what": "the earlier failed cloture vote on S. 4784, roll call 195, July 14th", "source_url": "https://www.senate.gov/legislative/LIS/roll_call_lists/vote_menu_119_2.htm"},
+        {"value": "56 provisions, $2.6 billion", "what": "Alaska provisions and Alaska military construction in the committee bill, per the June 23rd release's title and text (not re-verified line by line)", "source_url": "https://www.sullivan.senate.gov/newsroom/press-releases/sullivan-secures-56-provisions-historic-26-billion-for-alaska-in-fy-2027-defense-authorization"}
+      ],
+      "visual_potential": "Timeline: 65 ticks for 65 years of passage, then a break at December 20th. A vote bar from 56 to 42 against a 60-vote line. Alaska map with the $15M and $10M autonomy lines pinned to the Interior radar and drone sites (labels from the gazetteer).",
+      "primary_event": {"kind": "vote", "date": "2026-12-20", "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00340.htm", "what": "Senate roll call 340: cloture on the motion to proceed to S. 4784 (FY2027 NDAA), upon reconsideration, rejected 56 to 42 with three-fifths required; Murkowski yea, Sullivan yea"},
+      "new_development": null,
+      "sources": [
+        {"url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00340.htm", "outlet": "U.S. Senate", "pub_date": "2026-12-20", "author": "Senate Legislative Information System", "primary_source": true},
+        {"url": "https://www.senate.gov/legislative/LIS/roll_call_lists/vote_menu_119_2.htm", "outlet": "U.S. Senate", "pub_date": "2026-12-20", "author": "Senate Legislative Information System", "primary_source": true},
+        {"url": "https://www.sullivan.senate.gov/newsroom/press-releases/sullivan-runs-through-the-tape-delivers-historic-victories-for-alaska-in-final-weeks/", "outlet": "Office of Sen. Dan Sullivan", "pub_date": "2026-12-22", "author": "Sullivan press office", "primary_source": true},
+        {"url": "https://www.sullivan.senate.gov/newsroom/press-releases/sullivan-secures-56-provisions-historic-26-billion-for-alaska-in-fy-2027-defense-authorization", "outlet": "Office of Sen. Dan Sullivan", "pub_date": "2026-06-23", "author": "Sullivan press office", "primary_source": true}
+      ],
+      "confidence": "high",
+      "is_in_window": true,
+      "background_context": false
+    },
+    {
+      "story_title": "UPDATE of No.123: Petersburg adopts its data center permit moratorium on final reading, through next September",
+      "summary_2_sentences": "The Petersburg Borough Assembly's December 14th agenda put Ordinance #2026-24A, 'An Ordinance Establishing a Temporary Moratorium on Issuance of Borough Permits for Data Center Development', up for final reading after a 4 to 3 vote on November 30th, and CoastAlaska reports the Assembly approved it on December 14th, running through next September. The same agenda scheduled a town hall on data centers and an update on 'Large Scale Electrical User and Data Center Ordinances', while SEAPA (the wholesale hydro supplier to Ketchikan, Wrangell and Petersburg) had already declined to sell surplus power to Mazzella Alaska's planned 2 MW waterfront data center.",
+      "why_it_matters_to_alaskans": "It's the second Alaska borough after Fairbanks to freeze data center permits, and the first where the regional hydro wholesaler has said on the record that it has no surplus to sell an outside load. That makes it the test of whether small Southeast hydro towns can host AI compute at all.",
+      "the_numbers": [
+        {"value": "4 to 3", "what": "Assembly vote on the previous reading, November 30th, per the December 14th agenda", "source_url": "https://petersburgak.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2027,plainText=true)"},
+        {"value": "about 9 months", "what": "moratorium length, through next September (KTOO newscast calls it a nine-month pause)", "source_url": "https://www.ktoo.org/2026/12/21/southeast-alaska-hydropower-company-declines-sale-to-data-center-developer/"},
+        {"value": "2 MW", "what": "Mazzella Alaska LLC's planned data center at the former Ocean Beauty Seafoods property", "source_url": "https://www.ktoo.org/2026/12/21/southeast-alaska-hydropower-company-declines-sale-to-data-center-developer/"},
+        {"value": "5%", "what": "year-over-year energy growth SEAPA's CEO cited in declining an outside sale (December 2nd board)", "source_url": "https://www.ktoo.org/2026/12/21/southeast-alaska-hydropower-company-declines-sale-to-data-center-developer/"},
+        {"value": "3", "what": "utilities SEAPA is contractually bound to serve first: Ketchikan, Wrangell, Petersburg", "source_url": "https://www.ktoo.org/2026/12/21/southeast-alaska-hydropower-company-declines-sale-to-data-center-developer/"}
+      ],
+      "visual_potential": "Southeast map with SEAPA's three-town hydro grid and one 2 MW dot on Petersburg's waterfront. A vote ladder across the readings (4 to 3, then final). A calendar bar running from December 14th to September.",
+      "primary_event": {"kind": "vote", "date": "2026-12-14", "url": "https://petersburgak.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2027,plainText=true)", "what": "Petersburg Borough Assembly regular meeting, item 14A: Ordinance #2026-24A data center permit moratorium on final reading; adoption reported by CoastAlaska/KTOO"},
+      "new_development": null,
+      "sources": [
+        {"url": "https://petersburgak.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2027,plainText=true)", "outlet": "Petersburg Borough (CivicClerk agenda)", "pub_date": "2026-12-14", "author": "Petersburg Borough Clerk", "primary_source": true},
+        {"url": "https://www.ktoo.org/2026/12/21/southeast-alaska-hydropower-company-declines-sale-to-data-center-developer/", "outlet": "KTOO / CoastAlaska", "pub_date": "2026-12-21", "author": "Angela Denning", "primary_source": false},
+        {"url": "https://www.ktoo.org/2026/12/23/newscast-wednesday-dec-23-2026/", "outlet": "KTOO", "pub_date": "2026-12-23", "author": "KTOO newsroom", "primary_source": false}
+      ],
+      "confidence": "medium",
+      "is_in_window": true,
+      "background_context": false
+    },
+    {
+      "story_title": "Interior proposes making offshore oil operators assess cyber risk to the software that runs their platforms, Arctic OCS audits included",
+      "summary_2_sentences": "A December 22nd proposed rule (FR Doc. 2026-26076, docket MMA-2026-0174, RIN 1014-AA60, regulations.gov BSEE-2026-0331) rewrites the Subpart S Safety and Environmental Management Systems rules and would 'Require that Operators assess their OT cybersecurity risk', with the integrity program covering 'all assets and processes (including OT hardware and software)'. It asks for comment on a possible cybersecurity incident reporting requirement and keeps the separate audit regime 'For exploratory drilling operations taking place on the Arctic OCS'; comments are due February 22nd, 2027.",
+      "why_it_matters_to_alaskans": "Federal Beaufort and Chukchi drilling and any Alaska OCS producer fall under Subpart S, so the software that monitors and controls those facilities would come under formal risk assessment. The rule also records MMA's consultation with ANCSA corporations. The Alaska tie is regulatory rather than a named Alaska project, so this one is weaker than the other two.",
+      "the_numbers": [
+        {"value": "64", "what": "active OCS drilling and production operators affected", "source_url": "https://www.federalregister.gov/documents/full_text/text/2026/12/22/2026-26076.txt"},
+        {"value": "$8,263,110", "what": "10-year undiscounted cost ($826,311 a year; about $10,845 per company per year)", "source_url": "https://www.federalregister.gov/documents/full_text/text/2026/12/22/2026-26076.txt"},
+        {"value": "4,271 hours", "what": "annual paperwork burden, of which 3,482 is additional risk assessments", "source_url": "https://www.federalregister.gov/documents/full_text/text/2026/12/22/2026-26076.txt"},
+        {"value": "27% / 50%", "what": "share of active drilling rigs with a SEMS audit in the past three years / share never audited (as of early 2023)", "source_url": "https://www.federalregister.gov/documents/full_text/text/2026/12/22/2026-26076.txt"},
+        {"value": "February 22nd, 2027", "what": "comment deadline", "source_url": "https://www.federalregister.gov/documents/full_text/text/2026/12/22/2026-26076.txt"}
+      ],
+      "visual_potential": "A platform cross-section with the OT layer (sensors, controllers, software) lit as the newly covered asset class. Bar of 27% audited vs 50% never audited. Map of the Arctic OCS planning areas the Arctic audit clause reaches.",
+      "primary_event": {"kind": "notice", "date": "2026-12-22", "url": "https://www.federalregister.gov/documents/full_text/text/2026/12/22/2026-26076.txt", "what": "Proposed rule FR Doc. 2026-26076 published: SEMS revisions requiring operational technology cybersecurity risk assessment on the OCS, comments due February 22nd, 2027"},
+      "new_development": null,
+      "sources": [
+        {"url": "https://www.federalregister.gov/documents/full_text/text/2026/12/22/2026-26076.txt", "outlet": "Federal Register (Interior: BSEE / Marine Minerals Administration)", "pub_date": "2026-12-22", "author": "Department of the Interior", "primary_source": true}
+      ],
+      "confidence": "medium",
+      "is_in_window": true,
+      "background_context": false
+    }
+  ],
+  "new_sources_to_consider": [
+    {"url": "https://www.senate.gov/legislative/LIS/roll_call_lists/vote_menu_119_2.htm", "why": "Keyless and readable, with every Senate roll call for the session and per-senator detail pages; congress.gov answers 403"},
+    {"url": "https://petersburgak.api.civicclerk.com/v1/Events", "why": "Petersburg Borough's CivicClerk API answers keyless like FNSB's; GetMeetingFileStream(fileId=N,plainText=true) returns agenda text"},
+    {"url": "https://www.sullivan.senate.gov/newsroom/press-releases", "why": "Delegation newsroom reads cleanly and dates every release; it was the only route to the NDAA's failure and its Alaska autonomy lines"}
+  ],
+  "searches_used": 20,
+  "queries": [
+    "Alaska drone program December 2026",
+    "North Slope AI oil field December 2026",
+    "FAA Alaska drone BVLOS December 2026",
+    "ACUASI University of Alaska Fairbanks drone announcement December 2026",
+    "Alaska mining exploration artificial intelligence contract December 2026",
+    "Alaska wildlife survey machine learning study published December 2026",
+    "11th Airborne Division drones Alaska soldiers December 2026",
+    "FAA Alaska weather cameras AI visibility aviation announcement December 2026",
+    "\"Alaska\" autonomous robot pipeline inspection Alyeska OR Hilcorp OR ConocoPhillips December 2026",
+    "Alaska Airlines artificial intelligence announces December 2026",
+    "Alaska Department of Fish and Game drone or AI moose caribou count December 2026",
+    "uaf.edu news artificial intelligence December 2026",
+    "FY2027 NDAA signed Alaska Sullivan Murkowski drones artificial intelligence provisions December 2026",
+    "Eielson OR JBER OR \"Fort Wainwright\" drone counter-UAS contract awarded December 2026",
+    "\"National Defense Authorization Act for Fiscal Year 2027\" signed into law December",
+    "Alaska Native corporation subsidiary artificial intelligence contract award December 2026",
+    "Golden Dome Alaska Clear Space Force radar sensors contract December 2026",
+    "Alaska drone delivery OR drone inspection company launches Anchorage Fairbanks rural December 2026",
+    "Alaska AI drone oil mining wildlife news December 22 2026",
+    "Santos Pikka OR ConocoPhillips Willow OR Hilcorp Alaska automation AI drones December 2026"
+  ],
+  "feeds_read": [
+    "https://www.ktoo.org/feed/",
+    "https://www.homernews.com/feed/",
+    "https://www.akbizmag.com/feed/",
+    "https://alaskabeacon.com/feed/",
+    "https://www.federalregister.gov/api/v1/documents.json?conditions[term]=Alaska (unmanned OR drone OR \"artificial intelligence\" OR autonomous OR \"machine learning\")&conditions[publication_date][gte]=2026-12-12",
+    "https://www.federalregister.gov/api/v1/documents.json?conditions[term]=Alaska&conditions[publication_date][gte]=2026-12-17",
+    "https://www.federalregister.gov/api/v1/documents.json?conditions[term]=Alaska&conditions[publication_date][gte]=2026-12-12&lte=2026-12-16",
+    "https://api.nsf.gov/services/v1/awards.json?awardeeStateCode=AK&dateStart=12/01/2026&dateEnd=12/27/2026",
+    "https://www.uaf.edu/news/news.php",
+    "https://acuasi.alaska.edu/news/",
+    "https://hn.algolia.com/api/v1/search_by_date?query=Alaska&tags=story&hitsPerPage=30",
+    "https://petersburgak.api.civicclerk.com/v1/Events"
+  ],
+  "nothing_new": null,
+  "dead_ends": [
+    "Minimum met on paper, but the beat is thin: no Alaska drone, wildlife-AI, mining-AI, aviation-AI or North Slope automation action dated December 12th to 26th turned up in 20 searches, the Federal Register sweep (December 12th to 28th, zero hits on Alaska plus unmanned/drone/AI/autonomous), the NSF AK awards API (one non-AI award) or the UAF and ACUASI newsrooms. Only the BSEE rule (December 22nd) is lead-eligible, and its Alaska tie is regulatory. The NDAA vote (December 20th) misses the lead window by one day.",
+    "https://www.congress.gov/bill/119th-congress/house-bill/8800/all-actions answered HTTP 403. H.R. 8800's final December status is unverified; used the Senate roll call pages instead.",
+    "Did not verify line by line that the enacted-text-equivalent S. 4784 carries the $15M Arctic autonomous sensing and $10M Golden Dome autonomy lines; the figures come from Sullivan's June 23rd release about the committee bill. The reported bill text is at https://www.govinfo.gov/content/pkg/BILLS-119s4784rs/xhtml/BILLS-119s4784rs.html (not fetched; funding tables may hold the lines).",
+    "Petersburg's December 14th meeting packet (CivicClerk fileId 2031) and minutes were not read. Adoption of Ordinance 2026-24A on December 14th rests on CoastAlaska/KTOO plus the agenda; minutes for the vote tally will likely post with the January 4th, 2027 packet.",
+    "SEAPA's decline of Mazzella Alaska's power request happened at the December 2nd board meeting, outside the 14-day window, so it's context only.",
+    "https://alaskabeacon.com/2026/12/25/new-bill-lets-indian-health-service-provide-veterinary-care/ answered 403 and the feed text was not reached. It was checked as a lead for drone or tech rabies-bait delivery to Arctic wildlife and remains unchecked.",
+    "https://www.dvidshub.net/search/?q=alaska%20unmanned returned an empty page (JavaScript-rendered), so no December DVIDS drone items were checked.",
+    "KTOO leads checked and dropped: overturned unmanned boat in Sitka Sound (no owner or type named, not shown to be robotic); Doyon Rig 26 crash report (no AI or automation angle); Koniag IT Systems $55M OCDAO AI contract (awarded September 28th, outside the window)."
+  ]
+}

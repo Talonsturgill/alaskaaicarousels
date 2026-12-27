@@ -1,0 +1,141 @@
+{
+  "beat": "F, Community signal [community], run 2026-12-26",
+  "stories": [
+    {
+      "story_title": "Petersburg makes its data center freeze final, 5 to 2, through September 30th, 2027 (UPDATE of No.123)",
+      "summary_2_sentences": "On December 14th the Petersburg Borough Assembly adopted Ordinance #2026-24A on final reading. It halts all Borough permits and development approvals for data centers, pending ones included, until September 30th, 2027. The ordinance got there through a 5-1 first reading on November 2nd, a 7-0 amended second reading on November 16th and a 4-3 second hearing on November 30th, and a final motion to go back to the narrower off-grid-only version failed 4-3. The only live project is Mazzella Alaska's small data center at the former Ocean Beauty Cannery, which its president described in November 30th testimony as a 2 megawatt facility.",
+      "why_it_matters_to_alaskans": "This is the first Alaska borough to put a data center permit freeze into force. Fairbanks only reintroduced its own moratorium (Ordinance 2026-42) on December 17th, for a January 14th hearing. The minuted testimony and the narrow votes show a small hydro town trading a 2 MW local project against grid caution, and the regional hydro supplier SEAPA had already declined on December 2nd to sell surplus power to outside customers.",
+      "the_numbers": [
+        {"value": "5-2", "what": "final adoption vote on December 14th (Mayor Bob Lynn and Donna Marsh opposed)", "source_url": "https://www.kfsk.org/2026/12/18/petersburg-borough-assembly-adopts-temporary-data-center-moratorium/"},
+        {"value": "September 30th, 2027", "what": "moratorium expiry unless the Assembly extends it by resolution or repeals it sooner", "source_url": "https://petersburgak.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2027,plainText=true)"},
+        {"value": "5-1, 7-0, 4-3", "what": "votes on first reading (November 2nd), amended second reading (November 16th) and second hearing (November 30th)", "source_url": "https://petersburgak.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2027,plainText=true)"},
+        {"value": "4-3", "what": "failed motion on December 14th to go back to the narrower off-grid version", "source_url": "https://www.kfsk.org/2026/12/18/petersburg-borough-assembly-adopts-temporary-data-center-moratorium/"},
+        {"value": "2 MW", "what": "Mazzella Alaska's planned cannery data center, using the site's existing grid feed", "source_url": "https://www.kfsk.org/2026/12/15/southeast-alaska-hydropower-company-declines-sale-to-data-center-developer/"},
+        {"value": "5%", "what": "year-over-year rise in energy use cited by SEAPA's CEO", "source_url": "https://www.kfsk.org/2026/12/15/southeast-alaska-hydropower-company-declines-sale-to-data-center-developer/"}
+      ],
+      "visual_potential": "A vote timeline from November 2nd to December 14th with five tallies (5-1, 7-0, 4-3, 4-3 failed, 5-2) and a bar running to September 30th, 2027. A Mitkof Island map with the single cannery site. A three-town SEAPA hydro network (Ketchikan, Wrangell, Petersburg) closed to outside buyers.",
+      "primary_event": {"kind": "vote", "date": "2026-12-14", "url": "https://petersburgak.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2027,plainText=true)", "what": "The Petersburg Borough Assembly adopted Ordinance #2026-24A (temporary moratorium on Borough permits for data center development) on final reading, item 14A of the December 14th regular meeting. The agenda (posted December 10th, CivicClerk event 882) carries the title, the expiry and the earlier votes. The 5-2 tally comes from KFSK because no minutes are posted yet."},
+      "new_development": null,
+      "sources": [
+        {"url": "https://petersburgak.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2027,plainText=true)", "outlet": "Petersburg Borough (CivicClerk agenda, December 14th meeting)", "pub_date": "2026-12-10", "author": "Petersburg Borough Clerk", "primary_source": true},
+        {"url": "https://petersburgak.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2031,plainText=true)", "outlet": "Petersburg Borough (CivicClerk packet: ordinance text, November 30th minutes with testimony)", "pub_date": "2026-12-11", "author": "Petersburg Borough Clerk", "primary_source": true},
+        {"url": "https://www.kfsk.org/2026/12/18/petersburg-borough-assembly-adopts-temporary-data-center-moratorium/", "outlet": "KFSK", "pub_date": "2026-12-18", "author": "Olivia Rose", "primary_source": false},
+        {"url": "https://www.kfsk.org/2026/12/14/final-vote-on-petersburg-data-center-moratorium-expected-today/", "outlet": "KFSK", "pub_date": "2026-12-14", "author": "Taylor Heckart", "primary_source": false},
+        {"url": "https://www.kfsk.org/2026/12/15/southeast-alaska-hydropower-company-declines-sale-to-data-center-developer/", "outlet": "KFSK / CoastAlaska", "pub_date": "2026-12-15", "author": "Angela Denning", "primary_source": false}
+      ],
+      "confidence": "high",
+      "is_in_window": true,
+      "background_context": false
+    },
+    {
+      "story_title": "AIDEA's new board pushes the ANWR seismic survey to winter 2027-2028 (UPDATE of No.126 and No.99; the AI link is thin)",
+      "summary_2_sentences": "On December 15th the AIDEA board, all of it appointed by Governor Kreiss-Tomkins after his December 7th inauguration, voted unanimously for Resolution G26-18. It postpones the 1002 Area seismic survey to the winter of 2027-2028, 'after all permitting can be completed'. State and federal permits, including the polar bear harassment authorization covered in No.126, were not expected before mid-January, and AIDEA owes its contractor ASRC an undisclosed penalty for the delay.",
+      "why_it_matters_to_alaskans": "This is the material new development on No.126, where FWS proposed an incidental harassment authorization built on a modeled estimate of polar bear dens (2 to 16, 8 expected). That den model and its aerial infrared surveys will not be used this winter. The data angle is AIDEA's plan to keep the roughly 550 square miles of survey data private and sell it, instead of releasing it as Alaska oil and gas data normally is. Kaktovik had urged the board to go ahead.",
+      "the_numbers": [
+        {"value": "about 550 square miles", "what": "survey area across nine federal tracts the state leases", "source_url": "https://www.ktoo.org/2026/12/17/no-oil-survey-in-arctic-national-wildlife-refuge-this-winter-alaska-corporations-board-says/"},
+        {"value": "winter 2027-2028", "what": "new survey timing under Resolution G26-18", "source_url": "https://www.ktoo.org/2026/12/17/no-oil-survey-in-arctic-national-wildlife-refuge-this-winter-alaska-corporations-board-says/"},
+        {"value": "mid-January", "what": "earliest expected permit approval, about halfway through the winter field season", "source_url": "https://www.ktoo.org/2026/12/17/no-oil-survey-in-arctic-national-wildlife-refuge-this-winter-alaska-corporations-board-says/"},
+        {"value": "1", "what": "exploratory wells drilled in the refuge since it was created", "source_url": "https://www.ktoo.org/2026/12/17/no-oil-survey-in-arctic-national-wildlife-refuge-this-winter-alaska-corporations-board-says/"}
+      ],
+      "visual_potential": "A Coastal Plain map with the nine leased tracts (about 550 square miles) and Kaktovik. A season calendar showing the permit date (mid-January) landing in the middle of the winter field window, with the survey moved one winter later.",
+      "primary_event": {"kind": "vote", "date": "2026-12-15", "url": "https://www.documentcloud.org/documents/28997922-6-g-resolution-g26-18-anwr-aces-contract-and-permitting-12152026/", "what": "The AIDEA board unanimously adopted Resolution G26-18 (ANWR ACES contract and permitting), postponing the seismic survey to winter 2027-2028. The resolution itself could not be read (DocumentCloud answered 403). The date, number and vote come from the Alaska Beacon report by James Brooks, republished by KTOO, which links this document."},
+      "new_development": null,
+      "sources": [
+        {"url": "https://www.ktoo.org/2026/12/17/no-oil-survey-in-arctic-national-wildlife-refuge-this-winter-alaska-corporations-board-says/", "outlet": "Alaska Beacon via KTOO", "pub_date": "2026-12-17", "author": "James Brooks", "primary_source": false}
+      ],
+      "confidence": "medium",
+      "is_in_window": true,
+      "background_context": false
+    },
+    {
+      "story_title": "Workforce 2100: AI could take over the work of 15.9% of Juneau jobs by 2035 (BACKGROUND, before the window)",
+      "summary_2_sentences": "Workforce 2100 estimates AI could take over the work of more than 2,800 of Juneau's 17,800 jobs by 2035, about $216 million a year in 2025 wages. That is second in Alaska behind Anchorage's 16.2%, against a statewide 15.7%. The Juneau Empire reported it on December 11th, before the window opens, and the study's own publication date was not confirmed.",
+      "why_it_matters_to_alaskans": "It is a ready local number for the labor angle on AI, with state and local government the largest projected decline (110 jobs) in a capital city where government employment runs 2.2 times the state average.",
+      "the_numbers": [
+        {"value": "15.9%", "what": "share of Juneau work AI could take over by 2035 (Anchorage 16.2%, statewide 15.7%)", "source_url": "https://www.juneauempire.com/2026/12/11/study-predicts-15-9-of-jobs-in-juneau-could-be-taken-over-by-ai/"},
+        {"value": "$216 million", "what": "annual wages of that work at 2025 rates", "source_url": "https://www.juneauempire.com/2026/12/11/study-predicts-15-9-of-jobs-in-juneau-could-be-taken-over-by-ai/"}
+      ],
+      "visual_potential": "City-by-city comparison bars and sector bars (government -2.7%, education -10.4%, healthcare +16.1%).",
+      "primary_event": null,
+      "new_development": null,
+      "sources": [
+        {"url": "https://www.juneauempire.com/2026/12/11/study-predicts-15-9-of-jobs-in-juneau-could-be-taken-over-by-ai/", "outlet": "Juneau Empire", "pub_date": "2026-12-11", "author": "Arlo Jukes", "primary_source": false}
+      ],
+      "confidence": "medium",
+      "is_in_window": false,
+      "background_context": true
+    }
+  ],
+  "new_sources_to_consider": [
+    {"url": "https://petersburgak.api.civicclerk.com/v1/Events/882", "why": "Petersburg Borough's CivicClerk API is keyless. Events/<id> lists the files, and GetMeetingFileStream(fileId=N,plainText=true) returns the full agenda and packet text, minutes with public testimony included. It is the same pattern as the FNSB route, and it replaces petersburgak.gov, which answers 403."},
+    {"url": "https://www.kfsk.org/?s=data+center", "why": "KFSK (Petersburg) fetches cleanly and carries the CoastAlaska Petersburg, Wrangell and SEAPA data center coverage that Alaska Public Media republishes but which can't be fetched there."},
+    {"url": "https://workforce2100.org/brief.html?st=AK&c=Juneau", "why": "Per-city projections of AI's effect on Alaska jobs. Not fetched or verified this run, so date it before using it."}
+  ],
+  "searches_used": 15,
+  "queries": [
+    "Petersburg Borough Assembly data center moratorium nine months December 2026",
+    "Juneau Assembly artificial intelligence testimony December 2026",
+    "Anchorage Assembly AI ordinance public testimony December 2026",
+    "KFSK Petersburg assembly data center moratorium vote December",
+    "Alaska letter to the editor artificial intelligence December 2026",
+    "Must Read Alaska AI data center December 2026",
+    "Fairbanks North Star Borough Assembly data center moratorium Ordinance 2026-42 vote December",
+    "Matanuska-Susitna Borough Assembly data center ordinance December 2026",
+    "Alaska surveillance pricing opinion December 2026 legislator bill",
+    "Kenai Peninsula Borough Assembly AI data center testimony December 2026",
+    "Wrangell OR Ketchikan assembly data center vote December 2026",
+    "Anchorage School Board artificial intelligence policy vote December 2026",
+    "Alaska Landmine artificial intelligence December 2026",
+    "Alaska tribe OR borough OR city council AI policy adopted resolution December 2026"
+  ],
+  "feeds_read": [
+    "https://www.ktoo.org/feed/",
+    "https://www.ktoo.org/feed/?paged=2",
+    "https://www.ktoo.org/feed/?paged=3",
+    "https://www.juneauempire.com/feed/",
+    "https://www.juneauempire.com/feed/?paged=2",
+    "https://www.homernews.com/feed/",
+    "https://www.homernews.com/feed/?paged=2",
+    "https://alaskabeacon.com/feed/",
+    "https://hn.algolia.com/api/v1/search_by_date?query=Alaska&tags=(story,comment)&hitsPerPage=20",
+    "https://fnsb.api.civicclerk.com/v1/Events?$filter=startDateTime ge 2026-12-01T00:00:00Z",
+    "https://api.nsf.gov/services/v1/awards.json?awardeeStateCode=AK&dateStart=12/12/2026&dateEnd=12/27/2026",
+    "https://www.federalregister.gov/api/v1/documents.json?conditions[term]=Alaska artificial intelligence (gte 2026-12-12)",
+    "https://www.federalregister.gov/api/v1/documents.json?conditions[term]=Alaska (unmanned|drone|machine learning|data center|automated) (gte 2026-12-12)"
+  ],
+  "nothing_new": {
+    "searched": 15,
+    "queries": [
+      "Petersburg Borough Assembly data center moratorium nine months December 2026",
+      "Juneau Assembly artificial intelligence testimony December 2026",
+      "Anchorage Assembly AI ordinance public testimony December 2026",
+      "KFSK Petersburg assembly data center moratorium vote December",
+      "Alaska letter to the editor artificial intelligence December 2026",
+      "Must Read Alaska AI data center December 2026",
+      "Fairbanks North Star Borough Assembly data center moratorium Ordinance 2026-42 vote December",
+      "Matanuska-Susitna Borough Assembly data center ordinance December 2026",
+      "Alaska surveillance pricing opinion December 2026 legislator bill",
+      "Kenai Peninsula Borough Assembly AI data center testimony December 2026",
+      "Wrangell OR Ketchikan assembly data center vote December 2026",
+      "Anchorage School Board artificial intelligence policy vote December 2026",
+      "Alaska Landmine artificial intelligence December 2026",
+      "Alaska tribe OR borough OR city council AI policy adopted resolution December 2026",
+      "(15th search: KFSK/Petersburg follow-up counted above; cap reached, the rest done by WebFetch on feeds, CivicClerk, NSF and Federal Register APIs)"
+    ],
+    "statement": "Searched 15 queries (the cap) plus 3 feeds read back two pages each, the Beacon feed, HN Algolia, the FNSB and Petersburg CivicClerk APIs, the NSF awards API and two Federal Register API sweeps. That produced 2 fresh candidates, both UPDATES of covered stories, against a minimum of 3, and the second has only a thin AI link. Holiday-lull community flow is close to empty: no Juneau, Anchorage, Mat-Su or Kenai assembly AI testimony in the window, no December Alaska AI letters in reachable outlets (ADN refuses fetch), and HN had nothing on Alaska and AI."
+  },
+  "dead_ends": [
+    "https://www.petersburgak.gov/node/19173 (Petersburg data center information page): HTTP 403. Used the Petersburg CivicClerk API (event 882, fileIds 2027 and 2031) instead.",
+    "https://petersburgak.municodemeetings.com/: HTTP 503.",
+    "https://mccmeetingspublic.blob.core.usgovcloudapi.net/petersbgak-meet-7de0099f69164d39b63ee48c257a1e41/ITEM-Attachment-001-1c0fa3a6833044baaa07a2b769ab07e1.pdf: read via r.jina.ai, but it is Becky Knight's May 4th, 2026 public comment, not the ordinance.",
+    "Petersburg December 14th minutes and the 5-2 tally: no minutes file posted on CivicClerk event 882 yet. The tally rests on KFSK. Packet fileId 2031 was read only to offset 100000 of 516777 characters, so the item 16A correspondence attachments are unread (continue at offset 100000).",
+    "https://www.documentcloud.org/documents/28997922-6-g-resolution-g26-18-anwr-aces-contract-and-permitting-12152026/ (AIDEA Resolution G26-18): HTTP 403, PDF, no HTML rendering found. The showrunner should fetch it directly. Also unread: https://www.documentcloud.org/documents/28997923-121526-rev-1-aces-presentation-to-aidea-board/",
+    "https://www.aidea.org/About/Board-Meetings: HTTP 500.",
+    "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13556,plainText=true) (FNSB December 17th action memo): returned an empty body. The agenda (fileId 13528) read fine and shows Ordinance 2026-42 introduced December 17th, referred to the Committee of the Whole on January 7th and set for a January 14th hearing. That timing is already in No.125, so it is not material.",
+    "https://alaskabeacon.com/2026/12/22/new-online-tool-tracks-surface-temperatures-in-alaska-ocean-waters/: HTTP 403, and the feed item was truncated. Not followed further because nothing showed it uses AI or ML.",
+    "https://r.jina.ai/ on the Haines Borough acceptable-use-of-AI policy PDF (hainesalaska.gov meeting 33122): HTTP 422, PDF, no HTML rendering found. Adoption date unknown.",
+    "adn.com December op-eds ('Alaska's AI debate and data center debate are the same debate', December 10th; 'Alaskans deserve the benefits of new technology while upholding our right to privacy', December 16th; letter 'International agreements are needed for AI', December 5th): adn.com refuses fetch. Op-eds carry no primary event anyway.",
+    "SEAPA board decision of December 2nd declining surplus power sales to the Mazzella data center: before the window, background only. No minutes or decision letter linked.",
+    "Homer News op-ed (December 22nd) on Alaska's $16.7 million Meta youth social media settlement (10 payments of $1,665,969.26): social media rather than AI, and the settlement date is unconfirmed. The settlement is a PDF at https://ag.ny.gov/sites/default/files/settlements-agreements/california-et-al-v-meta-platforms-inc-et-al-settlement-2026.pdf and was not read."
+  ]
+}

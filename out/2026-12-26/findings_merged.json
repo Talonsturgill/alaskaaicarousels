@@ -1,0 +1,1040 @@
+{
+ "run_date": "2026-12-26",
+ "lead_window_start": "2026-12-21",
+ "any_window_start": "2026-12-12",
+ "note": "Merged by the Phase 2/3 runner from out/2026-12-26/scouts/*.json, scout entries copied verbatim under versions. Duplicates across scouts are grouped as one story; every version is kept so each numbers list can be checked. Runner keyless sweep (Federal Register API term=Alaska since 2026-12-21, 28 documents; NSF Award API AK since 2026-12-21, 1 award) found no further AI-linked event in the lead window; only S1 and S2 are lead-eligible.",
+ "stories": [
+  {
+   "merged_id": "S1",
+   "tier": 1,
+   "lead_eligible": true,
+   "label": "NSF award 2628482 to UAF, TITAN-3D upper-atmosphere network",
+   "beats": [
+    "science"
+   ],
+   "versions": [
+    {
+     "story_title": "NSF gives UAF $459,185 to run a three-site upper-atmosphere sensor network and release the data openly",
+     "summary_2_sentences": "NSF award 2628482 to the University of Alaska Fairbanks (PI Mark Conde; co-PIs Miguel Larsen, Donald Hampton, Kylee Branning) was dated December 21st. It pairs UAF's three-site TITAN-3D network of optical Doppler spectrometers, low-light cameras, magnetometers and GNSS receivers with Europe's EISCAT-3D radar to study ion-neutral coupling and improve space weather prediction, and it commits to an open dataset and a prototype 'distributed observing array'.",
+     "why_it_matters_to_alaskans": "Space weather affects GPS, HF radio and power lines at high latitudes, and this keeps UAF's instruments and student training funded through 2029. The AI link is weak: this is a sensor network with large-data analysis and modeling, not ML.",
+     "the_numbers": [
+      {
+       "value": "$459,185",
+       "what": "obligated FY2027, standard grant (Aeronomy, EPSCoR program element 152100)",
+       "source_url": "https://api.nsf.gov/services/v1/awards/2628482.json?printFields=id,title,date,startDate,expDate,awardeeName,fundsObligatedAmt,estimatedTotalAmt,piFirstName,piLastName,coPDPI,poName,fundProgramName,abstractText"
+      },
+      {
+       "value": "3 sites",
+       "what": "TITAN-3D observatories combined with EISCAT-3D radar",
+       "source_url": "https://api.nsf.gov/services/v1/awards/2628482.json?printFields=id,title,date,startDate,expDate,awardeeName,fundsObligatedAmt,estimatedTotalAmt,piFirstName,piLastName,coPDPI,poName,fundProgramName,abstractText"
+      },
+      {
+       "value": "January 15th, 2027 to December 31st, 2029",
+       "what": "award period",
+       "source_url": "https://api.nsf.gov/services/v1/awards/2628482.json?printFields=id,title,date,startDate,expDate,awardeeName,fundsObligatedAmt,estimatedTotalAmt,piFirstName,piLastName,coPDPI,poName,fundProgramName,abstractText"
+      }
+     ],
+     "visual_potential": "network: three Alaska ground stations linked to a Scandinavian radar across the pole; a three-year timeline bar",
+     "primary_event": {
+      "kind": "award",
+      "date": "2026-12-21",
+      "url": "https://api.nsf.gov/services/v1/awards/2628482.json",
+      "what": "NSF award 2628482 to UAF, initial amendment date December 21st, $459,185"
+     },
+     "new_development": null,
+     "sources": [
+      {
+       "url": "https://api.nsf.gov/services/v1/awards/2628482.json",
+       "outlet": "NSF Award API",
+       "pub_date": "2026-12-21",
+       "author": "National Science Foundation",
+       "primary_source": true
+      }
+     ],
+     "confidence": "medium",
+     "is_in_window": true,
+     "background_context": false,
+     "_from_scout": "science"
+    }
+   ]
+  },
+  {
+   "merged_id": "S2",
+   "tier": 1,
+   "lead_eligible": true,
+   "label": "BSEE SEMS proposed rule: operational technology cybersecurity risk assessment, Alaska OCS",
+   "beats": [
+    "field",
+    "maritime"
+   ],
+   "versions": [
+    {
+     "story_title": "Interior proposes making offshore oil operators assess cyber risk to the software that runs their platforms, Arctic OCS audits included",
+     "summary_2_sentences": "A December 22nd proposed rule (FR Doc. 2026-26076, docket MMA-2026-0174, RIN 1014-AA60, regulations.gov BSEE-2026-0331) rewrites the Subpart S Safety and Environmental Management Systems rules and would 'Require that Operators assess their OT cybersecurity risk', with the integrity program covering 'all assets and processes (including OT hardware and software)'. It asks for comment on a possible cybersecurity incident reporting requirement and keeps the separate audit regime 'For exploratory drilling operations taking place on the Arctic OCS'; comments are due February 22nd, 2027.",
+     "why_it_matters_to_alaskans": "Federal Beaufort and Chukchi drilling and any Alaska OCS producer fall under Subpart S, so the software that monitors and controls those facilities would come under formal risk assessment. The rule also records MMA's consultation with ANCSA corporations. The Alaska tie is regulatory rather than a named Alaska project, so this one is weaker than the other two.",
+     "the_numbers": [
+      {
+       "value": "64",
+       "what": "active OCS drilling and production operators affected",
+       "source_url": "https://www.federalregister.gov/documents/full_text/text/2026/12/22/2026-26076.txt"
+      },
+      {
+       "value": "$8,263,110",
+       "what": "10-year undiscounted cost ($826,311 a year; about $10,845 per company per year)",
+       "source_url": "https://www.federalregister.gov/documents/full_text/text/2026/12/22/2026-26076.txt"
+      },
+      {
+       "value": "4,271 hours",
+       "what": "annual paperwork burden, of which 3,482 is additional risk assessments",
+       "source_url": "https://www.federalregister.gov/documents/full_text/text/2026/12/22/2026-26076.txt"
+      },
+      {
+       "value": "27% / 50%",
+       "what": "share of active drilling rigs with a SEMS audit in the past three years / share never audited (as of early 2023)",
+       "source_url": "https://www.federalregister.gov/documents/full_text/text/2026/12/22/2026-26076.txt"
+      },
+      {
+       "value": "February 22nd, 2027",
+       "what": "comment deadline",
+       "source_url": "https://www.federalregister.gov/documents/full_text/text/2026/12/22/2026-26076.txt"
+      }
+     ],
+     "visual_potential": "A platform cross-section with the OT layer (sensors, controllers, software) lit as the newly covered asset class. Bar of 27% audited vs 50% never audited. Map of the Arctic OCS planning areas the Arctic audit clause reaches.",
+     "primary_event": {
+      "kind": "notice",
+      "date": "2026-12-22",
+      "url": "https://www.federalregister.gov/documents/full_text/text/2026/12/22/2026-26076.txt",
+      "what": "Proposed rule FR Doc. 2026-26076 published: SEMS revisions requiring operational technology cybersecurity risk assessment on the OCS, comments due February 22nd, 2027"
+     },
+     "new_development": null,
+     "sources": [
+      {
+       "url": "https://www.federalregister.gov/documents/full_text/text/2026/12/22/2026-26076.txt",
+       "outlet": "Federal Register (Interior: BSEE / Marine Minerals Administration)",
+       "pub_date": "2026-12-22",
+       "author": "Department of the Interior",
+       "primary_source": true
+      }
+     ],
+     "confidence": "medium",
+     "is_in_window": true,
+     "background_context": false,
+     "_from_scout": "field"
+    },
+    {
+     "story_title": "Federal offshore safety rule would make operators assess cybersecurity risk to the machines that run their platforms, including on the Arctic OCS",
+     "summary_2_sentences": "A proposed rule published December 22nd (FR Doc. 2026-26076, RIN 1014-AA60, docket MMA-2026-0174, searchable as BSEE-2026-0331) would revise the offshore Safety and Environmental Management Systems rules (30 CFR 250 Subpart S): operators would have to 'assess their OT cybersecurity risk' and 'develop, implement, and routinely exercise response procedures for potential cyberattacks.' It names about 64 active OCS drilling and production operators, estimates $8,263,110 in undiscounted costs for 2027 to 2036 (about $10,845 more a year per company), carries a separate audit clause for 'exploratory drilling operations taking place on the Arctic OCS', and takes comments to February 22nd, 2027.",
+     "why_it_matters_to_alaskans": "Federal offshore drilling off Alaska (Beaufort and Chukchi exploration) falls under these rules, and the proposal treats a cyberattack on operational technology as a safety risk the operator has to plan and drill for. The Alaska link is thin, though: the text names Alaska only for ANCSA corporation consultation and the Arctic OCS only in the audit clause.",
+     "the_numbers": [
+      {
+       "value": "about 64",
+       "what": "active OCS drilling and production operators",
+       "source_url": "https://www.federalregister.gov/documents/full_text/text/2026/12/22/2026-26076.txt"
+      },
+      {
+       "value": "$8,263,110",
+       "what": "total undiscounted cost, 2027 to 2036 (2025 dollars)",
+       "source_url": "https://www.federalregister.gov/documents/full_text/text/2026/12/22/2026-26076.txt"
+      },
+      {
+       "value": "$10,845",
+       "what": "estimated added average compliance cost per company per year",
+       "source_url": "https://www.federalregister.gov/documents/full_text/text/2026/12/22/2026-26076.txt"
+      },
+      {
+       "value": "4,271",
+       "what": "estimated annual burden hours",
+       "source_url": "https://www.federalregister.gov/documents/full_text/text/2026/12/22/2026-26076.txt"
+      },
+      {
+       "value": "15%",
+       "what": "minimum share of each type of operation an audit must cover",
+       "source_url": "https://www.federalregister.gov/documents/full_text/text/2026/12/22/2026-26076.txt"
+      },
+      {
+       "value": "February 22nd, 2027",
+       "what": "comment deadline",
+       "source_url": "https://www.federalregister.gov/documents/full_text/text/2026/12/22/2026-26076.txt"
+      }
+     ],
+     "visual_potential": "A layered platform diagram (physical plant, operational technology, IT) with the cyber line cutting across it; a $8.26M bar split into ten annual slices; Alaska OCS planning areas on a map.",
+     "primary_event": {
+      "kind": "notice",
+      "date": "2026-12-22",
+      "url": "https://www.federalregister.gov/documents/full_text/text/2026/12/22/2026-26076.txt",
+      "what": "Proposed rule revising offshore SEMS regulations to require OT cybersecurity risk assessment and cyberattack response procedures, published in the Federal Register"
+     },
+     "new_development": null,
+     "sources": [
+      {
+       "url": "https://www.federalregister.gov/documents/full_text/text/2026/12/22/2026-26076.txt",
+       "outlet": "Federal Register",
+       "pub_date": "2026-12-22",
+       "author": "Marine Minerals Administration / BSEE (Interior)",
+       "primary_source": true
+      }
+     ],
+     "confidence": "low",
+     "is_in_window": true,
+     "background_context": false,
+     "_from_scout": "maritime"
+    }
+   ]
+  },
+  {
+   "merged_id": "S3",
+   "tier": 2,
+   "lead_eligible": false,
+   "label": "UPDATE of No.123: Petersburg data center permit moratorium adopted on final reading",
+   "beats": [
+    "community",
+    "field",
+    "policy",
+    "power"
+   ],
+   "versions": [
+    {
+     "story_title": "UPDATE of No.123: Petersburg adopts its data center permit freeze on final reading. It runs to September 30th, 2027, and it now also covers AI computing",
+     "summary_2_sentences": "At its December 14th regular meeting, the Petersburg Borough Assembly took up Ordinance #2026-24A for final reading as item 14.A. The ordinance stops Borough permits and development approvals for any new or expanded data center, including applications already pending, and expires at 11:59 p.m. on September 30th, 2027. CoastAlaska (December 15th on KFSK, republished by KTOO December 21st) reports that the Assembly approved it on December 14th. Twelve days earlier, on December 2nd, the Southeast Alaska Power Agency (SEAPA) board voted unanimously not to sell power directly to the developer of the town's 2 MW waterfront data center.",
+     "why_it_matters_to_alaskans": "A Southeast hydro town has written a definition of 'data center' into law that names 'artificial intelligence computing', while its wholesale hydro supplier refused to serve the project directly. Fairbanks votes on its own moratorium January 14th, and the Legislature convenes January 19th.",
+     "the_numbers": [
+      {
+       "value": "September 30th, 2027",
+       "what": "moratorium expiry, 11:59 p.m. Alaska time (Sec. 6)",
+       "source_url": "https://petersburgak.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2031,plainText=true)"
+      },
+      {
+       "value": "June 21st, 2027",
+       "what": "deadline for the Sec. 4 review to return to the Assembly",
+       "source_url": "https://petersburgak.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2031,plainText=true)"
+      },
+      {
+       "value": "5-1, 7-0, 4-3",
+       "what": "earlier readings: first reading November 2nd, second reading as amended November 16th, second hearing on the amended version November 30th",
+       "source_url": "https://petersburgak.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2027,plainText=true)"
+      },
+      {
+       "value": "2 MW",
+       "what": "size of Mazzella Alaska LLC's data center at the former Ocean Beauty Seafoods site, per Tara Favilla in the November 30th minutes and per CoastAlaska",
+       "source_url": "https://www.ktoo.org/2026/12/21/southeast-alaska-hydropower-company-declines-sale-to-data-center-developer/"
+      },
+      {
+       "value": "5% a year",
+       "what": "SEAPA's year-over-year energy demand growth, per CEO Robert Siedman, cited when the board declined the direct sale on December 2nd",
+       "source_url": "https://www.kfsk.org/2026/12/15/southeast-alaska-hydropower-company-declines-sale-to-data-center-developer/"
+      },
+      {
+       "value": "3",
+       "what": "utilities SEAPA sells wholesale hydropower to (Ketchikan, Wrangell, Petersburg); its board said it won't sell outside them until it knows it can deliver",
+       "source_url": "https://www.kfsk.org/2026/12/15/southeast-alaska-hydropower-company-declines-sale-to-data-center-developer/"
+      }
+     ],
+     "visual_potential": "A vote ladder (5-1, 7-0, 4-3, then adoption) across four meeting dates, ending at a September 30th, 2027 sunset; a Southeast map of SEAPA's three-town hydro system with the Petersburg waterfront site marked; a 2 MW box beside SEAPA's 5% growth line.",
+     "primary_event": {
+      "kind": "vote",
+      "date": "2026-12-14",
+      "url": "https://petersburgak.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2027,plainText=true)",
+      "what": "Petersburg Borough Assembly, item 14.A: final reading of Ordinance #2026-24A, the temporary moratorium on Borough permits for data center development. CoastAlaska reports it was approved that day."
+     },
+     "new_development": null,
+     "sources": [
+      {
+       "url": "https://petersburgak.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2027,plainText=true)",
+       "outlet": "Petersburg Borough (CivicClerk), December 14th Assembly agenda",
+       "pub_date": "2026-12-14",
+       "author": "Petersburg Borough Clerk",
+       "primary_source": true
+      },
+      {
+       "url": "https://petersburgak.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2031,plainText=true)",
+       "outlet": "Petersburg Borough (CivicClerk), December 14th Assembly packet with the ordinance text and the November 30th minutes",
+       "pub_date": "2026-12-14",
+       "author": "Petersburg Borough Clerk",
+       "primary_source": true
+      },
+      {
+       "url": "https://www.kfsk.org/2026/12/15/southeast-alaska-hydropower-company-declines-sale-to-data-center-developer/",
+       "outlet": "KFSK / CoastAlaska",
+       "pub_date": "2026-12-15",
+       "author": "Angela Denning",
+       "primary_source": false
+      },
+      {
+       "url": "https://www.ktoo.org/2026/12/21/southeast-alaska-hydropower-company-declines-sale-to-data-center-developer/",
+       "outlet": "KTOO (CoastAlaska republication)",
+       "pub_date": "2026-12-21",
+       "author": "Angela Denning",
+       "primary_source": false
+      }
+     ],
+     "confidence": "high",
+     "is_in_window": true,
+     "background_context": false,
+     "_from_scout": "policy"
+    },
+    {
+     "story_title": "UPDATE of No.123: Petersburg adopts a 5-2 data center permit freeze through September 30th, 2027, and its own power agency says no surplus for sale",
+     "summary_2_sentences": "On December 14th the Petersburg Borough Assembly adopted Ordinance #2026-24A on final reading, 5-2. It bars Borough permits for any data center, grid-connected ones included, until 11:59 p.m. on September 30th, 2027, and orders a staff review due by June 21st, 2027. Earlier, on December 2nd, the Southeast Alaska Power Agency board voted against selling hydropower directly to the one live project, Mazzella Alaska LLC's planned 2 MW data center at the former Ocean Beauty cannery. SEAPA's CEO said no power is available for outside customers in the foreseeable future.",
+     "why_it_matters_to_alaskans": "This is the second Alaska borough with a data center moratorium actually in force, and it was adopted while a specific project waits. The freeze covers small on-grid facilities, not only hyperscale ones. Meanwhile Fairbanks's Ordinance 2026-42 waits for its January 14th hearing and the governor has floated a statewide moratorium, so Petersburg's adopted text is the first finished template.",
+     "the_numbers": [
+      {
+       "value": "5-2",
+       "what": "final vote on Dec 14 (yes: Valentine, Stanton Gregor, Newman, Martin, Meucci; no: Marsh, Mayor Lynn)",
+       "source_url": "https://www.kfsk.org/2026/12/18/petersburg-borough-assembly-adopts-temporary-data-center-moratorium/"
+      },
+      {
+       "value": "4-3",
+       "what": "failed motion to revert to the original, narrower off-grid-only version",
+       "source_url": "https://www.kfsk.org/2026/12/18/petersburg-borough-assembly-adopts-temporary-data-center-moratorium/"
+      },
+      {
+       "value": "5-1, 7-0, 4-3",
+       "what": "earlier votes: first reading Nov 2, second reading as amended Nov 16, Nov 30 vote (per the Dec 14 agenda)",
+       "source_url": "https://petersburgak.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2027,plainText=true)"
+      },
+      {
+       "value": "September 30th, 2027, 11:59 p.m.",
+       "what": "moratorium expiry unless extended by resolution or repealed",
+       "source_url": "https://petersburgak.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2031,plainText=true)"
+      },
+      {
+       "value": "June 21st, 2027",
+       "what": "deadline for the Section 4 review and recommendations",
+       "source_url": "https://petersburgak.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2031,plainText=true)"
+      },
+      {
+       "value": "2 MW",
+       "what": "existing grid feed at Mazzella Alaska's former cannery site, the only data center project in Petersburg",
+       "source_url": "https://www.kfsk.org/2026/12/18/petersburg-borough-assembly-adopts-temporary-data-center-moratorium/"
+      },
+      {
+       "value": "5%",
+       "what": "year-over-year growth in energy use reported by SEAPA CEO Robert Siedman",
+       "source_url": "https://www.ktoo.org/2026/12/21/southeast-alaska-hydropower-company-declines-sale-to-data-center-developer/"
+      },
+      {
+       "value": "$3,315,000",
+       "what": "electric utility revenue bonds for Scow Bay standby generation, on the same Dec 14 agenda (item 14B)",
+       "source_url": "https://petersburgak.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2027,plainText=true)"
+      }
+     ],
+     "visual_potential": "A vote timeline across five dates (Nov 2 5-1, Nov 16 7-0, Nov 30 4-3, Dec 14 failed reversion 4-3, Dec 14 final 5-2). A calendar bar running from Dec 14 to the June 21st, 2027 report and the Sept 30th, 2027 expiry. A Southeast map of SEAPA's three-town hydro network (Ketchikan, Wrangell, Petersburg) with the 2 MW cannery site shown as one dot.",
+     "primary_event": {
+      "kind": "vote",
+      "date": "2026-12-14",
+      "url": "https://petersburgak.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2027,plainText=true)",
+      "what": "Petersburg Borough Assembly final reading of Ordinance #2026-24A, temporary moratorium on Borough permits for data center development (agenda item 14A). Adopted 5-2 per KFSK and CoastAlaska."
+     },
+     "new_development": null,
+     "sources": [
+      {
+       "url": "https://petersburgak.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2027,plainText=true)",
+       "outlet": "Petersburg Borough, Dec 14 Assembly agenda (CivicClerk)",
+       "pub_date": "2026-12-10",
+       "author": "Petersburg Borough Clerk",
+       "primary_source": true
+      },
+      {
+       "url": "https://petersburgak.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2031,plainText=true)",
+       "outlet": "Petersburg Borough, Dec 14 Assembly packet with Ordinance 2026-24A text",
+       "pub_date": "2026-12-11",
+       "author": "Petersburg Borough Clerk",
+       "primary_source": true
+      },
+      {
+       "url": "https://www.kfsk.org/2026/12/18/petersburg-borough-assembly-adopts-temporary-data-center-moratorium/",
+       "outlet": "KFSK",
+       "pub_date": "2026-12-18",
+       "author": "Olivia Rose",
+       "primary_source": false
+      },
+      {
+       "url": "https://www.ktoo.org/2026/12/21/southeast-alaska-hydropower-company-declines-sale-to-data-center-developer/",
+       "outlet": "KTOO / CoastAlaska",
+       "pub_date": "2026-12-21",
+       "author": "Angela Denning",
+       "primary_source": false
+      }
+     ],
+     "confidence": "high",
+     "is_in_window": true,
+     "background_context": false,
+     "_from_scout": "power"
+    },
+    {
+     "story_title": "UPDATE of No.123: Petersburg adopts its data center permit moratorium on final reading, through next September",
+     "summary_2_sentences": "The Petersburg Borough Assembly's December 14th agenda put Ordinance #2026-24A, 'An Ordinance Establishing a Temporary Moratorium on Issuance of Borough Permits for Data Center Development', up for final reading after a 4 to 3 vote on November 30th, and CoastAlaska reports the Assembly approved it on December 14th, running through next September. The same agenda scheduled a town hall on data centers and an update on 'Large Scale Electrical User and Data Center Ordinances', while SEAPA (the wholesale hydro supplier to Ketchikan, Wrangell and Petersburg) had already declined to sell surplus power to Mazzella Alaska's planned 2 MW waterfront data center.",
+     "why_it_matters_to_alaskans": "It's the second Alaska borough after Fairbanks to freeze data center permits, and the first where the regional hydro wholesaler has said on the record that it has no surplus to sell an outside load. That makes it the test of whether small Southeast hydro towns can host AI compute at all.",
+     "the_numbers": [
+      {
+       "value": "4 to 3",
+       "what": "Assembly vote on the previous reading, November 30th, per the December 14th agenda",
+       "source_url": "https://petersburgak.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2027,plainText=true)"
+      },
+      {
+       "value": "about 9 months",
+       "what": "moratorium length, through next September (KTOO newscast calls it a nine-month pause)",
+       "source_url": "https://www.ktoo.org/2026/12/21/southeast-alaska-hydropower-company-declines-sale-to-data-center-developer/"
+      },
+      {
+       "value": "2 MW",
+       "what": "Mazzella Alaska LLC's planned data center at the former Ocean Beauty Seafoods property",
+       "source_url": "https://www.ktoo.org/2026/12/21/southeast-alaska-hydropower-company-declines-sale-to-data-center-developer/"
+      },
+      {
+       "value": "5%",
+       "what": "year-over-year energy growth SEAPA's CEO cited in declining an outside sale (December 2nd board)",
+       "source_url": "https://www.ktoo.org/2026/12/21/southeast-alaska-hydropower-company-declines-sale-to-data-center-developer/"
+      },
+      {
+       "value": "3",
+       "what": "utilities SEAPA is contractually bound to serve first: Ketchikan, Wrangell, Petersburg",
+       "source_url": "https://www.ktoo.org/2026/12/21/southeast-alaska-hydropower-company-declines-sale-to-data-center-developer/"
+      }
+     ],
+     "visual_potential": "Southeast map with SEAPA's three-town hydro grid and one 2 MW dot on Petersburg's waterfront. A vote ladder across the readings (4 to 3, then final). A calendar bar running from December 14th to September.",
+     "primary_event": {
+      "kind": "vote",
+      "date": "2026-12-14",
+      "url": "https://petersburgak.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2027,plainText=true)",
+      "what": "Petersburg Borough Assembly regular meeting, item 14A: Ordinance #2026-24A data center permit moratorium on final reading; adoption reported by CoastAlaska/KTOO"
+     },
+     "new_development": null,
+     "sources": [
+      {
+       "url": "https://petersburgak.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2027,plainText=true)",
+       "outlet": "Petersburg Borough (CivicClerk agenda)",
+       "pub_date": "2026-12-14",
+       "author": "Petersburg Borough Clerk",
+       "primary_source": true
+      },
+      {
+       "url": "https://www.ktoo.org/2026/12/21/southeast-alaska-hydropower-company-declines-sale-to-data-center-developer/",
+       "outlet": "KTOO / CoastAlaska",
+       "pub_date": "2026-12-21",
+       "author": "Angela Denning",
+       "primary_source": false
+      },
+      {
+       "url": "https://www.ktoo.org/2026/12/23/newscast-wednesday-dec-23-2026/",
+       "outlet": "KTOO",
+       "pub_date": "2026-12-23",
+       "author": "KTOO newsroom",
+       "primary_source": false
+      }
+     ],
+     "confidence": "medium",
+     "is_in_window": true,
+     "background_context": false,
+     "_from_scout": "field"
+    },
+    {
+     "story_title": "Petersburg makes its data center freeze final, 5 to 2, through September 30th, 2027 (UPDATE of No.123)",
+     "summary_2_sentences": "On December 14th the Petersburg Borough Assembly adopted Ordinance #2026-24A on final reading. It halts all Borough permits and development approvals for data centers, pending ones included, until September 30th, 2027. The ordinance got there through a 5-1 first reading on November 2nd, a 7-0 amended second reading on November 16th and a 4-3 second hearing on November 30th, and a final motion to go back to the narrower off-grid-only version failed 4-3. The only live project is Mazzella Alaska's small data center at the former Ocean Beauty Cannery, which its president described in November 30th testimony as a 2 megawatt facility.",
+     "why_it_matters_to_alaskans": "This is the first Alaska borough to put a data center permit freeze into force. Fairbanks only reintroduced its own moratorium (Ordinance 2026-42) on December 17th, for a January 14th hearing. The minuted testimony and the narrow votes show a small hydro town trading a 2 MW local project against grid caution, and the regional hydro supplier SEAPA had already declined on December 2nd to sell surplus power to outside customers.",
+     "the_numbers": [
+      {
+       "value": "5-2",
+       "what": "final adoption vote on December 14th (Mayor Bob Lynn and Donna Marsh opposed)",
+       "source_url": "https://www.kfsk.org/2026/12/18/petersburg-borough-assembly-adopts-temporary-data-center-moratorium/"
+      },
+      {
+       "value": "September 30th, 2027",
+       "what": "moratorium expiry unless the Assembly extends it by resolution or repeals it sooner",
+       "source_url": "https://petersburgak.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2027,plainText=true)"
+      },
+      {
+       "value": "5-1, 7-0, 4-3",
+       "what": "votes on first reading (November 2nd), amended second reading (November 16th) and second hearing (November 30th)",
+       "source_url": "https://petersburgak.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2027,plainText=true)"
+      },
+      {
+       "value": "4-3",
+       "what": "failed motion on December 14th to go back to the narrower off-grid version",
+       "source_url": "https://www.kfsk.org/2026/12/18/petersburg-borough-assembly-adopts-temporary-data-center-moratorium/"
+      },
+      {
+       "value": "2 MW",
+       "what": "Mazzella Alaska's planned cannery data center, using the site's existing grid feed",
+       "source_url": "https://www.kfsk.org/2026/12/15/southeast-alaska-hydropower-company-declines-sale-to-data-center-developer/"
+      },
+      {
+       "value": "5%",
+       "what": "year-over-year rise in energy use cited by SEAPA's CEO",
+       "source_url": "https://www.kfsk.org/2026/12/15/southeast-alaska-hydropower-company-declines-sale-to-data-center-developer/"
+      }
+     ],
+     "visual_potential": "A vote timeline from November 2nd to December 14th with five tallies (5-1, 7-0, 4-3, 4-3 failed, 5-2) and a bar running to September 30th, 2027. A Mitkof Island map with the single cannery site. A three-town SEAPA hydro network (Ketchikan, Wrangell, Petersburg) closed to outside buyers.",
+     "primary_event": {
+      "kind": "vote",
+      "date": "2026-12-14",
+      "url": "https://petersburgak.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2027,plainText=true)",
+      "what": "The Petersburg Borough Assembly adopted Ordinance #2026-24A (temporary moratorium on Borough permits for data center development) on final reading, item 14A of the December 14th regular meeting. The agenda (posted December 10th, CivicClerk event 882) carries the title, the expiry and the earlier votes. The 5-2 tally comes from KFSK because no minutes are posted yet."
+     },
+     "new_development": null,
+     "sources": [
+      {
+       "url": "https://petersburgak.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2027,plainText=true)",
+       "outlet": "Petersburg Borough (CivicClerk agenda, December 14th meeting)",
+       "pub_date": "2026-12-10",
+       "author": "Petersburg Borough Clerk",
+       "primary_source": true
+      },
+      {
+       "url": "https://petersburgak.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2031,plainText=true)",
+       "outlet": "Petersburg Borough (CivicClerk packet: ordinance text, November 30th minutes with testimony)",
+       "pub_date": "2026-12-11",
+       "author": "Petersburg Borough Clerk",
+       "primary_source": true
+      },
+      {
+       "url": "https://www.kfsk.org/2026/12/18/petersburg-borough-assembly-adopts-temporary-data-center-moratorium/",
+       "outlet": "KFSK",
+       "pub_date": "2026-12-18",
+       "author": "Olivia Rose",
+       "primary_source": false
+      },
+      {
+       "url": "https://www.kfsk.org/2026/12/14/final-vote-on-petersburg-data-center-moratorium-expected-today/",
+       "outlet": "KFSK",
+       "pub_date": "2026-12-14",
+       "author": "Taylor Heckart",
+       "primary_source": false
+      },
+      {
+       "url": "https://www.kfsk.org/2026/12/15/southeast-alaska-hydropower-company-declines-sale-to-data-center-developer/",
+       "outlet": "KFSK / CoastAlaska",
+       "pub_date": "2026-12-15",
+       "author": "Angela Denning",
+       "primary_source": false
+      }
+     ],
+     "confidence": "high",
+     "is_in_window": true,
+     "background_context": false,
+     "_from_scout": "community"
+    }
+   ]
+  },
+  {
+   "merged_id": "S4",
+   "tier": 2,
+   "lead_eligible": false,
+   "label": "UPDATE of No.125: FNSB Ordinance 2026-42 data center moratorium introduced, January 14th hearing",
+   "beats": [
+    "policy",
+    "power"
+   ],
+   "versions": [
+    {
+     "story_title": "UPDATE of No.125: Fairbanks puts Ordinance 2026-42, the large data center moratorium, up for introduction, with a public hearing January 14th",
+     "summary_2_sentences": "The Fairbanks North Star Borough Assembly's December 17th regular agenda lists Ordinance No. 2026-42, 'An Ordinance Establishing A Temporary Moratorium On Land Use Permits For Large Scale Data Centers' (sponsors Mayor Hopkins and Assemblymember Armstrong), as consent item 18.c. Under that item it would be introduced, referred to the Committee of the Whole on January 7th, 2027 and advanced to a public hearing on January 14th, 2027.",
+     "why_it_matters_to_alaskans": "This is the step that puts the Planning Commission's recommended moratorium in front of the Assembly for a final vote. That vote is set five days before the Legislature convenes, and it comes weeks after Petersburg adopted its own freeze.",
+     "the_numbers": [
+      {
+       "value": "January 14th, 2027",
+       "what": "public hearing date set by agenda item 18.c",
+       "source_url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13528,plainText=true)"
+      },
+      {
+       "value": "January 7th, 2027",
+       "what": "referral to the Committee of the Whole",
+       "source_url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13528,plainText=true)"
+      },
+      {
+       "value": "2",
+       "what": "Assemblymembers needed to pull an ordinance introduction off the consent agenda",
+       "source_url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13528,plainText=true)"
+      }
+     ],
+     "visual_potential": "A timeline from the October 22nd referral, through the November 10th Planning Commission vote and the December 17th introduction, to the January 14th hearing; shown beside Petersburg's December 14th adoption.",
+     "primary_event": {
+      "kind": "notice",
+      "date": "2026-12-17",
+      "url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13528,plainText=true)",
+      "what": "FNSB Assembly regular agenda item 18.c (consent): Ordinance 2026-42 introduced and advanced to a January 14th, 2027 public hearing"
+     },
+     "new_development": null,
+     "sources": [
+      {
+       "url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13528,plainText=true)",
+       "outlet": "Fairbanks North Star Borough (CivicClerk), December 17th Assembly agenda",
+       "pub_date": "2026-12-17",
+       "author": "FNSB Clerk",
+       "primary_source": true
+      },
+      {
+       "url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13545,plainText=true)",
+       "outlet": "FNSB December 17th Assembly packet (November 12th draft minutes refer to 'Ordinance No. 2026-42 regarding an AI Data Center Moratorium')",
+       "pub_date": "2026-12-17",
+       "author": "FNSB Clerk",
+       "primary_source": true
+      }
+     ],
+     "confidence": "low",
+     "is_in_window": true,
+     "background_context": false,
+     "_from_scout": "policy"
+    },
+    {
+     "story_title": "UPDATE of No.125 (weak): Fairbanks moratorium Ordinance 2026-42 introduced December 17th, sent to the January 7th committee and a January 14th hearing",
+     "summary_2_sentences": "The Fairbanks North Star Borough Assembly's December 17th agenda puts Ordinance No. 2026-42, 'An Ordinance Establishing A Temporary Moratorium On Land Use Permits For Large Scale Data Centers' (sponsors Mayor Hopkins and Assemblymember Armstrong), on the consent agenda as item 18.c. It is referred to the Committee of the Whole on January 7th, 2027 and advanced to a January 14th, 2027 public hearing. This is the formal introduction, but No.125 already had the January 14th date, and minutes confirming the consent vote aren't published yet.",
+     "why_it_matters_to_alaskans": "Alaska's biggest data center moratorium fight now has a fixed committee date and hearing date, set the same week Petersburg adopted its freeze. The material change from No.125 is thin: the referral to the January 7th Committee of the Whole.",
+     "the_numbers": [
+      {
+       "value": "18.c",
+       "what": "consent agenda item number at the Dec 17 Regular Assembly Meeting",
+       "source_url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13528,plainText=true)"
+      },
+      {
+       "value": "January 7th, 2027",
+       "what": "Committee of the Whole referral",
+       "source_url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13528,plainText=true)"
+      },
+      {
+       "value": "January 14th, 2027",
+       "what": "public hearing date",
+       "source_url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13528,plainText=true)"
+      }
+     ],
+     "visual_potential": "A side-by-side timeline of Petersburg (adopted Dec 14) and Fairbanks (introduced Dec 17, hearing Jan 14), drawn as two moratorium clocks.",
+     "primary_event": {
+      "kind": "notice",
+      "date": "2026-12-17",
+      "url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13528,plainText=true)",
+      "what": "FNSB Assembly agenda item 18.c introduces Ordinance 2026-42 and sets the Jan 7 Committee of the Whole and the Jan 14 public hearing. The consent vote is not yet confirmed by minutes."
+     },
+     "new_development": null,
+     "sources": [
+      {
+       "url": "https://fnsb.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=13528,plainText=true)",
+       "outlet": "Fairbanks North Star Borough, Dec 17 Assembly agenda (CivicClerk)",
+       "pub_date": "2026-12-17",
+       "author": "FNSB Clerk",
+       "primary_source": true
+      },
+      {
+       "url": "https://fnsb.api.civicclerk.com/v1/Events?$filter=startDateTime%20ge%202026-12-08&$orderby=startDateTime",
+       "outlet": "FNSB CivicClerk events API",
+       "pub_date": "2026-12-27",
+       "author": "FNSB Clerk",
+       "primary_source": true
+      }
+     ],
+     "confidence": "low",
+     "is_in_window": true,
+     "background_context": false,
+     "_from_scout": "power"
+    }
+   ]
+  },
+  {
+   "merged_id": "S5",
+   "tier": 2,
+   "lead_eligible": false,
+   "label": "FY2027 NDAA fails in the Senate, Arctic autonomous sensing funds",
+   "beats": [
+    "field"
+   ],
+   "versions": [
+    {
+     "story_title": "The FY2027 NDAA died in the Senate 56 to 42, and with it $15 million for autonomous sensing in the Arctic",
+     "summary_2_sentences": "At 3:17 AM on December 20th the Senate rejected cloture on the motion to proceed to S. 4784, the FY2027 National Defense Authorization Act, 56 yea to 42 nay against a three-fifths requirement, with Murkowski and Sullivan both voting yea (roll call 340). Sullivan's December 22nd release says the bill 'has passed Congress every year for the past 65 years' and did not this cycle, which strands the committee bill's Alaska autonomy lines, including '$15 million for resilient autonomous sensing in the Arctic' and '$10 million for autonomy within the Golden Dome missile defense system, which will include projects in Alaska.'",
+     "why_it_matters_to_alaskans": "Alaska hosts the Army's Arctic drone units, the Clear and Eielson missile defense radars and much of the planned Golden Dome footprint, so a lapsed authorization leaves Arctic autonomy and sensor money unauthorized going into a new Congress. Sullivan's own release called the bill's Alaska authorizations 'the biggest annual buildup of the military in Alaska's history.'",
+     "the_numbers": [
+      {
+       "value": "56 to 42",
+       "what": "cloture vote on the motion to proceed to S. 4784, rejected (3/5 required), 2 not voting, December 20th, 3:17 AM",
+       "source_url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00340.htm"
+      },
+      {
+       "value": "$15 million",
+       "what": "'resilient autonomous sensing in the Arctic' in the committee-passed FY2027 NDAA, per Sullivan's June 23rd release",
+       "source_url": "https://www.sullivan.senate.gov/newsroom/press-releases/sullivan-secures-56-provisions-historic-26-billion-for-alaska-in-fy-2027-defense-authorization"
+      },
+      {
+       "value": "$10 million",
+       "what": "'autonomy within the Golden Dome missile defense system, which will include projects in Alaska'",
+       "source_url": "https://www.sullivan.senate.gov/newsroom/press-releases/sullivan-secures-56-provisions-historic-26-billion-for-alaska-in-fy-2027-defense-authorization"
+      },
+      {
+       "value": "65 years",
+       "what": "consecutive years the NDAA had passed Congress, per Sullivan's December 22nd release",
+       "source_url": "https://www.sullivan.senate.gov/newsroom/press-releases/sullivan-runs-through-the-tape-delivers-historic-victories-for-alaska-in-final-weeks/"
+      },
+      {
+       "value": "50 to 46",
+       "what": "the earlier failed cloture vote on S. 4784, roll call 195, July 14th",
+       "source_url": "https://www.senate.gov/legislative/LIS/roll_call_lists/vote_menu_119_2.htm"
+      },
+      {
+       "value": "56 provisions, $2.6 billion",
+       "what": "Alaska provisions and Alaska military construction in the committee bill, per the June 23rd release's title and text (not re-verified line by line)",
+       "source_url": "https://www.sullivan.senate.gov/newsroom/press-releases/sullivan-secures-56-provisions-historic-26-billion-for-alaska-in-fy-2027-defense-authorization"
+      }
+     ],
+     "visual_potential": "Timeline: 65 ticks for 65 years of passage, then a break at December 20th. A vote bar from 56 to 42 against a 60-vote line. Alaska map with the $15M and $10M autonomy lines pinned to the Interior radar and drone sites (labels from the gazetteer).",
+     "primary_event": {
+      "kind": "vote",
+      "date": "2026-12-20",
+      "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00340.htm",
+      "what": "Senate roll call 340: cloture on the motion to proceed to S. 4784 (FY2027 NDAA), upon reconsideration, rejected 56 to 42 with three-fifths required; Murkowski yea, Sullivan yea"
+     },
+     "new_development": null,
+     "sources": [
+      {
+       "url": "https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00340.htm",
+       "outlet": "U.S. Senate",
+       "pub_date": "2026-12-20",
+       "author": "Senate Legislative Information System",
+       "primary_source": true
+      },
+      {
+       "url": "https://www.senate.gov/legislative/LIS/roll_call_lists/vote_menu_119_2.htm",
+       "outlet": "U.S. Senate",
+       "pub_date": "2026-12-20",
+       "author": "Senate Legislative Information System",
+       "primary_source": true
+      },
+      {
+       "url": "https://www.sullivan.senate.gov/newsroom/press-releases/sullivan-runs-through-the-tape-delivers-historic-victories-for-alaska-in-final-weeks/",
+       "outlet": "Office of Sen. Dan Sullivan",
+       "pub_date": "2026-12-22",
+       "author": "Sullivan press office",
+       "primary_source": true
+      },
+      {
+       "url": "https://www.sullivan.senate.gov/newsroom/press-releases/sullivan-secures-56-provisions-historic-26-billion-for-alaska-in-fy-2027-defense-authorization",
+       "outlet": "Office of Sen. Dan Sullivan",
+       "pub_date": "2026-06-23",
+       "author": "Sullivan press office",
+       "primary_source": true
+      }
+     ],
+     "confidence": "high",
+     "is_in_window": true,
+     "background_context": false,
+     "_from_scout": "field"
+    }
+   ]
+  },
+  {
+   "merged_id": "S6",
+   "tier": 2,
+   "lead_eligible": false,
+   "label": "AOOS Alaska Marine Heatwave Tracker December 18th reading",
+   "beats": [
+    "maritime",
+    "science"
+   ],
+   "versions": [
+    {
+     "story_title": "Alaska's new Marine Heatwave Tracker posts its December 18th reading: no active marine heatwave in Alaska waters",
+     "summary_2_sentences": "The Alaska Ocean Observing System's Marine Heatwave Tracker, built with UAF's ACCAP, NOAA PMEL and the Alaska Fisheries Science Center, posted a December 18th status of no active marine heatwave conditions, with a map for December 12th to 18th: Eastern Gulf above normal, Western Gulf near normal, Southern Bering and Aleutians below normal. The page pulls together satellite SST products (NOAA OISST v2.1, Coral Reef Watch 5 km, AFSC dashboard from 1985) and forecast models (NMME, PSL experimental, GFDL MOM6 in development), while El Nino sits at 'Very Strong' with an August to October index second only to 1997 since 1950.",
+     "why_it_matters_to_alaskans": "Earlier marine heatwaves caused seabird die-offs and fishery collapses, including Gulf cod, and this is now one public page for fishermen and managers going into a Super El Nino winter. Note: the page launched December 7th (outside the window). The in-window event is the December 18th data release, and the AI link is data and model products, not ML.",
+     "the_numbers": [
+      {
+       "value": "December 12th to 18th",
+       "what": "week covered by the latest map, posted December 18th",
+       "source_url": "https://aoos.org/data-hub/data-products-and-portals/alaska-marine-heatwave-tracker/"
+      },
+      {
+       "value": "5 regions",
+       "what": "N. Bering near-to-below, S. Bering below, Aleutians below, W. Gulf near, E. Gulf above normal",
+       "source_url": "https://aoos.org/data-hub/data-products-and-portals/alaska-marine-heatwave-tracker/"
+      },
+      {
+       "value": "90th percentile for 5+ days",
+       "what": "Hobday 2016 marine heatwave definition most sources use",
+       "source_url": "https://aoos.org/data-hub/data-products-and-portals/alaska-marine-heatwave-tracker/"
+      },
+      {
+       "value": "2nd highest since 1950",
+       "what": "El Nino August to October index, behind 1997",
+       "source_url": "https://aoos.org/data-hub/data-products-and-portals/alaska-marine-heatwave-tracker/"
+      }
+     ],
+     "visual_potential": "geography: Alaska's seas as five tinted regions (warm east Gulf, cool Bering); a weekly anomaly strip as the tracker updates",
+     "primary_event": {
+      "kind": "release",
+      "date": "2026-12-18",
+      "url": "https://aoos.org/data-hub/data-products-and-portals/alaska-marine-heatwave-tracker/",
+      "what": "AOOS tracker posts its December 18th status: no active marine heatwave conditions, map for December 12th to 18th"
+     },
+     "new_development": null,
+     "sources": [
+      {
+       "url": "https://aoos.org/data-hub/data-products-and-portals/alaska-marine-heatwave-tracker/",
+       "outlet": "Alaska Ocean Observing System",
+       "pub_date": "2026-12-18",
+       "author": "AOOS",
+       "primary_source": true
+      },
+      {
+       "url": "https://aoos.org/new-webpage-brings-together-alaska-marine-heatwave-resources/",
+       "outlet": "Alaska Ocean Observing System",
+       "pub_date": "2026-12-07",
+       "author": "AOOS",
+       "primary_source": true
+      }
+     ],
+     "confidence": "medium",
+     "is_in_window": true,
+     "background_context": false,
+     "_from_scout": "science"
+    },
+    {
+     "story_title": "BACKGROUND: AOOS Alaska Marine Heatwave Tracker page (December 7th)",
+     "summary_2_sentences": "On December 7th AOOS launched a Marine Heatwave Tracker page that gathers existing sea surface temperature tools and data, built with UAF's ACCAP, NOAA PMEL and the Alaska Fisheries Science Center. AOOS calls it 'a collection of existing resources rather than an official forecast or advisory'; the Alaska Beacon covered it on December 22nd and 23rd.",
+     "why_it_matters_to_alaskans": "Marine heatwaves have closed Pacific cod and snow crab fisheries. The page is a data aggregator, not a model, and its December 7th launch falls outside the window.",
+     "the_numbers": [
+      {
+       "value": "Nov. 27 to Dec. 3, 2026",
+       "what": "week shown on the launch map of SST departure from normal",
+       "source_url": "https://aoos.org/new-webpage-brings-together-alaska-marine-heatwave-resources/"
+      }
+     ],
+     "visual_potential": "A weekly SST-anomaly tile grid over the Bering Sea and Gulf of Alaska.",
+     "primary_event": null,
+     "new_development": null,
+     "sources": [
+      {
+       "url": "https://aoos.org/new-webpage-brings-together-alaska-marine-heatwave-resources/",
+       "outlet": "Alaska Ocean Observing System",
+       "pub_date": "2026-12-07",
+       "author": "not listed",
+       "primary_source": true
+      }
+     ],
+     "confidence": "high",
+     "is_in_window": false,
+     "background_context": true,
+     "_from_scout": "maritime"
+    }
+   ]
+  },
+  {
+   "merged_id": "S7",
+   "tier": 3,
+   "lead_eligible": false,
+   "label": "AOOS Ocean Technology Day: Anchorage students, glider, ROVs, IFCB",
+   "beats": [
+    "maritime",
+    "science"
+   ],
+   "versions": [
+    {
+     "story_title": "AOOS puts about 90 Anchorage high schoolers on an ocean glider, mini ROVs and an Imaging FlowCytobot",
+     "summary_2_sentences": "On December 16th the Alaska Ocean Observing System posted that it had run its second annual Ocean Technology Day at the Bartlett High School pool, with about 90 students from Bartlett, Eagle River and West high schools. Students practiced deploying and recovering an autonomous underwater glider, piloted mini remotely operated vehicles to pick up simulated ocean trash, and worked with hydrophones, Imaging FlowCytobots, drifters, wave buoys and a mock mooring with an acoustic release.",
+     "why_it_matters_to_alaskans": "The robots and sensors behind Alaska's ocean observing network (gliders, IFCBs that watch for harmful algal blooms, moorings) were put in the hands of Anchorage students, with UAF's Seward Marine Center, the Prince William Sound Science Center and a private survey firm as partners. It's a small workforce item: no dollars and no deployment.",
+     "the_numbers": [
+      {
+       "value": "about 90",
+       "what": "students who took part",
+       "source_url": "https://aoos.org/students-get-hands-on-with-ocean-tech/"
+      },
+      {
+       "value": "3",
+       "what": "Anchorage-area high schools (Bartlett, Eagle River, West)",
+       "source_url": "https://aoos.org/students-get-hands-on-with-ocean-tech/"
+      },
+      {
+       "value": "2nd",
+       "what": "annual Ocean Technology Day",
+       "source_url": "https://aoos.org/students-get-hands-on-with-ocean-tech/"
+      }
+     ],
+     "visual_potential": "A pool cross-section with each instrument at its working depth (glider dive profile, ROV, mooring with acoustic release, surface drifter and wave buoy), then the same kit placed on an Alaska coast map where AOOS actually runs it.",
+     "primary_event": {
+      "kind": "publication",
+      "date": "2026-12-16",
+      "url": "https://aoos.org/students-get-hands-on-with-ocean-tech/",
+      "what": "AOOS posts its account of the second annual Ocean Technology Day at Bartlett High School, Anchorage"
+     },
+     "new_development": null,
+     "sources": [
+      {
+       "url": "https://aoos.org/students-get-hands-on-with-ocean-tech/",
+       "outlet": "Alaska Ocean Observing System",
+       "pub_date": "2026-12-16",
+       "author": "not listed",
+       "primary_source": true
+      }
+     ],
+     "confidence": "medium",
+     "is_in_window": true,
+     "background_context": false,
+     "_from_scout": "maritime"
+    },
+    {
+     "story_title": "About 90 Anchorage high schoolers pilot ROVs and deploy an autonomous ocean glider at AOOS Ocean Technology Day",
+     "summary_2_sentences": "AOOS's second annual Ocean Technology Day, posted December 16th, put about 90 students from Bartlett, Eagle River and West high schools in the Bartlett pool. Every student piloted a mini ROV (Prince William Sound Science Center) and practiced deploying and recovering a UAF autonomous underwater glider that sends ocean data in near real time, alongside Imaging FlowCytobots for harmful algal blooms, drifters, wave buoys and a mock mooring.",
+     "why_it_matters_to_alaskans": "It is a pipeline into the ocean-robotics workforce Alaska's ocean observing network relies on (gliders, ROVs, automated plankton imagers). It's a light story: the event date isn't stated, only the December 16th post date.",
+     "the_numbers": [
+      {
+       "value": "about 90",
+       "what": "students from 3 Anchorage-area high schools",
+       "source_url": "https://aoos.org/students-get-hands-on-with-ocean-tech/"
+      },
+      {
+       "value": "2nd annual",
+       "what": "Ocean Technology Day",
+       "source_url": "https://aoos.org/students-get-hands-on-with-ocean-tech/"
+      }
+     ],
+     "visual_potential": "a pool cross-section with a glider, an ROV and a mooring; stations as a loop",
+     "primary_event": {
+      "kind": "publication",
+      "date": "2026-12-16",
+      "url": "https://aoos.org/students-get-hands-on-with-ocean-tech/",
+      "what": "AOOS posts its account of the second annual Ocean Technology Day (event date not stated; on or before December 16th)"
+     },
+     "new_development": null,
+     "sources": [
+      {
+       "url": "https://aoos.org/students-get-hands-on-with-ocean-tech/",
+       "outlet": "Alaska Ocean Observing System",
+       "pub_date": "2026-12-16",
+       "author": "AOOS (no byline)",
+       "primary_source": true
+      }
+     ],
+     "confidence": "low",
+     "is_in_window": true,
+     "background_context": false,
+     "_from_scout": "science"
+    }
+   ]
+  },
+  {
+   "merged_id": "S8",
+   "tier": 3,
+   "lead_eligible": false,
+   "label": "UAA spatial model links Pacific sleeper sharks to juvenile Steller sea lion deaths",
+   "beats": [
+    "science"
+   ],
+   "versions": [
+    {
+     "story_title": "A UAA spatial model puts Pacific sleeper sharks where 18 juvenile Steller sea lions died",
+     "summary_2_sentences": "UAA News (December 14th, Keenan James Britt) reports on graduate Lizi Byrd's thesis, defended in November. It built a spatial distribution model of Pacific sleeper sharks in the Gulf of Alaska from observations, pop-up satellite tags and acoustic soundings from 2018 to 2025, and found it overlapped 18 documented juvenile Steller sea lion predations where the sea lions' tags cooled after death as if swallowed by a cold-blooded animal.",
+     "why_it_matters_to_alaskans": "The western Steller sea lion population is endangered, and the model may help reduce bycatch of a shark fishermen often catch but know little about. The AI link is weak (a statistical model and sensor tags), and the underlying thesis predates the window.",
+     "the_numbers": [
+      {
+       "value": "18",
+       "what": "documented juvenile Steller sea lion predation cases overlapping shark distribution",
+       "source_url": "https://www.uaa.alaska.edu/news/archive/2026/12/cold-blooded-suspect.cshtml"
+      },
+      {
+       "value": "2018 to 2025",
+       "what": "years of tag, observation and acoustic data",
+       "source_url": "https://www.uaa.alaska.edu/news/archive/2026/12/cold-blooded-suspect.cshtml"
+      }
+     ],
+     "visual_potential": "a Gulf of Alaska and Prince William Sound map with a shark-habitat heat layer and 18 dots; a temperature trace dropping after death",
+     "primary_event": {
+      "kind": "publication",
+      "date": "2026-12-14",
+      "url": "https://www.uaa.alaska.edu/news/archive/2026/12/cold-blooded-suspect.cshtml",
+      "what": "UAA publishes the findings of a November-defended thesis on sleeper shark distribution and sea lion predation"
+     },
+     "new_development": null,
+     "sources": [
+      {
+       "url": "https://www.uaa.alaska.edu/news/archive/2026/12/cold-blooded-suspect.cshtml",
+       "outlet": "UAA News",
+       "pub_date": "2026-12-14",
+       "author": "Keenan James Britt",
+       "primary_source": true
+      }
+     ],
+     "confidence": "low",
+     "is_in_window": true,
+     "background_context": false,
+     "_from_scout": "science"
+    }
+   ]
+  },
+  {
+   "merged_id": "S9",
+   "tier": 3,
+   "lead_eligible": false,
+   "label": "UPDATE of No.126: AIDEA board resolution G26-18 moves ANWR seismic to winter 2027-2028",
+   "beats": [
+    "community"
+   ],
+   "versions": [
+    {
+     "story_title": "AIDEA's new board pushes the ANWR seismic survey to winter 2027-2028 (UPDATE of No.126 and No.99; the AI link is thin)",
+     "summary_2_sentences": "On December 15th the AIDEA board, all of it appointed by Governor Kreiss-Tomkins after his December 7th inauguration, voted unanimously for Resolution G26-18. It postpones the 1002 Area seismic survey to the winter of 2027-2028, 'after all permitting can be completed'. State and federal permits, including the polar bear harassment authorization covered in No.126, were not expected before mid-January, and AIDEA owes its contractor ASRC an undisclosed penalty for the delay.",
+     "why_it_matters_to_alaskans": "This is the material new development on No.126, where FWS proposed an incidental harassment authorization built on a modeled estimate of polar bear dens (2 to 16, 8 expected). That den model and its aerial infrared surveys will not be used this winter. The data angle is AIDEA's plan to keep the roughly 550 square miles of survey data private and sell it, instead of releasing it as Alaska oil and gas data normally is. Kaktovik had urged the board to go ahead.",
+     "the_numbers": [
+      {
+       "value": "about 550 square miles",
+       "what": "survey area across nine federal tracts the state leases",
+       "source_url": "https://www.ktoo.org/2026/12/17/no-oil-survey-in-arctic-national-wildlife-refuge-this-winter-alaska-corporations-board-says/"
+      },
+      {
+       "value": "winter 2027-2028",
+       "what": "new survey timing under Resolution G26-18",
+       "source_url": "https://www.ktoo.org/2026/12/17/no-oil-survey-in-arctic-national-wildlife-refuge-this-winter-alaska-corporations-board-says/"
+      },
+      {
+       "value": "mid-January",
+       "what": "earliest expected permit approval, about halfway through the winter field season",
+       "source_url": "https://www.ktoo.org/2026/12/17/no-oil-survey-in-arctic-national-wildlife-refuge-this-winter-alaska-corporations-board-says/"
+      },
+      {
+       "value": "1",
+       "what": "exploratory wells drilled in the refuge since it was created",
+       "source_url": "https://www.ktoo.org/2026/12/17/no-oil-survey-in-arctic-national-wildlife-refuge-this-winter-alaska-corporations-board-says/"
+      }
+     ],
+     "visual_potential": "A Coastal Plain map with the nine leased tracts (about 550 square miles) and Kaktovik. A season calendar showing the permit date (mid-January) landing in the middle of the winter field window, with the survey moved one winter later.",
+     "primary_event": {
+      "kind": "vote",
+      "date": "2026-12-15",
+      "url": "https://www.documentcloud.org/documents/28997922-6-g-resolution-g26-18-anwr-aces-contract-and-permitting-12152026/",
+      "what": "The AIDEA board unanimously adopted Resolution G26-18 (ANWR ACES contract and permitting), postponing the seismic survey to winter 2027-2028. The resolution itself could not be read (DocumentCloud answered 403). The date, number and vote come from the Alaska Beacon report by James Brooks, republished by KTOO, which links this document."
+     },
+     "new_development": null,
+     "sources": [
+      {
+       "url": "https://www.ktoo.org/2026/12/17/no-oil-survey-in-arctic-national-wildlife-refuge-this-winter-alaska-corporations-board-says/",
+       "outlet": "Alaska Beacon via KTOO",
+       "pub_date": "2026-12-17",
+       "author": "James Brooks",
+       "primary_source": false
+      }
+     ],
+     "confidence": "medium",
+     "is_in_window": true,
+     "background_context": false,
+     "_from_scout": "community"
+    }
+   ]
+  }
+ ],
+ "excluded": [
+  {
+   "from_scout": "maritime",
+   "story_title": "BACKGROUND: Saildrone Voyager's three-month NOAA Arctic mission out of Dutch Harbor",
+   "reason": "background or outside the 14 day window, no dated primary event in window; do not check"
+  },
+  {
+   "from_scout": "science",
+   "story_title": "BACKGROUND: Small seismic arrays could speed early warning for Alaska's offshore quakes (The Seismic Record, Quigley and West)",
+   "reason": "background or outside the 14 day window, no dated primary event in window; do not check"
+  },
+  {
+   "from_scout": "power",
+   "story_title": "Background: Governor names a 13-member Energy Working Group (December 16th), with no data center or AI group",
+   "reason": "background or outside the 14 day window, no dated primary event in window; do not check"
+  },
+  {
+   "from_scout": "community",
+   "story_title": "Workforce 2100: AI could take over the work of 15.9% of Juneau jobs by 2035 (BACKGROUND, before the window)",
+   "reason": "background or outside the 14 day window, no dated primary event in window; do not check"
+  }
+ ]
+}

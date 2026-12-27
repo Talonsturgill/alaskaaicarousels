@@ -6,3 +6,24 @@
 - Written: plan.md (top 5 instincts, variety constraints, dials 3/4/1, seasonal notes, trend block, standing weakness = artwork craft: argued rendering mode per dossier, 160 px silhouette test, thirds mass plan vs top-loading, calm zone under text), run_state.json (wake done, model_note), WORKLOG.md.
 - Holiday lull: Sat 26th and Sun 27th carry no state/federal releases; lead freshness window starts 2026-12-21. Lead should carry a real AI/data/computing stake.
 - RETRO ITEM: main session configured by the trigger as claude-opus-5-6, not locked claude-opus-5-5; owner told, no setting changed. Weekly machine pass not due (last 12-24). Next: Phase 1.
+
+## Phase 1 (craft refresh): DONE
+- 3 web searches. Appended dated entry "2026-12-26 (No.145, craft refresh)" to knowledge/FIELD_NOTES.md (3 bullets): argue the rendering mode and name the hero's depth move if flat; density 4 via small multiples (4 to 6 panels, grey context, takeaway title, no legend); LinkedIn nothing new.
+- Committed by path (FIELD_NOTES.md only). run_state craft_refresh done; checkpoint saved. run_cost phase 1 marked. No doctrine files touched.
+## Phase 2 (research sweep), step 1 to the scout spawn: SPAWN
+- run_cost phase 2 marked. Brief inputs captured verbatim in out/2026-12-26/p2/ (covered.txt, recent.txt, feeds_<beat>.txt, coverage_leads.txt).
+- Six scout briefs written: out/2026-12-26/briefs/2-1-scout-{1-maritime,2-science,3-power,4-policy,5-field,6-community}.md. Windows: lead on/after 2026-12-21, any on/after 2026-12-12. Caps 30/30/20/20/20/15, minimums 4/4/3/3/3/3.
+- Spawn order per phase file: Beat A and B in one message first, then C to F in the next.
+- agency_watch candidates list is EMPTY tonight (Beat D told so); coverage.py leads: 3 uncovered agency records (11-30).
+- Next runner: persist each scout's JSON verbatim to out/2026-12-26/scouts/<beat key>.json, then freshness_gate.py scouts; THIN scouts re-briefed once.
+## Phase 3.55 + 3.56 (bills, governor promises): DONE
+- 3.55: all 15 bills in ledger/bills.json match their bill_summaries.json version, so no new summaries were written and bill_summaries.json is unchanged. moved is empty and failed is empty (last_success 2026-12-26T23:40Z), so there are no bill leads for Phase 4 and nothing to note in selection.md.
+- 3.56: gov.alaska.gov/newsroom/category/press-releases/ returns 404, so the check read /newsroom/ instead. The newest release is the 12-24 Mt. Edgecumbe one, and no promise moved. The ADN 11-11 data center pause report is the only hit. Logged with governor_build.py checked; validate passes (live stays True, untouched). Committed ledger/governor_ai.json (85c7041).
+- No governor or bill lead for Phase 4.
+## Phase 3.7 (view scorecard): DONE
+- run_cost phase 3.7 marked. view_tracker collect: 80 live reads (0 X), 57 new posts, 1493 cataloged, FB follow days 36; no BLOCKED. Log out/2026-12-26/p2/view_collect.log.
+- VIEW SCORECARD block saved verbatim to out/2026-12-26/view_scorecard.txt (carry into Phase 4, 5/6, 13 Gmail draft, 14 summary).
+- Key reads: 87 follows/30d (FB 80 est, TikTok 7, IG 0). Best follow beat energy_data_centers 2.07x; worst health 0.40x, transportation 0.39x. Best follow format film 1.15x (n=84); deck_photos 0.60x. Hook number 1.17x. Length short best overall.
+- Instagram first 3 s: deck_reel loses 78.8% by second 3 vs film 44%: open moving from frame 0, never a held slide.
+- TODAY IS AN EXPLORE DAY: Phase 4 must try one unproven lever (n under 3) and write runs/2026-12-26/view_choices.json (mode explore, beat, hook, length, lever_tried, why). Not written yet: owed at selection.
+- Committed by path 8b686c2: docs/views.json, ledger/views/{follows_daily,posts,scorecard}.json, ledger/views/snapshots.jsonl. Not pushed.
