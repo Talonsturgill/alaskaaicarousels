@@ -104,3 +104,49 @@ Set aside: the UAF NSF award (not AI, never called AI), the AOOS heatwave tracke
 not AI), AOOS Ocean Technology Day and the UAA sleeper shark model (thin AI link). Three verbatim
 quotes carry normalized characters (C05, C24, C52): quote them as the claims file has them and
 never "correct" them back.
+
+## Phase 5 synthesis (showrunner judgment of the three treatments)
+
+WINNER: treatment 2, data-journalist, THE ANNUNCIATOR LEDGER. The story's own subject, a piece of
+operational technology, carries the data: a 10x10 alarm annunciator in which each lens window is 1%
+of active drilling rigs, 27 lit gold, then 50 lit oxide. It is the sharpest thesis (an assessment is
+only as real as the audit that checks it, and Interior's own rule prints the audit record), the
+most swipeable concept (one machine changing state is a reason to swipe), the only one whose data
+frame is a true small-multiples card (the Phase 1 craft note, density 4), and the most feasible
+(an orthographic PBR panel is one scene module reused, never five hand-modeled assemblies).
+
+Grafted organs.
+- From treatment 1 (systems-illustrator): the real control-chain hardware on 03. Treatment 2's 03
+  was one lens window in macro, a thin object for the masterful depth frame; the rule's subject is
+  OT hardware and software, so 03 becomes a safety controller chassis (keyswitch CPU, I/O cards,
+  terminal blocks, ferrules, slotted duct) in lit PBR macro with a thin-lens focus pull, and the
+  door's pilot-light strip as the blurred repoussoir ties it to the annunciator motif. Also from 1,
+  the PROPOSED tag motif (the rule is not final, so every frame says "would"), and Unbounded +
+  Manrope as the type pairing, which answers treatment 2's own worry that Archivo two decks after
+  No.143 reads as a repeat (Unbounded last ran on No.116).
+- From treatment 3 (cinematographer): the close question about the rule's weak point, adapted to
+  "If half the rigs were never audited, who checks the cyber assessment?", and the explicit "not
+  AI" line on the frame that defines OT (kept on 03, honest and in the body).
+- From the treatments' self-critiques. Treatment 2 feared the same object on five frames: the panel
+  now carries 01, 02, 06 (as an 8x8 operator panel) and 07 (as halftone) only, 03 is a different
+  machine, 05 a different instrument, 04 four small panels, and the mark-making is PBR, PBR macro,
+  gradient-solid small multiples, raymarched SDF, engraving and halftone. Treatment 1 feared the
+  modeling budget: one scene module (akannunciator.js) serves four frames, so the budget goes to
+  the chassis. Treatment 3 feared invented-looking numbers: no CAMERA readouts anywhere, and the
+  23 windows between the two shares stay unlit and unlabeled.
+
+Cut. Treatment 3's Gulf-type jack-up rig (a fleet rig the rule doesn't tie to Alaska, and a rig on
+the cover would read as a place). Treatment 1's exploded five-part stack (modeling risk, and an SSV
+drawing implies the rule names valves, which it does not). C17 ($826,311 annualized) is held back
+entirely, and 64 (C15) never shares a frame with a dollar figure, so no slide invites dividing
+cost by operators (C16 note). The ARCTIC OCS module on 06 is a separate single-window module beside
+the 64-window panel, never a tile pulled out of it, because a tile from the 64 would assert that
+one operator works off Alaska, which the rule does not say.
+
+Honesty locks for the build. Never called AI or machine learning (03 says "not AI" in the body).
+No year on 27% or 50% (C20). C21 only in its softened wording. Alaska by reach, not by name, on 06
+in the rule's words, with "no count of Alaska operators among the 64". The 06 coast strip is code
+from assets/geo/ak-northslope-dem.json with ZERO map labels: "Arctic OCS" is not in
+ak-gazetteer.json, so the words live only in the copy column and on the module, never on the map
+(window.__akMap declares labels []); no Beaufort or Chukchi, no wells, no lease blocks.
+7 slides, thin record (15 claims, one primary document), DEGRADATION LADDER b disclosed in the email.
