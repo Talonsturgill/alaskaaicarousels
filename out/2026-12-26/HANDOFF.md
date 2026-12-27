@@ -41,3 +41,12 @@
 - SITE SIGN-OFF: PASS, 367 pages, 18 checks. GAS WATCH: PASS, read 2026-12-26, 144 days on record, chart present. SITE FIXES: none needed (collector dispatch only).
 - Looked at home, docket, gas watch, governor at 1366 and 390 px (out/2026-12-26/site_look/): no overflow, meter matches tiles. Minor: docket's "DEC 30" next-date tile is an abbreviated date, left as is (long-standing design, docket_build is the 3.5 runner's surface tonight).
 - LEFT FOR THE PHASE 3.5 RUNNER: after the docket update, site_build.py --date 2026-12-26 --out docs, then site_signoff.py and gaswatch_pagecheck.py, plus browser_suites.py --date 2026-12-26 since the docket changes. Copy the four lines above into the record and Gmail draft (Phase 13).
+## Phase 3 (claims_check onward) and Phase 4 (selection): DONE
+- claims_check PASS 60/60 usable, 52 primary; 8 stories survive (S9 killed), so no fallback rerun. run_state claims + selection done, checkpoints saved, run_cost phase 4 marked.
+- LEAD bsee-sems-ot-cyber-rule: FR 2026-26076 (Dec 22nd), OT cybersecurity risk assessment for 64 offshore operators, est. $8,263,110, comments due Feb 22nd, 2027. Claims C09 to C23. NOT AI, never called AI. Alaska tie thin, stated as is (Arctic OCS audit clause C22, ANCSA consultation C23; no Beaufort/Chukchi, no Alaska operator count). C21 softened, C20 carries no year.
+- RUNNER-UP uaf-nsf-titan3d-award (printed 0.14 above via schools stake; passed over: no AI stake per C08, dedupe exit 1 vs No.82 shape, repeats No.144's UAF sensor shape). Petersburg/Fairbanks stale, not reframed.
+- Gates: freshness pool + write PASS (lead 4 days), story_guard CLEAR all 8, dedupe lead exit 0 soft only. Not a tracker or agency lead.
+- EXPLORE: runs/2026-12-26/view_choices.json written (share-of-a-whole hook, 27% / 50% audit line, government_policy beat).
+- Velocity candidates for 4.6 in selection.md: Petersburg moratorium (5-2 and SEAPA single-outlet, attribute), FNSB Jan 14th hearing, NDAA 56 to 42 ($15M/$10M from Sullivan's June 23rd release, dated as such).
+- Committed by path cddd3ada0: runs/2026-12-26/{candidates,freshness,story_guard}.json, selection.md, view_choices.json. Docket runner's docs/ and ledger/docket.json changes left untouched. Not pushed.
+- Next: Phase 4.6 (velocity lane), then Phase 5.

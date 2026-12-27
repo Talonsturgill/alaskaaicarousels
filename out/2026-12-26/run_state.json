@@ -41,7 +41,16 @@
       ],
       "note": "claims_check PASS 60/60 usable, 52 primary, 60 with outlet; 8 stories survive (S1 to S8), S9 killed"
     },
-    "docket": "pending",
+    "docket": {
+      "status": "done",
+      "artifacts": [
+        "ledger/docket.json",
+        "docs/docket/index.html",
+        "out/2026-12-26/p2/signoff_35.log",
+        "out/2026-12-26/p2/browser_suites_35.log",
+        "out/2026-12-26/p2/gaspagecheck_35.log"
+      ]
+    },
     "gas_watch": {
       "status": "done",
       "artifacts": [
